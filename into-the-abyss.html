@@ -18944,6 +18944,12 @@ async function hostGame(midRun = false){               // midRun: Solo-Run wird 
     if(lobbyClaim(g.slot, msg.data.hero, msg.data.spec) === 'ok') g.ready = false;   // Heldenwechsel: wieder "nicht bereit"
     sendLobby(); renderHostLobby();
   });
+  listen('lslot', msg => {                                         // Gast verschiebt einen Helden in der Aufstellung
+    const g = NET.guests[msg.peer];
+    if(!g || S.runActive || !msg.data || !teamKeys().includes(msg.data.hero)) return;
+    const to = +msg.data.to; if(!(to >= 0 && to <= 3)) return;
+    renderHostLobby(); NET.slots = hsMoveSlot(NET.slots, msg.data.hero, to); sendLobby(); renderHostLobby();
+  });
   listen('lready', msg => {                                        // Gast meldet sich bereit / nicht bereit
     const g = NET.guests[msg.peer]; if(!g || S.runActive || !msg.data) return;
     g.ready = !!msg.data.ready && teamKeys().some(id => NET.assign && NET.assign[id] === g.slot);
@@ -19021,7 +19027,7 @@ function lobbyData(){
   const ready = {host:!!NET.hostReady}; Object.values(NET.guests).forEach(g => { ready[g.slot] = !!g.ready; });
   const names = {host:myName()}; Object.values(NET.guests).forEach(g => { names[g.slot] = g.name; });
   NET.names = names;
-  return {assign:NET.assign, specs:NET.specs, tokens, ready, names, running:!!S.runActive, players:['host', ...Object.values(NET.guests).map(g => g.slot)]};
+  return {assign:NET.assign, specs:NET.specs, slots:NET.slots || null, tokens, ready, names, running:!!S.runActive, players:['host', ...Object.values(NET.guests).map(g => g.slot)]};
 }
 function sendLobby(){ NET.g && NET.g.emit('lobby', lobbyData()).catch(() => {}); }
 /* Heldenwahl in der Lobby: wer welchen Helden mit welcher Spec spielt (nur der Host entscheidet verbindlich).
@@ -19061,7 +19067,8 @@ function lobbyStartIfReady(){                                          // alle b
   const roles = Object.fromEntries(party.map(id => [id, NET.assign[id]]));
   const specs = Object.fromEntries(party.map(id => [id, NET.specs[id]]));
   S.mode = 'host';
-  hostCommit({t:'start', seed:newSeed(), roles, party, specs, mode:'coop', tokens:lobbyData().tokens});
+  const formation = hsFormation(hsNormSlots(NET.slots, party));      // Aufstellung aus der Lobby: Front zuerst, Lücken zusammengeschoben
+  hostCommit({t:'start', seed:newSeed(), roles, party, specs, mode:'coop', tokens:lobbyData().tokens, formation:formation.length === party.length ? formation : undefined});
   return true;
 }
 function renderHostLobby(){
@@ -19070,11 +19077,13 @@ function renderHostLobby(){
   if(!S.runActive){ S.heroes = {}; S.party = []; }
   const players = ['host', ...GUEST_SLOTS.filter(slotConnected)];
   const team = lobbyTeam(NET.assign, NET.specs, players), n = Object.keys(team).length;
+  NET.slots = hsNormSlots(NET.slots, teamKeys().filter(id => team[id]));
   const nGuests = guestPeers().length;
   const canReady = nGuests > 0 && n > 0 && n <= 4;
   if(!canReady) NET.hostReady = false;
   const ld = lobbyData();
-  showHeroSelect({mode:'host', me:'host', players, team, ready:ld.ready, nGuests,
+  showHeroSelect({mode:'host', me:'host', players, team, ready:ld.ready, nGuests, slots:NET.slots,
+    onMove:(id, to) => { NET.slots = hsMoveSlot(NET.slots, id, to); sendLobby(); renderHostLobby(); },
     onPick:(cls, spec) => {
       const r = lobbyClaim('host', cls, spec);
       if(r === 'full') return toast('At most 4 heroes – remove one first.');
@@ -19180,7 +19189,8 @@ function renderGuestLobby(data = NET.lobby){
   if(!S.runActive){ S.heroes = {}; S.party = []; }
   const players = data.players || [], ready = data.ready || {};
   const team = lobbyTeam(data.assign, data.specs, players);
-  showHeroSelect({mode:'guest', me, players, team, ready, nGuests:players.length - 1,
+  showHeroSelect({mode:'guest', me, players, team, ready, nGuests:players.length - 1, slots:data.slots || null,
+    onMove:(id, to) => { NET.g && NET.g.emit('lslot', {hero:id, to}).catch(() => {}); },
     onPick:(cls, spec) => {
       if(spec && !(team[cls] && team[cls].owner === me) && Object.keys(team).length >= 4) return toast('At most 4 heroes – remove one first.');
       if(spec && Object.keys(team).some(k => k !== cls && clsOf(k) === clsOf(cls) && team[k].spec === spec)) return toast('This subclass is already in the team.');
@@ -19990,7 +20000,23 @@ const specSvg = (cls, spec, anim = false) => {
 };
 /* Lokaler Zustand: angesehene Spec, Rollenfilter, Solo-Team (Klasse -> Spec). ctx beschreibt, was gerade gilt:
    {mode:'solo'|'host'|'guest', me, players, team:{Klasse:{spec, owner}}, ready, nGuests, onPick(Klasse, Spec|null), onGo(), onBack()} */
-const HSEL = {view:null, filter:null, team:{}, ctx:null, starting:false, order:[], open:undefined, more:false};
+const HSEL = {view:null, filter:null, team:{}, ctx:null, starting:false, order:[], slots:[null, null, null, null], open:undefined, more:false};
+/* Teamplätze 0 = Front … 3 = Rear; angezeigt links Rear, rechts Front (wie im Kampf). Lücken sind erlaubt, beim Start wird nach vorne zusammengeschoben. */
+function hsNormSlots(slots, ids){
+  const s = [0, 1, 2, 3].map(i => (slots && ids.includes(slots[i])) ? slots[i] : null);
+  s.forEach((x, i) => { if(x && s.indexOf(x) !== i) s[i] = null; });
+  ids.forEach(id => { if(!s.includes(id)){ const f = s.indexOf(null); if(f >= 0) s[f] = id; } });
+  return s;
+}
+function hsMoveSlot(slots, id, to){
+  const s = slots.slice(), from = s.indexOf(id), other = s[to];
+  if(to < 0 || to > 3 || from === to) return s;
+  s[to] = id;
+  if(from >= 0) s[from] = other || null;
+  else if(other){ const f = s.indexOf(null); if(f >= 0) s[f] = other; }
+  return s;
+}
+const hsFormation = slots => (slots || []).filter(Boolean);        // Front zuerst, Lücken weg
 const HS_PCOL = {host:'#ffcf4a', g1:'#4ab4ff', g2:'#5ae08a', g3:'#ff7ad6'};   // Farbe je Spieler (Rahmen gewählter Helden)
 function hsCardPrev(el, chip){                                       // Vorschau einer Startdeck-Karte neben dem Eintrag
   const box = el.querySelector('.hs-cprev'); if(!box) return;
@@ -20045,7 +20071,6 @@ function heroSelectEl(){
     ctx.onPick(key, spec);
     const tm = HSEL.ctx.team;
     if(!(tm[key] && tm[key].spec === spec)) return;                    // nicht hinzugefügt (z. B. Team voll – Hinweis kam schon)
-    if(ctx.mode === 'solo'){ HSEL.order = (HSEL.order || []).filter(x => x !== key && tm[x]); HSEL.order.push(key); }
     HSEL.view = [cls, spec]; drawHeroSelect();
   });
   el.addEventListener('mouseover', ev => { const c = ev.target.closest('.hs-dchip'); if(c) hsCardPrev(el, c); });   // Startdeck: Karte beim Drübermausen
@@ -20079,9 +20104,9 @@ function hsDragSetup(el){
     d.ghost.remove(); el.classList.remove('hs-dragging'); el.querySelectorAll('.hs-slot.over').forEach(x => x.classList.remove('over'));
     const blockClick = e => { e.stopPropagation(); e.preventDefault(); }; el.addEventListener('click', blockClick, {capture:true, once:true}); setTimeout(() => el.removeEventListener('click', blockClick, true), 0);
     const t = slotAt(ev.clientX, ev.clientY), ctx = HSEL.ctx; if(!t || !ctx) return;
-    const to = +t.dataset.slot, solo = ctx.mode === 'solo';
-    const place = () => { if(!solo) return; const o = HSEL.order.filter(x => x !== d.cls); o.splice(Math.min(to, o.length), 0, d.cls); HSEL.order = o; };
-    if(d.fromSlot != null){ if(solo){ const o = HSEL.order.slice(), other = o[to]; o[d.fromSlot] = other; o[to] = d.cls; HSEL.order = o.filter(Boolean); drawHeroSelect(); } return; }
+    const to = +t.dataset.slot;
+    const place = () => { if(ctx.onMove) HSEL.ctx.onMove(d.cls, to); };
+    if(d.fromSlot != null){ place(); return; }
     const team = ctx.team, have = clsKeys(d.cls).find(k => team[k] && team[k].spec === d.spec);
     let key = have;
     if(have && team[have].owner !== ctx.me) return toast('Another player already plays this hero.');
@@ -20123,9 +20148,8 @@ function drawHeroSelect(){
   const part = (name, key, draw) => { const k = JSON.stringify(key); if(K[name] !== k){ K[name] = k; draw(); } };
   const {mode, me, team, players = [], ready = {}} = ctx, coop = mode !== 'solo';
   const picked0 = teamKeys().filter(id => team[id]), n = picked0.length;
-  if(mode === 'solo'){ HSEL.order = (HSEL.order || []).filter(id => team[id]); picked0.forEach(id => { if(!HSEL.order.includes(id)) HSEL.order.push(id); }); }
-  const picked = mode === 'solo' ? HSEL.order.slice() : picked0;
-  const mineList = picked.filter(id => team[id].owner === me);
+  const picked = hsNormSlots(ctx.slots, picked0);                    // 4 Plätze (mit Lücken), Index 0 = Front
+  const mineList = picked.filter(id => id && team[id].owner === me);
   const who = o => o === me ? 'You' : pName(o);
   if(!HSEL.view || !specOf(HSEL.view[0], HSEL.view[1])){
     const first = mineList[0] || picked[0];
@@ -20209,7 +20233,7 @@ function drawHeroSelect(){
   const names = players.map(pName);
   part('roster', [coop, me, players, names, team, ready], () => {
     el.querySelector('.hs-roster').innerHTML = !coop ? '' : `<p class="lobbyroster">${players.map(sl => {
-      const hs = picked.filter(id => team[id].owner === sl).map(id => specOf(id, team[id].spec).name);
+      const hs = picked.filter(id => id && team[id].owner === sl).map(id => specOf(id, team[id].spec).name);
       return `<span class="${sl === me ? 'me' : ''}"><b>${who(sl)}</b>: ${hs.length ? hs.join(', ') : '<i class="none">no hero yet</i>'}${ready[sl] ? ' <em class="rdy">Ready ✓</em>' : ' <em class="nrdy">not ready</em>'}</span>`;
     }).join('')}</p>`;
   });
@@ -20223,16 +20247,16 @@ function drawHeroSelect(){
   else { goOk = mineList.length > 0; goOn = !!ready[me]; go = goOn ? `Ready ✓ – waiting (${nReady}/${players.length})` : 'Ready'; }
   part('foot', [mode, me, team, picked, players.map(pName), go, goOn, goOk], () => {
     const slot = i => {                                                  // Plätze wie im Kampf: links hinten, rechts vorne (zu den Gegnern)
-      const id = picked[i], pos = mode === 'solo' ? `<b class="hs-pos">${HS_POS[i]}</b>` : '';
-      if(!id) return `<div class="hs-slot empty" data-slot="${i}">${pos}${i === picked.findIndex(x => !x) || (i === picked.length && !picked.some(x => !x)) ? '<span class="hs-drop">Drop a hero here</span>' : ''}</div>`;
+      const id = picked[i], pos = `<b class="hs-pos">${HS_POS[i]}</b>`;
+      if(!id) return `<div class="hs-slot empty" data-slot="${i}">${pos}${!n ? '<span class="hs-drop">Drop a hero here</span>' : ''}</div>`;
       const s = team[id], own = s.owner === me;
       return `<div class="hs-slot ${own ? 'mine' : 'theirs'}" data-view="${clsOf(id)}:${s.spec}" data-slot="${i}" data-cls="${id}" style="--sc:${specOf(id, s.spec).color};--pc:${HS_PCOL[s.owner] || '#ffcf4a'}">${pos}
         <span class="hs-art">${specSvg(clsOf(id), s.spec)}</span>
         <span class="hs-txt"><b>${specOf(id, s.spec).name}</b>${coop ? `<small>${who(s.owner)}</small>` : ''}</span>
         ${own ? `<button class="hs-x" data-act="remove" data-cls="${id}" title="Remove">×</button>` : ''}</div>`;
     };
-    const slots = (mode === 'solo' ? [3, 2, 1, 0] : [0, 1, 2, 3]).map(slot).join('') + (mode === 'solo' ? '<div class="hs-foe" title="The Front hero stands closest to the enemies">Enemies ▸</div>' : '');
-    const has = r => picked.some(id => rolesOf(team[id].spec).includes(r));
+    const slots = [3, 2, 1, 0].map(slot).join('') + '<div class="hs-foe" title="The Front hero stands closest to the enemies">Enemies ▸</div>';
+    const has = r => picked.some(id => id && rolesOf(team[id].spec).includes(r));
     const missing = ['tank','heal'].filter(r => !has(r)).map(r => ROLE_NAME[r]);
     const cov = !n ? 'Pick 1–4 heroes.' : `<span class="${has('tank') ? 'yes' : 'no'}">Tank ${has('tank') ? '✓' : '✗'}</span> <span class="${has('heal') ? 'yes' : 'no'}">Heal ${has('heal') ? '✓' : '✗'}</span>
       <small>${missing.length ? `No ${missing.join(' and no ')} – you can still start.` : 'Both covered.'}${coop ? ` Enemy HP ${Math.round(PARTY_HP[n] * 100)}%.` : ''}</small>`;
@@ -20253,7 +20277,9 @@ function fitStartDeck(deck){
 function showSoloSelect(){
   if(!S.runActive){ S.heroes = {}; S.party = []; }
   const team = {}; for(const id in HSEL.team) team[id] = {spec:HSEL.team[id], owner:'host'};
-  showHeroSelect({mode:'solo', me:'host', team,
+  HSEL.slots = hsNormSlots(HSEL.slots, teamKeys().filter(id => team[id]));
+  showHeroSelect({mode:'solo', me:'host', team, slots:HSEL.slots,
+    onMove:(id, to) => { HSEL.slots = hsMoveSlot(hsNormSlots(HSEL.slots, teamKeys().filter(k => HSEL.team[k])), id, to); showSoloSelect(); },
     onPick:(cls, spec) => {
       if(!spec) delete HSEL.team[cls];
       else if(!HSEL.team[cls] && Object.keys(HSEL.team).length >= 4) return toast('At most 4 heroes – remove one first.');
@@ -20268,7 +20294,7 @@ function showSoloSelect(){
       if(NET.g || S.mode !== 'solo'){ await leaveNet(); }                 // Rest einer Koop-Sitzung (z. B. als Gast verlassen) darf den Solo-Start nicht blockieren
       S.mode = 'solo'; S.waiting = false; S.runActive = false;
       hideHeroSelect();
-      const formation = (HSEL.order || []).filter(id => party.includes(id));
+      const formation = hsFormation(hsNormSlots(HSEL.slots, party));
       dispatch({t:'start', seed:newSeed(), roles:Object.fromEntries(party.map(id => [id, 'host'])), party, specs, mode:'solo', formation:formation.length === party.length ? formation : undefined});
     },
     onBack: () => showTitle()});
