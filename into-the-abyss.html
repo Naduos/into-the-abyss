@@ -1921,6 +1921,8 @@ body.ontitle #hud{visibility:hidden}
 <style>.status.locked{position:relative}.status .st-lock{display:none;position:absolute;left:-6px;top:-7px;width:12px;height:13px;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 1px #000)}.status .st-lock svg{width:12px;height:13px}
 body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-out}body.lockview .status.locked>svg{filter:grayscale(.7) brightness(.75)}
 @keyframes lockPop{from{transform:scale(.3);opacity:0}to{transform:scale(1);opacity:1}}</style>
+<style>.gxup-wave{position:fixed;border-radius:14px;border:3px solid #fff8dc;box-shadow:0 0 22px 6px rgba(255,236,170,.85),inset 0 0 18px 4px rgba(255,236,170,.6);pointer-events:none;z-index:3}.gxup-waveflash{position:fixed;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,rgba(255,252,235,.95),rgba(255,226,140,.55) 35%,rgba(255,210,110,0) 70%);pointer-events:none;z-index:2;mix-blend-mode:screen}</style>
+<style>#roomScreen.cpx .shx-bg{pointer-events:none}#roomScreen.cpx .shx-ui{pointer-events:none}#roomScreen.cpx .shx-ui>*{pointer-events:auto}.cpx-hero.sw{cursor:pointer;pointer-events:auto}.cpx-hero.sw .cpx-fig{transition:filter .15s,transform .15s}.cpx-hero.sw:hover .cpx-fig{filter:brightness(1.18) drop-shadow(0 0 10px rgba(255,210,120,.7));transform:translateY(-3px)}</style>
 </head>
 <body>
 <div id="stage">
@@ -5034,8 +5036,8 @@ function nightmare(e){
   delete e.nmBoost;   // % der max. HP, ignoriert Block
   if(e.hp <= 0) killEnemy(e);
   for(const x of living()){                                           // Buffs, die auf Nightmares reagieren
-    if((x.status.dreameater || 0) >= 2) drawCards(x, 1);
-    if(x.status.sleepingeyes){ drawCards(x, 1); if(x.status.sleepingeyes >= 2){ x.energy = Math.min(MAX_SAVED_ENERGY, x.energy + 1); floatText(x, '+1 Energy', 'blk'); updateUnit(x); } }
+    if((x.status.dreameater || 0) >= 2) drawCards(x, bcp(x, 'dreameater'));
+    if(x.status.sleepingeyes){ drawCards(x, bcp(x, 'sleepingeyes')); if(x.status.sleepingeyes >= 2){ x.energy = Math.min(MAX_SAVED_ENERGY, x.energy + bcp(x, 'sleepingeyes')); floatText(x, '+1 Energy', 'blk'); updateUnit(x); } }
   }
 }
 function mindStunEnemy(e){
@@ -7315,7 +7317,7 @@ function m2Pre(h, c, s, d, target, recipient){
     if(d.el === 'light'){ MX.lnMin += p; MX.lnMax += p; }
   }
   if(h.status.avatarEl){                                                // Avatar of the Elements
-    const n = h.status.avatarEl;
+    const n = h.status.avatarEl * bcp(h, 'avatarEl');
     if(d.el === 'fire'){ if(s.burn) s.burn += n; if(s.burnAll) s.burnAll += n; }
     if(d.el === 'ice'){ if(s.ice) s.ice += n; if(s.iceAll) s.iceAll += n; }
   }
@@ -7325,8 +7327,8 @@ function m2Pre(h, c, s, d, target, recipient){
     for(const q of M.lq){ s.hits += q.hits || 0; MX.lnMin += q.min || 0; MX.lnMax += q.max || 0; MX.lnPct += q.pct || 0; q.cnt--; }
     M.lq = M.lq.filter(q => q.cnt > 0);
     M.lcount = (M.lcount || 0) + 1;
-    if(h.status.stormEngine && M.lcount % Math.max(1, h.status.stormEngine) === 0){ s.hits += 3; floatText(h, 'Storm Engine!', 'crit-f'); }
-    if(h.status.avatarEl && M.lcount % (h.status.avatarEl >= 3 ? 2 : 3) === 0) s.hits += 1;
+    if(h.status.stormEngine && M.lcount % Math.max(1, h.status.stormEngine) === 0){ s.hits += 3 * bcp(h, 'stormEngine'); floatText(h, 'Storm Engine!', 'crit-f'); }
+    if(h.status.avatarEl && M.lcount % (h.status.avatarEl >= 3 ? 2 : 3) === 0) s.hits += bcp(h, 'avatarEl');
     if(M.icBonus){ s.hits += 2 * M.icBonus; M.icBonus = 0; floatText(h, 'Infinite Circuit!', 'crit-f'); }
   }
   if(x.shatter && target && !target.hero && target.frozen){ MX.shatter = x.shatter; target.frozen = false; floatText(target, 'Shattered!', 'ice-f'); updateUnit(target); }   // Icebreaker
@@ -7378,7 +7380,7 @@ function m2OnHit(h, s, t, MX, k, dealt){
   if(x.escal) MX.esc[t.id] = (MX.esc[t.id] || 0) + 1;
   if(ln){
     const L = S.m2lh = S.m2lh || {}; L[t.id] = (L[t.id] || 0) + 1;
-    const n = h.status.infCircuit; if(n && L[t.id] === n && h.m2){ h.m2.icBonus = (h.m2.icBonus || 0) + 1; }   // Infinite Circuit
+    const n = h.status.infCircuit; if(n && L[t.id] === n && h.m2){ h.m2.icBonus = (h.m2.icBonus || 0) + bcp(h, 'infCircuit'); }   // Infinite Circuit
   }
 }
 /* Heilung über die Karte (Deer, Infusion, Promise, Feral Ascension) */
@@ -7440,7 +7442,7 @@ function m2SetSpirit(h, k){
 function m2GenSpirit(h, n = 1){
   const M = h.m2; if(!M || !M.spirit || h.dead) return;
   const key = M2_SPIRITS[M.spirit].card;
-  if(h.status.communion) n *= 2;
+  if(h.status.communion) n *= 1 + bcp(h, 'communion');
   let made = 0;
   for(let i = 0; i < n; i++){
     if(h.hand.length >= MAX_HAND) break;
@@ -8129,7 +8131,7 @@ const krLo = (h, n) => !!h && krPct(h) < n;
 function krPassiveDmg(h){                                               // Bloodied Fury (+ Avatar of Rage)
   const st = krStage(h); let v = 0;
   if(h.spec === 'barbarian'){ if(st >= 1) v += 2; if(st >= 2) v += 4; }
-  if(h.status.avatarRage) v += h.status.avatarRage * st;
+  if(h.status.avatarRage) v += h.status.avatarRage * st * bcp(h, 'avatarRage');
   return v;
 }
 
@@ -8189,11 +8191,11 @@ function krHp(t, before){
     plHpCross(h, p0, p1); glHpCross(h, p0, p1);
     if(p0 >= 25 && p1 < 25 && h.hp > 0 && !h.dead){
       h.kxTurn = h.kxTurn || {};
-      if(h.status.endlessfury && !h.kxTurn.efury){ h.kxTurn.efury = 1; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 1); if(!PREVIEW) floatText(h, 'Endless Fury! +1 Energy', 'crit-f'); }
+      if(h.status.endlessfury && !h.kxTurn.efury){ h.kxTurn.efury = 1; const c = bcp(h, 'endlessfury'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); if(!PREVIEW) floatText(h, `Endless Fury! +${c} Energy`, 'crit-f'); }
       if(h.status.unstop && !h.kxTurn.unstop){ h.kxTurn.unstop = 1; const n = h.status.unstop; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); krNext(h, {dmg:4 + 4 * n}); if(!PREVIEW) floatText(h, `Unstoppable! +${n} Energy`, 'crit-f'); }
       if(h.status.lastDrop && !h.kxTurn.drop){ h.kxTurn.drop = 1; const L = h.status.lastDrop >= 2; delete h.status.bleed; if(!PREVIEW) floatText(h, 'The Last Drop!', 'crit-f');
-        h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + (L ? 3 : 2)); setTimeout(() => { if(!h.dead) heal(h, L ? 25 : 15); }, PREVIEW ? 0 : 200); if(PREVIEW) heal(h, L ? 25 : 15); }
-      if(h.status.avatarRage && !h.kxTurn.avatar){ h.kxTurn.avatar = 1; const v = h.status.avatarRage >= 4 ? 15 : 10; if(PREVIEW) heal(h, v); else setTimeout(() => { if(!h.dead) heal(h, v); }, 320); }
+        const c = bcp(h, 'lastDrop'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + (L ? 3 : 2) * c); setTimeout(() => { if(!h.dead) heal(h, (L ? 25 : 15) * c); }, PREVIEW ? 0 : 200); if(PREVIEW) heal(h, (L ? 25 : 15) * c); }
+      if(h.status.avatarRage && !h.kxTurn.avatar){ h.kxTurn.avatar = 1; const v = (h.status.avatarRage >= 4 ? 15 : 10) * bcp(h, 'avatarRage'); if(PREVIEW) heal(h, v); else setTimeout(() => { if(!h.dead) heal(h, v); }, 320); }
     }
   }
   if(h.spec === 'barbarian' && !PREVIEW){
@@ -8217,7 +8219,7 @@ function krPre(h, c, s, d, target, recipient){
     for(const n of (h.kxNext || [])){ n.uses--; if(n.needBlock && !(h.block > 0)) continue; K.dmg += n.dmg || 0; K.pct += n.pct || 0; K.ls += n.ls || 0; if(n.crit) K.critNext = true; if(n.pierce) K.pierce = true; if((n.killDraw || n.killGold) && !n.kdUsed) (K.killDrawObjs = K.killDrawObjs || []).push(n); if(n.hitDraw && !n.hdUsed){ n.hdUsed = true; K.hitDraw = (K.hitDraw || 0) + n.hitDraw; } }
     K.dmg += h.kxRage || 0; h.kxRage = 0;
     h.kxNext = (h.kxNext || []).filter(n => n.uses > 0); krSyncNext(h);
-    if(h.status.lastDrop) K.ls += h.status.lastDrop >= 2 ? 15 : 10;
+    if(h.status.lastDrop) K.ls += (h.status.lastDrop >= 2 ? 15 : 10) * bcp(h, 'lastDrop');
     if(x.lo25Ls && krLo(h, 25)) K.ls += x.lo25Ls;
   }
   if(x.lo50Heal && krLo(h, 50)) s.heal += x.lo50Heal;
@@ -8241,7 +8243,7 @@ function krHit(h, s, t, K, amount){                                     // pro T
     amount = plHit(h, s, t, K, amount);
     amount = glHit(h, s, t, K, amount);
     let pct = K.pct;
-    if(h.status.unbound){ const up = h.status.unbound >= 2; if(krLo(h, 25)) pct += up ? 75 : 50; else if(krLo(h, 50)) pct += up ? 40 : 25; }
+    if(h.status.unbound){ const up = h.status.unbound >= 2, c = bcp(h, 'unbound'); if(krLo(h, 25)) pct += (up ? 75 : 50) * c; else if(krLo(h, 50)) pct += (up ? 40 : 25) * c; }
     if(x.lo50Pct && krLo(h, 50)) pct += x.lo50Pct;
     if(x.lostPct && h.kxLost) pct += x.lostPct;
     if(x.execPct && krPct(t) < x.execPct) pct += x.execBonus || 50;
@@ -8429,10 +8431,10 @@ const plThornsOf = h => h.status.thorns || 0;
 function plEnemyBuffs(e){ return Object.keys(e.status || {}).filter(k => (e.status[k] || 0) > 0 && STATUS[k] && !DEBUFF_SET.has(k) && !isLockedBuff(e, k)); }   // ohne feste Mechaniken (Unremovable)
 function plTaunt(h, n){                                                 // Taunt nur von der vordersten Position
   if(formationLiving()[0] !== h){ if(!PREVIEW) floatText(h, 'Taunt fails – not in front', 'status-f'); return false; }
-  const av = h.status.guardAvatar ? (h.status.guardAvatar >= 2 ? 2 : 1) : 0;
+  const av = h.status.guardAvatar ? (h.status.guardAvatar >= 2 ? 2 : 1) * bcp(h, 'guardAvatar') : 0;
   h.status.taunt = Math.max(h.status.taunt || 0, n + av);
   if(!PREVIEW){ floatText(h, 'Come at me!', 'dmg'); updateUnit(h); setTimeout(() => living().forEach(syncRage), 0); }
-  if(h.status.celFort) living().forEach(x => gainBlock(x, h.status.celFort >= 2 ? 15 : 10, true));
+  if(h.status.celFort) living().forEach(x => gainBlock(x, (h.status.celFort >= 2 ? 15 : 10) * bcp(h, 'celFort'), true));
   return true;
 }
 function plDr(u, pct){ const cur = u.m2dr && u.m2dr.until >= (S.round || 1) ? u.m2dr.pct : 0; u.m2dr = {pct:Math.max(cur, pct), until:S.round || 1}; if(!PREVIEW){ floatText(u, `−${pct}% damage`, 'blk'); updateUnit(u); } }
@@ -8476,14 +8478,14 @@ async function plPost(h, c, s, d, K){
   else if(x.oath && !PREVIEW) floatText(h, 'Choose an ally', 'status-f');
   await glPost(h, c, s, d, K);
 }
-function plThornDmg(h){ let v = h.status.thorns || 0; if(h.status.thornAmp) v = Math.round(v * (1 + h.status.thornAmp / 100)); if(h.status.retInc) v *= 2; return v; }
-function plThornsIn(u, n){ return u.hero && n > 0 && u.status.retInc ? Math.round(n * (u.status.retInc >= 2 ? 1.75 : 1.5)) : n; }
-function plBlockIn(u, amount){ return u.hero && u.status.guardAvatar ? Math.round(amount * (u.status.guardAvatar >= 2 ? 1.75 : 1.5)) : amount; }
+function plThornDmg(h){ let v = h.status.thorns || 0; if(h.status.thornAmp) v = Math.round(v * (1 + h.status.thornAmp / 100)); if(h.status.retInc) v *= 1 + bcp(h, 'retInc'); return v; }
+function plThornsIn(u, n){ return u.hero && n > 0 && u.status.retInc ? Math.round(n * (1 + (u.status.retInc >= 2 ? .75 : .5) * bcp(u, 'retInc'))) : n; }
+function plBlockIn(u, amount){ return u.hero && u.status.guardAvatar ? Math.round(amount * (1 + (u.status.guardAvatar >= 2 ? .75 : .5) * bcp(u, 'guardAvatar'))) : amount; }
 function plBlockAfter(u, amount){                                       // Thorned Halo, Divine Bastion, Celestial Fortress
   if(!u.hero || amount <= 0 || u._plBA) return; u._plBA = true;
   try {
     if(u.status.thornHalo){ const t = Math.round(amount * u.status.thornHalo / 100); if(t) applyStatus(u, 'thorns', t); }
-    if(u.status.celFort) applyStatus(u, 'thorns', u.status.celFort >= 2 ? 7 : 5);
+    if(u.status.celFort) applyStatus(u, 'thorns', (u.status.celFort >= 2 ? 7 : 5) * bcp(u, 'celFort'));
     if(u.status.divBastion){ const v = Math.round(amount * u.status.divBastion / 100); if(v) heal(u, v); }
     glBlockAfter(u, amount);
   } finally { u._plBA = false; }
@@ -8499,17 +8501,17 @@ function plOnHit(h, dealt, b0, e){
   glOnHit(h, e, b0); dmHeroHit(h, e, b0);
   if(h.status.taunt && h.status.vowHeal) heal(h, h.status.vowHeal);
   if(h.status.taunt && h.status.bastionThorns) applyStatus(h, 'thorns', h.status.bastionThorns);
-  if(h.status.guardAvatar) heal(h, h.status.guardAvatar >= 2 ? 8 : 5);
-  if(dealt > 0) living().filter(x => x !== h && x.status.guardAvatar).forEach(x => applyStatus(x, 'thorns', x.status.guardAvatar >= 2 ? 8 : 5));
+  if(h.status.guardAvatar) heal(h, (h.status.guardAvatar >= 2 ? 8 : 5) * bcp(h, 'guardAvatar'));
+  if(dealt > 0) living().filter(x => x !== h && x.status.guardAvatar).forEach(x => applyStatus(x, 'thorns', (x.status.guardAvatar >= 2 ? 8 : 5) * bcp(x, 'guardAvatar')));
 }
 function plTurnStart(h){                                                // Dornen/Taunt zu Beginn des eigenen Zuges
   if(!h.status.enduring) delete h.status.thorns;
   if(h.status.taunt){ h.status.taunt--; if(h.status.taunt <= 0){ delete h.status.taunt; delete h.status.vowHeal; delete h.status.bastionThorns; } }
-  if(h.status.retInc && !h.dead) applyStatus(h, 'thorns', h.status.retInc >= 2 ? 7 : 5);
+  if(h.status.retInc && !h.dead) applyStatus(h, 'thorns', (h.status.retInc >= 2 ? 7 : 5) * bcp(h, 'retInc'));
 }
-function plTeamTurnEnd(){ dmTeamTurnEnd(); for(const h of living()) if((h.status.enduring || 0) >= 2) applyStatus(h, 'thorns', 2); }
+function plTeamTurnEnd(){ dmTeamTurnEnd(); for(const h of living()) if((h.status.enduring || 0) >= 2) applyStatus(h, 'thorns', 2 * bcp(h, 'enduring')); }
 function plHpCross(h, p0, p1){
-  if(h.status.unbreak && p0 >= 50 && p1 < 50 && !(h.kxTurn = h.kxTurn || {}).unbreak){ h.kxTurn.unbreak = 1; const up = h.status.unbreak >= 2; if(!PREVIEW) floatText(h, 'Unbreakable Faith!', 'crit-f'); gainBlock(h, up ? 20 : 15); applyStatus(h, 'thorns', up ? 15 : 10); }
+  if(h.status.unbreak && p0 >= 50 && p1 < 50 && !(h.kxTurn = h.kxTurn || {}).unbreak){ h.kxTurn.unbreak = 1; const up = h.status.unbreak >= 2, c = bcp(h, 'unbreak'); if(!PREVIEW) floatText(h, 'Unbreakable Faith!', 'crit-f'); gainBlock(h, (up ? 20 : 15) * c); applyStatus(h, 'thorns', (up ? 15 : 10) * c); }
 }
 /* Gladiator: Counterstrike – zu Rundenende: 50 % des übrigen Blocks → Bonusschaden für den ersten Angriff */
 function plCounter(h){
@@ -8636,7 +8638,7 @@ function glHit(h, s, t, K, amount){
   if(x.blockAddPct && h.block > 0) amount += Math.round(h.block * x.blockAddPct / 100);
   if(K.eat5 && !K.eat5Used){ amount += K.eat5; K.eat5Used = true; }
   if(K.vet && !K.vetUsed){ amount += K.vet; K.vetUsed = true; }
-  if(K.moc) amount += 10;
+  if(K.moc) amount += 10 * Math.max(1, bcp(h, 'moc'));
   if(x.blk15Pct && K.blk0 >= 15) amount = Math.round(amount * (1 + x.blk15Pct / 100));
   return amount;
 }
@@ -8655,15 +8657,15 @@ async function glPost(h, c, s, d, K){
   if(x.adapt){ const up = c.upgraded; if(K.opt === 'gDef') gainBlock(h, up ? 26 : 20, true); else krNext(h, {dmg:up ? 9 : 6, uses:2}); }
   if(K.killDrawObjs && K.killed) for(const n of K.killDrawObjs) if(!n.kdUsed){ n.kdUsed = true; if(n.killDraw) drawCards(h, n.killDraw); if(n.killGold){ h.gold += n.killGold; if(!PREVIEW) floatText(h, `+${n.killGold} Gold`, 'heal-f'); } }
   if(K.hitDraw && K.dealt > 0) drawCards(h, K.hitDraw);
-  if(h.status.kingArena && K.atk && K.dealt > 0) gainBlock(h, h.status.kingArena >= 2 ? 5 : 3);
+  if(h.status.kingArena && K.atk && K.dealt > 0) gainBlock(h, (h.status.kingArena >= 2 ? 5 : 3) * bcp(h, 'kingArena'));
   if(x.endTurn) K.endTurn = true;
 }
 function glOnKill(h){
-  if(h.status.colChamp){ const up = h.status.colChamp >= 2; gainBlock(h, up ? 15 : 10); h.kxRage = (h.kxRage || 0) + (up ? 15 : 10); krSyncNext(h); }
-  if(h.status.kingArena){ const n = h.status.kingArena >= 2 ? 2 : 1; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); if(!PREVIEW) floatText(h, `+${n} Energy`, 'blk'); }
+  if(h.status.colChamp){ const up = h.status.colChamp >= 2, c = bcp(h, 'colChamp'); gainBlock(h, (up ? 15 : 10) * c); h.kxRage = (h.kxRage || 0) + (up ? 15 : 10) * c; krSyncNext(h); }
+  if(h.status.kingArena){ const n = (h.status.kingArena >= 2 ? 2 : 1) * bcp(h, 'kingArena'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); if(!PREVIEW) floatText(h, `+${n} Energy`, 'blk'); }
 }
 function glBlockAfter(u, amount){
-  const r = (u.status.ironGlad || 0) + (u.status.kingArena ? (u.status.kingArena >= 2 ? 3 : 2) : 0);
+  const r = (u.status.ironGlad || 0) + (u.status.kingArena ? (u.status.kingArena >= 2 ? 3 : 2) * bcp(u, 'kingArena') : 0);
   if(r){ u.kxRage = (u.kxRage || 0) + r; krSyncNext(u); }
 }
 function glOnHit(h, e, b0){
@@ -8683,7 +8685,7 @@ function glTurnStart(h){
   if(h.kxEndure && !h.dead){ const n = h.kxEndure; h.kxEndure = 0; gainBlock(h, n); }
 }
 function glHpCross(h, p0, p1){
-  if(h.status.unbChamp && p0 >= 50 && p1 < 50 && !(h.kxTurn = h.kxTurn || {}).unbc){ h.kxTurn.unbc = 1; const up = h.status.unbChamp >= 2; if(!PREVIEW) floatText(h, 'Unbreakable Champion!', 'crit-f'); gainBlock(h, up ? 30 : 20); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + (up ? 2 : 1)); }
+  if(h.status.unbChamp && p0 >= 50 && p1 < 50 && !(h.kxTurn = h.kxTurn || {}).unbc){ h.kxTurn.unbc = 1; const up = h.status.unbChamp >= 2, c = bcp(h, 'unbChamp'); if(!PREVIEW) floatText(h, 'Unbreakable Champion!', 'crit-f'); gainBlock(h, (up ? 30 : 20) * c); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + (up ? 2 : 1) * c); }
 }
 /* ---------- Kartentext ---------- */
 function glDescPre(c, s, d, L){
@@ -8966,6 +8968,21 @@ function dmKeywords(c, s, d, add){
   if(s.style === 'both'){ add('Offensive (Drunk Master)'); add('Defensive (Drunk Master)'); }
 }
 /* === DRUNK KUNG FU MASTER NEU ENDE === */
+/* === Buffs mehrfach gespielt (29.11.): Wirkung verdoppelt sich, statt Schwellen zu verschieben ===
+   Jeder Buff zählt, wie oft er gespielt wurde (u.bcopy). Buffs, deren Zahl eine Schwelle/Stufe ist, addieren sich nicht mehr,
+   sondern behalten die beste Stufe – die Wirkung wird stattdessen mit der Anzahl multipliziert (bcp). */
+const BUFF_LEVEL_KEYS = {infCircuit:'min', stormEngine:'min', moc:'min', avatarEl:'max', eternalFlame:'max', avatarRage:'max', lastDrop:'max', unbound:'max',
+  dreameater:'max', sleepingeyes:'max', avatarWild:'max', communion:'max', colChamp:'max', kingArena:'max', unbChamp:'max', pyramid:'max', soulAnvil:'max',
+  guardAvatar:'max', celFort:'max', retInc:'max', enduring:'max', unbreak:'max', critBuff:'max', forbidden:'max', heartVenom:'max'};
+function buffApply(u, key, n){
+  const had = !!(u.status && u.status[key]), lv = BUFF_LEVEL_KEYS[key];
+  u.bcopy = u.bcopy || {};
+  if(!had){ u.bcopy[key] = 1; applyStatus(u, key, n); return; }
+  u.bcopy[key] = (u.bcopy[key] || 1) + 1;
+  if(lv){ u.status[key] = lv === 'min' ? Math.min(u.status[key], n) : Math.max(u.status[key], n); if(!PREVIEW){ floatText(u, `${STATUS_LABEL[key] || key} ×${u.bcopy[key]}`, 'status-f'); updateUnit(u); } }
+  else applyStatus(u, key, n);
+}
+function bcp(u, key){ return u && u.status && u.status[key] ? Math.max(1, (u.bcopy && u.bcopy[key]) || 1) : 0; }
 
 /* === KARTEN-ERWEITERUNG ENDE === */
 /* einbinden: jede Karte bekommt ihr eigenes Bild */
@@ -10557,8 +10574,8 @@ function statusHTML(u){
   if(u.hero && u.spec === 'knockout' && inCombat() && !all.fury && (u.vanished || []).some(c => CARDS[c.key].punchCard)) all.fury = '0';   // Fury ab gespieltem Knockout Punch zeigen
   const one = k => { const d = STATUS[k], n = all[k];
     const tl = d.turns ? d.turns(u) : 0;
-    const lk = isLockedBuff(u, k);
-    return `<div class="status s-${k}${lk ? ' locked' : ''}" data-tip="${d.tip(n, u)}${lk ? ' · Unremovable.' : ''}">${lk ? '<i class="st-lock">' + LOCK_SVG + '</i>' : ''}${SVG[d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}${tl ? `<i class="st-t">${tl}</i>` : ''}</div>`; };
+    const lk = isLockedBuff(u, k), bc = u.hero && u.bcopy && u.bcopy[k] > 1 && u.status[k] ? u.bcopy[k] : 0;
+    return `<div class="status s-${k}${lk ? ' locked' : ''}" data-tip="${d.tip(n, u)}${lk ? ' · Unremovable.' : ''}${bc ? ` · Played ${bc}× – effect ×${bc}.` : ''}">${lk ? '<i class="st-lock">' + LOCK_SVG + '</i>' : ''}${SVG[d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}${tl ? `<i class="st-t">${tl}</i>` : ''}</div>`; };
   const ks = Object.keys(STATUS).filter(k => all[k]), deb = ks.filter(k => DEBUFF_SET.has(k)), buf = ks.filter(k => !DEBUFF_SET.has(k));
   return buf.map(one).join('') + (deb.length ? `<div class="st-deb">${deb.map(one).join('')}</div>` : '');
 }
@@ -11983,7 +12000,7 @@ async function playCardInner(h, i, target){
             if(bleedFx === 3 && !t.dead) t.nmBoost = 1.5;                      // Reality Distortion ab 9: löst einen Nightmare aus, +50 %
             if(s.dream && !t.dead) addDream(t, s.dream);                       // Dreamweaver
             if(!s.dream && !s.dreamAll && !t.dead && t.status.dream && !dreamTouched.has(t) && living().some(x => x.spec === 'dreamweaver')){ dreamTouched.add(t); addDream(t, 1); }   // Lingering Dreams: nicht bei Karten, die selbst Dream geben
-            if(!t.dead && t.status.dream && h.status.sleepingeyes && !eyesTouched.has(t)){ eyesTouched.add(t); addDream(t, 1); }   // A Thousand Sleeping Eyes
+            if(!t.dead && t.status.dream && h.status.sleepingeyes && !eyesTouched.has(t)){ eyesTouched.add(t); addDream(t, bcp(h, 'sleepingeyes')); }   // A Thousand Sleeping Eyes
             if(s.d4Weak && dPre >= 4 && !t.dead) applyStatus(t, 'weak', s.d4Weak);          // Sleepless Echo
             if(s.d7HitVuln && dPre >= 7 && !t.dead) applyStatus(t, 'vulnerable', s.d7HitVuln);   // False Awakening
             if(s.ax && s.ax.hitVuln && !t.dead) applyStatus(t, 'vulnerable', s.ax.hitVuln);      // Serrated Edge
@@ -12075,7 +12092,7 @@ async function playCardInner(h, i, target){
       await sleep(300);
     }
     if(s.invis) applyStatus(h, 'invis', 1);
-    if(s.buff){ (s.buffAll ? living() : [h]).forEach(x => applyStatus(x, s.buff.key, s.buff.n)); retrigger(h.el, 'shield'); await sleep(250); }
+    if(s.buff){ (s.buffAll ? living() : [h]).forEach(x => buffApply(x, s.buff.key, s.buff.n)); retrigger(h.el, 'shield'); await sleep(250); }
     if(s.gold){ const g = rand(s.gold[0], s.gold[1]); h.gold += g; floatText(h, `+${g} Gold`, 'gold-f'); updateCounters(); }
     if(s.lootGem && killed && !PREVIEW) axGemFor(h, s.lootGem);       // Plunder Gem
     if(s.makeGem){
@@ -12200,7 +12217,7 @@ function selfPoison(h, n){                                              // Gift 
     h.heartCnt = (h.heartCnt || 0) + n;
     if(h.heartCnt >= thr){
       h.heartCnt -= thr; h.status.poison = Math.max(0, (h.status.poison || 0) - thr); if(!h.status.poison) delete h.status.poison;
-      h.manaTurn = (h.manaTurn || 0) + m; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + m); floatText(h, `Heart of Venom! +${m} Energy`, 'crit-f'); drawCards(h, m);
+      const mc = m * bcp(h, 'heartVenom'); h.manaTurn = (h.manaTurn || 0) + mc; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + mc); floatText(h, `Heart of Venom! +${mc} Energy`, 'crit-f'); drawCards(h, mc);
     }
   }
   updateUnit(h);
@@ -12539,7 +12556,7 @@ async function startTeamTurn(){
     if(h.status.fortify) gainBlock(h, h.status.fortify);              // Buff: Iron Will
     if(h.status.toughen) applyStatus(h, 'guard', h.status.toughen);    // Buff: Safety Net / Come At Me
     h.guardLock = false;                                               // Unbreakable Will+: endet mit dem nächsten eigenen Zug
-    if(h.status.pyramid){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 1); floatText(h, '+1 Energy', 'blk'); alive().forEach(e => applyStatus(e, 'owed', 5)); updateUnit(h); }   // Pyramid Scheme
+    if(h.status.pyramid){ const c = bcp(h, 'pyramid'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); floatText(h, `+${c} Energy`, 'blk'); alive().forEach(e => applyStatus(e, 'owed', 5 * c)); updateUnit(h); }   // Pyramid Scheme
     if(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;          // Corrupted Mind: Zug verloren
     if(S.round === 1){ const pc = h.draw.findIndex(c => CARDS[c.key].punchCard); if(pc >= 0) h.draw.push(h.draw.splice(pc, 1)[0]); }   // Knockout Punch startet auf der Hand
     if(S.round === 1) h.openDraw = true;                              // Starthand: Delayed-Karten werden übersprungen
@@ -12551,7 +12568,7 @@ async function startTeamTurn(){
     gainBlock(h, g.blk || 6, true); living().filter(x => x !== h).forEach(x => gainBlock(x, g.blkO || 2, true)); }
   for(const h of living()) if(h.status.soulAnvil){                     // Soul Anvil: ein Verbündeter bekommt ein Geschenk
     const allies = living().filter(x => x !== h); const t = allies.length ? allies[Math.floor(rng() * allies.length)] : h;
-    craftCards(h, {kind:'gift', n:1, to:'target'}, t);
+    craftCards(h, {kind:'gift', n:bcp(h, 'soulAnvil'), to:'target'}, t);
   }
   for(const h of living()) if(h.spec === 'knockout') await checkPunch(h);
   if(!alive().length){ S.phase = 'won'; await sleep(500); return victory(); }
@@ -12779,7 +12796,7 @@ async function enemyTurn(){ if(PREVIEW) return; plTeamTurnEnd();
     if(e.dead) continue;
     await sleep(200);
     if(e.status.burn){                                   // Burn: zu Beginn des Gegnerzugs
-      S.actor = dotOwner(e, 'burn'); S.dotTick = true; loseHP(e, m2BurnTick(e), 'burn-f'); S.dotTick = false; S.actor = null; if(m2BurnKeeps()) e.status.burn += 2; else e.status.burn--; updateUnit(e); await sleep(350);
+      S.actor = dotOwner(e, 'burn'); S.dotTick = true; loseHP(e, m2BurnTick(e), 'burn-f'); S.dotTick = false; S.actor = null; if(m2BurnKeeps()) e.status.burn += 2 * living().reduce((a, u) => a + bcp(u, 'eternalFlame'), 0); else e.status.burn--; updateUnit(e); await sleep(350);
       if(e.hp <= 0){ killEnemy(e); await sleep(300); continue; }
       if(e.boss) await checkBossPhase(e);
     }
@@ -15887,7 +15904,8 @@ function postFlow(){
   if(S.phase === 'event') return showEvent();
   if(S.phase === 'deeper') return showDeeperChoice();
   if(S.phase !== 'post') return;
-  const id = S.party.find(x => mine(x) && S.post[x] && !S.post[x].ready);
+  const pick = S.postPick && mine(S.postPick) && S.post[S.postPick] && !S.post[S.postPick].ready ? S.postPick : null;
+  const id = pick || S.party.find(x => mine(x) && S.post[x] && !S.post[x].ready);
   if(!id){
     S.uiHero = null;
     hideAllScreens();
@@ -16346,8 +16364,18 @@ function gxUpgradeFx(oldEl, getNew){
       sp.animate([{transform:'translate(0,0) scale(1)', opacity:1}, {transform:`translate(${gx * .65}px,${gy * .65}px) scale(.9)`, opacity:1, offset:.45}, {transform:`translate(${gx}px,${gy + 110}px) scale(.2)`, opacity:0}],
         {duration:(450 + Math.random() * 450) * k, easing:'cubic-bezier(.15,.6,.5,1)', fill:'forwards'}); }
   };
-  const swap = ne => { try { AUDIO.sfx('upgraded'); } catch(e){} st.replaceChild(ne, st.firstChild);
-    st.style.filter = '';
+  const swap = ne => { try { AUDIO.sfx('upgraded'); AUDIO.sfx('upwhoosh'); } catch(e){}
+    const old = st.firstChild; st.style.filter = '';
+    ne.style.position = 'absolute'; ne.style.left = '0'; ne.style.top = '0'; ne.style.margin = '0'; st.appendChild(ne);   // neue Karte liegt auf der alten …
+    const rv = ne.animate([{clipPath:'circle(0% at 50% 50%)'}, {clipPath:'circle(75% at 50% 50%)'}], {duration:520 * k, easing:'cubic-bezier(.3,.6,.4,1)', fill:'forwards'});   // … und wird von der Welle aufgedeckt
+    rv.onfinish = () => { if(old && old.parentNode === st) old.remove(); ne.style.position = ''; ne.style.left = ''; ne.style.top = ''; ne.style.margin = ''; try { rv.cancel(); } catch(e){} ne.style.clipPath = ''; };
+    const cr = st.getBoundingClientRect();
+    for(let j = 0; j < 2; j++){                                          // helle Welle: kartenförmiger Lichtrand, der nach außen läuft
+      const wv = document.createElement('i'); wv.className = 'gxup-wave'; wv.style.cssText = `left:${cr.left + cr.width / 2}px;top:${cr.top + cr.height / 2}px;width:${cr.width}px;height:${cr.height}px`; L.appendChild(wv);
+      wv.animate([{opacity:0, transform:'translate(-50%,-50%) scale(.35)'}, {opacity:1, transform:'translate(-50%,-50%) scale(.75)', offset:.25}, {opacity:0, transform:`translate(-50%,-50%) scale(${j ? 2.1 : 1.6})`}],
+        {duration:(j ? 900 : 650) * k, delay:j * 90 * k, easing:'cubic-bezier(.15,.65,.35,1)', fill:'both'}); }
+    const fl = document.createElement('i'); fl.className = 'gxup-waveflash'; fl.style.cssText = `left:${cr.left + cr.width / 2}px;top:${cr.top + cr.height / 2}px`; L.appendChild(fl);
+    fl.animate([{opacity:0, transform:'translate(-50%,-50%) scale(.2)'}, {opacity:.95, transform:'translate(-50%,-50%) scale(1)', offset:.18}, {opacity:0, transform:'translate(-50%,-50%) scale(2.6)'}], {duration:700 * k, easing:'ease-out', fill:'forwards'});
     ne.animate([{filter:'brightness(3.5) saturate(0)'}, {filter:'brightness(1.5)', offset:.35}, {filter:'none'}], {duration:800 * k});
     st.animate([{filter:'drop-shadow(0 0 0 rgba(255,207,74,0))'}, {filter:'drop-shadow(0 0 34px rgba(255,207,74,1))', offset:.3}, {filter:'drop-shadow(0 0 10px rgba(255,207,74,.5))'}], {duration:1100 * k, fill:'forwards'});
     const w = document.createElement('i'); w.className = 'gx-wipe'; w.innerHTML = '<b></b>'; ne.appendChild(w);
@@ -17569,7 +17597,8 @@ const CAMP_FIRE = () => {
 function campHeroHTML(x, cur){
   const p = S.post[x.id] || {}, f = x.hp / x.maxHp;
   const st = p.restDone ? 'Rested' : p.upgradeDone ? 'Upgraded' : p.unsocketDone ? 'Unsocketed' : p.campDone ? 'Done' : '';
-  return `<div class="cpx-hero${cur ? ' cur' : ''}${mine(x.id) ? '' : ' other'}">
+  const sw = !cur && mine(x.id) && S.post[x.id] && S.post[x.id].kind === 'camp' && !S.post[x.id].campDone && !S.post[x.id].ready;
+  return `<div class="cpx-hero${cur ? ' cur' : ''}${mine(x.id) ? '' : ' other'}${sw ? ' sw' : ''}" data-hid="${x.id}"${sw ? ` data-tip="Switch to ${x.name}"` : ''}>
     <div class="cpx-fig">${heroPortrait(x.id, 124, true)}</div>
     <div class="cpx-tag"><b>${x.name}</b><span style="color:${hpCol(f)}">${x.hp}/${x.maxHp} HP</span>${st ? `<span class="cpx-done">✓ ${st}</span>` : ''}</div></div>`;
 }
@@ -17598,7 +17627,8 @@ function showCamp(h, p){
       <button class="campopt" id="campGem" ${anyGems && !chosen ? '' : 'disabled'}><div class="ci">${gemSVG({type:'damage', tier:3}, 56)}</div><b>Unsocket</b><span>Take one gem out of a card<br><em>${note(p.unsocketDone, anyGems ? 'It goes back into the bag' : 'No socketed gems')}</em></span></button>
       <button class="campopt" id="campUp" ${anyUp && !chosen ? '' : 'disabled'}><div class="ci">${SVG.anvil || SVG.hammer || gemSVG({type:'protection', tier:5}, 56)}</div><b>Upgrade</b><span>Upgrade one card<br><em>${note(p.upgradeDone, anyUp ? '' : 'Nothing to upgrade')}</em></span></button>
     </div></div>`;
-  $('#campLeave').onclick = () => { if(busy()) return; dispatch({t:'campdone', h:h.id}); };
+  $('#campLeave').onclick = () => { if(busy()) return; S.postPick = null; dispatch({t:'campdone', h:h.id}); };
+  sc.querySelectorAll('.cpx-hero.sw').forEach(el => el.onclick = () => { if(busy()) return; S.postPick = el.dataset.hid; hideKeywords && hideKeywords(); postFlow(); });
   $('#campRest').onclick = () => { if(chosen || busy()) return; try { if(!PREVIEW) AUDIO.sfx('rest'); } catch(e){} dispatch({t:'rest', h:h.id}); };
   $('#campGem').onclick = () => { if(!anyGems || chosen) return; p.campChoice = 'unsocket'; roomScreen.classList.remove('show'); showGemScreen(h, p, 'unsocket'); };
   $('#campUp').onclick = () => { if(!anyUp || chosen) return; showCampUpgrade(h, p); };
@@ -18286,7 +18316,7 @@ const AUDIO = (() => {
       if(o.hero){ const og = decayEnv(c, t + 0.01, 0.003, 0.08, 0.2), oo = osc(c, 'triangle', rnd(220, 260), t, t + 0.3); oo.frequency.exponentialRampToValueAtTime(140, t + 0.2); oo.connect(og); og.connect(g.sfx); }
     },
     hammer(c, g, t, o = {}){                             // Schmiedehammer auf Amboss: Klang (unharmonische Teiltöne) + dumpfer Schlag + Klick
-      const big = o.n === 2, p = rnd(0.97, 1.03) * (1 + (o.n || 0) * 0.03);
+      const big = o.n === 2, p = [1, 1.12, 1.26][o.n || 0] || 1;
       [[1, 0.5, 1.1], [2.76, 0.32, 0.8], [5.4, 0.2, 0.55], [8.93, 0.12, 0.35], [13.3, 0.06, 0.22]].forEach(([r, a, d]) => {
         const og = decayEnv(c, t, 0.001, a * (big ? 0.42 : 0.3), d * (big ? 1.4 : 1)); osc(c, 'sine', 560 * r * p, t, t + 2).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); });
       const th = osc(c, 'sine', 120, t, t + 0.4); th.frequency.exponentialRampToValueAtTime(45, t + 0.14);
@@ -18301,6 +18331,17 @@ const AUDIO = (() => {
       const d = o.d || 0.35, n = noiseSrc(c, t, t + d + 0.1), x = bp(c, 500, 1.2), ga = gainEnv(c, t, d * 0.45, (o.v || 0.25), d * 0.5, d * 0.5);
       x.frequency.setValueAtTime(o.down ? 2600 : 400, t); x.frequency.exponentialRampToValueAtTime(o.down ? 300 : 2400, t + d);
       n.connect(x); x.connect(ga); ga.connect(g.sfx);
+    },
+    upwhoosh(c, g, t){
+      const d = 0.62;
+      const n = noiseSrc(c, t, t + d + 0.25), x = bp(c, 260, 0.9), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2600;
+      x.frequency.setValueAtTime(260, t); x.frequency.exponentialRampToValueAtTime(1700, t + d * 0.55); x.frequency.exponentialRampToValueAtTime(900, t + d);
+      const ga = c.createGain(); ga.gain.setValueAtTime(0.0001, t); ga.gain.exponentialRampToValueAtTime(0.45, t + d * 0.42); ga.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.2);
+      n.connect(x); x.connect(lp); lp.connect(ga); ga.connect(g.sfx);
+      const n2 = noiseSrc(c, t + 0.05, t + d), x2 = bp(c, 600, 2.2), g2 = c.createGain(); g2.gain.setValueAtTime(0.0001, t + 0.05); g2.gain.exponentialRampToValueAtTime(0.12, t + d * 0.45); g2.gain.exponentialRampToValueAtTime(0.0001, t + d);
+      x2.frequency.setValueAtTime(600, t + 0.05); x2.frequency.exponentialRampToValueAtTime(2200, t + d * 0.5); n2.connect(x2); x2.connect(g2); g2.connect(g.sfx);   // zweite, hellere Luftschicht
+      [[392, .05], [587, .035], [784, .02]].forEach(([f, a], i) => { const og = c.createGain(); const t0 = t + d * 0.38 + i * 0.03;   // warmer „Aufblüh“-Akkord unter dem Woosh
+        og.gain.setValueAtTime(0.0001, t0); og.gain.exponentialRampToValueAtTime(a, t0 + 0.06); og.gain.exponentialRampToValueAtTime(0.0001, t0 + 0.9); osc(c, 'triangle', f, t0, t0 + 1).connect(og); og.connect(g.sfx); });
     },
     coinclink(c, g, t, o = {}){                          // eine Münze klimpert (kurz, metallisch, nicht glockig)
       const one = (t0, f, v) => {
@@ -18675,7 +18716,7 @@ const AUDIO = (() => {
     if(kind === 'hit'){ if(t - lastHitT < 0.045) return; lastHitT = t; }
     if(kind === 'coin'){ if(t - (last.coinT || 0) < 0.04) return; last.coinT = t; }
     if(kind === 'heal' || kind === 'block' || kind === 'click' || kind === 'death'){ if(t - (last[kind + 'T'] || 0) < (kind === 'click' ? 0.05 : 0.12)) return; last[kind + 'T'] = t; }
-    const c = A.ctx, cents = (Math.random() * 2 - 1) * 85, made = [], mk0 = c.createOscillator, mk1 = c.createBufferSource;
+    const c = A.ctx, cents = kind === 'hammer' ? 0 : (Math.random() * 2 - 1) * 85, made = [], mk0 = c.createOscillator, mk1 = c.createBufferSource;
     const bus = c.createGain(), lpf = c.createBiquadFilter(), pk = c.createBiquadFilter();
     bus.gain.value = (0.9 + Math.random() * 0.2) * (kind === 'card' && opt === 'attack' ? 0.55 : 1) * sfxGain(kind, opt);   // Karte + gleich folgender Angriff: Karte leiser
     lpf.type = 'lowpass'; lpf.frequency.value = kind === 'coinclink' ? 4200 : 3600; lpf.Q.value = .4; pk.type = 'peaking'; pk.frequency.value = 3000; pk.Q.value = .9; pk.gain.value = -6;
