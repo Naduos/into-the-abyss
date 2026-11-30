@@ -2294,6 +2294,12 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 @keyframes cpxGlow{0%,100%{box-shadow:0 0 22px rgba(255,140,40,.22),0 8px 20px rgba(0,0,0,.55)}50%{box-shadow:0 0 36px rgba(255,150,50,.42),0 8px 20px rgba(0,0,0,.55)}}
 @keyframes cpxFlick{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.25);opacity:1}}
 .cpx-wait .cpx-hero.other{opacity:1}
+.c3sum{position:absolute;left:50%;bottom:-6px;width:150px;height:44px;pointer-events:none;z-index:-1;transform-origin:50% 50%}
+.c3sum-glow{position:absolute;inset:0;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 75%,#fff) 0%,color-mix(in srgb,var(--c) 55%,transparent) 45%,transparent 100%);filter:blur(2px)}
+.c3sum-ring{position:absolute;inset:0;width:100%;height:100%;overflow:visible;animation:c3sumSpin 1.2s linear infinite}
+@keyframes c3sumSpin{to{transform:rotate(0) scaleX(1);stroke-dashoffset:-48}}
+.c3sum-ring ellipse{animation:c3sumDash 1.1s linear infinite}
+@keyframes c3sumDash{to{stroke-dashoffset:-36}}
 </style></head>
 <body>
 <div id="stage">
@@ -5229,7 +5235,7 @@ const SERVANTS = {
   spawn:    {name:'Drowned Spawn',    depth:2,  atk:7,  upAtk:9,  text:'At the end of your turn: hits a random enemy for {a}.'},
   guardian: {name:'Abyssal Guardian', depth:4,  atk:0,  blk:6, blkO:2, upBlk:8, upBlkO:3, text:'At the start of your turn: you gain {b} Block, all other heroes {o} Block.'},
   leviathan:{name:'Leviathan',        depth:8,  atk:14, upAtk:18, aoe:true, text:'At the end of your turn: hits ALL enemies for {a} and gives you 1 Depth.'},
-  sleeper:  {name:'The Sleeping One', depth:10, atk:20, upAtk:25, aoe:true, text:'At the end of your turn: hits ALL enemies for {a}.'},
+  sleeper:  {name:'The Sleeping One', depth:10, atk:10, upAtk:13, aoe:true, hits:2, text:'At the end of your turn: hits ALL enemies twice for {a}.'},
   assassin: {name:'Abyssal Assassin', depth:4,  atk:10, upAtk:13, back:true, text:'At the end of your turn: Back Attack for {a}.'},
   exploder: {name:'Abyssal Exploder', depth:4,  atk:24, upAtk:30, fuse:2, text:'After 2 of your turns: explodes for {a} damage to ALL enemies, then it is gone.'},
   healer:   {name:'Abyssal Healer',   depth:3,  atk:2,  upAtk:3,  heal:true, text:'At the end of your turn: heals the hero with the lowest HP for {a}.'},
@@ -5405,7 +5411,7 @@ Object.assign(STATUS, {
   commander:    {icon:'commanderIcon', tip:n => `Abyssal Commander (buff): every Servant he summons gains +${n} attack.`},
   mutation:     {icon:'mutationIcon', tip:n => `Abyssal Mutation (buff): whenever a Servant attacks, it gains +${n} attack. Servants with 20+ attack attack twice at the end of his turn.`},
   heartabyss:   {icon:'heartabyssIcon', tip:() => `Heart of the Abyss (buff): whenever a Drowned Spawn attacks, it also deals 50% of its attack to ALL enemies.`},
-  awakening:    {icon:'awakeningIcon', tip:n => `The Awakening (buff): at 20 Depth he spends all of it and The Sleeping One appears for free (${n} damage to ALL enemies at the end of his turn).`},
+  awakening:    {icon:'awakeningIcon', tip:n => `The Awakening (buff): at 20 Depth he spends all of it and The Sleeping One appears for free (2× ${n} damage to ALL enemies at the end of his turn).`},
   deepmark:     {icon:'deepmarkIcon', tip:n => `Mark of the Deep (buff): whenever he gains Corruption, he gains ${n} Block.`},
   binding:      {icon:'bindingIcon', tip:n => `Abyssal Binding (buff): whenever his Sanity hits 0, he gains ${n} Block.`},
   restraint:    {icon:'restraintIcon', tip:n => `Eldritch Restraint (buff): whenever his Sanity hits 0, he gains ${n} Power.`},
@@ -5657,7 +5663,7 @@ async function servantsActInner(h, now = false){                     // now = so
     const times = (!now && h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) * c3Cps(h, 'c3apex') : 0);  // Abyssal Mutation: ab 20 Angriff zweimal
     for(let k = 0; k < times && alive().length; k++){
       const dmg = Math.round(sv.atk * (1 + (sv.next || 0) / 100)); sv.next = 0;
-      if(d.aoe) for(const e of alive().slice()) svHit(h, sv, e, dmg);
+      if(d.aoe) for(let q = 0; q < (d.hits || 1) && alive().length; q++){ for(const e of alive().slice()) svHit(h, sv, e, dmg); if(q + 1 < (d.hits || 1)) await sleep(200); }
       else { const e = d.back ? alive()[alive().length - 1] : pick(alive()); svHit(h, sv, e, dmg); }
       if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg * .5 * c3Cps(h, 'heartabyss')); for(const e of alive().slice()) svHit(h, sv, e, sp); }   // Heart of the Abyss
       if(h.status.mutation){ sv.atk += h.status.mutation; floatText(h, `${d.name} +${h.status.mutation}`, 'gold-f'); }
@@ -7401,13 +7407,13 @@ addExpansion({
   hivefusion:     {name:'Hive Fusion',          rarity:'epic', spec:'tidecaller', cost:2, type:'skill', feed:4, fuse:8, up:{fuse:4}, upText:'+12 instead of +8'},
   maelstrom:      {name:'Maelstrom',            rarity:'epic', spec:'tidecaller', cost:4, type:'attack', dmg:6, hits:2, aoe:true, perServant:1, up:{dmg:2}, upText:'+2 damage'},
   pressurewave:   {name:'Pressure Wave',        rarity:'epic', spec:'tidecaller', cost:3, type:'attack', dmg:4, aoe:true, perDepth:1, up:{dmg:2}, upText:'+2 damage'},
-  awakening:      {name:'The Awakening',        rarity:'epic', spec:'tidecaller', cost:3, type:'buff', buff:{key:'awakening', n:20}, buffText:'At 20 Depth: spend it all and summon The Sleeping One (20 damage) for free.', buffTextUp:'At 20 Depth: spend it all and summon The Sleeping One (<b class="up">25</b> damage) for free.', up:{buffN:5}, upText:'The Sleeping One deals 25 damage'},
+  awakening:      {name:'The Awakening',        rarity:'epic', spec:'tidecaller', cost:3, type:'buff', buff:{key:'awakening', n:10}, buffText:'At 20 Depth: spend it all and summon The Sleeping One (2× 10 damage to ALL) for free.', buffTextUp:'At 20 Depth: spend it all and summon The Sleeping One (2× <b class="up">13</b> damage to ALL) for free.', up:{buffN:3}, upText:'The Sleeping One deals 2× 13 damage'},
   abysscommander: {name:'Abyssal Commander',    rarity:'epic', spec:'tidecaller', cost:3, type:'buff', buff:{key:'commander', n:3}, allAtk:3, buffText:'Servants you summon gain +3 attack.', up:{buffN:1, allAtk:1}, upText:'+4 attack instead of +3'},
   massfling:      {name:'Mass Fling',           rarity:'epic', spec:'tidecaller', cost:3, type:'attack', massFling:2, needServant:true, up:{massFling:0.5}, upText:'2.5× instead of 2×'},
   abyssmutation:  {name:'Abyssal Mutation',     rarity:'epic', spec:'tidecaller', cost:2, type:'buff', buff:{key:'mutation', n:2}, buffText:'Whenever a Servant attacks, it gains +2 attack. From 20 attack, it attacks twice.', up:{buffN:1}, upText:'+3 attack per attack'},
   endlessbrood:   {name:'Call the Endless Brood',rarity:'epic', spec:'tidecaller', cost:3, type:'skill', brood:{free:0}, up:{brood:{free:1}}, upText:'the first Spawn costs 0 Depth'},
   seacommander:   {name:'Commander of the Sea', rarity:'legendary', spec:'tidecaller', cost:4, type:'skill', exhaust:true, summonList:['assassin','exploder','healer','guardian','spawn'], up:{summonBonus:3}, upText:'all five gain +3 attack (Healer: heals +1)'},
-  summonsleeper:  {name:'The Sleeping One',     rarity:'legendary', spec:'tidecaller', cost:3, type:'skill', summon:'sleeper', up:{summonUp:true}, upText:'The Sleeping One deals 25 damage'},
+  summonsleeper:  {name:'The Sleeping One',     rarity:'legendary', spec:'tidecaller', cost:3, type:'skill', summon:'sleeper', up:{summonUp:true}, upText:'The Sleeping One deals 2× 13 damage'},
   tsunami:        {name:'Tsunami',              rarity:'legendary', spec:'tidecaller', cost:5, type:'attack', dmg:10, aoe:true, perDepth:3, exhaust:true, up:{dmg:2, perDepth:1}, upText:'+2 damage, +1 per Depth'},
   heartabyss:     {name:'Heart of the Abyss',   rarity:'legendary', spec:'tidecaller', cost:3, type:'buff', buff:{key:'heartabyss', n:1}, spawnAtk:3, buffText:'Drowned Spawns also deal 50% of their attack to ALL enemies.', up:{spawnAtk:2}, upText:'Spawns gain +5 attack'},
   ancientcommand: {name:'Ancient Command',      rarity:'legendary', spec:'tidecaller', cost:2, type:'skill', ancient:true, frenzyAll:75, depthGain:3, up:{frenzyAll:25, depthGain:1}, upText:'+100% instead of +75%, +1 Depth'},
@@ -9937,8 +9943,8 @@ const BIOME_ELITES = {
     ai:e => { if(e.turn % 4 === 3 && alive().length < 5) return {summon:'nightbat', block:10, name:'Bat Swarm'};
       return e.turn % 2 ? {atk:'normal', dmg:13, name:'Drain Bite'} : {atk:'aoe', dmg:4, hits:3, name:'Blood Feast'}; }},
   lichking:   {name:'Lich King', hp:90, art:'lich',
-    desc:'Curses your decks with Hex and strikes the weakest link.',
-    ai:e => [{hex:2, block:9, name:'Curse of Ages'}, {atk:'back', dmg:15, name:'Soul Spear'}, {atk:'aoe', dmg:7, weak:1, name:'Frost Nova'}][(e.turn - 1) % 3]},
+    desc:'Curses your decks with Hex and blasts your whole line with death magic.',
+    ai:e => [{hex:2, block:9, name:'Curse of Ages'}, {atk:'splash', dmg:11, name:'Soul Burst'}, {atk:'aoe', dmg:7, weak:1, name:'Frost Nova'}][(e.turn - 1) % 3]},
   necromancer:{name:'Necromancer', hp:84, art:'necromancer', passive:{summoner:1},
     desc:'Raises the dead. Kill him and his minions flee.',
     ai:e => { const m = alive().filter(o => o.minion).length;
@@ -9975,7 +9981,7 @@ const BIOME_ELITES = {
     ai:e => [{atk:'aoe', dmg:6, name:'Whirling Scimitars'}, {atk:'pierce', dmg:12, name:'Spine Lance'}, {atk:'front', dmg:7, hits:2, name:'Desert Fury'}][(e.turn - 1) % 3]},
   miragedjinn:{name:'Mirage Djinn', hp:84, passive:{phase:1}, art:{body:'djinn', pal:'mirage', scale:1.4},
     desc:'Phases in and out (Intangible every other round) and strikes from behind.',
-    ai:e => e.status.intangible ? [{atk:'back', dmg:13, name:'Mirage Strike'}, {atk:'aoe', dmg:7, name:'Sand Blast'}][(e.pAtk = (e.pAtk || 0) + 1) % 2] : {weak:1, brittle:1, block:8, name:'Sandstorm Curse'}},
+    ai:e => e.status.intangible ? [{atk:'back', dmg:18, name:'Mirage Strike'}, {atk:'aoe', dmg:6, hits:2, name:'Sand Blast'}][(e.pAtk = (e.pAtk || 0) + 1) % 2] : {atk:'splash', dmg:10, weak:1, brittle:1, block:6, name:'Sandstorm Curse'}},
 };
 const BIOME_BOSSES = {
   /* Wald: Gestaltwandler (Tierformen wie bisher) */
@@ -12491,8 +12497,9 @@ function rollIntent(e){
   if(it.blockAllies) it.blockAllies = Math.max(1, Math.round(it.blockAllies * e.mult * MV));
   if(it.healLow) it.healLow = Math.max(1, Math.round(it.healLow * e.mult * MV * ENEMY_HEAL_MULT));
   if(it.dmg && !e.boss && !e.elite && ['aoe', 'splash'].includes(atkOf(it))) it.dmg *= 0.9;   // Splash/Area normaler Gegner −10 %
-  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV));
-  if(it.block) it.block = Math.max(1, Math.round(it.block * e.mult * MV));
+  const MVk = e.key === 'boss' ? 1.15 : 1;                            // Malgrath, the Hollow King: +15 % Schaden und Block
+  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV * MVk));
+  if(it.block) it.block = Math.max(1, Math.round(it.block * e.mult * MV * MVk));
   if(it.aegis) it.aegis = Math.max(1, Math.round(it.aegis * e.mult * MV * ENEMY_HP_MULT * partyHpMult()));
   if(it.healAllies) it.healAllies = Math.round(it.healAllies * e.mult * MV * ENEMY_HEAL_MULT);
   if(it.healSelf) it.healSelf = Math.max(1, Math.round(it.healSelf * e.mult * MV * ENEMY_HEAL_MULT));
@@ -12624,7 +12631,7 @@ async function playCardInner(h, i, target){
   for(let r = 0; r < s.repeats; r++){
     if(h.dead || (!alive().length && (s.dmg || needsTarget(s)))) break;
     if(r > 0) await sleep(260);
-    if(enemyTarget && enemyTarget.dead) enemyTarget = alive().length ? pick(alive()) : null;
+    if(enemyTarget && enemyTarget.dead) enemyTarget = alive().length ? c3NextTgt(enemyTarget, alive()) : null;
     if(s.block){ gainBlock(recipient, s.block, true); await sleep(150); }
     if(s.blockAll) for(let r = 0; r < (s.dmg ? 1 : s.hits); r++){ living().forEach(x => gainBlock(x, s.blockAll, true)); await sleep(150); }   // Black Tide ab 50: zweimal Block
     if(s.thorns) applyStatus(recipient, 'thorns', s.thorns);
@@ -12648,7 +12655,7 @@ async function playCardInner(h, i, target){
         else {
           const AL = alive();
           const primary = s.ax && s.ax.c3 === 'portal' ? (k % 2 === 0 ? AL[0] : AL[AL.length - 1]) : s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]
-            : pre ? (pre[k] && !pre[k].dead ? pre[k] : pick(AL)) : (enemyTarget && !enemyTarget.dead ? enemyTarget : pick(AL));
+            : pre ? (pre[k] && !pre[k].dead ? pre[k] : c3NextTgt(pre[k], AL)) : (enemyTarget && !enemyTarget.dead ? enemyTarget : (enemyTarget = c3NextTgt(enemyTarget, AL)));
           if(s.atkType === 'pierce'){ const j = AL.indexOf(primary); group = [primary, ...(AL[j + 1] ? [AL[j + 1]] : [])]; }   // Piercing: dahinter halber Schaden
           else if(CARDS[c.key].atk === 'splash'){ const j = AL.indexOf(primary); group = [primary, AL[j - 1], AL[j + 1]].filter(Boolean); }   // Splash wie bei Gegnern: direkte Nachbarn
           else group = withNeighbors(primary, s.extra);
@@ -24385,6 +24392,8 @@ function c30BlockReason(h, s){
 { const _c30DP = krDescPost; krDescPost = function(c, s, d, L){ const r = _c30DP.apply(this, arguments);
     try { if(s.ax && s.ax.c30PermOnce) L.push('Only one permanent Imprint card per fight.'); } catch(e){}
     return r; }; }
+/* 30.11. spät: Tidecaller-Kosten */
+(() => { const C = CARDS; if(C.abyssmutation) C.abyssmutation.cost = 3; if(C.abysscommander) C.abysscommander.cost = 1; if(C.abyssinstinct) C.abyssinstinct.cost = 1; })();
 
 /* === Kartenänderungen 30.11. – Teil 2: neue Mechaniken (Trap, Static, Push, Radiance, Retain-Zähler, Sealed Veins,
        Pain Chain, Lifeline, Sigil, Soul Weapon, Reforge, Overheat, Daydream, Guardian of Sleep …) === */
@@ -25294,6 +25303,106 @@ setInterval(() => { try {
     const d = document.createElement('div'); d.innerHTML = campHeroHTML(x, el.classList.contains('cur'));
     const nt = d.querySelector('.cpx-tag'), ot = el.querySelector('.cpx-tag'); if(nt && ot && nt.innerHTML !== ot.innerHTML) ot.innerHTML = nt.innerHTML; });
 } catch(e){} }, 500);
+
+/* ===================== 30.11. spät ===================== */
+/* Mehrtreffer-Überlauf: nächster lebender Gegner dahinter, sonst davor */
+function c3NextTgt(d, AL){
+  AL = AL || alive(); if(!AL.length) return null; if(!d) return pick(AL);
+  const i = S.enemies.indexOf(d); if(i < 0) return pick(AL);
+  for(let j = i + 1; j < S.enemies.length; j++) if(!S.enemies[j].dead && AL.includes(S.enemies[j])) return S.enemies[j];
+  for(let j = i - 1; j >= 0; j--) if(!S.enemies[j].dead && AL.includes(S.enemies[j])) return S.enemies[j];
+  return pick(AL);
+}
+
+/* Boss-Ketten: erreicht ein Angriff eine Kette, stoppt der GESAMTE restliche Schaden dieser Karte dort.
+   Danach bekommt der Boss 20 % seiner Max-HP als Block (bei jeder Kette). */
+let C3_ACT = 0, C3_ACTN = 0;
+let c3ActNow = () => C3_ACT || null;
+function c3BossShield(t){ const n = Math.round(t.maxHp * 0.2); t.block = (t.block || 0) + n; if(!PREVIEW){ updateUnit(t); try { retrigger(t.el, 'blockup'); } catch(e){} try { AUDIO.sfx('block'); } catch(e){} } }
+{ const wrap = fn => function(t, amount){
+    if(!t || t.hero || !c3BossThr(t)) return fn.apply(this, arguments);
+    const act = c3ActNow();
+    if(act && t._bsLockAct === act){                                   // Kette in dieser Aktion schon erreicht: kein weiterer Schaden
+      const hp = t.hp, bl = t.block, ag = t.status && t.status.aegis;
+      const r = fn.call(this, t, 0, ...[].slice.call(arguments, 2));
+      t.hp = hp; t.block = bl; if(ag) t.status.aegis = ag; return 0 * (r || 0);
+    }
+    const cap = c3BossCapHp(t);
+    const r = fn.apply(this, arguments);
+    if(cap != null && !t.dead && t.hp <= cap){                          // Kette erreicht
+      if(act) t._bsLockAct = act;
+      if(act && C3_ACT === act) t._bsShieldPend = (t._bsShieldPend || 0) + 1; else c3BossShield(t);
+    }
+    return r; };
+  dealDamage = wrap(dealDamage); loseHP = wrap(loseHP); }
+function c3ActEnd(id){
+  for(const e of S.enemies || []) if(e._bsLockAct === id){ delete e._bsLockAct; const n = e._bsShieldPend || 0; delete e._bsShieldPend; if(!e.dead) for(let k = 0; k < n; k++) c3BossShield(e); }
+}
+{ const _pc = playCard; playCard = async function(){
+    const outer = !C3_ACT; if(outer) C3_ACT = ++C3_ACTN;
+    const id = C3_ACT;
+    try { return await _pc.apply(this, arguments); }
+    finally { if(outer){ C3_ACT = 0; c3ActEnd(id); } } }; }
+
+/* Tidecaller: Schaden-Buffs (Might, Star Power …) wirken zu 50 % auf jeden Diener-Treffer */
+function c3SvBuff(h){ if(!h || h.spec !== 'tidecaller') return 0; const st = h.status || {};
+  let b = (st.might || 0); try { b += sgStarBonus(h) || 0; } catch(e){}
+  return Math.floor(b / 2); }
+{ const _sv = svHit; svHit = function(h, sv, e, dmg){ const b = dmg > 0 ? c3SvBuff(h) : 0; return _sv.call(this, h, sv, e, dmg + b); }; }
+try { const sp = SPECS.eldritch.find(x => x.id === 'tidecaller'); if(sp && !/50%/.test(sp.passive)) sp.passive += '<br>Damage buffs on you (Might, Star Power …) also boost every Servant hit by 50% of their value (rounded down).'; } catch(e){}
+
+/* Beschwören: Portal am neuen Platz, Gegner rücken weich zur Seite */
+{ const _sm = summonMinion; summonMinion = async function(leader, kind){
+    if(PREVIEW || gxOff() || FASTFWD) return _sm.apply(this, arguments);
+    const side = document.getElementById('enemySide'); if(!side) return _sm.apply(this, arguments);
+    const kids0 = [...side.children], off0 = new Map(kids0.map(x => [x, x.offsetLeft])), z0 = parseFloat(side.style.scale) || 1;
+    const p = _sm.apply(this, arguments);                                    // fügt synchron ein, wartet dann
+    const nu = [...side.children].find(x => !off0.has(x));
+    if(!nu) return p;
+    nu.classList.remove('summoned');
+    try { fitEnemySide(); } catch(e){}
+    const z1 = parseFloat(side.style.scale) || 1, D = 620, EZ = 'cubic-bezier(.33,.9,.32,1)';
+    if(Math.abs(z1 - z0) > .001) side.animate([{scale:String(z0)}, {scale:String(z1)}], {duration:D, easing:EZ});
+    for(const x of kids0){ if(!x.isConnected) continue; const dx = off0.get(x) - x.offsetLeft; if(Math.abs(dx) < 1) continue;
+      x.animate([{translate:`${dx}px 0`}, {translate:'0 0'}], {duration:D, easing:EZ}); }
+    const col = (C3_BOSS_COL[leader && leader.key] || ['#b47cff'])[0];
+    const sp = nu.querySelector('.sprite');
+    const pt = document.createElement('div'); pt.className = 'c3sum'; pt.style.setProperty('--c', col);
+    pt.innerHTML = `<div class="c3sum-glow"></div><svg class="c3sum-ring" viewBox="0 0 120 40"><ellipse cx="60" cy="20" rx="56" ry="17" fill="none" stroke="${col}" stroke-width="2.4" stroke-dasharray="7 5"/><ellipse cx="60" cy="20" rx="42" ry="12" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="1.2" stroke-dasharray="2 6"/></svg>`;
+    (sp || nu).appendChild(pt);
+    pt.animate([{transform:'translateX(-50%) scale(0,.2)', opacity:0}, {transform:'translateX(-50%) scale(1.1,1)', opacity:1, offset:.18}, {transform:'translateX(-50%) scale(1,1)', opacity:1, offset:.75}, {transform:'translateX(-50%) scale(.2,.15)', opacity:0}], {duration:1250, easing:'ease-out', fill:'forwards'});
+    setTimeout(() => pt.remove(), 1300);
+    const svg = sp && sp.querySelector(':scope > svg');
+    if(svg){ const hh = svg.getBoundingClientRect().height / (parseFloat(side.style.scale) || 1) || 120;   // steigt aus dem Portal: was unter dem Boden ist, bleibt verborgen
+      svg.animate([{clipPath:`inset(-60% -60% ${hh}px -60%)`, transform:`translateY(${hh}px)`, filter:`brightness(2.2) drop-shadow(0 0 14px ${col})`},
+        {clipPath:`inset(-60% -60% ${hh * .12}px -60%)`, transform:`translateY(${hh * .12}px)`, filter:`brightness(1.5) drop-shadow(0 0 10px ${col})`, offset:.7},
+        {clipPath:'inset(-60% -60% 0px -60%)', transform:'translateY(0)', filter:'none'}], {duration:820, delay:200, easing:'cubic-bezier(.3,.75,.35,1)', fill:'backwards'}); }
+    [...nu.children].filter(x => x !== sp).forEach(x => x.animate([{opacity:0}, {opacity:1}], {duration:320, delay:600, fill:'backwards'}));
+    if(leader && leader.el){ const ls = leader.el.querySelector('.sprite'); if(ls) ls.animate([{filter:'none'}, {filter:`brightness(1.5) drop-shadow(0 0 12px ${col})`, offset:.35}, {filter:'none'}], {duration:700}); }
+    setTimeout(() => { try { const r = (sp || nu).getBoundingClientRect(); krSpark(r.left + r.width / 2, r.bottom - 8, [col, '#ffffff', col], 14, {spread:1.2, dir:-Math.PI / 2, dist:70, sz:2.6, grav:-2, dur:900}); } catch(e){} }, 220);
+    try { AUDIO.sfx('whoosh', {d:.5, v:.16}); } catch(e){}
+    await p; await sleep(650);
+  }; }
+/* 30.11. nachts */
+/* Requiem: jede Kopie über den Radius-Edelstein rettet einen weiteren Helden */
+{ const _pc = playCard; playCard = async function(h, i){
+    const c = h && h.hand && h.hand[i]; let s = null; try { s = c ? stats(c) : null; } catch(e){}
+    const r = await _pc.apply(this, arguments);
+    try { if(s && s.ax && s.ax.sgRequiem && S.sgRequiem && S.sgRequiem.round === S.round) S.sgRequiem.left = 1 + (s.extra || 0); } catch(e){}
+    return r; }; }
+{ const _ss = sgSave; sgSave = function(t){
+    const R = S.sgRequiem, keep = R && R.round === S.round && (R.left || 1) > 1 && t && t.hero && t.hp <= 0 && !t.dead ? {...R, left:R.left - 1} : null;
+    const r = _ss.apply(this, arguments);
+    if(keep && !S.sgRequiem && t.hp > 0) S.sgRequiem = keep;              // noch eine Rettung übrig
+    return r; }; }
+/* Sandsturm-Affix: Diener-Treffer können auch verfehlen (Diener greifen immer im Namen ihres Helden an) */
+{ const _sv2 = svHit; svHit = function(h){ const a = S.actor; if(!a) S.actor = h; try { return _sv2.apply(this, arguments); } finally { S.actor = a; } }; }
+/* Fling: zählt alle Treffer des Dieners (The Sleeping One: 2 Treffer) */
+{ const _fl = flingServant; flingServant = function(h, sv, mult, enemy){ const n = (SERVANTS[sv.key] || {}).hits || 1; return _fl.call(this, h, sv, mult * n, enemy); }; }
+/* Boss-Ketten bei DoTs: erreicht Gift/Brand/Blutung eine Kette, bleibt in dieser Runde jeder weitere DoT-Schaden dort stehen */
+{ const _now = c3ActNow; c3ActNow = () => _now() || (S.dotTick ? 'dot' + S.round : null); }
+try { const _rt = CARDS.sgrequiem.txt; CARDS.sgrequiem.txt = function(s, x, b){ const L = _rt.apply(this, arguments); const n = 1 + ((s && s.extra) || 0);
+    return n > 1 ? L.map(t => t.replace('The next hero who would die this round survives', `The next ${n} heroes who would die this round survive`).replace(' survives with 1 HP and heals', ' survive with 1 HP and heal').replace('survive with 1 HP and heals', 'survive with 1 HP and heal')) : L; }; } catch(e){}
 
 /* === Kartenänderungen 30.11. – Teil 3: neue Karten (Schlüssel c3_…) === */
 const C3V = (x, b, k) => m2v(x[k], b(k));
