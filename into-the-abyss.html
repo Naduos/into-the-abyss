@@ -1676,6 +1676,17 @@ body.ontitle #hud{visibility:hidden}
 #playerSide .unit.player.active .sprite > svg{filter:drop-shadow(0 0 12px rgba(255,211,90,.75))}
 #playerSide .unit.player.peeked:not(.active) .sprite > svg{filter:drop-shadow(0 0 10px rgba(120,200,255,.85))}
 
+/* Gleichstand-Anzeige bei Abstimmungen */
+.ev2-tieing [data-v]{pointer-events:none}
+.ev2-tiewin{transform:scale(1.13)!important;z-index:3;position:relative;box-shadow:0 0 0 3px #ffd76a,0 0 30px #ffd76acc!important;filter:brightness(1.15)!important;animation:ev2TieWin .55s cubic-bezier(.3,1.6,.5,1);transition:none!important}
+.ev2-tielose{opacity:.38!important;filter:grayscale(.8)!important;transform:scale(.94)!important;transition:opacity .4s,filter .4s,transform .4s!important}
+@keyframes ev2TieWin{0%{transform:scale(1)}55%{transform:scale(1.2)}100%{transform:scale(1.13)}}
+.ev2-tiebanner{margin:14px auto 0;padding:8px 18px;width:max-content;max-width:90%;border-radius:10px;background:linear-gradient(180deg,#3a2c12,#22180a);border:1px solid #ffd76a;color:#f3e6c4;font-size:16px;box-shadow:0 0 18px #ffd76a55;animation:ev2TieBn .45s ease-out}
+.ev2-tiebanner span{color:#ffd76a;font-weight:700;letter-spacing:1px}
+.ev2-tiebanner b{color:#fff}
+.ev2-tiebanner small{display:block;text-align:center;color:#c9b88f;font-size:12px;margin-top:2px}
+@keyframes ev2TieBn{0%{opacity:0;transform:translateY(6px) scale(.9)}100%{opacity:1;transform:none}}
+
 /* ---- Events: Szene + Geschichte ---- */
 #roomScreen.event.evx{padding:0;overflow:hidden;background:#05030a;backdrop-filter:none;flex-direction:column;--ac:#ffcf6a}   /* sichtbar nur mit .show (sonst bleibt ein schwarzer Schirm stehen) */
 .evx-bg{position:absolute;inset:0;overflow:hidden}
@@ -2234,6 +2245,55 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 @keyframes bsTw{0%,74%{opacity:0;transform:scale(.2) rotate(0)}79%{opacity:1;transform:scale(1.25) rotate(45deg)}88%,100%{opacity:0;transform:scale(.3) rotate(90deg)}}
 .bschain .bsc.broke,.bschain .bsc.broke .bsc-sheen,.bschain .bsc.broke .bsc-tw{animation:none}
 .bschain .bsc.broke .bsc-tw{opacity:0}
+/* Reality-Distortion-Nightmare: Riss, Schockwelle, großer Schädel mit Kiefer */
+.nmrift{position:absolute;inset:0;pointer-events:none;z-index:25}
+.nr-tear{position:absolute;left:-14%;top:-8%;width:128%;height:112%;overflow:visible;filter:drop-shadow(0 0 6px #ff3aff) drop-shadow(0 0 14px #8a1aff);animation:nrTear 2.3s ease-out forwards}
+.nr-tear path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;stroke-dasharray:140;stroke-dashoffset:140;animation:nrDraw .32s .02s ease-out forwards}
+.nr-tear .nr-tb{stroke:#05000a}.nr-tear .nr-tc{stroke:#ffb0ff}
+@keyframes nrDraw{to{stroke-dashoffset:0}}
+@keyframes nrTear{0%{opacity:1}60%{opacity:1}100%{opacity:0}}
+.nr-ring{position:absolute;left:50%;top:50%;width:120px;height:120px;margin:-60px 0 0 -60px;border-radius:50%;border:4px solid #c83aff;box-shadow:0 0 18px #c83aff,inset 0 0 14px #ff2a8a;opacity:0;animation:nrRing .9s .25s ease-out forwards}
+.nr-ring.r2{border-color:#ff2a8a;animation-delay:.42s;border-width:2px}
+@keyframes nrRing{0%{opacity:0;transform:scale(.15)}12%{opacity:1}100%{opacity:0;transform:scale(2.6)}}
+.nr-skull{position:absolute;left:50%;top:-58px;width:186px;height:214px;margin-left:-93px;filter:drop-shadow(0 0 12px #b02aff) drop-shadow(0 0 30px #3a0050);animation:nrSkull 2.3s ease-out forwards}
+.nr-skull svg{display:block;width:100%;height:100%;overflow:visible}
+@keyframes nrSkull{0%{opacity:0;transform:translateY(40px) scale(.3)}12%{opacity:0;transform:translateY(40px) scale(.3)}24%{opacity:1;transform:translateY(-8px) scale(1.16)}
+  30%{transform:translate(-3px,0) scale(1)}33%{transform:translate(3px,0) scale(1.02)}36%{transform:translate(0,0) scale(1)}68%{opacity:1;transform:translateY(-6px) scale(1.03)}100%{opacity:0;transform:translateY(-54px) scale(1.3)}}
+.nr-skull .nr-jaw{animation:nrJaw 2.3s ease-out forwards}
+@keyframes nrJaw{0%,26%{transform:translateY(0)}36%{transform:translateY(11px)}44%{transform:translateY(9px)}58%{transform:translateY(12px)}78%{transform:translateY(2px)}100%{transform:translateY(0)}}
+.nr-skull .nr-maw{opacity:0;animation:nrMaw 2.3s ease-out forwards;transform-box:fill-box;transform-origin:center}
+@keyframes nrMaw{0%,26%{opacity:0;transform:scaleY(.3)}36%{opacity:1;transform:scaleY(1.5)}58%{opacity:.9;transform:scaleY(1.6)}80%{opacity:0;transform:scaleY(.4)}100%{opacity:0}}
+.nr-skull .nr-eye{opacity:0;animation:nrEye 2.3s ease-out forwards}
+@keyframes nrEye{0%,22%{opacity:0}28%{opacity:1}34%{opacity:.3}38%{opacity:1}70%{opacity:1}100%{opacity:0}}
+.nr-skull .nr-crk{stroke-dasharray:60;stroke-dashoffset:60;animation:nrDraw .3s .7s ease-out forwards;filter:drop-shadow(0 0 3px #d04aff)}
+.nr-skull .nr-smoke{opacity:0;transform-origin:59px 120px;animation:nmSmoke 2.1s .25s ease-out forwards}
+.nr-mote{position:absolute;left:50%;bottom:20%;width:9px;height:9px;margin-left:var(--x);border-radius:50%;background:#0a0410;box-shadow:0 0 7px #b02aff,0 0 2px #ff2a8a;opacity:0;animation:nrMote 1.5s var(--d) ease-out forwards}
+@keyframes nrMote{0%{opacity:0;transform:translateY(0) scale(.5)}20%{opacity:1}100%{opacity:0;transform:translateY(calc(-1 * var(--h))) scale(1.3)}}
+.nr-vign{position:fixed;inset:0;pointer-events:none;z-index:40;opacity:0;background:radial-gradient(circle at var(--x) var(--y),transparent 0,transparent 90px,#14001e88 230px,#050008cc 100%)}
+/* Guardian's Oath: transparentes Schild schwebt vor dem geschützten Helden */
+.sprite > .c3oshield{position:absolute;right:-18px;top:26%;width:54px;height:66px;pointer-events:none;z-index:6;opacity:.9;filter:drop-shadow(0 0 8px #ffe27a) drop-shadow(0 0 2px #fff6c8);animation:c3osIn .5s ease-out,c3osBob 3.2s ease-in-out .5s infinite}
+.sprite > .c3oshield svg{display:block;width:100%;height:100%}
+.sprite > .c3oshield.off{animation:c3osOut .4s ease-in forwards}
+.sprite > .c3oshield.hit svg{animation:c3osHit .45s ease-out}
+@keyframes c3osIn{0%{opacity:0;transform:scale(.4)}100%{opacity:1;transform:none}}
+@keyframes c3osOut{to{opacity:0;transform:scale(.6)}}
+@keyframes c3osBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes c3osHit{0%{filter:brightness(2.2) drop-shadow(0 0 10px #ffe27a)}100%{filter:none}}
+.gxl.gxup{pointer-events:auto}
+.evx-fight{position:relative}.evx-fight.mine,.evx-avote.mine{outline:2px dashed rgba(255,255,255,.55);outline-offset:4px}
+#enemySide,#playerSide{pointer-events:none}#enemySide > *,#playerSide > *{pointer-events:auto}
+.cpx-busy{display:block;margin-top:4px;padding:1px 8px;border-radius:9px;font-size:11px;color:#ffd9a0;background:rgba(60,35,15,.75);border:1px solid rgba(255,170,80,.35)}
+.cpx-busy i{font-style:normal;animation:cpxDot 1.4s infinite}.cpx-busy i:nth-child(2){animation-delay:.2s}.cpx-busy i:nth-child(3){animation-delay:.4s}
+.cpx-chill{position:absolute;left:50%;top:170px;transform:translateX(-50%);text-align:center;pointer-events:none;z-index:5}
+.cpx-chill-in{display:inline-flex;align-items:center;gap:10px;padding:16px 34px;border-radius:34px;background:linear-gradient(rgba(46,28,14,.88),rgba(22,13,7,.9));border:1px solid rgba(255,170,80,.45);box-shadow:0 0 28px rgba(255,140,40,.28),0 8px 20px rgba(0,0,0,.55);color:#ffe3b5;font-size:20px;animation:cpxGlow 3.2s ease-in-out infinite}
+.cpx-chill-in b{font-weight:600}
+.cpx-chill small{display:block;margin-top:8px;color:rgba(255,225,180,.7);font-size:12.5px;text-shadow:0 1px 3px #000}
+.cpx-ember{width:10px;height:10px;border-radius:50%;background:radial-gradient(#fff3b0,#ff9a2a 55%,#c2410c);box-shadow:0 0 10px #ff9a2a;animation:cpxFlick 1.1s ease-in-out infinite}
+.cpx-dots{display:inline-flex;gap:4px}.cpx-dots i{width:5px;height:5px;border-radius:50%;background:#ffcf8a;animation:cpxDot 1.4s infinite}.cpx-dots i:nth-child(2){animation-delay:.2s}.cpx-dots i:nth-child(3){animation-delay:.4s}
+@keyframes cpxDot{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes cpxGlow{0%,100%{box-shadow:0 0 22px rgba(255,140,40,.22),0 8px 20px rgba(0,0,0,.55)}50%{box-shadow:0 0 36px rgba(255,150,50,.42),0 8px 20px rgba(0,0,0,.55)}}
+@keyframes cpxFlick{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.25);opacity:1}}
+.cpx-wait .cpx-hero.other{opacity:1}
 </style></head>
 <body>
 <div id="stage">
@@ -3918,7 +3978,7 @@ function stats(c){
   }
   { const eh = clsHero('eldritch', c);                          // The Forbidden One: alle Karten des Eldritch Horror bekommen Vanish und +0,5 % Schaden je Corruption
     if(eh && eh.status && eh.status.forbidden && inCombat() && (eh.hand.includes(c) || eh.draw.includes(c) || eh.discard.includes(c) || (eh.vanished || []).includes(c))){
-      s.exhaust = true; if(s.dmg) s.dmg = Math.round(s.dmg * (1 + 0.005 * (eh.corruption || 0)));
+      s.exhaust = true; if(s.dmg) s.dmg = Math.round(s.dmg * (1 + 0.005 * bcp(eh, 'forbidden') * (eh.corruption || 0)));
     } }
   s.hits = Math.max(1, s.hits); s.sanityCost = Math.max(0, s.sanityCost);
   s.cost = Math.max(0, s.cost);
@@ -4197,7 +4257,7 @@ function cardDesc(c){
   }
   if(s.poisonDouble) L.push(s.ax && s.ax.pmult ? `Multiply the target's Poison by <b class="up">${s.ax.pmult}</b>, then it takes damage equal to its Poison.` : s.ax && s.ax.triple ? '<b class="up">Triple</b> the target\'s Poison, then it takes damage equal to its Poison.' : 'Double the target\'s Poison, then it takes damage equal to its Poison.');
   if(d.punchCard){
-    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy that dealt you the most damage${s.punchExtra ? `, and ${s.punchExtra} more enem${s.punchExtra > 1 ? 'ies' : 'y'} nearby` : ''}${s.punchRepeats > 1 ? `. Triggers ${s.punchRepeats}×` : ''}.${s.punchLeech ? ` Heal ${s.punchLeech} per hit.` : ''}`, 'Never drawn – it fires on its own. +1 Max HP per hit.');
+    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${s.punchExtra ? `, and ${s.punchExtra} more enem${s.punchExtra > 1 ? 'ies' : 'y'} nearby` : ''}${s.punchRepeats > 1 ? `. Triggers ${s.punchRepeats}×` : ''}.${s.punchLeech ? ` Heal ${s.punchLeech} per hit.` : ''}`, 'Never drawn – it fires on its own. +1 Max HP per hit.');
   }
   if(s.taunt) L.push('Taunt.');
   if(s.guard) L.push(`Gain <b>${s.guard}</b> Guard.`);
@@ -4328,6 +4388,7 @@ function cardDesc(c){
   if(d.cond && condText(d, s, true)) L.push(condText(d, s, true));         // vor den eigenen Effekten geprüft ("already")
   if(d.cond && condText(d, s, false)) L.push(condText(d, s, false));
   if(s.exhaust && d.type !== 'buff' && !c.tmp) L.push('<i class="dur">Once per fight.</i>');
+  if(s.carry) try { L.push(c3CarryLine(s).replace(/(\d+(?:–\d+)?)/g, '<b>$1</b>')); } catch(e){}
   if(d.type === 'buff' && !c.tmp) L.push('<b class="vanishkw">Vanish</b>');
   if(s.banish) L.push('Banish.');
   if(s.atkType && ATK_TYPES[s.atkType]) L.unshift(`${ATK_TYPES[s.atkType].name}.`);   // Angriffsart ganz vorne
@@ -4419,7 +4480,8 @@ function applySpecGem(s, type, t, f){                                // Speziali
     case 'summongem':  s.gemSummon = ['', '', 'spawn', 'guardian', 'leviathan', 'sleeper'][t]; s.gemSummonN = f; break;
   }
 }
-function canSocket(c, g){
+function canSocket(c, g){ const r0 = canSocket0(c, g); if(r0 && /^(Attacks only|No .* on this card)$/.test(r0) && c3CarryOk(c, g)) return ''; return r0; }
+function canSocket0(c, g){
   if(g.rune){
     const o = heroOfCard(c);
     if(!o || o.spec !== 'rift') return 'No Rune slot';
@@ -5407,7 +5469,7 @@ function loseSanity(h, n){
   floatText(h, `-${n} Sanity`, 'status-f');
   if(!inCombat() || h.dead) return lost;
   if(lost > 0 && h.status.voidembrace){
-    for(const e of alive().slice()){ dealDamage(e, h.status.voidembrace); if(e.hp <= 0) killEnemy(e); }
+    for(const e of alive().slice()){ c3CrRun(c3CrGet(h, 'voidembrace'), () => dealDamage(e, h.status.voidembrace)); if(e.hp <= 0) killEnemy(e); }
   }
   if(before > 0 && h.sanity === 0){
     if(h.status.binding) gainBlock(h, h.status.binding);
@@ -5526,7 +5588,7 @@ function nightmare(e){
   nightmareSkull(e);
   floatText(e, 'NIGHTMARE!', 'crit-f'); retrigger(e.el, 'hit');
   const nmPrev = S.actor, dw = heroList().find(x => x.spec === 'dreamweaver'); if(dw) S.actor = dw;   // Stats: Nightmare-Schaden zählt für den Dreamweaver
-  loseHP(e, Math.round(e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT) * (dreamEaterOn() ? 2 : 1) * (e.nmBoost || 1)), 'crit-f');
+  loseHP(e, Math.round(e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT) * c3DEMult() * (e.nmBoost || 1)), 'crit-f');
   S.actor = nmPrev;
   delete e.nmBoost;   // % der max. HP, ignoriert Block
   if(e.hp <= 0) killEnemy(e);
@@ -5592,12 +5654,12 @@ async function servantsActInner(h, now = false){                     // now = so
       await sleep(260); continue;
     }
     if(!sv.atk) continue;
-    const times = (!now && h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);  // Abyssal Mutation: ab 20 Angriff zweimal
+    const times = (!now && h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) * c3Cps(h, 'c3apex') : 0);  // Abyssal Mutation: ab 20 Angriff zweimal
     for(let k = 0; k < times && alive().length; k++){
       const dmg = Math.round(sv.atk * (1 + (sv.next || 0) / 100)); sv.next = 0;
       if(d.aoe) for(const e of alive().slice()) svHit(h, sv, e, dmg);
       else { const e = d.back ? alive()[alive().length - 1] : pick(alive()); svHit(h, sv, e, dmg); }
-      if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg / 2); for(const e of alive().slice()) svHit(h, sv, e, sp); }   // Heart of the Abyss
+      if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg * .5 * c3Cps(h, 'heartabyss')); for(const e of alive().slice()) svHit(h, sv, e, sp); }   // Heart of the Abyss
       if(h.status.mutation){ sv.atk += h.status.mutation; floatText(h, `${d.name} +${h.status.mutation}`, 'gold-f'); }
       await sleep(220);
     }
@@ -7988,7 +8050,7 @@ async function m2SpiritFx(h, k, times, up){                             // Etern
     if(k === 'deer'){ const t = living().slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if(t) m2Heal(h, t, V.heal); }
     if(k === 'raven'){ drawCards(h, V.draw); if(V.energy && i === times - 1){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + V.energy); floatText(h, `+${V.energy} Energy`, 'blk'); updateUnit(h); } }
     if(k === 'spider'){ const L = alive(); if(!L.length) break; const e = fewest(L).sort((a, b) => b.hp - a.hp)[0]; used.set(e, (used.get(e) || 0) + 1); applyStatus(e, 'poison', V.poison); }
-    if(h.status.spWolf && alive().length){ const e = pick(alive()); floatText(h, 'Spirit Wolf!', 'crit-f'); dealDamage(e, h.status.spWolf); if(e.hp <= 0) killEnemy(e); }   // zählt wie eine gespielte Spiritkarte
+    if(h.status.spWolf && alive().length){ const e = pick(alive()); floatText(h, 'Spirit Wolf!', 'crit-f'); c3CrRun(c3CrGet(h, 'spWolf'), () => dealDamage(e, h.status.spWolf)); if(e.hp <= 0) killEnemy(e); }   // zählt wie eine gespielte Spiritkarte
   }
 }
 function m2SpiritFxOld(h, k, times){
@@ -8061,7 +8123,7 @@ function m2OpenPick(h, kind, from){ if(h.dead) return; h.m2pick = {kind, from:fr
 function m2DoPick(h, v){
   const p = h.m2pick; if(!p) return; delete h.m2pick;
   const hi = histBegin(h, p.kind === 'halo' ? 'Fractured Halo' : 'Spirit choice', true);
-  if(p.kind === 'spirit' && M2_SPIRITS[v]){ m2SetSpirit(h, v); if(p.from === 'avatar' && (h.status.avatarWild || 0) >= 2) m2SpiritFx(h, v, 1); }
+  if(p.kind === 'spirit' && M2_SPIRITS[v]){ m2SetSpirit(h, v); if(p.from === 'avatar' && c3AvWildN(h) > 0) m2SpiritFx(h, v, c3AvWildN(h)); }
   if(p.kind === 'halo' && h.m2){ h.m2.haloThr = v === 'focused' ? 1 : 5; histNote(v === 'focused' ? 'Focused Wrath: 1 healing effect triggers Wrath' : 'Unstable Wrath: 5 healing effects trigger Wrath'); floatText(h, v === 'focused' ? 'Focused Wrath' : 'Unstable Wrath', 'crit-f'); if(h.m2.heals >= h.m2.haloThr) m2EnterWrath(h); }
   histEnd(hi); updateUnit(h); refreshUI(); m2ShowPick();
 }
@@ -8159,7 +8221,7 @@ async function m2Post(h, c, s, d, MX, target, recipient){
     for(const u of living()){ const n = (u.status.poison || 0) + (u.status.burn || 0); delete u.status.poison; delete u.status.burn; updateUnit(u); if(n){ floatText(u, `Purged ${n}`, 'heal-f'); m2Heal(h, u, n); } } }
   if(x.neuroP && tgt){ applyStatus(tgt, 'poison', x.neuroP); if((tgt.status.poison || 0) >= 10) m2Paralyze(tgt); }
   if(x.bloom && tgt && tgt.status.poison){ tgt.status.poison *= 2; floatText(tgt, 'Venom Bloom!', 'poison-f'); updateUnit(tgt); const v = Math.floor(tgt.status.poison / x.bloom); if(v) living().forEach(u => m2Heal(h, u, v)); }
-  if(d.spirit && h.status.spWolf && alive().length){ const e = pick(alive()); floatText(h, 'Spirit Wolf!', 'crit-f'); dealDamage(e, h.status.spWolf); if(e.hp <= 0) killEnemy(e); await sleep(200); }
+  if(d.spirit && h.status.spWolf && alive().length){ const e = pick(alive()); floatText(h, 'Spirit Wolf!', 'crit-f'); c3CrRun(c3CrGet(h, 'spWolf'), () => dealDamage(e, h.status.spWolf)); if(e.hp <= 0) killEnemy(e); await sleep(200); }
   if(h.spec === 'druid' && MX.sp0 === 'raven' && d.type === 'skill' && !M.ravenUsed && rng() < 1/3){ M.ravenUsed = 1; const n0 = h.hand.length; drawCards(h, 1); const rc = h.hand.length > n0 ? h.hand[h.hand.length - 1] : null; m2RavenFly(h, rc); try { if(!PREVIEW && !FASTFWD) AUDIO.sfx('caw'); } catch(e){} updateUnit(h); }
   if(h.status.feral && d.type === 'attack') gainBlock(h, h.status.feral);
   if(x.giftSpirit) m2GenSpirit(h, 1);
@@ -8764,7 +8826,7 @@ function krHp(t, before){
     plHpCross(h, p0, p1); glHpCross(h, p0, p1);
     if(p0 >= 25 && p1 < 25 && h.hp > 0 && !h.dead){
       h.kxTurn = h.kxTurn || {};
-      if(h.status.endlessfury && !h.kxTurn.efury){ h.kxTurn.efury = 1; const c = bcpi(h, 'endlessfury'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); if(!PREVIEW) floatText(h, `Endless Fury! +${c} Energy`, 'crit-f'); }
+      if(h.status.endlessfury && !h.kxTurn.efury){ h.kxTurn.efury = 1; const c = Math.max(1, ((h.bcl && h.bcl.endlessfury) || []).length); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); if(!PREVIEW) floatText(h, `Endless Fury! +${c} Energy`, 'crit-f'); }
       if(h.status.unstop && !h.kxTurn.unstop){ h.kxTurn.unstop = 1; const n = h.status.unstop; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); krNext(h, {dmg:4 + 4 * n}); if(!PREVIEW) floatText(h, `Unstoppable! +${n} Energy`, 'crit-f'); }
       if(h.status.lastDrop && !h.kxTurn.drop){ h.kxTurn.drop = 1; const L = h.status.lastDrop >= 2; delete h.status.bleed; if(!PREVIEW) floatText(h, 'The Last Drop!', 'crit-f');
         const c = bcp(h, 'lastDrop'), ci = Math.round(c); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + Math.round((L ? 3 : 2) * c)); setTimeout(() => { if(!h.dead) heal(h, Math.round((L ? 25 : 15) * c)); }, PREVIEW ? 0 : 200); if(PREVIEW) heal(h, Math.round((L ? 25 : 15) * c)); }
@@ -8870,7 +8932,7 @@ function krCleanse(h, n){                                               // n Deb
   if(!PREVIEW){ floatText(h, n > 1 ? `Cleansed ×${n}` : 'Cleansed', 'heal-f'); updateUnit(h); }
 }
 /* Schaden an Helden: Ironless Berserker */
-function krDrIn(t, amount){ return t.hero && t.status.ironless && amount > 0 ? Math.round(amount * (1 - t.status.ironless / 100)) : amount; }
+function krDrIn(t, amount){ return t.hero && t.status.ironless && amount > 0 ? Math.round(amount * (1 - Math.min(75, t.status.ironless) / 100)) : amount; }   // Ironless mehrfach: höchstens 75 %
 /* Heilung: Unquenchable Blood (keine Heilung von Verbündeten, eigene +%), Blood Reservoir (Überheilung → Block), Bleed stoppen */
 function krHealIn(t, amount){
   if(!t.hero || amount <= 0) return amount;
@@ -9045,9 +9107,9 @@ async function plPost(h, c, s, d, K){
   if(x.drAll) living().forEach(u => plDr(u, x.drAll));
   if(x.selfBlock) gainBlock(h, x.selfBlock, true);
   if(x.selfThorns) applyStatus(h, 'thorns', x.selfThorns);
-  if(x.cleanseTgt && HERO_DEBUFF_KEYS.some(k => (r.status[k] || 0) > 0)) krCleanse(r, x.cleanseTgt);
+  if(x.cleanseTgt) for(let i = 0; i < x.cleanseTgt; i++){ const ks = HERO_DEBUFF_KEYS.concat(['bleed']).filter(k => (r.status[k] || 0) > 0); if(!ks.length) break; const k = ks[Math.floor(rng() * ks.length)]; r.status[k]--; if(!r.status[k]) delete r.status[k]; updateUnit(r); }   // je Stapel ein zufälliger Debuff
   if(x.consumeThorns && h.status.thorns){ const left = Math.round(h.status.thorns * (100 - x.consumeThorns) / 100); if(left > 0) h.status.thorns = left; else delete h.status.thorns; if(!PREVIEW){ floatText(h, 'Thorns consumed', 'status-f'); updateUnit(h); } }
-  if(x.oath && r && r !== h){ r.kxOath = h.id; if(!PREVIEW){ floatText(r, "Guardian's Oath", 'blk'); try { plOathFx(h, r); } catch(e){} } }
+  if(x.oath && r && r !== h){ r.kxOath = h.id; if(!PREVIEW){ try { plOathFx(h, r); } catch(e){} updateUnit(r); } }
   else if(x.oath && !PREVIEW) floatText(h, 'Choose an ally', 'status-f');
   await glPost(h, c, s, d, K);
 }
@@ -9079,7 +9141,7 @@ function plOnHit(h, dealt, b0, e){
   if(dealt > 0) living().filter(x => x !== h && x.status.guardAvatar).forEach(x => applyStatus(x, 'thorns', bcpm(x, 'guardAvatar', (x.status.guardAvatar >= 2 ? 8 : 5))));
 }
 function plTurnStart(h){                                                // Dornen/Taunt zu Beginn des eigenen Zuges
-  if(!h.status.enduring) delete h.status.thorns; else if(h.status.thorns) h.status.thorns = Math.ceil(h.status.thorns * (h.status.enduring >= 2 ? .75 : .5));
+  if(!h.status.enduring) delete h.status.thorns; else if(h.status.thorns) h.status.thorns = Math.ceil(h.status.thorns * c3EndKeep(h));
   if(h.status.taunt){ h.status.taunt--; if(h.status.taunt <= 0){ delete h.status.taunt; delete h.status.vowHeal; delete h.status.bastionThorns; } }
   if(h.status.retInc && !h.dead) applyStatus(h, 'thorns', bcpm(h, 'retInc', (h.status.retInc >= 2 ? 7 : 5)));
 }
@@ -9110,7 +9172,7 @@ function plDescPost(c, s, d, L){
   if(x.blk5Bonus) L.push(cnd(!!H && H.block >= 5, `If you have at least 5 Block: +${v('blk5Bonus')} damage.`));
   if(x.removeBuff) L.push(x.removeBuff >= 99 ? 'Remove ALL buffs from the target.' : `Remove ${v('removeBuff')} buff${x.removeBuff > 1 ? 's' : ''} from the target.`);
   if(x.critIfRemoved) L.push(cnd(false, 'If a buff is removed: <b>Crit</b>.'));
-  if(x.cleanseTgt) L.push(`If it has a debuff: remove ${v('cleanseTgt')} stack${x.cleanseTgt > 1 ? 's' : ''}.`);
+  if(x.cleanseTgt) L.push(x.cleanseTgt > 1 ? `Remove ${v('cleanseTgt')} stacks of random debuffs.` : `Remove one stack of a random debuff.`);
   if(x.thorn10Pct) L.push(cnd(!!H && (H.status.thorns || 0) >= 10, `If you have at least 10 Thorns: +${v('thorn10Pct')}% damage.`));
   if(x.thornsDmgPct) L.push(`Plus ${v('thornsDmgPct')}% of your Thorns as damage${s.aoe ? ' to each enemy' : ''}.`);
   if(x.perFive) L.push(`+${v('perFive')} damage for every 5 Thorns and Block you have.`);
@@ -9118,7 +9180,7 @@ function plDescPost(c, s, d, L){
   if(x.vowHeal) L.push(`While Taunting: whenever you are hit, heal ${v('vowHeal')} HP.`);
   if(x.bastionThorns) L.push(`While Taunting: gain ${v('bastionThorns')} Thorns whenever you are hit.`);
   glDescPost(c, s, d, L);
-  if(x.oath) L.push("<b class=\"buffline\">Until the end of the fight:</b> choose an ally – whenever it takes damage, the damage is split equally between it and the Thornwarden.");
+  if(x.oath) L.push("<b class=\"buffline\">Until the end of the fight:</b> protect an ally. You take half the damage it takes, and enemies that hit it take your Thorns.");
 }
 function plKeywords(c, s, d, add){
   const x = s.kx || {};
@@ -9421,7 +9483,7 @@ async function dmDelayedStrike(h, q){                                           
   const opts = String(q.opt || '').split('|'), pre = Array.from({length:q.hits}, () => pick(alive()));
   const focus = opts.includes('solo') && pre.every(x => x === pre[0]);
   if(!PREVIEW) floatText(h, 'Afterparty Strike!', 'crit-f');
-  const pa = S.actor; S.actor = h; const plundered = new Set();
+  const pa = S.actor; S.actor = h; const plundered = new Set(); const ccPrev = S._c3cc; S._c3cc = c3CrAdd(c3CrAdd(null, ccPrev), q.carry);
   for(let k = 0; k < q.hits; k++){
     let t = pre[k]; if(!t || t.dead) t = alive().length ? pick(alive()) : null; if(!t) break;
     let v = q.dmg + (h.status.might || 0) + (h.dmRehabB || 0);
@@ -9432,7 +9494,7 @@ async function dmDelayedStrike(h, q){                                           
     if(t.hp <= 0 && !t.dead) killEnemy(t);
     if(k < q.hits - 1) await sleep(200);
   }
-  S.actor = pa; if(!PREVIEW) refreshUI();
+  S.actor = pa; S._c3cc = ccPrev; if(!PREVIEW) refreshUI();
 }
 function dmPre(h, c, s, d, target, K){
   const x = s.kx || {};
@@ -9468,7 +9530,7 @@ async function dmPost(h, c, s, d, K){
     updateUnit(h);
   }
   if(x.dmParty){ S.dmParty = {by:h.id, n:(S.dmParty && S.dmParty.by === h.id ? S.dmParty.n : 0) + x.dmParty}; living().forEach(u => { u.status.dmparty = S.dmParty.n; updateUnit(u); }); }
-  if(x.dmDelayDmg){ (h.dmDelayed = h.dmDelayed || []).push({dmg:x.dmDelayDmg, hits:x.dmDelayHits || 1, opt:S.playOpt || 'plunder'}); h.status.dmdelay = h.dmDelayed.reduce((a, q) => a + q.hits, 0); updateUnit(h); }
+  if(x.dmDelayDmg){ (h.dmDelayed = h.dmDelayed || []).push({dmg:x.dmDelayDmg, hits:x.dmDelayHits || 1, opt:S.playOpt || 'plunder', carry:s.carry || null}); h.status.dmdelay = h.dmDelayed.reduce((a, q) => a + q.hits, 0); updateUnit(h); }
   if(x.dmCap && !h.dead){                                                // Bottle Cap: Münzwurf über den gewonnenen Block
     const got = Math.max(0, h.block - (K.dmB0 || 0));
     if(got > 0){ const r = Math.floor(rng() * 3);
@@ -10918,7 +10980,7 @@ async function execute(a){
     }
     case 'reroll': {
       const p = S.post[a.h]; if(!p || p.picked || h.rerolls < 1) return;
-      h.rerolls--; p.cards = rewardChoices(h.id, 3, p.cardMin || null, p.cardKind || 'card'); p.foils = p.cards.map(() => rollFoil());   // Neu würfeln: gleiche Drop-Art
+      h.rerolls--; p.cards = rewardChoices(h.id, 3, p.cardMin || null, p.cardKind || 'card', p.cards || []); p.foils = p.cards.map(() => rollFoil());   // Neu würfeln: gleiche Drop-Art
       return;
     }
     case 'fuse': {                                     // 3 Edelsteine gleicher Seltenheit -> 1 zufälliger der nächsten
@@ -11204,7 +11266,7 @@ function statusHTML(u){
   const one = k => { const d = STATUS[k], n = all[k];
     const tl = d.turns ? d.turns(u) : 0;
     const lk = isLockedBuff(u, k), bc = u.hero && u.bcopy && u.bcopy[k] > 1 && u.status[k] ? u.bcopy[k] : 0;
-    return `<div class="status s-${k}${lk ? ' locked' : ''}"${d.tipHtml ? ` data-tiph="${encodeURIComponent(d.tipHtml(n, u))}"` : ''} data-tip="${d.tip(n, u)}${lk ? ' · Unremovable: cannot be removed or stolen.' : ''}${bc ? ` · Played ${bc}× – effect ×${bc}.` : ''}">${lk ? '<i class="st-lock">' + LOCK_SVG + '</i>' : ''}${SVG[d.iconFor ? d.iconFor(u) : d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}${tl ? `<i class="st-t">${tl}</i>` : ''}</div>`; };
+    return `<div class="status s-${k}${lk ? ' locked' : ''}"${d.tipHtml ? ` data-tiph="${encodeURIComponent(d.tipHtml(n, u))}"` : ''} data-tip="${d.tip(n, u)}${lk ? ' · Unremovable: cannot be removed or stolen.' : ''}${bc ? (BUFF_LEVEL_KEYS[k] ? ` · Played ${bc}×.` : ` · Played ${bc}× – values added up.`) : ''}">${lk ? '<i class="st-lock">' + LOCK_SVG + '</i>' : ''}${SVG[d.iconFor ? d.iconFor(u) : d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}${tl ? `<i class="st-t">${tl}</i>` : ''}</div>`; };
   const ks = Object.keys(STATUS).filter(k => all[k]), deb = ks.filter(k => DEBUFF_SET.has(k)), buf = ks.filter(k => !DEBUFF_SET.has(k));
   return buf.map(one).join('') + (deb.length ? `<div class="st-deb">${deb.map(one).join('')}</div>` : '');
 }
@@ -11235,8 +11297,8 @@ function intentHTML(e){
   const tx = tauntExtra(e);
   if(tx){
     const tn = tauntHero();
-    parts.push(`<span class="ip atk taunted">${SVG.sword(.62)}${tx}</span>`);
-    L.push([SVG.sword(.5), `Taunted: also attacks <b>${tn.name}</b> for <b>${tx}</b> damage`]);
+    parts.push(`<span class="ip atk at-normal${e.status.weak ? ' weakened' : ''}">${ATK_SVG.normal(.95)}${tx}</span>`);
+    L.push([ATK_SVG.normal(.5), `Taunted: also attacks <b>${tn.name}</b> for <b>${tx}</b> damage`]);
   }
   if(it.needsAegis && !e.status.aegis){
     return {html:`<span class="ip frz">${SVG.aegisIcon}Staggered</span>`, tip:'Staggered: the Aegis is broken – the beam fails and he becomes Vulnerable.',
@@ -11343,6 +11405,9 @@ function incomingFor(h){
       if(m) for(let k = 0; k < (it.hits || 1); k++) list.push(hitFor(Math.round(c3GuardMul(e, h) * afx(m === 1 ? attackValue(e, it.dmg) : Math.max(1, Math.round(attackValue(e, it.dmg) * m)))), it)); }
     const tx = tauntExtra(e); if(tx && taunter === h) list.push(hitFor(tx));
   }
+  h._incRaw = list.slice();                                                 // Guardian's Oath: Hälfte geht an den Thornwarden (wie plSplit)
+  { const ow = h.kxOath && S.heroes[h.kxOath]; if(ow && ow !== h && !ow.dead) for(let i = 0; i < list.length; i++) if(list[i] > 1) list[i] = Math.ceil(list[i] / 2);
+    if(!incomingFor._oath) for(const m of living()) if(m !== h && m.kxOath === h.id){ incomingFor._oath = true; try { incomingFor(m); } finally { incomingFor._oath = false; } (m._incRaw || []).forEach(v => { if(v > 1) list.push(Math.floor(v / 2)); }); } }
   let total = 0, g = h.status.guard || 0, pct = m2DrPct(h), bear = m2BearLeft(h); const hitsOut = [];
   for(let v of list){                                                         // Guard
     if(h.status.vulnerable && v > 0) v = Math.round(v * VULN_MULT);           // Vulnerable auf dem Helden: −10 % pro Stack, ein Stack pro Treffer, aufgerundet
@@ -12320,7 +12385,7 @@ function dotOwner(e, key){ const m = e.dotBy && e.dotBy[key]; if(!m) return null
 function statAdd(h, key, n, sub){
   if(!h || !n || n <= 0 || !S.stats) return;
   const bump = o => { o[key] += n; if(sub){ o.det = o.det || {}; const d = o.det[key] = o.det[key] || {}; d[sub] = (d[sub] || 0) + n; }
-    if(key === 'dmg'){ o.det = o.det || {}; const d = o.det.dmg = o.det.dmg || {}; const w = S.dotTick ? 'dot' : 'direct'; d[w] = (d[w] || 0) + n; } };   // direkt / über DoTs
+    if(key === 'dmg'){ o.det = o.det || {}; const d = o.det.dmg = o.det.dmg || {}; const w = S.dotTick ? 'dot' : S._thornDmg ? 'thorns' : 'direct'; d[w] = (d[w] || 0) + n; } };   // direkt / über DoTs
   if(!h.hero){ bump(S.stats.fight[h.id] = S.stats.fight[h.id] || {dmg:0, heal:0, block:0, debuff:0, buff:0}); return; }   // Gegner: nur aktueller Kampf
   for(const scope of ['fight','run']) bump(S.stats[scope][h.id] = S.stats[scope][h.id] || {dmg:0, heal:0, block:0, debuff:0, buff:0});
 }
@@ -12488,7 +12553,7 @@ async function playCardInner(h, i, target){
   else if(s.sanityCost) loseSanity(h, s.sanityCost);
   updateUnit(h);
   await sleep(160);
-  h.hand.splice(i, 1); h.discard.push(c);
+  h.hand.splice(i, 1); if(!(s.exhaust || s.banish)) h.discard.push(c); else c._c3limbo = true;   // Vanish: nie in die Ablage (sonst mischt Kartenziehen sie zurück)
   const AX = axPre(h, c, s, d);                                          // Assassin: Gold ausgeben, Zähler, Bedingungen
   h.turnPlayed = h.turnPlayed || {}; h.turnPlayed[c.id] = (h.turnPlayed[c.id] || 0) + 1; c.replayTax = 0; if(c.rune) h.runeTurn = 1;   // sofort zählen: zieht die Karte sich selbst (Mischen) wieder, kostet sie mehr
   renderHand();
@@ -12629,7 +12694,7 @@ async function playCardInner(h, i, target){
           let critHit = false;
           if(soloCrit){ amount *= 2; floatText(t, 'CRIT!', 'crit-f'); }
           mk('Focus crit ×2');
-          if(s.crit && (h.status.critBuff || (h.spec === 'deadeye' ? (t.status.mark || 0) >= 20 : t === rearmost()))){ amount *= 2; floatText(t, 'CRIT!', 'crit-f'); critHit = anyCrit = true; }   // Deadeye: Crit nur ab 20 Mark
+          if(s.crit && (h.status.critBuff || (h.spec === 'deadeye' ? (t.status.mark || 0) >= 20 : t === rearmost()))){ amount = Math.round(amount * (2 + (h.status.critBuff ? 0.5 * (bcp(h, 'critBuff') - 1) : 0))); floatText(t, 'CRIT!', 'crit-f'); critHit = anyCrit = true; }   // Deadeye: Crit nur ab 20 Mark
           mk('Crit ×2');
           if(s.assn && (h.status.critBuff || t === rearmost())){ amount = Math.round(amount * 1.5); floatText(t, 'ASSASSINATE!', 'crit-f'); critHit = anyCrit = true; }
           mk('Assassinate ×1.5');
@@ -12812,7 +12877,9 @@ async function playCardInner(h, i, target){
   if(!h.dead) await krPost(h, c, s, d, KX);
   if(!h.dead) await m2Post(h, c, s, d, MX, enemyTarget, recipient);
   if(!h.dead) await specGemPost(h, c, s, enemyTarget, killed);
-  if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); (h.vanished = h.vanished || []).push(c); if(!c.tmp) floatText(h, 'Once per fight', 'status-f'); }
+  if(c._c3limbo && !s.exhaust && !s.banish){ delete c._c3limbo; if(!h.discard.includes(c) && !h.hand.includes(c)) h.discard.push(c); }   // Sicherheit: doch kein Vanish
+  if(s.exhaust || s.banish) delete c._c3limbo;
+  if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); h.draw = h.draw.filter(x => x !== c); h.hand = h.hand.filter(x => x !== c); (h.vanished = h.vanished || []).filter(x => x === c).length || (h.vanished = h.vanished || []).push(c); if(!c.tmp) floatText(h, 'Once per fight', 'status-f'); }
   if(s.anchorWill && !h.dead){ h.vigorAnchor = true; floatText(h, 'Anchored!', 'crit-f'); updateUnit(h); }   // Anchor of Will: Vigor dauerhaft umgedreht
   if(s.banish){ h.discard = h.discard.filter(x => x !== c); h.vanished = (h.vanished || []).filter(x => x !== c); h.deck = h.deck.filter(x => x !== c && x.id !== c.id); if(!c.tmp) floatText(h, 'Banished', 'status-f'); }
   for(let r = 0; r < s.repeats && !h.dead; r++){                       // Echo/Mehrfach: auch Soulbinder- und Eldritch-Effekte wiederholen
@@ -12829,7 +12896,7 @@ async function playCardInner(h, i, target){
   if(clsOf(h.id) === 'ranger' && !h.dead){                                                         // Flow: Kartentyp wechseln = +1 Momentum
     if(h.lastType && h.lastType !== d.type) gainMomentum(h, 1);
     h.lastType = d.type; h.turnPlays = (h.turnPlays || 0) + 1; updateUnit(h);
-    if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', h.status.c3lord ? 2 : 1);   // Chain Lightning
+    if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', 1 + c3Cps(h, 'c3lord'));   // Chain Lightning
   }
   if(s.nmBonus && (S.nmCount || 0) > nmBefore && !h.dead){ floatText(h, 'Nightmare!', 'crit-f'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + s.nmBonus.energy); drawCards(h, s.nmBonus.draw); updateUnit(h); }   // The Dreamer Must Die
   if(s.killBonus && killed && !h.dead){                                // Harbinger of Ruin
@@ -12872,7 +12939,7 @@ async function playCardInner(h, i, target){
 /* ===== Assassin-Mechaniken (Excel 26.11.) ===== */
 const axCnt = () => { if(!PREVIEW) updateCounters(); };
 const greedBase = h => { if(h.spec !== 'thief') return 0; const g = h.gold || 0;
-  return h.status.riches ? Math.min(h.status.riches, Math.floor(g / 25)) : Math.min(10, Math.floor(g / 50)); };
+  return h.status.riches ? Math.min(h.status.riches, Math.floor(g / 25) * Math.max(1, ((h.bcl && h.bcl.riches) || []).length)) : Math.min(10, Math.floor(g / 50)); };
 const empireBonus = h => { const g = h.gold || 0; return h.status && h.status.empire ? Math.floor(g / 50) + (g >= 200 ? h.status.empire : 0) : 0; };   // The Golden Empire
 const greedBonus = h => greedBase(h) + empireBonus(h);              // Greed-Münze zeigt beides
 const axBlocked = (h, s) => !!(s && s.ax && s.ax.spend && (h.gold || 0) < s.ax.spend) || c30Blocked(h, s);
@@ -13175,14 +13242,14 @@ async function startRound(){
   await krBleedTick();
   if(allHeroesDead()){ await sleep(400); return defeat(); }
   for(const h of living()) if(h.status.hourAwake && alive().length){          // The Hour of Awakening (Buff): jede Runde Schaden auf ALLE
-    floatText(h, 'The Hour of Awakening!', 'crit-f'); S.actor = h;
+    floatText(h, 'The Hour of Awakening!', 'crit-f'); S.actor = h; S._c3cc = c3CrGet(h, 'hourAwake');
     for(const e of alive().slice()){
       dealDamage(e, h.status.hourAwake);
       if(e.hp <= 0){ killEnemy(e); continue; }
       if(e.status.dream && living().some(x => x.spec === 'dreamweaver')) addDream(e, 1);   // Lingering Dreams
       if(!e.dead && e.status.dream && h.status.sleepingeyes) addDream(e, 1);
     }
-    S.actor = null; await sleep(350);
+    S.actor = null; S._c3cc = null; await sleep(350);
   }
   if(S.enemies && S.enemies.length && !alive().length){ S.phase = 'won'; await sleep(500); return victory(); }
   return startTeamTurn();
@@ -13353,7 +13420,7 @@ async function tauntStrike(e, amount){                                 // zusät
   const dealt = dealDamage(h, h.status.invis ? Math.floor(amount * 0.5) : amount);
   gainFury(h, 1, 'hit');
   const st = h.status;
-  if(st.thorns) dealDamage(e, st.thorns);
+  if(st.thorns) c3ThornDmg(h, e, st.thorns);
   if(st.staticArmor) dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor));
   m2Retaliate(h, e);
   if(e.hp <= 0) killEnemy(e);
@@ -13419,11 +13486,13 @@ async function enemyAction(e){
         if(inv && living().some(o => o !== h)){ floatText(h, 'Evaded', 'blk'); continue; }   // kein Schaden – außer alle Teammitglieder sind tot
         let v = attackValue(e, it.dmg); if(m !== 1) v = Math.max(1, Math.round(v * m)); v = Math.round(v * c3GuardMul(e, h));
         if(inv) v = Math.floor(v * 0.5);                               // allein unsichtbar: nur halber Schaden
-        const plB0 = h.block; { const sp = plSplit(h, v); if(sp){ total += dealDamage(h, sp.a); dealDamage(sp.p, sp.b); try { plOathFx(sp.p, h, true); } catch(e){} } else total += dealDamage(h, v); } hitSet.add(h); plOnHit(h, v, plB0, e); c3AfterHit(e, h);
+        const plB0 = h.block; { const sp = plSplit(h, v); if(sp){ total += dealDamage(h, sp.a); dealDamage(sp.p, sp.b); try { plOathFx(sp.p, h, true); c3OathShieldHit(h); } catch(e){} } else total += dealDamage(h, v); } hitSet.add(h); plOnHit(h, v, plB0, e); c3AfterHit(e, h);
         gainFury(h, 1, 'hit');                                            // Knockout Champion: jeder erlittene Treffer
         if(e.dead) continue;
         const st = h.status;
-        if(st.thorns){ try { plThornFx(h, e); } catch(x){} dealDamage(e, plThornDmg(h)); }
+        if(st.thorns){ try { plThornFx(h, e); } catch(x){} c3ThornDmg(h, e, plThornDmg(h)); }
+        { const ow = h.kxOath && S.heroes[h.kxOath];                     // Guardian's Oath: Angreifer des Geschützten bekommt die Thorns des Thornwarden
+          if(ow && ow !== h && !ow.dead && ow.status.thorns && e.hp > 0){ try { plThornFx(ow, e); c3OathShieldHit(h); } catch(x){} c3ThornDmg(ow, e, plThornDmg(ow)); } }
         if(st.staticArmor){ dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor)); }
         m2Retaliate(h, e);
         if(e.hp <= 0){ killEnemy(e); continue; }
@@ -13911,15 +13980,16 @@ CARDS.__buddy = {name:'Buddy', rarity:'common', cost:1, custom:true, type:'skill
 function cardPool(heroId, spec){
   return Object.keys(CARDS).filter(k => CARDS[k].char === clsOf(heroId) && !CARDS[k].basic && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spec));
 }
-function rewardChoices(heroId, n = 3, minRarity = null, kind = 'card'){   // kind: card | eliteCard | bossCard | 'arena' (Event: alte Chancen)
+function rewardChoices(heroId, n = 3, minRarity = null, kind = 'card', exclude = []){   // kind: card | eliteCard | bossCard | 'arena' (Event: alte Chancen)
   const minIdx = minRarity ? RARITY_ORDER.indexOf(minRarity) : 0;
   const pool0 = cardPool(heroId, S.heroes[heroId].spec).filter(k => RARITY_ORDER.indexOf(CARDS[k].rarity) >= minIdx);
   const picks = []; let guard = 0;
-  if(kind === 'bossCard'){ const leg = pool0.filter(k => CARDS[k].rarity === 'legendary'); if(leg.length) picks.push(pick(leg)); }   // Boss: immer mind. eine Legendary
+  if(kind === 'bossCard'){ const leg = pool0.filter(k => CARDS[k].rarity === 'legendary'), leg2 = leg.filter(k => !exclude.includes(k)); if(leg.length) picks.push(pick(leg2.length ? leg2 : leg)); }   // Boss: immer mind. eine Legendary
   while(picks.length < n && guard++ < 300){
     let r = kind === 'arena' ? rollRarity(true) : dropRarity(kind);
     if(RARITY_ORDER.indexOf(r) < minIdx) r = RARITY_ORDER[minIdx + Math.floor(rng() * (RARITY_ORDER.length - minIdx))];
-    const pool = pool0.filter(k => CARDS[k].rarity === r && !picks.includes(k));
+    const nm = picks.map(k => CARDS[k].name), late = guard > 150;               // nach vielen Versuchen dürfen vorher gezeigte Karten wieder kommen
+    const pool = pool0.filter(k => CARDS[k].rarity === r && !picks.includes(k) && !nm.includes(CARDS[k].name) && (late || !exclude.includes(k)));
     if(pool.length) picks.push(pick(pool));
   }
   return picks;
@@ -14923,6 +14993,7 @@ async function ev2Action(a){
     if(t === 'mine' && ev.collapsed) return;
     ev.votes[S.roles[a.h]] = a.v;
     const win = ev2VoteDone(ev); if(!win) return;
+    await ev2TieShow(ev, win);                                          // Gleichstand: Gewinner kurz hervorheben
     ev.votes = {};
     return ev2Resolve(ev, win);
   }
@@ -15249,6 +15320,32 @@ function ev2Show(){
     const cart = over.querySelector('.mine-cart');                       // Karren gleitet von der alten Tiefe zur neuen (statt zu springen)
     if(cart && d0 != null && d0 !== '' && cart.style.getPropertyValue('--d') !== d0){ const d1 = cart.style.getPropertyValue('--d'); cart.style.setProperty('--d', d0); cart.getBoundingClientRect(); requestAnimationFrame(() => cart.style.setProperty('--d', d1)); } }
   ev2Bind(ev);
+  if(ev.tieWin) ev2TieMark(ev);
+}
+/* Gleichstand bei einer Abstimmung: Gewinner groß und leuchtend, Rest ausgegraut, Hinweis darunter (nur Anzeige) */
+function ev2IsTie(ev){
+  const slots = playerSlots(); if(slots.length < 2 || !slots.every(sl => ev.votes[sl])) return false;
+  const cnt = {}; slots.forEach(sl => cnt[ev.votes[sl]] = (cnt[ev.votes[sl]] || 0) + 1);
+  const top = Math.max(...Object.values(cnt));
+  return Object.values(cnt).filter(v => v === top).length > 1;
+}
+async function ev2TieShow(ev, win){
+  if(PREVIEW || FASTFWD || !ev2IsTie(ev)) return;
+  ev.tieWin = win;
+  try { if(roomScreen.classList.contains('show') && roomScreen.classList.contains('ev2')) ev2Show(); } catch(e){}
+  try { AUDIO.sfx('ghit', {p:1}); } catch(e){}
+  await new Promise(r => setTimeout(r, 1900));                          // feste Zeit, unabhängig von Game Speed
+  delete ev.tieWin;
+}
+function ev2TieMark(ev){
+  const ui = roomScreen.querySelector('.evx-ui'); if(!ui) return;
+  const els = [...ui.querySelectorAll('[data-v]')]; if(!els.length) return;
+  let name = '';
+  els.forEach(el => { const w = el.dataset.v === ev.tieWin; el.classList.add(w ? 'ev2-tiewin' : 'ev2-tielose');
+    if(w){ const b = el.querySelector('b'); name = (b ? b.textContent : el.childNodes[0] ? el.childNodes[0].textContent : '').trim(); } });
+  ui.classList.add('ev2-tieing');
+  const note = ui.querySelector('.evx-note'), html = `<div class="ev2-tiebanner"><span>Tie!</span> <b>${name || 'It'}</b> wins <small>${EV2[ev.type].hostTie ? 'the host decides' : 'the more careful option'}</small></div>`;
+  if(note) note.outerHTML = html; else { const m = ui.querySelector('.ev2-main'); if(m) m.insertAdjacentHTML('beforeend', html); }
 }
 /* Ein bebildertes Objekt (Option) */
 function ev2Obj(o, cls, top = ''){
@@ -15932,8 +16029,10 @@ function showEvent(){
     const fights = [['easy', SVG.sword(1.1), 'Easy', 'A normal fight.', 'A normal reward.'],
       ['medium', SVG.skull, 'Medium', 'An elite fight.', 'A good reward.'],
       ['hard', SVG.boss.replace('width="230" height="252"', 'width="64" height="70"'), 'Hard', 'Two elites at once!', 'An exciting reward.']];
-    btns = `<div class="evx-fights">${fights.map(f => `<button class="evx-fight" data-op="${f[0]}" ${dec ? '' : 'disabled'}><div class="door-ic">${f[1]}</div><b>${f[2]}</b><span>${f[3]}<br><em>${f[4]}</em></span></button>`).join('')}</div>${leaveBtn}`;
-    note = hostNote;
+    const AV = ev.avotes || {}, mySl = myRole(), pips = id => Object.keys(AV).filter(sl => AV[sl] === id).map(ev2Pip).join(''), multi = playerSlots().length > 1;
+    btns = `<div class="evx-fights">${fights.map(f => `<button class="evx-fight${AV[mySl] === f[0] ? ' mine' : ''}" data-op="${f[0]}"><div class="ev2-top">${pips(f[0])}</div><div class="door-ic">${f[1]}</div><b>${f[2]}</b><span>${f[3]}<br><em>${f[4]}</em></span></button>`).join('')}</div><button class="evx-btn evx-avote${AV[mySl] === 'leave' ? ' mine' : ''}" data-op="leave">Leave<span class="ev2-bpips">${pips('leave')}</span></button>`;
+    note = ev.tieWin ? `<div class="ev2-tiebanner"><span>Tie!</span> <b>${({easy:'Easy', medium:'Medium', hard:'Hard', leave:'Leave'})[ev.tieWin]}</b> wins <small>the more careful option</small></div>`
+      : multi ? `<p class="evx-note">Vote together – ${playerSlots().filter(sl => AV[sl]).length}/${playerSlots().length} voted. On a tie, the more careful option wins.</p>` : '';
   }
   const rules = E.rules && t !== 'buddy' ? `<p class="evx-rules">${E.rules}</p>` : (t === 'buddy' ? `<p class="evx-rules">${E.rules}</p>` : '');
   ui.innerHTML = `<div class="evx-main"><div class="evx-kicker">Event</div><h1>${E.name}</h1>
@@ -15942,7 +16041,8 @@ function showEvent(){
   // ---- Bedienung ----
   const me = () => (S.party || []).find(mine);
   const lv = $('#evLeave'); if(lv) lv.onclick = () => { const m = me(); if(m && !leftMe) dispatch({t:'ev', op:'leave', h:m}); };
-  ui.querySelectorAll('.evx-fight').forEach(b => b.onclick = () => { if(dec) dispatch({t:'ev', op:'arena', tier:b.dataset.op}); });
+  ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.onclick = () => { if(ev.tieWin) return; const m = me(); if(m) dispatch({t:'ev', op:'arena', h:m, tier:b.dataset.op}); });
+  if(t === 'arena' && ev.tieWin){ ui.classList.add('ev2-tieing'); ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.classList.add(b.dataset.op === ev.tieWin ? 'ev2-tiewin' : 'ev2-tielose')); }
   const act = $('#evAct');
   if(t === 'forge' && act) act.onclick = () => { if(dec) dispatch({t:'ev', op:'forgeview', open:true}); };
   if(t === 'anomaly' && act) act.onclick = () => { const m = me(); if(m) dispatch({t:'ev', op:'enter', h:m}); };
@@ -16135,6 +16235,16 @@ async function eventAction(a){
     return enterMap();
   }
   if(a.op === 'arena' && ev.type === 'arena'){
+    if(ev.resolving || !['easy', 'medium', 'hard', 'leave'].includes(a.tier)) return;
+    if(a.h && S.roles[a.h]) (ev.avotes = ev.avotes || {})[S.roles[a.h]] = a.tier; else ev.avotes = Object.fromEntries(playerSlots().map(sl => [sl, a.tier]));
+    const slots = playerSlots(); if(!slots.every(sl => ev.avotes[sl])) return;
+    const cnt = {}; slots.forEach(sl => cnt[ev.avotes[sl]] = (cnt[ev.avotes[sl]] || 0) + 1);
+    const top = Math.max(...Object.values(cnt)), best = ['leave', 'easy', 'medium', 'hard'].filter(k => cnt[k] === top), win = best[0];
+    if(best.length > 1 && !PREVIEW && !FASTFWD){ ev.resolving = true; ev.tieWin = win; try { if(roomScreen.classList.contains('show')) showEvent(); } catch(e){} try { AUDIO.sfx('ghit', {p:1}); } catch(e){}
+      await new Promise(r => setTimeout(r, 1900)); delete ev.tieWin; }
+    ev.avotes = {}; ev.resolving = false;
+    if(win === 'leave') return enterMap();
+    a = {...a, tier:win};
     S.arena = a.tier;
     return startFight(a.tier === 'easy' ? 'normal' : a.tier === 'medium' ? 'elite' : 'double');
   }
@@ -16606,7 +16716,8 @@ function showStatDetail(cell, o, k){
       <div class="kw"><span class="kwi">${SVG.shield(.5)}</span><div><b>Against Block & shields <span class="stx">${(det && det.shield) || 0}</span></b></div></div>
       <div class="kw"><span class="kwi">${INC_ICON.hit}</span><div><b>Against HP <span class="stx">${(det && det.hp) || 0}</span></b></div></div>
       <div class="kw"><span class="kwi">${INC_ICON.hit}</span><div><b>Direct damage <span class="stx">${(det && det.direct) || 0}</span></b></div></div>
-      <div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn) <span class="stx">${(det && det.dot) || 0}</span></b></div></div>`;
+      <div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn) <span class="stx">${(det && det.dot) || 0}</span></b></div></div>
+      <div class="kw"><span class="kwi">${SVG.thornsIcon || ''}</span><div><b>Thorns <span class="stx">${(det && det.thorns) || 0}</span></b></div></div>`;
   } else if(k === 'heal'){                                                    // Heilung: sich selbst / Team
     const isHero = !!(S.heroes && S.heroes[cell.dataset.u]);
     box.innerHTML = `<div class="kw"><div><b>Healing done</b></div></div>
@@ -18360,7 +18471,7 @@ function campHeroHTML(x, cur){
   const sw = !cur && mine(x.id) && S.post[x.id] && S.post[x.id].kind === 'camp' && !S.post[x.id].campDone && !S.post[x.id].ready;
   return `<div class="cpx-hero${cur ? ' cur' : ''}${mine(x.id) ? '' : ' other'}${sw ? ' sw' : ''}" data-hid="${x.id}"${sw ? ` data-tip="Switch to ${x.name}"` : ''}>
     <div class="cpx-fig">${heroPortrait(x.id, 124, true)}</div>
-    <div class="cpx-tag"><b>${x.name}</b><span style="color:${hpCol(f)}">${x.hp}/${x.maxHp} HP</span>${st ? `<span class="cpx-done">✓ ${st}</span>` : ''}</div></div>`;
+    <div class="cpx-tag"><b>${x.name}</b><span style="color:${hpCol(f)}">${x.hp}/${x.maxHp} HP</span>${st ? `<span class="cpx-done">✓ ${st}</span>` : (!cur && p.kind === 'camp' && !p.ready && !p.campDone ? '<span class="cpx-busy">choosing<i>.</i><i>.</i><i>.</i></span>' : '')}</div></div>`;
 }
 function showCamp(h, p){
   $('#gemScreen').classList.remove('show'); hideOverlay();
@@ -19119,6 +19230,20 @@ const AUDIO = (() => {
       const k0 = osc(c, 'square', 900, t, t + 0.04), kg = decayEnv(c, t, 0.001, 0.05, 0.03); k0.connect(kg); kg.connect(g.sfx);
       [72, 79, 84].forEach((m, k) => { const tt = t + 0.08 + k * 0.07, og = decayEnv(c, tt, 0.002, 0.09, 0.9); osc(c, 'sine', hz(m), tt, tt + 1.2).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); });
     },
+    nmare(c, g, t){                                       // Nightmare: dunkles Einatmen, dissonantes Brummen, ein fahler Halbton-Glockenschlag
+      { const n = noiseSrc(c, t, t + 0.9), x = bp(c, 700, 2.2), e = gainEnv(c, t, 0.22, 0.06, 0.05, 0.55); x.frequency.setValueAtTime(700, t); x.frequency.exponentialRampToValueAtTime(180, t + 0.8); n.connect(x); x.connect(e); e.connect(g.sfx); e.connect(g.sfxRev); }
+      [73.4, 77.8].forEach(f => { const o = osc(c, 'sine', f, t + 0.05, t + 1.3), og = decayEnv(c, t + 0.05, 0.18, 0.075, 1); o.frequency.exponentialRampToValueAtTime(f * 0.86, t + 1.2); o.connect(og); og.connect(g.sfx); });
+      [hz(81), hz(82)].forEach(f => { const tt = t + 0.2, og = decayEnv(c, tt, 0.004, 0.022, 0.9); osc(c, 'triangle', f, tt, tt + 1).connect(og); og.connect(g.sfxRev); og.connect(g.sfx); });
+    },
+    nmrift(c, g, t){                                      // Reality Distortion → Nightmare: Glitch-Stottern, Realität reißt, tiefer Einschlag, Tritonus-Schwaden
+      [0, 0.04, 0.07, 0.12, 0.15, 0.21].forEach((d, i) => { const tt = t + d, n = noiseSrc(c, tt, tt + 0.03), x = bp(c, [3200, 5200, 2400, 6000, 3800, 4600][i], 3), e = decayEnv(c, tt, 0.001, 0.05, 0.025); n.connect(x); x.connect(e); e.connect(g.sfx); });
+      { const n = noiseSrc(c, t, t + 0.32), x = bp(c, 500, 5), e = gainEnv(c, t, 0.26, 0.07, 0.02, 0.03); x.frequency.setValueAtTime(500, t); x.frequency.exponentialRampToValueAtTime(1400, t + 0.3); n.connect(x); x.connect(e); e.connect(g.sfx); }
+      { const tt = t + 0.12, n = noiseSrc(c, tt, tt + 0.36), x = hp(c, 1400), e = gainEnv(c, tt, 0.16, 0.09, 0.02, 0.16); x.frequency.setValueAtTime(1400, tt); x.frequency.exponentialRampToValueAtTime(6500, tt + 0.2); n.connect(x); x.connect(e); e.connect(g.sfx); e.connect(g.sfxRev); }
+      { const tt = t + 0.3, o = osc(c, 'sine', 96, tt, tt + 1.2), og = decayEnv(c, tt, 0.004, 0.24, 0.95); o.frequency.exponentialRampToValueAtTime(34, tt + 0.7); o.connect(og); og.connect(g.sfx);
+        const n = noiseSrc(c, tt, tt + 0.12), x = lp(c, 420), ng = decayEnv(c, tt, 0.002, 0.16, 0.12); n.connect(x); x.connect(ng); ng.connect(g.sfx); }
+      [110, 155.6, 116.5].forEach((f, i) => { const tt = t + 0.32, o = osc(c, 'sawtooth', f, tt, tt + 1.8), x = lp(c, 520, 2), og = decayEnv(c, tt, 0.22, 0.03, 1.35); o.frequency.setValueAtTime(f, tt); o.frequency.exponentialRampToValueAtTime(f * 0.94, tt + 1.6); o.connect(x); x.connect(og); og.connect(g.sfx); og.connect(g.sfxRev); });
+      [hz(80), hz(86)].forEach(f => { const tt = t + 0.34, og = decayEnv(c, tt, 0.003, 0.028, 1.2); osc(c, 'triangle', f, tt, tt + 1.3).connect(og); og.connect(g.sfxRev); og.connect(g.sfx); });
+    },
     chainbrk(c, g, t){                                    // Boss-Kette reißt: Metall-Schnappen, Glieder klirren, Schloss fällt dumpf, tiefer Nachhall
       { const n = noiseSrc(c, t, t + 0.07), x = bp(c, 2000, 1.4), e = decayEnv(c, t, 0.001, 0.09, 0.06); n.connect(x); x.connect(e); e.connect(g.sfx); }
       [0, 0.06, 0.15, 0.27].forEach((d, i) => { const tt = t + 0.025 + d, f = [610, 540, 680, 500][i]; [1, 1.57].forEach(m => { const og = decayEnv(c, tt, 0.001, (0.045 - i * 0.007) / m, 0.16); osc(c, 'triangle', f * m, tt, tt + 0.22).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); }); });
@@ -19575,7 +19700,7 @@ const AUDIO = (() => {
   let lastHitT = 0;
   const SFX_PRIO = {atk:3, hit:3, critfx:3, firepunch:3, nfpunch:3, nfsweep:3, rock:3, hdeath:3, death:3, roar:3, ehit:3, boss:3,
                     heal:2, block:2, card:2, dbf:2, dottick:2, coin:2, orb:1, amb:1, click:1, bump:1, shine:1, swirl:1, socket:2, reveal:2};
-  const SFX_LEN = {chainbrk:1.4, sgovation:1.4, sgshutdown:1.2, sgtumult:1.2, sgmel:1.2, sgmicdrop:1.2, sgfinale:1.2, cthulhu:3.4, amb:2.5, roar:2.2, boss:2.5, rock:1, hdeath:1.4, win:3, defeat:3};
+  const SFX_LEN = {nmare:1.2, nmrift:1.9, chainbrk:1.4, sgovation:1.4, sgshutdown:1.2, sgtumult:1.2, sgmel:1.2, sgmicdrop:1.2, sgfinale:1.2, cthulhu:3.4, amb:2.5, roar:2.2, boss:2.5, rock:1, hdeath:1.4, win:3, defeat:3};
   let sfxVoices = [];
   function duckMusic(t, depth = .5, hold = .3){ const d = A.g && A.g.duck; if(!d) return; d.gain.cancelScheduledValues(t); d.gain.setTargetAtTime(depth, t, .03); d.gain.setTargetAtTime(1, t + hold, .28); }
 
@@ -20921,7 +21046,7 @@ Object.assign(STATUS, {
 });
 Object.assign(STATUS_LABEL, {thornAmp:'Retributive Aura', enduring:'Enduring Thorns', thornHalo:'Thorned Halo', divBastion:'Divine Bastion', unbreak:'Unbreakable Faith', retInc:'Retribution Incarnate', celFort:'Celestial Fortress', guardAvatar:'Avatar of the Guardian', vowHeal:'Sacred Vow', bastionThorns:'Last Bastion', gcounter:'Counterstrike'});
 GLOSS_STATUS.push(['gcounterIcon', 'Counterstrike (Gladiator)', 'Passive: at the end of each round, 50% of the Gladiator\'s unused Block becomes bonus damage for his first Attack of the next turn – added once, to its first hit.'],
-  ['oathIcon', "Guardian's Oath", 'Damage the chosen ally takes is split equally between it and the Paladin.']);
+  ['oathIcon', "Guardian's Oath", 'The Thornwarden protects an ally until the end of the fight: it takes half the damage the ally takes, and enemies that hit the ally take the Thornwarden\'s Thorns.']);
 function plExorciseFx(t){                                               // Exorzismus: Lichtstrahl von oben, Buff-Symbole lösen sich auf
   if(gxOff() || !t.el) return;
   const beam = AX.put(t, '<i style="position:absolute;left:-14px;bottom:-30px;width:28px;height:180px;border-radius:14px;background:linear-gradient(rgba(255,246,208,0),rgba(255,233,168,.55) 50%,rgba(255,250,228,.85));filter:blur(2px);transform-origin:50% 100%"></i>', {at:'top', dy:40, z:24});
@@ -22147,7 +22272,7 @@ function sgMelSync(h){ if(h.spec !== 'melody') return;
   if(!PREVIEW) updateUnit(h); }
 function sgMelStart(h){ return 3 * Math.max(0, 3 - living().filter(x => x !== h).length); }   // kleine Gruppen
 function sgMelRefill(h){                                                 // Rundenbeginn: Cheer statt Energie
-  const carry = h.status.sgMagnum ? (h.status.sgMagnum >= 2 ? h.energy : Math.min(5, h.energy)) : 0;
+  const carry = h.status.sgMagnum ? Math.min(c3MagCarry(h), h.energy) : 0;
   const metro = h.status.sgMetro ? h.status.sgMetro : 0;
   h.energy = Math.min(SG_CHEER_MAX_MEL, sgMelStart(h) + carry + metro);
   const hadD = h.sgDuett || h.sgRising; delete h.sgDuett; delete h.sgRising; h.sgChanged = false; if(hadD && !PREVIEW) setTimeout(() => living().forEach(updateUnit), 0);
@@ -22188,7 +22313,7 @@ function sgChangeMelody(h, opt, rec){
   if(!SG_MELS.includes(opt) || act.includes(opt)) opt = SG_MELS.find(m => !act.includes(m));
   if(!opt) return;
   const poly = !!h.status.sgPoly;
-  h.sgMel = poly ? [...act, opt].slice(-2) : [opt];
+  h.sgMel = poly ? [...act, opt].slice(-(1 + c3Cps(h, 'sgPoly'))) : [opt];
   h.sgChanged = true;
   sgMelSync(h);
   sgSnd('sgmel', {m:opt}); sgFx(() => sgMelChangeFx(h, opt));
@@ -22243,10 +22368,10 @@ function sgGain(h, cheer, boo){                                          // Chee
   if(cheer > 0){ g.cheer += cheer; sgFloat(h, `+${cheer} Cheer`, 'gold-f'); sgFx(() => sgCheerFx(h, cheer));
     if(h.status.sgHypeTrain){ const n = bcpm(h, 'sgHypeTrain', h.status.sgHypeTrain); for(let k = 0; k < cheer; k++){ const t = pick(living()); if(t) gainBlock(t, n, true); } } }
   if(boo > 0){ g.boo += boo; sgFloat(h, `+${boo} Boo`, 'dmg'); sgFx(() => sgBooFx(h, boo));
-    if(h.status.sgHaters){ const n = bcpm(h, 'sgHaters', h.status.sgHaters); for(let k = 0; k < boo; k++){ const e = alive().length ? pick(alive()) : null; if(e) sgStrike(h, e, n); } } }
+    if(h.status.sgHaters){ const n = bcpm(h, 'sgHaters', h.status.sgHaters); for(let k = 0; k < boo; k++){ const e = alive().length ? pick(alive()) : null; if(e) c3CrRun(c3CrGet(h, 'sgHaters'), () => sgStrike(h, e, n)); } } }
   if(!PREVIEW) updateUnit(h);
 }
-const sgNeed = h => h.status.sgPlatinum ? 7 : 10;
+const sgNeed = h => h.status.sgPlatinum ? Math.max(4, 10 - 3 * c3Cps(h, 'sgPlatinum')) : 10;
 async function sgCheckThresholds(h){
   if(h.spec !== 'dissrapper' || h.dead) return;
   const g = sgS(h);
@@ -22334,7 +22459,7 @@ function sgShutRestore(e){
   if(!PREVIEW) updateUnit(e);
 }
 /* ---------- Pop Idol ---------- */
-const sgIdolMax = h => h.status && h.status.sgChart ? 30 : 20;
+const sgIdolMax = h => h.status && h.status.sgChart ? 20 + 10 * c3Cps(h, 'sgChart') : 20;
 function sgIdolCheer(h, n, quiet){
   if(!h || h.dead || h.spec !== 'popidol' || !n) return 0;
   const g = sgS(h), b = g.cheer; g.cheer = Math.max(0, Math.min(sgIdolMax(h), g.cheer + n)); const d = g.cheer - b;
@@ -22343,7 +22468,7 @@ function sgIdolCheer(h, n, quiet){
   if(!PREVIEW) updateUnit(h);
   return d;
 }
-function sgStarPer(h){ return h.status && h.status.sgStagePres ? 2 : 3; }
+function sgStarPer(h){ return h.status && h.status.sgStagePres ? Math.max(1, 3 - c3Cps(h, 'sgStagePres')) : 3; }
 function sgStarBonus(h){                                                 // Star Power: eigener Bonus bzw. Spotlight-Bonus
   if(!h || !h.hero) return 0;
   if(h.spec === 'popidol') return Math.floor(sgS(h).cheer / sgStarPer(h));
@@ -22353,7 +22478,7 @@ function sgStarBonus(h){                                                 // Star
 }
 function sgSpotSet(hero, by){
   if(!hero || hero.dead) return;
-  const max = by && by.status && by.status.sgPrism ? 2 : 1;
+  const max = by && by.status && by.status.sgPrism ? 1 + c3Cps(by, 'sgPrism') : 1;
   let L = (S.sgSpot || []).filter(id => id !== hero.id && S.heroes[id] && !S.heroes[id].dead);
   L.push(hero.id); while(L.length > max) L.shift();
   S.sgSpot = L;
@@ -22363,7 +22488,7 @@ function sgSpotSet(hero, by){
 function sgSpotSync(){ if(PREVIEW) return; for(const x of heroList()){ const on = (S.sgSpot || []).includes(x.id) && !x.dead; if(x.el) x.el.classList.toggle('sg-spot', on); } }
 function sgEncCost(h, c){
   const s = stats(c), n = (s.ax && s.ax.sgEncore) || 0; if(!n) return 0;
-  return Math.max(1, n - (h.status.sgSuperstar ? 1 : 0));               // mindestens 1 (Viral Hit macht sie gratis)
+  return Math.max(1, n - (h.status.sgSuperstar ? c3Cps(h, 'sgSuperstar') : 0));               // mindestens 1 (Viral Hit macht sie gratis)
 }
 /* ---------- Kampfstart / Rundenstart / Zugstart ---------- */
 const _sgKFS = krFightStart;
@@ -22635,7 +22760,7 @@ dealDamage = function(t, amount){
   if(!enemyHit || t.dead) return dmg;
   const spot = (S.sgSpot || []).includes(t.id);
   if(t.spec === 'popidol'){
-    if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);
+    if(t.status.sgShowGo) sgIdolCheer(t, (c3fx(t, 'sgShowGo') ? 2 : 1) * c3Cps(t, 'sgShowGo'));
     else if(dmg > 0 && !spot) sgIdolCheer(t, -2);
   }
   if(spot){ for(const i of living()) if(i.spec === 'popidol') sgIdolCheer(i, 1);
@@ -22646,7 +22771,7 @@ dealDamage = function(t, amount){
 function sgSave(t){
   if(!t || !t.hero || t.hp > 0 || t.dead) return;
   if(S.sgRequiem && S.sgRequiem.round === S.round){ const n = S.sgRequiem.n; S.sgRequiem = null; t.hp = 1; if(!PREVIEW) living().forEach(updateUnit); sgFx(() => sgRequiemFx(t)); setTimeout(() => { if(!t.dead) heal(t, n); }, PREVIEW ? 0 : 200); if(PREVIEW) heal(t, n); return; }
-  if(t.spec === 'popidol' && t.status.sgLegends && !t.sgLegUsed){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = t.status.sgLegends >= 2; delete t.status.sgLegends;
+  if(t.spec === 'popidol' && t.status.sgLegends){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = c3LegUse(t);
     sgS(t).cheer = sgIdolMax(t); sgSpotSet(t, t); if(up) gainBlock(t, 15, true); sgFloat(t, 'Legends Never Die!', 'crit-f'); sgSnd('sgencore'); sgFx(() => sgLegendFx(t)); if(!PREVIEW) updateUnit(t); }
 }
 const _sgImm = m2Immortal;
@@ -23688,7 +23813,7 @@ const body = `<ellipse class="a3-sh sgm-shadow" cx="62" cy="158" rx="22" ry="4.2
 <circle cx="62" cy="102" r="42" fill="#eaffb0" opacity=".1"/>
 <g class="sgm-wings"><g class="sgm-wingL"><path d="M54 94 Q30 70 20 82 Q14 96 34 100 Q22 110 30 120 Q42 121 54 100Z" fill="url(#a3mW)" stroke="#5ab89a" stroke-width="1.2"/><animateTransform attributeName="transform" type="rotate" values="0 52 96;-9 52 96;0 52 96" dur=".55s" repeatCount="indefinite"/></g>
   <g class="sgm-wingR"><path d="M70 94 Q94 70 104 82 Q110 96 90 100 Q102 110 94 120 Q82 121 70 100Z" fill="url(#a3mW)" stroke="#5ab89a" stroke-width="1.2"/><animateTransform attributeName="transform" type="rotate" values="0 72 96;9 72 96;0 72 96" dur=".55s" repeatCount="indefinite"/></g></g>
-<g class="sgm-hairback"><g><animateTransform attributeName="transform" type="skewX" values="0;2;0;-2;0" dur="5s" repeatCount="indefinite"/>
+<g class="sgm-hairback"><g>
   <path d="M47 64 Q36 80 37 108 Q37 134 32 152 L37 149 L41 155 L46 150 L51 156 L56 151 L62 157 L68 151 L73 156 L78 150 L83 155 L87 149 L92 152 Q87 134 87 108 Q88 80 77 64 Q72 56 62 56 Q52 56 47 64Z" fill="url(#a3mH)" stroke="${DK}" stroke-width="1.6" stroke-linejoin="round"/>
   <path d="M42 86 Q39 118 41 148 M48 96 Q45 124 48 150 M76 96 Q79 124 76 150 M82 86 Q85 118 83 148 M62 132 V154" stroke="${HS}" stroke-width="1.1" fill="none" opacity=".6"/>
   <path d="M45 76 Q41 104 43 134 M79 76 Q83 104 81 134" stroke="${HL}" stroke-width="1.5" fill="none" opacity=".7"/></g></g>
@@ -24500,14 +24625,14 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
       const H = c3x(s); if(H && H.hit) add += H.hit(h, s, t, K) || 0;
       amount += add; }
     amount = _hit.call(this, h, s, t, K, amount);
-    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (c3fx(h, 'c3lord') ? 1.75 : 1.5));
+    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (1 + (c3fx(h, 'c3lord') ? .75 : .5) * c3Cps(h, 'c3lord')));
     return amount; }; }
 { const _oh = krOnHit; krOnHit = function(h, s, t, K, dealt){
     const r = _oh.apply(this, arguments);
     try {
       if(!K.c3hits.includes(t)) K.c3hits.push(t);
       const H = c3x(s); if(H && H.onHit) H.onHit(h, s, t, K, dealt);
-      if(K.c3c && K.c3c.key === 'sparkarrow' && h.status.c3cond && !t.dead && t.hp > 0) applyStatus(t, 'c3static', c3fx(h, 'c3cond') ? 2 : 1);   // Storm Conductor
+      if(K.c3c && K.c3c.key === 'sparkarrow' && h.status.c3cond && !t.dead && t.hp > 0) applyStatus(t, 'c3static', (c3fx(h, 'c3cond') ? 2 : 1) * c3Cps(h, 'c3cond'));   // Storm Conductor
       if(h.status.c3open && s.atkType === 'back' && (t.status.vulnerable || 0) > 0 && !K.c3os){ K.c3os = true; gainBlock(h, h.status.c3open, true); }   // Open Season
       if(K.atk && dealt > 0) c3ChainPass(t, dealt, K.c3agony === t);   // Pain Chain
     } catch(e){ console.error(e); }
@@ -24517,7 +24642,7 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
     try {
       const H = c3x(s); if(H && H.post && !h.dead) await H.post(h, c, s, d, K);
       if(c.c3ret) c.c3ret = 0;
-      if(K.c3anyCrit && h.status.c3pred && h.c3predR !== S.round){ h.c3predR = S.round; c3Energy(h, 1); if(c3fx(h, 'c3pred')) drawCards(h, 1); }   // Predator's Patience
+      if(K.c3anyCrit && h.status.c3pred && h.c3predR !== S.round){ h.c3predR = S.round; c3Energy(h, c3Cps(h, 'c3pred')); if(c3fx(h, 'c3pred')) drawCards(h, 1); }   // Predator's Patience
       if(K.killed && K.gcUsed && h.status.c3prize) c3Gold(h, h.status.c3prize);                           // Prize Fighter
       if(d.type === 'attack' && !h.c3noRec){ (h.c3turnAtk = h.c3turnAtk || []).push({c, r:S.round, key:c.key}); }
     } catch(e){ console.error(e); }
@@ -24806,6 +24931,369 @@ function buddyGacha(ev){
   };
   step();
 }
+/* ---------- Nightmare: eigener Klang; ausgelöst durch Reality Distortion (9+): größerer, böserer Riss ---------- */
+{ const _sk = nightmareSkull; let lastT = 0; nightmareSkull = function(e){
+    if(PREVIEW || !e || !e.el) return;
+    const rift = (e.nmBoost || 1) > 1, now = performance.now();
+    if(now - lastT > 140){ lastT = now; try { AUDIO.sfx(rift ? 'nmrift' : 'nmare'); } catch(x){} }   // mehrere gleichzeitig (AoE): nur ein Klang
+    if(rift && !gxOff()){ const r = c3NmRift(e); try { const sk = [...e.el.querySelectorAll('.nmrift .nr-skull')].pop(); if(sk) c3NmMask(sk, e); } catch(x){} return r; }
+    const r = _sk.apply(this, arguments); try { const sk = [...e.el.querySelectorAll('.nmskull')].pop(); if(sk) c3NmMask(sk, e); } catch(x){} return r; }; }
+/* Nightmare-Schädel: genau über der HP-Leiste des Gegners durchsichtiger (Maske folgt der Animation Bild für Bild) */
+function c3NmMask(sk0, e){
+  const sk = sk0.querySelector('svg') || sk0;                               // Maske aufs SVG, damit der Schein (Filter am Rahmen) nicht abgeschnitten wird
+  const tick = () => {
+    if(!sk.isConnected) return;
+    const bar = e.el && (e.el.querySelector('.bars') || e.el.querySelector('.hp'));
+    if(bar){ const r = bar.getBoundingClientRect(), s = sk.getBoundingClientRect(), bw = sk.offsetWidth || (sk.width && sk.width.baseVal && sk.width.baseVal.value) || sk0.offsetWidth, k = bw ? s.width / bw : 1;
+      if(k > 0.01 && r.width){ const x = (r.left - s.left) / k - 2, y = (r.top - s.top) / k - 2, w = r.width / k + 4, h = r.height / k + 4;
+        const m = `linear-gradient(#000,#000) 0 0 / 100% 100% no-repeat, linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.72)) ${x}px ${y}px / ${w}px ${h}px no-repeat`;
+        sk.style.webkitMask = m; sk.style.mask = m; sk.style.webkitMaskComposite = 'source-out'; sk.style.maskComposite = 'subtract'; } }
+    requestAnimationFrame(tick); };
+  tick();
+}
+function c3NmRift(e){
+  const sp = e.el.querySelector('.sprite') || e.el, T = 2300;
+  const W = document.createElement('div'); W.className = 'nmrift';
+  const tear = (d, w) => `<path d="${d}" class="nr-tb" stroke-width="${w + 3}"/><path d="${d}" class="nr-tc" stroke-width="${w}"/>`;
+  W.innerHTML = `<svg class="nr-tear" viewBox="0 0 100 100" preserveAspectRatio="none">
+      ${tear('M50 48 L44 36 L47 27 L39 14 L42 4', 2.2)}${tear('M50 48 L60 40 L66 44 L78 30 L92 26', 2)}${tear('M50 48 L58 58 L54 68 L63 80 L60 96', 2.2)}
+      ${tear('M50 48 L38 54 L30 50 L18 62 L6 64', 1.8)}${tear('M47 27 L56 22', 1.1)}${tear('M54 68 L44 74', 1.1)}${tear('M66 44 L70 56', 1)}</svg>
+    <div class="nr-ring"></div><div class="nr-ring r2"></div>
+    <div class="nr-skull"><svg viewBox="-4 -14 126 146"><defs>
+      <radialGradient id="nrG" cx="50%" cy="38%" r="62%"><stop offset="0" stop-color="#3a1240"/><stop offset=".65" stop-color="#0c0310"/><stop offset="1" stop-color="#000"/></radialGradient>
+      <radialGradient id="nrM" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ff5ab0"/><stop offset=".6" stop-color="#c8186a"/><stop offset="1" stop-color="#3a0420" stop-opacity="0"/></radialGradient></defs>
+      <g class="nr-smoke" fill="#0a0410"><path d="M26 96 Q14 120 30 132 Q34 114 42 104Z"/><path d="M92 96 Q104 120 88 132 Q84 114 76 104Z"/><path d="M52 112 Q48 126 59 134 Q70 126 66 112Z"/></g>
+      <path d="M26 30 Q4 20 0 -10 Q14 10 34 18Z M92 30 Q114 20 118 -10 Q104 10 84 18Z" fill="#0a0410" stroke="#000" stroke-width="1.5"/>
+      <ellipse class="nr-maw" cx="59" cy="99" rx="23" ry="9" fill="url(#nrM)"/>
+      <g class="nr-jaw"><path d="M30 94 Q32 120 59 122 Q86 120 88 94 L82 94 L78 103 L73 95 L68 104 L63 96 L59 105 L55 96 L50 104 L45 95 L40 103 L36 94Z" fill="url(#nrG)" stroke="#000" stroke-width="2"/></g>
+      <path d="M59 6 C26 6 12 30 14 56 C15 70 22 78 28 84 L30 94 L36 94 L40 101 L44 94 L48 102 L52 94 L56 102 L59 94 L62 102 L66 94 L70 102 L74 94 L78 101 L82 94 L88 94 L90 84 C96 78 103 70 104 56 C106 30 92 6 59 6Z" fill="url(#nrG)" stroke="#000" stroke-width="2"/>
+      <path class="nr-crk" d="M59 7 L54 20 L62 29 L55 41 M62 29 L70 33" fill="none" stroke="#d04aff" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M22 56 C22 44 34 42 43 45 C51 48 50 60 46 67 C42 73 29 73 25 67Z M96 56 C96 44 84 42 75 45 C67 48 68 60 72 67 C76 73 89 73 93 67Z" fill="#000"/>
+      <path d="M26 48 L44 54 M92 48 L74 54" stroke="#000" stroke-width="4" stroke-linecap="round"/>
+      <g class="nr-eye"><circle cx="36" cy="59" r="12" fill="#ff2a6a" opacity=".28"/><circle cx="82" cy="59" r="12" fill="#ff2a6a" opacity=".28"/>
+        <ellipse cx="36" cy="59" rx="5.5" ry="4.2" fill="#ff3a7a"/><ellipse cx="82" cy="59" rx="5.5" ry="4.2" fill="#ff3a7a"/><path d="M36 56 V62 M82 56 V62" stroke="#2a0010" stroke-width="1.6"/></g>
+      <path d="M59 71 L51 85 L59 82 L67 85Z" fill="#000"/></svg></div>`;
+  for(let i = 0; i < 9; i++){ const m = document.createElement('i'); m.className = 'nr-mote'; m.style.cssText = `--x:${(i / 8 - .5) * 150 + (Math.random() * 16 - 8)}px;--h:${70 + Math.random() * 70}px;--d:${(.25 + Math.random() * .55).toFixed(2)}s`; W.appendChild(m); }
+  e.el.appendChild(W); setTimeout(() => W.remove(), T + 100);
+  sp.animate([{filter:'none', transform:'none'}, {filter:'brightness(.35) saturate(2.2) hue-rotate(-40deg) drop-shadow(-4px 0 0 #ff2a8a) drop-shadow(4px 0 0 #6a3aff)', transform:'translateX(-4px) skewX(-6deg)', offset:.06},
+    {filter:'brightness(1.6) drop-shadow(5px 0 0 #ff2a8a) drop-shadow(-5px 0 0 #6a3aff)', transform:'translateX(5px) skewX(5deg)', offset:.1}, {filter:'brightness(.4) drop-shadow(0 0 14px #c83aff)', transform:'translateX(-2px)', offset:.15},
+    {filter:'brightness(.55) drop-shadow(0 0 16px #c83aff)', transform:'none', offset:.55}, {filter:'none', transform:'none'}], {duration:T * .8, easing:'ease-out'});
+  const V = document.createElement('div'); V.className = 'nr-vign'; const r = sp.getBoundingClientRect(); V.style.cssText = `--x:${r.left + r.width / 2}px;--y:${r.top + r.height / 2}px`;
+  document.body.appendChild(V); V.animate([{opacity:0}, {opacity:1, offset:.14}, {opacity:.8, offset:.5}, {opacity:0}], {duration:1500, easing:'ease-in-out', fill:'forwards'}); setTimeout(() => V.remove(), 1600);
+}
+/* ---------- Guardian's Oath: Bindung endet mit dem Kampf, schwebendes Schild vor dem Geschützten ---------- */
+{ const _fs = krFightStart; krFightStart = function(h){ if(h) delete h.kxOath; return _fs.apply(this, arguments); }; }
+const C3_OSHIELD = `<svg viewBox="0 0 60 72"><defs><linearGradient id="c3osG" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff6c8" stop-opacity=".7"/><stop offset=".5" stop-color="#ffe27a" stop-opacity=".38"/><stop offset="1" stop-color="#8ac4ff" stop-opacity=".45"/></linearGradient></defs>
+  <path d="M30 3 L55 12 V33 Q55 56 30 69 Q5 56 5 33 V12Z" fill="url(#c3osG)" stroke="#ffe8a0" stroke-width="2.6" stroke-opacity="1"/>
+  <path d="M30 10 L48 17 V33 Q48 50 30 61 Q12 50 12 33 V17Z" fill="none" stroke="#fff4c4" stroke-width="1" stroke-opacity=".5"/>
+  <path d="M30 20 V48 M20 30 H40" stroke="#fff0b0" stroke-width="3.4" stroke-linecap="round" stroke-opacity=".85"/>
+  <path class="c3os-sh" d="M10 14 L22 9 L14 40Z" fill="#fff" opacity=".25"/></svg>`;
+function c3OathShieldSync(u){
+  if(PREVIEW || !u || !u.el) return;
+  const sp = u.el.querySelector('.sprite'); if(!sp) return;
+  let el = sp.querySelector(':scope > .c3oshield'); const on = !!u.status.c3oath;
+  if(on && !el){ el = document.createElement('div'); el.className = 'c3oshield'; el.innerHTML = C3_OSHIELD; sp.appendChild(el); }
+  else if(!on && el){ el.classList.add('off'); setTimeout(() => el.remove(), 400); }
+}
+function c3OathShieldHit(u){ const el = u && u.el && u.el.querySelector('.c3oshield'); if(!el || gxOff()) return; el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit'); }
+/* Lagerfeuer/Events: während der Upgrade-Animation den Bildschirm nicht neu aufbauen (Aktionen anderer Spieler) – danach nachholen */
+{ const _pf = postFlow; postFlow = function(){
+    if(!PREVIEW && !FASTFWD && document.querySelector('body > .gxl.gxup')){ clearTimeout(postFlow._t); postFlow._t = setTimeout(() => postFlow(), 250); return; }
+    return _pf.apply(this, arguments); }; }
+/* ---------- Debuff-Edelsteine auf „Trägern“: Karten ohne eigenen Angriff, deren Schadens-Bonus woanders Schaden macht
+   (Buffs wie Hour of Awakening, Spirit Wolf, Might/Blood Rage; nächster Angriff +X; Angriffe diesen Zug +X; Afterparty Strike …).
+   Der Effekt des Edelsteins (Poison, Burn, Ice, Lightning, Bleed, Toxin, Mark, Dream) wird von diesem Schaden getragen. ---------- */
+const C3_CARRY_GEMS = ['poison', 'burn', 'ice', 'lightning', 'toxingem', 'bleedgem', 'markgem', 'dreamgem'];
+const C3_CARRY_DIRECT = ['hourAwake', 'spWolf'];                         // Buffs, die selbst Schaden machen
+function c3IsCarrier(c){
+  const d = CARDS[c.key]; if(!d || d.dmg || d.dmgMin || d.blockStrike || (d.ax && (d.ax.cata || d.ax.efuse))) return false;
+  try { const st = stats({...c, gems:[]}); return !!(gemFlexHas(st, 'dmg') && !st.dmg && !st.dmgMax); } catch(e){ return false; }
+}
+function c3CarryOk(c, g){
+  if(!g || !C3_CARRY_GEMS.includes(g.type) || !c3IsCarrier(c)) return false;
+  const T = GEM_TYPES[g.type]; if(T.spec && !(c.gems || []).length && false) return false;
+  return true;
+}
+function c3CrAdd(a, b){ if(!b) return a; const r = {...(a || {})}; for(const k in b) if(b[k]) r[k] = (r[k] || 0) + b[k]; return Object.keys(r).length ? r : null; }
+function c3CrGet(h, k){ return h && h.c3cr && h.c3cr[k] || null; }
+function c3CrRun(P, fn){ const pv = S._c3cc; S._c3cc = c3CrAdd(c3CrAdd(null, pv), P); try { return fn(); } finally { S._c3cc = pv; } }
+function c3CarryHit(e, P){
+  if(!P || !e || e.hero || e.dead || e.hp <= 0) return;
+  if(P.poison) applyStatus(e, 'poison', P.poison);
+  if(P.burn) applyStatus(e, 'burn', P.burn);
+  if(P.ice) applyStatus(e, 'ice', P.ice);
+  if(P.bleed) applyStatus(e, 'bleed', P.bleed);
+  if(P.mark) applyStatus(e, 'mark', P.mark);
+  if(P.dream && !e.dead) addDream(e, P.dream);
+  if(P.light && !e.dead && e.hp > 0){ const x = rand(0, P.light); if(x > 0){ S._c3ccIn = 1; try { dealDamage(e, x); } finally { S._c3ccIn = 0; } } }
+}
+/* stats: Edelstein-Anteile der Debuffs aus der Karte herausnehmen und als „carry“ merken */
+{ const _st = stats; stats = function(c){
+    const s = _st.apply(this, arguments);
+    try { if(c && (c.gems || []).some(g => C3_CARRY_GEMS.includes(g.type)) && c3IsCarrier(c)){
+      const s0 = _st.call(this, {...c, gems:(c.gems || []).filter(g => !C3_CARRY_GEMS.includes(g.type))}), P = {};
+      const df = (a, b) => Math.max(0, (a || 0) - (b || 0));
+      P.poison = df(s.poison, s0.poison); P.burn = df(s.burn, s0.burn); P.ice = df(s.ice, s0.ice); P.light = df(s.bonusRange, s0.bonusRange);
+      P.bleed = df(s.kx && s.kx.bleed, s0.kx && s0.kx.bleed); P.mark = df(s.mark, s0.mark); P.dream = df(s.dream, s0.dream);
+      s.poison = s0.poison; s.burn = s0.burn; s.ice = s0.ice; s.bonusRange = s0.bonusRange; s.mark = s0.mark; s.dream = s0.dream;
+      if(s.kx) s.kx = {...s.kx, bleed:s0.kx && s0.kx.bleed || 0};
+      s.carry = c3CrAdd(null, P); } } catch(e){}
+    return s; }; }
+const C3_CARRY_TXT = P => [P.poison && `${P.poison} Poison`, P.burn && `${P.burn} Burn`, P.ice && `${P.ice} Ice`, P.bleed && `${P.bleed} Bleed`, P.mark && `${P.mark} Mark`, P.dream && `${P.dream} Dream`].filter(Boolean);
+function c3CarryKind(s){ const x = {...(s.ax || {}), ...(s.kx || {})};
+  if(s.buff && C3_CARRY_DIRECT.includes(s.buff.key)) return 'direct';
+  if(x.alphaDmg || x.dmDelayDmg) return 'direct';
+  return 'boost'; }
+function c3CarryLine(s){
+  const P = s.carry; if(!P) return '';
+  const L = C3_CARRY_TXT(P), lt = P.light ? ` and +0–${P.light} damage` : '';
+  const what = L.length ? `applies ${L.join(', ')}${lt}` : `deals +0–${P.light} damage`;
+  return c3CarryKind(s) === 'direct' ? `Its damage also ${what.replace(/^applies/, 'applies')}.` : `Attacks it boosts also ${what.replace(/^applies/, 'apply').replace(/^deals/, 'deal')} per hit.`;
+}
+/* Ausspielen: Ladung an der passenden Stelle ablegen; Angriffe nehmen aktive Ladungen mit */
+{ const _pc = playCard; playCard = async function(h, i, target){
+    const c = h && h.hand && h.hand[i]; let s = null, ctxSet = false, pv = S._c3cc;
+    try { if(c && !PREVIEW !== undefined){ s = stats(c); const d = CARDS[c.key];
+      const R = h.c3cr = h.c3cr || {};
+      let P = s.carry && c3CarryKind(s) === 'direct' ? s.carry : null;       // Alpha's Call: eigener Schaden
+      if((s.dmg || s.dmgMax || d.type === 'attack') && !s.carry){               // Angriff: aktive Ladungen
+        for(const k in R) if(!['next', 'turn', 'might', 'bloodrage'].includes(k) && !C3_CARRY_DIRECT.includes(k) && h.status[k] && R[k] && typeof R[k] === 'object' && !Array.isArray(R[k]) && !('r' in R[k])) P = c3CrAdd(P, R[k]);   // weitere Verstärker-Buffs
+        if(h.status.might && R.might) P = c3CrAdd(P, R.might);
+        if(h.status.bloodrage && R.bloodrage && krLo(h, 50)) P = c3CrAdd(P, R.bloodrage);    // nur wenn Blood Rage gerade wirkt
+        if(R.next && R.next.length && !(h.kxNext || []).length) R.next = R.next.filter(q => !q.kx);   // „nächster Angriff“ abgelaufen
+        if(R.turn && R.turn.r === S.round) P = c3CrAdd(P, R.turn.p);
+        if(R.next && R.next.length){ for(const q of R.next){ P = c3CrAdd(P, q.p); q.n--; } R.next = R.next.filter(q => q.n > 0); }   // alle wartenden „nächster Angriff“-Boni gelten für diesen Angriff
+      }
+      if(P){ S._c3cc = c3CrAdd(c3CrAdd(null, pv), P); ctxSet = true; } } } catch(e){}
+    try { return await _pc.apply(this, arguments); }
+    finally {
+      if(ctxSet) S._c3cc = pv;
+      try { if(s && s.carry && !s.carryDirect){ const x = {...(s.ax || {}), ...(s.kx || {})};
+        const rc = target && S.heroes[target] && CARDS[c.key].allyTarget ? S.heroes[target] : h, R = rc.c3cr = rc.c3cr || {};
+        if(s.buff) R[s.buff.key] = c3CrAdd(R[s.buff.key], s.carry);
+        else if(x.turnDmg) R.turn = {r:S.round, p:c3CrAdd(R.turn && R.turn.r === S.round ? R.turn.p : null, s.carry)};
+        else if(x.investDmg) (R.next = R.next || []).push({p:s.carry, n:x.invest || 1});
+        else if(x.sentDmg) (R.next = R.next || []).push({p:s.carry, n:x.sentN || 1});
+        else if(x.feastPer) (R.next = R.next || []).push({p:s.carry, n:3});
+        else if(x.nextDmg || x.lo50Dmg || x.lo50Next || x.shiftDmg || x.weakDmg || x.invisDmg || x.spDmg || x.pDmg || x.contract || x.fullPow || x.hymn || x.promise || x.rebirth || x.hotPow || x.bened || x.focus || x.c3n) (R.next = R.next || []).push({p:s.carry, n:1, kx:!!(x.nextDmg || x.lo50Next)}); } } catch(e){}
+    } }; }
+{ const _fs2 = krFightStart; krFightStart = function(h){ if(h) delete h.c3cr; return _fs2.apply(this, arguments); }; }
+{ const _dd = dealDamage; dealDamage = function(t, amount){
+    const r = _dd.apply(this, arguments);
+    try { const P = S._c3cc; if(P && !S._c3ccIn && t && !t.hero && amount > 0) c3CarryHit(t, P); } catch(x){}
+    return r; }; }
+/* Kartentexte: „it“ für Helden → they/them/their (bzw. „the hero“) */
+const C3_HERO_PRON = [
+  [/If this brings it to full HP: it deals (.+?) more damage per hit/g, 'If this fully heals the hero: +$1 damage per hit'],
+  [/\b([Hh])eal it (?=.{0,40}?\bagain\b)/g, '$1eal '],
+  [/heal the target (.+?) of its max HP/g, 'heal the target $1 of max HP'],
+  [/heal it (.+?) max HP each turn; every 2nd heal-over-time tick on it\b/g, 'heal the hero $1 max HP each turn; every 2nd heal-over-time tick'],
+  [/Reaching full HP: its next attack/g, 'Reaching full HP: next attack'],
+  [/bonus damage on its next Attack's first hit/g, "bonus damage on the first hit of the target's next Attack"],
+  [/\bits next attack/g, "the target's next attack"],
+  [/can't die from a single hit – it stays at 1 HP instead/g, "can't die from a single hit and stays at 1 HP instead"],
+  [/heal it (.+?) for every 2 (.+?) it still has/g, 'heal the hero $1 for every 2 $2 left'],
+  [/hand: it gains\b/g, 'hand: the hero gains'], [/A hero gets (.+?) shuffled into their draw pile/g, "Shuffle $1 into a hero's draw pile"],
+  [/round it draws/g, 'round the hero draws'],
+  [/when they attack it\b/g, 'when they attack the hero'],
+  [/You take half the damage it takes, and enemies that hit it take/g, "You take half the ally's damage. Enemies that hit the ally take"],
+];
+{ const _cd3 = cardDesc; cardDesc = function(c){ let out = _cd3.apply(this, arguments);
+    try { const d = c && CARDS[c.key]; if(d && (d.allyTarget || /Any hero|the hero|ally/i.test(out))) for(const [a, b] of C3_HERO_PRON) out = out.replace(a, b); } catch(e){}
+    return out; }; }
+/* „Next Attack“-Buff: klares Waffen-Symbol (Schwert mit Glühen und Plus) statt Axt/Dreizack (sah aus wie ein Schirm) */
+SVG.krnextIcon = KRI(`<defs><linearGradient id="krnBl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#cfd6e0"/><stop offset="1" stop-color="#8590a2"/></linearGradient></defs>
+  <path d="M38 2 L34 11.5 L19.5 26 L14 20.5 L28.5 6Z" fill="#ff6a1a" opacity=".55" transform="translate(1.5 1.5)"/>
+  <path d="M38 2 L34 11.5 L19.5 26 L14 20.5 L28.5 6Z" fill="url(#krnBl)" stroke="#141820" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M35.5 4.5 L17.5 22.5" stroke="#6a7486" stroke-width="1.4"/>
+  <path d="M10 19.5 L20.5 30" stroke="#141820" stroke-width="7" stroke-linecap="round"/><path d="M10 19.5 L20.5 30" stroke="#f2c24a" stroke-width="4.2" stroke-linecap="round"/>
+  <path d="M15.5 25 L8.5 32" stroke="#141820" stroke-width="6" stroke-linecap="round"/><path d="M15.5 25 L8.5 32" stroke="#b0302a" stroke-width="3.4" stroke-linecap="round"/>
+  <circle cx="7" cy="33.5" r="3.4" fill="#f2c24a" stroke="#141820" stroke-width="1.8"/>
+  <path d="M2.5 12 h11 M8 6.5 v11" stroke="#141820" stroke-width="6" stroke-linecap="round"/><path d="M2.5 12 h11 M8 6.5 v11" stroke="#ffd04a" stroke-width="3.6" stroke-linecap="round"/>`);
+try { STATUS.krnext.iconFor = () => 'krnextIcon'; } catch(e){}
+/* Dornenschaden: zählt für den Helden mit den Dornen (Stats „Thorns“) */
+function c3ThornDmg(h, e, v){ const pa = S.actor; S.actor = h; S._thornDmg = 1; try { return dealDamage(e, v); } finally { S._thornDmg = 0; S.actor = pa; } }
+/* Foil einheitlich: Wird die normale Foil-Version 1 Energie billiger, gilt das auch für Foil+ (statt anderer Foil-Boni) */
+{ const _st3 = stats; stats = function(c){
+    const s = _st3.apply(this, arguments);
+    try { if(c && c.foil && c.upgraded && !s.foilCost && !c._c3fb){
+      const b = _st3.call(this, {...c, upgraded:false, _c3fb:1});
+      if(b.foilCost){ const u = _st3.call(this, {...c, foil:false, _c3fb:1}); if(u.cost > 0) return {...s, ...u, cost:u.cost - 1, foilCost:true}; } } } catch(e){}
+    return s; }; }
+/* Mehrzahl: „draw 2 card“ → „draw 2 cards“ */
+{ const _cd4 = cardDesc; cardDesc = function(c){ let out = _cd4.apply(this, arguments);
+    try { out = out.replace(/(\b(?:[2-9]|\d{2,})(?:<\/b>)?\s+(?:extra\s+|more\s+)?)card\b(?!s)/g, '$1cards'); } catch(e){} return out; }; }
+/* Dream-Tooltip: Nightmare-Schwelle und -Schaden mit Dream Eater (20 / doppelt) */
+try { STATUS.dream.tip = n => { const de = dreamEaterOn(), cap = dreamCap();
+  return `Dream ${n}/${cap}: ${n >= 7 ? 'takes 25% more damage and deals 25% less' : n >= 4 ? 'deals 25% less damage' : 'harmless for now'}. At ${cap}: Nightmare – loses ${de ? 40 : 20}% of its max HP (bosses ${de ? 20 : 10}%).`; }; } catch(e){}
+/* ===== Buffs mehrfach spielen (30.11. abends): jede Kopie lohnt sich =====
+   Zahlen-Buffs: Werte addieren sich (Status-Zahl). Stufen-/Schalter-Buffs (BUFF_LEVEL_KEYS): beste Stufe zählt, die Wirkung
+   wird mit der Summe der Kopien multipliziert (normale Kopie 1, Foil-Kopie 1,5). Sonderfälle siehe C3_STACK. */
+Object.assign(BUFF_LEVEL_KEYS, {sgPoly:'max', sgMagnum:'max', sgPlatinum:'max', sgGoat:'max', sgShowGo:'max', sgStagePres:'max', sgPrism:'max', sgSuperstar:'max',
+  c3pred:'max', c3cond:'max', c3lord:'max', c3apex:'max', koSplash:'max', koTricked:'max', heartabyss:'max', sgLegends:'max', sgChart:'max'});
+function c3Cps(u, k){ return u && u.status && u.status[k] ? Math.max(1, ((u.bcl && u.bcl[k]) || []).length || (u.bcopy && u.bcopy[k]) || 1) : 0; }   // Anzahl Kopien
+{ const _ba = buffApply; buffApply = function(u, key, n, foil){
+    const had = !!(u && u.status && u.status[key]);
+    const r = _ba.apply(this, arguments);
+    try { u.bcl = u.bcl || {}; if(!had || !u.bcl[key]) u.bcl[key] = []; u.bcl[key].push({n, foil:foil || 1}); } catch(e){}
+    return r; }; }
+bcp = function(u, key){
+  if(!u || !u.status || !u.status[key]) return 0;
+  if(!BUFF_LEVEL_KEYS[key]) return 1;                                     // Zahlen-Buffs: die Zahl selbst ist schon die Summe
+  const L = u.bcl && u.bcl[key];
+  if(L && L.length) return L.reduce((a, c) => a + (c.foil || 1), 0);
+  return Math.max(1, (u.bcopy && u.bcopy[key]) || 1) * ((u.bfoil && u.bfoil[key]) || 1); };
+/* Enduring Thorns: jede Kopie halbiert den Verlust (Upgrade zählt doppelt): 50 / 75 / 87,5 % … */
+function c3EndKeep(h){ const L = (h.bcl && h.bcl.enduring) || [{n:h.status.enduring || 1}]; const k = L.reduce((a, c) => a + ((c.n || 1) >= 2 ? 2 : 1), 0); return 1 - Math.pow(0.5, k); }
+try { STATUS.enduring.tip = (n, u) => `Enduring Thorns (buff): at the start of your turn you keep ${Math.round((u ? c3EndKeep(u) : (n >= 2 ? .75 : .5)) * 1000) / 10}% of your Thorns. Every extra copy halves the loss.`; } catch(e){}
+/* Dream Eater: Nightmare-Schaden ×(1 + Kopien) */
+function c3DEMult(){ let m = 0; for(const x of (S.heroes ? living() : [])) if(x.status.dreameater) m = Math.max(m, bcp(x, 'dreameater')); return m ? 1 + m : 1; }
+/* Avatar of the Wild: automatische Auslösungen = Upgrade-Kopien + weitere Kopien */
+function c3AvWildN(h){ const L = (h.bcl && h.bcl.avatarWild) || [{n:h.status.avatarWild || 1}]; return (L.some(c => (c.n || 1) >= 2) ? 1 : 0) + Math.max(0, L.length - 1); }
+/* Magnum Opus: 5 Cheer je Kopie, mit einer Upgrade-Kopie alles */
+function c3MagCarry(h){ const L = (h.bcl && h.bcl.sgMagnum) || [{n:h.status.sgMagnum || 1}]; return L.some(c => (c.n || 1) >= 2) ? Infinity : 5 * L.length; }
+/* Legends Never Die: eine Rettung pro Kopie; jede Kopie behält ihre Stufe */
+function c3LegUse(t){ const L = t.bcl && t.bcl.sgLegends && t.bcl.sgLegends.length ? t.bcl.sgLegends : [{n:t.status.sgLegends || 1}]; const i = L.findIndex(c => (c.n || 1) >= 2); const c = L.splice(i >= 0 ? i : 0, 1)[0];
+  if(t.bcl) t.bcl.sgLegends = L; if(!L.length) delete t.status.sgLegends; else if(t.bcopy) t.bcopy.sgLegends = L.length; return (c.n || 1) >= 2; }
+/* Schalter-Buffs ohne steigerbare Wirkung (G.O.A.T.): ist der Buff schon aktiv, zieht die Karte stattdessen 2 Karten */
+const C3_BUFF_DUP_DRAW = new Set(['sgGoat']);
+{ const _pc = playCard; playCard = async function(h, i, target){
+    let dup = null; try { const c = h && h.hand && h.hand[i], d = c && CARDS[c.key]; if(d && d.buff && C3_BUFF_DUP_DRAW.has(d.buff.key)){ const rc = d.allyTarget && target && S.heroes[target] ? S.heroes[target] : h; if(rc.status[d.buff.key]) dup = h; } } catch(e){}
+    const r = await _pc.apply(this, arguments);
+    try { if(dup && !dup.dead) drawCards(dup, 2); } catch(e){}
+    return r; }; }
+{ const _cd5 = cardDesc; cardDesc = function(c){ let out = _cd5.apply(this, arguments);
+    try { const d = c && CARDS[c.key]; if(d && d.buff && C3_BUFF_DUP_DRAW.has(d.buff.key)) out = out.replace(/(<b class="vanishkw">)/, 'If already active: draw <b>2</b> cards instead. $1'); } catch(e){} return out; }; }
+/* Regel für neue Buffs: Schalter-Buffs (Status ohne Zahl, flag) sind automatisch Stufen-Buffs (beste Stufe × Kopien über bcp/c3Cps) */
+try { for(const k in CARDS){ const b = CARDS[k].buff; if(b && STATUS[b.key] && STATUS[b.key].flag && !BUFF_LEVEL_KEYS[b.key]) BUFF_LEVEL_KEYS[b.key] = 'max'; } } catch(e){}
+
+/* ---------- Edelsteine auf Karten mit direktem Schaden ohne Grundschaden (Devour Dreams, Grave Gas, Shieldstrike, Mic Drop …):
+   Damage-Edelstein: +X auf jeden Schaden, den die Karte austeilt. Poison/Burn/Ice/Lightning/Bleed/Toxin/Mark/Dream/Vampire: wirken auf jeden dieser Treffer. ---------- */
+const C3_DIRECT_CACHE = {};
+function c3IsDirect(key){
+  if(key in C3_DIRECT_CACHE) return C3_DIRECT_CACHE[key];
+  C3_DIRECT_CACHE[key] = false;
+  const d = CARDS[key]; if(!d || d.buff || d.dmg || d.dmgMin || d.token) return false;
+  let t = ''; try { t = cardDesc({key, id:-9, gems:[]}).replace(/<[^>]+>/g, ''); } catch(e){ return false; }
+  const hit = /\b(deal|deals|take|takes)\b[^.]*\bdamage\b|\d+ damage per\b/i.test(t);
+  const no = /Trap\.|At the start of your next turn|After \d+ of your turns|[Nn]ext (Attack|attack|Counter Punch|Lightning|Back Attack|heal|Poison)|Attacks? (gain|deal)|Servants'|less damage|% more (Fire )?damage|Imprint|hits the target|[Ww]henever|Until your next turn|that hit|this round/.test(t);
+  return C3_DIRECT_CACHE[key] = hit && !no;
+}
+const C3_NATIVE = {};
+function c3GemNative(key, type){                                          // passt der Edelstein schon von sich aus (ohne Träger-Regel)?
+  const id = key + '|' + type; if(id in C3_NATIVE) return C3_NATIVE[id];
+  C3_NATIVE[id] = true;                                                     // Schutz: canSocket0 ruft stats → nicht rekursiv neu prüfen
+  let r = ''; try { r = canSocket0({key, id:-9, gems:[], upgraded:false}, {type, tier:3}); } catch(e){ r = ''; }
+  return C3_NATIVE[id] = !/^(Attacks only|No .* on this card)$/.test(r || '');
+}
+C3_CARRY_GEMS.push('vampire');
+{ const _ok = c3CarryOk; c3CarryOk = function(c, g){
+    if(_ok(c, g)) return true;
+    return !!(g && c && (C3_CARRY_GEMS.includes(g.type) || g.type === 'damage') && c3IsDirect(c.key));
+  }; }
+/* Damage-Edelstein auf Verstärker-Karten: weitere Felder, die als Schaden gelten */
+GEM_FLEX.dmg.fields.push('contract', 'fullPow', 'hymn', 'promise', 'rebirth', 'hotPow', 'bened', 'feastPer', 'focus', 'lo50Next');
+const C3_FLEX_CARD = {c3_steadyaim:['c3n', 'c3m'], c3_balllightning:['c3n']};
+{ const _st4 = stats; stats = function(c){
+    const s = _st4.apply(this, arguments);
+    try { if(c && c.gems && c.gems.length){
+      const d = CARDS[c.key], dir = c3IsDirect(c.key), F = C3_FLEX_CARD[c.key];
+      if(F){ const n = c.gems.filter(g => g.type === 'damage').reduce((a, g) => a + g.tier * (g.fleeting ? FLEET_MULT : 1), 0); if(n){ s.ax = {...(s.ax || {})}; F.forEach(f => { if(s.ax[f] > 0) s.ax[f] += n; }); } }
+      if(dir){
+        const mv = c.gems.filter(g => (C3_CARRY_GEMS.includes(g.type) || g.type === 'damage') && !c3GemNative(c.key, g.type));
+        if(mv.length){
+          const s0 = _st4.call(this, {...c, gems:c.gems.filter(g => !mv.includes(g))}), P = {}, df = (a, b) => Math.max(0, (a || 0) - (b || 0));
+          P.poison = df(s.poison, s0.poison); P.burn = df(s.burn, s0.burn); P.ice = df(s.ice, s0.ice); P.light = df(s.bonusRange, s0.bonusRange);
+          P.bleed = df(s.kx && s.kx.bleed, s0.kx && s0.kx.bleed); P.mark = df(s.mark, s0.mark); P.dream = df(s.dream, s0.dream);
+          P.dmg = mv.filter(g => g.type === 'damage').reduce((a, g) => a + g.tier * (g.fleeting ? FLEET_MULT : 1), 0);
+          P.vamp = mv.filter(g => g.type === 'vampire').reduce((a, g) => a + (g.tier - 1) * (g.fleeting ? FLEET_MULT : 1), 0);
+          for(const k of ['poison', 'burn', 'ice', 'mark', 'dream']) s[k] = s0[k]; s.bonusRange = s0.bonusRange; s.dmg = s0.dmg; s.leech = s0.leech; s.leechCap = s0.leechCap;
+          if(s.kx) s.kx = {...s.kx, bleed:s0.kx && s0.kx.bleed || 0};
+          s.carry = c3CrAdd(s.carry || null, P); s.carryDirect = true; } } } } catch(e){}
+    return s; }; }
+{ const _ck = c3CarryKind; c3CarryKind = function(s){ return s && s.carryDirect ? 'direct' : _ck(s); }; }
+{ const _cl = c3CarryLine; c3CarryLine = function(s){
+    const P = s.carry || {}; let line = '';
+    const rest = {...P}; delete rest.dmg; delete rest.vamp;
+    if(Object.values(rest).some(v => v)) line = _cl({...s, carry:rest});
+    const ex = [P.dmg && `+${P.dmg} damage`, P.vamp && `heal ${P.vamp} HP (max 10 per card)`].filter(Boolean);
+    if(ex.length) line = (line ? line + ' ' : '') + `Each hit: ${ex.join(', ')}.`;
+    return line; }; }
+{ const _dd2 = dealDamage; dealDamage = function(t, amount){
+    try { const P = S._c3cc; if(P && P.dmg && !S._c3ccIn && t && !t.hero && amount > 0){ const a = [...arguments]; a[1] = amount + P.dmg; const r = _dd2.apply(this, a);
+        if(P.vamp && S.actor && S.actor.hero){ P._v = P._v || 0; const x = Math.min(P.vamp, 10 - P._v); if(x > 0){ P._v += x; heal(S.actor, x); } } return r; }
+      if(P && P.vamp && !S._c3ccIn && t && !t.hero && amount > 0 && S.actor && S.actor.hero){ const r = _dd2.apply(this, arguments); P._v = P._v || 0; const x = Math.min(P.vamp, 10 - P._v); if(x > 0){ P._v += x; heal(S.actor, x); } return r; } } catch(e){}
+    return _dd2.apply(this, arguments); }; }
+/* Weitere Karten für Damage-/Debuff-Edelsteine: Buffs mit Schadenszahl, Fallen, Imprints, Rüstungen */
+GEM_FLEX.dmg.buffs.push('voidembrace', 'sgHaters', 'veteran', 'unrelent', 'endlessfury', 'soaked', 'ironGlad', 'hunterBuff', 'c3scent', 'sgRiot', 'awakening', 'toxmut');
+GEM_FLEX.dmg.fields.push('tArmor', 'armShMin', 'armShMax', 'sgBlind', 'lnMin', 'lnMax', 'resF');
+C3_CARRY_DIRECT.push('voidembrace', 'sgHaters');
+Object.assign(C3_FLEX_CARD, {c3_tripwire:['c3n'], c3_springblade:['c3n'], c3_overwatch:['c3n'], c3_killcorridor:['c3n'], c3_houseoftraps:['c3n'], c3_unstableportal:['c3n'], c3_crows:['c3n']});
+const C3_IMPRINT_DMG = ['edge', 'smart', 'master'];
+{ const _ic = c3IsCarrier; c3IsCarrier = function(c){ return _ic(c) || !!(c && C3_FLEX_CARD[c.key]); }; }
+{ const _ok2 = c3CarryOk; c3CarryOk = function(c, g){
+    if(_ok2(c, g)) return true;
+    const d = c && CARDS[c.key]; if(!g || !d) return false;
+    if(g.type === 'damage' && (C3_FLEX_CARD[c.key] || (d.imprint && C3_IMPRINT_DMG.includes(d.imprint.type)))) return true;
+    return false; }; }
+{ const _st5 = stats; stats = function(c){
+    const s = _st5.apply(this, arguments);
+    try { const d = c && CARDS[c.key]; if(d && d.imprint && C3_IMPRINT_DMG.includes(d.imprint.type) && s.imprint && !c3GemNative(c.key, 'damage')){
+      const n = (c.gems || []).filter(g => g.type === 'damage').reduce((a, g) => a + g.tier * (g.fleeting ? FLEET_MULT : 1), 0); if(n) s.imprint = {...s.imprint, n:s.imprint.n + n}; } } catch(e){}
+    return s; }; }
+/* Schaden über loseHP (z. B. „takes damage equal to its Poison“) trägt die Edelstein-Ladung genauso */
+{ const _dd3 = dealDamage; dealDamage = function(){ const pv = S._c3inDD; S._c3inDD = true; try { return _dd3.apply(this, arguments); } finally { S._c3inDD = pv; } }; }
+{ const _lh3 = loseHP; loseHP = function(t, amount, cls){
+    try { const P = S._c3cc; if(P && !S._c3inDD && !S._c3ccIn && !S.dotTick && t && !t.hero && amount > 0){
+      const a = [...arguments]; if(P.dmg) a[1] = amount + P.dmg; const r = _lh3.apply(this, a);
+      if(P.vamp && S.actor && S.actor.hero){ P._v = P._v || 0; const x = Math.min(P.vamp, 10 - P._v); if(x > 0){ P._v += x; heal(S.actor, x); } }
+      c3CarryHit(t, P); return r; } } catch(e){}
+    return _lh3.apply(this, arguments); }; }
+
+/* ---------- Lagerfeuer (30.11. abends): nach der Aktion automatisch fertig, dann gemütlich am Feuer warten ---------- */
+const c3CampChosen = p => !!(p && (p.restDone || p.upgradeDone || p.unsocketDone));
+function c3CampWait(){
+  $('#gemScreen').classList.remove('show'); hideOverlay(); S.uiHero = null;
+  const party = (S.party || []).map(id => S.heroes[id]).filter(Boolean), half = Math.ceil(party.length / 2);
+  roomScreen.className = 'show shx cpx cpx-wait';
+  if(!roomScreen.querySelector('.shx-bg[data-k="camp"]'))
+    roomScreen.innerHTML = `<div class="shx-bg" data-k="camp">${CAMPBG()}</div><div class="cpx-scene"></div><div class="shx-ui"></div>`;
+  const sc = roomScreen.querySelector('.cpx-scene'), pp = x => S.post[x.id] || {};
+  const key = 'wait|' + party.map(x => x.id + x.hp + pp(x).campDone + pp(x).ready + pp(x).restDone + pp(x).upgradeDone + pp(x).unsocketDone).join();
+  if(sc.dataset.k !== key){ sc.dataset.k = key;
+    sc.innerHTML = `<div class="cpx-side l">${party.slice(0, half).reverse().map(x => campHeroHTML(x, false)).join('')}</div>${CAMP_FIRE()}<div class="cpx-side r">${party.slice(half).map(x => campHeroHTML(x, false)).join('')}</div>`; }
+  const open = party.filter(x => S.post[x.id] && !S.post[x.id].ready && !S.post[x.id].campDone);
+  const who = open.length ? `${waitNames(open.map(x => x.id))} ${waitVerb()} still at the fire` : 'Everyone is ready';
+  const ui = roomScreen.querySelector('.shx-ui'), uk = who + '|' + open.length;
+  if(ui.dataset.k !== uk){ ui.dataset.k = uk;
+    ui.innerHTML = `<div class="shx-head"><div><div class="shx-kick">A moment of rest</div><h1>Campfire<small>enjoy the warmth</small></h1></div></div>
+      <div class="cpx-chill"><div class="cpx-chill-in"><span class="cpx-ember"></span><b>${who}</b><span class="cpx-dots"><i></i><i></i><i></i></span></div>
+      <small>The journey continues as soon as everyone is done.</small></div>`; }
+}
+{ const _pf = postFlow; postFlow = function(){
+    try {
+      if(!PREVIEW && S.phase === 'post' && S.post && !busy() && !menuOpen() && !document.querySelector('body > .gxl.gxup')){
+        const P = S.party || [];
+        for(const x of P){ const p = S.post[x];                                  // Aktion gewählt → automatisch fertig (kein „Leave“ mehr nötig)
+          if(mine(x) && p && p.kind === 'camp' && !p.campDone && !p.ready && c3CampChosen(p) && p._c3cd !== S.room){ p._c3cd = S.room; if(S.postPick === x) S.postPick = null; dispatch({t:'campdone', h:x}); return; } }
+        const mineP = P.filter(x => mine(x) && S.post[x]);
+        if(mineP.length && mineP.every(x => S.post[x].kind === 'camp' && (S.post[x].ready || S.post[x].campDone))){
+          for(const x of mineP){ const p = S.post[x]; if(!p.ready && !p.readySent){ p.readySent = true; dispatch({t:'ready', h:x}); } }
+          if(S.phase === 'post') return c3CampWait();
+          return;
+        }
+      }
+    } catch(e){ console.error(e); }
+    return _pf.apply(this, arguments);
+}; }
+/* Lagerfeuer: Status der Mitspieler live nachziehen (Gast bekam Änderungen sonst erst beim nächsten Bildaufbau) */
+setInterval(() => { try {
+  if(PREVIEW || S.phase !== 'post' || !roomScreen.classList.contains('cpx') || !roomScreen.classList.contains('show') || busy() || menuOpen()) return;
+  if(roomScreen.classList.contains('cpx-wait')) return c3CampWait();
+  roomScreen.querySelectorAll('.cpx-scene .cpx-hero[data-hid]').forEach(el => { const x = S.heroes[el.dataset.hid]; if(!x) return;
+    const d = document.createElement('div'); d.innerHTML = campHeroHTML(x, el.classList.contains('cur'));
+    const nt = d.querySelector('.cpx-tag'), ot = el.querySelector('.cpx-tag'); if(nt && ot && nt.innerHTML !== ot.innerHTML) ot.innerHTML = nt.innerHTML; });
+} catch(e){} }, 500);
 
 /* === Kartenänderungen 30.11. – Teil 3: neue Karten (Schlüssel c3_…) === */
 const C3V = (x, b, k) => m2v(x[k], b(k));
@@ -25301,6 +25789,7 @@ Object.assign(STATUS, {
   c3sigil:{icon:'c3sigilIcon', tip:n => `Sigil ${n}: detonates at the start of the Runebinder's next turn for ${n} damage (ignores Block).`},
   c3weakspot:{icon:'c3weakspotIcon', flag:true, tip:() => 'Weak Spot: the next Detonate on this enemy does not use up its Marks.'},
   c3sealed:{icon:'c3sealedIcon', tip:n => `Sealed Veins: Poison can't be removed or reduced by enemy effects (${n} round${n > 1 ? 's' : ''} left).`},
+  c3oath:{icon:'oathIcon', tip:(n, u) => { const w = u && u.kxOath && S.heroes[u.kxOath]; return `Guardian's Oath: ${n}% of the damage you take goes to ${w ? w.name : 'the Thornwarden'}. Enemies that hit you take ${w ? w.name + "'s" : 'their'} Thorns.`; }},
   c3life:{icon:'c3lifeIcon', flag:true, tip:() => 'Lifeline: whenever one of the two linked heroes is healed, the other heals 50% of it.'},
   c3rad:{icon:'c3radIcon', tip:n => `Radiance ${n}: your next Attack deals +${n} damage on its first hit.`},
   c3ovl:{icon:'c3ovlIcon', flag:true, tip:n => `Overflowing Light: ${n}% of your overheal becomes Radiance.`},
@@ -25317,7 +25806,7 @@ Object.assign(STATUS, {
   c3grove:{icon:'c3groveIcon', tip:n => `Sacred Grove: until the Druid's next turn, heroes below 50% HP take ${n}% less damage.`},
   c3guard:{icon:'c3guardIcon', tip:n => `Guardian of Sleep: enemies with Dream deal ${n}% less damage to this hero and gain Dream when they attack it.`},
 });
-Object.assign(STATUS_LABEL, {c3static:'Static', c3sigil:'Sigil', c3weakspot:'Weak Spot', c3sealed:'Sealed Veins', c3life:'Lifeline', c3rad:'Radiance', c3ovl:'Overflowing Light', c3wep:'Soul Weapon',
+Object.assign(STATUS_LABEL, {c3oath:"Guardian's Oath", c3static:'Static', c3sigil:'Sigil', c3weakspot:'Weak Spot', c3sealed:'Sealed Veins', c3life:'Lifeline', c3rad:'Radiance', c3ovl:'Overflowing Light', c3wep:'Soul Weapon',
   c3scent:'Scent of Blood', c3prize:'Prize Fighter', c3open:'Open Season', c3pred:"Predator's Patience", c3cond:'Storm Conductor', c3lord:'Stormlord', c3scrap:'Scrap Armor', c3dcatch:'Dreamcatcher', c3apex:'Apex Predator', c3grove:'Sacred Grove', c3guard:'Guardian of Sleep'});
 ['c3sigil', 'c3sealed', 'c3weakspot'].forEach(k => DEBUFF_SET.add(k));
 DEBUFF_SET.add('c3static'); if(!ENEMY_DEBUFFS.includes('c3static')) ENEMY_DEBUFFS.push('c3static');
@@ -25466,6 +25955,7 @@ function c3StatusSync(u){
     set('c3decoy', 0);                                                    // Tripwire wirkt sofort auf genau diesen Angriff – kein Dauer-Symbol
   } else {
     set('c3day', u.c3day && u.c3day.r === S.round ? u.c3day.n : 0);
+    { const ow = u.kxOath && S.heroes[u.kxOath]; set('c3oath', !u.dead && ow && ow !== u && !ow.dead ? 50 : 0); try { c3OathShieldSync(u); } catch(x){} }
     set('c3sanct', u.c3sanct ? u.c3sanct.max : 0);
     set('c3aim', u.c3aim && u.c3aim.r === S.round ? u.c3aim.n : 0);
     set('c3anchor', P.some(f => f.kind === 'c3anchor' && f.h === u.id) ? 1 : 0);
@@ -25551,9 +26041,9 @@ Object.assign(CARDS.knockout, {name:'Counter Punch', type:'attack', rarity:'lege
 delete CARDS.knockout.draw;
 { const sp = SPECS.brawler.find(x => x.id === 'knockout');
   sp.starter = ['ironjaw', 'grit', 'provoke', 'provoke', 'mouthguard', 'mouthguard', 'ko_gloves', 'ko_standing', 'ko_again', 'handwraps', 'knockout'];
-  sp.desc = 'No Attack cards: he soaks up hits, builds Fury, Power and Guard – and at 10 Fury his Counter Punch hits back the enemy that hurt him most. Fragile at first, he grows with every punch.';
+  sp.desc = 'No Attack cards: he soaks up hits, builds Fury, Power and Guard – and at 10 Fury his Counter Punch hits the enemy with the most HP. Fragile at first, he grows with every punch.';
   sp.passiveName = 'Counter Punch';
-  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP + 10% of the target\'s Max HP, against the enemy that dealt him the most damage.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch hit and every kill gives +1 Max HP permanently.'; }
+  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP + 10% of the target\'s Max HP, against the enemy with the most HP.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch hit and every kill gives +1 Max HP permanently.'; }
 /* ---------- Kartenbilder (alte Knockout-Bilder wiederverwendet, 2 neu) ---------- */
 { const A = (to, from) => { if(CARD_ART[from]) { CARD_ART[to] = CARD_ART[from]; SVG['card_' + to] = `<svg width="54" height="54" viewBox="0 0 54 54">${CARD_ART[from]}</svg>`; if(CARDS[to]) CARDS[to].art = () => SVG['card_' + to]; } };
   A('ko_gloves', 'heavyhands'); A('ko_standing', 'brickwall'); A('ko_mate', 'onetwo'); A('ko_strong', 'montage'); A('ko_focus', 'southpaw'); A('ko_corner', 'ropebounce');
@@ -25601,14 +26091,14 @@ Object.assign(STATUS, {
 });
 Object.assign(STATUS_LABEL, {koSplash:'Your Mate Too!', koDown:'Down With All of You', koAoe:'Down With All of You', koTricked:'Tricked You', koOver:'Overcharge', koTimes:'Counter Punch ×', koFeint:'Feint', koFocused:'Focus', koCorner:'Driven into a Corner', koInvul:'Invulnerable', koPrep:'Preparation', koFFF:'FURY FURY FURY', koLock:'Standing Strong', koAM:'All Mighty', koLast:'Last Resort'});
 try { RADIUS_NO_BUFF.add('koSplash'); RADIUS_NO_BUFF.add('koDown'); RADIUS_NO_BUFF.add('koTricked'); } catch(e){}
-GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP + 10% of the target\'s Max HP, against the enemy that hurt him most. The Counter Punch card is never drawn – socket gems into it.'],
+GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP + 10% of the target\'s Max HP, against the enemy with the most HP. The Counter Punch card is never drawn – socket gems into it.'],
   ['koInvulIcon', 'Invulnerable', 'Takes no damage while it lasts.']);
 /* ---------- Mechanik ---------- */
 function koLastBonus(h){ return h && h.koLast ? 2 * ((h.koPowGain || 0) + (h.koGuardLost || 0) + (h.koHpLost || 0)) : 0; }
 function koFightReset(h){ if(!h || !h.hero) return; h.koDmgBy = {}; h.koFocus = null; h.koTimes = 0; h.koPowGain = 0; h.koGuardLost = 0; h.koHpLost = 0; h.koLast = false; h.koFeint = false; h.koOver = false; h.koDelayR = null; h.koAM = false; h.koFFF = null; h.koPrep = false; h.koPrepE = 0; h.koLockR = null; h.koCornerHeal = 0; h.koPrepR = null; h.koPrepTurn = false; h.koFightK = S.fight; }
 gainFury = function(h, n, src){
   if(!h || h.dead || h.spec !== 'knockout') return;
-  if(src === 'hit'){ if(h.status.koTricked){ n *= 2; if(h.status.koTricked >= 2) applyStatus(h, 'power', 1); } if(h.koPrep) applyStatus(h, 'sgDrawNext', 1); }
+  if(src === 'hit'){ if(h.status.koTricked){ const L = (h.bcl && h.bcl.koTricked) || [{n:h.status.koTricked}]; n *= 1 + L.length; const up = L.filter(c => (c.n || 1) >= 2).length; if(up) applyStatus(h, 'power', up); } if(h.koPrep) applyStatus(h, 'sgDrawNext', 1); }
   const cur = h.status.fury || 0, cap = h.koOver ? 99 : FURY_NEED;
   h.status.fury = Math.min(cap, cur + n); updateUnit(h);
 };
@@ -25618,13 +26108,12 @@ const koSync = h => { if(!h || !h.hero || h.spec !== 'knockout') return; const s
   set('koFFF', h.koFFF && h.koFFF.r === S.round ? 1 : 0); set('koPrep', h.koPrep ? 1 : 0); set('koLock', h.koLockR != null && S.round <= h.koLockR ? h.koLockR - S.round + 1 : 0);
   if(inCombat() && !st.fury) st.fury = 0; };
 { const _uu5 = updateUnit; updateUnit = function(u){ try { if(!PREVIEW && u && u.hero && u.spec === 'knockout') koSync(u); } catch(e){} return _uu5.apply(this, arguments); }; }
-/* Ziel: Focus > Gegner mit Taunt > wer ihm den meisten Schaden gemacht hat > meiste HP */
+/* Ziel: Focus > Gegner mit Taunt > meiste HP */
 function koTarget(h){
   const A = alive().filter(e => !e.status.intangible), L = A.length ? A : alive(); if(!L.length) return null;
   if(h.koFocus){ const f = L.find(e => e.id === h.koFocus); if(f) return f; }
   const tt = L.find(e => e.status.etaunt); if(tt) return tt;
-  const by = h.koDmgBy || {}; let best = null, bv = 0; for(const e of L){ const v = by[e.id] || 0; if(v > bv){ bv = v; best = e; } }
-  return best || L.slice().sort((a, b) => b.hp - a.hp)[0];
+  return L.slice().sort((a, b) => b.hp - a.hp)[0];
 }
 knockoutPunch = async function(h){                                      // Counter Punch
   const c = punchCardOf(h); if(!c || h.dead) return;
@@ -25652,7 +26141,7 @@ knockoutPunch = async function(h){                                      // Count
         amount += cashOwed(h, t);
         if(t.status.mark) amount = Math.round(amount * (1 + Math.min(MARK_CAP, t.status.mark) / 100));
         amount = Math.round(amount * mult);
-        if(half.has(t)) amount = Math.max(1, Math.round(amount * .5));
+        if(half.has(t)) amount = Math.max(1, Math.round(amount * Math.min(1, .5 * c3Cps(h, 'koSplash'))));
         if(h.status.weak) amount = Math.round(amount * WEAK_MULT);
         let dealt; if(feint){ const b = t.block, ag = t.status.aegis; t.block = 0; delete t.status.aegis; dealt = dealDamage(t, amount); if(!t.dead && t.hp > 0){ t.block = b; if(ag) t.status.aegis = ag; } } else dealt = dealDamage(t, amount);
         total += dealt;
@@ -25667,7 +26156,7 @@ knockoutPunch = async function(h){                                      // Count
     }
   }
   floatText(h, `+${hits * times * reps} Max HP`, 'heal-f');
-  if(h.status.koDown) delete h.status.koDown;
+  if(h.status.koDown){ h.status.koDown--; if(h.status.koDown <= 0) delete h.status.koDown; }
   h.koFocus = null; h.koTimes = 0; h.koFeint = false; h.koLast = false; h.koAM = false; h.koOver = false; h.koOverFury = 0;
   (S.enemies || []).forEach(e => { if(e.status.koFocused){ delete e.status.koFocused; updateUnit(e); } });
   S.actor = prevActor; updateUnit(h);
@@ -25682,7 +26171,7 @@ checkPunchInner = async function(h){
 };
 { const _et = enemyTurn; enemyTurn = async function(){                 // Ende des Heldenzugs: Counter Punch kann auch jetzt feuern
     try { if(!PREVIEW){ S._koEnd = true; for(const h of living()) if(h.spec === 'knockout') await checkPunch(h); } } catch(e){ console.error(e); } finally { S._koEnd = false; }
-    if(!alive().length) return;
+    if(!alive().length){ S.phase = 'won'; await sleep(500); return victory(); }   // Counter Punch hat den letzten Gegner erledigt → Sieg (vorher: einfach return → Kampf hing)
     return _et.apply(this, arguments); }; }
 /* Wer hat ihm wie viel Schaden gemacht; DoT-Ticks geben Fury; Invulnerable; Driven into a Corner; Last-Resort-Zähler */
 { const hurt = (t, hp0, b0) => { const lost = Math.max(0, hp0 - Math.max(0, t.hp)); if(lost) t.koHpLost = (t.koHpLost || 0) + lost;
