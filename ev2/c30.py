@@ -692,3 +692,12 @@ R("""/crit/.test(cls || '') ? 'Nightmare' : 'Damage';""", """/crit/.test(cls || 
 
 # Static Armor (Elemental Mage): Rueckschlag ueber saRetaliate (Blitz-Boni, Stats, Aufschluesselung)
 R("""  if(st.armShock){ dealDamage(e, rand(h.m2shMin || 1, st.armShock)); delete st.armShock; updateUnit(h); }""", """  if(st.armShock) saRetaliate(h, e);""")
+
+# Build your Buddy: "Leave" auch im Extrafenster (Heldenwahl, Modifikationen, fertig), sonst verdeckt das Fenster den Leave-Knopf
+R("""<h2>${ttl}</h2></div><button class="evx-btn" id="evmClose">${done ? 'Close' : 'Back'}</button></div>
+        <div class="evm-scroll">${buddyHTML(ev, dec)}</div></div>`;""", """<h2>${ttl}</h2></div><button class="evx-btn" id="evmLeave" ${leftMe ? 'disabled' : ''}>${lbl}</button><button class="evx-btn" id="evmClose">${done ? 'Close' : 'Back'}</button></div>
+        <div class="evm-scroll">${buddyHTML(ev, dec)}</div></div>`;""")
+R("""  const lv = $('#evLeave'); if(lv) lv.onclick = () => { const m = me(); if(m && !leftMe) dispatch({t:'ev', op:'leave', h:m}); };
+  ui.querySelectorAll('.evx-fight""", """  const lv = $('#evLeave'); if(lv) lv.onclick = () => { const m = me(); if(m && !leftMe) dispatch({t:'ev', op:'leave', h:m}); };
+  const lv2 = $('#evmLeave'); if(lv2) lv2.onclick = () => { const m = me(); if(m && !leftMe) dispatch({t:'ev', op:'leave', h:m}); };
+  ui.querySelectorAll('.evx-fight""")
