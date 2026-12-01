@@ -243,6 +243,8 @@
 .sgmring.head svg{width:26px;height:26px}
 /* 01.12.: Aufstellung – bei weniger als 4 Helden wird von vorne aufgefüllt */
 #playerSide{width:506px;justify-content:safe flex-end}
+/* 01.12.: Solo/Duo/Trio: Helden mittig in der eigenen Haelfte (x 24..576), nicht zu den Gegnern gedraengt; 4 Helden wie bisher */
+#playerSide.fgfew{width:552px;justify-content:safe center}
 /* 01.12.: Counter-Punch-Vorschau */
 .c3fist{display:inline-grid;place-items:center;margin-right:2px;vertical-align:middle}
 .c3fist svg{display:block;filter:drop-shadow(0 0 3px rgba(255,120,40,.8))}

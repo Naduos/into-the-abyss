@@ -2,7 +2,7 @@
    skaliert, gilt also für jede Fenstergröße). Die Gegner schrumpfen dafür (wie bei vielen Gegnern) statt auf die Heldenseite zu rutschen;
    die Heldenseite wird nur bei absurder Breite gestaucht. Gemessen werden Sprite, Balken, Block-Schild, Statusreihe, Intent und Name –
    ohne die Sprite-Verschiebung von Angriffs-Ausfallschritten (sonst würden die Gegner mitten im Angriff zucken). Rein optisch. */
-const FG_GAP = 60, FG_HERO_MAX = 610, FG_MIN_Z = 0.3, FG_PARTS = '.sprite, .bars, .bars .blockb, .bars .hp, .statuses, .intent, .uname, .servants, .energy, .shiftctr';
+const FG_GAP = 60, FG_HERO_MAX = 610, FG_MIN_Z = 0.3, FG_PREF_Z = 0.9, FG_E_LEFT = 500, FG_E_RIGHT = 24, FG_PARTS = '.sprite, .bars, .bars .blockb, .bars .hp, .statuses, .intent, .uname, .servants, .energy, .shiftctr';
 function fgExtent(side){                                              // [links, rechts] in Bühnenpixeln, null wenn leer
   const st = document.getElementById('stage'); if(!st || !side) return null;
   const sc = st.getBoundingClientRect().width / 1280 || 1, x0 = st.getBoundingClientRect().left;
@@ -66,6 +66,8 @@ function fgNeighbourGap(side){                                         // Abstan
 function fieldGapFit(light){
   if(typeof PREVIEW !== 'undefined' && PREVIEW) return;
   const es = document.getElementById('enemySide'), ps = document.getElementById('playerSide'); if(!es || !ps) return;
+  { let n = 0; try { n = S && S.heroes ? Object.keys(S.heroes).length : 0; } catch(e){}   // Aufstellung nach Heldenanzahl (Tote bleiben in S.heroes -> Plaetze bleiben im Kampf stabil)
+    const few = n > 0 && n < 4; if(ps.classList.contains('fgfew') !== few) ps.classList.toggle('fgfew', few); }
   if(!light){ fgNeighbourGap(ps); fgNeighbourGap(es); }
   let h = fgExtent(ps);
   if(h && h[1] > FG_HERO_MAX){                                          // Helden + Anhang zu breit: Heldenseite von links her stauchen
@@ -73,6 +75,15 @@ function fieldGapFit(light){
     ps.style.scale = Math.max(0.6, z0 * (FG_HERO_MAX - h[0]) / (h[1] - h[0])).toFixed(3); h = fgExtent(ps);
   } else if(ps.style.scale && (!h || h[1] < FG_HERO_MAX - 40)) ps.style.scale = '';
   if(!h) { return; }
+  {                                                                      // Gegnerhälfte dynamisch: Gegner sollen mindestens mit FG_PREF_Z passen -> Grenze nach links schieben (soweit die Helden Platz lassen)
+    const kids = [...es.children].filter(x => x.offsetParent !== null && !x.classList.contains('fly'));
+    const gp = parseFloat(getComputedStyle(es).columnGap) || 0;
+    const need = kids.reduce((w, x) => w + x.offsetWidth, 0) + gp * Math.max(0, kids.length - 1);
+    let L = FG_E_LEFT;
+    if(need > 0){ const want = 1280 - FG_E_RIGHT - need / FG_PREF_Z; L = Math.max(h[1] + FG_GAP, Math.min(FG_E_LEFT, Math.floor(want))); }
+    const v = L === FG_E_LEFT ? '' : L + 'px';
+    if(es.style.left !== v){ es.style.left = v; if(typeof fgBase === 'function') fgBase(); }
+  }
   for(let i = 0; i < 3; i++){
     const e = fgExtent(es); if(!e) return;
     const minL = h[1] + FG_GAP, z = parseFloat(es.style.scale) || 1;
