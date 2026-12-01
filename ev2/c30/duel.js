@@ -82,13 +82,14 @@ c3Add({
     buffText:'Victory: gain 1 Energy, draw 1 card and <b>Duel</b> 2 the enemy with the most HP.', buffTextUp:'Victory: gain 1 Energy, draw <b class="up">2</b> cards and <b>Duel</b> <b class="up">3</b> the enemy with the most HP.'},
   c3_coup:{name:'Coup de Grâce', rarity:'epic', cost:3, type:'attack', dmg:22, ax:{c3duel3:1}, up:{dmg:6}, upText:'28 damage', c3kw:C3_DUELKW,
     c3txt:() => ['Against your <b>Duel</b> opponent, your Duel bonus counts triple.']},
-  c3_thumbs:{name:'Thumbs Down', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{c3:'gthumbs', c3n:25, c3m:40}, up:{ax:{c3n:10, c3m:15}}, upText:'Below 35%, 55 damage', c3kw:C3_DUELKW,
-    c3txt:(s, x, b) => [`If your <b>Duel</b> opponent is below ${C3V(x, b, 'c3n')}% HP: kill it (bosses take ${C3V(x, b, 'c3m')} damage instead) and gain 15 Gold.`]},
+  c3_thumbs:{name:'Thumbs Down', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{c3:'gthumbs', c3n:25, c3m:40, c3g:15}, up:{ax:{c3n:10, c3m:15}}, upText:'Below 35%, 55 damage', c3kw:C3_DUELKW,
+    c3txt:(s, x, b) => [`If your <b>Duel</b> opponent is below ${C3V(x, b, 'c3n')}% HP: kill it (bosses take ${C3V(x, b, 'c3m')} damage instead) and gain ${C3V(x, b, 'c3g')} Gold.`]},
   c3_undefeated:{name:'Undefeated', rarity:'legendary', cost:4, type:'buff', buff:{key:'c3undef', n:3}, up:{buffN:1}, upText:'+4 damage, 12 Block', c3kw:C3_VICKW,
     buffText:'Victory: your Attacks deal +3 damage for the rest of the fight (Strength) and you gain 8 Block.', buffTextUp:'Victory: your Attacks deal <b class="up">+4</b> damage for the rest of the fight (Strength) and you gain <b class="up">12</b> Block.'},
   c3_sudden:{name:'Sudden Death', rarity:'legendary', cost:3, type:'skill', exhaust:true, ax:{c3:'gduel', c3n:5, c3sd:1, needT:1}, up:{ax:{c3n:3}}, upText:'Duel 8', c3kw:C3_DUELKW,
     c3txt:(s, x, b) => [`<b>Duel</b> ${C3V(x, b, 'c3n')} an enemy. Your Attacks against it gain Crit. Its attacks deal 25% more damage to you.`]},
 }, 'knight', 'gladiator');
+{ const _cdD = cardDesc; cardDesc = function(c){ let out = _cdD.apply(this, arguments); try { if(c && c.key === 'c3_thumbs') out = out.replace('<span class="tgt">Self only</span>', '<span class="tgt">Duel opponent</span>'); } catch(x){} return out; }; }   // Thumbs Down zielt automatisch auf den Duellgegner
 C3H.gduel = {post:async (h, c, s, d, K) => { const e = K.c3t && !K.c3t.hero ? K.c3t : null; if(e) c3DuelSet(h, e, s.ax.c3n, {sc:(s.ax.c3sc || 0) / 100, sd:!!s.ax.c3sd}); if(s.ax.c3blk) gainBlock(h, s.ax.c3blk); }};
 if(!GEM_FLEX.blk.fields.includes('c3blk')) GEM_FLEX.blk.fields.push('c3blk');
 C3H.glunge = {pre:(h, c, s, d, t, r, K) => { K.c3lunge = !!(t && t.c3duel && t.c3duel.by === h.id); }, post:async (h, c, s, d, K) => { if(K.c3lunge) drawCards(h, 1); }};
@@ -96,7 +97,7 @@ C3H.gfeint = {post:async (h) => { h.c3feintR = S.round; }};
 C3H.gthumbs = {need:(h) => c3DuelOf(h) ? '' : 'No Duel opponent',
   post:async (h, c, s, d, K) => { const e = c3DuelOf(h); if(!e) return;
     if(e.hp / e.maxHp * 100 < s.ax.c3n){ if(!PREVIEW) try { c3ThumbsFx(e); } catch(x){} if(!PREVIEW) await sleep(380);
-      if(e.boss) c3OwnerHit(h, e, s.ax.c3m); else { e.block = 0; c3OwnerHit(h, e, e.hp); } c3Gold(h, 15); } }};
+      if(e.boss) c3OwnerHit(h, e, s.ax.c3m); else { e.block = 0; c3OwnerHit(h, e, e.hp); } c3Gold(h, s.ax.c3g || 15); } }};
 
 /* ---------- Status, Glossar, Symbole ---------- */
 const C3_DUEL_SW = (sz) => `<svg viewBox="0 0 40 40" width="${sz}" height="${sz}"><g stroke="#1a1208" stroke-width="1.6" stroke-linejoin="round">

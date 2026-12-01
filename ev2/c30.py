@@ -13,6 +13,8 @@ R("""mk('Marks', `+${t.status.mark}%`);""", """mk('Marks', `+${Math.min(MARK_CAP
 # Sperren mit Grund (Dauerprägung 1×/Kampf, kein Block, zu wenige Diener …)
 R("""const axBlocked = (h, s) => !!(s && s.ax && s.ax.spend && (h.gold || 0) < s.ax.spend);""", """const axBlocked = (h, s) => !!(s && s.ax && s.ax.spend && (h.gold || 0) < s.ax.spend) || c30Blocked(h, s);""")
 R("""    if(axBlocked(h, s)) toast(`Not enough Gold (${h.gold}/${s.ax.spend})`);""", """    if(axBlocked(h, s)){ const rr = c30BlockReason(h, s); toast(rr || `Not enough Gold (${h.gold}/${s.ax.spend})`); }""")
+# Kampfverlauf: nur dieser Kampf, ohne Größenlimit (wird bei jedem Kampfstart geleert)
+R("""S.history.push(e); if(S.history.length > 400) S.history.shift();""", """S.history.push(e);""")
 # Enduring Thorns: 50 % (75 %) der Dornen bleiben
 R("""  if(!h.status.enduring) delete h.status.thorns;""", """  if(!h.status.enduring) delete h.status.thorns; else if(h.status.thorns) h.status.thorns = Math.ceil(h.status.thorns * (h.status.enduring >= 2 ? .75 : .5));""")
 R("""function plTeamTurnEnd(){ dmTeamTurnEnd(); for(const h of living()) if((h.status.enduring || 0) >= 2) applyStatus(h, 'thorns', bcpm(h, 'enduring', 2)); }""", """function plTeamTurnEnd(){ dmTeamTurnEnd(); }""")

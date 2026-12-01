@@ -205,7 +205,8 @@ function c3TitleCont(){
       if(sv && main && play && !$('#tiCont')){
         const ok = c3SaveCompat(sv);
         const b = document.createElement('button'); b.className = 'ti-btn ti-play ti-cont'; b.id = 'tiCont';
-        b.innerHTML = `Continue<small>${ok ? c3SaveInfo(sv) : C3_OLDMSG}</small>`;
+        b.innerHTML = ok ? `Continue<small>${c3SaveInfo(sv)}</small>` : 'Continue';   // alte Version: Hinweis nur einmal, als Zeile über dem Button
+        if(!ok && !$('#tiNote') && ![...main.parentNode.querySelectorAll('p.err')].some(x => x.textContent === C3_OLDMSG)){ const p = document.createElement('p'); p.className = 'err'; p.id = 'tiNote'; p.textContent = C3_OLDMSG; main.parentNode.insertBefore(p, main); }
         main.insertBefore(b, play); play.classList.remove('ti-play'); play.classList.add('ti-sec'); play.textContent = 'New Run';
         if(ok) b.onclick = () => c3ResumeRun(); else { b.disabled = true; b.style.opacity = '.55'; b.style.cursor = 'not-allowed'; }
         const guard = (id) => { const x = $(id); if(!x) return; const fn = x.onclick; x.onclick = ev => {
