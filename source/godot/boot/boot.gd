@@ -37,7 +37,12 @@ func _ready() -> void:
 	if url.contains("OWNER"):
 		start_game(); return
 	var remote = await fetch_json(url)
-	if remote == null or int(remote.get("version", 0)) <= int(local.get("version", 0)):
+	if remote == null:
+		Engine.set_meta("update_check_failed", true)     # web.gd zeigt auf dem Startbildschirm einen Hinweis
+		_boot_log("update check failed or timed out")
+		start_game(); return
+	if int(remote.get("version", 0)) <= int(local.get("version", 0)):
+		_boot_log("update check ok, up to date")
 		start_game(); return
 	if remote.has("engine") and remote["engine"] != APP_ENGINE:
 		_say("Version %s ist da, braucht aber eine neue Programmdatei.\nBitte das komplette Spiel neu herunterladen:\n%s" % [vlabel(remote), remote.get("full_url", "")])
@@ -48,12 +53,18 @@ func _ready() -> void:
 		DirAccess.rename_absolute(ProjectSettings.globalize_path(PATCH_TMP), ProjectSettings.globalize_path(PATCH))
 		ProjectSettings.load_resource_pack(PATCH, true)
 		var f := FileAccess.open(PATCH_INFO, FileAccess.WRITE); f.store_string(JSON.stringify({"version": int(remote["version"])})); f.close()
-		_say("Update auf Version %s installiert." % vlabel(remote))
+		_say("Update auf Version %s installiert." % vlabel(remote)); _boot_log("update installed: " + vlabel(remote))
 	else:
 		_say("Update fehlgeschlagen – starte mit der bisherigen Version.")
+		Engine.set_meta("update_check_failed", true); _boot_log("update download failed")
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(PATCH_TMP))
 	await get_tree().create_timer(0.6).timeout
 	start_game()
+
+## Zeilen für das Sitzungsprotokoll (web.gd schreibt sie nach user://logs)
+func _boot_log(t: String) -> void:
+	var a: Array = Engine.get_meta("boot_log", [])
+	a.append(t); Engine.set_meta("boot_log", a)
 
 func _patch_version() -> int:
 	var f := FileAccess.open(PATCH_INFO, FileAccess.READ)

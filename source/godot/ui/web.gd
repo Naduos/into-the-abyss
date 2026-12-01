@@ -33,6 +33,9 @@ var _win_save_t := 0.0
 func _ready() -> void:
 	version = int(_read_version().get("version", 0))
 	info["version"] = version
+	info["update_failed"] = bool(Engine.get_meta("update_check_failed", false))
+	_log_start()
+	for l in Engine.get_meta("boot_log", []): _log(str(l))
 	if test_posts != null: return                       # Test ohne Fenster (tests/web_net_test.gd)
 	if not ClassDB.class_exists("WebView") or DisplayServer.get_name() == "headless":
 		get_tree().change_scene_to_file.call_deferred(FALLBACK); return
@@ -66,6 +69,8 @@ func _on_ipc(msg: String) -> void:
 		"display": _display(str(m.get("mode", "windowed")))
 		"quit": _leave(); get_tree().quit()
 		"log": print("[page] ", m.get("text", ""))
+		"alog": _log("page: " + str(m.get("text", "")))
+		"alog_export": _log_export()
 
 ## Anzeige: Fenster / Vollbild. (Exklusives Vollbild und ein randloses Fenster funktionieren mit dem
 ## eingebauten Browserfenster nicht – beides wurde entfernt; alte Einstellung "borderless" = Vollbild.)
@@ -172,6 +177,55 @@ func _self_update(test_dir := "", test_url := "") -> void:
 	if not done.is_empty():
 		print("Programmdateien aktualisiert: ", done)
 		_post({"type": "toast", "text": "Program files updated – they take effect the next time you start the game."})
+
+# ---------- Protokoll (user://abyss_logs/session-<n>.log, je max. 1 MB, nur die letzten 5 Dateien) ----------
+const LOG_DIR := "user://abyss_logs"
+const LOG_MAX := 1048576
+const LOG_KEEP := 5
+var _log_path := ""
+var _log_size := 0
+
+static func _log_files() -> Array:                      # nach Nummer sortiert (alt -> neu)
+	var nums := []
+	for f in DirAccess.get_files_at(LOG_DIR):
+		if f.begins_with("session-") and f.ends_with(".log") and f.substr(8, f.length() - 12).is_valid_int():
+			nums.append(int(f.substr(8, f.length() - 12)))
+	nums.sort()
+	return nums
+
+func _log_start() -> void:
+	DirAccess.make_dir_recursive_absolute(LOG_DIR)
+	var nums := _log_files()
+	var n: int = (nums[-1] + 1) if nums.size() > 0 else 1
+	while nums.size() > LOG_KEEP - 1:                   # älteste löschen, damit mit der neuen höchstens 5 bleiben
+		DirAccess.remove_absolute(ProjectSettings.globalize_path("%s/session-%d.log" % [LOG_DIR, nums[0]])); nums.remove_at(0)
+	_log_path = "%s/session-%d.log" % [LOG_DIR, n]
+	_log_size = 0
+	_log("session start, engine version %d" % version)
+
+func _log(t: String) -> void:
+	if _log_path == "" or _log_size > LOG_MAX: return
+	var line := Time.get_datetime_string_from_system(true) + "Z " + t.substr(0, 400) + "\n"
+	var f := FileAccess.open(_log_path, FileAccess.READ_WRITE if FileAccess.file_exists(_log_path) else FileAccess.WRITE)
+	if f == null: return
+	f.seek_end(); f.store_string(line); f.close()
+	_log_size += line.length()
+	if _log_size > LOG_MAX:
+		f = FileAccess.open(_log_path, FileAccess.READ_WRITE); f.seek_end(); f.store_string("[log full, further lines dropped]\n"); f.close()
+
+func _log_export() -> void:                             # alle behaltenen Protokolle in eine Textdatei im Downloads-Ordner
+	var out := ""
+	for n in _log_files():
+		var f := FileAccess.open("%s/session-%d.log" % [LOG_DIR, n], FileAccess.READ)
+		if f != null: out += "===== exe log session %d =====\n%s\n" % [n, f.get_as_text()]
+	var dir := OS.get_system_dir(OS.SYSTEM_DIR_DOWNLOADS)
+	if dir == "": dir = OS.get_user_data_dir()
+	var path := "%s/IntoTheAbyss-exe-log-%s.txt" % [dir, Time.get_datetime_string_from_system().replace(":", "-").replace("T", "-")]
+	var w := FileAccess.open(path, FileAccess.WRITE)
+	if w == null: _post({"type": "log_saved", "ok": false}); return
+	w.store_string(out); w.close()
+	_log("log exported")
+	_post({"type": "log_saved", "ok": true})
 
 func _post(d: Dictionary) -> void:
 	if test_posts != null: test_posts.append(d.duplicate(true)); return
