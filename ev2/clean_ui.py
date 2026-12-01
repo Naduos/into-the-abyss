@@ -223,6 +223,8 @@ rep("else if(!freeK) why = `Class limit – at most 2 heroes per class.`;", "els
 rep("why = vks.length ? `Drag it into a team slot – a second ${HEROES[vCls].name}, every subclass only once.` : 'Drag it into a team slot to add it.';",
     "why = vks.length ? `Drag it into a team slot – another ${HEROES[vCls].name}, every subclass only once.` : 'Drag it into a team slot to add it.';")
 
+# Soulcrafted-Abzeichen als ::before – ::after der Handkarten ist die Hover-Trefferfläche (120px darunter), sonst erbt sie Rahmen/Hintergrund des Abzeichens (oranger Kasten unter der Karte)
+rep('.card.crafted::after{content:"✦ Soulcrafted";', '.card.crafted::before{content:"✦ Soulcrafted";z-index:3;pointer-events:none;')
 # Glossar: Vorschau einer erschaffenen Soulforger-Karte (Hover „Creates: …“) zählt nicht als gesehen
 rep("st.appendChild(pv);\n    const bx = list.length", "st.appendChild(pv);\n    const bx = list.length")
 rep("pv.innerHTML = `<div class=\"kwpt\">${fu ? 'Follow up' : 'Creates'}: ${CARDS[made].name}</div>`; pv.appendChild(makeCard(",
