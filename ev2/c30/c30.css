@@ -223,6 +223,7 @@
 @keyframes c3duelGlow{50%{transform:scale(1.12);opacity:.65}}
 /* 01.12.: Melody – Melodie-Ring über der HP-Leiste (3 Segmente, Klick wählt) */
 .hudstack>.sghud.sgmelbox{order:-1}
+.hudstack>.rhud{order:1}
 .sgmring{width:42px;height:42px;border-radius:50%;cursor:default;filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
 .sgmring svg{display:block;overflow:visible}
 .sgr-bg{fill:#0c0912;stroke:#000;stroke-width:1}
