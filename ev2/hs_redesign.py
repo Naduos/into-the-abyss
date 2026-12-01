@@ -67,7 +67,7 @@ s = s[:a] + """  part('dbody', [vCls, vSpec], () => {
     const box = el.querySelector('.hs-dbody');
     hideKeywords(); kwFor = null;
     box.innerHTML = `<div class="hs-passive"><span class="sp-pic">${svgUid(passiveIconOf(sp))}</span><span><em>${sp.passiveName}:</em> ${sp.passive}</span></div>
-      ${rest ? `<p class="hs-desc">${rest}</p>` : ''}<h3>Starting deck (${sp.starter.length} cards)</h3><div class="hs-deck"></div>`;
+      ${rest ? `<p class="hs-desc">${rest}</p>` : ''}<h3>Starting deck (${sp.starter.length} cards)<button type="button" class="hs-gloss" data-gl="${vCls}:${vSpec}" title="Open the Glossary on all cards of ${sp.name}"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 3.2c2-.8 4-.6 6 .8 2-1.4 4-1.6 6-.8v9c-2-.8-4-.6-6 .8-2-1.4-4-1.6-6-.8z"/><path d="M8 4v9"/></svg>Cards in Glossary</button></h3><div class="hs-deck"></div>`;
     const keepH = S.heroes, keepP = S.party;                 // Karten mit Grundwerten zeigen, nicht mit Gold/Corruption des letzten Runs
     S.heroes = {}; S.party = [];
     try { box.querySelector('.hs-deck').appendChild(cardGrid(sp.starter, 'hs-cards')); }
