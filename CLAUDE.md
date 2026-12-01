@@ -11,6 +11,7 @@ Koop-Roguelike-Deckbuilder (1–4 Spieler, rundenbasiert). Spielsprache **Englis
 - Viele Funktionen werden später **umhüllt** (`const _x = f; f = function(){…}`) – `fn.py def` zeigt alle Fassungen, die letzte gilt.
 - Lange Ausgaben (Tests, Sims) in Dateien schreiben, nur Zusammenfassung zurückgeben.
 - Berichte an den Hauptchat: höchstens ~15 Zeilen, Fakten + Dateipfade, keine Nacherzählung.
+- **Jede sichtbare Änderung mit Bild:** Screenshot der echten Ingame-Grafik (Playwright auf der gebauten HTML) nach `/tmp/…png` speichern und im Bericht nennen – der Nutzer bekommt es immer zu sehen.
 - Projekt-Doks liegen im claude.ai-Projekt (`into-the-abyss/…`). Den Änderungsverlauf (`arbeitsregeln-und-stand.md`, ~150 KB) nie ganz lesen, nur mit `project_search` gezielt suchen.
 
 ## Agenten
