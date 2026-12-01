@@ -1,7 +1,7 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'statusbar.js', 'cleansepv.js'] if _os.path.exists(_D + f)]
+_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'statusbar.js', 'cleansepv.js', 'netfix.js'] if _os.path.exists(_D + f)]
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -715,3 +715,31 @@ R("""it1(krDrIn(u, st.bleed || 0))));
   u._dpAegUsed = !u.hero ? (st.aegis || 0) - dpAg : 0;
   const lethal = burn + pois + bleed >= hp && hp > 0;""")
 R("""      let n = rbTickAmount(u, burn); const h0""", """      let n = rbTickAmount(u, u._dpAegUsed || 0); const h0""")
+
+# ===== Koop-Reconnect, Version, Protokoll (01.12.) =====
+R("""me:Math.random().toString(36).slice(2, 10), mySlot:null""", """me:(() => { const mk = () => Math.random().toString(36).slice(2, 10); try { let m = localStorage.getItem('abyssMe'); if(!m || !/^[a-z0-9]{4,12}$/.test(m)){ m = mk(); localStorage.setItem('abyssMe', m); } return m; } catch(e){ return mk(); } })(), mySlot:null""")
+R("""    const free = GUEST_SLOTS.find(sl => !slotConnected(sl)); if(!free) return;
+    NET.guests[msg.peer] = {slot:free, me:d.me, name:cleanName(d.name), ready:false};""", """    const vr = netHelloCheck(msg.peer, d); if(vr === 'stop') return;
+    const free = vr && vr.slot && !slotConnected(vr.slot) ? vr.slot : GUEST_SLOTS.find(sl => !slotConnected(sl)); if(!free){ netFull(d); return; }
+    NET.guests[msg.peer] = {slot:free, me:d.me, name:cleanName(d.name), ready:!!(vr && vr.ready)};
+    alog('coop: player connected, seat ' + free);""")
+R("""      sendSync(d.me); toast(`${pName(free)} joined – give them heroes under Menu → Players.`); playersChanged();""", """      const back = netRestoreHeroes(d.me, free);
+      sendSync(d.me); toast(back || (vr && vr.rejoin) ? `${pName(free)} is back.` : `${pName(free)} joined – give them heroes under Menu → Players.`); playersChanged();""")
+R("""NET.g.emit('hello', {me:NET.me, name:myName()}).catch(() => {}); return; }   // noch nicht aufgenommen""", """NET.g.emit('hello', {me:NET.me, name:myName(), build:netBuild(), label:netLabel()}).catch(() => {}); return; }   // noch nicht aufgenommen""")
+R("""const hello = () => NET.g && NET.g.emit('hello', {me:NET.me, name:myName()}).catch(() => {});""", """const hello = () => NET.g && NET.g.emit('hello', {me:NET.me, name:myName(), build:netBuild(), label:netLabel()}).catch(() => {});""")
+R("""    if(!msg.data || !msg.data.tokens) return;
+    if(!msg.data.tokens[NET.me]){""", """    if(!msg.data || !msg.data.tokens) return;
+    if(netVerMismatch(msg.data)) return;
+    if(!msg.data.tokens[NET.me]){""")
+R("""  listen('bye', msg => { if(msg.peer === NET.hostPeer) hostLeft(); });""", """  listen('reject', msg => { if(!NET.hostPeer || msg.peer === NET.hostPeer) netRejected(msg.data); });
+  listen('bye', msg => { if(msg.peer === NET.hostPeer) hostLeft(); });""")
+R("""      peers: () => [], connected: () => !peer.disconnected,""", """      kick: p => { const c = conns.get(p); if(c){ conns.delete(p); try { c.close(); } catch(e){} } },
+      peers: () => [], connected: () => !peer.disconnected,""")
+R("""      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh);""", """      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh); alog('coop: desync at action ' + d.hq + ', reloading run from host');""")
+R("""  if(e.code === 'version') return `Your game version differs from the host's (host: version ${e.host}). Restart the game so it updates, then try again.`;""", """  if(e.code === 'version') return `Version mismatch with the host – please restart the game to update, then try again.`;""")
+R("""      <button class="mbtn" id="mBack">Back</button>
+    </div>
+    <div id="mConfirm" """, """      <div class="orow"><span>Diagnostics</span><button class="mbtn" id="optLog" onclick="alogExport()">Save log</button></div>
+      <button class="mbtn" id="mBack">Back</button>
+    </div>
+    <div id="mConfirm" """)

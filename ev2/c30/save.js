@@ -3,8 +3,20 @@
    Schnelldurchlauf (FASTFWD) nach – derselbe Weg wie beim Koop-Nachjoinen – und prüft danach den Prüfwert. */
 const C3_SAVE_KEY = 'abyssRunSave';
 const C3SV = {resuming:false, done:0, total:0, timer:0, over:false, lastYield:0};
-function c3SaveRead(){ try { const s = JSON.parse(localStorage.getItem(C3_SAVE_KEY) || 'null'); return s && s.v === 1 && s.acts && s.acts.length ? s : null; } catch(e){ return null; } }
-function c3SaveDrop(){ try { localStorage.removeItem(C3_SAVE_KEY); } catch(e){} }
+const C3_SAVE_BAK = 'abyssRunSave.bak', C3_OLDMSG = "This run was saved with an older version and can't be continued.";
+function c3SaveRead(){
+  let raw = null;
+  try { raw = localStorage.getItem(C3_SAVE_KEY); if(!raw) return null; const s = JSON.parse(raw); if(s && s.v === 1 && s.acts && s.acts.length) return s; throw new Error('invalid save'); }
+  catch(e){ if(raw) c3SaveBackup('unreadable save (' + String(e.message).slice(0, 40) + ')'); C3SV.note = 'This saved run is damaged and can\'t be continued.'; return null; }
+}
+/* Spielstand nie still löschen: bei Fehlern in die Sicherung (abyssRunSave.bak, nur 1, neuester gewinnt) verschieben */
+function c3SaveBackup(reason){
+  try { const raw = localStorage.getItem(C3_SAVE_KEY); if(raw){ localStorage.setItem(C3_SAVE_BAK, raw); localStorage.removeItem(C3_SAVE_KEY); } alog('save moved to backup: ' + reason); }
+  catch(e){ alog('save backup failed: ' + reason); }
+}
+function c3SaveDrop(reason){ try { if(localStorage.getItem(C3_SAVE_KEY)) alog('save deleted: ' + (reason || 'run ended')); localStorage.removeItem(C3_SAVE_KEY); } catch(e){} }
+/* Build-Nummer des Spielstands gegen die laufende Version prüfen (ohne Build-Angabe, z. B. Dev: kein Sperren) */
+function c3SaveCompat(sv){ const b = typeof aBuild === 'function' ? aBuild() : 0; return !(sv && sv.build && b && sv.build !== b); }
 function c3SaveNow(){
   try {
     clearTimeout(C3SV.timer); C3SV.timer = 0;
@@ -16,6 +28,14 @@ function c3SaveNow(){
     const sv = {v:1, build:(window.GAME_VER && window.GAME_VER.build) || 0, label:(window.GAME_VER && window.GAME_VER.label) || 'dev', at:Date.now(),
       room:S.room || 0, biome:S.biome || null, coop:acts[0].mode === 'coop' || Object.values(S.roles || {}).some(r => r !== 'host'),
       heroes:party.map(id => ({id, name:(typeof heroLabel === 'function' ? heroLabel(id) : id)})), hash:stateHash(), n:acts.length, acts};
+    const key = JSON.stringify(acts[0]);
+    if(C3SV.curKey !== key){                                          // erster Speicherstand dieses Runs: einen fremden alten sichern
+      const old = localStorage.getItem(C3_SAVE_KEY);
+      if(old){ let same = false; try { same = JSON.stringify(JSON.parse(old).acts[0]) === key; } catch(e){} if(!same) c3SaveBackup('replaced by a new run'); }
+      C3SV.curKey = key; alog('save write: first save of this run');
+    } else if(C3SV.lastRoom !== sv.room){ alog('save write: room ' + sv.room + ', ' + acts.length + ' actions'); }
+    C3SV.lastRoom = sv.room;
+    sv.owners = c3Owners();
     localStorage.setItem(C3_SAVE_KEY, JSON.stringify(sv));
   } catch(e){ console.warn('Speichern fehlgeschlagen', e); }
 }
@@ -28,14 +48,14 @@ addEventListener('visibilitychange', () => { if(document.hidden) c3SaveNow(); })
       if(performance.now() - C3SV.lastYield > 24){ await new Promise(r => setTimeout(r, 0)); C3SV.lastYield = performance.now(); }
       const r = await _ex.apply(this, arguments); C3SV.done++; c3LoadProgress(); return r;
     }
-    if(a && a.t === 'start') C3SV.over = false;
+    if(a && a.t === 'start'){ C3SV.over = false; NET.owners = {}; alog(`run start, ${(a.party || []).length} heroes, ${a.mode || 'solo'}`); }
     const r = await _ex.apply(this, arguments);
-    if(a && a.t === 'tolobby'){ C3SV.over = true; c3SaveDrop(); }
+    if(a && a.t === 'tolobby'){ C3SV.over = true; c3SaveDrop('restart / new run'); alog('run end: back to lobby'); }
     else c3SaveSoon();
     return r; }; }
 /* Run vorbei → Spielstand weg */
-{ const _df = defeat; defeat = function(){ if(!PREVIEW && !C3SV.resuming){ C3SV.over = true; c3SaveDrop(); } return _df.apply(this, arguments); }; }
-{ const _rw = runWon; runWon = function(){ if(!C3SV.resuming){ C3SV.over = true; c3SaveDrop(); } return _rw.apply(this, arguments); }; }
+{ const _df = defeat; defeat = function(){ if(!PREVIEW && !C3SV.resuming){ C3SV.over = true; alog('run end: defeat, room ' + (S.room || 0)); c3SaveDrop('defeat'); } return _df.apply(this, arguments); }; }
+{ const _rw = runWon; runWon = function(){ if(!C3SV.resuming){ C3SV.over = true; alog('run end: won / ended'); c3SaveDrop('run won or ended'); } return _rw.apply(this, arguments); }; }
 /* Während des Fortsetzens schickt die Oberfläche nichts ab (Auto-Weiter, Lagerfeuer usw.) */
 { const _dp = dispatch; dispatch = function(a){ if(C3SV.resuming) return; return _dp.apply(this, arguments); }; }
 
@@ -130,7 +150,9 @@ async function c3LoadHide(){
 }
 /* ---------- Fortsetzen ---------- */
 async function c3ResumeRun(){
-  const sv = c3SaveRead(); if(!sv) return showTitle();
+  const sv = c3SaveRead(); if(!sv) return showTitle(C3SV.note || '');
+  if(!c3SaveCompat(sv)){ alog(`continue refused: save build ${sv.build}, game build ${aBuild()}`); return showTitle(C3_OLDMSG); }
+  alog(`continue start: room ${sv.room}, ${sv.n} actions, save version ${sv.label || '?'}`);
   c3LoadShow(sv); try { AUDIO.music('title'); } catch(e){}
   await new Promise(r => setTimeout(r, 350));
   if(NET.g || S.mode !== 'solo'){ try { await leaveNet(); } catch(e){} }
@@ -153,12 +175,14 @@ async function c3ResumeRun(){
   if(ok && stateHash() !== sv.hash){ ok = false; console.warn('Spielstand weicht ab', stateStr()); }
   if(!ok || !S.runActive){
     NET.isHost = false;
-    resetRunState(); const ps = $('#playerSide'); if(ps) ps.innerHTML = ''; S.runActive = false; c3SaveDrop();
+    resetRunState(); const ps = $('#playerSide'); if(ps) ps.innerHTML = ''; S.runActive = false; c3SaveBackup(ok ? 'replay deviation (state hash differs)' : 'replay error');
+    alog('continue failed: ' + (ok ? 'state differs after replay' : 'error while replaying'));
     await c3LoadHide();
-    showTitle(sv.build && window.GAME_VER && sv.build !== window.GAME_VER.build ? 'This save was made with an older version and cannot be continued.' : 'This save could not be continued.');
+    showTitle(c3SaveCompat(sv) ? "This run couldn't be continued." : C3_OLDMSG);
     return;
   }
-  NET.isHost = false;
+  NET.isHost = false; NET.owners = sv.owners || {}; C3SV.curKey = JSON.stringify(sv.acts[0]);
+  alog('continue ok: room ' + sv.room);
   for(const id in S.roles || {}) S.roles[id] = 'host';                // Koop-Spielstand: erst alle Helden selbst, Freunde über Menü → Players einladen
   S.mode = 'solo';
   refreshUI(); try { postFlow(); } catch(e){}
@@ -177,14 +201,17 @@ function c3SaveInfo(sv){
 function c3TitleCont(){
     try {
       const sv = c3SaveRead(), main = $('#tiMain'), play = $('#tiPlay');
+      if(!sv && C3SV.note && main && !$('#tiNote')){ const p = document.createElement('p'); p.className = 'err'; p.id = 'tiNote'; p.textContent = C3SV.note; main.parentNode.insertBefore(p, main); C3SV.note = ''; }
       if(sv && main && play && !$('#tiCont')){
+        const ok = c3SaveCompat(sv);
         const b = document.createElement('button'); b.className = 'ti-btn ti-play ti-cont'; b.id = 'tiCont';
-        b.innerHTML = `Continue<small>${c3SaveInfo(sv)}</small>`;
+        b.innerHTML = `Continue<small>${ok ? c3SaveInfo(sv) : C3_OLDMSG}</small>`;
         main.insertBefore(b, play); play.classList.remove('ti-play'); play.classList.add('ti-sec'); play.textContent = 'New Run';
-        b.onclick = () => c3ResumeRun();
+        if(ok) b.onclick = () => c3ResumeRun(); else { b.disabled = true; b.style.opacity = '.55'; b.style.cursor = 'not-allowed'; }
         const guard = (id) => { const x = $(id); if(!x) return; const fn = x.onclick; x.onclick = ev => {
-            if(!c3SaveRead()) return fn && fn.call(x, ev);
-            c3Confirm('Start a new run?', 'Your saved run will be lost once the new run starts.', 'New Run', () => fn && fn.call(x, ev)); }; };
+            const cur = c3SaveRead();
+            if(!cur || !c3SaveCompat(cur)) return fn && fn.call(x, ev);       // nichts Fortsetzbares: keine Rückfrage (alter Stand wird gesichert)
+            c3Confirm('Start a new run?', 'Your saved run will be lost.', 'New Run', () => fn && fn.call(x, ev)); }; };
         guard('#tiSolo'); guard('#tiHost');
       }
     } catch(e){ console.warn(e); }
@@ -197,7 +224,15 @@ function c3Confirm(title, text, yes, cb){
   document.body.appendChild(o);
 }
 /* Neuer Run über „Restart“: alter Spielstand gilt nicht mehr */
-{ const _bs = backToSelection; backToSelection = function(){ C3SV.over = true; c3SaveDrop(); return _bs.apply(this, arguments); }; }
+{ const _bs = backToSelection; backToSelection = function(){ C3SV.over = true; c3SaveDrop('restart'); return _bs.apply(this, arguments); }; }
 /* Beim Nachspielen keine Oberfläche aufbauen (reine Anzeige; am Ende wird einmal alles neu gezeichnet) */
 { const _ru = refreshUI; refreshUI = function(){ if(C3SV.resuming) return; return _ru.apply(this, arguments); }; }
 { const _rh = renderHand; renderHand = function(){ if(C3SV.resuming) return; return _rh.apply(this, arguments); }; }
+
+/* Wer hat welche Helden (für die Rückkehr im Koop und nach „Continue“): stabile Spieler-ID → Platz + Helden */
+function c3Owners(){
+  const o = Object.assign({}, NET.owners || {});
+  for(const k in NET.guests || {}){ const g = NET.guests[k]; if(!g || !g.me) continue;
+    o[g.me] = {slot:g.slot, name:g.name, heroes:(S.party || []).filter(id => S.roles && S.roles[id] === g.slot)}; }
+  return o;
+}
