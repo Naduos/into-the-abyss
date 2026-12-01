@@ -110,6 +110,5 @@ R("  if(s.lootGem) L.push(cnd(false, 'If it kills: create a random gem.'));", ""
     if(gx.gemMfd) L.push(`<b class="up">+${gx.gemMfd}%</b> damage against enemies below 30% HP.`);
     if(gx.gemSpread) L.push(`<b class="up">${gx.gemSpread}%</b> of the target's Poison spreads to its neighbors.`);
     if(gx.gemLull) L.push(`Enemies hit with 7+ Dream lose <b class="up">${gx.gemLull}</b> Strength.`);
-    if(s.owedGold && !s.consumeOwed) L.push(`Cashing in Deserves a Beating gives <b class="up">+${s.owedGold}</b> Gold per stack.`);
     if(s.craftUp) L.push('The created cards are <b class="up">upgraded</b>.');
   }""")
