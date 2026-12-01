@@ -10,6 +10,8 @@ DEBUFF_SET.add('benedBurn'); DBF_COL.benedBurn = '#ffd76a'; DBF_FX.benedBurn = D
 { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){ if(n === 'dbf' && o && o.k === 'benedBurn') o = {...o, k:'radiance'}; return _sfx.call(this, n, o); }; }
 GLOSS_STATUS.push(['benedBurnIcon', 'Benediction Burn', 'Radiant Burn that deals a percentage of the enemy\'s max HP each enemy turn and grows every 2nd turn. Playing it again adds to it. Lasts until the end of the fight.']);
 KW_TERMS['Benediction Burn'] = ['Benediction Burn'];
+GLOSS_STATUS.push(['radianceIcon', 'Radiant Burn', 'Wrath damage over time: the enemy takes the listed damage at the start of its turn for the listed number of turns. Unlike Burn it does not go down each turn.']);
+KW_TERMS['Radiant Burn'] = ['Radiant Burn'];
 /* Wrath: Astral Benediction wird zum Brand auf einem Gegner */
 { const _sh = m2StatsHook; m2StatsHook = function(c, s, d){
     const r = _sh.apply(this, arguments);
@@ -72,7 +74,18 @@ CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
   _t('divineinterv', (s, x, b) => [cnd(cndOn('tLow'), `If the target is below 50% HP: deal ${m2v(x.lowBonus, b('lowBonus'))} more damage.`)]);
   _t('astralconv', (s, x, b) => [cnd(cndOn('healFx'), `If you already triggered a healing effect this turn: deal ${m2v(x.convBonus, b('convBonus'))} more damage.`)]);
   for(const k of ['starblessing', 'seraphblessing']) _t(k, (s, x, b) => [cnd(cndOn('tFull'), `If the target has full HP: deal ${m2v(x.fullPow, b('fullPow'))} more damage.`)]);
+  _t('thousandyears', (s, x, b) => [`Apply Radiant Burn for <b>${x.hotT}</b> turns, dealing <b>${m2v(x.hotPct, b('hotPct'))}%</b> of the target's max HP each turn.`]);
   _t('divinerebirth', (s, x, b) => [cnd(cndOn('kill'), `If this kills the target: the hero deals ${m2v(x.rebirth, b('rebirth'))} more damage per hit for the rest of the fight.`)]); }
 { const _mk2 = m2Keywords; m2Keywords = function(c, s, d, add){
     const x = s.ax || {}, noEmp = s.wrathConv && x.fullPow && !x.promise && !x.hotPow;
     return _mk2.call(this, c, s, d, noEmp ? n => { if(n !== 'Empower') add(n); } : add); }; }
+
+/* Wrath: Keywords der umgewandelten Heil-über-Zeit-Karten (Thousand Years, Dawn-Zeile) = Radiant Burn statt Heal over Time/Empower */
+{ const _mk3 = m2Keywords; m2Keywords = function(c, s, d, add){
+    const x = s.ax || {};
+    if(!(s.wrathConv && (x.hotPct || x.hot || x.gemHot))) return _mk3.apply(this, arguments);
+    const r = _mk3.call(this, c, s, d, n => { if(n === 'Heal over Time' && !x.bened && !x.hymn && !x.constel && !x.regrow) return; if(n === 'Empower' && x.hotPow) return; add(n); });
+    add('Radiant Burn'); return r; }; }
+
+/* Wrath: Patient Light – Retain-Bonus ist Schaden statt Heilung (01.12.) */
+{ const _pl = CARDS.c3_patientlight.c3txt; CARDS.c3_patientlight.c3txt = function(s, x, b){ const r = _pl.apply(this, arguments); return s.wrathConv ? r.map(t => t.replace('heal per turn retained', 'damage per turn retained')) : r; }; }

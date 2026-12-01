@@ -196,7 +196,7 @@ function c3CardWorth(c){ try { const s = stats(c); return s.dmg * s.hits + s.blo
         s.cost = 0; s.exhaust = true;
       }
       if(x.retain && x.c3ret){ const n = c.c3retF === S.fight ? (c.c3ret || 0) : 0;   // Patient Light / Patient Hunter
-        const add = Math.min(x.c3q, x.c3n * n); if(add){ if(x.c3ret === 'heal') s.heal += add; else { s.dmg += add; } } s.c3retN = n; }
+        const add = Math.min(x.c3q, x.c3n * n); if(add){ if(x.c3ret === 'heal' && !s.wrathConv) s.heal += add; else { s.dmg += add; } } s.c3retN = n; }
       if(x.c3 === 'quiver'){ const o = c3Owner(c); s.block += x.c3n * c3Sparks(o); }
       if(x.c3 === 'fulldraw'){ const o = c3Owner(c); s.hits = Math.max(2, c3Sparks(o)); }
       if(inCombat() && c3Created(c) && S.c3heat && S.c3heat.r === S.round){   // Overheat
