@@ -241,7 +241,7 @@ function krHit(h, s, t, K, amount){                                     // pro T
     if(x.execPct && krPct(t) < x.execPct) pct += x.execBonus || 50;
     if(pct) amount = Math.round(amount * (1 + pct / 100));
     K.crit = (h.spec === 'barbarian' && krStage(h) >= 3) || (x.critBelow && krPct(t) < x.critBelow) || !!K.crit2 || glCrit(h, s, t, K);
-    if(K.crit){ amount *= 2; floatText(t, 'CRIT!', 'crit-f'); }
+    if(K.crit){ K.preCrit = amount; amount *= 2; floatText(t, 'CRIT!', 'crit-f'); } else K.preCrit = null;   // preCrit: Wert vor dem Verdoppeln (History-Schritt „Crit ×2“)
   }
   return amount;
 }

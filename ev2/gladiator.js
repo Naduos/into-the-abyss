@@ -126,7 +126,6 @@ function glHpCross(h, p0, p1){
 /* ---------- Kartentext ---------- */
 function glDescPre(c, s, d, L){
   const x = s.kx || {};
-  if(x.critIfBlock || x.critIfLo) L.push('<b>Crit</b>.');
   if(x.blockDmgPct) L.push(`${x.eatBlock ? 'Consume all your Block. ' : ''}Deal damage equal to <b${x.blockDmgPct > ((d.kx || {}).blockDmgPct || 0) ? ' class="up"' : ''}>${x.blockDmgPct}%</b> of your ${x.eatBlock ? 'consumed' : 'current'} Block${s.aoe ? ' to ALL enemies' : ''}.${x.eatBlock ? '' : ' Does not consume Block.'}`);
 }
 function glDescPost(c, s, d, L){

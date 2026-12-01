@@ -14,7 +14,7 @@ rep("function applySpecGem(s, type, t, f){                                // Spe
 rep("  const MX = m2Pre(h, c, s, d, enemyTarget, recipient); MX.target0 = enemyTarget;\n",
     "  const MX = m2Pre(h, c, s, d, enemyTarget, recipient); MX.target0 = enemyTarget;\n  const KX = krPre(h, c, s, d, target, recipient);                                  // Krieger: Pull, „nächster Angriff“, Bloodied\n")
 rep("          amount = m2HitPct(h, s, t, MX, k, amount);\n",
-    "          amount = krHit(h, s, t, KX, amount); if(KX.crit) critHit = anyCrit = true;\n          mk('Bloodied Fury / card');\n          amount = m2HitPct(h, s, t, MX, k, amount);\n")
+    "          amount = krHit(h, s, t, KX, amount); if(KX.crit) critHit = anyCrit = true;\n          if(KX.crit && KX.preCrit != null && KX.preCrit !== amount){ const _kf = amount; amount = KX.preCrit; mk('Bloodied Fury / card'); amount = _kf; mk('Crit ×2'); } else mk('Bloodied Fury / card');\n          amount = m2HitPct(h, s, t, MX, k, amount);\n")
 rep("          DMG_BD = null; m2OnHit(h, s, t, MX, k, dealt);", "          DMG_BD = null; m2OnHit(h, s, t, MX, k, dealt); krOnHit(h, s, t, KX, dealt);")
 rep("  if(!h.dead) await m2Post(h, c, s, d, MX, enemyTarget, recipient);", "  if(!h.dead) await krPost(h, c, s, d, KX);\n  if(!h.dead) await m2Post(h, c, s, d, MX, enemyTarget, recipient);")
 # altes Barbar-Passiv (Bloodthirst) entfernen

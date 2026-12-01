@@ -379,6 +379,7 @@ const C3_FOILCOST = new Set(['sgStagePres']);                          // keine 
   applyFoil = function(s, d){ const k = s.buff && s.buff.key;
     if((s.kx && s.kx.execBonus > 0) || (s.ax && s.ax.c3 === 'sunrise')){ const eb = s.kx && s.kx.execBonus, st = s.ax && s.ax.c3n; const r = _af.call(this, s, d);   // Execute: nur ×1,5 (nicht doppelt); Slow Sunrise: auch die Schritte ×1,5
       if(eb > 0) s.kx = {...s.kx, execBonus:fpc(eb)}; if(st > 0 && s.ax.c3 === 'sunrise') s.ax = {...s.ax, c3n:Math.max(st + 1, Math.round(st * 1.5))}; return r; }
+    if(s.ax && s.ax.c3sd){ const r = _af.call(this, s, d); s.ax = {...s.ax, c3n:s.ax.c3n >= 8 ? 12 : 7}; return r; }   // Sudden Death: Foil = mehr Duel (7, mit Upgrade 12)
     if(k && C3_FOILFX[k]){ const b0 = s.buff; const r = _af.call(this, s, d); s.buff = {...b0, fx:1}; return r; }
     if(k && C3_FOILCOST.has(k)){ const b0 = s.buff; delete s.buff; const r = _af.call(this, s, d); s.buff = b0; return r; }
     if(s.ax && s.ax.sgHeal > 0){ const c0 = s.cost, r = _af.call(this, s, d);                 // Melody-Heilkarten: Foil = +50 % Heilung statt 0 Cheer
