@@ -26,25 +26,41 @@ const CALM_ART = {
 const CALM_LINE = 'Leave <b>Wrath</b> and reset your Wrath counter.';
 c3Add({
   quietvespers:{name:'Quiet Vespers', rarity:'common', cost:1, type:'skill', heal:4, allyTarget:true, ax:{calm:1}, up:{heal:2}, upText:'Heal 6',
-    txt:() => [CALM_LINE]},
+    txt:() => []},
   atonement:{name:'Atonement', rarity:'epic', cost:1, type:'skill', ax:{retain:1, calm:1, atone:3}, up:{ax:{atone:1}}, upText:'4 per effect',
     txt:(s, x, b) => { const h = c3Live(), n = h && h.m2 ? (h.m2.heals || 0) : 0;
-      return [`Heal ALL heroes ${m2v(x.atone, b('atone'))} for each healing effect you triggered this turn.${n ? ` <b class="up">(now ${x.atone * n})</b>` : ''}`, CALM_LINE]; }},
+      return [`Heal ALL heroes ${m2v(x.atone, b('atone'))} for each healing effect you triggered this turn.${n ? ` <b class="up">(now ${x.atone * n})</b>` : ''}`]; }},
 }, 'mage', 'celestial');
 for(const k in CALM_ART){ CARD_ART[k] = CALM_ART[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${CALM_ART[k]}</svg>`; if(CARDS[k]) CARDS[k].art = () => SVG['card_' + k]; }
 FOIL_FIELDS.ax.push('atone');
 /* Reforged Halo: gleiche Wortwahl, setzt auch den Wrath-Zähler zurück */
-CARDS.reforgedhalo.txt = (s, x, b) => [`Leave <b>Wrath</b>, reset your Wrath counter and Wrath mode to the normal 3 healing effects.`, `Remove ${m2v(x.cleanseMe, b('cleanseMe'))} debuff${x.cleanseMe > 1 ? 's' : ''} from yourself.`];
+CARDS.reforgedhalo.txt = (s, x, b) => [`Remove ${m2v(x.cleanseMe, b('cleanseMe'))} debuff${x.cleanseMe > 1 ? 's' : ''} from yourself.`];
 
-/* Wirkung */
+/* Text: Wrath-Zeile steht oben (nach Stichwortzeilen wie Retain), dann der Rest */
+{ const _dp = m2DescPre; m2DescPre = function(c, s, d, L){
+    const x = s && s.ax || {};
+    if(x.calm) L.push(CALM_LINE);
+    else if(x.reforge) L.push('Leave <b>Wrath</b>, reset your Wrath counter and Wrath mode to the normal 3 healing effects.');
+    return _dp.apply(this, arguments); }; }
+
+/* Wirkung: ZUERST Wrath verlassen + Zähler auf 0 (m2Pre, vor jeder Heilung), DANN heilen/ziehen. Die eigene Heilung zählt als 1. Heileffekt des neuen Zählers. */
+{ const _pre = m2Pre; m2Pre = function(h, c, s, d, target, recipient){
+    const r = _pre.apply(this, arguments), x = s && s.ax || {}, M = h && h.spec === 'celestial' && h.m2;
+    if(M && (x.calm || x.reforge)){ m2LeaveWrath(h); M.haloHeals = 0; m2Hud(h); }
+    return r; }; }
 { const _mp = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
     const x = s.ax || {}, M = h && h.spec === 'celestial' && h.m2;
-    if(!M || !(x.calm || x.reforge)) return _mp.apply(this, arguments);
-    if(x.reforge && !x.calm){ const r = await _mp.apply(this, arguments); M.haloHeals = 0; m2Hud(h); return r; }
-    const n0 = M.heals || 0; M.calmGuard = 1; let r;
-    try { r = await _mp.apply(this, arguments); } finally { M.calmGuard = 0; }
-    if(x.atone && !h.dead){ const v = x.atone * n0; if(v > 0) for(let rep = 0; rep < Math.max(1, s.repeats || 1); rep++){ if(rep && !PREVIEW) await sleep(220); for(const u of living()) m2Heal(h, u, v); } M.heals = (M.heals || 0) + 1; }    // zählt für Starfall/Convergence, nicht fürs Wrath
-    m2LeaveWrath(h); M.haloHeals = 0; m2Hud(h);
+    if(!M || !x.atone || !x.calm) return _mp.apply(this, arguments);
+    const n0 = M.heals || 0, N = x.gemHot || 0;                                                                  // Dawn läuft hier selbst (nur wenn Atonement heilt)
+    const r = await _mp.call(this, h, c, {...s, ax:{...x, gemHot:0}}, d, MX, target, recipient);
+    if(h.dead) return r;
+    const v = x.atone * n0;
+    if(v > 0){
+      for(let rep = 0; rep < Math.max(1, s.repeats || 1); rep++){ if(rep && !PREVIEW) await sleep(220); for(const u of living()) m2Heal(h, u, v); }
+      m2HealCount(h, 1);                                                                                           // 1 Heileffekt (zählt für Wrath-Zähler und Starfall/Convergence)
+      if(N) for(const u of living()){ (u.m2hot = u.m2hot || []).push({n:N, pct:0, pow:0, left:2, by:h.id}); m2HotStatus(u); }
+    }
+    m2Hud(h);
     return r; }; }
 /* Stichwort, Glossar, Edelsteine */
 { const _mk = m2Keywords; m2Keywords = function(c, s, d, add){ if(s.ax && s.ax.calm) add('Wrath (Celestial Mage)'); return _mk.apply(this, arguments); }; }

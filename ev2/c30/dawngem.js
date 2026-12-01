@@ -4,7 +4,7 @@
 const DAWN_REC = {set:null};
 function dawnHealCard(key){                                            // hat die Karte (auch aufgewertet) eine Heilung, HoT oder %-Heilung?
   const d = CARDS[key]; if(!d) return false;
-  const one = o => !!(o && (o.heal || o.healAll || (o.ax && (o.ax.hot || o.ax.hotPct || o.ax.regrow || o.ax.bened))));
+  const one = o => !!(o && (o.heal || o.healAll || (o.ax && (o.ax.hot || o.ax.hotPct || o.ax.regrow || o.ax.bened || o.ax.atone))));
   return one(d) || one(d.up);
 }
 { const _cs = canSocket; canSocket = function(c, g){
