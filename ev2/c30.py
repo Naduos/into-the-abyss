@@ -665,3 +665,20 @@ R("""${x.g.rune ? 'Rune' : RARITY[gemRarity(x.g)].name + ' gem'}</small>""", """
 
 # Run-Statistik: Event-Selbstschaden (evHurt) mitzählen
 R("""const v = Math.min(n, h.hp - 1); if(v > 0){ h.hp -= v;""", """const v = Math.min(n, h.hp - 1); if(v > 0){ h.hp -= v; rsTaken(h, v);""")
+
+# ---- Celestial: Wrath +50 % Schaden (Passiv), Astral Benediction im Wrath ----
+_CELP = " Deals +50% damage while in Wrath. Does not apply to percentage heals."
+R("""heal over time becomes damage over time. Cleanse and Block stay the same.',
+    starter:['holyspark'""", """heal over time becomes damage over time. Cleanse and Block stay the same.""" + _CELP + """',
+    starter:['holyspark'""")
+R("""heal over time becomes damage over time. Cleanse and Block stay the same.'],""", """heal over time becomes damage over time. Cleanse and Block stay the same.""" + _CELP + """'],""")
+R("""          mk('Weak');
+          const blockBefore = t.block, hpBefore = t.hp;""", """          mk('Weak');
+          amount = celWrathMul(h, amount);                                   // Celestial im Wrath: +50 % (nur feste Werte)
+          mk('Wrath', '+50%');
+          const blockBefore = t.block, hpBefore = t.hp;""")
+R("""dealDamage(e, 8 * x.gemHalo); if(e.hp <= 0) killEnemy(e); } }""", """dealDamage(e, celWrathMul(h, 8 * x.gemHalo)); if(e.hp <= 0) killEnemy(e); } }""")
+R("""push({n:x.hot || Math.round(tgt.maxHp * x.hotPct / 100), left:x.hotT, by:h.id});""", """push({n:x.hot ? celWrathMul(h, x.hot) : Math.round(tgt.maxHp * x.hotPct / 100), left:x.hotT, by:h.id});""")
+R("""push({n:x.gemHot, left:2, by:h.id}); m2DotStatus(e); floatText(e, 'Radiant Burn'""", """push({n:celWrathMul(h, x.gemHot), left:2, by:h.id}); m2DotStatus(e); floatText(e, 'Radiant Burn'""")
+R("""const RS_DOT = /^(poison|burn|bleed|scorch|toxin|radiance)$/i;""", """const RS_DOT = /^(poison|burn|bleed|scorch|toxin|radiance|benedBurn)$/i;""")
+R("""/crit/.test(cls || '') ? 'Nightmare' : 'Damage';""", """/crit/.test(cls || '') ? (S._dotSrc || 'Nightmare') : 'Damage';""")
