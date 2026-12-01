@@ -1,7 +1,7 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js'] if _os.path.exists(_D + f)]
+_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js'] if _os.path.exists(_D + f)]
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -379,10 +379,10 @@ R("""      <div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div>
   """      ${(det && det.dot) ? `<div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn, …) <span class="stx">${det.dot}</span></b></div></div>` : ''}
       ${(det && det.thorns) ? `<div class="kw"><span class="kwi">${SVG.thornsIcon || ''}</span><div><b>Thorns <span class="stx">${det.thorns}</span></b></div></div>` : ''}`;   // nur anzeigen, wenn der Held solchen Schaden gemacht hat (Nutzerwunsch 01.12.)""")
 # 30.11. abends: Vanish/Banish-Karte, die selbst Karten zieht, wurde durch das Mischen der Ablage wieder gezogen – geht jetzt nicht mehr in die Ablage
-R("""  h.hand.splice(i, 1); h.discard.push(c);""", """  h.hand.splice(i, 1); if(!(s.exhaust || s.banish)) h.discard.push(c); else c._c3limbo = true;   // Vanish: nie in die Ablage (sonst mischt Kartenziehen sie zurück)""")
+# 01.12.: verallgemeinert – jede gespielte Karte ist „in der Schwebe“ (nicht Hand/Zug-/Ablagestapel), bis alle Effekte durch sind (wie Slay the Spire), Rest in c30/discard.js
+R("""  h.hand.splice(i, 1); h.discard.push(c);""", """  h.hand.splice(i, 1); c3LimboIn(h, c);   // erst nach allen Effekten in die Ablage (sonst zieht „Draw“ bei leerem Stapel die Karte selbst wieder)""")
 R("""  if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); (h.vanished = h.vanished || []).push(c);""",
-  """  if(c._c3limbo && !s.exhaust && !s.banish){ delete c._c3limbo; if(!h.discard.includes(c) && !h.hand.includes(c)) h.discard.push(c); }   // Sicherheit: doch kein Vanish
-  if(s.exhaust || s.banish) delete c._c3limbo;
+  """  if(s.exhaust || s.banish) c3LimboOut(h, c);
   if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); h.draw = h.draw.filter(x => x !== c); h.hand = h.hand.filter(x => x !== c); (h.vanished = h.vanished || []).filter(x => x === c).length || (h.vanished = h.vanished || []).push(c);""")
 # 30.11. abends: Buffs mehrfach spielen – Sonderregeln je Buff
 R("""h.status.thorns = Math.ceil(h.status.thorns * (h.status.enduring >= 2 ? .75 : .5));""", """h.status.thorns = Math.ceil(h.status.thorns * c3EndKeep(h));""")
@@ -493,8 +493,8 @@ R("""if(p.from === 'avatar' && c3AvWildN(h) > 0) m2SpiritFx(h, v, c3AvWildN(h));
 R("""    case 'm2pick': { if(h && h.m2pick) m2DoPick(h, a.v); return; }""", """    case 'm2pick': { if(h && h.m2pick) return m2DoPick(h, a.v); return; }""")
 # Counter Punch: Kartentext kürzer (passte nicht mehr auf die Karte)
 R("""    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${""",
-"""    L.push(`At ${FURY_NEED} Fury: hit the enemy with the most HP for <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your and its Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
-R("""'Never drawn – it fires on its own. +1 Max HP per hit.');""", """'Fires on its own. +1 Max HP per hit.');""")
+"""    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of both Max HP to the enemy with the most HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
+R("""'Never drawn – it fires on its own. +1 Max HP per hit.');""", """'+1 Max HP per hit.');""")
 # Pop Idol: Spotlight startet auf dem vordersten Verbündeten (nicht sie selbst)
 R("""const o = living().filter(u => u !== h && u.spec !== 'popidol').sort((a, b) => b.maxHp - a.maxHp)[0]; if(o) sgSpotSet(o, h);""",
 """const o = formationLiving().filter(u => u !== h && !u.ally && u.spec !== 'popidol')[0]; if(o) sgSpotSet(o, h);""")
@@ -642,6 +642,13 @@ import re as _re2
 _left = [m.start() for m in _re2.finditer(r'(?i)once (per|a) (fight|combat)', s)]
 print('once-per-fight left:', len(_left), [s[i-60:i+30] for i in _left][:6])
 
+R("""  if(s.returnOnKill && killed && h.discard.includes(c)){""", """  c3LimboDiscard(h, c);   // jetzt erst in die Ablage
+  if(s.returnOnKill && killed && h.discard.includes(c)){""")
+R("""if(c){ const o = L.find(h => [h.hand, h.draw, h.discard, h.deck, h.vanished].some(a => a && a.includes(c))); if(o) return o; }""",
+  """if(c){ const o = L.find(h => [h.hand, h.draw, h.discard, h.deck, h.vanished, h.c3lim].some(a => a && a.includes(c))); if(o) return o; }""")
+R("""(eh.hand.includes(c) || eh.draw.includes(c) || eh.discard.includes(c) || (eh.vanished || []).includes(c))""", """(eh.hand.includes(c) || eh.draw.includes(c) || eh.discard.includes(c) || (eh.vanished || []).includes(c) || (eh.c3lim || []).includes(c))""")
+R("""function combatCards(h){ return [...(h.hand || []), ...(h.draw || []), ...(h.discard || [])]; }""", """function combatCards(h){ return [...(h.hand || []), ...(h.draw || []), ...(h.discard || []), ...(h.c3lim || [])]; }""")
+R("""for(const pile of [h.hand, h.draw, h.discard, h.vanished || [], h.deck]){""", """for(const pile of [h.hand, h.draw, h.discard, h.vanished || [], h.c3lim || [], h.deck]){""")
 # ---- Prismatic (Stufe 6, geheim): Daten in c30/prismatic.js, hier nur Ersetzungen ----
 R("""const gemRarity = g => g.rune ? 'rare' : RARITY_ORDER[g.tier - 1];""", """const gemRarity = g => g.rune ? 'rare' : g.tier >= 6 ? 'prismatic' : RARITY_ORDER[g.tier - 1];""")
 R("""const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier);""", """const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier) && (tier < 6 || !!GEM_TYPES[t].prism);""")
