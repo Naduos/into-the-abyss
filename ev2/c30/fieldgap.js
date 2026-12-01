@@ -1,0 +1,82 @@
+/* Feldabstand: zwischen Helden- und Gegnergruppe bleibt immer ein Mindestabstand (FG_GAP Bühnenpixel, die Bühne ist 1280x720 und wird
+   skaliert, gilt also für jede Fenstergröße). Die Gegner schrumpfen dafür (wie bei vielen Gegnern) statt auf die Heldenseite zu rutschen;
+   die Heldenseite wird nur bei absurder Breite gestaucht. Gemessen werden Sprite, Balken, Block-Schild, Statusreihe, Intent und Name –
+   ohne die Sprite-Verschiebung von Angriffs-Ausfallschritten (sonst würden die Gegner mitten im Angriff zucken). Rein optisch. */
+const FG_GAP = 60, FG_HERO_MAX = 610, FG_MIN_Z = 0.3, FG_PARTS = '.sprite, .bars, .bars .blockb, .bars .hp, .statuses, .intent, .uname, .servants, .energy, .shiftctr';
+function fgExtent(side){                                              // [links, rechts] in Bühnenpixeln, null wenn leer
+  const st = document.getElementById('stage'); if(!st || !side) return null;
+  const sc = st.getBoundingClientRect().width / 1280 || 1, x0 = st.getBoundingClientRect().left;
+  let L = 1e9, R = -1e9;
+  for(const u of side.children){
+    if(!u.classList || !u.classList.contains('unit') || u.classList.contains('dead') || u.classList.contains('fled') || u.classList.contains('c3gone') || u.classList.contains('fly') || !u.offsetParent) continue;
+    const ur = u.getBoundingClientRect(); if(ur.width < 1) continue;
+    const k = ur.width / (u.offsetWidth || ur.width);                  // Bühnenskala x Zoom des Einheiten-Elements
+    const tx = el => { let v = 0; const cs = getComputedStyle(el);                       // Verschiebung des Elements selbst: transform + translate (FLIP-Gleiten)
+      if(cs.transform && cs.transform !== 'none'){ try { v += new DOMMatrix(cs.transform).m41; } catch(e){} }
+      if(cs.translate && cs.translate !== 'none'){ const n = parseFloat(cs.translate); if(!isNaN(n)) v += n; }
+      return v * k; };
+    const du = tx(u);                                                    // die Endposition zählt, nicht der Gleit-Zwischenstand
+    const take = (r, dx) => { if(r.width < 1 || r.height < 1) return; L = Math.min(L, r.left - dx - du); R = Math.max(R, r.right - dx - du); };
+    take(ur, 0);
+    u.querySelectorAll(FG_PARTS).forEach(p => {
+      if(p.offsetParent === null && getComputedStyle(p).position !== 'fixed') return;
+      take(p.getBoundingClientRect(), p.classList.contains('sprite') ? tx(p) : 0);
+    });
+  }
+  return L > R ? null : [(L - x0) / sc, (R - x0) / sc];
+}
+
+const FG_NB = '.bars, .bars .blockb, .bars .hp, .statuses, .intent, .servants, .uname, .shiftctr', FG_NB_GAP = 3;
+function fgUnitBoxes(u, sc, x0){                                      // Kästen der Anzeigeteile einer Einheit (Bühnenpixel, ohne Gleit-Verschiebung)
+  const ur = u.getBoundingClientRect(); const k = ur.width / (u.offsetWidth || ur.width), cs = getComputedStyle(u);
+  let du = 0; if(cs.transform && cs.transform !== 'none'){ try { du += new DOMMatrix(cs.transform).m41; } catch(e){} } if(cs.translate && cs.translate !== 'none'){ const n = parseFloat(cs.translate); if(!isNaN(n)) du += n; }
+  du *= k; const st = document.getElementById('stage').getBoundingClientRect(), out = [];
+  u.querySelectorAll(FG_NB).forEach(p => { if(p.offsetParent === null) return; const r = p.getBoundingClientRect(); if(r.width < 1 || r.height < 1) return;
+    out.push({l:(r.left - du - x0) / sc, r:(r.right - du - x0) / sc, t:r.top, b:r.bottom}); });
+  return out;
+}
+function fgNeighbourGap(side){                                         // Abstand zwischen Nachbarn: Block-Schild, HP-Leiste, Status, Intent, Name dürfen sich nicht berühren
+  const st = document.getElementById('stage'); if(!st || !side) return;
+  const sc = st.getBoundingClientRect().width / 1280 || 1, x0 = st.getBoundingClientRect().left;
+  if(side.classList.contains('joined')) return;
+  const units = [...side.children].filter(u => u.classList && u.classList.contains('unit') && !u.classList.contains('dead') && !u.classList.contains('fled') && !u.classList.contains('c3gone') && !u.classList.contains('fly') && u.offsetParent);
+  if(units.length < 2){ if(side.style.columnGap) side.style.columnGap = ''; return; }
+  for(let i = 0; i < 3; i++){
+    const z = parseFloat(side.style.scale) || 1, cur = parseFloat(getComputedStyle(side).columnGap) || 0;
+    const bx = units.map(u => fgUnitBoxes(u, sc, x0)); let need = -1e9;
+    for(let j = 1; j < units.length; j++) for(const a of bx[j - 1]) for(const b of bx[j]) if(a.t < b.b && b.t < a.b) need = Math.max(need, a.r - b.l + FG_NB_GAP);
+    const base = side.id === 'enemySide' ? (side.classList.contains('crowd') ? 2 : 14) : 0;   // CSS-Standardabstand der Seite (#enemySide 14px, .crowd 2px, Helden 0)
+    const want = Math.min(80, Math.max(base, cur + need / z));
+    if(Math.abs(want - cur) < 0.5) return;
+    const val = want - base < 0.5 ? '' : want.toFixed(1) + 'px'; if(side.style.columnGap !== val) side.style.columnGap = val;
+    if(side.id === 'enemySide' && typeof fgBase === 'function') fgBase();
+  }
+}
+function fieldGapFit(light){
+  if(typeof PREVIEW !== 'undefined' && PREVIEW) return;
+  const es = document.getElementById('enemySide'), ps = document.getElementById('playerSide'); if(!es || !ps) return;
+  if(!light){ fgNeighbourGap(ps); fgNeighbourGap(es); }
+  let h = fgExtent(ps);
+  if(h && h[1] > FG_HERO_MAX){                                          // Helden + Anhang zu breit: Heldenseite von links her stauchen
+    const z0 = parseFloat(ps.style.scale) || 1; ps.style.transformOrigin = 'left bottom';
+    ps.style.scale = Math.max(0.6, z0 * (FG_HERO_MAX - h[0]) / (h[1] - h[0])).toFixed(3); h = fgExtent(ps);
+  } else if(ps.style.scale && (!h || h[1] < FG_HERO_MAX - 40)) ps.style.scale = '';
+  if(!h) { return; }
+  for(let i = 0; i < 3; i++){
+    const e = fgExtent(es); if(!e) return;
+    const minL = h[1] + FG_GAP, z = parseFloat(es.style.scale) || 1;
+    if(e[0] >= minL - 0.5) return;
+    const z2 = Math.max(FG_MIN_Z, z * (e[1] - minL) / (e[1] - e[0]));
+    if(Math.abs(z2 - z) < 0.002) return;
+    if(es.style.justifyContent !== 'flex-end') es.style.justifyContent = 'flex-end';
+    if(es.style.transformOrigin !== 'right bottom') es.style.transformOrigin = 'right bottom';
+    es.style.scale = z2.toFixed(3);
+  }
+}
+let fgBase = null;
+{ const _fes = fitEnemySide; fgBase = _fes; fitEnemySide = function(){ const r = _fes.apply(this, arguments); try { fieldGapFit(); } catch(e){} return r; }; }
+{ let q = 0; const sched = () => { if(q) return; q = requestAnimationFrame(() => { q = 0; try { fitEnemySide(); } catch(e){} }); };
+  setTimeout(() => { const en = document.getElementById('enemySide');
+    if(en) new MutationObserver(() => { try { fieldGapFit(true); } catch(e){} }).observe(en, {attributes:true, attributeFilter:['style']});   // das Original-fitEnemySide (vom ersten Beobachter gehalten) setzt die Skalierung zurück: sofort (Mikrotask, vor dem Zeichnen) wieder einhalten
+    for(const id of ['playerSide', 'enemySide']){ const s = document.getElementById(id); if(s) { new MutationObserver(ms => { sched(); if(ms.some(m => m.type === 'childList' && m.target === s && m.addedNodes.length)) c3FitLoop(700); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});   // neue Einheit (Beschwörung): Einblend-Animation läuft 0,45 s, bis dahin jeden Frame nachziehen
+      s.addEventListener('animationend', sched, true); } } }, 0); }
