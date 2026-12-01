@@ -1,7 +1,7 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js'] if _os.path.exists(_D + f)]
+_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'prismatic.js'] if _os.path.exists(_D + f)]
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -641,3 +641,23 @@ R("""  if(d.type === 'buff') add('Vanish');
 import re as _re2
 _left = [m.start() for m in _re2.finditer(r'(?i)once (per|a) (fight|combat)', s)]
 print('once-per-fight left:', len(_left), [s[i-60:i+30] for i in _left][:6])
+# ---- Prismatic (Stufe 6, geheim): Daten in c30/prismatic.js, hier nur Ersetzungen ----
+R("""const gemRarity = g => g.rune ? 'rare' : RARITY_ORDER[g.tier - 1];""", """const gemRarity = g => g.rune ? 'rare' : g.tier >= 6 ? 'prismatic' : RARITY_ORDER[g.tier - 1];""")
+R("""const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier);""", """const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier) && (tier < 6 || !!GEM_TYPES[t].prism);""")
+R("""      if(gs.some(g => g.tier !== tier || g.rune)) return;   // Legendary → neuer Legendary
+      const nt2 = Math.min(5, tier + 1);
+      h.gems = h.gems.filter(g => !gs.includes(g));
+      const types = GEM_ORDER.filter(t => gemFits(t, nt2));
+      const nt = pick(types); const ng = {id:uid++, type:nt, tier:nt2, fleeting:!GEM_TYPES[nt].noFleet && rng() < FLEET_CHANCE};""", """      if(tier >= 6 || gs.some(g => g.tier !== tier || g.rune)) return;   // Prismatic lässt sich nicht weiter verschmelzen
+      const nt2 = tier + 1;
+      h.gems = h.gems.filter(g => !gs.includes(g));
+      const nt = prismFuseType(gs, nt2); const ng = {id:uid++, type:nt, tier:nt2, fleeting:!!GEM_TYPES[nt].onlyFleet || (!GEM_TYPES[nt].noFleet && rng() < FLEET_CHANCE)};""")
+R("""case 'cuts':       s.repeats += (t-3); s.cost += 1; s.exhaust = true; break;""", """case 'cuts':       s.repeats += (Math.min(t, 5) - 3); s.cost += (t >= 6 ? 0 : 1); s.exhaust = true; break;""")
+R("""if(!x.rune) (g[x.tier] = g[x.tier] || []).push(x);""", """if(!x.rune && x.tier < 6) (g[x.tier] = g[x.tier] || []).push(x);""")
+R("""they become <b>1 random gem of the next rarity</b> (3 Legendary → 1 new Legendary).""", """they become <b>1 gem of the next rarity</b>: 3 identical gems keep their type, otherwise it is random (3 Legendary → ???).""")
+R("""Fuse 3 gems of one rarity into 1 of the next (3 Legendary → 1 new Legendary).""", """Fuse 3 gems of one rarity into 1 of the next – 3 identical gems keep their type (3 Legendary → ???).""")
+R("""Fuse → 1 ${tr >= 5 ? 'new' : 'random'} <b style="color:${RARITY[RARITY_ORDER[Math.min(tr, 4)]].color}">${RARITY[RARITY_ORDER[Math.min(tr, 4)]].name}</b> gem</button>""", """Fuse → 1 ${tr >= 5 ? '<b class="pz-txt">???</b>' : `<b style="color:${RARITY[RARITY_ORDER[tr]].color}">${RARITY[RARITY_ORDER[tr]].name}</b>`} gem</button>""")
+R("""<div class="socket full" style="--sr:${gemColor(g)}" title=""", """<div class="socket full${g.tier >= 6 ? ' prism' : ''}" style="--sr:${gemColor(g)}"${g.tier >= 6 ? ` data-pz="${g.type}"${g.fleeting ? ' data-pzf="1"' : ''}` : ''} title=""")
+R("""<div class="gmini${g.fleeting ? ' fleet' : ''}" style""", """<div class="gmini${g.fleeting ? ' fleet' : ''}${g.tier >= 6 ? ' prism' : ''}" style""")
+R("""<small style="color:${col}">${RARITY[gemRarity(gem)].name} gem</small>""", """<small style="color:${col}">${prismRarHTML(gem)} gem</small>""")
+R("""${x.g.rune ? 'Rune' : RARITY[gemRarity(x.g)].name + ' gem'}</small>""", """${x.g.rune ? 'Rune' : prismRarHTML(x.g) + ' gem'}</small>""")

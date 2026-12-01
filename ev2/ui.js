@@ -126,7 +126,7 @@ function ev2GuildHTML(ev){
 }
 /* Kristall-Golem füttern */
 function ev2FeedHTML(ev){
-  const tiles = evMyHeroes().map(h => { const gs = h.gems.filter(g => !g.rune); return gs.length ? `<div class="fd"><b>${h.name}</b><div class="fd-gems">${sortGems(gs).map(g => `<div class="fdg" data-h="${h.id}" data-g="${g.id}">${gemTileHTML(g)}<small>${GOLEM_STATS[g.tier - 1].hp} HP · ${GOLEM_STATS[g.tier - 1].txt}</small></div>`).join('')}</div></div>` : ''; }).join('');
+  const tiles = evMyHeroes().map(h => { const gs = h.gems.filter(g => !g.rune && g.tier < 6); return gs.length ? `<div class="fd"><b>${h.name}</b><div class="fd-gems">${sortGems(gs).map(g => `<div class="fdg" data-h="${h.id}" data-g="${g.id}">${gemTileHTML(g)}<small>${GOLEM_STATS[g.tier - 1].hp} HP · ${GOLEM_STATS[g.tier - 1].txt}</small></div>`).join('')}</div></div>` : ''; }).join('');
   return `<div class="ev2-feed"><div class="ev2-ctitle">Which gem does the golem get?</div>${tiles || '<p class="evx-note">Your heroes have no unsocketed gems – another player has to choose.</p>'}</div>`;
 }
 /* Waffenkammer: Schätze liegen in der Szene */

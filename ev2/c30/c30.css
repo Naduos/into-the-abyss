@@ -250,3 +250,79 @@
 .incoming.c3punchpv{animation:c3pvIn .25s ease-out}
 @keyframes c3pvIn{from{opacity:0}to{opacity:1}}
 #enemySide > .unit.c3gone{display:none}
+
+/* ================== Prismatic – geheime Edelstein-Seltenheit (über Legendary) ==================
+   Eigenständiger Block, 1:1 nach ev2/c30 übertragbar.
+   Nutzung: Klasse "prism" an .gxt / .gemtile / .socket / .gxbl-gem hängen; Seltenheitstext bekommt .pz-txt;
+   Edelstein-Bild über prismGemSVG() (prismatic_art.js). --sr wird automatisch zur wandernden Regenbogenfarbe. */
+@property --pzc{syntax:'<color>';inherits:true;initial-value:#ff7a8a}
+@property --pza{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --pzh{syntax:'<length>';inherits:false;initial-value:0px}
+@property --pzs{syntax:'<percentage>';inherits:false;initial-value:120%}
+:root{--pz-rainbow:#ff6b7a,#ffb35a,#ffe96a,#7dffa0,#5ad8ff,#8f9bff,#e57bff,#ff6b7a}
+
+/* wandernde Leitfarbe (für Glow, Schatten, vorhandene var(--sr)-Regeln) */
+@keyframes pz-col{0%,100%{--pzc:#ff7a8a}16%{--pzc:#ffb35a}33%{--pzc:#ffe96a}50%{--pzc:#7dffa0}66%{--pzc:#5ad8ff}83%{--pzc:#c08bff}}
+@keyframes pz-spin{to{--pza:360deg}}
+@keyframes pz-hue{to{--pzh:160px}}
+@keyframes pz-glint{0%,55%{--pzs:120%}85%,100%{--pzs:-20%}}
+@keyframes pz-sweep{0%,50%{background-position:160% 0}80%,100%{background-position:-60% 0}}
+@keyframes pz-twinkle{0%,100%{opacity:.1}50%{opacity:.7}}
+
+/* ---------- Regenbogen-Schrift (Name/Seltenheit) – Kontur über drop-shadow, damit lesbar ---------- */
+.pz-txt{--pzh:0px;--pzs:120%;color:transparent!important;-webkit-text-fill-color:transparent;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) var(--pzs) 0/300% 100% no-repeat,
+             linear-gradient(90deg,var(--pz-rainbow)) var(--pzh) 0/160px 100% repeat-x;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 1.2px #000) drop-shadow(0 0 4px rgba(0,0,0,.6));
+  animation:pz-hue 5.95s linear infinite,pz-glint 5.44s ease-in-out infinite}
+.pz-txt.soft{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) var(--pzs) 0/300% 100% no-repeat,
+             linear-gradient(90deg,#ffd0d6,#ffe2b8,#fff6c0,#ccffd9,#c4f1ff,#d4d9ff,#f3d0ff,#ffd0d6) var(--pzh) 0/160px 100% repeat-x;
+  -webkit-background-clip:text;background-clip:text}
+
+/* ---------- gemeinsamer Foil-Rahmen ---------- */
+.prism{--sr:var(--pzc)!important;animation:pz-col 10.2s linear infinite}
+.gxt.prism,.gemtile.prism,.gxbl-gem.prism{position:relative;border-color:transparent!important;
+  background:linear-gradient(rgba(24,17,32,.94),rgba(16,11,22,.96)) padding-box,
+             conic-gradient(from var(--pza),var(--pz-rainbow)) border-box!important;
+  box-shadow:0 0 14px color-mix(in srgb,var(--pzc) 45%,transparent),inset 0 0 18px color-mix(in srgb,var(--pzc) 14%,transparent);
+  animation:pz-col 10.2s linear infinite,pz-spin 8.5s linear infinite}
+/* Foil-Schimmer + Glanzlinie */
+.gxt.prism::before,.gemtile.prism::before,.gxbl-gem.prism::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.0) 42%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.35) 50%,rgba(255,255,255,.22) 52%,transparent 60%) 160% 0/250% 100% no-repeat,
+             repeating-linear-gradient(115deg,rgba(255,107,122,.07) 0 14px,rgba(255,233,106,.07) 14px 28px,rgba(125,255,160,.07) 28px 42px,rgba(90,216,255,.07) 42px 56px,rgba(229,123,255,.07) 56px 70px);
+  mix-blend-mode:screen;animation:pz-sweep 6.12s ease-in-out infinite}
+/* Glitzer (kleine Funkel-Punkte) */
+.gxt.prism::after,.gemtile.prism::after,.gxbl-gem.prism::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(1.3px 1.3px at 6% 12%,#fff 50%,transparent 100%),radial-gradient(1.1px 1.1px at 97% 18%,#fff 50%,transparent 100%),
+             radial-gradient(1.4px 1.4px at 70% 94%,#fff 50%,transparent 100%),radial-gradient(1.1px 1.1px at 98% 80%,#fff 50%,transparent 100%),
+             radial-gradient(1.2px 1.2px at 3% 88%,#fff 50%,transparent 100%);
+  animation:pz-twinkle 3.23s ease-in-out infinite}
+.gxt.prism>*,.gemtile.prism>*,.gxbl-gem.prism>*{position:relative;z-index:1}
+.gxt.prism>.gxt-new{position:absolute;z-index:2}
+.gxt.prism svg,.gemtile.prism svg{filter:drop-shadow(0 0 5px var(--pzc)) drop-shadow(0 0 1px #000)}
+.gxt.prism.sel{background:linear-gradient(color-mix(in srgb,var(--pzc) 12%,rgba(20,14,26,.95)),rgba(16,11,22,.96)) padding-box,
+             conic-gradient(from var(--pza),var(--pz-rainbow)) border-box!important;
+  box-shadow:0 0 18px color-mix(in srgb,var(--pzc) 55%,transparent),inset 0 0 18px color-mix(in srgb,var(--pzc) 16%,transparent)}
+.gxt.prism .gxt-t small,.gemtile.prism .gt-r{letter-spacing:2px}
+
+/* ---------- Sockel auf der Karte ---------- */
+.socket.full.prism{border-color:transparent;
+  background:radial-gradient(circle at 40% 35%,#2a2530,#0d0b10) padding-box,conic-gradient(from var(--pza),var(--pz-rainbow)) border-box;
+  box-shadow:0 0 7px var(--pzc),0 0 2px #fff6;animation:pz-col 10.2s linear infinite,pz-spin 5.1s linear infinite}
+
+/* ---------- Tooltip (#tip) für Edelsteine ---------- */
+.pz-tip .pz-r{font:800 10.5px Inter,sans-serif;letter-spacing:2.2px;text-transform:uppercase}
+.pz-tip .pz-n{display:block;font:800 15px Cinzel,serif;margin:1px 0 4px}
+.pz-tip .pz-fx{font-size:12.5px;color:#e8dcf0}
+.pz-tip .pz-flav{margin-top:6px;font-size:10.5px;color:#9a90a8;font-style:italic}
+#tip.prism{border:1.5px solid transparent;background:linear-gradient(rgba(16,12,22,.97),rgba(16,12,22,.97)) padding-box,conic-gradient(from var(--pza),var(--pz-rainbow)) border-box;
+  box-shadow:0 0 16px color-mix(in srgb,var(--pzc) 35%,transparent),0 8px 24px rgba(0,0,0,.6);animation:pz-col 10.2s linear infinite,pz-spin 8.5s linear infinite}
+
+/* ---------- Verschmelzen: Ergebnis-Beschriftung ---------- */
+.gxfx-lbl small.pz-txt{font-size:13px;letter-spacing:3px}
+
+/* Einbau: Prismatic überstimmt feste Seltenheitsfarben */
+.gxbl-gem.prism{--c:var(--pzc)!important}
+.gxfx.prism{--gc:var(--pzc)!important;animation:pz-col 10.2s linear infinite}
+.gmini.prism{--rc:var(--pzc)!important;animation:pz-col 10.2s linear infinite}

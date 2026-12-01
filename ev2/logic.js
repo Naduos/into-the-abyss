@@ -197,7 +197,7 @@ async function ev2Action(a){
     updateUnit(h); updateCounters(); return;
   }
   if(a.op === 'feedgem' && t === 'golem' && ev.stage === 'feed'){
-    const g = h && h.gems.find(x => x.id === a.gem && !x.rune); if(!g || ev.fed) return;
+    const g = h && h.gems.find(x => x.id === a.gem && !x.rune && x.tier < 6); if(!g || ev.fed) return;
     h.gems = h.gems.filter(x => x !== g); ev.fed = true;
     S.allyGolem = {tier:g.tier, owner:h.id, fights:3, hp:GOLEM_STATS[g.tier - 1].hp, maxHp:GOLEM_STATS[g.tier - 1].hp};
     return ev2Finish();
