@@ -1,4 +1,6 @@
 // Balance-Simulation: node sim.js game.html startSeed nRuns party(comma) specIdx out.json
+// Grenzen/Fortschritt (Umgebung): SIM_MAX_SEC=Sekunden je Lauf (Standard 1200), SIM_MAX_ROOM=Raum, ab dem abgebrochen wird (0 = keine Grenze),
+// SIM_IDLE_SEC=max. Wartezeit je Aktion (Standard 120), SIM_PROGRESS=Datei für Fortschrittszeilen (Standard: stderr). out.json wird nach JEDEM Lauf geschrieben (Teilergebnisse bleiben erhalten).
 const fs = require('fs');
 const { JSDOM, VirtualConsole } = require('jsdom');
 let [,, file, seed0S, nS, partyS, specS, out] = process.argv;
@@ -17,8 +19,10 @@ w = dom.window;
  setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8'));
   w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; }'.replace('process_fast', process.env.FAST ? 'true' : 'false')); res(); }, 800); });
 (async () => {
-  const idle = async () => { for(let i = 0; i < 40000; i++){ if(!w.eval('busy()')) return true; await new Promise(r => setTimeout(r, 0)); } return false; };
+  const idle = async () => { const te = Date.now() + 1000 * +(process.env.SIM_IDLE_SEC || 120); for(let i = 0; i < 40000 && Date.now() < te; i++){ if(!w.eval('busy()')) return true; await new Promise(r => setTimeout(r, 0)); } return false; };   // hängende Aktion: nach SIM_IDLE_SEC als stuck melden
   const res = [];
+  const MAX_SEC = +(process.env.SIM_MAX_SEC || 1200), MAX_ROOM = +(process.env.SIM_MAX_ROOM || 0);
+  const prog = m => { const l = new Date().toISOString().slice(11, 19) + ' ' + m + '\n'; if(process.env.SIM_PROGRESS) fs.appendFileSync(process.env.SIM_PROGRESS, l); else process.stderr.write(l); };
   const N = JOBS ? JOBS.length : +nS;
   for(let r = 0; r < N; r++){
     if(JOBS){ partyS = JOBS[r][0]; specS = JOBS[r][1]; }
@@ -27,8 +31,12 @@ w = dom.window;
     const seed = JOBS ? +JOBS[r][2] : +seed0S + r;
     w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, mode:'solo'})`);
     await idle();
-    let steps = 0, stuck = false; const bio = [];
+    let steps = 0, stuck = false, limit = null; const bio = [];
+    const t0 = Date.now(); let tLast = t0;
     while(steps < 20000){
+      if(steps % 100 === 0 && steps){ const t = Date.now(); prog(`seed${seed} step${steps} room${w.eval('S.room')} ${((t - tLast) / 1000).toFixed(1)}s/100 total ${Math.round((t - t0) / 1000)}s`); tLast = t; }
+      if((Date.now() - t0) / 1000 > MAX_SEC){ limit = 'time'; break; }
+      if(MAX_ROOM && w.eval('S.room || 0') >= MAX_ROOM){ limit = 'room'; break; }
       const a = w.eval(`JSON.stringify(botStep(${specS.includes(',') ? '[' + specS + ']' : +specS}))`);
       if(a === 'null') break;
       w.eval(`botApply(${a})`); steps++;
@@ -36,8 +44,10 @@ w = dom.window;
       w.eval('botDigest()');
     }
     const info = JSON.parse(w.eval(`JSON.stringify({room:S.room, phase:S.phase, biomes:S.biomesSeen, affix:S.affix, specs:heroList().map(h => h.spec), fights:S.fight, runStats:heroList().map(h => { const o = (S.stats && S.stats.run && S.stats.run[h.id]) || {}; return {id:h.id, spec:h.spec, dmg:o.dmg||0, heal:o.heal||0, block:o.block||0, dead:!!h.dead}; }), ev:S.event ? JSON.stringify(S.event).slice(0,600) : null, deadIn:S.special ? S.special.name : (S.enemies||[]).map(e=>e.name).join('+')})`));
-    info.seed = seed; info.party = party; info.steps = steps; info.stuck = stuck; info.errs = errs.splice(0);
+    info.seed = seed; info.party = party; info.steps = steps; info.stuck = stuck; info.limit = limit; info.sec = Math.round((Date.now() - t0) / 1000); info.errs = errs.splice(0);
     res.push(info);
+    fs.writeFileSync(out, JSON.stringify(res));
+    prog(`seed${seed} fertig: ${steps} Schritte, Raum ${info.room}, ${info.phase}, ${info.sec}s${limit ? ' (Grenze ' + limit + ')' : ''}${stuck ? ' STUCK' : ''}`);
   }
   fs.writeFileSync(out, JSON.stringify(res));
   process.exit(0);
