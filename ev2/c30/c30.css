@@ -249,3 +249,4 @@
 .c3fist svg{display:block;filter:drop-shadow(0 0 3px rgba(255,120,40,.8))}
 .incoming.c3punchpv{animation:c3pvIn .25s ease-out}
 @keyframes c3pvIn{from{opacity:0}to{opacity:1}}
+#enemySide > .unit.c3gone{display:none}

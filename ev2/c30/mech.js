@@ -1108,3 +1108,39 @@ SVG.regrowHealIcon = `<svg width="18" height="18" viewBox="0 0 54 54"><circle cx
 STATUS.regrowHeal = {icon:'regrowHealIcon', tip:n => `Regrowth: heals ${n} HP at the end of your next turn.`};
 try { STATUS_LABEL.regrowHeal = 'Regrowth'; RADIUS_NO_KEYS.add('regrowHeal'); } catch(e){}
 { const _uuR = updateUnit; updateUnit = function(u){ try { if(!PREVIEW && u && u.hero && u.status){ const n = (u.m2later || []).reduce((a, q) => a + (q.n || 0), 0); if(n > 0) u.status.regrowHeal = n; else delete u.status.regrowHeal; } } catch(e){} return _uuR.apply(this, arguments); }; }
+
+/* Tote/geflohene Gegner belegen nach ihrer Todesanimation keinen Platz mehr (sonst wuchs die Reihe mit jedem
+   Beschwören, die Seite schrumpfte und der Beschwörer rutschte nach hinten). Rein optisch, kein Spielzustand. */
+const c3IsGone = el => el.classList.contains('dead') || el.classList.contains('fled');
+function c3FitLoop(ms){ const t1 = performance.now() + ms; const tick = () => { try { fitEnemySide(); } catch(e){} if(performance.now() < t1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+function c3Collapse(el){
+  const side = el.parentElement; if(!side || side.id !== 'enemySide' || el._c3col || el.classList.contains('c3gone')) return;
+  el._c3col = setTimeout(() => {
+    el._c3col = 0;
+    if(!el.isConnected || el.parentElement !== side || !c3IsGone(el) || el.classList.contains('c3gone')) return;
+    if(side.classList.contains('joined') || !alive().length) return;      // zusammengesetzte Bosse / Sieg: Szene ruhig lassen
+    if(PREVIEW || FASTFWD || gxOff() || document.hidden){ el.classList.add('c3gone'); try { fitEnemySide(); } catch(e){} return; }
+    const gap = parseFloat(getComputedStyle(side).columnGap) || 0, w = el.offsetWidth, D = 480;
+    const a = el.animate([{width:w + 'px', minWidth:'0px', marginRight:'0px'}, {width:'0px', minWidth:'0px', marginRight:-gap + 'px'}], {duration:D, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
+    el._c3anim = a; c3FitLoop(D + 60);
+    a.finished.then(() => { if(el._c3anim !== a) return; el._c3anim = null; if(c3IsGone(el)) el.classList.add('c3gone'); a.cancel(); try { fitEnemySide(); } catch(e){} }, () => {});
+  }, 700);                                                                 // .dead/.fled blenden in 0,6 s aus
+}
+function c3Restore(el){
+  if(el._c3col){ clearTimeout(el._c3col); el._c3col = 0; }
+  const a = el._c3anim; if(a){ el._c3anim = null; a.cancel(); }
+  if(!el.classList.contains('c3gone')) return;
+  el.classList.remove('c3gone');                                           // wiederbelebt: weich zurück in die Reihe
+  const side = el.parentElement, gap = side ? parseFloat(getComputedStyle(side).columnGap) || 0 : 0, w = el.offsetWidth;
+  if(!(PREVIEW || FASTFWD || gxOff())){ el.animate([{width:'0px', minWidth:'0px', marginRight:-gap + 'px'}, {width:w + 'px', minWidth:'0px', marginRight:'0px'}], {duration:420, easing:'cubic-bezier(.4,0,.2,1)'}); c3FitLoop(480); }
+  else try { fitEnemySide(); } catch(e){}
+}
+{ const _fes = fitEnemySide; fitEnemySide = function(){                 // nur sichtbare, nicht weggeklappte Einheiten zählen
+    const side = document.getElementById('enemySide'); if(!side || PREVIEW) return;
+    [...side.children].forEach(x => { if(x.classList.contains('c3gone') && !c3IsGone(x)) c3Restore(x); });
+    return _fes.apply(this, arguments); }; }
+setTimeout(() => { const side = document.getElementById('enemySide'); if(!side) return;
+  new MutationObserver(ms => { for(const m of ms){ const t = m.target; if(t.parentElement !== side || !t.classList || !t.classList.contains('unit')) continue;
+      if(c3IsGone(t)) c3Collapse(t); else if(t._c3col || t._c3anim || t.classList.contains('c3gone')) c3Restore(t); } })
+    .observe(side, {attributes:true, attributeFilter:['class'], subtree:true});
+  new MutationObserver(() => requestAnimationFrame(() => { try { fitEnemySide(); } catch(e){} })).observe(side, {childList:true}); }, 0);
