@@ -42,3 +42,8 @@ CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
     q.ticks++; e.status.benedBurn = celBBNow(q); updateUnit(e);
     S.actor = by || null; S.dotTick = true; S._dotSrc = 'Benediction Burn'; try { loseHP(e, v, 'crit-f'); } finally { S.dotTick = false; S._dotSrc = null; S.actor = null; }
     return e.hp <= 0; }; }
+
+/* Wrath: umgewandelte Heilkarten zielen auf Gegner – „Any hero“ nicht mehr anzeigen (01.12.) */
+{ const _cdW = cardDesc; cardDesc = function(c){ let out = _cdW.apply(this, arguments);
+    try { if(c && stats(c).wrathConv) out = out.replace(/<span class="tgt">Any hero<\/span>/, ''); } catch(e){}
+    return out; }; }
