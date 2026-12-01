@@ -393,3 +393,6 @@
 .cfa-layer{pointer-events:none}
 .cfa-sh path,.cfa-sh ellipse,.cfa-sh circle{fill:#07080f!important;stroke:#07080f!important}
 .cfa-sh .cfa-hl{display:none}
+
+/* Counter-Punch-Chip und Kartenvorschau gestapelt: Punch oberhalb der Kartenvorschau */
+.unit.enemy:has(.dmgprev) .incoming.c3punchpv{bottom:auto;top:-58px;z-index:39}
