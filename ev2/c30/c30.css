@@ -430,3 +430,16 @@
 #sbPanel .sbp-h b{font-family:Cinzel,serif;color:#ffcf6a;font-size:13px}
 #sbPanel .sbp-h em{font-style:normal;font-weight:800;color:#fff3c0}
 #sbPanel .sbp-d{font-size:12px;color:#c8bcd4}
+/* Run-Ende: Vignette schließt sich, dann gestaffelter Aufbau der Statistik */
+@property --rsr{syntax:'<percentage>';inherits:false;initial-value:95%}
+#rsVeil{position:absolute;inset:0;z-index:59;pointer-events:auto;opacity:0;background:radial-gradient(ellipse 75% 85% at 50% 45%,rgba(4,2,8,0) var(--rsr),rgba(4,2,8,.97) calc(var(--rsr) + 38%))}
+#rsVeil.won{background:radial-gradient(ellipse 75% 85% at 50% 45%,rgba(10,6,4,0) var(--rsr),rgba(8,5,6,.97) calc(var(--rsr) + 38%))}
+#rsScreen{transition:opacity calc(.4s * var(--rk,1))}
+#rsScreen .rs-head,#rsScreen .rs-tile,#rsScreen .rs-hero,#rsScreen .rs-grp,#rsScreen .rs-go{animation:rsIn calc(.45s * var(--rk,1)) cubic-bezier(.2,.8,.3,1) var(--d,0ms) both}
+#rsScreen .rs-head{animation-name:rsInH}
+#rsScreen.fin .rs-head,#rsScreen.fin .rs-tile,#rsScreen.fin .rs-hero,#rsScreen.fin .rs-grp,#rsScreen.fin .rs-go{animation:none}
+#rsScreen.fin:not(.out){transition:none}
+#rsScreen:not(.fin) .rs-go{pointer-events:none}
+@keyframes rsIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes rsInH{from{opacity:0;transform:scale(.92);filter:blur(3px)}to{opacity:1;transform:none;filter:none}}
+#rsDim{position:absolute;inset:0;z-index:39;pointer-events:none;background:radial-gradient(ellipse at 30% 60%,rgba(0,0,0,.25),rgba(0,0,0,.85) 70%);opacity:.85}
