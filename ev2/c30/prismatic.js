@@ -76,3 +76,11 @@ const prismRarHTML = g => g && !g.rune && g.tier >= 6 ? '<span class="pz-txt">Pr
   if(gsMode !== 'fuse') return; const h = S.heroes[gsHero], fv = document.querySelector('#gsFuseView'); if(!h || !fv) return;
   const pz = sortGems(h.gems.filter(g => !g.rune && g.tier >= 6)); if(!pz.length) return;
   fv.insertAdjacentHTML('beforeend', `<div class="gxf short"><div class="gxf-h"><b class="pz-txt">Prismatic</b><span class="gxf-n">Cannot be fused further</span></div><div class="gxf-row">${pz.map(g => gxTile(g, 'dim', false)).join('')}</div></div>`); }; }
+// Prismatic-Karte: Karte mit gesockeltem Prismatic-Edelstein bekommt Regenbogenrahmen, Schimmer, Glitzer und Regenbogen-Namen (nur CSS-Animationen)
+{ const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);
+  try { if(c && (c.gems || []).some(g => g && !g.rune && g.tier >= 6)){
+      el.classList.add('prismcard');
+      const n = el.querySelector('.cname'); if(n) n.classList.add('pz-txt');
+      el.insertAdjacentHTML('afterbegin', '<div class="pzc-fx"><i class="pzc-fr"><b></b></i><i class="pzc-sw"></i><i class="pzc-gl"></i></div>');
+  } } catch(e){}
+  return el; }; }

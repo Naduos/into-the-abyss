@@ -326,3 +326,29 @@
 .gxbl-gem.prism{--c:var(--pzc)!important}
 .gxfx.prism{--gc:var(--pzc)!important;animation:pz-col 10.2s linear infinite}
 .gmini.prism{--rc:var(--pzc)!important;animation:pz-col 10.2s linear infinite}
+
+/* ---------- Prismatic-Karte (Karte mit gesockeltem Prismatic-Edelstein): Rahmen/Leuchten/Name, Typ-Hintergrund bleibt ---------- */
+.pzc-fx{position:absolute;inset:-3px;border-radius:12px;pointer-events:none;z-index:1;animation:pz-col 10.2s linear infinite;
+  box-shadow:0 0 16px color-mix(in srgb,var(--pzc) 55%,transparent),0 0 5px color-mix(in srgb,var(--pzc) 60%,transparent),inset 0 0 18px color-mix(in srgb,var(--pzc) 22%,transparent)}
+.pzc-fx>i{position:absolute;display:block}
+.pzc-fr{inset:0;border-radius:12px;padding:3px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.pzc-fr b{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;background:conic-gradient(var(--pz-rainbow));animation:pzc-rot 8.5s linear infinite;will-change:transform}
+@keyframes pzc-rot{to{transform:rotate(360deg)}}
+.pzc-sw{inset:3px;border-radius:9px;overflow:hidden;mix-blend-mode:screen;
+  background:repeating-linear-gradient(115deg,rgba(255,107,122,.07) 0 14px,rgba(255,233,106,.07) 14px 28px,rgba(125,255,160,.07) 28px 42px,rgba(90,216,255,.07) 42px 56px,rgba(229,123,255,.07) 56px 70px)}
+.pzc-sw::before{content:'';position:absolute;top:0;bottom:0;left:0;width:250%;will-change:transform;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.0) 42%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.35) 50%,rgba(255,255,255,.22) 52%,transparent 60%);
+  animation:pzc-sweep 6.12s ease-in-out infinite}
+@keyframes pzc-sweep{0%,50%{transform:translateX(-100%)}80%,100%{transform:translateX(60%)}}
+.pzc-gl{inset:0;border-radius:12px}
+.pzc-gl::before,.pzc-gl::after{content:'';position:absolute;inset:0;animation:pz-twinkle 3.23s ease-in-out infinite;will-change:opacity;
+  background:radial-gradient(1.6px 1.6px at 6% 10%,#fff 50%,transparent 100%),radial-gradient(1.3px 1.3px at 96% 16%,#fff 50%,transparent 100%),
+             radial-gradient(1.7px 1.7px at 72% 96%,#fff 50%,transparent 100%),radial-gradient(1.3px 1.3px at 98% 78%,#fff 50%,transparent 100%),
+             radial-gradient(1.5px 1.5px at 2% 86%,#fff 50%,transparent 100%),radial-gradient(1.3px 1.3px at 40% 1%,#fff 50%,transparent 100%)}
+.pzc-gl::after{animation-delay:-1.6s;
+  background:radial-gradient(1.4px 1.4px at 30% 98%,#fff 50%,transparent 100%),radial-gradient(1.6px 1.6px at 99% 46%,#fff 50%,transparent 100%),
+             radial-gradient(1.3px 1.3px at 1% 40%,#fff 50%,transparent 100%),radial-gradient(1.5px 1.5px at 82% 2%,#fff 50%,transparent 100%),
+             radial-gradient(1.2px 1.2px at 22% 30%,#fffb 50%,transparent 100%),radial-gradient(1.2px 1.2px at 78% 62%,#fffb 50%,transparent 100%)}
+.card.prismcard .cname.pz-txt{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;letter-spacing:.3px}
+.card.prismcard.foil{box-shadow:0 0 0 2px rgba(210,140,255,.55),0 0 18px rgba(190,120,255,.45),0 10px 20px rgba(0,0,0,.65)}
+@media (prefers-reduced-motion:reduce){.pzc-fx,.pzc-fx *,.pzc-fx ::before,.pzc-fx ::after{animation:none!important}}
