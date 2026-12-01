@@ -31,15 +31,26 @@ function fgUnitBoxes(u, sc, x0){                                      // Kästen
   const ur = u.getBoundingClientRect(); const k = ur.width / (u.offsetWidth || ur.width), cs = getComputedStyle(u);
   let du = 0; if(cs.transform && cs.transform !== 'none'){ try { du += new DOMMatrix(cs.transform).m41; } catch(e){} } if(cs.translate && cs.translate !== 'none'){ const n = parseFloat(cs.translate); if(!isNaN(n)) du += n; }
   du *= k; const st = document.getElementById('stage').getBoundingClientRect(), out = [];
-  u.querySelectorAll(FG_NB).forEach(p => { if(p.offsetParent === null) return; const r = p.getBoundingClientRect(); if(r.width < 1 || r.height < 1) return;
+  u.querySelectorAll(FG_NB).forEach(p => { if(p.offsetParent === null) return; let r = p.getBoundingClientRect();
+    if(p.classList.contains('statuses')){   /* Statusleiste: nur die sichtbaren Symbole samt Zahlen zaehlen (die Leiste ist so breit wie die Einheit und wird beim Helden-Block nach rechts geschoben) */
+      let l = 1e9, rr = -1e9, t = 1e9, b = -1e9; for(const c of p.querySelectorAll(':scope > *, :scope > * > span')){ if(c.offsetParent === null) continue; const q = c.getBoundingClientRect(); if(q.width < 1) continue; l = Math.min(l, q.left); rr = Math.max(rr, q.right); t = Math.min(t, q.top); b = Math.max(b, q.bottom); }
+      if(l > rr) return; r = {left:l, right:rr, top:t, bottom:b, width:rr - l, height:b - t}; }
+    if(r.width < 1 || r.height < 1) return;
     out.push({l:(r.left - du - x0) / sc, r:(r.right - du - x0) / sc, t:r.top, b:r.bottom}); });
   return out;
+}
+function fgEdge(side, units){                                          // linker Held: Block-Schild ragt links aus der Einheit -> bei voller Heldenreihe nicht über den Bühnenrand
+  side.querySelectorAll(':scope > .unit.fgedge').forEach(u => { if(u !== units[0]){ u.classList.remove('fgedge'); u.style.marginLeft = ''; } });
+  const u = units[0]; if(!u) return; const bk = u.querySelector('.blockb'), ur = u.getBoundingClientRect(), k = ur.width / (u.offsetWidth || ur.width) || 1;
+  let m = 0; if(bk && bk.offsetParent){ const pr = (ur.left - bk.getBoundingClientRect().left) / k; m = Math.max(0, Math.ceil(pr - (side.getBoundingClientRect().left - document.getElementById('stage').getBoundingClientRect().left - 2 * k) / k)); }
+  const v = m ? m + 'px' : ''; if(u.style.marginLeft !== v){ u.style.marginLeft = v; u.classList.toggle('fgedge', !!m); }
 }
 function fgNeighbourGap(side){                                         // Abstand zwischen Nachbarn: Block-Schild, HP-Leiste, Status, Intent, Name dürfen sich nicht berühren
   const st = document.getElementById('stage'); if(!st || !side) return;
   const sc = st.getBoundingClientRect().width / 1280 || 1, x0 = st.getBoundingClientRect().left;
   if(side.classList.contains('joined')) return;
   const units = [...side.children].filter(u => u.classList && u.classList.contains('unit') && !u.classList.contains('dead') && !u.classList.contains('fled') && !u.classList.contains('c3gone') && !u.classList.contains('fly') && u.offsetParent);
+  if(side.id === 'playerSide') fgEdge(side, units);
   if(units.length < 2){ if(side.style.columnGap) side.style.columnGap = ''; return; }
   for(let i = 0; i < 3; i++){
     const z = parseFloat(side.style.scale) || 1, cur = parseFloat(getComputedStyle(side).columnGap) || 0;
