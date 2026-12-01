@@ -42,7 +42,7 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 
 **Klassen/Helden** – Checkliste bei jeder neuen Subklasse (Nutzer daran erinnern!):
 Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`, `SPEC_ART_BASE`) · Rollen · Hover-Keywords · Status + Glossar · `BUDDY_CLASS` (2 Mods) · Soulforger-Gift (`SOUL_CARDS` + `GIFT_BY_SPEC`, eigenes Bild) · Spec-Gems (`SPEC_GEMS`) · Angriffs-Animation (Einzel/Multi/Area/Pierce, `ATK_DEFS`) · Todes-Animation + Sound (`DEATH_STYLE`/`DEATH_PROPS`/`hdeath`) · Ruhe-Moment · Sim-Bot · Balance-Test.
-- Pro Spec: 4 Karten je Seltenheit Common–Epic + 2 Legendary. Namen: Subklasse „Thornwarden“ (intern `templar`), „Executioner“ (intern `assassin`).
+- Kartenzahl pro Spec ist frei (keine feste Quote mehr; Stand 01.12.: Ø 8 Common, 7 Uncommon, 7 Rare, 7 Epic, 5 Legendary). Neue Karten kommen dazu, nichts muss dafür tiefer rutschen. Namen: Subklasse „Thornwarden“ (intern `templar`), „Executioner“ (intern `assassin`).
 - Knockout Champion nicht ändern, bis der Nutzer den Umbau ansagt.
 
 **Gegner/Events**
