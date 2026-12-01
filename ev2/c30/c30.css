@@ -385,7 +385,7 @@
 .card.prismcard .cname.pz-txt{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;letter-spacing:.3px}
 .card.prismcard.foil{box-shadow:0 0 0 2px rgba(210,140,255,.55),0 0 18px rgba(190,120,255,.45),0 10px 20px rgba(0,0,0,.65)}
 @media (prefers-reduced-motion:reduce){.pzc-fx,.pzc-fx *,.pzc-fx ::before,.pzc-fx ::after{animation:none!important}}
-#heroSelect .hs-dbody h3{display:flex;align-items:baseline;justify-content:flex-start;gap:12px}
+#heroSelect .hs-dbody h3{display:flex;align-items:center;justify-content:flex-start;gap:12px}
 #heroSelect .hs-gloss{background:none;border:0;padding:0;margin:0;font:inherit;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:#8d8aa0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;opacity:.85;transition:color .12s,opacity .12s}
 #heroSelect .hs-gloss svg{flex:none}
 #heroSelect .hs-gloss:hover{color:#f0c85a;opacity:1}
