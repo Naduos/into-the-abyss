@@ -613,7 +613,7 @@ function sgCurtGive(h){
 { const _cd = cardDesc;
   cardDesc = function(c){ let out = _cd.apply(this, arguments); const d = c && CARDS[c.key];
     if(d && c.key === 'sgcurtain'){ const up = !!c.upgraded, K = w => `<span class="kwy">${w}</span>`, nm = c.foil ? '<b class="up">Foil</b> ' : '';
-      out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?( <b class="vanishkw">)/, (m, a1, a2) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add ${up || !c.foil ? 'an' : 'a'} ${up ? '<b class="up">upgraded</b> ' : ''}${nm}Encore! to your hand next turn${up ? ' <b class="up">without Vanish</b>' : ' (with ' + K('Vanish') + ')'}.${a2}`); }
+      out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?( <b class="vanishkw">)/, (m, a1, a2) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add ${up ? 'an' : 'a'} ${up ? '<b class="up">upgraded</b> ' : 'vanishing '}${nm}Encore! to your hand next turn.${up ? ' <b class="up">It won\'t vanish.</b>' : ''}${a2}`); }
     return out; }; }
 { const _sk = showKeywords;                                              // Vorschau der erzeugten Encore!-Karte (Foil/Upgrade/Vanish wie sie entsteht)
   showKeywords = function(el, c){ _sk.apply(this, arguments);
@@ -622,9 +622,11 @@ function sgCurtGive(h){
       const pv = document.createElement('div'); pv.id = 'kwPrev'; pv.innerHTML = `<div class="kwpt">Creates: ${CARDS.sgdencore.name}</div>`;
       pv.appendChild(makeCard({id:'pv-sgdencore', key:'sgdencore', gems:[], ...(c.upgraded ? {upgraded:true} : {sgVan:1}), ...(c.foil ? {foil:true} : {})}));
       st.appendChild(pv);
-      const w = 250, right = (r.right - sr.left) / k + 20, left = (r.left - sr.left) / k - 150 - 20, toRight = right + 150 < 1270;
-      const bx = box && box.style.display !== 'none' ? parseFloat(box.style.left) : null;
-      const px = bx === null ? (toRight ? right : left) : toRight ? bx + (box.offsetWidth || w) + 10 : bx - 160;
-      pv.style.left = Math.max(6, Math.min(1120, px)) + 'px';
-      pv.style.top = Math.max(4, Math.min(720 - pv.offsetHeight - 4, (r.top - sr.top) / k - 30)) + 'px';
+      const bw = 150, bh = pv.offsetHeight || 240, sc = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
+      const cr = {l:(r.left - sr.left) / k, r:(r.right - sr.left) / k, t:(r.top - sr.top) / k, b:(r.bottom - sr.top) / k};
+      const pr = box && box.style.display !== 'none' ? {l:parseFloat(box.style.left), t:parseFloat(box.style.top), r:parseFloat(box.style.left) + (box.offsetWidth || 250), b:parseFloat(box.style.top) + box.offsetHeight} : null;
+      const top = sc(cr.t - 30, 4, 720 - bh - 4), hit = (x, y, o) => o && x < o.r + 6 && x + bw > o.l - 6 && y < o.b + 6 && y + bh > o.t - 6;
+      const cands = [cr.l - bw - 14, cr.r + 14, pr ? pr.r + 10 : null, pr ? pr.l - bw - 10 : null].filter(v => v !== null && v >= 4 && v + bw <= 1276);
+      let px = cands.find(x => !hit(x, top, pr) && !hit(x, top, cr)); if(px === undefined) px = sc(cr.l - bw - 14, 4, 1126);
+      pv.style.left = px + 'px'; pv.style.top = top + 'px';
     } catch(e){} }; }
