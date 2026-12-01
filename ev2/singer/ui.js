@@ -27,23 +27,38 @@ function sgNeeds2(h, c, a){
   if(other === 'hype' && (x.sgHPower || x.sgHGuard) && living().length > 1) return 'hype';
   return null;
 }
+/* Zielwahl der zweiten Seite. Zustand bewusst NICHT in S: die Schadensvorschau (simulatePlay) tauscht S gegen eine Kopie
+   und setzt es danach zurück – ein Start während der Vorschau ließ sonst das Banner ohne Zustand stehen (Esc/Klick wirkungslos). */
+let SG_PICK2 = null;
+const sgPickActive = () => !!SG_PICK2;
+const sgAfterPreview = fn => { dmgPreviewClear(); const go = () => PREVIEW ? setTimeout(go, 15) : fn(); go(); };
 function sgPick2Start(a, side, h, c){
-  S.sgPick2 = {a, side}; const i = h.hand.indexOf(c); S.selected = i >= 0 ? i : null; S.selKind = side === 'diss' ? 'enemy' : 'hero';
+  sgPick2End();
+  SG_PICK2 = {a, side}; const i = h.hand.indexOf(c); S.selected = i >= 0 ? i : null; S.selKind = side === 'diss' ? 'enemy' : 'hero';
   renderHand(); refreshUI();
   const hint = document.createElement('div'); hint.id = 'sgPick2'; hint.className = 'sg-pick2 ' + side;
   hint.innerHTML = `<b>${side === 'diss' ? 'Diss' : 'Hype'} side</b> – click ${side === 'diss' ? 'an enemy' : 'a hero'} <span>Esc: cancel</span>`;
   $('#stage').appendChild(hint);
   const esc = ev => { if(ev.key === 'Escape'){ ev.stopImmediatePropagation(); sgPick2End(); deselect(); } };
-  S.sgPick2.esc = esc; addEventListener('keydown', esc, true);
+  SG_PICK2.esc = esc; addEventListener('keydown', esc, true);
 }
-function sgPick2End(){ const P = S.sgPick2; if(!P) return; S.sgPick2 = null; if(P.esc) removeEventListener('keydown', P.esc, true); const el = document.getElementById('sgPick2'); if(el) el.remove(); }
-function sgPick2Done(u){ const P = S.sgPick2; if(!P) return false; if((P.side === 'diss') === !!u.hero) return true;
+function sgPick2End(){ const P = SG_PICK2; SG_PICK2 = null; if(P && P.esc) removeEventListener('keydown', P.esc, true); document.querySelectorAll('.sg-pick2').forEach(x => x.remove()); }
+function sgPick2Done(u){ const P = SG_PICK2; if(!P) return false; if((P.side === 'diss') === !!u.hero) return true;
+  if(PREVIEW){ const id = u.id; sgAfterPreview(() => { if(SG_PICK2 === P) sgPick2Done(S.enemies.find(e => e.id === id) || S.heroes[id] || u); }); return true; }
   sgPick2End(); S.selected = null; S.selKind = null; dispatch({...P.a, target2:u.id}); return true; }
+/* Sicherheitsnetz: Wahl endet mit dem Zug/Kampf; ohne aktive Wahl verschwindet jedes übrige Banner */
+function sgPick2Sync(){
+  const P = SG_PICK2;
+  if(!P){ document.querySelectorAll('.sg-pick2').forEach(x => x.remove()); return; }
+  const h = S.heroes[P.a.h];
+  if(S.phase !== 'hero' || !inCombat() || !h || h.dead || h.turnDone || !mine(h.id) || !h.hand.some(x => x.id === P.a.card)){ sgPick2End(); S.selected = null; S.selKind = null; }
+}
+{ const _dsl = deselect; deselect = function(){ if(!PREVIEW) sgPick2End(); return _dsl.apply(this, arguments); }; }   // Rechtsklick/Abbruch
 const _sgPD = playDispatch;
 playDispatch = function(a){
   const h = S.heroes[a.h], c = h && h.hand.find(x => x.id === a.card), st = c && stats(c);
   if(st && st.style === 'melody') return sgMelPick(a, h, c);
-  if(c && !a.target2){ const side = sgNeeds2(h, c, a); if(side) return sgPick2Start(a, side, h, c); }
+  if(c && !a.target2){ const side = sgNeeds2(h, c, a); if(side){ if(PREVIEW) return void sgAfterPreview(() => playDispatch(a)); return sgPick2Start(a, side, h, c); } }
   return _sgPD(a);
 };
 /* Ziehen/Klicken: Choose-Karten (und Headphones-Heilkarten) gehen auf Helden UND Gegner */
@@ -75,7 +90,7 @@ dragEnd = function(ev, cancel){
 };
 const _sgOCC = onCardClick;
 onCardClick = function(i){
-  if(S.sgPick2){ sgPick2End(); }
+  if(SG_PICK2 && !PREVIEW){ sgPick2End(); }
   const h = activeHero(), c = h && h.hand[i], d = c && CARDS[c.key];
   if(h && c && d && sgBothCard(h, d) && S.phase === 'hero' && mine(h.id) && !h.turnDone && !peekHero()){
     const s = stats(c);
@@ -86,13 +101,13 @@ onCardClick = function(i){
 };
 const _sgOEC = onEnemyClick;
 onEnemyClick = function(e){
-  if(S.sgPick2 && !e.dead){ sgPick2Done(e); return; }
+  if(SG_PICK2 && !e.dead){ sgPick2Done(e); return; }
   if(S.selKind === 'both'){ S.selKind = 'enemy'; }
   return _sgOEC(e);
 };
 const _sgOHC = onHeroClick;
 onHeroClick = function(t){
-  if(S.sgPick2 && !t.dead){ if(sgPick2Done(t)) return; }
+  if(SG_PICK2 && !t.dead){ if(sgPick2Done(t)) return; }
   if(S.selKind === 'both'){ S.selKind = 'hero'; }
   return _sgOHC(t);
 };
@@ -117,7 +132,7 @@ function sgEncRefresh(){
 }
 addEventListener('keydown', ev => { if(ev.key !== 'e' && ev.key !== 'E') return; const h = activeHero(); if(h && h.sgEnc && S.phase === 'hero' && mine(h.id) && !h.turnDone && !ev.repeat && !/INPUT|TEXTAREA/.test((ev.target && ev.target.tagName) || '')){ ev.preventDefault(); dispatch({t:'sgencore', h:h.id}); } });
 const _sgRUI = refreshUI;
-refreshUI = function(){ const r = _sgRUI.apply(this, arguments); if(!PREVIEW){ try { sgEncRefresh(); sgSpotSync(); $('#arena').classList.toggle('sgBoth', S.selKind === 'both'); } catch(e){} } return r; };
+refreshUI = function(){ const r = _sgRUI.apply(this, arguments); if(!PREVIEW){ try { sgPick2Sync(); sgEncRefresh(); sgSpotSync(); $('#arena').classList.toggle('sgBoth', S.selKind === 'both'); } catch(e){} } return r; };
 /* Tooltips der Singer-Anzeigen: Titel + kurze Zeilen (HTML über data-tiph) */
 const sgK = t => `<span class="sgk">${t}</span>`;
 const sgTipAttr = (title, rows, sub, stat) => { const h = `<b>${title}</b>${stat ? `<div class="sgst">${stat}</div>` : ''}<div class="tpas">${rows.filter(Boolean).map(r => `<div class="sgtr">${r}</div>`).join('')}</div>${sub ? `<div class="tpsub">${sub}</div>` : ''}`; return `data-tip="${title}" data-tiph="${encodeURIComponent(h)}"`; };
