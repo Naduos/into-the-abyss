@@ -4,12 +4,12 @@ const give = (key, up) => { const c = newCard(key); if(up) c.upgraded = true; h.
 const play = async (c, tgt) => { await dispatch({t:'play', h:h.id, card:c.id, target:tgt ? tgt.id : null}); await wq(); };
 S.active = h.id; h.energy = 10;
 R.hand = h.hand.map(c=>c.key).join(',');
-R.bar0 = (h.el.querySelector('.sgmbar')||{}).textContent;
+R.bar0 = [...h.el.querySelectorAll('.sgmring .sgr-seg')].map(g=>g.dataset.m+':'+g.classList[1]).join(',');
 const hum = give('sghum'); R.humCost0 = stats(hum).cost;
 k.status.weak = 2; m.status.vulnerable = 1;
 await dispatch({t:'sgmel', h:h.id, m:'melancholy'}); await wq();
 R.melan = [k.status.weak||0, m.status.vulnerable||0];
-R.bar1 = (h.el.querySelector('.sgmbar')||{}).textContent;
+R.bar1 = [...h.el.querySelectorAll('.sgmring .sgr-seg')].map(g=>g.dataset.m+':'+g.classList[1]).join(',');
 await dispatch({t:'sgmel', h:h.id, m:'drive'}); await wq();
 R.secondPick = (h.sgMel||[]).join(',');
 // Drive in fresh state

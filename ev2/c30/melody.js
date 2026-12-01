@@ -199,8 +199,38 @@ const SG_HALF_TOP = ['dmg', 'dmgMax', 'dmgMin', 'block', 'blockAll', 'heal', 'he
 { const _ex = execute; execute = async function(a){
     if(a && a.t === 'sgmel'){ const h = S.heroes[a.h]; if(S.phase === 'hero' && h && !h.turnDone && inCombat()) sgPickMel(h, a.m); if(!PREVIEW) refreshUI(); return; }
     return _ex.apply(this, arguments); }; }
-/* ---------- Leiste über der HP-Leiste ---------- */
+/* ---------- Melodie-Ring über der HP-Leiste (3 Segmente: Hover = Beschreibung, Klick = wählen) ---------- */
 const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG_MEL_FX[m].fx(n), SG_MEL_FX[m].cost]; };
+const SG_RING = (() => {                                                 // Segment-Pfade (viewBox 40), Lücke 4°, oben beginnend
+  const C = 20, R = 18.8, r = 6, P = (a, d) => [(C + d * Math.cos(a)).toFixed(2), (C + d * Math.sin(a)).toFixed(2)].join(' ');
+  return SG_MELS.map((m, k) => { const g = 2 * Math.PI / 180, a0 = -Math.PI / 2 - Math.PI / 3 + k * 2 * Math.PI / 3 + g, a1 = a0 + 2 * Math.PI / 3 - 2 * g, am = (a0 + a1) / 2;
+    return {m, d:`M${P(a0, R)} A${R} ${R} 0 0 1 ${P(a1, R)} L${P(a1, r)} A${r} ${r} 0 0 0 ${P(a0, r)}Z`,
+      gl:`M${P(a0 + 3 * g, R - 2)} A${R - 2} ${R - 2} 0 0 1 ${P(a1 - 3 * g, R - 2)}`,
+      ix:+(C + 12.6 * Math.cos(am)).toFixed(2), iy:+(C + 12.6 * Math.sin(am)).toFixed(2)}; });
+})();
+const sgMix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+function sgRingWhy(u){                                                  // Grund, warum gerade nicht gewählt werden kann
+  if(sgRun(u).fav) return 'Favourite Song plays instead';
+  if(!mine(u.id)) return 'Only her player can pick';
+  if(S.phase !== 'hero' || u.turnDone) return 'Pick one at the start of her next turn';
+  return 'Melody already picked this round';
+}
+function sgRingHtml(u, can){
+  const R = sgRun(u), act = u.sgMel || [], id = String(u.id).replace(/\W/g, '');
+  const segs = SG_RING.map(({m, d, gl, ix, iy}) => {
+    const on = act.includes(m), pick = can && !on, st = on ? 'on' : pick ? 'can' : 'off';
+    const sub = on ? (R.fav ? 'Favourite Song: plays every round, effect doubled' : 'Active until the start of her next turn')
+      : pick ? 'Click to pick this Melody for this round' : sgRingWhy(u);
+    const ico = (SVG[SG_MEL_ST[m] + 'Icon'] || '').replace(/<circle cx="27" cy="27" r="23"[^>]*opacity="\.3"\/>/, '').replace(/width="18" height="18" viewBox="0 0 54 54"/, `x="${ix - 7.6}" y="${iy - 7.6}" width="15.2" height="15.2" viewBox="7 7 40 40"`);
+    return `<g class="sgr-seg ${st}" data-hero="${u.id}" data-m="${m}" style="--mc:${SG_MEL_COL[m]}" ${sgTipAttr(SG_MEL_NAME[m], sgMelTip(u, m).concat(on && R.fav ? [`${sgL('Favourite Song', '#ffd84a')} effect doubled (not the cost reduction).`] : []), sub)}>`
+      + `<path class="sgr-p" d="${d}" fill="url(#sgrg-${id}-${m})"/><path class="sgr-gl" d="${gl}"/><g class="sgr-i"><circle cx="${ix}" cy="${iy}" r="6.4" class="sgr-sock"/>${ico}</g></g>`;
+  }).join('');
+  const defs = SG_MELS.map(m => `<radialGradient id="sgrg-${id}-${m}" cx="20" cy="20" r="19" gradientUnits="userSpaceOnUse"><stop offset=".35" stop-color="${sgMix(SG_MEL_COL[m], '#000000', .4)}"/><stop offset=".78" stop-color="${SG_MEL_COL[m]}"/><stop offset="1" stop-color="${sgMix(SG_MEL_COL[m], '#ffffff', .35)}"/></radialGradient>`).join('');
+  const hub = R.fav ? '<path d="M20 15.2 l1.4 2.9 3.2 .4 -2.3 2.2 .6 3.2 -2.9 -1.5 -2.9 1.5 .6 -3.2 -2.3 -2.2 3.2 -.4Z" fill="#ffd84a" stroke="#5a3a08" stroke-width=".7" stroke-linejoin="round"/>'
+    : act.length ? '' : '<path d="M18.6 23.6 V16.4 L22.6 15.6 V22.6" fill="none" stroke="#e8dcff" stroke-width="1.1" stroke-linecap="round"/><circle cx="17.6" cy="23.6" r="1.4" fill="#e8dcff"/><circle cx="21.6" cy="22.6" r="1.4" fill="#e8dcff"/>';
+  return `<div class="sgmring${can ? ' can' : ''}${can && !act.length ? ' pend' : ''}"><svg viewBox="0 0 40 40" width="42" height="42"><defs>${defs}</defs>`
+    + `<circle cx="20" cy="20" r="19.6" class="sgr-bg"/>${segs}<circle cx="20" cy="20" r="5.2" class="sgr-hub"/><g transform="translate(20 20) scale(.78) translate(-20 -20.4)">${hub}</g></svg></div>`;
+}
 { const _hud = sgHud; sgHud = function(u){
     if(!u || u.spec !== 'melody') return _hud.apply(this, arguments);
     if(PREVIEW || !u.el) return;
@@ -210,51 +240,16 @@ const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG
     for(const m of SG_MELS) u.el.classList.toggle('sg-mel-' + m, !!(fight && !u.dead && (u.sgMel || []).includes(m)));
     if(!fight || u.dead){ if(box.innerHTML){ box.innerHTML = ''; box.dataset.k = ''; } return; }
     const R = sgRun(u), act = u.sgMel || [], can = sgMelCanPick(u) && S.phase === 'hero' && !u.turnDone && mine(u.id);
-    const key = 'B' + act.join(',') + (R.fav ? 'F' + R.fav : '') + (R.head ? 'H' : '') + (can ? 'C' : '') + sgMelMult(u);
+    const key = 'R' + act.join(',') + (R.fav ? 'F' + R.fav : '') + (R.head ? 'H' : '') + (can ? 'C' : '') + sgMelMult(u) + S.phase + (u.turnDone ? 'D' : '') + (mine(u.id) ? 'M' : '');
     if(box.dataset.k === key) return; box.dataset.k = key;
-    let html;
-    if(R.head) html = `<div class="sgmbar head" ${sgTipAttr('Headphones', ['No Melodies for the rest of the run.', 'Her heal cards are Attacks: healing +50% as damage.'], 'Melody')}><span>Headphones</span></div>`;
-    else {
-      const seg = act.map(m => `<i class="sgmseg" style="--mc:${SG_MEL_COL[m]}">${SG_MEL_NAME[m]}${R.fav ? ' ★' : ''}</i>`).join('');
-      const more = can ? `<i class="sgmseg pick">${act.length ? '+' : 'Choose Melody'}</i>` : '';
-      const tipRows = act.length ? act.flatMap(m => [`<span class="sgl" style="color:${SG_MEL_COL[m]}">${SG_MEL_NAME[m]}</span> – ${SG_MEL_FX[m].cost}`]) : ['No Melody active.'];
-      if(can) tipRows.push('Click to pick a Melody for this round.');
-      if(R.fav) tipRows.push('<span class="sgl" style="color:#ffd84a">Favourite Song</span> – plays every round on its own, effect doubled.');
-      html = `<div class="sgmbar${can ? ' can' : ''}${act.length ? '' : ' none'}" data-hero="${u.id}" ${sgTipAttr('Melody', tipRows, 'Lasts until the start of her next turn')}>${seg || (can ? '' : '<i class="sgmseg off">No Melody</i>')}${more}</div>`;
-    }
-    box.innerHTML = html;
+    box.innerHTML = R.head ? `<div class="sgmring head" ${sgTipAttr('Headphones', ['No Melodies for the rest of the run.', 'Her heal cards are Attacks: healing +50% as damage.'], 'Melody')}>${SVG.sgHeadIcon}</div>` : sgRingHtml(u, can);
   }; }
-function sgMelMenuClose(){ const el = document.getElementById('sgMelMenu'); if(el){ el.remove(); removeEventListener('keydown', sgMelMenuKey, true); } }
-function sgMelMenuKey(ev){ const el = document.getElementById('sgMelMenu'); if(!el) return;
-  if(ev.key === 'Escape'){ ev.stopPropagation(); ev.preventDefault(); sgMelMenuClose(); return; }
-  const n = +ev.key; const o = el.querySelectorAll('.sgmm-opt:not(.off)'); const all = el.querySelectorAll('.sgmm-opt');
-  if(n >= 1 && n <= all.length && !all[n - 1].classList.contains('off')){ ev.stopPropagation(); ev.preventDefault(); all[n - 1].click(); } }
-function sgMelMenu(h, anchor){
-  sgMelMenuClose(); if(!sgMelCanPick(h)) return;
-  const n = sgMelMult(h), act = h.sgMel || [];
-  const box = document.createElement('div'); box.id = 'sgMelMenu'; box.className = 'sgmm';
-  box.innerHTML = `<div class="sgmm-h">Choose a Melody${sgMelCap(h) > 1 ? ` <span>(${sgMelCap(h) - (h.sgMelPicks || 0)} left)</span>` : ''}</div>` + SG_MELS.map((m, k) =>
-    `<div class="sgmm-opt${act.includes(m) ? ' off' : ''}" data-m="${m}" style="--mc:${SG_MEL_COL[m]}"><span class="sgmm-k">${k + 1}</span><span class="sgmm-i">${SVG[SG_MEL_ST[m] + 'Icon'] || ''}</span><div><b>${SG_MEL_NAME[m]}</b><em>${SG_MEL_FX[m].fx(n)}</em><em class="c">${SG_MEL_FX[m].cost}</em></div></div>`).join('');
-  document.body.appendChild(box);
-  const r = anchor.getBoundingClientRect(), bw = box.offsetWidth, bh = box.offsetHeight;
-  box.style.left = Math.max(6, Math.min(innerWidth - bw - 6, r.left + r.width / 2 - bw / 2)) + 'px';
-  box.style.top = Math.min(innerHeight - bh - 6, r.bottom + 6) + 'px';
-  box.querySelectorAll('.sgmm-opt').forEach(o => { o.onmouseenter = () => { try { AUDIO.sfx('swirl'); } catch(e){} };
-    o.onclick = ev => { ev.stopPropagation(); if(o.classList.contains('off')) return; sgMelMenuClose(); dispatch({t:'sgmel', h:h.id, m:o.dataset.m}); }; });
-  addEventListener('keydown', sgMelMenuKey, true);
-}
-document.addEventListener('pointerdown', ev => {
-  const m = document.getElementById('sgMelMenu'); if(m && !m.contains(ev.target) && !(ev.target.closest && ev.target.closest('.sgmbar'))) sgMelMenuClose();
-}, true);
 document.addEventListener('click', ev => {
-  const b = ev.target && ev.target.closest && ev.target.closest('.sgmbar.can'); if(!b) return;
-  ev.stopPropagation(); const h = S.heroes[b.dataset.hero]; if(!h) return;
-  if(document.getElementById('sgMelMenu')) return sgMelMenuClose();
-  sgMelMenu(h, b);
+  const g = ev.target && ev.target.closest && ev.target.closest('.sgmring .sgr-seg'); if(!g) return;
+  ev.stopPropagation(); ev.preventDefault();
+  const h = S.heroes[g.dataset.hero]; if(!h || !g.classList.contains('can') || !mine(h.id)) return;
+  dispatch({t:'sgmel', h:h.id, m:g.dataset.m});
 }, true);
-/* Taste M: Melodie-Auswahl der aktiven Melody öffnen */
-addEventListener('keydown', ev => { if(ev.key !== 'm' && ev.key !== 'M') return; if(/INPUT|TEXTAREA/.test((document.activeElement || {}).tagName || '')) return;
-  const h = activeHero && activeHero(); if(!h || h.spec !== 'melody' || !sgMelCanPick(h)) return; const b = h.el && h.el.querySelector('.sgmbar.can'); if(b){ ev.preventDefault(); sgMelMenu(h, b); } });
 /* Kartenbilder */
 { const bg = (c, o = .35) => `<circle cx="27" cy="27" r="25" fill="${c}" opacity="${o}"/>`;
   const A = {

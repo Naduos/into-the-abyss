@@ -221,27 +221,26 @@
 .c3duelb.sd .rg{background:radial-gradient(closest-side,rgba(216,24,42,.75),rgba(216,24,42,.2) 70%,transparent)}
 @keyframes c3duelSpin{0%,30%{transform:rotateY(0)}70%,100%{transform:rotateY(360deg)}}
 @keyframes c3duelGlow{50%{transform:scale(1.12);opacity:.65}}
-/* 01.12.: Melody – Melodie-Leiste über der HP-Leiste + Auswahl */
+/* 01.12.: Melody – Melodie-Ring über der HP-Leiste (3 Segmente, Klick wählt) */
 .hudstack>.sghud.sgmelbox{order:-1}
-.sgmbar{display:flex;gap:2px;min-width:112px;height:17px;border-radius:9px;padding:1px;background:linear-gradient(#1a1626,#0e0b16);border:1.5px solid #000;box-shadow:0 1px 3px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,255,255,.08);font:800 10px Inter,sans-serif;letter-spacing:.3px;cursor:default}
-.sgmseg{flex:1;display:grid;place-items:center;border-radius:7px;font-style:normal;color:#fff;text-shadow:0 1px 1px rgba(0,0,0,.85);padding:0 6px;white-space:nowrap;
-  background:linear-gradient(color-mix(in srgb,var(--mc) 92%,#fff),color-mix(in srgb,var(--mc) 78%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 6px color-mix(in srgb,var(--mc) 55%,transparent)}
-.sgmseg.pick{--mc:#5a4a7a;color:#f0e6ff;background:repeating-linear-gradient(135deg,#3a2e52 0 6px,#45385f 6px 12px);box-shadow:inset 0 0 0 1px #9a86c8;animation:sgmPick 1.6s ease-in-out infinite}
-.sgmseg.off{--mc:#4a4656;color:#bdb6cc;background:#2a2634;box-shadow:none}
-.sgmbar.can{cursor:pointer}
-.sgmbar.can:hover .sgmseg{filter:brightness(1.15)}
-.sgmbar.head .sgmseg,.sgmbar.head span{flex:1;display:grid;place-items:center;border-radius:7px;color:#fff;background:linear-gradient(#ff7aa0,#c23a68);font-style:normal}
-@keyframes sgmPick{0%,100%{box-shadow:inset 0 0 0 1px #9a86c8,0 0 0 rgba(200,170,255,0)}50%{box-shadow:inset 0 0 0 1px #e0d0ff,0 0 9px rgba(200,170,255,.75)}}
-.sgmm{position:fixed;z-index:9990;min-width:250px;padding:8px;border-radius:12px;background:linear-gradient(#221a30,#140f1c);border:1.5px solid #6a5a8a;box-shadow:0 10px 30px rgba(0,0,0,.7);font:13px Inter,sans-serif;color:#e8e0f6;animation:sgmmIn .14s ease-out}
-@keyframes sgmmIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-.sgmm-h{font:700 13px Cinzel,serif;color:#f2e6c8;margin:2px 4px 6px}.sgmm-h span{font:600 11px Inter,sans-serif;color:#b8a8d8}
-.sgmm-opt{display:flex;gap:8px;align-items:center;padding:6px 8px;margin-top:4px;border-radius:9px;cursor:pointer;border:1.5px solid color-mix(in srgb,var(--mc) 70%,#000);
-  background:linear-gradient(90deg,color-mix(in srgb,var(--mc) 42%,#161020),#161020 85%);transition:filter .12s,transform .12s}
-.sgmm-opt:hover{filter:brightness(1.2);transform:translateX(2px)}
-.sgmm-opt.off{opacity:.4;filter:grayscale(.7);cursor:default;transform:none}
-.sgmm-opt b{display:block;font:700 13px Cinzel,serif;color:#fff}.sgmm-opt em{display:block;font-style:normal;font-size:11.5px;color:#ece4f8}.sgmm-opt em.c{color:#b8acd0;font-size:11px}
-.sgmm-k{font:800 10px Inter,sans-serif;color:#cbbfe4;width:14px;text-align:center}
-.sgmm-i svg{width:26px;height:26px;display:block}
+.sgmring{width:42px;height:42px;border-radius:50%;cursor:default;filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}
+.sgmring svg{display:block;overflow:visible}
+.sgr-bg{fill:#0c0912;stroke:#000;stroke-width:1}
+.sgr-hub{fill:#1c1628;stroke:#000;stroke-width:1.2}
+.sgr-seg .sgr-p{stroke:#0a0710;stroke-width:1.3;stroke-linejoin:round;transition:filter .15s,opacity .15s}
+.sgr-seg .sgr-gl{fill:none;stroke:#fff;stroke-width:1;stroke-linecap:round;opacity:.38;pointer-events:none}
+.sgr-seg .sgr-i{pointer-events:none}
+.sgr-sock{fill:rgba(10,6,18,.62);stroke:rgba(255,255,255,.22);stroke-width:.5}
+.sgr-i svg{filter:drop-shadow(0 0 .5px #000) drop-shadow(0 0 .5px #000) brightness(1.2)}
+.sgr-seg{transform-origin:20px 20px;transform-box:view-box;transition:transform .15s}
+.sgr-seg.off .sgr-p{filter:grayscale(.55) brightness(.7)}.sgr-seg.off .sgr-i{opacity:.65;filter:grayscale(.6)}.sgr-seg.off .sgr-gl{opacity:.15}
+.sgr-seg.can .sgr-p{filter:brightness(.92)}.sgr-seg.can{cursor:pointer}
+.sgr-seg.can:hover{transform:scale(1.08)}.sgr-seg.can:hover .sgr-p{filter:brightness(1.18);stroke:#fff6d8}
+.sgr-seg.on{transform:scale(1.05)}.sgr-seg.on .sgr-p{stroke:#fff;stroke-width:1.1;filter:drop-shadow(0 0 2.2px var(--mc)) brightness(1.1)}.sgr-seg.on .sgr-gl{opacity:.6}
+.sgmring.pend{animation:sgrPend 1.6s ease-in-out infinite}
+@keyframes sgrPend{0%,100%{filter:drop-shadow(0 1px 2px rgba(0,0,0,.75))}50%{filter:drop-shadow(0 0 5px rgba(214,190,255,.9))}}
+.sgmring.head{display:grid;place-items:center;background:radial-gradient(#3a2a40,#140e18);border:1.5px solid #000;box-sizing:border-box}
+.sgmring.head svg{width:26px;height:26px}
 /* 01.12.: Aufstellung – bei weniger als 4 Helden wird von vorne aufgefüllt */
 #playerSide{width:506px;justify-content:safe flex-end}
 /* 01.12.: Counter-Punch-Vorschau */
