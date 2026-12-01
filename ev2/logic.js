@@ -61,7 +61,7 @@ const EV2 = {
     rules:'Feed it a gem and it fights at your side for 3 fights – or smash it for its crystals.'},
   avalanche:{name:'The Avalanche', biome:'mountain', ac:'#d8e8ff', mode:'vote', caution:['wait', 'dig', 'long'],
     story:['Where the pass used to be, there is now a wall of snow and broken stone. Somewhere above you, something is still sliding.', 'You can dig, you can wait, or you can turn around and take the long road down the mountain.'],
-    rules:'Every option costs something. On a tie, you wait it out.'},
+    rules:'Dig through the snow, wait it out, or take the long road. On a tie, you wait it out.'},
   armory:{name:'The Abandoned Armory', biome:'mountain', ac:'#ffcf6a', mode:'armory', overlayTop:ev => armoryOverlay(ev),
     story:['A dwarven armory, its great door hanging open. Whoever could have locked it is long gone.', 'Treasures lie scattered across the floor, gleaming in the torchlight – but not enough for everyone to take what they want.'],
     rules:'Every hero takes exactly one treasure – first come, first served. Team treasures help everyone. Whatever is left behind is lost.'},
@@ -86,7 +86,7 @@ const EV2_VOTES = {
     {id:'leave', name:'Leave', lines:[], btn:true}]; },
   avalanche:() => [
     {id:'dig', icon:'shovel', name:'Dig through', lines:[`All heroes take damage equal to ${evL([20, 25, 30, 35])}% of their max HP (never deadly).`, 'Nothing else happens.']},
-    {id:'wait', icon:'wait', name:'Wait it out', lines:[`Every hero loses ${evL([30, 40, 50, 60])} gold (or all they have).`, 'You are ambushed while waiting: a fight with one extra enemy.']},
+    {id:'wait', icon:'wait', name:'Wait it out', lines:['You are ambushed while waiting: a fight with one extra enemy.']},
     {id:'long', icon:'road', name:'Take the long road', lines:['No path choice for the next 2 rooms: both are forced regular fights.', 'They still count as progress towards the boss.']}],
   mine:ev => [{id:'dig', off:ev.depth >= 5 ? 'Bottom reached' : ''}, {id:'take'}],
 };
@@ -245,8 +245,7 @@ async function ev2Resolve(ev, v){
   if(t === 'avalanche'){
     if(v === 'dig'){ const p = evL([20, 25, 30, 35]), sn = GXS(); for(const h of heroList()) evHurt(h, Math.round(h.maxHp * p / 100)); GXE(sn, {title:'Dug through the snow', theme:'snow'}); return ev2Finish(); }
     if(v === 'wait'){
-      const g = evL([30, 40, 50, 60]), sn = GXS(); for(const h of heroList()){ const x = Math.min(h.gold, g); h.gold -= x; if(x) floatText(h, `-${x} Gold`, 'dmg'); updateUnit(h); }
-      updateCounters(); await gxWait(GXE(sn, {title:'Paid the mountain toll', theme:'snow'})); await banner('Ambush!', 'Something was waiting in the snow.', 1400);
+      await banner('Ambush!', 'Something was waiting in the snow.', 1400);
       const base = biomeSpawnNormal(S.room).map(e => ({bt:e.key.slice(2)})).slice(0, 4);
       const pool = BIOMES[S.biome].normals.filter(x => !['healer', 'summoner'].includes(BIOME_ENEMIES[x].cls));
       base.push({bt:pick(pool)});
