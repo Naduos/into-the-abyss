@@ -47,7 +47,7 @@ rep("""  $('#goldNo').textContent = v.gold;
 rep("  $('#vanishCount').textContent = h ? (h.vanished || []).length : 0;",
     "  $('#vanishCount').textContent = h ? (h.vanished || []).length : 0;\n  { const nv = !h || !(h.vanished || []).length; $('#vanishPile').classList.toggle('none', nv); $('#stage').classList.toggle('novanish', nv); }   // leer: Vanished weg, Draw/Discard rücken mittig über End Turn")
 rep("#vanishPile{right:28px}", "#vanishPile{right:28px}\n#vanishPile.none{display:none}\n#drawPile,#discardPile{transition:right .25s ease}\n#stage.novanish #drawPile{right:108px !important}#stage.novanish #discardPile{right:42px !important}")
-rep("  btn.innerHTML = S.phase !== 'hero' ? `End Turn<small>Space</small>`\n    : myOpen.length ? `End Turn<small>${myOpen.length > 1 ? 'all your heroes · ' : ''}Space</small>`",
+rep("  btn.innerHTML = S.phase !== 'hero' ? `End Turn<small>Space</small>`\n    : myOpen.length ? `End Turn<small>${myOpen.length > 1 ? 'all your heroes, ' : ''}Space</small>`",
     "  btn.innerHTML = S.phase !== 'hero' ? `End Turn`\n    : myOpen.length ? `End Turn`")
 rep('<button id="endTurn">End Turn<small>Space</small></button>', '<button id="endTurn" title="End your turn (Space)">End Turn</button>')
 
@@ -179,7 +179,7 @@ rep("#vanishPile.none{display:none}", """#vanishPile.none{display:none}
 .bag-gold .mbtn{width:auto!important;flex:none;margin:0!important}.bag-gold .goldtxt{white-space:nowrap}
 .inv-tabs{grid-column:1/-1;flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .inv-tab{display:flex;align-items:center;gap:7px;padding:4px 14px 4px 6px;border-radius:22px;border:2px solid #4a3f58;background:#1d1726;color:#e8dcf0;font:700 13px Inter,sans-serif;cursor:pointer}
-.inv-tab svg{width:22px;height:auto;max-height:28px}.inv-tab.on{border-color:#ffcf4a;background:#3a2e1a;box-shadow:0 0 10px rgba(255,200,80,.35)}.inv-tab.other span::after{content:' · view only';font-weight:500;color:#9a90a8;font-size:11px}""")
+.inv-tab svg{width:22px;height:auto;max-height:28px}.inv-tab.on{border-color:#ffcf4a;background:#3a2e1a;box-shadow:0 0 10px rgba(255,200,80,.35)}.inv-tab.other span::after{content:' (view only)';font-weight:500;color:#9a90a8;font-size:11px}""")
 
 # Heldenwahl: Positionen als Front / 2. / 3. / Rear
 rep("""<b class="hs-pos">${i + 1}</b>""", """<b class="hs-pos">${HS_POS[i]}</b>""")

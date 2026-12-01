@@ -65,7 +65,7 @@ s = s[:i] + r"""function dotPreview(u, el){ if(PREVIEW) return;                 
   if(u.hero && u.spec === 'barbarian'){ const T = krThr(u), at = p => Math.ceil(M * p / 100) - 1, st = krStage(u), A = u.status.avatarRage || 0;
     const fx = [`+${2 + A} damage`, `+${6 + 2 * A} damage`, `+${6 + 3 * A} damage, Crit`];
     tip = (tip ? tip + '<br>' : '') + `<b>Bloodied Fury</b>${T.map((p, i) => `${i ? "<br>" : ""}${st > i ? '▸ ' : ''}${p}% HP (${at(p)}): ${fx[i]}`).join('')}`; }
-  const bar = el.querySelector('.hp'); if(bar){ if(tip){ bar._tipHtml = tip; bar.dataset.tip = tip.replace(/<br>/g, ' · ').replace(/<[^>]+>/g, ''); } else { delete bar.dataset.tip; bar._tipHtml = null; } }
+  const bar = el.querySelector('.hp'); if(bar){ if(tip){ bar._tipHtml = tip; bar.dataset.tip = tip.replace(/<br>/g, ', ').replace(/<[^>]+>/g, ''); } else { delete bar.dataset.tip; bar._tipHtml = null; } }
 }""" + s[j:]
 # Sounds: Wut-Ausbruch, Kriegsschrei, Bleed
 rep("    rumble(c, g, t){                                      // Boss-Raum: tiefes Grollen", r"""    rage(c, g, t, o = {}){                                 // Barbar fällt unter eine Schwelle: kurzes Knurren + dumpfer Schlag

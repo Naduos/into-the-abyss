@@ -83,7 +83,7 @@ function ev2HeroHTML(ev){
   const strip = heroList().filter(h => !h.dead).map(h => {
     const isW = W.includes(h), ch = ev.picks[h.id], o = ch && opts.find(x => x.id === ch), my = mine(h.id), pend = (ev.pend[h.id] || []).length;
     const st = !isW ? (D.rowNote ? D.rowNote(ev, h) : '') : ch ? (pend ? 'choosing a card…' : `✓ ${o ? o.name : ''}`) : my ? (cur === h ? 'choosing…' : 'click to choose') : 'deciding…';
-    return `<button class="ev2-hero${cur === h ? ' cur' : ''}${ch ? ' done' : ''}${!isW ? ' special' : ''}" data-h="${h.id}" ${my && isW && !ch ? '' : 'disabled'}>${heroPortrait(h.id, 30, true)}<span><b>${h.name}</b><small>${h.hp}/${h.maxHp} HP · ${h.gold} G</small><i>${st}</i></span></button>`;
+    return `<button class="ev2-hero${cur === h ? ' cur' : ''}${ch ? ' done' : ''}${!isW ? ' special' : ''}" data-h="${h.id}" ${my && isW && !ch ? '' : 'disabled'}>${heroPortrait(h.id, 30, true)}<span><b>${h.name}</b><small>${h.hp}/${h.maxHp} HP, ${h.gold} G</small><i>${st}</i></span></button>`;
   }).join('');
   const objs = opts.filter(o => !o.btn).map(o => {
     const off = cur && o.off ? o.off(cur) : '', ex = cur && o.extra ? o.extra(cur) : '';
@@ -126,7 +126,7 @@ function ev2GuildHTML(ev){
 }
 /* Kristall-Golem füttern */
 function ev2FeedHTML(ev){
-  const tiles = evMyHeroes().map(h => { const gs = h.gems.filter(g => !g.rune && g.tier < 6); return gs.length ? `<div class="fd"><b>${h.name}</b><div class="fd-gems">${sortGems(gs).map(g => `<div class="fdg" data-h="${h.id}" data-g="${g.id}">${gemTileHTML(g)}<small>${GOLEM_STATS[g.tier - 1].hp} HP · ${GOLEM_STATS[g.tier - 1].txt}</small></div>`).join('')}</div></div>` : ''; }).join('');
+  const tiles = evMyHeroes().map(h => { const gs = h.gems.filter(g => !g.rune && g.tier < 6); return gs.length ? `<div class="fd"><b>${h.name}</b><div class="fd-gems">${sortGems(gs).map(g => `<div class="fdg" data-h="${h.id}" data-g="${g.id}">${gemTileHTML(g)}<small>${GOLEM_STATS[g.tier - 1].hp} HP, ${GOLEM_STATS[g.tier - 1].txt}</small></div>`).join('')}</div></div>` : ''; }).join('');
   return `<div class="ev2-feed"><div class="ev2-ctitle">Which gem does the golem get?</div>${tiles || '<p class="evx-note">Your heroes have no unsocketed gems – another player has to choose.</p>'}</div>`;
 }
 /* Waffenkammer: Schätze liegen in der Szene */

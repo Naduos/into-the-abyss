@@ -27,5 +27,5 @@ R("""  if(x.resF || x.resI || x.resL){
     }
   }""")
 R("M.ravenUsed = 0; M.fNext = 0; M.iNext = 0;", "M.ravenUsed = 0; M.fNext = 0; M.iNext = 0; M.elN = 0; M.res = null;")
-R("""    txt:(s, x, b) => [`For each element you already played this turn: next Fire card ${m2v('+' + x.resF, '+' + b('resF'))} damage · next Ice card ${m2v('+' + x.resI, '+' + b('resI'))} Ice · next Lightning card ${m2v('+' + x.resL, '+' + b('resL'))} hit${x.resL > 1 ? 's' : ''}.`]},""",
-  """    txt:(s, x, b) => [`For each elemental card you played before this turn, your next elemental card gains: Fire ${m2v('+' + x.resF, '+' + b('resF'))} damage · Ice ${m2v('+' + x.resI, '+' + b('resI'))} Ice · Lightning ${m2v('+' + x.resL, '+' + b('resL'))} hit${x.resL > 1 ? 's' : ''} (3 damage each on skills).`]},""")
+R("""    txt:(s, x, b) => [`For each element you already played this turn: next Fire card ${m2v('+' + x.resF, '+' + b('resF'))} damage, next Ice card ${m2v('+' + x.resI, '+' + b('resI'))} Ice, next Lightning card ${m2v('+' + x.resL, '+' + b('resL'))} hit${x.resL > 1 ? 's' : ''}.`]},""",
+  """    txt:(s, x, b) => [`For each elemental card you played before this turn, your next elemental card gains: Fire ${m2v('+' + x.resF, '+' + b('resF'))} damage, Ice ${m2v('+' + x.resI, '+' + b('resI'))} Ice, Lightning ${m2v('+' + x.resL, '+' + b('resL'))} hit${x.resL > 1 ? 's' : ''} (3 damage each on skills).`]},""")

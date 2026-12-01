@@ -4,9 +4,9 @@
 const GOLEM_STATS = [
   {hp:20, atk:6, txt:'Front Attack 6'},
   {hp:30, atk:8, txt:'Front Attack 8'},
-  {hp:45, atk:10, blk:5, who:'low', txt:'Front Attack 10 · 5 Block to the weakest hero'},
-  {hp:60, atk:12, blk:6, who:'low', txt:'Front Attack 12 · 6 Block to the weakest hero'},
-  {hp:80, atk:14, blk:8, who:'all', txt:'Front Attack 14 · 8 Block to all heroes'}];
+  {hp:45, atk:10, blk:5, who:'low', txt:'Front Attack 10, 5 Block to the weakest hero'},
+  {hp:60, atk:12, blk:6, who:'low', txt:'Front Attack 12, 6 Block to the weakest hero'},
+  {hp:80, atk:14, blk:8, who:'all', txt:'Front Attack 14, 8 Block to all heroes'}];
 SVG.allygolem = enemyArt({...BIOME_ENEMIES.crystalgolem.art});
 const allyGolem = () => S.heroes && S.heroes.golem && !S.heroes.golem.dead ? S.heroes.golem : null;
 function allySpawn(){
@@ -19,7 +19,7 @@ function allySpawn(){
   const el = buildUnit(g, true); el.classList.add('ally');
   $('#playerSide').appendChild(el);
   el.querySelector('.sprite').dataset.tip = 'Crystal Golem';
-  el.querySelector('.sprite')._tipHtml = `<b>Crystal Golem</b><div style="margin-top:3px">${G.txt}<br>Taunt · Armor 3 · acts before the enemies</div><div class="tpsub">Fight ${4 - A.fights} of 3 – fed by ${S.heroes[A.owner] ? S.heroes[A.owner].name : 'a hero'}</div>`;
+  el.querySelector('.sprite')._tipHtml = `<b>Crystal Golem</b><div style="margin-top:3px">${G.txt}<br>Taunt, Armor 3, acts before the enemies</div><div class="tpsub">Fight ${4 - A.fights} of 3 – fed by ${S.heroes[A.owner] ? S.heroes[A.owner].name : 'a hero'}</div>`;
   arrangePlayerSide(); updateUnit(g);
 }
 function allyRemove(){

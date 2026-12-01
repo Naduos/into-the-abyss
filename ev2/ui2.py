@@ -30,7 +30,7 @@ rep("function updateRoomLabel(){ $('#fightNo').textContent = `${S.room}/${ROOMS_
     for(let i = 1; i <= per; i++){ const n = b * per + i; h += `<i class="${n < r ? 'done' : n === r ? 'now' : ''}${i === per ? ' boss' : ''}"></i>`; }
     h += '</span>';
   }
-  el.innerHTML = h; el.dataset.tip = `Room ${r} of ${ROOMS_PER_RUN} · Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ' · Boss' : ` · Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
+  el.innerHTML = h; el.dataset.tip = `Room ${r} of ${ROOMS_PER_RUN}, Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ', Boss' : `, Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
 }""")
 rep("#stage.noflash .flashfx{display:none}#statsBtn{margin-left:8px}", """#stage.noflash .flashfx{display:none}
 #hud .rprog{display:flex;gap:6px;align-items:center;padding:6px 4px;margin-left:8px;cursor:default}

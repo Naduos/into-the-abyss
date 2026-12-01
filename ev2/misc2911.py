@@ -44,7 +44,7 @@ _r("{id:'plunder',  name:'Plunder',      text:'Steals one buff per target and gi
 _r(_opt('Plunder', 'Steal 1 buff per target: Taunt → Taunt, Strength → Power, Bulwark → Guard, Intangible → Invisible.', '#ff8a5a'), _opt('Plunder', 'Steals 1 stack of a buff per target.', '#ff8a5a'))
 # Unremovable-Buffs: Tooltip-Zusatz + Schloss, solange eine Buff-Entfernen/-Klauen-Karte gehovert/gezogen wird
 _r("    return `<div class=\"status s-${k}\" data-tip=\"${d.tip(n, u)}\">${SVG[d.icon]}",
-   "    const lk = isLockedBuff(u, k);\n    return `<div class=\"status s-${k}${lk ? ' locked' : ''}\" data-tip=\"${d.tip(n, u)}${lk ? ' · Unremovable.' : ''}\">${lk ? '<i class=\"st-lock\">' + LOCK_SVG + '</i>' : ''}${SVG[d.icon]}")
+   "    const lk = isLockedBuff(u, k);\n    return `<div class=\"status s-${k}${lk ? ' locked' : ''}\" data-tip=\"${d.tip(n, u)}${lk ? ' Unremovable.' : ''}\">${lk ? '<i class=\"st-lock\">' + LOCK_SVG + '</i>' : ''}${SVG[d.icon]}")
 _r("attackValue = (e, base) => { let v = Math.max(0, base + (e.status.strength || 0)", "attackValue = (e, base) => { let v = Math.max(0, base + (e.status.strength || 0) + (e.status.eclipse || 0)")
 _r("enter:async e => { applyStatus(e, 'strength', 3); e.passive.lifesteal = 1; }", "enter:async e => { applyStatus(e, 'eclipse', 3); e.passive.lifesteal = 1; }")
 _r("</head>", """<style>.status.locked{position:relative}.status .st-lock{display:none;position:absolute;left:-6px;top:-7px;width:12px;height:13px;z-index:2;pointer-events:none;filter:drop-shadow(0 1px 1px #000)}.status .st-lock svg{width:12px;height:13px}
@@ -92,7 +92,7 @@ _r("      h.manaTurn = (h.manaTurn || 0) + m; h.energy = Math.min(MAX_SAVED_ENER
    "      const mc = m * bcp(h, 'heartVenom'); h.manaTurn = (h.manaTurn || 0) + mc; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + mc); floatText(h, `Heart of Venom! +${mc} Energy`, 'crit-f'); drawCards(h, mc);")
 # Tooltip: wie oft gespielt
 _r("    const lk = isLockedBuff(u, k);", "    const lk = isLockedBuff(u, k), bc = u.hero && u.bcopy && u.bcopy[k] > 1 && u.status[k] ? u.bcopy[k] : 0;")
-_r("${lk ? ' · Unremovable.' : ''}\">", "${lk ? ' · Unremovable.' : ''}${bc ? ` · Played ${bc}× – effect ×${bc}.` : ''}\">")
+_r("${lk ? ' Unremovable.' : ''}\">", "${lk ? ' Unremovable.' : ''}${bc ? ` Played ${bc}× – effect ×${bc}.` : ''}\">")
 # Karten-Upgrade: beim 3. Hammerschlag geht eine helle Welle von der Karte aus und deckt dabei die neue Version auf
 _r("  const swap = ne => { try { AUDIO.sfx('upgraded'); } catch(e){} st.replaceChild(ne, st.firstChild);\n    st.style.filter = '';",
    """  const swap = ne => { try { AUDIO.sfx('upgraded'); } catch(e){}
@@ -164,4 +164,4 @@ const AX = {
 _r("h._gxCard = c0 ? CARDS[c0.key] : null;", "h._gxCard = c0 ? CARDS[c0.key] : null; if(c0 && h.spec === 'elemental' && CARDS[c0.key].el && !PREVIEW) try { elCastFx(h, CARDS[c0.key].el); } catch(e){}")
 # Intangible verständlicher erklärt (Wirkung unverändert); Unremovable mit kurzer Erklärung
 _r("tip:() => `Intangible: all damage against it is reduced to 1 – hits, Poison, Burn and Nightmares.`}", "tip:() => `Intangible: takes at most 1 damage from anything – every hit, and every Poison, Burn or Nightmare tick.`}")
-_r("${lk ? ' · Unremovable.' : ''}", "${lk ? ' · Unremovable: cannot be removed or stolen.' : ''}")
+_r("${lk ? ' Unremovable.' : ''}", "${lk ? ' Unremovable: cannot be removed or stolen.' : ''}")

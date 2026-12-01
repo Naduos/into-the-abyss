@@ -80,7 +80,7 @@
    el.style.setProperty('--blc', B.color); el.style.setProperty('--blg', B.glow);
    const ax = el.querySelector('.bl-affix');
 -  if(ax){ ax.dataset.tip = `${B.name} – ${A ? A.name : ''}`; ax._tipHtml = `<b style="font-family:${B.font};color:${B.color};font-size:15px">${B.name}</b>${A ? `<div style="margin-top:4px"><b>Affix – ${A.name}:</b> ${A.desc}</div>` : ''}`; }
-+  if(ax){ ax.dataset.tip = `${B.name} – ${A ? A.name : ''}`; ax._tipHtml = A ? `<b>${A.name}</b>${A.desc}<div class="tpsub">Affix of ${B.name}${S.biomeIdx ? ` · Level ${S.biomeIdx + 1}` : ''}</div>` : `<b>${B.name}</b>`; }   // eine Schrift wie alle Tooltips: Kopf + Text (29.11.)
++  if(ax){ ax.dataset.tip = `${B.name} – ${A ? A.name : ''}`; ax._tipHtml = A ? `<b>${A.name}</b>${A.desc}<div class="tpsub">Affix of ${B.name}${S.biomeIdx ? ` (Level ${S.biomeIdx + 1})` : ''}</div>` : `<b>${B.name}</b>`; }   // eine Schrift wie alle Tooltips: Kopf + Text (29.11.)
  }
  function biomeIntroHTML(k){
    const B = BIOMES[k], A = AFFIXES[S.affix];
@@ -175,8 +175,8 @@
      h += '</span>';
    }
    const prevR = +(el.dataset.r || 0); el.dataset.r = r;
--  el.innerHTML = h; if(r === prevR + 1 && prevR > 0) gxPipFx(el); el.dataset.tip = `Room ${r} of ${ROOMS_PER_RUN} · Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ' · Boss' : ` · Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
-+  el.innerHTML = h; if(r === prevR + 1 && prevR > 0) gxPipFx(el); el.dataset.tip = `Run progress: Room ${r} of ${ROOMS_PER_RUN} · Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ' · Boss' : ` · Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
+-  el.innerHTML = h; if(r === prevR + 1 && prevR > 0) gxPipFx(el); el.dataset.tip = `Room ${r} of ${ROOMS_PER_RUN}, Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ', Boss' : `, Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
++  el.innerHTML = h; if(r === prevR + 1 && prevR > 0) gxPipFx(el); el.dataset.tip = `Run progress: Room ${r} of ${ROOMS_PER_RUN}, Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ', Boss' : `, Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
  }
  
  /* ---------- Raumwahl ---------- */
@@ -201,7 +201,7 @@
 @@ -12119,7 +12188,6 @@
    if(!bg0 || bg0.dataset.k !== (carv ? 'c' : 's')) roomScreen.innerHTML = `<div class="shx-bg" data-k="${carv ? 'c' : 's'}">${carv ? CARAVANSHOPBG() : SHOPBG()}</div><div class="shx-ui"></div>`;
    const ui = roomScreen.querySelector('.shx-ui'), rc = shopRerollCost(p);
-   ui.innerHTML = `<div class="shx-head"><div><div class="shx-kick">${carv ? 'The Desert Caravan · −40% on everything' : 'The Wandering Merchant'}</div><h1>${carv ? 'Caravan Shop' : 'Shop'}<small>for ${h.name}</small></h1></div>
+   ui.innerHTML = `<div class="shx-head"><div><div class="shx-kick">${carv ? 'The Desert Caravan: −40% on everything' : 'The Wandering Merchant'}</div><h1>${carv ? 'Caravan Shop' : 'Shop'}<small>for ${h.name}</small></h1></div>
 -    <div class="shx-gold">${coinIcon}<b>${h.gold}</b></div>
      <button class="shx-btn leave" id="shopLeave">Leave Shop</button></div>
      <div class="shx-panel"><h3>Cards</h3><div class="shop-row" id="shopCards"></div></div>

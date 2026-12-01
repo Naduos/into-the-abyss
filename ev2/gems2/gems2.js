@@ -28,9 +28,9 @@ const GEM_PH = {
 const GEM_RULE_TIP = "Gem bonus: applies on every hit. Attacks with only one hit (also Area and Splash) get double.";
 function gemPhText(type, t, f){
   const P = GEM_PH[type], v = P.v(t) * f;
-  if(P.third) return P.fx(0, t, f) + ' · ×2 on single-hit Attacks';
+  if(P.third) return P.fx(0, t, f) + ', ×2 on single-hit Attacks';
   if(!v) return P.fx(0, t, f);
-  return P.fx(v, t, f) + ' · ×2 on single-hit Attacks';   // 01.12.: kurz statt Zahl
+  return P.fx(v, t, f) + ', ×2 on single-hit Attacks';   // 01.12.: kurz statt Zahl
 }
 for(const k in GEM_PH) if(GEM_TYPES[k]) GEM_TYPES[k].fx = t => gemPhText(k, t, 1);
 /* Fleeting: Schwellen nicht mitverdoppeln (nur die Wirkung) */
@@ -42,17 +42,17 @@ Object.assign(FLEET_FX, {
 });
 const _gemFx0 = gemFx;
 gemFx = function(g){
-  if(g && !g.rune && GEM_PH[g.type] && g.fleeting) return gemPhText(g.type, g.tier, FLEET_MULT) + ' · card becomes Once per fight';
+  if(g && !g.rune && GEM_PH[g.type] && g.fleeting) return gemPhText(g.type, g.tier, FLEET_MULT) + ', card becomes Once per fight';
   return _gemFx0(g);
 };
 const _gemTile0 = gemTileHTML;
 gemTileHTML = function(g, extra = ''){
   let h = _gemTile0(g, extra);
   if(g && !g.rune && GEM_PH[g.type]) h = h.replace(/<div class="gt-fx">([\s\S]*?)<\/div>/, (m, fx) => {
-    const [main, ...rest] = fx.split(' · ');
+    const [main, ...rest] = fx.split(/, (?=×2 |card (?:gains|becomes) )/);
     const fur = rest.find(x => x.includes('single-hit')), other = rest.filter(x => x !== fur);
     const mainH = main.replace(/[+−]?\d+(–\d+)?%?/, n => `<b class="gt-n">${n}</b>`);
-    return `<div class="gt-fx">${mainH}${fur ? `<span class="gt-fur" data-tip="${GEM_RULE_TIP}">${fur.replace(/(\+0–\d+|\+\d+|×2)/, '<b>$1</b>')}</span>` : ''}${other.length ? `<span class="gt-fl">${other.join(' · ')}</span>` : ''}</div>`; });
+    return `<div class="gt-fx">${mainH}${fur ? `<span class="gt-fur" data-tip="${GEM_RULE_TIP}">${fur.replace(/(\+0–\d+|\+\d+|×2)/, '<b>$1</b>')}</span>` : ''}${other.length ? `<span class="gt-fl">${other.join(', ')}</span>` : ''}</div>`; });
   return h;
 };
 /* Kartenwerte: Edelstein-Anteil umrechnen */

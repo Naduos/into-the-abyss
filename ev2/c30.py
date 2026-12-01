@@ -62,8 +62,8 @@ R("""  if(s.weak) L.push(`Apply ${n(s.weak, d.weak)} Weak.`);
   if(s.vuln) L.push(`Apply ${n(s.vuln, d.vuln)} Vulnerable${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);""")
 R("""  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed.`);""", """  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""")
 # 3) Spirit Bond: auch die Geisterkarte auf der Hand, Spinne +2 Poison
-R("""    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable · Bear +8 Block · Deer +5 heal · Raven +1 draw.`]},""",
-  """    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit (also one in your hand) get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable · Bear +8 Block · Deer +5 heal · Raven +1 draw · Spider +2 Poison.`]},""")
+R("""    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw.`]},""",
+  """    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit (also one in your hand) get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw; Spider +2 Poison.`]},""")
 R("""    if((M.bond[M.spirit] || 0) > 0){ M.bond[M.spirit]--; const e = {wolf:{weak:1, vuln:1}, bear:{block:8}, deer:{heal:5}, raven:{draw:1}}[M.spirit]; for(const k in e) b[k] = (b[k] || 0) + e[k]; }""",
   """    if((M.bond[M.spirit] || 0) > 0){ M.bond[M.spirit]--; const e = M2_BOND[M.spirit] || {}; for(const k in e) b[k] = (b[k] || 0) + e[k]; }""")
 R("""  if(x.bond && M.spirit){ M.bond = M.bond || {}; M.bond[M.spirit] = (M.bond[M.spirit] || 0) + x.bond; }""",
@@ -414,7 +414,7 @@ R("""  if(src === 'hit'){ if(h.status.koTricked){ n *= 2; if(h.status.koTricked 
 R("""if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg / 2);""", """if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg * .5 * c3Cps(h, 'heartabyss'));""")
 R("""  return h.status.riches ? Math.min(h.status.riches, Math.floor(g / 25)) : Math.min(10, Math.floor(g / 50)); };""", """  return h.status.riches ? Math.min(h.status.riches, Math.floor(g / 25) * Math.max(1, ((h.bcl && h.bcl.riches) || []).length)) : Math.min(10, Math.floor(g / 50)); };""")
 R("""const c = bcpi(h, 'endlessfury');""", """const c = Math.max(1, ((h.bcl && h.bcl.endlessfury) || []).length);""")
-R("""${bc ? ` · Played ${bc}× – effect ×${bc}.` : ''}""", """${bc ? (BUFF_LEVEL_KEYS[k] ? ` · Played ${bc}×.` : ` · Played ${bc}× – values added up.`) : ''}""")
+R("""${bc ? ` Played ${bc}× – effect ×${bc}.` : ''}""", """${bc ? (BUFF_LEVEL_KEYS[k] ? ` Played ${bc}×.` : ` Played ${bc}× – values added up.`) : ''}""")
 R("""function krDrIn(t, amount){ return t.hero && t.status.ironless && amount > 0 ? Math.round(amount * (1 - t.status.ironless / 100)) : amount; }""",
   """function krDrIn(t, amount){ return t.hero && t.status.ironless && amount > 0 ? Math.round(amount * (1 - Math.min(75, t.status.ironless) / 100)) : amount; }   // Ironless mehrfach: höchstens 75 %""")
 # 30.11. abends: Buffs mit eigenem Schaden tragen Debuff-Edelsteine (Embrace the Void, Haters)
@@ -621,7 +621,7 @@ R("""    if(s.extra > 0 && s.atkType === 'pierce') L.push(""", """    if(s.extra
 
 # 01.12.: "Once per fight" gibt es nicht mehr – nur noch Vanish (gilt je Karte, nicht für alle Kopien)
 R("""fx:t=>`Card triggers ${t===4?'twice':(t-2)+' times'}, costs +1, Vanish (once per fight)`},""", """fx:t=>`Card triggers ${t===4?'twice':(t-2)+' times'}, costs +1, Vanish`},""")
-s = s.replace("' · card becomes Once per fight'", "' · card gains Vanish'")
+s = s.replace("', card becomes Once per fight'", "', card gains Vanish'")
 R("""// Wirkungstext eines Edelsteins (Fleeting: Zahlen verdoppelt + "Once per fight")""", """// Wirkungstext eines Edelsteins (Fleeting: Zahlen verdoppelt + Vanish)""")
 R("""    if(gx.gemRune) L.push('Once per fight: create a random <b class="up">Rune</b>.');""", """    if(gx.gemRune) L.push('Create a random <b class="up">Rune</b> (first time this card is played each fight).');""")
 R("""  if(s.exhaust && d.type !== 'buff' && !c.tmp) L.push('<i class="dur">Once per fight.</i>');""", """  if(s.exhaust && d.type !== 'buff' && !c.tmp) L.push('<b class="vanishkw">Vanish</b>');""")

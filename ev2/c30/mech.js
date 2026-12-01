@@ -461,7 +461,7 @@ function c3BossChainSync(e){
   if(e._bsBroke) T.forEach((t, i) => { if(p >= t) delete e._bsBroke[i]; });
   if(e._bsN == null) e._bsN = nb;
   if(nb > e._bsN){ for(let i = e._bsN; i < nb; i++) c3BossChainBreak(e, i, T[i]); e._bsN = nb; } else if(nb < e._bsN) e._bsN = nb;
-  ch.dataset.tip = T.map(t => `${Math.round(t)}% HP`).join(' · ');
+  ch.dataset.tip = T.map(t => `${Math.round(t)}% HP`).join(', ');
 }
 function c3BossChainBreak(e, i, t){
   e._bsBroke = e._bsBroke || {}; if(e._bsBroke[i]) return; e._bsBroke[i] = true;   // jede Kette nur einmal (Neuaufbau der Einheit löst sonst den Klang erneut aus)

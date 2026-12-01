@@ -284,8 +284,8 @@ function gxArmoryFx(h, it, el, r, gem, dv){
   const f = ms => ms / 2750;                                          // Zeitpunkte in ms (bei normaler Geschwindigkeit)
   const cx = innerWidth / 2, cy = innerHeight * .4, z = Math.min(innerWidth / 1280, innerHeight / 720);
   let kick = `${h.name} takes`, name = A.name, line = A.fx(), col = '#ffcf6a', tgt = $('#invBtn');
-  if(gem){ kick = `${h.name} gets · ${RARITY[gemRarity(gem)].name}`; name = gemTitle(gem).replace(RARITY[gemRarity(gem)].name + ' ', ''); line = gemFx(gem); col = gemColor(gem); }
-  if(it === 'plate'){ line = `+${dv.hp} max HP · healed to full`; col = '#ff7a7a'; tgt = h.el || tgt; }
+  if(gem){ kick = `${h.name} gets a ${RARITY[gemRarity(gem)].name} gem`; name = gemTitle(gem).replace(RARITY[gemRarity(gem)].name + ' ', ''); line = gemFx(gem); col = gemColor(gem); }
+  if(it === 'plate'){ line = `+${dv.hp} max HP, healed to full`; col = '#ff7a7a'; tgt = h.el || tgt; }
   if(it === 'hoard'){ line = `+${dv.gold} Gold`; tgt = $('#hudGold').offsetWidth ? $('#hudGold') : tgt; }
   if(A.team){ kick = 'For the whole team'; col = '#7ad8ff'; tgt = null; }
   const dim = document.createElement('div'); dim.className = 'gxar-dim'; L.appendChild(dim);
@@ -482,8 +482,8 @@ function gxEvShow(snap, cfg = {}){
   box.innerHTML = `<div class="gxrk-t" style="color:${col}">${cfg.title || ''}</div>`
     + bars.map((s, i) => `<div class="gxrk-row gxbl-row" data-b="${i}"><b>${s.h.name}</b><div class="gxev-track"><div class="gxrk-bar" style="width:${s.mx / maxM(s) * 100}%"><i class="gxrk-chip" style="width:${s.hp / s.mx * 100}%"></i><i class="gxrk-fill" style="width:${s.hp / s.mx * 100}%;background:${TH.fill}"></i><span>${s.hp} / ${s.mx}</span></div></div><i class="gxbl-dmg"></i></div>`).join('')
     + golds.map((s, i) => `<div class="gxev-gold" data-g="${i}">${many ? `<small>${s.h.name}</small>` : ''}<span class="gxev-coin">${coinIcon}</span><b>${s.gold}</b><i class="gxev-gd"></i></div>`).join('')
-    + gems.map((x, i) => `<div class="gxbl-gem" data-m="${i}" style="--c:${gemColor(x.g)}"><div class="gxbl-ic">${gemSVG(x.g, 46)}</div><div><small style="color:${gemColor(x.g)}">${many ? x.h.name + ' · ' : ''}${x.g.rune ? 'Rune' : RARITY[gemRarity(x.g)].name + ' gem'}</small><b>${x.g.rune ? RUNE_TYPES[x.g.type].name : gemTitle(x.g).replace(RARITY[gemRarity(x.g)].name + ' ', '')}</b><span>${x.g.rune ? RUNE_TYPES[x.g.type].fx : gemFx(x.g)}</span></div></div>`).join('')
-    + (cards.length ? `<div class="gxev-cards">${cards.map((x, i) => `<div class="gxev-card ${x.lost ? (CARDS[x.c.key] && CARDS[x.c.key].type === 'curse' ? 'lost good' : 'lost') : 'add'}" data-c="${i}"><div class="gxev-cw"></div><small>${many ? x.h.name + ' · ' : ''}${x.lost ? (CARDS[x.c.key] && CARDS[x.c.key].type === 'curse' ? 'removed' : 'lost') : 'added'}</small></div>`).join('')}</div>` : '')
+    + gems.map((x, i) => `<div class="gxbl-gem" data-m="${i}" style="--c:${gemColor(x.g)}"><div class="gxbl-ic">${gemSVG(x.g, 46)}</div><div><small style="color:${gemColor(x.g)}">${many ? x.h.name + ': ' : ''}${x.g.rune ? 'Rune' : RARITY[gemRarity(x.g)].name + ' gem'}</small><b>${x.g.rune ? RUNE_TYPES[x.g.type].name : gemTitle(x.g).replace(RARITY[gemRarity(x.g)].name + ' ', '')}</b><span>${x.g.rune ? RUNE_TYPES[x.g.type].fx : gemFx(x.g)}</span></div></div>`).join('')
+    + (cards.length ? `<div class="gxev-cards">${cards.map((x, i) => `<div class="gxev-card ${x.lost ? (CARDS[x.c.key] && CARDS[x.c.key].type === 'curse' ? 'lost good' : 'lost') : 'add'}" data-c="${i}"><div class="gxev-cw"></div><small>${many ? x.h.name + ': ' : ''}${x.lost ? (CARDS[x.c.key] && CARDS[x.c.key].type === 'curse' ? 'removed' : 'lost') : 'added'}</small></div>`).join('')}</div>` : '')
     + notes.map(n => `<div class="gxev-note"><i style="background:${col}"></i>${n}</div>`).join('');
   box.querySelectorAll('.gxev-card').forEach((el, i) => { const ce = makeCard(cards[i].c); el.querySelector('.gxev-cw').appendChild(ce); });
   if(gems.length > 2){ const gw = document.createElement('div'); gw.className = 'gxev-gems'; box.querySelectorAll('.gxbl-gem').forEach(g => gw.appendChild(g)); const after = box.querySelector('.gxev-cards') || box.querySelector('.gxev-note'); after ? box.insertBefore(gw, after) : box.appendChild(gw); }
@@ -514,7 +514,7 @@ function gxEvShow(snap, cfg = {}){
         lab.textContent = `${h.hp} / ${h.maxHp}`;
       }, ta);
     }
-    const parts = [d ? `${d > 0 ? '+' : '−'}${Math.abs(d)} HP` : '', dm ? `${dm > 0 ? '+' : '−'}${Math.abs(dm)} max HP` : ''].filter(Boolean).join(' · ');
+    const parts = [d ? `${d > 0 ? '+' : '−'}${Math.abs(d)} HP` : '', dm ? `${dm > 0 ? '+' : '−'}${Math.abs(dm)} max HP` : ''].filter(Boolean).join(', ');
     dmg.textContent = parts; dmg.style.color = d > 0 || dm > 0 ? '#7dff9a' : '#ff6a6a';
     dmg.animate([{opacity:0, transform:'translateY(-4px)'}, {opacity:1, transform:'translateY(0)', offset:.3}, {opacity:1}], {duration:700 * k, delay:t0 + (d ? dur : 0) + (dm ? 600 * k : 0) + 100 * k, fill:'both'});
   });

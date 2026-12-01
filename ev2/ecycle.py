@@ -2,7 +2,7 @@
 R("""  eternalcycle: {name:'Eternal Cycle',     rarity:'legendary', cost:2, type:'skill', ax:{cycle:3}, up:{ax:{cycle:1}}, upText:'4 times',
     txt:(s, x, b) => [`Trigger your current Spirit Card's effect ${m2v(x.cycle, b('cycle'))} times.`]},""",
   """  eternalcycle: {name:'Eternal Cycle',     rarity:'legendary', cost:2, type:'skill', ax:{cycle:4}, up:{ax:{cycleUp:1}}, upText:'Upgraded effect',
-    txt:(s, x, b) => [`Trigger your current Spirit Card's ${x.cycleUp ? '<b class="up">upgraded</b> ' : ''}effect ${x.cycle} times.`, x.cycleUp ? 'Upgraded: Wolf 3 damage + 1 Weak · Bear 3 Block + 1 Guard · Deer heal 5 · Spider 5 Poison · Raven draw 1 (+1 Energy at the end).' : '']},""")
+    txt:(s, x, b) => [`Trigger your current Spirit Card's ${x.cycleUp ? '<b class="up">upgraded</b> ' : ''}effect ${x.cycle} times.`, x.cycleUp ? 'Upgraded: Wolf 3 damage + 1 Weak; Bear 3 Block + 1 Guard; Deer heal 5; Spider 5 Poison; Raven draw 1 (+1 Energy at the end).' : '']},""")
 R("  if(x.cycle && M.spirit) m2SpiritFx(h, M.spirit, x.cycle);", "  if(x.cycle && M.spirit) await m2SpiritFx(h, M.spirit, x.cycle, !!x.cycleUp);")
 R("""function m2SpiritFx(h, k, times){                                       // Eternal Cycle / Avatar of the Wild+: Effekt der Spiritkarte mit klugen Zielen
   for(let i = 0; i < times && !h.dead; i++){

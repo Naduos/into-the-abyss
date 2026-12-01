@@ -104,7 +104,7 @@ function c3LoadShow(sv){
   el = document.createElement('div'); el.id = 'c3Load';
   const tip = C3_LOAD_TIPS[Math.floor(Math.random() * C3_LOAD_TIPS.length)];
   el.innerHTML = `${c3LoadBg()}
-    <div class="ls-mid"><div class="ls-title">Into the Abyss</div><div class="ls-sub">Returning to room ${sv.room || 1} · ${(sv.heroes || []).map(h => h.name).join(', ')}</div></div>
+    <div class="ls-mid"><div class="ls-title">Into the Abyss</div><div class="ls-sub">Returning to room ${sv.room || 1}: ${(sv.heroes || []).map(h => h.name).join(', ')}</div></div>
     <div class="ls-bot">
       <div class="ls-track"><div class="ls-walk" id="lsWalk">${C3_WALKER}<i class="ls-dust"></i><i class="ls-dust d2"></i></div>${C3_PORTAL}</div>
       <div class="ls-bar"><div class="ls-fill" id="lsFill"></div><div class="ls-runes">${'ᚱᛟᚨᛞ ᛏᛟ ᚦᛖ ᚨᛒᚤᛊᛊ'.split('').map(c => `<span>${c}</span>`).join('')}</div></div>
@@ -169,7 +169,7 @@ async function c3ResumeRun(){
 /* ---------- Hauptmenü: Continue ---------- */
 function c3SaveInfo(sv){
   const d = new Date(sv.at), pad = n => String(n).padStart(2, '0');
-  return `Room ${sv.room || 1} · ${(sv.heroes || []).map(h => h.name).join(', ')} · ${pad(d.getDate())}.${pad(d.getMonth() + 1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  return `Room ${sv.room || 1} (${(sv.heroes || []).map(h => h.name).join(', ')}), ${pad(d.getDate())}.${pad(d.getMonth() + 1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 { const _st = showTitle; showTitle = function(){
     const r = _st.apply(this, arguments);

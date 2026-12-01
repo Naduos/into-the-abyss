@@ -261,7 +261,7 @@ addEventListener('resize', () => { try { c3ChainDraw(); } catch(e){} });
       const M = u.maxHp || 1, hp = Math.max(0, u.hp), w = Math.min(n, Math.max(0, hp - used / 100 * M));
       S_.classList.add('on'); S_.style.width = (w / M * 100) + '%'; S_.style.left = ((hp - used / 100 * M - w) / M * 100) + '%';
       S_.classList.toggle('lethal', n >= hp - used / 100 * M);
-      { const add = `Sigil: ${n} damage at the start of the Runebinder's next turn`; bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + ' · ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : null; }
+      { const add = `Sigil: ${n} damage at the start of the Runebinder's next turn`; bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : null; }
     } catch(e){}
     return r; }; }
 /* ---------- Status-Anzeigen für alle neuen Effekte (aus dem Zustand abgeleitet, vor jedem Zeichnen) ---------- */
@@ -288,7 +288,7 @@ const c3Nm = u => u ? (u.hero ? heroLabel(u.id) : u.name) : '?';
 Object.assign(STATUS, {
   c3chain:{icon:'c3chainIcon', tip:(n, u) => { const g = c3ChainOf(u); if(!g) return 'Pain Chain'; const o = g.ids.filter(id => id !== u.id).map(id => S.enemies.find(x => x.id === id)).filter(x => x && !x.dead).map(c3Nm);
     return `Pain Chain: chained to ${o.join(', ')}. Whenever this enemy takes Attack damage, ${o.length > 1 ? 'each of the others loses' : 'its partner loses'} ${n}% of it as HP (ignores Block). Ends when a chained enemy dies.`; }},
-  c3trapped:{icon:'c3trapKwIcon', tip:(n, u) => `Trapped: ${(u.c3traps || []).map(t => `${C3_TRAPS[t.k].name} – ${C3_TRAPS[t.k].tip(t).replace(/^When this enemy attacks: /, '')}`).join(' · ')} Triggers right before its next attack.`},
+  c3trapped:{icon:'c3trapKwIcon', tip:(n, u) => `Trapped: ${(u.c3traps || []).map(t => `${C3_TRAPS[t.k].name} – ${C3_TRAPS[t.k].tip(t).replace(/^When this enemy attacks: /, '')}`).join('; ')} Triggers right before its next attack.`},
   c3portal:{icon:'c3portalIcon', tip:n => `Unstable Portal: takes ${n} damage at the start of the Rift Architect's next turn.`},
   c3day:{icon:'c3dayIcon', tip:(n, u) => `Daydream: your next card this turn costs 1 less. If it is an Attack, it applies ${n} Dream.`},
   c3sanct:{icon:'c3sanctIcon', tip:n => `Sanctified Shield: at the start of the next turn, heal 1 HP for every 2 Block you still have (max ${n}).`},

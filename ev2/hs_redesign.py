@@ -83,7 +83,7 @@ rep("""    const slots = Array.from({length:4}, (_, i) => {
       const s = team[id], own = s.owner === me;
       return `<div class="hs-slot ${own ? 'mine' : 'theirs'}" data-view="${clsOf(id)}:${s.spec}" data-slot="${i}" data-cls="${id}">${mode === 'solo' ? `<b class="hs-pos">${HS_POS[i]}</b>` : ''}
         <span class="hs-art">${specSvg(clsOf(id), s.spec)}</span>
-        <span class="hs-txt"><b>${specOf(id, s.spec).name}</b><small>${HEROES[clsOf(id)].name}${coop ? ' · ' + who(s.owner) : ''}</small></span>
+        <span class="hs-txt"><b>${specOf(id, s.spec).name}</b><small>${HEROES[clsOf(id)].name}${coop ? ', ' + who(s.owner) : ''}</small></span>
         <span class="hs-badges">${roleBadges(s.spec)}</span>
         ${own ? `<button class="hs-x" data-act="remove" data-cls="${id}" title="Remove">×</button>` : ''}</div>`;
     }).join('');""",

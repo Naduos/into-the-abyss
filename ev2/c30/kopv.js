@@ -16,7 +16,7 @@ const koWillPunch = k => k && !k.dead && k.spec === 'knockout' && (k.status.fury
 { const _dps = dmgPreviewStart; dmgPreviewStart = async function(){
     C3_PV_PUNCHED = null; c3PunchIdleClear();
     const r = await _dps.apply(this, arguments);
-    try { if(C3_PV_PUNCHED && DRAG.active) for(const e of alive()) if(C3_PV_PUNCHED.has(e.id) && e.el){ const el = e.el.querySelector('.dmgprev'); if(el && !el.querySelector('.c3fist')){ el.insertAdjacentHTML('afterbegin', `<span class="c3fist">${C3_FIST}</span>`); el.dataset.tip = (el.dataset.tip ? el.dataset.tip + ' · ' : '') + 'includes your Counter Punch (all buffs)'; } } } catch(e){}
+    try { if(C3_PV_PUNCHED && DRAG.active) for(const e of alive()) if(C3_PV_PUNCHED.has(e.id) && e.el){ const el = e.el.querySelector('.dmgprev'); if(el && !el.querySelector('.c3fist')){ el.insertAdjacentHTML('afterbegin', `<span class="c3fist">${C3_FIST}</span>`); el.dataset.tip = (el.dataset.tip ? el.dataset.tip + '; ' : '') + 'includes your Counter Punch (all buffs)'; } } } catch(e){}
     return r; }; }
 const C3_FIST = '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 11 Q5 7 8 7 L8 6 Q8 4 10 4 Q12 4 12 6 Q12 4 14 4 Q16 4 16 6 Q16 5 18 5 Q20 5 20 8 L20 14 Q20 20 14 20 L10 20 Q5 20 5 15Z" fill="#ff6a3a" stroke="#3a0a04" stroke-width="1.6"/><path d="M8 7 V10 M12 6 V10 M16 6 V10" stroke="#3a0a04" stroke-width="1.2"/><path d="M5 12 Q8 11 10 13" stroke="#3a0a04" stroke-width="1.2" fill="none"/></svg>';
 /* Ruhezustand: steht der Counter Punch an (Fury ≥ 10), zeigt das Ziel dauerhaft seinen finalen Schaden */
