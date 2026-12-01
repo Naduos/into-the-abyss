@@ -24,7 +24,7 @@ const EV2 = {
     story:['Beneath the oldest tree in the woods, a spring glows a soft, living green. The water hums, and the roots around it twitch like sleeping fingers.', 'The roots whisper to each of you in turn. One gift each – no more.'],
     rules:'Every hero takes one blessing. The spring falls silent once everyone has chosen.',
     opts:() => [
-      {id:'well', icon:'well', name:'Wellspring', fx:'Heal to full HP and remove all debuffs.', extra:h => h.spec === 'acolyte' ? 'Acolyte: also −15 Corruption.' : ''},
+      {id:'well', icon:'well', name:'Wellspring', fx:'Heal to full HP. The roots strengthen one random card in your deck: it is upgraded.', extra:h => h.spec === 'acolyte' ? 'Acolyte: also −15 Corruption.' : ''},
       {id:'heart', icon:'heartwood', name:'Heartwood', fx:`+${evL([6, 8, 10, 12])} max HP (and heal the same amount).`},
       {id:'prune', icon:'prune', name:'Pruning', fx:'Remove one card from your deck for free. Its gems return to your bag.', off:h => h.deck.length <= MIN_DECK ? `Deck needs more than ${MIN_DECK} cards` : ''}]},
   altar:{name:'The Bloodroot Altar', biome:'forest', ac:'#ff5a5a', mode:'hero', verb:'may offer blood',
@@ -285,7 +285,7 @@ async function ev2HeroPick(ev, h, o){
   const t = ev.type;
   if(EV3_PICK[t]) EV3_PICK[t](ev, h, o);
   if(t === 'spring'){
-    if(o.id === 'well'){ heal(h, h.maxHp); for(const k of HERO_DEBUFF_KEYS) delete h.status[k]; if(h.spec === 'acolyte') addCorruption(h, -15); }
+    if(o.id === 'well'){ heal(h, h.maxHp); const up = h.deck.filter(x => !x.upgraded && canUpgrade(x)); if(up.length) pick(up).upgraded = true; if(h.spec === 'acolyte') addCorruption(h, -15); }   // 01.12.: statt „remove all debuffs“ (Debuffs halten nicht über Kämpfe)
     if(o.id === 'heart'){ const n = evL([6, 8, 10, 12]); h.maxHp += n; heal(h, n); floatText(h, `+${n} max HP`, 'heal-f'); }
     if(o.id === 'prune') ev.pend[h.id] = [{kind:'prune'}];
   }

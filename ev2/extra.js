@@ -32,7 +32,7 @@ Object.assign(EV2, {
     rules:'Help them, rob them – or walk past.'},
   quicksand:{name:'The Quicksand', biome:'desert', ac:'#e8c070', mode:'hero', verb:'can help',
     story:['The sand gives way without a sound. By the time anyone screams, one of you is already sinking to the waist.', 'Every struggle pulls them deeper. Only the others can get them out – but it will cost them.'],
-    rules:'Without help the sinking hero takes damage equal to 40% of their current HP and a random card is buried. Every other hero can help once – if everyone helps, they are saved.',
+    rules:'Without help the sinking hero takes damage equal to 40% of their current HP and a random card is buried. Every other hero can help once – if everyone helps, they are saved. Alone, you can pay a passing nomad 50 gold.',
     who:ev => { const o = heroList().filter(h => !h.dead && h.id !== ev.sinker); return o.length ? o : heroList().filter(h => h.id === ev.sinker); },
     rowNote:(ev, h) => h.id === ev.sinker ? 'sinking!' : '',
     opts:ev => heroList().filter(h => !h.dead && h.id !== ev.sinker).length ? [
@@ -40,7 +40,8 @@ Object.assign(EV2, {
       {id:'pull', icon:'pull', name:'Pull', fx:'Take damage equal to 15% of your max HP.', off:h => h.hp <= Math.round(h.maxHp * .15) ? 'Not enough HP' : ''},
       {id:'sacrifice', icon:'sacrifice', name:'Sacrifice', fx:'A random card from your deck is lost (its gems return to your bag).', off:h => h.deck.length <= MIN_DECK ? `Deck needs more than ${MIN_DECK} cards` : ''},
       {id:'none', name:"Don't help", fx:'', btn:true}]
-      : [{id:'none', name:'Struggle alone', fx:'', btn:true}]},
+      : [{id:'stranger', icon:'rope', name:'Call for help', fx:'A passing nomad pulls you out for 50 gold.', off:h => h.gold < 50 ? 'Not enough gold' : ''},
+         {id:'none', name:'Struggle alone', fx:'', btn:true}]},   // 01.12.: allein gab es keinen Ausweg
 });
 const DJINN = {
   riches:{name:'Riches', fx:() => `+${evL([100, 120, 140, 160])} gold for every hero.`, price:'−10% max HP for every hero (permanent, at least 3).'},
@@ -148,14 +149,16 @@ EV3_RESOLVE.caravan = async (ev, v) => {
 };
 EV3_PICK.quicksand = (ev, h, o) => {
   const sn = GXS();
+  if(o.id === 'stranger'){ h.gold -= 50; floatText(h, '-50 Gold', 'dmg'); updateCounters(); ev.saved = true; }
   if(o.id === 'rope'){ h.gold -= 30; floatText(h, '-30 Gold', 'dmg'); updateCounters(); }
   if(o.id === 'pull') evHurt(h, Math.round(h.maxHp * .15));
   if(o.id === 'sacrifice'){ const c = pick(h.deck); evRemoveCard(h, c.id); }
   updateUnit(h);
-  GXE(sn, {title:{rope:'A rope is thrown', pull:'Pulled with bare hands', sacrifice:'Lost to the sand'}[o.id] || 'The Quicksand', theme:'sand'});
+  GXE(sn, {title:{stranger:'A nomad throws a rope', rope:'A rope is thrown', pull:'Pulled with bare hands', sacrifice:'Lost to the sand'}[o.id] || 'The Quicksand', theme:'sand'});
 };
 EV3_DONE.quicksand = async ev => {
   const s = S.heroes[ev.sinker], others = heroList().filter(h => !h.dead && h.id !== ev.sinker);
+  if(ev.saved){ GXE(GXS(), {title:`${s.name} is pulled out!`, theme:'sand', notes:['A passing nomad helped – for a price']}); return ev2Finish(); }
   if(others.length && others.every(h => ev.picks[h.id] && ev.picks[h.id] !== 'none')){ GXE(GXS(), {title:`${s.name} is pulled out!`, theme:'sand', notes:['Everyone helped – nobody sinks']}); return ev2Finish(); }
   const sn = GXS(); evHurt(s, Math.round(s.hp * .4));
   if(s.deck.length > MIN_DECK){ const c = pick(s.deck); evRemoveCard(s, c.id); }
