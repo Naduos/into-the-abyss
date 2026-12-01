@@ -376,7 +376,7 @@ R("""  const st = h.status;
 R("""        if(st.thorns){ try { plThornFx(h, e); } catch(x){} dealDamage(e, plThornDmg(h)); }""", """        if(st.thorns){ try { plThornFx(h, e); } catch(x){} c3ThornDmg(h, e, plThornDmg(h)); }""")
 R("""c3OathShieldHit(h); } catch(x){} dealDamage(e, plThornDmg(ow)); } }""", """c3OathShieldHit(h); } catch(x){} c3ThornDmg(ow, e, plThornDmg(ow)); } }""")
 R("""      <div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn) <span class="stx">${(det && det.dot) || 0}</span></b></div></div>`;""",
-  """      ${(det && det.dot) ? `<div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn) <span class="stx">${det.dot}</span></b></div></div>` : ''}
+  """      ${(det && det.dot) ? `<div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn, …) <span class="stx">${det.dot}</span></b></div></div>` : ''}
       ${(det && det.thorns) ? `<div class="kw"><span class="kwi">${SVG.thornsIcon || ''}</span><div><b>Thorns <span class="stx">${det.thorns}</span></b></div></div>` : ''}`;   // nur anzeigen, wenn der Held solchen Schaden gemacht hat (Nutzerwunsch 01.12.)""")
 # 30.11. abends: Vanish/Banish-Karte, die selbst Karten zieht, wurde durch das Mischen der Ablage wieder gezogen – geht jetzt nicht mehr in die Ablage
 R("""  h.hand.splice(i, 1); h.discard.push(c);""", """  h.hand.splice(i, 1); if(!(s.exhaust || s.banish)) h.discard.push(c); else c._c3limbo = true;   // Vanish: nie in die Ablage (sonst mischt Kartenziehen sie zurück)""")

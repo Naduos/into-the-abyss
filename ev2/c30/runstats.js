@@ -50,23 +50,25 @@ function rsTaken(h, v){ try { if(!PREVIEW && S.rs && h && h.hero && v > 0) rsH(h
 const rsFmtTime = ms => { const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), p = n => String(n).padStart(2, '0'); return h ? `${h}:${p(m)}:${p(s % 60)}` : `${m}:${p(s % 60)}`; };
 const rsNum = n => (n || 0).toLocaleString('en-US');
 function rsClose(){ const el = document.getElementById('rsScreen'); if(el) el.remove(); }
+const RS_DOT = /^(poison|burn|bleed|scorch|toxin|radiance)$/i;   // DoT-Stapel (Offense), Rest der Debuffs zählt zu Support
+const rsDots = det => Object.entries(det || {}).reduce((t, [k, n]) => t + (RS_DOT.test(k) ? n : 0), 0);
 function rsData(){
   const rs = S.rs, run = (S.stats && S.stats.run) || {};
   const heroes = (S.party || []).map(id => S.heroes[id]).filter(Boolean).map(h => {
     const o = run[h.id] || {}, d = o.det || {}, dd = d.dmg || {}, hl = d.heal || {}, ex = (rs.h[h.id]) || {};
     return {h, v:{dmg:o.dmg || 0, hp:dd.hp || 0, shield:dd.shield || 0, direct:dd.direct || 0, dot:dd.dot || 0, thorns:dd.thorns || 0, taken:ex.taken || 0,
-      heal:o.heal || 0, healSelf:hl.self || 0, healTeam:hl.others || 0, block:o.block || 0, blockSelf:((d.block || {}).self) || 0, blockOth:((d.block || {}).others) || 0, blocked:ex.blocked || 0, debuff:o.debuff || 0, buff:o.buff || 0, cards:ex.cards || 0, blows:ex.blows || 0,
+      heal:o.heal || 0, healSelf:hl.self || 0, healTeam:hl.others || 0, block:o.block || 0, blockSelf:((d.block || {}).self) || 0, blockOth:((d.block || {}).others) || 0, blocked:ex.blocked || 0, debuff:Math.max(0, (o.debuff || 0) - rsDots(d.debuff)), dots:rsDots(d.debuff), buff:o.buff || 0, cards:ex.cards || 0, blows:ex.blows || 0,
       goldIn:ex.goldIn || 0, goldOut:ex.goldOut || 0, falls:ex.falls || 0, deck:h.deck.length, gems:(h.gems || []).length}};
   });
   return {rs, heroes, rounds:rs.rounds + (S.round || 0)};
 }
 const RS_GROUPS = [   // Gruppe: [Name, Farbe, Symbol, Zeilen]; Zeile: [Schlüssel, Beschriftung, Unterzeile?, Krone?]
   ['Offense', '#ff7a6e', '<path d="M3 17 L15 5 M12 3 H17 V8 M3 17 L6 18 L5 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    [['dmg', 'Damage dealt', 0, 1], ['hp', 'against HP', 1], ['shield', 'against Block', 1], ['direct', 'direct', 1], ['dot', 'indirect (Poison, Burn)', 1], ['thorns', 'Thorns', 1], ['blows', 'Kills', 1, 1], ['debuff', 'Debuffs applied', 0, 1]]],
+    [['dmg', 'Damage dealt', 0, 1], ['hp', 'against HP', 1], ['shield', 'against Block', 1], ['direct', 'direct', 1], ['dot', 'indirect (Poison, Burn, …)', 1], ['thorns', 'Thorns', 1], ['blows', 'Kills', 1, 1], ['dots', 'DoTs applied', 0, 1]]],
   ['Defense', '#7fb8ff', '<path d="M10 2 L17 5 V10 C17 14 14 17 10 18 C6 17 3 14 3 10 V5 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
     [['taken', 'Damage taken', 0, 0], ['blocked', 'Damage blocked', 1], ['block', 'Block gained', 0, 1], ['blockSelf', 'on self', 1], ['blockOth', 'on others', 1], ['falls', 'Times fallen', 0, 0]]],
   ['Support', '#7cd47c', '<path d="M10 17 C3 12 3 6 6.5 5 C8.5 4.5 10 6 10 7 C10 6 11.5 4.5 13.5 5 C17 6 17 12 10 17 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
-    [['heal', 'Healing', 0, 1], ['healSelf', 'on self', 1], ['healTeam', 'on team', 1], ['buff', 'Buffs given', 0, 1]]],
+    [['heal', 'Healing', 0, 1], ['healSelf', 'on self', 1], ['healTeam', 'on team', 1], ['buff', 'Buffs given', 0, 1], ['debuff', 'Debuffs applied', 0, 1]]],
   ['Other', '#b9a77f', '<circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/>',
     [['cards', 'Cards played', 0, 1], ['goldIn', 'Gold earned', 0, 1], ['goldOut', 'Gold spent', 0, 0], ['deck', 'Deck size', 0, 0]]]];
 const RS_ROWS = RS_GROUPS.flatMap(g => g[3]);
@@ -86,7 +88,7 @@ function rsShow(won){
   const best = {}; for(const [k, , , crown] of RS_ROWS){ if(!crown || n < 2) continue; const m = Math.max(...D.heroes.map(x => x.v[k])); if(m > 0) best[k] = m; }
   const col = D.heroes.map(({h, v}) => { const sp = h.spec && specOf(h.id, h.spec), c = sp && sp.color || '#cbbfd8';
     return `<div class="rs-hero${h.dead ? ' dead' : ''}" style="--c:${c}"><div class="rs-hh"><span class="rs-pic">${heroPortrait(h.id, 44, true)}</span><b>${heroLabel(h.id)}</b><i>${h.dead ? 'fallen' : `${h.hp}/${h.maxHp} HP`}</i></div>
-      ${RS_GROUPS.map(([gn, gc, gi, gr]) => `<div class="rs-grp" style="--g:${gc}"><div class="rs-gh"><svg viewBox="0 0 20 20" width="13" height="13">${gi}</svg>${gn}</div>${gr.map(([k, name, sub1]) => { const val = v[k]; if(sub1 && !val) return '';
+      ${RS_GROUPS.map(([gn, gc, gi, gr]) => `<div class="rs-grp" style="--g:${gc}"><div class="rs-gh"><svg viewBox="0 0 20 20" width="13" height="13">${gi}</svg>${gn}</div>${gr.map(([k, name, sub1]) => { const val = v[k];   // Run-Ende: alle Zeilen immer zeigen (auch 0)
         return `<div class="rs-row${sub1 ? ' sub' : ''}${best[k] && val === best[k] ? ' top' : ''}"><span>${name}</span><b>${rsNum(val)}${best[k] && val === best[k] ? RS_CROWN : ''}</b></div>`; }).join('')}</div>`).join('')}</div>`; }).join('');
   el.innerHTML = `<div class="rs-box"><div class="rs-head"><h1>${won ? 'Victory' : 'Defeat'}</h1><p>${sub}</p></div>
     <div class="rs-tiles">${tiles.map(([t, v, s]) => `<div class="rs-tile"><em>${t}</em><b>${v}</b><small>${s}</small></div>`).join('')}</div>
