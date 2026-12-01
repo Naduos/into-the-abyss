@@ -745,3 +745,6 @@ R("""      <button class="mbtn" id="mBack">Back</button>
       <button class="mbtn" id="mBack">Back</button>
     </div>
     <div id="mConfirm" """)
+# 01.12.: Boss-Phasenwechsel (Ketten-Schwelle) würfelt den Intent NICHT sofort neu – der gezeigte Intent bleibt und wird ausgeführt,
+# der neue Phasen-Intent kommt beim normalen Würfeln am Ende des Gegnerzugs (turn = 0 → erster Phasenzug). Gilt für Malgrath und Khepri.
+R("""    e.turn = 0; rollIntent(e);""", """    e.turn = 0; updateUnit(e);""")
