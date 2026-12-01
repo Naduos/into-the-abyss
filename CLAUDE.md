@@ -30,6 +30,8 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 7. Hover-Begriffe werden im Text nicht erklärt (gelb): neue Mechanik → `GLOSS_STATUS` + `cardKeywords` (+ `KW_TERMS`).
 8. Alle Varianten testen: normal, Upgrade, Foil, Foil+Upgrade (Foil muss sich immer unterscheiden; Prozent durch Foil max. 100 %; Foil verdoppelt nie Schwellen).
 9. Bei Übergaben jede Karte mit **Subklasse** angeben, nicht nur Überklasse.
+10a. Celestial: bedingte Heilung wird im Wrath zu bedingtem Schaden, Bedingung auf das gegnerische Ziel übertragen (gilt auch für neue Karten).
+10b. Vorsicht mit „max HP“ in Texten: Schaden heißt „Take damage equal to X% of your max HP“. „Lose … max HP“ nur bei echtem Verlust, dann mit „permanently“/„until …“.
 
 **Buffs/Debuffs/Edelsteine**
 10. Buffs stapeln immer spürbar (Zahlen addieren; Stufen-Buffs in `BUFF_LEVEL_KEYS`, Wirkung × `bcp()`), neue Buffs in Projekt-Dok `into-the-abyss/buffs-mehrfach.md`.
