@@ -697,11 +697,12 @@ R("""/crit/.test(cls || '') ? 'Nightmare' : 'Damage';""", """/crit/.test(cls || 
 # Static Armor (Elemental Mage): Rueckschlag ueber saRetaliate (Blitz-Boni, Stats, Aufschluesselung)
 R("""  if(st.armShock){ dealDamage(e, rand(h.m2shMin || 1, st.armShock)); delete st.armShock; updateUnit(h); }""", """  if(st.armShock) saRetaliate(h, e);""")
 
-# Build your Buddy: "Leave" auch im Extrafenster (Heldenwahl, Modifikationen, fertig), sonst verdeckt das Fenster den Leave-Knopf
-R("""<h2>${ttl}</h2></div><button class="evx-btn" id="evmClose">${done ? 'Close' : 'Back'}</button></div>
-        <div class="evm-scroll">${buddyHTML(ev, dec)}</div></div>`;""", """<h2>${ttl}</h2></div><button class="evx-btn" id="evmLeave" ${leftMe ? 'disabled' : ''}>${lbl}</button><button class="evx-btn" id="evmClose">${done ? 'Close' : 'Back'}</button></div>
+# Build your Buddy: nach dem Wuerfeln (Heldenwahl/Modifikationen) kein Leave und kein Back mehr - die Karte muss fertig gebaut werden
+R("""'Continue building'}</button></span>${leaveBtn}`;""", """'Continue building'}</button></span>${roll || done ? leaveBtn : ''}`;""")
+R("""<button class="evx-btn" id="evmClose">${done ? 'Close' : 'Back'}</button></div>
+        <div class="evm-scroll">${buddyHTML(ev, dec)}</div></div>`;""", """${done ? '<button class="evx-btn" id="evmClose">Close</button>' : ''}</div>
         <div class="evm-scroll">${buddyHTML(ev, dec)}</div></div>`;""")
-R("""  const lv = $('#evLeave'); if(lv) lv.onclick = () => { const m = me(); if(m && !leftMe) dispatch({t:'ev', op:'leave', h:m}); };
-  ui.querySelectorAll('.evx-fight""", """  const lv = $('#evLeave'); if(lv) lv.onclick = () => { const m = me(); if(m && !leftMe) dispatch({t:'ev', op:'leave', h:m}); };
-  const lv2 = $('#evmLeave'); if(lv2) lv2.onclick = () => { const m = me(); if(m && !leftMe) dispatch({t:'ev', op:'leave', h:m}); };
-  ui.querySelectorAll('.evx-fight""")
+R("""  if(EV2[ev.type]) return ev2Action(a);
+  if(a.op === 'leave'){""", """  if(EV2[ev.type]) return ev2Action(a);
+  if(a.op === 'leave' && ev.type === 'buddy' && ev.stage !== 'roll' && ev.stage !== 'done') return;   // Buddy: nach dem Wuerfeln nicht mehr verlassbar
+  if(a.op === 'leave'){""")
