@@ -45,6 +45,12 @@ function botStep(specIdx){
           if(x.sgMeet && sgS(h).cheer < 5) continue;
           if((x.sgMicDrop && sgS(h).boo < 4) || (x.sgCrowdSurf && sgS(h).cheer < 3) || (x.sgGrand && sgS(h).cheer < 10)) continue;
         }
+        let calmSc = null;                                                              // Celestial: Quiet Vespers / Atonement (Wrath verlassen + Zähler zurücksetzen)
+        if(h.spec === 'celestial' && h.m2 && (c.key === 'quietvespers' || c.key === 'atonement')){
+          const M = h.m2, L = living(), low = L.slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
+          if(c.key === 'quietvespers'){ if(!((M.wrath && L.some(u => u.hp < u.maxHp * .6)) || ((M.haloHeals || 0) === (M.haloThr || 3) - 1 && h.hand.some(q => q !== c && CARDS[q.key].heal)))) continue; target = low.id; calmSc = 70; }
+          else { const eff = L.reduce((a, u) => a + Math.min(u.maxHp - u.hp, (s.ax.atone || 0) * (M.heals || 0)), 0); if(eff < 15 && !(M.wrath && eff > 0 && h.hand.length <= 1)) continue; calmSc = 75; }
+        }
         if(BOTSTATE.smart === false) return {t:'play', h:h.id, card:c.id, target, opt};
         let sc = 0;
         if(d.type === 'buff') sc = 100; else if(d.type === 'skill') sc = 60;
@@ -52,6 +58,7 @@ function botStep(specIdx){
         else sc = 50 + (s.dmg || 0) * (s.hits || 1) * (s.aoe ? alive().length : 1);
         if(s.cost === 0) sc += 8;
         if(c.key === 'sgchangemel' || c.key === 'sgcue') sc = 200;
+        if(calmSc != null) sc = calmSc;
         if(sc > bestS){ bestS = sc; bestA = {t:'play', h:h.id, card:c.id, target, opt}; }
       }
       if(bestA) return bestA;
