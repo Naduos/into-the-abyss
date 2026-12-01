@@ -400,3 +400,6 @@
 /* Starlight Constellation: Zaehler x/N neben dem Icon, Symbol wird breiter (keine Ueberlappung) */
 .status.s-constel{width:auto;min-width:24px;padding:0 4px 0 2px;display:inline-flex;align-items:center;gap:2px}
 .status.s-constel span{position:static;font-size:12px;color:#ffe9a8;white-space:nowrap}
+
+/* Edelstein-Zahlen in Bedingungszeilen bleiben grün (01.12.) */
+.cnd b.up{color:#7dff8f!important}
