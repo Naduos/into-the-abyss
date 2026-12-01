@@ -77,7 +77,7 @@ krAdd({
   reclaimblood: {name:'Reclaim the Blood', rarity:'epic', cost:2, type:'skill', selfOnly:true, kx:{reclaim:3, reclaimE:5}, up:{kx:{reclaim:1, reclaimE:-1}}, upText:'4 HP per Bleed, 1 Energy per 4'},
   ironless:     {name:'Ironless Berserker',rarity:'epic', cost:3, type:'buff', buff:{key:'ironless', n:25}, buffText:'You can no longer gain Block. Instead you take 25% less damage from everything, including your own HP loss.', up:{buffN:10}, upText:'35%', artFrom:'toughhide'},
   unquenchable: {name:'Unquenchable Blood',rarity:'epic', cost:3, type:'buff', buff:{key:'unquench', n:50}, buffText:'You can no longer be healed by allies. Your own healing (also Lifesteal) is increased by 50%.', up:{buffN:25}, upText:'+75%'},
-  reservoir:    {name:'Blood Reservoir',   rarity:'epic', cost:4, type:'skill', selfOnly:true, kx:{resCut:25, resConv:100}, up:{kx:{resCut:-10, resConv:50}}, upText:'−15% Max HP, +50% Block'},
+  reservoir:    {name:'Blood Reservoir',   rarity:'epic', cost:4, type:'skill', selfOnly:true, kx:{resCut:25, resConv:100}, up:{kx:{resCut:-10, resConv:50}}, upText:'Max HP cut only 15%, +50% Block'},
   // Legendary
   worldbreaker: {name:'Worldbreaker',      rarity:'legendary', cost:5, type:'attack', atk:'front', dmg:55, kx:{lo50Pct:50}, up:{dmg:15, kx:{lo50Pct:25}}, upText:'70 damage, +75%'},
   unbound:      {name:'Unbound Berserker', rarity:'legendary', cost:4, type:'buff', buff:{key:'unbound', n:1}, buffText:'Below 50% HP, your Attacks deal +25% damage. Below 25% HP, +50% instead.', buffTextUp:'Below 50% HP, your Attacks deal <b class="up">+40%</b> damage. Below 25% HP, <b class="up">+75%</b> instead.', up:{buffN:1}, upText:'+40% / +75%'},

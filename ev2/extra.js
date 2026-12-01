@@ -44,7 +44,7 @@ Object.assign(EV2, {
          {id:'none', name:'Struggle alone', fx:'', btn:true}]},   // 01.12.: allein gab es keinen Ausweg
 });
 const DJINN = {
-  riches:{name:'Riches', fx:() => `+${evL([100, 120, 140, 160])} gold for every hero.`, price:'−10% max HP for every hero (permanent, at least 3).'},
+  riches:{name:'Riches', fx:() => `+${evL([100, 120, 140, 160])} gold for every hero.`, price:'Every hero loses 10% of their max HP permanently (at least 3).'},
   power:{name:'Power', fx:() => 'Every hero upgrades 2 cards of their choice.', price:'Every hero gets 1 Hex in their deck.', price2:'Every hero gets 2 Hex in their deck.'},
   brilliance:{name:'Brilliance', fx:() => 'Every hero makes 1 card of their choice Foil.', price:'That card also gains Vanish.'},
   life:{name:'Life', fx:() => 'All heroes heal fully and gain +8 max HP.', price:'Every hero loses 60 gold (or all they have).', price2:'Every hero loses 120 gold (or all they have).'},
@@ -268,8 +268,8 @@ EV3_PANEL.embrace = ev => {
   const cur = ev2Sel.id && S.heroes[ev2Sel.id];
   const strip = heroList().filter(h => !h.dead).map(h => `<button class="ev2-hero${cur === h ? ' cur' : ''}" data-h="${h.id}" ${mine(h.id) ? '' : 'disabled'}>${heroPortrait(h.id, 30, true)}<span><b>${h.name}</b><small>${h.hp}/${h.maxHp} HP</small><i>${cur === h ? 'volunteers?' : mine(h.id) ? 'click to choose' : pName(S.roles[h.id])}</i></span></button>`).join('');
   const objs = [
-    {id:'taste', icon:'taste', name:'A Taste', lines:['Until the biome boss: heal 15% of the damage you deal.', 'Price: −10% max HP until then.']},
-    {id:'embrace', icon:'embrace', name:'The Embrace', lines:['Forever: +1 damage and heal 1 HP per hit.', 'Price: −20% max HP forever. Campfires heal only 15%. Sun-Sick: the desert always burns you twice.'], off:S.embraced ? 'Someone already accepted' : ''}].map(o => ev2Obj(o, 'drink')).join('');
+    {id:'taste', icon:'taste', name:'A Taste', lines:['Until the biome boss: heal 15% of the damage you deal.', 'Price: lose 10% of your max HP until then.']},
+    {id:'embrace', icon:'embrace', name:'The Embrace', lines:['Forever: +1 damage and heal 1 HP per hit.', 'Price: lose 20% of your max HP permanently. Campfires heal only 15%. Sun-Sick: the desert always burns you twice.'], off:S.embraced ? 'Someone already accepted' : ''}].map(o => ev2Obj(o, 'drink')).join('');
   const {leftMe, lbl} = evLeaveInfo(ev);
   return `<div class="ev2-heroes">${strip}</div><div class="ev2-objs n2 wide">${objs}</div><p class="evx-note">${cur ? `<b>${cur.name}</b> would drink.` : ''}</p>
     <div class="evx-btns"><button class="evx-btn" id="evLeave" ${leftMe ? 'disabled' : ''}>${lbl === 'Leave' ? 'Refuse the chalice' : lbl}</button></div>`;

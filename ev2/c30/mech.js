@@ -737,7 +737,7 @@ function c3ThornDmg(h, e, v){ const pa = S.actor; S.actor = h; S._thornDmg = 1; 
     try { out = out.replace(/(\b(?:[2-9]|\d{2,})(?:<\/b>)?\s+(?:extra\s+|more\s+)?)card\b(?!s)/g, '$1cards'); } catch(e){} return out; }; }
 /* Dream-Tooltip: Nightmare-Schwelle und -Schaden mit Dream Eater (20 / doppelt) */
 try { STATUS.dream.tip = n => { const de = dreamEaterOn(), cap = dreamCap();
-  return `Dream ${n}/${cap}: ${n >= 7 ? 'takes 25% more damage and deals 25% less' : n >= 4 ? 'deals 25% less damage' : 'harmless for now'}. At ${cap}: Nightmare – loses ${de ? 40 : 20}% of its max HP (bosses ${de ? 20 : 10}%).`; }; } catch(e){}
+  return `Dream ${n}/${cap}: ${n >= 7 ? 'takes 25% more damage and deals 25% less' : n >= 4 ? 'deals 25% less damage' : 'harmless for now'}. At ${cap}: Nightmare – takes damage equal to ${de ? 40 : 20}% of its max HP (bosses ${de ? 20 : 10}%).`; }; } catch(e){}
 /* ===== Buffs mehrfach spielen (30.11. abends): jede Kopie lohnt sich =====
    Zahlen-Buffs: Werte addieren sich (Status-Zahl). Stufen-/Schalter-Buffs (BUFF_LEVEL_KEYS): beste Stufe zählt, die Wirkung
    wird mit der Summe der Kopien multipliziert (normale Kopie 1, Foil-Kopie 1,5). Sonderfälle siehe C3_STACK. */

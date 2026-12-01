@@ -41,7 +41,7 @@ c3Add({
     c3txt:() => ['Your next Counter Punch is repeated <b>1</b> more time with its original damage – if it already would be, <b>2</b> more times.']},
   ko_down:      {name:'Down With All of You', rarity:'epic', cost:3, type:'buff', buff:{key:'koDown', n:1}, buffText:'Your next Counter Punch hits ALL enemies. If it is already a Splash Attack: it hits ALL enemies for the rest of the fight and you gain 2 Power.', up:{fury:2, power:2}, upText:'+2 Fury, +2 Power'},
   ko_lastresort:{name:'Last Resort', rarity:'legendary', cost:5, type:'skill', selfOnly:true, ax:{c3:'kolast', c3n:5}, up:{delayed:true, ax:{c3n:-5}}, upText:'Delayed, no permanent Max HP loss',
-    c3txt:(s, x) => ['Your next Counter Punch hits ALL enemies. Gain Fury up to 10.', 'It deals +2 damage for every Power gained, Guard stack lost and HP lost this fight.', `Lose 25% of your Max HP${x.c3n > 0 ? ` and ${x.c3n} Max HP permanently` : ''}.`]},
+    c3txt:(s, x) => ['Your next Counter Punch hits ALL enemies. Gain Fury up to 10.', 'It deals +2 damage for every Power gained, Guard stack lost and HP lost this fight.', `Take damage equal to 25% of your Max HP${x.c3n > 0 ? ` and lose ${x.c3n} Max HP permanently` : ''}.`]},
   ko_knockyou:  {name:'I Knock You Out', rarity:'legendary', cost:3, type:'skill', selfOnly:true, ax:{c3:'kodouble'}, up:{delayed:true}, upText:'Delayed',
     c3txt:() => ['Double your Power.']},
   ko_round1:    {name:'Round One K.O.', rarity:'legendary', cost:5, type:'skill', exhaust:true, ax:{needT:1, c3:'koround'}, up:{initiate:true}, upText:'Initiate',

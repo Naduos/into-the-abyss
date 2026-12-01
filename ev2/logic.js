@@ -85,7 +85,7 @@ const EV2_VOTES = {
     {id:'smash', icon:'smash', name:'Smash it', lines:['Fight the Crystal Giant (Armor 3).', 'Victory: 2 Rare gems, the heroes with the fewest gems first.']},
     {id:'leave', name:'Leave', lines:[], btn:true}]; },
   avalanche:() => [
-    {id:'dig', icon:'shovel', name:'Dig through', lines:[`All heroes lose ${evL([20, 25, 30, 35])}% max HP (never deadly).`, 'Nothing else happens.']},
+    {id:'dig', icon:'shovel', name:'Dig through', lines:[`All heroes take damage equal to ${evL([20, 25, 30, 35])}% of their max HP (never deadly).`, 'Nothing else happens.']},
     {id:'wait', icon:'wait', name:'Wait it out', lines:[`Every hero loses ${evL([30, 40, 50, 60])} gold (or all they have).`, 'You are ambushed while waiting: a fight with one extra enemy.']},
     {id:'long', icon:'road', name:'Take the long road', lines:['No path choice for the next 2 rooms: both are forced regular fights.', 'They still count as progress towards the boss.']}],
   mine:ev => [{id:'dig', off:ev.depth >= 5 ? 'Bottom reached' : ''}, {id:'take'}],
