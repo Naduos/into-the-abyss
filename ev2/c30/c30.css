@@ -409,7 +409,7 @@
 
 /* === Statusleiste (statusbar.js): feste Breite, max. 2 Reihen, +N-Chip === */
 .statuses{width:0;min-width:100%;box-sizing:border-box;padding:0 6px;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:4px 6px;position:relative;z-index:30}
-.unit.player .statuses,.unit.player .statuses:empty{height:48px;margin:-2px 0 2px}   /* Helden: fester Platz fuer 2 Reihen, Energie darunter, nichts springt */
+.unit.player .statuses,.unit.player .statuses:empty{height:46px;margin:7px 0 10px}   /* Helden: fester Platz fuer 2 Reihen, Energie darunter, nichts springt */
 .statuses .status{flex:none}
 .statuses .status.sb-deb{border-color:#d04a4a;background:rgba(150,24,36,.45)}
 .statuses .status.sb-hid{display:none}
