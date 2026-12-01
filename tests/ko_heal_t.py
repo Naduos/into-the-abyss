@@ -1,4 +1,4 @@
-# Knockout Champion: Counter Punch heilt 35 % des Schadens aufs Leben (Live = Fury-Tooltip-Vorschau). Aufruf: python3 tests/ko_heal_t.py [game.html]
+# Knockout Champion: Counter Punch heilt 10 % des Schadens aufs Leben (Live = Fury-Tooltip-Vorschau). Aufruf: python3 tests/ko_heal_t.py [game.html]
 import asyncio, sys, json
 sys.path.insert(0,'/tmp'); import r40
 from playwright.async_api import async_playwright

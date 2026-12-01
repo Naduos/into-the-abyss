@@ -187,6 +187,7 @@ R("""      if(t % 3 === 1) return {aegis:low ? 24 : 18, atk:'normal', dmg:8, cle
       if(t % 3 === 2) return {atk:'pierce', dmg:low ? 35 : 28, needsAegis:true, name:'Annihilation Beam'};""")
 
 # 30.11. abends: Knockout Champion neu (Counter Punch)
+R("""PUNCH_HEAL = 0.35,""", """PUNCH_HEAL = 0.10,""")   # 01.12.: Champion's Blood heilt 10 % statt 35 %
 R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""", """const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""")
 R("""    if(s.fury){ gainFury(h, s.fury); await checkPunch(h); }""", """    if(s.fury){ gainFury(h, s.fury, 'card'); }   // Counter Punch feuert nur zu Beginn/Ende des eigenen Zugs""")
 _n = s.count("gainFury(h, 1);"); assert _n == 2, _n
@@ -198,7 +199,8 @@ R("""    if(S.round === 1){ const pc = h.draw.findIndex(c => CARDS[c.key].punchC
 R("""    h.guardLock = false;                                               // Unbreakable Will+: endet mit dem nächsten eigenen Zug""",
   """    h.guardLock = !!(h.koLockR != null && S.round <= h.koLockR);       // Unbreakable Will+: endet mit dem nächsten eigenen Zug; Standing Strong: 2 Züge""")
 R("""    if(!t.guardLock && !S._thornHit){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }""",
-  """    if(!t.guardLock && !S._thornHit){ t.status.guard--; if(!t.status.guard) delete t.status.guard; if(t.spec === 'knockout') t.koGuardLost = (t.koGuardLost || 0) + 1; }""")
+  """    if(t.spec === 'knockout' && !S._thornHit) t.koGuardLost = (t.koGuardLost || 0) + 1;   // Last Resort zählt jeden Treffer in den Guard, auch wenn ein Buff (Standing Strong, Unbreakable Will) die Stacks hält
+    if(!t.guardLock && !S._thornHit){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }""")
 R("""  if(u.hero && u.spec === 'knockout' && inCombat() && !all.fury && (u.vanished || []).some(c => CARDS[c.key].punchCard)) all.fury = '0';""",
   """  if(u.hero && u.spec === 'knockout' && inCombat() && !all.fury) all.fury = '0';""")
 R("""    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> (+10% Max HP)${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${s.punchExtra ? ` +${s.punchExtra} more` : ''}${s.punchRepeats > 1 ? `, ${s.punchRepeats}×` : ''}.${s.punchLeech ? ` Heal ${s.punchLeech}/hit.` : ''}`);""",
@@ -495,7 +497,7 @@ R("""if(p.from === 'avatar' && c3AvWildN(h) > 0) m2SpiritFx(h, v, c3AvWildN(h));
 R("""    case 'm2pick': { if(h && h.m2pick) m2DoPick(h, a.v); return; }""", """    case 'm2pick': { if(h && h.m2pick) return m2DoPick(h, a.v); return; }""")
 # Counter Punch: Kartentext kürzer (passte nicht mehr auf die Karte)
 R("""    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${""",
-"""    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of both Max HP to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
+"""    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of your Max HP${s.punchEhp ? ` + <b class="up">${s.punchEhp}%</b> of its Max HP` : ''} to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
 R("""'Never drawn – it fires on its own. +1 Max HP per hit.');""", """'+1 Max HP per hit.');""")
 # 01.12.: einheitlich „Counter Punch“ statt altem Namen „Knockout Punch“ (gleiche Mechanik)
 R("""Your next Knockout Punch hits <b>${s.combo}</b>""", """Your next Counter Punch hits <b>${s.combo}</b>""")
