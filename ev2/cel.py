@@ -11,7 +11,7 @@ rep("  greatermend: `${MA.bg(CCOL, .35)}", """  twinstars: `${MA.bg('#4a4a9a', .
 
 # Mehrfach-Heilung: heilt wie ein Multihit mehrmals dieselbe Menge (im Wrath wird daraus über die Passive ein Multihit-Angriff)
 rep("    if(s.heal){ m2Heal(h, recipient, s.heal);",
-    "    if(s.heal){ const healN = !s.dmg && d.hits > 1 ? s.hits : 1; for(let r = 0; r < healN; r++){ if(r){ await sleep(280); if(recipient.dead) break; } m2Heal(h, recipient, s.heal); }")
+    "    if(s.heal){ const healN = !s.dmg && d.hits > 1 ? s.hits : 1; for(let r = 0; r < healN; r++){ if(r){ await sleep(280); if(recipient.dead) break; } m2Heal(h, recipient, r ? s.heal - (s.focusHeal || 0) : s.heal); }")
 rep("  if(s.heal) L.push(`Heal ${n(s.heal, d.heal)} HP.`);",
     "  if(s.heal) L.push(`Heal ${n(s.heal, d.heal)} HP${!s.dmg && d.hits > 1 ? (s.hits === 2 ? ' twice' : ` ${s.hits} times`) : ''}.`);")
 

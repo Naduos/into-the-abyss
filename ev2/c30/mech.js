@@ -1025,7 +1025,7 @@ try { const _rt = CARDS.sgrequiem.txt; CARDS.sgrequiem.txt = function(s, x, b){ 
 { const _ohc = onHeroClick; onHeroClick = function(t){ if(t && t.ally && S.selKind !== 'hero') return; return _ohc.apply(this, arguments); }; }
 /* Arcane Focus: Buff in der Statusleiste (Wert = Bonus auf die nächste Attacke/Skill) */
 SVG.arcaneFocusIcon = `<svg width="18" height="18" viewBox="0 0 54 54"><circle cx="27" cy="27" r="20" fill="#2a1a5a" stroke="#9ac8ff" stroke-width="3"/><circle cx="27" cy="27" r="11" fill="none" stroke="#e0b8ff" stroke-width="2.6"/><circle cx="27" cy="27" r="4" fill="#fff4c0"/><path d="M27 3 V13 M27 41 V51 M3 27 H13 M41 27 H51" stroke="#9ac8ff" stroke-width="3" stroke-linecap="round"/></svg>`;
-STATUS.arcaneFocus = {icon:'arcaneFocusIcon', tip:n => `Arcane Focus: your next Attack or Skill gains +${n} to its main effect (damage, Block or healing).`};
+STATUS.arcaneFocus = {icon:'arcaneFocusIcon', tip:n => `Arcane Focus: your next Attack or Skill gains +${n} to its main effect (damage, Block or healing). With several hits or heals, only the first one gets it.`};
 try { STATUS_LABEL.arcaneFocus = 'Arcane Focus'; } catch(e){}
 try { RADIUS_NO_KEYS.add('arcaneFocus'); } catch(e){}
 { const _uuF = updateUnit; updateUnit = function(u){ try { if(!PREVIEW && u && u.hero && u.status){ const f = u.m2 && u.m2.focus || 0; if(f > 0) u.status.arcaneFocus = f; else delete u.status.arcaneFocus; } } catch(e){} return _uuF.apply(this, arguments); }; }

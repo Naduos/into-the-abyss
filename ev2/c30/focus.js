@@ -17,7 +17,8 @@ function c3FocusTake(h, s, MX, M){
   let used = true;
   if(s.dmg) MX.focusDmg = v;
   else if(s.block) s.block += v; else if(s.blockAll) s.blockAll += v;
-  else if(s.heal) s.heal += v; else if(s.healAll) s.healAll += v;
+  else if(s.heal){ s.heal += v; if(!s.dmg && s.hits > 1) s.focusHeal = v; }   // Mehrfach-Heilung: Bonus nur beim 1. Tick (wie beim Schaden)
+  else if(s.healAll) s.healAll += v;
   else used = false;                                                    // Karte ohne Schaden/Block/Heilung: Fokus bleibt
   if(!used) return;
   if(s.dmg && !PREVIEW !== undefined){ let P = null; for(const q of Q) if(q.cr) P = c3CrAdd(P, q.cr); if(P) S._c3cc = c3CrAdd(c3CrAdd(null, S._c3cc), P); }
@@ -40,11 +41,11 @@ function c3FocusTake(h, s, MX, M){
 try { const _tp = STATUS.arcaneFocus.tip; STATUS.arcaneFocus.tip = function(n, u){
     const Q = u && u.m2 && u.m2.focusQ || [], more = Q.filter(q => q.n > 1);
     if(!more.length) return _tp.apply(this, arguments);
-    return `Focus: your next Attack or Skill gains +${n} to its main effect (damage, Block or healing).` + more.map(q => ` +${q.v} also for the ${q.n > 2 ? q.n - 1 + ' cards' : 'card'} after that.`).join(''); }; } catch(e){}
+    return `Focus: your next Attack or Skill gains +${n} to its main effect (damage, Block or healing). With several hits or heals, only the first one gets it.` + more.map(q => ` +${q.v} also for the ${q.n > 2 ? q.n - 1 + ' cards' : 'card'} after that.`).join(''); }; } catch(e){}
 /* ---------- neue Druiden-Karten ---------- */
 c3Add({
   c3_attune:{name:'Grove Attunement', rarity:'rare', cost:1, type:'skill', ax:{focus:5, focusAll:1}, up:{ax:{focus:2}}, upText:'+7',
-    c3txt:(s, x, b) => [`ALL heroes: the next Attack or Skill gains ${C3V(x, b, 'focus')} to its main effect (damage, Block or healing).`]},
+    c3txt:(s, x, b) => [`ALL heroes: the next Attack or Skill gains ${C3V(x, b, 'focus')} to its main effect (damage, Block or healing). With several hits or heals, only the first one gets it.`]},
   c3_primal:{name:'Primal Focus', rarity:'epic', cost:1, type:'skill', selfOnly:true, ax:{focus:8, focusN:2}, up:{ax:{focus:2}}, upText:'+10',
     c3txt:(s, x, b) => [`Your next 2 Attacks or Skills gain ${C3V(x, b, 'focus')} to their main effect (damage, Block or healing).`]},
 }, 'mage', 'druid');
