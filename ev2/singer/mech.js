@@ -137,7 +137,7 @@ async function sgTumult(h, nForced){
   if(nForced) n = nForced;
   else if(h.status.sgRiot){ const c = Math.ceil(g.cheer / 2), b = Math.ceil(g.boo / 2); g.cheer -= c; g.boo -= b; n = c + b; }
   else { n = g.cheer + g.boo; g.cheer = 0; g.boo = 0; }
-  g.last = {k:'tumult', n};
+  g.last = {k:'tumult', n}; sgCurtArm(h);
   if(!PREVIEW) updateUnit(h);
   sgSnd('sgtumult'); sgFx(() => sgTumultFx(h));
   sgFloat(h, `Tumult ×${n}!`, 'crit-f');
@@ -150,7 +150,7 @@ async function sgTumult(h, nForced){
   }
 }
 async function sgOvation(h){
-  sgS(h).last = {k:'ovation'};
+  sgS(h).last = {k:'ovation'}; sgCurtArm(h);
   sgSnd('sgovation'); sgFx(() => sgOvationFx(h));
   sgFloat(h, 'Ovation!', 'crit-f');
   for(const x of living()){
@@ -183,7 +183,7 @@ function sgReposition(order){
 }
 const sgUnremovable = e => !!(e.boss || e.elite || (S.special && (S.special.boss || S.special.parts)));
 async function sgShutdown(h){
-  sgS(h).last = {k:'shutdown'};
+  sgS(h).last = {k:'shutdown'}; sgCurtArm(h);
   sgSnd('sgshutdown'); sgFx(() => sgShutdownFx(h));
   sgFloat(h, 'Shutdown!', 'crit-f');
   await sleep(PREVIEW ? 0 : 360);
@@ -243,13 +243,13 @@ const _sgKFS = krFightStart;
 krFightStart = function(h){
   _sgKFS(h);
   if(!sgOn(h)) return;
-  h.sg = {cheer:0, boo:0, turnCheer:0, last:null, played:[], ear:{}};
+  h.sg = {cheer:0, boo:0, turnCheer:0, last:null, played:[], ear:{}}; delete h.sgCurt; delete h.sgCurtPend; delete h.sgNoArm;
   delete h.sgEnc; delete h.sgDuett; delete h.sgRising; h.sgDT = 0; h.sgViral = 0; h.sgLegUsed = false;
   if(h.spec === 'melody'){ const R = sgRun(h); h.sgMel = R.fav ? [R.fav] : []; h.sgChanged = false; sgMelSync(h); }
   if(h.spec === 'popidol'){ S.sgSpot = []; }
 };
 const _sgKFE = krFightEnd;
-krFightEnd = function(h){ _sgKFE(h); if(!sgOn(h)) return; delete h.sgEnc;
+krFightEnd = function(h){ _sgKFE(h); if(!sgOn(h)) return; delete h.sgEnc; delete h.sgCurt; delete h.sgCurtPend;
   for(const k of ['sgMelancholy', 'sgDrive', 'sgLament', 'sgSpotlight', 'sgOvation']) delete h.status[k];
   h.hand = (h.hand || []).filter(c => c.key !== 'sgchangemel'); h.draw = (h.draw || []).filter(c => c.key !== 'sgchangemel'); h.discard = (h.discard || []).filter(c => c.key !== 'sgchangemel'); h.vanished = (h.vanished || []).filter(c => c.key !== 'sgchangemel');
   for(const x of heroList()) delete x.status.sgSpotlight; S.sgSpot = []; };
@@ -260,6 +260,7 @@ krTurnStart = function(h){
   for(const c of h.hand || []) delete c.sgZero;
   if(h.status.sgDrawNext){ h.sgDrawBonus = h.status.sgDrawNext; delete h.status.sgDrawNext; } else h.sgDrawBonus = 0;
   if(!sgOn(h) || h.dead) return;
+  sgCurtGive(h);
   const g = sgS(h); g.turnCheer = 0;
   if(h.spec === 'dissrapper' && h.status.sgWorldTour){ const n = bcpm(h, 'sgWorldTour', h.status.sgWorldTour); g.cheer += n; g.boo += n; sgFloat(h, `World Tour +${n}/+${n}`, 'gold-f'); }
   if(h.spec === 'popidol'){
@@ -341,6 +342,7 @@ krPost = async function(h, c, s, d, K){
   if(h.dead) return;
   const x = s.ax || {}, tgt = K.sgTarget, rec = tgt && tgt.hero && !tgt.dead ? tgt : h, eT = tgt && !tgt.hero && !tgt.dead ? tgt : null;
   /* ---- allgemein / Melody ---- */
+  if(c.key === 'sgcurtain') (h.sgCurt = h.sgCurt || []).push({foil:!!c.foil, up:!!c.upgraded});   // Curtain Call: pro gespielter Karte ein Eintrag (Foil/Upgrade merken)
   if(x.sgChange){ sgChangeMelody(h, K.sgOpt, rec); }
   if(x.sgHeal){ if(sgHeadHeal(h, d) && eT){ sgStrike(h, eT, x.sgHeal); sgFx(() => sgNoteFx(h, eT, '#ffd24a')); } else sgHealOut(h, rec, x.sgHeal); }
   if(x.sgHealAll){ if(sgHeadHeal(h, d) && eT){ for(const e of alive().slice()) sgStrike(h, e, x.sgHealAll); } else living().forEach(u => sgHealOut(h, u, x.sgHealAll, true)); await sleep(PREVIEW ? 0 : 150); }
@@ -412,7 +414,7 @@ krPost = async function(h, c, s, d, K){
     if(x.sgFeature && rec){ for(const k of ['might', 'power']) if(rec.status[k]) applyStatus(rec, k, rec.status[k]); sgFx(() => sgHypeFx(h, rec)); }
     if(x.sgCancel && eT){ const D = sgEnemyDebuffKeys(eT).filter(k => k !== 'taunted' && k !== 'sgShut'); for(const e of alive()) if(e !== eT) D.forEach(k => applyStatus(e, k, eT.status[k])); sgFx(() => alive().forEach(e => e !== eT && sgDissFx(h, e))); }
     if(x.sgEncoreLast){ const L = sgS(h).last; if(!L) sgFloat(h, 'Nothing to repeat', 'status-f');
-      else if(L.k === 'tumult') await sgTumult(h, L.n); else if(L.k === 'ovation') await sgOvation(h); else await sgShutdown(h); }
+      else { h.sgNoArm = true; try { if(L.k === 'tumult') await sgTumult(h, L.n); else if(L.k === 'ovation') await sgOvation(h); else await sgShutdown(h); } finally { h.sgNoArm = false; } } }
     if(K.sgAdLibBoo) sgGain(h, 0, K.sgAdLibBoo);
     if(x.sgKillCheer && K.killed) sgGain(h, x.sgKillCheer, 0);
     if(K.sgSnap){ const dc = sgDiffCount(K.sgSnap); if(dc.cheer || dc.boo) sgGain(h, dc.cheer, dc.boo); }
@@ -593,5 +595,36 @@ krKeywords = function(c, s, d, add){
   if(x.sgEncoreLast) { add('Ovation'); add('Shutdown'); add('Tumult'); }
   if(s.buff && s.buff.key === 'sgPlatinum'){ add('Ovation'); add('Shutdown'); }
   if(s.buff && s.buff.key === 'sgRiot') add('Tumult');
+  if(s.buff && s.buff.key === 'sgCurtain'){ add('Ovation'); add('Shutdown'); add('Tumult'); }
   if(s.buff && s.buff.key === 'sgStagePres') add('Star Power');
 };
+
+/* ---------- Curtain Call (Diss Rapper, Legendary Power): nach Ovation/Shutdown/Tumult kommt im nächsten Zug ein Encore! auf die Hand ---------- */
+function sgCurtArm(h){ if(h.spec === 'dissrapper' && h.sgCurt && h.sgCurt.length && h.status.sgCurtain && !h.sgNoArm) h.sgCurtPend = (h.sgCurtPend || 0) + 1; }
+function sgCurtGive(h){
+  const P = h.sgCurtPend || 0; h.sgCurtPend = 0;
+  if(!P || !h.sgCurt || !h.sgCurt.length || !h.status.sgCurtain) return;
+  let n = 0;
+  for(let k = 0; k < P; k++) for(const e of h.sgCurt){
+    h.hand.push({...newCard('sgdencore'), sgGen:1, ...(e.up ? {upgraded:true} : {sgVan:1}), ...(e.foil ? {foil:true} : {})}); n++; }
+  if(n){ sgFloat(h, `+${n} Encore!`, 'gold-f'); try { histNote(`+${n > 1 ? n + ' ' : ''}Encore! to the hand (Curtain Call)`); } catch(e){} if(!PREVIEW) updateUnit(h); }
+}
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); if(c && c.sgVan) s.exhaust = true; return s; }; }   // erzeugtes Encore! ohne Upgrade: Vanish
+{ const _cd = cardDesc;
+  cardDesc = function(c){ let out = _cd.apply(this, arguments); const d = c && CARDS[c.key];
+    if(d && c.key === 'sgcurtain'){ const up = !!c.upgraded, K = w => `<span class="kwy">${w}</span>`, nm = c.foil ? '<b class="up">Foil</b> ' : '';
+      out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?( <b class="vanishkw">)/, (m, a1, a2) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add ${up || !c.foil ? 'an' : 'a'} ${up ? '<b class="up">upgraded</b> ' : ''}${nm}Encore! to your hand next turn${up ? ' <b class="up">without Vanish</b>' : ' (with ' + K('Vanish') + ')'}.${a2}`); }
+    return out; }; }
+{ const _sk = showKeywords;                                              // Vorschau der erzeugten Encore!-Karte (Foil/Upgrade/Vanish wie sie entsteht)
+  showKeywords = function(el, c){ _sk.apply(this, arguments);
+    try { if(!c || c.key !== 'sgcurtain' || PREVIEW || document.getElementById('kwPrev')) return;
+      const st = $('#stage'), sr = st.getBoundingClientRect(), k = stageScale(), r = el.getBoundingClientRect(), box = document.getElementById('kwPanel');
+      const pv = document.createElement('div'); pv.id = 'kwPrev'; pv.innerHTML = `<div class="kwpt">Creates: ${CARDS.sgdencore.name}</div>`;
+      pv.appendChild(makeCard({id:'pv-sgdencore', key:'sgdencore', gems:[], ...(c.upgraded ? {upgraded:true} : {sgVan:1}), ...(c.foil ? {foil:true} : {})}));
+      st.appendChild(pv);
+      const w = 250, right = (r.right - sr.left) / k + 20, left = (r.left - sr.left) / k - 150 - 20, toRight = right + 150 < 1270;
+      const bx = box && box.style.display !== 'none' ? parseFloat(box.style.left) : null;
+      const px = bx === null ? (toRight ? right : left) : toRight ? bx + (box.offsetWidth || w) + 10 : bx - 160;
+      pv.style.left = Math.max(6, Math.min(1120, px)) + 'px';
+      pv.style.top = Math.max(4, Math.min(720 - pv.offsetHeight - 4, (r.top - sr.top) / k - 30)) + 'px';
+    } catch(e){} }; }

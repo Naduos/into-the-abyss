@@ -114,7 +114,8 @@ sgAdd({
   sgcareerender:{name:'Career Ender', rarity:'epic', cost:3, type:'attack', dmg:14, ax:{sgCrit3:1, sgKillCheer:5}, up:{dmg:4}, upText:'18 damage',
     txt:() => [SGC(false, 'Crit if the target has 3 or more different debuffs.'), SGC(false, 'On kill: gain 5 Cheer.')]},
   sgcancel:     {name:'Cancel Culture', rarity:'epic', cost:3, type:'skill', ax:{needT:1, sgCancel:1}, up:{cost:-1}, upText:'Costs 2', txt:() => ['Copy all debuffs of the enemy to ALL other enemies.']},
-  sgdencore:    {name:'Encore!', rarity:'legendary', cost:3, type:'skill', exhaust:true, ax:{sgEncoreLast:1}, up:{cost:-1}, upText:'Costs 2', txt:() => ['Trigger the last Ovation, Shutdown or Tumult of this fight again.']},
+  sgdencore:    {name:'Encore!', rarity:'legendary', basic:true, token:true, noPool:true, cost:2, type:'skill', ax:{sgEncoreLast:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Trigger the last Ovation, Shutdown or Tumult of this fight again.']},
+  sgcurtain:    {name:'Curtain Call', rarity:'legendary', cost:2, type:'buff', buff:{key:'sgCurtain', n:1}, buffText:'After each Ovation, Shutdown or Tumult, add an Encore! with Vanish to your hand next turn.', up:{}, upText:'The Encore is upgraded and has no Vanish'},
   sggoat:       {name:'G.O.A.T.', rarity:'legendary', cost:4, type:'buff', buff:{key:'sgGoat', n:1}, buffText:'Your Choose cards always do both sides.', up:{cost:-1}, upText:'Costs 3'},
   sgworldtour:  {name:'World Tour', rarity:'legendary', cost:3, type:'buff', buff:{key:'sgWorldTour', n:2}, buffText:'Gain 2 Cheer and 2 Boo at the start of each of your turns.', up:{buffN:1}, upText:'3 Cheer and 3 Boo'},
 }, 'dissrapper');
@@ -190,6 +191,7 @@ Object.assign(STATUS, {
   sgPlatinum:  {icon:'sgPlatinumIcon', flag:true, tip:() => 'Platinum Record: Ovation and Shutdown need 7 stacks.'},
   sgRiot:      {icon:'sgRiotIcon', tip:n => `Riot Starter: Tumult hits deal +${n} damage and use up only half of your stacks.`},
   sgGoat:      {icon:'sgGoatIcon', flag:true, tip:() => 'G.O.A.T.: your Choose cards always do both sides.'},
+  sgCurtain:   {icon:'sgCurtainIcon', tip:n => `Curtain Call: after each Ovation, Shutdown or Tumult, ${n > 1 ? n + ' Encore! cards are' : 'an Encore! card is'} added to your hand next turn.`},
   sgWorldTour: {icon:'sgTourIcon', tip:n => `World Tour: gain ${n} Cheer and ${n} Boo at the start of each of your turns.`},
   sgShowGo:    {icon:'sgShowIcon', flag:true, tip:(n, u) => 'The Show Must Go On: no Cheer lost when hit; +' + (c3fx(u, 'sgShowGo') ? 2 : 1) + ' Cheer whenever an enemy hits you.'},
   sgStagePres: {icon:'sgStageIcon', flag:true, tip:() => 'Stage Presence: Star Power gives +1 damage per 2 Cheer.'},
@@ -201,10 +203,10 @@ Object.assign(STATUS, {
   sgSpotlight: {icon:'sgSpotIcon', flag:true, locked:true, tip:() => 'Spotlight: gets the Pop Idol\'s Star Power damage bonus. Hits on this hero give her 1 Cheer.'},
 });
 Object.assign(STATUS_LABEL, {sgMelancholy:'Melancholy', sgDrive:'Drive', sgLament:'Lament', sgMetro:'Metronome', sgSustain:'Sustain', sgPoly:'Polyphony', sgMagnum:'Magnum Opus', sgDrawNext:'Extra draw', sgOvation:'Ovation',
-  sgHypeTrain:'Hype Train', sgHaters:'Haters Gonna Hate', sgPlatinum:'Platinum Record', sgRiot:'Riot Starter', sgGoat:'G.O.A.T.', sgWorldTour:'World Tour', sgShowGo:'The Show Must Go On', sgStagePres:'Stage Presence',
+  sgHypeTrain:'Hype Train', sgHaters:'Haters Gonna Hate', sgPlatinum:'Platinum Record', sgRiot:'Riot Starter', sgGoat:'G.O.A.T.', sgWorldTour:'World Tour', sgCurtain:'Curtain Call', sgShowGo:'The Show Must Go On', sgStagePres:'Stage Presence',
   sgChart:'Chart Topper', sgPrism:'Prismatic Stage', sgSuperstar:'Superstar', sgLegends:'Legends Never Die', sgShut:'Shutdown', sgSpotlight:'Spotlight'});
 ['sgMelancholy', 'sgDrive', 'sgLament', 'sgShut', 'sgSpotlight'].forEach(k => LOCKED_BUFFS.add(k));
-try { ['sgMelancholy','sgDrive','sgLament','sgMetro','sgSustain','sgPoly','sgMagnum','sgHypeTrain','sgHaters','sgPlatinum','sgRiot','sgGoat','sgWorldTour','sgShowGo','sgStagePres','sgChart','sgPrism','sgSuperstar','sgLegends','sgSpotlight','sgOvation'].forEach(k => RADIUS_NO_BUFF.add(k)); } catch(e){}
+try { ['sgMelancholy','sgDrive','sgLament','sgMetro','sgSustain','sgPoly','sgMagnum','sgHypeTrain','sgHaters','sgPlatinum','sgRiot','sgGoat','sgWorldTour','sgCurtain','sgShowGo','sgStagePres','sgChart','sgPrism','sgSuperstar','sgLegends','sgSpotlight','sgOvation'].forEach(k => RADIUS_NO_BUFF.add(k)); } catch(e){}
 DEBUFF_SET.add('sgShut');
 /* ---------------- Glossar ---------------- */
 GLOSS_STATUS.push(
@@ -221,6 +223,7 @@ GLOSS_STATUS.push(
   ['sgOvationIcon', 'Ovation', '10 Cheer (Diss Rapper): every ally gains 30% of missing HP as Block, deals 50% more damage this round and gains 1 Energy.'],
   ['sgShutIcon', 'Shutdown', '10 Boo (Diss Rapper): ALL enemies get 3 Weak, their buffs are silenced until the end of their next turn (not Unremovable ones), and they are Repositioned.'],
   ['sgRiotIcon', 'Tumult', '5 Cheer and 5 Boo (Diss Rapper): all Cheer and Boo are used up. Each one lets a random other ally hit a random enemy for 4 damage (with that ally\'s buffs).'],
+  ['sgCurtainIcon', 'Curtain Call', 'Diss Rapper card: after each Ovation, Shutdown or Tumult, an Encore! card is added to your hand at the start of your next turn (once per Curtain Call played). Whatever triggers by playing Encore! itself does not count.'],
   ['sgEncoreIcon', 'Encore', 'Encore X (Pop Idol): after playing the card you may pay X Cheer to play it again right away for free. As often as your Cheer allows.'],
   ['sgSpotIcon', 'Spotlight', 'Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP. That hero gets her Star Power damage bonus; when an enemy hits it, she gains 1 Cheer.'],
   ['sgStunIcon', 'Stun', 'The enemy loses its next turn (like Corrupted Mind; CC immunity applies).'],
