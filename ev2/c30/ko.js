@@ -163,7 +163,7 @@ knockoutPunch = async function(h){                                      // Count
     for(const t of list){
       for(let k = 0; k < hits; k++){
         if(t.dead || h.dead) break;
-        let amount = s.punchDmg + (h.status.training || 0) + (h.status.might || 0) + Math.round(h.maxHp * KO_HP_PCT) + Math.round(t.maxHp * KO_EHP_PCT) + lastB;
+        let amount = s.punchDmg + (h.status.training || 0) + (h.status.strength || 0) + Math.round(h.maxHp * KO_HP_PCT) + Math.round(t.maxHp * KO_EHP_PCT) + lastB;
         if(s.punchRange) amount += h.status.maxRange ? s.punchRange : rand(0, s.punchRange);
         if(pw){ amount += pw * POWER_DMG; pw = 0; delete h.status.power; }
         amount += cashOwed(h, t);
@@ -192,33 +192,37 @@ knockoutPunch = async function(h){                                      // Count
   S.actor = prevActor; updateUnit(h);
   for(const e of S.enemies) if(e.boss && !e.dead) await checkBossPhase(e);
 };
-/* 01.12.: Heilungs-Vorschau im Fury-Tooltip – rechnet exakt wie knockoutPunch (Ziele, Buffs, Block, Overkill zählt nicht) */
-function koPunchHealPv(h, hiRoll){
-  const c = punchCardOf(h); if(!c || h.dead) return 0;
-  const s = stats(c), st = h.status, main = koTarget(h); if(!main) return 0;
+/* 01.12.: gemeinsame Vorschau des Counter Punch – rechnet exakt wie knockoutPunch (Ziele, Buffs, Block, Overkill zählt nicht).
+   Genutzt vom Fury-Tooltip (Schaden + Heilung); der Gegner-Chip (kopv.js) spielt den echten Schlag in PREVIEW ab – beide müssen gleich sein. */
+function koPunchPlan(h, hiRoll){
+  const P = {heal:0, toHp:0, leech:0, byT:new Map(), list:[], hits:0, reps:1, times:1};
+  const c = punchCardOf(h); if(!c || h.dead) return P;
+  const s = stats(c), st = h.status, main = koTarget(h); if(!main) return P;
   const A = alive(), i = A.indexOf(main), aoe = !!(st.koDown || st.koAoe || h.koLast), splash = !aoe && !!st.koSplash;
   let list = aoe ? A.slice() : [main]; const half = new Set();
   if(splash) [A[i - 1], A[i + 1]].filter(Boolean).forEach(e => { list.push(e); half.add(e); });
   if(!aoe && (s.punchExtra || st.reach)) list.push(...A.filter(e => !list.includes(e)).sort((a, b) => Math.abs(A.indexOf(a) - i) - Math.abs(A.indexOf(b) - i)).slice(0, (s.punchExtra || 0) + (st.reach || 0)));
   const hits = (s.punchHits || 1) + (st.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1);
+  Object.assign(P, {list, hits, reps, times});
   const over = h.koOver ? Math.max(0, (st.fury || 0) - FURY_NEED) * 0.10 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h);
   const V = new Map(S.enemies.map(e => [e, {hp:Math.max(0, e.hp), block:e.block || 0, aegis:e.status.aegis || 0}])), owed = new Set();
-  let maxHp = h.maxHp, pw = st.power || 0, toHp = 0, leech = 0;
+  let maxHp = h.maxHp, pw = st.power || 0;
   const hit = (t, a) => { const v = V.get(t); if(!v || v.hp <= 0) return;
     if(t.status.bulwark) a = Math.round(a * (1 - t.status.bulwark / 100));
     if(t.status.vulnerable) a = Math.round(a * VULN_MULT);
     if((t.status.dream || 0) >= 7) a = Math.floor(a * 1.25);
     if(t.passive && t.passive.armor) a = Math.max(0, a - t.passive.armor);
     if(t.status.intangible) a = Math.min(a, 1);
+    const R = P.byT.get(t) || {hp:0, hits:[]}; P.byT.set(t, R); R.hits.push(a);
     if(!h.koFeint){ const ab = Math.min(v.aegis, a); v.aegis -= ab; a -= ab; const b = Math.min(v.block, a); v.block -= b; a -= b; }
-    if(s.punchLeech && a > 0 && leech < s.punchLeechCap) leech += Math.min(s.punchLeech, s.punchLeechCap - leech);   // Vampir-Edelstein
-    toHp += Math.min(a, v.hp); v.hp -= Math.min(a, v.hp); maxHp += v.hp <= 0 ? 2 : 1; };   // +1 Max HP pro Treffer, +1 pro Kill
+    if(s.punchLeech && a > 0 && P.leech < s.punchLeechCap) P.leech += Math.min(s.punchLeech, s.punchLeechCap - P.leech);   // Vampir-Edelstein
+    const d = Math.min(a, v.hp); R.hp += d; P.toHp += d; v.hp -= d; maxHp += v.hp <= 0 ? 2 : 1; };   // +1 Max HP pro Treffer, +1 pro Kill
   const nextT = d => { const j = S.enemies.indexOf(d); for(const e of S.enemies.slice(j + 1).concat(S.enemies.slice(0, j).reverse())) if(!e.dead && V.get(e).hp > 0) return e; return null; };
   for(let r = 0; r < reps; r++){
     const first = [];
     for(const t of list) for(let k = 0; k < hits; k++){
       if(V.get(t).hp <= 0) break;
-      let a = s.punchDmg + (st.training || 0) + (st.might || 0) + Math.round(maxHp * KO_HP_PCT) + Math.round(t.maxHp * KO_EHP_PCT) + lastB;
+      let a = s.punchDmg + (st.training || 0) + (st.strength || 0) + Math.round(maxHp * KO_HP_PCT) + Math.round(t.maxHp * KO_EHP_PCT) + lastB;
       if(s.punchRange) a += (st.maxRange || hiRoll) ? s.punchRange : 0;
       if(pw){ a += pw * POWER_DMG; pw = 0; }
       if(!owed.has(t)){ owed.add(t); a += t.status.owed || 0; }
@@ -230,12 +234,51 @@ function koPunchHealPv(h, hiRoll){
     }
     for(let x = 1; x < times; x++) for(const f of first){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, f.a); }
   }
-  return Math.floor(toHp * PUNCH_HEAL) + leech;
+  P.heal = Math.floor(P.toHp * PUNCH_HEAL) + P.leech;
+  return P;
 }
-{ const _ft = furyTipHTML; furyTipHTML = function(h){
-    const r = _ft.apply(this, arguments); if(!r || !h || h.spec !== 'knockout') return r;
-    try { const lo = koPunchHealPv(h, false), hi = koPunchHealPv(h, true), v = lo === hi ? `${lo}` : `${lo}–${hi}`;
-      return r.replace(/<div class="ftheal">[\s\S]*?<\/div>/, `<div class="ftheal">Heals <b>${v} HP</b> <span>(35% of the damage dealt to HP${stats(punchCardOf(h)).punchLeech ? ' + Vampire' : ''}, +1 Max HP per hit)</span></div>`); } catch(e){ return r; } }; }
+const koPunchHealPv = (h, hiRoll) => koPunchPlan(h, hiRoll).heal;
+/* Fury-Tooltip neu: alle Zahlen aus koPunchPlan (vorher alte Formel: Strength fehlte im Schlag, Ziel-Max-HP fehlte im Tooltip) */
+furyTipHTML = function(h){
+  const c = punchCardOf(h); if(!c) return '';
+  const s = stats(c), st = h.status, fury = st.fury || 0, L = [];
+  const lo = koPunchPlan(h, false), hi = koPunchPlan(h, true), rng = (a, b) => a === b ? `${a}` : `${a}–${b}`;
+  const main = lo.list[0], hits = lo.hits || ((s.punchHits || 1) + (st.combo || 0));
+  L.push(`Card: <b>${rng(s.punchDmg, s.punchDmg + (s.punchRange || 0))}</b> damage${s.punchHits > 1 ? ` × ${s.punchHits}` : ''}${c.upgraded || isFoil(c) || c.gems.length ? ' <i>(upgrades & gems included)</i>' : ''}`);
+  L.push(`10% of your Max HP (${h.maxHp}): <b>+${Math.round(h.maxHp * KO_HP_PCT)}</b> per hit`);
+  if(main) L.push(`10% of the target's Max HP (${main.maxHp}): <b>+${Math.round(main.maxHp * KO_EHP_PCT)}</b> per hit`);
+  if(st.training) L.push(`Training: <b>+${st.training}</b> per hit`);
+  if(st.strength) L.push(`Strength: <b>+${st.strength}</b> per hit`);
+  if(st.power) L.push(`Wind-Up: <b>+${st.power * POWER_DMG}</b> on the first hit (used up)`);
+  if(h.koLast) L.push(`Last Resort: <b>+${koLastBonus(h)}</b> per hit, hits every enemy`);
+  if(h.koAM) L.push('All Mighty: <b>double</b> damage');
+  if(h.koOver) L.push(`Overcharge: <b>+${Math.max(0, fury - FURY_NEED) * 10}%</b> damage`);
+  if(st.combo) L.push(`Combo: <b>+${st.combo}</b> hit${st.combo > 1 ? 's' : ''}`);
+  if(st.reach) L.push(`Reach: <b>+${st.reach}</b> enem${st.reach > 1 ? 'ies' : 'y'}`);
+  if(s.punchExtra) L.push(`Gems: <b>+${s.punchExtra}</b> enem${s.punchExtra > 1 ? 'ies' : 'y'}`);
+  if((h.koTimes || 1) > 1) L.push(`Repeats: the punch lands <b>${h.koTimes}×</b>`);
+  if(lo.reps > 1) L.push(`Thousand Cuts: the whole punch fires <b>${lo.reps}×</b>`);
+  if(h.koFeint) L.push('Feint: ignores Block');
+  if(s.punchLeech) L.push(`Vampire: heal <b>${s.punchLeech}</b> per hit (max ${s.punchLeechCap})`);
+  if(s.punchRange) L.push(st.maxRange ? `Overload: lightning always at its maximum (+${s.punchRange})` : `Lightning: <b>+0–${s.punchRange}</b> per hit`);
+  for(const [k, n] of [['poison', s.punchFx.poison], ['burn', s.punchFx.burn], ['weak', s.punchFx.weak], ['vulnerable', s.punchFx.vuln], ['ice', s.punchFx.ice]]) if(n) L.push(`Applies <b>${n}</b> ${STATUS_LABEL[k]} per hit`);
+  if(st.weak) L.push(`<span class="ftneg">Weak: damage reduced</span>`);
+  const T = [...lo.byT.keys()];
+  const next = T.length ? T.map(t => { const a = lo.byT.get(t), b = hi.byT.get(t) || a, ph = a.hits.length > 1 ? ` <span>(${a.hits.length} hits)</span>` : '';
+      return `<b>${rng(a.hp, b.hp)}</b> damage to ${t.name}${ph}`; }).join(', ') : 'no target';
+  return `<div class="ftip"><div class="ftcard">${makeCard(c).outerHTML}</div><div class="fttxt">
+    <b>Fury ${fury}/${FURY_NEED}</b><span>Every hit taken gives 1 Fury. At ${FURY_NEED} Fury the Counter Punch fires at the start or end of your turn${fury >= 2 * FURY_NEED ? ` – <b>${Math.floor(fury / FURY_NEED)} punches</b> ready!` : '.'}</span>
+    <div class="ftnext">Next Counter Punch: ${next}</div>
+    <ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>
+    <div class="ftheal">Heals <b>${rng(lo.heal, hi.heal)} HP</b> <span>(35% of the damage dealt to HP${s.punchLeech ? ' + Vampire' : ''}, +1 Max HP per hit)</span></div>
+    <span class="ftsm">${alive().some(e => e.status.mark) ? 'Marks on the target add +1% each. ' : ''}Block on the target absorbs damage and does not heal.</span></div></div>`;
+};
+/* 01.12.: Name „Counter Punch“ auch in Verlauf, Status-Tooltips und Bell-Edelstein */
+checkPunch = async function(h){ const hi = histBegin(h, 'Counter Punch', true); try { return await checkPunchInner(h); } finally { histEnd(hi); } };
+STATUS.combo.tip = n => `Combo: the next Counter Punch hits ${n} more time${n > 1 ? 's' : ''}.`;
+STATUS.reach.tip = n => `Reach: the next Counter Punch hits ${n} more enem${n > 1 ? 'ies' : 'y'}.`;
+STATUS.training.tip = n => `Training (buff): your Counter Punch deals +${n} damage per hit.`;
+GEM_TYPES.bellgem.fx = () => 'Counter Punch only: +1 hit';
 checkPunchInner = async function(h){
   while(!h.dead && h.spec === 'knockout' && (h.status.fury || 0) >= FURY_NEED && alive().length){
     if(h.koDelayR != null){ const ok = S._koEnd ? S.round >= h.koDelayR + 1 : S.round >= h.koDelayR + 2; if(!ok) break; h.koDelayR = null; }
