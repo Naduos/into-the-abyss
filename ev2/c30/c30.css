@@ -396,3 +396,7 @@
 
 /* Counter-Punch-Chip und Kartenvorschau gestapelt: Punch oberhalb der Kartenvorschau */
 .unit.enemy:has(.dmgprev) .incoming.c3punchpv{bottom:auto;top:-58px;z-index:39}
+
+/* Starlight Constellation: Zaehler x/N lesbar, Platz fuer das Nachbarsymbol */
+.status.s-constel{margin-right:12px}
+.status.s-constel span{right:-14px;font-size:12px;color:#ffe9a8}

@@ -6656,7 +6656,7 @@ const m2Spirit = h => h && h.spec === 'druid' && h.m2 ? h.m2.spirit : null;
 const m2Wrath = h => !!(h && h.spec === 'celestial' && h.m2 && h.m2.wrath);
 function m2FightStart(h){
   for(const k of ['m2hot','m2later','m2dot']) h[k] = [];
-  h.m2dr = null; h.m2tick = 0; h.m2inf = 0; h.m2immUsed = 0; h.m2constel = 0; h.m2dbs = []; h.m2full = h.hp >= h.maxHp;
+  h.m2dr = null; h.m2tick = 0; h.m2inf = 0; h.m2immUsed = 0; h.m2constel = 0; h.m2cbase = 0; h.m2dbs = []; h.m2full = h.hp >= h.maxHp;
   delete h.m2pick;
   if(clsOf(h.id) !== 'mage') return;
   h.m2 = {els:{}, lq:[], bond:{}, conduit:0, heals:0, wrath:0, haloThr:3, lcount:0, spirit:null};
@@ -6999,7 +6999,7 @@ async function m2Post(h, c, s, d, MX, target, recipient){
   if(x.promise) applyStatus(recipient, 'promise', x.promise);
   if(x.halo) m2OpenPick(h, 'halo', 'card');
   if(x.reforge && M){ M.haloThr = 3; m2LeaveWrath(h); floatText(h, 'Halo reforged', 'heal-f'); }
-  if(x.constel){ recipient.m2constel = x.constel; recipient.status.constel = 8; updateUnit(recipient); }
+  if(x.constel){ const had = recipient.m2constel > 0; recipient.m2constel = had ? Math.min(recipient.m2constel, x.constel) : x.constel; if(!had) recipient.m2cbase = recipient.m2tick || 0; recipient.status.constel = (recipient.status.constel || 0) + 8; updateUnit(recipient); }
   if(x.enterWrath && h.spec === 'celestial') m2EnterWrath(h);
   if(x.wings){ recipient.status.wings = Math.max(recipient.status.wings || 0, x.wings); updateUnit(recipient); }
   if(x.dbBlock){ applyStatus(recipient, 'dbBlock', x.dbBlock); recipient.m2dbUntil = (S.round || 1) + 1; }
@@ -7039,7 +7039,7 @@ function m2TeamTurnStart(){
       const by = S.heroes[q.by] && !S.heroes[q.by].dead ? S.heroes[q.by] : null;
       let v = q.n || Math.round(t.maxHp * q.pct / 100);
       t.m2tick = (t.m2tick || 0) + 1;
-      if(t.m2constel && t.m2tick % t.m2constel === 0) v += 8;            // Starlight Constellation
+      if(t.m2constel && (t.m2tick - (t.m2cbase || 0)) % t.m2constel === 0) v += (t.status.constel || 8);            // Starlight Constellation
       if(t.status.bened && t.m2tick % 2 === 0) v += Math.round(t.maxHp * t.status.bened / 100);
       if(t.status.hymn){ if(t.hp >= t.maxHp) applyStatus(t, 'empower', t.status.hymn); else v += t.status.hymn; delete t.status.hymn; }
       floatText(t, 'Heal over time', 'heal-f');
