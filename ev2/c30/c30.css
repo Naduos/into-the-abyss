@@ -406,3 +406,25 @@
 
 /* 01.12.: Karten im Tooltip (z. B. Fury-Tooltip) – Zahlen im Kartentext inline wie auf der echten Karte (#tip b machte sie zu eigenen Zeilen -> Überlauf) */
 #tip .card .cdesc b{display:inline;font:inherit;font-weight:800;margin:0;color:#ffe08a}
+
+/* === Statusleiste (statusbar.js): feste Breite, max. 2 Reihen, +N-Chip === */
+.statuses{width:0;min-width:100%;box-sizing:border-box;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:3px 4px;position:relative;z-index:30}
+.statuses .status{flex:none}
+.statuses .status.sb-deb{border-color:#d04a4a;background:rgba(150,24,36,.45)}
+.statuses .status.sb-hid{display:none}
+.statuses.sb2{gap:2px 3px}
+.statuses.sb2 .status:not(.s-constel){width:20px;height:18px}
+.statuses.sb2 .status>svg{max-width:100%;max-height:100%}
+.statuses.sb2 .status span{font-size:10px;right:-3px;bottom:-4px}
+.sb-chip{flex:none;min-width:20px;height:18px;padding:0 4px;box-sizing:border-box;border-radius:6px;background:#2a2233;border:1px solid #c8a030;color:#ffe08a;font:800 11px/16px Inter,system-ui,sans-serif;text-align:center;cursor:pointer}
+.sb-chip:hover{background:#3a2e48}
+#sbPanel{position:fixed;z-index:1001;max-width:300px;max-height:70vh;overflow-y:auto;padding:8px 10px;border-radius:10px;opacity:0;pointer-events:none;background:rgba(16,12,22,.96);border:1px solid #6b5a3a;box-shadow:0 8px 24px rgba(0,0,0,.6);color:#e8dcf0;font:13px/1.4 Inter,system-ui,sans-serif}
+#sbPanel.show{opacity:1;pointer-events:auto}
+#sbPanel .sbp-row{display:flex;gap:8px;align-items:flex-start;padding:4px 0}
+#sbPanel .sbp-row+.sbp-row{border-top:1px solid rgba(255,255,255,.08)}
+#sbPanel .sbp-ic{flex:none;width:24px;height:22px;margin-top:2px}
+#sbPanel .sbp-ic>svg{max-width:100%;max-height:100%}
+#sbPanel .sbp-h{display:flex;justify-content:space-between;gap:10px}
+#sbPanel .sbp-h b{font-family:Cinzel,serif;color:#ffcf6a;font-size:13px}
+#sbPanel .sbp-h em{font-style:normal;font-weight:800;color:#fff3c0}
+#sbPanel .sbp-d{font-size:12px;color:#c8bcd4}

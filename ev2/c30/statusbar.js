@@ -1,0 +1,84 @@
+/* ---------- Statusleiste: feste Breite, max. 2 Reihen, "+N"-Chip mit Panel (Held und Gegner) ---------- */
+/* Reihenfolge: Debuffs zuerst, wichtige aktive Buffs, Rest (unbekannt = Mitte), feste/passive Buffs zuletzt. Je kleiner, desto weiter vorn. */
+const SB_PRIO = {wrath:10, fury:11, rage:11, bloodrage:11, endlessfury:11, avatarRage:11, strength:12, power:12, empower:12, critBuff:12, momentum:13, combo:13,
+  armor:14, guard:14, fortify:14, bulwark:14, aegis:14, toughen:14, flameArmor:15, frostArmor:15, staticArmor:15, thornArmor:15, thorns:15, enduring:15, taunt:16, hot:16, constel:16, immortal:16, wings:16, venomEdge:16};
+function sbPrio(u, k){
+  const deb = new Set([...DEBUFF_SET, ...(u && u.hero ? HERO_DEBUFF_KEYS : ENEMY_DEBUFFS)]);
+  if(deb.has(k)) return 0;
+  if(u && u.passive && u.passive[k] && !(u.status && u.status[k])) return 90;     // dauerhaftes Passiv
+  if(u && isLockedBuff(u, k)) return 85;                                          // feste Mechanik
+  return SB_PRIO[k] !== undefined ? SB_PRIO[k] : 50;
+}
+{ const _sh = statusHTML;
+  statusHTML = function(u){
+    const html = _sh.apply(this, arguments);
+    if(!html) return html;
+    const t = document.createElement('template'); t.innerHTML = html;
+    const its = [...t.content.querySelectorAll('.status')];
+    if(!its.length) return html;
+    const rec = its.map((el, i) => { const m = /(?:^|\s)s-([\w]+)/.exec(el.className), k = m ? m[1] : ''; return {el, k, i, p: sbPrio(u, k)}; });
+    rec.sort((a, b) => a.p - b.p || a.i - b.i);
+    return rec.map(r => { r.el.dataset.st = r.k; if(r.p === 0) r.el.classList.add('sb-deb'); return r.el.outerHTML; }).join('');
+  }; }
+function sbFit(u){
+  const sb = u && u.el && u.el.querySelector && u.el.querySelector('.statuses'); if(!sb) return;
+  const first = sb.firstElementChild, W = sb.clientWidth;
+  if(sb._fk === sb._h + '|' + W && sb._ff === first) return;
+  sb.querySelectorAll('.sb-chip').forEach(c => c.remove());
+  const its = [...sb.querySelectorAll('.status')];
+  its.forEach(i => i.classList.remove('sb-hid'));
+  sb.classList.remove('sb2');
+  if(!its.length || !W){ sb._fk = null; return; }
+  const rowOf = el => Math.round((el.offsetTop - its[0].offsetTop) / Math.max(1, its[0].offsetHeight));
+  const rows = () => its.filter(i => !i.classList.contains('sb-hid')).reduce((m, i) => Math.max(m, rowOf(i)), 0);
+  if(rows() > 0){
+    sb.classList.add('sb2');
+    if(rows() > 1){
+      let k = its.findIndex(i => rowOf(i) > 1);
+      const chip = document.createElement('div'); chip.className = 'sb-chip'; chip._u = u; sb.appendChild(chip);
+      for(; k > 0; k--){
+        its.forEach((i, j) => i.classList.toggle('sb-hid', j >= k));
+        chip.textContent = '+' + (its.length - k);
+        if(rowOf(chip) <= 1) break;
+      }
+    }
+  }
+  sb._fk = sb._h + '|' + W; sb._ff = sb.firstElementChild;
+  if(sb._open) sbPanelOpen(sb.querySelector('.sb-chip'));
+}
+{ const _uuS = updateUnit; updateUnit = function(u){ const r = _uuS.apply(this, arguments); try { if(!PREVIEW && u && u.el) sbFit(u); } catch(e){} return r; }; }
+addEventListener('resize', () => { try { document.querySelectorAll('.statuses').forEach(sb => { sb._fk = null; }); [...(S.heroes ? Object.values(S.heroes) : []), ...(S.enemies || [])].forEach(u => sbFit(u)); } catch(e){} });
+
+/* Panel mit allen Status (Symbol, Name, Wert, Kurzbeschreibung) */
+const sbPanel = document.createElement('div'); sbPanel.id = 'sbPanel'; document.body.appendChild(sbPanel);
+let sbChip = null, sbTimer = null;
+function sbPanelOpen(chip){
+  if(!chip || !chip.isConnected){ sbPanelClose(); return; }
+  const sb = chip.parentNode; sb._open = true; sbChip = chip;
+  const rows = [...sb.querySelectorAll('.status')].map(el => {
+    const tip = el.dataset.tip || '', i = tip.indexOf(':'), nm = i > 0 && i < 40 ? tip.slice(0, i).trim() : (el.dataset.st || ''), ds = i > 0 && i < 40 ? tip.slice(i + 1).trim() : tip;
+    const v = el.querySelector(':scope > span'), tl = el.querySelector('.st-t'), ic = el.cloneNode(true);
+    ic.removeAttribute('data-tip'); ic.className = 'status sbp-ic' + (el.classList.contains('sb-deb') ? ' sb-deb' : ''); ic.querySelectorAll('span,.st-t,.st-lock').forEach(x => x.remove());
+    const row = document.createElement('div'); row.className = 'sbp-row';
+    const h = document.createElement('div'); h.className = 'sbp-h';
+    const b = document.createElement('b'); b.textContent = nm.charAt(0).toUpperCase() + nm.slice(1);
+    const val = document.createElement('em'); val.textContent = [v ? v.textContent : '', tl ? `(${tl.textContent} turns)` : ''].filter(Boolean).join(' ');
+    h.append(b, val);
+    const d = document.createElement('div'); d.className = 'sbp-d'; d.textContent = ds.charAt(0).toUpperCase() + ds.slice(1);
+    const tx = document.createElement('div'); tx.className = 'sbp-t'; tx.append(h, d);
+    row.append(ic, tx); return row;
+  });
+  sbPanel.replaceChildren(...rows); sbPanel.classList.add('show');
+  hideTip();
+  const r = chip.getBoundingClientRect(), t = sbPanel.getBoundingClientRect();
+  let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8;
+  if(y < 6){                                                                         // passt nicht darüber: neben die Einheit setzen, Chip bleibt frei
+    const u = sb.getBoundingClientRect(); x = u.right + 8; if(x + t.width > innerWidth - 6) x = u.left - t.width - 8;
+    y = Math.min(innerHeight - t.height - 6, r.top + r.height / 2 - t.height / 2);
+  }
+  sbPanel.style.left = Math.max(6, Math.min(innerWidth - t.width - 6, x)) + 'px'; sbPanel.style.top = Math.max(6, y) + 'px';
+}
+function sbPanelClose(){ sbPanel.classList.remove('show'); document.querySelectorAll('.statuses').forEach(s => { s._open = false; }); sbChip = null; }
+document.addEventListener('mouseover', ev => { const c = ev.target.closest && ev.target.closest('.sb-chip'); clearTimeout(sbTimer); if(c){ if(c !== sbChip) sbPanelOpen(c); } else if(sbChip && !(ev.target.closest && ev.target.closest('#sbPanel'))) sbTimer = setTimeout(sbPanelClose, 120); });
+document.addEventListener('click', ev => { const c = ev.target.closest && ev.target.closest('.sb-chip'); if(c){ ev.stopPropagation(); if(sbChip === c && sbPanel.classList.contains('show') && c._clk){ c._clk = false; sbPanelClose(); } else { sbPanelOpen(c); c._clk = true; } } else if(!(ev.target.closest && ev.target.closest('#sbPanel'))) sbPanelClose(); }, true);
+document.addEventListener('scroll', e => { if(!(e.target && e.target.closest && e.target.closest('#sbPanel'))) sbPanelClose(); }, true);
