@@ -44,8 +44,8 @@ function dawnSweep(){
     _dp.apply(this, arguments);
     const N = s && s.ax && s.ax.gemHot; if(!N) return;
     if(s.wrathConv){ const h = heroOfCard(c), v = h ? celWrathMul(h, N) : N;
-      L.push(`<span class="dawnln">Dawn: ${s.aoe ? 'Each enemy hit gets' : 'Apply'} Radiant Burn <b>${v}</b> for <b>2</b> turns.</span>`); }
-    else L.push(`<span class="dawnln">Dawn: ${s.healAll || (!s.dmg && s.extra > 0) ? 'Each healed hero heals' : 'Heal'} <b>${N}</b> at the start of the next <b>2</b> turns.</span>`);
+      L.push(`<span class="dawnln">Dawn: Radiant Burn <b>${v}</b> for <b>2</b> turns.</span>`); }
+    else L.push(`<span class="dawnln">Dawn: Heal <b>${N}</b> for <b>2</b> turns.</span>`);
   }; }
 /* Hinweis im Edelstein-Tooltip */
 { const _gf = gemFx; gemFx = function(g){ const r = _gf.apply(this, arguments); return g && !g.rune && g.type === 'dawngem' && typeof r === 'string' ? r + ' (heal cards only)' : r; }; }

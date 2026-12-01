@@ -18,8 +18,8 @@ KW_TERMS['Radiant Burn'] = ['Radiant Burn'];
     try { if(s.ax && s.ax.bened && d.char === 'mage' && S && S.heroes && inCombat()){ const h = m2Mage(c); if(celWrathOn(h) && h.m2 && h.m2.wrath){ s.wrathConv = true; s.ax = {...s.ax, needT:1, benedWrath:1}; } } } catch(e){}
     return r; }; }
 CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
-  ? [`<b class="buffline">Until the end of the fight:</b> Benediction Burn deals <b>${x.bened}%</b> of the enemy's max HP each enemy turn, <b>+${x.bened}%</b> every 2nd turn.`]
-  : [`<b class="buffline">Until the end of the fight:</b> heal it <b>${x.bened}%</b> max HP each turn; every 2nd heal-over-time tick on it <b>+${x.bened}%</b>. Reaching full HP: its next attack <b>+${x.bened > 5 ? 8 : 5}</b> damage.`];
+  ? [`<b class="buffline">Until the end of the fight:</b> Benediction Burn <b>${x.bened}%</b> of enemy max HP each turn, <b>+${x.bened}%</b> every 2nd turn.`]
+  : [`<b class="buffline">Until the end of the fight:</b> heal the hero <b>${x.bened}%</b> max HP each turn, <b>+${x.bened}%</b> every 2nd tick. At full HP: next attack <b>+${x.bened > 5 ? 8 : 5}</b> damage.`];
 { const _mk = m2Keywords; m2Keywords = function(c, s, d, add){
     const x = s.ax || {}, wr = s.wrathConv && x.benedWrath;
     return _mk.call(this, c, s, d, wr ? n => { if(n !== 'Heal over Time') add(n); } : add), wr && add('Benediction Burn'); }; }
