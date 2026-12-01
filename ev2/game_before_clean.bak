@@ -510,6 +510,7 @@ body:not(.godot) .gdonly{display:none}
 #playerSide .unit.player.dead[data-death="ooze"] .sprite>svg{animation:dMelt 1.8s ease-in forwards}
 #playerSide .unit.player.dead[data-death="puddle"] .sprite>svg{animation:dSink 1.6s ease-in forwards}
 #playerSide .unit.player.dead[data-death="iceblock"] .deathprop,#playerSide .unit.player.dead[data-death="stool"] .deathprop.dp-f{animation-delay:.2s}
+#playerSide .unit.player.dead[data-death="stool"] .deathprop.dp-b{z-index:0;animation-delay:0s;animation-duration:.3s}#playerSide .unit.player.dead[data-death="stool"] .sprite>svg{position:relative;z-index:1}#playerSide .unit.player.dead[data-death="stool"] .deathprop.dp-f{z-index:2;animation-delay:.8s;animation-duration:.4s}
 .uname .who{display:block;font-family:Inter;font-size:11px;font-weight:700;color:#9a90a8;margin-top:1px;opacity:.9}.uname .who:empty{display:none}
 .heroTargeting .unit.player:not(.dead){cursor:crosshair}
 .heroTargeting .unit.player:not(.dead) .sprite{filter:drop-shadow(0 0 6px rgba(90,255,140,.6))}
@@ -9082,8 +9083,8 @@ const DEATH_PROPS = {
   fall: {b:`<ellipse cx="75" cy="168" rx="62" ry="7" fill="#000" opacity=".35"/>`, f:''},
   heavy: {b:`<ellipse cx="75" cy="168" rx="66" ry="8" fill="#000" opacity=".4"/><g transform="translate(18 120) rotate(-24)"><rect x="-3" y="0" width="6" height="52" rx="2" fill="#6a4a2a"/><path d="M-3 4 Q-30 -6 -26 22 Q-12 14 -3 18Z" fill="#b8bcc8" stroke="#555" stroke-width="1.5"/></g>`,
     f:`<g fill="#a89070" opacity="0">${[20, 50, 100, 130].map((x, i) => `<circle cx="${x}" cy="160" r="${6 + i % 2 * 3}"/>`).join('')}<animate attributeName="opacity" values="0;.7;0" dur="1.2s" begin=".5s" fill="freeze"/></g>`},
-  stool: {b:`<ellipse cx="75" cy="169" rx="40" ry="5" fill="#000" opacity=".35"/>`,
-    f:`<g><rect x="47" y="132" width="56" height="9" rx="4" fill="#8a5a32" stroke="#4a2e18" stroke-width="2"/><path d="M53 141 L47 168 M97 141 L103 168 M75 141 L75 168" stroke="#5a3a20" stroke-width="5" stroke-linecap="round"/><path d="M50 156 H100" stroke="#5a3a20" stroke-width="3"/></g>
+  stool: {b:`<ellipse cx="75" cy="169" rx="40" ry="5" fill="#000" opacity=".35"/><g><rect x="47" y="132" width="56" height="9" rx="4" fill="#8a5a32" stroke="#4a2e18" stroke-width="2"/><path d="M53 141 L47 168 M97 141 L103 168 M75 141 L75 168" stroke="#5a3a20" stroke-width="5" stroke-linecap="round"/><path d="M50 156 H100" stroke="#5a3a20" stroke-width="3"/></g>`,
+    f:`
       <g class="towel" transform="translate(16 50) scale(.79)"><path d="M44 72 Q40 20 75 16 Q110 20 106 72 L98 92 Q96 60 75 56 Q54 60 52 92Z" fill="#f4f2ea" stroke="#b8b4a8" stroke-width="2"/><path d="M47 60 Q75 46 103 60" stroke="#c83a3a" stroke-width="3" fill="none"/><path d="M50 68 Q75 54 100 68" stroke="#c83a3a" stroke-width="2" fill="none"/></g>
       <g transform="translate(118 146)"><rect x="-5" y="0" width="10" height="20" rx="3" fill="#7ac8ff" opacity=".8"/><rect x="-3" y="-4" width="6" height="5" fill="#2a5a8a"/></g>`},
   passout: {b:`<ellipse cx="75" cy="168" rx="62" ry="7" fill="#000" opacity=".35"/><g transform="translate(24 160) rotate(70)"><path d="M-5 -16 h10 v6 q6 4 6 12 v18 h-22 v-18 q0 -8 6 -12z" fill="#3a8a4a" opacity=".9"/><rect x="-3" y="-22" width="6" height="7" fill="#c8a060"/></g>`, f:zzz('#ffe8a0')},
