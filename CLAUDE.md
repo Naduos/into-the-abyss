@@ -13,6 +13,7 @@ Koop-Roguelike-Deckbuilder (1–4 Spieler, rundenbasiert). Spielsprache **Englis
 - Berichte an den Hauptchat: höchstens ~15 Zeilen, Fakten + Dateipfade, keine Nacherzählung.
 - **Tests realistisch:** Energie nie über 10 setzen (Spielgrenze `MAX_SAVED_ENERGY`), keine unmöglichen Werte in Screenshots.
 - **Jede sichtbare Änderung mit Bild:** Screenshot der echten Ingame-Grafik (Playwright auf der gebauten HTML) nach `/tmp/…png` speichern und im Bericht nennen – der Nutzer bekommt es immer zu sehen.
+- **Karten immer als Ingame-Bild:** Bei Fragen nach Karteneffekten und bei Kartenentwürfen die Karte mit dem echten Renderer (`makeCard`, Vorlage `/tmp/exw/render.py`) als Bild zeigen.
 - Projekt-Doks liegen im claude.ai-Projekt (`into-the-abyss/…`). Den Änderungsverlauf (`arbeitsregeln-und-stand.md`, ~150 KB) nie ganz lesen, nur mit `project_search` gezielt suchen.
 
 ## Agenten
