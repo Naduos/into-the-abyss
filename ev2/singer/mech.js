@@ -449,10 +449,11 @@ playCardInner = async function(h, i, target){
   const d = CARDS[c.key], replay = !!c.sgEcho, omt = !!(stats(c).ax && stats(c).ax.sgOMT);
   if(h.sgEnc) delete h.sgEnc;
   const tid = target ? target.id : null;
+  let paid = 0; try { paid = stats(c).cost || 0; } catch(e){}   // 01.12.: 0-Kosten-Karten geben Melody kein Cheer
   const r = await _sgPCI(h, i, target);
   if(h.dead || !inCombat()) return r;
   if(!replay){
-    if(!c.sgTok) sgAllyPlayed(h);
+    if(!c.sgTok && paid > 0) sgAllyPlayed(h);
     if(sgOn(h)){ h.sgCardsTurn = (h.sgCardsTurn || 0) + 1; (h.sgPlayedTurn = h.sgPlayedTurn || []).push({c, tid}); }
     if(h.spec === 'popidol' && sgS(h).turnCheer < 3){ sgS(h).turnCheer++; sgIdolCheer(h, 1, true); }
   }

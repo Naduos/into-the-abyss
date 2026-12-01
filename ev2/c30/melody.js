@@ -115,8 +115,8 @@ try { RADIUS_NO_BUFF.add('sgForte'); RADIUS_NO_BUFF.add('sgRefrainOn'); } catch(
          ['sgRefrainIcon', 'Refrain', 'The next card you play is played again with 50% of its values.']); }
 /* Passiv- und Klassentext */
 { const sp = SPECS.singer.find(x => x.id === 'melody');
-  sp.desc = 'A tiny mythical fairy who sings for her team. She has no Energy: her cards cost Cheer, which she gets whenever an ally plays a card. Every round she picks a Melody that lifts the whole team.';
-  sp.passive = '<span class="krp">Her cards cost <span class="sgk">Cheer</span> instead of Energy.</span><span class="krp"><span class="sgk">+1 Cheer</span> whenever an ally plays a card. Unused Cheer is lost at the end of the round.</span><span class="krp">Fewer than 3 allies: <span class="sgk">+3 Cheer</span> per missing ally each round.</span><span class="krp">Every round: pick a <span class="sgk">Melody</span> on the bar above her HP, and get <span class="sgk">Cue</span> (0 Cheer): an ally gains 1 Energy.</span>'; }
+  sp.desc = 'A tiny mythical fairy who sings for her team. She has no Energy: her cards cost Cheer, which she gets whenever an ally plays a card that costs Energy. Every round she picks a Melody that lifts the whole team.';
+  sp.passive = '<span class="krp">Her cards cost <span class="sgk">Cheer</span> instead of Energy.</span><span class="krp"><span class="sgk">+1 Cheer</span> when an ally plays a card that costs 1+ Energy. Unused Cheer is lost at the end of the round.</span><span class="krp">Fewer than 3 allies: <span class="sgk">+3 Cheer</span> per missing ally each round.</span><span class="krp">Every round: pick a <span class="sgk">Melody</span> on the bar above her HP, and get <span class="sgk">Cue</span> (0 Cheer): an ally gains 1 Energy.</span>'; }
 /* Cue jede Runde (statt Change Melody) */
 sgGiveChangeCard = function(h){
   const strip = L => (L || []).filter(c => c.key !== 'sgchangemel' && c.key !== 'sgcue');
