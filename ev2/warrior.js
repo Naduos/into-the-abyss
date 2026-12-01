@@ -26,7 +26,7 @@ krAdd({
   cleavingblow: {name:'Cleaving Blow',     rarity:'uncommon', cost:2, type:'attack', dmg:12, kx:{blockBonus:8}, up:{dmg:4, kx:{blockBonus:2}}, upText:'16 damage, bonus +10', artFrom:'sunder'},
   unyielding:   {name:'Unyielding Stance', rarity:'uncommon', cost:2, type:'block', block:16, selfOnly:true, kx:{nextDmg:4, nextTurn:1}, up:{block:6, kx:{nextDmg:2}}, upText:'22 Block, +6 damage', artFrom:'ironwall'},
   wadrenaline:  {name:'Adrenaline Rush',   rarity:'uncommon', cost:1, type:'skill', energy:1, kx:{fade:1}, up:{energy:1}, upText:'Gain 2 Energy', artFrom:'sundering'},
-  wexecute:     {name:'Execute',           rarity:'rare',     cost:3, type:'attack', dmg:20, kx:{execPct:30, execBonus:50}, up:{dmg:6, kx:{execPct:20}}, upText:'26 damage, below 50%', artFrom:'judgment'},
+  wexecute:     {name:'Finishing Blow',     rarity:'rare',     cost:3, type:'attack', dmg:20, kx:{execPct:30, execBonus:50}, up:{dmg:6, kx:{execPct:20}}, upText:'26 damage, below 50%', artFrom:'judgment'},
   indomitable:  {name:'Indomitable',       rarity:'rare',     cost:3, type:'block', block:25, selfOnly:true, kx:{cleanse:1}, up:{block:10, kx:{cleanse:1}}, upText:'35 Block, 2 stacks', artFrom:'ironwill'},
 });
 /* ---------- Barbar ---------- */

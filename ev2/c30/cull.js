@@ -10,7 +10,8 @@ const CULL_T = {   // je Variante [normal, Upgrade, Foil, Foil+Upgrade]
 const cullIdx = c => (isFoil(c) ? 2 : 0) + (c.upgraded ? 1 : 0);
 const CULL = {run:'*', pv:{}};
 SVG.cullIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M20 5 C11 5 6 11 6 18 C6 23 9 26 11 27 V33 H29 V27 C31 26 34 23 34 18 C34 11 29 5 20 5Z" fill="#f2ece0" stroke="#2a0a0a" stroke-width="2"/><circle cx="14" cy="19" r="4" fill="#2a0a0a"/><circle cx="26" cy="19" r="4" fill="#2a0a0a"/><path d="M18 26 L20 23 L22 26Z" fill="#2a0a0a"/><path d="M15 33 V29 M20 33 V29 M25 33 V29" stroke="#2a0a0a" stroke-width="1.6"/><path d="M3 37 L37 3" stroke="#2a0a0a" stroke-width="6" stroke-linecap="round"/><path d="M3 37 L37 3" stroke="#ff2a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M5 35 L35 5" stroke="#fff" stroke-width="1" opacity=".7"/></svg>`;
-GLOSS_STATUS.push(['cullIcon', 'Cull', 'Kills a non-boss enemy outright. Bosses take the listed damage instead.']);
+GLOSS_STATUS.push(['cullIcon', 'Execute', 'Kills a non-boss enemy outright. Bosses take the listed damage instead.']);
+try { KW_TERMS['Execute'] = ['Execute', 'Executes']; } catch(e){}
 try { KW_SCAN = null; } catch(e){}
 
 /* Bedingung: Ziel (bei Fläche: irgendein Gegner) schon unter n % HP */
@@ -21,14 +22,14 @@ try { KW_SCAN = null; } catch(e){}
 /* Karten */
 const CULLTXT = (mode) => (s, x, b) => {
   const bs = mode === 1 ? `(bosses take ${C3V(x, b, 'c3m')} damage)` : `(bosses take ${C3V(x, b, 'c3m')})`;   // lange Karten: "damage" weglassen, damit der Text passt
-  const L = [C3K(cndOn('tBelow', x.c3n), mode === 3 ? `<b>Cull</b> below ${C3V(x, b, 'c3n')}% HP ${bs}.` : `Below ${C3V(x, b, 'c3n')}% HP: <b>Cull</b> ${bs}.`)];
-  if(mode === 2) L.push(C3K(null, `<b>Cull</b>: chain to the lowest-HP enemy (max ${x.c3q}).`));
-  if(mode === 3) L.push(C3K(null, `<b>Cull</b>: +1 Energy (max ${x.c3e}).`));
+  const L = [C3K(cndOn('tBelow', x.c3n), mode === 3 ? `<b>Execute</b> every enemy below ${C3V(x, b, 'c3n')}% HP ${bs}.` : `If the target is below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.`)];
+  if(mode === 2) L.push(C3K(null, `<b>Execute</b>: chain to the lowest-HP enemy (max ${x.c3q}).`));
+  if(mode === 3) L.push(C3K(null, `<b>Execute</b>: +1 Energy (max ${x.c3e}).`));
   return L; };
 c3Add({
-  ex_mercystroke:{name:'Mercy Stroke', rarity:'uncommon', cost:1, type:'attack', dmg:6, ax:{c3:'cull', c3k:1, c3n:20, c3m:10}, up:{dmg:2, ax:{c3n:5, c3m:3}}, upText:'8 damage, below 25%, bosses 13', c3kw:['Cull'], c3txt:CULLTXT(1)},
-  ex_reaperchain:{name:"Reaper's Chain", rarity:'rare', cost:2, type:'attack', atk:'back', dmg:7, ax:{c3:'cull', c3k:2, c3n:25, c3m:14, c3q:2}, up:{dmg:2, ax:{c3n:5, c3m:4}}, upText:'9 damage, below 30%, bosses 18', c3kw:['Cull'], c3txt:CULLTXT(2)},
-  ex_headsman:{name:"Headsman's Verdict", rarity:'legendary', cost:3, type:'attack', aoe:true, exhaust:true, dmg:10, ax:{c3:'cull', c3k:3, c3n:25, c3m:30, c3e:2}, up:{dmg:3, ax:{c3n:5, c3m:10}}, upText:'13 damage, below 30%, bosses 40', c3kw:['Cull'], c3txt:CULLTXT(3)},
+  ex_mercystroke:{name:'Mercy Stroke', rarity:'uncommon', cost:1, type:'attack', dmg:6, ax:{c3:'cull', c3k:1, c3n:20, c3m:10}, up:{dmg:2, ax:{c3n:5, c3m:3}}, upText:'8 damage, below 25%, bosses 13', c3kw:['Execute'], c3txt:CULLTXT(1)},
+  ex_reaperchain:{name:"Reaper's Chain", rarity:'rare', cost:2, type:'attack', atk:'back', dmg:7, ax:{c3:'cull', c3k:2, c3n:25, c3m:14, c3q:2}, up:{dmg:2, ax:{c3n:5, c3m:4}}, upText:'9 damage, below 30%, bosses 18', c3kw:['Execute'], c3txt:CULLTXT(2)},
+  ex_headsman:{name:"Headsman's Verdict", rarity:'legendary', cost:3, type:'attack', aoe:true, exhaust:true, dmg:10, ax:{c3:'cull', c3k:3, c3n:25, c3m:30, c3e:2}, up:{dmg:3, ax:{c3n:5, c3m:10}}, upText:'13 damage, below 30%, bosses 40', c3kw:['Execute'], c3txt:CULLTXT(3)},
 }, 'assassin', 'assassin');
 { const A = {
   ex_mercystroke:`<circle cx="27" cy="27" r="23" fill="#2a0f22"/><rect x="5" y="31" width="44" height="12" rx="3" fill="#24222e" stroke="#08060c" stroke-width="2"/><rect x="8" y="34" width="9" height="6" rx="1.5" fill="#ff2a40"/><path d="M9.5 35.3 H15" stroke="#ffb0b8" stroke-width="1.2" stroke-linecap="round"/><path d="M20 34 V40 M27 34 V40 M34 34 V40 M41 34 V40" stroke="#3a3848" stroke-width="1.4"/><path d="M18.5 28 V46" stroke="#ffd040" stroke-width="1.8" stroke-dasharray="2.4 1.6"/><g transform="rotate(38 31 20)"><path d="M29.2 7 L32.8 7 L32.8 30 L31 36 L29.2 30Z" fill="#dfe4f0" stroke="#08060c" stroke-width="1.6" stroke-linejoin="round"/><path d="M30.4 9 V29" stroke="#fff" stroke-width="1" opacity=".9"/><rect x="25" y="4" width="12" height="3.4" rx="1.2" fill="#b0882a" stroke="#08060c" stroke-width="1.4"/><rect x="29.3" y="-4" width="3.4" height="8" rx="1" fill="#5a1a2a" stroke="#08060c" stroke-width="1.4"/><circle cx="31" cy="-5.5" r="2.2" fill="#ffd040" stroke="#08060c" stroke-width="1.2"/></g><path d="M12 44 Q11 48 12.5 50 Q14 48 13 44Z" fill="#ff2a40" stroke="#08060c" stroke-width="1"/>`,
@@ -55,7 +56,7 @@ function cullKilled(h, K, e){                                              // wi
   if(h.spec === 'assassin' && !h.status.invis) applyStatus(h, 'invis', 1);   // Shadow Kill (Flag, nicht stapeln) (die gleiche Karte hat Invisible schon beim Start verbraucht)
 }
 async function cullKill(h, e, K){
-  if(!PREVIEW){ floatText(e, 'CULLED!', 'crit-f'); cullFx(e); await sleep(380); }
+  if(!PREVIEW){ floatText(e, 'EXECUTED!', 'crit-f'); cullFx(e); await sleep(380); }
   else CULL.pv[CULL.run + ':' + e.id] = 1;
   if(e.dead) return false;
   delete e.status.intangible; delete e.status.aegis; e.block = 0;
@@ -106,9 +107,9 @@ C3H.cull = {
     const r = await _ps.apply(this, arguments);
     try { for(const e of alive()){ if(!e.el || !(CULL.pv[e.id + ':' + e.id] || CULL.pv['*:' + e.id])) continue;
         const el = e.el.querySelector('.dmgprev'); if(!el) continue;
-        const b = [...el.querySelectorAll('b')].pop(); if(b) b.textContent = 'Cull';
+        const b = [...el.querySelectorAll('b')].pop(); if(b) b.textContent = 'Execute';
         if(!el.querySelector('.dpk')){ const i = document.createElement('i'); i.className = 'dpk'; i.innerHTML = INC_ICON.skull; (el.querySelector('.ir') || el).appendChild(i); }
-        el.classList.add('lethal'); el.dataset.tip = 'Cull: this enemy would die outright'; } } catch(x){}
+        el.classList.add('lethal'); el.dataset.tip = 'Execute: this enemy would die outright'; } } catch(x){}
     return r; }; }
 /* Verlauf + Run-Statistik */
-{ const _hf = histFxText; histFxText = function(f){ if(f && f.kind === 'cull') return `<b class="hdmg">Cull</b> ${f.who}`; return _hf.apply(this, arguments); }; }
+{ const _hf = histFxText; histFxText = function(f){ if(f && f.kind === 'cull') return `<b class="hdmg">Execute</b> ${f.who}`; return _hf.apply(this, arguments); }; }

@@ -99,7 +99,7 @@ function rsData(){
 }
 const RS_GROUPS = [   // Gruppe: [Name, Farbe, Symbol, Zeilen]; Zeile: [Schlüssel, Beschriftung, Unterzeile?, Krone?]
   ['Offense', '#ff7a6e', '<path d="M3 17 L15 5 M12 3 H17 V8 M3 17 L6 18 L5 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    [['dmg', 'Damage dealt', 0, 1], ['hp', 'against HP', 1], ['shield', 'against Block', 1], ['direct', 'direct', 1], ['dot', 'indirect (Poison, Burn, …)', 1], ['thorns', 'Thorns', 1], ['blows', 'Kills', 1, 1], ['culls', 'Culls', 1], ['dots', 'DoTs applied', 0, 1]]],
+    [['dmg', 'Damage dealt', 0, 1], ['hp', 'against HP', 1], ['shield', 'against Block', 1], ['direct', 'direct', 1], ['dot', 'indirect (Poison, Burn, …)', 1], ['thorns', 'Thorns', 1], ['blows', 'Kills', 1, 1], ['culls', 'Executions', 1], ['dots', 'DoTs applied', 0, 1]]],
   ['Defense', '#7fb8ff', '<path d="M10 2 L17 5 V10 C17 14 14 17 10 18 C6 17 3 14 3 10 V5 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
     [['taken', 'Damage taken', 0, 0], ['blocked', 'Damage blocked', 1], ['block', 'Block gained', 0, 1], ['blockSelf', 'on self', 1], ['blockOth', 'on others', 1], ['falls', 'Times fallen', 0, 0]]],
   ['Support', '#7cd47c', '<path d="M10 17 C3 12 3 6 6.5 5 C8.5 4.5 10 6 10 7 C10 6 11.5 4.5 13.5 5 C17 6 17 12 10 17 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
