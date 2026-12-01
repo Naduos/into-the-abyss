@@ -119,10 +119,15 @@ try { if(typeof LOCKED_BUFFS !== 'undefined' && LOCKED_BUFFS.add) LOCKED_BUFFS.a
 GLOSS_STATUS.push(
   ['c3duelIcon', 'Duel', 'Debuff on one enemy (Gladiator). The enemy attacks the Gladiator with every single-target attack (normal, Front, Back, Splash, Pierce) – no matter where the Gladiator stands. Area attacks still hit everyone. The Gladiator\'s Attacks against it deal +X damage per hit. Only one Duel at a time: a new Duel replaces the old one. It lasts until the enemy dies.'],
   ['c3victoryIcon', 'Victory (Gladiator)', 'Triggers when your Duel opponent dies – no matter who kills it.']);
-/* Duell-Anzeige: nur das Statussymbol in der Statuszeile (kein eigenes Abzeichen an der HP-Leiste mehr, das ueberlagerte den Block-Schild) */
+/* Duell-Abzeichen: zwei gekreuzte Schwerter drehen sich unter dem Gegnernamen (zu Fuessen), solange das Duell laeuft – dort ueberlagert es weder HP-Leiste, Block-Schild, Intent noch Statuszeile; das Statussymbol bleibt zusaetzlich */
 { const _uuD = updateUnit; updateUnit = function(u){
     try { if(u && !u.hero) c3DuelSync(u); } catch(e){}
-    return _uuD.apply(this, arguments); }; }
+    const r = _uuD.apply(this, arguments);
+    try { if(!PREVIEW && u && !u.hero && u.el){ let b = u.el.querySelector(':scope > .c3duelb');
+      if(u.c3duel && !u.dead){ if(!b){ b = document.createElement('div'); b.className = 'c3duelb'; b.innerHTML = `<i class="rg"></i><span class="sw">${C3_DUEL_SW(24)}</span>`; u.el.appendChild(b); }
+        b.classList.toggle('sd', !!u.c3duel.sd); }
+      else if(b) b.remove(); } } catch(e){}
+    return r; }; }
 function c3DuelFx(h, e){
   try { AX.flash(e, '#ff5a3a', {b:1.2}); AX.sparks(e, ['#ffd24a', '#ff8a5a', '#fff'], 10, {dist:34, sz:3, shape:'glint', dur:520}); } catch(x){}
   try { AUDIO.sfx('atk', {k:'gladiator', n:1}); } catch(x){}
