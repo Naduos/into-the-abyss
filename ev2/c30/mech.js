@@ -329,7 +329,7 @@ function c3AfterHit(e, h){
 { const _mp = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
     const nh = recipient ? (recipient.m2hot || []).length : 0, tg = target && !target.hero ? target : null, nd = tg ? (tg.m2dot || []).length : 0;
     const r = await _mp.apply(this, arguments);
-    try { const x = s.ax || {}; if(x.c3 === 'sunrise'){ const q = recipient && (recipient.m2hot || [])[nh]; if(q) q.c3step = x.c3n; const q2 = tg && (tg.m2dot || [])[nd]; if(q2) q2.c3step = x.c3n; } } catch(e){}
+    try { const x = s.ax || {}; if(x.c3 === 'sunrise'){ const q = recipient && (recipient.m2hot || [])[nh]; if(q) q.c3step = x.c3n; const q2 = tg && (tg.m2dot || [])[nd]; if(q2) q2.c3step = celWrathMul(h, x.c3n); } } catch(e){}
     return r; }; }
 /* ---------- Ball Lightning: alle Spark Arrows auf der Hand ausspielen ---------- */
 async function c3PlayAllSparks(h, bonus){
