@@ -253,7 +253,7 @@
 /* Run-Statistik am Run-Ende */
 #rsScreen{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,rgba(40,26,52,.93),rgba(6,4,10,.97));opacity:0;transition:opacity .45s;font-family:Cinzel,serif;color:#e9dcc0}
 #rsScreen.on{opacity:1}#rsScreen.out{opacity:0;transition:opacity .25s}
-#rsScreen .rs-box{width:1200px;max-height:700px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#rsScreen .rs-box{width:1200px;transform-origin:50% 50%;display:flex;flex-direction:column;align-items:center;gap:10px}
 #rsScreen .rs-head{text-align:center}
 #rsScreen .rs-head h1{margin:0;font-size:46px;letter-spacing:4px;color:#ffcf6a;text-shadow:0 3px 8px #000,0 0 26px rgba(255,200,90,.35)}
 #rsScreen.lost .rs-head h1{color:#ff6a5a;text-shadow:0 3px 8px #000,0 0 26px rgba(255,70,50,.4)}
@@ -265,18 +265,23 @@
 #rsScreen .rs-tile b small{font-size:13px;color:#b9a77f}
 #rsScreen .rs-tile>small{display:block;font:11px Georgia,serif;color:#a99d86;min-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #rsScreen .rs-heroes{display:grid;gap:10px;width:100%;justify-content:center;grid-auto-flow:column;grid-auto-columns:minmax(0,290px)}
-#rsScreen .rs-hero{background:linear-gradient(#201a2b,#14101b);border:2px solid var(--c);border-radius:11px;padding:7px 10px 6px;box-shadow:0 0 14px color-mix(in srgb,var(--c) 30%,transparent),0 5px 14px #000}
+#rsScreen .rs-hero{background:linear-gradient(#201a2b,#14101b);border:2px solid var(--c);border-radius:11px;padding:8px 12px 8px;box-shadow:0 0 14px color-mix(in srgb,var(--c) 30%,transparent),0 5px 14px #000}
 #rsScreen .rs-hero.dead .rs-pic{filter:grayscale(.85) brightness(.75)}
 #rsScreen .rs-hh{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:5px;margin-bottom:3px}
 #rsScreen .rs-pic{grid-row:1/3;width:44px;height:56px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
 #rsScreen .rs-hh b{font-size:17px;color:var(--c);text-shadow:0 1px 3px #000}
 #rsScreen .rs-hh i{font:12px Georgia,serif;font-style:normal;opacity:.7}
-#rsScreen .rs-row{display:flex;justify-content:space-between;align-items:center;font:13px Georgia,serif;line-height:19px;padding:0 3px;border-radius:4px}
-#rsScreen .rs-row b{font-family:Cinzel,serif;color:#ffe3a0;display:flex;align-items:center;gap:4px}
-#rsScreen .rs-row.sub{font-size:11.5px;line-height:15px;opacity:.72;padding-left:14px}
-#rsScreen .rs-row.sub b{font-size:12px}
-#rsScreen .rs-row.top{background:linear-gradient(90deg,transparent,rgba(255,210,74,.14))}
+#rsScreen .rs-grp{margin-top:5px;padding-left:8px;border-left:3px solid var(--g)}
+#rsScreen .rs-gh{display:flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--g);opacity:.95;line-height:15px;margin-bottom:1px}
+#rsScreen .rs-gh svg{flex:none}
+#rsScreen .rs-row{display:flex;justify-content:space-between;align-items:center;font:13px Georgia,serif;line-height:18px;padding:0 4px;border-radius:4px}
+#rsScreen .rs-row b{font-family:Cinzel,serif;font-size:14px;color:#ffe3a0;display:flex;align-items:center;gap:4px}
+#rsScreen .rs-row.sub{font-size:11px;line-height:14px;color:#9f95a8;padding-left:12px}
+#rsScreen .rs-row.sub b{font-size:11.5px;color:#c9bd9c;font-weight:600}
+#rsScreen .rs-row.top{background:linear-gradient(90deg,transparent,rgba(255,210,74,.13))}
 #rsScreen .rs-crown{filter:drop-shadow(0 1px 1px #000)}
+#rsScreen .rs-dots{display:flex;gap:6px;justify-content:center;align-items:center;height:13px}
+#rsScreen .rs-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(0,0,0,.6);cursor:help}
 #rsScreen .rs-go{align-self:center;width:auto!important;min-width:260px;margin-top:2px;padding:10px 38px;font:800 20px Cinzel,serif;border-radius:12px;cursor:pointer}
 
 /* ================== Prismatic – geheime Edelstein-Seltenheit (über Legendary) ==================

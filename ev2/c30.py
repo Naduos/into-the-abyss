@@ -662,3 +662,6 @@ R("""<div class="socket full" style="--sr:${gemColor(g)}" title=""", """<div cla
 R("""<div class="gmini${g.fleeting ? ' fleet' : ''}" style""", """<div class="gmini${g.fleeting ? ' fleet' : ''}${g.tier >= 6 ? ' prism' : ''}" style""")
 R("""<small style="color:${col}">${RARITY[gemRarity(gem)].name} gem</small>""", """<small style="color:${col}">${prismRarHTML(gem)} gem</small>""")
 R("""${x.g.rune ? 'Rune' : RARITY[gemRarity(x.g)].name + ' gem'}</small>""", """${x.g.rune ? 'Rune' : prismRarHTML(x.g) + ' gem'}</small>""")
+
+# Run-Statistik: Event-Selbstschaden (evHurt) mitzählen
+R("""const v = Math.min(n, h.hp - 1); if(v > 0){ h.hp -= v;""", """const v = Math.min(n, h.hp - 1); if(v > 0){ h.hp -= v; rsTaken(h, v);""")
