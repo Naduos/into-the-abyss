@@ -1,4 +1,4 @@
-cd /home/claude/ev2 && cp game_before_clean.bak game_before_ev2.html && python3 clean_ui.py >/tmp/b1.log 2>&1 && python3 inject.py >/tmp/b2.log 2>&1; tail -1 /tmp/b2.log
+rm -f /tmp/b1.log /tmp/b2.log; cd /home/claude/ev2 && cp game_before_clean.bak game_before_ev2.html && python3 clean_ui.py >/tmp/b1.log 2>&1 && python3 inject.py >/tmp/b2.log 2>&1 || { echo 'BUILD FAILED'; tail -5 /tmp/b1.log /tmp/b2.log 2>/dev/null; exit 1; }; tail -1 /tmp/b2.log
 python3 - <<'P'
 import re
 s=open('/home/claude/src/game.html',encoding='utf-8').read()
