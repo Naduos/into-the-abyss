@@ -1,0 +1,437 @@
+--- ../src/game.html	2026-11-29 10:52:10.568079546 +0100
++++ /tmp/merge/merged.html	2026-11-29 11:01:18.499796230 +0100
+@@ -1792,6 +1792,56 @@
+ @keyframes afReveal{from{transform:scale(.6) rotate(-10deg);filter:brightness(3)}to{transform:scale(1.35);filter:none}}
+ #anomFx .af-cap{font:600 18px Inter,sans-serif;color:#efe6ff;text-shadow:0 2px 4px #000}
+ #anomFx .af-ok{font:800 18px Cinzel,serif;padding:10px 34px;border-radius:10px;border:2px solid #ffd770;background:linear-gradient(#e0b040,#a87a18);color:#2a1a00;cursor:pointer}
++
++/* Lagerfeuer-Szene (29.11.) */
++.cpx .shx-head{background:linear-gradient(rgba(6,6,16,.96) 78%,rgba(6,6,16,0))}
++.cpx .shx-kick{color:#ffb35a}
++.cpx .shx-btn{min-height:62px;min-width:210px}
++.cpx .shx-ui{z-index:3}
++.cpx-panel{background:rgba(10,10,22,.66)!important;border-color:rgba(255,179,90,.35)!important;margin-top:18px!important}
++.cpx-panel h3{color:#ffb35a!important}
++.cpx-panel .camp{display:flex;gap:18px;justify-content:center;padding:12px 4px 4px;margin:0!important}
++.cpx-panel .campopt{width:220px;padding:18px 14px 16px;border-radius:16px;cursor:pointer;color:#eee;background:linear-gradient(rgba(40,32,52,.92),rgba(20,16,28,.92));border:2px solid #6b5a3a;display:flex;flex-direction:column;align-items:center;gap:6px;font:14px Inter,sans-serif;transition:transform .14s,box-shadow .14s,border-color .14s}
++.cpx-panel .campopt b{font-family:Cinzel,serif;font-size:21px;color:#ffcf6a}
++.cpx-panel .campopt .ci{height:60px;display:flex;align-items:center;justify-content:center}
++.cpx-panel .campopt .ci svg{max-height:58px;width:auto}
++.cpx-panel .campopt:hover:not(:disabled){transform:translateY(-4px);border-color:#ffb35a;box-shadow:0 0 22px rgba(255,170,80,.35)}
++.cpx-panel .campopt:disabled{filter:grayscale(1) brightness(.55);cursor:default}
++.cpx-scene{position:absolute;left:0;right:0;bottom:3.5vh;z-index:2;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,1.6vw,26px);pointer-events:none}
++.cpx-side{display:flex;align-items:flex-end;gap:clamp(6px,1.4vw,22px)}
++.cpx-hero{position:relative;display:flex;flex-direction:column;align-items:center;width:128px;transition:filter .2s,opacity .2s}
++.cpx-hero.other{filter:brightness(.8)}
++.cpx-side .cpx-hero:not(.cur){filter:brightness(.72) saturate(.85)}
++.cpx-fig{position:relative;height:118px;display:flex;align-items:flex-end;filter:drop-shadow(0 0 10px rgba(255,150,60,.18))}
++.cpx-fig::after{content:'';position:absolute;left:50%;bottom:-4px;width:84px;height:12px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(0,0,0,.6),transparent 70%);z-index:-1}
++.cpx-side.l .cpx-fig svg{transform:scaleX(-1)}
++.cpx-hero.cur .cpx-fig::before{content:'';position:absolute;left:50%;bottom:-8px;width:104px;height:22px;transform:translateX(-50%);border-radius:50%;border:2px solid #ffcf6a;box-shadow:0 0 16px rgba(255,207,106,.6);z-index:-1}
++.cpx-tag{margin-top:10px;display:flex;flex-direction:column;align-items:center;padding:4px 12px;border-radius:12px;background:rgba(10,8,16,.78);border:1px solid rgba(255,179,90,.3);font:600 12px Inter,sans-serif;white-space:nowrap}
++.cpx-tag b{font:800 13px Cinzel,serif;color:#f0e4d0}
++.cpx-hero.cur .cpx-tag{border-color:#ffcf6a}
++.cpx-done{position:absolute;top:-6px;padding:2px 9px;border-radius:10px;background:rgba(20,60,30,.85);border:1px solid #5adc7a;color:#a8ffb8;font:700 11px Inter,sans-serif;white-space:nowrap}
++.cpx-fire{position:relative;width:200px;height:170px;margin:0 clamp(10px,2vw,40px) 26px}
++.cpx-fire svg{position:absolute;inset:0}
++.cpx-halo{position:absolute;left:50%;top:55%;width:420px;height:300px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(rgba(255,170,70,.32),rgba(255,120,40,.08) 45%,transparent 70%);animation:cpxHalo 2.4s ease-in-out infinite}
++.cpx-fl{transform-box:fill-box;transform-origin:50% 100%}
++.cpx-fl.f3{animation:cpxFl 1.1s ease-in-out infinite alternate}
++.cpx-fl.f2{animation:cpxFl .8s ease-in-out infinite alternate-reverse}
++.cpx-fl.f1{animation:cpxFl .6s ease-in-out infinite alternate}
++.cpx-emb{position:absolute;inset:-160px 0 30px 0;overflow:visible}
++.cpx-emb i{position:absolute;bottom:0;width:4px;height:4px;border-radius:50%;background:#ffcf6a;box-shadow:0 0 6px #ff9a2a;animation:cpxEmb 3s linear infinite;opacity:0}
++.cpx-star{animation:cpxTw 5s ease-in-out infinite}
++.cpx-gl{animation:cpxHalo 2.4s ease-in-out infinite}
++@keyframes cpxFl{0%{transform:scale(1,1) skewX(0)}50%{transform:scale(.94,1.06) skewX(2deg)}100%{transform:scale(1.04,.95) skewX(-2deg)}}
++@keyframes cpxHalo{0%,100%{opacity:.85}50%{opacity:1}}
++@keyframes cpxEmb{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-230px);opacity:0}}
++@keyframes cpxTw{0%,100%{opacity:.9}50%{opacity:.3}}
++@media (max-height:760px){.cpx-fig{height:96px}.cpx-fig svg{height:96px;width:auto}.cpx-fire{transform:scale(.85);transform-origin:bottom;margin-bottom:14px}.cpx-panel .campopt{padding:12px 12px}.cpx-panel .campopt .ci{height:46px}}
++
++.hs-spirits{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:5px}
++.hs-spirit{display:flex;gap:5px;align-items:center;padding:3px 6px;border-radius:8px;background:rgba(90,216,200,.07);border:1px solid rgba(90,216,200,.22);font-size:11.5px;line-height:1.3;color:#d8d0e0;cursor:help}
++.hs-spirit svg{flex:none}
++.hs-spirit b{display:block;color:#5ad8c8;font-weight:800;font-size:12px}
++.hs-spirit>span{font-size:10.5px;line-height:1.2;min-width:0}
+ </style>
+ </head>
+ <body>
+@@ -1870,7 +1920,7 @@
+     </div>
+   </div></div>
+   <div id="viewer"><div class="vpanel">
+-    <div class="vhead"><h2 id="vTitle"></h2><div class="vbtns"><button id="vBack" style="display:none">← Back <small>Esc</small></button><button id="vClose">Close <small>Esc</small></button></div></div>
++    <div class="vhead"><h2 id="vTitle"></h2><div class="vbtns"><button id="vBack" style="display:none">← Back <small>Esc</small></button><button id="vClose">Close</button></div></div>
+     <p class="vnote" id="vNote"></p>
+     <div class="vgrid" id="vGrid"></div>
+   </div></div>
+@@ -3558,7 +3608,7 @@
+ const KW_TERMS = {'Retain':['Retain'], 'Servant (Tidecaller)':['Servants','Servant'], 'Sacrifice':['Sacrificed','Sacrifice'], 'Fling':['Fling'], 'Mark (Ranger)':['Marks','Marked','Mark'], 'Runes (Rift Architect)':['Runes','Rune'], 'Soulbind (Soulbinder)':['Soulbind','Soulbound'],
+   'Imprint (Soulbinder)':['Imprints','Imprint'], 'Dream (Dreamweaver)':['Dream','Nightmare'], 'Played again':[]};
+ function kwHighlight(html, c){
+-  let names; try { names = cardKeywords(c).map(x => x[1]); } catch(e){ return html; }
++  let names; try { names = cardKeywords(c, html.replace(/<[^>]+>/g, ' ')).map(x => x[1]); } catch(e){ return html; }
+   const terms = names.flatMap(n => KW_TERMS[n] || [n.replace(/ \(.*\)$/, '')]).filter(Boolean).sort((a, b) => b.length - a.length);
+   if(!terms.length) return html;
+   const re = new RegExp('\\b(' + terms.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
+@@ -8810,7 +8860,7 @@
+   delete el.dataset.tip;                                             // nur das Affix-Symbol ist sichtbar; Biom-Name und Affix im Tooltip
+   el.style.setProperty('--blc', B.color); el.style.setProperty('--blg', B.glow);
+   const ax = el.querySelector('.bl-affix');
+-  if(ax){ ax.dataset.tip = `${B.name} – ${A ? A.name : ''}`; ax._tipHtml = `<b style="font-family:${B.font};color:${B.color};font-size:15px">${B.name}</b>${A ? `<div style="margin-top:4px"><b>Affix – ${A.name}:</b> ${A.desc}</div>` : ''}`; }
++  if(ax){ ax.dataset.tip = `${B.name} – ${A ? A.name : ''}`; ax._tipHtml = A ? `<b>${A.name}</b>${A.desc}<div class="tpsub">Affix of ${B.name}${S.biomeIdx ? ` · Level ${S.biomeIdx + 1}` : ''}</div>` : `<b>${B.name}</b>`; }   // eine Schrift wie alle Tooltips: Kopf + Text (29.11.)
+ }
+ function biomeIntroHTML(k){
+   const B = BIOMES[k], A = AFFIXES[S.affix];
+@@ -9032,6 +9082,7 @@
+ function viewHero(){
+   if(S.viewOverride && S.heroes[S.viewOverride] && mine(S.viewOverride)) return S.heroes[S.viewOverride];
+   if(S.phase === 'post' && S.uiHero) return S.heroes[S.uiHero];
++  if(S.phase === 'event'){ try { const id = ev2Sel.id; if(id && S.heroes[id] && mine(id)) return S.heroes[id]; } catch(e){} }   // Event: Held, der gerade wählt
+   const a = activeHero();
+   if(a && mine(a.id)) return a;
+   return heroList().find(h => mine(h.id)) || a || heroList()[0];
+@@ -9175,7 +9226,7 @@
+     }
+     case 'rest': {
+       const p = S.post[a.h]; if(!p || p.kind !== 'camp' || p.restDone || p.unsocketDone || p.upgradeDone || p.campDone) return;   // nur eine Option
+-      p.restDone = true; heal(h, Math.round(h.maxHp * campHeal(h))); return;
++      p.restDone = true; p.restFrom = h.hp; heal(h, Math.round(h.maxHp * campHeal(h))); return;
+     }
+     case 'unsocket': {
+       const p = S.post[a.h]; if(!p || p.kind !== 'camp' || p.unsocketDone || p.restDone || p.upgradeDone || p.campDone) return;
+@@ -9830,7 +9881,12 @@
+   $('#leftDock').classList.toggle('idle', !S.runActive);
+   if(viewerOpen() && INV.open) showInventory();                      // offenes Inventar aktuell halten
+ }
+-const CARD_KEYS = ['q','w','e','r','t','z','u','i','o'];   // Tastenkürzel für die Handkarten
++/* Handkarten-Tasten (29.11.): 1–9 und 0 für die 10. Karte (Hand-Limit 10). Über ev.code, also unabhängig vom Tastaturlayout; Ziffernblock geht auch.
++   Heldenwechsel liegt auf Tab (Shift+Tab rückwärts). */
++const CARD_LABELS = ['1','2','3','4','5','6','7','8','9','0'];
++const CARD_KEYS = CARD_LABELS;                                         // alter Name, wird noch für die Anzahl genutzt
++const CARD_CODES = CARD_LABELS.map(d => 'Digit' + d);
++const cardKeyIndex = code => { let i = CARD_CODES.indexOf(code); if(i < 0 && /^Numpad\d$/.test(code)) i = CARD_LABELS.indexOf(code.slice(6)); return i; };
+ /* Über den Helden eines Mitspielers fahren: unten dessen Hand zeigen (nur ansehen, nicht spielbar) */
+ const peekOk = id => { const h = id && S.heroes[id]; return !!(h && S.phase === 'hero' && !h.dead && !mine(h.id)); };
+ const peekHero = () => { const id = S.peek || S.peekPin; return peekOk(id) ? S.heroes[id] : null; };   // Hover hat Vorrang vor dem Festpinnen
+@@ -9873,7 +9929,7 @@
+     el.style.setProperty('--r', (off*4) + 'deg');
+     el.style.setProperty('--y', (Math.abs(off)*7) + 'px');
+     if(newIds.includes(c.id)){ el.classList.add('drawn'); el.style.animationDelay = (newIds.indexOf(c.id)*90) + 'ms'; }
+-    if(i < CARD_KEYS.length) el.insertAdjacentHTML('beforeend', `<div class="ckey">${CARD_KEYS[i].toUpperCase()}</div>`);
++    if(i < CARD_KEYS.length) el.insertAdjacentHTML('beforeend', `<div class="ckey">${CARD_LABELS[i]}</div>`);
+     el.addEventListener('click', ev => { ev.stopPropagation(); onCardClick(i); });
+     el.addEventListener('pointerdown', ev => dragDown(ev, i));
+     if(DRAG.active && DRAG.i === i) el.classList.add('dragging');
+@@ -9896,7 +9952,18 @@
+ }
+ /* Chainweaver: Partnerkarte beim Drüberfahren transparent darüber zeigen, mit lila Kette verbunden */
+ /* Mechaniken einer Handkarte mit Glossar-Symbol neben der Karte erklären */
+-function cardKeywords(c){
++/* Zusätzlich (29.11.): jeder Glossar-Begriff, der im Kartentext vorkommt, zählt als Keyword (gelb + Erklärung beim Drübermausen),
++   auch wenn die Karte ihn über ein Sonderfeld auslöst (z. B. Burn/Ice auf Magierkarten). */
++let KW_SCAN = null;
++function kwScanNames(txt){
++  if(!KW_SCAN){ const m = new Map(); GLOSS_STATUS.forEach(g => (KW_TERMS[g[1]] || [g[1].replace(/ \(.*\)$/, '')]).forEach(t => { if(t && t.length > 2 && !m.has(t)) m.set(t, g[1]); }));
++    const list = [...m.keys()].sort((a, b) => b.length - a.length);
++    KW_SCAN = {m, re:new RegExp('\\b(' + list.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g')}; }
++  const out = []; let r; KW_SCAN.re.lastIndex = 0;
++  while((r = KW_SCAN.re.exec(txt))){ const n = KW_SCAN.m.get(r[1]); if(n && !out.includes(n)) out.push(n); }
++  return out;
++}
++function cardKeywords(c, txt){
+   const d = CARDS[c.key], s = stats(c), N = [];
+   const add = (...names) => names.forEach(n => { if(!N.includes(n)) N.push(n); });
+   const conds = [].concat(d.cond || []).map(cd => cd.if);
+@@ -9950,6 +10017,7 @@
+   if(s.sacrifice || s.sacAll || s.fling || s.massFling) add('Sacrifice');
+   if(s.fling || s.massFling) add('Fling');
+   if(s.summon === 'assassin' || s.summonList || s.pickSummon) add('Back Attack');
++  if(txt) kwScanNames(txt).forEach(n => add(n));
+   return N.map(n => GLOSS_STATUS.find(x => x[1] === n)).filter(Boolean);
+ }
+ function hideKeywords(){ if(PREVIEW) return; kwFor = null; ['kwPanel', 'kwPrev', 'kwCor'].forEach(id => { const x = document.getElementById(id); if(x) x.remove(); }); }
+@@ -9965,7 +10033,8 @@
+ }
+ function showKeywords(el, c){
+   hideKeywords(); kwFor = el;
+-  const list = cardKeywords(c);
++  const dEl = el && el.querySelector ? el.querySelector('.cdesc') : null;
++  const list = cardKeywords(c, dEl ? dEl.textContent : '');
+   let s = null; try { s = stats(c); } catch(e){}
+   const mk = s && s.craft && s.craft.kind !== 'gift' ? s.craft.kind : s && s.createCard ? s.createCard.key : s && s.followUp ? s.followUp.key : null;   // erschaffene Karte als Vorschau
+   const made = mk && CARDS[mk] && mk !== c.key ? mk : null;
+@@ -10287,7 +10356,7 @@
+   const box = $('#heroSwitch'); if(!box) return;
+   const list = S.phase === 'hero' ? heroList().filter(x => mine(x.id) && !x.dead) : [];
+   if(list.length < 2){ box.innerHTML = ''; return; }
+-  box.innerHTML = list.map((x, k) => `<button class="hsw ${S.active === x.id ? 'on' : ''} ${x.turnDone ? 'done' : ''}" data-id="${x.id}" title="Show ${heroLabel(x.id)}'s hand (key ${k + 1})">
++  box.innerHTML = list.map((x, k) => `<button class="hsw ${S.active === x.id ? 'on' : ''} ${x.turnDone ? 'done' : ''}" data-id="${x.id}" title="Show ${heroLabel(x.id)}'s hand (Tab switches heroes)">
+     ${svgUid(x.spec && SPEC_ART[x.spec] ? SPEC_ART[x.spec] : SVG[clsOf(x.id)]).replace(/width="\d+" height="\d+"/, `width="18" height="22"`)}<span>${heroLabel(x.id)}</span></button>`).join('');
+   box.querySelectorAll('.hsw').forEach(b => b.onclick = ev => { ev.stopPropagation(); switchHero(b.dataset.id); });
+ }
+@@ -11793,7 +11862,7 @@
+     h += '</span>';
+   }
+   const prevR = +(el.dataset.r || 0); el.dataset.r = r;
+-  el.innerHTML = h; if(r === prevR + 1 && prevR > 0) gxPipFx(el); el.dataset.tip = `Room ${r} of ${ROOMS_PER_RUN} · Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ' · Boss' : ` · Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
++  el.innerHTML = h; if(r === prevR + 1 && prevR > 0) gxPipFx(el); el.dataset.tip = `Run progress: Room ${r} of ${ROOMS_PER_RUN} · Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ' · Boss' : ` · Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
+ }
+ 
+ /* ---------- Raumwahl ---------- */
+@@ -12077,7 +12146,7 @@
+   if(t !== 'shop' && t !== 'camp') return '';
+   const hs = heroList(); if(!hs.length) return '';
+   return `<div class="door-info">${hs.map(h => {
+-    const v = t === 'shop' ? `<i class="di-g">${h.gold || 0}</i>` : `<i class="di-h${h.hp < h.maxHp / 2 ? ' low' : ''}">${h.dead ? 0 : h.hp}/${h.maxHp}</i>`;
++    const v = t === 'shop' ? `<i class="di-g">${h.gold || 0}</i>` : `<i class="di-h" style="color:${hpCol(h.dead ? 0 : h.hp / h.maxHp)}">${h.dead ? 0 : h.hp}/${h.maxHp}</i>`;
+     return `<span class="di" title="${h.name}">${heroFace(h)}${v}</span>`; }).join('')}</div>`;
+ }
+ function showMap(){
+@@ -12111,7 +12180,7 @@
+ }
+ const shopRerollCost = p => 50 + 50 * ((p && p.shopRerolls) || 0);          // 50 Gold, +50 pro Klick (nur dieser Shop)
+ function showShop(h, p){
+-  hideOverlay();
++  hideOverlay(); hudGold();
+   const sh = p.shop, ui0 = roomScreen.querySelector('.shx-ui'), keep = ui0 && roomScreen.classList.contains('shopx') ? ui0.scrollTop : 0;
+   const carv = !!p.caravan;                                                // Karawanen-Laden: eigene Wüstenszene
+   roomScreen.className = 'show shop shopx shx' + (carv ? ' carv' : '');
+@@ -12119,7 +12188,6 @@
+   if(!bg0 || bg0.dataset.k !== (carv ? 'c' : 's')) roomScreen.innerHTML = `<div class="shx-bg" data-k="${carv ? 'c' : 's'}">${carv ? CARAVANSHOPBG() : SHOPBG()}</div><div class="shx-ui"></div>`;
+   const ui = roomScreen.querySelector('.shx-ui'), rc = shopRerollCost(p);
+   ui.innerHTML = `<div class="shx-head"><div><div class="shx-kick">${carv ? 'The Desert Caravan · −40% on everything' : 'The Wandering Merchant'}</div><h1>${carv ? 'Caravan Shop' : 'Shop'}<small>for ${h.name}</small></h1></div>
+-    <div class="shx-gold">${coinIcon}<b>${h.gold}</b></div>
+     <button class="shx-btn leave" id="shopLeave">Leave Shop</button></div>
+     <div class="shx-panel"><h3>Cards</h3><div class="shop-row" id="shopCards"></div></div>
+     <div class="shx-row2"><div class="shx-panel"><h3>Gems</h3><div class="shop-row" id="shopGems"></div></div>
+@@ -13418,6 +13486,7 @@
+   roomScreen.querySelectorAll('.ev2-obj.vote, .ev2-vbtn, .ev2-obj.digbtn').forEach(b => b.onclick = () => { if(!b.disabled && me && !busy()) dispatch({t:'ev', op:'vote', h:me, v:b.dataset.v}); });
+   roomScreen.querySelectorAll('.ev2-obj.hero, .ev2-hbtn').forEach(b => b.onclick = () => { if(!b.disabled && ev2Sel.id && !busy()) dispatch({t:'ev', op:'pick', h:ev2Sel.id, v:b.dataset.v}); });
+   roomScreen.querySelectorAll('.ev2-hero').forEach(b => b.onclick = () => { if(b.disabled) return; ev2Sel.id = b.dataset.h; ev2Show(); });
++  hudGold();
+   roomScreen.querySelectorAll('.gdon').forEach(b => b.onclick = () => { if(!b.disabled && !busy()) dispatch({t:'ev', op:'donate', h:b.dataset.h, amt:+b.dataset.a}); });
+   roomScreen.querySelectorAll('.fdg').forEach(b => b.onclick = () => { if(!busy()) dispatch({t:'ev', op:'feedgem', h:b.dataset.h, gem:+b.dataset.g}); });
+   const lv = $('#evLeave'); if(lv) lv.onclick = () => { if(me && !busy()) dispatch({t:'ev', op:'leave', h:me}); };
+@@ -14661,7 +14730,7 @@
+     roomScreen.classList.remove('show');
+     return showOverlay(`<h1>Waiting…</h1><p>${waitNames(S.party.filter(x => S.post[x] && !S.post[x].ready))} ${waitVerb()} not done yet.</p><div class="spinner"></div>`, null);
+   }
+-  S.uiHero = id; S.viewOverride = null; updateCounters();
++  S.uiHero = id; S.viewOverride = null; updateCounters(); hudGold();   // Gold oben = Held, der gerade dran ist (Shop, Lager, Belohnung)
+   const p = S.post[id], h = S.heroes[id];
+   if(p.kind === 'shop'){ if(!p.shopDone) return showShop(h, p); }
+   else if(p.kind === 'camp'){
+@@ -16083,22 +16152,87 @@
+ });
+ 
+ /* ---------- Lager ---------- */
++/* Lagerfeuer als eigene Szene (29.11.): Nachthimmel, Wald, Feuer in der Mitte, die eigenen Helden stehen links und rechts am Feuer.
++   Oben Kopf wie im Shop, darunter die 3 Optionen als Glas-Panel. Knopf: „Next hero“, solange ein weiterer eigener Held noch nicht am Feuer war, sonst „Leave the campfire“. */
++const hpCol = f => `hsl(${Math.round(Math.max(0, Math.min(1, f)) * 120)} 85% 58%)`;   // HP-Farbe: leer rot → halb gelb → voll grün (fließend)
++const CAMPBG = () => {
++  const R = evRand(53);
++  let stars = '';
++  for(let i = 0; i < 70; i++){ const x = R() * 1280, y = R() * 330, r = .6 + R() * 1.4; stars += `<circle class="cpx-star" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${r.toFixed(1)}" fill="#fff" opacity="${(.35 + R() * .55).toFixed(2)}" style="animation-delay:-${(R() * 6).toFixed(1)}s"/>`; }
++  const pine = (x, y, s, col) => `<path d="M${x} ${y - 120 * s}L${x + 26 * s} ${y - 70 * s}H${x + 14 * s}L${x + 40 * s} ${y - 28 * s}H${x + 22 * s}L${x + 52 * s} ${y}H${x - 52 * s}L${x - 22 * s} ${y - 28 * s}H${x - 40 * s}L${x - 14 * s} ${y - 70 * s}H${x - 26 * s}Z" fill="${col}"/>`;
++  let back = '', mid = '';
++  for(let i = 0; i < 22; i++){ const x = i * 62 + R() * 30, s = .9 + R() * .5; back += pine(x, 520 - R() * 16, s, '#141a2c'); }
++  for(let i = 0; i < 12; i++){ const x = i * 118 + R() * 40; if(x > 360 && x < 920) continue; const s = 1.3 + R() * .6; mid += pine(x, 572, s, '#0b0e18'); }
++  let grass = '';
++  for(let i = 0; i < 46; i++){ const x = R() * 1280, y = 600 + R() * 110; grass += `<path d="M${x.toFixed(0)} ${y.toFixed(0)}l-4 -12M${x.toFixed(0)} ${y.toFixed(0)}l1 -15M${x.toFixed(0)} ${y.toFixed(0)}l5 -11" stroke="#1e2a1c" stroke-width="2" stroke-linecap="round"/>`; }
++  return `<svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
++<defs>
++ <linearGradient id="cpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#070814"/><stop offset=".55" stop-color="#171633"/><stop offset=".8" stop-color="#2c1f3a"/><stop offset="1" stop-color="#3a2430"/></linearGradient>
++ <radialGradient id="cpGlow" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffb35a" stop-opacity=".55"/><stop offset=".4" stop-color="#ff7a2a" stop-opacity=".2"/><stop offset="1" stop-color="#ff7a2a" stop-opacity="0"/></radialGradient>
++ <radialGradient id="cpMoon" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8e4ff" stop-opacity=".35"/><stop offset="1" stop-color="#e8e4ff" stop-opacity="0"/></radialGradient>
++ <linearGradient id="cpGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1620"/><stop offset="1" stop-color="#0c0a10"/></linearGradient>
++ <radialGradient id="cpVig" cx=".5" cy=".55" r=".75"><stop offset=".55" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".75"/></radialGradient>
++</defs>
++<rect width="1280" height="720" fill="url(#cpSky)"/>${stars}
++<circle cx="1110" cy="190" r="110" fill="url(#cpMoon)"/><mask id="cpMoonM"><rect width="1280" height="720" fill="#fff"/><circle cx="1124" cy="182" r="31" fill="#000"/></mask><circle cx="1110" cy="190" r="34" fill="#f2eedc" mask="url(#cpMoonM)"/>
++<path d="M0 470L140 400L260 440L400 380L560 430L700 370L860 420L1000 386L1140 432L1280 400V560H0Z" fill="#1c1a32"/>
++${back}
++<path d="M0 560Q320 538 640 552Q960 538 1280 560V720H0Z" fill="url(#cpGround)"/>
++<ellipse class="cpx-gl" cx="640" cy="650" rx="560" ry="170" fill="url(#cpGlow)"/>
++${mid}${grass}
++<rect width="1280" height="720" fill="url(#cpVig)"/>
++</svg>`;
++};
++const CAMP_FIRE = () => {
++  let em = '';
++  for(let i = 0; i < 14; i++) em += `<i style="left:${(38 + Math.random() * 24).toFixed(0)}%;animation-delay:-${(Math.random() * 3).toFixed(2)}s;animation-duration:${(2.2 + Math.random() * 1.6).toFixed(2)}s;--dx:${(Math.random() * 60 - 30).toFixed(0)}px"></i>`;
++  return `<div class="cpx-fire"><div class="cpx-halo"></div><div class="cpx-emb">${em}</div>
++  <svg viewBox="0 0 200 170" width="200" height="170">
++   <ellipse cx="100" cy="158" rx="84" ry="10" fill="#000" opacity=".45"/>
++   ${[0, 1, 2, 3, 4, 5, 6, 7].map(i => { const a = i / 8 * Math.PI * 2; return `<ellipse cx="${(100 + Math.cos(a) * 62).toFixed(0)}" cy="${(152 + Math.sin(a) * 9).toFixed(0)}" rx="13" ry="8" fill="${i % 2 ? '#4a4652' : '#5c5866'}" stroke="#14121a" stroke-width="2"/>`; }).join('')}
++   <g class="cpx-fl f3"><path d="M100 18C122 52 150 78 138 118C132 142 116 150 100 150C82 150 64 142 60 118C52 80 84 66 100 18Z" fill="#e8461a"/></g>
++   <g class="cpx-fl f2"><path d="M100 46C116 72 132 92 124 122C120 140 110 148 100 148C88 148 78 140 76 122C72 98 90 82 100 46Z" fill="#ff9a2a"/></g>
++   <g class="cpx-fl f1"><path d="M100 82C110 98 116 110 112 128C110 140 106 146 100 146C94 146 88 140 88 128C86 114 94 104 100 82Z" fill="#ffe27a"/></g>
++   <path d="M44 156L156 132" stroke="#6b4426" stroke-width="13" stroke-linecap="round"/><path d="M44 156L156 132" stroke="#2a1a0e" stroke-width="13" stroke-linecap="round" stroke-dasharray="2 18" opacity=".6"/>
++   <path d="M48 132L152 158" stroke="#7a5030" stroke-width="13" stroke-linecap="round"/><circle cx="152" cy="158" r="6" fill="#c8945a" stroke="#4a2e18" stroke-width="2"/><circle cx="44" cy="156" r="6" fill="#c8945a" stroke="#4a2e18" stroke-width="2"/>
++  </svg></div>`;
++};
++function campHeroHTML(x, cur){
++  const p = S.post[x.id] || {}, f = x.hp / x.maxHp;
++  const st = p.restDone ? 'Rested' : p.upgradeDone ? 'Upgraded' : p.unsocketDone ? 'Unsocketed' : p.campDone ? 'Done' : '';
++  return `<div class="cpx-hero${cur ? ' cur' : ''}${mine(x.id) ? '' : ' other'}">
++    ${st ? `<span class="cpx-done">✓ ${st}</span>` : ''}
++    <div class="cpx-fig">${heroPortrait(x.id, 86, true)}</div>
++    <div class="cpx-tag"><b>${x.name}</b><span style="color:${hpCol(f)}">${x.hp}/${x.maxHp} HP</span></div></div>`;
++}
+ function showCamp(h, p){
+-  $('#gemScreen').classList.remove('show'); roomScreen.classList.remove('show');
++  $('#gemScreen').classList.remove('show'); hideOverlay();
+   const healAmt = Math.min(Math.round(h.maxHp * campHeal(h)), h.maxHp - h.hp);
+   const anyGems = h.deck.some(c => c.gems.length), anyUp = h.deck.some(canUpgrade);
+   const chosen = p.restDone ? 'Rest' : p.unsocketDone ? 'Unsocket' : p.upgradeDone ? 'Upgrade' : null;
+   const note = (done, fallback) => done ? 'Done' : chosen ? `You chose ${chosen}` : fallback;
+-  showOverlay(`<div class="herohead">${h.name}</div><h1>Campfire</h1>
+-    <p>A quiet place to rest. ${h.name} chooses <b>one</b>: rest, take a gem out of a card or upgrade a card – each hero for themselves.</p>
++  const restTip = p.restDone ? `${h.name}: rested ${p.restFrom != null ? p.restFrom + ' → ' : ''}${h.hp} / ${h.maxHp} HP`
++    : `${h.name}: ${h.hp} / ${h.maxHp} HP${healAmt > 0 ? ` → ${h.hp + healAmt} / ${h.maxHp} after resting` : ' (full)'}`;
++  const next = S.party.find(x => x !== h.id && mine(x) && S.post[x] && S.post[x].kind === 'camp' && !S.post[x].campDone && !S.post[x].ready);
++  roomScreen.className = 'show shx cpx';
++  if(!roomScreen.querySelector('.shx-bg[data-k="camp"]'))
++    roomScreen.innerHTML = `<div class="shx-bg" data-k="camp">${CAMPBG()}</div><div class="cpx-scene"></div><div class="shx-ui"></div>`;
++  const party = (S.party || []).map(id => S.heroes[id]).filter(Boolean), half = Math.ceil(party.length / 2);
++  const sc = roomScreen.querySelector('.cpx-scene'), key = party.map(x => x.id + x.hp + (S.post[x.id] || {}).campDone + (S.post[x.id] || {}).restDone + (S.post[x.id] || {}).upgradeDone + (S.post[x.id] || {}).unsocketDone).join() + '|' + h.id;
++  if(sc.dataset.k !== key){ sc.dataset.k = key;
++    sc.innerHTML = `<div class="cpx-side l">${party.slice(0, half).reverse().map(x => campHeroHTML(x, x === h)).join('')}</div>${CAMP_FIRE()}<div class="cpx-side r">${party.slice(half).map(x => campHeroHTML(x, x === h)).join('')}</div>`; }
++  const ui = roomScreen.querySelector('.shx-ui');
++  ui.innerHTML = `<div class="shx-head"><div><div class="shx-kick">A moment of rest</div><h1>Campfire<small>for ${h.name}</small></h1></div>
++    <button class="shx-btn" id="campLeave">${next ? `Next hero<small>${S.heroes[next].name}</small>` : 'Leave the campfire'}</button></div>
++    <div class="shx-panel cpx-panel"><h3>Choose one <span>· each hero for themselves</span></h3>
+     <div class="camp">
+-      <button class="campopt" id="campRest" ${chosen ? 'disabled' : ''} data-tip="${h.name}: ${h.hp} / ${h.maxHp} HP${healAmt > 0 ? ` → ${h.hp + healAmt} / ${h.maxHp} after resting` : ' (full)'}"><div class="ci">${campFireSVG}</div><b>Rest</b><span>Heal 30% of max HP<br><em>${note(p.restDone, healAmt > 0 ? `+${healAmt} HP` : 'Already at full HP')}</em></span></button>
+-      <button class="campopt" id="campGem" ${anyGems && !chosen ? '' : 'disabled'}><div class="ci">${gemSVG({type:'damage', tier:3}, 56)}</div><b>Unsocket</b><span>Take one gem out of a card<br><em>${note(p.unsocketDone, anyGems ? 'It goes back into the bag' : 'No socketed gems yet')}</em></span></button>
++      <button class="campopt" id="campRest" ${chosen ? 'disabled' : ''} data-tip="${restTip}"><div class="ci">${campFireSVG}</div><b>Rest</b><span>Heal ${Math.round(campHeal(h) * 100)}% of max HP<br><em>${p.restDone ? 'Done' : chosen ? `You chose ${chosen}` : healAmt > 0 ? `+${healAmt} HP` : 'Already full'}</em></span></button>
++      <button class="campopt" id="campGem" ${anyGems && !chosen ? '' : 'disabled'}><div class="ci">${gemSVG({type:'damage', tier:3}, 56)}</div><b>Unsocket</b><span>Take one gem out of a card<br><em>${note(p.unsocketDone, anyGems ? 'It goes back into the bag' : 'No socketed gems')}</em></span></button>
+       <button class="campopt" id="campUp" ${anyUp && !chosen ? '' : 'disabled'}><div class="ci">${SVG.anvil || SVG.hammer || gemSVG({type:'protection', tier:5}, 56)}</div><b>Upgrade</b><span>Upgrade one card<br><em>${note(p.upgradeDone, anyUp ? '' : 'Nothing to upgrade')}</em></span></button>
+-    </div>
+-    <button id="ovBtn">Leave the campfire</button>`, () => { hideOverlay(); dispatch({t:'campdone', h:h.id}); }, true);
++    </div></div>`;
++  $('#campLeave').onclick = () => { if(busy()) return; dispatch({t:'campdone', h:h.id}); };
+   $('#campRest').onclick = () => { if(chosen || busy()) return; try { if(!PREVIEW) AUDIO.sfx('rest'); } catch(e){} dispatch({t:'rest', h:h.id}); };
+-  $('#campGem').onclick = () => { if(!anyGems || chosen) return; p.campChoice = 'unsocket'; showGemScreen(h, p, 'unsocket'); };
++  $('#campGem').onclick = () => { if(!anyGems || chosen) return; p.campChoice = 'unsocket'; roomScreen.classList.remove('show'); showGemScreen(h, p, 'unsocket'); };
+   $('#campUp').onclick = () => { if(!anyUp || chosen) return; showCampUpgrade(h, p); };
+ }
+ function showUpgradePreview(c, onConfirm){             // Vorschau: vorher -> nachher
+@@ -17894,7 +18028,7 @@
+   thermal:'Thermal Shock', plagueGarden:'Plague Garden', webLife:'Web of Life', avatarEl:'Avatar of the Elements', eternalFlame:'Eternal Flame', spWolf:'Spirit Wolf', communion:'Spirit Communion', feral:'Feral Ascension', heartForest:'Heart of the Forest', avatarWild:'Avatar of the Wild'});
+ Object.assign(STATUS_CLS, {empower:'crit-f', scorch:'burn-f', radiance:'crit-f', hot:'heal-f'});
+ GLOSS_STATUS.push(
+-  ['m2elemIcon', 'Elements (Elemental Mage)', 'Elemental Mage cards show their element (Fire, Ice or Lightning) in the top right corner. Playing all 3 elements in one turn makes the next elemental card this turn play twice (Elemental Instability, once per turn). Lightning damage is random, Fire builds Burn, Ice builds Ice until the enemy is Frozen.'],
++  ['m2elemIcon', 'Elements (Elemental Mage)', 'The shape and color of the Energy cost show the element of an Elemental Mage card: flame = Fire, ice crystal = Ice, lightning star = Lightning. Playing all 3 elements in one turn makes the next elemental card this turn play twice (Elemental Instability, once per turn). Lightning damage is random, Fire builds Burn, Ice builds Ice until the enemy is Frozen.'],
+   ['m2elemIcon', 'Elemental Armor', 'Frost, Fire and Static Armor: Block, and the next enemy that hits the hero gets Ice, Burn or Lightning damage.'],
+   ['m2spiritIcon', 'Spirits (Druid)', 'The Druid always walks with one Spirit: Wolf (+5 damage against Weak enemies), Bear (every hero ignores the first 3 damage from enemies each round), Deer (+4 heal on heroes below 50% HP), Raven (Skills: 33% to draw 1, once per round) or Spider (each attack hit applies 1 Poison). At the start of each round and when the Spirit changes (not to the same one) he gets its Spirit Card: free, Vanish – Wolf: 2 damage + Weak, Bear: Guard + 2 Block, Deer: heal 3, Raven: draw 1, Spider: 3 Poison.'],
+   ['m2wrathIcon', 'Wrath (Celestial Mage)', 'After 3 healing effects in one turn (Fractured Halo can change this) the Celestial Mage enters Wrath for the rest of the turn: single-target heals hit an enemy, heals on all heroes hit ALL enemies, heal over time becomes damage over time. Cleanse and Block stay the same.'],
+@@ -18075,6 +18209,18 @@
+     if(d.view){ HSEL.view = d.view.split(':'); drawHeroSelect(); }
+   });
+   hsDragSetup(el);
++  el.addEventListener('dblclick', ev => {                              // Doppelklick auf eine Figur: in den ersten freien Teamplatz (29.11.)
++    const t = ev.target.closest('.hs-mini[data-view], .hs-tile[data-view]'), ctx = HSEL.ctx; if(!t || !ctx) return;
++    const [cls, spec] = t.dataset.view.split(':'); if(!cls || !spec) return;
++    const team = ctx.team;
++    if(clsKeys(cls).some(k => team[k] && team[k].spec === spec)) return toast('This subclass is already in the team.');
++    const key = clsKeys(cls).find(k => !team[k]); if(!key) return toast('Every subclass only once.');
++    ctx.onPick(key, spec);
++    const tm = HSEL.ctx.team;
++    if(!(tm[key] && tm[key].spec === spec)) return;                    // nicht hinzugefügt (z. B. Team voll – Hinweis kam schon)
++    if(ctx.mode === 'solo'){ HSEL.order = (HSEL.order || []).filter(x => x !== key && tm[x]); HSEL.order.push(key); }
++    HSEL.view = [cls, spec]; drawHeroSelect();
++  });
+   el.addEventListener('mouseover', ev => { const c = ev.target.closest('.hs-dchip'); if(c) hsCardPrev(el, c); });   // Startdeck: Karte beim Drübermausen
+   el.addEventListener('mouseout', ev => { const c = ev.target.closest('.hs-dchip'); if(c && !c.contains(ev.relatedTarget)) hsCardPrev(el, null); });
+   return el;
+@@ -18135,6 +18281,14 @@
+   drawHeroSelect();
+ }
+ /* Zeichnet nur, was sich geändert hat – Lobby-Meldungen kommen alle paar Sekunden und dürfen weder Scrollen noch Hover stören */
++/* Kompakte Passiv-Darstellung in der Heldenwahl für lange Passive (29.11.): gleiche Infos, aber gegliedert statt Textblock */
++const HS_PASSIVE_COMPACT = {
++  druid: () => {
++    const fx = {wolf:'+5 dmg vs Weak', bear:'all: −3 dmg/round', deer:'+4 heal below 50%', raven:'Skills: 33% draw 1', spider:'+1 Poison per hit'};
++    return `Each fight starts with a random Spirit. Every round and whenever the Spirit changes you get its free Spirit Card (Vanish).
++      <span class="hs-spirits">${Object.keys(fx).map(k => `<span class="hs-spirit" data-tip="${M2_SPIRITS[k].name}: ${M2_SPIRITS[k].fx}">${M2_ART.spiritIcon(k, 24)}<span><b>${M2_SPIRITS[k].name.replace(' Spirit', '')}</b>${fx[k]}</span></span>`).join('')}</span>`;
++  },
++};
+ const HS_POS = ['Front', '2.', '3.', 'Rear'];                         // Teamplätze in der Heldenwahl
+ function drawHeroSelect(){
+   const el = heroSelectEl(), ctx = HSEL.ctx; if(!ctx) return;
+@@ -18199,7 +18353,7 @@
+   else if(t) why = coop ? '✓ This is your hero.' : '✓ In your team.';
+   else if(n >= 4) why = 'Team is full – remove a hero first.';
+   else if(!freeK) why = 'Every subclass only once.';
+-  else why = n ? '' : 'Drag it into a team slot to add it.';
++  else why = n ? '' : 'Drag or double-click to add.';
+   el.querySelector('.hs-detail').style.setProperty('--sc', sp.color);
+   const descParts = sp.desc.split(/(?<=[.!?])\s+/), shortD = sp.desc.length <= 190, lead = shortD ? sp.desc : descParts[0], rest = shortD ? '' : descParts.slice(1).join(' ');
+   part('dhead', [vCls, vSpec, act, why], () => {
+@@ -18210,7 +18364,7 @@
+   part('dbody', [vCls, vSpec], () => {
+     const box = el.querySelector('.hs-dbody');
+     hideKeywords(); kwFor = null;
+-    box.innerHTML = `<div class="hs-passive"><span class="sp-pic">${svgUid(passiveIconOf(sp))}</span><span><em>${sp.passiveName}:</em> ${sp.passive}</span></div>
++    box.innerHTML = `<div class="hs-passive"><span class="sp-pic">${svgUid(passiveIconOf(sp))}</span><span><em>${sp.passiveName}:</em> ${HS_PASSIVE_COMPACT[vSpec] ? HS_PASSIVE_COMPACT[vSpec]() : sp.passive}</span></div>
+       ${rest ? `<p class="hs-desc">${rest}</p>` : ''}<h3>Starting deck (${sp.starter.length} cards)</h3><div class="hs-deck"></div>`;
+     const keepH = S.heroes, keepP = S.party;                 // Karten mit Grundwerten zeigen, nicht mit Gold/Corruption des letzten Runs
+     S.heroes = {}; S.party = [];
+@@ -18405,8 +18559,8 @@
+   showOverlay(`<h1>Tutorial</h1><div class="tutorial"><div class="tcols">
+     <ul>
+       <li><b>Goal:</b> cross 4 biomes of 10 rooms each with 1–4 heroes – a boss waits at the end of every biome (after each boss you may end the run or go deeper), and every biome has its own Affix. If one hero falls, the others fight on; fallen heroes return after the fight.</li>
+-      <li><b>Turns:</b> all heroes play at the same time (switch with the buttons or keys 1–4), then the enemies act. Each hero gets <b>5 Energy</b> (unspent Energy is saved, max 10) and draws <b>5 cards</b>.</li>
+-      <li><b>Play a card:</b> click it or drag it onto the target (keys Q W E R T Z U). Cards marked <i>Any hero</i> can target an ally.</li>
++      <li><b>Turns:</b> all heroes play at the same time (switch with the buttons or Tab), then the enemies act. Each hero gets <b>5 Energy</b> (unspent Energy is saved, max 10) and draws <b>5 cards</b>.</li>
++      <li><b>Play a card:</b> click it or drag it onto the target (keys 1–9, 0 for the 10th card). Cards marked <i>Any hero</i> can target an ally.</li>
+       <li><b>Hover</b> a card in your hand: its mechanics are explained next to it. Hover any icon (statuses, enemy intents, energy) to see what it does.</li>
+       <li><b>Read the enemy:</b> the icon above an enemy shows its next move. Kill healers and buffers first.</li>
+       <li><b>End your turn:</b> button bottom right or <b>Space</b>. Unused cards are discarded.</li>
+@@ -18514,7 +18668,7 @@
+   if(el._tipHtml) tipEl.innerHTML = el._tipHtml;
+   else if(i > 0 && i < 40){ const b = document.createElement('b'); b.textContent = cap(text.slice(0, i)); tipEl.append(b, document.createTextNode(cap(text.slice(i + 1)))); }
+   else tipEl.textContent = cap(text);
+-  tipEl.classList.add('show'); tipFor = el;
++  tipEl.classList.add('show'); tipFor = el; el._tipShown = el.dataset.tip;
+   const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect();
+   let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8;
+   if(y < 6) y = r.bottom + 8;
+@@ -18529,6 +18683,15 @@
+   if(el){ showTip(el); clearTimeout(tipTimer); tipTimer = setTimeout(hideTip, 3000); } else hideTip();
+ }, {passive:true});
+ document.addEventListener('scroll', hideTip, true);
++/* Tooltip aktuell halten (29.11.): wird das Element darunter neu gezeichnet (z. B. Rest nach dem Rasten), zeigt der Tooltip den neuen Text */
++let tipMX = -1, tipMY = -1;
++document.addEventListener('mousemove', ev => { tipMX = ev.clientX; tipMY = ev.clientY; }, {passive:true});
++setInterval(() => {
++  if(!tipFor) return;
++  if(tipFor.isConnected && tipFor.dataset.tip === tipFor._tipShown) return;
++  const el = tipMX >= 0 ? tipSource(document.elementFromPoint(tipMX, tipMY)) : null;
++  if(el) showTip(el); else hideTip();
++}, 250);
+ 
+ /* ---------- Tastatur & Klicks ---------- */
+ $('#endTurn').addEventListener('click', localEndTurn);
+@@ -18542,10 +18705,15 @@
+   if($('#gemScreen').classList.contains('show')){ if(k === 'escape') openMenu(); return; }
+   if($('#overlay').classList.contains('show')){ if(k === 'escape' && S.runActive) openMenu(); return; }
+   if(k === ' ' || k === 'enter'){ ev.preventDefault(); localEndTurn(); }
+-  if(['1','2','3','4'].includes(k) && S.phase === 'hero'){ const l = heroList().filter(x => mine(x.id) && !x.dead); if(l[+k - 1]) switchHero(l[+k - 1].id); }
+-  else if(k === 'escape'){ if(S.selected !== null) deselect(); else openMenu(); }
++  if(k === 'tab' && S.phase === 'hero'){                              // Heldenwechsel: Tab vor, Shift+Tab zurück
++    ev.preventDefault();
++    const l = heroList().filter(x => mine(x.id) && !x.dead); if(l.length < 2) return;
++    const i = Math.max(0, l.findIndex(x => x.id === S.active));
++    return switchHero(l[(i + (ev.shiftKey ? l.length - 1 : 1)) % l.length].id);
++  }
++  if(k === 'escape'){ if(S.selected !== null) deselect(); else openMenu(); }
+   else if(k === 'i' && S.runActive){ INV.id = null; showInventory(); }
+-  else if(CARD_KEYS.includes(k)) onCardClick(CARD_KEYS.indexOf(k));
++  else if(cardKeyIndex(ev.code) >= 0 && S.phase === 'hero') onCardClick(cardKeyIndex(ev.code));
+ });
+ 
+ buildBattleBg();

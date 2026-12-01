@@ -1,0 +1,12 @@
+cd /home/claude/ev2 && cp game_before_clean.bak game_before_ev2.html && python3 clean_ui.py >/tmp/b1.log 2>&1 && python3 inject.py >/tmp/b2.log 2>&1; tail -1 /tmp/b2.log
+python3 - <<'P'
+import re
+s=open('/home/claude/src/game.html',encoding='utf-8').read()
+bl=re.findall(r'<script[^>]*>(.*?)</script>',s,re.S)
+import subprocess
+for i,b in enumerate(bl):
+  open(f'/tmp/sc{i}.js','w').write(b)
+  r=subprocess.run(['node','--check',f'/tmp/sc{i}.js'],capture_output=True,text=True)
+  if r.returncode: print('SYNTAX', i, r.stderr[:400])
+print('scripts', len(bl))
+P

@@ -1,0 +1,12 @@
+# 28.11. Nachträge: Belohnungs-Toast weg, Gegner-Intent inkl. Angreifer-Effekte, Event-Entfernen mit Rauch
+rep("h.deck.push(nc); toast(`${h.name} added ${nc.foil ? 'FOIL ' : ''}${CARDS[a.key].name}`); }", "h.deck.push(nc); }")
+# Intent-Zahl: alle Effekte des Angreifers (Strength, Weak, Dream, Overgrown, Witching Hour)
+rep("const attackValue = (e, base) => {", "const intentValue = (e, base) => { let v = attackValue(e, base); if(e.status.overgrown) v = Math.round(v * (1 + AFX().overgrown / 100)); if(e.status.witching) v += AFX().witch * e.status.witching; return v; };   // Anzeige im Intent\nconst attackValue = (e, base) => {")
+rep("const type = tauntH && atkOf(it) !== 'pierce' ? 'normal' : atkOf(it), v = attackValue(e, it.dmg), T = ATK_TYPES[type];", "const type = tauntH && atkOf(it) !== 'pierce' ? 'normal' : atkOf(it), v = intentValue(e, it.dmg), T = ATK_TYPES[type];")
+rep("#hud .rprog{display:flex;", "#statsBtn{margin-left:8px}\n#hud .rprog{display:flex;")
+# Keine Toasts mehr beim Gem-Bekommen (eigene und fremde Helden)
+rep("      toast(`${h.name} fused 3 gems into a ${gemTitle(ng)}!`);\n", "")
+rep(" toast(`${h.name} bought a ${gemTitle(item.gem)}`);", "")
+rep(" toast(`${h.name} found a ${RUNE_TYPES[rn.type].name}!`);", "")
+rep(" toast(`${h.name} stole a ${gemTitle(ng)}!`);", "")
+rep(" toast(`💎 ${h.name} found a ${gemTitle(g)}!`);", "")

@@ -1,0 +1,643 @@
+# Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
+import re as _re, os as _os
+_D = '/home/claude/ev2/c30/'
+_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js'] if _os.path.exists(_D + f)]
+_js = '\n'.join(open(_D + f).read() for f in _files)
+_scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
+s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
+if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
+# Mark: höchstens +30 %
+_n0 = len(_re.findall(r'(\b[\w.]+)\.status\.mark / 100', s))
+s = _re.sub(r'(\b[\w.]+)\.status\.mark / 100', r'Math.min(MARK_CAP, \1.status.mark) / 100', s)
+R("""mk('Marks', `+${t.status.mark}%`);""", """mk('Marks', `+${Math.min(MARK_CAP, t.status.mark)}%`);""")
+# Sperren mit Grund (Dauerprägung 1×/Kampf, kein Block, zu wenige Diener …)
+R("""const axBlocked = (h, s) => !!(s && s.ax && s.ax.spend && (h.gold || 0) < s.ax.spend);""", """const axBlocked = (h, s) => !!(s && s.ax && s.ax.spend && (h.gold || 0) < s.ax.spend) || c30Blocked(h, s);""")
+R("""    if(axBlocked(h, s)) toast(`Not enough Gold (${h.gold}/${s.ax.spend})`);""", """    if(axBlocked(h, s)){ const rr = c30BlockReason(h, s); toast(rr || `Not enough Gold (${h.gold}/${s.ax.spend})`); }""")
+# Enduring Thorns: 50 % (75 %) der Dornen bleiben
+R("""  if(!h.status.enduring) delete h.status.thorns;""", """  if(!h.status.enduring) delete h.status.thorns; else if(h.status.thorns) h.status.thorns = Math.ceil(h.status.thorns * (h.status.enduring >= 2 ? .75 : .5));""")
+R("""function plTeamTurnEnd(){ dmTeamTurnEnd(); for(const h of living()) if((h.status.enduring || 0) >= 2) applyStatus(h, 'thorns', bcpm(h, 'enduring', 2)); }""", """function plTeamTurnEnd(){ dmTeamTurnEnd(); }""")
+# Shieldstrike: Text
+R("""${x.eatBlock ? '' : ' Does not consume Block.'}`);""", """${x.eatBlock ? '' : x.halfBlock ? ' Then consume <b>50%</b> of your Block.' : ' Does not consume Block.'}`);""")
+# ---- Teil 2: Haken für neue Mechaniken ----
+R("""if((e.status.dream || 0) >= 4) v = Math.floor(v * 0.75); return e.status.weak ? Math.round(v * WEAK_MULT) : v; };""", """if((e.status.dream || 0) >= 4) v = Math.floor(v * 0.75); v = c3AtkMod(e, v); return e.status.weak ? Math.round(v * WEAK_MULT) : v; };""")
+R("""  const hitSet = new Set();
+  if(it.dmg){""", """  const hitSet = new Set();
+  delete e.c3atkMul; const c3cancel = it.dmg && e.c3traps && e.c3traps.length ? await c3TrapsFire(e, it) : false;   // Fallen lösen vor dem Angriff aus
+  if(e.dead){ checkHeroDeaths(); return; }
+  if(it.dmg && !c3cancel){""")
+R("""  const targets = [...hitSet].filter(h => !h.dead);""", """  delete e.c3atkMul; const targets = [...hitSet].filter(h => !h.dead);""")
+R("""        let v = attackValue(e, it.dmg); if(m !== 1) v = Math.max(1, Math.round(v * m));""", """        let v = attackValue(e, it.dmg); if(m !== 1) v = Math.max(1, Math.round(v * m)); v = Math.round(v * c3GuardMul(e, h));""")
+R("""hitSet.add(h); plOnHit(h, v, plB0, e);""", """hitSet.add(h); plOnHit(h, v, plB0, e); c3AfterHit(e, h);""")
+R("""list.push(hitFor(afx(m === 1 ? attackValue(e, it.dmg) : Math.max(1, Math.round(attackValue(e, it.dmg) * m))), it));""", """list.push(hitFor(Math.round(c3GuardMul(e, h) * afx(m === 1 ? attackValue(e, it.dmg) : Math.max(1, Math.round(attackValue(e, it.dmg) * m)))), it));""")
+R("""{ const keep = h.hand.filter(isRetain); h.discard.push""", """{ const keep = h.hand.filter(isRetain); c3Retained(keep); h.discard.push""")
+R("""const has = ENEMY_DEBUFFS.filter(k => w.status[k])""", """const has = ENEMY_DEBUFFS.filter(k => w.status[k] && !(k === 'poison' && c3Sealed(w)))""")
+R("""    ['poison','burn','ice','weak','vulnerable'].forEach(k => delete e.status[k]);
+    e.frozen = false;""", """    ['poison','burn','ice','weak','vulnerable'].forEach(k => { if(!(k === 'poison' && c3Sealed(e))) delete e.status[k]; });
+    e.frozen = false;""")
+R("""e.status.mark = 0; updateUnit(e); floatText(e, 'Detonate!', 'crit-f');""", """if(e.status.c3weakspot){ delete e.status.c3weakspot; floatText(e, 'Marks kept!', 'status-f'); } else e.status.mark = 0; updateUnit(e); floatText(e, 'Detonate!', 'crit-f');""")
+R("""if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', 1);""", """if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', h.status.c3lord ? 2 : 1);""")
+R("""const times = !now && h.status.mutation && sv.atk >= 20 ? 2 : 1;""", """const times = (!now && h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""")
+R("""const primary = s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""", """const primary = s.ax && s.ax.c3 === 'portal' ? (k % 2 === 0 ? AL[0] : AL[AL.length - 1]) : s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""")
+R("""        for(const t of group){
+          const left = alive().length;""", """        for(const t of group){ if(t.dead) continue;
+          const left = alive().length;""")
+R("""  checkHeroDeaths();
+  if(allHeroesDead()){ await sleep(500); return defeat(); }
+  if(!alive().length){ S.phase = 'won'; await sleep(600); return victory(); }""", """  checkHeroDeaths();
+  if(S.c3depth && (allHeroesDead() || !alive().length)) return;      // verschachtelt gespielt (Ball Lightning, Paradox): Sieg/Niederlage prüft der äußere Aufruf
+  if(allHeroesDead()){ await sleep(500); return defeat(); }
+  if(!alive().length){ S.phase = 'won'; await sleep(600); return victory(); }""")
+R("""  if(!h.dead) await axPost(h, c, s, d, killed, AX);""", """  if(anyCrit) KX.c3anyCrit = true;
+  if(!h.dead) await axPost(h, c, s, d, killed, AX);""")
+R("""last enemy|Targets/i""", """last enemy|Targets|Lifeline|linked|Pain Chain|Sigil|Trap|Static|Spark Arrow|Soul Weapon|created card|Servant/i""")
+# ---- Testbericht 30.11. ----
+# 1) Karten, deren Schaden erst beim Ausspielen entsteht (Block/Thorns als Schaden), sind Einzelziel-Angriffe mit Ziel; Angriffsart auch ohne Grundschaden
+R("""  s.atkType = !s.dmg ? null :""", """  s.atkType = !s.dmg && !(s.kx && (s.kx.blockDmgPct || s.kx.thornsDmgPct || s.kx.thornAoe)) ? null :""")
+R("""const needsTarget = s => (s.ax && s.ax.toBack) ? false : (s.ax && s.ax.needT) || s.fling""", """const needsTarget = s => (s.ax && s.ax.toBack) ? false : (s.ax && s.ax.needT) || (s.kx && (s.kx.blockDmgPct || s.kx.thornsDmgPct) && !s.dmg && !s.aoe && !s.random && s.atkType !== 'front' && s.atkType !== 'back') || s.fling""")
+# 2) Mehrfachtreffer: Status pro Treffer steht im Text
+for k, lbl, dk in [('poison','Poison','d.poison||0'),('burn','Burn','d.burn||0'),('ice','Ice','d.ice||0')]:
+  R(f"""  if(s.{k}) L.push(`Apply ${{n(s.{k}, {dk})}} {lbl}.`);""", f"""  if(s.{k}) L.push(`Apply ${{n(s.{k}, {dk})}} {lbl}${{s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}}.`);""")
+R("""  if(s.weak) L.push(`Apply ${n(s.weak, d.weak)} Weak.`);
+  if(s.vuln) L.push(`Apply ${n(s.vuln, d.vuln)} Vulnerable.`);""", """  if(s.weak) L.push(`Apply ${n(s.weak, d.weak)} Weak${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);
+  if(s.vuln) L.push(`Apply ${n(s.vuln, d.vuln)} Vulnerable${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);""")
+R("""  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed.`);""", """  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""")
+# 3) Spirit Bond: auch die Geisterkarte auf der Hand, Spinne +2 Poison
+R("""    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable · Bear +8 Block · Deer +5 heal · Raven +1 draw.`]},""",
+  """    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit (also one in your hand) get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable · Bear +8 Block · Deer +5 heal · Raven +1 draw · Spider +2 Poison.`]},""")
+R("""    if((M.bond[M.spirit] || 0) > 0){ M.bond[M.spirit]--; const e = {wolf:{weak:1, vuln:1}, bear:{block:8}, deer:{heal:5}, raven:{draw:1}}[M.spirit]; for(const k in e) b[k] = (b[k] || 0) + e[k]; }""",
+  """    if((M.bond[M.spirit] || 0) > 0){ M.bond[M.spirit]--; const e = M2_BOND[M.spirit] || {}; for(const k in e) b[k] = (b[k] || 0) + e[k]; }""")
+R("""  if(x.bond && M.spirit){ M.bond = M.bond || {}; M.bond[M.spirit] = (M.bond[M.spirit] || 0) + x.bond; }""",
+  """  if(x.bond && M.spirit){ M.bond = M.bond || {}; let left = x.bond; const key = M2_SPIRITS[M.spirit].card, e = M2_BOND[M.spirit] || {};
+    for(const c of h.hand){ if(left <= 0) break; if(c.key !== key || c.m2bond) continue; c.m2b = {...(c.m2b || {})}; for(const k in e) c.m2b[k] = (c.m2b[k] || 0) + e[k]; c.m2bond = 1; left--; if(!PREVIEW) floatText(h, `${CARDS[key].name} empowered`, 'status-f'); }
+    if(left > 0) M.bond[M.spirit] = (M.bond[M.spirit] || 0) + left; if(!PREVIEW) renderHand(); }""")
+R("""function m2GenSpirit(h, n = 1){""", """const M2_BOND = {wolf:{weak:1, vuln:1}, bear:{block:8}, deer:{heal:5}, raven:{draw:1}, spider:{poison:2}};   // Spirit Bond (Testbericht 30.11.: Spinne +2 Poison)
+function m2GenSpirit(h, n = 1){""")
+# 4) Avatar of Rage: einmal pro Zug auch, wenn man schon zu Zugbeginn unter 25 % ist
+R("""First time each turn below 25% HP: heal 10.""", """Once per turn while below 25% HP: heal 10.""")
+# ---- Gegner-Balance 30.11. nachmittags ----
+# Tanks greifen etwas seltener an und blocken häufiger; alle anderen blocken 5–10 % häufiger
+R("""    if(e.ecls === 'berserker' && m.dmg) x *= 2; if(m.if === 'hurt') x *= 1.5;""", """    if(e.ecls === 'berserker' && m.dmg) x *= 2; if(m.if === 'hurt') x *= 1.5;
+    if(m.block || m.blockAllies || m.protect) x *= e.ecls === 'tank' ? 1.25 : 1.08;   // Block-Aktionen häufiger (Tanks deutlich)
+    if(m.dmg && e.ecls === 'tank') x *= 0.9;                                          // Tanks greifen etwas seltener an""")
+# Splash- und Area-Angriffe normaler Gegner (keine Elites/Bosse) −10 %
+R("""  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult));""", """  if(it.dmg && !e.boss && !e.elite && ['aoe', 'splash'].includes(atkOf(it))) it.dmg *= 0.9;   // Splash/Area normaler Gegner −10 %
+  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult));""")
+# ---- 30.11. 15:30: normale Gegner −15 %, Elites/Bosse +35 % auf ihre Aktionen (Schaden, Block, Heilung, Aegis; nicht HP) ----
+R("""  const it = {...roleIntent(e, e.ai(e))};
+  if(!it.dmg) delete it.dmg;""", """  const it = {...roleIntent(e, e.ai(e))};
+  if(!it.dmg) delete it.dmg;
+  const MV = e.boss || e.elite ? 1.45 : 0.85;                         // Aktionsstärke: Elites/Bosse +45 %, normale Gegner −15 %""")
+for a in ["Math.round(it.protect * e.mult)", "Math.round(it.blockAllies * e.mult)", "Math.round(it.healLow * e.mult * ENEMY_HEAL_MULT)", "Math.round(it.dmg * e.mult)", "Math.round(it.block * e.mult)", "Math.round(it.aegis * e.mult * ENEMY_HP_MULT", "Math.round(it.healAllies * e.mult * ENEMY_HEAL_MULT)", "Math.round(it.healSelf * e.mult * ENEMY_HEAL_MULT)"]:
+  R(a, a.replace("e.mult", "e.mult * MV"))
+
+# 30.11.: Foil bei Buff-Karten mit fester Zahl wirkt wirklich (eigener Foil-Text, Handler lesen c3fx)
+R("""forEach(x => buffApply(x, s.buff.key, s.buff.n, s.buff.foil));""", """forEach(x => { buffApply(x, s.buff.key, s.buff.n, s.buff.foil); if(s.buff.fx){ x.c3fx = x.c3fx || {}; x.c3fx[s.buff.key] = 1; } });""")
+# 30.11.: Gem-/Remove-Menü – Neuzeichnen (z. B. durch Netz-Updates) setzt die Scrollposition nicht mehr zurück
+R("""  const deck = $('#gsDeck'); deck.innerHTML = '';""", """  const deck = $('#gsDeck'), gsKeep = deck.dataset.k === gsHero + ':' + gsMode ? deck.scrollTop : 0; deck.dataset.k = gsHero + ':' + gsMode; deck.innerHTML = '';""")
+R("""    deck.appendChild(wrap);
+  });
+}
+var GX_FX_SLOW = 1;""", """    deck.appendChild(wrap);
+  });
+  if(gsKeep) deck.scrollTop = gsKeep;
+}
+var GX_FX_SLOW = 1;""")
+# 30.11.: Drunk Master – Absorb gibt Block in Höhe des Schadens (statt gegnerischen Block zu stehlen); Drunken Thief: +50 % mehr Block
+R("""{id:'steal',    name:'Absorb',       text:'Damage that hits Block is stolen as your own Block.'}""", """{id:'steal',    name:'Absorb',       text:'Gain Block equal to the damage this attack deals.'}""")
+R("""<i>Absorb</i>Damage that hits Block becomes your own Block.</span>""", """<i>Absorb</i>Gain Block equal to the damage this attack deals.</span>""")
+R("""buffText:'Absorb gives you +1 Block for every Block it steals.'""", """buffText:'Absorb gives you 50% more Block.'""")
+R("""tip:n => `Drunken Thief: Absorb gives you +${n} Block for every Block it steals.`""", """tip:n => `Drunken Thief: Absorb gives you ${50 * n}% more Block.`""")
+s = s.replace("defensive (Absorb Block, pass on debuffs, heal)", "defensive (Absorb: Block equal to the damage, pass on debuffs, heal)")
+R("""          const blockBefore = t.block;
+          let dealt;""", """          const blockBefore = t.block, hpBefore = t.hp;
+          let dealt;""")
+R("""if(optHas('steal')){ const got = blockBefore - t.block; if(got > 0) gainBlock(h, got * (1 + (h.status.dmthief || 0))); }""",
+  """if(optHas('steal')){ const got = Math.max(0, blockBefore - t.block) + Math.max(0, hpBefore - Math.max(0, t.hp)); if(got > 0) gainBlock(h, Math.round(got * (1 + .5 * (h.status.dmthief || 0)))); }""")
+# 30.11. abends: Dornen verbrauchen keinen Guard-Stack; Guard max 60 %
+R("""          if(t.passive && t.passive.thorns){ await sleep(90); dealDamage(h, t.passive.thorns); checkHeroDeaths(); if(h.dead) break; }""",
+  """          if(t.passive && t.passive.thorns){ await sleep(90); S._thornHit = true; try { dealDamage(h, t.passive.thorns); } finally { S._thornHit = false; } checkHeroDeaths(); if(h.dead) break; }""")
+R("""    if(!t.guardLock){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }""", """    if(!t.guardLock && !S._thornHit){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }   // Dornen-Schaden verbraucht keinen Stack""")
+R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.5;""", """const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""")
+R("""'Each stack: 10% less damage taken (max. 50%). Every hit taken removes 1 stack.'""", """'Each stack: 10% less damage taken (max. 60% at 6 stacks). Every hit taken removes 1 stack (Thorns damage does not).'""")
+# Aufstellung: Tank > Berserker > Rest (zufällige Gruppen und Beschwörungen)
+R("""  const t = list.filter(e => hasTauntKit(e) || e.ecls === 'tank').sort((a, b) => rank(b) - rank(a));   // Taunter und Tanks immer vorne
+  return [...t, ...list.filter(e => !t.includes(e))];""", """  const t = list.filter(e => hasTauntKit(e) || e.ecls === 'tank').sort((a, b) => rank(b) - rank(a));   // Taunter und Tanks immer vorne
+  const b = list.filter(e => !t.includes(e) && e.ecls === 'berserker').sort((a, b2) => rank(b2) - rank(a));   // dann Berserker
+  return [...t, ...b, ...list.filter(e => !t.includes(e) && !b.includes(e))];""")
+R("""  const front = ['tank', 'berserker'].includes(g.ecls || g.cls || MINIONS[kind].ecls);           // Tanks und Berserker ganz nach vorne, alle anderen direkt hinter den Beschwörer
+  const at = S.enemies.indexOf(leader);
+  const first = S.enemies.find(o => !o.dead) || leader;
+  const idx = front ? S.enemies.indexOf(first) : at + 1;
+  S.enemies.splice(idx, 0, g);                                  // Reihenfolge = Anzeige (links vorne, rechts hinten)
+  const el = buildUnit(g, false);
+  el.classList.add('summoned');
+  if(front) first.el.before(el); else leader.el.after(el);""", """  const cls = g.ecls || g.cls || MINIONS[kind].ecls, isT = o => o.ecls === 'tank' || hasTauntKit(o);
+  const front = cls === 'tank' || cls === 'berserker';                 // Tank > Berserker > Rest: Tank hinter die Tanks, Berserker hinter Tanks/Berserker, sonst hinter den Beschwörer
+  const L = S.enemies.filter(o => !o.dead), lead = cls === 'tank' ? L.filter(isT) : L.filter(o => isT(o) || o.ecls === 'berserker');
+  const after = front ? lead[lead.length - 1] : leader;
+  const first = L[0] || leader;
+  const idx = after ? S.enemies.indexOf(after) + 1 : S.enemies.indexOf(first);
+  S.enemies.splice(idx, 0, g);                                  // Reihenfolge = Anzeige (links vorne, rechts hinten)
+  const el = buildUnit(g, false);
+  el.classList.add('summoned');
+  if(after) after.el.after(el); else first.el.before(el);""")
+# 30.11. abends: Shop – Preisfarbe folgt dem aktuellen Gold (z. B. nach Verkauf)
+R("""    const w = document.createElement('div'); w.className = 'shop-item' + (it.sold ? ' sold' : h.gold < it.price ? ' poor' : '');""",
+  """    const w = document.createElement('div'); w.className = 'shop-item' + (it.sold ? ' sold' : h.gold < it.price ? ' poor' : ''); if(!it.sold){ w.dataset.price = it.price; w.dataset.h = h.id; }""")
+R("""    const w = document.createElement('div'); w.className = 'shop-item gemitem' + (it.sold ? ' sold' : h.gold < it.price ? ' poor' : '');""",
+  """    const w = document.createElement('div'); w.className = 'shop-item gemitem' + (it.sold ? ' sold' : h.gold < it.price ? ' poor' : ''); if(!it.sold){ w.dataset.price = it.price; w.dataset.h = h.id; }""")
+# 30.11. abends: Lagerfeuer – „Next hero“ nur für eigene Helden, die noch keine Option gewählt haben; Leave schließt auch die schon fertigen
+R("""  const next = S.party.find(x => x !== h.id && mine(x) && S.post[x] && S.post[x].kind === 'camp' && !S.post[x].campDone && !S.post[x].ready);""",
+  """  const next = S.party.find(x => x !== h.id && mine(x) && S.post[x] && S.post[x].kind === 'camp' && !S.post[x].campDone && !S.post[x].ready && !(S.post[x].restDone || S.post[x].upgradeDone || S.post[x].unsocketDone));""")
+R("""  $('#campLeave').onclick = () => { S.postPick = null; dispatch({t:'campdone', h:h.id}); };""",
+  """  $('#campLeave').onclick = () => { S.postPick = null; if(!next) S.party.filter(x => x !== h.id && mine(x) && S.post[x] && S.post[x].kind === 'camp' && !S.post[x].campDone && (S.post[x].restDone || S.post[x].upgradeDone || S.post[x].unsocketDone)).forEach(x => dispatch({t:'campdone', h:x})); dispatch({t:'campdone', h:h.id}); };""")
+# 30.11. abends: Upgrade-Auswahl (Events, Forge) zeigt keine schon aufgewerteten / nicht aufwertbaren Karten
+R("""  else sortCards(h.deck).forEach(card => {
+    const ok = c.kind === 'upgrade' ? canUpgrade(card) : c.kind === 'foil' ? !card.foil : true;""", """  else sortCards(h.deck).filter(card => c.kind !== 'upgrade' || canUpgrade(card)).forEach(card => {
+    const ok = c.kind === 'upgrade' ? canUpgrade(card) : c.kind === 'foil' ? !card.foil : true;""")
+R("""    sortCards(h.deck).forEach(c => {
+      const w = document.createElement('div'); w.className = 'ev-card';
+      const el = makeCard(c); w.appendChild(el);
+      if(ev.type === 'forge' && dec){""", """    sortCards(h.deck).filter(c => !(ev.type === 'forge' && dec) || canUpgrade(c)).forEach(c => {
+      const w = document.createElement('div'); w.className = 'ev-card';
+      const el = makeCard(c); w.appendChild(el);
+      if(ev.type === 'forge' && dec){""")
+R("""SVG[d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}""", """SVG[d.iconFor ? d.iconFor(u) : d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}""")
+# 30.11. abends: Drunk Master – Focus crittet auch bei Area-Karten, wenn nur ein Gegner getroffen wird (Hangover Breakfast)
+R("""      soloCrit = optHas('solo') && !!pre && pre.length > 0 && pre.every(x => x === pre[0]);""",
+  """      soloCrit = optHas('solo') && ((!!pre && pre.length > 0 && pre.every(x => x === pre[0])) || (s.aoe && alive().length === 1));""")
+# 30.11. abends: Bosse – Phasenwechsel mit Animation; Phasen-Cleanse nicht direkt nach einem Cleanse
+R("""    e.phase++; try { if(!PREVIEW) AUDIO.sfx('roar'); } catch(e){}""", """    e.phase++;                                                          // Klang kommt vom Kettenbruch (chainbrk)
+    try { await c3BossPhaseFx(e); } catch(x){}""")
+R("""    ['poison','burn','ice','weak','vulnerable'].forEach(k => { if(!(k === 'poison' && c3Sealed(e))) delete e.status[k]; });
+    e.frozen = false; e.freezeCD = false; e.ccImmune = false;
+    floatText(e, 'Cleansed!', 'heal-f'); updateUnit(e);""", """    if(!e._clLast){ ['poison','burn','ice','weak','vulnerable'].forEach(k => { if(!(k === 'poison' && c3Sealed(e))) delete e.status[k]; }); floatText(e, 'Cleansed!', 'heal-f'); e._clLast = true; }   // nie zwei Cleanses direkt nacheinander
+    e.frozen = false; e.freezeCD = false; e.ccImmune = false;
+    updateUnit(e);""")
+# Vaelor: Debuff-Schaden (Gift, Burn, Bleed …) trifft zuerst das Aegis
+R("""  if(t.status && t.status.vulnerable) amount = Math.round(amount * VULN_MULT);   // Vulnerable gilt auch für Gift, Burn usw.""",
+  """  if(t.status && t.status.vulnerable) amount = Math.round(amount * VULN_MULT);   // Vulnerable gilt auch für Gift, Burn usw.
+  if(t && !t.hero && t.status && t.status.aegis && amount > 0){ const ab = Math.min(t.status.aegis, amount); t.status.aegis -= ab; amount -= ab; if(S.actor && S.actor.hero) statAdd(S.actor, 'dmg', ab, 'shield');
+    if(!t.status.aegis){ delete t.status.aegis; floatText(t, 'Aegis broken!', 'crit-f'); } else floatText(t, `Aegis −${ab}`, 'blk'); updateUnit(t); if(amount <= 0) return; }""")
+# Vaelor: Aegis +5 %, Annihilation Beam +15 %
+R("""      if(t % 3 === 1) return {aegis:low ? 24 : 18, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
+      if(t % 3 === 2) return {atk:'pierce', dmg:low ? 30 : 24, needsAegis:true, name:'Annihilation Beam'};""", """      if(t % 3 === 1) return {aegis:low ? 25 : 19, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
+      if(t % 3 === 2) return {atk:'pierce', dmg:low ? 35 : 28, needsAegis:true, name:'Annihilation Beam'};""")
+
+# 30.11. abends: Knockout Champion neu (Counter Punch)
+R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""", """const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""")
+R("""    if(s.fury){ gainFury(h, s.fury); await checkPunch(h); }""", """    if(s.fury){ gainFury(h, s.fury, 'card'); }   // Counter Punch feuert nur zu Beginn/Ende des eigenen Zugs""")
+_n = s.count("gainFury(h, 1);"); assert _n == 2, _n
+s = s.replace("gainFury(h, 1);", "gainFury(h, 1, 'hit');")
+R("""  if(u.hero && u.spec === 'knockout'){ amount = Math.floor(amount * KO_BLOCK); if(amount <= 0) return; }   // Knockout Champion: nur 50 % Block""",
+  """  if(u.hero && u.spec === 'knockout' && S.actor && S.actor.hero && S.actor !== u){ amount = Math.floor(amount * KO_BLOCK); if(amount <= 0) return; }   // Knockout Champion: Block von anderen Helden −50 %""")
+R("""    if(S.round === 1){ const pc = h.draw.findIndex(c => CARDS[c.key].punchCard); if(pc >= 0) h.draw.push(h.draw.splice(pc, 1)[0]); }   // Knockout Punch startet auf der Hand""",
+  """    if(S.round === 1) h.draw = h.draw.filter(c => !CARDS[c.key].punchCard);   // Counter Punch wird nie gezogen (liegt nur im Deck)""")
+R("""    h.guardLock = false;                                               // Unbreakable Will+: endet mit dem nächsten eigenen Zug""",
+  """    h.guardLock = !!(h.koLockR != null && S.round <= h.koLockR);       // Unbreakable Will+: endet mit dem nächsten eigenen Zug; Standing Strong: 2 Züge""")
+R("""    if(!t.guardLock && !S._thornHit){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }""",
+  """    if(!t.guardLock && !S._thornHit){ t.status.guard--; if(!t.status.guard) delete t.status.guard; if(t.spec === 'knockout') t.koGuardLost = (t.koGuardLost || 0) + 1; }""")
+R("""  if(u.hero && u.spec === 'knockout' && inCombat() && !all.fury && (u.vanished || []).some(c => CARDS[c.key].punchCard)) all.fury = '0';""",
+  """  if(u.hero && u.spec === 'knockout' && inCombat() && !all.fury) all.fury = '0';""")
+R("""    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> (+10% Max HP)${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${s.punchExtra ? ` +${s.punchExtra} more` : ''}${s.punchRepeats > 1 ? `, ${s.punchRepeats}×` : ''}.${s.punchLeech ? ` Heal ${s.punchLeech}/hit.` : ''}`);""",
+  """    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy that dealt you the most damage${s.punchExtra ? `, and ${s.punchExtra} more enem${s.punchExtra > 1 ? 'ies' : 'y'} nearby` : ''}${s.punchRepeats > 1 ? `. Triggers ${s.punchRepeats}×` : ''}.${s.punchLeech ? ` Heal ${s.punchLeech} per hit.` : ''}`, 'Never drawn – it fires on its own. +1 Max HP per hit.');""")
+# Deckgröße: Counter Punch zählt nicht; nicht entfernbar
+s = s  # keep
+
+import re as _re2
+_s0 = s
+s = _re2.sub(r'(\b[a-z]\w*)\.deck\.length (<=|>) MIN_DECK', r'c3DeckLen(\1) \2 MIN_DECK', s)
+print('deckLen repl', len(_re2.findall(r'c3DeckLen\(', s)))
+R("""    if(gsMode === 'remove'){ ok = canRemove; action = () => askRemove(h, c); }""", """    if(gsMode === 'remove'){ ok = canRemove && !CARDS[c.key].punchCard; why = CARDS[c.key].punchCard ? 'Cannot be removed' : ''; action = () => askRemove(h, c); }""")
+R("""const evRemoveCard = (h, cid) => { const c = h.deck.find(x => x.id === cid); if(!c || """, """const evRemoveCard = (h, cid) => { const c = h.deck.find(x => x.id === cid); if(!c || CARDS[c.key].punchCard || """)
+R("""  if(s.deck.length > MIN_DECK){ const c = pick(s.deck); evRemoveCard(s, c.id); }""".replace('s.deck.length > MIN_DECK','c3DeckLen(s) > MIN_DECK'), """  if(c3DeckLen(s) > MIN_DECK){ const c = pick(s.deck.filter(x => !CARDS[x.key].punchCard)); evRemoveCard(s, c.id); }""")
+R("""      if(!p || p.removed || !c || h.gold < removeCost(h) || c3DeckLen(h) <= MIN_DECK) return;""", """      if(!p || p.removed || !c || CARDS[c.key].punchCard || h.gold < removeCost(h) || c3DeckLen(h) <= MIN_DECK) return;""")
+# 30.11. abends: weniger Schwebetexte – Status-Namen beim Auftragen (Symbol hüpft schon), siehe auch c3FloatMute
+R("""  else floatText(u, (key === 'strength' ? `+${n} ` : '') + (STATUS_LABEL[key] || ({witching:'Witching Hour', overgrown:'Overgrown'})[key] || key[0].toUpperCase() + key.slice(1)), STATUS_CLS[key] || 'status-f');""",
+  """  /* kein Schwebetext mehr: das Status-Symbol erscheint/hüpft selbst */""")
+R("""else floatText(t, `Aegis −${ab}`, 'blk'); updateUnit(t);""", """updateUnit(t);""")
+# 30.11. abends: Buddy-Gacha-Klänge (leise): Tick pro Seltenheit (höher je seltener), Treffer = kurzer Glanz-Akkord
+R("""    shine(c, g, t){                                       // Glanz über seltener Karte""", """    gtick(c, g, t, o = {}){                               // Buddy-Gacha: eine Seltenheit leuchtet auf
+      const p = (o && o.p) || 0, f = [660, 740, 830, 990, 1180][p] || 660, og = decayEnv(c, t, 0.002, 0.06, o && o.last ? 0.11 : 0.07);
+      osc(c, 'triangle', f, t, t + 0.12).connect(og); og.connect(g.sfx);
+    },
+    ghit(c, g, t, o = {}){                                // Buddy-Gacha: Treffer
+      const p = (o && o.p) || 0, base = 72 + p * 2;
+      [0, 4, 7, 12].forEach((m, i) => { const tt = t + i * 0.045, og = decayEnv(c, tt, 0.004, 0.07, 0.8); osc(c, 'sine', hz(base + m), tt, tt + 0.9).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); });
+    },
+    shine(c, g, t){                                       // Glanz über seltener Karte""")
+# 30.11. abends: Auto-Leave nicht während der Buddy-Gacha-Animation (Knopf ist dabei gesperrt → wurde als „nichts mehr zu tun“ gewertet)
+R("""    if(!S.runActive || busy() || PREVIEW || FASTFWD || menuOpen() ||""", """    if(!S.runActive || busy() || PREVIEW || FASTFWD || menuOpen() || (typeof evUi !== 'undefined' && evUi.animating) ||""")
+
+# 30.11. abends: Phasenwechsel ohne Banner-Text (Zoom-Animation zeigt es), eigener Ketten-Klang
+R("""    await banner(`Phase ${e.phase}: ${ph.name}`, ph.desc, 1900);""", """    /* kein Phasen-Banner mehr: Kettenbruch + Zoom zeigen den Wechsel */""")
+R("""    gtick(c, g, t, o = {}){""", """    chainbrk(c, g, t){                                    // Boss-Kette reißt: Metall-Schnappen, Glieder klirren, Schloss fällt dumpf, tiefer Nachhall
+      { const n = noiseSrc(c, t, t + 0.07), x = bp(c, 2000, 1.4), e = decayEnv(c, t, 0.001, 0.09, 0.06); n.connect(x); x.connect(e); e.connect(g.sfx); }
+      [0, 0.06, 0.15, 0.27].forEach((d, i) => { const tt = t + 0.025 + d, f = [610, 540, 680, 500][i]; [1, 1.57].forEach(m => { const og = decayEnv(c, tt, 0.001, (0.045 - i * 0.007) / m, 0.16); osc(c, 'triangle', f * m, tt, tt + 0.22).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); }); });
+      { const tt = t + 0.42, o = osc(c, 'sine', 140, tt, tt + 0.32), og = decayEnv(c, tt, 0.003, 0.11, 0.24); o.frequency.exponentialRampToValueAtTime(68, tt + 0.22); o.connect(og); og.connect(g.sfx);
+        const n = noiseSrc(c, tt, tt + 0.05), x = bp(c, 900, 1.5), ng = decayEnv(c, tt, 0.001, 0.05, 0.05); n.connect(x); x.connect(ng); ng.connect(g.sfx); }
+      { const o = osc(c, 'sine', 64, t + 0.04, t + 1.4), og = decayEnv(c, t + 0.04, 0.08, 0.13, 1.1); o.frequency.exponentialRampToValueAtTime(42, t + 1.25); o.connect(og); og.connect(g.sfx); }
+    },
+    gtick(c, g, t, o = {}){""")
+R("""  const SFX_LEN = {""", """  const SFX_LEN = {chainbrk:1.4, """)
+# 30.11. abends: Retain-Edelstein (nur Rare, jede Karte): Karte bekommt Retain und bleibt in der Hand
+R("""  foilgem:    {name:'Foil',""", """  retaingem:  {name:'Retain',        minTier:3, maxTier:3, noFleet:true, color:'#6a9ad8', adj:'Steady', fx:()=>`Card gains Retain (stays in your hand at the end of the turn)`},
+  foilgem:    {name:'Foil',""")
+R("""      case 'haste':      s.initiate = true; break;                  // Haste: startet immer in der Starthand""", """      case 'haste':      s.initiate = true; break;                  // Haste: startet immer in der Starthand
+      case 'retaingem':  s.ax = {...(s.ax || {}), retain:1}; break;   // Retain-Gem""")
+R("""  if(g.type === 'foilgem' && isFoil(c)) return 'Already Foil';""", """  if(g.type === 'foilgem' && isFoil(c)) return 'Already Foil';
+  if(g.type === 'retaingem' && ((d.ax && d.ax.retain) || (c.upgraded && d.up && d.up.ax && d.up.ax.retain) || c.gems.some(x => x.type === 'retaingem'))) return 'Already has Retain';""")
+# 30.11. abends: Schadensvorschau bei Boss-Ketten – Schaden ist gekappt (Wrapper wirkt auch in der Vorschau); erreicht der Treffer die Kette: zerbrochenes Schloss statt Schwert
+R("""    const before = new Map(S.enemies.map(e => [e.id, {hp:e.hp, block:e.block || 0}]));""", """    const before = new Map(S.enemies.map(e => [e.id, {hp:e.hp, block:e.block || 0, cap:typeof c3BossCapHp === 'function' ? c3BossCapHp(e) : null}]));""")
+R("""      out[e.id] = {hp:Math.max(0, b.hp - Math.max(0, e.hp)), block:e._pvBlk || 0, dead:!!e.dead || e.hp <= 0, redirect:target && targetId && target.id !== targetId}; }""",
+  """      out[e.id] = {hp:Math.max(0, b.hp - Math.max(0, e.hp)), block:e._pvBlk || 0, dead:!!e.dead || e.hp <= 0, redirect:target && targetId && target.id !== targetId, chain:b.cap != null && e.hp <= b.cap}; }""")
+R("""    x.min = Math.min(x.min, r.hp); x.max = Math.max(x.max, r.hp); x.blk = Math.max(x.blk, r.block); x.dead += r.dead ? 1 : 0; x.n++; };""",
+  """    x.min = Math.min(x.min, r.hp); x.max = Math.max(x.max, r.hp); x.blk = Math.max(x.blk, r.block); x.dead += r.dead ? 1 : 0; x.n++; if(r.chain) x.chain = true; };""")
+R("""    el.innerHTML = kind === 'broken'
+      ? `<span class="ib">${INC_ICON.broken}<b>${x.blk}</b></span><span class="ir">${INC_ICON.hit}<b>${rng(x.min, x.max)}</b>${skull}</span>`
+      : kind === 'safe' ? INC_ICON.safe + `<b>${x.blk}</b>` : INC_ICON.hit + `<b>${rng(x.min, x.max)}</b>${skull}`;""",
+  """    const HI = x.chain ? INC_ICON.chainbrk : INC_ICON.hit; if(x.chain){ el.classList.add('chainprev'); el.dataset.tip = 'Reaches the next chain – the boss cannot drop below it with this hit'; }
+    el.innerHTML = kind === 'broken'
+      ? `<span class="ib">${INC_ICON.broken}<b>${x.blk}</b></span><span class="ir">${HI}<b>${rng(x.min, x.max)}</b>${skull}</span>`
+      : kind === 'safe' ? INC_ICON.safe + `<b>${x.blk}</b>` : HI + `<b>${rng(x.min, x.max)}</b>${skull}`;""")
+R("""const INC_ICON = {""", """const INC_ICON = {
+  chainbrk:`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M7.4 11 V7.4 a4.6 4.6 0 0 1 9 -1.4" fill="none" stroke="#12051c" stroke-width="3.6" stroke-linecap="round"/><path d="M7.4 11 V7.4 a4.6 4.6 0 0 1 9 -1.4" fill="none" stroke="#e8c060" stroke-width="2" stroke-linecap="round"/><path d="M4 10.5 H20 V20 Q20 22 18 22 H6 Q4 22 4 20Z" fill="#3a2a4e" stroke="#12051c" stroke-width="1.3"/><path d="M5.2 11.7 H18.8 V19.8 Q18.8 20.8 17.8 20.8 H6.2 Q5.2 20.8 5.2 19.8Z" fill="none" stroke="#e8c060" stroke-width="1.1"/><path d="M12.6 10.5 L11 14 L13.4 16 L11.6 22" fill="none" stroke="#12051c" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.6 10.5 L11 14 L13.4 16 L11.6 22" fill="none" stroke="#d6a8ff" stroke-width="1" stroke-linejoin="round"/></svg>`,""")
+# DoT-Vorschau auf der HP-Leiste beachtet die Boss-Ketten (jeder Tick einzeln gekappt, wie im echten Ablauf)
+R("""  const burn = Math.min(hp, it1(!u.hero && st.burn && typeof m2BurnTick === 'function' ? m2BurnTick(u) : (st.burn || 0))), pois = Math.min(hp - burn, it1(pRaw)), bleed = Math.min(hp - burn - pois, it1(krDrIn(u, st.bleed || 0)));""",
+  """  const bc = (h0, v) => { const c = !u.hero && typeof c3BossCapAt === 'function' ? c3BossCapAt(u, h0) : null; return c != null ? Math.min(v, h0 - c) : v; };   // Boss-Kette: ein Tick nicht unter die nächste Kette
+  const burn = bc(hp, Math.min(hp, it1(!u.hero && st.burn && typeof m2BurnTick === 'function' ? m2BurnTick(u) : (st.burn || 0)))), pois = bc(hp - burn, Math.min(hp - burn, it1(pRaw))), bleed = bc(hp - burn - pois, Math.min(hp - burn - pois, it1(krDrIn(u, st.bleed || 0))));""")
+# 30.11. abends: Taunt-Zusatzangriff im Intent mit dem normalen roten Angriffssymbol (kein Silberschwert, kein gestrichelter Rahmen)
+R("""    parts.push(`<span class="ip atk taunted">${SVG.sword(.62)}${tx}</span>`);
+    L.push([SVG.sword(.5), `Taunted: also attacks <b>${tn.name}</b> for <b>${tx}</b> damage`]);""",
+  """    parts.push(`<span class="ip atk at-normal${e.status.weak ? ' weakened' : ''}">${ATK_SVG.normal(.95)}${tx}</span>`);
+    L.push([ATK_SVG.normal(.5), `Taunted: also attacks <b>${tn.name}</b> for <b>${tx}</b> damage`]);""")
+# 30.11. abends: Nightmare bekommt eigenen Klang; Reality-Distortion-Nightmare (9+) ein größerer, böserer Riss-Klang
+R("""    chainbrk(c, g, t){                                    // Boss-Kette reißt""", """    nmare(c, g, t){                                       // Nightmare: dunkles Einatmen, dissonantes Brummen, ein fahler Halbton-Glockenschlag
+      { const n = noiseSrc(c, t, t + 0.9), x = bp(c, 700, 2.2), e = gainEnv(c, t, 0.22, 0.06, 0.05, 0.55); x.frequency.setValueAtTime(700, t); x.frequency.exponentialRampToValueAtTime(180, t + 0.8); n.connect(x); x.connect(e); e.connect(g.sfx); e.connect(g.sfxRev); }
+      [73.4, 77.8].forEach(f => { const o = osc(c, 'sine', f, t + 0.05, t + 1.3), og = decayEnv(c, t + 0.05, 0.18, 0.075, 1); o.frequency.exponentialRampToValueAtTime(f * 0.86, t + 1.2); o.connect(og); og.connect(g.sfx); });
+      [hz(81), hz(82)].forEach(f => { const tt = t + 0.2, og = decayEnv(c, tt, 0.004, 0.022, 0.9); osc(c, 'triangle', f, tt, tt + 1).connect(og); og.connect(g.sfxRev); og.connect(g.sfx); });
+    },
+    nmrift(c, g, t){                                      // Reality Distortion → Nightmare: Glitch-Stottern, Realität reißt, tiefer Einschlag, Tritonus-Schwaden
+      [0, 0.04, 0.07, 0.12, 0.15, 0.21].forEach((d, i) => { const tt = t + d, n = noiseSrc(c, tt, tt + 0.03), x = bp(c, [3200, 5200, 2400, 6000, 3800, 4600][i], 3), e = decayEnv(c, tt, 0.001, 0.05, 0.025); n.connect(x); x.connect(e); e.connect(g.sfx); });
+      { const n = noiseSrc(c, t, t + 0.32), x = bp(c, 500, 5), e = gainEnv(c, t, 0.26, 0.07, 0.02, 0.03); x.frequency.setValueAtTime(500, t); x.frequency.exponentialRampToValueAtTime(1400, t + 0.3); n.connect(x); x.connect(e); e.connect(g.sfx); }
+      { const tt = t + 0.12, n = noiseSrc(c, tt, tt + 0.36), x = hp(c, 1400), e = gainEnv(c, tt, 0.16, 0.09, 0.02, 0.16); x.frequency.setValueAtTime(1400, tt); x.frequency.exponentialRampToValueAtTime(6500, tt + 0.2); n.connect(x); x.connect(e); e.connect(g.sfx); e.connect(g.sfxRev); }
+      { const tt = t + 0.3, o = osc(c, 'sine', 96, tt, tt + 1.2), og = decayEnv(c, tt, 0.004, 0.24, 0.95); o.frequency.exponentialRampToValueAtTime(34, tt + 0.7); o.connect(og); og.connect(g.sfx);
+        const n = noiseSrc(c, tt, tt + 0.12), x = lp(c, 420), ng = decayEnv(c, tt, 0.002, 0.16, 0.12); n.connect(x); x.connect(ng); ng.connect(g.sfx); }
+      [110, 155.6, 116.5].forEach((f, i) => { const tt = t + 0.32, o = osc(c, 'sawtooth', f, tt, tt + 1.8), x = lp(c, 520, 2), og = decayEnv(c, tt, 0.22, 0.03, 1.35); o.frequency.setValueAtTime(f, tt); o.frequency.exponentialRampToValueAtTime(f * 0.94, tt + 1.6); o.connect(x); x.connect(og); og.connect(g.sfx); og.connect(g.sfxRev); });
+      [hz(80), hz(86)].forEach(f => { const tt = t + 0.34, og = decayEnv(c, tt, 0.003, 0.028, 1.2); osc(c, 'triangle', f, tt, tt + 1.3).connect(og); og.connect(g.sfxRev); og.connect(g.sfx); });
+    },
+    chainbrk(c, g, t){                                    // Boss-Kette reißt""")
+R("""  const SFX_LEN = {chainbrk:1.4, """, """  const SFX_LEN = {nmare:1.2, nmrift:1.9, chainbrk:1.4, """)
+# 30.11. abends: Guardian's Oath – gebundener Verbündeter: halber Schaden an den Thornwarden, Angreifer bekommen dessen Thorns; Vorschau, Status, Schild
+R("""  if(x.oath && r && r !== h){ r.kxOath = h.id; if(!PREVIEW){ floatText(r, "Guardian's Oath", 'blk'); try { plOathFx(h, r); } catch(e){} } }""",
+  """  if(x.oath && r && r !== h){ r.kxOath = h.id; if(!PREVIEW){ try { plOathFx(h, r); } catch(e){} updateUnit(r); } }""")
+R("""if(x.oath) L.push("<b class=\\"buffline\\">Until the end of the fight:</b> choose an ally – whenever it takes damage, the damage is split equally between it and the Thornwarden.");""",
+  """if(x.oath) L.push("<b class=\\"buffline\\">Until the end of the fight:</b> protect an ally. You take half the damage it takes, and enemies that hit it take your Thorns.");""")
+R("""  ['oathIcon', "Guardian's Oath", 'Damage the chosen ally takes is split equally between it and the Paladin.']);""",
+  """  ['oathIcon', "Guardian's Oath", 'The Thornwarden protects an ally until the end of the fight: it takes half the damage the ally takes, and enemies that hit the ally take the Thornwarden\\'s Thorns.']);""")
+R("""        if(st.thorns){ try { plThornFx(h, e); } catch(x){} dealDamage(e, plThornDmg(h)); }""",
+  """        if(st.thorns){ try { plThornFx(h, e); } catch(x){} dealDamage(e, plThornDmg(h)); }
+        { const ow = h.kxOath && S.heroes[h.kxOath];                     // Guardian's Oath: Angreifer des Geschützten bekommt die Thorns des Thornwarden
+          if(ow && ow !== h && !ow.dead && ow.status.thorns && e.hp > 0){ try { plThornFx(ow, e); c3OathShieldHit(h); } catch(x){} dealDamage(e, plThornDmg(ow)); } }""")
+R("""  let total = 0, g = h.status.guard || 0, pct = m2DrPct(h), bear = m2BearLeft(h); const hitsOut = [];""",
+  """  h._incRaw = list.slice();                                                 // Guardian's Oath: Hälfte geht an den Thornwarden (wie plSplit)
+  { const ow = h.kxOath && S.heroes[h.kxOath]; if(ow && ow !== h && !ow.dead) for(let i = 0; i < list.length; i++) if(list[i] > 1) list[i] = Math.ceil(list[i] / 2);
+    if(!incomingFor._oath) for(const m of living()) if(m !== h && m.kxOath === h.id){ incomingFor._oath = true; try { incomingFor(m); } finally { incomingFor._oath = false; } (m._incRaw || []).forEach(v => { if(v > 1) list.push(Math.floor(v / 2)); }); } }
+  let total = 0, g = h.status.guard || 0, pct = m2DrPct(h), bear = m2BearLeft(h); const hitsOut = [];""")
+R("""    set('c3day', u.c3day && u.c3day.r === S.round ? u.c3day.n : 0);""",
+  """    set('c3day', u.c3day && u.c3day.r === S.round ? u.c3day.n : 0);
+    { const ow = u.kxOath && S.heroes[u.kxOath]; set('c3oath', !u.dead && ow && ow !== u && !ow.dead ? 50 : 0); try { c3OathShieldSync(u); } catch(x){} }""")
+R("""dealDamage(sp.p, sp.b); try { plOathFx(sp.p, h, true); } catch(e){} }""", """dealDamage(sp.p, sp.b); try { plOathFx(sp.p, h, true); c3OathShieldHit(h); } catch(e){} }""")
+# 30.11. abends: Kartenbelohnung – nie dieselbe Karte (auch nicht namensgleich) doppelt; Neu-Würfeln zeigt möglichst andere Karten als vorher
+R("""function rewardChoices(heroId, n = 3, minRarity = null, kind = 'card'){   // kind: card | eliteCard | bossCard | 'arena' (Event: alte Chancen)""",
+  """function rewardChoices(heroId, n = 3, minRarity = null, kind = 'card', exclude = []){   // kind: card | eliteCard | bossCard | 'arena' (Event: alte Chancen)""")
+R("""    const pool = pool0.filter(k => CARDS[k].rarity === r && !picks.includes(k));
+    if(pool.length) picks.push(pick(pool));
+  }
+  return picks;""",
+  """    const nm = picks.map(k => CARDS[k].name), late = guard > 150;               // nach vielen Versuchen dürfen vorher gezeigte Karten wieder kommen
+    const pool = pool0.filter(k => CARDS[k].rarity === r && !picks.includes(k) && !nm.includes(CARDS[k].name) && (late || !exclude.includes(k)));
+    if(pool.length) picks.push(pick(pool));
+  }
+  return picks;""")
+R("""h.rerolls--; p.cards = rewardChoices(h.id, 3, p.cardMin || null, p.cardKind || 'card');""",
+  """h.rerolls--; p.cards = rewardChoices(h.id, 3, p.cardMin || null, p.cardKind || 'card', p.cards || []);""")
+R("""  if(kind === 'bossCard'){ const leg = pool0.filter(k => CARDS[k].rarity === 'legendary'); if(leg.length) picks.push(pick(leg)); }""",
+  """  if(kind === 'bossCard'){ const leg = pool0.filter(k => CARDS[k].rarity === 'legendary'), leg2 = leg.filter(k => !exclude.includes(k)); if(leg.length) picks.push(pick(leg2.length ? leg2 : leg)); }""")
+# 30.11. abends: Debuff-Edelsteine auf Karten mit Schadens-Bonus ohne eigenen Angriff („Träger“): der Schaden, den die Karte erzeugt, trägt den Effekt
+R("""    floatText(h, 'The Hour of Awakening!', 'crit-f'); S.actor = h;""", """    floatText(h, 'The Hour of Awakening!', 'crit-f'); S.actor = h; S._c3cc = c3CrGet(h, 'hourAwake');""")
+R("""      if(!e.dead && e.status.dream && h.status.sleepingeyes) addDream(e, 1);
+    }
+    S.actor = null;""", """      if(!e.dead && e.status.dream && h.status.sleepingeyes) addDream(e, 1);
+    }
+    S.actor = null; S._c3cc = null;""")
+R("""    if(h.status.spWolf && alive().length){ const e = pick(alive()); floatText(h, 'Spirit Wolf!', 'crit-f'); dealDamage(e, h.status.spWolf); if(e.hp <= 0) killEnemy(e); }""",
+  """    if(h.status.spWolf && alive().length){ const e = pick(alive()); floatText(h, 'Spirit Wolf!', 'crit-f'); c3CrRun(c3CrGet(h, 'spWolf'), () => dealDamage(e, h.status.spWolf)); if(e.hp <= 0) killEnemy(e); }""")
+R("""  if(d.spirit && h.status.spWolf && alive().length){ const e = pick(alive()); floatText(h, 'Spirit Wolf!', 'crit-f'); dealDamage(e, h.status.spWolf); if(e.hp <= 0) killEnemy(e); await sleep(200); }""",
+  """  if(d.spirit && h.status.spWolf && alive().length){ const e = pick(alive()); floatText(h, 'Spirit Wolf!', 'crit-f'); c3CrRun(c3CrGet(h, 'spWolf'), () => dealDamage(e, h.status.spWolf)); if(e.hp <= 0) killEnemy(e); await sleep(200); }""")
+R("""  if(x.dmDelayDmg){ (h.dmDelayed = h.dmDelayed || []).push({dmg:x.dmDelayDmg, hits:x.dmDelayHits || 1, opt:S.playOpt || 'plunder'});""",
+  """  if(x.dmDelayDmg){ (h.dmDelayed = h.dmDelayed || []).push({dmg:x.dmDelayDmg, hits:x.dmDelayHits || 1, opt:S.playOpt || 'plunder', carry:s.carry || null});""")
+R("""  const pa = S.actor; S.actor = h; const plundered = new Set();""", """  const pa = S.actor; S.actor = h; const plundered = new Set(); const ccPrev = S._c3cc; S._c3cc = c3CrAdd(c3CrAdd(null, ccPrev), q.carry);""")
+R("""  S.actor = pa; if(!PREVIEW) refreshUI();""", """  S.actor = pa; S._c3cc = ccPrev; if(!PREVIEW) refreshUI();""")
+# Kartentext + Einsetzen + Werte
+R("""function canSocket(c, g){""", """function canSocket(c, g){ const r0 = canSocket0(c, g); if(r0 && /^(Attacks only|No .* on this card)$/.test(r0) && c3CarryOk(c, g)) return ''; return r0; }
+function canSocket0(c, g){""")
+R("""  if(d.type === 'buff' && !c.tmp) L.push('<b class="vanishkw">Vanish</b>');""", """  if(s.carry) try { L.push(c3CarryLine(s).replace(/(\\d+(?:–\\d+)?)/g, '<b>$1</b>')); } catch(e){}
+  if(d.type === 'buff' && !c.tmp) L.push('<b class="vanishkw">Vanish</b>');""")
+# 30.11. abends: Arena-Event ist eine Abstimmung (alle Spieler wählen Easy/Medium/Hard/Leave; Gleichstand: vorsichtigere Wahl), statt Host-Entscheidung
+R("""    btns = `<div class="evx-fights">${fights.map(f => `<button class="evx-fight" data-op="${f[0]}" ${dec ? '' : 'disabled'}><div class="door-ic">${f[1]}</div><b>${f[2]}</b><span>${f[3]}<br><em>${f[4]}</em></span></button>`).join('')}</div>${leaveBtn}`;
+    note = hostNote;""",
+  """    const AV = ev.avotes || {}, mySl = myRole(), pips = id => Object.keys(AV).filter(sl => AV[sl] === id).map(ev2Pip).join(''), multi = playerSlots().length > 1;
+    btns = `<div class="evx-fights">${fights.map(f => `<button class="evx-fight${AV[mySl] === f[0] ? ' mine' : ''}" data-op="${f[0]}"><div class="ev2-top">${pips(f[0])}</div><div class="door-ic">${f[1]}</div><b>${f[2]}</b><span>${f[3]}<br><em>${f[4]}</em></span></button>`).join('')}</div><button class="evx-btn evx-avote${AV[mySl] === 'leave' ? ' mine' : ''}" data-op="leave">Leave<span class="ev2-bpips">${pips('leave')}</span></button>`;
+    note = ev.tieWin ? `<div class="ev2-tiebanner"><span>Tie!</span> <b>${({easy:'Easy', medium:'Medium', hard:'Hard', leave:'Leave'})[ev.tieWin]}</b> wins <small>the more careful option</small></div>`
+      : multi ? `<p class="evx-note">Vote together – ${playerSlots().filter(sl => AV[sl]).length}/${playerSlots().length} voted. On a tie, the more careful option wins.</p>` : '';""")
+R("""  ui.querySelectorAll('.evx-fight').forEach(b => b.onclick = () => { if(dec) dispatch({t:'ev', op:'arena', tier:b.dataset.op}); });""",
+  """  ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.onclick = () => { if(ev.tieWin) return; const m = me(); if(m) dispatch({t:'ev', op:'arena', h:m, tier:b.dataset.op}); });
+  if(t === 'arena' && ev.tieWin){ ui.classList.add('ev2-tieing'); ui.querySelectorAll('.evx-fight, .evx-avote').forEach(b => b.classList.add(b.dataset.op === ev.tieWin ? 'ev2-tiewin' : 'ev2-tielose')); }""")
+R("""  if(a.op === 'arena' && ev.type === 'arena'){
+    S.arena = a.tier;""",
+  """  if(a.op === 'arena' && ev.type === 'arena'){
+    if(ev.resolving || !['easy', 'medium', 'hard', 'leave'].includes(a.tier)) return;
+    if(a.h && S.roles[a.h]) (ev.avotes = ev.avotes || {})[S.roles[a.h]] = a.tier; else ev.avotes = Object.fromEntries(playerSlots().map(sl => [sl, a.tier]));
+    const slots = playerSlots(); if(!slots.every(sl => ev.avotes[sl])) return;
+    const cnt = {}; slots.forEach(sl => cnt[ev.avotes[sl]] = (cnt[ev.avotes[sl]] || 0) + 1);
+    const top = Math.max(...Object.values(cnt)), best = ['leave', 'easy', 'medium', 'hard'].filter(k => cnt[k] === top), win = best[0];
+    if(best.length > 1 && !PREVIEW && !FASTFWD){ ev.resolving = true; ev.tieWin = win; try { if(roomScreen.classList.contains('show')) showEvent(); } catch(e){} try { AUDIO.sfx('ghit', {p:1}); } catch(e){}
+      await new Promise(r => setTimeout(r, 1900)); delete ev.tieWin; }
+    ev.avotes = {}; ev.resolving = false;
+    if(win === 'leave') return enterMap();
+    a = {...a, tier:win};
+    S.arena = a.tier;""")
+# 30.11. abends: Dornenschaden zählt in den Stats (für den Helden mit den Dornen, eigene Zeile „Thorns“)
+R("""const w = S.dotTick ? 'dot' : 'direct';""", """const w = S.dotTick ? 'dot' : S._thornDmg ? 'thorns' : 'direct';""")
+R("""  const st = h.status;
+  if(st.thorns) dealDamage(e, st.thorns);""", """  const st = h.status;
+  if(st.thorns) c3ThornDmg(h, e, st.thorns);""")
+R("""        if(st.thorns){ try { plThornFx(h, e); } catch(x){} dealDamage(e, plThornDmg(h)); }""", """        if(st.thorns){ try { plThornFx(h, e); } catch(x){} c3ThornDmg(h, e, plThornDmg(h)); }""")
+R("""c3OathShieldHit(h); } catch(x){} dealDamage(e, plThornDmg(ow)); } }""", """c3OathShieldHit(h); } catch(x){} c3ThornDmg(ow, e, plThornDmg(ow)); } }""")
+R("""      <div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn) <span class="stx">${(det && det.dot) || 0}</span></b></div></div>`;""",
+  """      <div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn) <span class="stx">${(det && det.dot) || 0}</span></b></div></div>
+      <div class="kw"><span class="kwi">${SVG.thornsIcon || ''}</span><div><b>Thorns <span class="stx">${(det && det.thorns) || 0}</span></b></div></div>`;""")
+# 30.11. abends: Vanish/Banish-Karte, die selbst Karten zieht, wurde durch das Mischen der Ablage wieder gezogen – geht jetzt nicht mehr in die Ablage
+R("""  h.hand.splice(i, 1); h.discard.push(c);""", """  h.hand.splice(i, 1); if(!(s.exhaust || s.banish)) h.discard.push(c); else c._c3limbo = true;   // Vanish: nie in die Ablage (sonst mischt Kartenziehen sie zurück)""")
+R("""  if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); (h.vanished = h.vanished || []).push(c);""",
+  """  if(c._c3limbo && !s.exhaust && !s.banish){ delete c._c3limbo; if(!h.discard.includes(c) && !h.hand.includes(c)) h.discard.push(c); }   // Sicherheit: doch kein Vanish
+  if(s.exhaust || s.banish) delete c._c3limbo;
+  if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); h.draw = h.draw.filter(x => x !== c); h.hand = h.hand.filter(x => x !== c); (h.vanished = h.vanished || []).filter(x => x === c).length || (h.vanished = h.vanished || []).push(c);""")
+# 30.11. abends: Buffs mehrfach spielen – Sonderregeln je Buff
+R("""h.status.thorns = Math.ceil(h.status.thorns * (h.status.enduring >= 2 ? .75 : .5));""", """h.status.thorns = Math.ceil(h.status.thorns * c3EndKeep(h));""")
+R("""s.exhaust = true; if(s.dmg) s.dmg = Math.round(s.dmg * (1 + 0.005 * (eh.corruption || 0)));""", """s.exhaust = true; if(s.dmg) s.dmg = Math.round(s.dmg * (1 + 0.005 * bcp(eh, 'forbidden') * (eh.corruption || 0)));""")
+R("""(h.spec === 'deadeye' ? (t.status.mark || 0) >= 20 : t === rearmost()))){ amount *= 2;""", """(h.spec === 'deadeye' ? (t.status.mark || 0) >= 20 : t === rearmost()))){ amount = Math.round(amount * (2 + (h.status.critBuff ? 0.5 * (bcp(h, 'critBuff') - 1) : 0)));""")
+R("""m2SetSpirit(h, v); if(p.from === 'avatar' && (h.status.avatarWild || 0) >= 2) m2SpiritFx(h, v, 1); }""", """m2SetSpirit(h, v); if(p.from === 'avatar' && c3AvWildN(h) > 0) m2SpiritFx(h, v, c3AvWildN(h)); }""")
+R("""  loseHP(e, Math.round(e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT) * (dreamEaterOn() ? 2 : 1) * (e.nmBoost || 1)), 'crit-f');""",
+  """  loseHP(e, Math.round(e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT) * c3DEMult() * (e.nmBoost || 1)), 'crit-f');""")
+R("""  h.sgMel = poly ? [...act, opt].slice(-2) : [opt];""", """  h.sgMel = poly ? [...act, opt].slice(-(1 + c3Cps(h, 'sgPoly'))) : [opt];""")
+R("""  const carry = h.status.sgMagnum ? (h.status.sgMagnum >= 2 ? h.energy : Math.min(5, h.energy)) : 0;""", """  const carry = h.status.sgMagnum ? Math.min(c3MagCarry(h), h.energy) : 0;""")
+R("""const sgNeed = h => h.status.sgPlatinum ? 7 : 10;""", """const sgNeed = h => h.status.sgPlatinum ? Math.max(4, 10 - 3 * c3Cps(h, 'sgPlatinum')) : 10;""")
+R("""function sgStarPer(h){ return h.status && h.status.sgStagePres ? 2 : 3; }""", """function sgStarPer(h){ return h.status && h.status.sgStagePres ? Math.max(1, 3 - c3Cps(h, 'sgStagePres')) : 3; }""")
+R("""  const max = by && by.status && by.status.sgPrism ? 2 : 1;""", """  const max = by && by.status && by.status.sgPrism ? 1 + c3Cps(by, 'sgPrism') : 1;""")
+R("""  return Math.max(1, n - (h.status.sgSuperstar ? 1 : 0));""", """  return Math.max(1, n - (h.status.sgSuperstar ? c3Cps(h, 'sgSuperstar') : 0));""")
+R("""    if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);""", """    if(t.status.sgShowGo) sgIdolCheer(t, (c3fx(t, 'sgShowGo') ? 2 : 1) * c3Cps(t, 'sgShowGo'));""")
+R("""  if(t.spec === 'popidol' && t.status.sgLegends && !t.sgLegUsed){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = t.status.sgLegends >= 2; delete t.status.sgLegends;""",
+  """  if(t.spec === 'popidol' && t.status.sgLegends){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = c3LegUse(t);""")
+R("""const sgIdolMax = h => h.status && h.status.sgChart ? 30 : 20;""", """const sgIdolMax = h => h.status && h.status.sgChart ? 20 + 10 * c3Cps(h, 'sgChart') : 20;""")
+R("""      if(K.c3anyCrit && h.status.c3pred && h.c3predR !== S.round){ h.c3predR = S.round; c3Energy(h, 1); if(c3fx(h, 'c3pred')) drawCards(h, 1); }""",
+  """      if(K.c3anyCrit && h.status.c3pred && h.c3predR !== S.round){ h.c3predR = S.round; c3Energy(h, c3Cps(h, 'c3pred')); if(c3fx(h, 'c3pred')) drawCards(h, 1); }""")
+R("""applyStatus(t, 'c3static', c3fx(h, 'c3cond') ? 2 : 1);""", """applyStatus(t, 'c3static', (c3fx(h, 'c3cond') ? 2 : 1) * c3Cps(h, 'c3cond'));""")
+R("""addTempCard(h, 'sparkarrow', h.status.c3lord ? 2 : 1);""", """addTempCard(h, 'sparkarrow', 1 + c3Cps(h, 'c3lord'));""")
+R("""    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (c3fx(h, 'c3lord') ? 1.75 : 1.5));""", """    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (1 + (c3fx(h, 'c3lord') ? .75 : .5) * c3Cps(h, 'c3lord')));""")
+R("""(!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""", """(!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) * c3Cps(h, 'c3apex') : 0);""")
+R("""        if(half.has(t)) amount = Math.max(1, Math.round(amount * .5));""", """        if(half.has(t)) amount = Math.max(1, Math.round(amount * Math.min(1, .5 * c3Cps(h, 'koSplash'))));""")
+R("""  if(h.status.koDown) delete h.status.koDown;""", """  if(h.status.koDown){ h.status.koDown--; if(h.status.koDown <= 0) delete h.status.koDown; }""")
+R("""  if(src === 'hit'){ if(h.status.koTricked){ n *= 2; if(h.status.koTricked >= 2) applyStatus(h, 'power', 1); }""",
+  """  if(src === 'hit'){ if(h.status.koTricked){ const L = (h.bcl && h.bcl.koTricked) || [{n:h.status.koTricked}]; n *= 1 + L.length; const up = L.filter(c => (c.n || 1) >= 2).length; if(up) applyStatus(h, 'power', up); }""")
+R("""if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg / 2);""", """if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg * .5 * c3Cps(h, 'heartabyss'));""")
+R("""  return h.status.riches ? Math.min(h.status.riches, Math.floor(g / 25)) : Math.min(10, Math.floor(g / 50)); };""", """  return h.status.riches ? Math.min(h.status.riches, Math.floor(g / 25) * Math.max(1, ((h.bcl && h.bcl.riches) || []).length)) : Math.min(10, Math.floor(g / 50)); };""")
+R("""const c = bcpi(h, 'endlessfury');""", """const c = Math.max(1, ((h.bcl && h.bcl.endlessfury) || []).length);""")
+R("""${bc ? ` · Played ${bc}× – effect ×${bc}.` : ''}""", """${bc ? (BUFF_LEVEL_KEYS[k] ? ` · Played ${bc}×.` : ` · Played ${bc}× – values added up.`) : ''}""")
+R("""function krDrIn(t, amount){ return t.hero && t.status.ironless && amount > 0 ? Math.round(amount * (1 - t.status.ironless / 100)) : amount; }""",
+  """function krDrIn(t, amount){ return t.hero && t.status.ironless && amount > 0 ? Math.round(amount * (1 - Math.min(75, t.status.ironless) / 100)) : amount; }   // Ironless mehrfach: höchstens 75 %""")
+# 30.11. abends: Buffs mit eigenem Schaden tragen Debuff-Edelsteine (Embrace the Void, Haters)
+R("""    for(const e of alive().slice()){ dealDamage(e, h.status.voidembrace); if(e.hp <= 0) killEnemy(e); }""",
+  """    for(const e of alive().slice()){ c3CrRun(c3CrGet(h, 'voidembrace'), () => dealDamage(e, h.status.voidembrace)); if(e.hp <= 0) killEnemy(e); }""")
+R("""const e = alive().length ? pick(alive()) : null; if(e) sgStrike(h, e, n); } } }""", """const e = alive().length ? pick(alive()) : null; if(e) c3CrRun(c3CrGet(h, 'sgHaters'), () => sgStrike(h, e, n)); } } }""")
+# 30.11. abends: Counter Punch zielt auf meiste HP (Rest in c30/ko.js)
+R("""to the enemy that dealt you the most damage""", """to the enemy with the most HP""")
+# Lagerfeuer: Mitspieler, die noch wählen, zeigen „choosing…“
+R("""<span class="cpx-done">✓ ${st}</span>` : ''}""", """<span class="cpx-done">✓ ${st}</span>` : (!cur && p.kind === 'camp' && !p.ready && !p.campDone ? '<span class="cpx-busy">choosing<i>.</i><i>.</i><i>.</i></span>' : '')}""")
+# Lich King: keine Back Attacks mehr, stattdessen Splash + Fläche
+R("""    desc:'Curses your decks with Hex and strikes the weakest link.',
+    ai:e => [{hex:2, block:9, name:'Curse of Ages'}, {atk:'back', dmg:15, name:'Soul Spear'}, {atk:'aoe', dmg:7, weak:1, name:'Frost Nova'}][(e.turn - 1) % 3]},""",
+"""    desc:'Curses your decks with Hex and blasts your whole line with death magic.',
+    ai:e => [{hex:2, block:9, name:'Curse of Ages'}, {atk:'splash', dmg:11, name:'Soul Burst'}, {atk:'aoe', dmg:7, weak:1, name:'Frost Nova'}][(e.turn - 1) % 3]},""")
+# Hollow King (Malgrath): +15 % Schaden und Block
+R("""  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV));
+  if(it.block) it.block = Math.max(1, Math.round(it.block * e.mult * MV));""",
+"""  const MVk = e.key === 'boss' ? 1.15 : 1;                            // Malgrath, the Hollow King: +15 % Schaden und Block
+  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV * MVk));
+  if(it.block) it.block = Math.max(1, Math.round(it.block * e.mult * MV * MVk));""")
+# Mehrtreffer: stirbt das Ziel, gehen die restlichen Treffer auf den nächsten Gegner (dahinter, sonst davor)
+R("""            : pre ? (pre[k] && !pre[k].dead ? pre[k] : pick(AL)) : (enemyTarget && !enemyTarget.dead ? enemyTarget : pick(AL));""",
+"""            : pre ? (pre[k] && !pre[k].dead ? pre[k] : c3NextTgt(pre[k], AL)) : (enemyTarget && !enemyTarget.dead ? enemyTarget : (enemyTarget = c3NextTgt(enemyTarget, AL)));""")
+R("""    if(enemyTarget && enemyTarget.dead) enemyTarget = alive().length ? pick(alive()) : null;
+    if(s.block){ gainBlock(recipient, s.block, true); await sleep(150); }""",
+"""    if(enemyTarget && enemyTarget.dead) enemyTarget = alive().length ? c3NextTgt(enemyTarget, alive()) : null;
+    if(s.block){ gainBlock(recipient, s.block, true); await sleep(150); }""")
+# Mirage Djinn: tödlicher (greift jede Runde an)
+R("""    ai:e => e.status.intangible ? [{atk:'back', dmg:13, name:'Mirage Strike'}, {atk:'aoe', dmg:7, name:'Sand Blast'}][(e.pAtk = (e.pAtk || 0) + 1) % 2] : {weak:1, brittle:1, block:8, name:'Sandstorm Curse'}},""",
+"""    ai:e => e.status.intangible ? [{atk:'back', dmg:18, name:'Mirage Strike'}, {atk:'aoe', dmg:6, hits:2, name:'Sand Blast'}][(e.pAtk = (e.pAtk || 0) + 1) % 2] : {atk:'splash', dmg:10, weak:1, brittle:1, block:6, name:'Sandstorm Curse'}},""")
+# The Sleeping One: 2× 10 auf ALLE (statt 1× 20)
+R("""  sleeper:  {name:'The Sleeping One', depth:10, atk:20, upAtk:25, aoe:true, text:'At the end of your turn: hits ALL enemies for {a}.'},""",
+"""  sleeper:  {name:'The Sleeping One', depth:10, atk:10, upAtk:13, aoe:true, hits:2, text:'At the end of your turn: hits ALL enemies twice for {a}.'},""")
+R("""      if(d.aoe) for(const e of alive().slice()) svHit(h, sv, e, dmg);""",
+"""      if(d.aoe) for(let q = 0; q < (d.hits || 1) && alive().length; q++){ for(const e of alive().slice()) svHit(h, sv, e, dmg); if(q + 1 < (d.hits || 1)) await sleep(200); }""")
+R("""buff:{key:'awakening', n:20}, buffText:'At 20 Depth: spend it all and summon The Sleeping One (20 damage) for free.', buffTextUp:'At 20 Depth: spend it all and summon The Sleeping One (<b class="up">25</b> damage) for free.', up:{buffN:5}, upText:'The Sleeping One deals 25 damage'},""",
+"""buff:{key:'awakening', n:10}, buffText:'At 20 Depth: spend it all and summon The Sleeping One (2× 10 damage to ALL) for free.', buffTextUp:'At 20 Depth: spend it all and summon The Sleeping One (2× <b class="up">13</b> damage to ALL) for free.', up:{buffN:3}, upText:'The Sleeping One deals 2× 13 damage'},""")
+R("""summon:'sleeper', up:{summonUp:true}, upText:'The Sleeping One deals 25 damage'},""", """summon:'sleeper', up:{summonUp:true}, upText:'The Sleeping One deals 2× 13 damage'},""")
+R("""The Sleeping One appears for free (${n} damage to ALL enemies at the end of his turn).""", """The Sleeping One appears for free (2× ${n} damage to ALL enemies at the end of his turn).""")
+# Golem-Verbündeter: als Ziel für Block-/Heilkarten wählbar
+R("""  if(DRAG.kind === 'hero') return living().find(t => t.el === uEl) || null;""",
+"""  if(DRAG.kind === 'hero') return [...living(), allyGolem()].filter(Boolean).find(t => t.el === uEl) || null;""")
+R("""    kind: needsTarget(st) ? 'enemy' : (heroTargetable(d) && living().length > 1) ? 'hero' : 'none'});""",
+"""    kind: needsTarget(st) ? 'enemy' : (heroTargetable(d) && living().length + (allyGolem() ? 1 : 0) > 1) ? 'hero' : 'none'});""")
+R("""  if(heroTargetable(d) && living().length > 1){ S.selected = S.selected === i ? null : i; S.selKind = S.selected === null ? null : 'hero'; return renderHand(); }""",
+"""  if(heroTargetable(d) && living().length + (allyGolem() ? 1 : 0) > 1){ S.selected = S.selected === i ? null : i; S.selKind = S.selected === null ? null : 'hero'; return renderHand(); }""")
+R("""  const heroT = !targeted && heroTargetable(d) && living().length > 1, healT = {}; let heal0 = null;""",
+"""  const heroT = !targeted && heroTargetable(d) && living().length + (allyGolem() ? 1 : 0) > 1, healT = {}; let heal0 = null;""")
+R("""    else if(heroT){ for(const u of living()){""", """    else if(heroT){ for(const u of [...living(), allyGolem()].filter(Boolean)){""")
+# Golem behält Block bis nach dem Gegnerzug (verfällt wie bei Helden zu Rundenbeginn)
+R("""  g.block = 0; g.status.taunt = 1;
+  const t = tauntEnemy() || alive()[0];""", """  g.status.taunt = 1;
+  const t = tauntEnemy() || alive()[0];""")
+R("""  heroList().forEach(h => {
+    plCounter(h);
+    h.block = 0;""", """  { const g = allyGolem(); if(g){ g.block = 0; updateUnit(g); } }   // Golem-Verbündeter: Block verfällt wie bei Helden
+  heroList().forEach(h => {
+    plCounter(h);
+    h.block = 0;""")
+# Templar-Werte (30.11. spät): Celestial Fortress Dornen 5 → 3 (Upgrade 7 → 5)
+R("""    if(u.status.celFort) applyStatus(u, 'thorns', bcpm(u, 'celFort', (u.status.celFort >= 2 ? 7 : 5)));""",
+"""    if(u.status.celFort) applyStatus(u, 'thorns', bcpm(u, 'celFort', (u.status.celFort >= 2 ? 5 : 3)));""")
+R("""Whenever you gain Block, gain 5 Thorns.', buffTextUp:'Whenever you Taunt, ALL heroes gain <b class="up">15</b> Block. Whenever you gain Block, gain <b class="up">7</b> Thorns.',""",
+"""Whenever you gain Block, gain 3 Thorns.', buffTextUp:'Whenever you Taunt, ALL heroes gain <b class="up">15</b> Block. Whenever you gain Block, gain <b class="up">5</b> Thorns.',""")
+R("""gaining Block gives ${n >= 2 ? 7 : 5} Thorns.`},""", """gaining Block gives ${n >= 2 ? 5 : 3} Thorns.`},""")
+# Eternal Cycle: Spiritkarte wird wirklich gespielt (mit allen Buffs/Passiven)
+R("""  if(x.cycle && M.spirit) await m2SpiritFx(h, M.spirit, x.cycle, !!x.cycleUp);""", """  if(x.cycle && M.spirit) await m2SpiritFx(h, M.spirit, x.cycle, !!x.cycleUp, true);""")
+# Shop: immer genau 3 Karten (Zufallszahl wird weiter gezogen, damit der Zufallsablauf gleich bleibt)
+R("""  const nc = rand(2, 4), ng = rand(2, 4);""", """  const nc = (rand(2, 4), 3), ng = rand(2, 4);""")
+# Avatar of the Wild: Auslösungen spielen die Spiritkarte wirklich (wie Eternal Cycle), Auswahl wartet darauf
+R("""function m2DoPick(h, v){
+  const p = h.m2pick; if(!p) return; delete h.m2pick;""", """async function m2DoPick(h, v){
+  const p = h.m2pick; if(!p) return; delete h.m2pick;""")
+R("""if(p.from === 'avatar' && c3AvWildN(h) > 0) m2SpiritFx(h, v, c3AvWildN(h)); }""", """if(p.from === 'avatar' && c3AvWildN(h) > 0) await m2SpiritFx(h, v, c3AvWildN(h), false, true); }""")
+R("""    case 'm2pick': { if(h && h.m2pick) m2DoPick(h, a.v); return; }""", """    case 'm2pick': { if(h && h.m2pick) return m2DoPick(h, a.v); return; }""")
+# Counter Punch: Kartentext kürzer (passte nicht mehr auf die Karte)
+R("""    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${""",
+"""    L.push(`At ${FURY_NEED} Fury: hit the enemy with the most HP for <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your and its Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
+R("""'Never drawn – it fires on its own. +1 Max HP per hit.');""", """'Fires on its own. +1 Max HP per hit.');""")
+# Pop Idol: Spotlight startet auf dem vordersten Verbündeten (nicht sie selbst)
+R("""const o = living().filter(u => u !== h && u.spec !== 'popidol').sort((a, b) => b.maxHp - a.maxHp)[0]; if(o) sgSpotSet(o, h);""",
+"""const o = formationLiving().filter(u => u !== h && !u.ally && u.spec !== 'popidol')[0]; if(o) sgSpotSet(o, h);""")
+R("""The <span class="sgk">Spotlight</span> starts on the ally with the most HP.""", """The <span class="sgk">Spotlight</span> starts on the frontmost ally.""")
+R("""Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP.""", """Lies on one ally of the Pop Idol – at the start of the fight on the frontmost ally.""")
+# Koop: Desync-Bericht (Gast schickt die letzten Zustände an den Host, Host speichert sie zum Kopieren)
+R("""      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh);""", """      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh); try { c3DsReport(d.hq, d.hh); } catch(e){}""")
+R("""  listen('hello', msg => {                                         // bis zu drei Gäste""", """  listen('dsrep', msg => { try { c3DsGot(msg.data, msg.peer); } catch(e){} });
+  listen('hello', msg => {                                         // bis zu drei Gäste""")
+# Taunt: auch Splash-Angriffe treffen den Provokateur als Hauptziel (Nachbarn 50 %); Pierce wie gehabt
+R("""const TAUNT_KEEPS = new Set(['aoe', 'splash']);""", """const TAUNT_KEEPS = new Set(['aoe']);""")
+R("""    if(type === 'pierce'){ const j = L.indexOf(taunter); return [[taunter, 1], ...(L[j + 1] ? [[L[j + 1], 0.5]] : [])]; }
+    return [[taunter, 1]];""", """    if(type === 'pierce'){ const j = L.indexOf(taunter); return [[taunter, 1], ...(L[j + 1] ? [[L[j + 1], 0.5]] : [])]; }
+    if(type === 'splash'){ const j = L.indexOf(taunter); return [[taunter, 1], ...[L[j - 1], L[j + 1]].filter(Boolean).map(h => [h, 0.5])]; }
+    if(type === 'front' || type === 'back') return [[taunter, 1]];
+    return [[taunter, 1]];""")
+R("""    const type = tauntH && atkOf(it) !== 'pierce' ? 'normal' : atkOf(it), v = intentValue(e, it.dmg), T = ATK_TYPES[type];""",
+"""    const type = tauntH && !['pierce', 'splash'].includes(atkOf(it)) ? 'normal' : atkOf(it), v = intentValue(e, it.dmg), T = ATK_TYPES[type];""")
+# Heilung über Zeit stapelt: Astral Benediction addiert sich (vorher nur der höhere Wert)
+R("""  if(x.bened){ recipient.status.bened = Math.max(recipient.status.bened || 0, x.bened); updateUnit(recipient); }""",
+"""  if(x.bened){ recipient.status.bened = (recipient.status.bened || 0) + x.bened; updateUnit(recipient); }""")
+# Sanctified Shield: zweimal gespielt → Obergrenze addiert sich
+R("""C3H.sanctshield = {post:async (h, c, s, d, K) => { const u = K.c3r || h; if(!u.dead){ u.c3sanct = {by:h.id, max:s.ax.c3q, r:S.round}; if(!PREVIEW) updateUnit(u); } }};""",
+"""C3H.sanctshield = {post:async (h, c, s, d, K) => { const u = K.c3r || h; if(!u.dead){ const o = u.c3sanct && u.c3sanct.r === S.round ? u.c3sanct.max : 0; u.c3sanct = {by:h.id, max:s.ax.c3q + o, r:S.round}; if(!PREVIEW) updateUnit(u); } }};""")
+# Weniger Schwebetexte: kein roter „NIGHTMARE!“-Text (Schädel-Animation zeigt es)
+R("""  nightmareSkull(e);
+  floatText(e, 'NIGHTMARE!', 'crit-f'); retrigger(e.el, 'hit');""", """  nightmareSkull(e);
+  retrigger(e.el, 'hit');""")
+# ===== Testbericht 3 (Edelsteine) =====
+# Protection auf Angriffen: schlicht +X Block (keine Bedingungswerte)
+R("""      case 'protection': if(!s.block && !s.blockAll && gemFlexHas(s, 'blk')){""", """      case 'protection': if(!s.block && !s.blockAll && !d.dmg && !d.dmgMin && !d.blockStrike && gemFlexHas(s, 'blk')){""")
+# Corruption-Edelstein bei 100: ALL-Block-Karten (Black Tide) bekommen ALL-Block (wird zum Flächenangriff)
+R("""    case 'corruptgem': if(corruptionOf() >= 100){ if(s.dmg) s.dmg += 2 * (t - 1) * f; else s.block += 2 * (t - 1) * f; }""",
+"""    case 'corruptgem': if(corruptionOf() >= 100){ if(s.dmg) s.dmg += 2 * (t - 1) * f; else if(s.blockAll && !s.block) s.blockAll += 2 * (t - 1) * f; else s.block += 2 * (t - 1) * f; }""")
+# Radius auf Piercing-Angriffen: durchbohrt weitere Gegner dahinter
+R("""          if(s.atkType === 'pierce'){ const j = AL.indexOf(primary); group = [primary, ...(AL[j + 1] ? [AL[j + 1]] : [])]; }""",
+"""          if(s.atkType === 'pierce'){ const j = AL.indexOf(primary); group = [primary, ...AL.slice(j + 1, j + 2 + Math.max(0, s.extra || 0))]; }""")
+R("""    if(s.extra && s.atkType === 'splash' && !(d.atk === 'splash' && s.extra === 2)) L.push(""",
+"""    if(s.extra > 0 && s.atkType === 'pierce') L.push(`<b class="up">Pierces ${s.extra} more enem${s.extra > 1 ? 'ies' : 'y'} behind</b> (half damage).`);
+    if(s.extra && s.atkType === 'splash' && !(d.atk === 'splash' && s.extra === 2)) L.push(""")
+# Radius auf Splash-Angriffen (z. B. Whispers of R'lyeh): zu den beiden Nachbarn kommen weitere dazu
+R("""  if(s.atkType === 'splash' && !s.extra) s.extra = 2;                // Splash ohne Zahl: beide Nachbarn""",
+"""  if(s.atkType === 'splash' && d.atk === 'splash') s.extra = 2 + Math.max(0, (s.extra || 0) - (d.chain || 0));   // Splash-Karte: beide Nachbarn + Radius
+  else if(s.atkType === 'splash' && !s.extra) s.extra = 2;                // Splash ohne Zahl: beide Nachbarn""")
+R("""          else if(CARDS[c.key].atk === 'splash'){ const j = AL.indexOf(primary);""", """          else if(CARDS[c.key].atk === 'splash' && !(s.extra > 2)){ const j = AL.indexOf(primary);""")
+# Lull-Edelstein: Gegner, die während der Karte einen Nightmare hatten (Dream schon zurückgesetzt), verlieren trotzdem Strength
+R("""L.filter(e => (e.status.dream || 0) >= 7).forEach(e => { e.status.strength = (e.status.strength || 0) - x.gemLull;""",
+"""L.filter(e => (e.status.dream || 0) >= 7 || (S._c3lull && S._c3lull.has(e))).forEach(e => { e.status.strength = (e.status.strength || 0) - x.gemLull;""")
+# Summoning-Edelstein auf Beschwörungskarten: zählt die Depth vor dem Ausspielen (die Karte hat sie evtl. schon verbraucht)
+R("""async function eldritchEffects(h, c, s, target){
+  const enemy = target && !target.hero && !target.dead ? target : null;""", """async function eldritchEffects(h, c, s, target){
+  const enemy = target && !target.hero && !target.dead ? target : null, _gsD0 = h.status.depth || 0;""")
+R("""    if((h.status.depth || 0) < cost){ floatText(h, 'Not enough Depth', 'status-f'); break; }
+    h.status.depth -= cost; summonServant(h, s.gemSummon);""", """    if((h.status.depth || 0) < cost && !(k === 0 && _gsD0 >= cost)){ floatText(h, 'Not enough Depth', 'status-f'); break; }
+    h.status.depth = Math.max(0, (h.status.depth || 0) - cost); summonServant(h, s.gemSummon);""")
+# Versionsnummer unten rechts im Hauptmenü (window.GAME_VER kommt aus release.sh)
+R("""  <button class="ti-btn ti-sec ti-exit" id="tiExit">Exit</button>
+""", """  <button class="ti-btn ti-sec ti-exit" id="tiExit">Exit</button>
+  <div class="ti-ver">${(() => { const v = window.GAME_VER; return v ? `Version ${v.label}` : 'Dev build'; })()}</div>
+""")
+
+# Beenden: Run bleibt gespeichert
+R("""menuConfirm('Quit Game?', S.mode === 'solo' ? 'Your current run will be lost and you return to the title screen.' : 'You leave the co-op game and return to the title screen.', 'Quit', quit);""",
+"""menuConfirm('Quit Game?', S.mode === 'guest' ? 'You leave the co-op game and return to the title screen.' : (typeof c3SaveNow === 'function' && c3SaveNow(), 'Your run is saved. Continue it from the main menu.'), 'Quit', quit);""")
+# Arcane Focus & Co.: Fokus-Ladungen (Wert, Anzahl Karten, Edelstein-Ladung) – c30/focus.js
+R("""  if(M.focus){                                                          // Arcane Focus
+    if(s.dmg){ MX.focusDmg = M.focus; M.focus = 0; }
+    else if(s.block){ s.block += M.focus; M.focus = 0; } else if(s.blockAll){ s.blockAll += M.focus; M.focus = 0; }
+    else if(s.heal){ s.heal += M.focus; M.focus = 0; } else if(s.healAll){ s.healAll += M.focus; M.focus = 0; }
+  }""", """  if(M.focus || (M.focusQ && M.focusQ.length)) c3FocusTake(h, s, MX, M);   // Arcane Focus & Co.""")
+R("""  if(x.focus) M.focus = (M.focus || 0) + x.focus;""", """  if(x.focus) c3FocusAdd(h, s, x);""")
+# ===== 01.12.: Kartentyp „Buff“ heißt jetzt „Power“; der Status „Power“ (Brawler) heißt jetzt „Wind-Up“ =====
+import re as _re3
+def _windup(m):
+    tail = s[m.end():m.end() + 40]
+    if tail.startswith("', fx:() => 'Every hero upgrades"): return m.group(0)   # Djinn-Wunsch „Power“ bleibt
+    return 'Wind-Up'
+s = _re3.sub(r"(?<!Star )(?<!Arcane )(?<!Riches to )\bPower\b", _windup, s)
+R("""const TYPE_NAME = {attack:'Attack', block:'Block', skill:'Skill', curse:'Curse', buff:'Buff'};""",
+  """const TYPE_NAME = {attack:'Attack', block:'Block', skill:'Skill', curse:'Curse', buff:'Power'};   // interner Typ bleibt 'buff' (01.12.)""")
+s = s.replace("'Buff cards are played once per fight and last until it ends. Might:", "'Power cards are played once per fight and last until it ends. Might:")
+s = s.replace("All Buff cards have Vanish.", "All Power cards have Vanish.")
+R("""Return the last non-Buff card you played this turn to your hand.""", """Return the last non-Power card you played this turn to your hand.""")
+s = s.replace("'Your Buff cards cost 1 less (min 1).'", "'Your cards that give buffs cost 1 less (min 1).'")
+s = s.replace("'Drive: Buff cards cost 1 less. Her buffs give +1 stack.'", "'Drive: cards that give buffs cost 1 less. Her buffs give +1 stack.'")
+s = s.replace("'Melody\\'s Buff cards cost 1 less (min 1). Buffs she gives to heroes have +1 stack.'", "'Melody\\'s cards that give buffs cost 1 less (min 1). Buffs she gives to heroes have +1 stack.'")
+s = s.replace("drive:['Buff cards cost 1 less.', 'Her buffs give +1 stack.']", "drive:['Cards that give buffs cost 1 less.', 'Her buffs give +1 stack.']")
+s = s.replace("'+1 per enemy hit taken. At 5 the Knockout Punch hits the enemy with the most HP (start of turn, or right away through Fury cards).'", "'+1 per enemy hit taken. At 10 the Counter Punch fires at the enemy with the most HP (start or end of turn). Max 10 unless Overcharged.'")
+# Strength: hält bis zum Kampfende (Glossar + Tooltip, 01.12.)
+R("""  ['strengthIcon','Strength','Attacks deal this much extra damage.'],""", """  ['strengthIcon','Strength','Attacks deal this much extra damage. It lasts until the end of the fight.'],""")
+R("""tip:n => `Strength: attacks deal ${n} more damage.`},""", """tip:n => `Strength: attacks deal ${n} more damage. It lasts until the end of the fight.`},""")
+# ===== 01.12. (2): Might (Helden-Buff) wird Strength (wie bei Gegnern); danach heißt Wind-Up (Status 'power') „Might“ =====
+# 1) Code: Status-Schlüssel 'might' → 'strength'
+s = _re3.sub(r"\n[ \t]*might:\s*\{icon:'strengthIcon',[^\n]*", "", s)                     # STATUS.might entfällt (STATUS.strength gilt)
+s = s.replace("might:'Might', ", "")                                                          # STATUS_LABEL
+s = s.replace("mark:'crit-f', might:'crit-f',", "mark:'crit-f', strength:'crit-f',")
+s = _re3.sub(r"'might'", "'strength'", s)
+s = _re3.sub(r"\.might\b", ".strength", s)
+# doppelte Zählung vermeiden: Helden-Strength wird jetzt im Treffer (früher Might) gezählt
+R("""dmHitAdd(h, s) + (h.hero ? h.status.strength || 0 : 0);""", """dmHitAdd(h, s);""")
+R("""if(o.buffs){ amount += a.status.strength || 0; if(a.status.strength) amount += a.status.strength; }""", """if(o.buffs){ amount += a.status.strength || 0; }""")
+R("""(b.status.strength || 0) + (b.status.power || 0) * 0 - ((a.status.strength || 0))""", """(b.status.strength || 0) - ((a.status.strength || 0))""")
+# Glossar: Might-Eintrag weg; Power-Karten bekommen einen eigenen Eintrag
+R("""  ['strengthIcon','Might (Buff)','Power cards are played once per fight and last until it ends. Might: attacks deal extra damage per hit.'],""",
+  """  ['buffIcon','Power cards','Power cards are played once per fight and last until it ends (they Vanish).'],""")
+# 2) Texte: „Might“ → „Strength“
+s = _re3.sub(r"\bMight\b", "Strength", s)
+# 3) Wind-Up (Status 'power') heißt jetzt Might
+s = s.replace("Wind-Up", "Might")
+
+# 01.12.: Counterattack 2 Energie, 10 Schaden, +8 mit Block (Upgrade 14 / +10); Sponsor's Favor 10 Gold
+R("""gcounterattack:{name:'Counterattack',       rarity:'common', cost:1, type:'attack', dmg:6, kx:{hasBlockAdd:4}, up:{dmg:3, kx:{hasBlockAdd:1}}, upText:'9, or 14 with Block',""",
+  """gcounterattack:{name:'Counterattack',       rarity:'common', cost:2, type:'attack', dmg:10, kx:{hasBlockAdd:8}, up:{dmg:4, kx:{hasBlockAdd:2}}, upText:'14, or 24 with Block',""")
+R("""ax:{spend:15}, kx:{nextDmg:8}, up:{block:4, kx:{nextDmg:2}}, upText:'16 Block, +10'},""", """ax:{spend:10}, kx:{nextDmg:8}, up:{block:4, kx:{nextDmg:2}}, upText:'16 Block, +10'},""")
+# 01.12.: normale Gegner skalieren nur noch so schnell wie Elites
+R("""  if(kind === 'normal') return 1 + a * 0.08 + b * 0.035;""", """  if(kind === 'normal') return 1 + a * 0.06 + b * 0.03;                 // wie Elites (vorher 0,08 / 0,035)""")
+
+s = s.replace("Damage gems widen the range.", "Value gems widen the range.")
+# Radius auf Front-/Back-Angriffen: Nachbarn halb (wie Splash) + Text (vorher voller Schaden ohne Text)
+R("""          if(s.atkType === 'splash' && t !== group[0]) amount = Math.max(1, Math.round(amount * 0.5));   // Splash: Nachbarn halb (mind. 1)""",
+  """          if((s.atkType === 'splash' || ((s.atkType === 'front' || s.atkType === 'back') && s.extra > 0)) && t !== group[0]) amount = Math.max(1, Math.round(amount * 0.5));   // Splash/Radius: Nachbarn halb (mind. 1)""")
+R("""    if(s.extra > 0 && s.atkType === 'pierce') L.push(""", """    if(s.extra > 0 && (s.atkType === 'front' || s.atkType === 'back')) L.push(`<b class="up">Also hits ${s.extra} nearby enem${s.extra > 1 ? 'ies' : 'y'}</b> (half damage).`);
+    if(s.extra > 0 && s.atkType === 'pierce') L.push(""")
+
+# 01.12.: "Once per fight" gibt es nicht mehr – nur noch Vanish (gilt je Karte, nicht für alle Kopien)
+R("""fx:t=>`Card triggers ${t===4?'twice':(t-2)+' times'}, costs +1, Vanish (once per fight)`},""", """fx:t=>`Card triggers ${t===4?'twice':(t-2)+' times'}, costs +1, Vanish`},""")
+s = s.replace("' · card becomes Once per fight'", "' · card gains Vanish'")
+R("""// Wirkungstext eines Edelsteins (Fleeting: Zahlen verdoppelt + "Once per fight")""", """// Wirkungstext eines Edelsteins (Fleeting: Zahlen verdoppelt + Vanish)""")
+R("""    if(gx.gemRune) L.push('Once per fight: create a random <b class="up">Rune</b>.');""", """    if(gx.gemRune) L.push('Create a random <b class="up">Rune</b> (first time this card is played each fight).');""")
+R("""  if(s.exhaust && d.type !== 'buff' && !c.tmp) L.push('<i class="dur">Once per fight.</i>');""", """  if(s.exhaust && d.type !== 'buff' && !c.tmp) L.push('<b class="vanishkw">Vanish</b>');""")
+R("""if(!c.tmp) floatText(h, 'Once per fight', 'status-f'); }""", """}""")
+R("""Waits while you have 5 Servants. Once per fight.'],""", """Waits while you have 5 Servants.'],""")
+R("""['buffIcon','Power cards','Power cards are played once per fight and last until it ends (they Vanish).']""", """['buffIcon','Power cards','Power cards last until the end of the fight. They Vanish when played.']""")
+R("""double effect, but the card can then only be played once per fight.""", """double effect, but the card gains Vanish.""")
+R("""double effect, card becomes Once per fight.');""", """double effect, the card gains Vanish.');""")
+R("""Its gems are lost. Once per fight.`""", """Its gems are lost. Only one card after each fight.`""")
+R("""fx:() => 'Once per fight: create a random Rune'},""", """fx:() => 'Create a random Rune (first time the card is played each fight)'},""")
+R("""  if(x.gemRune && h.runeGemFight !== S.fight){ h.runeGemFight = S.fight;""", """  if(x.gemRune && c && c.runeGemFight !== S.fight){ c.runeGemFight = S.fight;""")
+s = s.replace("buffText:'Once per fight: instead of dying, survive with 1 HP,", "buffText:'The first time you would die: survive with 1 HP instead,")
+s = s.replace("buffTextUp:'Once per fight: instead of dying, survive with 1 HP,", "buffTextUp:'The first time you would die: survive with 1 HP instead,")
+R("""  if(d.type === 'buff') add('Vanish');
+  if(c.replayTax) add('Played again');""", """  if(d.type === 'buff' || (s.exhaust && !c.tmp)) add('Vanish');
+  if(c.replayTax) add('Played again');""")
+import re as _re2
+_left = [m.start() for m in _re2.finditer(r'(?i)once (per|a) (fight|combat)', s)]
+print('once-per-fight left:', len(_left), [s[i-60:i+30] for i in _left][:6])

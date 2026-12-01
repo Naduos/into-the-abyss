@@ -1,0 +1,36 @@
+/* ===== Value-Edelstein (01.12.) – ersetzt den Damage-Edelstein (interner Typ bleibt 'damage') =====
+   Gleiche Werte wie vorher (+Stufe pro Wert, Fleeting doppelt, Angriffe mit einem Treffer doppelt beim Schaden).
+   Erhöht jetzt jeden Schadens-, Block- und Heilwert der Karte; passt damit auch auf Block-, Heil-, Skill- und Power-Karten. */
+Object.assign(GEM_TYPES.damage, {name:'Value', adj:'Potent', fx:t => `+${t} to every Damage, Block and Heal value on the card`});
+const C3_VAL_HEAL_AX = ['sgHeal', 'sgHealAll'];
+function c3ValueParts(s){                                                   // was die Karte an Block/Heilung hat
+  const x = s.ax || {}, B = !!(s.block > 0 || s.blockAll > 0 || gemFlexHas(s, 'blk')), H = !!(s.heal > 0 || s.healAll > 0 || C3_VAL_HEAL_AX.some(k => x[k] > 0));
+  return {B, H};
+}
+{ const _stV = stats; stats = function(c){
+    const s = _stV.apply(this, arguments);
+    try {
+      if(!c || !c.gems || !c.gems.length || !s) return s;
+      let v = 0; for(const g of c.gems) if(g && !g.rune && g.type === 'damage') v += g.tier * (g.fleeting ? 2 : 1);
+      if(!v) return s;
+      if(s.block > 0) s.block += v; else if(s.blockAll > 0) s.blockAll += v; else if(gemFlexHas(s, 'blk')){ const pf = s._flex; s._flex = {blk:v}; gemFlexApply(s); s._flex = pf; }
+      if(s.heal > 0) s.heal += v; else if(s.healAll > 0) s.healAll += v;
+      else { const x = s.ax; if(x) for(const k of C3_VAL_HEAL_AX) if(x[k] > 0){ s.ax = {...x, [k]:x[k] + v}; break; } }
+    } catch(e){}
+    return s; }; }
+{ const _csV = canSocket; canSocket = function(c, g){
+    let r = _csV.apply(this, arguments);
+    try { if(r && g && g.type === 'damage' && !g.rune && /damage/i.test(r) && c){
+        const d = CARDS[c.key]; if(d && !C3_ATKGEM_NONE.has(c.key)){ const s = stats({...c, gems:(c.gems || []).filter(x => x !== g)}); const P = c3ValueParts(s); if(P.B || P.H) r = ''; } } }
+    catch(e){}
+    if(r && /damage/i.test(r) && g && g.type === 'damage') r = 'No Damage, Block or Heal on this card';
+    return r; }; }
+/* Edelsteine ohne Wirkung (Audit 01.12.): Flüche nehmen keine Edelsteine; Lightning wirkt nicht auf Elemental Fusion */
+{ const _csN = canSocket; canSocket = function(c, g){
+    const r = _csN.apply(this, arguments); if(r || !c || !g || g.rune) return r;
+    const d = CARDS[c.key] || {};
+    if(d.curse || c.key === 'hex') return 'Curses cannot hold gems';
+    if(g.type === 'lightning' && c.key === 'efusion') return 'No Lightning effect on this card';
+    return r; }; }
+/* Strength-Power-Karten (Anthem, Bottomless Gourd): kein Value-/Status-Edelstein mehr – war zu stark */
+GEM_FLEX.dmg.buffs = GEM_FLEX.dmg.buffs.filter(k => k !== 'strength');

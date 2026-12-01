@@ -1,0 +1,12 @@
+/* Paladin-Karten ohne Schwerter: Hammer „Oathbreaker“ statt Klinge */
+{ const HM = (x, y, rot, sc, glow) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${sc})">${glow ? `<circle cx="0" cy="-14" r="13" fill="${glow}" opacity=".28"/>` : ''}<rect x="-2.2" y="-8" width="4.4" height="30" rx="1.5" fill="#5a4030" stroke="#1a1208" stroke-width="1.2"/><path d="M-2 0 h4 M-2 4 h4" stroke="#8a6a4a" stroke-width="1"/>
+  <path d="M-13 -22 H6 L9 -19 V-9 L6 -6 H-13 Q-15 -6 -15 -8 V-20 Q-15 -22 -13 -22Z" fill="#5e6670" stroke="#0e1114" stroke-width="1.4" stroke-linejoin="round"/><path d="M-11 -20.5 H5" stroke="#9aa2ac" stroke-width="1.4"/><path d="M-15 -20 H-11 V-8 H-15Z" fill="#cfcdc0" stroke="#0e1114" stroke-width=".9"/>
+  <path d="M9 -19 L15 -20 L10 -16 L16 -14 L10 -12 L15 -8 L9 -9Z" fill="#cfcdc0" stroke="#0e1114" stroke-width="1" stroke-linejoin="round"/><path d="M-6 -19 v10 M-2 -19 l2 5 l-2 5" stroke="#e8cf8a" stroke-width="1.2" fill="none" stroke-linecap="round"/><circle cy="23" r="2.4" fill="#B7B6AA" stroke="#0e1114" stroke-width=".9"/></g>`;
+  const A = {
+    pholystrike:`<circle cx="27" cy="27" r="20" fill="#B99A53" opacity=".18"/>${HM(29, 31, 32, 1.12, '#ffd76a')}<path d="M10 14 l4 3 M8 22 l5 1 M15 8 l2 4" stroke="#ffe9a8" stroke-width="2" stroke-linecap="round"/>`,
+    smite:`<ellipse cx="27" cy="46" rx="18" ry="4" fill="#B99A53" opacity=".35"/><path d="M8 46 Q27 38 46 46" stroke="#e8cf8a" stroke-width="1.6" fill="none"/>${HM(27, 30, 0, 1, '#ffd76a')}<path d="M12 44 l-5 -4 M42 44 l5 -4 M27 50 v3" stroke="#ffe9a8" stroke-width="2" stroke-linecap="round"/>`,
+    judgmentdivine:`<path d="M6 22 H48 L44 28 L48 34 H6 L10 28Z" fill="#a8202c" stroke="#4a0a10" stroke-width="1.4" stroke-linejoin="round"/>${HM(27, 30, 0, 1.05)}<path d="M23 25 h8 M27 21 v8" stroke="#ffe9a8" stroke-width="1.6"/>`,
+    retribincarn:`<circle cx="27" cy="28" r="22" fill="#ff8a2a" opacity=".14"/><g fill="#e8cf8a" stroke="#5a4418" stroke-width=".8">${[[-120, 22], [-80, 24], [-40, 25], [0, 26], [40, 25], [80, 24], [120, 22]].map(([a, l]) => `<path d="M27 26 L${(27 + Math.sin(a * Math.PI / 180) * l - 2).toFixed(1)} ${(26 - Math.cos(a * Math.PI / 180) * l).toFixed(1)} L${(27 + Math.sin(a * Math.PI / 180) * l + 2).toFixed(1)} ${(26 - Math.cos(a * Math.PI / 180) * l).toFixed(1)}Z"/>`).join('')}</g>${HM(27, 33, 0, .9, '#ffb03a')}`,
+  };
+  for(const k in A){ CARD_ART[k] = A[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${A[k]}</svg>`; if(CARDS[k]) CARDS[k].art = () => SVG['card_' + k]; }
+}

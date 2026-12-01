@@ -1,38 +1,28 @@
-# Into the Abyss
+# Into the Abyss – Entwicklungszweig `dev` (Quellcode)
 
-Koop-Roguelike-Deckbuilder für 1–4 Spieler (rundenbasiert, 7 Klassen, 21 Spezialisierungen, 4 Biome).
+Der Zweig `main` enthält nur das fertige Spiel (eine große HTML + Update-Dateien).
+Hier im Zweig `dev` liegen die **Bausteine**, aus denen diese HTML gebaut wird.
 
-## Download {#download}
+## Aufbau
+- `ev2/` – Quellen und Patch-Skripte
+  - `game_before_clean.bak` – Grundstand der HTML (28.11.), auf den alles aufsetzt
+  - `clean_ui.py`, `inject.py`, `post29.py` – Build-Kette (inject.py fügt die Event-Dateien ein, post29.py ruft alle weiteren Patch-Skripte auf)
+  - `singer/`, `pal/`, `art3/`, `gems2/` … – einzelne Bereiche (Klassen, Figuren, Edelsteine)
+  - `c30.py` + `c30/` – neueste Änderungen (ab 30.11.): `changes.js` Werte, `mech.js` Mechaniken, `cards.js` neue Karten, `ko.js` Knockout, `duel.js` Gladiator-Duel, `melody.js` Melody, `names.js` eindeutige Kartennamen, `c30.css` …
+  - `R(alt, neu)` in den Skripten ersetzt genau eine Fundstelle (sonst Abbruch).
+- `tools/` – Build-Skript (`build.sh`), Gegnerliste-Generator, Bot-Simulation (`sim.js`, `sim_bot.js`), Hilfswerkzeuge
+- `tests/` – Playwright-Tests (Spielstand, Koop-Determinismus, Mechanik-Tests)
+- `arbeitsregeln-und-stand.md` – Regeln und Änderungsprotokoll
 
-**Windows 10/11:** [IntoTheAbyss.zip herunterladen](https://github.com/Naduos/into-the-abyss/raw/main/download/IntoTheAbyss.zip)
+## Bauen
+Die Skripte erwarten feste Pfade. Einmal einrichten:
+```
+git clone -b dev https://github.com/Naduos/into-the-abyss /home/claude/dev
+ln -s /home/claude/dev/ev2 /home/claude/ev2
+mkdir -p /home/claude/src
+sh /home/claude/dev/tools/build.sh      # erzeugt /home/claude/src/game.html, Log endet mit "post29 ok", danach "scripts 2"
+```
+Danach die HTML in den Godot-Ordner übernehmen und `tools/release.sh` (im Zweig `main`/Godot-Projekt) ausführen.
 
-1. ZIP entpacken. Alle drei Dateien (`IntoTheAbyss.exe`, `IntoTheAbyss.pck`, `godot_wry.dll`) müssen im selben Ordner liegen.
-2. `IntoTheAbyss.exe` starten.
-3. Beim ersten Start zeigt Windows evtl. „Der Computer wurde durch Windows geschützt“ (SmartScreen), weil die Datei nicht signiert ist: **Weitere Informationen → Trotzdem ausführen**. Das kommt nur einmal.
-
-Die exe zeigt genau dieselbe Oberfläche wie die Browser-Version (eingebautes Browserfenster über Microsoft WebView2, unter Windows 10/11 vorinstalliert). **F11** schaltet Vollbild um.
-
-## Updates
-
-Das Spiel aktualisiert sich **beim Start automatisch** (lädt nur die geänderten Spieldaten, wenige MB). Ohne Internet startet es einfach mit der vorhandenen Version. Nur wenn sich die Programmdatei selbst ändert, muss die ZIP neu geladen werden – das Spiel sagt dann Bescheid.
-
-**Ab Version 3 einmal die ZIP neu herunterladen** (die neue Oberfläche braucht die Datei `godot_wry.dll`).
-
-## Koop
-
-- **Host:** „Host Co-op“ klicken. Die Lobby zeigt einen 4-Buchstaben-Code und die IP-Adressen (Heimnetz und Internet).
-- **Mitspieler:** „Join Co-op“ und entweder den **Code** (braucht Internet, keine Portfreigabe nötig) oder die **IP-Adresse** des Hosts eingeben.
-- Direktverbindung per IP: Im Heimnetz die LAN-Adresse nehmen. Übers Internet öffnet das Spiel **UDP-Port 24565** per UPnP automatisch; klappt das nicht, den Port im Router freigeben.
-- Alle brauchen dieselbe Version (wird beim Verbinden per IP geprüft – einfach neu starten, dann wird aktualisiert).
-
-## Browser-Version
-
-`into-the-abyss.html` herunterladen und im Browser öffnen (Koop dort per Code).
-
-## Inhalt des Repos
-
-- `download/` – Komplettpaket für Windows
-- `updates/` – automatische Updates (`latest.json` + Spieldaten)
-- `source/` – Quelltext (Godot-Projekt und Kartenerweiterungen)
-
-Verwendet [godot_wry](https://github.com/doceazedo/godot_wry) (MIT-Lizenz) für das eingebaute Browserfenster.
+## Arbeitsweise
+Änderungen nur in den Bausteinen machen (meist eine neue oder bestehende Datei in `ev2/c30/`), dann bauen und testen.
