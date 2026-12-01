@@ -10,7 +10,7 @@ const CULL_T = {   // je Variante [normal, Upgrade, Foil, Foil+Upgrade]
 const cullIdx = c => (isFoil(c) ? 2 : 0) + (c.upgraded ? 1 : 0);
 const CULL = {run:'*', pv:{}};
 SVG.cullIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M20 5 C11 5 6 11 6 18 C6 23 9 26 11 27 V33 H29 V27 C31 26 34 23 34 18 C34 11 29 5 20 5Z" fill="#f2ece0" stroke="#2a0a0a" stroke-width="2"/><circle cx="14" cy="19" r="4" fill="#2a0a0a"/><circle cx="26" cy="19" r="4" fill="#2a0a0a"/><path d="M18 26 L20 23 L22 26Z" fill="#2a0a0a"/><path d="M15 33 V29 M20 33 V29 M25 33 V29" stroke="#2a0a0a" stroke-width="1.6"/><path d="M3 37 L37 3" stroke="#2a0a0a" stroke-width="6" stroke-linecap="round"/><path d="M3 37 L37 3" stroke="#ff2a3a" stroke-width="3.6" stroke-linecap="round"/><path d="M5 35 L35 5" stroke="#fff" stroke-width="1" opacity=".7"/></svg>`;
-GLOSS_STATUS.push(['cullIcon', 'Execute', 'Kills a non-boss enemy outright. Bosses take the listed damage instead.']);
+GLOSS_STATUS.push(['cullIcon', 'Execute', 'Kills a non-boss enemy outright. Bosses take the listed damage instead. Chain: also hits the lowest-HP enemy next, as often as listed. Energy: +1 per Execute, at most 2 per card.']);
 try { KW_TERMS['Execute'] = ['Execute', 'Executes']; } catch(e){}
 try { KW_SCAN = null; } catch(e){}
 
@@ -22,9 +22,9 @@ try { KW_SCAN = null; } catch(e){}
 /* Karten */
 const CULLTXT = (mode) => (s, x, b) => {
   const bs = mode === 1 ? `(bosses take ${C3V(x, b, 'c3m')} damage)` : `(bosses take ${C3V(x, b, 'c3m')})`;   // lange Karten: "damage" weglassen, damit der Text passt
-  const L = [C3K(cndOn('tBelow', x.c3n), mode === 3 ? `<b>Execute</b> every enemy below ${C3V(x, b, 'c3n')}% HP ${bs}.` : `If the target is below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.`)];
-  if(mode === 2) L.push(C3K(null, `<b>Execute</b>: chain to the lowest-HP enemy (max ${x.c3q}).`));
-  if(mode === 3) L.push(C3K(null, `<b>Execute</b>: +1 Energy (max ${x.c3e}).`));
+  const L = [C3K(cndOn('tBelow', x.c3n), mode === 3 ? `<b>Execute</b> all below ${C3V(x, b, 'c3n')}% HP ${bs}.` : mode === 2 ? `Target below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.` : `If the target is below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.`)];
+  if(mode === 2) L.push(C3K(null, `<b>Execute</b>: chain, max ${x.c3q}.`));
+  if(mode === 3) L.push(C3K(null, `<b>Execute</b>: +1 Energy`));
   return L; };
 c3Add({
   ex_mercystroke:{name:'Mercy Stroke', rarity:'uncommon', cost:1, type:'attack', dmg:6, ax:{c3:'cull', c3k:1, c3n:20, c3m:10}, up:{dmg:2, ax:{c3n:5, c3m:3}}, upText:'8 damage, below 25%, bosses 13', c3kw:['Execute'], c3txt:CULLTXT(1)},
