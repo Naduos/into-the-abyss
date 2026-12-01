@@ -20,7 +20,7 @@ async def main():
       await pg.wait_for_timeout(300)
     await step('title Play', f"{CLICK}('tiPlay')", 900)
     await step('title Solo', f"{CLICK}('tiSolo')", 900)
-    await pg.evaluate("OPT.speed=5; dispatch({t:'start', seed:9, roles:{knight:'host', mage:'host', singer:'host'}, party:['knight','mage','singer'], mode:'solo'})")
+    await pg.evaluate("OPT.speed=5; dispatch({t:'start', seed:9, roles:{knight:'host', mage:'host', singer:'host'}, party:['knight','mage','singer'], specs:{knight:'templar',mage:'elemental',singer:'melody'}, mode:'solo'})")
     for k in range(150):
       if await pg.evaluate("S.phase==='hero' && !busy()"): break
       await pg.evaluate(r40.STEP); await pg.wait_for_timeout(120)

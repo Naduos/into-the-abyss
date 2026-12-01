@@ -27,7 +27,7 @@ async def main():
             return pg
         H = await mk('host')
         await H.evaluate("OPT.name='Anna'; OPT.speed=2")
-        await H.evaluate("dispatch({t:'start', seed:5, roles:{knight:'host',mage:'host',brawler:'host'}, party:['knight','mage','brawler'], mode:'solo'})")
+        await H.evaluate("dispatch({t:'start', seed:5, roles:{knight:'host',mage:'host',brawler:'host'}, party:['knight','mage','brawler'], specs:{knight:'templar',mage:'elemental',brawler:'knockout'}, mode:'solo'})")
         await H.wait_for_timeout(800)
         STEP = """(()=>{ const ph=S.phase; if(busy()) return 'busy'; const me=S.party.filter(mine); if(!me.length) return 'none';
           if(ph==='spec'){ me.filter(id=>!S.heroes[id].spec).forEach(id=>dispatch({t:'spec', h:id, spec:SPECS[id][0].id})); return ph; }

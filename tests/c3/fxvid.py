@@ -1,4 +1,5 @@
 import asyncio, sys, json, subprocess, os
+DEFSPEC = {'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye','brawler':'knockout','soulbinder':'chainweaver','eldritch':'acolyte','singer':'melody'}   # echte Subklassen, nie Grundmodell
 sys.path.insert(0,'/tmp'); import r40
 import recvid as RV
 from playwright.async_api import async_playwright
@@ -32,7 +33,7 @@ async def main():
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
     party=['assassin','ranger','soulbinder','mage']; specs={'assassin':'thief','ranger':'stormweaver','soulbinder':'chainweaver','mage':'druid'}
-    await pg.evaluate(f"OPT.speed=1; dispatch({{t:'start', seed:5, roles:{json.dumps({k:'host' for k in party})}, party:{json.dumps(party)}, mode:'solo'}})")
+    await pg.evaluate(f"OPT.speed=1; dispatch({{t:'start', seed:5, roles:{json.dumps({k:'host' for k in party})}, party:{json.dumps(party)}, specs:{json.dumps(specs)}, mode:'solo'}})")
     for k in range(200):
       if await pg.evaluate("S.phase")=='spec':
         await pg.evaluate(f"Object.entries({json.dumps(specs)}).forEach(([h,s])=>{{ if(S.heroes[h] && !S.heroes[h].spec) dispatch({{t:'spec',h,spec:s}}); }})")

@@ -358,3 +358,7 @@ SVG.krkillgoldIcon = KRI('<g stroke="#1c1408" stroke-width="5.4" stroke-linecap=
   + '<path d="M24 37 V12" stroke="#7a5428" stroke-width="3.2" stroke-linecap="round"/><path d="M15 6 V14 Q15 18 24 18 Q33 18 33 14 V6 M24 3 V18" stroke="#d8dee8" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
   + '<path d="M12.5 8 L15 3.5 L17.5 8 M21.5 5 L24 0.5 L26.5 5 M30.5 8 L33 3.5 L35.5 8" fill="#d8dee8"/>'
   + '<circle cx="11" cy="28.5" r="8.6" fill="#f0c040" stroke="#6a4a08" stroke-width="2.2"/><circle cx="11" cy="28.5" r="4.8" fill="none" stroke="#b08018" stroke-width="1.6"/><path d="M7.5 25 Q9 23.4 11 23.3" stroke="#fff3b8" stroke-width="1.3" fill="none" stroke-linecap="round"/>');
+
+/* 02.12.: Grundmodelle der Klassen sind weg – jeder Held hat eine Subklasse. Wo ein Bild nur nach Klasse gesucht wird
+   (Altspielstand, Test ohne Spec), gilt das Modell der ersten Subklasse. */
+try { for(const cls in SPECS){ const sp = (SPECS[cls] || [])[0], a = sp && (SPEC_ART[sp.id === 'acolyte' ? 'acolyte_0' : sp.id]); if(a) SVG[cls] = a; } } catch(e){}

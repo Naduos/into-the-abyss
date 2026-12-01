@@ -1,4 +1,5 @@
 import asyncio, sys, json
+DEFSPEC = {'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye','brawler':'knockout','soulbinder':'chainweaver','eldritch':'acolyte','singer':'melody'}   # echte Subklassen, nie Grundmodell
 sys.path.insert(0,'/tmp'); import r40
 from playwright.async_api import async_playwright
 # [key, gem, tier, prep(js), after ('atk' | 'atk3' | 'enemyatk' | None), [cls,spec]?]
@@ -14,7 +15,7 @@ async def main(TESTS):
       cls,sp=own
       if cur!=(cls,sp):
         other='knight' if cls!='knight' else 'mage'
-        await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:5, roles:{{{cls}:'host', {other}:'host'}}, party:['{cls}','{other}'], mode:'solo'}})")
+        await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:5, roles:{{{cls}:'host', {other}:'host'}}, party:['{cls}','{other}'], specs:{{{cls}:'{DEFSPEC[cls]}', {other}:'{DEFSPEC[other]}'}}, mode:'solo'}})")
         for k in range(200):
           if await pg.evaluate("S.phase")=='spec': await pg.evaluate(f"dispatch({{t:'spec',h:'{cls}',spec:'{sp}'}}); dispatch({{t:'spec',h:'{other}',spec:(SPECS['{other}'][0].id||SPECS['{other}'][0])}})")
           if await pg.evaluate("S.phase==='hero' && !busy()"): break

@@ -1,4 +1,5 @@
 import asyncio, sys, json
+DEFSPEC = {'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye','brawler':'knockout','soulbinder':'chainweaver','eldritch':'acolyte','singer':'melody'}   # echte Subklassen, nie Grundmodell
 sys.path.insert(0,'/tmp'); import r40
 from playwright.async_api import async_playwright
 COMBOS=[['N'],['N','N'],['N','N','N'],['U'],['U','U'],['N','U'],['F'],['F','N'],['F','U']]
@@ -14,7 +15,7 @@ async def main():
     for g,cards in groups.items():
       cls,sp=g.split('/')
       other = 'mage' if cls!='mage' else 'knight'
-      await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:5, roles:{{{cls}:'host', {other}:'host'}}, party:['{cls}','{other}'], mode:'solo'}})")
+      await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:5, roles:{{{cls}:'host', {other}:'host'}}, party:['{cls}','{other}'], specs:{{{cls}:'{DEFSPEC[cls]}', {other}:'{DEFSPEC[other]}'}}, mode:'solo'}})")
       for k in range(200):
         if await pg.evaluate("S.phase")=='spec': await pg.evaluate(f"dispatch({{t:'spec',h:'{cls}',spec:'{sp}'}}); dispatch({{t:'spec',h:'{other}',spec:(SPECS['{other}'][0].id||Object.keys(SPECS['{other}'])[0]||SPECS['{other}'][0])}})")
         if await pg.evaluate("S.phase==='hero' && !busy()"): break

@@ -1,4 +1,5 @@
 import asyncio, sys, json
+DEFSPEC = {'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye','brawler':'knockout','soulbinder':'chainweaver','eldritch':'acolyte','singer':'melody'}   # echte Subklassen, nie Grundmodell
 sys.path.insert(0,'/tmp'); import r40
 from playwright.async_api import async_playwright
 JS_LIST = """(()=>{ const out=[]; for(const k in CARDS){ const d=CARDS[k]; if(d.token||d.curse||d.dmg||d.dmgMin||d.blockStrike||(d.ax&&(d.ax.cata||d.ax.efuse))) continue;
@@ -37,7 +38,7 @@ async def main():
       others=[x for x in ['knight','mage','assassin','ranger','eldritch','soulbinder','singer','brawler'] if x!=cls and x in classes][:3]
       party=[cls]+others
       roles=','.join(f"{x}:'host'" for x in party)
-      await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:7, roles:{{{roles}}}, party:{json.dumps(party)}, mode:'solo'}})")
+      await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:7, roles:{{{roles}}}, party:{json.dumps(party)}, specs:{json.dumps({c:DEFSPEC[c] for c in party if c in DEFSPEC})}, mode:'solo'}})")
       ok=False
       for k in range(300):
         if await pg.evaluate("S.phase")=='spec':

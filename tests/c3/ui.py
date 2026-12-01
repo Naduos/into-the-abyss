@@ -1,4 +1,5 @@
 import asyncio, json, sys
+DEFSPEC = {'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye','brawler':'knockout','soulbinder':'chainweaver','eldritch':'acolyte','singer':'melody'}   # echte Subklassen, nie Grundmodell
 sys.path.insert(0,'/tmp'); import r40
 from playwright.async_api import async_playwright
 async def main():
@@ -7,7 +8,7 @@ async def main():
     errs=[]; pg.on('pageerror',lambda e: errs.append(str(e)[:300]))
     await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1500)
     party=['ranger','assassin','soulbinder']
-    await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:5, roles:{json.dumps({k:'host' for k in party})}, party:{json.dumps(party)}, mode:'solo'}})")
+    await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:5, roles:{json.dumps({k:'host' for k in party})}, party:{json.dumps(party)}, specs:{json.dumps({c:DEFSPEC[c] for c in party if c in DEFSPEC})}, mode:'solo'}})")
     for k in range(150):
       if await pg.evaluate("S.phase==='hero' && !busy()"): break
       await pg.evaluate(r40.STEP); await pg.wait_for_timeout(150)

@@ -6,7 +6,7 @@ async def main():
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); pg = await b.new_page(viewport={'width':1280,'height':720}); errs=[]
     pg.on('pageerror', lambda e: errs.append(str(e)))
     await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
-    await pg.evaluate("OPT.speed=5; dispatch({t:'start', seed:9, roles:{brawler:'host', knight:'host'}, party:['brawler','knight'], mode:'solo'})")
+    await pg.evaluate("OPT.speed=5; dispatch({t:'start', seed:9, roles:{brawler:'host', knight:'host'}, party:['brawler','knight'], specs:{brawler:'knockout',knight:'templar'}, mode:'solo'})")
     for k in range(150):
       if await pg.evaluate("S.phase")=='spec': await pg.evaluate("dispatch({t:'spec',h:'brawler',spec:'knockout'}); dispatch({t:'spec',h:'knight',spec:'templar'})")
       if await pg.evaluate("S.phase==='hero' && !busy()"): break

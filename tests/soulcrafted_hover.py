@@ -8,7 +8,7 @@ async def main():
     pg = await b.new_page(viewport={'width':1280,'height':720}); errs=[]
     pg.on('pageerror', lambda e: errs.append(str(e)[:300]))
     await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://'+HTML); await pg.wait_for_timeout(1200)
-    await pg.evaluate("OPT.speed=3; dispatch({t:'start', seed:7, roles:{knight:'host', mage:'host'}, party:['knight','mage'], mode:'solo'})")
+    await pg.evaluate("OPT.speed=3; dispatch({t:'start', seed:7, roles:{knight:'host', mage:'host'}, party:['knight','mage'], specs:{knight:'templar',mage:'elemental'}, mode:'solo'})")
     await pg.wait_for_timeout(1500)
     await pg.evaluate("(async()=>{ S.biome='night'; S.affix=null; S.eliteBag=['necromancer']; await startFight('elite'); })()")
     for k in range(80):
