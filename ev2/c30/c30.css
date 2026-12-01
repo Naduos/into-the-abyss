@@ -408,15 +408,17 @@
 #tip .card .cdesc b{display:inline;font:inherit;font-weight:800;margin:0;color:#ffe08a}
 
 /* === Statusleiste (statusbar.js): feste Breite, max. 2 Reihen, +N-Chip === */
-.statuses{width:0;min-width:100%;box-sizing:border-box;padding:0 6px;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:4px 6px;position:relative;z-index:30}
-.unit.player .statuses,.unit.player .statuses:empty{height:46px;margin:7px 0 10px}   /* Helden: fester Platz fuer 2 Reihen, Energie darunter, nichts springt */
+.statuses{width:0;min-width:100%;box-sizing:border-box;padding:0 6px;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:3px 4px;position:relative;z-index:30}
+.unit.player .statuses,.unit.player .statuses:empty{height:20px;margin:5px 0 4px;transition:height .22s ease-out;clip-path:inset(-10px -10px -3px -10px)}   /* Helden: Platz fuer 1 Reihe; bei 2. Reihe waechst die Leiste (Einheit ist unten verankert -> HP-Leiste und alles darueber gleiten hoch, Sprite/Energie bleiben) */
+.unit.player .statuses.sbt2{height:43px}
+.unit.player .statuses.sb-na{transition:none}
 .statuses .status{flex:none}
 .statuses .status.sb-deb{border-color:#d04a4a;background:rgba(150,24,36,.45)}
 .statuses .status.sb-hid{display:none}
-.statuses.sb2 .status:not(.s-constel){width:22px;height:21px}
+.statuses .status:not(.s-constel){width:21px;height:20px}
 .statuses.sb2 .status>svg{max-width:100%;max-height:100%}
-.statuses .status span{font-size:11px;right:-3px;bottom:-5px}
-.sb-chip{flex:none;min-width:22px;height:21px;padding:0 4px;box-sizing:border-box;border-radius:6px;background:#2a2233;border:1px solid #c8a030;color:#ffe08a;font:800 12px/19px Inter,system-ui,sans-serif;text-align:center;cursor:pointer}
+.statuses .status span{font-size:10px;right:-3px;bottom:-2px}
+.sb-chip{flex:none;min-width:21px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:6px;background:#2a2233;border:1px solid #c8a030;color:#ffe08a;font:800 11px/18px Inter,system-ui,sans-serif;text-align:center;cursor:pointer}
 .sb-chip:hover{background:#3a2e48}
 #sbPanel{position:fixed;z-index:1001;max-width:300px;max-height:70vh;overflow-y:auto;padding:8px 10px;border-radius:10px;opacity:0;pointer-events:none;background:rgba(16,12,22,.96);border:1px solid #6b5a3a;box-shadow:0 8px 24px rgba(0,0,0,.6);color:#e8dcf0;font:13px/1.4 Inter,system-ui,sans-serif}
 #sbPanel.show{opacity:1;pointer-events:auto}

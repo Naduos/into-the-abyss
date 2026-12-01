@@ -20,6 +20,12 @@ function sbPrio(u, k){
     rec.sort((a, b) => a.p - b.p || a.i - b.i);
     return rec.map(r => { r.el.dataset.st = r.k; if(r.p === 0) r.el.classList.add('sb-deb'); return r.el.outerHTML; }).join('');
   }; }
+function sbSet2(sb, need){   /* 2. Reihe reserviert (Klasse sbt2): nur bei Wechsel animiert (Hoehe .22s), erste Zuweisung ohne Animation */
+  if(sb._t2 === need) return;
+  const first = sb._t2 === undefined; sb._t2 = need;
+  if(first){ sb.classList.add('sb-na'); sb.classList.toggle('sbt2', need); void sb.offsetHeight; requestAnimationFrame(() => sb.classList.remove('sb-na')); }
+  else sb.classList.toggle('sbt2', need);
+}
 function sbFit(u){
   const sb = u && u.el && u.el.querySelector && u.el.querySelector('.statuses'); if(!sb) return;
   const first = sb.firstElementChild, W = sb.clientWidth;
@@ -28,7 +34,7 @@ function sbFit(u){
   const its = [...sb.querySelectorAll('.status')];
   its.forEach(i => i.classList.remove('sb-hid'));
   sb.classList.remove('sb2');
-  if(!its.length || !W){ sb._fk = null; return; }
+  if(!its.length || !W){ sb._fk = null; if(!its.length) sbSet2(sb, false); return; }
   const rowOf = el => Math.round((el.offsetTop - its[0].offsetTop) / Math.max(1, its[0].offsetHeight));
   const rows = () => its.filter(i => !i.classList.contains('sb-hid')).reduce((m, i) => Math.max(m, rowOf(i)), 0);
   if(rows() > 0){
@@ -43,6 +49,7 @@ function sbFit(u){
       }
     }
   }
+  sbSet2(sb, sb.classList.contains('sb2'));
   sb._fk = sb._h + '|' + W; sb._ff = sb.firstElementChild;
   if(sb._open) sbPanelOpen(sb.querySelector('.sb-chip'));
 }
