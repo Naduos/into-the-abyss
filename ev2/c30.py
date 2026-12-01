@@ -493,7 +493,7 @@ R("""if(p.from === 'avatar' && c3AvWildN(h) > 0) m2SpiritFx(h, v, c3AvWildN(h));
 R("""    case 'm2pick': { if(h && h.m2pick) m2DoPick(h, a.v); return; }""", """    case 'm2pick': { if(h && h.m2pick) return m2DoPick(h, a.v); return; }""")
 # Counter Punch: Kartentext kürzer (passte nicht mehr auf die Karte)
 R("""    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${""",
-"""    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of both Max HP to the enemy with the most HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
+"""    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of both Max HP to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
 R("""'Never drawn – it fires on its own. +1 Max HP per hit.');""", """'+1 Max HP per hit.');""")
 # 01.12.: einheitlich „Counter Punch“ statt altem Namen „Knockout Punch“ (gleiche Mechanik)
 R("""Your next Knockout Punch hits <b>${s.combo}</b>""", """Your next Counter Punch hits <b>${s.combo}</b>""")

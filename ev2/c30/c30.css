@@ -403,3 +403,6 @@
 
 /* Edelstein-Zahlen in Bedingungszeilen bleiben grün (01.12.) */
 .cnd b.up{color:#7dff8f!important}
+
+/* 01.12.: Karten im Tooltip (z. B. Fury-Tooltip) – Zahlen im Kartentext inline wie auf der echten Karte (#tip b machte sie zu eigenen Zeilen -> Überlauf) */
+#tip .card .cdesc b{display:inline;font:inherit;font-weight:800;margin:0;color:#ffe08a}
