@@ -4273,7 +4273,7 @@ const ELDRITCH_CARDS = {
   betweenworlds:{name:'Between Two Worlds',rarity:'epic', spec:'dreamweaver', cost:1, type:'skill', block:12, purge:{per:3, max:3}, exhaust:true, up:{block:3}, upText:'+3 Block'},
 
   sleeperdreams:{name:'Dreams of the Sleeper',rarity:'legendary', spec:'dreamweaver', cost:3, type:'skill', dreamAll:5, draw:1, up:{dreamAll:1}, upText:'+1 Dream'},
-  dreamlord:   {name:'Lord of Dreams',    rarity:'legendary', spec:'dreamweaver', cost:4, type:'skill', weakAll:2, dreamAll:6, exhaust:true, up:{weakAll:1, dreamAll:2}, upText:'+1 Weak, +2 Dream'},
+  dreamlord:   {name:'Lord of Dreams',    rarity:'legendary', spec:'dreamweaver', custom:true, basic:true, token:true, noPool:true, cost:4, type:'skill', weakAll:2, dreamAll:6, exhaust:true, up:{weakAll:1, dreamAll:2}, upText:'+1 Weak, +2 Dream'},
   wakingnight: {name:'Waking Nightmare',  rarity:'legendary', spec:'dreamweaver', cost:4, type:'attack', dmg:10, hits:2, aoe:true, bleed:true, dream:3, up:{dmg:3, dream:1}, upText:'+3 damage, +1 Dream per hit'},
   dreamermustdie:{name:'The Dreamer Must Die',rarity:'legendary', spec:'dreamweaver', cost:3, type:'attack', atk:'pierce', dmg:30, d7Pct:0.5, nmBonus:{draw:2, energy:2}, up:{dmg:6}, upText:'+6 damage'},
   sleepingeyes:{name:'A Thousand Sleeping Eyes',rarity:'legendary', spec:'dreamweaver', cost:3, type:'buff', buff:{key:'sleepingeyes', n:1}, buffText:'Your attacks give enemies with Dream 1 more Dream. Every Nightmare draws you 1 card.', buffTextUp:'Your attacks give enemies with Dream 1 more Dream. Every Nightmare draws you 1 card and gives 1 Energy.', up:{buffN:1}, upText:'+1 Energy per Nightmare'},
