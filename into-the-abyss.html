@@ -1033,7 +1033,7 @@ body.ontitle #hud{visibility:hidden}
 .bag-gold .mbtn{width:auto!important;flex:none;margin:0!important}.bag-gold .goldtxt{white-space:nowrap}
 .inv-tabs{grid-column:1/-1;flex-basis:100%;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
 .inv-tab{display:flex;align-items:center;gap:7px;padding:4px 14px 4px 6px;border-radius:22px;border:2px solid #4a3f58;background:#1d1726;color:#e8dcf0;font:700 13px Inter,sans-serif;cursor:pointer}
-.inv-tab svg{width:22px;height:auto;max-height:28px}.inv-tab.on{border-color:#ffcf4a;background:#3a2e1a;box-shadow:0 0 10px rgba(255,200,80,.35)}.inv-tab.other span::after{content:' · view only';font-weight:500;color:#9a90a8;font-size:11px}
+.inv-tab svg{width:22px;height:auto;max-height:28px}.inv-tab.on{border-color:#ffcf4a;background:#3a2e1a;box-shadow:0 0 10px rgba(255,200,80,.35)}.inv-tab.other span::after{content:' (view only)';font-weight:500;color:#9a90a8;font-size:11px}
 #drawPile,#discardPile{transition:right .25s ease}
 #stage.novanish #drawPile{right:108px !important}#stage.novanish #discardPile{right:42px !important}
 #vanishPile .stack{border-color:#7a4aa8;background:repeating-linear-gradient(45deg,#2a1a3a 0 6px,#1e1228 6px 12px)}
@@ -2417,6 +2417,146 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 .c3fist svg{display:block;filter:drop-shadow(0 0 3px rgba(255,120,40,.8))}
 .incoming.c3punchpv{animation:c3pvIn .25s ease-out}
 @keyframes c3pvIn{from{opacity:0}to{opacity:1}}
+#enemySide > .unit.c3gone{display:none}
+/* Run-Statistik am Run-Ende */
+#rsScreen{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 30%,rgba(40,26,52,.93),rgba(6,4,10,.97));opacity:0;transition:opacity .45s;font-family:Cinzel,serif;color:#e9dcc0}
+#rsScreen.on{opacity:1}#rsScreen.out{opacity:0;transition:opacity .25s}
+#rsScreen .rs-box{width:1200px;transform-origin:50% 50%;display:flex;flex-direction:column;align-items:center;gap:10px}
+#rsScreen .rs-head{text-align:center}
+#rsScreen .rs-head h1{margin:0;font-size:46px;letter-spacing:4px;color:#ffcf6a;text-shadow:0 3px 8px #000,0 0 26px rgba(255,200,90,.35)}
+#rsScreen.lost .rs-head h1{color:#ff6a5a;text-shadow:0 3px 8px #000,0 0 26px rgba(255,70,50,.4)}
+#rsScreen .rs-head p{margin:2px 0 0;font:14px Georgia,serif;opacity:.8}
+#rsScreen .rs-tiles{display:grid;grid-template-columns:repeat(8,1fr);gap:8px;width:100%}
+#rsScreen .rs-tile{background:linear-gradient(#251d31,#17121f);border:1.5px solid #5a4a30;border-radius:9px;padding:6px 6px 5px;text-align:center;box-shadow:inset 0 1px 0 rgba(255,230,170,.08),0 3px 8px rgba(0,0,0,.5);min-width:0}
+#rsScreen .rs-tile em{display:block;font-style:normal;font-size:11px;letter-spacing:1px;color:#b9a77f;text-transform:uppercase}
+#rsScreen .rs-tile b{display:block;font-size:24px;color:#ffe3a0;line-height:1.15;text-shadow:0 1px 3px #000}
+#rsScreen .rs-tile b small{font-size:13px;color:#b9a77f}
+#rsScreen .rs-tile>small{display:block;font:11px Georgia,serif;color:#a99d86;min-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rsScreen .rs-heroes{display:grid;gap:10px;width:100%;justify-content:center;grid-auto-flow:column;grid-auto-columns:minmax(0,290px)}
+#rsScreen .rs-hero{background:linear-gradient(#201a2b,#14101b);border:2px solid var(--c);border-radius:11px;padding:8px 12px 8px;box-shadow:0 0 14px color-mix(in srgb,var(--c) 30%,transparent),0 5px 14px #000}
+#rsScreen .rs-hero.dead .rs-pic{filter:grayscale(.85) brightness(.75)}
+#rsScreen .rs-hh{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;border-bottom:1px solid rgba(255,255,255,.12);padding-bottom:5px;margin-bottom:3px}
+#rsScreen .rs-pic{grid-row:1/3;width:44px;height:56px;display:flex;align-items:flex-end;justify-content:center;overflow:visible}
+#rsScreen .rs-hh b{font-size:17px;color:var(--c);text-shadow:0 1px 3px #000}
+#rsScreen .rs-hh i{font:12px Georgia,serif;font-style:normal;opacity:.7}
+#rsScreen .rs-grp{margin-top:5px;padding-left:8px;border-left:3px solid var(--g)}
+#rsScreen .rs-gh{display:flex;align-items:center;gap:5px;font-size:10.5px;letter-spacing:2px;text-transform:uppercase;color:var(--g);opacity:.95;line-height:15px;margin-bottom:1px}
+#rsScreen .rs-gh svg{flex:none}
+#rsScreen .rs-row{display:flex;justify-content:space-between;align-items:center;font:13px Georgia,serif;line-height:18px;padding:0 4px;border-radius:4px}
+#rsScreen .rs-row b{font-family:Cinzel,serif;font-size:14px;color:#ffe3a0;display:flex;align-items:center;gap:4px}
+#rsScreen .rs-row.sub{font-size:11px;line-height:14px;color:#9f95a8;padding-left:12px}
+#rsScreen .rs-row.sub b{font-size:11.5px;color:#c9bd9c;font-weight:600}
+#rsScreen .rs-row.top{background:linear-gradient(90deg,transparent,rgba(255,210,74,.13))}
+#rsScreen .rs-crown{filter:drop-shadow(0 1px 1px #000)}
+#rsScreen .rs-dots{display:flex;gap:6px;justify-content:center;align-items:center;height:13px}
+#rsScreen .rs-dots i{width:10px;height:10px;border-radius:50%;border:1.5px solid rgba(0,0,0,.6);cursor:help}
+#rsScreen .rs-go{align-self:center;width:auto!important;min-width:260px;margin-top:2px;padding:10px 38px;font:800 20px Cinzel,serif;border-radius:12px;cursor:pointer}
+
+/* ================== Prismatic – geheime Edelstein-Seltenheit (über Legendary) ==================
+   Eigenständiger Block, 1:1 nach ev2/c30 übertragbar.
+   Nutzung: Klasse "prism" an .gxt / .gemtile / .socket / .gxbl-gem hängen; Seltenheitstext bekommt .pz-txt;
+   Edelstein-Bild über prismGemSVG() (prismatic_art.js). --sr wird automatisch zur wandernden Regenbogenfarbe. */
+@property --pzc{syntax:'<color>';inherits:true;initial-value:#ff7a8a}
+@property --pza{syntax:'<angle>';inherits:false;initial-value:0deg}
+@property --pzh{syntax:'<length>';inherits:false;initial-value:0px}
+@property --pzs{syntax:'<percentage>';inherits:false;initial-value:120%}
+:root{--pz-rainbow:#ff6b7a,#ffb35a,#ffe96a,#7dffa0,#5ad8ff,#8f9bff,#e57bff,#ff6b7a}
+
+/* wandernde Leitfarbe (für Glow, Schatten, vorhandene var(--sr)-Regeln) */
+@keyframes pz-col{0%,100%{--pzc:#ff7a8a}16%{--pzc:#ffb35a}33%{--pzc:#ffe96a}50%{--pzc:#7dffa0}66%{--pzc:#5ad8ff}83%{--pzc:#c08bff}}
+@keyframes pz-spin{to{--pza:360deg}}
+@keyframes pz-hue{to{--pzh:160px}}
+@keyframes pz-glint{0%,55%{--pzs:120%}85%,100%{--pzs:-20%}}
+@keyframes pz-sweep{0%,50%{background-position:160% 0}80%,100%{background-position:-60% 0}}
+@keyframes pz-twinkle{0%,100%{opacity:.1}50%{opacity:.7}}
+
+/* ---------- Regenbogen-Schrift (Name/Seltenheit) – Kontur über drop-shadow, damit lesbar ---------- */
+.pz-txt{--pzh:0px;--pzs:120%;color:transparent!important;-webkit-text-fill-color:transparent;
+  background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) var(--pzs) 0/300% 100% no-repeat,
+             linear-gradient(90deg,var(--pz-rainbow)) var(--pzh) 0/160px 100% repeat-x;
+  -webkit-background-clip:text;background-clip:text;
+  filter:drop-shadow(0 1px 0 #000) drop-shadow(0 0 1.2px #000) drop-shadow(0 0 4px rgba(0,0,0,.6));
+  animation:pz-hue 5.95s linear infinite,pz-glint 5.44s ease-in-out infinite}
+.pz-txt.soft{background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.95) 50%,transparent 60%) var(--pzs) 0/300% 100% no-repeat,
+             linear-gradient(90deg,#ffd0d6,#ffe2b8,#fff6c0,#ccffd9,#c4f1ff,#d4d9ff,#f3d0ff,#ffd0d6) var(--pzh) 0/160px 100% repeat-x;
+  -webkit-background-clip:text;background-clip:text}
+
+/* ---------- gemeinsamer Foil-Rahmen ---------- */
+.prism{--sr:var(--pzc)!important;animation:pz-col 10.2s linear infinite}
+.gxt.prism,.gemtile.prism,.gxbl-gem.prism{position:relative;border-color:transparent!important;
+  background:linear-gradient(rgba(24,17,32,.94),rgba(16,11,22,.96)) padding-box,
+             conic-gradient(from var(--pza),var(--pz-rainbow)) border-box!important;
+  box-shadow:0 0 14px color-mix(in srgb,var(--pzc) 45%,transparent),inset 0 0 18px color-mix(in srgb,var(--pzc) 14%,transparent);
+  animation:pz-col 10.2s linear infinite,pz-spin 8.5s linear infinite}
+/* Foil-Schimmer + Glanzlinie */
+.gxt.prism::before,.gemtile.prism::before,.gxbl-gem.prism::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.0) 42%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.35) 50%,rgba(255,255,255,.22) 52%,transparent 60%) 160% 0/250% 100% no-repeat,
+             repeating-linear-gradient(115deg,rgba(255,107,122,.07) 0 14px,rgba(255,233,106,.07) 14px 28px,rgba(125,255,160,.07) 28px 42px,rgba(90,216,255,.07) 42px 56px,rgba(229,123,255,.07) 56px 70px);
+  mix-blend-mode:screen;animation:pz-sweep 6.12s ease-in-out infinite}
+/* Glitzer (kleine Funkel-Punkte) */
+.gxt.prism::after,.gemtile.prism::after,.gxbl-gem.prism::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:0;
+  background:radial-gradient(1.3px 1.3px at 6% 12%,#fff 50%,transparent 100%),radial-gradient(1.1px 1.1px at 97% 18%,#fff 50%,transparent 100%),
+             radial-gradient(1.4px 1.4px at 70% 94%,#fff 50%,transparent 100%),radial-gradient(1.1px 1.1px at 98% 80%,#fff 50%,transparent 100%),
+             radial-gradient(1.2px 1.2px at 3% 88%,#fff 50%,transparent 100%);
+  animation:pz-twinkle 3.23s ease-in-out infinite}
+.gxt.prism>*,.gemtile.prism>*,.gxbl-gem.prism>*{position:relative;z-index:1}
+.gxt.prism>.gxt-new{position:absolute;z-index:2}
+.gxt.prism svg,.gemtile.prism svg{filter:drop-shadow(0 0 5px var(--pzc)) drop-shadow(0 0 1px #000)}
+.gxt.prism.sel{background:linear-gradient(color-mix(in srgb,var(--pzc) 12%,rgba(20,14,26,.95)),rgba(16,11,22,.96)) padding-box,
+             conic-gradient(from var(--pza),var(--pz-rainbow)) border-box!important;
+  box-shadow:0 0 18px color-mix(in srgb,var(--pzc) 55%,transparent),inset 0 0 18px color-mix(in srgb,var(--pzc) 16%,transparent)}
+.gxt.prism .gxt-t small,.gemtile.prism .gt-r{letter-spacing:2px}
+
+/* ---------- Sockel auf der Karte ---------- */
+.socket.full.prism{border-color:transparent;
+  background:radial-gradient(circle at 40% 35%,#2a2530,#0d0b10) padding-box,conic-gradient(from var(--pza),var(--pz-rainbow)) border-box;
+  box-shadow:0 0 7px var(--pzc),0 0 2px #fff6;animation:pz-col 10.2s linear infinite,pz-spin 5.1s linear infinite}
+
+/* ---------- Tooltip (#tip) für Edelsteine ---------- */
+.pz-tip .pz-r{font:800 10.5px Inter,sans-serif;letter-spacing:2.2px;text-transform:uppercase}
+.pz-tip .pz-n{display:block;font:800 15px Cinzel,serif;margin:1px 0 4px}
+.pz-tip .pz-fx{font-size:12.5px;color:#e8dcf0}
+.pz-tip .pz-flav{margin-top:6px;font-size:10.5px;color:#9a90a8;font-style:italic}
+#tip.prism{border:1.5px solid transparent;background:linear-gradient(rgba(16,12,22,.97),rgba(16,12,22,.97)) padding-box,conic-gradient(from var(--pza),var(--pz-rainbow)) border-box;
+  box-shadow:0 0 16px color-mix(in srgb,var(--pzc) 35%,transparent),0 8px 24px rgba(0,0,0,.6);animation:pz-col 10.2s linear infinite,pz-spin 8.5s linear infinite}
+
+/* ---------- Verschmelzen: Ergebnis-Beschriftung ---------- */
+.gxfx-lbl small.pz-txt{font-size:13px;letter-spacing:3px}
+
+/* Einbau: Prismatic überstimmt feste Seltenheitsfarben */
+.gxbl-gem.prism{--c:var(--pzc)!important}
+.gxfx.prism{--gc:var(--pzc)!important;animation:pz-col 10.2s linear infinite}
+.gmini.prism{--rc:var(--pzc)!important;animation:pz-col 10.2s linear infinite}
+
+/* ---------- Prismatic-Karte (Karte mit gesockeltem Prismatic-Edelstein): Rahmen/Leuchten/Name, Typ-Hintergrund bleibt ---------- */
+.pzc-fx{position:absolute;inset:-3px;border-radius:12px;pointer-events:none;z-index:1;animation:pz-col 10.2s linear infinite;
+  box-shadow:0 0 16px color-mix(in srgb,var(--pzc) 55%,transparent),0 0 5px color-mix(in srgb,var(--pzc) 60%,transparent),inset 0 0 18px color-mix(in srgb,var(--pzc) 22%,transparent)}
+.pzc-fx>i{position:absolute;display:block}
+.pzc-fr{inset:0;border-radius:12px;padding:3px;overflow:hidden;-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+.pzc-fr b{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px 0 0 -150px;background:conic-gradient(var(--pz-rainbow));animation:pzc-rot 8.5s linear infinite;will-change:transform}
+@keyframes pzc-rot{to{transform:rotate(360deg)}}
+.pzc-sw{inset:3px;border-radius:9px;overflow:hidden;mix-blend-mode:screen;
+  background:repeating-linear-gradient(115deg,rgba(255,107,122,.07) 0 14px,rgba(255,233,106,.07) 14px 28px,rgba(125,255,160,.07) 28px 42px,rgba(90,216,255,.07) 42px 56px,rgba(229,123,255,.07) 56px 70px)}
+.pzc-sw::before{content:'';position:absolute;top:0;bottom:0;left:0;width:250%;will-change:transform;
+  background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.0) 42%,rgba(255,255,255,.22) 48%,rgba(255,255,255,.35) 50%,rgba(255,255,255,.22) 52%,transparent 60%);
+  animation:pzc-sweep 6.12s ease-in-out infinite}
+@keyframes pzc-sweep{0%,50%{transform:translateX(-100%)}80%,100%{transform:translateX(60%)}}
+.pzc-gl{inset:0;border-radius:12px}
+.pzc-gl::before,.pzc-gl::after{content:'';position:absolute;inset:0;animation:pz-twinkle 3.23s ease-in-out infinite;will-change:opacity;
+  background:radial-gradient(1.6px 1.6px at 6% 10%,#fff 50%,transparent 100%),radial-gradient(1.3px 1.3px at 96% 16%,#fff 50%,transparent 100%),
+             radial-gradient(1.7px 1.7px at 72% 96%,#fff 50%,transparent 100%),radial-gradient(1.3px 1.3px at 98% 78%,#fff 50%,transparent 100%),
+             radial-gradient(1.5px 1.5px at 2% 86%,#fff 50%,transparent 100%),radial-gradient(1.3px 1.3px at 40% 1%,#fff 50%,transparent 100%)}
+.pzc-gl::after{animation-delay:-1.6s;
+  background:radial-gradient(1.4px 1.4px at 30% 98%,#fff 50%,transparent 100%),radial-gradient(1.6px 1.6px at 99% 46%,#fff 50%,transparent 100%),
+             radial-gradient(1.3px 1.3px at 1% 40%,#fff 50%,transparent 100%),radial-gradient(1.5px 1.5px at 82% 2%,#fff 50%,transparent 100%),
+             radial-gradient(1.2px 1.2px at 22% 30%,#fffb 50%,transparent 100%),radial-gradient(1.2px 1.2px at 78% 62%,#fffb 50%,transparent 100%)}
+.card.prismcard .cname.pz-txt{color:transparent!important;-webkit-text-fill-color:transparent!important;text-shadow:none!important;letter-spacing:.3px}
+.card.prismcard.foil{box-shadow:0 0 0 2px rgba(210,140,255,.55),0 0 18px rgba(190,120,255,.45),0 10px 20px rgba(0,0,0,.65)}
+@media (prefers-reduced-motion:reduce){.pzc-fx,.pzc-fx *,.pzc-fx ::before,.pzc-fx ::after{animation:none!important}}
+#heroSelect .hs-dbody h3{display:flex;align-items:center;justify-content:flex-start;gap:12px}
+#heroSelect .hs-gloss{background:none;border:0;padding:0;margin:0;font:inherit;font-size:11px;font-weight:400;letter-spacing:0;text-transform:none;color:#8d8aa0;cursor:pointer;display:inline-flex;align-items:center;gap:5px;opacity:.85;transition:color .12s,opacity .12s}
+#heroSelect .hs-gloss svg{flex:none}
+#heroSelect .hs-gloss:hover{color:#f0c85a;opacity:1}
 </style></head>
 <body>
 <div id="stage">
@@ -3912,7 +4052,7 @@ const GEM_TYPES = {
   summongem:  {name:'Summoning',   spec:'tidecaller',   minTier:2, color:'#3ac8e0', adj:'Summoning',  fx:t=>`If you have ${[0,0,2,4,8,10][t]} Depth: spend it and summon ${['','','a Drowned Spawn','an Abyssal Guardian','a Leviathan','The Sleeping One'][t]}`},
 };
 const GEM_ORDER = Object.keys(GEM_TYPES).filter(k => !GEM_TYPES[k].spec);
-const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier);
+const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier) && (tier < 6 || !!GEM_TYPES[t].prism);
 const isFoil = c => !!(c.foil || (c.gems || []).some(g => g.type === 'foilgem'));          // allgemeine Edelsteine
 const SPEC_GEMS = {};                                                 // Spec → alle ihre Edelsteine (erster = Haupt-Edelstein)
 for(const k of Object.keys(GEM_TYPES)) if(GEM_TYPES[k].spec) (SPEC_GEMS[GEM_TYPES[k].spec] = SPEC_GEMS[GEM_TYPES[k].spec] || []).push(k);
@@ -3941,7 +4081,7 @@ const PAIR_NAMES = {
   'radius+lightning':'Forked',      'cuts+lightning':'Crackling',    'infinite+lightning':'Tempestuous', 'energy+lightning':'Overcharged',
   'vampire+lightning':'Voltaic',    'burn+lightning':'Plasma',       'ice+lightning':'Stormfrost',
 };
-const gemRarity = g => g.rune ? 'rare' : RARITY_ORDER[g.tier - 1];
+const gemRarity = g => g.rune ? 'rare' : g.tier >= 6 ? 'prismatic' : RARITY_ORDER[g.tier - 1];
 const gemColor  = g => g.rune ? '#b47cff' : RARITY[gemRarity(g)].color;
 const FLEET_MULT = 2, FLEET_CHANCE = 0.15;   // Fleeting Gems: doppelte Wirkung, Karte wird "einmal pro Kampf"
 const gemTitle  = g => g.rune ? RUNE_TYPES[g.type].name : `${RARITY[gemRarity(g)].name} ${g.fleeting ? 'Fleeting ' : ''}${GEM_TYPES[g.type].name} Gem`;
@@ -3960,7 +4100,7 @@ function gemFx(g){
   const T = GEM_TYPES[g.type];
   if(!g.fleeting) return T.fx(g.tier);
   const txt = FLEET_FX[g.type] ? FLEET_FX[g.type](g.tier) : T.fx(g.tier).replace(/\d+/g, n => String(+n * FLEET_MULT));
-  return txt + ' · card gains Vanish';
+  return txt + ', card gains Vanish';
 }
 function gemSVG(g, size = 16){
   if(g.rune) return runeSVG(g, size);
@@ -3970,7 +4110,7 @@ function gemSVG(g, size = 16){
 }
 function gemTileHTML(g, extra = ''){
   if(g.rune) return `<div class="gemtile rune ${extra}" data-id="${g.id}" style="--sr:#b47cff">${gemSVG(g, extra.includes('big') ? 54 : 34)}
-    <div><div class="gt-r" style="color:#c9a0ff">Rune</div><div class="gt-name">${RUNE_TYPES[g.type].name}</div><div class="gt-fx">${RUNE_TYPES[g.type].fx}</div><div class="gt-only">Rift Architect only · Rune slot</div></div></div>`;
+    <div><div class="gt-r" style="color:#c9a0ff">Rune</div><div class="gt-name">${RUNE_TYPES[g.type].name}</div><div class="gt-fx">${RUNE_TYPES[g.type].fx}</div><div class="gt-only">Rift Architect rune slot</div></div></div>`;
   const t = GEM_TYPES[g.type];
   return `<div class="gemtile ${extra}" data-id="${g.id}" style="--sr:${gemColor(g)}">${gemSVG(g, extra.includes('big') ? 54 : 34)}
     <div><div class="gt-r">${RARITY[gemRarity(g)].name}</div><div class="gt-name">${g.fleeting ? '<span class="fleet">Fleeting</span> ' : ''}${t.name} Gem</div><div class="gt-fx">${gemFx(g)}</div>
@@ -4047,7 +4187,7 @@ function stats(c){
       case 'protection': if(!s.block && !s.blockAll && !d.dmg && !d.dmgMin && !d.blockStrike && gemFlexHas(s, 'blk')){ gemFlexAdd(s, 'blk', t*f); break; } if(!s.block && s.blockAll) s.blockAll += t*f; else s.block += t*f; break;
       case 'knowledge':  s.draw += (t-1)*f; break;
       case 'radius':     s.extra += (t-2)*f; break;
-      case 'cuts':       s.repeats += (t-3); s.cost += 1; s.exhaust = true; break;   // Thousand Cuts: immer Vanish, keine Fleeting-Version
+      case 'cuts':       s.repeats += (Math.min(t, 5) - 3); s.cost += (t >= 6 ? 0 : 1); s.exhaust = true; break;   // Thousand Cuts: immer Vanish, keine Fleeting-Version
       case 'infinite':   s.cost -= f; break;
       case 'energy':     s.energy += f; break;
       case 'haste':      s.initiate = true; break;                  // Haste: startet immer in der Starthand
@@ -4283,7 +4423,7 @@ function axDescPost(s, d, L){                                           // Assas
   if(x.gems) L.push(`Create ${n(x.gems, b('gems'))} random Gem${x.gems > 1 ? 's' : ''}.`);
   if(x.bmShop) L.push(x.bmShop > 1 ? 'Open an <b class="up">upgraded</b> Black Market.' : 'Open a Black Market.');
   if(x.randCard) L.push(x.randCard > 3 ? 'Create a random <b class="up">Epic or lower</b> card. It costs 0.' : 'Create a random Rare card. It costs 0.');
-  if(x.dice) L.push(x.dice > 1 ? 'Roll a die: <b>1</b> lose 5 HP · <b>2–3</b> gain 20 Gold · <b>4–5</b> draw 3, gain 1 Energy · <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 10 HP · <b>3–4</b> gain 20 Gold · <b>5</b> draw 3, gain 2 Energy · <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.');
+  if(x.dice) L.push(x.dice > 1 ? 'Roll a die: <b>1</b> lose 5 HP; <b>2–3</b> gain 20 Gold; <b>4–5</b> draw 3, gain 1 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 10 HP; <b>3–4</b> gain 20 Gold; <b>5</b> draw 3, gain 2 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.');
   if(x.noDraw) L.push('You can\'t draw any other cards this turn.');
   if(x.fade) L.push('Your next attack costs <b>1</b> less.');
   if(x.comboVuln) L.push(cnd(cndOn('atkPrior'), `If you played another attack this turn: apply <b>${x.comboVuln}</b> Vulnerable to the last enemy.`));
@@ -5184,7 +5324,7 @@ function lastingEtch(){                                              // Runebind
   const msg = [];
   if(atk.length){ const o = atk[Math.floor(rng() * atk.length)]; addImprint(o.c, 'edge', 2, rb.id, true); msg.push(`${o.h.name}'s ${cardName(o.c)} +2 damage`); }
   if(def.length){ const o = def[Math.floor(rng() * def.length)]; addImprint(o.c, 'ward', 2, rb.id, true); msg.push(`${o.h.name}'s ${cardName(o.c)} +2 Block`); }
-  if(msg.length) toast(`Lasting Etch: ${msg.join(' · ')} (permanent ★)`);
+  if(msg.length) toast(`Lasting Etch: ${msg.join(', ')} (permanent ★)`);
 }
 /* Lichtfaden zwischen zwei Helden */
 function soulBeam(a, b, color, big = false){ if(PREVIEW) return;
@@ -5512,11 +5652,11 @@ SPECS.eldritch = [
     starter:['corruptstrike','corruptstrike','corruptstrike','tentacleguard','tentacleguard','tentacleguard','clarity','eldritchbite','eldritchbite','abyssalward']},
   {id:'dreamweaver', name:"Cthulhu's Dreamweaver", color:'#9a7aff', icon:'dreammoon', tag:'Nightmares',
     desc:'Marks enemies with Dream and decides when to cash it in: early for small effects, or wait for a Nightmare. Some cards change with the target\'s Dream (Reality Distortion).',
-    passiveName:'Lingering Dreams', passive:'Whenever ANY hero\'s attack hits an enemy that has Dream, it gains +1 Dream (once per card).<br><span class="sp-mom">Dream:</span> 4+ = deals 25% less damage · 7+ = takes 25% more damage · 10 = Nightmare: the Dream is consumed and it loses 20% of its max HP (bosses 10%), ignoring Block.',
+    passiveName:'Lingering Dreams', passive:'Whenever ANY hero\'s attack hits an enemy that has Dream, it gains +1 Dream (once per card).<br><span class="sp-mom">Dream:</span> 4+ = deals 25% less damage; 7+ = takes 25% more damage; 10 = Nightmare: the Dream is consumed and it loses 20% of its max HP (bosses 10%), ignoring Block.',
     starter:['pillowfort','pillowfort','realitybleeds','dreamseed','dreamseed','whispers','whispers','abyssalward','abyssalward','eldritchbite']},
   {id:'tidecaller', name:"Cthulhu's Tidecaller", color:'#3ac8e0', icon:'summonglyph', tag:'Servants',
     desc:'Builds Depth and summons Servants of the Deep that fight for the team. Feed them, fuse them – or sacrifice them for Depth, cards and Block. Starts slow, grows every turn.',
-    passiveName:'Pressure of the Deep', passive:'Start every fight with 3 Depth. Gain 1 Depth at the start of each of your turns, and 1 Depth whenever an enemy dies.<br><span class="sp-mom">Servants</span> (max 5) act on their own and stay until the fight ends: Spawn (2 Depth) · Healer (3) · Guardian, Assassin, Exploder (4) · Leviathan (8) · The Sleeping One (10).',
+    passiveName:'Pressure of the Deep', passive:'Start every fight with 3 Depth. Gain 1 Depth at the start of each of your turns, and 1 Depth whenever an enemy dies.<br><span class="sp-mom">Servants</span> (max 5) act on their own and stay until the fight ends: Spawn (2 Depth); Healer (3); Guardian, Assassin, Exploder (4); Leviathan (8); The Sleeping One (10).',
     starter:['summonspawn','summonspawn','brineshield','brineshield','undertow','undertow','fling','abyssalward','abyssalward','eldritchbite']},
 ];
 CLASS_ORDER.push('eldritch');
@@ -5660,7 +5800,7 @@ function acoMindFx(h){ if(PREVIEW || FASTFWD || !h || !h.el) return;
     {transform:'translateY(-8px) rotate(6deg)', offset:.46}, {transform:'translateY(-16px) rotate(-3deg) scaleX(-1)', offset:.52}, {transform:'translateY(-10px) rotate(4deg) scaleX(-1)', offset:.58}, {transform:'translateY(-18px) rotate(-6deg)', offset:.64},
     {transform:'translateY(-12px) rotate(0deg)', filter:'hue-rotate(70deg) saturate(1.6) brightness(.8) drop-shadow(0 0 8px #3aff7a)', offset:.74}, {transform:'translateY(4px) rotate(8deg) scaleY(.94)', filter:'brightness(.7)', offset:.8}, {transform:'none', filter:'none'}], {duration:T(3400), easing:'ease-in-out'});
   // Schrift
-  const tx = document.createElement('div'); tx.className = 'aco-txt'; tx.innerHTML = '<b>CTHULHU TAKES CONTROL</b><small>Corrupted Mind · turn lost</small>'; tx.style.top = Math.max(60, cTop + Hh * .6) + 'px'; L.appendChild(tx); { const tw = tx.offsetWidth; tx.style.left = Math.min(innerWidth - tw / 2 - 12, Math.max(tw / 2 + 12, cx)) + 'px'; }
+  const tx = document.createElement('div'); tx.className = 'aco-txt'; tx.innerHTML = '<b>CTHULHU TAKES CONTROL</b><small>Corrupted Mind: turn lost</small>'; tx.style.top = Math.max(60, cTop + Hh * .6) + 'px'; L.appendChild(tx); { const tw = tx.offsetWidth; tx.style.left = Math.min(innerWidth - tw / 2 - 12, Math.max(tw / 2 + 12, cx)) + 'px'; }
   tx.animate([{opacity:0, transform:'translate(-50%,-50%) scale(1.6)', filter:'blur(8px)'}, {opacity:0, offset:.3}, {opacity:1, transform:'translate(-50%,-50%) scale(1)', filter:'blur(0)', offset:.38}, {transform:'translate(calc(-50% + 2px),-50%) skewX(-6deg)', offset:.42}, {transform:'translate(calc(-50% - 2px),-50%) skewX(5deg)', offset:.45}, {transform:'translate(-50%,-50%)', offset:.48}, {opacity:1, offset:.82}, {opacity:0, transform:'translate(-50%,-60%) scale(1.05)', filter:'blur(4px)'}], {duration:T(3400), fill:'forwards'});
   // grüne Funken / Wispern
   for(let i = 0; i < 18; i++) setTimeout(() => { const s = document.createElement('i'); s.className = 'aco-spark'; const x = cx + (Math.random() - .5) * r.width * 1.4, y = top + r.height * (.3 + Math.random() * .6); s.style.left = x + 'px'; s.style.top = y + 'px'; L.appendChild(s);
@@ -7671,7 +7811,7 @@ m2Add({
   icebreaker:   {name:'Icebreaker',       rarity:'rare', el:'ice', cost:2, type:'attack', dmg:12, ax:{shatter:100}, up:{dmg:4, ax:{shatter:50}}, upText:'16 damage, +150%',
     txt:(s, x, b) => [cnd(cndOn('enemyFrozen'), `If the target is Frozen: consume Frozen and deal ${m2v(x.shatter, b('shatter'))}% more damage.`)]},
   eresonance:   {name:'Elemental Resonance', rarity:'rare', cost:1, type:'skill', ax:{resF:4, resI:2, resL:1}, up:{ax:{resF:2, resI:1, resL:1}}, upText:'+6 / +3 / +2',
-    txt:(s, x, b) => [`For each elemental card you played before this turn, your next elemental card gains: Fire ${m2v('+' + x.resF, '+' + b('resF'))} damage · Ice ${m2v('+' + x.resI, '+' + b('resI'))} Ice · Lightning ${m2v('+' + x.resL, '+' + b('resL'))} hit${x.resL > 1 ? 's' : ''} (3 damage each on skills).`]},
+    txt:(s, x, b) => [`For each elemental card you played before this turn, your next elemental card gains: Fire ${m2v('+' + x.resF, '+' + b('resF'))} damage, Ice ${m2v('+' + x.resI, '+' + b('resI'))} Ice, Lightning ${m2v('+' + x.resL, '+' + b('resL'))} hit${x.resL > 1 ? 's' : ''} (3 damage each on skills).`]},
   eoverclock:    {name:'Overclock',        rarity:'rare', el:'light', cost:2, type:'skill', ax:{lnHits:2, lnCount:3, lnKeep:1}, up:{ax:{lnHits:1}}, upText:'+3 hits',
     txt:(s, x, b) => [`Your next <b>3</b> Lightning cards gain ${m2v(x.lnHits, b('lnHits'))} hits.`]},
   glacialbastion:{name:'Glacial Bastion', rarity:'rare', el:'ice', cost:2, type:'block', block:16, allyTarget:true, ax:{frozenBlk:8}, up:{block:4, ax:{frozenBlk:4}}, upText:'20 Block, +12',
@@ -7756,7 +7896,7 @@ m2Add({
   predvines:    {name:'Predatory Vines',   rarity:'uncommon', cost:2, type:'attack', dmg:8, ax:{weakDmg:5}, up:{dmg:3, ax:{weakDmg:2}}, upText:'11 + 7',
     txt:(s, x, b) => [cnd(cndOn('enemyWeak'), `If the target has Weak: ${m2v(x.weakDmg, b('weakDmg'))} more damage.`)]},
   spiritbond:   {name:'Spirit Bond',       rarity:'uncommon', cost:1, type:'skill', ax:{bond:1}, up:{ax:{bond:1}}, upText:'Next 2 Spirit cards',
-    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit (also one in your hand) get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable · Bear +8 Block · Deer +5 heal · Raven +1 draw · Spider +2 Poison.`]},
+    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit (also one in your hand) get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw; Spider +2 Poison.`]},
   naturesbalance:{name:"Nature's Balance", rarity:'uncommon', cost:1, type:'skill', heal:5, allyTarget:true, ax:{deerHeal:5, bearBlk2:5}, up:{ax:{deerHeal:2, bearBlk2:2}}, upText:'+7 / +7',
     txt:(s, x, b) => [cnd(cndOn('spirit', 'deer'), `In Deer Spirit: heal ${m2v(x.deerHeal, b('deerHeal'))} more.`), cnd(cndOn('spirit', 'bear'), `In Bear Spirit: the target also gains ${m2v(x.bearBlk2, b('bearBlk2'))} Block.`)]},
   raveninsight: {name:"Raven's Insight",   rarity:'uncommon', cost:1, type:'skill', draw:2, ax:{ravenDraw:1}, up:{draw:1, ax:{ravenDraw:1}}, upText:'Draw 3, +2',
@@ -7807,7 +7947,7 @@ m2Add({
   primordial:   {name:'Primordial Guardian', rarity:'legendary', cost:4, type:'block', blockAll:25, ax:{drAll:25, drT:2}, up:{blockAll:10, ax:{drAll:10}}, upText:'35 Block, 35%',
     txt:(s, x, b) => [`ALL heroes take ${m2v(x.drAll, b('drAll'))}% less damage for <b>${x.drT}</b> turns.`]},
   eternalcycle: {name:'Eternal Cycle',     rarity:'legendary', cost:2, type:'skill', ax:{cycle:4}, up:{ax:{cycleUp:1}}, upText:'Upgraded effect',
-    txt:(s, x, b) => [`Trigger your current Spirit Card's ${x.cycleUp ? '<b class="up">upgraded</b> ' : ''}effect ${x.cycle} times.`, x.cycleUp ? 'Upgraded: Wolf 3 damage + 1 Weak · Bear 3 Block + 1 Guard · Deer heal 5 · Spider 5 Poison · Raven draw 1 (+1 Energy at the end).' : '']},
+    txt:(s, x, b) => [`Trigger your current Spirit Card's ${x.cycleUp ? '<b class="up">upgraded</b> ' : ''}effect ${x.cycle} times.`, x.cycleUp ? 'Upgraded: Wolf 3 damage + 1 Weak; Bear 3 Block + 1 Guard; Deer heal 5; Spider 5 Poison; Raven draw 1 (+1 Energy at the end).' : '']},
   avatarwild:   {name:'Avatar of the Wild', rarity:'legendary', cost:3, type:'buff', buff:{key:'avatarWild', n:1}, up:{buffN:1}, upText:'Card triggers itself',
     buffText:'At the start of each of your turns, choose the Spirit you transform into (this generates its Spirit Card as usual).',
     buffTextUp:'At the start of each of your turns, choose the Spirit you transform into. <b class="up">Its Spirit Card also triggers once automatically.</b>'},
@@ -7916,7 +8056,7 @@ SPECS.mage = [
     starter:['arcanepulse','thornwhip','thornwhip','manabarrier','dbarkskin','dbarkskin','naturestouch','naturestouch','callwolf','callbear']},
   {id:'celestial', name:'Celestial Mage', color:'#ffe9a8', icon:'m2halo', tag:'Light',
     desc:'A being that carries too much light. He heals – until the fractured halo breaks and his healing turns into burning judgment.',
-    passiveName:'Wrath of the Fractured Halo', passive:'When you trigger 3 healing effects in one turn, you enter <b>Wrath</b> for the rest of the turn: single-target heals deal damage to an enemy, heals on all heroes damage ALL enemies, heal over time becomes damage over time. Cleanse and Block stay the same.',
+    passiveName:'Wrath of the Fractured Halo', passive:'When you trigger 3 healing effects in one turn, you enter <b>Wrath</b> for the rest of the turn: single-target heals deal damage to an enemy, heals on all heroes damage ALL enemies, heal over time becomes damage over time. Cleanse and Block stay the same. Deals +50% damage while in Wrath. Does not apply to percentage heals.',
     starter:['holyspark','holyspark','manabarrier','manabarrier','celmend','celmend','starlit','astralremedy','sacredflame','guidinglight']},
 ];
 SPECS.mage.forEach(sp => { EXP_SPEC_CHAR[sp.id] = 'mage'; });
@@ -8348,7 +8488,7 @@ async function m2Post(h, c, s, d, MX, target, recipient){
   if(x.giftSpirit) m2GenSpirit(h, 1);
   // Celestial
   if((x.hot || x.hotPct) && recipient){
-    if(s.wrathConv){ if(tgt) (tgt.m2dot = tgt.m2dot || []).push({n:x.hot || Math.round(tgt.maxHp * x.hotPct / 100), left:x.hotT, by:h.id}); if(tgt){ m2DotStatus(tgt); floatText(tgt, 'Radiant Burn', 'crit-f'); } }
+    if(s.wrathConv){ if(tgt) (tgt.m2dot = tgt.m2dot || []).push({n:x.hot ? celWrathMul(h, x.hot) : Math.round(tgt.maxHp * x.hotPct / 100), left:x.hotT, by:h.id}); if(tgt){ m2DotStatus(tgt); floatText(tgt, 'Radiant Burn', 'crit-f'); } }
     else { (recipient.m2hot = recipient.m2hot || []).push({n:x.hot || 0, pct:x.hotPct || 0, pow:x.hotPow || 0, left:x.hotT, by:h.id}); m2HotStatus(recipient); }
   }
   if(MX.fullPow && !s.wrathConv) applyStatus(recipient, 'empower', x.fullPow);
@@ -8370,11 +8510,11 @@ async function m2Post(h, c, s, d, MX, target, recipient){
   if(x.gemSpirit) m2GenSpirit(h, x.gemSpirit);
   if(x.gemPick && h.spec === 'druid') m2OpenPick(h, 'spirit', 'gem');
   if(x.gemHalo){
-    if(m2Wrath(h)){ const e = tgt || (alive().length ? pick(alive()) : null); if(e){ dealDamage(e, 8 * x.gemHalo); if(e.hp <= 0) killEnemy(e); } }
+    if(m2Wrath(h)){ const e = tgt || (alive().length ? pick(alive()) : null); if(e){ dealDamage(e, celWrathMul(h, 8 * x.gemHalo)); if(e.hp <= 0) killEnemy(e); } }
     else m2Heal(h, recipient && recipient.hero ? recipient : h, 4 * x.gemHalo);
   }
   if(x.gemHot){                                                         // Dawn-Edelstein: kleiner HoT – im Wrath Radiant Burn
-      if(m2Wrath(h)){ const e = tgt && !tgt.hero && !tgt.dead ? tgt : (alive().length ? pick(alive()) : null); if(e){ (e.m2dot = e.m2dot || []).push({n:x.gemHot, left:2, by:h.id}); m2DotStatus(e); floatText(e, 'Radiant Burn', 'crit-f'); } }
+      if(m2Wrath(h)){ const e = tgt && !tgt.hero && !tgt.dead ? tgt : (alive().length ? pick(alive()) : null); if(e){ (e.m2dot = e.m2dot || []).push({n:celWrathMul(h, x.gemHot), left:2, by:h.id}); m2DotStatus(e); floatText(e, 'Radiant Burn', 'crit-f'); } }
       else { const r = recipient && recipient.hero && !recipient.dead ? recipient : h; (r.m2hot = r.m2hot || []).push({n:x.gemHot, pct:0, pow:0, left:2, by:h.id}); m2HotStatus(r); floatText(r, 'Dawn', 'heal-f'); }
     }
     if(h.spec === 'celestial' && !s.wrathConv && (d.heal || d.healAll || x.hot || x.hotPct || x.giftHalo || (x.gemHalo && !m2Wrath(h)) || (x.gemHot && !m2Wrath(h)))) m2HealCount(h, x.giftHalo ? 2 : 1);
@@ -10757,7 +10897,7 @@ function updateBiomeLabel(){ if(PREVIEW) return;
   delete el.dataset.tip;                                             // nur das Affix-Symbol ist sichtbar; Biom-Name und Affix im Tooltip
   el.style.setProperty('--blc', B.color); el.style.setProperty('--blg', B.glow);
   const ax = el.querySelector('.bl-affix');
-  if(ax){ ax.dataset.tip = `${B.name} – ${A ? A.name : ''}`; ax._tipHtml = A ? `<b>${A.name}</b>${A.desc}<div class="tpsub">Affix of ${B.name}${S.biomeIdx ? ` · Level ${S.biomeIdx + 1}` : ''}</div>` : `<b>${B.name}</b>`; }   // eine Schrift wie alle Tooltips: Kopf + Text (29.11.)
+  if(ax){ ax.dataset.tip = `${B.name} – ${A ? A.name : ''}`; ax._tipHtml = A ? `<b>${A.name}</b>${A.desc}<div class="tpsub">Affix of ${B.name}${S.biomeIdx ? ` (Level ${S.biomeIdx + 1})` : ''}</div>` : `<b>${B.name}</b>`; }   // eine Schrift wie alle Tooltips: Kopf + Text (29.11.)
 }
 function biomeIntroHTML(k){
   const B = BIOMES[k], A = AFFIXES[S.affix];
@@ -10766,7 +10906,7 @@ function biomeIntroHTML(k){
       <h1 class="bi-name" style="font-family:${B.font};color:${B.color};text-shadow:0 0 24px ${B.glow},0 4px 0 #000">${B.name}</h1>
       <p class="bi-sub">${B.sub}</p>
       <button class="bi-go" id="biomeGo">Continue</button>
-      <div class="bi-affix"><span class="bi-ai">${SVG[A.icon] || ''}</span><div><b>Affix: ${A.name}${S.biomeIdx ? ` · Level ${S.biomeIdx + 1}` : ''}</b><span>${A.desc}${S.biomeIdx ? ' Affixes grow stronger in every new biome.' : ''}</span></div></div></div>`;
+      <div class="bi-affix"><span class="bi-ai">${SVG[A.icon] || ''}</span><div><b>Affix: ${A.name}${S.biomeIdx ? ` (Level ${S.biomeIdx + 1})` : ''}</b><span>${A.desc}${S.biomeIdx ? ' Affixes grow stronger in every new biome.' : ''}</span></div></div></div>`;
 }
 const playerSlots = () => [...new Set((S.party || []).map(id => S.roles[id]))];   // ein Eintrag pro Spieler
 function showBiomeIntro(){
@@ -11110,11 +11250,10 @@ async function execute(a){
       const gs = (a.gems || []).map(id => h.gems.find(g => g.id === id));
       if(gs.length !== 3 || gs.some(g => !g) || new Set(a.gems).size !== 3) return;
       const tier = gs[0].tier;
-      if(gs.some(g => g.tier !== tier || g.rune)) return;   // Legendary → neuer Legendary
-      const nt2 = Math.min(5, tier + 1);
+      if(tier >= 6 || gs.some(g => g.tier !== tier || g.rune)) return;   // Prismatic lässt sich nicht weiter verschmelzen
+      const nt2 = tier + 1;
       h.gems = h.gems.filter(g => !gs.includes(g));
-      const types = GEM_ORDER.filter(t => gemFits(t, nt2));
-      const nt = pick(types); const ng = {id:uid++, type:nt, tier:nt2, fleeting:!GEM_TYPES[nt].noFleet && rng() < FLEET_CHANCE};
+      const nt = prismFuseType(gs, nt2); const ng = {id:uid++, type:nt, tier:nt2, fleeting:!!GEM_TYPES[nt].onlyFleet || (!GEM_TYPES[nt].noFleet && rng() < FLEET_CHANCE)};
       h.gems.push(ng);
       const p = S.post[a.h]; if(p) p.lastFused = ng.id;
       return;
@@ -11304,7 +11443,7 @@ function makeCard(c){
   let sockets = '';
   for(let i=0;i<(d.unplayable ? 0 : slotsOf(d.rarity));i++){
     const g = c.gems[i];
-    sockets += g ? `<div class="socket full" style="--sr:${gemColor(g)}" title="${gemTitle(g)}: ${gemFx(g)}">${gemSVG(g, 13)}</div>`
+    sockets += g ? `<div class="socket full${g.tier >= 6 ? ' prism' : ''}" style="--sr:${gemColor(g)}"${g.tier >= 6 ? ` data-pz="${g.type}"${g.fleeting ? ' data-pzf="1"' : ''}` : ''} title="${gemTitle(g)}: ${gemFx(g)}">${gemSVG(g, 13)}</div>`
                  : `<div class="socket" title="Empty gem slot"></div>`;
   }
   const rOwner = !d.unplayable && (c.rune || (heroOfCard(c) || {}).spec === 'rift');
@@ -11313,7 +11452,7 @@ function makeCard(c){
   el.innerHTML = `<div class="cost${d.el || d.elIcon ? ' m2c' : ''} ${s.replayTax ? 'replay' : s.cost < d.cost ? 'down' : s.cost > d.cost ? 'more' : ''}"${s.replayTax ? ` data-tip="This exact card was already played ${s.replayTax === 1 ? 'once' : s.replayTax + ' times'} this turn: it costs ${s.replayTax} more Energy until the end of the turn."` : ''}>${d.el || d.elIcon ? M2_COST[d.el || d.elIcon] + `<span>${s.cost}</span>` : s.cost}</div>${s.sanityCost ? `<div class="sancost" title="Sanity cost">${s.sanityCost}</div>` : ''}
     <div class="cname${c.upgraded ? ' upg' : ''}${isFoil(c) ? ' foil' : ''}" style="font-size:${fs}px">${name}</div>
     <div class="cart" style="${tint}">${types.map(t => ART_FX[t]).join('')}<div class="cart-base">${d.art()}</div>${corFxHTML(corLv, c.id)}</div>
-    <div class="ctype">${s.morphed ? 'Attack · Corrupted' : TYPE_NAME[d.type]}</div>
+    <div class="ctype">${s.morphed ? 'Corrupted Attack' : TYPE_NAME[d.type]}</div>
     <div class="cdesc" style="font-size:${dfs}px">${desc}</div>
     <div class="sockets">${sockets}</div>
     ${d.rarity !== 'common' ? `<div class="gem"></div>` : ''}`;
@@ -11389,7 +11528,7 @@ function statusHTML(u){
   const one = k => { const d = STATUS[k], n = all[k];
     const tl = d.turns ? d.turns(u) : 0;
     const lk = isLockedBuff(u, k), bc = u.hero && u.bcopy && u.bcopy[k] > 1 && u.status[k] ? u.bcopy[k] : 0;
-    return `<div class="status s-${k}${lk ? ' locked' : ''}"${d.tipHtml ? ` data-tiph="${encodeURIComponent(d.tipHtml(n, u))}"` : ''} data-tip="${d.tip(n, u)}${lk ? ' · Unremovable: cannot be removed or stolen.' : ''}${bc ? (BUFF_LEVEL_KEYS[k] ? ` · Played ${bc}×.` : ` · Played ${bc}× – values added up.`) : ''}">${lk ? '<i class="st-lock">' + LOCK_SVG + '</i>' : ''}${SVG[d.iconFor ? d.iconFor(u) : d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}${tl ? `<i class="st-t">${tl}</i>` : ''}</div>`; };
+    return `<div class="status s-${k}${lk ? ' locked' : ''}"${d.tipHtml ? ` data-tiph="${encodeURIComponent(d.tipHtml(n, u))}"` : ''} data-tip="${d.tip(n, u)}${lk ? ' Unremovable: cannot be removed or stolen.' : ''}${bc ? (BUFF_LEVEL_KEYS[k] ? ` Played ${bc}×.` : ` Played ${bc}× – values added up.`) : ''}">${lk ? '<i class="st-lock">' + LOCK_SVG + '</i>' : ''}${SVG[d.iconFor ? d.iconFor(u) : d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}${tl ? `<i class="st-t">${tl}</i>` : ''}</div>`; };
   const ks = Object.keys(STATUS).filter(k => all[k]), deb = ks.filter(k => DEBUFF_SET.has(k)), buf = ks.filter(k => !DEBUFF_SET.has(k));
   return buf.map(one).join('') + (deb.length ? `<div class="st-deb">${deb.map(one).join('')}</div>` : '');
 }
@@ -11448,7 +11587,7 @@ function intentHTML(e){
     if(it.vulnerable) L.push([SVG.vulnIcon || SVG.debuffIcon, `<b>${it.vulnerable}</b> Vulnerable on ${who}`]);
     if(it.hex) L.push([SVG.hexIcon, `<b>${it.hex}</b> Hex into each discard pile`]);
   }
-  const plain = L.map(x => x[1].replace(/<[^>]+>/g, '')).join(' · ');
+  const plain = L.map(x => x[1].replace(/<[^>]+>/g, '')).join(', ');
   return {html: parts.join(''), tip: `${it.name}: ${plain}`,
     tipHtml: `<b>${it.name}</b>` + L.map(x => line(x[0], x[1])).join('')};
 }
@@ -11501,8 +11640,8 @@ function furyTipHTML(h){
     <b>Fury ${fury}/${FURY_NEED}</b><span>Every enemy hit taken gives 1 Fury. At ${FURY_NEED} the Knockout Punch fires${fury >= 2 * FURY_NEED ? ` – <b>${Math.floor(fury / FURY_NEED)} punches</b> ready!` : '.'}</span>
     <div class="ftnext">Next Knockout Punch: <b>${total}</b> damage${hits > 1 ? ` × ${hits} hits` : ''}${reps > 1 ? `, ${reps} times` : ''} → ${who}</div>
     <ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>
-    <div class="ftheal">Heals <b>${rng(hLo, hHi)} HP</b> <span>(35% of the damage dealt to HP${s.punchLeech ? ' + Vampire' : ''}) · +1 Max HP</span></div>
-    <span class="ftsm">${heroList().some(x => clsOf(x.id) === 'ranger') || alive().some(e => e.status.mark) ? 'Marks on the target add +1% each · ' : ''}Block on the target absorbs damage and does not heal.</span></div></div>`;
+    <div class="ftheal">Heals <b>${rng(hLo, hHi)} HP</b> <span>(35% of the damage dealt to HP${s.punchLeech ? ' + Vampire' : ''}, +1 Max HP)</span></div>
+    <span class="ftsm">${heroList().some(x => clsOf(x.id) === 'ranger') || alive().some(e => e.status.mark) ? 'Marks on the target add +1% each. ' : ''}Block on the target absorbs damage and does not heal.</span></div></div>`;
 }
 /* Schadensvorschau: wie viel Schaden ein Held diese Runde durch die Gegner nimmt (Block NICHT abgezogen) */
 function incHealPerHit(h){ let v = 0; if(h.status.guardAvatar) v += bcpm(h, 'guardAvatar', (h.status.guardAvatar >= 2 ? 8 : 5)); if(h.status.taunt && h.status.vowHeal) v += h.status.vowHeal; return v; }
@@ -11550,6 +11689,7 @@ const INC_ICON = {
   safe:`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2 L20 5 V11 Q20 18 12 22 Q4 18 4 11 V5Z" fill="#2a6ab0" stroke="#9fd2ff" stroke-width="1.6"/><path d="M15.5 5.5 L9 12 M8 11 L11 14 M9.5 12.5 L7 15" stroke="#eef7ff" stroke-width="1.8" stroke-linecap="round"/></svg>`,
   broken:`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M11 2.4 L4 5 V11 Q4 18 10.5 21.5 L12 15 L9.5 11 L12.5 7Z" fill="#2a6ab0" stroke="#9fd2ff" stroke-width="1.4"/><path d="M13 2.4 L20 5 V11 Q20 18 13.5 21.5 L15 15 L12.5 11 L15.5 7Z" fill="#2a6ab0" stroke="#9fd2ff" stroke-width="1.4"/></svg>`,
   hit:`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M19 3 L21 5 L10 16 L8 14Z" fill="#ff5a5a" stroke="#5a0a0a" stroke-width="1"/><path d="M6 13 L11 18 M7.5 16.5 L4 20" stroke="#ff5a5a" stroke-width="2.4" stroke-linecap="round"/></svg>`,
+  heart:`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 21.5 Q2.5 14.5 3 8.5 Q3.5 3.5 8 3.5 Q11 3.5 12 7 Q13 3.5 16 3.5 Q20.5 3.5 21 8.5 Q21.5 14.5 12 21.5Z" fill="#e03a4a" stroke="#4a0a12" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 8.5 Q7 6.2 9 6" stroke="#ffb0ba" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
   skull:`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 2.5 Q20 2.5 20 10.5 Q20 14 17.5 15.5 V19 Q17.5 20.5 16 20.5 H8 Q6.5 20.5 6.5 19 V15.5 Q4 14 4 10.5 Q4 2.5 12 2.5Z" fill="#ffd34a" stroke="#6a4a0a" stroke-width="1.2"/><circle cx="8.8" cy="11" r="2.3" fill="#2a1a04"/><circle cx="15.2" cy="11" r="2.3" fill="#2a1a04"/><path d="M12 13.5 L10.8 16 H13.2Z" fill="#2a1a04"/><path d="M9.5 18 V20.5 M12 18 V20.5 M14.5 18 V20.5" stroke="#6a4a0a" stroke-width="1"/></svg>`};
 let incQueued = false;
 function queueIncoming(){ if(incQueued) return; incQueued = true; setTimeout(() => { incQueued = false; updateIncoming(); }, 0); }
@@ -11684,7 +11824,7 @@ function updateUnit(u){ if(PREVIEW) return;
   el.querySelector('.regrowTag').textContent = u.regrowIn ? `Regrows in ${u.regrowIn}` : '';
   const sc = el.querySelector('.shiftctr');
   if(sc){ const n = S.shiftCount || 0, L = shiftLimit(); sc.innerHTML = `${SVG.interruptIcon}<b>${n}/${L}</b>`; sc.classList.toggle('hot', n >= L - 2);
-    sc.dataset.tip = `Cards played: ${n}/${L}. At ${L} he interrupts: your turn ends, he does his shown action and then transforms (Bear: Block + heal · Hawk: Strength · Serpent: Poison on all). Each transform is stronger.`; }
+    sc.dataset.tip = `Cards played: ${n}/${L}. At ${L} he interrupts: your turn ends, he does his shown action and then transforms (Bear: Block + heal, Hawk: Strength, Serpent: Poison on all). Each transform is stronger.`; }
   if(u.hero){
     const box = el.querySelector('.energy');
     let h = '';
@@ -11811,7 +11951,7 @@ function refreshUI(){ if(PREVIEW) return;
   btn.disabled = !((myOpen.length || myResume.length));
   btn.innerHTML = S.phase !== 'hero' ? `End Turn`
     : myOpen.length ? `End Turn`
-    : myResume.length ? `Resume Turn<small>waiting for the others · play more cards</small>`
+    : myResume.length ? `Resume Turn<small>waiting for the others, play more cards</small>`
     : `Waiting…<small>for the other players</small>`;
   renderHeroSwitch();
   updateCounters();
@@ -11875,7 +12015,7 @@ function renderHand(newIds = []){ if(PREVIEW) return;
   $('#discardCount').textContent = h ? h.discard.length : 0;
   $('#vanishCount').textContent = h ? (h.vanished || []).length : 0;
   { const nv = !h || !(h.vanished || []).length; $('#vanishPile').classList.toggle('none', nv); $('#stage').classList.toggle('novanish', nv); }   // leer: Vanished weg, Draw/Discard rücken mittig über End Turn
-  $('#handOwner').textContent = !h ? '' : peek ? `${h.name}'s hand (${pName(S.roles[h.id])}) – view only` + (S.peekPin === h.id && !S.peek ? ' · click your hero to go back' : '')
+  $('#handOwner').textContent = !h ? '' : peek ? `${h.name}'s hand (${pName(S.roles[h.id])}) – view only` + (S.peekPin === h.id && !S.peek ? ', click your hero to go back' : '')
     : '';                                                          // eigene Hand: kein Text (nur beim Zuschauen)
   $('#arena').classList.toggle('targeting', S.selKind === 'enemy' || S.selKind === 'both');
   $('#arena').classList.toggle('heroTargeting', S.selKind === 'hero' || S.selKind === 'both');
@@ -12445,7 +12585,7 @@ function histAdd(u, kind, n, bd){
 function histTick(u, n, cls){                                         // Schaden außerhalb einer Aktion (Gift, Brand …) oder innerhalb
   if(PREVIEW || !n || n <= 0 || !S.history) return;
   if(S.histStack && S.histStack.length) return histAdd(u, 'hp', n);
-  const src = /poison/.test(cls || '') ? 'Poison' : /burn/.test(cls || '') ? 'Burn' : /crit/.test(cls || '') ? 'Nightmare' : 'Damage';
+  const src = /poison/.test(cls || '') ? 'Poison' : /burn/.test(cls || '') ? 'Burn' : /crit/.test(cls || '') ? (S._dotSrc || 'Nightmare') : 'Damage';
   S.history.push({round:S.round || 1, hero:!u.hero, who:src, what:'', fx:[{who:histName(u), kind:'hp', n, hero:!!u.hero}]});
 }
 function histFxText(f){
@@ -12854,6 +12994,8 @@ async function playCardInner(h, i, target){
           mk('Marks', `+${Math.min(MARK_CAP, t.status.mark)}%`);
           if(h.status.weak) amount = Math.round(amount * WEAK_MULT);         // geschwächter Held
           mk('Weak');
+          amount = celWrathMul(h, amount);                                   // Celestial im Wrath: +50 % (nur feste Werte)
+          mk('Wrath', '+50%');
           const blockBefore = t.block, hpBefore = t.hp;
           let dealt;
           DMG_BD = bd;
@@ -13083,7 +13225,7 @@ function dotPreview(u, el){ if(PREVIEW) return;                        // Burn, 
   if(u.hero && u.spec === 'barbarian'){ const T = krThr(u), at = p => Math.ceil(M * p / 100) - 1, st = krStage(u), A = u.status.avatarRage || 0;
     const fx = [`+${2 + A} damage`, `+${6 + 2 * A} damage`, `+${6 + 3 * A} damage, Crit`];
     tip = (tip ? tip + '<br>' : '') + `<b>Bloodied Fury</b>${T.map((p, i) => `<span class="krp${st > i ? ' on' : ''}"><b class="krhp t${i}">Below ${p}% HP (≤${at(p)})</b>: ${fx[i]}</span>`).join('')}`; }
-  const bar = el.querySelector('.hp'); if(bar){ if(tip){ bar._tipHtml = tip; bar.dataset.tip = tip.replace(/<br>/g, ' · ').replace(/<[^>]+>/g, ''); } else { delete bar.dataset.tip; bar._tipHtml = null; } }
+  const bar = el.querySelector('.hp'); if(bar){ if(tip){ bar._tipHtml = tip; bar.dataset.tip = tip.replace(/<br>/g, ', ').replace(/<[^>]+>/g, ''); } else { delete bar.dataset.tip; bar._tipHtml = null; } }
 }
 function poisonHit(e){                                                  // Gift-Schaden einmal auslösen (Toxic Amplifier)
   let p = e.status.poison || 0;
@@ -13916,7 +14058,7 @@ function updateRoomLabel(){                                         // 4 Biome �
     h += '</span>';
   }
   const prevR = +(el.dataset.r || 0); el.dataset.r = r;
-  el.innerHTML = h; if(r === prevR + 1 && prevR > 0) gxPipFx(el); el.dataset.tip = `Run progress: Room ${r} of ${ROOMS_PER_RUN} · Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ' · Boss' : ` · Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
+  el.innerHTML = h; if(r === prevR + 1 && prevR > 0) gxPipFx(el); el.dataset.tip = `Run progress: Room ${r} of ${ROOMS_PER_RUN}, Biome ${Math.max(1, Math.ceil(r / per))} of ${nb}${r % per === 0 && r ? ', Boss' : `, Boss in ${per - (r % per)} room${per - (r % per) === 1 ? '' : 's'}`}`;
 }
 
 /* ---------- Raumwahl ---------- */
@@ -14241,11 +14383,11 @@ function showShop(h, p){
   const bg0 = roomScreen.querySelector('.shx-bg');
   if(!bg0 || bg0.dataset.k !== (carv ? 'c' : 's')) roomScreen.innerHTML = `<div class="shx-bg" data-k="${carv ? 'c' : 's'}">${carv ? CARAVANSHOPBG() : SHOPBG()}</div><div class="shx-ui"></div>`;
   const ui = roomScreen.querySelector('.shx-ui'), rc = shopRerollCost(p);
-  ui.innerHTML = `<div class="shx-head"><div><div class="shx-kick">${carv ? 'The Desert Caravan · −40% on everything' : 'The Wandering Merchant'}</div><h1>${carv ? 'Caravan Shop' : 'Shop'}<small>for ${h.name}</small></h1></div>
+  ui.innerHTML = `<div class="shx-head"><div><div class="shx-kick">${carv ? 'The Desert Caravan: −40% on everything' : 'The Wandering Merchant'}</div><h1>${carv ? 'Caravan Shop' : 'Shop'}<small>for ${h.name}</small></h1></div>
     <button class="shx-btn leave" id="shopLeave">Leave Shop</button></div>
     <div class="shx-panel"><h3>Cards</h3><div class="shop-row" id="shopCards"></div></div>
     <div class="shx-row2"><div class="shx-panel"><h3>Gems</h3><div class="shop-row" id="shopGems"></div></div>
-    <div class="shx-panel shx-sell"><h3>Sell gems${h.gems.length > 1 ? ` (${h.gems.length})` : ''} <span>· 50% of the price${h.gems.length > 12 ? ' · scroll ↓' : ''}</span></h3><div class="shop-row" id="shopSell"></div></div></div>`;
+    <div class="shx-panel shx-sell"><h3>Sell gems${h.gems.length > 1 ? ` (${h.gems.length})` : ''} <span>(50% of the price${h.gems.length > 12 ? ', scroll ↓' : ''})</span></h3><div class="shop-row" id="shopSell"></div></div></div>`;
   const cr = $('#shopCards'), gr = $('#shopGems'), sr = $('#shopSell');
   if(!h.gems.length) sr.innerHTML = '<span class="shx-empty">No unsocketed gems.</span>';
   const compact = h.gems.length > 1;                                 // viele Gems: kleine Kugeln, Details beim Drübermausen
@@ -14254,7 +14396,7 @@ function showShop(h, p){
   sortGems(h.gems).forEach(g => {
     const w = document.createElement('div'); w.className = 'shop-item gemitem sell' + (compact ? ' mini' : '');
     if(compact){
-      w.innerHTML = `<div class="gmini${g.fleeting ? ' fleet' : ''}" style="--rc:${RARITY[gemRarity(g)].color}">${gemSVG(g, 26)}</div><div class="price">+${coinIcon}${sellPrice(g)}</div>`;
+      w.innerHTML = `<div class="gmini${g.fleeting ? ' fleet' : ''}${g.tier >= 6 ? ' prism' : ''}" style="--rc:${RARITY[gemRarity(g)].color}">${gemSVG(g, 26)}</div><div class="price">+${coinIcon}${sellPrice(g)}</div>`;
       const b = w.querySelector('.gmini'); b.dataset.tip = gemTitle(g);
       b._tipHtml = `<div class="shx-tipgem">${gemTileHTML(g)}</div><div class="tpsub">Click to sell for ${sellPrice(g)} Gold</div>`;
       b.onclick = () => { dispatch({t:'sellgem', h:h.id, gem:g.id}); };
@@ -14964,7 +15106,7 @@ const evLevel = () => (S.biomeIdx || 0) + 1;                                 // 
 const evL = arr => arr[Math.min(arr.length, evLevel()) - 1];                 // Staffel-Wert nach Biom-Level
 const evPool = () => [...EVENT_TYPES, ...(BIOME_EVENTS[S.biome] || [])].filter(t => !(S.eventsSeen || []).includes(t));
 const evGem = tier => ({id:uid++, type:pick(GEM_ORDER.filter(t => gemFits(t, tier) && t !== 'foilgem')), tier, fleeting:false});
-const evHurt = (h, n) => { if(h.dead || n <= 0) return; const v = Math.min(n, h.hp - 1); if(v > 0){ h.hp -= v; floatText(h, '-' + v, 'dmg'); histAdd && histAdd(h, 'hp', v); } updateUnit(h); };   // nie tödlich
+const evHurt = (h, n) => { if(h.dead || n <= 0) return; const v = Math.min(n, h.hp - 1); if(v > 0){ h.hp -= v; rsTaken(h, v); floatText(h, '-' + v, 'dmg'); histAdd && histAdd(h, 'hp', v); } updateUnit(h); };   // nie tödlich
 const evGemsBack = (h, c) => { for(const g of c.gems || []) h.gems.push(g); if(c.rune) h.gems.push(c.rune); };   // Event-Bonus: Gems gehen zurück in den Beutel
 const evRemoveCard = (h, cid) => { const c = h.deck.find(x => x.id === cid); if(!c || CARDS[c.key].punchCard || c3DeckLen(h) <= MIN_DECK) return null; h.deck = h.deck.filter(x => x !== c); evGemsBack(h, c); return c; };
 const evSpecCards = (h, rarity, n = 3) => shuffle(cardPool(h.id, h.spec).filter(k => CARDS[k].rarity === rarity && !CARDS[k].token)).slice(0, n);
@@ -14976,7 +15118,7 @@ const EV2 = {
     story:['Beneath the oldest tree in the woods, a spring glows a soft, living green. The water hums, and the roots around it twitch like sleeping fingers.', 'The roots whisper to each of you in turn. One gift each – no more.'],
     rules:'Every hero takes one blessing. The spring falls silent once everyone has chosen.',
     opts:() => [
-      {id:'well', icon:'well', name:'Wellspring', fx:'Heal to full HP and remove all debuffs.', extra:h => h.spec === 'acolyte' ? 'Acolyte: also −15 Corruption.' : ''},
+      {id:'well', icon:'well', name:'Wellspring', fx:'Heal to full HP. The roots strengthen one random card in your deck: it is upgraded.', extra:h => h.spec === 'acolyte' ? 'Acolyte: also −15 Corruption.' : ''},
       {id:'heart', icon:'heartwood', name:'Heartwood', fx:`+${evL([6, 8, 10, 12])} max HP (and heal the same amount).`},
       {id:'prune', icon:'prune', name:'Pruning', fx:'Remove one card from your deck for free. Its gems return to your bag.', off:h => c3DeckLen(h) <= MIN_DECK ? `Deck needs more than ${MIN_DECK} cards` : ''}]},
   altar:{name:'The Bloodroot Altar', biome:'forest', ac:'#ff5a5a', mode:'hero', verb:'may offer blood',
@@ -15149,7 +15291,7 @@ async function ev2Action(a){
     updateUnit(h); updateCounters(); return;
   }
   if(a.op === 'feedgem' && t === 'golem' && ev.stage === 'feed'){
-    const g = h && h.gems.find(x => x.id === a.gem && !x.rune); if(!g || ev.fed) return;
+    const g = h && h.gems.find(x => x.id === a.gem && !x.rune && x.tier < 6); if(!g || ev.fed) return;
     h.gems = h.gems.filter(x => x !== g); ev.fed = true;
     S.allyGolem = {tier:g.tier, owner:h.id, fights:3, hp:GOLEM_STATS[g.tier - 1].hp, maxHp:GOLEM_STATS[g.tier - 1].hp};
     return ev2Finish();
@@ -15237,7 +15379,7 @@ async function ev2HeroPick(ev, h, o){
   const t = ev.type;
   if(EV3_PICK[t]) EV3_PICK[t](ev, h, o);
   if(t === 'spring'){
-    if(o.id === 'well'){ heal(h, h.maxHp); for(const k of HERO_DEBUFF_KEYS) delete h.status[k]; if(h.spec === 'acolyte') addCorruption(h, -15); }
+    if(o.id === 'well'){ heal(h, h.maxHp); const up = h.deck.filter(x => !x.upgraded && canUpgrade(x)); if(up.length) pick(up).upgraded = true; if(h.spec === 'acolyte') addCorruption(h, -15); }   // 01.12.: statt „remove all debuffs“ (Debuffs halten nicht über Kämpfe)
     if(o.id === 'heart'){ const n = evL([6, 8, 10, 12]); h.maxHp += n; heal(h, n); floatText(h, `+${n} max HP`, 'heal-f'); }
     if(o.id === 'prune') ev.pend[h.id] = [{kind:'prune'}];
   }
@@ -15357,9 +15499,9 @@ function totemVis(u, el){
 const GOLEM_STATS = [
   {hp:20, atk:6, txt:'Front Attack 6'},
   {hp:30, atk:8, txt:'Front Attack 8'},
-  {hp:45, atk:10, blk:5, who:'low', txt:'Front Attack 10 · 5 Block to the weakest hero'},
-  {hp:60, atk:12, blk:6, who:'low', txt:'Front Attack 12 · 6 Block to the weakest hero'},
-  {hp:80, atk:14, blk:8, who:'all', txt:'Front Attack 14 · 8 Block to all heroes'}];
+  {hp:45, atk:10, blk:5, who:'low', txt:'Front Attack 10, 5 Block to the weakest hero'},
+  {hp:60, atk:12, blk:6, who:'low', txt:'Front Attack 12, 6 Block to the weakest hero'},
+  {hp:80, atk:14, blk:8, who:'all', txt:'Front Attack 14, 8 Block to all heroes'}];
 SVG.allygolem = enemyArt({...BIOME_ENEMIES.crystalgolem.art});
 const allyGolem = () => S.heroes && S.heroes.golem && !S.heroes.golem.dead ? S.heroes.golem : null;
 function allySpawn(){
@@ -15372,7 +15514,7 @@ function allySpawn(){
   const el = buildUnit(g, true); el.classList.add('ally');
   $('#playerSide').appendChild(el);
   el.querySelector('.sprite').dataset.tip = 'Crystal Golem';
-  el.querySelector('.sprite')._tipHtml = `<b>Crystal Golem</b><div style="margin-top:3px">${G.txt}<br>Taunt · Armor 3 · acts before the enemies</div><div class="tpsub">Fight ${4 - A.fights} of 3 – fed by ${S.heroes[A.owner] ? S.heroes[A.owner].name : 'a hero'}</div>`;
+  el.querySelector('.sprite')._tipHtml = `<b>Crystal Golem</b><div style="margin-top:3px">${G.txt}<br>Taunt, Armor 3, acts before the enemies</div><div class="tpsub">Fight ${4 - A.fights} of 3 – fed by ${S.heroes[A.owner] ? S.heroes[A.owner].name : 'a hero'}</div>`;
   arrangePlayerSide(); updateUnit(g);
 }
 function allyRemove(){
@@ -15408,7 +15550,7 @@ function allyAfterFight(){                                                // nac
   allyRemove();
   if(A && A.fights <= 0){
     const h = S.heroes[A.owner];
-    if(h){ const sn = GXS(), tier = Math.min(5, A.tier + 1); const gem = evGem(tier); h.gems.push(gem); GXE(sn, {title:'The Golem Heart', theme:'crystal', notes:['The golem crumbles – its heart stays with you']}); }
+    if(h){ const sn = GXS(), tier = Math.min(5, A.tier + 1); const gem = A.tier >= 5 ? prismRandomGem() : evGem(tier); h.gems.push(gem); GXE(sn, {title:'The Golem Heart', theme:'crystal', notes:['The golem crumbles – its heart stays with you']}); }
     S.allyGolem = null;
   }
 }
@@ -15497,7 +15639,7 @@ function ev2HeroHTML(ev){
   const strip = heroList().filter(h => !h.dead).map(h => {
     const isW = W.includes(h), ch = ev.picks[h.id], o = ch && opts.find(x => x.id === ch), my = mine(h.id), pend = (ev.pend[h.id] || []).length;
     const st = !isW ? (D.rowNote ? D.rowNote(ev, h) : '') : ch ? (pend ? 'choosing a card…' : `✓ ${o ? o.name : ''}`) : my ? (cur === h ? 'choosing…' : 'click to choose') : 'deciding…';
-    return `<button class="ev2-hero${cur === h ? ' cur' : ''}${ch ? ' done' : ''}${!isW ? ' special' : ''}" data-h="${h.id}" ${my && isW && !ch ? '' : 'disabled'}>${heroPortrait(h.id, 30, true)}<span><b>${h.name}</b><small>${h.hp}/${h.maxHp} HP · ${h.gold} G</small><i>${st}</i></span></button>`;
+    return `<button class="ev2-hero${cur === h ? ' cur' : ''}${ch ? ' done' : ''}${!isW ? ' special' : ''}" data-h="${h.id}" ${my && isW && !ch ? '' : 'disabled'}>${heroPortrait(h.id, 30, true)}<span><b>${h.name}</b><small>${h.hp}/${h.maxHp} HP, ${h.gold} G</small><i>${st}</i></span></button>`;
   }).join('');
   const objs = opts.filter(o => !o.btn).map(o => {
     const off = cur && o.off ? o.off(cur) : '', ex = cur && o.extra ? o.extra(cur) : '';
@@ -15540,7 +15682,7 @@ function ev2GuildHTML(ev){
 }
 /* Kristall-Golem füttern */
 function ev2FeedHTML(ev){
-  const tiles = evMyHeroes().map(h => { const gs = h.gems.filter(g => !g.rune); return gs.length ? `<div class="fd"><b>${h.name}</b><div class="fd-gems">${sortGems(gs).map(g => `<div class="fdg" data-h="${h.id}" data-g="${g.id}">${gemTileHTML(g)}<small>${GOLEM_STATS[g.tier - 1].hp} HP · ${GOLEM_STATS[g.tier - 1].txt}</small></div>`).join('')}</div></div>` : ''; }).join('');
+  const tiles = evMyHeroes().map(h => { const gs = h.gems.filter(g => !g.rune && g.tier < 6); return gs.length ? `<div class="fd"><b>${h.name}</b><div class="fd-gems">${sortGems(gs).map(g => `<div class="fdg" data-h="${h.id}" data-g="${g.id}">${gemTileHTML(g)}<small>${GOLEM_STATS[g.tier - 1].hp} HP, ${GOLEM_STATS[g.tier - 1].txt}</small></div>`).join('')}</div></div>` : ''; }).join('');
   return `<div class="ev2-feed"><div class="ev2-ctitle">Which gem does the golem get?</div>${tiles || '<p class="evx-note">Your heroes have no unsocketed gems – another player has to choose.</p>'}</div>`;
 }
 /* Waffenkammer: Schätze liegen in der Szene */
@@ -15658,7 +15800,7 @@ Object.assign(EV2, {
     rules:'Help them, rob them – or walk past.'},
   quicksand:{name:'The Quicksand', biome:'desert', ac:'#e8c070', mode:'hero', verb:'can help',
     story:['The sand gives way without a sound. By the time anyone screams, one of you is already sinking to the waist.', 'Every struggle pulls them deeper. Only the others can get them out – but it will cost them.'],
-    rules:'Without help the sinking hero takes damage equal to 40% of their current HP and a random card is buried. Every other hero can help once – if everyone helps, they are saved.',
+    rules:'Without help the sinking hero takes damage equal to 40% of their current HP and a random card is buried. Every other hero can help once – if everyone helps, they are saved. Alone, you can pay a passing nomad 50 gold.',
     who:ev => { const o = heroList().filter(h => !h.dead && h.id !== ev.sinker); return o.length ? o : heroList().filter(h => h.id === ev.sinker); },
     rowNote:(ev, h) => h.id === ev.sinker ? 'sinking!' : '',
     opts:ev => heroList().filter(h => !h.dead && h.id !== ev.sinker).length ? [
@@ -15666,7 +15808,8 @@ Object.assign(EV2, {
       {id:'pull', icon:'pull', name:'Pull', fx:'Take damage equal to 15% of your max HP.', off:h => h.hp <= Math.round(h.maxHp * .15) ? 'Not enough HP' : ''},
       {id:'sacrifice', icon:'sacrifice', name:'Sacrifice', fx:'A random card from your deck is lost (its gems return to your bag).', off:h => c3DeckLen(h) <= MIN_DECK ? `Deck needs more than ${MIN_DECK} cards` : ''},
       {id:'none', name:"Don't help", fx:'', btn:true}]
-      : [{id:'none', name:'Struggle alone', fx:'', btn:true}]},
+      : [{id:'stranger', icon:'rope', name:'Call for help', fx:'A passing nomad pulls you out for 50 gold.', off:h => h.gold < 50 ? 'Not enough gold' : ''},
+         {id:'none', name:'Struggle alone', fx:'', btn:true}]},   // 01.12.: allein gab es keinen Ausweg
 });
 const DJINN = {
   riches:{name:'Riches', fx:() => `+${evL([100, 120, 140, 160])} gold for every hero.`, price:'−10% max HP for every hero (permanent, at least 3).'},
@@ -15774,14 +15917,16 @@ EV3_RESOLVE.caravan = async (ev, v) => {
 };
 EV3_PICK.quicksand = (ev, h, o) => {
   const sn = GXS();
+  if(o.id === 'stranger'){ h.gold -= 50; floatText(h, '-50 Gold', 'dmg'); updateCounters(); ev.saved = true; }
   if(o.id === 'rope'){ h.gold -= 30; floatText(h, '-30 Gold', 'dmg'); updateCounters(); }
   if(o.id === 'pull') evHurt(h, Math.round(h.maxHp * .15));
   if(o.id === 'sacrifice'){ const c = pick(h.deck); evRemoveCard(h, c.id); }
   updateUnit(h);
-  GXE(sn, {title:{rope:'A rope is thrown', pull:'Pulled with bare hands', sacrifice:'Lost to the sand'}[o.id] || 'The Quicksand', theme:'sand'});
+  GXE(sn, {title:{stranger:'A nomad throws a rope', rope:'A rope is thrown', pull:'Pulled with bare hands', sacrifice:'Lost to the sand'}[o.id] || 'The Quicksand', theme:'sand'});
 };
 EV3_DONE.quicksand = async ev => {
   const s = S.heroes[ev.sinker], others = heroList().filter(h => !h.dead && h.id !== ev.sinker);
+  if(ev.saved){ GXE(GXS(), {title:`${s.name} is pulled out!`, theme:'sand', notes:['A passing nomad helped – for a price']}); return ev2Finish(); }
   if(others.length && others.every(h => ev.picks[h.id] && ev.picks[h.id] !== 'none')){ GXE(GXS(), {title:`${s.name} is pulled out!`, theme:'sand', notes:['Everyone helped – nobody sinks']}); return ev2Finish(); }
   const sn = GXS(); evHurt(s, Math.round(s.hp * .4));
   if(c3DeckLen(s) > MIN_DECK){ const c = pick(s.deck.filter(x => !CARDS[x.key].punchCard)); evRemoveCard(s, c.id); }
@@ -15860,7 +16005,7 @@ EV3_ACT.embrace = async (ev, a, h) => {
   if(a.v === 'embrace' && S.embraced) return;
   ev.volunteer = h.id; ev.choice = a.v; const sn = GXS();
   if(a.v === 'taste'){ const d = Math.round(h.maxHp * .1); h.taste = S.biomeIdx; h.tasteHp = d; evLoseMax(h, d); GXE(sn, {title:'A taste of blood', theme:'crimson', notes:[`${h.name}: heal 15% of the damage dealt until the biome boss`]}) || toast(`${h.name} took a taste – lifesteal until the end of the biome`); }
-  if(a.v === 'embrace'){ const d = Math.round(h.maxHp * .2); evLoseMax(h, d); h.embrace = true; S.embraced = h.id; GXE(sn, {title:'The Crimson Embrace', theme:'crimson', notes:[`${h.name}: forever +1 damage and heal 1 HP per hit`, 'Campfires heal only 15% · Sun-Sick in the desert']}) || toast(`${h.name} accepted the Embrace`); }
+  if(a.v === 'embrace'){ const d = Math.round(h.maxHp * .2); evLoseMax(h, d); h.embrace = true; S.embraced = h.id; GXE(sn, {title:'The Crimson Embrace', theme:'crimson', notes:[`${h.name}: forever +1 damage and heal 1 HP per hit`, 'Campfires heal only 15%, Sun-Sick in the desert']}) || toast(`${h.name} accepted the Embrace`); }
   updateUnit(h);
   return ev2Finish();
 };
@@ -16134,9 +16279,9 @@ function showEvent(){
   let btns = '', note = '', modal = '';
   if(t === 'forge'){
     btns = `<button class="evx-btn pri" id="evAct" ${dec ? '' : 'disabled'}>Swing the hammer</button>${leaveBtn}`;
-    note = `<p class="evx-note">Upgrades so far: <b>${ev.upgrades}</b> · Chance the blacksmith returns after the next one: <b class="err">${Math.min(100, (ev.upgrades + 1) * 20)}%</b></p>${hostNote}`;
+    note = `<p class="evx-note">Upgrades so far: <b>${ev.upgrades}</b>. Chance the blacksmith returns after the next one: <b class="err">${Math.min(100, (ev.upgrades + 1) * 20)}%</b></p>${hostNote}`;
     if(ev.view && (dec || evUi.noView !== ev.viewN)) modal = `<div class="evm"><div class="evm-head"><div><div class="evx-kicker">The Forge</div><h2>${dec ? 'Choose a card to upgrade' : 'The host chooses a card to upgrade'}</h2></div><button class="evx-btn" id="evmClose">Back</button></div>
-      <p class="evx-note">Upgrades so far: <b>${ev.upgrades}</b> · Chance the blacksmith returns after the next one: <b class="err">${Math.min(100, (ev.upgrades + 1) * 20)}%</b> · Click a card to preview its upgrade, right-click to see all versions.</p>
+      <p class="evx-note">Upgrades so far: <b>${ev.upgrades}</b>. Chance the blacksmith returns after the next one: <b class="err">${Math.min(100, (ev.upgrades + 1) * 20)}%</b>. Click a card to preview its upgrade, right-click to see all versions.</p>
       <div class="evm-scroll"><div class="ev-decks" id="evDecks"></div></div></div>`;
   } else if(t === 'anomaly'){
     btns = `<button class="evx-btn pri big" id="evAct">Enter the rift</button>`;
@@ -16230,7 +16375,7 @@ function fillEvDecks(box, ev, dec){
 function showEventWork(ev){
   const E = EVENTS[ev.type], dec = decider();
   roomScreen.className = 'show event'; roomScreen.style.removeProperty('--ac');
-  const info = heroList().filter(x => mine(x.id)).map(x => `${x.name}: <b>${anomTries(ev, x.id)}</b> tries · next costs <b class="goldtxt">${coinIcon}${anomTries(ev, x.id) * 10}</b>`).join(' &nbsp;·&nbsp; ');
+  const info = heroList().filter(x => mine(x.id)).map(x => `${x.name}: <b>${anomTries(ev, x.id)}</b> tries, next costs <b class="goldtxt">${coinIcon}${anomTries(ev, x.id) * 10}</b>`).join(' &emsp; ');
   const {leftMe, lbl} = evLeaveInfo(ev);
   roomScreen.innerHTML = `<div class="rs-head"><div><div class="herohead">Event</div><h1>${E.name}</h1></div>
     <button class="mbtn" id="evLeave" ${leftMe ? 'disabled' : ''}>${lbl}</button></div>
@@ -16613,7 +16758,7 @@ const GLOSS_STATUS = [
   ['corruptIcon','Corruption (Eldritch Horror)','Permanent for the whole run (max 100). At 10 / 25 / 50 / 100 the Acolyte\'s cards get bonuses and his body changes. Costs Sanity every turn.'],
   ['mindIcon','Corrupted Mind','Loses its next turn. For the Acolyte it happens when his Sanity hits 0 – then Sanity refills.'],
   ['nightmare','Reality Distortion','Extra damage, depending on the target\'s Dream before the hit. 3+ Dream: +6 damage. 6+ Dream: +9 damage. 9+ Dream: +12 damage and it triggers a Nightmare that deals 50% more damage. With Dream Eater the steps are 6+, 12+ and 18+ (the Nightmare then deals double damage +50%).'],
-  ['dreamIcon','Dream (Dreamweaver)','4+: deals 25% less damage · 7+: takes 25% more damage · 10 (20 with Dream Eater): Nightmare – Dream consumed, loses 20% of its max HP (bosses 10%), ignoring Block. Reality Distortion triggers it already at 9.'],
+  ['dreamIcon','Dream (Dreamweaver)','4+: deals 25% less damage; 7+: takes 25% more damage; 10 (20 with Dream Eater): Nightmare – Dream consumed, loses 20% of its max HP (bosses 10%), ignoring Block. Reality Distortion triggers it already at 9.'],
   ['depthIcon','Depth (Tidecaller)','Resource for summoning Servants of the Deep. Builds up during the fight.'],
   ['servantIcon','Servant (Tidecaller)','Summoned creatures of the Deep (max 5). They act on their own and stay until the fight ends. Summoning a 6th lets you send one back. Attack boni only affect Servants that attack (not the Healer or Guardian).'],
   ['sacrificeIcon','Sacrifice','The Servant is removed for good – in exchange the card gives you its effect.'],
@@ -16706,7 +16851,7 @@ function glossUniqueCards(g, head){
   const specs = CLASS_ORDER.flatMap(hid => SPECS[hid].map(sp => [hid, sp]));
   const forWhom = k => { const L = specs.filter(([, sp]) => GIFT_BY_SPEC[sp.id] === k).map(([, sp]) => sp.name);
     if(!L.length) L.push(...Object.keys(GIFT_BY_CLASS).filter(c => GIFT_BY_CLASS[c] === k && !SPECS[c].some(sp => GIFT_BY_SPEC[sp.id])).map(c => HEROES[c].name));
-    return L.length ? 'Tailored Gift · ' + L.join(', ') : ''; };
+    return L.length ? 'Tailored Gift: ' + L.join(', ') : ''; };
   const order = Object.keys(CARDS).filter(k => CARDS[k].crafted);
   const gifts = new Set(Object.values(GIFT_BY_SPEC).concat(Object.values(GIFT_BY_CLASS)));
   const base = order.filter(k => !gifts.has(k)), gl = order.filter(k => gifts.has(k) && forWhom(k));   // nur Gifts existierender Subklassen
@@ -16761,28 +16906,28 @@ function showGlossary(tab = 'cards', sub = null){
   } else if(tab === 'cards'){                                        // Alle Karten einer Spezialisierung
     const [hid0, spid] = sub.split(':'), hid = clsOf(hid0); const sp = specOf(hid, spid);
     const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid));
-    head(`<span style="color:${sp.color}">${sp.name}</span> – ${HEROES[hid].name} · ${sp.tag} <small>· ${all.filter(k => SEEN.has(k)).length} of ${all.length} cards seen</small>`);
+    head(`<span style="color:${sp.color}">${sp.name}</span> – ${HEROES[hid].name}, ${sp.tag} <small>(${all.filter(k => SEEN.has(k)).length} of ${all.length} cards seen)</small>`);
     for(const r of RARITY_ORDER){
       const ks = all.filter(k => CARDS[k].rarity === r).sort((a, b) => !!CARDS[b].spec - !!CARDS[a].spec || CARDS[a].name.localeCompare(CARDS[b].name));
       if(!ks.length) continue;
-      head(`<span style="color:${RARITY[r].color}">${RARITY[r].name}</span> <small>(${ks.filter(k => CARDS[k].spec).length} ${sp.name} only · ${ks.filter(k => !CARDS[k].spec).length} for every ${HEROES[hid].name})</small>`);
+      head(`<span style="color:${RARITY[r].color}">${RARITY[r].name}</span> <small>(${ks.filter(k => CARDS[k].spec).length} ${sp.name} only, ${ks.filter(k => !CARDS[k].spec).length} for every ${HEROES[hid].name})</small>`);
       ks.forEach(k => { const el = glossCard(k); if(CARDS[k].spec) el.classList.add('gonly'); g.appendChild(el); });
     }
     if(spid === 'soulforger') glossUniqueCards(g, head);                // alle erschaffbaren Karten (neue Gifts kommen automatisch dazu)
   } else if(tab === 'gems'){
-    head('After elite fights, better cards and gems are more likely (Common 40 · Uncommon 27 · Rare 16 · Epic 11 · Legendary 6 %). Gems change what a card does. Common cards have 1 slot, each higher rarity 1 more. Fuse 3 gems of one rarity into 1 of the next (3 Legendary → 1 new Legendary). Every gem also exists as a FLEETING gem: double effect, but the card gains Vanish. Gems that work per hit give their bonus on every hit; Attacks with only one hit (also Area and Splash) get double.');
+    head('After elite fights, better cards and gems are more likely (Common 40, Uncommon 27, Rare 16, Epic 11, Legendary 6 %). Gems change what a card does. Common cards have 1 slot, each higher rarity 1 more. Fuse 3 gems of one rarity into 1 of the next – 3 identical gems keep their type (3 Legendary → ???). Every gem also exists as a FLEETING gem: double effect, but the card gains Vanish. Gems that work per hit give their bonus on every hit; Attacks with only one hit (also Area and Splash) get double.');
     for(const t of GEM_ORDER.slice().sort((a, b) => GEM_TYPES[a].name.localeCompare(GEM_TYPES[b].name))){
       const T = GEM_TYPES[t];
       const tiers = [1,2,3,4,5].filter(x => gemFits(t, x)).map(x => `<span style="color:${RARITY[RARITY_ORDER[x-1]].color}">${RARITY[RARITY_ORDER[x-1]].name}:</span> ${T.fx(x)}`).join('<br>');
       g.insertAdjacentHTML('beforeend', `<div class="gloss-item" style="--sr:${RARITY[RARITY_ORDER[T.minTier-1]].color}">${gemSVG({type:t, tier:T.minTier}, 44)}
-        <div><b>${T.name} Gem</b>${T.attackOnly ? '<span class="gt-only"> · Attacks only' + (T.noAoe ? ' (not ALL-enemy)' : '') + '</span>' : ''}<div class="gl-adj">Card name: "${T.adj} …"</div><div class="gl-tiers">${tiers}</div></div></div>`);
+        <div><b>${T.name} Gem</b>${T.attackOnly ? '<span class="gt-only"> (Attacks only' + (T.noAoe ? ', not ALL-enemy' : '') + ')</span>' : ''}<div class="gl-adj">Card name: "${T.adj} …"</div><div class="gl-tiers">${tiers}</div></div></div>`);
     }
     head('Specialization gems – drop from Uncommon up (20% of your gem drops), only for cards of that specialization. Like all gems they also come as FLEETING gems: double effect, the card gains Vanish.');
     for(const [t, sp] of CLASS_ORDER.flatMap(hid => SPECS[hid].flatMap(sp => (SPEC_GEMS[sp.id] || []).map(t => [t, sp]))).sort((a, b) => GEM_TYPES[a[0]].name.localeCompare(GEM_TYPES[b[0]].name))){
       const T = GEM_TYPES[t];
       const tiers = [2,3,4,5].filter(x => gemFits(t, x)).map(x => `<span style="color:${RARITY[RARITY_ORDER[x-1]].color}">${RARITY[RARITY_ORDER[x-1]].name}:</span> ${T.fx(x)}`).join('<br>');
       g.insertAdjacentHTML('beforeend', `<div class="gloss-item" style="--sr:${sp.color}">${gemSVG({type:t, tier:Math.max(3, T.minTier)}, 44)}
-        <div><b>${T.name} Gem</b><span class="gt-only" style="color:${sp.color}"> · ${sp.name} only${T.attackOnly ? ', attacks' : ''}${T.noFleet && T !== GEM_TYPES.foilgem ? ', never Fleeting' : ''}</span><div class="gl-tiers">${tiers}</div></div></div>`);
+        <div><b>${T.name} Gem</b><span class="gt-only" style="color:${sp.color}"> (${sp.name} only${T.attackOnly ? ', attacks' : ''}${T.noFleet && T !== GEM_TYPES.foilgem ? ', never Fleeting' : ''})</span><div class="gl-tiers">${tiers}</div></div></div>`);
     }
   } else {
     for(const [icon, name, desc] of GLOSS_STATUS.slice().sort((a, b) => a[1].localeCompare(b[1])))
@@ -16839,14 +16984,14 @@ function showStatDetail(cell, o, k){
   if(k === 'dmg'){                                                            // Schaden: gegen Block/Schilde und gegen Leben
     box.innerHTML = `<div class="kw"><div><b>Damage dealt <span class="stx">${(o && o.dmg) || 0}</span></b></div></div>
       <div class="kw"><span class="kwi">${SVG.shield(.5)}</span><div><b>Against Block & shields <span class="stx">${(det && det.shield) || 0}</span></b></div></div>
-      <div class="kw"><span class="kwi">${INC_ICON.hit}</span><div><b>Against HP <span class="stx">${(det && det.hp) || 0}</span></b></div></div>
+      <div class="kw"><span class="kwi">${INC_ICON.heart}</span><div><b>Against HP <span class="stx">${(det && det.hp) || 0}</span></b></div></div>
       <div class="kw"><span class="kwi">${INC_ICON.hit}</span><div><b>Direct damage <span class="stx">${(det && det.direct) || 0}</span></b></div></div>
-      <div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn) <span class="stx">${(det && det.dot) || 0}</span></b></div></div>
-      <div class="kw"><span class="kwi">${SVG.thornsIcon || ''}</span><div><b>Thorns <span class="stx">${(det && det.thorns) || 0}</span></b></div></div>`;
+      ${(det && det.dot) ? `<div class="kw"><span class="kwi">${SVG.poisonIcon || ''}</span><div><b>Indirect (Poison, Burn, …) <span class="stx">${det.dot}</span></b></div></div>` : ''}
+      ${(det && det.thorns) ? `<div class="kw"><span class="kwi">${SVG.thornsIcon || ''}</span><div><b>Thorns <span class="stx">${det.thorns}</span></b></div></div>` : ''}`;   // nur anzeigen, wenn der Held solchen Schaden gemacht hat (Nutzerwunsch 01.12.)
   } else if(k === 'heal'){                                                    // Heilung: sich selbst / Team
     const isHero = !!(S.heroes && S.heroes[cell.dataset.u]);
     box.innerHTML = `<div class="kw"><div><b>Healing done</b></div></div>
-      <div class="kw"><span class="kwi">${SVG.roleHealIcon}</span><div><b>Self-heal <span class="stx">${(det && det.self) || 0}</span></b></div></div>
+      <div class="kw"><span class="kwi">${INC_ICON.heart}</span><div><b>Self-heal <span class="stx">${(det && det.self) || 0}</span></b></div></div>
       <div class="kw"><span class="kwi">${SVG.roleHealIcon}</span><div><b>${isHero ? 'Team heal (other heroes)' : 'Healing its allies'} <span class="stx">${(det && det.others) || 0}</span></b></div></div>`;
   } else if(k === 'block'){                                                   // Block: auf sich selbst / auf andere
     const isHero = !!(S.heroes && S.heroes[cell.dataset.u]);
@@ -16908,7 +17053,7 @@ function showReward(h, p){
   }
   showOverlay(`<div class="herohead">${h.name}</div><h1>Victory!</h1>
     <p>Loot: <b class="goldtxt">${coinIcon}${p.gold} Gold</b>.${p.bonus && p.bonus.length ? ` Bonus: <b style="color:#ffcf6a">${p.bonus.join(', ')}</b>` : ''}</p>
-    ${p.glory ? `<p class="glory">Warrior's Glory: ${[p.glory.dmg && cardName(h.deck.find(c => c.id === p.glory.dmg)) + ' +1 damage', p.glory.block && cardName(h.deck.find(c => c.id === p.glory.block)) + ' +1 Block'].filter(Boolean).join(' · ')}</p>` : ''}
+    ${p.glory ? `<p class="glory">Warrior's Glory: ${[p.glory.dmg && cardName(h.deck.find(c => c.id === p.glory.dmg)) + ' +1 damage', p.glory.block && cardName(h.deck.find(c => c.id === p.glory.block)) + ' +1 Block'].filter(Boolean).join(', ')}</p>` : ''}
     <p><b>Choose a card:</b></p>
     <div class="reward" id="reward"></div>
     <div class="mrow rewardbtns">
@@ -16943,13 +17088,13 @@ function showGemScreen(h, p, mode){
   renderGemScreen();
 }
 const GX_TAB = {socket:'Socket gem', fuse:'Fuse gems', remove:'Remove card'};
-function gxFuseGroups(h){ const g = {}; h.gems.forEach(x => { if(!x.rune) (g[x.tier] = g[x.tier] || []).push(x); }); return g; }
+function gxFuseGroups(h){ const g = {}; h.gems.forEach(x => { if(!x.rune && x.tier < 6) (g[x.tier] = g[x.tier] || []).push(x); }); return g; }
 function gxTile(g, cls, isNew){                                       // kompakt: Symbol + Name; Wirkung nur beim ausgewählten (sonst Tooltip)
   const t = g.rune ? null : GEM_TYPES[g.type], sel = cls.includes('sel');
   const name = g.rune ? RUNE_TYPES[g.type].name : `${g.fleeting ? '<span class="fleet">Fleeting</span> ' : ''}${t.name}`;
   const fx = g.rune ? RUNE_TYPES[g.type].fx : gemFx(g);
-  const only = g.rune ? 'Rift Architect only' : [t.spec ? ((Object.values(SPECS).flat().find(x => x.id === t.spec) || {}).name || 'Other') + ' only' : '', t.attackOnly ? 'Attacks only' + (t.noAoe ? ' (not ALL-enemy)' : '') : ''].filter(Boolean).join(' · ');
-  const tip = sel ? '' : ` data-tip="${(fx + (only ? ' · ' + only : '')).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}"`;
+  const only = g.rune ? 'Rift Architect only' : [t.spec ? ((Object.values(SPECS).flat().find(x => x.id === t.spec) || {}).name || 'Other') + ' only' : '', t.attackOnly ? 'Attacks only' + (t.noAoe ? ' (not ALL-enemy)' : '') : ''].filter(Boolean).join(', ');
+  const tip = sel ? '' : ` data-tip="${(fx + (only ? ', ' + only : '')).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}"`;
   return `<div class="gxt ${cls}" data-id="${g.id}" style="--sr:${gemColor(g)}"${tip}>${gemSVG(g, 30)}
     <div class="gxt-t"><b>${name}</b><small>${g.rune ? 'Rune' : RARITY[gemRarity(g)].name}</small>${sel ? `<div class="gxt-fx">${fx}</div>${only ? `<div class="gxt-only">${only}</div>` : ''}` : ''}</div>${isNew ? '<i class="gxt-new">NEW</i>' : ''}</div>`;
 }
@@ -16983,7 +17128,7 @@ function renderGemScreen(){
   const gem = gsMode === 'socket' ? h.gems.find(g => g.id === gsSel) : null;
   $('#gsHint').innerHTML = camp ? `Click a card to take <b>one gem</b> out. It goes back into ${h.name}'s bag.`
     : gsMode === 'remove' ? (canRemove ? `Click a card to <b>remove it</b> from the deck for <b>${removeCost(h)} Gold</b>. Its gems are lost. Only one card after each fight.` : `<span class="gx-no">${whyRemove}.</span>`)
-    : gsMode === 'fuse' ? `Pick <b>3 gems of the same rarity</b> – they become <b>1 random gem of the next rarity</b> (3 Legendary → 1 new Legendary).`
+    : gsMode === 'fuse' ? `Pick <b>3 gems of the same rarity</b> – they become <b>1 gem of the next rarity</b>: 3 identical gems keep their type, otherwise it is random (3 Legendary → ???).`
     : gem ? (gxHintSeen() ? '' : `Drag the gem onto a card or click a <b>glowing</b> card. <span class="gx-sub">Only a Campfire can take gems out again.</span>`) : 'No gems in the bag.';
   /* Tasche (nur Socket) */
   const bag = $('#gsBag');
@@ -17002,7 +17147,7 @@ function renderGemScreen(){
       const list = sortGems(groups[tr]), enough = list.length >= 3, sel = fuseTier === tr ? gsFuse.length : 0;
       return `<div class="gxf ${enough ? '' : 'short'}"><div class="gxf-h"><b style="color:${gemColor(list[0])}">${RARITY[gemRarity(list[0])].name}</b>
         <span class="gxf-n">${enough ? `${sel}/3 selected` : `${list.length}/3 – ${3 - list.length} more needed`}</span>
-        ${enough ? `<button class="gxf-go" data-t="${tr}" ${sel === 3 ? '' : 'disabled'}>Fuse → 1 ${tr >= 5 ? 'new' : 'random'} <b style="color:${RARITY[RARITY_ORDER[Math.min(tr, 4)]].color}">${RARITY[RARITY_ORDER[Math.min(tr, 4)]].name}</b> gem</button>` : ''}</div>
+        ${enough ? `<button class="gxf-go" data-t="${tr}" ${sel === 3 ? '' : 'disabled'}>Fuse → 1 ${tr >= 5 ? '<b class="pz-txt">???</b>' : `<b style="color:${RARITY[RARITY_ORDER[tr]].color}">${RARITY[RARITY_ORDER[tr]].name}</b>`} gem</button>` : ''}</div>
         <div class="gxf-row">${list.map(g => gxTile(g, gsFuse.includes(g.id) ? 'pick' : enough ? '' : 'dim', false)).join('')}</div></div>`;
     }).join('') : `<div class="vempty">No gems that can be fused. Runes can't be fused.</div>`;
     fv.querySelectorAll('.gxt').forEach(t => t.addEventListener('click', () => {
@@ -17362,8 +17507,8 @@ function gxArmoryFx(h, it, el, r, gem, dv){
   const f = ms => ms / 2750;                                          // Zeitpunkte in ms (bei normaler Geschwindigkeit)
   const cx = innerWidth / 2, cy = innerHeight * .4, z = Math.min(innerWidth / 1280, innerHeight / 720);
   let kick = `${h.name} takes`, name = A.name, line = A.fx(), col = '#ffcf6a', tgt = $('#invBtn');
-  if(gem){ kick = `${h.name} gets · ${RARITY[gemRarity(gem)].name}`; name = gemTitle(gem).replace(RARITY[gemRarity(gem)].name + ' ', ''); line = gemFx(gem); col = gemColor(gem); }
-  if(it === 'plate'){ line = `+${dv.hp} max HP · healed to full`; col = '#ff7a7a'; tgt = h.el || tgt; }
+  if(gem){ kick = `${h.name} gets a ${RARITY[gemRarity(gem)].name} gem`; name = gemTitle(gem).replace(RARITY[gemRarity(gem)].name + ' ', ''); line = gemFx(gem); col = gemColor(gem); }
+  if(it === 'plate'){ line = `+${dv.hp} max HP, healed to full`; col = '#ff7a7a'; tgt = h.el || tgt; }
   if(it === 'hoard'){ line = `+${dv.gold} Gold`; tgt = $('#hudGold').offsetWidth ? $('#hudGold') : tgt; }
   if(A.team){ kick = 'For the whole team'; col = '#7ad8ff'; tgt = null; }
   const dim = document.createElement('div'); dim.className = 'gxar-dim'; L.appendChild(dim);
@@ -17434,7 +17579,7 @@ function gxBloodFx(h, from, to, gem){
   const dim = document.createElement('div'); dim.className = 'gxrk-dim'; L.appendChild(dim); dim.animate([{opacity:0}, {opacity:1, offset:.06}, {opacity:1, offset:.88}, {opacity:0}], {duration:T, fill:'forwards'});
   const box = document.createElement('div'); box.className = 'gxrk gxbl'; L.appendChild(box);
   box.innerHTML = `<div class="gxrk-t" style="color:#ff6a6a">The altar drinks</div><div class="gxrk-row gxbl-row"><b>${h.name}</b><div class="gxrk-bar"><i class="gxrk-chip" style="width:${from / M * 100}%"></i><i class="gxrk-fill gxbl-fill" style="width:${from / M * 100}%"></i><span>${from} / ${M}</span></div><i class="gxbl-dmg"></i></div>
-    <div class="gxbl-gem" style="--c:${col}"><div class="gxbl-ic">${gemSVG(gem, 52)}</div><div><small style="color:${col}">${RARITY[gemRarity(gem)].name} gem</small><b>${gemTitle(gem).replace(RARITY[gemRarity(gem)].name + ' ', '')}</b><span>${gemFx(gem)}</span></div></div>`;
+    <div class="gxbl-gem" style="--c:${col}"><div class="gxbl-ic">${gemSVG(gem, 52)}</div><div><small style="color:${col}">${prismRarHTML(gem)} gem</small><b>${gemTitle(gem).replace(RARITY[gemRarity(gem)].name + ' ', '')}</b><span>${gemFx(gem)}</span></div></div>`;
   box.animate([{opacity:0, transform:'translate(-50%,-46%) scale(.94)'}, {opacity:1, transform:'translate(-50%,-50%) scale(1)', offset:.06}, {opacity:1, transform:'translate(-50%,-50%)', offset:.88}, {opacity:0, transform:'translate(-50%,-52%)'}], {duration:T, fill:'forwards'});
   const bar = box.querySelector('.gxrk-bar'), fill = box.querySelector('.gxrk-fill'), chip = box.querySelector('.gxrk-chip'), lab = box.querySelector('.gxrk-bar span');
   try { setTimeout(() => AUDIO.sfx('heartbeat'), 300 * k); setTimeout(() => AUDIO.sfx('heartbeat'), 1200 * k); } catch(e){}
@@ -17504,8 +17649,8 @@ function gxEvShow(snap, cfg = {}){
   box.innerHTML = `<div class="gxrk-t" style="color:${col}">${cfg.title || ''}</div>`
     + bars.map((s, i) => `<div class="gxrk-row gxbl-row" data-b="${i}"><b>${s.h.name}</b><div class="gxev-track"><div class="gxrk-bar" style="width:${s.mx / maxM(s) * 100}%"><i class="gxrk-chip" style="width:${s.hp / s.mx * 100}%"></i><i class="gxrk-fill" style="width:${s.hp / s.mx * 100}%;background:${TH.fill}"></i><span>${s.hp} / ${s.mx}</span></div></div><i class="gxbl-dmg"></i></div>`).join('')
     + golds.map((s, i) => `<div class="gxev-gold" data-g="${i}">${many ? `<small>${s.h.name}</small>` : ''}<span class="gxev-coin">${coinIcon}</span><b>${s.gold}</b><i class="gxev-gd"></i></div>`).join('')
-    + gems.map((x, i) => `<div class="gxbl-gem" data-m="${i}" style="--c:${gemColor(x.g)}"><div class="gxbl-ic">${gemSVG(x.g, 46)}</div><div><small style="color:${gemColor(x.g)}">${many ? x.h.name + ' · ' : ''}${x.g.rune ? 'Rune' : RARITY[gemRarity(x.g)].name + ' gem'}</small><b>${x.g.rune ? RUNE_TYPES[x.g.type].name : gemTitle(x.g).replace(RARITY[gemRarity(x.g)].name + ' ', '')}</b><span>${x.g.rune ? RUNE_TYPES[x.g.type].fx : gemFx(x.g)}</span></div></div>`).join('')
-    + (cards.length ? `<div class="gxev-cards">${cards.map((x, i) => `<div class="gxev-card ${x.lost ? (CARDS[x.c.key] && CARDS[x.c.key].type === 'curse' ? 'lost good' : 'lost') : 'add'}" data-c="${i}"><div class="gxev-cw"></div><small>${many ? x.h.name + ' · ' : ''}${x.lost ? (CARDS[x.c.key] && CARDS[x.c.key].type === 'curse' ? 'removed' : 'lost') : 'added'}</small></div>`).join('')}</div>` : '')
+    + gems.map((x, i) => `<div class="gxbl-gem" data-m="${i}" style="--c:${gemColor(x.g)}"><div class="gxbl-ic">${gemSVG(x.g, 46)}</div><div><small style="color:${gemColor(x.g)}">${many ? x.h.name + ': ' : ''}${x.g.rune ? 'Rune' : prismRarHTML(x.g) + ' gem'}</small><b>${x.g.rune ? RUNE_TYPES[x.g.type].name : gemTitle(x.g).replace(RARITY[gemRarity(x.g)].name + ' ', '')}</b><span>${x.g.rune ? RUNE_TYPES[x.g.type].fx : gemFx(x.g)}</span></div></div>`).join('')
+    + (cards.length ? `<div class="gxev-cards">${cards.map((x, i) => `<div class="gxev-card ${x.lost ? (CARDS[x.c.key] && CARDS[x.c.key].type === 'curse' ? 'lost good' : 'lost') : 'add'}" data-c="${i}"><div class="gxev-cw"></div><small>${many ? x.h.name + ': ' : ''}${x.lost ? (CARDS[x.c.key] && CARDS[x.c.key].type === 'curse' ? 'removed' : 'lost') : 'added'}</small></div>`).join('')}</div>` : '')
     + notes.map(n => `<div class="gxev-note"><i style="background:${col}"></i>${n}</div>`).join('');
   box.querySelectorAll('.gxev-card').forEach((el, i) => { const ce = makeCard(cards[i].c); el.querySelector('.gxev-cw').appendChild(ce); });
   if(gems.length > 2){ const gw = document.createElement('div'); gw.className = 'gxev-gems'; box.querySelectorAll('.gxbl-gem').forEach(g => gw.appendChild(g)); const after = box.querySelector('.gxev-cards') || box.querySelector('.gxev-note'); after ? box.insertBefore(gw, after) : box.appendChild(gw); }
@@ -17539,7 +17684,7 @@ function gxEvShow(snap, cfg = {}){
         lab.textContent = `${h.hp} / ${h.maxHp}`;
       }, ta);
     }
-    const parts = [d ? `${d > 0 ? '+' : '−'}${Math.abs(d)} HP` : '', dm ? `${dm > 0 ? '+' : '−'}${Math.abs(dm)} max HP` : ''].filter(Boolean).join(' · ');
+    const parts = [d ? `${d > 0 ? '+' : '−'}${Math.abs(d)} HP` : '', dm ? `${dm > 0 ? '+' : '−'}${Math.abs(dm)} max HP` : ''].filter(Boolean).join(', ');
     dmg.textContent = parts; dmg.style.color = d > 0 || dm > 0 ? '#7dff9a' : '#ff6a6a';
     dmg.animate([{opacity:0, transform:'translateY(-4px)'}, {opacity:1, transform:'translateY(0)', offset:.3}, {opacity:1}], {duration:700 * k, delay:t0 + (d ? dur : 0) + (dm ? 600 * k : 0) + 100 * k, fill:'both'});
   });
@@ -18683,7 +18828,7 @@ function runWon(){
   S.phase = 'won'; refreshUI();
   const canRestart = S.mode !== 'guest', nb = Math.floor(S.room / BIOME_ROOMS);
   showOverlay(`<h1>Victory!</h1><p>${nb >= RUN_BIOMES ? 'All bosses have fallen. The dungeon is cleared!' : `The heroes leave the abyss after ${nb} biome${nb === 1 ? '' : 's'} – the run is over.`}</p>
-    <p>${heroList().map(h => `${h.name}: ${h.deck.length} cards`).join(' · ')}</p>
+    <p>${heroList().map(h => `${h.name}: ${h.deck.length} cards`).join(', ')}</p>
     ${canRestart ? '<button id="ovBtn">New Run</button>' : '<p class="keys">Waiting for the host to start a new run…</p>'}`, canRestart ? restartRun : null, true);
   gxWinFx();
 }
@@ -20280,7 +20425,7 @@ function godotLobbyInfo(){                                     // exe: Direktver
   const code = NET.codeOk ? '' : '<br><span class="err">The code needs an internet connection – use the IP address instead.</span>';
   if(NET.codeOk && !NET.ipErr) return '';                     // Normalfall: nichts anzeigen (Beitritt per IP funktioniert trotzdem)
   const ip = NET.ipErr ? `<span class="err">${netError({code:NET.ipErr})}</span>`
-    : `Direct connection: same network <b>${i.lan || '…'}</b>${i.ext ? ` · internet <b>${i.ext}</b>` : ''}<br><span style="opacity:.8">${i.upnp || 'Opening port 24565 via UPnP…'}</span>`;
+    : `Direct connection: same network <b>${i.lan || '…'}</b>${i.ext ? `, internet <b>${i.ext}</b>` : ''}<br><span style="opacity:.8">${i.upnp || 'Opening port 24565 via UPnP…'}</span>`;
   return `<p class="keys ipinfo">${ip}${code}</p>`;
 }
 async function joinGame(code){
@@ -20686,7 +20831,7 @@ GLOSS_STATUS.push(
   ['m2elemIcon', 'Elements (Elemental Mage)', 'The shape and color of the Energy cost show the element of an Elemental Mage card: flame = Fire, ice crystal = Ice, lightning star = Lightning. Playing all 3 elements in one turn makes the next elemental card this turn play twice (Elemental Instability, once per turn). Lightning damage is random, Fire builds Burn, Ice builds Ice until the enemy is Frozen.'],
   ['m2elemIcon', 'Elemental Armor', 'Frost, Fire and Static Armor: Block, and the next enemy that hits the hero gets Ice, Burn or Lightning damage.'],
   ['m2spiritIcon', 'Spirits (Druid)', 'The Druid always walks with one Spirit: Wolf (+5 damage against Weak enemies), Bear (every hero ignores the first 3 damage from enemies each round), Deer (+4 heal on heroes below 50% HP), Raven (Skills: 33% to draw 1, once per round) or Spider (each attack hit applies 1 Poison). At the start of each round and when the Spirit changes (not to the same one) he gets its Spirit Card: free, Vanish – Wolf: 2 damage + Weak, Bear: Guard + 2 Block, Deer: heal 3, Raven: draw 1, Spider: 3 Poison.'],
-  ['m2wrathIcon', 'Wrath (Celestial Mage)', 'After 3 healing effects in one turn (Fractured Halo can change this) the Celestial Mage enters Wrath for the rest of the turn: single-target heals hit an enemy, heals on all heroes hit ALL enemies, heal over time becomes damage over time. Cleanse and Block stay the same.'],
+  ['m2wrathIcon', 'Wrath (Celestial Mage)', 'After 3 healing effects in one turn (Fractured Halo can change this) the Celestial Mage enters Wrath for the rest of the turn: single-target heals hit an enemy, heals on all heroes hit ALL enemies, heal over time becomes damage over time. Cleanse and Block stay the same. Deals +50% damage while in Wrath. Does not apply to percentage heals.'],
   ['empowerIcon', 'Empower', 'The next attack of this hero deals that much more damage, then Empower is used up.'],
   ['hotIcon', 'Heal over Time', 'Heals again at the start of later turns.'],
   ['veilIcon', 'Damage Reduction', 'The hero takes a percentage less damage (Veil until your next turn, Wings for the whole fight). At most 75%.'],
@@ -21541,7 +21686,7 @@ function drawHeroSelect(){
     const box = el.querySelector('.hs-dbody');
     hideKeywords(); kwFor = null;
     box.innerHTML = `<div class="hs-passive"><span class="sp-pic">${svgUid(passiveIconOf(sp))}</span><span><em>${sp.passiveName}:</em> ${hsPassiveColor(HS_PASSIVE_COMPACT[vSpec] ? HS_PASSIVE_COMPACT[vSpec]() : sp.passive)}</span></div>
-      ${rest ? `<p class="hs-desc">${rest}</p>` : ''}<h3>Starting deck (${sp.starter.length} cards)</h3><div class="hs-deck"></div>`;
+      ${rest ? `<p class="hs-desc">${rest}</p>` : ''}<h3>Starting deck (${sp.starter.length} cards)<button type="button" class="hs-gloss" data-gl="${vCls}:${vSpec}" title="Open the Glossary on all cards of ${sp.name}"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M2 3.2c2-.8 4-.6 6 .8 2-1.4 4-1.6 6-.8v9c-2-.8-4-.6-6 .8-2-1.4-4-1.6-6-.8z"/><path d="M8 4v9"/></svg>Cards in Glossary</button></h3><div class="hs-deck"></div>`;
     const keepH = S.heroes, keepP = S.party;                 // Karten mit Grundwerten zeigen, nicht mit Gold/Corruption des letzten Runs
     S.heroes = {}; S.party = [];
     try {
@@ -21837,7 +21982,7 @@ function showTutorial(){
       <li><b>Stats</b> (top bar) show damage, healing, Block and buffs per hero – for this fight or the whole run.</li>
       <li><b>Co-op:</b> host a game and share the code – everyone plays their own hero at the same time.</li>
     </ul></div>
-    <p class="keys">Right-click or Esc cancels a selection · Esc opens the menu</p></div>
+    <p class="keys">Right-click or Esc cancels a selection, Esc opens the menu</p></div>
     <div class="mrow"><button class="mbtn" id="ovBtn">Back</button></div>`, () => hideOverlay(), true);
 }
 function applyOptions(){
@@ -22369,7 +22514,7 @@ try { ['sgMelancholy','sgDrive','sgLament','sgMetro','sgSustain','sgPoly','sgMag
 DEBUFF_SET.add('sgShut');
 /* ---------------- Glossar ---------------- */
 GLOSS_STATUS.push(
-  ['sgNoteIcon', 'Cheer', 'Every Singer uses Cheer differently.<span class="sgcr"><span class="sgcn" style="color:#9ae87a">Melody:</span> Her cards cost Cheer instead of Energy. +1 whenever an ally plays a card; lost at the end of the round.</span><span class="sgcr"><span class="sgcn" style="color:#ff7a3a">Diss Rapper:</span> +1 for every hero he buffs. At 10 Cheer: Ovation.</span><span class="sgcr"><span class="sgcn" style="color:#ff9ae0">Pop Idol:</span> +1 per card she plays (max 3 per turn). Every 3 Cheer give her attacks +1 damage per hit. Spent on Encore.</span>'],
+  ['sgNoteIcon', 'Cheer', 'Every Singer uses Cheer differently.<span class="sgcr"><span class="sgcn" style="color:#9ae87a">Melody:</span> Her cards cost Cheer instead of Energy. +1 whenever an ally plays a card that costs Energy; lost at the end of the round.</span><span class="sgcr"><span class="sgcn" style="color:#ff7a3a">Diss Rapper:</span> +1 for every hero he buffs. At 10 Cheer: Ovation.</span><span class="sgcr"><span class="sgcn" style="color:#ff9ae0">Pop Idol:</span> +1 per card she plays (max 3 per turn). Every 3 Cheer give her attacks +1 damage per hit. Spent on Encore.</span>'],
   ['sgBooMini', 'Boo', 'Diss Rapper only: +1 for every enemy he debuffs. Lasts the whole fight. At 10 Boo: Shutdown. With 5 Cheer and 5 Boo: Tumult.'],
   ['sgStarIcon', 'Star Power', 'Pop Idol passive: her Attacks deal +1 damage per hit for every 3 Cheer. The hero in the Spotlight gets the same bonus.'],
   ['sgMelodyKwIcon', 'Melody', "Melody's aura: Melancholy, Drive or Lament. One is active (two with Polyphony) until it is changed with Change Melody."],
@@ -22840,10 +22985,11 @@ playCardInner = async function(h, i, target){
   const d = CARDS[c.key], replay = !!c.sgEcho, omt = !!(stats(c).ax && stats(c).ax.sgOMT);
   if(h.sgEnc) delete h.sgEnc;
   const tid = target ? target.id : null;
+  let paid = 0; try { paid = stats(c).cost || 0; } catch(e){}   // 01.12.: 0-Kosten-Karten geben Melody kein Cheer
   const r = await _sgPCI(h, i, target);
   if(h.dead || !inCombat()) return r;
   if(!replay){
-    if(!c.sgTok) sgAllyPlayed(h);
+    if(!c.sgTok && paid > 0) sgAllyPlayed(h);
     if(sgOn(h)){ h.sgCardsTurn = (h.sgCardsTurn || 0) + 1; (h.sgPlayedTurn = h.sgPlayedTurn || []).push({c, tid}); }
     if(h.spec === 'popidol' && sgS(h).turnCheer < 3){ sgS(h).turnCheer++; sgIdolCheer(h, 1, true); }
   }
@@ -23098,7 +23244,7 @@ function sgEncRefresh(){
   const free = h.sgViral > 0, cost = free ? 0 : E.cost, can = sgS(h).cheer >= cost;
   const k = `${E.card}|${cost}|${can}|${sgS(h).cheer}`;
   if(el.dataset.k !== k){ el.dataset.k = k;
-    el.innerHTML = `<button class="sg-enc-go"${can ? '' : ' disabled'}><span class="sg-enc-t">Encore!</span><span class="sg-enc-c">${CARDS[E.key].name} again · ${free ? '<b>free</b>' : `<b>${cost}</b> Cheer`}</span></button><button class="sg-enc-no" data-tip="Skip the Encore">✕</button>`;
+    el.innerHTML = `<button class="sg-enc-go"${can ? '' : ' disabled'}><span class="sg-enc-t">Encore!</span><span class="sg-enc-c">${CARDS[E.key].name} again: ${free ? '<b>free</b>' : `<b>${cost}</b> Cheer`}</span></button><button class="sg-enc-no" data-tip="Skip the Encore">✕</button>`;
     el.querySelector('.sg-enc-go').onclick = ev => { ev.stopPropagation(); dispatch({t:'sgencore', h:h.id}); el.classList.remove('on'); };
     el.querySelector('.sg-enc-no').onclick = ev => { ev.stopPropagation(); dispatch({t:'sgencno', h:h.id}); el.classList.remove('on'); }; }
   requestAnimationFrame(() => el.classList.add('on'));
@@ -23131,7 +23277,7 @@ function sgHud(u){
     const g = sgS(u), need = sgNeed(u);
     key = `r${g.cheer}/${g.boo}/${need}`;
     const td = 4 + (u.status.sgRiot ? bcpm(u, 'sgRiot', u.status.sgRiot) : 0);
-    const tip = sgTipAttr('Crowd', [`${sgL('Ovation', '#9ae87a', need + ' Cheer')} all heroes gain Block (30% of missing HP), +50% damage this round and 1 Energy.`, `${sgL('Shutdown', '#ff6a5a', need + ' Boo')} all enemies get 3 Weak, lose their buffs until their next turn ends and are shuffled.`, `${sgL('Tumult', '#ffb03a', '5 Cheer + 5 Boo')} uses up both: one hit of <em>${td} damage</em> per point${g.cheer >= 5 && g.boo >= 5 ? '' : ''}.`], 'Buff: +1 Cheer · Debuff: +1 Boo', `<span>Cheer <em>${g.cheer}</em>/${need}</span><span>Boo <em>${g.boo}</em>/${need}</span>`);
+    const tip = sgTipAttr('Crowd', [`${sgL('Ovation', '#9ae87a', need + ' Cheer')} all heroes gain Block (30% of missing HP), +50% damage this round and 1 Energy.`, `${sgL('Shutdown', '#ff6a5a', need + ' Boo')} all enemies get 3 Weak, lose their buffs until their next turn ends and are shuffled.`, `${sgL('Tumult', '#ffb03a', '5 Cheer + 5 Boo')} uses up both: one hit of <em>${td} damage</em> per point${g.cheer >= 5 && g.boo >= 5 ? '' : ''}.`], 'Buff: +1 Cheer, Debuff: +1 Boo', `<span>Cheer <em>${g.cheer}</em>/${need}</span><span>Boo <em>${g.boo}</em>/${need}</span>`);
     html = `<div class="sgcb" ${tip}><div class="sgcb-row ch"><span class="sgcb-i">${SVG.sgCheerMini}</span><div class="sgcb-bar"><i style="width:${Math.min(100, g.cheer / need * 100)}%"></i><em style="left:${5 / need * 100}%"></em></div><b>${g.cheer}</b></div>
       <div class="sgcb-row bo"><span class="sgcb-i">${SVG.sgBooMini}</span><div class="sgcb-bar"><i style="width:${Math.min(100, g.boo / need * 100)}%"></i><em style="left:${5 / need * 100}%"></em></div><b>${g.boo}</b></div></div>`;
     box.classList.toggle('sg-tumult', g.cheer >= 4 && g.boo >= 4);
@@ -23150,7 +23296,7 @@ updateUnit = function(u){
   try { sgHud(u);
     const box = u.el.querySelector('.energy');
     if(box){ const mel = u.spec === 'melody'; box.classList.toggle('sg-cheer', mel);
-      if(mel){ const t = document.createElement('i'); t.innerHTML = `<i ${sgTipAttr('Melody\'s Cheer', ['Her cards cost Cheer instead of Energy.', '+1 whenever an ally plays a card.', sgMelStart(u) ? `+${sgMelStart(u)} at the start of each round (small group).` : '', 'Lost at the end of the round.'], 'Melody', `<span>Cheer <em>${u.energy}</em>/10</span>`)}></i>`; box.dataset.tip = t.firstChild.dataset.tip; box.dataset.tiph = t.firstChild.dataset.tiph; }
+      if(mel){ const t = document.createElement('i'); t.innerHTML = `<i ${sgTipAttr('Melody\'s Cheer', ['Her cards cost Cheer instead of Energy.', '+1 whenever an ally plays a card that costs Energy.', sgMelStart(u) ? `+${sgMelStart(u)} at the start of each round (small group).` : '', 'Lost at the end of the round.'], 'Melody', `<span>Cheer <em>${u.energy}</em>/10</span>`)}></i>`; box.dataset.tip = t.firstChild.dataset.tip; box.dataset.tiph = t.firstChild.dataset.tiph; }
       else if(box.dataset.tiph){ delete box.dataset.tiph; } }
     u.el.classList.toggle('sg-spot', (S.sgSpot || []).includes(u.id) && !u.dead && inCombat());
   } catch(e){}
@@ -24384,9 +24530,9 @@ const GEM_PH = {
 const GEM_RULE_TIP = "Gem bonus: applies on every hit. Attacks with only one hit (also Area and Splash) get double.";
 function gemPhText(type, t, f){
   const P = GEM_PH[type], v = P.v(t) * f;
-  if(P.third) return P.fx(0, t, f) + ' · single-hit Attacks ×2';
+  if(P.third) return P.fx(0, t, f) + ', ×2 on single-hit Attacks';
   if(!v) return P.fx(0, t, f);
-  return P.fx(v, t, f) + ` · single-hit Attacks ${type === 'lightning' ? '+0–' : '+'}${2 * v} ${P.u}`;
+  return P.fx(v, t, f) + ', ×2 on single-hit Attacks';   // 01.12.: kurz statt Zahl
 }
 for(const k in GEM_PH) if(GEM_TYPES[k]) GEM_TYPES[k].fx = t => gemPhText(k, t, 1);
 /* Fleeting: Schwellen nicht mitverdoppeln (nur die Wirkung) */
@@ -24398,17 +24544,17 @@ Object.assign(FLEET_FX, {
 });
 const _gemFx0 = gemFx;
 gemFx = function(g){
-  if(g && !g.rune && GEM_PH[g.type] && g.fleeting) return gemPhText(g.type, g.tier, FLEET_MULT) + ' · card gains Vanish';
+  if(g && !g.rune && GEM_PH[g.type] && g.fleeting) return gemPhText(g.type, g.tier, FLEET_MULT) + ', card gains Vanish';
   return _gemFx0(g);
 };
 const _gemTile0 = gemTileHTML;
 gemTileHTML = function(g, extra = ''){
   let h = _gemTile0(g, extra);
   if(g && !g.rune && GEM_PH[g.type]) h = h.replace(/<div class="gt-fx">([\s\S]*?)<\/div>/, (m, fx) => {
-    const [main, ...rest] = fx.split(' · ');
-    const fur = rest.find(x => x.startsWith('single-hit')), other = rest.filter(x => x !== fur);
+    const [main, ...rest] = fx.split(/, (?=×2 |card (?:gains|becomes) )/);
+    const fur = rest.find(x => x.includes('single-hit')), other = rest.filter(x => x !== fur);
     const mainH = main.replace(/[+−]?\d+(–\d+)?%?/, n => `<b class="gt-n">${n}</b>`);
-    return `<div class="gt-fx">${mainH}${fur ? `<span class="gt-fur" data-tip="${GEM_RULE_TIP}">${fur.replace(/(\+0–\d+|\+\d+|×2)/, '<b>$1</b>')}</span>` : ''}${other.length ? `<span class="gt-fl">${other.join(' · ')}</span>` : ''}</div>`; });
+    return `<div class="gt-fx">${mainH}${fur ? `<span class="gt-fur" data-tip="${GEM_RULE_TIP}">${fur.replace(/(\+0–\d+|\+\d+|×2)/, '<b>$1</b>')}</span>` : ''}${other.length ? `<span class="gt-fl">${other.join(', ')}</span>` : ''}</div>`; });
   return h;
 };
 /* Kartenwerte: Edelstein-Anteil umrechnen */
@@ -25009,7 +25155,7 @@ function c3BossChainSync(e){
   if(e._bsBroke) T.forEach((t, i) => { if(p >= t) delete e._bsBroke[i]; });
   if(e._bsN == null) e._bsN = nb;
   if(nb > e._bsN){ for(let i = e._bsN; i < nb; i++) c3BossChainBreak(e, i, T[i]); e._bsN = nb; } else if(nb < e._bsN) e._bsN = nb;
-  ch.dataset.tip = T.map(t => `${Math.round(t)}% HP`).join(' · ');
+  ch.dataset.tip = T.map(t => `${Math.round(t)}% HP`).join(', ');
 }
 function c3BossChainBreak(e, i, t){
   e._bsBroke = e._bsBroke || {}; if(e._bsBroke[i]) return; e._bsBroke[i] = true;   // jede Kette nur einmal (Neuaufbau der Einheit löst sonst den Klang erneut aus)
@@ -25657,6 +25803,42 @@ STATUS.regrowHeal = {icon:'regrowHealIcon', tip:n => `Regrowth: heals ${n} HP at
 try { STATUS_LABEL.regrowHeal = 'Regrowth'; RADIUS_NO_KEYS.add('regrowHeal'); } catch(e){}
 { const _uuR = updateUnit; updateUnit = function(u){ try { if(!PREVIEW && u && u.hero && u.status){ const n = (u.m2later || []).reduce((a, q) => a + (q.n || 0), 0); if(n > 0) u.status.regrowHeal = n; else delete u.status.regrowHeal; } } catch(e){} return _uuR.apply(this, arguments); }; }
 
+/* Tote/geflohene Gegner belegen nach ihrer Todesanimation keinen Platz mehr (sonst wuchs die Reihe mit jedem
+   Beschwören, die Seite schrumpfte und der Beschwörer rutschte nach hinten). Rein optisch, kein Spielzustand. */
+const c3IsGone = el => el.classList.contains('dead') || el.classList.contains('fled');
+function c3FitLoop(ms){ const t1 = performance.now() + ms; const tick = () => { try { fitEnemySide(); } catch(e){} if(performance.now() < t1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
+function c3Collapse(el){
+  const side = el.parentElement; if(!side || side.id !== 'enemySide' || el._c3col || el.classList.contains('c3gone')) return;
+  el._c3col = setTimeout(() => {
+    el._c3col = 0;
+    if(!el.isConnected || el.parentElement !== side || !c3IsGone(el) || el.classList.contains('c3gone')) return;
+    if(side.classList.contains('joined') || !alive().length) return;      // zusammengesetzte Bosse / Sieg: Szene ruhig lassen
+    if(PREVIEW || FASTFWD || gxOff() || document.hidden){ el.classList.add('c3gone'); try { fitEnemySide(); } catch(e){} return; }
+    const gap = parseFloat(getComputedStyle(side).columnGap) || 0, w = el.offsetWidth, D = 480;
+    const a = el.animate([{width:w + 'px', minWidth:'0px', marginRight:'0px'}, {width:'0px', minWidth:'0px', marginRight:-gap + 'px'}], {duration:D, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
+    el._c3anim = a; c3FitLoop(D + 60);
+    a.finished.then(() => { if(el._c3anim !== a) return; el._c3anim = null; if(c3IsGone(el)) el.classList.add('c3gone'); a.cancel(); try { fitEnemySide(); } catch(e){} }, () => {});
+  }, 700);                                                                 // .dead/.fled blenden in 0,6 s aus
+}
+function c3Restore(el){
+  if(el._c3col){ clearTimeout(el._c3col); el._c3col = 0; }
+  const a = el._c3anim; if(a){ el._c3anim = null; a.cancel(); }
+  if(!el.classList.contains('c3gone')) return;
+  el.classList.remove('c3gone');                                           // wiederbelebt: weich zurück in die Reihe
+  const side = el.parentElement, gap = side ? parseFloat(getComputedStyle(side).columnGap) || 0 : 0, w = el.offsetWidth;
+  if(!(PREVIEW || FASTFWD || gxOff())){ el.animate([{width:'0px', minWidth:'0px', marginRight:-gap + 'px'}, {width:w + 'px', minWidth:'0px', marginRight:'0px'}], {duration:420, easing:'cubic-bezier(.4,0,.2,1)'}); c3FitLoop(480); }
+  else try { fitEnemySide(); } catch(e){}
+}
+{ const _fes = fitEnemySide; fitEnemySide = function(){                 // nur sichtbare, nicht weggeklappte Einheiten zählen
+    const side = document.getElementById('enemySide'); if(!side || PREVIEW) return;
+    [...side.children].forEach(x => { if(x.classList.contains('c3gone') && !c3IsGone(x)) c3Restore(x); });
+    return _fes.apply(this, arguments); }; }
+setTimeout(() => { const side = document.getElementById('enemySide'); if(!side) return;
+  new MutationObserver(ms => { for(const m of ms){ const t = m.target; if(t.parentElement !== side || !t.classList || !t.classList.contains('unit')) continue;
+      if(c3IsGone(t)) c3Collapse(t); else if(t._c3col || t._c3anim || t.classList.contains('c3gone')) c3Restore(t); } })
+    .observe(side, {attributes:true, attributeFilter:['class'], subtree:true});
+  new MutationObserver(() => requestAnimationFrame(() => { try { fitEnemySide(); } catch(e){} })).observe(side, {childList:true}); }, 0);
+
 /* === Kartenänderungen 30.11. – Teil 3: neue Karten (Schlüssel c3_…) === */
 const C3V = (x, b, k) => m2v(x[k], b(k));
 const C3K = (on, t) => cnd(on, t);
@@ -26255,7 +26437,7 @@ addEventListener('resize', () => { try { c3ChainDraw(); } catch(e){} });
       const M = u.maxHp || 1, hp = Math.max(0, u.hp), w = Math.min(n, Math.max(0, hp - used / 100 * M));
       S_.classList.add('on'); S_.style.width = (w / M * 100) + '%'; S_.style.left = ((hp - used / 100 * M - w) / M * 100) + '%';
       S_.classList.toggle('lethal', n >= hp - used / 100 * M);
-      { const add = `Sigil: ${n} damage at the start of the Runebinder's next turn`; bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + ' · ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : null; }
+      { const add = `Sigil: ${n} damage at the start of the Runebinder's next turn`; bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : null; }
     } catch(e){}
     return r; }; }
 /* ---------- Status-Anzeigen für alle neuen Effekte (aus dem Zustand abgeleitet, vor jedem Zeichnen) ---------- */
@@ -26282,7 +26464,7 @@ const c3Nm = u => u ? (u.hero ? heroLabel(u.id) : u.name) : '?';
 Object.assign(STATUS, {
   c3chain:{icon:'c3chainIcon', tip:(n, u) => { const g = c3ChainOf(u); if(!g) return 'Pain Chain'; const o = g.ids.filter(id => id !== u.id).map(id => S.enemies.find(x => x.id === id)).filter(x => x && !x.dead).map(c3Nm);
     return `Pain Chain: chained to ${o.join(', ')}. Whenever this enemy takes Attack damage, ${o.length > 1 ? 'each of the others loses' : 'its partner loses'} ${n}% of it as HP (ignores Block). Ends when a chained enemy dies.`; }},
-  c3trapped:{icon:'c3trapKwIcon', tip:(n, u) => `Trapped: ${(u.c3traps || []).map(t => `${C3_TRAPS[t.k].name} – ${C3_TRAPS[t.k].tip(t).replace(/^When this enemy attacks: /, '')}`).join(' · ')} Triggers right before its next attack.`},
+  c3trapped:{icon:'c3trapKwIcon', tip:(n, u) => `Trapped: ${(u.c3traps || []).map(t => `${C3_TRAPS[t.k].name} – ${C3_TRAPS[t.k].tip(t).replace(/^When this enemy attacks: /, '')}`).join('; ')} Triggers right before its next attack.`},
   c3portal:{icon:'c3portalIcon', tip:n => `Unstable Portal: takes ${n} damage at the start of the Rift Architect's next turn.`},
   c3day:{icon:'c3dayIcon', tip:(n, u) => `Daydream: your next card this turn costs 1 less. If it is an Attack, it applies ${n} Dream.`},
   c3sanct:{icon:'c3sanctIcon', tip:n => `Sanctified Shield: at the start of the next turn, heal 1 HP for every 2 Block you still have (max ${n}).`},
@@ -26345,6 +26527,14 @@ function c3SummonerOf(u){ if(!u || !u.minion) return null; const own = (S.enemie
 /* Next Attack beim Gladiator: Dreizack statt Axt */
 SVG.krnextGlIcon = KRI('<path d="M20 36 V12" stroke="#7a5428" stroke-width="3.2" stroke-linecap="round"/><path d="M11 6 V14 Q11 18 20 18 Q29 18 29 14 V6 M20 3 V18" stroke="#d8dee8" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M8.5 8 L11 3.5 L13.5 8 M17.5 5 L20 0.5 L22.5 5 M26.5 8 L29 3.5 L31.5 8" fill="#d8dee8"/><path d="M4 29 h11 M9.5 23.5 v11" stroke="#ffd04a" stroke-width="3.8" stroke-linecap="round"/>');
 try { STATUS.krnext.iconFor = u => u && u.spec === 'gladiator' ? 'krnextGlIcon' : 'krnextIcon'; } catch(e){}
+// Counterstrike (Gladiator): goldener Schild bleibt, davor schräg der Dreizack (Nutzerwunsch 01.12.)
+SVG.gcounterIcon = KRI('<path d="M20 4 L33 9 V20 Q33 31 20 37 Q7 31 7 20 V9Z" fill="#c99536" stroke="#5a3e12" stroke-width="2"/>'
+  + '<g transform="rotate(38 20 20) translate(0 0) scale(.95) translate(1 1)"><g stroke="#140c04" stroke-width="6" stroke-linecap="round" fill="none"><path d="M20 40 V13"/><path d="M12 6 V13 Q12 17 20 17 Q28 17 28 13 V6 M20 2 V17"/></g><path d="M9.6 8 L12 3 L14.4 8 M17.6 4.5 L20 -0.5 L22.4 4.5 M25.6 8 L28 3 L30.4 8" fill="#140c04" stroke="#140c04" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 40 V13" stroke-width="3.4" stroke="#7a5428" stroke-linecap="round"/><path d="M12 6 V13 Q12 17 20 17 Q28 17 28 13 V6 M20 2 V17" stroke="#e4e9f0" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M9.6 8 L12 3 L14.4 8 M17.6 4.5 L20 -0.5 L22.4 4.5 M25.6 8 L28 3 L30.4 8" fill="#e4e9f0"/></g>');
+// Gold on Kill: Dreizack im Hintergrund statt der Axt, Goldmünze vorne (Nutzerwunsch 01.12.)
+SVG.krkillgoldIcon = KRI('<g stroke="#1c1408" stroke-width="5.4" stroke-linecap="round" fill="none" opacity=".55"><path d="M24 37 V12"/><path d="M15 6 V14 Q15 18 24 18 Q33 18 33 14 V6 M24 3 V18"/></g>'
+  + '<path d="M24 37 V12" stroke="#7a5428" stroke-width="3.2" stroke-linecap="round"/><path d="M15 6 V14 Q15 18 24 18 Q33 18 33 14 V6 M24 3 V18" stroke="#d8dee8" stroke-width="2.8" fill="none" stroke-linecap="round"/>'
+  + '<path d="M12.5 8 L15 3.5 L17.5 8 M21.5 5 L24 0.5 L26.5 5 M30.5 8 L33 3.5 L35.5 8" fill="#d8dee8"/>'
+  + '<circle cx="11" cy="28.5" r="8.6" fill="#f0c040" stroke="#6a4a08" stroke-width="2.2"/><circle cx="11" cy="28.5" r="4.8" fill="none" stroke="#b08018" stroke-width="1.6"/><path d="M7.5 25 Q9 23.4 11 23.3" stroke="#fff3b8" stroke-width="1.3" fill="none" stroke-linecap="round"/>');
 
 /* === KNOCKOUT CHAMPION NEU (30.11., Excel „Into_the_abyss_-_Karten_1.xlsx“, Blatt „Knockout Champion“) === */
 for(const k in CARDS) if(CARDS[k].spec === 'knockout' && !CARDS[k].punchCard) delete CARDS[k];   // alte Knockout-Karten raus (allgemeine Brawler-Karten bleiben)
@@ -26790,7 +26980,7 @@ function c3LoadShow(sv){
   el = document.createElement('div'); el.id = 'c3Load';
   const tip = C3_LOAD_TIPS[Math.floor(Math.random() * C3_LOAD_TIPS.length)];
   el.innerHTML = `${c3LoadBg()}
-    <div class="ls-mid"><div class="ls-title">Into the Abyss</div><div class="ls-sub">Returning to room ${sv.room || 1} · ${(sv.heroes || []).map(h => h.name).join(', ')}</div></div>
+    <div class="ls-mid"><div class="ls-title">Into the Abyss</div><div class="ls-sub">Returning to room ${sv.room || 1}: ${(sv.heroes || []).map(h => h.name).join(', ')}</div></div>
     <div class="ls-bot">
       <div class="ls-track"><div class="ls-walk" id="lsWalk">${C3_WALKER}<i class="ls-dust"></i><i class="ls-dust d2"></i></div>${C3_PORTAL}</div>
       <div class="ls-bar"><div class="ls-fill" id="lsFill"></div><div class="ls-runes">${'ᚱᛟᚨᛞ ᛏᛟ ᚦᛖ ᚨᛒᚤᛊᛊ'.split('').map(c => `<span>${c}</span>`).join('')}</div></div>
@@ -26855,7 +27045,7 @@ async function c3ResumeRun(){
 /* ---------- Hauptmenü: Continue ---------- */
 function c3SaveInfo(sv){
   const d = new Date(sv.at), pad = n => String(n).padStart(2, '0');
-  return `Room ${sv.room || 1} · ${(sv.heroes || []).map(h => h.name).join(', ')} · ${pad(d.getDate())}.${pad(d.getMonth() + 1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  return `Room ${sv.room || 1} (${(sv.heroes || []).map(h => h.name).join(', ')}), ${pad(d.getDate())}.${pad(d.getMonth() + 1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}`;
 }
 { const _st = showTitle; showTitle = function(){
     const r = _st.apply(this, arguments);
@@ -27000,7 +27190,9 @@ document.addEventListener('pointerup', () => setTimeout(() => { if(!DRAG.active 
 /* ===== Value-Edelstein (01.12.) – ersetzt den Damage-Edelstein (interner Typ bleibt 'damage') =====
    Gleiche Werte wie vorher (+Stufe pro Wert, Fleeting doppelt, Angriffe mit einem Treffer doppelt beim Schaden).
    Erhöht jetzt jeden Schadens-, Block- und Heilwert der Karte; passt damit auch auf Block-, Heil-, Skill- und Might-Karten. */
-Object.assign(GEM_TYPES.damage, {name:'Value', adj:'Potent', fx:t => `+${t} to every Damage, Block and Heal value on the card`});
+Object.assign(GEM_TYPES.damage, {name:'Value', adj:'Potent', fx:t => `+${t} to every Damage, Block and Heal value on the card, ×2 Damage on single-hit Attacks`});
+// Fleeting: gleiche Formulierung mit doppelten Werten (vorher fiel der Text auf den alten Damage-Text zurück)
+{ const _gfV = gemFx; gemFx = function(g){ if(g && !g.rune && g.type === 'damage' && g.fleeting){ const t = g.tier * FLEET_MULT; return `+${t} to every Damage, Block and Heal value on the card, ×2 Damage on single-hit Attacks, card gains Vanish`; } return _gfV(g); }; }
 const C3_VAL_HEAL_AX = ['sgHeal', 'sgHealAll'];
 function c3ValueParts(s){                                                   // was die Karte an Block/Heilung hat
   const x = s.ax || {}, B = !!(s.block > 0 || s.blockAll > 0 || gemFlexHas(s, 'blk')), H = !!(s.heal > 0 || s.healAll > 0 || C3_VAL_HEAL_AX.some(k => x[k] > 0));
@@ -27307,8 +27499,8 @@ try { RADIUS_NO_BUFF.add('sgForte'); RADIUS_NO_BUFF.add('sgRefrainOn'); } catch(
          ['sgRefrainIcon', 'Refrain', 'The next card you play is played again with 50% of its values.']); }
 /* Passiv- und Klassentext */
 { const sp = SPECS.singer.find(x => x.id === 'melody');
-  sp.desc = 'A tiny mythical fairy who sings for her team. She has no Energy: her cards cost Cheer, which she gets whenever an ally plays a card. Every round she picks a Melody that lifts the whole team.';
-  sp.passive = '<span class="krp">Her cards cost <span class="sgk">Cheer</span> instead of Energy.</span><span class="krp"><span class="sgk">+1 Cheer</span> whenever an ally plays a card. Unused Cheer is lost at the end of the round.</span><span class="krp">Fewer than 3 allies: <span class="sgk">+3 Cheer</span> per missing ally each round.</span><span class="krp">Every round: pick a <span class="sgk">Melody</span> on the bar above her HP, and get <span class="sgk">Cue</span> (0 Cheer): an ally gains 1 Energy.</span>'; }
+  sp.desc = 'A tiny mythical fairy who sings for her team. She has no Energy: her cards cost Cheer, which she gets whenever an ally plays a card that costs Energy. Every round she picks a Melody that lifts the whole team.';
+  sp.passive = '<span class="krp">Her cards cost <span class="sgk">Cheer</span> instead of Energy.</span><span class="krp"><span class="sgk">+1 Cheer</span> when an ally plays a card that costs 1+ Energy. Unused Cheer is lost at the end of the round.</span><span class="krp">Fewer than 3 allies: <span class="sgk">+3 Cheer</span> per missing ally each round.</span><span class="krp">Every round: pick a <span class="sgk">Melody</span> on the bar above her HP, and get <span class="sgk">Cue</span> (0 Cheer): an ally gains 1 Energy.</span>'; }
 /* Cue jede Runde (statt Change Melody) */
 sgGiveChangeCard = function(h){
   const strip = L => (L || []).filter(c => c.key !== 'sgchangemel' && c.key !== 'sgcue');
@@ -27473,7 +27665,7 @@ const koWillPunch = k => k && !k.dead && k.spec === 'knockout' && (k.status.fury
 { const _dps = dmgPreviewStart; dmgPreviewStart = async function(){
     C3_PV_PUNCHED = null; c3PunchIdleClear();
     const r = await _dps.apply(this, arguments);
-    try { if(C3_PV_PUNCHED && DRAG.active) for(const e of alive()) if(C3_PV_PUNCHED.has(e.id) && e.el){ const el = e.el.querySelector('.dmgprev'); if(el && !el.querySelector('.c3fist')){ el.insertAdjacentHTML('afterbegin', `<span class="c3fist">${C3_FIST}</span>`); el.dataset.tip = (el.dataset.tip ? el.dataset.tip + ' · ' : '') + 'includes your Counter Punch (all buffs)'; } } } catch(e){}
+    try { if(C3_PV_PUNCHED && DRAG.active) for(const e of alive()) if(C3_PV_PUNCHED.has(e.id) && e.el){ const el = e.el.querySelector('.dmgprev'); if(el && !el.querySelector('.c3fist')){ el.insertAdjacentHTML('afterbegin', `<span class="c3fist">${C3_FIST}</span>`); el.dataset.tip = (el.dataset.tip ? el.dataset.tip + '; ' : '') + 'includes your Counter Punch (all buffs)'; } } } catch(e){}
     return r; }; }
 const C3_FIST = '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 11 Q5 7 8 7 L8 6 Q8 4 10 4 Q12 4 12 6 Q12 4 14 4 Q16 4 16 6 Q16 5 18 5 Q20 5 20 8 L20 14 Q20 20 14 20 L10 20 Q5 20 5 15Z" fill="#ff6a3a" stroke="#3a0a04" stroke-width="1.6"/><path d="M8 7 V10 M12 6 V10 M16 6 V10" stroke="#3a0a04" stroke-width="1.2"/><path d="M5 12 Q8 11 10 13" stroke="#3a0a04" stroke-width="1.2" fill="none"/></svg>';
 /* Ruhezustand: steht der Counter Punch an (Fury ≥ 10), zeigt das Ziel dauerhaft seinen finalen Schaden */
@@ -27527,6 +27719,295 @@ Object.entries({c3_feint:'False Opening', gquickjab:'Trident Jab', gshieldbash:'
 /* Prüfung beim Laden: doppelte Kartennamen (Auswahl-Karten derselben Karte, z. B. Elemental Cataclysm, ausgenommen) */
 { const m = {}; for(const k in CARDS){ const d = CARDS[k]; if(/^ecata_|^sgmel_/.test(k)) continue; (m[d.name] = m[d.name] || []).push(k); }
   const dup = Object.entries(m).filter(([n, a]) => a.length > 1); if(dup.length) console.warn('DOPPELTE KARTENNAMEN', JSON.stringify(dup)); window.C3_DUP_NAMES = dup; }
+
+/* ===== Run-Statistik am Ende des Runs (01.12.) =====
+   Alles hängt am Spielzustand (S.rs) und wird nur aus deterministisch ausgeführten Aktionen gespeist -> bei allen Koop-Mitspielern
+   und nach dem Fortsetzen (Log-Nachspielen) identisch. Zeit: Zeitstempel (a.ts) der Aktionen, vom Host beim Eintragen ins Log gesetzt. */
+const RS_GAP_MAX = 5 * 60 * 1000;                       // längere Pausen zwischen zwei Aktionen (AFK, Speichern & Beenden) zählen höchstens so viel
+const RS = {afterResume:false};
+function rsNew(a){ return {last:a && a.ts || 0, ms:0, rounds:0, fights:0, events:0, shops:0, camps:0, kN:0, kE:0, kB:0, biomes:[], h:{}}; }
+function rsH(id){ if(!S.rs) return null; return S.rs.h[id] = S.rs.h[id] || {cards:0, taken:0, falls:0, goldIn:0, goldOut:0, blows:0, blocked:0}; }
+/* Zeitstempel in jede neue Aktion (nur der Host/Solo-Client trägt ins Log ein; Gäste bekommen die Aktion samt Stempel) */
+{ const _la = logAct; logAct = function(a){ if(a && typeof a === 'object' && a.ts == null){ try { a.ts = Date.now(); if(RS.afterResume){ a.rg = 1; RS.afterResume = false; } } catch(e){} } return _la.apply(this, arguments); }; }
+{ const _cr = c3ResumeRun; c3ResumeRun = async function(){ const r = await _cr.apply(this, arguments); RS.afterResume = true; return r; }; }
+/* Run beginnt */
+{ const _sr = startRun; startRun = function(a){ const r = _sr.apply(this, arguments); S.rs = rsNew(a); rsClose(); return r; }; }
+/* Aktionen: Zeit, Karten, Gold */
+{ const _ex = execute; execute = async function(a){
+    const rs = S.rs; let g0 = null, inHand = false;
+    try {
+      if(rs && a && a.ts){ if(a.t !== 'start' && rs.last && !a.rg) rs.ms += Math.max(0, Math.min(RS_GAP_MAX, a.ts - rs.last)); rs.last = a.ts; }
+      if(rs && S.heroes){ g0 = {}; for(const id in S.heroes) g0[id] = S.heroes[id].gold || 0; }
+      if(rs && a && a.t === 'play' && a.h && S.heroes[a.h]) inHand = S.heroes[a.h].hand.some(c => c.id === a.card);
+    } catch(e){}
+    const r = await _ex.apply(this, arguments);
+    try {
+      if(S.rs === rs && rs){
+        if(g0) for(const id in g0){ const h = S.heroes && S.heroes[id]; if(!h) continue; const d = (h.gold || 0) - g0[id], o = rsH(id); if(d > 0) o.goldIn += d; else if(d < 0) o.goldOut -= d; }
+        if(inHand){ const h = S.heroes[a.h]; if(h && !h.hand.some(c => c.id === a.card)) rsH(a.h).cards++; }
+      }
+    } catch(e){}
+    return r; }; }
+/* Zähler: Kämpfe/Runden, Räume, Gegner, Schaden, Tode */
+{ const _sf = startFight; startFight = function(){ if(!PREVIEW && S.rs){ S.rs.rounds += S.round || 0; S.rs.fights++; } return _sf.apply(this, arguments); }; }
+{ const _er = enterRoom; enterRoom = function(type){ if(!PREVIEW && S.rs){ if(type === 'shop') S.rs.shops++; else if(type === 'camp') S.rs.camps++; else if(type === 'event') S.rs.events++;
+      if(S.biome && !S.rs.biomes.includes(S.biome)) S.rs.biomes.push(S.biome); }
+    return _er.apply(this, arguments); }; }
+{ const _ec = enterRoomCamp; enterRoomCamp = function(){ if(!PREVIEW && S.rs){ S.rs.camps++; if(S.event) S.rs.events--; } return _ec.apply(this, arguments); }; }   // verstecktes Lagerfeuer: zählt als Lager, nicht als Event
+{ const _ke = killEnemy; killEnemy = function(e){ const was = !!(e && e.dead), r = _ke.apply(this, arguments);
+    try { if(!PREVIEW && S.rs && e && e.dead && !was && !e.minionFlee){
+      if(e.boss) S.rs.kB++; else if(e.elite) S.rs.kE++; else S.rs.kN++;
+      if(S.actor && S.actor.hero) rsH(S.actor.id).blows++; } } catch(x){}
+    return r; }; }
+{ const _kh = krHp; krHp = function(t, before){ try { if(!PREVIEW && S.rs && t && t.hero && before > t.hp) rsH(t.id).taken += before - t.hp; } catch(x){} return _kh.apply(this, arguments); }; }   // alle HP-Verluste laufen über krHp (Angriffe, DoT, Selbstschaden)
+function rsTaken(h, v){ try { if(!PREVIEW && S.rs && h && h.hero && v > 0) rsH(h.id).taken += v; } catch(x){} }   // von evHurt (Event-Schaden) aufgerufen
+{ const _ha = histAdd; histAdd = function(u, kind, n){ try { if(kind === 'absorbed' && n > 0 && !PREVIEW && S.rs && u && u.hero) rsH(u.id).blocked += n; } catch(x){} return _ha.apply(this, arguments); }; }   // vom Block abgefangener Schaden
+{ const _hd = checkHeroDeaths; checkHeroDeaths = function(){ let before = null;
+    try { if(!PREVIEW && S.rs){ before = {}; heroList().forEach(h => before[h.id] = !!h.dead); } } catch(x){}
+    const r = _hd.apply(this, arguments);
+    try { if(before) heroList().forEach(h => { if(h.dead && !before[h.id]) rsH(h.id).falls++; }); } catch(x){}
+    return r; }; }
+
+/* ---------- Anzeige ---------- */
+const rsFmtTime = ms => { const s = Math.round(ms / 1000), h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), p = n => String(n).padStart(2, '0'); return h ? `${h}:${p(m)}:${p(s % 60)}` : `${m}:${p(s % 60)}`; };
+const rsNum = n => (n || 0).toLocaleString('en-US');
+function rsClose(){ const el = document.getElementById('rsScreen'); if(el) el.remove(); }
+const RS_DOT = /^(poison|burn|bleed|scorch|toxin|radiance|benedBurn)$/i;   // DoT-Stapel (Offense), Rest der Debuffs zählt zu Support
+const rsDots = det => Object.entries(det || {}).reduce((t, [k, n]) => t + (RS_DOT.test(k) ? n : 0), 0);
+function rsData(){
+  const rs = S.rs, run = (S.stats && S.stats.run) || {};
+  const heroes = (S.party || []).map(id => S.heroes[id]).filter(Boolean).map(h => {
+    const o = run[h.id] || {}, d = o.det || {}, dd = d.dmg || {}, hl = d.heal || {}, ex = (rs.h[h.id]) || {};
+    return {h, v:{dmg:o.dmg || 0, hp:dd.hp || 0, shield:dd.shield || 0, direct:dd.direct || 0, dot:dd.dot || 0, thorns:dd.thorns || 0, taken:ex.taken || 0,
+      heal:o.heal || 0, healSelf:hl.self || 0, healTeam:hl.others || 0, block:o.block || 0, blockSelf:((d.block || {}).self) || 0, blockOth:((d.block || {}).others) || 0, blocked:ex.blocked || 0, debuff:Math.max(0, (o.debuff || 0) - rsDots(d.debuff)), dots:rsDots(d.debuff), buff:o.buff || 0, cards:ex.cards || 0, blows:ex.blows || 0,
+      goldIn:ex.goldIn || 0, goldOut:ex.goldOut || 0, falls:ex.falls || 0, deck:h.deck.length, gems:(h.gems || []).length}};
+  });
+  return {rs, heroes, rounds:rs.rounds + (S.round || 0)};
+}
+const RS_GROUPS = [   // Gruppe: [Name, Farbe, Symbol, Zeilen]; Zeile: [Schlüssel, Beschriftung, Unterzeile?, Krone?]
+  ['Offense', '#ff7a6e', '<path d="M3 17 L15 5 M12 3 H17 V8 M3 17 L6 18 L5 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
+    [['dmg', 'Damage dealt', 0, 1], ['hp', 'against HP', 1], ['shield', 'against Block', 1], ['direct', 'direct', 1], ['dot', 'indirect (Poison, Burn, …)', 1], ['thorns', 'Thorns', 1], ['blows', 'Kills', 1, 1], ['dots', 'DoTs applied', 0, 1]]],
+  ['Defense', '#7fb8ff', '<path d="M10 2 L17 5 V10 C17 14 14 17 10 18 C6 17 3 14 3 10 V5 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+    [['taken', 'Damage taken', 0, 0], ['blocked', 'Damage blocked', 1], ['block', 'Block gained', 0, 1], ['blockSelf', 'on self', 1], ['blockOth', 'on others', 1], ['falls', 'Times fallen', 0, 0]]],
+  ['Support', '#7cd47c', '<path d="M10 17 C3 12 3 6 6.5 5 C8.5 4.5 10 6 10 7 C10 6 11.5 4.5 13.5 5 C17 6 17 12 10 17 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
+    [['heal', 'Healing', 0, 1], ['healSelf', 'on self', 1], ['healTeam', 'on team', 1], ['buff', 'Buffs given', 0, 1], ['debuff', 'Debuffs applied', 0, 1]]],
+  ['Other', '#b9a77f', '<circle cx="10" cy="10" r="6" stroke="currentColor" stroke-width="2" fill="none"/><circle cx="10" cy="10" r="1.6" fill="currentColor"/>',
+    [['cards', 'Cards played', 0, 1], ['goldIn', 'Gold earned', 0, 1], ['goldOut', 'Gold spent', 0, 0], ['deck', 'Deck size', 0, 0]]]];
+const RS_ROWS = RS_GROUPS.flatMap(g => g[3]);
+const RS_CROWN = '<svg class="rs-crown" viewBox="0 0 20 14" width="15" height="11"><path d="M1 12 L2 3 L6.5 8 L10 1 L13.5 8 L18 3 L19 12 Z" fill="#ffd24a" stroke="#6a4208" stroke-width="1.2" stroke-linejoin="round"/><path d="M3 10.5 H17" stroke="#fff3b0" stroke-width="1"/></svg>';
+function rsShow(won){
+  if(!S.rs || FASTFWD || PREVIEW) return;
+  rsClose();
+  const D = rsData(), rs = D.rs, n = D.heroes.length;
+  const stage = document.getElementById('stage') || document.body;
+  const el = document.createElement('div'); el.id = 'rsScreen'; el.className = won ? 'won' : 'lost';
+  const nb = Math.floor(S.room / BIOME_ROOMS);
+  const sub = won ? (nb >= RUN_BIOMES ? 'All bosses have fallen. The dungeon is cleared!' : `The heroes leave the abyss after ${nb} biome${nb === 1 ? '' : 's'}.`) : `All heroes have fallen in room ${S.room} of ${ROOMS_PER_RUN}.`;
+  const kills = rs.kN + rs.kE + rs.kB;
+  const tiles = [['Run time', rsFmtTime(rs.ms), ''], ['Rooms', `${S.room}<small>/${ROOMS_PER_RUN}</small>`, `${rs.fights} fights`], ['Rounds', rsNum(D.rounds), ''],
+    ['Enemies slain', rsNum(kills), `${rs.kN} normal, ${rs.kE} elite, ${rs.kB} boss`], ['Events', rs.events, ''], ['Shops', rs.shops, ''], ['Campfires', rs.camps, ''],
+    ['Biomes', rs.biomes.length || 1, `<span class="rs-dots">${(rs.biomes.length ? rs.biomes : [S.biome]).map(k => `<i title="${(BIOMES[k] && BIOMES[k].name || k).replace(/"/g, '')}" style="background:${BIOMES[k] && BIOMES[k].color || '#999'};box-shadow:0 0 6px ${BIOMES[k] && BIOMES[k].glow || '#999'}"></i>`).join('')}</span>`]];
+  const best = {}; for(const [k, , , crown] of RS_ROWS){ if(!crown || n < 2) continue; const m = Math.max(...D.heroes.map(x => x.v[k])); if(m > 0) best[k] = m; }
+  const col = D.heroes.map(({h, v}) => { const sp = h.spec && specOf(h.id, h.spec), c = sp && sp.color || '#cbbfd8';
+    return `<div class="rs-hero${h.dead ? ' dead' : ''}" style="--c:${c}"><div class="rs-hh"><span class="rs-pic">${heroPortrait(h.id, 44, true)}</span><b>${heroLabel(h.id)}</b><i>${h.dead ? 'fallen' : `${h.hp}/${h.maxHp} HP`}</i></div>
+      ${RS_GROUPS.map(([gn, gc, gi, gr]) => `<div class="rs-grp" style="--g:${gc}"><div class="rs-gh"><svg viewBox="0 0 20 20" width="13" height="13">${gi}</svg>${gn}</div>${gr.map(([k, name, sub1]) => { const val = v[k];   // Run-Ende: alle Zeilen immer zeigen (auch 0)
+        return `<div class="rs-row${sub1 ? ' sub' : ''}${best[k] && val === best[k] ? ' top' : ''}"><span>${name}</span><b>${rsNum(val)}${best[k] && val === best[k] ? RS_CROWN : ''}</b></div>`; }).join('')}</div>`).join('')}</div>`; }).join('');
+  el.innerHTML = `<div class="rs-box"><div class="rs-head"><h1>${won ? 'Victory' : 'Defeat'}</h1><p>${sub}</p></div>
+    <div class="rs-tiles">${tiles.map(([t, v, s]) => `<div class="rs-tile"><em>${t}</em><b>${v}</b><small>${s}</small></div>`).join('')}</div>
+    <div class="rs-heroes n${n}">${col}</div>
+    <button class="mbtn b-pri rs-go" id="rsGo">Continue</button></div>`;
+  stage.appendChild(el);
+  el.querySelector('#rsGo').onclick = () => { el.classList.add('out'); setTimeout(rsClose, 260); };
+  { const bx = el.querySelector('.rs-box'), k = Math.min(1, 704 / bx.offsetHeight); if(k < 1) bx.style.transform = `scale(${k.toFixed(3)})`; }   // passt immer auf die 720er Bühne
+  requestAnimationFrame(() => el.classList.add('on'));
+}
+/* nach den Sieg-/Niederlage-Animationen */
+{ const _rw = runWon; runWon = function(){ const r = _rw.apply(this, arguments);
+    if(!FASTFWD && !PREVIEW && !C3SV.resuming) setTimeout(() => { if(S.phase === 'won') rsShow(true); }, FASTFWD ? 0 : 2300 * GX_FX_SLOW); return r; }; }
+{ const _df = defeat; defeat = function(){ const fxStart = !FASTFWD && !_df._fx && !defeat._fx, r = _df.apply(this, arguments);
+    if(!fxStart && !FASTFWD && !PREVIEW && !C3SV.resuming && S.phase === 'lost') rsShow(false); return r; }; }
+{ const _hov = hideOverlay; hideOverlay = function(){ rsClose(); return _hov.apply(this, arguments); }; }
+
+/* === Prismatic: geheime Edelstein-Seltenheit (Stufe 6, nur per Verschmelzen) === */
+/* ================== Prismatic – Edelstein-Bilder ==================
+   Gleiche Form wie gemSVG()/gxGemShape(), aber regenbogenfarbene Facetten (wandernd) + Funkeln.
+   Typfarbe bleibt in der Tafel-Facette erkennbar. Eigenständig, 1:1 nach ev2/c30 übertragbar. */
+const PRISM_RAINBOW = ['#ff6b7a','#ffb35a','#ffe96a','#7dffa0','#5ad8ff','#8f9bff','#e57bff','#ff6b7a'];
+let PRISM_UID = 0;
+function prismDefs(id, dur = 3){
+  const st = PRISM_RAINBOW.map((c, i) => `<stop offset="${(i / (PRISM_RAINBOW.length - 1) * 100).toFixed(1)}%" stop-color="${c}"/>`).join('');
+  return `<defs><linearGradient id="${id}r" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="24" y2="24" spreadMethod="repeat">${st}
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="24 24" dur="${dur}s" repeatCount="indefinite"/></linearGradient>
+    <linearGradient id="${id}s" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="40" y2="0" spreadMethod="repeat">${st}
+      <animateTransform attributeName="gradientTransform" type="translate" from="0 0" to="-40 40" dur="${dur * 1.6}s" repeatCount="indefinite"/></linearGradient></defs>`;
+}
+const PRISM_SPARK = (x, y, r, begin) => `<path d="M${x} ${y - r} L${x + r * .28} ${y - r * .28} L${x + r} ${y} L${x + r * .28} ${y + r * .28} L${x} ${y + r} L${x - r * .28} ${y + r * .28} L${x - r} ${y} L${x - r * .28} ${y - r * .28}Z" fill="#fff" opacity="0">
+    <animate attributeName="opacity" values="0;0;1;0;0" keyTimes="0;.55;.7;.85;1" dur="4.08s" begin="${begin}s" repeatCount="indefinite"/></path>`;
+// Ersatz für gemSVG(g, size) bei g.tier === 6. typeCol = GEM_TYPES[g.type].color
+function prismGemSVG(typeCol, size = 16, fleeting = false){
+  const id = 'pz' + (++PRISM_UID), small = size <= 20, R = `url(#${id}r)`;
+  const sw = small ? 3.5 : 2.5;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" class="prismgem${fleeting ? ' fleetgem' : ''}" style="overflow:visible">${prismDefs(id)}
+    <path d="M7 15 L14 6 H26 L33 15 L20 35Z" fill="${typeCol}"${fleeting ? ' fill-opacity=".75"' : ''}/>
+    <polygon points="7,15 14,6 17,15" fill="${R}" opacity=".7"/><polygon points="14,6 26,6 23,15 17,15" fill="${R}" opacity=".32"/>
+    <polygon points="26,6 33,15 23,15" fill="${R}" opacity=".6"/><polygon points="7,15 17,15 20,35" fill="${R}" opacity=".62"/>
+    <polygon points="17,15 23,15 20,35" fill="${R}" opacity=".5"/><polygon points="23,15 33,15 20,35" fill="${R}" opacity=".7"/>
+    <polygon points="23,15 33,15 20,35" fill="#000" opacity=".22"/><polygon points="7,15 14,6 17,15" fill="#fff" opacity=".35"/>
+    <path d="M7 15 H33 M14 6 L17 15 L20 35 L23 15 L26 6" stroke="rgba(255,255,255,.55)" stroke-width="1.1" fill="none"/>
+    <path d="M7 15 L14 6 H26 L33 15 L20 35Z" fill="none" stroke="#14101a" stroke-width="${sw + 1.6}" stroke-linejoin="round"/>
+    <path d="M7 15 L14 6 H26 L33 15 L20 35Z" fill="none" stroke="url(#${id}s)" stroke-width="${sw}" stroke-linejoin="round"${fleeting ? ' stroke-dasharray="4 2.5"' : ''}/>
+    ${small ? '' : `<path d="M15.5 9 L18.5 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".9"/>` + PRISM_SPARK(31, 6, 4.2, 0) + PRISM_SPARK(10, 24, 3, 1.1) + PRISM_SPARK(27, 27, 2.6, 1.8)}</svg>`;
+}
+// Ersatz für gxGemShape(col, size) in der Verschmelz-Animation
+function prismGemShape(size){
+  const id = 'pz' + (++PRISM_UID), R = `url(#${id}r)`;
+  return `<svg width="${size}" height="${size}" viewBox="0 0 40 40" style="overflow:visible">${prismDefs(id, 2.4)}
+    <polygon points="12,6 28,6 36,15 20,36 4,15" fill="${R}" stroke="#14101a" stroke-width="1.6" stroke-linejoin="round"/>
+    <polygon points="12,6 28,6 24,15 16,15" fill="#fff" opacity=".45"/><polygon points="4,15 16,15 20,36" fill="#000" opacity=".14"/><polygon points="36,15 24,15 20,36" fill="#000" opacity=".26"/>
+    <polygon points="16,15 24,15 20,36" fill="#fff" opacity=".14"/><path d="M14 9 L18 9" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".85"/>
+    ${PRISM_SPARK(32, 6, 4.5, 0) + PRISM_SPARK(8, 22, 3, 1.2)}</svg>`;
+}
+
+/* ---- Daten ---- */
+const PRISM_TYPES = ['damage','protection','poison','burn','ice','lightning','holygem','aegisgem','bleedgem','glorygem','countergem','goldgem','fencegem','shadowgem','toxingem','pyregem','glaciergem','flowgem','riftgem','debtgem','collectgem','linkgem','etchgem','wardgem','corruptgem','claritygem','puritygem','dreamgem','lullgem','depthgem','naturegem','dawngem','harmonygem','cuts'];
+PRISM_TYPES.forEach(k => { if(GEM_TYPES[k]) GEM_TYPES[k].prism = true; });
+RARITY.prismatic = {name:'Prismatic', color:'#f4f0ff', chance:0};      // absichtlich nicht in RARITY_ORDER: wird nie gewürfelt
+PRICES.prismatic = 250;
+{ const _cf = GEM_TYPES.cuts.fx; GEM_TYPES.cuts.fx = t => t >= 6 ? 'Card triggers 3 times, Vanish' : _cf(t); }   // Prismatic: wie Legendary, aber ohne +1 Kosten
+const prismPool = () => GEM_ORDER.filter(t => gemFits(t, 6));          // allgemeine Edelsteine, die Prismatic können
+function prismRandomGem(){ const type = pick(prismPool()); return {id:uid++, type, tier:6, fleeting:false}; }   // Golem-Herz
+function prismFuseType(gs, nt2){                                       // 3 gleiche → gleicher Typ eine Stufe höher (wenn möglich), sonst zufälliger Typ der Stufe
+  const t0 = gs[0].type;
+  if(gs.every(g => g.type === t0) && gemFits(t0, nt2)) return t0;
+  return pick(GEM_ORDER.filter(t => gemFits(t, nt2)));
+}
+const prismRarHTML = g => g && !g.rune && g.tier >= 6 ? '<span class="pz-txt">Prismatic</span>' : RARITY[gemRarity(g)].name;
+
+/* ---- Bilder + Texte ---- */
+{ const _gs = gemSVG; gemSVG = function(g, size = 16){ return g && !g.rune && g.tier >= 6 && GEM_TYPES[g.type] ? prismGemSVG(GEM_TYPES[g.type].color, size, g.fleeting) : _gs(g, size); }; }
+{ const _gt = gemTileHTML; gemTileHTML = function(g, extra = ''){ const h = _gt(g, extra); if(!g || g.rune || g.tier < 6) return h;
+  return h.replace('<div class="gemtile ', '<div class="gemtile prism ').replace('class="gt-r"', 'class="gt-r pz-txt"').replace('class="gt-name"', 'class="gt-name pz-txt soft"'); }; }
+{ const _xt = gxTile; gxTile = function(g, cls, isNew){ const h = _xt(g, cls, isNew); if(!g || g.rune || g.tier < 6) return h;
+  return h.replace('<div class="gxt ', '<div class="gxt prism ').replace(/^<div [^>]*?>/, m => m.slice(0, -1) + ` data-pz="${g.type}"${g.fleeting ? ' data-pzf="1"' : ''}>`)
+    .replace('<b>', '<b class="pz-txt soft">').replace('<small>Prismatic</small>', '<small class="pz-txt">Prismatic</small>'); }; }
+{ const _st = showTip, _ht = hideTip;                                  // Tooltip für Prismatic-Edelsteine (Regenbogenrahmen)
+  showTip = function(el){ tipEl.classList.remove('prism'); _st(el); const ty = el.dataset && el.dataset.pz; if(!ty || !GEM_TYPES[ty]) return;
+    const T = GEM_TYPES[ty]; let fx = el.dataset.tip || ''; const m = fx.match(/^Prismatic [^:]*Gem: /); if(m) fx = fx.slice(m[0].length);
+    tipEl.innerHTML = `<div class="pz-tip"><span class="pz-r pz-txt">Prismatic Gem</span><span class="pz-n pz-txt soft">${el.dataset.pzf ? 'Fleeting ' : ''}${T.adj} ${T.name} Gem</span><div class="pz-fx">${fx}</div><div class="pz-flav">Beyond Legendary. Light bends around it.</div></div>`;
+    tipEl.classList.add('prism');
+    const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect(); let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8; if(y < 6) y = r.bottom + 8;
+    y = Math.max(6, Math.min(innerHeight - t.height - 6, y)); x = Math.max(6, Math.min(innerWidth - t.width - 6, x)); tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px'; };
+  hideTip = function(){ _ht(); tipEl.classList.remove('prism'); }; }
+{ const _ff = gxFuseFx; gxFuseFx = function(from, ng){ _ff(from, ng); if(!ng || ng.rune || ng.tier < 6 || FASTFWD) return;   // Ergebnis-Animation: Regenbogen statt Seltenheitsfarbe
+  const all = document.querySelectorAll('.gxfx'), fx = all[all.length - 1]; if(!fx) return; fx.classList.add('prism');
+  const sv = fx.querySelector('.gxfx-new svg'); if(sv) sv.outerHTML = prismGemShape(+sv.getAttribute('width') || 64);
+  const sm = fx.querySelector('.gxfx-lbl small'); if(sm){ sm.removeAttribute('style'); sm.classList.add('pz-txt'); } }; }
+{ const _rg = renderGemScreen; renderGemScreen = function(){ _rg.apply(this, arguments);   // Fuse-Reiter: Prismatic kann nicht weiter verschmolzen werden
+  if(gsMode !== 'fuse') return; const h = S.heroes[gsHero], fv = document.querySelector('#gsFuseView'); if(!h || !fv) return;
+  const pz = sortGems(h.gems.filter(g => !g.rune && g.tier >= 6)); if(!pz.length) return;
+  fv.insertAdjacentHTML('beforeend', `<div class="gxf short"><div class="gxf-h"><b class="pz-txt">Prismatic</b><span class="gxf-n">Cannot be fused further</span></div><div class="gxf-row">${pz.map(g => gxTile(g, 'dim', false)).join('')}</div></div>`); }; }
+// Prismatic-Karte: Karte mit gesockeltem Prismatic-Edelstein bekommt Regenbogenrahmen, Schimmer, Glitzer und Regenbogen-Namen (nur CSS-Animationen)
+{ const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);
+  try { if(c && (c.gems || []).some(g => g && !g.rune && g.tier >= 6)){
+      el.classList.add('prismcard');
+      const n = el.querySelector('.cname'); if(n) n.classList.add('pz-txt');
+      el.insertAdjacentHTML('afterbegin', '<div class="pzc-fx"><i class="pzc-fr"><b></b></i><i class="pzc-sw"></i><i class="pzc-gl"></i></div>');
+  } } catch(e){}
+  return el; }; }
+
+/* === ERSTER GEGNERZUG: normale Gegner (kein Elite/Boss) wählen mit 60 % eine klassentypische Aktion aus ihrem EIGENEN Pool (e.moves), sonst wie bisher === */
+const OPEN_CHANCE = 0.6;
+const OPEN_DEB = ['poison','burn','weak','vulnerable','brittle','hex','ice','mark','drained','dream','owed'];
+const OPEN_BUF = ['block','blockAllies','protect','strength','rallyStr','bulwark','aegis','healSelf'];
+const OPEN_TYPE = {
+  tank:     m => !m.dmg && (m.blockAllies || m.protect || m.taunt || m.block),
+  summoner: m => !!m.summon,
+  assassin: m => m.atk === 'back',
+  berserker:m => m.atk === 'front',
+  mage:     m => ['aoe', 'splash'].includes(m.atk),
+  warlock:  m => OPEN_DEB.some(k => m[k]),
+  archer:   m => m.atk === 'pierce',
+  healer:   m => !!(m.healLow || m.healAllies || m.cleanse || m.cleanseHalf),   // moveOK lässt sie nur zu, wenn ein Verbündeter verletzt/verflucht ist
+};
+function openCands(e){
+  const ok = (e.moves || []).filter(m => moveOK(e, m)), f = OPEN_TYPE[e.ecls];
+  if(!f) return [];
+  let c = ok.filter(f);
+  if(e.ecls === 'summoner' && !c.length) c = ok.filter(m => !m.dmg && (OPEN_BUF.some(k => m[k]) || OPEN_DEB.some(k => m[k])));   // kein Platz/Beschwören nicht möglich: Buff oder Debuff
+  if(e.ecls === 'healer' && !c.length) c = ok.filter(m => !m.dmg && OPEN_BUF.some(k => m[k]));                                 // bei vollen HP: Buffs/Schilde
+  if(e.ecls === 'healer' && !c.length) c = ok.filter(m => m.dmg);                                                              // sonst Angriff
+  return c;
+}
+{ const _ri0 = rollIntent;
+  rollIntent = function(e){
+    let saved = null;
+    try {
+      if(e && !e.boss && !e.elite && !e.turn && S.round === 0 && e.moves && e.moves.length && e.ai === moveAI && OPEN_TYPE[e.ecls]){
+        const r = rng();
+        if(r < OPEN_CHANCE){ const c = openCands(e); if(c.length){ saved = e.moves; e.moves = c; e._openFirst = true; } }
+      }
+    } catch(x){}
+    try { return _ri0.apply(this, arguments); } finally { if(saved) e.moves = saved; }
+  };
+}
+
+/* ---------- Celestial: Wrath +50 % Schaden, Astral Benediction als wachsender Prozent-Brand ---------- */
+const CEL_WRATH_MUL = 1.5;
+const celWrathOn = h => !!(h && h.hero && h.spec === 'celestial' && m2Wrath(h) && !h.dead);
+const celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? Math.round(v * CEL_WRATH_MUL) : v;       // nur feste Werte, nie Prozent-von-Max-HP
+const celBBNow = q => q.pct * (1 + Math.floor(q.ticks / 2));                                  // X, X, 2X, 2X, 3X, 3X …
+SVG.benedBurnIcon = `<svg width="18" height="18" viewBox="0 0 54 54">${MA.halo('#ffd24a', false, 17)}${MA.flame(27, 34, 1.05, '#fff3c0', '#ffffff')}</svg>`;
+STATUS.benedBurn = {icon:'benedBurnIcon', show:n => n + '%', tip:(n, u) => { const q = u.m2bb || {pct:n, ticks:0}; return `Benediction Burn: takes ${n}% of its max HP at the start of its turn (Radiant Burn), and the percentage grows by ${q.pct}% every 2nd turn. Lasts until the end of the fight.`; }};
+STATUS_LABEL.benedBurn = 'Benediction Burn'; STATUS_CLS.benedBurn = 'crit-f';
+DEBUFF_SET.add('benedBurn'); DBF_COL.benedBurn = '#ffd76a'; DBF_FX.benedBurn = DBF_FX.radiance;
+{ const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){ if(n === 'dbf' && o && o.k === 'benedBurn') o = {...o, k:'radiance'}; return _sfx.call(this, n, o); }; }
+GLOSS_STATUS.push(['benedBurnIcon', 'Benediction Burn', 'Radiant Burn that deals a percentage of the enemy\'s max HP each enemy turn and grows every 2nd turn. Playing it again adds to it. Lasts until the end of the fight.']);
+KW_TERMS['Benediction Burn'] = ['Benediction Burn'];
+/* Wrath: Astral Benediction wird zum Brand auf einem Gegner */
+{ const _sh = m2StatsHook; m2StatsHook = function(c, s, d){
+    const r = _sh.apply(this, arguments);
+    try { if(s.ax && s.ax.bened && d.char === 'mage' && S && S.heroes && inCombat()){ const h = m2Mage(c); if(celWrathOn(h) && h.m2 && h.m2.wrath){ s.wrathConv = true; s.ax = {...s.ax, needT:1, benedWrath:1}; } } } catch(e){}
+    return r; }; }
+CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
+  ? [`<b class="buffline">Until the end of the fight:</b> Benediction Burn deals <b>${x.bened}%</b> of the enemy's max HP each enemy turn, <b>+${x.bened}%</b> every 2nd turn.`]
+  : [`<b class="buffline">Until the end of the fight:</b> heal it <b>${x.bened}%</b> max HP each turn; every 2nd heal-over-time tick on it <b>+${x.bened}%</b>. Reaching full HP: its next attack <b>+${x.bened > 5 ? 8 : 5}</b> damage.`];
+{ const _mk = m2Keywords; m2Keywords = function(c, s, d, add){
+    const x = s.ax || {}, wr = s.wrathConv && x.benedWrath;
+    return _mk.call(this, c, s, d, wr ? n => { if(n !== 'Heal over Time') add(n); } : add), wr && add('Benediction Burn'); }; }
+{ const _mp = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
+    const ax = s.ax, X = ax && ax.benedWrath ? ax.bened : 0;
+    if(!X) return _mp.apply(this, arguments);
+    s.ax = {...ax, bened:0}; let r;
+    try { r = await _mp.apply(this, arguments); } finally { s.ax = ax; }
+    const e = target && !target.hero && !target.dead ? target : (alive()[0] || null);
+    if(e && !h.dead){
+      const q = e.m2bb = e.m2bb || {pct:0, ticks:0, by:h.id}; q.pct += X; q.by = h.id;
+      e.status.benedBurn = celBBNow(q); if(!PREVIEW){ floatText(e, 'Benediction Burn', 'crit-f'); try { gxDebuff(e, 'benedBurn'); } catch(er){} } updateUnit(e);
+      histNote(`Benediction Burn on ${e.name}: ${celBBNow(e.m2bb)}% max HP per enemy turn`);
+    }
+    return r; }; }
+/* Gegnerzug: Tick = Prozent der Max-HP, danach wächst er alle 2 Ticks (loseHP: Intangible, Aegis, Boss-Ketten wie bei jedem DoT) */
+{ const _et = m2EnemyTick; m2EnemyTick = function(e){
+    S._dotSrc = 'Radiant Burn'; let dd; try { dd = _et.apply(this, arguments); } finally { S._dotSrc = null; }
+    if(dd) return true;
+    const q = e.m2bb; if(!q || e.dead || e.hp <= 0) return e.hp <= 0;
+    const v = Math.max(1, Math.round(e.maxHp * celBBNow(q) / 100)), by = S.heroes[q.by];
+    q.ticks++; e.status.benedBurn = celBBNow(q); updateUnit(e);
+    S.actor = by || null; S.dotTick = true; S._dotSrc = 'Benediction Burn'; try { loseHP(e, v, 'crit-f'); } finally { S.dotTick = false; S._dotSrc = null; S.actor = null; }
+    return e.hp <= 0; }; }
+
+/* Wrath: umgewandelte Heilkarten zielen auf Gegner – „Any hero“ nicht mehr anzeigen (01.12.) */
+{ const _cdW = cardDesc; cardDesc = function(c){ let out = _cdW.apply(this, arguments);
+    try { if(c && stats(c).wrathConv) out = out.replace(/<span class="tgt">Any hero<\/span>/, ''); } catch(e){}
+    return out; }; }
+
+/* Heldenwahl: Link "Cards in Glossary" öffnet das Glossar auf den Karten der gewählten Subklasse */
+document.addEventListener('click', ev => {
+  const b = ev.target.closest && ev.target.closest('#heroSelect .hs-gloss'); if(!b) return;
+  ev.stopPropagation(); ev.preventDefault();
+  const k = b.dataset.gl; if(!k) return;
+  showGlossary('cards', k); setViewBack(null);   // Esc/Close führt direkt zurück zur Heldenwahl
+}, true);
 
 </script>
 </body>
