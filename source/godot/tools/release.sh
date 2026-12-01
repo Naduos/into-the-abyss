@@ -50,7 +50,7 @@ ENG=$(grep -o 'APP_ENGINE := "[^"]*"' boot/boot.gd | cut -d'"' -f2)   # neue exe
 SHA=$(sha256sum "$OUT/game-$V.pck" | cut -d' ' -f1)
 # Prüfsummen der Programmdateien: Das Spiel tauscht exe/DLL selbst aus, wenn sie abweichen (ui/web.gd)
 if [ $FULL = 1 ]; then
-  FILES="{\"IntoTheAbyss.exe\": \"$(sha256sum "$OUT/IntoTheAbyss.exe" | cut -d' ' -f1)\", \"godot_wry.dll\": \"$(sha256sum "$OUT/godot_wry.dll" | cut -d' ' -f1)\"}"
+  FILES="{\"IntoTheAbyss.exe\": \"$(sha256sum "$OUT/IntoTheAbyss.exe" | cut -d' ' -f1)\", \"godot_wry.dll\": \"$(sha256sum "$OUT/godot_wry.dll" | cut -d' ' -f1)\", \"IntoTheAbyss.pck\": \"$(sha256sum "$OUT/IntoTheAbyss.pck" | cut -d' ' -f1)\"}"   # 01.12.: Grund-pck mit austauschen (Startbildschirm zeigt sonst alte Build-Nummer)
 else
   FILES=$(python3 -c "import json;print(json.dumps(json.load(open('$CLONE/updates/latest.json')).get('files', {})))" 2>/dev/null || echo '{}')
 fi
