@@ -4,9 +4,10 @@
   python3 tools/fn.py uses NAME   -> alle Stellen (Zeile: gekürzter Text), max. 60
   python3 tools/fn.py card KEY    -> Karteneintrag (key:{...}) bzw. CARDS-Eintrag
   python3 tools/fn.py lines A B   -> Zeilen A..B (max. 200)
-Datei: into-the-abyss.html (oder Umgebungsvariable GAME=Pfad)."""
+Datei: $GAME, sonst /home/claude/src/game.html (Build von dev), sonst into-the-abyss.html."""
 import os, re, sys
-P = os.environ.get('GAME', os.path.join(os.path.dirname(__file__), '..', 'into-the-abyss.html'))
+_C = [os.environ.get('GAME', ''), '/home/claude/src/game.html', os.path.join(os.path.dirname(__file__), '..', 'into-the-abyss.html')]
+P = next((c for c in _C if c and os.path.exists(c)), _C[-1])
 L = open(P, encoding='utf8').read().split('\n')
 def block(i, maxl=160):
     depth, out, started = 0, [], False

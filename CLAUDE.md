@@ -1,14 +1,17 @@
 # Into the Abyss – Arbeitsgrundlage für Claude (kurz halten!)
 
 Koop-Roguelike-Deckbuilder (1–4 Spieler, rundenbasiert). Spielsprache **Englisch**, Arbeitssprache mit dem Nutzer **Deutsch**.
-Die **HTML ist die einzige Quelle** (`into-the-abyss.html`, ~3 MB, ein Skriptblock mit ~26 000 Zeilen). Die exe (Godot + WebView2) zeigt sie 1:1; `source/godot/core` und `ui/main.gd` sind nur Ersatz und werden nicht mehr gepflegt.
+**Quellcode = Zweig `dev`** (`ev2/` mit Patch-Skripten und Modulen, `c30/` für neue Teile, `tools/`, `tests/`). Daraus baut `tools/build.sh` die Spieldatei `/home/claude/src/game.html` (= `into-the-abyss.html` auf `main`), Anleitung in `BUILD.md`.
+- **Nie die gebaute HTML von Hand ändern** – beim nächsten Build ist es weg. Änderungen in die passende Datei in `ev2/` (neue Logik meist als Modul in `ev2/c30/`, eingehängt in `c30.py`), dann bauen.
+- Nach jeder Arbeit auf `dev` committen und pushen (Sicherung). `main` bekommt nur Releases.
+- Die exe (Godot + WebView2) zeigt die HTML 1:1; der alte native Godot-Nachbau wird nicht mehr gepflegt.
 
 ## Tokens sparen (Pflicht für alle Agenten)
-- Die HTML **nie ganz lesen**. Code finden mit `python3 tools/fn.py def|uses|card|lines …` oder `grep -n` mit kurzem Kontext.
+- Die gebaute HTML (~3 MB) und große Module **nie ganz lesen**. Code finden mit `python3 tools/fn.py def|uses|card|lines …` oder `grep -n` mit kurzem Kontext.
 - Viele Funktionen werden später **umhüllt** (`const _x = f; f = function(){…}`) – `fn.py def` zeigt alle Fassungen, die letzte gilt.
 - Lange Ausgaben (Tests, Sims) in Dateien schreiben, nur Zusammenfassung zurückgeben.
 - Berichte an den Hauptchat: höchstens ~15 Zeilen, Fakten + Dateipfade, keine Nacherzählung.
-- Projekt-Doks liegen im claude.ai-Projekt (`into-the-abyss/…`). Den Änderungsverlauf `into-the-abyss/changelog.md` nie ganz lesen, nur mit `project_search` gezielt suchen.
+- Projekt-Doks liegen im claude.ai-Projekt (`into-the-abyss/…`). Den Änderungsverlauf (`arbeitsregeln-und-stand.md`, ~150 KB) nie ganz lesen, nur mit `project_search` gezielt suchen.
 
 ## Agenten
 Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.claude/agents/` geben:
@@ -39,7 +42,7 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 - Knockout Champion nicht ändern, bis der Nutzer den Umbau ansagt.
 
 **Gegner/Events**
-15. Gegner geändert → Projekt-Dok `into-the-abyss/gegnerliste.md` neu erzeugen (Generator `into-the-abyss/tools/gegnerliste.py`). Event geändert → `into-the-abyss/events-uebersicht.md` sofort anpassen.
+15. Gegner geändert → Projekt-Dok `into-the-abyss/gegnerliste.md` neu erzeugen (Generator `tools/gegnerliste.py`). Event geändert → `into-the-abyss/events-uebersicht.md` sofort anpassen.
 16. Jedes Event: Startbildschirm mit Szenenbild, Geschichte (2 Absätze), Optionen als bebilderte Karten. HP-Verlust-Text: „Take damage equal to X% of your max HP“.
 17. Abstimmungen: der Host darf keine Stimme überspringen.
 
@@ -49,4 +52,4 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 20. Projekt-Sync (claude.ai-Projekt) macht Claude selbst: erst `project_read`, dann `project_write`.
 
 ## Werkzeuge
-Im Repo: `tools/fn.py` (Code nachschlagen), Release `source/godot/tools/release.sh`. Im Projekt: `into-the-abyss/tools/sim.js` + `sim_bot.js` + `analyze.py` (Balance-Sim), `gegnerliste.py`.
+Auf `dev`: `tools/fn.py` (Code nachschlagen, sucht in der gebauten HTML), `tools/build.sh`, `tools/sim.js` + `sim_bot.js` (Balance-Sim), `tools/gegnerliste.py`, Tests in `tests/`. Release: `source/godot/tools/release.sh` auf `main`.
