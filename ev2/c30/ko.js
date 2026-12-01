@@ -58,7 +58,7 @@ delete CARDS.knockout.draw;
   sp.starter = ['ironjaw', 'grit', 'provoke', 'provoke', 'mouthguard', 'mouthguard', 'ko_gloves', 'ko_standing', 'ko_again', 'handwraps', 'knockout'];
   sp.desc = 'No Attack cards: he soaks up hits, builds Fury, Power and Guard – and at 10 Fury his Counter Punch hits the enemy with the most HP. Fragile at first, he grows with every punch.';
   sp.passiveName = 'Counter Punch';
-  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP + 10% of the target\'s Max HP, against the enemy with the most HP. Fury above 10 is kept.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch hit and every kill gives +1 Max HP permanently.'; }
+  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP + 10% of the target\'s Max HP, against the enemy with the most HP, and heals him for 35% of the damage dealt to HP. Fury above 10 is kept.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch hit and every kill gives +1 Max HP permanently.'; }
 /* ---------- Kartenbilder (alte Knockout-Bilder wiederverwendet, 2 neu) ---------- */
 { const A = (to, from) => { if(CARD_ART[from]) { CARD_ART[to] = CARD_ART[from]; SVG['card_' + to] = `<svg width="54" height="54" viewBox="0 0 54 54">${CARD_ART[from]}</svg>`; if(CARDS[to]) CARDS[to].art = () => SVG['card_' + to]; } };
   A('ko_gloves', 'heavyhands'); A('ko_standing', 'brickwall'); A('ko_mate', 'onetwo'); A('ko_strong', 'montage'); A('ko_focus', 'southpaw'); A('ko_corner', 'ropebounce');
@@ -106,7 +106,7 @@ Object.assign(STATUS, {
 });
 Object.assign(STATUS_LABEL, {koSplash:'Your Mate Too!', koDown:'Down With All of You', koAoe:'Down With All of You', koTricked:'Tricked You', koOver:'Overcharge', koTimes:'Counter Punch ×', koFeint:'Feint', koFocused:'Focus', koCorner:'Driven into a Corner', koInvul:'Invulnerable', koPrep:'Preparation', koFFF:'FURY FURY FURY', koLock:'Standing Strong', koAM:'All Mighty', koLast:'Last Resort'});
 try { RADIUS_NO_BUFF.add('koSplash'); RADIUS_NO_BUFF.add('koDown'); RADIUS_NO_BUFF.add('koTricked'); } catch(e){}
-GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP + 10% of the target\'s Max HP, against the enemy with the most HP. Fury above 10 stays for the next Counter Punch. The Counter Punch card is never drawn – socket gems into it.'],
+GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP + 10% of the target\'s Max HP, against the enemy with the most HP. It heals him for 35% of the damage dealt to HP. Fury above 10 stays for the next Counter Punch. The Counter Punch card is never drawn – socket gems into it.'],
   ['koInvulIcon', 'Invulnerable', 'Takes no damage while it lasts.']);
 /* ---------- Mechanik ---------- */
 function koLastBonus(h){ return h && h.koLast ? 2 * ((h.koPowGain || 0) + (h.koGuardLost || 0) + (h.koHpLost || 0)) : 0; }
@@ -145,10 +145,10 @@ knockoutPunch = async function(h){                                      // Count
   delete h.status.reach; delete h.status.combo;
   retrigger(h.el, 'lunge'); await sleep(250);                         // keine Texte/Banner: der Flammenschlag zeigt es
   const gxP = h._gxCard, gxT = h._gxAtkType; h._gxCard = CARDS[c.key]; h._gxAtkType = null; h._atkN = 0; h._gxHitsTotal = hits * times;   // Flammenschlag-Animation des Knockout Champions
-  let total = 0, leeched = 0, pw = h.status.power || 0;
+  let total = 0, toHp = 0, leeched = 0, pw = h.status.power || 0;
   const hitOnce = async (t, amount) => {
-    let dealt; if(feint){ const b = t.block, ag = t.status.aegis; t.block = 0; delete t.status.aegis; dealt = dealDamage(t, amount); if(!t.dead && t.hp > 0){ t.block = b; if(ag) t.status.aegis = ag; } } else dealt = dealDamage(t, amount);
-    total += dealt;
+    const hp0 = Math.max(0, t.hp); let dealt; if(feint){ const b = t.block, ag = t.status.aegis; t.block = 0; delete t.status.aegis; dealt = dealDamage(t, amount); if(!t.dead && t.hp > 0){ t.block = b; if(ag) t.status.aegis = ag; } } else dealt = dealDamage(t, amount);
+    total += dealt; toHp += Math.max(0, Math.min(dealt, hp0));                                                              // Champion's Blood: nur Schaden aufs Leben (ohne Overkill/Block)
     if(s.punchLeech && dealt > 0 && leeched < s.punchLeechCap){ const x = Math.min(s.punchLeech, s.punchLeechCap - leeched); leeched += x; heal(h, x); }   // Vampir-Edelstein
     if(s.punchLs && dealt > 0) heal(h, Math.max(1, Math.round(dealt * s.punchLs / 100)));                                   // Blood-Edelstein (Lifesteal %)
     if(!h.dead){ h.maxHp += 1; h.hp += 1; nHits++; }                                                                         // jeder Treffer: +1 Max HP dauerhaft
@@ -184,6 +184,7 @@ knockoutPunch = async function(h){                                      // Count
     }
   }
   h._gxCard = gxP; h._gxAtkType = gxT;
+  if(toHp > 0 && !h.dead) heal(h, Math.floor(toHp * PUNCH_HEAL));          // Champion's Blood: heilt 35 % des Schadens aufs Leben (fehlte seit dem Umbau 30.11.)
   if(nHits) floatText(h, `+${nHits} Max HP`, 'heal-f');
   if(h.status.koDown) delete h.status.koDown;
   h.koFocus = null; h.koTimes = 0; h.koFeint = false; h.koLast = false; h.koAM = false; h.koOver = false; h.koOverFury = 0;
@@ -191,6 +192,50 @@ knockoutPunch = async function(h){                                      // Count
   S.actor = prevActor; updateUnit(h);
   for(const e of S.enemies) if(e.boss && !e.dead) await checkBossPhase(e);
 };
+/* 01.12.: Heilungs-Vorschau im Fury-Tooltip – rechnet exakt wie knockoutPunch (Ziele, Buffs, Block, Overkill zählt nicht) */
+function koPunchHealPv(h, hiRoll){
+  const c = punchCardOf(h); if(!c || h.dead) return 0;
+  const s = stats(c), st = h.status, main = koTarget(h); if(!main) return 0;
+  const A = alive(), i = A.indexOf(main), aoe = !!(st.koDown || st.koAoe || h.koLast), splash = !aoe && !!st.koSplash;
+  let list = aoe ? A.slice() : [main]; const half = new Set();
+  if(splash) [A[i - 1], A[i + 1]].filter(Boolean).forEach(e => { list.push(e); half.add(e); });
+  if(!aoe && (s.punchExtra || st.reach)) list.push(...A.filter(e => !list.includes(e)).sort((a, b) => Math.abs(A.indexOf(a) - i) - Math.abs(A.indexOf(b) - i)).slice(0, (s.punchExtra || 0) + (st.reach || 0)));
+  const hits = (s.punchHits || 1) + (st.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1);
+  const over = h.koOver ? Math.max(0, (st.fury || 0) - FURY_NEED) * 0.10 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h);
+  const V = new Map(S.enemies.map(e => [e, {hp:Math.max(0, e.hp), block:e.block || 0, aegis:e.status.aegis || 0}])), owed = new Set();
+  let maxHp = h.maxHp, pw = st.power || 0, toHp = 0, leech = 0;
+  const hit = (t, a) => { const v = V.get(t); if(!v || v.hp <= 0) return;
+    if(t.status.bulwark) a = Math.round(a * (1 - t.status.bulwark / 100));
+    if(t.status.vulnerable) a = Math.round(a * VULN_MULT);
+    if((t.status.dream || 0) >= 7) a = Math.floor(a * 1.25);
+    if(t.passive && t.passive.armor) a = Math.max(0, a - t.passive.armor);
+    if(t.status.intangible) a = Math.min(a, 1);
+    if(!h.koFeint){ const ab = Math.min(v.aegis, a); v.aegis -= ab; a -= ab; const b = Math.min(v.block, a); v.block -= b; a -= b; }
+    if(s.punchLeech && a > 0 && leech < s.punchLeechCap) leech += Math.min(s.punchLeech, s.punchLeechCap - leech);   // Vampir-Edelstein
+    toHp += Math.min(a, v.hp); v.hp -= Math.min(a, v.hp); maxHp += v.hp <= 0 ? 2 : 1; };   // +1 Max HP pro Treffer, +1 pro Kill
+  const nextT = d => { const j = S.enemies.indexOf(d); for(const e of S.enemies.slice(j + 1).concat(S.enemies.slice(0, j).reverse())) if(!e.dead && V.get(e).hp > 0) return e; return null; };
+  for(let r = 0; r < reps; r++){
+    const first = [];
+    for(const t of list) for(let k = 0; k < hits; k++){
+      if(V.get(t).hp <= 0) break;
+      let a = s.punchDmg + (st.training || 0) + (st.might || 0) + Math.round(maxHp * KO_HP_PCT) + Math.round(t.maxHp * KO_EHP_PCT) + lastB;
+      if(s.punchRange) a += (st.maxRange || hiRoll) ? s.punchRange : 0;
+      if(pw){ a += pw * POWER_DMG; pw = 0; }
+      if(!owed.has(t)){ owed.add(t); a += t.status.owed || 0; }
+      if(t.status.mark) a = Math.round(a * (1 + Math.min(MARK_CAP, t.status.mark) / 100));
+      a = Math.round(a * mult);
+      if(half.has(t)) a = Math.max(1, Math.round(a * .5));
+      if(st.weak) a = Math.round(a * WEAK_MULT);
+      first.push({t, a}); hit(t, a);
+    }
+    for(let x = 1; x < times; x++) for(const f of first){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, f.a); }
+  }
+  return Math.floor(toHp * PUNCH_HEAL) + leech;
+}
+{ const _ft = furyTipHTML; furyTipHTML = function(h){
+    const r = _ft.apply(this, arguments); if(!r || !h || h.spec !== 'knockout') return r;
+    try { const lo = koPunchHealPv(h, false), hi = koPunchHealPv(h, true), v = lo === hi ? `${lo}` : `${lo}–${hi}`;
+      return r.replace(/<div class="ftheal">[\s\S]*?<\/div>/, `<div class="ftheal">Heals <b>${v} HP</b> <span>(35% of the damage dealt to HP${stats(punchCardOf(h)).punchLeech ? ' + Vampire' : ''}, +1 Max HP per hit)</span></div>`); } catch(e){ return r; } }; }
 checkPunchInner = async function(h){
   while(!h.dead && h.spec === 'knockout' && (h.status.fury || 0) >= FURY_NEED && alive().length){
     if(h.koDelayR != null){ const ok = S._koEnd ? S.round >= h.koDelayR + 1 : S.round >= h.koDelayR + 2; if(!ok) break; h.koDelayR = null; }
