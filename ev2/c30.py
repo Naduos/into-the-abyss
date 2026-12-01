@@ -1,7 +1,7 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js'] if _os.path.exists(_D + f)]
+_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'statusbar.js', 'cleansepv.js'] if _os.path.exists(_D + f)]
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -706,3 +706,12 @@ R("""  if(EV2[ev.type]) return ev2Action(a);
   if(a.op === 'leave'){""", """  if(EV2[ev.type]) return ev2Action(a);
   if(a.op === 'leave' && ev.type === 'buddy' && ev.stage !== 'roll' && ev.stage !== 'done') return;   // Buddy: nach dem Wuerfeln nicht mehr verlassbar
   if(a.op === 'leave'){""")
+
+# HP-Leiste: DoT-Vorschau rechnet wie loseHP (Ironless, Intangible, Vulnerable, Aegis); Radiant bekommt den von Burn/Gift/Bleed verbrauchten Aegis mitgeteilt
+R("""  const it1 = v => st.intangible ? Math.min(v, 1) : v;              // Intangible: höchstens 1""", """  let dpAg = !u.hero ? (st.aegis || 0) : 0;                         // wie loseHP: Ironless, Intangible (max. 1), Vulnerable (+33 %), dann Aegis
+  const it1 = v => { v = krDrIn(u, v); if(v <= 0) return 0; if(st.intangible) v = Math.min(v, 1); if(st.vulnerable) v = Math.round(v * VULN_MULT); const a = Math.min(dpAg, v); dpAg -= a; return v - a; };""")
+R("""it1(krDrIn(u, st.bleed || 0))));
+  const lethal = burn + pois + bleed >= hp && hp > 0;""", """it1(st.bleed || 0)));
+  u._dpAegUsed = !u.hero ? (st.aegis || 0) - dpAg : 0;
+  const lethal = burn + pois + bleed >= hp && hp > 0;""")
+R("""      let n = rbTickAmount(u, burn); const h0""", """      let n = rbTickAmount(u, u._dpAegUsed || 0); const h0""")
