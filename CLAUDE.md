@@ -1,0 +1,52 @@
+# Into the Abyss – Arbeitsgrundlage für Claude (kurz halten!)
+
+Koop-Roguelike-Deckbuilder (1–4 Spieler, rundenbasiert). Spielsprache **Englisch**, Arbeitssprache mit dem Nutzer **Deutsch**.
+Die **HTML ist die einzige Quelle** (`into-the-abyss.html`, ~3 MB, ein Skriptblock mit ~26 000 Zeilen). Die exe (Godot + WebView2) zeigt sie 1:1; `source/godot/core` und `ui/main.gd` sind nur Ersatz und werden nicht mehr gepflegt.
+
+## Tokens sparen (Pflicht für alle Agenten)
+- Die HTML **nie ganz lesen**. Code finden mit `python3 tools/fn.py def|uses|card|lines …` oder `grep -n` mit kurzem Kontext.
+- Viele Funktionen werden später **umhüllt** (`const _x = f; f = function(){…}`) – `fn.py def` zeigt alle Fassungen, die letzte gilt.
+- Lange Ausgaben (Tests, Sims) in Dateien schreiben, nur Zusammenfassung zurückgeben.
+- Berichte an den Hauptchat: höchstens ~15 Zeilen, Fakten + Dateipfade, keine Nacherzählung.
+- Projekt-Doks liegen im claude.ai-Projekt (`into-the-abyss/…`). Den Änderungsverlauf `into-the-abyss/changelog.md` nie ganz lesen, nur mit `project_search` gezielt suchen.
+
+## Agenten
+Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.claude/agents/` geben:
+`sucher` (Haiku) Code finden · `entwurf` (Opus) Karten/Klassen entwerfen · `umsetzer` (Sonnet) einbauen · `grafiker` (Opus) Bilder/Animationen/Sounds · `tester` (Sonnet) testen · `debugger` (Opus) schwere Fehler · `doku` (Haiku) Listen/Stand pflegen · `release` (Haiku) veröffentlichen.
+
+## Feste Regeln (vom Nutzer)
+**Karten**
+1. Jede Karte hat ein **eigenes Bild** (`CARD_ART`, 54×54, kräftige Farben, dunkle Kontur, Glanzlinien). Nie zwei Karten mit demselben Bild.
+2. Neue Karten als normaler `CARDS`-Eintrag mit `spec` + `rarity` → erscheinen automatisch in Glossar und Kartenvorschau der Klassenwahl.
+3. Kartenfarbe nur nach Typ: Attack rot, Skill lila, Block blau, Power gelb. Typ `'buff'` heißt im Spiel **Power** („Power card“); „Buff“ = nur Status-Effekte.
+4. Kartentexte kurz, grammatikalisch korrekt. Einzelner Held: kein „it/they“, sondern „the hero“/„the target“ oder Pronomen weglassen; „they“ nur für mehrere.
+5. Mehrfachtreffer mit Status pro Treffer → im Text „per hit“. Keine halben Werte (immer mind. 1).
+6. Bedingte Effekte stehen unten, als `cnd(cndOn('…'), text)` (grau/grün). Danach nur Once per fight, Banish, Vanish (Vanish immer letzte Zeile).
+7. Hover-Begriffe werden im Text nicht erklärt (gelb): neue Mechanik → `GLOSS_STATUS` + `cardKeywords` (+ `KW_TERMS`).
+8. Alle Varianten testen: normal, Upgrade, Foil, Foil+Upgrade (Foil muss sich immer unterscheiden; Prozent durch Foil max. 100 %; Foil verdoppelt nie Schwellen).
+9. Bei Übergaben jede Karte mit **Subklasse** angeben, nicht nur Überklasse.
+
+**Buffs/Debuffs/Edelsteine**
+10. Buffs stapeln immer spürbar (Zahlen addieren; Stufen-Buffs in `BUFF_LEVEL_KEYS`, Wirkung × `bcp()`), neue Buffs in Projekt-Dok `into-the-abyss/buffs-mehrfach.md`.
+11. Neue Mechanik → Statussymbol statt Schwebetext. Schwebetext nur für Schaden/Heilung, Ausweichen/Immun, Fehlschlag, echte Einmal-Ereignisse.
+12. Jeder Debuff bekommt eine Animation (`DBF_FX` + `DBF_COL` + Klang). Debuffs mit Dauer: Zahl = Züge, Stärke im Tooltip.
+13. Edelsteine auf möglichst vielen Karten, wo sie wirken; Einzeltreffer-Angriffe doppelter Edelstein-Wert (nicht bei Schwellen). Nie ein Edelstein ohne Wirkung.
+14. Feste Gegner-/Boss-Mechaniken sind **Unremovable** (`STATUS[k].locked`/`LOCKED_BUFFS`), Tooltip „Unremovable“.
+
+**Klassen/Helden** – Checkliste bei jeder neuen Subklasse (Nutzer daran erinnern!):
+Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`, `SPEC_ART_BASE`) · Rollen · Hover-Keywords · Status + Glossar · `BUDDY_CLASS` (2 Mods) · Soulforger-Gift (`SOUL_CARDS` + `GIFT_BY_SPEC`, eigenes Bild) · Spec-Gems (`SPEC_GEMS`) · Angriffs-Animation (Einzel/Multi/Area/Pierce, `ATK_DEFS`) · Todes-Animation + Sound (`DEATH_STYLE`/`DEATH_PROPS`/`hdeath`) · Ruhe-Moment · Sim-Bot · Balance-Test.
+- Pro Spec: 4 Karten je Seltenheit Common–Epic + 2 Legendary. Namen: Subklasse „Thornwarden“ (intern `templar`), „Executioner“ (intern `assassin`).
+- Knockout Champion nicht ändern, bis der Nutzer den Umbau ansagt.
+
+**Gegner/Events**
+15. Gegner geändert → Projekt-Dok `into-the-abyss/gegnerliste.md` neu erzeugen (Generator `into-the-abyss/tools/gegnerliste.py`). Event geändert → `into-the-abyss/events-uebersicht.md` sofort anpassen.
+16. Jedes Event: Startbildschirm mit Szenenbild, Geschichte (2 Absätze), Optionen als bebilderte Karten. HP-Verlust-Text: „Take damage equal to X% of your max HP“.
+17. Abstimmungen: der Host darf keine Stimme überspringen.
+
+**Veröffentlichen**
+18. `tools/release.sh` **nur auf ausdrückliche Ansage** des Nutzers. Version nur 0.6.x hochzählen (ohne `LABEL`). Spieler sehen nie die Build-Nummer.
+19. Nach JS-Änderungen alle `<script>`-Blöcke mit `node --check` prüfen.
+20. Projekt-Sync (claude.ai-Projekt) macht Claude selbst: erst `project_read`, dann `project_write`.
+
+## Werkzeuge
+Im Repo: `tools/fn.py` (Code nachschlagen), Release `source/godot/tools/release.sh`. Im Projekt: `into-the-abyss/tools/sim.js` + `sim_bot.js` + `analyze.py` (Balance-Sim), `gegnerliste.py`.
