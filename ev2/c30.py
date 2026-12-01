@@ -1,7 +1,7 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js'] if _os.path.exists(_D + f)]
+_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'encore2.js'] if _os.path.exists(_D + f)]
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -750,3 +750,26 @@ R("""      <button class="mbtn" id="mBack">Back</button>
 # 01.12.: Boss-Phasenwechsel (Ketten-Schwelle) würfelt den Intent NICHT sofort neu – der gezeigte Intent bleibt und wird ausgeführt,
 # der neue Phasen-Intent kommt beim normalen Würfeln am Ende des Gegnerzugs (turn = 0 → erster Phasenzug). Gilt für Malgrath und Khepri.
 R("""    e.turn = 0; rollIntent(e);""", """    e.turn = 0; updateUnit(e);""")
+
+# 01.12.: High Roller (Thief, Epic) war in der Grundfassung zu schwach (Gold-Gewinn 20 < Kosten 25): Basis spend 20, Verlust 8 HP, Gold-Gewinn 30; Upgrade bleibt darueber
+R("""spec:'thief', cost:1, type:'skill', ax:{spend:25, dice:1}, selfOnly:true, up:{ax:{spend:-10, dice:1}}, upText:'Spend 15 Gold, better odds'},""", """spec:'thief', cost:1, type:'skill', ax:{spend:20, dice:1}, selfOnly:true, up:{ax:{spend:-5, dice:1}}, upText:'Spend 15 Gold, better odds'},""")
+R("""'Roll a die: <b>1</b> lose 5 HP; <b>2–3</b> gain 20 Gold; <b>4–5</b> draw 3, gain 1 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 10 HP; <b>3–4</b> gain 20 Gold; <b>5</b> draw 3, gain 2 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.'""", """'Roll a die: <b>1</b> lose 5 HP; <b>2–3</b> gain 30 Gold; <b>4–5</b> draw 3, gain 1 Energy; <b>6</b> gain 30 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 8 HP; <b>3–4</b> gain 30 Gold; <b>5</b> draw 3, gain 2 Energy; <b>6</b> gain 30 Gold, draw 3, gain 2 Energy.'""")
+R("""    if(r <= 2) loseHP(h, 10, 'dmg');
+    else if(r <= 4){ h.gold += 20; histGold(h, 20); floatText(h, '+20 Gold', 'gold-f'); axCnt(); }""", """    if(r <= 2) loseHP(h, 8, 'dmg');
+    else if(r <= 4){ h.gold += 30; histGold(h, 30); floatText(h, '+30 Gold', 'gold-f'); axCnt(); }""")
+R("""    else { h.gold += 20; histGold(h, 20); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, 'JACKPOT! +20 Gold, +2 Energy', 'gold-f'); axCnt(); }
+  } else {""", """    else { h.gold += 30; histGold(h, 30); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, 'JACKPOT! +30 Gold, +2 Energy', 'gold-f'); axCnt(); }
+  } else {""")
+R("""    else if(r <= 3){ h.gold += 20; histGold(h, 20); floatText(h, '+20 Gold', 'gold-f'); axCnt(); }
+    else if(r <= 5){ drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 1;""", """    else if(r <= 3){ h.gold += 30; histGold(h, 30); floatText(h, '+30 Gold', 'gold-f'); axCnt(); }
+    else if(r <= 5){ drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 1;""")
+R("""    else { h.gold += 20; histGold(h, 20); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, 'JACKPOT! +20 Gold, +2 Energy', 'gold-f'); axCnt(); }
+  }
+  checkHeroDeaths(); updateUnit(h);""", """    else { h.gold += 30; histGold(h, 30); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, 'JACKPOT! +30 Gold, +2 Energy', 'gold-f'); axCnt(); }
+  }
+  checkHeroDeaths(); updateUnit(h);""")
+
+# Gegner-Limit: Slime King teilt sich nur, soweit Platz ist (höchstens 5 Gegner)
+R("""    for(let k = 0; k < 2; k++){
+      const m = makeEnemy(MINIONS.slimeling, e.mult);""", """    for(let k = 0; k < 2 && alive().length < MAX_ENEMIES; k++){
+      const m = makeEnemy(MINIONS.slimeling, e.mult);""")

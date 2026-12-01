@@ -414,7 +414,7 @@ krPost = async function(h, c, s, d, K){
     if(x.sgFeature && rec){ for(const k of ['might', 'power']) if(rec.status[k]) applyStatus(rec, k, rec.status[k]); sgFx(() => sgHypeFx(h, rec)); }
     if(x.sgCancel && eT){ const D = sgEnemyDebuffKeys(eT).filter(k => k !== 'taunted' && k !== 'sgShut'); for(const e of alive()) if(e !== eT) D.forEach(k => applyStatus(e, k, eT.status[k])); sgFx(() => alive().forEach(e => e !== eT && sgDissFx(h, e))); }
     if(x.sgEncoreLast){ const L = sgS(h).last; if(!L) sgFloat(h, 'Nothing to repeat', 'status-f');
-      else { h.sgNoArm = true; try { if(L.k === 'tumult') await sgTumult(h, L.n); else if(L.k === 'ovation') await sgOvation(h); else await sgShutdown(h); } finally { h.sgNoArm = false; } } }
+      else { h.sgNoArm = true; try { if(L.k === 'tumult') await sgTumult(h, L.n); else if(L.k === 'ovation') await sgOvation(h); else await sgShutdown(h); } finally { h.sgNoArm = false; } if(x.sgEncGain) sgGain(h, x.sgEncGain, 0); } }
     if(K.sgAdLibBoo) sgGain(h, 0, K.sgAdLibBoo);
     if(x.sgKillCheer && K.killed) sgGain(h, x.sgKillCheer, 0);
     if(K.sgSnap){ const dc = sgDiffCount(K.sgSnap); if(dc.cheer || dc.boo) sgGain(h, dc.cheer, dc.boo); }
@@ -593,6 +593,7 @@ krKeywords = function(c, s, d, add){
   if(x.sgCallOut) add('Reposition');
   if(x.sgStun) add('Stun');
   if(x.sgEncoreLast) { add('Ovation'); add('Shutdown'); add('Tumult'); }
+  if(x.sgEncGain) add('Cheer');
   if(s.buff && s.buff.key === 'sgPlatinum'){ add('Ovation'); add('Shutdown'); }
   if(s.buff && s.buff.key === 'sgRiot') add('Tumult');
   if(s.buff && s.buff.key === 'sgCurtain'){ add('Ovation'); add('Shutdown'); add('Tumult'); }
