@@ -1,7 +1,7 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js'] if _os.path.exists(_D + f)]
+_files = [f for f in ['changes.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js'] if _os.path.exists(_D + f)]
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -689,3 +689,6 @@ R("""push({n:x.hot || Math.round(tgt.maxHp * x.hotPct / 100), left:x.hotT, by:h.
 R("""push({n:x.gemHot, left:2, by:h.id}); m2DotStatus(e); floatText(e, 'Radiant Burn'""", """push({n:celWrathMul(h, x.gemHot), left:2, by:h.id}); m2DotStatus(e); floatText(e, 'Radiant Burn'""")
 R("""const RS_DOT = /^(poison|burn|bleed|scorch|toxin|radiance)$/i;""", """const RS_DOT = /^(poison|burn|bleed|scorch|toxin|radiance|benedBurn)$/i;""")
 R("""/crit/.test(cls || '') ? 'Nightmare' : 'Damage';""", """/crit/.test(cls || '') ? (S._dotSrc || 'Nightmare') : 'Damage';""")
+
+# Static Armor (Elemental Mage): Rueckschlag ueber saRetaliate (Blitz-Boni, Stats, Aufschluesselung)
+R("""  if(st.armShock){ dealDamage(e, rand(h.m2shMin || 1, st.armShock)); delete st.armShock; updateUnit(h); }""", """  if(st.armShock) saRetaliate(h, e);""")
