@@ -23,7 +23,7 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 1. Jede Karte hat ein **eigenes Bild** (`CARD_ART`, 54×54, kräftige Farben, dunkle Kontur, Glanzlinien). Nie zwei Karten mit demselben Bild.
 2. Neue Karten als normaler `CARDS`-Eintrag mit `spec` + `rarity` → erscheinen automatisch in Glossar und Kartenvorschau der Klassenwahl.
 3. Kartenfarbe nur nach Typ: Attack rot, Skill lila, Block blau, Power gelb. Typ `'buff'` heißt im Spiel **Power** („Power card“); „Buff“ = nur Status-Effekte.
-4. Kartentexte kurz, grammatikalisch korrekt. Einzelner Held: kein „it/they“, sondern „the hero“/„the target“ oder Pronomen weglassen; „they“ nur für mehrere.
+4. Keine Mittelpunkte „ · “ als Trenner in sichtbaren Texten (wirkt „nach KI“) – Zeilenumbruch, Komma oder natürlich formulieren. Kartentexte kurz, grammatikalisch korrekt. Einzelner Held: kein „it/they“, sondern „the hero“/„the target“ oder Pronomen weglassen; „they“ nur für mehrere.
 5. Mehrfachtreffer mit Status pro Treffer → im Text „per hit“. Keine halben Werte (immer mind. 1).
 6. Bedingte Effekte stehen unten, als `cnd(cndOn('…'), text)` (grau/grün). Danach nur Once per fight, Banish, Vanish (Vanish immer letzte Zeile).
 7. Hover-Begriffe werden im Text nicht erklärt (gelb): neue Mechanik → `GLOSS_STATUS` + `cardKeywords` (+ `KW_TERMS`).
