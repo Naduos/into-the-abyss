@@ -13,15 +13,28 @@ FULL=0; [ "$1" = "--full" ] && FULL=1
 RAW="https://raw.githubusercontent.com/$REPO/$BRANCH"
 OUT=../release; mkdir -p "$OUT"; rm -f "$OUT"/*
 
+# 0. Build-Nummer und Anzeige-Version bestimmen
+#    Anzeige-Version: ohne LABEL wird die letzte Stelle hochgezählt (0.6 -> 0.6.1 -> 0.6.2 …; Nutzerwunsch 01.12.: immer 0.6.x)
+V=$(python3 -c "import json;print(int(json.load(open('version.json'))['version'])+1)")
+if [ -z "$LABEL" ]; then
+  LABEL=$(python3 -c "
+import json; l=str(json.load(open('version.json')).get('label','0.6')).split('.')
+print('.'.join(l[:2]+[str(int(l[2])+1)]) if len(l)>2 else '.'.join(l[:2]+['1']))")
+fi
 # 1. Daten aus der HTML exportieren, Engine zusammensetzen
 cp "$HTML" into-the-abyss.html
 python3 tools/build_web.py "$HTML"          # die exe zeigt genau diese HTML (web/index.html)
+python3 - "$V" "$LABEL" <<'PY'               # Versionsanzeige im Hauptmenü (window.GAME_VER)
+import sys, json
+p='web/index.html'; s=open(p,encoding='utf-8').read()
+tag='<script>window.GAME_VER='+json.dumps({'build':int(sys.argv[1]),'label':sys.argv[2]})+';</script>'
+s=s.replace('<head>','<head>'+tag,1) if '<head>' in s else tag+s
+open(p,'w',encoding='utf-8').write(s)
+PY
 sh tools/export_data.sh >/dev/null
 ./build.sh
 
 # 2. Versionsnummer erhöhen, Update-Adresse eintragen
-V=$(python3 -c "import json;print(int(json.load(open('version.json'))['version'])+1)")
-LABEL=${LABEL:-$(python3 -c "import json;print(json.load(open('version.json')).get('label',''))")}   # Anzeige-Version (z. B. 0.5)
 printf '{"version": %s, "label": "%s", "date": "%s"}\n' "$V" "${LABEL:-$V}" "$(date +%F)" > version.json
 sed -i "s#^const UPDATE_URL := .*#const UPDATE_URL := \"$RAW/updates/latest.json\"#" boot/boot.gd
 
@@ -44,9 +57,10 @@ fi
 
 # 4. Ins Repo legen (alte Update-Pakete löschen) und hochladen
 mkdir -p "$CLONE/updates" "$CLONE/download"
-rm -f "$CLONE"/updates/game-*.pck
+# alte Update-Pakete löschen, das vorige aber behalten (Spiele mit zwischengespeicherter latest.json laden noch das)
+(cd "$CLONE/updates" && ls game-*.pck 2>/dev/null | sort -t- -k2 -n | head -n -1 | xargs -r rm -f)
 cp "$OUT/game-$V.pck" "$CLONE/updates/"
-cat > "$CLONE/updates/latest.json" <<EOF
+cat > "$OUT/latest.json" <<EOF
 {"version": $V, "label": "${LABEL:-$V}", "engine": "$ENG", "sha256": "$SHA",
  "pck_url": "$RAW/updates/game-$V.pck",
  "full_url": "https://github.com/$REPO#download",
@@ -63,6 +77,19 @@ cp "$(dirname "$HTML")"/exp/*.js "$(dirname "$HTML")"/exp/inject.py "$CLONE/sour
 cd "$CLONE"
 git add -A
 git commit -q -m "Into the Abyss Version ${LABEL:-$V} (Build $V)${NOTES:+ – $NOTES}
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_01VL2RaEuLfFe5JqWnxBQh1H"
+git -c push.negotiate=true push -q origin "HEAD:$BRANCH"
+# Erst wenn das Paket über GitHub abrufbar ist (richtige Prüfsumme), die neue latest.json veröffentlichen –
+# sonst sehen Spiele das Update, bevor die Datei da ist, und melden „Update fehlgeschlagen“.
+for i in $(seq 1 40); do
+  if curl -fsL "$RAW/updates/game-$V.pck?c=$(date +%s)" -o "$OUT/check.pck" 2>/dev/null && [ "$(sha256sum "$OUT/check.pck" | cut -d' ' -f1)" = "$SHA" ]; then break; fi
+  sleep 5
+done
+cp "$OUT/latest.json" "$CLONE/updates/latest.json"
+git add updates/latest.json
+git commit -q -m "Update ${LABEL:-$V} (Build $V) freigeben
 
 Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_01VL2RaEuLfFe5JqWnxBQh1H"

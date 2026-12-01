@@ -67,7 +67,7 @@ func _drop_patch() -> void:
 
 static func vlabel(v: Dictionary) -> String:
 	# Anzeige-Version (z. B. „0.5“); intern zählt weiter die ganze Zahl „version“ für die Updates
-	return str(v.get("label", int(v.get("version", 0))))
+	return str(v.get("label", "0.6"))   # Build-Nummer nie anzeigen (Nutzerwunsch 01.12.)
 
 static func read_version() -> Dictionary:
 	var f := FileAccess.open("res://version.json", FileAccess.READ)
