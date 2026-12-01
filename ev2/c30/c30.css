@@ -402,7 +402,8 @@
 
 /* === Statusleiste (statusbar.js): feste Breite, max. 2 Reihen, +N-Chip === */
 .statuses{width:0;min-width:100%;box-sizing:border-box;padding:0 6px;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:3px 4px;position:relative;z-index:30}
-.unit.player .statuses,.unit.player .statuses:empty{height:20px;margin:5px 0 4px;transition:height .22s ease-out;clip-path:inset(-10px -10px -3px -10px)}   /* Helden: Platz fuer 1 Reihe; bei 2. Reihe waechst die Leiste (Einheit ist unten verankert -> HP-Leiste und alles darueber gleiten hoch, Sprite/Energie bleiben) */
+.unit.player .statuses,.unit.player .statuses:empty{height:20px;margin:-2px 0 4px;transition:height .22s ease-out;clip-path:inset(-10px -10px -3px -10px)}   /* Helden: Platz fuer 1 Reihe; bei 2. Reihe waechst die Leiste (Einheit ist unten verankert -> HP-Leiste und alles darueber gleiten hoch, Sprite/Energie bleiben) */
+.unit.player .blockb{top:calc(50% - 21px)}   /* Block-Schild haengt sonst in die naeher geruckte Statusleiste */
 .unit.player .statuses.sbt2{height:43px}
 .unit.player .statuses.sb-na{transition:none}
 .statuses .status{flex:none}
