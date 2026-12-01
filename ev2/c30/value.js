@@ -5,8 +5,9 @@ Object.assign(GEM_TYPES.damage, {name:'Value', adj:'Potent', fx:t => `+${t} to e
 // Fleeting: gleiche Formulierung mit doppelten Werten (vorher fiel der Text auf den alten Damage-Text zurück)
 { const _gfV = gemFx; gemFx = function(g){ if(g && !g.rune && g.type === 'damage' && g.fleeting){ const t = g.tier * FLEET_MULT; return `+${t} to every Damage, Block and Heal value on the card, ×2 Damage on single-hit Attacks, card gains Vanish`; } return _gfV(g); }; }
 const C3_VAL_HEAL_AX = ['sgHeal', 'sgHealAll'];
+const C3_VAL_HOT_AX = ['hot', 'regrow', 'gemHot'];                // flache Heil-über-Zeit-Werte (hymn läuft schon über GEM_FLEX; Prozent-HoTs hotPct bleiben unverändert)
 function c3ValueParts(s){                                                   // was die Karte an Block/Heilung hat
-  const x = s.ax || {}, B = !!(s.block > 0 || s.blockAll > 0 || gemFlexHas(s, 'blk')), H = !!(s.heal > 0 || s.healAll > 0 || C3_VAL_HEAL_AX.some(k => x[k] > 0));
+  const x = s.ax || {}, B = !!(s.block > 0 || s.blockAll > 0 || gemFlexHas(s, 'blk')), H = !!(s.heal > 0 || s.healAll > 0 || C3_VAL_HEAL_AX.some(k => x[k] > 0) || C3_VAL_HOT_AX.some(k => x[k] > 0));
   return {B, H};
 }
 { const _stV = stats; stats = function(c){
@@ -16,8 +17,10 @@ function c3ValueParts(s){                                                   // w
       let v = 0; for(const g of c.gems) if(g && !g.rune && g.type === 'damage') v += g.tier * (g.fleeting ? 2 : 1);
       if(!v) return s;
       if(s.block > 0) s.block += v; else if(s.blockAll > 0) s.blockAll += v; else if(gemFlexHas(s, 'blk')){ const pf = s._flex; s._flex = {blk:v}; gemFlexApply(s); s._flex = pf; }
+      if(s.wrathConv && s.dmg > 0 && !(CARDS[c.key].dmg > 0)) s.dmg += v;      // Wrath: in Schaden gewandelte Heilung trägt den Value-Bonus mit
       if(s.heal > 0) s.heal += v; else if(s.healAll > 0) s.healAll += v;
       else { const x = s.ax; if(x) for(const k of C3_VAL_HEAL_AX) if(x[k] > 0){ s.ax = {...x, [k]:x[k] + v}; break; } }
+      { const x = s.ax; if(x){ const o = {}; for(const k of C3_VAL_HOT_AX) if(x[k] > 0) o[k] = x[k] + v; if(Object.keys(o).length) s.ax = {...x, ...o}; } }   // Heilung über Zeit: jeder Tick +v
     } catch(e){}
     return s; }; }
 { const _csV = canSocket; canSocket = function(c, g){
