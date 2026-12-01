@@ -10,7 +10,7 @@
 const DW_CAP = 10;
 Object.assign(SVG, DW_ICONS);
 GLOSS_STATUS.push(
-  ['dwReverieIcon', 'Reverie', 'At the start of your next turn, a Dreamcopy of this card is added to your hand. ' + 'Po' + 'wer cards and cards with Vanish never gain Reverie.'],
+  ['dwReverieIcon', 'Reverie', 'At the start of your next turn, a Dreamcopy of this card is added to your hand. Power cards and cards with Vanish never gain Reverie.'],
   ['dwCopyIcon', 'Dreamcopy', 'A copy from your dreams with the same upgrade, Foil and gems: costs 0 and has Vanish. Fades at the end of the turn if not played. Playing it gives 1 Lucidity.'],
   ['dwLucidIcon', 'Lucidity', 'Gained whenever you play a Dreamcopy (max 10). Lasts the whole fight. Some cards spend it.']);
 Object.assign(KW_TERMS, {'Dreamcopy':['Dreamcopies', 'Dreamcopy']});

@@ -580,7 +580,7 @@ def _windup(m):
     tail = s[m.end():m.end() + 40]
     if tail.startswith("', fx:() => 'Every hero upgrades"): return m.group(0)   # Djinn-Wunsch „Power“ bleibt
     return 'Wind-Up'
-s = _re3.sub(r"(?<!Star )(?<!Arcane )(?<!Riches to )\bPower\b", _windup, s)
+s = _re3.sub(r"(?<!Star )(?<!Arcane )(?<!Riches to )\bPower\b(?!\s+cards?\b)", _windup, s)   # „Power card(s)“ = Kartentyp, nie Status (02.12.)
 R("""const TYPE_NAME = {attack:'Attack', block:'Block', skill:'Skill', curse:'Curse', buff:'Buff'};""",
   """const TYPE_NAME = {attack:'Attack', block:'Block', skill:'Skill', curse:'Curse', buff:'Power'};   // interner Typ bleibt 'buff' (01.12.)""")
 s = s.replace("'Buff cards are played once per fight and last until it ends. Might:", "'Power cards are played once per fight and last until it ends. Might:")
