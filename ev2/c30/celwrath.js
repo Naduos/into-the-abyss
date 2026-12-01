@@ -47,3 +47,32 @@ CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
 { const _cdW = cardDesc; cardDesc = function(c){ let out = _cdW.apply(this, arguments);
     try { if(c && stats(c).wrathConv) out = out.replace(/<span class="tgt">Any hero<\/span>/, ''); } catch(e){}
     return out; }; }
+
+/* Celestial-Regel (01.12.): bedingte Heilung wird im Wrath zu bedingtem Schaden, die Bedingung gilt dem gegnerischen Ziel.
+   Divine Intervention (Ziel unter 50 % HP), Blessing of the Stars / Seraph's Blessing (Ziel bei voller HP),
+   Astral Convergence (schon ein Heileffekt in diesem Zug, Wrath-Zähler des Helden), Divine Rebirth (Ziel stirbt -> Held Strength).
+   Der Zusatzschaden kommt auf s.dmg und bekommt damit Wrath +50 % und alle Schadens-Edelsteine wie der Grundwert. */
+{ const _co = cndOn; cndOn = function(key, n){
+    if(key === 'tFull'){ const x = CND_CTX; if(!x || !x.live) return false; return cndTargets().some(e => e.hp >= e.maxHp); }
+    return _co.apply(this, arguments); }; }
+{ const _pre = m2Pre; m2Pre = function(h, c, s, d, target, recipient){
+    const MX = _pre.apply(this, arguments);
+    try { if(d.cel && s.wrathConv && s.dmg > 0){
+      const x = s.ax || {}, t = target && !target.hero ? target : null, M = h.m2;
+      if(x.lowBonus && t && t.hp < t.maxHp / 2) s.dmg += x.lowBonus;                 // Divine Intervention
+      if(x.fullPow && t && t.hp >= t.maxHp) s.dmg += x.fullPow;                      // Blessing of the Stars, Seraph's Blessing
+      if(x.convBonus && M && M.heals > 0) s.dmg += x.convBonus;                      // Astral Convergence
+    } } catch(e){}
+    return MX; }; }
+{ const _mp2 = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
+    const r = await _mp2.apply(this, arguments);
+    try { const x = s.ax || {}; if(x.rebirth && s.wrathConv && target && !target.hero && (target.dead || target.hp <= 0) && !h.dead) applyStatus(h, 'strength', x.rebirth); } catch(e){}
+    return r; }; }
+{ const _t = (k, f) => { const o = CARDS[k].txt; CARDS[k].txt = function(s, x, b){ return s.wrathConv ? f(s, x, b) : o.apply(this, arguments); }; };
+  _t('divineinterv', (s, x, b) => [cnd(cndOn('tLow'), `If the target is below 50% HP: deal ${m2v(x.lowBonus, b('lowBonus'))} more damage.`)]);
+  _t('astralconv', (s, x, b) => [cnd(cndOn('healFx'), `If you already triggered a healing effect this turn: deal ${m2v(x.convBonus, b('convBonus'))} more damage.`)]);
+  for(const k of ['starblessing', 'seraphblessing']) _t(k, (s, x, b) => [cnd(cndOn('tFull'), `If the target has full HP: deal ${m2v(x.fullPow, b('fullPow'))} more damage.`)]);
+  _t('divinerebirth', (s, x, b) => [cnd(cndOn('kill'), `If this kills the target: the hero deals ${m2v(x.rebirth, b('rebirth'))} more damage per hit for the rest of the fight.`)]); }
+{ const _mk2 = m2Keywords; m2Keywords = function(c, s, d, add){
+    const x = s.ax || {}, noEmp = s.wrathConv && x.fullPow && !x.promise && !x.hotPow;
+    return _mk2.call(this, c, s, d, noEmp ? n => { if(n !== 'Empower') add(n); } : add); }; }
