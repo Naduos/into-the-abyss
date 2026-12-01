@@ -24,7 +24,7 @@ async function run(lbl, setup){
 }
 await run('big survive (>200)', () => { h.status.power = 8; h.status.strength = 20; const t = koTarget(h); t.hp = t.maxHp = 2000; });
 await run('block absorbs', () => { h.status.power = 8; h.status.strength = 20; const t = koTarget(h); t.hp = t.maxHp = 2000; t.block = 100; });
-await run('multi fury (25 Fury, 2 punches)', () => { h.status.fury = 25; h.status.strength = 15; });
+await run('variant fury 25 (one punch + bonus 120%)', () => { h.status.fury = 25; h.status.strength = 15; });
 await run('full HP', () => { h.hp = h.maxHp; h.status.strength = 20; });
 await run('vulnerable+mark', () => { const t = koTarget(h); t.status.vulnerable = 2; t.status.mark = 20; h.status.strength = 10; });
 await run('strength + reach (2 targets)', () => { h.status.strength = 3; h.status.reach = 1; alive().forEach((e, i) => e.hp = 300 - i); });
@@ -43,27 +43,20 @@ pc.upgraded = false; pc.foil = false;
 ck(V.n.real !== V.u.real && V.n.real !== V.f.real && V.u.real !== V.fu.real, 'variants differ ' + JSON.stringify(V));
 // 01.12.: Overcharged-Bonus: Fury 10/14/15/19/20 (+25 = 2 Schläge 120 % dann 60 %): Anzahl Schläge, Schaden exakt, Vorschau == Tooltip == Chip == echt, Heilung, Verlauf
 { let base = 0;
-  for(const [f, fr] of [[10, 0], [14, 0], [15, .6], [19, .6], [20, 1.2]]){
+  for(const [f, fr] of [[10, 0], [14, 0], [15, .6], [19, .6], [20, 1.2], [25, 1.2]]){
     const hl = (S.history || []).length;
-    await run((f >= 20 ? 'multi' : 'variant') + ' bonus fury ' + f, () => { h.status.fury = f; h.status.strength = 4; const t = koTarget(h); t.hp = t.maxHp = 2000; });
+    await run('variant bonus fury ' + f, () => { h.status.fury = f; h.status.strength = 4; const t = koTarget(h); t.hp = t.maxHp = 2000; });
     const c = cases[cases.length - 1], dmg = Object.values(JSON.parse(c.dmg))[0] || 0;
     if(f === 10) base = dmg;
     const hs = (S.history || []).slice(hl).filter(e => /^Counter Punch/.test(e.what)), bo = hs.filter(e => /bonus/.test(e.what));
     const exp1 = base + (fr ? Math.max(1, Math.round(base * fr)) : 0);
-    if(f >= 20){ h.status = {fury:f, strength:4}; const pl = koPunchPlan(h, false), pd = Object.values(Object.fromEntries([...pl.byT].map(([e, r]) => [e.id, r.hp])))[0]; ck(pd === exp1, `bonus ${f}: plan first punch ${pd} want ${exp1}`); ck(dmg > exp1, `bonus ${f}: 20 Fury = 2 punches, real ${dmg}`); }
-    else ck(dmg === exp1, `bonus ${f}: dmg ${dmg} want ${exp1}`);
+    ck(dmg === exp1, `bonus ${f}: dmg ${dmg} want ${exp1}`);
+    ck(h.status.fury === 0, `bonus ${f}: fury left ${h.status.fury}`);
     ck(bo.length === (fr ? 1 : 0) && (!fr || bo[0].what === `Counter Punch (bonus ${Math.round(fr * 100)}%)`), `bonus ${f}: history ${hs.map(e => e.what)}`);
     ck(fr === 0 || /Overcharged/.test(furyTipHTML(Object.assign(h, {status:{fury:f, strength:4}}))), `bonus ${f}: tooltip line`);
     ck(fr !== 0 || !/Overcharged:/.test(furyTipHTML(Object.assign(h, {status:{fury:f, strength:4}}))), `bonus ${f}: no tooltip line`);
   }
-  // 25 Fury: erster Schlag 120 %, zweiter (Rest 15) 60 %
-  for(const e of S.enemies){ if(e.dead) continue; e.hp = e.maxHp = 5000; e.block = 0; e.status = {}; }
-  h.maxHp = 150; h.hp = 60; h.status = {fury:25, strength:4}; h.koTimes = 0; h.koOver = false; const hl = (S.history || []).length;
-  S._koEnd = true; await checkPunch(h); S._koEnd = false; await wq();
-  const hn = (S.history || []).slice(hl).filter(e => /^Counter Punch/.test(e.what)).map(e => e.what);
-  ck(JSON.stringify(hn) === JSON.stringify(['Counter Punch', 'Counter Punch (bonus 120%)', 'Counter Punch (bonus 60%)']), 'fury 25 history ' + hn);
-  ck(h.status.fury === 5, 'fury 25 left ' + h.status.fury);
-  cases.push({bonusBase:base, hist25:hn}); }
+  cases.push({bonusBase:base}); }
 // Last Resort: feuert sofort trotz Verzögerung (Overcharge); Guard-Treffer zählen trotz Standing Strong
 { const LR = newCard('ko_lastresort'); h.hand.push(LR); h.energy = 10; h.status = {fury:3, guard:3}; h.koOver = true; h.koDelayR = S.round; h.maxHp = 100; h.hp = 100;
   for(const e of S.enemies) if(!e.dead){ e.hp = e.maxHp = 400; e.block = 0; e.status = {}; }

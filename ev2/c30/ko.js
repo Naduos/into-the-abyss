@@ -60,7 +60,7 @@ delete CARDS.knockout.draw;
   sp.starter = ['ironjaw', 'grit', 'provoke', 'provoke', 'mouthguard', 'mouthguard', 'ko_gloves', 'ko_standing', 'ko_again', 'handwraps', 'knockout'];
   sp.desc = 'No Attack cards: he soaks up hits, builds Fury, Power and Guard – and at 10 Fury his Counter Punch hits the enemy with the most HP. Fragile at first, he grows with every punch.';
   sp.passiveName = 'Counter Punch';
-  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (upgraded: +5% of the target\'s Max HP), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. Fury above 10 is kept. At 15 Fury: an extra punch for 60% damage, at 20 Fury: 120%.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch hit and every kill gives +1 Max HP permanently.'; }
+  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (upgraded: +5% of the target\'s Max HP), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury: an extra punch for 60% damage, at 20 Fury: 120%.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch hit and every kill gives +1 Max HP permanently.'; }
 /* ---------- Kartenbilder (alte Knockout-Bilder wiederverwendet, 2 neu) ---------- */
 { const A = (to, from) => { if(CARD_ART[from]) { CARD_ART[to] = CARD_ART[from]; SVG['card_' + to] = `<svg width="54" height="54" viewBox="0 0 54 54">${CARD_ART[from]}</svg>`; if(CARDS[to]) CARDS[to].art = () => SVG['card_' + to]; } };
   A('ko_gloves', 'heavyhands'); A('ko_standing', 'brickwall'); A('ko_mate', 'onetwo'); A('ko_strong', 'montage'); A('ko_focus', 'southpaw'); A('ko_corner', 'ropebounce');
@@ -108,7 +108,7 @@ Object.assign(STATUS, {
 });
 Object.assign(STATUS_LABEL, {koSplash:'Your Mate Too!', koDown:'Down With All of You', koAoe:'Down With All of You', koTricked:'Tricked You', koOver:'Overcharge', koTimes:'Counter Punch ×', koFeint:'Feint', koFocused:'Focus', koCorner:'Driven into a Corner', koInvul:'Invulnerable', koPrep:'Preparation', koFFF:'FURY FURY FURY', koLock:'Standing Strong', koAM:'All Mighty', koLast:'Last Resort'});
 try { RADIUS_NO_BUFF.add('koSplash'); RADIUS_NO_BUFF.add('koDown'); RADIUS_NO_BUFF.add('koTricked'); } catch(e){}
-GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP (upgraded: also 5% of the target\'s Max HP), against the enemy with the most HP. It heals him for 10% of the damage dealt to HP. Fury above 10 stays for the next Counter Punch. At 15 Fury: an extra punch for 60% damage, at 20 Fury: 120%. The Counter Punch card is never drawn – socket gems into it.'],
+GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit taken gives 1 Fury (DoT ticks count as one hit each). With 10 Fury at the start or end of his turn, the Counter Punch fires: 10 damage + 10% of his Max HP (upgraded: also 5% of the target\'s Max HP), against the enemy with the most HP. It heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury: an extra punch for 60% damage, at 20 Fury: 120%. The Counter Punch card is never drawn – socket gems into it.'],
   ['koInvulIcon', 'Invulnerable', 'Takes no damage while it lasts.']);
 /* ---------- Mechanik ---------- */
 function koLastBonus(h){ return h && h.koLast ? 2 * ((h.koPowGain || 0) + (h.koGuardLost || 0) + (h.koHpLost || 0)) : 0; }
@@ -250,6 +250,7 @@ function koPunchPlan(h, hiRoll){
     for(let x = 1; x < times; x++) for(const f of first){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, f.a); }
   }
   P.bonus = koBonusFrac(st.fury);
+  P.mainBy = new Map([...P.byT].map(([t, r]) => [t, r.hp]));
   if(P.bonus){ bon = true; for(const f of log.slice()){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, koBonusAmt(f.a, P.bonus)); } }
   P.heal = Math.floor(P.toHp * PUNCH_HEAL) + P.leech;
   return P;
@@ -287,10 +288,10 @@ furyTipHTML = function(h){
   if(s.punchLs) L.push(`Blood gem: heal <b>${s.punchLs}%</b> of each hit`);
   if(st.weak) L.push(`<span class="ftneg">Weak: damage reduced</span>`);
   const T = [...lo.byT.keys()];
-  const next = T.length ? T.map(t => { const a = lo.byT.get(t), b = hi.byT.get(t) || a, ph = a.hits.length > 1 ? ` <span>(${a.hits.length} hits)</span>` : '';
+  const next = T.length ? T.map(t => { const a = lo.byT.get(t), b = hi.byT.get(t) || a, mh = lo.mainBy && lo.mainBy.get(t) || 0, ph = lo.bonus ? ` <span>(punch ${mh} + bonus ${a.hp - mh})</span>` : a.hits.length > 1 ? ` <span>(${a.hits.length} hits)</span>` : '';
       return `<b>${rng(a.hp, b.hp)}</b> damage to ${t.name}${ph}`; }).join(', ') : 'no target';
   return `<div class="ftip"><div class="ftcard">${makeCard(c).outerHTML}</div><div class="fttxt">
-    <b>Fury ${fury}/${FURY_NEED}</b><span>Every hit taken gives 1 Fury. At ${FURY_NEED} Fury the Counter Punch fires at the start or end of your turn (15 Fury: an extra punch for 60% damage, 20 Fury: 120%)${fury >= 2 * FURY_NEED ? ` – <b>${Math.floor(fury / FURY_NEED)} punches</b> ready!` : '.'}</span>
+    <b>Fury ${fury}/${FURY_NEED}</b><span>Every hit taken gives 1 Fury. At ${FURY_NEED} Fury the Counter Punch fires at the start or end of your turn (15 Fury: an extra punch for 60% damage, 20 Fury: 120%)${fury >= KO_BONUS_AT ? ` <b>${fury} Fury: all of it is used up.</b>` : ' All Fury is used up.'}</span>
     <div class="ftnext">Next Counter Punch: ${next}</div>
     <ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>
     <div class="ftheal">Heals <b>${rng(lo.heal, hi.heal)} HP</b> <span>(10% of the damage dealt to HP${s.punchLeech ? ' + Vampire' : ''}, +1 Max HP per hit)</span></div>
@@ -305,13 +306,13 @@ GEM_TYPES.bellgem.fx = () => 'Counter Punch only: +1 hit';
 async function koFireOnce(h){ const hi = histBegin(h, 'Counter Punch', true); try { await koFireOnce0(h); } finally { histEnd(hi); } }
 async function koFireOnce0(h){                                           // genau ein Counter Punch sofort (Last Resort), ignoriert Verzögerung
   if(h.dead || h.spec !== 'knockout' || (h.status.fury || 0) < FURY_NEED || !alive().length) return;
-  h.koOverFury = h.status.fury; h.status.fury = h.koOver ? 0 : h.status.fury - FURY_NEED; updateUnit(h);
+  h.koOverFury = h.status.fury; h.status.fury = 0;                  // 02.12.: gesamte Fury wird verbraucht updateUnit(h);
   await knockoutPunch(h);
 }
 checkPunchInner = async function(h){
   while(!h.dead && h.spec === 'knockout' && (h.status.fury || 0) >= FURY_NEED && alive().length){
     if(h.koDelayR != null){ const ok = S._koEnd ? S.round >= h.koDelayR + 1 : S.round >= h.koDelayR + 2; if(!ok) break; h.koDelayR = null; }
-    h.koOverFury = h.status.fury; h.status.fury = h.koOver ? 0 : h.status.fury - FURY_NEED; updateUnit(h);
+    h.koOverFury = h.status.fury; h.status.fury = 0;                  // 02.12.: gesamte Fury wird verbraucht updateUnit(h);
     await knockoutPunch(h);
   }
 };
@@ -382,7 +383,7 @@ Object.assign(C3H, {
     h.maxHp = Math.max(1, h.maxHp - 2); h.hp = Math.min(h.hp, h.maxHp); updateUnit(h); }},
   komighty:{post:async (h, c, s) => { const p = h.status.power || 0; if(p) gainFury(h, p, 'card'); if(s.ax.c3n && (h.status.fury || 0) >= 20) h.koAM = true; updateUnit(h); }},
 });
-STATUS.fury.tip = n => `Fury ${n}/${FURY_NEED}: every hit taken gives 1 Fury (DoT ticks count as one hit). With ${FURY_NEED} Fury at the start or end of your turn, the Counter Punch fires. At 15 Fury it gets an extra punch for 60% damage, at 20 Fury for 120%.`;
+STATUS.fury.tip = n => `Fury ${n}/${FURY_NEED}: every hit taken gives 1 Fury (DoT ticks count as one hit). With ${FURY_NEED} Fury at the start or end of your turn, the Counter Punch fires and uses up all Fury. At 15 Fury it gets an extra punch for 60% damage, at 20 Fury for 120%.`;
 function c3DeckLen(h){ return (h && h.deck || []).filter(c => !(CARDS[c.key] && CARDS[c.key].punchCard)).length; }
 /* Fury-Tooltip: Text bricht um statt über den Rand zu laufen (lange Gegnernamen, mehrere Ziele) */
 { const st = document.createElement('style'); st.textContent = '.ftip{max-width:calc(100vw - 24px)}.ftip .fttxt{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.ftip .fttxt span,.ftip li,.ftip .ftnext{overflow-wrap:anywhere}#tip .ftip .ftheal b,#tip .ftip .ftheal span{display:inline!important;margin:0!important}'; document.head.appendChild(st); }
