@@ -4,7 +4,7 @@
 const RS_GAP_MAX = 5 * 60 * 1000;                       // längere Pausen zwischen zwei Aktionen (AFK, Speichern & Beenden) zählen höchstens so viel
 const RS = {afterResume:false};
 function rsNew(a){ return {last:a && a.ts || 0, ms:0, rounds:0, fights:0, events:0, shops:0, camps:0, kN:0, kE:0, kB:0, biomes:[], h:{}}; }
-function rsH(id){ if(!S.rs) return null; return S.rs.h[id] = S.rs.h[id] || {cards:0, taken:0, falls:0, goldIn:0, goldOut:0, blows:0, blocked:0}; }
+function rsH(id){ if(!S.rs) return null; return S.rs.h[id] = S.rs.h[id] || {cards:0, taken:0, falls:0, goldIn:0, goldOut:0, blows:0, culls:0, blocked:0}; }
 /* Zeitstempel in jede neue Aktion (nur der Host/Solo-Client trägt ins Log ein; Gäste bekommen die Aktion samt Stempel) */
 { const _la = logAct; logAct = function(a){ if(a && typeof a === 'object' && a.ts == null){ try { a.ts = Date.now(); if(RS.afterResume){ a.rg = 1; RS.afterResume = false; } } catch(e){} } return _la.apply(this, arguments); }; }
 { const _cr = c3ResumeRun; c3ResumeRun = async function(){ const r = await _cr.apply(this, arguments); RS.afterResume = true; return r; }; }
@@ -92,14 +92,14 @@ function rsData(){
   const heroes = (S.party || []).map(id => S.heroes[id]).filter(Boolean).map(h => {
     const o = run[h.id] || {}, d = o.det || {}, dd = d.dmg || {}, hl = d.heal || {}, ex = (rs.h[h.id]) || {};
     return {h, v:{dmg:o.dmg || 0, hp:dd.hp || 0, shield:dd.shield || 0, direct:dd.direct || 0, dot:dd.dot || 0, thorns:dd.thorns || 0, taken:ex.taken || 0,
-      heal:o.heal || 0, healSelf:hl.self || 0, healTeam:hl.others || 0, block:o.block || 0, blockSelf:((d.block || {}).self) || 0, blockOth:((d.block || {}).others) || 0, blocked:ex.blocked || 0, debuff:Math.max(0, (o.debuff || 0) - rsDots(d.debuff)), dots:rsDots(d.debuff), buff:o.buff || 0, cards:ex.cards || 0, blows:ex.blows || 0,
+      heal:o.heal || 0, healSelf:hl.self || 0, healTeam:hl.others || 0, block:o.block || 0, blockSelf:((d.block || {}).self) || 0, blockOth:((d.block || {}).others) || 0, blocked:ex.blocked || 0, debuff:Math.max(0, (o.debuff || 0) - rsDots(d.debuff)), dots:rsDots(d.debuff), buff:o.buff || 0, cards:ex.cards || 0, blows:ex.blows || 0, culls:ex.culls || 0,
       goldIn:ex.goldIn || 0, goldOut:ex.goldOut || 0, falls:ex.falls || 0, deck:h.deck.length, gems:(h.gems || []).length}};
   });
   return {rs, heroes, rounds:rs.rounds + (S.round || 0)};
 }
 const RS_GROUPS = [   // Gruppe: [Name, Farbe, Symbol, Zeilen]; Zeile: [Schlüssel, Beschriftung, Unterzeile?, Krone?]
   ['Offense', '#ff7a6e', '<path d="M3 17 L15 5 M12 3 H17 V8 M3 17 L6 18 L5 15" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>',
-    [['dmg', 'Damage dealt', 0, 1], ['hp', 'against HP', 1], ['shield', 'against Block', 1], ['direct', 'direct', 1], ['dot', 'indirect (Poison, Burn, …)', 1], ['thorns', 'Thorns', 1], ['blows', 'Kills', 1, 1], ['dots', 'DoTs applied', 0, 1]]],
+    [['dmg', 'Damage dealt', 0, 1], ['hp', 'against HP', 1], ['shield', 'against Block', 1], ['direct', 'direct', 1], ['dot', 'indirect (Poison, Burn, …)', 1], ['thorns', 'Thorns', 1], ['blows', 'Kills', 1, 1], ['culls', 'Culls', 1], ['dots', 'DoTs applied', 0, 1]]],
   ['Defense', '#7fb8ff', '<path d="M10 2 L17 5 V10 C17 14 14 17 10 18 C6 17 3 14 3 10 V5 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',
     [['taken', 'Damage taken', 0, 0], ['blocked', 'Damage blocked', 1], ['block', 'Block gained', 0, 1], ['blockSelf', 'on self', 1], ['blockOth', 'on others', 1], ['falls', 'Times fallen', 0, 0]]],
   ['Support', '#7cd47c', '<path d="M10 17 C3 12 3 6 6.5 5 C8.5 4.5 10 6 10 7 C10 6 11.5 4.5 13.5 5 C17 6 17 12 10 17 Z" stroke="currentColor" stroke-width="2" fill="none" stroke-linejoin="round"/>',

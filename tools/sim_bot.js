@@ -56,6 +56,12 @@ function botStep(specIdx){
         if(d.type === 'buff') sc = 100; else if(d.type === 'skill') sc = 60;
         else if(d.type === 'block') sc = h.block < inc ? 85 : 15;
         else sc = 50 + (s.dmg || 0) * (s.hits || 1) * (s.aoe ? alive().length : 1);
+        if(s.ax && s.ax.c3 === 'cull'){                                                 // Executioner: Cull-Karten nur spielen, wenn die Schwelle nach dem Grundtreffer erreicht wird
+          const x = s.ax, al = alive(), thr = x.c3n / 100, below = e => e && !e.dead && e.hp - s.dmg < thr * e.maxHp;
+          if(x.c3k === 1){ const ok = al.filter(below).sort((a, b) => (a.boss ? 1 : 0) - (b.boss ? 1 : 0) || a.hp - b.hp)[0]; if(ok){ target = ok.id; sc = 130; } else sc = 35; }
+          else if(x.c3k === 2){ const last = al[al.length - 1], n = al.filter(e => e !== last && below(e)).length; if(!below(last)) continue; sc = 100 + 15 * Math.min(2, n); }
+          else { const nb = al.filter(e => !e.boss && below(e)).length, bb = al.some(e => e.boss && below(e)); if(!(nb >= 2 || bb || (nb >= 1 && inc >= h.hp))) continue; sc = 120 + 15 * nb; }
+        }
         if(s.cost === 0) sc += 8;
         if(c.key === 'sgchangemel' || c.key === 'sgcue') sc = 200;
         if(calmSc != null) sc = calmSc;
