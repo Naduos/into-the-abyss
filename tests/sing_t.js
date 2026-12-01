@@ -1,0 +1,157 @@
+(async () => {
+  FASTFWD = true; OPT.speed = 50;
+  const errs = []; let n = 0;
+  const wait = async () => { for(let i = 0; i < 400 && busy(); i++) await new Promise(r => setTimeout(r, 10)); return !busy(); };
+  const h = S.heroes.singer, others = () => heroList().filter(x => x !== h);
+  const ally = () => others()[0] || h, ally2 = () => others()[1] || ally();
+  const ck = (c, m) => { n++; if(!c) errs.push(m); };
+  const E = () => alive();
+  let cur = '';
+  function reset(spec){
+    for(const x of heroList()){ x.dead = false; x.maxHp = 100; x.hp = 60; x.block = 0; x.status = {}; x.energy = 5; x.hand = []; x.discard = []; x.vanished = []; x.draw = [...Array(20)].map(() => newCard(x === h ? 'sghum' : (Object.keys(CARDS).find(k => CARDS[k].char === clsOf(x.id) && CARDS[k].type === 'block' && !CARDS[k].spec) || 'defend'))); x.turnDone = false; x.bcopy = {}; x.bfoil = {}; }
+    h.spec = spec; h.sgRun = {}; krFightStart(h); h.energy = 10; h.sgCardsTurn = 0; h.sgPlayedTurn = []; h.sg.turnCheer = 0;
+    S.sgSpot = []; S.sgRequiem = null; S.sgBlind = null; S.round = S.round || 1;
+    S.enemies.forEach(e => { e.dead = false; e.hp = e.maxHp = 300; e.block = 0; e.status = {}; e.passive = {}; e.dmTaunt = false; delete e.tauntBy; delete e.sgShutSaved; e.mindStun = false; e.mindCD = 0; e.ccImmune = false; e.frozen = false; e.intent = {dmg:5, name:'Hit'}; if(e.el) updateUnit(e); });
+    S.phase = 'hero'; S.active = h.id; heroList().forEach(updateUnit);
+  }
+  async function play(key, o = {}){
+    const who = o.by || h; const c = newCard(key); if(o.up) c.upgraded = true; who.hand.push(c); who.deck.push(c);
+    const e0 = window.__errN;
+    dispatch({t:'play', h:who.id, card:c.id, target:o.t ? o.t.id : undefined, target2:o.t2 ? o.t2.id : undefined, opt:o.opt});
+    if(!(await wait())) errs.push(cur + ': HANG');
+    if(who.hand.includes(c)) errs.push(cur + ': not played (cost ' + stats(c).cost + ', energy ' + who.energy + ')');
+    if(window.__errN > e0) errs.push(cur + ': JS ' + window.__errs.slice(e0).join(' | ').slice(0, 400));
+    return c;
+  }
+  const hpE = () => E().reduce((a, e) => a + e.hp, 0);
+  const blk = x => Object.keys(CARDS).find(k => CARDS[k].char === clsOf(x.id) && CARDS[k].type === 'block' && !CARDS[k].spec && !CARDS[k].custom) || Object.keys(CARDS).find(k => CARDS[k].char === clsOf(x.id) && CARDS[k].type === 'block');
+  const hit = (e, t, n) => { const pa = S.actor; S.actor = e; dealDamage(t, n); S.actor = pa; };
+  const T = async (name, fn) => { cur = name; try { await fn(); } catch(ex){ errs.push(name + ': EXC ' + ex.message + ' ' + (ex.stack || '').split('\n')[1]); } };
+  const NE = E().length;
+  /* ================= MELODY ================= */
+  await T('melody start cheer', async () => { reset('melody'); const m = 3 * Math.max(0, 3 - (heroList().length - 1)); ck(sgMelStart(h) === m, `start cheer ${sgMelStart(h)} != ${m}`); });
+  await T('melody ally card +1 cheer', async () => { reset('melody'); h.energy = 0; if(ally() !== h){ ally().energy = 5; await play(blk(ally()), {by:ally(), t:ally()}); ck(h.energy === 1, 'cheer after ally card = ' + h.energy); } });
+  await T('sghum', async () => { reset('melody'); const a = ally(); await play('sghum', {t:a}); ck(a.hp === 64, 'hum heal ' + a.hp); });
+  await T('sghum+', async () => { reset('melody'); const a = ally(); await play('sghum', {t:a, up:1}); ck(a.hp === 66, 'hum+ heal ' + a.hp); });
+  await T('sgsoftchord', async () => { reset('melody'); const a = ally(); await play('sgsoftchord', {t:a}); ck(a.block === 5, 'softchord block ' + a.block); });
+  await T('sgprelude', async () => { reset('melody'); const a = ally(); await play('sgprelude', {t:a}); ck(a.block === 3 && h.hand.length === 1, `prelude block ${a.block} hand ${h.hand.length}`); });
+  await T('sgcleansing', async () => { reset('melody'); const a = ally(); a.status.weak = 2; h.status.poison = 2; await play('sgcleansing', {t:a, up:1}); ck(!a.status.weak && !h.status.poison && h.hand.length === 1, `cleansing ${a.status.weak} ${h.status.poison} hand ${h.hand.length}`); });
+  await T('sgloudnoise', async () => { reset('melody'); await play('sgloudnoise'); ck(E().every(e => e.status.weak === 1), 'loudnoise weak'); });
+  await T('sgwarmsound', async () => { reset('melody'); await play('sgwarmsound'); ck(living().every(x => x.block === 6), 'warmsound'); });
+  await T('sgpeptalk', async () => { reset('melody'); const a = ally(); await play('sgpeptalk', {t:a}); ck(a.status.power === 1, 'peptalk ' + a.status.power); });
+  await T('sggracenote', async () => { reset('melody'); const a = ally(); await play('sggracenote', {t:a}); ck(a.hp === 63 && h.hand.length === 1, `grace ${a.hp} hand ${h.hand.length}`); await play('sggracenote', {t:a}); ck(h.hand.length === 1, 'grace second card should not draw: ' + h.hand.length); });
+  await T('sgtempo', async () => { reset('melody'); const a = ally(); await play('sgtempo', {t:a}); ck(a.status.sgDrawNext === 1, 'tempo'); krTurnStart(a); ck(a.sgDrawBonus === 1, 'tempo bonus'); });
+  await T('sglullaby', async () => { reset('melody'); h.sgMel = ['melancholy']; sgMelSync(h); const a = ally(); a.status.weak = 1; await play('sglullaby', {t:a}); ck(a.block === 5 && !a.status.weak, `lullaby ${a.block} ${a.status.weak}`); });
+  await T('sgsmallnote', async () => { reset('melody'); const a = ally(); await play('sgsmallnote', {t:a}); ck(a.hp === 68, 'smallnote ' + a.hp); });
+  await T('sglisten', async () => { reset('melody'); const e = E()[0]; await play('sglisten', {t:e}); ck(e.mindStun, 'listen stun'); ck(h.vanished.some(c => c.key === 'sglisten'), 'listen vanish'); });
+  await T('sgbacking', async () => { reset('melody'); await play('sgbacking'); ck(living().every(x => x.hp === 64), 'backing'); });
+  await T('sgcounterpoint', async () => { reset('melody'); h.sgMel = ['melancholy']; sgMelSync(h); const e = E()[0]; await play('sgcounterpoint', {t:e}); ck(e.status.vulnerable === 2 && e.status.weak === 1, `counterpoint ${e.status.vulnerable} ${e.status.weak}`); });
+  await T('sgmetronome', async () => { reset('melody'); await play('sgmetronome'); ck(h.status.sgMetro === 1, 'metro'); h.energy = 0; sgMelRefill(h); ck(h.energy === sgMelStart(h) + 1, 'metro refill ' + h.energy); });
+  await T('sgrefrain', async () => { reset('melody'); const a = ally(); const c1 = await play('sghum', {t:a}); await play('sgrefrain'); ck(h.hand.includes(c1) && stats(c1).cost === 2, 'refrain return/cost ' + stats(c1).cost); });
+  await T('sgoctave', async () => { reset('melody'); const e = E()[0]; others().forEach(x => x.status.weak = 2); await play('sgoctave', {t:e}); ck(others().every(x => !x.status.weak) && (others().length === 0 || e.status.weak > 0), 'octave ' + e.status.weak); });
+  await T('sgreverb', async () => { reset('melody'); await play('sgreverb', {up:1}); ck(living().every(x => x.hp === 80), 'reverb'); ck(others().every(x => x.hand.length === 1), 'reverb+ draw'); });
+  await T('sgduett', async () => { reset('melody'); const a = ally(), b = ally2(); await play('sgduett', {t:a}); h.energy = 0; if(a !== h){ a.energy = 5; await play(blk(a), {by:a, t:a}); ck(h.energy === 2, 'duett x2 ' + h.energy); }
+    if(b !== a && b !== h){ b.energy = 5; await play(blk(b), {by:b, t:b}); ck(h.energy === 2, 'duett others 0: ' + h.energy); } });
+  await T('sgheadphones', async () => { reset('melody'); h.sgMel = ['lament']; sgMelSync(h); await play('sgheadphones'); ck(sgRun(h).head && !(h.sgMel || []).length, 'headphones'); const e = E()[0], hp0 = e.hp; await play('sghum', {t:e}); ck(hp0 - e.hp === 4, 'headphones heal->dmg ' + (hp0 - e.hp)); await play('sgbacking', {t:e}); ck(E().every(x => x.hp < 300), 'headphones backing all'); ck(!cardPool(h.id, 'melody').includes('sgpolyphony'), 'headphones pool'); });
+  await T('sguptempo', async () => { reset('melody'); const a = ally(); const e0 = a.energy; await play('sguptempo', {t:a}); ck(a === h || (a.energy === e0 + 1 && a.status.sgDrawNext === 1), 'uptempo'); });
+  await T('sganthem', async () => { reset('melody'); await play('sganthem'); ck(living().every(x => x.status.might === 1), 'anthem ' + living().map(x => x.status.might)); });
+  await T('sgsustain', async () => { reset('melody'); await play('sgsustain'); const a = ally(); a.hp = 99; await play('sghum', {t:a}); ck(a.hp === 100 && a.block === 3, `sustain ${a.hp} ${a.block}`); });
+  await T('sgsonata', async () => { reset('melody'); const F = formationLiving(); await play('sgsonata', {t:F[0]}); const ex = [90, 80, 70, 60]; ck(F.every((u, i) => u.hp === Math.min(100, ex[i] || 60)), 'sonata ' + F.map(u => u.hp)); });
+  await T('sgfavourite', async () => { reset('melody'); h.sgMel = ['lament']; sgMelSync(h); await play('sgfavourite'); ck(sgRun(h).fav === 'lament' && sgMelLv(h, 'lament') === 2, 'fav'); const a = ally(); await play('sghum', {t:a}); ck(a.hp === 68, 'fav lament +4: ' + a.hp); krFightStart(h); ck((h.sgMel || [])[0] === 'lament', 'fav persists'); sgGiveChangeCard(h); ck(!h.hand.some(c => c.key === 'sgchangemel'), 'fav no change card'); });
+  await T('sgcrescendo', async () => { reset('melody'); const a = ally(); await play('sghum', {t:a}); await play('sghum', {t:a}); await play('sgcrescendo', {t:a}); ck(a.status.power === 2, 'crescendo (2 Karten davor) ' + a.status.power); });
+  await T('sgrequiem', async () => { reset('melody'); await play('sgrequiem'); const a = ally(); hit(E()[0], a, 500); checkHeroDeaths(); await new Promise(r => setTimeout(r, 300)); ck(!a.dead && a.hp === 16, 'requiem ' + a.hp + ' dead ' + a.dead); a.dead = false; });
+  await T('sgpolyphony', async () => { reset('melody'); await play('sgpolyphony'); await play('sgchangemel', {opt:'drive'}); h.sgChanged = false; await play('sgchangemel', {opt:'lament'}); ck((h.sgMel || []).length === 2, 'poly ' + h.sgMel); });
+  await T('sgrising', async () => { reset('melody'); const a = ally(); await play('sgrising', {t:a}); ck(h.hand.length === 2, 'rising draw'); h.energy = 0; if(a !== h){ a.energy = 5; await play(blk(a), {by:a, t:a}); ck(h.energy === 2, 'rising +1 ' + h.energy); } });
+  await T('sgsingsong fill', async () => { reset('melody'); const O = others(); if(O.length < 2) return; O[0].energy = 9; O[1].energy = 2; h.energy = 6; await play('sgsingsong'); ck(O[0].energy === 9 && O[1].energy > 2, `fill ${O[0].energy}/${O[1].energy}`); });
+  await T('sgsingsong', async () => { reset('melody'); h.energy = 8; const e0 = others().reduce((t, x) => t + x.energy, 0); await play('sgsingsong'); const e1 = others().reduce((t, x) => t + x.energy, 0); ck(h.energy === 0 && (others().length === 0 || e1 - e0 === 6), `singsong ${e1 - e0}`); });
+  await T('sgmagnum', async () => { reset('melody'); await play('sgmagnum'); h.energy = 8; sgMelRefill(h); ck(h.energy === Math.min(10, sgMelStart(h) + 5), 'magnum ' + h.energy); });
+  await T('sgchangemel', async () => { reset('melody'); const a = others()[0], e0 = others().map(x => x.energy); await play('sgchangemel', {opt:'drive', t:a}); ck((h.sgMel || [])[0] === 'drive' && h.status.sgDrive, 'change mel'); ck(others().every((x, i) => x.energy === Math.min(MAX_SAVED_ENERGY, e0[i] + (x === a ? 1 : 0))), 'change mel energy (only target)'); });
+  await T('melody costs', async () => { reset('melody'); h.sgMel = ['lament']; sgMelSync(h); const c = newCard('sgsmallnote'); h.hand.push(c); ck(stats(c).cost === 1, 'lament smallnote cost ' + stats(c).cost); const c2 = newCard('sghum'); h.hand.push(c2); ck(stats(c2).cost === 1, 'min 1');
+    h.sgMel = ['drive']; const c3 = newCard('sgpeptalk'); h.hand.push(c3); ck(stats(c3).cost === 1, 'drive peptalk ' + stats(c3).cost); h.sgMel = ['melancholy']; const c4 = newCard('sgloudnoise'); h.hand.push(c4); ck(stats(c4).cost === 3, 'melancholy loud ' + stats(c4).cost); h.hand = []; });
+  await T('melody lament +2', async () => { reset('melody'); h.sgMel = ['lament']; sgMelSync(h); const a = ally(); await play('sghum', {t:a}); ck(a.hp === 66, 'lament heal ' + a.hp); });
+  await T('melody drive +1 stack', async () => { reset('melody'); h.sgMel = ['drive']; sgMelSync(h); const a = ally(); await play('sgpeptalk', {t:a}); ck(a.status.power === 2, 'drive power ' + a.status.power); });
+  await T('melody melancholy', async () => { reset('melody'); h.sgMel = ['melancholy']; sgMelSync(h); const a = ally(); if(a !== h){ a.status.weak = 3; a.energy = 5; await play(blk(a), {by:a, t:a}); ck(a.status.weak === 2, 'melancholy -1 ' + a.status.weak); } });
+  await T('change card each round', async () => { reset('melody'); sgGiveChangeCard(h); sgGiveChangeCard(h); ck(h.hand.filter(c => c.key === 'sgchangemel').length === 1, 'one change card'); });
+  /* ================= DISS RAPPER ================= */
+  const R = () => sgS(h);
+  await T('sgmiccheck', async () => { reset('dissrapper'); const e = E()[0], h0 = e.hp; await play('sgmiccheck', {t:e}); ck(h0 - e.hp === 5, 'miccheck ' + (h0 - e.hp)); });
+  await T('sghook hype', async () => { reset('dissrapper'); const a = ally(); await play('sghook', {t:a}); ck(a.status.power === 1 && R().cheer === 1, `hook hype ${a.status.power} cheer ${R().cheer}`); });
+  await T('sghook diss', async () => { reset('dissrapper'); const e = E()[0]; await play('sghook', {t:e}); ck(e.status.weak === 1 && R().boo === 1, `hook diss ${e.status.weak} boo ${R().boo}`); });
+  await T('sgduck', async () => { reset('dissrapper'); await play('sgduck'); ck(h.block === 5, 'duck'); });
+  await T('sgopeningbars', async () => { reset('dissrapper'); const a = ally(), e = E()[0]; await play('sgopeningbars', {t:a}); await play('sgopeningbars', {t:e}); ck(a.status.guard === 2 && e.status.vulnerable === 2, 'opening bars'); });
+  await T('sgpunchline', async () => { reset('dissrapper'); const e = E()[0]; e.status.weak = 1; e.status.poison = 2; const h0 = e.hp; await play('sgpunchline', {t:e}); ck(h0 - e.hp === 8, 'punchline ' + (h0 - e.hp)); });
+  await T('sgnamedrop', async () => { reset('dissrapper'); const e = E()[0]; await play('sgnamedrop', {t:e}); ck(e.status.mark === 8 && h.hand.length === 1 && R().boo === 1, 'namedrop'); });
+  await T('sgshoutout', async () => { reset('dissrapper'); const a = ally(); await play('sgshoutout', {t:a}); ck(a.status.power === 2, 'shoutout ' + a.status.power); });
+  await T('sgcrowdwork', async () => { reset('dissrapper'); await play('sgcrowdwork', {t:ally()}); await play('sgcrowdwork', {t:E()[0]}); ck(R().cheer === 1 && R().boo === 1 && h.hand.length === 2, `crowdwork ${R().cheer}/${R().boo}`); });
+  await T('sgheckle', async () => { reset('dissrapper'); await play('sgheckle'); ck(E().every(e => e.status.weak === 1) && R().boo === Math.min(NE, 9) % 10, 'heckle boo ' + R().boo); });
+  await T('sgbounce', async () => { reset('dissrapper'); R().cheer = 4; await play('sgbounce'); ck(h.block === 5, 'bounce ' + h.block); });
+  await T('sgdoubletime', async () => { reset('dissrapper'); await play('sgdoubletime'); const a = ally(), e = E()[E().length - 1]; await play('sghook', {t:a, t2:e}); ck(a.status.power === 1 && e.status.weak === 1, `doubletime ${a.status.power} ${e.status.weak}`); });
+  await T('sgadlib', async () => { reset('dissrapper'); const e = E()[0]; e.status.weak = 2; const h0 = e.hp; await play('sgadlib', {t:e}); ck(h0 - e.hp === 6 && R().boo === 2, `adlib ${h0 - e.hp} boo ${R().boo}`); });
+  await T('sgcallresp', async () => { reset('dissrapper'); await play('sgcallresp'); ck(living().every(x => x.status.power === 1) && E().every(e => e.status.mark === 5), 'callresp'); });
+  await T('sgroast', async () => { reset('dissrapper'); await play('sgroast', {t:ally()}); ck(living().every(x => x.status.guard === 1 && x.block === 3), 'roast hype'); const e = E()[0]; await play('sgroast', {t:e}); ck(e.status.weak === 2 && e.status.vulnerable === 2, 'roast diss'); });
+  await T('sgbeef', async () => { reset('dissrapper'); const e = E()[0]; await play('sgbeef', {t:e}); const f = formationLiving()[0]; ck(e.status.vulnerable === 1 && dmTauntedBy(e) === f, 'beef taunt'); });
+  await T('sgfreestyle', async () => { reset('dissrapper'); const e0 = h.energy; await play('sgfreestyle'); ck(h.hand.length === 2 && h.energy === e0 - 1 + 1, 'freestyle'); });
+  await T('sgdisstrack', async () => { reset('dissrapper'); const e = E()[0]; e.status.weak = 2; e.status.vulnerable = 3; e.status.mark = 4; await play('sgdisstrack', {t:e, up:1}); ck(e.status.weak === 4 && e.status.vulnerable === 6 && e.status.mark === 8, `disstrack ${e.status.weak} ${e.status.vulnerable} ${e.status.mark}`); });
+  await T('sghypetrain', async () => { reset('dissrapper'); await play('sghypetrain'); const b0 = living().reduce((t, x) => t + x.block, 0); sgGain(h, 2, 0); ck(living().reduce((t, x) => t + x.block, 0) - b0 === 4, 'hypetrain'); });
+  await T('sghaters', async () => { reset('dissrapper'); await play('sghaters'); const h0 = hpE(); sgGain(h, 0, 2); ck(h0 - hpE() === 4, 'haters ' + (h0 - hpE())); });
+  await T('sgcallout', async () => { reset('dissrapper'); if(E().length > 1){ const e = E()[E().length - 1]; await play('sgcallout', {t:e}); ck(alive()[0] === e && e.status.vulnerable === 2, 'callout'); } });
+  await T('sgmicdrop', async () => { reset('dissrapper'); R().boo = 4; const e = E()[0], h0 = e.hp; await play('sgmicdrop', {t:e}); ck(h0 - e.hp === 12 && R().boo === 0, 'micdrop ' + (h0 - e.hp)); });
+  await T('sgcrowdsurf', async () => { reset('dissrapper'); R().cheer = 3; await play('sgcrowdsurf'); ck(living().every(x => x.block === 6) && R().cheer === 0, 'crowdsurf'); });
+  await T('sgremix', async () => { reset('dissrapper'); R().boo = 3; await play('sgremix', {t:ally()}); ck(R().cheer === 3 && R().boo === 0, `remix ${R().cheer}/${R().boo}`); });
+  await T('sgplatinum ovation', async () => { reset('dissrapper'); await play('sgplatinum'); R().cheer = 6; const e0 = others().map(x => x.energy); await play('sghook', {t:ally()}); ck(R().cheer === 0 && living().every(x => x.status.sgOvation), 'platinum ovation ' + R().cheer); ck(others().every((x, i) => x.energy === e0[i] + 1 || x.spec === 'melody'), 'ovation energy'); });
+  await T('shutdown', async () => { reset('dissrapper'); R().boo = 9; const e = E()[0]; e.status.strength = 3; await play('sghook', {t:e}); ck(R().boo === 0 && E().every(x => x.status.weak >= 3 && x.status.sgShut), 'shutdown'); ck(!e.status.strength, 'shutdown suppress'); dmEnemyActed(e); ck(e.status.strength === 3 && !e.status.sgShut, 'shutdown restore'); });
+  await T('tumult', async () => { reset('dissrapper'); R().cheer = 4; R().boo = 5; const h0 = hpE(); await play('sghook', {t:ally()}); ck(R().cheer === 0 && R().boo === 0 && h0 - hpE() >= 40, 'tumult dmg ' + (h0 - hpE())); });
+  await T('sgriot', async () => { reset('dissrapper'); await play('sgriot'); R().cheer = 5; R().boo = 6; await play('sgcrowdwork', {t:ally()}); ck(R().cheer === 3 && R().boo === 3, `riot half ${R().cheer}/${R().boo}`); });
+  await T('sgfeature', async () => { reset('dissrapper'); const a = ally(); a.status.might = 2; a.status.power = 3; await play('sgfeature', {t:a}); ck(a.status.might === 4 && a.status.power === 6, 'feature'); });
+  await T('sgcareerender', async () => { reset('dissrapper'); const e = E()[0]; e.status.weak = 1; e.status.poison = 1; e.status.burn = 1; const h0 = e.hp; await play('sgcareerender', {t:e}); ck(h0 - e.hp === 28, 'career crit ' + (h0 - e.hp)); e.hp = 5; e.status = {}; await play('sgcareerender', {t:e}); ck(R().cheer >= 5, 'career kill cheer ' + R().cheer); });
+  await T('sgcancel', async () => { reset('dissrapper'); if(E().length > 1){ const e = E()[0]; e.status.weak = 2; e.status.poison = 3; await play('sgcancel', {t:e}); ck(E().slice(1).every(x => x.status.weak === 2 && x.status.poison === 3), 'cancel'); } });
+  await T('sgdencore', async () => { reset('dissrapper'); R().cheer = 5; R().boo = 4; await play('sgcrowdwork', {t:E()[0]}); const h0 = hpE(); await play('sgdencore'); ck(h0 - hpE() >= 40, 'encore! tumult ' + (h0 - hpE())); });
+  await T('sggoat', async () => { reset('dissrapper'); await play('sggoat'); const a = ally(), e = E()[0]; await play('sgopeningbars', {t:e, t2:a}); ck(e.status.vulnerable === 2 && a.status.guard === 2, 'goat'); });
+  await T('sgworldtour', async () => { reset('dissrapper'); await play('sgworldtour'); krTurnStart(h); ck(R().cheer === 2 && R().boo === 2, 'worldtour'); });
+  /* ================= POP IDOL ================= */
+  const P = () => sgS(h);
+  await T('sghighnote', async () => { reset('popidol'); const e = E()[0], h0 = e.hp; await play('sghighnote', {t:e}); ck(h0 - e.hp === 6 && P().cheer === 1, 'highnote ' + (h0 - e.hp) + ' cheer ' + P().cheer); });
+  await T('star power', async () => { reset('popidol'); P().cheer = 9; const e = E()[0], h0 = e.hp; await play('sghighnote', {t:e}); ck(h0 - e.hp === 9, 'star +3 ' + (h0 - e.hp)); });
+  await T('max 3/turn', async () => { reset('popidol'); for(let i = 0; i < 5; i++) await play('sgpose'); ck(P().cheer === 3, 'turn cap ' + P().cheer); });
+  await T('sgpose', async () => { reset('popidol'); await play('sgpose'); ck(h.block === 5, 'pose'); });
+  await T('sgwarmup', async () => { reset('popidol'); await play('sgwarmup'); ck(P().cheer === 3 && h.hand.length === 1, 'warmup ' + P().cheer); });
+  await T('sgglitter', async () => { reset('popidol'); const h0 = hpE(); await play('sgglitter'); ck(h0 - hpE() === 3 * NE, 'glitter ' + (h0 - hpE())); });
+  await T('sgcatchyhook encore', async () => { reset('popidol'); P().cheer = 5; const e = E()[0], h0 = e.hp; await play('sgcatchyhook', {t:e}); ck(h.sgEnc && h.sgEnc.cost === 1, 'encore offered'); dispatch({t:'sgencore', h:h.id}); await wait(); ck(h0 - e.hp === 8 + 2 * 2 - 0 || h0 - e.hp >= 8, 'encore dmg ' + (h0 - e.hp)); ck(P().cheer === 5 + 1 - 1, 'encore cost cheer ' + P().cheer); });
+  await T('sgdancestep', async () => { reset('popidol'); await play('sgdancestep'); ck(h.block === 4 && P().cheer === 2, 'dancestep'); });
+  await T('sgblowkiss', async () => { reset('popidol'); const e = E()[0]; await play('sgblowkiss', {t:e}); ck(e.status.weak === 1, 'blowkiss'); });
+  await T('sgstepinto', async () => { reset('popidol'); const a = ally(); await play('sgstepinto', {t:a}); ck((S.sgSpot || []).includes(a.id) && a.status.sgSpotlight, 'stepinto'); });
+  await T('sgpopbeat', async () => { reset('popidol'); const e = E()[0], h0 = e.hp; await play('sgpopbeat', {t:e}); ck(h0 - e.hp === 6, 'popbeat ' + (h0 - e.hp)); });
+  await T('sgfanservice', async () => { reset('popidol'); P().cheer = 6; await play('sgfanservice'); ck(h.block === 6, 'fanservice ' + h.block); });
+  await T('sgchorus', async () => { reset('popidol'); P().cheer = 3; await play('sgchorus', {t:E()[0]}); ck(h.sgEnc && h.sgEnc.cost === 2, 'chorus encore 2'); dispatch({t:'sgencno', h:h.id}); await wait(); ck(!h.sgEnc, 'encore skip'); });
+  await T('sglightshow', async () => { reset('popidol'); const h0 = hpE(); await play('sglightshow'); ck(h0 - hpE() === 4 * NE && E().every(e => e.status.weak === 1), 'lightshow'); });
+  await T('sgcostume', async () => { reset('popidol'); h.status.weak = 1; await play('sgcostume'); ck(h.block === 6 && !h.status.weak, 'costume'); });
+  await T('sgviral', async () => { reset('popidol'); P().cheer = 0; await play('sgviral'); await play('sgcatchyhook', {t:E()[0]}); ck(h.sgEnc, 'viral offers free'); const c0 = P().cheer; dispatch({t:'sgencore', h:h.id}); await wait(); ck(P().cheer >= c0, 'viral free ' + P().cheer); });
+  await T('sgbackup', async () => { reset('popidol'); const a = ally(); sgSpotSet(a, h); await play('sgbackup'); ck(a.block === 8 && h.block === (a === h ? 8 : 4), `backup ${a.block} ${h.block}`); });
+  await T('sgdivamoment', async () => { reset('popidol'); sgSpotSet(ally(), h); await play('sgdivamoment'); ck(S.sgSpot.includes(h.id) && h.status.guard === 2, 'diva'); });
+  await T('spot bonus', async () => { reset('popidol'); const a = ally(); if(a !== h){ sgSpotSet(a, h); P().cheer = 6; const e = E()[0], h0 = e.hp; a.energy = 5; const k = Object.keys(CARDS).find(k => CARDS[k].char === clsOf(a.id) && CARDS[k].type === 'attack' && !CARDS[k].spec && !CARDS[k].aoe && (CARDS[k].hits || 1) === 1 && !CARDS[k].dmgMax); if(k){ const base = stats(newCard(k)).dmg; await play(k, {by:a, t:e}); ck(h0 - e.hp >= base + 2, `spot bonus ${h0 - e.hp} vs ${base}+2 (${k})`); } } });
+  await T('idol hit -2 / spot +1', async () => { reset('popidol'); P().cheer = 6; sgSpotSet(ally(), h); hit(E()[0], h, 5); ck(P().cheer === (ally() === h ? 7 : 4), 'hit -2: ' + P().cheer); if(ally() !== h){ hit(E()[0], ally(), 5); ck(P().cheer === 5, 'spot +1: ' + P().cheer); } });
+  await T('sgshowgoeson', async () => { reset('popidol'); await play('sgshowgoeson'); P().cheer = 4; hit(E()[0], h, 5); ck(P().cheer === 5, 'showgo ' + P().cheer); });
+  await T('sgstagepres', async () => { reset('popidol'); await play('sgstagepres'); P().cheer = 6; ck(sgStarBonus(h) === 3, 'stage presence'); });
+  await T('sgcollab', async () => { reset('popidol'); const a = ally(); sgSpotSet(a, h); const e0 = a.energy; await play('sgcollab'); ck(a.energy === e0 + 2 - (a === h ? 2 : 0) && a.status.sgDrawNext === 2, 'collab'); });
+  await T('sgearworm', async () => { reset('popidol'); const e = E()[0]; const c = newCard('sgearworm'); h.hand.push(c); h.deck.push(c); dispatch({t:'play', h:h.id, card:c.id, target:e.id}); await wait(); dispatch({t:'sgencno', h:h.id}); h.discard = h.discard.filter(x => x !== c); h.hand.push(c); P().cheer = 0; const h0 = e.hp; dispatch({t:'play', h:h.id, card:c.id, target:e.id}); await wait(); ck(h0 - e.hp === 12, 'earworm grow ' + (h0 - e.hp)); });
+  await T('sglaser', async () => { reset('popidol'); P().cheer = 10; const h0 = hpE(); await play('sglaser'); ck(h0 - hpE() === 2 * NE * (5 + 3), 'laser ' + (h0 - hpE())); });
+  await T('sgsro', async () => { reset('popidol'); await play('sgsro'); ck(h.block === 8 && P().cheer === 1 + NE, 'sro ' + P().cheer); });
+  await T('sgmeetgreet', async () => { reset('popidol'); P().cheer = 6; await play('sgmeetgreet'); ck(living().every(x => x.hp === 66) && P().cheer === 2, 'meet ' + P().cheer); });
+  await T('sgcharttopper', async () => { reset('popidol'); await play('sgcharttopper'); ck(sgIdolMax(h) === 30, 'chart max'); const c0 = P().cheer; krTurnStart(h); ck(P().cheer === c0 + 1, 'chart turn'); });
+  await T('sggrandfinale', async () => { reset('popidol'); P().cheer = 5; const e = E()[0], h0 = e.hp; await play('sggrandfinale', {t:e}); ck(h0 - e.hp === 15 && P().cheer === 1, 'finale ' + (h0 - e.hp) + ' cheer ' + P().cheer); });
+  await T('sgencenc', async () => { reset('popidol'); const c = newCard('sgcatchyhook'); h.discard.push(c); h.deck.push(c); await play('sgencenc'); ck(h.hand.includes(c) && stats(c).cost === 0, 'encenc'); });
+  await T('sgprismatic', async () => { reset('popidol'); await play('sgprismatic'); sgSpotSet(ally(), h); sgSpotSet(ally2(), h); sgSpotSet(h, h); ck(S.sgSpot.length === 2, 'prism ' + S.sgSpot); });
+  await T('sgblinding', async () => { reset('popidol'); sgSpotSet(h, h); await play('sgblinding'); ck(E().every(e => e.status.weak === 2), 'blinding weak'); const e = E()[0], h0 = e.hp; hit(e, h, 1); ck(h0 - e.hp > 0, 'blinding reflect'); });
+  await T('sgsuperstar', async () => { reset('popidol'); await play('sgsuperstar'); P().cheer = 5; await play('sgcatchyhook', {t:E()[0]}); ck(h.sgEnc && h.sgEnc.cost === 1, 'superstar cost'); const hd = h.hand.length; dispatch({t:'sgencore', h:h.id}); await wait(); ck(h.hand.length === hd + 1, 'superstar draw'); });
+  await T('sgonemore', async () => { reset('popidol'); const e = E()[0]; await play('sghighnote', {t:e}); await play('sgpose'); dispatch({t:'sgencno', h:h.id}); const h0 = hpE(), b0 = h.block; await play('sgonemore'); ck(h0 - hpE() >= 6 && h.block >= b0 + 5, `onemore ${h0 - hpE()} ${h.block - b0}`); });
+  await T('sglegends', async () => { reset('popidol'); await play('sglegends', {up:1}); hit(E()[0], h, 500); checkHeroDeaths(); ck(!h.dead && h.hp === 1 && P().cheer === 20 && h.block === 15 && S.sgSpot.includes(h.id), `legends hp ${h.hp} cheer ${P().cheer} blk ${h.block}`); });
+  /* ================= Geschenke ================= */
+  await T('giftsong', async () => { reset('melody'); const a = ally(); h.energy = 5; await play('giftsong', {t:a}); ck(a.hp === 65, 'giftsong ' + a.hp); });
+  await T('gifthype', async () => { reset('dissrapper'); await play('gifthype'); ck(R().cheer === 1 && R().boo === 1, 'gifthype ' + R().cheer + '/' + R().boo); });
+  await T('giftfame', async () => { reset('popidol'); await play('giftfame', {t:E()[0]}); ck(P().cheer === 4, 'giftfame ' + P().cheer); });
+  /* Kartentexte */
+  for(const k of Object.keys(CARDS).filter(k => CARDS[k].char === 'singer' || ['giftsong', 'gifthype', 'giftfame'].includes(k))) for(const up of [false, true]){ n++;
+    try { const el = makeCard({id:'x' + k + up, key:k, gems:[], upgraded:up}); const t = el.innerText; if(/undefined|NaN|\[object|null/.test(t)) errs.push(k + ' text: ' + t.replace(/\s+/g, ' ').slice(0, 200)); if(!SVG['card_' + k]) errs.push(k + ' no art'); } catch(ex){ errs.push(k + ' makeCard ' + ex.message); } }
+  heroList().forEach(x => { x.dead = false; x.hp = x.maxHp; });
+  return {n, errs};
+})()
