@@ -114,7 +114,7 @@ sgAdd({
   sgcareerender:{name:'Career Ender', rarity:'epic', cost:3, type:'attack', dmg:14, ax:{sgCrit3:1, sgKillCheer:5}, up:{dmg:4}, upText:'18 damage',
     txt:() => [SGC(false, 'Crit if the target has 3 or more different debuffs.'), SGC(false, 'On kill: gain 5 Cheer.')]},
   sgcancel:     {name:'Cancel Culture', rarity:'epic', cost:3, type:'skill', ax:{needT:1, sgCancel:1}, up:{cost:-1}, upText:'Costs 2', txt:() => ['Copy all debuffs of the enemy to ALL other enemies.']},
-  sgdencore:    {name:'Encore!', rarity:'legendary', basic:true, token:true, noPool:true, cost:2, type:'skill', ax:{sgEncoreLast:1}, up:{ax:{sgEncGain:3}}, upText:'Also gain 3 Cheer', txt:(s, x) => ['Trigger the last Ovation, Shutdown or Tumult of this fight again.', ...(x.sgEncGain ? [`Gain <b>${x.sgEncGain}</b> Cheer.`] : [])]},
+  sgdencore:    {name:'Encore!', rarity:'legendary', basic:true, token:true, noPool:true, cost:2, type:'skill', ax:{sgEncoreLast:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Trigger the last Ovation, Shutdown or Tumult of this fight again.']},
   sgcurtain:    {name:'Curtain Call', rarity:'legendary', cost:2, type:'buff', buff:{key:'sgCurtain', n:1}, buffText:'After each Ovation, Shutdown or Tumult, add an Encore! with Vanish to your hand next turn.', up:{}, upText:'The Encore is upgraded and has no Vanish'},
   sggoat:       {name:'G.O.A.T.', rarity:'legendary', cost:4, type:'buff', buff:{key:'sgGoat', n:1}, buffText:'Your Choose cards always do both sides.', up:{cost:-1}, upText:'Costs 3'},
   sgworldtour:  {name:'World Tour', rarity:'legendary', cost:3, type:'buff', buff:{key:'sgWorldTour', n:2}, buffText:'Gain 2 Cheer and 2 Boo at the start of each of your turns.', up:{buffN:1}, upText:'3 Cheer and 3 Boo'},
