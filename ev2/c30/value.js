@@ -1,9 +1,9 @@
 /* ===== Value-Edelstein (01.12.) – ersetzt den Damage-Edelstein (interner Typ bleibt 'damage') =====
    Gleiche Werte wie vorher (+Stufe pro Wert, Fleeting doppelt, Angriffe mit einem Treffer doppelt beim Schaden).
    Erhöht jetzt jeden Schadens-, Block- und Heilwert der Karte; passt damit auch auf Block-, Heil-, Skill- und Power-Karten. */
-Object.assign(GEM_TYPES.damage, {name:'Value', adj:'Potent', fx:t => `+${t} to every Damage, Block and Heal value on the card · single-hit Attacks +${2 * t} Damage`});
+Object.assign(GEM_TYPES.damage, {name:'Value', adj:'Potent', fx:t => `+${t} to every Damage, Block and Heal value on the card · ×2 Damage on single-hit Attacks`});
 // Fleeting: gleiche Formulierung mit doppelten Werten (vorher fiel der Text auf den alten Damage-Text zurück)
-{ const _gfV = gemFx; gemFx = function(g){ if(g && !g.rune && g.type === 'damage' && g.fleeting){ const t = g.tier * FLEET_MULT; return `+${t} to every Damage, Block and Heal value on the card · single-hit Attacks +${2 * t} Damage · card gains Vanish`; } return _gfV(g); }; }
+{ const _gfV = gemFx; gemFx = function(g){ if(g && !g.rune && g.type === 'damage' && g.fleeting){ const t = g.tier * FLEET_MULT; return `+${t} to every Damage, Block and Heal value on the card · ×2 Damage on single-hit Attacks · card gains Vanish`; } return _gfV(g); }; }
 const C3_VAL_HEAL_AX = ['sgHeal', 'sgHealAll'];
 function c3ValueParts(s){                                                   // was die Karte an Block/Heilung hat
   const x = s.ax || {}, B = !!(s.block > 0 || s.blockAll > 0 || gemFlexHas(s, 'blk')), H = !!(s.heal > 0 || s.healAll > 0 || C3_VAL_HEAL_AX.some(k => x[k] > 0));
