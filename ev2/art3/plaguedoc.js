@@ -34,7 +34,7 @@ const vbub = (x, d, b, r) => `<circle cx="${x}" cy="116" r="${r}" fill="#efffd0"
 const vial = `<g class="pd-vialc"><g class="pd-vial"><animateTransform attributeName="transform" type="rotate" values="-6 101 91;6 101 91;-6 101 91" dur="3.6s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/>
   <circle class="pd-lglow" cx="101" cy="108" r="19" fill="url(#pdGlow)"><animate attributeName="r" values="17;20;17" dur="2.3s" repeatCount="indefinite"/></circle>
   <path d="M97.6 92 H104.4 V99.5 Q110.5 101.5 110.5 108.5 Q110.5 118 101 118 Q91.5 118 91.5 108.5 Q91.5 101.5 97.6 99.5Z" fill="#12301a" stroke="${OL}" stroke-width="3.2" stroke-linejoin="round"/>
-  <g clip-path="url(#pdVclip)"><g class="pd-liq"><path d="M88 104 Q94.5 101.5 101 104 Q107.5 106.5 114 104 V122 H88Z" fill="url(#pdLiq)"><animateTransform attributeName="transform" type="translate" values="0 0;-6.5 .6;0 0" dur="1.9s" repeatCount="indefinite"/></path>
+  <g clip-path="url(#pdVclip)"><g class="pd-liq"><path d="M75 104 Q81.5 106.5 88 104 Q94.5 101.5 101 104 Q107.5 106.5 114 104 Q120.5 101.5 127 104 V122 H75Z" fill="url(#pdLiq)"><animateTransform attributeName="transform" type="translate" values="0 0;-6.5 .6;0 0" dur="1.9s" repeatCount="indefinite"/></path>
     <path d="M93 106 Q97 104.6 101 106" stroke="#efffd0" stroke-width="1" fill="none" opacity=".7"><animateTransform attributeName="transform" type="translate" values="0 0;5 .5;0 0" dur="1.9s" repeatCount="indefinite"/></path>
     ${vbub(98, 1.6, 0, 1.1)}${vbub(103.5, 2.1, -.9, .8)}${vbub(100.5, 1.8, -1.4, .7)}</g></g>
   <path d="M97.6 92 H104.4 V99.5 Q110.5 101.5 110.5 108.5 Q110.5 118 101 118 Q91.5 118 91.5 108.5 Q91.5 101.5 97.6 99.5Z" fill="none" stroke="#9ae8c0" stroke-width=".8" opacity=".55"/>
