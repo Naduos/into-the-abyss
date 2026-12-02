@@ -1,150 +1,146 @@
-/* === Nightblade (intern assassin): Figur (Schattenkriegerin, Kapuzenmantel, Mondsichel, Säbel + Dolch), Idle (Schal weht, Klinge glimmt, Schatten-Flackern),
-       Ruhe-Moment (dreht den Säbel, versinkt halb im Schatten), Angriff (Mondsichel-Hieb, Back Attack mit Schattenschritt), Tod (Klinge fällt und steckt im Boden, Knie, Schattenfetzen) === */
+/* === Nightblade (intern assassin), Neufassung 02.12.: gesichtsloser Kapuzen-Assassine (tiefe schwarze Kapuze, glimmende Augenpunkte, langer zerfetzter Mantel,
+       Leder-Kreuzgurte mit Schnallen, Gürtel mit Taschen, Armschienen) mit je einem langen Dolch in jeder Hand, Klingen nach unten.
+       Idle (Atmen, Saum weht, Klingenblitzen, Schatten-Flackern), Ruhe-Moment (dreht den rechten Dolch, wechselt links die Griffhaltung),
+       Angriff (Doppelhieb, Back Attack mit Schattenschritt), Tod (Figur löst sich in der Nacht auf, nur die zwei Klingen fallen und bleiben im Boden stecken) === */
 const NBM = (() => {
-  const OL = '#07060c', MOON = '#dfe8ff', GLOW = '#8fb0ff', VIO = '#7a6ad8';
-  /* Mondsichel (Öffnung rechts), gedreht um rot Grad */
-  const cres = (cx, cy, r, rot = 0, sw = 1.1, fill = 'url(#nbSil)') => `<path d="M${cx} ${cy - r} A${r} ${r} 0 1 0 ${cx} ${cy + r} A${(r * 1.3).toFixed(2)} ${(r * 1.3).toFixed(2)} 0 0 1 ${cx} ${cy - r}Z"${rot ? ` transform="rotate(${rot} ${cx} ${cy})"` : ''} fill="${fill}" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round"/>`;
-  /* Säbel: Mittellinie (Griff bei der Hand 96,104), Spitze oben rechts – geschwungen wie eine Mondsichel */
-  const P0 = [101, 97], P1 = [117, 82], P2 = [126, 50];
-  const blade = () => { const {taper} = A3, body = taper(P0, P1, P2, 8, .4), glow = taper(P0, P1, P2, 13, 2.4);
-    return `<g class="nb-bladeart">
-    <path d="${glow}" fill="${GLOW}" opacity=".3" style="filter:blur(1.4px)"><animate attributeName="opacity" values=".18;.42;.18" dur="2.6s" repeatCount="indefinite"/></path>
-    <path d="M93.4 111.2 L99.6 99.4" stroke="${OL}" stroke-width="5" stroke-linecap="round"/><path d="M93.4 111.2 L99.6 99.4" stroke="#2a2448" stroke-width="2.8" stroke-linecap="round"/>
-    <path d="M94.6 108.4 L96.4 105 M96.4 106.2 L98.2 102.6" stroke="#6a64a8" stroke-width=".8"/>
-    ${cres(92.6, 112.6, 3, 150, .9)}
-    <path d="${body}" fill="url(#nbBlade)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M103 95.4 Q117.4 81 124.6 54" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".9"/>
-    <path class="nb-shine" d="M101 97 Q117 82 126 50" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-dasharray="7 70" stroke-dashoffset="77" opacity=".95" style="filter:drop-shadow(0 0 2px ${GLOW})">
-      <animate attributeName="stroke-dashoffset" values="77;77;0;0" keyTimes="0;.55;.8;1" dur="4.2s" repeatCount="indefinite"/></path>
-    <path d="M95 101.4 Q100 92 107 98 Q102 98.6 101 103.4 Q98 101 95 101.4Z" fill="url(#nbSil)" stroke="${OL}" stroke-width="1.1" stroke-linejoin="round"/>
-    <path d="M97 100 Q100 96 103.6 97.4" stroke="#fff" stroke-width=".7" fill="none"/>
+  const OL = '#06070c', MOON = '#e6eeff', GLOW = '#9cb8f0', HL = '#8a98bc';
+  /* Hand (hx,hy) → Spitze (tx,ty): Knauf, Griff, Parierstange, lange schmale Klinge mit Kehle und Glanzlauf */
+  const dagger = (hx, hy, tx, ty, cls) => {
+    const L = Math.hypot(tx - hx, ty - hy), ux = (tx - hx) / L, uy = (ty - hy) / L, px = -uy, py = ux, P = (k, w = 0) => [hx + ux * k + px * w, hy + uy * k + py * w], f = p => p.map(v => v.toFixed(1)).join(' ');
+    const g0 = P(-8), g1 = P(5), gd = [P(5.6, -5), P(5.6, 5), P(7.6, 4), P(7.6, -4)], b0 = P(7.6, -1.9), b1 = P(7.6, 1.9), m1 = P(L * .78, 1.5), m0 = P(L * .78, -1.5), tip = P(L);
+    return `<g class="${cls}">
+    <path d="M${f(g0)} L${f(g1)}" stroke="${OL}" stroke-width="4.4" stroke-linecap="round"/><path d="M${f(g0)} L${f(g1)}" stroke="#3a3040" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M${f(P(-5, -1.2))} L${f(P(-5, 1.2))} M${f(P(-2, -1.2))} L${f(P(-2, 1.2))} M${f(P(1, -1.2))} L${f(P(1, 1.2))}" stroke="#7a6a80" stroke-width=".7"/>
+    <circle cx="${P(-9)[0].toFixed(1)}" cy="${P(-9)[1].toFixed(1)}" r="2.3" fill="url(#nbSil)" stroke="${OL}" stroke-width="1"/>
+    <path d="M${f(b0)} L${f(m0)} L${f(tip)} L${f(m1)} L${f(b1)}Z" fill="url(#nbBlade)" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/>
+    <path d="M${f(P(9, .3))} L${f(P(L * .8, .3))}" stroke="#6a7aa0" stroke-width=".8"/>
+    <path d="M${f(P(9, -.8))} L${f(P(L * .84, -.6))}" stroke="#fff" stroke-width=".8" stroke-linecap="round" opacity=".9"/>
+    <path class="nb-shine" d="M${f(P(8))} L${f(tip)}" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="6 60" stroke-dashoffset="66" opacity=".95" style="filter:drop-shadow(0 0 2px ${GLOW})"/>
+    <path d="M${f(gd[0])} L${f(gd[1])} L${f(gd[2])} L${f(gd[3])}Z" fill="url(#nbSil)" stroke="${OL}" stroke-width="1.1" stroke-linejoin="round"/>
   </g>`; };
-  return {OL, MOON, GLOW, VIO, blade, cres};
+  return {OL, MOON, GLOW, HL, dagger, HL_L:[40, 113.5], HL_R:[84, 113.5], TIP_L:[29, 151], TIP_R:[95, 151]};
 })();
 (() => {
-const {sv, lg, shadow} = A3, {OL, MOON, GLOW, cres} = NBM;
-const HL = '#5c58a8', SKIN = '#ecd2c2', GLOVE = '#1c1830';
-const defs = lg('nbCloak', '#302c62', '#121028') + lg('nbHood', '#36316e', '#14122c') + lg('nbTunic', '#3e3276', '#1c1640') + lg('nbLeg', '#25213f', '#121022') +
-  lg('nbScarf', '#8676e6', '#3a2c8c') + lg('nbSil', '#ffffff', '#93a2cc') + lg('nbHair', '#f6f8ff', '#a8b0d4') + lg('nbBoot', '#2c2748', '#100e1e') +
-  `<linearGradient id="nbBlade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cfdcff"/><stop offset="1" stop-color="#7d8ed0"/></linearGradient>
-  <radialGradient id="nbEye" cx=".5" cy=".5" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#bfe8ff"/><stop offset="1" stop-color="#5aa0ff"/></radialGradient>
-  <radialGradient id="nbMist"><stop offset="0" stop-color="#5a48b0" stop-opacity=".5"/><stop offset=".6" stop-color="#2a2060" stop-opacity=".22"/><stop offset="1" stop-color="#140f30" stop-opacity="0"/></radialGradient>`;
+const {sv, lg, shadow} = A3, {OL, GLOW, HL} = NBM;
+const defs = lg('nbCoat', '#4c5370', '#15161f') + lg('nbHood', '#545c7a', '#171922') + lg('nbTun', '#3c4054', '#1a1b25') + lg('nbLeg', '#30324a', '#13141c') +
+  lg('nbLeath', '#7a5a42', '#30211a') + lg('nbSil', '#ffffff', '#93a2cc') + lg('nbBoot', '#3c394c', '#111017') + lg('nbGlove', '#3a3a48', '#15151c') +
+  `<linearGradient id="nbBlade" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".45" stop-color="#cdd8f0"/><stop offset="1" stop-color="#6c7ca4"/></linearGradient>
+  <radialGradient id="nbVoid" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#000"/><stop offset=".7" stop-color="#07080d"/><stop offset="1" stop-color="#1e2230"/></radialGradient>
+  <radialGradient id="nbMist"><stop offset="0" stop-color="#3a4060" stop-opacity=".55"/><stop offset=".6" stop-color="#1c2034" stop-opacity=".25"/><stop offset="1" stop-color="#0c0e18" stop-opacity="0"/></radialGradient>`;
 /* Schattenschwaden um die Füße (nur unten, nie über Nachbarn/HUD) */
 const wisp = (cx, cy, rx, ry, dx, dur, beg, op) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#nbMist)" opacity="0">
   <animate attributeName="opacity" values="0;${op};${op};0" keyTimes="0;.3;.7;1" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/>
   <animateTransform attributeName="transform" type="translate" values="${-dx} 0;${dx} -3" dur="${dur}s" begin="${beg}s" repeatCount="indefinite"/></ellipse>`;
-const mistBack = `<g class="nb-mist">${wisp(60, 146, 32, 9, -18, 8, 0, .9)}${wisp(66, 152, 26, 7, -14, 9.5, -4, .7)}</g>`;
-const mistFront = `<g class="nb-mist">${wisp(62, 156, 28, 6, 16, 7.5, -2.5, .8)}</g>`;
-/* Schal: zwei Enden wehen nach hinten (links), Form per SMIL */
-const sT = (a, b, dur, beg) => `<path d="${a}" fill="url(#nbScarf)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"><animate attributeName="d" values="${a};${b};${a}" dur="${dur}s" begin="${beg}s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></path>`;
-const scarfTail = `<g class="nb-scarfT">
-  ${sT('M54 84 Q44 90 36 97 Q28 104 17 103 L16 109 Q29 111 38 104 Q46 97 56 90Z', 'M54 84 Q44 88 36 92 Q27 96 16 98 L16 104 Q28 103 38 99 Q47 95 56 90Z', 3.4, -1.2)}
-  ${sT('M52 77 Q40 73 30 79 Q20 85 7 81 L5 88 Q18 94 30 89 Q42 85 54 85Z', 'M52 77 Q40 77 30 75 Q19 73 7 77 L7 84 Q19 81 30 83 Q42 87 54 85Z', 2.9, 0)}
-  <path d="M8 83.5 Q19 88 30 85" stroke="#b8acff" stroke-width="1" fill="none" opacity=".7"><animate attributeName="d" values="M8 83.5 Q19 88 30 85;M8 79.5 Q19 77 30 79;M8 83.5 Q19 88 30 85" dur="2.9s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite"/></path>
-</g>`;
-const cloakBack = `<g class="nb-cloakB"><path d="M46 80 Q37 104 30 146 L37 141 L42 150 L49 143 L56 151 L62 144 L68 151 L75 143 L82 150 L87 141 L94 146 Q87 104 78 80Z" fill="url(#nbCloak)" stroke="${OL}" stroke-width="2" stroke-linejoin="round">
-  <animateTransform attributeName="transform" type="skewX" values="0;-2.4;0" dur="3.4s" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1" repeatCount="indefinite" additive="sum"/></path>
-  <path d="M40 112 Q36 128 34 142 M86 112 Q89 128 91 142" stroke="${HL}" stroke-width="1" fill="none" opacity=".6"/></g>`;
-const leg = (cls, x0, x1, bx, toe) => `<g class="${cls}"><g class="${cls}-up"><path d="M${x0} 114 L${x0 + 9.5} 114 L${x1 + 8} 146 L${x1} 146Z" fill="url(#nbLeg)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M${x0 + 2} 118 L${x1 + 1.6} 140" stroke="${HL}" stroke-width=".9" opacity=".7"/>
-    <path d="M${(x0 + x1) / 2 - .5} 127 Q${(x0 + x1) / 2 + 4.5} 123 ${(x0 + x1) / 2 + 9.5} 127 Q${(x0 + x1) / 2 + 4.5} 125.4 ${(x0 + x1) / 2 - .5} 127Z" fill="url(#nbSil)" stroke="${OL}" stroke-width="1.1"/></g>
-  <g class="${cls}-boot"><path d="M${bx} 138 H${bx + 10} V151 Q${toe - 6} 152 ${toe} 157 H${bx - 2} Q${bx - 3} 148 ${bx} 146Z" fill="url(#nbBoot)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M${bx - .6} 137.4 H${bx + 10.6} L${bx + 10.2} 141.4 H${bx - .2}Z" fill="url(#nbSil)" stroke="${OL}" stroke-width="1"/><path d="M${bx + 1.6} 144 V153" stroke="${HL}" stroke-width=".9" opacity=".8"/></g></g>`;
-const legs = leg('nb-legL', 51.5, 50.5, 50, 66) + leg('nb-legR', 63, 66, 66, 84);
+const mistBack = `<g class="nb-mist">${wisp(60, 148, 32, 8, -16, 8, 0, .9)}${wisp(66, 153, 26, 6, -12, 9.5, -4, .7)}</g>`;
+const mistFront = `<g class="nb-mist">${wisp(62, 157, 28, 5, 14, 7.5, -2.5, .7)}</g>`;
+/* langer Mantel hinten: zerfetzter Saum bis zu den Stiefeln */
+const hem = (x0, x1, y, n) => { let s = ''; for(let i = 1; i <= n; i++){ const x = x0 + (x1 - x0) * i / n, xm = x0 + (x1 - x0) * (i - .5) / n; s += ` L${xm.toFixed(1)} ${y - 4 - (i % 2) * 2} L${x.toFixed(1)} ${y + (i % 3 ? 2 : 4)}`; } return s; };
+const coatB = `<g class="nb-coatB"><path d="M46 84 Q35 112 28 150${hem(28, 96, 150, 8)} Q89 112 78 84Z" fill="url(#nbCoat)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M38 112 Q34 130 31 146 M86 112 Q90 130 93 146" stroke="${HL}" stroke-width="1" fill="none" opacity=".55"/></g>`;
+const leg = (x, bx) => `<path d="M${x} 118 H${x + 8} L${x + 8.4} 146 H${x - .4}Z" fill="url(#nbLeg)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M${x - .6} 128 L${x + 8.6} 126.6 L${x + 8.6} 130.6 L${x - .6} 132Z" fill="url(#nbLeath)" stroke="${OL}" stroke-width=".9"/>
+  <path d="M${bx} 139 H${bx + 10} V151 Q${bx + 15} 152 ${bx + 16} 157 H${bx - 1} Q${bx - 2} 148 ${bx} 146Z" fill="url(#nbBoot)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M${bx - .4} 142 H${bx + 10.4} V145 H${bx - .4}Z" fill="url(#nbLeath)" stroke="${OL}" stroke-width=".8"/><rect x="${bx + 3.6}" y="141.6" width="3" height="3.8" rx=".6" fill="url(#nbSil)" stroke="${OL}" stroke-width=".7"/>
+  <path d="M${bx + 1.4} 147 V154" stroke="${HL}" stroke-width=".9" opacity=".75"/>`;
+const legs = `<g class="nb-legs">${leg(53.6, 52.2)}${leg(62.4, 62.2)}</g>`;
+const strap = (x0, y0, x1, y1) => `<path d="M${x0} ${y0} L${x1} ${y1}" stroke="${OL}" stroke-width="4.4" stroke-linecap="round"/><path d="M${x0} ${y0} L${x1} ${y1}" stroke="url(#nbLeath)" stroke-width="2.8" stroke-linecap="butt"/>
+  <path d="M${x0} ${y0 - .9} L${x1} ${y1 - .9}" stroke="#b08a68" stroke-width=".55" opacity=".8"/>`;
+const buckle = (x, y, r = 0) => `<rect x="${x - 2}" y="${y - 2.2}" width="4" height="4.4" rx=".7" fill="none" stroke="${OL}" stroke-width="2.2" transform="rotate(${r} ${x} ${y})"/><rect x="${x - 2}" y="${y - 2.2}" width="4" height="4.4" rx=".7" fill="none" stroke="url(#nbSil)" stroke-width="1.1" transform="rotate(${r} ${x} ${y})"/>`;
+const pouch = x => `<path d="M${x} 119 H${x + 7} V127 Q${x + 3.5} 129 ${x} 127Z" fill="url(#nbLeath)" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/><path d="M${x - .3} 119 H${x + 7.3} L${x + 6.4} 122.4 H${x + .6}Z" fill="#4a3426" stroke="${OL}" stroke-width=".9"/><circle cx="${x + 3.5}" cy="122" r=".9" fill="url(#nbSil)"/>`;
 const torso = `<g class="nb-torso">
-  <path d="M48 82 Q62 77 76 82 L74 100 Q72 107 73.5 116 L76 133 Q62 137 48 133 L50.5 116 Q52 107 50 100Z" fill="url(#nbTunic)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M52 86 Q56 83 62 82.4" stroke="#7a70c8" stroke-width="1.2" fill="none" opacity=".9" stroke-linecap="round"/><path d="M53 120 Q52 127 51 132" stroke="${HL}" stroke-width="1" fill="none"/>
-  <path d="M52 84 L73 111" stroke="${OL}" stroke-width="4.2" stroke-linecap="round"/><path d="M52 84 L73 111" stroke="#3a2a44" stroke-width="2.4" stroke-linecap="round"/>
-  ${[[58, 92], [64.5, 100.4]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.3" fill="url(#nbSil)" stroke="${OL}" stroke-width=".6"/>`).join('')}
-  <path d="M56.5 115 L67.5 115 L66.6 135 L62 139.6 L57.4 135Z" fill="#2a2058" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/><path d="M58.4 117 L59 134 L62 137" stroke="${MOON}" stroke-width=".9" fill="none" opacity=".7"/>
-  <path d="M49.4 110.4 H74.6 L74.8 117.2 H49.2Z" fill="#14101e" stroke="${OL}" stroke-width="1.3"/><path d="M50.4 111.8 H73.6" stroke="${HL}" stroke-width=".8" opacity=".8"/>
-  ${cres(63.4, 113.8, 5, -20)}
-  <path d="M46 79 Q40 100 34.5 142 L40 137.6 L44 144 L49 135.6 Q50.4 110 53.4 90 Q52.4 82 46 79Z" fill="url(#nbCloak)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M51.6 92 Q49.6 112 48.6 134" stroke="#6a58c0" stroke-width="1.3" fill="none" opacity=".85"/><path d="M44 86 Q41 100 38.4 118" stroke="${HL}" stroke-width="1" fill="none" opacity=".8"/>
-  <path d="M78 79 Q84 100 89.6 140 L84.4 136 L80.6 142 L76.4 134 Q74.4 110 71.4 90 Q72 82 78 79Z" fill="url(#nbCloak)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M73.4 92 Q75.4 112 76.8 132" stroke="#6a58c0" stroke-width="1.3" fill="none" opacity=".85"/>
+  <path d="M49 84 Q62 80 75 84 L76.4 118 Q62 121 47.6 118Z" fill="url(#nbTun)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M52 86.4 Q57 83.6 62 83.2" stroke="${HL}" stroke-width="1" fill="none" opacity=".8" stroke-linecap="round"/>
+  ${strap(50, 88, 75, 108)}${strap(50, 96.6, 75.4, 116)}${strap(74.6, 88, 49.4, 110)}
+  ${buckle(62.3, 98, 38)}${buckle(56.4, 101.2, -40)}${buckle(68.6, 110.6, 38)}
+  <path d="M47.4 114.6 H76.6 L76.8 120.6 H47.2Z" fill="#2a1e18" stroke="${OL}" stroke-width="1.3"/><path d="M48.4 115.8 H75.6" stroke="#8a6a50" stroke-width=".7"/>
+  ${buckle(62, 117.6)}${pouch(48.6)}${pouch(68.4)}
 </g>`;
-const armL = `<g class="nb-armLw"><g class="nb-armL">
-  <path d="M30.6 138 Q32 126 38.2 116.6 L43.2 117.6 Q36 126 30.6 138Z" fill="url(#nbBlade)" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/><path d="M33.4 131 Q36 124 39.6 119" stroke="#fff" stroke-width=".8" fill="none"/>
-  <path d="M36.6 116.4 L45 118" stroke="${OL}" stroke-width="3" stroke-linecap="round"/><path d="M37 116.5 L44.6 117.9" stroke="#c8d4f0" stroke-width="1.3" stroke-linecap="round"/>
-  <path d="M49 86 Q41 96 40.6 110" stroke="${OL}" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M49 86 Q41 96 40.6 110" stroke="url(#nbCloak)" stroke-width="7.4" fill="none" stroke-linecap="round"/>
-  <path d="M46.6 88 Q42 94 41 101" stroke="${HL}" stroke-width="1" fill="none" opacity=".8"/>
-  <path d="M36.4 103.4 L45 104.6 L44.6 108.4 L36.4 107.4Z" fill="url(#nbSil)" stroke="${OL}" stroke-width="1"/>
-  <circle cx="41" cy="112" r="4.8" fill="${GLOVE}" stroke="${OL}" stroke-width="1.3"/><path d="M38.4 110 Q40 108.6 42.4 109" stroke="${HL}" stroke-width="1" fill="none"/>
-  ${cres(43.4, 107, 2.4, 30, .8)}
-</g></g>`;
-const bladeG = `<g class="nb-bladeW"><g class="nb-blade">${NBM.blade()}</g></g>`;
-const armR = `<g class="nb-armRw"><g class="nb-armR">
-  <path d="M76 86 Q88 91 95 102" stroke="${OL}" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M76 86 Q88 91 95 102" stroke="url(#nbCloak)" stroke-width="7.4" fill="none" stroke-linecap="round"/>
-  <path d="M80 86 Q87 88.6 91.6 94" stroke="${HL}" stroke-width="1" fill="none" opacity=".8"/>
-  <path d="M88.4 94 L95 90.4 L97.4 94 L91 97.8Z" fill="url(#nbSil)" stroke="${OL}" stroke-width="1"/>
-  <circle cx="96" cy="104" r="5" fill="${GLOVE}" stroke="${OL}" stroke-width="1.3"/><path d="M93.4 101.8 Q95.4 100.4 97.8 101" stroke="${HL}" stroke-width="1" fill="none"/>
-  <path d="M68.6 82.4 Q76 68.4 92.4 79 Q88 83.4 84 84.6 Q86 78.6 80.4 77.4 Q74.4 77.4 68.6 82.4Z" fill="url(#nbSil)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/><path d="M73 77.4 Q79 72.4 87 75.6" stroke="#fff" stroke-width="1" fill="none" stroke-linecap="round"/>
-</g></g>`;
-const eyes = `<g class="nb-eyes" style="filter:drop-shadow(0 0 2.4px #6aa8ff) drop-shadow(0 0 1px #c8e8ff)">
-  <path d="M51.6 61 Q56.2 55.8 61 59.4 Q56.4 63.4 51.6 61Z" fill="url(#nbEye)" stroke="#16244a" stroke-width=".7"/><path d="M72.4 61 Q67.8 55.8 63 59.4 Q67.6 63.4 72.4 61Z" fill="url(#nbEye)" stroke="#16244a" stroke-width=".7"/>
-  <circle cx="57.4" cy="59.6" r="1" fill="#fff"/><circle cx="66.6" cy="59.6" r="1" fill="#fff"/>
-  <animate attributeName="opacity" values="1;1;.15;1;1" keyTimes="0;.93;.95;.97;1" dur="5.3s" repeatCount="indefinite"/></g>`;
+/* Mantel vorne: zwei offene Bahnen bis zu den Stiefeln, zerfetzt */
+const coatF = `<g class="nb-coatF">
+  <path d="M48.4 84 Q45 104 46 118 Q45 134 37 151 L41 148 L43.6 154 L47 148.6 L50 152 L52.4 143 Q54 128 54 120 Q53.4 100 52.4 86Z" fill="url(#nbCoat)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M51.2 92 Q52 112 51 140" stroke="${HL}" stroke-width="1.2" fill="none" opacity=".75"/><path d="M47.6 98 Q46.4 118 42.4 142" stroke="#2a2e40" stroke-width="1" fill="none"/>
+  <path d="M75.6 84 Q79 104 78 118 Q79 134 87 151 L83 148 L80.4 154 L77 148.6 L74 152 L71.6 143 Q70 128 70 120 Q70.6 100 71.6 86Z" fill="url(#nbCoat)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M72.8 92 Q72 112 73 140" stroke="${HL}" stroke-width="1" fill="none" opacity=".55"/>
+</g>`;
+/* Arm: Ärmel, Armschiene mit Nieten, Handschuh-Faust */
+const arm = (side) => { const m = side < 0, X = x => m ? x : 124 - x, sx = X(50), hx = X(40);
+  return `<path d="M${sx} 87 Q${X(44)} 96 ${X(41)} 109" stroke="${OL}" stroke-width="10.5" fill="none" stroke-linecap="round"/><path d="M${sx} 87 Q${X(44)} 96 ${X(41)} 109" stroke="url(#nbCoat)" stroke-width="7.4" fill="none" stroke-linecap="round"/>
+  <path d="M${X(47.6)} 89 Q${X(44)} 95 ${X(42.4)} 101" stroke="${HL}" stroke-width="1" fill="none" opacity=".8"/>
+  <path d="M${X(36.4)} 100.6 L${X(46)} 102 L${X(45.2)} 109.4 L${X(36.2)} 108.2Z" fill="url(#nbLeath)" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/>
+  <path d="M${X(37)} 104.4 L${X(45.6)} 105.6" stroke="#2a1d16" stroke-width=".8"/>${[[38.6, 102.6], [43.4, 103.2], [38.4, 106.8], [43.2, 107.4]].map(([x, y]) => `<circle cx="${X(x)}" cy="${y}" r=".75" fill="url(#nbSil)"/>`).join('')}
+  <circle cx="${hx}" cy="113.5" r="4.8" fill="url(#nbGlove)" stroke="${OL}" stroke-width="1.3"/><path d="M${X(37.4)} 111.4 Q${X(39.4)} 109.8 ${X(42)} 110.4" stroke="${HL}" stroke-width="1" fill="none"/>
+  <path d="M${X(36.4)} 114.4 Q${X(40)} 116.4 ${X(43.6)} 114.4" stroke="${OL}" stroke-width=".8" fill="none"/>`; };
+const armL = `<g class="nb-armLw"><g class="nb-armL">${arm(-1)}</g></g>`, armR = `<g class="nb-armRw"><g class="nb-armR">${arm(1)}</g></g>`;
+const bladeL = `<g class="nb-bladeLw"><g class="nb-bladeLa"><g class="nb-bladeL">${NBM.dagger(...NBM.HL_L, ...NBM.TIP_L, 'nb-dagL')}</g></g></g>`;
+const bladeR = `<g class="nb-bladeRw"><g class="nb-bladeRa"><g class="nb-bladeR">${NBM.dagger(...NBM.HL_R, ...NBM.TIP_R, 'nb-dagR')}</g></g></g>`;
+/* Schulterumhang der Kapuze, zerfetzt */
+const cape = `<g class="nb-cape"><path d="M46 79 Q39.4 86 39.6 96.4 L42.8 93.2 L45.4 97.6 L48.6 93 L51.4 96.4 Q56 91 62 90 Q68 91 72.6 96.4 L75.4 93 L78.6 97.6 L81.2 93.2 L84.4 96.4 Q84.6 86 78 79 Q62 86 46 79Z" fill="url(#nbHood)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
+  <path d="M44 84 Q41.2 88.4 41.2 93.6" stroke="${HL}" stroke-width="1.2" fill="none" opacity=".85" stroke-linecap="round"/><path d="M80 84 Q82.8 88.4 82.8 93.4" stroke="${HL}" stroke-width=".9" fill="none" opacity=".55"/>
+  <path d="M52 88 Q57 86 62 86.4" stroke="#2a2e40" stroke-width="1" fill="none"/></g>`;
+const eyes = `<g class="nb-eyes" style="filter:drop-shadow(0 0 2px #6aa8ff) drop-shadow(0 0 1px #d8ecff)">
+  <ellipse cx="56.4" cy="64" rx="2.5" ry="1" transform="rotate(14 56.4 64)" fill="#d4eaff"/><ellipse cx="67.6" cy="64" rx="2.5" ry="1" transform="rotate(-14 67.6 64)" fill="#d4eaff"/>
+  <animate attributeName="opacity" values=".8;1;.8;.8;.1;.8" keyTimes="0;.3;.6;.93;.95;1" dur="5.3s" repeatCount="indefinite"/></g>`;
 const head = `<g class="nb-headw"><g class="nb-head">
-  <g class="nb-hood">
-  <path d="M39.6 64 Q37.6 38 55 29 Q63 25 70 27.6 Q86.6 33 86.4 56 Q88 70 82 80 Q62 86 42 80 Q38 72 39.6 64Z" fill="url(#nbHood)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M44 56 Q44 38 58 32.4" stroke="#6c64b8" stroke-width="1.5" fill="none" stroke-linecap="round" opacity=".9"/><path d="M80.6 46 Q84 54 83.4 64" stroke="${HL}" stroke-width="1" fill="none" opacity=".7"/>
-  <path d="M45.6 63 Q45.4 42 62 40.4 Q78.6 42 78.4 63 Q78 75 62 77 Q46 75 45.6 63Z" fill="#0d0b1a" stroke="#4a4290" stroke-width="1.3"/>
-  </g>
-  <g class="nb-face"><ellipse cx="62" cy="61" rx="12.4" ry="14" fill="${SKIN}"/><ellipse cx="62" cy="52" rx="12" ry="5" fill="#c8a898" opacity=".45"/>
-  <path d="M51.4 55.4 L60 57.4 M72.6 55.4 L64 57.4" stroke="#5a5a86" stroke-width="1.4" stroke-linecap="round"/></g>
+  <g class="nb-hood"><path d="M40.4 70 Q37 44 52 31 Q59 25 63.6 20.6 Q66.4 25.6 72 31 Q87 44 83.6 70 Q83 80 76 86 Q62 90 48 86 Q41 80 40.4 70Z" fill="url(#nbHood)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M44.6 60 Q44 41 57 30.4" stroke="#9aa8cc" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".9"/><path d="M80 48 Q83 58 82 70" stroke="${HL}" stroke-width="1" fill="none" opacity=".7"/>
+  <path d="M63.4 23 Q65 32 62.4 42" stroke="#22263a" stroke-width="1.1" fill="none"/><path d="M45 76 Q50 84 58 86.4 M79 76 Q74 84 66 86.4" stroke="#22263a" stroke-width="1" fill="none"/>
+  <path d="M47.4 66 Q47 46 62 43.2 Q77 46 76.6 66 Q76 79.4 62 82.4 Q48 79.4 47.4 66Z" fill="url(#nbVoid)" stroke="#262a3c" stroke-width="1.4"/>
+  <path d="M49.4 60 Q50.4 47.4 62 45.2" stroke="#7c88ac" stroke-width="1" fill="none" opacity=".75" stroke-linecap="round"/></g>
   ${eyes}
-  <path d="M47.6 55 Q50.6 42.6 63.4 41.4 Q76.6 42 77.4 53.6 Q73.6 48 67 48.6 Q60.4 52.4 51.4 54.8 Q49 57 47.6 55Z" fill="url(#nbHair)" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M48.2 52.4 Q46.2 64 49.6 75 Q51.6 66 51.6 56Z" fill="url(#nbHair)" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/>
-  <path d="M53 47.6 Q58 43.6 65 43.4" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round"/>
-  <g class="nb-mask"><path d="M47 64.6 Q62 70.6 77 64.6 L78.8 72.4 Q77.6 80 62 82 Q46.4 80 45.2 72.4Z" fill="url(#nbScarf)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M49.4 69 Q62 73.4 74.6 69 M50.4 75 Q62 78.4 73.6 75" stroke="#2c2270" stroke-width="1" fill="none"/><path d="M49 67.4 Q55 69.6 60 70.2" stroke="#c8bcff" stroke-width="1" fill="none" opacity=".85" stroke-linecap="round"/>
-  <path d="M44.6 78 Q62 86 79.4 78 L80.4 85 Q62 92.6 43.6 85Z" fill="url(#nbScarf)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/><path d="M47 81.6 Q62 87.4 77 81.6" stroke="#2c2270" stroke-width="1" fill="none"/></g>
-  <g class="nb-moon" style="filter:drop-shadow(0 0 2.2px ${GLOW})">${cres(63.6, 34.6, 6.6, -25, 1.3)}
-    <animate attributeName="opacity" values=".85;1;.85" dur="3.1s" repeatCount="indefinite"/></g>
 </g></g>`;
 /* gelegentliches Schatten-Flackern: dunkle Fetzen zucken kurz an den Mantelrändern auf (alle 7 s, ~0,3 s) */
-const shred = (d, dx, dy) => `<path d="${d}" fill="#1a1436" stroke="#5a48b0" stroke-width=".8" opacity="0"><animate attributeName="opacity" values="0;0;.85;.4;0;0" keyTimes="0;.9;.92;.95;.97;1" dur="7s" begin="-2s" repeatCount="indefinite"/>
+const shred = (d, dx, dy) => `<path d="${d}" fill="#14161f" stroke="#4a5478" stroke-width=".8" opacity="0"><animate attributeName="opacity" values="0;0;.85;.4;0;0" keyTimes="0;.9;.92;.95;.97;1" dur="7s" begin="-2s" repeatCount="indefinite"/>
   <animateTransform attributeName="transform" type="translate" values="0 0;0 0;${dx * .4} ${dy * .4};${dx} ${dy};${dx} ${dy}" keyTimes="0;.9;.92;.97;1" dur="7s" begin="-2s" repeatCount="indefinite"/></path>`;
-const flick = `<g class="nb-flick">${shred('M34 118 Q28 112 24 114 Q28 118 30 124Z', -5, -6)}${shred('M88 104 Q96 98 100 100 Q95 104 92 110Z', 5, -6)}${shred('M40 140 Q32 138 29 142 Q34 144 38 147Z', -6, -2)}${shred('M44 66 Q36 60 33 62 Q37 66 40 72Z', -4, -5)}</g>`;
+const flick = `<g class="nb-flick">${shred('M32 126 Q26 120 22 122 Q26 126 28 132Z', -5, -6)}${shred('M92 120 Q98 114 102 116 Q97 120 95 126Z', 5, -6)}${shred('M36 146 Q29 144 26 148 Q31 150 35 152Z', -6, -2)}${shred('M42 60 Q35 54 32 56 Q36 60 39 66Z', -4, -5)}${shred('M84 58 Q90 52 93 54 Q89 58 86 64Z', 4, -5)}</g>`;
 const body = `${mistBack}${shadow(38)}
-<g class="nb-body"><g class="nb-fl"><animate attributeName="opacity" values="1;1;.72;1;.86;1;1" keyTimes="0;.9;.915;.93;.95;.965;1" dur="7s" begin="-2s" repeatCount="indefinite"/>
-${scarfTail}${cloakBack}${legs}${torso}${armL}${bladeG}${armR}${head}
+<g class="nb-body"><g class="nb-fl"><animate attributeName="opacity" values="1;1;.7;1;.85;1;1" keyTimes="0;.9;.915;.93;.95;.965;1" dur="7s" begin="-2s" repeatCount="indefinite"/>
+${coatB}${legs}${torso}${coatF}${bladeL}${armL}${bladeR}${armR}${cape}${head}
 </g>${flick}</g>${mistFront}`;
 SPEC_ART.assassin = sv(body, defs); try { SPEC_ART_BASE.assassin = SPEC_ART.assassin; } catch(e){}
 try { ART_ANIM.assassin = ''; } catch(e){}
+/* Klingenblitzen: Glanz läuft abwechselnd über beide Klingen */
+SPEC_ART.assassin = SPEC_ART.assassin.replace(/(<path class="nb-shine"[^>]*?)\/>/g, (m, a, i) => `${a}><animate attributeName="stroke-dashoffset" values="66;66;0;0" keyTimes="0;.55;.78;1" dur="4.6s" begin="${i > SPEC_ART.assassin.length / 2 ? -2.3 : 0}s" repeatCount="indefinite"/></path>`);
+try { SPEC_ART_BASE.assassin = SPEC_ART.assassin; } catch(e){}
+/* Klassenfarbe Mondsilber, eigenes Passiv-Icon (Shadow Kill: Dolch vor Schatten-Kapuze) */
+try { const sp = SPECS.assassin.find(x => x.id === 'assassin'); if(sp) sp.color = '#a9bde6'; } catch(e){}
+try { SVG.nbKillIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M8 34 Q6 14 20 5 Q34 14 32 34Z" fill="#2a2e40" stroke="#06070c" stroke-width="2"/><path d="M13 30 Q12 17 20 12 Q28 17 27 30Z" fill="#05060a"/>
+  <ellipse cx="17" cy="21" rx="2" ry=".9" fill="#d4eaff"/><ellipse cx="23" cy="21" rx="2" ry=".9" fill="#d4eaff"/><path d="M11 9 Q8 13 9 20" stroke="#9aa8cc" stroke-width="1.4" fill="none"/>
+  <path d="M30 6 L33.4 9.4 L15 31 L12 31.6 L12.6 28.6Z" fill="#dfe8ff" stroke="#06070c" stroke-width="1.4" stroke-linejoin="round"/><path d="M30.6 8 L14 29" stroke="#fff" stroke-width=".8"/>
+  <path d="M10 27 L16.6 33.6" stroke="#06070c" stroke-width="4" stroke-linecap="round"/><path d="M10 27 L16.6 33.6" stroke="#a9bde6" stroke-width="2" stroke-linecap="round"/></svg>`;
+  SPEC_PASSIVE_ICON.assassin = 'nbKillIcon'; } catch(e){}
 })();
 
-/* ---------- Ruhe-Moment: hebt den Säbel, dreht ihn einmal in der Hand (Mondlicht-Glanz), versinkt dann kurz halb im Schatten ---------- */
+/* ---------- Ruhe-Moment: dreht den rechten Dolch einmal in der Hand, dann wirft die linke Hand ihren Dolch kurz hoch, er dreht sich und wird wieder gefangen ---------- */
 IDLE.assassin = function(h){
-  const arm = a3Q(h, '.nb-armR'), bw = a3Q(h, '.nb-bladeW'), bl = a3Q(h, '.nb-blade'), fl = a3Q(h, '.nb-fl'); if(!arm || !bw) return null;
-  const D = 3400, lift = [{transform:'none'}, {transform:'rotate(-22deg)', offset:.14}, {transform:'rotate(-22deg)', offset:.42}, {transform:'rotate(-6deg)', offset:.52}, {transform:'none', offset:.6}, {transform:'none'}];
-  a3An(arm, 76, 86, lift, D); a3An(bw, 76, 86, lift, D);
-  if(bl) a3An(bl, 96, 104, [{transform:'none'}, {transform:'none', offset:.14}, {transform:'rotate(-180deg) scale(.84)', offset:.27}, {transform:'rotate(-360deg)', offset:.4, easing:'cubic-bezier(.2,.6,.3,1)'}, {transform:'rotate(-360deg)'}], {duration:D, easing:'cubic-bezier(.5,0,.6,1)'});
-  /* Glanz an der Spitze nach der Drehung (Hand um die Schulter gedreht) */
-  const rr = -22 * Math.PI / 180, tx = 76 + (126 - 76) * Math.cos(rr) - (50 - 86) * Math.sin(rr), ty = 86 + (126 - 76) * Math.sin(rr) + (50 - 86) * Math.cos(rr);
-  a3Later(h, D * .4, () => { const p = a3Pos(h, tx, ty); AX.sparks(h, ['#ffffff', '#bcd0ff'], 4, {dx:p.dx, dy:p.dy, dist:10, sz:3.4, shape:'glint', dur:520}); });
-  /* halb im Schatten: Figur dunkelt ab und wird durchscheinend, Schattenwölkchen steigen auf */
-  if(fl) fl.animate([{opacity:1, filter:'none'}, {opacity:1, filter:'none', offset:.58}, {opacity:.42, filter:'brightness(.45) saturate(.7)', offset:.68}, {opacity:.42, filter:'brightness(.45) saturate(.7)', offset:.8}, {opacity:1, filter:'none', offset:.92}, {opacity:1, filter:'none'}], D);
-  a3Later(h, D * .57, () => {
-    const pf = a3Add(h, [[40, 128], [84, 120], [52, 92], [76, 100], [62, 146]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="7" ry="5" fill="#2a2060" opacity="0" style="filter:blur(1.6px)"/>`).join(''), 'nb-puff'); if(!pf) return;
-    [...pf.children].forEach((c, i) => { c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center';
-      c.animate([{transform:'translate(0,0) scale(.4)', opacity:0}, {transform:`translate(${(i % 2 ? 3 : -3)}px,-6px) scale(1.2)`, opacity:.6, offset:.3}, {transform:`translate(${(i % 2 ? 8 : -8)}px,-${16 + i * 3}px) scale(1.9)`, opacity:0}], {duration:1100, delay:i * 70, easing:'ease-out', fill:'both'}); });
-    a3Kill(pf, 1600);
-  });
+  const arm = a3Q(h, '.nb-armR'), ba = a3Q(h, '.nb-bladeRa'), bl = a3Q(h, '.nb-bladeR'), armL = a3Q(h, '.nb-armL'), baL = a3Q(h, '.nb-bladeLa'), blL = a3Q(h, '.nb-bladeL'); if(!arm || !bl) return null;
+  const D = 3600, [hx, hy] = NBM.HL_R, [lx, ly] = NBM.HL_L;
+  const lift = [{transform:'none'}, {transform:'rotate(-16deg)', offset:.12}, {transform:'rotate(-16deg)', offset:.42}, {transform:'none', offset:.52}, {transform:'none'}];
+  a3An(arm, 74, 88, lift, D); a3An(ba, 74, 88, lift, D);
+  a3An(bl, hx, hy, [{transform:'none'}, {transform:'none', offset:.13}, {transform:'rotate(-200deg)', offset:.27}, {transform:'rotate(-360deg)', offset:.38, easing:'cubic-bezier(.2,.6,.3,1)'}, {transform:'rotate(-360deg)'}], {duration:D, easing:'cubic-bezier(.5,0,.6,1)'});
+  const liftL = [{transform:'none'}, {transform:'none', offset:.48}, {transform:'rotate(12deg)', offset:.55}, {transform:'rotate(12deg)', offset:.86}, {transform:'none', offset:.94}, {transform:'none'}];
+  a3An(armL, 50, 88, liftL, D); a3An(baL, 50, 88, liftL, D);
+  a3An(blL, lx, ly, [{transform:'none'}, {transform:'none', offset:.54, easing:'cubic-bezier(.2,.6,.4,1)'}, {transform:'translate(-7px,-20px) rotate(170deg)', offset:.64, easing:'cubic-bezier(.6,0,.8,.4)'}, {transform:'translate(-1px,-2px) rotate(350deg)', offset:.73}, {transform:'translate(0,1px) rotate(362deg)', offset:.77}, {transform:'rotate(360deg)', offset:.82}, {transform:'rotate(360deg)'}], {duration:D, easing:'linear'});
+  /* Glanz an der Klinge nach der Drehung bzw. beim Umgreifen */
+  a3Later(h, D * .38, () => { const r = -16 * Math.PI / 180, [tx, ty] = NBM.TIP_R, x = 74 + (tx - 74) * Math.cos(r) - (ty - 88) * Math.sin(r), y = 88 + (tx - 74) * Math.sin(r) + (ty - 88) * Math.cos(r), p = a3Pos(h, x, y);
+    AX.sparks(h, ['#ffffff', '#c8d8ff'], 4, {dx:p.dx, dy:p.dy, dist:10, sz:3.2, shape:'glint', dur:500}); });
+  a3Later(h, D * .63, () => { const p = a3Pos(h, 30, 82); AX.sparks(h, ['#ffffff', '#c8d8ff'], 3, {dx:p.dx, dy:p.dy, dist:8, sz:3, shape:'glint', dur:460}); });
   return 'rustle'; };
 
-/* ---------- Angriff: Mondsichel-Hieb in Silber/Blauviolett; Back Attack mit Schattenschritt (löst sich in Rauch auf und schlägt von hinten zu) ---------- */
-{ const def = ATK_DEFS.assassin, MO = NBM.MOON, GL = NBM.GLOW;
+/* ---------- Angriff: Doppelhieb mit beiden Dolchen (zwei Klingenspuren im X), Back Attack mit Schattenschritt (löst sich in Rauch auf und schlägt von hinten zu) ---------- */
+{ const def = ATK_DEFS.assassin, GL = NBM.GLOW;
   const isBack = h => { const c = h._atkCard || h._gxCard; return h._gxAtkType === 'back' || !!(c && c.atk === 'back'); };
-  def.cols = () => ['#a8bcff', '#3a2c8c'];
-  def.band = () => ({c1:'#2e2470', c2:'#c8d6ff', h:30});
+  const XG = `<svg viewBox="-20 -20 40 40" width="40" height="40"><path d="M-14 -14 L14 14 M14 -14 L-14 14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle r="3" fill="#fff"/></svg>`;
+  def.cols = () => ['#a9bde6', '#1c2030'];
+  def.band = () => ({c1:'#1c2030', c2:'#c8d6f4', h:30});
   def.core = function(h, t, o){
-    const d = o.delay || 0, side = o.n % 2 ? -1 : 1, back = isBack(h), first = !o.pierce && !(o.area && o.i);
-    if(first) try {                                                    // Held: Arm + Säbel schwingen
-      const arm = a3Q(h, '.nb-armR'), bw = a3Q(h, '.nb-bladeW'), kf = [{transform:'rotate(0deg)'}, {transform:'rotate(-30deg)', offset:.3}, {transform:'rotate(16deg)', offset:.62}, {transform:'rotate(0deg)'}];
-      if(arm) a3An(arm, 76, 86, kf, {duration:420, delay:d}); if(bw) a3An(bw, 76, 86, kf, {duration:420, delay:d});
-      const sh = a3Q(h, '.nb-shine'); if(sh) sh.animate([{opacity:.95}, {opacity:1, filter:`drop-shadow(0 0 5px ${GL})`, offset:.3}, {opacity:.95}], {duration:420, delay:d});
+    const d = o.delay || 0, alt = o.n % 2 ? -1 : 1, back = isBack(h), first = !o.pierce && !(o.area && o.i);
+    if(first) try {                                                    // Held: beide Arme schwingen versetzt, Klingen blitzen
+      const kR = [{transform:'none'}, {transform:'rotate(-34deg)', offset:.3}, {transform:'rotate(18deg)', offset:.62}, {transform:'none'}];
+      const kL = [{transform:'none'}, {transform:'rotate(30deg)', offset:.3}, {transform:'rotate(-16deg)', offset:.62}, {transform:'none'}];
+      const dR = alt > 0 ? 0 : 90, dL = alt > 0 ? 90 : 0;
+      a3An(a3Q(h, '.nb-armR'), 74, 88, kR, {duration:400, delay:d + dR}); a3An(a3Q(h, '.nb-bladeRa'), 74, 88, kR, {duration:400, delay:d + dR});
+      a3An(a3Q(h, '.nb-armL'), 50, 88, kL, {duration:400, delay:d + dL}); a3An(a3Q(h, '.nb-bladeLa'), 50, 88, kL, {duration:400, delay:d + dL});
+      const sv = a3Svg(h); if(sv) sv.querySelectorAll('.nb-shine').forEach((s, i) => s.animate([{strokeDashoffset:66}, {strokeDashoffset:0}], {duration:260, delay:d + 60 + i * 90}));
       if(back && (o.n || 1) === 1){                                    // Schattenschritt: kurz in Rauch aufgelöst
         const sp = AX.sp(h); if(sp) sp.animate([{opacity:1, filter:'none'}, {opacity:.12, filter:'brightness(.3)', offset:.3}, {opacity:.12, filter:'brightness(.3)', offset:.62}, {opacity:1, filter:'none'}], {duration:560, delay:d});
         for(let i = 0; i < 4; i++) AX.icon(h, AXS.smoke, [{transform:`translate(${-14 + i * 10}px,${10 - i * 9}px) scale(.4)`, opacity:0}, {transform:`translate(${-16 + i * 10}px,${4 - i * 9}px) scale(1.1)`, opacity:.9, offset:.3}, {transform:`translate(${-20 + i * 12}px,${-14 - i * 9}px) scale(1.6)`, opacity:0}], 560, {delay:d + i * 30, z:23});
@@ -152,33 +148,31 @@ IDLE.assassin = function(h){
     } catch(e){}
     const hd = d + (back ? 170 : 110);
     if(back) for(let i = 0; i < 3; i++) AX.icon(t, AXS.smoke, [{transform:`translate(${46 + i * 4}px,${-14 + i * 12}px) scale(.3)`, opacity:0}, {transform:`translate(${40 + i * 4}px,${-14 + i * 12}px) scale(1)`, opacity:.9, offset:.3}, {transform:`translate(${50 + i * 6}px,${-26 + i * 10}px) scale(1.5)`, opacity:0}], 520, {delay:d + 40 + i * 25, z:23});
-    const ang = back ? (side > 0 ? -140 : 140) : (side > 0 ? 40 : -40);
-    AX.slash(t, '#6a7ee8', {ang, flip:side < 0, len:132, th:9, delay:hd - 60, dur:250, core:'#f2f6ff'});
-    AX.icon(t, AXS.crescent(MO), [{transform:`translate(${back ? 18 : -18}px,0) scale(.3) rotate(${back ? 180 : 0}deg)`, opacity:0}, {transform:`translate(0,0) scale(1) rotate(${back ? 160 : -20}deg)`, opacity:1, offset:.4}, {transform:`translate(${back ? -10 : 10}px,0) scale(1.2) rotate(${back ? 140 : -40}deg)`, opacity:0}], 380, {delay:hd - 30, z:26, cls:'ax-g', c:GL});
-    AX.sparks(t, ['#ffffff', '#bcd0ff', '#7a6ad8'], 6, {dist:34, sz:3.4, shape:'glint', delay:hd, dur:420});
-    AX.flash(t, GL, {delay:hd, b:1.4}); AX.knock(t, (back ? -6 : 6), {delay:hd}); };
+    /* zwei Klingenspuren über Kreuz, die zweite 90 ms später */
+    const a1 = back ? -140 : 38, a2 = back ? 140 : -38;
+    AX.slash(t, '#7f95c8', {ang:alt > 0 ? a1 : a2, flip:alt < 0, len:128, th:7, delay:hd - 60, dur:230, core:'#f4f8ff'});
+    AX.slash(t, '#7f95c8', {ang:alt > 0 ? a2 : a1, flip:alt > 0, len:128, th:7, delay:hd + 30, dur:230, core:'#f4f8ff'});
+    AX.icon(t, XG, [{transform:'scale(.3) rotate(-20deg)', opacity:0}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.35}, {transform:'scale(1.2) rotate(8deg)', opacity:0}], 340, {delay:hd + 40, z:26, cls:'ax-g', c:GL});
+    AX.sparks(t, ['#ffffff', '#c8d8ff', '#7f95c8'], 6, {dist:34, sz:3.4, shape:'glint', delay:hd + 40, dur:420});
+    AX.flash(t, GL, {delay:hd + 40, b:1.4}); AX.knock(t, (back ? -6 : 6), {delay:hd}); AX.knock(t, (back ? -4 : 4), {delay:hd + 90}); };
 }
 
-/* ---------- Tod: Klinge rutscht aus der Hand und bleibt im Boden stecken, sie sinkt auf ein Knie, wird zur Schattengestalt (nur die Augen glimmen noch) und zerfällt in Schattenfetzen ---------- */
+/* ---------- Tod: die Figur verschwindet in der Nacht (dunkelt ab, löst sich von unten nach oben in Schattenrauch auf, die Augen verlöschen zuletzt);
+             nur die zwei Dolche rutschen aus den Händen, fallen und bleiben im Boden stecken ---------- */
 DEATH_STYLE.assassin = 'a3nblade';
-{ const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1, T0 = 1.25;
-  let shreds = '';
-  for(let i = 0; i < 22; i++){ const [x, y] = a3P(40 + rnd(i, 1) * 46, 52 + rnd(i, 2) * 104), b = T0 + rnd(i, 3) * .75 + (1 - (y - 50) / 120) * .25, dur = 1.1 + rnd(i, 4) * .7, w = 5 + rnd(i, 5) * 7, hgt = 2 + rnd(i, 6) * 2.4,
-      dx = -14 - rnd(i, 7) * 26, dy = -18 - rnd(i, 8) * 34, r0 = (rnd(i, 9) - .5) * 80, r1 = r0 + (rnd(i, 10) - .5) * 160, c = i % 3 ? '#1a1436' : '#2e2470';
-    shreds += `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})"><path d="M${-w} 0 Q${-w / 3} ${-hgt * 1.6} ${w} ${-hgt * .4} Q${w / 4} ${hgt * .4} ${-w} 0Z" fill="${c}" stroke="#6a58c8" stroke-width=".7" opacity="0">
-      ${a3Smil('opacity', '0;.95;.8;0', dur, b, ' keyTimes="0;.12;.6;1"')}${a3SmilT('translate', `0 0;${(dx * .5).toFixed(0)} ${(dy * .4).toFixed(0)};${dx.toFixed(0)} ${dy.toFixed(0)}`, dur, b, ' calcMode="spline" keySplines=".2 .6 .4 1;.4 .4 .6 1"')}
-      ${a3SmilT('rotate', `${r0.toFixed(0)};${r1.toFixed(0)}`, dur, b, ' additive="sum"')}</path></g>`; }
-  const motes = [...Array(8)].map((_, i) => { const [x, y] = a3P(46 + rnd(i, 11) * 36, 70 + rnd(i, 12) * 70), b = T0 + .3 + rnd(i, 13) * .6;
-    return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.4" fill="#dfe8ff" opacity="0" style="filter:drop-shadow(0 0 2px #8fb0ff)">${a3Smil('opacity', '0;1;0', 1.2, b)}${a3SmilT('translate', `0 0;${((rnd(i, 14) - .5) * 16).toFixed(0)} -34`, 1.2, b)}</circle>`; }).join('');
-  /* wo die Klinge einschlägt: Staubwölkchen + Erdkrümel; danach glimmt im Boden ein Mondlicht-Schimmer */
-  const [ix, iy] = a3P(113, 157), IMP = .62;
-  const dust = [[-1, 1], [1, .9], [-.5, 1.4], [.6, 1.2], [1.3, .7]].map(([s, k]) => `<circle cx="${ix}" cy="${iy}" r="2.4" fill="#3a3450" opacity="0">${a3Smil('opacity', '0;.8;0', .5, IMP, ' keyTimes="0;.1;1"')}${a3Smil('r', '1.4;4.6', .5, IMP)}${a3SmilT('translate', `0 0;${(s * 9 * k).toFixed(0)} ${(-6 * k).toFixed(0)}`, .5, IMP, ' calcMode="spline" keySplines=".2 .6 .4 1"')}</circle>`).join('') +
-    [[-1, 1], [1, 1.2], [.4, .8]].map(([s, k]) => `<circle cx="${ix}" cy="${iy}" r="1.1" fill="#5a5070" opacity="0">${a3Smil('opacity', '0;1;1;0', .42, IMP, ' keyTimes="0;.05;.8;1"')}${a3SmilT('translate', `0 0;${(s * 6 * k).toFixed(0)} ${(-9 * k).toFixed(0)};${(s * 10 * k).toFixed(0)} 2`, .42, IMP, ' keyTimes="0;.45;1" calcMode="spline" keySplines=".2 .6 .4 1;.6 0 .9 .5"')}</circle>`).join('');
-  const crack = `<g opacity="0">${a3Smil('opacity', '0;1', .15, IMP)}<path d="M${ix - 7} ${iy + 1.4} L${ix - 2} ${iy} L${ix + 2} ${iy + 1.6} L${ix + 7} ${iy + .4}" stroke="#0a0814" stroke-width="1.4" fill="none" stroke-linecap="round"/>
-    <ellipse cx="${ix}" cy="${iy + .6}" rx="9" ry="2.4" fill="#8fb0ff" opacity=".22"><animate attributeName="opacity" values=".1;.3;.1" dur="3.2s" begin="${IMP + .5}s" repeatCount="indefinite"/></ellipse></g>`;
-  /* Schattenlache, wo sie kniete: bleibt, ein Schwaden steigt ab und zu auf */
-  const [px, py] = a3P(60, 157);
-  const pool = `<g opacity="0">${a3Smil('opacity', '0;1', .8, T0 + .2)}<ellipse cx="${px}" cy="${py}" rx="30" ry="5.4" fill="#120e28" opacity=".85"/><ellipse cx="${px - 4}" cy="${py - .6}" rx="18" ry="2.6" fill="#3a2c8c" opacity=".35"><animate attributeName="opacity" values=".18;.42;.18" dur="3.6s" repeatCount="indefinite"/></ellipse>
-    ${[0, 1].map(i => `<ellipse cx="${px - 10 + i * 18}" cy="${py - 2}" rx="5" ry="3" fill="#2a2060" opacity="0"><animate attributeName="opacity" values="0;.6;0" dur="3.8s" begin="${T0 + 1.6 + i * 1.9}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${i ? 3 : -3} -22" dur="3.8s" begin="${T0 + 1.6 + i * 1.9}s" repeatCount="indefinite"/></ellipse>`).join('')}</g>`;
-  DEATH_PROPS.a3nblade = {b:`<ellipse cx="75" cy="166" rx="40" ry="6" fill="#000" opacity=".35"><animate attributeName="opacity" values=".35;0" dur=".6s" begin="${T0 + .4}s" fill="freeze"/></ellipse>${pool}`, f:`${crack}${dust}${shreds}${motes}`};
+{ const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
+  /* Schattenrauch: Schwaden steigen von unten nach oben aus der Figur */
+  let smoke = '';
+  for(let i = 0; i < 26; i++){ const fy = 150 - rnd(i, 2) * 112, [x, y] = a3P(42 + rnd(i, 1) * 40, fy), b = .5 + (150 - fy) / 112 * .6 + rnd(i, 3) * .25, dur = 1.1 + rnd(i, 4) * .6, r = 4 + rnd(i, 5) * 5,
+      dx = (rnd(i, 7) - .5) * 26, dy = -20 - rnd(i, 8) * 30, c = i % 3 ? '#10121a' : '#262b40';
+    smoke += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="${c}" opacity="0" style="filter:blur(1.2px)">${a3Smil('opacity', '0;.9;.55;0', dur, b, ' keyTimes="0;.18;.6;1"')}${a3Smil('r', `${(r * .6).toFixed(1)};${(r * 1.9).toFixed(1)}`, dur, b)}
+      ${a3SmilT('translate', `0 0;${dx.toFixed(0)} ${dy.toFixed(0)}`, dur, b, ' calcMode="spline" keySplines=".2 .6 .4 1"')}</circle>`; }
+  const motes = [...Array(7)].map((_, i) => { const [x, y] = a3P(46 + rnd(i, 11) * 32, 60 + rnd(i, 12) * 80), b = 1 + rnd(i, 13) * .7;
+    return `<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="1.2" fill="#dfe8ff" opacity="0" style="filter:drop-shadow(0 0 2px #8fb0ff)">${a3Smil('opacity', '0;.9;0', 1.1, b)}${a3SmilT('translate', `0 0;${((rnd(i, 14) - .5) * 14).toFixed(0)} -30`, 1.1, b)}</circle>`; }).join('');
+  /* Einschlag der beiden Klingen: Staub, Krümel, kleiner Erdhügel um die Spitze (bleibt) */
+  const imp = ([tx, ty], dx, T) => { const [ix, iy] = a3P(tx + dx, 158.6);
+    return [[-1, 1], [1, .9], [-.5, 1.3], [.7, 1.2]].map(([s, k]) => `<circle cx="${ix}" cy="${iy}" r="2" fill="#3a3646" opacity="0">${a3Smil('opacity', '0;.75;0', .5, T, ' keyTimes="0;.1;1"')}${a3Smil('r', '1.2;4.2', .5, T)}${a3SmilT('translate', `0 0;${(s * 8 * k).toFixed(0)} ${(-5 * k).toFixed(0)}`, .5, T, ' calcMode="spline" keySplines=".2 .6 .4 1"')}</circle>`).join('') +
+      [[-1, 1], [1, 1.2]].map(([s, k]) => `<circle cx="${ix}" cy="${iy}" r="1" fill="#5a5466" opacity="0">${a3Smil('opacity', '0;1;1;0', .4, T, ' keyTimes="0;.05;.8;1"')}${a3SmilT('translate', `0 0;${(s * 5 * k).toFixed(0)} ${(-8 * k).toFixed(0)};${(s * 9 * k).toFixed(0)} 2`, .4, T, ' keyTimes="0;.45;1" calcMode="spline" keySplines=".2 .6 .4 1;.6 0 .9 .5"')}</circle>`).join('') +
+      `<g opacity="0">${a3Smil('opacity', '0;1', .08, T)}<path d="M${ix - 5} ${iy + .6} Q${ix} ${iy - 2.6} ${ix + 5} ${iy + .6}Z" fill="#2c2822" stroke="#06070c" stroke-width="1"/><path d="M${ix - 2.6} ${iy - .6} Q${ix} ${iy - 1.8} ${ix + 2} ${iy - .8}" stroke="#5a5040" stroke-width=".6" fill="none"/></g>`; };
+  DEATH_PROPS.a3nblade = {b:'', f:`${smoke}${motes}${imp(NBM.TIP_L, -1, .9)}${imp(NBM.TIP_R, 1, 1.02)}`};
 }
