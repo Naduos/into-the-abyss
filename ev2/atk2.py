@@ -242,8 +242,7 @@ function axTentacle(t, o){
   d.animate([{transform:AXT('')}, {transform:AXT('')}], {duration:dur + 160, delay:dl, fill:'both'}).onfinish = () => d.remove();
   setTimeout(() => d.remove(), dur + dl + 400);
 }
-const axEl = h => { const d = h._atkCard; if(h.spec === 'fire') return 'fire'; if(h.spec === 'ice') return 'ice'; if(h.spec === 'storm') return 'light';
-  if(d && d.el) return d.el; if(d && d.giftEl) return ['fire', 'ice', 'light'][(h._atkN || 0) % 3]; return 'fire'; };
+const axEl = h => { const d = h._atkCard; if(d && d.el) return d.el; if(d && d.giftEl) return ['fire', 'ice', 'light'][(h._atkN || 0) % 3]; return 'fire'; };
 const AX_EL = {fire:['#ff7a1a', '#ffd24a'], ice:['#8fe8ff', '#e8fbff'], light:['#ffe94a', '#bfe8ff']};
 const axCel = h => !!(h.m2 && h.m2.wrath) ? ['#ff5a3a', '#ffd76a'] : ['#ffe9a8', '#ffffff'];
 const axSpi = h => h.m2 && h.m2.spirit;

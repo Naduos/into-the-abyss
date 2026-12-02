@@ -33,7 +33,7 @@ async def main():
         # Run-Statistik
         await pg.evaluate("""(async()=>{ hideTitle(); OPT.speed=20; OPT.name='Kaelen';
           dispatch({t:'start', seed:4, roles:{brawler:'host',mage:'host'}, party:['brawler','mage'], mode:'solo'});
-          await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'brawler', spec:'knockout'}); dispatch({t:'spec', h:'mage', spec:'ice'}); })()""")
+          await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'brawler', spec:'knockout'}); dispatch({t:'spec', h:'mage', spec:'elemental'}); })()""")
         await pg.wait_for_timeout(800)
         await pg.evaluate("""(()=>{ S.room = 24; S.biome = Object.keys(BIOMES)[0]; S.rs.fl = [[1,'n',3],[2,'n',4],[4,'e',4],[5,'n',2],[10,'b',6]]; S.rs.ol = [3,6]; S.rs.fights = 5; S.phase = 'won'; rsShow(true, true); })()""")
         await pg.wait_for_timeout(900)

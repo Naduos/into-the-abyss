@@ -27,7 +27,7 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   G.document.querySelector('#lobbyReady').click(); await wait(400);
   H.document.querySelector('#ovBtn').click(); await wait(1500);
   console.log('phase host/guest after start:', H.eval('S.phase'), G.eval('S.phase'));
-  H.eval("dispatch({t:'spec', h:'knight', spec:'templar'}); dispatch({t:'spec', h:'mage', spec:'fire'})");
+  H.eval("dispatch({t:'spec', h:'knight', spec:'templar'}); dispatch({t:'spec', h:'mage', spec:'elemental'})");
   G.eval("dispatch({t:'spec', h:'brawler', spec:'knockout'})"); await wait(600);
   G.eval("dispatch({t:'spec', h:'ranger', spec:'deadeye'})"); await wait(1000);
   console.log('after specs:', H.eval('S.phase'), G.eval('S.phase'), H.eval('JSON.stringify(S.formation)'));

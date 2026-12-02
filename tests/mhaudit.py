@@ -22,7 +22,6 @@ async def main():
       await pg.evaluate("OPT.speed=1")
       specs = await pg.evaluate("Object.keys(ATK_FX)")
       for sp in specs:
-        if sp in ('fire','ice','storm'): continue
         try: r = await pg.evaluate(JS, sp)
         except Exception as e: print(sp, 'EXC', str(e)[:120]); continue
         if r.get('skip'): continue

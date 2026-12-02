@@ -9,7 +9,7 @@ async def main():
         await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1500)
         await pg.evaluate("""(async()=>{ hideTitle();
           dispatch({t:'start', seed:%s, roles:{knight:'host',brawler:'host',mage:'host'}, party:['knight','brawler','mage'], mode:'solo'});
-          await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'knight', spec:'templar'}); dispatch({t:'spec', h:'brawler', spec:'knockout'}); dispatch({t:'spec', h:'mage', spec:'fire'}); })()""" % sys.argv[1])
+          await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'knight', spec:'templar'}); dispatch({t:'spec', h:'brawler', spec:'knockout'}); dispatch({t:'spec', h:'mage', spec:'elemental'}); })()""" % sys.argv[1])
         await pg.wait_for_timeout(1500)
         await pg.evaluate("dispatch({t:'formation', h:'knight', order:['knight','brawler','mage']}); dispatch({t:'fready', h:'knight'}); dispatch({t:'fready', h:'brawler'}); dispatch({t:'fready', h:'mage'});")
         await pg.wait_for_timeout(2500)

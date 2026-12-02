@@ -8,7 +8,7 @@ async def main():
         await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
         await pg.evaluate("""(async()=>{ hideTitle(); OPT.speed=20;
           dispatch({t:'start', seed:3, roles:{knight:'host',mage:'host'}, party:['knight','mage'], mode:'solo'});
-          await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'knight', spec:'templar'}); dispatch({t:'spec', h:'mage', spec:'fire'}); })()""")
+          await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'knight', spec:'templar'}); dispatch({t:'spec', h:'mage', spec:'elemental'}); })()""")
         await pg.wait_for_timeout(800)
         await pg.evaluate("dispatch({t:'formation', h:'knight', order:['knight','mage']}); dispatch({t:'fready', h:'knight'}); dispatch({t:'fready', h:'mage'});")
         await pg.wait_for_timeout(800)
