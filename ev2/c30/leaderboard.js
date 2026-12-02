@@ -57,7 +57,8 @@ function lbSetName(raw){
 
 /* ---------- Daten laden ---------- */
 const LB_NAMES = ['Kaelen', 'Mirabel', 'Dorn', 'Sylvie', 'Tobbo', 'Aria', 'Fenwick', 'Lunara', 'Grimsby', 'Ottilie', 'Rook', 'Zephyr', 'Brindle', 'Cassia', 'Hob', 'Ivy', 'Magnus', 'Nell', 'Pip', 'Quill', 'Rowan', 'Sable', 'Thane', 'Una'];
-const LB_MOCK_CLS = ['Thornwarden', 'Nightblade', 'Plaguedoctor', 'Stormweaver', 'Celestial Mage', 'Chainweaver', 'Deadeye', 'Gladiator', 'Runebinder', 'Soulforger', 'Druid', 'Rift Architect', 'Fire Mage', 'Barbarian', 'Thief', 'Ice Mage'];
+const lbAllSpecs = () => { const o = []; try { for(const h of CLASS_ORDER) for(const s of SPECS[h]) o.push(s); } catch(e){} return o; };
+const LB_OLD_CLS = {'Fire Mage':'Elemental Mage', 'Ice Mage':'Elemental Mage'};   // Namen aus alten Eintraegen
 function lbMockRows(players){   // Testdaten fuer Screenshots (nur ueber lbTestMock)
   let sd = players * 7919; const rnd = () => (sd = (sd * 16807 + 11) % 2147483647) / 2147483647;
   const rows = [];
@@ -67,7 +68,7 @@ function lbMockRows(players){   // Testdaten fuer Screenshots (nur ueber lbTestM
       else if(r % 5 === 0 || rnd() < .15) fl.push([r, 'e', Math.round(LB_AVG_TURNS.e[lbAct(r) - 1] * (.7 + rnd() * .7))]);
       else if(rnd() < .27) ol.push(r); else fl.push([r, 'n', Math.max(1, Math.round(LB_AVG_TURNS.n[lbAct(r) - 1] * (.6 + rnd() * .9)))]); }
     const won = full || rooms >= 20 && rnd() < .3 ? 1 : 0, deaths = Math.floor(rnd() * (full ? 3 : 6));
-    const ns = [], cs = []; for(let k = 0; k < players; k++){ ns.push(LB_NAMES[Math.floor(rnd() * LB_NAMES.length)]); cs.push(LB_MOCK_CLS[Math.floor(rnd() * LB_MOCK_CLS.length)]); }
+    const ns = [], cs = []; for(let k = 0; k < players; k++){ ns.push(LB_NAMES[Math.floor(rnd() * LB_NAMES.length)]); { const all = lbAllSpecs(); cs.push(all[Math.floor(rnd() * all.length)].name); }; }
     const run = {fl, ol, deaths, won, difficulty:'normal'};
     rows.push({names:[...new Set(ns)], classes:cs, difficulty:'normal', score:lbScore(run), won, act:lbAct(rooms), run_id:'mock-' + players + '-' + i, date:'2026-12-0' + (1 + i % 2)});
   }
@@ -91,7 +92,7 @@ async function lbLoad(){
 
 /* ---------- Fenster ---------- */
 function lbClassIcon(name){
-  let sp = null; try { for(const h of CLASS_ORDER) for(const s of SPECS[h]) if(s.name === name) sp = s; } catch(e){}
+  const sp = lbAllSpecs().find(s => s.name === name) || lbAllSpecs().find(s => s.name === LB_OLD_CLS[name]) || null;
   const a = sp && SVG[sp.icon], ic = typeof a === 'function' ? a(1) : (a || ''), c = sp && sp.color || '#cbbfd8';
   return `<span class="lb-ci" style="--c:${c}" title="${lbEsc(name)}">${ic ? ic : `<b>${lbEsc(name.slice(0, 1))}</b>`}</span>`;
 }
