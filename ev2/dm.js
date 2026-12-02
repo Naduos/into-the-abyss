@@ -191,6 +191,7 @@ function dmEnemyActed(e){ if(e.status.taunted){ e.status.taunted--; if(e.status.
 function dmTauntedBy(e){ if(!e || !e.dmTaunt) return null; const h = e.status && e.status.taunted && e.tauntBy && S.heroes[e.tauntBy]; return h && !h.dead && formationLiving()[0] === h ? h : null; }   // nur solange der Taunter vorne steht   // nur der Einzel-Taunt des DM; normaler Taunt läuft über tauntHero()
 function dmSyncOne(e, t){                                                  // normaler Taunt: Debuff „Taunted“ auf allen Gegnern anzeigen
   if(!e || e.hero || e.dead || e.dmTaunt) return false;
+  if(t && typeof c3DuelTaunter === 'function' && c3DuelTaunter(e)) t = null;   // Duel geht vor Taunt: Duellgegner zeigt kein „Taunted“
   if(t){ if(e.status.taunted === t.status.taunt && e.tauntBy === t.id) return false; e.status.taunted = t.status.taunt; e.tauntBy = t.id; e.tauntGlobal = true; return true; }
   if(e.tauntGlobal){ delete e.status.taunted; delete e.tauntBy; delete e.tauntGlobal; return true; }
   return false;

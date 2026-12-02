@@ -773,3 +773,15 @@ R("""    else { h.gold += 20; histGold(h, 20); drawCards(h, 3); h.manaTurn = (h.
 R("""    for(let k = 0; k < 2; k++){
       const m = makeEnemy(MINIONS.slimeling, e.mult);""", """    for(let k = 0; k < 2 && alive().length < MAX_ENEMIES; k++){
       const m = makeEnemy(MINIONS.slimeling, e.mult);""")
+
+# Duel geht vor Taunt (Gladiator): Ziel/Anzeige des Duellgegners (Basis-Zielwahl atkTargets wird in duel.js umhuellt)
+R("""const h = tauntHero(); if(!h || e.dead) return;""", """const h0 = tauntHero(), h = h0 && c3TauntTgt(e); if(!h || e.dead) return;""")
+R("""const tx = tauntExtra(e); if(tx){ const tn = tauntHero();""", """const tx = tauntExtra(e); if(tx){ const tn = c3TauntTgt(e);""")
+R("""    const tn = tauntHero();
+    parts.push""", """    const tn = c3TauntTgt(e);
+    parts.push""")
+R("""Taunted: also attacks <b>${tn.name}</b>""", """${c3DuelTaunter(e) ? 'Duel' : 'Taunted'}: also attacks <b>${tn.name}</b>""")
+R("""const tauntH = tauntH0 && !TAUNT_KEEPS.has(atkOf(it)) ? tauntH0 : null;""", """const duelH = c3DuelTaunter(e), tauntH = !TAUNT_KEEPS.has(atkOf(it)) ? (duelH || tauntH0) : null;""")
+R("""`Taunted: <b>${T.name}</b> on""", """`${duelH ? 'Duel' : 'Taunted'}: <b>${T.name}</b> on""")
+R("""if(tx && taunter === h)""", """if(tx && (c3DuelTaunter(e) || taunter) === h)""")
+R("""(u.hero ? !!et : !!tauntHero())""", """(u.hero ? !!et : !!tauntHero() && !c3DuelTaunter(u))""")

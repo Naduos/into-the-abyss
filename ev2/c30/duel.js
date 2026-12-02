@@ -4,6 +4,11 @@
    ein neues ersetzt das alte; hält bis der Gegner stirbt. Victory: löst aus, wenn der Duellgegner stirbt (egal wer ihn tötet).
    Daten: e.c3duel = {by, n, sc (andere Gegner −% Schaden), sd (Sudden Death: Crit gegen ihn, +25 % von ihm)}; Anzeige e.status.c3duel. */
 function c3DuelOf(h){ return h ? (S.enemies || []).find(e => !e.dead && e.c3duel && e.c3duel.by === h.id) || null : null; }
+/* Duel geht vor Taunt: Ist ein Gegner im Duel (Gladiator lebt und steht in der Formation), greift er den Gladiator an, auch wenn ein Taunt aktiv ist.
+   Alle anderen Gegner bleiben normal getauntet. Endet das Duel (Tod/Ersatz) oder der Gladiator faellt, gilt fuer den Gegner wieder der Taunt.
+   Rein abgeleitet aus dem Spielzustand (e.c3duel, Formation) – keine Zufallswerte, kein Zusatzzustand, daher auf allen Clients gleich. */
+function c3DuelTaunter(e){ const D = e && !e.dead && !e.hero && e.c3duel, g = D && S.heroes[D.by]; return g && !g.dead && formationLiving().includes(g) ? g : null; }
+function c3TauntTgt(e){ return c3DuelTaunter(e) || tauntHero(); }
 function c3DuelSync(e){ if(!e || e.hero) return; if(e.c3duel && !e.dead) e.status.c3duel = e.c3duel.n; else delete e.status.c3duel; }
 function c3DuelSet(h, e, n, o = {}){
   if(!h || !e || e.dead || e.hero || !n) return;
