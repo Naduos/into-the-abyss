@@ -8,6 +8,13 @@ const B4 = (() => {
   const f1 = v => (+v).toFixed(1);
   /* Gliedmaße als dicker Strich mit Kontur und schmaler Lichtkante */
   const limb = (d, w, col = SK, ol = SO, hl = '') => `<path d="${d}" stroke="${ol}" stroke-width="${w + 2.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${hl ? `<path d="${hl}" stroke="${SKH}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".55"/>` : ''}`;
+  /* Schulter ohne Naht: Lage „unter“ (volle Kontur, liegt unter dem Oberkörper → nur die Außen-Silhouette bleibt sichtbar)
+     und Lage „über“ (Füllung über dem Oberkörper; Kontur blendet erst ab ~45 % der Strecke Schulter→Ellbogen ein, damit der Arm vor der Brust abgesetzt bleibt) */
+  let gid = 0;
+  const limb2 = (d, w, col, ol, p0, p1, hl = '') => { const id = 'b4sg' + (gid++);
+    const g = `<linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="${p0[0]}" y1="${p0[1]}" x2="${p1[0]}" y2="${p1[1]}"><stop offset="0" stop-color="${ol}" stop-opacity="0"/><stop offset=".42" stop-color="${ol}" stop-opacity="0"/><stop offset=".75" stop-color="${ol}" stop-opacity="1"/></linearGradient>`;
+    return {under:`<path d="${d}" stroke="${ol}" stroke-width="${w + 2.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`,
+      over:`${g}<path d="${d}" stroke="url(#${id})" stroke-width="${w + 2.6}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>${hl ? `<path d="${hl}" stroke="${SKH}" stroke-width="1" fill="none" stroke-linecap="round" opacity=".55"/>` : ''}`}; };
   /* 2-Glied-IK: Drehungen (Schulter, Ellbogen) in Grad, damit die Hand T erreicht */
   const ang = (a, b) => Math.atan2(b[1] - a[1], b[0] - a[0]);
   const nrm = a => { while(a > 180) a -= 360; while(a < -180) a += 360; return a; };
@@ -19,12 +26,12 @@ const B4 = (() => {
     const E = [sh[0] + Math.cos(cand) * L1, sh[1] + Math.sin(cand) * L1];
     const r1 = nrm((cand - e0) * 180 / Math.PI), r2 = nrm((ang(E, T) - ang(el, gl)) * 180 / Math.PI - r1);
     return [r1, r2]; }
-  return {OL, SO, SK, SKD, SKH, f1, limb, ik};
+  return {OL, SO, SK, SKD, SKH, f1, limb, limb2, ik};
 })();
 
 /* ======================= Knockout Champion (Schwarz/Weiß/Rot) ======================= */
 (() => {
-const {OL, SO, SK, SKD, SKH, f1, limb} = B4, {sv, lg, shadow} = A3;
+const {OL, SO, SK, SKD, SKH, f1, limb, limb2} = B4, {sv, lg, shadow} = A3;
 const J = {hip:[62, 116], waist:[62, 100], neck:[62, 56], head:[62, 40], shR:[82, 66], elR:[92, 84], glR:[100, 58], shL:[42, 66], elL:[34, 84], glL:[41, 58],
   hipL:[50, 116], knL:[48, 133], ftL:[46, 150], hipR:[74, 116], knR:[76, 133], ftR:[78, 150]};
 const defs = lg('koSk', '#e8b48c', '#c08258') + lg('koSh', '#34343c', '#0e0e12') + lg('koWh', '#ffffff', '#c9cdd6') + lg('koBoot', '#2c2c32', '#0a0a0c') +
@@ -60,17 +67,19 @@ const headCore = `<ellipse cx="46.4" cy="43" rx="3" ry="4.4" fill="${SK}" stroke
   <g transform="rotate(28 72 27) translate(72 27) scale(.8) translate(-72 -27)"><rect x="66" y="25" width="12" height="4.2" rx="1.2" fill="url(#koWh)" stroke="${OL}" stroke-width="1"/><rect x="70" y="21" width="4.2" height="12" rx="1.2" fill="url(#koWh)" stroke="${OL}" stroke-width="1"/></g>
   <path d="M61.4 45 Q60.6 48 62.6 48.4" stroke="${SKD}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
 const mouthN = `<path class="ko-mouth" d="M56.4 51.6 Q62 53.6 67.6 50.6" stroke="${SO}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
-const armUp = (s, e, hl) => limb(`M${s[0]} ${s[1]} L${e[0]} ${e[1]}`, 12.4, SK, SO, hl);
+const armUp = (s, e, k = 'over') => limb2(`M${s[0]} ${s[1]} L${e[0]} ${e[1]}`, 12.4, SK, SO, s, e)[k];
 const armFore = (e, g) => { const k = .62; return limb(`M${e[0]} ${e[1]} L${f1(e[0] + (g[0] - e[0]) * k)} ${f1(e[1] + (g[1] - e[1]) * k)}`, 11, SK, SO); };
+const armU = (sd) => `<g class="ko-arm${sd}"><g class="ko-armIn${sd}">${armUp(J['sh' + sd], J['el' + sd], 'under')}</g></g>`;
 const arm = (sd) => `<g class="ko-arm${sd}"><g class="ko-armIn${sd}">${armUp(J['sh' + sd], J['el' + sd])}<g class="ko-fore${sd}">${armFore(J['el' + sd], J['gl' + sd])}${glove(J['gl' + sd], J['el' + sd], 'ko-gl' + sd)}</g></g></g>`;
 const body = `${shadow(42)}<g class="ko-b"><g class="ko-legs">${leg('hipL', 'knL', 'ftL')}${leg('hipR', 'knR', 'ftR')}${boot(J.ftL, -1)}${boot(J.ftR, 1)}</g>${shorts}
-  <g class="ko-up">${torso}<g class="ko-head">${neck}${headCore}${eyesN}${mouthN}</g>${arm('R')}${arm('L')}</g></g>`;
+  <g class="ko-up">${armU('R')}${armU('L')}${torso}<g class="ko-head">${neck}${headCore}${eyesN}${mouthN}</g>${arm('R')}${arm('L')}</g></g>`;
 SPEC_ART.knockout = sv(body, defs); try { SPEC_ART_BASE.knockout = SPEC_ART.knockout; ART_ANIM.knockout = ''; SVG.brawler = SPEC_ART.knockout; } catch(e){}
 
 /* Tod-Puppe (kodeath.js) mit neuer Grafik – gleiche Klassen/Gelenke, damit die vorhandenen Keyframes passen */
 const O = k => `style="transform-origin:${J[k][0]}px ${J[k][1]}px"`;
 const FADE = 'b4-kof';
 const rLeg = (h, kn, ft, s) => `<g class="kd-${h} ${FADE}" ${O(h)}>${limb(`M${J[h][0]} ${J[h][1]} L${J[kn][0]} ${J[kn][1]}`, 12.4)}<g class="kd-${kn}" ${O(kn)}>${limb(`M${J[kn][0]} ${J[kn][1]} L${J[ft][0]} ${J[ft][1]}`, 12.4)}${boot(J[ft], s)}</g></g>`;
+const rArmU = (sh, el, oA) => `<g class="kd-o${oA}"><g class="kd-${sh}" ${O(sh)}><g class="kd-o${sh}" ${O(sh)}><g class="${FADE}">${armUp(J[sh], J[el], 'under')}</g></g></g></g>`;
 const rArm = (sh, el, gl, oA) => `<g class="kd-o${oA}"><g class="kd-${sh}" ${O(sh)}><g class="kd-o${sh}" ${O(sh)}><g class="${FADE}">${armUp(J[sh], J[el])}</g><g class="kd-${el}" ${O(el)}><g class="kd-o${el}" ${O(el)}><g class="${FADE}">${armFore(J[el], J[gl])}</g><g class="b4-kogd">${glove(J[gl], J[el], 'b4-koglove')}</g></g></g></g></g></g>`;
 const sw = (x, y) => `<path d="M${x} ${y} m-.2 0 a.8 .8 0 1 1 .9 .9 a1.8 1.8 0 1 1 -2.2 -2 a2.8 2.8 0 1 1 1.6 4.8" stroke="${OL}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
 const eyesS = `<g class="kd-eS"><path d="M53 37 l6 2 M71 37 l-6 2" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>${sw(57, 44)}${sw(67, 44)}</g>`;
@@ -81,7 +90,7 @@ const dust = [...Array(22)].map((_, i) => { const x = 30 + rnd(i, 1) * 100, y = 
   return `<circle class="b4-kodust" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${c}" opacity="0" style="filter:drop-shadow(0 0 1.5px #ffb43a)"><animate attributeName="opacity" values="0;.95;0" dur="1.2s" begin="${f1(b)}s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 0;${f1((rnd(i, 5) - .5) * 14)} ${f1(-18 - rnd(i, 6) * 22)}" dur="1.2s" begin="${f1(b)}s" fill="freeze"/></circle>`; }).join('');
 const RIG = `<svg viewBox="-13 -8 150 176" width="150" height="176" overflow="visible"><defs>${defs}</defs><g class="kd-obr" style="transform-origin:62px 153.92px"><g class="kd-obody"><g class="kd-root" ${O('hip')}>
   ${rLeg('hipL', 'knL', 'ftL', -1)}${rLeg('hipR', 'knR', 'ftR', 1)}<g class="${FADE}">${shorts}</g>
-  <g class="kd-waist" ${O('waist')}><g class="${FADE}">${torso}</g>
+  <g class="kd-waist" ${O('waist')}>${rArmU('shR', 'elR', 'A')}${rArmU('shL', 'elL', 'B')}<g class="${FADE}">${torso}</g>
     <g class="kd-neck" ${O('neck')}><g class="${FADE}">${neck}${headCore}</g>
       <g class="${FADE}"><g class="kd-eN">${eyesN}</g>${eyesS}${eyesX}<path class="kd-mN" d="M56.4 51.6 Q62 53.6 67.6 50.6" stroke="${SO}" stroke-width="2" fill="none" stroke-linecap="round"/><path class="kd-mS" d="M56 52.4 q2 -2 4 0 t4 0 t4 0" stroke="${SO}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g></g>
     ${rArm('shR', 'elR', 'glR', 'A')}${rArm('shL', 'elL', 'glL', 'B')}
@@ -100,23 +109,25 @@ window.B4_KO_VANISH = window.B4_KO_VANISH || new Set();
           g.animate([{transform:'translate(0,0)'}, {transform:`translate(${lx}px,${ly}px)`, offset:.7, easing:'ease-out'}, {transform:`translate(${lx * .96}px,${ly * .96}px)`, offset:.85}, {transform:`translate(${lx}px,${ly}px)`}], {duration:420, easing:'cubic-bezier(.5,0,.9,.6)', fill:'forwards'}); }); }, 3050); } }; }
 })();
 
+/* alle Elemente mit dieser Klasse (Arm-Lagen „unter“/„über“) gleich animieren */
+const b4All = (h, sel, ...a) => { const sv = a3Svg(h); if(sv) sv.querySelectorAll(sel).forEach(e => a3An(e, ...a)); };
 /* Ruhe-Moment KO: schlägt die Handschuhe zweimal vor der Brust zusammen (kurzer Federweg), zurück in die Deckung */
 IDLE.knockout = function(h){
   const aR = a3Q(h, '.ko-armInR'), fR = a3Q(h, '.ko-foreR'), aL = a3Q(h, '.ko-armInL'), fL = a3Q(h, '.ko-foreL'), hd = a3Q(h, '.ko-head'); if(!aR || !aL) return null;
-  const [r1, r2] = B4.ik([82, 66], [92, 84], [100, 58], [72, 74]), [l1, l2] = B4.ik([42, 66], [34, 84], [41, 58], [52, 74]);
-  const [r1o, r2o] = B4.ik([82, 66], [92, 84], [100, 58], [76, 72]), [l1o, l2o] = B4.ik([42, 66], [34, 84], [41, 58], [48, 72]);
+  const [r1, r2] = B4.ik([82, 66], [92, 84], [100, 58], [71, 80]), [l1, l2] = B4.ik([42, 66], [34, 84], [41, 58], [53, 80]);
+  const [r1o, r2o] = B4.ik([82, 66], [92, 84], [100, 58], [75, 78]), [l1o, l2o] = B4.ik([42, 66], [34, 84], [41, 58], [49, 78]);
   const D = 1500, K = (a, b, ao, bo) => [[0, 0], [ao, bo, .2], [a, b, .3], [ao, bo, .4], [a, b, .5], [a, b, .58], [0, 0, .82], [0, 0, 1]];
   const kf = (seq, i) => seq.map(([a, b, o]) => Object.assign({transform:`rotate(${(i ? b : a) || 0}deg)`}, o == null ? {} : {offset:o}));
   const R = K(r1, r2, r1o, r2o), L = K(l1, l2, l1o, l2o);
-  a3An(aR, 82, 66, kf(R, 0), D); a3An(fR, 92, 84, kf(R, 1), D); a3An(aL, 42, 66, kf(L, 0), D); a3An(fL, 34, 84, kf(L, 1), D);
+  b4All(h, '.ko-armInR', 82, 66, kf(R, 0), D); a3An(fR, 92, 84, kf(R, 1), D); b4All(h, '.ko-armInL', 42, 66, kf(L, 0), D); a3An(fL, 34, 84, kf(L, 1), D);
   a3An(hd, 62, 60, [{transform:'none'}, {transform:'translateY(1px)', offset:.3}, {transform:'translateY(-.5px)', offset:.36}, {transform:'translateY(1px)', offset:.5}, {transform:'none', offset:.7}, {transform:'none'}], D);
   /* zwei kleine Aufprall-Striche zwischen den Handschuhen */
-  [.3, .5].forEach(o => a3Later(h, D * o, () => { const g = a3Add(h, `<g opacity=".85"><path d="M62 62 V57 M57 64 L54 61 M67 64 L70 61" stroke="#fff3d0" stroke-width="1.6" stroke-linecap="round"/></g>`); if(g){ g.animate([{opacity:0}, {opacity:.85, offset:.2}, {opacity:0}], {duration:260}); a3Kill(g, 280); } }));
+  [.3, .5].forEach(o => a3Later(h, D * o, () => { const g = a3Add(h, `<g opacity=".85"><path d="M62 68 V63 M57 70 L54 67 M67 70 L70 67" stroke="#fff3d0" stroke-width="1.6" stroke-linecap="round"/></g>`); if(g){ g.animate([{opacity:0}, {opacity:.85, offset:.2}, {opacity:0}], {duration:260}); a3Kill(g, 280); } }));
   return 'gloves'; };
 
 /* ======================= Drunk Kung Fu Master (Schwarz/Weiß/Rot) ======================= */
 (() => {
-const {OL, SO, SK, SKD, SKH, f1, limb} = B4, {sv, lg, shadow} = A3;
+const {OL, SO, SK, SKD, SKH, f1, limb, limb2} = B4, {sv, lg, shadow} = A3;
 const SKF = '#f0c2a0', SKFD = '#c98e6a';
 const defs = lg('dmPant', '#3a3a42', '#0e0e12') + lg('dmWh', '#ffffff', '#cfd2da') + lg('dmRed', '#e8323a', '#8a0c14') + lg('dmHair', '#3a3440', '#0c0a10') + lg('dmSk', '#f4caa6', '#d29a74') +
   `<radialGradient id="dmGo" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#ff6a5a"/><stop offset=".5" stop-color="#c81a24"/><stop offset="1" stop-color="#5a060c"/></radialGradient>`;
@@ -139,9 +150,12 @@ const torso = `<path d="M46 66 Q62 60.6 78 66 L80.6 99 H43.4Z" fill="url(#dmSk)"
   <path d="M45.6 70 Q62 66 78.4 70 L79 85 Q62 81.4 45 85Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
   <path d="M45.8 74.6 Q62 71 78.6 74.6 M45.4 79.6 Q62 76 78.8 79.6 M56 71 L60 84 M68 70.6 L64 83" stroke="#a8acb8" stroke-width="1" fill="none"/>
   <path d="M58.6 90.6 Q62 93 65.4 90.6" stroke="${SKD}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M50 67.4 Q55 66 59 66.6" stroke="#fff" stroke-width="1" fill="none" opacity=".45" stroke-linecap="round"/>`;
-const armL = `<g class="dm-armL">${limb('M47 69 Q36 76 31 90', 8.6, SKF, SO, 'M44 70 Q37 75 33.6 83')}<path d="M27.8 86 L35.4 88.6 L34.4 92.4 L26.8 89.8Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.2"/>
+const dmL = limb2('M47 69 Q36 76 31 90', 8.6, SKF, SO, [47, 69], [36, 79], 'M44 70 Q37 75 33.6 83');
+const armLU = `<g class="dm-armL">${dmL.under}</g>`;
+const armL = `<g class="dm-armL">${dmL.over}<path d="M27.8 86 L35.4 88.6 L34.4 92.4 L26.8 89.8Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.2"/>
   <circle cx="30" cy="93.6" r="5" fill="${SKF}" stroke="${SO}" stroke-width="1.6"/><path d="M27 92.6 Q30 94.6 33 92.4" stroke="${SKFD}" stroke-width=".9" fill="none"/></g>`;
-const armRUp = limb(`M${SHR} L${ELR}`.replace(/,/g, ' '), 8.6, SKF, SO, 'M79 66.6 L92 71');
+const dmR = limb2(`M${SHR} L${ELR}`.replace(/,/g, ' '), 8.6, SKF, SO, SHR, ELR, 'M79 66.6 L92 71'), armRUp = dmR.over;
+const armRU = `<g class="dm-armR"><g class="dm-armRi">${dmR.under}</g></g>`;
 const armRFore = `${limb(`M${ELR} L${HR}`.replace(/,/g, ' '), 8, SKF, SO)}<path d="M95.4 66.4 L101.2 69.6 L99.4 73 L93.6 69.8Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.2"/>`;
 const hand = `<circle cx="${HR[0]}" cy="${HR[1]}" r="4.8" fill="${SKF}" stroke="${SO}" stroke-width="1.6"/>`;
 const armR = `<g class="dm-armR"><g class="dm-armRi">${armRUp}<g class="dm-foreR">${armRFore}</g></g></g>`;
@@ -160,7 +174,7 @@ const hairFront = `<path d="M48.4 44 Q47.4 31 57 28.6 Q62 27.6 67 28.6 Q76.6 31 
 const ribbon = `<g class="dm-rib"><g class="dm-ribIn"><path d="M53.4 24.6 Q47 22 44.6 26 Q47.4 30 53.6 27.4Z M53.4 24.6 Q48 30.6 49.6 36.4 L53.4 33 Q52.6 29.4 54.6 27Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/><circle cx="54" cy="25.8" r="2" fill="#b0141c" stroke="${OL}" stroke-width="1.1"/></g></g>`;
 const neck = `<path d="M57 56 H67 V66 Q62 67.4 57 66Z" fill="${SKF}"/><path d="M57 56 V65 M67 56 V65" stroke="${SO}" stroke-width="1.6"/>`;
 const bubbles = `<g class="dm-bub" fill="#fff6e6" stroke="#8a7a6a" stroke-width=".5">${[[108, 38, 2.2, 0], [113, 33, 1.6, 1.3], [104, 30, 1.3, 2.4]].map(([x, y, r, b]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity="0"><animate attributeName="opacity" values="0;.75;0" dur="3.6s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="cy" values="${y};${y - 16}" dur="3.6s" begin="${b}s" repeatCount="indefinite"/></circle>`).join('')}</g>`;
-const body = `${shadow(40)}<g class="dm-sw"><g class="dm-body"><g class="dm-legs">${pants}${feet}</g><g class="dm-tor">${torso}${sash}</g>${armL}
+const body = `${shadow(40)}<g class="dm-sw"><g class="dm-body"><g class="dm-legs">${pants}${feet}</g>${armLU}${armRU}<g class="dm-tor">${torso}${sash}</g>${armL}
   <g class="dm-headW"><g class="dm-head">${hairBack}${neck}${face}${hairFront}</g></g>${armR}</g>${ribbon}${gourdW}${handW}${bubbles}</g>`;
 SPEC_ART.drunkmaster = sv(body, defs); try { SPEC_ART_BASE.drunkmaster = SPEC_ART.drunkmaster; ART_ANIM.drunkmaster = ''; } catch(e){}
 window.B4_DM = {SHR, ELR, HR};
@@ -168,22 +182,35 @@ window.B4_DM = {SHR, ELR, HR};
 
 /* Ruhe-Moment Drunk Master: hebt die Kalebasse an den Mund, Kopf in den Nacken, kleiner Schluck – dann ein Hickser (kleiner Hüpfer, Blase) */
 IDLE.drunkmaster = function(h){
-  const {SHR, ELR, HR} = B4_DM, T = [67, 49], [a, b] = B4.ik(SHR, ELR, HR, T), D = 2600;
-  const R = [[0, 0, 0], [a, b, -96, .26], [a, b, -112, .36], [a, b, -112, .5], [0, 0, 0, .72], [0, 0, 0, 1]];
-  const kf = i => R.map(([p, q, t, o]) => Object.assign({transform:`rotate(${[p, q, t][i]}deg)`}, o == null ? {} : {offset:o}));
-  for(const s of ['.dm-armR', '.dm-gS', '.dm-hS']) a3An(a3Q(h, s), ...SHR, kf(0), D);
-  for(const s of ['.dm-foreR', '.dm-gE', '.dm-hE']) a3An(a3Q(h, s), ...ELR, kf(1), D);
-  a3An(a3Q(h, '.dm-gT'), ...HR, kf(2), D);
-  const hk = [{transform:'none'}, {transform:'rotate(-7deg)', offset:.28}, {transform:'rotate(-9deg)', offset:.48}, {transform:'none', offset:.66}, {transform:'translateY(-1.6px) rotate(3deg)', offset:.8}, {transform:'none', offset:.88}, {transform:'none'}];
+  /* Trinkbewegung ohne Drehen: für jede Pose wird die Gesamtneigung der Kalebasse (phi, Bild-Winkel) vorgegeben und die Hand so gesetzt,
+     dass die Öffnung am Mund sitzt; Arm per IK, die Kalebasse kippt im Handgelenk nur um den Rest. Max. Neigung ~110°, alle Winkel monoton. */
+  const {SHR, ELR, HR} = B4_DM, D = 2800, G0 = -24, rad = d => d * Math.PI / 180;
+  const rot = ([x, y], a) => [x * Math.cos(rad(a)) - y * Math.sin(rad(a)), x * Math.sin(rad(a)) + y * Math.cos(rad(a))];
+  const tip = (() => { const o = rot([0, -17.4], G0); return [1 + o[0], -3 + o[1]]; })();      // Öffnung relativ zum Griffpunkt (Ruhe)
+  /* Pose = Hand-Ziel + Gesamtdrehung der Kalebassen-Gruppe (Arm + Handgelenk) */
+  const P = (handT, turn) => { const [r1, r2] = handT ? B4.ik(SHR, ELR, HR, handT) : [0, 0]; return [r1, r2, turn - r1 - r2]; };
+  const atMouth = (turn, M) => { const w = rot(tip, turn); return [M[0] - w[0], M[1] - w[1]]; };   // Hand so, dass die Öffnung bei M liegt
+  const M = [64.6, 53.4];
+  const lift = P([84, 55], -18);                       // Arm hebt, Kalebasse leicht geneigt
+  const sip = P(atMouth(-66, M), -66);                 // Öffnung am Mund, ~90° geneigt (Ruhe -24 + -66)
+  const glug = P(atMouth(-84, [M[0] - .4, M[1] - 1.2]), -84);   // Kopf im Nacken, ~110° geneigt
+  const R = [[0, 0, 0, 0], [...lift, .16], [...sip, .3], [...glug, .42], [...glug, .5], [...sip, .58], [...lift, .7], [0, 0, 0, .84], [0, 0, 0, 1]];
+  const kf = i => R.map(([a, b, c, o]) => ({transform:`rotate(${[a, b, c][i].toFixed(2)}deg)`, offset:o}));
+  const E = {duration:D, easing:'linear'}, ease = 'cubic-bezier(.45,0,.55,1)';
+  const kfE = i => kf(i).map((k, n, A) => n < A.length - 1 ? Object.assign(k, {easing:ease}) : k);
+  for(const s of ['.dm-armR', '.dm-gS', '.dm-hS']) b4All(h, s, ...SHR, kfE(0), E);
+  for(const s of ['.dm-foreR', '.dm-gE', '.dm-hE']) a3An(a3Q(h, s), ...ELR, kfE(1), E);
+  a3An(a3Q(h, '.dm-gT'), ...HR, kfE(2), E);
+  const hk = [{transform:'none'}, {transform:'none', offset:.16}, {transform:'rotate(-4deg)', offset:.3}, {transform:'rotate(-9deg)', offset:.42}, {transform:'rotate(-9deg)', offset:.5}, {transform:'rotate(-4deg)', offset:.58}, {transform:'none', offset:.72}, {transform:'translateY(-1.6px) rotate(3deg)', offset:.86}, {transform:'none', offset:.93}, {transform:'none'}];
   a3An(a3Q(h, '.dm-head'), 62, 60, hk, D); a3An(a3Q(h, '.dm-rib'), 62, 60, hk, D);
-  a3An(a3Q(h, '.dm-sw'), 62, 157, [{transform:'none'}, {transform:'none', offset:.76}, {transform:'translateY(-3px) scaleY(1.01)', offset:.8}, {transform:'translateY(.6px) scaleY(.99)', offset:.86}, {transform:'none', offset:.92}, {transform:'none'}], D);
-  a3Later(h, D * .79, () => { const g = a3Add(h, `<circle cx="74" cy="46" r="3" fill="#fff6e6" stroke="#8a7a6a" stroke-width=".7" opacity=".85"/>`); if(g){ g.style.transformBox = 'view-box'; g.style.transformOrigin = '74px 46px';
+  a3An(a3Q(h, '.dm-sw'), 62, 157, [{transform:'none'}, {transform:'none', offset:.82}, {transform:'translateY(-3px) scaleY(1.01)', offset:.86}, {transform:'translateY(.6px) scaleY(.99)', offset:.91}, {transform:'none', offset:.96}, {transform:'none'}], D);
+  a3Later(h, D * .85, () => { const g = a3Add(h, `<circle cx="74" cy="46" r="3" fill="#fff6e6" stroke="#8a7a6a" stroke-width=".7" opacity=".85"/>`); if(g){ g.style.transformBox = 'view-box'; g.style.transformOrigin = '74px 46px';
     g.animate([{transform:'translate(0,0) scale(.3)', opacity:0}, {transform:'translate(4px,-8px) scale(1)', opacity:.9, offset:.5}, {transform:'translate(6px,-14px) scale(1.4)', opacity:0}], {duration:700}); a3Kill(g, 720); } });
   return 'gulp'; };
 
 /* ======================= Street Fighter at Night (Nachtblau/Neon, wie bisher) ======================= */
 (() => {
-const {OL, SO, SK, SKD, SKH, f1, limb} = B4, {sv, lg, shadow} = A3, NM = '#ff3ad8', NC = '#3ae8ff';
+const {OL, SO, SK, SKD, SKH, f1, limb, limb2} = B4, {sv, lg, shadow} = A3, NM = '#ff3ad8', NC = '#3ae8ff';
 const defs = lg('nfSuit', '#3a3f5c', '#151826') + lg('nfPant', '#262a3e', '#0e1018') + lg('nfShirt', '#ffffff', '#c8ccd8') + lg('nfTie', '#e0303a', '#7a0c14') + lg('nfHair', '#2e2a34', '#08070c') +
   lg('nfCase', '#7a4a2a', '#3a1e10') + lg('nfBrass', '#ffe08a', '#a8741a') + lg('nfSk', '#e8b48c', '#c08258') + lg('nfShoe', '#2a2a30', '#060608');
 const legs = `<g class="nf-legs">${limb('M53 114 L49.4 148', 11.6, 'url(#nfPant)', OL)}${limb('M71 114 L74.6 148', 11.6, '#1c1f30', OL)}
@@ -199,9 +226,11 @@ const lapels = `<path d="M53.6 60 L47.4 96 L58.6 101 M70.4 60 L76.6 96 L65.4 101
   <circle cx="62" cy="104" r="1.4" fill="#0c0c14"/><circle cx="62" cy="110" r="1.4" fill="#0c0c14"/><path d="M45 66 Q43 84 43.4 104" stroke="#5a6488" stroke-width="1" fill="none" opacity=".6"/>`;
 const rim = `<g class="nf-rim" fill="none" stroke-linecap="round"><path d="M41 66 Q39 92 40 116" stroke="${NM}" stroke-width="1" opacity=".55"/><path d="M83 66 Q85 92 84 116" stroke="${NC}" stroke-width="1" opacity=".5"/></g>`;
 /* Arme: links (Bildseite) hält den Koffer, rechts die Faust mit Schlagring */
-const armL = `<g class="nf-armL">${limb('M44 66 Q31 80 31 100', 11, '#2a2e46', OL)}<path d="M40 70 Q33 80 33.4 92" stroke="#5a6488" stroke-width="1" fill="none" opacity=".6"/>
+const nfL = limb2('M44 66 Q31 80 31 100', 11, '#2a2e46', OL, [44, 66], [33, 84]), nfR = limb2('M80 66 Q94 78 98.6 92', 11, '#2a2e46', OL, [80, 66], [93, 80]);
+const armsU = `<g class="nf-armL">${nfL.under}</g><g class="nf-armR">${nfR.under}</g>`;
+const armL = `<g class="nf-armL">${nfL.over}<path d="M40 70 Q33 80 33.4 92" stroke="#5a6488" stroke-width="1" fill="none" opacity=".6"/>
   <path d="M26.6 98 L35.6 99 L35.2 102.6 L26.2 101.6Z" fill="url(#nfShirt)" stroke="${OL}" stroke-width="1.1"/><circle cx="30.6" cy="105.4" r="4.8" fill="url(#nfSk)" stroke="${SO}" stroke-width="1.5"/></g>`;
-const armR = `<g class="nf-armR">${limb('M80 66 Q94 78 98.6 92', 11, '#2a2e46', OL)}<path d="M85 70 Q93 78 96 86" stroke="#5a6488" stroke-width="1" fill="none" opacity=".5"/>
+const armR = `<g class="nf-armR">${nfR.over}<path d="M85 70 Q93 78 96 86" stroke="#5a6488" stroke-width="1" fill="none" opacity=".5"/>
   <path d="M94 90 L103 89 L103.4 92.6 L94.4 93.6Z" fill="url(#nfShirt)" stroke="${OL}" stroke-width="1.1"/><circle cx="99.4" cy="98" r="5.4" fill="url(#nfSk)" stroke="${SO}" stroke-width="1.6"/></g>`;
 const knuck = `<g class="nf-knW"><g class="nf-kn"><path d="M92.6 95 Q92.4 92.6 95 92.6 H104.6 Q107 92.6 106.8 95 V98.4 Q106.4 101 104 101 H95.4 Q92.6 101 92.6 98.4Z" fill="url(#nfBrass)" stroke="#3a2406" stroke-width="1.4"/>
   ${[0, 1, 2].map(i => `<circle cx="${96.2 + i * 3.6}" cy="95.6" r="1.4" fill="#1a1020" stroke="#3a2406" stroke-width=".7"/>`).join('')}<path d="M94.6 93.6 H104.8" stroke="#fff6c0" stroke-width=".8" opacity=".6" stroke-linecap="round"/>
@@ -221,7 +250,7 @@ const head = `<g class="nf-headW"><g class="nf-head"><path d="M56 50 H68 V62 Q62
   <circle cx="56.6" cy="43.4" r="2" fill="${OL}"/><circle cx="67.4" cy="43.4" r="2" fill="${OL}"/><circle cx="57.2" cy="42.8" r=".55" fill="#fff"/><circle cx="68" cy="42.8" r=".55" fill="#fff"/>
   <path d="M70.4 46 L73.6 50.6 M71.6 46.4 l-1 1.4 M72.8 48.2 l-1 1.4" stroke="#b0141c" stroke-width="1.1" stroke-linecap="round"/>
   <path d="M56.4 51.4 Q61 53.6 67.6 50.4" stroke="${SO}" stroke-width="1.9" fill="none" stroke-linecap="round"/></g></g>`;
-const body = `${shadow(40)}<g class="nf-body">${legs}<g class="nf-tor">${jacket}${shirt}${tie}${lapels}${rim}</g>${armL}${armR}${head}</g>${caseG}${knuck}`;
+const body = `${shadow(40)}<g class="nf-body">${legs}${armsU}<g class="nf-tor">${jacket}${shirt}${tie}${lapels}${rim}</g>${armL}${armR}${head}</g>${caseG}${knuck}`;
 SPEC_ART.nightfighter = sv(body, defs); try { SPEC_ART_BASE.nightfighter = SPEC_ART.nightfighter; ART_ANIM.nightfighter = ''; } catch(e){}
 })();
 
@@ -231,7 +260,7 @@ IDLE.nightfighter = function(h){
   a3An(hd, 62, 60, [{transform:'none'}, {transform:'rotate(16deg)', offset:.16}, {transform:'rotate(16deg)', offset:.26}, {transform:'rotate(-16deg)', offset:.44}, {transform:'rotate(-16deg)', offset:.54}, {transform:'none', offset:.68}, {transform:'none'}], D);
   a3An(a3Q(h, '.nf-tor'), 62, 118, [{transform:'none'}, {transform:'none', offset:.7}, {transform:'translateY(-.8px) scaleY(1.01)', offset:.8}, {transform:'none', offset:.9}, {transform:'none'}], D);
   a3An(a3Q(h, '.nf-tie'), 61, 66, [{transform:'none'}, {transform:'none', offset:.7}, {transform:'translate(1.6px,1.6px) rotate(6deg)', offset:.8}, {transform:'translate(1px,1.2px) rotate(4deg)', offset:.9}, {transform:'none'}], D);
-  a3An(a3Q(h, '.nf-armR'), 80, 66, [{transform:'none'}, {transform:'none', offset:.68}, {transform:'rotate(-6deg)', offset:.8}, {transform:'none', offset:.92}, {transform:'none'}], D);
+  b4All(h, '.nf-armR', 80, 66, [{transform:'none'}, {transform:'none', offset:.68}, {transform:'rotate(-6deg)', offset:.8}, {transform:'none', offset:.92}, {transform:'none'}], D);
   a3An(a3Q(h, '.nf-kn'), 80, 66, [{transform:'none'}, {transform:'none', offset:.68}, {transform:'rotate(-6deg)', offset:.8}, {transform:'none', offset:.92}, {transform:'none'}], D);
   const gl = a3Q(h, '.nf-glint'); if(gl) gl.animate([{opacity:0}, {opacity:0, offset:.8}, {opacity:.9, offset:.86}, {opacity:0, offset:.94}, {opacity:0}], {duration:D});
   [[.16, 1], [.44, -1]].forEach(([o, s]) => a3Later(h, D * o, () => { const x = 62 + s * 9; const g = a3Add(h, `<path d="M${x} 58 l${s * 3} -2 M${x + s * .6} 62 l${s * 4} 0 M${x} 66 l${s * 3} 2" stroke="#fff" stroke-width="1.3" stroke-linecap="round"/>`);
