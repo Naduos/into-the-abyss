@@ -4,7 +4,8 @@
 (() => {
 const OL = '#26120a';                                   // dunkle Kontur (braun-schwarz, wie Plaguedoctor/Nightblade)
 const lgd = (id, stops, x2 = .8, y2 = 1, x1 = .2) => `<linearGradient id="${id}" x1="${x1}" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;
-const DEFS = '<defs>' + lgd('b4Skin', [[0, '#f0c093'], [.5, '#d9a074'], [1, '#b47448']]) + lgd('b4Leg', [[0, '#dca277'], [1, '#a86e46']], 1, .2, 0) +
+const DEFS = '<defs><linearGradient id="b4Skin" gradientUnits="userSpaceOnUse" x1="44" y1="40" x2="96" y2="150"><stop offset="0" stop-color="#efbf92"/><stop offset=".5" stop-color="#d9a074"/><stop offset="1" stop-color="#b8784a"/></linearGradient>' +
+  lgd('b4Head', [[0, '#f0c093'], [.55, '#d9a074'], [1, '#bf7f50']]) + lgd('b4Leg', [[0, '#dca277'], [1, '#a86e46']], 1, .2, 0) +
   lgd('b4Fur', [[0, '#9a6c40'], [1, '#5e3e1e']], .5) + lgd('b4Boot', [[0, '#7a5232'], [1, '#3e2614']], .5) + lgd('b4Belt', [[0, '#5a3a1e'], [1, '#2e1a0a']], .5) + '</defs>';
 
 /* Balancierter Ausschnitt <g …>…</g> ab Startmarke */
@@ -19,11 +20,23 @@ const STRAP = '<path d="M46 62 L92 104" stroke="#5a3a1e" stroke-width="5"/>';
 const BELT = '<path d="M44 104 H96 L92 112 H48Z" fill="#4a2e16"/>';
 const CLOTH = 'fill="#8a6038" stroke="#4a2e16" stroke-width="2"/>';
 const SHADOW = '<ellipse cx="70" cy="164" rx="48" ry="7" fill="#000" opacity=".4"/>';
+const SH_OLD = 'M58 55 Q50 57 46 61 Q38 63 36 72 Q42 76 50 70Z M82 55 Q90 57 94 61 Q102 63 104 72 Q98 76 90 70Z';
+const SH_BLOCK = `<path d="${SH_OLD}" fill="#d9a074"/><path d="M46 61 Q38 63 36 72 M94 61 Q102 63 104 72" stroke="#6b3e22" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M41 67 Q44 71 43 75 M99 67 Q96 71 97 75" stroke="#a96d44" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
+/* Neue Schulter: runder Deltamuskel, Außenkontur läuft tangential in die Bizeps-Außenkante (35,68 → 30.3,71.4), Unterkante ohne Kontur deckt den Bizeps-Ansatz */
+const mir = d => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${(140 - +x).toFixed(1)} ${(66 + (+y - 66) * .88).toFixed(1)}`);
+const SH_L = 'M58 55 Q50 56.5 47 60.5 Q36 61.6 30.3 71.4 Q33 76 39.5 75 Q46 73.6 50 70 Q54 63 58 55Z', SH_LO = 'M47 60.5 Q36 61.6 30.3 71.4', SH_LC = 'M40.5 66.5 Q43.6 70.2 42.6 74';
+const SH_NEW = SH_L + ' ' + mir(SH_L);
 const HANDL = '<circle cx="38" cy="106" r="7" fill="#d9a074" stroke="#6b3e22" stroke-width="1.5"/>';
 const HANDR = '<circle cx="103" cy="101" r="7" fill="#d9a074" stroke="#6b3e22" stroke-width="1.5"/>';
 
 function restyle(a){
   if(!a || a.includes('b4-up') || ![LEGS, TORSO, HANDR, SHADOW].every(x => a.includes(x))){ if(a && !a.includes('b4-up')) console.warn('barbarian art4: Anker fehlen'); return a; }
+  /* 0) Schultern: altes Dreieck raus, neue Schulter nach dem Bizeps (deckt dessen Ansatz) */
+  const bi = grab(a, '<g class="kr-bicep">');
+  if(a.includes(SH_BLOCK) && bi){ const sh = `<g class="b4-sh2"><path d="${SH_NEW}" fill="#d9a074"/><path d="${SH_LO} ${mir(SH_LO)}" stroke="#6b3e22" stroke-width="2" fill="none" stroke-linecap="round"/>` +
+      `<path d="${SH_LC} ${mir(SH_LC)}" stroke="#a96d44" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".75"/></g>`;
+    a = a.slice(0, bi[1]) + sh + a.slice(bi[1]); a = a.replace(SH_BLOCK, ''); a = a.split(`<path d="${SH_OLD}"/>`).join(`<path d="${SH_NEW}"/>`); }
+  else console.warn('barbarian art4: Schulter-Anker fehlen');
   /* 1) Gruppen für Ruhe/Tod */
   a = a.replace(SHADOW, SHADOW.replace('<ellipse', '<ellipse class="b4-sh"'));
   a = a.replace(LEGS, `<g class="b4-lo"><rect x="52" y="112" width="15" height="40" rx="6" fill="url(#b4Leg)" stroke="${OL}" stroke-width="1.8"/><rect x="73" y="112" width="15" height="40" rx="6" fill="url(#b4Leg)" stroke="${OL}" stroke-width="1.8"/>` +
@@ -39,6 +52,7 @@ function restyle(a){
     if(m > 0) a = a.slice(0, hs) + '<g class="b4-head">' + rest.slice(0, m) + '</g>' + rest.slice(m); }
   a = a.replace(HANDL, `<g class="b4-handL">${HANDL}</g>`).replace(HANDR, `<g class="b4-handR">${HANDR}<path d="M98.6 97.4 Q103 96.4 107.2 98 M98.4 101 Q103 100 107.6 101.6" stroke="#9a5a32" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/></g>`);
   /* 2) Stil: dunkle Kontur, Verläufe, Riemen mit Nieten, Gürtelschnalle, Glanz dezent */
+  a = a.replace('<ellipse cx="70" cy="40" rx="17" ry="19" fill="#d9a074"', '<ellipse cx="70" cy="40" rx="17" ry="19" fill="url(#b4Head)"');
   a = a.split('fill="#d9a074"').join('fill="url(#b4Skin)"');
   a = a.replace(/stroke="#6b3e22" stroke-width="2"/g, `stroke="${OL}" stroke-width="2.3"`).replace(/stroke="#6b3e22" stroke-width="1.8"/g, `stroke="${OL}" stroke-width="2"`)
        .replace(/stroke="#6b3e22" stroke-width="1.5"/g, `stroke="${OL}" stroke-width="1.8"`).replace(/stroke="#6b3e22"/g, `stroke="${OL}"`);
@@ -87,7 +101,7 @@ try { const _sd = syncDeath; syncDeath = function(u, el){ const prev = el.datase
 /* Beim Tod springt das Modell von der Wutstufe aufs Grundmodell: kein Überblenden (krSwapFx), sonst liegt das alte Modell über dem Zerfall */
 try { const _ks = krSwapFx; krSwapFx = function(spr, old){ const el = spr && spr.closest('.unit'), h = el && heroList().find(x => x.el === el);
   if(h && h.dead){ try { old && old.remove(); } catch(e){} return; } return _ks.apply(this, arguments); }; } catch(e){}
-{ const T = {crack:.12, show:.3, drop:1.5, land:1.68, cool:.62, w0:1.07, w1:2.05, pile:1.75};
+{ const T = {crack:.12, show:.3, drop:1.5, land:1.68, top:2.55, cool:.62, w0:1.07, w1:2.05, pile:1.75};
   const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
   const sm = a3Smil, smT = a3SmilT;
   /* Axt aus dem Modell übernehmen (ohne Blutstropfen), in Figur-Koordinaten */
@@ -98,9 +112,40 @@ try { const _ks = krSwapFx; krSwapFx = function(spr, old){ const el = spr && spr
   const LG = 160;                                         // Bodenlinie (Figur)
   /* Axt: ab T.show statt der Modell-Axt sichtbar (noch in der Hand), bei T.drop rutscht sie ab, der Dorn fährt in den Boden, kurzes Nachwippen */
   const L0 = 126.6, PX = 91.7, PY = 147.8, fall = T.land - T.drop, dW = fall + .6, kt = (a, d) => a.map(x => (x / d).toFixed(3)).join(';');
+  /* Umkippen (T.top → T.hit): die Axt kippt nach vorn rechts zum Betrachter und bleibt flach liegen. 3D-Drehung, projiziert (Tiefe k),
+     zerlegt in rotate(α) scale(s1 s2) rotate(β) für SMIL; Dorn zieht sich dabei aus dem Boden (Drehpunkt wandert nach hinten). */
+  const K = .3, PHI = 50 * Math.PI / 180, d12 = 12 * Math.PI / 180, HF = [108, 168];
+  const v3 = (x, y, z) => [x, y, z], dot = (u, v) => u[0] * v[0] + u[1] * v[1] + u[2] * v[2], crs = (u, v) => [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+  const nrm = u => { const l = Math.hypot(...u); return u.map(x => x / l); }, P = v => [v[0], -v[1] + v[2] * K];
+  const rod = (v, ax, th) => { const c = Math.cos(th), s2 = Math.sin(th), d = dot(ax, v), cr = crs(ax, v); return [0, 1, 2].map(i => v[i] * c + cr[i] * s2 + ax[i] * d * (1 - c)); };
+  /* Start: aufrecht (12°). Ende: liegt flach, Stiel schräg nach vorn rechts, Klingen flach auf dem Boden (Klingenachse in die Tiefe) */
+  const hd0 = v3(Math.sin(d12), Math.cos(d12), 0), bl0 = v3(Math.cos(d12), -Math.sin(d12), 0), hd1 = v3(Math.cos(PHI), 0, Math.sin(PHI)), bl1 = v3(Math.sin(PHI), 0, -Math.cos(PHI));
+  const M0 = [bl0, hd0, crs(bl0, hd0)], M1 = [bl1, hd1, crs(bl1, hd1)];            // Zeilen = Achsen
+  const Rm = [0, 1, 2].map(i => [0, 1, 2].map(j => M1[0][i] * M0[0][j] + M1[1][i] * M0[1][j] + M1[2][i] * M0[2][j]));   // R = M1ᵀ·M0
+  const TH = Math.acos(Math.max(-1, Math.min(1, (Rm[0][0] + Rm[1][1] + Rm[2][2] - 1) / 2))), AX3 = nrm([Rm[2][1] - Rm[1][2], Rm[0][2] - Rm[2][0], Rm[1][0] - Rm[0][1]]);
+  const PE = [PX - 2.5, PY + 11.7], ph1 = P(hd1), PF = [HF[0] - L0 * ph1[0], HF[1] - L0 * ph1[1]];
+  const dec = (A, prev) => {   // A = [[a,b],[c,d]] → α, s1, s2, β (Zweig nahe am Vorgänger)
+    const [[a, b], [c, d]] = A, E = (a + d) / 2, F = (a - d) / 2, G = (c + b) / 2, H = (c - b) / 2, Q = Math.hypot(E, H), R2 = Math.hypot(F, G);
+    const a1 = Math.atan2(G, F), a2 = Math.atan2(H, E); let al = (a2 + a1) / 2 * 180 / Math.PI, be = (a2 - a1) / 2 * 180 / Math.PI, s1 = Q + R2, s2 = Q - R2;
+    if(prev){ let best = null; for(const k of [-2, -1, 0, 1, 2]) for(const m of [-1, 0, 1]){ const A2 = al + k * 180, B2 = be + k * 180 + m * 360, cost = Math.abs(A2 - prev[0]) + Math.abs(B2 - prev[3]);
+        if(!best || cost < best[0]) best = [cost, A2, B2]; } al = best[1]; be = best[2]; }
+    return [al, s1, s2, be]; };
+  const ease = u => u * u, NS = 9, keys = [];
+  for(let i = 0; i <= NS; i++){ const u = i / NS, th = TH * ease(u), hd = rod(hd0, AX3, th), bl = rod(bl0, AX3, th), cx = P(bl), cy = P(hd).map(x => -x);
+    const A = [[cx[0], cy[0]], [cx[1], cy[1]]], ph = P(hd), w = ease(u), H0 = [PE[0] + L0 * P(hd0)[0], PE[1] + L0 * P(hd0)[1]];
+    const head = [a3Lerp(H0[0], HF[0], w), a3Lerp(H0[1], HF[1], w)];          // Kopf fällt auf geradem Weg, Drehpunkt folgt
+    keys.push({t:u, T:[head[0] - L0 * ph[0], head[1] - L0 * ph[1]], d:dec(A, keys.length ? keys[keys.length - 1].d : [12, 1, 1, 0])}); }
+  const tp = .45, tb = .3, dTp = tp + tb, kts = keys.map(k => (k.t * tp / dTp).toFixed(3)).concat([(tp + .1) / dTp, (tp + .2) / dTp, 1].map(x => x.toFixed(3))).join(';');
+  const last = keys[keys.length - 1], bob = (f, j) => keys.map(f).concat([f(last, 1), f(last, 2), f(last, 0)]).join(';');
+  const f1 = x => x.toFixed(2);
+  const vT = bob((k, j) => `${f1(k.T[0])} ${f1(k.T[1] - (j === 1 ? 3 : 0))}`), vA = bob((k, j) => f1(k.d[0] + (j === 1 ? -2 : j === 2 ? .6 : 0))), vS = bob(k => `${f1(k.d[1])} ${f1(k.d[2])}`), vB = bob(k => f1(k.d[3]));
   const axeFall = `<g clip-path="url(#b4dGnd)"><g opacity="0">${sm('opacity', '0;1', .01, T.show)}<g transform="translate(${PX} ${PY})">` +
-    smT('translate', `${PX} ${PY};${PX - 2.5} ${PY + 11.7}`, fall, T.drop, ' calcMode="spline" keyTimes="0;1" keySplines=".55 0 1 .6"') +
-    `<g transform="rotate(12)">${smT('rotate', '12;12;16;10.5;13.2;12', dW, T.drop, ` keyTimes="${kt([0, fall, fall + .12, fall + .28, fall + .44, dW], dW)}"`)}<g transform="translate(0 -${L0})">${axe}</g></g></g></g></g>`;
+    smT('translate', `${PX} ${PY};${PE[0]} ${PE[1]}`, fall, T.drop, ' calcMode="spline" keyTimes="0;1" keySplines=".55 0 1 .6"') + smT('translate', vT, dTp, T.top, ` keyTimes="${kts}"`) +
+    `<g transform="rotate(12)">${smT('rotate', '12;12;16;10.5;13.2;12', dW, T.drop, ` keyTimes="${kt([0, fall, fall + .12, fall + .28, fall + .44, dW], dW)}"`)}${smT('rotate', vA, dTp, T.top, ` keyTimes="${kts}"`)}` +
+    `<g>${smT('scale', vS, dTp, T.top, ` keyTimes="${kts}"`)}<g>${smT('rotate', vB, dTp, T.top, ` keyTimes="${kts}"`)}<g transform="translate(0 -${L0})">${axe}</g></g></g></g></g></g></g>`;
+  /* Aufprall beim Umfallen: Staub entlang der liegenden Axt */
+  const thit = T.top + tp, dust2 = [[.15, 0], [.4, .04], [.65, .02], [.9, .06]].map(([q, b], i) => { const x = a3Lerp(PF[0], HF[0], q) + (i % 2 ? 6 : -4), y = a3Lerp(PF[1], HF[1], q) + 3;
+    return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="3" ry="1.8" fill="#8a7a68" opacity="0">${sm('opacity', '0;.45;0', .7, thit + b)}${sm('rx', `3;${8 + i}`, .7, thit + b)}${sm('cy', `${f1(y)};${f1(y - 5)}`, .7, thit + b)}</ellipse>`; }).join('');
   /* Erdriss + Erdbrocken + Staub beim Einschlag */
   const lx = 89;
   const mound = `<g transform="translate(${lx} ${LG})"><g transform="scale(0)">${smT('scale', '0 0;1.15 1.2;1 1', .22, T.land)}<path d="M-17 1.5 Q-12 -3.4 -6 -2.6 Q0 -5 6 -2.6 Q12 -3.6 17 1.5 Q0 4 -17 1.5Z" fill="#4a3424" stroke="#1a100a" stroke-width="1.3"/><path d="M-9 -1.4 Q0 -3.4 9 -1.4" stroke="#7a5c40" stroke-width="1" fill="none" opacity=".6"/></g></g>`;
@@ -130,6 +175,6 @@ try { const _ks = krSwapFx; krSwapFx = function(spr, old){ const el = spr && spr
   const W = (s) => `<g transform="translate(2 8)">${s}</g>`;   // Figur- → Requisiten-Koordinaten (Barbar-ViewBox -6 -8 158 180)
   DEATH_PROPS.a4barb = {
     b:W(`<ellipse cx="72" cy="164" rx="40" ry="6" fill="#000" opacity=".35">${sm('rx', '40;30', .8, 1.6)}</ellipse>`),
-    f:W(`<defs><clipPath id="b4dGnd"><rect x="-60" y="-80" width="300" height="${LG + 80 + 1.5}"/></clipPath></defs>${crackG}${axeFall}${mound}${pile}${flakes}${clods}${dust}${smoke}`) };
+    f:W(`<defs><clipPath id="b4dGnd"><rect x="-60" y="-80" width="300" height="${LG + 80 + 1.5}">${sm('height', `${LG + 81.5};${LG + 200}`, .25, T.top)}</rect></clipPath></defs>${crackG}${axeFall}${mound}${pile}${flakes}${clods}${dust}${dust2}${smoke}`) };
 }
 })();
