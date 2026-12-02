@@ -168,7 +168,8 @@ function thJackpotFx(h){
 }
 
 /* ---------- Der Wurf ---------- */
-async function thRoll(h, o = {}){
+/* Ergebnis ziehen (ohne Animation/Folgen): Reihenfolge der rng()-Aufrufe wie bisher (a, bei Luck b) */
+function thRollCalc(h, o = {}){
   const lady = bcp(h, 'thLady');
   let r, dice, spent = false, rigged = false, conv = false;
   if((h.thRigged || 0) > 0){ h.thRigged--; r = 6; dice = [6]; rigged = true; }
@@ -179,10 +180,12 @@ async function thRoll(h, o = {}){
     if(lady && (r === 1 || (lady >= 2 && r === 2))){ conv = true; }
   }
   const shown = r; if(conv) r = 6;
-  const jackpot = r === 6, low = r <= 2;
-  thDiceAnim(h, dice, r, conv);
   histNote(`Rolled a ${shown}${spent ? ' (Luck)' : ''}${rigged ? ' (Rigged)' : ''}${conv ? ', counts as a 6' : ''}`);
-  await sleep(PREVIEW ? 0 : 850);
+  return {r, shown, dice, spent, rigged, conv, jackpot:r === 6, low:r <= 2};
+}
+/* Folgen eines Wurfs (nach der Animation): Hot Streak, Luck, Jackpot-Effekte, Sore Loser */
+async function thRollApply(h, w){
+  const {r, jackpot, low, dice, spent} = w;
   if(h.dead) return {r, jackpot, low, dice, spent};
   if(jackpot) h.thStreak = Math.min(TH_STREAK_MAX, (h.thStreak || 0) + 1);
   if(low) thLuckAdd(h, 1);
@@ -202,12 +205,28 @@ async function thRoll(h, o = {}){
   if(!PREVIEW) updateUnit(h);
   return {r, jackpot, low, dice, spent};
 }
+async function thRoll(h, o = {}){
+  const w = thRollCalc(h, o);
+  thDiceAnim(h, w.dice, w.r, w.conv);
+  await sleep(PREVIEW ? 0 : 850);
+  return thRollApply(h, w);
+}
+/* Zwei Würfel auf einmal (Snake Eyes): gleichzeitig nebeneinander geworfen (dicePairAnim), danach die Folgen beider Würfe der Reihe nach */
+async function thRollPair(h){
+  const ws = [thRollCalc(h), thRollCalc(h)];
+  const ms = dicePairAnim(h, ws.map(w => ({dice:w.dice, r:w.shown, conv:w.conv})));
+  await sleep(PREVIEW ? 0 : Math.max(850, ms || 0));
+  const out = [];
+  for(const w of ws) out.push(await thRollApply(h, w));
+  return out;
+}
 /* Würfe einer Karte (vor Schaden/Block): verändert Schaden, Block und Trefferzahl der laufenden Karte */
 async function thRollPhase(h, c, s, d, K, recipient){
   const x = s && s.ax; if(!x || !x.thRoll || h.dead) return;
   const per0 = h.thStreak || 0, R = {rolls:[], jackpots:0};
   K.thRes = R; K.thRec = recipient || h;
-  for(let i = 0; i < x.thRoll; i++){ const o = await thRoll(h); R.rolls.push(o.r); if(o.jackpot) R.jackpots++; }
+  if(x.thRoll === 2){ for(const o of await thRollPair(h)){ R.rolls.push(o.r); if(o.jackpot) R.jackpots++; } }   // zwei Würfel: zusammen geworfen
+  else for(let i = 0; i < x.thRoll; i++){ const o = await thRoll(h); R.rolls.push(o.r); if(o.jackpot) R.jackpots++; }
   const sum = R.rolls.reduce((a, b) => a + b, 0);
   if(x.thAdd && s.dmg > 0) s.dmg += x.thAdd * sum;
   if(x.thAddB && s.block > 0) s.block += x.thAddB * sum;
