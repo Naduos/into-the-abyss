@@ -135,25 +135,26 @@ const gourd = `<g class="dm-gourd"><path d="M0 -15.4 Q4.2 -15.4 4 -11 Q8.8 -9 8.
   <path d="M-3 -18.6 H3 V-15 H-3Z" fill="#6a4a32" stroke="${OL}" stroke-width="1.2"/><path d="M-5 2.2 Q0 4.2 5 2.2" stroke="${OL}" stroke-width="2.6" fill="none"/><path d="M-5 2.2 Q0 4.2 5 2.2" stroke="#2a2a30" stroke-width="1.2" fill="none"/>
   <path d="M4.6 3 Q9 7 7.4 12.6" stroke="#f4f4f8" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M7.4 12.6 l-1.4 4.2 M7.4 12.6 l.4 4.4 M7.4 12.6 l2 3.8" stroke="#f4f4f8" stroke-width=".9" stroke-linecap="round"/>
   <path d="M-5.4 -6.4 Q-5 -9.4 -2.4 -10.4 M-6.6 8.4 Q-6 5.4 -3 4.8" stroke="#ffb4ac" stroke-width="1" fill="none" stroke-linecap="round" opacity=".45"/></g>`;
-const SHR = [77, 68], ELR = [94, 74], HR = [102, 57];
-const pants = `<path d="M42 100 Q29 128 33.6 150 L58 150 L62 121 L66 150 L90.4 150 Q95 128 82 100Z" fill="url(#dmPant)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M44.6 116 Q50.6 127 46.6 146 M79.4 116 Q73.4 127 77.4 146" stroke="#55555f" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M62 121 V148" stroke="${OL}" stroke-width="1.2"/>
-  <path d="M33.4 145.6 H58.4 L58 151 H33.8Z M65.6 145.6 H90.6 L90.2 151 H66Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M37 105 Q33.6 118 33 130" stroke="#6a6a76" stroke-width="1" fill="none" opacity=".5"/>`;
-const feet = `<path d="M35 151 Q34 157 39 157.6 H56 Q57.6 155 56.4 151Z M67.6 151 Q66.4 155 68 157.6 H85 Q90 157 89 151Z" fill="${SKF}" stroke="${SO}" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M44 154.6 V157 M48 154.6 V157 M76 154.6 V157 M80 154.6 V157" stroke="${SKFD}" stroke-width=".8"/>`;
-const sash = `<path d="M42 97.4 H82 L82.6 106 H41.4Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/><path d="M42.4 99.6 H81.6" stroke="#ff8a80" stroke-width=".8" opacity=".45"/>
-  <g class="dm-sashEnd"><path d="M76 103 Q81 112 79 124 L83.6 123 Q86 112 80.6 103Z M79.6 103 Q87 109 88.4 120 L92 117.6 Q89 108 82.6 102Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/></g>
-  <ellipse cx="79.6" cy="102" rx="3.6" ry="3" fill="#b0141c" stroke="${OL}" stroke-width="1.4"/>`;
-const torso = `<path d="M46 66 Q62 60.6 78 66 L80.6 99 H43.4Z" fill="url(#dmSk)" stroke="${SO}" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M45.6 70 Q62 66 78.4 70 L79 85 Q62 81.4 45 85Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M45.8 74.6 Q62 71 78.6 74.6 M45.4 79.6 Q62 76 78.8 79.6 M56 71 L60 84 M68 70.6 L64 83" stroke="#a8acb8" stroke-width="1" fill="none"/>
-  <path d="M58.6 90.6 Q62 93 65.4 90.6" stroke="${SKD}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M50 67.4 Q55 66 59 66.6" stroke="#fff" stroke-width="1" fill="none" opacity=".45" stroke-linecap="round"/>`;
-const dmL = limb2('M47 69 Q36 76 31 90', 8.6, SKF, SO, [47, 69], [36, 79], 'M44 70 Q37 75 33.6 83');
+const SHR = [79.6, 67.4], ELR = [94, 74], HR = [102, 57];
+const pants = `<path d="M48.6 100 Q41 113 40.4 128 Q39.4 140 41.4 150 L58.4 150 Q59 136 62 122 Q65 136 65.6 150 L82.6 150 Q84.6 140 83.6 128 Q83 113 75.4 100Z" fill="url(#dmPant)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M47.6 114 Q51.6 126 49.4 145 M76.4 114 Q72.4 126 74.6 145" stroke="#55555f" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M62 122 Q61 136 61.6 148" stroke="${OL}" stroke-width="1.1" fill="none"/>
+  <path d="M41 145.6 H58.6 L58.4 151 H41.2Z M65.4 145.6 H83 L82.8 151 H65.6Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M44 106 Q41.4 118 41.6 130" stroke="#6a6a76" stroke-width="1" fill="none" opacity=".5"/>`;
+const feet = `<path d="M42.4 151 Q40 157 44 157.6 H57 Q58.4 155 57.4 151Z M66.6 151 Q65.6 155 67 157.6 H80 Q84 157 81.6 151Z" fill="${SKF}" stroke="${SO}" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M48 154.6 V157 M51.6 154.6 V157 M72.4 154.6 V157 M76 154.6 V157" stroke="${SKFD}" stroke-width=".8"/>`;
+const sash = `<path d="M48.4 96.6 H75.6 L76.6 105.4 H47.4Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/><path d="M48.8 98.8 H75.2" stroke="#ff8a80" stroke-width=".8" opacity=".45"/>
+  <g class="dm-sashEnd"><path d="M70.4 102.4 Q75.4 111.4 73.4 123.4 L78 122.4 Q80.4 111.4 75 102.4Z M74 102.4 Q81.4 108.4 82.8 119.4 L86.4 117 Q83.4 107.4 77 101.4Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <ellipse cx="74" cy="101.4" rx="3.6" ry="3" fill="#b0141c" stroke="${OL}" stroke-width="1.4"/>`;
+const torso = `<path d="M42.6 65.4 Q62 59.4 81.4 65.4 Q84 71 80.4 82 Q77.2 90 75.8 98 H48.2 Q46.8 90 43.6 82 Q40 71 42.6 65.4Z" fill="url(#dmSk)" stroke="${SO}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M42.4 70 Q62 65.6 81.6 70 Q81.4 78 79.4 85 Q62 81.4 44.6 85 Q42.6 78 42.4 70Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M42.8 74.6 Q62 70.6 81.2 74.6 M43.6 79.8 Q62 75.8 80.4 79.8 M55.6 70.8 L59.6 84 M68.4 70.4 L64.4 83" stroke="#a8acb8" stroke-width="1" fill="none"/>
+  <path d="M51.4 88 Q53.6 92 52.6 96 M72.6 88 Q70.4 92 71.4 96" stroke="${SKD}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M59.4 92 Q62 94.2 64.6 92" stroke="${SKD}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M48 66.4 Q53 64.8 58 65.4" stroke="#fff" stroke-width="1" fill="none" opacity=".4" stroke-linecap="round"/>`;
+const dmL = limb2('M44.6 68 Q35 75 31 90', 8.6, SKF, SO, [44.6, 68], [35, 79], 'M42 69.4 Q36.4 74.6 33.4 83');
 const armLU = `<g class="dm-armL">${dmL.under}</g>`;
 const armL = `<g class="dm-armL">${dmL.over}<path d="M27.8 86 L35.4 88.6 L34.4 92.4 L26.8 89.8Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.2"/>
   <circle cx="30" cy="93.6" r="5" fill="${SKF}" stroke="${SO}" stroke-width="1.6"/><path d="M27 92.6 Q30 94.6 33 92.4" stroke="${SKFD}" stroke-width=".9" fill="none"/></g>`;
-const dmR = limb2(`M${SHR} L${ELR}`.replace(/,/g, ' '), 8.6, SKF, SO, SHR, ELR, 'M79 66.6 L92 71'), armRUp = dmR.over;
+const dmR = limb2(`M${SHR} L${ELR}`.replace(/,/g, ' '), 8.6, SKF, SO, SHR, ELR, 'M81.6 66 L92 71'), armRUp = dmR.over;
 const armRU = `<g class="dm-armR"><g class="dm-armRi">${dmR.under}</g></g>`;
 const armRFore = `${limb(`M${ELR} L${HR}`.replace(/,/g, ' '), 8, SKF, SO)}<path d="M95.4 66.4 L101.2 69.6 L99.4 73 L93.6 69.8Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.2"/>`;
 const hand = `<circle cx="${HR[0]}" cy="${HR[1]}" r="4.8" fill="${SKF}" stroke="${SO}" stroke-width="1.6"/>`;

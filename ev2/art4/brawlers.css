@@ -6,7 +6,7 @@
 @keyframes b4KoBr{0%,100%{transform:none}50%{transform:translateY(.6px)}}
 /* Drunk Master: langsames Schwanken um die Füße, Schärpe pendelt */
 .dm-sw{transform-box:view-box;transform-origin:62px 157px;animation:b4DmSway 4.4s ease-in-out infinite}
-.dm-sashEnd{transform-box:view-box;transform-origin:80px 103px;animation:b4DmSash 4.4s ease-in-out -1s infinite}
+.dm-sashEnd{transform-box:view-box;transform-origin:74px 102.4px;animation:b4DmSash 4.4s ease-in-out -1s infinite}
 @keyframes b4DmSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}
 @keyframes b4DmSash{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
 /* Street Fighter: ruhiges Atmen, Neonkante flackert ganz leicht */
