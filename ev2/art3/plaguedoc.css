@@ -1,6 +1,6 @@
-/* Plaguedoctor (deathbringer): Tod – Mantel verpufft, Maske fällt (Requisit) */
+/* Plaguedoctor (deathbringer): Tod – Mantel verpufft, Phiole und Maske fallen (Requisiten) */
 #playerSide .unit.player.dead[data-death="a3plague"] .sprite>svg{animation:none;filter:none}
 #playerSide .unit.player.dead[data-death="a3plague"] .pd-body{transform-box:view-box;transform-origin:62px 152px;animation:a3PdPoof 1.05s forwards}
-#playerSide .unit.player.dead[data-death="a3plague"] .pd-mask{animation:a3Off .01s .35s forwards}
+#playerSide .unit.player.dead[data-death="a3plague"] .pd-mask,#playerSide .unit.player.dead[data-death="a3plague"] .pd-vialc{animation:a3Off .01s .35s forwards}
 #playerSide .unit.player.dead[data-death="a3plague"] .a3-sh,#playerSide .unit.player.dead[data-death="a3plague"] .pd-mist{animation:a3Off .5s .3s forwards}
 @keyframes a3PdPoof{0%{transform:none;opacity:1}8%{transform:translateX(-1.5px)}16%{transform:translateX(1.5px)}24%{transform:translateX(-1px) scale(1.02,.99)}34%{transform:scale(1.05,.97);opacity:1}62%{transform:scale(1.12,.72) translateY(8px);opacity:.3}100%{transform:scale(1.16,.4) translateY(26px);opacity:0}}
