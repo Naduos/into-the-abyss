@@ -1,26 +1,27 @@
 /* ===== Dreamweaver: Reverie (02.12.) – Traum-Echos =====
    Reverie-Karten legen am Zugende eine Warteschlange an (h.dwRev); am Anfang des nächsten eigenen Zuges, nach dem Ziehen, landet je eine Dreamcopy auf der Hand:
-   gleiche Karte (Upgrade, Foil, ALLE Edelsteine), Kosten 0, Vanish, verblasst am Zugende. Jede gespielte Dreamcopy gibt 1 Lucidity (max 10, ganzer Kampf).
+   gleiche Karte (Upgrade, Foil, ALLE Edelsteine), Kosten 0, Vanish, verblasst am Zugende. Jede Dreamcopy, die ein Held des Teams spielt, gibt JEDEM Dreamweaver 1 Lucidity (max 10, ganzer Kampf).
    Heldenzustand (alles deterministisch, Teil des Aktions-Logs / Replay):
      h.dwRev     = [{key, up, foil, gems, rev}]  wartende Kopien
      h.dwLucid   = Lucidity,  h.dwPact = Karten, die durch Dreamers' Pact noch Reverie bekommen
      h.dwPlayed  = Karten dieses Zuges (ohne Power, Vanish, Dreamcopies) für Remember This / Relive the Moment
    Statussymbole (abgeleitet in updateUnit): dwLucid, dwReverie, dwPact. Buffs (echt, stapeln durch Addieren): dwDreamIn, dwLDreamer.
-   ax: dwRev (Reverie), dwNow (Kopie sofort bei 7+ Dream), dwPer (Schaden pro Lucidity), dwMax, dwN (Pakt-Karten). */
+   ax: dwLuc (Karte gibt Lucidity), dwCnt (Relive: Anzahl Karten), dwRev (Reverie), dwNow (Kopie sofort bei 7+ Dream), dwPer (Schaden pro Lucidity), dwMax, dwN (Pakt-Karten). */
 const DW_CAP = 10;
+const dwLDThr = u => u && u.bfoil && u.bfoil.dwLDreamer > 1 ? 3 : 4;      // Lucid Dreamer: Schwelle 4, mit Foil 3 (bfoil = bestes Foil unter den Kopien)
 Object.assign(SVG, DW_ICONS);
 GLOSS_STATUS.push(
   ['dwReverieIcon', 'Reverie', 'At the start of your next turn, a Dreamcopy of this card is added to your hand. Power cards and cards with Vanish never gain Reverie.'],
-  ['dwCopyIcon', 'Dreamcopy', 'A copy from your dreams with the same upgrade, Foil and gems: costs 0 and has Vanish. Fades at the end of the turn if not played. Playing it gives 1 Lucidity.'],
-  ['dwLucidIcon', 'Lucidity', 'Gained whenever you play a Dreamcopy (max 10). Lasts the whole fight. Some cards spend it.']);
+  ['dwCopyIcon', 'Dreamcopy', 'A copy from your dreams with the same upgrade, Foil and gems: costs 0 and has Vanish. Fades at the end of the turn if not played. Whenever any hero plays one, every Dreamweaver gains 1 Lucidity.'],
+  ['dwLucidIcon', 'Lucidity', 'A Dreamweaver gains 1 whenever any hero of the team plays a Dreamcopy (max 10). Lasts the whole fight. Some cards spend it.']);
 Object.assign(KW_TERMS, {'Dreamcopy':['Dreamcopies', 'Dreamcopy']});
 try { KW_SCAN = null; } catch(e){}
 Object.assign(STATUS, {
-  dwLucid:{icon:'dwLucidIcon', tip:n => `Lucidity ${n} (max ${DW_CAP}): gained whenever you play a Dreamcopy. Lasts the whole fight. Some cards spend it.`},
+  dwLucid:{icon:'dwLucidIcon', tip:n => `Lucidity ${n} (max ${DW_CAP}): gained whenever any hero of the team plays a Dreamcopy. Lasts the whole fight. Some cards spend it.`},
   dwReverie:{icon:'dwReverieIcon', tip:n => `Reverie ${n}: at the start of your next turn, Dreamcopies of ${n} card${n > 1 ? 's' : ''} are added to your hand.`},
   dwPact:{icon:'dwPactIcon', tip:n => `Dreamers' Pact ${n}: the next card${n > 1 ? 's' : ''} this hero plays gain${n > 1 ? '' : 's'} Reverie.`},
   dwDreamIn:{icon:'dwDreamInIcon', tip:n => `Dream Within a Dream (buff): whenever you play a Dreamcopy, deal ${n} damage to a random enemy and gain ${n} Block.`},
-  dwLDreamer:{icon:'dwLDreamerIcon', tip:n => `Lucid Dreamer (buff): whenever you play a Dreamcopy, draw ${n} card${n > 1 ? 's' : ''}.`},
+  dwLDreamer:{icon:'dwLDreamerIcon', tip:(n, u) => `Lucid Dreamer (buff): while you have ${dwLDThr(u)} or more Lucidity, whenever you play a Dreamcopy, draw ${n} card${n > 1 ? 's' : ''}.`},
 });
 Object.assign(STATUS_LABEL, {dwLucid:'Lucidity', dwReverie:'Reverie', dwPact:"Dreamers' Pact", dwDreamIn:'Dream Within a Dream', dwLDreamer:'Lucid Dreamer'});
 for(const k in DW_ARTS){ CARD_ART[k] = DW_ARTS[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${DW_ARTS[k]}</svg>`; }
@@ -32,34 +33,41 @@ for(const k in DW_ARTS){ CARD_ART[k] = DW_ARTS[k]; SVG['card_' + k] = `<svg widt
 /* ---------- Karten ---------- */
 const DW_RV = 'Reverie.';
 const DW_RVT = (s, x, b, c) => c && c.dwCopy ? [] : [DW_RV];
+const DW_LUC = (s, x, b) => x.dwLuc > 0 ? [`Gain ${C3V(x, b, 'dwLuc')} Lucidity.`] : [];
 c3Add({
-  dw2_afterimage:{name:'Afterimage', rarity:'common', cost:1, type:'attack', dmg:4, ax:{dwRev:1}, up:{dmg:2}, upText:'+2 damage', c3kw:['Reverie'], c3txt:DW_RVT},
-  dw2_hazyshelter:{name:'Hazy Shelter', rarity:'common', cost:1, type:'block', block:5, ax:{dwRev:1}, up:{block:2}, upText:'+2 Block', c3kw:['Reverie'], c3txt:DW_RVT},
-  dw2_dejavu:{name:'Déjà Vu', rarity:'common', cost:1, type:'skill', draw:1, ax:{dwRev:1}, up:{dream:1}, upText:'Apply 1 Dream', c3kw:['Reverie', 'Dream (Dreamweaver)'], c3txt:DW_RVT},
+  dw2_afterimage:{name:'Afterimage', rarity:'common', cost:1, type:'attack', dmg:3, ax:{dwRev:1}, up:{dmg:2}, upText:'+2 damage', c3kw:['Reverie'], c3txt:DW_RVT},
+  dw2_hazyshelter:{name:'Hazy Shelter', rarity:'common', cost:1, type:'block', block:4, ax:{dwRev:1}, up:{block:2}, upText:'+2 Block', c3kw:['Reverie'], c3txt:DW_RVT},
+  dw2_dejavu:{name:'Déjà Vu', rarity:'common', cost:1, type:'skill', draw:1, ax:{dwRev:1}, up:{ax:{dwLuc:1}}, upText:'Gain 1 Lucidity', c3kw:['Reverie'],
+    c3txt:(s, x, b, c) => [...DW_LUC(s, x, b), ...DW_RVT(s, x, b, c)]},
   dw2_lucidstrike:{name:'Lucid Strike', rarity:'uncommon', cost:1, type:'attack', dmg:4, ax:{dwPer:1}, up:{dmg:2}, upText:'+2 damage', c3kw:['Lucidity'],
     c3txt:(s, x, b) => [`+${C3V(x, b, 'dwPer')} damage per Lucidity.`]},
-  dw2_rememberthis:{name:'Remember This', rarity:'uncommon', cost:3, type:'skill', draw:1, ax:{c3:'dwRemember'}, up:{cost:-1}, upText:'Costs 2', c3kw:['Reverie'],
-    c3txt:() => ['The last card you played this turn gains Reverie.']},
-  dw2_phantomblades:{name:'Phantom Blades', rarity:'uncommon', cost:2, type:'attack', dmg:5, hits:2, ax:{dwRev:1}, up:{dmg:1}, upText:'+1 damage per hit', c3kw:['Reverie'], c3txt:DW_RVT},
+  dw2_rememberthis:{name:'Remember This', rarity:'uncommon', cost:3, type:'skill', ax:{c3:'dwRemember'}, up:{cost:-1}, upText:'Costs 2', c3kw:['Reverie'],
+    c3txt:(s, x, b) => [...DW_LUC(s, x, b), 'The last card you played this turn gains Reverie.', ...(c3Live() ? (() => { const e = dwRememberTarget(c3Live()); return [C3K(!!e, e ? `Affects: ${CARDS[e.key].name}` : 'No card to remember')]; })() : [])]},
+  dw2_phantomblades:{name:'Phantom Blades', rarity:'uncommon', cost:2, type:'attack', dmg:4, hits:2, ax:{dwRev:1}, up:{dmg:1}, upText:'+1 damage per hit', c3kw:['Reverie'], c3txt:DW_RVT},
   dw2_dreamwithin:{name:'Dream Within a Dream', rarity:'rare', cost:2, type:'buff', buff:{key:'dwDreamIn', n:3}, buffText:'Whenever you play a Dreamcopy, deal 3 damage to a random enemy and gain 3 Block.', up:{buffN:1}, upText:'+1 damage and Block', c3kw:['Dreamcopy']},
   dw2_rudeawakening:{name:'Rude Awakening', rarity:'rare', cost:2, type:'attack', dmg:6, ax:{c3:'dwRude', dwPer:3}, up:{dmg:3}, upText:'+3 damage', c3kw:['Lucidity'],
     c3txt:(s, x, b) => [`+${C3V(x, b, 'dwPer')} damage per Lucidity.`, 'Spend all Lucidity.']},
-  dw2_recurring:{name:'Recurring Nightmare', rarity:'rare', cost:2, type:'attack', dmg:8, dream:2, ax:{dwRev:1, dwNow:1}, up:{dmg:2, dream:1}, upText:'+2 damage, +1 Dream', c3kw:['Reverie', 'Dreamcopy', 'Dream (Dreamweaver)'],
-    c3txt:(s, x, b, c) => c && c.dwCopy ? [] : [DW_RV, C3K(c3Live() ? alive().some(e => (e.status.dream || 0) >= 7) : null, 'If the target has 7+ Dream: add the Dreamcopy now.')]},
-  dw2_relive:{name:'Relive the Moment', rarity:'epic', cost:3, type:'skill', exhaust:true, ax:{c3:'dwRelive'}, up:{cost:-1}, upText:'Costs 2', c3kw:['Dreamcopy'],
-    c3txt:() => ['Add Dreamcopies of the last 2 cards you played this turn to your hand.']},
-  dw2_luciddreamer:{name:'Lucid Dreamer', rarity:'epic', cost:3, type:'buff', buff:{key:'dwLDreamer', n:1}, buffText:'Whenever you play a Dreamcopy, draw 1 card.', up:{cost:-1}, upText:'Costs 2', c3kw:['Dreamcopy', 'Lucidity']},
+  dw2_recurring:{name:'Recurring Nightmare', rarity:'rare', cost:2, type:'attack', dmg:5, dream:2, ax:{dwRev:1, dwNow:1}, up:{dmg:2, dream:1}, upText:'+2 damage, +1 Dream', c3kw:['Reverie', 'Dreamcopy', 'Dream (Dreamweaver)'],
+    c3txt:(s, x, b, c) => c && c.dwCopy ? [] : [DW_RV, C3K(c3Live() ? alive().some(e => (e.status.dream || 0) + (s.dream || 0) >= 7) : null, 'If the target has 7+ Dream: add the Dreamcopy now.')]},
+  dw2_relive:{name:'Relive the Moment', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{c3:'dwRelive', dwCnt:1}, up:{ax:{dwLuc:1}}, upText:'Gain 1 Lucidity', c3kw:['Dreamcopy'],
+    c3txt:(s, x, b) => [x.dwCnt > 1 ? `Add Dreamcopies of the last ${C3V(x, b, 'dwCnt')} cards you played this turn to your hand.` : 'Add a Dreamcopy of the last card you played this turn to your hand.', ...DW_LUC(s, x, b)]},
+  dw2_luciddreamer:{name:'Lucid Dreamer', rarity:'epic', cost:3, type:'buff', buff:{key:'dwLDreamer', n:1}, buffText:'DWLD', up:{cost:-1}, upText:'Costs 2', c3kw:['Dreamcopy', 'Lucidity']},
   dw2_nightmareloop:{name:'Nightmare Loop', rarity:'epic', cost:3, type:'attack', aoe:true, dmg:10, ax:{dwRev:1}, up:{dmg:2}, upText:'+2 damage', c3kw:['Reverie'], c3txt:DW_RVT},
   dw2_awakenedmind:{name:'Awakened Mind', rarity:'legendary', cost:0, type:'skill', exhaust:true, ax:{c3:'dwAwake', dwMax:6}, up:{ax:{dwMax:2}}, upText:'Spend up to 8', c3kw:['Lucidity'],
     c3txt:(s, x, b) => [`Spend up to ${C3V(x, b, 'dwMax')} Lucidity. Per 2: +1 Energy, draw 1 card.`]},
-  dw2_dreamerspact:{name:"Dreamers' Pact", rarity:'legendary', cost:2, type:'skill', exhaust:true, ax:{c3:'dwPact', dwN:1}, up:{cost:-1}, upText:'Costs 1', c3kw:['Reverie'],
+  dw2_dreamerspact:{name:"Dreamers' Pact", rarity:'legendary', cost:4, type:'skill', exhaust:true, ax:{c3:'dwPact', dwN:1}, up:{cost:-1}, upText:'Costs 3', c3kw:['Reverie'],
     c3txt:(s, x, b) => [x.dwN > 1 ? `The next ${C3V(x, b, 'dwN')} cards of every hero gain Reverie.` : "Every hero's next card gains Reverie."]},
 }, 'eldritch', 'dreamweaver');
-FOIL_FIELDS.ax.push('dwPer', 'dwN');
+FOIL_FIELDS.ax.push('dwPer', 'dwN', 'dwLuc');
 
-/* Foil: Déjà Vu wird billiger (kostet 0) statt mehr Karten; Foil+Upgrade: Dream ×1,5 bleibt, Kosten 0 */
+/* Foil: Déjà Vu kostet 0 (Draw bleibt 1, Foil+Upgrade: 2 Lucidity); Remember This: +1 Lucidity statt Kostensenkung;
+   Relive the Moment: Foil kostet 3 und nimmt 2 Karten (mit Upgrade Kosten 2, ohne Lucidity); Lucid Dreamer: Schwelle 3 statt 4 (Wert bleibt) */
 { const _af = applyFoil; applyFoil = function(s, d){
-    if(s.ax && s.ax.dwRev && d && d.name === 'Déjà Vu'){ const dr = s.draw; const r = _af.call(this, s, d); s.draw = dr; s.cost = 0; s.foilCost = true; delete s.foilDraw; return r; }
+    const x = s.ax, c0 = s.cost, dr = s.draw, up = !!s.upgraded;
+    if(x && x.dwRev && d && d.name === 'Déjà Vu'){ const r = _af.call(this, s, d); s.draw = dr; s.cost = 0; s.foilCost = true; delete s.foilDraw; return r; }
+    if(x && x.c3 === 'dwRemember'){ const r = _af.call(this, s, d); s.cost = c0; delete s.foilCost; s.ax = {...s.ax, dwLuc:1}; return r; }
+    if(x && x.c3 === 'dwRelive'){ const r = _af.call(this, s, d); s.cost = up ? 2 : 3; delete s.foilCost; s.ax = {...s.ax, dwCnt:2}; delete s.ax.dwLuc; return r; }
+    if(s.buff && s.buff.key === 'dwLDreamer'){ const b0 = s.buff, r = _af.call(this, s, d); s.buff = {...b0, foil:1.5}; s.cost = c0; delete s.foilCost; delete s.foilDraw; s.draw = dr; return r; }
     return _af.apply(this, arguments); }; }
 
 /* Werte: Lucid Strike / Rude Awakening +Schaden pro Lucidity (live auf der Hand) */
@@ -74,19 +82,23 @@ FOIL_FIELDS.ax.push('dwPer', 'dwN');
 { const _cd = cardDesc; cardDesc = function(c){
     let out = _cd.apply(this, arguments);
     try { const d = c && CARDS[c.key], k = d && d.buff && d.buff.key;
-      if(k === 'dwDreamIn' || k === 'dwLDreamer'){
+      if(k === 'dwDreamIn'){
         const n = stats(c).buff.n, N = n !== d.buff.n ? `<b class="up">${n}</b>` : `${n}`;
         const NUM = '(?:<[^>]+>)*\\d+(?:<\\/[^>]+>)*';
-        if(k === 'dwDreamIn') out = out.replace(new RegExp('(deal )' + NUM + '( damage to a random enemy and gain )' + NUM), (m, a, b) => a + N + b + N);
-        else out = out.replace(new RegExp('(draw )' + NUM + '( cards?)'), (m, a) => a + N + ` card${n > 1 ? 's' : ''}`);
+        out = out.replace(new RegExp('(deal )' + NUM + '( damage to a random enemy and gain )' + NUM), (m, a, b) => a + N + b + N);
+      } else if(k === 'dwLDreamer'){
+        const t = stats(c).buff.foil ? 3 : 4, T = t < 4 ? `<b class="up">${t}</b>` : `${t}`;
+        out = out.replace('DWLD', cnd(cndOn('dwLucid', t), `If you have ${T} or more Lucidity: whenever you play a Dreamcopy, draw 1 card.`));
       } } catch(e){}
     return out; }; }
+/* Bedingung "Lucidity >= n" für cnd(cndOn(...)) */
+{ const _co = cndOn; cndOn = function(key, n){ if(key === 'dwLucid'){ const x = CND_CTX; return !!(x && x.live && x.h && (x.h.dwLucid || 0) >= n); } return _co.apply(this, arguments); }; }
 
 /* Dreamcopy-Karte: Optik + Hover-Begriff */
 { const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);
     try { if(c && c.dwCopy){ el.classList.add('dwcopy'); el.insertAdjacentHTML('beforeend', `<div class="dwcmark">${SVG.dwCopyIcon.replace('width="22" height="22"', 'width="22" height="22"')}</div>`); } } catch(e){}
     return el; }; }
-{ const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments); try { if(c && c.dwCopy) add('Dreamcopy'); } catch(e){} return r; }; }
+{ const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments); try { if(c && c.dwCopy) add('Dreamcopy'); if(s && s.ax && s.ax.dwLuc > 0) add('Lucidity'); } catch(e){} return r; }; }
 
 /* ---------- Zustand ---------- */
 const dwEntry = c => ({key:c.key, up:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g}))});
@@ -123,17 +135,18 @@ function dwFade(h){ if(h && h.hand && h.hand.some(c => c.dwCopy)){ h.hand = h.ha
     try {
       if(h.dead) return r;
       const x = s.ax || {};
-      if(c.dwCopy){                                                       // Dreamcopy gespielt: Lucidity, Dream Within a Dream, Lucid Dreamer
-        h.dwLucid = Math.min(DW_CAP, (h.dwLucid || 0) + 1);
+      if(x.dwLuc > 0){ h.dwLucid = Math.min(DW_CAP, (h.dwLucid || 0) + x.dwLuc); if(!PREVIEW) updateUnit(h); }          // Karte gibt Lucidity (Déjà Vu, Remember This, Relive)
+      if(c.dwCopy){                                                       // Dreamcopy gespielt (von irgendeinem Helden): jeder Dreamweaver +1 Lucidity
+        for(const u of living()) if(u.spec === 'dreamweaver'){ u.dwLucid = Math.min(DW_CAP, (u.dwLucid || 0) + 1); if(!PREVIEW) updateUnit(u); }
         const dmg = h.status.dwDreamIn || 0, dr = h.status.dwLDreamer || 0;
         if(dmg && alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; dealDamage(e, dmg); if(e.hp <= 0) killEnemy(e); S.actor = pa; gainBlock(h, dmg, true); }
-        if(dr) drawCards(h, dr);
+        if(dr && (h.dwLucid || 0) >= dwLDThr(h)) drawCards(h, dr);          // Lucid Dreamer: ab 4 Lucidity (Foil 3), zählt nach dem Gewinn dieser Kopie
         if(!PREVIEW) updateUnit(h);
       } else if(!c.tmp && d.type !== 'buff' && !s.exhaust && !s.banish){      // normale Karte: Reverie (eigene oder Pakt) und Liste des Zuges
         let has = !!x.dwRev;
         if(!has && (h.dwPact || 0) > 0){ h.dwPact--; has = true; }
         const e = dwEntry(c); e.rev = has;
-        if(has){ const t = K && K.c3t; const now = x.dwNow && t && !t.hero && (((t.status.dream || 0) >= 7 || (S.nmCount || 0) > (K.dwNm || 0)));   // Nightmare in dieser Karte zählt als 7+
+        if(has){ const t = K && K.c3t; /* Bedingung wird NACH dem Auftragen der Dream-Stacks der Karte geprüft (krPost läuft nach der Wirkung) */ const now = x.dwNow && t && !t.hero && (((t.status.dream || 0) >= 7 || (S.nmCount || 0) > (K.dwNm || 0)));   // Nightmare in dieser Karte zählt als 7+
           if(now) dwAddCopies(h, [e]); else (h.dwRev = h.dwRev || []).push({...e}); }
         (h.dwPlayed = h.dwPlayed || []).push(e);
         if(!PREVIEW) updateUnit(h);
@@ -142,11 +155,13 @@ function dwFade(h){ if(h && h.hand && h.hand.some(c => c.dwCopy)){ h.hand = h.ha
     return r; }; }
 
 /* Karten-Haken */
-C3H.dwRemember = {post:async (h) => {
-  const L = h.dwPlayed || [], e = L[L.length - 1];
-  if(e && !e.rev){ e.rev = true; (h.dwRev = h.dwRev || []).push({...e}); if(!PREVIEW) updateUnit(h); }
-  else if(!PREVIEW) floatText(h, e ? 'Already has Reverie' : 'No card to remember', 'status-f'); }};
-C3H.dwRelive = {post:async (h) => { const L = (h.dwPlayed || []).slice(-2); if(L.length) dwAddCopies(h, L.map(e => ({...e}))); else if(!PREVIEW) floatText(h, 'No card to relive', 'status-f'); }};
+/* Remember This: die letzte gespielte Karte dieses Zuges, die Reverie bekommen KANN (dwPlayed enthält nie Power, Vanish, erzeugte Karten oder Dreamcopies)
+   und noch keine hat. Ohne gültige Karte ist die Karte nicht spielbar (need). */
+const dwRememberTarget = h => { const L = (h && h.dwPlayed) || []; for(let i = L.length - 1; i >= 0; i--) if(!L[i].rev) return L[i]; return null; };
+C3H.dwRemember = {need:h => dwRememberTarget(h) ? '' : 'No card to remember', post:async (h) => {
+  const e = dwRememberTarget(h);
+  if(e){ e.rev = true; (h.dwRev = h.dwRev || []).push({...e}); if(!PREVIEW){ updateUnit(h); floatText(h, `${CARDS[e.key].name} gains Reverie`, 'status-f'); } } }};
+C3H.dwRelive = {need:h => (h.dwPlayed || []).length ? '' : 'No card to relive', post:async (h, c, s) => { const L = (h.dwPlayed || []).slice(-(s.ax.dwCnt || 1)); if(L.length) dwAddCopies(h, L.map(e => ({...e}))); }};
 C3H.dwRude = {post:async (h) => { h.dwLucid = 0; if(!PREVIEW) updateUnit(h); }};
 C3H.dwAwake = {post:async (h, c, s) => {
   const sp = Math.min(h.dwLucid || 0, s.ax.dwMax), k = Math.floor(sp / 2); h.dwLucid -= sp;
