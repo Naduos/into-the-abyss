@@ -7,11 +7,12 @@
   st.textContent = '.dicefx{position:fixed !important;z-index:9990 !important;pointer-events:none !important}';
   document.head.appendChild(st);
 })();
-diceAnim = function(h, r){ if(PREVIEW || FASTFWD || !h.el) return;
+diceAnim = function(h, r, fast){ if(PREVIEW || FASTFWD || !h.el) return;
   const d = document.createElement('div'); d.className = 'dicefx'; document.body.appendChild(d);
   const place = () => { if(!h.el || !h.el.isConnected) return; const b = h.el.getBoundingClientRect(); d.style.left = (b.left + b.width / 2) + 'px'; d.style.top = (b.top - 20) + 'px'; };
   place();
-  let k = 0; const spin = () => { place(); if(k++ < 9){ d.innerHTML = diceFace(1 + Math.floor(Math.random() * 6)); d.style.transform = `translateX(-50%) rotate(${k * 47}deg)`; setTimeout(spin, 60); }
+  const NS = fast ? 4 : 9, DT = fast ? 60 / Math.min(4, Math.max(.5, +OPT.speed || 1)) : 60;   // fast (Thief): kurzer Wurf, Ergebnis nach ~240 ms
+  let k = 0; const spin = () => { place(); if(k++ < NS){ d.innerHTML = diceFace(1 + Math.floor(Math.random() * 6)); d.style.transform = `translateX(-50%) rotate(${k * 47}deg)`; setTimeout(spin, DT); }
     else { d.innerHTML = diceFace(r); d.style.transform = 'translateX(-50%) rotate(0deg) scale(1.25)'; d.classList.add('land'); setTimeout(() => d.remove(), 1400); } };
   spin();
 };
@@ -36,15 +37,15 @@ diceAnim = function(h, r){ if(PREVIEW || FASTFWD || !h.el) return;
   document.head.appendChild(st);
 })();
 const DP_SC = 1.38;                                                       // Endgröße (Einzelwurf landet mit 1.25)
-function dicePairAnim(h, slots){
+function dicePairAnim(h, slots, fast){
   if(PREVIEW || FASTFWD || !h || !h.el) return 0;
-  const sp = Math.min(4, Math.max(.5, +OPT.speed || 1)), T = ms => ms / sp, R = (a, b) => a + Math.random() * (b - a);
+  const sp = Math.min(4, Math.max(.5, +OPT.speed || 1)), FK = fast ? .45 : 1, T0 = ms => ms / sp, T = ms => ms * FK / sp, R = (a, b) => a + Math.random() * (b - a);
   const d = document.createElement('div'); d.className = 'dicefx dpair'; document.body.appendChild(d);
   const place = () => { if(!h.el || !h.el.isConnected) return; const b = h.el.getBoundingClientRect(); d.style.left = (b.left + b.width / 2) + 'px'; d.style.top = (b.top - 96) + 'px'; };   // Landelinie über Gold/Angriffswert/HP-Leiste des Helden
   place(); const pl = setInterval(place, 50);
   const tf = (x, y, r, sx, sy) => `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg) scale(${sx.toFixed(3)},${(sy == null ? sx : sy).toFixed(3)})`;
   const dly2 = R(60, 120), finals = [];
-  let tEnd = 0, anyConv = false;
+  let tEnd = 0, anyConv = false, landAll = 0;
   slots.forEach((sl, si) => {
     const s = si ? 1 : -1, dice = sl.dice.length ? sl.dice : [sl.r], luck = dice.length > 1;
     const keepI = luck ? dice.indexOf(Math.max(...dice)) : 0;
@@ -68,7 +69,7 @@ function dicePairAnim(h, slots){
         {offset:.95, transform:tf(xl + s * 5, yl + 1.5, rF, DP_SC * 1.05, DP_SC * .94), opacity:1, easing:'ease-out'},
         {offset:1, transform:tf(xl + s * 5, yl, rF, DP_SC), opacity:1}],
         {duration:T(dur), delay:T(delay), fill:'forwards'});
-      const land = delay + dur * .68; landMax = Math.max(landMax, delay + dur);
+      const land = delay + dur * .68; landMax = Math.max(landMax, delay + dur); landAll = Math.max(landAll, landMax);
       let k2 = 0; const flick = () => { if(!el.isConnected) return; if(delay + 30 + k2 * 70 < land){ el.firstChild.innerHTML = diceFace(1 + Math.floor(Math.random() * 6)); k2++; setTimeout(flick, T(70)); } else el.firstChild.innerHTML = diceFace(n); };
       setTimeout(flick, T(delay + 30));
       return {el, n, x:xl + s * 5, y:yl, r:rF, keep:k === keepI};
@@ -101,12 +102,13 @@ function dicePairAnim(h, slots){
       const tx = document.createElement('div'); tx.className = 'dptx'; tx.textContent = 'DOUBLES!'; d.appendChild(tx);
       tx.animate([{opacity:0, transform:'translate(-50%,8px) scale(.7)'}, {opacity:1, transform:'translate(-50%,0) scale(1.08)', offset:.18},
         {opacity:1, transform:'translate(-50%,-3px) scale(1)', offset:.75}, {opacity:0, transform:'translate(-50%,-10px) scale(1)'}],
-        {duration:T(1000), easing:'ease-out', fill:'forwards'});
+        {duration:T0(fast ? 900 : 1000), easing:'ease-out', fill:'forwards'});
       try { AUDIO.sfx('thdoubles'); } catch(e){}
     }, T(tD));
     total = tD + 1050;
   }
   setTimeout(() => { clearInterval(pl); d.remove(); }, T(total + 150));
+  if(fast) return landAll * FK + 60;                                      // nur bis die Würfel gelandet sind warten, der Rest läuft weiter
   return anyConv || finals.length === 2 && finals[0].v === finals[1].v ? total - 250 : total - 300;
 }
 /* Klang zum Pasch: zwei weiche Würfel-Klacker + warmer, tiefer Zweiklang (kein greller Ton), Pegel etwa wie 'shine' */

@@ -146,18 +146,19 @@ function thLuckClear(h){ if(h){ h.thLuck = 0; h.thStreak = 0; h.thRigged = 0; } 
 /* ---------- Würfel-Animation (wie High Roller: Würfel vorne, dicetop.js) ---------- */
 function thDiceAnim(h, dice, r, conv){
   if(PREVIEW || FASTFWD || !h.el) return;
-  if(dice.length === 1 && !conv) return diceAnim(h, r);
+  if(dice.length === 1 && !conv) return diceAnim(h, r, true);
   const d = document.createElement('div'); d.className = 'dicefx thdice'; document.body.appendChild(d);
   const place = () => { if(!h.el || !h.el.isConnected) return; const b = h.el.getBoundingClientRect(); d.style.left = (b.left + b.width / 2) + 'px'; d.style.top = (b.top - 20) + 'px'; };
   place();
   const face = (n, cls) => `<span class="thd ${cls || ''}">${diceFace(n)}</span>`;
+  const DT = 60 / Math.min(4, Math.max(.5, +OPT.speed || 1));
   let k = 0; const spin = () => { place();
-    if(k++ < 9){ d.innerHTML = dice.map(() => face(1 + Math.floor(Math.random() * 6))).join(''); d.style.transform = `translateX(-50%) rotate(${k * 47}deg)`; setTimeout(spin, 60); return; }
+    if(k++ < 4){ d.innerHTML = dice.map(() => face(1 + Math.floor(Math.random() * 6))).join(''); d.style.transform = `translateX(-50%) rotate(${k * 47}deg)`; setTimeout(spin, DT); return; }
     const keep = dice.indexOf(Math.max(...dice));
     d.innerHTML = dice.map((n, i) => face(n, dice.length > 1 ? (i === keep ? 'keep' : 'drop') : 'keep')).join('');
     d.style.transform = 'translateX(-50%) rotate(0deg) scale(1.25)'; d.classList.add('land');
-    if(conv) setTimeout(() => { const el = d.querySelector('.thd.keep'); if(el){ el.innerHTML = diceFace(6); el.classList.add('lady'); } }, 420);
-    setTimeout(() => d.remove(), 1500); };
+    if(conv) setTimeout(() => { const el = d.querySelector('.thd.keep'); if(el){ el.innerHTML = diceFace(6); el.classList.add('lady'); } }, 260);
+    setTimeout(() => d.remove(), 1300); };
   spin();
 }
 function thJackpotFx(h){
@@ -183,6 +184,7 @@ function thRollCalc(h, o = {}){
   histNote(`Rolled a ${shown}${spent ? ' (Luck)' : ''}${rigged ? ' (Rigged)' : ''}${conv ? ', counts as a 6' : ''}`);
   return {r, shown, dice, spent, rigged, conv, jackpot:r === 6, low:r <= 2};
 }
+const TH_ROLL_WAIT = 290;
 /* Folgen eines Wurfs (nach der Animation): Hot Streak, Luck, Jackpot-Effekte, Sore Loser */
 async function thRollApply(h, w){
   const {r, jackpot, low, dice, spent} = w;
@@ -208,14 +210,14 @@ async function thRollApply(h, w){
 async function thRoll(h, o = {}){
   const w = thRollCalc(h, o);
   thDiceAnim(h, w.dice, w.r, w.conv);
-  await sleep(PREVIEW ? 0 : 850);
+  await sleep(PREVIEW ? 0 : TH_ROLL_WAIT);   // Würfel kurz (Landung ~240 ms), Karte wirkt sofort danach; Nachglühen läuft weiter
   return thRollApply(h, w);
 }
 /* Zwei Würfel auf einmal (Snake Eyes): gleichzeitig nebeneinander geworfen (dicePairAnim), danach die Folgen beider Würfe der Reihe nach */
 async function thRollPair(h){
   const ws = [thRollCalc(h), thRollCalc(h)];
-  const ms = dicePairAnim(h, ws.map(w => ({dice:w.dice, r:w.shown, conv:w.conv})));
-  await sleep(PREVIEW ? 0 : Math.max(850, ms || 0));
+  const ms = dicePairAnim(h, ws.map(w => ({dice:w.dice, r:w.shown, conv:w.conv})), true);
+  await sleep(PREVIEW ? 0 : (ms || TH_ROLL_WAIT));
   const out = [];
   for(const w of ws) out.push(await thRollApply(h, w));
   return out;
