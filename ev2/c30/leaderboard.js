@@ -266,9 +266,11 @@ function lbOpen(){
 function lbTestMock(on = true, tab = 1){ LB.mock = !!on; LB.tab = tab; if(on && !LB.last) LB.last = null; }
 
 /* ---------- Einhaengen: Hauptmenue, Run-Statistik, Run-Ende ---------- */
-{ const _st = showTitle; showTitle = function(){ const r = _st.apply(this, arguments);
-    try { const t = document.getElementById('titleScreen'); if(t && !t.querySelector('#tiLb')){ const b = document.createElement('button'); b.id = 'tiLb'; b.className = 'ti-lb b-no'; b.title = 'Leaderboard'; b.innerHTML = LB_TROPHY; b.onclick = ev => { ev.stopPropagation(); lbOpen(); }; t.appendChild(b); } } catch(e){}
-    return r; }; }
+function lbTitleBtn(){ try { const t = document.getElementById('titleScreen'); if(t && !t.querySelector('#tiLb')){ const b = document.createElement('button'); b.id = 'tiLb'; b.className = 'ti-lb b-no'; b.title = 'Leaderboard'; b.innerHTML = LB_TROPHY; b.onclick = ev => { ev.stopPropagation(); lbOpen(); }; t.appendChild(b); } } catch(e){} }
+{ const _st = showTitle; showTitle = function(){ const r = _st.apply(this, arguments); lbTitleBtn(); return r; }; }
+/* Beim Spielstart ist der Titel schon da, bevor showTitle umhuellt wird -> Knopf auch sofort und bei jedem Neuaufbau des Titels setzen */
+lbTitleBtn(); addEventListener('load', lbTitleBtn);
+try { let _q = 0; new MutationObserver(() => { if(_q) return; _q = 1; requestAnimationFrame(() => { _q = 0; if(!document.getElementById('tiLb')) lbTitleBtn(); }); }).observe(document.body || document.documentElement, {childList: true, subtree: true}); } catch(e){}
 { const _rs = rsShow; rsShow = function(won){ const r = _rs.apply(this, arguments);
     try { lbRunEnd(won);
       const go = document.getElementById('rsGo'); if(go && !document.getElementById('rsLb')){ const row = document.createElement('div'); row.className = 'lb-rsrow'; go.parentNode.insertBefore(row, go);

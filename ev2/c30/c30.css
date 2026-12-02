@@ -191,6 +191,7 @@
 .c3conf{position:fixed;inset:0;z-index:100001;background:rgba(5,3,10,.6);display:flex;align-items:center;justify-content:center}
 .c3conf-box{background:linear-gradient(#211a2c,#14101b);border:2px solid #6b5a40;border-radius:10px;padding:18px 24px;max-width:380px;text-align:center;color:#e9dcc0;font-family:Cinzel,serif;box-shadow:0 10px 40px #000}
 .c3conf-box h2{margin:0 0 8px;font-size:22px}.c3conf-box p{font:14px/1.4 Georgia,serif;opacity:.85}
+.c3conf-box{min-width:330px;box-sizing:border-box}.c3conf-box .mrow{justify-content:center;gap:14px}.c3conf-box .mbtn{white-space:nowrap;min-width:128px}
 /* HP-Schwellen-Markierung (Karten „Below X% HP“): leuchtende Linie mit Edelstein-Kappen, Schimmer und Etikett */
 .bars > .c3thr{position:absolute;pointer-events:none;z-index:45;--c:#ffd27a;--c2:255,210,122}
 .bars.c3thr-up{z-index:61 !important}
