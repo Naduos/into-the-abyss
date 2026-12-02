@@ -49,6 +49,8 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 - Kartenzahl pro Spec ist frei (keine feste Quote mehr; Stand 01.12.: Ø 8 Common, 7 Uncommon, 7 Rare, 7 Epic, 5 Legendary). Neue Karten kommen dazu, nichts muss dafür tiefer rutschen. Namen: Subklasse „Thornwarden“ (intern `templar`), „Nightblade“ (intern `assassin`).
 - Knockout Champion nicht ändern, bis der Nutzer den Umbau ansagt.
 
+- **Ersetzen heißt löschen:** Sagt der Nutzer, Avatar/Animationen einer Klasse sollen ersetzt werden, die alten Grafiken, Ruhe-/Todes-Animationen, Klänge und Hooks dieser Klasse vollständig entfernen (keine toten Reste). Verworfene Entwürfe ebenfalls löschen.
+
 **Gegner/Events**
 15. Gegner geändert → Projekt-Dok `into-the-abyss/gegnerliste.md` neu erzeugen (Generator `tools/gegnerliste.py`). Event geändert → `into-the-abyss/events-uebersicht.md` sofort anpassen.
 16. Jedes Event: Startbildschirm mit Szenenbild, Geschichte (2 Absätze), Optionen als bebilderte Karten. HP-Verlust-Text: „Take damage equal to X% of your max HP“.
