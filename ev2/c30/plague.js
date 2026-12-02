@@ -1,0 +1,215 @@
+/* ===== Plaguedoctor (intern deathbringer): zweites Spielmuster "Infection" (02.12.) =====
+   Ein Gegner hat hoechstens EINE Infection. Zwei Statuswerte auf dem Gegner (beide im stateHash):
+     e.status.dbInfect = verbleibende Gegnerzuege bis zum Outbreak (Anzeige: Zahl = Zuege, Regel 12)
+     e.status.dbVir    = Virulence = Schaden des Outbreaks (zaehlt als Gegner-Debuff: Cleanse entfernt/halbiert sie, ohne Virulence endet die Infection)
+     e.status.dbZero   = Patient Zero (Outbreak trifft auch alle anderen Gegner), e.dbBy = Held, dem der Outbreak-Schaden gutgeschrieben wird.
+   Neue Virulence addiert sich nur auf dbVir, der Countdown wird NIE zurueckgesetzt. Erst-Infektion: 3 Gegnerzuege (Tick am Ende des Gegnerzugs).
+   Jede Angriffskarte JEDES Helden, die einen infizierten Gegner trifft, gibt +1 Virulence (einmal pro Karte und Ziel), Herald of Pestilence +n mehr.
+   Stirbt ein infizierter Gegner vor dem Ausbruch, springt die Infection (Virulence + Restzuege) zum naechsten Gegner (dort: nur Virulence addieren).
+   Helden-Buffs: dbFever (Zugbeginn: jede Infection +n Virulence), dbHerald (teamweit +n pro Angriffskarte), dbEndless (Stufen-Buff, nach Outbreak Neustart, +3 Virulence je weitere Kopie).
+   Alles laeuft nur ueber Aktionen / Gegnerphase (Replay-deterministisch). */
+const DB_TURNS = 3;
+Object.assign(SVG, DB_ICONS);
+for(const k in DB_ARTS){ CARD_ART[k] = DB_ARTS[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${DB_ARTS[k]}</svg>`; }
+const dbHerald = () => living().reduce((a, u) => a + (u.status.dbHerald || 0), 0);
+GLOSS_STATUS.push(
+  ['dbInfectIcon', 'Virulence', 'The strength of an Infection. An enemy has only one Infection: more Virulence adds to its Outbreak damage but never restarts the countdown. Applying Virulence to a healthy enemy starts an Infection that breaks out after 3 enemy turns. Attack cards of every hero that hit an Infected enemy add 1 Virulence.'],
+  ['dbOutbreakIcon', 'Outbreak', 'When an Infection runs out, the enemy takes damage equal to its Virulence (ignores Block). Then the Infection ends. If an Infected enemy dies first, its Infection jumps to the nearest enemy.'],
+  ['dbInfectIcon', 'Infection', 'Counts down at the end of the enemy turn (the number is the turns left). At 0: Outbreak. Its strength is its Virulence. An enemy can only have one.'],
+  ['dbZeroIcon', 'Patient Zero', "The next Outbreak of this enemy also hits ALL other enemies for the same damage."]);
+Object.assign(KW_TERMS, {'Infection':['Infections', 'Infected', 'Infection'], 'Outbreak':['Outbreak', 'breaks out', 'break out'], 'Patient Zero':['Patient Zero']});
+try { KW_SCAN = null; } catch(e){}
+ENEMY_DEBUFFS.push('dbVir');                                              // Cleanse der Gegner (Gegner-Heiler, Nature's Healing) wirkt auf Virulence
+['dbInfect', 'dbVir', 'dbZero'].forEach(k => DEBUFF_SET.add(k));
+BUFF_LEVEL_KEYS.dbEndless = 'max';
+Object.assign(DBF_COL, {dbInfect:'#b04aff', dbVir:'#b04aff', dbZero:'#7cd42a'});
+const dbPlural = n => n === 1 ? '' : 's';
+Object.assign(STATUS, {
+  dbInfect:{icon:'dbInfectIcon', tip:(n, u) => { const v = (u && u.status && u.status.dbVir) || 0;
+    return `Infection: breaks out in ${n} turn${dbPlural(n)} (end of its turn) and deals ${v} damage (Virulence ${v}, ignores Block). More Virulence adds damage but never restarts the countdown. Attack cards of every hero that hit it add ${1 + dbHerald()} Virulence.`; }},
+  dbVir:{icon:'dbOutbreakIcon', tip:n => `Virulence ${n}: the damage of this enemy's Outbreak. Attack cards of every hero that hit it add ${1 + dbHerald()} more. Cleanse removes it and ends the Infection.`},
+  dbZero:{icon:'dbZeroIcon', tip:() => "Patient Zero: this enemy's next Outbreak also hits ALL other enemies for the same damage."},
+  dbFever:{icon:'dbFeverIcon', tip:n => `Fever Pitch (buff): at the start of your turn, each Infected enemy gains ${n} Virulence.`},
+  dbEndless:{icon:'dbEndlessIcon', tip:n => `Endless Plague (buff): after an Outbreak, the Infection starts over with the same Virulence (+3 per additional copy played).`},
+  dbHerald:{icon:'dbHeraldIcon', tip:n => `Herald of Pestilence (buff): attack cards of every hero add ${n} more Virulence to Infected enemies.`},
+});
+Object.assign(STATUS_LABEL, {dbInfect:'Infection', dbVir:'Infection', dbZero:'Patient Zero', dbFever:'Fever Pitch', dbEndless:'Endless Plague', dbHerald:'Herald of Pestilence'});
+
+/* ---------- Animationen (Debuff + Outbreak) ---------- */
+const DB_GERM = c => `<svg viewBox="-24 -24 48 48" width="50" height="50"><g stroke="${c}" stroke-width="3" stroke-linecap="round">${[0, 1, 2, 3, 4, 5, 6, 7].map(i => `<path transform="rotate(${i * 45})" d="M10 0 L19 0"/>`).join('')}</g><circle r="10" fill="${c}" stroke="#0a0612" stroke-width="2"/><circle cx="-3" cy="-3" r="3" fill="#fff" opacity=".7"/></svg>`;
+DBF_FX.dbInfect = (u, c, d) => {
+  AX.icon(u, DB_GERM(c), [{transform:'translate(0,-40px) scale(.3) rotate(-60deg)', opacity:0}, {transform:'translate(0,-6px) scale(1.1) rotate(0deg)', opacity:1, offset:.45}, {transform:'translate(0,0) scale(1.5,.5)', opacity:0}], 560, {at:'top', dy:10, delay:d, z:27, cls:'ax-g', c});
+  AX.sparks(u, [c, '#7cd42a', '#e0b0ff'], 9, {dist:34, sz:5, shape:'bubble', delay:d + 260, dur:560});
+  AX.ring(u, c, 70, {at:'feet', flat:true, delay:d + 240, dur:480}); AX.flash(u, c, {delay:d + 240, b:1.25}); };
+DBF_FX.dbVir = (u, c, d) => { AX.sparks(u, [c, '#e0b0ff'], 5, {dist:26, sz:4, shape:'bubble', delay:d, dur:420}); };
+DBF_FX.dbZero = (u, c, d) => { AX.ring(u, c, 90, {at:'feet', flat:true, delay:d, dur:520, s:1.3}); AX.sparks(u, [c, '#d8ff9a'], 8, {dist:40, sz:4, shape:'bubble', delay:d + 100, dur:520}); };
+function dbOutbreakFx(e, small){
+  if(PREVIEW || !e || !e.el || (typeof gxOff === 'function' && gxOff())) return;
+  try {
+    AX.ring(e, '#b04aff', 110, {at:'feet', flat:true, dur:520, s:1.5});
+    AX.sparks(e, ['#b04aff', '#e0b0ff', '#7cd42a', '#d8ff9a'], small ? 10 : 20, {dist:small ? 52 : 80, sz:6, shape:'bubble', dur:700});
+    AX.flash(e, '#b04aff', {b:1.5, dur:480});
+    if(!small) AX.icon(e, DB_GERM('#b04aff'), [{transform:'scale(.3)', opacity:0}, {transform:'scale(1.5)', opacity:1, offset:.35}, {transform:'scale(2.4)', opacity:0}], 620, {cls:'ax-g', c:'#b04aff', z:28});
+    AUDIO.sfx('dbf', {k:'sentence'}); AUDIO.sfx('dottick', {k:'poison'});
+  } catch(x){}
+}
+{ const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
+    if(n === 'dbf' && o){
+      if(o.k === 'dbInfect'){ const me = this; _sfx.call(me, 'dbf', {...o, k:'poison'}); setTimeout(() => { try { _sfx.call(me, 'dbf', {...o, k:'drained'}); } catch(e){} }, 110); return; }
+      if(o.k === 'dbVir') o = {...o, k:'poison'};
+      if(o.k === 'dbZero') o = {...o, k:'hunted'};
+    }
+    return _sfx.apply(this, arguments); }; }
+
+/* ---------- Kernlogik ---------- */
+function dbBump(e, n){ if(!e || e.dead || !e.status.dbInfect || !(n > 0)) return; e.status.dbVir = (e.status.dbVir || 0) + n; if(!PREVIEW) updateUnit(e); }   // Angriffe, Fever Pitch: nur Virulence addieren, kein Timer-Reset
+function dbApply(e, n, h){                                                // Karte legt Virulence: Erst-Infektion startet den Countdown
+  if(!e || e.dead || e.hp <= 0 || !(n > 0)) return;
+  const first = !e.status.dbInfect;
+  applyStatus(e, 'dbVir', n);
+  if(first && e.status.dbVir){ e.dbBy = h && h.hero ? h.id : (e.dbBy || null); applyStatus(e, 'dbInfect', DB_TURNS); }
+}
+async function dbOutbreak(e, o = {}){
+  if(!e || e.dead || !e.status.dbInfect) return false;
+  const vir = e.status.dbVir || 0, zero = !!e.status.dbZero;
+  const by = (o.by && o.by.hero ? o.by : null) || S.heroes[e.dbBy] || living().find(u => u.spec === 'deathbringer') || null;
+  delete e.status.dbInfect; delete e.status.dbVir; delete e.status.dbZero;
+  if(!vir){ if(!PREVIEW) updateUnit(e); return false; }
+  const dmg = Math.max(1, Math.round(vir * (1 + (o.pct || 0) / 100)));
+  const pa = S.actor, pd = S.dotTick;
+  S.actor = pa && pa.hero ? pa : by; S.dotTick = true;
+  if(!PREVIEW){ floatText(e, 'Outbreak!', 'dbvir-f'); dbOutbreakFx(e); await sleep(260); }
+  loseHP(e, dmg, 'dbvir-f');
+  if(e.hp <= 0) killEnemy(e);
+  if(zero) for(const t of alive().slice()){ if(t === e || t.dead) continue; dbOutbreakFx(t, true); loseHP(t, dmg, 'dbvir-f'); if(t.hp <= 0) killEnemy(t); }
+  S.actor = pa; S.dotTick = pd;
+  if(!e.dead){                                                            // Endless Plague: Neustart mit gleicher Virulence (+3 je weitere Kopie)
+    const E = living().reduce((a, u) => a + (u.status.dbEndless ? bcp(u, 'dbEndless') : 0), 0);
+    if(E > 0){ e.status.dbVir = vir + Math.round(3 * (E - 1)); e.status.dbInfect = DB_TURNS; e.dbBy = by ? by.id : e.dbBy; if(!PREVIEW) updateUnit(e); }
+  }
+  if(!PREVIEW) await sleep(300);
+  if(e.boss && !e.dead && !PREVIEW) await checkBossPhase(e);
+  return true;
+}
+async function dbSooner(e, k){ if(!e || e.dead || !e.status.dbInfect) return; if(e.status.dbInfect - k <= 0) await dbOutbreak(e, {}); else { e.status.dbInfect -= k; if(!PREVIEW) updateUnit(e); } }
+async function dbTick(e){                                                 // Ende des Gegnerzugs
+  if(!e || e.dead || !e.status.dbInfect) return false;
+  if(e.status.dbInfect > 1){ e.status.dbInfect--; if(!PREVIEW) updateUnit(e); return false; }
+  await dbOutbreak(e, {}); return !!e.dead;
+}
+function dbJump(e, J){                                                    // Gegner stirbt vor dem Ausbruch: Infection springt zum naechsten Gegner (wie Contagion)
+  const A = alive().filter(o => o !== e && !o.dead); if(!A.length) return;
+  const idx = S.enemies.indexOf(e);
+  const next = A.sort((a, b) => Math.abs(S.enemies.indexOf(a) - idx) - Math.abs(S.enemies.indexOf(b) - idx))[0];
+  if(!next) return;
+  if(!PREVIEW) floatText(e, 'Infection jumps!', 'dbvir-f');
+  if(next.status.dbInfect) applyStatus(next, 'dbVir', J.vir);                // vorhandene Infection: nur Virulence, kein Timer-Reset
+  else { applyStatus(next, 'dbVir', J.vir); next.dbBy = J.by; applyStatus(next, 'dbInfect', J.turns); }
+  if(J.zero && !next.status.dbZero) applyStatus(next, 'dbZero', 1);
+}
+{ const _ke = killEnemy; killEnemy = function(e){
+    let J = null;
+    try { if(e && !e.dead && e.status){
+        const mins = S.enemies.filter(m => m.minion && !m.dead && m !== e && (m.summoner === e.id || (e.passive && e.passive.summoner)));   // Diener fliehen mit ihrem Beschwoerer
+        const vir = (e.status.dbInfect ? e.status.dbVir || 0 : 0) + mins.reduce((a, m) => a + (m.status && m.status.dbInfect ? m.status.dbVir || 0 : 0), 0);
+        if(vir > 0) J = {vir, turns:e.status.dbInfect || Math.min(...mins.filter(m => m.status.dbInfect).map(m => m.status.dbInfect)), zero:!!e.status.dbZero, by:e.dbBy}; } } catch(x){}
+    const r = _ke.apply(this, arguments);
+    try { if(J && e.dead) dbJump(e, J); } catch(x){ console.error(x); }
+    return r; }; }
+/* Waise (Infection ohne Virulence, z. B. nach Cleanse) endet; Anzeige */
+{ const _uu = updateUnit; updateUnit = function(u){
+    try { if(u && !u.hero && u.status && u.status.dbInfect && !(u.status.dbVir > 0)){ delete u.status.dbInfect; delete u.status.dbZero; } } catch(x){}
+    return _uu.apply(this, arguments); }; }
+/* Zugbeginn: Fever Pitch */
+{ const _t = m2TeamTurnStart; m2TeamTurnStart = function(){ const r = _t.apply(this, arguments);
+    try { for(const h of living()){ const n = h.status.dbFever; if(!n) continue; for(const e of alive()) if(e.status.dbInfect) dbBump(e, n); } } catch(x){}
+    return r; }; }
+/* Team-Haken: jede Angriffskarte jedes Helden, die einen infizierten Gegner trifft (einmal pro Karte und Ziel) */
+{ const _oh = krOnHit; krOnHit = function(h, s, t, K, dealt){
+    const r = _oh.apply(this, arguments);
+    try { if(K && K.atk && t && !t.hero && !t.dead && t.hp > 0 && t.status.dbInfect){
+        const seen = K.dbSeen || (K.dbSeen = new Set());
+        if(!seen.has(t)){ seen.add(t); dbBump(t, 1 + dbHerald()); } } } catch(x){}
+    return r; }; }
+/* Koop: Infection im Pruefwert */
+{ const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments);
+    try { for(const e of (S.enemies || [])) if(e.status && (e.status.dbInfect || e.status.dbVir)) t += 'db' + e.id + ':' + (e.status.dbInfect || 0) + ':' + (e.status.dbVir || 0) + ':' + (e.status.dbZero || 0) + ';'; } catch(x){}
+    return t; }; }
+/* Verlauf: Outbreak statt "Damage" */
+{ const _ht = histTick; histTick = function(u, n, cls){
+    if(cls === 'dbvir-f' && !PREVIEW && n > 0 && S.history && !(S.histStack && S.histStack.length)){ S.history.push({round:S.round || 1, hero:!!u.hero, who:'Outbreak', what:'', fx:[{who:histName(u), kind:'hp', n, hero:!!u.hero}]}); return; }
+    return _ht.apply(this, arguments); }; }
+/* HP-Leiste: Outbreak, der am Ende des naechsten Gegnerzugs kommt (wie Gift/Burn) */
+{ const _dp = dotPreview; dotPreview = function(u, el){
+    const r = _dp.apply(this, arguments);
+    try { if(PREVIEW || u.hero) return r; const bar = el.querySelector('.hp'); if(!bar) return r;
+      let D = bar.querySelector('.hpdot.dbvir'); if(!D){ D = document.createElement('div'); D.className = 'hpdot dbvir'; bar.appendChild(D); }
+      const st = u.status || {};
+      if(!(st.dbInfect === 1 && st.dbVir > 0)){ D.classList.remove('on'); return r; }
+      const M = u.maxHp || 1, hp = Math.max(0, u.hp);
+      const used = [...bar.querySelectorAll('.hpdot.on:not(.dbvir)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
+      let n = st.dbVir; if(st.intangible) n = Math.min(n, 1); if(st.vulnerable) n = Math.round(n * VULN_MULT);
+      const h0 = Math.max(0, hp - used), w = Math.min(n, h0); if(!(w > 0)){ D.classList.remove('on'); return r; }
+      D.classList.add('on'); D.style.width = (w / M * 100) + '%'; D.style.left = ((h0 - w) / M * 100) + '%';
+      const lethal = n >= h0; D.classList.toggle('lethal', lethal);
+      const add = `${n} Outbreak damage at the end of its turn${lethal ? ' – lethal!' : ''}`;
+      bar.dataset.tip = bar.dataset.tip ? `${bar.dataset.tip}; ${add}` : `Next: ${add}`; bar._tipHtml = bar.dataset.tip;
+    } catch(x){}
+    return r; }; }
+/* Bedingung "Ziel ist infiziert" fuer cnd(cndOn('dbInf'), ...) */
+{ const _co = cndOn; cndOn = function(key, n){
+    if(key === 'dbInf'){ const x = CND_CTX; return !!(x && x.live && cndTargets().some(e => e.status.dbInfect)); }
+    return _co.apply(this, arguments); }; }
+
+/* ---------- Kartenlogik (ax.c3 = 'db'): dbInf Virulence, dbAll/dbRand Ziele, dbSooner, dbPct (Fever Break), dbZero, dbSeptic, dbLancet, dbBoil, dbBell ---------- */
+FOIL_FIELDS.ax.push('dbInf', 'dbPct'); FOIL_PCT.add('dbPct');
+C3H.db = {
+  hit:(h, s, t, K) => s.ax.dbBoil && t && t.status.dbInfect ? (t.status.dbVir || 0) : 0,       // Lance the Boil: + Schaden in Hoehe der Virulence (Infection bleibt)
+  onHit:(h, s, t, K, dealt) => { if(s.ax.dbLancet){ (K.dbDealt = K.dbDealt || new Map()).set(t, (K.dbDealt.get(t) || 0) + Math.max(0, dealt || 0)); } },
+  post:async (h, c, s, d, K) => {
+    const x = s.ax, t = K.c3t && !K.c3t.hero ? K.c3t : null;
+    if(x.dbInf){
+      if(x.dbAll) alive().slice().forEach(e => dbApply(e, x.dbInf, h));
+      else if(x.dbRand){ const A = alive().slice(); if(A.length) dbApply(pick(A), x.dbInf, h); }
+      else if(t && !t.dead) dbApply(t, x.dbInf, h);
+    }
+    if(x.dbLancet && K.dbDealt) for(const [e, v] of K.dbDealt) if(!e.dead && v > 0) dbApply(e, v, h);   // Infected Lancet: Virulence = ungeblockter Schaden
+    if(x.dbSeptic && t && !t.dead){ const p = t.status.poison || 0; if(p > 0) dbApply(t, p, h); }
+    if(x.dbZero && t && !t.dead && t.status.dbInfect && !t.status.dbZero) applyStatus(t, 'dbZero', 1);
+    if(x.dbSooner){ for(const e of (x.dbAll ? alive().slice() : t ? [t] : [])) if(!e.dead && e.status.dbInfect) await dbSooner(e, x.dbSooner); }
+    if(x.dbPct != null && t && !t.dead && t.status.dbInfect) await dbOutbreak(t, {pct:x.dbPct, by:h});
+    if(x.dbBell){ let n = 0; for(const e of alive().slice()) if(e.status.dbInfect && await dbOutbreak(e, {by:h})) n++; if(n) c3Energy(h, Math.min(3, n)); }
+  }};
+
+/* ---------- Karten (15, Subklasse Plaguedoctor) ---------- */
+{ const V = (x, b, k) => C3V(x, b, k), VIR = ['Virulence', 'Outbreak'];
+c3Add({
+  db2_plaguebite:{name:'Plague Bite', rarity:'common', cost:1, type:'attack', dmg:5, ax:{c3:'db', dbInf:4}, up:{dmg:2, ax:{dbInf:1}}, upText:'7 damage, 5 Virulence', c3kw:VIR,
+    c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence.`]},
+  db2_incubate:{name:'Incubate', rarity:'common', cost:1, type:'skill', ax:{c3:'db', dbInf:9, needT:1}, up:{ax:{dbInf:3}}, upText:'12 Virulence', c3kw:VIR,
+    c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence.`]},
+  db2_poxcloak:{name:'Pox Cloak', rarity:'common', cost:1, type:'block', selfOnly:true, block:5, ax:{c3:'db', dbInf:3, dbRand:1}, up:{block:2, ax:{dbInf:1}}, upText:'7 Block, 4 Virulence', c3kw:VIR,
+    c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence to a random enemy.`]},
+  db2_feverspike:{name:'Fever Spike', rarity:'uncommon', cost:1, type:'skill', draw:1, ax:{c3:'db', needT:1, dbSooner:1}, up:{cost:-1}, upText:'Costs 0', c3kw:['Infection', 'Outbreak'],
+    txtPre:() => ["The target's Infection breaks out 1 turn sooner."]},
+  db2_fleaswarm:{name:'Flea Swarm', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'db', dbInf:3, dbAll:1}, up:{ax:{dbInf:1}}, upText:'4 Virulence', c3kw:VIR,
+    c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence to ALL enemies.`]},
+  db2_lancet:{name:'Infected Lancet', rarity:'uncommon', cost:2, type:'attack', dmg:7, ax:{c3:'db', dbLancet:1}, up:{dmg:2}, upText:'9 damage', c3kw:VIR,
+    c3txt:() => ['Apply Virulence equal to the unblocked damage.']},
+  db2_patientzero:{name:'Patient Zero', rarity:'rare', cost:2, type:'skill', ax:{c3:'db', dbInf:10, dbZero:1, needT:1}, up:{ax:{dbInf:3}}, upText:'13 Virulence', c3kw:[...VIR, 'Patient Zero'],
+    c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence.`, 'Its Outbreak also hits ALL other enemies.']},
+  db2_feverbreak:{name:'Fever Break', rarity:'rare', cost:1, type:'skill', ax:{c3:'db', dbPct:50, needT:1}, up:{ax:{dbPct:25}}, upText:'75%', c3kw:['Infection', 'Outbreak'],
+    c3txt:(s, x, b) => [`The target's Infection breaks out now with ${V(x, b, 'dbPct')}% more damage.`]},
+  db2_septic:{name:'Septic Bloom', rarity:'rare', cost:2, type:'skill', ax:{c3:'db', dbSeptic:1, needT:1}, up:{cost:-1}, upText:'Costs 1', c3kw:[...VIR, 'Poison'],
+    c3txt:() => ["Apply Virulence equal to the target's Poison."]},
+  db2_feverpitch:{name:'Fever Pitch', rarity:'epic', cost:2, type:'buff', buff:{key:'dbFever', n:2}, buffText:'At the start of your turn, each Infected enemy gains 2 Virulence.', buffTextUp:'At the start of your turn, each Infected enemy gains <b class="up">3</b> Virulence.', up:{buffN:1}, upText:'3 Virulence', c3kw:VIR},
+  db2_epidemic:{name:'Epidemic', rarity:'epic', cost:3, type:'skill', ax:{c3:'db', dbInf:7, dbAll:1, dbSooner:1}, up:{ax:{dbInf:3}}, upText:'10 Virulence', c3kw:VIR,
+    c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence to ALL enemies.`, 'Every Infection breaks out 1 turn sooner.']},
+  db2_lancetheboil:{name:'Lance the Boil', rarity:'epic', cost:2, type:'attack', dmg:8, ax:{c3:'db', dbBoil:1}, up:{dmg:3}, upText:'11 damage', c3kw:VIR,
+    c3txt:() => [cnd(cndOn('dbInf'), 'If the target is Infected: +damage equal to its Virulence.')]},
+  db2_endless:{name:'Endless Plague', rarity:'legendary', cost:3, type:'buff', buff:{key:'dbEndless', n:1}, buffText:'After an Outbreak, the Infection starts over with the same Virulence.', up:{cost:-1}, upText:'Costs 2', c3kw:VIR},
+  db2_herald:{name:'Herald of Pestilence', rarity:'legendary', cost:2, type:'buff', buff:{key:'dbHerald', n:2}, buffText:'Attack cards of every hero add 2 more Virulence to Infected enemies.', buffTextUp:'Attack cards of every hero add <b class="up">3</b> more Virulence to Infected enemies.', up:{buffN:1}, upText:'3 Virulence', c3kw:VIR},
+  db2_plaguebell:{name:'Plague Bell', rarity:'legendary', cost:2, type:'skill', exhaust:true, ax:{c3:'db', dbBell:1}, up:{cost:-1}, upText:'Costs 1', c3kw:['Infection', 'Outbreak'],
+    c3txt:() => ['ALL Infections break out now.', 'Gain 1 Energy per Outbreak (max 3).']},
+}, 'assassin', 'deathbringer');
+}
