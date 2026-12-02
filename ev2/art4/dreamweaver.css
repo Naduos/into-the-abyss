@@ -1,0 +1,30 @@
+/* Dreamweaver (intern dreamweaver), ENTWURF: Schweben, Haar/Saum wiegen, Kristalle treiben; Tod: Faden reißt, Körper löst sich von unten nach oben in Fäden auf (Masken-Wisch), Stirnreif + Traumfänger fallen */
+.dw-float{transform-box:view-box;transform-origin:62px 150px;animation:a4DwFloat 4.2s ease-in-out infinite}
+.dw-robe{transform-box:view-box;transform-origin:62px 84px;animation:a4DwHem 4.2s ease-in-out -.8s infinite}
+.dw-hairB{transform-box:view-box;transform-origin:62px 56px;animation:a4DwHair 4.2s ease-in-out -1.4s infinite}
+.dw-catch{animation:none}
+.dw-cry1{animation:a4DwCry 5.2s ease-in-out infinite}
+.dw-cry2{animation:a4DwCry 6s ease-in-out -2.4s infinite}
+.dw-cry{transform-box:fill-box;transform-origin:center}
+.dw-t1c{opacity:.8}
+@keyframes a4DwFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.2px)}}
+@keyframes a4DwHem{0%,100%{transform:none}50%{transform:skewX(-1.6deg) scaleX(1.012)}}
+@keyframes a4DwHair{0%,100%{transform:none}50%{transform:skewX(1.2deg)}}
+@keyframes a4DwCry{0%,100%{translate:0 0;opacity:.85}50%{translate:0 -3px;opacity:1}}
+/* ---- Tod ---- */
+#playerSide .unit.player.dead[data-death="a3dweave"] .sprite>svg{filter:none;transform:none;
+  animation:a4DwJolt .5s ease-out forwards;
+  -webkit-mask-image:linear-gradient(to top,transparent 0 44%,#000 56% 100%);mask-image:linear-gradient(to top,transparent 0 44%,#000 56% 100%);
+  -webkit-mask-size:100% 300%;mask-size:100% 300%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;
+  -webkit-mask-position:0 0%;mask-position:0 0%}
+#playerSide .unit.player.dead[data-death="a3dweave"] .sprite>svg{animation:a4DwJolt .5s ease-out forwards,a4DwWipe 1.86s .3s cubic-bezier(.35,0,.65,1) forwards}
+#playerSide .unit.player.dead[data-death="a3dweave"] :is(.dw-thr,.dw-trunes){animation:a3Off .05s .1s forwards}
+#playerSide .unit.player.dead[data-death="a3dweave"] .dw-catch{animation:a3Off .01s .87s forwards}
+#playerSide .unit.player.dead[data-death="a3dweave"] .dw-circ{animation:a3Off .01s 1.32s forwards}
+#playerSide .unit.player.dead[data-death="a3dweave"] .dw-eglow{animation:a4DwEyes .6s forwards}
+#playerSide .unit.player.dead[data-death="a3dweave"] :is(.dw-mist,.a3-sh,.dw-cry){animation:a3Off .6s .4s forwards}
+#playerSide .unit.player.dead[data-death="a3dweave"] .dw-float{animation:a4DwRise 1.9s ease-out forwards}
+@keyframes a4DwJolt{0%{translate:0 0}25%{translate:-1px -1px}55%{translate:1px 0}100%{translate:0 0}}
+@keyframes a4DwWipe{0%{-webkit-mask-position:0 27%;mask-position:0 27%}100%{-webkit-mask-position:0 67%;mask-position:0 82%}}
+@keyframes a4DwEyes{0%{opacity:.55}30%{opacity:1}100%{opacity:.9}}
+@keyframes a4DwRise{0%{transform:none;opacity:1}20%{transform:translateY(-2px) scale(1.01,.995)}88%{opacity:1}100%{transform:translateY(-6px);opacity:0}}
