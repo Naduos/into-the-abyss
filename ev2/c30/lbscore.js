@@ -1,0 +1,32 @@
+/* ===== Leaderboard: Punkteformel (EINE Quelle fuer Spiel und Worker) =====
+   Diese Datei wird vom Spiel (ev2/c30.py) und per tools/lb_sync.py in cloudflare/leaderboard-worker.js eingebettet. Keine Abhaengigkeiten.
+   Eingabe: run = {fl:[[raum, 'n'|'e'|'b', zuege], ...] gewonnene Kaempfe, ol:[raum, ...] Raeume ohne Kampf, deaths, won, difficulty}
+   Raeume 1..40, 4 Akte (Biome) a 10 Raeume, Boss in Raum 10/20/30/40. Alle Zahlen ganzzahlig gerundet. */
+const LB_DIFFS = {easy:{name:'Easy', f:0.7, on:false}, normal:{name:'Normal', f:1, on:true}, hard:{name:'Hard', f:1.4, on:false}};   // Faktor je Stufe (Modifikatoren spaeter hier)
+const LB_ROOMS_PER_ACT = 10, LB_ROOMS_MAX = 40, LB_TURNS_CAP = 60;
+const LB_FIGHT_BASE = [100, 150, 210, 280];      // Basispunkte eines normalen Kampfes im Akt 1..4 (Raum 1 des Akts)
+const LB_ROOM_RAMP = 0.04;                       // +4 % je Raum im Akt (Raum 10 = +36 %)
+const LB_TYPE_MULT = {n:1, e:1.6, b:2.5};        // Elite 60 % mehr, Boss 150 % mehr als ein normaler Kampf
+/* Durchschnittliche Zuege je Typ und Akt. Akt 1 aus Sim-Laeufen (tools/sim.js, Bot, 10 Kaempfe: normal 3,4, Elite 3; der Bot kommt in 8 Min nur bis Raum 10),
+   Akt 2 bis 4 hochgerechnet (staerkere Gegner, mehr HP). Nach echten Spielrunden nachjustieren. */
+const LB_AVG_TURNS = {n:[3.5, 4, 4.5, 5], e:[4.5, 5, 5.5, 6], b:[7, 8, 9, 10]};
+const LB_TIME_SLOPE = 0.5, LB_TIME_MIN = 0.8, LB_TIME_MAX = 1.3;   // Zeitfaktor = 1 + 0.5 * (Schnitt - Zuege) / Schnitt, begrenzt auf 0.8..1.3
+const LB_NONFIGHT = 0.5;                         // Event, Lagerfeuer, Shop: 50 % eines normalen Kampfes an derselben Stelle
+const LB_DEATH_PEN = 120, LB_DEATH_CAP = 0.4;    // je Tod -120, insgesamt hoechstens 40 % der Punkte
+const LB_WIN_BONUS = 500, LB_CLEAR_BONUS = 1000; // Sieg +500, alle 4 Akte geschafft zusaetzlich +1000
+const lbAct = room => Math.min(4, Math.max(1, Math.ceil(room / LB_ROOMS_PER_ACT)));
+const lbBase = room => LB_FIGHT_BASE[lbAct(room) - 1] * (1 + LB_ROOM_RAMP * ((room - 1) % LB_ROOMS_PER_ACT));
+function lbTimeF(t, room, turns){ const avg = LB_AVG_TURNS[t][lbAct(room) - 1], z = Math.min(LB_TURNS_CAP, Math.max(1, turns));
+  return Math.min(LB_TIME_MAX, Math.max(LB_TIME_MIN, 1 + LB_TIME_SLOPE * (avg - z) / avg)); }
+const lbFightPts = (room, t, turns) => lbBase(room) * LB_TYPE_MULT[t] * lbTimeF(t, room, turns);
+const lbOtherPts = room => lbBase(room) * LB_NONFIGHT;
+function lbScore(run){
+  let raw = 0, maxRoom = 0;
+  for(const [r, t, z] of run.fl || []){ raw += lbFightPts(r, t, z); maxRoom = Math.max(maxRoom, r); }
+  for(const r of run.ol || []){ raw += lbOtherPts(r); maxRoom = Math.max(maxRoom, r); }
+  const pen = Math.min(raw * LB_DEATH_CAP, (run.deaths || 0) * LB_DEATH_PEN);
+  let sc = raw - pen;
+  if(run.won) sc += LB_WIN_BONUS + (maxRoom >= LB_ROOMS_MAX ? LB_CLEAR_BONUS : 0);
+  const d = LB_DIFFS[run.difficulty] || LB_DIFFS.normal;
+  return Math.max(0, Math.round(sc * d.f));
+}

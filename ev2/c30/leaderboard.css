@@ -1,0 +1,62 @@
+/* Leaderboard (02.12.) */
+.ti-lb{position:absolute;right:24px;bottom:46px;z-index:4;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #5a4478;background:rgba(18,12,30,.78);color:#ffd24a;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s,box-shadow .15s,transform .15s}
+.ti-lb:hover{border-color:#ffd24a;box-shadow:0 0 14px rgba(255,210,74,.35);transform:translateY(-1px)}
+.lb-tro{display:block;filter:drop-shadow(0 1px 2px #000)}
+.lb-rsrow{display:flex;gap:14px;justify-content:center;align-items:center}
+.lb-rsrow .rs-go{margin-top:0}
+.rs-lb{display:flex;align-items:center;gap:8px;width:auto!important;min-width:0!important;padding:10px 24px;font:800 20px Cinzel,serif;border-radius:12px;cursor:pointer}
+.rs-lb .lb-tro{font-size:20px}
+.lb-rsscore{text-align:center;font:13px Georgia,serif;opacity:.85;margin:-2px 0 2px}
+.lb-rsscore b{color:#ffd24a;font:800 15px Cinzel,serif;letter-spacing:1px}
+#lbWin{position:absolute;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(6,4,10,.8);font-family:Cinzel,serif;color:#e9dcc0}
+#lbWin .lb-box{width:780px;max-height:660px;display:flex;flex-direction:column;gap:10px;padding:18px 26px 20px;border-radius:16px;border:1px solid #5a4478;background:linear-gradient(180deg,rgba(40,26,52,.98),rgba(16,11,26,.98));box-shadow:0 12px 50px #000}
+#lbWin .lb-top{display:flex;align-items:center;justify-content:space-between}
+#lbWin h1{margin:0;font-size:30px;letter-spacing:3px;color:#ffcf6a;display:flex;align-items:center;gap:12px;text-shadow:0 3px 8px #000}
+#lbWin h1 .lb-tro{font-size:30px}
+#lbWin .lb-x{width:34px;height:34px;border-radius:50%;border:1px solid #5a4478;background:rgba(18,12,30,.7);color:#e9dcc0;font-size:22px;line-height:1;cursor:pointer}
+#lbWin .lb-x:hover{border-color:#ffd24a;color:#fff}
+#lbWin .lb-tabs,#lbWin .lb-diffs{display:flex;gap:8px}
+#lbWin .lb-tab{flex:1;padding:8px 6px;border-radius:10px;border:1px solid #4a3a66;background:rgba(24,16,38,.8);color:#cbbfd8;font:700 15px Cinzel,serif;cursor:pointer}
+#lbWin .lb-tab:hover{border-color:#8a6cc0}
+#lbWin .lb-tab.on{background:linear-gradient(180deg,#4a3470,#2e2046);border-color:#b48cff;color:#fff;box-shadow:0 0 12px #8a5cff44}
+#lbWin .lb-diffs{justify-content:center}
+#lbWin .lb-df-b{padding:4px 16px;border-radius:14px;border:1px solid #4a3a66;background:transparent;color:#cbbfd8;font:700 13px Cinzel,serif;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+#lbWin .lb-df-b.on{background:rgba(255,207,106,.12);border-color:#c99422;color:#ffcf6a}
+#lbWin .lb-df-b:disabled{opacity:.42;cursor:not-allowed}
+#lbWin .lb-df-b small{font:10px Georgia,serif;opacity:.8}
+#lbWin .lb-body{flex:1;min-height:300px;max-height:400px;overflow-y:auto;display:flex;flex-direction:column;gap:5px;padding-right:4px}
+#lbWin .lb-head,#lbWin .lb-row{display:grid;grid-template-columns:62px 1fr 130px 100px;align-items:center;gap:10px}
+#lbWin .lb-head{font:700 11px Cinzel,serif;letter-spacing:2px;text-transform:uppercase;color:#9a8cb0;padding:0 12px}
+#lbWin .lb-head span:last-child,#lbWin .lb-sc{text-align:right}
+#lbWin .lb-row{padding:7px 12px;border-radius:9px;background:rgba(255,255,255,.035);border:1px solid transparent;font:600 15px Georgia,serif}
+#lbWin .lb-rk i{display:inline-flex;width:30px;height:30px;border-radius:50%;align-items:center;justify-content:center;font:800 15px Cinzel,serif;font-style:normal;background:rgba(255,255,255,.06);color:#bfb3d0}
+#lbWin .lb-row.top1{background:linear-gradient(90deg,rgba(255,200,70,.13),rgba(255,255,255,.03));border-color:rgba(255,200,70,.35)}
+#lbWin .lb-row.top1 .lb-rk i{background:#d9a62a;color:#2a1a02}
+#lbWin .lb-row.top2{background:linear-gradient(90deg,rgba(200,210,225,.11),rgba(255,255,255,.03));border-color:rgba(200,210,225,.3)}
+#lbWin .lb-row.top2 .lb-rk i{background:#b8c0cc;color:#1c2128}
+#lbWin .lb-row.top3{background:linear-gradient(90deg,rgba(205,127,50,.13),rgba(255,255,255,.03));border-color:rgba(205,127,50,.32)}
+#lbWin .lb-row.top3 .lb-rk i{background:#b87333;color:#24130a}
+#lbWin .lb-row.mine{outline:2px solid #7cd47c;outline-offset:-1px}
+#lbWin .lb-who{display:flex;align-items:center;gap:10px;min-width:0}
+#lbWin .lb-ci svg{width:17px;height:17px;display:block}
+#lbWin .lb-cis{display:flex;gap:3px;flex:none}
+#lbWin .lb-ci{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--c);background:rgba(10,6,18,.8);border:1.5px solid var(--c)}
+#lbWin .lb-ci b{font:800 12px Cinzel,serif}
+#lbWin .lb-nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#efe6ff}
+#lbWin .lb-nm em{margin-left:8px;padding:1px 7px;border-radius:8px;background:rgba(124,212,124,.18);color:#9fe29f;font:700 10px Cinzel,serif;letter-spacing:1px;text-transform:uppercase;font-style:normal}
+#lbWin .lb-df{display:flex;flex-direction:column;font:600 13px Cinzel,serif;color:#cbbfd8;line-height:1.15}
+#lbWin .lb-df small{font:11px Georgia,serif;color:#9a8cb0}
+#lbWin .lb-sc{font:800 18px Cinzel,serif;color:#ffd24a;letter-spacing:.5px}
+#lbWin .lb-msg{margin:auto;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;max-width:440px;color:#bfb3d0;font:14px Georgia,serif}
+#lbWin .lb-msg b{font:700 20px Cinzel,serif;color:#e9dcc0}
+#lbWin .lb-big{font-size:54px;opacity:.55}
+#lbWin .lb-spin{width:34px;height:34px;border-radius:50%;border:3px solid #4a3a66;border-top-color:#ffd24a;animation:lbSp .9s linear infinite}
+@keyframes lbSp{to{transform:rotate(360deg)}}
+#lbWin .lb-foot{min-height:34px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font:13px Georgia,serif;color:#bfb3d0}
+#lbWin .lb-foot b{color:#ffd24a}
+#lbWin .lb-name{display:flex;align-items:center;gap:8px;font:700 13px Cinzel,serif}
+#lbWin .lb-name input{width:160px;padding:6px 10px;border-radius:8px;border:1px solid #5a4478;background:rgba(18,12,30,.8);color:#efe6ff;font:700 14px system-ui,sans-serif;outline:none}
+#lbWin .lb-name input:focus{border-color:#b48cff}
+#lbWin .lb-foot a{color:#ffcf6a;cursor:pointer;text-decoration:underline}
+#lbWin .lb-close{align-self:center;min-width:200px;padding:9px 34px;font:800 18px Cinzel,serif;border-radius:12px;cursor:pointer}
+#lbWin .lb-retry{width:auto!important;padding:8px 26px;margin-top:6px;cursor:pointer}

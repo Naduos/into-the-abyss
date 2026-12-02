@@ -1,0 +1,133 @@
+/* Into the Abyss - Leaderboard Worker (Cloudflare Workers + D1, Binding "DB")
+   GET  /top?players=N&difficulty=normal&limit=50   -> {ok, rows:[{rank,names,classes,difficulty,score,won,act,date}]}
+   POST /submit  (JSON)                              -> {ok, score, rank}
+   Der Server rechnet den Score selbst aus den Kampfdaten neu aus (Client-Score wird ignoriert). */
+
+// ===== LBSCORE BEGIN (automatisch aus ev2/c30/lbscore.js, nicht von Hand aendern) =====
+/* ===== Leaderboard: Punkteformel (EINE Quelle fuer Spiel und Worker) =====
+   Diese Datei wird vom Spiel (ev2/c30.py) und per tools/lb_sync.py in cloudflare/leaderboard-worker.js eingebettet. Keine Abhaengigkeiten.
+   Eingabe: run = {fl:[[raum, 'n'|'e'|'b', zuege], ...] gewonnene Kaempfe, ol:[raum, ...] Raeume ohne Kampf, deaths, won, difficulty}
+   Raeume 1..40, 4 Akte (Biome) a 10 Raeume, Boss in Raum 10/20/30/40. Alle Zahlen ganzzahlig gerundet. */
+const LB_DIFFS = {easy:{name:'Easy', f:0.7, on:false}, normal:{name:'Normal', f:1, on:true}, hard:{name:'Hard', f:1.4, on:false}};   // Faktor je Stufe (Modifikatoren spaeter hier)
+const LB_ROOMS_PER_ACT = 10, LB_ROOMS_MAX = 40, LB_TURNS_CAP = 60;
+const LB_FIGHT_BASE = [100, 150, 210, 280];      // Basispunkte eines normalen Kampfes im Akt 1..4 (Raum 1 des Akts)
+const LB_ROOM_RAMP = 0.04;                       // +4 % je Raum im Akt (Raum 10 = +36 %)
+const LB_TYPE_MULT = {n:1, e:1.6, b:2.5};        // Elite 60 % mehr, Boss 150 % mehr als ein normaler Kampf
+/* Durchschnittliche Zuege je Typ und Akt. Akt 1 aus Sim-Laeufen (tools/sim.js, Bot, 10 Kaempfe: normal 3,4, Elite 3; der Bot kommt in 8 Min nur bis Raum 10),
+   Akt 2 bis 4 hochgerechnet (staerkere Gegner, mehr HP). Nach echten Spielrunden nachjustieren. */
+const LB_AVG_TURNS = {n:[3.5, 4, 4.5, 5], e:[4.5, 5, 5.5, 6], b:[7, 8, 9, 10]};
+const LB_TIME_SLOPE = 0.5, LB_TIME_MIN = 0.8, LB_TIME_MAX = 1.3;   // Zeitfaktor = 1 + 0.5 * (Schnitt - Zuege) / Schnitt, begrenzt auf 0.8..1.3
+const LB_NONFIGHT = 0.5;                         // Event, Lagerfeuer, Shop: 50 % eines normalen Kampfes an derselben Stelle
+const LB_DEATH_PEN = 120, LB_DEATH_CAP = 0.4;    // je Tod -120, insgesamt hoechstens 40 % der Punkte
+const LB_WIN_BONUS = 500, LB_CLEAR_BONUS = 1000; // Sieg +500, alle 4 Akte geschafft zusaetzlich +1000
+const lbAct = room => Math.min(4, Math.max(1, Math.ceil(room / LB_ROOMS_PER_ACT)));
+const lbBase = room => LB_FIGHT_BASE[lbAct(room) - 1] * (1 + LB_ROOM_RAMP * ((room - 1) % LB_ROOMS_PER_ACT));
+function lbTimeF(t, room, turns){ const avg = LB_AVG_TURNS[t][lbAct(room) - 1], z = Math.min(LB_TURNS_CAP, Math.max(1, turns));
+  return Math.min(LB_TIME_MAX, Math.max(LB_TIME_MIN, 1 + LB_TIME_SLOPE * (avg - z) / avg)); }
+const lbFightPts = (room, t, turns) => lbBase(room) * LB_TYPE_MULT[t] * lbTimeF(t, room, turns);
+const lbOtherPts = room => lbBase(room) * LB_NONFIGHT;
+function lbScore(run){
+  let raw = 0, maxRoom = 0;
+  for(const [r, t, z] of run.fl || []){ raw += lbFightPts(r, t, z); maxRoom = Math.max(maxRoom, r); }
+  for(const r of run.ol || []){ raw += lbOtherPts(r); maxRoom = Math.max(maxRoom, r); }
+  const pen = Math.min(raw * LB_DEATH_CAP, (run.deaths || 0) * LB_DEATH_PEN);
+  let sc = raw - pen;
+  if(run.won) sc += LB_WIN_BONUS + (maxRoom >= LB_ROOMS_MAX ? LB_CLEAR_BONUS : 0);
+  const d = LB_DIFFS[run.difficulty] || LB_DIFFS.normal;
+  return Math.max(0, Math.round(sc * d.f));
+}
+// ===== LBSCORE END =====
+
+const MAX_NAME = 16, MAX_CLASS = 24, RATE_PER_HOUR = 10, SALT = 'abyss-lb-v1';
+const CORS = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400'};
+const json = (o, status = 200) => new Response(JSON.stringify(o), {status, headers: {...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'}});
+const cleanName = n => String(n == null ? '' : n).replace(/[\u0000-\u001f\u007f-\u009f<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
+const cleanClass = n => String(n == null ? '' : n).replace(/[^A-Za-z ]/g, '').trim().slice(0, MAX_CLASS);
+const isInt = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
+
+/* Prueft und saeubert einen Lauf. Gibt {run} oder {err} zurueck. */
+function lbValidate(b){
+  if(!b || typeof b !== 'object') return {err: 'bad body'};
+  const players = b.players;
+  if(!isInt(players, 1, 4)) return {err: 'players'};
+  if(!Array.isArray(b.names) || b.names.length < 1 || b.names.length > 4) return {err: 'names'};
+  const names = b.names.map(cleanName).filter(Boolean);
+  if(!names.length) return {err: 'names'};
+  if(!Array.isArray(b.classes) || b.classes.length !== players) return {err: 'classes'};
+  const classes = b.classes.map(cleanClass);
+  if(classes.some(c => !c)) return {err: 'classes'};
+  const difficulty = String(b.difficulty || 'normal');
+  if(!LB_DIFFS[difficulty] || !LB_DIFFS[difficulty].on) return {err: 'difficulty'};
+  const runId = String(b.run_id || '');
+  if(!/^[A-Za-z0-9_-]{8,48}$/.test(runId)) return {err: 'run_id'};
+  if(!Array.isArray(b.fl) || b.fl.length > LB_ROOMS_MAX || !Array.isArray(b.ol || []) || (b.ol || []).length > LB_ROOMS_MAX) return {err: 'rooms'};
+  const used = new Set(), fl = [];
+  let bosses = 0, elites = 0, turns = 0;
+  for(const f of b.fl){
+    if(!Array.isArray(f) || f.length !== 3) return {err: 'fight'};
+    const [r, t, z] = f;
+    if(!isInt(r, 1, LB_ROOMS_MAX) || !['n', 'e', 'b'].includes(t) || !isInt(z, 1, 400) || used.has(r)) return {err: 'fight'};
+    if((r % LB_ROOMS_PER_ACT === 0) !== (t === 'b')) return {err: 'boss room'};   // Boss nur in Raum 10/20/30/40 und dort immer
+    used.add(r); fl.push([r, t, Math.min(LB_TURNS_CAP, z)]);
+    if(t === 'b') bosses++; else if(t === 'e') elites++;
+    turns += Math.min(LB_TURNS_CAP, z);
+  }
+  const ol = [];
+  for(const r of b.ol || []){ if(!isInt(r, 1, LB_ROOMS_MAX) || used.has(r) || r % LB_ROOMS_PER_ACT === 0) return {err: 'room'}; used.add(r); ol.push(r); }
+  if(!fl.length) return {err: 'no fights'};
+  if(!isInt(b.deaths, 0, 40)) return {err: 'deaths'};
+  const won = b.won ? 1 : 0;
+  if(won && !bosses) return {err: 'won without boss'};
+  const maxRoom = Math.max(...used);
+  if(used.size > maxRoom) return {err: 'rooms'};
+  const run = {players, names, classes, difficulty, fl, ol, deaths: b.deaths, won};
+  return {run, runId, fights: fl.length, elites, bosses, events: ol.length, turns, act: lbAct(maxRoom), version: String(b.version || '').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 20)};
+}
+
+async function ipHash(req){
+  const ip = req.headers.get('CF-Connecting-IP') || 'unknown';
+  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(SALT + ip));
+  return [...new Uint8Array(buf)].slice(0, 12).map(x => x.toString(16).padStart(2, '0')).join('');
+}
+
+async function submit(req, env){
+  let body; try { body = await req.json(); } catch(e){ return json({ok: false, error: 'json'}, 400); }
+  const v = lbValidate(body);
+  if(v.err) return json({ok: false, error: v.err}, 400);
+  const ip = await ipHash(req);
+  const rate = await env.DB.prepare("SELECT COUNT(*) AS n FROM runs WHERE ip_hash = ? AND created_at > datetime('now', '-1 hour')").bind(ip).first();
+  if(rate && rate.n >= RATE_PER_HOUR) return json({ok: false, error: 'rate limit'}, 429);
+  const score = lbScore(v.run);   // Client-Score wird ignoriert
+  try {
+    await env.DB.prepare('INSERT INTO runs (players, names, classes, difficulty, score, won, act, fights, elites, bosses, events, turns, deaths, version, run_id, ip_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(v.run.players, JSON.stringify(v.run.names), JSON.stringify(v.run.classes), v.run.difficulty, score, v.run.won, v.act, v.fights, v.elites, v.bosses, v.events, v.turns, v.run.deaths, v.version, v.runId, ip).run();
+  } catch(e){
+    if(/UNIQUE/i.test(String(e && e.message))) return json({ok: false, error: 'duplicate run'}, 409);
+    return json({ok: false, error: 'db'}, 500);
+  }
+  const r = await env.DB.prepare('SELECT COUNT(*) + 1 AS rank FROM runs WHERE players = ? AND difficulty = ? AND score > ?').bind(v.run.players, v.run.difficulty, score).first();
+  return json({ok: true, score, rank: r ? r.rank : null});
+}
+
+async function top(url, env){
+  const players = parseInt(url.searchParams.get('players') || '1', 10), difficulty = url.searchParams.get('difficulty') || 'normal';
+  const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') || '50', 10) || 50));
+  if(!isInt(players, 1, 4) || !LB_DIFFS[difficulty]) return json({ok: false, error: 'query'}, 400);
+  const q = await env.DB.prepare('SELECT names, classes, difficulty, score, won, act, run_id, created_at FROM runs WHERE players = ? AND difficulty = ? ORDER BY score DESC, id ASC LIMIT ?').bind(players, difficulty, limit).all();
+  const parse = s => { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
+  const rows = (q.results || []).map((r, i) => ({rank: i + 1, names: parse(r.names), classes: parse(r.classes), difficulty: r.difficulty, score: r.score, won: r.won, act: r.act, run_id: r.run_id, date: String(r.created_at).slice(0, 10)}));
+  return json({ok: true, players, difficulty, rows});
+}
+
+export default {
+  async fetch(req, env){
+    if(req.method === 'OPTIONS') return new Response(null, {status: 204, headers: CORS});
+    const url = new URL(req.url);
+    try {
+      if(req.method === 'GET' && url.pathname === '/top') return await top(url, env);
+      if(req.method === 'POST' && url.pathname === '/submit') return await submit(req, env);
+      if(url.pathname === '/' ) return json({ok: true, name: 'into-the-abyss-leaderboard'});
+    } catch(e){ return json({ok: false, error: 'server'}, 500); }
+    return json({ok: false, error: 'not found'}, 404);
+  }
+};

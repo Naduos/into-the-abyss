@@ -3,7 +3,7 @@
    und nach dem Fortsetzen (Log-Nachspielen) identisch. Zeit: Zeitstempel (a.ts) der Aktionen, vom Host beim Eintragen ins Log gesetzt. */
 const RS_GAP_MAX = 5 * 60 * 1000;                       // längere Pausen zwischen zwei Aktionen (AFK, Speichern & Beenden) zählen höchstens so viel
 const RS = {afterResume:false};
-function rsNew(a){ return {last:a && a.ts || 0, ms:0, rounds:0, fights:0, events:0, shops:0, camps:0, kN:0, kE:0, kB:0, biomes:[], h:{}}; }
+function rsNew(a){ return {last:a && a.ts || 0, ms:0, rounds:0, fights:0, events:0, shops:0, camps:0, kN:0, kE:0, kB:0, biomes:[], h:{}, fl:[], ol:[]}; }   // fl = gewonnene Kämpfe [Raum, Typ n/e/b, Runden], ol = Räume ohne Kampf (Event/Lager/Shop) für das Leaderboard
 function rsH(id){ if(!S.rs) return null; return S.rs.h[id] = S.rs.h[id] || {cards:0, taken:0, falls:0, goldIn:0, goldOut:0, blows:0, culls:0, blocked:0}; }
 /* Zeitstempel in jede neue Aktion (nur der Host/Solo-Client trägt ins Log ein; Gäste bekommen die Aktion samt Stempel) */
 { const _la = logAct; logAct = function(a){ if(a && typeof a === 'object' && a.ts == null){ try { a.ts = Date.now(); if(RS.afterResume){ a.rg = 1; RS.afterResume = false; } } catch(e){} } return _la.apply(this, arguments); }; }
@@ -32,6 +32,11 @@ function rsH(id){ if(!S.rs) return null; return S.rs.h[id] = S.rs.h[id] || {card
       if(S.biome && !S.rs.biomes.includes(S.biome)) S.rs.biomes.push(S.biome); }
     return _er.apply(this, arguments); }; }
 { const _ec = enterRoomCamp; enterRoomCamp = function(){ if(!PREVIEW && S.rs){ S.rs.camps++; if(S.event) S.rs.events--; } return _ec.apply(this, arguments); }; }   // verstecktes Lagerfeuer: zählt als Lager, nicht als Event
+/* Leaderboard-Zähler: pro gewonnenem Kampf Raum, Typ und gebrauchte Runden; pro Nicht-Kampf-Raum die Raumnummer */
+{ const _vc = victory; victory = function(){ try { if(!PREVIEW && S.rs && S.phase !== 'post'){ const fl = S.rs.fl = S.rs.fl || [], t = S.special && S.special.boss ? 'b' : S.enemies.some(e => e.elite) ? 'e' : 'n';
+      if(!fl.length || fl[fl.length - 1][0] !== S.room) fl.push([S.room, t, Math.max(1, S.round || 1)]); } } catch(x){}
+    return _vc.apply(this, arguments); }; }
+{ const _e2 = enterRoom; enterRoom = function(type){ const r = _e2.apply(this, arguments); try { if(!PREVIEW && S.rs && type !== 'normal' && type !== 'elite' && type !== 'boss') (S.rs.ol = S.rs.ol || []).push(S.room); } catch(x){} return r; }; }
 { const _ke = killEnemy; killEnemy = function(e){ const was = !!(e && e.dead), r = _ke.apply(this, arguments);
     try { if(!PREVIEW && S.rs && e && e.dead && !was && !e.minionFlee){
       if(e.boss) S.rs.kB++; else if(e.elite) S.rs.kE++; else S.rs.kN++;
