@@ -2,7 +2,7 @@
    Stil wie Nightblade/Plaguedoctor: dunkle Kontur, Verläufe, dezente Glanzlinien. Gleiche Größe/Blickrichtung (frontal, viewBox -13 -8 150 176, Boden y 157).
    Farben (Nutzer 02.12.): Knockout Champion und Drunk Master Schwarz/Weiß/Rot, Street Fighter bleibt Nachtblau/Neon.
    Knockout Champion behält exakt die Gelenkpunkte der Tod-Puppe aus c30/kodeath.js (J), damit „benommen“ unverändert läuft;
-   KD_RIG wird nur neu gezeichnet. Variante „b4van“: nach dem Aufprall verschwindet der Körper in Goldstaub, nur die Handschuhe bleiben liegen. */
+   KD_RIG wird nur neu gezeichnet. Tod: nach dem Aufprall verschwindet der Körper in Goldstaub, nur die Handschuhe bleiben liegen (Klasse b4van). */
 const B4 = (() => {
   const OL = '#0c0608', SO = '#3e1c0c', SK = '#dda27a', SKD = '#b97a52', SKH = '#f6d2ae';
   const f1 = v => (+v).toFixed(1);
@@ -84,7 +84,7 @@ const rArm = (sh, el, gl, oA) => `<g class="kd-o${oA}"><g class="kd-${sh}" ${O(s
 const sw = (x, y) => `<path d="M${x} ${y} m-.2 0 a.8 .8 0 1 1 .9 .9 a1.8 1.8 0 1 1 -2.2 -2 a2.8 2.8 0 1 1 1.6 4.8" stroke="${OL}" stroke-width="1.3" fill="none" stroke-linecap="round"/>`;
 const eyesS = `<g class="kd-eS"><path d="M53 37 l6 2 M71 37 l-6 2" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>${sw(57, 44)}${sw(67, 44)}</g>`;
 const eyesX = `<g class="kd-eX"><path d="M54.5 41.5 l5 5 M59.5 41.5 l-5 5 M64.5 41.5 l5 5 M69.5 41.5 l-5 5" stroke="${OL}" stroke-width="2.2" stroke-linecap="round"/></g>`;
-/* Goldstaub (nur Variante b4van): steigt nach dem Aufprall aus der liegenden Figur */
+/* Goldstaub: steigt nach dem Aufprall aus der liegenden Figur */
 const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
 const dust = [...Array(22)].map((_, i) => { const x = 30 + rnd(i, 1) * 100, y = 128 + rnd(i, 2) * 24, b = 2.55 + rnd(i, 3) * .55, r = .9 + rnd(i, 4) * 1.3, c = i % 3 ? '#ffd86a' : '#fff4c8';
   return `<circle class="b4-kodust" cx="${f1(x)}" cy="${f1(y)}" r="${f1(r)}" fill="${c}" opacity="0" style="filter:drop-shadow(0 0 1.5px #ffb43a)"><animate attributeName="opacity" values="0;.95;0" dur="1.2s" begin="${f1(b)}s" fill="freeze"/><animateTransform attributeName="transform" type="translate" values="0 0;${f1((rnd(i, 5) - .5) * 14)} ${f1(-18 - rnd(i, 6) * 22)}" dur="1.2s" begin="${f1(b)}s" fill="freeze"/></circle>`; }).join('');
@@ -96,11 +96,10 @@ const RIG = `<svg viewBox="-13 -8 150 176" width="150" height="176" overflow="vi
     ${rArm('shR', 'elR', 'glR', 'A')}${rArm('shL', 'elL', 'glL', 'B')}
   </g></g></g></g><g class="b4-kodustW">${dust}</g></svg>`;
 try { window.KD_RIG = RIG; } catch(e){}
-/* Variante „Körper verschwindet“: per Held einschaltbar (B4_KO_VANISH = Set von Helden-ids oder true für alle) */
-window.B4_KO_VANISH = window.B4_KO_VANISH || new Set();
+/* Tod (vom Nutzer gewählt 02.12.): „benommen“ wie bisher, danach verschwindet der Körper in Goldstaub, nur die Handschuhe bleiben liegen */
 { const _sd = syncDeath;
   syncDeath = function(u, el){ const prev = el.dataset.death || ''; _sd(u, el);
-    if(prev !== 'kodaze' && el.dataset.death === 'kodaze' && (B4_KO_VANISH === true || B4_KO_VANISH.has(u.id))){ const r = el.querySelector('.deathprop.kd-rig'); if(!r) return; r.classList.add('b4van');
+    if(prev !== 'kodaze' && el.dataset.death === 'kodaze'){ const r = el.querySelector('.deathprop.kd-rig'); if(!r) return; r.classList.add('b4van');
       /* wenn der Körper weg ist: ein Handschuh, der noch auf dem Körper liegt, fällt auf den Boden nach (Fallrichtung im Bild senkrecht, in lokale Koordinaten umgerechnet) */
       setTimeout(() => { if(!r.isConnected) return; const G = [...r.querySelectorAll('.b4-kogd')]; if(G.length < 2) return;
         const bot = G.map(g => g.getBoundingClientRect().bottom), low = Math.max(...bot);

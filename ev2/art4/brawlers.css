@@ -20,8 +20,7 @@
 @keyframes b4NfCase{0%,100%{transform:none}50%{transform:translateY(-.8px) rotate(1.4deg)}}
 @keyframes b4NfRim{0%,88%,100%{opacity:1}90%{opacity:.3}92%{opacity:1}94%{opacity:.5}}
 
-/* ---------- Knockout Champion, Variante „Körper verschwindet“ (Puppe aus kodeath.js, Klasse b4van) ---------- */
-.kd-rig:not(.b4van) .b4-kodustW{display:none}
+/* ---------- Knockout Champion: Körper verschwindet nach dem Aufprall in Goldstaub (Puppe aus kodeath.js, Klasse b4van) ---------- */
 .kd-rig.b4van .b4-kof{animation:b4KoFade 1s 2.55s forwards}
 .kd-rig.b4van>svg{animation:none!important}
 @keyframes b4KoFade{0%{opacity:1;filter:none}40%{opacity:.9;filter:brightness(1.6) sepia(.6) saturate(2)}100%{opacity:0;filter:brightness(2) sepia(1) blur(1.5px)}}
