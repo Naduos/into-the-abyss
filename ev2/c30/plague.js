@@ -292,8 +292,10 @@ GEM_TYPES.virulgem = {name:'Virulent', spec:'deathbringer', minTier:3, attackOnl
     return r; }; }
 /* Kartentext + Hover-Begriff */
 { const _dp = krDescPost; krDescPost = function(c, s, d, L){ const r = _dp.apply(this, arguments);
-    try { const n = s.ax && s.ax.gemVir; if(n && (c.gems || []).some(g => g.type === 'virulgem')){   // vor den bedingten Zeilen / Once per fight / Banish / Vanish
-        const line = `Apply <b class="up">+${n}</b> Virulence.`, i = L.findIndex(x => typeof x === 'string' && /class="cnd|Once per fight|Banish|Vanish|vanishkw/.test(x));
+    try { const n = s.ax && s.ax.gemVir; if(n && (c.gems || []).some(g => g.type === 'virulgem')){   // bei den Effekten: vor Draw-Zeilen, sonst vor den bedingten Zeilen / Once per fight / Banish / Vanish
+        const line = `Apply <b class="up">${n}</b> Virulence.`, strip = x => typeof x === 'string' ? x.replace(/<[^>]+>/g, '') : '';
+        let i = L.findIndex(x => /^Draw \d/.test(strip(x)));
+        if(i < 0) i = L.findIndex(x => typeof x === 'string' && /class="cnd|Once per fight|Banish|Vanish|vanishkw/.test(x));
         if(i < 0) L.push(line); else L.splice(i, 0, line); } } catch(e){}
     return r; }; }
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments); try { if(s && s.ax && s.ax.gemVir) add('Virulence'); } catch(e){} return r; }; }

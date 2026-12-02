@@ -59,6 +59,9 @@ R("""<span><em>${sp.passiveName}:</em> ${HS_PASSIVE_COMPACT[vSpec] ? HS_PASSIVE_
 s = s.replace('</head>', '<style>#heroSelect .hs-slots{position:relative;z-index:4;overflow:visible}#heroSelect .hs-slot{overflow:visible}#heroSelect .hs-slot .hs-pos{z-index:6}</style></head>', 1)
 # Glossar: Regel für Edelsteine pro Treffer
 R("""Every gem also exists as a FLEETING gem: double effect, but the card can then only be played once per fight.'""", """Every gem also exists as a FLEETING gem: double effect, but the card can then only be played once per fight. Gems that work per hit give their bonus on every hit; Attacks with only one hit (also Area and Splash) get double. Debuff gems (Poison, Burn, Ice, Bleed, Mark, Dream …) also work on Skills with a single enemy target and give double there.'""")
+# K2 (02.12.): "per hit" nur bei Mehrfachtreffern (Lightning-Zusatzschaden, Deserves a Beating)
+R("""    if(s.bonusRange) L.push(`<b class="up">+0–${s.bonusRange}</b> damage per hit.`);""", """    if(s.bonusRange) L.push(`<b class="up">+0–${s.bonusRange}</b> damage${_gm ? ' per hit' : ''}.`);""")
+R("""  if(s.owed) L.push(s.dmg ? `+${n(s.owed, d.owed || 0)} Deserves a Beating per hit.` :""", """  if(s.owed) L.push(s.dmg ? `+${n(s.owed, d.owed || 0)} Deserves a Beating${_gm ? ' per hit' : ''}.` :""")
 R("""  if(s.leech) L.push(`Heal <b class="up">${s.leech}</b> HP per hit (max <b>${s.leechCap}</b>).`);""", """  if(s.leech) L.push(`Heal <b class="up">${s.leech}</b> HP${_gm ? ' per hit' : ''} (max <b>${s.leechCap}</b>).`);""")
 
 # 02.12.: Debuff-Edelsteine (GEM_TYPES[k].skillDebuff) auch auf Skills mit Einzelziel: Beschriftung + Regel

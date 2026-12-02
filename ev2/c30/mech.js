@@ -184,7 +184,7 @@ function c3CardWorth(c){ try { const s = stats(c); return s.dmg * s.hits + s.blo
     const s = _st.apply(this, arguments);
     try {
       const d = CARDS[c.key], x = s.ax || {};
-      try { c3GemDouble(s, d); } catch(e){}
+      try { c3GemDouble(s, d, c); } catch(e){}
       if(c.c3merge && CARDS[c.c3merge.key] && !c._c3m){                 // Reforge: beide Karten in einer
         const s2 = _st({key:c.c3merge.key, upgraded:!!c.c3merge.up, gems:[], id:-1});
         for(const k in s2){ const v = s2[k];

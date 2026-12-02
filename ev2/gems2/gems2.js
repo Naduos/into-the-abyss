@@ -84,14 +84,16 @@ function gemPerHit(s, g, b){                                         // nur merk
   const dD = (s.perDepth || 0) - b.perDepth, dR = (s.runeScale || 0) - b.runeScale;
   if(dD > 0) D.perDepth = (D.perDepth || 0) + dD; if(dR > 0) D.runeScale = (D.runeScale || 0) + dR;
 }
-function c3GemDouble(s, d){
+function c3GemDouble(s, d, c){
   if(d && d.type !== 'attack' && d.type !== 'buff' && s._gemDD && !s.aoe && !s.random && !s.hitsMax && (s.hits || 1) === 1 && needsTarget(s)){   // Skill mit Einzelziel: Debuff-Anteile doppelt
     for(const p of GEM_PH_PATHS){ const v = s._gemDD[p]; if(v) gemPut(s, p, gemGet(s, p) + v); }
     s.gemX2 = true; return; }
   const D = s._gemD; if(!D || !d || d.type !== 'attack' || !(s.dmg > 0) || (s.hits || 1) !== 1 || s.hitsMax > 1) return;
   for(const p of GEM_PH_PATHS){ const v = D[p]; if(!v) continue; gemPut(s, p, gemGet(s, p) + v);
     if(p === 'dmg'){ if(s.dmgMax){ s.dmgMin = (s.dmgMin || 0) + v; s.dmgMax += v; } if(s.backstab) s.backstab = s.backstab.map(x => x + v); } }
-  if(D.perDepth) s.perDepth = (s.perDepth || 0) + D.perDepth; if(D.runeScale) s.runeScale = (s.runeScale || 0) + D.runeScale;
+  if(D.perDepth){ s.perDepth = (s.perDepth || 0) + D.perDepth;                                        // Pressure: der Basis-stats hat den Depth-Schaden schon eingerechnet, den Gem-Anteil (x2) nachtragen
+    const eh = inCombat() && c ? clsHero('eldritch', c) : null; if(eh) s.dmg += D.perDepth * (eh.status.depth || 0); }
+  if(D.runeScale) s.runeScale = (s.runeScale || 0) + D.runeScale;
   s.gemX2 = true;
 }
 function gemAddDepth(s, depth){ if(!s.gemPerDepth) return; const v = s.gemPerDepth * depth; if(v <= 0) return; const L = gemL(v); s.dmg += L; s.gh = s.gh || {}; s.gh.dmg = (s.gh.dmg || 0) + gemF(v) - L; }
