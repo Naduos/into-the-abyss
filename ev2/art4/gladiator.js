@@ -100,15 +100,13 @@ const plume = (() => { const B = [62, 33], N = 8; let back = '', mid = '';
   return `<g class="gl-crest">${back}${mid}<path d="M60 30 Q60 16 52 10" stroke="#ff9a7a" stroke-width=".7" fill="none" opacity=".28"/>
   <path d="M58.6 28 H65.4 L64.6 36 H59.4Z" fill="url(#glBr)" stroke="${OL}" stroke-width="1.3"/></g>`; })();
 
-/* korinthischer Helm: Kuppel, Augenbrauen-Grat, mandelförmige Augenöffnungen, Nasenschutz, Wangenschilde, schmaler Mundschlitz */
+/* korinthischer Helm: Kuppel, dunkle Augenschlitze, Nasenschutz, Wangenschilde, schmaler Mundschlitz */
 const helm = `<g class="gl-helm">
   <path d="M43 68 Q41 38 62 33.4 Q83 38 81 68 L81.6 82 Q79 87.4 72 87.6 L68.6 74 Q62 70.6 55.4 74 L52 87.6 Q45 87.4 42.4 82Z" fill="url(#glHelm)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
   <path d="M55.4 74 L52 87.6 L72 87.6 L68.6 74 Q62 70.6 55.4 74Z" fill="url(#glSlit)"/>
   <path d="M60 86 Q62 87.6 64 86" stroke="#a8683e" stroke-width="1.2" fill="none" opacity=".7"/>
   <path d="M48.4 60 Q53 55.4 60.2 58.6 L60 63.6 Q54 66 49.2 63.6Z M75.6 60 Q71 55.4 63.8 58.6 L64 63.6 Q70 66 74.8 63.6Z" fill="url(#glSlit)" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/>
-  <g class="gl-eyes"><circle cx="55.4" cy="61.2" r="1.6" fill="#f0e0c8"/><circle cx="68.6" cy="61.2" r="1.6" fill="#f0e0c8"/><circle cx="55.8" cy="61.4" r=".8" fill="#1a0e08"/><circle cx="68.2" cy="61.4" r=".8" fill="#1a0e08"/></g>
   <path d="M60.2 58 L63.8 58 L63.4 73 Q62 74.4 60.6 73Z" fill="url(#glHelm)" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round"/>
-  <path d="M46.6 56.4 Q54 51 62 54 Q70 51 77.4 56.4" stroke="${OL}" stroke-width="1.6" fill="none"/><path d="M47.4 54.6 Q54 49.6 61 52.2" stroke="${HL}" stroke-width=".8" fill="none" opacity=".35"/>
   <path d="M46.4 46 Q49 38 58 35.4" stroke="${HL}" stroke-width="1" fill="none" opacity=".35" stroke-linecap="round"/>
   <path d="M44.6 70 Q46 78 49.4 84 M79.4 70 Q78 78 74.6 84" stroke="#3a2210" stroke-width="1" fill="none"/>
   <circle cx="46.6" cy="66" r=".9" fill="#e0b070"/><circle cx="77.4" cy="66" r=".9" fill="#e0b070"/>

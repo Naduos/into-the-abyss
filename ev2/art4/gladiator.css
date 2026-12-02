@@ -19,7 +19,6 @@
 #playerSide .unit.player.dead[data-death="a3glad"] .gl-legs{animation:glSand 1.2s .66s forwards}
 /* Helm: sackt herab, schlägt auf, kippt und rollt ein Stück nach links aus */
 #playerSide .unit.player.dead[data-death="a3glad"] .gl-headw{transform-box:view-box;transform-origin:62px 62px;animation:glHelm 1.7s .1s forwards}
-#playerSide .unit.player.dead[data-death="a3glad"] .gl-eyes{animation:a3Off .25s .15s forwards}
 /* Dreizack: wackelt, kippt leicht nach links und bleibt im Boden stecken (Drehpunkt = Schaftende) */
 #playerSide .unit.player.dead[data-death="a3glad"] .gl-triw{transform-box:view-box;transform-origin:31px 157px;animation:glTri 1.4s .45s forwards}
 /* Schild: kippt nach vorn um, landet flach auf dem Boden und tanzt kurz aus wie eine Münze */
