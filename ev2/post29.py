@@ -46,5 +46,6 @@ exec(open('/home/claude/ev2/gems2.py').read())
 exec(open('/home/claude/ev2/c30.py').read())
 exec(open('/home/claude/ev2/plague.py').read())
 exec(open('/home/claude/ev2/artv2.py').read())
+exec(open('/home/claude/ev2/artprune.py').read())
 exec(open('/home/claude/ev2/kodeath.py').read())   # Knockout-Tod: benommen, Vögel/Sterne, Fall auf den Rücken
 open(P, 'w').write(s); print('post29 ok')
