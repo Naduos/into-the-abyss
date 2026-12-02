@@ -82,7 +82,7 @@ const EV2_VOTES = {
   golem:() => { const any = heroList().some(h => h.gems.some(g => !g.rune));
     return [
     {id:'feed', icon:'feed', name:'Feed it', lines:['Give it one unsocketed gem from a bag.', 'It fights in front of you for 3 fights (Taunt, Armor 3) – the rarer the gem, the stronger. If it survives all 3, it leaves a gem one rarity higher.'], off:any ? '' : 'No unsocketed gems'},
-    {id:'smash', icon:'smash', name:'Smash it', lines:['Fight the Crystal Giant (Armor 3).', 'Victory: 2 Rare gems, the heroes with the fewest gems first.']},
+    {id:'smash', icon:'smash', name:'Smash it', lines:['Fight the Crystal Giant (Armor 3).', 'Victory: A Rare Gem for every hero.']},
     {id:'leave', name:'Leave', lines:[], btn:true}]; },
   avalanche:() => [
     {id:'dig', icon:'shovel', name:'Dig through', lines:[`All heroes take damage equal to ${evL([20, 25, 30, 35])}% of their max HP (never deadly).`, 'Nothing else happens.']},
@@ -358,6 +358,7 @@ function evVictoryMods(h, post){                                          // Bel
     if(f.spirit === 'serpent'){ const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); post.cards = []; post.foils = []; post.picked = true; }
     if(f.spirit === 'falcon'){ post.cards = rewardChoices(h.id, 3, 'epic', 'card'); post.foils = post.cards.map(() => rollFoil()); }
   }
+  if(f.ev === 'smash'){ const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); }                    // 1 Rare-Gem pro lebendem Held
   if(f.ev === 'rob'){ h.gold += 100; post.gold += 100; }
   if(EV3_VMOD[f.ev]) EV3_VMOD[f.ev](h, post, f);
 }
@@ -369,10 +370,6 @@ function evAfterVictory(){                                                // nac
     const ev = S.event; ev.hunted.push(f.spirit);
     GXE(GXS(), {title:`Totem of the ${f.spirit[0].toUpperCase() + f.spirit.slice(1)}`, theme:'thorns', notes:[`Morrgan's ${f.spirit} form is weakened`]});
     if(ev.hunted.length < 2) S.evReturn = true;
-  }
-  if(f.ev === 'smash'){                                                    // 2 Rare-Gems, wer am wenigsten hat zuerst
-    for(let k = 0; k < 2; k++){ const L = heroList().filter(h => !S.post[h.id] || !S.post[h.id].fell); if(!L.length) break;
-      const m = Math.min(...L.map(h => h.gems.length)), c = L.filter(h => h.gems.length === m), h = pick(c), g = evGem(3); h.gems.push(g); if(S.post[h.id]) S.post[h.id].bonus.push(gemTitle(g)); }
   }
 }
 /* Morrgan: Totems schwächen seine Formen */
