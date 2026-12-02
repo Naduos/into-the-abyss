@@ -12,7 +12,7 @@ Object.assign(SVG, AC_ICONS);
 for(const k in AC_ARTS){ CARD_ART[k] = AC_ARTS[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${AC_ARTS[k]}</svg>`; }
 GLOSS_STATUS.push(
   ['acWhisperIcon', 'Whisper', 'This card stays in your hand. At the end of your turn its Whisper effect happens and you lose 1 Sanity.'],
-  ['acWhisperingIcon', 'Whispering', 'The number of Whisper cards in your hand. At the end of your turn they whisper and you lose 1 Sanity each.'],
+  ['acWhisperIcon', 'Whispering', 'The number of Whisper cards in your hand. At the end of your turn they whisper and you lose 1 Sanity each.'],
   ['acCeaselessIcon', 'Ceaseless Whisper (Buff)', 'Until the end of the fight: at the start of your turn, draw Whisper cards from your draw pile.'],
   ['acMouthsIcon', 'Many Mouths (Buff)', 'Until the end of the fight: your Whisper cards whisper twice (each whisper costs Sanity). More copies add more whispers.'],
   ['acChoirIcon', 'The Choir Assembles (Buff)', 'Until the end of the fight: Whispers cost no Sanity. Each extra copy makes every Whisper restore 1 Sanity.'],
@@ -20,7 +20,7 @@ GLOSS_STATUS.push(
 Object.assign(KW_TERMS, {'Whisper':['Whisper', 'Whispers', 'whisper', 'whispers'], 'Whispering':[], 'Ceaseless Whisper (Buff)':[], 'Many Mouths (Buff)':[], 'The Choir Assembles (Buff)':[], 'Eternal Litany':[]});
 try { KW_SCAN = null; } catch(e){}
 Object.assign(STATUS, {
-  acWhisper:{icon:'acWhisperingIcon', tip:(n, u) => `Whispering ${n}: ${n} Whisper card${n > 1 ? 's' : ''} in hand. At the end of your turn ${n > 1 ? 'they whisper' : 'it whispers'}${u && u.status && u.status.acChoir ? '' : ` and you lose 1 Sanity per whisper`}.`},
+  acWhisper:{icon:'acWhisperIcon', tip:(n, u) => `Whispering ${n}: ${n} Whisper card${n > 1 ? 's' : ''} in hand. At the end of your turn ${n > 1 ? 'they whisper' : 'it whispers'}${u && u.status && u.status.acChoir ? '' : ` and you lose 1 Sanity per whisper`}.`},
   acCeaseless:{icon:'acCeaselessIcon', tip:n => `Ceaseless Whisper (buff): at the start of your turn, draw ${n} Whisper card${n > 1 ? 's' : ''} from your draw pile.`},
   acMouths:{icon:'acMouthsIcon', tip:n => `Many Mouths (buff): your Whisper cards whisper ${n === 1 ? 'twice' : (n + 1) + ' times'} (each whisper costs Sanity).`},
   acChoir:{icon:'acChoirIcon', tip:n => `The Choir Assembles (buff): Whispers cost no Sanity.${n > 1 ? ` Every Whisper also restores ${n - 1} Sanity (one per extra copy).` : ''}`},
@@ -28,7 +28,7 @@ Object.assign(STATUS, {
 Object.assign(STATUS_LABEL, {acWhisper:'Whispering', acCeaseless:'Ceaseless Whisper', acMouths:'Many Mouths', acChoir:'The Choir Assembles'});
 try { ['acCeaseless', 'acMouths', 'acChoir'].forEach(k => RADIUS_NO_BUFF.add(k)); } catch(e){}
 { const st = document.createElement('style');
-  st.textContent = `.card .whmark{position:absolute;right:3px;top:3px;width:20px;height:20px;z-index:6;pointer-events:none;filter:drop-shadow(0 0 3px #5aff9a);opacity:.95}
+  st.textContent = `.card .whmark{position:absolute;left:16px;top:49px;width:20px;height:20px;z-index:6;pointer-events:none;filter:drop-shadow(0 0 3px #5aff9a);opacity:.95}
 .card .whmark svg{width:20px;height:20px;display:block}
 .card .whbadge{position:absolute;right:3px;bottom:3px;z-index:6;pointer-events:none;font:700 11px/1 Inter,sans-serif;color:#d8ffe8;background:#0e2a24ee;border:1.5px solid #5aff9a;border-radius:9px;padding:2px 5px;box-shadow:0 0 6px #5aff9a88}
 .card.whfx{animation:whfx 1.05s ease-out;z-index:20}
@@ -127,7 +127,7 @@ const acFx = () => !PREVIEW && !FASTFWD;
       if(d && d.ax && d.ax.whCD && c.whCD && c3Live()) L.push(cnd(true, `Costs ${c.whCD} less until played`)); } catch(e){}
     return r; }; }
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments); try { if(c && c.whLit && c.key !== 'ac2_litany') { add('Whisper'); add('Eternal Litany'); } if(c && acHasWh(c)) add('Whisper'); } catch(e){} return r; }; }
-/* Kartenmarken in der Hand: Whisper-Symbol, Zuwachs/Kostensenkung, Litany-Marke */
+/* Kartenmarken in der Hand (Whisper-Marke links im Bildfeld, bleibt in der überlappenden Hand sichtbar): Whisper-Symbol, Zuwachs/Kostensenkung, Litany-Marke */
 { const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);
     try { if(c && c.key && CARDS[c.key] && acHasWh(c)){
         el.classList.add('whisper');
