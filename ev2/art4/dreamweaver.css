@@ -1,4 +1,4 @@
-/* Dreamweaver (intern dreamweaver), ENTWURF: Schweben, Haar/Saum wiegen, Kristalle treiben; Tod: Faden reißt, Körper löst sich von unten nach oben in Fäden auf (Masken-Wisch), Stirnreif + Traumfänger fallen */
+/* Dreamweaver (intern dreamweaver): Schweben, Haar/Saum wiegen, Kristalle treiben; Tod: Faden reißt, Körper löst sich von unten nach oben in Fäden auf (Masken-Wisch), Stirnreif + Traumfänger fallen */
 .dw-float{transform-box:view-box;transform-origin:62px 150px;animation:a4DwFloat 4.2s ease-in-out infinite}
 .dw-robe{transform-box:view-box;transform-origin:62px 84px;animation:a4DwHem 4.2s ease-in-out -.8s infinite}
 .dw-hairB{transform-box:view-box;transform-origin:62px 56px;animation:a4DwHair 4.2s ease-in-out -1.4s infinite}

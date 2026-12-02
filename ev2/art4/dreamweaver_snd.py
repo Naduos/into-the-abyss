@@ -1,4 +1,4 @@
-# ENTWURF (nicht eingehängt) Dreamweaver-Tod 'a3dweave', dezent: Traumfaden reißt (weiches, gedämpftes Zupfen), Auflösen (luftiges Rauschen, sinkt, mit Hall),
+# Dreamweaver-Tod 'a3dweave', dezent: Traumfaden reißt (weiches, gedämpftes Zupfen), Auflösen (luftiges Rauschen, sinkt, mit Hall),
 # tiefer warmer Ton, Traumfänger setzt auf (zwei leise Holz-/Perlenklacks), Stirnreif landet (kurzes, tiefes Metall-Klingen, ohne grelle Höhen)
 R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a3dweave:() => { { const o = osc(c, 'triangle', 330, t + 0.1, t + 0.5), x = lp(c, 1400), e = decayEnv(c, t + 0.1, 0.003, 0.05, 0.28); o.frequency.exponentialRampToValueAtTime(250, t + 0.4); o.connect(x); x.connect(e); e.connect(g.sfx); }
           { const n = noiseSrc(c, t + 0.1, t + 0.2), x = bp(c, 1100, 2), e = decayEnv(c, t + 0.1, 0.002, 0.03, 0.06); n.connect(x); x.connect(e); e.connect(g.sfx); }

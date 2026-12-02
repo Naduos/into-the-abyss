@@ -1,7 +1,7 @@
-/* === ART4-Entwurf Soulforger: Schmiedin mit geflochtenem Haar, Lederschürze, Stulpenhandschuhe, Hammer; schwebender, türkis leuchtender
+/* === Soulforger: Schmiedin mit geflochtenem Haar, Lederschürze, Stulpenhandschuhe, Hammer; schwebender, türkis leuchtender
        Seelen-Amboss mit Geistergesichtern, glühende Klinge darauf, zwei Geisterschwerter dahinter.
        Ruhe-Moment: Hammerschlag auf die Klinge (Funken, Amboss federt, eine Seele steigt auf). Tod: ihre Seele fährt in den Amboss,
-       der Körper verglüht zu Asche, der Hammer fällt; Amboss sinkt zu Boden und bleibt glimmend stehen. (NUR ENTWURF, nicht eingehängt) === */
+       der Körper verglüht zu Asche, der Hammer fällt; Amboss sinkt zu Boden und bleibt glimmend stehen. === */
 const SF4 = (() => {
   const OL = '#0b0806', GC = '#6af0e0', GD = '#0c4a48', EMB = '#ff9a3a';
   const P = (d, fill, sw = 2, x = '') => `<path d="${d}" fill="${fill}" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round"${x}/>`;

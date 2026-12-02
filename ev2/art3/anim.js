@@ -19,70 +19,6 @@ const A3BOTTLE_UNUSED = `<path d="M-3 -16 H3 V-9 Q7 -6 7 0 V16 Q7 19 4 19 H-4 Q-
 const A3FLAME = c => `<path d="M0 -12 Q7 -5 5 1 Q3 5 0 5 Q-4 5 -5 1 Q-6 -5 -1 -8 Q-1 -3 1 -2 Q2 -7 0 -12Z" fill="${c}"/><path d="M0 -5 Q3 -1 2 2 Q1 4 0 4 Q-2 4 -2 2 Q-2 -1 0 -5Z" fill="#fff2a0"/>`;
 /* ======================================================================= Ruhe-Momente */
 Object.assign(IDLE, {
-  /* Chainweaver: eine Kette löst sich vom Arm, richtet sich wie eine Kobra auf, schaut sich um und wickelt sich wieder zurück */
-  chainweaver(h){
-    const N = 15, g = a3Add(h, [...Array(N)].map((_, i) => i === N - 1
-      ? `<g class="cw-cobra-h"><path d="M-5 -4 Q3 -6 7 0 Q3 6 -5 4 Q-3 0 -5 -4Z" fill="#a8e4de" stroke="#163432" stroke-width="1.3"/><circle cx="2" cy="-1.6" r="1.1" fill="#5ff0e0" style="filter:drop-shadow(0 0 2px #5ff0e0)"/><circle cx="2" cy="1.6" r="1.1" fill="#5ff0e0" style="filter:drop-shadow(0 0 2px #5ff0e0)"/></g>`
-      : i % 2 ? `<g><rect x="-2.6" y="-.7" width="5.2" height="1.4" rx=".7" fill="#a8e4de" stroke="#163432" stroke-width=".7"/></g>`
-      : `<g><ellipse rx="2.8" ry="1.75" fill="none" stroke="#163432" stroke-width="1.9"/><ellipse rx="2.8" ry="1.75" fill="none" stroke="#a8e4de" stroke-width="1"/></g>`).join(''), 'cw-cobra');
-    if(!g) return null; const L = [...g.children];
-    const B = [38, 92];                                                // Unterarm
-    const rest = [[38, 92], [33, 95], [31, 90], [35, 87]];
-    const pose = look => [[38, 92], [16, 100], [10, 62], [24 + look * 12, 44 + Math.abs(look) * 3]];
-    const bez = (P, t) => { const u = 1 - t; return [0, 1].map(i => u*u*u*P[0][i] + 3*u*u*t*P[1][i] + 3*u*t*t*P[2][i] + t*t*t*P[3][i]); };
-    const wrap = a3Q(h, '.cw-armL');
-    a3An(wrap, 46, 76, [{transform:'rotate(0deg)'}, {transform:'rotate(8deg)', offset:.15}, {transform:'rotate(8deg)', offset:.85}, {transform:'rotate(0deg)'}], 4200);
-    a3Frames(h, 4200, T => {
-      let k, look = 0, n;                                              // k: 0 = eingerollt, 1 = aufgerichtet
-      if(T < .22){ k = a3Ease(T / .22); n = k; }
-      else if(T < .78){ k = 1; n = 1; const u = (T - .22) / .56; look = Math.sin(u * Math.PI * 2) * (u < .5 ? 1 : .8); }
-      else { k = 1 - a3Ease((T - .78) / .22); n = k; }
-      const P = rest.map((r, i) => { const q = pose(look)[i]; return [a3Lerp(r[0], q[0], k), a3Lerp(r[1], q[1], k)]; });
-      const vis = Math.max(2, Math.round(n * N));
-      L.forEach((el, i) => { const t = i / (N - 1), on = i < vis || i === N - 1;
-        const tt = i === N - 1 ? Math.min(1, (vis - 1) / (N - 1)) : t;
-        const [x, y] = bez(P, tt), [x2, y2] = bez(P, Math.min(1, tt + .02)), [x0, y0] = bez(P, Math.max(0, tt - .02));
-        let a = Math.atan2(y2 - y0, x2 - x0) * 180 / Math.PI;
-        if(i === N - 1){ a += look * 35 + Math.sin(T * 40) * (T > .25 && T < .75 ? 4 : 0); }
-        el.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${a.toFixed(0)})${i === N - 1 ? ` scale(${(.5 + .5 * k).toFixed(2)})` : ''}`);
-        el.style.opacity = on ? 1 : 0; });
-    }, () => g.remove());
-    setTimeout(() => { if(a3Live(h)) AX.sparks(h, ['#5ff0e0', '#e0fffb'], 4, {dx:-30, dy:-34, dist:16, sz:3, shape:'glint', dur:500}); }, 1700);
-    return 'chain'; },
-  /* Runebinder: Buch blättert selbst, eine Rune verlässt die Seite, fliegt zum Arm und wird zum leuchtenden Tattoo */
-  runebinder(h){
-    const svg = a3Svg(h); if(!svg) return null;
-    const flip = a3Q(h, '.rb-flip');
-    if(flip) for(let i = 0; i < 3; i++) a3Later(h, i * 300, () => a3An(flip, 102, 94, [{transform:'scaleX(1)', opacity:1}, {transform:'scaleX(.05)', opacity:1, offset:.5}, {transform:'scaleX(-1)', opacity:1, offset:.95}, {transform:'scaleX(-1)', opacity:0}], {duration:380, easing:'ease-in'}));
-    const spots = [[93, 104, 0], [38, 116, 0], [54, 66, 1], [41, 100, 0]], have = svg.querySelectorAll('.a3-tatt').length;
-    const [tx, ty] = spots[have % spots.length];
-    const glyph = `<path d="M0 -4 V4 M0 -1 L3 -4 M0 1 L-3 4 M-2.5 -4 H2.5" stroke="#e0b8ff" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-    a3Later(h, 950, () => {
-      const r = a3Add(h, `<g transform="translate(113 92)"><g class="a3-fly" style="filter:drop-shadow(0 0 3px #c08aff)">${glyph}</g></g>`, 'rb-flyrune'); if(!r) return;
-      const f = r.querySelector('.a3-fly'), dx = tx - 113, dy = ty - 92;
-      f.animate([{transform:'translate(0,0) scale(.6)', opacity:0}, {transform:'translate(0,-10px) scale(1.6)', opacity:1, offset:.18}, {transform:`translate(${dx * .5}px,${dy * .5 - 26}px) scale(1.3) rotate(200deg)`, offset:.55}, {transform:`translate(${dx}px,${dy}px) scale(.6) rotate(360deg)`, opacity:1}], {duration:900, easing:'ease-in-out', fill:'forwards'});
-      a3Kill(r, 920);
-      a3Later(h, 900, () => {
-        const t = a3Add(h, `<g transform="translate(${tx} ${ty}) scale(.62)" style="filter:drop-shadow(0 0 1.5px #c08aff)">${glyph.replace('#e0b8ff', '#c08aff')}<animate attributeName="opacity" values=".7;1;.7" dur="3s" repeatCount="indefinite"/></g>`, 'rb-tatt a3-tatt');
-        if(t){ t.animate([{opacity:0, filter:'brightness(3)'}, {opacity:1, filter:'brightness(3)', offset:.2}, {opacity:1, filter:'brightness(1)'}], 900);
-          if(svg.querySelectorAll('.a3-tatt').length > 4) svg.querySelector('.a3-tatt').remove(); }
-        const p = a3Pos(h, tx, ty); AX.sparks(h, ['#e0b8ff', '#fff'], 5, {dx:p.dx, dy:p.dy, dist:14, sz:3, shape:'glint', dur:450}); });
-    });
-    return 'rune'; },
-  /* Soulforger: lässt den Hammer auf den Geister-Amboss fallen, Funken, kurz der Umriss einer Klinge */
-  soulforger(h){
-    const ham = a3Q(h, '.sf-hammer'), arm = a3Q(h, '.sf-armR'), anv = a3Q(h, '.sf-anvil'); if(!ham) return null;
-    const D = 1900, hit = .42;
-    a3An(ham, 70, 75, [{transform:'rotate(0deg)'}, {transform:'rotate(-14deg) translate(0,-3px)', offset:.26, easing:'ease-in'}, {transform:'rotate(163deg)', offset:hit, easing:'ease-out'}, {transform:'rotate(158deg) translate(0,-2px)', offset:hit + .06}, {transform:'rotate(163deg)', offset:hit + .12}, {transform:'rotate(163deg)', offset:.72, easing:'ease-in-out'}, {transform:'rotate(0deg)'}], {duration:D});
-    a3An(arm, 78, 76, [{transform:'rotate(0deg)'}, {transform:'rotate(-30deg)', offset:.26}, {transform:'rotate(-6deg)', offset:hit}, {transform:'rotate(-6deg)', offset:.72}, {transform:'rotate(0deg)'}], {duration:D});
-    a3Later(h, D * hit, () => {
-      a3An(anv, 106, 124, [{transform:'translate(0,0)'}, {transform:'translate(0,4px) scaleY(.94)', offset:.25}, {transform:'translate(0,0)'}], {duration:300});
-      const p = a3Pos(h, 106, 116); AX.sparks(h, ['#ffd08a', '#ffb03a', '#7ae8ff', '#fff'], 12, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:2.6, dist:42, sz:3, grav:50, dur:650});
-      AX.ring(h, '#7ae8ff', 34, {dx:p.dx, dy:p.dy, dur:380});
-      const b = a3Add(h, `<g transform="translate(104 106)" fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="a3-blade" d="M-24 0 L14 -3 L22 0 L14 3 Z M-24 0 H-30 M-30 -5 V5 M-30 0 H-38" stroke="#bff4ff" stroke-width="1.6" pathLength="100" style="filter:drop-shadow(0 0 3px #7ae8ff)"/></g>`, 'sf-blade');
-      if(b){ const pth = b.querySelector('path'); pth.style.strokeDasharray = '100'; pth.animate([{strokeDashoffset:100, opacity:1}, {strokeDashoffset:0, opacity:1, offset:.45}, {strokeDashoffset:0, opacity:1, offset:.7}, {strokeDashoffset:0, opacity:0}], {duration:1300, fill:'forwards'}); a3Kill(b, 1350); }
-    });
-    return 'anvil'; },
   /* Deadeye: hält den Atem an (Sehne spannt, Fadenkreuz am Auge, Schweißtropfen) */
   deadeye(h){
     const str = a3Q(h, '.de-string'), arr = a3Q(h, '.de-arrow'), draw = a3Q(h, '.de-draw'), body = a3Q(h, '.de-body'); if(!str) return null;
@@ -186,44 +122,11 @@ sgIdolGesture = function(h){
   setTimeout(() => { if(h.el) AX.sparks(h, ['#ff9ae0', '#5ad8ff', '#fff'], 6, {at:'top', dx:14, dy:4, dist:26, sz:3, shape:'glint', dur:600}); }, 240);
 };
 /* ======================================================================= Tode */
-Object.assign(DEATH_STYLE, {chainweaver:'a3chains', runebinder:'a3pages', soulforger:'a3iron', deadeye:'a3arrow', stormweaver:'a3cloak', rift:'a3split', tidecaller:'a3flood'});
+Object.assign(DEATH_STYLE, {deadeye:'a3arrow', stormweaver:'a3cloak', rift:'a3split', tidecaller:'a3flood'});
 const a3P = (x, y, k = 1) => [62 + (x - 62) * k + 13, 157 + (y - 157) * k + 8];      // Figur- → Requisiten-Koordinaten
 const a3Smil = (attr, vals, dur, begin, extra = '') => `<animate attributeName="${attr}" values="${vals}" dur="${dur}s" begin="${begin}s" fill="freeze"${extra}/>`;
 const a3SmilT = (type, vals, dur, begin, extra = '') => `<animateTransform attributeName="transform" type="${type}" values="${vals}" dur="${dur}s" begin="${begin}s" fill="freeze"${extra}/>`;
-const a3Orb = (c) => `<circle r="9" fill="${c}" opacity=".22"/><circle r="5.8" fill="${c}" stroke="#0a1a1a" stroke-width="1.5"/><g><circle cx="-1.9" cy="-1.9" r="1.6" fill="#fff" opacity=".85"/><path d="M-3 4 Q0 5.5 3 4" stroke="#0a1a1a" stroke-width=".8" fill="none" opacity=".5"/></g>`;
 {
-  /* Chainweaver: Ketten ziehen sie in den Boden, ein Kettenhaufen bleibt, die zwei Kugeln rollen heraus */
-  const anchors = [[22, 170, 70, 104], [128, 170, 82, 104], [44, 172, 66, 128], [108, 172, 86, 128]];
-  const ch = anchors.map(([x0, y0, x1, y1], i) => `<g>${A3.chain([[x0, y0], [x1, y1]], 2.6, '#a8e4de', '#163432')}${a3SmilT('scale', '0;0;1;1;.12', 1.3, 0, ` keyTimes="0;${(.02 + i * .02).toFixed(2)};.24;.5;1" additive="sum"`)}${a3SmilT('translate', `0 0`, .1, 0)}</g>`);
-  const chains = anchors.map(([x0, y0], i) => `<g transform="translate(${x0} ${y0})"><g transform="translate(${-x0} ${-y0})">${A3.chain([[x0, y0], [anchors[i][2], anchors[i][3]]], 2.6, '#a8e4de', '#163432')}</g>${a3SmilT('scale', '0;1;1;.1', 1.35, 0, ' keyTimes="0;.2;.45;1" additive="sum"')}${a3Smil('opacity', '1;1;0', 1.45, 0, ' keyTimes="0;.9;1"')}</g>`).join('');
-  let pile = ''; const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
-  for(let i = 0; i < 26; i++){ const a = rnd(i, 1) * Math.PI, r = 4 + rnd(i, 2) * 20, x = 75 + Math.cos(a) * r * 1.3 * (rnd(i, 3) > .5 ? 1 : -1), y = 167 - Math.sin(a) * r * .45 - rnd(i, 4) * 3, rot = rnd(i, 5) * 180;
-    pile += i % 2 ? `<rect x="${(x - 2.4).toFixed(1)}" y="${(y - .7).toFixed(1)}" width="4.8" height="1.4" rx=".7" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="#8ab8b2" stroke="#163432" stroke-width=".7"/>`
-      : `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3" ry="1.9" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="none" stroke="#163432" stroke-width="2"/><ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="3" ry="1.9" transform="rotate(${rot.toFixed(0)} ${x.toFixed(1)} ${y.toFixed(1)})" fill="none" stroke="#8ab8b2" stroke-width="1"/>`; }
-  const orb = (c, x1, dir, b) => `<g transform="translate(75 160)"><g>${a3Orb(c)}${a3SmilT('rotate', `0;${dir * 540}`, 1.1, b, ' calcMode="spline" keySplines=".2 .6 .4 1"')}</g>${a3SmilT('translate', `75 160;${(75 + x1 * .7).toFixed(0)} 163;${75 + x1} 164`, 1.1, b, ' keyTimes="0;.6;1" calcMode="spline" keySplines=".2 .6 .4 1;.3 .6 .5 1"')}<animate attributeName="opacity" values="0;1" dur=".05s" begin="${b}s" fill="freeze"/><set attributeName="opacity" to="0"/></g>`;
-  DEATH_PROPS.a3chains = {b:`<ellipse cx="75" cy="168" rx="46" ry="6" fill="#000" opacity=".35"/>`,
-    f:`${chains}<g opacity="0">${pile}${a3Smil('opacity', '0;1', .25, 1.15)}${a3SmilT('translate', '0 6;0 -2;0 0', .35, 1.15)}</g>${orb('#5ff0e0', -58, -1, 1.45)}${orb('#ff6ad0', 54, 1, 1.6)}`};
-  /* Runebinder: Tattoos fliegen ins Buch, Körper wird blass wie Pergament und zerfällt in Seiten, Buch klappt zu und fällt auf den Haufen */
-  const K = 1.14, bk = a3P(102, 94, K), V = '#c08aff';
-  const rune = `<path d="M0 -4 V4 M0 -1 L3 -4 M0 1 L-3 4" stroke="#f0d8ff" stroke-width="1.6" fill="none" stroke-linecap="round"/>`;
-  const fly = [[36.5, 106, .25], [91, 100, .7], [70, 50, 1.15], [74, 68, 1.4]].map(([x, y, b]) => { const [px, py] = a3P(x, y, K);
-    return `<g opacity="0" style="filter:drop-shadow(0 0 3px ${V})"><g transform="translate(${px} ${py})">${rune}</g>${a3SmilT('translate', `0 0;${((px + bk[0]) / 2 - px).toFixed(0)} ${(Math.min(py, bk[1]) - 30 - py).toFixed(0)};${(bk[0] - px).toFixed(0)} ${(bk[1] - py).toFixed(0)}`, .6, b, ' calcMode="spline" keyTimes="0;.5;1" keySplines=".3 0 .7 1;.3 0 .7 1"')}${a3Smil('opacity', '0;1;1;0', .62, b, ' keyTimes="0;.1;.9;1"')}</g>`; }).join('');
-  const glow = [.25, .7, 1.15, 1.4].map(b => `<circle cx="${bk[0]}" cy="${bk[1]}" r="6" fill="${V}" opacity="0">${a3Smil('opacity', '0;.7;0', .5, b + .55)}${a3Smil('r', '6;24', .5, b + .55)}</circle>`).join('');
-  const page = (i) => { const r = n => ((Math.sin(i * 91.7 + n * 13.1) * 9187.3) % 1 + 1) % 1; const [sx, sy] = a3P(46 + r(1) * 32, 74 + r(2) * 78, K), ex = 44 + r(3) * 62, ey = 160 + r(4) * 8, mx = sx + (r(5) - .5) * 90, my = sy - 20 - r(6) * 30, b = 2.5 + i * .05;
-    return `<g opacity="0"><g><rect x="-6" y="-4.5" width="12" height="9" rx="1" fill="#f4ecd4" stroke="#8a7a5a" stroke-width=".8"/><path d="M-4 -2 H4 M-4 0 H3 M-4 2 H4" stroke="#b8a888" stroke-width=".6"/>${a3SmilT('rotate', `0;${(r(7) * 300 - 150).toFixed(0)};${(r(8) * 40 - 20).toFixed(0)}`, 1.4, b)}${a3SmilT('scale', '1 1;1 .3;1 1;1 .4;1 1', .6, b, ' additive="sum" repeatCount="2"')}</g>${a3SmilT('translate', `${sx.toFixed(0)} ${sy.toFixed(0)};${mx.toFixed(0)} ${my.toFixed(0)};${ex.toFixed(0)} ${ey.toFixed(0)}`, 1.4, b, ' keyTimes="0;.3;1" calcMode="spline" keySplines=".1 .6 .4 1;.5 0 .6 1"')}${a3Smil('opacity', '0;1', .05, b)}</g>`; };
-  const pages = [...Array(14)].map((_, i) => page(i)).join('');
-  const bookOpen = `<g transform="scale(${K})"><path d="M-22 -10 Q-11 -16 0 -10 Q11 -16 22 -10 L22 16 Q11 10 0 16 Q-11 10 -22 16Z" fill="#6a2a1a" stroke="#120e08" stroke-width="2"/><path d="M-20 -11 Q-10 -17 -1 -12 L-1 12 Q-10 7 -20 12Z" fill="#f8f0dc" stroke="#6a5a3a" stroke-width="1"/><g class="rbR"><path d="M1 -12 Q10 -17 20 -11 L20 12 Q10 7 1 12Z" fill="#f8f0dc" stroke="#6a5a3a" stroke-width="1"/>${a3SmilT('scale', '1 1;-1 1', .35, 3.3, ' additive="sum"')}</g><path d="M0 -12 V16" stroke="#120e08" stroke-width="1.4"/></g>`;
-  const bookClosed = `<g transform="scale(${K})"><path d="M-12 -12 H12 Q14 -12 14 -10 V14 Q14 16 12 16 H-12Z" fill="#8a3a2a" stroke="#120e08" stroke-width="2"/><path d="M-9 -9 H10 V13 H-9Z" fill="none" stroke="#e8c25a" stroke-width="1.2"/><path d="M0 -4 V6 M0 0 L3 -3 M0 2 L-3 5" stroke="#e8c25a" stroke-width="1.4" fill="none"/></g>`;
-  DEATH_PROPS.a3pages = {b:`<ellipse cx="75" cy="168" rx="50" ry="6" fill="#000" opacity=".35"/>`,
-    f:`<g transform="translate(${bk[0]} ${bk[1]})"><g><g>${bookOpen}${a3Smil('opacity', '1;0', .01, 3.65)}</g><g opacity="0">${bookClosed}${a3Smil('opacity', '0;1', .01, 3.65)}</g>${a3SmilT('translate', `0 0;0 -3;0 0`, 1.2, 0, ' repeatCount="3"')}</g>${a3SmilT('translate', `${bk[0]} ${bk[1]};${bk[0] - 8} ${bk[1] - 10};75 158;75 160;75 159`, .9, 3.75, ' keyTimes="0;.25;.85;.93;1" calcMode="spline" keySplines=".2 .6 .4 1;.6 0 .9 .5;.3 0 .7 1;.3 0 .7 1"')}${a3SmilT('rotate', '0;-20;80;90', .9, 3.75, ' keyTimes="0;.3;.85;1" additive="sum"')}</g>
-      ${fly}${glow}${pages}`};
-  /* Soulforger: kniet, auf den Hammer gestützt; die Glut erlischt von den Füßen aufwärts, sie wird zu Eisen; der Geister-Amboss wird echt und bleibt neben ihr */
-  const [ax, ay] = a3P(106, 124, 1.12);
-  const anvil = `<g transform="scale(1.12)"><path d="M-18 -8 H12 Q22 -8 24 -14 L16 0 H8 V6 H4 L10 14 H-10 L-4 6 H-8 V0 Q-18 0 -18 -8Z" fill="#4e565e" stroke="#16181c" stroke-width="1.8"/><path d="M-16 -7 H12" stroke="#a8b0ba" stroke-width="1.4"/><path d="M-9 13 H9" stroke="#2a2e34" stroke-width="2"/></g>`;
-  DEATH_PROPS.a3iron = {b:`<ellipse cx="75" cy="168" rx="56" ry="6" fill="#000" opacity=".38"/>`,
-    f:`<g opacity="0"><g transform="translate(${ax} ${ay})">${anvil}</g>${a3Smil('opacity', '0;1', .3, 2.9)}${a3SmilT('translate', `0 0;0 0;0 ${(168 - 14 * 1.12 - ay).toFixed(0)};0 ${(168 - 14 * 1.12 - ay - 3).toFixed(0)};0 ${(168 - 14 * 1.12 - ay).toFixed(0)}`, .75, 2.9, ' keyTimes="0;.4;.8;.9;1" calcMode="spline" keySplines="0 0 1 1;.6 0 1 .6;.3 0 .7 1;.3 0 .7 1"')}</g>
-      <g fill="#a89a8a" opacity="0">${[[ax - 26, 0], [ax + 24, 1]].map(([x, i]) => `<circle cx="${x}" cy="164" r="${7 + i * 2}"/>`).join('')}${a3Smil('opacity', '0;.55;0', .8, 3.5)}</g>
-      <g fill="#ff9a3a" opacity="0">${[[60, 0], [72, .4], [88, .8]].map(([x, b]) => `<circle cx="${x}" cy="150" r="1.4"><animate attributeName="cy" values="150;110" dur="1.4s" begin="${(1.1 + b).toFixed(1)}s" fill="freeze"/></circle>`).join('')}${a3Smil('opacity', '0;1;0', 2.2, 1.1)}</g>`};
   /* Deadeye: schießt im Fallen einen letzten Pfeil senkrecht nach oben – er landet Sekunden später neben ihr und bleibt zitternd stecken */
   const arrow = `<path d="M0 -40 V0" stroke="#d8c8a8" stroke-width="2.2"/><path d="M-4 -34 L0 -44 L4 -34Z" fill="#d7dde4" stroke="#3a3a3a" stroke-width=".6"/><path d="M-3.5 0 L0 -6 L3.5 0 M-3.5 -4 L0 -10 L3.5 -4" stroke="#c0392b" stroke-width="2" fill="none"/>`;
   DEATH_PROPS.a3arrow = {b:`<ellipse cx="80" cy="168" rx="62" ry="7" fill="#000" opacity=".35"/>`,
@@ -259,21 +162,15 @@ const a3Orb = (c) => `<circle r="9" fill="${c}" opacity=".22"/><circle r="5.8" f
       <g transform="translate(75 164)" opacity="0"><g fill="none" stroke="#8ae8ff" stroke-width="2">${[22, 15, 8].map((r, i) => `<path d="M${-r} 0 A${r} ${r * .3} 0 1 1 ${r * .7} ${r * .2}" opacity="${.9 - i * .2}"/>`).join('')}${a3SmilT('rotate', '0;-1080', 2, 1.8)}</g>${a3Smil('opacity', '0;1;1;0', 2.2, 1.7, ' keyTimes="0;.15;.8;1"')}${a3SmilT('scale', '1 1', .1, 0)}</g>
       <g opacity="0"><g transform="translate(${crP[0]} ${crP[1]})"><g><g transform="scale(1.1)">${crown}</g>${a3SmilT('rotate', '0;0;-720;-1260;-1420;-1440', 3.2, .4, ' keyTimes="0;.42;.7;.88;.96;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;.4 0 .6 1;.3 0 .7 1;.3 0 .7 1"')}${a3SmilT('scale', '1 1;1 1;1 .6;1 .45', 3.2, .4, ' keyTimes="0;.62;.8;1" additive="sum"')}</g></g>${a3Smil('opacity', '0;1', .01, 0)}${a3SmilT('translate', `0 0;0 0;0 ${(160 - crP[1]).toFixed(0)};8 ${(160 - crP[1]).toFixed(0)};-6 ${(162 - crP[1]).toFixed(0)};4 ${(163 - crP[1]).toFixed(0)};2 ${(163 - crP[1]).toFixed(0)}`, 3, 1.35, ' keyTimes="0;.18;.5;.62;.76;.9;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"')}</g>`};
 }
-/* Tod: JS-Teil (Soulforger-Eisenstatue als Kopie, SMIL der Figur anhalten) */
+/* Tod: JS-Teil (SMIL der Figur anhalten) */
 const _a3SD = syncDeath;
 syncDeath = function(u, el){
   const prev = el.dataset.death || '';
   _a3SD(u, el);
   const st = el.dataset.death || ''; if(prev === st) return;
   const sp = el.querySelector('.sprite'), svg = sp && sp.querySelector(':scope > svg'); if(!svg) return;
-  sp.querySelectorAll('.a3clone').forEach(x => x.remove());
   if(!st){ try { svg.unpauseAnimations(); } catch(e){} return; }
-  if(['a3iron', 'a3pages', 'a3cloak', 'a3split', 'a3arrow'].includes(st)){ try { svg.pauseAnimations(); svg.setCurrentTime(0); } catch(e){} }
-  if(st === 'a3iron'){
-    const c = svg.cloneNode(true); c.querySelectorAll('animate,animateTransform,set').forEach(a => a.remove());
-    c.querySelectorAll('[id]').forEach(n => { const o = n.id; n.id = o + '_ir'; c.innerHTML = c.innerHTML; });
-    const d = document.createElement('div'); d.className = 'deathprop a3clone'; d.appendChild(c); sp.appendChild(d);
-  }
+  if(['a3cloak', 'a3split', 'a3arrow'].includes(st)){ try { svg.pauseAnimations(); svg.setCurrentTime(0); } catch(e){} }
 };
 /* Pop Idol: Tod – Mic Drop, danach fällt sie selbst um */
 DEATH_STYLE.popidol = 'a3idol';

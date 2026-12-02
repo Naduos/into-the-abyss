@@ -125,15 +125,9 @@ _r("  const swap = ne => { try { AUDIO.sfx('upgraded'); } catch(e){}", "  const 
 # Upgrade-Hammer: 3 Schläge klar aufsteigend (1. tief, 2. mittel, 3. hoch) – ohne Zufallstonhöhe
 _r("      const big = o.n === 2, p = rnd(0.97, 1.03) * (1 + (o.n || 0) * 0.03);", "      const big = o.n === 2, p = [1, 1.12, 1.26][o.n || 0] || 1;")
 _r("    const c = A.ctx, cents = (Math.random() * 2 - 1) * 85, made = []", "    const c = A.ctx, cents = kind === 'hammer' ? 0 : (Math.random() * 2 - 1) * 85, made = []")
-# Elemental Mage: neues Aussehen (elemental_art.py)
-exec(open('/home/claude/ev2/elemental_art.py').read())
+# Elemental Mage: Aussehen, Ruhe-Moment und Tod kommen aus ev2/art4/elemental.js (art4.py). Hier nur elCastFx (Reaktion der Figur je Element).
 _i = s.index("SPEC_ART.elemental = `"); _j = s.index("SPEC_ART.druid = `", _i)
-s = s[:_i] + ART + s[_j:]
-# Elemental Mage: Ruhe-Moment neu (Krone lodert auf, Blitz läuft über die Robe, Frost glitzert am Saum) + Zauber-Reaktion je Element
-_i = s.index("  elemental(h){                                                       // Elemental: Feuer, Eis und Blitz fließen über der Hand zusammen")
-_j = s.index("  rift(h){", _i)
-s = s[:_i] + """  elemental(h){ elCastFx(h, 'all', true); return 'sparkle'; },             // Elemental: Krone lodert auf, Blitz zuckt über die Robe, Frost glitzert
-""" + s[_j:]
+s = s[:_i] + s[_j:]   # altes Grundmodell entfernen
 _r("const AX = {\n", """function elPart(h, sel){                                                // Teil der Figur (Krone, Saum …) relativ zur Sprite-Mitte
   const sp = AX.sp(h), el = sp && sp.querySelector(sel); if(!el) return null;
   const r = el.getBoundingClientRect(), m = AX.mid(h), k = AX.sc(h) || 1;

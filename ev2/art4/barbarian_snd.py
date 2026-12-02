@@ -1,4 +1,4 @@
-# ENTWURF Barbarian-Tod „a4barb“ (dezent, nicht eingehängt): tiefes, gepresstes Ausatmen/Grollen beim Aufflammen,
+# Barbarian-Tod „a4barb“ (dezent): tiefes, gepresstes Ausatmen/Grollen beim Aufflammen,
 # leises Glutknistern, weiches Zerbröseln zu Asche (Rauschen, das nach unten wandert), Axt-Dorn fährt dumpf in den Boden
 # (tiefer Schlag + kurzer, tiefer Stahlton), kippt bei 3,0 s um (kleiner, dumpfer Aufprall mit leisem Stahlklang), danach vereinzelt verglimmendes Knistern. Keine hohen, grellen Töne; Pegel wie a3plague.
 # Wird wie plaguedoc_snd.py mit R(alt, neu) in die hdeath-Tabelle eingesetzt.

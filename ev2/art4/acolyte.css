@@ -1,4 +1,4 @@
-/* Cthulhu's Acolyte (ENTWURF art4): Tod je Stufe (a4aco1..4) – der Körper zerfließt zu Tinte und sinkt in die Pfütze, Robe und Amulett bleiben als Requisiten liegen */
+/* Cthulhu's Acolyte: Tod je Stufe (a4aco1..4) – der Körper zerfließt zu Tinte und sinkt in die Pfütze, Robe und Amulett bleiben als Requisiten liegen */
 #playerSide .unit.player.dead[data-death^="a4aco"] .sprite>svg{animation:none;filter:none}
 #playerSide .unit.player.dead[data-death^="a4aco"] .ac4-body{transform-box:view-box;transform-origin:62px 156px;animation:a4AcoMelt 1.15s forwards}
 #playerSide .unit.player.dead[data-death^="a4aco"] .ac4-amu{animation:a4AcoOff .01s .3s forwards}

@@ -1,0 +1,90 @@
+# Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Cthulhu's Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental Mage (ev2/art4/).
+# Läuft als letzter Schritt in post29.py, arbeitet auf s (ganze game.html).
+# 1) Alte Modelle, Partikel (ART_ANIM), Tode (DEATH_STYLE/DEATH_PROPS + CSS) und die Thief-Goldaura dieser Klassen werden entfernt
+#    ("Ersetzen heißt löschen"). Alte Ruhe-Momente/Todesklänge sind direkt in idle.py, fx4.py, art3/* gestrichen.
+# 2) Die neuen Figuren (JS + CSS) kommen ans Ende des Hauptskripts, die Todesklänge (*_snd.py) in die hdeath-Tabelle.
+import re as _re
+_A4 = '/home/claude/ev2/art4/'
+_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental']
+
+def _a4rm(old, new=''):
+    global s
+    n = s.count(old)
+    if n != 1: raise SystemExit('art4: %dx gefunden: %r' % (n, old[:90]))
+    s = s.replace(old, new, 1)
+
+def _a4cut(start, end, keep_end=False):
+    global s
+    if s.count(start) != 1: raise SystemExit('art4: Start %dx: %r' % (s.count(start), start[:90]))
+    i = s.index(start); j = s.index(end, i + len(start))
+    s = s[:i] + s[j + (0 if keep_end else len(end)):]
+
+def _a4line(pat, what):                       # genau eine ganze Zeile (Regex ab Zeilenanfang) entfernen
+    global s
+    n = len(_re.findall(pat, s, _re.M))
+    if n != 1: raise SystemExit('art4: %s %dx' % (what, n))
+    s = _re.sub(pat, '', s, count=1, flags=_re.M)
+
+# ---------- alte Modelle ----------
+_a4cut('gladiator:`<svg width="150" height="176" viewBox="-6 -4 150 176">', '</svg>`,\n')
+_a4cut('thief:`<svg width="124" height="164" viewBox="0 0 124 164">', '</svg>`,\n')
+_a4cut('/* ---------- Soulbinder-Modelle ---------- */\nconst soulArt = o =>', 'SVG.soulbinder = SPEC_ART.chainweaver;\n')   # Chainweaver, Runebinder, Soulforger
+_a4cut('function acolyteArt(st){', "for(let i = 0; i <= 4; i++) SPEC_ART['acolyte_' + i] = acolyteArt(i);\n")
+_a4rm('SPEC_ART.acolyte = SPEC_ART.acolyte_0;\nSPEC_ART.dreamweaver = `', 'SPEC_ART.dreamweaver = `')
+_a4cut('SPEC_ART.dreamweaver = `<svg', 'SPEC_ART.tidecaller = `', keep_end=True)
+_a4rm('SVG.eldritch = SPEC_ART.acolyte_2;\n\n/* ================== Gegner', '\n/* ================== Gegner')
+_a4rm('SVG.ranger = SPEC_ART.deadeye; SVG.brawler = SPEC_ART.knockout; SVG.soulbinder = SPEC_ART.chainweaver; SPEC_ART.acolyte = SPEC_ART.acolyte_0; SVG.eldritch = SPEC_ART.acolyte_2;\nSVG.knight = SPEC_ART.templar; SVG.mage = SPEC_ART.elemental;',
+      'SVG.ranger = SPEC_ART.deadeye; SVG.brawler = SPEC_ART.knockout;\nSVG.knight = SPEC_ART.templar;')
+_a4rm('SVG.mage = SPEC_ART.elemental;\n/* ---------- Todesanimationen ---------- */')
+# Partikel der alten Modelle
+for _k in ['gladiator', 'barbarian', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'acolyte_0', 'acolyte_1', 'acolyte_2', 'acolyte_3', 'acolyte_4', 'dreamweaver']:
+    _a4line(r'^  ' + _k + r':\s+(?:moteFx|orbitFx)\(.*\n', 'ART_ANIM.' + _k)
+
+# ---------- alte Tode ----------
+_a4rm(" barbarian:'heavy', gladiator:'shield',\n  thief:'coins',", "\n ")
+_a4rm(" rift:'rift', chainweaver:'chains', runebinder:'runes', soulforger:'anvil', acolyte:'ooze', dreamweaver:'sleep', tidecaller:'puddle'};",
+      " rift:'rift', tidecaller:'puddle'};")
+for _k in ['heavy', 'shield', 'anvil', 'ash', 'iceblock', 'scorch', 'coins', 'chains', 'runes', 'ooze', 'sleep']:
+    _m = _re.search(r'^  ' + _k + r': \{b:.*?\},\n(?=  [a-z0-9]+: \{|\};)', s, _re.M | _re.S)
+    if not _m: raise SystemExit('art4: DEATH_PROPS.' + _k)
+    s = s[:_m.start()] + s[_m.end():]
+_a4rm("Object.assign(DEATH_STYLE, {elemental:'pyre', druid:'bloom',", "Object.assign(DEATH_STYLE, {druid:'bloom',")
+_a4cut('DEATH_PROPS.pyre = {', 'DEATH_PROPS.bloom = {', keep_end=True)
+for _l in ['#playerSide .unit.player.dead[data-death="sleep"] .sprite>svg{animation-duration:2.2s;animation-timing-function:ease-in-out}\n',
+           '#playerSide .unit.player.dead[data-death="ash"] .sprite>svg{animation:dAsh 1.8s ease-in forwards}\n',
+           '#playerSide .unit.player.dead[data-death="iceblock"] .sprite>svg{animation:dFreeze .8s ease-out forwards}\n',
+           '#playerSide .unit.player.dead[data-death="ooze"] .sprite>svg{animation:dMelt 1.8s ease-in forwards}\n',
+           '#playerSide .unit.player.dead[data-death="pyre"] .sprite>svg{animation:dAsh 1.9s ease-in forwards}\n',
+           '#playerSide .unit.player.dead[data-death="pyre"] .deathprop{animation-delay:0s;animation-duration:.2s}\n']:
+    _a4rm(_l)
+_a4rm(',#playerSide .unit.player.dead[data-death="chains"] .sprite>svg{animation:dKneel', '{animation:dKneel')
+_a4rm('#playerSide .unit.player.dead[data-death="iceblock"] .deathprop,#playerSide .unit.player.dead[data-death="stool"] .deathprop.dp-f{animation-delay:.2s}',
+      '#playerSide .unit.player.dead[data-death="stool"] .deathprop.dp-f{animation-delay:.2s}')
+_n = len(_re.findall(r'^[^\n]*data-death="heavy"[^\n]*\n', s, _re.M))   # alle CSS-Zeilen des alten Barbaren-Tods
+if not _n: raise SystemExit('art4: heavy-CSS')
+s = _re.sub(r'^[^\n]*data-death="heavy"[^\n]*\n', '', s, flags=_re.M)
+for _kf in ['dAsh', 'dFreeze', 'dMelt', 'dHeavy']:                 # Keyframes nur der entfernten Tode
+    if len(_re.findall(r'animation[^;{}]*\b' + _kf + r'\b', s)) == 0:
+        _a4line(r'^@keyframes ' + _kf + r'\{.*\n', '@keyframes ' + _kf)
+    else: print('art4: %s noch benutzt, bleibt' % _kf)
+
+# ---------- Thief: alte Gold-Aura (CSS-Münzen + Goldsack) ----------
+_a4cut('const GOLD_SACK = big =>', '\nfunction greedHud(u)', keep_end=True)
+_a4rm('function greedHud(u){ if(PREVIEW || !u || !u.el) return;               // Thief: goldene Münze mit dem Greed-Bonus pro Treffer\n  goldFx(u);\n',
+      'function greedHud(u){ if(PREVIEW || !u || !u.el) return;               // Thief: goldene Münze mit dem Greed-Bonus pro Treffer\n')
+_m = _re.search(r'/\* Thief: Gold-Aura \(alle 100 Gold[^\n]*\n\.sprite\{isolation:isolate\}\n[\s\S]*?\n@keyframes gorbB\{[^\n]*\n', s)
+if not _m or _m.group(0).count('\n') > 16: raise SystemExit('art4: Gold-Aura-CSS')
+s = s[:_m.start()] + '.sprite{isolation:isolate}\n' + s[_m.end():]
+
+# ---------- neue Figuren ----------
+_js = '\n'.join(open(_A4 + k + '.js').read() for k in _A4_SPECS)
+_js += """
+/* Klassen-Avatare (Fallback = erste Subklasse) mit den neuen Figuren auffrischen */
+try { for(const cls in SPECS){ const sp = (SPECS[cls] || [])[0], a = sp && (SPEC_ART[sp.id === 'acolyte' ? 'acolyte_0' : sp.id]); if(a && _A4_SPECS_SET.has(sp.id)) SVG[cls] = a; } } catch(e){}
+"""
+_js = "const _A4_SPECS_SET = new Set(%r);\n" % _A4_SPECS + _js
+_scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
+s = s[:_scr.end(1)] + '\n/* === ART4 (02.12.): neue Avatare === */\n' + _js + '\n' + s[_scr.end(1):]
+s = s.replace('</head>', '<style>' + '\n'.join(open(_A4 + k + '.css').read() for k in _A4_SPECS) + '</style></head>', 1)
+for _k in _A4_SPECS: exec(open(_A4 + _k + '_snd.py').read())
+print('art4 ok')

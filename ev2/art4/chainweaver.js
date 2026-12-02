@@ -1,7 +1,7 @@
-/* === ART4-Entwurf Chainweaver: Design wie bisher (weißes Haar mit Kettenreif, dunkler Anzug, Ketten über Kreuz und um die Arme,
+/* === Chainweaver: Design wie bisher (weißes Haar mit Kettenreif, dunkler Anzug, Ketten über Kreuz und um die Arme,
        Türkis- und Pinkkugel an Ketten), Stil an Plaguedoctor/Nightblade angeglichen (dunkle Kontur, Verläufe, dezente Glanzlichter).
        Ruhe-Moment: beide Kugeln schwingen einmal im Kreis um die Hände. Tod: Ketten glühen auf, ihr Körper verweht als türkiser Nebel,
-       die leeren Ketten fallen zu einem Haufen, die Kugeln plumpsen hinterher und rollen aus. (NUR ENTWURF, nicht eingehängt) === */
+       die leeren Ketten fallen zu einem Haufen, die Kugeln plumpsen hinterher und rollen aus. === */
 const CW4 = (() => {
   const OL = '#071212', C = '#b8ece6', T = '#5ff0e0', PK = '#ff6ad0';
   const P = (d, fill, sw = 2, x = '') => `<path d="${d}" fill="${fill}" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round"${x}/>`;

@@ -1,4 +1,4 @@
-/* ART4-Entwurf Chainweaver: Tod a4chain – Ketten glühen auf, Körper verweht als türkiser Nebel; Ketten und Kugeln sind danach Requisiten */
+/* Chainweaver: Tod a4chain – Ketten glühen auf, Körper verweht als türkiser Nebel; Ketten und Kugeln sind danach Requisiten */
 #playerSide .unit.player.dead[data-death="a4chain"] .deathprop{animation:none}
 #playerSide .unit.player.dead[data-death="a4chain"] .sprite>svg{animation:none;filter:none}
 #playerSide .unit.player.dead[data-death="a4chain"] .cw-body{transform-box:view-box;transform-origin:62px 150px;animation:a4CwFade 1.4s forwards}

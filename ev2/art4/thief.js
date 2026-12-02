@@ -1,4 +1,4 @@
-/* === Thief (Rogue, intern thief) – ENTWURF 02.12., nicht eingehängt ===
+/* === Thief (Rogue, intern thief) ===
    Kapuzendieb: dunkelbrauner, zerrissener Mantel, Stoffmaske über Nase/Mund (nur die Augen sichtbar), großer geflickter Beutesack über der rechten Schulter,
    kleine Messinglaterne am Gürtel, Münze in der linken Hand.
    Gold-Aura: je 50 Gold des Helden (h.gold) kreist eine Münze mehr um die Hüfte (max. 10 bei 500 Gold, passend zum Passiv „Greed“).
@@ -107,7 +107,6 @@ const body = `${shadow(38)}<g class="th-orbB"></g>
 <g class="th-body"><g class="th-fig">${sack}${coatB}${legs}${torso}${coatF}${lantern}${armL}${cape}${head}${armR}${neck}</g></g>
 <g class="th-orbF" clip-path="url(#thOrbF)"></g>`;
 SPEC_ART.thief = sv(body, defs); try { SPEC_ART_BASE.thief = SPEC_ART.thief; } catch(e){}
-try { ART_ANIM.thief = ''; } catch(e){}
 
 /* ---- Gold-Aura: Münzen nach Gold des Helden (1 je 50 Gold, max 10 bei 500) ---- */
 const TH_ORB = {cx:62, cy:108, rx:47, ry:8.5, dur:7};
@@ -125,8 +124,6 @@ function thSyncCoins(h){
   B.innerHTML = s; F.innerHTML = s; F.style.opacity = B.style.opacity = '';
   if(n){ const a = [{opacity:0}, {opacity:1}]; B.animate(a, 500); F.animate(a, 500); }
 }
-/* alte Gold-Aura (große leuchtende CSS-Münzen + Goldsack am Boden) entfällt: das Modell zeigt das Gold selbst */
-try { goldFx = function(u){ const fx = u && u.el && u.el.querySelector('.sprite .goldfx'); if(fx) fx.remove(); }; } catch(e){}
 window.thSyncCoins = thSyncCoins; window.thTier = thTier;
 try { const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(u && u.spec === 'thief') thSyncCoins(u); } catch(e){} return r; }; } catch(e){}
 setInterval(() => { try { if(S && S.heroes) Object.values(S.heroes).forEach(h => h && h.spec === 'thief' && thSyncCoins(h)); } catch(e){} }, 400);

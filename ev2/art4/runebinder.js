@@ -1,8 +1,8 @@
-/* === ART4-Entwurf Runebinder: Design wie bisher (Gelehrter mit violettem Hut, runder Brille, Bart, violetter Mantel mit Goldsaum,
+/* === Runebinder: Design wie bisher (Gelehrter mit violettem Hut, runder Brille, Bart, violetter Mantel mit Goldsaum,
        Schreibfeder, schwebendes rotes Runenbuch, Runen-Tattoos), Stil an Plaguedoctor/Nightblade angeglichen.
        Ruhe-Moment: schreibt mit der Feder eine Rune in die Luft, sie fliegt ins Buch, das Buch blättert und leuchtet auf.
        Tod: Runen lösen sich vom Körper, der Körper zerfällt in violette Glyphen, die ins Buch gesogen werden; das Buch klappt zu
-       und fällt, Brille und Feder bleiben daneben liegen. (NUR ENTWURF, nicht eingehängt) === */
+       und fällt, Brille und Feder bleiben daneben liegen. === */
 const RB4 = (() => {
   const OL = '#0c0814', V = '#c08aff', VL = '#e8d0ff', GOLD = '#e8c25a';
   const P = (d, fill, sw = 2, x = '') => `<path d="${d}" fill="${fill}" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round"${x}/>`;

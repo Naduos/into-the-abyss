@@ -1,4 +1,4 @@
-/* === Cthulhu's Acolyte – ENTWURF art4 (noch nirgends eingehängt) ===
+/* === Cthulhu's Acolyte ===
    Zerlumpte violett-braune Kapuzenrobe, Gürtel mit Anhängern, Pentagramm-Amulett. 4 Verwandlungsstufen (Aussehen = TIER[corruptStage]):
    1 Mensch mit Kapuze, 2 Gesichts- und Fingertentakel, 3 Tentakelhände + Rückententakel, 4 Tentakelkopf, große Tentakelarme.
    Ruhe-Moment je Stufe, Tod: Körper zerfließt zu Tinte, Robe und Amulett bleiben liegen. */

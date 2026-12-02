@@ -20,7 +20,7 @@ rep(".unit.enemy:has(.s-frozen) .sprite{filter:hue-rotate(160deg) saturate(.6) b
 
 # ---------- Paladin-Ruhe-Moment: kurzer Lichtkegel, Strahlenkranz an der Klinge, fallende Lichtfunken (alles hinter dem HUD)
 i = s.index("    let tx = 22, ty = -100, by = 0;\n    if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); tx = ((102 - vb.x)")
-j = s.index("    return null; },\n  barbarian(h){", i)
+j = s.index("    return null; },\n  deadeye(h){", i)
 s = s[:i] + r"""    let tx = 22, ty = -100;
     if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); tx = ((102 - vb.x) / vb.width - .5) * b.w; ty = ((-14 - vb.y) / vb.height - .5) * b.h; }
     const shaft = AX.put(h, `<i style="position:absolute;left:-17px;bottom:-6px;width:34px;height:92px;border-radius:17px 17px 6px 6px;background:linear-gradient(rgba(255,240,200,0),rgba(255,232,170,.3) 50%,rgba(255,248,222,.7));filter:blur(3px);transform-origin:50% 100%"></i>`, {dx:tx, dy:ty + 8, z:24});

@@ -1,4 +1,4 @@
-/* Thief (Entwurf 02.12.): Atmen, Saum weht, Laterne pendelt, Sack wippt mit; Tod: versinkt als Schatten, Laterne und Sack fallen, Münzen rollen heraus */
+/* Thief: Atmen, Saum weht, Laterne pendelt, Sack wippt mit; Tod: versinkt als Schatten, Laterne und Sack fallen, Münzen rollen heraus */
 .th-coatB{transform-box:view-box;transform-origin:62px 84px;animation:a3ThHem 3.6s ease-in-out infinite}
 .th-coatF{transform-box:view-box;transform-origin:62px 86px;animation:a3ThHem2 3.6s ease-in-out -.7s infinite}
 .th-torso{transform-box:view-box;transform-origin:62px 120px;animation:a3ThBreathT 3.4s ease-in-out infinite}

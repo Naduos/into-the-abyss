@@ -1,4 +1,4 @@
-/* ENTWURF v2 B Elemental Mage: Dauer-Animationen (dezent) + Tod „a5elemB“ */
+/* Elemental Mage: Dauer-Animationen (dezent) + Tod „a5elemB“ */
 .e5b-t{transform-box:fill-box;transform-origin:50% 100%;animation:a5bFl 1.4s ease-in-out infinite}
 .e5b-t2,.e5b-t5{animation-duration:1.1s;animation-delay:-.4s}.e5b-t3,.e5b-t6{animation-duration:1.6s;animation-delay:-.8s}.e5b-t7{animation-duration:1.25s;animation-delay:-.2s}
 @keyframes a5bFl{0%,100%{transform:none}33%{transform:scale(.94,1.08) skewX(-2deg)}66%{transform:scale(1.04,.93) skewX(2deg)}}

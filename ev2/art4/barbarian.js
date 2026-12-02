@@ -1,6 +1,6 @@
-/* === Barbarian (ENTWURF art4): behutsamer Stil-Angleich an Plaguedoctor/Nightblade (dunkle Kontur, Verläufe, weiche Schatten, Glanz sehr dezent),
+/* === Barbarian: behutsamer Stil-Angleich an Plaguedoctor/Nightblade (dunkle Kontur, Verläufe, weiche Schatten, Glanz sehr dezent),
    Ruhe-Moment (tief einatmen, ausatmen, Axt fester packen), Tod „a4barb“ (Wut verglüht, Körper zerfällt zu Asche, Axt bleibt im Boden stecken).
-   Grunddesign, Wutstufen (barbarian_1..3) und Axt bleiben; alle Stufen laufen durch dieselbe Nachbearbeitung. Noch NICHT eingehängt. === */
+   Grunddesign, Wutstufen (barbarian_1..3) und Axt bleiben; alle Stufen laufen durch dieselbe Nachbearbeitung. === */
 (() => {
 const OL = '#26120a';                                   // dunkle Kontur (braun-schwarz, wie Plaguedoctor/Nightblade)
 const lgd = (id, stops, x2 = .8, y2 = 1, x1 = .2) => `<linearGradient id="${id}" x1="${x1}" y1="0" x2="${x2}" y2="${y2}">${stops.map(([o, c]) => `<stop offset="${o}" stop-color="${c}"/>`).join('')}</linearGradient>`;

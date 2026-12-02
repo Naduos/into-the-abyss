@@ -1,4 +1,4 @@
-# Thief-Tod (Entwurf, dezent): Ausatmen/Stoffrascheln, Sack schlägt dumpf auf (0,75 s), Laterne klirrt leise und verzischt (0,9 s),
+# Thief-Tod (dezent): Ausatmen/Stoffrascheln, Sack schlägt dumpf auf (0,75 s), Laterne klirrt leise und verzischt (0,9 s),
 # Münzen klimpern aus dem Sack (ab 1,25 s, tiefe Glöckchen 1,0–1,4 kHz, sehr leise, ohne grelle Höhen), dunkles Schattenrauschen sinkt ab
 R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a3thief:() => { { const n = noiseSrc(c, t, t + 0.6), x = lp(c, 800), e = gainEnv(c, t, 0.1, 0.04, 0.15, 0.3); n.connect(x); x.connect(e); e.connect(g.sfx); }
           thud(t + 0.75, 0.22); { const n = noiseSrc(c, t + 0.75, t + 1.05), x = lp(c, 500), e = decayEnv(c, t + 0.75, 0.005, 0.06, 0.25); n.connect(x); x.connect(e); e.connect(g.sfx); }

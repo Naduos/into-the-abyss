@@ -1,4 +1,4 @@
-/* ART4-Entwurf Runebinder: Tod a4rune – Tattoos glühen auf, Körper zerfällt in Glyphen (violett, von unten nach oben), Buch/Brille/Feder werden Requisiten */
+/* Runebinder: Tod a4rune – Tattoos glühen auf, Körper zerfällt in Glyphen (violett, von unten nach oben), Buch/Brille/Feder werden Requisiten */
 #playerSide .unit.player.dead[data-death="a4rune"] .deathprop{animation:none}
 #playerSide .unit.player.dead[data-death="a4rune"] .sprite>svg{animation:none;filter:none}
 #playerSide .unit.player.dead[data-death="a4rune"] .rb-book,#playerSide .unit.player.dead[data-death="a4rune"] .a3-tmp{display:none}

@@ -1,4 +1,4 @@
-/* ART4-Entwurf Soulforger: Tod a4forge – Körper verglüht zu Asche, Hammer und Amboss übernehmen die Requisiten */
+/* Soulforger: Tod a4forge – Körper verglüht zu Asche, Hammer und Amboss übernehmen die Requisiten */
 #playerSide .unit.player.dead[data-death="a4forge"] .deathprop{animation:none}
 #playerSide .unit.player.dead[data-death="a4forge"] .sprite>svg{animation:none;filter:none}
 #playerSide .unit.player.dead[data-death="a4forge"] .sf-body{transform-box:view-box;transform-origin:62px 156px;animation:a4SfBurn 1.5s .1s forwards}

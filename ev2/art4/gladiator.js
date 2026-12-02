@@ -1,4 +1,4 @@
-/* === Gladiator (intern gladiator), ENTWURF 02.12. – noch nicht in Build-Hooks eingehängt ===
+/* === Gladiator (intern gladiator) ===
        Arena-Gladiator nach Nutzervorlage: korinthischer Bronzehelm mit rotem Rosshaarkamm, dunkle Bronzerüstung (Muskelpanzer, geschichtete
        Schulterplatten, Beinschienen), roter zerfetzter Lendenschurz und Umhang, großes, dickes Rundschild (rechts, zum Gegner) und Dreizack (links).
        Idle (Atmen, Kamm und Umhang wehen), Ruhe-Moment (Dreizack anheben und auf den Boden stoßen, Staub, Schild hochrücken, Kamm schwingt),
@@ -115,7 +115,6 @@ const head = `<g class="gl-headw"><g class="gl-head">${plume}${helm}</g></g>`;
 
 const body = `${shadow(42)}<g class="gl-body">${capeB}${tri}${legs}${torso}${shR}${armL}${head}${shield}</g>`;
 SPEC_ART.gladiator = sv(body, defs, 1.06); try { SPEC_ART_BASE.gladiator = SPEC_ART.gladiator; } catch(e){}
-try { ART_ANIM.gladiator = ''; } catch(e){}
 })();
 
 /* ---------- Ruhe-Moment: hebt den Dreizack an und stößt den Schaft auf den Boden (Sandstaub), rückt das Schild hoch, der Helmkamm schwingt nach ---------- */

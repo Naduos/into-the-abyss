@@ -1,4 +1,4 @@
-# ENTWURF Acolyte-Tod je Stufe (a4aco1..4), dezent und tief: nasses Zerfließen, Blubbern, Stoff sackt weich, Amulett klickt leise, Nachklang je Stufe
+# Acolyte-Tod je Stufe (a4aco1..4), dezent und tief: nasses Zerfließen, Blubbern, Stoff sackt weich, Amulett klickt leise, Nachklang je Stufe
 # 1 menschlich: leiser Seufzer (gefiltertes Rauschen), kein Grollen, Blasen
 # 2 dazu zwei kleine nasse Schnalzer (Fingertentakel)
 # 3 tieferes Blubbern, zwei schleimige Wischer (Tentakel tauchen auf/ab)

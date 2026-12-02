@@ -1,4 +1,4 @@
-# ENTWURF Chainweaver-Tod a4chain (dezent): Ketten spannen sich (kurzes Rasseln), Nebel weht, Ketten fallen klirrend auf einen Haufen, zwei Kugeln plumpsen und rollen
+# Chainweaver-Tod a4chain (dezent): Ketten spannen sich (kurzes Rasseln), Nebel weht, Ketten fallen klirrend auf einen Haufen, zwei Kugeln plumpsen und rollen
 R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a4chain:() => { const nz = (tt, f, q, d, a) => { const n = noiseSrc(c, tt, tt + d + 0.05), x = bp(c, f, q), e = decayEnv(c, tt, 0.003, a, d); n.connect(x); x.connect(e); e.connect(g.sfx); };
           for(let i = 0; i < 5; i++) nz(t + 0.05 + i * 0.05, 1300 + rnd(0, 300), 3, 0.04, 0.022);
           { const n = noiseSrc(c, t + 0.55, t + 1.6), x = lp(c, 500), e = gainEnv(c, t + 0.55, 0.3, 0.04, 0.3, 0.45); x.frequency.setValueAtTime(400, t + 0.55); x.frequency.exponentialRampToValueAtTime(1100, t + 1.1); n.connect(x); x.connect(e); e.connect(g.sfx); e.connect(g.sfxRev); }

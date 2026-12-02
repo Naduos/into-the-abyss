@@ -1,7 +1,7 @@
 # 29.11.: Barbar neu – Doppelaxt nach Nutzer-Vorlage (zwei sichelförmige, gravierte Stahlklingen, Dorn oben,
 # lange dunkle Lederwicklung mit Stahlringen, Dorn-Knauf). Avatar, Avatar-Animation (Blut tropft von der Klinge,
-# Glanz läuft alle 7 s über die Klingen), Ruhe-Moment (wirbelt die Axt einmal um die Hand), Angriff (Überkopf-Hieb
-# mit Bogen-Spur, Klinge gräbt sich ein), Tod (Axt fliegt aus der Hand, dreht sich und bleibt im Boden stecken).
+# Glanz läuft alle 7 s über die Klingen), Angriff (Überkopf-Hieb
+# mit Bogen-Spur, Klinge gräbt sich ein). Ruhe-Moment und Tod: art4/barbarian.js.
 # Zusätzlich: Krit/Assassinate-Wackeln + Hit-Stop höchstens 1× pro 0,6 s, weitere Krits nur große Zahl.
 import re
 
@@ -82,41 +82,6 @@ if "o.origin" not in s:
     i = s.index('  icon(t, html, kf, dur, o = {}){ return AX.go(AX.put(t, html, o), kf, dur, o); },')
     s = s.replace('  icon(t, html, kf, dur, o = {}){ return AX.go(AX.put(t, html, o), kf, dur, o); },',
                   '  icon(t, html, kf, dur, o = {}){ const e = AX.put(t, html, o); if(o.origin) e.style.transformOrigin = o.origin; return AX.go(e, kf, dur, o); },', 1)
-
-# ---- Ruhe-Moment: wirbelt die Axt einmal um die Hand, danach Glanz an den Klingen
-old = re.search(r"  barbarian\(h\)\{ .*?return null; \},\n", s, re.S)
-assert old
-NEW = r"""  barbarian(h){                                                       // Barbar: wirbelt die Doppelaxt einmal um die Hand, Klingen blitzen auf
-    const sp = AX.sp(h), svg = sp && sp.querySelector('svg'), g = svg && svg.querySelector('g.idl-axe');
-    if(g){ g.style.transformBox = 'view-box'; g.style.transformOrigin = '102px 101px';
-      g.animate([{transform:'translateY(0) rotate(0deg)'}, {transform:'translateY(-5px) rotate(-22deg)', offset:.22, easing:'cubic-bezier(.5,0,.6,1)'},
-        {transform:'translateY(-7px) rotate(348deg)', offset:.62, easing:'ease-out'}, {transform:'translateY(-2px) rotate(366deg)', offset:.74}, {transform:'translateY(0) rotate(360deg)'}], {duration:1700}); }
-    if(sp) sp.animate([{transform:'rotate(0)'}, {transform:'rotate(-1.5deg)', offset:.22}, {transform:'rotate(1.5deg)', offset:.6}, {transform:'rotate(0)'}], {duration:1700, composite:'add'});
-    let dx = 34, dy = -64;
-    if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); dx = ((118 - vb.x) / vb.width - .5) * b.w; dy = ((24 - vb.y) / vb.height - .5) * b.h; if(sp.closest('.flip') || getComputedStyle(svg).transform.includes('-1')) dx = -dx; }
-    AX.sparks(h, ['#ffffff', '#dfe6ee', '#c7ced7'], 4, {dx, dy, dist:16, sz:5, shape:'glint', delay:1250, dur:520}); return null; },
-"""
-s = s[:old.start()] + NEW + s[old.end():]
-
-# ---- Tod: Axt fliegt aus der Hand, dreht sich und bleibt neben ihm im Boden stecken
-DAX = ('<clipPath id="bxDie"><rect x="-40" y="-60" width="240" height="222"/></clipPath><g><g clip-path="url(#bxDie)"><g opacity="0"><animate attributeName="opacity" values="0;1" dur=".01s" begin=".18s" fill="freeze"/>'
-       '<animateTransform attributeName="transform" type="translate" values="112 40;118 -8;124 4;128 84;130 150" keyTimes="0;.25;.5;.8;1" calcMode="spline" keySplines=".3 .6 .6 1;.4 0 .6 1;.6 0 1 1;.5 0 1 1" dur=".9s" begin=".18s" fill="freeze"/>'
-       '<g><animateTransform attributeName="transform" type="rotate" values="12;-150;-330;-500;-530;-524;-530" keyTimes="0;.3;.6;.8;.9;.95;1" dur="1.25s" begin=".18s" fill="freeze"/>'
-       '<g transform="scale(.62)">' + axe(haft=178) + '</g></g></g></g>'
-       '<g opacity="0" fill="#7a6248"><animate attributeName="opacity" values="0;.75;0" dur="1s" begin="1.06s" fill="freeze"/>'
-       + ''.join(f'<circle cx="{x}" cy="{y}" r="{r}"><animate attributeName="r" values="{r*.3};{r}" dur="1s" begin="1.06s" fill="freeze"/></circle>' for x, y, r in [(116, 156, 7), (130, 152, 9), (144, 156, 6), (124, 160, 5)]) +
-       '</g><path d="M118 160 l-6 4 M132 160 l2 6 M142 159 l6 3" stroke="#3a2a1a" stroke-width="2" opacity="0"><animate attributeName="opacity" values="0;1" dur=".1s" begin="1.06s" fill="freeze"/></path></g>')
-old = re.search(r'  heavy: \{b:`<ellipse cx="75" cy="168" rx="66" ry="8" fill="#000" opacity=".4"/><g transform="translate\(18 120\) rotate\(-24\)">.*?</g>`,\n    f:`.*?`\},\n', s, re.S)
-assert old
-s = s[:old.start()] + ('  heavy: {b:`<ellipse cx="75" cy="168" rx="66" ry="8" fill="#000" opacity=".4"/>' + DAX + '`,\n    f:`' +
-     '<g fill="#a89070" opacity="0">${[60, 90, 120].map((x, i) => `<circle cx="${x}" cy="160" r="${6 + i % 2 * 3}"/>`).join(\'\')}<animate attributeName="opacity" values="0;.6;0" dur="1.2s" begin=".6s" fill="freeze"/></g>`},\n') + s[old.end():]
-# In-Hand-Axt beim Tod sofort weg (sie fliegt als eigenes Teil davon), Deathprop ohne Einblend-Verzögerung
-s = s.replace('#playerSide .unit.player.dead[data-death="heavy"] .sprite>svg{animation-name:dHeavy;animation-duration:1s}',
-              '#playerSide .unit.player.dead[data-death="heavy"] .sprite>svg{animation-name:dHeavy;animation-duration:1s}\n#playerSide .unit.player.dead[data-death="heavy"] .sprite>svg .idl-axe{visibility:hidden}\n#playerSide .unit.player.dead[data-death="heavy"] .deathprop{animation-delay:0s;animation-duration:.05s}', 1)
-assert '.sprite>svg .idl-axe{visibility:hidden}' in s
-# Tod-Klang: schwerer Fall, dann dumpfes Einschlagen der Axt (kein heller Ring)
-rep("        heavy:() => { thud(t, 0.6); thud(t + 0.3, 0.35); ring(t + 0.32, [600, 1500], 0.06, 0.3); },",
-    "        heavy:() => { thud(t, 0.6); thud(t + 0.3, 0.35); thud(t + 1.06, 0.4); ring(t + 1.07, [240, 560], 0.05, 0.22); },")
 
 # ---- Krit/Assassinate: Wackeln + Hit-Stop höchstens 1× pro 0,6 s, weitere nur große Zahl
 rep("  u._bigHit = performance.now(); u._bigA = assn;\n",

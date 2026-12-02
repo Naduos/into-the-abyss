@@ -1,4 +1,4 @@
-/* === ENTWURF v2 B (nicht eingehängt): Elemental Mage (intern elemental) – Sturmkönig mit Königsmantel und Eisstab ===
+/* === Elemental Mage (intern elemental) – Sturmkönig mit Königsmantel und Eisstab ===
    Robe links Gold/Blitz, rechts Eis, klare Mittelnaht; große Flammenkrone; linke Hand hebt einen Blitz, rechte Hand hält einen Eisstab, in dessen Kopf eine Flamme brennt.
    Alte Klassen el-crown / el-crown-fl / el-bolt / el-robe / el-frost / el-pauldron bleiben, damit elCastFx greift. Braucht A3 (art3/lib.js) und a3*-Helfer (art3/anim.js). */
 const E5B = (() => {

@@ -1,4 +1,4 @@
-/* === Dreamweaver (intern dreamweaver), ENTWURF 02.12.: alte Traumweberin, schwebt über Reverie-Rauch, spinnt goldene Traumfäden mit Runen zwischen den Händen.
+/* === Dreamweaver (intern dreamweaver): alte Traumweberin, schwebt über Reverie-Rauch, spinnt goldene Traumfäden mit Runen zwischen den Händen.
    Ruhe-Moment: Faden spannt sich, drei Runen gleiten daran entlang. Tod: Faden reißt, sie löst sich von unten nach oben in Fäden auf, Stirnreif und Traumfänger fallen zu Boden.
    Braucht A3 (art3/lib.js) und a3-Helfer (art3/anim.js). Noch NICHT im Build eingehängt. === */
 const DWM = (() => {

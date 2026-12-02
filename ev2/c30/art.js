@@ -343,10 +343,6 @@ function c3StatusSync(u){
 { const _cd = c3ChainDraw; c3ChainDraw = function(){ const r = _cd.apply(this, arguments); try { if(!PREVIEW && !S._c3sy){ S._c3sy = true; (S.enemies || []).forEach(e => { if(e.el && !e.dead) updateUnit(e); }); S._c3sy = false; } } catch(e){ S._c3sy = false; } return r; }; }
 
 function c3SummonerOf(u){ if(!u || !u.minion) return null; const own = (S.enemies || []).find(o => o.id === u.summoner && !o.dead); if(own) return own; return (S.enemies || []).find(o => !o.dead && o !== u && o.passive && o.passive.summoner) || null; }
-/* Gladiator: Schildarm sichtbar (Arm von der Schulter hinter den Schild) */
-{ const ARM = '<path d="M52 66 Q39 72 36 89" stroke="#6b3e22" stroke-width="12.6" fill="none" stroke-linecap="round"/><path d="M52 66 Q39 72 36 89" stroke="#d29b72" stroke-width="10" fill="none" stroke-linecap="round"/><path d="M47 69 Q41 73 39 80" stroke="#e8b892" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/>';
-  const fix = s => typeof s === 'string' && !s.includes('M52 66 Q39 72') ? s.replace('<ellipse cx="70" cy="164" rx="48" ry="7" fill="#000" opacity=".4"/>', m => m + ARM) : s;
-  try { SPEC_ART.gladiator = fix(SPEC_ART.gladiator); if(typeof SPEC_ART_BASE !== 'undefined') SPEC_ART_BASE.gladiator = fix(SPEC_ART_BASE.gladiator); } catch(e){} }
 /* Next Attack beim Gladiator: Dreizack statt Axt */
 SVG.krnextGlIcon = KRI('<path d="M20 36 V12" stroke="#7a5428" stroke-width="3.2" stroke-linecap="round"/><path d="M11 6 V14 Q11 18 20 18 Q29 18 29 14 V6 M20 3 V18" stroke="#d8dee8" stroke-width="2.8" fill="none" stroke-linecap="round"/><path d="M8.5 8 L11 3.5 L13.5 8 M17.5 5 L20 0.5 L22.5 5 M26.5 8 L29 3.5 L31.5 8" fill="#d8dee8"/><path d="M4 29 h11 M9.5 23.5 v11" stroke="#ffd04a" stroke-width="3.8" stroke-linecap="round"/>');
 try { STATUS.krnext.iconFor = u => u && u.spec === 'gladiator' ? 'krnextGlIcon' : 'krnextIcon'; } catch(e){}

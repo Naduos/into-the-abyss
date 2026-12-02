@@ -1,4 +1,4 @@
-# ENTWURF Gladiator-Tod (dezent, nicht eingehängt): kurzes Rüstungsklirren, Sand rieselt (weiches, gedämpftes Rauschen),
+# Gladiator-Tod (dezent): kurzes Rüstungsklirren, Sand rieselt (weiches, gedämpftes Rauschen),
 # Helm schlägt dumpf auf und rollt aus (kleine Bronze-Tocks), Schild fällt flach auf (dumpfer Schlag, tiefer Bronzeklang) und tanzt aus.
 # Wird wie nightblade_snd.py mit R(alt, neu) in die hdeath-Tabelle eingesetzt.
 R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a3glad:() => { { const n = noiseSrc(c, t + 0.02, t + 0.3), x = bp(c, 1700, 2.5), e = decayEnv(c, t + 0.02, 0.01, 0.035, 0.18); n.connect(x); x.connect(e); e.connect(g.sfx); }

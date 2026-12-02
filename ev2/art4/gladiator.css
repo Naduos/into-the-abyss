@@ -1,4 +1,4 @@
-/* Gladiator (ENTWURF 02.12.): Atmen, Umhang und Helmkamm wehen; Tod: zerfällt zu Arenasand, Dreizack bleibt stecken, Schild fällt um, Helm rollt */
+/* Gladiator: Atmen, Umhang und Helmkamm wehen; Tod: zerfällt zu Arenasand, Dreizack bleibt stecken, Schild fällt um, Helm rollt */
 .gl-cape{transform-box:view-box;transform-origin:62px 86px;animation:glCape 3.6s ease-in-out infinite}
 .gl-torso{transform-box:view-box;transform-origin:62px 121px;animation:glBreathT 3.2s ease-in-out infinite}
 .gl-armLw,.gl-headw,.gl-shR,.gl-shw{transform-box:view-box;animation:glBreath 3.2s ease-in-out infinite}

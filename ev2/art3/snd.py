@@ -1,17 +1,5 @@
 # Todes-Klänge der neuen Tode (dezent)
-R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a3chains:() => { const nz = (tt, f, q, d, a) => { const n = noiseSrc(c, tt, tt + d + 0.05), x = bp(c, f, q), e = decayEnv(c, tt, 0.004, a, d); n.connect(x); x.connect(e); e.connect(g.sfx); };
-          for(let i = 0; i < 7; i++) ring(t + 0.03 + i * 0.04, [1800 + rnd(0, 900)], 0.025, 0.08);
-          ring(t + 0.32, [700, 1650], 0.05, 0.25); thud(t + 0.55, 0.22);
-          { const n = noiseSrc(c, t + 0.55, t + 1.45), x = lp(c, 300), e = gainEnv(c, t + 0.55, 0.2, 0.12, 0.4, 0.3); n.connect(x); x.connect(e); e.connect(g.sfx); }
-          for(let i = 0; i < 9; i++) ring(t + 1.15 + i * 0.035, [1300 + rnd(0, 1200)], 0.02, 0.1);
-          [1.45, 1.6].forEach((b, k) => { for(let i = 0; i < 6; i++) nz(t + b + i * 0.13, 700 + k * 200, 3, 0.08, 0.025 * (1 - i * 0.12)); ring(t + b + 0.85, [2400 + k * 300], 0.015, 0.15); }); },
-        a3pages:() => { [0.8, 1.25, 1.7, 1.95].forEach((b, i) => { tone(t + b, [79, 83, 86, 88][i], 0.5, 0.018, 'sine'); });
-          for(let i = 0; i < 14; i++){ const tt = t + 2.45 + i * 0.05 + rnd(0, 0.03), n = noiseSrc(c, tt, tt + 0.1), x = hp(c, 2200), e = decayEnv(c, tt, 0.005, 0.03, 0.07); n.connect(x); x.connect(e); e.connect(g.sfx); }
-          thud(t + 3.65, 0.12); ring(t + 3.66, [320], 0.02, 0.15); thud(t + 4.5, 0.18); },
-        a3iron:() => { thud(t + 0.35, 0.2); ring(t + 0.75, [520, 1180, 2300], 0.05, 0.6);
-          { const n = noiseSrc(c, t + 1.1, t + 2.8), x = bp(c, 4200, 1.2), e = gainEnv(c, t + 1.1, 0.15, 0.03, 0.9, 0.6); n.connect(x); x.connect(e); e.connect(g.sfx); }
-          tone(t + 1.3, 40, 1.3, 0.025, 'triangle'); thud(t + 3.5, 0.32); ring(t + 3.52, [180, 410, 960], 0.05, 1.2); },
-        a3arrow:() => { { const o = osc(c, 'triangle', 220, t + 0.32, t + 0.6), e = decayEnv(c, t + 0.32, 0.002, 0.07, 0.25); o.frequency.exponentialRampToValueAtTime(120, t + 0.55); o.connect(e); e.connect(g.sfx); }
+R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a3arrow:() => { { const o = osc(c, 'triangle', 220, t + 0.32, t + 0.6), e = decayEnv(c, t + 0.32, 0.002, 0.07, 0.25); o.frequency.exponentialRampToValueAtTime(120, t + 0.55); o.connect(e); e.connect(g.sfx); }
           { const n = noiseSrc(c, t + 0.34, t + 0.8), x = bp(c, 1800, 2), e = gainEnv(c, t + 0.34, 0.05, 0.03, 0.1, 0.25); x.frequency.setValueAtTime(1600, t + 0.34); x.frequency.exponentialRampToValueAtTime(4200, t + 0.75); n.connect(x); x.connect(e); e.connect(g.sfx); }
           thud(t + 0.95, 0.28);
           { const n = noiseSrc(c, t + 2.45, t + 3.1), x = bp(c, 3800, 2), e = gainEnv(c, t + 2.45, 0.25, 0.025, 0.05, 0.1); x.frequency.setValueAtTime(4200, t + 2.45); x.frequency.exponentialRampToValueAtTime(1400, t + 3.05); n.connect(x); x.connect(e); e.connect(g.sfx); }

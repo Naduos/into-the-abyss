@@ -18,15 +18,6 @@ const IDLE = {
     AX.icon(h, AXS.cross, [{transform:'scale(.2) rotate(-30deg)', opacity:0}, {transform:'scale(.2)', opacity:0, offset:.34}, {transform:'scale(.5) rotate(0deg)', opacity:1, offset:.44}, {transform:'scale(.46) rotate(8deg)', opacity:.9, offset:.72}, {transform:'scale(.3) rotate(20deg)', opacity:0}], D, {cls:'ax-g', c:'#ffd76a', dx:tx, dy:ty + 22, z:27, ease:'linear'});
     AX.sparks(h, ['#fff6d0', '#ffd76a'], 7, {dx:tx, dy:ty + 20, dir:Math.PI / 2, spread:2.4, dist:46, sz:4, shape:'glint', grav:30, delay:Math.round(D * .4), dur:1100});
     return null; },
-  barbarian(h){                                                       // Barbar: schwingt die Axt kurz aus dem Handgelenk, Klinge blitzt auf
-    const svg = AX.sp(h) && AX.sp(h).querySelector('svg'); let g = svg && svg.querySelector('g.idl-axe');
-    if(svg && !g){ const hd = [...svg.querySelectorAll('path')].find(p => (p.getAttribute('d') || '').startsWith('M28 144 L118 6')), stop = svg.querySelector('circle[cx="38"][cy="106"]');
-      if(hd && stop && stop.parentNode === hd.parentNode){ g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.setAttribute('class', 'idl-axe'); hd.parentNode.insertBefore(g, hd); let n = hd; while(n && n !== stop){ const nx = n.nextSibling; g.appendChild(n); n = nx; } } }
-    if(g){ g.style.transformBox = 'view-box'; g.style.transformOrigin = '70px 104px';
-      g.animate([{transform:'rotate(0deg)'}, {transform:'rotate(-14deg)', offset:.3, easing:'cubic-bezier(.6,0,.9,.5)'}, {transform:'rotate(16deg)', offset:.5, easing:'ease-out'}, {transform:'rotate(10deg)', offset:.62}, {transform:'rotate(0deg)'}], {duration:1300}); }
-    const sp = AX.sp(h); if(sp) sp.animate([{transform:'rotate(0)'}, {transform:'rotate(-2deg)', offset:.3}, {transform:'rotate(2.5deg) translateX(2px)', offset:.5}, {transform:'rotate(0)'}], {duration:1300, composite:'add'});
-    AX.slash(h, 'rgba(232,238,244,.55)', {dx:44, dy:-56, ang:38, len:66, th:5, delay:560, dur:280});
-    AX.sparks(h, ['#f2f5f8', '#c7ced7'], 3, {at:'top', dx:52, dy:14, dist:18, sz:4, shape:'glint', delay:600, dur:500}); return null; },
   deadeye(h){                                                         // Deadeye: das Zielsystem fährt über seinem roten Auge hoch
     const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); let dx = 6, dy = -26;
     if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); dx = ((69 - vb.x) / vb.width - .5) * b.w; dy = ((60 - vb.y) / vb.height - .5) * b.h; }   // Augenposition im SVG, unabhängig von Skalierung/Spiegelung
@@ -38,20 +29,6 @@ const IDLE = {
   stormweaver(h){                                                     // Stormweaver: kleiner Windwirbel mit Blättern um die Füße
     AX.icon(h, AXS.swirl('#8ac8ff'), [{transform:'scaleY(.35) rotate(0deg) scale(.6)', opacity:0}, {transform:'scaleY(.35) rotate(300deg) scale(1)', opacity:.9, offset:.5}, {transform:'scaleY(.35) rotate(620deg) scale(1.1)', opacity:0}], 1600, {cls:'ax-g', c:'#5aa0ff', at:'feet', dy:-8, z:26, ease:'linear'});
     AX.sparks(h, ['#6ac86a', '#9ad87a', '#c8e0a0'], 6, {at:'feet', dy:-10, dir:-Math.PI / 2, spread:2.2, dist:60, sz:5, shape:'leaf', spin:10, delay:200, dur:1400}); return 'rustle'; },
-  chainweaver(h){                                                     // Chainweaver: wirbelt die Kette wie ein Lasso
-    const ring = `<svg viewBox="-30 -30 60 60" width="64" height="64"><circle r="22" fill="none" stroke="#2a5a58" stroke-width="6" stroke-dasharray="8 3"/><circle r="22" fill="none" stroke="#5ff0e0" stroke-width="3.5" stroke-dasharray="8 3"/></svg>`;
-    AX.icon(h, ring, [{transform:'scaleY(.35) rotate(0deg) scale(.3)', opacity:0}, {transform:'scaleY(.35) rotate(360deg) scale(1)', opacity:1, offset:.3}, {transform:'scaleY(.35) rotate(1080deg) scale(1)', opacity:1, offset:.8}, {transform:'scaleY(.35) rotate(1260deg) scale(.4)', opacity:0}], 1700, {cls:'ax-g', c:'#5ff0e0', dx:40, dy:-4, z:27, ease:'linear'}); return 'chain'; },
-  runebinder(h){                                                      // Runebinder: malt eine Rune in die Luft, sie leuchtet und verblasst
-    const el = AX.put(h, AXS.rune('#c08aff'), {cls:'ax-g', c:'#b47cff', dx:70, dy:-20, z:27}); el.querySelectorAll('path,circle').forEach(p => { p.setAttribute('pathLength', '100'); p.style.strokeDasharray = '100'; p.animate([{strokeDashoffset:100}, {strokeDashoffset:0, offset:.55}, {strokeDashoffset:0}], {duration:1500, fill:'both'}); });
-    AX.go(el, [{transform:'scale(.6)', opacity:1}, {transform:'scale(.6)', opacity:1, offset:.6}, {transform:'scale(.75)', opacity:1, offset:.75}, {transform:'scale(.9)', opacity:0}], 1700);
-    AX.sparks(h, ['#d8b8ff', '#fff'], 6, {dx:70, dy:-20, dist:30, sz:3, delay:1150, dur:600}); return 'rune'; },
-  soulforger(h){                                                      // Soulforger: ein Schlag auf den kleinen Seelenamboss
-    const anv = `<svg viewBox="-24 -16 48 22" width="66" height="30"><path d="M-20 -12 H14 Q22 -12 22 -6 L10 -4 V2 H6 L10 8 H-10 L-6 2 H-10 V-4 Q-20 -6 -20 -12Z" fill="#3a3a48" stroke="#7ae8ff" stroke-width="1.4"/></svg>`;
-    AX.icon(h, anv, [{transform:'scale(.6)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.15}, {transform:'scale(1)', opacity:1, offset:.85}, {transform:'scale(.8)', opacity:0}], 1600, {at:'feet', dx:52, dy:-10, z:25});
-    AX.icon(h, AXS.ghammer, [{transform:'translate(-6px,-44px) rotate(-70deg) scale(.45)', opacity:0}, {transform:'translate(-2px,-40px) rotate(-40deg) scale(.45)', opacity:.9, offset:.35}, {transform:'translate(0,-24px) rotate(10deg) scale(.45)', opacity:.9, offset:.55}, {transform:'translate(0,-24px) rotate(12deg) scale(.45)', opacity:0}], 1100, {cls:'ax-g', c:'#ffb03a', at:'feet', dx:52, dy:-10, delay:150, z:26, ease:'cubic-bezier(.5,0,.8,.4)'});
-    AX.sparks(h, ['#ffd08a', '#7ae8ff', '#fff'], 8, {at:'feet', dx:52, dy:-22, dir:-Math.PI / 2, spread:2.4, dist:30, sz:3, grav:30, delay:760, dur:600}); return 'anvil'; },
-  acolyte(h){                                                         // Acolyte: ein kleiner Tentakel schaut neben ihm aus dem Boden und zieht sich zurück
-    axTentacle(h, {dx:62, side:-1, s:.85, delay:0, front:true}); AX.sparks(h, ['#5aff9a', '#2a8a5a'], 3, {at:'feet', dx:62, dy:-8, dir:-Math.PI / 2, spread:1.6, dist:20, sz:5, shape:'drop', grav:24, delay:280, dur:600}); return 'squelch'; },
   celestial(h){                                                       // Celestial: Halo flammt auf, Federn schweben herab – im Wrath lodert der Halo rot-gold
     const w = !!(h.m2 && h.m2.wrath), c = w ? '#ff5a3a' : '#ffe9a8';
     AX.ring(h, c, 56, {at:'top', dy:6, s:1.9, dur:1100}); AX.ring(h, w ? '#ffd76a' : '#fff', 40, {at:'top', dy:6, s:2.3, dur:1200, delay:180});
@@ -81,17 +58,9 @@ const IDLE = {
     AX.sparks(h, ['#fff2f8', '#ffd76a', '#ffb8d8'], 6, {dx, dy, dist:20, sz:3, shape:'glint', delay:Math.round(T * .2), dur:700});
     setTimeout(() => W.remove(), T + 100);
     return null; },
-  elemental(h){                                                       // Elemental: Feuer, Eis und Blitz fließen über der Hand zusammen
-    const cs = ['#ff7a1a', '#8fe8ff', '#ffe94a'];
-    cs.forEach((c, i) => AX.icon(h, `<b class="ax-dot" style="width:14px;height:14px;background:${c};box-shadow:0 0 12px ${c}"></b>`, [{transform:`rotate(${i * 120}deg) translateX(34px) scale(.6)`, opacity:0}, {transform:`rotate(${i * 120 + 240}deg) translateX(20px) scale(1)`, opacity:1, offset:.6}, {transform:`rotate(${i * 120 + 400}deg) translateX(0) scale(.4)`, opacity:0}], 1200, {dx:30, dy:-16, z:27, ease:'ease-in'}));
-    AX.burst(h, '#fff', 34, {dx:30, dy:-16, n:6, r0:10, core:'#fff', delay:1100, dur:360}); AX.sparks(h, cs, 8, {dx:30, dy:-16, dist:30, sz:3, delay:1100, dur:500}); return 'sparkle'; },
   rift(h){                                                            // Rift Architect: kleines Portal öffnet sich, ein Splitter springt heraus und zurück
     const p = AX.put(h, AXS.portal, {dx:66, dy:-10, z:24}); AX.go(p, [{transform:'scaleY(0) scaleX(.5)', opacity:0}, {transform:'scaleY(.6) scaleX(.6)', opacity:1, offset:.2}, {transform:'scaleY(.6) scaleX(.6)', opacity:1, offset:.8}, {transform:'scaleY(0) scaleX(.3)', opacity:0}], 1600);
     AX.icon(h, AXS.crescent('#c89aff'), [{transform:'translate(0,0) scale(.3)', opacity:0}, {transform:'translate(-22px,-26px) rotate(-90deg) scale(.45)', opacity:1, offset:.45}, {transform:'translate(0,0) rotate(-200deg) scale(.3)', opacity:0}], 1000, {cls:'ax-g', c:'#b47cff', dx:66, dy:-10, delay:300, z:26}); return 'warp'; },
-  dreamweaver(h){                                                     // Dreamweaver: döst kurz ein – Zzz, Sterne und eine kleine Mondsichel
-    [0, 1, 2].forEach(i => AX.icon(h, DBS.zzz('#c8b4ff'), [{transform:`translate(0,0) scale(${.4 + i * .15})`, opacity:0}, {transform:`translate(${10 + i * 8}px,${-14 - i * 12}px) scale(${.6 + i * .2})`, opacity:1, offset:.5}, {transform:`translate(${18 + i * 12}px,${-30 - i * 14}px) scale(${.7 + i * .2})`, opacity:0}], 1400, {at:'top', dx:16, dy:10, delay:i * 220, z:27}));
-    AX.icon(h, `<svg viewBox="-12 -12 24 24" width="22" height="22"><path d="M4 -10 A11 11 0 1 0 4 10 A8 8 0 1 1 4 -10Z" fill="#ffe9a8"/></svg>`, [{transform:'scale(0) rotate(-40deg)', opacity:0}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.4}, {transform:'scale(.9)', opacity:0}], 1600, {cls:'ax-g', c:'#ffe9a8', at:'top', dx:-22, dy:-6, delay:300, z:27});
-    const sp = AX.sp(h); if(sp) sp.animate([{transform:'rotate(0)'}, {transform:'rotate(-3deg) translateY(2px)', offset:.4}, {transform:'rotate(-3deg) translateY(2px)', offset:.7}, {transform:'rotate(0)'}], {duration:1600, composite:'add'}); return 'dream'; },
 };
 // Taktgeber: immer nur EIN Held auf einmal, gleichmäßig verteilt. Jeder Held kommt im Schnitt alle ~45 s dran;
 // der Abstand zwischen zwei Ruhe-Momenten ist daher ~45 s / Anzahl Helden (±35 %, mindestens 6 s). Dran ist, wer am längsten gewartet hat.

@@ -11,7 +11,6 @@ R("""    ${st ? `<span class="cpx-done">✓ ${st}</span>` : ''}
 R("""<div class="cpx-tag"><b>${x.name}</b><span style="color:${hpCol(f)}">${x.hp}/${x.maxHp} HP</span></div></div>`;""",
   """<div class="cpx-tag"><b>${x.name}</b><span style="color:${hpCol(f)}">${x.hp}/${x.maxHp} HP</span>${st ? `<span class="cpx-done">✓ ${st}</span>` : ''}</div></div>`;""")
 exec(open('/home/claude/ev2/formation.py').read())
-exec(open('/home/claude/ev2/eldeath.py').read())
 exec(open('/home/claude/ev2/dbturns.py').read())
 exec(open('/home/claude/ev2/autoleave.py').read())
 exec(open('/home/claude/ev2/elres.py').read())
@@ -49,4 +48,5 @@ exec(open('/home/claude/ev2/starters.py').read())
 exec(open('/home/claude/ev2/artv2.py').read())
 exec(open('/home/claude/ev2/artprune.py').read())
 exec(open('/home/claude/ev2/kodeath.py').read())   # Knockout-Tod: benommen, Vögel/Sterne, Fall auf den Rücken
+exec(open('/home/claude/ev2/art4.py').read())     # Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental; alte Modelle/Tode/Klänge entfernt
 open(P, 'w').write(s); print('post29 ok')
