@@ -2,8 +2,20 @@
    Nur Seiteneffekt ausserhalb des Spielzustands (kein stateHash-Einfluss): liest S.rs/S.party, schreibt nur in LB/localStorage.
    Die Punkteformel steht in lbscore.js (identisch im Worker, cloudflare/leaderboard-worker.js). Backend: cloudflare/README.md. */
 const LB_URL = 'https://into-the-abyss-leaderboard.into-the-abyss.workers.dev';   // Worker-URL, z. B. 'https://into-the-abyss-leaderboard.<name>.workers.dev' (leer = noch nicht verbunden)
-const LB = {tab:1, diff:'normal', rows:null, state:'idle', err:'', pending:null, last:null, mock:false, sentRs:null, req:0, view:null, vreq:0};
-const LB_KEY = {name:'abyss-lb-name', mine:'abyss-lb-mine', pend:'abyss-lb-pending'};
+const LB = {tab:1, diff:'normal', rows:null, state:'idle', err:'', queue:[], qBusy:false, last:null, mock:false, sentRs:null, req:0, view:null, vreq:0};
+const LB_KEY = {name:'abyss-lb-name', mine:'abyss-lb-mine', pend:'abyss-lb-pending', queue:'abyss-lb-queue'};
+/* Warteschlange (02.12.): jeder beendete Run kommt hinein und bleibt, bis der Server ihn angenommen hat (Retry beim Spielstart, beim Oeffnen des Leaderboards, nach jedem Run, wenn wieder online).
+   LB.pending = juengster Eintrag (fuer die Fusszeile). Server-Ablehnung (400) wird bis LB_TRIES-mal wiederholt (z. B. bis ein gelockerter Worker live ist), dann verworfen. */
+const LB_QMAX = 20, LB_TRIES = 12;
+Object.defineProperty(LB, 'pending', {get(){ return LB.queue.length ? LB.queue[LB.queue.length - 1] : null; }});
+const lbLog = t => { try { if(typeof alog === 'function') alog('leaderboard ' + t); } catch(e){} };
+function lbQSave(){ lbSet(LB_KEY.queue, LB.queue.length ? JSON.stringify(LB.queue.map(e => ({run:e.run, needName:!!e.needName, tries:e.tries | 0, fail:e.fail || ''}))) : null); }
+function lbQLoad(){   // aus localStorage (inkl. altem Ein-Slot-Speicher), doppelte run_id nur einmal
+  const add = e => { if(e && e.run && e.run.run_id && !LB.queue.some(x => x.run.run_id === e.run.run_id)) LB.queue.push({run:e.run, needName:!!e.needName, tries:e.tries | 0, fail:e.fail || ''}); };
+  try { const q = JSON.parse(lbGet(LB_KEY.queue) || '[]'); if(Array.isArray(q)) q.forEach(add); } catch(e){}
+  try { const o = JSON.parse(lbGet(LB_KEY.pend) || 'null'); if(o){ add(o); lbSet(LB_KEY.pend, null); } } catch(e){}
+  while(LB.queue.length > LB_QMAX) LB.queue.shift();
+}
 const lbGet = k => { try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };
 const lbSet = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch(e){} };
 const lbEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
@@ -25,6 +37,15 @@ function lbUnpackDeck(list){   // zurueck zu Kartenobjekten; unbekannte Karten (
     out.push(c); }
   return out;
 }
+/* Raumlisten so bauen, wie der Server sie prueft: Raum 1..40, jeder Raum nur einmal; Event-Kampf (Arena, Hollow Manor ...) zaehlt als Kampf, nicht zusaetzlich als Event;
+   Boss nur in Raum 10/20/30/40 (Event-Boss sonst als Elite), dort immer Boss; Raum 10/20/30/40 nie als Nicht-Kampf-Raum. */
+function lbRooms(fl0, ol0){
+  const fl = [], ol = [], used = new Set(), ok = r => Number.isInteger(r) && r >= 1 && r <= LB_ROOMS_MAX;
+  for(const f of Array.isArray(fl0) ? fl0 : []){ if(!Array.isArray(f)) continue; const r = f[0] | 0; if(!ok(r) || used.has(r)) continue;
+    const t = r % LB_ROOMS_PER_ACT === 0 ? 'b' : f[1] === 'b' ? 'e' : f[1] === 'e' ? 'e' : 'n'; used.add(r); fl.push([r, t, Math.min(400, Math.max(1, f[2] | 0))]); }
+  for(const x of Array.isArray(ol0) ? ol0 : []){ const r = x | 0; if(!ok(r) || used.has(r) || r % LB_ROOMS_PER_ACT === 0) continue; used.add(r); ol.push(r); }
+  return {fl, ol};
+}
 function lbBuild(won){
   const rs = S.rs; if(!rs) return null;
   const party = (S.party || []).filter(id => S.heroes[id]);
@@ -37,38 +58,60 @@ function lbBuild(won){
   const rid = Array.from({length:16}, () => 'abcdefghijklmnopqrstuvwxyz0123456789'[Math.floor(Math.random() * 36)]).join('');
   const D = rsData(), stats = {own, rt:Math.round((rs.ms || 0) / 1000), rounds:D.rounds || 0, ev:rs.events || 0, sh:rs.shops || 0, ca:rs.camps || 0, kN:rs.kN || 0, kE:rs.kE || 0, kB:rs.kB || 0, bio:(rs.biomes || []).length || 1,
     h:D.heroes.map(({h, v}) => { const o = {dead:h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) o[k] = Math.max(0, Math.round(v[k] || 0)); o.d = lbPackDeck(h.deck); return o; })};
-  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:'normal', fl:(rs.fl || []).map(f => f.slice()), ol:(rs.ol || []).slice(), deaths, won:won ? 1 : 0,
+  const {fl, ol} = lbRooms(rs.fl, rs.ol);
+  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:'normal', fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0,
     version:(window.GAME_VER && window.GAME_VER.label) || 'dev', run_id:rid};
   run.score = lbScore(run);   // nur zur Anzeige, der Server rechnet selbst
   return {run, needName};
 }
 async function lbPost(run){
-  const r = await fetch(LB_URL.replace(/\/+$/, '') + '/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(run)});
+  let r; try { r = await fetch(LB_URL.replace(/\/+$/, '') + '/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(run)}); }
+  catch(e){ const x = new Error('no connection'); x.status = 0; throw x; }
   let j = null; try { j = await r.json(); } catch(e){}
-  if(!r.ok || !j || !j.ok) throw new Error((j && j.error) || ('HTTP ' + r.status));
+  if(!r.ok || !j || !j.ok){ const x = new Error((j && j.error) || ('HTTP ' + r.status)); x.status = r.status; throw x; }
   return j;
 }
-async function lbUploadPending(){
-  const p = LB.pending; if(!p || p.needName || p.busy || !LB_URL) return;
-  p.busy = true;
-  try { const j = await lbPost(p.run); LB.last = {run_id:p.run.run_id, score:j.score, rank:j.rank, players:p.run.players}; lbSet(LB_KEY.mine, p.run.run_id); LB.pending = null; lbSet(LB_KEY.pend, null); }
-  catch(e){ p.busy = false; p.fail = String(e && e.message || e); }
+async function lbUploadQueue(){
+  if(LB.qBusy || !LB_URL || LB.mock) return;
+  LB.qBusy = true;
+  try {
+    for(const e of LB.queue.slice()){
+      if(e.needName) continue;
+      try {
+        const j = await lbPost(e.run);
+        LB.queue = LB.queue.filter(x => x !== e); LB.last = {run_id:e.run.run_id, score:j.score, rank:j.rank, players:e.run.players}; lbSet(LB_KEY.mine, e.run.run_id);
+        lbLog('upload: ok, score ' + j.score + (j.rank ? ', rank ' + j.rank : '') + ' (' + e.run.players + (e.run.players === 1 ? ' hero' : ' heroes') + ', room ' + (e.run.room || '?') + (e.run.won ? ', won' : ', defeat') + ')');
+      } catch(err){
+        const st = err && err.status | 0, msg = String(err && err.message || err);
+        if(st === 409){ LB.queue = LB.queue.filter(x => x !== e); lbLog('upload: ok (already on the server)'); continue; }
+        e.tries = (e.tries | 0) + 1; e.fail = msg;
+        if(st === 400 && e.tries >= LB_TRIES){ LB.queue = LB.queue.filter(x => x !== e); lbLog('upload: failed: ' + msg + ' (rejected ' + e.tries + ' times, dropped)'); continue; }
+        lbLog('upload: failed: ' + msg + (st ? ' (HTTP ' + st + ')' : '') + ', try ' + e.tries + ', kept for retry');
+        if(!st || st === 429 || st >= 500) break;   // offline, Rate-Limit, Serverfehler: Rest spaeter
+      }
+    }
+  } finally { LB.qBusy = false; lbQSave(); }
   const w = document.getElementById('lbWin'); if(w) lbDraw();
 }
+const lbUploadPending = lbUploadQueue;   // alter Name
 function lbRunEnd(won){   // nur Host/Solo, einmal pro Run
   try {
-    if(S.mode === 'guest' || !S.rs || LB.sentRs === S.rs || PREVIEW || FASTFWD) return;
+    if(S.mode === 'guest' || !S.rs || LB.sentRs === S.rs || PREVIEW || FASTFWD || (typeof C3SV !== 'undefined' && C3SV.resuming)) return;
     LB.sentRs = S.rs;
-    const b = lbBuild(won); if(!b) return;
-    LB.pending = {run:b.run, needName:b.needName}; lbSet(LB_KEY.pend, JSON.stringify(LB.pending));
-    LB.lastScore = b.run.score;
-    lbUploadPending();
-  } catch(e){}
+    const b = lbBuild(won); if(!b){ lbLog('run end: nothing to upload'); return; }
+    LB.queue = LB.queue.filter(x => x.run.run_id !== b.run.run_id); LB.queue.push({run:b.run, needName:b.needName, tries:0, fail:''});
+    while(LB.queue.length > LB_QMAX) LB.queue.shift();
+    lbQSave(); LB.lastScore = b.run.score;
+    lbLog('run queued: ' + (won ? 'won' : 'defeat') + ', room ' + b.run.room + ', ' + b.run.fl.length + ' fights, score ' + b.run.score + (b.needName ? ', waiting for a name' : '') + ', queue ' + LB.queue.length);
+    lbUploadQueue();
+  } catch(e){ lbLog('run end: error ' + String(e && e.message || e).slice(0, 120)); }
 }
 function lbSetName(raw){
   const n = cleanName(raw); if(!n) return false; lbSet(LB_KEY.name, n);
-  const p = LB.pending; if(p && p.needName){ const i = p.run.names.indexOf('?'); if(i >= 0){ const o = p.run.stats && p.run.stats.own, j = p.run.names.indexOf(n);
-      if(j >= 0){ p.run.names.splice(i, 1); if(o) for(let m = 0; m < o.length; m++) o[m] = o[m] === i ? (j > i ? j - 1 : j) : o[m] > i ? o[m] - 1 : o[m]; } else p.run.names[i] = n; } p.needName = false; lbSet(LB_KEY.pend, JSON.stringify(p)); lbUploadPending(); }
+  let any = false;
+  for(const p of LB.queue){ if(!p.needName) continue; any = true; const i = p.run.names.indexOf('?'); if(i >= 0){ const o = p.run.stats && p.run.stats.own, j = p.run.names.indexOf(n);
+      if(j >= 0){ p.run.names.splice(i, 1); if(o) for(let m = 0; m < o.length; m++) o[m] = o[m] === i ? (j > i ? j - 1 : j) : o[m] > i ? o[m] - 1 : o[m]; } else p.run.names[i] = n; } p.needName = false; }
+  if(any){ lbQSave(); lbUploadQueue(); }
   return true;
 }
 
@@ -110,11 +153,10 @@ function lbMockRows(players){   // Testdaten fuer Screenshots (nur ueber lbTestM
       else if(r % 5 === 0 || rnd() < .15) fl.push([r, 'e', Math.round(LB_AVG_TURNS.e[lbAct(r) - 1] * (.7 + rnd() * .7))]);
       else if(rnd() < .27) ol.push(r); else fl.push([r, 'n', Math.max(1, Math.round(LB_AVG_TURNS.n[lbAct(r) - 1] * (.6 + rnd() * .9)))]); }
     const won = full || rooms >= 20 && rnd() < .3 ? 1 : 0, deaths = Math.floor(rnd() * (full ? 3 : 6));
-    // Spieler 1..4: bei 2 Spielern auch mal 3 Helden (ein Spieler fuehrt mehrere), sonst je ein Held
-    const np = players === 1 ? 1 : players, heroes = players === 1 ? (i % 3 === 2 ? 2 : 1) : players;
+    // Tab = Heldenzahl (players = party.length); ab 2 Helden fuehrt ab und zu ein Spieler mehrere Helden
+    const heroes = players, np = players > 1 && i % 3 === 2 ? players - 1 : players;
     const ns = [], cs = [], own = []; for(let k = 0; k < np; k++){ let n; do { n = LB_NAMES[Math.floor(rnd() * LB_NAMES.length)]; } while(ns.includes(n)); ns.push(n); }
     for(let k = 0; k < heroes; k++){ cs.push(all[Math.floor(rnd() * all.length)].name); own.push(k % np); }
-    if(players === 3 && i % 4 === 1){ cs.push(all[Math.floor(rnd() * all.length)].name); own.push(0); }
     const run = {fl, ol, deaths, won, difficulty:'normal'}, id = 'mock-' + players + '-' + i, hc = cs.length;
     rows.push({names:ns, classes:cs, own, difficulty:'normal', score:lbScore(run), won, act:lbAct(rooms), run_id:id, date:'2026-12-0' + (1 + i % 2), _m:{run, hc}});
   }
@@ -237,29 +279,28 @@ function lbDraw(){
   let f = '';
   if(p && p.needName) f = `<label class="lb-name">Your name<input id="lbName" maxlength="16" placeholder="Your name" autocomplete="off" spellcheck="false"><button class="mbtn" id="lbNameGo">Save</button></label><span class="lb-note">Your last run (${lbFmt(p.run.score)} points) is uploaded as soon as you enter a name.</span>`;
   else if(p && LB_URL) f = `<span class="lb-note">${p.fail ? `Upload failed (${lbEsc(p.fail)}), <a id="lbRetryUp">try again</a>` : 'Uploading your last run…'}</span>`;
-  else if(L) f = `<span class="lb-note">Your last run: <b>${lbFmt(L.score)}</b> points${L.rank ? `, rank ${L.rank} of ${L.players === 1 ? 'the solo' : L.players + '-player'} board` : ''}</span>`;
+  else if(L) f = `<span class="lb-note">Your last run: <b>${lbFmt(L.score)}</b> points${L.rank ? `, rank ${L.rank} on the ${L.players === 1 ? '1 Hero' : L.players + ' Heroes'} board` : ''}</span>`;
   else if(LB.mock) f = '<span class="lb-note">Your last run: <b>9,415</b> points, rank 5</span>';
   ft.innerHTML = f;
   const ng = document.getElementById('lbNameGo'), ni = document.getElementById('lbName');
   if(ng){ ng.onclick = () => { if(lbSetName(ni.value)) lbDraw(); }; ni.addEventListener('keydown', ev => { ev.stopPropagation(); if(ev.key === 'Enter') ng.click(); }); }
-  const ru = document.getElementById('lbRetryUp'); if(ru) ru.onclick = () => { if(LB.pending){ LB.pending.fail = ''; lbUploadPending(); lbDraw(); } };
+  const ru = document.getElementById('lbRetryUp'); if(ru) ru.onclick = () => { if(LB.pending){ LB.pending.fail = ''; lbUploadQueue(); lbDraw(); } };
 }
 function lbClose(){ const w = document.getElementById('lbWin'); if(w) w.remove(); document.body.classList.remove('lb-open'); removeEventListener('keydown', lbKey, true); LB.req++; LB.vreq++; LB.view = null; }
 function lbKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(LB.view) lbBack(); else lbClose(); } }
 function lbOpen(){
   lbClose();
-  try { if(!LB.pending){ const q = JSON.parse(lbGet(LB_KEY.pend) || 'null'); if(q && q.run && LB_URL) LB.pending = q; } } catch(e){}
   const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'lbWin';
   const dis = Object.entries(LB_DIFFS).map(([k, d]) => `<button class="lb-df-b b-no${d.on ? ' on' : ''}" ${d.on ? '' : 'disabled title="Coming soon"'} data-d="${k}">${d.name}</button>`).join('');
   w.innerHTML = `<div class="lb-box"><div class="lb-top"><h1>${LB_TROPHY}<span>Leaderboard</span></h1><div class="lb-prof" hidden title="Your profile name"></div><button class="lb-x b-no" id="lbX" title="Close (Esc)">&times;</button></div>
-    <div class="lb-nav"><div class="lb-tabs">${[1, 2, 3, 4].map(n => `<button class="lb-tab b-no" data-p="${n}">${n} Player${n > 1 ? 's' : ''}</button>`).join('')}</div><div class="lb-diffs">${dis}</div></div>
+    <div class="lb-nav"><div class="lb-tabs">${[1, 2, 3, 4].map(n => `<button class="lb-tab b-no" data-p="${n}">${n} ${n > 1 ? 'Heroes' : 'Hero'}</button>`).join('')}</div><div class="lb-diffs">${dis}</div></div>
     <div class="lb-body"></div><div class="lb-foot"><div class="lb-foot-t"></div><button class="lb-close b-no" id="lbClose">Close</button></div></div>`;
   stage.appendChild(w); document.body.classList.add('lb-open');
   w.addEventListener('pointerdown', e => e.stopPropagation()); w.addEventListener('click', e => { if(e.target === w){ if(LB.view) lbBack(); else lbClose(); } });   // Klick daneben: aus Deck/Detail eine Ebene zurück, sonst schließen
   w.querySelector('#lbX').onclick = w.querySelector('#lbClose').onclick = lbClose;
   w.querySelectorAll('.lb-tab').forEach(b => b.onclick = () => { LB.tab = +b.dataset.p; lbLoad(); });
   addEventListener('keydown', lbKey, true);
-  if(LB.pending && !LB.pending.needName) lbUploadPending();
+  lbUploadQueue();
   lbLoad();
 }
 /* Testfunktion fuer Screenshots: Beispieleintraege, NICHT im echten Spiel aktiv */
@@ -272,10 +313,20 @@ function lbTitleBtn(){ try { const t = document.getElementById('titleScreen'); i
 lbTitleBtn(); addEventListener('load', lbTitleBtn);
 try { let _q = 0; new MutationObserver(() => { if(_q) return; _q = 1; requestAnimationFrame(() => { _q = 0; if(!document.getElementById('tiLb')) lbTitleBtn(); }); }).observe(document.body || document.documentElement, {childList: true, subtree: true}); } catch(e){}
 { const _rs = rsShow; rsShow = function(won){ const r = _rs.apply(this, arguments);
-    try { lbRunEnd(won);
+    try { lbRunEnd(won);   // meist schon beim Run-Ende selbst passiert (siehe unten), hier nur Absicherung
       const go = document.getElementById('rsGo'); if(go && !document.getElementById('rsLb')){ const row = document.createElement('div'); row.className = 'lb-rsrow'; go.parentNode.insertBefore(row, go);
         const b = document.createElement('button'); b.id = 'rsLb'; b.className = 'mbtn b-sec rs-lb'; b.innerHTML = LB_TROPHY + '<span>Leaderboard</span>'; b.onclick = ev => { ev.stopPropagation(); lbOpen(); };
         row.appendChild(b); row.appendChild(go);
         if(LB.lastScore != null && S.mode !== 'guest'){ const sc = document.createElement('div'); sc.className = 'lb-rsscore'; sc.innerHTML = `Run score <b>${lbFmt(LB.lastScore)}</b>`; row.parentNode.insertBefore(sc, row); }
         const bx = document.querySelector('#rsScreen .rs-box'); if(bx){ bx.style.transform = ''; const k = Math.min(1, 704 / bx.offsetHeight); if(k < 1) bx.style.transform = `scale(${k.toFixed(3)})`; } } } catch(e){}
     return r; }; }
+
+/* Run-Ende direkt beim Sieg/Niederlage einreihen (nicht erst, wenn die Statistik nach Banner und Abblende erscheint: Fenster zu, Klick auf
+   New Run oder Phasenwechsel davor hat den Run frueher verloren). lbRunEnd ist pro Run nur einmal wirksam, aendert keinen Spielzustand. */
+{ const _rw = runWon; runWon = function(){ const r = _rw.apply(this, arguments); lbRunEnd(true); return r; }; }
+{ const _df = defeat; defeat = function(){ const r = _df.apply(this, arguments); if(S.phase === 'lost') lbRunEnd(false); return r; }; }
+/* Retry: beim Spielstart (alte Runs aus der Warteschlange), wenn wieder online */
+lbQLoad();
+if(LB.queue.length) lbLog('queue at start: ' + LB.queue.length + ' run(s) waiting');
+setTimeout(lbUploadQueue, 2500);
+addEventListener('online', () => lbUploadQueue());

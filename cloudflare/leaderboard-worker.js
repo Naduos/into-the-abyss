@@ -70,20 +70,20 @@ function lbValidate(b){
   for(const f of b.fl){
     if(!Array.isArray(f) || f.length !== 3) return {err: 'fight'};
     const [r, t, z] = f;
-    if(!isInt(r, 1, LB_ROOMS_MAX) || !['n', 'e', 'b'].includes(t) || !isInt(z, 1, 400) || used.has(r)) return {err: 'fight'};
+    if(!isInt(r, 1, LB_ROOMS_MAX) || !['n', 'e', 'b'].includes(t) || !isInt(z, 1, 400)) return {err: 'fight'};
+    if(used.has(r)) continue;   // doppelter Raum: nur der erste zaehlt (aeltere Clients)
     if((r % LB_ROOMS_PER_ACT === 0) !== (t === 'b')) return {err: 'boss room'};   // Boss nur in Raum 10/20/30/40 und dort immer
     used.add(r); fl.push([r, t, Math.min(LB_TURNS_CAP, z)]);
     if(t === 'b') bosses++; else if(t === 'e') elites++;
     turns += Math.min(LB_TURNS_CAP, z);
   }
   const ol = [];
-  for(const r of b.ol || []){ if(!isInt(r, 1, LB_ROOMS_MAX) || used.has(r) || r % LB_ROOMS_PER_ACT === 0) return {err: 'room'}; used.add(r); ol.push(r); }
-  if(!fl.length) return {err: 'no fights'};
+  for(const r of b.ol || []){ if(!isInt(r, 1, LB_ROOMS_MAX) || r % LB_ROOMS_PER_ACT === 0) return {err: 'room'}; if(used.has(r)) continue; used.add(r); ol.push(r); }   // Event-Kampf: Raum steht schon in fl
+  /* Run ohne gewonnenen Kampf (Tod im ersten Kampf) wird mit 0 Punkten angenommen; erreichter Raum aus b.room (nur fuer den Akt) */
   if(!isInt(b.deaths, 0, 40)) return {err: 'deaths'};
   const won = b.won ? 1 : 0;
   if(won && !bosses) return {err: 'won without boss'};
-  const maxRoom = Math.max(...used);
-  if(used.size > maxRoom) return {err: 'rooms'};
+  const maxRoom = Math.max(used.size ? Math.max(...used) : 1, isInt(b.room, 1, LB_ROOMS_MAX) && b.room <= (used.size ? Math.max(...used) : 0) + 1 ? b.room : 1);
   const run = {players, names, classes, difficulty, fl, ol, deaths: b.deaths, won};
   return {run, runId, raw: b, fights: fl.length, elites, bosses, events: ol.length, turns, act: lbAct(maxRoom), version: String(b.version || '').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 20)};
 }

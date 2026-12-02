@@ -9,6 +9,7 @@ async def main():
         pg = await b.new_page(viewport={'width':1280,'height':720})
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: m.type == 'error' and 'unpkg' not in m.text and 'ERR_' not in m.text and errs.append(m.text))
+        await pg.route('**/submit', lambda r: r.abort())   # nie echte Test-Runs ins Online-Leaderboard
         await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500)
         await pg.evaluate("OPT.name='Dorn'; showTitle()"); await pg.wait_for_timeout(1200)
         seen0 = await pg.evaluate("JSON.stringify(typeof SEEN !== 'undefined' ? Object.keys(SEEN).length : -1)")

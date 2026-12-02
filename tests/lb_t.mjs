@@ -106,4 +106,14 @@ r = await call('POST', '/submit', good('run-jjjjjjjj1', {stats: dk}), '6.6.9.1')
 const DD = (await call('GET', '/run?id=run-jjjjjjjj1')).j.run.stats.h;
 assert.deepEqual(DD[0].d, [['slash', 1, 0, [['crit', 2, 0], ['power', 5, 1]], ''], ['ok_card', 1, 1, [['pow', 9, 1]], 'marking'], ['k', 0, 0, [], '']], JSON.stringify(DD[0].d)); assert.deepEqual(DD[1].d, []);
 const w2 = fs.readFileSync(R + 'cloudflare/leaderboard-worker.js', 'utf8'); assert(!/`|\$\{/.test(w2));
+// 02.12.: Tod im ersten Kampf (keine Kaempfe) -> 0 Punkte, angenommen; Event-Kampf-Raum zusaetzlich in ol -> angenommen, nicht doppelt gezaehlt; Boss-Regel bleibt
+{ const ok = async (b, ip) => { const x = await call('POST', '/submit', b, ip); assert.equal(x.status, 200, JSON.stringify(x.j)); return x.j; };
+  let j = await ok({...good('nofight-0001'), players: 1, names: ['Nadu'], classes: ['Nightblade'], fl: [], ol: [], won: 0, deaths: 1, room: 1}, '7.7.7.1'); assert.equal(j.score, 0);
+  j = await ok({...good('nofight-0002'), players: 1, names: ['Nadu'], classes: ['Nightblade'], fl: [], ol: [1, 2], won: 0, deaths: 1, room: 3}, '7.7.7.2'); assert.equal(j.score, F.lbScore({fl: [], ol: [1, 2], deaths: 1, won: 0}));
+  j = await ok({...good('evfight-0001'), players: 1, names: ['Nadu'], classes: ['Nightblade'], fl: [[1, 'n', 3], [2, 'n', 5]], ol: [2, 3], won: 0, deaths: 1}, '7.7.7.3');
+  assert.equal(j.score, F.lbScore({fl: [[1, 'n', 3], [2, 'n', 5]], ol: [3], deaths: 1, won: 0}), 'Event-Kampf nicht doppelt');
+  j = await ok({...good('dupfight-001'), players: 1, names: ['Nadu'], classes: ['Nightblade'], fl: [[1, 'n', 3], [1, 'n', 3]], ol: [], won: 0, deaths: 0}, '7.7.7.4'); assert.equal(j.score, F.lbScore({fl: [[1, 'n', 3]], ol: [], deaths: 0, won: 0}));
+  await bad('boss ausserhalb Raum 10', {...good('bossbad-0001'), fl: [[3, 'b', 5]], won: 0});
+  await bad('Sieg ohne Boss', {...good('winnob-0001'), fl: [], ol: [1], won: 1});
+  const d = (await call('GET', '/run?id=nofight-0001')).j.run; assert.equal(d.act, 1); assert.equal(d.fights, 0); }
 console.log('lb_t OK');
