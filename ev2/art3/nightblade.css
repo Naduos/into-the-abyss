@@ -1,0 +1,28 @@
+/* Nightblade (assassin): Klinge fällt und steckt im Boden, Knie, Schattengestalt, Schattenfetzen */
+#playerSide .unit.player.dead[data-death="a3nblade"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-fl{opacity:1!important}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-flick,#playerSide .unit.player.dead[data-death="a3nblade"] .nb-mist{display:none}
+#playerSide .unit.player.dead[data-death="a3nblade"] .a3-sh{animation:a3Off .6s 1.5s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-bladeW{transform-box:view-box;transform-origin:96px 104px;animation:a3NbBlade .7s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-torso, #playerSide .unit.player.dead[data-death="a3nblade"] .nb-armLw, #playerSide .unit.player.dead[data-death="a3nblade"] .nb-armRw, #playerSide .unit.player.dead[data-death="a3nblade"] .nb-scarfT, #playerSide .unit.player.dead[data-death="a3nblade"] .nb-headw{transform-box:view-box;transform-origin:62px 116px;animation:a3NbUp 2.4s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-cloakB{transform-box:view-box;transform-origin:62px 116px;animation:a3NbCloak 2.4s forwards,a3NbFade .8s 1.25s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-legL-up{transform-box:view-box;transform-origin:56px 152px;animation:a3NbKneeL 2.4s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-legL-boot{transform-box:view-box;transform-origin:56px 157px;animation:a3NbBootL 2.4s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-legR-up{transform-box:view-box;transform-origin:70px 146px;animation:a3NbKneeR 2.4s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-legL,#playerSide .unit.player.dead[data-death="a3nblade"] .nb-legR{animation:a3NbFade .6s 1.15s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-torso>*,#playerSide .unit.player.dead[data-death="a3nblade"] .nb-scarfT>*{animation:a3NbFade .8s 1.3s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-armL{transform-box:view-box;transform-origin:49px 86px;animation:a3NbArmL 2.4s forwards,a3NbFade .8s 1.38s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-armR{transform-box:view-box;transform-origin:76px 86px;animation:a3NbArmR 2.4s forwards,a3NbFade .8s 1.38s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-head>*:not(.nb-eyes){animation:a3NbDark .45s 1.3s forwards}
+#playerSide .unit.player.dead[data-death="a3nblade"] .nb-headw>.nb-head{transform-box:view-box;transform-origin:62px 80px;animation:a3NbNod 2.4s forwards,a3Off .45s 2.05s forwards}
+@keyframes a3NbBlade{0%{transform:none}12%{transform:translate(2px,-7px) rotate(-16deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}88.6%{transform:translate(33px,-4.6px) rotate(166deg)}93%{transform:translate(33px,-4.6px) rotate(161deg)}97%{transform:translate(33px,-4.6px) rotate(168deg)}100%{transform:translate(33px,-4.6px) rotate(166deg)}}
+@keyframes a3NbUp{0%{transform:none}7%{transform:translate(-2px,-1px) rotate(-4deg)}18%{transform:translate(-1px,1px) rotate(-2deg);animation-timing-function:cubic-bezier(.5,0,.8,.6)}38%{transform:translate(2px,25px) rotate(8deg)}43%{transform:translate(2px,22.6px) rotate(6deg)}49%,100%{transform:translate(2px,23.6px) rotate(7deg)}}
+@keyframes a3NbCloak{0%{transform:none}7%{transform:translate(-2px,-1px) rotate(-4deg)}18%{transform:translate(-1px,1px) rotate(-2deg);animation-timing-function:cubic-bezier(.5,0,.8,.6)}38%{transform:translate(2px,25px) rotate(8deg) scale(1,.86)}43%{transform:translate(2px,22.6px) rotate(6deg) scale(1,.82)}49%,100%{transform:translate(2px,23.6px) rotate(7deg) scale(1,.8)}}
+@keyframes a3NbKneeL{0%,18%{transform:none;animation-timing-function:cubic-bezier(.5,0,.8,.6)}38%{transform:scale(1.06,.36)}43%{transform:scale(1.05,.4)}49%,100%{transform:scale(1.06,.38)}}
+@keyframes a3NbBootL{0%,18%{transform:none;opacity:1}32%{transform:translate(-2px,2px) scale(.9,.5);opacity:1}38%,100%{transform:translate(-2px,4px) scale(.8,.2);opacity:0}}
+@keyframes a3NbKneeR{0%,7%{transform:none}18%{transform:rotate(-3deg);animation-timing-function:cubic-bezier(.5,0,.8,.6)}38%{transform:rotate(-16deg) scale(1.15,.5)}43%{transform:rotate(-14deg) scale(1.15,.54)}49%,100%{transform:rotate(-15deg) scale(1.15,.52)}}
+@keyframes a3NbFade{0%{filter:none;opacity:1}40%{filter:brightness(.2) saturate(.5);opacity:1}100%{filter:brightness(.15) saturate(.5);opacity:0}}
+@keyframes a3NbDark{0%{filter:none}100%{filter:brightness(.2) saturate(.5)}}
+@keyframes a3NbArmL{0%{transform:none}7%{transform:rotate(-10deg)}20%{transform:rotate(-4deg)}38%{transform:rotate(16deg)}44%{transform:rotate(12deg)}50%,100%{transform:rotate(14deg)}}
+@keyframes a3NbArmR{0%{transform:none}6%{transform:rotate(-26deg)}16%{transform:rotate(-34deg)}30%{transform:rotate(-8deg)}40%{transform:rotate(14deg)}46%{transform:rotate(10deg)}52%,100%{transform:rotate(12deg)}}
+@keyframes a3NbNod{0%{transform:none}7%{transform:rotate(-8deg)}20%{transform:rotate(-3deg)}40%{transform:rotate(10deg) translateY(1px)}46%{transform:rotate(7deg)}54%,100%{transform:rotate(9deg) translateY(1px)}}

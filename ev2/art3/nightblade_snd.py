@@ -1,0 +1,9 @@
+# Nightblade-Tod (dezent): Klinge rutscht aus der Hand (leises Schleifen), steckt im Boden (dumpfes Tock + kurzes, gedämpftes Nachschwingen), Knie setzt auf, Schatten verweht (tiefes Rauschen)
+R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a3nblade:() => { { const n = noiseSrc(c, t + 0.02, t + 0.3), x = bp(c, 1800, 2.5), e = gainEnv(c, t + 0.02, 0.04, 0.035, 0.08, 0.14); x.frequency.setValueAtTime(2200, t + 0.02); x.frequency.exponentialRampToValueAtTime(1100, t + 0.28); n.connect(x); x.connect(e); e.connect(g.sfx); }
+          { const n = noiseSrc(c, t + 0.1, t + 0.6), x = bp(c, 700, 1), e = gainEnv(c, t + 0.1, 0.12, 0.03, 0.1, 0.25); n.connect(x); x.connect(e); e.connect(g.sfx); }
+          thud(t + 0.62, 0.16); ring(t + 0.63, [610, 1380], 0.022, 0.18);
+          { const o = osc(c, 'triangle', 330, t + 0.64, t + 1.1), e = decayEnv(c, t + 0.64, 0.004, 0.018, 0.35), lf = osc(c, 'sine', 14, t + 0.64, t + 1.1), lg = c.createGain(); lg.gain.value = 18; lf.connect(lg); lg.connect(o.frequency); o.connect(e); e.connect(g.sfx); }
+          thud(t + 0.9, 0.12); for(let i = 0; i < 4; i++){ const tt = t + 0.86 + i * 0.05, n = noiseSrc(c, tt, tt + 0.07), x = bp(c, 1200 + rnd(0, 500), 1.5), e = decayEnv(c, tt, 0.004, 0.014, 0.05); n.connect(x); x.connect(e); e.connect(g.sfx); }
+          { const n = noiseSrc(c, t + 1.2, t + 2.5), x = lp(c, 900), e = gainEnv(c, t + 1.2, 0.35, 0.07, 0.3, 0.6); x.frequency.setValueAtTime(900, t + 1.2); x.frequency.exponentialRampToValueAtTime(220, t + 2.4); n.connect(x); x.connect(e); e.connect(g.sfx); e.connect(g.sfxRev); }
+          { const o = osc(c, 'triangle', 98, t + 1.25, t + 2.6), e = gainEnv(c, t + 1.25, 0.3, 0.025, 0.4, 0.6); o.frequency.exponentialRampToValueAtTime(65, t + 2.4); o.connect(e); e.connect(g.sfx); } },
+        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""")
