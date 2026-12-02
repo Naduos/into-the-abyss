@@ -1,0 +1,60 @@
+/* === Brawler-Neufassung (ENTWURF 02.12.): Grund-Idle + Tode === */
+/* Knockout Champion: lockeres Wippen auf den Fußballen, Deckung bleibt oben */
+.ko-b{transform-box:view-box;transform-origin:62px 157px;animation:b4KoBob 1.7s ease-in-out infinite}
+.ko-up{transform-box:view-box;transform-origin:62px 118px;animation:b4KoBr 1.7s ease-in-out -.2s infinite}
+@keyframes b4KoBob{0%,100%{transform:none}50%{transform:translateY(1.4px) scaleY(.992)}}
+@keyframes b4KoBr{0%,100%{transform:none}50%{transform:translateY(.6px)}}
+/* Drunk Master: langsames Schwanken um die Füße, Schärpe pendelt */
+.dm-sw{transform-box:view-box;transform-origin:62px 157px;animation:b4DmSway 4.4s ease-in-out infinite}
+.dm-sashEnd{transform-box:view-box;transform-origin:80px 103px;animation:b4DmSash 4.4s ease-in-out -1s infinite}
+@keyframes b4DmSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}
+@keyframes b4DmSash{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+/* Street Fighter: ruhiges Atmen, Neonkante flackert ganz leicht */
+.nf-tor,.nf-armL,.nf-armR,.nf-headW,.nf-caseW,.nf-knW{transform-box:view-box}
+.nf-tor{transform-origin:62px 118px;animation:b4NfBr 3.4s ease-in-out infinite}
+.nf-armL,.nf-armR,.nf-headW,.nf-knW{animation:b4NfUp 3.4s ease-in-out infinite}
+.nf-caseW{transform-origin:30.6px 103px;animation:b4NfCase 3.4s ease-in-out infinite}
+.nf-rim{animation:b4NfRim 6s linear infinite}
+@keyframes b4NfBr{0%,100%{transform:none}50%{transform:scaleY(1.014)}}
+@keyframes b4NfUp{0%,100%{transform:none}50%{transform:translateY(-.8px)}}
+@keyframes b4NfCase{0%,100%{transform:none}50%{transform:translateY(-.8px) rotate(1.4deg)}}
+@keyframes b4NfRim{0%,88%,100%{opacity:1}90%{opacity:.3}92%{opacity:1}94%{opacity:.5}}
+
+/* ---------- Knockout Champion, Variante „Körper verschwindet“ (Puppe aus kodeath.js, Klasse b4van) ---------- */
+.kd-rig:not(.b4van) .b4-kodustW{display:none}
+.kd-rig.b4van .b4-kof{animation:b4KoFade 1s 2.55s forwards}
+.kd-rig.b4van>svg{animation:none!important}
+@keyframes b4KoFade{0%{opacity:1;filter:none}40%{opacity:.9;filter:brightness(1.6) sepia(.6) saturate(2)}100%{opacity:0;filter:brightness(2) sepia(1) blur(1.5px)}}
+
+/* ---------- Drunk Kung Fu Master: taumelt, löst sich von unten nach oben in Blasen auf; nur die Kalebasse fällt und rollt aus, das Haarband flattert herab ---------- */
+#playerSide .unit.player.dead[data-death="b4drunk"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-bub{display:none}
+#playerSide .unit.player.dead[data-death="b4drunk"] .a3-sh{animation:a3Off .8s 1.4s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-sw{animation:b4DmReel 1.6s ease-in-out forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-legs{animation:b4Gone 1s .8s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-tor,#playerSide .unit.player.dead[data-death="b4drunk"] .dm-armL{animation:b4Gone 1s 1.05s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-armR,#playerSide .unit.player.dead[data-death="b4drunk"] .dm-hW{animation:b4Gone 1s 1.15s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-headW{animation:b4Gone 1s 1.35s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-head{transform-box:view-box;transform-origin:62px 60px;animation:b4DmLoll 1.6s ease-in-out forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-gW{transform-box:view-box;transform-origin:101px 54px;animation:b4DmGourd 1.5s .5s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-rib{transform-box:view-box;transform-origin:54px 26px;animation:b4DmRib 2s 1.3s forwards}
+@keyframes b4DmReel{0%{transform:none}20%{transform:rotate(-5deg)}45%{transform:rotate(6deg) translateX(1px)}70%{transform:rotate(-4deg) translateY(2px)}100%{transform:rotate(2deg) translateY(4px) scaleY(.97)}}
+@keyframes b4DmLoll{0%{transform:none}30%{transform:rotate(10deg)}60%{transform:rotate(-12deg)}100%{transform:rotate(14deg) translateY(1px)}}
+@keyframes b4Gone{0%{opacity:1;filter:none}40%{opacity:.85;filter:brightness(1.4) saturate(.6)}100%{opacity:0;filter:brightness(1.8) saturate(.3) blur(2px)}}
+/* Kalebasse: rutscht aus der Hand, fällt, prallt einmal ab, rollt nach rechts und bleibt auf der Seite liegen (Kopf zeigt nach rechts) */
+@keyframes b4DmGourd{0%{transform:none}10%{transform:translate(1px,-3px) rotate(-8deg);animation-timing-function:cubic-bezier(.55,0,.9,.6)}46%{transform:translate(4px,86px) rotate(70deg)}56%{transform:translate(7px,78px) rotate(84deg);animation-timing-function:cubic-bezier(.4,0,.8,.6)}66%{transform:translate(10px,86px) rotate(92deg)}84%{transform:translate(16px,86px) rotate(104deg)}100%{transform:translate(17px,86px) rotate(102deg)}}
+/* Haarband: segelt pendelnd zu Boden */
+@keyframes b4DmRib{0%{transform:none;opacity:1}25%{transform:translate(-6px,30px) rotate(-30deg)}50%{transform:translate(4px,70px) rotate(25deg)}75%{transform:translate(-4px,108px) rotate(-20deg)}100%{transform:translate(-2px,126px) rotate(-70deg);opacity:1}}
+
+/* ---------- Street Fighter at Night: flackert aus wie eine Neonreklame (Kante Magenta/Cyan, Zucken, Streifen), weg ist er;
+             nur der Koffer fällt, kippt um und springt auf, der Schlagring fällt klirrend daneben ---------- */
+#playerSide .unit.player.dead[data-death="b4night"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="b4night"] .a3-sh{animation:a3Off .6s 1.4s forwards}
+#playerSide .unit.player.dead[data-death="b4night"] .nf-body{transform-box:view-box;transform-origin:62px 157px;animation:b4NfOut 1.8s steps(1,end) forwards,b4NfSlump 1.8s ease-in forwards}
+#playerSide .unit.player.dead[data-death="b4night"] .nf-caseW{transform-origin:16.6px 127px;animation:b4NfCaseFall 1.4s .25s forwards}
+#playerSide .unit.player.dead[data-death="b4night"] .nf-knW{transform-origin:99.8px 97px;animation:b4NfKnFall 1.1s .4s forwards}
+@keyframes b4NfOut{0%{opacity:1;filter:none}10%{opacity:1;filter:drop-shadow(0 0 2px #ff3ad8) drop-shadow(0 0 1px #3ae8ff)}16%{opacity:.25}20%{opacity:1;filter:drop-shadow(0 0 3px #3ae8ff) brightness(1.3)}30%{opacity:.6;filter:drop-shadow(0 0 2px #ff3ad8) brightness(.7)}36%{opacity:.1}40%{opacity:.8;filter:drop-shadow(0 0 3px #ff3ad8) brightness(.6)}52%{opacity:.15;filter:brightness(.3)}58%{opacity:.55;filter:drop-shadow(0 0 2px #3ae8ff) brightness(.35)}66%{opacity:.05}72%{opacity:.3;filter:brightness(.2) blur(.5px)}82%,100%{opacity:0}}
+@keyframes b4NfSlump{0%{transform:none}25%{transform:translateX(-1.5px) skewX(3deg)}30%{transform:translateX(2px) skewX(-2deg)}45%{transform:translateY(2px) skewX(1deg)}60%{transform:translate(1px,4px) scaleY(.97)}100%{transform:translate(1px,6px) scaleY(.94)}}
+/* Koffer: fällt senkrecht, springt einmal ab und bleibt leicht schräg stehen; Scheine rutschen heraus */
+@keyframes b4NfCaseFall{0%{transform:none}8%{transform:translateY(-2px) rotate(2deg);animation-timing-function:cubic-bezier(.55,0,.9,.6)}40%{transform:translateY(30px) rotate(0deg)}50%{transform:translateY(27px) rotate(-4deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}62%{transform:translateY(30px) rotate(-7deg)}74%{transform:translateY(29.4px) rotate(-5deg)}86%,100%{transform:translateY(30px) rotate(-6deg)}}
+@keyframes b4NfKnFall{0%{transform:none}12%{transform:translate(2px,-3px) rotate(10deg);animation-timing-function:cubic-bezier(.55,0,.9,.6)}50%{transform:translate(6px,57px) rotate(80deg)}60%{transform:translate(9px,51px) rotate(130deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}72%{transform:translate(11px,57px) rotate(170deg)}82%{transform:translate(12px,55.6px) rotate(176deg)}90%,100%{transform:translate(12.6px,57px) rotate(180deg)}}
