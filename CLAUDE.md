@@ -24,7 +24,7 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 ## Feste Regeln (vom Nutzer)
 **Karten**
 1. Jede Karte hat ein **eigenes Bild** (`CARD_ART`, 54×54, kräftige Farben, dunkle Kontur, dezente Glanzlinien). Nie zwei Karten mit demselben Bild.
-1b. **Glanz dezent (alle Grafiken: Karten, Figuren, Effekte):** Glanzlichter sparsam und klein, nie großflächig oder so auffällig, dass sie das Motiv überstrahlen.
+1b. **Glanz sehr dezent (alle Grafiken: Karten, Figuren, Effekte, ab sofort immer):** minimal ok, aber sehr zurückhaltend – kleine, schwache Glanzlichter, nie großflächig oder auffällig.
 2. Neue Karten als normaler `CARDS`-Eintrag mit `spec` + `rarity` → erscheinen automatisch in Glossar und Kartenvorschau der Klassenwahl.
 3. Kartenfarbe nur nach Typ: Attack rot, Skill lila, Block blau, Power gelb. Typ `'buff'` heißt im Spiel **Power** („Power card“); „Buff“ = nur Status-Effekte.
 4. Keine Mittelpunkte „ · “ als Trenner in sichtbaren Texten (wirkt „nach KI“) – Zeilenumbruch, Komma oder natürlich formulieren. Kartentexte kurz, grammatikalisch korrekt. Einzelner Held: kein „it/they“, sondern „the hero“/„the target“ oder Pronomen weglassen; „they“ nur für mehrere.
