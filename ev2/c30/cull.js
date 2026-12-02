@@ -1,6 +1,7 @@
 /* ===== Executioner: Cull (02.12.) – Mercy Stroke, Reaper's Chain, Headsman's Verdict =====
    Cull: Schwelle wird NACH dem Grundtreffer der Karte geprüft ("Below X% HP"). Nicht-Boss (auch Elites) stirbt sofort, ignoriert Block, Intangible, Aegis;
    Boss bekommt stattdessen einen zweiten Treffer mit festem Wert (+ Edelstein-Schaden, Strength/Mark/Weak/Vulnerable wirken).
+   Assassinate (Flag crit:true → s.assn): Basistreffer ×1,5 am hintersten Gegner (oder Crit-Buff), danach Execute-Schwelle; Boss-Festtreffer und Kettenglieder ebenfalls ×1,5 auf solche Ziele.
    Kill-Pfad wie ein normaler Tod (killEnemy, Shadow Kill → Invisible, glOnKill). Ein Boss-Treffer zählt nicht als Cull.
    ax: c3:'cull', c3k = 1 Mercy (Einzelziel) | 2 Reaper (Kette) | 3 Headsman (Fläche), c3n = Schwelle %, c3m = Boss-Schaden, c3q = Kettenglieder, c3e = Energie-Deckel. */
 const CULL_T = {   // je Variante [normal, Upgrade, Foil, Foil+Upgrade]
@@ -21,15 +22,15 @@ try { KW_SCAN = null; } catch(e){}
 
 /* Karten */
 const CULLTXT = (mode) => (s, x, b) => {
-  const bs = mode === 1 ? `(bosses take ${C3V(x, b, 'c3m')} damage)` : `(bosses take ${C3V(x, b, 'c3m')})`;   // lange Karten: "damage" weglassen, damit der Text passt
+  const bs = `(bosses take ${C3V(x, b, 'c3m')})`;   // "damage" weglassen, damit der Text mit Assassinate passt
   const L = [C3K(cndOn('tBelow', x.c3n), mode === 3 ? `<b>Execute</b> all below ${C3V(x, b, 'c3n')}% HP ${bs}.` : mode === 2 ? `Target below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.` : `If the target is below ${C3V(x, b, 'c3n')}% HP: <b>Execute</b> ${bs}.`)];
   if(mode === 2) L.push(C3K(null, `<b>Execute</b>: chain, max ${x.c3q}.`));
   if(mode === 3) L.push(C3K(null, `<b>Execute</b>: +1 Energy`));
   return L; };
 c3Add({
-  ex_mercystroke:{name:'Mercy Stroke', rarity:'uncommon', cost:1, type:'attack', dmg:6, ax:{c3:'cull', c3k:1, c3n:20, c3m:10}, up:{dmg:2, ax:{c3n:5, c3m:3}}, upText:'8 damage, below 25%, bosses 13', c3kw:['Execute'], c3txt:CULLTXT(1)},
-  ex_reaperchain:{name:"Reaper's Chain", rarity:'rare', cost:2, type:'attack', atk:'back', dmg:7, ax:{c3:'cull', c3k:2, c3n:25, c3m:14, c3q:2}, up:{dmg:2, ax:{c3n:5, c3m:4}}, upText:'9 damage, below 30%, bosses 18', c3kw:['Execute'], c3txt:CULLTXT(2)},
-  ex_headsman:{name:"Headsman's Verdict", rarity:'legendary', cost:3, type:'attack', aoe:true, exhaust:true, dmg:10, ax:{c3:'cull', c3k:3, c3n:25, c3m:30, c3e:2}, up:{dmg:3, ax:{c3n:5, c3m:10}}, upText:'13 damage, below 30%, bosses 40', c3kw:['Execute'], c3txt:CULLTXT(3)},
+  ex_mercystroke:{name:'Mercy Stroke', rarity:'uncommon', cost:1, type:'attack', dmg:6, crit:true, ax:{c3:'cull', c3k:1, c3n:20, c3m:10}, up:{dmg:2, ax:{c3n:5, c3m:3}}, upText:'8 damage, below 25%, bosses 13', c3kw:['Execute'], c3txt:CULLTXT(1)},
+  ex_reaperchain:{name:"Reaper's Chain", rarity:'rare', cost:2, type:'attack', atk:'back', dmg:7, crit:true, ax:{c3:'cull', c3k:2, c3n:25, c3m:14, c3q:2}, up:{dmg:2, ax:{c3n:5, c3m:4}}, upText:'9 damage, below 30%, bosses 18', c3kw:['Execute'], c3txt:CULLTXT(2)},
+  ex_headsman:{name:"Headsman's Verdict", rarity:'legendary', cost:3, type:'attack', aoe:true, exhaust:true, dmg:10, crit:true, ax:{c3:'cull', c3k:3, c3n:25, c3m:30, c3e:2}, up:{dmg:3, ax:{c3n:5, c3m:10}}, upText:'13 damage, below 30%, bosses 40', c3kw:['Execute'], c3txt:CULLTXT(3)},
 }, 'assassin', 'assassin');
 { const A = {
   ex_mercystroke:`<circle cx="27" cy="27" r="23" fill="#2a0f22"/><rect x="5" y="31" width="44" height="12" rx="3" fill="#24222e" stroke="#08060c" stroke-width="2"/><rect x="8" y="34" width="9" height="6" rx="1.5" fill="#ff2a40"/><path d="M9.5 35.3 H15" stroke="#ffb0b8" stroke-width="1.2" stroke-linecap="round"/><path d="M20 34 V40 M27 34 V40 M34 34 V40 M41 34 V40" stroke="#3a3848" stroke-width="1.4"/><path d="M18.5 28 V46" stroke="#ffd040" stroke-width="1.8" stroke-dasharray="2.4 1.6"/><g transform="rotate(38 31 20)"><path d="M29.2 7 L32.8 7 L32.8 30 L31 36 L29.2 30Z" fill="#dfe4f0" stroke="#08060c" stroke-width="1.6" stroke-linejoin="round"/><path d="M30.4 9 V29" stroke="#fff" stroke-width="1" opacity=".9"/><rect x="25" y="4" width="12" height="3.4" rx="1.2" fill="#b0882a" stroke="#08060c" stroke-width="1.4"/><rect x="29.3" y="-4" width="3.4" height="8" rx="1" fill="#5a1a2a" stroke="#08060c" stroke-width="1.4"/><circle cx="31" cy="-5.5" r="2.2" fill="#ffd040" stroke="#08060c" stroke-width="1.2"/></g><path d="M12 44 Q11 48 12.5 50 Q14 48 13 44Z" fill="#ff2a40" stroke="#08060c" stroke-width="1"/>`,
@@ -73,12 +74,14 @@ async function cullTry(h, e, o, K, force){
   if(!force && !(e.hp / e.maxHp * 100 < o.n)) return null;
   if(e.boss){
     if(!PREVIEW){ cullFx(e); await sleep(260); }
-    c3OwnerHit(h, e, o.m); cullKilled(h, K, e); return 'boss'; }
+    c3OwnerHit(h, e, K && K.cullA && K.cullA.has(e) ? Math.round(o.m * 1.5) : o.m);   // Assassinate: Boss-Festtreffer ebenfalls ×1,5
+    cullKilled(h, K, e); return 'boss'; }
   return (await cullKill(h, e, K)) ? 'cull' : null;
 }
 function cullStatus(s, e){ if(s.poison) applyStatus(e, 'poison', s.poison); if(s.weak) applyStatus(e, 'weak', s.weak); if(s.vuln) applyStatus(e, 'vulnerable', s.vuln);
   if(s.burn) applyStatus(e, 'burn', s.burn); if(s.ice) applyStatus(e, 'ice', s.ice); if(s.mark) applyStatus(e, 'mark', s.mark); }
 C3H.cull = {
+  hit:(h, s, t, K) => { if(s.assn && (h.status.critBuff || t === rearmost())) (K.cullA = K.cullA || new Set()).add(t); return 0; },   // merkt Assassinate-Ziele (Basis-Treffer ×1,5 macht der Standardpfad)
   pre:(h, c, s, d, t, r, K) => { K.cullInv = !!h.status.invis; },
   post:async (h, c, s, d, K) => {
     const x = s.ax, k = x.c3k, T = CULL_T[k], base = T.dmg[cullIdx(c)];
@@ -90,7 +93,8 @@ C3H.cull = {
       while(r === 'cull' && n < x.c3q && !h.dead){
         const nx = alive().slice().sort((a, b) => a.hp - b.hp)[0]; if(!nx) break; n++;
         if(!PREVIEW){ try { AX.flash(nx, '#ff2a2a', {b:1}); } catch(e){} await sleep(220); }
-        const amt = krHit(h, s, nx, K, Math.round(s.dmg * (K.cullInv ? INVIS_MULT : 1)));
+        let amt = krHit(h, s, nx, K, Math.round(s.dmg * (K.cullInv ? INVIS_MULT : 1)));
+        if(K.cullA && K.cullA.has(nx)) amt = Math.round(amt * 1.5);          // Assassinate auch auf Kettenglieder
         const dealt = c3OwnerHit(h, nx, amt); cullStatus(s, nx); krOnHit(h, s, nx, K, dealt); cullKilled(h, null, nx);
         r = nx.dead ? null : await cullTry(h, nx, o, K); }
       return; }
