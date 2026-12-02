@@ -6,6 +6,18 @@ for i in range(2):
     pass
 rep("    () => { gxHintDone(); dispatch({t:'socket', h:h.id, card:c.id, gem:g.id}); gxAfter(); });",
     "    () => { gxHintDone(); gxSockPending = {cid:c.id, n:c.gems.length, vals:[...makeCard(c).querySelectorAll('.cdesc b')].map(b => b.textContent), col:gemColor(g)}; dispatch({t:'socket', h:h.id, card:c.id, gem:g.id}); gxAfter(); });", 2)
+# 02.12.: Warteschlange – Oberfläche nur einmal pro Klick neu aufbauen. Der Aufbau zu Beginn läuft erst vor dem nächsten Frame
+# (und nur, wenn die Aktion dann noch läuft); der Aufbau nach der letzten Aktion entfällt, weil direkt danach der Schluss-Aufbau kommt.
+rep("""  qRunning = true; const run = S.runId; refreshUI();
+  let reflow = false;""", """  qRunning = true; const run = S.runId; requestAnimationFrame(() => { if(qRunning && S.runId === run) refreshUI(); });
+  let reflow = false;""")
+rep("""    S.waiting = false;
+    refreshUI();
+  }
+  if(S.runId === run){ qRunning = false; refreshUI();""", """    S.waiting = false;
+    if(Q.length || S.runId !== run) refreshUI();
+  }
+  if(S.runId === run){ qRunning = false; refreshUI();""")
 # Statusleiste nur bei Änderung neu, dann Buff-Level-up hüpfen lassen
 rep("  el.querySelector('.statuses').innerHTML = statusHTML(u);",
     "  { const sb = el.querySelector('.statuses'), sh = statusHTML(u); if(sb._h !== sh){ sb.innerHTML = sh; sb._h = sh; } gxBuffBump(u, sb); }")
@@ -475,7 +487,8 @@ function gxEvShow(snap, cfg = {}){
   let t = 380 * k; const tBar = t; if(bars.length) t += 1500 * k; const tGold = t; if(golds.length) t += 900 * k;
   const tGem = t; t += gems.length * 420 * k + (gems.length ? 250 * k : 0); const tCard = t; const addN = cards.filter(x => !x.lost).length; t += cards.length ? 1000 * k : 0; if(addN) t += 1500 * k;   // neue Karten: länger lesbar, dann wegfliegen
   const tNote = t; t += notes.length * 260 * k + (notes.length ? 200 * k : 0);
-  const T = t + (addN ? 450 : 1400) * k, L = gxLayer('gxtop', T + 80);
+  const T = t + (addN ? 450 : 1400) * k, L = gxLayer('gxtop', T + 80); gxEvLayer = L;
+  gxEvLater(() => { if(!L.isConnected) return;                         // 02.12.: Aufbau erst nach dem ersten Frame – die Reaktion auf den Klick wird zuerst gezeichnet
   const dim = document.createElement('div'); dim.className = 'gxrk-dim'; L.appendChild(dim); dim.animate([{opacity:0}, {opacity:1, offset:.06}, {opacity:1, offset:.9}, {opacity:0}], {duration:T, fill:'forwards'});
   const box = document.createElement('div'); box.className = 'gxrk gxbl gxev'; box.style.setProperty('--tc', col); L.appendChild(box);
   const maxM = s => Math.max(s.mx, s.h.maxHp);
@@ -490,7 +503,7 @@ function gxEvShow(snap, cfg = {}){
   { const hh = box.offsetHeight, lim = innerHeight * .9; if(hh > lim) box.style.zoom = String(lim / hh); }
   box.animate([{opacity:0, transform:'translate(-50%,-46%) scale(.94)'}, {opacity:1, transform:'translate(-50%,-50%) scale(1)', offset:.05}, {opacity:1, transform:'translate(-50%,-50%)', offset:.9}, {opacity:0, transform:'translate(-50%,-52%)'}], {duration:T, fill:'forwards'});
   const show = (el, at) => el.animate([{opacity:0, maxHeight:'0px', transform:'scale(.94)'}, {opacity:.45, maxHeight:'200px', transform:'scale(.96)', offset:.35}, {opacity:1, maxHeight:'200px', transform:'scale(1)'}], {duration:520 * k, delay:at, fill:'both', easing:'ease-out'});
-  const snd = (n, o) => { try { AUDIO.sfx(n, o); } catch(e){} };
+  const snd = (n, o) => { if(!L.isConnected) return; try { AUDIO.sfx(n, o); } catch(e){} };   // abgebrochenes Fenster bleibt still
   /* HP / max HP */
   bars.forEach((s, i) => {
     const row = box.querySelector(`[data-b="${i}"]`), bar = row.querySelector('.gxrk-bar'), fill = row.querySelector('.gxrk-fill'), chip = row.querySelector('.gxrk-chip'), lab = row.querySelector('span'), dmg = row.querySelector('.gxbl-dmg');
@@ -554,14 +567,19 @@ function gxEvShow(snap, cfg = {}){
     }); }
   /* Hinweise */
   box.querySelectorAll('.gxev-note').forEach((el, i) => { show(el, tNote + i * 260 * k); setTimeout(() => snd('bump'), tNote + i * 260 * k); });
+  });
   return T;
 }
+let gxEvLayer = null;
+const gxEvLater = f => requestAnimationFrame(() => setTimeout(() => { try { f(); } catch(e){ console.error(e); } }, 0));
 const gxWait = ms => ms ? new Promise(r => setTimeout(r, ms)) : null;
 const GXS = () => { try { return gxSnap(); } catch(e){ return null; } };
 let gxEvUntil = 0;
 const GXE = (sn, cfg) => {                                             // Ergebnis-Fenster laufen nacheinander, nie übereinander
   const run = () => { try { const T = gxEvShow(sn, cfg) || 0; if(T) gxEvUntil = performance.now() + T + 120; return T; } catch(e){ console.error(e); return 0; } };
   const wait = gxEvUntil - performance.now();
+  if(wait > 0 && !gxOff() && playerSlots().length < 2){                  // 02.12.: Solo wartet nicht auf das alte Fenster – es wird sofort abgelöst (Koop unverändert)
+    if(gxEvLayer){ gxEvLayer.remove(); gxEvLayer = null; } gxEvUntil = 0; return run(); }
   if(wait <= 0 || gxOff()) return run();
   setTimeout(run, wait); return wait + 2600;
 };

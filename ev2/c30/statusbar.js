@@ -28,17 +28,21 @@ function sbSet2(sb, need){   /* 2. Reihe reserviert (Klasse sbt2): nur bei Wechs
 }
 const sbRoQ = new Set();   /* Breite geaendert -> im naechsten Frame neu einpassen (nicht im Observer selbst: sonst ResizeObserver-Schleife) */
 const sbRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => { for(const e of es){ const sb = e.target, w = Math.round(e.contentRect.width); if(sb._row === w) continue; sb._row = w; sbRoQ.add(sb); }
-  if(sbRoQ.size) requestAnimationFrame(() => { const L = [...sbRoQ]; sbRoQ.clear(); L.forEach(sb => { if(sb.isConnected && sb._u && sb._u.el && sb._u.el.contains(sb)) try { sbFit(sb._u); } catch(x){} }); }); }) : null;
+  if(sbRoQ.size) requestAnimationFrame(() => { const L = [...sbRoQ]; sbRoQ.clear(); L.forEach(sb => { if(sb.isConnected && sb._u && sb._u.el && sb._u.el.contains(sb)) try { sb._fk = null; sbFit(sb._u); } catch(x){} }); }); }) : null;
 function sbFit(u){
   const sb = u && u.el && u.el.querySelector && u.el.querySelector('.statuses'); if(!sb) return;
   sb._u = u; if(!sb._ro && typeof ResizeObserver === 'function'){ sb._ro = 1; sbRO.observe(sb); }   /* Breite der Einheit aendert sich auch ohne updateUnit (Gleiten/Stauchen) */
+  /* 02.12.: Inhalt und Block unveraendert -> nicht neu messen (clientWidth erzwingt sonst nach jedem updateUnit ein Layout der ganzen Seite).
+     Breitenaenderungen meldet sbRO (setzt _fk zurueck), Fenstergroesse der resize-Handler. */
+  const K0 = sb._h + '|' + (u.el.classList.contains('blocked') ? 1 : 0);
+  if(sbRO && sb._fk && sb._fk0 === K0 && sb._ff === sb.firstElementChild) return;
   const first = sb.firstElementChild, W = sb.clientWidth, K = sb._h + '|' + W + '|' + (u.el.classList.contains('blocked') ? 1 : 0);   /* Block verschiebt die Reihe (Innenabstand) */
   if(sb._fk === K && sb._ff === first) return;
   sb.querySelectorAll('.sb-chip').forEach(c => c.remove());
   const its = [...sb.querySelectorAll('.status')];
   its.forEach(i => i.classList.remove('sb-hid'));
   sb.classList.remove('sb2');
-  if(!its.length || !W){ sb._fk = null; if(!its.length){ sbSet2(sb, false); sb.style.translate = ''; } return; }
+  if(!its.length || !W){ sb._fk = null; if(!its.length){ sbSet2(sb, false); sb.style.translate = ''; sb._fk = '0'; sb._fk0 = K0; sb._ff = sb.firstElementChild; } return; }
   const rowOf = el => Math.round((el.offsetTop - its[0].offsetTop) / Math.max(1, its[0].offsetHeight));
   const rows = () => its.filter(i => !i.classList.contains('sb-hid')).reduce((m, i) => Math.max(m, rowOf(i)), 0);
   if(rows() > 0){
@@ -62,7 +66,7 @@ function sbFit(u){
       if(r0.length){ const L = Math.min(...r0.map(e => e.getBoundingClientRect().left)) / k - cur, B = bk.getBoundingClientRect().right / k; dx = Math.max(0, Math.ceil(B + 3 - L)); } }
     const v = dx ? dx + 'px 0' : ''; if(sb.style.translate !== v){ sb.style.translate = v; if(typeof fitEnemySide === 'function') requestAnimationFrame(() => { try { fitEnemySide(); } catch(e){} }); }   /* Feldabstand neu messen */
   }
-  sb._fk = K; sb._ff = sb.firstElementChild;
+  sb._fk = K; sb._fk0 = K0; sb._ff = sb.firstElementChild;
   if(sb._open) sbPanelOpen(sb.querySelector('.sb-chip'));
 }
 { const _uuS = updateUnit; updateUnit = function(u){ const r = _uuS.apply(this, arguments); try { if(!PREVIEW && u && u.el) sbFit(u); } catch(e){} return r; }; }
