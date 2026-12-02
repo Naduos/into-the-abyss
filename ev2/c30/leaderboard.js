@@ -255,7 +255,7 @@ function lbOpen(){
     <div class="lb-nav"><div class="lb-tabs">${[1, 2, 3, 4].map(n => `<button class="lb-tab b-no" data-p="${n}">${n} Player${n > 1 ? 's' : ''}</button>`).join('')}</div><div class="lb-diffs">${dis}</div></div>
     <div class="lb-body"></div><div class="lb-foot"><div class="lb-foot-t"></div><button class="lb-close b-no" id="lbClose">Close</button></div></div>`;
   stage.appendChild(w); document.body.classList.add('lb-open');
-  w.addEventListener('pointerdown', e => e.stopPropagation()); w.addEventListener('click', e => { if(e.target === w) lbClose(); });
+  w.addEventListener('pointerdown', e => e.stopPropagation()); w.addEventListener('click', e => { if(e.target === w){ if(LB.view) lbBack(); else lbClose(); } });   // Klick daneben: aus Deck/Detail eine Ebene zurück, sonst schließen
   w.querySelector('#lbX').onclick = w.querySelector('#lbClose').onclick = lbClose;
   w.querySelectorAll('.lb-tab').forEach(b => b.onclick = () => { LB.tab = +b.dataset.p; lbLoad(); });
   addEventListener('keydown', lbKey, true);
