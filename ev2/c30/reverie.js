@@ -168,3 +168,35 @@ C3H.dwAwake = {post:async (h, c, s) => {
   if(k){ c3Energy(h, k); drawCards(h, k); }
   if(!PREVIEW) updateUnit(h); }};
 C3H.dwPact = {post:async (h, c, s) => { for(const u of living()){ u.dwPact = (u.dwPact || 0) + s.ax.dwN; if(!PREVIEW) updateUnit(u); } }};
+
+/* ---------- Spec-Edelstein Reverie (02.12.) – nur Dreamweaver, ab Legendary ----------
+   Legendary: Karte bekommt Reverie. Prismatic (Stufe 6): zusätzlich Kosten 1 weniger (mind. 0). Kein Fleeting (noFleet).
+   Gesperrt: Power-Karten, Karten mit Reverie (eigene oder schon ein Reverie-Edelstein), Dreamcopies, Banish-Karten (bekommen nie Reverie). Vanish-Karten erlaubt.
+   Wirkung: s.ax.dwRev = 1 über den normalen Edelstein-Weg (stats) → krPost legt die Kopie in h.dwRev. Die Dreamcopy übernimmt zwar die Edelsteine,
+   aber krPost behandelt gespielte Dreamcopies im eigenen Zweig (kein neues Reverie) → keine Schleife. */
+GEM_TYPES.reveriegem = {name:'Reverie', spec:'dreamweaver', minTier:5, noFleet:true, prism:true, color:'#4b2a8c', adj:'Echoing',
+  fx:t => t >= 6 ? 'Card gains Reverie, costs 1 less' : 'Card gains Reverie'};
+for(const sp of ['dreamweaver']){ const L = SPEC_GEMS[sp] = SPEC_GEMS[sp] || []; if(!L.includes('reveriegem')){ L.push('reveriegem'); L.sort((a, b) => GEM_TYPES[a].minTier - GEM_TYPES[b].minTier); } }
+{ const _asg = applySpecGem; applySpecGem = function(s, type, t, f){
+    if(type === 'reveriegem'){ s.ax = {...(s.ax || {}), dwRev:1}; if(t >= 6) s.cost = Math.max(0, s.cost - 1); return; }
+    return _asg.apply(this, arguments); }; }
+{ const _cs0 = canSocket0; canSocket0 = function(c, g){
+    const r = _cs0.apply(this, arguments);
+    if(r || !g || g.rune || g.type !== 'reveriegem') return r;
+    const d = CARDS[c.key];
+    if(c.dwCopy) return 'Dreamcopies cannot gain Reverie';
+    if(d.type === 'buff') return 'Power cards cannot gain Reverie';
+    if((c.gems || []).some(x => x.type === 'reveriegem')) return 'Already has Reverie';
+    const st = stats({...c, gems:[]});
+    if(st.ax && st.ax.dwRev) return 'Already has Reverie';
+    if(st.banish) return 'Banish cards cannot gain Reverie';
+    return ''; }; }
+/* Kartentext: Reverie aus dem Edelstein (nicht auf Dreamcopies, die Kopie hat keines) */
+{ const _dp = krDescPost; krDescPost = function(c, s, d, L){ const r = _dp.apply(this, arguments);
+    try { if(s.ax && s.ax.dwRev && !c.dwCopy && !(d.ax && d.ax.dwRev) && (c.gems || []).some(g => g.type === 'reveriegem')) L.push(DW_RV); } catch(e){}
+    return r; }; }
+{ const _kw2 = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw2.apply(this, arguments); try { if(s && s.ax && s.ax.dwRev && !(c && c.dwCopy)) add('Reverie'); } catch(e){} return r; }; }
+/* Symbol: Edelstein mit kleinem Mond */
+{ const _gs2 = gemSVG; gemSVG = function(g, size = 16){ const h = _gs2.apply(this, arguments);
+    if(!g || g.rune || g.type !== 'reveriegem' || size < 20) return h;
+    return h.replace(/<\/svg>\s*$/, `<path d="M23 10.5 A6.5 6.5 0 1 0 23 21.5 A8 8 0 0 1 23 10.5Z" fill="#f2e9ff" stroke="#2a1560" stroke-width="1" stroke-linejoin="round"/><circle cx="26.5" cy="14.5" r="1.3" fill="#f2e9ff" stroke="#2a1560" stroke-width=".6"/></svg>`); }; }

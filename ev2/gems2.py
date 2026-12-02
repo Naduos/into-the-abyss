@@ -58,5 +58,13 @@ R("""<span><em>${sp.passiveName}:</em> ${HS_PASSIVE_COMPACT[vSpec] ? HS_PASSIVE_
 # Heldenwahl: Platz-Beschriftungen (Rear/3./2./Front) liegen vor der ausblendenden Klassenliste
 s = s.replace('</head>', '<style>#heroSelect .hs-slots{position:relative;z-index:4;overflow:visible}#heroSelect .hs-slot{overflow:visible}#heroSelect .hs-slot .hs-pos{z-index:6}</style></head>', 1)
 # Glossar: Regel für Edelsteine pro Treffer
-R("""Every gem also exists as a FLEETING gem: double effect, but the card can then only be played once per fight.'""", """Every gem also exists as a FLEETING gem: double effect, but the card can then only be played once per fight. Gems that work per hit give their bonus on every hit; Attacks with only one hit (also Area and Splash) get double.'""")
+R("""Every gem also exists as a FLEETING gem: double effect, but the card can then only be played once per fight.'""", """Every gem also exists as a FLEETING gem: double effect, but the card can then only be played once per fight. Gems that work per hit give their bonus on every hit; Attacks with only one hit (also Area and Splash) get double. Debuff gems (Poison, Burn, Ice, Bleed, Mark, Dream …) also work on Skills with a single enemy target and give double there.'""")
 R("""  if(s.leech) L.push(`Heal <b class="up">${s.leech}</b> HP per hit (max <b>${s.leechCap}</b>).`);""", """  if(s.leech) L.push(`Heal <b class="up">${s.leech}</b> HP${_gm ? ' per hit' : ''} (max <b>${s.leechCap}</b>).`);""")
+
+# 02.12.: Debuff-Edelsteine (GEM_TYPES[k].skillDebuff) auch auf Skills mit Einzelziel: Beschriftung + Regel
+R("""${t.attackOnly ? `<div class="gt-only">Attacks only${t.noAoe ? ' (not ALL-enemy)' : ''}</div>` : ''}""", """${t.attackOnly ? `<div class="gt-only">${t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only'}${t.noAoe ? ' (not ALL-enemy)' : ''}</div>` : ''}""")
+R("""${T.attackOnly ? '<span class="gt-only"> (Attacks only' + (T.noAoe ? ', not ALL-enemy' : '') + ')</span>' : ''}""", """${T.attackOnly ? '<span class="gt-only"> (' + (T.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only') + (T.noAoe ? ', not ALL-enemy' : '') + ')</span>' : ''}""")
+R("""${T.attackOnly ? ', attacks' : ''}${T.noFleet""", """${T.attackOnly ? (T.skillDebuff ? ', attacks and single-target Skills' : ', attacks') : ''}${T.noFleet""")
+R("""  if(t.attackOnly && !d.dmg && !d.blockStrike) return g.type === 'radius' ? 'Attacks, heals, Block or buffs only' : 'Attacks only';""", """  if(t.skillDebuff && t.attackOnly && !d.dmg && !d.blockStrike){                  // Debuff-Edelstein: auch Skills mit Einzelziel (kein Area/Zufall)
+    const st = stats({...c, gems:[]}); if(needsTarget(st) && !st.aoe && !st.random) return ''; return 'No enemy target on this card'; }
+  if(t.attackOnly && !d.dmg && !d.blockStrike) return g.type === 'radius' ? 'Attacks, heals, Block or buffs only' : 'Attacks only';""")

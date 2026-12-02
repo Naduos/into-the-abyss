@@ -25,12 +25,19 @@ const GEM_PH = {
   riftgem:    {v:t => t - 1, third:true, fx:(F, t, f) => `+${(t - 1) * f} Damage per Rune in your deck`},
   depthgem:   {v:t => t - 3, third:true, fx:(F, t, f) => `+${(t - 3) * f} Damage per Depth`},
 };
-const GEM_RULE_TIP = "Gem bonus: applies on every hit. Attacks with only one hit (also Area and Splash) get double.";
+const GEM_RULE_TIP = "Gem bonus: applies on every hit. Attacks with only one hit (also Area and Splash) get double. Debuff gems also double on Skills with a single enemy target.";
+/* ---- Debuff-Edelsteine auf Skills (02.12.) ----
+   Flag GEM_TYPES[k].skillDebuff = true: der Edelstein legt einen Status auf den Gegner und darf auch auf Skills, die einen einzelnen Gegner als Ziel haben (Einzelziel, kein Area/Zufall).
+   Dort gilt wie bei Einzeltreffer-Angriffen der doppelte Wert (c3GemDouble). Area-/Zufalls-Skills ohne Einzelziel: nicht erlaubt (Spec-Edelsteine) bzw. einfacher Wert ueber GEM_FLEX (Poison/Burn/Ice).
+   Neuer Debuff-Edelstein (z. B. Virulent): GEM_PH-Eintrag, ggf. Feld in GEM_PH_PATHS, applySpecGem/stats-Wirkung und GEM_TYPES[k].skillDebuff = true; attackOnly:true dazu, damit canSocket0 die Regel durchsetzt. */
+const GEM_SKILL_DEBUFF = ['poison', 'burn', 'ice', 'toxingem', 'bleedgem', 'markgem', 'dreamgem', 'debtgem'];
+GEM_SKILL_DEBUFF.forEach(k => { if(GEM_TYPES[k]) GEM_TYPES[k].skillDebuff = true; });
+const gemFurTxt = type => GEM_TYPES[type] && GEM_TYPES[type].skillDebuff ? ', ×2 on single-hit Attacks and single-target Skills' : ', ×2 on single-hit Attacks';
 function gemPhText(type, t, f){
   const P = GEM_PH[type], v = P.v(t) * f;
   if(P.third) return P.fx(0, t, f) + ', ×2 on single-hit Attacks';
   if(!v) return P.fx(0, t, f);
-  return P.fx(v, t, f) + ', ×2 on single-hit Attacks';   // 01.12.: kurz statt Zahl
+  return P.fx(v, t, f) + gemFurTxt(type);   // 01.12.: kurz statt Zahl
 }
 for(const k in GEM_PH) if(GEM_TYPES[k]) GEM_TYPES[k].fx = t => gemPhText(k, t, 1);
 /* Fleeting: Schwellen nicht mitverdoppeln (nur die Wirkung) */
@@ -59,12 +66,15 @@ gemTileHTML = function(g, extra = ''){
 function gemSnap(s){ const o = {}; GEM_PH_PATHS.forEach(p => o[p] = gemGet(s, p)); o.dmgMax = s.dmgMax || 0; o.backstab = s.backstab ? s.backstab.slice() : null; o.perDepth = s.perDepth || 0; o.runeScale = s.runeScale || 0; o.flex = {...(s._flex || {})}; return o; }
 function gemPerHit(s, g, b){                                         // nur merken, was der Edelstein gibt; verdoppelt wird am Ende von stats (c3GemDouble)
   if(!g || g.rune || !GEM_PH[g.type]) return;
-  const D = s._gemD = s._gemD || {};
-  for(const p of GEM_PH_PATHS){ const dl = gemGet(s, p) - b[p]; if(dl > 0) D[p] = (D[p] || 0) + dl; }
+  const D = s._gemD = s._gemD || {}, DD = GEM_TYPES[g.type] && GEM_TYPES[g.type].skillDebuff ? (s._gemDD = s._gemDD || {}) : null;   // DD: nur Debuff-Anteile (fuer Einzelziel-Skills)
+  for(const p of GEM_PH_PATHS){ const dl = gemGet(s, p) - b[p]; if(dl > 0){ D[p] = (D[p] || 0) + dl; if(DD) DD[p] = (DD[p] || 0) + dl; } }
   const dD = (s.perDepth || 0) - b.perDepth, dR = (s.runeScale || 0) - b.runeScale;
   if(dD > 0) D.perDepth = (D.perDepth || 0) + dD; if(dR > 0) D.runeScale = (D.runeScale || 0) + dR;
 }
 function c3GemDouble(s, d){
+  if(d && d.type !== 'attack' && d.type !== 'buff' && s._gemDD && !s.aoe && !s.random && !s.hitsMax && (s.hits || 1) === 1 && needsTarget(s)){   // Skill mit Einzelziel: Debuff-Anteile doppelt
+    for(const p of GEM_PH_PATHS){ const v = s._gemDD[p]; if(v) gemPut(s, p, gemGet(s, p) + v); }
+    s.gemX2 = true; return; }
   const D = s._gemD; if(!D || !d || d.type !== 'attack' || !(s.dmg > 0) || (s.hits || 1) !== 1 || s.hitsMax > 1) return;
   for(const p of GEM_PH_PATHS){ const v = D[p]; if(!v) continue; gemPut(s, p, gemGet(s, p) + v);
     if(p === 'dmg'){ if(s.dmgMax){ s.dmgMin = (s.dmgMin || 0) + v; s.dmgMax += v; } if(s.backstab) s.backstab = s.backstab.map(x => x + v); } }
@@ -93,3 +103,12 @@ function gemFirstLine(s){
   if(s.gemRuneScale || s.gemPerDepth) P.push('gem bonus full');
   return P.length ? `First hit ${P.join(', ')}.` : '';
 }
+
+/* Skills mit Gegner-Ziel und Bleed-Edelstein: Bleed wird nach der Karte auf das Ziel gelegt (bei Angriffen macht das krOnHit) */
+{ const _kpS = krPost; krPost = async function(h, c, s, d, K){
+    const r = await _kpS.apply(this, arguments);
+    try { const t = K && K.c3t, bl = s.kx && s.kx.bleed;
+      if(bl && !s.dmg && d.type !== 'attack' && t && !t.hero && !t.dead && t.hp > 0 && !(K.bled && K.bled.has(t)) && !h.dead){
+        const b0 = (stats({...c, gems:[]}).kx || {}).bleed || 0, n = bl - b0;
+        if(n > 0) applyStatus(t, 'bleed', n); } } catch(e){ console.error(e); }
+    return r; }; }
