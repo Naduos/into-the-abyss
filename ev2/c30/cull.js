@@ -57,7 +57,7 @@ function cullKilled(h, K, e){                                              // wi
   if(h.spec === 'assassin' && !h.status.invis) applyStatus(h, 'invis', 1);   // Shadow Kill (Flag, nicht stapeln) (die gleiche Karte hat Invisible schon beim Start verbraucht)
 }
 async function cullKill(h, e, K){
-  if(!PREVIEW){ floatText(e, 'EXECUTED!', 'crit-f'); cullFx(e); await sleep(380); }
+  if(!PREVIEW){ await execFx(e, false); }               // Execute-Animation (execfx.js) statt Schwebetext; Einschlag bei ~190 ms, Tod danach
   else CULL.pv[CULL.run + ':' + e.id] = 1;
   if(e.dead) return false;
   delete e.status.intangible; delete e.status.aegis; e.block = 0;
@@ -73,7 +73,7 @@ async function cullTry(h, e, o, K, force){
   if(!e || e.dead || e.hp <= 0) return null;
   if(!force && !(e.hp / e.maxHp * 100 < o.n)) return null;
   if(e.boss){
-    if(!PREVIEW){ cullFx(e); await sleep(260); }
+    if(!PREVIEW){ await execFx(e, true); }               // Boss: nur Hieb + Schnitt (execfx.js)
     c3OwnerHit(h, e, K && K.cullA && K.cullA.has(e) ? Math.round(o.m * 1.5) : o.m);   // Assassinate: Boss-Festtreffer ebenfalls ×1,5
     cullKilled(h, K, e); return 'boss'; }
   return (await cullKill(h, e, K)) ? 'cull' : null;
