@@ -3,13 +3,21 @@
    Die Godot-Exportvorlage enthält schon ein Symbol in 6 Größen (16–256 px). Dieses Skript
    überschreibt die Bilddaten an Ort und Stelle mit icon.png (gleiche Größen, gleiche Länge;
    256 px als PNG, das kleiner sein muss als der vorhandene Platz).
-   Aufruf: python3 tools/set_exe_icon.py <exe> <icon.png>"""
+   Aufruf: python3 tools/set_exe_icon.py <exe> <icon.png|icon.ico>
+   Mit .ico werden die fertigen Einzelbilder je Größe genommen (eigener Saum je Größe), fehlende aus dem größten skaliert."""
 import io, struct, sys
 import pefile
 from PIL import Image
 
 exe, png = sys.argv[1], sys.argv[2]
-src = Image.open(png).convert('RGBA')
+src = Image.open(png)
+frames = {}
+if png.lower().endswith('.ico'):
+    for sz in src.info.get('sizes', []):
+        src.size = sz; frames[sz[0]] = src.copy().convert('RGBA')
+    src = frames[max(frames)]
+else:
+    src = src.convert('RGBA')
 pe = pefile.PE(exe, fast_load=True)
 pe.parse_data_directories(directories=[pefile.DIRECTORY_ENTRY['IMAGE_DIRECTORY_ENTRY_RESOURCE']])
 data = bytearray(pe.__data__)
@@ -38,9 +46,11 @@ for k in range(count):
     bw, bh, cc, res, planes, bpp, nbytes, icon_id = struct.unpack_from('<BBBBHHIH', data, p)
     size = bw or 256
     s = icons[icon_id]
-    img = src.resize((size, size), Image.LANCZOS)
+    img = frames.get(size) or src.resize((size, size), Image.LANCZOS)
     if size >= 256:
         buf = io.BytesIO(); img.save(buf, 'PNG', optimize=True); blob = buf.getvalue()
+        if len(blob) > s.Size:                      # Platz in der Vorlage zu knapp -> Farben reduzieren
+            buf = io.BytesIO(); img.quantize(256, method=Image.FASTOCTREE, dither=Image.NONE).save(buf, 'PNG', optimize=True); blob = buf.getvalue()
     else:
         blob = dib(img)
     if len(blob) > s.Size:
