@@ -125,36 +125,74 @@ IDLE.knockout = function(h){
   return 'gloves'; };
 
 /* ======================= Drunk Kung Fu Master (Schwarz/Weiß/Rot) ======================= */
-(() => {
+window.B4_DM_BUILD = (form) => {
 const {OL, SO, SK, SKD, SKH, f1, limb, limb2} = B4, {sv, lg, shadow} = A3;
 const SKF = '#f0c2a0', SKFD = '#c98e6a';
 const defs = lg('dmPant', '#3a3a42', '#0e0e12') + lg('dmWh', '#ffffff', '#cfd2da') + lg('dmRed', '#e8323a', '#8a0c14') + lg('dmHair', '#3a3440', '#0c0a10') + lg('dmSk', '#f4caa6', '#d29a74') +
   `<radialGradient id="dmGo" cx=".36" cy=".3" r=".85"><stop offset="0" stop-color="#ff6a5a"/><stop offset=".5" stop-color="#c81a24"/><stop offset="1" stop-color="#5a060c"/></radialGradient>`;
 /* Kalebasse (roter Lack, schwarze Schnur, weiße Quaste), Mitte = Griffpunkt */
+/* Körperform-Fassungen (Nutzer wählt): 'old' = weich, weite Hose; 'mix' = Zwischenstufe; 'v' = V-Form, enge Hose */
+const DM_FORMS = ['old', 'mix', 'v'], DM_DEF = 'v';
+const F = DM_FORMS.includes(form) ? form : DM_DEF;
+const SHR = {old:[77, 68], mix:[78.3, 67.7], v:[79.6, 67.4]}[F], ELR = [94, 74], HR = [102, 57];
+const AL = {old:['M47 69 Q36 76 31 90', [47, 69], [36, 79], 'M44 70 Q37 75 33.6 83'], mix:['M45.8 68.5 Q35.5 75.5 31 90', [45.8, 68.5], [35.5, 79], 'M43 69.7 Q36.7 74.8 33.5 83'], v:['M44.6 68 Q35 75 31 90', [44.6, 68], [35, 79], 'M42 69.4 Q36.4 74.6 33.4 83']}[F];
+const RHL = {old:'M79 66.6 L92 71', mix:'M80.3 66.3 L92 71', v:'M81.6 66 L92 71'}[F];
+const {pants, feet, sash, torso} = {
+  pants:{old:`<path d="M42 100 Q29 128 33.6 150 L58 150 L62 121 L66 150 L90.4 150 Q95 128 82 100Z" fill="url(#dmPant)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M44.6 116 Q50.6 127 46.6 146 M79.4 116 Q73.4 127 77.4 146" stroke="#55555f" stroke-width="1.4" fill="none" stroke-linecap="round"/><path d="M62 121 V148" stroke="${OL}" stroke-width="1.2"/>
+  <path d="M33.4 145.6 H58.4 L58 151 H33.8Z M65.6 145.6 H90.6 L90.2 151 H66Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M37 105 Q33.6 118 33 130" stroke="#6a6a76" stroke-width="1" fill="none" opacity=".5"/>`,
+    mix:`<path d="M45.3 100 Q36 112 35.6 128 Q35 140 37.5 150 L58.2 150 Q59 136 62 121.5 Q65 136 65.8 150 L86.5 150 Q89 140 88.4 128 Q88 112 78.7 100Z" fill="url(#dmPant)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M46 115 Q51 126.5 48 145.5 M78 115 Q73 126.5 76 145.5" stroke="#55555f" stroke-width="1.35" fill="none" stroke-linecap="round"/><path d="M62 121.5 Q61.4 136 61.8 148" stroke="${OL}" stroke-width="1.15" fill="none"/>
+  <path d="M37.2 145.6 H58.5 L58.2 151 H37.5Z M65.5 145.6 H86.8 L86.5 151 H65.8Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M40.5 105.5 Q37.5 118 37.3 130" stroke="#6a6a76" stroke-width="1" fill="none" opacity=".5"/>`,
+    v:`<path d="M48.6 100 Q41 113 40.4 128 Q39.4 140 41.4 150 L58.4 150 Q59 136 62 122 Q65 136 65.6 150 L82.6 150 Q84.6 140 83.6 128 Q83 113 75.4 100Z" fill="url(#dmPant)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M47.6 114 Q51.6 126 49.4 145 M76.4 114 Q72.4 126 74.6 145" stroke="#55555f" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M62 122 Q61 136 61.6 148" stroke="${OL}" stroke-width="1.1" fill="none"/>
+  <path d="M41 145.6 H58.6 L58.4 151 H41.2Z M65.4 145.6 H83 L82.8 151 H65.6Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>
+  <path d="M44 106 Q41.4 118 41.6 130" stroke="#6a6a76" stroke-width="1" fill="none" opacity=".5"/>`}[F],
+  feet:{old:`<path d="M35 151 Q34 157 39 157.6 H56 Q57.6 155 56.4 151Z M67.6 151 Q66.4 155 68 157.6 H85 Q90 157 89 151Z" fill="${SKF}" stroke="${SO}" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M44 154.6 V157 M48 154.6 V157 M76 154.6 V157 M80 154.6 V157" stroke="${SKFD}" stroke-width=".8"/>`,
+    mix:`<path d="M38.7 151 Q37 157 41.5 157.6 H56.5 Q58 155 56.9 151Z M67.1 151 Q66 155 67.5 157.6 H82.5 Q87 157 85.3 151Z" fill="${SKF}" stroke="${SO}" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M46 154.6 V157 M49.8 154.6 V157 M74.2 154.6 V157 M78 154.6 V157" stroke="${SKFD}" stroke-width=".8"/>`,
+    v:`<path d="M42.4 151 Q40 157 44 157.6 H57 Q58.4 155 57.4 151Z M66.6 151 Q65.6 155 67 157.6 H80 Q84 157 81.6 151Z" fill="${SKF}" stroke="${SO}" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M48 154.6 V157 M51.6 154.6 V157 M72.4 154.6 V157 M76 154.6 V157" stroke="${SKFD}" stroke-width=".8"/>`}[F],
+  sash:{old:`<path d="M42 97.4 H82 L82.6 106 H41.4Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/><path d="M42.4 99.6 H81.6" stroke="#ff8a80" stroke-width=".8" opacity=".45"/>
+  <g class="dm-sashEnd" style="transform-origin:80px 103px"><path d="M76 103 Q81 112 79 124 L83.6 123 Q86 112 80.6 103Z M79.6 103 Q87 109 88.4 120 L92 117.6 Q89 108 82.6 102Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <ellipse cx="79.6" cy="102" rx="3.6" ry="3" fill="#b0141c" stroke="${OL}" stroke-width="1.4"/>`,
+    mix:`<path d="M45.4 97 H78.6 L79.6 105.7 H44.4Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/><path d="M45.8 99.2 H78.2" stroke="#ff8a80" stroke-width=".8" opacity=".45"/>
+  <g class="dm-sashEnd" style="transform-origin:76.8px 102.7px"><path d="M73.2 102.7 Q78.2 111.7 76.2 123.7 L80.8 122.7 Q83.2 111.7 77.8 102.7Z M76.8 102.7 Q84.2 108.7 85.6 119.7 L89.2 117.3 Q86.2 107.7 79.8 101.7Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <ellipse cx="76.8" cy="101.7" rx="3.6" ry="3" fill="#b0141c" stroke="${OL}" stroke-width="1.4"/>`,
+    v:`<path d="M48.4 96.6 H75.6 L76.6 105.4 H47.4Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/><path d="M48.8 98.8 H75.2" stroke="#ff8a80" stroke-width=".8" opacity=".45"/>
+  <g class="dm-sashEnd" style="transform-origin:74px 102.4px"><path d="M70.4 102.4 Q75.4 111.4 73.4 123.4 L78 122.4 Q80.4 111.4 75 102.4Z M74 102.4 Q81.4 108.4 82.8 119.4 L86.4 117 Q83.4 107.4 77 101.4Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/></g>
+  <ellipse cx="74" cy="101.4" rx="3.6" ry="3" fill="#b0141c" stroke="${OL}" stroke-width="1.4"/>`}[F],
+  torso:{old:`<path d="M46 66 Q62 60.6 78 66 L80.6 99 H43.4Z" fill="url(#dmSk)" stroke="${SO}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M45.6 70 Q62 66 78.4 70 L79 85 Q62 81.4 45 85Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M45.8 74.6 Q62 71 78.6 74.6 M45.4 79.6 Q62 76 78.8 79.6 M56 71 L60 84 M68 70.6 L64 83" stroke="#a8acb8" stroke-width="1" fill="none"/>
+  <path d="M58.6 90.6 Q62 93 65.4 90.6" stroke="${SKD}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M50 67.4 Q55 66 59 66.6" stroke="#fff" stroke-width="1" fill="none" opacity=".45" stroke-linecap="round"/>`,
+    mix:`<path d="M44.3 65.7 Q62 60 79.7 65.7 Q82 71 80.2 82 Q79 90 78.2 98.5 H45.8 Q45 90 43.8 82 Q42 71 44.3 65.7Z" fill="url(#dmSk)" stroke="${SO}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M44 70 Q62 65.8 80 70 Q80.2 78 79.2 85 Q62 81.4 44.8 85 Q43.8 78 44 70Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M44.3 74.6 Q62 70.8 79.9 74.6 M44.5 79.7 Q62 75.9 79.6 79.7 M55.8 70.9 L59.8 84 M68.2 70.5 L64.2 83" stroke="#a8acb8" stroke-width="1" fill="none"/>
+  <path d="M49.8 88.4 Q51.6 92 51 96 M74.2 88.4 Q72.4 92 73 96" stroke="${SKD}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".5"/>
+  <path d="M59 91.4 Q62 93.6 65 91.4" stroke="${SKD}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M49 66.8 Q54 65.4 58.6 66" stroke="#fff" stroke-width="1" fill="none" opacity=".42" stroke-linecap="round"/>`,
+    v:`<path d="M42.6 65.4 Q62 59.4 81.4 65.4 Q84 71 80.4 82 Q77.2 90 75.8 98 H48.2 Q46.8 90 43.6 82 Q40 71 42.6 65.4Z" fill="url(#dmSk)" stroke="${SO}" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M42.4 70 Q62 65.6 81.6 70 Q81.4 78 79.4 85 Q62 81.4 44.6 85 Q42.6 78 42.4 70Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
+  <path d="M42.8 74.6 Q62 70.6 81.2 74.6 M43.6 79.8 Q62 75.8 80.4 79.8 M55.6 70.8 L59.6 84 M68.4 70.4 L64.4 83" stroke="#a8acb8" stroke-width="1" fill="none"/>
+  <path d="M51.4 88 Q53.6 92 52.6 96 M72.6 88 Q70.4 92 71.4 96" stroke="${SKD}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/>
+  <path d="M59.4 92 Q62 94.2 64.6 92" stroke="${SKD}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M48 66.4 Q53 64.8 58 65.4" stroke="#fff" stroke-width="1" fill="none" opacity=".4" stroke-linecap="round"/>`}[F]
+};
 const gourd = `<g class="dm-gourd"><path d="M0 -15.4 Q4.2 -15.4 4 -11 Q8.8 -9 8.4 -3.4 Q8 1 4.6 2.4 Q10 5 10 11 Q9.6 18.6 0 19 Q-9.6 18.6 -10 11 Q-10 5 -4.6 2.4 Q-8 1 -8.4 -3.4 Q-8.8 -9 -4 -11 Q-4.2 -15.4 0 -15.4Z" fill="url(#dmGo)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
   <path d="M-3 -18.6 H3 V-15 H-3Z" fill="#6a4a32" stroke="${OL}" stroke-width="1.2"/><path d="M-5 2.2 Q0 4.2 5 2.2" stroke="${OL}" stroke-width="2.6" fill="none"/><path d="M-5 2.2 Q0 4.2 5 2.2" stroke="#2a2a30" stroke-width="1.2" fill="none"/>
   <path d="M4.6 3 Q9 7 7.4 12.6" stroke="#f4f4f8" stroke-width="1.2" fill="none" stroke-linecap="round"/><path d="M7.4 12.6 l-1.4 4.2 M7.4 12.6 l.4 4.4 M7.4 12.6 l2 3.8" stroke="#f4f4f8" stroke-width=".9" stroke-linecap="round"/>
   <path d="M-5.4 -6.4 Q-5 -9.4 -2.4 -10.4 M-6.6 8.4 Q-6 5.4 -3 4.8" stroke="#ffb4ac" stroke-width="1" fill="none" stroke-linecap="round" opacity=".45"/></g>`;
-const SHR = [79.6, 67.4], ELR = [94, 74], HR = [102, 57];
-const pants = `<path d="M48.6 100 Q41 113 40.4 128 Q39.4 140 41.4 150 L58.4 150 Q59 136 62 122 Q65 136 65.6 150 L82.6 150 Q84.6 140 83.6 128 Q83 113 75.4 100Z" fill="url(#dmPant)" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>
-  <path d="M47.6 114 Q51.6 126 49.4 145 M76.4 114 Q72.4 126 74.6 145" stroke="#55555f" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M62 122 Q61 136 61.6 148" stroke="${OL}" stroke-width="1.1" fill="none"/>
-  <path d="M41 145.6 H58.6 L58.4 151 H41.2Z M65.4 145.6 H83 L82.8 151 H65.6Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/>
-  <path d="M44 106 Q41.4 118 41.6 130" stroke="#6a6a76" stroke-width="1" fill="none" opacity=".5"/>`;
-const feet = `<path d="M42.4 151 Q40 157 44 157.6 H57 Q58.4 155 57.4 151Z M66.6 151 Q65.6 155 67 157.6 H80 Q84 157 81.6 151Z" fill="${SKF}" stroke="${SO}" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M48 154.6 V157 M51.6 154.6 V157 M72.4 154.6 V157 M76 154.6 V157" stroke="${SKFD}" stroke-width=".8"/>`;
-const sash = `<path d="M48.4 96.6 H75.6 L76.6 105.4 H47.4Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/><path d="M48.8 98.8 H75.2" stroke="#ff8a80" stroke-width=".8" opacity=".45"/>
-  <g class="dm-sashEnd"><path d="M70.4 102.4 Q75.4 111.4 73.4 123.4 L78 122.4 Q80.4 111.4 75 102.4Z M74 102.4 Q81.4 108.4 82.8 119.4 L86.4 117 Q83.4 107.4 77 101.4Z" fill="url(#dmRed)" stroke="${OL}" stroke-width="1.5" stroke-linejoin="round"/></g>
-  <ellipse cx="74" cy="101.4" rx="3.6" ry="3" fill="#b0141c" stroke="${OL}" stroke-width="1.4"/>`;
-const torso = `<path d="M42.6 65.4 Q62 59.4 81.4 65.4 Q84 71 80.4 82 Q77.2 90 75.8 98 H48.2 Q46.8 90 43.6 82 Q40 71 42.6 65.4Z" fill="url(#dmSk)" stroke="${SO}" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M42.4 70 Q62 65.6 81.6 70 Q81.4 78 79.4 85 Q62 81.4 44.6 85 Q42.6 78 42.4 70Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
-  <path d="M42.8 74.6 Q62 70.6 81.2 74.6 M43.6 79.8 Q62 75.8 80.4 79.8 M55.6 70.8 L59.6 84 M68.4 70.4 L64.4 83" stroke="#a8acb8" stroke-width="1" fill="none"/>
-  <path d="M51.4 88 Q53.6 92 52.6 96 M72.6 88 Q70.4 92 71.4 96" stroke="${SKD}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/>
-  <path d="M59.4 92 Q62 94.2 64.6 92" stroke="${SKD}" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M48 66.4 Q53 64.8 58 65.4" stroke="#fff" stroke-width="1" fill="none" opacity=".4" stroke-linecap="round"/>`;
-const dmL = limb2('M44.6 68 Q35 75 31 90', 8.6, SKF, SO, [44.6, 68], [35, 79], 'M42 69.4 Q36.4 74.6 33.4 83');
+
+
+
+
+const dmL = limb2(AL[0], 8.6, SKF, SO, AL[1], AL[2], AL[3]);
 const armLU = `<g class="dm-armL">${dmL.under}</g>`;
 const armL = `<g class="dm-armL">${dmL.over}<path d="M27.8 86 L35.4 88.6 L34.4 92.4 L26.8 89.8Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.2"/>
   <circle cx="30" cy="93.6" r="5" fill="${SKF}" stroke="${SO}" stroke-width="1.6"/><path d="M27 92.6 Q30 94.6 33 92.4" stroke="${SKFD}" stroke-width=".9" fill="none"/></g>`;
-const dmR = limb2(`M${SHR} L${ELR}`.replace(/,/g, ' '), 8.6, SKF, SO, SHR, ELR, 'M81.6 66 L92 71'), armRUp = dmR.over;
+const dmR = limb2(`M${SHR} L${ELR}`.replace(/,/g, ' '), 8.6, SKF, SO, SHR, ELR, RHL), armRUp = dmR.over;
 const armRU = `<g class="dm-armR"><g class="dm-armRi">${dmR.under}</g></g>`;
 const armRFore = `${limb(`M${ELR} L${HR}`.replace(/,/g, ' '), 8, SKF, SO)}<path d="M95.4 66.4 L101.2 69.6 L99.4 73 L93.6 69.8Z" fill="url(#dmWh)" stroke="${OL}" stroke-width="1.2"/>`;
 const hand = `<circle cx="${HR[0]}" cy="${HR[1]}" r="4.8" fill="${SKF}" stroke="${SO}" stroke-width="1.6"/>`;
@@ -176,9 +214,9 @@ const neck = `<path d="M57 56 H67 V66 Q62 67.4 57 66Z" fill="${SKF}"/><path d="M
 const bubbles = `<g class="dm-bub" fill="#fff6e6" stroke="#8a7a6a" stroke-width=".5">${[[108, 38, 2.2, 0], [113, 33, 1.6, 1.3], [104, 30, 1.3, 2.4]].map(([x, y, r, b]) => `<circle cx="${x}" cy="${y}" r="${r}" opacity="0"><animate attributeName="opacity" values="0;.75;0" dur="3.6s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="cy" values="${y};${y - 16}" dur="3.6s" begin="${b}s" repeatCount="indefinite"/></circle>`).join('')}</g>`;
 const body = `${shadow(40)}<g class="dm-sw"><g class="dm-body"><g class="dm-legs">${pants}${feet}</g>${armLU}${armRU}<g class="dm-tor">${torso}${sash}</g>${armL}
   <g class="dm-headW"><g class="dm-head">${hairBack}${neck}${face}${hairFront}</g></g>${armR}</g>${ribbon}${gourdW}${handW}${bubbles}</g>`;
-SPEC_ART.drunkmaster = sv(body, defs); try { SPEC_ART_BASE.drunkmaster = SPEC_ART.drunkmaster; ART_ANIM.drunkmaster = ''; } catch(e){}
-window.B4_DM = {SHR, ELR, HR};
-})();
+return {svg:sv(body, defs), SHR, ELR, HR, form:F}; };
+/* gewählte Fassung (zum Vergleich vorher window.B4_DM_SHAPE = 'old' | 'mix' | 'v' setzen) */
+{ const r = B4_DM_BUILD(window.B4_DM_SHAPE); SPEC_ART.drunkmaster = r.svg; try { SPEC_ART_BASE.drunkmaster = r.svg; ART_ANIM.drunkmaster = ''; } catch(e){} window.B4_DM = r; }
 
 /* Ruhe-Moment Drunk Master: hebt die Kalebasse an den Mund, Kopf in den Nacken, kleiner Schluck – dann ein Hickser (kleiner Hüpfer, Blase) */
 IDLE.drunkmaster = function(h){
