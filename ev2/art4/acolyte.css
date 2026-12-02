@@ -1,0 +1,8 @@
+/* Cthulhu's Acolyte (ENTWURF art4): Tod – der Körper zerfließt zu Tinte und sinkt in die Pfütze, Robe und Amulett bleiben als Requisiten liegen */
+#playerSide .unit.player.dead[data-death="a4aco"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a4aco"] .ac4-body{transform-box:view-box;transform-origin:62px 156px;animation:a4AcoMelt 1.15s forwards}
+#playerSide .unit.player.dead[data-death="a4aco"] .ac4-amu{animation:a4AcoOff .01s .3s forwards}
+#playerSide .unit.player.dead[data-death="a4aco"] .a3-sh{animation:a4AcoOff .5s .3s forwards}
+@keyframes a4AcoMelt{0%{transform:none;opacity:1}8%{transform:translateX(-1.2px)}16%{transform:translateX(1.2px)}26%{transform:scale(1.03,.98);opacity:1}
+  55%{transform:scale(1.14,.66) skewX(2deg);opacity:.75}80%{transform:scale(1.28,.3);opacity:.35}100%{transform:scale(1.36,.08);opacity:0}}
+@keyframes a4AcoOff{to{opacity:0}}
