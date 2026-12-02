@@ -51,7 +51,7 @@ const A = {
   c3_houseoftraps:`${bg('#f2c14a', .3)}<path d="M10 26 L27 10 L44 26 V44 H10Z" fill="#6a4a2a" stroke="#2a1a08" stroke-width="1.8"/><rect x="22" y="32" width="10" height="12" fill="#2a1a08"/><path d="M14 44 L18 38 L22 44 M32 44 L36 38 L40 44" stroke="#dfe6ee" stroke-width="1.6" fill="none"/>${coin(27, 22, 3.4)}`,
   c3_stickyfingers:`${bg('#f2c14a')}<path d="M14 40 Q12 24 18 22 L20 32 M20 30 Q20 16 25 16 L25 30 M25 28 Q26 14 31 16 L30 30 Q34 22 38 26 Q34 34 32 40Z" fill="#ffd8a8" stroke="#6a3a14" stroke-width="1.5" stroke-linejoin="round"/>${drop(22, 12, .5, '#9aff6a')}${star(40, 14, 4, '#ffe27a')}`,
   c3_grandtheft:`${bg('#f2c14a', .3)}<path d="M14 18 H40 L36 42 H18Z" fill="#3a2a4a" stroke="#120a1a" stroke-width="1.6"/><path d="M18 18 Q27 8 36 18" fill="none" stroke="#120a1a" stroke-width="2"/>${coin(22, 28, 4)}${coin(32, 30, 4)}${star(27, 36, 4, '#ffe27a')}`,
-  /* Assassin – Executioner / Deathbringer */
+  /* Assassin – Reaper / Deathbringer */
   c3_twistknife:`${bg('#ff4a3a')}${blade(27, 26, 20, 1.1)}<path d="M14 18 A14 14 0 0 1 40 18" fill="none" stroke="#ffd0c0" stroke-width="2"/><path d="M40 18 L36 14 M40 18 L42 13" stroke="#ffd0c0" stroke-width="2"/>`,
   c3_exposedthroat:`${bg('#ff4a3a')}<path d="M18 46 Q16 30 22 24 Q27 20 32 24 Q38 30 36 46Z" fill="#5a3a3a" stroke="#1a0a0a" stroke-width="1.5"/><path d="M20 32 Q27 36 34 32" stroke="#ff4a3a" stroke-width="2.4" fill="none"/>${reticle(27, 32, 9, '#ffd24a')}`,
   c3_openseason:`${bg('#ff4a3a', .25)}${reticle(20, 24, 8)}${reticle(36, 30, 7)}${shield(40, 14, .55, '#c8d8ee', '#3a4a6a')}${blade(14, 40, -45, .6)}`,

@@ -8,5 +8,5 @@ R("  radiance:  {icon:'radianceIcon',  tip:(n, u) => `Radiant Burn: takes ${n} d
   "  radiance:  {icon:'radianceIcon',  show:(n, u) => m2LeftMax(u, 'm2dot') || n, tip:(n, u) => `Radiant Burn: takes ${n} damage at the start of its turn (Wrath). ${m2LeftMax(u, 'm2dot')} turn${m2LeftMax(u, 'm2dot') > 1 ? 's' : ''} left.${(u.m2dot || []).length > 1 ? m2LeftTxt(u, 'm2dot', 'damage') : ''}`},")
 R("  fear:       {icon:'fearIcon',      tip:n => `Fearful: deals ${n}% less damage this turn.`},",
   "  fear:       {icon:'fearIcon',      show:() => 1, tip:n => `Fearful: deals ${n}% less damage. 1 turn left (ends after this round).`},")
-R("  hunted:    {icon:'huntedIcon',    tip:n => `Hunter's Mark: Back Attacks of the Executioner deal +${n} damage to it this turn.`},",
-  "  hunted:    {icon:'huntedIcon',    show:() => 1, tip:n => `Hunter's Mark: Back Attacks of the Executioner deal +${n} damage to it. 1 turn left (ends after this turn).`},")
+R("  hunted:    {icon:'huntedIcon',    tip:n => `Hunter's Mark: Back Attacks of the Reaper deal +${n} damage to it this turn.`},",
+  "  hunted:    {icon:'huntedIcon',    show:() => 1, tip:n => `Hunter's Mark: Back Attacks of the Reaper deal +${n} damage to it. 1 turn left (ends after this turn).`},")

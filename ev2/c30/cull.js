@@ -1,4 +1,4 @@
-/* ===== Executioner: Cull (02.12.) – Mercy Stroke, Reaper's Chain, Headsman's Verdict =====
+/* ===== Reaper: Cull (02.12.) – Mercy Stroke, Reaper's Chain, Headsman's Verdict =====
    Cull: Schwelle wird NACH dem Grundtreffer der Karte geprüft ("Below X% HP"). Nicht-Boss (auch Elites) stirbt sofort, ignoriert Block, Intangible, Aegis;
    Boss bekommt stattdessen einen zweiten Treffer mit festem Wert (+ Edelstein-Schaden, Strength/Mark/Weak/Vulnerable wirken).
    Assassinate (Flag crit:true → s.assn): Basistreffer ×1,5 am hintersten Gegner (oder Crit-Buff), danach Execute-Schwelle; Boss-Festtreffer und Kettenglieder ebenfalls ×1,5 auf solche Ziele.
