@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const R = '/home/claude/dev/';
 // --- Formel (aus ev2/c30/lbscore.js) ---
-const F = new Function(fs.readFileSync(R + 'ev2/c30/lbscore.js', 'utf8') + '\nreturn {lbScore, lbFightPts, lbOtherPts, lbBase, LB_AVG_TURNS, LB_TIME_MAX, LB_TIME_MIN, LB_WIN_BONUS};')();
+const F = new Function(fs.readFileSync(R + 'ev2/c30/lbscore.js', 'utf8') + '\nreturn {lbScore, lbBreakdown, LB_STAT_KEYS, LB_STAT_TOP, lbFightPts, lbOtherPts, lbBase, LB_AVG_TURNS, LB_TIME_MAX, LB_TIME_MIN, LB_WIN_BONUS};')();
 const avg = F.LB_AVG_TURNS.n[0];
 const short = F.lbFightPts(5, 'n', 2), mid = F.lbFightPts(5, 'n', Math.round(avg)), long = F.lbFightPts(5, 'n', 12), huge = F.lbFightPts(5, 'n', 60);
 assert(short > mid && mid > long, 'kurzer Kampf zaehlt mehr');
@@ -27,7 +27,7 @@ const sync = (await import('node:child_process')).spawnSync('python3', [R + 'too
 fs.writeFileSync('/tmp/lb_worker_test.mjs', code);
 const W = (await import('/tmp/lb_worker_test.mjs')).default;
 const db = new DatabaseSync(':memory:');
-db.exec("CREATE TABLE runs (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')), players INTEGER NOT NULL CHECK (players BETWEEN 1 AND 4), names TEXT NOT NULL, classes TEXT NOT NULL DEFAULT '', difficulty TEXT NOT NULL DEFAULT 'normal', score INTEGER NOT NULL, won INTEGER NOT NULL DEFAULT 0, act INTEGER NOT NULL DEFAULT 1, fights INTEGER NOT NULL DEFAULT 0, elites INTEGER NOT NULL DEFAULT 0, bosses INTEGER NOT NULL DEFAULT 0, events INTEGER NOT NULL DEFAULT 0, turns INTEGER NOT NULL DEFAULT 0, deaths INTEGER NOT NULL DEFAULT 0, version TEXT NOT NULL DEFAULT '', run_id TEXT UNIQUE, ip_hash TEXT DEFAULT '')");
+db.exec("CREATE TABLE runs (id INTEGER PRIMARY KEY AUTOINCREMENT, created_at TEXT NOT NULL DEFAULT (datetime('now')), players INTEGER NOT NULL CHECK (players BETWEEN 1 AND 4), names TEXT NOT NULL, classes TEXT NOT NULL DEFAULT '', difficulty TEXT NOT NULL DEFAULT 'normal', score INTEGER NOT NULL, won INTEGER NOT NULL DEFAULT 0, act INTEGER NOT NULL DEFAULT 1, fights INTEGER NOT NULL DEFAULT 0, elites INTEGER NOT NULL DEFAULT 0, bosses INTEGER NOT NULL DEFAULT 0, events INTEGER NOT NULL DEFAULT 0, turns INTEGER NOT NULL DEFAULT 0, deaths INTEGER NOT NULL DEFAULT 0, version TEXT NOT NULL DEFAULT '', run_id TEXT UNIQUE, ip_hash TEXT DEFAULT '', stats TEXT NOT NULL DEFAULT '{}')");
 const env = {DB: {prepare(sql){ const st = db.prepare(sql); let a = []; const o = {bind(...x){ a = x; return o; }, async first(){ return st.get(...a) || null; }, async all(){ return {results: st.all(...a)}; }, async run(){ st.run(...a); return {success: true}; }}; return o; }}};
 let ipn = 0;
 const call = async (method, path, body, ip = '1.1.1.1') => { const r = await W.fetch(new Request('https://x.test' + path, {method, headers: {'CF-Connecting-IP': ip}, body: body === undefined ? undefined : typeof body === 'string' ? body : JSON.stringify(body)}), env); return {status: r.status, cors: r.headers.get('Access-Control-Allow-Origin'), j: await r.text().then(t => t ? JSON.parse(t) : null)}; };
@@ -65,4 +65,45 @@ assert.equal(last.status, 429); assert.equal(db.prepare("SELECT COUNT(*) n FROM 
 await call('POST', '/submit', good('run-eeeeeeee1', {fl: [[1, 'n', 3], [2, 'n', 3], [3, 'n', 3], [10, 'b', 5]], ol: []}), '5.5.5.5');
 r = await call('GET', '/top?players=2&limit=3'); assert.equal(r.j.rows.length, 3); assert(r.j.rows[0].score >= r.j.rows[1].score && r.j.rows[0].rank === 1);
 assert.equal((await call('GET', '/top?players=9')).status, 400); assert.equal((await call('GET', '/nope')).status, 404);
+// --- stats + /run ---
+const mkStats = (players, over = {}) => ({own: Array.from({length: players}, (_, i) => i % 2), rt: 5400, rounds: 120, ev: 3, sh: 1, ca: 2, kN: 40, kE: 5, kB: 2, bio: 2, h: Array.from({length: players}, (_, i) => Object.fromEntries([['dead', i % 2], ...F.LB_STAT_KEYS.map((k, j) => [k, 100 + i * 10 + j])])), ...over});
+r = await call('POST', '/submit', good('run-ffffffff1', {stats: mkStats(2)}), '6.6.6.1'); assert.equal(r.status, 200, JSON.stringify(r.j));
+r = await call('GET', '/run?id=run-ffffffff1'); assert.equal(r.status, 200); const D = r.j.run;
+assert.equal(D.players, 2); assert.deepEqual(D.names, ['Kaelen', 'Mira']); assert.equal(D.stats.h.length, 2); assert.equal(D.stats.h[1].dead, 1); assert.equal(D.stats.h[0].dmg, 100); assert.equal(D.stats.rt, 5400);
+assert.deepEqual(D.stats.fl, good('x').fl, 'Kampfliste aus dem geprueften Lauf'); assert.deepEqual(D.stats.own, [0, 1]); assert.equal(D.rank, 1); assert.equal(D.version, '0.6.9'); assert(/^\d{4}-\d\d-\d\d$/.test(D.date));
+assert.equal(D.fights, 4); assert.equal(D.bosses, 1); assert.equal(D.elites, 1); assert.equal(D.events, 1); assert.equal(D.deaths, 1);
+const bd = F.lbBreakdown({fl: D.stats.fl, ol: D.stats.ol, deaths: D.deaths, won: D.won, difficulty: D.difficulty}); assert.equal(bd.total, D.score, 'Aufschluesselung == Score');
+r = await call('GET', '/top?players=2&limit=50'); const row = r.j.rows.find(x => x.run_id === 'run-ffffffff1'); assert.deepEqual(row.own, [0, 1], '/top liefert own'); assert(!('stats' in row), 'keine Statistik in /top');
+assert.equal(r.j.rows.find(x => x.run_id === 'run-aaaaaaaa1').own, null, 'alter Eintrag ohne own');
+r = await call('GET', '/run?id=run-aaaaaaaa1'); assert.equal(r.status, 200); assert.deepEqual(r.j.run.stats, {}, 'ohne Stats: leeres Objekt');
+assert.equal((await call('GET', '/run?id=nope-nope-nope')).status, 404); assert.equal((await call('GET', '/run?id=x')).status, 400); assert.equal((await call('GET', '/run')).status, 400);
+// Validierung: boese Werte werden geklemmt/gesaeubert, falsche Form -> ohne Stats (Lauf zaehlt trotzdem)
+const evil = mkStats(2); evil.h[0].dmg = -5; evil.h[0].hp = 'abc'; evil.h[0].shield = 1e20; evil.h[0].evil = 'x'.repeat(5000); evil.h[1].dmg = 12.7; evil.extra = {a: 1}; evil.rt = null; evil.own = [0, 9];
+r = await call('POST', '/submit', good('run-ffffffff2', {stats: evil}), '6.6.6.2'); assert.equal(r.status, 200);
+const E2 = (await call('GET', '/run?id=run-ffffffff2')).j.run.stats;
+assert.equal(E2.h[0].dmg, 0); assert.equal(E2.h[0].hp, 0); assert.equal(E2.h[0].shield, 99999999); assert(!('evil' in E2.h[0]) && !('extra' in E2)); assert.equal(E2.h[1].dmg, 13); assert.equal(E2.rt, 0); assert(!('own' in E2), 'ungueltiges own verworfen');
+assert(Object.keys(E2.h[0]).length === F.LB_STAT_KEYS.length + 2);
+for(const [n, st] of [['falsche Heldenzahl', mkStats(3)], ['kein Array', {h: 'x'}], ['String', 'hallo'], ['Zahl', 5]]){
+  r = await call('POST', '/submit', good('run-gggggggg' + n.length, {stats: st}), '6.6.6.' + (3 + n.length)); assert.equal(r.status, 200, n);
+  assert.deepEqual((await call('GET', '/run?id=run-gggggggg' + n.length)).j.run.stats, {}, n); }
+r = await call('POST', '/submit', good('run-hhhhhhhh1'), '6.6.7.1'); assert.equal(r.status, 200, 'Upload ohne stats bleibt gueltig');
+const big = mkStats(4); big.h = big.h.slice(0, 2); r = await call('POST', '/submit', good('run-hhhhhhhh2', {stats: big}), '6.6.7.2'); assert.equal(r.status, 200);
+const raw4 = db.prepare("SELECT length(stats) n FROM runs WHERE run_id='run-ffffffff1'").get().n; assert(raw4 < 16384, 'Stats-Groesse ' + raw4);
+// groesster Fall: 4 Helden, 40 Raeume
+const fl40 = [], ol40 = []; for(let q = 1; q <= 40; q++){ if(q % 10 === 0) fl40.push([q, 'b', 8]); else if(q % 3 === 0) ol40.push(q); else fl40.push([q, q % 5 === 0 ? 'e' : 'n', 5]); }
+const st4 = mkStats(4); for(const h of st4.h){ for(const k of F.LB_STAT_KEYS) h[k] = 9999999; h.d = Array.from({length: 70}, (_, i) => ['card_key_' + i, 1, 1, [['crit', 4, 1], ['power', 3, 0]], '']); } Object.assign(st4, {rt: 99999, rounds: 9999});
+r = await call('POST', '/submit', good('run-iiiiiiii1', {players: 4, names: ['A', 'B', 'C', 'D'], classes: ['Barbarian', 'Thief', 'Druid', 'Melody'], fl: fl40, ol: ol40, stats: st4}), '6.6.8.1'); assert.equal(r.status, 200, JSON.stringify(r.j));
+const big4 = db.prepare("SELECT length(stats) n FROM runs WHERE run_id='run-iiiiiiii1'").get().n; assert(big4 < 16384 && big4 > 100, 'Maximalfall ' + big4); console.log('Stats-Bytes (Maximalfall):', big4);
+const w = fs.readFileSync(R + 'cloudflare/leaderboard-worker.js', 'utf8'); assert(!/`|\$\{/.test(w), 'Worker ohne Backticks und "${"');
+// --- Decks ---
+const hv = mkStats(4); for(const h of hv.h) h.d = Array.from({length: 60}, (_, i) => ['a_rather_long_card_key_number_' + i, 1, 1, [['crit_gem_type', 4, 1], ['power_gem_type', 3, 0], ['other_gem_type', 3, 0]], 'rune_of_marking']);
+r = await call('POST', '/submit', good('run-kkkkkkkk1', {players: 4, names: ['A', 'B', 'C', 'D'], classes: ['Barbarian', 'Thief', 'Druid', 'Melody'], stats: hv}), '6.6.9.9'); assert.equal(r.status, 200);
+{ const Z = (await call('GET', '/run?id=run-kkkkkkkk1')).j.run.stats; assert.equal(Z.h.length, 4); assert.deepEqual(Z.h[0].d, [], 'zu grosse Decks fallen weg, Zahlen bleiben'); assert.equal(Z.h[0].dmg, 100); }
+assert.equal(JSON.parse(db.prepare("SELECT stats FROM runs WHERE run_id='run-iiiiiiii1'").get().stats).h[0].d.length, 60, 'max 60 Karten je Held');
+const dk = mkStats(2); dk.h[0].d = [['slash', 1, 0, [['crit', 2, 0], ['power', 5, 1]], ''], ['Bad Key!', 0, 0, [], ''], ['ok_card', 2, 1, [['a b', 1, 0], ['pow', 99, 1], 'x'], 'marking'], 'nope', ['k', 0, 0, [], '<img>']];
+dk.h[1].d = 'kaputt';
+r = await call('POST', '/submit', good('run-jjjjjjjj1', {stats: dk}), '6.6.9.1'); assert.equal(r.status, 200);
+const DD = (await call('GET', '/run?id=run-jjjjjjjj1')).j.run.stats.h;
+assert.deepEqual(DD[0].d, [['slash', 1, 0, [['crit', 2, 0], ['power', 5, 1]], ''], ['ok_card', 1, 1, [['pow', 9, 1]], 'marking'], ['k', 0, 0, [], '']], JSON.stringify(DD[0].d)); assert.deepEqual(DD[1].d, []);
+const w2 = fs.readFileSync(R + 'cloudflare/leaderboard-worker.js', 'utf8'); assert(!/`|\$\{/.test(w2));
 console.log('lb_t OK');

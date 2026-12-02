@@ -20,13 +20,16 @@ function lbTimeF(t, room, turns){ const avg = LB_AVG_TURNS[t][lbAct(room) - 1], 
   return Math.min(LB_TIME_MAX, Math.max(LB_TIME_MIN, 1 + LB_TIME_SLOPE * (avg - z) / avg)); }
 const lbFightPts = (room, t, turns) => lbBase(room) * LB_TYPE_MULT[t] * lbTimeF(t, room, turns);
 const lbOtherPts = room => lbBase(room) * LB_NONFIGHT;
-function lbScore(run){
-  let raw = 0, maxRoom = 0;
-  for(const [r, t, z] of run.fl || []){ raw += lbFightPts(r, t, z); maxRoom = Math.max(maxRoom, r); }
-  for(const r of run.ol || []){ raw += lbOtherPts(r); maxRoom = Math.max(maxRoom, r); }
-  const pen = Math.min(raw * LB_DEATH_CAP, (run.deaths || 0) * LB_DEATH_PEN);
-  let sc = raw - pen;
-  if(run.won) sc += LB_WIN_BONUS + (maxRoom >= LB_ROOMS_MAX ? LB_CLEAR_BONUS : 0);
+function lbBreakdown(run){   // Aufschluesselung der Punkte (fuer die Detailansicht), total == lbScore
+  let fights = 0, other = 0, maxRoom = 0;
+  for(const [r, t, z] of run.fl || []){ fights += lbFightPts(r, t, z); maxRoom = Math.max(maxRoom, r); }
+  for(const r of run.ol || []){ other += lbOtherPts(r); maxRoom = Math.max(maxRoom, r); }
+  const raw = fights + other, pen = Math.min(raw * LB_DEATH_CAP, (run.deaths || 0) * LB_DEATH_PEN);
+  const win = run.won ? LB_WIN_BONUS : 0, clear = run.won && maxRoom >= LB_ROOMS_MAX ? LB_CLEAR_BONUS : 0;
   const d = LB_DIFFS[run.difficulty] || LB_DIFFS.normal;
-  return Math.max(0, Math.round(sc * d.f));
+  return {fights, other, pen, win, clear, f:d.f, maxRoom, total:Math.max(0, Math.round((raw - pen + win + clear) * d.f))};
 }
+const lbScore = run => lbBreakdown(run).total;
+/* Statistik je Held, die mit dem Run hochgeladen wird (Schluessel wie in rsData() von runstats.js); Summen des Teams in LB_STAT_TOP */
+const LB_STAT_KEYS = ['dmg', 'hp', 'shield', 'direct', 'dot', 'thorns', 'taken', 'heal', 'healSelf', 'healTeam', 'block', 'blockSelf', 'blockOth', 'blocked', 'debuff', 'dots', 'buff', 'cards', 'blows', 'culls', 'goldIn', 'goldOut', 'falls', 'deck'];
+const LB_STAT_TOP = ['rt', 'rounds', 'ev', 'sh', 'ca', 'kN', 'kE', 'kB', 'bio'];   // Laufzeit (s), Runden, Events, Shops, Lager, Kills normal/elite/boss, Biome

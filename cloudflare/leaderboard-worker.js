@@ -1,6 +1,7 @@
 /* Into the Abyss - Leaderboard Worker (Cloudflare Workers + D1, Binding "DB")
-   GET  /top?players=N&difficulty=normal&limit=50   -> {ok, rows:[{rank,names,classes,difficulty,score,won,act,date}]}
-   POST /submit  (JSON)                              -> {ok, score, rank}
+   GET  /top?players=N&difficulty=normal&limit=50   -> {ok, rows:[{rank,names,classes,own,difficulty,score,won,act,run_id,date}]}
+   GET  /run?id=<run_id>                             -> {ok, run:{rank,players,names,classes,difficulty,score,won,act,fights,elites,bosses,events,turns,deaths,version,date,stats}}
+   POST /submit  (JSON, optional "stats")            -> {ok, score, rank}
    Der Server rechnet den Score selbst aus den Kampfdaten neu aus (Client-Score wird ignoriert). */
 
 // ===== LBSCORE BEGIN (automatisch aus ev2/c30/lbscore.js, nicht von Hand aendern) =====
@@ -26,16 +27,19 @@ function lbTimeF(t, room, turns){ const avg = LB_AVG_TURNS[t][lbAct(room) - 1], 
   return Math.min(LB_TIME_MAX, Math.max(LB_TIME_MIN, 1 + LB_TIME_SLOPE * (avg - z) / avg)); }
 const lbFightPts = (room, t, turns) => lbBase(room) * LB_TYPE_MULT[t] * lbTimeF(t, room, turns);
 const lbOtherPts = room => lbBase(room) * LB_NONFIGHT;
-function lbScore(run){
-  let raw = 0, maxRoom = 0;
-  for(const [r, t, z] of run.fl || []){ raw += lbFightPts(r, t, z); maxRoom = Math.max(maxRoom, r); }
-  for(const r of run.ol || []){ raw += lbOtherPts(r); maxRoom = Math.max(maxRoom, r); }
-  const pen = Math.min(raw * LB_DEATH_CAP, (run.deaths || 0) * LB_DEATH_PEN);
-  let sc = raw - pen;
-  if(run.won) sc += LB_WIN_BONUS + (maxRoom >= LB_ROOMS_MAX ? LB_CLEAR_BONUS : 0);
+function lbBreakdown(run){   // Aufschluesselung der Punkte (fuer die Detailansicht), total == lbScore
+  let fights = 0, other = 0, maxRoom = 0;
+  for(const [r, t, z] of run.fl || []){ fights += lbFightPts(r, t, z); maxRoom = Math.max(maxRoom, r); }
+  for(const r of run.ol || []){ other += lbOtherPts(r); maxRoom = Math.max(maxRoom, r); }
+  const raw = fights + other, pen = Math.min(raw * LB_DEATH_CAP, (run.deaths || 0) * LB_DEATH_PEN);
+  const win = run.won ? LB_WIN_BONUS : 0, clear = run.won && maxRoom >= LB_ROOMS_MAX ? LB_CLEAR_BONUS : 0;
   const d = LB_DIFFS[run.difficulty] || LB_DIFFS.normal;
-  return Math.max(0, Math.round(sc * d.f));
+  return {fights, other, pen, win, clear, f:d.f, maxRoom, total:Math.max(0, Math.round((raw - pen + win + clear) * d.f))};
 }
+const lbScore = run => lbBreakdown(run).total;
+/* Statistik je Held, die mit dem Run hochgeladen wird (Schluessel wie in rsData() von runstats.js); Summen des Teams in LB_STAT_TOP */
+const LB_STAT_KEYS = ['dmg', 'hp', 'shield', 'direct', 'dot', 'thorns', 'taken', 'heal', 'healSelf', 'healTeam', 'block', 'blockSelf', 'blockOth', 'blocked', 'debuff', 'dots', 'buff', 'cards', 'blows', 'culls', 'goldIn', 'goldOut', 'falls', 'deck'];
+const LB_STAT_TOP = ['rt', 'rounds', 'ev', 'sh', 'ca', 'kN', 'kE', 'kB', 'bio'];   // Laufzeit (s), Runden, Events, Shops, Lager, Kills normal/elite/boss, Biome
 // ===== LBSCORE END =====
 
 const MAX_NAME = 16, MAX_CLASS = 24, RATE_PER_HOUR = 10, SALT = 'abyss-lb-v1';
@@ -81,7 +85,40 @@ function lbValidate(b){
   const maxRoom = Math.max(...used);
   if(used.size > maxRoom) return {err: 'rooms'};
   const run = {players, names, classes, difficulty, fl, ol, deaths: b.deaths, won};
-  return {run, runId, fights: fl.length, elites, bosses, events: ol.length, turns, act: lbAct(maxRoom), version: String(b.version || '').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 20)};
+  return {run, runId, raw: b, fights: fl.length, elites, bosses, events: ol.length, turns, act: lbAct(maxRoom), version: String(b.version || '').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 20)};
+}
+
+/* Deck eines Helden: [Karten-Key, up 0/1, foil 0/1, [[Edelstein-Typ, Stufe 1..9, fleeting 0/1], ...max 6], Runentyp oder ''], max 60 Karten; ungueltige Eintraege werden verworfen */
+function lbDeck(d){
+  if(!Array.isArray(d)) return [];
+  const out = [];
+  for(const e of d){
+    if(out.length >= DECK_MAX) break;
+    if(!Array.isArray(e) || typeof e[0] !== 'string' || !KEYRE.test(e[0])) continue;
+    const gems = [];
+    for(const g of Array.isArray(e[3]) ? e[3].slice(0, 6) : []){ if(Array.isArray(g) && typeof g[0] === 'string' && KEYRE.test(g[0])) gems.push([g[0], Math.min(9, Math.max(1, statNum(g[1]))), g[2] ? 1 : 0]); }
+    out.push([e[0], e[1] ? 1 : 0, e[2] ? 1 : 0, gems, typeof e[4] === 'string' && KEYRE.test(e[4]) ? e[4] : '']);
+  }
+  return out;
+}
+
+/* Statistik-Objekt: nur erlaubte Felder, nur Zahlen (geklemmt), je Held ein Eintrag. Kampf-/Raumlisten kommen aus dem geprueften Lauf. Fehler -> kein Stats (Lauf zaehlt trotzdem). */
+const STAT_MAX = 99999999, STAT_BYTES = 16384, DECK_MAX = 60, KEYRE = /^[a-z0-9_]{1,40}$/;
+const statNum = x => { const n = Number(x); return Number.isFinite(n) ? Math.min(STAT_MAX, Math.max(0, Math.round(n))) : 0; };
+function lbStats(b, v){
+  try {
+    const st = b && b.stats; if(!st || typeof st !== 'object' || !Array.isArray(st.h) || st.h.length !== v.run.players) return '{}';
+    const o = {};
+    for(const k of LB_STAT_TOP) o[k] = statNum(st[k]);
+    o.h = st.h.map(h => { const q = {dead: h && h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) q[k] = statNum(h && h[k]); q.d = lbDeck(h && h.d); return q; });
+    if(Array.isArray(st.own) && st.own.length === v.run.players && st.own.every(i => isInt(i, 0, v.run.names.length - 1))) o.own = st.own;
+    o.fl = v.run.fl; o.ol = v.run.ol;
+    const out = JSON.stringify(o);
+    if(out.length <= STAT_BYTES) return out;
+    for(const q of o.h) q.d = [];   // zu gross: Decks weglassen, Zahlen behalten
+    const out2 = JSON.stringify(o);
+    return out2.length > STAT_BYTES ? '{}' : out2;
+  } catch(e){ return '{}'; }
 }
 
 async function ipHash(req){
@@ -98,9 +135,10 @@ async function submit(req, env){
   const rate = await env.DB.prepare("SELECT COUNT(*) AS n FROM runs WHERE ip_hash = ? AND created_at > datetime('now', '-1 hour')").bind(ip).first();
   if(rate && rate.n >= RATE_PER_HOUR) return json({ok: false, error: 'rate limit'}, 429);
   const score = lbScore(v.run);   // Client-Score wird ignoriert
+  const stats = lbStats(v.raw, v);
   try {
-    await env.DB.prepare('INSERT INTO runs (players, names, classes, difficulty, score, won, act, fights, elites, bosses, events, turns, deaths, version, run_id, ip_hash) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
-      .bind(v.run.players, JSON.stringify(v.run.names), JSON.stringify(v.run.classes), v.run.difficulty, score, v.run.won, v.act, v.fights, v.elites, v.bosses, v.events, v.turns, v.run.deaths, v.version, v.runId, ip).run();
+    await env.DB.prepare('INSERT INTO runs (players, names, classes, difficulty, score, won, act, fights, elites, bosses, events, turns, deaths, version, run_id, ip_hash, stats) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)')
+      .bind(v.run.players, JSON.stringify(v.run.names), JSON.stringify(v.run.classes), v.run.difficulty, score, v.run.won, v.act, v.fights, v.elites, v.bosses, v.events, v.turns, v.run.deaths, v.version, v.runId, ip, stats).run();
   } catch(e){
     if(/UNIQUE/i.test(String(e && e.message))) return json({ok: false, error: 'duplicate run'}, 409);
     return json({ok: false, error: 'db'}, 500);
@@ -113,10 +151,20 @@ async function top(url, env){
   const players = parseInt(url.searchParams.get('players') || '1', 10), difficulty = url.searchParams.get('difficulty') || 'normal';
   const limit = Math.min(100, Math.max(1, parseInt(url.searchParams.get('limit') || '50', 10) || 50));
   if(!isInt(players, 1, 4) || !LB_DIFFS[difficulty]) return json({ok: false, error: 'query'}, 400);
-  const q = await env.DB.prepare('SELECT names, classes, difficulty, score, won, act, run_id, created_at FROM runs WHERE players = ? AND difficulty = ? ORDER BY score DESC, id ASC LIMIT ?').bind(players, difficulty, limit).all();
+  const q = await env.DB.prepare("SELECT names, classes, json_extract(stats, '$.own') AS own, difficulty, score, won, act, run_id, created_at FROM runs WHERE players = ? AND difficulty = ? ORDER BY score DESC, id ASC LIMIT ?").bind(players, difficulty, limit).all();
   const parse = s => { try { const a = JSON.parse(s); return Array.isArray(a) ? a : []; } catch(e){ return []; } };
-  const rows = (q.results || []).map((r, i) => ({rank: i + 1, names: parse(r.names), classes: parse(r.classes), difficulty: r.difficulty, score: r.score, won: r.won, act: r.act, run_id: r.run_id, date: String(r.created_at).slice(0, 10)}));
+  const rows = (q.results || []).map((r, i) => { const cl = parse(r.classes), own = parse(r.own); return {rank: i + 1, names: parse(r.names), classes: cl, own: own.length === cl.length ? own : null, difficulty: r.difficulty, score: r.score, won: r.won, act: r.act, run_id: r.run_id, date: String(r.created_at).slice(0, 10)}; });
   return json({ok: true, players, difficulty, rows});
+}
+
+async function runDetail(url, env){
+  const id = String(url.searchParams.get('id') || '');
+  if(!/^[A-Za-z0-9_-]{8,48}$/.test(id)) return json({ok: false, error: 'id'}, 400);
+  const r = await env.DB.prepare('SELECT players, names, classes, difficulty, score, won, act, fights, elites, bosses, events, turns, deaths, version, created_at, stats FROM runs WHERE run_id = ?').bind(id).first();
+  if(!r) return json({ok: false, error: 'not found'}, 404);
+  const parse = (s, d) => { try { const a = JSON.parse(s); return a && typeof a === 'object' ? a : d; } catch(e){ return d; } };
+  const k = await env.DB.prepare('SELECT COUNT(*) + 1 AS rank FROM runs WHERE players = ? AND difficulty = ? AND score > ?').bind(r.players, r.difficulty, r.score).first();
+  return json({ok: true, run: {rank: k ? k.rank : null, players: r.players, names: parse(r.names, []), classes: parse(r.classes, []), difficulty: r.difficulty, score: r.score, won: r.won, act: r.act, fights: r.fights, elites: r.elites, bosses: r.bosses, events: r.events, turns: r.turns, deaths: r.deaths, version: r.version, date: String(r.created_at).slice(0, 10), stats: parse(r.stats, {})}});
 }
 
 export default {
@@ -125,6 +173,7 @@ export default {
     const url = new URL(req.url);
     try {
       if(req.method === 'GET' && url.pathname === '/top') return await top(url, env);
+      if(req.method === 'GET' && url.pathname === '/run') return await runDetail(url, env);
       if(req.method === 'POST' && url.pathname === '/submit') return await submit(req, env);
       if(url.pathname === '/' ) return json({ok: true, name: 'into-the-abyss-leaderboard'});
     } catch(e){ return json({ok: false, error: 'server'}, 500); }
