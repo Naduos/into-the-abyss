@@ -65,10 +65,18 @@ ${P('M53 113 H69 V124 Q61 127 53 124Z', '#6a3a1a', 1.3)}<path d="M53 116.5 H69" 
 <g transform="translate(66 111) rotate(14)"><rect x="-1.1" y="-1" width="2.2" height="12" rx="1" fill="#6a4a2a" stroke="${OL}" stroke-width=".6"/><rect x="-3.2" y="-4" width="6.4" height="3.6" rx="1" fill="url(#sfIron)" stroke="${OL}" stroke-width=".8"/></g>
 <path d="M47 104 H76" stroke="${OL}" stroke-width="5.4"/><path d="M47 104 H76" stroke="#3a2010" stroke-width="3.4"/><rect x="57.5" y="101.5" width="7" height="5.4" rx="1" fill="none" stroke="#c8a060" stroke-width="1.3"/>
 <g fill="#1a0c04" opacity=".35"><circle cx="56" cy="132" r="1.6"/><circle cx="68" cy="128" r="1.1"/><circle cx="62" cy="96" r="1"/></g>
-<g class="sf-braid">${braid([[48, 66, 3.8], [47, 72.5, 3.6], [46.4, 79, 3.4], [46.2, 85, 3.1], [46.4, 90.5, 2.8]])}<path d="M44.4 94 L46.4 92.6 L48.4 94 L47.6 99 L45.4 99Z" fill="#9a2e1a" stroke="${OL}" stroke-width="1"/></g>
+
+<g class="sf-armR"><g class="sf-upper">${limb('M77.5 76.5 L86.5 88.5', 8.5, 'url(#sfSk)')}<path d="M80 79 Q83.5 82 85.5 86" stroke="#f0bc94" stroke-width=".8" fill="none" opacity=".45"/>
+  <g class="sf-fore">${limb('M86.5 88.5 L91 98', 8.5, 'url(#sfSk)')}
+  <g class="sf-hammer" transform="translate(92 100) rotate(14)">${hammer('sf')}</g>
+  ${P('M84 88 Q89 85 94 88 L95.5 98 Q90 101 85 98.5Z', 'url(#sfGlv)', 1.6)}<path d="M85 90 Q89 88 93 90" stroke="${GLVL}" stroke-width="1" fill="none"/>
+  <circle cx="92" cy="100.5" r="5" fill="url(#sfGlv)" stroke="${OL}" stroke-width="1.6"/><path d="M89.2 98.5 Q91.5 97 94 98" stroke="${GLVL}" stroke-width=".9" fill="none"/></g></g></g>
 <path d="M56 66 h9 v8 h-9Z" fill="url(#sfSk)" stroke="${OL}" stroke-width="1.4"/><path d="M56 72 Q60.5 75 65 72" stroke="${SKD}" stroke-width="1" fill="none"/>
 <path d="M54 73 Q60.5 79 67 73" stroke="#c8b080" stroke-width=".9" fill="none"/><circle cx="60.5" cy="77.3" r="1.3" fill="${GC}" stroke="${GD}" stroke-width=".5"/>
 <g class="sf-head">
+  <g class="sf-braid">${braid([[47.6, 49.5, 3.6], [46.4, 55.5, 3.8], [45.8, 62, 3.9], [46.2, 68.5, 3.8], [46.6, 75, 3.6], [46.4, 81.5, 3.4], [46.2, 87.5, 3.1], [46.4, 93, 2.8]])}<path d="M44.4 96.6 L46.4 95.2 L48.4 96.6 L47.6 101.6 L45.4 101.6Z" fill="#9a2e1a" stroke="${OL}" stroke-width="1"/>
+    <animateTransform attributeName="transform" type="rotate" values="0 47 50;1.5 47 50;0 47 50;-1 47 50;0 47 50" dur="4.6s" repeatCount="indefinite"/></g>
+  <path d="M44.6 46.8 Q46.6 43.4 49.6 44.6 L49.4 52 Q46 52.4 44.6 50Z" fill="url(#sfHair)" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/>
   <path d="M47 48 Q46 33 60.5 31 Q75 32 74.5 48 Q74 59 67 65.5 Q61 69.5 55 65.5 Q47.5 59 47 48Z" fill="url(#sfSk)" stroke="${OL}" stroke-width="2"/>
   <path d="M73.5 52 Q75 50 76.5 52 Q76.5 56 74 57" fill="url(#sfSk)" stroke="${OL}" stroke-width="1.3"/>
   <path d="M51.4 47.6 Q54 45.8 57 47 M64.6 47 Q67.6 45.8 70.2 47.6" stroke="${HAIR}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
@@ -81,10 +89,7 @@ ${P('M53 113 H69 V124 Q61 127 53 124Z', '#6a3a1a', 1.3)}<path d="M53 116.5 H69" 
   <path d="M52 32.5 Q50.5 36 52 39 M57 30 Q55.5 34 57.5 38.6 M63 29.8 Q61.8 34 63.6 38.8 M69 31 Q68 35 69.8 39" stroke="${OL}" stroke-width=".9" fill="none" opacity=".75"/>
   <path d="M53 32 Q56 30.6 58.4 31.3 M64.5 31 Q67 30.8 69.4 32.4" stroke="${HAIRL}" stroke-width=".8" fill="none" opacity=".8"/>
 </g>
-<g class="sf-armR">${limb('M77 76 Q87 84 89 96', 8.5, 'url(#sfSk)')}<path d="M80 79 Q86 82 88 88" stroke="#f0bc94" stroke-width=".8" fill="none" opacity=".45"/>
-  <g class="sf-hammer" transform="translate(92 100) rotate(14)">${hammer('sf')}</g>
-  ${P('M84 88 Q89 85 94 88 L95.5 98 Q90 101 85 98.5Z', 'url(#sfGlv)', 1.6)}<path d="M85 90 Q89 88 93 90" stroke="${GLVL}" stroke-width="1" fill="none"/>
-  <circle cx="92" cy="100.5" r="5" fill="url(#sfGlv)" stroke="${OL}" stroke-width="1.6"/><path d="M89.2 98.5 Q91.5 97 94 98" stroke="${GLVL}" stroke-width=".9" fill="none"/></g>
+
 </g>
 ${anvil}`;
 const art = sv(body, defs, 1.1);
@@ -93,11 +98,33 @@ SPEC_ART.soulforger = art; try { SPEC_ART_BASE.soulforger = art; } catch(e){}
 
 /* ---------- Ruhe-Moment: holt aus, schlägt auf die glühende Klinge – Funken, Amboss federt, ein Geistergesicht steigt auf ---------- */
 IDLE.soulforger = function(h){
-  const arm = a3Q(h, '.sf-armR'), ham = a3Q(h, '.sf-hammer'), anv = a3Q(h, '.sf-anvil'), bl = a3Q(h, '.sf-blade'), head = a3Q(h, '.sf-head'); if(!arm || !ham) return null;
-  const D = 2200, HIT = .46, HX = 107.5, HY = 113.5;   // Trefferpunkt = Schlagfläche bei Arm 35° + Hammer 45° (liegt auf der Klinge über der Ambossmitte)
-  a3An(arm, 78, 77, [{transform:'none'}, {transform:'rotate(-50deg)', offset:.3, easing:'cubic-bezier(.5,0,.9,.6)'}, {transform:'rotate(35deg)', offset:HIT, easing:'ease-out'}, {transform:'rotate(31deg)', offset:HIT + .06}, {transform:'rotate(35deg)', offset:HIT + .12}, {transform:'rotate(35deg)', offset:.7}, {transform:'none'}], {duration:D, easing:'linear'});
-  ham.animate([{transform:'translate(92px,100px) rotate(14deg)'}, {transform:'translate(92px,100px) rotate(40deg)', offset:.3, easing:'cubic-bezier(.5,0,.9,.6)'}, {transform:'translate(92px,100px) rotate(45deg)', offset:HIT, easing:'ease-out'}, {transform:'translate(92px,100px) rotate(38deg)', offset:HIT + .06}, {transform:'translate(92px,100px) rotate(45deg)', offset:HIT + .12}, {transform:'translate(92px,100px) rotate(45deg)', offset:.7}, {transform:'translate(92px,100px) rotate(14deg)'}], {duration:D, easing:'linear'});
-  if(head) a3An(head, 61, 66, [{transform:'none'}, {transform:'rotate(-3deg)', offset:.28}, {transform:'rotate(4deg) translate(1px,1px)', offset:HIT}, {transform:'rotate(4deg) translate(1px,1px)', offset:.7}, {transform:'none'}], D);
+  const arm = a3Q(h, '.sf-armR'), up = a3Q(h, '.sf-upper'), fore = a3Q(h, '.sf-fore'), ham = a3Q(h, '.sf-hammer'), anv = a3Q(h, '.sf-anvil'), bl = a3Q(h, '.sf-blade'), head = a3Q(h, '.sf-head'), bod = a3Q(h, '.sf-body'); if(!up || !fore || !ham) return null;
+  /* Gelenkkette Schulter (77.5,76.5) → Ellbogen (86.5,88.5) → Hand (92,100); Winkel: a = Oberarm, e = Ellbogen, w = Hammer im Handgelenk, l = Körperneigung.
+     Treffer: a 40, e 0, w 37, l 2.5 (nachgerechnet) → Schlagfläche liegt auf der Klinge über der Ambossmitte (HX, HY). */
+  const D = 2600, HIT = .5, HX = 107.5, HY = 113.5;
+  const K = [                                                   // [Zeit, a, e, w, l, Kurve bis hierher]
+    [0,    0,    0,   14,   0],
+    [.30, -112, -58, 128, -2.6, 'io'],                           // Ausholen über die Schulter: Ellbogen führt, Handgelenk läuft nach
+    [.38, -116, -62, 136, -3,   'o'],                            // kurzer Halt oben (setzt noch etwas nach)
+    [HIT,  40,    0,  37,  2.5, 'in'],                           // Abschlag mit Beschleunigung
+    [.56,  37,   -4,  29,  2.1, 'o'],                            // kleiner Rückprall
+    [.62,  39,   -1,  34,  2.4, 'io'],
+    [.70,  39,   -1,  34,  2.3, 'io'],
+    [1,    0,    0,   14,   0,  'io']];
+  const ease = {io:t => t < .5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2, o:t => 1 - Math.pow(1 - t, 2), in:t => t * t * t};
+  const LAG = [0, .12, .24];                                    // Nachlauf je Glied (Oberarm, Unterarm, Handgelenk) beim Ausholen und Zurückkehren
+  const pose = T => { let k = 1; while(k < K.length - 1 && T > K[k][0]) k++; const A = K[k - 1], B = K[k], u = Math.min(1, Math.max(0, (T - A[0]) / (B[0] - A[0]))), c = B[5];
+    return [1, 2, 3, 4].map(n => { const lag = c === 'in' || c === 'o' ? 0 : LAG[Math.min(n - 1, 2)] * (n === 4 ? 0 : 1);
+      const uu = Math.min(1, Math.max(0, (u - lag) / (1 - lag)));
+      const f = c === 'in' ? Math.pow(uu, [1.8, 2, 2.5, 1.6][n - 1]) : ease[c](uu);   // Abschlag: Handgelenk bleibt zurück und peitscht zuletzt nach
+      return A[n] + (B[n] - A[n]) * f; }); };
+  a3Frames(h, D, T => {
+    const [a, e, w, l] = pose(T);
+    up.setAttribute('transform', `rotate(${a.toFixed(2)} 77.5 76.5)`); fore.setAttribute('transform', `rotate(${e.toFixed(2)} 86.5 88.5)`);
+    ham.setAttribute('transform', `translate(92 100) rotate(${w.toFixed(2)})`);
+    if(bod) bod.setAttribute('transform', `rotate(${l.toFixed(2)} 62 156)`);
+    if(head) head.setAttribute('transform', `rotate(${(-l * .8).toFixed(2)} 61 66)`);
+  }, () => { up.removeAttribute('transform'); fore.removeAttribute('transform'); ham.setAttribute('transform', 'translate(92 100) rotate(14)'); if(bod) bod.removeAttribute('transform'); if(head) head.removeAttribute('transform'); });
   a3Later(h, D * HIT, () => {
     if(anv) a3An(anv, 106, 128, [{transform:'none'}, {transform:'translate(0,3px) scale(1.03,.95)', offset:.25}, {transform:'translate(0,-1px)', offset:.6}, {transform:'none'}], {duration:360});
     if(bl) bl.animate([{filter:'brightness(1.9)'}, {filter:'none'}], {duration:500});
