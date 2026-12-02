@@ -116,14 +116,20 @@ try { SVG.nbKillIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d=
   <path d="M30 6 L33.4 9.4 L15 31 L12 31.6 L12.6 28.6Z" fill="#dfe8ff" stroke="#06070c" stroke-width="1.4" stroke-linejoin="round"/><path d="M30.6 8 L14 29" stroke="#fff" stroke-width=".8"/>
   <path d="M10 27 L16.6 33.6" stroke="#06070c" stroke-width="4" stroke-linecap="round"/><path d="M10 27 L16.6 33.6" stroke="#a9bde6" stroke-width="2" stroke-linecap="round"/></svg>`;
   SPEC_PASSIVE_ICON.assassin = 'nbKillIcon'; } catch(e){}
-/* Klassensymbol (Klassenwahl/Glossar): zwei gekreuzte Mondsilber-Dolche vor einer Schatten-Mondsichel */
-try { const dg = (r) => `<g transform="rotate(${r} 28 27)"><path d="M28 3 L31 9 L30.2 33 H25.8 L25 9Z" fill="url(#nbciB)" stroke="#06070c" stroke-width="1.6" stroke-linejoin="round"/>
-    <path d="M27.4 8 L27.2 31" stroke="#fff" stroke-width=".9" opacity=".55"/><path d="M20.6 33 H35.4 L34.4 36.4 H21.6Z" fill="#cdd8f0" stroke="#06070c" stroke-width="1.4" stroke-linejoin="round"/>
-    <path d="M26.2 36.4 H29.8 V45.6 H26.2Z" fill="#3a3040" stroke="#06070c" stroke-width="1.4"/><path d="M26.2 39.4 H29.8 M26.2 42.4 H29.8" stroke="#7a6a80" stroke-width=".7"/><circle cx="28" cy="48" r="2.6" fill="#cdd8f0" stroke="#06070c" stroke-width="1.3"/></g>`;
-  SVG.nbClassIcon = `<svg width="56" height="54" viewBox="0 0 56 54"><defs><linearGradient id="nbciB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#c8d4ee"/><stop offset="1" stop-color="#6c7ca4"/></linearGradient>
-    <radialGradient id="nbciS" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#2a3048"/><stop offset=".75" stop-color="#151827"/><stop offset="1" stop-color="#0a0b12"/></radialGradient></defs>
-    <path d="M38 6 A22 22 0 1 0 47 42 A17 17 0 1 1 38 6Z" fill="url(#nbciS)" stroke="#06070c" stroke-width="1.8" stroke-linejoin="round"/><path d="M33 9.6 A18 18 0 0 0 16 40" stroke="#5a6688" stroke-width="1" fill="none" opacity=".6" stroke-linecap="round"/>
-    ${dg(-34)}${dg(34)}</svg>`;
+/* Klassensymbol (Klassenwahl/Glossar): zwei gekreuzte Mondsilber-Dolche, Variante 'pool' = Blutlache darunter, 'blade' = blutige Klingen */
+const NB_ICON = (v) => { const bl = v === 'blade' || v === 'both', pl = v === 'pool' || v === 'both';
+  const blood = bl ? `<path d="M28 3 L31 9 L30.7 17 Q30.2 19.6 29.6 17.6 Q29.2 22.4 28.3 21.4 Q27.8 20.6 27.6 17 Q27 18.4 26.2 17.2 L25.4 15 L25 9Z" fill="url(#nbciR)" stroke="#2a0306" stroke-width=".7" stroke-linejoin="round"/>
+    <path d="M27.4 6 L27.3 13" stroke="#ff8a8a" stroke-width=".6" opacity=".35" stroke-linecap="round"/>` : '';
+  const dg = (r) => `<g transform="rotate(${r} 28 27)"><path d="M28 3 L31 9 L30.2 33 H25.8 L25 9Z" fill="url(#nbciB)" stroke="#06070c" stroke-width="1.6" stroke-linejoin="round"/>
+    <path d="M27.4 ${bl ? 21 : 8} L27.2 31" stroke="#fff" stroke-width=".7" opacity=".35"/>${blood}<path d="M20.6 33 H35.4 L34.4 36.4 H21.6Z" fill="#b8c4e0" stroke="#06070c" stroke-width="1.4" stroke-linejoin="round"/>
+    <path d="M26.2 36.4 H29.8 V45.6 H26.2Z" fill="#3a3040" stroke="#06070c" stroke-width="1.4"/><path d="M26.2 39.4 H29.8 M26.2 42.4 H29.8" stroke="#7a6a80" stroke-width=".7"/><circle cx="28" cy="48" r="2.6" fill="#b8c4e0" stroke="#06070c" stroke-width="1.3"/></g>`;
+  const pool = pl ? `<path d="M9 45.6 Q8 41.4 15 40.6 Q19 37.6 25 39.4 Q31 37 37 39.6 Q44 38.6 47 42 Q50 45.6 44 47.6 Q41 51 34 49.6 Q28 52 22 49.8 Q14 51 11.6 48.4 Q8.6 47.6 9 45.6Z" fill="url(#nbciP)" stroke="#1a0204" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M15 43 Q20 41 25 41.8" stroke="#ff7a7a" stroke-width=".8" fill="none" opacity=".3" stroke-linecap="round"/><circle cx="50.4" cy="47.6" r="1.4" fill="#7a0a12" stroke="#1a0204" stroke-width=".8"/>` : '';
+  return `<svg width="56" height="54" viewBox="0 0 56 54"><defs><linearGradient id="nbciB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8eefa"/><stop offset=".5" stop-color="#b8c6e4"/><stop offset="1" stop-color="#6c7ca4"/></linearGradient>
+    <linearGradient id="nbciR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c41a26"/><stop offset="1" stop-color="#7a0610"/></linearGradient>
+    <radialGradient id="nbciP" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#b0141e"/><stop offset=".7" stop-color="#6e0610"/><stop offset="1" stop-color="#3e0208"/></radialGradient></defs>
+    ${pool}${dg(-34)}${dg(34)}</svg>`; };
+try { window.NB_ICON = NB_ICON; SVG.nbClassIcon = NB_ICON('pool');
   const sp = SPECS.assassin.find(x => x.id === 'assassin'); if(sp) sp.icon = 'nbClassIcon'; } catch(e){}
 })();
 
