@@ -22,13 +22,21 @@ function tent(id, P, w0, o = {}){
     <path d="${taper(P[0], P[1], P[2], w0, w1, P[3])}" fill="url(#${id}T)" stroke="${OL}" stroke-width="${o.ol || 1.7}" stroke-linejoin="round"/>${cups}
     <path d="M${hl}" stroke="#f0d0f0" stroke-width=".7" fill="none" opacity=".22" stroke-linecap="round"/></g></g>`; }
 
+/* Kapuze wächst mit der Stufe: eng am Kopf (k=0) bis zur weiten Form in Stufe 4 (k=1); gleiche Befehlsfolge, Zahlen werden interpoliert */
+const HK = [0, 0, .3, .62, 1];
+const lerpPath = (a, b, k) => { const na = a.match(/-?[\d.]+/g), nb = b.match(/-?[\d.]+/g); let i = 0; return a.replace(/-?[\d.]+/g, () => { const v = +na[i] + (+nb[i] - +na[i]) * k; i++; return +v.toFixed(1); }); };
+const HOOD_O = ['M62 26 Q71 25 77 31 Q84 41 84 56 Q84 69 80 77 Q71 82 62 81 Q53 82 44 77 Q40 69 40 56 Q40 41 47 31 Q53 25 62 26Z', 'M62 14 Q73 13 81 22 Q91 34 91 54 Q91 68 85 77 Q73 82 62 81 Q51 82 39 77 Q33 68 33 54 Q33 34 43 22 Q51 13 62 14Z'];
+const HOOD_I = ['M62 37 Q74 38 75 53 Q75 67 69 75 Q62 78 55 75 Q49 67 49 53 Q50 38 62 37Z', 'M62 28 Q77 29 79 50 Q79 66 70 75 Q62 78 54 75 Q45 66 45 50 Q47 29 62 28Z'];
+const HOOD_TIP = ['M60 28 Q65 19 74 21 Q69 23 67 30Z', 'M60 16 Q66 5 78 8 Q72 10 70 18Z'];
+const OPEN4 = 'M62 22 Q81 23 82 48 Q82 64 72 75 L52 75 Q42 64 42 48 Q43 23 62 22Z';
+const hoodGeo = T => { const k = HK[T], ki = Math.min(1, k / .62); return {o:lerpPath(HOOD_O[0], HOOD_O[1], k), i:T === 4 ? OPEN4 : lerpPath(HOOD_I[0], HOOD_I[1], ki), tip:lerpPath(HOOD_TIP[0], HOOD_TIP[1], k), top:T === 4 ? 22 : 37 - 9 * ki}; };
 function acolyte(st){
-  const T = TIER[st], id = 'a4ac' + st;
+  const T = TIER[st], id = 'a4ac' + st, HG = hoodGeo(T);
   const skin = ['', '#dcc0a4', '#c4aeb6', '#a688aa', '#8a5292'][T], skin2 = ['', '#a8846a', '#8a7286', '#6a4a72', '#5a2a64'][T];
   const defs = lg(id + 'R', '#6e4666', '#3a2236') + lg(id + 'H', '#7a5272', '#3a2236') + lg(id + 'S', '#553450', '#2a1626') + lg(id + 'U', '#a89070', '#5a4634') + lg(id + 'T', '#ac6cb0', '#4e2258', false) +
     lg(id + 'K', skin, skin2) + lg(id + 'Sh', '#140a14', 'rgba(20,10,20,0)') +
     `<radialGradient id="${id}G"><stop offset="0" stop-color="${GL}" stop-opacity=".7"/><stop offset="1" stop-color="${GL}" stop-opacity="0"/></radialGradient>` +
-    `<clipPath id="${id}C"><path d="${T === 4 ? 'M62 22 Q81 23 82 48 Q82 64 72 75 L52 75 Q42 64 42 48 Q43 23 62 22Z' : 'M62 28 Q77 29 79 50 Q79 66 70 75 Q62 78 54 75 Q45 66 45 50 Q47 29 62 28Z'}"/></clipPath>`;
+    `<clipPath id="${id}C"><path d="${HG.i}"/></clipPath>`;
   const tn = (P, w0, o) => tent(id, P, w0, o);
   /* --- Rückententakel (hinter allem) --- */
   const back = T === 3 ? tn([[46, 80], [28, 74], [12, 56], [24, 40]], 6.4, {cls:'ac4-tb', side:-1, sway:5, dur:6.4}) + tn([[78, 80], [96, 74], [112, 56], [100, 40]], 6.4, {cls:'ac4-tb', side:1, sway:-5, dur:7, beg:2})
@@ -79,14 +87,14 @@ function acolyte(st){
   /* --- Kopf in der Kapuze --- */
   const eyeGlow = (x, y, r) => `<ellipse class="ac4-eye" cx="${x}" cy="${y}" rx="${r}" ry="${f1(r * .7)}" fill="${GL}" style="filter:drop-shadow(0 0 2px ${GL})"/>`;
   let face = '', ftent = '', hoodTent = '';
-  if(T === 1) face = `<ellipse cx="62" cy="56" rx="12" ry="14.5" fill="url(#${id}K)"/>
+  if(T === 1) face = `<ellipse cx="62" cy="57" rx="12.5" ry="16" fill="url(#${id}K)"/>
       <circle cx="56.5" cy="55" r="1.8" fill="${st ? '#3a8a5a' : '#2a1a14'}"/><circle cx="67.5" cy="55" r="1.8" fill="${st ? '#3a8a5a' : '#2a1a14'}"/>${st ? `<circle class="ac4-eye" cx="56.5" cy="55" r=".8" fill="${GL}"/><circle class="ac4-eye" cx="67.5" cy="55" r=".8" fill="${GL}"/>` : `<circle cx="57" cy="54.4" r=".5" fill="#fff"/><circle cx="68" cy="54.4" r=".5" fill="#fff"/>`}
       <path d="M52.5 51.5 Q56 50 59.5 51.5 M64.5 51.5 Q68 50 71.5 51.5" stroke="#4a2e22" stroke-width="1.2" fill="none"/><path d="M62 57 Q61 61 62.6 62" stroke="#a07a60" stroke-width="1" fill="none"/>
       <path d="M58.5 66 Q62 67.4 65.5 66" stroke="#7a3a34" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
-  else if(T === 2){ face = `<ellipse cx="62" cy="56" rx="12.5" ry="14.5" fill="url(#${id}K)"/>${eyeGlow(56.5, 54.5, 2.3)}${eyeGlow(67.5, 54.5, 2.3)}
+  else if(T === 2){ face = `<ellipse cx="62" cy="55.5" rx="13" ry="16" fill="url(#${id}K)"/>${eyeGlow(56.5, 54.5, 2.3)}${eyeGlow(67.5, 54.5, 2.3)}
       <path d="M53 58.5 Q55 60 57 59.4 M71 58.5 Q69 60 67 59.4 M50 62 Q52 60 51 57" stroke="#6a4a6a" stroke-width=".8" fill="none" opacity=".7"/><path d="M52.5 51 Q56 49.6 59.5 51.5 M64.5 51.5 Q68 49.6 71.5 51" stroke="#3a2232" stroke-width="1.2" fill="none"/>`;
     ftent = [[57, -1, 15, 0], [62, 0, 18, 1.2], [67, 1, 15, 2.1]].map(([x, k, L, b]) => tn([[x, 63], [x + k * 2, 63 + L * .4], [x - k * 3 + 1, 63 + L * .75], [x + k * 2 - 2, 63 + L]], 3.8, {cls:'ac4-tf', side:k || 1, cups:3, w1:.7, ol:1.4, sway:5, dur:4.6, beg:b})).join(''); }
-  else if(T === 3){ face = `<ellipse cx="62" cy="54" rx="14" ry="15.5" fill="url(#${id}K)"/><path d="M52 44 Q56 40 62 41 Q68 40 72 44" stroke="${skin2}" stroke-width="1.4" fill="none" opacity=".6"/>${eyeGlow(56, 52, 2.8)}${eyeGlow(68, 52, 2.8)}
+  else if(T === 3){ face = `<ellipse cx="62" cy="53" rx="14.5" ry="17" fill="url(#${id}K)"/><path d="M52 44 Q56 40 62 41 Q68 40 72 44" stroke="${skin2}" stroke-width="1.4" fill="none" opacity=".6"/>${eyeGlow(56, 52, 2.8)}${eyeGlow(68, 52, 2.8)}
       <path d="M51 48.5 Q55.5 46.5 59.5 49 M64.5 49 Q68.5 46.5 73 48.5" stroke="#3a1a36" stroke-width="1.3" fill="none"/>`;
     ftent = [[53, -1, 32, -11, 0], [62, 0, 18, 0, 1.6], [71, 1, 32, 11, 3.2], [57.5, -1, 24, -4, .8], [66.5, 1, 24, 4, 2.4]].map(([x, k, L, dx, b]) =>
       tn([[x, 61], [x + dx * .2, 61 + L * .45], [x + dx * .9, 61 + L * .7], [x + dx * .7 - k * 4, 61 + L]], 4.6, {cls:'ac4-tf', side:k || 1, cups:3, w1:.8, ol:1.5, sway:4, dur:5.2, beg:b})).join(''); }
@@ -96,14 +104,14 @@ function acolyte(st){
     ftent = [[51, -1, 40, -16, 0], [56, -1, 32, -7, 1], [62, 0, 22, 0, 2], [68, 1, 32, 7, 3], [73, 1, 40, 16, 4]].map(([x, k, L, dx, b]) =>
       tn([[x, 60], [x + dx * .15, 60 + L * .45], [x + dx * .95, 60 + L * .72], [x + dx * .7 - k * 6, 60 + L]], 5.4, {cls:'ac4-tf', side:k || 1, cups:4, w1:.9, ol:1.6, sway:4, dur:5.6, beg:b})).join('');
     hoodTent = tn([[46, 34], [38, 20], [30, 8], [19, 11]], 5.4, {cls:'ac4-tt', side:1, cups:3, sway:5, dur:6.4}) + tn([[78, 34], [86, 20], [94, 8], [105, 11]], 5.4, {cls:'ac4-tt', side:-1, cups:3, sway:-5, dur:6.8, beg:2}); }
-  const opening = T === 4 ? 'M62 22 Q81 23 82 48 Q82 64 72 75 L52 75 Q42 64 42 48 Q43 23 62 22Z' : 'M62 28 Q77 29 79 50 Q79 66 70 75 Q62 78 54 75 Q45 66 45 50 Q47 29 62 28Z';
-  const hood = `<path d="M60 16 Q66 5 78 8 Q72 10 70 18Z" fill="url(#${id}H)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
-    <path d="M62 14 Q73 13 81 22 Q91 34 91 54 Q91 68 85 77 Q73 82 62 81 Q51 82 39 77 Q33 68 33 54 Q33 34 43 22 Q51 13 62 14Z" fill="url(#${id}H)" stroke="${OL}" stroke-width="2.6" stroke-linejoin="round"/>
-    <path d="M40 30 Q36 42 37 56 M84 30 Q88 42 87 56" stroke="#2a1626" stroke-width="1.2" fill="none" opacity=".55"/>
+  const opening = HG.i;
+  const hood = `<path d="${HG.tip}" fill="url(#${id}H)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="${HG.o}" fill="url(#${id}H)" stroke="${OL}" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="${lerpPath('M45 36 Q42 46 43 58 M79 36 Q82 46 81 58', 'M40 30 Q36 42 37 56 M84 30 Q88 42 87 56', HK[T])}" stroke="#2a1626" stroke-width="1.2" fill="none" opacity=".55"/>
     <path d="${opening}" fill="#140a14" stroke="${OL}" stroke-width="2"/>
-    <g clip-path="url(#${id}C)">${face}<rect x="40" y="18" width="44" height="${T === 4 ? 16 : 26}" fill="url(#${id}Sh)"/></g>
+    <g clip-path="url(#${id}C)">${face}<rect x="40" y="${HG.top - 1}" width="44" height="${T === 4 ? 14 : 12}" fill="url(#${id}Sh)"/></g>
     <path d="${opening}" fill="none" stroke="#8a6684" stroke-width="1" opacity=".35" transform="translate(0 -1)"/>
-    <path d="M47 24 Q52 18 58 17" stroke="#fff" stroke-width=".8" fill="none" opacity=".18" stroke-linecap="round"/>`;
+    <path d="${lerpPath('M49 32 Q53 28 58 27', 'M47 24 Q52 18 58 17', HK[T])}" stroke="#fff" stroke-width=".8" fill="none" opacity=".18" stroke-linecap="round"/>`;
   const head = `<g class="ac4-head">${hood}${ftent}</g>`;
   /* Funken / Glimmen ab Stufe 2: zwei grüne Pünktchen steigen langsam am Amulett auf */
   const motes = T >= 2 ? `<g fill="${GL}">${[[56, 96, 0], [69, 92, 1.6]].map(([x, y, b]) => `<circle cx="${x}" cy="${y}" r="1.1" opacity="0"><animate attributeName="cy" values="${y};${y - 14}" dur="3.2s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.8;0" dur="3.2s" begin="${b}s" repeatCount="indefinite"/></circle>`).join('')}</g>` : '';
@@ -139,37 +147,55 @@ IDLE.acolyte = function(h){
   return 'squelch'; };
 
 /* ---------- Tod: Körper zerfließt zu violetter Tinte, Robe sackt als Haufen zusammen, das Amulett fällt darauf und glimmt nach ---------- */
-DEATH_STYLE.acolyte = 'a4aco';
-{ const T0 = .3, LAND = 1.08, [ax, ay] = a3P(62, 92), gx = 75, gy = 160;
-  const pool = `<g transform="translate(${gx} 165) scale(1.3 1.15)"><g transform="scale(0)">${a3SmilT('scale', '0 0;1.08 1.08;1 1', .9, .45, ' keyTimes="0;.75;1" calcMode="spline" keySplines=".2 .7 .4 1;.4 0 .6 1"')}
+/* Je Stufe eigener Tod (gleiche Grundidee Tinte): DEATH_STYLE hängt nur an der Spec, darum setzt die Hülle um syncDeath vor dem Aufruf den Stil passend zur Stufe */
+DEATH_STYLE.acolyte = 'a4aco1';
+{ const _sd = syncDeath;
+  syncDeath = function(u, el){ if(u && u.spec === 'acolyte' && u.dead && el && !el.dataset.death) try { DEATH_STYLE.acolyte = 'a4aco' + TIER[corruptStage(u)]; } catch(e){} return _sd.apply(this, arguments); }; }
+/* Stufe 1: menschlich – sackt in die Knie, zerfließt, eine Hand versinkt zuletzt in der kleinen Pfütze
+   Stufe 2: dazu kringeln sich zwei dünne Fingertentakel aus der Tinte
+   Stufe 3: größere Pfütze, zwei Tentakel mit Saugnäpfen tasten heraus und sinken zurück
+   Stufe 4: große Pfütze, Tintenranke (wie im ersten Entwurf) */
+function a4AcoDeath(T){
+  const T0 = .3, LAND = 1.08, [ax, ay] = a3P(62, 92), gx = 75, gy = 160, PS = [0, [.95, .95], [1.08, 1], [1.2, 1.08], [1.3, 1.15]][T], ND = [0, 5, 7, 9, 9][T], GLO = [0, .16, .22, .28, .32][T];
+  const ddefs = `<defs>${lg('a4dT', '#ac6cb0', '#4e2258', false)}</defs>`;
+  const pool = `<g transform="translate(${gx} 165) scale(${PS[0]} ${PS[1]})"><g transform="scale(0)">${a3SmilT('scale', '0 0;1.08 1.08;1 1', .9, .45, ' keyTimes="0;.75;1" calcMode="spline" keySplines=".2 .7 .4 1;.4 0 .6 1"')}
       <path d="M-40 0 Q-42 -6 -28 -7 Q-18 -10 -4 -8 Q10 -11 24 -8 Q41 -7 41 -1 Q43 5 28 7 Q14 9 0 7.5 Q-16 9 -30 7 Q-42 6 -40 0Z" fill="#2a1032" stroke="${OL}" stroke-width="1.6"/>
       <path d="M-30 -2 Q-12 -6 6 -4.5" stroke="#8a4a9a" stroke-width="1" fill="none" opacity=".35" stroke-linecap="round"/>
       <ellipse cx="0" cy="0" rx="20" ry="3.4" fill="none" stroke="#6a3a7a" stroke-width=".8" opacity="0"><animate attributeName="rx" values="6;30" dur="3.4s" begin="${LAND + .8}s" repeatCount="indefinite"/><animate attributeName="opacity" values=".5;0" dur="3.4s" begin="${LAND + .8}s" repeatCount="indefinite"/></ellipse></g></g>`;
-  /* Tintentropfen rinnen am zerfließenden Körper herab */
-  const drips = [...Array(9)].map((_, i) => { const x = 50 + rnd(i, 1) * 52, y = 70 + rnd(i, 2) * 60, b = T0 + rnd(i, 3) * .5, d = .5 + rnd(i, 4) * .25;
+  const drips = [...Array(ND)].map((_, i) => { const x = 50 + rnd(i, 1) * 52, y = 70 + rnd(i, 2) * 60, b = T0 + rnd(i, 3) * .5, d = .5 + rnd(i, 4) * .25;
     return `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="1.8" ry="2.6" fill="#3a1648" stroke="${OL}" stroke-width=".5" opacity="0">${a3Smil('opacity', '0;1;1;0', d, b, ' keyTimes="0;.1;.85;1"')}${a3SmilT('translate', `0 0;0 ${f1(163 - y)}`, d, b, ' calcMode="spline" keySplines=".6 0 .9 .6"')}</ellipse>`; }).join('');
-  /* Robenhaufen: gefaltete Robe, Kapuze vorn links, heller Unterstoff, Gürtelende – taucht auf, während der Körper flach wird */
   const pile = `<g opacity="0">${a3Smil('opacity', '0;1', .3, .78)}<g transform="translate(${gx} ${gy})"><g transform="scale(1 .3)">${a3SmilT('scale', '1 .3;1.04 1.08;1 1', .45, .78, ' keyTimes="0;.7;1"')}
       <path d="M-34 4 Q-36 -4 -26 -8 Q-18 -16 -4 -13 Q8 -18 18 -12 Q32 -10 34 -2 Q37 4 30 6 L-30 6 Q-36 6 -34 4Z" fill="#4a2c44" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>
       <path d="M-10 5 Q-8 -4 -2 -9 Q4 -4 6 5Z" fill="#8a7456" stroke="${OL}" stroke-width="1.4"/>
       <path d="M-22 -6 Q-16 -2 -18 4 M14 -10 Q18 -4 16 4 M24 -8 Q28 -2 26 4" stroke="#1e0f1c" stroke-width="1.2" fill="none" opacity=".6"/>
-      <path d="M-36 4 Q-40 -8 -30 -12 Q-20 -14 -18 -4 Q-20 4 -36 4Z" fill="#5e3a58" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="M-32 0 Q-30 -8 -24 -8 Q-22 -2 -26 2Z" fill="#140a14"/>
+      <path d="${T === 1 ? 'M-34 4 Q-37 -6 -30 -10 Q-22 -11 -20 -3 Q-22 4 -34 4Z' : 'M-36 4 Q-40 -8 -30 -12 Q-20 -14 -18 -4 Q-20 4 -36 4Z'}" fill="#5e3a58" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/><path d="${T === 1 ? 'M-31 1 Q-29 -6 -25 -6 Q-23 -1 -26 2Z' : 'M-32 0 Q-30 -8 -24 -8 Q-22 -2 -26 2Z'}" fill="#140a14"/>
       <path d="M8 -6 Q18 -2 28 -6 L29 -3 Q18 1 8 -3Z" fill="#5a3a24" stroke="${OL}" stroke-width="1"/>
       <path d="M-28 -9 Q-24 -12 -20 -12" stroke="#fff" stroke-width=".7" fill="none" opacity=".16"/></g></g></g>`;
-  /* Amulett: löst sich von der Brust, fällt (Schwerkraft), federt kurz und bleibt auf der Robe liegen – glimmt langsam nach */
   const ex = gx + 4, ey = gy - 8, fall = LAND - T0, fdur = fall + .28, fk = (fall / fdur).toFixed(2);
   const pent = [0, 1, 2, 3, 4].map(i => { const a = -Math.PI / 2 + i * 4 * Math.PI / 5; return f1(Math.cos(a) * 4.4) + ' ' + f1(Math.sin(a) * 4.4); }).join(' L');
   const amu = `<g opacity="0">${a3Smil('opacity', '0;1', .01, T0)}<g transform="translate(${ax} ${ay})">${a3SmilT('translate', `${ax} ${ay};${ex} ${ey};${ex + .5} ${ey - 2.5};${ex} ${ey}`, fdur, T0, ` keyTimes="0;${fk};.86;1" calcMode="spline" keySplines=".4 0 .8 .4;.2 .6 .4 1;.5 0 .7 1"`)}
-      <g>${a3SmilT('rotate', '0;24;18;20', fdur, T0, ` keyTimes="0;${fk};.86;1"`)}<g transform="scale(1 1)">
-      <circle r="11" fill="#7dffb0" opacity="0"><animate attributeName="opacity" values="0;.32;0" dur="3.6s" begin="${LAND + .4}s" repeatCount="indefinite"/></circle>
+      <g>${a3SmilT('rotate', '0;24;18;20', fdur, T0, ` keyTimes="0;${fk};.86;1"`)}
+      <circle r="11" fill="#7dffb0" opacity="0"><animate attributeName="opacity" values="0;${GLO};0" dur="3.6s" begin="${LAND + .4}s" repeatCount="indefinite"/></circle>
       <circle r="6.6" fill="#1e1020" stroke="${OL}" stroke-width="2.4"/><circle r="6.6" fill="none" stroke="${GO}" stroke-width="1.5"/>
-      <path d="M${pent}Z" fill="none" stroke="#c8ffd8" stroke-width=".9" stroke-linejoin="round"/><circle r="1.3" fill="${GL}"/></g></g></g></g>`;
-  /* kleiner Tinten-Spritzer beim Zusammensacken */
-  const splash = [[-1, 1], [1, .9], [-.4, 1.4], [.5, 1.3], [1.4, .7], [-1.3, .7]].map(([s, k], i) => `<circle cx="${gx + s * 18}" cy="163" r="1.7" fill="#3a1648" stroke="${OL}" stroke-width=".5" opacity="0">${a3Smil('opacity', '0;1;1;0', .45, .72, ' keyTimes="0;.05;.8;1"')}${a3SmilT('translate', `0 0;${f1(s * 7 * k)} ${f1(-9 * k)};${f1(s * 12 * k)} 3`, .45, .72, ' keyTimes="0;.45;1" calcMode="spline" keySplines=".2 .6 .4 1;.6 0 .9 .5"')}</circle>`).join('');
-  /* letzter Gruß: eine Tintenranke hebt sich kurz aus der Pfütze und sinkt zurück */
-  const curl = `<g transform="translate(${gx + 30} 166)"><g transform="scale(1 0)">${a3SmilT('scale', '1 0;1 1;1 1;1 0', 1.3, 1.7, ' keyTimes="0;.35;.6;1" calcMode="spline" keySplines=".2 .7 .4 1;.4 0 .6 1;.5 0 .8 .5"')}
-      <path d="M-2.4 0 Q-4 -8 0 -14 Q4 -19 1 -22 Q-1 -20 1.6 -15 Q-1 -9 2.4 0Z" fill="#4a1e5a" stroke="${OL}" stroke-width="1.1"/></g></g>`;
-  DEATH_PROPS.a4aco = {b:`<ellipse cx="75" cy="168" rx="46" ry="6" fill="#000" opacity=".35"><animate attributeName="opacity" values=".35;0" dur=".5s" begin=".5s" fill="freeze"/></ellipse>`,
-    f:`${pool}${drips}${pile}${splash}${curl}${amu}`};
+      <path d="M${pent}Z" fill="none" stroke="${T === 1 ? GO : '#c8ffd8'}" stroke-width=".9" stroke-linejoin="round"/><circle r="1.3" fill="${T === 1 ? '#7a3a8a' : GL}"/></g></g></g>`;
+  const splash = [[-1, 1], [1, .9], [-.4, 1.4], [.5, 1.3], [1.4, .7], [-1.3, .7]].slice(0, T + 2).map(([s, k], i) => `<circle cx="${gx + s * 18}" cy="163" r="1.7" fill="#3a1648" stroke="${OL}" stroke-width=".5" opacity="0">${a3Smil('opacity', '0;1;1;0', .45, .72, ' keyTimes="0;.05;.8;1"')}${a3SmilT('translate', `0 0;${f1(s * 7 * k)} ${f1(-9 * k)};${f1(s * 12 * k)} 3`, .45, .72, ' keyTimes="0;.45;1" calcMode="spline" keySplines=".2 .6 .4 1;.6 0 .9 .5"')}</circle>`).join('');
+  /* aus der Pfütze steigen, kurz verweilen, zurücksinken (Skalierung von der Pfützenkante aus) */
+  const rise = (x, y, b, d, art) => `<g transform="translate(${x} ${y})"><g transform="scale(1 0)">${a3SmilT('scale', '1 0;1 1;1 1;1 0', d, b, ' keyTimes="0;.3;.62;1" calcMode="spline" keySplines=".2 .7 .4 1;.4 0 .6 1;.5 0 .8 .5"')}${art}</g></g>`;
+  let extra = '';
+  if(T === 1){   // Hand greift kurz aus der Tinte und versinkt; drei Blasen
+    extra = rise(gx + 30, 167, 1.35, 1.7, `<g transform="scale(1.3)"><path d="M-3.4 0 L-3.6 -8 Q-5.6 -10 -5 -13 L-3.4 -11.6 L-3.2 -15.6 Q-2 -17 -1 -15.6 L-.8 -12 L-.2 -16.6 Q1 -18 2 -16.6 L1.8 -11.6 L2.8 -15 Q4 -16.2 4.8 -14.6 L4 -8 L3.6 0Z" fill="#dcc0a4" stroke="${OL}" stroke-width="1.1" stroke-linejoin="round"/><path d="M-3.6 0 L3.8 0 L3.6 -3 Q0 -2 -3.4 -3Z" fill="#3a1648"/></g>`)
+      + [[gx - 18, 1.6], [gx + 12, 2.3], [gx - 4, 3.1]].map(([x, b]) => `<circle cx="${x}" cy="165" r="0" fill="none" stroke="#9a6aaa" stroke-width=".9"><animate attributeName="r" values="0;2.4;2.4;0" keyTimes="0;.35;.4;.41" dur="2.8s" begin="${b}s" repeatCount="indefinite"/></circle>`).join('');
+  } else if(T === 2){   // zwei dünne Fingertentakel kringeln sich
+    extra = rise(gx - 37, 167, 1.3, 1.7, tent('a4d', [[0, 0], [-3, -9], [5, -16], [-2, -22]], 3.8, {sw:0, cups:0, w1:.6, ol:1.1}))
+      + rise(gx + 37, 167, 1.6, 1.6, tent('a4d', [[0, 0], [3, -8], [-4, -14], [2, -20]], 3.6, {sw:0, cups:0, w1:.6, ol:1.1, side:-1}));
+  } else if(T === 3){   // zwei Tentakel mit Saugnäpfen tasten aus der Tinte
+    extra = rise(gx - 40, 168, 1.3, 1.9, tent('a4d', [[0, 0], [-8, -13], [6, -26], [-3, -34]], 5.6, {sw:0, cups:3}))
+      + rise(gx + 40, 168, 1.55, 1.8, tent('a4d', [[0, 0], [8, -12], [-5, -24], [4, -31]], 5.2, {sw:0, cups:3, side:-1}));
+  } else {
+    extra = rise(gx + 30, 166, 1.7, 1.3, `<path d="M-2.4 0 Q-4 -8 0 -14 Q4 -19 1 -22 Q-1 -20 1.6 -15 Q-1 -9 2.4 0Z" fill="#4a1e5a" stroke="${OL}" stroke-width="1.1"/>`);
+  }
+  return {b:`<ellipse cx="75" cy="168" rx="46" ry="6" fill="#000" opacity=".35"><animate attributeName="opacity" values=".35;0" dur=".5s" begin=".5s" fill="freeze"/></ellipse>`,
+    f:`${ddefs}${pool}${drips}${pile}${splash}${extra}${amu}`};
 }
+for(let T = 1; T <= 4; T++) DEATH_PROPS['a4aco' + T] = a4AcoDeath(T);
 })();
