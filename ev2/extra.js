@@ -32,7 +32,7 @@ Object.assign(EV2, {
     rules:'Help them, rob them – or walk past.'},
   quicksand:{name:'The Quicksand', biome:'desert', ac:'#e8c070', mode:'hero', verb:'can help',
     story:['The sand gives way without a sound. By the time anyone screams, one of you is already sinking to the waist.', 'Every struggle pulls them deeper. Only the others can get them out – but it will cost them.'],
-    rules:'Without help the sinking hero takes damage equal to 40% of their current HP and a random card is buried. Every other hero can help once – if everyone helps, they are saved. Alone, you can pay a passing nomad 50 gold.',
+    rules:'Without help the sinking hero takes damage equal to 40% of their current HP and a random card is buried. Every other hero can help once – if everyone helps, they are saved. Alone, a passing nomad pulls you out and takes all your gold, up to 50.',
     who:ev => { const o = heroList().filter(h => !h.dead && h.id !== ev.sinker); return o.length ? o : heroList().filter(h => h.id === ev.sinker); },
     rowNote:(ev, h) => h.id === ev.sinker ? 'sinking!' : '',
     opts:ev => heroList().filter(h => !h.dead && h.id !== ev.sinker).length ? [
@@ -40,7 +40,7 @@ Object.assign(EV2, {
       {id:'pull', icon:'pull', name:'Pull', fx:'Take damage equal to 15% of your max HP.', off:h => h.hp <= Math.round(h.maxHp * .15) ? 'Not enough HP' : ''},
       {id:'sacrifice', icon:'sacrifice', name:'Sacrifice', fx:'A random card from your deck is lost (its gems return to your bag).', off:h => h.deck.length <= MIN_DECK ? `Deck needs more than ${MIN_DECK} cards` : ''},
       {id:'none', name:"Don't help", fx:'', btn:true}]
-      : [{id:'stranger', icon:'rope', name:'Call for help', fx:'A passing nomad pulls you out for 50 gold.', off:h => h.gold < 50 ? 'Not enough gold' : ''},
+      : [{id:'stranger', icon:'rope', name:'Call for help', fx:'A passing nomad pulls you out. Takes all your gold, up to 50.'},
          {id:'none', name:'Struggle alone', fx:'', btn:true}]},   // 01.12.: allein gab es keinen Ausweg
 });
 const DJINN = {
@@ -149,7 +149,7 @@ EV3_RESOLVE.caravan = async (ev, v) => {
 };
 EV3_PICK.quicksand = (ev, h, o) => {
   const sn = GXS();
-  if(o.id === 'stranger'){ h.gold -= 50; floatText(h, '-50 Gold', 'dmg'); updateCounters(); ev.saved = true; }
+  if(o.id === 'stranger'){ const pay = Math.min(50, Math.max(0, h.gold)); h.gold -= pay; if(pay) floatText(h, `-${pay} Gold`, 'dmg'); updateCounters(); ev.saved = true; }
   if(o.id === 'rope'){ h.gold -= 30; floatText(h, '-30 Gold', 'dmg'); updateCounters(); }
   if(o.id === 'pull') evHurt(h, Math.round(h.maxHp * .15));
   if(o.id === 'sacrifice'){ const c = pick(h.deck); evRemoveCard(h, c.id); }

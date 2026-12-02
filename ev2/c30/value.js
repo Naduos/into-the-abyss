@@ -16,17 +16,19 @@ function c3ValueParts(s){                                                   // w
       if(!c || !c.gems || !c.gems.length || !s) return s;
       let v = 0; for(const g of c.gems) if(g && !g.rune && g.type === 'damage') v += g.tier * (g.fleeting ? 2 : 1);
       if(!v) return s;
-      if(s.block > 0) s.block += v; else if(s.blockAll > 0) s.blockAll += v; else if(gemFlexHas(s, 'blk')){ const pf = s._flex; s._flex = {blk:v}; gemFlexApply(s); s._flex = pf; }
-      if(s.wrathConv && s.dmg > 0 && !(CARDS[c.key].dmg > 0)) s.dmg += v;      // Wrath: in Schaden gewandelte Heilung trägt den Value-Bonus mit
-      if(s.heal > 0) s.heal += v; else if(s.healAll > 0) s.healAll += v;
-      else { const x = s.ax; if(x) for(const k of C3_VAL_HEAL_AX) if(x[k] > 0){ s.ax = {...x, [k]:x[k] + v}; break; } }
-      { const x = s.ax; if(x){ const o = {}; for(const k of C3_VAL_HOT_AX) if(x[k] > 0) o[k] = x[k] + v; if(Object.keys(o).length) s.ax = {...x, ...o}; } }   // Heilung über Zeit: jeder Tick +v
+      // Value wirkt nur auf Werte der Karte selbst (Grundwerte inkl. Upgrade/Foil), nie auf Block/Heilung, die erst ein anderer Edelstein liefert (02.12.)
+      const b = _stV.call(this, {...c, gems:[]}), bx = b.ax || {};
+      if(b.block > 0 && s.block > 0) s.block += v; else if(b.blockAll > 0 && s.blockAll > 0) s.blockAll += v; else if(gemFlexHas(b, 'blk') && gemFlexHas(s, 'blk')){ const pf = s._flex; s._flex = {blk:v}; gemFlexApply(s); s._flex = pf; }
+      if(b.wrathConv && b.dmg > 0 && s.wrathConv && s.dmg > 0 && !(CARDS[c.key].dmg > 0)) s.dmg += v;      // Wrath: in Schaden gewandelte Heilung trägt den Value-Bonus mit
+      if(b.heal > 0 && s.heal > 0) s.heal += v; else if(b.healAll > 0 && s.healAll > 0) s.healAll += v;
+      else { const x = s.ax; if(x) for(const k of C3_VAL_HEAL_AX) if(bx[k] > 0 && x[k] > 0){ s.ax = {...x, [k]:x[k] + v}; break; } }
+      { const x = s.ax; if(x){ const o = {}; for(const k of C3_VAL_HOT_AX) if(bx[k] > 0 && x[k] > 0) o[k] = x[k] + v; if(Object.keys(o).length) s.ax = {...x, ...o}; } }   // Heilung über Zeit: jeder Tick +v
     } catch(e){}
     return s; }; }
 { const _csV = canSocket; canSocket = function(c, g){
     let r = _csV.apply(this, arguments);
     try { if(r && g && g.type === 'damage' && !g.rune && /damage/i.test(r) && c){
-        const d = CARDS[c.key]; if(d && !C3_ATKGEM_NONE.has(c.key)){ const s = stats({...c, gems:(c.gems || []).filter(x => x !== g)}); const P = c3ValueParts(s); if(P.B || P.H) r = ''; } } }
+        const d = CARDS[c.key]; if(d && !C3_ATKGEM_NONE.has(c.key)){ const s = stats({...c, gems:[]}); const P = c3ValueParts(s); if(P.B || P.H) r = ''; } } }
     catch(e){}
     if(r && /damage/i.test(r) && g && g.type === 'damage') r = 'No Damage, Block or Heal on this card';
     return r; }; }
