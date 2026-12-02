@@ -145,7 +145,7 @@ async function dmPost(h, c, s, d, K){
   const x = s.kx || {};
   if(x.dmBlkPois && K.dmTarget){ const n = Math.floor((K.dmTarget.status.poison || 0) / x.dmBlkPois); if(n > 0) gainBlock(h, n, true); }
   if(x.dmHealPois && K.dmTarget){ const n = K.dmTarget.status.poison || 0; if(n > 0) heal(h, n); }
-  if(x.dmKillGem && K.killed && !PREVIEW){ const g = {id:uid++, type:'poison', tier:Math.max(1, GEM_TYPES.poison.minTier || 1), fleeting:false}; h.gems.push(g); floatText(h, 'Poison Gem!', 'gold-f'); try { axCnt(); } catch(e){} }
+  if(x.dmKillGem && K.killed && !PREVIEW){ const g = {id:uid++, type:'poison', tier:Math.max(1, GEM_TYPES.poison.minTier || 1), fleeting:false}; h.gems.push(g); rwShowGem(h, g); try { axCnt(); } catch(e){} }
   if(x.dmSoloE && K.dmHit && K.dmHit.size === 1){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + x.dmSoloE); h.manaTurn = (h.manaTurn || 0) + x.dmSoloE; if(!PREVIEW) floatText(h, `+${x.dmSoloE} Energy`, 'blk'); }
   if(x.dmHitBack){ h.status.dmhitback = Math.max(h.status.dmhitback || 0, x.dmHitBack); updateUnit(h); }
   if(x.dmRehab){ h.status.dmrehab = 10; h.dmRehabB = Math.max(h.dmRehabB || 0, x.dmRehab); updateUnit(h); }

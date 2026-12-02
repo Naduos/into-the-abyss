@@ -103,7 +103,7 @@ EV3_RESOLVE.djinn = async (ev, v) => {
   if(v === 'more'){ ev.double = true; ev.max += 2; const sn = GXS(); for(const m of ev.made) djinnPrice(m, true); heroList().forEach(updateUnit); GXE(sn, {title:'All prices double!', theme:'smoke', notes:['+2 more wishes']}) || toast('All prices double!'); return; }
   if(v === 'freedom'){ ev.count++; ev.made.push({w:'freedom', rec:{}}); ev.stage = 'free'; return; }
   const m = {w:v, rec:{}}; ev.made.push(m); ev.count++;
-  const sn = GXS(); djinnGift(m); djinnPrice(m, false);
+  const sn = GXS(); rwSrc('djinn wish: ' + v); djinnGift(m); djinnPrice(m, false);
   heroList().forEach(updateUnit); updateCounters();
   GXE(sn, {title:`Wish: ${DJINN[v].name}`, theme:'smoke', notes:[DJINN[v].fx(), 'Price: ' + DJINN[v].price]});
   return djinnNext(ev);
@@ -213,11 +213,13 @@ EV3_RESOLVE.manor = async (ev, v) => {
   const hint = ev.doors[+v.slice(4)], out = pick(MANOR_HINTS[hint].out);
   ev.last = MANOR_OUT[out]; ev.floor++; ev.doors = shuffle(Object.keys(MANOR_HINTS)).slice(0, 2);
   const sn = GXS();
+  if(out === 'treasure') rwSrc('manor treasure');
   if(out === 'treasure') heroList().forEach(h => { h.gold += 40; h.gems.push(evGem(2)); floatText(h, '+40 Gold', 'gold-f'); });
-  if(out === 'rest') heroList().forEach(h => { evHeal(h, .25); h.deck = h.deck.filter(c => c.key !== 'hex'); });
+  const hexNotes = [];
+  if(out === 'rest'){ rwSrc('manor rest'); const L = heroList(); L.forEach(h => { evHeal(h, .25); const n0 = h.deck.length; h.deck = h.deck.filter(c => c.key !== 'hex'); const n = n0 - h.deck.length; if(n) hexNotes.push(`${L.length > 1 ? h.name + ': ' : ''}${n} Hex removed`); }); }
   if(out === 'trap') heroList().forEach(h => evHurt(h, Math.round(h.maxHp * .15)));
   heroList().forEach(updateUnit); updateCounters();
-  if(out !== 'haunt') GXE(sn, {title:{treasure:'Treasure!', rest:'A quiet room', trap:'A trap!'}[out] || ev.last && ev.last.name || 'The Manor', theme:{treasure:'gold', rest:'heal', trap:'blades'}[out] || 'smoke', col:{treasure:'#ffd35a', rest:'#9a8aff', trap:'#d8dde6'}[out]});
+  if(out !== 'haunt') GXE(sn, {title:{treasure:'Treasure!', rest:'A quiet room', trap:'A trap!'}[out] || ev.last && ev.last.name || 'The Manor', theme:{treasure:'gold', rest:'heal', trap:'blades'}[out] || 'smoke', col:{treasure:'#ffd35a', rest:'#9a8aff', trap:'#d8dde6'}[out], notes:hexNotes});
   if(out === 'haunt'){ await banner('Haunted!', 'The ghosts of the manor attack.', 1400); return ev2Fight({ev:'haunt', list:[{bt:'shade'}, {bt:'moaningwraith'}, {bt:'banshee'}, {bt:'gravehexer'}], special:null}); }
 };
 EV3_VMOD.haunt = (h, post) => { const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); };

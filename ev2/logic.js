@@ -13,7 +13,7 @@ const evL = arr => arr[Math.min(arr.length, evLevel()) - 1];                 // 
 const evPool = () => [...EVENT_TYPES, ...(BIOME_EVENTS[S.biome] || [])].filter(t => !(S.eventsSeen || []).includes(t));
 const evGem = tier => ({id:uid++, type:pick(GEM_ORDER.filter(t => gemFits(t, tier) && t !== 'foilgem')), tier, fleeting:false});
 const evHurt = (h, n) => { if(h.dead || n <= 0) return; const v = Math.min(n, h.hp - 1); if(v > 0){ h.hp -= v; floatText(h, '-' + v, 'dmg'); histAdd && histAdd(h, 'hp', v); } updateUnit(h); };   // nie tödlich
-const evGemsBack = (h, c) => { for(const g of c.gems || []) h.gems.push(g); if(c.rune) h.gems.push(c.rune); };   // Event-Bonus: Gems gehen zurück in den Beutel
+const evGemsBack = (h, c) => { const back = [...(c.gems || [])]; if(c.rune) back.push(c.rune); for(const g of back) h.gems.push(g); if(!RW.noBack) try { rwGemsBackNote(h, back); } catch(e){} };   // Event-Bonus: Gems gehen zurück in den Beutel
 const evRemoveCard = (h, cid) => { const c = h.deck.find(x => x.id === cid); if(!c || h.deck.length <= MIN_DECK) return null; h.deck = h.deck.filter(x => x !== c); evGemsBack(h, c); return c; };
 const evSpecCards = (h, rarity, n = 3) => shuffle(cardPool(h.id, h.spec).filter(k => CARDS[k].rarity === rarity && !CARDS[k].token)).slice(0, n);
 const evMyHeroes = () => heroList().filter(h => mine(h.id));

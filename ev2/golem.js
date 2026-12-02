@@ -55,7 +55,7 @@ function allyAfterFight(){                                                // nac
   allyRemove();
   if(A && A.fights <= 0){
     const h = S.heroes[A.owner];
-    if(h){ const sn = GXS(), tier = Math.min(5, A.tier + 1); const gem = A.tier >= 5 ? prismRandomGem() : evGem(tier); h.gems.push(gem); GXE(sn, {title:'The Golem Heart', theme:'crystal', notes:['The golem crumbles – its heart stays with you']}); }
+    if(h){ const sn = GXS(), tier = Math.min(5, A.tier + 1); const gem = A.tier >= 5 ? prismRandomGem() : evGem(tier); rwSrc('golem heart'); h.gems.push(gem); GXE(sn, {title:'The Golem Heart', theme:'crystal', notes:['The golem crumbles – its heart stays with you']}); }
     S.allyGolem = null;
   }
 }
