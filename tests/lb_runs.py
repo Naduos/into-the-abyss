@@ -10,7 +10,7 @@ SC_ALL = [
   dict(name='solo1_r4_events', party=['brawler'], seed=12, plan=['event', 'event', 'shop', 'normal'], dieAt=4),
   dict(name='first_fight', party=['mage'], seed=13, plan=['normal'], dieAt=1),
   dict(name='event_fight', party=['brawler'], seed=14, plan=['normal', 'event', 'normal'], dieAt=3, evfight=2),
-  dict(name='heroes3', party=['brawler', 'mage', 'warrior'], seed=15, plan=['normal', 'event', 'camp', 'normal', 'normal'], dieAt=5),
+  dict(name='heroes3', party=['brawler', 'mage', 'knight'], seed=15, plan=['normal', 'event', 'camp', 'normal', 'normal'], dieAt=5),
   dict(name='two_runs_a', party=['brawler'], seed=16, plan=['normal', 'normal'], dieAt=2, offline=True),
   dict(name='two_runs_b', party=['brawler'], seed=17, plan=['normal', 'event', 'normal'], dieAt=3),
 ]
