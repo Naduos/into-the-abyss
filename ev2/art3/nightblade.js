@@ -120,8 +120,8 @@ try { SVG.nbKillIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d=
 const NB_ICON = (v) => { const bl = v === 'blade' || v === 'both', pl = v === 'pool' || v === 'both';
   const drop = (x, y, r) => `<path d="M${x} ${y - r * 2.2} Q${x + r} ${y - r * .4} ${x + r} ${y} A${r} ${r} 0 0 1 ${x - r} ${y} Q${x - r} ${y - r * .4} ${x} ${y - r * 2.2}Z" fill="#8a0a14" stroke="#2a0306" stroke-width=".5"/>`;
   const blood = bl ? `<path d="M28 3 L31 9 L30.9 12.4 Q30.4 14.2 29.8 12.9 Q29.1 15.4 28.3 13.4 Q27.5 12.2 26.7 13.8 Q25.9 14.6 25.3 12.2 L25 9Z" fill="url(#nbciR)" stroke="#2a0306" stroke-width=".6" stroke-linejoin="round" opacity=".95"/>
-    <path d="M30.95 12 L30.75 21.4 Q30.4 23 30 21.4 L30.1 12.6Z" fill="#7a0610" stroke="#2a0306" stroke-width=".4"/><path d="M25.3 11.8 L25.55 16.6 Q25.85 17.8 26.15 16.6 L26 12.4Z" fill="#7a0610" stroke="#2a0306" stroke-width=".4"/>
-    <path d="M28.1 13.6 L28.2 17.2 Q28.45 18 28.7 17.2 L28.6 13.4Z" fill="#6e0610"/>${drop(30.4, 26, .75)}${drop(31.6, 38.6, .9)}
+    <path d="M30.95 12 L30.8 18.4 Q30.45 19.8 30.05 18.4 L30.1 12.6Z" fill="#7a0610" stroke="#2a0306" stroke-width=".4"/><path d="M25.3 11.8 L25.55 16.6 Q25.85 17.8 26.15 16.6 L26 12.4Z" fill="#7a0610" stroke="#2a0306" stroke-width=".4"/>
+    <path d="M28.1 13.6 L28.2 17.2 Q28.45 18 28.7 17.2 L28.6 13.4Z" fill="#6e0610"/>
     <path d="M28 4.6 L29.8 8.6" stroke="#ffb0b0" stroke-width=".5" opacity=".25" stroke-linecap="round"/>` : '';
   const dg = (r) => `<g transform="rotate(${r} 28 27)"><path d="M28 3 L31 9 L30.2 33 H25.8 L25 9Z" fill="url(#nbciB)" stroke="#06070c" stroke-width="1.6" stroke-linejoin="round"/>
     <path d="M27.4 ${bl ? 21 : 8} L27.2 31" stroke="#fff" stroke-width=".7" opacity=".35"/>${blood}<path d="M20.6 33 H35.4 L34.4 36.4 H21.6Z" fill="#b8c4e0" stroke="#06070c" stroke-width="1.4" stroke-linejoin="round"/>
@@ -131,7 +131,7 @@ const NB_ICON = (v) => { const bl = v === 'blade' || v === 'both', pl = v === 'p
   return `<svg width="56" height="54" viewBox="0 0 56 54"><defs><linearGradient id="nbciB" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8eefa"/><stop offset=".5" stop-color="#b8c6e4"/><stop offset="1" stop-color="#6c7ca4"/></linearGradient>
     <linearGradient id="nbciR" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a040c"/><stop offset=".45" stop-color="#a8121c"/><stop offset=".8" stop-color="#8a0a14"/><stop offset="1" stop-color="#4a0208"/></linearGradient>
     <radialGradient id="nbciP" cx=".45" cy=".4" r=".65"><stop offset="0" stop-color="#b0141e"/><stop offset=".7" stop-color="#6e0610"/><stop offset="1" stop-color="#3e0208"/></radialGradient></defs>
-    ${pool}${dg(-34)}${dg(34)}${bl && !pl ? drop(20.6, 52, .8) + drop(36.4, 52.6, .65) : ''}</svg>`; };
+    ${pool}${dg(-34)}${dg(34)}</svg>`; };
 try { window.NB_ICON = NB_ICON; SVG.nbClassIcon = NB_ICON('blade');
   const sp = SPECS.assassin.find(x => x.id === 'assassin'); if(sp) sp.icon = 'nbClassIcon'; } catch(e){}
 })();
