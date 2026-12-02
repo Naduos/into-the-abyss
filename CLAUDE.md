@@ -39,6 +39,7 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 **Buffs/Debuffs/Edelsteine**
 10. Buffs stapeln immer spürbar (Zahlen addieren; Stufen-Buffs in `BUFF_LEVEL_KEYS`, Wirkung × `bcp()`), neue Buffs in Projekt-Dok `into-the-abyss/buffs-mehrfach.md`.
 11. Neue Mechanik → Statussymbol statt Schwebetext. Schwebetext nur für Schaden/Heilung, Ausweichen/Immun, Fehlschlag, echte Einmal-Ereignisse.
+11b. Neue Statussymbole müssen in den Rahmen der Status-Kachel passen (innen ca. 19×18 px): mit `tests/stfit_measure.py` prüfen, Korrektur über `ST_FIT` in `ev2/c30/stfit.js`.
 12. Jeder Debuff bekommt eine Animation (`DBF_FX` + `DBF_COL` + Klang). Debuffs mit Dauer: Zahl = Züge, Stärke im Tooltip.
 13. Edelsteine auf möglichst vielen Karten, wo sie wirken; Einzeltreffer-Angriffe doppelter Edelstein-Wert (nicht bei Schwellen). Nie ein Edelstein ohne Wirkung.
 13b. Jeder neue Gem mit **Prismatic-Stufe** bekommt eine kleine „im Deck“-Fähigkeit (wirkt, solange die Karte mit dem Prismatic-Gem im Deck ist; Plan/Vorlage: tools/prism_gems_plan.md, Anzeige über Statussymbol „Prismatic“).
