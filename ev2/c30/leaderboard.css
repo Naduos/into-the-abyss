@@ -139,3 +139,5 @@ body.lb-open .ti-prof,body.lb-open .ti-lb{visibility:hidden}
 #rsDeck .lb-unk b{font:700 40px Cinzel,serif;color:#5a4a78}
 #rsDeck .lb-unk span{font:600 13px Cinzel,serif}
 #rsDeck .lb-unk small{font:11px Georgia,serif;opacity:.7;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+/* Karten im Deck-Fenster sehen aus wie im Spiel/Glossar: keine geerbte Fenster-Schrift */
+#lbWin .lb-dgrid,#rsDeck .lb-dgrid{font-family:Inter,system-ui,sans-serif;color:#eee;letter-spacing:normal;line-height:normal;text-transform:none;font-weight:normal;font-style:normal}
