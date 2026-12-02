@@ -1,0 +1,10 @@
+/* ART4-Entwurf Soulforger: Tod a4forge – Körper verglüht zu Asche, Hammer und Amboss übernehmen die Requisiten */
+#playerSide .unit.player.dead[data-death="a4forge"] .deathprop{animation:none}
+#playerSide .unit.player.dead[data-death="a4forge"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a4forge"] .sf-body{transform-box:view-box;transform-origin:62px 156px;animation:a4SfBurn 1.5s .1s forwards}
+#playerSide .unit.player.dead[data-death="a4forge"] .sf-hammer{animation:a3Off .01s .55s forwards}
+#playerSide .unit.player.dead[data-death="a4forge"] .sf-anvil{opacity:0}
+#playerSide .unit.player.dead[data-death="a4forge"] .sf-gsw{animation:a3Off .6s .5s forwards}
+#playerSide .unit.player.dead[data-death="a4forge"] .a3-sh{animation:a3Off .5s .6s forwards}
+@keyframes a4SfBurn{0%{filter:none;opacity:1;transform:none}12%{transform:translateY(1px) scale(1.01,.99)}30%{filter:brightness(1.25) sepia(.5) saturate(1.6);opacity:1;transform:translateY(2px) scale(1.02,.97)}
+  60%{filter:brightness(.55) sepia(1) saturate(2.4) hue-rotate(-12deg);opacity:.55;transform:translateY(6px) scale(1.04,.9)}100%{filter:brightness(.2) sepia(1);opacity:0;transform:translateY(14px) scale(1.08,.78)}}

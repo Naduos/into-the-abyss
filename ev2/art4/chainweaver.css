@@ -1,0 +1,12 @@
+/* ART4-Entwurf Chainweaver: Tod a4chain – Ketten glühen auf, Körper verweht als türkiser Nebel; Ketten und Kugeln sind danach Requisiten */
+#playerSide .unit.player.dead[data-death="a4chain"] .deathprop{animation:none}
+#playerSide .unit.player.dead[data-death="a4chain"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a4chain"] .cw-body{transform-box:view-box;transform-origin:62px 150px;animation:a4CwFade 1.4s forwards}
+#playerSide .unit.player.dead[data-death="a4chain"] .cw-torso,#playerSide .unit.player.dead[data-death="a4chain"] .cw-crown{animation:a4CwGlow .6s forwards}
+#playerSide .unit.player.dead[data-death="a4chain"] .cw-danglL,#playerSide .unit.player.dead[data-death="a4chain"] .cw-danglR{animation:a3Off .01s 1.05s forwards}
+#playerSide .unit.player.dead[data-death="a4chain"] .a3-sh{animation:a3Off .5s .8s forwards}
+@keyframes a4CwGlow{0%{filter:none}60%,100%{filter:brightness(1.8) drop-shadow(0 0 3px #5ff0e0)}}
+@keyframes a4CwFade{0%{filter:none;opacity:1;transform:none}10%{transform:translateX(-1px)}20%{transform:translateX(1px) scale(1.01,.99)}
+  38%{filter:brightness(1.3) saturate(.6) drop-shadow(0 0 4px #5ff0e0);opacity:1;transform:scale(1.02,.98)}
+  70%{filter:brightness(1.8) saturate(.2) sepia(.3) hue-rotate(130deg) drop-shadow(0 0 6px #5ff0e0);opacity:.45;transform:scale(1.04,1.03) translateY(-4px)}
+  100%{filter:brightness(2.2) saturate(0) drop-shadow(0 0 8px #5ff0e0);opacity:0;transform:scale(1.06,1.08) translateY(-10px)}}
