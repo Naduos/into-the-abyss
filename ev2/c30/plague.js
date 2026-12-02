@@ -213,3 +213,39 @@ c3Add({
     c3txt:() => ['ALL Infections break out now.', 'Gain 1 Energy per Outbreak (max 3).']},
 }, 'assassin', 'deathbringer');
 }
+
+/* ---------- Spec-Edelstein Virulent (02.12.) – nur Plaguedoctor (intern deathbringer), ab Rare (blau) bis Prismatic ----------
+   Wirkung: "Apply +X Virulence" auf das getroffene Ziel. X je Stufe (Rare/Epic/Legendary/Prismatic): 2 / 3 / 4 / 5, auf Einzeltreffer-Angriffen und Einzelziel-Skills doppelt (4/6/8/10).
+   Weg: s.ax.gemVir (Pfad 'ax.gemVir' in GEM_PH_PATHS, Verdopplung ueber c3GemDouble). Angriffe: pro Ziel einmal pro Karte (krOnHit, nach dem +1-Haken, also ohne Extra-Bump bei neuer Infection);
+   Skills: krPost auf das Einzelziel. dbApply: neue Infection startet den Countdown, vorhandene bekommt nur Virulence (kein Timer-Reset). Area-/Zufalls-Skills: nicht erlaubt (Regel skillDebuff). */
+GEM_PH.virulgem = {u:'Virulence', v:t => t - 1, fx:F => `Apply +${F} Virulence`};
+if(!GEM_PH_PATHS.includes('ax.gemVir')) GEM_PH_PATHS.push('ax.gemVir');
+GEM_TYPES.virulgem = {name:'Virulent', spec:'deathbringer', minTier:3, attackOnly:true, skillDebuff:true, prism:true, color:'#7fd62e', adj:'Pestilent', fx:t => gemPhText('virulgem', t, 1)};
+{ const L = SPEC_GEMS.deathbringer = SPEC_GEMS.deathbringer || []; if(!L.includes('virulgem')){ L.push('virulgem'); L.sort((a, b) => GEM_TYPES[a].minTier - GEM_TYPES[b].minTier); } }
+{ const _asg = applySpecGem; applySpecGem = function(s, type, t, f){
+    if(type === 'virulgem'){ s.ax = {...(s.ax || {}), gemVir:((s.ax || {}).gemVir || 0) + GEM_PH.virulgem.v(t) * f}; return; }
+    return _asg.apply(this, arguments); }; }
+{ const _oh2 = krOnHit; krOnHit = function(h, s, t, K, dealt){
+    const r = _oh2.apply(this, arguments);
+    try { const n = s.ax && s.ax.gemVir;
+      if(n && K && K.atk && t && !t.hero && !t.dead && t.hp > 0){
+        const seen = K.virSeen || (K.virSeen = new Set());
+        if(!seen.has(t)){ seen.add(t); dbApply(t, n, h); } } } catch(x){ console.error(x); }
+    return r; }; }
+{ const _kp = krPost; krPost = async function(h, c, s, d, K){
+    const r = await _kp.apply(this, arguments);
+    try { const n = s.ax && s.ax.gemVir, t = K && K.c3t;
+      if(n && d.type !== 'attack' && !s.dmg && t && !t.hero && !t.dead && t.hp > 0 && !h.dead) dbApply(t, n, h); } catch(x){ console.error(x); }
+    return r; }; }
+/* Kartentext + Hover-Begriff */
+{ const _dp = krDescPost; krDescPost = function(c, s, d, L){ const r = _dp.apply(this, arguments);
+    try { const n = s.ax && s.ax.gemVir; if(n && (c.gems || []).some(g => g.type === 'virulgem')){   // vor den bedingten Zeilen / Once per fight / Banish / Vanish
+        const line = `Apply <b class="up">+${n}</b> Virulence.`, i = L.findIndex(x => typeof x === 'string' && /class="cnd|Once per fight|Banish|Vanish|vanishkw/.test(x));
+        if(i < 0) L.push(line); else L.splice(i, 0, line); } } catch(e){}
+    return r; }; }
+{ const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments); try { if(s && s.ax && s.ax.gemVir) add('Virulence'); } catch(e){} return r; }; }
+/* Symbol: giftgruener Edelstein mit lila Erreger (Kugel mit Stacheln) */
+{ const _gs = gemSVG; gemSVG = function(g, size = 16){ const h = _gs.apply(this, arguments);
+    if(!g || g.rune || g.type !== 'virulgem' || size < 20) return h;
+    const sp = [0, 45, 90, 135, 180, 225, 270, 315].map(a => `<line x1="16" y1="16" x2="${(16 + 7.6 * Math.cos(a * Math.PI / 180)).toFixed(1)}" y2="${(16 + 7.6 * Math.sin(a * Math.PI / 180)).toFixed(1)}" stroke="#2a0f45" stroke-width="2.6" stroke-linecap="round"/><circle cx="${(16 + 7.6 * Math.cos(a * Math.PI / 180)).toFixed(1)}" cy="${(16 + 7.6 * Math.sin(a * Math.PI / 180)).toFixed(1)}" r="1.5" fill="#b56cff" stroke="#2a0f45" stroke-width=".7"/>`).join('');
+    return h.replace(/<\/svg>\s*$/, `${sp}<circle cx="16" cy="16" r="4.6" fill="#a24dea" stroke="#2a0f45" stroke-width="1.1"/><circle cx="14.6" cy="14.6" r="1.3" fill="#e8c8ff"/></svg>`); }; }
