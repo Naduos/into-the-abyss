@@ -451,3 +451,9 @@
 
 /* Hype/Diss-Zeilen sind Bloecke: das <br> danach erzeugte eine Leerzeile */
 .cdesc .sg-hype+br,.cdesc .sg-diss+br{display:none}
+
+#rsScreen .rs-hh{grid-template-columns:auto 1fr auto}
+#rsScreen .rs-dk{grid-column:3;grid-row:1/3;align-self:center;padding:4px 14px;border-radius:9px;border:1px solid #5a4a78;background:transparent;color:#cbbfd8;font:700 12px Cinzel,serif;letter-spacing:.5px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+#rsScreen .rs-dk:hover{border-color:#f3cd78;color:#f3cd78;background:rgba(243,205,120,.08)}
+#rsScreen:not(.fin) .rs-dk{pointer-events:none}
+#rsScreen .rs-wait{min-width:0;padding:10px 20px;font:14px Georgia,serif;opacity:.8;text-align:center}

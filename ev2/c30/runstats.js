@@ -127,15 +127,16 @@ function rsShow(won, instant){
     ['Biomes', rs.biomes.length || 1, `<span class="rs-dots">${(rs.biomes.length ? rs.biomes : [S.biome]).map(k => `<i title="${(BIOMES[k] && BIOMES[k].name || k).replace(/"/g, '')}" style="background:${BIOMES[k] && BIOMES[k].color || '#999'};box-shadow:0 0 6px ${BIOMES[k] && BIOMES[k].glow || '#999'}"></i>`).join('')}</span>`]];
   const best = {}; for(const [k, , , crown] of RS_ROWS){ if(!crown || n < 2) continue; const m = Math.max(...D.heroes.map(x => x.v[k])); if(m > 0) best[k] = m; }
   const col = D.heroes.map(({h, v}) => { const sp = h.spec && specOf(h.id, h.spec), c = sp && sp.color || '#cbbfd8';
-    return `<div class="rs-hero${h.dead ? ' dead' : ''}" style="--c:${c}"><div class="rs-hh"><span class="rs-pic">${heroPortrait(h.id, 44, true)}</span><b>${heroLabel(h.id)}</b><i>${h.dead ? 'fallen' : `${h.hp}/${h.maxHp} HP`}</i></div>
+    return `<div class="rs-hero${h.dead ? ' dead' : ''}" style="--c:${c}"><div class="rs-hh"><span class="rs-pic">${heroPortrait(h.id, 44, true)}</span><b>${heroLabel(h.id)}</b><i>${h.dead ? 'fallen' : `${h.hp}/${h.maxHp} HP`}</i><button class="rs-dk b-no" data-h="${h.id}" title="Show the deck of ${heroLabel(h.id).replace(/"/g, '')} at the end of the run">Deck</button></div>
       ${RS_GROUPS.map(([gn, gc, gi, gr]) => `<div class="rs-grp" style="--g:${gc}"><div class="rs-gh"><svg viewBox="0 0 20 20" width="13" height="13">${gi}</svg>${gn}</div>${gr.map(([k, name, sub1]) => { const val = v[k];   // Run-Ende: alle Zeilen immer zeigen (auch 0)
         return `<div class="rs-row${sub1 ? ' sub' : ''}${best[k] && val === best[k] ? ' top' : ''}"><span>${name}</span><b><span data-n="${val || 0}">${rsNum(val)}</span>${best[k] && val === best[k] ? RS_CROWN : ''}</b></div>`; }).join('')}</div>`).join('')}</div>`; }).join('');
   el.innerHTML = `<div class="rs-box"><div class="rs-head"><h1>${won ? 'Victory' : 'Defeat'}</h1><p>${sub}</p></div>
     <div class="rs-tiles">${tiles.map(([t, v, s]) => `<div class="rs-tile"><em>${t}</em><b>${v}</b><small>${s}</small></div>`).join('')}</div>
     <div class="rs-heroes n${n}">${col}</div>
-    <button class="mbtn b-pri rs-go" id="rsGo">Continue</button></div>`;
+    ${S.mode !== 'guest' ? '<button class="mbtn b-pri rs-go" id="rsGo">New Run</button>' : '<div class="rs-go rs-wait" id="rsGo">Waiting for the host to start a new run…</div>'}</div>`;
   stage.appendChild(el);
-  el.querySelector('#rsGo').onclick = () => { rsStop(); el.classList.add('out'); const v = document.getElementById('rsVeil'); if(v) v.animate([{opacity:1}, {opacity:0}], {duration:260, fill:'forwards'}); setTimeout(rsClose, 260); };
+  { const go = el.querySelector('#rsGo'); if(go.tagName === 'BUTTON') go.onclick = () => { if(go.disabled) return; go.disabled = true; setTimeout(() => { go.disabled = false; }, 2500); restartRun(); }; }   // kein Zurueck ins alte Popup: der Statistikschirm ist der Run-Ende-Bildschirm
+  el.querySelectorAll('.rs-dk').forEach(b => b.onclick = ev => { ev.stopPropagation(); rsDeckOpen(b.dataset.h); });
   { const bx = el.querySelector('.rs-box'), k = Math.min(1, 704 / bx.offsetHeight); if(k < 1) bx.style.transform = `scale(${k.toFixed(3)})`; }   // passt immer auf die 720er Bühne
   { const v = document.getElementById('rsVeil'); if(v){ v.getAnimations().forEach(a => a.finish()); } else { const nv = document.createElement('div'); nv.id = 'rsVeil'; nv.className = won ? 'won' : 'lost'; nv.style.opacity = 1; nv.style.setProperty('--rsr', '-40%'); stage.insertBefore(nv, el); } }
   document.querySelectorAll('.gxl').forEach(l => l.style.opacity = 0);
@@ -153,9 +154,31 @@ function rsShow(won, instant){
   T.timers.push(setTimeout(() => { if(RS_T === T) rsStop(); }, 1500 * k));
   requestAnimationFrame(() => el.classList.add('on'));
 }
+/* Deck eines Helden am Run-Ende (Renderer und Stil wie im Leaderboard-Run-Detail; zaehlt nicht als "gesehen") */
+function rsDeckClose(){ const w = document.getElementById('rsDeck'); if(w) w.remove(); removeEventListener('keydown', rsDeckKey, true); }
+function rsDeckKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); rsDeckClose(); } }
+function rsDeckOpen(id){
+  const h = S.heroes && S.heroes[id]; if(!h || typeof lbFillDeck !== 'function') return;
+  rsDeckClose();
+  const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'rsDeck'; w.className = 'detail';
+  const nm = heroLabel(id), n = (h.deck || []).length;
+  w.innerHTML = `<div class="lb-box"><div class="lb-top"><h1><span>${lbEsc(nm)}</span></h1><button class="lb-x b-no" id="rsDkX" title="Close (Esc)">&times;</button></div>
+    <div class="lb-body"><div class="lb-bar"><button class="lb-back b-no" id="rsDkBack">&#8592; Back</button><span>${lbEsc(nm)} deck at the end of the run, ${n} card${n === 1 ? '' : 's'}</span></div><div class="vgrid lb-dgrid"></div></div></div>`;
+  stage.appendChild(w);
+  lbFillDeck(w.querySelector('.lb-dgrid'), lbPackDeck(h.deck));
+  w.addEventListener('pointerdown', e => e.stopPropagation()); w.addEventListener('click', e => { if(e.target === w) rsDeckClose(); });
+  w.querySelector('#rsDkX').onclick = w.querySelector('#rsDkBack').onclick = rsDeckClose;
+  addEventListener('keydown', rsDeckKey, true);
+}
+{ const _rc = rsClose; rsClose = function(){ rsDeckClose(); return _rc.apply(this, arguments); }; }
+{ const _bs = backToSelection; backToSelection = function(){ rsClose(); return _bs.apply(this, arguments); }; }
+/* Run-Ende ohne altes Defeat-/Victory-Popup: showOverlay bleibt waehrend defeat()/runWon() stumm (Statistikschirm uebernimmt) */
+const RS_NOOV = {n:0};
+{ const _so = showOverlay; showOverlay = function(){ if(RS_NOOV.n){ const o = document.getElementById('overlay'); if(o) o.classList.remove('show'); return; } return _so.apply(this, arguments); }; }
+const rsNoPopup = f => { RS_NOOV.n = S.rs && !FASTFWD && !PREVIEW && !C3SV.resuming ? 1 : 0; try { return f(); } finally { RS_NOOV.n = 0; } };
 /* nach den Sieg-/Niederlage-Animationen */
-{ const _rw = runWon; runWon = function(){ const r = _rw.apply(this, arguments);
+{ const _rw = runWon; runWon = function(){ const r = rsNoPopup(() => _rw.apply(this, arguments));
     if(!FASTFWD && !PREVIEW && !C3SV.resuming) rsBegin(true, 1500); return r; }; }
-{ const _df = defeat; defeat = function(){ const fxStart = !FASTFWD && !_df._fx && !defeat._fx, r = _df.apply(this, arguments);
+{ const _df = defeat; defeat = function(){ const fxStart = !FASTFWD && !_df._fx && !defeat._fx, r = rsNoPopup(() => _df.apply(this, arguments));
     if(!fxStart && !FASTFWD && !PREVIEW && !C3SV.resuming && S.phase === 'lost') rsBegin(false, 750); return r; }; }
 { const _hov = hideOverlay; hideOverlay = function(){ rsClose(); return _hov.apply(this, arguments); }; }

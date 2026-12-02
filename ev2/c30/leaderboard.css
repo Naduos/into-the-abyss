@@ -118,3 +118,24 @@ body.lb-open .ti-prof,body.lb-open .ti-lb{visibility:hidden}
 #lbWin .lb-unk b{font:700 40px Cinzel,serif;color:#5a4a78}
 #lbWin .lb-unk span{font:600 13px Cinzel,serif}
 #lbWin .lb-unk small{font:11px Georgia,serif;opacity:.7;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+
+/* Deck-Fenster im Run-Statistikschirm (rsDeck): gleiche Regeln wie lbWin */
+#rsDeck{position:absolute;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;background:rgba(6,4,10,.84);font-family:Cinzel,serif;color:#e9dcc0}
+#rsDeck .lb-box{width:860px;max-height:676px;display:flex;flex-direction:column;gap:14px;padding:22px 30px 18px;border-radius:16px;border:1px solid #4a3a66;background:linear-gradient(180deg,rgba(38,26,50,.98),rgba(16,11,26,.99));box-shadow:0 12px 50px #000}
+#rsDeck .lb-top{display:flex;align-items:center;gap:14px}
+#rsDeck h1{margin:0;margin-right:auto;font-size:26px;letter-spacing:3px;color:#f3cd78;display:flex;align-items:center;gap:12px;font-weight:700}
+#rsDeck .lb-x{width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:#9a8cb0;font-size:24px;line-height:1;cursor:pointer;transition:color .15s,background .15s}
+#rsDeck .lb-x:hover{color:#fff;background:rgba(255,255,255,.08)}
+#rsDeck .lb-body{flex:1;min-height:340px;max-height:430px;overflow-y:auto;display:flex;flex-direction:column;padding-right:6px;scrollbar-width:thin;scrollbar-color:#4a3a66 transparent}
+#rsDeck.detail .lb-body{max-height:500px}
+#rsDeck .lb-bar{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+#rsDeck .lb-bar>span{font:700 12px Cinzel,serif;letter-spacing:2px;text-transform:uppercase;color:#7d7096}
+#rsDeck .lb-back{padding:6px 16px;border-radius:10px;border:1px solid #4a3a66;background:transparent;color:#e9dcc0;font:700 13px Cinzel,serif;cursor:pointer;transition:border-color .15s,color .15s}
+#rsDeck .lb-back:hover{border-color:#b48cff;color:#fff}
+#rsDeck .lb-dk{margin-top:4px;padding:3px 14px;border-radius:9px;border:1px solid #4a3a66;background:transparent;color:#cbbfd8;font:700 11px Cinzel,serif;letter-spacing:.5px;cursor:pointer;transition:border-color .15s,color .15s,background .15s}
+#rsDeck .lb-dk:hover{border-color:#f3cd78;color:#f3cd78;background:rgba(243,205,120,.08)}
+#rsDeck .lb-dgrid{flex:none;overflow:visible;gap:22px 16px;padding:16px 4px 16px;justify-content:center}
+#rsDeck .lb-unk{width:140px;height:214px;box-sizing:border-box;margin:0 5px;border-radius:12px;border:1px dashed #5a4a78;background:rgba(255,255,255,.03);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#8d80a6;text-align:center}
+#rsDeck .lb-unk b{font:700 40px Cinzel,serif;color:#5a4a78}
+#rsDeck .lb-unk span{font:600 13px Cinzel,serif}
+#rsDeck .lb-unk small{font:11px Georgia,serif;opacity:.7;max-width:120px;overflow:hidden;text-overflow:ellipsis}
