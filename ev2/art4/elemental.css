@@ -1,0 +1,29 @@
+/* ENTWURF Elemental Mage (elemental): Dauer-Animationen (dezent) + Tod „a4elem“ */
+.e4-flB,.e4-flM,.e4-flI{transform-box:view-box;transform-origin:62px 45px}
+.e4-flM{animation:a4ElFl 1.3s ease-in-out infinite}
+.e4-flB{animation:a4ElFl2 1.7s ease-in-out -.4s infinite}
+.e4-flI{animation:a4ElFl 0.9s ease-in-out -.2s infinite}
+@keyframes a4ElFl{0%,100%{transform:none}35%{transform:scale(.96,1.07) skewX(-2deg)}70%{transform:scale(1.03,.95) skewX(1.5deg)}}
+@keyframes a4ElFl2{0%,100%{transform:none}50%{transform:scale(1.04,.92)}}
+.e4-sparks{animation:a4ElSpk 1.1s steps(1) infinite}
+.e4-arc{animation:a4ElSpk 1.6s steps(1) -.5s infinite}
+@keyframes a4ElSpk{0%{opacity:1}18%{opacity:.15}26%{opacity:.9}55%{opacity:.35}62%{opacity:1}84%{opacity:.1}}
+.e4-orbRin .e4-cry{animation:a4ElBob 3s ease-in-out infinite}
+@keyframes a4ElBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.6px)}}
+
+/* Tod: Blitzseite entlädt sich, Eisseite zerspringt, Flammen erlöschen, Krone fällt (Requisit), Rest verblasst */
+#playerSide .unit.player.dead[data-death="a4elem"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a4elem"] .e4-body{transform-box:view-box;transform-origin:62px 156px;animation:a4ElShake .7s forwards}
+#playerSide .unit.player.dead[data-death="a4elem"] :is(.e4-iceSide,.e4-armR,.e4-pauR,.e4-orbR){animation:a4ElIce .62s forwards}
+#playerSide .unit.player.dead[data-death="a4elem"] :is(.e4-ltSide,.e4-armL,.e4-pauL,.e4-orbL){animation:a4ElZap 1.05s forwards}
+#playerSide .unit.player.dead[data-death="a4elem"] .e4-flw{transform-box:view-box;transform-origin:62px 46px;animation:a4ElOut .7s forwards}
+#playerSide .unit.player.dead[data-death="a4elem"] .e4-crown{animation:a3Off .01s .7s forwards}
+#playerSide .unit.player.dead[data-death="a4elem"] :is(.e4-head,.e4-hairB){transform-box:view-box;transform-origin:62px 156px;animation:a4ElFade 1s .55s forwards}
+#playerSide .unit.player.dead[data-death="a4elem"] .e4-mid{animation:a4ElZap 1.05s forwards}
+#playerSide .unit.player.dead[data-death="a4elem"] :is(.e4-sparks,.e4-arc,.e4-cry){animation:none}
+#playerSide .unit.player.dead[data-death="a4elem"] .a3-sh{animation:a3Off .6s .9s forwards}
+@keyframes a4ElShake{0%{transform:none}10%{transform:translateX(-1.4px)}20%{transform:translateX(1.4px)}30%{transform:translateX(-1px)}42%{transform:translateX(.6px) scale(1,.99)}100%{transform:scale(1,.98)}}
+@keyframes a4ElIce{0%{filter:none;opacity:1}55%{filter:brightness(1.25) saturate(.7);opacity:1}86%{filter:brightness(1.6) saturate(.4);opacity:1}100%{filter:brightness(1.8);opacity:0}}
+@keyframes a4ElZap{0%{filter:none;opacity:1}18%{filter:brightness(1.5)}24%{filter:brightness(.9)}32%{filter:brightness(1.7)}40%{filter:brightness(1)}50%{filter:brightness(1.5);opacity:1}100%{filter:brightness(.25) saturate(.3) blur(1.5px);opacity:0}}
+@keyframes a4ElOut{0%{transform:none;opacity:1}30%{transform:scale(1.1,1.2);opacity:1}100%{transform:scale(.4,.05);opacity:0}}
+@keyframes a4ElFade{0%{transform:none;filter:none;opacity:1}40%{transform:translateY(3px) scaleY(.96);filter:brightness(.6) saturate(.6);opacity:.9}100%{transform:translateY(10px) scaleY(.85);filter:brightness(.2) blur(2px);opacity:0}}
