@@ -25,13 +25,19 @@ const GEM_PH = {
   riftgem:    {v:t => t - 1, third:true, fx:(F, t, f) => `+${(t - 1) * f} Damage per Rune in your deck`},
   depthgem:   {v:t => t - 3, third:true, fx:(F, t, f) => `+${(t - 3) * f} Damage per Depth`},
 };
-const GEM_RULE_TIP = "Gem bonus: applies on every hit. Attacks with only one hit (also Area and Splash) get double. Debuff gems also double on Skills with a single enemy target.";
+const GEM_RULE_TIP = "Gem bonus: applies on every hit. Attacks with only one hit (also Area and Splash) get double. Debuff gems also work on Skills that hit enemies (double on single-target Skills).";
 /* ---- Debuff-Edelsteine auf Skills (02.12.) ----
-   Flag GEM_TYPES[k].skillDebuff = true: der Edelstein legt einen Status auf den Gegner und darf auch auf Skills, die einen einzelnen Gegner als Ziel haben (Einzelziel, kein Area/Zufall).
-   Dort gilt wie bei Einzeltreffer-Angriffen der doppelte Wert (c3GemDouble). Area-/Zufalls-Skills ohne Einzelziel: nicht erlaubt (Spec-Edelsteine) bzw. einfacher Wert ueber GEM_FLEX (Poison/Burn/Ice).
+   Flag GEM_TYPES[k].skillDebuff = true: der Edelstein legt einen Status auf den Gegner und darf auch auf Skills, die Gegner treffen (Einzelziel doppelt, Area einfach).
+   Dort gilt wie bei Einzeltreffer-Angriffen der doppelte Wert (c3GemDouble). Area-Skills (Debuff auf ALLE Gegner): ebenfalls erlaubt, einfacher Wert pro Ziel (gemAreaSkill, GEM_TO_ALL); Skills ohne Gegnerbezug (Block, Self, Ally): abgelehnt.
    Neuer Debuff-Edelstein (z. B. Virulent): GEM_PH-Eintrag, ggf. Feld in GEM_PH_PATHS, applySpecGem/stats-Wirkung und GEM_TYPES[k].skillDebuff = true; attackOnly:true dazu, damit canSocket0 die Regel durchsetzt. */
 const GEM_SKILL_DEBUFF = ['poison', 'burn', 'ice', 'toxingem', 'bleedgem', 'markgem', 'dreamgem', 'debtgem'];
 GEM_SKILL_DEBUFF.forEach(k => { if(GEM_TYPES[k]) GEM_TYPES[k].skillDebuff = true; });
+/* Dream und Debt: wie die anderen Debuff-Edelsteine nur auf Attacks und Einzelziel-Skills (nicht auf Block/Skills ohne Ziel). Bereits gesockelte Edelsteine bleiben unveraendert wirksam (die Regel gilt nur beim Einsetzen). */
+['dreamgem', 'debtgem'].forEach(k => { if(GEM_TYPES[k]) GEM_TYPES[k].attackOnly = true; });
+/* Poison/Burn/Ice-Regel aus gemflex ("No … or enemy target") kennt Area-Skills nicht: dort ebenfalls erlauben */
+{ const _csA = canSocket0; canSocket0 = function(c, g){ const r = _csA.apply(this, arguments);
+    if(!r || !g || g.rune || !GEM_TYPES[g.type] || !GEM_TYPES[g.type].skillDebuff || !/^No .*enemy target on this card$/.test(r)) return r;
+    try { return gemAreaSkill(stats({...c, gems:[]})) ? '' : r; } catch(e){ return r; } }; }
 const gemFurTxt = type => GEM_TYPES[type] && GEM_TYPES[type].skillDebuff ? ', ×2 on single-hit Attacks and single-target Skills' : ', ×2 on single-hit Attacks';
 function gemPhText(type, t, f){
   const P = GEM_PH[type], v = P.v(t) * f;
@@ -64,8 +70,15 @@ gemTileHTML = function(g, extra = ''){
 };
 /* Kartenwerte: Edelstein-Anteil umrechnen */
 function gemSnap(s){ const o = {}; GEM_PH_PATHS.forEach(p => o[p] = gemGet(s, p)); o.dmgMax = s.dmgMax || 0; o.backstab = s.backstab ? s.backstab.slice() : null; o.perDepth = s.perDepth || 0; o.runeScale = s.runeScale || 0; o.flex = {...(s._flex || {})}; return o; }
+/* Area-Skills (Debuff auf ALLE Gegner, kein Schaden): Debuff-Edelsteine duerfen drauf; der Wert gilt einfach pro Ziel und landet im passenden "…All"-Feld (kein Einzelziel noetig). */
+const GEM_ALL_KEYS = ['weakAll', 'vulnAll', 'markAll', 'poisonAll', 'burnAll', 'iceAll', 'dreamAll', 'owedAll'];
+const GEM_TO_ALL = {poison:'poisonAll', burn:'burnAll', ice:'iceAll', mark:'markAll', dream:'dreamAll', owed:'owedAll'};
+const gemAreaSkill = s => !!s && !(s.dmg > 0) && !s.dmgMax && !s.hitsMax && (s.aoe || GEM_ALL_KEYS.some(k => s[k] > 0));
+const gemEnemySkill = s => needsTarget(s) || !!s.aoe || !!s.random || gemAreaSkill(s);
 function gemPerHit(s, g, b){                                         // nur merken, was der Edelstein gibt; verdoppelt wird am Ende von stats (c3GemDouble)
   if(!g || g.rune || !GEM_PH[g.type]) return;
+  if(GEM_TYPES[g.type] && GEM_TYPES[g.type].skillDebuff && gemAreaSkill(s)){                // Area-Skill: Wert in das …All-Feld, nicht doppelt
+    for(const p in GEM_TO_ALL){ const dl = (s[p] || 0) - (b[p] || 0); if(dl > 0 && !(b[p] > 0)){ s[p] -= dl; s[GEM_TO_ALL[p]] = (s[GEM_TO_ALL[p]] || 0) + dl; } } }
   const D = s._gemD = s._gemD || {}, DD = GEM_TYPES[g.type] && GEM_TYPES[g.type].skillDebuff ? (s._gemDD = s._gemDD || {}) : null;   // DD: nur Debuff-Anteile (fuer Einzelziel-Skills)
   for(const p of GEM_PH_PATHS){ const dl = gemGet(s, p) - b[p]; if(dl > 0){ D[p] = (D[p] || 0) + dl; if(DD) DD[p] = (DD[p] || 0) + dl; } }
   const dD = (s.perDepth || 0) - b.perDepth, dR = (s.runeScale || 0) - b.runeScale;
@@ -110,5 +123,8 @@ function gemFirstLine(s){
     try { const t = K && K.c3t, bl = s.kx && s.kx.bleed;
       if(bl && !s.dmg && d.type !== 'attack' && t && !t.hero && !t.dead && t.hp > 0 && !(K.bled && K.bled.has(t)) && !h.dead){
         const b0 = (stats({...c, gems:[]}).kx || {}).bleed || 0, n = bl - b0;
-        if(n > 0) applyStatus(t, 'bleed', n); } } catch(e){ console.error(e); }
+        if(n > 0) applyStatus(t, 'bleed', n); }
+      else if(bl && !s.dmg && d.type !== 'attack' && !t && gemAreaSkill(s) && !h.dead){                     // Area-Skill: Bleed auf alle Gegner
+        const b0 = (stats({...c, gems:[]}).kx || {}).bleed || 0, n = bl - b0;
+        if(n > 0) alive().forEach(e => { if(!e.hero && !e.dead && e.hp > 0) applyStatus(e, 'bleed', n); }); } } catch(e){ console.error(e); }
     return r; }; }
