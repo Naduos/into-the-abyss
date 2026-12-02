@@ -816,3 +816,8 @@ R("""      h.gems.push(ng); updateCounters();
     }""")
 R("""h.gems.push(g); floatText(h, 'Gem!', 'gold-f');""", """h.gems.push(g); rwShowGem(h, g);""")
 R("""h.gems.push(rn); if(!PREVIEW) floatText(h, '+1 Rune', 'gold-f'); updateCounters(); }""", """h.gems.push(rn); rwShowGem(h, rn); updateCounters(); }""")
+
+# Dirty Money: +2 Schaden pro 20 Gold (goldAmt), Maximum verdoppelt (20 / Upgrade 24); Greedy Strike bleibt bei +1
+R("""ax:{goldPer:20, goldMax:10, loseGold:20}, up:{dmg:2, ax:{goldMax:2}}, upText:'8 damage, max +12'}""", """ax:{goldPer:20, goldAmt:2, goldMax:20, loseGold:20}, up:{dmg:2, ax:{goldMax:4}}, upText:'8 damage, max +24'}""")
+R("""L.push(`<b>+1</b> damage for every <b>${x.goldPer}</b> Gold you own""", """L.push(`<b${x.goldAmt > b('goldAmt') ? ' class="up"' : ''}>+${x.goldAmt || 1}</b> damage for every <b>${x.goldPer}</b> Gold you own""")
+R("""a += Math.min(x.goldMax || 99, Math.floor(g / x.goldPer));""", """a += Math.min(x.goldMax || 99, Math.floor(g / x.goldPer) * (x.goldAmt || 1));""")
