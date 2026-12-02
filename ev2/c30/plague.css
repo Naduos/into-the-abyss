@@ -1,2 +1,6 @@
 .float.dbvir-f{color:#c47aff;font-size:24px}
-.hp .hpdot.dbvir{background:repeating-linear-gradient(45deg,rgba(176,74,255,.9) 0 4px,rgba(124,212,42,.9) 4px 7px)}
+.hp .hpdot.dbvir{background:linear-gradient(#cf9bff,#8a35e0 55%,#5a1fa8);border-left:1px solid #ecd2ff;overflow:hidden;box-shadow:0 0 5px rgba(176,74,255,.55)}
+.hp .hpdot.dbvir.on:not(.lethal){animation:dbvPulse 2.4s ease-in-out infinite}
+.hp .hpdot.dbvir.on::after{content:'';position:absolute;top:0;bottom:0;left:-60%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);animation:dbvSweep 2.8s ease-in-out infinite}
+@keyframes dbvPulse{0%,100%{opacity:.78;filter:brightness(.95)}50%{opacity:1;filter:brightness(1.25)}}
+@keyframes dbvSweep{0%{left:-60%}55%,100%{left:130%}}

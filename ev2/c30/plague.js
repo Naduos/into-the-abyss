@@ -79,9 +79,9 @@ async function dbOutbreak(e, o = {}){
   const pa = S.actor, pd = S.dotTick;
   S.actor = pa && pa.hero ? pa : by; S.dotTick = true;
   if(!PREVIEW){ floatText(e, 'Outbreak!', 'dbvir-f'); dbOutbreakFx(e); await sleep(260); }
-  loseHP(e, dmg, 'dbvir-f');
+  { const b0 = e.hp; loseHP(e, dmg, 'dbvir-f'); if(PREVIEW) dbPvCap(e, b0 - Math.max(0, e.hp)); }
   if(e.hp <= 0) killEnemy(e);
-  if(zero) for(const t of alive().slice()){ if(t === e || t.dead) continue; dbOutbreakFx(t, true); loseHP(t, dmg, 'dbvir-f'); if(t.hp <= 0) killEnemy(t); }
+  if(zero) for(const t of alive().slice()){ if(t === e || t.dead) continue; dbOutbreakFx(t, true); const b1 = t.hp; loseHP(t, dmg, 'dbvir-f'); if(PREVIEW) dbPvCap(t, b1 - Math.max(0, t.hp)); if(t.hp <= 0) killEnemy(t); }
   S.actor = pa; S.dotTick = pd;
   if(!e.dead){                                                            // Endless Plague: Neustart mit gleicher Virulence (+3 je weitere Kopie)
     const E = living().reduce((a, u) => a + (u.status.dbEndless ? bcp(u, 'dbEndless') : 0), 0);
@@ -139,23 +139,76 @@ function dbJump(e, J){                                                    // Geg
 { const _ht = histTick; histTick = function(u, n, cls){
     if(cls === 'dbvir-f' && !PREVIEW && n > 0 && S.history && !(S.histStack && S.histStack.length)){ S.history.push({round:S.round || 1, hero:!!u.hero, who:'Outbreak', what:'', fx:[{who:histName(u), kind:'hp', n, hero:!!u.hero}]}); return; }
     return _ht.apply(this, arguments); }; }
-/* HP-Leiste: Outbreak, der am Ende des naechsten Gegnerzugs kommt (wie Gift/Burn) */
+/* HP-Leiste: lila Outbreak-Vorschau (wie Gift/Burn), nur in zwei Faellen:
+   1) Countdown 1 (Ausbruch am Ende des naechsten Gegnerzugs), 2) die Karte unter Maus/Zug/Auswahl loest die Infection sofort aus (u._dbPv, per Simulation) */
+let DB_CAP = null; const DB_CAPS = new WeakMap(), DBP = {sig:'', tok:0, ids:new Set()};
+function dbPvCap(e, lost){ if(DB_CAP && e) DB_CAP[e.id] = {n:(DB_CAP[e.id] ? DB_CAP[e.id].n : 0) + Math.max(0, lost), dead:e.hp <= 0}; }
+{ let chain = Promise.resolve(); const _sp = simulatePlay;       // Simulationen nacheinander (sonst liefert die zweite {} zurueck, weil PREVIEW belegt ist)
+  simulatePlay = function(){ const a = arguments;
+    const run = chain.then(async () => { while(PREVIEW) await new Promise(r => setTimeout(r, 4)); DB_CAP = {}; const cap = DB_CAP;
+      try { const r = await _sp.apply(this, a); if(r && typeof r === 'object') DB_CAPS.set(r, cap); return r; } finally { DB_CAP = null; } });
+    chain = run.catch(() => {}); return run; }; }
 { const _dp = dotPreview; dotPreview = function(u, el){
     const r = _dp.apply(this, arguments);
     try { if(PREVIEW || u.hero) return r; const bar = el.querySelector('.hp'); if(!bar) return r;
       let D = bar.querySelector('.hpdot.dbvir'); if(!D){ D = document.createElement('div'); D.className = 'hpdot dbvir'; bar.appendChild(D); }
-      const st = u.status || {};
-      if(!(st.dbInfect === 1 && st.dbVir > 0)){ D.classList.remove('on'); return r; }
-      const M = u.maxHp || 1, hp = Math.max(0, u.hp);
+      const st = u.status || {}, pv = u._dbPv, M = u.maxHp || 1, hp = Math.max(0, u.hp);
+      const soon = st.dbInfect === 1 && st.dbVir > 0;
+      if(!pv && !soon){ D.classList.remove('on', 'lethal'); return r; }
       const used = [...bar.querySelectorAll('.hpdot.on:not(.dbvir)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
-      let n = st.dbVir; if(st.intangible) n = Math.min(n, 1); if(st.vulnerable) n = Math.round(n * VULN_MULT);
-      const h0 = Math.max(0, hp - used), w = Math.min(n, h0); if(!(w > 0)){ D.classList.remove('on'); return r; }
+      let n = pv ? pv.n : st.dbVir; if(!pv){ if(st.intangible) n = Math.min(n, 1); if(st.vulnerable) n = Math.round(n * VULN_MULT); }
+      const h0 = Math.max(0, hp - used), w = Math.min(n, h0); if(!(w > 0)){ D.classList.remove('on', 'lethal'); return r; }
       D.classList.add('on'); D.style.width = (w / M * 100) + '%'; D.style.left = ((h0 - w) / M * 100) + '%';
-      const lethal = n >= h0; D.classList.toggle('lethal', lethal);
-      const add = `${n} Outbreak damage at the end of its turn${lethal ? ' – lethal!' : ''}`;
+      const lethal = (pv && pv.dead) || n >= h0; D.classList.toggle('lethal', lethal);
+      if(lethal) bar.querySelectorAll('.hpdot.on').forEach(x => x.classList.add('lethal'));
+      const add = pv ? `${n} Outbreak damage if this card is played${lethal ? ' – lethal!' : ''}` : `${n} Outbreak damage at the end of its turn${lethal ? ' – lethal!' : ''}`;
       bar.dataset.tip = bar.dataset.tip ? `${bar.dataset.tip}; ${add}` : `Next: ${add}`; bar._tipHtml = bar.dataset.tip;
     } catch(x){}
     return r; }; }
+/* Kartenvorschau: Hover, Auswahl (Klick) oder Zug einer Karte, die eine Infection sofort ausbrechen laesst (Fever Break, Fever Spike, Epidemic, Plague Bell) */
+function dbPvCard(){
+  if(PREVIEW || S.phase !== 'hero') return null;
+  const h = activeHero(); if(!h || !mine(h.id) || h.turnDone) return null;
+  let c = null, mode = 'hover';
+  if(DRAG.active){ c = h.hand.find(x => x.id === DRAG.cardId); mode = 'drag'; }
+  else if(handHover != null) c = h.hand.find(x => x.id === handHover);
+  else if(S.selected != null && S.selKind) { c = h.hand[S.selected]; mode = 'sel'; }
+  if(!c) return null;
+  const s = stats(c), x = s.ax;
+  if(!x || x.c3 !== 'db' || !(x.dbPct != null || x.dbBell || x.dbSooner) || s.cost > h.energy) return null;
+  return {h, c, s, mode};
+}
+function dbPvClear(){ DBP.tok++; DBP.sig = ''; const old = [...DBP.ids]; DBP.ids.clear();
+  for(const id of old){ const u = S.enemies && S.enemies.find(e => e.id === id); if(u){ delete u._dbPv; if(u.el) try { dotPreview(u, u.el); } catch(x){} } } }
+async function dbPvSync(){
+  try {
+    if(PREVIEW) return; const P = dbPvCard();
+    if(!P || !alive().some(e => e.status.dbInfect)){ if(DBP.sig) dbPvClear(); return; }
+    const tgt = DRAG.active && DRAG.over && !DRAG.over.hero ? DRAG.over.id : '';
+    const sig = [P.c.id, P.mode, tgt, P.h.energy, alive().map(e => `${e.id}:${e.hp}:${e.status.dbInfect || 0}:${e.status.dbVir || 0}:${e.status.dbZero || 0}:${e.status.vulnerable || 0}`).join(',')].join('|');
+    if(sig === DBP.sig) return; DBP.sig = sig; const tok = ++DBP.tok;
+    const targeted = needsTarget(P.s), res = {}, put = (id, v, own) => { if(v && v.n > 0 && (!res[id] || own)) res[id] = v; };
+    if(targeted){
+      const list = P.mode === 'drag' ? alive().filter(e => e.id === tgt) : alive();
+      for(const e of list){ if(!e.status.dbInfect) continue;
+        const r = await simulatePlay(P.h.id, P.c.id, e.id, null); if(tok !== DBP.tok) return;
+        const cap = DB_CAPS.get(r) || {}, red = r[e.id] && r[e.id].redirect, full = P.mode === 'drag' || red;
+        for(const id in cap) if(full || id === e.id) put(id, {n:cap[id].n, dead:cap[id].dead || (r[id] && r[id].dead)}, id === e.id); }
+    } else {
+      const r = await simulatePlay(P.h.id, P.c.id, null, null); if(tok !== DBP.tok) return;
+      const cap = DB_CAPS.get(r) || {}; for(const id in cap) put(id, {n:cap[id].n, dead:cap[id].dead || (r[id] && r[id].dead)}, true);
+    }
+    if(tok !== DBP.tok || PREVIEW) return;
+    const upd = new Set([...DBP.ids, ...Object.keys(res)]); DBP.ids = new Set(Object.keys(res));
+    for(const id of upd){ const u = S.enemies.find(e => e.id === id); if(!u) continue; if(res[id]) u._dbPv = res[id]; else delete u._dbPv; if(u.el) dotPreview(u, u.el); }
+  } catch(x){ console.warn('dbPv', x); }
+}
+document.addEventListener('mouseover', ev => { const k = ev.target.closest && ev.target.closest('#hand .card'); if(k || DBP.sig) setTimeout(dbPvSync, 0); });
+document.addEventListener('mouseout', ev => { if(ev.target.closest && ev.target.closest('#hand .card')) setTimeout(dbPvSync, 0); });
+{ const _dh = dragHighlight; dragHighlight = function(u){ const r = _dh.apply(this, arguments); setTimeout(dbPvSync, 0); return r; }; }
+{ const _ds = dragStart; dragStart = function(){ const r = _ds.apply(this, arguments); setTimeout(dbPvSync, 0); return r; }; }
+{ const _de = dragEnd; dragEnd = function(){ const r = _de.apply(this, arguments); dbPvClear(); setTimeout(dbPvSync, 30); return r; }; }
+{ const _ui = updateIncoming; updateIncoming = function(){ const r = _ui.apply(this, arguments); setTimeout(dbPvSync, 0); return r; }; }
 /* Bedingung "Ziel ist infiziert" fuer cnd(cndOn('dbInf'), ...) */
 { const _co = cndOn; cndOn = function(key, n){
     if(key === 'dbInf'){ const x = CND_CTX; return !!(x && x.live && cndTargets().some(e => e.status.dbInfect)); }
