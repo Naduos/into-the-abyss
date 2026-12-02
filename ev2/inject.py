@@ -51,6 +51,7 @@ rep("  const spawned = spawnEnemies(kind), special = spawned.special;", "  const
 rep("  evFightStart(list);\n", "  evFightStart(list); evFightStart2(list, kind);\n")
 # scorchingSun (Hydrated / Sun-Sick) steckt jetzt in affix.py
 rep("  heroList().forEach(h => { if(!h.dead && h.hp <= 0){ h.dead = true;", "  heroList().forEach(h => { if(!h.dead && h.hp <= 0){ if(ferryRevive(h)) return; h.dead = true;")
+rep("h.status = {}; floatText(h, 'Fallen!', 'dmg'); updateUnit(h); } });", "h.status = {}; updateUnit(h); } });")   # kein 'Fallen!'-Schwebetext beim Tod (die Todes-Animation reicht)
 rep("          amount += axHitAdd(h, s, t, AX) + m2HitAdd(h, s, t, MX, k);", "          amount += axHitAdd(h, s, t, AX) + m2HitAdd(h, s, t, MX, k) + (h.embrace ? 1 : 0);   // The Embrace: +1 pro Treffer")
 rep("  t.hp = Math.max(0, t.hp - dmg); if(t.hero) m2Immortal(t);", "  t.hp = Math.max(0, t.hp - dmg); if(t.hero) m2Immortal(t);\n  if(!t.hero && dmg > 0 && !PREVIEW && S.actor && S.actor.hero) evLifesteal(S.actor, dmg);")
 rep("      p.restDone = true; heal(h, Math.round(h.maxHp * CAMP_HEAL)); return;", "      p.restDone = true; heal(h, Math.round(h.maxHp * campHeal(h))); return;")

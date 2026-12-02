@@ -314,6 +314,17 @@ R("""    set('c3day', u.c3day && u.c3day.r === S.round ? u.c3day.n : 0);""",
   """    set('c3day', u.c3day && u.c3day.r === S.round ? u.c3day.n : 0);
     { const ow = u.kxOath && S.heroes[u.kxOath]; set('c3oath', !u.dead && ow && ow !== u && !ow.dead ? 50 : 0); try { c3OathShieldSync(u); } catch(x){} }""")
 R("""dealDamage(sp.p, sp.b); try { plOathFx(sp.p, h, true); } catch(e){} }""", """dealDamage(sp.p, sp.b); try { plOathFx(sp.p, h, true); c3OathShieldHit(h); } catch(e){} }""")
+# 02.12.: Mindestseltenheit – Wurf unter dem Minimum wird nicht mehr gleichverteilt, sondern fallend gewichtet neu gezogen (Legendary höchstens halb so oft wie Epic)
+R("""const SPEC_GEM_CHANCE = 0.2;""",
+  """const MINRAR_W = {2:[70, 30], 3:[60, 30, 10], 4:[50, 30, 14, 6], 5:[40, 28, 18, 11, 3]};   // Gewichte ab der Mindeststufe (Legendary <= Epic/2)
+function minRarityRoll(minIdx){
+  const w = MINRAR_W[RARITY_ORDER.length - minIdx]; if(!w) return RARITY_ORDER[RARITY_ORDER.length - 1];
+  let x = rng() * w.reduce((a, b) => a + b, 0);
+  for(let i = 0; i < w.length; i++){ x -= w[i]; if(x < 0) return RARITY_ORDER[minIdx + i]; }
+  return RARITY_ORDER[minIdx];
+}
+const SPEC_GEM_CHANCE = 0.2;""")
+R("""r = RARITY_ORDER[minIdx + Math.floor(rng() * (RARITY_ORDER.length - minIdx))];""", """r = minRarityRoll(minIdx);""")
 # 30.11. abends: Kartenbelohnung – nie dieselbe Karte (auch nicht namensgleich) doppelt; Neu-Würfeln zeigt möglichst andere Karten als vorher
 R("""function rewardChoices(heroId, n = 3, minRarity = null, kind = 'card'){   // kind: card | eliteCard | bossCard | 'arena' (Event: alte Chancen)""",
   """function rewardChoices(heroId, n = 3, minRarity = null, kind = 'card', exclude = []){   // kind: card | eliteCard | bossCard | 'arena' (Event: alte Chancen)""")
