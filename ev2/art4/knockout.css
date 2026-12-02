@@ -1,0 +1,9 @@
+/* Knockout Champion: lockeres Wippen auf den Fußballen, Deckung bleibt oben */
+.ko-b{transform-box:view-box;transform-origin:62px 157px;animation:b4KoBob 1.7s ease-in-out infinite}
+.ko-up{transform-box:view-box;transform-origin:62px 118px;animation:b4KoBr 1.7s ease-in-out -.2s infinite}
+@keyframes b4KoBob{0%,100%{transform:none}50%{transform:translateY(1.4px) scaleY(.992)}}
+@keyframes b4KoBr{0%,100%{transform:none}50%{transform:translateY(.6px)}}
+/* Tod: Körper verschwindet nach dem Aufprall in Goldstaub (Klasse b4van an der Puppe) */
+.kd-rig.b4van .b4-kof{animation:b4KoFade 1s 2.55s forwards}
+.kd-rig.b4van>svg{animation:none!important}
+@keyframes b4KoFade{0%{opacity:1;filter:none}40%{opacity:.9;filter:brightness(1.6) sepia(.6) saturate(2)}100%{opacity:0;filter:brightness(2) sepia(1) blur(1.5px)}}

@@ -47,6 +47,5 @@ exec(open('/home/claude/ev2/plague.py').read())
 exec(open('/home/claude/ev2/starters.py').read())
 exec(open('/home/claude/ev2/artv2.py').read())
 exec(open('/home/claude/ev2/artprune.py').read())
-exec(open('/home/claude/ev2/kodeath.py').read())   # Knockout-Tod: benommen, Vögel/Sterne, Fall auf den Rücken
-exec(open('/home/claude/ev2/art4.py').read())     # Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental; alte Modelle/Tode/Klänge entfernt
+exec(open('/home/claude/ev2/art4.py').read())     # Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental, Knockout Champion, Street Fighter at Night, Drunk Kung Fu Master; alte Modelle/Tode/Klänge entfernt
 open(P, 'w').write(s); print('post29 ok')

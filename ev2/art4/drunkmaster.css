@@ -1,0 +1,25 @@
+/* Drunk Kung Fu Master: langsames Schwanken um die Füße, Schärpe pendelt; Tod: taumelt, löst sich in Blasen auf, Kalebasse fällt und rollt aus */
+.dm-sw{transform-box:view-box;transform-origin:62px 157px;animation:b4DmSway 4.4s ease-in-out infinite}
+.dm-sashEnd{transform-box:view-box;transform-origin:74px 102.4px;animation:b4DmSash 4.4s ease-in-out -1s infinite}
+@keyframes b4DmSway{0%,100%{transform:rotate(-1.6deg)}50%{transform:rotate(1.8deg)}}
+@keyframes b4DmSash{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+
+/* ---------- Drunk Kung Fu Master: taumelt, löst sich von unten nach oben in Blasen auf; nur die Kalebasse fällt und rollt aus, das Haarband flattert herab ---------- */
+#playerSide .unit.player.dead[data-death="b4drunk"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-bub{display:none}
+#playerSide .unit.player.dead[data-death="b4drunk"] .a3-sh{animation:a3Off .8s 1.4s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-sw{animation:b4DmReel 1.6s ease-in-out forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-legs{animation:b4Gone 1s .8s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-tor,#playerSide .unit.player.dead[data-death="b4drunk"] .dm-armL{animation:b4Gone 1s 1.05s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-armR,#playerSide .unit.player.dead[data-death="b4drunk"] .dm-hW{animation:b4Gone 1s 1.15s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-headW{animation:b4Gone 1s 1.35s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-head{transform-box:view-box;transform-origin:62px 60px;animation:b4DmLoll 1.6s ease-in-out forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-gW{transform-box:view-box;transform-origin:101px 54px;animation:b4DmGourd 1.5s .5s forwards}
+#playerSide .unit.player.dead[data-death="b4drunk"] .dm-rib{transform-box:view-box;transform-origin:54px 26px;animation:b4DmRib 2s 1.3s forwards}
+@keyframes b4DmReel{0%{transform:none}20%{transform:rotate(-5deg)}45%{transform:rotate(6deg) translateX(1px)}70%{transform:rotate(-4deg) translateY(2px)}100%{transform:rotate(2deg) translateY(4px) scaleY(.97)}}
+@keyframes b4DmLoll{0%{transform:none}30%{transform:rotate(10deg)}60%{transform:rotate(-12deg)}100%{transform:rotate(14deg) translateY(1px)}}
+@keyframes b4Gone{0%{opacity:1;filter:none}40%{opacity:.85;filter:brightness(1.4) saturate(.6)}100%{opacity:0;filter:brightness(1.8) saturate(.3) blur(2px)}}
+/* Kalebasse: rutscht aus der Hand, fällt, prallt einmal ab, rollt nach rechts und bleibt auf der Seite liegen (Kopf zeigt nach rechts) */
+@keyframes b4DmGourd{0%{transform:none}10%{transform:translate(1px,-3px) rotate(-8deg);animation-timing-function:cubic-bezier(.55,0,.9,.6)}46%{transform:translate(4px,86px) rotate(70deg)}56%{transform:translate(7px,78px) rotate(84deg);animation-timing-function:cubic-bezier(.4,0,.8,.6)}66%{transform:translate(10px,86px) rotate(92deg)}84%{transform:translate(16px,86px) rotate(104deg)}100%{transform:translate(17px,86px) rotate(102deg)}}
+/* Haarband: segelt pendelnd zu Boden */
+@keyframes b4DmRib{0%{transform:none;opacity:1}25%{transform:translate(-6px,30px) rotate(-30deg)}50%{transform:translate(4px,70px) rotate(25deg)}75%{transform:translate(-4px,108px) rotate(-20deg)}100%{transform:translate(-2px,126px) rotate(-70deg);opacity:1}}

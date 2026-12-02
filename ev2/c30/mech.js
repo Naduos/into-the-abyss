@@ -403,14 +403,8 @@ const C3_FOILCOST = new Set(['sgStagePres']);                          // keine 
 /* 30.11.: Banish ersetzt Vanish (nicht doppelt anzeigen); Meet & Greet erst ab 5 Cheer spielbar */
 { const _cd2 = cardDesc; cardDesc = function(c){ let out = _cd2.apply(this, arguments); try { if(c && stats(c).banish) out = out.replace(/\s*<b class="vanishkw">(?:(?!<\/b>)[\s\S])*<\/b>/, ''); } catch(e){} return out; };
   const _br2 = c30BlockReason; c30BlockReason = function(h, s){ const r = _br2.apply(this, arguments); if(r) return r; try { if(s && s.ax && s.ax.sgMeet && sgS(h).cheer < 5) return 'Needs 5 Cheer'; if(s && s.ax && s.ax.sgSonata && h.sgSonataFight === S.fight) return 'Once per fight'; } catch(e){} return r; }; }
-/* 30.11.: Drunk Master – Trink-Schleife 4× seltener, Rest ruhiger; tote Helden: SMIL-Idle angehalten (Grundpose) */
-{ const slow = svg => svg.replace(/<(animate|animateTransform)\b[^>]*\bdur="5s"[^>]*>/g, tag => {
-      const kt = (tag.match(/keyTimes="([^"]+)"/) || [])[1], vs = (tag.match(/values="([^"]+)"/) || [])[1]; if(!kt || !vs) return tag.replace('dur="5s"', 'dur="20s"');
-      const K = kt.split(';').map(Number), V = vs.split(';'); const K2 = K.map(k => +(k * .25).toFixed(4)).concat(1), V2 = V.concat(V[V.length - 1]);
-      return tag.replace(`keyTimes="${kt}"`, `keyTimes="${K2.join(';')}"`).replace(`values="${vs}"`, `values="${V2.join(';')}"`).replace('dur="5s"', 'dur="20s"'); })
-      .replace('values="34;18" dur="1.6s"', 'values="34;18" dur="3.4s"').replace('values="30;14" dur="2s"', 'values="30;14" dur="4.2s"');
-  try { SPEC_ART.drunkmaster = slow(SPEC_ART.drunkmaster); if(typeof SPEC_ART_BASE !== 'undefined' && SPEC_ART_BASE.drunkmaster) SPEC_ART_BASE.drunkmaster = slow(SPEC_ART_BASE.drunkmaster); } catch(e){}
-  try { ART_ANIM.drunkmaster = orbitFx('#fff6c8', 62, 20, 20, 6, 6, 3, 2); } catch(e){}
+/* 30.11.: tote Helden: SMIL-Idle angehalten (Grundpose) */
+{
   const _uu3 = updateUnit; updateUnit = function(u){ const r = _uu3.apply(this, arguments);
     try { if(u && !PREVIEW && S.history && S.phase !== 'title'){ if(u.dead && !u._c3hd){ u._c3hd = 1; const fled = u.minion && !u._c3killed && u.hp > 0;   // History: Tode mit Zeitpunkt (Runde/Aktion)
         const txt = `<span class="hdeathn">☠ ${histName(u)} ${fled ? 'flees' : 'died'}</span>`;

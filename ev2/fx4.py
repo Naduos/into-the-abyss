@@ -41,9 +41,6 @@ SFX4 = r"""
       const tone = (tt, m, d, a, type = 'sine') => { const og = gainEnv(c, tt, 0.02, a, d * 0.5, d * 0.5); osc(c, type, hz(m), tt, tt + d + 0.1).connect(og); og.connect(g.sfx); og.connect(g.sfxRev); };
       const down = [64, 60, 57, 52];
       ({
-        stool:() => { thud(t, 0.3); [0.35, 0.65, 0.95].forEach(d => ring(t + d, [1400, 3600, 5100], 0.08, 0.5)); },
-        passout:() => { ring(t, [2200, 3300], 0.06, 0.3); for(let i = 0; i < 6; i++) ring(t + 0.25 + i * 0.09, [rnd(1500, 2000)], 0.025, 0.1); thud(t + 0.5, 0.3); },
-        trash:() => { thud(t, 0.3); ring(t + 0.05, [420, 980, 1650, 2300], 0.12, 0.6); for(let i = 0; i < 4; i++) ring(t + 0.3 + i * 0.12, [rnd(600, 900)], 0.04, 0.15); },
         kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2); thud(t + 0.35, 0.25); down.forEach((m, i) => tone(t + 0.5 + i * 0.22, m, 0.5, 0.03, 'triangle')); },
         smoke:() => { S2.poof(c, g, t); },
         grave:() => { ring(t, [196, 392, 588], 0.1, 2.2); S2.whoosh(c, g, t + 0.4, {d:0.8, v:0.2}); },
