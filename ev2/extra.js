@@ -204,7 +204,7 @@ const FERRY = {copper:{name:'Copper Coin', price:40, fx:'Revive with 30% max HP.
 EV2_VOTES.manor = ev => ev.floor <= 2 ? [
     ...ev.doors.map((d, i) => ({id:'door' + i, icon:d, name:MANOR_HINTS[d].name, lines:[`Door ${i ? 'right' : 'left'}.`]})),
     {id:'leave', name:ev.floor > 1 ? 'Leave the manor' : 'Turn back', btn:true}] : [
-    {id:'climb', icon:'attic', name:'Climb to the attic', lines:['Face the master of the house and his imps.', 'Victory: an Epic card choice and a Rare gem for every hero.']},
+    {id:'climb', icon:'attic', name:'Climb to the attic', lines:['Face the master of the house and his imps.', 'Victory: a card choice (at least Epic) and a Rare gem for every hero.']},
     {id:'leave', name:'Leave the manor', btn:true}];
 EV3_RESOLVE.manor = async (ev, v) => {
   if(v === 'leave') return ev2Finish();
@@ -224,7 +224,11 @@ EV3_RESOLVE.manor = async (ev, v) => {
 };
 EV3_VMOD.haunt = (h, post) => { const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); };
 EV3_AFTER.haunt = () => { S.evReturn = true; };
-EV3_VMOD.attic = (h, post) => { post.cards = rewardChoices(h.id, 3, 'epic', 'card'); post.foils = post.cards.map(() => rollFoil()); const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); };
+// Neuer Lauf: Reste eines verlorenen Event-Kampfes nicht mitnehmen. Sonst hält der erste Sieg des neuen Laufs ihn für den
+// Event-Kampf (evVictoryMods/evAfterVictory), setzt evReturn und springt in ein Event ohne S.event (showEvent: null.type).
+const _rrsEv = resetRunState;
+resetRunState = function(keepQueue){ S.evFight = null; S.evReturn = false; S.caravanShop = false; S.escort = null; S.forcedFights = 0; return _rrsEv.apply(this, arguments); };
+EV3_VMOD.attic = (h, post) => { post.cardMin = 'epic'; post.cardKind = 'card'; post.cards = rewardChoices(h.id, 3, 'epic', 'card'); post.foils = post.cards.map(() => rollFoil()); const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); };
 EV3_ACT.ferry = async (ev, a, h) => {
   if(a.op !== 'coin') return 'next';
   const tgt = S.heroes[a.tgt], C = FERRY[a.coin]; if(!h || !tgt || tgt.dead || !C || ev.coins[tgt.id] || h.gold < C.price) return;

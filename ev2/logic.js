@@ -69,9 +69,9 @@ const EV2 = {
 const EV2_VOTES = {
   hunt:ev => [
     ...[['wolf', 'The Wolf', '3 Thorn Stalkers (weakened).', 'Reward: double gold instead of a card.', 'Totem: weakens the Wolf form of Morrgan.'],
-        ['bear', 'The Bear', 'One huge tank with Taunt.', 'Reward: a Rare card choice.', 'Totem: weakens the Bear form of Morrgan.'],
+        ['bear', 'The Bear', 'One huge tank with Taunt.', 'Reward: a card choice (at least Rare).', 'Totem: weakens the Bear form of Morrgan.'],
         ['serpent', 'The Serpent', '2 Nightshades and a Spore Shaman.', 'Reward: a Rare gem instead of a card.', 'Totem: weakens the Serpent form of Morrgan.'],
-        ['falcon', 'The Falcon', '2 Reed Archers and a Pinecone Sniper.', 'Reward: an Epic card choice.', 'Totem: weakens the Hawk form of Morrgan.']]
+        ['falcon', 'The Falcon', '2 Reed Archers and a Pinecone Sniper.', 'Reward: a card choice (at least Epic).', 'Totem: weakens the Hawk form of Morrgan.']]
       .map(([id, name, foe, rew, tot]) => ({id, name, lines:[foe, rew, tot], off:(ev.hunted || []).includes(id) ? 'Already hunted' : '', icon:id})),
     {id:'leave', name:(ev.hunted || []).length ? 'Move on' : 'Leave', lines:[], btn:true}],
   stag:() => [
@@ -354,9 +354,9 @@ function evVictoryMods(h, post){                                          // Bel
   const f = S.evFight; if(!f || post.fell) return;
   if(f.ev === 'hunt'){
     if(f.spirit === 'wolf'){ h.gold += post.gold; post.gold *= 2; post.cards = []; post.foils = []; post.picked = true; post.bonus.push('Double gold'); }
-    if(f.spirit === 'bear'){ post.cards = rewardChoices(h.id, 3, 'rare', 'card'); post.foils = post.cards.map(() => rollFoil()); }
+    if(f.spirit === 'bear'){ post.cardMin = 'rare'; post.cardKind = 'card'; post.cards = rewardChoices(h.id, 3, 'rare', 'card'); post.foils = post.cards.map(() => rollFoil()); }
     if(f.spirit === 'serpent'){ const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); post.cards = []; post.foils = []; post.picked = true; }
-    if(f.spirit === 'falcon'){ post.cards = rewardChoices(h.id, 3, 'epic', 'card'); post.foils = post.cards.map(() => rollFoil()); }
+    if(f.spirit === 'falcon'){ post.cardMin = 'epic'; post.cardKind = 'card'; post.cards = rewardChoices(h.id, 3, 'epic', 'card'); post.foils = post.cards.map(() => rollFoil()); }
   }
   if(f.ev === 'smash'){ const g = evGem(3); h.gems.push(g); post.bonus.push(gemTitle(g)); }                    // 1 Rare-Gem pro lebendem Held
   if(f.ev === 'rob'){ h.gold += 100; post.gold += 100; }
