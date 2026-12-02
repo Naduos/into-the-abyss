@@ -4,14 +4,14 @@
    Heldenzustand (alles deterministisch, Teil des Aktions-Logs / Replay):
      h.dwRev     = [{key, up, foil, gems, rev}]  wartende Kopien
      h.dwLucid   = Lucidity,  h.dwPact = Karten, die durch Dreamers' Pact noch Reverie bekommen
-     h.dwPlayed  = Karten dieses Zuges (ohne Power, Vanish, Dreamcopies) für Remember This / Relive the Moment
+     h.dwPlayed  = Karten dieses Zuges (ohne Power, Banish, Dreamcopies) für Remember This / Relive the Moment
    Statussymbole (abgeleitet in updateUnit): dwLucid, dwReverie, dwPact. Buffs (echt, stapeln durch Addieren): dwDreamIn, dwLDreamer.
    ax: dwLuc (Karte gibt Lucidity), dwCnt (Relive: Anzahl Karten), dwRev (Reverie), dwNow (Kopie sofort bei 7+ Dream), dwPer (Schaden pro Lucidity), dwMax, dwN (Pakt-Karten). */
 const DW_CAP = 10;
 const dwLDThr = u => u && u.bfoil && u.bfoil.dwLDreamer > 1 ? 3 : 4;      // Lucid Dreamer: Schwelle 4, mit Foil 3 (bfoil = bestes Foil unter den Kopien)
 Object.assign(SVG, DW_ICONS);
 GLOSS_STATUS.push(
-  ['dwReverieIcon', 'Reverie', 'At the start of your next turn, a Dreamcopy of this card is added to your hand. Power cards and cards with Vanish never gain Reverie.'],
+  ['dwReverieIcon', 'Reverie', 'At the start of your next turn, a Dreamcopy of this card is added to your hand. Power cards never gain Reverie. A card with Vanish still returns as a Dreamcopy.'],
   ['dwCopyIcon', 'Dreamcopy', 'A copy from your dreams with the same upgrade, Foil and gems: costs 0 and has Vanish. Fades at the end of the turn if not played. Whenever any hero plays one, every Dreamweaver gains 1 Lucidity.'],
   ['dwLucidIcon', 'Lucidity', 'A Dreamweaver gains 1 whenever any hero of the team plays a Dreamcopy (max 10). Lasts the whole fight. Some cards spend it.']);
 Object.assign(KW_TERMS, {'Dreamcopy':['Dreamcopies', 'Dreamcopy']});
@@ -129,7 +129,7 @@ function dwFade(h){ if(h && h.hand && h.hand.some(c => c.dwCopy)){ h.hand = h.ha
     return t; }; }
 
 /* ---------- Nach dem Ausspielen ---------- */
-{ const _pr = krPre; krPre = function(){ const K = _pr.apply(this, arguments); try { K.dwNm = S.nmCount || 0; } catch(e){} return K; }; }
+{ const _pr = krPre; krPre = function(){ const K = _pr.apply(this, arguments); try { K.dwNm = S.nmCount || 0; K.dwPact0 = (arguments[0] && arguments[0].dwPact) || 0; } catch(e){} return K; }; }
 { const _po = krPost; krPost = async function(h, c, s, d, K){
     const r = await _po.apply(this, arguments);
     try {
@@ -142,9 +142,9 @@ function dwFade(h){ if(h && h.hand && h.hand.some(c => c.dwCopy)){ h.hand = h.ha
         if(dmg && alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; dealDamage(e, dmg); if(e.hp <= 0) killEnemy(e); S.actor = pa; gainBlock(h, dmg, true); }
         if(dr && (h.dwLucid || 0) >= dwLDThr(h)) drawCards(h, dr);          // Lucid Dreamer: ab 4 Lucidity (Foil 3), zählt nach dem Gewinn dieser Kopie
         if(!PREVIEW) updateUnit(h);
-      } else if(!c.tmp && d.type !== 'buff' && !s.exhaust && !s.banish){      // normale Karte: Reverie (eigene oder Pakt) und Liste des Zuges
+      } else if((!c.tmp || s.exhaust) && !c.sgTok && !c.sgEcho && d.type !== 'buff' && !s.banish){      // normale Karte: Reverie (eigene oder Pakt) und Liste des Zuges
         let has = !!x.dwRev;
-        if(!has && (h.dwPact || 0) > 0){ h.dwPact--; has = true; }
+        if(!has && K && K.dwPact0 > 0 && (h.dwPact || 0) > 0){ h.dwPact--; has = true; }
         const e = dwEntry(c); e.rev = has;
         if(has){ const t = K && K.c3t; /* Bedingung wird NACH dem Auftragen der Dream-Stacks der Karte geprüft (krPost läuft nach der Wirkung) */ const now = x.dwNow && t && !t.hero && (((t.status.dream || 0) >= 7 || (S.nmCount || 0) > (K.dwNm || 0)));   // Nightmare in dieser Karte zählt als 7+
           if(now) dwAddCopies(h, [e]); else (h.dwRev = h.dwRev || []).push({...e}); }
@@ -155,7 +155,7 @@ function dwFade(h){ if(h && h.hand && h.hand.some(c => c.dwCopy)){ h.hand = h.ha
     return r; }; }
 
 /* Karten-Haken */
-/* Remember This: die letzte gespielte Karte dieses Zuges, die Reverie bekommen KANN (dwPlayed enthält nie Power, Vanish, erzeugte Karten oder Dreamcopies)
+/* Remember This: die letzte gespielte Karte dieses Zuges, die Reverie bekommen KANN (dwPlayed enthält nie Power, Banish oder Dreamcopies; Vanish und erzeugte Vanish-Karten ja)
    und noch keine hat. Ohne gültige Karte ist die Karte nicht spielbar (need). */
 const dwRememberTarget = h => { const L = (h && h.dwPlayed) || []; for(let i = L.length - 1; i >= 0; i--) if(!L[i].rev) return L[i]; return null; };
 C3H.dwRemember = {need:h => dwRememberTarget(h) ? '' : 'No card to remember', post:async (h) => {
