@@ -19,7 +19,7 @@ async def main():
             await pg.expose_function('relay', relay)
             await pg.add_init_script(INIT + f"window.__me='{name}';")
             await pg.route('**/unpkg.com/**', lambda r: r.abort())
-            await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1500)
+            await pg.goto('file://'+__import__('os').environ.get('GAME','/home/claude/src/game.html')); await pg.wait_for_timeout(1500)
             pages[name] = pg; return pg
         H = await mk('host'); await H.evaluate("OPT.name='Anna'; OPT.speed=3")
         await H.evaluate("dispatch({t:'start', seed:7, roles:{knight:'host',mage:'host',assassin:'host'}, party:['knight','mage','assassin'], mode:'solo', specs:{knight:'templar',mage:'druid',assassin:'thief'}})")
