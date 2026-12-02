@@ -1,4 +1,4 @@
-/* ===== Execute-Animation (02.12.) – ersetzt den Schwebetext "EXECUTED!" (Reaper: Mercy Stroke, Reaper's Chain, Headsman's Verdict) =====
+/* ===== Execute-Animation (02.12.) – ersetzt den Schwebetext "EXECUTED!" (Nightblade: Mercy Stroke, Reaper's Chain, Headsman's Verdict) =====
    Reine Optik (Koop-sicher, keine Zustandsänderung). Eigene Bildschirm-Ebene über der Gegnerfigur, damit der Effekt die Todes-Ausblendung (.dead) überdauert.
    Ablauf (bei Tempo 1): 0 ms Verdunkeln + Henkerbeil-Hieb quer über die Figur, ~150 ms Blitz + rote Schnittlinie,
    ~190 ms Totenkopf-Stempel mit Druckring, ~520 ms Totenkopf zerbricht in zwei Hälften + Staub, Ende ~850 ms.

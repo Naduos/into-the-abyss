@@ -1,9 +1,9 @@
-/* ===== Reaper: Cull (02.12.) – Mercy Stroke, Reaper's Chain, Headsman's Verdict =====
+/* ===== Nightblade: Cull (02.12.) – Mercy Stroke, Reaper's Chain, Headsman's Verdict =====
    Cull: Schwelle wird NACH dem Grundtreffer der Karte geprüft ("Below X% HP"). Nicht-Boss (auch Elites) stirbt sofort, ignoriert Block, Intangible, Aegis;
    Boss bekommt stattdessen einen zweiten Treffer mit festem Wert (+ Edelstein-Schaden, Strength/Mark/Weak/Vulnerable wirken).
    Assassinate (Flag crit:true → s.assn): Basistreffer ×1,5 am hintersten Gegner (oder Crit-Buff), danach Execute-Schwelle; Boss-Festtreffer und Kettenglieder ebenfalls ×1,5 auf solche Ziele.
    Kill-Pfad wie ein normaler Tod (killEnemy, Shadow Kill → Invisible, glOnKill). Ein Boss-Treffer zählt nicht als Cull.
-   ax: c3:'cull', c3k = 1 Mercy (Einzelziel) | 2 Reaper (Kette) | 3 Headsman (Fläche), c3n = Schwelle %, c3m = Boss-Schaden, c3q = Kettenglieder, c3e = Energie-Deckel. */
+   ax: c3:'cull', c3k = 1 Mercy (Einzelziel) | 2 Chain (Kette) | 3 Headsman (Fläche), c3n = Schwelle %, c3m = Boss-Schaden, c3q = Kettenglieder, c3e = Energie-Deckel. */
 const CULL_T = {   // je Variante [normal, Upgrade, Foil, Foil+Upgrade]
   1:{dmg:[6, 8, 9, 12],   n:[20, 25, 25, 30], m:[10, 13, 15, 20]},
   2:{dmg:[7, 9, 11, 14],  n:[25, 30, 25, 30], m:[14, 18, 21, 27]},

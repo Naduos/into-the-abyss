@@ -4,7 +4,7 @@ R("""  if(s.buff){ s.buff = {...s.buff, n:Math.ceil(s.buff.n * 1.5)}; any = true
     const tUse = s.upgraded && d.buffTextUp ? d.buffTextUp : (d.buffText || '');
     const tPlain = tUse.replace(/<b class="up">([^<]*)<\\/b>/g, '$1');
     if(BUFF_LEVEL_KEYS[bk]){ if(foilBuffText(tPlain) !== tPlain){ s.buff = {...s.buff, foil:1.5}; any = true; } }   // Stufen-Buff: Wirkung ×1,5 (bcp), Stufe bleibt – nur wenn der Text Wirkzahlen hat
-    else if(new RegExp('(^|[^\\\\d.])' + d.buff.n + '(?![\\\\d])').test(txt)){ const pc = new RegExp('(^|[^\\\\d.])' + d.buff.n + '%').test(txt); s.buff = {...s.buff, n0:s.buff.n, n:pc ? fpc(s.buff.n) : Math.ceil(s.buff.n * 1.5)}; any = true; } }
+    else if(new RegExp('(^|[^\\\\d.])' + d.buff.n + '(?![\\\\d])').test(txt)){ const pc = !d.buffNoCap && new RegExp('(^|[^\\\\d.])' + d.buff.n + '%').test(txt); s.buff = {...s.buff, n0:s.buff.n, n:pc ? fpc(s.buff.n) : Math.ceil(s.buff.n * 1.5)}; any = true; } }
   const pc0 = {frenzyAll:s.frenzyAll, devour:s.devour, sac:s.sacAll && s.sacAll.dmgPct};
   for(const o of ['ax', 'kx']) if(s[o]){ const c = {...s[o]}; let hit = false;
     for(const k of FOIL_FIELDS[o]) if(typeof c[k] === 'number' && c[k] > 0){ c[k] = FOIL_PCT.has(k) ? fpc(c[k]) : f(c[k]); hit = true; }

@@ -46,7 +46,7 @@ PAIRS = [
     ("""You gain <b class="up">75%</b> more Block. Whenever an ally takes damage, gain <b class="up">8</b> Thorns. Whenever you are hit, heal <b class="up">8</b> HP.'""",
      """Gain <b class="up">75%</b> more Block. Whenever an ally takes damage, gain <b class="up">8</b> Thorns. When hit, heal <b class="up">8</b> HP.'"""),
     ("""buffText:'Whenever you are attacked and still have Block after the hit, deal damage equal to your remaining Block back to the attacker.', buffTextUp:'Whenever you are attacked and still have Block after the hit, deal damage equal to <b class="up">150%</b> of your remaining Block back to the attacker.'""",
-     """buffText:'Whenever you are attacked and still have Block after the hit, deal your remaining Block as damage to the attacker.', buffTextUp:'Whenever you are attacked and still have Block after the hit, deal <b class="up">150%</b> of your remaining Block as damage to the attacker.'"""),
+     """buffText:'Whenever you are attacked and still have Block after the hit, deal 100% of your remaining Block as damage to the attacker.', buffTextUp:'Whenever you are attacked and still have Block after the hit, deal <b class="up">150</b>% of your remaining Block as damage to the attacker.'"""),
     ("""buffText:'Whenever you gain Block, your next Attack gains +2 damage. Whenever you deal Attack damage, gain 3 Block. Whenever you kill an enemy, gain 1 Energy.', buffTextUp:'Whenever you gain Block, your next Attack gains <b class="up">+3</b> damage. Whenever you deal Attack damage, gain <b class="up">5</b> Block. Whenever you kill an enemy, gain <b class="up">2</b> Energy.'""",
      """buffText:'Gaining Block gives your next Attack +2 damage. Dealing Attack damage gives 3 Block. Kills give 1 Energy.', buffTextUp:'Gaining Block gives your next Attack <b class="up">+3</b> damage. Dealing Attack damage gives <b class="up">5</b> Block. Kills give <b class="up">2</b> Energy.'"""),
     ("""'If Rehab is active: end it – every hit also applies 1 Poison.'""",
@@ -74,6 +74,8 @@ PAIRS = [
     ("""  if(s.draw) L.push(`Draw ${n(s.draw, d.draw||0)} card${s.draw > 1 ? 's' : ''}.`);""", """  if(s.draw) L.push(`Draw ${n(s.draw, d.draw||0)} card${s.draw > 1 ? 's' : ''}.`);
   if(s.corrupt && s.draw) L.push(`<b class="poison">${s.corrupt > 0 ? '+' : '−'}${Math.abs(s.corrupt)} Corruption</b>`);"""),
     ("""Whenever one is healed, the other heals 50% of it.""", """When one is healed, the other heals 50% of it."""),
+    ("""  return plain > (d.cond ? 78 : 100) ? `<span class="tinydesc">${body}</span>` : body;""",
+     """  return plain > 140 ? `<span class="tinydesc" style="font-size:9px;line-height:1.08">${body}</span>` : plain > (d.cond ? 78 : 100) ? `<span class="tinydesc">${body}</span>` : body;"""),
 ]
 for _a, _b in PAIRS:
     R(_a, _b)
