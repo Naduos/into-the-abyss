@@ -113,7 +113,7 @@ IDLE.deathbringer = function(h){
 /* ---------- Tod: Mantel verpufft in Rauch, die Maske fällt zu Boden und bleibt in einer giftgrünen Pfütze liegen ---------- */
 DEATH_STYLE.deathbringer = 'a3plague';
 { const OL = PDM.OL, T0 = .35, LAND = 1.0;
-  const [mx, my] = a3P(62, 60), gx = 79, gy = 153;
+  const [mx, my] = a3P(62, 152 - 92 * .97), gx = 79, gy = 153;
   const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
   let smoke = '';
   for(let i = 0; i < 20; i++){ const x = 48 + rnd(i, 1) * 62, y = 52 + rnd(i, 2) * 104, b = T0 - .05 + rnd(i, 3) * .45, d = .9 + rnd(i, 4) * .6, r1 = 9 + rnd(i, 5) * 9, dx = (rnd(i, 6) - .5) * 30, dy = -14 - rnd(i, 7) * 26,
@@ -129,8 +129,15 @@ DEATH_STYLE.deathbringer = 'a3plague';
       <ellipse cx="0" cy="0" rx="26" ry="5" fill="#9aff4a" opacity=".25"><animate attributeName="opacity" values=".12;.32;.12" dur="2.8s" repeatCount="indefinite"/></ellipse>
       ${bubble(-17, 1, LAND + 1.2, 2.9)}${bubble(19, 0, LAND + 2.1, 3.7)}${bubble(-6, 3, LAND + 2.9, 4.3)}</g></g>`;
   const drops = [[-1, 1], [1, .8], [-.5, 1.4], [.6, 1.3]].map(([s, k], i) => `<circle cx="${gx}" cy="160" r="1.8" fill="#8cff4a" stroke="#123a08" stroke-width=".5" opacity="0">${a3Smil('opacity', '0;1;1;0', .45, LAND, ' keyTimes="0;.05;.8;1"')}${a3SmilT('translate', `0 0;${(s * 9 * k).toFixed(0)} ${(-10 * k).toFixed(0)};${(s * 16 * k).toFixed(0)} 4`, .45, LAND, ' keyTimes="0;.45;1" calcMode="spline" keySplines=".2 .6 .4 1;.6 0 .9 .5"')}</circle>`).join('');
-  const maskFall = `<g opacity="0">${a3Smil('opacity', '0;1', .01, T0)}<g transform="translate(${mx} ${my})">${a3SmilT('translate', `${mx} ${my};${mx - 3} ${my - 8};${gx} ${gy};${gx + 2} ${gy - 4};${gx} ${gy}`, LAND - T0 + .3, T0, ` keyTimes="0;.18;${((LAND - T0) / (LAND - T0 + .3)).toFixed(2)};.88;1" calcMode="spline" keySplines=".2 .6 .4 1;.6 0 .9 .4;.2 .6 .4 1;.5 0 .7 1"`)}
-      <g>${a3SmilT('rotate', '0;-14;46;-38;-26;-30', LAND - T0 + .45, T0, ' keyTimes="0;.15;.6;.8;.92;1"')}${PDM.mask('pdD')}
+  /* Maske: startet exakt dort, wo sie im Moment des Wechsels am (gestauchten) Kopf sitzt – a3PdPoof bei T0 ≈ scale(1.05,.97) um (62,152) –
+     und fällt nur nach unten (Schwerkraft-Kurve), kleines Nachfedern erst beim Aufprall */
+  const fall = LAND - T0, fdur = fall + .3, fk = (fall / fdur).toFixed(2);
+  /* In der Figur liegt der Hut VOR der Maske: dieselbe Hutform als Loch in einer SVG-Maske, das mit dem Mantel ausblendet – sonst ragt die Maske beim Wechsel plötzlich über die Krempe */
+  const [hx, hy] = a3P(0, 0), hatHole = `<mask id="pdDHatM" maskUnits="userSpaceOnUse" x="-20" y="-20" width="200" height="220"><rect x="-20" y="-20" width="200" height="220" fill="#fff"/>
+      <g fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="round" transform="translate(${hx} ${hy}) translate(62 152) scale(1.05 .97) translate(-62 -146)">${a3Smil('opacity', '1;.3;0', .7, T0, ' keyTimes="0;.43;1"')}
+        <path d="M47 42 Q46 26 50 20 Q62 16 75 20 Q79 28 77 42Z"/><path d="M28 45 Q34 39 50 40 Q62 39 74 40 Q90 39 96 44 Q92 48 74 46 Q62 47 50 46 Q32 48 28 45Z"/></g></mask>`;
+  const maskFall = `<g opacity="0" mask="url(#pdDHatM)">${a3Smil('opacity', '0;1', .01, T0)}<g transform="translate(${mx} ${my})">${a3SmilT('translate', `${mx} ${my};${gx} ${gy};${gx + 1} ${gy - 2};${gx} ${gy}`, fdur, T0, ` keyTimes="0;${fk};.84;1" calcMode="spline" keySplines=".33 0 .67 .33;.2 .6 .4 1;.5 0 .7 1"`)}
+      <g>${a3SmilT('rotate', '0;-36;-27;-30', fdur, T0, ` keyTimes="0;${fk};.84;1" calcMode="spline" keySplines=".33 0 .67 .33;.2 .6 .4 1;.5 0 .7 1"`)}${PDM.mask('pdD')}
         <g class="pdD-eglow">${[[-6, -4], [5, -5]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="4" fill="#b8ff6a" opacity="0" style="filter:drop-shadow(0 0 3px #7cff3a)"><animate attributeName="opacity" values="0;.55;0" dur="3.4s" begin="${LAND + 1}s" repeatCount="indefinite"/></circle>`).join('')}</g></g></g></g>`;
   /* Phiole: rutscht aus der Hand, kippt im Fall und zerspringt neben der Maske (Splitter + Spritzer) */
   const VL = .35, VH = .84, [vx, vy] = a3P(101, 91), lx = 106, ly = 140;
@@ -146,5 +153,5 @@ DEATH_STYLE.deathbringer = 'a3plague';
   /* liegen bleibende Splitter in der Pfütze */
   const rest = `<g opacity="0">${a3Smil('opacity', '0;1', .3, VH + .4)}<path d="M${ix + 10} 163 l3 -2 l1.5 3Z M${ix - 13} 166 l2.4 -2.6 l1.2 2.8Z M${ix + 4} 168 l2 -1.6 l1 2Z" fill="#c8f0d8" stroke="${OL}" stroke-width=".6"/><path d="M${ix + 15} 161.5 Q${ix + 18} 159 ${ix + 20.5} 161.5 L${ix + 19.5} 164 H${ix + 16}Z" fill="#12301a" stroke="${OL}" stroke-width="1"/><path d="M${ix + 16} 160.8 L${ix + 16.6} 156.5 Q${ix + 18} 155.5 ${ix + 19.6} 156.5 L${ix + 19.8} 160.6Z" fill="#a8743e" stroke="${OL}" stroke-width="1"/></g>`;
   DEATH_PROPS.a3plague = {b:`<ellipse cx="75" cy="168" rx="44" ry="6" fill="#000" opacity=".35"><animate attributeName="opacity" values=".35;0" dur=".5s" begin=".5s" fill="freeze"/></ellipse>`,
-    f:`${pdefs}${smoke}${motes}${vialFall}${pool}${rest}${drops}${maskFall}${shards}${splash}`};
+    f:`${pdefs}<defs>${hatHole}</defs>${smoke}${motes}${vialFall}${pool}${rest}${drops}${maskFall}${shards}${splash}`};
 }
