@@ -29,6 +29,7 @@ R("""  if(s.buff) L.push(`<b class="buffline">Until the end of the fight:</b> ${
     if(s.buff.n0 != null){ const base = c.upgraded && d.buffTextUp ? d.buffTextUp : d.buffText, ref = c.upgraded && d.buffTextUp ? s.buff.n0 : d.buff.n;   // Foil: Zahl im passenden Text ersetzen
       bt = buffNumRep(base, ref, `<b class="up">${s.buff.n}</b>`).replace('extra card at', s.buff.n > 1 ? 'extra cards at' : 'extra card at'); }
     else bt = s.buff.n !== d.buff.n && d.buffTextUp ? d.buffTextUp : s.buff.n !== d.buff.n ? buffNumRep(d.buffText, d.buff.n, `<b class="up">${s.buff.n}</b>`).replace('extra card at', s.buff.n > 1 ? 'extra cards at' : 'extra card at') : d.buffText;
+    bt = String(bt).replace(/^\\s*Until the end of the fight:\\s*/i, '');                  // Buff-Text darf den Präfix selbst enthalten, er steht nur einmal
     if(s.buff.foil) bt = foilBuffText(bt); L.push(`<b class="buffline">Until the end of the fight:</b> ${bt}`); }""")
 R("""function applyFoil(s, d){""", """function buffNumRep(t, n, rep){ const re = new RegExp('(^|[^\\\\d.])' + n + '(?![\\\\d%])'); return re.test(t) ? t.replace(re, (m, a) => a + rep) : t.replace(String(n), rep); }
 function foilBuffText(t){                                                  // Wirkzahlen ×1,5 (Schwellen wie "Below 50% HP" / "after 4 hits" bleiben), Prozent max. 100

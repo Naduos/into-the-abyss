@@ -50,7 +50,7 @@ c3Add({
   dw2_recurring:{name:'Recurring Nightmare', rarity:'rare', cost:2, type:'attack', dmg:5, dream:2, ax:{dwRev:1, dwNow:1}, up:{dmg:2, dream:1}, upText:'+2 damage, +1 Dream', c3kw:['Reverie', 'Dreamcopy', 'Dream (Dreamweaver)'],
     c3txt:(s, x, b, c) => c && c.dwCopy ? [] : [DW_RV, C3K(c3Live() ? alive().some(e => (e.status.dream || 0) + (s.dream || 0) >= 7) : null, 'If the target has 7+ Dream: add the Dreamcopy now.')]},
   dw2_relive:{name:'Relive the Moment', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{c3:'dwRelive', dwCnt:1}, up:{ax:{dwLuc:1}}, upText:'Gain 1 Lucidity', c3kw:['Dreamcopy'],
-    c3txt:(s, x, b) => [x.dwCnt > 1 ? `Add Dreamcopies of the last ${C3V(x, b, 'dwCnt')} cards you played this turn to your hand.` : 'Add a Dreamcopy of the last card you played this turn to your hand.', ...DW_LUC(s, x, b)]},
+    c3txt:(s, x, b) => [x.dwCnt > 1 ? `Add Dreamcopies of your last ${C3V(x, b, 'dwCnt')} cards played this turn to hand.` : 'Add a Dreamcopy of your last card played this turn to hand.', ...DW_LUC(s, x, b)]},
   dw2_luciddreamer:{name:'Lucid Dreamer', rarity:'epic', cost:3, type:'buff', buff:{key:'dwLDreamer', n:1}, buffText:'DWLD', up:{cost:-1}, upText:'Costs 2', c3kw:['Dreamcopy', 'Lucidity']},
   dw2_nightmareloop:{name:'Nightmare Loop', rarity:'epic', cost:3, type:'attack', aoe:true, dmg:10, ax:{dwRev:1}, up:{dmg:2}, upText:'+2 damage', c3kw:['Reverie'], c3txt:DW_RVT},
   dw2_awakenedmind:{name:'Awakened Mind', rarity:'legendary', cost:0, type:'skill', exhaust:true, ax:{c3:'dwAwake', dwMax:6}, up:{ax:{dwMax:2}}, upText:'Spend up to 8', c3kw:['Lucidity'],

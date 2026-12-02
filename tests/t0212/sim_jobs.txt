@@ -1,0 +1,4 @@
+assassin 0 101
+assassin 0 102
+assassin 2 101
+assassin 2 102
