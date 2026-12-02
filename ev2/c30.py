@@ -1,7 +1,7 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js'] if _os.path.exists(_D + f)]
+_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'jackpot.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js'] if _os.path.exists(_D + f)]
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
@@ -771,14 +771,14 @@ R("""    if(r <= 2) loseHP(h, 10, 'dmg');
     else if(r <= 4){ h.gold += 20; histGold(h, 20); floatText(h, '+20 Gold', 'gold-f'); axCnt(); }""", """    if(r <= 2) loseHP(h, 8, 'dmg');
     else if(r <= 4){ h.gold += 30; histGold(h, 30); floatText(h, '+30 Gold', 'gold-f'); axCnt(); }""")
 R("""    else { h.gold += 20; histGold(h, 20); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, 'JACKPOT! +20 Gold, +2 Energy', 'gold-f'); axCnt(); }
-  } else {""", """    else { h.gold += 30; histGold(h, 30); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, 'JACKPOT! +30 Gold, +2 Energy', 'gold-f'); axCnt(); }
+  } else {""", """    else { h.gold += 30; histGold(h, 30); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, '+30 Gold, +2 Energy', 'gold-f'); axCnt(); }
   } else {""")
 R("""    else if(r <= 3){ h.gold += 20; histGold(h, 20); floatText(h, '+20 Gold', 'gold-f'); axCnt(); }
     else if(r <= 5){ drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 1;""", """    else if(r <= 3){ h.gold += 30; histGold(h, 30); floatText(h, '+30 Gold', 'gold-f'); axCnt(); }
     else if(r <= 5){ drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 1;""")
 R("""    else { h.gold += 20; histGold(h, 20); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, 'JACKPOT! +20 Gold, +2 Energy', 'gold-f'); axCnt(); }
   }
-  checkHeroDeaths(); updateUnit(h);""", """    else { h.gold += 30; histGold(h, 30); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, 'JACKPOT! +30 Gold, +2 Energy', 'gold-f'); axCnt(); }
+  checkHeroDeaths(); updateUnit(h);""", """    else { h.gold += 30; histGold(h, 30); drawCards(h, 3); h.manaTurn = (h.manaTurn || 0) + 2; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 2); floatText(h, '+30 Gold, +2 Energy', 'gold-f'); axCnt(); }
   }
   checkHeroDeaths(); updateUnit(h);""")
 

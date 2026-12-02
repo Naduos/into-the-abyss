@@ -7,13 +7,21 @@
   st.textContent = '.dicefx{position:fixed !important;z-index:9990 !important;pointer-events:none !important}';
   document.head.appendChild(st);
 })();
+/* Würfel am Ende ausblenden statt hart entfernen (03.12.): wartet auf d.__hold (Jackpot-Effekt läuft noch), dann ~240 ms Fade */
+function diceDrop(d){
+  if(!d || !d.isConnected) return;
+  const w = (d.__hold || 0) - performance.now(); if(w > 0){ setTimeout(() => diceDrop(d), w); return; }
+  if(d.__fading) return; d.__fading = 1;
+  try { d.animate([{opacity:1}, {opacity:0}], {duration:240, easing:'ease-in', fill:'forwards'}); } catch(e){}
+  setTimeout(() => d.remove(), 260);
+}
 diceAnim = function(h, r, fast){ if(PREVIEW || FASTFWD || !h.el) return;
   const d = document.createElement('div'); d.className = 'dicefx'; document.body.appendChild(d);
   const place = () => { if(!h.el || !h.el.isConnected) return; const b = h.el.getBoundingClientRect(); d.style.left = (b.left + b.width / 2) + 'px'; d.style.top = (b.top - 20) + 'px'; };
   place();
   const NS = fast ? 4 : 9, DT = fast ? 60 / Math.min(4, Math.max(.5, +OPT.speed || 1)) : 60;   // fast (Thief): kurzer Wurf, Ergebnis nach ~240 ms
   let k = 0; const spin = () => { place(); if(k++ < NS){ d.innerHTML = diceFace(1 + Math.floor(Math.random() * 6)); d.style.transform = `translateX(-50%) rotate(${k * 47}deg)`; setTimeout(spin, DT); }
-    else { d.innerHTML = diceFace(r); d.style.transform = 'translateX(-50%) rotate(0deg) scale(1.25)'; d.classList.add('land'); setTimeout(() => d.remove(), 1400); } };
+    else { d.innerHTML = diceFace(r); d.style.transform = 'translateX(-50%) rotate(0deg) scale(1.25)'; d.classList.add('land'); setTimeout(() => diceDrop(d), 1400); } };
   spin();
 };
 
@@ -107,7 +115,7 @@ function dicePairAnim(h, slots, fast){
     }, T(tD));
     total = tD + 1050;
   }
-  setTimeout(() => { clearInterval(pl); d.remove(); }, T(total + 150));
+  setTimeout(() => { clearInterval(pl); diceDrop(d); }, T(total + 150));
   if(fast) return landAll * FK + 60;                                      // nur bis die Würfel gelandet sind warten, der Rest läuft weiter
   return anyConv || finals.length === 2 && finals[0].v === finals[1].v ? total - 250 : total - 300;
 }

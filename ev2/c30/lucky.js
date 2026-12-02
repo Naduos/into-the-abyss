@@ -158,15 +158,10 @@ function thDiceAnim(h, dice, r, conv){
     d.innerHTML = dice.map((n, i) => face(n, dice.length > 1 ? (i === keep ? 'keep' : 'drop') : 'keep')).join('');
     d.style.transform = 'translateX(-50%) rotate(0deg) scale(1.25)'; d.classList.add('land');
     if(conv) setTimeout(() => { const el = d.querySelector('.thd.keep'); if(el){ el.innerHTML = diceFace(6); el.classList.add('lady'); } }, 260);
-    setTimeout(() => d.remove(), 1300); };
+    setTimeout(() => diceDrop(d), 1300); };
   spin();
 }
-function thJackpotFx(h){
-  if(PREVIEW || FASTFWD || !h.el) return;
-  try { AUDIO.sfx('register'); AUDIO.sfx('shine'); } catch(e){}
-  try { AX.flash(h, '#ffd24a', {b:1.3}); AX.sparks(h, ['#ffd24a', '#fff6c0', '#ffb21a'], 12, {shape:'coin', dist:70, grav:26, sz:5}); AX.sparks(h, ['#fff6c0', '#ffffff'], 8, {shape:'glint', dist:56, sz:4}); } catch(e){}
-  floatText(h, 'JACKPOT!', 'gold-f');
-}
+/* thJackpotFx (Jackpot-Animation am Würfel) steht in jackpot.js */
 
 /* ---------- Der Wurf ---------- */
 /* Ergebnis ziehen (ohne Animation/Folgen): Reihenfolge der rng()-Aufrufe wie bisher (a, bei Luck b) */
