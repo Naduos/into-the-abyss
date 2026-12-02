@@ -7,7 +7,7 @@ const SF4 = (() => {
   const P = (d, fill, sw = 2, x = '') => `<path d="${d}" fill="${fill}" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round"${x}/>`;
   const limb = (d, w, col) => `<path d="${d}" stroke="${OL}" stroke-width="${w + 3}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   /* Hammer: Griff von der Hand (0,0) nach oben (0,-L), Kopf quer – wird per transform gedreht */
-  const hammer = (id, L = 40) => `<path d="M0 6 L0 ${-L + 4}" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><path d="M0 6 L0 ${-L + 4}" stroke="url(#${id}Wood)" stroke-width="3.4" stroke-linecap="round"/>
+  const hammer = (id, L = 30) => `<path d="M0 6 L0 ${-L + 4}" stroke="${OL}" stroke-width="6" stroke-linecap="round"/><path d="M0 6 L0 ${-L + 4}" stroke="url(#${id}Wood)" stroke-width="3.4" stroke-linecap="round"/>
     <path d="M-1.6 -6 V-12 M-1.6 -16 V-20" stroke="#2a1608" stroke-width=".8" opacity=".7"/>
     <path d="M-12 ${-L - 6} H9 Q13 ${-L - 6} 13 ${-L - 2} V${-L + 3} Q13 ${-L + 7} 9 ${-L + 7} H-12 Q-15 ${-L + 7} -15 ${-L + 3} V${-L - 2} Q-15 ${-L - 6} -12 ${-L - 6}Z" fill="url(#${id}Iron)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
     <path d="M-15 ${-L - 4} H-17.5 V${-L + 5} H-15 M13 ${-L - 4} H15.5 V${-L + 5} H13" fill="#3e444c" stroke="${OL}" stroke-width="1.4"/>
@@ -94,20 +94,21 @@ SPEC_ART.soulforger = art; try { SPEC_ART_BASE.soulforger = art; } catch(e){}
 /* ---------- Ruhe-Moment: holt aus, schlägt auf die glühende Klinge – Funken, Amboss federt, ein Geistergesicht steigt auf ---------- */
 IDLE.soulforger = function(h){
   const arm = a3Q(h, '.sf-armR'), ham = a3Q(h, '.sf-hammer'), anv = a3Q(h, '.sf-anvil'), bl = a3Q(h, '.sf-blade'), head = a3Q(h, '.sf-head'); if(!arm || !ham) return null;
-  const D = 2200, HIT = .46;
-  a3An(arm, 78, 77, [{transform:'none'}, {transform:'rotate(-50deg)', offset:.3, easing:'cubic-bezier(.5,0,.9,.6)'}, {transform:'rotate(14deg)', offset:HIT, easing:'ease-out'}, {transform:'rotate(11deg)', offset:HIT + .06}, {transform:'rotate(14deg)', offset:HIT + .1}, {transform:'rotate(14deg)', offset:.7}, {transform:'none'}], {duration:D, easing:'linear'});
-  ham.animate([{transform:'translate(92px,100px) rotate(14deg)'}, {transform:'translate(92px,100px) rotate(40deg)', offset:.3, easing:'cubic-bezier(.5,0,.9,.6)'}, {transform:'translate(92px,100px) rotate(62deg)', offset:HIT, easing:'ease-out'}, {transform:'translate(92px,100px) rotate(56deg)', offset:HIT + .06}, {transform:'translate(92px,100px) rotate(62deg)', offset:HIT + .1}, {transform:'translate(92px,100px) rotate(62deg)', offset:.7}, {transform:'translate(92px,100px) rotate(14deg)'}], {duration:D, easing:'linear'});
+  const D = 2200, HIT = .46, HX = 107.5, HY = 113.5;   // Trefferpunkt = Schlagfläche bei Arm 35° + Hammer 45° (liegt auf der Klinge über der Ambossmitte)
+  a3An(arm, 78, 77, [{transform:'none'}, {transform:'rotate(-50deg)', offset:.3, easing:'cubic-bezier(.5,0,.9,.6)'}, {transform:'rotate(35deg)', offset:HIT, easing:'ease-out'}, {transform:'rotate(31deg)', offset:HIT + .06}, {transform:'rotate(35deg)', offset:HIT + .12}, {transform:'rotate(35deg)', offset:.7}, {transform:'none'}], {duration:D, easing:'linear'});
+  ham.animate([{transform:'translate(92px,100px) rotate(14deg)'}, {transform:'translate(92px,100px) rotate(40deg)', offset:.3, easing:'cubic-bezier(.5,0,.9,.6)'}, {transform:'translate(92px,100px) rotate(45deg)', offset:HIT, easing:'ease-out'}, {transform:'translate(92px,100px) rotate(38deg)', offset:HIT + .06}, {transform:'translate(92px,100px) rotate(45deg)', offset:HIT + .12}, {transform:'translate(92px,100px) rotate(45deg)', offset:.7}, {transform:'translate(92px,100px) rotate(14deg)'}], {duration:D, easing:'linear'});
   if(head) a3An(head, 61, 66, [{transform:'none'}, {transform:'rotate(-3deg)', offset:.28}, {transform:'rotate(4deg) translate(1px,1px)', offset:HIT}, {transform:'rotate(4deg) translate(1px,1px)', offset:.7}, {transform:'none'}], D);
   a3Later(h, D * HIT, () => {
     if(anv) a3An(anv, 106, 128, [{transform:'none'}, {transform:'translate(0,3px) scale(1.03,.95)', offset:.25}, {transform:'translate(0,-1px)', offset:.6}, {transform:'none'}], {duration:360});
     if(bl) bl.animate([{filter:'brightness(1.9)'}, {filter:'none'}], {duration:500});
-    const p = a3Pos(h, 62 + (106 - 62) * 1.1, 157 + (112 - 157) * 1.1);
+    const p = a3Pos(h, 62 + (HX - 62) * 1.1, 157 + (HY - 157) * 1.1);
     AX.sparks(h, ['#ffd08a', '#ffb03a', '#fff4d0'], 9, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:2.4, dist:34, sz:2.6, grav:60, dur:600});
     AX.sparks(h, ['#7af0e2', '#dffffa'], 4, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:1.4, dist:22, sz:2.4, shape:'glint', dur:520});
     /* Seele: kleines Geistergesicht steigt aus dem Amboss auf und verweht */
-    const s = a3Add(h, `<g transform="translate(106 122)"><g class="sf-soul" opacity="0"><path d="M-5 -6 Q0 -10 5 -6 Q7 0 4 5 Q2 9 0 14 Q-2 9 -4 5 Q-7 0 -5 -6Z" fill="#dffffa" opacity=".8" stroke="#2ab8b0" stroke-width=".8"/>
+    const s = a3Add(h, `<g transform="translate(${HX} ${HY + 6})"><g class="sf-soul" opacity="0"><path d="M-5 -6 Q0 -10 5 -6 Q7 0 4 5 Q2 9 0 14 Q-2 9 -4 5 Q-7 0 -5 -6Z" fill="#dffffa" opacity=".8" stroke="#2ab8b0" stroke-width=".8"/>
       <ellipse cx="-2" cy="-2" rx="1.1" ry="1.5" fill="${SF4.GD}"/><ellipse cx="2" cy="-2" rx="1.1" ry="1.5" fill="${SF4.GD}"/><ellipse cx="0" cy="2.6" rx="1" ry="1.5" fill="${SF4.GD}"/></g></g>`, 'sf-soulg');
-    if(s){ const g = s.querySelector('.sf-soul'); g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center';
+    if(s){ try { arm.parentNode.insertBefore(s, arm); } catch(e){}   // hinter Arm/Hammer und Amboss: steigt am Trefferpunkt hinter dem Hammerkopf auf
+      const g = s.querySelector('.sf-soul'); g.style.transformBox = 'fill-box'; g.style.transformOrigin = 'center';
       g.animate([{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:'translate(-1px,-10px) scale(1)', opacity:.9, offset:.25}, {transform:'translate(3px,-26px) scale(1.05) rotate(6deg)', opacity:.7, offset:.6}, {transform:'translate(-2px,-44px) scale(1.2,1.4)', opacity:0}], {duration:1500, easing:'ease-out', fill:'forwards'});
       a3Kill(s, 1550); }
   });
