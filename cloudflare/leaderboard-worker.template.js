@@ -8,7 +8,7 @@
 const MAX_NAME = 16, MAX_CLASS = 24, RATE_PER_HOUR = 10, SALT = 'abyss-lb-v1';
 const CORS = {'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'GET, POST, OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400'};
 const json = (o, status = 200) => new Response(JSON.stringify(o), {status, headers: {...CORS, 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store'}});
-const cleanName = n => String(n == null ? '' : n).replace(/[\u0000-\u001f\u007f-\u009f<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
+const cleanName = n => String(n == null ? '' : n).replace(/[\u0000-\u001f\u007f-\u009f<>&"'\x60\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, MAX_NAME);
 const cleanClass = n => String(n == null ? '' : n).replace(/[^A-Za-z ]/g, '').trim().slice(0, MAX_CLASS);
 const isInt = (x, a, b) => Number.isInteger(x) && x >= a && x <= b;
 

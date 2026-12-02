@@ -1,7 +1,7 @@
 /* ===== Online-Leaderboard (02.12.): Upload am Run-Ende, Fenster mit Tabs je Spielerzahl =====
    Nur Seiteneffekt ausserhalb des Spielzustands (kein stateHash-Einfluss): liest S.rs/S.party, schreibt nur in LB/localStorage.
    Die Punkteformel steht in lbscore.js (identisch im Worker, cloudflare/leaderboard-worker.js). Backend: cloudflare/README.md. */
-const LB_URL = '';   // Worker-URL, z. B. 'https://into-the-abyss-leaderboard.<name>.workers.dev' (leer = noch nicht verbunden)
+const LB_URL = 'https://into-the-abyss-leaderboard.into-the-abyss.workers.dev';   // Worker-URL, z. B. 'https://into-the-abyss-leaderboard.<name>.workers.dev' (leer = noch nicht verbunden)
 const LB = {tab:1, diff:'normal', rows:null, state:'idle', err:'', pending:null, last:null, mock:false, sentRs:null, req:0};
 const LB_KEY = {name:'abyss-lb-name', mine:'abyss-lb-mine', pend:'abyss-lb-pending'};
 const lbGet = k => { try { return localStorage.getItem(k) || ''; } catch(e){ return ''; } };
