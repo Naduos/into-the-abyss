@@ -10,6 +10,7 @@ Koop-Roguelike-Deckbuilder (1–4 Spieler, rundenbasiert). Spielsprache **Englis
 - Die gebaute HTML (~3 MB) und große Module **nie ganz lesen**. Code finden mit `python3 tools/fn.py def|uses|card|lines …` oder `grep -n` mit kurzem Kontext.
 - Viele Funktionen werden später **umhüllt** (`const _x = f; f = function(){…}`) – `fn.py def` zeigt alle Fassungen, die letzte gilt.
 - Lange Ausgaben (Tests, Sims) in Dateien schreiben, nur Zusammenfassung zurückgeben.
+- **Parallele Agenten:** Bauen nur mit `flock /tmp/build.lock sh -c 'sh tools/build.sh'` (sonst halbe game.html). Testen nur auf privater Kopie (`cp /home/claude/src/game.html /tmp/x/g.html; GAME=/tmp/x/g.html python3 tests/…`), nie direkt auf src/game.html. Nur eigene Hunks committen, nie stash/reset.
 - Berichte an den Hauptchat: höchstens ~15 Zeilen, Fakten + Dateipfade, keine Nacherzählung.
 - **Tests realistisch:** Energie nie über 10 setzen (Spielgrenze `MAX_SAVED_ENERGY`), keine unmöglichen Werte in Screenshots.
 - **Jede sichtbare Änderung mit Bild:** Screenshot der echten Ingame-Grafik (Playwright auf der gebauten HTML) nach `/tmp/…png` speichern und im Bericht nennen – der Nutzer bekommt es immer zu sehen.
