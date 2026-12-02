@@ -1,0 +1,41 @@
+/* Thief (Entwurf 02.12.): Atmen, Saum weht, Laterne pendelt, Sack wippt mit; Tod: versinkt als Schatten, Laterne und Sack fallen, Münzen rollen heraus */
+.th-coatB{transform-box:view-box;transform-origin:62px 84px;animation:a3ThHem 3.6s ease-in-out infinite}
+.th-coatF{transform-box:view-box;transform-origin:62px 86px;animation:a3ThHem2 3.6s ease-in-out -.7s infinite}
+.th-torso{transform-box:view-box;transform-origin:62px 120px;animation:a3ThBreathT 3.4s ease-in-out infinite}
+.th-armLw,.th-armRw,.th-cape,.th-headw,.th-sackw,.th-neckw{transform-box:view-box;animation:a3ThBreath 3.4s ease-in-out infinite}
+.th-sackw,.th-neckw{animation-delay:-.25s}
+.th-lant{transform-box:view-box;transform-origin:49px 118px;animation:a3ThSwing 2.6s ease-in-out infinite}
+.th-flame{animation:a3ThFlick 1.7s ease-in-out infinite}
+.th-halo{animation:a3ThHalo 1.7s ease-in-out infinite}
+@keyframes a3ThHem{0%,100%{transform:none}50%{transform:skewX(-2deg) scaleX(1.01)}}
+@keyframes a3ThHem2{0%,100%{transform:none}50%{transform:skewX(-1.2deg)}}
+@keyframes a3ThBreathT{0%,100%{transform:none}50%{transform:scaleY(1.018)}}
+@keyframes a3ThBreath{0%,100%{transform:none}50%{transform:translateY(-.7px)}}
+@keyframes a3ThSwing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes a3ThFlick{0%,100%{opacity:.85}30%{opacity:.7}55%{opacity:.95}80%{opacity:.75}}
+@keyframes a3ThHalo{0%,100%{opacity:.9}40%{opacity:.7}70%{opacity:1}}
+
+/* ---- Tod ---- */
+#playerSide .unit.player.dead[data-death="a3thief"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a3thief"] :is(.th-orbB,.th-orbF){animation:a3Off .35s forwards}
+#playerSide .unit.player.dead[data-death="a3thief"] .a3-sh{animation:a3Off .8s 1.2s forwards}
+/* Körper: zuckt, sackt ein, versinkt (staucht zum Boden), dunkelt zu Schatten ab */
+#playerSide .unit.player.dead[data-death="a3thief"] :is(.th-coatB,.th-legs,.th-torso,.th-coatF,.th-armLw,.th-armRw,.th-cape,.th-headw){transform-box:view-box;transform-origin:62px 156px;animation:a3ThSink 2.2s forwards,a3ThShade 2.2s forwards}
+#playerSide .unit.player.dead[data-death="a3thief"] :is(.th-headw,.th-cape){animation:a3ThSink 2.2s forwards,a3ThShade 2.2s .12s forwards}
+#playerSide .unit.player.dead[data-death="a3thief"] .th-eyes{animation:a3ThEyes 1.6s forwards}
+#playerSide .unit.player.dead[data-death="a3thief"] .th-fcoin{transform-box:view-box;transform-origin:42.6px 110px;animation:a3ThDropCoin .9s .15s forwards}
+/* Laterne: löst sich vom Haken, fällt, kippt, Licht verlischt (bleibt liegen) */
+#playerSide .unit.player.dead[data-death="a3thief"] .th-lant{animation:none}
+#playerSide .unit.player.dead[data-death="a3thief"] .th-lantw{transform-box:view-box;transform-origin:47px 134px;animation:a3ThLant 1s .35s forwards}
+#playerSide .unit.player.dead[data-death="a3thief"] :is(.th-flame,.th-halo){animation:a3ThOut 1.4s .6s forwards}
+#playerSide .unit.player.dead[data-death="a3thief"] .th-glass{animation:a3ThGlassOut 1.4s .8s forwards}
+/* Sack: rutscht von der Schulter, fällt, kippt nach links um und bleibt liegen (Öffnung unten links) */
+#playerSide .unit.player.dead[data-death="a3thief"] :is(.th-sackw,.th-neckw){transform-box:view-box;transform-origin:92px 97px;animation:a3ThSack 1.25s .1s forwards}
+@keyframes a3ThSink{0%{transform:none}8%{transform:translate(-1px,-2px) rotate(-1.4deg)}22%{transform:translate(0,-1px);animation-timing-function:cubic-bezier(.5,0,.8,.6)}55%{transform:translate(1px,6px) scaleY(.86)}100%{transform:translate(1px,8px) scale(1.12,.04)}}
+@keyframes a3ThShade{0%{filter:none;opacity:1}30%{filter:brightness(.3) saturate(.4);opacity:1}70%{filter:brightness(.06) blur(.8px);opacity:.9}100%{filter:brightness(0) blur(2px);opacity:0}}
+@keyframes a3ThEyes{0%,40%{opacity:1}70%{opacity:.5}100%{opacity:0}}
+@keyframes a3ThDropCoin{0%{transform:none;opacity:1}100%{transform:translate(-2px,42px);opacity:0}}
+@keyframes a3ThLant{0%{transform:none}10%{transform:translate(0,-1px) rotate(4deg);animation-timing-function:cubic-bezier(.5,0,.9,.5)}55%{transform:translate(-4px,20px) rotate(-30deg)}66%{transform:translate(-6px,18.6px) rotate(-62deg)}78%{transform:translate(-7px,20px) rotate(-82deg)}88%{transform:translate(-7px,19.6px) rotate(-86deg)}100%{transform:translate(-7px,20px) rotate(-88deg)}}
+@keyframes a3ThOut{0%{opacity:1}25%{opacity:.4}35%{opacity:.9}55%{opacity:.2}65%{opacity:.6}100%{opacity:0}}
+@keyframes a3ThGlassOut{to{filter:brightness(.35) saturate(.5)}}
+@keyframes a3ThSack{0%{transform:none}14%{transform:translate(1px,-3px) rotate(3deg);animation-timing-function:cubic-bezier(.5,0,.9,.6)}52%{transform:translate(-2px,52px) rotate(-8deg)}62%{transform:translate(-2px,50px) scale(1.06,.92) rotate(-10deg);animation-timing-function:ease-in-out}82%{transform:translate(-6px,52px) rotate(-62deg)}90%{transform:translate(-6px,51px) rotate(-58deg)}100%{transform:translate(-6px,52px) rotate(-60deg)}}
