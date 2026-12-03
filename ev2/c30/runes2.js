@@ -279,6 +279,20 @@ function rfShelterText(out, s){
     return out.replace(/Gain (<b[^>]*>\d+<\/b>) (<span class=\"kwy\">Block<\/span>|Block)\./, `The hero gains $1 $2, ${w} <b>${b2}</b>.`); }
   return out;
 }
+/* Shelter: Zeilen, die nur zum Schaden/zu Gegnern gehoeren (Schadensboni, Debuffs, Crit, Execute ...), wirken nicht mehr und fallen aus dem Text.
+   Zeilen mit ALL enemies bleiben (Area-Debuffs wirken weiter). */
+const RF_DEAD_RE = /damage|\bhits?\b|\benem(y|ies)\b|\btargets?\b|\bDream\b|\bBleed\b|Vulnerable|\bWeak\b|Poison|\bBurn\b|\bMarks?\b|Frozen|Freeze|Execute|\bCrit|\bkills?\b|Lifesteal|Detonate|Pull any|Taunt|Deserves a Beating|Payback|Virulence|\bCover shots?\b/i;
+function rfDeadLine(html){
+  const t = String(html).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); if(!t) return false;
+  if(/\bALL enemies\b/.test(t)) return false;
+  if(/^(Gain|The hero gains|ALL heroes gain|A random hero gains|Costs|Delayed)\b/.test(t) && !/damage|enem/i.test(t)) return false;
+  return RF_DEAD_RE.test(t);
+}
+{ const _kh = kwHighlight; kwHighlight = function(html, c){
+    try { if(c && c.rune && rfRuneKey(c.rune) === 'rn_shelter' && typeof html === 'string' && html && stats(c).rfShelter){
+      if(rfDeadLine(html)) return '';
+      if(html.includes('ctier')){ html = html.replace(/<span class="ctier">[^<]*(damage|hit)[^<]*<\/span>\s*/g, '').replace(/<span class="ctiers">\s*<\/span>/g, ''); } } } catch(e){}
+    return _kh.call(this, html, c); }; }
 { const _kd = krDescPre; krDescPre = function(c, s, d, L){
     const r = _kd.apply(this, arguments);
     try { if(s && s.rfRnd > 0) L.push(s.rfRnd === 1 ? `A random hero gains <b>${s.rfRndV}</b> Block.` : `A random hero gains <b>${s.rfRndV}</b> Block, <b>${s.rfRnd}</b> times.`); } catch(e){}
@@ -302,7 +316,7 @@ function rfShelterText(out, s){
 
 { const _cd = cardDesc; cardDesc = function(c){
     let out = _cd.apply(this, arguments);
-    try { if(c && c.rune && rfRuneKey(c.rune) === 'rn_shelter'){ const s0 = stats(c); if(s0.rfShelter) out = rfShelterText(out, s0); } } catch(e){ console.error(e); }
+    try { if(c && c.rune && rfRuneKey(c.rune) === 'rn_shelter'){ const s0 = stats(c); if(s0.rfShelter){ out = rfShelterText(out, s0); out = out.replace(/(<br>\s*){2,}/g, '<br>').replace(/<br>\s*(<span class="tgt)/g, '$1').replace(/<br>\s*$/, '').replace(/^\s*<br>/, ''); } } } catch(e){ console.error(e); }
     try { if(c && c.rune && rfRuneKey(c.rune)){ const keep = CND_CTX; const base = _cd.call(this, {...c, rune:null}); CND_CTX = keep; let v = rfViolet(out, base); if(rfRuneKey(c.rune) === 'rn_focus' && /random/.test(base) && !/random/.test(out) && !/rnv/.test(v)) v = v.replace(/damage/, 'damage <span class="rnv">to one target</span>'); return v; } } catch(e){ console.error(e); }
     return out; }; }
 
