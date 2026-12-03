@@ -102,7 +102,6 @@ Object.keys(T).forEach(k => { if(C3_TRAPS[k]) C3_TRAPS[k].art = trapSvg(k); });
 window.C3_TRAP_SVG = trapSvg;
 /* ---------- Status-Symbole ---------- */
 Object.assign(SVG, {
-  c3staticIcon: KRI('<path d="M23 3 L9 22 H18 L14 37 L31 15 H21Z" fill="#ffe14a" stroke="#4a3a04" stroke-width="2.2" stroke-linejoin="round"/><circle cx="31" cy="30" r="5" fill="#5aa0ff" stroke="#0a2a5a" stroke-width="1.6"/>'),
   c3sigilIcon: KRI('<circle cx="20" cy="20" r="15" fill="#2a0e04" stroke="#ff7a3a" stroke-width="2.6"/><circle cx="20" cy="20" r="10" fill="none" stroke="#ff7a3a" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M20 12 L27 25 H13Z" fill="none" stroke="#ffd0a0" stroke-width="2.2"/>'),
   c3sealedIcon: KRI('<path d="M4 14 Q14 8 20 16 Q26 24 36 18" stroke="#5aa81a" stroke-width="4" fill="none"/><rect x="12" y="18" width="16" height="14" rx="2.5" fill="#d8a83a" stroke="#4a3008" stroke-width="2"/><path d="M15 18 V14 A5 5 0 0 1 25 14 V18" fill="none" stroke="#e8e0d0" stroke-width="2.6"/>'),
   c3chainIcon: KRI('<g fill="none" stroke="#9aa6b4" stroke-width="3.4"><ellipse cx="11" cy="20" rx="7" ry="5"/><ellipse cx="20" cy="20" rx="7" ry="3"/><ellipse cx="29" cy="20" rx="7" ry="5"/></g><path d="M8 32 L12 27 L16 32" stroke="#ff4a4a" stroke-width="2.2" fill="none"/>'),
@@ -113,8 +112,6 @@ Object.assign(SVG, {
   c3scentIcon: KRI('<path d="M20 4 Q31 18 30 25 A10 10 0 0 1 10 25 Q9 18 20 4Z" fill="#d8182a" stroke="#4a0408" stroke-width="2.2"/><path d="M14 22 Q20 16 26 22" stroke="#ffd0c0" stroke-width="2" fill="none"/><circle cx="16" cy="28" r="2" fill="#2a0404"/><circle cx="24" cy="28" r="2" fill="#2a0404"/>'),
   c3prizeIcon: KRI('<path d="M11 6 H29 V14 Q29 24 20 26 Q11 24 11 14Z" fill="#ffd24a" stroke="#7a5208" stroke-width="2"/><rect x="15" y="26" width="10" height="5" fill="#b8860b"/><rect x="11" y="31" width="18" height="5" rx="1" fill="#7a5208"/>'),
   c3openIcon: KRI('<g fill="none" stroke="#ff4a4a" stroke-width="2.4"><circle cx="20" cy="20" r="12"/><path d="M20 3 V10 M20 30 V37 M3 20 H10 M30 20 H37"/></g><path d="M20 15 L25 18 V22 Q25 26 20 28 Q15 26 15 22 V18Z" fill="#c8d8ee" stroke="#3a4a6a" stroke-width="1.4"/>'),
-  c3condIcon: KRI('<path d="M20 38 V14" stroke="#8a96a4" stroke-width="3.6"/><path d="M20 14 L13 4 M20 14 L27 4" stroke="#c8d0da" stroke-width="2.6"/><path d="M8 18 L4 26 H9 L6 33 L14 22 H9Z M32 18 L28 26 H33 L30 33 L38 22 H33Z" fill="#ffe14a" stroke="#4a3a04" stroke-width="1.2"/>'),
-  c3lordIcon: KRI('<path d="M5 18 L10 6 L16 14 L20 3 L24 14 L30 6 L35 18Z" fill="#ffd24a" stroke="#6a4a04" stroke-width="2"/><path d="M22 20 L14 31 H19 L16 38 L27 26 H21Z" fill="#ffe14a" stroke="#4a3a04" stroke-width="1.6"/>'),
   c3scrapIcon: KRI('<path d="M20 4 L34 10 V20 Q34 32 20 37 Q6 32 6 20 V10Z" fill="#8a96a4" stroke="#2a3038" stroke-width="2.2"/><path d="M12 16 L18 20 M22 26 L28 30 M24 12 L28 16" stroke="#3a424a" stroke-width="2.4"/>'),
   c3dcatchIcon: KRI('<circle cx="20" cy="15" r="11" fill="none" stroke="#c8a870" stroke-width="2.6"/><path d="M20 4 L28 20 L12 20Z M9 15 H31" stroke="#e0d8ff" stroke-width="1.4" fill="none"/><path d="M14 26 V36 M26 26 V36" stroke="#8a7aff" stroke-width="3"/>'),
   c3apexIcon: KRI('<ellipse cx="20" cy="24" rx="13" ry="10" fill="#2a8aa8" stroke="#0a2a3a" stroke-width="2"/><circle cx="15" cy="22" r="2" fill="#fff"/><circle cx="25" cy="22" r="2" fill="#fff"/><path d="M7 12 L12 4 L16 12 L20 2 L24 12 L28 4 L33 12" stroke="#ffd24a" stroke-width="2.4" fill="none"/>'),
@@ -124,7 +121,6 @@ Object.assign(SVG, {
   c3pushIcon: KRI('<ellipse cx="11" cy="20" rx="5" ry="10" fill="#100620" stroke="#b47cff" stroke-width="2"/><path d="M16 20 H33 M27 13 L34 20 L27 27" stroke="#e0c8ff" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'),
 });
 Object.assign(STATUS, {
-  c3static:{icon:'c3staticIcon', tip:n => `Static ${n}/5: at 5 Static it discharges – the enemy is Paralyzed and loses all Static (10 damage instead if it is CC immune).`},
   c3sigil:{icon:'c3sigilIcon', tip:n => `Sigil ${n}: detonates at the start of the Runebinder's next turn for ${n} damage (ignores Block).`},
   c3sealed:{icon:'c3sealedIcon', tip:n => `Sealed Veins: Poison can't be removed or reduced by enemy effects (${n} round${n > 1 ? 's' : ''} left).`},
   c3oath:{icon:'oathIcon', tip:(n, u) => { const w = u && u.kxOath && S.heroes[u.kxOath]; return `Guardian's Oath: ${n}% of the damage you take goes to ${w ? w.name : 'the Thornwarden'}. Enemies that hit you take ${w ? w.name + "'s" : 'their'} Thorns.`; }},
@@ -135,23 +131,17 @@ Object.assign(STATUS, {
   c3scent:{icon:'c3scentIcon', tip:n => `Scent of Blood (buff): your Attacks deal +${n} damage per hit against Bleeding enemies.`},
   c3prize:{icon:'c3prizeIcon', tip:n => `Prize Fighter (buff): whenever an Attack with your Counterstrike bonus kills an enemy, gain ${n} Gold.`},
   c3open:{icon:'c3openIcon', tip:n => `Open Season (buff): whenever a Back Attack card hits a Vulnerable enemy, gain ${n} Block (once per card).`},
-  c3cond:{icon:'c3condIcon', flag:true, tip:(n, u) => `Storm Conductor (buff): your Spark Arrows also apply ${c3fx(u, 'c3cond') ? 2 : 1} Static.`},
-  c3lord:{icon:'c3lordIcon', flag:true, tip:(n, u) => 'Stormlord (buff): +' + (c3fx(u, 'c3lord') ? 75 : 50) + '% damage against Paralyzed enemies. Chain Lightning gives 2 Spark Arrows.'},
   c3scrap:{icon:'c3scrapIcon', tip:n => `Scrap Armor (buff): whenever a created card vanishes, gain ${n} Block.`},
   c3dcatch:{icon:'c3dcatchIcon', tip:n => `Dreamcatcher (buff): whenever an enemy has a Nightmare, heal ALL heroes ${n} HP.`},
   c3apex:{icon:'c3apexIcon', flag:true, tip:(n, u) => 'Apex Predator (buff): while you have exactly 1 Servant, it attacks ' + (c3fx(u, 'c3apex') ? 'two more times' : 'one more time') + ' each turn.'},
   c3grove:{icon:'c3groveIcon', tip:n => `Sacred Grove: until the Druid's next turn, heroes below 50% HP take ${n}% less damage.`},
   c3guard:{icon:'c3guardIcon', tip:n => `Guardian of Sleep: enemies with Dream deal ${n}% less damage to this hero and gain Dream when they attack it.`},
 });
-Object.assign(STATUS_LABEL, {c3oath:"Guardian's Oath", c3static:'Static', c3sigil:'Sigil', c3sealed:'Sealed Veins', c3life:'Lifeline', c3rad:'Radiance', c3ovl:'Overflowing Light', c3wep:'Soul Weapon',
-  c3scent:'Scent of Blood', c3prize:'Prize Fighter', c3open:'Open Season', c3cond:'Storm Conductor', c3lord:'Stormlord', c3scrap:'Scrap Armor', c3dcatch:'Dreamcatcher', c3apex:'Apex Predator', c3grove:'Sacred Grove', c3guard:'Guardian of Sleep'});
+Object.assign(STATUS_LABEL, {c3oath:"Guardian's Oath", c3sigil:'Sigil', c3sealed:'Sealed Veins', c3life:'Lifeline', c3rad:'Radiance', c3ovl:'Overflowing Light', c3wep:'Soul Weapon',
+  c3scent:'Scent of Blood', c3prize:'Prize Fighter', c3open:'Open Season', c3scrap:'Scrap Armor', c3dcatch:'Dreamcatcher', c3apex:'Apex Predator', c3grove:'Sacred Grove', c3guard:'Guardian of Sleep'});
 ['c3sigil', 'c3sealed'].forEach(k => DEBUFF_SET.add(k));
-DEBUFF_SET.add('c3static'); if(!ENEMY_DEBUFFS.includes('c3static')) ENEMY_DEBUFFS.push('c3static');
-DBF_COL.c3static = '#ffe14a';
-DBF_FX.c3static = (u, c, d) => { AX.sparks(u, ['#ffe14a', '#fff6a0', '#7ae8ff'], 8, {dist:30, sz:3, shape:'glint', delay:d, dur:420}); AX.flash(u, '#ffe14a', {delay:d, b:1.2}); };
 GLOSS_STATUS.push(
   ['c3trapKwIcon', 'Trap', 'Is set on an enemy and stays there until that enemy attacks: it triggers right before the attack (any attack type). Different Traps on one enemy all trigger; the same Trap replaces itself. Trap damage counts as the owner\'s hit (Mark, Vulnerable, Greed, Might).'],
-  ['c3staticIcon', 'Static', 'Stacks on an enemy for the whole fight. At 5 Static it discharges: the enemy is Paralyzed and loses all Static. If it is CC immune at that moment, it takes 10 damage instead.'],
   ['c3pushIcon', 'Push', 'Swaps the target with the enemy directly behind it. Enemies with Taunt and bosses stay where they are.'],
   ['c3radIcon', 'Radiance', 'Stored from overhealing (Overflowing Light). The hero\'s next Attack deals that much more damage on its first hit, then Radiance is used up.'],
   ['c3sealedIcon', 'Sealed Veins', 'For a few rounds, Poison on enemies can\'t be removed or reduced by enemy effects. It still ticks down normally.'],
@@ -160,7 +150,7 @@ GLOSS_STATUS.push(
   ['c3sigilIcon', 'Sigil', 'A Sigil with a value lies on an enemy. At the start of the Runebinder\'s next turn it detonates for its value as damage (ignores Block). A second Sigil on the same enemy adds its value.'],
   ['c3wepIcon', 'Soul Weapon', 'A hero carries a weapon with charges: each Attack card deals extra damage on its first hit and uses a charge. A hero carries at most one weapon.'],
 );
-Object.assign(KW_TERMS, {'Trap':['Trap', 'Traps'], 'Static':['Static'], 'Push':['Push'], 'Radiance':['Radiance'], 'Sealed Veins':['Sealed Veins'], 'Pain Chain':['Pain Chain', 'Pain Chains', 'Chain'], 'Lifeline':['Lifeline'], 'Sigil':['Sigil', 'Sigils'], 'Soul Weapon':['Soul Weapon']});
+Object.assign(KW_TERMS, {'Trap':['Trap', 'Traps'], 'Push':['Push'], 'Radiance':['Radiance'], 'Sealed Veins':['Sealed Veins'], 'Pain Chain':['Pain Chain', 'Pain Chains', 'Chain'], 'Lifeline':['Lifeline'], 'Sigil':['Sigil', 'Sigils'], 'Soul Weapon':['Soul Weapon']});
 }
 /* ---------- Fallen: Darstellung unter dem Gegner (nebeneinander, ohne Überlappung) ---------- */
 function c3TrapRender(e, placed, fade){
@@ -186,8 +176,7 @@ function c3TrapFireFx(e, k){
   if(el){ el.classList.add('trig'); }
   try { AX.sparks(e, ['#ffd24a', '#fff', '#ff8a4a'], 10, {at:'feet', dy:-6, dir:-Math.PI / 2, spread:2.2, dist:34, sz:3, shape:'glint', dur:520}); AX.flash(e, '#ffd24a', {b:1.2}); AUDIO.sfx('hit', {hero:false, blocked:false}); } catch(x){}
 }
-/* ---------- Static, Siegel, Kette, Krähen, Portal ---------- */
-function c3StaticFx(e){ if(PREVIEW) return; AX.sparks(e, ['#ffe14a', '#fff6a0', '#7ae8ff'], 16, {dist:46, sz:4, shape:'glint', dur:600}); AX.ring(e, '#ffe14a', 70, {dur:420}); AX.flash(e, '#fff6a0', {b:1.6}); }
+/* ---------- Siegel, Kette, Krähen, Portal ---------- */
 function c3SigilFx(e){ if(PREVIEW) return; AX.icon(e, `<svg viewBox="-20 -20 40 40" width="44" height="44"><circle r="16" fill="none" stroke="#ff7a3a" stroke-width="2.4"/><circle r="11" fill="none" stroke="#ffd0a0" stroke-width="1.2" stroke-dasharray="3 2"/><path d="M0 -8 L7 5 H-7Z" fill="none" stroke="#ffd0a0" stroke-width="2"/></svg>`,
   [{transform:'scale(2) rotate(-90deg)', opacity:0}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.4}, {transform:'scale(1)', opacity:1, offset:.8}, {transform:'scale(.6)', opacity:0}], 900, {z:30}); }
 function c3SigilBoomFx(e){ if(PREVIEW) return; AX.ring(e, '#ff7a3a', 90, {dur:420}); AX.sparks(e, ['#ff7a3a', '#ffd0a0', '#fff'], 14, {dist:50, sz:4, dur:560}); AX.flash(e, '#ff7a3a', {b:1.5}); }

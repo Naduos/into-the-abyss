@@ -63,6 +63,17 @@ function botStep(specIdx){
           else { const nb = al.filter(e => !e.boss && below(e)).length, bb = al.some(e => e.boss && below(e)); if(!(nb >= 2 || bb || (nb >= 1 && inc >= h.hp))) continue; sc = 120 + 15 * nb; }
         }
         if(s.cost === 0) sc += 8;
+        if(h.spec === 'stormweaver' && s.ax && s.ax.c3 === 'sw'){                       // Stormweaver: Sparks im selben Zug verwerten, Zaehler-Karten vor den Sparks, Wolke aufbauen
+          const x = s.ax, cl = h.status.swCloud || 0, sp = h.hand.filter(q => q.key === 'sparkarrow').length;
+          if((x.swSC || x.swHQ) && sp > 0) sc = 120;
+          if(x.swAF) { if(sp < 2) continue; sc = 110; }
+          if(x.swSky && cl < 10) continue;
+          if(x.swCall && cl < 8) continue;
+          if(x.swSF && cl < 12) continue;
+          if(x.swCS && cl < 6) continue;
+          if(x.swSiphon && cl < x.swSiphon) continue;
+          if(x.swCF && cl < 4) sc = Math.min(sc, 30);
+        }
         if(c.key === 'sgchangemel' || c.key === 'sgcue') sc = 200;
         if(calmSc != null) sc = calmSc;
         if(sc > bestS){ bestS = sc; bestA = {t:'play', h:h.id, card:c.id, target, opt}; }

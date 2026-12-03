@@ -39,6 +39,6 @@ R("""snipergem: {name:'Sniper',         spec:'deadeye',      minTier:4, attackOn
   """snipergem: {name:'Deadeye',        spec:'deadeye',      minTier:4, attackOnly:true, color:'#c83a3a', adj:'Deadeye', fx:t => `+${t >= 5 ? 6 : 4} damage per hit against enemies with 20+ Marks`},""")
 # ---- neue Module ----
 _AD = '/home/claude/ev2/c30/'
-_js = '\n'.join(open(_AD + f).read() for f in ['archer_art.js', 'cover_fx.js', 'archer.js', 'archer_cards.js'])
+_js = '\n'.join(open(_AD + f).read() for f in ['archer_art.js', 'cover_fx.js', 'archer.js', 'archer_cards.js', 'storm_art.js', 'storm_fx.js', 'storm.js', 'storm_cards.js'])
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === ARCHER (03.12.) === */\n' + _js + '\n' + s[_scr.end(1):]

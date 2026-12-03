@@ -125,7 +125,6 @@ C3_RADIUS_NONE.add('ar_scoutahead');
 /* ---------- Startdecks ---------- */
 { const DECKS = {
     deadeye:['ar_loosearrow', 'ar_loosearrow', 'de_tagshot', 'de_steadyshot', 'de_finishing', 'de_spotglass', 'de_overwatch', 'de_lightfeet', 'ar_crouch', 'ar_crouch'],
-    stormweaver:['ar_loosearrow', 'ar_loosearrow', 'ar_loosearrow', 'ar_twinarrows', 'ar_heavydraw', 'ar_crouch', 'ar_crouch', 'ar_crouch', 'ar_leatherguard', 'ar_scoutahead'],
     rift:['ar_loosearrow', 'ar_loosearrow', 'ar_loosearrow', 'ar_twinarrows', 'ar_heavydraw', 'ar_crouch', 'ar_crouch', 'ar_crouch', 'ar_leatherguard', 'ar_scoutahead']};
   for(const id in DECKS){ const sp = SPECS.ranger.find(x => x.id === id), miss = DECKS[id].filter(k => !CARDS[k]); if(!sp || miss.length){ console.warn('archer: Startdeck', id, miss.join(',')); continue; } sp.starter = DECKS[id].slice(); } }
 /* ---------- Edelsteine: Deadeye (Hunter's Mark bleibt, snipergem wurde umgebaut: archer.py) ---------- */

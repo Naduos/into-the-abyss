@@ -5,7 +5,6 @@ const c3x = s => s && s.ax && s.ax.c3 ? C3H[s.ax.c3] : null;
 const c3Gold = (h, n, why) => { if(!h || !n) return; h.gold = (h.gold || 0) + n; if(!PREVIEW){ floatText(h, `+${n} Gold`, 'gold-f'); try { histGold(h, n); } catch(e){} updateCounters(); } };
 const c3Energy = (h, n) => { if(!h || h.dead || !n) return; h.manaTurn = (h.manaTurn || 0) + n; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); if(!PREVIEW){ floatText(h, `+${n} Energy`, 'blk'); updateUnit(h); } };
 const c3Live = () => CND_CTX && CND_CTX.live && CND_CTX.h ? CND_CTX.h : null;
-const c3Sparks = h => h ? (h.hand || []).filter(c => c.key === 'sparkarrow').length : 0;
 const c3Created = c => !!(c && c.tmp && c.by);
 const c3Owner = c => { try { return heroOfCard(c); } catch(e){ return null; } };
 /* ---------- Schaden des Besitzers außerhalb einer Karte (Falle, Siegel, Portal …): Might, Greed, Mark, Vulnerable wirken ---------- */
@@ -54,20 +53,9 @@ function c3AtkMod(e, v){
   for(const t of P){ const D = C3_TRAPS[t.k]; if(D && D.prev) v = D.prev(e, v, t); }
   return v;
 }
-/* ---------- Static (Stormweaver) ---------- */
-function c3StaticBurst(e){
-  if(e.dead) return;
-  delete e.status.c3static;
-  const immune = e.ccImmune || e.mindCD || e.frozen || e.mindStun;
-  if(!PREVIEW){ floatText(e, 'Static discharge!', 'crit-f'); try { c3StaticFx(e); } catch(x){} }
-  if(immune){ dealDamage(e, 10); if(!PREVIEW) retrigger(e.el, 'hit'); if(e.hp <= 0) killEnemy(e); }
-  else m2Paralyze(e);
-  if(!PREVIEW) updateUnit(e);
-}
 { const _as = applyStatus; applyStatus = function(u, key, n){
     const r = _as.apply(this, arguments);
     try {
-      if(key === 'c3static' && u && !u.hero && !u.dead && (u.status.c3static || 0) >= 5) c3StaticBurst(u);
       if(key === 'poison' && n > 0 && u && !u.hero && !u.dead && c3SealedOn()) { u.status.c3sealed = S.c3sealed.until - S.round + 1; if(!PREVIEW) updateUnit(u); }
     } catch(e){}
     return r; }; }
@@ -197,8 +185,6 @@ function c3CardWorth(c){ try { const s = stats(c); return s.dmg * s.hits + s.blo
       }
       if(x.retain && x.c3ret){ const n = c.c3retF === S.fight ? (c.c3ret || 0) : 0;   // Patient Light / Patient Hunter
         const add = Math.min(x.c3q, x.c3n * n); if(add){ if(x.c3ret === 'heal' && !s.wrathConv) s.heal += add; else { s.dmg += add; } } s.c3retN = n; }
-      if(x.c3 === 'quiver'){ const o = c3Owner(c); s.block += x.c3n * c3Sparks(o); }
-      if(x.c3 === 'fulldraw'){ const o = c3Owner(c); s.hits = Math.max(2, c3Sparks(o)); }
       if(inCombat() && c3Created(c) && S.c3heat && S.c3heat.r === S.round){   // Overheat
         const m = v => Math.round(v * (1 + S.c3heat.pct / 100));
         for(const k of UP_STATS) if(typeof s[k] === 'number' && s[k] > 0) s[k] = m(s[k]);
@@ -222,7 +208,6 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
     if(K.atk && d.type === 'attack'){
       if(h.status.c3rad){ K.c3rad = h.status.c3rad; delete h.status.c3rad; if(!PREVIEW) updateUnit(h); }
       if(h.status.c3wep > 0 && !d.punchCard){ K.c3wep = h.c3wepDmg || 4; h.status.c3wep--; if(!h.status.c3wep){ delete h.status.c3wep; delete h.c3wepDmg; } if(!PREVIEW) updateUnit(h); }
-      if(h.c3ball && c.key === 'sparkarrow') K.c3ball = h.c3ball;
     }
     if(H && H.pre) try { H.pre(h, c, s, d, target, recipient, K); } catch(e){ console.error(e); }
     return K; }; }
@@ -231,18 +216,15 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
       if(K.c3rad && !K.c3radUsed){ add += K.c3rad; K.c3radUsed = true; }
       if(K.c3wep && !K.c3wepUsed){ add += K.c3wep; K.c3wepUsed = true; }
       if(h.status.c3scent && (t.status.bleed || 0) > 0) add += h.status.c3scent;
-      if(K.c3ball) add += K.c3ball;
       const H = c3x(s); if(H && H.hit) add += H.hit(h, s, t, K) || 0;
       amount += add; }
     amount = _hit.call(this, h, s, t, K, amount);
-    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (c3fx(h, 'c3lord') ? 1.75 : 1.5));
     return amount; }; }
 { const _oh = krOnHit; krOnHit = function(h, s, t, K, dealt){
     const r = _oh.apply(this, arguments);
     try {
       if(!K.c3hits.includes(t)) K.c3hits.push(t);
       const H = c3x(s); if(H && H.onHit) H.onHit(h, s, t, K, dealt);
-      if(K.c3c && K.c3c.key === 'sparkarrow' && h.status.c3cond && !t.dead && t.hp > 0) applyStatus(t, 'c3static', c3fx(h, 'c3cond') ? 2 : 1);   // Storm Conductor
       if(h.status.c3open && s.atkType === 'back' && (t.status.vulnerable || 0) > 0 && !K.c3os){ K.c3os = true; gainBlock(h, h.status.c3open, true); }   // Open Season
       if(K.atk && dealt > 0) c3ChainPass(t, dealt, K.c3agony === t);   // Pain Chain
     } catch(e){ console.error(e); }
@@ -291,7 +273,7 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
 /* Zugende der Helden: „this turn“-Effekte enden */
 { const _te = plTeamTurnEnd; plTeamTurnEnd = function(){
     const r = _te.apply(this, arguments);
-    try { for(const h of heroList()){ delete h.c3day; delete h.c3ball; } } catch(e){}
+    try { for(const h of heroList()){ delete h.c3day; } } catch(e){}
     return r; }; }
 /* ---------- Schaden an Helden: Sacred Grove, Guardian of Sleep ---------- */
 { const _dr = m2DrPct; m2DrPct = function(t){
@@ -328,20 +310,6 @@ function c3AfterHit(e, h){
     const r = await _mp.apply(this, arguments);
     try { const x = s.ax || {}; if(x.c3 === 'sunrise'){ const q = recipient && (recipient.m2hot || [])[nh]; if(q) q.c3step = x.c3n; const q2 = tg && (tg.m2dot || [])[nd]; if(q2) q2.c3step = celWrathMul(h, x.c3n); } } catch(e){}
     return r; }; }
-/* ---------- Ball Lightning: alle Spark Arrows auf der Hand ausspielen ---------- */
-async function c3PlayAllSparks(h, bonus){
-  const snap = {tp:h.turnPlays || 0, lt:h.lastType, mo:h.status.momentum || 0};
-  h.c3ball = bonus; h.c3noRec = true; let n = 0; S.c3depth = (S.c3depth || 0) + 1;
-  try {
-    for(let g = 0; g < 20 && !h.dead && alive().length; g++){
-      const i = h.hand.findIndex(c => c.key === 'sparkarrow'); if(i < 0) break;
-      const st = stats(h.hand[i]); if(st.cost > h.energy) break;
-      await playCardInner(h, i, pick(alive())); n++;
-      if(S.phase !== 'hero') break;
-    }
-  } finally { S.c3depth--; delete h.c3ball; delete h.c3noRec; h.turnPlays = snap.tp; h.lastType = snap.lt; h.status.momentum = snap.mo; if(!snap.mo) delete h.status.momentum; if(!PREVIEW) updateUnit(h); }
-  return n;
-}
 /* ---------- Paradox: alle Angriffe dieses Zuges im nächsten Zug noch einmal (gratis, zufällige Ziele) ---------- */
 async function c3Replay(h, list){
   for(const o of list.slice(0, 12)){
@@ -359,14 +327,12 @@ async function c3Replay(h, list){
 { const _ks = krTurnStart; krTurnStart = function(h){
     const r = _ks.apply(this, arguments);
     try { if(h && !h.dead && h.status.avatarRage && h.hp > 0 && h.hp < h.maxHp * .25){ h.kxTurn = h.kxTurn || {};
-        if(!h.kxTurn.avatar){ h.kxTurn.avatar = 1; if(PREVIEW) heal(h, krAvHeal(h)); else setTimeout(() => { if(!h.dead){ floatText(h, 'Avatar of Rage', 'heal-f'); heal(h, krAvHeal(h)); } }, 420); } } } catch(e){}
+        if(!h.kxTurn.avatar){ h.kxTurn.avatar = 1; if(!PREVIEW) floatText(h, 'Avatar of Rage', 'heal-f'); heal(h, krAvHeal(h)); }   /* sofort: Timer = Koop-Desync beim Nachspielen */ } } catch(e){}
     return r; }; }
 /* 30.11.: Foil für Buff-Karten mit fester Zahl – echte Verbesserung statt nur geänderter Textzahl */
 function c3fx(u, key){ return !!(u && u.status && u.status[key] && u.c3fx && u.c3fx[key]); }
 const C3_FOILFX = {
   c3apex:[['it attacks one more time each turn', 'it attacks <b class="up">two more times</b> each turn']],
-  c3cond:[['also apply 1 ', 'also apply <b class="up">2</b> ']],
-  c3lord:[['deal 50% more damage', 'deal <b class="up">75%</b> more damage']],
   sgShowGo:[['Gain 1 ', 'Gain <b class="up">2</b> ']],
   sgSuperstar:[[', draw 1.', ', draw <b class="up">2</b>.']],
   sgLegends:[['survive with 1 HP', 'survive with <b class="up">10</b> HP']]};
@@ -743,7 +709,7 @@ try { STATUS.dream.tip = n => { const de = dreamEaterOn(), cap = dreamCap();
    Zahlen-Buffs: Werte addieren sich (Status-Zahl). Stufen-/Schalter-Buffs (BUFF_LEVEL_KEYS): beste Stufe zählt, die Wirkung
    wird mit der Summe der Kopien multipliziert (normale Kopie 1, Foil-Kopie 1,5). Sonderfälle siehe C3_STACK. */
 Object.assign(BUFF_LEVEL_KEYS, {sgPoly:'max', sgMagnum:'max', sgPlatinum:'max', sgGoat:'max', sgShowGo:'max', sgStagePres:'max', sgPrism:'max', sgSuperstar:'max',
-  c3cond:'max', c3lord:'max', c3apex:'max', koSplash:'max', koTricked:'max', heartabyss:'max', sgLegends:'max', sgChart:'max'});
+  c3apex:'max', koSplash:'max', koTricked:'max', heartabyss:'max', sgLegends:'max', sgChart:'max'});
 function c3Cps(u, k){ return u && u.status && u.status[k] ? Math.max(1, ((u.bcl && u.bcl[k]) || []).length || (u.bcopy && u.bcopy[k]) || 1) : 0; }   // Anzahl Kopien
 { const _ba = buffApply; buffApply = function(u, key, n, foil){
     const had = !!(u && u.status && u.status[key]);

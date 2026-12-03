@@ -72,6 +72,14 @@ const SWFX = (() => {
         s.connect(x); x.connect(g); g.connect(out); }
       { const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(52, t); o.frequency.exponentialRampToValueAtTime(33, t + len); const g = env(c, t + .01, .03, .12 + big * .05, len * .8); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .1); }
     },
+    ting(c, out, t){                                                   // Lightning Rod: kurzes metallisches "Ting" (Eisen trifft Boden) + leises Knistern
+      [[1180, .16, .22], [1770, .07, .16], [2650, .035, .1]].forEach(([f, v, d]) => { const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f; const g = env(c, t, .003, v, d); o.connect(g); g.connect(out); o.start(t); o.stop(t + d + .05); });
+      SND.tick(c, out, t + .05, .7);
+    },
+    brand(c, out, t){                                                  // Branded: Zischen (Eisen brennt ein) + dumpfes Donnergrollen
+      { const s = noise(c, t, .5), x = filt(c, 'highpass', 2400, .6), l = filt(c, 'lowpass', 6500), g = env(c, t, .05, .05, .32); s.connect(x); x.connect(l); l.connect(g); g.connect(out); }
+      { const s = noise(c, t + .06, .8), x = filt(c, 'lowpass', 170, 1.1), g = env(c, t + .06, .07, .15, .55); s.connect(x); x.connect(g); g.connect(out); }
+    },
     zap(c, out, t){                                                    // Blitz bildet den Pfeil: weiches Aufladen, mittlere Lage
       const o = c.createOscillator(); o.type = 'sawtooth'; o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(520, t + .22);
       const x = filt(c, 'lowpass', 1100, 2), g = env(c, t, .16, .16, .14); o.connect(x); x.connect(g); g.connect(out); o.start(t); o.stop(t + .45);
@@ -279,7 +287,7 @@ const SWFX = (() => {
   }
   function sparkForm(h, cards){ if(off() || !cards || !cards.length) return; ensureCss(); cards.forEach((c, i) => formOne(h, c, 30 + i * 140)); }
 
-  return {cloud, discharge, sparkForm, SND, log, CLOUDS};
+  return {cloud, discharge, sparkForm, play, SND, log, CLOUDS};
 })();
 
 /* Wolke folgt dem Status (h.status.swCloud) */

@@ -39,7 +39,6 @@ R("""const has = ENEMY_DEBUFFS.filter(k => w.status[k])""", """const has = ENEMY
 R("""    ['poison','burn','ice','weak','vulnerable'].forEach(k => delete e.status[k]);
     e.frozen = false;""", """    ['poison','burn','ice','weak','vulnerable'].forEach(k => { if(!(k === 'poison' && c3Sealed(e))) delete e.status[k]; });
     e.frozen = false;""")
-R("""if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', 1);""", """if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', h.status.c3lord ? 2 : 1);""")
 R("""const times = !now && h.status.mutation && sv.atk >= 20 ? 2 : 1;""", """const times = (!now && h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""")
 R("""const primary = s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""", """const primary = s.ax && s.ax.c3 === 'portal' ? (k % 2 === 0 ? AL[0] : AL[AL.length - 1]) : s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""")
 R("""        for(const t of group){
@@ -421,9 +420,6 @@ R("""    if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);""", 
 R("""  if(t.spec === 'popidol' && t.status.sgLegends && !t.sgLegUsed){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = t.status.sgLegends >= 2; delete t.status.sgLegends;""",
   """  if(t.spec === 'popidol' && t.status.sgLegends){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = c3LegUse(t);""")
 R("""const sgIdolMax = h => h.status && h.status.sgChart ? 30 : 20;""", """const sgIdolMax = h => h.status && h.status.sgChart ? 20 + 10 * c3Cps(h, 'sgChart') : 20;""")
-R("""applyStatus(t, 'c3static', c3fx(h, 'c3cond') ? 2 : 1);""", """applyStatus(t, 'c3static', (c3fx(h, 'c3cond') ? 2 : 1) * c3Cps(h, 'c3cond'));""")
-R("""addTempCard(h, 'sparkarrow', h.status.c3lord ? 2 : 1);""", """addTempCard(h, 'sparkarrow', 1 + c3Cps(h, 'c3lord'));""")
-R("""    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (c3fx(h, 'c3lord') ? 1.75 : 1.5));""", """    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (1 + (c3fx(h, 'c3lord') ? .75 : .5) * c3Cps(h, 'c3lord')));""")
 R("""(!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""", """(!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) * c3Cps(h, 'c3apex') : 0);""")
 R("""        if(half.has(t)) amount = Math.max(1, Math.round(amount * .5));""", """        if(half.has(t)) amount = Math.max(1, Math.round(amount * Math.min(1, .5 * c3Cps(h, 'koSplash'))));""")
 R("""  if(h.status.koDown) delete h.status.koDown;""", """  if(h.status.koDown){ h.status.koDown--; if(h.status.koDown <= 0) delete h.status.koDown; }""")
@@ -822,3 +818,8 @@ R("""h.gems.push(rn); if(!PREVIEW) floatText(h, '+1 Rune', 'gold-f'); updateCoun
 R("""ax:{goldPer:20, goldMax:10, loseGold:20}, up:{dmg:2, ax:{goldMax:2}}, upText:'8 damage, max +12'}""", """ax:{goldPer:20, goldAmt:2, goldMax:20, loseGold:20}, up:{dmg:2, ax:{goldMax:4}}, upText:'8 damage, max +24'}""")
 R("""L.push(`<b>+1</b> damage for every <b>${x.goldPer}</b> Gold you own""", """L.push(`<b${x.goldAmt > b('goldAmt') ? ' class="up"' : ''}>+${x.goldAmt || 1}</b> damage for every <b>${x.goldPer}</b> Gold you own""")
 R("""a += Math.min(x.goldMax || 99, Math.floor(g / x.goldPer));""", """a += Math.min(x.goldMax || 99, Math.floor(g / x.goldPer) * (x.goldAmt || 1));""")
+
+# 03.12.: Stormweaver-Umbau (ev2/c30/storm.js): Chain Lightning, Ziele (Rod/Branded), HUD-Zaehler
+R("""    if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', 1);   // Chain Lightning""", """    if(h.spec === 'stormweaver') swAfterPlay(h, c, s, d);   // Chain Lightning, Zaehler""")
+R("""? Array.from({length:hits}, () => pick(alive())) : null;   // Ziele vorher würfeln""", """? Array.from({length:hits}, () => swPick(c, alive())) : null;   // Ziele vorher würfeln""")
+R("""      if(u.spec === 'stormweaver'){ const n = (u.turnPlays || 0) % 3; html += `<div class="rh-spark" data-tip="Chain Lightning: ${n}/3 cards this turn – every 3rd card adds a Spark Arrow.">${SVG.spark.replace(/width="58" height="52"/, 'width="16" height="14"')}<b>${n}/3</b></div>`; }""", """      if(u.spec === 'stormweaver'){ html += swChainHud(u); }""")
