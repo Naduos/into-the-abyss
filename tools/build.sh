@@ -10,3 +10,4 @@ for i,b in enumerate(bl):
   if r.returncode: print('SYNTAX', i, r.stderr[:400])
 print('scripts', len(bl))
 P
+[ "${SMOKE:-1}" = "0" ] || python3 /home/claude/dev/tools/smoke.py /home/claude/src/game.html || exit 1
