@@ -119,7 +119,7 @@ const D = {
     swFoil:s => { s.buff = {...s.buff, fx:1}; }},
   sw_livinglightning:{name:'Living Lightning', rarity:'legendary', cost:3, type:'buff', buff:{key:'swLiving', n:1}, buffText:'Whenever you play 2 Spark Arrows, draw 1 card. Spark Arrows no longer fade.', up:{cost:-1}, upText:'Costs 2', c3kw:[kwS, 'Fading'],
     swFoil:s => { s.buff = {...s.buff, fx:1}; }},
-  sw_skyfall:{name:'Skyfall', rarity:'legendary', cost:3, type:'attack', aoe:true, dmg:6, exhaust:true, ...SW({swSF:1}), up:{dmg:3}, upText:'9 damage', c3kw:[kwC], c3txt:T('swSF')},
+  sw_skyfall:{name:'Skyfall', rarity:'legendary', cost:2, type:'attack', aoe:true, dmg:6, exhaust:true, ...SW({swSF:1}), up:{dmg:3}, upText:'9 damage', c3kw:[kwC], c3txt:T('swSF')},
   sw_lightningrider:{name:'Lightning Rider', rarity:'legendary', cost:1, type:'skill', selfOnly:true, exhaust:true, ...SW({swLR:1}), up:{cost:-1}, upText:'Costs 0', c3kw:[kwM, kwS, kwC], c3txt:T('swLR'),
     swFoil:s => { s.ax = {...s.ax, swLR:2}; }},
   sw_sharedsky:{name:'Shared Sky', rarity:'legendary', cost:3, type:'buff', buff:{key:'swShared', n:1}, buffText:'At the start of your turn, every hero adds 1 Spark Arrow to their hand.', up:{cost:-1}, upText:'Costs 2', c3kw:[kwS],
