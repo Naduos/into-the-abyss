@@ -8,7 +8,7 @@
 # 2) Die neuen Figuren (JS + CSS) kommen ans Ende des Hauptskripts, die Todesklänge (*_snd.py) in die hdeath-Tabelle.
 import re as _re
 _A4 = '/home/claude/ev2/art4/'
-_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial', 'deadeye', 'stormweaver', 'rift']
+_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial', 'deadeye', 'stormweaver', 'rift', 'druid']
 
 def _a4rm(old, new=''):
     global s
@@ -109,6 +109,10 @@ for _k in ['bow', 'wind', 'rift']:
     s = s[:_m.start()] + s[_m.end():]
 _a4rm('#playerSide .unit.player.dead[data-death="rift"] .sprite>svg{animation:dRift 1.4s ease-in forwards}\n')
 _a4line(r'^@keyframes dRift\{.*\n', '@keyframes dRift')
+
+# ---------- Druid (04.12.): altes Magier-Modell, Partikel (ART_ANIM.druid) und alter Blüten-Tod 'bloom' (Klang in fx4.py, Ruhe-Moment in idle.py gestrichen) ----------
+_a4cut('SPEC_ART.druid = `<svg width="150" height="176" viewBox="-13 -8 150 176">', '/* Energiekosten der Elementkarten', keep_end=True)
+_a4rm('#playerSide .unit.player.dead[data-death="bloom"] .sprite>svg{animation-duration:1.1s}\n')
 
 # ---------- neue Figuren ----------
 _js = open(_A4 + 'brawl_base.js').read() + '\n' + '\n'.join(open(_A4 + k + '.js').read() + ('\n' + open(_A4 + 'celestial_idle.js').read() if k == 'celestial' else '') for k in _A4_SPECS)

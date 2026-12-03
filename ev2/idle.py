@@ -18,29 +18,6 @@ const IDLE = {
     AX.icon(h, AXS.cross, [{transform:'scale(.2) rotate(-30deg)', opacity:0}, {transform:'scale(.2)', opacity:0, offset:.34}, {transform:'scale(.5) rotate(0deg)', opacity:1, offset:.44}, {transform:'scale(.46) rotate(8deg)', opacity:.9, offset:.72}, {transform:'scale(.3) rotate(20deg)', opacity:0}], D, {cls:'ax-g', c:'#ffd76a', dx:tx, dy:ty + 22, z:27, ease:'linear'});
     AX.sparks(h, ['#fff6d0', '#ffd76a'], 7, {dx:tx, dy:ty + 20, dir:Math.PI / 2, spread:2.4, dist:46, sz:4, shape:'glint', grav:30, delay:Math.round(D * .4), dur:1100});
     return null; },
-  druid(h){                                                           // Druide: die Knospe an seiner Ranke erblüht zur Blume und verliert die Blütenblätter wieder
-    const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); let dx = 50, dy = 18;
-    if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); dx = ((114.5 - vb.x) / vb.width - .5) * b.w; dy = ((98 - vb.y) / vb.height - .5) * b.h; }
-    const W = AX.put(h, '', {dx, dy, z:27}), T = 5200;
-    W.style.width = W.style.height = '0px';
-    const mk = (css) => { const e = document.createElement('i'); e.style.cssText = 'position:absolute;display:block;' + css; W.appendChild(e); return e; };
-    const bud = mk('left:-4px;top:-11px;width:8px;height:11px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:linear-gradient(#ff9ac4,#5ac85a 70%);transform-origin:50% 100%;box-shadow:0 0 4px rgba(255,170,210,.6)');
-    bud.animate([{transform:'scale(0)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.1, easing:'ease-out'}, {transform:'scale(1.15,1.25)', opacity:1, offset:.15}, {transform:'scale(.6)', opacity:0, offset:.2}, {transform:'scale(0)', opacity:0}], {duration:T, fill:'forwards'});
-    const P = 6, cols = ['#ffd6ea', '#ffb8d8', '#ffc8e2', '#ffaed2', '#ffd0e8', '#ffbcdc'];
-    for(let i = 0; i < P; i++){
-      const a = i * (360 / P) + 8, pe = mk(`left:-4.5px;top:-13px;width:9px;height:13px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:linear-gradient(#fff2f8,${cols[i]} 55%,#ff8ab8);transform-origin:50% 100%;box-shadow:0 0 3px rgba(255,150,200,.5)`);
-      const o0 = .14 + i * .012, fall = .52 + i * .045, sx = (i % 2 ? 1 : -1) * (14 + i * 4), dy2 = 70 + i * 9;
-      pe.animate([{transform:`rotate(${a}deg) scale(0)`, opacity:0}, {transform:`rotate(${a}deg) scale(0)`, opacity:0, offset:o0},
-                  {transform:`rotate(${a}deg) scale(1.08)`, opacity:1, offset:o0 + .1, easing:'ease-out'}, {transform:`rotate(${a}deg) scale(1)`, opacity:1, offset:fall},
-                  {transform:`translate(${sx * .4}px,${dy2 * .3}px) rotate(${a + 60}deg) scale(.95)`, opacity:1, offset:fall + .12},
-                  {transform:`translate(${-sx * .3}px,${dy2 * .65}px) rotate(${a + 140}deg) scale(.85)`, opacity:.8, offset:Math.min(.97, fall + .26)},
-                  {transform:`translate(${sx}px,${dy2}px) rotate(${a + 210}deg) scale(.7)`, opacity:0}], {duration:T, fill:'forwards', easing:'ease-in-out'});
-    }
-    const ctr = mk('left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:radial-gradient(#fff6b0,#ffc83a);box-shadow:0 0 5px #ffd76a');
-    ctr.animate([{transform:'scale(0)', opacity:0}, {transform:'scale(0)', opacity:0, offset:.16}, {transform:'scale(1.1)', opacity:1, offset:.26}, {transform:'scale(1)', opacity:1, offset:.75}, {transform:'scale(.4)', opacity:0, offset:.9}, {transform:'scale(0)', opacity:0}], {duration:T, fill:'forwards'});
-    AX.sparks(h, ['#fff2f8', '#ffd76a', '#ffb8d8'], 6, {dx, dy, dist:20, sz:3, shape:'glint', delay:Math.round(T * .2), dur:700});
-    setTimeout(() => W.remove(), T + 100);
-    return null; },
 };
 // Taktgeber: immer nur EIN Held auf einmal, gleichmäßig verteilt. Jeder Held kommt im Schnitt alle ~45 s dran;
 // der Abstand zwischen zwei Ruhe-Momenten ist daher ~45 s / Anzahl Helden (±35 %, mindestens 6 s). Dran ist, wer am längsten gewartet hat.

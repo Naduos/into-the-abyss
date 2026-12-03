@@ -45,7 +45,7 @@ rep(".m2spirit .m2flame{transform-origin:27px 44px;animation:m2ghost 1.4s ease-i
 @keyframes m2sin{0%{opacity:0;transform:scale(.75) translateY(6px)}}
 .m2spirit.m2out{animation:m2sout .5s ease-in forwards;pointer-events:none}
 @keyframes m2sout{to{opacity:0;transform:scale(.8) translateY(-8px)}}
-.m2mask{position:absolute;left:50%;top:29.5%;width:0;height:0;z-index:7;pointer-events:none}
+.m2mask{position:absolute;left:50%;top:30.5%;width:0;height:0;z-index:7;pointer-events:none}
 .m2mask svg{position:absolute;left:-25px;top:-27px;opacity:0;filter:drop-shadow(0 0 6px var(--fl)) drop-shadow(0 0 2px #fff);animation:m2maskIn 1.9s ease-in-out forwards!important;transform-origin:50% 50%!important}
 .m2mglow{position:absolute;left:-36px;top:-36px;width:72px;height:72px;border-radius:50%;background:radial-gradient(circle,var(--fl),transparent 68%);opacity:0;animation:m2glowIn 1.9s ease-in-out forwards}
 .m2mask i{position:absolute;left:var(--x);top:4px;width:var(--s);height:var(--s);border-radius:50%;background:var(--fl);box-shadow:0 0 6px var(--fl);opacity:0;animation:m2mote 1.3s ease-out var(--d) forwards}

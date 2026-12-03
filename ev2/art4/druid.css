@@ -1,0 +1,26 @@
+/* Druid: Dauer-Animationen (dezent) + Tod „a4bloom“ */
+.dr4-bob{animation:dr4Bob 3.6s ease-in-out infinite}
+@keyframes dr4Bob{0%,100%{transform:none}50%{transform:translateY(-1.2px)}}
+.dr4-oglow{transform-box:fill-box;transform-origin:50% 50%;animation:dr4Glow 2.2s ease-in-out infinite}
+@keyframes dr4Glow{0%,100%{opacity:.75}50%{opacity:1}}
+.dr4-tip{transform-box:view-box;transform-origin:100px 104px;animation:dr4Tip 2.8s ease-in-out infinite}
+@keyframes dr4Tip{0%,100%{transform:none}50%{transform:rotate(-6deg)}}
+.dr4-eyes{animation:dr4Eye 2.6s ease-in-out infinite}
+@keyframes dr4Eye{0%,100%{opacity:.75}50%{opacity:1}}
+#playerSide .unit.player.dead[data-death="a4bloom"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a4bloom"] :is(.dr4-bob,.dr4-tip){animation:none}
+#playerSide .unit.player.dead[data-death="a4bloom"] .dr4-body{transform-box:view-box;transform-origin:62px 156px;animation:dr4dShake .45s forwards}
+#playerSide .unit.player.dead[data-death="a4bloom"] .dr4-eyes{animation:dr4dOff .35s .1s forwards}
+#playerSide .unit.player.dead[data-death="a4bloom"] .dr4-oglow{animation:dr4dOff .6s .5s forwards}
+#playerSide .unit.player.dead[data-death="a4bloom"] .dr4-orb{animation:dr4dDim .8s .5s forwards}
+#playerSide .unit.player.dead[data-death="a4bloom"] :is(.dr4-hairB,.dr4-collar,.dr4-robe,.dr4-chest,.dr4-mantle,.dr4-armR,.dr4-armLb){transform-box:view-box;transform-origin:62px 157px;animation:dr4dSink 1.1s .4s ease-in forwards}
+#playerSide .unit.player.dead[data-death="a4bloom"] .dr4-staff{transform-box:view-box;transform-origin:33px 156px;animation:dr4dStaff .9s .5s forwards}
+#playerSide .unit.player.dead[data-death="a4bloom"] .dr4-head{transform-box:view-box;transform-origin:62px 52px;animation:dr4dHead 1s .35s forwards}
+#playerSide .unit.player.dead[data-death="a4bloom"] .a3-sh{animation:dr4dSh .8s .6s forwards}
+@keyframes dr4dShake{0%{transform:none}15%{transform:translateX(-1.2px)}30%{transform:translateX(1.2px)}45%{transform:translateX(-.8px)}60%,100%{transform:none}}
+@keyframes dr4dOff{to{opacity:0}}
+@keyframes dr4dDim{to{filter:saturate(.25) brightness(.55)}}
+@keyframes dr4dSink{0%{transform:none;opacity:1;filter:none}40%{transform:scaleY(.9) translateY(3px);opacity:1;filter:brightness(.7) sepia(.3)}100%{transform:scale(1.05,.2);opacity:0;filter:brightness(.4) sepia(.6) blur(1px)}}
+@keyframes dr4dStaff{0%{transform:none}60%{transform:rotate(-10deg)}80%{transform:rotate(-7deg)}100%{transform:rotate(-8deg)}}
+@keyframes dr4dHead{0%{transform:none;animation-timing-function:ease-out}20%{transform:translate(2px,-6px) rotate(-6deg);animation-timing-function:ease-in}78%{transform:translate(10px,86px) rotate(26deg) scale(.92);animation-timing-function:ease-out}88%{transform:translate(10.5px,82px) rotate(22deg) scale(.92);animation-timing-function:ease-in}100%{transform:translate(11px,86px) rotate(25deg) scale(.92);filter:brightness(.85)}}
+@keyframes dr4dSh{to{opacity:.15}}
