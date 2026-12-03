@@ -64,3 +64,6 @@ R("const anyGems = h.deck.some(c => c.gems.length),", "const anyGems = h.deck.so
 _js = '\n'.join(open(_RD + f).read() for f in ['rift_art.js', 'rift.js', 'rift_cards.js', 'runes2.js', 'rune_stones.js'])
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === RIFT ARCHITECT (03.12.) === */\n' + _js + '\n' + s[_scr.end(1):]
+
+# Rune einsetzen: Gems, die mit der Rune keine Wirkung haetten, gehen in den Beutel zurueck (Reducer, koop-sicher)
+R("      if(g.rune) c.rune = g; else c.gems.push(g);\n      h.gems = h.gems.filter(x => x !== g); return;", "      if(g.rune) c.rune = g; else c.gems.push(g);\n      h.gems = h.gems.filter(x => x !== g);\n      if(g.rune && typeof rfEjectGems === 'function'){ try { rfEjectGems(h, c); } catch(e){ console.error(e); } }\n      return;")

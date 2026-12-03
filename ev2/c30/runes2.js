@@ -104,7 +104,6 @@ const RUNE_FX = {
     fits(D){
       if(D.power) return 'Not on Power cards';
       if(!D.dmg) return 'No damage on this card';
-      if(D.atkGems) return 'Attack gems on this card';
       if(D.hitFx || D.s.pull) return 'Shelter would remove effects';
       return '';
     },
@@ -170,17 +169,47 @@ const RUNE_FX = {
 };
 /* Zielwechsel beidseitig: Gem "nur Self" (Mercy Gate) gegen Runen, die das Ziel aendern; Shelter gegen Angriffs-Edelsteine */
 const RF_RETARGET = new Set(['rn_wide', 'rn_focus', 'rn_shelter', 'rn_mend']);
-function rfFits(c, key, extraGem){
+/* Eignung der Rune "im Prinzip" (ohne Gems) und je Gem die Frage, ob er nach der Rune noch wirkt. Gems mit uebertragbarem Wert (Damage -> Block bei Shelter, Protection -> Heilung bei Mending) wirken umgewandelt. */
+function rfFitsBase(c, key){
   const rk = (RUNE_TYPES[key] || {}).key; if(!rk) return 'Unknown Rune';
-  const c2 = extraGem ? {...c, gems:[...(c.gems || []), extraGem]} : c;
+  const c2 = {...c, gems:[]};
   const D = rfDesc(c2);
   if(!D.play) return 'No Rune slot';
   const r = RUNE_FX[rk].fits(D); if(r) return r;
-  /* "Eignung ohne sichtbare Aenderung": Probe */
   const probe = rfApplyTo(rfPlain(c2), c2, rk, D);
   if(rfSame(rfPlain(c2), probe)) return 'No effect on this card';
-  if(RF_RETARGET.has(rk) && D.selfGem && probe.rfTgt) return 'Only on Self cards';
   return '';
+}
+const rfSig = s => { const o = {}; for(const k of Object.keys(s)){ if(k === 'gemX2' || k === '_gemD' || k === '_gemDD') continue; const v = s[k]; if(typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string') o[k] = v; else if(k === 'ax' && v) for(const a of Object.keys(v)) if(typeof v[a] !== 'object') o['ax.' + a] = v[a]; } return JSON.stringify(o); };
+function rfGemWhy(c, key, g){                 // '' = Gem wirkt auch mit der Rune, sonst Grund
+  const rk = (RUNE_TYPES[key] || {}).key; if(!rk || !g || g.rune) return '';
+  const rn = {id:-1, rune:true, type:rk, tier:3}, gl = (c.gems || []), all = gl.includes(g) ? gl : [...gl, g];
+  const T = GEM_TYPES[g.type] || {};
+  if(rk === 'rn_twin' && g.type === 'runegem') return 'Can\'t be twinned';
+  try {
+    const A = {...c, gems:all, rune:rn}, B = {...c, gems:all.filter(x => x !== g), rune:rn}, sA = stats(A);
+    if(g.type === 'radius' && typeof c3RadiusWhy === 'function' && c3RadiusWhy(B)) return `No effect with ${(RUNE_TYPES[rk] || {}).name}`;     // Radius: gleiche Regel wie beim Sockeln (z. B. Breadth macht ALL)
+    if(RF_RETARGET.has(rk) && T.rfSelfOnly && sA.rfTgt) return 'Only on Self cards';
+    if(T.attackOnly && !(sA.dmg > 0 || sA.dmgMax > 0)){ const sN = stats({...c, gems:all, rune:null}); if(sN.dmg > 0 || sN.dmgMax > 0) return `No effect with ${(RUNE_TYPES[rk] || {}).name}`; }                 // Angriffs-Gem, dessen Schaden durch die Rune wegfaellt
+    { const Dg = rfDesc({...c, gems:[g], rune:null}), r0 = RUNE_FX[rk].fits(Dg); if(r0) return r0; }                               // Gem verhindert die Rune-Wirkung (z. B. Radius macht "Splash", Breadth braucht Einzelziel)
+    if(rfSig(sA) === rfSig(stats(B)) && cardDesc(A) === cardDesc(B)) return `No effect with ${(RUNE_TYPES[rk] || {}).name}`;
+  } catch(e){ console.error(e); }
+  return '';
+}
+function rfFits(c, key, extraGem){            // Prinzip + alle Gems (auch ein neuer Gem): fuer Gem-Sockel auf Karten mit Rune und fuer temporaere Runen (Chalk)
+  const r = rfFitsBase(c, key); if(r) return r;
+  const list = [...(c.gems || []), ...(extraGem ? [extraGem] : [])], c2 = extraGem ? {...c, gems:list} : c;
+  for(const g of list){ const w = rfGemWhy(c2, key, g); if(w) return w; }
+  return '';
+}
+const rfEjectList = (c, key) => (c.gems || []).filter(g => rfGemWhy(c, key, g));
+function rfEjectGems(h, c){                   // beim Einsetzen: Gems ohne Wirkung zurueck in den Beutel (deterministisch, im Reducer)
+  const k = rfRuneKey(c.rune); if(!k) return [];
+  const out = rfEjectList({...c, rune:null}, k); if(!out.length) return out;
+  c.gems = c.gems.filter(g => !out.includes(g)); out.forEach(g => h.gems.push(g));
+  try { const nm = (CARDS[c.key] || {}).name || c.key; out.forEach(g => toast(`${(GEM_TYPES[g.type] || {}).name} Gem popped out of ${nm} (no effect with ${RUNE_TYPES[k].name}) and went back into the bag`)); } catch(e){}
+  try { if(!PREVIEW && typeof RUNEFX !== 'undefined'){ const el = document.querySelector(`.card[data-cid="${c.id}"]`) || document.querySelector(`[data-cid="${c.id}"] .card`); if(el){ RUNEFX.socket && RUNEFX.socket(el, k); out.forEach(g => RUNEFX.ejectGem && RUNEFX.ejectGem(el, g.type, null)); } } } catch(e){}
+  return out;
 }
 function rfApplyTo(s0, c, rk, D){ const s = {...s0, ax:s0.ax ? {...s0.ax} : s0.ax}; RUNE_FX[rk].apply(s, c, D || rfDesc(c)); return s; }
 const RF_CMP = ['dmg', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll', 'weak', 'vuln', 'mark', 'weakAll', 'vulnAll', 'markAll', 'poison', 'burn', 'ice', 'cost', 'repeats', 'aoe', 'random', 'rfSpend', 'rfTgt', 'pull'];
@@ -227,7 +256,7 @@ function rfRuneCheck(c, g){
   const o = heroOfCard(c);
   if(!o || o.spec !== 'rift' || !rfHasSlot(c)) return 'No Rune slot';
   if(c.rune) return 'Rune slot full';
-  return rfFits(c, g.type);
+  return rfFitsBase(c, g.type);
 }
 { const _cs = canSocket; canSocket = function(c, g){
     if(g && g.rune) return rfRuneCheck(c, g);
@@ -313,4 +342,25 @@ const rfPlusTip = (c, lines) => { const T = RUNE_TYPES[c.rune.type] || {}, txt =
         el.appendChild(b); el.dataset.rfplus = '1'; shrink(20);
       } catch(e){ console.error(e); } };
       requestAnimationFrame(() => requestAnimationFrame(() => fit(0))); } } catch(e){}
+    return el; }; }
+
+/* Beim Einsetzen: Gems ohne Wirkung gehen zurueck in den Beutel (Bestaetigung nennt sie vorher) */
+{ const _ask = askSocket; askSocket = function(h, c, g){
+    try { if(g && g.rune){ const ej = rfEjectList(c, g.type);
+      if(ej.length){ const nm = ej.map(x => (GEM_TYPES[x.type] || {}).name).join(', ');
+        return openConfirm('Socket this Rune?', `${RUNE_TYPES[g.type].name}: ${RUNE_TYPES[g.type].fx} Runes can only be taken out at a Campfire.<br><b>${nm} Gem would have no effect and goes back into the bag.</b>`, 'Socket', makeCard(c), makeCard({...c, gems:c.gems.filter(x => !ej.includes(x)), rune:g}),
+          () => { gxHintDone(); dispatch({t:'socket', h:h.id, card:c.id, gem:g.id}); gxAfter(); }); } } } catch(e){ console.error(e); }
+    return _ask.apply(this, arguments); }; }
+
+/* Gem-Tooltip auf Karten mit Rune: nennt die umgewandelte Wirkung (Damage-Gem -> Block, Protection-Gem -> Heilung, Breadth/Focus -> Staerke) */
+const RF_GEM_NOTE = {
+  rn_shelter:{damage:'Rune of Shelter: this Damage becomes Block', glorygem:'Rune of Shelter: the Damage part becomes Block'},
+  rn_mend:{protection:'Rune of Mending: this Block becomes healing (50%)', linkgem:'Rune of Mending: this Block becomes healing (50%)', glorygem:'Rune of Mending: the Block part becomes healing (50%)'},
+  rn_wide:{damage:'Rune of Breadth: applies to ALL at 60%', protection:'Rune of Breadth: applies to ALL heroes at 60%'},
+  rn_focus:{damage:'Rune of Focus: applies to one target at 175%', protection:'Rune of Focus: applies to one hero at 175%'},
+};
+{ const _mc2 = makeCard; makeCard = function(c){
+    const el = _mc2.apply(this, arguments);
+    try { const k = c && c.rune && rfRuneKey(c.rune), tab = k && RF_GEM_NOTE[k];
+      if(tab && c.gems && c.gems.length){ const soc = el.querySelectorAll('.socket.full'); c.gems.forEach((g, i) => { const n = tab[g.type]; if(n && soc[i]) soc[i].title = (soc[i].title || '') + ` (${n})`; }); } } catch(e){}
     return el; }; }
