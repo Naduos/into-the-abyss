@@ -1,0 +1,11 @@
+/* Deadeye (ENTWURF): Atmen; Tod „a4leaf“ – Laser erlischt, Körper wird Schatten und zerfällt zu Laub, Bogen und Monokel fallen */
+.de4-up{transform-box:view-box;transform-origin:62px 140px;animation:de4Br 3.4s ease-in-out infinite}
+@keyframes de4Br{0%,100%{transform:none}50%{transform:translateY(-.6px)}}
+#playerSide .unit.player.dead[data-death="a4leaf"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a4leaf"] .deathprop{animation:none}
+#playerSide .unit.player.dead[data-death="a4leaf"] .de4-laser{animation:a3Off .01s .02s forwards}
+#playerSide .unit.player.dead[data-death="a4leaf"] .de4-mono{animation:a3Off .01s .5s forwards}
+#playerSide .unit.player.dead[data-death="a4leaf"] :is(.de4-bow,.de4-str,.de4-arrow){animation:a3Off .01s .62s forwards}
+#playerSide .unit.player.dead[data-death="a4leaf"] :is(.de4-body,.de4-quiv){transform-box:view-box;transform-origin:62px 156px;animation:de4Shade 1.7s forwards}
+#playerSide .unit.player.dead[data-death="a4leaf"] .a3-sh{animation:a3Off .5s 1.1s forwards}
+@keyframes de4Shade{0%{filter:none;opacity:1;transform:none}10%{transform:translateX(-1px)}22%{filter:brightness(.45) saturate(.5);transform:translateY(1px)}40%{filter:brightness(.08) saturate(0);opacity:1;transform:translateY(1px) scaleY(.99)}100%{filter:brightness(0) blur(1.6px);opacity:0;transform:translateY(8px) scale(1.04,.86)}}

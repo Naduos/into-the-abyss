@@ -1,0 +1,14 @@
+/* Stormweaver (ENTWURF): Atmen, Umhang weht; Tod „a4storm“ – Entladung, Körper verweht nach links, Umhang reißt los, Bogen fällt */
+.sw4-up{transform-box:view-box;transform-origin:62px 140px;animation:sw4Br 3.2s ease-in-out infinite}
+.sw4-cape{transform-box:view-box;transform-origin:62px 76px;animation:sw4Cape 3s ease-in-out infinite}
+@keyframes sw4Br{0%,100%{transform:none}50%{transform:translateY(-.7px)}}
+@keyframes sw4Cape{0%,100%{transform:none}30%{transform:skewX(3deg) scaleX(1.02)}65%{transform:skewX(-1deg)}}
+#playerSide .unit.player.dead[data-death="a4storm"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a4storm"] .deathprop{animation:none}
+#playerSide .unit.player.dead[data-death="a4storm"] :is(.sw4-body,.sw4-quiv){transform-box:view-box;transform-origin:62px 120px;animation:sw4Zap 1.5s forwards}
+#playerSide .unit.player.dead[data-death="a4storm"] .sw4-bodyR{animation-duration:.6s}
+#playerSide .unit.player.dead[data-death="a4storm"] .sw4-cape{animation:sw4CapeOff 1.5s .35s cubic-bezier(.3,.1,.6,1) forwards}
+#playerSide .unit.player.dead[data-death="a4storm"] .sw4-bow{animation:a3Off .01s .55s forwards}
+#playerSide .unit.player.dead[data-death="a4storm"] .a3-sh{animation:a3Off .6s 1s forwards}
+@keyframes sw4Zap{0%{filter:none;opacity:1;transform:none}6%{filter:brightness(2) saturate(.4)}12%{filter:brightness(1.05)}18%{filter:brightness(1.8) saturate(.5)}26%{filter:brightness(1.1)}38%{filter:brightness(1.7) saturate(.5);opacity:1;transform:translateX(-1px)}100%{filter:brightness(2.2) saturate(.3) blur(1.6px);opacity:0;transform:translate(-10px,-3px) scaleX(.9)}}
+@keyframes sw4CapeOff{0%{transform:none;opacity:1}30%{transform:translate(-6px,-4px) skewX(8deg) rotate(-4deg);opacity:1}100%{transform:translate(-40px,-22px) rotate(-18deg) scale(.6,.4);opacity:0}}
