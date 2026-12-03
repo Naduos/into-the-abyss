@@ -800,7 +800,7 @@ R("""(u.hero ? !!et : !!tauntHero())""", """(u.hero ? !!et : !!tauntHero() && !c
 R("""const KX = krPre(h, c, s, d, target, recipient);""", """const KX = krPre(h, c, s, d, target, recipient); await thRollPhase(h, c, s, d, KX, recipient);""")
 R("""const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm');""", """const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm' || (s.ax && (s.ax.thRoll || s.ax.c3 === 'thAllIn')));""")
 # Acolyte: Whisper-Karten bleiben am Zugende auf der Hand
-R("""const isRetain = c => !c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain); } catch(e){ return false; } })();""", """const isRetain = c => !c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain) || acHasWh(c); } catch(e){ return false; } })();""")
+R("""const isRetain = c => !c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain); } catch(e){ return false; } })();""", """const isRetain = c => (typeof swKeepSpark === 'function' && swKeepSpark(c)) || (!c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain) || acHasWh(c); } catch(e){ return false; } })());""")
 # Kartentexte kuerzen (Textfeld-Ueberlauf 02.12.)
 exec(open('/home/claude/ev2/ovtext.py').read())
 R("""    const rr = ['rare', 'rare', 'rare', 'epic', 'legendary'][Math.floor(rng() * 5)];

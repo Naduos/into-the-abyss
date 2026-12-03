@@ -39,7 +39,7 @@ const SWL = {
   swGF:(s, x, b, V) => cnd(cndOn('swMom', 2), `Spend 2 Momentum: +${V('swGF')} damage.`),
   swHV:() => cnd(cndOn('swMom', 3), 'Spend 3 Momentum: add 3 Spark Arrows to your hand.'),
   swRT:(s, x, b, V) => cnd(cndOn('swMom', 1), `Spend all Momentum: gain ${V('swRT')} Thundercloud per Momentum.`),
-  swLR:(s, x, b, V) => cnd(cndOn('swMom', 1), `Spend all Momentum: add 1 Spark Arrow to your hand and gain ${V('swLR')} Thundercloud per Momentum.`),
+  swLR:(s, x, b, V) => cnd(cndOn('swMom', 1), `Spend all Momentum: add 1 Spark Arrow and gain ${V('swLR')} Thundercloud per Momentum.`),
   swLC:(s, x) => cnd(cndOn('swSpark', 2), `If you played 2+ Spark Arrows this turn: gain ${x.swLC} Energy.`),
   swSiphon:(s, x, b, V) => cnd(cndOn('swCloud', x.swSiphon), `Spend ${V('swSiphon')} Thundercloud: gain 1 Energy and draw ${V('swSiphonD')} ${swPl(x.swSiphonD, 'card')}.`),
 };
@@ -132,8 +132,8 @@ const D = {
 Object.assign(C3_FOILFX, {
   swEndless:[['every 2nd card.', 'every 2nd card. <b class="up">Your Spark Arrows deal +1 damage.</b>']],
   swPerfect:[['keeps half.', 'keeps <b class="up">75%</b>.']],
-  swLiving:[['no longer fade.', 'no longer fade. <b class="up">Each also gives 1 Thundercloud.</b>']],
-  swShared:[['to their hand.', 'to their hand. <b class="up">You get 1 more.</b>']],
+  swLiving:[['no longer fade.', 'no longer fade. <b class="up">Each Spark Arrow you play also gives 1 Thundercloud.</b>']],
+  swShared:[['to their hand.', 'to their hand. <b class="up">You get 1 more Spark Arrow.</b>']],
 });
 c3Add(D, 'ranger', 'stormweaver');
 /* Foil-Sonderfaelle: Standard-Foil laufen lassen, dann Kosten/Zugriffe zuruecknehmen und die Tabelle (md) anwenden */

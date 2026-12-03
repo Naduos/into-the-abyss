@@ -214,7 +214,7 @@ const SWFX = (() => {
     const fl = typeof OPT !== 'undefined' && OPT.flash != null ? Math.max(0, Math.min(1, +OPT.flash)) : 1;
     if(fl && N >= 6){ const f = document.createElement('div'); f.style.cssText = `position:fixed;inset:0;pointer-events:none;z-index:9996;background:radial-gradient(ellipse at ${cx}px ${cy}px,rgba(255,250,215,.5),rgba(255,250,215,0) 60%)`; document.body.appendChild(f);
       f.animate([{opacity:0}, {opacity:.55 * fl, offset:.25}, {opacity:0}], {duration:T(260)}); setTimeout(() => f.remove(), T(280)); }
-    const W = Math.min(640, 70 + N * 42), step = W / N, t0 = 70, svg = layer(T(t0 + W + 400));
+    const W = Math.min(360, 70 + N * 42), step = W / N, t0 = 70, svg = layer(T(t0 + W + 400));
     const ticks = Math.min(N, 8);
     for(let k = 0; k < ticks; k++) play('tick', T(t0 + (k + .5) * W / ticks), .6 + Math.random() * .4);
     await new Promise(res => {
@@ -223,7 +223,7 @@ const SWFX = (() => {
         const due = Math.min(N, Math.floor((performance.now() - start) / T(step)) + 1);
         while(i < due){
           const idx = i++, t = pick(idx); if(!t){ continue; }
-          const p = aim(t); if(!p){ hit(t, idx); continue; }
+          const p = aim(t); if(!p || (N > 24 && idx % Math.ceil(N / 24) && idx !== N - 1)){ hit(t, idx); continue; }   // ab 25 Blitzen nur ~24 gezeichnet (Schaden zaehlt trotzdem alle)
           const sx = cx + R(-cw / 2, cw / 2), sy = cy + R(-4, 4), L = Math.hypot(p[0] - sx, p[1] - sy);
           const pts = jag(sx, sy, p[0], p[1], Math.max(5, Math.round(L / 34)), Math.min(26, 10 + L / 30));
           const w = N > 20 ? .8 : 1, g = boltPath(svg, pts, w);

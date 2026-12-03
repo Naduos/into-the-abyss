@@ -77,6 +77,9 @@ const swIs = h => !!(h && h.spec === 'stormweaver');
 const swCloud = h => (h && h.status && h.status.swCloud) || 0;
 const swT = h => h.swT || (h.swT = {cards:0, atk:0, sb:0, sparks:0});
 const swLive = () => { const h = c3Live(); return swIs(h) ? h : null; };
+/* Prismatic Nimbus (Regel 13b): Karte mit Prismatic-Nimbus im Stammdeck = Kampfstart +3 Thundercloud, je Kopie, max 3 Kopien (nicht fluechtig) */
+function swPrismN(h){ return Math.min(3, (h.deck || []).filter(c => (c.gems || []).some(g => g && !g.rune && g.type === 'nimbusgem' && g.tier >= 6 && !g.fleeting)).length); }
+function swKeepSpark(c){ return !!(c && c.key === 'sparkarrow' && heroList().some(x => x.status && x.status.swLiving && x.hand && x.hand.includes(c))); }
 const swSparksIn = h => h ? (h.hand || []).filter(c => c.key === 'sparkarrow').length : 0;
 const swFree = h => Math.max(0, MAX_HAND - h.hand.length);
 const swNeed = h => h && h.status && h.status.swEndless ? 2 : 3;
@@ -160,7 +163,7 @@ function swChainHud(u){
 { const _ks = krTurnStart; krTurnStart = function(h){
     const r = _ks.apply(this, arguments);
     try { if(h && !h.dead){
-        if(swIs(h)){ h.swT = {cards:0, atk:0, sb:0, sparks:0}; h.swN = 0; h.swPend = 0; delete h.swAF; if(S.round === 1) h.swLivN = 0; delete h.status.swSuper; delete h.status.swLinger; }
+        if(swIs(h)){ h.swT = {cards:0, atk:0, sb:0, sparks:0}; h.swN = 0; h.swPend = 0; delete h.swAF; if(S.round === 1){ h.swLivN = 0; const pn = swPrismN(h); if(pn) swCloudAdd(h, 3 * pn); } delete h.status.swSuper; delete h.status.swLinger; }
         if(h.status.swEye) delete h.status.swEye;
         if(!PREVIEW) updateUnit(h); } } catch(e){ console.error(e); }
     return r; }; }
@@ -275,8 +278,11 @@ const SWH = {
     if((x.swRT || x.swLR) && mom > 0){ s.swMomSpent = mom; swSpendMom(h, mom); }   // Rolling Thunder / Lightning Rider: alles ausgeben
   },
   onHit(h, s, t, K){ const x = s.ax; if(x.swCH) K.swCH = (K.swCH || 0) + x.swCH; },                                        // Downdraft: Wolke je Treffer
-  async post(h, c, s, d, K){
-    const x = s.ax, T = swT(h), cl0 = swCloud(h), tg = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : null;
+  async post(h, c, s, d, K){                                                  // Thousand Cuts: alle Wirkungen wiederholen sich (s.repeats), Ausgaben (Momentum) geschahen schon in pre0
+    for(let rr = 0, m = Math.max(1, s.repeats || 1); rr < m && !h.dead; rr++) await SWH.postOnce(h, c, s, d, K);
+  },
+  async postOnce(h, c, s, d, K){
+    const x = s.ax, T = swT(h), tg = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : null;
     let add = (x.swCl || 0) + (x.gemNimbus || 0);
     if(x.swCH && K.swCH) add += K.swCH;
     if(x.swCB) add += x.swCB * K.c3hits.length;                                    // Cloudburst
@@ -291,7 +297,7 @@ const SWH = {
     if(s.swHV) swGive(h, 3);                                                       // Hurricane Volley
     if(x.swLR && s.swMomSpent) swGive(h, 1);                                       // Lightning Rider
     if(x.swLC && T.sparks >= 2) c3Energy(h, x.swLC);                               // Live Current
-    if(x.swSiphon && cl0 >= x.swSiphon){ swCloudSet(h, cl0 - x.swSiphon); c3Energy(h, 1); drawCards(h, x.swSiphonD || 1); }   // Siphon Storm
+    if(x.swSiphon && swCloud(h) >= x.swSiphon){ swCloudSet(h, swCloud(h) - x.swSiphon); c3Energy(h, 1); drawCards(h, x.swSiphonD || 1); }   // Siphon Storm
     if(x.swSuper) applyStatus(h, 'swSuper', x.swSuper);                            // Supercharge
     if(x.swLinger) applyStatus(h, 'swLinger', 1);                                  // Lingering Clouds
     if(x.swEye) applyStatus(h, 'swEye', x.swEye);                                  // Eye of the Hurricane
@@ -322,10 +328,13 @@ try { if(!PRISM_TYPES.includes('nimbusgem')) PRISM_TYPES.push('nimbusgem'); GEM_
       const n = c.gems.filter(g => g.type === 'nimbusgem').reduce((a, g) => a + (g.tier - 1) * (g.fleeting ? FLEET_MULT : 1), 0);
       if(n) s.ax = {...(s.ax || {}), gemNimbus:((s.ax || {}).gemNimbus || 0) + n, c3:(s.ax && s.ax.c3) || 'sw'}; } } catch(e){}
     return s; }; }
-{ const _gf = gemFx; gemFx = function(g){ const r = _gf.apply(this, arguments); return g && !g.rune && g.type === 'nimbusgem' && typeof r === 'string' && g.fleeting ? `You gain +${(g.tier - 1) * FLEET_MULT} Thundercloud, card gains Vanish` : r; }; }
+{ const _gf = gemFx; gemFx = function(g){ const r = _gf.apply(this, arguments); return g && !g.rune && g.type === 'nimbusgem' && typeof r === 'string' && g.fleeting ? `You gain +${(g.tier - 1) * FLEET_MULT} Thundercloud, card gains Vanish` : (g && !g.rune && g.type === 'nimbusgem' && g.tier >= 6 && typeof r === 'string' ? r + '. Prismatic: while the card is in your deck, fight start: gain 3 Thundercloud (+3 per copy, max 9)' : r); }; }
 
 /* ---------- Passiv-Text und Symbol ---------- */
 { const sp = SPECS.ranger.find(x => x.id === 'stormweaver'), mom = sp.passive.slice(sp.passive.indexOf('<br>'));
   sp.desc = 'Spark Arrows and a growing Thundercloud. Long turns create Spark Arrows, Skills and Blocks gather the cloud that strikes at the end of the turn.';
   sp.passive = 'Every 3rd card the Stormweaver plays in a turn adds a Spark Arrow to his hand (Spark Arrows don\'t count). If his hand is full, it appears as soon as there is room.' + mom; }
 SPEC_PASSIVE_ICON.stormweaver = 'swChainIcon';
+
+/* Supercharge: Text "Spark Arrows deal +N damage" ist kein eigener Schaden der Karte -> keine Schadens-/Status-Edelsteine (Regel 13: kein Edelstein ohne Wirkung) */
+try { C3_ATKGEM_NONE.add('sw_supercharge'); C3_NOT_DIRECT.add('sw_supercharge'); } catch(e){ console.warn('storm: C3_ATKGEM_NONE', e); }
