@@ -20,7 +20,7 @@ const SWFX = (() => {
   /* ---------- CSS ---------- */
   const css = `
 .swcl{position:fixed;left:0;top:0;z-index:38;pointer-events:none;will-change:transform;transition:opacity .35s}
-.swcl.swoff{opacity:0}
+.swcl.swoff,.swcl.swocc{opacity:0!important;visibility:hidden}
 .swcl .p,.swcl .bs{pointer-events:auto}
 .swcl.swoff .p,.swcl.swoff .bs,.swcl.sw-gone .p,.swcl.sw-gone .bs{pointer-events:none}
 .swcl-in{transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.6,.5,1);animation:swclBob 3.4s ease-in-out infinite alternate}
@@ -125,13 +125,21 @@ const SWFX = (() => {
     const spr = el.querySelector('.sprite') || el, rs = spr.getBoundingClientRect();
     return {top, cx:rs.left + rs.width / 2};
   }
+  function occl(h){                                                    // Menue/Overlay ueber dem Helden? (zentral: oberstes Element am Heldenpunkt liegt nicht im Kampf)
+    try {
+      const ar = document.getElementById('arena'), r = h.el.getBoundingClientRect();
+      if(!ar || !r.width || ar.offsetParent === null && getComputedStyle(ar).position !== 'fixed') return true;
+      const e = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
+      return !e || !(h.el.contains(e) || ar.contains(e));
+    } catch(x){ return false; }
+  }
   function track(){
     raf = 0; let any = false;
     for(const [k, C] of CLOUDS){
       const h = C.h;
       if(!h.el || !h.el.isConnected || !document.body.contains(C.el)){ if(!C.dying){ C.el.remove(); CLOUDS.delete(k); } continue; }
       any = true;
-      if((C.k++ % 6) === 0 || !C.top){ const p = hudTop(h); if(p){ C.top = p.top; C.x = p.cx; } }
+      if((C.k++ % 6) === 0 || !C.top){ const p = hudTop(h); if(p){ C.top = p.top; C.x = p.cx; } C.el.classList.toggle('swocc', occl(h)); }
       const s = C.scale || 1, y = Math.max(48 + 74 * s, C.top - 2);
       C.el.style.transform = `translate(${C.x - 80}px, ${y - 86}px)`;
     }
