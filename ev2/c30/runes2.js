@@ -126,11 +126,16 @@ const RUNE_FX = {
       if(D.hitFx || D.s.pull) return 'Shelter would remove effects';
       return '';
     },
-    apply(s, c, D){
-      const per = (s.dmgMax ? s.dmgMax : s.dmg) * (s.hits || 1);
-      s.block = (s.block || 0) + Math.max(1, per); s.dmg = 0; s.dmgMin = 0; s.dmgMax = 0; s.hits = 1; s.hitsMin = 0; s.hitsMax = 0; s.aoe = false; s.random = false; s.crit = false; s.assn = false; s.atkType = null;
+    apply(s, c, D){                                                                 // Zielform bleibt: Area -> ALL heroes, Splash -> Held + Nachbarn (50 %), Pierce -> Held + dahinter (50 %), Random -> je Treffer ein zufaelliger Held
+      const hits = Math.max(1, s.hits || 1), per = Math.max(1, s.dmgMax ? s.dmgMax : s.dmg), sum = per * hits, ex = s.extra || 0, mode = D.mode;
+      s.dmg = 0; s.dmgMin = 0; s.dmgMax = 0; s.hits = 1; s.hitsMin = 0; s.hitsMax = 0; s.aoe = false; s.random = false; s.crit = false; s.assn = false; s.atkType = null;
       for(const k of [...RF_ENEMY_DEBUFFS, 'detonate', 'extra', 'leech', 'leechCap']) s[k] = 0;
       s.pull = false; s.rfTgt = 'any'; s.rfShelter = true;
+      if(mode === 'aoe'){ s.blockAll = (s.blockAll || 0) + sum; s.rfTgt = 'all'; }
+      else if(mode === 'random'){ s.rfRnd = hits; s.rfRndV = per; s.rfTgt = 'all'; }
+      else { s.block = (s.block || 0) + sum;
+        if(mode === 'splash') s.rfShSp = Math.max(2, ex);
+        else if(mode === 'pierce') s.rfShPi = 1 + ex; }
     },
   },
   rn_mend:{
@@ -141,7 +146,7 @@ const RUNE_FX = {
     },
     apply(s, c, D){
       if(D.block){ s.heal = (s.heal || 0) + rfSc(s.block, 2/3); s.block = 0; if(D.d.selfOnly || !heroTargetable(D.d)) s.rfTgt = 'any'; }
-      if(D.blockAll){ s.healAll = (s.healAll || 0) + rfSc(s.blockAll, 2/3); s.blockAll = 0; }
+      if(D.blockAll){ s.healAll = (s.healAll || 0) + rfSc(s.blockAll * Math.max(1, s.hits || 1), 2/3); s.blockAll = 0; s.hits = 1; }
     },
   },
   rn_relay:{
@@ -209,7 +214,7 @@ function rfGemWhy(c, key, g){                 // '' = Gem wirkt auch mit der Run
     const A = {...c, gems:all, rune:rn}, B = {...c, gems:all.filter(x => x !== g), rune:rn}, sA = stats(A);
     if(g.type === 'radius' && typeof c3RadiusWhy === 'function' && c3RadiusWhy(B)) return `No effect with ${(RUNE_TYPES[rk] || {}).name}`;     // Radius: gleiche Regel wie beim Sockeln (z. B. Breadth macht ALL)
     if(RF_RETARGET.has(rk) && T.rfSelfOnly && sA.rfTgt) return 'Only on Self cards';
-    if(T.attackOnly && !(sA.dmg > 0 || sA.dmgMax > 0)){ const sN = stats({...c, gems:all, rune:null}); if(sN.dmg > 0 || sN.dmgMax > 0) return `No effect with ${(RUNE_TYPES[rk] || {}).name}`; }                 // Angriffs-Gem, dessen Schaden durch die Rune wegfaellt
+    if(T.attackOnly && !(sA.dmg > 0 || sA.dmgMax > 0) && !(g.type === 'radius' && (sA.rfShSp || sA.rfShPi))){ const sN = stats({...c, gems:all, rune:null}); if(sN.dmg > 0 || sN.dmgMax > 0) return `No effect with ${(RUNE_TYPES[rk] || {}).name}`; }                 // Angriffs-Gem, dessen Schaden durch die Rune wegfaellt
     { const Dg = rfDesc({...c, gems:[g], rune:null}), r0 = RUNE_FX[rk].fits(Dg); if(r0) return r0; }                               // Gem verhindert die Rune-Wirkung (z. B. Radius macht "Splash", Breadth braucht Einzelziel)
     if(rfSig(sA) === rfSig(stats(B)) && cardDesc(A) === cardDesc(B)) return `No effect with ${(RUNE_TYPES[rk] || {}).name}`;
   } catch(e){ console.error(e); }
@@ -265,8 +270,39 @@ function rfViolet(html, base){
   return String(html).split(/(<[^>]+>)/).map(p => { if(!p || p[0] === '<') return p;
     return p.split(/(\s+)/).map(w => { if(!w || /^\s+$/.test(w)) return w; const n = bag.get(w) || 0; if(n > 0){ bag.set(w, n - 1); return w; } return `<span class="rnv">${w}</span>`; }).join(''); }).join('');
 }
+/* Shelter: Zielform im Kartentext (Splash/Pierce ersetzen die Block-Zeile, Random bekommt eine eigene Zeile) */
+function rfShelterText(out, s){
+  const b2 = Math.max(1, Math.round(s.block * .5));
+  if(s.rfShSp){ const N = s.rfShSp, w = N === 2 ? 'adjacent heroes' : `the ${N} nearest heroes`;
+    return out.replace(/Gain (<b[^>]*>\d+<\/b>) (<span class=\"kwy\">Block<\/span>|Block)\./, `The hero gains $1 $2, ${w} gain <b>${b2}</b>.`); }
+  if(s.rfShPi){ const N = s.rfShPi, w = N === 1 ? 'the hero behind gains' : `the ${N} heroes behind gain`;
+    return out.replace(/Gain (<b[^>]*>\d+<\/b>) (<span class=\"kwy\">Block<\/span>|Block)\./, `The hero gains $1 $2, ${w} <b>${b2}</b>.`); }
+  return out;
+}
+{ const _kd = krDescPre; krDescPre = function(c, s, d, L){
+    const r = _kd.apply(this, arguments);
+    try { if(s && s.rfRnd > 0) L.push(s.rfRnd === 1 ? `A random hero gains <b>${s.rfRndV}</b> Block.` : `A random hero gains <b>${s.rfRndV}</b> Block, <b>${s.rfRnd}</b> times.`); } catch(e){}
+    return r; }; }
+/* Shelter: Block an Nachbarn / dahinter / zufaellige Helden (nach dem Ausspielen; Twin wiederholt) */
+{ const _ps = krPost; krPost = async function(h, c, s, d, K){
+    const r = await _ps.apply(this, arguments);
+    try { if(s && s.rfShelter && !h.dead && (s.rfShSp || s.rfShPi || s.rfRnd)){
+      const reps = Math.max(1, s.repeats || 1);
+      for(let q = 0; q < reps; q++){
+        if(s.rfRnd){ for(let k = 0; k < s.rfRnd; k++){ const L = living(); if(!L.length) break; gainBlock(pick(L), s.rfRndV, true); await sleep(150); } continue; }
+        const L = living(), rec = K.c3r && K.c3r.hero ? K.c3r : h, i = L.indexOf(rec); if(i < 0) continue;
+        const v = Math.max(1, Math.round(s.block * .5)), out = [];
+        if(s.rfShPi){ for(let j = 1; j <= s.rfShPi; j++) if(L[i + j]) out.push(L[i + j]); }
+        else for(let j = 1; out.length < s.rfShSp && (L[i - j] || L[i + j]); j++){ if(L[i - j] && out.length < s.rfShSp) out.push(L[i - j]); if(L[i + j] && out.length < s.rfShSp) out.push(L[i + j]); }
+        for(const u of out) gainBlock(u, v, true);
+        if(out.length) await sleep(150);
+      }
+    } } catch(e){ console.error(e); }
+    return r; }; }
+
 { const _cd = cardDesc; cardDesc = function(c){
-    const out = _cd.apply(this, arguments);
+    let out = _cd.apply(this, arguments);
+    try { if(c && c.rune && rfRuneKey(c.rune) === 'rn_shelter'){ const s0 = stats(c); if(s0.rfShelter) out = rfShelterText(out, s0); } } catch(e){ console.error(e); }
     try { if(c && c.rune && rfRuneKey(c.rune)){ const keep = CND_CTX; const base = _cd.call(this, {...c, rune:null}); CND_CTX = keep; let v = rfViolet(out, base); if(rfRuneKey(c.rune) === 'rn_focus' && /random/.test(base) && !/random/.test(out) && !/rnv/.test(v)) v = v.replace(/damage/, 'damage <span class="rnv">to one target</span>'); return v; } } catch(e){ console.error(e); }
     return out; }; }
 

@@ -61,3 +61,6 @@ Koop (Host + Gast, `/tmp/rg/coop.py`): Gast setzt Shelter/Breadth/Mending auf Ka
 ## Hinweise
 - Rune-Gem + Twinning, Cuts + Twinning/Passage und Retain-Gem + Stillness sind weiterhin Gem-Konflikte (Auswurf bzw. Sperre mit Grund).
 - Relay-Gem (Mercy Gate) fliegt bei Zielwechsel-Runen heraus (Only on Self cards).
+
+## Zielform bei Shelter/Mending (03.12.2026)
+Shelter behält die Zielform: Area -> ALL heroes (Wert pro Ziel x Treffer), Splash -> gewählter Held + Nachbarn zu 50 % (Radius = mehr Nachbarn), Pierce -> Held + dahinter 50 %, Random -> je Treffer ein zufälliger Held, Einzelziel/Multi-Hit -> Summe auf einen Helden. Mending: ALL -> ALL, Einzel -> Einzel. Messung 4 Helden und Bild /tmp/shelter_shapes.png: alle Fälle wie beschrieben.

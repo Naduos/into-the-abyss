@@ -68,7 +68,7 @@ function rfPortalAdd(u, n){ if(!u || u.dead || !(n > 0)) return; applyStatus(u, 
     return _as.call(this, u, key, n); }; }
 const rfLose = (u, n = 1) => { const v = portalOf(u) - n; if(v > 0) u.status.raPortal = v; else delete u.status.raPortal; if(!PREVIEW) updateUnit(u); };
 const rfDiffRunes = h => { const s = new Set(); (h.deck || []).forEach(c => { if(c.rune && !c.rune.temp){ const k = rfRuneKey(c.rune); if(k) s.add(k); } }); return s.size; };
-const rfAddDmg = (s, v) => { if(!(v > 0)) return; if(s.rfShelter) s.block += v * Math.max(1, s.rfShH || 1); else s.dmg += v; };
+const rfAddDmg = (s, v) => { if(!(v > 0)) return; if(s.rfShelter){ if(s.rfRnd) s.rfRndV += v; else if(s.rfTgt === 'all') s.blockAll = (s.blockAll || 0) + v; else s.block += v * Math.max(1, s.rfShH || 1); } else s.dmg += v; };
 const rfT = h => h.rfT || (h.rfT = {types:[], liv:0, rel:0});
 
 /* ---------- Bedingungen fuer Kartentexte ---------- */
