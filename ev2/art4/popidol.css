@@ -1,0 +1,28 @@
+/* Pop Idol (ENTWURF 03.12.): leichtes Wippen im Takt, Haar schwingt mit */
+.pi-bob{transform-box:view-box;transform-origin:62px 157px;animation:piBob 1.3s ease-in-out infinite}
+.pi-bob .sgp-hairback{transform-box:view-box;transform-origin:62px 40px;animation:piHair 2.6s ease-in-out infinite}
+@keyframes piBob{0%,100%{transform:none}50%{transform:translateY(-1px) scaleY(1.004)}}
+@keyframes piHair{0%,100%{transform:skewX(1.2deg)}50%{transform:skewX(-1.2deg)}}
+
+/* ---------- Tod a4idol: Schreck, Spotlight geht aus, Zerfall von unten nach oben in Konfetti, Mikro fällt und bleibt liegen ---------- */
+#playerSide .unit.player.dead[data-death="a4idol"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a4idol"] .pi-bob,#playerSide .unit.player.dead[data-death="a4idol"] .sgp-hairback{animation:none}
+#playerSide .unit.player.dead[data-death="a4idol"] .pi-glint{display:none}
+#playerSide .unit.player.dead[data-death="a4idol"] .a3-sh{animation:a3Off .8s 1.6s forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .sgp-mouth-sing{animation:a3Off .02s .12s forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .pi-mouthO{animation:piOn .02s .12s forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .sgp-body{transform-box:view-box;transform-origin:62px 157px;animation:piShock 1.2s ease-out forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .sgp-head{transform-box:view-box;transform-origin:62px 58px;animation:piHeadDrop 1.4s ease-in-out forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .pi-legs{animation:piGone .7s .9s forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .pi-t4,#playerSide .unit.player.dead[data-death="a4idol"] .pi-t3{animation:piGone .7s 1.05s forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .pi-t2,#playerSide .unit.player.dead[data-death="a4idol"] .pi-t1{animation:piGone .7s 1.18s forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .pi-tor,#playerSide .unit.player.dead[data-death="a4idol"] .sgp-hiparm{animation:piGone .7s 1.3s forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .sgp-micarm>:not(.sgp-mic){animation:piGone .6s 1.35s forwards}
+#playerSide .unit.player.dead[data-death="a4idol"] .sgp-hairback,#playerSide .unit.player.dead[data-death="a4idol"] .pi-headW{animation:piGone .7s 1.45s forwards}
+/* Mikro: rutscht aus der Hand, fällt, prallt einmal ab und bleibt quer liegen */
+#playerSide .unit.player.dead[data-death="a4idol"] .sgp-mic{transform-box:view-box;transform-origin:78px 62.6px;animation:piMic 1.1s 1.25s forwards}
+@keyframes piOn{to{opacity:1}}
+@keyframes piShock{0%{transform:none}12%{transform:translateY(-2px) rotate(-2deg)}35%{transform:rotate(3deg)}70%{transform:translateY(2px) rotate(1.5deg) scaleY(.98)}100%{transform:translateY(3px) rotate(2deg) scaleY(.97)}}
+@keyframes piHeadDrop{0%{transform:none}15%{transform:rotate(-6deg)}60%{transform:rotate(9deg) translateY(1px)}100%{transform:rotate(10deg) translateY(1.6px)}}
+@keyframes piGone{0%{opacity:1;filter:none}35%{opacity:.85;filter:brightness(1.35) saturate(1.2)}100%{opacity:0;filter:brightness(1.8) blur(1.6px)}}
+@keyframes piMic{0%{transform:none}8%{transform:translate(1px,-2px) rotate(-6deg);animation-timing-function:cubic-bezier(.55,0,.9,.6)}55%{transform:translate(12px,91px) rotate(-56deg)}66%{transform:translate(13.4px,85px) rotate(-66deg);animation-timing-function:cubic-bezier(.4,0,.8,.6)}78%{transform:translate(14.4px,91px) rotate(-62deg)}100%{transform:translate(15px,91px) rotate(-62deg)}}
