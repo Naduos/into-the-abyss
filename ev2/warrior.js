@@ -188,8 +188,8 @@ function krHp(t, before){
       if(h.status.endlessfury && !h.kxTurn.efury){ h.kxTurn.efury = 1; const c = bcp(h, 'endlessfury'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); if(!PREVIEW) floatText(h, `Endless Fury! +${c} Energy`, 'crit-f'); }
       if(h.status.unstop && !h.kxTurn.unstop){ h.kxTurn.unstop = 1; const n = h.status.unstop; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); krNext(h, {dmg:4 + 4 * n}); if(!PREVIEW) floatText(h, `Unstoppable! +${n} Energy`, 'crit-f'); }
       if(h.status.lastDrop && !h.kxTurn.drop){ h.kxTurn.drop = 1; const L = h.status.lastDrop >= 2; delete h.status.bleed; if(!PREVIEW) floatText(h, 'The Last Drop!', 'crit-f');
-        const c = bcp(h, 'lastDrop'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + (L ? 3 : 2) * c); setTimeout(() => { if(!h.dead) heal(h, (L ? 25 : 15) * c); }, PREVIEW ? 0 : 200); if(PREVIEW) heal(h, (L ? 25 : 15) * c); }
-      if(h.status.avatarRage && !h.kxTurn.avatar){ h.kxTurn.avatar = 1; if(PREVIEW) heal(h, krAvHeal(h)); else setTimeout(() => { if(!h.dead) heal(h, krAvHeal(h)); }, 320); }
+        const c = bcp(h, 'lastDrop'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + (L ? 3 : 2) * c); heal(h, (L ? 25 : 15) * c); }   // sofort, nicht per Timer: sonst heilt der Gast beim Nachspielen (FASTFWD) zu spät -> Koop-Desync
+      if(h.status.avatarRage && !h.kxTurn.avatar){ h.kxTurn.avatar = 1; heal(h, krAvHeal(h)); }   // sofort (Timer = Desync beim Nachspielen)
     }
   }
   if(h.spec === 'barbarian' && !PREVIEW){

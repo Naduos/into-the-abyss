@@ -56,3 +56,8 @@ function netVerMismatch(l){
     try { const g = NET.guests[peer]; if(g){ NET.owners[g.me] = {slot:g.slot, name:g.name, heroes:S.runActive ? (S.party || []).filter(id => S.roles[id] === g.slot) : []}; alog('coop: player left, seat ' + g.slot); } } catch(e){}
     return _pl.apply(this, arguments); }; }
 { const _hl = hostLeft; hostLeft = function(){ alog('coop: host left'); return _hl.apply(this, arguments); }; }
+/* Rejoin (03.12.): Wer einem Spiel beitritt, verwirft immer seinen lokalen Run. Sonst blieb ein Gast, der sich mitten im Run
+   neu verband, in seinem alten (ggf. schon abweichenden) Stand: die Lobby setzte kein Nachspielen, der Sync des Hosts wurde ignoriert. */
+{ const _jg = joinGame; joinGame = async function(){
+    try { if(S.runActive && !NET.isHost){ alog('coop: rejoin, local run discarded, catching up from host'); resetRunState(); $('#playerSide').innerHTML = ''; S.runActive = false; S.mode = 'solo'; } } catch(e){}
+    return _jg.apply(this, arguments); }; }

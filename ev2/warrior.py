@@ -30,7 +30,7 @@ rep("function loseHP(t, amount, cls){\n", "function loseHP(t, amount, cls){\n  a
 rep("  t.hp = Math.max(0, t.hp - amount); retrigger(t.el, 'hit'); floatText(t, '-' + amount, cls); updateUnit(t); }",
     "  t.hp = Math.max(0, t.hp - amount); retrigger(t.el, 'hit'); floatText(t, '-' + amount, cls); updateUnit(t); krHp(t, krB); }")
 rep("function heal(t, amount){ if(amount <= 0 || t.dead) return;", "function heal(t, amount){ if(amount <= 0 || t.dead) return; amount = krHealIn(t, amount); if(amount <= 0) return; const krB = t.hp, krOb = krOverheal(t, amount);")
-rep("t.hp = Math.min(t.maxHp, t.hp + amount); floatText(t, '+' + amount, 'heal-f');", "t.hp = Math.min(t.maxHp, t.hp + amount); krBleedStop(t); if(krOb) setTimeout(() => gainBlock(t, krOb), PREVIEW ? 0 : 150); krHp(t, krB); floatText(t, '+' + amount, 'heal-f');")
+rep("t.hp = Math.min(t.maxHp, t.hp + amount); floatText(t, '+' + amount, 'heal-f');", "t.hp = Math.min(t.maxHp, t.hp + amount); krBleedStop(t); if(krOb) gainBlock(t, krOb); krHp(t, krB); floatText(t, '+' + amount, 'heal-f');")
 rep("function gainBlock(u, amount, fromCard = false){\n", "function gainBlock(u, amount, fromCard = false){\n  if(u.hero && u.status && u.status.ironless){ if(!PREVIEW) floatText(u, 'Ironless', 'status-f'); return; }\n  amount = plBlockIn(u, amount);\n")
 rep("u.block += amount; histAdd(u, 'block', amount);", "u.block += amount; plBlockAfter(u, amount); histAdd(u, 'block', amount);")
 rep("function m2DrPct(t){ return Math.min(75, (t.status.veil || 0) +", "function m2DrPct(t){ return Math.min(75, (t.status.ironless || 0) + (t.status.veil || 0) +")
