@@ -47,7 +47,7 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 
 **Klassen/Helden** – Checkliste bei jeder neuen Subklasse (Nutzer daran erinnern!):
 Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`, `SPEC_ART_BASE`) · Rollen · Hover-Keywords · Status + Glossar · `BUDDY_CLASS` (2 Mods) · Soulforger-Gift (`SOUL_CARDS` + `GIFT_BY_SPEC`, eigenes Bild) · Spec-Gems (`SPEC_GEMS`) · Angriffs-Animation (Einzel/Multi/Area/Pierce, `ATK_DEFS`) · Todes-Animation + Sound (`DEATH_STYLE`/`DEATH_PROPS`/`hdeath`) · Ruhe-Moment · Sim-Bot · Balance-Test.
-- Kartenzahl pro Spec ist frei (keine feste Quote mehr; Stand 01.12.: Ø 8 Common, 7 Uncommon, 7 Rare, 7 Epic, 5 Legendary). Neue Karten kommen dazu, nichts muss dafür tiefer rutschen. Namen: Subklasse „Thornwarden“ (intern `templar`), „Nightblade“ (intern `assassin`).
+- Kartenzahl pro Spec ist frei (keine feste Quote mehr; Stand 03.12.: Ø 41,5 Karten = 10 Common, 9 Uncommon, 9 Rare, 8 Epic, 5–6 Legendary). Neue Karten kommen dazu, nichts muss dafür tiefer rutschen. Namen: Subklasse „Thornwarden“ (intern `templar`), „Nightblade“ (intern `assassin`).
 - Knockout Champion nicht ändern, bis der Nutzer den Umbau ansagt.
 
 - **Ersetzen heißt löschen:** Sagt der Nutzer, Avatar/Animationen einer Klasse sollen ersetzt werden, die alten Grafiken, Ruhe-/Todes-Animationen, Klänge und Hooks dieser Klasse vollständig entfernen (keine toten Reste). Verworfene Entwürfe ebenfalls löschen.
