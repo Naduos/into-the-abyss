@@ -1,0 +1,2 @@
+/* Diss Rapper – neues Modell: Mic Drop fällt aus der ausgestreckten Faust (Drehpunkt = Faust statt Mundhöhe) */
+#playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-mic{transform-origin:107px 82px}
