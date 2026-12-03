@@ -1,101 +1,51 @@
 #!/usr/bin/env python3
-"""Programmsymbol „Plaguedoctor-Büste" als Vektor, für jede Größe einzeln gerendert (kein Herunterskalieren).
-   Konturen werden in echten Pixeln der Zielgröße festgelegt: kleine Größen bekommen dicke, einfache Formen
-   (ohne Nähte/Glanz), große mehr Details. Rendern mit rsvg-convert.
+"""Programmsymbol „Plaguedoctor-Büste" (Original-Motiv mit Stock/Hand, Quelle plaguedoc_bust_1024.png,
+   gerendert mit dem echten Avatar-Renderer). Jede Größe wird einzeln erzeugt: Saum in der 1024er-Auflösung
+   rund aufgeweitet (Dicke in Zielpixeln je Größe), dann hochwertig (Lanczos) auf die Zielgröße verkleinert –
+   so bleibt die grüne Kontur auch bei 16–48 px glatt und deckend.
    Aufruf: python3 tools/icon/make_icon.py [zielordner]
-     -> icon.png (256), icon.ico (16 20 24 32 40 48 64 96 128 256), win_icon_<N>.ico (Fenster/Taskleiste je DPI),
-        svg/icon_<N>.svg
+     -> icon.png (256), icon.ico (16 20 24 32 40 48 64 96 128 256), win_icon_<N>.ico (Fenster/Taskleiste je DPI)
    Fenster-Icons (Godot set_native_icon): Windows skaliert beide HICONs auf SM_CXICON (32 px × DPI) –
-   deshalb enthält win_icon_<N>.ico genau zwei Bilder: N = 32×Skala (groß, Taskleiste) und 16×Skala
-   (als „16“ eingetragen, wird von Windows exakt 2× vergrößert und in der Titelleiste exakt halbiert)."""
-import io, os, struct, subprocess, sys
+   deshalb enthält win_icon_<N>.ico genau zwei Bilder: N = 32×Skala (groß, Taskleiste, Saum für 3/4-Anzeige)
+   und 16×Skala (als „16" eingetragen, für die Titelleiste)."""
+import io, os, struct, sys
+import numpy as np
 from PIL import Image
+from scipy import ndimage
 
 D = os.path.dirname(os.path.abspath(__file__))
 OUT = sys.argv[1] if len(sys.argv) > 1 else D
 ICO_SIZES = [16, 20, 24, 32, 40, 48, 64, 96, 128, 256]
 WIN_SCALES = {100: (32, 16), 125: (40, 20), 150: (48, 24), 175: (56, 28), 200: (64, 32), 250: (80, 40), 300: (96, 48)}
+RIM = (150, 238, 110)          # Giftgrün-Saum
 
-INK = '#0b0912'      # Kontur
-RIM = '#86e85e'      # heller Saum (lesbar auf dunkler Taskleiste)
+SRC = Image.open(os.path.join(D, 'plaguedoc_bust_1024.png')).convert('RGBA')
+SRC = SRC.crop(SRC.split()[3].getbbox())          # Figur ohne Leerraum (unten angeschnitten = Büste)
+_A = np.array(SRC.split()[3]) > 24
+_DIST = ndimage.distance_transform_edt(np.pad(~_A, 400, constant_values=True))   # Abstand zur Figur (Quellpixel)
 
-def svg(n, disp=None):
-    """SVG für n Pixel. disp: Größe, für die Konturen gewählt werden (Taskleiste zeigt das 32er-Bild mit 24 px)."""
-    d = disp or n
-    u = 256.0 / n                     # SVG-Einheiten je Zielpixel
-    k = n / d                          # Konturen für Anzeigegröße d, umgerechnet auf n
-    def px(p): return p * u * k        # p Pixel (bei Anzeigegröße d) in SVG-Einheiten
-    ow = px(1.0 if d <= 20 else 1.25 if d <= 32 else 1.5 if d <= 48 else 2.0 if d <= 64 else 3.0 if d <= 128 else 5.0)
-    rim = px(1.0 if d <= 32 else 1.25 if d <= 64 else 2.0 if d <= 128 else 3.5)
-    tiny = d <= 24                     # nur Silhouette + Brille + Schnabel
-    small = d <= 32
-    big = d >= 96
-
-    # --- Formen (256er Raster, Hauptkanten auf 16er-Raster für saubere 16-px-Kanten) ---
-    cloak = 'M16 256 C18 214 52 186 98 178 L160 178 C204 184 236 212 240 256 Z'
-    head = 'M76 150 C76 112 100 100 128 100 C158 100 180 114 180 150 C180 178 160 194 128 194 C98 194 76 178 76 150 Z'
-    crown = 'M72 96 L80 26 C104 14 152 14 176 26 L184 96 Z'
-    brim = 'M14 104 C14 86 70 80 128 80 C186 80 242 86 242 104 C242 122 186 126 128 126 C70 126 14 122 14 104 Z'
-    beak = 'M128 146 C174 134 218 156 242 222 C210 204 176 200 134 198 Z'
-    sil = [cloak, head, crown, brim, beak]
-
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{n}" height="{n}" viewBox="0 0 256 256">',
-         '<defs>'
-         '<radialGradient id="lens" cx=".4" cy=".38" r=".7"><stop offset="0" stop-color="#e8ff9a"/>'
-         '<stop offset=".45" stop-color="#7dff3a"/><stop offset="1" stop-color="#1f9a2e"/></radialGradient>'
-         '<linearGradient id="hat" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2c2840"/>'
-         '<stop offset=".35" stop-color="#3a3554"/><stop offset="1" stop-color="#1a1728"/></linearGradient>'
-         '<linearGradient id="clk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a4466"/>'
-         '<stop offset="1" stop-color="#26223a"/></linearGradient>'
-         '<linearGradient id="bk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf3dc"/>'
-         '<stop offset=".55" stop-color="#e6d8b4"/><stop offset="1" stop-color="#b8a47a"/></linearGradient>'
-         '</defs>',
-         '<g stroke-linejoin="round" stroke-linecap="round">']
-    # 1) heller Saum + 2) dunkle Kontur um die ganze Silhouette (hinter den Flächen)
-    for col, w in ((RIM, 2 * (ow + rim)), (INK, 2 * ow)):
-        o.append(f'<g fill="{col}" stroke="{col}" stroke-width="{w:.2f}">' + ''.join(f'<path d="{p}"/>' for p in sil) + '</g>')
-    iw = ow * (0.0 if tiny else 0.8)   # Innenkonturen
-    st = f' stroke="{INK}" stroke-width="{iw:.2f}"' if iw else ''
-    # Umhang mit Kragen und Giftgrün-Spange
-    o.append(f'<path d="{cloak}" fill="url(#clk)"{st}/>')
-    if not tiny:
-        o.append(f'<path d="M92 182 L112 222 L128 200 L144 222 L166 182 Z" fill="#14121e"{st}/>')
-    if not tiny:
-        o.append(f'<circle cx="128" cy="222" r="{12 if not small else 14}" fill="#5aff4a"{st}/>')
-    if not small:
-        o.append(f'<circle cx="124" cy="218" r="4" fill="#eaffc0"/>')
-    # Kopf im Schatten
-    o.append(f'<path d="{head}" fill="#18151f"{st}/>')
-    # Hut: Krone, Band, Krempe
-    o.append(f'<path d="{crown}" fill="url(#hat)"{st}/>')
-    o.append(f'<path d="M74 62 L182 62 L184 82 L72 82 Z" fill="#3ad15a"{st}/>')
-    o.append(f'<path d="{brim}" fill="#2a2640"{st}/>')
-    if not small:   # sehr dezenter Glanz
-        o.append(f'<path d="M92 30 L88 58" stroke="#5a5478" stroke-width="{px(1.5 if d < 96 else 1.2):.2f}" fill="none"/>')
-        o.append(f'<path d="M40 98 C70 88 110 86 140 86" stroke="#3a3552" stroke-width="{px(1.2):.2f}" fill="none"/>')
-    # Brille
-    lr = 20 if not tiny else 25
-    for cx, cy in ((94, 144), (138, 142)) if not tiny else ((92, 146), (142, 142)):
-        o.append(f'<circle cx="{cx}" cy="{cy}" r="{lr}" fill="#c8a040" stroke="{INK}" stroke-width="{max(iw, ow * .8):.2f}"/>')
-        o.append(f'<circle cx="{cx}" cy="{cy}" r="{lr - (6 if not small else 5 if not tiny else 3)}" fill="url(#lens)"/>')
-        if not small:
-            o.append(f'<circle cx="{cx - 5}" cy="{cy - 5}" r="{3.5 if big else 4}" fill="#ffffff" opacity=".9"/>')
-    # Schnabel
-    o.append(f'<path d="{beak}" fill="url(#bk)"{st}/>')
-    if not small:
-        o.append(f'<path d="M142 172 C180 172 210 184 234 212" stroke="#9a8660" stroke-width="{px(1.0):.2f}" fill="none"/>')
-        o.append(f'<path d="M140 152 C174 146 204 162 226 194" stroke="#ffffff" stroke-width="{px(1.0):.2f}" fill="none" opacity=".75"/>')
-    if big:   # Nähte + Nasenloch
-        for x, y in ((168, 158), (190, 166), (210, 180)):
-            o.append(f'<path d="M{x} {y + 6} l4 -8" stroke="#8a7650" stroke-width="{px(1.0):.2f}"/>')
-        o.append('<ellipse cx="152" cy="160" rx="4" ry="2.4" fill="#5a4a30"/>')
-    o.append('</g></svg>')
-    return '\n'.join(o)
+def rim_px(d):
+    """Saumdicke in Zielpixeln für Anzeigegröße d (früher fest 1 px)."""
+    return 1.4 if d <= 16 else 1.5 if d <= 24 else 1.75 if d <= 32 else 2.0 if d <= 48 else 2.5 if d <= 64 else 3.0 if d <= 128 else 5.0
 
 def render(n, disp=None):
-    s = svg(n, disp)
-    png = subprocess.run(['rsvg-convert', '-w', str(n), '-h', str(n)], input=s.encode(), capture_output=True, check=True).stdout
-    return Image.open(io.BytesIO(png)).convert('RGBA'), s
+    d = disp or n
+    w, h = SRC.size
+    r = rim_px(d) * n / d                                   # Saum in Zielpixeln
+    side = max(w, h) / (1 - 2 * r / n)                     # Quadrat in Quellpixeln, Platz für den Saum
+    q = side / n                                            # Quellpixel je Zielpixel
+    R = r * q
+    S = int(round(side))
+    ox = (S - w) // 2; oy = S - h                           # mittig, unten bündig
+    canvas = Image.new('RGBA', (S, S), (0, 0, 0, 0)); canvas.alpha_composite(SRC, (ox, oy))
+    # runder Saum: weich auslaufende Kante (1 Quellpixel AA), unten nicht über den Rand hinaus
+    dist = _DIST[400 - oy:400 - oy + S, 400 - ox:400 - ox + S]
+    if dist.shape != (S, S):
+        full = np.full((S, S), 1e9); full[:dist.shape[0], :dist.shape[1]] = dist; dist = full
+    a = np.clip(R + 0.5 - dist, 0, 1) * 255
+    rim = Image.new('RGBA', (S, S), RIM + (0,)); rim.putalpha(Image.fromarray(a.astype('uint8')))
+    img = Image.alpha_composite(rim, canvas)
+    return img.resize((n, n), Image.LANCZOS, reducing_gap=3.0), None
 
 def dib(img):
     """32-Bit-Bitmap-Eintrag für .ico (Alpha zählt, AND-Maske aus Alpha)."""
@@ -123,11 +73,8 @@ def write_ico(path, items):
     open(path, 'wb').write(hdr + ent + b''.join(blobs))
 
 if __name__ == '__main__':
-    os.makedirs(os.path.join(OUT, 'svg'), exist_ok=True)
-    imgs = {}
-    for n in ICO_SIZES:
-        imgs[n], s = render(n)
-        open(os.path.join(OUT, 'svg', f'icon_{n}.svg'), 'w').write(s)
+    os.makedirs(OUT, exist_ok=True)
+    imgs = {n: render(n)[0] for n in ICO_SIZES}
     imgs[256].save(os.path.join(OUT, 'icon.png'), optimize=True)
     write_ico(os.path.join(OUT, 'icon.ico'), [(n, imgs[n]) for n in ICO_SIZES])
     for pct, (big, sm) in WIN_SCALES.items():
