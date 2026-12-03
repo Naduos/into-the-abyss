@@ -29,7 +29,7 @@ w = dom.window;
     if(dom) dom.window.close(); await mkDom();   // jeder Lauf in frischem Fenster (keine Timer/Zustände aus dem Vorlauf)
     const party = partyS.split(',');
     const seed = JOBS ? +JOBS[r][2] : +seed0S + r;
-    w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map(id=>[id,SPECS[id][0].id])), mode:'solo'})`);
+    w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map(id=>[id,(SPECS[id][${+String(specS).split(',')[0] || 0}] || SPECS[id][0]).id])), mode:'solo'})`);
     await idle();
     let steps = 0, stuck = false, limit = null; const bio = [];
     const t0 = Date.now(); let tLast = t0;
