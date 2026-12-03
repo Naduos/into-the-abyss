@@ -33,7 +33,8 @@ const SWFX = (() => {
 .swcl.sw-charge .swcl-in{animation:swclCharge .12s ease-in-out 2}
 .swcl.sw-charge .fl{animation:none;opacity:1}
 .swcl.sw-gone .swcl-in{animation:none}
-.swcl.sw-gone .p{transition:transform .32s ease-in,opacity .32s ease-in;opacity:0}
+.swcl.sw-gone{transition:opacity .34s ease-out!important;opacity:0}
+.swcl.sw-gone svg{transition:transform .34s ease-out;transform:translateY(-4px) scale(1.04)}
 .swcl.sw-pop .swcl-in{animation:swclPop .35s ease-out}
 @keyframes swclBob{from{translate:0 0}to{translate:0 -3px}}
 @keyframes swclFlick{0%,62%,70%,100%{opacity:0}64%{opacity:.95}66%{opacity:.25}68%{opacity:.8}}
@@ -50,14 +51,19 @@ const SWFX = (() => {
   function noise(c, t, len){ const s = c.createBufferSource(); s.buffer = nBuf(c); s.loop = true; s.start(t, Math.random() * .5); s.stop(t + len); return s; }
   function filt(c, type, f, q){ const x = c.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q || .7; return x; }
   const SND = {
-    tick(c, out, t, v = 1){                                            // Knistern: kurzer, mittlerer Rausch-Knack (kein hohes Zischen)
-      const n = noise(c, t, .06), x = filt(c, 'bandpass', R(1300, 2100), 1.3), g = env(c, t, .002, .28 * v, .04);
-      n.connect(x); x.connect(g); g.connect(out);
+    tick(c, out, t, v = 1){                                            // Knistern bei der Entladung: weicher, tiefer Knack (kein Zischen)
+      const n = noise(c, t, .07), x = filt(c, 'bandpass', R(900, 1400), .9), l = filt(c, 'lowpass', 2200), g = env(c, t, .004, .15 * v, .05);
+      n.connect(x); x.connect(l); l.connect(g); g.connect(out);
+    },
+    spark(c, out, t){                                                  // Spark Arrow entsteht: leises, weiches Glitzern + Hauch Knistern (oft zu hoeren, daher sehr leise)
+      for(let k = 0; k < 3; k++){ const tt = t + k * .045, n = noise(c, tt, .06), x = filt(c, 'bandpass', 1000 + k * 180, 1.1), l = filt(c, 'lowpass', 1800), g = env(c, tt, .006, .035, .045); n.connect(x); x.connect(l); l.connect(g); g.connect(out); }
+      [[523.3, 0], [659.3, .06], [784, .12]].forEach(([f, d]) => { const tt = t + .12 + d, o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+        const lp = filt(c, 'lowpass', 1500), g = env(c, tt, .02, .022, .32); o.connect(lp); lp.connect(g); g.connect(out); o.start(tt); o.stop(tt + .45); });
     },
     thunder(c, out, t, n = 8){                                         // Donner: Knall + Grollen, Laenge waechst leicht mit der Wolke
       const big = Math.min(1, n / 30), len = .9 + big * .5;
-      { const s = noise(c, t, .4), x = filt(c, 'bandpass', 950, .6), l = filt(c, 'lowpass', 2600), g = env(c, t, .004, .1 + big * .04, .22); s.connect(x); x.connect(l); l.connect(g); g.connect(out); }
-      { const s = noise(c, t, len + .3), x = filt(c, 'lowpass', 190, 1.1), g = env(c, t + .02, .06, .24 + big * .08, len);
+      { const s = noise(c, t, .4), x = filt(c, 'bandpass', 700, .6), l = filt(c, 'lowpass', 1800), g = env(c, t, .012, .08 + big * .03, .22); s.connect(x); x.connect(l); l.connect(g); g.connect(out); }
+      { const s = noise(c, t, len + .3), x = filt(c, 'lowpass', 190, 1.1), g = env(c, t + .02, .08, .19 + big * .06, len);
         const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 7.5; lg.gain.value = .09; lfo.connect(lg); lg.connect(g.gain); lfo.start(t); lfo.stop(t + len + .2);
         s.connect(x); x.connect(g); g.connect(out); }
       { const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(52, t); o.frequency.exponentialRampToValueAtTime(33, t + len); const g = env(c, t + .01, .03, .12 + big * .05, len * .8); o.connect(g); g.connect(out); o.start(t); o.stop(t + len + .1); }
@@ -91,7 +97,7 @@ const SWFX = (() => {
       ${rain}
       <g>${cir('o', O, 2.6)}<ellipse class="bs" cx="0" cy="6" rx="30" ry="8.6" fill="${O}"/></g><g class="sh">${cir('s', '#000', 0)}</g><g><ellipse class="bs" cx="0" cy="5.2" rx="27.5" ry="6.4" fill="url(#${id})"/>${PUFFS.map(([x, y, r], i) => `<circle class="p p${i}" cx="${x - .6}" cy="${y - 1.6}" r="${Math.max(1, r - 1.8)}" fill="url(#${id})"/>`).join('')}</g>
       <ellipse class="fl" cx="0" cy="-2" rx="30" ry="15" fill="url(#${id}f)"/>
-      <path class="fl" d="M4 -10 L-3 0 L2 0 L-4 10" stroke="#fff6c0" stroke-width="2" fill="none" stroke-linejoin="round"/>
+      <g class="num" transform="translate(0 -2)"></g>
       <g class="hi">${PUFFS.slice(0, 3).map(([x, y, r], i) => `<path class="p p${i}" d="M${x - r * .7} ${y - r * .25} A${r * .72} ${r * .72} 0 0 1 ${x - r * .05} ${y - r * .8}" stroke="#fff" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".3"/>`).join('')}</g>
     </svg></div>`;
     document.body.appendChild(d);
@@ -117,7 +123,20 @@ const SWFX = (() => {
     }
     if(any || CLOUDS.size) raf = requestAnimationFrame(track);
   }
+  // Ziffern in Blitzschrift: 7-Segment-Grundform, schraeg, Mittelstrich gezackt (Box 8 x 14)
+  const SEG = {a:'M0 0 L8 0', b:'M8 0 L8 7', c:'M8 7 L8 14', d:'M0 14 L8 14', e:'M0 7 L0 14', f:'M0 0 L0 7', g:'M0 7 L3.6 6.3 L4.4 7.7 L8 7'};
+  const DIG = {0:'abcdef', 1:'', 2:'abged', 3:'abgcd', 4:'fgbc', 5:'afgcd', 6:'afgedc', 7:'abc', 8:'abcdefg', 9:'abcdfg'};
+  function digitPath(ch){ if(ch === '1') return 'M6 0 L3 6 L6.5 6 L4 14'; return DIG[ch].split('').map(k => SEG[k]).join(' '); }
+  function numSvg(n){
+    const str = String(n), adv = 11, w = str.length * adv - 3, k = str.length >= 3 ? 1.02 : 1.28;
+    const d = [...str].map((ch, i) => digitPath(ch).replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${(+x + i * adv + (14 - y) * .22 - w / 2).toFixed(1)} ${(+y - 7).toFixed(1)}`)).join(' ');
+    return `<g transform="scale(${k})"><path d="${d}" stroke="#ffe24a" stroke-width="6.5" opacity=".3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${d}" stroke="${O}" stroke-width="4.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${d}" stroke="#ffe24a" stroke-width="2.8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="${d}" stroke="#fffbe0" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+  }
   function look(C, n){
+    { const g = C.el.querySelector('.num'); if(g && g._n !== n){ g._n = n; g.innerHTML = numSvg(n); g.setAttribute('transform', `translate(0 -2) scale(${(1 / Math.max(.85, C.scale || 1)).toFixed(3)})`); } }
     const vis = n <= 0 ? 0 : n <= 2 ? 3 : n <= 5 ? 4 : n <= 9 ? 5 : n <= 14 ? 6 : n <= 24 ? 7 : 8;
     const g = Math.min(1, Math.log(1 + n) / Math.log(41)), dk = Math.min(1, (n + 3) / 30);
     C.scale = .7 + .5 * g; C.el.style.setProperty('--bw', (vis <= 3 ? .55 : vis <= 5 ? .8 : 1).toFixed(2));
@@ -184,8 +203,8 @@ const SWFX = (() => {
     if(fl && N >= 6){ const f = document.createElement('div'); f.style.cssText = `position:fixed;inset:0;pointer-events:none;z-index:9996;background:radial-gradient(ellipse at ${cx}px ${cy}px,rgba(255,250,215,.5),rgba(255,250,215,0) 60%)`; document.body.appendChild(f);
       f.animate([{opacity:0}, {opacity:.55 * fl, offset:.25}, {opacity:0}], {duration:T(260)}); setTimeout(() => f.remove(), T(280)); }
     const W = Math.min(640, 70 + N * 42), step = W / N, t0 = 70, svg = layer(T(t0 + W + 400));
-    const ticks = Math.min(N, 14);
-    for(let k = 0; k < ticks; k++) play('tick', T(t0 + (k + .5) * W / ticks), .7 + Math.random() * .5);
+    const ticks = Math.min(N, 8);
+    for(let k = 0; k < ticks; k++) play('tick', T(t0 + (k + .5) * W / ticks), .6 + Math.random() * .4);
     await new Promise(res => {
       let i = 0;
       const fire = () => {
@@ -206,9 +225,8 @@ const SWFX = (() => {
       const start = performance.now() + T(t0); setTimeout(() => requestAnimationFrame(fire), T(t0));
     });
     if(C) setTimeout(() => C.el.classList.remove('sw-charge'), T(260));
-    if(C && !o.keep){ C.dying = true; C.el.classList.add('sw-gone'); C.el.classList.remove('sw-charge', 'sw-f1', 'sw-rain'); C.el.style.transition = 'opacity .35s'; setTimeout(() => C.el.style.opacity = '0', T(60));
-      C.el.querySelectorAll('.p').forEach((p, i) => { const a = (i * 2.4) % 6.28; p.style.transform = `translate(${(Math.cos(a) * 14).toFixed(1)}px,${(Math.sin(a) * 8 - 4).toFixed(1)}px) scale(1.3)`; });
-      setTimeout(() => { C.el.remove(); CLOUDS.delete(h.id); }, T(380)); }
+    if(C && !o.keep){ C.dying = true; C.el.classList.remove('sw-charge', 'sw-f1', 'sw-rain', 'sw-pop'); void C.el.offsetWidth; C.el.classList.add('sw-gone');   // schnell ausblenden (~0,35 s)
+      setTimeout(() => { C.el.remove(); CLOUDS.delete(h.id); }, 380); }
   }
 
   /* ---------- Spark Arrow entsteht ---------- */
@@ -246,8 +264,7 @@ const SWFX = (() => {
         setTimeout(() => { const g = boltPath(svg, jag(sx, sy, x + R(-6, 6), y + R(-6, 6), 5, 11 * sc), 1.05 * sc);
           g.animate([{opacity:1}, {opacity:.3, offset:.4}, {opacity:1, offset:.55}, {opacity:0}], {duration:T(130), fill:'forwards'}); }, T(k * 30));
       }
-      for(let k = 0; k < 4; k++) play('tick', T(k * 55), .8);
-      play('zap', T(60));
+      play('spark', T(20));
       setTimeout(() => { const g = arrowShape(svg, x, y, 2 * sc, -45);
         g.animate([{opacity:1}, {opacity:1, offset:.6}, {opacity:0, transform:`translate(${x}px,${y}px) rotate(-45deg) scale(${2.4 * sc})`}], {duration:T(420), fill:'forwards'}); }, T(170));
       setTimeout(() => { burst(svg, x, y, 1.4 * sc, '#ffe24a');
