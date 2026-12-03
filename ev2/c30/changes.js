@@ -51,8 +51,6 @@ function c30BlockReason(h, s){
   try { STATUS.mark.tip = n => `Mark: this enemy takes +${Math.min(MARK_CAP, n)}% damage from every hit (from every hero, max +${MARK_CAP}%). Marks stay until a Detonate effect makes them explode.`; } catch(e){}
   try { const g = GLOSS_STATUS.find(x => x[0] === 'markIcon'); if(g) g[2] = 'A Marked enemy takes +1% damage per Mark from every hit – from every hero, at most +30%. More Marks still count for Detonate and for card thresholds (e.g. 20+ Marks). Marks stay until a Detonate effect makes them explode. When a Marked enemy dies, its Marks are gone.'; } catch(e){}
 })();
-/* Rift Architect: startet jeden Run mit 2 zufälligen Runen */
-{ const _c30AS = applySpec; applySpec = function(h, sp){ const r = _c30AS.apply(this, arguments); try { if(sp === 'rift' && h && !h.c30Runes){ h.c30Runes = 1; h.gems = h.gems || []; h.gems.push(rollRune(), rollRune()); } } catch(e){} return r; }; }
 /* Shieldstrike: 50 % des Blocks verbrauchen (nach dem Schaden); Dauerprägungen 1× pro Kampf merken */
 { const _c30KP = krPost; krPost = async function(h, c, s, d, K){ const r = await _c30KP.apply(this, arguments);
     try { if(s.kx && s.kx.halfBlock && h.block > 0){ const n = Math.ceil(h.block / 2); h.block -= n; if(!PREVIEW){ floatText(h, `−${n} Block`, 'blk'); updateUnit(h); } } } catch(e){}

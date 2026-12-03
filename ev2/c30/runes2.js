@@ -1,0 +1,276 @@
+/* ===== Rift Architect: Runen 2.0 (Entwurf tools/rift_rework.md Abschnitt 2, Audit tools/rift_rune_audit.md) =====
+   Jede Karte im Deck des Rift hat genau einen Rune-Slot (Ausnahmen: Unplayable, Fluch, im Kampf erzeugte Karten, Rune Forge).
+   Runen liegen im Beutel (h.gems, rune:true) und werden wie Edelsteine eingesetzt; belegte Slots nehmen keine neue Rune,
+   Herausnehmen nur am Lagerfeuer (Unsocket). Keine Start-Runen.
+   Eignung wird nie nach Kartennamen geprueft, sondern an der Wirkungsbeschreibung der fertig berechneten Karte (rfDesc), fuer alle 4 Varianten.
+   Die Rune wird ganz am Ende von stats() angewendet (nach Upgrade, Foil, Edelsteinen), damit Edelsteine mitskalieren/mitgewandelt werden. */
+const rfRuneKey = g => g && g.type ? (RUNE_TYPES[g.type] || {}).key || null : null;
+const rfMigrateRune = r => { if(r && r.type && RUNE_LEGACY.includes(r.type)) r.type = RUNE_COMMON[RUNE_LEGACY.indexOf(r.type) % 3]; return r; };
+function rfMigrateRunes(){ try { for(const h of heroList()){ (h.gems || []).forEach(g => { if(g.rune) rfMigrateRune(g); }); (h.deck || []).forEach(c => { if(c.rune) rfMigrateRune(c.rune); }); } } catch(e){} }
+
+/* ---------- Slot ---------- */
+const rfHasSlot = c => { const d = c && CARDS[c.key]; return !!(d && !d.unplayable && d.type !== 'curse' && d.type !== 'status' && !c.tmp && !d.noRuneSlot); };
+const rfSlotShown = (c, d) => !!(c.rune || ((heroOfCard(c) || {}).spec === 'rift' && rfHasSlot(c)));
+/* Beutel-Rune: Karten in Hand/Deck des Rift */
+const rfNewRune = (type, temp) => ({id:uid++, rune:true, type, tier:3, ...(temp ? {temp:true} : {})});
+const rfRuneKinds = h => { const s = new Set(); for(const c of (h.deck || [])) if(c.rune && !c.rune.temp) s.add(rfRuneKey(c.rune)); return s.size; };
+const rfRuneCards = list => list.filter(c => c.rune).length;
+
+/* ---------- Wirkungsbeschreibung ---------- */
+const RF_ENEMY_DEBUFFS = ['weak', 'vuln', 'poison', 'burn', 'ice', 'mark'], RF_ENEMY_ALL = {weak:'weakAll', vuln:'vulnAll', poison:'poisonAll', burn:'burnAll', ice:'iceAll', mark:'markAll'};
+const rfPlain = c => stats({...c, rune:null});
+function rfDesc(c){
+  const d = CARDS[c.key], s = rfPlain(c), x = s.ax || {};
+  const o = {d, s, x, gems:(c.gems || []).map(g => g.type)};
+  o.play = !d.unplayable && d.type !== 'curse' && d.type !== 'status';
+  o.power = d.type === 'buff';
+  o.dmg = (s.dmg > 0 || s.dmgMax > 0) && !s.blockStrike && !s.backstab;
+  o.mode = !o.dmg ? 'none' : s.aoe ? 'aoe' : s.random ? 'random' : ['pierce', 'front', 'back', 'splash'].includes(s.atkType) ? s.atkType : 'single';
+  o.enemyDebuff = RF_ENEMY_DEBUFFS.some(k => s[k] > 0) || RF_ENEMY_DEBUFFS.some(k => s[RF_ENEMY_ALL[k]] > 0);
+  o.singleEnemy = needsTarget(s) && !s.aoe && !s.random && !['pierce', 'front', 'back', 'splash'].includes(s.atkType) && !s.pull && !(x.c3 === 'rf' && x.rfNoWide);
+  o.areaEnemy = !!s.aoe || !!s.random || RF_ENEMY_DEBUFFS.some(k => s[RF_ENEMY_ALL[k]] > 0) && !s.dmg;
+  o.block = s.block > 0 && !s.blockAll, o.blockAll = s.blockAll > 0;
+  o.heal = s.heal > 0 && !s.healAll, o.healAll = s.healAll > 0;
+  o.portal = (x.rfPortal || 0) > 0, o.portalAll = (x.rfPortalAll || 0) > 0;
+  o.relay = !!x.rfRelay;
+  o.makesRune = !!(x.rfForge || x.rfChalk || (c.gems || []).some(g => g.type === 'runegem'));
+  o.loan = !!c.wormFrom;
+  o.atkGems = (c.gems || []).some(g => (GEM_TYPES[g.type] || {}).attackOnly);
+  o.selfGem = (c.gems || []).some(g => (GEM_TYPES[g.type] || {}).rfSelfOnly);
+  o.hitFx = !!(x.rfHitFx);
+  o.xcost = !!d.xCost || !!x.xCost;
+  o.noTwin = !!(x.rfNoTwin);
+  return o;
+}
+/* relayable: Block, Heilung, Karten, Energie, Might auf ein einzelnes Heldenziel (nie ALL, nie Power, nie reiner Zug-Status) */
+const rfRelayable = D => !D.power && !D.x.rfTurnOnly && !!(D.block || D.heal || D.s.draw > 0 || D.s.allyDraw > 0 || D.s.energy > 0 || D.s.power > 0);
+const rfSc = (v, f) => v > 0 ? Math.max(1, Math.round(v * f)) : 0;
+
+/* ---------- die 10 Runen: fits(D) liefert den Grund oder '', apply(s, c, D) wandelt die fertigen Werte ---------- */
+const RUNE_FX = {
+  rn_wide:{
+    fits(D){
+      if(D.power) return 'Not on Power cards';
+      if(D.mode === 'aoe') return 'Already hits ALL';
+      if(D.s.random) return 'Random targets';
+      const hero = D.block || D.heal || D.portal;
+      if(!D.singleEnemy && !hero) return D.s.pull || D.mode === 'pierce' || D.mode === 'front' || D.mode === 'back' ? 'Positional attack' : D.blockAll || D.healAll ? 'Already hits ALL' : 'No single target';
+      if(D.relay && (D.block || D.heal)) return 'Relay would be useless';
+      if(D.selfGem === false && false) return '';
+      return '';
+    },
+    apply(s, c, D){
+      const f = .6;
+      if(D.singleEnemy){
+        if(D.dmg){ s.aoe = true; s.atkType = 'aoe'; if(s.dmg) s.dmg = rfSc(s.dmg, f); if(s.dmgMax){ s.dmgMin = rfSc(s.dmgMin, f); s.dmgMax = rfSc(s.dmgMax, f); } for(const k of RF_ENEMY_DEBUFFS) if(s[k]) s[k] = rfSc(s[k], f); }
+        else for(const k of RF_ENEMY_DEBUFFS) if(s[k]){ s[RF_ENEMY_ALL[k]] = (s[RF_ENEMY_ALL[k]] || 0) + rfSc(s[k], f); s[k] = 0; }
+      }
+      let hero = false;
+      if(D.block){ s.blockAll = (s.blockAll || 0) + rfSc(s.block, f); s.block = 0; hero = true; }
+      if(D.heal){ s.healAll = (s.healAll || 0) + rfSc(s.heal, f); s.heal = 0; hero = true; }
+      const x = {...(s.ax || {})};
+      if(D.portal){ x.rfPortalAll = (x.rfPortalAll || 0) + rfSc(x.rfPortal, f); delete x.rfPortal; hero = true; s.ax = x; }
+      if(hero) s.rfTgt = 'all';
+    },
+  },
+  rn_focus:{
+    fits(D){
+      if(D.power) return 'Not on Power cards';
+      const all = D.blockAll || D.healAll || D.portalAll;
+      if(D.mode === 'aoe' || D.mode === 'random') return D.selfGem && false ? '' : '';
+      if(D.mode === 'single' || D.mode === 'pierce' || D.mode === 'front' || D.mode === 'back' || D.mode === 'splash') { if(!all && !(D.s.weakAll || D.s.vulnAll || D.s.markAll)) return 'Already single target'; }
+      if(all) return '';
+      if(D.s.weakAll || D.s.vulnAll || D.s.poisonAll || D.s.burnAll || D.s.iceAll || D.s.markAll) return '';
+      return 'Already single target';
+    },
+    apply(s, c, D){
+      const f = 1.75;
+      if(D.mode === 'aoe'){ s.aoe = false; s.atkType = null; if(s.dmg) s.dmg = rfSc(s.dmg, f); if(s.dmgMax){ s.dmgMin = rfSc(s.dmgMin, f); s.dmgMax = rfSc(s.dmgMax, f); } for(const k of RF_ENEMY_DEBUFFS) if(s[k]) s[k] = rfSc(s[k], f); }
+      else if(D.mode === 'random'){ s.random = false; }
+      if(!D.dmg || D.mode === 'aoe') for(const k of RF_ENEMY_DEBUFFS) if(s[RF_ENEMY_ALL[k]] > 0){ s[k] = (s[k] || 0) + rfSc(s[RF_ENEMY_ALL[k]], f); s[RF_ENEMY_ALL[k]] = 0; }
+      let hero = false;
+      if(D.blockAll){ s.block = (s.block || 0) + rfSc(s.blockAll, f); s.blockAll = 0; hero = true; }
+      if(D.healAll){ s.heal = (s.heal || 0) + rfSc(s.healAll, f); s.healAll = 0; hero = true; }
+      const x = {...(s.ax || {})};
+      if(D.portalAll){ x.rfPortal = (x.rfPortal || 0) + rfSc(x.rfPortalAll, f); delete x.rfPortalAll; hero = true; s.ax = x; }
+      if(hero) s.rfTgt = 'any';
+    },
+  },
+  rn_shelter:{
+    fits(D){
+      if(D.power) return 'Not on Power cards';
+      if(!D.dmg) return 'No damage on this card';
+      if(D.atkGems) return 'Attack gems on this card';
+      if(D.hitFx || D.s.pull) return 'Shelter would remove effects';
+      return '';
+    },
+    apply(s, c, D){
+      const per = (s.dmgMax ? s.dmgMax : s.dmg) * (s.hits || 1);
+      s.block = (s.block || 0) + Math.max(1, per); s.dmg = 0; s.dmgMin = 0; s.dmgMax = 0; s.hits = 1; s.hitsMin = 0; s.hitsMax = 0; s.aoe = false; s.random = false; s.crit = false; s.assn = false; s.atkType = null;
+      for(const k of [...RF_ENEMY_DEBUFFS, 'detonate', 'extra', 'leech', 'leechCap']) s[k] = 0;
+      s.pull = false; s.rfTgt = 'any'; s.rfShelter = true;
+    },
+  },
+  rn_mend:{
+    fits(D){
+      if(D.power) return 'Not on Power cards';
+      if(!D.block && !D.blockAll) return 'No Block on this card';
+      return '';
+    },
+    apply(s, c, D){
+      if(D.block){ s.heal = (s.heal || 0) + rfSc(s.block, .5); s.block = 0; if(D.d.selfOnly || !heroTargetable(D.d)) s.rfTgt = 'any'; }
+      if(D.blockAll){ s.healAll = (s.healAll || 0) + rfSc(s.blockAll, .5); s.blockAll = 0; }
+    },
+  },
+  rn_relay:{
+    fits(D){
+      if(D.power) return 'Not on Power cards';
+      if(D.relay) return 'Already has Relay';
+      if(D.x.rfTurnOnly) return 'Nothing to relay';
+      if(!rfRelayable(D)) return 'Nothing to relay';
+      return '';
+    },
+    apply(s){ s.ax = {...(s.ax || {}), rfRelay:1, rfRune:1}; },
+  },
+  rn_still:{
+    fits(D){
+      if(D.power) return 'Not on Power cards';
+      if(D.x.retain || D.d.ax && D.d.ax.retain) return 'Already has Retain';
+      return '';
+    },
+    apply(s, c){ s.ax = {...(s.ax || {}), retain:1, rfStill:1};
+      const n = c.c3retF === S.fight ? (c.c3ret || 0) : 0; if(n && inCombat()){ s.cost = Math.max(0, s.cost - n); s.rfStillN = n; } },
+  },
+  rn_twin:{
+    fits(D){
+      if(D.power || D.d.type === 'buff') return 'Can\'t be twinned';
+      if(D.s.banish || D.xcost || D.makesRune || D.loan || D.noTwin) return 'Can\'t be twinned';
+      if(D.s.repeats > 1) return 'Can\'t be twinned';
+      return '';
+    },
+    apply(s){ s.cost += 1; s.repeats = Math.max(1, s.repeats || 1) * 2; s.rfTwin = true; },
+  },
+  rn_impact:{
+    fits(D){ if(D.power) return 'Not on Power cards'; if(!D.dmg) return 'No damage on this card'; return ''; },
+    apply(s){ s.rfRn = 'impact'; s.rfSpend = 1; },
+  },
+  rn_hinder:{
+    fits(D){ if(D.power) return 'Not on Power cards'; return ''; },
+    apply(s){ s.rfRn = 'hinder'; s.rfSpend = 3; },
+  },
+  rn_valor:{
+    fits(D){ if(D.power) return 'Not on Power cards'; return ''; },
+    apply(s){ s.rfRn = 'valor'; s.rfSpend = 3; },
+  },
+};
+/* Zielwechsel beidseitig: Gem "nur Self" (Mercy Gate) gegen Runen, die das Ziel aendern; Shelter gegen Angriffs-Edelsteine */
+const RF_RETARGET = new Set(['rn_wide', 'rn_focus', 'rn_shelter', 'rn_mend']);
+function rfFits(c, key, extraGem){
+  const rk = (RUNE_TYPES[key] || {}).key; if(!rk) return 'Unknown Rune';
+  const c2 = extraGem ? {...c, gems:[...(c.gems || []), extraGem]} : c;
+  const D = rfDesc(c2);
+  if(!D.play) return 'No Rune slot';
+  const r = RUNE_FX[rk].fits(D); if(r) return r;
+  /* "Eignung ohne sichtbare Aenderung": Probe */
+  const probe = rfApplyTo(rfPlain(c2), c2, rk, D);
+  if(rfSame(rfPlain(c2), probe)) return 'No effect on this card';
+  if(RF_RETARGET.has(rk) && D.selfGem && probe.rfTgt) return 'Only on Self cards';
+  return '';
+}
+function rfApplyTo(s0, c, rk, D){ const s = {...s0, ax:s0.ax ? {...s0.ax} : s0.ax}; RUNE_FX[rk].apply(s, c, D || rfDesc(c)); return s; }
+const RF_CMP = ['dmg', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll', 'weak', 'vuln', 'mark', 'weakAll', 'vulnAll', 'markAll', 'poison', 'burn', 'ice', 'cost', 'repeats', 'aoe', 'random', 'rfSpend', 'rfTgt', 'pull'];
+function rfSame(a, b){ if(RF_CMP.some(k => a[k] !== b[k])) return false; const x = a.ax || {}, y = b.ax || {}; for(const k of new Set([...Object.keys(x), ...Object.keys(y)])) if(x[k] !== y[k]) return false; return true; }
+
+/* ---------- Stats: Rune am Ende anwenden ---------- */
+function rfApplyRune(s, c){
+  const k = rfRuneKey(c.rune); if(!k) return;
+  const D = rfDesc(c);
+  if(RUNE_FX[k].fits(D) && !c.rune.temp && !c.wormFrom && false) return;
+  RUNE_FX[k].apply(s, c, D); s.rfRune = k;
+}
+{ const _st = stats; stats = function(c){
+    const s = _st.apply(this, arguments);
+    try {
+      if(!c || !c.key || !CARDS[c.key]) return s;
+      const x = s.ax;
+      if(x && x.rfRuneHit && c.rune) s.hits += x.rfRuneHit;                 // Glyph Barrage: mit Rune ein Treffer mehr
+      if(c.wormFrom){ s.cost = 0; s.exhaust = true; }                                             // Wormhole: weitergegebene Karte kostet 0
+      if(c.rune && !c._rfNo) rfApplyRune(s, c);
+      const o = inCombat() ? c3Owner(c) : null;
+      if(o && c.rune && o.status && o.status.raBlueprint && s.cost > 0) s.cost = Math.max(0, s.cost - o.status.raBlueprint), s.rfBp = true;   // Blueprint
+      /* Relay als Wahrheitswert: gedruckt, Passage, Keystone, Beacon */
+      const rel = !!(s.ax && s.ax.rfRelay) || !!(o && o.status && ((o.status.raKeystone && c.rune) || o.status.raBeacon));
+      if(rel && !(s.ax && s.ax.rfRelay)) s.rfRelayAuto = true;
+      s.rfRelay = rel;
+    } catch(e){ console.error(e); }
+    return s; }; }
+
+/* ---------- Kartentext: Rune-Aenderungen violett, neue Zeilen violett ---------- */
+const rfWords = h => { const out = []; String(h).split(/(<[^>]+>)/).forEach(p => { if(p && p[0] !== '<') p.split(/\s+/).filter(Boolean).forEach(w => out.push(w)); }); return out; };
+function rfViolet(html, base){
+  const bag = new Map(); rfWords(base).forEach(w => bag.set(w, (bag.get(w) || 0) + 1));
+  return String(html).split(/(<[^>]+>)/).map(p => { if(!p || p[0] === '<') return p;
+    return p.split(/(\s+)/).map(w => { if(!w || /^\s+$/.test(w)) return w; const n = bag.get(w) || 0; if(n > 0){ bag.set(w, n - 1); return w; } return `<span class="rnv">${w}</span>`; }).join(''); }).join('');
+}
+{ const _cd = cardDesc; cardDesc = function(c){
+    const out = _cd.apply(this, arguments);
+    try { if(c && c.rune && rfRuneKey(c.rune)){ const keep = CND_CTX; const base = _cd.call(this, {...c, rune:null}); CND_CTX = keep; return rfViolet(out, base); } } catch(e){ console.error(e); }
+    return out; }; }
+
+/* ---------- Eignung beim Einsetzen (Edelstein-Fenster, Ziehen, Lagerfeuer) ---------- */
+function rfRuneCheck(c, g){
+  const o = heroOfCard(c);
+  if(!o || o.spec !== 'rift' || !rfHasSlot(c)) return 'No Rune slot';
+  if(c.rune) return 'Rune slot full';
+  return rfFits(c, g.type);
+}
+{ const _cs = canSocket; canSocket = function(c, g){
+    if(g && g.rune) return rfRuneCheck(c, g);
+    const r = _cs.apply(this, arguments); if(r || !c || !g) return r;
+    try {                                                                         // Gem gegen eine schon sitzende Rune pruefen (beidseitig)
+      if(c.rune && !c.rune.temp){ const k = rfRuneKey(c.rune); if(k){ const why = rfFits({...c, rune:null}, k, g); if(why) return why; } }
+      const t = GEM_TYPES[g.type] || {};
+      if(t.rfSelfOnly){ const s = stats(c); if(s.rfTgt || !rfSelfCard(c, s)) return 'Only on Self cards'; }
+    } catch(e){ console.error(e); }
+    return r; }; }
+const rfSelfCard = (c, s) => { const d = CARDS[c.key]; return !!d.selfOnly && d.type !== 'buff' && !needsTarget(s) && !s.dmg && !s.aoe; };
+
+/* ---------- Spielstand-/Leaderboard-Schutz ---------- */
+{ const _sf = startFight; startFight = function(){ rfMigrateRunes(); try { rfClearTemp(); } catch(e){} return _sf.apply(this, arguments); }; }
+function rfClearTemp(){ for(const h of heroList()){ for(const c of [...(h.deck || []), ...(h.hand || []), ...(h.draw || []), ...(h.discard || [])]) if(c.rune && c.rune.temp) delete c.rune; } }
+{ const _v = victory; victory = function(){ try { rfClearTemp(); } catch(e){} return _v.apply(this, arguments); }; }
+
+/* ---------- Forge: 1 aus n, deterministisch (Wuerfel aus Seed, nie aus dem geteilten Zufallsstrom) ---------- */
+function rfRand(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function rfForgeOpts(h, idx, size){
+  const R = rfRand((h.rfSeed || 1) ^ Math.imul(idx + 1, 0x9E3779B1) ^ 0x51ED270B), out = [];
+  for(let guard = 0; out.length < Math.min(size, RUNE_ORDER.length) && guard < 200; guard++){
+    let r = R() * 100, rar = 'common'; for(const k of ['common', 'uncommon', 'rare', 'epic']){ if(r < RUNE_WEIGHT[k]){ rar = k; break; } r -= RUNE_WEIGHT[k]; }
+    const pool = RUNE_ORDER.filter(k => RUNE_TYPES[k].rarity === rar && !out.includes(k)); if(!pool.length) continue;
+    out.push(pool[Math.floor(R() * pool.length)]);
+  }
+  return out;
+}
+function rfForge(h, picks, size, n){
+  for(let i = 0; i < n; i++){
+    const opts = rfForgeOpts(h, h.rfForgeN || 0, size), want = picks && picks[i];
+    const type = opts.includes(want) ? want : opts[0];
+    h.rfForgeN = (h.rfForgeN || 0) + 1;
+    const rn = rfNewRune(type); h.gems.push(rn);
+    try { rwShowGem(h, rn); } catch(e){}
+  }
+  if(!PREVIEW){ try { updateCounters(); } catch(e){} }
+}
+/* Edelstein Rune: erste Ausspielung pro Kampf schmiedet eine zufaellige Common-/Uncommon-Rune (nicht auf Runen-erzeugenden Karten) */
+function rfRuneGem(h, c){
+  const pool = RUNE_ORDER.filter(k => ['common', 'uncommon'].includes(RUNE_TYPES[k].rarity)), rn = rfNewRune(pool[Math.floor(rng() * pool.length)]);
+  h.gems.push(rn); try { rwShowGem(h, rn); updateCounters(); } catch(e){}
+}
+{ const _as = applySpec; applySpec = function(h, sp){ const r = _as.apply(this, arguments);
+    try { if(sp === 'rift' && h && !h.rfSeed){ h.rfSeed = (rng() * 4294967296) >>> 0; h.rfForgeN = 0; } } catch(e){}
+    return r; }; }
+
+/* Ziel-Override: Runen, die das Ziel aendern (Breadth/Focus/Shelter/Mending) */
+{ const _ht = heroTargetable; heroTargetable = function(d, c){
+    try { if(c && c.rune && c.key){ const s = stats(c); if(s.rfTgt === 'all') return false; if(s.rfTgt === 'any') return true; } } catch(e){}
+    return _ht.apply(this, arguments); }; }
