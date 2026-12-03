@@ -197,7 +197,9 @@ function c3SaveInfo(sv){
 }
 { const _st = showTitle; showTitle = function(){
     const r = _st.apply(this, arguments);
-    c3TitleCont(); return r; }; }
+    c3TitleCont();
+    try { if($('#tiCont')) document.querySelectorAll('#title p.err, #titleScreen p.err').forEach(x => { if(x.textContent === C3_OLDMSG) x.remove(); }); } catch(e){}   // roter Hinweis entfällt, der Button sagt es
+    return r; }; }
 function c3TitleCont(){
     try {
       const sv = c3SaveRead(), main = $('#tiMain'), play = $('#tiPlay');
@@ -205,10 +207,9 @@ function c3TitleCont(){
       if(sv && main && play && !$('#tiCont')){
         const ok = c3SaveCompat(sv);
         const b = document.createElement('button'); b.className = 'ti-btn ti-play ti-cont'; b.id = 'tiCont';
-        b.innerHTML = ok ? `Continue<small>${c3SaveInfo(sv)}</small>` : 'Continue';   // alte Version: Hinweis nur einmal, als Zeile über dem Button
-        if(!ok && !$('#tiNote') && ![...main.parentNode.querySelectorAll('p.err')].some(x => x.textContent === C3_OLDMSG)){ const p = document.createElement('p'); p.className = 'err'; p.id = 'tiNote'; p.textContent = C3_OLDMSG; main.parentNode.insertBefore(p, main); }
+        b.innerHTML = ok ? `Continue<small>${c3SaveInfo(sv)}</small>` : 'Continue<small class="ti-old">Saved with an older version</small>';   // alte Version: dezenter Hinweis im Button statt roter Zeile
         main.insertBefore(b, play); play.classList.remove('ti-play'); play.classList.add('ti-sec'); play.textContent = 'New Run';
-        if(ok) b.onclick = () => c3ResumeRun(); else { b.disabled = true; b.style.opacity = '.55'; b.style.cursor = 'not-allowed'; }
+        if(ok) b.onclick = () => c3ResumeRun(); else { b.disabled = true; b.style.opacity = '.7'; b.style.cursor = 'not-allowed'; }
         const guard = (id) => { const x = $(id); if(!x) return; const fn = x.onclick; x.onclick = ev => {
             const cur = c3SaveRead();
             if(!cur || !c3SaveCompat(cur)) return fn && fn.call(x, ev);       // nichts Fortsetzbares: keine Rückfrage (alter Stand wird gesichert)
@@ -237,3 +238,6 @@ function c3Owners(){
     o[g.me] = {slot:g.slot, name:g.name, heroes:(S.party || []).filter(id => S.roles && S.roles[id] === g.slot)}; }
   return o;
 }
+
+/* 03.12.: dezenter Hinweis für Spielstände älterer Versionen (im Continue-Button) */
+(function(){ try { const st = document.createElement('style'); st.textContent = '#tiCont:disabled{opacity:.72 !important}.ti-cont small.ti-old{color:#3d2f47 !important;opacity:1 !important;font-style:italic;font-size:12.5px !important;letter-spacing:.02em}'; document.head.appendChild(st); } catch(e){} })();
