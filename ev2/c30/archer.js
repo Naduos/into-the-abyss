@@ -119,7 +119,7 @@ function deGainFx(h){
     sp.appendChild(r); setTimeout(() => r.remove(), 700); } catch(x){}
 }
 function deCoverExpire(dead, keepSteady){                              // zu Beginn des Zuges des Deadeye: sein Anteil verfaellt (nicht mit Steady Vigil: dann waechst er)
-  const g = dead.status.deSteady || 0;
+  const g = dead.dead ? 0 : (dead.status.deSteady || 0);                // toter Deadeye: sein Cover verschwindet (kein Wachstum)
   for(const u of heroList()){
     if(!u.status.deCover && !u.status.deSafeguard) continue;
     const by = u.deCovBy || {}, mine = by[dead.id] || 0;
@@ -150,8 +150,8 @@ async function deCoverShot(hero, e){
   if(!PREVIEW) updateUnit(hero);
   const he = histBegin(sh, `Cover shot (${hero.name})`);
   sh.deFired = true;
+  const {v, crit} = deShotDmg(sh, n, e);                               // vor dem Auftragen der Crossfire-Marks (deShotDmg zaehlt sie schon mit)
   if(sh.status.deCrossfire) applyStatus(e, 'mark', sh.status.deCrossfire);
-  const {v, crit} = deShotDmg(sh, n, e);
   const pa = S.actor;
   let killed = false;
   if(!PREVIEW && typeof COVERFX !== 'undefined' && COVERFX.fire){
@@ -201,6 +201,7 @@ function deCoverPlan(){
         const sgN = [...P.values()].filter(o => o.hero === h).reduce((a, o) => a + o.sg, 0);
         if(sgN && box.className.includes('hit') || sgN && box.className.includes('broken')){ box.dataset.tip = (box.dataset.tip || '') + ` Safeguard: ${sgN} Block when the Cover fires.`; } } } catch(x){}
     return r; }; }
+const deCoverNote = o => `Cover shot: −${o.shot}${o.crit ? ' (Crit)' : ''}${o.lethal ? ' – dies to Cover, its attack is cancelled' : ''}`;
 { const _dp = dotPreview; dotPreview = function(u, el){
     const r = _dp.apply(this, arguments);
     try { if(PREVIEW || u.hero) return r; const bar = el.querySelector('.hp'); if(!bar) return r;
@@ -211,9 +212,17 @@ function deCoverPlan(){
       const used = [...bar.querySelectorAll('.hpdot.on:not(.decov)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
       const w = Math.min(o.shot, Math.max(0, hp - used));
       D.classList.add('on'); D.style.width = (w / M * 100) + '%'; D.style.left = ((hp - used - w) / M * 100) + '%'; D.classList.toggle('lethal', !!o.lethal);
-      const add = `Cover shot: −${o.shot}${o.crit ? ' (Crit)' : ''}${o.lethal ? ' – dies to Cover, its attack is cancelled' : ''}`;
+      const add = deCoverNote(o);
       bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : add;
       if(it){ it.dataset.tip = (it.dataset.tip || '') + (it.dataset.tip ? ' | ' : '') + add; } } catch(x){}
+    return r; }; }
+/* updateUnit schreibt die Absicht zuletzt neu (className/Tooltip): Durchstreichen und Hinweis danach wieder setzen */
+{ const _uu = updateUnit; updateUnit = function(u){
+    const r = _uu.apply(this, arguments);
+    try { if(!PREVIEW && u && !u.hero && u.el && S.phase === 'hero' && heroList().some(x => x.status.deCover > 0)){
+        const it = u.el.querySelector('.intent');
+        if(it && !it.classList.contains('hidden')){ const o = deCoverPlan().get(u); it.classList.toggle('decovlethal', !!(o && o.lethal));
+          if(o){ const add = deCoverNote(o); if(!(it.dataset.tip || '').includes(add)) it.dataset.tip = (it.dataset.tip || '') + (it.dataset.tip ? ' | ' : '') + add; } } } } catch(x){}
     return r; }; }
 { const st = document.createElement('style'); st.textContent = `.hpdot.decov{background:repeating-linear-gradient(135deg,#5aff8a 0 3px,#ffb04a 3px 6px);opacity:0;pointer-events:none;position:absolute;top:0;bottom:0}
 .hpdot.decov.on{opacity:.85}.hpdot.decov.lethal{box-shadow:0 0 6px #5aff8a}
@@ -224,12 +233,12 @@ function deCoverPlan(){
 /* ---------- Rundenablauf: Mark-Abbau, Cover-Verfall, Machtkarten zu Zugbeginn ---------- */
 { const _rp = runPendingFx; runPendingFx = async function(){
     const r = await _rp.apply(this, arguments);
-    try { deMarkDecay(); for(const h of heroList()){ if(h.dead) continue; if(h.deCovBy || h.status.deSteady) deCoverExpire(h); } deRefresh(); } catch(x){ console.error(x); }
+    try { deMarkDecay(); for(const h of heroList()) deCoverExpire(h); deRefresh(); } catch(x){ console.error(x); }
     return r; }; }
 { const _ks = krTurnStart; krTurnStart = function(h){
     const r = _ks.apply(this, arguments);
     try { if(h && !h.dead && h.spec === 'deadeye'){
-        delete h.deRoof; delete h.status.deRoof; delete h.status.deLock;
+        delete h.deRoof; delete h.status.deRoof; delete h.status.deLock; delete h.deRhythmUsed;
         if(h.status.deFocus){ const A = alive().slice().sort((a, b) => (b.status.mark || 0) - (a.status.mark || 0)); if(A[0]) applyStatus(A[0], 'mark', h.status.deFocus); }
         if(h.status.deFiring) for(const u of living()) deGive(h, u, h.status.deFiring);
         if(h.status.deGround){ const A = alive().slice().sort((a, b) => (b.status.mark || 0) - (a.status.mark || 0)); if(A[0]) c3SetTrap(h, A[0], 'groundtrap', {n:h.status.deGround, m:0}); }
@@ -237,12 +246,14 @@ function deCoverPlan(){
     return r; }; }
 { const _te = plTeamTurnEnd; plTeamTurnEnd = function(){
     const r = _te.apply(this, arguments);
-    try { for(const h of heroList()){ if(h.deLock || h.status.deLock){ delete h.deLock; delete h.status.deLock; if(!PREVIEW) updateUnit(h); } if(h.deFired && h.spec === 'deadeye' && h.deFiredR && h.deFiredR < S.round) { delete h.deFired; delete h.deFiredR; } if(h.deFired && !h.deFiredR) h.deFiredR = S.round; } } catch(x){}
+    try { for(const h of heroList()){ if(h.deLock || h.status.deLock){ delete h.deLock; delete h.status.deLock; if(!PREVIEW) updateUnit(h); } if(h.deFired){ delete h.deFired; delete h.deFiredR; } } } catch(x){}   // Cover-Schuesse fallen in die Gegnerrunde, Return Fire liest das Flag im naechsten Zug: Zugende loescht es
     return r; }; }
 /* ---------- Karten-Haken fuer allgemeine ax-Felder ---------- */
 const deRc = K => K && K.deRc && K.deRc.hero ? K.deRc : null;
 { const _po = krPost; krPost = async function(h, c, s, d, K){
     const r = await _po.apply(this, arguments);
+    try { if(h && !h.dead && h.status.deRhythm && K && K.c3anyCrit && !h.deRhythmUsed){            // Hunter's Rhythm: erster echter Crit pro Zug (nicht Cover/Fallen)
+        h.deRhythmUsed = true; c3Energy(h, h.status.deRhythm); if(c3fx(h, 'deRhythm')) drawCards(h, 1); } } catch(e){ console.error(e); }
     try { const x = s.ax; if(x && !h.dead){
       const rc = deRc(K) || h;
       if(x.cov) deGive(h, rc, x.cov);
@@ -253,6 +264,7 @@ const deRc = K => K && K.deRc && K.deRc.hero ? K.deRc : null;
       if(x.afterMark){ const t = K.c3t; if(t && !t.hero && !t.dead) applyStatus(t, 'mark', x.afterMark); }
       if(x.lowMark){ const A = alive(); if(A.length) applyStatus(pick(A), 'mark', x.lowMark); }
       if(x.sc){ const R = rc; for(const e of alive()) if(e.intent && e.intent.dmg && !e.frozen && !e.mindStun && !e.intentDone && atkTargets(e, e.intent).some(q => q[0] === R)) applyStatus(e, 'mark', x.sc); }
+      if(x.bwMax){ const n = Math.min(x.bwMax, living().reduce((q, u) => q + (u.status.deCover || 0), 0)); if(n) gainBlock(rc, n, true); }   // Hunter's Bulwark
       if(x.glCov && K.c3anyCrit) for(const u of living()) deGive(h, u, x.glCov);
       if(x.roof){ h.deRoof = true; h.status.deRoof = 1; if(!PREVIEW) updateUnit(h); }
       if(x.dEnergyNext){ (S.pendingFx = S.pendingFx || []).push({kind:'c3ghillie', round:S.round + 1, h:h.id, n:x.dEnergyNext}); }

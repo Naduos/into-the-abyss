@@ -47,7 +47,22 @@ const ST_FIT = {
   dbZeroIcon:[0.85, 1.18, -0.64],
   dbFeverIcon:[0.86, 2.8, -0.36],
   dbEndlessIcon:[0.93, -1.26, -3.17],
-  dbHeraldIcon:[0.95, -3.15, 0.91]
+  dbHeraldIcon:[0.95, -3.15, 0.91],
+  /* Deadeye (Archer-Umbau 03.12.), gemessen mit tests/stfit_measure.py */
+  deCoverIcon:[0.95, -1.79, -3.17],
+  deSafeguardIcon:[0.9, -0.7, -2.06],
+  deFocusIcon:[0.87, -0.11, -1.02],
+  deCrossfireIcon:[0.9, -0.81, -1.71],
+  deRhythmIcon:[0.86, 0.55, -1.31],
+  deBrothersIcon:[0.93, -1.31, -0.92],
+  deTrapIIcon:[0.96, -1.84, -2.75],
+  deFiringIcon:[1, -2.73, -3.64],
+  deSteadyIcon:[0.97, -2.2, -2.37],
+  deEternalIcon:[0.88, -0.3, -1.21],
+  deEndlessIcon:[1, -1.41, -5.65],
+  deGroundIcon:[1, -2.73, -4.04],
+  deLockIcon:[0.9, -0.81, -1.71],
+  deRoofIcon:[0.92, -1.21, -1.33]
 };
 const _stFitC = new Map();
 function stFitSvg(ic, s){

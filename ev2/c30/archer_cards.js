@@ -51,7 +51,7 @@ const DE_C = {
   de_lowprofile:{name:'Low Profile', rarity:'common', cost:1, type:'block', block:6, ax:{lowMark:5}, up:{block:2}, upText:'8 Block', c3kw:['Mark (Archer)']},
   /* ===== Uncommon ===== */
   de_painttarget:{name:'Paint Target', rarity:'uncommon', cost:1, type:'skill', mark:20, up:{mark:5}, upText:'25 Mark'},
-  de_piercinground:{name:'Piercing Round', rarity:'uncommon', cost:2, type:'attack', dmg:8, detonate:1, up:{dmg:3}, upText:'11 damage'},
+  de_piercinground:{name:'Piercing Round', rarity:'uncommon', cost:2, type:'attack', dmg:8, detonate:1, foilKeepDet:true, up:{dmg:3}, upText:'11 damage'},
   de_huntvolley:{name:"Hunter's Volley", rarity:'uncommon', cost:2, type:'attack', aoe:true, dmg:3, mark:5, up:{dmg:2}, upText:'5 damage'},
   de_doubletap:{name:'Double Tap', rarity:'uncommon', cost:1, type:'attack', dmg:4, hits:2, crit:true, cond:{if:'momentum', n:3, dmg:3}, up:{dmg:1}, upText:'5 damage per hit'},
   de_springsnare:{name:'Spring Snare', rarity:'uncommon', cost:1, type:'skill', ax:{...c3TrapCard('springsnare'), c3n:10, c3m:2}, up:{ax:{c3n:4}}, upText:'14 damage', c3kw:['Trap', 'Crit', 'Momentum (Archer)'], foilAx:['c3n', 'c3m'],
@@ -66,7 +66,7 @@ const DE_C = {
   /* ===== Rare ===== */
   de_markeddeath:{name:'Marked for Death', rarity:'rare', cost:2, type:'skill', markAll:15, momentum:1, up:{cost:-1}, upText:'Costs 1'},
   de_deadlyprec:{name:'Deadly Precision', rarity:'rare', cost:2, type:'attack', dmg:15, crit:true, cond:{if:'crit', draw:2}, up:{dmg:5}, upText:'20 damage'},
-  de_blastarrow:{name:'Blast Arrow', rarity:'rare', cost:2, type:'attack', dmg:6, detonate:1, ax:{afterMark:10}, up:{dmg:3, ax:{afterMark:5}}, upText:'9 damage, 15 Mark', c3kw:['Detonate']},
+  de_blastarrow:{name:'Blast Arrow', rarity:'rare', cost:2, type:'attack', dmg:6, detonate:1, foilKeepDet:true, ax:{afterMark:10}, up:{dmg:3, ax:{afterMark:5}}, upText:'9 damage, 15 Mark', c3kw:['Detonate']},
   de_huntfocus:{name:"Hunter's Focus", rarity:'rare', cost:2, type:'buff', buff:{key:'deFocus', n:5}, buffText:'At the start of your turn, apply 5 Mark to the enemy with the most Marks.', up:{cost:-1}, upText:'Costs 1', c3kw:['Mark (Archer)']},
   de_snarefield:{name:'Snare Field', rarity:'rare', cost:2, type:'skill', ax:{...c3TrapCard('snarefield'), needT:0, c3all:1, c3n:15, c3m:1}, up:{cost:-1}, upText:'Costs 1', c3kw:['Trap', 'Mark (Archer)'], foilAx:['c3n', 'c3m'],
     txt:deTrapLine(true, (s, x, b) => `the enemy gets ${C3V(x, b, 'c3n')} Mark and you gain ${C3V(x, b, 'c3m')} Momentum.`)},
@@ -79,10 +79,10 @@ const DE_C = {
   /* ===== Epic ===== */
   de_deathvolley:{name:'Volley of Death', rarity:'epic', cost:3, type:'attack', dmg:3, hits:5, random:true, mark:5, crit:true, up:{dmg:1}, upText:'4 damage per hit'},
   de_lockon:{name:'Lock On', rarity:'epic', cost:0, type:'skill', selfOnly:true, exhaust:true, cond:{if:'momentum', n:3, energy:2}, ax:{c3:'lockon'}, up:{draw:1}, upText:'Also draw 1 card', c3kw:['Crit'],
-    c3txt:() => ['Your next Crit card this turn Crits.']},
+    c3txt:() => ['Next Crit card this turn Crits.']},
   de_rhythmhunt:{name:'Rhythm of the Hunt', rarity:'epic', cost:1, type:'skill', selfOnly:true, ax:{c3:'rhythmhunt', rhMax:5}, up:{cost:-1}, upText:'Costs 0', c3kw:['Momentum (Archer)'],
     deFoil:s => { s.ax = {...s.ax, rhE:1}; },
-    c3txt:(s, x) => ['<b class="crit">Spend all Momentum:</b> draw 1 card for every 2 Momentum spent (max 5).']},
+    c3txt:(s, x) => ['<b class="crit">Spend all Momentum:</b> draw 1 card per 2 Momentum spent (max 5).']},
   de_beartrap:{name:'Bear Trap', rarity:'epic', cost:2, type:'skill', ax:{...c3TrapCard('beartrap'), c3n:14}, up:{ax:{c3n:4}}, upText:'18 damage', c3kw:['Trap', 'Crit'], foilAx:['c3n'],
     txt:deTrapLine(false, (s, x, b) => `the enemy takes ${C3V(x, b, 'c3n')} damage – Crit if it has 20+ Marks. Its attack deals 50% less.`)},
   de_trapinstinct:{name:"Trapper's Instinct", rarity:'epic', cost:2, type:'buff', buff:{key:'deTrapI', n:10}, buffText:'Whenever one of your Traps triggers, apply 10 Mark to that enemy first and gain 1 Momentum.', up:{cost:-1}, upText:'Costs 1', c3kw:['Trap']},
@@ -118,6 +118,7 @@ C3_RADIUS_NONE.add('ar_scoutahead');
 /* Foil-Sonderfaelle */
 { const _af = applyFoil; applyFoil = function(s, d){
     const dd = d || {};
+    if(dd.foilKeepDet){ const dt = s.detonate; _af.apply(this, arguments); s.detonate = dt; return; }   // Foil: Detonate 1 bleibt 1 (1 -> 2 waere +100 %, Schaden und Marks skalieren wie ueblich)
     if(dd.deFoil){ _af.call(this, s, d); const c0 = d.cost + (s.upgraded && d.up && d.up.cost ? d.up.cost : 0); s.cost = Math.max(0, c0); delete s.foilCost; if(s.foilDraw){ s.draw = 0; delete s.foilDraw; } dd.deFoil(s); return; }
     if(dd.foilAx){ const c0 = s.cost, dr = s.draw; _af.call(this, s, d); const f = v => Math.max(v + 1, Math.round(v * 1.5)); const ax = {...s.ax}; for(const k of dd.foilAx) if(ax[k] > 0) ax[k] = f(ax[k]); s.ax = ax; s.cost = c0; delete s.foilCost; if(s.foilDraw){ s.draw = dr; delete s.foilDraw; } return; }
     if(dd.foilCost0){ const dr = s.draw; _af.call(this, s, d); s.draw = dr; s.cost = 0; s.foilCost = true; delete s.foilDraw; return; }
@@ -143,4 +144,11 @@ const deCoverCard = key => { const d = CARDS[key]; return !!(d && DE_COVF.some(f
 { const _cs = canSocket; canSocket = function(c, g){
     const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || g.type !== 'covergem') return r;
     return deCoverCard(c.key) ? '' : 'Cover cards only'; }; }
+/* Regel 13: Status-/Mark-Edelsteine tragen Cover-/Fallenkarten ohne eigenen Treffer nicht (kein Wirkungsort), Thousand Cuts wiederholt dort nichts */
+{ const NOCARRY = new Set(Object.keys(C3_FLEX_CARD).filter(k => DE_C[k])), NOCUTS = new Set([...NOCARRY].filter(k => !DE_C[k].draw).concat(['de_readfield', 'de_lockon', 'de_rhythmhunt', 'de_markedpack']));
+  const _cs2 = canSocket; canSocket = function(c, g){
+    const r = _cs2.apply(this, arguments); if(r || !c || !g || g.rune) return r;
+    if(NOCARRY.has(c.key) && ['poison', 'burn', 'ice', 'lightning', 'markgem'].includes(g.type)) return 'No enemy hit on this card';
+    if(g.type === 'cuts' && NOCUTS.has(c.key)) return 'Nothing to repeat on this card';
+    return r; }; }
 { const _gf = gemFx; gemFx = function(g){ const r = _gf.apply(this, arguments); return g && !g.rune && g.type === 'covergem' && typeof r === 'string' ? r + ' (Cover cards only)' : r; }; }

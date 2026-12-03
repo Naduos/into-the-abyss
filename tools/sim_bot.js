@@ -63,6 +63,24 @@ function botStep(specIdx){
           else { const nb = al.filter(e => !e.boss && below(e)).length, bb = al.some(e => e.boss && below(e)); if(!(nb >= 2 || bb || (nb >= 1 && inc >= h.hp))) continue; sc = 120 + 15 * nb; }
         }
         if(s.cost === 0) sc += 8;
+        if(h.spec === 'deadeye'){                                                       // Deadeye: Cover auf den bedrohten Helden, Marks vor Crit/Detonate, Momentum-Spender erst mit genug Momentum, Fallen auf Angreifer
+          const x = s.ax || {}, mom = h.status.momentum || 0, al = alive(), mk = e => e.status.mark || 0, atk = al.filter(e => e.intent && e.intent.dmg && !e.intentDone);
+          const threat = {}; for(const e of atk){ try { for(const [u, f] of atkTargets(e, e.intent)) threat[u.id] = (threat[u.id] || 0) + e.intent.dmg * f; } catch(er){} }
+          const hot = heroList().filter(u => !u.dead).sort((a, b) => (threat[b.id] || 0) - (threat[a.id] || 0) || (a.id === h.id ? 1 : 0) - (b.id === h.id ? 1 : 0))[0];
+          const marked = al.filter(e => mk(e) >= 20).sort((a, b) => b.hp - a.hp)[0], anyCrit = h.hand.some(q => q !== c && stats(q).crit);
+          if(x.cov || x.sg || x.covAll || x.sgAll || x.covSelf){ if(atk.length){ sc = Math.max(sc, 78); if((x.cov || x.sg) && heroTargetable(d) && hot) target = hot.id; } else sc = Math.min(sc, 25); }
+          if(x.c3 === 'trap'){ const t = atk.slice().sort((a, b) => b.hp - a.hp)[0]; if(t && !(t.c3traps || []).some(q => q.k === x.c3trap)) { target = t.id; sc = Math.max(sc, 72); } else if(!x.c3all) sc = 20; }
+          if(s.crit){ if(marked) { target = marked.id; sc += 40; } else sc -= 25; }
+          if(s.detonate || s.detonateAll){ const tot = al.reduce((a, e) => a + mk(e), 0); if(tot < 15) sc = Math.min(sc, 20); else { const m = al.slice().sort((a, b) => mk(b) - mk(a))[0]; if(s.detonate) target = m.id; sc += 30; } }
+          if((s.mark || s.markAll || x.lowMark || x.sc) && !al.every(e => mk(e) >= 20)){ sc += 28; if(s.mark && !s.aoe){ const t = al.filter(e => mk(e) < 20).sort((a, b) => mk(b) - mk(a))[0]; if(t) target = t.id; } }
+          if(s.spendMomentum && mom < 4) sc = Math.min(sc, 15);
+          if(s.cond && s.cond.if === 'momentum' && mom < s.cond.n) sc -= 15;
+          if(x.c3 === 'rhythmhunt') { if(mom < 4) continue; sc = 95; }
+          if(x.c3 === 'lockon'){ if(mom < 3 || !anyCrit || !marked) continue; sc = 125; }
+          if(x.c3 === 'overdrive'){ if(mom > 3) continue; sc = 90; }
+          if(x.c3 === 'verdict'){ const tot = heroList().reduce((a, u) => a + (u.status.deCover || 0), 0); if(tot < 20) continue; sc = 140; }
+          if(x.c3 === 'bulwark' && !heroList().some(u => u.status.deCover)) sc = Math.min(sc, 20);
+        }
         if(h.spec === 'stormweaver' && s.ax && s.ax.c3 === 'sw'){                       // Stormweaver: Sparks im selben Zug verwerten, Zaehler-Karten vor den Sparks, Wolke aufbauen
           const x = s.ax, cl = h.status.swCloud || 0, sp = h.hand.filter(q => q.key === 'sparkarrow').length;
           if((x.swSC || x.swHQ) && sp > 0) sc = 120;

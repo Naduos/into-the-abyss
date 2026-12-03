@@ -11,25 +11,25 @@
  S.heroes.ranger.spec = 'rift'; S.heroes.knight.spec = 'barbarian'; S.heroes.brawler.spec = 'nightfighter';
  const base = async (k, tgt) => (await play('ranger', k, [], tgt)).d;
  // Schaden
- let b = await base('ar_loosearrow', T0), r = await play('ranger', 'ar_loosearrow', [G('damage', 5)], T0); ck('Damage L auf Quick Shot (1 Treffer)', r.d[0] - b[0], 10);
- r = await play('ranger', 'ar_loosearrow', [G('damage', 5, 1)], T0); ck('Damage L Fleeting auf Quick Shot', r.d[0] - b[0], 20);
- b = await base('ar_twinarrows', T0); r = await play('ranger', 'ar_twinarrows', [G('damage', 5)], T0); ck('Damage L auf Triple Shot (2 Treffer)', r.d[0] - b[0], 10);
+ let b = await base('ar_loosearrow', T0), r = await play('ranger', 'ar_loosearrow', [G('damage', 5)], T0); ck('Damage L auf Loose Arrow (1 Treffer)', r.d[0] - b[0], 10);
+ r = await play('ranger', 'ar_loosearrow', [G('damage', 5, 1)], T0); ck('Damage L Fleeting auf Loose Arrow', r.d[0] - b[0], 20);
+ b = await base('ar_twinarrows', T0); r = await play('ranger', 'ar_twinarrows', [G('damage', 5)], T0); ck('Damage L auf Twin Arrows (2 Treffer)', r.d[0] - b[0], 10);
  const area = Object.keys(CARDS).find(k => CARDS[k].char === 'ranger' && CARDS[k].aoe && CARDS[k].dmg && !CARDS[k].hits && !CARDS[k].custom && !CARDS[k].exhaust && !CARDS[k].detonate);
  b = await base(area); r = await play('ranger', area, [G('damage', 5)]); ck(`Damage L auf ${CARDS[area].name} (Area, 1 Treffer) je Gegner`, r.d.map((x, i) => x - b[i]), b.map(() => 10));
  const spl = Object.keys(CARDS).find(k => CARDS[k].atk === 'splash' && CARDS[k].dmg && !CARDS[k].hits && !CARDS[k].custom && CARDS[k].char === 'ranger');
  if(spl){ b = await base(spl, A => A[1]); r = await play('ranger', spl, [G('damage', 5)], A => A[1]); ck(`Damage L auf ${CARDS[spl].name} (Splash): Ziel +10, Nachbarn +5`, r.d.map((x, i) => x - b[i]), [5, 10, 5].slice(0, b.length)); }
  // Status
- r = await play('ranger', 'ar_loosearrow', [G('poison', 5)], T0); ck('Poison L auf Quick Shot', r.st[0].poison, 10);
- r = await play('ranger', 'ar_twinarrows', [G('poison', 5)], T0); ck('Poison L auf Triple Shot (2×5)', r.st[0].poison, 10);
- r = await play('ranger', 'ar_loosearrow', [G('burn', 5)], T0); ck('Burn L auf Quick Shot', r.st[0].burn, 10);
- r = await play('ranger', 'ar_loosearrow', [G('ice', 5)], T0); ck('Ice L auf Quick Shot', r.st[0].ice, 8);
+ r = await play('ranger', 'ar_loosearrow', [G('poison', 5)], T0); ck('Poison L auf Loose Arrow', r.st[0].poison, 10);
+ r = await play('ranger', 'ar_twinarrows', [G('poison', 5)], T0); ck('Poison L auf Twin Arrows (2×5)', r.st[0].poison, 10);
+ r = await play('ranger', 'ar_loosearrow', [G('burn', 5)], T0); ck('Burn L auf Loose Arrow', r.st[0].burn, 10);
+ r = await play('ranger', 'ar_loosearrow', [G('ice', 5)], T0); ck('Ice L auf Loose Arrow', r.st[0].ice, 8);
  const sk = Object.keys(CARDS).find(k => CARDS[k].type === 'skill' && CARDS[k].poison && CARDS[k].char === 'assassin' && !CARDS[k].custom && !CARDS[k].hits && !CARDS[k].poisonAll);
  const bs = (await play('assassin', sk, [], T0)).st[0].poison; r = await play('assassin', sk, [G('poison', 5)], T0); ck(`Poison L auf Skill ${CARDS[sk].name} (nicht verdoppelt)`, r.st[0].poison - bs, 5);
- r = await play('ranger', 'ar_loosearrow', [G('vampire', 5)], T0, h => { h.hp = h.maxHp - 30; }); ck('Vampire L auf Quick Shot (Heilung)', r.heal, 8);
- r = await play('ranger', 'ar_twinarrows', [G('vampire', 5)], T0, h => { h.hp = h.maxHp - 30; }); ck('Vampire L auf Triple Shot (2×4)', r.heal, 8);
- r = await play('ranger', 'ar_loosearrow', [G('markgem', 5)], T0, h => { h.spec = 'deadeye'; }); ck('Hunter\'s Mark L auf Quick Shot', r.st[0].mark, 40); S.heroes.ranger.spec = 'rift';
+ r = await play('ranger', 'ar_loosearrow', [G('vampire', 5)], T0, h => { h.hp = h.maxHp - 30; }); ck('Vampire L auf Loose Arrow (Heilung)', r.heal, 8);
+ r = await play('ranger', 'ar_twinarrows', [G('vampire', 5)], T0, h => { h.hp = h.maxHp - 30; }); ck('Vampire L auf Twin Arrows (2×4)', r.heal, 8);
+ r = await play('ranger', 'ar_loosearrow', [G('markgem', 5)], T0, h => { h.spec = 'deadeye'; }); ck('Hunter\'s Mark L auf Loose Arrow', r.st[0].mark, 40); S.heroes.ranger.spec = 'rift';
  // Lightning (Zufall): Bereich prüfen
- let mn = 99, mx = -1; for(let i = 0; i < 12; i++){ r = await play('ranger', 'ar_loosearrow', [G('lightning', 5)], T0); const x = r.d[0] - 6; mn = Math.min(mn, x); mx = Math.max(mx, x); } ck('Lightning L auf Quick Shot: Bereich 0–18', mn >= 0 && mx <= 18 && mx > 9, true); o.push(`   (gemessen ${mn}–${mx})`);
+ let mn = 99, mx = -1; for(let i = 0; i < 12; i++){ r = await play('ranger', 'ar_loosearrow', [G('lightning', 5)], T0); const x = r.d[0] - 6; mn = Math.min(mn, x); mx = Math.max(mx, x); } ck('Lightning L auf Loose Arrow: Bereich 0–18', mn >= 0 && mx <= 18 && mx > 9, true); o.push(`   (gemessen ${mn}–${mx})`);
  // Spec-Edelsteine
  const kk = Object.keys(CARDS).find(k => CARDS[k].char === 'knight' && CARDS[k].type === 'attack' && CARDS[k].dmg >= 5 && !CARDS[k].hits && !CARDS[k].aoe && !CARDS[k].atk && !CARDS[k].spec && !CARDS[k].custom && !CARDS[k].kx);
  const low = h => { h.hp = Math.floor(h.maxHp * .45); };
@@ -39,6 +39,6 @@
  const pb0 = (await play('brawler', nk, [], T0)).h.status.payback || 0; r = await play('brawler', nk, [G('paybackgem', 5)], T0); ck(`Payback L auf ${CARDS[nk].name}`, (r.h.status.payback || 0) - pb0, 2);
  const rk = Object.keys(CARDS).find(k => CARDS[k].spec === 'rift' && CARDS[k].type === 'attack' && CARDS[k].dmg && !CARDS[k].hits && !CARDS[k].aoe && !CARDS[k].custom && !CARDS[k].runeScale);
  const runes = typeof runesInDeck === 'function' ? runesInDeck(S.heroes.ranger) : 0;
- const br = (await play('ranger', rk, [], T0)).d[0]; r = await play('ranger', rk, [G('riftgem', 5)], T0); ck(`Rift Shard L auf ${CARDS[rk].name} (${runes} Runen)`, r.d[0] - br, 2 * 4 * runes);
- o.push(`\nKartentexte: Quick Shot + Damage L → "${cardDesc({...newCard('ar_loosearrow'), gems:[G('damage', 5)]}).replace(/<[^>]+>/g, '')}"; Triple Shot + Poison L → "${cardDesc({...newCard('ar_twinarrows'), gems:[G('poison', 5)]}).replace(/<[^>]+>/g, '')}"`);
+ if(rk){const br = (await play('ranger', rk, [], T0)).d[0]; r = await play('ranger', rk, [G('riftgem', 5)], T0); ck(`Rift Shard L auf ${CARDS[rk].name} (${runes} Runen)`, r.d[0] - br, 2 * 4 * runes); }   // Rift-Karten gibt es seit dem Archer-Umbau (03.12.) vorerst nicht
+ o.push(`\nKartentexte: Loose Arrow + Damage L → "${cardDesc({...newCard('ar_loosearrow'), gems:[G('damage', 5)]}).replace(/<[^>]+>/g, '')}"; Twin Arrows + Poison L → "${cardDesc({...newCard('ar_twinarrows'), gems:[G('poison', 5)]}).replace(/<[^>]+>/g, '')}"`);
  return `${bad} Fehler\n` + o.join('\n'); })()
