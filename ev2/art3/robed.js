@@ -6,7 +6,7 @@ const DK = '#120e08';
 {
 const SK = '#6ac0b0', W = '#8ae8ff';
 const drop = (x, y, d, b) => `<path d="M${x} ${y} q1.8 2.8 0 4.4 q-1.8 -1.6 0 -4.4Z" fill="${W}"><animateTransform attributeName="transform" type="translate" values="0 0;0 ${d}" dur="1.6s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.15;.85;1" dur="1.6s" begin="${b}s" repeatCount="indefinite"/></path>`;
-const wave = (y, ph, op, dur, c) => `<path d="M10 ${y} q6 -6 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 V${y + 14} H10Z" fill="${c}" opacity="${op}"><animateTransform attributeName="transform" type="translate" values="${ph} 0;${ph - 24} 0" dur="${dur}s" repeatCount="indefinite"/></path>`;
+const wave = (y, ph, op, dur, c) => `<path d="M-38 ${y} q6 -6 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 V${y + 14} H-38Z" fill="${c}" opacity="${op}"><animateTransform attributeName="transform" type="translate" values="${ph} 0;${ph - 24} 0" dur="${dur}s" calcMode="linear" repeatCount="indefinite"/></path>`;
 const defs = lg('tdRb', '#2a8a9a', '#0e3a48') + `<clipPath id="tdHem"><path d="M31 126 Q62 132 93 126 Q100 144 92 156 Q62 164 32 156 Q24 144 31 126Z"/></clipPath>`;
 const body = `${shadow(44)}
 <path d="M44 66 Q34 104 32 132 L92 132 Q90 104 80 66Z" fill="url(#tdRb)" stroke="${DK}" stroke-width="2"/>
