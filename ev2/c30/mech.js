@@ -463,6 +463,10 @@ function c3BossChainSync(e){
   if(e._bsN == null) e._bsN = nb;
   if(nb > e._bsN){ for(let i = e._bsN; i < nb; i++) c3BossChainBreak(e, i, T[i]); e._bsN = nb; } else if(nb < e._bsN) e._bsN = nb;
   ch.dataset.tip = T.map(t => `${Math.round(t)}% HP`).join(', ');
+  const sh = Math.round(e.maxHp * 0.2);                                  // jede Sperre einzeln hoverbar (Maus + Tippen über das globale data-tip)
+  ch.querySelectorAll('.bsc').forEach(g => { const i = +g.dataset.i, t = T[i], pc = Math.round(t), hv = Math.floor(e.maxHp * t / 100), broke = p < t;
+    const tx = `HP Lock ${pc}%: One hit can't take the boss below ${pc}% HP (${hv}). When it's reached, the boss gains ${sh} Shield.`;
+    g.dataset.tip = tx; g._tipHtml = `<b>HP Lock ${pc}%</b><span class="krp">One hit can't take the boss below <b class="krhp">${pc}% HP</b> (${hv}).</span><span class="krp">When it's reached, the boss gains <b class="krhp">${sh} Shield</b>.</span>${broke ? '<span class="krp" style="color:#9a90a8">Already broken.</span>' : ''}`; });
 }
 function c3BossChainBreak(e, i, t){
   e._bsBroke = e._bsBroke || {}; if(e._bsBroke[i]) return; e._bsBroke[i] = true;   // jede Kette nur einmal (Neuaufbau der Einheit löst sonst den Klang erneut aus)
