@@ -1,4 +1,4 @@
-# Celestial Mage (ENTWURF) – Klänge, passend zu art4/celestial.js. Dezent, gedämpft, keine hohen Töne.
+# Celestial Mage – Klänge, passend zu art4/celestial.js. Dezent, gedämpft, keine hohen Töne.
 # Tod 'a4celL' (Lichtform) / 'a4celW' (Wrathform), gemeinsamer Ablauf:
 #   0–0,45 s Portal öffnet sich (tiefes, tiefpassgefiltertes Grollen, schwillt an), 0,35 s Hände greifen (dumpfer Griff),
 #   0,5 s Ketten rasseln (gefiltert, ≤1,4 kHz), 1,2 s / 1,7 s Ruck nach unten (Schlag + fallender tiefer Ton), 2,4 s Portal schließt (Schlag + Rauschen fällt ab).

@@ -1,12 +1,13 @@
 # Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Cthulhu's Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental Mage,
 # Knockout Champion, Street Fighter at Night, Drunk Kung Fu Master (ev2/art4/; gemeinsame Brawler-Helfer in brawl_base.js).
+# 03.12.: Diss Rapper (nur Figur; Ruhe/Tod/Angriff aus art3/anim.js + singer/), Pop Idol (Figur, Ruhe, Cheer-Geste, Tod a4idol), Celestial Mage (Licht-/Wrathform, Formwechsel, Ruhe, Höllenportal-Tod je Form).
 # Läuft als letzter Schritt in post29.py, arbeitet auf s (ganze game.html).
 # 1) Alte Modelle, Partikel (ART_ANIM), Tode (DEATH_STYLE/DEATH_PROPS + CSS) und die Thief-Goldaura dieser Klassen werden entfernt
 #    ("Ersetzen heißt löschen"). Alte Ruhe-Momente/Todesklänge sind direkt in idle.py, fx4.py, art3/* gestrichen.
 # 2) Die neuen Figuren (JS + CSS) kommen ans Ende des Hauptskripts, die Todesklänge (*_snd.py) in die hdeath-Tabelle.
 import re as _re
 _A4 = '/home/claude/ev2/art4/'
-_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster']
+_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial']
 
 def _a4rm(old, new=''):
     global s
@@ -82,6 +83,18 @@ _m = _re.search(r'/\* Thief: Gold-Aura \(alle 100 Gold[^\n]*\n\.sprite\{isolatio
 if not _m or _m.group(0).count('\n') > 16: raise SystemExit('art4: Gold-Aura-CSS')
 s = s[:_m.start()] + '.sprite{isolation:isolate}\n' + s[_m.end():]
 
+# ---------- Celestial Mage: altes Modell (celArt), Partikel, Höllenportal-Tod (Klang 'hellportal' in fx4.py, alter Ruhe-Moment in idle.py gestrichen) ----------
+_a4cut('const celArt = wrath => `<svg', 'SPEC_ART.celestial_wrath = celArt(true);\n')
+_a4line(r"^  celestial: moteFx\(.*\n", 'ART_ANIM.celestial')
+_a4rm("Object.assign(DEATH_STYLE, {druid:'bloom', celestial:'hellportal'});", "Object.assign(DEATH_STYLE, {druid:'bloom'});")
+_a4cut('DEATH_PROPS.hellportal = {', '`};\n')
+for _l in ['#playerSide .unit.player.dead[data-death="hellportal"] .sprite>svg{animation:dPortal 3s ease-in forwards}\n',
+           '#playerSide .unit.player.dead[data-death="hellportal"] .deathprop{animation-delay:0s;animation-duration:.2s}\n',
+           '#playerSide .deathprop .hpHands{animation:hpHands 3s linear forwards}#playerSide .deathprop .hpPortal{animation:hpOpen .45s ease-out both}\n']:
+    _a4rm(_l)
+for _kf in ['hpHands', 'hpOpen', 'dPortal']:
+    _a4line(r'^@keyframes ' + _kf + r'\{.*\n', '@keyframes ' + _kf)
+
 # ---------- neue Figuren ----------
 _js = open(_A4 + 'brawl_base.js').read() + '\n' + '\n'.join(open(_A4 + k + '.js').read() for k in _A4_SPECS)
 _js += """
@@ -92,5 +105,7 @@ _js = "const _A4_SPECS_SET = new Set(%r);\n" % _A4_SPECS + _js
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === ART4 (02.12.): neue Avatare === */\n' + _js + '\n' + s[_scr.end(1):]
 s = s.replace('</head>', '<style>' + '\n'.join(open(_A4 + k + '.css').read() for k in _A4_SPECS) + '</style></head>', 1)
-for _k in _A4_SPECS: exec(open(_A4 + _k + '_snd.py').read())
+import os as _os4
+for _k in _A4_SPECS:
+    if _os4.path.exists(_A4 + _k + '_snd.py'): exec(open(_A4 + _k + '_snd.py').read())   # Diss Rapper: keine neuen Klänge
 print('art4 ok')

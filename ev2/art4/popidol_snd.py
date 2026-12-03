@@ -1,4 +1,4 @@
-# Pop Idol (ENTWURF 03.12., v2): Tod a4idol (Schreck-Hauch, Spotlight-Klack aus, Konfetti-Rascheln, Mikro schlägt auf, sehr leise Rückkopplung die abklingt),
+# Pop Idol (03.12., v2): Tod a4idol (Schreck-Hauch, Spotlight-Klack aus, Konfetti-Rascheln, Mikro schlägt auf, sehr leise Rückkopplung die abklingt),
 # Ruhe popwink (zwei weiche Glitzertöne zum Zwinkern). Dezent, ohne grelle Höhen, Pegel wie b4drunk/a3dweave.
 R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a4idol:() => { { const n = noiseSrc(c, t + 0.08, t + 0.35), x = bp(c, 1200, 1.4), e = decayEnv(c, t + 0.08, 0.02, 0.03, 0.2); n.connect(x); x.connect(e); e.connect(g.sfx); }
           for(const ti of [0.5, 0.66, 0.98]){ const n = noiseSrc(c, t + ti, t + ti + 0.05), x = lp(c, 900), e = decayEnv(c, t + ti, 0.002, 0.035, 0.04); n.connect(x); x.connect(e); e.connect(g.sfx); }
@@ -9,5 +9,5 @@ R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """       
           { const tt = t + 1.92, o = osc(c, 'sine', 1180, tt, tt + 1.3), lf = osc(c, 'sine', 6, tt, tt + 1.3), lg2 = c.createGain(), x = lp(c, 1600), e = gainEnv(c, tt, 0.35, 0.007, 0.35, 0.55);
             lg2.gain.value = 14; lf.connect(lg2); lg2.connect(o.frequency); o.frequency.setValueAtTime(1180, tt); o.frequency.linearRampToValueAtTime(1260, tt + 0.5); o.frequency.exponentialRampToValueAtTime(900, tt + 1.25); o.connect(x); x.connect(e); e.connect(g.sfx); } },
         kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""")
-R("""        chime:   () => {""", """        popwink: () => { T(784, 790, 0.18, 0.012, 'sine', 1.1, false); T(1046, 1050, 0.22, 0.01, 'sine', 1.2, false); },
-        chime:   () => {""")
+R("""        dream:   () =>""", """        popwink: () => { T(784, 790, 0.18, 0.012, 'sine', 1.1, false); T(1046, 1050, 0.22, 0.01, 'sine', 1.2, false); },
+        dream:   () =>""")

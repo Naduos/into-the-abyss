@@ -1,4 +1,4 @@
-/* === Celestial Mage (intern celestial) – ENTWURF, noch NICHT im Build eingehängt ===
+/* === Celestial Mage (intern celestial) – eingehängt über ev2/art4.py (03.12.) ===
    Lichtform: engelsgleicher Magier, langes silberweißes Haar, goldener Strahlenkranz mit Kristallkrone, weiß-goldene Robe, helle Federflügel,
    goldener Stab mit Kristall und Lichtschleife. Wrathform (m2Wrath): dieselbe Figur gefallen – Hörner, rot glühende Augen, dunkle Robe mit roten Runen,
    verbrannte schwarz-rote Flügel mit Glut, dorniger Stab mit Feuer, zerbrochener Strahlenkranz. Gleiche Silhouette und Haltung in beiden Formen.
@@ -168,7 +168,6 @@ ${fx}
 };
 SPEC_ART.celestial = mk(false); SPEC_ART.celestial_wrath = mk(true);
 try { SPEC_ART_BASE.celestial = SPEC_ART.celestial; } catch(e){}
-try { delete ART_ANIM.celestial; } catch(e){}
 })();
 
 /* ---------- Formwechsel: altes Modell blendet aus, neues erscheint aus einem Licht- bzw. Feuerstoß ---------- */

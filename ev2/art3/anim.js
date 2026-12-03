@@ -98,29 +98,6 @@ IDLE.dissrapper = function(h){
   a3An(head, 62, 74, [{transform:'rotate(0deg)'}, {transform:'rotate(4deg)', offset:.15}, {transform:'rotate(-2deg)', offset:.3}, {transform:'rotate(4deg)', offset:.45}, {transform:'rotate(0deg)'}], 1600);
   ['YO', 'CHECK', 'IT', 'UH!'].forEach((w, i) => a3Later(h, i * 330, () => AX.icon(h, `<b class="sg-rap-word small">${w}</b>`, [{transform:'translate(20px,0) scale(.5)', opacity:0}, {transform:'translate(44px,-12px) scale(1) rotate(-6deg)', opacity:1, offset:.3}, {transform:'translate(70px,-26px) scale(.9) rotate(-8deg)', opacity:0}], 800, {at:'top', dy:30, z:30})));
   return null; };
-IDLE.popidol = function(h){                                         // singt ins Mikro, Hüftschwung, Haar schwingt mit, am Ende ein Zwinkern
-  const arm = a3Q(h, '.sgp-micarm'), hip = a3Q(h, '.sgp-hiparm'), head = a3Q(h, '.sgp-head'), mouth = a3Q(h, '.sgp-mouth-sing ellipse'), body = a3Q(h, '.sgp-body'), hair = a3Q(h, '.sgp-hairback'), eye = a3Q(h, '.sgp-eyeR'); if(!head) return null;
-  const D = 2800;
-  a3An(arm, 77, 76, [{transform:'none'}, {transform:'rotate(-5deg)', offset:.2}, {transform:'rotate(2deg)', offset:.45}, {transform:'rotate(-4deg)', offset:.7}, {transform:'none'}], D);
-  a3An(hip, 48, 77, [{transform:'none'}, {transform:'rotate(5deg)', offset:.3}, {transform:'rotate(-3deg)', offset:.62}, {transform:'none'}], D);
-  a3An(head, 62, 74, [{transform:'rotate(0deg)'}, {transform:'rotate(-6deg)', offset:.2}, {transform:'rotate(-3deg)', offset:.4}, {transform:'rotate(-7deg)', offset:.6}, {transform:'rotate(4deg)', offset:.85}, {transform:'rotate(0deg)'}], D);
-  if(mouth) a3An(mouth, 62, 72, [{transform:'scale(1)'}, {transform:'scale(1.5,1.9)', offset:.15}, {transform:'scale(1.2,1.4)', offset:.35}, {transform:'scale(1.6,2)', offset:.55}, {transform:'scale(1.2,1.4)', offset:.75}, {transform:'scale(1)'}], D);
-  if(body) a3An(body, 62, 156, [{transform:'none'}, {transform:'translateX(-1.5px) rotate(-2deg)', offset:.28}, {transform:'translateX(1.5px) rotate(2deg)', offset:.62}, {transform:'none'}], D);
-  if(hair) a3An(hair, 62, 52, [{transform:'none'}, {transform:'skewX(3deg)', offset:.32}, {transform:'skewX(-3deg)', offset:.66}, {transform:'none'}], D);
-  if(eye) a3An(eye, 68, 60.4, [{transform:'none'}, {transform:'none', offset:.8}, {transform:'scaleY(.1)', offset:.84}, {transform:'scaleY(.1)', offset:.9}, {transform:'none', offset:.94}, {transform:'none'}], D);
-  const p = a3Pos(h, 72, 64);
-  [0, 420, 840, 1260, 1680].forEach((t, i) => a3Later(h, 250 + t, () => AX.icon(h, sgNoteHtml(['#ffa8dc', '#7ad8ff', '#d8c8ff'][i % 3], i % 2), [{transform:'translate(0,0) scale(.4)', opacity:0}, {transform:`translate(${14 + i * 3}px,-16px) scale(1) rotate(${i % 2 ? 10 : -10}deg)`, opacity:1, offset:.35}, {transform:`translate(${30 + i * 4}px,-44px) scale(.8)`, opacity:0}], 1300, {dx:p.dx, dy:p.dy, z:30})));
-  for(let i = 0; i < 5; i++) a3Later(h, 300 + i * 420, () => AX.sparks(h, ['#ffa8dc', '#7ad8ff', '#fff'], 2, {dx:p.dx, dy:p.dy, dist:18, sz:3, shape:'glint', dur:500}));
-  a3Later(h, D * .84, () => AX.sparks(h, ['#fff', '#7ad8ff'], 2, {at:'top', dx:6, dy:22, dist:10, sz:3, shape:'glint', dur:450}));
-  return null; };
-sgIdolGesture = function(h){
-  if(h.spec !== 'popidol') return; const svg = a3Svg(h); if(!svg) return;
-  const arm = svg.querySelector('.sgp-micarm'), sing = svg.querySelector('.sgp-mouth-sing'), smile = svg.querySelector('.sgp-mouth-smile');
-  if(h._sgGest && performance.now() - h._sgGest < 900) return; h._sgGest = performance.now();
-  a3An(arm, 77, 76, [{transform:'rotate(0deg)'}, {transform:'rotate(-38deg) translate(2px,-8px)', offset:.22, easing:'ease-out'}, {transform:'rotate(-38deg) translate(2px,-8px)', offset:.75}, {transform:'rotate(0deg)'}], 1100);
-  if(sing && smile){ sing.animate([{opacity:1}, {opacity:0, offset:.12}, {opacity:0, offset:.85}, {opacity:1}], {duration:1100}); smile.animate([{opacity:0}, {opacity:1, offset:.12}, {opacity:1, offset:.85}, {opacity:0}], {duration:1100}); }
-  setTimeout(() => { if(h.el) AX.sparks(h, ['#ff9ae0', '#5ad8ff', '#fff'], 6, {at:'top', dx:14, dy:4, dist:26, sz:3, shape:'glint', dur:600}); }, 240);
-};
 /* ======================================================================= Tode */
 Object.assign(DEATH_STYLE, {deadeye:'a3arrow', stormweaver:'a3cloak', rift:'a3split', tidecaller:'a3flood'});
 const a3P = (x, y, k = 1) => [62 + (x - 62) * k + 13, 157 + (y - 157) * k + 8];      // Figur- → Requisiten-Koordinaten
@@ -172,13 +149,6 @@ syncDeath = function(u, el){
   if(!st){ try { svg.unpauseAnimations(); } catch(e){} return; }
   if(['a3cloak', 'a3split', 'a3arrow'].includes(st)){ try { svg.pauseAnimations(); svg.setCurrentTime(0); } catch(e){} }
 };
-/* Pop Idol: Tod – Mic Drop, danach fällt sie selbst um */
-DEATH_STYLE.popidol = 'a3idol';
-DEATH_PROPS.a3idol = {b:`<ellipse cx="75" cy="168" rx="56" ry="6" fill="#000" opacity=".35"/>`,
-  f:`<g opacity="0"><g><g>${SGMIC(0, 0, .85, -16, '#e8f6ff', '#f6c8ec')}${a3SmilT('rotate', '0;160;250;262;258', 1, .15, ' keyTimes="0;.6;.85;.93;1"')}</g>${a3SmilT('translate', '82 70;92 46;110 158;112 152;113 158', 1, .15, ' keyTimes="0;.22;.82;.9;1" calcMode="spline" keySplines=".2 .6 .4 1;.6 0 1 .7;.3 0 .7 1;.4 0 1 1"')}</g>${a3Smil('opacity', '0;1', .01, .15)}</g>
-    <g fill="none" stroke="#ffa8dc" stroke-width="1.6" stroke-linecap="round" opacity="0"><path d="M120 146 q5 4 0 9 M125 142 q8 7 0 15"/>${a3Smil('opacity', '0;1;0;1;0', 1, .97)}</g>
-    <g fill="#fff">${[[60, 150, 1.9], [90, 156, 2.2], [76, 140, 2.5]].map(([x, y, b]) => `<path d="M${x} ${y} l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1Z" opacity="0">${a3Smil('opacity', '0;.9;0', .8, b)}</path>`).join('')}</g>`};
-
 /* Melody: Tod – verpufft in einen Schwarm Musiknoten; eine kleine Note bleibt glimmend am Boden */
 { const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
   const COL = [['#fff0a0', '#8a6a10'], ['#c8f49a', '#2a6a1a'], ['#ffffff', '#6a6a8a'], ['#ffd0e8', '#8a3a6a'], ['#b8f0e0', '#1a6a5a']];

@@ -92,14 +92,6 @@ function sgShutdownFx(h){
   alive().forEach((e, i) => setTimeout(() => { if(!e.el) return; AX.icon(e, `<svg viewBox="0 0 54 54" width="46" height="46">${SVG.sgShutIcon.replace(/width="18" height="18"/, '')}</svg>`, [{transform:'scale(1.8)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.25}, {transform:'scale(1)', opacity:1, offset:.7}, {transform:'scale(.8)', opacity:0}], 900, {at:'top', dy:-10, z:28}); AX.flash(e, '#ff3a2a', {b:.7, r:10, dur:600}); }, 120 + i * 90));
 }
 function sgSpotFx(u){ if(!u.el) return; const b = AX.box(u); const e = AX.put(u, `<i class="sg-spot-flash"></i>`, {at:'feet', z:2}); AX.go(e, [{opacity:0, transform:'scaleX(.4)'}, {opacity:1, transform:'scaleX(1)', offset:.3}, {opacity:0, transform:'scaleX(1)'}], 800); AX.sparks(u, ['#fff4c0', '#ffc4ec', '#fff'], 6, {at:'top', dir:Math.PI / 2, spread:1.2, dist:60, sz:3, shape:'glint', dur:800}); sgSpotSync(); }
-function sgIdolGesture(h){
-  if(h.spec !== 'popidol') return; const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); if(!svg) return;
-  const arm = svg.querySelector('.sgp-micarm'), sing = svg.querySelector('.sgp-mouth-sing'), smile = svg.querySelector('.sgp-mouth-smile');
-  if(h._sgGest && performance.now() - h._sgGest < 900) return; h._sgGest = performance.now();
-  if(arm){ arm.style.transformBox = 'view-box'; arm.style.transformOrigin = '83px 54px'; arm.animate([{transform:'rotate(0deg)'}, {transform:'rotate(-118deg) translate(-2px,-3px)', offset:.22, easing:'ease-out'}, {transform:'rotate(-118deg) translate(-2px,-3px)', offset:.75}, {transform:'rotate(0deg)'}], {duration:1100, easing:'ease-in-out'}); }
-  if(sing && smile){ sing.animate([{opacity:1}, {opacity:0, offset:.12}, {opacity:0, offset:.85}, {opacity:1}], {duration:1100}); smile.animate([{opacity:0}, {opacity:1, offset:.12}, {opacity:1, offset:.85}, {opacity:0}], {duration:1100}); }
-  setTimeout(() => { if(h.el) AX.sparks(h, ['#ffc4ec', '#b8fff0', '#fff'], 6, {at:'top', dx:14, dy:-4, dist:26, sz:3, shape:'glint', dur:600}); }, 240);
-}
 function sgEncoreFx(h, big){
   AX.icon(h, `<b class="sg-big-word encore">${big ? 'ONE MORE TIME!' : 'ENCORE!'}</b>`, [{transform:'scale(.4) rotate(-6deg)', opacity:0}, {transform:'scale(1.08) rotate(-3deg)', opacity:1, offset:.25}, {transform:'scale(1) rotate(-3deg)', opacity:1, offset:.7}, {transform:'translate(0,-14px)', opacity:0}], 900, {at:'top', dy:-6, z:30});
   AX.ring(h, '#ffc4ec', 90, {dur:600, s:2}); AX.ring(h, '#b8fff0', 70, {delay:120, dur:600, s:2});
@@ -152,26 +144,10 @@ function sgLegendFx(t){ AX.ring(t, '#ffe27a', 120, {s:2.4, dur:800}); AX.burst(t
     for(let i = 0; i < 8; i++) setTimeout(() => { if(h.el) AX.sparks(h, ['#fff0a0', '#d8ffb0'], 2, {dist:30, sz:3, shape:'glint', dur:600}); }, i * 120);
     setTimeout(() => { if(h.el) AX.icon(h, sgNoteHtml('#fff0a0', 1), [{transform:'translate(14px,0) scale(.4)', opacity:0}, {transform:'translate(26px,-20px) scale(1)', opacity:1, offset:.4}, {transform:'translate(40px,-46px) scale(.8)', opacity:0}], 1100, {at:'top', dy:20, z:27}); }, D * .55);
     return null; };
-  IDLE.dissrapper = function(h){                                      // Freestyle: Mikro nah ran, Wörter fliegen Richtung Gegner
-    const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); if(!svg) return null;
-    const arm = svg.querySelector('.sgr-point'), head = svg.querySelector('.sgr-head');
-    if(arm){ arm.style.transformBox = 'view-box'; arm.style.transformOrigin = '98px 64px'; arm.animate([{transform:'rotate(0deg)'}, {transform:'rotate(-24deg)', offset:.15}, {transform:'rotate(8deg)', offset:.3}, {transform:'rotate(-20deg)', offset:.45}, {transform:'rotate(6deg)', offset:.6}, {transform:'rotate(0deg)'}], {duration:1800, easing:'ease-in-out'}); }
-    if(head){ head.style.transformBox = 'view-box'; head.style.transformOrigin = '70px 60px'; head.animate([{transform:'rotate(0deg)'}, {transform:'rotate(4deg)', offset:.15}, {transform:'rotate(-2deg)', offset:.3}, {transform:'rotate(4deg)', offset:.45}, {transform:'rotate(-2deg)', offset:.6}, {transform:'rotate(0deg)'}], {duration:1800}); }
-    ['YO', 'CHECK', 'IT', 'UH!'].forEach((w, i) => setTimeout(() => { if(h.el) AX.icon(h, `<b class="sg-rap-word small">${w}</b>`, [{transform:'translate(20px,0) scale(.5)', opacity:0}, {transform:'translate(44px,-12px) scale(1) rotate(-6deg)', opacity:1, offset:.3}, {transform:'translate(70px,-26px) scale(.9) rotate(-6deg)', opacity:0}], 800, {at:'top', dy:44, z:27}); }, 150 + i * 360));
-    return null; };
-  IDLE.popidol = function(h){                                         // Drehung mit Glitzer, dann Pose mit erhobenem Mikro
-    const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); if(!svg) return null;
-    const body = svg.querySelector('.sgp-body'); if(body){ body.style.transformBox = 'view-box'; body.style.transformOrigin = '72px 120px';
-      body.animate([{transform:'scaleX(1)'}, {transform:'scaleX(.06)', offset:.22}, {transform:'scaleX(-1)', offset:.42}, {transform:'scaleX(.06)', offset:.62}, {transform:'scaleX(1)', offset:.85}, {transform:'scaleX(1)'}], {duration:1300, easing:'ease-in-out'}); }
-    for(let i = 0; i < 6; i++) setTimeout(() => { if(h.el) AX.sparks(h, ['#ffc4ec', '#b8fff0', '#a8d8ff', '#fff'], 3, {dist:40, sz:3, shape:'glint', dur:700}); }, i * 140);
-    setTimeout(() => { if(h.el){ h._sgGest = 0; sgIdolGesture(h); } }, 1150);
-    return null; };
   /* ---------- Tode ---------- */
-  Object.assign(DEATH_STYLE, {melody:'sgfairy', dissrapper:'sgmicdrop', popidol:'sgcurtain'});
+  Object.assign(DEATH_STYLE, {melody:'sgfairy', dissrapper:'sgmicdrop'});
   DEATH_PROPS.sgfairy = {b:`<ellipse cx="72" cy="166" rx="34" ry="5" fill="#000" opacity=".3"/>`,
     f:`<g>${[[54, 150, 0], [88, 140, .9], [70, 120, 1.7], [100, 156, 2.4]].map(([x, y, b]) => `<path d="M${x} ${y} l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1Z" fill="#fff0a0" opacity="0"><animate attributeName="opacity" values="0;.9;0" dur="2.8s" begin="${b}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -20" dur="2.8s" begin="${b}s" repeatCount="indefinite"/></path>`).join('')}</g>`};
   DEATH_PROPS.sgmicdrop = {b:`<ellipse cx="72" cy="166" rx="48" ry="6" fill="#000" opacity=".38"/>`,
     f:`<g transform="translate(112 158) rotate(78)">${SGMIC(0, 0, .8, 0)}</g><g fill="#ffb070" stroke="#2a0a04" stroke-width="2" paint-order="stroke" font-family="Inter,sans-serif" font-weight="900" font-size="10" opacity="0"><text x="116" y="96">mic</text><text x="120" y="107">drop.</text><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.2;.35;.8;1" dur="3.2s" repeatCount="indefinite"/></g>`};
-  DEATH_PROPS.sgcurtain = {b:`<ellipse cx="72" cy="166" rx="42" ry="6" fill="#000" opacity=".35"/><path d="M50 -4 H94 L120 166 H24Z" fill="#fff4e0" opacity="0"><animate attributeName="opacity" values="0;.16;0" dur="1.6s" fill="freeze"/></path>`,
-    f:`<g>${[[46, 150, 0, '#ffc4ec'], [96, 146, .6, '#b8fff0'], [70, 132, 1.3, '#a8d8ff'], [110, 158, 2, '#fff']].map(([x, y, b, c]) => `<path d="M${x} ${y} l.8 2.4 l2.4 .8 l-2.4 .8 l-.8 2.4 l-.8 -2.4 l-2.4 -.8 l2.4 -.8Z" fill="${c}" opacity="0"><animate attributeName="opacity" values="0;1;0" dur="2.4s" begin="${b}s" repeatCount="indefinite"/></path>`).join('')}</g>`};
 })();

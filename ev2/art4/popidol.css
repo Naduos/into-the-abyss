@@ -1,4 +1,4 @@
-/* Pop Idol (ENTWURF 03.12., v2 Pastell-Holo): leichtes Wippen im Takt, langes Haar schwingt mit */
+/* Pop Idol (03.12., v2 Pastell-Holo): leichtes Wippen im Takt, langes Haar schwingt mit */
 .pi-bob{transform-box:view-box;transform-origin:62px 157px;animation:piBob 1.3s ease-in-out infinite}
 .pi-bob .sgp-hairback{transform-box:view-box;transform-origin:62px 36px;animation:piHair 2.6s ease-in-out infinite}
 @keyframes piBob{0%,100%{transform:none}50%{transform:translateY(-1px) scaleY(1.004)}}

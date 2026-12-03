@@ -70,7 +70,6 @@ R("""  const SFX_LEN = {cthulhu:3.4,""", """  const SFX_LEN = {sgovation:1.4, sg
 # Todes-Klänge
 R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        sgfairy:() => { [72, 76, 79, 84, 88].forEach((m, i) => tone(t + 0.14 + i * 0.07, m, 0.35, 0.018, 'triangle')); for(let i = 0; i < 7; i++) ring(t + 0.2 + i * 0.09, [rnd(1700, 2400)], 0.012, 0.25); },
         sgmicdrop:() => { thud(t + 0.35, 0.18); ring(t + 0.36, [2093], 0.015, 0.8); thud(t + 0.9, 0.22); },
-        sgcurtain:() => { [79, 76, 72, 67].forEach((m, i) => tone(t + i * 0.16, m, 0.5, 0.022, 'sine')); thud(t + 1.05, 0.2); },
         kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""")
 # Glossar: doppelt gewählte Klassen (singer2, singer3 …) – Klasse aus der Helden-ID ableiten
 R("""    const [hid, spid] = sub.split(':'); const sp = specOf(hid, spid);""", """    const [hid0, spid] = sub.split(':'), hid = clsOf(hid0); const sp = specOf(hid, spid);""")

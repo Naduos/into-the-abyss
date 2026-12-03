@@ -29,12 +29,6 @@ const IDLE = {
   stormweaver(h){                                                     // Stormweaver: kleiner Windwirbel mit Blättern um die Füße
     AX.icon(h, AXS.swirl('#8ac8ff'), [{transform:'scaleY(.35) rotate(0deg) scale(.6)', opacity:0}, {transform:'scaleY(.35) rotate(300deg) scale(1)', opacity:.9, offset:.5}, {transform:'scaleY(.35) rotate(620deg) scale(1.1)', opacity:0}], 1600, {cls:'ax-g', c:'#5aa0ff', at:'feet', dy:-8, z:26, ease:'linear'});
     AX.sparks(h, ['#6ac86a', '#9ad87a', '#c8e0a0'], 6, {at:'feet', dy:-10, dir:-Math.PI / 2, spread:2.2, dist:60, sz:5, shape:'leaf', spin:10, delay:200, dur:1400}); return 'rustle'; },
-  celestial(h){                                                       // Celestial: Halo flammt auf, Federn schweben herab – im Wrath lodert der Halo rot-gold
-    const w = !!(h.m2 && h.m2.wrath), c = w ? '#ff5a3a' : '#ffe9a8';
-    AX.ring(h, c, 56, {at:'top', dy:6, s:1.9, dur:1100}); AX.ring(h, w ? '#ffd76a' : '#fff', 40, {at:'top', dy:6, s:2.3, dur:1200, delay:180});
-    if(w) AX.sparks(h, ['#ff5a3a', '#ffb040', '#ffd76a'], 10, {at:'top', dy:6, dir:-Math.PI / 2, spread:1.8, dist:60, sz:4, grav:-20, dur:1100});
-    else AX.sparks(h, ['#ffffff', '#fff6d8'], 5, {at:'top', dy:0, dir:Math.PI / 2, spread:2.6, dist:70, sz:6, shape:'leaf', spin:6, grav:20, delay:200, dur:1700});
-    AX.flash(h, c, {b:1.2, r:12, dur:800}); return w ? 'flare' : 'chime'; },
   druid(h){                                                           // Druide: die Knospe an seiner Ranke erblüht zur Blume und verliert die Blütenblätter wieder
     const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); let dx = 50, dy = 18;
     if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); dx = ((114.5 - vb.x) / vb.width - .5) * b.w; dy = ((98 - vb.y) / vb.height - .5) * b.h; }
@@ -90,7 +84,6 @@ rep("    dottick(c, g, t, o = {}){", r"""    idle(c, g, t, o = {}){             
       const T = (f0, f1, d, a, type = 'sine', at = 0, rev = true) => { const o1 = osc(c, type, f0, t + at, t + at + d + 0.05), e = decayEnv(c, t + at, 0.01, a, d); o1.frequency.exponentialRampToValueAtTime(f1, t + at + d * 0.8); if(type === 'sine' || type === 'triangle') o1.connect(e); else { const l = lp(c, 1500); o1.connect(l); l.connect(e); } e.connect(g.sfx); if(rev) e.connect(g.sfxRev); };
       const N = (f, q, d, a, at = 0) => { const n = noiseSrc(c, t + at, t + at + d + 0.05), x = bp(c, f, q), e = decayEnv(c, t + at, 0.01, a, d); n.connect(x); x.connect(e); e.connect(g.sfx); };
       const K = {
-        chime:   () => { [1568, 2093, 2637].forEach((f, i) => T(f, f, 0.8, 0.018, 'sine', 0.35 + i * 0.07)); },
         crack:   () => { N(2500, 4, 0.02, 0.05, 0.2); N(2200, 4, 0.02, 0.045, 0.32); N(600, 0.8, 0.5, 0.02, 0.7); },
         click:   () => { N(3500, 5, 0.015, 0.05, 0.1); T(300, 280, 0.25, 0.015, 'triangle', 0.1, false); },
         rustle:  () => { for(let i = 0; i < 5; i++) N(2500 + rnd(0, 2000), 2, 0.08, 0.018, 0.1 + i * 0.12); },
@@ -98,7 +91,6 @@ rep("    dottick(c, g, t, o = {}){", r"""    idle(c, g, t, o = {}){             
         rune:    () => { T(330, 660, 1.1, 0.02, 'triangle'); T(990, 990, 0.6, 0.012, 'sine', 1.1); },
         anvil:   () => { [880, 1320, 2200].forEach((f, i) => T(f, f, 0.6, 0.03 / (i + 1), 'triangle', 0.75)); },
         squelch: () => { N(500, 3, 0.25, 0.04, 0.05); T(140, 90, 0.3, 0.02, 'sawtooth', 0.05, false); },
-        flare:   () => { N(900, 0.8, 0.5, 0.03); T(220, 440, 0.5, 0.015, 'sawtooth', 0, true); },
         sparkle: () => { [2349, 2793, 3520].forEach((f, i) => T(f, f, 0.3, 0.015, 'sine', 0.9 + i * 0.05)); },
         warp:    () => { T(200, 700, 0.5, 0.02, 'triangle'); T(700, 200, 0.5, 0.015, 'triangle', 0.9); },
         dream:   () => { [523, 659, 784].forEach((f, i) => T(f, f * 0.98, 0.7, 0.014, 'sine', i * 0.22)); },

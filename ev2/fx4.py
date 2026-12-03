@@ -49,7 +49,6 @@ SFX4 = r"""
         rift:() => { S2.whoosh(c, g, t, {d:0.9, v:0.4, down:true}); tone(t, 60, 1, 0.05, 'sawtooth'); tone(t, 61, 1, 0.05, 'sawtooth'); },
         puddle:() => { const n = noiseSrc(c, t, t + 0.4), x = bp(c, 1200, 0.8), ng = decayEnv(c, t, 0.002, 0.3, 0.18); n.connect(x); x.connect(ng); ng.connect(g.sfx); for(let i = 0; i < 5; i++) S2.drip(c, g, t + 0.25 + i * rnd(0.08, 0.16)); },
         bloom:() => { S2.amb(c, g, t, {k:'leaves', v:3}); [72, 76, 79].forEach((m, i) => tone(t + 0.2 + i * 0.12, m, 0.8, 0.03)); },
-        hellportal:() => { S2.rumble(c, g, t); [[55, 0.05], [58, 0.04], [61, 0.035]].forEach(([m, a]) => tone(t + 0.2, m, 1.4, a, 'sawtooth')); [79, 76, 71].forEach((m, i) => tone(t + 0.1 + i * 0.25, m, 0.45, 0.03)); },
         fall:() => thud(t),
       }[s] || (() => thud(t)))();
     },

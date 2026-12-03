@@ -1,4 +1,4 @@
-/* === Pop Idol (ENTWURF 03.12., v2 nach Nutzer-Vorlage): langes schwarz-violettes Wellenhaar mit Pony, grüne Augen, Pastell-Holo-Top, kurzer plissierter Holo-Rock,
+/* === Pop Idol (03.12., v2 nach Nutzer-Vorlage, eingehängt über ev2/art4.py): langes schwarz-violettes Wellenhaar mit Pony, grüne Augen, Pastell-Holo-Top, kurzer plissierter Holo-Rock,
    Plateau-Stiefel, Mikro nah am Gesicht (Bildseite links), andere Hand in der Hüfte.
    Ruhe-Moment: kleiner Hüpfer, Mikro-Pose, Hüftschwung, Zwinkern, Glitzer, ein paar Konfettistücke.
    Tod: Spotlight flackert und geht aus, sie zerfällt von unten nach oben in Konfetti und Glitzer, das Mikro fällt (leise Rückkopplung).
@@ -77,14 +77,14 @@ return {svg:sv(body, defs, 1.08), RB}; })();
 SPEC_ART.popidol = B4_PI.svg; try { SPEC_ART_BASE.popidol = B4_PI.svg; } catch(e){}
 
 /* Cheer-Geste (Spotlight/Cheer-Gewinn): Mikro hoch, Lächeln – Drehpunkt = neue Schulter */
-sgIdolGesture = function(h){
+function sgIdolGesture(h){
   if(h.spec !== 'popidol') return; const svg = a3Svg(h); if(!svg) return;
   const arm = svg.querySelector('.sgp-micarm'), sing = svg.querySelector('.sgp-mouth-sing'), smile = svg.querySelector('.sgp-mouth-smile');
   if(h._sgGest && performance.now() - h._sgGest < 900) return; h._sgGest = performance.now();
   a3An(arm, 49, 68, [{transform:'none'}, {transform:'rotate(14deg) translate(-1px,-3px)', offset:.22, easing:'ease-out'}, {transform:'rotate(14deg) translate(-1px,-3px)', offset:.75}, {transform:'none'}], 1100);
   if(sing && smile){ sing.animate([{opacity:1}, {opacity:0, offset:.12}, {opacity:0, offset:.85}, {opacity:1}], {duration:1100}); smile.animate([{opacity:0}, {opacity:1, offset:.12}, {opacity:1, offset:.85}, {opacity:0}], {duration:1100}); }
   a3Later(h, 240, () => AX.sparks(h, ['#ff9ad2', '#6ad0ff', '#fff'], 6, {at:'top', dx:-14, dy:4, dist:26, sz:3, shape:'glint', dur:600}));
-};
+}
 
 /* Ruhe-Moment: kleiner Hüpfer, Mikro-Pose und freier Arm hoch, Zwinkern mit Lächeln, Paillettenglitzer, ein paar Konfettistücke */
 IDLE.popidol = function(h){

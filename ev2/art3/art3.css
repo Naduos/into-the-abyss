@@ -31,12 +31,6 @@
 #playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-head{transform-origin:62px 70px}
 #playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-mic{transform-origin:70px 70px}
 /* Pop Idol: Mic Drop, dann umfallen */
-#playerSide .unit.player.dead[data-death="a3idol"] .sprite>svg{animation:a3IdolFall 1.4s .85s cubic-bezier(.5,0,.8,.5) both}
-#playerSide .unit.player.dead[data-death="a3idol"] .sgp-mic{animation:a3Off .02s .15s forwards}
-#playerSide .unit.player.dead[data-death="a3idol"] .sgp-micarm{transform-box:view-box;transform-origin:77px 76px;animation:a3IdolArm .5s .1s ease-out forwards}
-#playerSide .unit.player.dead[data-death="a3idol"] .sgp-mouth-sing{opacity:0}
-@keyframes a3IdolArm{0%{transform:none}40%{transform:rotate(-30deg)}100%{transform:rotate(-12deg) translate(2px,-2px)}}
-@keyframes a3IdolFall{0%{transform:none;filter:none}18%{transform:rotate(-4deg) translateY(-2px)}64%{transform:translate(40px,-22px) rotate(-95deg) scale(.85)}78%{transform:translate(40px,-27px) rotate(-87deg) scale(.85)}90%{transform:translate(40px,-22px) rotate(-93deg) scale(.85)}100%{transform:translate(40px,-23px) rotate(-91deg) scale(.85);filter:grayscale(.55) brightness(.78)}}
 /* Melody: verpufft in Musiknoten */
 #playerSide .unit.player.dead[data-death="sgfairy"] .sprite>svg{transform-origin:50% 62%;animation:a3NotePoof .62s ease-in forwards}
 #playerSide .unit.player.dead[data-death="sgfairy"] .sgm-wings{animation:none}

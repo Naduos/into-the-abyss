@@ -18,6 +18,4 @@ R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """       
           for(let i = 0; i < 9; i++){ const tt = t + 1.8 + i * 0.12, o = osc(c, 'sine', 420 - i * 25, tt, tt + 0.1), e = decayEnv(c, tt, 0.004, 0.03, 0.08); o.frequency.exponentialRampToValueAtTime(140, tt + 0.08); o.connect(e); e.connect(g.sfx); }
           { const n = noiseSrc(c, t + 1.8, t + 2.9), x = lp(c, 500), e = gainEnv(c, t + 1.8, 0.2, 0.05, 0.5, 0.4); n.connect(x); x.connect(e); e.connect(g.sfx); }
           for(let i = 0; i < 12; i++){ const tt = t + 2.9 + i * (0.11 - i * 0.006); ring(tt, [2600 + i * 60], 0.012, 0.05); } ring(t + 4.0, [1900, 3100], 0.025, 0.4); },
-        a3idol:() => { { const n = noiseSrc(c, t + 0.15, t + 0.9), x = bp(c, 900, 1), e = gainEnv(c, t + 0.15, 0.4, 0.02, 0.05, 0.1); x.frequency.setValueAtTime(700, t + 0.15); x.frequency.exponentialRampToValueAtTime(2400, t + 0.85); n.connect(x); x.connect(e); e.connect(g.sfx); }
-          thud(t + 0.97, 0.16); ring(t + 0.98, [2093], 0.012, 0.9); thud(t + 1.6, 0.24); [76, 72, 67].forEach((m, i) => tone(t + 1.9 + i * 0.18, m, 0.5, 0.018, 'sine')); },
         kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""")

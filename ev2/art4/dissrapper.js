@@ -1,4 +1,4 @@
-/* === Diss Rapper – neues Modell (Entwurf 03.12.): Basecap nach hinten, offener schwarzer Hoodie über Grafik-Shirt, Silberketten, Ringe,
+/* === Diss Rapper – neues Modell (03.12., eingehängt über ev2/art4.py): Basecap nach hinten, offener schwarzer Hoodie über Grafik-Shirt, Silberketten, Ringe,
    Mikro mit Kabel in der ausgestreckten Hand (zum Gegner), andere Hand mit Geste vor dem Bauch.
    Nur die Figur ist neu. Ruhe-Moment (IDLE.dissrapper), Tod (sgmicdrop), Angriff (ATK_DEFS.dissrapper) bleiben unverändert;
    dafür behält die Figur die alten Gruppen und Drehpunkte (innere Koordinaten wie bisher):

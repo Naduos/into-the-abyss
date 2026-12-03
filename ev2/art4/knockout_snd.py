@@ -7,5 +7,5 @@ R("""        fall:() => thud(t),""", """        kodaze:() => { const tw = (tt, f
           thud(t + 1.6, 0.1); thud(t + 2.25, 0.5); thud(t + 2.45, 0.16); },
         fall:() => thud(t),""")
 # Ruhe: gloves (zwei dumpfe Leder-Klatscher, Handschuhe vor der Brust)
-R("""        chime:   () => {""", """        gloves:  () => { [0.45, 0.75].forEach(d => { N(380, 1.2, 0.07, 0.05, d); T(140, 90, 0.08, 0.02, 'sine', d, false); }); },
-        chime:   () => {""")
+R("""        dream:   () =>""", """        gloves:  () => { [0.45, 0.75].forEach(d => { N(380, 1.2, 0.07, 0.05, d); T(140, 90, 0.08, 0.02, 'sine', d, false); }); },
+        dream:   () =>""")
