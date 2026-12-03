@@ -405,7 +405,7 @@ Kuerzel: N normal, U Upgrade, F Foil, FU Foil+Upgrade. Spalten: Karte, Variante,
 
 - Piercing Round / Blast Arrow Foil: Detonate bleibt 1 (md: +1). Begruendung: +1 verdoppelt sonst den Schaden. Entscheidung Nutzer noetig.
 - Spotter's Glass Foil zieht 2 (Engine-Regel Foil verdoppelt Ziehen), Scout Ahead / Rhythm of the Hunt: Foil-Zeilen wie md.
-- Double Tap Foil skaliert den Bedingungsbonus nicht (+3 bleibt 3). Kein Praezedenzfall, nicht geaendert.
+- Double Tap Foil: Momentum-Bonus jetzt x1,5 (+5 je Treffer, Schwelle 3 bleibt), gemessen 14/24 (0/3 Momentum). Piercing Round Foil: Detonate bleibt 1, dafuer 'Then apply 5 Mark' (FU 8). Blast Arrow Foil unveraendert (Schaden und Mark x1,5, Detonate 1). Stand 03.12., Bild /tmp/de_foil_fix.png.
 - tests/c3/gt.js: 1 Fehlschlag 'Poison L auf Spreading Infection' (Assassin-Karte, nicht Deadeye, vermutlich vorbestehend).
 - Taunt: Ritter nimmt 23 statt 10 mit und ohne Cover (bestehendes Verhalten, nicht Cover-bezogen).
 - Gegnerblock absorbiert Cover-Schuss: nicht testbar, Block wird vor dem Gegnerzug geleert.

@@ -51,9 +51,9 @@ const DE_C = {
   de_lowprofile:{name:'Low Profile', rarity:'common', cost:1, type:'block', block:6, ax:{lowMark:5}, up:{block:2}, upText:'8 Block', c3kw:['Mark (Archer)']},
   /* ===== Uncommon ===== */
   de_painttarget:{name:'Paint Target', rarity:'uncommon', cost:1, type:'skill', mark:20, up:{mark:5}, upText:'25 Mark'},
-  de_piercinground:{name:'Piercing Round', rarity:'uncommon', cost:2, type:'attack', dmg:8, detonate:1, foilKeepDet:true, up:{dmg:3}, upText:'11 damage'},
+  de_piercinground:{name:'Piercing Round', rarity:'uncommon', cost:2, type:'attack', dmg:8, detonate:1, foilKeepDet:true, foilMark:true, up:{dmg:3}, upText:'11 damage'},
   de_huntvolley:{name:"Hunter's Volley", rarity:'uncommon', cost:2, type:'attack', aoe:true, dmg:3, mark:5, up:{dmg:2}, upText:'5 damage'},
-  de_doubletap:{name:'Double Tap', rarity:'uncommon', cost:1, type:'attack', dmg:4, hits:2, crit:true, cond:{if:'momentum', n:3, dmg:3}, up:{dmg:1}, upText:'5 damage per hit'},
+  de_doubletap:{name:'Double Tap', rarity:'uncommon', cost:1, type:'attack', dmg:4, hits:2, crit:true, cond:{if:'momentum', n:3, dmg:3}, foilCond:true, up:{dmg:1}, upText:'5 damage per hit'},
   de_springsnare:{name:'Spring Snare', rarity:'uncommon', cost:1, type:'skill', ax:{...c3TrapCard('springsnare'), c3n:10, c3m:2}, up:{ax:{c3n:4}}, upText:'14 damage', c3kw:['Trap', 'Crit', 'Momentum (Archer)'], foilAx:['c3n', 'c3m'],
     txt:deTrapLine(false, (s, x, b) => `the enemy takes ${C3V(x, b, 'c3n')} damage – Crit if it has 20+ Marks. Gain ${C3V(x, b, 'c3m')} Momentum.`)},
   de_spottercall:{name:"Spotter's Call", rarity:'uncommon', cost:1, type:'block', block:5, ax:{sc:10}, up:{block:2, ax:{sc:5}}, upText:'7 Block, 15 Mark', c3kw:['Mark (Archer)']},
@@ -118,7 +118,10 @@ C3_RADIUS_NONE.add('ar_scoutahead');
 /* Foil-Sonderfaelle */
 { const _af = applyFoil; applyFoil = function(s, d){
     const dd = d || {};
-    if(dd.foilKeepDet){ const dt = s.detonate; _af.apply(this, arguments); s.detonate = dt; return; }   // Foil: Detonate 1 bleibt 1 (1 -> 2 waere +100 %, Schaden und Marks skalieren wie ueblich)
+    if(dd.foilKeepDet){ const dt = s.detonate; _af.apply(this, arguments); s.detonate = dt;
+      if(dd.foilMark) s.ax = {...s.ax, afterMark:s.upgraded ? 8 : 5};                    // Piercing Round Foil: Detonate bleibt 1, dafuer Mark nach dem Treffer (+5, mit Upgrade +8)
+      return; }
+    if(dd.foilCond){ _af.apply(this, arguments); const b = (dd.cond && dd.cond.dmg) || 0; s.ax = {...s.ax, c3:'dtfoil', dtX:Math.max(b + 1, Math.round(b * 1.5)) - b}; return; }   // Double Tap Foil: auch der Momentum-Bonus x1,5 (mind. +1), Schwelle bleibt   // Foil: Detonate 1 bleibt 1 (1 -> 2 waere +100 %, Schaden und Marks skalieren wie ueblich)
     if(dd.deFoil){ _af.call(this, s, d); const c0 = d.cost + (s.upgraded && d.up && d.up.cost ? d.up.cost : 0); s.cost = Math.max(0, c0); delete s.foilCost; if(s.foilDraw){ s.draw = 0; delete s.foilDraw; } dd.deFoil(s); return; }
     if(dd.foilAx){ const c0 = s.cost, dr = s.draw; _af.call(this, s, d); const f = v => Math.max(v + 1, Math.round(v * 1.5)); const ax = {...s.ax}; for(const k of dd.foilAx) if(ax[k] > 0) ax[k] = f(ax[k]); s.ax = ax; s.cost = c0; delete s.foilCost; if(s.foilDraw){ s.draw = dr; delete s.foilDraw; } return; }
     if(dd.foilCost0){ const dr = s.draw; _af.call(this, s, d); s.draw = dr; s.cost = 0; s.foilCost = true; delete s.foilDraw; return; }
@@ -152,3 +155,9 @@ const deCoverCard = key => { const d = CARDS[key]; return !!(d && DE_COVF.some(f
     if(g.type === 'cuts' && NOCUTS.has(c.key)) return 'Nothing to repeat on this card';
     return r; }; }
 { const _gf = gemFx; gemFx = function(g){ const r = _gf.apply(this, arguments); return g && !g.rune && g.type === 'covergem' && typeof r === 'string' ? r + ' (Cover cards only)' : r; }; }
+
+/* Double Tap Foil: Momentum-Bonus x1,5 (Treffer-Haken + Text) */
+C3H.dtfoil = {pre:(h, c, s, d, t, r, K) => { K.dtMet = (h.status.momentum || 0) >= ((d.cond && d.cond.n) || 3); }, hit:(h, s, t, K) => K.dtMet ? (s.ax.dtX || 0) : 0};
+{ const _ct = condText; condText = function(d, s, top){ let r = _ct.apply(this, arguments);
+    try { if(s && s.ax && s.ax.dtX && d.cond && d.cond.dmg) r = r.replace(`<b>+${d.cond.dmg}</b>`, `<b>+${d.cond.dmg + s.ax.dtX}</b>`); } catch(e){}
+    return r; }; }
