@@ -251,9 +251,10 @@ GEM_TYPES.runegem.fx = () => 'The first time this card is played each fight: for
       if(x.rfGate) L.push(`The hero with the fewest Portal gains <b class="up">${x.rfGate}</b> Portal.`);
       if(x.rfRune && !L.some(l => /^Relay\.$/.test(l))) L.push('Relay.');
       const rnd = !needsTarget(s) && !s.dmg && !s.aoe;
-      if(s.rfRn === 'impact') L.push(cnd(cndOn('rfMom', 1), 'Spend all Momentum: +2 damage each.'));
-      if(s.rfRn === 'hinder') L.push(cnd(cndOn('rfMom', 3), `Spend all Momentum: 1 Weak and Vulnerable per 3${rnd ? ', random enemy' : ''}.`));
-      if(s.rfRn === 'valor') L.push(cnd(cndOn('rfMom', 3), 'Spend all Momentum: ALL gain 1 Might per 3.')); } catch(e){}
+      const rfx = h => h.replace('class="cnd', 'class="cnd rfx');   // markiert die Runen-Zeile: passt sie nicht auf die Karte, wird sie zum "+"-Abzeichen (runes2.js)
+      if(s.rfRn === 'impact') L.push(rfx(cnd(cndOn('rfMom', 1), 'Spend all Momentum: +2 damage each.')));
+      if(s.rfRn === 'hinder') L.push(rfx(cnd(cndOn('rfMom', 3), `Spend all Momentum: 1 Weak and Vulnerable per 3${rnd ? ', random enemy' : ''}.`)));
+      if(s.rfRn === 'valor') L.push(rfx(cnd(cndOn('rfMom', 3), 'Spend all Momentum: ALL gain 1 Might per 3.'))); } catch(e){}
     return r; }; }
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments);
     try { if(s.rfRelay) add('Relay'); if(s.ax && (s.ax.rfRelay || s.ax.rfPortal || s.ax.rfPortalAll || s.ax.rfFewest || s.ax.rfGate || s.ax.rfMercy)) add('Portal'); } catch(e){}

@@ -274,3 +274,7 @@ Build `dev` nach Fixes, Tests auf `/tmp/rft/g.html`, Skripte `/tmp/rft/t*.py`.
 | Koop: rune forge | gleich | gleich | OK |
 | Koop: Rune Forge: Beutel gleich | gleich | gleich | OK |
 | Koop: naechste Runde | gleich | gleich | OK |
+
+## Nachtrag 03.12.: "No room" entfernt, Schrift + "+"-Abzeichen
+- Sperre (105 Zeichen) entfernt. `runes2.js`: Schrift schrumpft bis RF_FS_MIN 8.5 px (Grundschrumpfung ging bis 7.5); passt es nicht, wird die Runen-Zeile (`.rfx`, markiert in `rift.js`) entfernt und unten links ein violettes "+" gezeigt (Tooltip: Runensymbol, Name, Effekt, Hover-Begriffe gelb; Touch ueber touchstart).
+- Test: 224 bisher gesperrte Paare (Impact/Hindrance/Valor x ra_/ar_ x 4 Varianten) + alle 520 erlaubten Paare gerendert: 0 abgeschnitten, nur Harmonic Lattice + Hindrance (4 Varianten) braucht "+", Rest lesbar verkleinert (min 8.5 px). Kampf: Hindrance (Weak), Valor (Might), Impact wirken voll trotz "+". Bilder /tmp/rune_plus.png, /tmp/rune_shrink.png. evcoop2 16x SAME.

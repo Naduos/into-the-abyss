@@ -169,7 +169,6 @@ const RUNE_FX = {
   },
 };
 /* Zielwechsel beidseitig: Gem "nur Self" (Mercy Gate) gegen Runen, die das Ziel aendern; Shelter gegen Angriffs-Edelsteine */
-const RF_LINE = new Set(['rn_impact', 'rn_hinder', 'rn_valor']), RF_TEXT_MAX = 105;
 const RF_RETARGET = new Set(['rn_wide', 'rn_focus', 'rn_shelter', 'rn_mend']);
 function rfFits(c, key, extraGem){
   const rk = (RUNE_TYPES[key] || {}).key; if(!rk) return 'Unknown Rune';
@@ -181,7 +180,6 @@ function rfFits(c, key, extraGem){
   const probe = rfApplyTo(rfPlain(c2), c2, rk, D);
   if(rfSame(rfPlain(c2), probe)) return 'No effect on this card';
   if(RF_RETARGET.has(rk) && D.selfGem && probe.rfTgt) return 'Only on Self cards';
-  if(RF_LINE.has(rk)){ try { const t = cardDesc({...c2, rune:rfNewRune(key, true)}).replace(/<[^>]+>/g, ''); if(t.length > RF_TEXT_MAX) return 'No room on this card'; } catch(e){} }   // Runen mit eigener Textzeile nur, wenn der Text noch auf die Karte passt
   return '';
 }
 function rfApplyTo(s0, c, rk, D){ const s = {...s0, ax:s0.ax ? {...s0.ax} : s0.ax}; RUNE_FX[rk].apply(s, c, D || rfDesc(c)); return s; }
@@ -285,18 +283,34 @@ function rfRuneGem(h, c){
     try { if(c && c.rune && c.key){ const s = stats(c); if(s.rfTgt === 'all') return false; if(s.rfTgt === 'any') return true; } } catch(e){}
     return _ht.apply(this, arguments); }; }
 
-/* ---------- Kartentext: bei Runen-Zeilen nie ueber den Kartenrand (Schrift schrumpft schrittweise, wenn der Text die Raute erreicht) ---------- */
+/* ---------- Kartentext: Runen-Zeilen nie ueber den Kartenrand ----------
+   (a) Schrift schrittweise kleiner bis RF_FS_MIN (nicht kleiner als die kleinsten Kartentexte, sonst unleserlich);
+   (b) passt es dann noch nicht: Runen-Zeile (.rfx) raus, unten links ein violettes "+" mit Tooltip (Runen-Symbol, Name, Effekttext) */
+const RF_FS_MIN = 8.5;
+const rfPlusTip = (c, lines) => { const T = RUNE_TYPES[c.rune.type] || {}, txt = lines.map(l => l.innerHTML.replace(/<span class="rnv">([^<]*)<\/span>/g, '$1').replace(/<span class="rnv">([^<]*)<\/span>/g, '$1')).join('<br>');   // Hover-Begriffe (kwy) bleiben gelb
+  return `<div class="tl"><span class="ti">${runeSVG(c.rune, 20)}</span><b>${T.name || 'Rune'}</b></div><div style="margin-top:4px">${txt}</div><div class="tpsub">Rune effect</div>`; };
+{ const st = document.createElement('style'); st.textContent = '.card .rfplus{position:absolute;left:6px;bottom:5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a2a82,#1a0f33);border:1.5px solid #b47cff;color:#d6b8ff;font:900 14px/13px Inter,sans-serif;text-align:center;box-shadow:0 0 5px #8a4ae0aa,inset 0 0 3px #000;z-index:5;cursor:help;pointer-events:auto}#tip .kwy{color:#ffe08a;font-weight:700}.card .rfplus:hover{background:radial-gradient(circle at 35% 30%,#6a3ab2,#2a1650);color:#fff}'; document.head.appendChild(st); }
 { const _mc = makeCard; makeCard = function(c){
     const el = _mc.apply(this, arguments);
     try { if(!PREVIEW && c && c.key && (c.rune || c.key.startsWith('ra_') || c.key === 'giftrift')){
+      const d0 = el.querySelector('.cdesc'), in0 = d0 && (d0.querySelector('.tinydesc') || d0), st0 = in0 ? in0.getAttribute('style') : null;
       const fit = n => { try {
         const d = el.querySelector('.cdesc'); if(!d) return;
         if(!el.isConnected || !el.offsetHeight){ if(n < 40) requestAnimationFrame(() => fit(n + 1)); return; }
-        let fs = parseFloat(d.style.fontSize) || 12;
-        for(let i = 0; i < 8; i++){
-          const rg = document.createRange(); rg.selectNodeContents(d); const tb = rg.getBoundingClientRect(), r = el.getBoundingClientRect(), k = el.offsetHeight / (r.height || 1);
-          if((r.bottom - tb.bottom) * k >= 14 || fs <= 8.5) break;
-          fs -= .5; d.style.fontSize = fs + 'px';
-        } } catch(e){} };
-      requestAnimationFrame(() => fit(0)); } } catch(e){}
+        const inner = d.querySelector('.tinydesc') || d;
+        const gapOf = () => { const rg = document.createRange(); rg.selectNodeContents(d); const tb = rg.getBoundingClientRect(), r = el.getBoundingClientRect(); return (r.bottom - tb.bottom) * el.offsetHeight / (r.height || 1); };
+        const shrink = gap => { if(st0 === null) inner.removeAttribute('style'); else inner.setAttribute('style', st0);   // Grundgroesse, die Grundschrumpfung (bis 7.5) hat noch nicht auf die Raute geachtet
+          let fs = parseFloat(getComputedStyle(inner).fontSize) || 12;
+          const ok = () => gapOf() >= gap && d.scrollHeight <= d.clientHeight + 1;
+          for(let i = 0; i < 12 && !ok() && fs > RF_FS_MIN; i++){ fs = Math.max(RF_FS_MIN, fs - .5); inner.style.fontSize = fs + 'px'; inner.style.lineHeight = '1.1'; }
+          return ok(); };
+        if(shrink(14)) return;
+        const L = c.rune ? [...d.querySelectorAll('.rfx')] : [];
+        if(!L.length) return;
+        const tip = rfPlusTip(c, L); L.forEach(l => l.remove());
+        const b = document.createElement('div'); b.className = 'rfplus'; b.textContent = '+';
+        b.dataset.tip = (RUNE_TYPES[c.rune.type] || {}).name + ': ' + L.map(l => l.textContent.replace(/\s+/g, ' ').trim()).join(' '); b._tipHtml = tip; b.dataset.tiph = encodeURIComponent(tip);
+        el.appendChild(b); el.dataset.rfplus = '1'; shrink(20);
+      } catch(e){ console.error(e); } };
+      requestAnimationFrame(() => requestAnimationFrame(() => fit(0))); } } catch(e){}
     return el; }; }
