@@ -31,7 +31,7 @@ function botStep(specIdx){
       let bestA = null, bestS = -1e9;
       const inc = typeof incomingFor === 'function' ? incomingFor(h) : 0;
       for(let i = 0; i < h.hand.length; i++){
-        const c = h.hand[i], d = CARDS[c.key], s = stats(c);
+        const c = h.hand[i], d = (typeof cardD === 'function' ? cardD(c) : CARDS[c.key]), s = stats(c);
         if(d.unplayable || s.cost > h.energy || s.depthCost > (h.status.depth || 0) || lacksSanity(h, s) || (typeof noServant === "function" && noServant(h, s)) || (typeof axBlocked === "function" && axBlocked(h, s))) continue;
         if(BOTSTATE.stuck[c.id]) continue;
         let target = null, opt, target2, pickArr;

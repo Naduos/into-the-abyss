@@ -67,3 +67,9 @@ s = s[:_scr.end(1)] + '\n/* === RIFT ARCHITECT (03.12.) === */\n' + _js + '\n' +
 
 # Rune einsetzen: Gems, die mit der Rune keine Wirkung haetten, gehen in den Beutel zurueck (Reducer, koop-sicher)
 R("      if(g.rune) c.rune = g; else c.gems.push(g);\n      h.gems = h.gems.filter(x => x !== g); return;", "      if(g.rune) c.rune = g; else c.gems.push(g);\n      h.gems = h.gems.filter(x => x !== g);\n      if(g.rune && typeof rfEjectGems === 'function'){ try { rfEjectGems(h, c); } catch(e){ console.error(e); } }\n      return;")
+
+# Kartentyp durch Rune (Shelter -> Block, Mending -> Skill): jede Kartenabfrage CARDS[c.key] laeuft ueber cardD(c) (ohne Rune identisch)
+_cn = len(_re.findall(r"CARDS\[([a-z][a-z0-9]*(?:\.c)?)\.key\](?!\s*=[^=])", s))
+s = _re.sub(r"CARDS\[([a-z][a-z0-9]*(?:\.c)?)\.key\](?!\s*=[^=])", lambda m: "cardD(" + m.group(1) + ")", s)
+s = s.replace("function cardD(c){\n  const d = cardD(c);", "function cardD(c){\n  const d = CARDS[c.key];")
+print('cardD sites', _cn)

@@ -22,6 +22,25 @@ const rfRuneCards = list => list.filter(c => c.rune).length;
 
 /* ---------- Wirkungsbeschreibung ---------- */
 const RF_ENEMY_DEBUFFS = ['weak', 'vuln', 'poison', 'burn', 'ice', 'mark'], RF_ENEMY_ALL = {weak:'weakAll', vuln:'vulnAll', poison:'poisonAll', burn:'burnAll', ice:'iceAll', mark:'markAll'};
+
+/* ---------- Kartentyp durch Rune: Shelter (Schaden -> Block) macht die Karte zum Block, Mending (Block -> Heilung) zum Skill.
+   cardD(c) ersetzt im ganzen Spiel CARDS[c.key] (Regex in rift.py); ohne Rune oder ohne Typwechsel kommt exakt CARDS[c.key] zurueck.
+   Die Typ-Kopie wird je Kartendefinition gecacht, die Entscheidung haengt nur von Rune + Definition ab (koop-deterministisch). ---------- */
+const RF_TYPE_CACHE = new WeakMap();
+function rfTypeOf(c, d){
+  if(!c.rune || c._rfNo || !d) return null;
+  const k = rfRuneKey(c.rune), t = d.type;
+  if(k === 'rn_shelter') return (t === 'attack' || t === 'skill') && !d.blockStrike && !d.backstab ? 'block' : null;
+  if(k === 'rn_mend') return t === 'block' && !d.dmg && !d.dmgMax && !d.blockStrike ? 'skill' : null;
+  return null;
+}
+function cardD(c){
+  const d = CARDS[c.key];
+  if(!c.rune || !d) return d;
+  const t = rfTypeOf(c, d); if(!t || t === d.type) return d;
+  let m = RF_TYPE_CACHE.get(d); if(!m) RF_TYPE_CACHE.set(d, m = {});
+  return m[t] || (m[t] = {...d, type:t, rfType0:d.type});
+}
 const rfPlain = c => stats({...c, rune:null});
 function rfDesc(c){
   const d = CARDS[c.key], s = rfPlain(c), x = s.ax || {};
