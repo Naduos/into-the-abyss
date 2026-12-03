@@ -135,7 +135,7 @@ function rfRelayRun(h, c, s, K){
   for(const u of living()){
     if(u === h || u === rec || portalOf(u) <= 0) continue;
     if(all) continue;
-    rfGive(u, v, h); if(!cor) rfLose(u);
+    globalThis.rfGive(u, v, h); if(!cor) rfLose(u);
   }
   if(!all && portalOf(h) > 0 && !rfEmpty(v)){                                       // eigenes Portal: Kopie kommt zu Beginn des naechsten Zuges (auch Solo, auch bei Selbstkarten)
     const q = (h.rfFold = h.rfFold || []); if(q.length < 4){ q.push({...v}); h.status.raFold = q.length; if(!cor) rfLose(h); rfFx(h, 3); }
@@ -157,7 +157,7 @@ function rfFoldArrive(h){
         if(S.round === 1) rfStartFight(h);
         for(const u of heroList()) if(u.status.raHorizon){ delete u.status.raHorizon; if(!PREVIEW) updateUnit(u); }
         delete h.status.raBeacon; delete h.status.raBlueprint;
-        rfFoldArrive(h);
+        globalThis.rfFoldArrive(h);
         if(h.status.raEngine) gainMomentum(h, h.status.raEngine);
         if(h.status.raOpenRift) rfPortalAdd(rfFewest(), h.status.raOpenRift);
       }
@@ -210,7 +210,7 @@ function rfStartFight(h){
       if(K.rfShardOn) living().forEach(u => gainBlock(u, x.rfShard, true));
       if(K.rfKTOn){ const u = K.c3r || h; c3Energy(u, x.rfKT); }
       if(!T.types.includes(d.type)) T.types.push(d.type);
-      if(rfIs(h) && !c.wormFrom && s.rfRelay && !h.dead){ for(let i = 0; i < Math.max(1, s.repeats || 1); i++) rfRelayRun(h, c, s, K); }
+      if(rfIs(h) && !c.wormFrom && s.rfRelay && !h.dead){ for(let i = 0; i < Math.max(1, s.repeats || 1); i++) globalThis.rfRelayRun(h, c, s, K); }
       if(x.rfMercy){ for(const u of living()) if(portalOf(u) > 0) heal(u, x.rfMercy); }
       if(x.rfGate && !h.dead){ rfPortalAdd(rfFewest(), x.rfGate); }
       if(!PREVIEW) updateUnit(h);
@@ -259,5 +259,5 @@ GEM_TYPES.runegem.fx = () => 'The first time this card is played each fight: for
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments);
     try { if(s.rfRelay) add('Relay'); if(s.ax && (s.ax.rfRelay || s.ax.rfPortal || s.ax.rfPortalAll || s.ax.rfFewest || s.ax.rfGate || s.ax.rfMercy)) add('Portal'); } catch(e){}
     return r; }; }
-Object.assign(globalThis, {rfT, rfIs, portalOf, rfFx, rfFewest, rfLose, rfDiffRunes, rfAddDmg, rfEmpty, rfVals, rfGive});
+Object.assign(globalThis, {rfT, rfIs, portalOf, rfFx, rfFewest, rfLose, rfDiffRunes, rfAddDmg, rfEmpty, rfVals, rfGive, rfRelayRun, rfFoldArrive});   // Relay-Animation (relay_fx.js) umhuellt diese ueber globalThis
 }
