@@ -2,7 +2,8 @@
        Sturm-Bogenschützin nach Nutzervorlage: aschblondes Haar mit Flechtkranz und Seitenzopf, lose Strähnen wehen im Sturm nach links,
        leuchtend blau-weiße Augen, dunkelblaue Lederrüstung mit Gold-/Bronzebeschlägen (Schulterplatten, Brustplatte mit Blitz-Sigel,
        Panzerschurz), zerfetzter Sturmumhang, Köcher mit Blitzpfeilen, geschwungener Recurve-Bogen, um den kleine Blitze knistern.
-       Ruhe-Moment: ein Blitz läuft die Sehne entlang, Haar knistert und hebt sich, Augen glühen kurz auf.
+       Ruhe-Moment (2 Fassungen): A zieht einen Blitzpfeil aus dem Köcher, Blitz springt auf die Sehne, Haar weht hoch, Pfeil zurück;
+       B Sturmruf: Blitz schlägt in die Bogenspitze, Bogen lädt sich auf, Umhang und Haar peitschen.
        Tod: entlädt sich in Blitzen, der Körper verweht als Funken und Fetzen nach links, der Umhang reißt los; nur der Bogen fällt und bleibt knisternd liegen. === */
 const SW4 = (() => {
   const OL = '#0a0c14', K = 1.08, GRIP = [99, 98];
@@ -123,25 +124,65 @@ ${head}
 SPEC_ART.stormweaver = sv(body, defs, SW4.K); try { SPEC_ART_BASE.stormweaver = SPEC_ART.stormweaver; } catch(e){}
 })();
 
-/* ---------- Ruhe-Moment: Blitz läuft die Sehne hinab und wieder hinauf, Haar knistert und hebt sich, Augen glühen auf, Funken an den Bogenspitzen ---------- */
-IDLE.stormweaver = function(h){
-  const st = a3Q(h, '.sw4-strands'), eyes = a3Q(h, '.sw4-eyes'), zaps = a3Q(h, '.sw4-zaps'), arm = a3Q(h, '.sw4-bodyR .sw4-up'); if(!st) return null;
-  const D = 2600, [GX, GY] = SW4.GRIP, x = GX - 10.5;
-  const g = a3Add(h, `<path d="M${x} ${GY - 55} L${x} ${GY + 55}" stroke="#bfe6ff" stroke-width="3.4" fill="none" opacity="0" style="filter:blur(1.2px)"/>
-    <path d="M${x} ${GY - 55} l-1.6 6 l2.6 5 l-2.4 6 l2.2 6 l-2 6 l2.4 6 l-2.6 6 l2 6 l-2.2 6 l2.4 6 l-2.2 6 l2.6 6 l-2.4 6 l2 6 l-2.2 6 l1.6 6 l-.8 6.4" stroke="#f4fbff" stroke-width="1.3" fill="none" stroke-linejoin="round" pathLength="100" stroke-dasharray="16 120" stroke-dashoffset="16" opacity="0" style="filter:drop-shadow(0 0 1.8px #5ab0ff)"/>`, 'sw4-izap', '.sw4-bow');
-  if(g){ const [glow, bolt] = g.children;
-    bolt.animate([{strokeDashoffset:16, opacity:0}, {strokeDashoffset:16, opacity:1, offset:.08}, {strokeDashoffset:-104, opacity:1, offset:.42}, {strokeDashoffset:-104, opacity:0, offset:.44}, {strokeDashoffset:-104, opacity:0, offset:.5}, {strokeDashoffset:16, opacity:1, offset:.52}, {strokeDashoffset:16, opacity:1, offset:.56}, {strokeDashoffset:-104, opacity:0, offset:.85}, {strokeDashoffset:-104, opacity:0}], {duration:D * .8, easing:'linear', fill:'forwards'});
-    glow.animate([{opacity:0}, {opacity:.55, offset:.15}, {opacity:.35, offset:.4}, {opacity:.6, offset:.55}, {opacity:0, offset:.85}, {opacity:0}], {duration:D * .8, fill:'forwards'});
-    a3Kill(g, D); }
-  a3An(st, 50, 44, [{transform:'none'}, {transform:'rotate(5deg) scale(1.04,1.1)', offset:.18}, {transform:'rotate(3deg) scale(1.03,1.08)', offset:.3}, {transform:'rotate(6deg) scale(1.05,1.12)', offset:.46}, {transform:'rotate(1deg)', offset:.72}, {transform:'none'}], D);
-  if(eyes) eyes.animate([{filter:'drop-shadow(0 0 1.6px #6ac0ff)'}, {filter:'drop-shadow(0 0 3px #8ad0ff) brightness(1.25)', offset:.2}, {filter:'drop-shadow(0 0 2.4px #8ad0ff) brightness(1.15)', offset:.55}, {filter:'drop-shadow(0 0 1.6px #6ac0ff)'}], D);
-  if(zaps) zaps.animate([{opacity:1}, {opacity:1.6, offset:.2}, {opacity:1}], D);
-  if(arm) a3An(arm, 78, 77, [{transform:'none'}, {transform:'rotate(-2deg)', offset:.2}, {transform:'rotate(-2deg)', offset:.6}, {transform:'none'}], D);
-  [[.12, GX - 10, GY - 56], [.4, GX - 10, GY + 56], [.62, GX - 10, GY - 56]].forEach(([k, px, py]) => a3Later(h, D * .8 * k, () => { const p = a3Pos(h, 62 + (px - 62) * SW4.K, 157 + (py - 157) * SW4.K); AX.sparks(h, ['#eaf8ff', '#8ac8ff'], 4, {dx:p.dx, dy:p.dy, dist:10, sz:2.5, shape:'glint', dur:320}); }));
-  /* kleine Funken in den Strähnen */
-  a3Later(h, D * .22, () => { const zz = a3Add(h, `<path d="M36 26 l3 3 l-2 1 l3 3 M26 44 l3 1 l-1 2 l4 1" stroke="#eaf8ff" stroke-width=".9" fill="none" style="filter:drop-shadow(0 0 1.4px #6ac0ff)"/>`, 'sw4-hz', '.sw4-strands > g');
-    if(zz){ zz.animate([{opacity:0}, {opacity:1, offset:.1}, {opacity:0, offset:.3}, {opacity:.8, offset:.45}, {opacity:0, offset:.6}, {opacity:0}], {duration:900, fill:'forwards'}); a3Kill(zz, 950); } });
-  return 'crack'; };
+/* ---------- Ruhe-Momente (zwei Fassungen, Zufall): A = Blitzpfeil aus dem Köcher, B = Sturmruf ---------- */
+const SW4_IDLE = {
+  /* A: greift über die Schulter in den Köcher, zieht einen Blitzpfeil, ein Blitz springt von der Spitze auf die Sehne und läuft sie hinab,
+        das Haar weht hoch; der Pfeil wandert zurück in den Köcher */
+  A(h){
+    const arm = a3Q(h, '.sw4-armL'), st = a3Q(h, '.sw4-strands'), eyes = a3Q(h, '.sw4-eyes'); if(!arm) return null;
+    const D = 3600, SH = [45, 78], HD = [38.2, 107.6], [GX, GY] = SW4.GRIP, RQ = 140, RU = 112, AR = -150;
+    const ang = [{transform:'rotate(0deg)'}, {transform:`rotate(${RQ}deg)`, offset:.15}, {transform:`rotate(${RQ}deg)`, offset:.2}, {transform:`rotate(${RU}deg)`, offset:.32}, {transform:`rotate(${RU - 3}deg)`, offset:.48}, {transform:`rotate(${RU}deg)`, offset:.62},
+      {transform:`rotate(${RQ}deg)`, offset:.75}, {transform:`rotate(${RQ}deg)`, offset:.8}, {transform:'rotate(0deg)', offset:.95}, {transform:'rotate(0deg)'}];
+    const par = arm.parentNode, nxt = arm.nextSibling; par.appendChild(arm);              // Arm vor den Kopf/Zopf, solange er oben ist
+    const an = a3An(arm, SH[0], SH[1], ang, {duration:D});
+    an.onfinish = an.oncancel = () => { try { par.insertBefore(arm, nxt); } catch(e){} };
+    /* Pfeil im Arm-Koordinatensystem: Befiederung an der Hand, Spitze Richtung Schulter (steckt im Köcher), oben dreht er sich nach außen */
+    const ux = (SH[0] - HD[0]) / 30.4, uy = (SH[1] - HD[1]) / 30.4, L = 34, tx = HD[0] + ux * L, ty = HD[1] + uy * L, fx = HD[0] - ux * 4, fy = HD[1] - uy * 4;
+    const ar = a3Add(h, `<path d="M${fx.toFixed(1)} ${fy.toFixed(1)} L${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="${SW4.OL}" stroke-width="2.6"/><path d="M${fx.toFixed(1)} ${fy.toFixed(1)} L${tx.toFixed(1)} ${ty.toFixed(1)}" stroke="#d8e4f0" stroke-width="1.2"/>
+      <g transform="translate(${tx.toFixed(1)} ${ty.toFixed(1)}) rotate(${(Math.atan2(uy, ux) * 57.3 + 90).toFixed(0)})"><path d="M0 -6 L3 0 L0 -1.6 L-3 0Z" fill="#eaf8ff" stroke="#1a3a6a" stroke-width=".7" style="filter:drop-shadow(0 0 2px #6ac0ff)"/></g>
+      <g transform="translate(${fx.toFixed(1)} ${fy.toFixed(1)}) rotate(${(Math.atan2(uy, ux) * 57.3 + 90).toFixed(0)})"><path d="M0 0 L-3 3 L-3 8 L0 5Z M0 0 L3 3 L3 8 L0 5Z" fill="#bfe6ff" stroke="#1a3a6a" stroke-width=".6"/></g>`, 'sw4-iarr', '.sw4-armL');
+    if(ar){ a3An(ar, HD[0], HD[1], [{transform:'rotate(0deg)', opacity:0}, {transform:'rotate(0deg)', opacity:0, offset:.17}, {transform:'rotate(0deg)', opacity:1, offset:.2}, {transform:`rotate(${AR}deg)`, opacity:1, offset:.32},
+        {transform:`rotate(${AR}deg)`, opacity:1, offset:.62}, {transform:'rotate(0deg)', opacity:1, offset:.75}, {transform:'rotate(0deg)', opacity:0, offset:.8}, {transform:'rotate(0deg)', opacity:0}], {duration:D, fill:'forwards'});
+      a3Kill(ar, D + 50); }
+    /* Welt-Lage der Pfeilspitze in der Haltephase: erst um die Hand (AR), dann um die Schulter (RU) gedreht */
+    const rot = (x, y, cx, cy, d) => { const a = d * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
+    const [t1x, t1y] = rot(tx, ty, HD[0], HD[1], AR), [wx, wy] = rot(t1x, t1y, SH[0], SH[1], RU), sx = GX - 10.5, sy = GY - 40;
+    a3Later(h, D * .36, () => {
+      let d = `M${wx.toFixed(1)} ${wy.toFixed(1)}`; const n = 7; for(let i = 1; i <= n; i++){ const t = i / n, x = wx + (sx - wx) * t, y = wy + (sy - wy) * t - Math.sin(t * Math.PI) * 10 + (i < n ? (i % 2 ? -3 : 3) : 0); d += ` L${x.toFixed(1)} ${y.toFixed(1)}`; }
+      const z = a3Add(h, `<path d="${d}" stroke="#6ab8ff" stroke-width="3" fill="none" opacity=".45" style="filter:blur(1px)"/><path d="${d}" stroke="#f4fbff" stroke-width="1.3" fill="none" stroke-linejoin="round"/>`, 'sw4-iz');
+      if(z){ z.animate([{opacity:0}, {opacity:1, offset:.08}, {opacity:.3, offset:.3}, {opacity:1, offset:.45}, {opacity:0}], {duration:420, fill:'forwards'}); a3Kill(z, 450); }
+      AX.flash(h, '#8ac8ff', {dur:200}); SW4_IDLE._run(h, 1300);
+      const p = a3Pos(h, 62 + (sx - 62) * SW4.K, 157 + (sy - 157) * SW4.K); AX.sparks(h, ['#eaf8ff', '#8ac8ff'], 5, {dx:p.dx, dy:p.dy, dist:12, sz:2.5, shape:'glint', dur:360}); });
+    if(st) a3An(st, 50, 44, [{transform:'none'}, {transform:'none', offset:.34}, {transform:'rotate(9deg) scale(1.05,1.16)', offset:.42}, {transform:'rotate(6deg) scale(1.04,1.12)', offset:.52}, {transform:'rotate(10deg) scale(1.06,1.18)', offset:.6}, {transform:'none', offset:.82}, {transform:'none'}], D);
+    if(eyes) eyes.animate([{filter:'drop-shadow(0 0 1.6px #6ac0ff)'}, {filter:'drop-shadow(0 0 1.6px #6ac0ff)', offset:.34}, {filter:'drop-shadow(0 0 3px #8ad0ff) brightness(1.25)', offset:.4}, {filter:'drop-shadow(0 0 1.6px #6ac0ff)', offset:.7}, {filter:'drop-shadow(0 0 1.6px #6ac0ff)'}], D);
+    return 'crack'; },
+  /* B: Sturmruf – ein Blitz schlägt von oben in die Bogenspitze, der Bogen lädt sich auf (Blitz läuft die Sehne hinab), Umhang und Haar peitschen, Funken am Boden */
+  B(h){
+    const cape = a3Q(h, '.sw4-cape'), st = a3Q(h, '.sw4-strands'), bow = a3Q(h, '.sw4-bow'), eyes = a3Q(h, '.sw4-eyes'), up = a3Q(h, '.sw4-bodyR .sw4-up'); if(!bow) return null;
+    const D = 3000, [GX, GY] = SW4.GRIP, tx = GX - 10, ty = GY - 57;
+    if(up) a3An(up, 78, 77, [{transform:'none'}, {transform:'rotate(-5deg)', offset:.2}, {transform:'rotate(-5deg)', offset:.6}, {transform:'none', offset:.85}, {transform:'none'}], D);
+    a3An(bow, GX, GY, [{transform:'none'}, {transform:'translate(1px,-4px) rotate(-4deg)', offset:.2}, {transform:'translate(1px,-4px) rotate(-4deg)', offset:.6}, {transform:'none', offset:.85}, {transform:'none'}], D);
+    a3Later(h, D * .24, () => {
+      const by = ty - 4, d = `M${tx + 6} -8 L${tx - 2} ${by * .3} L${tx + 5} ${by * .4} L${tx - 3} ${by * .7} L${tx + 3} ${by * .78} L${tx} ${by}`;
+      const z = a3Add(h, `<path d="${d}" stroke="#6ab8ff" stroke-width="4" fill="none" opacity=".45" style="filter:blur(1.2px)"/><path d="${d}" stroke="#f4fbff" stroke-width="1.6" fill="none" stroke-linejoin="round"/>`, 'sw4-iz');
+      if(z){ z.animate([{opacity:0}, {opacity:1, offset:.06}, {opacity:.25, offset:.25}, {opacity:1, offset:.4}, {opacity:0}], {duration:480, fill:'forwards'}); a3Kill(z, 500); }
+      AX.flash(h, '#8ac8ff', {dur:240}); const p = a3Pos(h, 62 + (tx - 62) * SW4.K, 157 + (by - 157) * SW4.K); AX.sparks(h, ['#eaf8ff', '#8ac8ff'], 7, {dx:p.dx, dy:p.dy, dist:16, sz:3, shape:'glint', dur:420});
+      SW4_IDLE._run(h, 1100);
+      bow.animate([{filter:'none'}, {filter:'brightness(1.6) drop-shadow(0 0 2px #6ac0ff)', offset:.1}, {filter:'brightness(1.2) drop-shadow(0 0 1.5px #6ac0ff)', offset:.6}, {filter:'none'}], 1400); });
+    a3Later(h, D * .4, () => { const p = a3Pos(h, 62, 156); AX.sparks(h, ['#eaf8ff', '#8ac8ff'], 6, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:2.4, dist:16, sz:2.5, shape:'glint', dur:420}); });
+    if(cape) a3An(cape, 62, 76, [{transform:'none'}, {transform:'none', offset:.22}, {transform:'skewX(12deg) scaleX(1.1) rotate(3deg)', offset:.32}, {transform:'skewX(4deg) scaleX(1.04)', offset:.44}, {transform:'skewX(9deg) scaleX(1.08) rotate(2deg)', offset:.56}, {transform:'none', offset:.85}, {transform:'none'}], D);
+    if(st) a3An(st, 50, 44, [{transform:'none'}, {transform:'none', offset:.22}, {transform:'rotate(8deg) scale(1.06,1.18)', offset:.32}, {transform:'rotate(3deg) scale(1.03,1.08)', offset:.44}, {transform:'rotate(7deg) scale(1.05,1.14)', offset:.56}, {transform:'none', offset:.85}, {transform:'none'}], D);
+    if(eyes) eyes.animate([{filter:'drop-shadow(0 0 1.6px #6ac0ff)'}, {filter:'drop-shadow(0 0 1.6px #6ac0ff)', offset:.22}, {filter:'drop-shadow(0 0 3px #8ad0ff) brightness(1.3)', offset:.28}, {filter:'drop-shadow(0 0 1.6px #6ac0ff)', offset:.7}, {filter:'drop-shadow(0 0 1.6px #6ac0ff)'}], D);
+    return 'crack'; },
+  /* Blitz läuft die Sehne hinab (gemeinsam für A und B) */
+  _run(h, T){ const [GX, GY] = SW4.GRIP, x = GX - 10.5;
+    const g = a3Add(h, `<path d="M${x} ${GY - 55} L${x} ${GY + 55}" stroke="#bfe6ff" stroke-width="3.4" fill="none" opacity="0" style="filter:blur(1.2px)"/>
+      <path d="M${x} ${GY - 55} l-1.6 6 l2.6 5 l-2.4 6 l2.2 6 l-2 6 l2.4 6 l-2.6 6 l2 6 l-2.2 6 l2.4 6 l-2.2 6 l2.6 6 l-2.4 6 l2 6 l-2.2 6 l1.6 6 l-.8 6.4" stroke="#f4fbff" stroke-width="1.3" fill="none" stroke-linejoin="round" pathLength="100" stroke-dasharray="18 120" stroke-dashoffset="18" style="filter:drop-shadow(0 0 1.8px #5ab0ff)"/>`, 'sw4-izap', '.sw4-bow');
+    if(!g) return; const [glow, bolt] = g.children;
+    bolt.animate([{strokeDashoffset:18, opacity:1}, {strokeDashoffset:-104, opacity:1, offset:.7}, {strokeDashoffset:-104, opacity:0}], {duration:T * .7, easing:'ease-in', fill:'forwards'});
+    glow.animate([{opacity:0}, {opacity:.6, offset:.2}, {opacity:.4, offset:.6}, {opacity:0}], {duration:T, fill:'forwards'}); a3Kill(g, T + 50); }
+};
+IDLE.stormweaver = h => SW4_IDLE[Math.random() < .5 ? 'A' : 'B'](h);
 
 /* ---------- Tod: Entladung (Blitze schlagen aus der Brust), der Körper glüht weiß-blau auf und verweht als Funken/Rüstungsfetzen nach links,
              der Umhang reißt los und fliegt davon; der Bogen fällt und bleibt mit letzten Funken liegen, Brandfleck am Boden ---------- */

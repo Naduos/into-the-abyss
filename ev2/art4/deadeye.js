@@ -2,7 +2,8 @@
        Waldläuferin nach Nutzervorlage: brauner Zopf über der Schulter, mechanisches Zielmonokel mit rotem Laser über dem rechten Auge
        (Zahnrädchen, Lederband), braune Lederrüstung mit vielen Riemen und Stahlschnallen, Kapuzenkragen, fingerlose Handschuhe,
        Compound-Bogen aus Holz und Stahl (Rollen, Kabel, Visier mit grünem Punkt, Stabilisator), Pfeil eingelegt, Köcher auf dem Rücken.
-       Ruhe-Moment: Monokel fokussiert, roter Laserpunkt, Sehne spannen und langsam lösen (ohne Schuss).
+       Ruhe-Moment (2 Fassungen): A dreht am Monokel-Rad, Laser wandert und rastet ein, zufriedener Ausatmer;
+       B zwirbelt den Pfeil durch die Finger, prüft die Spitze, legt ihn zurück.
        Tod: Laser flackert und erlischt, der Körper wird zum Schatten und zerfällt zu Laub; Bogen und Monokel fallen, das Monokel glimmt aus. === */
 const DE4 = (() => {
   const OL = '#0c0906', K = 1.08, GRIP = [95, 98], SX = -9.6;
@@ -125,21 +126,44 @@ ${string}
 SPEC_ART.deadeye = sv(body, defs, DE4.K); try { SPEC_ART_BASE.deadeye = SPEC_ART.deadeye; } catch(e){}
 })();
 
-/* ---------- Ruhe-Moment: Monokel fokussiert (Ring dreht, Linse glüht), Laserpunkt erscheint vor ihr, sie spannt die Sehne, hält den Atem und löst langsam (kein Schuss) ---------- */
-IDLE.deadeye = function(h){
-  const str = a3Q(h, '.de4-str'), draw = a3Q(h, '.de4-draw'), arr = a3Q(h, '.de4-draw2'), ring = a3Q(h, '.de4-ring'), lens = a3Q(h, '.de4-lens'), las = a3Q(h, '.de4-laser'), head = a3Q(h, '.de4-head'); if(!str) return null;
-  const D = 3400, [GX, GY] = DE4.GRIP, NX = GX + DE4.SX, [EX, EY] = DE4.EYE;
-  const kf = [{t:0, x:0}, {t:.14, x:0}, {t:.3, x:-9}, {t:.68, x:-9}, {t:.86, x:0}, {t:1, x:0}];
-  str.animate(kf.map(k => ({d:`path("M${NX} ${GY - 47} L${NX + k.x} ${GY} L${NX} ${GY + 47}")`, offset:k.t})), {duration:D, easing:'ease-in-out'});
-  [draw, arr].forEach(e => e && e.animate(kf.map(k => ({transform:`translateX(${k.x}px)`, offset:k.t})), {duration:D, easing:'ease-in-out'}));
-  if(ring) a3An(ring, EX, EY, [{transform:'none'}, {transform:'none', offset:.08}, {transform:'rotate(90deg)', offset:.24}, {transform:'rotate(90deg)', offset:.8}, {transform:'none'}], D);
-  if(lens) a3An(lens, EX, EY, [{transform:'none', filter:'none'}, {transform:'scale(.62)', filter:'brightness(1.5)', offset:.22}, {transform:'scale(1)', filter:'brightness(1.4)', offset:.3}, {transform:'scale(1)', filter:'brightness(1.4)', offset:.8}, {transform:'none', filter:'none'}], D);
-  if(las) las.animate([{strokeWidth:.9}, {strokeWidth:.9, offset:.2}, {strokeWidth:1.5, offset:.3}, {strokeWidth:1.5, offset:.78}, {strokeWidth:.9}], D);
-  if(head) a3An(head, 62, 68, [{transform:'none'}, {transform:'rotate(2deg)', offset:.25}, {transform:'rotate(2deg)', offset:.75}, {transform:'none'}], D);
-  /* Laserpunkt am rechten Rand (Ziel) */
-  const p = a3Add(h, `<g><circle cx="132" cy="${EY + .4}" r="2.6" fill="#ff3a2a" opacity=".35" style="filter:blur(1px)"/><circle cx="132" cy="${EY + .4}" r="1.2" fill="#ffd0c8"/></g>`, 'de4-dot');
-  if(p){ p.animate([{opacity:0}, {opacity:0, offset:.26}, {opacity:1, offset:.3}, {opacity:.6, offset:.4}, {opacity:1, offset:.5}, {opacity:.7, offset:.62}, {opacity:1, offset:.72}, {opacity:0, offset:.82}, {opacity:0}], {duration:D, fill:'forwards'}); a3Kill(p, D); }
-  return 'click'; };
+/* ---------- Ruhe-Momente (zwei Fassungen, Zufall): A = Monokel einstellen, Laser rastet ein; B = Pfeil zwirbeln und prüfen ---------- */
+const DE4_IDLE = {
+  /* A: lässt die Sehne los, dreht am Rädchen des Monokels (Ring klickt in Stufen), der Laser wandert übers Feld und rastet auf einem Punkt ein; zufriedener Ausatmer */
+  A(h){
+    const arm = a3Q(h, '.de4-armL'), ring = a3Q(h, '.de4-ring'), lens = a3Q(h, '.de4-lens'), las = a3Q(h, '.de4-laser'), up = a3Q(h, '.de4-body .de4-up'), head = a3Q(h, '.de4-head'); if(!arm) return null;
+    const D = 3800, [EX, EY] = DE4.EYE, R = -70;
+    a3An(arm, 45, 78, [{transform:'none'}, {transform:'none', offset:.04}, {transform:`rotate(${R}deg) translate(-3px,0)`, offset:.16}, {transform:`rotate(${R + 3}deg) translate(-3px,0)`, offset:.24}, {transform:`rotate(${R}deg) translate(-3px,0)`, offset:.32},
+      {transform:`rotate(${R + 3}deg) translate(-3px,0)`, offset:.4}, {transform:`rotate(${R}deg) translate(-3px,0)`, offset:.48}, {transform:`rotate(${R}deg) translate(-3px,0)`, offset:.62}, {transform:'none', offset:.76}, {transform:'none'}], D);
+    if(ring) a3An(ring, EX, EY, [{transform:'none'}, {transform:'none', offset:.2}, {transform:'rotate(45deg)', offset:.24}, {transform:'rotate(45deg)', offset:.32}, {transform:'rotate(90deg)', offset:.36}, {transform:'rotate(90deg)', offset:.44}, {transform:'rotate(135deg)', offset:.48}, {transform:'rotate(135deg)', offset:.9}, {transform:'rotate(180deg)'}], {duration:D, easing:'ease-out'});
+    if(lens) a3An(lens, EX, EY, [{transform:'none', filter:'none'}, {transform:'none', offset:.2}, {transform:'scale(.75)', filter:'brightness(1.3)', offset:.26}, {transform:'scale(1.05)', offset:.36}, {transform:'scale(.7)', filter:'brightness(1.5)', offset:.48}, {transform:'scale(1)', filter:'brightness(1.4)', offset:.56}, {transform:'scale(1)', filter:'brightness(1.4)', offset:.8}, {transform:'none', filter:'none'}], D);
+    if(las) a3An(las, EX + 2, EY, [{transform:'none', strokeWidth:.9}, {transform:'none', offset:.22}, {transform:'rotate(-6deg)', strokeWidth:1.2, offset:.32}, {transform:'rotate(5deg)', offset:.42}, {transform:'rotate(-2.4deg)', offset:.5}, {transform:'rotate(.8deg)', offset:.55}, {transform:'none', strokeWidth:1.6, offset:.58}, {transform:'none', strokeWidth:1.6, offset:.84}, {transform:'none', strokeWidth:.9}], D);
+    /* Einrasten: Punkt + kleiner Ring am Ziel */
+    a3Later(h, D * .58, () => { const g = a3Add(h, `<circle cx="132" cy="${EY + .4}" r="2.6" fill="#ff3a2a" opacity=".35" style="filter:blur(1px)"/><circle cx="132" cy="${EY + .4}" r="1.2" fill="#ffd0c8"/><circle cx="132" cy="${EY + .4}" r="2" fill="none" stroke="#ff6a5a" stroke-width=".8"/>`, 'de4-dot');
+      if(g){ const [, , rg] = g.children; rg.animate([{r:2, opacity:1}, {r:7, opacity:0}], {duration:400, fill:'forwards'}); g.animate([{opacity:1}, {opacity:1, offset:.75}, {opacity:0}], {duration:D * .3, fill:'forwards'}); a3Kill(g, D * .3 + 50); } });
+    /* zufriedener Ausatmer */
+    if(up) a3An(up, 62, 140, [{transform:'none'}, {transform:'none', offset:.78}, {transform:'translateY(-1px) scaleY(1.01)', offset:.82}, {transform:'translateY(1px)', offset:.9}, {transform:'none'}], D);
+    if(head) a3An(head, 62, 68, [{transform:'none'}, {transform:'rotate(1.5deg)', offset:.2}, {transform:'rotate(1.5deg)', offset:.6}, {transform:'none', offset:.8}, {transform:'rotate(-2deg) translateY(.6px)', offset:.88}, {transform:'none'}], D);
+    a3Later(h, D * .86, () => { const g = a3Add(h, [0, 1].map(i => `<ellipse cx="${66 + i * 2}" cy="${62 + i}" rx="2" ry="1.3" fill="#eef2f6" opacity="0"/>`).join(''), 'de4-puff');
+      if(g){ [...g.children].forEach((c, i) => { c.style.transformBox = 'fill-box'; c.style.transformOrigin = 'center'; c.animate([{transform:'translate(0,0) scale(.5)', opacity:0}, {transform:'translate(3px,0) scale(1.1)', opacity:.45, offset:.25}, {transform:`translate(${10 + i * 3}px,-3px) scale(1.8)`, opacity:0}], {duration:800, delay:i * 90, fill:'both', easing:'ease-out'}); }); a3Kill(g, 1000); } });
+    return 'click'; },
+  /* B: hebt den Pfeil von der Sehne auf Augenhöhe, zwirbelt ihn um die Finger, peilt den Schaft entlang (Glanz an der Spitze), legt ihn zurück – Sehne schnalzt leise */
+  B(h){
+    const arm = a3Q(h, '.de4-armL'), arr = a3Q(h, '.de4-arrow'), str = a3Q(h, '.de4-str'), head = a3Q(h, '.de4-head'), mono = a3Q(h, '.de4-lens'); if(!arr || !arm) return null;
+    const D = 3400, [GX, GY] = DE4.GRIP, NX = GX + DE4.SX, R = -40, dx = NX - 1 - 45, dy = GY + .4 - 78, HOLD = 25;
+    const T = (r, a, sx) => `rotate(${r}deg) translate(${dx}px,${dy}px) rotate(${a}deg) translate(${-dx}px,${-dy}px) translateX(${sx}px)`;
+    const k = [[0, 0, 0, 0], [.14, R, 0, -20], [.36, R, 360 + HOLD, -20], [.44, R, 360 + HOLD - 3, -20], [.56, R, 360 + HOLD + 2, -20], [.62, R, 360 + HOLD, -20], [.76, R, 720, -20], [.88, 0, 720, 0], [1, 0, 720, 0]];
+    a3An(arm, 45, 78, k.map(([o, r]) => ({transform:`rotate(${r}deg)`, offset:o})), D);
+    a3An(arr, 45, 78, k.map(([o, r, a, sx]) => ({transform:T(r, a, sx), offset:o})), D);
+    if(head) a3An(head, 62, 68, [{transform:'none'}, {transform:'none', offset:.34}, {transform:'rotate(4deg) translate(1px,-.5px)', offset:.42}, {transform:'rotate(4deg) translate(1px,-.5px)', offset:.6}, {transform:'none', offset:.7}, {transform:'none'}], D);
+    if(mono) mono.animate([{filter:'none'}, {filter:'none', offset:.4}, {filter:'brightness(1.5)', offset:.46}, {filter:'none', offset:.6}, {filter:'none'}], D);
+    /* Glanz an der Spitze in der Haltephase */
+    const rot = (x, y, cx, cy, d) => { const a = d * Math.PI / 180, c = Math.cos(a), s = Math.sin(a); return [cx + (x - cx) * c - (y - cy) * s, cy + (x - cx) * s + (y - cy) * c]; };
+    const [t1x, t1y] = rot(GX + 32 - 20, GY, NX - 1, GY + .4, HOLD), [wx, wy] = rot(t1x, t1y, 45, 78, R);
+    a3Later(h, D * .46, () => { const p = a3Pos(h, 62 + (wx - 62) * DE4.K, 157 + (wy - 157) * DE4.K); AX.sparks(h, ['#ffffff', '#d8e4f0'], 3, {dx:p.dx, dy:p.dy, dist:7, sz:2.6, shape:'glint', dur:380}); });
+    if(str) str.animate([{d:`path("M${NX} ${GY - 47} L${NX} ${GY} L${NX} ${GY + 47}")`}, {d:`path("M${NX} ${GY - 47} L${NX} ${GY} L${NX} ${GY + 47}")`, offset:.88}, {d:`path("M${NX} ${GY - 47} L${NX - 2} ${GY} L${NX} ${GY + 47}")`, offset:.9}, {d:`path("M${NX} ${GY - 47} L${NX + 1.4} ${GY} L${NX} ${GY + 47}")`, offset:.93}, {d:`path("M${NX} ${GY - 47} L${NX - .6} ${GY} L${NX} ${GY + 47}")`, offset:.96}, {d:`path("M${NX} ${GY - 47} L${NX} ${GY} L${NX} ${GY + 47}")`}], D);
+    return 'click'; }
+};
+IDLE.deadeye = h => DE4_IDLE[Math.random() < .5 ? 'A' : 'B'](h);
 
 /* ---------- Tod: Laser flackert und erlischt, sie wird zum Schatten und zerfällt zu Laub (wirbelt herab, ein Häufchen bleibt);
              Bogen und Monokel fallen, das Monokel glimmt rot aus ---------- */

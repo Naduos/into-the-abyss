@@ -2,7 +2,8 @@
        Bogenschütze nach Nutzervorlage: dunkles, im Riss-Wind wehendes Haar, violett leuchtende Augen, dunkelviolette Rüstung mit leuchtenden
        Kristallsegmenten (Schulterdornen, Brust-Hexagon, Gürtel), Galaxie-Umhang, kristalliner zackiger Bogen mit Energiesehne;
        die linke Hand formt einen schwebenden Kristall mit Runenring, Kristallsplitter schweben um ihn, unter ihm ein Portal-/Galaxie-Ring.
-       Ruhe-Moment: Splitter kreisen um ihn, der Portalring pulsiert, über der Hand blitzt eine große Rune auf.
+       Ruhe-Moment (2 Fassungen): A Mini-Portal, Kristallpfeil heraus, drehen, zurück, Splitter ordnen sich zum Ring;
+       B Kristall teilt sich zum drehenden Sechseck, Runen am Portalrand leuchten reihum.
        Tod: wird ins eigene Portal gesogen (Splitter fliegen hinein), Kristalle zerspringen nach außen, das Portal implodiert; eine schwache Rune bleibt am Boden. === */
 const RF4 = (() => {
   const OL = '#0a0612', K = 1.08, GRIP = [99, 98], SX = -8;
@@ -23,7 +24,7 @@ const RF4 = (() => {
       <rect x="-3.4" y="-10" width="6.8" height="20" rx="2" fill="url(#${id}Fr)" stroke="${OL}" stroke-width="1.4"/>
       <g transform="translate(0 0)">${crys(id, 5.4, .55)}</g>`; };
   const bowDefs = id => A3.lg(id + 'Fr', '#4a3a66', '#160e24', false) + A3.lg(id + 'Cr', '#ecd4ff', '#7a3ae0');
-  return {OL, K, GRIP, SX, P, limb, crys, bow, bowDefs, PC:[62, 154]};
+  return {OL, K, GRIP, SX, P, limb, crys, bow, bowDefs, PC:[62, 147]};
 })();
 (() => {
 const {sv, lg, taper} = A3, {OL, P, limb, crys, bow, bowDefs} = RF4, [GX, GY] = RF4.GRIP, [PX, PY] = RF4.PC;
@@ -33,18 +34,21 @@ const defs = lg('rf4Arm', '#5e4a86', '#221838') + lg('rf4ArmD', '#3a2c56', '#140
   `<linearGradient id="rf4Cape" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a2a8a"/><stop offset=".6" stop-color="#2a1448"/><stop offset="1" stop-color="#0e0620"/></linearGradient>
   <radialGradient id="rf4Gal" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd0f4"/><stop offset=".18" stop-color="#d86ad8"/><stop offset=".45" stop-color="#5a2ab0"/><stop offset=".8" stop-color="#1a0a3a"/><stop offset="1" stop-color="#08041a"/></radialGradient>
   <radialGradient id="rf4Glow"><stop offset="0" stop-color="#b47cff" stop-opacity=".5"/><stop offset="1" stop-color="#b47cff" stop-opacity="0"/></radialGradient>
+  <clipPath id="rf4Clip"><rect x="0" y="${PY}" width="140" height="20"/></clipPath>
   <radialGradient id="rf4Eye" cx=".6" cy=".5" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e8c8ff"/><stop offset="1" stop-color="#a45aff"/></radialGradient>`;
 /* Portal-/Galaxie-Ring am Boden (hinter den Füßen), Vorderkante vor den Stiefeln */
 const stars = [[-30, -8], [22, 14], [-12, 26], [34, -18], [-38, 16], [8, -30], [-20, -28], [28, 30]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.1 : 1.8}" fill="#fff" opacity="${i % 2 ? .7 : .9}"/>`).join('');
-const portalBack = `<g class="rf4-portal"><ellipse cx="${PX}" cy="${PY}" rx="54" ry="15" fill="url(#rf4Glow)"/>
-  <g transform="translate(${PX} ${PY}) scale(1 .22)"><circle r="45" fill="url(#rf4Gal)"/>
+const galaxy = `<g transform="translate(${PX} ${PY}) scale(1 .22)"><circle r="45" fill="url(#rf4Gal)"/>
     <g opacity=".85"><path d="M0 0 Q14 -26 40 -14 M0 0 Q-14 26 -40 14 M0 0 Q26 14 14 40 M0 0 Q-26 -14 -14 -40" stroke="#e8a8ff" stroke-width="5" fill="none" stroke-linecap="round" opacity=".55"/>${stars}
       <animateTransform attributeName="transform" type="rotate" values="0;360" dur="14s" repeatCount="indefinite"/></g>
     <circle r="45" fill="none" stroke="${OL}" stroke-width="12"/><circle r="45" fill="none" stroke="#3a2a52" stroke-width="7"/>
-    <circle r="45" fill="none" stroke="#c89aff" stroke-width="3.4" stroke-dasharray="4 9 2 9" opacity=".9"><animateTransform attributeName="transform" type="rotate" values="0;-360" dur="24s" repeatCount="indefinite"/></circle>
-    <circle r="51" fill="none" stroke="#8a5ad8" stroke-width="1.6" opacity=".5"/></g></g>`;
-const portalFront = `<g class="rf4-portal rf4-portalF"><path d="M${PX - 45} ${PY} A45 9.9 0 0 0 ${PX + 45} ${PY}" stroke="${OL}" stroke-width="3.4" fill="none"/><path d="M${PX - 45} ${PY} A45 9.9 0 0 0 ${PX + 45} ${PY}" stroke="#3a2a52" stroke-width="2" fill="none"/>
-  <path d="M${PX - 45} ${PY} A45 9.9 0 0 0 ${PX + 45} ${PY}" stroke="#d8b0ff" stroke-width="1" fill="none" stroke-dasharray="3 7" opacity=".8"/></g>`;
+    <circle r="45" fill="none" stroke="#c89aff" stroke-width="3.4" stroke-dasharray="4 9 2 9" opacity=".9"><animateTransform attributeName="transform" type="rotate" values="0;-360" dur="24s" repeatCount="indefinite"/></circle></g>`;
+const portalBack = `<g class="rf4-portal"><ellipse cx="${PX}" cy="${PY}" rx="54" ry="15" fill="url(#rf4Glow)"/>${galaxy}
+  <ellipse cx="${PX}" cy="${PY}" rx="51" ry="11.2" fill="none" stroke="#8a5ad8" stroke-width=".8" opacity=".5"/></g>`;
+/* Vorderteil: untere Hälfte des Portals liegt über den Stiefeln – die Beine stecken im Portal */
+const portalFront = `<g class="rf4-portal rf4-portalF"><g clip-path="url(#rf4Clip)">${galaxy}</g>
+  <path d="M${PX - 45} ${PY} A45 9.9 0 0 0 ${PX + 45} ${PY}" stroke="#d8b0ff" stroke-width=".8" fill="none" opacity=".5"/>
+  <path d="M${PX - 26} ${PY + 1.6} Q${PX} ${PY + 5} ${PX + 26} ${PY + 1.6}" stroke="#ffd0f4" stroke-width="1.2" fill="none" opacity=".35" style="filter:blur(.8px)"/></g>`;
 /* Galaxie-Umhang hinten, weht nach links */
 const capeStars = [[30, 116], [40, 132], [24, 138], [50, 120], [36, 100], [58, 140], [18, 128]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 2 ? .7 : 1.1}" fill="#f0e0ff" opacity=".8"/>`).join('');
 const cape = `<g class="rf4-cape"><path d="M47 75 Q34 92 26 112 Q18 130 12 142 Q24 140 32 145 Q42 140 50 146 Q62 142 72 146 Q82 140 86 132 Q86 110 78 75Z" fill="url(#rf4Cape)" stroke="${OL}" stroke-width="2" stroke-linejoin="round"/>
@@ -55,7 +59,7 @@ const shard = (i, x, y, h, dur, beg, r) => `<g class="rf4-shard rf4-s${i}" style
 const shards = shard(1, 20, 54, 6, 3.4, 0, -14) + shard(2, 112, 30, 5, 4, -1.4, 18) + shard(3, 12, 112, 5, 3.7, -2.2, 10) + shard(4, 117, 126, 4.4, 3.2, -.8, -20);
 /* Runen über dem Portalrand */
 const rune = (x, y, d, b) => `<path d="M${x} ${y - 3} V${y + 3} M${x} ${y - 1} L${x + 2.4} ${y - 3} M${x} ${y + 1} L${x - 2.4} ${y - 1}" stroke="#e0c8ff" stroke-width=".9" fill="none" opacity="0" style="filter:drop-shadow(0 0 1.2px #b47cff)"><animate attributeName="opacity" values="0;.85;0" dur="${d}s" begin="${b}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -8" dur="${d}s" begin="${b}s" repeatCount="indefinite"/></path>`;
-const runes = `<g class="rf4-runes">${rune(24, 146, 3.2, 0)}${rune(98, 148, 3.8, -1.6)}${rune(40, 142, 4.2, -2.8)}</g>`;
+const runes = `<g class="rf4-runes">${rune(22, 139, 3.2, 0)}${rune(100, 141, 3.8, -1.6)}${rune(36, 136, 4.2, -2.8)}</g>`;
 const legs = `${limb('M53 120 L50 144', 9.5, 'url(#rf4Pant)')}${limb('M70 120 L73 144', 9.5, 'url(#rf4Pant)')}
   ${P('M43 136 H56 L57 156 H39 Q38 146 43 136Z', 'url(#rf4Boot)', 1.8)}${P('M66 136 H79 Q82 146 84 156 H65Z', 'url(#rf4Boot)', 1.8)}
   ${P('M45 131 L50.4 126 L56 131 L55 140 L46 140Z', AR, 1.4)}${P('M67 131 L72.6 126 L78 131 L77.6 140 L67.6 140Z', AR, 1.4)}
@@ -111,23 +115,59 @@ ${portalFront}${runes}`;
 SPEC_ART.rift = sv(body, defs, RF4.K); try { SPEC_ART_BASE.rift = SPEC_ART.rift; } catch(e){}
 })();
 
-/* ---------- Ruhe-Moment: fünf Splitter kreisen um ihn (hinten blasser), der Portalring pulsiert, über der Hand blitzt eine große Rune auf ---------- */
-IDLE.rift = function(h){
-  const por = a3Q(h, '.rf4-portal'), orb = a3Q(h, '.rf4-orb'), eyes = a3Q(h, '.rf4-eyes'), core = a3Q(h, '.rf4-core'); if(!por) return null;
-  const D = 3000, [PX, PY] = RF4.PC;
-  a3An(por, PX, PY, [{transform:'none', filter:'none'}, {transform:'scale(1.06)', filter:'brightness(1.5)', offset:.25}, {transform:'scale(1)', filter:'brightness(1.1)', offset:.45}, {transform:'scale(1.06)', filter:'brightness(1.5)', offset:.62}, {transform:'none', filter:'none'}], D);
-  if(eyes) eyes.animate([{filter:'drop-shadow(0 0 1.6px #b47cff)'}, {filter:'drop-shadow(0 0 3px #c89aff) brightness(1.2)', offset:.5}, {filter:'drop-shadow(0 0 1.6px #b47cff)'}], D);
-  if(core) core.animate([{filter:'none'}, {filter:'brightness(1.5)', offset:.5}, {filter:'none'}], D);
-  if(orb) a3An(orb, 32, 78, [{transform:'none'}, {transform:'translateY(-4px) scale(1.15)', offset:.45}, {transform:'translateY(-4px) scale(1.15)', offset:.6}, {transform:'none'}], D);
-  /* kreisende Splitter */
-  const g = a3Add(h, [0, 1, 2, 3, 4].map(i => `<g><g transform="scale(.8)">${RF4.crys('rf4', 5)}</g></g>`).join(''), 'rf4-orbit');
-  if(g){ const it = [...g.children]; a3Frames(h, D, t => { const e = t < .15 ? a3Ease(t / .15) : t > .85 ? a3Ease((1 - t) / .15) : 1;
-      it.forEach((c, i) => { const a = t * Math.PI * 4 + i * Math.PI * 2 / 5, x = 62 + Math.cos(a) * 50 * e, y = 100 + Math.sin(a) * 14 * e - (1 - e) * 10, back = Math.sin(a) < 0;
-        c.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${(a * 57).toFixed(0)})`); c.setAttribute('opacity', (e * (back ? .45 : 1)).toFixed(2)); }); }, () => g.remove()); }
-  /* große Rune über der Hand */
-  a3Later(h, D * .42, () => { const r = a3Add(h, `<g transform="translate(32 62)"><circle r="9" fill="none" stroke="#d8b0ff" stroke-width="1.2" opacity=".8"/><path d="M0 -7 V7 M0 -3 L5 -7 M0 1 L-5 -3 M0 4 L4 7" stroke="#f4e8ff" stroke-width="1.6" fill="none" stroke-linecap="round"/></g>`, 'rf4-rune');
-    if(r){ r.style.filter = 'drop-shadow(0 0 2px #b47cff)'; a3An(r, 32, 62, [{transform:'scale(.3)', opacity:0}, {transform:'scale(1.1)', opacity:1, offset:.2}, {transform:'scale(1)', opacity:1, offset:.6}, {transform:'scale(1.4)', opacity:0}], {duration:1100, fill:'forwards'}); a3Kill(r, 1150); } });
-  return 'warp'; };
+/* ---------- Ruhe-Momente (zwei Fassungen, Zufall): A = Kristallpfeil aus dem Mini-Portal, B = Kristall-Konstrukt über der Hand ---------- */
+const RF4_IDLE = {
+  /* A: Handbewegung öffnet links ein Mini-Portal, ein Kristallpfeil gleitet heraus, schwebt über der Hand und dreht sich, fliegt zurück;
+        dabei ordnen sich die vier Splitter zu einem Ring um ihn (Runenring blitzt), danach zurück */
+  A(h){
+    const arm = a3Q(h, '.rf4-armL'), sh = a3Svg(h) && [...a3Svg(h).querySelectorAll('.rf4-shard')], eyes = a3Q(h, '.rf4-eyes'); if(!arm) return null;
+    const D = 3800, PX0 = 14, PY0 = 64, HX = 36, HY = 66;
+    a3An(arm, 45, 78, [{transform:'none'}, {transform:'rotate(18deg)', offset:.1}, {transform:'rotate(-12deg)', offset:.2}, {transform:'rotate(-6deg)', offset:.3}, {transform:'rotate(-6deg)', offset:.62}, {transform:'rotate(14deg)', offset:.7}, {transform:'none', offset:.82}, {transform:'none'}], D);
+    const g = a3Add(h, `<g class="rf4-mp"><ellipse cx="${PX0}" cy="${PY0}" rx="5" ry="12" fill="#08041a" stroke="${RF4.OL}" stroke-width="2.6"/><ellipse cx="${PX0}" cy="${PY0}" rx="5" ry="12" fill="none" stroke="#c89aff" stroke-width="1.4"/>
+        <ellipse cx="${PX0}" cy="${PY0}" rx="2.6" ry="8" fill="none" stroke="#e8a8ff" stroke-width=".8" stroke-dasharray="2 3" opacity=".8"/></g>
+      <g class="rf4-ca"><path d="M-14 0 H10" stroke="${RF4.OL}" stroke-width="3"/><path d="M-14 0 H10" stroke="#d8b0ff" stroke-width="1.4"/><g transform="translate(13 0) rotate(90)">${RF4.crys('rf4', 4.6, .55)}</g>
+        <path d="M-14 0 L-18 -3.4 L-12 -1Z M-14 0 L-18 3.4 L-12 1Z" fill="url(#rf4Cr)" stroke="${RF4.OL}" stroke-width=".7"/></g>`, 'rf4-iA');
+    if(g){ const [mp, ca] = g.children;
+      a3An(mp, PX0, PY0, [{transform:'scale(0)'}, {transform:'scale(0)', offset:.14}, {transform:'scale(1.15)', offset:.22}, {transform:'scale(1)', offset:.26}, {transform:'scale(1)', offset:.7}, {transform:'scale(1.1)', offset:.74}, {transform:'scale(0)', offset:.82}, {transform:'scale(0)'}], {duration:D, fill:'forwards'});
+      ca.style.transformBox = 'view-box'; ca.style.transformOrigin = '0px 0px';
+      ca.animate([{transform:`translate(${PX0}px,${PY0}px) scale(.2)`, opacity:0}, {transform:`translate(${PX0}px,${PY0}px) scale(.2)`, opacity:0, offset:.24}, {transform:`translate(${PX0 + 6}px,${PY0}px) scale(.6)`, opacity:1, offset:.28},
+        {transform:`translate(${HX}px,${HY}px) scale(1)`, offset:.38}, {transform:`translate(${HX}px,${HY - 2}px) rotate(180deg)`, offset:.48}, {transform:`translate(${HX}px,${HY}px) rotate(360deg)`, offset:.58},
+        {transform:`translate(${HX}px,${HY}px) rotate(360deg)`, opacity:1, offset:.62}, {transform:`translate(${PX0 + 4}px,${PY0}px) rotate(360deg) scale(.5)`, opacity:1, offset:.7}, {transform:`translate(${PX0}px,${PY0}px) rotate(360deg) scale(.2)`, opacity:0, offset:.73}, {transform:`translate(${PX0}px,${PY0}px) scale(.2)`, opacity:0}], {duration:D, fill:'forwards', easing:'ease-in-out'});
+      ca.style.filter = 'drop-shadow(0 0 1.6px #b47cff)'; a3Kill(g, D + 50);
+      a3Later(h, D * .22, () => { const p = a3Pos(h, 62 + (PX0 - 62) * RF4.K, 157 + (PY0 - 157) * RF4.K); AX.sparks(h, ['#e0c8ff', '#b47cff'], 5, {dx:p.dx, dy:p.dy, dist:12, sz:2.6, shape:'glint', dur:380}); }); }
+    /* Splitter ordnen sich zum Ring um den Kopf */
+    const ring = [[22, 46], [102, 46], [28, 70], [96, 70]], orig = [[20, 54], [112, 30], [12, 112], [117, 126]];
+    (sh || []).forEach((s, i) => { const [x, y] = ring[i], [ox, oy] = orig[i]; s.style.transformBox = 'view-box'; s.style.transformOrigin = `${ox}px ${oy}px`;
+      s.animate([{transform:'none'}, {transform:'none', offset:.2 + i * .03}, {transform:`translate(${x - ox}px,${y - oy}px) rotate(${i % 2 ? 90 : -90}deg)`, offset:.36 + i * .03, easing:'ease-in-out'}, {transform:`translate(${x - ox}px,${y - oy}px) rotate(${i % 2 ? 90 : -90}deg)`, offset:.76}, {transform:'none', offset:.92}, {transform:'none'}], {duration:D, easing:'ease-in-out'}); });
+    const rg = a3Add(h, `<ellipse cx="62" cy="58" rx="40" ry="13" fill="none" stroke="#d8b0ff" stroke-width="1" stroke-dasharray="2 4" style="filter:drop-shadow(0 0 1.4px #b47cff)"/>`, 'rf4-iring');
+    if(rg){ rg.animate([{opacity:0}, {opacity:0, offset:.44}, {opacity:.9, offset:.5}, {opacity:.5, offset:.66}, {opacity:0, offset:.76}, {opacity:0}], {duration:D, fill:'forwards'}); a3Kill(rg, D + 50); }
+    if(eyes) eyes.animate([{filter:'drop-shadow(0 0 1.6px #b47cff)'}, {filter:'drop-shadow(0 0 3px #c89aff) brightness(1.2)', offset:.45}, {filter:'drop-shadow(0 0 1.6px #b47cff)'}], D);
+    return 'warp'; },
+  /* B: hebt die Hand, der Kristall teilt sich in sechs Splitter, die sich zum Sechseck ordnen und drehen; Runen leuchten reihum am Portalrand auf, dann fällt alles in den Kristall zurück (Lichtblitz) */
+  B(h){
+    const arm = a3Q(h, '.rf4-armL'), por = a3Q(h, '.rf4-portal'), orb = a3Q(h, '.rf4-orb'), eyes = a3Q(h, '.rf4-eyes'); if(!arm) return null;
+    const D = 3200, [PX, PY] = RF4.PC, OX = 32, OY = 70;
+    a3An(arm, 45, 78, [{transform:'none'}, {transform:'translateY(-6px) rotate(-6deg)', offset:.15}, {transform:'translateY(-6px) rotate(-6deg)', offset:.75}, {transform:'none', offset:.9}, {transform:'none'}], D);
+    const pts = [0, 1, 2, 3, 4, 5].map(i => [Math.cos(i * Math.PI / 3) * 15, Math.sin(i * Math.PI / 3) * 15]);
+    const g = a3Add(h, `<g><path d="M${pts.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L')}Z" fill="#b47cff" fill-opacity=".12" stroke="#e0c8ff" stroke-width="1.1" opacity=".85"/>
+      ${pts.map(([x, y], i) => `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${i * 60 + 90})">${RF4.crys('rf4', 6)}</g>`).join('')}</g>`, 'rf4-iB');
+    if(g){ g.style.filter = 'drop-shadow(0 0 1.8px #b47cff)'; const w = g.firstChild; w.setAttribute('transform', `translate(${OX} ${OY - 10})`);
+      const inner = document.createElementNS(A3NS, 'g'); while(w.firstChild) inner.appendChild(w.firstChild); w.appendChild(inner);
+      inner.style.transformBox = 'fill-box'; inner.style.transformOrigin = '50% 50%';
+      inner.animate([{transform:'translateY(10px) scale(0) rotate(0deg)', opacity:0}, {transform:'translateY(10px) scale(0) rotate(0deg)', opacity:0, offset:.12}, {transform:'scale(1.1) rotate(80deg)', opacity:1, offset:.3},
+        {transform:'scale(1) rotate(200deg)', opacity:1, offset:.76}, {transform:'translateY(10px) scale(0) rotate(300deg)', opacity:1, offset:.86}, {transform:'translateY(10px) scale(0) rotate(300deg)', opacity:0}], {duration:D, fill:'forwards', easing:'ease-in-out'});
+      a3Kill(g, D + 50); }
+    if(orb) orb.animate([{opacity:1}, {opacity:1, offset:.12}, {opacity:.15, offset:.2}, {opacity:.15, offset:.8}, {opacity:1, offset:.86}, {opacity:1}], D);
+    a3Later(h, D * .86, () => { const p = a3Pos(h, 62 + (OX - 62) * RF4.K, 157 + (OY - 157) * RF4.K); AX.ring(h, '#e0c8ff', 16, {dx:p.dx, dy:p.dy, dur:300}); AX.sparks(h, ['#f4e8ff', '#b47cff'], 6, {dx:p.dx, dy:p.dy, dist:14, sz:2.6, shape:'glint', dur:380}); });
+    /* Runen reihum am Portalrand */
+    const rn = a3Add(h, [0, 1, 2, 3, 4, 5].map(i => { const a = Math.PI * (.05 + i * .18), x = PX - Math.cos(a) * 42, y = PY + Math.sin(a) * 8.6;
+      return `<path d="M${x.toFixed(1)} ${(y - 3).toFixed(1)} V${(y + 3).toFixed(1)} M${x.toFixed(1)} ${(y - 1).toFixed(1)} l2.4 -2 M${x.toFixed(1)} ${(y + 1).toFixed(1)} l-2.4 -2" stroke="#f4e8ff" stroke-width="1" fill="none" opacity="0" style="filter:drop-shadow(0 0 1.6px #b47cff)"/>`; }).join(''), 'rf4-iruns');
+    if(rn){ [...rn.children].forEach((c, i) => c.animate([{opacity:0}, {opacity:0, offset:.2 + i * .07}, {opacity:1, offset:.24 + i * .07}, {opacity:.3, offset:.4 + i * .07}, {opacity:0, offset:Math.min(.98, .55 + i * .07)}, {opacity:0}], {duration:D, fill:'forwards'})); a3Kill(rn, D + 50); }
+    if(por) a3An(por, PX, PY, [{transform:'none', filter:'none'}, {transform:'none', filter:'none', offset:.2}, {transform:'scale(1.04)', filter:'brightness(1.4)', offset:.5}, {transform:'scale(1.1)', filter:'brightness(1.8)', offset:.86}, {transform:'none', filter:'none'}], D);
+    if(eyes) eyes.animate([{filter:'drop-shadow(0 0 1.6px #b47cff)'}, {filter:'drop-shadow(0 0 3px #c89aff) brightness(1.2)', offset:.5}, {filter:'drop-shadow(0 0 1.6px #b47cff)'}], D);
+    return 'warp'; }
+};
+IDLE.rift = h => RF4_IDLE[Math.random() < .5 ? 'A' : 'B'](h);
 
 /* ---------- Tod: das Portal flammt auf, Splitter fliegen hinein, er wird gestaucht und hineingesogen; Kristalle zerspringen nach außen,
              das Portal implodiert zu einem Punkt, eine schwache Rune bleibt am Boden ---------- */
