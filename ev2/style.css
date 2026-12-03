@@ -85,6 +85,11 @@
 .ev2-claim{z-index:8;background:radial-gradient(ellipse 70% 70% at 50% 55%,rgba(8,6,14,.7),rgba(5,3,10,.9));backdrop-filter:blur(2px)}
 .ev2-cgrid{display:flex;flex-wrap:wrap;gap:18px 14px;justify-content:center;padding-top:10px}
 .ev2-cgrid>.card{position:relative;margin:0}
+/* ZENTRALE REGEL Kartenauswahl (jede Auswahl/Belohnung/Deck-Liste in Event-, Raum- und Overlay-Fenstern): Karten immer in Reward-Groesse (140 px, zoom 1).
+   Frueher: '#roomScreen .cgrid{zoom:.8}' (Basis) machte Event-Auswahlen (Forage, Knowledge, Upgrade...) nur 112 px breit. Test: tests/cardsize_all.py */
+#roomScreen .cgrid,#roomScreen .ev2-cgrid,.evm .cgrid,.evm .ev2-cgrid,#overlay .cgrid{zoom:1!important}
+#roomScreen .cgrid .card,.evm .cgrid .card,#overlay .cgrid .card{zoom:1}
+#gemScreen .gs-deck{zoom:1!important}   /* Socket/Remove-Deck: vorher .86 -> Karten 120 px */
 /* Animationen der Szenen */
 .ev-drip{animation:evDrip 3.6s ease-in infinite;opacity:0}@keyframes evDrip{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(90px)}}
 .ev-fall{animation:evFall 3s linear infinite;opacity:0}@keyframes evFall{0%{opacity:0;transform:translateY(0)}10%{opacity:.9}100%{opacity:0;transform:translateY(560px)}}
