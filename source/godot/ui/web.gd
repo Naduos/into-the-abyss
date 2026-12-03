@@ -37,6 +37,7 @@ func _ready() -> void:
 	if not ClassDB.class_exists("WebView") or DisplayServer.get_name() == "headless":
 		get_tree().change_scene_to_file.call_deferred(FALLBACK); return
 	var bg := ColorRect.new(); bg.color = Color("#07060a"); bg.set_anchors_preset(Control.PRESET_FULL_RECT); add_child(bg)
+	_set_window_icon()
 	wv = ClassDB.instantiate("WebView")
 	wv.set("full_window_size", true)
 	wv.set("url", PAGE)
@@ -52,6 +53,21 @@ func _ready() -> void:
 	get_window().size_changed.connect(func(): _win_save_t = 0.6)   # gespeichert, kurz nachdem man aufhört zu ziehen
 	print("WEB_READY version=", version)
 	_self_update()
+
+## Fenster-/Taskleisten-Symbol passend zur Bildschirm-Skalierung. Windows rechnet beide Fenster-Icons
+## auf SM_CXICON (32 px × Skalierung) um; Godot nimmt aus der .ico das größte Bild als großes Icon
+## (Taskleiste) und das mit Breite 16 als kleines (Titelleiste). Ohne das hier würde das 256er-Bild
+## von Windows grob auf 32 px verkleinert (pixelige Kontur in der Taskleiste).
+## icons/win_icon_<N>.ico: N = 32 × Skalierung, dazu 16 × Skalierung (erzeugt von dev:tools/icon/make_icon.py).
+func _set_window_icon() -> void:
+	if OS.get_name() != "Windows": return
+	var scale := DisplayServer.screen_get_dpi(DisplayServer.get_primary_screen()) / 96.0
+	var want := int(round(32.0 * scale))
+	var best := 32
+	for n in [32, 40, 48, 56, 64, 80, 96]:
+		if absi(n - want) < absi(best - want): best = n
+	var path := "res://icons/win_icon_%d.ico" % best
+	if FileAccess.file_exists(path): DisplayServer.set_native_icon(path)
 
 # ---------- Seite -> exe ----------
 func _on_ipc(msg: String) -> void:
