@@ -130,7 +130,13 @@ const SWFX = (() => {
       const ar = document.getElementById('arena'), r = h.el.getBoundingClientRect();
       if(!ar || !r.width || ar.offsetParent === null && getComputedStyle(ar).position !== 'fixed') return true;
       const e = document.elementFromPoint(Math.min(innerWidth - 1, Math.max(0, r.left + r.width / 2)), Math.min(innerHeight - 1, Math.max(0, r.top + r.height / 2)));
-      return !e || !(h.el.contains(e) || ar.contains(e));
+      if(!e || h.el.contains(e) || ar.contains(e)) return !e;
+      for(let n = e; n && n !== document.body && n !== document.documentElement; n = n.parentElement){   // nur Vollbild-/Modal-Container zaehlen, keine Tooltips/Haende/Effekte
+        if(n.contains(ar)) continue;
+        const cs = getComputedStyle(n); if(cs.position !== 'fixed' && cs.position !== 'absolute') continue;
+        const b = n.getBoundingClientRect(); if(b.width * b.height >= innerWidth * innerHeight * .55 && cs.visibility !== 'hidden') return true;
+      }
+      return false;
     } catch(x){ return false; }
   }
   function track(){
