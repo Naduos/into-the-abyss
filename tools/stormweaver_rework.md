@@ -1,0 +1,244 @@
+# Stormweaver-Neuaufbau (Subklasse **Stormweaver**, intern `stormweaver`, Klasse Ranger): Übergabe für den Umsetzer (Entwurf 03.12.)
+
+Nur Entwurf, kein Code. Alle Karten **Subklasse Stormweaver**, Key-Präfix `sw_`, `spec:'stormweaver'`. Alle bisherigen Stormweaver-Karten werden gelöscht (Löschliste und Übergangs-Hooks stehen in `tools/archer_rework.md`, Abschnitt A/D). Abgestimmt mit `archer_rework.md`: keine Namens- oder Key-Kollision, `sparkarrow` bleibt als Token, `sidestep`/`shot` sind gelöscht → Startdeck nutzt `ar_crouch`.
+
+Kürzel Gems: **Val** Value (`damage`, ×2 bei Einzeltreffer), **Prot** Protection, **Know** Knowledge, **Vamp** Vampire, **Light** Lightning, **Cuts** Thousand Cuts, **Rad** Radius, **Gale** (Spec, Splash), **Flow** (Spec, +Momentum), **Surge** (Spec, Replay bei 5 Momentum), **Nimb** = neuer Spec-Edelstein Nimbus (s. 1.5). Ener/Inf/Haste/Retain/Foil wirken auf jede Karte und werden nicht extra genannt.
+Build-Spalte: **S** = Spark Arrows, **T** = Thundercloud, **M** = Momentum/Brücke, **D** = Draw/Energie/Block-Hilfe.
+Balance-Maßstab (Median aller Spec-Karten, Stand Build 03.12.): Angriff ≈ 5–6 Schaden/Energie (Quick Shot 6), Block ≈ 5,5/E (C), 6/E (U), Area ≈ 1,5–2 pro Ziel/E. Umrechnung: **1 Spark Arrow ≈ 5 Schaden**, **1 Thundercloud ≈ 1,5** (2 Zufallsschaden, verzögert), **1 Momentum ≈ 1**. ▲ = über Median, ▽ = unter, ⚠ = im Sim prüfen.
+
+---
+## 1. Kern
+
+### 1.1 Passiv **Chain Lightning** (ersetzt den alten Text)
+> Every 3rd card you play in a turn adds a Spark Arrow to your hand. Spark Arrows don't count.
+> *Momentum (all Rangers): unveränderte Zeile.*
+
+- Zähler pro Zug (wie bisher `h.turnPlays % 3`), **Spark Arrows zählen nicht** (neu: beim Zählen `token`-Karte `sparkarrow` überspringen).
+- Statussymbol `swChain` (Regel 11) am Helden: „Chain 2/3“, Tooltip zusätzlich „Spark Arrows this turn: X“ (wird von vielen Karten gelesen). Kein Buff, stapelt nicht.
+- `SPEC_PASSIVE_ICON` bleibt (`spark`).
+
+### 1.2 Karte **Spark Arrow** (`sparkarrow`, bestehender Token, Werte ändern)
+Attack, Common, 0 Energie, `random:true`, `exhaust:true`, `token:true`, **kein Mark mehr**, Schaden 4 → **5**.
+> Deal 5 damage to a random enemy.
+> Vanish
+
+Kein Upgrade, kein Foil, keine Edelsteine (erzeugte Karte). Wird von Powers verstärkt (Ion Tips, Supercharge, Arc Flood, Endless Storm-Foil, Living Lightning-Foil). Zählt als Attack (Momentum bei Typwechsel, „Attacks this turn“). Trifft ein Ziel mit Lightning Rod/Branded statt zufällig. Auch `giftgale` (Soulforger) erzeugt ihn weiter.
+
+### 1.3 Build 1: **Spark Arrows**
+Lange Züge, viele billige Karten, Spark Arrows erzeugen und verwerten. Zähler: „Spark Arrows you played this turn“, „Attacks you played this turn“, „cards you played this turn“, „Spark Arrows in your hand“. Karten mit Zählern zeigen den aktuellen Wert („Now: X“, wie früher Full Draw).
+
+### 1.4 Build 2: **Thundercloud** (neu)
+Der Stormweaver sammelt eine Gewitterwolke, vor allem über **Skills und Blocks**. Am Ende seines Zuges entlädt sie sich in vielen kleinen Blitzen. So verteidigt er sich und macht trotzdem Schaden; Payoffs lösen sie früher aus, halten sie fest oder geben sie als Einzelziel-Schaden aus.
+Abgrenzung: kein Debuff am Gegner (≠ Infection, Whisper, Dream/Reverie), kein Würfel (≠ Luck), keine Folgekarten-Bedingung (≠ Combo), kein Schutz anderer (≠ Cover). Ressource liegt am Helden, zahlt pro Zug aus.
+
+| Status | Art | Regel / Tooltip (EN) | Stapelregel (Regel 10) | Symbol / Animation |
+|---|---|---|---|---|
+| **Thundercloud** `swCloud` | Buff am Stormweaver | `Thundercloud ${n} (max 20): at the end of your turn, ${n} bolts each deal 2 damage to a random enemy. Then the cloud disperses.` | addiert, Deckel 20 | `swCloudIcon` graue Wolke mit gelbem Blitz. Entladung: Blitze aus einer Wolke über dem Helden, schnell hintereinander (bei >8 Bolts gebündelt animieren), Donnerklang einmal + Knistern |
+| **Lightning Rod** `swRod` | Debuff, Dauer | `Lightning Rod ${n}: your Spark Arrows and Thundercloud bolts hit this enemy instead of a random one. ${n} turns.` Zahl = Züge | Züge addieren | `swRodIcon` Eisenstab mit Blitz. `DBF_FX`: Stab bohrt sich in den Boden vor dem Gegner, Funke springt über; `DBF_COL` `#ffe24a`; Klang metallisches „Ting“ + Knistern |
+| **Branded** `swBrand` | Debuff, Kampfdauer | `Branded ${n}: your Spark Arrows and Thundercloud bolts always hit this enemy and deal +${n} damage to it. If it dies, Branded jumps to a random enemy.` | addiert | `swBrandIcon` goldenes Blitz-Brandzeichen. `DBF_FX`: glühendes Zeichen brennt sich ein; `DBF_COL` `#ffb03a`; Klang Zischen + Donnergrollen |
+
+Hover-Begriffe (Regel 7, `GLOSS_STATUS` + `cardKeywords`/`c3kw` + `KW_TERMS`): **Spark Arrow(s)**, **Thundercloud**, **Lightning Rod**, **Branded**, **Chain Lightning**. Momentum gibt es schon.
+Lightning Rod und Branded sind **Brücken**: beide Builds feuern zufällig, beide lenken sie auf ein Ziel (Boss).
+
+### 1.5 Edelsteine (Regel 13)
+- Bestehend bleiben: **Flow** (+Momentum, jede Karte), **Gale** (Splash, Einzelziel-Angriffe), **Surge** (Replay bei 5 Momentum, jede Karte).
+- **Neu: Nimbus** `nimbusgem` (spec `stormweaver`, minTier 2, Farbe `#c0cce0`, adj „Clouded“): `fx: t => You gain +${t-1} Thundercloud`. Wirkt auf jede Karte → gibt Build 2 einen eigenen Edelstein. In `SPEC_GEMS`, `PRISM_TYPES`, Paar-Namen eintragen. Prismatic-Stufe (Regel 13b, Vorlage `tools/prism_gems_plan.md`): Karte +5 Thundercloud; im Deck: „Fight start: gain 3 Thundercloud.“ (+3 je Kopie, max 9).
+- Value auf Zähler-Angriffen wirkt pro Treffer (Echo Bolt, Grand Arc, Humming Quiver: ⚠ hoch, s. Karten). Value auf reinen Cloud/Spark-Skills: keine Wirkung → nicht anbieten (Regel 13: kein Edelstein ohne Wirkung; `C3_STATGEM_NONE`).
+- Random-Angriffe (Static Barrage, Humming Quiver) und Area: kein Radius/Gale.
+
+---
+## 2. Kartenzahl
+
+Vergleich (Stand Build 03.12.): Nightblade 13/14/15/13/11, Plaguedoctor 11/13/10/11/8, Thief 12/12/11/12/9, Acolyte 11/11/10/10/8, Dreamweaver 12/12/12/12/9 → Ø 11,8 / 12,4 / 11,6 / 11,6 / 9,0 (56).
+**Stormweaver neu: 12 C / 12 U / 12 R / 11 E / 9 L = 56.** (Deadeye neu laut archer_rework: 12/11/11/11/8.)
+Typen: **21 Attack, 15 Skill, 10 Block, 10 Power**. Builds: S 23, T 19, M/Brücke 14. Draw: Gust, Quickening, Live Current, Cloud Surge, Siphon Storm; Energie: Siphon Storm, Live Current, Lightning Speed, Capacitor.
+
+---
+## 3. Karten
+
+`cnd` = bedingte Zeile unten (Regel 6, `cnd(cndOn('…'), …)`). Foil = +50 % Grundwerte (aufgerundet), Schwellen/Deckel bleiben (Regel 8).
+
+### Common (12)
+| Key | Name | Build | Typ / Kosten / Ziel | Text (EN) | Upgrade | Foil (F / FU) | Gems | Bild | Balance |
+|---|---|---|---|---|---|---|---|---|---|
+| `sw_crackleshot` | **Crackle Shot** | S | Attack 1, Enemy | Deal 3 damage. Add 1 Spark Arrow to your hand. | 5 damage | 5 / 8 dmg | Val×2, Light×2, Vamp, Gale, Flow, Nimb | Pfeil mit blauer Funkenspur, ein Funke spaltet sich ab | 3+5 = 8 ▲ leicht; Haupt-Generator, Spark zählt nicht fürs Passiv. **Startdeck ×2** |
+| `sw_chainvolley` | **Chain Volley** | S | Attack 1, Enemy | Deal 2 damage 3 times.<br>`cnd` If you played a Spark Arrow this turn: hit 1 more time. | 3 damage per hit | 3 / 5 per hit | Val, Light, Vamp, Cuts, Flow, Nimb | Drei Pfeile auf Zickzackbahn, durch Blitz verbunden | 6 / 8 = Median. **Startdeck** |
+| `sw_rapidfire` | **Rapid Fire** | S | Attack 1, Enemy | Deal 3 damage. +2 damage for every other Attack you played this turn. | +3 per Attack | 5 +3 / 5 +5 | Val×2, Light×2, Vamp, Gale, Flow, Nimb | Bogen mit Bewegungsunschärfe, Pfeile im Fächer | Mit 2 Attacks davor 7 = Median, spät im Zug 11+ ▲ |
+| `sw_sparkscreen` | **Spark Screen** | S | Block 1, Any hero | Gain 5 Block. Add 1 Spark Arrow to your hand. | 7 Block | 8 / 11 Block | Prot, Flow, Nimb | Rundschild aus kreisenden Funken | 5 Block + Spark ≈ 10 ⚠ leicht stark (alter Thunder Step hatte 6 + Spark). **Startdeck** |
+| `sw_nocksparks` | **Nock Sparks** | S | Skill 1, Self only | Add 2 Spark Arrows to your hand. | Also: gain 1 Momentum. | 3 Spark Arrows | Know, Flow, Nimb | Hand legt zwei leuchtende Pfeile auf die Sehne | 10 Zufallsschaden/E ⚠ ▲; ohne Gems/Passiv-Zähler, zufällig verteilt |
+| `sw_gatheringclouds` | **Gathering Clouds** | T/M | Skill 1, Self only | Gain 3 Thundercloud. Gain 1 Momentum. | 4 Thundercloud | 5 / 6 | Know, Flow, Nimb | Graue Wolken ballen sich über einem Bogen | ≈ 6 verzögert + Momentum = Median. **Startdeck** |
+| `sw_rainshield` | **Rain Shield** | T | Block 1, Any hero | Gain 5 Block. You gain 2 Thundercloud. | 7 Block | 8 / 11 Block, 3 Thundercloud | Prot, Flow, Nimb | Regenschirm-Schild unter Gewitterwolke | 5 Block + ≈3 ▲ leicht. **Startdeck** |
+| `sw_downdraft` | **Downdraft** | T | Attack 1, Enemy | Deal 2 damage twice. Gain 1 Thundercloud per hit. | 3 damage per hit | 3 / 5 per hit | Val, Light, Vamp, Cuts, Flow, Nimb | Pfeil stürzt in einem Fallwind senkrecht nach unten | 4 + ≈3 = 7 ≈ Median; Cuts verdoppelt auch die Wolke |
+| `sw_gust` | **Gust** | D | Skill 0, Self only | Draw 1 card. | Also: gain 1 Momentum. | Draw 2 | Know, Flow, Nimb | Windstoß wirbelt Blätter und eine Karte hoch | 0-Kosten-Durchlauf, zählt fürs Passiv. Median. **Startdeck** |
+| `sw_crackthunder` | **Crack of Thunder** | T | Attack 1, ALL enemies | Area Attack. Deal 3 damage.<br>`cnd` If you have 5+ Thundercloud: +2 damage. | 4 damage | 5 (+3) / 6 (+3), Schwelle 5 bleibt | Val, Light, Flow, Nimb | Schallring eines Donnerschlags unter einer Wolke | Area 3/E = Median, mit Wolke ▲ |
+| `sw_weatheredstance` | **Weathered Stance** | S | Block 1, Any hero | Gain 4 Block. +2 Block for every card you played this turn. | 6 Block base | 6 +3 / 9 +3 | Prot, Flow, Nimb | Wanderer im Sturm, Mantel flattert, steht fest | Als 3. Karte 8 ≈ Median, als 6. 14 ▲ – Lohn für lange Züge |
+| `sw_galeshot` | **Gale Shot** | M/S | Attack 1, Enemy | Deal 5 damage.<br>`cnd` Spend 2 Momentum: add 1 Spark Arrow to your hand. | 7 damage | 8 / 11 dmg (Kosten 2 Momentum bleiben) | Val×2, Light×2, Vamp, Gale, Flow, Surge, Nimb | Pfeil reitet auf einer weißen Windspirale | 5 (+5) = Median + Momentum-Ventil. **Startdeck** |
+
+### Uncommon (12)
+| Key | Name | Build | Typ / Kosten / Ziel | Text (EN) | Upgrade | Foil | Gems | Bild | Balance |
+|---|---|---|---|---|---|---|---|---|---|
+| `sw_staticbarrage` | **Static Barrage** | S | Attack 2, Random | Deal 2 damage to a random enemy 6 times.<br>`cnd` If you played 2+ Spark Arrows this turn: +1 damage per hit. | 7 times | 3 (+2) per hit; FU 7× | Val, Light, Vamp, Cuts, Flow, Nimb | Hagel aus kleinen Blitzpfeilen | 12 / 18 für 2 E ≈ Median / ▲ |
+| `sw_supercharge` | **Supercharge** | S | Skill 1, Self only | This turn, your Spark Arrows deal +3 damage. Add 1 Spark Arrow to your hand. | +4 damage | +5 / +6 | Know, Flow, Nimb | Pfeilspitzen glühen weiß auf | 8 + 3 je weiterem Spark; ab 2 Sparks ▲. Status `swSuper` (1 Zug, addiert) |
+| `sw_groundingspike` | **Grounding Spike** | M | Skill 1, Enemy | Apply 2 Lightning Rod. Draw 1 card. | 3 Lightning Rod | 3 / 5 Lightning Rod | Know, Flow, Nimb | Eisenspieß im Boden, Blitz schlägt ein | Cantrip mit Zielsteuerung für beide Builds, Median |
+| `sw_stormwall` | **Stormwall** | T | Block 2, ALL heroes | ALL heroes gain 5 Block. You gain 2 Thundercloud. | 7 Block each | 8 / 11 each, 3 Thundercloud | Prot, Flow, Nimb | Mauer aus Sturmwolken mit Blitzrand | Solo ▽ (5 für 2), zu viert 20 ▲ – Team-Block des T-Builds |
+| `sw_forkedlightning` | **Forked Lightning** | T | Attack 1, Enemy | Deal 4 damage. +1 damage for every Thundercloud you have (max +10). | 6 damage | 6 / 9 (Deckel +10 bleibt) | Val×2, Light×2, Vamp, Gale, Flow, Nimb | Gegabelter Blitz aus einer Pfeilspitze | Verbraucht nichts. Bei 6 Wolke 10 ▲, bei 10+ 14 ⚠ |
+| `sw_siphonstorm` | **Siphon Storm** | T/D | Skill 0, Self only | Spend 4 Thundercloud: gain 1 Energy and draw 1 card. | Spend 3 | Draw 2 (Kosten bleiben) | Know, Flow, Nimb | Wolke wird in eine Glasflasche gesogen | ≈ 6 Wolken-Schaden → 1 E + 1 Karte, fair |
+| `sw_quickening` | **Quickening** | S/D | Skill 1, Self only | Draw 2 cards. Add 1 Spark Arrow to your hand. | Draw 3 | Draw 3 / 4 | Know, Flow, Nimb | Auge mit Blitzreflex, Karten fliegen | Draw 2 + Spark ▲ leicht |
+| `sw_chargedair` | **Charged Air** | S→T | Block 1, Any hero | Gain 6 Block. You gain 1 Thundercloud for every Spark Arrow you played this turn. | 8 Block | 9 / 12 Block, 2 per Spark | Prot, Flow, Nimb | Köcher mit glühenden Pfeilen, Luft knistert | Brücke S→T. 6 + ≈3–5 ≈ Median/▲ |
+| `sw_echobolt` | **Echo Bolt** | S | Attack 1, Enemy | Deal 3 damage. Repeat once for every Spark Arrow you played this turn (max 4). | 4 damage | 5 / 6 (Deckel 4 bleibt) | Val, Light, Vamp, Cuts, Gale, Flow, Nimb | Pfeil mit drei blassen Nachbildern | 2 Sparks: 9, 4 Sparks: 15 ⚠ mit Value pro Treffer |
+| `sw_galeforce` | **Gale Force** | M | Attack 2, ALL enemies | Area Attack. Deal 4 damage.<br>`cnd` Spend 2 Momentum: +3 damage. | 6 damage | 6 (+5) / 9 (+5) | Val, Light, Flow, Surge, Nimb | Sturmböe fegt über eine Gegnerreihe | Area 2/E, mit Momentum 3,5/E ▲ |
+| `sw_splittingarrow` | **Splitting Arrow** | S | Attack 2, Enemy | Deal 4 damage twice. Add 1 Spark Arrow to your hand. | 5 damage per hit | 6 / 8 per hit | Val, Light, Vamp, Cuts, Gale, Flow, Nimb | Pfeil spaltet sich im Flug in zwei Blitze | 8 + 5 = 13 / 2 E ≈ Median |
+| `sw_cracklingaura` | **Crackling Aura** | S | Power 1 | Until the end of the fight: Whenever you play a Spark Arrow, gain 2 Block. | 3 Block | 3 / 5 Block | Inf | Blaue Funkenhülle um eine Silhouette | Defensive des S-Builds, ≈ 4–6 Block/Zug. Buff `swAura`, addiert |
+
+### Rare (12)
+| Key | Name | Build | Typ / Kosten / Ziel | Text (EN) | Upgrade | Foil | Gems | Bild | Balance |
+|---|---|---|---|---|---|---|---|---|---|
+| `sw_calllightning` | **Call Lightning** | T | Skill 2, Self only | Your Thundercloud strikes now (max 10 bolts). It does not disperse. | Costs 1 | Bolts deal 3 damage | Know, Flow, Nimb | Bogen in die Wolke gereckt, Blitz fährt herab | Doppelt die Wolke (max 20 Schaden) ⚠ ▲, Deckel 10 Bolts nötig |
+| `sw_brewingtempest` | **Brewing Tempest** | T | Power 2 | Until the end of the fight: Whenever you play a Skill or Block, gain 1 Thundercloud. | Costs 1 | gain 2 | Inf | Dunkle Wolkenspirale über einem Lager | Motor des T-Builds, ≈ 2–3 Wolke/Zug. `swBrew`, addiert |
+| `sw_cloudburst` | **Cloudburst** | T | Attack 2, ALL enemies | Area Attack. Deal 4 damage. Gain 2 Thundercloud per enemy hit. | 6 damage | 6 / 9 dmg | Val, Light, Flow, Nimb | Wolkenbruch, Regenwand prasselt nieder | Gegen 4 Gegner 16 + 8 Wolke ⚠ ▲ |
+| `sw_iontips` | **Ion Tips** | S | Power 2 | Until the end of the fight: Your Spark Arrows deal +2 damage. | Costs 1 | +3 | Inf | Pfeilspitzen in ionisiertem Violett | Bei 2–3 Sparks/Zug +4–6 Schaden. `swIon`, addiert |
+| `sw_staticburst` | **Static Burst** | S | Attack 2, ALL enemies | Area Attack. Deal 2 damage. +2 damage for every Spark Arrow you played this turn. | +3 per Spark | 3 +3 / 3 +5 | Val, Light, Flow, Nimb | Funkenexplosion mit Ringwelle | Area-Lohn des S-Builds; 3 Sparks: 8 an alle ▲ |
+| `sw_pressuredrop` | **Pressure Drop** | T | Skill 1, Self only | Gain 2 Thundercloud. +1 Thundercloud for every Skill or Block you played this turn. | 4 base | 3 +2 / 6 +2 | Know, Flow, Nimb | Barometernadel fällt in den roten Bereich | Früh 2–3, spät 5–6 Wolke ≈ Median/▲ |
+| `sw_stormcoat` | **Stormcoat** | S | Block 2, Any hero | Gain 9 Block. +2 Block for every Spark Arrow in your hand. | 12 Block | 14 / 18 base, +3 | Prot, Flow, Nimb | Mantel aus Sturm, Pfeile im Saum | Lohn fürs Halten; 2 im Hand: 13 / 2 E ≈ Median |
+| `sw_lingeringclouds` | **Lingering Clouds** | T | Block 2, Self only | Gain 9 Block. Gain 2 Thundercloud. Your Thundercloud does not disperse at the end of this turn. | 12 Block | 14 / 18 Block, 3 Thundercloud | Prot, Flow, Nimb | Wolke klammert sich an einen Berggipfel | Wolke schlägt zweimal (nächster Zug) ⚠ ▲ bei großer Wolke. Status `swLinger` (1 Zug, Symbol) |
+| `sw_rollingthunder` | **Rolling Thunder** | M/T | Attack 2, Enemy | Deal 6 damage.<br>`cnd` Spend all Momentum: gain 2 Thundercloud per Momentum. | 9 damage | 9 / 14 dmg, 3 per Momentum | Val×2, Light×2, Vamp, Gale, Surge, Nimb | Donnerwalze rollt über einen Hügel | 5 Momentum → 10 Wolke ≈ 15 ▲; Deckel 20 begrenzt |
+| `sw_livecurrent` | **Live Current** | S/D | Skill 0, Self only | Draw 1 card.<br>`cnd` If you played 2+ Spark Arrows this turn: gain 1 Energy. | Draw 2 | Draw 2 / 3 | Know, Flow, Nimb | Strom läuft durch einen Pfeilschaft in eine Energiekugel | Energie des S-Builds, 0 Kosten zählt fürs Passiv ▲ |
+| `sw_hummingquiver` | **Humming Quiver** | S | Attack 1, Random | Deal 4 damage to a random enemy for every Spark Arrow in your hand (at least once). They stay in your hand. | 5 per hit | 6 / 8 per hit | Val, Light, Vamp, Cuts, Flow, Nimb | Summender Köcher mit Resonanzlinien | 3 im Hand: 12 / 1 E ▲; Gegenpol zu „spielen“ |
+| `sw_stormrhythm` | **Storm Rhythm** | M/T | Power 2 | Until the end of the fight: Whenever you gain Momentum, gain 1 Thundercloud. | Costs 1 | gain 2 | Inf | Trommel aus Wolken, Blitze als Schlegel | ≈ 2–3 Wolke/Zug bei Typwechseln. `swRhythm`, addiert |
+
+### Epic (11)
+| Key | Name | Build | Typ / Kosten / Ziel | Text (EN) | Upgrade | Foil | Gems | Bild | Balance |
+|---|---|---|---|---|---|---|---|---|---|
+| `sw_arcflood` | **Arc Flood** | S | Skill 2, Self only | Play all Spark Arrows in your hand. They deal +2 damage. | Costs 1 | +3 | Know, Flow, Nimb | Flut aus Blitzpfeilen bricht aus dem Köcher | Zählt alle als gespielt (Zähler!) – Zündkarte ▲ |
+| `sw_skybreaker` | **Skybreaker** | T | Attack 3, Enemy | Deal 6 damage. Spend all Thundercloud: +3 damage per Thundercloud spent. | 10 damage | 9 +4 / 15 +4 (Foil-Faktor auf +4 begrenzen) | Val×2, Light×2, Vamp, Gale, Flow, Surge | Blitzspeer spaltet eine Wolke | 10 Wolke: 36 statt ≈20 Zufall; 20 Wolke: 66 ⚠ Epic-Finisher |
+| `sw_highvoltage` | **High Voltage** | T | Power 2 | Until the end of the fight: Your Thundercloud bolts deal +1 damage. | Costs 1 | +2 | Inf | Hochspannungsmast im Gewitter | Bei 8 Bolts +8/Zug ▲. `swVolt`, addiert |
+| `sw_galvanicflurry` | **Galvanic Flurry** | S | Attack 2, Enemy | Deal 3 damage 3 times. Counts as 3 cards for Chain Lightning. | 4 per hit | 5 / 6 per hit | Val, Light, Vamp, Cuts, Gale, Flow, Nimb | Wirbel aus drei Blitzpfeilen um eine Sehne | 9 + sicherer Spark ≈ 14 / 2 E ▲. Passiv-Beschleuniger (zählt nur für Chain Lightning) |
+| `sw_cloudsurge` | **Cloud Surge** | T/D | Skill 1, Self only | Double your Thundercloud (max 20). Draw 1 card. | Costs 0 | Draw 2 | Know, Flow, Nimb | Zwei Wolkentürme quellen übereinander | Deckel 20 begrenzt; Foil verdoppelt keine Schwelle |
+| `sw_staticward` | **Static Ward** | S | Block 2, ALL heroes | ALL heroes gain 3 Block for every Spark Arrow you played this turn (at least 6). | 4 per Spark | 5 / 6 per Spark, Minimum 6 bleibt | Prot, Flow, Nimb | Schutzgitter aus Blitzen über der Gruppe | 3 Sparks: 9 je Held; zu viert ⚠ ▲ |
+| `sw_cloudfortress` | **Cloud Fortress** | T | Block 2, Any hero | Gain Block equal to twice your Thundercloud (at least 8). | at least 12 | 3× Thundercloud / at least 12 | Prot, Flow, Nimb | Burg aus Wolken auf einem Felsen | 10 Wolke = 20 Block ▲, 20 Wolke 40 ⚠ (ggf. max 30) |
+| `sw_lightningspeed` | **Lightning Speed** | D/S | Skill 0, Self only | Gain 2 Energy. Add 1 Spark Arrow to your hand.<br>Vanish | Also: draw 1 card. | 2 Spark Arrows | Know, Flow, Nimb | Gestalt als heller Blitzstreifen | Einmal-Energie, Median Epic |
+| `sw_hurricanevolley` | **Hurricane Volley** | M/S | Attack 3, ALL enemies | Area Attack. Deal 3 damage 3 times.<br>`cnd` Spend 3 Momentum: add 3 Spark Arrows to your hand. | 4 per hit | 5 / 6 per hit | Val, Light, Cuts, Flow, Surge, Nimb | Hurrikan aus Pfeilen | 9 an alle + 15 ≈ Median Epic |
+| `sw_lightningspear` | **Lightning Spear** | M | Attack 2, Enemy | Deal 12 damage. Apply 3 Lightning Rod. | 16 damage | 18 / 24 dmg, 5 Lightning Rod | Val×2, Light×2, Vamp, Gale, Flow, Surge, Nimb | Speer aus reinem Blitz | 6/E + Zielsteuerung ≈ Median |
+| `sw_capacitor` | **Capacitor** | S/D | Power 2 | Until the end of the fight: When you play your 2nd Spark Arrow each turn, gain 1 Energy. | Costs 1 | gain 2 Energy ⚠ | Inf | Glaskolben-Kondensator mit Funken | +1 E/Zug bei Erfüllung ▲. `swCap`, Energie addiert je Kopie |
+
+### Legendary (9) – jede für einen anderen Build oder Spielstil
+| Key | Name | Spielweise | Typ / Kosten / Ziel | Text (EN) | Upgrade | Foil | Gems | Bild | Balance |
+|---|---|---|---|---|---|---|---|---|---|
+| `sw_endlessstorm` | **Endless Storm** | S-Motor | Power 3 | Until the end of the fight: Chain Lightning triggers on every 2nd card instead of every 3rd. | Costs 2 | Also: your Spark Arrows deal +1 damage. | Inf | Endlose Blitzkette als Ouroboros | +50 % Sparks. Zweite Kopie: 2 Sparks pro Auslösung. ⚠ Foil-Text sprengt Kartenfeld knapp (Bild) |
+| `sw_perfectstorm` | **Perfect Storm** | T-Motor | Power 3 | Until the end of the fight: Your Thundercloud no longer disperses. At the end of your turn it strikes, then keeps half. | Costs 2 | keeps 75% | Inf | Auge eines Hurrikans von oben | Mit Brewing Tempest dauerhaft nahe 20 ⚠ Sim. Weitere Kopie +25 % (max 100 %) |
+| `sw_livinglightning` | **Living Lightning** | Pfeil-Deck | Power 3 | Until the end of the fight: Your Spark Arrows no longer Vanish. They are shuffled into your draw pile instead. | Costs 2 | Also: they deal +2 damage. | Inf | Lebendiger grüner Blitz windet sich durch Pfeile | Deck wächst mit Gratis-Angriffen, Passiv-Zähler sinkt ⚠ lange Bosskämpfe. Weitere Kopie: Sparks +1 Schaden |
+| `sw_skyfall` | **Skyfall** | T-Finisher | Attack 4, ALL enemies | Area Attack. Deal 6 damage. Your Thundercloud strikes twice now. Then it disperses.<br>Vanish | 9 damage | 9 / 14 | Val, Light, Flow, Nimb | Himmel reißt auf, Säule aus Blitzen | 10 Wolke: 24 + 40 Zufall ▲ Legendary |
+| `sw_lightningrider` | **Lightning Rider** | Momentum-Hybrid | Skill 1, Self only | Spend all Momentum: add 1 Spark Arrow to your hand and gain 1 Thundercloud per Momentum.<br>Vanish | Costs 0 | 2 Thundercloud per Momentum | Know, Nimb | Reiter auf einem Blitzstrahl | 8 Momentum = 8 Sparks + 8 Wolke ⚠ (Handgrenze prüfen) |
+| `sw_sharedsky` | **Shared Sky** | Koop | Power 3 | Until the end of the fight: At the start of your turn, every hero adds 1 Spark Arrow to their hand. | Costs 2 | You get 1 more. | Inf | Vier Blitze aus einer Wolke über vier Helden | Solo ▽ (1 Spark/Zug), zu viert 20 Schaden/Zug ▲. Sparks der Mitspieler zählen nicht für seine Zähler |
+| `sw_stormbrand` | **Stormcaller's Brand** | Boss/Einzelziel | Skill 1, Enemy | Apply 2 Branded.<br>Vanish | 3 Branded | 3 / 5 | Know, Flow, Nimb | Glühendes Blitz-Brandzeichen auf Hornpanzer | Lenkt beide Builds dauerhaft aufs Ziel; 3 Sparks + 8 Bolts × 2 = +22/Zug ▲ |
+| `sw_eyehurricane` | **Eye of the Hurricane** | Tank-Sturm | Block 2, Self only | Gain 14 Block. Until your next turn, whenever an enemy attacks you, gain 2 Thundercloud. | 18 Block | 21 / 27 Block, 3 Thundercloud | Prot, Flow, Nimb | Ruhiges Auge mitten im Wirbel | Mit Taunt der Mitspieler stark. Status `swEye` (bis nächster Zug, addiert) |
+| `sw_grandarc` | **Grand Arc** | Combo-Kette | Attack 2, Enemy | Deal 2 damage. Repeat once for every card you played this turn (max 12). | 3 damage | 3 / 5 (Deckel bleibt) | Val, Light, Vamp, Cuts, Gale, Flow, Nimb | Riesiger Lichtbogen zwischen zwei Türmen | Spark Arrows zählen. 8 Karten: 18 / 27 (U); FU bis 65, Value pro Treffer ⚠ |
+
+---
+## 4. Redundanz-Tabelle (Karte → Rolle)
+
+| Karte | Rolle |
+|---|---|
+| Crackle Shot | Spark-Generator als billiger Angriff |
+| Chain Volley | Mehrfachtreffer, kleiner Spark-Lohn |
+| Rapid Fire | Lohn pro **Attack** im Zug |
+| Spark Screen | Spark-Generator als Block |
+| Nock Sparks | reiner Spark-Generator (Skill) |
+| Gathering Clouds | Wolke + Momentum (Skill) |
+| Rain Shield | Block + Wolke |
+| Downdraft | Wolke aus Treffern |
+| Gust | 0-Kosten-Durchlauf (Passiv-Zähler) |
+| Crack of Thunder | Area, Wolken-Schwelle |
+| Weathered Stance | Block pro **Karte** im Zug |
+| Gale Shot | Momentum-Ventil → Spark |
+| Static Barrage | Zufalls-Mehrfachtreffer, 2-Spark-Schwelle |
+| Supercharge | Spark-Verstärkung für einen Zug |
+| Grounding Spike | Lightning Rod + Draw |
+| Stormwall | Team-Block + Wolke |
+| Forked Lightning | Schaden pro Wolke, ohne Verbrauch |
+| Siphon Storm | Wolke → Energie + Karte |
+| Quickening | Draw + Spark |
+| Charged Air | Brücke S→T (Sparks gespielt → Wolke) |
+| Echo Bolt | Treffer pro **Spark** im Zug |
+| Gale Force | Area + Momentum-Spender |
+| Splitting Arrow | Mehrfachtreffer + Spark (2 E) |
+| Crackling Aura | Block pro Spark (Power) |
+| Call Lightning | Wolke sofort auslösen |
+| Brewing Tempest | Wolken-Motor (Skill/Block) |
+| Cloudburst | Area → Wolke pro Ziel |
+| Ion Tips | Spark-Schaden dauerhaft |
+| Static Burst | Area pro Spark |
+| Pressure Drop | Wolke pro Skill/Block im Zug |
+| Stormcoat | Block pro Spark **in der Hand** |
+| Lingering Clouds | Wolke einen Zug halten |
+| Rolling Thunder | Momentum → Wolke |
+| Live Current | Energie des S-Builds |
+| Humming Quiver | Schaden pro Spark **in der Hand** |
+| Storm Rhythm | Momentum → Wolke (Power) |
+| Arc Flood | alle Sparks auf einmal |
+| Skybreaker | Wolke → Einzelziel-Finisher |
+| High Voltage | Bolt-Schaden dauerhaft |
+| Galvanic Flurry | Passiv-Beschleuniger |
+| Cloud Surge | Wolke verdoppeln + Draw |
+| Static Ward | Team-Block pro Spark |
+| Cloud Fortress | Block aus Wolke |
+| Lightning Speed | Einmal-Energie |
+| Hurricane Volley | Area + Momentum → 3 Sparks |
+| Lightning Spear | Einzelziel + Lightning Rod |
+| Capacitor | Energie pro Zug (Power) |
+| Endless Storm | Passiv schneller (L) |
+| Perfect Storm | Wolke bleibt (L) |
+| Living Lightning | Sparks kehren ins Deck zurück (L) |
+| Skyfall | Area-Finisher Wolke (L) |
+| Lightning Rider | Momentum → Sparks + Wolke (L) |
+| Shared Sky | Koop-Sparks (L) |
+| Stormcaller's Brand | Dauer-Zielsteuerung (L) |
+| Eye of the Hurricane | Wolke aus erlittenen Angriffen (L) |
+| Grand Arc | Treffer pro **Karte** im Zug (L) |
+
+**Bewusste Staffelungen:** Zähler-Karten nutzen absichtlich verschiedene Zähler: Rapid Fire (Attacks), Echo Bolt/Static Burst (Sparks), Weathered Stance/Grand Arc (alle Karten), Stormcoat/Humming Quiver (Sparks in der Hand). Spark-Verstärker: Supercharge (1 Zug, U) ↔ Ion Tips (dauerhaft, R) ↔ Arc Flood (Sofort-Burst, E). Momentum-Brücken je Build: Gale Shot/Hurricane Volley (→ Sparks), Rolling Thunder/Storm Rhythm (→ Wolke), Lightning Rider (beides, L). Zielsteuerung: Grounding Spike (Skill, kurz) ↔ Lightning Spear (Angriff) ↔ Stormcaller's Brand (dauerhaft, L).
+
+---
+## 5. Startdeck (10, Format `ev2/c30/starters.js`)
+```js
+['ranger', 'stormweaver', ['sw_crackleshot','sw_crackleshot','sw_chainvolley','sw_galeshot','sw_gust','sw_gatheringclouds','sw_sparkscreen','sw_rainshield','ar_crouch','ar_crouch']],
+```
+4 Attacks, 2 Skills, 4 Blocks. Zeigt: Spark-Erzeugung (Crackle Shot, Spark Screen, Passiv), Spark-Lohn (Chain Volley), Momentum (Typwechsel, Gathering Clouds, Gale Shot gibt es für einen Spark aus), Thundercloud als Vorschau (Gathering Clouds, Rain Shield). `ar_crouch` aus `archer_rework.md` (ersetzt `sidestep`). Ersetzt das Übergangs-Startdeck aus archer_rework D.
+
+---
+## 6. Neue Status für `into-the-abyss/buffs-mehrfach.md` (Regel 10)
+| Status | Typ | Mehrfach |
+|---|---|---|
+| Thundercloud `swCloud` | Buff (Ressource) | addiert, max 20 |
+| Lightning Rod `swRod` | Debuff, Dauer | Züge addieren |
+| Branded `swBrand` | Debuff, Kampf | Bonus-Schaden addiert |
+| Supercharge `swSuper` | Buff, 1 Zug | +Schaden addiert |
+| Crackling Aura `swAura` | Power | Block addiert |
+| Brewing Tempest `swBrew` | Power | Wolke je Skill/Block addiert |
+| Ion Tips `swIon` | Power | Spark-Schaden addiert |
+| Storm Rhythm `swRhythm` | Power | Wolke je Momentum addiert |
+| High Voltage `swVolt` | Power | Bolt-Schaden addiert |
+| Capacitor `swCap` | Power | Energie addiert (Auslöser bleibt der 2. Spark) |
+| Lingering Clouds `swLinger` | Buff, 1 Zug | Regel; Karte gibt zusätzlich immer Wolke |
+| Eye of the Hurricane `swEye` | Buff, bis nächster Zug | Wolke je Angriff addiert |
+| Endless Storm `swEndless` | Power | 1. Kopie: jede 2. Karte; jede weitere: +1 Spark pro Auslösung |
+| Perfect Storm `swPerfect` | Power | 50 % behalten, jede weitere +25 % (max 100 %) |
+| Living Lightning `swLiving` | Power | Regel; jede weitere Kopie Sparks +1 Schaden |
+| Shared Sky `swShared` | Power | Sparks pro Held addiert |
+
+---
+## Notiz für den Umsetzer
+- Löschung und Übergangs-Hooks laut `archer_rework.md` (A, D). Alte Stormweaver-Status (`c3static`, `c3cond`, `c3lord`, `c3ball`) entfallen; Chain-Lightning-Hook auf neue Regel umbauen (Sparks nicht zählen, `swEndless` lesen).
+- Zähler pro Zug am Helden führen: gespielte Karten, Attacks, Spark Arrows, Skills/Blocks (für Rapid Fire, Weathered Stance, Pressure Drop, Grand Arc …); Werte live auf der Karte anzeigen.
+- Thundercloud-Entladung am Zugende **vor** den Gegnern; Lightning Rod/Branded haben Vorrang vor Zufall. Bolts sind Treffer des Stormweavers (Weak/Vulnerable gelten), aber keine Attack (kein Momentum, keine Edelsteine außer High Voltage).
+- Neuer Edelstein Nimbus (1.5), Value auf Cloud/Spark-Skills sperren.
+- Checkliste Subklasse (Nutzer erinnern!): 55 neue Kartenbilder (Ideen in den Tabellen, Platzhalter in `/tmp/sw/mk.py`), Startdeck, Passivtext + `SPEC_PASSIVE_ICON`, Hover-Keywords, Status + Glossar, `DBF_FX`/`DBF_COL`/Klang für Lightning Rod und Branded, Wolken-Entladungs-Animation, Spec-Gems, Soulforger-Gift `giftgale` (Text ohne Mark prüfen), `BUDDY_CLASS`, Sim-Bot (Sparks zuerst nach Typwechsel spielen, Wolke vor Call Lightning/Skybreaker aufbauen), Balance-Sim solo und zu viert, alle 4 Varianten testen (Regel 8).
+- Vorschau-Render: `/tmp/sw/render.py` + `/tmp/sw/mk.py` (private Kopie, nicht ins Repo).
+
+## Offene Fragen
+1. **Passiv-Zähler**: pro Zug (wie bisher, belohnt lange Züge) oder über Züge hinweg (sanfter)? Entwurf: pro Zug.
+2. **Spark Arrow** zufällig (Entwurf, passt zu Lightning Rod/Branded) oder gewähltes Ziel?
+3. **Thundercloud-Deckel 20**: reicht, oder Call Lightning/Skybreaker/Cloud Fortress zusätzlich deckeln?
+4. **Handgrenze** bei Lightning Rider / Arc-Flood-Zügen: werden überzählige Sparks verworfen?
+5. Bleiben Spark Arrows am Zugende in der Hand (wichtig für Stormcoat/Humming Quiver) oder werden sie abgelegt?
+6. 10 Powers sind mehr als üblich (Ø 5–9). Falls zu viel: Storm Rhythm oder Crackling Aura zu Skill umbauen.
