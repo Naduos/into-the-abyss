@@ -460,3 +460,19 @@
 #rsScreen .rs-dk:hover{border-color:#f3cd78;color:#f3cd78;background:rgba(243,205,120,.08)}
 #rsScreen:not(.fin) .rs-dk{pointer-events:none}
 #rsScreen .rs-wait{min-width:0;padding:10px 20px;font:14px Georgia,serif;opacity:.8;text-align:center}
+/* Hover-Jitter-Fix: beim Anheben bleibt unten eine unsichtbare Hitbox, sonst wandert der Rand unter der Maus weg */
+.card:hover::after{content:'';position:absolute;left:0;right:0;top:100%;height:var(--hb,60px);pointer-events:auto}
+#hand .card:hover::after,#hand .card.keephov::after{height:130px}
+.reward .card:hover{--hb:22px}
+.shop-item .card:hover{--hb:14px}
+.card.pickable:hover{--hb:14px}
+.card.mini:hover{--hb:18px}
+.gs-wrap.ok .card:hover{--hb:16px}
+.vgrid .card:hover::after,.cd-cell .card:hover::after,.cf-row .card:hover::after,.gs-wrap.no .card:hover::after{content:none}
+#optPick.cataPick .cata-opt:hover::after{content:'';position:absolute;left:0;right:0;top:100%;height:22px}
+/* Upgrade-Vorschau (Vorher/Nachher): Karte bleibt fest, nur dezenter Glow */
+#upPreview .upp-cards .card:hover{transform:scale(1.15);z-index:auto;box-shadow:0 0 18px rgba(255,207,74,.45)}
+#upPreview .upp-cards .card:hover::after{content:none}
+/* Lagerfeuer-Upgrade-Liste: Karte bleibt beim Hover fest, nur Glow */
+#upGrid .card.pickable:hover{transform:none;box-shadow:0 0 0 3px #ffcf4a,0 0 18px rgba(255,207,74,.55)}
+#upGrid .card.pickable:hover::after{content:none}
