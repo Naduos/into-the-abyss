@@ -246,7 +246,7 @@ function lbFillDeck(gr, list){
 }
 function lbDraw(){
   const w = document.getElementById('lbWin'); if(!w) return;
-  const body = w.querySelector('.lb-body'), mine = LB.mock ? 'mock-mine' : (LB.last && LB.last.run_id) || lbGet(LB_KEY.mine), V = LB.view;
+  const body = w.querySelector('.lb-body'), y0 = body.scrollTop, mine = LB.mock ? 'mock-mine' : (LB.last && LB.last.run_id) || lbGet(LB_KEY.mine), V = LB.view;
   w.querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('on', +b.dataset.p === LB.tab));
   w.classList.toggle('detail', !!V);
   const pn = w.querySelector('.lb-prof'); if(pn){ const nm = lbMyName(); pn.hidden = !nm; pn.innerHTML = nm ? `<i>${lbEsc(nm.slice(0, 1).toUpperCase())}</i><span>${lbEsc(nm)}</span>` : ''; }
@@ -269,7 +269,11 @@ function lbDraw(){
       <span class="lb-who"><span class="lb-team">${lbTeam(r.names, r.classes, r.own)}</span>${me ? '<em>you</em>' : ''}</span>
       <span class="lb-df">${lbEsc((LB_DIFFS[r.difficulty] || LB_DIFFS.normal).name)}<small>${r.won ? 'Victory' : 'Fell in act ' + (r.act || 1)}</small></span>
       <span class="lb-sc">${lbFmt(r.score)}</span><span class="lb-go">&#8250;</span></div>`; }).join('');
+  const lvl = !V ? 0 : (V.deck != null && V.data && V.data.stats && V.data.stats.h && V.data.stats.h[V.deck] ? 2 : 1), ol = LB._lvl; LB.sp = LB.sp || [];
+  if(ol != null && ol !== lvl) LB.sp[ol] = y0;   // Scroll-Position der verlassenen Ebene merken
   body.innerHTML = h; body.scrollTop = V ? 0 : body.scrollTop;
+  if(ol != null && lvl < ol){ const y = LB.sp[lvl] || 0, set = () => { body.scrollTop = y; }; set(); requestAnimationFrame(() => { set(); requestAnimationFrame(set); }); }   // zurueck: wieder an der alten Stelle
+  LB._lvl = lvl;
   { const gr = body.querySelector('.lb-dgrid'); if(gr) lbFillDeck(gr, V.data.stats.h[V.deck].d); }
   body.querySelectorAll('.lb-dk').forEach(b => b.onclick = () => { V.deck = +b.dataset.h; lbDraw(); });
   const rt = document.getElementById('lbRetry'); if(rt) rt.onclick = lbLoad;
@@ -286,7 +290,7 @@ function lbDraw(){
   if(ng){ ng.onclick = () => { if(lbSetName(ni.value)) lbDraw(); }; ni.addEventListener('keydown', ev => { ev.stopPropagation(); if(ev.key === 'Enter') ng.click(); }); }
   const ru = document.getElementById('lbRetryUp'); if(ru) ru.onclick = () => { if(LB.pending){ LB.pending.fail = ''; lbUploadQueue(); lbDraw(); } };
 }
-function lbClose(){ const w = document.getElementById('lbWin'); if(w) w.remove(); document.body.classList.remove('lb-open'); removeEventListener('keydown', lbKey, true); LB.req++; LB.vreq++; LB.view = null; }
+function lbClose(){ const w = document.getElementById('lbWin'); if(w) w.remove(); document.body.classList.remove('lb-open'); removeEventListener('keydown', lbKey, true); LB.req++; LB.vreq++; LB.view = null; LB._lvl = null; LB.sp = []; }
 function lbKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(LB.view) lbBack(); else lbClose(); } }
 function lbOpen(){
   lbClose();
