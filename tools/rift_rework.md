@@ -3,7 +3,7 @@
 Status: **nur Entwurf**, nichts davon ist eingebaut.
 **Subklasse aller Karten in dieser Datei: Rift Architect** (intern `rift`, Klasse Ranger `ranger`, Rolle Archer). Alle Kartenkeys haben das Präfix `ra_`.
 Grundlage: Nutzervorgaben (Auftrag 03.12.), Build `dev` vom 03.12., parallel `tools/archer_rework.md` (löscht alle alten Archer-/Rift-Karten, neue allgemeine Archer-Karten `ar_*`) und `tools/stormweaver_rework.md`. Namen und Mechaniken sind gegen beide Dateien und die gebaute HTML geprüft (keine Doppelungen; „Reforge“ und „Prism Guard“ gibt es schon, daher hier „Second Forge“ und „Prism Screen“).
-Vorschau (echter `makeCard`-Renderer, Platzhalter-Bilder): `/tmp/rift_key.png` (alle Legendaries, Rune Forge, 3 Beispielkarten ohne Rune und mit 2 verschiedenen Runen). Skript nur zum Nachbauen: `/tmp/rift/render.py`.
+Vorschau (echter `makeCard`-Renderer, Platzhalter-Bilder): alle Karten `/tmp/rift_{common,uncommon,rare,epic,legendary}.png`, alle 10 Runen an Beispielkarten `/tmp/rift_runes.png`, Überblick `/tmp/rift_key.png` (alle Legendaries, Rune Forge, 3 Beispielkarten ohne Rune und mit 2 verschiedenen Runen). Skripte nur zum Nachbauen: `/tmp/rift/render_all.py` (+ `cards.py`), `/tmp/rift/render.py`.
 
 Kosten im 5-Energie-System. „Standard“-Foil = Zahlen ×1,5 aufgerundet (Spielregel `applyFoil`); Schwellen („Spend 3 Momentum“, „per 3 Momentum“, „max 3 per turn“) ändert Foil nie (Regel 8). Karten ohne Zahl werden als Foil 1 Energie billiger.
 Bezugswerte (Median aller Spec-Karten, Build 03.12., per Seltenheit/Kosten ausgelesen): Angriff C/U 1 Energie = 6, U 2 = 8, R 2 = 10, R/E/L 3 = 15–16, L 4 = 24; Block C 1 = 6, U 2 = 10, R 2 = 10, E 3 = 18 (Area 8), R 3 Area 5, U 2 Area 5. ⚠ = Risiko, im Sim prüfen. ▽ = eher schwach.
@@ -84,8 +84,8 @@ Die alten Rift-Karten löscht schon `archer_rework.md` (A). Hier nur, was das **
 | `rn_still` | **Rune of Stillness** | Common | **Retain.** Kostet 1 weniger für jeden Zug, den sie auf der Hand blieb (bis sie gespielt wird, min. 0). | Kosten ≥ 1, kein Retain. „Already has Retain“/„Already costs 0“ | Sanduhr mit Rune |
 | `rn_twin` | **Rune of Twinning** | Epic | **Kostet 1 mehr, wird zweimal gespielt** (zweites Mal = gleicher Effekt, gleiches Ziel bzw. neues Zufallsziel). | Nicht: Powers, X-Kosten, Banish-Karten, Karten mit „Forge“. „Can't be twinned“ | Zwei gespiegelte Runen |
 | `rn_impact` | **Rune of Impact** | Rare | Momentum → **Schaden**: `cnd` „Spend all Momentum: +2 damage per Momentum.“ Area: auf jedes Ziel; Mehrfachtreffer: nur erster Treffer. | Karten mit eigenem Schaden, ohne Spend. „No damage on this card“ | Faust/Hammerkopf mit Pfeil |
-| `rn_hinder` | **Rune of Hindrance** | Uncommon | Momentum → **Debuffs**: `cnd` „Spend all Momentum: apply 1 Weak and 1 Vulnerable per 3 Momentum to the target.“ Karten ohne Gegnerziel: „to a random enemy“. | Alle spielbaren Karten ohne Spend (auch Powers nicht: Power-Karten nein). | Kette mit Gewicht |
-| `rn_valor` | **Rune of Valor** | Rare | Momentum → **Buffs**: `cnd` „Spend all Momentum: ALL heroes gain 1 Might per 3 Momentum.“ | Alle spielbaren Karten ohne Spend, keine Powers. | Flamme in einem Kristall |
+| `rn_hinder` | **Rune of Hindrance** | Uncommon | Momentum → **Debuffs**: `cnd` „Spend all Momentum: 1 Weak and 1 Vulnerable per 3 Momentum.“ (auf das Ziel; Karten ohne Gegnerziel: zufälliger Gegner, Text dann „… to a random enemy.“) | Alle spielbaren Karten ohne Spend (auch Powers nicht: Power-Karten nein). | Kette mit Gewicht |
+| `rn_valor` | **Rune of Valor** | Rare | Momentum → **Buffs**: `cnd` „Spend all Momentum: ALL heroes gain 1 Might per 3.“ (kurz, damit es auf jede Karte passt) | Alle spielbaren Karten ohne Spend, keine Powers. | Flamme in einem Kristall |
 
 Notizen:
 - Faktoren gelten auf alle Zahlen der Karte, die das Ziel betreffen (Schaden, Block, Heilung, Mark, Weak/Vulnerable, Portal), nicht auf Momentum/Draw/Energy des Rift.
@@ -97,18 +97,18 @@ Notizen:
 
 | Rune | Beispiel 1 | Beispiel 2 |
 |---|---|---|
-| Breadth | **Rift Shot** „Deal 5 damage. Gain 2 Momentum.“ → „Area Attack. Deal **3** damage. Gain 2 Momentum.“ | **Scaffold** (Any hero) „Gain 10 Block. Gain 1 Momentum.“ → „**ALL heroes** gain **6** Block. Gain 1 Momentum.“ |
+| Breadth | **Rift Shot** „Deal 5 damage. Gain 2 Momentum.“ → „Area Attack. Deal **3** damage. Gain 2 Momentum.“ | **Scaffold** (Any hero) „Gain 11 Block.“ → „**ALL heroes** gain **7** Block.“ |
 | Focus | **Shard Volley** „Area Attack. Deal 3 damage. Gain 1 Momentum.“ → „Deal **5** damage. Gain 1 Momentum.“ | **Prism Citadel** „ALL heroes gain 10 Block and 2 Portal.“ → „Gain **18** Block and **4** Portal.“ (Any hero) |
 | Shelter | **Rift Shot** → „**The hero gains 5 Block.** Gain 2 Momentum.“ (Any hero) | **Glyph Barrage** „Deal 4 damage twice. `cnd` If this card has a Rune: hits 3 times.“ → „**The hero gains 12 Block.**“ (Rune erfüllt die Bedingung) |
-| Mending | **Crystal Ward** „Gain 5 Block. Relay.“ → „**The hero heals 3 HP.** Relay.“ | **Scaffold** → „**The hero heals 5 HP.** Gain 1 Momentum.“ |
+| Mending | **Crystal Ward** „Gain 5 Block. Relay.“ → „**The hero heals 3 HP.** Relay.“ | **Scaffold** → „**The hero heals 6 HP.**“ |
 | Passage | **Prism Screen** „Gain 5 Block. `cnd` 3+ Momentum: draw 1.“ → „Gain 5 Block. **Relay.** …“ | **Riftwalk** „The hero draws 2 cards.“ → „The hero draws 2 cards. **Relay.**“ |
 | Stillness | **Singularity** (3) → „**Retain.** Area Attack. Deal 4 damage …“ + Kosten sinken je Zug (3 → 2 → 1 → 0) | **Crystal Bastion** (3) → „**Retain.** ALL heroes gain 8 Block. Gain 3 Momentum.“ |
 | Twinning | **Glint Arrow** (1→**2**) → „Deal 5 damage. Apply 10 Mark. **Played twice.**“ | **Conduit** (1→**2**) → „Gain 1 Energy. Relay. **Played twice.**“ ⚠ |
 | Impact | **Rift Shot** → … + `cnd` „**Spend all Momentum: +2 damage per Momentum.**“ | **Shard Volley** → … + `cnd` „**Spend all Momentum: +2 damage per Momentum.**“ (jedes Ziel) |
-| Hindrance | **Rift Hook** „Pull. Deal 7 damage.“ + `cnd` „**Spend all Momentum: apply 1 Weak and 1 Vulnerable per 3 Momentum to the target.**“ | **Crystal Ward** + `cnd` „**Spend all Momentum: apply 1 Weak and 1 Vulnerable per 3 Momentum to a random enemy.**“ |
-| Valor | **Open Portal** + `cnd` „**Spend all Momentum: ALL heroes gain 1 Might per 3 Momentum.**“ | **Scaffold** + `cnd` (gleich) |
+| Hindrance | **Rift Hook** „Pull. Deal 7 damage.“ + `cnd` „**Spend all Momentum: 1 Weak and 1 Vulnerable per 3 Momentum.**“ | **Crystal Ward** + `cnd` „**Spend all Momentum: 1 Weak and 1 Vulnerable per 3 Momentum to a random enemy.**“ |
+| Valor | **Open Portal** + `cnd` „**Spend all Momentum: ALL heroes gain 1 Might per 3.**“ | **Scaffold** „Gain 11 Block.“ + `cnd` (gleich) |
 
-Bilder: `/tmp/rift_key.png` zeigt Rift Shot (ohne / Breadth / Impact), Scaffold (ohne / Mending / Valor), Glyph Barrage (ohne / Shelter / Twinning).
+Bilder: `/tmp/rift_runes.png` zeigt jede Rune an einer Karte (Breadth: Trace the Lines, Focus: Shard Volley, Shelter: Rift Shot, Mending: Crystal Ward, Passage: Riftwalk, Stillness: Singularity, Twinning: Glint Arrow, Impact: Rift Lance, Hindrance: Rift Hook, Valor: Scaffold).
 
 ---
 
@@ -177,7 +177,7 @@ Spalte Foil: „F / FU“. „Std.“ = ×1,5 aufgerundet.
 | `ra_shardfall` | **Shardfall** | M/P | Attack 1, Enemy | Deal 5 damage.<br>`cnd(mom3)` Spend 3 Momentum: ALL heroes gain 4 Block. | 7 damage, 5 Block | 8 / 6 Block; 11 / 8 | Val×2, Vamp, Light, RS×2 | Kristallregen fällt auf Schilde | Momentum → Teamblock; 3 Mom ≈ 1 Karte. |
 | `ra_crystalward` | **Crystal Ward** | P | Block 1, Self | Gain 5 Block. Relay. | 7 Block | 8 / 11 | Prot, Gate | Sechseckiger Kristallschild, Portal in der Mitte | 5 statt 6 als Preis für Relay. |
 | `ra_waystone` | **Waystone** | P | Block 1, Any hero | Gain 4 Block. The hero gains 1 Portal. | 6 Block | 6 Block, 2 Portal / 9, 2 | Prot, Gate | Menhir mit leuchtendem Portal-Zeichen | Setup-Karte, 4 Block + Ladung. |
-| `ra_scaffold` | **Scaffold** | D/M | Block 2, Any hero | Gain 10 Block. Gain 1 Momentum. | 13 Block | 15, 2 Mom / 20, 2 | Prot | Kristall-Gerüst um eine Figur | 5/E, Ally-Ziel. |
+| `ra_scaffold` | **Scaffold** | D | Block 2, Any hero | Gain 11 Block. | 14 Block | 17 / 21 | Prot | Kristall-Gerüst um eine Figur | 5,5/E, Ally-Ziel. Kurz gehalten, damit Runen-Zeilen Platz haben. |
 | `ra_prismscreen` | **Prism Screen** | M | Block 1, Self | Gain 5 Block.<br>`cnd(mom3)` If you have 3 or more Momentum: draw 1 card. | 7 Block | 8, draw 2 / 11, 2 (Schwelle bleibt 3) | Prot, Know | Prisma bricht Licht zu einem Schild | Median 6 −1 + bedingter Draw. |
 | `ra_openportal` | **Open Portal** | P | Skill 1, Any hero | The hero gains 2 Portal. Draw 1 card. | 3 Portal | 3, draw 2 / 5, 2 | Know, Gate, Ener, Inf | Violettes Oval öffnet sich (Funkenrand) | Reines Setup, zieht nach. |
 | `ra_measure` | **Measure Twice** | D | Skill 0, Self | Draw 1 card. Relay. | Also: gain 1 Momentum. | Draw 2 / Draw 2, 2 Mom | Know, Gate | Zirkel über Bauplan | 0-Kosten-Draw (Median) + Relay = Karten an Verbündete. |
@@ -224,7 +224,7 @@ Spalte Foil: „F / FU“. „Std.“ = ×1,5 aufgerundet.
 | `ra_crystalstorm` | **Crystal Storm** | M | Attack 3, Random | Deal 4 damage to a random enemy 4 times. Apply 5 Mark per hit. | 5 damage per hit | 6, 8 Mark / 8, 8 | Val, Vamp, Light, RS, Cuts | Wirbelnde Kristallsplitter | 16 + 20 Mark (Median 16). Leinwand für Focus. |
 | `ra_twinglyph` | **Twin Glyph Bow** | R | Attack 2, Enemy | Deal 10 damage. This card has 2 Rune slots. | 14 damage | 15 / 21 | Val×2, Vamp, Light, RS×2 | Bogen mit zwei leuchtenden Fassungen | Median 10; Wert kommt aus 2 Runen (max. 1 Momentum-Rune). |
 | `ra_breach` | **Through the Breach** | P | Attack 2, Enemy | Deal 8 damage. Every hero with Portal deals 4 damage to the target and loses 1 Portal. | 11, 5 | 12, 6 / 17, 8 | Val×2, Vamp, Light, RS×2 | Pfeile aus mehreren Portalen treffen einen Punkt | Koop 4er: 20 ⚠, solo 12. |
-| `ra_eventhorizon` | **Event Horizon** | P | Block 3, Self | Gain 8 Block. Until your next turn, the first enemy attack on each hero with Portal deals no damage. That hero loses 1 Portal. | 12 Block | 12 / 18 | Prot, Gate | Schwarzer Ring verschluckt eine Axt | ⚠ Stark im Koop (bis 4 Angriffe), dafür Portal-Verbrauch. Bosse: auch Bosse (Offene Frage 5). |
+| `ra_eventhorizon` | **Event Horizon** | P | Block 3, Self | Gain 8 Block. Until your next turn, heroes with Portal ignore the first attack and lose 1 Portal. | 12 Block | 12 / 18 | Prot, Gate | Schwarzer Ring verschluckt eine Axt | ⚠ Stark im Koop (bis 4 Angriffe), dafür Portal-Verbrauch. Bosse: auch Bosse (Offene Frage 5). |
 | `ra_crystalbastion` | **Crystal Bastion** | D/M | Block 3, ALL heroes | ALL heroes gain 8 Block. Gain 3 Momentum. | 11 Block | 12, 5 Mom / 17, 5 | Prot | Kristallmauer um vier Figuren | Area-Block Median 8 + Momentum. |
 | `ra_harmonic` | **Harmonic Lattice** | M/D | Skill 2, ALL heroes | Spend all Momentum: ALL heroes gain 1 Strength per 4 Momentum.<br>Vanish | Costs 1 | Costs 1 / Costs 0 | Inf | Kristallgitter verbindet vier glühende Herzen | ⚠ 8 Momentum = +2 Strength für alle, 1× pro Kampf. |
 | `ra_gravitylock` | **Gravity Lock** | M/D | Skill 2, ALL enemies | Apply 2 Vulnerable to ALL enemies. Gain 2 Momentum. | 3 Vulnerable | 3, 3 Mom / 5, 3 | Ener, Inf | Gegner von violetten Schwerkraftringen niedergedrückt | Team-Schaden +33 %. |
@@ -290,7 +290,7 @@ Runen und Gems: Shelter verbietet angriffs-only Gems (beidseitig, s. 2.3). Mendi
 | Shardfall | Angriff, Momentum → Teamblock |
 | Crystal Ward | Self-Block mit Relay |
 | Waystone | Block + 1 Portal auf Ziel |
-| Scaffold | großer Ally-Block + Momentum |
+| Scaffold | großer Ally-Block (Runen-Leinwand) |
 | Prism Screen | Block, Draw ab 3 Momentum |
 | Open Portal | Portal-Setup + Draw |
 | Measure Twice | 0-Kosten-Draw mit Relay (Karten weitergeben) |
