@@ -1,4 +1,4 @@
-# Pop Idol (ENTWURF 03.12.): Tod a4idol (Schreck-Hauch, Spotlight-Klack aus, Konfetti-Rascheln, Mikro schlägt auf, sehr leise Rückkopplung die abklingt),
+# Pop Idol (ENTWURF 03.12., v2): Tod a4idol (Schreck-Hauch, Spotlight-Klack aus, Konfetti-Rascheln, Mikro schlägt auf, sehr leise Rückkopplung die abklingt),
 # Ruhe popwink (zwei weiche Glitzertöne zum Zwinkern). Dezent, ohne grelle Höhen, Pegel wie b4drunk/a3dweave.
 R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a4idol:() => { { const n = noiseSrc(c, t + 0.08, t + 0.35), x = bp(c, 1200, 1.4), e = decayEnv(c, t + 0.08, 0.02, 0.03, 0.2); n.connect(x); x.connect(e); e.connect(g.sfx); }
           for(const ti of [0.5, 0.66, 0.98]){ const n = noiseSrc(c, t + ti, t + ti + 0.05), x = lp(c, 900), e = decayEnv(c, t + ti, 0.002, 0.035, 0.04); n.connect(x); x.connect(e); e.connect(g.sfx); }
