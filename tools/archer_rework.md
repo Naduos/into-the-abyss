@@ -71,10 +71,10 @@ Code: Bedingung in der Crit-Zeile (`h.spec === 'deadeye' ? mark >= 20`) bleibt, 
 
 **Mark (geändert, gilt für alle Helden):**
 - +1 % Schaden pro Mark auf jeden Treffer, höchstens +30 % (`MARK_CAP = 30` gibt es schon).
-- Stapel über 30 zählen nur für Detonate. **Neu: Höchststand 50 Mark** (damit Detonate begrenzt bleibt).
+- Stapel über 30 zählen nur für Detonate. **Kein Höchststand** (Nutzer 03.12.: Mark stapelt unendlich).
 - **Abbau:** Am Ende der Gegnerrunde (nachdem alle Gegner gehandelt haben) verliert jeder Gegner 5 Mark. So zählen alle Marks des Heldenzugs noch für Cover-Schüsse und Fallen in der Gegnerrunde. Kein Schwebetext, nur die Zahl am Symbol sinkt (Regel 11).
 - **Detonate X** (bestehend): Schaden = Marks × X × (1 + min(Marks, 30)/100), danach sind die Marks weg. **Fix:** `detonateOn` rechnet heute `(1 + n/100)` ohne Deckel → auf `min(n, MARK_CAP)` ändern.
-- Tooltip `STATUS.mark`: ``Mark ${n}: this enemy takes +${Math.min(n,30)}% damage from every hit (max +30%). Marks above 30 only count for Detonate. Max 50. Loses 5 Mark at the end of the enemies' turn.``
+- Tooltip `STATUS.mark`: ``Mark ${n}: this enemy takes +${Math.min(n,30)}% damage from every hit (max +30%). Marks above 30 only count for Detonate. Loses 5 Mark at the end of the enemies' turn.``
 - Schadensvorschau (Z. ~11597 und ~26784 „Marks on the target add +1% each.“) → „Marks on the target add +1% each (max +30%).“
 
 **Momentum (Ranger-Passiv, unverändert):** +1 bei Typwechsel, max 10, bleibt den Kampf über. Deadeye-Karten: wenige Extra-Quellen (Light Feet, Nock and Draw, Spring Snare, Camouflage Net, Marked for Death, Trapper's Instinct, Overdrive) und Spender (Finishing Shot, Double Tap, Lock On, Rhythm of the Hunt).
@@ -149,7 +149,7 @@ Spalte „Build“: J = Jäger (Mark/Crit/Detonate/Momentum/Trap), C = Cover, U 
 | `de_tagshot` | **Tag Shot** | J | Attack 1, Enemy | Deal 5 damage. Apply 10 Mark. | 7 damage | Standard (8 dmg, 15 Mark) | Val×2, HM×2, DE, Vamp, Light | Pfeil mit rotem Stoffband steckt in Zielscheibe | = alter Marking Shot, Median. **Startdeck.** |
 | `de_steadyshot` | **Steady Shot** | J | Attack 1, Enemy | Deal 5 damage. Crit. | 7 damage | Standard | Val×2, HM×2, DE, Vamp, Light | Ruhiger Bogenarm, rotes Fadenkreuz auf der Pfeilspitze | 5 ▽ ohne Marks, 12 mit 20 Marks (Crit + 20 %). **Startdeck.** |
 | `de_finishing` | **Finishing Shot** | J | Attack 1, Enemy | Deal 4 damage. Crit. Spend all Momentum: +2 damage per Momentum. | +3 damage per Momentum | Standard (6 dmg, +3 / FU +5) | Val×2, HM×2, DE | Pfeil mit goldener Spur durchschlägt drei Ringe | 5 Momentum: 14, mit Crit 28 ⚠ Spitze für Common, verbraucht aber alles Momentum. **Startdeck.** |
-| `de_spotglass` | **Spotter's Glass** | J | Skill 0, Enemy | Apply 8 Mark. Draw 1 card. | 12 Mark | Standard (12 / FU 18 Mark) | Know | Messing-Monokular mit rotem Lichtreflex | Alter Scout's Eye mit −2 Mark (Abbau gleicht es aus). **Startdeck.** |
+| `de_spotglass` | **Spotter's Glass** | J | Skill 0, Enemy | Apply 5 Mark. Draw 1 card. | 8 Mark | Standard (8 / FU 12 Mark) | Know | Messing-Monokular mit rotem Lichtreflex | Alter Scout's Eye mit −2 Mark (Abbau gleicht es aus). **Startdeck.** |
 | `de_lightfeet` | **Light Feet** | J/U | Block 1, Any hero | Gain 6 Block. Gain 1 Momentum. | 8 Block | Standard | Prot | Lederstiefel mit Federn mitten im Sprung | 6 Block = Median + Momentum. **Startdeck.** |
 | `de_overwatch` | **Overwatch** | C | Skill 1, Any hero | The hero gains 7 Cover. | 10 Cover | Standard (11 / FU 15) | Val, CG, Ener, Inf | Grünes Fadenkreuz schwebt über einer Verbündeten-Silhouette | 7, mit Crit 17, nur wenn der Held angegriffen wird; Median+ wegen Bedingung. **Startdeck.** |
 | `de_sandbag` | **Sandbag Wall** | C | Block 1, Any hero | Gain 5 Block. The hero gains 4 Cover. | 7 Block, 5 Cover | Standard (8 Block, 6 Cover) | Prot, CG | Sandsackmauer mit Schießscharte | Block-Median + kleines Cover. |
@@ -225,8 +225,8 @@ Spalte „Build“: J = Jäger (Mark/Crit/Detonate/Momentum/Trap), C = Cover, U 
 ```js
 ['ranger', 'deadeye', ['ar_loosearrow','ar_loosearrow','de_tagshot','de_steadyshot','de_finishing','de_spotglass','de_overwatch','de_lightfeet','ar_crouch','ar_crouch']],
 ```
-Inhalt: **Mark** (Tag Shot, Spotter's Glass: zusammen 18 → mit Hunter's-Mark-Edelstein oder 2 Zügen 20+), **Crit** (Steady Shot, Finishing Shot), **Momentum** (Light Feet + Typwechsel, Finishing Shot gibt es aus), **Cover** (Overwatch). 5 Attacks, 3 Blocks, 2 Skills (alter Starter: 4/4/2).
-⚠ Spotter's Glass 8 + Tag Shot 10 = 18, also knapp unter 20: Erst im zweiten Zug oder mit Upgrade crittet Steady Shot. Bewusst (Lernkurve), sonst Spotter's Glass auf 10 setzen (Frage 3).
+Inhalt: **Mark** (Tag Shot, Spotter's Glass: zusammen 15 → mit Hunter's-Mark-Edelstein oder 2 Zügen 20+), **Crit** (Steady Shot, Finishing Shot), **Momentum** (Light Feet + Typwechsel, Finishing Shot gibt es aus), **Cover** (Overwatch). 5 Attacks, 3 Blocks, 2 Skills (alter Starter: 4/4/2).
+Spotter's Glass 5 + Tag Shot 10 = 15 (Nutzer 03.12.: 5 Mark, weil 0 Kosten): Crit mit Steady Shot frühestens im zweiten Zug.
 
 ### C.6 Edelsteine (Regel 13)
 
@@ -330,7 +330,10 @@ Beide verlieren alle Karten (Stormweaver wird separat neu entworfen). Übergangs
 - Sim-Bot (`tools/sim_bot.js`): Cover (auf den Helden, der angegriffen wird), Fallen vor Angreifer, Mark-Abbau, Momentum-Spender erst ab 3+ Momentum spielen; danach Balance-Sim Deadeye solo und zu viert.
 - Checkliste Subklasse (Nutzer erinnern): Kartenbilder, Startdeck, Passivtext, Hover-Keywords, Status + Glossar, Spec-Gems, Sim-Bot, Balance-Test sind betroffen. Avatar, Rollen, Buddy, Gift, Angriffs-/Todes-Animation bleiben.
 
-## Offene Fragen
+## Entscheidungen Nutzer (03.12.)
+- Mark: kein Höchststand (unendlich). Cover: keine Obergrenze. Spotter's Glass: 5 Mark (Upgrade 8). Überklasse heißt im Spiel **Archer** (statt Ranger), interne Keys bleiben.
+
+## Offene Fragen (Rest)
 1. **Mark-Höchststand 50:** einverstanden, oder kein Höchststand (dann Detonate deutlich stärker)?
 2. **Cover ohne Obergrenze:** ein Held kann z. B. 40 Cover sammeln (Crit ≈ 100). Deckel bei 30 einführen?
 3. **Startdeck:** Spotter's Glass mit 8 Mark (20 erst im 2. Zug) oder 10 Mark (Crit im 1. Zug möglich)?
