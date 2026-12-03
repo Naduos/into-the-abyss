@@ -521,7 +521,7 @@ dealDamage = function(t, amount){
 /* ---------- Requiem, Legends Never Die ---------- */
 function sgSave(t){
   if(!t || !t.hero || t.hp > 0 || t.dead) return;
-  if(S.sgRequiem && S.sgRequiem.round === S.round){ const n = S.sgRequiem.n; S.sgRequiem = null; t.hp = 1; if(!PREVIEW) living().forEach(updateUnit); sgFx(() => sgRequiemFx(t)); setTimeout(() => { if(!t.dead) heal(t, n); }, PREVIEW ? 0 : 200); if(PREVIEW) heal(t, n); return; }
+  if(S.sgRequiem && S.sgRequiem.round === S.round){ const n = S.sgRequiem.n; S.sgRequiem = null; t.hp = 1; if(!PREVIEW) living().forEach(updateUnit); sgFx(() => sgRequiemFx(t)); heal(t, n);   /* sofort: Timer = Koop-Desync */ return; }
   if(t.spec === 'popidol' && t.status.sgLegends && !t.sgLegUsed){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = t.status.sgLegends >= 2; delete t.status.sgLegends;
     sgS(t).cheer = sgIdolMax(t); sgSpotSet(t, t); if(up) gainBlock(t, 15, true); sgFloat(t, 'Legends Never Die!', 'crit-f'); sgSnd('sgencore'); sgFx(() => sgLegendFx(t)); if(!PREVIEW) updateUnit(t); }
 }

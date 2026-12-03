@@ -47,7 +47,8 @@ async function allyAct(){                                                 // zu 
 function allyDie(g){
   g.dead = true; g.hp = 0; floatText(g, 'Shattered!', 'crit-f');
   S.allyGolem = null; GXE(GXS(), {title:'The Crystal Golem shatters', theme:'crystal', notes:['The gem inside is lost']});
-  if(!PREVIEW) setTimeout(() => { if(S.heroes && S.heroes.golem === g) allyRemove(); }, 900);
+  if(S.heroes && S.heroes.golem === g) delete S.heroes.golem;            // Zustand sofort (Timer = Koop-Desync beim Nachspielen), nur die Optik wartet
+  if(!PREVIEW && g.el){ const el = g.el; setTimeout(() => { if(el.isConnected && !(S.heroes && S.heroes.golem && S.heroes.golem.el === el)) el.remove(); arrangePlayerSide(); }, FASTFWD ? 0 : 900); }
 }
 function allyAfterFight(){                                                // nach einem Sieg: Kampf zählen, Golem verlassen lassen
   const A = S.allyGolem, g = S.heroes && S.heroes.golem;

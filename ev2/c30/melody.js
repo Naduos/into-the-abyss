@@ -163,7 +163,7 @@ sgBothCard = function(h, d){ return !!(d && d.choose); };
 { const _ts2 = krTurnStart; krTurnStart = function(h){ _ts2.apply(this, arguments); if(h && h.status && h.status.sgReqT && h.sgReqR !== S.round) delete h.status.sgReqT; }; }
 { const _sv = sgSave; sgSave = function(t){
     if(t && t.hero && t.hp <= 0 && !t.dead && t.status.sgReqT){ const n = t.status.sgReqT; delete t.status.sgReqT; t.hp = 1;
-      if(!PREVIEW) living().forEach(updateUnit); sgFx(() => sgRequiemFx(t)); if(PREVIEW) heal(t, n); else setTimeout(() => { if(!t.dead) heal(t, n); }, 200); return; }
+      if(!PREVIEW) living().forEach(updateUnit); sgFx(() => sgRequiemFx(t)); heal(t, n); return; }   // sofort: Timer = Koop-Desync beim Nachspielen
     return _sv.apply(this, arguments); }; }
 /* Refrain: die nächste Karte wird zusätzlich mit 50 % ihrer Werte gespielt */
 const SG_HALF_TOP = ['dmg', 'dmgMax', 'dmgMin', 'block', 'blockAll', 'heal', 'healAll', 'poison', 'burn', 'ice', 'weak', 'vuln', 'mark', 'bleed', 'dream', 'guard', 'thorns', 'power', 'fury', 'poisonAll', 'burnAll', 'iceAll', 'weakAll', 'markAll', 'dreamAll', 'bonusDmg'];
