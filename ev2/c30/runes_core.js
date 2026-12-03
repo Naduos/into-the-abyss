@@ -3,7 +3,7 @@ const RUNE_TYPES = {
   rn_wide:   {name:'Rune of Breadth',   rarity:'uncommon', fx:'Single target becomes ALL: attacks hit ALL enemies, Block, healing and Portal reach ALL heroes. 60% strength.'},
   rn_focus:  {name:'Rune of Focus',     rarity:'common',   fx:'ALL becomes a single target: Area and ALL effects hit one chosen target at 175% strength.'},
   rn_shelter:{name:'Rune of Shelter',   rarity:'common',   fx:'Damage becomes Block: all of the card\'s damage is given as Block to a chosen hero.'},
-  rn_mend:   {name:'Rune of Mending',   rarity:'uncommon', fx:'Block becomes healing: the card\'s Block is healed at 50% instead.'},
+  rn_mend:   {name:'Rune of Mending',   rarity:'uncommon', fx:'Block becomes healing: the card\'s Block is healed at two thirds instead.'},
   rn_relay:  {name:'Rune of Passage',   rarity:'rare',     fx:'The card gains Relay.'},
   rn_still:  {name:'Rune of Stillness', rarity:'common',   fx:'The card gains Retain and costs 1 less for every turn it stays in your hand.'},
   rn_twin:   {name:'Rune of Twinning',  rarity:'epic',     fx:'The card costs 1 more and is played twice.'},

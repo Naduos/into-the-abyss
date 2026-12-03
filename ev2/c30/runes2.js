@@ -140,8 +140,8 @@ const RUNE_FX = {
       return '';
     },
     apply(s, c, D){
-      if(D.block){ s.heal = (s.heal || 0) + rfSc(s.block, .5); s.block = 0; if(D.d.selfOnly || !heroTargetable(D.d)) s.rfTgt = 'any'; }
-      if(D.blockAll){ s.healAll = (s.healAll || 0) + rfSc(s.blockAll, .5); s.blockAll = 0; }
+      if(D.block){ s.heal = (s.heal || 0) + rfSc(s.block, 2/3); s.block = 0; if(D.d.selfOnly || !heroTargetable(D.d)) s.rfTgt = 'any'; }
+      if(D.blockAll){ s.healAll = (s.healAll || 0) + rfSc(s.blockAll, 2/3); s.blockAll = 0; }
     },
   },
   rn_relay:{
@@ -374,7 +374,7 @@ const rfPlusTip = (c, lines) => { const T = RUNE_TYPES[c.rune.type] || {}, txt =
 /* Gem-Tooltip auf Karten mit Rune: nennt die umgewandelte Wirkung (Damage-Gem -> Block, Protection-Gem -> Heilung, Breadth/Focus -> Staerke) */
 const RF_GEM_NOTE = {
   rn_shelter:{damage:'Rune of Shelter: this Damage becomes Block', glorygem:'Rune of Shelter: the Damage part becomes Block'},
-  rn_mend:{protection:'Rune of Mending: this Block becomes healing (50%)', linkgem:'Rune of Mending: this Block becomes healing (50%)', glorygem:'Rune of Mending: the Block part becomes healing (50%)'},
+  rn_mend:{protection:'Rune of Mending: this Block becomes healing (two thirds)', linkgem:'Rune of Mending: this Block becomes healing (two thirds)', glorygem:'Rune of Mending: the Block part becomes healing (two thirds)'},
   rn_wide:{damage:'Rune of Breadth: applies to ALL at 60%', protection:'Rune of Breadth: applies to ALL heroes at 60%'},
   rn_focus:{damage:'Rune of Focus: applies to one target at 175%', protection:'Rune of Focus: applies to one hero at 175%'},
 };
