@@ -476,3 +476,5 @@
 /* Lagerfeuer-Upgrade-Liste: Karte bleibt beim Hover fest, nur Glow */
 #upGrid .card.pickable:hover{transform:none;box-shadow:0 0 0 3px #ffcf4a,0 0 18px rgba(255,207,74,.55)}
 #upGrid .card.pickable:hover::after{content:none}
+/* Momentum-Symbol (Ranger): Farben wie die Kartentypen */
+.rh-atk{background:#c0504a}.rh-skl{background:#8a62d6}.rh-blk{background:#4a86c4}.rh-pwr{background:#d9a82a}

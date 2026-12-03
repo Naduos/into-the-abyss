@@ -830,3 +830,10 @@ R("""a += Math.min(x.goldMax || 99, Math.floor(g / x.goldPer));""", """a += Math
 R("""    if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', 1);   // Chain Lightning""", """    if(h.spec === 'stormweaver') swAfterPlay(h, c, s, d);   // Chain Lightning, Zaehler""")
 R("""? Array.from({length:hits}, () => pick(alive())) : null;   // Ziele vorher würfeln""", """? Array.from({length:hits}, () => swPick(c, alive())) : null;   // Ziele vorher würfeln""")
 R("""      if(u.spec === 'stormweaver'){ const n = (u.turnPlays || 0) % 3; html += `<div class="rh-spark" data-tip="Chain Lightning: ${n}/3 cards this turn – every 3rd card adds a Spark Arrow.">${SVG.spark.replace(/width="58" height="52"/, 'width="16" height="14"')}<b>${n}/3</b></div>`; }""", """      if(u.spec === 'stormweaver'){ html += swChainHud(u); }""")
+# 04.12.: Momentum-Symbol (Ranger): Farbe wie der Kartentyp (Attack rot, Skill lila, Block blau, Power gelb), Rune-Typwechsel kommt ueber cardD
+R("""const lt = u.lastType, kind = lt === 'attack' ? 'atk' : lt === 'block' ? 'blk' : lt ? 'skl' : 'none';""", """const lt = u.lastType, kind = lt === 'attack' ? 'atk' : lt === 'block' ? 'blk' : lt === 'buff' ? 'pwr' : lt ? 'skl' : 'none';""")
+R("""const icon = {atk:SVG.sword(.3), blk:SVG.shield(.3), skl:RHUD_MAGIC, none:''}[kind];""", """const icon = {atk:SVG.sword(.3), blk:SVG.shield(.3), skl:RHUD_MAGIC, pwr:RHUD_POWER, none:''}[kind];""")
+R("""const name = {atk:'an Attack', blk:'a Block card', skl:'a Skill', none:'nothing yet'}[kind];""", """const name = {atk:'an Attack', blk:'a Block card', skl:'a Skill', pwr:'a Power', none:'nothing yet'}[kind];""")
+R("""(red = Attack, blue = Block, green = Skill).""", """(red = Attack, purple = Skill, blue = Block, yellow = Power).""")
+R("""const RHUD_MAGIC = """, """const RHUD_POWER = `<svg width="16" height="16" viewBox="0 0 40 40"><path d="M20 3 L25 15 L38 16 L28 25 L31 37 L20 30 L9 37 L12 25 L2 16 L15 15Z" fill="#fff3c0"/></svg>`;
+const RHUD_MAGIC = """)
