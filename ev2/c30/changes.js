@@ -31,15 +31,6 @@ function c30BlockReason(h, s){
   set('throatslit', {kx:{bleed:2}, up:{dmg:2, ax:{invisDmg:2}, kx:{bleed:1}}, upText:'9 damage, bonus 8, 3 Bleed'});
   set('openwound', {kx:{bleed:2}, up:{kx:{bleed:1}}, upText:'3 Bleed, Expose upgraded'});
   if(C.serrated) C.serrated.kx = {...(C.serrated.kx || {}), bleed:1};
-  /* ---- Ranger ---- */
-  for(const k in C){ const d = C[k]; if(d.char !== 'ranger' || !['attack', 'block'].includes(d.type) || d.cost < 2 || ['chainreaction', 'explodetip'].includes(k)) continue;   // Chain Reaction + Exploding Tip bleiben bei 2 (Testbericht 30.11.)
-    d.cost -= 1;
-    if(d.up && d.up.cost && d.cost + d.up.cost < 1){ const u = {...d.up}; u.cost = 1 - d.cost; if(!u.cost) delete u.cost; d.up = u; }
-    if(d.upText) d.upText = d.upText.replace(/Costs (\d+)/, (m, n) => `Costs ${Math.max(1, +n - 1)}`); }
-  set('adrenaline', {energy:2});
-  if(C.tempo) C.tempo.cond = {...C.tempo.cond, energy:1};
-  if(C.overclock) C.overclock.cond = {...C.overclock.cond, energy:2};
-  set('skyfury', {dmg:5, up:{dmg:1}, upText:'6 damage'});
   /* ---- Brawler ---- */
   set('curfew', {cost:2});
   /* ---- Soulbinder ---- */

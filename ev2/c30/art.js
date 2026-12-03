@@ -57,34 +57,6 @@ const A = {
   c3_openseason:`${bg('#ff4a3a', .25)}${reticle(20, 24, 8)}${reticle(36, 30, 7)}${shield(40, 14, .55, '#c8d8ee', '#3a4a6a')}${blade(14, 40, -45, .6)}`,
   c3_bleedout:`${bg('#c0182a')}${blade(27, 20, 180, .9)}${drop(18, 34, 1)}${drop(27, 40, 1.2)}${drop(36, 34, 1)}`,
   c3_sealedveins:`${bg('#7cd42a')}<path d="M10 20 Q20 14 27 22 Q34 30 44 24" stroke="#4a8a1a" stroke-width="4" fill="none"/><path d="M10 34 Q20 28 27 36 Q34 44 44 38" stroke="#4a8a1a" stroke-width="4" fill="none"/><rect x="21" y="18" width="12" height="10" rx="2" fill="#d8a83a" stroke="#4a3008" stroke-width="1.4"/><path d="M23 18 V15 A4 4 0 0 1 31 15 V18" fill="none" stroke="#e8e0d0" stroke-width="2"/>`,
-  /* Ranger – Deadeye */
-  c3_steadyaim:`${bg('#ff5a5a')}${reticle(27, 27, 14)}${reticle(27, 27, 6, '#ffd24a')}`,
-  c3_tracer:`${bg('#ff5a5a')}<path d="M6 40 Q22 30 40 18" stroke="#ffb43a" stroke-width="2" stroke-dasharray="4 3" fill="none"/>${arrow(28, 26, 44, 14)}${reticle(44, 14, 5)}`,
-  c3_overwatch:`${bg('#ff5a5a', .25)}<ellipse cx="27" cy="38" rx="18" ry="6" fill="#2a1010" stroke="#ff4a4a" stroke-width="1.6"/>${reticle(27, 38, 5)}${eye(27, 18, .9, '#ff4a4a')}`,
-  c3_weakspot:`${bg('#ff5a5a')}<path d="M10 40 L27 12 L44 40Z" fill="#6a5a5a" stroke="#1a1010" stroke-width="1.6"/><path d="M27 20 L24 30 L30 32 L26 40" stroke="#ff4a4a" stroke-width="2" fill="none"/>${reticle(27, 30, 7, '#ffd24a')}`,
-  c3_killcorridor:`${bg('#ff5a5a', .25)}<path d="M6 44 L20 14 M48 44 L34 14" stroke="#4a3a3a" stroke-width="3"/>${[20, 30, 40].map(y => reticle(27, y, 4 + (y - 20) / 8)).join('')}`,
-  c3_patienthunter:`${bg('#ff5a5a')}<path d="M12 12 Q30 27 12 42" fill="none" stroke="#6a3a14" stroke-width="3"/><path d="M12 12 L12 42" stroke="#e8e0d0" stroke-width="1"/>${arrow(16, 27, 44, 27)}<circle cx="40" cy="12" r="5" fill="#fff4c0" stroke="#6a5a30"/><path d="M40 9 V12 L42 13" stroke="#6a5a30" stroke-width="1.2" fill="none"/>`,
-  c3_predator:`${bg('#ff5a5a', .25)}<path d="M10 36 Q14 24 22 22 L26 14 L30 22 Q40 22 44 32 Q36 40 27 40 Q16 42 10 36Z" fill="#4a3a2a" stroke="#120a04" stroke-width="1.6"/><circle cx="20" cy="28" r="2.4" fill="#ffe14a"/>${bolt(40, 12, .6, '#7ae8ff')}`,
-  c3_headhunter:`${bg('#ff5a5a', .3)}${reticle(27, 27, 16)}<circle cx="27" cy="24" r="6" fill="#e8bc96" stroke="#3a1a0a" stroke-width="1.4"/><path d="M19 38 Q27 30 35 38" fill="#4a3a5a" stroke="#1a0a1a" stroke-width="1.4"/>${star(44, 10, 3.4, '#ffd24a')}`,
-  /* Ranger – Stormweaver */
-  c3_livewire:`${bg('#5aa0ff')}<path d="M8 32 Q14 18 20 30 T32 28 T46 20" stroke="#ffe14a" stroke-width="3" fill="none" stroke-linecap="round"/>${bolt(40, 34, .5)}${bolt(16, 16, .45)}`,
-  c3_quivercount:`${bg('#5aa0ff')}<path d="M16 16 L30 44 L38 40 L24 12Z" fill="#6a3a14" stroke="#2a1404" stroke-width="1.6"/>${[18, 24, 30].map((x, i) => `<path d="M${x} ${14 - i} L${x - 2} ${4 - i}" stroke="#ffe14a" stroke-width="2"/>${bolt(x - 2, 4 - i, .25)}`).join('')}${shield(40, 22, .55, '#8ab8ff')}`,
-  c3_groundcurrent:`${bg('#5aa0ff')}<path d="M6 42 H48" stroke="#3a3a5a" stroke-width="3"/><path d="M8 42 L14 36 L18 42 L24 34 L30 42 L36 36 L42 42" stroke="#ffe14a" stroke-width="2.2" fill="none"/>${arrow(20, 26, 40, 12, '#7ae8ff', '#ffe14a')}`,
-  c3_fulldraw:`${bg('#5aa0ff')}<path d="M14 8 Q36 27 14 46" fill="none" stroke="#5a3a8a" stroke-width="3"/><path d="M14 8 L26 27 L14 46" stroke="#e8e0d0" stroke-width="1.2" fill="none"/>${arrow(24, 20, 46, 14, '#7ae8ff', '#ffe14a')}${arrow(26, 27, 48, 27, '#7ae8ff', '#ffe14a')}${arrow(24, 34, 46, 40, '#7ae8ff', '#ffe14a')}`,
-  c3_conductor:`${bg('#5aa0ff')}<path d="M27 46 V20" stroke="#8a96a4" stroke-width="3"/><path d="M27 20 L22 12 M27 20 L32 12 M27 16 V8" stroke="#c8d0da" stroke-width="2"/>${bolt(14, 24, .6)}${bolt(40, 26, .6)}<circle cx="27" cy="20" r="3" fill="#ffe14a"/>`,
-  c3_discharge:`${bg('#5aa0ff', .3)}<circle cx="27" cy="27" r="9" fill="#fff6a0" stroke="#d8a81a" stroke-width="1.6"/>${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path transform="rotate(${a} 27 27)" d="M27 15 L25 9 L29 7 L27 2" stroke="#ffe14a" stroke-width="2" fill="none"/>`).join('')}`,
-  c3_balllightning:`${bg('#5aa0ff', .3)}<circle cx="27" cy="27" r="13" fill="#3a5aaa" stroke="#9ad0ff" stroke-width="2"/><path d="M18 22 L24 28 L20 32 L30 30 L26 36 M34 18 L30 26 L36 26" stroke="#fff6a0" stroke-width="2" fill="none"/>${star(10, 12, 3, '#ffe14a')}${star(44, 42, 3, '#ffe14a')}`,
-  c3_stormlord:`${bg('#5aa0ff', .3)}<path d="M14 22 L18 12 L23 19 L27 9 L31 19 L36 12 L40 22Z" fill="#ffd24a" stroke="#6a4a04" stroke-width="1.6"/>${bolt(20, 34, .8)}${bolt(34, 34, .8)}<path d="M14 22 H40" stroke="#6a4a04" stroke-width="2"/>`,
-  /* Ranger – Rift */
-  c3_blinkshot:`${bg('#b47cff')}${portal(14, 27, 6, 12)}${portal(40, 27, 6, 12)}${arrow(18, 27, 36, 27, '#e0c8ff', '#fff')}`,
-  c3_unstableportal:`${bg('#b47cff', .25)}${portal(27, 28, 16, 10)}<path d="M15 20 L19 24 M39 20 L35 24 M27 12 V17" stroke="#ff9aff" stroke-width="2" stroke-linecap="round"/>${star(27, 28, 4, '#fff')}`,
-  c3_gravitywell:`${bg('#b47cff', .25)}${[16, 11, 6].map((r, i) => `<circle cx="27" cy="27" r="${r}" fill="none" stroke="#b47cff" stroke-width="${2 - i * .4}" opacity="${.5 + i * .2}"/>`).join('')}<circle cx="27" cy="27" r="3" fill="#100620"/><path d="M44 14 Q36 18 32 24" stroke="#e0c8ff" stroke-width="1.6" fill="none" stroke-dasharray="2 2"/>${reticle(44, 14, 4)}`,
-  c3_echoarrow:`${bg('#b47cff')}${arrow(10, 34, 38, 20, '#e0c8ff', '#fff')}<g opacity=".45">${arrow(16, 42, 44, 28, '#e0c8ff', '#fff')}</g>`,
-  c3_riftecho:`${bg('#b47cff', .3)}<g opacity=".7">${arrow(10, 30, 42, 30, '#e0c8ff', '#e0c8ff')}</g>${rune(27, 16, .7)}`,
-  c3_timeloop:`${bg('#b47cff', .25)}<circle cx="27" cy="27" r="14" fill="none" stroke="#e0c8ff" stroke-width="2.4"/><path d="M27 13 L31 9 M27 13 L31 17" stroke="#e0c8ff" stroke-width="2.4" stroke-linecap="round"/><path d="M27 27 V19 M27 27 L32 30" stroke="#fff" stroke-width="2" stroke-linecap="round"/>`,
-  c3_runicanchor:`${bg('#b47cff')}<path d="M27 10 V42 M16 34 Q18 44 27 44 Q36 44 38 34 M21 16 H33" stroke="#c8d0da" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="27" cy="10" r="3.4" fill="none" stroke="#c8d0da" stroke-width="2"/>${rune(27, 27, .6)}`,
-  c3_portalbarrage:`${bg('#b47cff', .25)}${portal(12, 16, 5, 9)}${portal(42, 38, 5, 9)}${arrow(14, 18, 30, 26, '#e0c8ff', '#fff')}${arrow(40, 36, 24, 30, '#e0c8ff', '#fff')}${rune(27, 44, .45)}`,
-  c3_paradox:`${bg('#b47cff', .3)}<path d="M14 18 Q27 4 40 18 Q27 32 14 18Z" fill="none" stroke="#e0c8ff" stroke-width="2"/><path d="M14 36 Q27 50 40 36 Q27 22 14 36Z" fill="none" stroke="#b47cff" stroke-width="2"/>${star(27, 27, 5, '#fff')}`,
   /* Soulbinder – Chainweaver */
   c3_shackle:`${bg('#5ff0e0')}<circle cx="15" cy="27" r="7" fill="none" stroke="#9aa6b4" stroke-width="3"/><circle cx="39" cy="27" r="7" fill="none" stroke="#9aa6b4" stroke-width="3"/>${chainL(21, 27, 0, 3)}`,
   c3_sharedagony:`${bg('#5ff0e0', .25)}<circle cx="14" cy="22" r="7" fill="#6a4a5a" stroke="#1a0a14" stroke-width="1.4"/><circle cx="40" cy="22" r="7" fill="#6a4a5a" stroke="#1a0a14" stroke-width="1.4"/>${chainL(20, 22, 0, 3, '#5ff0e0')}<path d="M10 38 L14 32 L18 38 M36 38 L40 32 L44 38" stroke="#ff4a4a" stroke-width="2" fill="none"/>`,
@@ -132,7 +104,6 @@ window.C3_TRAP_SVG = trapSvg;
 Object.assign(SVG, {
   c3staticIcon: KRI('<path d="M23 3 L9 22 H18 L14 37 L31 15 H21Z" fill="#ffe14a" stroke="#4a3a04" stroke-width="2.2" stroke-linejoin="round"/><circle cx="31" cy="30" r="5" fill="#5aa0ff" stroke="#0a2a5a" stroke-width="1.6"/>'),
   c3sigilIcon: KRI('<circle cx="20" cy="20" r="15" fill="#2a0e04" stroke="#ff7a3a" stroke-width="2.6"/><circle cx="20" cy="20" r="10" fill="none" stroke="#ff7a3a" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M20 12 L27 25 H13Z" fill="none" stroke="#ffd0a0" stroke-width="2.2"/>'),
-  c3weakspotIcon: KRI('<path d="M5 34 L20 5 L35 34Z" fill="#6a5a5a" stroke="#1a1010" stroke-width="2.2"/><path d="M20 12 L16 24 L23 26 L18 34" stroke="#ff4a4a" stroke-width="2.6" fill="none"/>'),
   c3sealedIcon: KRI('<path d="M4 14 Q14 8 20 16 Q26 24 36 18" stroke="#5aa81a" stroke-width="4" fill="none"/><rect x="12" y="18" width="16" height="14" rx="2.5" fill="#d8a83a" stroke="#4a3008" stroke-width="2"/><path d="M15 18 V14 A5 5 0 0 1 25 14 V18" fill="none" stroke="#e8e0d0" stroke-width="2.6"/>'),
   c3chainIcon: KRI('<g fill="none" stroke="#9aa6b4" stroke-width="3.4"><ellipse cx="11" cy="20" rx="7" ry="5"/><ellipse cx="20" cy="20" rx="7" ry="3"/><ellipse cx="29" cy="20" rx="7" ry="5"/></g><path d="M8 32 L12 27 L16 32" stroke="#ff4a4a" stroke-width="2.2" fill="none"/>'),
   c3lifeIcon: KRI('<path d="M20 34 Q4 24 5 14 Q6 6 13 6 Q17 6 20 11 Q23 6 27 6 Q34 6 35 14 Q36 24 20 34Z" fill="#ff7a9a" stroke="#6a1a2a" stroke-width="2.2"/><path d="M8 20 H14 L17 14 L21 26 L24 20 H32" stroke="#fff" stroke-width="2.2" fill="none" stroke-linejoin="round"/>'),
@@ -142,7 +113,6 @@ Object.assign(SVG, {
   c3scentIcon: KRI('<path d="M20 4 Q31 18 30 25 A10 10 0 0 1 10 25 Q9 18 20 4Z" fill="#d8182a" stroke="#4a0408" stroke-width="2.2"/><path d="M14 22 Q20 16 26 22" stroke="#ffd0c0" stroke-width="2" fill="none"/><circle cx="16" cy="28" r="2" fill="#2a0404"/><circle cx="24" cy="28" r="2" fill="#2a0404"/>'),
   c3prizeIcon: KRI('<path d="M11 6 H29 V14 Q29 24 20 26 Q11 24 11 14Z" fill="#ffd24a" stroke="#7a5208" stroke-width="2"/><rect x="15" y="26" width="10" height="5" fill="#b8860b"/><rect x="11" y="31" width="18" height="5" rx="1" fill="#7a5208"/>'),
   c3openIcon: KRI('<g fill="none" stroke="#ff4a4a" stroke-width="2.4"><circle cx="20" cy="20" r="12"/><path d="M20 3 V10 M20 30 V37 M3 20 H10 M30 20 H37"/></g><path d="M20 15 L25 18 V22 Q25 26 20 28 Q15 26 15 22 V18Z" fill="#c8d8ee" stroke="#3a4a6a" stroke-width="1.4"/>'),
-  c3predIcon: KRI('<path d="M5 28 Q8 16 16 14 L19 6 L23 14 Q33 14 36 24 Q28 32 20 32 Q10 34 5 28Z" fill="#4a3a2a" stroke="#120a04" stroke-width="2"/><circle cx="14" cy="21" r="2.6" fill="#ffe14a"/>'),
   c3condIcon: KRI('<path d="M20 38 V14" stroke="#8a96a4" stroke-width="3.6"/><path d="M20 14 L13 4 M20 14 L27 4" stroke="#c8d0da" stroke-width="2.6"/><path d="M8 18 L4 26 H9 L6 33 L14 22 H9Z M32 18 L28 26 H33 L30 33 L38 22 H33Z" fill="#ffe14a" stroke="#4a3a04" stroke-width="1.2"/>'),
   c3lordIcon: KRI('<path d="M5 18 L10 6 L16 14 L20 3 L24 14 L30 6 L35 18Z" fill="#ffd24a" stroke="#6a4a04" stroke-width="2"/><path d="M22 20 L14 31 H19 L16 38 L27 26 H21Z" fill="#ffe14a" stroke="#4a3a04" stroke-width="1.6"/>'),
   c3scrapIcon: KRI('<path d="M20 4 L34 10 V20 Q34 32 20 37 Q6 32 6 20 V10Z" fill="#8a96a4" stroke="#2a3038" stroke-width="2.2"/><path d="M12 16 L18 20 M22 26 L28 30 M24 12 L28 16" stroke="#3a424a" stroke-width="2.4"/>'),
@@ -156,7 +126,6 @@ Object.assign(SVG, {
 Object.assign(STATUS, {
   c3static:{icon:'c3staticIcon', tip:n => `Static ${n}/5: at 5 Static it discharges – the enemy is Paralyzed and loses all Static (10 damage instead if it is CC immune).`},
   c3sigil:{icon:'c3sigilIcon', tip:n => `Sigil ${n}: detonates at the start of the Runebinder's next turn for ${n} damage (ignores Block).`},
-  c3weakspot:{icon:'c3weakspotIcon', flag:true, tip:() => 'Weak Spot: the next Detonate on this enemy does not use up its Marks.'},
   c3sealed:{icon:'c3sealedIcon', tip:n => `Sealed Veins: Poison can't be removed or reduced by enemy effects (${n} round${n > 1 ? 's' : ''} left).`},
   c3oath:{icon:'oathIcon', tip:(n, u) => { const w = u && u.kxOath && S.heroes[u.kxOath]; return `Guardian's Oath: ${n}% of the damage you take goes to ${w ? w.name : 'the Thornwarden'}. Enemies that hit you take ${w ? w.name + "'s" : 'their'} Thorns.`; }},
   c3life:{icon:'c3lifeIcon', flag:true, tip:() => 'Lifeline: whenever one of the two linked heroes is healed, the other heals 50% of it.'},
@@ -166,7 +135,6 @@ Object.assign(STATUS, {
   c3scent:{icon:'c3scentIcon', tip:n => `Scent of Blood (buff): your Attacks deal +${n} damage per hit against Bleeding enemies.`},
   c3prize:{icon:'c3prizeIcon', tip:n => `Prize Fighter (buff): whenever an Attack with your Counterstrike bonus kills an enemy, gain ${n} Gold.`},
   c3open:{icon:'c3openIcon', tip:n => `Open Season (buff): whenever a Back Attack card hits a Vulnerable enemy, gain ${n} Block (once per card).`},
-  c3pred:{icon:'c3predIcon', flag:true, tip:(n, u) => "Predator's Patience (buff): your first Crit each turn gives you 1 Energy" + (c3fx(u, 'c3pred') ? ' and draws 1 card.' : '.')},
   c3cond:{icon:'c3condIcon', flag:true, tip:(n, u) => `Storm Conductor (buff): your Spark Arrows also apply ${c3fx(u, 'c3cond') ? 2 : 1} Static.`},
   c3lord:{icon:'c3lordIcon', flag:true, tip:(n, u) => 'Stormlord (buff): +' + (c3fx(u, 'c3lord') ? 75 : 50) + '% damage against Paralyzed enemies. Chain Lightning gives 2 Spark Arrows.'},
   c3scrap:{icon:'c3scrapIcon', tip:n => `Scrap Armor (buff): whenever a created card vanishes, gain ${n} Block.`},
@@ -175,9 +143,9 @@ Object.assign(STATUS, {
   c3grove:{icon:'c3groveIcon', tip:n => `Sacred Grove: until the Druid's next turn, heroes below 50% HP take ${n}% less damage.`},
   c3guard:{icon:'c3guardIcon', tip:n => `Guardian of Sleep: enemies with Dream deal ${n}% less damage to this hero and gain Dream when they attack it.`},
 });
-Object.assign(STATUS_LABEL, {c3oath:"Guardian's Oath", c3static:'Static', c3sigil:'Sigil', c3weakspot:'Weak Spot', c3sealed:'Sealed Veins', c3life:'Lifeline', c3rad:'Radiance', c3ovl:'Overflowing Light', c3wep:'Soul Weapon',
-  c3scent:'Scent of Blood', c3prize:'Prize Fighter', c3open:'Open Season', c3pred:"Predator's Patience", c3cond:'Storm Conductor', c3lord:'Stormlord', c3scrap:'Scrap Armor', c3dcatch:'Dreamcatcher', c3apex:'Apex Predator', c3grove:'Sacred Grove', c3guard:'Guardian of Sleep'});
-['c3sigil', 'c3sealed', 'c3weakspot'].forEach(k => DEBUFF_SET.add(k));
+Object.assign(STATUS_LABEL, {c3oath:"Guardian's Oath", c3static:'Static', c3sigil:'Sigil', c3sealed:'Sealed Veins', c3life:'Lifeline', c3rad:'Radiance', c3ovl:'Overflowing Light', c3wep:'Soul Weapon',
+  c3scent:'Scent of Blood', c3prize:'Prize Fighter', c3open:'Open Season', c3cond:'Storm Conductor', c3lord:'Stormlord', c3scrap:'Scrap Armor', c3dcatch:'Dreamcatcher', c3apex:'Apex Predator', c3grove:'Sacred Grove', c3guard:'Guardian of Sleep'});
+['c3sigil', 'c3sealed'].forEach(k => DEBUFF_SET.add(k));
 DEBUFF_SET.add('c3static'); if(!ENEMY_DEBUFFS.includes('c3static')) ENEMY_DEBUFFS.push('c3static');
 DBF_COL.c3static = '#ffe14a';
 DBF_FX.c3static = (u, c, d) => { AX.sparks(u, ['#ffe14a', '#fff6a0', '#7ae8ff'], 8, {dist:30, sz:3, shape:'glint', delay:d, dur:420}); AX.flash(u, '#ffe14a', {delay:d, b:1.2}); };
@@ -269,7 +237,6 @@ Object.assign(SVG, {
   c3portalIcon: KRI('<ellipse cx="20" cy="22" rx="15" ry="9" fill="#100620" stroke="#b47cff" stroke-width="2.6"/><ellipse cx="20" cy="22" rx="9" ry="5" fill="none" stroke="#e0c8ff" stroke-width="1.4" stroke-dasharray="3 2"/><path d="M20 4 V12 M12 8 L15 13 M28 8 L25 13" stroke="#ff9aff" stroke-width="2.4" stroke-linecap="round"/>'),
   c3dayIcon: KRI('<path d="M5 28 Q5 17 14 17 Q16 9 23 11 Q32 9 34 18 Q39 21 36 28Z" fill="#e8e0ff" stroke="#4a3a8a" stroke-width="2"/><path d="M15 34 H25 M18 30 L14 34 L18 38" stroke="#9a7aff" stroke-width="2.4" fill="none" stroke-linecap="round"/>'),
   c3sanctIcon: KRI('<path d="M20 4 L34 10 V20 Q34 32 20 37 Q6 32 6 20 V10Z" fill="#ffe9a8" stroke="#7a5a10" stroke-width="2.2"/><path d="M17 12 H23 V18 H29 V24 H23 V30 H17 V24 H11 V18 H17Z" fill="#7ae86a" stroke="#1a5a1a" stroke-width="1.4"/>'),
-  c3aimIcon: KRI('<g fill="none" stroke="#ff4a4a" stroke-width="2.6"><circle cx="20" cy="20" r="12"/><path d="M20 3 V11 M20 29 V37 M3 20 H11 M29 20 H37"/></g><circle cx="20" cy="20" r="4" fill="#ffd24a"/>'),
   c3anchorIcon: KRI('<path d="M20 8 V34 M10 27 Q12 36 20 36 Q28 36 30 27 M14 13 H26" stroke="#c8d0da" stroke-width="3.4" fill="none" stroke-linecap="round"/><circle cx="20" cy="7" r="3.4" fill="none" stroke="#c8d0da" stroke-width="2.4"/><path d="M20 17 L25 22 L20 27 L15 22Z" fill="#b47cff"/>'),
   c3paradoxIcon: KRI('<path d="M8 12 Q20 0 32 12 Q20 24 8 12Z" fill="none" stroke="#e0c8ff" stroke-width="2.4"/><path d="M8 28 Q20 40 32 28 Q20 16 8 28Z" fill="none" stroke="#b47cff" stroke-width="2.4"/><circle cx="20" cy="20" r="3" fill="#fff"/>'),
   c3summonIcon: KRI('<circle cx="20" cy="22" r="14" fill="none" stroke="#b47cff" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M20 8 L23 17 L32 17 L25 23 L28 32 L20 26 L12 32 L15 23 L8 17 L17 17Z" fill="#e0c8ff" stroke="#3a1a5a" stroke-width="1.6" stroke-linejoin="round"/>'),
@@ -292,7 +259,6 @@ Object.assign(STATUS, {
   c3portal:{icon:'c3portalIcon', tip:n => `Unstable Portal: takes ${n} damage at the start of the Rift Architect's next turn.`},
   c3day:{icon:'c3dayIcon', tip:(n, u) => `Daydream: your next card this turn costs 1 less. If it is an Attack, it applies ${n} Dream.`},
   c3sanct:{icon:'c3sanctIcon', tip:n => `Sanctified Shield: at the start of the next turn, heal 1 HP for every 2 Block you still have (max ${n}).`},
-  c3aim:{icon:'c3aimIcon', tip:(n, u) => `Steady Aim: your next Attack this turn deals +${n} damage – +${u.c3aim ? u.c3aim.m : n} against a target with 20+ Marks.`},
   c3anchor:{icon:'c3anchorIcon', flag:true, tip:() => 'Runic Anchor: at the start of your next turn, gain 1 Energy and 1 Momentum.'},
   c3paradox:{icon:'c3paradoxIcon', tip:n => `Paradox: at the start of your next turn, ${n} Attack${n > 1 ? 's' : ''} from this turn ${n > 1 ? 'are' : 'is'} played again for free (random targets).`},
   c3sweet:{icon:'c3sweetIcon', tip:n => `Sweet Dreams: draw ${n} extra card${n > 1 ? 's' : ''} at the start of the next round.`},
@@ -308,9 +274,9 @@ Object.assign(STATUS, {
   sgBlindOn:{icon:'sgBlindIcon', tip:n => `Blinding Lights: enemies that hit this Spotlight hero this round take ${n} damage.`},
 });
 STATUS.c3life.tip = (n, u) => { const p = c3LifeOf(u); return `Lifeline: linked with ${p ? c3Nm(p) : 'an ally'}. Whenever one of you is healed, the other heals 50% of it.`; };
-Object.assign(STATUS_LABEL, {c3chain:'Pain Chain', c3trapped:'Trapped', c3portal:'Unstable Portal', c3day:'Daydream', c3sanct:'Sanctified Shield', c3aim:'Steady Aim', c3anchor:'Runic Anchor', c3paradox:'Paradox', c3sweet:'Sweet Dreams', c3summon:'Summoned', c3heat:'Overheat', c3tight:'Tighten the Chain', c3decoy:'Tripped', sgDT:'Double Time', sgViralOn:'Viral Hit', sgDuettOn:'Duett', sgRisingOn:'Rising Orchestra', sgRequiemOn:'Requiem', sgBlindOn:'Blinding Lights'});
+Object.assign(STATUS_LABEL, {c3chain:'Pain Chain', c3trapped:'Trapped', c3portal:'Unstable Portal', c3day:'Daydream', c3sanct:'Sanctified Shield', c3anchor:'Runic Anchor', c3paradox:'Paradox', c3sweet:'Sweet Dreams', c3summon:'Summoned', c3heat:'Overheat', c3tight:'Tighten the Chain', c3decoy:'Tripped', sgDT:'Double Time', sgViralOn:'Viral Hit', sgDuettOn:'Duett', sgRisingOn:'Rising Orchestra', sgRequiemOn:'Requiem', sgBlindOn:'Blinding Lights'});
 ['c3chain', 'c3trapped', 'c3portal'].forEach(k => DEBUFF_SET.add(k));
-const C3_DERIVED = ['c3chain', 'c3trapped', 'c3portal', 'c3day', 'c3sanct', 'c3aim', 'c3anchor', 'c3paradox', 'c3sweet', 'c3summon', 'c3heat', 'c3tight', 'c3decoy', 'sgDT', 'sgViralOn', 'sgDuettOn', 'sgRisingOn', 'sgRequiemOn', 'sgBlindOn'];
+const C3_DERIVED = ['c3chain', 'c3trapped', 'c3portal', 'c3day', 'c3sanct', 'c3anchor', 'c3paradox', 'c3sweet', 'c3summon', 'c3heat', 'c3tight', 'c3decoy', 'sgDT', 'sgViralOn', 'sgDuettOn', 'sgRisingOn', 'sgRequiemOn', 'sgBlindOn'];
 try { ['c3decoy'].forEach(k => DEBUFF_SET.add(k)); } catch(e){}
 function c3StatusSync(u){
   if(!u || !u.status) return;
@@ -325,7 +291,6 @@ function c3StatusSync(u){
   } else {
     set('c3day', u.c3day && u.c3day.r === S.round ? u.c3day.n : 0);
     set('c3sanct', u.c3sanct ? u.c3sanct.max : 0);
-    set('c3aim', u.c3aim && u.c3aim.r === S.round ? u.c3aim.n : 0);
     set('c3anchor', P.some(f => f.kind === 'c3anchor' && f.h === u.id) ? 1 : 0);
     set('c3paradox', P.filter(f => f.kind === 'c3paradox' && f.h === u.id).reduce((a, f) => a + f.list.length, 0));
     set('c3sweet', 0);

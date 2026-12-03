@@ -29,10 +29,6 @@ Object.assign(C3_TRAPS, {
       c3Gold(h, Math.min(t.q, sum)); return 'cancel'; }},
   house:{name:'House of Traps', tip:t => `When this enemy attacks: it takes ${t.n} damage, you steal ${t.m} Gold and it gets 2 Vulnerable.`,
     fire:async (h, e, t) => { c3OwnerHit(h, e, t.n); c3Gold(h, t.m); if(!e.dead) applyStatus(e, 'vulnerable', 2); }},
-  overwatch:{name:'Overwatch', tip:t => `When this enemy attacks: it takes ${t.n} damage – Crit if it has 20+ Marks.`,
-    fire:async (h, e, t) => { c3OwnerHit(h, e, t.n, {crit:(e.status.mark || 0) >= 20}); }},
-  corridor:{name:'Kill Corridor', tip:t => `When this enemy attacks: it takes ${t.n} damage and gets ${t.m} Mark.`,
-    fire:async (h, e, t) => { c3OwnerHit(h, e, t.n); if(!e.dead) applyStatus(e, 'mark', t.m); }},
 });
 C3H.trap = {
   post:async (h, c, s, d, K) => { const x = s.ax, k = x.c3trap, v = {n:x.c3n || 0, m:x.c3m || 0, q:x.c3q || 0};
@@ -150,84 +146,6 @@ c3Add({
     txtPre:(s, x, b) => [`For ${C3V(x, b, 'c3n')} rounds, Poison on enemies can't be removed or reduced by enemy effects.`]},
 }, 'assassin', 'deathbringer');
 C3H.sealed = {post:async (h, c, s) => { const u = S.round + s.ax.c3n - 1; S.c3sealed = {until:Math.max(u, S.c3sealed ? S.c3sealed.until : 0)}; c3SealedSync(); }};
-
-/* ======================= RANGER ======================= */
-c3Add({
-  c3_steadyaim:{name:'Steady Aim', rarity:'common', cost:1, type:'skill', selfOnly:true, ax:{c3:'aim', c3n:4, c3m:8}, up:{ax:{c3n:2, c3m:2}}, upText:'+6 / +10', c3kw:['Mark (Ranger)'],
-    c3txt:(s, x, b) => [`Your next Attack this turn deals +${C3V(x, b, 'c3n')} damage – +${C3V(x, b, 'c3m')} if the target has 20+ Marks.`]},
-  c3_tracer:{name:'Tracer Round', rarity:'common', cost:1, type:'attack', dmg:5, mark:5, ax:{c3:'tracer'}, up:{dmg:2}, upText:'7 damage',
-    c3txt:() => [C3K(null, 'If the target then has 20+ Marks: draw 1 card.')]},
-  c3_overwatch:{name:'Overwatch', rarity:'uncommon', cost:1, type:'skill', ax:{...c3TrapCard('overwatch'), c3n:8}, up:{ax:{c3n:3}}, upText:'11 damage', c3kw:['Trap', 'Crit'],
-    txt:c3TrapTxt('', (s, x, b) => `the enemy takes ${C3V(x, b, 'c3n')} damage – Crit if it has 20+ Marks.`)},
-  c3_weakspot:{name:'Weak Spot', rarity:'uncommon', cost:1, type:'skill', mark:10, ax:{c3:'weakspot'}, up:{mark:5}, upText:'15 Mark', c3kw:['Detonate'],
-    c3txt:() => ['The next Detonate on this enemy does not use up its Marks.']},
-  c3_killcorridor:{name:'Kill Corridor', rarity:'rare', cost:2, type:'skill', ax:{c3:'trap', c3trap:'corridor', c3all:1, c3n:6, c3m:10}, up:{ax:{c3n:2, c3m:2}}, upText:'8 damage, 12 Mark', c3kw:['Trap', 'Mark (Ranger)'],
-    txt:(s, x, b) => [`Set a <b>Trap</b> on ALL enemies. When triggered: ${C3V(x, b, 'c3n')} damage and ${C3V(x, b, 'c3m')} Mark.`]},
-  c3_patienthunter:{name:'Patient Hunter', rarity:'rare', cost:2, type:'attack', dmg:9, crit:true, ax:{retain:1, c3ret:'dmg', c3n:4, c3q:12}, up:{dmg:3}, upText:'12 damage',
-    c3txt:(s, x, b) => [`+${C3V(x, b, 'c3n')} damage for every turn this card was retained (max +${C3V(x, b, 'c3q')}).${s.c3retN ? ` <b class="up">Retained: ${s.c3retN}</b>` : ''}`]},
-  c3_predator:{name:"Predator's Patience", rarity:'epic', cost:2, type:'buff', buff:{key:'c3pred', n:1}, buffText:'Your first Crit each turn gives you 1 Energy.', up:{cost:-1}, upText:'Costs 1', c3kw:['Crit']},
-  c3_headhunter:{name:'Headhunter', rarity:'legendary', cost:4, type:'attack', dmg:22, crit:true, ax:{c3:'headhunter', c3q:100}, up:{dmg:6}, upText:'28 damage', c3kw:['Mark (Ranger)'],
-    c3txt:(s, x, b) => { const n = c3Live() ? Math.min(x.c3q, alive().reduce((a, e) => a + (e.status.mark || 0), 0)) : 0; return [`+1% damage for every Mark on ALL enemies combined (max +${C3V(x, b, 'c3q')}%).${n ? ` <b class="up">Now: +${n}%</b>` : ''}`]; }},
-}, 'ranger', 'deadeye');
-C3H.aim = {post:async (h, c, s) => { h.c3aim = {n:s.ax.c3n, m:s.ax.c3m, r:S.round}; if(!PREVIEW) updateUnit(h); }};
-C3H.tracer = {post:async (h, c, s, d, K) => { const t = K.c3t; if(t && !t.hero && !t.dead && (t.status.mark || 0) >= 20) drawCards(h, 1); }};
-C3H.weakspot = {post:async (h, c, s, d, K) => { const t = K.c3t; if(t && !t.hero && !t.dead){ t.status.c3weakspot = 1; if(!PREVIEW) updateUnit(t); } }};
-C3H.headhunter = {pre:(h, c, s, d, t, r, K) => { K.pct += Math.min(s.ax.c3q, alive().reduce((a, e) => a + (e.status.mark || 0), 0)); }};
-c3Add({
-  c3_livewire:{name:'Live Wire', rarity:'common', cost:1, type:'attack', dmg:2, hits:2, random:true, ax:{c3:'livewire', c3n:1}, up:{dmg:1}, upText:'3 damage', c3kw:['Static'],
-    c3txt:(s, x, b) => [`Apply ${C3V(x, b, 'c3n')} Static per hit.`]},
-  c3_quivercount:{name:'Quiver Count', rarity:'common', cost:1, type:'block', block:4, allyTarget:true, ax:{c3:'quiver', c3n:2}, up:{block:2}, upText:'6 Block',
-    c3txt:(s, x, b) => [`+${C3V(x, b, 'c3n')} Block for every Spark Arrow in your hand.`]},
-  c3_groundcurrent:{name:'Ground Current', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'ground', c3n:2}, createCard:{key:'sparkarrow', n:1}, up:{ax:{c3n:1}}, upText:'3 Static', c3kw:['Static'],
-    txtPre:(s, x, b) => [`Apply ${C3V(x, b, 'c3n')} Static to ALL enemies.`]},
-  c3_fulldraw:{name:'Full Draw', rarity:'uncommon', cost:2, type:'attack', dmg:3, random:true, ax:{c3:'fulldraw'}, up:{dmg:1}, upText:'4 damage',
-    c3fix:(s, x, L) => { const i = L.findIndex(l => /to a random enemy/.test(l)); if(i >= 0) L[i] = `Deal <b${s.dmg > 3 ? ' class="up"' : ''}>${s.dmg}</b> damage to a random enemy once for every Spark Arrow in your hand (at least twice). <b>Now: ${s.hits}×</b>`; L.push('The arrows stay in your hand.'); }},
-  c3_conductor:{name:'Storm Conductor', rarity:'rare', cost:2, type:'buff', buff:{key:'c3cond', n:1}, buffText:'Your Spark Arrows also apply 1 Static.', up:{cost:-1}, upText:'Costs 1', c3kw:['Static']},
-  c3_discharge:{name:'Discharge', rarity:'rare', cost:2, type:'attack', aoe:true, dmg:4, ax:{c3:'discharge', c3n:3}, up:{dmg:2, ax:{c3n:1}}, upText:'6 damage, +4', c3kw:['Static'],
-    c3txt:(s, x, b) => [`+${C3V(x, b, 'c3n')} damage for every Static on that enemy. Consume all Static.`]},
-  c3_balllightning:{name:'Ball Lightning', rarity:'epic', cost:2, type:'skill', selfOnly:true, ax:{c3:'ball', c3n:2}, up:{ax:{c3n:1}}, upText:'+3 damage',
-    c3txt:(s, x, b) => [`Play all Spark Arrows in your hand at once. Each deals +${C3V(x, b, 'c3n')} damage.`]},
-  c3_stormlord:{name:'Stormlord', rarity:'legendary', cost:3, type:'buff', buff:{key:'c3lord', n:1}, buffText:'Your attacks deal 50% more damage to Paralyzed enemies. Chain Lightning gives 2 Spark Arrows instead of 1.', up:{cost:-1}, upText:'Costs 2', c3kw:['Static']},
-}, 'ranger', 'stormweaver');
-C3H.livewire = {onHit:(h, s, t) => { if(!t.dead && t.hp > 0) applyStatus(t, 'c3static', s.ax.c3n); }};
-C3H.quiver = {};
-C3H.ground = {post:async (h, c, s) => { alive().forEach(e => applyStatus(e, 'c3static', s.ax.c3n)); if(!PREVIEW) await sleep(200); }};
-C3H.fulldraw = {};
-C3H.discharge = {hit:(h, s, t) => s.ax.c3n * (t.status.c3static || 0), onHit:(h, s, t) => { if(t.status.c3static){ delete t.status.c3static; if(!PREVIEW) updateUnit(t); } }};
-C3H.ball = {need:h => c3Sparks(h) ? '' : 'No Spark Arrows in your hand', post:async (h, c, s) => { const n = await c3PlayAllSparks(h, s.ax.c3n); if(!n && !PREVIEW) floatText(h, 'No Spark Arrows', 'status-f'); }};
-c3Add({
-  c3_blinkshot:{name:'Blink Shot', rarity:'common', cost:1, type:'attack', dmg:5, ax:{c3:'blink'}, up:{dmg:2}, upText:'7 damage', c3kw:['Push'],
-    c3txt:() => ['<b>Push</b> the target.']},
-  c3_unstableportal:{name:'Unstable Portal', rarity:'common', cost:1, type:'skill', ax:{needT:1, c3:'uportal', c3n:8}, up:{ax:{c3n:3}}, upText:'11 damage', c3kw:['Momentum (Ranger)'],
-    c3txt:(s, x, b) => [`At the start of your next turn: deal ${C3V(x, b, 'c3n')} damage to the target and gain 1 Momentum.`]},
-  c3_gravitywell:{name:'Gravity Well', rarity:'uncommon', cost:2, type:'skill', ax:{c3:'gravity', c3n:10}, up:{ax:{c3n:5}}, upText:'15 Mark', c3kw:['Mark (Ranger)'],
-    c3txt:(s, x, b) => [`Pull the last enemy to the front. Apply ${C3V(x, b, 'c3n')} Mark to it.`]},
-  c3_echoarrow:{name:'Echo Arrow', rarity:'uncommon', cost:1, type:'attack', dmg:4, followUp:{key:'c3_riftecho', n:1}, up:{dmg:2}, upText:'6 damage'},
-  c3_riftecho:{name:'Rift Echo', rarity:'common', custom:true, token:true, cost:0, type:'attack', dmg:4, runeScale:1, up:{dmg:2}, upText:'6 damage'},
-  c3_timeloop:{name:'Time Loop', rarity:'rare', cost:2, type:'skill', selfOnly:true, ax:{c3:'timeloop'}, up:{cost:-1}, upText:'Costs 1',
-    c3txt:() => ['Return the last Attack you played this turn to your hand.']},
-  c3_runicanchor:{name:'Runic Anchor', rarity:'rare', cost:2, type:'block', block:9, allyTarget:true, ax:{c3:'anchor'}, up:{block:3}, upText:'12 Block', c3kw:['Momentum (Ranger)'],
-    c3txt:() => ['At the start of your next turn: gain 1 Energy and 1 Momentum.']},
-  c3_portalbarrage:{name:'Portal Barrage', rarity:'epic', cost:3, type:'attack', dmg:6, hits:2, runeScale:1, ax:{c3:'portal', toBack:1}, up:{dmg:2}, upText:'8 damage',
-    c3fix:(s, x, L) => { const i = L.findIndex(l => /damage twice/.test(l)); if(i >= 0) L[i] = `Deal ${m2v(s.dmg, 6)} damage to the front enemy and ${m2v(s.dmg, 6)} damage to the last enemy.`; }},
-  c3_paradox:{name:'Paradox', rarity:'legendary', cost:3, type:'skill', selfOnly:true, exhaust:true, ax:{c3:'paradox'}, up:{cost:-1}, upText:'Costs 2',
-    c3txt:() => ['Next turn: every Attack you played this turn is played again for free (random targets).']},
-}, 'ranger', 'rift');
-C3H.blink = {post:async (h, c, s, d, K) => { const t = K.c3t; if(t && !t.hero && !t.dead) c3Push(t); }};
-C3H.uportal = {post:async (h, c, s, d, K) => { const t = K.c3t; if(!t || t.hero) return; (S.pendingFx = S.pendingFx || []).push({kind:'c3uportal', round:S.round + 1, h:h.id, t:t.id, n:s.ax.c3n}); if(!PREVIEW){ try { c3PortalMark(t); } catch(x){} updateUnit(t); } },
-  delayed:async (h, f) => { const e = S.enemies.find(x => x.id === f.t); if(!e || e.dead || !h) return; const he = histBegin(h, 'Unstable Portal'); if(!PREVIEW){ try { c3PortalBoom(e); } catch(x){} await sleep(200); } c3OwnerHit(h, e, f.n); if(!h.dead) gainMomentum(h, 1); histEnd(he); if(!PREVIEW) await sleep(250); }};
-C3H.gravity = {post:async (h, c, s) => { const t = c3PullLast(); if(t && !t.dead) applyStatus(t, 'mark', s.ax.c3n); }};
-C3H.timeloop = {need:h => c3LoopCard(h) ? '' : 'No Attack played this turn to return',
-  post:async (h) => { const c = c3LoopCard(h); if(!c){ if(!PREVIEW) floatText(h, 'Nothing to return', 'status-f'); return; }
-    h.discard = h.discard.filter(x => x !== c); h.hand.push(c); c.replayTax = (h.turnPlayed && h.turnPlayed[c.id]) || 1; if(!PREVIEW){ floatText(h, `${cardName(c)} returns!`, 'status-f'); renderHand(); } }};
-function c3LoopCard(h){ const L = (h.c3turnAtk || []).filter(o => o.r === S.round); for(let i = L.length - 1; i >= 0; i--){ const c = L[i].c; if(h.discard.includes(c) && !stats(c).exhaust) return c; } return null; }
-C3H.anchor = {post:async (h, c, s) => { (S.pendingFx = S.pendingFx || []).push({kind:'c3anchor', round:S.round + 1, h:h.id}); if(!PREVIEW) updateUnit(h); },
-  delayed:async h => { if(!h || h.dead) return; c3Energy(h, 1); gainMomentum(h, 1); }};
-C3H.portal = {};
-C3H.paradox = {need:h => (h.c3turnAtk || []).some(o => o.r === S.round) ? '' : 'Play an Attack first this turn',
-  post:async (h) => { const L = (h.c3turnAtk || []).filter(o => o.r === S.round && !stats(o.c).exhaust && o.key !== 'c3_paradox').map(o => ({c:o.c}));
-    if(!L.length) return; (S.pendingFx = S.pendingFx || []).push({kind:'c3paradox', round:S.round + 1, h:h.id, list:L}); if(!PREVIEW) updateUnit(h); },
-  delayed:async (h, f) => { if(!h || h.dead) return; const he = histBegin(h, 'Paradox'); if(!PREVIEW) await sleep(300); await c3Replay(h, f.list); histEnd(he); }};
 
 /* ======================= SOULBINDER ======================= */
 c3Add({

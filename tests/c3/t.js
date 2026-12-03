@@ -82,7 +82,7 @@
     await T('sealed veins', async () => { reset('deathbringer'); const e = E()[0]; e.status.poison = 8; await play('c3_sealedveins'); ck(h.status.poison === 2, 'self poison'); ck(e.status.c3sealed >= 1, 'icon'); const w = E()[1] || e; w.intent = {cleanse:3, name:'Cleanse'}; await eAct(w); ck(e.status.poison === 8, 'not cleansed'); await round(); await round(); ck(!e.status.c3sealed, 'expired'); });
   }
   if(CLS === 'ranger'){
-    await T('cost -1', async () => { ck(CARDS.quickshot ? stats(newCard('quickshot')).cost === 1 : true, 'quick shot 1'); ck(CARDS.headshot ? stats(newCard('headshot')).cost === 2 : true, 'headshot 2'); });
+    await T('cost -1', async () => { ck(CARDS.quickshot ? stats(newCard('quickshot')).cost === 1 : true, 'quick shot 1'); ck(CARDS.de_headshot ? stats(newCard('de_headshot')).cost === 2 : true, 'headshot 2'); });
     await T('steady aim', async () => { reset('deadeye'); await play('c3_steadyaim'); const e = E()[0]; e.status.mark = 25; const hp0 = e.hp; await play('c3_tracer', {t:e}); ck(hp0 - e.hp === Math.round((5 + 8) * 1.25), 'aim +8 vs 20+ marks → ' + (hp0 - e.hp)); });
     await T('tracer draw', async () => { reset('deadeye'); const e = E()[0]; e.status.mark = 16; const hd = h.hand.length; await play('c3_tracer', {t:e}); ck(h.hand.length === hd + 1, 'draw at 20+'); });
     await T('overwatch crit', async () => { reset('deadeye'); const e = E()[0]; e.status.mark = 20; await play('c3_overwatch', {t:e}); const ehp = e.hp; await eAct(e); ck(ehp - e.hp === Math.round(16 * 1.2), 'crit 16×1.2 → ' + (ehp - e.hp)); });

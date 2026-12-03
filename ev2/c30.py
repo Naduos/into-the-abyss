@@ -39,7 +39,6 @@ R("""const has = ENEMY_DEBUFFS.filter(k => w.status[k])""", """const has = ENEMY
 R("""    ['poison','burn','ice','weak','vulnerable'].forEach(k => delete e.status[k]);
     e.frozen = false;""", """    ['poison','burn','ice','weak','vulnerable'].forEach(k => { if(!(k === 'poison' && c3Sealed(e))) delete e.status[k]; });
     e.frozen = false;""")
-R("""e.status.mark = 0; updateUnit(e); floatText(e, 'Detonate!', 'crit-f');""", """if(e.status.c3weakspot){ delete e.status.c3weakspot; floatText(e, 'Marks kept!', 'status-f'); } else e.status.mark = 0; updateUnit(e); floatText(e, 'Detonate!', 'crit-f');""")
 R("""if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', 1);""", """if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', h.status.c3lord ? 2 : 1);""")
 R("""const times = !now && h.status.mutation && sv.atk >= 20 ? 2 : 1;""", """const times = (!now && h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""")
 R("""const primary = s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""", """const primary = s.ax && s.ax.c3 === 'portal' ? (k % 2 === 0 ? AL[0] : AL[AL.length - 1]) : s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""")
@@ -422,8 +421,6 @@ R("""    if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);""", 
 R("""  if(t.spec === 'popidol' && t.status.sgLegends && !t.sgLegUsed){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = t.status.sgLegends >= 2; delete t.status.sgLegends;""",
   """  if(t.spec === 'popidol' && t.status.sgLegends){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = c3LegUse(t);""")
 R("""const sgIdolMax = h => h.status && h.status.sgChart ? 30 : 20;""", """const sgIdolMax = h => h.status && h.status.sgChart ? 20 + 10 * c3Cps(h, 'sgChart') : 20;""")
-R("""      if(K.c3anyCrit && h.status.c3pred && h.c3predR !== S.round){ h.c3predR = S.round; c3Energy(h, 1); if(c3fx(h, 'c3pred')) drawCards(h, 1); }""",
-  """      if(K.c3anyCrit && h.status.c3pred && h.c3predR !== S.round){ h.c3predR = S.round; c3Energy(h, c3Cps(h, 'c3pred')); if(c3fx(h, 'c3pred')) drawCards(h, 1); }""")
 R("""applyStatus(t, 'c3static', c3fx(h, 'c3cond') ? 2 : 1);""", """applyStatus(t, 'c3static', (c3fx(h, 'c3cond') ? 2 : 1) * c3Cps(h, 'c3cond'));""")
 R("""addTempCard(h, 'sparkarrow', h.status.c3lord ? 2 : 1);""", """addTempCard(h, 'sparkarrow', 1 + c3Cps(h, 'c3lord'));""")
 R("""    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (c3fx(h, 'c3lord') ? 1.75 : 1.5));""", """    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (1 + (c3fx(h, 'c3lord') ? .75 : .5) * c3Cps(h, 'c3lord')));""")
