@@ -462,7 +462,7 @@
 #rsScreen .rs-wait{min-width:0;padding:10px 20px;font:14px Georgia,serif;opacity:.8;text-align:center}
 /* Hover-Jitter-Fix: beim Anheben bleibt unten eine unsichtbare Hitbox, sonst wandert der Rand unter der Maus weg */
 .card:hover::after{content:'';position:absolute;left:0;right:0;top:100%;height:var(--hb,60px);pointer-events:auto}
-#hand .card:hover::after,#hand .card.keephov::after{height:130px}
+#hand .card:hover::after,#hand .card.keephov::after{top:0;height:auto;bottom:-130px;left:-24px;right:-24px;z-index:-1}   /* Faecher: gekippte Karte richtet sich beim Anheben auf, Ecken wandern sonst unter der Maus weg */
 .reward .card:hover{--hb:22px}
 .shop-item .card:hover{--hb:14px}
 .card.pickable:hover{--hb:14px}
