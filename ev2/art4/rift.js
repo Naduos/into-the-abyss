@@ -1,4 +1,4 @@
-/* === Rift Architect (intern rift) – ENTWURF 03.12., noch NICHT eingehängt ===
+/* === Rift Architect (intern rift) – eingehängt über ev2/art4.py (03.12.) ===
        Bogenschütze nach Nutzervorlage: dunkles, im Riss-Wind wehendes Haar, violett leuchtende Augen, dunkelviolette Rüstung mit leuchtenden
        Kristallsegmenten (Schulterdornen, Brust-Hexagon, Gürtel), Galaxie-Umhang, kristalliner zackiger Bogen mit Energiesehne;
        die linke Hand formt einen schwebenden Kristall mit Runenring, Kristallsplitter schweben um ihn, unter ihm ein Portal-/Galaxie-Ring.
@@ -35,6 +35,7 @@ const defs = lg('rf4Arm', '#5e4a86', '#221838') + lg('rf4ArmD', '#3a2c56', '#140
   <radialGradient id="rf4Gal" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd0f4"/><stop offset=".18" stop-color="#d86ad8"/><stop offset=".45" stop-color="#5a2ab0"/><stop offset=".8" stop-color="#1a0a3a"/><stop offset="1" stop-color="#08041a"/></radialGradient>
   <radialGradient id="rf4Glow"><stop offset="0" stop-color="#b47cff" stop-opacity=".5"/><stop offset="1" stop-color="#b47cff" stop-opacity="0"/></radialGradient>
   <clipPath id="rf4Clip"><rect x="0" y="${PY}" width="140" height="20"/></clipPath>
+  <clipPath id="rf4BowClip"><rect x="-60" y="-80" width="260" height="${PY + 80}"/></clipPath>
   <radialGradient id="rf4Eye" cx=".6" cy=".5" r=".6"><stop offset="0" stop-color="#ffffff"/><stop offset=".5" stop-color="#e8c8ff"/><stop offset="1" stop-color="#a45aff"/></radialGradient>`;
 /* Portal-/Galaxie-Ring am Boden (hinter den Füßen), Vorderkante vor den Stiefeln */
 const stars = [[-30, -8], [22, 14], [-12, 26], [34, -18], [-38, 16], [8, -30], [-20, -28], [28, 30]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 3 ? 1.1 : 1.8}" fill="#fff" opacity="${i % 2 ? .7 : .9}"/>`).join('');
@@ -103,13 +104,14 @@ const head = `<g class="rf4-head">
   <path d="M46.6 50 Q43.4 35 52 30.6 Q61 26.6 70 30 Q78 33.6 76 46 Q73 39 67 37.6 Q66 41.6 62 43 Q62.6 39.6 60.6 38 Q56 41.6 51 41.4 Q48.4 44.6 46.6 50Z" fill="url(#rf4Hair)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
   <path d="M52 33.4 Q57 31 62 31.6 M67 37.6 Q71 36 74 38" stroke="#7a5a9a" stroke-width=".8" fill="none" opacity=".55"/>
 </g>`;
+/* Bogen endet an der Portalebene: die untere Spitze taucht ins Portal ein statt darunter herauszuragen */
 const body = `${portalBack}${cape}${shards}
 <g class="rf4-body"><g class="rf4-sink"><g class="rf4-up">
 ${legs}${coat}${torso}${pauldron(false)}${pauldron(true)}
 ${P('M56 63 h10 v8.6 h-10Z', 'url(#rf4Sk)', 1.4)}
 ${head}${armL}
 </g>
-<g class="rf4-bow"><g transform="translate(${GX} ${GY})">${bow('rf4')}</g></g>
+<g clip-path="url(#rf4BowClip)"><g class="rf4-bow"><g transform="translate(${GX} ${GY})">${bow('rf4')}</g></g></g>
 <g class="rf4-up">${armR}</g></g></g>
 ${portalFront}${runes}`;
 SPEC_ART.rift = sv(body, defs, RF4.K); try { SPEC_ART_BASE.rift = SPEC_ART.rift; } catch(e){}

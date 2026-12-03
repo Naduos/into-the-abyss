@@ -1,4 +1,4 @@
-/* Rift Architect (ENTWURF): Atmen, Umhang weht; Tod „a4rift“ – ins Portal gesogen, Splitter fliegen hinein, Kristalle zerspringen, Portal implodiert */
+/* Rift Architect: Atmen, Umhang weht; Tod „a4rift“ – ins Portal gesogen, Splitter fliegen hinein, Kristalle zerspringen, Portal implodiert */
 .rf4-up{transform-box:view-box;transform-origin:62px 140px;animation:rf4Br 3.4s ease-in-out infinite}
 .rf4-cape{transform-box:view-box;transform-origin:62px 76px;animation:rf4Cape 3.6s ease-in-out infinite}
 @keyframes rf4Br{0%,100%{transform:none}50%{transform:translateY(-.7px)}}

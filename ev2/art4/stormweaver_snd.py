@@ -1,4 +1,4 @@
-# ENTWURF Stormweaver-Tod „a4storm“ (dezent, noch nicht eingehängt): kurzes, gedämpftes Entladungsknistern, leises tiefes Grollen,
+# Stormweaver-Tod „a4storm“ (dezent): kurzes, gedämpftes Entladungsknistern, leises tiefes Grollen,
 # Windstoß (Rauschen, sinkender Bandpass) beim Verwehen, Bogen fällt (dumpfer Holzschlag) und knistert zweimal leise nach.
 R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a4storm:() => { for(let i = 0; i < 7; i++){ const tt = t + 0.04 + i * 0.06 + rnd(0, 0.03), n = noiseSrc(c, tt, tt + 0.04), x = bp(c, 2400 + rnd(0, 600), 1.5), y = lp(c, 3200), e = decayEnv(c, tt, 0.001, 0.03, 0.035); n.connect(x); x.connect(y); y.connect(e); e.connect(g.sfx); }
           { const n = noiseSrc(c, t, t + 1.4), x = lp(c, 160), e = gainEnv(c, t, 0.08, 0.09, 0.3, 0.9); n.connect(x); x.connect(e); e.connect(g.sfx); }

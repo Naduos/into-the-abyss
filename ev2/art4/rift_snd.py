@@ -1,4 +1,4 @@
-# ENTWURF Rift-Architect-Tod „a4rift“ (dezent, noch nicht eingehängt): Sog (tiefer Dreieckston gleitet nach unten + rückwärts anschwellendes Rauschen),
+# Rift-Architect-Tod „a4rift“ (dezent): Sog (tiefer Dreieckston gleitet nach unten + rückwärts anschwellendes Rauschen),
 # Kristalle zerspringen (wenige kurze, gedämpfte Glasklänge, nicht schrill), Portal implodiert (weicher tiefer Schlag), leiser Nachklang der Rune.
 R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        a4rift:() => { { const o = osc(c, 'triangle', 280, t, t + 1.4), x = lp(c, 900), e = gainEnv(c, t, 0.3, 0.035, 0.6, 0.4); o.frequency.exponentialRampToValueAtTime(70, t + 1.3); o.connect(x); x.connect(e); e.connect(g.sfx); }
           { const n = noiseSrc(c, t + 0.1, t + 1.35), x = bp(c, 700, 1), e = gainEnv(c, t + 0.1, 1.05, 0.03, 0.05, 0.1); x.frequency.setValueAtTime(400, t + 0.1); x.frequency.exponentialRampToValueAtTime(1400, t + 1.25); n.connect(x); x.connect(e); e.connect(g.sfx); }

@@ -1,4 +1,4 @@
-/* === Deadeye (intern deadeye) – ENTWURF 03.12., noch NICHT eingehängt ===
+/* === Deadeye (intern deadeye) – eingehängt über ev2/art4.py (03.12.) ===
        Waldläuferin nach Nutzervorlage: brauner Zopf über der Schulter, mechanisches Zielmonokel mit rotem Laser über dem rechten Auge
        (Zahnrädchen, Lederband), braune Lederrüstung mit vielen Riemen und Stahlschnallen, Kapuzenkragen, fingerlose Handschuhe,
        Compound-Bogen aus Holz und Stahl (Rollen, Kabel, Visier mit grünem Punkt, Stabilisator), Pfeil eingelegt, Köcher auf dem Rücken.

@@ -1,4 +1,4 @@
-/* === Stormweaver (intern stormweaver) – ENTWURF 03.12., noch NICHT eingehängt ===
+/* === Stormweaver (intern stormweaver) – eingehängt über ev2/art4.py (03.12.) ===
        Sturm-Bogenschützin nach Nutzervorlage: aschblondes Haar mit Flechtkranz und Seitenzopf, lose Strähnen wehen im Sturm nach links,
        leuchtend blau-weiße Augen, dunkelblaue Lederrüstung mit Gold-/Bronzebeschlägen (Schulterplatten, Brustplatte mit Blitz-Sigel,
        Panzerschurz), zerfetzter Sturmumhang, Köcher mit Blitzpfeilen, geschwungener Recurve-Bogen, um den kleine Blitze knistern.

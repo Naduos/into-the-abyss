@@ -20,7 +20,7 @@ rep(".unit.enemy:has(.s-frozen) .sprite{filter:hue-rotate(160deg) saturate(.6) b
 
 # ---------- Paladin-Ruhe-Moment: kurzer Lichtkegel, Strahlenkranz an der Klinge, fallende Lichtfunken (alles hinter dem HUD)
 i = s.index("    let tx = 22, ty = -100, by = 0;\n    if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); tx = ((102 - vb.x)")
-j = s.index("    return null; },\n  deadeye(h){", i)
+j = s.index("    return null; },\n  druid(h){", i)
 s = s[:i] + r"""    let tx = 22, ty = -100;
     if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); tx = ((102 - vb.x) / vb.width - .5) * b.w; ty = ((-14 - vb.y) / vb.height - .5) * b.h; }
     const shaft = AX.put(h, `<i style="position:absolute;left:-17px;bottom:-6px;width:34px;height:92px;border-radius:17px 17px 6px 6px;background:linear-gradient(rgba(255,240,200,0),rgba(255,232,170,.3) 50%,rgba(255,248,222,.7));filter:blur(3px);transform-origin:50% 100%"></i>`, {dx:tx, dy:ty + 8, z:24});
@@ -101,13 +101,6 @@ s = s[:i] + r"""  chain:(L, hh) => { const p = hh * 1.2, n = Math.ceil(L / p) + 
       else edge += `<rect x="${x - p * .62}" y="${cy - hh * .1}" width="${p * 1.24}" height="${hh * .2}" rx="${hh * .1}" fill="#a8e4de" stroke="#163432" stroke-width="${hh * .07}"/><path d="M${x - p * .45} ${cy - hh * .04} H${x + p * .45}" stroke="#effffd" stroke-width="${hh * .05}" stroke-linecap="round"/>`; }
     return `<svg width="${L}" height="${hh}" style="overflow:visible;filter:drop-shadow(0 0 3px #5ff0e0)">${ring}${edge}</svg>`; },""" + s[j:]
 rep("if(!o.fin) AX.streak(o.from || h, t, AXS.chain, {h:12, delay:d", "if(!o.fin) AX.streak(o.from || h, t, AXS.chain, {h:15, delay:d")
-
-# ---------- Stormweaver: gelber Blitz-Einschlag
-rep("band:() => ({c1:'#3a7aff', c2:'#d8f0ff', h:30}),", "band:() => ({c1:'#e0a020', c2:'#fff2b8', h:30}),")
-rep("      AX.burst(t, '#8ac8ff', 58 * s, {delay:hd, n:10, r0:9, core:'#fff', dy:(o.n % 3 - 1) * 8});\n      AX.icon(t, AXS.zap,",
-    "      AX.burst(t, '#ffd23a', 58 * s, {delay:hd, n:10, r0:9, core:'#fffbe0', dy:(o.n % 3 - 1) * 8});\n      AX.icon(t, AXS.zap.replace(/#bfe8ff/g, '#ffe680').replace(/#5aa0ff/g, '#ffb020'),")
-rep("{cls:'ax-g', c:'#5aa0ff', delay:hd, z:26});\n      AX.sparks(t, ['#fff', '#bfe8ff', '#5aa0ff'], 7, {dist:46 * s, sz:3, delay:hd, dur:240});\n      AX.flash(t, '#8ac8ff', {delay:hd, b:1.8});",
-    "{cls:'ax-g', c:'#ffc83a', delay:hd, z:26});\n      AX.sparks(t, ['#fff8d0', '#ffe066', '#ffb020'], 7, {dist:46 * s, sz:3, delay:hd, dur:240});\n      AX.flash(t, '#ffd23a', {delay:hd, b:1.35});")
 
 # ---------- Barbar: rotes Wut-Glühen statt Weißblitz
 rep("AX.slash(t, 'rgba(255,150,80,.5)', {", "AX.slash(t, 'rgba(190,20,10,.5)', {")

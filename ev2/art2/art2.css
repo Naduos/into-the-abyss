@@ -24,19 +24,6 @@
 @keyframes dSfKneel{0%{transform:none;filter:none}30%{transform:translateY(-2px) rotate(-2deg)}70%{transform:translateY(16px) rotate(4deg) scaleY(.86)}82%{transform:translateY(13px) rotate(3deg) scaleY(.88)}100%{transform:translateY(15px) rotate(4deg) scaleY(.87);filter:grayscale(.55) brightness(.7)}}
 @keyframes dSfHammer{0%{transform:none}100%{transform:translate(30px,62px) rotate(132deg)}}
 @keyframes dSfGhost{0%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-24px) scale(1.2);filter:blur(3px)}}
-/* Ranger */
-#playerSide .unit.player.dead[data-death="deslump"] .sprite>svg{transform-origin:40% 94%;animation:dDeSlump 1.4s forwards}
-#playerSide .unit.player.dead[data-death="deslump"] .de-bow{transform-box:view-box;transform-origin:104px 100px;animation:dDeBow .8s .2s cubic-bezier(.6,0,1,1) forwards}
-#playerSide .unit.player.dead[data-death="deslump"] .de-arrow{animation:dRbFade .3s forwards}
-#playerSide .unit.player.dead[data-death="deslump"] .de-eye circle{animation:dCwDim 1.2s .6s forwards}
-@keyframes dDeSlump{0%{transform:none;filter:none}35%{transform:translateY(-2px) rotate(2deg)}80%{transform:translate(-4px,10px) rotate(-12deg) scaleY(.9)}90%{transform:translate(-4px,8px) rotate(-10deg) scaleY(.92)}100%{transform:translate(-4px,9px) rotate(-11deg) scaleY(.91);filter:grayscale(.55) brightness(.7)}}
-@keyframes dDeBow{0%{transform:none}100%{transform:translate(6px,48px) rotate(84deg)}}
-#playerSide .unit.player.dead[data-death="swfall"] .sprite>svg{transform-origin:50% 58%;animation:dSwFall 1.5s forwards}
-#playerSide .unit.player.dead[data-death="swfall"] .sw-zap{display:none}
-@keyframes dSwFall{0%{transform:none;filter:none}20%{transform:translateY(-4px);filter:brightness(1.6) drop-shadow(0 0 6px #ffe14a)}40%{transform:translateY(-2px) rotate(4deg)}82%{transform:translateY(50px) rotate(-84deg)}90%{transform:translateY(46px) rotate(-80deg)}100%{transform:translateY(49px) rotate(-82deg);filter:grayscale(.55) brightness(.7)}}
-#playerSide .unit.player.dead[data-death="rfsink"] .sprite>svg{animation:dRfSink 1.8s forwards}
-#playerSide .unit.player.dead[data-death="rfsink"] .rf-body{animation:none}
-@keyframes dRfSink{0%{transform:none;filter:none;clip-path:inset(-20% -20% -20% -20%)}25%{transform:translateY(-6px);filter:brightness(1.4) drop-shadow(0 0 6px #b47cff)}100%{transform:translateY(60px) scaleX(.7);filter:grayscale(.4) brightness(.5);opacity:0;clip-path:inset(-20% -20% 30% -20%)}}
 /* Tidecaller */
 #playerSide .unit.player.dead[data-death="tdwash"] .sprite>svg{transform-origin:50% 94%;animation:dTdWash 1.9s ease-in forwards}
 #playerSide .unit.player.dead[data-death="tdwash"] .td-trident{transform-box:view-box;transform-origin:112px 150px;animation:dTdTri .9s .2s cubic-bezier(.6,0,1,1) forwards}

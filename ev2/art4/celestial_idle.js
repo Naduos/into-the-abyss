@@ -1,5 +1,5 @@
-/* === Celestial Mage – Ruhe-Momente v2 (ENTWURF 03.12., nicht eingehängt) ===
-   Ersetzt IDLE.celestial (art4/celestial.js). Je Form zwei Varianten, abwechselnd:
+/* === Celestial Mage – Ruhe-Momente v2 (03.12.), eingehängt über ev2/art4.py direkt nach celestial.js ===
+   Je Form zwei Varianten, zufällig:
      Licht A „Majestät“: Flügel breiten sich weit aus, Strahlenkranz leuchtet; eine Feder löst sich, segelt herab und zerfällt in Licht.
      Licht B „Sternbild“: hebt den Stab und zeichnet ein Sternbild (Kassiopeia-W) in die Luft, es leuchtet auf und verglimmt; Kranz dreht sich.
      Wrath A „Flügelschlag“: holt aus, schlägt die verbrannten Flügel einmal kräftig, hebt kurz ab, Glut wirbelt auf.
@@ -168,5 +168,5 @@ const C4I = (() => {
 
   return {LA, LB, WA, WB};
 })();
-/* Abwechselnd A/B je Form (nie zweimal dieselbe Variante hintereinander) */
-IDLE.celestial = function(h){ const W = m2Wrath(h), k = W ? '_c4iW' : '_c4iL'; h[k] = !h[k]; return C4I[(W ? 'W' : 'L') + (h[k] ? 'A' : 'B')](h); };
+/* Je Form zufällig A oder B */
+IDLE.celestial = h => C4I[(m2Wrath(h) ? 'W' : 'L') + (Math.random() < .5 ? 'A' : 'B')](h);

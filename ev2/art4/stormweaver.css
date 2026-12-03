@@ -1,4 +1,4 @@
-/* Stormweaver (ENTWURF): Atmen, Umhang weht; Tod „a4storm“ – Entladung, Körper verweht nach links, Umhang reißt los, Bogen fällt */
+/* Stormweaver: Atmen, Umhang weht; Tod „a4storm“ – Entladung, Körper verweht nach links, Umhang reißt los, Bogen fällt */
 .sw4-up{transform-box:view-box;transform-origin:62px 140px;animation:sw4Br 3.2s ease-in-out infinite}
 .sw4-cape{transform-box:view-box;transform-origin:62px 76px;animation:sw4Cape 3s ease-in-out infinite}
 @keyframes sw4Br{0%,100%{transform:none}50%{transform:translateY(-.7px)}}

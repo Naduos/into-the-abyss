@@ -18,17 +18,6 @@ const IDLE = {
     AX.icon(h, AXS.cross, [{transform:'scale(.2) rotate(-30deg)', opacity:0}, {transform:'scale(.2)', opacity:0, offset:.34}, {transform:'scale(.5) rotate(0deg)', opacity:1, offset:.44}, {transform:'scale(.46) rotate(8deg)', opacity:.9, offset:.72}, {transform:'scale(.3) rotate(20deg)', opacity:0}], D, {cls:'ax-g', c:'#ffd76a', dx:tx, dy:ty + 22, z:27, ease:'linear'});
     AX.sparks(h, ['#fff6d0', '#ffd76a'], 7, {dx:tx, dy:ty + 20, dir:Math.PI / 2, spread:2.4, dist:46, sz:4, shape:'glint', grav:30, delay:Math.round(D * .4), dur:1100});
     return null; },
-  deadeye(h){                                                         // Deadeye: das Zielsystem fährt über seinem roten Auge hoch
-    const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); let dx = 6, dy = -26;
-    if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); dx = ((69 - vb.x) / vb.width - .5) * b.w; dy = ((60 - vb.y) / vb.height - .5) * b.h; }   // Augenposition im SVG, unabhängig von Skalierung/Spiegelung
-    if(sp) sp.animate([{transform:'translateX(0)'}, {transform:'translateX(2px) rotate(.6deg)', offset:.3}, {transform:'translateX(2px) rotate(.6deg)', offset:.75}, {transform:'translateX(0)'}], {duration:1600, composite:'add'});
-    const ret = `<svg viewBox="-24 -24 48 48" width="46" height="46" style="filter:drop-shadow(0 0 2px #ff2020) drop-shadow(0 1px 1px #000)"><circle r="15" fill="rgba(255,40,40,.12)" stroke="#ff5050" stroke-width="2"/><circle r="9" fill="none" stroke="#ff8080" stroke-width="1.2" stroke-dasharray="3 3"/><path d="M0 -22 V-11 M0 11 V22 M-22 0 H-11 M11 0 H22" stroke="#ff5050" stroke-width="2.2" stroke-linecap="round"/><path d="M-15 -15 l4 0 M-15 -15 l0 4 M15 -15 l-4 0 M15 -15 l0 4 M-15 15 l4 0 M-15 15 l0 -4 M15 15 l-4 0 M15 15 l0 -4" stroke="#ffb0b0" stroke-width="1.6"/></svg>`;
-    AX.icon(h, ret, [{transform:'scale(2.2) rotate(120deg)', opacity:0}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.28}, {transform:'scale(.9) rotate(0deg)', opacity:1, offset:.38}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.48}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.82}, {transform:'scale(.6) rotate(-30deg)', opacity:0}], 2000, {dx, dy, z:30});   // fährt ein, rastet auf dem Auge ein, bleibt kurz
-    AX.icon(h, '<i style="display:block;width:12px;height:12px;border-radius:50%;background:radial-gradient(#fff,#ff3a3a 60%,transparent)"></i>', [{transform:'scale(.4)', opacity:0}, {transform:'scale(1.6)', opacity:1, offset:.5}, {transform:'scale(.6)', opacity:0}], 600, {dx, dy, delay:560, z:31});   // Auge blitzt beim Einrasten
-    return null; },
-  stormweaver(h){                                                     // Stormweaver: kleiner Windwirbel mit Blättern um die Füße
-    AX.icon(h, AXS.swirl('#8ac8ff'), [{transform:'scaleY(.35) rotate(0deg) scale(.6)', opacity:0}, {transform:'scaleY(.35) rotate(300deg) scale(1)', opacity:.9, offset:.5}, {transform:'scaleY(.35) rotate(620deg) scale(1.1)', opacity:0}], 1600, {cls:'ax-g', c:'#5aa0ff', at:'feet', dy:-8, z:26, ease:'linear'});
-    AX.sparks(h, ['#6ac86a', '#9ad87a', '#c8e0a0'], 6, {at:'feet', dy:-10, dir:-Math.PI / 2, spread:2.2, dist:60, sz:5, shape:'leaf', spin:10, delay:200, dur:1400}); return 'rustle'; },
   druid(h){                                                           // Druide: die Knospe an seiner Ranke erblüht zur Blume und verliert die Blütenblätter wieder
     const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); let dx = 50, dy = 18;
     if(svg){ const vb = svg.viewBox.baseVal, b = AX.box(h); dx = ((114.5 - vb.x) / vb.width - .5) * b.w; dy = ((98 - vb.y) / vb.height - .5) * b.h; }
@@ -52,9 +41,6 @@ const IDLE = {
     AX.sparks(h, ['#fff2f8', '#ffd76a', '#ffb8d8'], 6, {dx, dy, dist:20, sz:3, shape:'glint', delay:Math.round(T * .2), dur:700});
     setTimeout(() => W.remove(), T + 100);
     return null; },
-  rift(h){                                                            // Rift Architect: kleines Portal öffnet sich, ein Splitter springt heraus und zurück
-    const p = AX.put(h, AXS.portal, {dx:66, dy:-10, z:24}); AX.go(p, [{transform:'scaleY(0) scaleX(.5)', opacity:0}, {transform:'scaleY(.6) scaleX(.6)', opacity:1, offset:.2}, {transform:'scaleY(.6) scaleX(.6)', opacity:1, offset:.8}, {transform:'scaleY(0) scaleX(.3)', opacity:0}], 1600);
-    AX.icon(h, AXS.crescent('#c89aff'), [{transform:'translate(0,0) scale(.3)', opacity:0}, {transform:'translate(-22px,-26px) rotate(-90deg) scale(.45)', opacity:1, offset:.45}, {transform:'translate(0,0) rotate(-200deg) scale(.3)', opacity:0}], 1000, {cls:'ax-g', c:'#b47cff', dx:66, dy:-10, delay:300, z:26}); return 'warp'; },
 };
 // Taktgeber: immer nur EIN Held auf einmal, gleichmäßig verteilt. Jeder Held kommt im Schnitt alle ~45 s dran;
 // der Abstand zwischen zwei Ruhe-Momenten ist daher ~45 s / Anzahl Helden (±35 %, mindestens 6 s). Dran ist, wer am längsten gewartet hat.

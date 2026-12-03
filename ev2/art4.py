@@ -1,5 +1,6 @@
 # Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Cthulhu's Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental Mage,
 # Knockout Champion, Street Fighter at Night, Drunk Kung Fu Master (ev2/art4/; gemeinsame Brawler-Helfer in brawl_base.js).
+# 03.12.: Deadeye, Stormweaver, Rift Architect (Figur, Ruhe A/B, Tod je Spec), Celestial-Ruhe v2 (celestial_idle.js, Licht A/B + Wrath A/B).
 # 03.12.: Diss Rapper (nur Figur; Ruhe/Tod/Angriff aus art3/anim.js + singer/), Pop Idol (Figur, Ruhe, Cheer-Geste, Tod a4idol), Celestial Mage (Licht-/Wrathform, Formwechsel, Ruhe, Höllenportal-Tod je Form).
 # Läuft als letzter Schritt in post29.py, arbeitet auf s (ganze game.html).
 # 1) Alte Modelle, Partikel (ART_ANIM), Tode (DEATH_STYLE/DEATH_PROPS + CSS) und die Thief-Goldaura dieser Klassen werden entfernt
@@ -7,7 +8,7 @@
 # 2) Die neuen Figuren (JS + CSS) kommen ans Ende des Hauptskripts, die Todesklänge (*_snd.py) in die hdeath-Tabelle.
 import re as _re
 _A4 = '/home/claude/ev2/art4/'
-_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial']
+_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial', 'deadeye', 'stormweaver', 'rift']
 
 def _a4rm(old, new=''):
     global s
@@ -95,8 +96,22 @@ for _l in ['#playerSide .unit.player.dead[data-death="hellportal"] .sprite>svg{a
 for _kf in ['hpHands', 'hpOpen', 'dPortal']:
     _a4line(r'^@keyframes ' + _kf + r'\{.*\n', '@keyframes ' + _kf)
 
+# ---------- Archer (Deadeye, Stormweaver, Rift Architect): altes rangerArt, Partikel, Tode bow/wind/rift (Klänge in fx4.py gestrichen;
+#            art3-Modelle/-Ruhe/-Tode a3arrow/a3cloak/a3split und idle.py-Ruhe direkt im Quelltext gelöscht) ----------
+_a4cut('/* ---------- Ranger-Modelle ---------- */\nconst rangerArt = o =>', 'SVG.ranger = SPEC_ART.deadeye;\n')
+for _k in ['deadeye', 'rift', 'stormweaver']:
+    _a4line(r'^  ' + _k + r':\s+(?:moteFx|orbitFx)\(.*\n', 'ART_ANIM.' + _k)
+_a4rm("  assassin:'smoke', deathbringer:'grave', deadeye:'bow', stormweaver:'wind',\n  rift:'rift', tidecaller:'puddle'};",
+      "  assassin:'smoke', deathbringer:'grave', tidecaller:'puddle'};")
+for _k in ['bow', 'wind', 'rift']:
+    _m = _re.search(r'^  ' + _k + r': \{b:.*?\},\n(?=  [a-z0-9]+: \{|\};)', s, _re.M | _re.S)
+    if not _m: raise SystemExit('art4: DEATH_PROPS.' + _k)
+    s = s[:_m.start()] + s[_m.end():]
+_a4rm('#playerSide .unit.player.dead[data-death="rift"] .sprite>svg{animation:dRift 1.4s ease-in forwards}\n')
+_a4line(r'^@keyframes dRift\{.*\n', '@keyframes dRift')
+
 # ---------- neue Figuren ----------
-_js = open(_A4 + 'brawl_base.js').read() + '\n' + '\n'.join(open(_A4 + k + '.js').read() for k in _A4_SPECS)
+_js = open(_A4 + 'brawl_base.js').read() + '\n' + '\n'.join(open(_A4 + k + '.js').read() + ('\n' + open(_A4 + 'celestial_idle.js').read() if k == 'celestial' else '') for k in _A4_SPECS)
 _js += """
 /* Klassen-Avatare (Fallback = erste Subklasse) mit den neuen Figuren auffrischen */
 try { for(const cls in SPECS){ const sp = (SPECS[cls] || [])[0], a = sp && (SPEC_ART[sp.id === 'acolyte' ? 'acolyte_0' : sp.id]); if(a && _A4_SPECS_SET.has(sp.id)) SVG[cls] = a; } } catch(e){}
@@ -104,7 +119,7 @@ try { for(const cls in SPECS){ const sp = (SPECS[cls] || [])[0], a = sp && (SPEC
 _js = "const _A4_SPECS_SET = new Set(%r);\n" % _A4_SPECS + _js
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === ART4 (02.12.): neue Avatare === */\n' + _js + '\n' + s[_scr.end(1):]
-s = s.replace('</head>', '<style>' + '\n'.join(open(_A4 + k + '.css').read() for k in _A4_SPECS) + '</style></head>', 1)
+s = s.replace('</head>', '<style>' + '\n'.join(open(_A4 + k + '.css').read() + ('\n' + open(_A4 + 'celestial_idle.css').read() if k == 'celestial' else '') for k in _A4_SPECS) + '</style></head>', 1)
 import os as _os4
 for _k in _A4_SPECS:
     if _os4.path.exists(_A4 + _k + '_snd.py'): exec(open(_A4 + _k + '_snd.py').read())   # Diss Rapper: keine neuen Klänge

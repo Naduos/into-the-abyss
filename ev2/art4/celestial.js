@@ -3,7 +3,7 @@
    goldener Stab mit Kristall und Lichtschleife. Wrathform (m2Wrath): dieselbe Figur gefallen – Hörner, rot glühende Augen, dunkle Robe mit roten Runen,
    verbrannte schwarz-rote Flügel mit Glut, dorniger Stab mit Feuer, zerbrochener Strahlenkranz. Gleiche Silhouette und Haltung in beiden Formen.
    Modelle: SPEC_ART.celestial / SPEC_ART.celestial_wrath (Umschaltung wie bisher über artKey in updateUnit), Übergang c4SwapFx.
-   Ruhe-Moment: Licht = Flügel öffnen sich sanft, Stabkristall leuchtet, Lichtfunken; Wrath = Flügel zucken, Glut stiebt, Runen pulsieren.
+   Ruhe-Momente: art4/celestial_idle.js (Licht A Majestät, B Sternbild; Wrath A Flügelschlag, B Zorn; Zufall).
    Tod: Höllenportal öffnet sich, Hände und Ketten ziehen die Figur hinab (Lichtform wehrt sich mit Licht), Portal schließt sich, eine Feder bleibt liegen.
    Braucht A3 (art3/lib.js) und a3-Helfer (art3/anim.js). */
 const C4 = (() => {
@@ -176,8 +176,8 @@ function c4SwapFx(u, spr, old, toW){
   const nu = spr.querySelector(':scope > svg'); if(!nu) return;
   old.style.cssText += ';position:absolute;left:0;right:0;margin:0 auto;bottom:0;pointer-events:none;z-index:2;animation:none';
   spr.appendChild(old);
-  old.animate([{opacity:1, filter:'none'}, {opacity:1, filter:toW ? 'brightness(1.6) saturate(.6)' : 'brightness(.6)', offset:.4}, {opacity:0, filter:toW ? 'brightness(.4) sepia(1) saturate(4) hue-rotate(-30deg)' : 'brightness(2)'}], {duration:560, easing:'ease-in', fill:'forwards'});
-  nu.animate([{opacity:0, filter:toW ? 'brightness(1.6) drop-shadow(0 0 8px #ff3a1a)' : 'brightness(1.9) drop-shadow(0 0 8px #fff2b0)'}, {opacity:0, offset:.3}, {opacity:1, filter:'none'}], {duration:760, easing:'ease-out'});
+  old.animate([{opacity:1, filter:'none', easing:'ease-in'}, {opacity:1, filter:toW ? 'brightness(1.6) saturate(.6)' : 'brightness(.6)', offset:.4, easing:'ease-in'}, {opacity:0, filter:toW ? 'brightness(.4) sepia(1) saturate(4) hue-rotate(-30deg)' : 'brightness(2)'}], {duration:560, fill:'forwards'});
+  nu.animate([{opacity:0, filter:toW ? 'brightness(1.6) drop-shadow(0 0 8px #ff3a1a)' : 'brightness(1.9) drop-shadow(0 0 8px #fff2b0)', easing:'ease-out'}, {opacity:0, offset:.3, easing:'ease-out'}, {opacity:1, filter:'none'}], {duration:760});   // Easing je Schlüsselbild, offsets = echte Zeitpunkte
   setTimeout(() => old.remove(), 600);
   try {
     if(toW){ AX.ring(u, '#ff5a1a', 50, {at:'feet', dy:-6, s:2.2, dur:700}); AX.sparks(u, ['#ff5a1a', '#ffb040', '#ffd76a'], 12, {at:'feet', dy:-10, dir:-Math.PI / 2, spread:1.4, dist:70, sz:3.5, grav:-20, dur:1000}); }
@@ -200,32 +200,7 @@ function c4SwapFx(u, spr, old, toW){
     if(u && u.spec === 'celestial' && u.dead && el && !el.dataset.death) DEATH_STYLE.celestial = el.dataset.c4dw ? 'a4celW' : 'a4celL';
     return _sd.apply(this, arguments); }; }
 
-/* ---------- Ruhe-Moment ---------- */
-IDLE.celestial = function(h){
-  const W = m2Wrath(h), wL = a3Q(h, '.c4-wingL'), wR = a3Q(h, '.c4-wingR'), hd = a3Q(h, '.c4-shead'), cr = a3Q(h, '.c4-crys'); if(!wL || !wR) return null;
-  const [sx, sy] = C4.S;
-  if(!W){
-    /* Licht: Flügel öffnen sich sanft, Stabkristall leuchtet auf, Lichtfunken steigen vom Stab und aus der Hand */
-    const D = 3000, gl = a3Q(h, '.c4-sglow'), og = a3Q(h, '.c4-oglow');
-    a3An(wL, sx, sy, [{transform:'none'}, {transform:'rotate(-7deg)', offset:.35}, {transform:'rotate(-7deg)', offset:.62}, {transform:'none'}], {duration:D, easing:'ease-in-out', composite:'add'});
-    a3An(wR, 124 - sx, sy, [{transform:'none'}, {transform:'rotate(7deg)', offset:.35}, {transform:'rotate(7deg)', offset:.62}, {transform:'none'}], {duration:D, easing:'ease-in-out', composite:'add'});
-    if(cr) cr.animate([{filter:'none'}, {filter:'brightness(1.35) drop-shadow(0 0 2px #fff6c8)', offset:.4}, {filter:'brightness(1.35) drop-shadow(0 0 2px #fff6c8)', offset:.6}, {filter:'none'}], D);
-    if(gl) a3An(gl, 34, 20, [{transform:'none', opacity:1}, {transform:'scale(1.45)', opacity:1, offset:.45}, {transform:'none', opacity:1}], {duration:D, easing:'ease-in-out'});
-    if(og) a3An(og, 96, 77, [{transform:'none'}, {transform:'scale(1.3)', offset:.5}, {transform:'none'}], {duration:D, easing:'ease-in-out'});
-    a3Later(h, D * .35, () => { const p = a3Pos(h, 34, 18); AX.sparks(h, ['#fffbe8', '#fff0b0'], 5, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:2, dist:20, sz:2.6, shape:'glint', dur:900}); });
-    a3Later(h, D * .5, () => { const p = a3Pos(h, 96, 76); AX.sparks(h, ['#fffbe8', '#ffe9a0'], 3, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:1.4, dist:16, sz:2.4, shape:'glint', dur:800}); });
-    return 'celLight';
-  }
-  /* Wrath: Flügel zucken zweimal, Runen pulsieren rot, Glut stiebt aus Stabfeuer und Hand, Augen glühen auf */
-  const D = 2200, rn = a3Q(h, '.c4-runes'), eyes = [...(a3Svg(h) || document).querySelectorAll('.c4-eglow')];
-  const tw = s => [{transform:'none'}, {transform:`rotate(${-5 * s}deg)`, offset:.12}, {transform:`rotate(${-1 * s}deg)`, offset:.22}, {transform:`rotate(${-6 * s}deg)`, offset:.34}, {transform:'none', offset:.5}, {transform:'none'}];
-  a3An(wL, sx, sy, tw(1), {duration:D, easing:'ease-out', composite:'add'}); a3An(wR, 124 - sx, sy, tw(-1), {duration:D, easing:'ease-out', composite:'add'});
-  if(rn) rn.animate([{filter:'none'}, {filter:'brightness(1.8) drop-shadow(0 0 1.5px #ff3a1a)', offset:.3}, {filter:'brightness(1.1)', offset:.5}, {filter:'brightness(1.7) drop-shadow(0 0 1.5px #ff3a1a)', offset:.7}, {filter:'none'}], D);
-  eyes.forEach(e => e.animate([{opacity:.7}, {opacity:1, offset:.3}, {opacity:1, offset:.6}, {opacity:.7}], D));
-  if(hd) hd.animate([{filter:'none'}, {filter:'brightness(1.3)', offset:.3}, {filter:'none'}], D);
-  a3Later(h, D * .12, () => { const p = a3Pos(h, 34, 8); AX.sparks(h, ['#ff5a1a', '#ffb040', '#ffd76a'], 7, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:1.2, dist:26, sz:2.6, grav:-10, dur:900}); });
-  a3Later(h, D * .34, () => { const p = a3Pos(h, 96, 72); AX.sparks(h, ['#ff5a1a', '#ffb040'], 4, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:1.2, dist:18, sz:2.2, grav:-10, dur:800}); });
-  return 'celEmber'; };
+/* Ruhe-Momente (Licht A/B, Wrath A/B): art4/celestial_idle.js */
 
 /* ---------- Tod: Höllenportal (beide Formen), Lichtform wehrt sich mit Licht ---------- */
 { const OL = C4.OL, D = 3.2, P = (x, y) => a3P(x, y), rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;

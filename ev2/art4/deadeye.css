@@ -1,4 +1,4 @@
-/* Deadeye (ENTWURF): Atmen; Tod „a4leaf“ – Laser erlischt, Körper wird Schatten und zerfällt zu Laub, Bogen und Monokel fallen */
+/* Deadeye: Atmen; Tod „a4leaf“ – Laser erlischt, Körper wird Schatten und zerfällt zu Laub, Bogen und Monokel fallen */
 .de4-up{transform-box:view-box;transform-origin:62px 140px;animation:de4Br 3.4s ease-in-out infinite}
 @keyframes de4Br{0%,100%{transform:none}50%{transform:translateY(-.6px)}}
 #playerSide .unit.player.dead[data-death="a4leaf"] .sprite>svg{animation:none;filter:none}

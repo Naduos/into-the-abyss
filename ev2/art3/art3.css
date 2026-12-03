@@ -3,22 +3,6 @@
 @keyframes a3Off{to{opacity:0}}
 @keyframes a3On{from{opacity:0}to{opacity:1}}
 #playerSide .unit.player.dead[data-death^="a3"] .a3-tmp{display:none}
-/* Deadeye */
-#playerSide .unit.player.dead[data-death="a3arrow"] .sprite>svg{animation:a3FallB 1.3s cubic-bezier(.5,0,.8,.5) forwards}
-#playerSide .unit.player.dead[data-death="a3arrow"] .de-arrow{animation:a3Off .05s .3s forwards}
-#playerSide .unit.player.dead[data-death="a3arrow"] .de-string{animation:a3Twang .3s .3s}
-@keyframes a3Twang{0%,100%{transform:none}30%{transform:translateX(3px)}60%{transform:translateX(-2px)}}
-@keyframes a3FallB{0%{transform:none;filter:none}25%{transform:rotate(-7deg) translateY(-3px);filter:none}68%{transform:translate(40px,-22px) rotate(-95deg) scale(.85)}80%{transform:translate(40px,-27px) rotate(-87deg) scale(.85)}90%{transform:translate(40px,-22px) rotate(-93deg) scale(.85)}100%{transform:translate(40px,-23px) rotate(-91deg) scale(.85);filter:grayscale(.55) brightness(.78)}}
-/* Stormweaver */
-#playerSide .unit.player.dead[data-death="a3cloak"] .sprite>svg{animation:a3White 1.2s forwards}
-#playerSide .unit.player.dead[data-death="a3cloak"] .sw-body>*,#playerSide .unit.player.dead[data-death="a3cloak"] .a3-sh{animation:a3Off .08s .5s forwards}
-@keyframes a3White{0%{filter:none}6%{filter:brightness(0) invert(1) drop-shadow(0 0 8px #fff) drop-shadow(0 0 14px #9ad0ff)}38%{filter:brightness(0) invert(1) drop-shadow(0 0 8px #fff) drop-shadow(0 0 14px #9ad0ff)}50%{filter:brightness(.8) saturate(.6) drop-shadow(0 0 4px #ffe14a)}100%{filter:brightness(.72) saturate(.5)}}
-/* Rift Architect */
-#playerSide .unit.player.dead[data-death="a3split"] .rf-portal,#playerSide .unit.player.dead[data-death="a3split"] .rf-body>path[d^="M20 128"],#playerSide .unit.player.dead[data-death="a3split"] .rf-body>ellipse,#playerSide .unit.player.dead[data-death="a3split"] .a3-sh{display:none}
-#playerSide .unit.player.dead[data-death="a3split"] .rf-body{transform-box:view-box;transform-origin:62px 128px;animation:a3RfFall 2s forwards}
-#playerSide .unit.player.dead[data-death="a3split"] .sprite>svg{animation:a3Grey 2.4s forwards}
-@keyframes a3Grey{0%,70%{filter:none}100%{filter:grayscale(.55) brightness(.78)}}
-@keyframes a3RfFall{0%,32%{transform:none}38%{transform:translateY(-2px)}44%{transform:translateY(2px) scaleX(.98)}50%{transform:translateY(4px)}62%{transform:translate(8px,22px) rotate(-10deg)}74%{transform:translate(36px,24px) rotate(-90deg)}80%{transform:translate(36px,21px) rotate(-84deg)}88%,100%{transform:translate(36px,24px) rotate(-90deg)}}
 /* Tidecaller */
 #playerSide .unit.player.dead[data-death="a3flood"] .td-crown{visibility:hidden}
 #playerSide .unit.player.dead[data-death="a3flood"] .sprite>svg{animation:a3Drown 1.7s forwards}
