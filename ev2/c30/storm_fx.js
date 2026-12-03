@@ -15,7 +15,7 @@ const SWFX = (() => {
   const sp = () => Math.min(4, Math.max(.5, (typeof OPT !== 'undefined' && +OPT.speed) || 1));
   const T = ms => ms / sp();
   const off = () => (typeof PREVIEW !== 'undefined' && PREVIEW) || (typeof FASTFWD !== 'undefined' && FASTFWD);
-  const log = [];                                                      // [name, performance.now(), arg] – fuer Tests/Videoton
+  const log = [], SWFX_LAST = {};                                                      // [name, performance.now(), arg] – fuer Tests/Videoton
 
   /* ---------- CSS ---------- */
   const css = `
@@ -55,10 +55,14 @@ const SWFX = (() => {
       const n = noise(c, t, .07), x = filt(c, 'bandpass', R(900, 1400), .9), l = filt(c, 'lowpass', 2200), g = env(c, t, .004, .15 * v, .05);
       n.connect(x); x.connect(l); l.connect(g); g.connect(out);
     },
-    spark(c, out, t){                                                  // Spark Arrow entsteht: leises, weiches Glitzern + Hauch Knistern (oft zu hoeren, daher sehr leise)
-      for(let k = 0; k < 3; k++){ const tt = t + k * .045, n = noise(c, tt, .06), x = filt(c, 'bandpass', 1000 + k * 180, 1.1), l = filt(c, 'lowpass', 1800), g = env(c, tt, .006, .035, .045); n.connect(x); x.connect(l); l.connect(g); g.connect(out); }
-      [[523.3, 0], [659.3, .06], [784, .12]].forEach(([f, d]) => { const tt = t + .12 + d, o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f;
-        const lp = filt(c, 'lowpass', 1500), g = env(c, tt, .02, .022, .32); o.connect(lp); lp.connect(g); g.connect(out); o.start(tt); o.stop(tt + .45); });
+    spark(c, out, t){                                                  // Spark Arrow entsteht: ein einzelnes, weiches, tiefes "Puff" mit leichtem elektrischem Unterton (sehr leise, Sparks kommen oft)
+      const n = noise(c, t, .3), lp = filt(c, 'lowpass', 520, .5), g = c.createGain();
+      lp.frequency.setValueAtTime(380, t); lp.frequency.linearRampToValueAtTime(620, t + .06); lp.frequency.exponentialRampToValueAtTime(260, t + .22);
+      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(.05, t + .035); g.gain.exponentialRampToValueAtTime(0.0001, t + .22);
+      n.connect(lp); lp.connect(g); g.connect(out);
+      const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = 110; const am = c.createOscillator(); am.frequency.value = 42; const ag = c.createGain(); ag.gain.value = .004;
+      const og = c.createGain(); og.gain.setValueAtTime(0.0001, t); og.gain.linearRampToValueAtTime(.006, t + .04); og.gain.exponentialRampToValueAtTime(0.0001, t + .2);
+      am.connect(ag); ag.connect(og.gain); o.connect(og); og.connect(out); o.start(t); am.start(t); o.stop(t + .25); am.stop(t + .25);
     },
     thunder(c, out, t, n = 8){                                         // Donner: Knall + Grollen, Laenge waechst leicht mit der Wolke
       const big = Math.min(1, n / 30), len = .9 + big * .5;
@@ -264,7 +268,7 @@ const SWFX = (() => {
         setTimeout(() => { const g = boltPath(svg, jag(sx, sy, x + R(-6, 6), y + R(-6, 6), 5, 11 * sc), 1.05 * sc);
           g.animate([{opacity:1}, {opacity:.3, offset:.4}, {opacity:1, offset:.55}, {opacity:0}], {duration:T(130), fill:'forwards'}); }, T(k * 30));
       }
-      play('spark', T(20));
+      { const now = performance.now(); if(now - (SWFX_LAST.spark || -1e9) >= 150){ SWFX_LAST.spark = now; play('spark', T(20)); } }   // nie stapeln: max. 1 Klang pro 150 ms
       setTimeout(() => { const g = arrowShape(svg, x, y, 2 * sc, -45);
         g.animate([{opacity:1}, {opacity:1, offset:.6}, {opacity:0, transform:`translate(${x}px,${y}px) rotate(-45deg) scale(${2.4 * sc})`}], {duration:T(420), fill:'forwards'}); }, T(170));
       setTimeout(() => { burst(svg, x, y, 1.4 * sc, '#ffe24a');
