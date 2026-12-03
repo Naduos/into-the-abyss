@@ -1,4 +1,4 @@
-/* === Chainweaver: Design wie bisher (weißes Haar mit Kettenreif, dunkler Anzug, Ketten über Kreuz und um die Arme,
+/* === Chainweaver: Design wie bisher (dunkles, schulterlanges Haar mit Kettenreif, dunkler Anzug, Ketten über Kreuz und um die Arme,
        Türkis- und Pinkkugel an Ketten), Stil an Plaguedoctor/Nightblade angeglichen (dunkle Kontur, Verläufe, dezente Glanzlichter).
        Ruhe-Moment: beide Kugeln schwingen einmal im Kreis um die Hände. Tod: Ketten glühen auf, ihr Körper verweht als türkiser Nebel,
        die leeren Ketten fallen zu einem Haufen, die Kugeln plumpsen hinterher und rollen aus. === */
@@ -16,14 +16,13 @@ const CW4 = (() => {
 const {sv, lg, shadow} = A3, {OL, C, T, PK, P, limb, ch, orb} = CW4;
 const SK = 'url(#cwSk)', SKD = '#b4826a';
 const defs = lg('cwSk', '#f0c8a6', '#d4a282') + lg('cwSuit', '#2e5a58', '#10262a') + lg('cwLeg', '#24484a', '#0e2024') + lg('cwBoot', '#3a2a20', '#140e0a') +
-  lg('cwHair', '#f6fbfb', '#b8d0d4') + lg('cwBelt', '#4a3020', '#22140a') + lg('cwBk', '#dce8ea', '#8aa0a4') +
+  lg('cwHair', '#3c4a5c', '#141a26') + lg('cwBelt', '#4a3020', '#22140a') + lg('cwBk', '#dce8ea', '#8aa0a4') +
   `<radialGradient id="cwOT" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#e0fffb"/><stop offset=".45" stop-color="${T}"/><stop offset="1" stop-color="#0e7a72"/></radialGradient>
   <radialGradient id="cwOP" cx=".38" cy=".35" r=".7"><stop offset="0" stop-color="#ffe0f6"/><stop offset=".45" stop-color="${PK}"/><stop offset="1" stop-color="#8a1a6a"/></radialGradient>`;
 const wrap = (segs) => segs.map(([x0, y0, x1, y1]) => ch([[x0, y0], [x1, y1]], 2.1)).join('');
 const body = `${shadow(40)}
 <g class="cw-body">
-<path class="cw-tail" d="M47 50 Q35 76 40 104 Q45 92 49 84 Q47 96 52 104 Q52 80 53 66Z" fill="url(#cwHair)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"><animateTransform attributeName="transform" type="rotate" values="0 48 54;-3 48 54;0 48 54;3 48 54;0 48 54" dur="4.4s" repeatCount="indefinite"/></path>
-<path d="M76 50 Q86 74 82 100 Q78 90 75 84 Q76 94 71 100 Q72 80 70 66Z" fill="url(#cwHair)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M47.5 44 Q43.5 58 46 70 Q50.5 72.5 54.5 67 L68.5 67 Q72.5 72.5 77 70 Q79.5 58 75.5 44Z" fill="url(#cwHair)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>
 <path d="M52 122 L50 144 M70 122 L73 144" stroke="${OL}" stroke-width="12" stroke-linecap="round"/><path d="M52 122 L50 144 M70 122 L73 144" stroke="url(#cwLeg)" stroke-width="9" stroke-linecap="round"/>
 ${ch([[45, 128], [56, 131]], 2)}${ch([[66, 131], [77, 128]], 2)}
 ${P('M43 138 H56 L57 156 H40 Q39 146 43 138Z', 'url(#cwBoot)', 1.8)}${P('M66 138 H79 Q82 146 83 156 H65Z', 'url(#cwBoot)', 1.8)}
@@ -46,7 +45,7 @@ ${P('M57 99.5 H66 V108.5 H57Z', 'url(#cwBk)', 1.3)}<rect x="59.5" y="102" width=
 <path d="M57 65 h9 v8 h-9Z" fill="${SK}" stroke="${OL}" stroke-width="1.3"/>
 <g class="cw-head">
   <path d="M47.5 48 Q46.5 33 61.5 31 Q76 32 75.5 48 Q75 59 68 65.5 Q61.5 69.5 55.5 65.5 Q48 59 47.5 48Z" fill="${SK}" stroke="${OL}" stroke-width="2"/>
-  <path d="M52 47.6 Q54.6 46 57.4 47.2 M65.4 47.2 Q68.2 46 70.8 47.6" stroke="#8aa8aa" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <path d="M52 47.6 Q54.6 46 57.4 47.2 M65.4 47.2 Q68.2 46 70.8 47.6" stroke="#2a3240" stroke-width="1.2" fill="none" stroke-linecap="round"/>
   <path d="M52.2 51.6 Q54.8 50 57.4 51.6 Q54.8 53.2 52.2 51.6Z M65.4 51.6 Q68 50 70.6 51.6 Q68 53.2 65.4 51.6Z" fill="#fff"/>
   <circle cx="55" cy="51.6" r="1.45" fill="#0e6a62"/><circle cx="67.8" cy="51.6" r="1.45" fill="#0e6a62"/><circle cx="55.4" cy="51.1" r=".45" fill="#fff"/><circle cx="68.2" cy="51.1" r=".45" fill="#fff"/>
   <path d="M51.8 51.4 Q54.8 49.2 57.6 51.2 M65.2 51.2 Q68 49.2 71 51.4" stroke="${OL}" stroke-width="1.3" fill="none" stroke-linecap="round"/>
@@ -54,7 +53,7 @@ ${P('M57 99.5 H66 V108.5 H57Z', 'url(#cwBk)', 1.3)}<rect x="59.5" y="102" width=
   <path d="M58.4 61.2 Q61.8 60.6 65 61.2 Q61.8 63.6 58.4 61.2Z" fill="#c0506a" stroke="#6a2236" stroke-width=".7"/>
   <ellipse cx="53.4" cy="57" rx="2.3" ry="1.2" fill="#f08a9a" opacity=".3"/><ellipse cx="70" cy="57" rx="2.3" ry="1.2" fill="#f08a9a" opacity=".3"/>
   <path d="M47 58 Q43 38 54 31.5 Q62 28 70 31.5 Q80 37 76 58 Q75 46 70 40 Q66 44 58 43 Q61 41 61.5 38.5 Q55 42 50 45 Q48 50 47 58Z" fill="url(#cwHair)" stroke="${OL}" stroke-width="1.8" stroke-linejoin="round"/>
-  <path d="M55 34 Q60 31.6 66 33" stroke="#fff" stroke-width="1" fill="none" opacity=".6" stroke-linecap="round"/><path d="M51 44 Q53 39 57 37 M70 41 Q73 44 74 50" stroke="#8aa8aa" stroke-width=".8" fill="none"/>
+  <path d="M55 34 Q60 31.6 66 33" stroke="#9ab0c4" stroke-width=".9" fill="none" opacity=".4" stroke-linecap="round"/><path d="M51 44 Q53 39 57 37 M70 41 Q73 44 74 50" stroke="#56677c" stroke-width=".8" fill="none"/>
   <g class="cw-crown">${ch([[48, 40], [54.5, 35.5], [61.5, 34.2], [68.5, 35.5], [75, 40]], 1.5)}<path d="M61.5 31.4 L63.6 34.4 L61.5 37.4 L59.4 34.4Z" fill="${T}" stroke="${OL}" stroke-width=".9" style="filter:drop-shadow(0 0 1.5px ${T})"/></g>
 </g>
 </g>`;
