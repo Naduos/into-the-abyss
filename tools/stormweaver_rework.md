@@ -124,7 +124,7 @@ Typen: **21 Attack, 15 Skill, 10 Block, 10 Power**. Builds: S 23, T 19, M/Brück
 ### Legendary (9) – jede für einen anderen Build oder Spielstil
 | Key | Name | Spielweise | Typ / Kosten / Ziel | Text (EN) | Upgrade | Foil | Gems | Bild | Balance |
 |---|---|---|---|---|---|---|---|---|---|
-| `sw_endlessstorm` | **Endless Storm** | S-Motor | Power 3 | Until the end of the fight: Chain Lightning triggers on every 2nd card instead of every 3rd. | Costs 2 | Also: your Spark Arrows deal +1 damage. | Inf | Endlose Blitzkette als Ouroboros | +50 % Sparks. Zweite Kopie: 2 Sparks pro Auslösung. ⚠ Foil-Text sprengt Kartenfeld knapp (Bild) |
+| `sw_endlessstorm` | **Endless Storm** | S-Motor | Power 3 | Until the end of the fight: Chain Lightning triggers on every 2nd card. | Costs 2 | Also: Spark Arrows deal +1 damage. | Inf | Endlose Blitzkette als Ouroboros | +50 % Sparks. Zweite Kopie: 2 Sparks pro Auslösung. Text gekürzt, Foil passt ins Kartenfeld (Bild) |
 | `sw_perfectstorm` | **Perfect Storm** | T-Motor | Power 3 | Until the end of the fight: Your Thundercloud no longer disperses. At the end of your turn it strikes, then keeps half. | Costs 2 | keeps 75% | Inf | Auge eines Hurrikans von oben | Mit Brewing Tempest dauerhaft nahe 20 ⚠ Sim. Weitere Kopie +25 % (max 100 %) |
 | `sw_livinglightning` | **Living Lightning** | Pfeil-Deck | Power 3 | Until the end of the fight: Your Spark Arrows no longer Vanish. They are shuffled into your draw pile instead. | Costs 2 | Also: they deal +2 damage. | Inf | Lebendiger grüner Blitz windet sich durch Pfeile | Deck wächst mit Gratis-Angriffen, Passiv-Zähler sinkt ⚠ lange Bosskämpfe. Weitere Kopie: Sparks +1 Schaden |
 | `sw_skyfall` | **Skyfall** | T-Finisher | Attack 4, ALL enemies | Area Attack. Deal 6 damage. Your Thundercloud strikes twice now. Then it disperses.<br>Vanish | 9 damage | 9 / 14 | Val, Light, Flow, Nimb | Himmel reißt auf, Säule aus Blitzen | 10 Wolke: 24 + 40 Zufall ▲ Legendary |
@@ -233,7 +233,7 @@ Typen: **21 Attack, 15 Skill, 10 Block, 10 Power**. Builds: S 23, T 19, M/Brück
 - Thundercloud-Entladung am Zugende **vor** den Gegnern; Lightning Rod/Branded haben Vorrang vor Zufall. Bolts sind Treffer des Stormweavers (Weak/Vulnerable gelten), aber keine Attack (kein Momentum, keine Edelsteine außer High Voltage).
 - Neuer Edelstein Nimbus (1.5), Value auf Cloud/Spark-Skills sperren.
 - Checkliste Subklasse (Nutzer erinnern!): 55 neue Kartenbilder (Ideen in den Tabellen, Platzhalter in `/tmp/sw/mk.py`), Startdeck, Passivtext + `SPEC_PASSIVE_ICON`, Hover-Keywords, Status + Glossar, `DBF_FX`/`DBF_COL`/Klang für Lightning Rod und Branded, Wolken-Entladungs-Animation, Spec-Gems, Soulforger-Gift `giftgale` (Text ohne Mark prüfen), `BUDDY_CLASS`, Sim-Bot (Sparks zuerst nach Typwechsel spielen, Wolke vor Call Lightning/Skybreaker aufbauen), Balance-Sim solo und zu viert, alle 4 Varianten testen (Regel 8).
-- Vorschau-Render: `/tmp/sw/render.py` + `/tmp/sw/mk.py` (private Kopie, nicht ins Repo).
+- Vorschau-Render: `/tmp/sw/render.py` + `/tmp/sw/mk.py`, alle Karten `/tmp/sw/renderall.py` + `/tmp/sw/mkall.py` → `/tmp/stormweaver_{common,uncommon,rare,epic,legendary}.png` (private Kopie, nicht ins Repo).
 
 ## Offene Fragen
 1. **Passiv-Zähler**: pro Zug (wie bisher, belohnt lange Züge) oder über Züge hinweg (sanfter)? Entwurf: pro Zug.
