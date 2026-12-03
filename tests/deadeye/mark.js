@@ -6,7 +6,7 @@
  // Mark stapelt unbegrenzt
  D.fresh(); D.silence(); for(let i = 0; i < 6; i++) await D.play('ranger', 'de_painttarget', {tgt:D.E(0).id, en:5}); ck('Mark', '6x Paint Target: 120 Mark (kein Deckel)', 120, D.E(0).status.mark);
  // Detonate
- for(const [m, key, v, per, lab] of [[50, 'de_piercinground', {}, 1, 'Detonate 1, 50 Mark'], [200, 'de_piercinground', {}, 1, '200 Mark'], [50, 'de_piercinground', {foil:true}, 2, 'Foil Detonate 2, 50 Mark']]){
+ for(const [m, key, v, per, lab] of [[50, 'de_piercinground', {}, 1, 'Detonate 1, 50 Mark'], [200, 'de_piercinground', {}, 1, '200 Mark'], [50, 'de_piercinground', {foil:true}, 1, 'Foil (Detonate bleibt 1), 50 Mark']]){
    const base = {de_piercinground:{N:8, F:12}}[key][v.foil ? 'F' : 'N'];
    const r = await one(() => { D.E(0).status.mark = m; }, key, {v}); const hit = Math.round(base * (1 + Math.min(30, m) / 100)), boom = Math.round(m * per * (1 + Math.min(30, m) / 100));
    ck('Detonate', lab + ': Gesamtschaden', hit + boom, lose(r.a, r.b), `Treffer ${hit} + Detonate ${boom}`); ck('Detonate', lab + ': alle Marks verbraucht', 0, r.b.e[0].mark); }
