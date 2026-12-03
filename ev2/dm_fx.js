@@ -21,7 +21,7 @@
     dmrehab:    {icon:'dmrehabIcon', tip:(n, u) => `Rehab: your attacks deal +${u.dmRehabB || 1} damage per hit for ${n} more round${n > 1 ? 's' : ''}.`},
     dmfallback: {icon:'dmfallbackIcon', flag:true, tip:(n, u) => `Fallback: your attacks hit 1 additional time.${u.dmFallPois ? ` Every hit applies ${u.dmFallPois} Poison.` : ''}`},
     dmparty:    {icon:'dmpartyIcon', tip:n => `Afterparty: this turn every hit of every hero applies +${n} Poison.`},
-    dmcombo:    {icon:'dmcomboIcon', tip:n => `Hiccup Combo: after every card you play this turn, ${n > 1 ? n + ' extra hits' : 'one extra hit'} on a random enemy.`},
+    dmcombo:    {icon:'dmcomboIcon', tip:(n, u) => { const m = [...new Set(((u && u.dmCombo) || []).flatMap(q => String(q.opt || '').split('|')))].map(id => (DRUNK_OPTS.off.find(o => o.id === id) || {name:id}).name); return `Hiccup Combo: whenever an ally plays a card this turn, the hit repeats on a random enemy (${n} left).${m.length ? ' Mode: ' + m.join(', ') + '.' : ''}`; }},
     dmdelay:    {icon:'dmdelayIcon', tip:n => `Afterparty Strike: ${n} hits at the start of your next turn.`},
   });
   Object.assign(STATUS_LABEL, {taunted:'Taunted', dmtouched:'Ehh, He Touched Me', dmthief:'Drunken Thief', dmhitback:'Hit Back', dmrehab:'Rehab', dmfallback:'Fallback', dmparty:'Afterparty', dmcombo:'Hiccup Combo', dmdelay:'Afterparty Strike'});

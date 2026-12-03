@@ -32,7 +32,7 @@ const DM_CARDS = {
   // Rare
   leanback:     {name:'Lean Back',           rarity:'rare',      cost:1, type:'skill',  heal:3, cleanseN:2, draw:1, selfOnly:true, up:{heal:2}, upText:'Heal 5'},
   jugtoss:      {name:'Jug Toss',            rarity:'rare',      cost:2, type:'attack', dmg:5, hits:2, random:true, style:'off', kx:{dmVulnFirst:1}, up:{dmg:2, kx:{dmVulnAll:1}}, upText:'7 damage, Vulnerable on every hit'},
-  hiccup:       {name:'Hiccup Combo',        rarity:'rare',      cost:2, type:'attack', dmg:3, random:true, style:'off', exhaust:true, kx:{dmCombo:1}, up:{exhaust:false}, upText:'no longer Vanishes'},
+  hiccup:       {name:'Hiccup Combo',        rarity:'rare',      cost:2, type:'attack', dmg:3, random:true, style:'off', exhaust:true, kx:{dmCombo:5}, up:{dmg:1, kx:{dmCombo:1}}, upText:'4 damage, max 6 repeats'},
   winespray:    {name:'Rice Wine Spray',     rarity:'rare',      cost:2, type:'attack', atk:'splash', dmg:1, hits:4, poison:1, random:true, style:'def', up:{poison:1}, upText:'2 Poison per hit'},
   dmthief:      {name:'Drunken Thief',       rarity:'rare',      cost:2, type:'buff',   buff:{key:'dmthief', n:1}, buffText:'Absorb gives you +1 Block for every Block it steals.', up:{draw:1}, upText:'Draw 1 card'},
   dmnextmorning:{name:'The Next Morning',    rarity:'rare',      cost:3, type:'attack', dmg:3, hits:3, random:true, style:'def', up:{cost:-1}, upText:'−1 cost'},
@@ -69,7 +69,8 @@ function dmTurnStart(h){
   const D = h.dmDelayed || []; h.dmDelayed = []; delete h.status.dmdelay;
   if(D.length) h._dmPending = (h._dmPending || []).concat(D);          // Afterparty Strike: läuft erst nach „Your Turn“ (dmPendingStrikes)
 }
-function dmTeamTurnEnd(){ if(S.dmParty){ S.dmParty = null; heroList().forEach(x => { if(x.status && x.status.dmparty){ delete x.status.dmparty; updateUnit(x); } }); } }
+function dmTeamTurnEnd(){ heroList().forEach(x => { if(x.dmCombo && x.dmCombo.length){ x.dmCombo = []; if(x.status) delete x.status.dmcombo; updateUnit(x); } });
+  if(S.dmParty){ S.dmParty = null; heroList().forEach(x => { if(x.status && x.status.dmparty){ delete x.status.dmparty; updateUnit(x); } }); } }
 /* Unremovable: feste Mechaniken von Gegnern, Elites und Bossen – weder Exorcism (Paladin) noch Plunder (Drunk Master) kommen dran.
    Regel für neue Gegner: wichtige Mechanik als Passive (e.passive), als Status mit STATUS[k].locked oder in der Gegner-Vorlage `locked:[…]`. */
 const LOCKED_BUFFS = new Set(['aegis', 'ccImmune', 'eclipse']);
@@ -165,16 +166,41 @@ async function dmPost(h, c, s, d, K){
       else if(r === 1) living().filter(u => u !== h).forEach(u => gainBlock(u, got, true));
       else living().forEach(u => heal(u, got)); }
   }
-  // Hiccup Combo: nach jeder weiteren Karte in diesem Zug noch ein Treffer
-  if((h.dmCombo || []).length && !h.dead && !x.dmCombo){
-    for(const v0 of h.dmCombo){
-      if(!alive().length) break;
-      const t = pick(alive()); let v = v0 + (h.status.might || 0) + (h.dmRehabB || 0); if(h.status.weak) v = Math.round(v * WEAK_MULT);
-      const pa = S.actor; S.actor = h; dealDamage(t, v); if(h.dmFallPois && t.hp > 0) applyStatus(t, 'poison', h.dmFallPois); if(t.hp <= 0 && !t.dead) killEnemy(t); S.actor = pa;
-      if(!PREVIEW){ floatText(h, 'Hic!', 'status-f'); await sleep(160); }
+  // Hiccup Combo: merkt sich Schaden, Modus (Offensive) und Rest-Zähler; die Wiederholungen löst jede Karte eines Verbündeten aus (dmComboFire)
+  if(x.dmCombo && !h.dead){
+    const fx = {}; for(const k of ['poison', 'burn', 'ice', 'weak', 'vuln', 'mark']) if(s[k] > 0) fx[k] = s[k];
+    (h.dmCombo = h.dmCombo || []).push({dmg:s.dmg || 0, left:x.dmCombo, opt:S.playOpt || DRUNK_OPTS.off[0].id, fx});
+    dmComboSync(h);
+  }
+}
+function dmComboSync(h){ const L = h.dmCombo || []; const n = L.reduce((a, q) => a + q.left, 0); if(n > 0) h.status.dmcombo = n; else delete h.status.dmcombo; if(!PREVIEW) updateUnit(h); }
+async function dmComboFire(p){                                            // p = Held, der gerade eine Karte gespielt hat: jede Hiccup Combo der anderen Helden wiederholt sich
+  for(const h of heroList()){
+    if(h === p || h.dead || !(h.dmCombo || []).length) continue;
+    for(const q of h.dmCombo.slice()){
+      if(q.left <= 0) continue;
+      if(!alive().length) return;
+      q.left--;
+      const t = pick(alive()), opts = String(q.opt || '').split('|');
+      let v = q.dmg + (h.status.might || 0) + (h.dmRehabB || 0) + (h.hero ? h.status.strength || 0 : 0);
+      if(h.status.weak) v = Math.round(v * WEAK_MULT);
+      if(opts.includes('solo')) v *= 2;                                  // Focus: ein Treffer auf ein Ziel = Crit
+      const pa = S.actor; S.actor = h;
+      if(!PREVIEW){ try { retrigger(h.el, 'lunge'); } catch(e){} }
+      if(opts.includes('pierce')){ const b = t.block; t.block = 0; dealDamage(t, v); if(!t.dead) t.block = b; } else dealDamage(t, v);
+      if(opts.includes('solo') && !PREVIEW) floatText(t, 'CRIT!', 'crit-f');
+      if(opts.includes('plunder') && !t.dead && t.hp > 0) dmPlunder(h, t);
+      if(t.hp > 0 && !t.dead){
+        for(const k in q.fx) applyStatus(t, k === 'vuln' ? 'vulnerable' : k, q.fx[k]);
+        if(h.dmFallPois) applyStatus(t, 'poison', h.dmFallPois);
+      }
+      if(t.hp <= 0 && !t.dead) killEnemy(t);
+      S.actor = pa;
+      if(q.left <= 0) h.dmCombo.splice(h.dmCombo.indexOf(q), 1);
+      dmComboSync(h);
+      if(!PREVIEW) await sleep(170);
     }
   }
-  if(x.dmCombo){ (h.dmCombo = h.dmCombo || []).push(s.dmg); h.status.dmcombo = h.dmCombo.length; updateUnit(h); }
 }
 function dmHeroHit(h, e, b0){                                             // Gegner trifft einen Helden (nach dem Treffer)
   if(h.dead) return;
@@ -226,7 +252,7 @@ function dmDescPost(c, s, d, L){
   if(x.dmHitBack) L.push(`${x.dmHitBack > 1 ? `For ${v('dmHitBack')} turns` : 'Until your next turn'}: whenever an enemy hits your Block, deal the blocked damage back to it.`);
   if(x.dmVulnAll) L.push('Every hit applies 1 Vulnerable.');
   else if(x.dmVulnFirst) L.push('The first hit applies 1 Vulnerable.');
-  if(x.dmCombo) L.push('Repeats after every other card you play this turn.');
+  if(x.dmCombo) L.push(`Repeats whenever an ally plays a card this turn (max ${v('dmCombo')}).`);
   if(x.dmDelayDmg) L.push(`Next turn: deal ${v('dmDelayDmg')} damage ${x.dmDelayHits} times.`);
   if(x.dmRehab) L.push(`For 10 rounds: your attacks deal +${v('dmRehab')} damage per hit.`);
   if(x.dmFallback){ L.push('Until the end of the fight: your attacks hit 1 additional time.'); L.push(cnd(!!(CND_CTX && CND_CTX.h && CND_CTX.h.status && CND_CTX.h.status.dmrehab), 'If Rehab is active: end it – every hit also applies 1 Poison.')); }
