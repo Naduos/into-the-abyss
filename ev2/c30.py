@@ -1,7 +1,7 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'jackpot.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js', 'smilpause.js', 'hswstatic.js', 'tune.js'] if _os.path.exists(_D + f)]
+_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'jackpot.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js', 'smilpause.js', 'hswstatic.js', 'tune.js', 'radiusrule.js'] if _os.path.exists(_D + f)]
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
@@ -167,9 +167,12 @@ R("""    sortCards(h.deck).forEach(c => {
       const el = makeCard(c); w.appendChild(el);
       if(ev.type === 'forge' && dec){""")
 R("""SVG[d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}""", """SVG[d.iconFor ? d.iconFor(u) : d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}""")
-# 30.11. abends: Drunk Master – Focus crittet auch bei Area-Karten, wenn nur ein Gegner getroffen wird (Hangover Breakfast)
+# 03.12. (Nutzerkorrektur): Drunk Master – Focus (Offensive) crittet auf Area-Karten IMMER (Area trifft immer dieselben Ziele); Text sagt es
 R("""      soloCrit = optHas('solo') && !!pre && pre.length > 0 && pre.every(x => x === pre[0]);""",
-  """      soloCrit = optHas('solo') && ((!!pre && pre.length > 0 && pre.every(x => x === pre[0])) || (s.aoe && alive().length === 1));""")
+  """      soloCrit = optHas('solo') && (!!s.aoe || (!!pre && pre.length > 0 && pre.every(x => x === pre[0])));""")
+R("""      if(soloCrit) floatText(pre[0], 'Focus!', 'crit-f');""", """      if(soloCrit) floatText(pre ? pre[0] : h, 'Focus!', 'crit-f');""")
+s = s.replace("If all hits land on the same enemy, every hit Crits.", "If all hits land on the same enemy, every hit Crits. Area cards always do.")
+s = s.replace("<b>Focus</b> – if all hits land on the same enemy, every hit Crits.", "<b>Focus</b> – if all hits land on the same enemy, every hit Crits (Area cards always do).")
 # 30.11. abends: Bosse – Phasenwechsel mit Animation; Phasen-Cleanse nicht direkt nach einem Cleanse
 R("""    e.phase++; try { if(!PREVIEW) AUDIO.sfx('roar'); } catch(e){}""", """    e.phase++;                                                          // Klang kommt vom Kettenbruch (chainbrk)
     try { await c3BossPhaseFx(e); } catch(x){}""")
