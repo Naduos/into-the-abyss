@@ -7,7 +7,7 @@ async def main():
         pg = await b.new_page(viewport={'width':1280,'height':720})
         await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
         await pg.evaluate("""(async()=>{ hideTitle(); OPT.speed=20;
-          dispatch({t:'start', seed:21, roles:{brawler:'host',knight:'host'}, party:['brawler','knight'], mode:'solo'});
+          dispatch({t:'start', seed:21, roles:{brawler:'host',knight:'host'}, party:['brawler','knight'], specs:Object.fromEntries(['brawler','knight'].map(id=>[id,SPECS[id][0].id])), mode:'solo'});
           await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'brawler', spec:'knockout'}); dispatch({t:'spec', h:'knight', spec:'templar'}); })()""")
         await pg.wait_for_timeout(800)
         await pg.evaluate("dispatch({t:'formation', h:'brawler', order:['knight','brawler']}); dispatch({t:'fready', h:'brawler'}); dispatch({t:'fready', h:'knight'});")

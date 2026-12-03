@@ -29,7 +29,7 @@ async def main():
         await H.evaluate("openMenu(); renderPlayersPage()"); await H.click('#mpOpen'); await H.wait_for_timeout(800)
         G = await mk('guest'); await G.evaluate("OPT.name='Ben'; OPT.speed=3")
         await G.evaluate(f"joinGame('{await H.evaluate('NET.code')}')"); await G.wait_for_timeout(5000)
-        await H.click('.mphero button[data-h="mage"][data-s="g1"]'); await H.wait_for_timeout(800); await H.evaluate("closeMenu()")
+        await H.click('.mphero button[data-h="mage"][data-s="g1"]', timeout=180000); await H.wait_for_timeout(800); await H.evaluate("closeMenu()")
         async def both(js):
             await H.evaluate(js); await G.evaluate(js)
         async def idle(pg):

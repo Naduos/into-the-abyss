@@ -23,7 +23,7 @@ const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts:'dan
   for(const [t, biome] of types.filter(([t]) => !ONLY || ONLY.includes(t))){
     for(let k = 0; k < MAXK; k++){
       dom.window.close(); await mkDom();
-      w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${11 + k}, roles:{knight:'host', mage:'host', assassin:'host'}, party:['knight','mage','assassin'], mode:'solo'})`); await idle();
+      w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${11 + k}, roles:{knight:'host', mage:'host', assassin:'host'}, party:['knight','mage','assassin'], specs:Object.fromEntries(['knight','mage','assassin'].map(id=>[id,SPECS[id][0].id])), mode:'solo'})`); await idle();
       let steps = 0;
       while(steps < 400){ if(w.eval(`S.phase === 'hero' && S.room >= 1`)) break; const a = w.eval('JSON.stringify(botStep(0))'); if(a === 'null') break; w.eval(`botApply(${a})`); steps++; await idle(); w.eval('botDigest()'); }
       w.eval(`(()=>{ alive().forEach(e => { e.hp = 0; }); try { checkDead && checkDead(); } catch(e){} })()`);

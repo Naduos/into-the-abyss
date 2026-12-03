@@ -3,7 +3,7 @@ from playwright.async_api import async_playwright
 # Kampf mit gegebenen Helden/Specs starten und Screenshot machen
 async def shot(pg, party, specs, out):
     await pg.evaluate(f"""(async()=>{{ OPT.speed=50; hideTitle();
-      dispatch({{t:'start', seed:42, roles:Object.fromEntries({json.dumps(party)}.map(id=>[id,'host'])), party:{json.dumps(party)}, mode:'solo'}});
+      dispatch({{t:'start', seed:42, roles:Object.fromEntries({json.dumps(party)}.map(id=>[id,'host'])), party:{json.dumps(party)}, specs:Object.fromEntries({json.dumps(party)}.map(id=>[id,SPECS[id][0].id])), mode:'solo'}});
       await new Promise(r=>setTimeout(r,300));
       for(const [h,s] of Object.entries({json.dumps(specs)})) dispatch({{t:'spec', h, spec:s}});
     }})()""")

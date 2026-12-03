@@ -22,7 +22,7 @@ async def main():
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500)
         await pg.add_script_tag(content=BOT)
-        start = "s => { hideTitle && hideTitle(); OPT.speed = 20; dispatch({t:'start', seed:s, roles:{brawler:'host', mage:'host'}, party:['brawler','mage'], mode:'solo'}); }"
+        start = "s => { hideTitle && hideTitle(); OPT.speed = 20; dispatch({t:'start', seed:s, roles:{brawler:'host', mage:'host'}, party:['brawler','mage'], specs:Object.fromEntries(['brawler','mage'].map(id=>[id,SPECS[id][0].id])), mode:'solo'}); }"
         # Lauf 1: bis zur Karte, dann Haunt-Event-Kampf und dort sterben
         await pg.evaluate(start, 21)
         ok1 = await until(pg, "S.phase === 'map'")

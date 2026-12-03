@@ -7,6 +7,8 @@ def _cut(start_pat, end_pat, keep_end=True):
 _cut("knight:`<svg width=\"140\" height=\"172\" viewBox=\"0 0 140 172\">", "slime:`", False)
 # Assassinen-Grundmodell (grüne Kapuze): SVG.assassin kommt aus der ersten Subklasse
 _cut("assassin:`<svg width=\"124\" height=\"164\" viewBox=\"0 0 124 164\">", "dagger2:`", False)
+# 03.12.: altes Thornwarden-Modell (weisser Ritter, Kreuzschild, weisser Federbusch): ersetzt durch pal/art.js (SPEC_ART.templar), Quelltext hier entfernen
+_cut("templar:`<svg width=\"150\" height=\"176\" viewBox=\"-6 -4 150 176\">", "barbarian:`<svg", False)
 # Alte Magierinnen (Pyro/Frost/Sturm): Vorlage und die drei Modelle
 _cut("/* Magierin – eine Vorlage, je Spezialisierung andere Farben und Effekte */\nconst sorceress", "</svg>`;\n", True)
 _cut("/* ===== Magier ===== */\nfire:sorceress(", "/* ===== Assassine ===== */", False)

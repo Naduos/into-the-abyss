@@ -17,7 +17,7 @@ SC_ALL = [
 SC = [x for x in SC_ALL if not os.environ.get('ONLY') or x['name'] in os.environ['ONLY'].split(',')]
 async def run(pg, sc):
     await pg.evaluate("""sc => { window.__sub = []; window.__off = !!sc.offline; hideTitle && hideTitle(); OPT.speed = 20;
-      dispatch({t:'start', seed:sc.seed, roles:Object.fromEntries(sc.party.map(id => [id, 'host'])), party:sc.party, mode:'solo'}); }""", sc)
+      dispatch({t:'start', seed:sc.seed, roles:Object.fromEntries(sc.party.map(id => [id, 'host'])), party:sc.party, specs:Object.fromEntries(sc.party.map(id=>[id,SPECS[id][0].id])), mode:'solo'}); }""", sc)
     for step in range(4000):
         st = json.loads(await pg.evaluate("JSON.stringify({p:S.phase, r:S.room||0, b:busy(), o:S.mapOpts||[], sub:__sub.length})"))
         if os.environ.get('DBG') : print(step, st)

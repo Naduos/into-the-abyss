@@ -50,7 +50,8 @@ async def main():
     await pg.add_init_script("window.__errs=[]; window.__errN=0; addEventListener('error', e => { window.__errs.push(String(e.message)); window.__errN++; }); addEventListener('unhandledrejection', e => { window.__errs.push('rej ' + String(e.reason && e.reason.message || e.reason)); window.__errN++; });")
     await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
     party = [CLS] if CLS != 'knight' else ['knight']
-    await pg.evaluate(f"OPT.speed=5; dispatch({{t:'start', seed:9, roles:{{{CLS}:'host', ranger:'host'}}, party:['{CLS}'{'' if CLS=='ranger' else ",'ranger'"}], mode:'solo'}})")
+    _P = [CLS] if CLS == 'ranger' else [CLS, 'ranger']
+    await pg.evaluate(f"OPT.speed=5; dispatch({{t:'start', seed:9, roles:{{{CLS}:'host', ranger:'host'}}, party:{_P}, specs:Object.fromEntries({_P}.map(id=>[id,SPECS[id][0].id])), mode:'solo'}})")
     for k in range(150):
       if await pg.evaluate("S.phase==='hero' && !busy()"): break
       await pg.evaluate(r40.STEP); await pg.wait_for_timeout(120)

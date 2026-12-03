@@ -13,7 +13,7 @@ setTimeout(async () => {
   w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){};');
   const lines = [];
   const party = partyS.split(',');
-  w.eval(`dispatch({t:'start', seed:${+seedS}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, mode:'solo'})`);
+  w.eval(`dispatch({t:'start', seed:${+seedS}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map(id=>[id,SPECS[id][0].id])), mode:'solo'})`);
   const idle = async () => { for(let i = 0; i < 20000; i++){ if(!w.eval('busy()')) return; await new Promise(r => setTimeout(r, 0)); } throw new Error('queue stuck'); };
   await idle();
   lines.push('0 start ' + w.eval('botDigest()'));

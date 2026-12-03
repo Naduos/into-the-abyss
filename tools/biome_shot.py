@@ -8,7 +8,7 @@ async def main():
         pg.on('console', lambda m: print('CONSOLE', m.text[:300]) if m.type=='error' else None)
         await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1500)
         await pg.evaluate("""(async()=>{ hideTitle();
-          dispatch({t:'start', seed:%s, roles:{knight:'host',brawler:'host',mage:'host'}, party:['knight','brawler','mage'], mode:'solo'});
+          dispatch({t:'start', seed:%s, roles:{knight:'host',brawler:'host',mage:'host'}, party:['knight','brawler','mage'], specs:Object.fromEntries(['knight','brawler','mage'].map(id=>[id,SPECS[id][0].id])), mode:'solo'});
           await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'knight', spec:'templar'}); dispatch({t:'spec', h:'brawler', spec:'knockout'}); dispatch({t:'spec', h:'mage', spec:'elemental'}); })()""" % sys.argv[1])
         await pg.wait_for_timeout(1500)
         await pg.evaluate("dispatch({t:'formation', h:'knight', order:['knight','brawler','mage']}); dispatch({t:'fready', h:'knight'}); dispatch({t:'fready', h:'brawler'}); dispatch({t:'fready', h:'mage'});")

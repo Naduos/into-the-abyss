@@ -7,7 +7,7 @@ async def main():
         pg.on('pageerror', lambda e: print('PAGEERR', e))
         await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
         await pg.evaluate("""(async()=>{ OPT.speed=50; hideTitle();
-          dispatch({t:'start', seed:42, roles:{brawler:'host'}, party:['brawler'], mode:'solo'});
+          dispatch({t:'start', seed:42, roles:{brawler:'host'}, party:['brawler'], specs:Object.fromEntries(['brawler'].map(id=>[id,SPECS[id][0].id])), mode:'solo'});
           await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'brawler', spec:'knockout'}); })()""")
         await pg.wait_for_timeout(3500)
         await pg.evaluate("document.querySelectorAll('#overlay,#specScreen,#banner,#formScreen').forEach(e=>e.classList.remove('show'))")

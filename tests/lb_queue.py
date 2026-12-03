@@ -26,7 +26,7 @@ async def main():
         await pg.goto('file://' + GAME); await pg.wait_for_timeout(1200)
         await pg.evaluate("localStorage.removeItem('abyss-lb-queue'); localStorage.setItem('abyss-lb-name', 'Nadu'); LB.queue = []")
         async def fake_run(seed, rs, die=True):
-            await pg.evaluate("""([seed, rs]) => { hideTitle(); OPT.speed = 20; dispatch({t:'start', seed, roles:{brawler:'host'}, party:['brawler'], mode:'solo'});
+            await pg.evaluate("""([seed, rs]) => { hideTitle(); OPT.speed = 20; dispatch({t:'start', seed, roles:{brawler:'host'}, party:['brawler'], specs:Object.fromEntries(['brawler'].map(id=>[id,SPECS[id][0].id])), mode:'solo'});
                 dispatch({t:'spec', h:'brawler', spec:SPECS.brawler[0].id}); Object.assign(S.rs, rs); S.room = rs.room; }""", [seed, rs])
             if die: await pg.evaluate("heroList().forEach(h => { h.hp = 0; h.dead = true; }); defeat()")
         # 1) offline: Run mit Event-Kampf (Raum 2 in ol UND fl) -> Schlange, Fehler im Log

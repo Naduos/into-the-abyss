@@ -7,7 +7,7 @@ async def main():
         pg.on('pageerror', lambda e: print('PAGEERR', e))
         await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
         await pg.evaluate("""(async()=>{ hideTitle(); OPT.speed=20;
-          dispatch({t:'start', seed:3, roles:{knight:'host',mage:'host'}, party:['knight','mage'], mode:'solo'});
+          dispatch({t:'start', seed:3, roles:{knight:'host',mage:'host'}, party:['knight','mage'], specs:Object.fromEntries(['knight','mage'].map(id=>[id,SPECS[id][0].id])), mode:'solo'});
           await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'knight', spec:'templar'}); dispatch({t:'spec', h:'mage', spec:'elemental'}); })()""")
         await pg.wait_for_timeout(800)
         await pg.evaluate("dispatch({t:'formation', h:'knight', order:['knight','mage']}); dispatch({t:'fready', h:'knight'}); dispatch({t:'fready', h:'mage'});")
