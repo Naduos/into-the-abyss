@@ -5,6 +5,7 @@ _files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
+_js += '\n' + open(_D + 'easystart.js').read()   # Leichterer Einstieg: Kampf 1 -30 %, Kampf 2 -15 % (03.12.)
 _js += '\n' + open(_D + 'rune_fx.js').read()   # Rift: Runen-Animationen (Rune einsetzen, Gem-Auswurf), 03.12.
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -451,6 +452,11 @@ R("""  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV));
 """  const MVk = e.key === 'boss' ? 1.15 : 1;                            // Malgrath, the Hollow King: +15 % Schaden und Block
   if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV * MVk));
   if(it.block) it.block = Math.max(1, Math.round(it.block * e.mult * MV * MVk));""")
+R("""  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV * MVk));""", """  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV * MVk * easyF()));""")
+R("""* mult * ENEMY_HP_MULT * partyHpMult()));
+  return {id:'e' + uid++""", """* mult * ENEMY_HP_MULT * partyHpMult() * easyF()));
+  return {id:'e' + uid++""")
+R("""const v = min === Infinity ? 0 : Math.max(1, Math.round(min * e.mult));""", """const v = min === Infinity ? 0 : Math.max(1, Math.round(min * e.mult * easyF()));""")
 # Mehrtreffer: stirbt das Ziel, gehen die restlichen Treffer auf den nächsten Gegner (dahinter, sonst davor)
 R("""            : pre ? (pre[k] && !pre[k].dead ? pre[k] : pick(AL)) : (enemyTarget && !enemyTarget.dead ? enemyTarget : pick(AL));""",
 """            : pre ? (pre[k] && !pre[k].dead ? pre[k] : c3NextTgt(pre[k], AL)) : (enemyTarget && !enemyTarget.dead ? enemyTarget : (enemyTarget = c3NextTgt(enemyTarget, AL)));""")
