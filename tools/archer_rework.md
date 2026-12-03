@@ -67,7 +67,7 @@ Subklasse: **alle Archer** (Deadeye, Stormweaver, Rift Architect), `char:'ranger
 > The Deadeye's Crit cards Crit against enemies with 20 or more Marks. His Cover shots and Traps with Crit follow the same rule.
 > (Momentum-Zeile für alle Ranger bleibt unverändert.)
 
-Code: Bedingung in der Crit-Zeile (`h.spec === 'deadeye' ? mark >= 20`) bleibt, `critBuff` (alter Sniper's Nest) fällt für den Deadeye weg. Neue Ausnahmen gibt es nur gezielt: **Lock On** (nächste Crit-Karte), **Rooftop Perch** (Cover-Schüsse bis zum nächsten Zug). Ein dauerhaftes „crittet immer“ gibt es nicht mehr. `SPEC_PASSIVE_ICON.deadeye = 'markIcon'` bleibt.
+Code: Bedingung in der Crit-Zeile (`h.spec === 'deadeye' ? mark >= 20`) bleibt, `critBuff` (alter Sniper's Nest) fällt für den Deadeye weg. Neue Ausnahmen gibt es nur gezielt: **Lock On** (nächste Crit-Karte), **Rooftop Perch** gibt nur noch +50 % Schaden auf Cover-Schüsse, kein Crit [Nutzer 03.12.]. Ein dauerhaftes „crittet immer“ gibt es nicht mehr. `SPEC_PASSIVE_ICON.deadeye = 'markIcon'` bleibt.
 
 **Mark (geändert, gilt für alle Helden):**
 - +1 % Schaden pro Mark auf jeden Treffer, höchstens +30 % (`MARK_CAP = 30` gibt es schon).
@@ -180,11 +180,11 @@ Spalte „Build“: J = Jäger (Mark/Crit/Detonate/Momentum/Trap), C = Cover, U 
 | Key | Name | Build | Typ / Kosten / Ziel | Text (EN) | Upgrade | Foil | Gems | Bild | Balance |
 |---|---|---|---|---|---|---|---|---|---|
 | `de_markeddeath` | **Marked for Death** | J | Skill 2, ALL enemies | Apply 15 Mark to ALL enemies. Gain 1 Momentum. | Costs 1 | Standard (23 Mark) | Ener, Inf | Totenkopf-Schablone über drei Silhouetten | Einzige reine Gruppen-Mark-Karte, Vorbereitung für Area/Detonate. |
-| `de_deadlyprec` | **Deadly Precision** | J | Attack 2, Enemy | Deal 10 damage. Crit.<br>`cnd` If it Crits: draw 2 cards. | 13 damage | Standard (Draw bleibt 2) | Val×2, HM×2, DE | Pfeil spaltet einen anderen Pfeil im Zentrum | 5/E, mit 20 Marks 24 + 2 Karten. |
+| `de_deadlyprec` | **Deadly Precision** | J | Attack 2, Enemy | Deal 15 damage. Crit.<br>`cnd` If it Crits: draw 2 cards. | 20 damage | Standard (Draw bleibt 2) | Val×2, HM×2, DE | Pfeil spaltet einen anderen Pfeil im Zentrum | 5/E, mit 20 Marks 24 + 2 Karten. |
 | `de_blastarrow` | **Blast Arrow** | J | Attack 2, Enemy | Deal 6 damage. Detonate 1. Then apply 10 Mark. | 9 damage, 15 Mark | Standard | Val×2, HM×2 | Explosion, aus der rote Splitter fliegen | Detonate-Schleife: zündet und lädt nach. |
 | `de_huntfocus` | **Hunter's Focus** | J | Power 2 | Until the end of the fight: At the start of your turn, apply 5 Mark to the enemy with the most Marks. | Costs 1 | apply 8 | – | Auge mit roter Iris und Konzentrationsringen | Hebt den Abbau von 5 genau auf. Stapelt +5 je Kopie. |
 | `de_snarefield` | **Snare Field** | J | Skill 2, ALL enemies | Set a Trap on ALL enemies. When triggered: the enemy gets 15 Mark and you gain 1 Momentum. | Costs 1 | Standard (23 Mark, 2 Momentum) | Ener, Inf | Wiese voller kleiner Fußschlingen | Marks erst beim Angriff, dafür vor dem Cover-Schuss (Crit). |
-| `de_rooftop` | **Rooftop Perch** | C | Block 2, Self only | Gain 9 Block. Until your next turn, your Cover shots always Crit. | 12 Block | Standard (14 / FU 18 Block) | Prot | Silhouette auf Dachkante vor großem Mond | Block 4,5/E ▽, dafür Crit-Garantie für Cover ohne Marks. |
+| `de_rooftop` | **Rooftop Perch** | C | Block 2, Self only | Gain 9 Block. Until your next turn, your Cover shots deal 50% more damage. | 12 Block | Standard (14 / FU 18 Block) | Prot | Silhouette auf Dachkante vor großem Mond | Block 4,5/E ▽, dafür +50 % auf Cover-Schüsse [Nutzer 03.12.]. |
 | `de_crossfire` | **Crossfire** | C | Power 2 | Until the end of the fight: Your Cover shots apply 8 Mark before they hit. | Costs 1 | apply 12 | – | Zwei rote Fadenkreuze schneiden sich | Treibt Angreifer über 20 Marks → Crit. Stapelt +8 je Kopie. |
 | `de_suppress` | **Suppressing Fire** | C | Attack 2, Area | Area Attack. Deal 4 damage. Apply 1 Weak to ALL enemies. ALL heroes gain 2 Cover. | 5 damage, 3 Cover | Standard | Val, HM, Light | Kugelfächer über einer Mauerkante | Area 2/E ⚠ leicht über Rare-Median (1,7), dazu Weak + Cover. |
 | `de_huntrhythm` | **Hunter's Rhythm** | U/J | Power 2 | Until the end of the fight: Your first Crit each turn gives you 1 Energy. | Costs 1 | Also: draw 1 card | – | Herzschlaglinie in Form eines Pfeils | ≈ alte Predator's Patience (war Epic). Cover-Schüsse zählen nicht. Stapelt +1 Energie je Kopie. |
@@ -211,13 +211,13 @@ Spalte „Build“: J = Jäger (Mark/Crit/Detonate/Momentum/Trap), C = Cover, U 
 
 | Key | Name | Build | Typ / Kosten / Ziel | Text (EN) | Upgrade | Foil | Gems | Bild | Balance |
 |---|---|---|---|---|---|---|---|---|---|
-| `de_headshot` | **Headshot** | J | Attack 4, Enemy | Deal 24 damage. Crit.<br>`cnd` If the target has 30+ Marks: the Crit deals triple damage. | 30 damage | Standard (36 / FU 45), Schwelle 30 bleibt | Val×2, HM×2, DE | Pfeil durch ein Helmvisier, rotes Fadenkreuz | 20 Marks: 62, 30+ Marks: 94 ⚠ höchster Einzelschlag, aber unter altem One Shot (~150). Belohnt Marks über 30. |
-| `de_granddet` | **Grand Detonation** | J | Attack 4, Area | Area Attack. Deal 8 damage. Detonate 1 on ALL enemies.<br>Vanish | 12 damage | Standard | Val, HM, Light | Kettenexplosion entlang der Gegnerreihe | 3 Gegner mit je 20 Marks ≈ 100 gesamt ⚠. |
-| `de_verdict` | **Watcher's Verdict** | C | Attack 4, Enemy | Deal 16 damage. Crit. Remove all Cover from ALL heroes: +1 damage per Cover removed (max +24).<br>Vanish | 20 damage | Standard (24 dmg), max bleibt 24 | Val×2, HM×2, DE | Goldenes Auge auf dunkelblauem Grund | Abwehr gegen Burst: max 40, Crit ≈ 104 ⚠. |
+| `de_headshot` | **Headshot** | J | Attack 4, Enemy | Deal 25 damage. Crit.<br>`cnd` If the target has 30+ Marks: the Crit deals triple damage. | 30 damage | Standard (36 / FU 45), Schwelle 30 bleibt | Val×2, HM×2, DE | Pfeil durch ein Helmvisier, rotes Fadenkreuz | 20 Marks: 62, 30+ Marks: 94 ⚠ höchster Einzelschlag, aber unter altem One Shot (~150). Belohnt Marks über 30. |
+| `de_granddet` | **Grand Detonation** | J | Attack 4, Area | Area Attack. Deal 8 damage. Detonate 2 on ALL enemies.<br>Vanish | 12 damage | Standard | Val, HM, Light | Kettenexplosion entlang der Gegnerreihe | 3 Gegner mit je 20 Marks ≈ 100 gesamt ⚠. |
+| `de_verdict` | **Watcher's Verdict** | C | Attack 4, Enemy | Deal 16 damage. Crit. Remove all Cover from ALL heroes: +1 damage per Cover removed (max +250).<br>Vanish | 20 damage | Standard (24 dmg), max bleibt 250 | Val×2, HM×2, DE | Goldenes Auge auf dunkelblauem Grund | Abwehr gegen Burst: max 40, Crit ≈ 104 ⚠. |
 | `de_eternalvigil` | **Eternal Vigil** | C | Power 3 | Until the end of the fight: Each Cover fires 2 times instead of once. | Costs 2 | fires 3 times | – | Auge im Fadenkreuz mit Sonnenstrahlen | Hebt das Limit auf 2 (2. Kopie oder Foil: 3, nie mehr). ⚠ gegen viele Angreifer. |
 | `de_overdrive` | **Overdrive** | J/U | Skill 1, Self only | Set your Momentum to 10. Draw 2 cards.<br>Vanish | Costs 0 | Draw 3 cards | Know | Glühender Pfeil auf gespanntem Bogen, Funkenregen | Mit Finishing Shot: +20, Crit 48 ⚠. |
 | `de_endlesshunt` | **Endless Hunt** | J | Power 3 | Until the end of the fight: Marks no longer fade. Whenever a Marked enemy dies, its Marks move to a random enemy and you draw 1 card. | Costs 2 | draw 2 cards | – | Wolfsfährte, die im Kreis läuft | Hebt den Abbau auf. Zahlenteil (Draw) stapelt +1 je Kopie. |
-| `de_killground` | **Killing Ground** | J | Power 3 | Until the end of the fight: At the start of your turn, set a Trap on the enemy with the most Marks. When triggered: 8 damage – Crit if it has 20+ Marks. | Costs 2 | 12 damage | – | Lichtung mit Fallen im Kreis, rotes Licht | Fallen-Motor. Liegt die Falle noch, wächst sie (+8, Trap-Stapelregel) ⚠. Stapelt +8 je Kopie. |
+| `de_killground` | **Killing Ground** | J | Power 3 | Until the end of the fight: At the start of your turn, set a Trap on the enemy with the most Marks. When triggered: 12 damage – Crit if it has 20+ Marks. | Costs 2 | 18 damage | – | Lichtung mit Fallen im Kreis, rotes Licht | Fallen-Motor. Liegt die Falle noch, wächst sie (+8, Trap-Stapelregel) ⚠. Stapelt +8 je Kopie. |
 | `de_nomansland` | **No Man's Land** | C | Skill 3, ALL | ALL heroes gain 8 Cover. Apply 20 Mark to ALL enemies.<br>Vanish | 10 Cover | Standard (12 Cover, 30 Mark) | Val, CG | Stacheldraht vor rot glühenden Augen | Ein Abwehrzug: alle Cover-Schüsse critten sofort. |
 
 ### C.5 Startdeck Deadeye (10, Format `ev2/c30/starters.js`)
@@ -331,6 +331,7 @@ Beide verlieren alle Karten (Stormweaver wird separat neu entworfen). Übergangs
 - Checkliste Subklasse (Nutzer erinnern): Kartenbilder, Startdeck, Passivtext, Hover-Keywords, Status + Glossar, Spec-Gems, Sim-Bot, Balance-Test sind betroffen. Avatar, Rollen, Buddy, Gift, Angriffs-/Todes-Animation bleiben.
 
 ## Entscheidungen Nutzer (03.12.)
+- 16:02: Rooftop Perch +50 % Cover-Schaden statt Crit. Deadeye bekommt als 2. Rolle **Support** (Rollenanzeige Klassenwahl). Deadly Precision 15, Headshot 25, Grand Detonation Detonate 2, Watcher's Verdict max +250, Killing Ground 12 Schaden. Cover-Auslösung braucht eine schnelle, cleane, coole Animation.
 - Mark: kein Höchststand (unendlich). Cover: keine Obergrenze. Spotter's Glass: 5 Mark (Upgrade 8). Überklasse heißt im Spiel **Archer** (statt Ranger), interne Keys bleiben.
 
 ## Offene Fragen (Rest)
