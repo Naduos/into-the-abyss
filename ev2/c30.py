@@ -5,6 +5,7 @@ _files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
+_js += '\n' + open(_D + 'rune_fx.js').read()   # Rift: Runen-Animationen (Rune einsetzen, Gem-Auswurf), 03.12.
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
