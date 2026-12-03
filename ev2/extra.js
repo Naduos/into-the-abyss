@@ -327,12 +327,16 @@ function evBiomeChange(k){
 }
 
 /* ---------------- Szenen ---------------- */
-EVBG2.oasis = () => { const R = evRand(311);
-  const palm = (x, y, s, f) => `<g transform="translate(${x} ${y}) scale(${f ? -s : s} ${s})"><path d="M0 0 Q-10 -90 10 -180" stroke="#3a2a1a" stroke-width="12" fill="none"/>${[[-70, -150], [-40, -200], [30, -210], [80, -160], [60, -130], [-60, -120]].map(([dx, dy]) => `<path d="M10 -180 Q${(dx / 2 + 10)} ${dy - 30} ${dx + 10} ${dy}" stroke="#1a3a1a" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+EVBG2.oasis = () => { const R = evRand(311); let oaStars = ''; for(let i = 0; i < 26; i++) oaStars += `<circle cx="${(R() * 1280).toFixed(0)}" cy="${(R() * 170 + 8).toFixed(0)}" r="${(R() * 1.2 + .5).toFixed(1)}" fill="#fff4dc" opacity="${(.25 + R() * .45).toFixed(2)}"/>`;
+  const palm = (x, y, s, f, m) => `<g transform="translate(${x} ${y}) scale(${f ? -s : s} ${m ? -s : s})"><path d="M0 0 Q-10 -90 10 -180" stroke="#3a2a1a" stroke-width="12" fill="none"/>${[[-70, -150], [-40, -200], [30, -210], [80, -160], [60, -130], [-60, -120]].map(([dx, dy]) => `<path d="M10 -180 Q${(dx / 2 + 10)} ${dy - 30} ${dx + 10} ${dy}" stroke="#1a3a1a" stroke-width="10" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
   return ev2Svg(`<linearGradient id="oaSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a1a4a"/><stop offset=".55" stop-color="#e86a3a"/><stop offset="1" stop-color="#ffc86a"/></linearGradient>
    <linearGradient id="oaWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffb86a"/><stop offset="1" stop-color="#2a4a6a"/></linearGradient>`,
-  `<rect width="1280" height="720" fill="url(#oaSky)"/><circle cx="640" cy="430" r="90" fill="#ffe08a"/><circle cx="640" cy="430" r="160" fill="#ffd06a" opacity=".25"/>
-   <path d="M0 470 Q300 430 640 460 Q980 430 1280 470 V720 H0Z" fill="#c8843a"/><ellipse cx="640" cy="560" rx="420" ry="60" fill="url(#oaWater)"/><path d="M380 560 H900" stroke="#ffe8a8" stroke-width="3" opacity=".5"/>
+  `<rect width="1280" height="720" fill="url(#oaSky)"/>${oaStars}<circle cx="640" cy="430" r="90" fill="#ffe08a"/><circle cx="640" cy="430" r="160" fill="#ffd06a" opacity=".25"/>
+   <path d="M0 452 Q180 400 360 438 Q520 410 640 446 Q800 404 980 436 Q1140 408 1280 448 V720 H0Z" fill="#8a4a5a" stroke="#2a1420" stroke-width="3" opacity=".85"/>
+   <path d="M0 470 Q300 430 640 460 Q980 430 1280 470 V720 H0Z" fill="#c8843a" stroke="#3a1e10" stroke-width="3"/><ellipse cx="640" cy="560" rx="420" ry="60" fill="url(#oaWater)" stroke="#1a2236" stroke-width="4"/>
+   ${palm(330, 512, .3)}${palm(950, 510, .26, 1)}<g opacity=".35">${palm(330, 512, .3, 0, 1)}${palm(950, 510, .26, 1, 1)}</g>
+   <ellipse cx="640" cy="538" rx="70" ry="7" fill="#ffe08a" opacity=".5"/><path d="M580 554 H700 M596 568 H684 M612 581 H668 M626 593 H654" stroke="#ffe8a8" stroke-width="3" stroke-linecap="round" opacity=".45"/>
+   <path d="M380 560 H500 M780 560 H900" stroke="#ffe8a8" stroke-width="2" opacity=".3"/>
    <path d="M0 620 Q320 590 640 640 Q960 590 1280 620 V720 H0Z" fill="#a8642a"/>
    ${palm(90, 640, 1.1)}${palm(190, 600, .8, 1)}${palm(1040, 610, .85, 1)}${palm(1250, 650, 1.15, 1)}
    <path d="M1110 640 L1160 540 L1210 640Z" fill="#c8a870" stroke="#5a3a1a" stroke-width="3"/><circle cx="1160" cy="532" r="9" fill="#ffd23a"/><circle cx="1160" cy="532" r="30" fill="#ffd23a" opacity=".25" class="shx-lglow"/>
