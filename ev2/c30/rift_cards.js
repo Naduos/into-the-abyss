@@ -22,13 +22,13 @@ const RFL = {
   rfVector:() => 'Gain 1 Momentum for every card type you played this turn.',
   rfPush:() => 'Push.',
   rfWorm:() => 'Give a card in your hand to another hero. It costs 0 and has Vanish.',
-  rfChalk:(s, x) => x.rfChoose ? 'Choose a card in your hand without a Rune. Until the end of the fight, it has 1 of 2 Runes of your choice.' : 'Choose a card in your hand without a Rune. Until the end of the fight, it has a random Rune.',
+  rfChalk:(s, x) => x.rfChoose ? 'A card in your hand without a Rune gets 1 of 2 Runes of your choice this fight.' : 'A card in your hand without a Rune gets a random Rune this fight.',
   rfForge:(s, x, b, V) => x.rfForgeN > 1 ? `Forge a Rune ${x.rfForgeN} times: choose 1 of ${V('rfForge')} each time.` : `Forge a Rune: choose 1 of ${V('rfForge')}.`,
   rfWeak:(s, x, b, V) => `Apply ${V('rfWeak')} Weak.`,
   rfMark:(s, x, b, V) => `Apply ${V('rfMark')} Mark.`,
   /* bedingt */
   rfDraw:(s, x, b, V) => cnd(cndOn('rfRune'), `If this card has a Rune: draw ${V('rfDraw')} ${pl(x.rfDraw, 'card')}.`),
-  rfRuneHit:(s, x) => cnd(cndOn('rfRune'), `If this card has a Rune: hits ${(s.hits || 1) + x.rfRuneHit} times.`),
+  rfRuneHit:(s, x) => cnd(cndOn('rfRune'), `If this card has a Rune: hits ${(s.hits || 1) + (CND_CTX && CND_CTX.c && CND_CTX.c.rune ? 0 : x.rfRuneHit)} times.`),
   rfPSdraw:(s, x, b, V) => cnd(cndOn('rfMom', 3), `If you have 3 or more Momentum: draw ${V('rfPSdraw')} ${pl(x.rfPSdraw, 'card')}.`),
   rfShard:(s, x, b, V) => cnd(cndOn('rfMom', 3), `Spend 3 Momentum: ALL heroes gain ${V('rfShard')} Block.`),
   rfSing:(s, x, b, V) => cnd(cndOn('rfMom', 1), `Spend all Momentum: +${V('rfSing')} damage per Momentum.`),
@@ -120,17 +120,17 @@ c3Add(D, 'ranger', 'rift');
 for(const k in D) if(D[k].rfFoil) { /* Foil-Hilfsfelder stehen am Kartenobjekt */ }
 
 /* ---------- Handler ---------- */
+const rfMakesBase = c => { try { const x = stats({...c, gems:[]}).ax || {}; return !!(x.rfForge || x.rfChalk || x.rfWorm); } catch(e){ return true; } };   // Karte erzeugt selbst Runen (ohne Rune-Gem)
 const rfMakes = c => { try { return rfDesc(c).makesRune || !!(CARDS[c.key].ax && CARDS[c.key].ax.rfWorm); } catch(e){ return true; } };
 const rfCanGive = (c, w) => c !== w && !c.wormFrom && CARDS[c.key] && !CARDS[c.key].unplayable && !rfMakes(c);
-const rfChalkEl = (h, w) => h.hand.filter(y => y !== w && !y.rune && rfHasSlot(y) && !y.wormFrom && RUNE_ORDER.some(k => !rfFits(y, k)));
-const rfChalkOpts = (h, y, n) => { const R = rfRand(((h.rfSeed || 1) ^ Math.imul(y.id + 7, 0x9E3779B1) ^ (S.round * 977)) >>> 0), L = RUNE_ORDER.filter(k => !rfFits(y, k));
+const rfChalkEl = (h, w) => h.hand.filter(y => y !== w && !y.rune && rfHasSlot(y) && !y.wormFrom && RUNE_ORDER.some(k => !rfFits(y, k) && (rfEpicOk() || RUNE_TYPES[k].rarity !== 'epic')));
+const rfChalkOpts = (h, y, n) => { const R = rfRand(((h.rfSeed || 1) ^ Math.imul(y.id + 7, 0x9E3779B1) ^ (S.round * 977)) >>> 0), L = RUNE_ORDER.filter(k => !rfFits(y, k) && (rfEpicOk() || RUNE_TYPES[k].rarity !== 'epic'));
   for(let i = L.length - 1; i > 0; i--){ const j = Math.floor(R() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L.slice(0, n); };
 function rfCleanse1(u){ for(const [k] of HERO_DEBUFFS){ if(u.status[k]){ delete u.status[k]; break; } } if(!PREVIEW) updateUnit(u); }
 C3H.raphase = {delayed(h, f){ if(h && !h.dead) gainBlock(h, f.n, true); }};
 const RFH = {
   pre0(h, c, s, d, target, recipient){
     const x = s.ax;
-    if(x.rfRuneHit && c.rune) s.hits += x.rfRuneHit;
     if(x.rfInscribed) rfAddDmg(s, x.rfInscribed * h.hand.filter(y => y !== c && y.rune).length);
     if(x.rfHeart) rfAddDmg(s, x.rfHeart * rfDiffRunes(h));
   },
@@ -218,5 +218,6 @@ function rfRuneChoice(h, opts, title, done){
 BUDDY_CLASS.rift = [{add:{blockAll:3}, label:'Crystal Lattice: ALL heroes gain 3 Block'}, {add:{allyDraw:1, block:3}, label:'Riftwalk: an ally draws 1, +3 Block'}];
 Object.assign(CARDS.giftrift, {dmg:4, momentum:1, ...RF({rfFewest:1}), c3txt:T, c3kw:[kwP, kwM]}); delete CARDS.giftrift.runeScale;
 CARDS.giftrift.c3 = true; CARDS.giftrift.char = 'ranger';
-Object.assign(globalThis, {rfMakes, rfCanGive, rfChalkEl, rfChalkOpts});
+{ const _cd = cardDesc; cardDesc = function(c){ const o = _cd.apply(this, arguments); try { if(c && c.key === 'ra_wormhole') return o.replace('>Any hero<', '>Other hero<'); } catch(e){} return o; }; }   // Wormhole gibt nur an andere Helden
+Object.assign(globalThis, {rfMakesBase, rfMakes, rfCanGive, rfChalkEl, rfChalkOpts});
 }

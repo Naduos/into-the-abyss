@@ -6,7 +6,11 @@
    Die Rune wird ganz am Ende von stats() angewendet (nach Upgrade, Foil, Edelsteinen), damit Edelsteine mitskalieren/mitgewandelt werden. */
 const rfRuneKey = g => g && g.type ? (RUNE_TYPES[g.type] || {}).key || null : null;
 const rfMigrateRune = r => { if(r && r.type && RUNE_LEGACY.includes(r.type)) r.type = RUNE_COMMON[RUNE_LEGACY.indexOf(r.type) % 3]; return r; };
-function rfMigrateRunes(){ try { for(const h of heroList()){ (h.gems || []).forEach(g => { if(g.rune) rfMigrateRune(g); }); (h.deck || []).forEach(c => { if(c.rune) rfMigrateRune(c.rune); }); } } catch(e){} }
+function rfMigrateRunes(){ try { for(const h of heroList()){ (h.gems || []).forEach(g => { if(g.rune) rfMigrateRune(g); });
+    (h.deck || []).forEach(c => { if(!c.rune) return; const old = c.rune.type, legacy = RUNE_LEGACY.includes(old); rfMigrateRune(c.rune);
+      if(!legacy || h.spec !== 'rift') return;                                                                  // alte Rune auf einer Karte: nur behalten, wenn die neue Rune dort wirkt, sonst eine passende Common-Rune, sonst zurueck in den Beutel
+      const free = {...c, rune:null}, ok = [c.rune.type, 'rn_still', 'rn_shelter', 'rn_focus'].find(k => !rfFits(free, k));
+      if(ok) c.rune.type = ok; else { h.gems.push(c.rune); c.rune = null; } }); } } catch(e){} }
 
 /* ---------- Slot ---------- */
 const rfHasSlot = c => { const d = c && CARDS[c.key]; return !!(d && !d.unplayable && d.type !== 'curse' && d.type !== 'status' && !c.tmp && !d.noRuneSlot); };
@@ -126,6 +130,7 @@ const RUNE_FX = {
     fits(D){
       if(D.power) return 'Not on Power cards';
       if(D.relay) return 'Already has Relay';
+      if(D.x.rfAnchor) return 'Nothing to relay';
       if(D.x.rfTurnOnly) return 'Nothing to relay';
       if(!rfRelayable(D)) return 'Nothing to relay';
       return '';
@@ -164,6 +169,7 @@ const RUNE_FX = {
   },
 };
 /* Zielwechsel beidseitig: Gem "nur Self" (Mercy Gate) gegen Runen, die das Ziel aendern; Shelter gegen Angriffs-Edelsteine */
+const RF_LINE = new Set(['rn_impact', 'rn_hinder', 'rn_valor']), RF_TEXT_MAX = 105;
 const RF_RETARGET = new Set(['rn_wide', 'rn_focus', 'rn_shelter', 'rn_mend']);
 function rfFits(c, key, extraGem){
   const rk = (RUNE_TYPES[key] || {}).key; if(!rk) return 'Unknown Rune';
@@ -175,6 +181,7 @@ function rfFits(c, key, extraGem){
   const probe = rfApplyTo(rfPlain(c2), c2, rk, D);
   if(rfSame(rfPlain(c2), probe)) return 'No effect on this card';
   if(RF_RETARGET.has(rk) && D.selfGem && probe.rfTgt) return 'Only on Self cards';
+  if(RF_LINE.has(rk)){ try { const t = cardDesc({...c2, rune:rfNewRune(key, true)}).replace(/<[^>]+>/g, ''); if(t.length > RF_TEXT_MAX) return 'No room on this card'; } catch(e){} }   // Runen mit eigener Textzeile nur, wenn der Text noch auf die Karte passt
   return '';
 }
 function rfApplyTo(s0, c, rk, D){ const s = {...s0, ax:s0.ax ? {...s0.ax} : s0.ax}; RUNE_FX[rk].apply(s, c, D || rfDesc(c)); return s; }
@@ -214,7 +221,7 @@ function rfViolet(html, base){
 }
 { const _cd = cardDesc; cardDesc = function(c){
     const out = _cd.apply(this, arguments);
-    try { if(c && c.rune && rfRuneKey(c.rune)){ const keep = CND_CTX; const base = _cd.call(this, {...c, rune:null}); CND_CTX = keep; return rfViolet(out, base); } } catch(e){ console.error(e); }
+    try { if(c && c.rune && rfRuneKey(c.rune)){ const keep = CND_CTX; const base = _cd.call(this, {...c, rune:null}); CND_CTX = keep; let v = rfViolet(out, base); if(rfRuneKey(c.rune) === 'rn_focus' && /random/.test(base) && !/random/.test(out) && !/rnv/.test(v)) v = v.replace(/damage/, 'damage <span class="rnv">to one target</span>'); return v; } } catch(e){ console.error(e); }
     return out; }; }
 
 /* ---------- Eignung beim Einsetzen (Edelstein-Fenster, Ziehen, Lagerfeuer) ---------- */
@@ -227,6 +234,7 @@ function rfRuneCheck(c, g){
 { const _cs = canSocket; canSocket = function(c, g){
     if(g && g.rune) return rfRuneCheck(c, g);
     const r = _cs.apply(this, arguments); if(r || !c || !g) return r;
+    try { if(g.type === 'runegem' && rfMakesBase(c)) return 'Already forges Runes'; } catch(e){}
     try {                                                                         // Gem gegen eine schon sitzende Rune pruefen (beidseitig)
       if(c.rune && !c.rune.temp){ const k = rfRuneKey(c.rune); if(k){ const why = rfFits({...c, rune:null}, k, g); if(why) return why; } }
       const t = GEM_TYPES[g.type] || {};
@@ -242,10 +250,12 @@ function rfClearTemp(){ for(const h of heroList()){ for(const c of [...(h.deck |
 
 /* ---------- Forge: 1 aus n, deterministisch (Wuerfel aus Seed, nie aus dem geteilten Zufallsstrom) ---------- */
 function rfRand(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const rfEpicOk = () => (S.biomeIdx || 0) > 0;
 function rfForgeOpts(h, idx, size){
   const R = rfRand((h.rfSeed || 1) ^ Math.imul(idx + 1, 0x9E3779B1) ^ 0x51ED270B), out = [];
   for(let guard = 0; out.length < Math.min(size, RUNE_ORDER.length) && guard < 200; guard++){
-    let r = R() * 100, rar = 'common'; for(const k of ['common', 'uncommon', 'rare', 'epic']){ if(r < RUNE_WEIGHT[k]){ rar = k; break; } r -= RUNE_WEIGHT[k]; }
+    const ks = rfEpicOk() ? ['common', 'uncommon', 'rare', 'epic'] : ['common', 'uncommon', 'rare'];     // Epic-Runen erst ab Akt 2 (Biom-Stufe >= 2), Anteil proportional auf die uebrigen Stufen
+    let r = R() * ks.reduce((a, k) => a + RUNE_WEIGHT[k], 0), rar = 'common'; for(const k of ks){ if(r < RUNE_WEIGHT[k]){ rar = k; break; } r -= RUNE_WEIGHT[k]; }
     const pool = RUNE_ORDER.filter(k => RUNE_TYPES[k].rarity === rar && !out.includes(k)); if(!pool.length) continue;
     out.push(pool[Math.floor(R() * pool.length)]);
   }
@@ -274,3 +284,19 @@ function rfRuneGem(h, c){
 { const _ht = heroTargetable; heroTargetable = function(d, c){
     try { if(c && c.rune && c.key){ const s = stats(c); if(s.rfTgt === 'all') return false; if(s.rfTgt === 'any') return true; } } catch(e){}
     return _ht.apply(this, arguments); }; }
+
+/* ---------- Kartentext: bei Runen-Zeilen nie ueber den Kartenrand (Schrift schrumpft schrittweise, wenn der Text die Raute erreicht) ---------- */
+{ const _mc = makeCard; makeCard = function(c){
+    const el = _mc.apply(this, arguments);
+    try { if(!PREVIEW && c && c.key && (c.rune || c.key.startsWith('ra_') || c.key === 'giftrift')){
+      const fit = n => { try {
+        const d = el.querySelector('.cdesc'); if(!d) return;
+        if(!el.isConnected || !el.offsetHeight){ if(n < 40) requestAnimationFrame(() => fit(n + 1)); return; }
+        let fs = parseFloat(d.style.fontSize) || 12;
+        for(let i = 0; i < 8; i++){
+          const rg = document.createRange(); rg.selectNodeContents(d); const tb = rg.getBoundingClientRect(), r = el.getBoundingClientRect(), k = el.offsetHeight / (r.height || 1);
+          if((r.bottom - tb.bottom) * k >= 14 || fs <= 8.5) break;
+          fs -= .5; d.style.fontSize = fs + 'px';
+        } } catch(e){} };
+      requestAnimationFrame(() => fit(0)); } } catch(e){}
+    return el; }; }

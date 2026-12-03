@@ -110,7 +110,7 @@ function rfMomApply(h, K, m0){                                            // nac
 /* ---------- Relay ---------- */
 function rfVals(s, K){
   const v = {block:0, heal:0, draw:0, energy:0, power:0};
-  if(s.rfTgt !== 'all'){ v.block = s.block || 0; v.heal = s.heal || 0; }
+  if(s.rfTgt !== 'all' && !s.rfShelter){ v.block = s.block || 0; v.heal = s.heal || 0; }       // Shelter: der neue Block bleibt beim Ziel, nur Might/Draw/Energy gehen durch das Portal
   v.draw = (s.draw || 0) + (s.allyDraw || 0); v.energy = s.energy || 0; v.power = s.power || 0;
   return v;
 }
@@ -125,6 +125,7 @@ function rfGive(u, v, from){
 }
 function rfRelayRun(h, c, s, K){
   const T = rfT(h); T.rel++;
+  if((s.ax || {}).rfAnchor) return;                                                    // Anchor Point gibt Portal-Helden den Block schon selbst (keine Doppelzaehlung)
   const v0 = rfVals(s, K), cor = h.status.raCorridor, k = cor ? (h.bcopy && h.bcopy.raCorridor) || 1 : 0;
   const v = {...v0}; if(k > 1) v.block += Math.round(2 * (k - 1) * ((h.bfoil && h.bfoil.raCorridor) || 1));
   if(h.status.raBeacon && T.rel >= 2) for(const q in v) v[q] = Math.ceil(v[q] * 1.5);
@@ -136,7 +137,7 @@ function rfRelayRun(h, c, s, K){
     if(all) continue;
     rfGive(u, v, h); if(!cor) rfLose(u);
   }
-  if(rec !== h && portalOf(h) > 0 && !rfEmpty(v)){
+  if(!all && portalOf(h) > 0 && !rfEmpty(v)){                                       // eigenes Portal: Kopie kommt zu Beginn des naechsten Zuges (auch Solo, auch bei Selbstkarten)
     const q = (h.rfFold = h.rfFold || []); if(q.length < 4){ q.push({...v}); h.status.raFold = q.length; if(!cor) rfLose(h); rfFx(h, 3); }
   }
 }
@@ -250,9 +251,9 @@ GEM_TYPES.runegem.fx = () => 'The first time this card is played each fight: for
       if(x.rfGate) L.push(`The hero with the fewest Portal gains <b class="up">${x.rfGate}</b> Portal.`);
       if(x.rfRune && !L.some(l => /^Relay\.$/.test(l))) L.push('Relay.');
       const rnd = !needsTarget(s) && !s.dmg && !s.aoe;
-      if(s.rfRn === 'impact') L.push(cnd(cndOn('rfMom', 1), 'Spend all Momentum: +2 damage per Momentum.'));
-      if(s.rfRn === 'hinder') L.push(cnd(cndOn('rfMom', 3), `Spend all Momentum: 1 Weak and 1 Vulnerable per 3 Momentum${rnd ? ' to a random enemy' : ''}.`));
-      if(s.rfRn === 'valor') L.push(cnd(cndOn('rfMom', 3), 'Spend all Momentum: ALL heroes gain 1 Might per 3.')); } catch(e){}
+      if(s.rfRn === 'impact') L.push(cnd(cndOn('rfMom', 1), 'Spend all Momentum: +2 damage each.'));
+      if(s.rfRn === 'hinder') L.push(cnd(cndOn('rfMom', 3), `Spend all Momentum: 1 Weak and Vulnerable per 3${rnd ? ', random enemy' : ''}.`));
+      if(s.rfRn === 'valor') L.push(cnd(cndOn('rfMom', 3), 'Spend all Momentum: ALL gain 1 Might per 3.')); } catch(e){}
     return r; }; }
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments);
     try { if(s.rfRelay) add('Relay'); if(s.ax && (s.ax.rfRelay || s.ax.rfPortal || s.ax.rfPortalAll || s.ax.rfFewest || s.ax.rfGate || s.ax.rfMercy)) add('Portal'); } catch(e){}

@@ -24,7 +24,7 @@ for _l in ["  if(s.makeRune && !s.momentum) L.push('Gain a random Rune.');\n",
     R(_l, '')
 s = s.replace(" || s.runeFx === 'siphon'", "", 1) if "s.runeFx === 'siphon'" in s.split('const needsTarget')[1][:900] else s
 R("if(x.gemRune && c && c.runeGemFight !== S.fight){ c.runeGemFight = S.fight; const rn = rollRune(); h.gems.push(rn); rwShowGem(h, rn); updateCounters(); }",
-  "if(x.gemRune && c && c.runeGemFight !== S.fight && !(typeof rfMakes === 'function' && rfMakes(c))){ c.runeGemFight = S.fight; rfRuneGem(h, c); }")
+  "if(x.gemRune && c && c.runeGemFight !== S.fight && !(typeof rfMakesBase === 'function' && rfMakesBase(c))){ c.runeGemFight = S.fight; rfRuneGem(h, c); }")
 # Momentum: Riftfinish raus, Rift-Regel einhaengen
 R("const momSpent = (s.spendMomentum || s.spendCrit || s.momentumSparks || s.riftFinish) ? (h.status.momentum || 0) : 0;", "const momSpent = (s.spendMomentum || s.spendCrit || s.momentumSparks) ? (h.status.momentum || 0) : 0;")
 R("  if(momSpent){ h.status.momentum = 0; updateUnit(h); floatText(h, `Momentum ×${momSpent}!`, 'crit-f'); }\n", "  if(momSpent){ h.status.momentum = 0; updateUnit(h); floatText(h, `Momentum ×${momSpent}!`, 'crit-f'); }\n  try { rfMomApply(h, KX, momAtStart); } catch(e){ console.error(e); }\n")
@@ -44,6 +44,9 @@ R("|| CARDS[c.key].punchCard || h.gold < removeCost(h)", "|| CARDS[c.key].punchC
 R("if(!c || CARDS[c.key].punchCard || c3DeckLen(h) <= MIN_DECK) return null;", "if(!c || CARDS[c.key].punchCard || CARDS[c.key].noRemove || c3DeckLen(h) <= MIN_DECK) return null;")
 R("pick(s.deck.filter(x => !CARDS[x.key].punchCard)); evRemoveCard(s, c.id);", "pick(s.deck.filter(x => !CARDS[x.key].punchCard && !CARDS[x.key].noRemove)); if(c) evRemoveCard(s, c.id);")
 R("ok = canRemove && !CARDS[c.key].punchCard; why = CARDS[c.key].punchCard ? 'Cannot be removed' : '';", "ok = canRemove && !CARDS[c.key].punchCard && !CARDS[c.key].noRemove; why = CARDS[c.key].noRemove ? 'Rune Forge can\\'t be removed.' : CARDS[c.key].punchCard ? 'Cannot be removed' : '';")
+R("const cost = anomTries(ev, h.id) * 10; if(h.gold < cost) return;\n    h.gold -= cost;", "const cost = anomTries(ev, h.id) * 10; if(h.gold < cost || CARDS[c.key].noRemove) return;\n    h.gold -= cost;")
+R("const cost = anomTries(ev, h.id) * 10, ok = h.gold >= cost;", "const cost = anomTries(ev, h.id) * 10, ok = h.gold >= cost && !CARDS[c.key].noRemove;")
+R("if(o.id === 'sacrifice'){ const c = pick(h.deck); evRemoveCard(h, c.id); }", "if(o.id === 'sacrifice'){ const c = pick(h.deck.filter(x => !CARDS[x.key].noRemove)); if(c) evRemoveCard(h, c.id); }")
 # ---- Lagerfeuer: Unsocket nimmt beim Rift auch Runen heraus (zurueck in den Beutel) ----
 R("""      const c = h.deck.find(x => x.id === a.card); const g = c && c.gems.find(x => x.id === a.gem);
       if(!g) return;

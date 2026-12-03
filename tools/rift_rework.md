@@ -15,6 +15,8 @@ Status: **nur Entwurf**, nichts davon ist eingebaut. Überarbeitet 03.12. nach d
 | 7 | **Living Runes:** max. 2 Karten pro Zug, upgraded 3. | 4, 5 Epic |
 | 8 | Neuer Spec-Gem **Mercy Gate** (`relaygem`, Relay-Heilung, ab Uncommon, nur Self-only-Karten), Prismatic nach Regel 13b. | 6 |
 | 9 | **Runeheart Bow:** 2 × 3 Schaden, +4-Bonus bleibt (pro Treffer). | 5 Legendary |
+| 10 | **Epic-Runen (Twinning) erst ab Akt 2** (`S.biomeIdx > 0`): bei Rune Forge, Second Forge, Grand Design, Chalk Rune. In Akt 1 werden die 5 % Epic proportional auf Common/Uncommon/Rare verteilt (Gewichte 45/30/20 von 95). Deterministisch (gleicher Seed-Wurf, nur die Gewichte ändern sich). Rune-Gem (`runegem`) unverändert (Nutzer entscheidet noch). | `rfForgeOpts`, `rfChalkOpts` |
+| 11 | **Rune-Gem (`runegem`) bleibt unverändert** (bewusste Ausnahme zur Regel „Runen nur über Skills“): erste Ausspielung pro Kampf schmiedet eine zufällige Common- oder Uncommon-Rune; die Epic-Sperre in Akt 1 betrifft ihn nicht (er würfelt nie Epic). | `rfRuneGem` |
 | – | Bildideen: echte Rifts/Portale in jedem Bild, teils mit Pfeil/Bogen, alle verschieden (alte Ideen wirkten billig). | Spalte „Bild“ überall |
 
 **Subklasse aller Karten in dieser Datei: Rift Architect** (intern `rift`, Klasse Ranger `ranger`, Rolle Archer). Alle Kartenkeys haben das Präfix `ra_`.

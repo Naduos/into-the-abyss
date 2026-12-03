@@ -34,7 +34,7 @@ function botStep(specIdx){
         const c = h.hand[i], d = CARDS[c.key], s = stats(c);
         if(d.unplayable || s.cost > h.energy || s.depthCost > (h.status.depth || 0) || lacksSanity(h, s) || (typeof noServant === "function" && noServant(h, s)) || (typeof axBlocked === "function" && axBlocked(h, s))) continue;
         if(BOTSTATE.stuck[c.id]) continue;
-        let target = null, opt, target2;
+        let target = null, opt, target2, pickArr;
         if(needsTarget(s)){ const al = alive(); if(!al.length) continue; let best = al[0]; for(const e of al) if(e.hp < best.hp) best = e; target = best.id; }
         if(typeof sgBothCard === 'function' && CARDS[c.key].char === 'singer'){        // Singer: Ziele für Helden-/Choose-Karten, Melodie-Wahl
           const x = s.ax || {}, L = living(), low = L.slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0], strong = L.filter(u => u !== h).sort((a, b) => b.maxHp - a.maxHp)[0] || h;
@@ -92,9 +92,26 @@ function botStep(specIdx){
           if(x.swSiphon && cl < x.swSiphon) continue;
           if(x.swCF && cl < 4) sc = Math.min(sc, 30);
         }
+        if(h.spec === 'rift' && s.ax && s.ax.c3 === 'rf'){                              // Rift Architect: Portale vor Relay, Runen waehlen, Wormhole/Chalk mit Auswahl, Ally-Ziele
+          const x = s.ax, L = living(), others = L.filter(u => u !== h), mom = h.status.momentum || 0;
+          const fewest = (others.length ? others : L).slice().sort((a, b) => portalOf(a) - portalOf(b))[0], low = L.slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
+          const strong = (others.length ? others : L).slice().sort((a, b) => b.maxHp - a.maxHp)[0];
+          if(x.rfForge){ const o = rfForgeOpts(h, h.rfForgeN || 0, x.rfForge), want = ['rn_impact', 'rn_relay', 'rn_valor', 'rn_hinder', 'rn_twin', 'rn_wide', 'rn_mend', 'rn_focus', 'rn_shelter', 'rn_still'];
+            const n = x.rfForgeN || 1; pickArr = []; for(let i = 0; i < n; i++){ const oo = rfForgeOpts(h, (h.rfForgeN || 0) + i, x.rfForge); pickArr.push(want.find(k => oo.includes(k)) || oo[0]); } sc = 130; }
+          if(x.rfChalk){ const el = rfChalkEl(h, c); if(!el.length) continue; const y = el.slice().sort((a, b) => stats(b).cost - stats(a).cost)[0]; pickArr = [y.id]; const oo = rfChalkOpts(h, y, x.rfChoose || 1); opt = oo[0]; sc = 110; }
+          if(x.rfWorm){ const el = h.hand.filter(y => y !== c && rfCanGive(y, c) && stats(y).cost >= 2); if(!el.length || !others.length) continue; pickArr = [el.sort((a, b) => stats(b).cost - stats(a).cost)[0].id]; target = strong.id; sc = 90; }
+          if(heroTargetable(d, c) && !x.rfWorm){ target = (x.rfPortal || x.rfFewest ? fewest : s.heal || x.rfCleanse ? low : strong).id; }
+          if(x.rfPortal || x.rfPortalAll || x.rfFewest || x.rfBeacon) sc = Math.max(sc, 95);
+          if(s.rfRelay && !(x.rfBeacon)){ const pl = others.filter(u => portalOf(u) > 0).length; sc = pl ? Math.max(sc, 90) : Math.min(sc, 20); }
+          if(s.rfRn === 'impact' || s.rfRn === 'valor' || s.rfRn === 'hinder'){ if(mom < 3) sc -= 15; else sc += 25; }
+          if(x.rfSing || x.rfHarm || x.rfKT || x.rfShard){ if(mom < 4) sc = Math.min(sc, 30); else sc += 25; }
+          if(x.rfHorizon && !L.some(u => portalOf(u) > 0)) sc = Math.min(sc, 20);
+          if(x.rfBreach && !L.some(u => u !== h && portalOf(u) > 0)) sc = Math.min(sc, 30);
+          if(x.rfAnchor && !L.some(u => portalOf(u) > 0)) sc = Math.min(sc, 30);
+        }
         if(c.key === 'sgchangemel' || c.key === 'sgcue') sc = 200;
         if(calmSc != null) sc = calmSc;
-        if(sc > bestS){ bestS = sc; bestA = {t:'play', h:h.id, card:c.id, target, opt}; }
+        if(sc > bestS){ bestS = sc; bestA = {t:'play', h:h.id, card:c.id, target, opt, pick:pickArr}; }
       }
       if(bestA) return bestA;
       return {t:'end', h:h.id};
