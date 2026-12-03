@@ -10,6 +10,7 @@ Balance-Maßstab (Median aller Spec-Karten, Stand Build 03.12.): Angriff ≈ 5�
 
 ---
 ## 0. Entscheidungen Nutzer (03.12.)
+- 16:14 (hat Vorrang vor den ⚠-Vorschlägen): Skyfall, Perfect Storm und Skybreaker OHNE Limit (kein Spend-up-to, kein keeps-max, kein Bolt-Deckel). Cloud Fortress max 40 Block. Cloud Surge bleibt ohne Once-per-turn.
 - Nachtrag 15:39: Bei voller Hand gehen Sparks aus anderen Karten verloren. Die Karte, die Platz frei macht, zählt NICHT als 1/3. Keyword „Fading“ ok. Living Lightning: draw 1 je 2 gespielte Spark Arrows (statt je 1).
 1. **Passiv Chain Lightning zählt pro Zug.** (bestätigt)
 2. **Spark Arrow trifft einen zufälligen Gegner.** (bestätigt)
