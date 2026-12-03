@@ -1,5 +1,5 @@
-{"version": 32, "label": "0.6.3", "engine": "4.4.1-wry1", "sha256": "e890172d01d1455f10ded8124a8eae4b99e38db49492d1bb9f2df55057185717",
- "pck_url": "https://raw.githubusercontent.com/Naduos/into-the-abyss/main/updates/game-32.pck",
+{"version": 33, "label": "0.6.4", "engine": "4.4.1-wry1", "sha256": "c86668f7124942db93e3ea05cc9cd3142f94cbf018fb927ab9877b3a57d8c5f5",
+ "pck_url": "https://raw.githubusercontent.com/Naduos/into-the-abyss/main/updates/game-33.pck",
  "full_url": "https://github.com/Naduos/into-the-abyss#download",
  "zip_url": "https://raw.githubusercontent.com/Naduos/into-the-abyss/main/download/IntoTheAbyss.zip",
- "files": {"IntoTheAbyss.exe": "91f1bc1d7e4f1596bed1bbaeef351407a33429420dbfdb366307ca0ee9170a98", "godot_wry.dll": "a8fb72d3570708874f92e5e55384c35127c056c1554eb7a06b5997d050831e5b", "IntoTheAbyss.pck": "b28dbfe07f9c65b7f5366d1e345c325a80d9663e93d0a2be7979f0c1ea748fa9"}}
+ "files": {"IntoTheAbyss.exe": "0eff3cfaa77b2ff822e82e5fccd6a3face3cba9906e29b0e2d33efa5cbdd67cd", "godot_wry.dll": "a8fb72d3570708874f92e5e55384c35127c056c1554eb7a06b5997d050831e5b", "IntoTheAbyss.pck": "c86668f7124942db93e3ea05cc9cd3142f94cbf018fb927ab9877b3a57d8c5f5"}}
