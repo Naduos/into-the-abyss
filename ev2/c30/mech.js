@@ -221,7 +221,6 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
     K.c3t = target; K.c3r = recipient; K.c3c = c; K.c3hits = [];
     if(K.atk && d.type === 'attack'){
       if(h.status.c3rad){ K.c3rad = h.status.c3rad; delete h.status.c3rad; if(!PREVIEW) updateUnit(h); }
-      if(h.c3aim && h.c3aim.r === S.round){ K.c3aim = h.c3aim; delete h.c3aim; }
       if(h.status.c3wep > 0 && !d.punchCard){ K.c3wep = h.c3wepDmg || 4; h.status.c3wep--; if(!h.status.c3wep){ delete h.status.c3wep; delete h.c3wepDmg; } if(!PREVIEW) updateUnit(h); }
       if(h.c3ball && c.key === 'sparkarrow') K.c3ball = h.c3ball;
     }
@@ -232,7 +231,6 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
       if(K.c3rad && !K.c3radUsed){ add += K.c3rad; K.c3radUsed = true; }
       if(K.c3wep && !K.c3wepUsed){ add += K.c3wep; K.c3wepUsed = true; }
       if(h.status.c3scent && (t.status.bleed || 0) > 0) add += h.status.c3scent;
-      if(K.c3aim) add += (t.status.mark || 0) >= 20 ? K.c3aim.m : K.c3aim.n;
       if(K.c3ball) add += K.c3ball;
       const H = c3x(s); if(H && H.hit) add += H.hit(h, s, t, K) || 0;
       amount += add; }
@@ -254,7 +252,6 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
     try {
       const H = c3x(s); if(H && H.post && !h.dead) await H.post(h, c, s, d, K);
       if(c.c3ret) c.c3ret = 0;
-      if(K.c3anyCrit && h.status.c3pred && h.c3predR !== S.round){ h.c3predR = S.round; c3Energy(h, 1); if(c3fx(h, 'c3pred')) drawCards(h, 1); }   // Predator's Patience
       if(K.killed && K.gcUsed && h.status.c3prize) c3Gold(h, h.status.c3prize);                           // Prize Fighter
       if(d.type === 'attack' && !h.c3noRec){ (h.c3turnAtk = h.c3turnAtk || []).push({c, r:S.round, key:c.key}); }
     } catch(e){ console.error(e); }
@@ -294,7 +291,7 @@ function c3Retained(keep){ for(const c of keep){ if(c.c3retF !== S.fight){ c.c3r
 /* Zugende der Helden: „this turn“-Effekte enden */
 { const _te = plTeamTurnEnd; plTeamTurnEnd = function(){
     const r = _te.apply(this, arguments);
-    try { for(const h of heroList()){ delete h.c3day; delete h.c3aim; delete h.c3ball; } } catch(e){}
+    try { for(const h of heroList()){ delete h.c3day; delete h.c3ball; } } catch(e){}
     return r; }; }
 /* ---------- Schaden an Helden: Sacred Grove, Guardian of Sleep ---------- */
 { const _dr = m2DrPct; m2DrPct = function(t){
@@ -362,13 +359,12 @@ async function c3Replay(h, list){
 { const _ks = krTurnStart; krTurnStart = function(h){
     const r = _ks.apply(this, arguments);
     try { if(h && !h.dead && h.status.avatarRage && h.hp > 0 && h.hp < h.maxHp * .25){ h.kxTurn = h.kxTurn || {};
-        if(!h.kxTurn.avatar){ h.kxTurn.avatar = 1; const v = bcpm(h, 'avatarRage', (h.status.avatarRage >= 4 ? 15 : 10)); if(PREVIEW) heal(h, v); else setTimeout(() => { if(!h.dead){ floatText(h, 'Avatar of Rage', 'heal-f'); heal(h, v); } }, 420); } } } catch(e){}
+        if(!h.kxTurn.avatar){ h.kxTurn.avatar = 1; if(PREVIEW) heal(h, krAvHeal(h)); else setTimeout(() => { if(!h.dead){ floatText(h, 'Avatar of Rage', 'heal-f'); heal(h, krAvHeal(h)); } }, 420); } } } catch(e){}
     return r; }; }
 /* 30.11.: Foil für Buff-Karten mit fester Zahl – echte Verbesserung statt nur geänderter Textzahl */
 function c3fx(u, key){ return !!(u && u.status && u.status[key] && u.c3fx && u.c3fx[key]); }
 const C3_FOILFX = {
   c3apex:[['it attacks one more time each turn', 'it attacks <b class="up">two more times</b> each turn']],
-  c3pred:[['gives you 1 Energy.', 'gives you 1 Energy <b class="up">and draws 1 card</b>.']],
   c3cond:[['also apply 1 ', 'also apply <b class="up">2</b> ']],
   c3lord:[['deal 50% more damage', 'deal <b class="up">75%</b> more damage']],
   sgShowGo:[['Gain 1 ', 'Gain <b class="up">2</b> ']],
@@ -747,7 +743,7 @@ try { STATUS.dream.tip = n => { const de = dreamEaterOn(), cap = dreamCap();
    Zahlen-Buffs: Werte addieren sich (Status-Zahl). Stufen-/Schalter-Buffs (BUFF_LEVEL_KEYS): beste Stufe zählt, die Wirkung
    wird mit der Summe der Kopien multipliziert (normale Kopie 1, Foil-Kopie 1,5). Sonderfälle siehe C3_STACK. */
 Object.assign(BUFF_LEVEL_KEYS, {sgPoly:'max', sgMagnum:'max', sgPlatinum:'max', sgGoat:'max', sgShowGo:'max', sgStagePres:'max', sgPrism:'max', sgSuperstar:'max',
-  c3pred:'max', c3cond:'max', c3lord:'max', c3apex:'max', koSplash:'max', koTricked:'max', heartabyss:'max', sgLegends:'max', sgChart:'max'});
+  c3cond:'max', c3lord:'max', c3apex:'max', koSplash:'max', koTricked:'max', heartabyss:'max', sgLegends:'max', sgChart:'max'});
 function c3Cps(u, k){ return u && u.status && u.status[k] ? Math.max(1, ((u.bcl && u.bcl[k]) || []).length || (u.bcopy && u.bcopy[k]) || 1) : 0; }   // Anzahl Kopien
 { const _ba = buffApply; buffApply = function(u, key, n, foil){
     const had = !!(u && u.status && u.status[key]);
@@ -810,7 +806,7 @@ C3_CARRY_GEMS.push('vampire');
   }; }
 /* Damage-Edelstein auf Verstärker-Karten: weitere Felder, die als Schaden gelten */
 GEM_FLEX.dmg.fields.push('contract', 'fullPow', 'hymn', 'promise', 'rebirth', 'hotPow', 'bened', 'feastPer', 'focus', 'lo50Next');
-const C3_FLEX_CARD = {c3_steadyaim:['c3n', 'c3m'], c3_balllightning:['c3n']};
+const C3_FLEX_CARD = {};
 { const _st4 = stats; stats = function(c){
     const s = _st4.apply(this, arguments);
     try { if(c && c.gems && c.gems.length){
@@ -845,7 +841,7 @@ const C3_FLEX_CARD = {c3_steadyaim:['c3n', 'c3m'], c3_balllightning:['c3n']};
 GEM_FLEX.dmg.buffs.push('voidembrace', 'sgHaters', 'veteran', 'unrelent', 'endlessfury', 'soaked', 'ironGlad', 'hunterBuff', 'c3scent', 'sgRiot', 'awakening', 'toxmut');
 GEM_FLEX.dmg.fields.push('tArmor', 'armShMin', 'armShMax', 'sgBlind', 'lnMin', 'lnMax', 'resF');
 C3_CARRY_DIRECT.push('voidembrace', 'sgHaters');
-Object.assign(C3_FLEX_CARD, {c3_tripwire:['c3n'], c3_springblade:['c3n'], c3_overwatch:['c3n'], c3_killcorridor:['c3n'], c3_houseoftraps:['c3n'], c3_unstableportal:['c3n'], c3_crows:['c3n']});
+Object.assign(C3_FLEX_CARD, {c3_tripwire:['c3n'], c3_springblade:['c3n'], c3_houseoftraps:['c3n'], c3_crows:['c3n']});
 const C3_IMPRINT_DMG = ['edge', 'smart', 'master'];
 { const _ic = c3IsCarrier; c3IsCarrier = function(c){ return _ic(c) || !!(c && C3_FLEX_CARD[c.key]); }; }
 { const _ok2 = c3CarryOk; c3CarryOk = function(c, g){

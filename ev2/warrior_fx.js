@@ -95,7 +95,7 @@ Object.assign(STATUS, {
   unquench:   {icon:'unquenchIcon',  tip:n => `Unquenchable Blood (buff): allies cannot heal you; your own healing is increased by ${n}%.`},
   reservoir:  {icon:'reservoirIcon', tip:n => `Blood Reservoir: Max HP reduced for this fight. Excess healing becomes Block (${n}%).`},
   unbound:    {icon:'unboundIcon',   flag:true, tip:n => `Unbound Berserker (buff): below 50% HP your Attacks deal +${n >= 2 ? 40 : 25}% damage, below 25% HP +${n >= 2 ? 75 : 50}% instead.`},
-  avatarRage: {icon:'avatarRageIcon',flag:true, tip:n => `Avatar of Rage (buff): HP thresholds ${n >= 4 ? '90/65/40' : '85/60/35'}%, +${n} damage per threshold you are below, heal ${n >= 4 ? 15 : 10} HP the first time each turn you fall below 25% HP.`},
+  avatarRage: {icon:'avatarRageIcon',flag:true, tip:n => `Avatar of Rage (buff): HP thresholds ${n >= 4 ? '90/65/40' : '85/60/35'}%, +${n} damage per threshold you are below, the first time each turn you fall below 25% HP, heal up to ${n >= 4 ? 40 : 35}% HP.`},
   lastDrop:   {icon:'lastDropIcon',  flag:true, tip:n => `The Last Drop (buff): once per turn below 25% HP: remove your Bleed, heal ${n >= 2 ? 25 : 15} HP, gain ${n >= 2 ? 3 : 2} Energy. Attacks: Lifesteal ${n >= 2 ? 15 : 10}%.`},
 });
 Object.assign(STATUS_LABEL, {bleed:'Bleed', shaken:'Shaken', fear:'Fearful', krnext:'Next Attack', krkillgold:'Gold on Kill', unrelent:'Unrelenting Rage', endlessfury:'Endless Fury', bloodrage:'Blood Rage', unstop:'Unstoppable', bheart:"Berserker's Heart",

@@ -117,6 +117,8 @@ function krGem(s, type, t, f){
 
 /* ---------- Schwellen, Stufen ---------- */
 const krPct = u => u.maxHp ? Math.max(0, u.hp) / u.maxHp * 100 : 100;
+/* Avatar of Rage: Heilung bis zur untersten HP-Schwelle (35 % bzw. 40 %) */
+function krAvHeal(h){ const T = krThr(h); return Math.max(0, Math.ceil(h.maxHp * T[T.length - 1] / 100) - h.hp); }
 function krThr(h){ const a = h.status && h.status.avatarRage; return a ? (a >= 4 ? [90, 65, 40] : [85, 60, 35]) : [75, 50, 25]; }
 function krStage(h){ if(!h || h.spec !== 'barbarian' || h.dead) return 0; const p = krPct(h); return krThr(h).filter(t => p < t).length; }
 const krLo = (h, n) => !!h && krPct(h) < n;
@@ -187,7 +189,7 @@ function krHp(t, before){
       if(h.status.unstop && !h.kxTurn.unstop){ h.kxTurn.unstop = 1; const n = h.status.unstop; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); krNext(h, {dmg:4 + 4 * n}); if(!PREVIEW) floatText(h, `Unstoppable! +${n} Energy`, 'crit-f'); }
       if(h.status.lastDrop && !h.kxTurn.drop){ h.kxTurn.drop = 1; const L = h.status.lastDrop >= 2; delete h.status.bleed; if(!PREVIEW) floatText(h, 'The Last Drop!', 'crit-f');
         const c = bcp(h, 'lastDrop'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + (L ? 3 : 2) * c); setTimeout(() => { if(!h.dead) heal(h, (L ? 25 : 15) * c); }, PREVIEW ? 0 : 200); if(PREVIEW) heal(h, (L ? 25 : 15) * c); }
-      if(h.status.avatarRage && !h.kxTurn.avatar){ h.kxTurn.avatar = 1; const v = (h.status.avatarRage >= 4 ? 15 : 10) * bcp(h, 'avatarRage'); if(PREVIEW) heal(h, v); else setTimeout(() => { if(!h.dead) heal(h, v); }, 320); }
+      if(h.status.avatarRage && !h.kxTurn.avatar){ h.kxTurn.avatar = 1; if(PREVIEW) heal(h, krAvHeal(h)); else setTimeout(() => { if(!h.dead) heal(h, krAvHeal(h)); }, 320); }
     }
   }
   if(h.spec === 'barbarian' && !PREVIEW){
