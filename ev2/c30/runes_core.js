@@ -18,5 +18,5 @@ const RUNE_WEIGHT = {common:45, uncommon:30, rare:20, epic:5};
 const RUNE_LEGACY = ['marking', 'flow', 'ruin', 'echo', 'siphon', 'precision', 'growth'], RUNE_COMMON = ['rn_focus', 'rn_shelter', 'rn_still'];
 RUNE_LEGACY.forEach((k, i) => { RUNE_TYPES[k] = RUNE_TYPES[RUNE_COMMON[i % 3]]; });   // alte Runen in Spielstaenden/Ranglisten: kein Absturz, wirken als Common-Rune
 /* ---------- Symbole (Socket 13 px, Kachel 34 px): RA_RUNE_ICONS aus rift_art.js ---------- */
-const runeSVG = (g, size = 16) => { const k = g && g.type ? (RUNE_TYPES[g.type] || {}).key : null, ic = (typeof RA_RUNE_ICONS !== 'undefined' && RA_RUNE_ICONS[k]) || '';
+const runeSVG = (g, size = 16) => { if(typeof runeStoneSVG === 'function' && g && RUNE_TYPES[g.type]) return runeStoneSVG(RUNE_TYPES[g.type].key, size); const k = g && g.type ? (RUNE_TYPES[g.type] || {}).key : null, ic = (typeof RA_RUNE_ICONS !== 'undefined' && RA_RUNE_ICONS[k]) || '';
   return `<svg width="${size}" height="${size}" viewBox="0 0 22 22">${ic}</svg>`; };

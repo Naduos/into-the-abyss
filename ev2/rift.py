@@ -61,6 +61,6 @@ R("""c.gems.map(g => gemTileHTML(g)).join('');
 R("else if(camp){ ok = c.gems.length > 0; why = ok ? '' : 'No gems';", "else if(camp){ ok = c.gems.length > 0 || !!(c.rune && !c.rune.temp); why = ok ? '' : 'No gems';")
 R("const anyGems = h.deck.some(c => c.gems.length),", "const anyGems = h.deck.some(c => c.gems.length || (c.rune && !c.rune.temp)),")
 # ---- Module ----
-_js = '\n'.join(open(_RD + f).read() for f in ['rift_art.js', 'rift.js', 'rift_cards.js', 'runes2.js'])
+_js = '\n'.join(open(_RD + f).read() for f in ['rift_art.js', 'rift.js', 'rift_cards.js', 'runes2.js', 'rune_stones.js'])
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === RIFT ARCHITECT (03.12.) === */\n' + _js + '\n' + s[_scr.end(1):]

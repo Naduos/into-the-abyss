@@ -288,7 +288,7 @@ function rfRuneGem(h, c){
    (b) passt es dann noch nicht: Runen-Zeile (.rfx) raus, unten links ein violettes "+" mit Tooltip (Runen-Symbol, Name, Effekttext) */
 const RF_FS_MIN = 8.5;
 const rfPlusTip = (c, lines) => { const T = RUNE_TYPES[c.rune.type] || {}, txt = lines.map(l => l.innerHTML.replace(/<span class="rnv">([^<]*)<\/span>/g, '$1').replace(/<span class="rnv">([^<]*)<\/span>/g, '$1')).join('<br>');   // Hover-Begriffe (kwy) bleiben gelb
-  return `<div class="tl"><span class="ti">${runeSVG(c.rune, 20)}</span><b>${T.name || 'Rune'}</b></div><div style="margin-top:4px">${txt}</div><div class="tpsub">Rune effect</div>`; };
+  return `<div class="tl"><span class="ti">${runeSVG(c.rune, 30)}</span><b>${T.name || 'Rune'}</b></div><div style="margin-top:4px">${txt}</div><div class="tpsub">Rune effect</div>`; };
 { const st = document.createElement('style'); st.textContent = '.card .rfplus{position:absolute;left:6px;bottom:5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a2a82,#1a0f33);border:1.5px solid #b47cff;color:#d6b8ff;font:900 14px/13px Inter,sans-serif;text-align:center;box-shadow:0 0 5px #8a4ae0aa,inset 0 0 3px #000;z-index:5;cursor:help;pointer-events:auto}#tip .kwy{color:#ffe08a;font-weight:700}.card .rfplus:hover{background:radial-gradient(circle at 35% 30%,#6a3ab2,#2a1650);color:#fff}'; document.head.appendChild(st); }
 { const _mc = makeCard; makeCard = function(c){
     const el = _mc.apply(this, arguments);
