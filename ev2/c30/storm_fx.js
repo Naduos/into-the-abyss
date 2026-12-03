@@ -21,6 +21,8 @@ const SWFX = (() => {
   const css = `
 .swcl{position:fixed;left:0;top:0;z-index:38;pointer-events:none;will-change:transform;transition:opacity .35s}
 .swcl.swoff{opacity:0}
+.swcl .p,.swcl .bs{pointer-events:auto}
+.swcl.swoff .p,.swcl.swoff .bs,.swcl.sw-gone .p,.swcl.sw-gone .bs{pointer-events:none}
 .swcl-in{transform-origin:50% 100%;transition:transform .45s cubic-bezier(.3,1.6,.5,1);animation:swclBob 3.4s ease-in-out infinite alternate}
 .swcl svg{display:block;overflow:visible}
 .swcl .p{transform-box:fill-box;transform-origin:50% 70%;transform:scale(0);transition:transform .4s cubic-bezier(.3,1.7,.5,1)}
@@ -166,6 +168,7 @@ const SWFX = (() => {
     let C = CLOUDS.get(h.id);
     if(!C){ if(!n) return; C = build(h); }
     if(C.dying) return;
+    try { const sv = C.el.querySelector('svg'), t = n > 0 && STATUS.swCloud ? STATUS.swCloud.tip(n, h) : ''; if(t){ if(sv.dataset.tip !== t){ sv.dataset.tip = t; if(typeof tipFor !== 'undefined' && tipFor === sv) showTip(sv); } } else { delete sv.dataset.tip; if(typeof tipFor !== 'undefined' && tipFor === sv) hideTip(); } } catch(e){}
     if(n === C.n) return;
     const grew = n > C.n; C.n = n;
     if(!n){ C.el.classList.add('swoff'); return; }
