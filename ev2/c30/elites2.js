@@ -59,7 +59,7 @@ ST('choking', `<circle cx="20" cy="22" r="16" fill="#c8a050" stroke="#4a3010" st
 ST('scarabEgg', `<ellipse cx="20" cy="25" rx="13" ry="17" fill="#f0c850" stroke="#5a3a08" stroke-width="3"/><path d="M14 16 L20 22 L16 28 L24 34" stroke="#5a3a08" stroke-width="2.5" fill="none"/>`,
   n => `Scarab Egg ${n}: hatches into a Scarab in ${n} turn${n > 1 ? 's' : ''} (a Royal Scarab with +1 Strength while the Queen lives). Unremovable.`);
 ST('bristling', `<path d="M20 44 V12 M20 28 L8 20 V10 M20 24 L32 18 V8" stroke="#2a7a2a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M6 6 L10 2 M34 4 L38 0 M2 14 L-2 12 M38 24 L42 24" stroke="#e8d890" stroke-width="2.5" stroke-linecap="round"/>`,
-  () => `Bristling: every second hit against the Cactus Warlord grows 1 Thorns (max 6). Whirling Scimitars sheds them as extra damage. Unremovable.`, {flag:true});
+  () => `Bristling: every third hit against the Cactus Warlord grows 1 Thorns (max 5). Whirling Scimitars sheds them as extra damage. Unremovable.`, {flag:true});
 ST('shimmer', `<path d="M4 30 Q10 22 16 30 T28 30 T40 30 M4 20 Q10 12 16 20 T28 20 T40 20" stroke="#f0d070" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   () => `Shimmer: hides among Mirages. The real Djinn is Intangible while Mirages stand and is the only one that casts a shadow. Any hit makes a Mirage vanish. Unremovable.`, {flag:true});
 for(const k of ['bloodroot', 'gripped', 'tremor', 'challenged']) DEBUFF_SET.add(k);
@@ -254,7 +254,7 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
           case 'phantomduel': ev.dmgBy = ev.dmgBy || {}; { const k = S.round + ':' + A.id; ev.dmgBy[k] = (ev.dmgBy[k] || 0) + Math.max(lost, 0); }
             if(t.status && t.status.intangible) phCounter(t, A); break;
           case 'runeshaman': { const Y = 2 + NH(); if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; } ev.hits++; if(ev.hits % Y === 0 && ev.runes > 0){ ev.runes--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#7ad8ff', '#fff06a'], 8, {dist:44, sz:4, shape:'glint', dur:480}); } catch(x){} updateUnit(t); } } break; }
-          case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 2 === 0){ t.passive.thorns = Math.min(6, (t.passive.thorns || 2) + 1); if(!PREVIEW) updateUnit(t); } break;
+          case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ t.passive.thorns = Math.min(5, (t.passive.thorns || 2) + 1); if(!PREVIEW) updateUnit(t); } break;
         }
       }
       if(lost > 0) gripProgress(t, lost);
@@ -519,7 +519,7 @@ window.EL_NOTES = {
   runeshaman:'Storm Runes (max 4): Gather +2, Static +1. Lightning Storm = Runen+1 Blitze auf Zufallshelden, danach 0. Je 2+Helden Treffer pro Runde erdet eine Rune.',
   colossalworm:'Tremor: Burrow markiert einen Helden, Emerge & Devour trifft ihn (Taunt geht vor). Wird der Biss komplett geblockt: Choking (naechster Zug aus, Vulnerable 2).',
   scarabqueen:'Lay Eggs: 2 Eier (je 6 Basis-HP), schluepfen nach 2 Zuegen zu Scarabs (+1 Str). Stirbt die Koenigin, zerfallen die Eier.',
-  cactuswarlord:'Bristling: Thorns 2, jeder Treffer +1 Thorns (max 8). Whirling Scimitars: Schaden + 1 pro Thorn ueber 2, danach Thorns 2.',
+  cactuswarlord:'Bristling: Thorns 2, jeder dritte Treffer +1 Thorns (max 5). Whirling Scimitars: Schaden + 1 pro Thorn ueber 2, danach Thorns 2.',
   miragedjinn:'Shimmer: Start und jeder 3. Zug erzeugt Mirages (1 + 1 pro 2 Helden) und mischt die Plaetze. Mirages platzen bei jedem Treffer; nur der echte Djinn wirft einen Schatten.'
 };
 })();
