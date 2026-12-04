@@ -33,7 +33,7 @@ ST('undying', `<circle cx="20" cy="22" r="15" fill="#2a4a3a" stroke="#0a1a10" st
 ST('boneWard', `<path d="M20 3 L35 9 V24 Q35 38 20 43 Q5 38 5 24 V9Z" fill="#e8e0cc" stroke="#4a4a3a" stroke-width="3"/><circle cx="14" cy="20" r="3.5" fill="#2a2a1a"/><circle cx="26" cy="20" r="3.5" fill="#2a2a1a"/><path d="M15 31 H25" stroke="#2a2a1a" stroke-width="3"/>`,
   () => `Bone Ward: while Raised Bones stand, 40% of every hit on the Necromancer strikes his Bones instead. Poison and Burn ignore it. Unremovable.`, {flag:true});
 ST('enGarde', `<path d="M6 40 L32 8 M34 40 L8 8" stroke="#b8d8ff" stroke-width="4" stroke-linecap="round"/><path d="M4 12 L12 4 M36 12 L28 4" stroke="#4a6a9a" stroke-width="4" stroke-linecap="round"/>`,
-  () => `En Garde: every hit against the Phantom Duelist is answered with damage to the attacker (at most 3 times per hero each round). Unremovable.`, {flag:true});
+  () => `En Garde: every hit against the Phantom Duelist is answered with damage to the attacker (at most 2 times per hero each round). Unremovable.`, {flag:true});
 ST('exposed', `<path d="M20 4 L32 40" stroke="#b8d8ff" stroke-width="4" stroke-linecap="round"/><path d="M26 22 L16 26 L24 32" stroke="#ff6a4a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   () => `Exposed: takes 25% more damage. Unremovable.`, {flag:true});
 ST('challenged', `<path d="M10 40 V20 Q10 12 18 12 H30 V28 Q30 40 20 42Z" fill="#d8ecff" stroke="#3a5a8a" stroke-width="3"/><path d="M14 12 V4 M20 12 V2 M26 12 V4" stroke="#3a5a8a" stroke-width="4" stroke-linecap="round"/>`,
@@ -210,8 +210,8 @@ const chalAdd = (l, v) => { const e = EV(l); e.chal = Math.min(Math.round(l.maxH
 const gripProgress = (t, lost) => { const g = t.elk === 'bramblegolem' && EV(t).grip; if(!g || lost <= 0) return; g.left -= lost; if(g.left <= 0) gripRelease(t, true); else { sync(t); if(!PREVIEW) updateUnit(t); } };
 const gripRelease = (t, vuln) => { const g = EV(t).grip; if(!g) return; const h = S.heroes[g.h]; if(h) delete h.status.gripped; EV(t).grip = null; delete t.passive.bGrip; if(vuln && !t.dead) applyStatus(t, 'vulnerable', 1); if(h && !PREVIEW) updateUnit(h); updateUnit(t); };
 const ringStrip = (t, why) => { const e = EV(t); if(!(e.ring > 0)) return; e.ring--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c8883a', '#8a5a20', '#e8c070'], 8, {dist:44, sz:5, shape:'shard', spin:5, grav:30, dur:520}); } catch(x){} updateUnit(t); } };
-const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt = e.cnt || {}; if((e.cnt[key] || 0) >= 3 || h.dead) return; e.cnt[key] = (e.cnt[key] || 0) + 1;
-  const pa = S.actor; S.actor = t; try { dealDamage(h, sc(t, 3, true)); } finally { S.actor = pa; } };
+const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt = e.cnt || {}; if((e.cnt[key] || 0) >= 2 || h.dead) return; e.cnt[key] = (e.cnt[key] || 0) + 1;
+  const pa = S.actor; S.actor = t; try { dealDamage(h, sc(t, 2, true)); } finally { S.actor = pa; } };
 
 { const _dd = dealDamage;
   dealDamage = function(t, amount){
@@ -512,7 +512,7 @@ window.EL_NOTES = {
   vampirelord:'Blood Chalice: Lebensraub fuellt den Kelch (max 40 % max HP), Drink Deep (jeder 4. Zug) heilt den Inhalt; ein Einzeltreffer ab 10 % max HP verschuettet die Haelfte.',
   lichking:'Phylactery (Objekt, Armored 4): solange es steht, steht der Lich nach dem Tod mit 30 % HP wieder auf (Hollow-Runde). Zerbricht es: Lich Vulnerable 2, alle Hex-Karten verschwinden.',
   necromancer:'Bone Ward: solange Raised Bones stehen, trifft die Haelfte jedes Treffers die vorderste Bones. DoT ignoriert den Ward. Raise Dead ab < 2 Bones (3-4 Helden: < 3).',
-  phantomduel:'Phantom-Runde: En Garde (3 Konterschaden pro Treffer, max 3 pro Held und Runde). Feste Runde: Exposed (+25 % Schaden), er fordert den staerksten Angreifer heraus (Challenged).',
+  phantomduel:'Phantom-Runde: En Garde (2 Konterschaden pro Treffer, max 2 pro Held und Runde). Feste Runde: Exposed (+25 % Schaden), er fordert den staerksten Angreifer heraus (Challenged).',
   juggernaut:'Pressure 0-3 (+3 Schaden pro Punkt), Zyklus 5: Grind, Piston Punch, Steamroll, Full Steam, Venting (kein Angriff, Vulnerable 2). Jeder Ice-Stapel senkt den Druck um 1, Frozen verschiebt den Zyklus.',
   granitetitan:'Stone Plates 4: jeder Treffer -N Schaden; ein Einzeltreffer ab 12 x Biomfaktor bricht eine Platte; 0 Platten = Crumbling (+25 %). Titan Fist +2 pro Platte, Stone Skin +1 Platte.',
   dwarfthane:'Shield Wall: steht ein Verbuendeter vor ihm, nehmen Einzeltreffer 50 % weniger (Flaeche, Zufall, DoT ignorieren). War Horn ruft Pebble Golems (3-4 Helden: 2). Ohne Wand: Last Stand +2 Str.',
