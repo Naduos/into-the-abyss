@@ -51,7 +51,7 @@ ST('shieldWall', `<path d="M8 4 H32 V26 Q32 38 20 43 Q8 38 8 26Z" fill="#8a7a58"
 ST('lastStand', `<path d="M20 4 L26 16 L38 18 L29 27 L32 40 L20 33 L8 40 L11 27 L2 18 L14 16Z" fill="#d84a2a" stroke="#3a0a04" stroke-width="3"/>`,
   () => `Last Stand: his tank has fallen, the Dwarf Thane fights on with +2 Strength. Unremovable.`, {flag:true});
 ST('stormRunes', `<path d="M8 38 L12 8 H28 L32 38Z" fill="#5a7aa8" stroke="#1a2a4a" stroke-width="3"/><path d="M22 10 L14 24 H21 L17 36 L28 20 H21Z" fill="#fff06a" stroke="#6a5a0a" stroke-width="1.5"/>`,
-  (n, u) => `Storm Runes ${n}: Lightning Storm hits all heroes ${(+n || 0) + 1} time${(+n || 0) ? 's' : ''}. Every ${2 + NH()} hits the Storm Rune-Shaman takes in a round ground one rune. Unremovable.`);
+  (n, u) => `Storm Runes ${n}: Lightning Storm hits all heroes ${(+n || 0) + 1} time${(+n || 0) ? 's' : ''}. Every ${3 + NH()} hits the Storm Rune-Shaman takes in a round ground one rune. Unremovable.`);
 ST('tremor', `<ellipse cx="20" cy="34" rx="16" ry="6" fill="none" stroke="#d8b060" stroke-width="3.5"/><ellipse cx="20" cy="34" rx="8" ry="3" fill="none" stroke="#d8b060" stroke-width="3"/><path d="M20 4 L14 16 L22 20 L16 30" stroke="#8a5a20" stroke-width="3" fill="none"/>`,
   () => `Tremor: the Colossal Sandworm bursts out under the hero next turn. Block the whole bite to make it choke. Unremovable.`, {flag:true});
 ST('choking', `<circle cx="20" cy="22" r="16" fill="#c8a050" stroke="#4a3010" stroke-width="3"/><path d="M12 18 L18 22 L12 26 M28 18 L22 22 L28 26" stroke="#4a3010" stroke-width="3" fill="none"/><path d="M12 32 Q20 28 28 32" stroke="#4a3010" stroke-width="3" fill="none"/>`,
@@ -149,7 +149,7 @@ P('dwarfthane', {elk:'dwarfthane', passive:{shieldWall:1}, hp:74, desc:'Commands
 P('runeshaman', {elk:'runeshaman', passive:{}, desc:'Charges Storm Runes. Lightning Storm strikes once per rune plus one. Many small hits ground the runes.',
   ai:e => e.turn % 3 === 0 ? {atk:'aoe', dmg:7, hits:(e.elv && e.elv.runes || 0) + 1, elx:'storm', name:'Lightning Storm!'} : e.turn % 3 === 1 ? {block:10, strength:1, atk:'normal', dmg:6, elx:'gather', name:'Gather Storm (1/2)'} : {atk:'pierce', dmg:8, brittle:1, blockAllies:4, elx:'static', name:'Static Charge (2/2)'}});
 P('colossalworm', {elk:'colossalworm', passive:{}, desc:'Marks a hero with Tremor while burrowed, then bursts out under them. A fully blocked bite makes it choke.',
-  ai:e => { if(e.status && e.status.choking) return {name:'Choking', elx:'choke'}; return [{burrow:1, block:10, elx:'burrow', name:'Burrow'}, {atk:'normal', dmg:19, leech:1, elx:'devour', name:'Emerge & Devour'}, {atk:'aoe', dmg:9, name:'Sand Quake'}][(e.turn - 1) % 3]; }});
+  ai:e => { if(e.status && e.status.choking) return {name:'Choking', elx:'choke'}; return [{burrow:1, block:10, elx:'burrow', name:'Burrow'}, {atk:'normal', dmg:16, leech:1, elx:'devour', name:'Emerge & Devour'}, {atk:'aoe', dmg:9, name:'Sand Quake'}][(e.turn - 1) % 3]; }});
 P('scarabqueen', {elk:'scarabqueen', desc:'Lays Scarab Eggs that hatch into scarabs. Smash the eggs before they hatch.',
   ai:e => { const t = e.turn % 3; if(t === 1) return alive().length < 5 ? {block:10, elx:'eggs', name:'Lay Eggs'} : {atk:'splash', dmg:9, poison:2, name:'Acid Spray'};
     return t === 2 ? {atk:'splash', dmg:9, poison:2, name:'Acid Spray'} : {block:14, rallyStr:1, atk:'normal', dmg:8, name:'Royal Mandible'}; }});
@@ -253,7 +253,7 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
           case 'granitetitan': if(ev.plates > 0 && amount >= Math.max(1, Math.round(12 * t.mult))){ ev.plates--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#8a8a94', '#5a5a64', '#e0a050'], 9, {dist:52, sz:6, shape:'shard', spin:5, grav:44, dur:560}); } catch(x){} updateUnit(t); } } break;
           case 'phantomduel': ev.dmgBy = ev.dmgBy || {}; { const k = S.round + ':' + A.id; ev.dmgBy[k] = (ev.dmgBy[k] || 0) + Math.max(lost, 0); }
             if(t.status && t.status.intangible) phCounter(t, A); break;
-          case 'runeshaman': { const Y = 2 + NH(); if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; } ev.hits++; if(ev.hits % Y === 0 && ev.runes > 0){ ev.runes--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#7ad8ff', '#fff06a'], 8, {dist:44, sz:4, shape:'glint', dur:480}); } catch(x){} updateUnit(t); } } break; }
+          case 'runeshaman': { const Y = 3 + NH(); if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; } ev.hits++; if(ev.hits % Y === 0 && ev.runes > 0){ ev.runes--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#7ad8ff', '#fff06a'], 8, {dist:44, sz:4, shape:'glint', dur:480}); } catch(x){} updateUnit(t); } } break; }
           case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ t.passive.thorns = Math.min(5, (t.passive.thorns || 2) + 1); if(!PREVIEW) updateUnit(t); } break;
         }
       }
@@ -516,7 +516,7 @@ window.EL_NOTES = {
   juggernaut:'Pressure 0-3 (+3 Schaden pro Punkt), Zyklus 5: Grind, Piston Punch, Steamroll, Full Steam, Venting (kein Angriff, Vulnerable 2). Jeder Ice-Stapel senkt den Druck um 1, Frozen verschiebt den Zyklus.',
   granitetitan:'Stone Plates 3: jeder Treffer -N Schaden; ein Einzeltreffer ab 12 x Biomfaktor bricht eine Platte; 0 Platten = Crumbling (+25 %). Titan Fist +2 pro Platte, Stone Skin +1 Platte.',
   dwarfthane:'Shield Wall: steht ein Verbuendeter vor ihm, nehmen Einzeltreffer 50 % weniger (Flaeche, Zufall, DoT ignorieren). War Horn ruft genau einen Tank (Pebble Golem oder Shieldbearer im Wechsel), nie mehr als einen vor ihm; nach dessen Tod Neubeschwoerung nach 1-2 Runden. Ohne Wand: Last Stand +2 Str.',
-  runeshaman:'Storm Runes (max 4): Gather +2, Static +1. Lightning Storm = Runen+1 Blitze auf Zufallshelden, danach 0. Je 2+Helden Treffer pro Runde erdet eine Rune.',
+  runeshaman:'Storm Runes (max 4): Gather +2, Static +1. Lightning Storm = Runen+1 Blitze auf Zufallshelden, danach 0. Je 3+Helden Treffer pro Runde erdet eine Rune.',
   colossalworm:'Tremor: Burrow markiert einen Helden, Emerge & Devour trifft ihn (Taunt geht vor). Wird der Biss komplett geblockt: Choking (naechster Zug aus, Vulnerable 2).',
   scarabqueen:'Lay Eggs: 2 Eier (je 6 Basis-HP), schluepfen nach 2 Zuegen zu Scarabs (+1 Str). Stirbt die Koenigin, zerfallen die Eier.',
   cactuswarlord:'Bristling: Thorns 2, jeder dritte Treffer +1 Thorns (max 5). Whirling Scimitars: Schaden + 1 pro Thorn ueber 2, danach Thorns 2.',
