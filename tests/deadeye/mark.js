@@ -9,13 +9,13 @@
  for(const [m, key, v, per, lab] of [[50, 'de_piercinground', {}, 1, 'Detonate 1, 50 Mark'], [200, 'de_piercinground', {}, 1, '200 Mark'], [50, 'de_piercinground', {foil:true}, 1, 'Foil (Detonate bleibt 1), 50 Mark']]){
    const base = {de_piercinground:{N:8, F:12}}[key][v.foil ? 'F' : 'N'];
    const r = await one(() => { D.E(0).status.mark = m; }, key, {v}); const hit = Math.round(base * (1 + Math.min(30, m) / 100)), boom = Math.round(m * per * (1 + Math.min(30, m) / 100));
-   ck('Detonate', lab + ': Gesamtschaden', hit + boom, lose(r.a, r.b), `Treffer ${hit} + Detonate ${boom}`); ck('Detonate', lab + ': alle Marks verbraucht', 0, r.b.e[0].mark); }
+   ck('Detonate', lab + ': Gesamtschaden', hit + boom, lose(r.a, r.b), `Treffer ${hit} + Detonate ${boom}`); ck('Detonate', lab + ': alle Marks verbraucht (Foil: danach 5 Mark durch foilMark)', v.foil ? 5 : 0, r.b.e[0].mark); }
  // Blast Arrow: erst Detonate, dann neu markieren
  { const r = await one(() => { D.E(0).status.mark = 40; }, 'de_blastarrow'); ck('Detonate', 'Blast Arrow 40 Mark: 6*1.3 + 40*1.3, danach 10 Mark', [Math.round(6 * 1.3) + Math.round(40 * 1.3), 10], [lose(r.a, r.b), r.b.e[0].mark]); }
  // Grand Detonation trifft alle
  { const r = await one(() => { D.E(0).status.mark = 40; D.E(1).status.mark = 10; }, 'de_granddet', {en:5, tgt:undefined}); ck('Detonate', 'Grand Detonation: jeder Gegner eigene Marks (40/10/0)', [Math.round(8 * 1.3) + Math.round(80 * 1.3), Math.round(8 * 1.1) + Math.round(20 * 1.1), 8], [0,1,2].map(i => lose(r.a, r.b, i)), 'Marks danach ' + r.b.e.map(e => e.mark)); }
  // Mark-Abbau
- { D.fresh(); D.silence(); D.E(0).status.mark = 25; D.E(1).status.mark = 4; D.E(2).status.mark = 5; await D.endRound(); ck('Mark-Abbau', 'Ende der Gegnerrunde: 25->20, 4->0, 5->0', [20, 0, 0], D.snap().e.map(e => e.mark)); }
+ { D.fresh(); D.silence(); D.E(0).status.mark = 25; D.E(1).status.mark = 4; D.E(2).status.mark = 5; await D.endRound(); ck('Mark-Abbau', 'Marks verfallen nicht: 25, 4, 5 bleiben', [25, 4, 5], D.snap().e.map(e => e.mark)); }
  { D.fresh(); D.silence(); await D.play('ranger', 'de_endlesshunt', {en:5}); D.E(0).status.mark = 25; D.silence(); await D.endRound(); ck('Endless Hunt', 'Marks verfallen nicht', 25, D.E(0).status.mark); }
  // Marked Pack
  { const r = await one(() => { D.E(0).status.mark = 30; }, 'de_markedpack', {en:5}); ck('Marked Pack', '30 Mark kopiert (max 25) auf andere', [30, 25, 25], r.b.e.map(e => e.mark)); }
