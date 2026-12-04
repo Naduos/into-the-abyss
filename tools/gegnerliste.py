@@ -1,24 +1,34 @@
 import asyncio, json
 from playwright.async_api import async_playwright
 JS = r"""(()=>{
-const ATK={normal:'Angriff',front:'Front Attack',back:'Back Attack',aoe:'Area Attack',splash:'Splash Attack',pierce:'Piercing Attack'};
+const ATK={normal:'Angriff',front:'Front Attack',back:'Back Attack',aoe:'Area Attack',splash:'Splash Attack',pierce:'Piercing Attack',exec:'Royal Execution'};
 const fmt = m => { const p=[];
   if(m.dmg) p.push(`${ATK[m.atk||'normal']||'Angriff'} ${m.dmg}${m.hits>1?'×'+m.hits:''}`);
   const k={block:'Block',taunt:'Taunt',bulwark:'Bulwark %',healLow:'heilt schwächsten Verbündeten',healAllies:'heilt alle Verbündeten',healSelf:'heilt sich',cleanse:'Cleanse (neuester Debuff, ganz)',cleanseHalf:'Cleanse (Hälfte aller Debuffs)',cleanseOwn:'',
    summon:'beschwört',rallyStr:'Stärke für alle Verbündeten',strength:'Stärke',poison:'Poison',burn:'Burn',brittle:'Brittle',weak:'Weak',vulnerable:'Vulnerable',drain:'Drain (−Energie)',hex:'Hex-Karten',
    leech:'Lebensraub',protect:'Block für schwächsten Verbündeten',blockAllies:'Block für alle Verbündeten',armorUp:'Rüstung +',thornsUp:'Thorns +',burrow:'gräbt sich ein (Intangible)',vanish:'verschwindet (Intangible)',aegis:'Aegis',needsAegis:'nur solange Aegis hält'};
+  if(m.exec) p.push('trifft jeden Condemned-Helden einmal pro Stapel (danach Condemned 0; sonst: Block + Stärke 1)');
+  if(m.cata) p.push('+3 Schaden pro Condemned-Stapel im Team');
+  if(m.layers) p.push(`Aegis-Schichten ${m.layers} (je ${m.aegis} Punkte, ein Treffer bricht höchstens eine Schicht)`);
+  if(m.charge) p.push('lädt (stellt 1 gebrochene Schicht her), Strahl feuert im nächsten Zug');
+  if(m.perLayer) p.push(`+${m.perLayer} Schaden pro stehender Schicht`);
+  if(m.rad) p.push(m.rad==='rollers'?'Radiance +1 pro Sun-Roller':`Radiance +${m.rad}`);
+  if(m.sun) p.push('Burn nur auf Helden, die HP verlieren (Shade)');
+  if(m.night) p.push('Night: Radiance 0, Sunless (+30 % Schaden)');
+  if(m.corona) p.push(`Corona ${m.corona} (Devour the Sun in ${m.corona} Zügen)`);
+  if(m.st!==undefined) p.push('Sonnenuhr: '+['Dawn','Zenith','Dusk','Night','Eclipse'][m.st]);
   for(const [x,l] of Object.entries(k)) if(m[x]!==undefined && m[x]!==false && m[x]!==0){
     const v=m[x]; if(x==='summon') p.push(`${l} ${(MINIONS[v]||{name:v}).name}`);
     else if(x==='cleanse') p.push(v>1?`Cleanse (${v} neueste Debuffs, ganz)`:l);
     else if(x==='cleanseOwn') p.push('sich selbst');
-    else if(['taunt','cleanseHalf','leech','burrow','vanish','needsAegis'].includes(x)) p.push(l);
+    else if(['taunt','cleanseHalf','leech','burrow','vanish','needsAegis','exec','cata','layers','charge','perLayer','rad','sun','night','corona','st','dawn','vaBase'].includes(x)) p.push(l);
     else if(x==='bulwark') p.push(`Bulwark ${v}%`);
     else p.push(`${l} ${v}`.replace('+ ','+'));
   }
   if(!m.dmg && m.atk==='aoe' && p.length) p.push('auf ALLE Helden'); const extra=[]; if((m.healLow||m.healAllies) && (m.up||[])[1] && m.up[1].cleanse) extra.push('ab Biom 3 zusätzlich Cleanse'); if(m.if==='hurt') extra.push('wenn jemand verletzt ist'); if(m.if==='noTaunt') extra.push('nur vorne'); if(m.if==='debuffed') extra.push('wenn ein Verbündeter Debuffs hat'); if(m.if==='canSummon') extra.push('wenn Platz'); if(m.cd) extra.push(`Abklingzeit ${m.cd}`); if(m.minTier) extra.push(`ab Biom ${m.minTier+1}`);
   return `**${m.name}** – ${p.join(', ')||'–'}${extra.length?` *(${extra.join(', ')})*`:''}`; };
 const roleName = c => (ENEMY_CLASSES[c]||{name:c}).name;
-const pas = P => P ? Object.entries(P).map(([k,v])=>({thorns:`Thorns ${v}`,armor:`Rüstung ${v}`,regrow:'wächst nach',phase:'Phase (jede 2. Runde Intangible)',lifesteal:'Lebensraub',summoner:'Diener fliehen bei Tod',bond:'Wut, wenn der Partner fällt',interrupt:'unterbricht euren Zug, führt dann seinen Intent aus und verwandelt sich danach',split:'teilt sich'}[k]||k)).join(', ') : '';
+const pas = P => P ? Object.entries(P).map(([k,v])=>({thorns:`Thorns ${v}`,armor:`Rüstung ${v}`,regrow:'wächst nach',phase:'Phase (jede 2. Runde Intangible)',lifesteal:'Lebensraub',summoner:'Diener fliehen bei Tod',bond:'Wut, wenn der Partner fällt',interrupt:'unterbricht euren Zug, führt dann seinen Intent aus und verwandelt sich danach',split:'teilt sich',growthRing:`Growth Rings ${v}`,stonePlates:`Stone Plates ${v}`,boneWard:'Bone Ward',entwined:'Entwined',undying:'Undying',shieldWall:'Shield Wall',bristling:'Bristling',shimmer:'Shimmer (Intangible, solange Mirages stehen)'}[k]||k)).join(', ') : '';
 const collect = (ai, base) => { const seen=new Map(); const forms=['wolf','bear','serpent','hawk'];
   const saveE=S.enemies; const fake=()=>({dead:false,hp:10,maxHp:100,minion:true,key:'imp',status:{},passive:{}});
   for(const scen of [[],[fake(),fake()]]){ S.enemies=scen;
@@ -42,7 +52,8 @@ for(const [bk,B] of Object.entries(BIOMES)){
   out.push(`\n### Elites (eigenes Moveset, wechseln meist der Reihe nach)\n`);
   for(const ek of B.elites){ const el=BIOME_ELITES[ek];
     for(const p of (el.parts||[el])){ const acts=collect(p.ai,{}).map(x=>fmt(x.m));
-      out.push(`- **${p.name}**${el.parts?` (${el.name})`:''} · ${p.hp} HP${p.passive?` · ${pas(p.passive)}`:''}\n`+acts.map(a=>`  - ${a}`).join('\n')); } }
+      out.push(`- **${p.name}**${el.parts?` (${el.name})`:''} · ${p.hp} HP${p.passive?` · ${pas(p.passive)}`:''}\n`+acts.map(a=>`  - ${a}`).join('\n')); }
+    if(window.EL_NOTES && EL_NOTES[ek]) out.push(`  - *Gimmick:* ${EL_NOTES[ek]}`); }
   const bk2=B.boss, bd=BIOME_BOSSES[bk2];
   out.push(`\n### Boss\n`);
   const bacts=collect(bd.ai,{});
@@ -50,7 +61,7 @@ for(const [bk,B] of Object.entries(BIOMES)){
   out.push(`- **${bd.name}** · ${bd.hp} HP${bd.passive?` · ${pas(bd.passive)}`:''}\n`+bacts.map(x=>`  - ${lab(x)}${fmt(x.m)}`).join('\n'));
 }
 out.push(`\n## Weitere Diener (Bosse/Elites)\n`);
-for(const k of ['imp','bones']){ const d=MINIONS[k]; out.push(`- **${d.name}** · ${roleName(d.ecls)} · ${d.hp[0]}–${d.hp[1]} HP\n`+d.moves.map(fmt).map(a=>`  - ${a}`).join('\n')); }
+for(const k of ['imp','bones','dwshield']){ const d=MINIONS[k]; out.push(`- **${d.name}** · ${roleName(d.ecls)} · ${d.hp[0]}–${d.hp[1]} HP\n`+d.moves.map(fmt).map(a=>`  - ${a}`).join('\n')); }
 out.push(`\n## Sonder-Elite\n`);
 out.push(`- **${SMITH.name}** · ${SMITH.hp} HP · ${pas(SMITH.passive)}\n`+collect(SMITH.ai,{}).map(x=>`  - ${fmt(x.m)}`).join('\n'));
 out.push(`\n## Event-Gegner (Biom-Events)\n`);
