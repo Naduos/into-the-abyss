@@ -43,9 +43,9 @@ EBA_ART.bloodbloom = (st = {}) => { const id = uid('bq', st), on = st.root;
   const RD = '#c8203a', RDD = '#6a0a1c', RL = '#f05a6a', G = '#3a8a3a', GD = '#1a4a22';
   const d = defs(lg(id + 'p', RL, RD, true, RDD) + lg(id + 'pb', '#b01a30', '#4a0614') + lg(id + 'st', '#6ac04a', GD, false) + rg(id + 'f', '#fff0a8', '#e8a820', .4, .35, .8)
     + lg(id + 'gd', '#ffe58a', '#c8901e') + lg(id + 'rt', '#8a1a2a', '#3a0610') + glowG(id + 'rg', '#ff2a4a', .7));
-  const rootsCol = on ? '#e8203a' : `url(#${id}rt)`;
-  const roots = (on ? glow(40, 214, 30, id + 'rg') + glow(10, 216, 20, id + 'rg') : '') + limb(`M84 210 Q60 208 40 214 Q20 218 ${on ? -12 : 6} 214`, on ? 4 : 3.4, rootsCol) + limb(`M90 212 Q70 220 44 220 L${on ? 0 : 20} 222`, on ? 3.4 : 2.6, rootsCol) + limb('M100 210 Q120 214 142 216', 3, `url(#${id}rt)`)
-    + (on ? `<path d="M40 214 Q20 218 -12 214" stroke="#ffb0b8" stroke-width="1.2" fill="none" stroke-dasharray="3 7" opacity=".9"/>` + C(-12, 214, 3, RL, 1.2) : '');
+  const RT = '#8a1a2a';   // Wurzelfarbe = Farbe der Laufzeit-Ranke (links.js), damit sie nahtlos aus ihr herauswächst
+  const roots = (on ? glow(60, 212, 20, id + 'rg') : '') + limb('M90 212 Q70 220 44 220 L22 222', 2.6, `url(#${id}rt)`) + limb('M100 210 Q120 214 142 216', 3, `url(#${id}rt)`)
+    + (on ? limb('M86 208 Q74 210 64 213 L56 214', 4, RT) + `<path d="M86 208 Q74 210 64 213 L56 214" stroke="#e8405a" stroke-width="1" fill="none" stroke-dasharray="3 5" opacity=".85"/>` : limb('M84 210 Q60 208 40 214 Q20 218 6 214', 3.4, `url(#${id}rt)`));
   const leaves = P('M90 170 Q60 156 44 170 Q62 182 90 178Z', `url(#${id}st)`, 2) + P('M96 186 Q124 168 144 180 Q124 194 96 192Z', `url(#${id}st)`, 2) + line('M88 174 Q66 168 50 170 M98 188 Q120 180 138 180', GD, 1.2);
   const stem = P('M84 212 Q80 170 90 120 L102 120 Q96 170 102 212Z', `url(#${id}st)`, 2.4) + P('M74 212 Q92 202 112 212Z', GD, 2);
   const pet = (a, rl, w, g) => `<path d="M0 0 Q${-w} ${-rl * .45} ${-w * .3} ${-rl} Q0 ${-rl * 1.08} ${w * .3} ${-rl} Q${w} ${-rl * .45} 0 0Z" transform="translate(92 96) rotate(${a})" fill="${g}" stroke="${OL}" stroke-width="2.2" stroke-linejoin="round"/>`;
@@ -56,7 +56,7 @@ EBA_ART.bloodbloom = (st = {}) => { const id = uid('bq', st), on = st.root;
   const crown = [-18, -9, 0, 9, 18].map((x, i) => limb(`M${92 + x * .5} 76 L${92 + x} ${54 - (i % 2 ? 0 : 6)}`, 2.2, '#e8b830') + C(92 + x, 52 - (i % 2 ? 0 : 6), 4, `url(#${id}gd)`, 1.6)).join('');
   const scepter = limb('M26 200 L30 66', 3.6, `url(#${id}gd)`) + C(30, 58, 9, RD, 2) + [0, 72, 144, 216, 288].map(a => `<ellipse cx="30" cy="50" rx="3" ry="6" transform="rotate(${a} 30 58)" fill="${RL}" stroke="${OL}" stroke-width="1"/>`).join('') + C(30, 58, 4, `url(#${id}gd)`, 1.2);
   const arm = limb('M88 140 Q56 150 32 140', 4.6, `url(#${id}st)`) + E(31, 140, 5, 5, '#4a9a3a', 1.6);
-  return svg(180, 226, d + shadow(92, 216, 60, 6) + roots + stem + leaves + petals + crown + face + scepter + arm + anc('root', on ? 6 : 40, 214));
+  return svg(180, 226, d + shadow(92, 216, 60, 6) + roots + stem + leaves + petals + crown + face + scepter + arm + anc('root', 56, 214));
 };
 EBA_KEYS.bloodbloom = 'b_bloodbloom';
 EBA_STATES.bloodbloom = [['Normal', {}], ['Bloodroot', {root:1}]];

@@ -16,7 +16,7 @@ const EBA_LINK = {
   soul: {col:'#6aff8a', core:'#e0ffe8', w:2.6, fa:[.6, .48], fb:[.5, .45]},
   rune: {col:'#5ff0ff', core:'#e8ffff', w:2.6, fa:[.22, .65], fb:[.75, .55]},
   vine: {col:'#7ce05a', core:'#e4ffc8', w:3, fa:[.27, .6], fb:[.7, .6]},
-  root: {col:'#c8203a', core:'#ff8a9a', w:3.6, fa:[.45, .97], fb:[.5, .985], ground:true},
+  root: {col:'#8a1a2a', core:'#e8405a', w:4, fa:[.31, .95], fb:[.5, .955], ground:true},
 };
 const EBA_LK = {host:null, svg:null, items:new Map(), run:false, extra:() => []};
 function ebaAnchor(u, kind, frac){
@@ -45,6 +45,9 @@ function ebaLinksEnsure(){
     o.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:4;overflow:visible';
     o.innerHTML = '<defs><filter id="ebaLkGlow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.6"/></filter></defs>';
     host.appendChild(o); EBA_LK.svg = o;
+    const bk = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); bk.setAttribute('class', 'ebaLinks ebaLinksBack');
+    bk.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible';
+    host.insertBefore(bk, host.firstChild); EBA_LK.back = bk;
   }
   return EBA_LK.svg;
 }
@@ -61,6 +64,7 @@ function ebaLinksFrame(){
     const K = EBA_LINK[kind], key = `${a.id}>${b.id}:${kind}`, op = Math.min(ebaVisible(a), ebaVisible(b));
     const pa = ebaAnchor(a, kind, K.fa), pb = ebaAnchor(b, kind, K.fb); if(!pa || !pb) continue; seen.add(key);
     let it = EBA_LK.items.get(key); if(it && it.dying){ clearTimeout(it.dying); it.dying = null; }
+    if(K.ground){ if(!it){ it = ebaRootCreate(K); EBA_LK.items.set(key, it); } ebaRootUpdate(it, [pa[0] - HR.left, pa[1] - HR.top], [pb[0] - HR.left, pb[1] - HR.top], b, op); continue; }
     if(!it){ const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
       g.innerHTML = `<path class="gl" stroke="${K.col}" stroke-width="${K.w + 5}" fill="none" stroke-linecap="round" opacity=".55" filter="url(#ebaLkGlow)"/>`
         + `<path class="ol" stroke="#140d0a" stroke-width="${K.w + 2.6}" fill="none" stroke-linecap="round" opacity=".7"/>`
@@ -74,9 +78,50 @@ function ebaLinksFrame(){
     it.g.querySelector('.cb').setAttribute('cx', B[0]); it.g.querySelector('.cb').setAttribute('cy', B[1]);
     it.g.style.opacity = op > .05 ? op : 0;
   }
-  for(const [key, it] of EBA_LK.items) if(!seen.has(key)){ it.g.style.opacity = 0; if(!it.dying){ it.dying = setTimeout(() => { it.g.remove(); EBA_LK.items.delete(key); }, 400); } }
+  for(const [key, it] of EBA_LK.items) if(!seen.has(key)){ (it.parts || [it.g]).forEach(g => g.style.opacity = 0); if(!it.dying){ it.dying = setTimeout(() => { (it.parts || [it.g]).forEach(g => g.remove()); EBA_LK.items.delete(key); }, 500); } }
 }
 function ebaLinksStart(){ if(EBA_LK.run) return; EBA_LK.run = true; const tick = () => { if(!EBA_LK.run) return; try { ebaLinksFrame(); } catch(e){} requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
-function ebaLinksStop(){ EBA_LK.run = false; if(EBA_LK.svg) EBA_LK.svg.remove(); EBA_LK.svg = null; EBA_LK.items.clear(); }
+function ebaLinksStop(){ EBA_LK.run = false; if(EBA_LK.svg) EBA_LK.svg.remove(); if(EBA_LK.back) EBA_LK.back.remove(); EBA_LK.svg = null; EBA_LK.items.clear(); }
 /* alte Einmal-Aufrufe aus den Entwurfsbildern */
 function ebaLinksAuto(extra = []){ const ex = extra.map(p => Array.isArray(p) ? p : [p.from, p.to, p.kind]); EBA_LK.extra = () => ex; ebaLinksStart(); ebaLinksFrame(); }
+
+/* ---- Bloodroot: Ranke wächst aus dem Wurzelfuß der Queen, läuft am Boden (hinter den Figuren) und umschlingt die Füße des Helden (vor ihm) ---- */
+function ebaRootCreate(K){
+  const NS = 'http://www.w3.org/2000/svg', back = document.createElementNS(NS, 'g'), front = document.createElementNS(NS, 'g');
+  const vine = c => `<path class="${c}o" stroke="#140d0a" stroke-width="${K.w + 3.4}" fill="none" stroke-linecap="round"/><path class="${c}m" stroke="${K.col}" stroke-width="${K.w}" fill="none" stroke-linecap="round"/><path class="${c}v" stroke="${K.core}" stroke-width="1" fill="none" stroke-dasharray="3 5" opacity=".85"/>`;
+  back.innerHTML = vine('r') + `<g class="th"></g><path class="pulse" stroke="#ff2a3a" stroke-width="${K.w - .6}" fill="none" stroke-linecap="round" opacity="0"/><path class="cbk"/>` + vine('cb');
+  front.innerHTML = vine('cf') + `<g class="thf"></g>`;
+  [back, front].forEach(g => { g.style.transition = 'opacity .45s ease'; g.style.opacity = 0; });
+  EBA_LK.back.appendChild(back); EBA_LK.svg.appendChild(front);
+  return {g:back, back, front, parts:[back, front], born:performance.now()};
+}
+function ebaRootUpdate(it, A, B, hero, op){
+  const f = v => v.toFixed(1), [x1, y1] = A, [x2, y2] = B, dx = x2 - x1, n = Math.max(3, Math.round(Math.abs(dx) / 70));
+  /* am Boden: sanfte Wellen (2–3 px), Höhe gleitet von Queen-Fuß zu Helden-Fuß */
+  let d = `M${f(x1)} ${f(y1)}`;
+  for(let i = 1; i <= n; i++){ const t0 = (i - 1) / n, t1 = i / n, xm = x1 + dx * (t0 + t1) / 2, ym = y1 + (y2 - y1) * (t0 + t1) / 2 + (i % 2 ? 2.6 : -2.2);
+    d += ` Q${f(xm)} ${f(ym)} ${f(x1 + dx * t1)} ${f(y1 + (y2 - y1) * t1)}`; }
+  /* Umschlingung der Füße: hintere Hälfte (hinter dem Helden), vordere Hälfte (vor dem Helden) */
+  const rx = 20, ry = 5.5, cx = x2, cy = y2 - 7;
+  const backArc = `M${f(cx - rx)} ${f(cy)} A${rx} ${ry} 0 0 1 ${f(cx + rx)} ${f(cy)} M${f(cx - rx + 4)} ${f(cy - 11)} A${rx - 4} ${ry} 0 0 1 ${f(cx + rx - 4)} ${f(cy - 11)}`;
+  const frontArc = `M${f(cx + rx)} ${f(cy)} A${rx} ${ry} 0 0 1 ${f(cx - rx)} ${f(cy)} Q${f(cx - rx - 2)} ${f(cy - 6)} ${f(cx - rx + 4)} ${f(cy - 11)} M${f(cx + rx - 4)} ${f(cy - 11)} A${rx - 4} ${ry} 0 0 1 ${f(cx - rx + 4)} ${f(cy - 11)}`;
+  const set = (g, c, dd) => g.querySelectorAll(`.${c}o,.${c}m,.${c}v`).forEach(p => p.setAttribute('d', dd));
+  set(it.back, 'r', d + ` L${f(cx - rx)} ${f(cy)}`); set(it.back, 'cb', backArc); set(it.front, 'cf', frontArc);
+  /* kleine Dornen entlang der Ranke */
+  const P = it.back.querySelector('.rm'), L = P.getTotalLength(); let th = '';
+  for(let s = 26; s < L - 30; s += 46){ const p = P.getPointAtLength(s), q = P.getPointAtLength(s + 2), a = Math.atan2(q.y - p.y, q.x - p.x) - Math.PI / 2 * ((s / 46 | 0) % 2 ? 1 : -1);
+    th += `<path d="M${f(p.x - 2)} ${f(p.y)} L${f(p.x + Math.cos(a) * 6)} ${f(p.y + Math.sin(a) * 6)} L${f(p.x + 2)} ${f(p.y)}Z" fill="#d8a0a8" stroke="#140d0a" stroke-width=".8"/>`; }
+  it.back.querySelector('.th').innerHTML = th;
+  it.front.querySelector('.thf').innerHTML = [-12, 0, 12].map(k => `<path d="M${f(cx + k - 2)} ${f(cy + ry - 1)} L${f(cx + k)} ${f(cy + ry + 4)} L${f(cx + k + 2)} ${f(cy + ry - 1)}Z" fill="#d8a0a8" stroke="#140d0a" stroke-width=".8"/>`).join('');
+  /* Wachsen beim Erscheinen (0,8 s), danach voll */
+  const age = (performance.now() - it.born) / 800, grow = Math.min(1, age);
+  it.back.querySelectorAll('.ro,.rm,.rv').forEach(p => { p.style.strokeDasharray = grow < 1 ? `${L * grow} ${L}` : (p.classList.contains('rv') ? '3 5' : 'none'); });
+  const coil = grow >= 1 ? 1 : 0; it.back.querySelectorAll('.cbo,.cbm,.cbv').forEach(p => p.style.opacity = coil); it.front.style.opacity = op > .05 ? op * coil : 0;
+  it.back.style.opacity = op > .05 ? op : 0;
+  /* Blut-Puls Held → Queen (ebaRootPulse) */
+  const pu = it.back.querySelector('.pulse'); pu.setAttribute('d', d);
+  if(it.pulseT){ const t = (performance.now() - it.pulseT) / 900; if(t >= 1){ it.pulseT = 0; pu.setAttribute('opacity', 0); } else { pu.setAttribute('opacity', .95); pu.style.strokeDasharray = `26 ${L + 40}`; pu.style.strokeDashoffset = -(L * (1 - t)) + 13; } }
+  it.L = L;
+}
+/* beim Heilen der Queen aufrufen: Blut läuft sichtbar die Ranke entlang zur Queen */
+function ebaRootPulse(queen){ for(const [key, it] of EBA_LK.items) if(it.parts && key.startsWith(queen.id + '>')) it.pulseT = performance.now(); }
