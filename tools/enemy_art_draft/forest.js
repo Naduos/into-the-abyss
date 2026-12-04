@@ -99,7 +99,7 @@ EA2_BODY.vine = Pl => { const T = tones(Pl), id = Pl.id, thorny = has(Pl, 'bramb
   const head = `${P('M39 40 Q41 13 60 11 Q81 13 83 40 Q79 61 60 63 Q41 61 39 40Z', `url(#${id}hd)`, 2.4)}${shade('M72 18 Q83 26 83 40 Q79 61 60 63 Q76 52 72 18Z', T.mD, .5)}
     ${limb('M58 12 Q55 3 47 3', 2.4, Pl.a)}${limb('M62 12 Q68 1 76 5', 2.4, Pl.a)}${lv(47, 3, 190, .6)}${lv(76, 5, -30, .6)}${hl('M45 26 Q48 18 55 16', .28, 1)}`;
   const face = `${eye(52, 38, 4.4, Pl.e, -1)}${eye(69, 38, 4.4, Pl.e, 1)}${teeth(60.5, 51, 15, 5.4, '#f2ead6', 4)}`;
-  return {svg:`${d}${shadow(60, 30)}${roots}${body}${thorns}${leaves}${arms}${head}${face}`, f:[24, 92], b:[94, 70], h:[60, 4]}; };
+  return {svg:`${d}${shadow(60, 30)}${roots}${body}${thorns}${leaves}${arms}${head}${face}`, f:[24, 92], b:[94, 70], h:[60, 4], skin:T.m}; };
 
 /* ---------- Farn (Mother Fern) ---------- */
 EA2_BODY.fern = Pl => { const T = tones(Pl), id = Pl.id;

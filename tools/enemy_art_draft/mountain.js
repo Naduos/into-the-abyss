@@ -58,5 +58,5 @@ EA2_BODY.dwarf = Pl => { const T = tones(Pl), id = Pl.id;
   const eyes = `${eye(52, 56.4, 3.2, '#fff', -1)}${eye(68, 56.4, 3.2, '#fff', 1)}${E(60, 61.6, 5, 4, mix(Pl.m, '#c05040', .25), 1.4)}${E(58.6, 60.4, 1.4, 1, '#fff', 0, ' opacity=".35"')}`;
   const helm = `${P('M38 50 Q39 25 60 24 Q81 25 82 50Z', `url(#${id}hm)`, 2.2)}${P('M57.6 24.4 H62.4 V50 H57.6Z', '#8a909c', 1.2)}${P('M35 46.4 H85 Q86 49 85 51.4 H35 Q34 49 35 46.4Z', '#8a909c', 1.8)}
     ${P('M57.6 51 H62.4 L61.6 58 H58.4Z', '#9aa0ac', 1.2)}${[42, 50, 70, 78].map(x => C(x, 49, 1.1, '#3a3e48', 0)).join('')}${hl('M44 40 Q46 31 54 28', .32, 1)}`;
-  return {svg:`${d}${shadow(60, 36)}${legs}${body}${arms}${face}${beard}${eyes}${helm}`, f:[16, 104], b:[104, 104], h:[60, 24]}; };
+  return {svg:`${d}${shadow(60, 36)}${legs}${body}${arms}${face}${beard}${eyes}${helm}`, f:[16, 104], b:[104, 104], h:[60, 24], skin:`url(#${id}sk)`}; };
 })();

@@ -141,7 +141,10 @@ function enemyArt2(art){
   const place = (k, at, rot, flip) => `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot})${flip ? ' scale(-1 1)' : ''}">${WP(k)(art.orb || art.glow)}</g>`;
   let back = '', front = '';
   if(!B.noHands){
-    if(w && TWIN[w]){ back += place(w, B.b, 24, true); front += place(w, B.f, -24); }   // rechte Waffe = gespiegelte linke
+    if(w && TWIN[w]){                                                  // rechte Waffe = gespiegelte linke; beide vor dem Körper,
+      const fist = (at, rot, flip) => B.skin ? `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot})${flip ? ' scale(-1 1)' : ''}">` +   // Finger umgreifen den Stiel sichtbar
+        `${EA2.P('M-5 -3.6 Q0 -5 5 -3.6 Q6.4 0 5 3.6 Q0 5 -5 3.6 Q-6.4 0 -5 -3.6Z', B.skin, 1.4)}${EA2.line('M-4.4 -1.2 H4.4 M-4.4 1.4 H4.4', EA2.OL, .9, .6)}</g>` : '';
+      front += place(w, B.b, 24, true) + place(w, B.f, -24) + fist(B.b, 24, true) + fist(B.f, -24); }
     else if(w && o){ back += place(w, B.b, 18); front += place(o, [B.f[0] + 4, B.f[1] - 4], 0); }
     else if(w){ front += place(w, B.f, w === 'bow' || w === 'crossbow' ? 0 : -18); }
     else if(o){ front += place(o, [B.f[0] + 4, B.f[1] - 4], 0); }

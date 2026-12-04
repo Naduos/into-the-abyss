@@ -35,7 +35,7 @@ EA2_BODY.skeleton = Pl => { const T = tones(Pl), id = Pl.id, robe = Pl.a !== '#7
     ${glowEye(51, 30, 2.4, 2.4, Pl.e)}${glowEye(69, 30, 2.4, 2.4, Pl.e)}${P('M60 36 L57 42 H63Z', '#160c0c', 0)}
     ${P('M48 46 H72 L71 52 Q60 55 49 52Z', mix(Pl.m, Pl.d, .15), 1.2)}${line('M53 46 V52.6 M57 46 V53.4 M61 46 V53.6 M65 46 V53.2 M69 46 V52.4', Pl.d, 1.1)}
     ${line('M43 34 Q44 40 47 42 M77 34 Q76 40 73 42', Pl.d, 1, .5)}${hl('M46 19 Q50 13 57 12', .32, 1)}`;
-  return {svg:`${d}${shadow(60, 32)}${legs}${pelvis}${robe ? '' : spine}${sternum}${robeSvg}${shoulders}${arms}${neck}${skull}`, f:[26, 84], b:[92, 82], h:[60, 10]}; };
+  return {svg:`${d}${shadow(60, 32)}${legs}${pelvis}${robe ? '' : spine}${sternum}${robeSvg}${shoulders}${arms}${neck}${skull}`, f:[26, 84], b:[92, 82], h:[60, 10], skin:Pl.m}; };
 
 /* ---------- Zombie (Grave Warden, Plague Nurse, Rotting Crossbowman, Ghoul Ravager) ---------- */
 EA2_BODY.zombie = Pl => { const T = tones(Pl), id = Pl.id, nurse = has(Pl, 'nurse'), ghoul = has(Pl, 'ghoul');
