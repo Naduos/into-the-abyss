@@ -19,7 +19,7 @@ const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts: 'da
 } });
 w = dom.window;
  setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8'));
-  w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; if(FASTER_ON){ updateUnit = function(){}; refreshUI = function(){}; updateIncoming = function(){}; updateCounters = function(){}; syncRage = function(){}; } }'.replace('process_fast', process.env.FAST ? 'true' : 'false').replace('FASTER_ON', process.env.FASTER ? 'true' : 'false')); res(); }, 800); });
+  w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; fitEnemySide = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; if(FASTER_ON){ updateUnit = function(){}; refreshUI = function(){}; updateIncoming = function(){}; updateCounters = function(){}; syncRage = function(){}; } }'.replace('process_fast', process.env.FAST ? 'true' : 'false').replace('FASTER_ON', process.env.FASTER ? 'true' : 'false')); res(); }, 800); });
 (async () => {
   const idle = async () => { const te = Date.now() + 1000 * 60; for(let i = 0; i < 40000 && Date.now() < te; i++){ if(!w.eval('busy()')) return true; await new Promise(r => setTimeout(r, 0)); } return false; };
   const res = [];

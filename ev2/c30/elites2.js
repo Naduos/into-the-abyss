@@ -18,7 +18,7 @@ ST('growthRing', ring('#e0a040'), (n, u) => `Growth Rings ${n}: +${n} Thorns, Ro
 ST('bloodroot', `<path d="M8 40 Q10 22 20 14 Q18 8 22 4 M20 40 Q22 26 18 18 M32 40 Q30 24 26 16" stroke="#8a1a2a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="6" r="5" fill="#ff5a7a" stroke="#4a0a18" stroke-width="2"/>`,
   n => `Bloodroot: whenever the hero loses HP, the Bloodbloom Queen heals ${NH() === 1 ? '35%' : 'half'} of it. Her plants attack only this hero. ${n} turn${n > 1 ? 's' : ''} left. Cleansable.`);
 ST('entwined', `<path d="M12 4 Q30 14 12 24 Q-2 32 14 42 M28 4 Q10 14 28 24 Q42 32 26 42" stroke="#3a8a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 4 Q30 14 12 24 Q-2 32 14 42 M28 4 Q10 14 28 24 Q42 32 26 42" stroke="#1a3a10" stroke-width="1.6" fill="none"/>`,
-  () => `Entwined: if one twin falls while the other still stands, it regrows from a seed after ${NH() === 1 ? 3 : 2} turns with 60% HP. Defeat both to end it. Unremovable.`, {flag:true});
+  () => `Entwined: if one twin falls while the other still stands, it regrows from a seed after ${NH() !== 2 ? 3 : 2} turns with 50% HP. Defeat both to end it. Unremovable.`, {flag:true});
 ST('vineSeed', `<ellipse cx="20" cy="26" rx="13" ry="16" fill="#6a8a2a" stroke="#1a2a08" stroke-width="3"/><path d="M20 12 Q24 4 30 6 M20 12 Q14 4 8 8" stroke="#2a6a1a" stroke-width="3" fill="none"/>`, n => `Vine Seed ${n}: regrows in ${n} turn${n > 1 ? 's' : ''}. Unremovable.`);
 ST('bGrip', `<path d="M8 40 L8 20 Q8 10 14 12 L14 8 Q14 2 20 4 L20 6 Q24 0 28 4 L28 8 Q34 6 34 14 L34 26 Q34 40 20 42Z" fill="#4a8a2a" stroke="#1a2a08" stroke-width="3"/><path d="M14 16 L10 12 M22 12 L22 6 M30 14 L34 10" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`,
   n => `Bramble Grip ${n}: holds a hero. ${n} more damage breaks the grip and leaves the Bramble Golem Vulnerable. Unremovable.`);
@@ -33,7 +33,7 @@ ST('undying', `<circle cx="20" cy="22" r="15" fill="#2a4a3a" stroke="#0a1a10" st
 ST('boneWard', `<path d="M20 3 L35 9 V24 Q35 38 20 43 Q5 38 5 24 V9Z" fill="#e8e0cc" stroke="#4a4a3a" stroke-width="3"/><circle cx="14" cy="20" r="3.5" fill="#2a2a1a"/><circle cx="26" cy="20" r="3.5" fill="#2a2a1a"/><path d="M15 31 H25" stroke="#2a2a1a" stroke-width="3"/>`,
   () => `Bone Ward: while Raised Bones stand, 40% of every hit on the Necromancer strikes his Bones instead. Poison and Burn ignore it. Unremovable.`, {flag:true});
 ST('enGarde', `<path d="M6 40 L32 8 M34 40 L8 8" stroke="#b8d8ff" stroke-width="4" stroke-linecap="round"/><path d="M4 12 L12 4 M36 12 L28 4" stroke="#4a6a9a" stroke-width="4" stroke-linecap="round"/>`,
-  () => `En Garde: every hit against the Phantom Duelist is answered with damage to the attacker (at most 2 times per hero each round). Unremovable.`, {flag:true});
+  () => `En Garde: every hit against the Phantom Duelist is answered with damage to the attacker (at most once per hero each round). Unremovable.`, {flag:true});
 ST('exposed', `<path d="M20 4 L32 40" stroke="#b8d8ff" stroke-width="4" stroke-linecap="round"/><path d="M26 22 L16 26 L24 32" stroke="#ff6a4a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   () => `Exposed: takes 25% more damage. Unremovable.`, {flag:true});
 ST('challenged', `<path d="M10 40 V20 Q10 12 18 12 H30 V28 Q30 40 20 42Z" fill="#d8ecff" stroke="#3a5a8a" stroke-width="3"/><path d="M14 12 V4 M20 12 V2 M26 12 V4" stroke="#3a5a8a" stroke-width="4" stroke-linecap="round"/>`,
@@ -97,7 +97,7 @@ const heroTotalHp = h => h.hp;
 const mirror = (e, k, v, keepZero) => { if(v > 0) e.passive[k] = v; else if(keepZero) e.passive[k] = '0'; else delete e.passive[k]; };
 const pressureOf = e => { const it = e.intent; if(!it || it.elx === 'vent' && false) return 0; const idx = ((e.turn || 1) - 1) % 5; return idx <= 3 ? Math.max(0, Math.min(3, idx - (e.status.ice || 0))) : 0; };
 const SYNC = {
-  thornwood: e => { const r = EV(e).ring || 0; mirror(e, 'growthRing', r, true); e.passive.thorns = 2 + r; },
+  thornwood: e => { const r = EV(e).ring || 0; mirror(e, 'growthRing', r, true); e.passive.thorns = 3 + r; },
   vampirelord: e => mirror(e, 'chalice', EV(e).chal || 0, true),
   granitetitan: e => { const p = EV(e).plates || 0; if(p > 0){ e.passive.stonePlates = p; delete e.passive.crumbling; } else { delete e.passive.stonePlates; e.passive.crumbling = 1; } },
   juggernaut: e => { if(!e.dead){ mirror(e, 'pressure', pressureOf(e), true); if(e.intent && e.intent.elx === 'vent' && !e.intentDone) e.passive.overheated = 1; else delete e.passive.overheated; } },
@@ -127,8 +127,8 @@ BIOME_ELITES.briarblades.desc = BE.briarblades.desc = 'Two vine duelists joined 
 P('bramblegolem', {elk:'bramblegolem', passive:{}, hp:112, desc:'A walking thicket that grips the front hero. Deal enough damage to the golem to break the grip.',
   ai:e => { const t = (e.turn - 1) % 3; if(t === 0) return {atk:'front', dmg:12, taunt:1, elx:'hug', name:'Thorn Hug'}; if(t === 1) return {atk:'splash', dmg:10, name:'Bramble Burst'};
     return ev0(e).grip ? {atk:'normal', dmg:20, elx:'crush', name:'Crush'} : {healSelf:12, block:8, cleanse:1, name:'Regrowth'}; }});
-P('vampirelord', {elk:'vampirelord', passive:{}, hp:94, desc:'Stores the blood it drains in a Blood Chalice and drinks it every fourth turn. A big hit spills the chalice.',
-  ai:e => { const t = (e.turn - 1) % 4; if(t === 0) return {atk:'normal', dmg:15, name:'Drain Bite'}; if(t === 1) return {atk:'aoe', dmg:5, hits:3, name:'Blood Feast'};
+P('vampirelord', {elk:'vampirelord', passive:{}, hp:90, desc:'Stores the blood it drains in a Blood Chalice and drinks it every fourth turn. A big hit spills the chalice.',
+  ai:e => { const t = (e.turn - 1) % 4; if(t === 0) return {atk:'normal', dmg:14, name:'Drain Bite'}; if(t === 1) return {atk:'aoe', dmg:5, hits:3, name:'Blood Feast'};
     if(t === 2) return {summon:'nightbat', block:10, name:'Bat Swarm'}; return {atk:'normal', dmg:12, elx:'drink', name:'Drink Deep'}; }});
 P('lichking', {elk:'lichking', passive:{undying:1}, hp:80, desc:'His soul hides in a Phylactery. While it stands he rises again. Break it to lift his curses.',
   ai:e => ev0(e).hollow ? {name:'Rising from death', elx:'rise'} : [{hex:2, block:9, name:'Curse of Ages'}, {atk:'splash', dmg:11, name:'Soul Burst'}, {atk:'aoe', dmg:7, weak:1, name:'Frost Nova'}][(e.turn - 1) % 3]});
@@ -136,11 +136,11 @@ P('necromancer', {elk:'necromancer', passive:{summoner:1, boneWard:1}, hp:64, de
   ai:e => { const m = alive().filter(o => o.key === 'bones').length, need = NH() >= 3 ? 3 : 2;
     if(m < need && alive().length < 5) return {summon:'bones', block:8, name:'Raise Dead'};
     return e.turn % 2 ? {healAllies:6, atk:'normal', dmg:7, name:'Dark Mending'} : {atk:'splash', dmg:7, weak:1, name:'Soul Drain'}; }});
-P('phantomduel', {elk:'phantomduel', hp:96, desc:'Phases in and out. Phantom rounds answer every hit with a counter, solid rounds expose him and he challenges his best attacker.'});
+P('phantomduel', {elk:'phantomduel', hp:90, desc:'Phases in and out. Phantom rounds answer every hit with a counter, solid rounds expose him and he challenges his best attacker.'});
 P('juggernaut', {elk:'juggernaut', passive:{}, hp:125, desc:'Boiler pressure builds each turn until Full Steam, then it must vent. Ice cools the boiler.',
   ai:e => { const t = (e.turn - 1) % 5; return [{block:14, atk:'normal', dmg:7, name:'Grind'}, {atk:'pierce', dmg:8, brittle:1, elx:'pw', name:'Piston Punch'}, {atk:'front', dmg:14, elx:'pw', name:'Steamroll'},
     {atk:'pierce', dmg:12, elx:'fs', name:'Full Steam!'}, {elx:'vent', name:'Venting'}][t]; }});
-P('granitetitan', {elk:'granitetitan', passive:{stonePlates:4}, desc:'Plated in Stone Plates that shrug off damage. Crack them with big single hits.',
+P('granitetitan', {elk:'granitetitan', passive:{stonePlates:3}, desc:'Plated in Stone Plates that shrug off damage. Crack them with big single hits.',
   ai:e => [{atk:'aoe', dmg:7, name:'Earthquake'}, {atk:'front', dmg:16, elx:'fist', name:'Titan Fist'}, {block:16, elx:'skin', name:'Stone Skin'}][(e.turn - 1) % 3]});
 P('dwarfthane', {elk:'dwarfthane', passive:{shieldWall:1}, hp:74, desc:'Commands from behind a tank he calls to stand in front of him. Single hits against him are halved while it stands.',
   ai:e => { const tk = alive().filter(o => o.summoner === e.id && o.minion && o.ecls === 'tank').length, ev = e.elv || {};
@@ -155,7 +155,7 @@ P('scarabqueen', {elk:'scarabqueen', desc:'Lays Scarab Eggs that hatch into scar
     return t === 2 ? {atk:'splash', dmg:9, poison:2, name:'Acid Spray'} : {block:14, rallyStr:1, atk:'normal', dmg:8, name:'Royal Mandible'}; }});
 P('cactuswarlord', {elk:'cactuswarlord', passive:{thorns:2, bristling:1}, desc:'Every hit against him grows Thorns. Whirling Scimitars shed them as damage to all heroes.',
   ai:e => [{atk:'aoe', dmg:4, elx:'shed', name:'Whirling Scimitars'}, {atk:'pierce', dmg:10, name:'Spine Lance'}, {atk:'front', dmg:6, hits:2, name:'Desert Fury'}][(e.turn - 1) % 3]});
-P('miragedjinn', {elk:'miragedjinn', passive:{shimmer:1}, hp:112, desc:'Hides among Mirages and is Intangible while they stand. Only the real Djinn casts a shadow. Any hit pops a Mirage.',
+P('miragedjinn', {elk:'miragedjinn', passive:{shimmer:1}, hp:84, desc:'Hides among Mirages and is Intangible while they stand. Only the real Djinn casts a shadow. Any hit pops a Mirage.',
   ai:e => { const t = (e.turn - 1) % 3, m = alive().some(o => o.mirage);
     if(t === 0) return {atk:'splash', dmg:10, weak:1, brittle:1, block:6, elx:'shimmer', name:'Sandstorm Curse'};
     if(t === 1) return m ? {atk:'back', dmg:18, name:'Mirage Strike'} : {atk:'splash', dmg:10, weak:1, brittle:1, block:6, name:'Sandstorm Curse'};
@@ -173,7 +173,7 @@ const EGG_T = {key:'b_scarabegg', name:'Scarab Egg', hp:6, passive:{scarabEgg:2}
     const e = _me.apply(this, arguments);
     if(t && t.elk){ e.elk = t.elk; e.elv = {};
       if(t.elk === 'thornwood') e.elv.ring = 1;
-      if(t.elk === 'granitetitan') e.elv.plates = 4;
+      if(t.elk === 'granitetitan') e.elv.plates = 3;
       if(t.elk === 'cactuswarlord') e.passive.thorns = 2;
       if(t.elk === 'egg') e.elv.hatch = 2;
       if(t.elk === 'phylactery' || t.elk === 'egg') e.elite = false;
@@ -206,12 +206,12 @@ const EGG_T = {key:'b_scarabegg', name:'Scarab Egg', hp:6, passive:{scarabEgg:2}
 /* ---------- Schaden auf Gegner / Helden ---------- */
 const rootHeal = (lost) => { const q = S.enemies.find(o => o.elk === 'bloodbloom' && !o.dead); if(q && lost > 0) heal(q, Math.max(1, Math.round(lost * (NH() === 1 ? .35 : .5)))); };
 const lordOf = a => !a || a.hero ? null : a.elk === 'vampirelord' ? a : (a.minion && a.summoner ? S.enemies.find(o => o.id === a.summoner && o.elk === 'vampirelord' && !o.dead) : null);
-const chalAdd = (l, v) => { const e = EV(l); e.chal = Math.min(Math.round(l.maxHp * .4), (e.chal || 0) + v); sync(l); };
+const chalAdd = (l, v) => { const e = EV(l); e.chal = Math.min(Math.round(l.maxHp * .35), (e.chal || 0) + v); sync(l); };
 const gripProgress = (t, lost) => { const g = t.elk === 'bramblegolem' && EV(t).grip; if(!g || lost <= 0) return; g.left -= lost; if(g.left <= 0) gripRelease(t, true); else { sync(t); if(!PREVIEW) updateUnit(t); } };
 const gripRelease = (t, vuln) => { const g = EV(t).grip; if(!g) return; const h = S.heroes[g.h]; if(h) delete h.status.gripped; EV(t).grip = null; delete t.passive.bGrip; if(vuln && !t.dead) applyStatus(t, 'vulnerable', 1); if(h && !PREVIEW) updateUnit(h); updateUnit(t); };
 const ringStrip = (t, why) => { const e = EV(t); if(!(e.ring > 0)) return; e.ring--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c8883a', '#8a5a20', '#e8c070'], 8, {dist:44, sz:5, shape:'shard', spin:5, grav:30, dur:520}); } catch(x){} updateUnit(t); } };
-const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt = e.cnt || {}; if((e.cnt[key] || 0) >= 2 || h.dead) return; e.cnt[key] = (e.cnt[key] || 0) + 1;
-  const pa = S.actor; S.actor = t; try { dealDamage(h, sc(t, 2, true)); } finally { S.actor = pa; } };
+const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt = e.cnt || {}; if((e.cnt[key] || 0) >= 1 || h.dead) return; e.cnt[key] = (e.cnt[key] || 0) + 1;
+  const pa = S.actor; S.actor = t; try { dealDamage(h, sc(t, NH() >= 3 ? 1 : 2, true)); } finally { S.actor = pa; } };
 
 { const _dd = dealDamage;
   dealDamage = function(t, amount){
@@ -327,7 +327,7 @@ const LINES = (e, it) => {
     case 'hug': add(ICN('gripped'), 'Grips its target: Gripped, until the golem takes enough damage', `<span class="ip deb">${ICN('gripped')}</span>`); break;
     case 'drink': add(ICN('chalice'), `Drinks the Blood Chalice: heals <b>${(e.passive.chalice | 0) || 0}</b>`, `<span class="ip buf">${ICN('chalice')}${(e.passive.chalice | 0) || 0}</span>`); break;
     case 'rise': add(ICN('undying'), 'Rises again with 30% HP', `<span class="ip buf">${ICN('undying')}</span>`); break;
-    case 'skin': add(ICN('stonePlates'), 'Grows a Stone Plate (max 4)', `<span class="ip buf">${ICN('stonePlates')}</span>`); break;
+    case 'skin': add(ICN('stonePlates'), 'Grows a Stone Plate (max 3)', `<span class="ip buf">${ICN('stonePlates')}</span>`); break;
     case 'horn': add(ICN('shieldWall'), 'Calls a tank to stand right in front of him: the Shield Wall holds while it stands', ''); break;
     case 'gather': add(ICN('stormRunes'), 'Gains 2 Storm Runes', `<span class="ip buf">${ICN('stormRunes')}2</span>`); break;
     case 'static': add(ICN('stormRunes'), 'Gains 2 Storm Runes', `<span class="ip buf">${ICN('stormRunes')}2</span>`); break;
@@ -393,7 +393,7 @@ const LINES = (e, it) => {
       sync(e);
     } catch(x){ console.error('elites2 roll', x); }
     return r; }; }
-const twinRegrown = e => { const ev = EV(e); ev.seed = false; delete e.passive.vineSeed; e.passive.entwined = 1; e.hp = Math.min(e.maxHp, Math.ceil(e.maxHp * .6)); const pr = S.enemies.find(o => o !== e && (o.elk === 'briarblade' || o.elk === 'thornblade') && !o.dead);
+const twinRegrown = e => { const ev = EV(e); ev.seed = false; delete e.passive.vineSeed; e.passive.entwined = 1; e.hp = Math.min(e.maxHp, Math.ceil(e.maxHp * .5)); const pr = S.enemies.find(o => o !== e && (o.elk === 'briarblade' || o.elk === 'thornblade') && !o.dead);
   if(pr && EV(pr).grief){ pr.status.strength = Math.max(0, (pr.status.strength || 0) - EV(pr).grief); if(!pr.status.strength) delete pr.status.strength; EV(pr).grief = 0; updateUnit(pr); } };
 
 /* ---------- Aktionen: Vor- und Nachbearbeitung ---------- */
@@ -426,7 +426,7 @@ const hatch = async egg => {
     try {
       if(e.mirage) return;                                          // Mirages tun nichts
       switch(e.elk){
-        case 'bramblegolem': { const g = ev.grip; if(g){ const h = S.heroes[g.h]; if(h && !h.dead){ const pa = S.actor; S.actor = e; try { dealDamage(h, sc(e, 6, false)); } finally { S.actor = pa; } checkHeroDeaths(); await sleep(200); } else gripRelease(e, false); }
+        case 'bramblegolem': { const g = ev.grip; if(g){ const h = S.heroes[g.h]; if(h && !h.dead){ const pa = S.actor; S.actor = e; try { dealDamage(h, sc(e, NH() >= 3 ? 9 : 6, false)); } finally { S.actor = pa; } checkHeroDeaths(); await sleep(200); } else gripRelease(e, false); }
           if(it.elx === 'hug'){ const t = atkTargets(e, it)[0]; ev.hugT = t && t[0].id; } break; }
         case 'lichking': if(it.elx === 'rise'){ ev.hollow = false; delete e.status.intangible; e.hp = Math.max(1, Math.ceil(e.maxHp * .3)); e.passive.undying = 1; floatText(e, 'Rises!', 'heal-f'); updateUnit(e); await sleep(500); skip = true; } break;
         case 'phantomduel': if(!(e.status && e.status.intangible)){ const h = challengeTarget(e); if(h){ ev.chal = h.id; applyStatus(h, 'challenged', 1); await sleep(250); } } break;
@@ -440,10 +440,10 @@ const hatch = async egg => {
       switch(e.elk){
         case 'thornwood': if(it.elx === 'bark'){ ev.ring = Math.min(3, (ev.ring || 0) + 1); sync(e); updateUnit(e); } break;
         case 'bloodbloom': if(it.elx === 'root'){ const L = living().slice().sort((a, b) => b.hp - a.hp); const h = L[0]; if(h){ h.status.bloodroot = 0; delete h.status.bloodroot; applyStatus(h, 'bloodroot', 3); await sleep(300); } } break;
-        case 'bramblegolem': if(it.elx === 'hug' && !ev.grip){ const h = S.heroes[ev.hugT]; if(h && !h.dead){ ev.grip = {h:h.id, left:Math.max(1, Math.ceil(.2 * e.maxHp))}; applyStatus(h, 'gripped', 1); sync(e); updateUnit(e); await sleep(300); } } break;
+        case 'bramblegolem': if(it.elx === 'hug' && !ev.grip){ const h = S.heroes[ev.hugT]; if(h && !h.dead){ ev.grip = {h:h.id, left:Math.max(1, Math.ceil(.28 * e.maxHp))}; applyStatus(h, 'gripped', 1); sync(e); updateUnit(e); await sleep(300); } } break;
         case 'vampirelord': if(it.elx === 'drink'){ const c = ev.chal || 0; if(c > 0){ const pa = S._elChal; S._elChal = null; try { heal(e, c); } finally { S._elChal = pa; } if(c >= 20) applyStatus(e, 'strength', 1); ev.chal = 0; sync(e); updateUnit(e); await sleep(300); } } break;
         case 'phantomduel': if(ev.chal){ const h = S.heroes[ev.chal]; if(h){ delete h.status.challenged; updateUnit(h); } ev.chal = null; } break;
-        case 'granitetitan': if(it.elx === 'skin'){ ev.plates = Math.min(4, (ev.plates || 0) + 1); sync(e); updateUnit(e); } break;
+        case 'granitetitan': if(it.elx === 'skin'){ ev.plates = Math.min(3, (ev.plates || 0) + 1); sync(e); updateUnit(e); } break;
         case 'dwarfthane': if(it.elx === 'horn'){ const n = thSummons(e).pop(); if(n){ ev.hornN = (ev.hornN || 0) + 1; const i = S.enemies.indexOf(n); S.enemies.splice(i, 1); S.enemies.splice(S.enemies.indexOf(e), 0, n); if(n.el && e.el) e.el.before(n.el); updateUnit(n); updateUnit(e); } } break;
         case 'runeshaman': if(it.elx === 'storm'){ ev.runes = 0; sync(e); updateUnit(e); } else if(it.elx === 'gather'){ ev.runes = Math.min(4, (ev.runes || 0) + 2); sync(e); updateUnit(e); } else if(it.elx === 'static'){ ev.runes = Math.min(4, (ev.runes || 0) + 2); sync(e); updateUnit(e); } break;
         case 'colossalworm':
@@ -470,11 +470,11 @@ const PH_LIFT = () => { try { heroList().forEach(h => { for(const k of ['deck', 
       if(e.elk === 'lichking' && !ev.hollow){ const ph = S.enemies.find(o => o.elk === 'phylactery' && !o.dead);
         if(ph){ ev.hollow = true; e.hp = 1; e.block = 0; e.status = {intangible:1}; e.intent = {name:'Rising from death', elx:'rise'}; e.intentDone = false; if(!PREVIEW){ floatText(e, 'Hollow!', 'status-f'); updateUnit(e); } return; } }
       if(e.elk === 'briarblade' || e.elk === 'thornblade'){ const pr = alive().find(o => o !== e && (o.elk === 'briarblade' || o.elk === 'thornblade'));
-        if(pr){ e.passive.regrow = 1; ev.seed = true; if(!EV(pr).grief){ EV(pr).grief = 3; applyStatus(pr, 'strength', 3); } } else delete e.passive.regrow; }
+        if(pr){ e.passive.regrow = 1; ev.seed = true; if(!EV(pr).grief){ EV(pr).grief = 2; applyStatus(pr, 'strength', 2); } } else delete e.passive.regrow; }
     } catch(x){ console.error('elites2 kill pre', x); }
     const r = _ke.apply(this, arguments);
     try {
-      if(e.elk === 'briarblade' || e.elk === 'thornblade'){ if(e.regrowIn){ e.regrowIn = NH() === 1 ? 3 : 2; e.passive.vineSeed = e.regrowIn; updateUnit(e); } }
+      if(e.elk === 'briarblade' || e.elk === 'thornblade'){ if(e.regrowIn){ e.regrowIn = NH() !== 2 ? 3 : 2; e.passive.vineSeed = e.regrowIn; updateUnit(e); } }
       if(e.elk === 'phylactery'){ const L = S.enemies.find(o => o.elk === 'lichking' && !o.dead);
         if(L){ delete L.passive.undying; if(EV(L).hollow){ EV(L).hollow = false; L.status = {}; L.hp = 0; _ke.call(this, L); } else applyStatus(L, 'vulnerable', 2);
           if(!PREVIEW){ floatText(L, 'The curse lifts!', 'heal-f'); updateUnit(L); } }
@@ -507,15 +507,15 @@ const PH_LIFT = () => { try { heroList().forEach(h => { for(const k of ['deck', 
 window.EL_NOTES = {
   thornwood:'Growth Rings (1-3): jeder Ring +1 Thorns und +3 Schaden auf Root Smash. Ein Burn-Tick oder ein Einzeltreffer ab 10 % max HP schaelt 1 Ring ab. Barkskin: +1 Ring.',
   bloodbloom:'Bloodroot (3 Zuege, reinigbar) auf den gesunden Helden: Heilung der Koenigin = halber HP-Verlust des Helden (solo 35 %). Pollen Burst zielt auf den Verwurzelten, ihre Pflanzen greifen ihn immer an.',
-  briarblades:'Entwined: faellt ein Zwilling, waechst er nach 2 Zuegen (solo 3) mit 50 % HP aus dem Vine Seed nach; der Ueberlebende bekommt Grief +2 Str.',
-  bramblegolem:'Bramble Grip: Thorn Hug packt den vordersten Helden (4 Schaden pro Gegnerzug); 15 % max HP Schaden am Golem befreien ihn (Golem dann Vulnerable). Crush nur solange er haelt.',
-  vampirelord:'Blood Chalice: Lebensraub fuellt den Kelch (max 40 % max HP), Drink Deep (jeder 4. Zug) heilt den Inhalt; ein Einzeltreffer ab 10 % max HP verschuettet die Haelfte.',
+  briarblades:'Entwined: faellt ein Zwilling, waechst er nach 2 Zuegen (2 Helden; solo und 3-4 Helden: 3) mit 50 % HP aus dem Vine Seed nach; der Ueberlebende bekommt Grief +2 Str.',
+  bramblegolem:'Bramble Grip: Thorn Hug packt den vordersten Helden (6 Schaden pro Gegnerzug, 3-4 Helden: 9); 28 % max HP Schaden am Golem befreien ihn (Golem dann Vulnerable). Crush nur solange er haelt.',
+  vampirelord:'Blood Chalice: Lebensraub fuellt den Kelch (max 35 % max HP), Drink Deep (jeder 4. Zug) heilt den Inhalt; ein Einzeltreffer ab 10 % max HP verschuettet die Haelfte.',
   lichking:'Phylactery (Objekt, Armored 4): solange es steht, steht der Lich nach dem Tod mit 30 % HP wieder auf (Hollow-Runde). Zerbricht es: Lich Vulnerable 2, alle Hex-Karten verschwinden.',
   necromancer:'Bone Ward: solange Raised Bones stehen, trifft die Haelfte jedes Treffers die vorderste Bones. DoT ignoriert den Ward. Raise Dead ab < 2 Bones (3-4 Helden: < 3).',
-  phantomduel:'Phantom-Runde: En Garde (2 Konterschaden pro Treffer, max 2 pro Held und Runde). Feste Runde: Exposed (+25 % Schaden), er fordert den staerksten Angreifer heraus (Challenged).',
+  phantomduel:'Phantom-Runde: En Garde (2 Konterschaden pro Treffer (3-4 Helden: 1), max 1 pro Held und Runde). Feste Runde: Exposed (+25 % Schaden), er fordert den staerksten Angreifer heraus (Challenged).',
   juggernaut:'Pressure 0-3 (+3 Schaden pro Punkt), Zyklus 5: Grind, Piston Punch, Steamroll, Full Steam, Venting (kein Angriff, Vulnerable 2). Jeder Ice-Stapel senkt den Druck um 1, Frozen verschiebt den Zyklus.',
-  granitetitan:'Stone Plates 4: jeder Treffer -N Schaden; ein Einzeltreffer ab 12 x Biomfaktor bricht eine Platte; 0 Platten = Crumbling (+25 %). Titan Fist +2 pro Platte, Stone Skin +1 Platte.',
-  dwarfthane:'Shield Wall: steht ein Verbuendeter vor ihm, nehmen Einzeltreffer 50 % weniger (Flaeche, Zufall, DoT ignorieren). War Horn ruft Pebble Golems (3-4 Helden: 2). Ohne Wand: Last Stand +2 Str.',
+  granitetitan:'Stone Plates 3: jeder Treffer -N Schaden; ein Einzeltreffer ab 12 x Biomfaktor bricht eine Platte; 0 Platten = Crumbling (+25 %). Titan Fist +2 pro Platte, Stone Skin +1 Platte.',
+  dwarfthane:'Shield Wall: steht ein Verbuendeter vor ihm, nehmen Einzeltreffer 50 % weniger (Flaeche, Zufall, DoT ignorieren). War Horn ruft genau einen Tank (Pebble Golem oder Shieldbearer im Wechsel), nie mehr als einen vor ihm; nach dessen Tod Neubeschwoerung nach 1-2 Runden. Ohne Wand: Last Stand +2 Str.',
   runeshaman:'Storm Runes (max 4): Gather +2, Static +1. Lightning Storm = Runen+1 Blitze auf Zufallshelden, danach 0. Je 2+Helden Treffer pro Runde erdet eine Rune.',
   colossalworm:'Tremor: Burrow markiert einen Helden, Emerge & Devour trifft ihn (Taunt geht vor). Wird der Biss komplett geblockt: Choking (naechster Zug aus, Vulnerable 2).',
   scarabqueen:'Lay Eggs: 2 Eier (je 6 Basis-HP), schluepfen nach 2 Zuegen zu Scarabs (+1 Str). Stirbt die Koenigin, zerfallen die Eier.',

@@ -197,9 +197,9 @@ function bsAegisHit(t, amount){                                           // ers
   return amount;
 }
 const vaAI = e => {
-  const t = e.turn, low = e.hp < e.maxHp / 2, L = 3 + (low ? 1 : 0), solo = bsHeroN() === 1, base = (solo ? 30 : 28) + (low ? 6 : 0);   // solo: Schichten 10 Punkte, Strahl 30; Gruppe: 7 Punkte, Strahl 28 (Sim-Abgleich)
+  const t = e.turn, low = e.hp < e.maxHp / 2, L = 3 + (low ? 1 : 0), solo = bsHeroN() === 1, base = (solo ? 30 : 28) + (low ? 6 : 0);   // solo: Schichten 10 Punkte, Strahl 30; Gruppe: 8 Punkte, Strahl 28 (Sim-Abgleich)
   switch((t - 1) % 4){
-    case 0: return {aegis:solo ? 10 : 7, layers:L, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
+    case 0: return {aegis:solo ? 10 : 8, layers:L, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
     case 1: return {charge:1, name:'Charging (1/2)'};
     case 2: return {atk:'pierce', dmg:base, vaBase:base, perLayer:4, needsAegis:true, name:'Annihilation Beam'};
     default: return {atk:'front', dmg:10, hits:2, brittle:1, name:'Shield Bash'};

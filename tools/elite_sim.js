@@ -20,7 +20,7 @@ const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts: 'da
 } });
 w = dom.window;
 setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8'));
-  w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(PF){ floatText = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; }'.replace('PF', process.env.FAST === '0' ? 'false' : 'true'));
+  w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(PF){ floatText = function(){}; fitEnemySide = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; }'.replace('PF', process.env.FAST === '0' ? 'false' : 'true'));
   res(); }, 400); });
 const idleSec = +(process.env.ES_IDLE_SEC || 60), maxRounds = +(process.env.ES_MAX_ROUNDS || 40);
 const idle = async () => { const te = Date.now() + 1000 * idleSec; for(let i = 0; i < 40000 && Date.now() < te; i++){ if(!w.eval('busy()')) return true; await new Promise(r => setTimeout(r, 0)); } return false; };
