@@ -837,3 +837,5 @@ R("""const name = {atk:'an Attack', blk:'a Block card', skl:'a Skill', none:'not
 R("""(red = Attack, blue = Block, green = Skill).""", """(red = Attack, purple = Skill, blue = Block, yellow = Power).""")
 R("""const RHUD_MAGIC = """, """const RHUD_POWER = `<svg width="16" height="16" viewBox="0 0 40 40"><path d="M20 3 L25 15 L38 16 L28 25 L31 37 L20 30 L9 37 L12 25 L2 16 L15 15Z" fill="#fff3c0"/></svg>`;
 const RHUD_MAGIC = """)
+# Nutzer 04.12.: kein roter Schwebetext beim Diener-Beschwoeren
+R("""  floatText(h, `${sv.name}!`, 'crit-f');""", """""")
