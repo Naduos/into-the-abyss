@@ -8,7 +8,7 @@
 # 2) Die neuen Figuren (JS + CSS) kommen ans Ende des Hauptskripts, die Todesklänge (*_snd.py) in die hdeath-Tabelle.
 import re as _re
 _A4 = '/home/claude/ev2/art4/'
-_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial', 'deadeye', 'stormweaver', 'rift', 'druid']
+_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial', 'deadeye', 'stormweaver', 'rift', 'druid', 'tidecaller']
 
 def _a4rm(old, new=''):
     global s
@@ -102,7 +102,7 @@ _a4cut('/* ---------- Ranger-Modelle ---------- */\nconst rangerArt = o =>', 'SV
 for _k in ['deadeye', 'rift', 'stormweaver']:
     _a4line(r'^  ' + _k + r':\s+(?:moteFx|orbitFx)\(.*\n', 'ART_ANIM.' + _k)
 _a4rm("  assassin:'smoke', deathbringer:'grave', deadeye:'bow', stormweaver:'wind',\n  rift:'rift', tidecaller:'puddle'};",
-      "  assassin:'smoke', deathbringer:'grave', tidecaller:'puddle'};")
+      "  assassin:'smoke', deathbringer:'grave'};")
 for _k in ['bow', 'wind', 'rift']:
     _m = _re.search(r'^  ' + _k + r': \{b:.*?\},\n(?=  [a-z0-9]+: \{|\};)', s, _re.M | _re.S)
     if not _m: raise SystemExit('art4: DEATH_PROPS.' + _k)
@@ -113,6 +113,16 @@ _a4line(r'^@keyframes dRift\{.*\n', '@keyframes dRift')
 # ---------- Druid (04.12.): altes Magier-Modell, Partikel (ART_ANIM.druid) und alter Blüten-Tod 'bloom' (Klang in fx4.py, Ruhe-Moment in idle.py gestrichen) ----------
 _a4cut('SPEC_ART.druid = `<svg width="150" height="176" viewBox="-13 -8 150 176">', '/* Energiekosten der Elementkarten', keep_end=True)
 _a4rm('#playerSide .unit.player.dead[data-death="bloom"] .sprite>svg{animation-duration:1.1s}\n')
+
+# ---------- Tidecaller (04.12.): altes Grundmodell, Partikel (ART_ANIM.tidecaller), alter Pfützen-Tod 'puddle' (Klang in fx4.py gestrichen;
+#            art3-Modell robed.js, art3-Ruhe und art2/tidecaller.js direkt im Quelltext gelöscht; Tod a3flood + Klang jetzt in art4/tidecaller*) ----------
+_a4cut('SPEC_ART.tidecaller = `<svg width="150" height="176" viewBox="-13 -8 150 176">', '</svg>`;\n')
+_a4line(r'^  tidecaller:\s+orbitFx\(.*\n', 'ART_ANIM.tidecaller')
+_m = _re.search(r'^  puddle: \{b:.*?\},\n(?=  [a-z0-9]+: \{|\};)', s, _re.M | _re.S)
+if not _m: raise SystemExit('art4: DEATH_PROPS.puddle')
+s = s[:_m.start()] + s[_m.end():]
+_a4rm('#playerSide .unit.player.dead[data-death="puddle"] .sprite>svg{animation:dSink 1.6s ease-in forwards}\n')
+if not _re.findall(r'animation[^;{}]*\bdSink\b', s): _a4line(r'^@keyframes dSink\{.*\n', '@keyframes dSink')
 
 # ---------- neue Figuren ----------
 _js = open(_A4 + 'brawl_base.js').read() + '\n' + '\n'.join(open(_A4 + k + '.js').read() + ('\n' + open(_A4 + 'celestial_idle.js').read() if k == 'celestial' else '') for k in _A4_SPECS)

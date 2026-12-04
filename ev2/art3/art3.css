@@ -3,10 +3,6 @@
 @keyframes a3Off{to{opacity:0}}
 @keyframes a3On{from{opacity:0}to{opacity:1}}
 #playerSide .unit.player.dead[data-death^="a3"] .a3-tmp{display:none}
-/* Tidecaller */
-#playerSide .unit.player.dead[data-death="a3flood"] .td-crown{visibility:hidden}
-#playerSide .unit.player.dead[data-death="a3flood"] .sprite>svg{animation:a3Drown 1.7s forwards}
-@keyframes a3Drown{0%{filter:none;opacity:1}55%{filter:brightness(.7) saturate(.8);opacity:.9}82%,100%{filter:brightness(.6);opacity:0}}
 /* Singer: Herkunftspunkte an die neuen Figuren angepasst */
 #playerSide .unit.player.dead[data-death="sgfairy"] .sgm-wings{transform-origin:62px 96px}
 #playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-legs{transform-origin:62px 152px}

@@ -1,14 +1,13 @@
-# Figuren-Neugestaltung im Spielstil (30.11.): Soulforger, Tidecaller, Singer (Chainweaver, Runebinder, Acolyte seit 02.12., Ranger ×3 seit 03.12. in art4/) + Idle-/Todes-Animationen
+# Figuren-Neugestaltung im Spielstil (30.11.): Soulforger, Singer (Tidecaller seit 04.12. in art4/) (Chainweaver, Runebinder, Acolyte seit 02.12., Ranger ×3 seit 03.12. in art4/) + Idle-/Todes-Animationen
 import re as _re, os as _os
 _D = '/home/claude/ev2/art3/'
-_files = ['lib.js', 'robed.js', 'singers.js'] + (['anim.js'] if _os.path.exists(_D + 'anim.js') else []) + (['plaguedoc.js'] if _os.path.exists(_D + 'plaguedoc.js') else []) + (['nightblade.js'] if _os.path.exists(_D + 'nightblade.js') else [])
+_files = ['lib.js', 'singers.js'] + (['anim.js'] if _os.path.exists(_D + 'anim.js') else []) + (['plaguedoc.js'] if _os.path.exists(_D + 'plaguedoc.js') else []) + (['nightblade.js'] if _os.path.exists(_D + 'nightblade.js') else [])
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 _end = _scr.end(1)
 s = s[:_end] + '\n/* === ART3 (30.11.) === */\n' + _js + '\n' + s[_end:]
 if _os.path.exists(_D + 'art3.css'): s = s.replace('</head>', '<style>' + open(_D + 'art3.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'plaguedoc.css'): s = s.replace('</head>', '<style>' + open(_D + 'plaguedoc.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'snd.py'): exec(open(_D + 'snd.py').read())
 if _os.path.exists(_D + 'plaguedoc_snd.py'): exec(open(_D + 'plaguedoc_snd.py').read())
 if _os.path.exists(_D + 'nightblade.css'): s = s.replace('</head>', '<style>' + open(_D + 'nightblade.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'nightblade_snd.py'): exec(open(_D + 'nightblade_snd.py').read())

@@ -1,0 +1,13 @@
+/* Tidecaller: Dauer-Animationen (dezent) + Tod a3flood */
+.tc4-bob{animation:tc4Bob 3.6s ease-in-out infinite}
+@keyframes tc4Bob{0%,100%{transform:none}50%{transform:translateY(-1.2px)}}
+.tc4-oglow{transform-box:fill-box;transform-origin:50% 50%;animation:tc4Glow 2.4s ease-in-out infinite}
+@keyframes tc4Glow{0%,100%{opacity:.7;transform:scale(.9)}50%{opacity:1;transform:scale(1.1)}}
+.tc4-eyes{animation:tc4Eye 2.6s ease-in-out infinite}
+@keyframes tc4Eye{0%,100%{opacity:.8}50%{opacity:1}}
+.tc4-beard{transform-box:view-box;transform-origin:62px 64px;animation:tc4Beard 3.2s ease-in-out infinite}
+@keyframes tc4Beard{0%,100%{transform:none}25%{transform:skewX(3deg)}75%{transform:skewX(-3deg)}}
+#playerSide .unit.player.dead[data-death="a3flood"] .tc4-crown{visibility:hidden}
+#playerSide .unit.player.dead[data-death="a3flood"] :is(.tc4-bob,.tc4-beard,.tc4-oglow,.tc4-eyes){animation:none}
+#playerSide .unit.player.dead[data-death="a3flood"] .sprite>svg{animation:a3Drown 1.7s forwards}
+@keyframes a3Drown{0%{filter:none;opacity:1}55%{filter:brightness(.7) saturate(.8);opacity:.9}82%,100%{filter:brightness(.6);opacity:0}}

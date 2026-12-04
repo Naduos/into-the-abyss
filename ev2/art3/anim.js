@@ -18,21 +18,6 @@ function a3Frames(h, dur, f, done){ const t0 = performance.now();
 const A3BOTTLE_UNUSED = `<path d="M-3 -16 H3 V-9 Q7 -6 7 0 V16 Q7 19 4 19 H-4 Q-7 19 -7 16 V0 Q-7 -6 -3 -9Z" fill="#4a8a3a" stroke="#1e3a14" stroke-width="2"/><rect x="-6" y="0" width="12" height="8" fill="#f2e2b0"/><path d="M-2 -6 V10" stroke="#a8e8a0" stroke-width="1.4" opacity=".6"/>`;
 const A3FLAME = c => `<path d="M0 -12 Q7 -5 5 1 Q3 5 0 5 Q-4 5 -5 1 Q-6 -5 -1 -8 Q-1 -3 1 -2 Q2 -7 0 -12Z" fill="${c}"/><path d="M0 -5 Q3 -1 2 2 Q1 4 0 4 Q-2 4 -2 2 Q-2 -1 0 -5Z" fill="#fff2a0"/>`;
 /* ======================================================================= Ruhe-Momente */
-Object.assign(IDLE, {
-  /* Tidecaller: kleiner Tentakel steigt aus dem Wasser am Saum, tastet nach dem Stab – er tippt ihm auf die Spitze, bis er abtaucht */
-  tidecaller(h){
-    const tr = a3Q(h, '.td-armR'); const D = 3600;
-    const path = A3.taper([84, 156], [80, 136], [100, 132], 6, 1.4, [101, 150]);
-    const g = a3Add(h, `<g class="td-tent"><path d="${path}" fill="#2a8a8a" stroke="#0a3a3a" stroke-width="1.2"/>${[[84, 146], [86, 138], [93, 134]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1" fill="#bff4ff" opacity=".7"/>`).join('')}</g>`, 'td-tentw');
-    if(!g) return null; const t = g.firstChild;
-    a3An(t, 84, 156, [{transform:'scale(.2,0)'}, {transform:'scale(.6,.6) rotate(-10deg)', offset:.1}, {transform:'scale(1) rotate(6deg)', offset:.2}, {transform:'scale(1) rotate(-4deg)', offset:.3}, {transform:'scale(1) rotate(3deg)', offset:.4},
-      {transform:'scale(1) rotate(0deg)', offset:.5}, {transform:'scale(1,.8) rotate(-3deg)', offset:.54}, {transform:'scale(1) rotate(0deg)', offset:.6}, {transform:'scale(1,.8) rotate(-3deg)', offset:.66}, {transform:'scale(1) rotate(0deg)', offset:.72}, {transform:'scale(.9,.3) rotate(-8deg)', offset:.84}, {transform:'scale(.2,0)'}], {duration:D, fill:'forwards'});
-    a3Kill(g, D);
-    if(tr) a3An(tr, 78, 74, [{transform:'none'}, {transform:'none', offset:.42}, {transform:'translateY(-8px)', offset:.48}, {transform:'translateY(-1px)', offset:.53}, {transform:'translateY(-8px)', offset:.6}, {transform:'translateY(-1px)', offset:.65}, {transform:'translateY(-2px)', offset:.72}, {transform:'none'}], {duration:D});
-    [.53, .65].forEach(k => a3Later(h, D * k, () => { const p = a3Pos(h, 100, 152); AX.sparks(h, ['#bff4ff', '#5ac8f0'], 4, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:2, dist:14, sz:3, shape:'drop', grav:40, dur:400}); }));
-    a3Later(h, D * .82, () => { const p = a3Pos(h, 84, 154); AX.sparks(h, ['#bff4ff', '#5ac8f0'], 5, {dx:p.dx, dy:p.dy, dir:-Math.PI / 2, spread:2, dist:18, sz:3, shape:'drop', grav:40, dur:450}); });
-    return 'squelch'; },
-});
 /* Singer: Ruhe-Momente an die neuen Figuren angepasst */
 IDLE.melody = function(h){                                          // flattert ein paar Mal kräftig mit den Flügeln
   const wl = a3Q(h, '.sgm-wingL > path'), wr = a3Q(h, '.sgm-wingR > path'), sp = AX.sp(h); if(!wl || !wr) return null;
@@ -52,23 +37,9 @@ IDLE.dissrapper = function(h){
   ['YO', 'CHECK', 'IT', 'UH!'].forEach((w, i) => a3Later(h, i * 330, () => AX.icon(h, `<b class="sg-rap-word small">${w}</b>`, [{transform:'translate(20px,0) scale(.5)', opacity:0}, {transform:'translate(44px,-12px) scale(1) rotate(-6deg)', opacity:1, offset:.3}, {transform:'translate(70px,-26px) scale(.9) rotate(-8deg)', opacity:0}], 800, {at:'top', dy:30, z:30})));
   return null; };
 /* ======================================================================= Tode */
-DEATH_STYLE.tidecaller = 'a3flood';
 const a3P = (x, y, k = 1) => [62 + (x - 62) * k + 13, 157 + (y - 157) * k + 8];      // Figur- → Requisiten-Koordinaten
 const a3Smil = (attr, vals, dur, begin, extra = '') => `<animate attributeName="${attr}" values="${vals}" dur="${dur}s" begin="${begin}s" fill="freeze"${extra}/>`;
 const a3SmilT = (type, vals, dur, begin, extra = '') => `<animateTransform attributeName="transform" type="${type}" values="${vals}" dur="${dur}s" begin="${begin}s" fill="freeze"${extra}/>`;
-{
-  /* Tidecaller: Flut steigt bis nur noch die Krone herausschaut, fließt im Strudel ab, die Krone dreht sich darauf wie auf einem Abfluss und bleibt liegen */
-  const crP = a3P(62, 36, 1.1);
-  const crown = `<g transform="translate(${-62} ${-36})"><path d="M48 44 L50 28 L55 40 L59 24 L63 38 L68 25 L70 40 L75 30 L76 44 Q62 36 48 44Z" fill="#e8442a" stroke="#120e08" stroke-width="1.4"/></g>`;
-  const wave = (y, c, op, d, ph) => `<path d="M-40 ${y} q8 -6 16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 t16 0 V${y + 200} H-40Z" fill="${c}" opacity="${op}">${a3SmilT('translate', `${ph} 0;${ph - 32} 0`, d, 0, ' repeatCount="indefinite"')}</path>`;
-  const lvl = (b) => a3SmilT('translate', `0 0;0 ${(crP[1] + 12 - 168).toFixed(0)};0 ${(crP[1] + 12 - 168).toFixed(0)};0 0`, 3, b, ' keyTimes="0;.45;.62;1" calcMode="spline" keySplines=".3 0 .6 1;0 0 1 1;.5 0 .7 1"');
-  DEATH_PROPS.a3flood = {b:`<ellipse cx="75" cy="166" rx="40" ry="7" fill="#1a6a8a" opacity="0">${a3Smil('opacity', '0;.5', .4, 3)}</ellipse>`,
-    f:`<clipPath id="a3tdClip"><path d="M30 172 Q30 140 36 100 Q40 46 75 40 Q110 46 114 100 Q120 140 120 172Z"/></clipPath>
-      <g clip-path="url(#a3tdClip)"><g>${wave(168, '#1a8aa8', .8, 1.6, 0)}${wave(172, '#3ab8d8', .45, 2.2, -10)}${lvl(0)}</g></g>
-      <g opacity="0">${[[60, 150, 0], [82, 140, .3], [70, 120, .6], [90, 96, .9]].map(([x, y, b]) => `<circle cx="${x}" cy="${y}" r="2" fill="none" stroke="#d8fbff" stroke-width="1"><animate attributeName="cy" values="${y};${y - 50}" dur="1s" begin="${b}s" repeatCount="2"/></circle>`).join('')}${a3Smil('opacity', '0;1;1;0', 1.6, .2)}</g>
-      <g transform="translate(75 164)" opacity="0"><g fill="none" stroke="#8ae8ff" stroke-width="2">${[22, 15, 8].map((r, i) => `<path d="M${-r} 0 A${r} ${r * .3} 0 1 1 ${r * .7} ${r * .2}" opacity="${.9 - i * .2}"/>`).join('')}${a3SmilT('rotate', '0;-1080', 2, 1.8)}</g>${a3Smil('opacity', '0;1;1;0', 2.2, 1.7, ' keyTimes="0;.15;.8;1"')}${a3SmilT('scale', '1 1', .1, 0)}</g>
-      <g opacity="0"><g transform="translate(${crP[0]} ${crP[1]})"><g><g transform="scale(1.1)">${crown}</g>${a3SmilT('rotate', '0;0;-720;-1260;-1420;-1440', 3.2, .4, ' keyTimes="0;.42;.7;.88;.96;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;.4 0 .6 1;.3 0 .7 1;.3 0 .7 1"')}${a3SmilT('scale', '1 1;1 1;1 .6;1 .45', 3.2, .4, ' keyTimes="0;.62;.8;1" additive="sum"')}</g></g>${a3Smil('opacity', '0;1', .01, 0)}${a3SmilT('translate', `0 0;0 0;0 ${(160 - crP[1]).toFixed(0)};8 ${(160 - crP[1]).toFixed(0)};-6 ${(162 - crP[1]).toFixed(0)};4 ${(163 - crP[1]).toFixed(0)};2 ${(163 - crP[1]).toFixed(0)}`, 3, 1.35, ' keyTimes="0;.18;.5;.62;.76;.9;1" calcMode="spline" keySplines="0 0 1 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1;.4 0 .6 1"')}</g>`};
-}
 /* Melody: Tod – verpufft in einen Schwarm Musiknoten; eine kleine Note bleibt glimmend am Boden */
 { const rnd = (i, k) => ((Math.sin(i * 12.9898 + k * 78.233) * 43758.5453) % 1 + 1) % 1;
   const COL = [['#fff0a0', '#8a6a10'], ['#c8f49a', '#2a6a1a'], ['#ffffff', '#6a6a8a'], ['#ffd0e8', '#8a3a6a'], ['#b8f0e0', '#1a6a5a']];

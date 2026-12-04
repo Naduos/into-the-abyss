@@ -44,7 +44,6 @@ SFX4 = r"""
         kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2); thud(t + 0.35, 0.25); down.forEach((m, i) => tone(t + 0.5 + i * 0.22, m, 0.5, 0.03, 'triangle')); },
         smoke:() => { S2.poof(c, g, t); },
         grave:() => { ring(t, [196, 392, 588], 0.1, 2.2); S2.whoosh(c, g, t + 0.4, {d:0.8, v:0.2}); },
-        puddle:() => { const n = noiseSrc(c, t, t + 0.4), x = bp(c, 1200, 0.8), ng = decayEnv(c, t, 0.002, 0.3, 0.18); n.connect(x); x.connect(ng); ng.connect(g.sfx); for(let i = 0; i < 5; i++) S2.drip(c, g, t + 0.25 + i * rnd(0.08, 0.16)); },
         fall:() => thud(t),
       }[s] || (() => thud(t)))();
     },
