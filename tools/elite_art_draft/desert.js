@@ -1,10 +1,10 @@
 /* === ENTWURF Elites „The Scorching Sands“: Colossal Sandworm, Scarab Queen (+ Scarab Egg), Cactus Warlord, Mirage Djinn ===
    Sandworm: st.burrow = eingegraben (nur Sandhügel, Rücken-Zacken), st.choke = würgt (Schild steckt im Maul).
-   Scarab Queen: Hinterleib als Eiersack mit goldenen Eiern; Scarab Egg (eigene Einheit): st.crack 0–2.
+   Scarab Queen (Variante B): aufgerichtet, Eier-Hinterleib unten, st.lay = Eier glühen; Scarab Egg (eigene Einheit): st.crack 0–2.
    Cactus Warlord: st.th = Thorns 2–8 (Stacheln in 3 Stufen dichter und röter).
    Mirage Djinn: echt mit Schatten; st.mirage = Trugbild (flimmert, kein Schatten). */
 (() => {
-const {OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
+const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 
 /* ---------------- Colossal Sandworm ---------------- */
 EBA_ART.colossalworm = (st = {}) => { const id = uid('cw', st), bur = st.burrow, ch = st.choke;
@@ -31,23 +31,33 @@ EBA_KEYS.colossalworm = 'b_colossalworm';
 EBA_STATES.colossalworm = [['Normal', {}], ['Burrow', {burrow:1}], ['Choking', {choke:1}]];
 
 /* ---------------- Scarab Queen ---------------- */
-EBA_ART.scarabqueen = (st = {}) => { const id = uid('sq', st), lay = st.lay;
-  const PU = '#7a3ab8', PUD = '#341258', PUL = '#b07ae0', TQ = '#3ad0c0';
-  const d = defs(lg(id + 'p', PUL, PU, true, PUD) + lg(id + 'pd', '#5a2a8a', '#1e0a34') + lg(id + 'gd', '#ffe58a', '#c8901e') + rg(id + 'egg', '#fff4c0', '#d8a030', .4, .35, .8) + lg(id + 'sac', '#e8c8f0', '#9a6ab0') + glowG(id + 'eg', '#ffd23a', .7) + glowG(id + 'tg', TQ, .7));
-  const legC = `url(#${id}pd)`, leg = dd => limb(dd, 5.5, legC);
-  const legs = leg('M90 168 Q70 184 60 210') + leg('M110 170 Q114 192 108 212') + leg('M130 166 Q150 184 160 210') + leg('M76 160 Q50 168 40 200');
-  /* Eiersack-Hinterleib */
-  const sac = (lay ? glow(140, 140, 44, id + 'eg') : '') + P('M112 120 Q150 96 172 124 Q186 150 168 172 Q140 184 116 164Z', `url(#${id}sac)`, 2.4) + line('M128 110 Q140 140 134 172 M150 104 Q160 140 156 176', '#7a4a90', 1.3, .7)
-    + [[132, 128, 8], [152, 124, 7.5], [146, 148, 8.5], [164, 146, 7], [130, 152, 7]].map(([x, y, r]) => E(x, y, r, r * 1.2, `url(#${id}egg)`, 1.6) + line(`M${x - r * .5} ${y - r * .2} Q${x} ${y + r * .4} ${x + r * .5} ${y - r * .1}`, lay ? '#ff7a2a' : '#c8801a', 1.1, .9)).join('');
-  const shell = P('M64 150 Q62 106 104 98 Q136 100 140 140 Q138 172 104 176 Q70 176 64 150Z', `url(#${id}p)`, 2.6) + `<path d="M104 98 Q104 140 104 176" stroke="${OL}" stroke-width="2"/>`
-    + line('M70 146 Q100 156 138 146', '#e8c050', 1.8, .9) + line('M78 120 Q90 112 100 116 M110 116 Q122 112 132 122', TQ, 1.6, .8) + shade('M120 104 Q140 120 140 140 Q138 172 104 176 Q132 150 120 104Z', PUD, .45) + hl('M74 128 Q80 112 94 106', .22);
-  const head = P('M30 132 Q30 112 50 108 Q70 110 72 132 Q68 150 50 152 Q32 150 30 132Z', `url(#${id}pd)`, 2.4)
-    + P('M34 134 Q18 126 10 108 Q22 118 32 120Z', `url(#${id}gd)`, 1.6) + P('M34 140 Q18 146 8 160 Q22 154 34 148Z', `url(#${id}gd)`, 1.6)
-    + glow(42, 128, 9, id + 'tg') + E(42, 128, 5, 4, TQ, 1.4) + C(41, 127, 1.6, '#fff', 0, ' opacity=".7"') + `<path d="M34 120 L50 124" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>`
-    + limb('M44 110 Q36 92 22 88', 2.2, '#2a1040') + limb('M54 108 Q56 88 46 80', 2.2, '#2a1040') + C(22, 88, 2.6, `url(#${id}gd)`, 1) + C(46, 80, 2.6, `url(#${id}gd)`, 1);
-  const crown = `<g transform="translate(52 108)">` + P('M-14 0 L-16 -16 L-8 -8 L0 -20 L8 -8 L16 -16 L14 0Z', `url(#${id}gd)`, 2) + C(0, -6, 2.6, TQ, 1) + `</g>`;
-  return svg(186, 222, d + shadow(100, 212, 76, 6) + sac + legs + shell + head + crown);
+/* Variante B „Thronende“ (vom Nutzer gewählt): aufgerichtet, Hörnerkrone mit Sonnenscheibe, Anch-Zepter, Eier-Hinterleib unten */
+const TQ = '#2fc4b8', TQD = '#126a6e', LA = '#2a48a8', LAD = '#101e52', GD = '#f2c23a';
+const qDefs = id => lg(id + 'tq', '#7ae8dc', TQ, true, TQD) + lg(id + 'la', '#4a6ad8', LA, true, LAD) + lg(id + 'lg', '#2a3a78', '#0c1438') + lg(id + 'gd', '#ffe58a', '#c8901e')
+  + rg(id + 'egg', '#fff6c8', '#e0a030', .4, .35, .8) + lg(id + 'sac', '#f4e4c0', '#c8a878') + glowG(id + 'eg', '#ffcf3a', .7) + glowG(id + 'tg', '#5ff0e0', .75)
+  + lg(id + 'wg', '#bff6f0', '#5ab8c8') + lg(id + 'ns', '#3a5ad0', '#1a2a7a', false);
+const egg = (id, x, y, r, lay, rot = 0) => `<g transform="rotate(${rot} ${x} ${y})">${(lay ? glow(x, y, r * 2.2, id + 'eg') : '')}${E(x, y, r, r * 1.25, `url(#${id}egg)`, 1.5)}${line(`M${n(x - r * .5)} ${n(y - r * .3)} Q${x} ${n(y + r * .3)} ${n(x + r * .5)} ${n(y - r * .2)}`, lay ? '#ff7a2a' : '#c8801a', 1, .9)}<circle cx="${n(x - r * .35)}" cy="${n(y - r * .5)}" r="${n(r * .18)}" fill="#fff" opacity=".55"/></g>`;
+const uraeus = (id, x, y, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${P('M0 0 Q-4 -6 -2 -12 Q2 -18 -2 -22 Q-8 -20 -8 -14 Q-6 -10 -8 -6', `url(#${id}gd)`, 1.6)}${P('M-2 -22 Q-9 -26 -12 -20 Q-10 -16 -6 -17Z', `url(#${id}gd)`, 1.4)}${C(-8, -20, 1.2, '#e8302a', 0)}</g>`;
+
+EBA_ART.scarabqueen = (st = {}) => { const id = uid('sq', st), lay = st.lay, legC = `url(#${id}lg)`, leg = d => limb(d, 5, legC);
+  const d = defs(qDefs(id) + rg(id + 'sd', '#ffe08a', '#d8301a', .45, .4, .7));
+  const wings = P('M112 92 Q150 40 184 58 Q170 80 176 104 Q150 108 120 122Z', `url(#${id}wg)`, 1.8, ' opacity=".85"') + line('M118 110 Q148 72 178 62 M120 116 Q150 96 174 94', '#2a8a9a', 1.2, .7)
+    + P('M90 96 Q66 52 40 62 Q52 84 48 104 Q70 110 88 118Z', `url(#${id}wg)`, 1.8, ' opacity=".7"');
+  const sac = (lay ? glow(104, 180, 46, id + 'eg') : '') + P('M64 176 Q62 148 104 146 Q148 148 146 178 Q142 206 104 208 Q68 206 64 176Z', `url(#${id}sac)`, 2.4)
+    + [[82, 172, 8, -10], [104, 166, 8.5, 0], [126, 172, 8, 10], [92, 192, 7.5, -5], [116, 192, 7.5, 5]].map(([x, y, r, a]) => egg(id, x, y, r, lay, a)).join('') + line('M70 186 Q104 198 140 186', '#a8865a', 1.2, .6);
+  const legs = leg('M80 150 Q60 176 52 210') + leg('M128 150 Q150 176 158 210') + leg('M92 156 Q86 186 88 210') + leg('M118 156 Q124 186 122 210') + [[52, 210], [158, 210], [88, 210], [122, 210]].map(([x, y]) => E(x, y, 4, 2, `url(#${id}gd)`, 1)).join('');
+  const body = P('M72 132 Q66 92 104 78 Q142 92 136 132 Q130 156 104 158 Q78 156 72 132Z', `url(#${id}tq)`, 2.6) + `<path d="M104 82 L104 158" stroke="${OL}" stroke-width="2"/>`
+    + line('M76 136 Q104 148 132 136', GD, 2.2) + line('M80 104 Q92 96 100 98 M108 98 Q118 96 128 104', GD, 1.6, .9) + shade('M118 84 Q140 100 136 132 Q130 156 106 158 Q130 130 118 84Z', TQD, .4) + hl('M80 100 Q88 88 98 84', .28, 1.2);
+  const thorax = E(104, 76, 20, 14, `url(#${id}la)`, 2.4) + line('M88 72 Q104 66 120 72', GD, 1.6);
+  /* Anch-Zepter in den Vorderbeinen */
+  const ankh = limb('M38 210 L38 70', 3.4, '#e8b830') + `<ellipse cx="38" cy="56" rx="8" ry="11" fill="none" stroke="${OL}" stroke-width="6"/><ellipse cx="38" cy="56" rx="8" ry="11" fill="none" stroke="#f2c23a" stroke-width="3.4"/>` + limb('M26 70 L50 70', 3.4, '#e8b830');
+  const fore = leg('M86 92 Q60 98 42 100') + leg('M90 104 Q66 116 42 120');
+  const head = P('M64 74 Q60 58 76 52 Q92 52 94 66 Q92 80 80 84 Q66 84 64 74Z', `url(#${id}la)`, 2.4) + P('M66 78 L56 76 L62 70 L54 66 L64 62 L62 54 Q72 58 74 66Z', `url(#${id}gd)`, 1.8)
+    + geye(76, 66, 4.2, 3.4, '#5ff0e0', id + 'tg') + `<path d="M69 60 L83 62" stroke="${OL}" stroke-width="2.2" stroke-linecap="round"/>`
+    + P('M70 52 Q58 30 66 16 Q68 34 78 46Z', `url(#${id}gd)`, 1.8) + P('M90 50 Q104 30 98 16 Q92 34 84 46Z', `url(#${id}gd)`, 1.8) + C(82, 30, 10, `url(#${id}sd)`, 1.8) + uraeus(id, 78, 54, .8);
+  return svg(196, 222, d + shadow(104, 212, 70, 6) + wings + legs + sac + body + thorax + ankh + fore + head);
 };
+
 EBA_KEYS.scarabqueen = 'b_scarabqueen';
 EBA_STATES.scarabqueen = [['Normal', {}], ['Egg Clutch (legt)', {lay:1}]];
 
