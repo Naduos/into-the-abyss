@@ -35,7 +35,7 @@ function botStep(specIdx){
         if(d.unplayable || s.cost > h.energy || s.depthCost > (h.status.depth || 0) || lacksSanity(h, s) || (typeof noServant === "function" && noServant(h, s)) || (typeof axBlocked === "function" && axBlocked(h, s))) continue;
         if(BOTSTATE.stuck[c.id]) continue;
         let target = null, opt, target2, pickArr;
-        if(needsTarget(s)){ const al = alive(); if(!al.length) continue; let best = al[0]; for(const e of al) if(e.hp < best.hp) best = e; target = best.id; }
+        if(needsTarget(s)){ const al = alive(); if(!al.length) continue; let best = al[0]; for(const e of al) if(e.hp < best.hp) best = e; if(typeof malActive === 'function'){ const mb = al.find(x => x.key === 'boss'); if(mb && malActive(mb).includes('fealty')) best = mb; } target = best.id; }   // Malgrath: bei Decree of Fealty nur den Koenig angreifen
         if(typeof sgBothCard === 'function' && CARDS[c.key].char === 'singer'){        // Singer: Ziele für Helden-/Choose-Karten, Melodie-Wahl
           const x = s.ax || {}, L = living(), low = L.slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0], strong = L.filter(u => u !== h).sort((a, b) => b.maxHp - a.maxHp)[0] || h;
           if(s.style === 'melody'){ const act = h.sgMel || []; opt = (L.some(u => u.hp < u.maxHp * .6) && !act.includes('lament')) ? 'lament' : !act.includes('drive') ? 'drive' : SG_MELS.find(m => !act.includes(m)); if(heroTargetable(d)) target = strong.id; }
@@ -51,6 +51,8 @@ function botStep(specIdx){
           if(c.key === 'quietvespers'){ if(!((M.wrath && L.some(u => u.hp < u.maxHp * .6)) || ((M.haloHeals || 0) === (M.haloThr || 3) - 1 && h.hand.some(q => q !== c && CARDS[q.key].heal)))) continue; target = low.id; calmSc = 70; }
           else { const eff = L.reduce((a, u) => a + Math.min(u.maxHp - u.hp, (s.ax.atone || 0) * (M.heals || 0)), 0); if(eff < 15 && !(M.wrath && eff > 0 && h.hand.length <= 1)) continue; calmSc = 75; }
         }
+        if(typeof malViolates === 'function' && malViolates(h, c, target)){                // Malgrath-Dekret: gehorchen, wenn hoechstens 1 Karte verloren geht (nach dem 1. Verstoss der Runde ist es egal)
+          const mb = malBoss(); if(mb && !(mb.malViol || {})[h.id] && h.hand.filter(q => malViolates(h, q, target)).length <= 1) continue; }
         if(BOTSTATE.smart === false) return {t:'play', h:h.id, card:c.id, target, opt};
         let sc = 0;
         if(d.type === 'buff') sc = 100; else if(d.type === 'skill') sc = 60;
