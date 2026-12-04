@@ -21,7 +21,7 @@ R("""stormweaver:['dps','support'],   rift:['dps'],""", """stormweaver:['dps'], 
 # ---- Mark: Detonate-Deckel, Texte ----
 R("""const boom = Math.round(n * per * (1 + n / 100));""", """const boom = Math.round(n * per * (1 + Math.min(n, MARK_CAP) / 100));""")
 R("""'Detonate X: all Marks on the enemy explode – X damage per Mark, plus +1% per Mark (like every hit). The Marks are used up.'""", """'Detonate X: all Marks on the enemy explode – X damage per Mark, plus +1% per Mark (like every hit, max +30%). The Marks are used up.'""")
-R("""Marks stay until a Detonate effect makes them explode (damage per Mark, also boosted by the +%). When a Marked enemy dies, its Marks are gone.'""", """Marks above 30 only count for Detonate and card thresholds. Every enemy loses 5 Marks at the end of the enemies\\' turn. A Detonate effect makes the Marks explode (damage per Mark). When a Marked enemy dies, its Marks are gone.'""")
+R("""Marks stay until a Detonate effect makes them explode (damage per Mark, also boosted by the +%). When a Marked enemy dies, its Marks are gone.'""", """Marks above 30 only count for Detonate and card thresholds. Marks do not fade. A Detonate effect makes the Marks explode (damage per Mark). When a Marked enemy dies, its Marks are gone.'""")
 R("""'Marks on the target add +1% each. '""", """'Marks on the target add +1% each (max +30%). '""", 2)
 R("""A Marked enemy takes +1% damage per Mark from every hit – from every hero (40 Marks = +40%).""", """A Marked enemy takes +1% damage per Mark from every hit, up to +30% – from every hero.""")
 # ---- Passiv: Crit ab 20 Mark, Lock On; Cover vor dem Gegnerangriff ----

@@ -42,7 +42,7 @@ Object.assign(STATUS, {
   deFiring:{icon:'deFiringIcon', tip:n => `Firing Line (power): at the start of your turn, ALL heroes gain ${n} Cover.`},
   deSteady:{icon:'deSteadyIcon', tip:n => `Steady Vigil (power): Cover no longer fades at the start of your turn. Instead it grows by ${n}.`},
   deEternal:{icon:'deEternalIcon', tip:n => `Eternal Vigil (power): each Cover fires ${Math.min(3, n)} times instead of once.`},
-  deEndless:{icon:'deEndlessIcon', tip:n => `Endless Hunt (power): Marks no longer fade. Whenever a Marked enemy dies, its Marks move to a random enemy and you draw ${n} card${n > 1 ? 's' : ''}.`},
+  deEndless:{icon:'deEndlessIcon', tip:n => `Endless Hunt (power): Whenever a Marked enemy dies, its Marks move to a random enemy and you draw ${n} card${n > 1 ? 's' : ''}.`},
   deGround:{icon:'deGroundIcon', tip:n => `Killing Ground (power): at the start of your turn, set a Trap on the enemy with the most Marks. When triggered: ${n} damage, Crit if it has 20+ Marks.`},
   deLock:{icon:'deLockIcon', flag:true, tip:() => 'Lock On: your next Crit card this turn Crits.'},
   deRoof:{icon:'deRoofIcon', flag:true, tip:() => 'Rooftop Perch: until your next turn, your Cover shots deal 50% more damage.'},
@@ -51,14 +51,11 @@ Object.assign(STATUS_LABEL, {deCover:'Cover', deSafeguard:'Safeguard', deFocus:"
   deFiring:'Firing Line', deSteady:'Steady Vigil', deEternal:'Eternal Vigil', deEndless:'Endless Hunt', deGround:'Killing Ground', deLock:'Lock On', deRoof:'Rooftop Perch'});
 try { ['deFocus', 'deCrossfire', 'deRhythm', 'deBrothers', 'deTrapI', 'deFiring', 'deSteady', 'deEternal', 'deEndless', 'deGround'].forEach(k => RADIUS_NO_BUFF.add(k)); } catch(e){}
 try { C3_FOILFX.deRhythm = [['gives you 1 Energy.', 'gives you 1 Energy <b class="up">and draws 1 card</b>.']]; } catch(e){}
-STATUS.mark.tip = n => `Mark ${n}: this enemy takes +${Math.min(MARK_CAP, n)}% damage from every hit (from every hero, max +${MARK_CAP}%). Marks above ${MARK_CAP} only count for Detonate and for card thresholds. Loses 5 Mark at the end of the enemies' turn.`;
+STATUS.mark.tip = n => `Mark ${n}: this enemy takes +${Math.min(MARK_CAP, n)}% damage from every hit (from every hero, max +${MARK_CAP}%). Marks above ${MARK_CAP} only count for Detonate and for card thresholds. Marks do not fade.`;
 
 /* ---------- Mark: Abbau, Detonate, Endless Hunt ---------- */
 const deEndlessOn = () => living().some(h => h.status.deEndless);
-function deMarkDecay(){
-  if(deEndlessOn()) return;
-  for(const e of alive()) if(e.status.mark){ e.status.mark -= 5; if(e.status.mark <= 0) delete e.status.mark; if(!PREVIEW) updateUnit(e); }
-}
+function deMarkDecay(){ /* Marks verfallen nicht mehr (Nutzer 04.12.) */ }
 { const _ke = killEnemy; killEnemy = function(e){
     const m = e && !e.dead && e.status ? (e.status.mark || 0) : 0, by = m ? living().filter(h => h.status.deEndless) : [];
     const r = _ke.apply(this, arguments);

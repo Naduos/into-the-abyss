@@ -48,8 +48,8 @@ function c30BlockReason(h, s){
   set('sleeperdreams', {draw:2});
   set('riptide', {perServant:2});
   set('pressurewave', {dmg:6, up:{dmg:2}, upText:'8 damage'});
-  try { STATUS.mark.tip = n => `Mark: this enemy takes +${Math.min(MARK_CAP, n)}% damage from every hit (from every hero, max +${MARK_CAP}%). Marks stay until a Detonate effect makes them explode.`; } catch(e){}
-  try { const g = GLOSS_STATUS.find(x => x[0] === 'markIcon'); if(g) g[2] = 'A Marked enemy takes +1% damage per Mark from every hit – from every hero, at most +30%. More Marks still count for Detonate and for card thresholds (e.g. 20+ Marks). Marks stay until a Detonate effect makes them explode. When a Marked enemy dies, its Marks are gone.'; } catch(e){}
+  try { STATUS.mark.tip = n => `Mark: this enemy takes +${Math.min(MARK_CAP, n)}% damage from every hit (from every hero, max +${MARK_CAP}%). Marks do not fade; a Detonate effect makes them explode.`; } catch(e){}
+  try { const g = GLOSS_STATUS.find(x => x[0] === 'markIcon'); if(g) g[2] = 'A Marked enemy takes +1% damage per Mark from every hit – from every hero, at most +30%. More Marks still count for Detonate and for card thresholds (e.g. 20+ Marks). Marks do not fade; a Detonate effect makes them explode. When a Marked enemy dies, its Marks are gone.'; } catch(e){}
 })();
 /* Shieldstrike: 50 % des Blocks verbrauchen (nach dem Schaden); Dauerprägungen 1× pro Kampf merken */
 { const _c30KP = krPost; krPost = async function(h, c, s, d, K){ const r = await _c30KP.apply(this, arguments);
