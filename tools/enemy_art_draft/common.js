@@ -47,6 +47,9 @@ const EA2 = (() => {
 })();
 
 const EA2_BODY = {};
+/* Schweben (CSS-Klasse .flyer, Bob-Animation) nur für echte Flieger/Geister: ersetzt beim Einbau BODY_FLY.
+   whirl (Dust Devil) steht jetzt auf dem Boden – ein Sandwirbel berührt den Sand. */
+const EA2_BODY_FLY = {ghost:1, bat:1, djinn:1};
 
 /* ---------- Waffen (gemeinsam für alle Biome) ---------- */
 const EA2_WPN = (() => {

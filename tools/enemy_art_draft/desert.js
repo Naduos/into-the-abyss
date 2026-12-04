@@ -86,7 +86,11 @@ EA2_BODY.whirl = Pl => { const T = tones(Pl), id = Pl.id;
   const grit = [[16, 44], [104, 34], [22, 96], [98, 92], [12, 70], [108, 74], [30, 124], [90, 118]].map(([x, y], i) => C(x, y, 1.4 + (i % 3) * .5, i % 2 ? Pl.a : Pl.a2, .9)).join('');
   const ec = lum(Pl.e) < .3 ? '#fff' : Pl.e;
   const face = `${eye(50, 54, 4.4, ec, -1)}${eye(70, 54, 4.4, ec, 1)}${E(60, 70, 7, 4.4, '#2a1a0a', 1.4)}`;
-  return {svg:`${d}${shadow(60, 16)}${bands}${streaks}${grit}${face}${hl('M30 28 Q44 22 58 21', .3, 1)}`, f:[26, 62], b:[94, 66], h:[60, 20], fly:1}; };
+  /* Fuß des Wirbels steht auf dem Boden: Spitze bis y≈145, Staubring am Boden */
+  const foot = `${P('M54.6 130 Q58 140 59.4 146 Q61 140 65.4 130 Q60 134 54.6 130Z', `url(#${id}m)`, 1.6)}
+    ${E(60, 144.6, 15, 3.4, Pl.a, 1.4, ' fill-opacity=".9"')}${line('M47 143 Q53 139 60 140.6 M66 141 Q71 140 74 142', T.mD, 1.1, .7)}
+    ${[[40, 141, 1.6], [80, 140, 1.4], [44, 136, 1.1], [77, 135, 1.2]].map(([x, y, r]) => C(x, y, r, Pl.a2, .8)).join('')}`;
+  return {svg:`${d}${shadow(60, 22)}${foot}${bands}${streaks}${grit}${face}${hl('M30 28 Q44 22 58 21', .3, 1)}`, f:[26, 62], b:[94, 66], h:[60, 20]}; };
 
 /* ---------- Sandwurm (Brood Worm, Sandworm Ravager, Dune Burrower) ---------- */
 EA2_BODY.worm = Pl => { const T = tones(Pl), id = Pl.id;
