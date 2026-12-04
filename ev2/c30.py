@@ -3,7 +3,7 @@ import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
 _files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'glossscroll.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'jackpot.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js', 'smilpause.js', 'hswstatic.js', 'tune.js', 'radiusrule.js', 'radiusenergy.js', 'hiccup.js', 'evscene.js', 'madeprev.js', 'gemtext.js'] if _os.path.exists(_D + f)]
 _files += [f for f in ['elites2.js'] if _os.path.exists(_D + f)]   # 04.12.: Elite-Rework (Mechanik der 16 Elites)
-_files += [f for f in ['khepri_bg.js', 'bosses2.js'] if _os.path.exists(_D + f)]   # Boss-Rework 04.12.
+_files += [f for f in ['khepri_bg.js', 'bosses2.js', 'eventfoes2.js'] if _os.path.exists(_D + f)]   # Boss-Rework 04.12.
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -851,3 +851,5 @@ const RHUD_MAGIC = """)
 R("""  floatText(h, `${sv.name}!`, 'crit-f');""", """""")
 # 04.12.: Boss-Rework (Quell-Patches fuer ev2/c30/bosses2.js)
 exec(open('/home/claude/ev2/bosses2.py').read())
+# 04.12.: Event-Gegner (Quell-Patches fuer ev2/c30/eventfoes2.js)
+exec(open('/home/claude/ev2/eventfoes2.py').read())
