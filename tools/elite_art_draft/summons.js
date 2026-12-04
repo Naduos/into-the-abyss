@@ -61,9 +61,15 @@ EBA_ART.royalscarab = (st = {}) => { const id = uid('rsc', st), TQ = '#3ad0c0';
   const legC = `url(#${id}lg)`, leg = dd => limb(dd, 4.4, legC);
   const legs = leg('M50 78 Q40 88 34 100') + leg('M70 82 L70 102') + leg('M88 78 Q98 88 104 100');
   const shell = P('M36 70 Q38 40 70 36 Q100 40 104 70 Q100 90 70 92 Q40 90 36 70Z', `url(#${id}s)`, 2.4) + `<path d="M70 36 L70 92" stroke="${OL}" stroke-width="1.8"/>` + line('M42 76 Q70 86 100 76', '#e8c050', 1.6, .9) + line('M48 56 Q58 50 66 54 M74 54 Q84 50 94 58', TQ, 1.4, .8) + hl('M46 54 Q54 44 66 41', .22);
-  const head = P('M14 66 Q14 52 28 50 Q40 52 40 66 Q38 78 28 80 Q16 78 14 66Z', `url(#${id}lg)`, 2.2) + P('M16 66 Q6 60 2 50 Q10 56 16 58Z', `url(#${id}gd)`, 1.4) + P('M16 70 Q6 74 2 84 Q10 78 16 76Z', `url(#${id}gd)`, 1.4)
-    + glow(24, 64, 7, id + 'tg') + E(24, 64, 3.6, 3, TQ, 1.2) + `<path d="M18 58 L30 62" stroke="${OL}" stroke-width="2" stroke-linecap="round"/>`
-    + `<g transform="translate(28 50)">${P('M-9 0 L-10 -10 L-5 -5 L0 -13 L5 -5 L10 -10 L9 0Z', `url(#${id}gd)`, 1.6)}${C(0, -4, 1.8, TQ, .8)}</g>`;
+  /* Skarabäus-Kopf: Kopfschild (Clypeus) mit gezacktem Vorderrand, zangenartige Mandibeln unten, kurze Keulenfühler */
+  const club = (x, y, a) => `<g transform="rotate(${a} ${x} ${y})">${[-3, 0, 3].map(o => E(x + o * .2, y + o, 3.6, 1.5, '#f2c23a', 1.1)).join('')}</g>`;
+  const head = limb('M20 60 Q14 54 13 46', 1.8, '#c8901e') + club(12, 43, -20)
+    + P('M27 78 Q17 82 12 90 Q14 93 17 91 Q19 85 28 82Z', '#0c1438', 1.5)
+    + P('M21 74 Q9 74 3 82 Q3 86 7 86 Q7 80 13 79 Q17 78 22 79Z', `url(#${id}lg)`, 1.6) + line('M19 75 Q10 76 6 81', '#e8c050', 1, .75)
+    + P('M40 56 Q32 46 22 49 L8 50 L15 55 L4 57 L14 61 L3 64 L14 67 L6 72 L16 72 Q20 80 30 80 Q40 78 40 68Z', `url(#${id}lg)`, 2.2)
+    + line('M10 51 L15 55 M6 57 L14 61 M5 64 L14 67 M8 71 L16 72', '#e8c050', 1.3, .85) + line('M22 52 Q26 64 22 76', '#3a4c9a', 1.2, .6)
+    + glow(28, 63, 7, id + 'tg') + E(28, 63, 3.6, 3, TQ, 1.2) + `<path d="M22 57 L34 61" stroke="${OL}" stroke-width="2" stroke-linecap="round"/>` + hl('M26 52 Q32 50 37 54', .25)
+    + `<g transform="translate(30 50)">${P('M-9 0 L-10 -10 L-5 -5 L0 -13 L5 -5 L10 -10 L9 0Z', `url(#${id}gd)`, 1.6)}${C(0, -4, 1.8, TQ, .8)}</g>`;
   return svg(112, 108, d + shadow(62, 102, 44, 4) + legs + shell + head);
 };
 EBA_STATES.royalscarab = [['Royal Scarab', {}]];

@@ -136,7 +136,7 @@ const DWARF_HEAD = (() => {
     };
     const hdefs = `<defs>${lg(q + 'hn', '#f6ecd4', '#a8946a')}${lg(q + 'hb', mix(hc, '#000', .25), mix(hc, '#000', .6))}</defs>`;
     /* Kapuze: Rückteil hinter Kopf und Bart (bis auf die Schultern), Vorderteil als Rahmen über der Stirn */
-    if(o.helm === 'hood') g = P(`M${-W - 7} 34 Q${-W - 10} -6 ${-W - 4} -22 Q0 -40 ${W + 4} -22 Q${W + 10} -6 ${W + 7} 34Z`, `url(#${q}hb)`, 2) + g;
+    if(o.helm === 'hood' && !o.noBack) g = P(`M${-W - 7} 34 Q${-W - 10} -6 ${-W - 4} -22 Q0 -40 ${W + 4} -22 Q${W + 10} -6 ${W + 7} 34Z`, `url(#${q}hb)`, 2) + g;
     g += helms[o.helm || 'dome']();
     /* Augenbrauen über dem Helmrand (verbinden Helm und Gesicht) */
     const bc = o.hair || bd, by = -5;
@@ -162,7 +162,7 @@ const DWARF_LOOK = {
   xbow:      {skin:'#e0a882', beard:'#5a3a22', W:17, bst:'short', st:'curl', nose:'button', brow:'bushy', helm:'cap', hc:'#9a6a3a', mouth:'grim', eye:{squint:-1, c:'#5a8a3a'}},
   shaper:    {skin:'#d89a76', beard:'#2a2424', beardD:'#0a0808', W:19.5, jaw:'square', bst:'twin', st:'droop', stRings:1, nose:'crook', brow:'bushy', helm:'bald', mouth:'grin', age:1, eye:{c:'#8a5a2a'}},
   slayer:    {skin:'#e0a882', beard:'#e08a34', beardD:'#8a4a12', W:18, bst:'big', st:'walrus', nose:'broad', brow:'angry', helm:'mohawk', crest:'#ff7a1a', mouth:'snarl', scar:1, tattoo:'#2a5ab0', eye:{c:'#3a6ad8'}},
-  cutthroat: {skin:'#a48a72', beard:'#3a302c', beardD:'#100c0a', W:16.5, jaw:'long', bst:'short', st:'thin', nose:'long', brow:'angry', helm:'hood', hc:'#5a3a44', mouth:'grim', eye:{glow:1, patch:1, c:'#ffd23a'}},
+  cutthroat: {skin:'#a48a72', beard:'#3a302c', beardD:'#100c0a', W:16.5, jaw:'long', bst:'short', st:'thin', nose:'long', brow:'angry', helm:'hood', hc:'#3a3640', hcD:'#16141a', noBack:1, mouth:'grim', eye:{glow:1, patch:1, c:'#ffd23a'}},
 };
 
 (() => {

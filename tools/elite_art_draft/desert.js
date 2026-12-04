@@ -53,7 +53,9 @@ EBA_ART.scarabqueen = (st = {}) => { const id = uid('sq', st), lay = st.lay, leg
   const nearLegs = leg('M68 164 Q56 186 46 212') + leg('M96 172 Q98 192 92 212') + leg('M124 166 Q140 186 150 212') + [[46, 212], [92, 212], [150, 212]].map(([x, y]) => E(x, y, 4, 2, `url(#${id}gd)`, 1)).join('');
   const thorax = E(56, 136, 22, 20, `url(#${id}la)`, 2.4) + line('M38 128 Q56 118 74 128', GD, 1.8, .9);
   /* Kopf mit Nemes-Kopftuch und Uräus */
-  const head = P('M14 142 L8 132 L16 134 L14 124 L22 128 L24 118 Q36 112 44 124 Q48 140 38 150 Q24 154 14 142Z', `url(#${id}gd)`, 2.2)
+  const head = P('M31 150 Q21 154 16 162 Q18 165 21 163 Q23 157 32 154Z', '#0c1438', 1.5)
+    + P('M25 146 Q13 146 7 154 Q7 158 11 158 Q11 152 17 151 Q21 150 26 151Z', `url(#${id}lg)`, 1.6) + line('M23 147 Q14 148 10 153', GD, 1, .75)
+    + P('M44 122 Q34 114 24 117 L12 118 L20 123 L9 126 L19 130 L8 134 L19 137 L12 142 L20 142 Q24 152 32 152 Q46 148 44 122Z', `url(#${id}gd)`, 2.2)
     + `<clipPath id="${id}nc"><path d="M24 122 Q34 104 54 108 Q64 118 64 148 Q58 156 50 150 L48 132 Q42 122 30 126Z"/></clipPath>`
     + P('M24 122 Q34 104 54 108 Q64 118 64 148 Q58 156 50 150 L48 132 Q42 122 30 126Z', `url(#${id}ns)`, 2.2)
     + `<g clip-path="url(#${id}nc)">${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="20" y="${108 + i * 7}" width="50" height="3.2" fill="${GD}"/>`).join('')}</g>`
