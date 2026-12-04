@@ -88,7 +88,7 @@ EBA_ART.dwarfthane = (st = {}) => { const id = uid('dt', st), wall = st.wall;
   const horn = P('M110 154 Q126 156 134 170 L128 174 Q120 162 108 162Z', `url(#${id}hn)`, 1.8) + P('M130 168 L138 166 L138 178 L128 176Z', `url(#${id}gd)`, 1.4);
   const shield = P('M14 96 L60 90 L62 186 Q38 196 14 186Z', `url(#${id}sh)`, 2.8) + P('M20 102 L54 98 L56 180 Q38 188 20 180Z', '#6a4a22', 1.6) + line('M20 120 L56 116 M20 160 L56 158', '#3a2410', 1.4, .8)
     + [[22, 106], [52, 102], [22, 176], [52, 174]].map(([x, y]) => C(x, y, 2.2, '#c8a040', 1)).join('') + P('M26 128 L50 126 L50 152 L26 154Z', `url(#${id}gd)`, 1.8) + rune(38, 140, 1, wall, id)
-    + (wall ? `<path d="M14 140 Q0 136 -14 142" stroke="${RUNE}" stroke-width="2.4" fill="none" stroke-dasharray="5 4" opacity=".9"/>` : '') + hl('M18 104 L18 176', .2);
+    + hl('M18 104 L18 176', .2);
   const frontArm = limb('M54 116 Q44 130 46 140', 10, `url(#${id}cl)`);
   return svg(170, 216, d + shadow(84, 208, 64, 6) + hammer + backArm + D.legs + D.body + horn + D.head + crown + frontArm + shield);
 };
@@ -103,7 +103,7 @@ EBA_ART.shieldbearer = (st = {}) => { const id = uid('sb', st), wall = st.wall =
   const sh = P('M6 70 L66 64 L70 200 Q38 210 6 200Z', `url(#${id}sh)`, 3) + P('M14 78 L60 74 L62 192 Q38 200 14 192Z', '#5a5e6a', 1.6) + line('M14 104 L60 100 M14 140 L62 138 M14 172 L62 170', '#2a2e38', 1.4, .8)
     + [[16, 82], [58, 78], [16, 188], [58, 186]].map(([x, y]) => C(x, y, 2.6, '#c8a040', 1.2)).join('') + rune(38, 122, 1.2, wall, id)
     + hl('M10 80 L10 190', .2);
-  const link = wall ? `<path d="M60 150 Q110 136 152 146" stroke="${RUNE}" stroke-width="2.2" fill="none" stroke-dasharray="5 4" opacity=".85"/>` : '';
+  const link = '';   // Runenlinie zum Thane: Laufzeit-Linie (links.js)
   return svg(150, 216, d + shadow(70, 208, 60, 6) + link + D.legs + D.body + D.head + sh);
 };
 EBA_KEYS.shieldbearer = null;

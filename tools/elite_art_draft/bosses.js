@@ -111,10 +111,12 @@ EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3,
   const ST = '#4c5a7c', STD = '#1c2238', VI = '#b45cff';
   const d = defs(lg(id + 'a', '#7686aa', ST, false, STD) + lg(id + 'av', '#5a6890', '#20263e') + lg(id + 'cp', '#5a1c44', '#1e0a1a') + lg(id + 'gd', '#ffe590', '#c8901e', true, '#8a5a0a')
     + lg(id + 'bl', '#e4e8f0', '#8a94a8', false) + lg(id + 'pa', '#f4e6c0', '#d6bf8a') + glowG(id + 'vg', VI, .75) + glowG(id + 'rg', '#ff3030', .8) + glowG(id + 'sg', sc, .6));
-  const o = p3 ? 1 : 0, f = (dx, dy, x) => o ? `<g transform="translate(${dx} ${dy})">${x}</g>` : x;   // Phase 3: Teile schweben auseinander
+  const o = p3 ? 2 : 1, f = (dx, dy, x) => `<g transform="translate(${dx * o} ${dy * o})">${x}</g>`;   // Geisterrüstung: Teile schweben getrennt (Phase 3 weiter auseinander)
+  const EC = '#c89aff', drip = (x, y, l) => `<path d="M${x - 3} ${y} Q${x - 3} ${y + l * .6} ${x} ${y + l} Q${x + 3} ${y + l * .6} ${x + 3} ${y}Z" fill="${EC}" stroke="${OL}" stroke-width="1.2" opacity=".9"/><circle cx="${x}" cy="${y + l + 5}" r="2.2" fill="${EC}" opacity=".8"/>`;
+  const wisp = (x, y, k) => `<path d="M${x} ${y} q${-6 * k} ${-8} 0 ${-16} q${6 * k} ${-8} 0 ${-16}" stroke="${EC}" stroke-width="2.4" fill="none" opacity=".55" stroke-linecap="round"/>`;
   const cape = P('M74 92 Q120 76 168 92 Q190 160 206 252 L188 244 L176 258 L160 246 L144 260 L128 248 L112 260 L96 246 L80 258 L66 244 L40 254 Q56 160 74 92Z', `url(#${id}cp)`, 2.4)
     + line('M96 120 Q90 190 86 246 M146 120 Q154 190 160 246', '#12060f', 1.6, .7) + shade('M168 92 Q190 160 206 252 L188 244 Q176 170 160 100Z', '#000', .3);
-  const legs = f(0, 4, P('M98 186 L94 238 L84 252 Q84 258 92 258 L112 258 L112 238 L114 186Z', `url(#${id}av)`, 2.2) + P('M128 186 L128 238 L128 258 L150 258 Q156 258 154 252 L146 238 L144 186Z', `url(#${id}a)`, 2.2)
+  const legs = f(0, 3, P('M98 186 L94 238 L84 252 Q84 258 92 258 L112 258 L112 238 L114 186Z', `url(#${id}av)`, 2.2) + P('M128 186 L128 238 L128 258 L150 258 Q156 258 154 252 L146 238 L144 186Z', `url(#${id}a)`, 2.2)
     + P('M92 212 L114 210 L114 226 L92 226Z', `url(#${id}a)`, 1.8) + P('M128 210 L148 212 L148 226 L128 226Z', `url(#${id}a)`, 1.8));
   const fauld = P('M84 168 L156 168 L162 196 Q140 204 120 198 Q100 204 78 196Z', `url(#${id}av)`, 2.2) + line('M86 182 L154 182', STD, 1.4) + line('M120 170 L120 198', STD, 1.4);
   const torso = P('M84 92 Q120 82 156 92 L162 150 Q152 172 120 176 Q88 172 78 150Z', `url(#${id}a)`, 2.6)
@@ -122,16 +124,16 @@ EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3,
     + line('M120 98 L120 168 M96 108 Q120 116 144 108', STD, 1.5, .9) + hl('M90 100 Q96 124 92 146', .22)
     + glow(120, 134, 26, id + 'vg') + P('M112 124 L120 114 L128 124 L124 146 L116 146Z', '#2a0a3a', 1.8) + `<path d="M116 128 L120 120 L124 128 L122 142 L118 142Z" fill="${VI}" opacity=".9"/>`;
   const neck = E(120, 86, 22, 7, '#0e0a18', 2.4) + `<ellipse cx="120" cy="86" rx="16" ry="4" fill="${VI}" opacity=".55"/>` + glow(120, 78, 22, id + 'vg');
-  const pauld = (x, flip, g) => f(o * flip * 5, -o * 5, P(`M${x} 84 Q${x + flip * 30} 76 ${x + flip * 40} 96 Q${x + flip * 42} 112 ${x + flip * 34} 118 L${x + flip * 26} 110 L${x + flip * 18} 120 L${x + flip * 10} 108 L${x} 112Z`, g, 2.4)
+  const pauld = (x, flip, g) => f(flip * 5, -5, P(`M${x} 84 Q${x + flip * 30} 76 ${x + flip * 40} 96 Q${x + flip * 42} 112 ${x + flip * 34} 118 L${x + flip * 26} 110 L${x + flip * 18} 120 L${x + flip * 10} 108 L${x} 112Z`, g, 2.4)
     + line(`M${x + flip * 4} 96 Q${x + flip * 22} 88 ${x + flip * 36} 100`, '#ffd76a', 1.6, .85) + spike(x + flip * 26, 80, -90 - flip * 30, 14, 6, `url(#${id}av)`));
-  const backArm = f(4, 0, limb('M164 108 Q178 130 176 150', 13, `url(#${id}av)`) + P('M168 146 Q182 142 186 154 L182 164 L168 160Z', `url(#${id}av)`, 2));
+  const backArm = f(6, 0, limb('M164 108 Q178 130 176 150', 13, `url(#${id}av)`) + P('M168 146 Q182 142 186 154 L182 164 L168 160Z', `url(#${id}av)`, 2));
   const scroll = P('M170 150 Q186 146 200 152 L204 224 Q190 218 176 222Z', `url(#${id}pa)`, 2) + E(185, 150, 16, 4, '#e8d4a0', 1.8) + E(190, 224, 15, 4, '#cbb27a', 1.8)
     + line('M180 164 L196 166 M180 172 L198 174 M180 180 L196 182 M180 188 L198 190 M180 196 L192 198', '#6a5030', 1.2, .8)
     + glow(190, 208, 20, id + 'sg') + `<g transform="translate(190 208) scale(1.45) translate(-190 -208)"><path d="M182 206 Q184 198 192 200 Q200 202 198 210 Q196 218 188 216 Q180 214 182 206Z" fill="${sc}" stroke="${OL}" stroke-width="1.6"/>`
     + `<path d="M186 208 L188 204 L190 207 L192 203 L194 208Z" fill="${dk(sc, .45)}"/>` + `<path d="M188 216 L186 228 M192 216 L195 227" stroke="${sc}" stroke-width="2.4" stroke-linecap="round"/></g>`;
   const sword = `<g transform="translate(56 0)">` + P('M-5 40 L0 22 L5 40 L5 196 L-5 196Z', `url(#${id}bl)`, 2) + line('M0 40 L0 192', '#6a7488', 1.2) + P('M-20 196 L20 196 L16 204 L-16 204Z', `url(#${id}gd)`, 2)
     + P('M-4 204 L4 204 L4 226 L-4 226Z', '#3a1a2a', 1.8) + C(0, 232, 7, `url(#${id}gd)`, 2) + C(0, 232, 3.2, '#ff3a3a', 0) + C(0, 200, 3.2, '#b45cff', 0) + `</g>`;
-  const frontArm = f(-4, 2, limb('M84 106 Q66 140 62 196', 14, `url(#${id}a)`) + P('M50 194 Q62 186 72 196 L70 214 Q60 218 50 212Z', `url(#${id}a)`, 2.2) + line('M54 202 L68 202 M54 208 L68 208', STD, 1.2));
+  const frontArm = f(-6, 2, limb('M84 106 Q66 140 62 196', 14, `url(#${id}a)`) + P('M50 194 Q62 186 72 196 L70 214 Q60 218 50 212Z', `url(#${id}a)`, 2.2) + line('M54 202 L68 202 M54 208 L68 208', STD, 1.2));
   const crownY = p3 ? 34 : 40;
   const crown = glow(120, crownY + 18, 34, id + 'vg') + `<path d="M108 ${crownY + 40} Q112 ${crownY + 30} 116 ${crownY + 36} M132 ${crownY + 40} Q128 ${crownY + 30} 124 ${crownY + 36}" stroke="${VI}" stroke-width="2" fill="none" opacity=".6"/>`
     + `<g transform="translate(120 ${crownY})">` + P('M-26 18 L-30 -10 L-16 2 L-8 -20 L0 -4 L8 -20 L16 2 L30 -10 L26 18Z', `url(#${id}gd)`, 2.4)
@@ -139,7 +141,11 @@ EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3,
     + glow(0, 6, 14, id + 'rg') + C(0, 6, 6.5, '#d81a2a', 1.8) + C(-2, 4, 2, '#ffb0a0', 0, ' opacity=".7"') + [-16, 16].map(x => E(x, 17, 3, 2.4, '#7a4ad8', 1)).join('')
     + hl('M-22 15 L-6 15', .3) + (p3 ? `<path d="M2 -4 L-3 4 L3 10 L-2 22" stroke="#ff6a3a" stroke-width="2.4" fill="none" stroke-linejoin="round"/><path d="M2 -4 L-3 4 L3 10 L-2 22" stroke="#fff0a0" stroke-width=".9" fill="none"/>` : '') + `</g>`;
   const p3fx = p3 ? [[70, 100], [170, 98], [120, 180], [96, 200], [150, 196]].map(([x, y]) => glow(x, y, 10, id + 'vg')).join('') : '';
-  return bsvg(240, 268, d + shadow(122, 260, 90, 8) + cape + legs + fauld + torso + p3fx + pauld(84, -1, `url(#${id}a)`) + pauld(156, 1, `url(#${id}av)`) + neck + backArm + scroll + sword + frontArm + crown);
+  const spirit = `<path d="M96 84 Q120 70 146 84 Q172 110 168 170 Q166 220 152 256 L92 256 Q76 220 74 170 Q70 110 96 84Z" fill="${VI}" opacity=".32"/>` + `<path d="M96 84 Q120 70 146 84 Q172 110 168 170 Q166 220 152 256 L92 256 Q76 220 74 170 Q70 110 96 84Z" fill="none" stroke="#e0c0ff" stroke-width="1.4" opacity=".45"/>`;
+  const aura = glow(120, 150, 100, id + 'vg') + spirit + `<ellipse cx="122" cy="260" rx="84" ry="9" fill="${VI}" opacity=".35"/>` + `<path d="M60 260 q10 -6 20 0 q10 6 20 0 M140 260 q10 -6 20 0 q10 6 20 0" stroke="${EC}" stroke-width="2" fill="none" opacity=".6"/>`;
+  const ecto = drip(98, 176, 10) + drip(140, 176, 14) + drip(120, 200, 9) + drip(58, 216, 12) + drip(182, 166, 9) + wisp(70, 96, 1) + wisp(176, 92, -1) + wisp(110, 250, 1) + wisp(150, 250, -1);
+  const upper = `<g opacity=".82">` + torso + p3fx + pauld(84, -1, `url(#${id}a)`) + pauld(156, 1, `url(#${id}av)`) + neck + backArm + scroll + sword + frontArm + `</g>`;
+  return bsvg(240, 268, d + aura + `<g opacity=".55">${cape}</g>` + `<g opacity=".78">${legs}${f(0, 1.5, fauld)}</g>` + glow(120, 172, 22, id + 'vg') + upper + ecto + crown);
 };
 EBA_KEYS.malgrath = 'boss';
 EBA_STATES.malgrath = [['Phase 1', {}], ['Silence', {decree:'silence'}], ['Steel', {decree:'steel'}], ['Fealty', {decree:'fealty'}], ['Haste', {decree:'haste'}], ['Phase 3', {phase:3, decree:'haste'}]];
@@ -148,11 +154,14 @@ EBA_STATES.malgrath = [['Phase 1', {}], ['Silence', {decree:'silence'}], ['Steel
 EBA_ART.vaelor = (st = {}) => { const id = uid('va', st), L = st.layers == null ? 3 : st.layers, MX = st.max || (L > 3 ? 4 : 3), ch = st.charge || 0, sg = st.stagger;
   const S1 = '#aebdd2', S2 = '#6e7f9c', S3 = '#3c4862', CY = '#5ff0ff';
   const d = defs(lg(id + 's', S1, S2, false, S3) + lg(id + 'sd', '#7a8aa6', '#2e3850') + rg(id + 'sh', '#b8c6da', '#4c5a76', .4, .35, .8) + lg(id + 'gd', '#ffe08a', '#b07a1a')
-    + glowG(id + 'cg', CY, .8) + glowG(id + 'eg', CY, ch ? .9 : .5));
+    + glowG(id + 'cg', CY, .8) + glowG(id + 'eg', CY, ch ? .9 : .5) + glowG(id + 'lr', '#ff3a2a', ch === 2 ? .95 : ch ? .85 : .72) + rg(id + 'lc', '#ffd0b0', '#d8181a', .45, .4, .7));
   const crack = (x) => line(x, '#2a3248', 1.4, .8);
   /* Brustkern: Kristallauge, lädt in 2 Stufen */
-  const core = (x, y) => glow(x, y, 18 + ch * 12, id + 'eg') + C(x, y, 13, '#1c2a44', 2.4) + `<path d="M${x} ${y - 10} L${x + 8} ${y} L${x} ${y + 10} L${x - 8} ${y}Z" fill="${ch === 2 ? '#e8ffff' : ch ? '#9ff6ff' : CY}" stroke="${OL}" stroke-width="1.4"/>`
-    + (ch ? [...Array(ch)].map((_, i) => `<circle cx="${x}" cy="${y}" r="${17 + i * 7}" fill="none" stroke="${CY}" stroke-width="${2 - i * .5}" opacity="${.8 - i * .25}"/>`).join('') : '') + `<circle cx="${x - 3}" cy="${y - 4}" r="1.6" fill="#fff" opacity=".7"/>`;
+  /* Laserkern (rot): lädt in 2 Stufen, durch die Aegis-Schichten sichtbar */
+  const LR = '#ff3a2a', core = (x, y) => glow(x, y, 26 + ch * 16, id + 'lr') + C(x, y, 17, '#2a1418', 2.6) + C(x, y, 12, `url(#${id}lc)`, 1.6)
+    + `<path d="M${x} ${y - 9} L${x + 3} ${y - 3} L${x + 9} ${y} L${x + 3} ${y + 3} L${x} ${y + 9} L${x - 3} ${y + 3} L${x - 9} ${y} L${x - 3} ${y - 3}Z" fill="${ch === 2 ? '#fff4e0' : ch ? '#ffc0a0' : '#ff8a6a'}" opacity=".9"/>`
+    + (ch ? [...Array(ch)].map((_, i) => `<circle cx="${x}" cy="${y}" r="${21 + i * 8}" fill="none" stroke="${LR}" stroke-width="${2.2 - i * .5}" opacity="${.85 - i * .25}"/>`).join('') : '') + `<circle cx="${x - 4}" cy="${y - 4}" r="1.6" fill="#fff" opacity=".6"/>`
+    + (ch === 2 ? `<path d="M${x - 17} ${y} L${x - 40} ${y - 2} M${x - 16} ${y - 6} L${x - 34} ${y - 14} M${x - 16} ${y + 6} L${x - 34} ${y + 14}" stroke="#ffb0a0" stroke-width="1.6" opacity=".8" stroke-linecap="round"/>` : '');
   const head = (x, y) => P(`M${x - 18} ${y + 14} L${x - 20} ${y - 10} Q${x} ${y - 22} ${x + 20} ${y - 10} L${x + 18} ${y + 14}Z`, `url(#${id}s)`, 2.4)
     + P(`M${x - 22} ${y - 10} L${x - 30} ${y - 34} L${x - 12} ${y - 16}Z`, '#8ff4ff', 1.8) + P(`M${x + 12} ${y - 16} L${x + 26} ${y - 36} L${x + 20} ${y - 10}Z`, '#6adcf0', 1.8)
     + `<rect x="${x - 15}" y="${y - 3}" width="30" height="6" rx="2" fill="#0e1828" stroke="${OL}" stroke-width="1.4"/>` + glow(x - 4, y, 12, id + 'cg') + `<rect x="${x - 13}" y="${y - 1.5}" width="20" height="3" rx="1.5" fill="${sg ? '#4aa8b8' : CY}"/>`;
@@ -160,10 +169,10 @@ EBA_ART.vaelor = (st = {}) => { const id = uid('va', st), L = st.layers == null 
     + `<path d="M0 ${-r * .55} L${r * .2} ${-r * .12} L${r * .55} 0 L${r * .2} ${r * .12} L0 ${r * .55} L${-r * .2} ${r * .12} L${-r * .55} 0 L${-r * .2} ${-r * .12}Z" fill="url(#${id}gd)" stroke="${OL}" stroke-width="1.6"/>`
     + C(0, 0, r * .16, CY, 1.4) + crack(`M${r * .5} ${-r * .62} L${r * .3} ${-r * .3} L${r * .42} ${-r * .14}`) + hl(`M${-r * .7} ${-r * .3} Q${-r * .6} ${-r * .62} ${-r * .3} ${-r * .75}`, .22) + `</g>`;
   /* Aegis-Schichten: Ringsegmente vor dem Körper; gebrochene als blasse Splitter */
-  const aegis = (cx, cy) => { let s = ''; for(let i = 0; i < MX; i++){ const r = 96 + i * 11, a0 = 140 * Math.PI / 180, a1 = 220 * Math.PI / 180;
-      const pt = a => `${n(cx + Math.cos(a) * r)} ${n(cy + Math.sin(a) * r * 1.05)}`, arc = `M${pt(a0)} A${r} ${n(r * 1.05)} 0 0 1 ${pt(a1)}`;
-      if(i < L) s += `<path d="${arc}" stroke="${OL}" stroke-width="7.5" fill="none" stroke-linecap="round" opacity=".7"/><path d="${arc}" stroke="${CY}" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".9"/><path d="${arc}" stroke="#e8ffff" stroke-width="1.2" fill="none" opacity=".7"/>`;
-      else s += `<path d="${arc}" stroke="${CY}" stroke-width="2.4" fill="none" stroke-dasharray="7 11" opacity=".35"/>`; }
+  const aegis = (cx, cy) => { let s = ''; for(let i = MX - 1; i >= 0; i--){ const rx = 58 + i * 12, ry = 80 + i * 10, a0 = 115 * Math.PI / 180, a1 = 245 * Math.PI / 180;
+      const pt = a => `${n(cx + Math.cos(a) * rx)} ${n(cy + Math.sin(a) * ry)}`, arc = `M${pt(a0)} A${rx} ${ry} 0 0 1 ${pt(a1)}`;
+      if(i < L) s += `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${CY}" opacity=".07"/><path d="${arc}" stroke="${OL}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6"/><path d="${arc}" stroke="${CY}" stroke-width="4.2" fill="none" stroke-linecap="round" opacity=".9"/><path d="${arc}" stroke="#e8ffff" stroke-width="1.1" fill="none" opacity=".7"/>`;
+      else s += `<path d="${arc}" stroke="${CY}" stroke-width="2.2" fill="none" stroke-dasharray="7 11" opacity=".35"/>`; }
     return s; };
   if(sg){   // Staggered: kniend, Schild am Boden, Schichten aus
     const body = P('M62 120 L162 116 L176 186 L148 210 L92 212 L58 188Z', `url(#${id}s)`, 2.6) + shade('M146 118 L162 116 L176 186 L148 210 Q160 170 146 118Z', S3, .45)
@@ -180,45 +189,44 @@ EBA_ART.vaelor = (st = {}) => { const id = uid('va', st), L = st.layers == null 
     + P('M88 162 L152 162 L146 190 L94 190Z', `url(#${id}sd)`, 2) + crack('M80 110 L92 124 L86 138 M156 104 L146 122 M100 176 L106 186 M136 172 L130 184') + hl('M74 92 L66 150', .22) + core(120, 124);
   const shoulders = P('M56 72 Q78 58 98 76 L94 100 Q72 108 56 96Z', `url(#${id}s)`, 2.4) + P('M144 76 Q164 58 186 72 L186 98 Q168 108 148 100Z', `url(#${id}sd)`, 2.4);
   const frontArm = limb('M72 98 Q50 126 58 150', 22, `url(#${id}s)`);
-  return bsvg(240, 268, d + shadow(122, 260, 96, 8) + backArm + legs + body + shoulders + head(120, 62) + frontArm + shield(56, 156, 44) + aegis(150, 140));
+  return bsvg(240, 268, d + shadow(122, 260, 96, 8) + backArm + legs + body + shoulders + head(120, 62) + frontArm + shield(56, 156, 44) + aegis(122, 132));
 };
 EBA_KEYS.vaelor = 'aegis';
 EBA_STATES.vaelor = [['Aegis 3/3', {}], ['2/3', {layers:2}], ['1/3', {layers:1}], ['4/4 (<50%)', {layers:4, max:4}], ['Charging 1', {layers:2, charge:1}], ['Charging 2', {layers:1, charge:2}], ['Staggered', {layers:0, stagger:1}]];
 
 /* ---------------- Khepri, the Sun Devourer ---------------- */
-EBA_ART.khepri = (st = {}) => { const id = uid('kh', st), stg = st.sun || 1, night = stg === 'night', ecl = stg === 'eclipse', lvl = typeof stg === 'number' ? stg : 0, dial = st.dial == null ? (night ? 3 : lvl === 3 ? 1 : 0) : st.dial;
+EBA_ART.khepri = (st = {}) => { const id = uid('kh', st), stage = st.stage == null ? 0 : st.stage, ecl = stage === 'eclipse', night = stage === 3, rad = ecl || night ? 0 : (st.rad || 1), dial = ecl ? -1 : stage;
   const LA = '#2c4cb0', LAD = '#14245e', GD = '#f2c23a', TQ = '#3ad0c0';
+  /* Sonne je Station: Dawn hell, Zenith am höchsten, Dusk orange, Night tief und dunkelrot, Eclipse schwarz */
+  const SUN = [['#fff8c8', '#ffc21a', 78, 52], ['#fffbe0', '#ffd23a', 76, 44], ['#ffd08a', '#e8641a', 80, 56], ['#c8502a', '#4a1008', 150, 150]];
+  const [s0, s1, sx, sy] = ecl ? ['#2a1a1a', '#050304', 78, 50] : SUN[stage], sr = 38;
   const d = defs(lg(id + 'sh', '#4a6ad8', LA, true, LAD) + lg(id + 'shm', '#3a4c88', '#1a2450') + lg(id + 'gd', '#ffe58a', '#c8901e') + lg(id + 'lg', '#2a3460', '#0e1430')
-    + rg(id + 'sun', '#fff6c0', '#ffb21a', .45, .4, .7) + rg(id + 'sn', '#ff9a4a', '#a8401a', .45, .4, .7) + rg(id + 'ec', '#2a1a1a', '#050304', .45, .4, .7)
-    + glowG(id + 'sg', ecl ? '#ff6a1a' : '#ffd23a', ecl ? .9 : .5 + lvl * .12) + glowG(id + 'eg', ecl ? '#ff2a2a' : '#5ff0e0', .8));
-  const sx = 140, sy = night ? 132 : 68, sr = night ? 36 : 40;
-  const rays = (k, len) => { let s = ''; for(let i = 0; i < k; i++){ const a = i / k * Math.PI * 2, c = Math.cos(a), sn = Math.sin(a), r0 = sr + 3, w = .09;
-      s += `<path d="M${n(sx + Math.cos(a - w) * r0)} ${n(sy + Math.sin(a - w) * r0)} L${n(sx + c * (r0 + len))} ${n(sy + sn * (r0 + len))} L${n(sx + Math.cos(a + w) * r0)} ${n(sy + Math.sin(a + w) * r0)}Z" fill="${ecl ? '#ff7a2a' : '#ffd23a'}" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/>`; } return s; };
+    + rg(id + 'sun', s0, s1, .45, .4, .7) + glowG(id + 'sg', ecl ? '#ff6a1a' : night ? '#a8301a' : stage === 2 ? '#ff8a2a' : '#ffd23a', ecl ? .9 : night ? .35 : .45 + rad * .12) + glowG(id + 'eg', ecl ? '#ff2a2a' : '#5ff0e0', .8));
+  const rays = (k, len, col) => { let s = ''; for(let i = 0; i < k; i++){ const a = i / k * Math.PI * 2, r0 = sr + 3, w = .09;
+      s += `<path d="M${n(sx + Math.cos(a - w) * r0)} ${n(sy + Math.sin(a - w) * r0)} L${n(sx + Math.cos(a) * (r0 + len))} ${n(sy + Math.sin(a) * (r0 + len))} L${n(sx + Math.cos(a + w) * r0)} ${n(sy + Math.sin(a + w) * r0)}Z" fill="${col}" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/>`; } return s; };
   let sun;
-  if(ecl) sun = glow(sx, sy, sr * 2, id + 'sg') + rays(16, 12) + C(sx, sy, sr + 4, '#ff8a2a', 2.2) + C(sx, sy, sr, `url(#${id}ec)`, 2.4) + `<circle cx="${sx}" cy="${sy}" r="${sr - 6}" fill="none" stroke="#ff4a1a" stroke-width="1.2" opacity=".6"/>`;
-  else if(night) sun = C(sx, sy, sr, `url(#${id}sn)`, 2.4) + `<circle cx="${sx}" cy="${sy}" r="${sr - 8}" fill="none" stroke="#7a2a10" stroke-width="1.4" opacity=".6"/>`;
-  else sun = glow(sx, sy, sr * (1.3 + lvl * .3), id + 'sg') + (lvl >= 2 ? rays(lvl === 3 ? 16 : 10, lvl === 3 ? 16 : 9) : '') + C(sx, sy, sr, `url(#${id}sun)`, 2.6)
-    + `<circle cx="${sx}" cy="${sy}" r="${sr - 7}" fill="none" stroke="#e08a10" stroke-width="1.6" opacity=".6"/>` + `<path d="M${sx - 12} ${sy - 4} Q${sx} ${sy - 14} ${sx + 12} ${sy - 4} M${sx - 8} ${sy + 8} L${sx + 8} ${sy + 8}" stroke="#d07a10" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/>` + hl(`M${sx - 28} ${sy - 12} Q${sx - 22} ${sy - 28} ${sx - 6} ${sy - 33}`, .3, 1.3);
-  const legC = `url(#${id}lg)`;
-  const leg = (dd) => limb(dd, 9, legC);
-  const backLegs = leg('M176 200 Q206 214 214 250 L222 270') + leg('M134 214 Q130 240 140 272');
-  const foreArms = leg('M84 162 Q76 124 102 98') + leg('M108 158 Q112 126 124 106') + spike(102, 98, -40, 11, 5, legC) + spike(124, 106, -60, 11, 5, legC);
-  const shell = P('M70 196 Q74 130 140 120 Q210 118 222 186 Q220 226 170 232 Q110 236 82 224 Q68 214 70 196Z', `url(#${id}${night ? 'shm' : 'sh'})`, 2.8)
-    + `<path d="M146 122 Q150 180 150 232" stroke="${OL}" stroke-width="2.4" fill="none"/><path d="M146 122 Q150 180 150 232" stroke="${GD}" stroke-width="1.2" fill="none" transform="translate(1.8 0)"/>`
-    + line('M80 200 Q130 214 220 196', GD, 2, .9) + line('M92 160 Q120 150 136 158 M162 150 Q190 146 206 162', TQ, 1.8, .8) + shade('M170 126 Q214 140 222 186 Q220 226 170 232 Q206 200 170 126Z', LAD, .45)
-    + (night ? '' : hl('M96 150 Q112 134 136 130', .22, 1.2));
-  /* Sonnenuhr-Intarsie: 4 Stationen (Dawn, Zenith, Dusk, Night), Zeiger auf der aktuellen */
-  const dcx = 176, dcy = 186, dr = 22, ang = [200, 250, 300, 340].map(a => a * Math.PI / 180);
+  if(ecl) sun = glow(sx, sy, sr * 2, id + 'sg') + rays(16, 12, '#ff7a2a') + C(sx, sy, sr + 4, '#ff8a2a', 2.2) + C(sx, sy, sr, `url(#${id}sun)`, 2.4) + `<circle cx="${sx}" cy="${sy}" r="${sr - 6}" fill="none" stroke="#ff4a1a" stroke-width="1.2" opacity=".6"/>`;
+  else sun = glow(sx, sy, sr * (night ? 1.3 : 1.3 + rad * .3), id + 'sg') + (rad >= 2 ? rays(rad === 3 ? 16 : 10, rad === 3 ? 16 : 9, stage === 2 ? '#ff9a3a' : '#ffd23a') : '') + C(sx, sy, sr, `url(#${id}sun)`, 2.6)
+    + `<circle cx="${sx}" cy="${sy}" r="${sr - 7}" fill="none" stroke="${night ? '#2a0804' : '#e08a10'}" stroke-width="1.6" opacity=".6"/>` + (night ? '' : hl(`M${sx - 26} ${sy - 12} Q${sx - 20} ${sy - 26} ${sx - 6} ${sy - 31}`, .28, 1.2));
+  const legC = `url(#${id}lg)`, leg = dd => limb(dd, 9, legC);
+  const backLegs = leg('M186 226 Q214 240 222 262 L236 278') + leg('M156 240 Q150 260 156 280') + spike(236, 278, 20, 9, 4, legC);
+  /* aufgerichteter Käfer: Panzer schräg, Kopf oben links, Blick zur Sonne */
+  const shell = `<g transform="rotate(-38 158 206)">` + E(158, 206, 74, 52, `url(#${id}${night ? 'shm' : 'sh'})`, 2.8) + `<path d="M84 206 L232 206" stroke="${OL}" stroke-width="2.4"/><path d="M84 207 L232 207" stroke="${GD}" stroke-width="1.2"/>`
+    + line('M96 230 Q158 250 222 228', GD, 2, .9) + line('M106 184 Q130 170 150 180 M168 180 Q190 172 212 186', TQ, 1.8, .8) + shade('M158 254 Q214 250 232 210 Q228 246 180 258Z', LAD, .45) + `</g>`
+    + (night ? '' : hl('M138 168 Q156 156 176 156', .2, 1.2));
+  const dcx = 176, dcy = 222, dr = 20, ang = [200, 250, 300, 340].map(a => a * Math.PI / 180);
   const dialSvg = `<path d="M${n(dcx + Math.cos(ang[0]) * dr)} ${n(dcy + Math.sin(ang[0]) * dr)} A${dr} ${dr} 0 0 1 ${n(dcx + Math.cos(ang[3]) * dr)} ${n(dcy + Math.sin(ang[3]) * dr)}" stroke="${GD}" stroke-width="2" fill="none" opacity=".9"/>`
-    + ang.map((a, i) => C(dcx + Math.cos(a) * dr, dcy + Math.sin(a) * dr, i === dial && !ecl ? 3.6 : 2, i === dial && !ecl ? (i === 3 ? '#8aa0ff' : '#ffe58a') : '#8a6a20', 1)).join('')
+    + ang.map((a, i) => C(dcx + Math.cos(a) * dr, dcy + Math.sin(a) * dr, i === dial ? 3.6 : 2, i === dial ? (i === 3 ? '#8aa0ff' : '#ffe58a') : '#8a6a20', 1)).join('')
     + (ecl ? C(dcx, dcy - dr, 3.6, '#ff6a1a', 1) : `<path d="M${dcx} ${dcy} L${n(dcx + Math.cos(ang[dial]) * (dr - 4))} ${n(dcy + Math.sin(ang[dial]) * (dr - 4))}" stroke="${GD}" stroke-width="2" stroke-linecap="round"/>`) + C(dcx, dcy, 2.4, GD, 1);
-  const thorax = P('M58 180 Q60 156 88 152 Q112 154 116 176 Q114 200 88 206 Q62 204 58 180Z', `url(#${id}sh)`, 2.6) + line('M66 166 Q86 160 108 168', GD, 1.8, .9) + E(88, 182, 10, 6, TQ, 1.4, ' opacity=".9"');
-  const frontLegs = leg('M70 200 Q48 220 44 246 L36 270') + leg('M96 206 Q96 236 84 272') + spike(36, 270, 180, 9, 4, legC) + spike(84, 272, 170, 9, 4, legC);
-  const head = P('M24 182 L18 170 L28 172 L26 160 L36 166 L40 154 L48 166 Q62 162 66 178 Q66 196 50 200 Q32 202 24 182Z', `url(#${id}gd)`, 2.4)
-    + geye(48, 178, 5, 4, ecl ? '#ff3a2a' : TQ, id + 'eg') + `<path d="M40 171 L56 174" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>` + line('M30 190 Q40 196 52 194', '#8a5a0a', 1.4);
-  const sunBack = night ? sun : '', sunFront = night ? '' : sun;
-  return bsvg(250, 290, d + shadow(130, 280, 100, 8) + sunBack + backLegs + shell + dialSvg + sunFront + (night ? '' : foreArms) + thorax + frontLegs + head);
+  const midLegs = leg('M116 178 Q88 214 80 248 L70 280') + leg('M134 196 Q120 236 110 280') + spike(70, 280, 180, 9, 4, legC) + spike(110, 280, 170, 9, 4, legC);
+  const thorax = `<g transform="rotate(-38 110 152)">` + E(110, 152, 32, 25, `url(#${id}sh)`, 2.6) + line('M84 144 Q110 134 136 144', GD, 1.8, .9) + E(112, 156, 9, 5, TQ, 1.4, ' opacity=".9"') + `</g>`;
+  const hy = sy + sr + 36;
+  const foreArms = leg(`M100 132 Q74 ${hy - 6} ${sx - 26} ${sy + 30}`) + leg(`M114 130 Q108 ${hy - 14} ${sx + 22} ${sy + 32}`) + spike(sx - 26, sy + 30, -110, 11, 5, legC) + spike(sx + 22, sy + 32, -70, 11, 5, legC);
+  const head = `<g transform="translate(86 126) rotate(-50)">` + P('M-26 4 L-34 -8 L-24 -6 L-28 -18 L-16 -12 L-14 -24 L-4 -12 Q12 -16 16 0 Q16 18 0 22 Q-18 24 -26 4Z', `url(#${id}gd)`, 2.4) + `</g>`
+    + geye(94, 122, 5, 4, ecl ? '#ff3a2a' : TQ, id + 'eg') + `<path d="M86 118 L100 112" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>`;
+  const headBase = E(98, 130, 17, 14, `url(#${id}sh)`, 2.4);
+  return bsvg(250, 290, d + shadow(150, 282, 96, 8) + (night ? sun : '') + backLegs + shell + dialSvg + midLegs + thorax + (night ? '' : sun + foreArms) + headBase + head);
 };
 EBA_KEYS.khepri = 'b_khepri';
-EBA_STATES.khepri = [['Dawn (1)', {sun:1, dial:0}], ['Zenith (2)', {sun:2, dial:1}], ['Dusk (3)', {sun:3, dial:2}], ['Night', {sun:'night'}], ['Eclipse', {sun:'eclipse'}]];
+EBA_STATES.khepri = [['Dawn (Radiance 1)', {stage:0, rad:1}], ['Zenith (2)', {stage:1, rad:2}], ['Dusk (3)', {stage:2, rad:3}], ['Night', {stage:3}], ['Eclipse', {stage:'eclipse'}]];
 })();

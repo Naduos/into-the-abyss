@@ -47,7 +47,7 @@ EBA_ART.lichking = (st = {}) => { const id = uid('lk', st), hol = st.hollow, fre
     + glowG(id + 'eg', IC, .85) + glowG(id + 'og', '#5ab8ff', .7) + glowG(id + 'sg', SG, .6));
   /* Seelenfaden zum Phylactery (hinter ihm, rechts) */
   const thread = free ? `<path d="M100 104 Q118 112 128 104" stroke="${SG}" stroke-width="1.6" fill="none" opacity=".5" stroke-dasharray="3 4"/>` + [[134, 100], [142, 108], [150, 98]].map(([x, y]) => C(x, y, 1.6, SG, 0, ' opacity=".5"')).join('')
-    : glow(96, 106, 10, id + 'sg') + `<path d="M96 106 Q130 96 150 118 Q160 130 172 124" stroke="${SG}" stroke-width="2.4" fill="none" opacity=".85"/><path d="M96 106 Q130 96 150 118 Q160 130 172 124" stroke="#e0ffe8" stroke-width=".8" fill="none"/>`;
+    : glow(100, 104, 12, id + 'sg') + C(100, 104, 3, SG, 1);   // Seelenfaden zum Phylactery: Laufzeit-Linie (links.js)
   const robe = P('M58 76 Q86 66 112 76 Q124 130 136 204 L124 198 L116 208 L104 198 L92 210 L80 198 L68 208 L58 198 L42 206 Q48 130 58 76Z', `url(#${id}r)`, 2.4)
     + P('M76 80 L86 200 L96 80Z', `url(#${id}rd)`, 0) + line('M86 84 L86 200', VI, 1.6, .8) + line('M60 150 Q86 160 118 150', '#c8a030', 2, .8)
     + shade('M104 78 Q124 130 136 204 L124 198 Q116 130 104 78Z', RBD, .5) + hl('M62 96 Q56 140 52 180', .18);
@@ -95,7 +95,7 @@ EBA_ART.necromancer = (st = {}) => { const id = uid('nc', st), nb = st.bones == 
   /* kreisende Knochensplitter */
   const shards = [[40, 80, 30], [138, 96, -20], [30, 150, 60], [146, 150, 10], [58, 30, -40]].slice(0, 2 + Math.min(nb, 3)).map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">${P('M-6 -1.6 L6 -1.6 L6 1.6 L-6 1.6Z', `url(#${id}b)`, 1.1)}${C(-6, -1.6, 1.8, BN, 1)}${C(-6, 1.6, 1.8, BN, 1)}${C(6, -1.6, 1.8, BN, 1)}${C(6, 1.6, 1.8, BN, 1)}</g>`).join('');
   /* grüne Fäden zu den Skeletten (vorn = links) */
-  const threads = nb ? glow(42, 118, 14, id + 'gg') + [...Array(Math.min(nb, 3))].map((_, i) => `<path d="M42 118 Q${20 - i * 6} ${130 + i * 16} ${-6} ${150 + i * 22}" stroke="${GR}" stroke-width="1.8" fill="none" opacity=".8"/><path d="M42 118 Q${20 - i * 6} ${130 + i * 16} ${-6} ${150 + i * 22}" stroke="#eaffd8" stroke-width=".6" fill="none" opacity=".8"/>`).join('') : '';
+  const threads = nb ? glow(42, 118, 14, id + 'gg') : '';   // Fäden zu den Bones: Laufzeit-Linien (links.js)
   const frontArm = limb('M62 88 Q46 102 44 116', 7, `url(#${id}rd)`) + `<path d="M38 114 L46 112 M38 120 L46 118 M40 125 L47 121" stroke="${BN}" stroke-width="2.4" stroke-linecap="round"/>`;
   return svg(170, 216, d + shadow(86, 208, 52, 6) + threads + staff + robe + backArm + hood + frontArm + shards);
 };

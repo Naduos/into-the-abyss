@@ -79,7 +79,8 @@ const twin = (name, pal) => (st = {}) => { const id = uid(name, st), {m, dk2, lt
     + eye(70, 62, 3.8, pal.eye) + eye(86, 62, 3.8, pal.eye) + `<path d="M70 74 Q78 70 86 74" stroke="${OL}" stroke-width="2" fill="none" stroke-linecap="round"/>` + teeth(71, 73, 14, 3, '#f2ead6', 3);
   const sword = (x, y, rot, l = 52) => `<g transform="translate(${x} ${y}) rotate(${rot})">${P(`M-3 0 L-3 ${-l} L0 ${-l - 8} L3 ${-l} L3 0Z`, `url(#${id}bl)`, 1.8)}${P('M-11 0 L11 0 L9 5 L-9 5Z', `url(#${id}gd)`, 1.6)}${P('M-2 5 L2 5 L2 16 L-2 16Z', '#4a2a14', 1.4)}${C(0, 18, 3, `url(#${id}gd)`, 1.2)}</g>`;
   /* Entwined-Ranke am Handgelenk: läuft zum Zwilling (side = Richtung) */
-  const tether = glow(side < 0 ? 22 : 128, 112, 16, id + 'vg') + limb(`M${side < 0 ? 46 : 104} 112 Q${side < 0 ? 26 : 124} 124 ${side < 0 ? -4 : 154} 112`, 2.6, '#7ce05a') + `<path d="M${side < 0 ? 46 : 104} 112 Q${side < 0 ? 26 : 124} 124 ${side < 0 ? -4 : 154} 112" stroke="#e4ffc8" stroke-width=".9" fill="none" opacity=".8"/>`
+  const tether = glow(side < 0 ? 40 : 110, 112, 12, id + 'vg') + `<circle cx="${side < 0 ? 46 : 104}" cy="112" r="7" fill="none" stroke="#7ce05a" stroke-width="2.4"/>`;   // Ranke zum Zwilling: Laufzeit-Linie (links.js)
+  const _oldTether = limb(`M${side < 0 ? 46 : 104} 112 Q${side < 0 ? 26 : 124} 124 ${side < 0 ? -4 : 154} 112`, 2.6, '#7ce05a') + `<path d="M${side < 0 ? 46 : 104} 112 Q${side < 0 ? 26 : 124} 124 ${side < 0 ? -4 : 154} 112" stroke="#e4ffc8" stroke-width=".9" fill="none" opacity=".8"/>`
     + leaf(side < 0 ? 24 : 124, 118, side < 0 ? 160 : 20, 1.3, '#7ce05a');
   const arms = pal.twin
     ? limb('M66 86 Q48 96 46 112', 5, `url(#${id}v)`) + sword(46, 112, -30) + limb('M88 88 Q106 98 104 112', 5, `url(#${id}v)`) + sword(104, 112, 24)
