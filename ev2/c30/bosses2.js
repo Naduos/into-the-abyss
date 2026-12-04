@@ -197,9 +197,9 @@ function bsAegisHit(t, amount){                                           // ers
   return amount;
 }
 const vaAI = e => {
-  const t = e.turn, low = e.hp < e.maxHp / 2, L = (bsHeroN() === 1 ? 2 : 3) + (low ? 1 : 0), base = low ? 32 : 26;
+  const t = e.turn, low = e.hp < e.maxHp / 2, L = 3 + (low ? 1 : 0), solo = bsHeroN() === 1, base = (solo ? 30 : 28) + (low ? 6 : 0);   // solo: Schichten 10 Punkte, Strahl 30; Gruppe: 7 Punkte, Strahl 28 (Sim-Abgleich)
   switch((t - 1) % 4){
-    case 0: return {aegis:7, layers:L, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
+    case 0: return {aegis:solo ? 10 : 7, layers:L, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
     case 1: return {charge:1, name:'Charging (1/2)'};
     case 2: return {atk:'pierce', dmg:base, vaBase:base, perLayer:4, needsAegis:true, name:'Annihilation Beam'};
     default: return {atk:'front', dmg:10, hits:2, brittle:1, name:'Shield Bash'};
@@ -212,13 +212,13 @@ const khRoll = () => (S.enemies || []).filter(x => !x.dead && x.roller);
 const khAI = e => {
   const t = e.turn, ph = e.phase, rad = e.status.sunRad || 0, bn = Math.max(1, Math.ceil(rad / 2));
   if(ph >= 3){ const k = t % 3, left = 3 - ((t - 1) % 3);
-    const it = k === 1 ? {atk:'front', dmg:20, name:'Umbral Bite', leech:1} : k === 2 ? {atk:'aoe', dmg:7, name:'Black Corona'} : {atk:'aoe', dmg:18, leech:1, name:'Devour the Sun'};
+    const it = k === 1 ? {atk:'front', dmg:24, name:'Umbral Bite', leech:1} : k === 2 ? {atk:'aoe', dmg:9, name:'Black Corona'} : {atk:'aoe', dmg:22, leech:1, name:'Devour the Sun'};
     return {...it, st:4, corona:left}; }
   const s = (t - 1) % 4;
-  if(s === 0) return ph === 2 ? {atk:'front', dmg:18 + rad, rad:'rollers', dawn:1, st:0, name:'Emerge'} : {block:16, rad:2, dawn:1, st:0, name:'Rising Sun'};
-  if(s === 1) return {atk:'pierce', dmg:14 + rad, burn:bn, sun:1, rad:1, st:1, name:'Solar Beam'};
-  if(s === 2) return {atk:'aoe', dmg:7 + rad, burn:bn, sun:1, st:2, name:'Sun Flare'};
-  return ph === 2 ? {burrow:1, night:1, st:3, name:'Sand Tomb'} : {atk:'front', dmg:10, night:1, st:3, name:'Sunset'};
+  if(s === 0) return ph === 2 ? {atk:'front', dmg:22 + rad, rad:'rollers', dawn:1, st:0, name:'Emerge'} : {block:20, rad:2, dawn:1, st:0, name:'Rising Sun'};
+  if(s === 1) return {atk:'pierce', dmg:17 + rad, burn:bn, sun:1, rad:1, st:1, name:'Solar Beam'};
+  if(s === 2) return {atk:'aoe', dmg:9 + rad, burn:bn, sun:1, st:2, name:'Sun Flare'};
+  return ph === 2 ? {burrow:1, night:1, st:3, name:'Sand Tomb'} : {atk:'front', dmg:12, night:1, st:3, name:'Sunset'};
 };
 function khGain(e, n){ if(!(n > 0)) return; e.status.sunRad = Math.min(6, (e.status.sunRad || 0) + n); updateUnit(e);
   try { if(!gxOff()) AX.flash(e, '#ffd24a', {b:1.4, dur:420}); } catch(x){} }

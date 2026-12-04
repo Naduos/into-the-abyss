@@ -1,0 +1,61 @@
+# Boss-Rework Koop-Determinismus: Host + Gast kaempfen gegen jeden Boss, stateHash nach jeder Runde vergleichen.
+# usage: GAME=/tmp/x/g.html python3 tests/bosscoop_t.py [boss ...]
+import asyncio, json, os, sys
+from playwright.async_api import async_playwright
+SRC = open('/tmp/coop_desync.py').read()
+INIT = SRC.split('INIT = """')[1].split('"""')[0]
+STEP = SRC.split('STEP = """')[1].split('"""')[0]
+BOSSES = sys.argv[1:] or ['morrgan', 'malgrath', 'vaelor', 'khepri']
+BIO = {'morrgan':'forest', 'malgrath':'night', 'vaelor':'mountain', 'khepri':'desert'}
+async def main():
+    async with async_playwright() as p:
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        ctx = await b.new_context(viewport={'width':1280,'height':720})
+        pages = {}; errs = []
+        async def mk(name):
+            pg = await ctx.new_page()
+            pg.on('pageerror', lambda e: errs.append(name+': '+str(e)[:200]))
+            async def relay(m):
+                for n, o in pages.items():
+                    if n != name: asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
+            await pg.expose_function('relay', relay)
+            await pg.add_init_script(INIT + f"window.__me='{name}';")
+            await pg.route('**/unpkg.com/**', lambda r: r.abort())
+            await pg.goto('file://' + os.environ.get('GAME', '/home/claude/src/game.html')); await pg.wait_for_timeout(1500)
+            pages[name] = pg; return pg
+        H = await mk('host'); await H.evaluate("OPT.name='Anna'; OPT.speed=6")
+        await H.evaluate("dispatch({t:'start', seed:7, roles:{knight:'host',mage:'host',brawler:'host'}, party:['knight','mage','brawler'], mode:'solo', specs:{knight:'templar',mage:'elemental',brawler:'knockout'}})")
+        for i in range(60):
+            if await H.evaluate("S.phase==='hero' && !busy()"): break
+            await H.evaluate(STEP); await H.wait_for_timeout(200)
+        await H.evaluate("openMenu(); renderPlayersPage()"); await H.click('#mpOpen'); await H.wait_for_timeout(800)
+        G = await mk('guest'); await G.evaluate("OPT.name='Ben'; OPT.speed=6")
+        await G.evaluate(f"joinGame('{await H.evaluate('NET.code')}')"); await G.wait_for_timeout(5000)
+        await H.click('.mphero button[data-h="mage"][data-s="g1"]', timeout=180000); await H.wait_for_timeout(800); await H.evaluate("closeMenu()")
+        async def both(js):
+            await H.evaluate(js); await G.evaluate(js)
+        async def idle():
+            for pg in (H, G):
+                for i in range(150):
+                    if await pg.evaluate("!busy()"): break
+                    await pg.wait_for_timeout(100)
+        res = {}
+        for boss in BOSSES:
+            await both("(()=>{ S.biome='%s'; BIOMES[S.biome].boss='%s'; S.biomeIdx=0; S.room=8; S.biomeFor=null; heroList().forEach(h=>{h.dead=false; h.hp=h.maxHp;}); })()" % (BIO[boss], boss))
+            await H.evaluate("dispatch({t:'room', type:'boss'})"); await H.wait_for_timeout(6000); await idle()
+            diffs = 0; rounds = 0; last = None
+            for k in range(160):
+                ph = await H.evaluate("S.phase")
+                if ph in ('post', 'map', 'lost', 'won', 'biome', 'deeper'): break
+                await H.evaluate(STEP); await G.evaluate(STEP); await H.wait_for_timeout(250)
+                if await H.evaluate("S.phase==='hero' && !busy()") and await G.evaluate("S.phase==='hero' && !busy()"):
+                    r = await H.evaluate("S.round")
+                    if r != last:
+                        last = r; rounds += 1; await idle()
+                        hs, gs = await H.evaluate("stateHash()"), await G.evaluate("stateHash()")
+                        if hs != gs: diffs += 1
+            res[boss] = {'rounds': rounds, 'diff': diffs, 'phase': await H.evaluate("S.phase"), 'bossHp': await H.evaluate("(S.enemies||[]).filter(e=>e.boss).map(e=>e.hp+'/'+e.maxHp+' ph'+e.phase).join(',')")}
+            print(boss, res[boss], flush=True)
+            await both("(()=>{ S.phase='map'; })()")
+        print('ERRS', errs[:5]); print('ALL SAME' if all(v['diff'] == 0 for v in res.values()) else 'DESYNC'); await b.close()
+asyncio.run(main())
