@@ -22,6 +22,12 @@ Stand: 04.12.2026, nur Entwurf, nichts am Spiel geändert. Quelle der VORHER-Wer
 
 # Bosse
 
+## Entscheidungen Nutzer (04.12.)
+- Alle 4 Bosse und alle 16 Elites: **freigegeben wie entworfen**, mit zwei Ergänzungen:
+  - **Bloodbloom Queen:** zusätzlich greifen ihre Pflanze(n) IMMER den Helden mit Bloodroot an; ihre Beschwörungen bleiben weiterhin erhalten.
+  - **Dwarf Thane:** zusätzlich beschwört er Tanks (Schildträger/Golems) vor sich, die die Shield Wall bilden.
+- Offen: Malgrath Bonus fürs Gehorchen (Nutzer: so wie entworfen = Strafe), Vaelor solo (so wie entworfen), Event-Elites/Blacksmith, Morrgan Token-Karten, Djinn-Erkennung (Schatten reicht laut Nutzer).
+
 ## Morrgan the Shapeshifter
 **Biom:** The Raging Woods **Rolle:** Boss, Rhythmus-Störer
 **VORHER:** 135 HP, Passiv Restless (`interrupt`): nach N gespielten Karten des Teams unterbricht er, führt seine Absicht aus und verwandelt sich. Formen: Wolf Back 4×3, Bär Front 12 + Block 14 (heilt 15 %), Schlange Splash 5 + Poison 3 + Weak 1 (Poison auf alle), Falke 6×2 + Brittle 1 (Stärke). Jede Verwandlung stärker.
