@@ -50,7 +50,7 @@ const EA2_BODY = {};
 
 /* ---------- Waffen (gemeinsam für alle Biome) ---------- */
 const EA2_WPN = (() => {
-  const {OL, P, C, E, hl, line, lg, rg, defs, lt, mix} = EA2;
+  const {OL, n, P, C, E, hl, line, lg, rg, defs, lt, mix} = EA2;
   const D = defs(lg('ea2Wood', '#a8743e', '#5a3818', false) + lg('ea2WoodD', '#6a4a3a', '#2a1a14', false) + lg('ea2Steel', '#f2f5fa', '#9aa3b2', false) +
     lg('ea2Gold', '#ffe48a', '#b8861e') + lg('ea2Bone', '#f6eed8', '#c4b48e') + lg('ea2Leather', '#7a4a2a', '#3a2010') + lg('ea2Stone', '#a8a8b2', '#5a5a66'));
   const W = 'url(#ea2Wood)', WD = 'url(#ea2WoodD)', ST = 'url(#ea2Steel)', GO = 'url(#ea2Gold)', BO = 'url(#ea2Bone)', LE = 'url(#ea2Leather)', SN = 'url(#ea2Stone)';
@@ -58,8 +58,16 @@ const EA2_WPN = (() => {
   const orbDefs = o => { const id = 'ea2Orb' + o.replace('#', ''); return [id, defs(rg(id, lt(o, .75), mix(o, '#000', .25), .38, .32, .8))]; };
   const sword = () => `${D}${P('M-3.2 -6 L-3.2 -50 L0 -60 L3.2 -50 L3.2 -6Z', ST, 1.5)}${line('M0 -8 L0 -52', '#7a8494', 1, .7)}${hl('M-1.8 -12 L-1.8 -46', .35, .8)}
     ${P('M-11 -9 Q0 -6 11 -9 L11 -4 Q0 -2 -11 -4Z', GO, 1.4)}<rect x="-2.4" y="-4" width="4.8" height="12" rx="1.4" fill="${LE}" stroke="${OL}" stroke-width="1.3"/>${C(0, 10, 2.8, GO, 1.3)}`;
-  const axe = () => `${D}${shaft(-48, 14)}${P('M2 -46 Q24 -52 26 -32 Q24 -12 2 -18 Q8 -32 2 -46Z', ST, 1.7)}${line('M22 -46 Q27 -32 22 -16', '#fff', 1, .35)}
-    ${P('M-2.6 -40 H2.6 V-34 H-2.6Z', LE, 1.1)}${C(0, -49, 2.6, ST, 1.3)}`;
+  /* Axt nach Vorbild der Barbaren-Axt: kräftiges, nach außen geschwungenes Blatt mit heller Schneide, Stahlmanschetten, umwickelter Stiel.
+     Blatt zeigt nach -x (zum Gegner), Kopf um y=-34 */
+  const axe = () => { const wrap = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(k => `M-2.4 ${n(-16 + k * 3.4)} L2.4 ${n(-18.4 + k * 3.4)}`).join(' ');
+    return `${D}${P('M-2.6 -50 H2.6 V15 Q0 17 -2.6 15Z', W, 1.6)}${line(wrap, '#5a3818', 1.1, .8)}
+    <g transform="translate(-2 -34) scale(1.12)">${P('M0 -8.4 Q-8 -8.4 -12.6 -14.4 Q-15 -17.6 -18 -21 Q-27.6 0 -18 21 Q-15 17.6 -12.6 14.4 Q-8 8.4 0 8.4Z', ST, 1.8)}
+      ${EA2.shade('M0 0 Q-8 2.8 -12.6 14.4 Q-15 17.6 -18 21 Q-22.6 11 -23.6 4 Q-16 6.6 0 0Z', '#6e7684', .45)}
+      ${P('M-18 -21 Q-27.6 0 -18 21 Q-22.4 0 -18 -21Z', '#eef2f6', 0)}${line('M-16.4 -15.6 Q-21.6 0 -16.4 15.6', '#6e7782', .9, .8)}
+      ${line('M-6 -5.6 Q-10 -6 -13.6 -9.6 M-6 5.6 Q-10 6 -13.6 9.6', '#5b636d', .9, .8)}</g>
+    ${P('M1.6 -40 L9 -34 L1.6 -28Z', ST, 1.4)}${P('M-4 -45 H4 V-41 H-4Z', '#b8c0ca', 1.2)}${P('M-4 -27 H4 V-23 H-4Z', '#b8c0ca', 1.2)}
+    ${P('M0 -58 L-2.8 -49 H2.8Z', ST, 1.2)}${P('M-3.6 13 H3.6 V17 H-3.6Z', '#b8c0ca', 1.1)}`; };
   const scimitar = () => `${D}${P('M-2.4 -6 Q-10 -36 6 -62 Q3 -46 4.4 -30 Q5 -16 3 -6Z', ST, 1.5)}${hl('M-3.6 -14 Q-7 -36 2 -54', .32, .8)}
     ${P('M-10 -9 Q-1 -6 8 -9 L8 -4 Q-1 -2 -10 -4Z', GO, 1.4)}<rect x="-2.2" y="-4" width="4.4" height="12" rx="1.4" fill="${LE}" stroke="${OL}" stroke-width="1.3"/>${C(0, 10, 2.6, GO, 1.2)}`;
   const W_ = {
