@@ -4,7 +4,7 @@
      st.shifting = Verwandlungs-Fenster (Blattwirbel um die Füße, Spirale leuchtet stärker).
    Malgrath: leere Rüstung, schwebende Krone, Zepter-Schwert, Dekret-Schriftrolle (st.decree: silence/steel/fealty/haste = Siegelfarbe), st.phase 3 = Krone gesprungen, Teile schweben.
    Vaelor: Steinkoloss mit Rundschild, Aegis-Ringsegmente vor dem Körper (st.layers 0–4), st.charge 0–2 Kristallauge, st.stagger kniend.
-   Khepri: Skarabäus mit Sonnenscheibe, st.sun 1–3 (Radiance-Stufe), 'night' (Scheibe hinter dem Panzer), 'eclipse'; Sonnenuhr als Intarsie im Panzer (st.dial 0–3). */
+   Khepri: aufgerichteter Skarabäus, hält die Sonne über dem Kopf und betet sie an; st.stage 0–2 + st.rad 1–3, 3 = Night (Sonne hinter ihm, Arme hängen), 'eclipse'; Sonnenuhr-Intarsie auf den Flügeldecken. */
 (() => {
 const {OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 const BS = 1.12, bsvg = (w, h, b) => svg(Math.round(w * BS), Math.round(h * BS), b, `0 0 ${w} ${h}`);   // Bosse 12 % größer als bisher
@@ -194,38 +194,58 @@ EBA_ART.vaelor = (st = {}) => { const id = uid('va', st), L = st.layers == null 
 EBA_KEYS.vaelor = 'aegis';
 EBA_STATES.vaelor = [['Aegis 3/3', {}], ['2/3', {layers:2}], ['1/3', {layers:1}], ['4/4 (<50%)', {layers:4, max:4}], ['Charging 1', {layers:2, charge:1}], ['Charging 2', {layers:1, charge:2}], ['Staggered', {layers:0, stagger:1}]];
 
-/* ---------------- Khepri, the Sun Devourer ---------------- */
+/* ---------------- Khepri, the Sun Devourer ----------------
+   Aufgerichteter Skarabäus (Vorderansicht, kniend auf den Hinterbeinen), hält die Sonne mit beiden Vorderbeinen über dem Kopf
+   und betet sie an: Kopf im Nacken, Rechen-Kopfschild und Augen zur Sonne. Mittelbeine in Anbetung erhoben.
+   Night: Sonne sinkt hinter ihm, Arme hängen, Kopf gesenkt. Eclipse: hält die schwarze Sonne ekstatisch hoch, alle Arme oben, rote Augen. */
 EBA_ART.khepri = (st = {}) => { const id = uid('kh', st), stage = st.stage == null ? 0 : st.stage, ecl = stage === 'eclipse', night = stage === 3, rad = ecl || night ? 0 : (st.rad || 1), dial = ecl ? -1 : stage;
-  const LA = '#2c4cb0', LAD = '#14245e', GD = '#f2c23a', TQ = '#3ad0c0';
-  /* Sonne je Station: Dawn hell, Zenith am höchsten, Dusk orange, Night tief und dunkelrot, Eclipse schwarz */
-  const SUN = [['#fff8c8', '#ffc21a', 78, 52], ['#fffbe0', '#ffd23a', 76, 44], ['#ffd08a', '#e8641a', 80, 56], ['#c8502a', '#4a1008', 150, 150]];
-  const [s0, s1, sx, sy] = ecl ? ['#2a1a1a', '#050304', 78, 50] : SUN[stage], sr = 38;
-  const d = defs(lg(id + 'sh', '#4a6ad8', LA, true, LAD) + lg(id + 'shm', '#3a4c88', '#1a2450') + lg(id + 'gd', '#ffe58a', '#c8901e') + lg(id + 'lg', '#2a3460', '#0e1430')
-    + rg(id + 'sun', s0, s1, .45, .4, .7) + glowG(id + 'sg', ecl ? '#ff6a1a' : night ? '#a8301a' : stage === 2 ? '#ff8a2a' : '#ffd23a', ecl ? .9 : night ? .35 : .45 + rad * .12) + glowG(id + 'eg', ecl ? '#ff2a2a' : '#5ff0e0', .8));
-  const rays = (k, len, col) => { let s = ''; for(let i = 0; i < k; i++){ const a = i / k * Math.PI * 2, r0 = sr + 3, w = .09;
+  const LA = '#2c4cb0', LAD = '#14245e', GD = '#f2c23a', TQ = '#3ad0c0', X = 125;
+  const SUN = [['#fff8c8', '#ffc21a', X, 52], ['#fffbe0', '#ffd23a', X, 48], ['#ffd08a', '#e8641a', X, 54], ['#c8502a', '#4a1008', 74, 186]];
+  const [s0, s1, sx, sy] = ecl ? ['#2a1a1a', '#050304', X, 46] : SUN[stage], sr = night ? 44 : 36;
+  const d = defs(lg(id + 'el', '#5a7ae8', LA, false) + lg(id + 'er', LA, LAD, false) + lg(id + 'pn', '#4a6ad8', LA, true, LAD) + lg(id + 'gd', '#ffe58a', '#c8901e') + lg(id + 'lg', '#34407a', '#121a3c')
+    + rg(id + 'sun', s0, s1, .45, .4, .7) + glowG(id + 'sg', ecl ? '#ff3a1a' : night ? '#a8301a' : stage === 2 ? '#ff8a2a' : '#ffd23a', ecl ? .9 : night ? .4 : .45 + rad * .12) + glowG(id + 'eg', ecl ? '#ff2a2a' : '#5ff0e0', night ? .35 : .8));
+  const rays = (k, len, col) => { let s = ''; for(let i = 0; i < k; i++){ const a = i / k * Math.PI * 2 + .2, r0 = sr + 3, w = .09;
       s += `<path d="M${n(sx + Math.cos(a - w) * r0)} ${n(sy + Math.sin(a - w) * r0)} L${n(sx + Math.cos(a) * (r0 + len))} ${n(sy + Math.sin(a) * (r0 + len))} L${n(sx + Math.cos(a + w) * r0)} ${n(sy + Math.sin(a + w) * r0)}Z" fill="${col}" stroke="${OL}" stroke-width="1.3" stroke-linejoin="round"/>`; } return s; };
   let sun;
-  if(ecl) sun = glow(sx, sy, sr * 2, id + 'sg') + rays(16, 12, '#ff7a2a') + C(sx, sy, sr + 4, '#ff8a2a', 2.2) + C(sx, sy, sr, `url(#${id}sun)`, 2.4) + `<circle cx="${sx}" cy="${sy}" r="${sr - 6}" fill="none" stroke="#ff4a1a" stroke-width="1.2" opacity=".6"/>`;
-  else sun = glow(sx, sy, sr * (night ? 1.3 : 1.3 + rad * .3), id + 'sg') + (rad >= 2 ? rays(rad === 3 ? 16 : 10, rad === 3 ? 16 : 9, stage === 2 ? '#ff9a3a' : '#ffd23a') : '') + C(sx, sy, sr, `url(#${id}sun)`, 2.6)
-    + `<circle cx="${sx}" cy="${sy}" r="${sr - 7}" fill="none" stroke="${night ? '#2a0804' : '#e08a10'}" stroke-width="1.6" opacity=".6"/>` + (night ? '' : hl(`M${sx - 26} ${sy - 12} Q${sx - 20} ${sy - 26} ${sx - 6} ${sy - 31}`, .28, 1.2));
-  const legC = `url(#${id}lg)`, leg = dd => limb(dd, 9, legC);
-  const backLegs = leg('M186 226 Q214 240 222 262 L236 278') + leg('M156 240 Q150 260 156 280') + spike(236, 278, 20, 9, 4, legC);
-  /* aufgerichteter Käfer: Panzer schräg, Kopf oben links, Blick zur Sonne */
-  const shell = `<g transform="rotate(-38 158 206)">` + E(158, 206, 74, 52, `url(#${id}${night ? 'shm' : 'sh'})`, 2.8) + `<path d="M84 206 L232 206" stroke="${OL}" stroke-width="2.4"/><path d="M84 207 L232 207" stroke="${GD}" stroke-width="1.2"/>`
-    + line('M96 230 Q158 250 222 228', GD, 2, .9) + line('M106 184 Q130 170 150 180 M168 180 Q190 172 212 186', TQ, 1.8, .8) + shade('M158 254 Q214 250 232 210 Q228 246 180 258Z', LAD, .45) + `</g>`
-    + (night ? '' : hl('M138 168 Q156 156 176 156', .2, 1.2));
-  const dcx = 176, dcy = 222, dr = 20, ang = [200, 250, 300, 340].map(a => a * Math.PI / 180);
-  const dialSvg = `<path d="M${n(dcx + Math.cos(ang[0]) * dr)} ${n(dcy + Math.sin(ang[0]) * dr)} A${dr} ${dr} 0 0 1 ${n(dcx + Math.cos(ang[3]) * dr)} ${n(dcy + Math.sin(ang[3]) * dr)}" stroke="${GD}" stroke-width="2" fill="none" opacity=".9"/>`
+  if(ecl) sun = glow(sx, sy, sr * 2.1, id + 'sg') + rays(16, 13, '#e8321a') + C(sx, sy, sr + 4, '#ff5a1a', 2.2) + C(sx, sy, sr, `url(#${id}sun)`, 2.4) + `<circle cx="${sx}" cy="${sy}" r="${sr - 6}" fill="none" stroke="#ff2a1a" stroke-width="1.2" opacity=".6"/>`;
+  else sun = glow(sx, sy, sr * (night ? 1.5 : 1.3 + rad * .3), id + 'sg') + (rad >= 2 ? rays(rad === 3 ? 16 : 10, rad === 3 ? 15 : 9, stage === 2 ? '#ff9a3a' : '#ffd23a') : '') + C(sx, sy, sr, `url(#${id}sun)`, 2.6)
+    + `<circle cx="${sx}" cy="${sy}" r="${sr - 7}" fill="none" stroke="${night ? '#2a0804' : '#e08a10'}" stroke-width="1.6" opacity=".6"/>` + (night ? '' : hl(`M${sx - 24} ${sy - 12} Q${sx - 18} ${sy - 25} ${sx - 5} ${sy - 30}`, .28, 1.2));
+  const legC = `url(#${id}lg)`, leg = (dd, w = 9) => limb(dd, w, legC);
+  /* Spiegeln an der Mittelachse: f(s) mit s = -1 links, +1 rechts */
+  const both = f => f(-1) + f(1), x = (s, dx) => n(X + s * dx);
+  /* Hinterbeine: kniend, Knie am Boden, Füße nach außen */
+  const hind = both(s => leg(`M${x(s, 30)} 250 Q${x(s, 58)} 258 ${x(s, 62)} 278 L${x(s, 86)} 281`, 10) + spike(+x(s, 86), 281, s < 0 ? 180 : 0, 9, 4, legC));
+  /* Mittelbeine: Anbetung (Hände seitlich erhoben), Night hängend, Eclipse weit nach oben */
+  const midP = ecl ? [[50, 186], [86, 160], [96, 122]] : night ? [[50, 190], [76, 214], [80, 250]] : [[50, 188], [84, 178], [102, 150]];
+  const mid = both(s => { const [a, b, c] = midP; return leg(`M${x(s, a[0])} ${a[1]} Q${x(s, b[0])} ${b[1]} ${x(s, c[0])} ${c[1]}`, 8) + spike(+x(s, c[0]), c[1], night ? 90 : s < 0 ? (ecl ? -125 : -150) : (ecl ? -55 : -30), 8, 4, legC); });
+  /* Flügeldecken: zwei Hälften, goldene Naht, Sonnenuhr-Intarsie */
+  const ely = P(`M${X} 164 Q72 166 70 212 Q74 262 ${X} 268Z`, `url(#${id}el)`, 2.6) + P(`M${X} 164 Q178 166 180 212 Q176 262 ${X} 268Z`, `url(#${id}er)`, 2.6)
+    + shade(`M${X + 40} 180 Q178 214 168 248 Q150 266 ${X + 4} 266 Q160 250 ${X + 40} 180Z`, LAD, .45) + line(`M${X} 166 L${X} 267`, GD, 1.6)
+    + line('M84 188 Q90 230 108 256', GD, 1.6, .85) + line('M166 188 Q160 230 142 256', GD, 1.6, .85) + (night ? '' : hl('M84 196 Q88 180 104 172', .22, 1.2));
+  const dcx = X, dcy = 214, dr = 18, ang = [200, 250, 290, 340].map(a => a * Math.PI / 180);
+  const dialSvg = C(dcx, dcy, dr + 4, LAD, 1.6) + `<path d="M${n(dcx + Math.cos(ang[0]) * dr)} ${n(dcy + Math.sin(ang[0]) * dr)} A${dr} ${dr} 0 0 1 ${n(dcx + Math.cos(ang[3]) * dr)} ${n(dcy + Math.sin(ang[3]) * dr)}" stroke="${GD}" stroke-width="2" fill="none" opacity=".9"/>`
     + ang.map((a, i) => C(dcx + Math.cos(a) * dr, dcy + Math.sin(a) * dr, i === dial ? 3.6 : 2, i === dial ? (i === 3 ? '#8aa0ff' : '#ffe58a') : '#8a6a20', 1)).join('')
-    + (ecl ? C(dcx, dcy - dr, 3.6, '#ff6a1a', 1) : `<path d="M${dcx} ${dcy} L${n(dcx + Math.cos(ang[dial]) * (dr - 4))} ${n(dcy + Math.sin(ang[dial]) * (dr - 4))}" stroke="${GD}" stroke-width="2" stroke-linecap="round"/>`) + C(dcx, dcy, 2.4, GD, 1);
-  const midLegs = leg('M116 178 Q88 214 80 248 L70 280') + leg('M134 196 Q120 236 110 280') + spike(70, 280, 180, 9, 4, legC) + spike(110, 280, 170, 9, 4, legC);
-  const thorax = `<g transform="rotate(-38 110 152)">` + E(110, 152, 32, 25, `url(#${id}sh)`, 2.6) + line('M84 144 Q110 134 136 144', GD, 1.8, .9) + E(112, 156, 9, 5, TQ, 1.4, ' opacity=".9"') + `</g>`;
-  const hy = sy + sr + 36;
-  const foreArms = leg(`M100 132 Q74 ${hy - 6} ${sx - 26} ${sy + 30}`) + leg(`M114 130 Q108 ${hy - 14} ${sx + 22} ${sy + 32}`) + spike(sx - 26, sy + 30, -110, 11, 5, legC) + spike(sx + 22, sy + 32, -70, 11, 5, legC);
-  const head = `<g transform="translate(86 126) rotate(-50)">` + P('M-26 4 L-34 -8 L-24 -6 L-28 -18 L-16 -12 L-14 -24 L-4 -12 Q12 -16 16 0 Q16 18 0 22 Q-18 24 -26 4Z', `url(#${id}gd)`, 2.4) + `</g>`
-    + geye(94, 122, 5, 4, ecl ? '#ff3a2a' : TQ, id + 'eg') + `<path d="M86 118 L100 112" stroke="${OL}" stroke-width="2.4" stroke-linecap="round"/>`;
-  const headBase = E(98, 130, 17, 14, `url(#${id}sh)`, 2.4);
-  return bsvg(250, 290, d + shadow(150, 282, 96, 8) + (night ? sun : '') + backLegs + shell + dialSvg + midLegs + thorax + (night ? '' : sun + foreArms) + headBase + head);
+    + (ecl ? C(dcx, dcy - dr, 3.6, '#ff3a1a', 1) : `<path d="M${dcx} ${dcy} L${n(dcx + Math.cos(ang[dial]) * (dr - 4))} ${n(dcy + Math.sin(ang[dial]) * (dr - 4))}" stroke="${GD}" stroke-width="2" stroke-linecap="round"/>`) + C(dcx, dcy, 2.4, GD, 1);
+  /* Halsschild */
+  const pron = P(`M80 166 Q80 134 ${X} 128 Q170 134 170 166 Q150 176 ${X} 172 Q100 176 80 166Z`, `url(#${id}pn)`, 2.6) + line(`M88 162 Q${X} 172 162 162`, GD, 1.8, .9)
+    + line(`M${X - 14} 146 Q${X} 138 ${X + 14} 146`, GD, 1.6, .8) + (night ? '' : hl('M92 146 Q100 136 116 133', .22, 1.1));
+  /* Vorderbeine: Sonne mit beiden Händen über dem Kopf (Night: hängend) – Schienbein mit Grabzähnen */
+  const hand = s => ecl ? [x(s, 40), sy + 14] : [x(s, 36), sy + 12];
+  const elb = s => ecl ? [x(s, 92), 104] : night ? [x(s, 64), 186] : [x(s, 82), 116];
+  const fore = both(s => { const [hx, hy] = night ? [x(s, 52), 228] : hand(s), [ex, ey] = elb(s), sh = [x(s, 38), 146];
+    const teethS = night ? '' : [.35, .6].map(t => { const px = +ex + (hx - ex) * t, py = ey + (hy - ey) * t; return spike(px, py, s < 0 ? (ecl ? 200 : 210) : (ecl ? -20 : -30), 8, 4, legC); }).join('');
+    return leg(`M${sh[0]} ${sh[1]} L${ex} ${ey} L${hx} ${hy}`, 10) + teethS
+      + (night ? spike(+hx, hy, 90, 9, 4, legC) : spike(+hx, hy, s < 0 ? -40 : 220, 9, 4, legC) + spike(+hx, hy, s < 0 ? -80 : 260, 8, 4, legC)); });
+  /* Kopf: im Nacken (Rechen-Kopfschild zeigt nach oben, Pupillen oben) bzw. gesenkt (Night) */
+  const ec = ecl ? '#ff3a2a' : night ? '#2a8a80' : TQ;
+  const eyeU = (ex, ey, up) => glow(ex, ey, 12, id + 'eg') + E(ex, ey, 6, 5, ec, 1.4) + C(ex, ey + (up ? -2 : 2), 2.3, OL, 0) + C(ex - 1.6, ey - 1.6, 1.1, '#fff', 0, ' opacity=".8"');
+  const ant = both(s => night ? line(`M${x(s, 18)} 128 Q${x(s, 34)} 132 ${x(s, 40)} 140`, OL, 2.6) + E(+x(s, 42), 142, 4, 5, GD, 1.2)
+    : line(`M${x(s, 22)} 120 Q${x(s, 36)} 112 ${x(s, 44)} 104`, OL, 2.8) + `<g transform="rotate(${s * 35} ${x(s, 46)} 100)">` + E(+x(s, 46), 100, 4, 7, GD, 1.3) + line(`M${x(s, 46) - 3.5} 98 L${+x(s, 46) + 3.5} 98 M${x(s, 46) - 3.5} 102 L${+x(s, 46) + 3.5} 102`, OL, 1) + `</g>`);
+  const head = night
+    ? ant + P(`M100 132 Q98 118 ${X} 114 Q152 118 150 132 L146 146 L140 138 L134 148 L${X} 140 L116 148 L110 138 L104 146Z`, `url(#${id}gd)`, 2.4) + eyeU(106, 128, false) + eyeU(144, 128, false)
+    : ant + P(`M100 134 Q92 118 96 104 Q98 96 104 94 Q106 88 112 89 Q116 84 121 86 Q${X} 82 129 86 Q134 84 138 89 Q144 88 146 94 Q152 96 154 104 Q158 118 150 134 Q${X} 141 100 134Z`, `url(#${id}gd)`, 2.4)
+      + line(`M${X} 110 L${X} 89 M${X} 110 L113 92 M${X} 110 L137 92 M${X} 110 L103 99 M${X} 110 L147 99`, '#c8901e', 1.3, .8) + eyeU(105, 120, true) + eyeU(145, 120, true) + hl('M106 104 Q112 96 118 94', .25, 1);
+  return bsvg(250, 290, d + shadow(X, 281, 92, 8) + sun + hind + mid + ely + dialSvg + fore + pron + head);
 };
 EBA_KEYS.khepri = 'b_khepri';
 EBA_STATES.khepri = [['Dawn (Radiance 1)', {stage:0, rad:1}], ['Zenith (2)', {stage:1, rad:2}], ['Dusk (3)', {stage:2, rad:3}], ['Night', {stage:3}], ['Eclipse', {stage:'eclipse'}]];
