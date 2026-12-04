@@ -15,7 +15,11 @@ EA2_BODY.sapling = Pl => { const T = tones(Pl), id = Pl.id, pine = has(Pl, 'pine
     ${shade('M66 66 L70 64 Q78 100 75 142 Q70 144 66 144 Q70 104 66 66Z', T.mD, .6)}
     ${line('M53 104 Q55 118 52 132 M66 110 Q64 122 67 134 M57 70 Q58 76 56 80', dk(Pl.m, .45), 1.2, .7)}
     ${E(62, 120, 3, 4, dk(Pl.m, .55), 1.1)}${hl('M48 96 Q47 112 48 128', .22, 1.1)}`;
-  const arms = limb('M50 90 Q40 84 29 90', 5.2, T.m) + limb('M40 86 L35 80', 2.6, T.m) + limb('M70 86 Q82 78 92 81', 5.2, T.m) + limb('M84 80 L88 73', 2.6, T.m);
+  /* Zweihand-Armbrust (Pinecone Sniper): Astarme greifen Schaft und Kolben */
+  const two = Pl.two === 'crossbow' ? {at:[75, 110], rot:-4, s:.92, skin:T.m, skinB:T.mD} : null;
+  const g2 = two && EA2.grip2(Pl.two, two.at, two.rot, two.s);
+  const arms = !two ? limb('M50 90 Q40 84 29 90', 5.2, T.m) + limb('M40 86 L35 80', 2.6, T.m) + limb('M70 86 Q82 78 92 81', 5.2, T.m) + limb('M84 80 L88 73', 2.6, T.m)
+    : limb(`M50 90 Q36 94 ${g2.f[0]} ${g2.f[1]}`, 5.2, T.m) + limb('M43 90 L38 83', 2.6, T.m) + limb(`M70 88 Q92 94 ${g2.b[0]} ${g2.b[1]}`, 5.2, T.m) + limb('M84 87 L89 80', 2.6, T.m);
   let crown;
   if(pine){
     const tier = (y, w, h) => `${P(`M${60 - w} ${y} Q60 ${y + 5} ${60 + w} ${y} L${60 + w * .55} ${y - h * .5} Q60 ${y - h * 1.05} ${60 - w * .55} ${y - h * .5}Z`, `url(#${id}cv)`, 2)}
@@ -31,7 +35,7 @@ EA2_BODY.sapling = Pl => { const T = tones(Pl), id = Pl.id, pine = has(Pl, 'pine
       hl('M50 20 Q56 13 64 13', .3, 1.1) + hl('M36 26 Q40 22 44 21', .22, .9);
   }
   const face = `${eye(53, 82, 4.2, Pl.e, -1)}${eye(67, 82, 4.2, Pl.e, 1)}${frown(60, 95, 13, 2.4)}`;
-  return {svg:`${d}${shadow(60, 31)}${roots}${trunk}${arms}${crown}${face}`, f:[28, 90], b:[92, 80], h:[60, pine ? 2 : 6]}; };
+  return {svg:`${d}${shadow(60, 31)}${roots}${trunk}${arms}${crown}${face}`, f:[28, 90], b:[92, 80], h:[60, pine ? 2 : 6], two}; };
 
 /* ---------- Busch (Thornhide Bush, Briar Brute) ---------- */
 EA2_BODY.bush = Pl => { const T = tones(Pl), id = Pl.id;

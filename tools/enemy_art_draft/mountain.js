@@ -49,8 +49,12 @@ EA2_BODY.dwarf = Pl => { const T = tones(Pl), id = Pl.id;
   const body = `${P('M28 76 Q60 63 92 76 L93 122 H27Z', TU, 2.4)}${shade('M80 70 Q88 72 92 76 L93 122 H84Z', '#000', .22)}
     ${P('M27 105 H93 V114 H27Z', '#3a2616', 1.6)}${P('M53 103 H67 V116 H53Z', 'url(#ea2Gold)', 1.5)}${P('M57 107 H63 V112 H57Z', '#3a2616', 0, ' opacity=".6"')}
     ${line('M36 82 Q34 96 34 104 M84 82 Q86 96 86 104', TD, 1.2, .7)}${hl('M31 82 Q30 92 30 100', .2, 1)}`;
-  const arms = limb('M31 80 Q19 88 17 101', 11, lt(Pl.a, .08)) + limb('M89 80 Q101 88 103 101', 11, TD) + line('M20 92 l8 3 M100 92 l-8 3', OL, 1.2, .6) +
-    C(16, 104, 6.4, `url(#${id}sk)`, 1.8) + C(104, 104, 6.4, mix(Pl.m, Pl.d, .25), 1.8);
+  /* Zweihand-Armbrust: vordere Hand am Schaft, hintere am Kolben/Abzug, beide Fäuste gleich über der Waffe */
+  const two = Pl.two === 'crossbow' ? {at:[76, 101], rot:-4, s:.92, fs:1.25, skin:`url(#${id}sk)`, skinB:mix(Pl.m, Pl.d, .25)} : null;
+  const g2 = two && EA2.grip2(Pl.two, two.at, two.rot, two.s);
+  const arms = !two ? limb('M31 80 Q19 88 17 101', 11, lt(Pl.a, .08)) + limb('M89 80 Q101 88 103 101', 11, TD) + line('M20 92 l8 3 M100 92 l-8 3', OL, 1.2, .6) +
+    C(16, 104, 6.4, `url(#${id}sk)`, 1.8) + C(104, 104, 6.4, mix(Pl.m, Pl.d, .25), 1.8)
+    : limb(`M89 80 Q104 98 ${g2.b[0]} ${g2.b[1]}`, 11, TD) + limb(`M31 80 Q18 96 ${g2.f[0]} ${g2.f[1]}`, 11, lt(Pl.a, .08)) + line('M21 90 l8 3 M99 92 l-8 3', OL, 1.2, .6);
   const face = `${C(60, 54, 20, `url(#${id}sk)`, 2.2)}${E(39.6, 56, 3.4, 5, mix(Pl.m, Pl.d, .15), 1.5)}${E(80.4, 56, 3.4, 5, mix(Pl.m, Pl.d, .25), 1.5)}`;
   const beard = `${P('M39 57 Q36 92 60 104 Q84 92 81 57 Q71 66 60 66 Q49 66 39 57Z', `url(#${id}bd)`, 2)}
     ${line('M48 72 Q50 86 55 96 M60 70 V100 M72 72 Q70 86 65 96', mix(Pl.a2, Pl.d, .5), 1.3, .65)}
@@ -58,5 +62,5 @@ EA2_BODY.dwarf = Pl => { const T = tones(Pl), id = Pl.id;
   const eyes = `${eye(52, 56.4, 3.2, '#fff', -1)}${eye(68, 56.4, 3.2, '#fff', 1)}${E(60, 61.6, 5, 4, mix(Pl.m, '#c05040', .25), 1.4)}${E(58.6, 60.4, 1.4, 1, '#fff', 0, ' opacity=".35"')}`;
   const helm = `${P('M38 50 Q39 25 60 24 Q81 25 82 50Z', `url(#${id}hm)`, 2.2)}${P('M57.6 24.4 H62.4 V50 H57.6Z', '#8a909c', 1.2)}${P('M35 46.4 H85 Q86 49 85 51.4 H35 Q34 49 35 46.4Z', '#8a909c', 1.8)}
     ${P('M57.6 51 H62.4 L61.6 58 H58.4Z', '#9aa0ac', 1.2)}${[42, 50, 70, 78].map(x => C(x, 49, 1.1, '#3a3e48', 0)).join('')}${hl('M44 40 Q46 31 54 28', .32, 1)}`;
-  return {svg:`${d}${shadow(60, 36)}${legs}${body}${arms}${face}${beard}${eyes}${helm}`, f:[16, 104], b:[104, 104], h:[60, 24], skin:`url(#${id}sk)`}; };
+  return {svg:`${d}${shadow(60, 36)}${legs}${body}${arms}${face}${beard}${eyes}${helm}`, f:[16, 104], b:[104, 104], h:[60, 24], skin:`url(#${id}sk)`, two}; };
 })();

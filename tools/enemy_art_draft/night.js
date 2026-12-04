@@ -46,8 +46,13 @@ EA2_BODY.zombie = Pl => { const T = tones(Pl), id = Pl.id, nurse = has(Pl, 'nurs
     ${shade('M72 58 L82 60 L85 110 L77 104 L74 108 Q78 84 72 58Z', '#000', .22)}${line('M50 64 L60 82 L56 88 L68 100 M66 66 l-4 6 l6 2 l-4 6', mix(Pl.a, '#000', .45), 1.4, .85)}
     ${E(46, 92, 4, 3, T.mD, 1.1)}${line('M43 91 l6 2', OL, .8, .6)}${hl('M41 66 Q39 84 38 100', .2, 1)}
     ${nurse ? `${P('M53 70 H67 V84 H53Z', '#f2eee8', 1.2)}${P('M58 72 H62 V76 H65 V79 H62 V82 H58 V79 H55 V76 H58Z', Pl.a2, 0)}` : ''}`;
-  const arms = limb('M39 64 Q27 72 23 86', 8.4, T.m) + limb('M81 64 Q93 74 96 88', 8.4, T.mD) + C(23, 87, 4.6, T.m, 1.5) + C(96, 89, 4.6, T.mD, 1.5) +
-    line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6);
+  /* Zweihandwaffe: beide Arme vor dem Körper zur Waffe (Hackbeil schräg hochgerissen, Armbrust waagrecht im Anschlag) */
+  const two = Pl.two === 'cleaver' ? {at:[66, 104], rot:-52, skin:T.m, skinB:T.mD, claw:1} : Pl.two === 'crossbow' ? {at:[70, 93], rot:-4, skin:T.m, skinB:T.mD} : null;
+  const g2 = two && EA2.grip2(Pl.two, two.at, two.rot);
+  const arms = !two ? limb('M39 64 Q27 72 23 86', 8.4, T.m) + limb('M81 64 Q93 74 96 88', 8.4, T.mD) + C(23, 87, 4.6, T.m, 1.5) + C(96, 89, 4.6, T.mD, 1.5) +
+    line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6)
+    : Pl.two === 'cleaver' ? limb(`M81 64 Q96 98 ${g2.b[0]} ${g2.b[1]}`, 8.4, T.mD) + limb(`M39 64 Q30 84 ${g2.f[0]} ${g2.f[1]}`, 8.4, T.m) + line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6)
+    : limb(`M81 64 Q92 86 ${g2.b[0]} ${g2.b[1]}`, 8.4, T.mD) + limb(`M39 64 Q26 76 ${g2.f[0]} ${g2.f[1]}`, 8.4, T.m) + line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6);
   const head = `${P('M41 30 Q41 9 62 9 Q81 11 81 32 Q81 55 60 55 Q41 53 41 30Z', `url(#${id}hd)`, 2.2)}
     ${shade('M74 14 Q81 20 81 32 Q81 55 60 55 Q78 44 74 14Z', T.mD, .5)}
     ${nurse ? `${P('M42 22 Q44 6 62 6 Q80 6 80 22 Q62 16 42 22Z', '#f2eee8', 1.6)}${P('M59 8 H64 V11 H67 V15 H64 V18 H59 V15 H56 V11 H59Z', Pl.a2, .8)}`
@@ -56,7 +61,8 @@ EA2_BODY.zombie = Pl => { const T = tones(Pl), id = Pl.id, nurse = has(Pl, 'nurs
     ${line('M46 25 L57 27 M64 27.6 L72 26', OL, 1.8)}
     ${ghoul ? teeth(59, 45, 18, 7, '#ece2cc', 5) : `${P('M50 44 Q58 40 69 46 Q60 50 50 44Z', '#3a0a0a', 1.6)}${line('M55 43 v2.6 M62 43.4 v2.8', '#ece2cc', 1.6)}`}
     ${hl('M46 20 Q50 14 57 12', .28, 1)}`;
-  return {svg:`${d}${shadow(60, 32)}${legs}${shirt}${arms}${head}`, f:[22, 88], b:[96, 88], h:[60, 8]}; };
+  return {svg:`${d}${shadow(60, 32)}${legs}${shirt}${arms}${head}`, f:[22, 88], b:[96, 88], h:[60, 8], two}; };
+EA2_ART_FIX.ghoulravager = {weapon:'cleaver'};   // Ghoul Ravager: grobes Knochen-Hackbeil statt Klauen
 
 /* ---------- Geist (Blood Acolyte, Moaning Wraith, Banshee, Phantom Shade) ---------- */
 EA2_BODY.ghost = Pl => { const T = tones(Pl), id = Pl.id, banshee = has(Pl, 'banshee'), dark = lum(Pl.m) < .25;

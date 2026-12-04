@@ -58,7 +58,7 @@ const ea2Art = k => ({...BIOME_ENEMIES[k].art, ...(EA2_ART_FIX[k] || {})});
 const EA2_WPN = (() => {
   const {OL, n, P, C, E, hl, line, lg, rg, defs, lt, mix} = EA2;
   const D = defs(lg('ea2Wood', '#a8743e', '#5a3818', false) + lg('ea2WoodD', '#6a4a3a', '#2a1a14', false) + lg('ea2Steel', '#f2f5fa', '#9aa3b2', false) +
-    lg('ea2Gold', '#ffe48a', '#b8861e') + lg('ea2Bone', '#f6eed8', '#c4b48e') + lg('ea2Leather', '#7a4a2a', '#3a2010') + lg('ea2Stone', '#a8a8b2', '#5a5a66'));
+    lg('ea2Gold', '#ffe48a', '#b8861e') + lg('ea2Bone', '#f6eed8', '#c4b48e') + lg('ea2Leather', '#7a4a2a', '#3a2010') + lg('ea2Stone', '#a8a8b2', '#5a5a66') + lg('ea2CleaverG', '#9aa0a8', '#4a4e58', false));
   const W = 'url(#ea2Wood)', WD = 'url(#ea2WoodD)', ST = 'url(#ea2Steel)', GO = 'url(#ea2Gold)', BO = 'url(#ea2Bone)', LE = 'url(#ea2Leather)', SN = 'url(#ea2Stone)';
   const shaft = (y0, y1, f = W, w = 4.4) => `<rect x="${-w / 2}" y="${y0}" width="${w}" height="${y1 - y0}" rx="${w / 2}" fill="${f}" stroke="${OL}" stroke-width="1.5"/>`;
   const orbDefs = o => { const id = 'ea2Orb' + o.replace('#', ''); return [id, defs(rg(id, lt(o, .75), mix(o, '#000', .25), .38, .32, .8))]; };
@@ -85,8 +85,26 @@ const EA2_WPN = (() => {
     bow:() => `${D}${P('M-1 -42 Q-26 0 -1 42 L3 41 Q-19 0 3 -41Z', W, 1.6)}${line('M1 -41 L1 41', '#efe6cc', 1.1)}
       ${P('M-3 -5 H3 V5 H-3Z', LE, 1.1)}${line('M-28 0 H6', OL, 3.2)}${line('M-28 0 H6', '#9a7444', 1.6)}
       ${P('M-34 0 L-27 -3.4 L-27 3.4Z', ST, 1.1)}${P('M3 0 L9 -4 L11 -3.4 L6 0 L11 3.4 L9 4Z', '#d84a3a', .9)}`,
-    crossbow:() => `${D}${P('M-32 -3.2 H10 Q13 0 10 3.2 H-32Z', W, 1.5)}${P('M-27 -20 Q-35 0 -27 20 L-23 19 Q-30 0 -23 -19Z', ST, 1.4)}
-      ${line('M-25 -19 L-12 0 L-25 19', '#efe6cc', 1)}${line('M-38 0 H-10', OL, 3)}${line('M-38 0 H-10', '#c8ccd4', 1.5)}${P('M-42 0 L-36 -3 L-36 3Z', ST, 1)}${P('M2 3 L6 12 H1 L-1 3Z', W, 1.3)}`,
+    /* Zweihand-Armbrust: Griff hinten (Abzugshand) bei (0,0), Schaft zeigt nach -x, vordere Hand bei EA2_GRIP.crossbow.f */
+    crossbow:() => `${D}${P('M2 -3.6 L20 -5.6 Q26 -4 26 2 Q25 8 20 9.4 L12 6.4 L2 3.6Z', W, 1.6)}${EA2.shade('M4 2.6 L12 5.4 L20 8.4 Q24 6 25 2 Q18 4 4 2.6Z', '#3a220e', .45)}
+      ${P('M-56 -3.4 H3 V3.4 H-56Z', W, 1.6)}${line('M-54 -1.2 H0', '#5a3818', 1, .55)}${hl('M-50 -2.2 H-30', .28, .8)}
+      ${P('M-6 3 L3 15 L6.4 13.6 L-1 3Z', '#4a4e58', 1.2)}${P('M-12 3.2 H-2 V6 H-12Z', '#6a707c', 1.1)}
+      ${P('M-58 -2.6 Q-66 -2 -66 0 Q-66 2 -58 2.6', 'none', 1.8)}${line('M-58 -2.6 Q-66 -2 -66 0 Q-66 2 -58 2.6', '#8a909c', 1.1)}
+      ${P('M-46 -2 Q-55 -14 -49 -27 Q-46 -31 -42 -30 L-42.6 -27 Q-49 -16 -42 -2Z', ST, 1.5)}${P('M-46 2 Q-55 14 -49 27 Q-46 31 -42 30 L-42.6 27 Q-49 16 -42 2Z', ST, 1.5)}
+      ${hl('M-49 -8 Q-51 -16 -48 -23', .3, .8)}
+      ${line('M-43.4 -28.4 L-14 -1.2 M-43.4 28.4 L-14 1.2', OL, 2.4)}${line('M-43.4 -28.4 L-14 -1.2 M-43.4 28.4 L-14 1.2', '#efe6cc', 1.1)}
+      ${P('M-50 -5 H-40 V5 H-50Z', '#6a707c', 1.3)}${C(-14, 0, 2.2, '#8a909c', 1)}
+      ${line('M-68 -5.4 H-13', OL, 3.4)}${line('M-68 -5.4 H-13', '#9a7444', 1.7)}${P('M-76 -5.4 L-67 -9.2 L-67 -1.6Z', ST, 1.1)}
+      ${P('M-14 -5.4 L-21 -10 L-23 -9.4 L-19 -5.4 L-23 -1.4 L-21 -0.8Z', '#c83a2a', .9)}`,
+    /* Ghul-Hackbeil: Knochengriff (zwei Hände übereinander, untere Hand bei (0,0), obere bei EA2_GRIP.cleaver.f), grobes Blatt mit Schneide nach -x */
+    cleaver:() => `${D}${P('M-2.8 12 Q-6 16 -3 19 Q0 21 3 19 Q6 16 2.8 12 L3 -28 H-3Z', BO, 1.6)}${line('M1.4 8 V-24', '#b4a47e', 1, .7)}
+      ${P('M-3.4 -5 H3.4 V-21 H-3.4Z', LE, 1.2)}${line('M-3.2 -7.6 L3.2 -9.6 M-3.2 -11.6 L3.2 -13.6 M-3.2 -15.6 L3.2 -17.6', '#2a160a', .9, .7)}
+      ${P('M5 -26 L5 -72 Q-4 -79 -16 -76 Q-24 -74 -27 -70 L-25 -64 L-28 -58 L-25 -51 L-28 -44 L-25 -36 L-27 -30 Q-12 -24 5 -26Z', 'url(#ea2CleaverG)', 2)}
+      ${EA2.shade('M5 -26 L5 -72 Q1 -75 -3 -76 L-2 -30 Q2 -27 5 -26Z', '#2a2a34', .35)}
+      ${P('M-27 -70 L-25 -64 L-28 -58 L-25 -51 L-28 -44 L-25 -36 L-27 -30 L-22 -31 L-20 -37 L-23 -44 L-20 -51 L-23 -58 L-20 -64 L-22 -71Z', '#dfe4ea', 0, ' opacity=".9"')}
+      ${C(-6, -64, 3.4, '#1a1214', 1.4)}${P('M-27 -44 L-25 -36 L-27 -30 Q-22 -29 -18 -28 Q-21 -34 -19 -40 Q-23 -40 -27 -44Z', '#8a1a1a', 0, ' opacity=".85"')}
+      ${C(-20, -46, 1.4, '#8a1a1a', 0)}${line('M-12 -50 l4 3 M-8 -40 l3 -2', '#3a3a44', 1, .55)}${hl('M-18 -72 Q-10 -75 -2 -73', .3, .9)}
+      ${P('M-5 -24 H5 V-30 H-5Z', '#5a5a66', 1.3)}${C(0, 19, 3.6, BO, 1.4)}`,
     staffDew:() => `${D}${shaft(-56, 14)}${P('M-4 -58 Q0 -54 4 -58 L3 -52 H-3Z', GO, 1.1)}
       <defs>${EA2.rg('ea2Dew', '#f2fcff', '#3a9ad8', .4, .55)}</defs><ellipse cx="0" cy="-64" rx="12" ry="14" fill="#8ad8ff" opacity=".2"/>
       ${P('M0 -80 Q-11 -64 -7 -58 Q0 -51 7 -58 Q11 -64 0 -80Z', 'url(#ea2Dew)', 1.5)}${hl('M-3.4 -66 Q-4.4 -61 -1.6 -59', .5, 1)}`,
@@ -132,16 +150,30 @@ const EA2_WPN = (() => {
   return W_;
 })();
 
+/* Zweihandwaffen: Lage der vorderen Hand im Waffen-Koordinatensystem (hintere Hand = Ursprung), ax = Richtung des Griffs für die Faust.
+   Körper, die P.two kennen, legen beide Hände an die Waffe (B.two = {at, rot, s}); die Fäuste liegen gleich über dem Griff. */
+const EA2_GRIP = {crossbow:{f:[-26, 0], ax:90}, cleaver:{f:[0, -15], ax:0}};
+EA2.grip2 = (w, at, rot, s = 1) => { const g = EA2_GRIP[w], r = rot * Math.PI / 180, [x, y] = g.f;
+  return {b:at, f:[at[0] + s * (x * Math.cos(r) - y * Math.sin(r)), at[1] + s * (x * Math.sin(r) + y * Math.cos(r))]}; };
+/* Faust um einen Griff (Finger quer zum Griff), claw = Krallenspitzen */
+EA2.fist = (at, rot, col, s = 1, claw) => `<g transform="translate(${EA2.n(at[0])} ${EA2.n(at[1])}) rotate(${EA2.n(rot)}) scale(${s})">` +
+  `${EA2.P('M-5.4 -4 Q0 -5.6 5.4 -4 Q7 0 5.4 4 Q0 5.6 -5.4 4 Q-7 0 -5.4 -4Z', col, 1.5)}${EA2.line('M-4.8 -1.3 H4.8 M-4.8 1.5 H4.8', EA2.OL, .9, .6)}` +
+  (claw ? `${EA2.P('M-6.4 -2.6 L-9.6 -1.4 L-6.4 -.2Z M-6.4 .8 L-9.6 2 L-6.4 3.2Z', '#ece2cc', .8)}` : '') + `</g>`;
+
 /* Gegnerbild aus art-Daten (gleiche Daten wie enemyArt) */
 function enemyArt2(art){
   const base = EPAL[art.pal] || EPAL.oak, body = EA2_BODY[art.body], WP = k => EA2_WPN[k] || WPN[k];
-  const Pl = {...base, id:'ea2' + (art.pal || 'oak') + '_' + art.body};
+  const Pl = {...base, id:'ea2' + (art.pal || 'oak') + '_' + art.body, two:EA2_GRIP[art.weapon] && !art.off ? art.weapon : ''};
   const B = body ? body(Pl) : BODY[art.body](base), sc = art.scale || 1;
   const w = art.weapon, o = art.off;
   const place = (k, at, rot, flip) => `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot})${flip ? ' scale(-1 1)' : ''}">${WP(k)(art.orb || art.glow)}</g>`;
   let back = '', front = '';
   if(!B.noHands){
-    if(w && TWIN[w]){                                                  // rechte Waffe = gespiegelte linke; beide vor dem Körper,
+    if(w && B.two && Pl.two === w){                                     // Zweihandwaffe: beide Fäuste gleich über dem Griff
+      const T2 = B.two, g = EA2.grip2(w, T2.at, T2.rot, T2.s || 1), fr = T2.rot + EA2_GRIP[w].ax, fs = T2.fs || 1;
+      front += `<g transform="translate(${T2.at[0]} ${T2.at[1]}) rotate(${T2.rot}) scale(${T2.s || 1})">${WP(w)(art.orb || art.glow)}</g>` +
+        EA2.fist(g.b, fr, T2.skinB || B.skin || T2.skin, fs, T2.claw) + EA2.fist(g.f, fr, T2.skin || B.skin, fs, T2.claw); }
+    else if(w && TWIN[w]){                                                  // rechte Waffe = gespiegelte linke; beide vor dem Körper,
       const fist = (at, rot, flip) => B.skin ? `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot})${flip ? ' scale(-1 1)' : ''}">` +   // Finger umgreifen den Stiel sichtbar
         `${EA2.P('M-5 -3.6 Q0 -5 5 -3.6 Q6.4 0 5 3.6 Q0 5 -5 3.6 Q-6.4 0 -5 -3.6Z', B.skin, 1.4)}${EA2.line('M-4.4 -1.2 H4.4 M-4.4 1.4 H4.4', EA2.OL, .9, .6)}</g>` : '';
       front += place(w, B.b, 24, true) + place(w, B.f, -24) + fist(B.b, 24, true) + fist(B.f, -24); }
