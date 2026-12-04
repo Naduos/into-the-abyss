@@ -1,7 +1,7 @@
 import sys
 from PIL import Image, ImageDraw, ImageFont
 biome, sheet, bold, bnew, out = sys.argv[1:6]
-S = Image.open(sheet).convert('RGB'); bo = Image.open(bold).convert('RGB').crop((0,215,1280,515)); bn = Image.open(bnew).convert('RGB').crop((0,215,1280,515))
+S = Image.open(sheet).convert('RGB'); bo = Image.open(bold).convert('RGB').crop((0,175,1280,515)); bn = Image.open(bnew).convert('RGB').crop((0,175,1280,515))
 W = max(S.width, 1280); F = ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf', 20)
 H = 40 + S.height + 2*(bn.height+36) + 10
 im = Image.new('RGB', (W, H), (26,22,32)); d = ImageDraw.Draw(im)
