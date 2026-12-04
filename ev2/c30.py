@@ -1,7 +1,7 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'glossscroll.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'jackpot.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js', 'smilpause.js', 'hswstatic.js', 'tune.js', 'radiusrule.js', 'radiusenergy.js', 'hiccup.js', 'evscene.js', 'madeprev.js'] if _os.path.exists(_D + f)]
+_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'glossscroll.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'jackpot.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js', 'smilpause.js', 'hswstatic.js', 'tune.js', 'radiusrule.js', 'radiusenergy.js', 'hiccup.js', 'evscene.js', 'madeprev.js', 'gemtext.js'] if _os.path.exists(_D + f)]
 _files += [f for f in ['elites2.js'] if _os.path.exists(_D + f)]   # 04.12.: Elite-Rework (Mechanik der 16 Elites)
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
@@ -517,6 +517,14 @@ R("""    case 'm2pick': { if(h && h.m2pick) m2DoPick(h, a.v); return; }""", """ 
 R("""    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${""",
 """    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of your Max HP${s.punchEhp ? ` + <b class="up">${s.punchEhp}%</b> of its Max HP` : ''} to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
 R("""'Never drawn – it fires on its own. +1 Max HP per hit.');""", """'+1 Max HP per hit.');""")
+# 04.12.: Counter Punch zeigt Gift-/Debuff-Edelsteine (Poison, Burn, Ice) im Kartentext
+R("""'+1 Max HP per hit.');""", """...c3PunchFxLines(s), '+1 Max HP per hit.');""")
+# 04.12.: Upgrade-Buffkarte mit Edelstein: Zahl im Upgrade-Text ersetzen (vorher blieb der feste Upgrade-Text stehen)
+R("""    else bt = s.buff.n !== d.buff.n && d.buffTextUp ? d.buffTextUp : s.buff.n !== d.buff.n ?""", """    else bt = s.buff.n !== d.buff.n && d.buffTextUp ? c3BuffUpText(c, s, d) : s.buff.n !== d.buff.n ?""")
+# 04.12.: Edelstein-Zeilen, die im Text fehlten (Nimbus auf Stormweaver-Karten, Ward-Edelstein auf Imprint-Karten)
+R("""  if(s.fury) L.push(`Gain <b>${s.fury}</b> Fury.`);""", """  if(s.fury) L.push(`Gain <b>${s.fury}</b> Fury.`);
+  if(s.ax && s.ax.gemNimbus) L.push(`Gain <b class="up">${s.ax.gemNimbus}</b> Thundercloud.`);
+  if(s.imprintWard && s.imprint) L.push(`Also Imprint a card: <b class="up">+${s.imprintWard}</b> Block.`);""")
 # 01.12.: einheitlich „Counter Punch“ statt altem Namen „Knockout Punch“ (gleiche Mechanik)
 R("""Your next Knockout Punch hits <b>${s.combo}</b>""", """Your next Counter Punch hits <b>${s.combo}</b>""")
 R("""Your next Knockout Punch hits <b>${s.reach}</b>""", """Your next Counter Punch hits <b>${s.reach}</b>""")

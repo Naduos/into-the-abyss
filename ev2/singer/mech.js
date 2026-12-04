@@ -613,7 +613,7 @@ function sgCurtGive(h){
 { const _cd = cardDesc;
   cardDesc = function(c){ let out = _cd.apply(this, arguments); const d = c && CARDS[c.key];
     if(d && c.key === 'sgcurtain'){ const up = !!c.upgraded, K = w => `<span class="kwy">${w}</span>`, nm = c.foil ? '<b class="up">Foil</b> ' : '';
-      out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?( <b class="vanishkw">)/, (m, a1, a2) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add ${up ? 'an' : 'a'} ${up ? '<b class="up">upgraded</b> ' : 'vanishing '}${nm}Encore! to your hand next turn.${up ? ' <b class="up">It won\'t vanish.</b>' : ''}${a2}`); }
+      out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?next turn\./, (m, a1) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add ${up ? 'an' : 'a'} ${up ? '<b class="up">upgraded</b> ' : 'vanishing '}${nm}Encore! to your hand next turn.${up ? ' <b class="up">It won\'t vanish.</b>' : ''}`); }
     return out; }; }
 { const _sk = showKeywords;                                              // Vorschau der erzeugten Encore!-Karte (Foil/Upgrade/Vanish wie sie entsteht)
   showKeywords = function(el, c){ _sk.apply(this, arguments);

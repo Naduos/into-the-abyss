@@ -2,7 +2,7 @@
 R("""  ecataclysm:    {name:'Elemental Cataclysm', rarity:'legendary', cost:5, type:'attack', dmg:10, hits:2, aoe:true, critIf:'frozen', ax:{cata:1}, up:{dmg:4}, upText:'14 + 14 damage',
     txt:() => ['The first hit is Fire, the second Lightning damage.']},""",
   """  ecataclysm:    {name:'Elemental Cataclysm', rarity:'legendary', cost:5, type:'attack', elIcon:'fused', ax:{cata:1, needT:1, cF:60, cFb:2, cLmin:2, cLmax:20, cLh:5, cI:20}, up:{ax:{cF:15, cLmin:1, cLmax:5, cI:5}}, upText:'75 / 3–25 / 25 damage',
-    txt:(s, x, b) => [`<b style="color:#ff8a3a">Fire</b>: ${m2v(x.cF, b('cF'))} to ALL, +${x.cFb}/Burn.<br><b style="color:#ffd84a">Lightning</b>: ${x.cLh}× <span style="white-space:nowrap">${m2v(x.cLmin + '–' + x.cLmax, b('cLmin') + '–' + b('cLmax'))}</span> splash.<br><b style="color:#8fe0ff">Ice</b>: ${m2v(x.cI, b('cI'))} + Freeze, ×5 if Frozen.`]},""")
+    txt:(s, x, b) => [`<b style="color:#ff8a3a">Fire</b>: ${m2v(x.cF + (x.cataAdd || 0), b('cF'))} to ALL, +${x.cFb}/Burn.<br><b style="color:#ffd84a">Lightning</b>: ${x.cLh}× <span style="white-space:nowrap"><b${x.cataAdd ? ' class="up"' : ''}>${x.cLmin + (x.cataAdd || 0)}–${x.cLmax + 2 * (x.cataAdd || 0)}</b></span> splash.<br><b style="color:#8fe0ff">Ice</b>: ${m2v(x.cI + (x.cataAdd || 0), b('cI'))} + Freeze, ×5 if Frozen.${s.bonusRange ? `<br><b class="up">+0–${s.bonusRange}</b> damage per hit.` : ''}`]},""")
 R("  const x = s.ax || {};\n  if(target && !target.hero){ MX.tBurn",
   """  if(s.ax && s.ax.cata){                                                 // Elemental Cataclysm: gewähltes Element
     const A = s.ax, el = S.playOpt === 'cIce' ? 'ice' : S.playOpt === 'cLight' ? 'light' : 'fire';
