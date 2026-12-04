@@ -28,7 +28,7 @@ Object.assign(SVG, {
 const swVoltOf = u => (u && u.status && u.status.swVolt) || 0;
 const swKeepPct = u => u && u.status && u.status.swPerfect ? Math.min(100, (c3fx(u, 'swPerfect') ? 75 : 50) + 25 * (u.status.swPerfect - 1)) : 0;
 GLOSS_STATUS.push(
-  ['swSparkKw', 'Spark Arrow', 'A free Attack: 0 Energy, 5 damage to a random enemy, and you gain 1 Thundercloud. Created by Chain Lightning and by cards. Spark Arrows fade at the end of your turn.'],
+  ['swSparkKw', 'Spark Arrow', 'A free Attack: 0 Energy, 3 damage to a random enemy, and you gain 1 Thundercloud. Created by Chain Lightning and by cards. Spark Arrows fade at the end of your turn.'],
   ['swFadeKw', 'Fading', 'If this card is still in your hand at the end of your turn, it vanishes. It does not go to the draw or discard pile.'],
   ['swCloudIcon', 'Thundercloud', 'A cloud above the Stormweaver (max 100). At the end of the turn it strikes: every Thundercloud sends one bolt for 2 damage to a random enemy. Then the cloud disperses. Bolts are hits, not Attacks.'],
   ['swRodIcon', 'Lightning Rod', 'An enemy debuff for a number of turns: Spark Arrows and Thundercloud bolts hit this enemy instead of a random one.'],
@@ -97,7 +97,7 @@ function swSpendMom(h, n){ const m = (h.status.momentum || 0) - n; if(m > 0) h.s
     return _atc.apply(this, arguments); }; }
 
 /* ---------- Spark Arrow (Token) ---------- */
-Object.assign(CARDS.sparkarrow, {dmg:5, random:true, token:true, exhaust:true, c3kw:['Fading'], art:() => SVG.card_sparkarrow,
+Object.assign(CARDS.sparkarrow, {dmg:3, random:true, token:true, exhaust:true, c3kw:['Fading'], art:() => SVG.card_sparkarrow,
   c3txt:(s, x, b, c) => { const h = swLive(), a = h ? swSparkBonus(h, null) : 0; return [`Gain 1 Thundercloud. Fading.${a > 0 ? ` <b class="up">Now: +${a} damage</b>` : ''}`]; }});
 delete CARDS.sparkarrow.mark;
 if(CARDS.giftgale) delete CARDS.giftgale.mark;                           // Spark Arrow setzt keine Mark mehr: das Gift der Stormweaver-Gabe auch nicht
