@@ -7,6 +7,7 @@ Stand: 04.12.2026, nur Entwurf, nichts am Spiel geändert. Quelle der VORHER-Wer
 **Leitidee (Regel 17b):** Jeder Elite/Boss hat genau **ein** Gimmick, das (1) als eigenes Statussymbol mit Zahl sichtbar ist, (2) eine klare Gegenspiel-Möglichkeit hat, die jede Klasse irgendwie bedienen kann, und (3) sich von den anderen Elites des Bioms abhebt. Alle Gimmick-Status sind **Unremovable** (`LOCKED_BUFFS`, Tooltip-Zusatz „Unremovable“), außer ausdrücklich anders markiert.
 
 ## Entscheidungen Nutzer (04.12.)
+- Nachtrag 04.12. (Event-Gegner + offene Fragen): Alle Event-Gegner freigegeben wie entworfen, mit einer Änderung: **Furious Blacksmith** bekommt Grudge, aber OHNE Schadenssenkung. Hired Blades: kein Bonus-Gold. **Mirage Djinn:** Intangible, solange seine Mirages stehen, HP 112 (statt 155 ohne Phasing). **Morrgan:** jede Karte zählt voll (Token-Karten nicht halb). Thane-Bart: offen (rot laut Entwurf).
 - Alle 4 Bosse und alle 16 Elites: **freigegeben wie entworfen**, mit zwei Ergänzungen (unten eingearbeitet):
   - **Bloodbloom Queen:** ihre Pflanzen greifen IMMER den Helden mit Bloodroot an; ihre Beschwörungen bleiben erhalten.
   - **Dwarf Thane:** beschwört Tanks (Schildträger/Golems) vor sich, die die Shield Wall bilden.
