@@ -8,6 +8,7 @@ const html = fs.readFileSync(file, 'utf8').replace(/<script src="https:\/\/unpkg
 const BIO = {thornwood:'forest', bloodbloom:'forest', briarblades:'forest', bramblegolem:'forest', vampirelord:'night', lichking:'night', necromancer:'night', phantomduel:'night',
   juggernaut:'mountain', granitetitan:'mountain', dwarfthane:'mountain', runeshaman:'mountain', colossalworm:'desert', scarabqueen:'desert', cactuswarlord:'desert', miragedjinn:'desert'};
 const HEROSETS = {1:['knight'], 2:['knight', 'mage'], 3:['knight', 'mage', 'assassin'], 4:['knight', 'mage', 'assassin', 'ranger']};
+process.on('uncaughtException', e => { try { process.stderr.write('UNCAUGHT ' + String(e).slice(0, 100) + '\n'); } catch(x){} });
 const errs = [];
 const vc = new VirtualConsole();
 vc.on('error', (...a) => errs.push(a.map(x => x && x.stack ? x.stack.split('\n').slice(0,3).join(' | ') : String(x)).join(' ').slice(0, 400)));
@@ -38,13 +39,13 @@ const idle = async () => { const te = Date.now() + 1000 * idleSec; for(let i = 0
       w.eval(`S.biome = '${b}'; S.biomeIdx = 0; S.biomesSeen = ['${b}']; S.affix = BIOMES['${b}'].affixes[0]; S.eliteBag = ['${elk}']; S.room = 7; S.phase = 'map'; S.mapOpts = ['elite']; S.mapVote = {};`);
       w.eval(`enterRoom('elite')`);
       await idle();
-      steps = 0; let done = false; let lastR = -1; r.trace = [];
+      steps = 0; let done = false; let lastR = -1, nulls = 0; r.trace = [];
       while(steps < 6000){
         if(process.env.ES_TRACE && w.eval('S.round') !== lastR){ lastR = w.eval('S.round'); r.trace.push(w.eval(`JSON.stringify({r:S.round, ph:S.phase, E:(S.enemies||[]).map(e => [e.name.slice(0,10), e.dead?'x':e.hp+'/'+e.maxHp, e.block||0, e.intent && !e.intentDone ? (e.intent.name||'')+(e.intent.dmg?':'+e.intent.dmg:'')+(e.intent.hits>1?'x'+e.intent.hits:'') : '', Object.entries(Object.assign({}, e.passive, e.status)).filter(([k,v]) => v && !['summoner','lifesteal'].includes(k)).map(([k,v]) => k+(typeof v==='number'&&v>1?v:'')).join(',')]), H:heroList().map(h => h.hp+'/'+h.maxHp+(h.block?'b'+h.block:'')+' '+Object.entries(h.status).filter(([k,v])=>v&&['bloodroot','gripped','tremor','challenged','thorns'].includes(k)).map(([k,v])=>k).join(','))})`)); }
         const ph = w.eval('S.phase');
         if(ph === 'post' || ph === 'lost' || ph === 'won'){ done = true; r.result = ph === 'lost' ? 'loss' : 'win'; break; }
         if(w.eval('S.round') > maxRounds){ r.result = 'timeout'; break; }
-        const a = w.eval('JSON.stringify(botStep(0))'); if(a === 'null'){ if(!(await idle())){ r.result = 'stuck'; break; } continue; }
+        const a = w.eval('JSON.stringify(botStep(0))'); if(a === 'null'){ if(!(await idle()) || ++nulls > 400){ r.result = 'stuck'; break; } await new Promise(r2 => setTimeout(r2, 5)); continue; } nulls = 0;
         w.eval(`botApply(${a})`); steps++;
         if(!(await idle())){ r.result = 'stuck'; break; }
         w.eval('botDigest()');

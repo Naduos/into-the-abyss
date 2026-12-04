@@ -464,7 +464,7 @@ const g_egg = e => { EV(e).hatch = (EV(e).hatch || 2) - 1; e.passive.scarabEgg =
 const PH_LIFT = () => { try { heroList().forEach(h => { for(const k of ['deck', 'draw', 'hand', 'discard', 'vanished']) if(Array.isArray(h[k])) h[k] = h[k].filter(c => !(c && c.key === 'hex')); }); if(!PREVIEW) renderHand(); } catch(x){} };
 { const _ke = killEnemy;
   killEnemy = function(e){
-    if(!e || e.dead || !e.elk) return _ke.apply(this, arguments);
+    if(!e || e.dead || !(e.elk || e.summoner)) return _ke.apply(this, arguments);
     const ev = EV(e);
     try {
       if(e.elk === 'lichking' && !ev.hollow){ const ph = S.enemies.find(o => o.elk === 'phylactery' && !o.dead);
