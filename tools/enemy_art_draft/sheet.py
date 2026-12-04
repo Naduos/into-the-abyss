@@ -18,7 +18,7 @@ async def main():
           o.style.cssText='position:fixed;left:0;top:0;z-index:99999;background:#2a2633;padding:10px;display:grid;grid-template-columns:repeat(6,265px);gap:6px;font:12px sans-serif;color:#ddd';
           const keys = B.normals.concat([B.minion]);
           for(const k of keys){ const d=BIOME_ENEMIES[k]; const c=document.createElement('div'); c.style.cssText='background:#3a3546;border-radius:6px;padding:4px;text-align:center';
-            let nw=''; try{ nw = (typeof enemyArt2==='function') ? enemyArt2(d.art) : ''; }catch(e){ nw='ERR '+e.message; }
+            let nw=''; try{ nw = (typeof enemyArt2==='function') ? enemyArt2(typeof ea2Art==='function'?ea2Art(k):d.art) : ''; }catch(e){ nw='ERR '+e.message; }
             c.innerHTML = '<div>'+d.name+'</div><div style="display:flex;justify-content:center;align-items:flex-end;height:170px"><div style="opacity:1">'+SVG['b_'+k]+'</div><div>'+nw+'</div></div>';
             o.appendChild(c); }
           document.body.appendChild(o); }""", biome)

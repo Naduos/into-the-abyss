@@ -87,4 +87,22 @@ EA2_BODY.bat = Pl => { const T = tones(Pl), id = Pl.id;
     ${P('M54 76 l2.4 6.4 l2.4 -6.4Z', Pl.a2, .9)}${P('M61.2 76 l2.4 6.4 l2.4 -6.4Z', Pl.a2, .9)}${line('M53 76 Q60 79 67 76', OL, 1.6)}`;
   const feet = line('M53 101 l-2 8 M51 109 l-2 2 M51 109 l1 2.6 M67 101 l2 8 M69 109 l2 2 M69 109 l-1 2.6', OL, 2.6);
   return {svg:`${d}${shadow(60, 22)}${wing(0)}${wing(1)}${feet}${body}${ears}${face}`, f:[24, 72], b:[96, 72], h:[60, 42], fly:1}; };
+
+/* ---------- Kultist (Blood Acolyte) – menschlicher Blut-Akolyth: steht auf dem Boden, kein Flieger ----------
+   Behält Farbe und Wiedererkennung des alten roten „Geistes“: rote Kapuzenrobe mit gezacktem Saum, Gesicht im Kapuzenschatten
+   mit leuchtenden Augen und offenem Mund, Kelch in der Hand. Datensatz: art.body 'ghost' -> 'cultist' (EA2_ART_FIX). */
+EA2_BODY.cultist = Pl => { const T = tones(Pl), id = Pl.id;
+  const d = defs(lg(id + 'rb', lt(Pl.m, .2), mix(Pl.m, Pl.d, .3), true, mix(Pl.m, Pl.d, .6)) + rg(id + 'in', mix(Pl.m, '#000', .55), '#0e0608', .5, .45, .7));
+  const feet = P('M44 146 Q44 140 51 140 L54 146Z', '#2a1a1c', 1.5) + P('M76 146 Q76 140 69 140 L66 146Z', '#1a1012', 1.5);
+  const robe = `${P('M38 52 Q60 42 82 52 L90 136 L84 132 L79 142 L72 135 L66 144 L60 136 L54 144 L48 135 L41 142 L36 132 L30 136Z', `url(#${id}rb)`, 2.4)}
+    ${shade('M74 50 Q80 51 82 52 L90 136 L84 132 L79 142 Q82 92 74 50Z', Pl.d, .35)}${line('M48 70 Q46 100 44 130 M60 64 V136 M72 70 Q74 100 76 130', Pl.d, 1.3, .5)}
+    ${P('M38 96 H82 L82.6 103 H37.4Z', mix(Pl.d, '#000', .2), 1.4)}${P('M56.6 95 H63.4 V104 H56.6Z', 'url(#ea2Gold)', 1.2)}${hl('M41 62 Q39 84 38 104', .22, 1)}`;
+  const arms = limb('M40 60 Q28 68 24 82', 8.6, lt(Pl.m, .1)) + limb('M80 60 Q92 70 95 84', 8.6, mix(Pl.m, Pl.d, .35)) +
+    C(23, 85, 4.2, '#e8c8b4', 1.4) + C(95, 87, 4.2, '#d8b8a4', 1.4);
+  const hood = `${P('M34 52 Q32 8 60 7 Q88 8 86 52 Q80 60 60 61 Q40 60 34 52Z', `url(#${id}rb)`, 2.4)}${shade('M74 12 Q88 22 86 52 Q80 58 72 60 Q82 36 74 12Z', Pl.d, .35)}
+    ${P('M42 50 Q40 20 60 18 Q80 20 78 50 Q70 56 60 56 Q50 56 42 50Z', `url(#${id}in)`, 1.6)}
+    ${glowEye(51, 36, 2.8, 3.2, Pl.e)}${glowEye(69, 36, 2.8, 3.2, Pl.e)}${line('M45 29 L56 33 M75 29 L64 33', OL, 2)}
+    ${P('M55.4 45 Q55.4 41 60 41 Q64.6 41 64.6 45 Q64.4 51 60 51 Q55.6 51 55.4 45Z', '#05020a', 1)}${hl('M40 34 Q41 18 54 12', .28, 1.1)}`;
+  return {svg:`${d}${shadow(60, 30)}${feet}${robe}${arms}${hood}`, f:[22, 86], b:[96, 86], h:[60, 4]}; };
+EA2_ART_FIX.bloodacolyte = {body:'cultist'};
 })();

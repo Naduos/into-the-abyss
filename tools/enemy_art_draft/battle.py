@@ -13,7 +13,7 @@ async def main():
         await pg.goto('file:///tmp/ead/g.html'); await pg.wait_for_timeout(1200)
         if use_new:
             for f in ['common.js'] + [x for x in ['forest.js','night.js','mountain.js','desert.js'] if __import__('os').path.exists(D+x)]: await pg.add_script_tag(content=open(D+f).read())
-            await pg.evaluate("""(biome)=>{ for(const k of BIOMES[biome].normals.concat([BIOMES[biome].minion])) SVG['b_'+k]=enemyArt2(BIOME_ENEMIES[k].art); if(typeof EA2_BODY_FLY!=='undefined') for(const k of Object.keys(BT)) if(BIOME_ENEMIES[k]) BT[k].flyer=!!EA2_BODY_FLY[BIOME_ENEMIES[k].art.body]; }""", biome)
+            await pg.evaluate("""(biome)=>{ for(const k of BIOMES[biome].normals.concat([BIOMES[biome].minion])) SVG['b_'+k]=enemyArt2(typeof ea2Art==='function'?ea2Art(k):BIOME_ENEMIES[k].art); if(typeof EA2_BODY_FLY!=='undefined') for(const k of Object.keys(BT)) if(BIOME_ENEMIES[k]) BT[k].flyer=!!EA2_BODY_FLY[ea2Art(k).body]; }""", biome)
         party = await pg.evaluate("""()=>{ const want=['druid','deadeye','tidecaller','stormweaver','rift']; const out={};
           for(const [h,L] of Object.entries(SPECS)) for(const s of L) if(want.includes(s.id) && !out[h]) out[h]=s.id; return out; }""")
         party = dict(list(party.items())[:4]); print(party)
