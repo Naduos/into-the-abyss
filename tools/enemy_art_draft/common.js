@@ -141,7 +141,7 @@ function enemyArt2(art){
   const place = (k, at, rot, flip) => `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot})${flip ? ' scale(-1 1)' : ''}">${WP(k)(art.orb || art.glow)}</g>`;
   let back = '', front = '';
   if(!B.noHands){
-    if(w && TWIN[w]){ back += place(w, B.b, 20); front += place(w, B.f, -24); }
+    if(w && TWIN[w]){ back += place(w, B.b, 24, true); front += place(w, B.f, -24); }   // rechte Waffe = gespiegelte linke
     else if(w && o){ back += place(w, B.b, 18); front += place(o, [B.f[0] + 4, B.f[1] - 4], 0); }
     else if(w){ front += place(w, B.f, w === 'bow' || w === 'crossbow' ? 0 : -18); }
     else if(o){ front += place(o, [B.f[0] + 4, B.f[1] - 4], 0); }
