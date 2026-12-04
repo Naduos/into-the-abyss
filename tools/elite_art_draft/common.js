@@ -38,6 +38,8 @@ const EBA = (() => {
   const svg = (w, h, body, vb) => `<svg width="${w}" height="${h}" viewBox="${vb || `0 0 ${w} ${h}`}" overflow="visible">${body}</svg>`;
   /* eindeutiger Präfix für Verläufe je Zustand (mehrere Figuren gleichzeitig im DOM) */
   const uid = (name, st) => 'eb' + name + Object.entries(st || {}).map(([k, v]) => String(k)[0] + String(v)).join('').replace(/[^a-zA-Z0-9]/g, '');
-  return {OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid};
+  /* unsichtbarer Ankerpunkt für Laufzeit-Verbindungslinien (links.js) */
+  const anc = (k, x, y) => `<circle class="ebaAnc" data-k="${k}" cx="${n(x)}" cy="${n(y)}" r=".6" fill="none"/>`;
+  return {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid};
 })();
 function ebaInstall(){ for(const [name, key] of Object.entries(EBA_KEYS)) if(EBA_ART[name]) SVG[key] = EBA_ART[name](); }

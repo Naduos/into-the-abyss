@@ -3,7 +3,7 @@
    Hier neu: Raised Bones (Necromancer), Shadow Imp (Malgrath), Sun-Roller (Khepri Phase 2, st.sunless), Royal Scarab (aus den Eiern der Queen).
    Schildträger (Thane), Phylactery (Lich), Scarab Egg (Queen), Vine Seed (Twins) und Mirage (Djinn) liegen bei ihrem Elite. */
 (() => {
-const {OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
+const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 
 /* ---------------- Raised Bones ---------------- */
 EBA_ART.bones = (st = {}) => { const id = uid('rb', st), BN = '#ece4cc', GR = '#7cff4a';
@@ -19,7 +19,7 @@ EBA_ART.bones = (st = {}) => { const id = uid('rb', st), BN = '#ece4cc', GR = '#
     + P('M56 49 L58 52 L60 49Z', '#14100a', .8) + `<path d="M50 56 L66 56 M53 54 v4 M57 54 v4 M61 54 v4" stroke="${OL}" stroke-width="1"/>` + hl('M46 30 Q50 26 56 25', .3);
   const sword = `<g transform="translate(34 92) rotate(-30)">${P('M-2.4 0 L-2.4 -46 L0 -52 L2.4 -46 L2.4 0Z', `url(#${id}rs)`, 1.6)}${line('M-1 -8 l2 -4 M0 -24 l2 -3', '#5a3a20', 1)}${P('M-8 0 L8 0 L7 4 L-7 4Z', '#6a4a2a', 1.4)}${P('M-1.6 4 L1.6 4 L1.6 14 L-1.6 14Z', '#3a2410', 1.2)}</g>`;
   const frontArm = bone('M46 64 L36 80 L34 92', 3.6) + C(34, 93, 3.4, BN, 1.2);
-  return svg(116, 156, d + shadow(58, 150, 30, 4) + backArm + shieldS + legs + pelvis + spine + skull + frontArm + sword);
+  return svg(116, 156, d + shadow(58, 150, 30, 4) + backArm + shieldS + legs + pelvis + spine + skull + frontArm + sword + anc('bone', 57, 78));
 };
 EBA_KEYS.bones = 'bones';
 EBA_STATES.bones = [['Raised Bones', {}]];

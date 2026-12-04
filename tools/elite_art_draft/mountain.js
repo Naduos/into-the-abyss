@@ -5,7 +5,7 @@
    Shieldbearer: Tank-Diener des Thane (bildet die Shield Wall), großer Turmschild mit derselben Rune.
    Storm Rune-Shaman: st.runes 0–4 (Runensteine kreisen um den Stab, leuchtend = geladen). */
 (() => {
-const {OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
+const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 
 /* ---------------- Iron Juggernaut ---------------- */
 EBA_ART.juggernaut = (st = {}) => { const id = uid('ij', st), vent = st.vent, p = vent ? 0 : (st.p || 0), hot = p >= 3;
@@ -90,7 +90,7 @@ EBA_ART.dwarfthane = (st = {}) => { const id = uid('dt', st), wall = st.wall;
     + [[22, 106], [52, 102], [22, 176], [52, 174]].map(([x, y]) => C(x, y, 2.2, '#c8a040', 1)).join('') + P('M26 128 L50 126 L50 152 L26 154Z', `url(#${id}gd)`, 1.8) + rune(38, 140, 1, wall, id)
     + hl('M18 104 L18 176', .2);
   const frontArm = limb('M54 116 Q44 130 46 140', 10, `url(#${id}cl)`);
-  return svg(170, 216, d + shadow(84, 208, 64, 6) + hammer + backArm + D.legs + D.body + horn + D.head + crown + frontArm + shield);
+  return svg(170, 216, d + shadow(84, 208, 64, 6) + hammer + backArm + D.legs + D.body + horn + D.head + crown + frontArm + shield + anc('rune', 38, 140));
 };
 EBA_KEYS.dwarfthane = 'b_dwarfthane';
 EBA_STATES.dwarfthane = [['Shield Wall aus', {}], ['Shield Wall aktiv', {wall:1}]];
@@ -103,8 +103,9 @@ EBA_ART.shieldbearer = (st = {}) => { const id = uid('sb', st), wall = st.wall =
   const sh = P('M6 70 L66 64 L70 200 Q38 210 6 200Z', `url(#${id}sh)`, 3) + P('M14 78 L60 74 L62 192 Q38 200 14 192Z', '#5a5e6a', 1.6) + line('M14 104 L60 100 M14 140 L62 138 M14 172 L62 170', '#2a2e38', 1.4, .8)
     + [[16, 82], [58, 78], [16, 188], [58, 186]].map(([x, y]) => C(x, y, 2.6, '#c8a040', 1.2)).join('') + rune(38, 122, 1.2, wall, id)
     + hl('M10 80 L10 190', .2);
-  const link = '';   // Runenlinie zum Thane: Laufzeit-Linie (links.js)
-  return svg(150, 216, d + shadow(70, 208, 60, 6) + link + D.legs + D.body + D.head + sh);
+  /* Runen-Plakette auf der Schulter (Rückseite, zum Thane hin): Ankerpunkt der Runenlinie */
+  const badge = P('M106 112 L124 110 L126 130 L108 132Z', `url(#${id}sh)`, 2) + rune(116, 121, .55, wall, id);
+  return svg(150, 216, d + shadow(70, 208, 60, 6) + D.legs + D.body + D.head + badge + sh + anc('rune', 116, 121));
 };
 EBA_KEYS.shieldbearer = null;
 EBA_STATES.shieldbearer = [['Schildträger (neu)', {}]];

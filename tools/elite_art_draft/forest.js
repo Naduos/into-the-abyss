@@ -4,7 +4,7 @@
    Briarblade/Thornblade: Ranke am Handgelenk (Entwined), st.seed N = Vine Seed (Dornenkapsel mit N Blättern).
    Bramble Golem: st.grip = hält Rankenkokon, st.broken = Ranke gerissen. */
 (() => {
-const {OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
+const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 
 /* ---------------- Elder Thornwood ---------------- */
 EBA_ART.thornwood = (st = {}) => { const id = uid('tw', st), R = st.rings == null ? 1 : st.rings;
@@ -56,7 +56,7 @@ EBA_ART.bloodbloom = (st = {}) => { const id = uid('bq', st), on = st.root;
   const crown = [-18, -9, 0, 9, 18].map((x, i) => limb(`M${92 + x * .5} 76 L${92 + x} ${54 - (i % 2 ? 0 : 6)}`, 2.2, '#e8b830') + C(92 + x, 52 - (i % 2 ? 0 : 6), 4, `url(#${id}gd)`, 1.6)).join('');
   const scepter = limb('M26 200 L30 66', 3.6, `url(#${id}gd)`) + C(30, 58, 9, RD, 2) + [0, 72, 144, 216, 288].map(a => `<ellipse cx="30" cy="50" rx="3" ry="6" transform="rotate(${a} 30 58)" fill="${RL}" stroke="${OL}" stroke-width="1"/>`).join('') + C(30, 58, 4, `url(#${id}gd)`, 1.2);
   const arm = limb('M88 140 Q56 150 32 140', 4.6, `url(#${id}st)`) + E(31, 140, 5, 5, '#4a9a3a', 1.6);
-  return svg(180, 226, d + shadow(92, 216, 60, 6) + roots + stem + leaves + petals + crown + face + scepter + arm);
+  return svg(180, 226, d + shadow(92, 216, 60, 6) + roots + stem + leaves + petals + crown + face + scepter + arm + anc('root', on ? 6 : 40, 214));
 };
 EBA_KEYS.bloodbloom = 'b_bloodbloom';
 EBA_STATES.bloodbloom = [['Normal', {}], ['Bloodroot', {root:1}]];
@@ -85,7 +85,7 @@ const twin = (name, pal) => (st = {}) => { const id = uid(name, st), {m, dk2, lt
   const arms = pal.twin
     ? limb('M66 86 Q48 96 46 112', 5, `url(#${id}v)`) + sword(46, 112, -30) + limb('M88 88 Q106 98 104 112', 5, `url(#${id}v)`) + sword(104, 112, 24)
     : limb('M88 88 Q110 92 108 116', 5, `url(#${id}v)`) + limb('M66 86 Q48 96 46 112', 5, `url(#${id}v)`) + sword(46, 112, -24, 62);
-  return svg(150, 186, d + shadow(76, 180, 34, 5) + body + feet + cape + head + tether + arms + E(46, 112, 4.5, 4.5, m, 1.6) + E(104, 112, 4.5, 4.5, m, 1.6));
+  return svg(150, 186, d + shadow(76, 180, 34, 5) + body + feet + cape + head + tether + arms + E(46, 112, 4.5, 4.5, m, 1.6) + E(104, 112, 4.5, 4.5, m, 1.6) + anc('vine', side < 0 ? 46 : 104, 112));
 };
 EBA_ART.briarblade = twin('bb', {m:'#4c9a3a', dk2:'#20501e', lt2:'#8ad05a', acc:'#3a7a5a', eye:'#e8302a', side:1});
 EBA_ART.thornblade = twin('tb', {m:'#8a4a2a', dk2:'#4a200e', lt2:'#c0784a', acc:'#7a2a2a', eye:'#ffcc2a', side:-1, twin:1});
