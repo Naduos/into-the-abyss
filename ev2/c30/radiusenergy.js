@@ -10,8 +10,8 @@ function c3RadiusChan(c, keepFoil){                                      // {e, 
   const R = {e:false, d:false};
   try {
     c = {...c, gems:[]}; if(!keepFoil) c.foil = false;
-    const dd = CARDS[c.key]; if(!dd || dd.type === 'attack') return R;
-    for(const up of (dd.up ? [!!c.upgraded, !c.upgraded] : [false])){
+    const dd = CARDS[c.key]; if(!dd || dd.type === 'attack' || dd.type === 'buff') return R;     // Powers wirken ueber Status, nicht ueber Sofort-Energie/Draw
+    for(const up of [!!c.upgraded && !!dd.up]){
       const s = stats({...c, upgraded:up});
       if(s.dmg || s.dmgMin || s.dmgMax || s.blockStrike) return {e:false, d:false};
       const sen = c3RadiusPlain(c, up).split(/(?<=[.!])\s+/).map(x => x.trim()).filter(x => x && !/\bALL (heroes|allies)\b/.test(x) && !C3_RNRG_SKIP.test(x));
@@ -27,31 +27,35 @@ c3RadiusWhy = function(c){ const r = c3RadiusWhyBase.apply(this, arguments); ret
     const r = _cs.apply(this, arguments);
     if(r && c && g && !g.rune && g.type === 'radius' && /^(Nothing to spread|This buff only works for you|No effect on this card|Attacks, heals, Block or buffs only|Class-specific buff|Already .*)$/.test(r) && c3RadiusEnergyOK(c)) return '';
     return r; }; }
-try { GEM_TYPES.radius.fx = t => `Hits +${t-2} more enem${t>3?'ies':'y'} (heals, Block, buffs, Energy, draws: +${t-2} more hero${t>3?'es':''}; Energy to the lowest Energy, cards to the fewest cards in hand)`; } catch(e){}
+try { GEM_TYPES.radius.fx = t => `Hits +${t-2} more enem${t>3?'ies':'y'} (heals, Block, buffs: +${t-2} more hero${t>3?'es':''}). On Energy and draw cards, ${t-2} more hero${t>3?'es':''} also gain the card's Energy and cards: Energy goes to the lowest Energy first, cards to the fewest cards in hand first`; } catch(e){}
 /* Draw zaehlen */
 let C3_DRAWLOG = null;
 { const _dc = drawCards; drawCards = function(h, n){ if(C3_DRAWLOG && h && !h.noDraw && n > 0) C3_DRAWLOG.set(h, Math.max(C3_DRAWLOG.get(h) || 0, 0) + n); return _dc.apply(this, arguments); }; }
-/* Kartentext: Radius-Satz nach der Energie-/Draw-Zeile */
+/* Kartentext: kurzer Radius-Satz direkt hinter der letzten Energie-/Draw-Zeile (auch hinter einer bedingten); Regel steht im Gem-Tooltip */
+function c3RnrgCndRanges(h){                                             // Bereiche der <span class="cnd">…</span> (verschachtelt)
+  const R = [], re = /<span\b[^>]*>|<\/span>/g, st = []; let m;
+  while((m = re.exec(h))){ if(m[0][1] === '/'){ const o = st.pop(); if(o && o.cnd) R.push([o.i, m.index + m[0].length]); } else st.push({i:m.index, cnd:/class="cnd"/.test(m[0])}); }
+  return R;
+}
 { const _cd = cardDesc; cardDesc = function(c){
     let h = _cd.apply(this, arguments);
     try { if(c && c.gems && c.gems.some(g => g.type === 'radius' && !g.rune)){
       const ch = c3RadiusChan(c, true), s = stats(c), n = s.extra || 0;
-      if((ch.e || ch.d) && n > 0 && !/<b class="up">[^<]*also (gain|draw)/.test(h)){
-        const plain = c3RadiusPlain(c, !!c.upgraded);
-        const eu = /\bGain \d+ Energy\b/i.test(plain) && s.energy > 0, du = /\bDraw \d+ cards?\b/.test(plain) && s.draw > 0;
-        const P = [];
-        if(ch.e) P.push(`gain${n > 1 ? '' : 's'} ${eu ? s.energy + ' ' : 'the '}Energy`);
-        if(ch.d) P.push(`draw${n > 1 ? '' : 's'} ${du ? s.draw + ' card' + (s.draw > 1 ? 's' : '') : 'the cards'}`);
-        const line = `<b class="up">${n} more hero${n > 1 ? 'es' : ''} also ${P.join(' and ')}.</b>`;
+      if((ch.e || ch.d) && n > 0 && !/also gets? this/.test(h)){
+        const line = `<b class="up">${n} more hero${n > 1 ? 'es' : ''} also get${n > 1 ? '' : 's'} this.</b>`;
         const GEN = /<b class="up">\d+ more heroe?s? also gets? its <span class="kwy">Block<\/span> and buffs\.<\/b>/;
         let base = null; try { base = c3RadiusWhyBase({...c, gems:[]}); } catch(e){}
-        if(base) h = h.replace(GEN, '');                                  // sonst waere der Satz falsch (nur Energie/Draw wird verteilt)
-        else if(GEN.test(h)) h = h.replace(GEN, '');
-        const A = /(Gain <b>\d+<\/b> Energy\.|Draw <b>\d+<\/b> cards?\.)(?![^]*(Gain <b>\d+<\/b> Energy\.|Draw <b>\d+<\/b> cards?\.))/;
-        if(A.test(h)) h = h.replace(A, m => m + ' ' + line);
-        else { const k = h.search(/<span class="cnd">[^]*?(Energy|draw)[^]*?<\/span>/i);
-          if(k >= 0){ const m = h.slice(k).match(/<span class="cnd">[^]*?(Energy|draw)[^]*?<\/span>/i); h = h.slice(0, k + m[0].length) + ' ' + line + h.slice(k + m[0].length); }
-          else h = h.replace(/<span class="tgt">/, line + '<span class="tgt">'); } } } } catch(e){}
+        if(base || GEN.test(h)) h = h.replace(GEN, '');                  // sonst waere der Satz falsch (nur Energie/Draw wird verteilt)
+        const cnd = c3RnrgCndRanges(h); let end = -1, m;
+        for(const re of [/\b(?:[Gg]ains?|[Gg]ives?)\b[^.]*?Energy[^.]*\./g, /\b[Dd]raws?\b[^.]*?cards?[^.]*\./g, /\b(?:also )?draw\b[^.]*\./g]){
+          while((m = re.exec(h))){ let e = m.index + m[0].length; const r = cnd.find(x => m.index >= x[0] && m.index < x[1]); if(r) e = Math.max(e, r[1]); if(e > end) end = e; } }
+        if(end > 0) h = h.slice(0, end) + ' ' + line + h.slice(end);
+        else h = h.replace(/<span class="tgt">/, line + '<span class="tgt">');
+        /* Der Radius-Satz soll die Karte nicht in die kleine Schrift (tinydesc) druecken: Entscheidung wie ohne Radius; sonst passt fitCardDesc die Groesse nur an, wenn es wirklich eng wird */
+        const hb = _cd.call(this, {...c, gems:c.gems.filter(g => g.type !== 'radius' || g.rune)}), TD = /^(\s*)<span class="tinydesc"([^>]*)>([^]*)<\/span>(\s*)$/;
+        const tb = hb.match(TD), tn = h.match(TD);
+        if(!tb && tn) h = tn[1] + tn[3] + tn[4];
+        else if(tb && tn && tb[2] !== tn[2]) h = tn[1] + '<span class="tinydesc"' + tb[2] + '>' + tn[3] + '</span>' + tn[4]; } } } catch(e){}
     return h.replace(/<br>\s*(<b class="up">)/, '$1'); }; }
 /* Wirkung */
 { const _pci = playCardInner; playCardInner = async function(h, i, target){
