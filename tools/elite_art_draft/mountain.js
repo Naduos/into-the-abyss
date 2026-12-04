@@ -62,15 +62,12 @@ EBA_KEYS.granitetitan = 'b_granitetitan';
 EBA_STATES.granitetitan = [['4 Plates', {plates:4}], ['3', {plates:3}], ['2', {plates:2}], ['1', {plates:1}], ['0 (Crumbling)', {plates:0}]];
 
 /* ---------------- Zwerge (Thane, Schildträger, Schamane) ---------------- */
-const dwarf = (id, pal, o = {}) => { const {m, md, ml, beard, beardD, skin, helm, helmD} = pal;
+const dwarf = (id, pal, o = {}) => { const {m, md, ml, beard, beardD, skin} = pal;
   const legs = P('M58 176 L56 204 L80 204 L80 178Z', `url(#${id}cl2)`, 2.2) + P('M90 178 L90 204 L114 204 L112 176Z', `url(#${id}cl)`, 2.2) + P('M50 202 L82 202 L82 210 L48 210Z', '#2a1a10', 1.8) + P('M88 202 L120 202 L122 210 L88 210Z', '#2a1a10', 1.8);
   const body = P('M48 108 Q84 92 122 108 L128 170 Q86 186 42 170Z', `url(#${id}cl)`, 2.6) + shade('M108 102 L122 108 L128 170 Q118 176 110 176 Q118 140 108 102Z', md, .5)
     + P('M44 150 L126 150 L127 162 L43 162Z', '#4a2a14', 1.8) + P('M78 148 L92 148 L92 164 L78 164Z', `url(#${id}gd)`, 1.6) + hl('M52 116 Q48 140 50 160', .18);
-  const head = E(85, 78, 24, 22, skin, 2.4) + P(`M58 70 Q60 40 85 36 Q110 40 112 70 L112 74 L58 74Z`, `url(#${id}hm)`, 2.6) + P('M56 70 L114 70 L114 78 L56 78Z', `url(#${id}hm2)`, 2)
-    + (o.horns ? P('M58 62 Q40 56 36 36 Q48 48 62 52Z', '#f0e6cc', 2) + P('M112 62 Q130 56 134 36 Q122 48 108 52Z', '#f0e6cc', 2) : '')
-    + eye(76, 86, 3.8, pal.eyeC || '#3a7ad8') + eye(94, 86, 3.8, pal.eyeC || '#3a7ad8') + E(85, 94, 5, 4.4, mix(skin, '#c84a3a', .35), 1.6)
-    + P('M58 92 Q58 120 70 136 Q78 146 85 150 Q92 146 100 136 Q112 120 112 92 Q104 100 96 98 Q85 104 74 98 Q66 100 58 92Z', `url(#${id}bd)`, 2.4)
-    + line('M72 108 Q76 124 80 136 M85 106 L85 142 M98 108 Q94 124 90 136', beardD, 1.4, .8) + P('M74 100 Q85 96 96 100 Q92 104 85 103 Q78 104 74 100Z', beardD, 1.2) + hl('M66 50 Q74 42 84 40', .28);
+  /* Kopf aus DWARF_HEAD (tools/enemy_art_draft/mountain.js, wird vor den Elite-Entwürfen geladen): eigener Kopf je Zwerg (o.look) */
+  const head = typeof DWARF_HEAD !== 'undefined' ? DWARF_HEAD.draw(EBA, id, {skin, beard, beardD, ...o.look}, 85, 84, 1.38) : '';
   return {legs, body, head};
 };
 const dwarfDefs = (id, pal) => lg(id + 'cl', pal.ml, pal.m, false, pal.md) + lg(id + 'cl2', mix(pal.m, '#000', .2), mix(pal.md, '#000', .3)) + lg(id + 'hm', lt(pal.helm, .3), pal.helmD, false) + lg(id + 'hm2', pal.helm, pal.helmD)
@@ -81,8 +78,7 @@ const rune = (x, y, s, on, id) => (on ? glow(x, y, 16 * s, id + 'rg') : '') + `<
 EBA_ART.dwarfthane = (st = {}) => { const id = uid('dt', st), wall = st.wall;
   const pal = {m:'#d8a030', md:'#7a5210', ml:'#f0c860', beard:'#d8582a', beardD:'#8a2a10', skin:'#f0c8a0', helm:'#b8bcc8', helmD:'#5a5e6a', eyeC:'#3a6ad8'};
   const d = defs(dwarfDefs(id, pal) + glowG(id + 'rg', RUNE, .75) + lg(id + 'hn', '#f4ead0', '#b8a070'));
-  const D = dwarf(id, pal);
-  const crown = P('M64 44 L62 26 L72 36 L78 20 L85 34 L92 20 L98 36 L108 26 L106 44Z', `url(#${id}gd)`, 2) + C(85, 38, 3, '#e8302a', 1.2) + [[62, 26], [78, 20], [92, 20], [108, 26]].map(([x, y]) => C(x, y, 2.2, '#e8302a', 1)).join('');
+  const D = dwarf(id, pal, {look:{W:18.5, bst:'spade', sideRings:1, st:'handle', nose:'bulb', brow:'angry', helm:'crown', hc:'#b8bcc8', mouth:'grim', age:1, eye:{c:'#3a6ad8'}}});
   const hammer = `<g transform="translate(132 112) rotate(14)">${P('M-3 0 L-3 -70 L3 -70 L3 0Z', `url(#${id}wd)`, 1.8)}${P('M-20 -92 L20 -92 L20 -66 L-20 -66Z', `url(#${id}sh)`, 2.4)}${P('M-22 -92 L-16 -92 L-16 -66 L-22 -66Z', `url(#${id}gd)`, 1.6)}${P('M16 -92 L22 -92 L22 -66 L16 -66Z', `url(#${id}gd)`, 1.6)}${rune(0, -79, .7, wall, id)}</g>`;
   const backArm = limb('M118 112 Q134 116 132 112', 9, `url(#${id}cl)`) + C(132, 112, 6, pal.skin, 1.8);
   const horn = P('M110 154 Q126 156 134 170 L128 174 Q120 162 108 162Z', `url(#${id}hn)`, 1.8) + P('M130 168 L138 166 L138 178 L128 176Z', `url(#${id}gd)`, 1.4);
@@ -90,7 +86,7 @@ EBA_ART.dwarfthane = (st = {}) => { const id = uid('dt', st), wall = st.wall;
     + [[22, 106], [52, 102], [22, 176], [52, 174]].map(([x, y]) => C(x, y, 2.2, '#c8a040', 1)).join('') + P('M26 128 L50 126 L50 152 L26 154Z', `url(#${id}gd)`, 1.8) + rune(38, 140, 1, wall, id)
     + hl('M18 104 L18 176', .2);
   const frontArm = limb('M54 116 Q44 130 46 140', 10, `url(#${id}cl)`);
-  return svg(170, 216, d + shadow(84, 208, 64, 6) + hammer + backArm + D.legs + D.body + horn + D.head + crown + frontArm + shield + anc('rune', 38, 140) + anc('rune', 128, 164));
+  return svg(170, 216, d + shadow(84, 208, 64, 6) + hammer + backArm + D.legs + D.body + horn + D.head + frontArm + shield + anc('rune', 38, 140) + anc('rune', 128, 164));
 };
 EBA_KEYS.dwarfthane = 'b_dwarfthane';
 EBA_STATES.dwarfthane = [['Shield Wall aus', {}], ['Shield Wall aktiv', {wall:1}]];
@@ -99,7 +95,7 @@ EBA_STATES.dwarfthane = [['Shield Wall aus', {}], ['Shield Wall aktiv', {wall:1}
 EBA_ART.shieldbearer = (st = {}) => { const id = uid('sb', st), wall = st.wall == null ? 1 : st.wall;
   const pal = {m:'#8a6a4a', md:'#3e2a18', ml:'#b08a62', beard:'#a8784a', beardD:'#5a3a1a', skin:'#e8b890', helm:'#9aa0ac', helmD:'#4a4e5a', eyeC:'#3a6ad8'};
   const d = defs(dwarfDefs(id, pal) + glowG(id + 'rg', RUNE, .75));
-  const D = dwarf(id, pal, {horns:1});
+  const D = dwarf(id, pal, {look:{W:17.5, jaw:'square', bst:'fork', st:'walrus', nose:'button', brow:'raised', helm:'horned', hc:'#9aa0ac', mouth:'grim', eye:{c:'#5a8a3a'}}});
   const sh = P('M6 70 L66 64 L70 200 Q38 210 6 200Z', `url(#${id}sh)`, 3) + P('M14 78 L60 74 L62 192 Q38 200 14 192Z', '#5a5e6a', 1.6) + line('M14 104 L60 100 M14 140 L62 138 M14 172 L62 170', '#2a2e38', 1.4, .8)
     + [[16, 82], [58, 78], [16, 188], [58, 186]].map(([x, y]) => C(x, y, 2.6, '#c8a040', 1.2)).join('') + rune(38, 122, 1.2, wall, id)
     + hl('M10 80 L10 190', .2);
@@ -113,7 +109,7 @@ EBA_STATES.shieldbearer = [['Schildträger (neu)', {}]];
 EBA_ART.runeshaman = (st = {}) => { const id = uid('rs', st), R = st.runes || 0;
   const pal = {m:'#2a5ab0', md:'#122a5a', ml:'#4a86d8', beard:'#f0f0f4', beardD:'#9aa0b0', skin:'#f0c8a0', helm:'#b8bcc8', helmD:'#5a5e6a', eyeC:'#5ac8ff'};
   const d = defs(dwarfDefs(id, pal) + glowG(id + 'rg', RUNE, .7) + glowG(id + 'og', '#7ad8ff', .85) + rg(id + 'orb', '#ffffff', '#3aa8ff', .4, .35, .8) + lg(id + 'rs', '#9aa0ac', '#4a4e5a'));
-  const D = dwarf(id, pal, {horns:1});
+  const D = dwarf(id, pal, {look:{W:17, jaw:'long', bst:'long', st:'droop', nose:'hook', brow:'old', helm:'fur', hc:'#b08a5c', mouth:'none', age:2, eye:{glow:1, c:'#5ac8ff'}}});
   const sx = 34, sy = 46;
   const staff = limb(`M40 206 L${sx} ${sy + 8}`, 4, `url(#${id}wd)`) + glow(sx, sy, 20 + R * 4, id + 'og') + C(sx, sy, 11, `url(#${id}orb)`, 2.2) + P(`M${sx - 9} ${sy + 8} L${sx} ${sy + 12} L${sx + 9} ${sy + 8} L${sx + 6} ${sy + 16} L${sx - 6} ${sy + 16}Z`, `url(#${id}gd)`, 1.6) + C(sx - 3, sy - 4, 2.2, '#fff', 0, ' opacity=".7"')
     + (R >= 4 ? `<path d="M${sx} ${sy - 12} L${sx - 4} ${sy - 22} L${sx + 2} ${sy - 24} L${sx - 2} ${sy - 34}" stroke="#e8fcff" stroke-width="2" fill="none"/>` : '');
