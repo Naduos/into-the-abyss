@@ -57,7 +57,7 @@ EBA_STATES.sunroller = [['Sun-Roller', {}], ['Sunless', {sunless:1}]];
 
 /* ---------------- Royal Scarab (aus den Eiern der Scarab Queen) ---------------- */
 EBA_ART.royalscarab = (st = {}) => { const id = uid('rsc', st), TQ = '#3ad0c0';
-  const d = defs(lg(id + 's', '#b07ae0', '#7a3ab8', true, '#341258') + lg(id + 'gd', '#ffe58a', '#c8901e') + lg(id + 'lg', '#5a2a8a', '#1e0a34') + glowG(id + 'tg', TQ, .7));
+  const d = defs(lg(id + 's', '#7ae8dc', '#2fc4b8', true, '#126a6e') + lg(id + 'gd', '#ffe58a', '#c8901e') + lg(id + 'lg', '#2a3a78', '#0c1438') + glowG(id + 'tg', TQ, .7));
   const legC = `url(#${id}lg)`, leg = dd => limb(dd, 4.4, legC);
   const legs = leg('M50 78 Q40 88 34 100') + leg('M70 82 L70 102') + leg('M88 78 Q98 88 104 100');
   const shell = P('M36 70 Q38 40 70 36 Q100 40 104 70 Q100 90 70 92 Q40 90 36 70Z', `url(#${id}s)`, 2.4) + `<path d="M70 36 L70 92" stroke="${OL}" stroke-width="1.8"/>` + line('M42 76 Q70 86 100 76', '#e8c050', 1.6, .9) + line('M48 56 Q58 50 66 54 M74 54 Q84 50 94 58', TQ, 1.4, .8) + hl('M46 54 Q54 44 66 41', .22);
