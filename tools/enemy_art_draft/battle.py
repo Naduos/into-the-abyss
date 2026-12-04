@@ -11,7 +11,7 @@ async def main():
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('file:///tmp/ead/g.html'); await pg.wait_for_timeout(1200)
         if use_new:
-            for f in ['common.js', biome+'.js']: await pg.add_script_tag(content=open(D+f).read())
+            for f in ['common.js'] + [x for x in ['forest.js','night.js','mountain.js','desert.js'] if __import__('os').path.exists(D+x)]: await pg.add_script_tag(content=open(D+f).read())
             await pg.evaluate("""(biome)=>{ for(const k of BIOMES[biome].normals.concat([BIOMES[biome].minion])) SVG['b_'+k]=enemyArt2(BIOME_ENEMIES[k].art); }""", biome)
         party = await pg.evaluate("""()=>{ const want=['druid','deadeye','tidecaller','stormweaver','rift']; const out={};
           for(const [h,L] of Object.entries(SPECS)) for(const s of L) if(want.includes(s.id) && !out[h]) out[h]=s.id; return out; }""")

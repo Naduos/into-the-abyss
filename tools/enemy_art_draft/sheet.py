@@ -11,7 +11,7 @@ async def main():
         await pg.route('**/unpkg.com/**', lambda r: r.abort())
         errs=[]; pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.goto('file:///tmp/ead/g.html'); await pg.wait_for_timeout(1200)
-        for f in ['common.js', biome+'.js']:
+        for f in ['common.js'] + [x for x in ['forest.js','night.js','mountain.js','desert.js'] if __import__('os').path.exists(D+x)]:
             try: await pg.add_script_tag(content=open(D+f).read())
             except Exception as e: errs.append(f+': '+str(e))
         await pg.evaluate("""(biome)=>{ const B=BIOMES[biome]; const o=document.createElement('div'); o.id='sh';
