@@ -16,7 +16,7 @@ const ST = (k, label, body, tip, o = {}) => { SVG['ef_' + k] = ico(body); STATUS
 ST('thief', 'Thief', `<rect x="4" y="6" width="26" height="13" rx="3" fill="#8a8a98" stroke="#2a2a32" stroke-width="3"/><path d="M26 19 L34 40" stroke="#6a3a18" stroke-width="6" stroke-linecap="round"/><path d="M26 19 L34 40" stroke="#c8884a" stroke-width="2.4" stroke-linecap="round"/><path d="M10 10 H22" stroke="#d8d8e8" stroke-width="2" stroke-linecap="round"/><circle cx="9" cy="38" r="3.4" fill="#ff8a3a" stroke="#4a1a04" stroke-width="1.6"/><path d="M9 26 V33" stroke="#ff8a3a" stroke-width="4.4" stroke-linecap="round"/>`,
   () => `Thief: the Furious Blacksmith wants his hammer back. His single-target attacks hit the hero (Taunt still goes first). Unremovable.`, {flag:true});
 ST('hunger', 'Hunger', `<path d="M4 34 L8 10 L14 22 L20 6 L26 22 L32 10 L36 34Z" fill="#e8b84a" stroke="#3a1a0a" stroke-width="3" stroke-linejoin="round"/><path d="M8 34 H32" stroke="#3a1a0a" stroke-width="3"/><path d="M10 34 V40 M15 34 V41 M20 34 V40 M25 34 V41 M30 34 V40" stroke="#f0e8d8" stroke-width="3" stroke-linecap="round"/>`,
-  n => `Hunger ${n}: attacks deal +${4 * (+n || 0)} damage. Taking 15% of its max HP in damage within a round lowers Hunger by 2. Hunger grows by 1 every turn.`);
+  n => `Hunger ${n}: attacks deal +${4 * (+n || 0)} damage. Taking 25% of its max HP in damage within a round lowers Hunger by 2. Hunger grows by 1 every turn.`);
 ST('storedLight', 'Stored Light', `<path d="M20 4 L36 34 H4Z" fill="#a8d8ff" stroke="#2a3a6a" stroke-width="3" stroke-linejoin="round"/><path d="M20 4 L20 34 M12 20 L28 20" stroke="#fff" stroke-width="1.8" opacity=".75"/><path d="M2 40 H38" stroke="#ff9ad8" stroke-width="3" stroke-linecap="round"/><path d="M8 44 H32" stroke="#ffe86a" stroke-width="2.4" stroke-linecap="round"/>`,
   n => `Stored Light ${n}: every Area hit against the Crystal Giant stores 2 Light. Refract adds ${n} damage, then the Light is spent.`);
 ST('thickHide', 'Thick Hide', `<path d="M6 8 Q20 2 34 8 Q38 24 30 34 Q24 42 20 44 Q16 42 10 34 Q2 24 6 8Z" fill="#4a9a8a" stroke="#0a2a24" stroke-width="3"/><path d="M12 14 Q20 10 28 14 M10 22 Q20 18 30 22 M14 30 Q20 27 26 30" stroke="#8ae8d0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 36 L12 40 M26 36 L28 40" stroke="#3a7a2a" stroke-width="3" stroke-linecap="round"/>`,
@@ -34,7 +34,7 @@ ST('wellPaid', 'Well Paid', `<path d="M14 12 Q20 4 26 12 L32 36 Q32 44 20 44 Q8 
 ST('desperate', 'Desperate', `<path d="M20 3 L25 15 L38 14 L28 24 L33 38 L20 30 L7 38 L12 24 L2 14 L15 15Z" fill="#e84a2a" stroke="#3a0a04" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="22" r="4" fill="#ffd86a"/>`,
   () => `Desperate: the purse is dropped, it fights on with +2 Strength.`, {flag:true});
 ST('quarry', 'Quarry', `<circle cx="20" cy="23" r="15" fill="none" stroke="#c8a050" stroke-width="3.4"/><path d="M20 2 V14 M20 32 V44 M2 23 H12 M28 23 H38" stroke="#c8a050" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="23" r="3.4" fill="#d83a2a" stroke="#3a0a04" stroke-width="1.4"/><circle cx="20" cy="23" r="15" fill="none" stroke="#2a1a08" stroke-width="1" opacity=".6"/>`,
-  n => `Quarry ${n}: the poachers target the hero with their single-target attacks (Taunt still goes first) and deal 3 more damage. ${n} turn${n > 1 ? 's' : ''} left. Cleansable.`);
+  n => `Quarry ${n}: the poachers target the hero with their single-target attacks (Taunt still goes first) and deal 2 more damage. ${n} turn${n > 1 ? 's' : ''} left. Cleansable.`);
 const HERO_KEYS = ['thief', 'prey', 'quarry'];
 for(const k of HERO_KEYS) DEBUFF_SET.add(k);
 HERO_DEBUFF_KEYS.push('prey', 'quarry');
@@ -63,7 +63,7 @@ DBF_FX.quarry = (u, c, d) => { FXI(u, `<circle cx="0" cy="0" r="15" fill="none" 
 const mod = (moves, o) => moves.map(m => o[m.name] ? {...m, ...o[m.name]} : m);
 { // Schmied: Hammer Blow wird Einzelangriff (zielt auf den Thief), Werte bleiben (Nutzer: keine Schadenssenkung)
   SMITH.ai = e => e.turn === 1 ? {strength:3, block:8, name:'Stoke the Forge'}
-       : e.turn % 3 === 2 ? {atk:'normal', dmg:13, strength:2, name:'Hammer Blow'}
+       : e.turn % 3 === 2 ? {atk:'splash', dmg:24, strength:2, name:'Hammer Blow'}
        : e.turn % 3 === 0 ? {dmg:5, burn:3, strength:2, name:'Molten Spray'}
        : {block:12, strength:2, name:'Temper'};
   SMITH.desc = 'He caught you at his anvil. The hero who upgraded the most is the Thief: his hammer blows go there. Heats up more every round (+2 Strength, stacking).'; }
@@ -72,10 +72,10 @@ EV_DEMON.desc = 'You refused his bargain. He only strikes the front, and he is a
 EV_DEMON.ai = e => ({atk:'front', dmg:11, efx:'hunger', name:['Claw', 'Rend', 'Crush', 'Devour', 'Unmake'][Math.min(4, e.turn - 1)]});
 EV_CRYSTAL_GIANT.passive = {armor:3, storedLight:'0'};
 EV_CRYSTAL_GIANT.desc = 'Half-buried and very much awake. Armor 3. Every Area hit against it stores Light, and Refract spends it.';
-EV_CRYSTAL_GIANT.ai = e => e.turn % 2 ? {atk:'front', dmg:9, name:'Crystal Fist'} : {atk:'splash', dmg:5, efx:'refract', name:'Refract'};
+EV_CRYSTAL_GIANT.ai = e => e.turn % 2 ? {atk:'front', dmg:10, name:'Crystal Fist'} : {atk:'splash', dmg:6, efx:'refract', name:'Refract'};
 EV_SPIRIT_BEAR.passive = {thickHide:1};
 EV_SPIRIT_BEAR.desc = "One of Morrgan's shapes, roaming without him. Its fur shield never fades, and Maul spends all of it.";
-EV_SPIRIT_BEAR.ai = e => e.turn % 3 === 1 ? {atk:'front', dmg:10, name:'Crushing Paw'} : e.turn % 3 === 2 ? {block:14, taunt:1, name:'Stand Your Ground'} : {atk:'front', dmg:8, efx:'maul', name:'Maul'};
+EV_SPIRIT_BEAR.ai = e => e.turn % 3 === 1 ? {atk:'front', dmg:12, name:'Crushing Paw'} : e.turn % 3 === 2 ? {block:14, taunt:1, name:'Stand Your Ground'} : {atk:'front', dmg:10, efx:'maul', name:'Maul'};
 MINIONS.imp.efCandle = true;
 
 /* ---------- Erzeugung: Event-Kaempfe markieren und anpassen ---------- */
@@ -164,7 +164,7 @@ const preyAhead = e => { let n = 0; for(const o of S.enemies){ if(o === e) break
       else if(e.efk === 'crystal' && it.efx === 'refract') v += (EF(e).light | 0);
       else if(e.efk === 'bear' && it.efx === 'maul') v += Math.floor((e.block || 0) / 2);
       else if(e.efk === 'wolf'){ const t = atkTargets(e, it)[0]; if(t && t[0].status && t[0].status.prey){ const n = (S.efPreyN | 0) + preyAhead(e); v += 2 * Math.min(2, n); } }
-      else if(e.efk === 'poach' && atkOf(it) !== 'aoe'){ const t = atkTargets(e, it)[0]; if(t && t[0].status && t[0].status.quarry) v += 3; }
+      else if(e.efk === 'poach' && atkOf(it) !== 'aoe'){ const t = atkTargets(e, it)[0]; if(t && t[0].status && t[0].status.quarry) v += 2; }
     } catch(x){}
     return v; }; }
 
@@ -173,7 +173,7 @@ const purseCheck = t => { if(!t.efpurse || t.dead || !(t.hp > 0) || t.hp > Math.
   t.efpurse = false; delete t.passive.wellPaid; t.passive.desperate = 1; applyStatus(t, 'strength', 2);
   fx(t, ['#ffd86a', '#c8a040', '#fff3a0'], 12, {dist:54, sz:5, shape:'glint', grav:60, dur:620}); if(!PREVIEW) updateUnit(t); };
 const hungerHit = (t, lost) => { const ev = EF(t); if(ev.hrk !== S.round){ ev.hrk = S.round; ev.hr = 0; ev.dropped = false; }
-  ev.hr += lost; if(!ev.dropped && ev.hr >= Math.max(1, Math.ceil(t.maxHp * .15))){ ev.dropped = true; if(ev.hunger > 0){ ev.hunger = Math.max(0, ev.hunger - 2); syncE(t); if(!PREVIEW){ updateUnit(t); fx(t, ['#8a3aca', '#e8b84a'], 8, {dist:40, sz:4, shape:'shard', dur:480}); } } } };
+  ev.hr += lost; if(!ev.dropped && ev.hr >= Math.max(1, Math.ceil(t.maxHp * .25))){ ev.dropped = true; if(ev.hunger > 0){ ev.hunger = Math.max(0, ev.hunger - 2); syncE(t); if(!PREVIEW){ updateUnit(t); fx(t, ['#8a3aca', '#e8b84a'], 8, {dist:40, sz:4, shape:'shard', dur:480}); } } } };
 const afterLoss = (t, lost) => { if(lost > 0){ if(t.efk === 'demon') hungerHit(t, lost); } purseCheck(t); };
 { const _dd = dealDamage;
   dealDamage = function(t, amount){
@@ -272,6 +272,20 @@ const setMark = (h, k, n) => { if(!h) return; delete h.status[k]; applyStatus(h,
         if(c && canUpgrade(c)){ ev.efUp = ev.efUp || {}; ev.efUp[h.id] = (ev.efUp[h.id] | 0) + 1; S.efUp = ev.efUp; } }
     } catch(x){}
     return _ea.apply(this, arguments); }; }
+
+window.EF_NOTES = {
+  'Furious Blacksmith':'Grudge: zu Kampfbeginn wird der Held mit den meisten Upgrades in diesem Forge-Besuch Thief (Gleichstand zufaellig, Unremovable). Alle Angriffe des Schmieds mit Ziel (Hammer Blow war bisher Flaechenangriff 13 und ist jetzt Splash 24: Thief voll, Nachbarn halb) gehen auf den Thief, Taunt geht vor. Werte unveraendert, Eskalation +2 Str pro Zug bleibt.',
+  'Hollow Crown Demon':'Hunger: +1 pro Zug (Start 0). Angriff = Front 11 + 4 pro Hunger, keine Staerke mehr. Mindestens 25 % seiner max HP Schaden in einer Runde senken Hunger um 2.',
+  'Crystal Giant':'Stored Light: jeder Area-Treffer gegen ihn speichert 2 Light (max 20). Refract: Splash 6 + gespeichertes Light, danach 0. Crystal Fist 10. Armor 3 bleibt.',
+  'Spirit of the Bear':'Thick Hide: Block verfaellt nicht. Maul (10) verbraucht den ganzen Block und macht die Haelfte davon als Zusatzschaden. Crushing Paw 12.',
+  'Wolf Spirit (3 Thorn Stalker)':'Pack Hunt: zu Rundenbeginn wird ein Held Prey (Taunt-Held, sonst niedrigste HP). Wolfs-Einzelangriffe gehen auf ihn, jeder weitere Wolfsangriff auf ihn in derselben Runde +2 (0/+2/+4). Backstab 10, Poison Barb 6.',
+  'Serpent Spirit (2 Nightshade + Spore Shaman)':'Coiling Venom: solange der Spore Shaman (Serpent Heart) lebt, zerfaellt Poison auf Helden nicht. Toxic Bloom Poison 2 (vorher 3).',
+  'Falcon Spirit (2 Reed Archer + Pinecone Sniper)':'Updraft: nach jedem 2. Zug eines Falken weicht der naechste Heldentreffer gegen ihn aus (je Falke). Aimed Shot 10, Pinecone Shot 10.',
+  'The Master of the House':'Candle Imps (statt Shadow Imps): solange einer brennt, dauert die Phantom-Runde des Duelisten 2 statt 1 Runde. HP-Faktor x1,1 (vorher x1,3).',
+  'Hired Blades':'Well Paid: der Biom-Elite startet mit Block = 10 % max HP, HP -8 %. Bei 25 % HP laesst er den Geldbeutel fallen (kein Bonus-Gold) und wird Desperate (+2 Str).',
+  'Poachers (Snared Stag)':'Quarry: der Marksman markiert zu Kampfbeginn und alle 3 Runden einen Helden (2 Zuege, reinigbar). Alle Einzeltreffer der Wilderer gehen auf ihn, +2 Schaden. Stirbt der Marksman, endet Quarry. Aimed Shot 10.',
+  'Arena (hard)':'Keine Paare Necromancer + Lich King, Mirage Djinn + Scarab Queen, Dwarf Thane + Granite Titan.'
+};
 
 /* ---------- Hooks fuer die Quell-Patches (eventfoes2.py) ---------- */
 window.EF2 = {

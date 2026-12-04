@@ -70,6 +70,7 @@ out.push('*The Snared Stag (Wilderer):*'); for(const k of ['poachbrute','poachar
 out.push('\n*The Spirit Hunt:*'); out.push(evEn(EV_SPIRIT_BEAR));
 out.push('\n*The Dark Bargain (Elite):*'); out.push(evEn(EV_DEMON));
 out.push('\n*The Crystal Golem – Smash it (Elite):*'); out.push(evEn(EV_CRYSTAL_GIANT));
+out.push('\n*Gimmicks der Event-Gegner (Rework 04.12.):*'); if(window.EF_NOTES) for(const [k,v] of Object.entries(EF_NOTES)) out.push(`- **${k}:** ${v}`);
 //SKIP
 if(0) out.push(`- **${SMITH.name}** · ${SMITH.hp} HP · ${pas(SMITH.passive)}\n`+collect(SMITH.ai,{}).map(x=>`  - ${fmt(x.m)}`).join('\n'));
 return out.join('\n');
