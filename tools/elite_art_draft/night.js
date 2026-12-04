@@ -97,7 +97,7 @@ EBA_ART.necromancer = (st = {}) => { const id = uid('nc', st), nb = st.bones == 
   /* grüne Fäden zu den Skeletten (vorn = links) */
   const threads = nb ? glow(42, 118, 14, id + 'gg') : '';   // Fäden zu den Bones: Laufzeit-Linien (links.js)
   const frontArm = limb('M62 88 Q46 102 44 116', 7, `url(#${id}rd)`) + `<path d="M38 114 L46 112 M38 120 L46 118 M40 125 L47 121" stroke="${BN}" stroke-width="2.4" stroke-linecap="round"/>`;
-  return svg(170, 216, d + shadow(86, 208, 52, 6) + threads + staff + robe + backArm + hood + frontArm + shards + anc('bone', 42, 118));
+  return svg(170, 216, d + shadow(86, 208, 52, 6) + threads + staff + robe + backArm + hood + frontArm + shards + anc('bone', 42, 118) + anc('bone', 129, 116));
 };
 EBA_KEYS.necromancer = 'necromancer';
 EBA_STATES.necromancer = [['Bone Ward (2 Bones)', {bones:2}], ['3 Bones', {bones:3}], ['keine Bones', {bones:0}]];

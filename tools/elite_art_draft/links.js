@@ -18,12 +18,20 @@ const EBA_LINK = {
   vine: {col:'#7ce05a', core:'#e4ffc8', w:3, fa:[.27, .6], fb:[.7, .6]},
   root: {col:'#8a1a2a', core:'#e8405a', w:4, fa:[.31, .95], fb:[.5, .955], ground:true},
 };
+let EBA_LK_N = 0;
 const EBA_LK = {host:null, svg:null, items:new Map(), run:false, extra:() => []};
-function ebaAnchor(u, kind, frac){
+/* Anker messen; hat eine Figur mehrere Anker derselben Art (links/rechts), wird weich zwischen ihnen geblendet,
+   je nachdem, auf welcher Seite der Partner steht – kein Springen, auch wenn Figuren beim Tauschen aneinander vorbeigleiten. */
+function ebaAnchor(u, kind, frac, towardX){
   const sp = u.el && u.el.querySelector('.sprite'); if(!sp) return null;
-  const a = sp.querySelector(`.ebaAnc[data-k="${kind}"]`), r = (a || sp.querySelector('svg') || sp).getBoundingClientRect();
-  return a ? [r.left + r.width / 2, r.top + r.height / 2] : [r.left + r.width * frac[0], r.top + r.height * frac[1]];
+  const all = [...sp.querySelectorAll(`.ebaAnc[data-k="${kind}"]`)].map(a => { const r = a.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; });
+  if(!all.length){ const r = (sp.querySelector('svg') || sp).getBoundingClientRect(); return [r.left + r.width * frac[0], r.top + r.height * frac[1]]; }
+  if(all.length === 1 || towardX == null) return all[0];
+  all.sort((a, b) => a[0] - b[0]); const L = all[0], R = all[all.length - 1], mid = (L[0] + R[0]) / 2, span = Math.max(30, (R[0] - L[0]) * 1.2);
+  const t = Math.max(0, Math.min(1, (towardX - mid) / span + .5)), s = t * t * (3 - 2 * t);
+  return [L[0] + (R[0] - L[0]) * s, L[1] + (R[1] - L[1]) * s];
 }
+const ebaCenterX = u => { const sp = u.el && u.el.querySelector('.sprite'); if(!sp) return null; const r = sp.getBoundingClientRect(); return r.left + r.width / 2; };
 function ebaVisible(u){ if(!u || !u.el || u.dead || !u.el.isConnected) return 0; let o = 1, n = u.el; while(n && n !== document.body){ const s = getComputedStyle(n); if(s.display === 'none' || s.visibility === 'hidden') return 0; o *= +s.opacity; n = n.parentElement; } return o; }
 function ebaPairs(){
   if(typeof S === 'undefined' || !S.enemies) return [];
@@ -62,21 +70,15 @@ function ebaLinksFrame(){
   const HR = EBA_LK.host.getBoundingClientRect(), seen = new Set();
   for(const [a, b, kind] of ebaPairs()){
     const K = EBA_LINK[kind], key = `${a.id}>${b.id}:${kind}`, op = Math.min(ebaVisible(a), ebaVisible(b));
-    const pa = ebaAnchor(a, kind, K.fa), pb = ebaAnchor(b, kind, K.fb); if(!pa || !pb) continue; seen.add(key);
+    const pa = ebaAnchor(a, kind, K.fa, ebaCenterX(b)), pb = ebaAnchor(b, kind, K.fb, ebaCenterX(a)); if(!pa || !pb) continue; seen.add(key);
     let it = EBA_LK.items.get(key); if(it && it.dying){ clearTimeout(it.dying); it.dying = null; }
     if(K.ground){ if(!it){ it = ebaRootCreate(K); EBA_LK.items.set(key, it); } ebaRootUpdate(it, [pa[0] - HR.left, pa[1] - HR.top], [pb[0] - HR.left, pb[1] - HR.top], b, op); continue; }
-    if(!it){ const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
-      g.innerHTML = `<path class="gl" stroke="${K.col}" stroke-width="${K.w + 5}" fill="none" stroke-linecap="round" opacity=".55" filter="url(#ebaLkGlow)"/>`
-        + `<path class="ol" stroke="#140d0a" stroke-width="${K.w + 2.6}" fill="none" stroke-linecap="round" opacity=".7"/>`
-        + `<path class="ln" stroke="${K.col}" stroke-width="${K.w}" fill="none" stroke-linecap="round"/>`
-        + `<path class="fl" stroke="${K.core}" stroke-width="${Math.max(1, K.w * .38)}" fill="none" stroke-linecap="round" stroke-dasharray="1.5 12"><animate attributeName="stroke-dashoffset" from="27" to="0" dur="1s" repeatCount="indefinite"/></path>`
-        + `<circle class="ca" r="${K.w * .9}" fill="${K.core}"/><circle class="cb" r="${K.w * .9}" fill="${K.core}"/>`;
-      g.style.transition = 'opacity .35s'; g.style.opacity = 0; o.appendChild(g); it = {g}; EBA_LK.items.set(key, it); }
+    if(!it){ it = ebaLineCreate(K, key); EBA_LK.items.set(key, it); }
     const A = [pa[0] - HR.left, pa[1] - HR.top], B = [pb[0] - HR.left, pb[1] - HR.top], d = ebaLinkPath(A, B, K);
-    it.g.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
-    it.g.querySelector('.ca').setAttribute('cx', A[0]); it.g.querySelector('.ca').setAttribute('cy', A[1]);
-    it.g.querySelector('.cb').setAttribute('cx', B[0]); it.g.querySelector('.cb').setAttribute('cy', B[1]);
-    it.g.style.opacity = op > .05 ? op : 0;
+    for(const g of it.parts) g.querySelectorAll('path.lk').forEach(p => p.setAttribute('d', d));
+    it.front.querySelectorAll('.ca').forEach(c => { c.setAttribute('cx', A[0]); c.setAttribute('cy', A[1]); });
+    it.front.querySelectorAll('.cb').forEach(c => { c.setAttribute('cx', B[0]); c.setAttribute('cy', B[1]); });
+    for(const g of it.parts) g.style.opacity = op > .05 ? op : 0;
   }
   for(const [key, it] of EBA_LK.items) if(!seen.has(key)){ (it.parts || [it.g]).forEach(g => g.style.opacity = 0); if(!it.dying){ it.dying = setTimeout(() => { (it.parts || [it.g]).forEach(g => g.remove()); EBA_LK.items.delete(key); }, 500); } }
 }
@@ -125,3 +127,20 @@ function ebaRootUpdate(it, A, B, hero, op){
 }
 /* beim Heilen der Queen aufrufen: Blut läuft sichtbar die Ranke entlang zur Queen */
 function ebaRootPulse(queen){ for(const [key, it] of EBA_LK.items) if(it.parts && key.startsWith(queen.id + '>')) it.pulseT = performance.now(); }
+
+/* Normale Linie: ganze Linie HINTER den Figuren (schneidet nie durch Figuren, die dazwischen stehen),
+   dazu nur die Enden (Kreis um jeden Anker) noch einmal VOR den Figuren, damit die Linie sichtbar am Anker ansetzt. */
+function ebaLineCreate(K, key){
+  const NS = 'http://www.w3.org/2000/svg', mid = 'ebaLkM' + (++EBA_LK_N);
+  const body = `<path class="lk" stroke="${K.col}" stroke-width="${K.w + 5}" fill="none" stroke-linecap="round" opacity=".5" filter="url(#ebaLkGlow)"/>`
+    + `<path class="lk" stroke="#140d0a" stroke-width="${K.w + 2.6}" fill="none" stroke-linecap="round" opacity=".7"/>`
+    + `<path class="lk" stroke="${K.col}" stroke-width="${K.w}" fill="none" stroke-linecap="round"/>`
+    + `<path class="lk" stroke="${K.core}" stroke-width="${Math.max(1, K.w * .38)}" fill="none" stroke-linecap="round" stroke-dasharray="1.5 12"><animate attributeName="stroke-dashoffset" from="27" to="0" dur="1s" repeatCount="indefinite"/></path>`;
+  const back = document.createElementNS(NS, 'g'), front = document.createElementNS(NS, 'g');
+  back.innerHTML = body;
+  front.innerHTML = `<mask id="${mid}" maskUnits="userSpaceOnUse" x="-5000" y="-5000" width="10000" height="10000"><circle class="ca" r="24" fill="#fff"/><circle class="cb" r="24" fill="#fff"/></mask><g mask="url(#${mid})">${body}</g>`
+    + `<circle class="ca" r="${K.w * .9}" fill="${K.core}"/><circle class="cb" r="${K.w * .9}" fill="${K.core}"/>`;
+  [back, front].forEach(g => { g.style.transition = 'opacity .35s'; g.style.opacity = 0; });
+  EBA_LK.back.appendChild(back); EBA_LK.svg.appendChild(front);
+  return {g:back, back, front, parts:[back, front]};
+}
