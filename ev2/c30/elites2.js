@@ -81,9 +81,7 @@ DBF_FX.challenged = (u, c, d) => { FXI(u, `<path d="M-10 18 V-2 Q-10 -10 -2 -10 
 { const _sfx = AUDIO.sfx; const M = {bloodroot:'poison', gripped:'binding', tremor:'brittle', challenged:'hunted'};
   AUDIO.sfx = function(n, o){ if(n === 'dbf' && o && M[o.k]) o = {...o, k:M[o.k]}; return _sfx.call(this, n, o); }; }
 
-/* ---------- Platzhalter-Figuren: Phylactery, Scarab Egg ---------- */
-SVG.b_phylactery = `<svg width="80" height="96" viewBox="0 0 80 96"><ellipse cx="40" cy="90" rx="26" ry="5" fill="#000" opacity=".4"/><path d="M22 82 H58 L54 70 H26Z" fill="#6a6a74" stroke="#22222a" stroke-width="3"/><path d="M28 70 Q22 50 30 38 H50 Q58 50 52 70Z" fill="#2a6a4a" stroke="#0a2a1a" stroke-width="3"/><path d="M40 8 Q56 26 40 40 Q24 26 40 8Z" fill="#7aff6a" stroke="#1a5a10" stroke-width="2.5"/></svg>`;
-SVG.b_scarabegg = `<svg width="70" height="86" viewBox="0 0 70 86"><ellipse cx="35" cy="80" rx="22" ry="4" fill="#000" opacity=".4"/><ellipse cx="35" cy="48" rx="22" ry="30" fill="#f0c850" stroke="#5a3a08" stroke-width="3"/><path d="M26 28 L36 40 L28 50 L42 64" stroke="#5a3a08" stroke-width="3" fill="none"/><path d="M22 40 Q30 36 34 44" stroke="#ffe890" stroke-width="2" fill="none"/></svg>`;
+/* Figuren Phylactery, Scarab Egg: ev2/c30/eart (enemyart.js) */
 
 /* ---------- Hilfsfunktionen ---------- */
 const sortFront = L => L; // S.enemies ist schon vorne -> hinten
