@@ -123,7 +123,7 @@ sgAdd({
 const sgEncTxt = (s, x) => x && x.sgEncore ? [`<b>Encore ${x.sgEncore}</b>.`] : [];
 sgAdd({
   sghighnote:   {name:'High Note', rarity:'common', basic:true, cost:1, type:'attack', dmg:6, up:{dmg:3}, upText:'9 damage'},
-  sgpose:       {name:'Pose', rarity:'common', basic:true, cost:1, type:'block', selfOnly:true, block:5, up:{block:3}, upText:'8 Block'},
+  sgpose:       {name:'Pose', rarity:'common', basic:true, cost:1, type:'block', block:5, up:{block:3}, upText:'8 Block'},
   sgwarmup:     {name:'Warm-Up', rarity:'common', basic:true, cost:1, type:'skill', selfOnly:true, draw:1, ax:{sgCheer:2}, up:{ax:{sgCheer:1}}, upText:'3 Cheer', txtPre:(s, x, b) => [`Gain ${SGV(x.sgCheer, b('sgCheer'))} Cheer.`]},
   sgglitter:    {name:'Glitter Burst', rarity:'common', cost:1, type:'attack', dmg:3, aoe:true, up:{dmg:2}, upText:'5 damage'},
   sgcatchyhook: {name:'Catchy Hook', rarity:'common', cost:1, type:'attack', dmg:4, ax:{sgEncore:1}, up:{dmg:2}, upText:'6 damage', txt:sgEncTxt},

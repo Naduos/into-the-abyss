@@ -10,3 +10,12 @@ const mark = () => { try { const ax = document.querySelector('#biomeLbl .bl-affi
 { const _sf = startFight; startFight = async function(){ const r = _sf.apply(this, arguments); setTimeout(mark, 50); return r; }; }
 { const _em = enterMap; enterMap = function(){ const r = _em.apply(this, arguments); setTimeout(mark, 50); return r; }; }
 })();
+/* Nutzer 05.12.: Edelstein-Effekte, die ein „naechster Angriff“-Buff mitbringt (z.B. Poison per hit), im Tooltip des Verbuendeten zeigen */
+(() => {
+const NM = {poison:'Poison', burn:'Burn', ice:'Ice', bleed:'Bleed', mark:'Mark', dream:'Dream', light:'up to {n} extra damage'};
+const carryTxt = u => { try { const L = (u && u.c3cr && u.c3cr.next) || []; let P = null; for(const q of L) P = c3CrAdd(P, q.p); if(!P) return '';
+  const parts = Object.keys(P).filter(k => P[k] > 0 && NM[k]).map(k => k === 'light' ? NM.light.replace('{n}', P[k]) : `${P[k]} ${NM[k]}`);
+  return parts.length ? ` Boosted attacks also apply ${parts.join(', ')} per hit.` : ''; } catch(x){ return ''; } };
+for(const k of ['empower', 'hot']){ const S0 = STATUS[k]; if(!S0 || typeof S0.tip !== 'function') continue; const _t = S0.tip;
+  S0.tip = function(n, u){ return _t.apply(this, arguments) + carryTxt(u); }; }
+})();
