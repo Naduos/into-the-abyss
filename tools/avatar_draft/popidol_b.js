@@ -33,6 +33,6 @@ const armMic = `<g class="sgp-micarm">${limb('M52.8 79 Q45.6 86.4 46 91.6 Q49 84
 const armOut = `<g class="sgp-hiparm">${limb('M71.4 79 Q78 84 80.6 89.4', 4.2, '#ffdcc4')}${limb('M80.4 89.2 Q84.6 92.4 88 94.6', 4.6, '#fff')}${cuff(79.4, 91, 81.6, 88.2, '#e4ecff')}
   ${P('M87 92 Q91.6 91 93.6 93.4 L93.2 95 L89.4 97.6 Q86.6 97 87 92Z', '#ffdcc4', 1.2)}<path d="M90.4 92.4 L92.8 91 M91.4 94 L94 93.2" stroke="${OL}" stroke-width=".8" fill="none" stroke-linecap="round"/></g>`;
 const earring = `${star(50, 60.8, .42, u('Gold'), .7)}${star(74, 60.8, .42, u('Gold'), .7)}`;
-const body = `${B.shadow(34)}<g class="pi-bob"><g class="sgp-body">${gown}${torso}${B.neck('#7ab4ff')}${cable}${armOut}
-  ${B.head(hairBack, hairFront, earring)}${armMic}${B.glints([[71, 112, 0], [52, 130, 1.1], [64, 86, 2.2], [75, 146, 2.9]])}</g></g>`;
+const body = `${B.shadow(34)}<g class="pi-bob"><g class="sgp-body">${B.behind(hairBack)}${gown}${torso}${B.neck('#7ab4ff')}${cable}${armOut}
+  ${B.head('', hairFront, earring)}${armMic}${B.glints([[71, 112, 0], [52, 130, 1.1], [64, 86, 2.2], [75, 146, 2.9]])}</g></g>`;
 return {svg:B.sv(body, defs, 1.14)}; })();

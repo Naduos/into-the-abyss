@@ -35,6 +35,6 @@ const armMic = `<g class="sgp-micarm">${limb('M48.8 80 Q42.4 87.4 43.4 93 Q47 88
   ${B.handMic(50.4, 80, 53.4, 72.6)}${hand(50, 81, 3.1)}</g>`;
 const armPeace = `<g class="sgp-hiparm">${limb('M75.4 80 Q84.6 80.6 85.6 76 Q85.4 70.4 82.6 66.4', 6, u('Bomb'))}${cuff(80.4, 68.6, 84.6, 67)}
   ${limb('M81 62.4 L79.6 56.6', 1.9, '#ffdcc4')}${limb('M83 62.4 L84.8 56.8', 1.9, '#ffdcc4')}${hand(82, 64, 3.1)}</g>`;
-const body = `${B.shadow(34)}<g class="pi-bob"><g class="sgp-body">${legs}${shorts}${torso}${B.neck(null)}${collar}${phones}
-  ${B.head(hairBack, hairFront)}${armMic}${armPeace}${B.glints([[71, 88, 0], [50, 92, 1.2], [92, 54, 2.4]])}</g></g>`;
+const body = `${B.shadow(34)}<g class="pi-bob"><g class="sgp-body">${B.behind(hairBack)}${legs}${shorts}${torso}${B.neck(null)}${collar}${phones}
+  ${B.head('', hairFront)}${armMic}${armPeace}${B.glints([[71, 88, 0], [50, 92, 1.2], [92, 54, 2.4]])}</g></g>`;
 return {svg:B.sv(body, defs, 1.14)}; })();

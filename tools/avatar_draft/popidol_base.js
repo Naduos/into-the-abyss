@@ -29,6 +29,8 @@ const PIDB = (pre) => {
     <g class="pi-mouthO" opacity="0"><ellipse cx="62" cy="62" rx="1.6" ry="2" fill="#a8284e" stroke="${OL}" stroke-width=".7"/></g>`;
   /* Kopfgruppe: back/front in Kopf-Koordinaten, wird verkleinert */
   const head = (back, front, extra = '') => `<g class="pi-headW"><g class="sgp-head"><g transform="translate(${HO[0]} ${HO[1]}) scale(${HS}) translate(${-HO[0]} ${-HO[1]})">${back}${face()}${front}</g>${extra}</g></g>`;
+  /* Haare hinten getrennt hinter den Körper legen (gleiche Verkleinerung) */
+  const behind = back => `<g transform="translate(${HO[0]} ${HO[1]}) scale(${HS}) translate(${-HO[0]} ${-HO[1]})">${back}</g>`;
   /* Punkt aus Kopf-Koordinaten in Körper-Koordinaten */
   const hp = (x, y) => [HO[0] + (x - HO[0]) * HS, HO[1] + (y - HO[1]) * HS];
   const neck = (choker = PK) => `${P('M58.8 64 H65.2 V76 Q62 77.6 58.8 76Z', u('Sk'), 1.5)}${choker ? `<path d="M58.6 71.6 Q62 73 65.4 71.6" stroke="${OL}" stroke-width="2.6" fill="none"/><path d="M58.6 71.6 Q62 73 65.4 71.6" stroke="${choker}" stroke-width="1.3" fill="none"/>` : ''}`;
@@ -38,5 +40,5 @@ const PIDB = (pre) => {
     <circle cx="${f1(cx)}" cy="${f1(cy)}" r="3.6" fill="${u('Mic')}" stroke="${OL}" stroke-width="1.3"/><path d="M${f1(cx - 3)} ${f1(cy)} Q${f1(cx)} ${f1(cy - 1.6)} ${f1(cx + 3)} ${f1(cy + .4)} M${f1(cx)} ${f1(cy - 3)} Q${f1(cx + 1)} ${f1(cy)} ${f1(cx - .4)} ${f1(cy + 3)}" stroke="#6a7698" stroke-width=".6" fill="none"/>
     <circle cx="${f1(cx - 1.2)}" cy="${f1(cy - 1.3)}" r=".7" fill="#fff" opacity=".7"/></g>`; };
   const glints = pts => `<g class="pi-glint" fill="#fff">${pts.map(([x, y, b]) => `<path transform="translate(${x} ${y})" d="M0 -2 L.5 -.5 L2 0 L.5 .5 L0 2 L-.5 .5 L-2 0 L-.5 -.5Z" opacity="0"><animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.08;.18;1" dur="3.4s" begin="${b}s" repeatCount="indefinite"/></path>`).join('')}</g>`;
-  return {sv, lg, shadow, f1, id, u, OL, SK, SKD, TQ, TQD, PK, GD, BL, holo, baseDefs, P, limb, star, gl, hand, cuff, face, head, hp, neck, handMic, glints};
+  return {sv, lg, shadow, f1, id, u, OL, SK, SKD, TQ, TQD, PK, GD, BL, holo, baseDefs, P, limb, star, gl, hand, cuff, face, head, behind, hp, neck, handMic, glints};
 };

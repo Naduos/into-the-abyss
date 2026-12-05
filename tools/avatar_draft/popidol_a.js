@@ -35,6 +35,6 @@ const armHip = `<g class="sgp-hiparm">${limb('M74.8 79.4 Q81.6 85.4 80.8 89.6 Q7
 const armUp = `<g class="sgp-micarm">${limb('M49.2 79.4 Q41.6 75.6 40.8 69.6 Q41.4 63 43 58.6', 5, u('Jk'))}${cuff(40.8, 62.6, 44.6, 63.6)}
   ${limb('M43.2 54.6 L43.6 49.4', 1.8, '#ffdcc4')}${hand(43.2, 56.6, 3.2)}</g>`;
 const stars = `<g class="pi-stars" opacity=".9">${star(32.6, 50, .7, GD, .9)}${star(93, 40, .55, PK, .9)}${star(95, 64, .42, TQ, .9)}</g>`;
-const body = `${B.shadow(34)}<g class="pi-bob"><g class="sgp-body">${legs}${skirt}${torso}${B.neck()}${puff(false)}${puff(true)}${armHip}
-  ${B.head(hairBack, hairFront + headset)}${armUp}${stars}${B.glints([[70, 86, 0], [48, 104, 1.1], [77, 112, 2.3]])}</g></g>`;
+const body = `${B.shadow(34)}<g class="pi-bob"><g class="sgp-body">${B.behind(hairBack)}${legs}${skirt}${torso}${B.neck()}${puff(false)}${puff(true)}${armHip}
+  ${B.head('', hairFront + headset)}${armUp}${stars}${B.glints([[70, 86, 0], [48, 104, 1.1], [77, 112, 2.3]])}</g></g>`;
 return {svg:B.sv(body, defs, 1.14)}; })();
