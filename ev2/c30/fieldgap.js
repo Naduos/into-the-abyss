@@ -63,12 +63,40 @@ function fgNeighbourGap(side){                                         // Abstan
     if(side.id === 'enemySide' && typeof fgBase === 'function') fgBase();
   }
 }
+/* Doppel-Elites (Arena hard): ragen die Figuren zweier benachbarter Elites ineinander, werden nur diese beiden Sprites (nicht verschoben, nur in diesem Kampf) gerade so weit verkleinert, dass sie sich nicht mehr beruehren.
+   Balken, Intents, Statusicons und Links bleiben unveraendert (nur .sprite bekommt die Einzel-Eigenschaft scale). */
+function fgSpriteExtent(u){
+  const sp = u.querySelector('.sprite'); if(!sp || sp.offsetParent === null) return null;
+  const ur = u.getBoundingClientRect(), k = ur.width / (u.offsetWidth || ur.width) || 1;
+  const txOf = el => { let v = 0; const cs = getComputedStyle(el);
+    if(cs.transform && cs.transform !== 'none'){ try { v += new DOMMatrix(cs.transform).m41; } catch(e){} }
+    if(cs.translate && cs.translate !== 'none'){ const n = parseFloat(cs.translate); if(!isNaN(n)) v += n; }
+    return v * k; };
+  const dx = txOf(u) + txOf(sp); let l = 1e9, r = -1e9;
+  sp.querySelectorAll('*').forEach(x => { const b = x.getBoundingClientRect(); if(b.width < 1 || b.height < 1 || b.width > 420) return; l = Math.min(l, b.left); r = Math.max(r, b.right); });
+  return l > r ? null : {l:l - dx, r:r - dx, k};
+}
+function fgEliteSpriteFit(side){
+  if(!side || side.classList.contains('joined')) return;
+  const units = [...side.children].filter(u => u.classList && u.classList.contains('unit') && u.classList.contains('elite') && !u.classList.contains('dead') && !u.classList.contains('fled') && !u.classList.contains('c3gone') && !u.classList.contains('fly') && u.offsetParent);
+  if(units.length < 2) { side.querySelectorAll('.sprite[data-fgz]').forEach(sp => { sp.style.scale = ''; delete sp.dataset.fgz; }); return; }
+  units.forEach(u => { const sp = u.querySelector('.sprite'); if(sp && sp.dataset.fgz){ sp.style.scale = ''; delete sp.dataset.fgz; } });   // frisch messen
+  const ex = units.map(fgSpriteExtent);
+  for(let j = 1; j < units.length; j++){ const a = ex[j - 1], b = ex[j]; if(!a || !b) continue;
+    const o = a.r - b.l + 1; if(o <= 0) continue;
+    const ca = (a.l + a.r) / 2, cb = (b.l + b.r) / 2;                                                // Skalierung um die Mitte (Fusspunkt)
+    const f = Math.max(0.6, Math.min(1, ((cb - ca) - 1) / ((a.r - ca) + (cb - b.l))));
+    if(f >= 0.999) continue;
+    for(const u of [units[j - 1], units[j]]){ const sp = u.querySelector('.sprite'); if(!sp) continue;
+      const cur = parseFloat(sp.style.scale) || 1, nf = Math.min(cur, f); sp.style.transformOrigin = '50% 100%'; sp.style.scale = nf.toFixed(3); sp.dataset.fgz = '1'; }
+    ex[j - 1] = fgSpriteExtent(units[j - 1]); ex[j] = fgSpriteExtent(units[j]); }
+}
 function fieldGapFit(light){
   if(typeof PREVIEW !== 'undefined' && PREVIEW) return;
   const es = document.getElementById('enemySide'), ps = document.getElementById('playerSide'); if(!es || !ps) return;
   { let n = 0; try { n = S && S.heroes ? Object.keys(S.heroes).length : 0; } catch(e){}   // Aufstellung nach Heldenanzahl (Tote bleiben in S.heroes -> Plaetze bleiben im Kampf stabil)
     const few = n > 0 && n < 4; if(ps.classList.contains('fgfew') !== few) ps.classList.toggle('fgfew', few); }
-  if(!light){ fgNeighbourGap(ps); fgNeighbourGap(es); }
+  if(!light){ fgNeighbourGap(ps); fgNeighbourGap(es); try { fgEliteSpriteFit(es); } catch(e){} }
   let h = fgExtent(ps);
   if(h && h[1] > FG_HERO_MAX){                                          // Helden + Anhang zu breit: Heldenseite von links her stauchen
     const z0 = parseFloat(ps.style.scale) || 1; ps.style.transformOrigin = 'left bottom';
