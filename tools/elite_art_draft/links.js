@@ -67,14 +67,16 @@ function ebaLinkPath(A, B, K){
 }
 function ebaLinksFrame(){
   const o = ebaLinksEnsure(); if(!o) return;
-  const HR = EBA_LK.host.getBoundingClientRect(), seen = new Set();
+  const HR = EBA_LK.host.getBoundingClientRect(), seen = new Set(), H0 = EBA_LK.host;
+  const kx = HR.width / (H0.offsetWidth || HR.width) || 1, ky = HR.height / (H0.offsetHeight || HR.height) || 1;   // #stage ist skaliert
+  const loc = p => [(p[0] - HR.left) / kx, (p[1] - HR.top) / ky];
   for(const [a, b, kind] of ebaPairs()){
     const K = EBA_LINK[kind], key = `${a.id}>${b.id}:${kind}`, op = Math.min(ebaVisible(a), ebaVisible(b));
     const pa = ebaAnchor(a, kind, K.fa, ebaCenterX(b)), pb = ebaAnchor(b, kind, K.fb, ebaCenterX(a)); if(!pa || !pb) continue; seen.add(key);
     let it = EBA_LK.items.get(key); if(it && it.dying){ clearTimeout(it.dying); it.dying = null; }
-    if(K.ground){ if(!it){ it = ebaRootCreate(K); EBA_LK.items.set(key, it); } ebaRootUpdate(it, [pa[0] - HR.left, pa[1] - HR.top], [pb[0] - HR.left, pb[1] - HR.top], b, op); continue; }
+    if(K.ground){ if(!it){ it = ebaRootCreate(K); EBA_LK.items.set(key, it); } ebaRootUpdate(it, loc(pa), loc(pb), b, op); continue; }
     if(!it){ it = ebaLineCreate(K, key); EBA_LK.items.set(key, it); }
-    const A = [pa[0] - HR.left, pa[1] - HR.top], B = [pb[0] - HR.left, pb[1] - HR.top], d = ebaLinkPath(A, B, K);
+    const A = loc(pa), B = loc(pb), d = ebaLinkPath(A, B, K);
     for(const g of it.parts) g.querySelectorAll('path.lk').forEach(p => p.setAttribute('d', d));
     it.front.querySelectorAll('.ca').forEach(c => { c.setAttribute('cx', A[0]); c.setAttribute('cy', A[1]); });
     it.front.querySelectorAll('.cb').forEach(c => { c.setAttribute('cx', B[0]); c.setAttribute('cy', B[1]); });
