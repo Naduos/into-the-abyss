@@ -155,28 +155,29 @@ EBA_STATES.spiritbear = [['Spirit of the Bear', {}], ['Thick Hide (Block)', {hid
 
 /* =============== 5. Spirit-Hunt-Overlays auf enemyArt2 (viewBox -2 -12 124 162, Boden y=146) =============== */
 const ea2 = k => (typeof enemyArt2 === 'function' && typeof BIOME_ENEMIES !== 'undefined' && BIOME_ENEMIES[k]) ? enemyArt2(typeof ea2Art === 'function' ? ea2Art(k) : BIOME_ENEMIES[k].art) : (typeof SVG !== 'undefined' && SVG['b_' + k]) || svg(124, 150, '');
-/* Wolfsgeist: Geisterwolfskopf hinter der Figur, Flammenaura; pack = weitere Treffer auf Prey in der Runde (0/+2/+4) */
+/* Geister liegen HINTER der Figur (06.12.): das Modell bleibt ganz sichtbar, vorn nur Bodennebel/Aufwind am Fuß.
+   Wolfsgeist: Geisterwolfskopf hinter der Schulter, Flammenaura; pack = weitere Treffer auf Prey in der Runde (0/+2/+4) */
 EBA_ART.wolfstalker = (st = {}) => { const id = uid('wsp', st), p = st.pack || 0;
-  const dd = defs(lg(id + 'w', '#e8fbff', '#6ab4e8') + glowG(id + 'a', '#7ad0ff', [.45, .6, .8][p]) + glowG(id + 'e', p >= 2 ? '#ff6a4a' : '#bff4ff', .9));
-  const head = `<g transform="translate(92 66) scale(${.95 + p * .06})" opacity="${[.82, .88, .94][p]}">${P('M30 26 Q36 8 26 -6 L32 -32 L17 -15 L12 -34 L1 -13 Q-8 -12 -14 -8 L-40 -2 Q-47 0 -45 5 L-31 8 L-39 15 L-14 16 L-6 20 L-2 14 L4 26 L10 18 L16 30 L20 20Z', `url(#${id}w)`, 1.6)}`
+  const dd = defs(lg(id + 'w', '#e8fbff', '#6ab4e8') + glowG(id + 'a', '#7ad0ff', [.38, .5, .66][p]) + glowG(id + 'e', p >= 2 ? '#ff6a4a' : '#bff4ff', .9));
+  const head = `<g transform="translate(104 28) scale(${.86 + p * .04})" opacity="${[.8, .86, .92][p]}">${P('M30 26 Q36 8 26 -6 L32 -32 L17 -15 L12 -34 L1 -13 Q-8 -12 -14 -8 L-40 -2 Q-47 0 -45 5 L-31 8 L-39 15 L-14 16 L-6 20 L-2 14 L4 26 L10 18 L16 30 L20 20Z', `url(#${id}w)`, 1.6)}`
     + `${P('M-34 8 L-31 13 L-28 8Z M-33 15 L-30 10.6 L-27 15Z', '#ffffff', .8)}${E(-44, 2.4, 2.6, 2, '#16243e', 0)}${line('M28 -26 L19 -14 M13 -28 L7 -14', '#5a9ad0', 1.1, .8)}${line('M-12 4 Q4 4 14 -2 M-4 12 Q8 12 18 6', '#5a9ad0', 1.1, .7)}`
     + `${glow(-11, -4, 9, id + 'e')}${P('M-17 -4 Q-11 -8 -5 -5 Q-11 -2 -17 -4Z', p >= 2 ? '#ff7a5a' : '#ffffff', 1)}${line('M-19 -9 L-5 -9', OL, 1.8)}</g>`;
-  const aura = glow(60, 86, 70, id + 'a') + [[20, 146, 22], [60, 148, 30], [98, 146, 22]].map(([x, y, r]) => E(x, y, r, r * .28, '#bfe8ff', 0, ' opacity=".55"')).join('')
-    + [[22, 140], [58, 136], [96, 140]].map(([x, y], i) => `<path d="M${x} ${y} q${5 - i * 3} -10 0 ${-16 - p * 4} q-5 -8 2 ${-14 - p * 4}" stroke="#cff4ff" stroke-width="2" fill="none" opacity=".7" stroke-linecap="round"/>`).join('');
-  const claws = p ? [0, 1, 2].map(i => line(`M${4 + i * 6} ${60 + i * 2} l-6 ${16 + p * 3}`, '#cff4ff', 2.4, .85)).join('') : '';
-  return wrap(ea2('thornstalker'), dd + aura, head + claws);
+  const aura = glow(60, 80, 66, id + 'a') + [[20, 146, 22], [60, 148, 30], [98, 146, 22]].map(([x, y, r]) => E(x, y, r, r * .24, '#bfe8ff', 0, ' opacity=".45"')).join('')
+    + [[14, 128], [106, 124]].map(([x, y], i) => `<path d="M${x} ${y} q${4 - i * 8} -10 0 ${-16 - p * 4} q-5 -8 2 ${-14 - p * 4}" stroke="#cff4ff" stroke-width="2" fill="none" opacity=".55" stroke-linecap="round"/>`).join('');
+  const claws = p ? [0, 1, 2].map(i => line(`M${112 + i * 5} ${84 + i * 2} l-5 ${14 + p * 3}`, '#cff4ff', 2.2, .75)).join('') : '';
+  return wrap(ea2('thornstalker'), dd + aura + head + claws, '');
 };
 EVA_OLD.wolfstalker = 'b_thornstalker';
 EBA_STATES.wolfstalker = [['Wolf Spirit', {}], ['Pack Hunt +2', {pack:1}], ['Pack Hunt +4', {pack:2}]];
 
-/* Falkengeist: Geisterflügel an den Schultern; up = Updraft bereit (Flügel hoch, Aufwind am Boden) */
+/* Falkengeist: Geisterflügel an den Schultern; up = Updraft bereit (Flügel hoch, Aufwind hinter der Figur) */
 const falconWrap = (k, st, wx, wy) => { const id = uid('fsp' + k, st), up = st.up;
-  const dd = defs(lg(id + 'f', '#fffbe8', '#e8b84a') + lg(id + 'f2', '#ffeec0', '#c88a2a') + glowG(id + 'a', '#ffe08a', up ? .65 : .4));
+  const dd = defs(lg(id + 'f', '#fffbe8', '#e8b84a') + lg(id + 'f2', '#ffeec0', '#c88a2a') + glowG(id + 'a', '#ffe08a', up ? .55 : .34));
   const feathers = (s) => `<g transform="translate(${wx} ${wy}) scale(${s} 1) rotate(${up ? -38 : 8})" opacity=".85">${P('M0 0 Q20 -26 58 -30 Q50 -22 54 -17 Q44 -13 48 -7 Q38 -4 40 1 Q28 3 28 7 Q14 10 0 8Z', `url(#${id}f)`, 1.6)}`
     + `${line('M8 -2 Q30 -20 52 -24 M10 2 Q30 -10 46 -10 M10 5 Q24 2 36 2', '#b8862a', 1.1, .75)}${P('M0 0 Q14 -12 30 -14 Q22 -6 20 2 Q10 6 0 8Z', `url(#${id}f2)`, 1.3)}</g>`;
-  const wind = up ? [0, 1, 2].map(i => `<path d="M${30 + i * 4} ${146 - i * 2} q${30 - i * 6} -6 ${60 - i * 8} 0 q-26 -10 -${44 - i * 6} -${18 + i * 10}" stroke="#fff4c8" stroke-width="${2.2 - i * .4}" fill="none" opacity="${.85 - i * .2}" stroke-linecap="round"/>`).join('')
-    + [[20, 40, -30], [100, 30, 20], [14, 110, 10]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">${P('M0 0 Q4 -8 0 -16 Q-4 -8 0 0Z', '#fff4c8', 1, ' opacity=".9"')}</g>`).join('') : '';
-  return wrap(ea2(k), dd + glow(wx, wy, 56, id + 'a') + feathers(1) + feathers(-1), wind);
+  const wind = up ? [0, 1, 2].map(i => `<path d="M${18 + i * 4} ${146 - i * 2} q${36 - i * 6} -8 ${72 - i * 8} 0 q-30 -12 -${50 - i * 6} -${26 + i * 12}" stroke="#fff4c8" stroke-width="${2.2 - i * .4}" fill="none" opacity="${.75 - i * .2}" stroke-linecap="round"/>`).join('')
+    + [[8, 40, -30], [112, 30, 20], [4, 100, 10]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">${P('M0 0 Q4 -8 0 -16 Q-4 -8 0 0Z', '#fff4c8', 1, ' opacity=".9"')}</g>`).join('') : '';
+  return wrap(ea2(k), dd + glow(wx, wy, 56, id + 'a') + wind + feathers(1) + feathers(-1), '');
 };
 EBA_ART.falconarcher = (st = {}) => falconWrap('reedarcher', st, 62, 56);
 EBA_ART.falconsniper = (st = {}) => falconWrap('pinesniper', st, 60, 58);
@@ -184,17 +185,21 @@ EVA_OLD.falconarcher = 'b_reedarcher'; EVA_OLD.falconsniper = 'b_pinesniper';
 EBA_STATES.falconarcher = [['Falcon Spirit', {}], ['Updraft (weicht aus)', {up:1}]];
 EBA_STATES.falconsniper = [['Falcon Spirit', {}], ['Updraft (weicht aus)', {up:1}]];
 
-/* Schlangengeist um den Spore Shaman (Serpent Heart): hintere Windungen hinter, vordere vor der Figur, Herz-Juwel leuchtet */
+/* Schlangengeist hinter dem Spore Shaman (Serpent Heart): Leib windet sich hinter der Figur, Kopf ragt rechts über den Hut,
+   Herz-Juwel leuchtet am Hals; vorn nur die Schwanzspitze am Boden. Modell bleibt frei. */
 EBA_ART.serpentshaman = (st = {}) => { const id = uid('ssp', st);
   const G = '#7aff9a';
-  const dd = defs(lg(id + 's', '#d8ffe0', '#3ac86a', true, '#1a6a3a') + glowG(id + 'h', G, .85) + glowG(id + 'a', '#5aff8a', .35));
-  const coilB = `<path d="M18 128 Q60 112 102 126 M24 96 Q60 84 96 96" stroke="${OL}" stroke-width="11" fill="none" stroke-linecap="round" opacity=".7"/><path d="M18 128 Q60 112 102 126 M24 96 Q60 84 96 96" stroke="url(#${id}s)" stroke-width="7" fill="none" stroke-linecap="round" opacity=".6"/>`;
-  const front = `<path d="M102 126 Q64 146 22 132 Q8 124 24 110 Q60 124 96 108 Q108 100 98 92 Q70 80 40 74 Q24 70 22 56" stroke="${OL}" stroke-width="12" fill="none" stroke-linecap="round" opacity=".85"/>`
-    + `<path d="M102 126 Q64 146 22 132 Q8 124 24 110 Q60 124 96 108 Q108 100 98 92 Q70 80 40 74 Q24 70 22 56" stroke="url(#${id}s)" stroke-width="8" fill="none" stroke-linecap="round" opacity=".85"/>`
-    + line('M30 134 l4 -3 M50 138 l4 -3 M70 136 l4 -3 M40 118 l4 -3 M70 116 l4 -3 M60 80 l4 -3', '#1a6a3a', 1.2, .7)
-    + `<g transform="translate(20 50) rotate(-10)">${P('M0 6 Q-6 -8 4 -14 Q16 -16 18 -6 Q16 4 6 8Z', `url(#${id}s)`, 1.8, ' opacity=".95"')}${P('M-2 -4 L-12 -6 L-16 -10 M-12 -6 L-16 -2', 'none', 1.2)}${line('M-2 -4 L-12 -6 L-16 -10 M-12 -6 L-16 -2', '#ff5a6a', 1.2)}${glow(6, -8, 6, id + 'h')}${E(6, -8, 2.6, 1.8, '#eaffb0', .9)}${C(5.4, -8, .8, OL, 0)}</g>`
-    + glow(60, 104, 16, id + 'h') + P('M60 112 L52 102 Q50 96 55 95 Q58 95 60 99 Q62 95 65 95 Q70 96 68 102Z', G, 1.6) + hl('M54 99 l2 -1.6', .6);
-  return wrap(ea2('sporeshaman'), dd + glow(60, 90, 70, id + 'a') + coilB, front);
+  const dd = defs(lg(id + 's', '#d8ffe0', '#3ac86a', false, '#1a6a3a') + lg(id + 'b', '#c8ffd4', '#2fae5a') + glowG(id + 'h', G, .9) + glowG(id + 'a', '#5aff8a', .3));
+  const body = 'M10 140 Q40 150 76 144 Q108 138 116 116 Q124 94 112 78 Q100 60 112 44 Q122 30 114 14 Q110 6 102 2';
+  const sn = `<g opacity=".84"><path d="${body}" stroke="${OL}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="${body}" stroke="url(#${id}b)" stroke-width="9" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    + `<path d="${body}" stroke="#eaffef" stroke-width="1.2" fill="none" opacity=".35" stroke-dasharray="3 7" transform="translate(-1.5 -1.5)"/>`
+    + line('M30 145 l3 -4 M50 147 l3 -4 M72 144 l3 -4 M96 138 l3 -4 M114 104 l4 -2 M108 70 l4 -2 M116 34 l4 -1', '#1a6a3a', 1.2, .7)
+    + `<g transform="translate(94 -2) rotate(-8)">${P('M-15 1 Q-13 -8 -1 -9.5 Q11 -10 15 -1 Q14 8 2 8.5 Q-11 8.5 -15 1Z', `url(#${id}s)`, 1.8)}`
+    + `${line('M-15 2 L-23 2 L-27 -1 M-23 2 L-27 5', '#ff5a6a', 1.3)}${E(-5, -3, 2.6, 2, '#eaffb0', .9)}${C(-5.6, -3, .9, OL, 0)}${hl('M-6 -7 Q1 -8.5 8 -6.5', .4)}</g></g>`;
+  const heart = glow(110, 30, 11, id + 'h') + P('M110 36 L104.5 29.5 Q103 25.5 106.5 25 Q108.6 25 110 27.6 Q111.4 25 113.5 25 Q117 25.5 115.5 29.5Z', G, 1.3) + hl('M105.6 28 l1.6 -1.2', .6);
+  const tip = `<path d="M10 140 Q2 144 6 148 Q10 150 14 147" stroke="${OL}" stroke-width="7" fill="none" stroke-linecap="round" opacity=".84"/><path d="M10 140 Q2 144 6 148 Q10 150 14 147" stroke="url(#${id}b)" stroke-width="4" fill="none" stroke-linecap="round" opacity=".84"/>`;
+  return wrap(ea2('sporeshaman'), dd + glow(64, 84, 66, id + 'a') + sn + heart, tip);
 };
 EVA_OLD.serpentshaman = 'b_sporeshaman';
 EBA_STATES.serpentshaman = [['Serpent Heart (Coiling Venom)', {}]];
