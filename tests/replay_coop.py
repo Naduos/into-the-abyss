@@ -93,6 +93,7 @@ async def main():
             r = await g.evaluate(f"[Math.round(performance.now()-{t0}), Q.length, qRunning, S.room, S.biome, S.phase, FASTFWD]")
             hr = await host.evaluate("[S.room, S.biome, S.phase, NET.seq]")
             note(f"join {name}: ms/Qleft/run/room/biome/phase {r} host {hr}")
+            note('   host: ' + str(await host.evaluate("ALOG.sess.l.filter(x=>/coop: (send|state|player asked)/.test(x)).slice(-2)")) + ' guest: ' + str(await g.evaluate("ALOG.sess.l.filter(x=>/coop: (took|catching|caught)/.test(x)).slice(-2)")))
             return g, peer
         async def leave(pg, peer, host):
             await pg.close(); del pages[peer]; await host.evaluate(f"partnerLeft('{peer}')")
@@ -119,7 +120,9 @@ async def main():
         await drive([H, G1, G2], seg); ok &= await check('seg1', [H, G1, G2])
         # Session-Ende wie im Log: Gaeste weg, Host zu, Continue
         await leave(G1, p1, H); await leave(G2, p2, H); await H.wait_for_timeout(1200)
-        live = await H.evaluate("({h:stateHash(), H:window.__H, n:NET.seq})"); await H.evaluate("c3SaveNow()"); await H.close(); del pages['P0']
+        live = await H.evaluate("({h:stateHash(), H:window.__H, n:NET.seq})"); await H.evaluate("c3SaveNow()")
+        note('host save log: ' + str(await H.evaluate("ALOG.sess.l.filter(x=>/save|snapshot|storage/.test(x)).slice(-5)")))
+        await H.close(); del pages['P0']
         H, rep = await cont('cont1')
         d = firstdiff(live['H'], rep['H']); ok &= bool(rep['run'] and rep['h'] == live['h'] and not d)
         note(f"continue1: n {live['n']} run {rep['run']} hash {'SAME' if rep['h']==live['h'] else 'DIFF'} diff {d and (d[0], d[1][0])} {rep['alog']}")
@@ -128,6 +131,12 @@ async def main():
         G1, p1 = await join('ben', code, H); await H.evaluate("closeMenu()")
         ok &= await check('after rejoin', [H, G1, G2])
         await drive([H, G1, G2], seg); ok &= await check('seg2', [H, G1, G2])
+        # absichtliche Abweichung beim Gast: muss automatisch durch den Stand des Hosts ersetzt werden
+        await settle([H, G1, G2])
+        await G1.evaluate("(()=>{ const h=heroList().find(x=>!x.dead); if(h){ h.hp=Math.max(1,h.hp-3); h.gold+=7; } })()")
+        await drive([H, G1, G2], 6); await asyncio.sleep(8); await settle([H, G1, G2])
+        r = await G1.evaluate("ALOG.sess.l.filter(x=>/desync|took over|resync/i.test(x)).slice(-3)")
+        note(f"forced desync: {r}"); ok &= await check('after forced desync', [H, G1, G2])
         await leave(G1, p1, H); await drive([H, G2], 10); G1, p1 = await join('ben', code, H)
         await drive([H, G1, G2], seg); ok &= await check('seg3', [H, G1, G2])
         await leave(G2, p2, H); G2, p2 = await join('cara', code, H)

@@ -105,8 +105,9 @@ const C3_LOGBTN = `<button class="mbtn b-sec" id="c3SyncLog" onclick="alogExport
    wird das protokolliert (Hinweis auf eine nicht deterministische Aktion beim Host) statt still im Kreis zu laufen. */
 function c3SyncDlg(q){
   NET.dsN = (NET.caughtAt && Date.now() - NET.caughtAt < 30000) ? (NET.dsN || 0) + 1 : 1;
-  if(NET.dsN > 1) alog(`coop: desync again right after reloading (${NET.dsN}x) – the host's run differs from its own action log`);
-  showOverlay(`<h1>Out of sync</h1><p>Your game differed from the host's (action ${q}). Reloading the run from the host… <b class="c3cu"></b></p><div class="spinner"></div>
+  if(NET.dsN > 1) alog(`coop: desync again right after resyncing (${NET.dsN}x)`);
+  if(NET.dsN < 3) return;                                               // 05.12.: normal übernimmt der Gast still den Stand des Hosts ("Resynced with host")
+  showOverlay(`<h1>Out of sync</h1><p>Your game keeps differing from the host's (action ${q}). Reloading the run from the host… <b class="c3cu"></b></p><div class="spinner"></div>
     <p class="keys">If this keeps happening, save your log and send it together with the host's log.</p><div class="mrow">${C3_LOGBTN}</div>`, null);
 }
 /* Host bittet nach einem gemeldeten Sync-Fehler alle Gäste, ihren stateHash-Verlauf ins Protokoll zu schreiben */
@@ -115,3 +116,96 @@ function c3SyncDlg(q){
     try { if(NET.g && !NET.isHost && !NET.dslogOn){ NET.dslogOn = true; listen('dslog', msg => { if(msg.peer === NET.hostPeer && msg.data && msg.data.q !== NET.dsLogged){ NET.dsLogged = msg.data.q; c3DsLog('guest, on host request', msg.data.q); } }); } } catch(e){}
     return r; }; }
 { const _ln = leaveNet; leaveNet = async function(){ NET.dslogOn = false; return _ln.apply(this, arguments); }; }
+/* ===== Koop mit Schnappschuss (05.12.): Rückkehr und Neu-Synchronisieren =====
+   Statt den ganzen Run (2600+ Aktionen) nachzuspielen, schickt der Host einem (zurückkehrenden) Gast seinen aktuellen
+   Spielzustand (c3SnapTake, auch mitten im Kampf, sobald gerade keine Aktion läuft). Auch bei einem erkannten Desync
+   übernimmt der Gast so den Stand des Hosts ("Resynced with host"). Rückfall: das alte Nachspielen (needfull). */
+const C3_SNAP_CHUNK = 48000;
+async function c3SnapSend(to, why){
+  for(let i = 0; i < 30 && !c3SnapIdle(); i++) await new Promise(r => setTimeout(r, 100));      // kurz Ruhe abwarten (max. 3 s)
+  if(!S.runActive) throw new Error('no run');
+  let q, sn, rest = [];
+  if(c3SnapIdle()){ q = NET.seq; sn = c3SnapTake(); }
+  else {                                                                // Host beschäftigt: letzter Raum-Schnappschuss + Aktionen danach
+    const R = C3SV.snap; if(!R || !NET.runStart) throw new Error('host busy');
+    q = NET.runStart + R.n - 1; sn = R.data;
+    for(let k = q + 1; k <= NET.seq; k++){ if(!NET.log[k]) throw new Error('log gap'); rest.push(NET.log[k]); }
+  }
+  const txt = JSON.stringify({sn, rest}), id = q + ':' + Date.now().toString(36), n = Math.ceil(txt.length / C3_SNAP_CHUNK);
+  alog(`coop: sending state to a player (${why || 'join'}), action ${q}${rest.length ? ' + ' + rest.length + ' actions' : ''}, ${Math.round(txt.length / 1024)} KB`);
+  for(let i = 0; i < n; i++){
+    const part = txt.slice(i * C3_SNAP_CHUNK, (i + 1) * C3_SNAP_CHUNK);
+    setTimeout(() => NET.g && NET.g.emit('snapx', {to, id, q, i, n, part, why:why || 'join'}).catch(() => {}), i * 50);
+  }
+}
+{ const _ss = sendSync; sendSync = function(to){
+    if(!NET.isHost) return _ss.apply(this, arguments);
+    const ds = NET.c3ds && NET.c3ds[to] && Date.now() - NET.c3ds[to] < 8000; if(ds) delete NET.c3ds[to];
+    c3SnapSend(to, ds ? 'desync' : 'join').catch(e => { alog('coop: state send failed (' + (e && e.message) + '), sending the action log'); _ss.call(this, to); });
+  }; }
+/* Host: zusätzliche Kanäle (vollständiges Nachspielen als Rückfall, Desync-Anlass) */
+{ const _hg = hostGame; hostGame = async function(){
+    const r = await _hg.apply(this, arguments);
+    try { if(NET.g && NET.isHost && !NET.c3hostOn){ NET.c3hostOn = true;
+      listen('needfull', msg => { if(NET.guests[msg.peer] && S.runActive && msg.data && msg.data.me){ alog('coop: player asked for the full action log'); _c3SendFull(msg.data.me); } });
+      listen('dsfix', msg => { if(NET.guests[msg.peer] && msg.data) alog(`coop: player resynced at action ${msg.data.q} (host hash ${msg.data.hh}, theirs ${msg.data.mine}), ${msg.data.ok ? 'ok' : 'FAILED'}`); });
+    } } catch(e){}
+    return r; }; }
+function _c3SendFull(to){                                                // altes Verfahren: alle Aktionen seit dem Start
+  const from = NET.runStart || 1, acts = []; for(let q = from; q <= NET.seq; q++) acts.push(NET.log[q]);
+  if(acts.some(a => !a)){ alog('coop: full action log not available (continued from a room snapshot)'); return; }
+  for(let i = 0, k = 0; i < acts.length; i += 60, k++) setTimeout(() => NET.g && NET.g.emit('sync', {to, from, total:acts.length, at:i, acts:acts.slice(i, i + 60)}).catch(() => {}), k * 120);
+}
+{ const _ln2 = leaveNet; leaveNet = async function(){ NET.c3hostOn = false; NET.c3guestOn = false; return _ln2.apply(this, arguments); }; }
+/* Gast: Schnappschuss empfangen und übernehmen */
+function c3SnapGuestApply(d, txt){
+  const t0 = performance.now(), prevHash = STATE_HASH[NET.done] || 0;
+  let ok = false, err = '';
+  let rest = [];
+  try { const P = JSON.parse(txt), sn = P.sn || P; rest = P.rest || []; S.mode = 'guest'; FASTFWD = false;
+    ok = c3SnapApply(sn);
+    NET.expect = d.q + 1; NET.buf = {}; STATE_HASH[d.q] = stateHash(); NET.done = d.q;
+    if(!ok) err = 'hash differs after restoring';
+  } catch(e){ err = String(e && e.message || e).slice(0, 120); console.error(e); }
+  if(ok && rest.length){ c3SnapRest(d, rest); return; }
+  if(err && !ok){
+    alog(`coop: taking over the host's state failed (${err}), asking for the full action log`);
+    NET.lateJoin = true; NET.sync = null; NET.pend = {};
+    NET.g && NET.g.emit('needfull', {me:NET.me}).catch(() => {});
+    return;
+  }
+  c3SnapDone(d, t0, prevHash);
+}
+async function c3SnapRest(d, rest){                                     // Aktionen nach dem Raum-Schnappschuss schnell nachspielen
+  const t0 = performance.now(), stg = document.getElementById('stage');
+  FASTFWD = true; C3SV.resuming = true; C3SV.chk = null; C3SV.done = 0; C3SV.total = rest.length; C3SV.lastYield = performance.now();
+  try { rest.forEach((a, i) => guestReceive(d.q + 1 + i, a));
+    for(let n = 0; (qRunning || Q.length) && n < 4800; n++) await new Promise(r => setTimeout(r, 25)); }
+  finally { FASTFWD = false; C3SV.resuming = false; if(stg) stg.style.display = ''; }
+  try { c3SnapScreen(); } catch(e){}
+  c3SnapDone({...d, q:d.q + rest.length}, t0, 0);
+}
+function c3SnapDone(d, t0, prevHash){
+  NET.lateJoin = false; NET.caughtAt = Date.now();
+  const pend = NET.pend; NET.pend = {};
+  Object.keys(pend).map(Number).filter(q => q > d.q).sort((x, y) => x - y).forEach(q => guestReceive(q, pend[q]));
+  try { if(document.querySelector('#overlay.show #panel .c3cu')) $('#overlay').classList.remove('show'); } catch(e){}
+  refreshUI(); try { postFlow(); } catch(e){}
+  alog(`coop: took over the host's state (${d.why}), action ${d.q}, room ${S.room || 0}, ${Math.round(performance.now() - t0)} ms`);
+  if(d.why === 'desync'){ toast('Resynced with host'); try { NET.g && NET.g.emit('dsfix', {q:d.q, hh:STATE_HASH[d.q], mine:prevHash, ok:true}).catch(() => {}); } catch(e){} }
+  else toast(S.party.some(mine) ? 'You joined the run.' : 'You joined the run – the host can give you heroes.');
+}
+{ const _jg3 = joinGame; joinGame = async function(){
+    const r = await _jg3.apply(this, arguments);
+    try { if(NET.g && !NET.isHost && !NET.c3guestOn){ NET.c3guestOn = true;
+      listen('snapx', msg => {
+        const d = msg.data; if(!d || d.to !== NET.me || (NET.hostPeer && msg.peer !== NET.hostPeer)) return;
+        if(!NET.snapIn || NET.snapIn.id !== d.id){ NET.snapIn = {id:d.id, n:d.n, parts:[], got:0}; NET.lateJoin = true; }
+        const B = NET.snapIn; if(B.parts[d.i] == null){ B.parts[d.i] = d.part; B.got++; }
+        const p = document.querySelector('#overlay.show #panel .c3cu'); if(p) p.textContent = Math.round(B.got / B.n * 100) + '%';
+        if(B.got >= B.n){ NET.snapIn = null; c3SnapGuestApply(d, B.parts.join('')); }
+      });
+    } } catch(e){}
+    return r; }; }
+/* Desync: der Gast meldet ihn (dsrep) kurz vor 'needsync' – der Host schickt dann seinen Stand mit Anlass 'desync' */
+{ const _dg = c3DsGot; c3DsGot = function(d){ try { if(d && d.me) (NET.c3ds = NET.c3ds || {})[d.me] = Date.now(); } catch(e){} return _dg.apply(this, arguments); }; }

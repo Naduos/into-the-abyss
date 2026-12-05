@@ -4,17 +4,42 @@
 const C3_SAVE_KEY = 'abyssRunSave';
 const C3SV = {resuming:false, done:0, total:0, timer:0, over:false, lastYield:0};
 const C3_SAVE_BAK = 'abyssRunSave.bak', C3_OLDMSG = "This run was saved with an older version and can't be continued.";
-function c3SaveRead(){
+/* 05.12.: 3 Speicherplätze. Schlüssel abyssSlot1..3 (Spielstand), .bak (Sicherung je Platz), .log (volles Aktionsprotokoll, zur Fehlersuche
+   und als Rückfall). Der alte Einzel-Spielstand (abyssRunSave) wandert beim Start automatisch in Platz 1.
+   Speicherort: localStorage der Seite (exe: WebView2-Datenordner user://webview, Browser: Seitenspeicher). */
+const C3_SLOTS = 3;
+const c3SlotKey = n => 'abyssSlot' + (n || C3SV.slot || 1);
+try { C3SV.slot = Math.min(C3_SLOTS, Math.max(1, +localStorage.getItem('abyssSlotCur') || 1)); } catch(e){ C3SV.slot = 1; }
+function c3SlotUse(n){ C3SV.slot = n; try { localStorage.setItem('abyssSlotCur', String(n)); } catch(e){} }
+(function c3SlotMigrate(){ try {
+  const old = localStorage.getItem(C3_SAVE_KEY), oldBak = localStorage.getItem(C3_SAVE_BAK);
+  if(old && !localStorage.getItem(c3SlotKey(1))){ localStorage.setItem(c3SlotKey(1), old); localStorage.removeItem(C3_SAVE_KEY); alog('save: old save moved to slot 1'); }
+  if(oldBak && !localStorage.getItem(c3SlotKey(1) + '.bak')){ localStorage.setItem(c3SlotKey(1) + '.bak', oldBak); localStorage.removeItem(C3_SAVE_BAK); }
+} catch(e){} })();
+function c3SaveRead(slot){
   let raw = null;
-  try { raw = localStorage.getItem(C3_SAVE_KEY); if(!raw) return null; const s = JSON.parse(raw); if(s && s.v === 1 && s.acts && s.acts.length) return s; throw new Error('invalid save'); }
-  catch(e){ if(raw) c3SaveBackup('unreadable save (' + String(e.message).slice(0, 40) + ')'); C3SV.note = 'This saved run is damaged and can\'t be continued.'; return null; }
+  try { raw = localStorage.getItem(c3SlotKey(slot)); if(!raw) return null; const s = JSON.parse(raw);
+    if(s && s.v === 1 && s.acts && s.acts.length) return s;
+    if(s && s.v === 2 && s.start && (s.snap || (s.acts && s.acts.length))) return s;
+    throw new Error('invalid save'); }
+  catch(e){ if(raw) c3SaveBackup('unreadable save (' + String(e.message).slice(0, 40) + ')', slot); C3SV.note = 'This saved run is damaged and can\'t be continued.'; return null; }
 }
-/* Spielstand nie still löschen: bei Fehlern in die Sicherung (abyssRunSave.bak, nur 1, neuester gewinnt) verschieben */
-function c3SaveBackup(reason){
-  try { const raw = localStorage.getItem(C3_SAVE_KEY); if(raw){ localStorage.setItem(C3_SAVE_BAK, raw); localStorage.removeItem(C3_SAVE_KEY); } alog('save moved to backup: ' + reason); }
+/* Spielstand nie still löschen: bei Fehlern in die Sicherung des Platzes (abyssSlotN.bak, neuester gewinnt) verschieben */
+function c3SaveBackup(reason, slot){
+  const k = c3SlotKey(slot);
+  try { const raw = localStorage.getItem(k); if(raw){ c3StoreSet(k + '.bak', raw); localStorage.removeItem(k); } alog(`save moved to backup (slot ${slot || C3SV.slot}): ${reason}`); }
   catch(e){ alog('save backup failed: ' + reason); }
 }
-function c3SaveDrop(reason){ try { if(localStorage.getItem(C3_SAVE_KEY)) alog('save deleted: ' + (reason || 'run ended')); localStorage.removeItem(C3_SAVE_KEY); } catch(e){} }
+function c3SaveDrop(reason, slot){ const k = c3SlotKey(slot); try { if(localStorage.getItem(k)) alog(`save deleted (slot ${slot || C3SV.slot}): ${reason || 'run ended'}`); localStorage.removeItem(k); localStorage.removeItem(k + '.log'); } catch(e){} }
+/* Schreiben mit Platzreserve: ist der Speicher voll, erst fremde Protokolle, dann fremde Sicherungen opfern (nie Spielstände) */
+function c3StoreSet(k, v){
+  try { localStorage.setItem(k, v); return true; } catch(e){}
+  const cur = c3SlotKey();
+  for(const suf of ['.log', '.bak']) for(let n = 1; n <= C3_SLOTS; n++){ const x = c3SlotKey(n) + suf; if(x === k || (c3SlotKey(n) === cur && suf === '.log')) continue;
+    if(localStorage.getItem(x) != null){ localStorage.removeItem(x); alog('storage full: removed ' + x);
+      try { localStorage.setItem(k, v); return true; } catch(e){} } }
+  alog('storage full: could not write ' + k + ' (' + Math.round(v.length / 1024) + ' KB)'); return false;
+}
 /* Build-Nummer des Spielstands gegen die laufende Version prüfen (ohne Build-Angabe, z. B. Dev: kein Sperren) */
 function c3SaveCompat(sv){ const b = typeof aBuild === 'function' ? aBuild() : 0; return !(sv && sv.build && b && sv.build !== b); }
 function c3SaveNow(){
@@ -22,16 +47,17 @@ function c3SaveNow(){
     clearTimeout(C3SV.timer); C3SV.timer = 0;
     if(C3SV.resuming || FASTFWD || PREVIEW || C3SV.over || !S.runActive || S.mode === 'guest' || !NET.runStart || S.phase === 'lost') return;
     if(qRunning || Q.length){ C3SV.timer = setTimeout(c3SaveNow, 400); return; }
-    const acts = []; for(let q = NET.runStart; q <= NET.seq; q++) if(NET.log[q]) acts.push(NET.log[q]);
-    if(!acts.length || acts[0].t !== 'start') return;
+    let acts = []; for(let q = NET.runStart; q <= NET.seq; q++) acts.push(NET.log[q]);
+    if(!acts.length || !acts[0] || acts[0].t !== 'start') return;
+    if(!C3SV.snap && acts.some(a => !a)) acts = acts.filter(Boolean);      // ohne Schnappschuss wie bisher: nur vorhandene Aktionen
     const party = (S.party || []).filter(id => S.heroes[id]);
     const sv = {v:1, build:(window.GAME_VER && window.GAME_VER.build) || 0, label:(window.GAME_VER && window.GAME_VER.label) || 'dev', at:Date.now(),
       room:S.room || 0, biome:S.biome || null, coop:acts[0].mode === 'coop' || Object.values(S.roles || {}).some(r => r !== 'host'),
-      heroes:party.map(id => ({id, name:(typeof heroLabel === 'function' ? heroLabel(id) : id)})), hash:stateHash(), n:acts.length, acts};
+      heroes:party.map(id => ({id, spec:S.heroes[id].spec || null, name:(typeof heroLabel === 'function' ? heroLabel(id) : id)})), hash:stateHash(), n:acts.length, acts};
     const key = JSON.stringify(acts[0]);
     if(C3SV.curKey !== key){                                          // erster Speicherstand dieses Runs: einen fremden alten sichern
-      const old = localStorage.getItem(C3_SAVE_KEY);
-      if(old){ let same = false; try { same = JSON.stringify(JSON.parse(old).acts[0]) === key; } catch(e){} if(!same) c3SaveBackup('replaced by a new run'); }
+      const old = localStorage.getItem(c3SlotKey());
+      if(old){ let same = false; try { const o = JSON.parse(old); same = JSON.stringify(o.start || o.acts[0]) === key; } catch(e){} if(!same){ c3SaveBackup('replaced by a new run'); localStorage.removeItem(c3SlotKey() + '.log'); } }
       C3SV.curKey = key; alog('save write: first save of this run');
     } else if(C3SV.lastRoom !== sv.room){ alog('save write: room ' + sv.room + ', ' + acts.length + ' actions'); }
     C3SV.lastRoom = sv.room;
@@ -42,7 +68,13 @@ function c3SaveNow(){
     const cp = C3SV.cp || (C3SV.cp = []), lc = cp[cp.length - 1];
     if(!lc || lc[0] !== sv.n){ cp.push([sv.n, sv.hash, sv.room]); if(cp.length > 3000) C3SV.cp = cp.filter((x, i) => i % 2 || i > cp.length - 200); }
     sv.cp = C3SV.cp;
-    localStorage.setItem(C3_SAVE_KEY, JSON.stringify(sv));
+    /* 05.12.: Raum-Schnappschuss (auf der Karte): Spielstand = Schnappschuss + Aktionen danach; volles Protokoll separat (.log) */
+    if(C3SV.snap && C3SV.snap.fresh){ const sn = C3SV.snap; sn.fresh = false;
+      if(!acts.some(a => !a)) c3StoreSet(c3SlotKey() + '.log', JSON.stringify({start:key, acts:acts.slice(0, sn.n)}));
+      alog(`save: room snapshot (slot ${C3SV.slot}), room ${sn.data.room}, ${sn.n} actions, ${Math.round(JSON.stringify(sn.data).length / 1024)} KB, ${sn.ms} ms`); }
+    if(C3SV.snap && C3SV.snap.n <= acts.length){ sv.v = 2; sv.start = acts[0]; sv.base = C3SV.snap.n; sv.snap = C3SV.snap.data; sv.acts = acts.slice(C3SV.snap.n); }
+    sv.slot = C3SV.slot;
+    c3StoreSet(c3SlotKey(), JSON.stringify(sv));
   } catch(e){ console.warn('Speichern fehlgeschlagen', e); }
 }
 function c3SaveSoon(){ if(C3SV.resuming || FASTFWD) return; clearTimeout(C3SV.timer); C3SV.timer = setTimeout(c3SaveNow, 700); }
@@ -62,8 +94,14 @@ addEventListener('visibilitychange', () => { if(document.hidden) c3SaveNow(); })
         else if(!K.bad) K.bad = {i:C3SV.done, t:a && a.t, room:S.room || 0}; }
       return r;
     }
-    if(a && a.t === 'start'){ C3SV.over = false; NET.owners = {}; alog(`run start, ${(a.party || []).length} heroes, ${a.mode || 'solo'}`); }
+    if(a && a.t === 'start'){ C3SV.over = false; NET.owners = {}; C3SV.snap = null; C3SV.snapRoom = null; alog(`run start, ${(a.party || []).length} heroes, ${a.mode || 'solo'}`); }
+    /* Raum-Schnappschuss, sobald die Karte offen ist (Stand nach der vorigen bzw. dieser Aktion); geschrieben mit dem nächsten Speichern */
+    const snapMap = after => { if(S.phase !== 'map' || C3SV.snapRoom === S.room || PREVIEW || FASTFWD || S.mode === 'guest' || !S.runActive) return;
+      const q = SEQ_OF.get(a); if(!q || !NET.runStart || q < NET.runStart) return;
+      const t0 = performance.now(); C3SV.snap = {n:q - NET.runStart + (after ? 1 : 0), data:c3SnapTake(), fresh:true}; C3SV.snap.ms = Math.round(performance.now() - t0); C3SV.snapRoom = S.room; };
+    try { snapMap(false); } catch(e){ C3SV.snap = null; alog('save: snapshot failed: ' + String(e && e.message || e).slice(0, 100)); }
     const r = await _ex.apply(this, arguments);
+    try { snapMap(true); } catch(e){ C3SV.snap = null; alog('save: snapshot failed: ' + String(e && e.message || e).slice(0, 100)); }
     if(a && a.t === 'tolobby'){ C3SV.over = true; c3SaveDrop('restart / new run'); alog('run end: back to lobby'); }
     else c3SaveSoon();
     return r; }; }
@@ -166,7 +204,9 @@ async function c3LoadHide(){
 async function c3ResumeRun(){
   const sv = c3SaveRead(); if(!sv) return showTitle(C3SV.note || '');
   if(!c3SaveCompat(sv)){ alog(`continue refused: save build ${sv.build}, game build ${aBuild()}`); return showTitle(C3_OLDMSG); }
-  alog(`continue start: room ${sv.room}, ${sv.n} actions, save version ${sv.label || '?'}`);
+  C3SV.snap = null; C3SV.snapRoom = null;
+  if(sv.v === 2) return c3ResumeSnap(sv);
+  alog(`continue start (slot ${C3SV.slot}): room ${sv.room}, ${sv.n} actions, save version ${sv.label || '?'}`);
   c3LoadShow(sv); try { AUDIO.music('title'); } catch(e){}
   await new Promise(r => setTimeout(r, 350));
   if(NET.g || S.mode !== 'solo'){ try { await leaveNet(); } catch(e){} }
@@ -200,7 +240,7 @@ async function c3ResumeRun(){
       C3SV.resuming = false; NET.isHost = false;
       resetRunState(); const ps0 = $('#playerSide'); if(ps0) ps0.innerHTML = ''; S.runActive = false;
       c3SaveBackup('replay failed (' + why + '), falling back to action ' + g[0]);
-      try { localStorage.setItem(C3_SAVE_KEY, JSON.stringify(sv2)); alog(`continue: falling back to the last good checkpoint (action ${g[0]} of ${sv.acts.length}, room ${g[2]})`); }
+      try { localStorage.setItem(c3SlotKey(), JSON.stringify(sv2)); alog(`continue: falling back to the last good checkpoint (action ${g[0]} of ${sv.acts.length}, room ${g[2]})`); }
       catch(e){ alog('continue: fallback save failed'); }
       await c3LoadHide();
       return c3ResumeRun();
@@ -237,22 +277,74 @@ function c3SaveInfo(sv){
     return r; }; }
 function c3TitleCont(){
     try {
-      const sv = c3SaveRead(), main = $('#tiMain'), play = $('#tiPlay');
-      if(!sv && C3SV.note && main && !$('#tiNote')){ const p = document.createElement('p'); p.className = 'err'; p.id = 'tiNote'; p.textContent = C3SV.note; main.parentNode.insertBefore(p, main); C3SV.note = ''; }
-      if(sv && main && play && !$('#tiCont')){
-        const ok = c3SaveCompat(sv);
+      const main = $('#tiMain'), play = $('#tiPlay'), all = c3SlotList(), used = all.filter(x => x.sv);
+      if(!used.length && C3SV.note && main && !$('#tiNote')){ const p = document.createElement('p'); p.className = 'err'; p.id = 'tiNote'; p.textContent = C3SV.note; main.parentNode.insertBefore(p, main); C3SV.note = ''; }
+      if(used.length && main && play && !$('#tiCont')){
+        const last = used.slice().sort((x, y) => (y.sv.at || 0) - (x.sv.at || 0))[0];
         const b = document.createElement('button'); b.className = 'ti-btn ti-play ti-cont'; b.id = 'tiCont';
-        b.innerHTML = ok ? `Continue<small>${c3SaveInfo(sv)}</small>` : 'Continue<small class="ti-old">Saved with an older version</small>';   // alte Version: dezenter Hinweis im Button statt roter Zeile
+        b.innerHTML = `Continue<small>${used.length > 1 ? used.length + ' saved runs' : c3SaveInfo(last.sv)}</small>`;
         main.insertBefore(b, play); play.classList.remove('ti-play'); play.classList.add('ti-sec'); play.textContent = 'New Run';
-        if(ok) b.onclick = () => c3ResumeRun(); else { b.disabled = true; b.style.opacity = '.7'; b.style.cursor = 'not-allowed'; }
-        const guard = (id) => { const x = $(id); if(!x) return; const fn = x.onclick; x.onclick = ev => {
-            const cur = c3SaveRead();
-            if(!cur || !c3SaveCompat(cur)) return fn && fn.call(x, ev);       // nichts Fortsetzbares: keine Rückfrage (alter Stand wird gesichert)
-            c3Confirm('Start a new run?', 'Your saved run will be lost.', 'New Run', () => fn && fn.call(x, ev)); }; };
-        guard('#tiSolo'); guard('#tiHost');
+        b.onclick = () => c3SlotMenu('continue');
       }
+      /* Neuer Run (Solo / Host): erst Speicherplatz wählen */
+      const guard = (id) => { const x = $(id); if(!x || x._c3slot) return; const fn = x.onclick; x._c3slot = true;
+        x.onclick = ev => c3SlotMenu('new', () => fn && fn.call(x, ev)); };
+      guard('#tiSolo'); guard('#tiHost');
     } catch(e){ console.warn(e); }
 }
+function c3SlotList(){ const L = []; for(let n = 1; n <= C3_SLOTS; n++){ let sv = null; try { const raw = localStorage.getItem(c3SlotKey(n)); if(raw){ const o = JSON.parse(raw); if(o && (o.v === 1 || o.v === 2)) sv = o; } } catch(e){} L.push({n, sv}); } return L; }
+function c3SlotFace(h){
+  try { const svg = (h.spec && SPEC_ART[h.spec]) || SVG[clsOf(h.id)] || ''; const m = /width="(\d+)" height="(\d+)"/.exec(svg), ratio = m ? m[2] / m[1] : 1.3;
+    return svgUid(svg.replace(/width="\d+" height="\d+"/, `width="30" height="${Math.round(30 * ratio)}"`)); } catch(e){ return ''; }
+}
+/* Speicherplätze: Fortsetzen (mode 'continue') oder Platz für einen neuen Run wählen (mode 'new') */
+function c3SlotMenu(mode, onNew){
+  const old = document.getElementById('c3Slots'); if(old) old.remove();
+  const o = document.createElement('div'); o.className = 'c3conf'; o.id = 'c3Slots';
+  const pad = n => String(n).padStart(2, '0');
+  const tile = ({n, sv}) => {
+    if(!sv) return `<div class="c3slot empty" data-n="${n}"><b class="c3s-n">Slot ${n}</b><div class="c3s-empty">${mode === 'new' ? 'Empty – start here' : 'Empty'}</div></div>`;
+    const ok = c3SaveCompat(sv), d = new Date(sv.at || 0), bi = sv.biome && BIOMES[sv.biome] ? BIOMES[sv.biome].name : '';
+    return `<div class="c3slot${ok ? '' : ' old'}" data-n="${n}"><b class="c3s-n">Slot ${n}</b><button class="c3s-del" data-del="${n}" data-tip="Delete this run">✕</button>
+      <div class="c3s-heroes">${(sv.heroes || []).map(h => `<span title="${h.name}">${c3SlotFace(h)}</span>`).join('')}</div>
+      <div class="c3s-room">Room ${sv.room || 1}${bi ? `<br><i>${bi}</i>` : ''}</div>
+      <div class="c3s-meta">${sv.coop ? 'Co-op' : 'Solo'}, ${pad(d.getDate())}.${pad(d.getMonth() + 1)}. ${pad(d.getHours())}:${pad(d.getMinutes())}</div>
+      ${ok ? '' : '<div class="c3s-old">Saved with an older version</div>'}</div>`; };
+  const draw = () => {
+    o.innerHTML = `<div class="c3conf-box c3slots-box"><h2>${mode === 'new' ? 'Choose a save slot' : 'Continue'}</h2>
+      <p>${mode === 'new' ? 'Your new run is saved in this slot.' : 'Pick the run you want to continue.'}</p>
+      <div class="c3slots">${c3SlotList().map(tile).join('')}</div><div class="mrow"><button class="mbtn b-sec" data-k="no">Back</button></div></div>`; };
+  draw();
+  o.onclick = ev => {
+    const t = ev.target.closest ? ev.target : null;
+    if(ev.target === o || (t && t.dataset.k === 'no')){ o.remove(); return; }
+    const del = t && t.closest('[data-del]');
+    if(del){ ev.stopPropagation(); const n = +del.dataset.del;
+      c3Confirm('Delete this run?', `Slot ${n} will be emptied. This can't be undone.`, 'Delete', () => { c3SaveBackup('deleted by the player', n); localStorage.removeItem(c3SlotKey(n) + '.log'); draw(); try { const c = $('#tiCont'); if(c && !c3SlotList().some(x => x.sv)) location.reload(); } catch(e){} });
+      return; }
+    const tl = t && t.closest('.c3slot'); if(!tl) return;
+    const n = +tl.dataset.n, sv = c3SlotList()[n - 1].sv;
+    if(mode === 'continue'){ if(!sv || !c3SaveCompat(sv)) return; o.remove(); c3SlotUse(n); alog('continue: slot ' + n); return c3ResumeRun(); }
+    const go = () => { o.remove(); c3SlotUse(n); C3SV.curKey = null; C3SV.snap = null; alog('new run: slot ' + n); onNew && onNew(); };
+    if(sv) c3Confirm('Overwrite?', `Slot ${n} already holds a run (room ${sv.room || 1}). Starting here replaces it.`, 'Overwrite', go); else go();
+  };
+  document.body.appendChild(o);
+}
+(function(){ try { const st = document.createElement('style'); st.textContent = `
+.c3slots-box{max-width:none;width:min(860px,92vw)}
+.c3slots{display:flex;gap:14px;justify-content:center;margin:12px 0 6px}
+.c3slot{position:relative;flex:1;min-height:150px;padding:10px 10px 8px;border:2px solid #6b5a40;border-radius:9px;background:linear-gradient(#2a2136,#181220);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:6px;transition:border-color .15s,transform .15s}
+.c3slot:hover{border-color:#ffd36b;transform:translateY(-2px)}
+.c3slot.empty{justify-content:center;opacity:.8;border-style:dashed}
+.c3slot.old{opacity:.6;cursor:not-allowed}
+.c3s-n{font-size:13px;letter-spacing:.06em;color:#ffd36b;align-self:flex-start}
+.c3s-empty{font:14px Georgia,serif;opacity:.75}
+.c3s-heroes{display:flex;gap:4px;align-items:flex-end;min-height:42px}
+.c3s-room{font-size:15px;text-align:center}.c3s-room i{font:12px Georgia,serif;opacity:.8}
+.c3s-meta,.c3s-old{font:12px Georgia,serif;opacity:.75}.c3s-old{color:#e0a080}
+.c3s-del{position:absolute;top:6px;right:6px;width:24px;height:24px;border-radius:50%;border:1px solid #6b5a40;background:#1a1222;color:#e9dcc0;font-size:12px;line-height:20px;cursor:pointer;padding:0}
+.c3s-del:hover{background:#5a1f24;border-color:#e07070}`; document.head.appendChild(st); } catch(e){} })();
+try { alog('storage: ' + c3SlotList().map(x => `slot ${x.n} ${x.sv ? 'room ' + (x.sv.room || 1) + ' v' + x.sv.v : 'empty'}`).join(', ') + `, current slot ${C3SV.slot} (${typeof GODOT !== 'undefined' && GODOT ? 'exe: WebView2 data folder' : 'browser storage'})`); } catch(e){}
 c3TitleCont(); addEventListener('DOMContentLoaded', () => setTimeout(c3TitleCont, 0));
 function c3Confirm(title, text, yes, cb){
   const o = document.createElement('div'); o.className = 'c3conf';
@@ -327,7 +419,7 @@ function c3SnapEnc(root){
     if(v instanceof Set) return {$i:id, $s:[...v].map(x => enc(x, p))};
     const pr = Object.getPrototypeOf(v);
     if(pr !== Object.prototype && pr !== null){ miss.add('class ' + ((v.constructor && v.constructor.name) || '?') + ' ' + p); return null; }
-    const o = {}; for(const k of Object.keys(v)) if(!C3_SNAP_UI.has(k)) o[k] = enc(v[k], p + '.' + k); return {$i:id, $o:o};
+    const o = {}; for(const k of Object.keys(v)){ const x = v[k]; if(C3_SNAP_UI.has(k) || (x && typeof Node !== 'undefined' && x instanceof Node)) continue; o[k] = enc(x, p + '.' + k); } return {$i:id, $o:o};
   };
   return {data:enc(root, 'S'), miss:[...miss]};
 }
@@ -347,9 +439,9 @@ function c3SnapDec(x){
   };
   return dec(x);
 }
-const C3_SNAP_SKIP = new Set(['runId', 'paused', 'waiting']);
+const C3_SNAP_SKIP = new Set(['runId', 'paused', 'waiting', 'mode', 'active', 'selected', 'selKind', 'uiHero', 'viewOverride', 'peekPin', 'peek', 'postPick']);   // lokal je Client
 /* reine Anzeige-Felder (Animationen, Schwebetexte, DOM) – gehören nicht zum Spielzustand */
-const C3_SNAP_UI = new Set(['el', '_gxCard', '_atkN', '_gxHitsTotal', '_gxAtkType', '_lastTgt', '_dq', '_atkLast', '_atkCard', '_sgGest', '_atkGap', '_idleLast', '_lastFloat', '_txtF', '_incHits', '_incRaw', 'readySent', '_rsAt']);   // readySent: nur 'mein ready ist unterwegs' (lokal)
+const C3_SNAP_UI = new Set(['el', '_gxCard', '_atkN', '_gxHitsTotal', '_gxAtkType', '_lastTgt', '_dq', '_atkLast', '_atkCard', '_sgGest', '_atkGap', '_idleLast', '_lastFloat', '_txtF', '_incHits', '_incRaw', 'readySent', '_rsAt', '_c3cd']);   // readySent: nur 'mein ready ist unterwegs' (lokal)
 /* Schnappschuss nur in Ruhe (keine Aktion läuft, keine Vorschau) */
 const c3SnapIdle = () => !qRunning && !Q.length && !PREVIEW && !FASTFWD;
 function c3SnapTake(){
@@ -360,9 +452,11 @@ function c3SnapTake(){
   return {v:1, S:r.data, x, hash:stateHash(), room:S.room || 0, phase:S.phase, miss:r.miss.length};
 }
 /* Anzeige nach dem Wiederherstellen neu aufbauen (Einheiten, Hintergrund, Bildschirm der Phase) */
-function c3SnapDom(){
+function c3SnapDom(){ c3SnapUnits(); c3SnapScreen(); }
+function c3SnapUnits(){
+  try { hideTitle(); hideHeroSelect(); } catch(e){}
   const ps = $('#playerSide'), es = $('#enemySide');
-  if(ps){ ps.innerHTML = '';
+  if(ps){ ps.innerHTML = ''; ps.classList.toggle('crowd', (S.party || []).length >= 4);
     for(const id of (S.party || []).slice().reverse()){ const h = S.heroes && S.heroes[id]; if(!h) continue; const el = buildUnit(h, true); if(id !== S.party[0]) el.classList.add('back'); ps.appendChild(el); }
     for(const id in S.heroes || {}) if(!(S.party || []).includes(id)){ const el = buildUnit(S.heroes[id], true); el.classList.add('ally'); ps.appendChild(el); }
     try { arrangePlayerSide(); } catch(e){} }
@@ -371,6 +465,8 @@ function c3SnapDom(){
     for(const e of L){ const el = buildUnit(e, false); if(e.dead) el.style.display = 'none'; es.appendChild(el); } }
   try { if(S.biome){ setBiomeBg(S.biome); updateBiomeLabel(); } } catch(e){}
   try { heroList().forEach(u => updateUnit(u)); (S.enemies || []).forEach(u => { if(!u.dead) updateUnit(u); }); } catch(e){}
+}
+function c3SnapScreen(){
   hideAllScreens();
   try {
     const ph = S.phase;
@@ -389,6 +485,68 @@ function c3SnapApply(sn){
   for(const k of Object.keys(S)) if(!C3_SNAP_SKIP.has(k)) delete S[k];
   Object.assign(S, dec); S.paused = false; S.waiting = false;
   for(const [k, , set] of C3_SNAP_EXTRA) if(k in xs) set(xs[k]);
-  if(!PREVIEW && !FASTFWD && !(C3SV.resuming)) c3SnapDom();
+  if(!PREVIEW){ c3SnapUnits(); if(!FASTFWD && !C3SV.resuming) c3SnapScreen(); }
   return stateHash() === sn.hash;
+}
+
+/* ---------- Fortsetzen aus Schnappschuss (Spielstand v2) ---------- */
+async function c3ResumeSnap(sv){
+  const K = c3SlotKey(), raw = localStorage.getItem(K);
+  alog(`continue start (slot ${C3SV.slot}): room ${sv.room}, room snapshot (room ${sv.snap.room}) + ${sv.acts.length} actions, save version ${sv.label || '?'}`);
+  c3LoadShow(sv); try { AUDIO.music('title'); } catch(e){}
+  await new Promise(r => setTimeout(r, 350));
+  if(NET.g || S.mode !== 'solo'){ try { await leaveNet(); } catch(e){} }
+  S.mode = 'solo'; S.waiting = false; NET.isHost = !!sv.coop;
+  NET.seq = 0; NET.log = []; NET.runStart = 1;
+  let full = null;                                                      // volles Protokoll bis zum Schnappschuss (Rückfall, Fehlersuche)
+  try { const L = JSON.parse(localStorage.getItem(K + '.log') || 'null'); if(L && L.start === JSON.stringify(sv.start) && L.acts && L.acts.length >= sv.base) full = L.acts.slice(0, sv.base); } catch(e){}
+  const t0 = performance.now(), MIN = 1600; C3SV.timeCap = 0;
+  const capTick = setInterval(() => { C3SV.timeCap = Math.min(1, (performance.now() - t0) / MIN); c3LoadProgress(true); }, 50);
+  C3SV.resuming = true; C3SV.done = 0; C3SV.total = Math.max(1, sv.acts.length); C3SV.over = false; C3SV.chk = null; C3SV.lastYield = performance.now();
+  const stg = document.getElementById('stage'); if(stg) stg.style.display = 'none';
+  let ok = false, why = '', stage = 'snapshot';
+  const setLog = () => { NET.log = []; if(full) full.forEach((a, i) => { NET.log[i + 1] = a; }); else NET.log[1] = sv.start; NET.seq = sv.base; NET.runStart = 1; };
+  FASTFWD = true;
+  try {
+    if(!c3SnapApply(sv.snap)) why = 'room snapshot differs';
+    else {
+      setLog(); stage = 'rest';
+      for(const a of sv.acts){ logAct(a); Q.push(a); }
+      if(!qRunning) runQueue();
+      for(let n = 0; (qRunning || Q.length) && n < 24000; n++) await new Promise(r => setTimeout(r, 25));
+      ok = !!S.runActive && stateHash() === sv.hash;
+      if(!ok) why = !S.runActive ? 'run not active after replay' : `state differs after the last ${sv.acts.length} actions`;
+    }
+  } catch(e){ why = 'error: ' + String(e && e.message || e).slice(0, 100); console.error(e); }
+  if(!ok && stage === 'rest'){                                          // Rückfall: Raum-Schnappschuss ohne die letzten Aktionen
+    alog(`continue: replaying the last ${sv.acts.length} actions failed (${why}), back to the room snapshot (room ${sv.snap.room})`);
+    try { if(raw) c3StoreSet(K + '.bak', raw); } catch(e){}
+    try { ok = c3SnapApply(sv.snap); setLog(); sv.fellBack = true; if(!ok) why = 'room snapshot differs'; } catch(e){ ok = false; why = 'error: ' + String(e && e.message || e).slice(0, 100); }
+  }
+  FASTFWD = false; if(stg) stg.style.display = '';
+  while(performance.now() - t0 < MIN) await new Promise(r => setTimeout(r, 40));
+  clearInterval(capTick); C3SV.timeCap = 1; C3SV.done = C3SV.total; c3LoadProgress(true);
+  C3SV.resuming = false;
+  if(!ok && full){                                                      // Schnappschuss unbrauchbar: volles Protokoll nachspielen (altes Verfahren)
+    alog(`continue: snapshot unusable (${why}), replaying the full action log`);
+    resetRunState(); const ps0 = $('#playerSide'); if(ps0) ps0.innerHTML = ''; S.runActive = false;
+    const v1 = {...sv, v:1, acts:full.concat(sv.acts), n:full.length + sv.acts.length}; delete v1.snap; delete v1.start; delete v1.base;
+    if(raw) c3StoreSet(K + '.bak', raw); c3StoreSet(K, JSON.stringify(v1));
+    await c3LoadHide(); return c3ResumeRun();
+  }
+  if(!ok){
+    NET.isHost = false; resetRunState(); const ps = $('#playerSide'); if(ps) ps.innerHTML = ''; S.runActive = false;
+    c3SaveBackup('replay error: ' + why); alog('continue failed: ' + why);
+    await c3LoadHide(); showTitle("This run couldn't be continued."); return;
+  }
+  NET.isHost = false; NET.owners = sv.owners || {}; C3SV.curKey = JSON.stringify(sv.start); C3SV.cpKey = C3SV.curKey;
+  C3SV.snap = {n:sv.base, data:sv.snap}; C3SV.cp = (sv.cp || []).filter(x => x[0] <= NET.seq - NET.runStart + 1);
+  alog(`continue ok (slot ${C3SV.slot}): room ${S.room || 0}${sv.fellBack ? ', from the room snapshot' : ''}, ${Math.round(performance.now() - t0)} ms`);
+  S.mode = 'solo';
+  { const back = {}; for(const id in S.roles || {}) if(S.roles[id] !== 'host') back[id] = 'host'; if(Object.keys(back).length) dispatch({t:'assign', roles:back}); }
+  c3SnapScreen();
+  await c3LoadHide();
+  refreshUI(); c3SaveNow();
+  if(sv.fellBack) setTimeout(() => toast(`Your run continues at the start of room ${S.room || 1}. The last moves could not be replayed.`), 1200);
+  else if(sv.coop) toast('Run continued. Invite your friends via Menu → Players.');
 }
