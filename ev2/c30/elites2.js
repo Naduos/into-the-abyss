@@ -25,7 +25,7 @@ ST('bGrip', `<path d="M8 40 L8 20 Q8 10 14 12 L14 8 Q14 2 20 4 L20 6 Q24 0 28 4 
 ST('gripped', `<path d="M4 8 Q20 20 36 8 M4 24 Q20 36 36 24 M4 40 Q20 46 36 40" stroke="#4a8a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 12 L4 8 M32 12 L36 8 M8 28 L4 24 M32 28 L36 24" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`,
   () => `Gripped: held by the Bramble Golem. Takes 6 damage at the start of each enemy turn until the golem lets go. Unremovable.`, {flag:true});
 ST('chalice', `<path d="M8 6 H32 Q32 24 20 26 Q8 24 8 6Z" fill="#c8a030" stroke="#5a3a08" stroke-width="3"/><path d="M12 10 H28 Q28 20 20 22 Q12 20 12 10Z" fill="#b01a2a"/><path d="M20 26 V36 M10 40 H30" stroke="#5a3a08" stroke-width="4" stroke-linecap="round"/>`,
-  (n, u) => `Blood Chalice ${n}: stores the blood it drains. Drink Deep heals the Vampire Lord by ${n}. A single hit of ${Math.max(1, Math.round(.1 * ((u && u.maxHp) || 10)))}+ damage spills half. Unremovable.`);
+  (n, u) => `Blood Chalice ${n}: stores the blood it drains. Drink Deep heals the Vampire Lord by ${n}. A single hit of ${Math.max(1, Math.round(.05 * ((u && u.maxHp) || 20)))}+ damage spills half. Unremovable.`);
 ST('phylactery', `<path d="M12 12 H28 L32 24 Q32 40 20 42 Q8 40 8 24Z" fill="#2a5a3a" stroke="#0a1a10" stroke-width="3"/><path d="M20 4 Q28 12 20 20 Q12 12 20 4Z" fill="#7aff6a" stroke="#1a4a10" stroke-width="2"/>`,
   () => `Phylactery: holds the Lich King's soul. While it stands, he rises again. Breaking it lifts his curses. Unremovable.`, {flag:true});
 ST('undying', `<circle cx="20" cy="22" r="15" fill="#2a4a3a" stroke="#0a1a10" stroke-width="3"/><path d="M13 26 Q20 14 27 26 M20 12 V22" stroke="#7aff6a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
@@ -247,7 +247,7 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
       if(byHero){
         switch(t.elk){
           case 'thornwood': if(single && lost >= Math.max(1, Math.round(.05 * t.maxHp)) && ev.cut !== (A.id + ':' + S.round)){ ev.cut = A.id + ':' + S.round; ringStrip(t, 'cut'); } break;
-          case 'vampirelord': if(amount >= Math.max(1, Math.round(.1 * t.maxHp)) && single){ ev.chal = Math.floor((ev.chal || 0) / 2); sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c01a2a', '#ff6a7a'], 9, {dist:50, sz:5, shape:'drop', grav:50, dur:560}); } catch(x){} updateUnit(t); } } break;
+          case 'vampirelord': if(amount >= Math.max(1, Math.round(.05 * t.maxHp)) && single){ ev.chal = Math.floor((ev.chal || 0) / 2); sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c01a2a', '#ff6a7a'], 9, {dist:50, sz:5, shape:'drop', grav:50, dur:560}); } catch(x){} updateUnit(t); } } break;
           case 'granitetitan': if(single && ev.plates > 0 && amount >= Math.max(1, Math.round(12 * t.mult))){ ev.plates--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#8a8a94', '#5a5a64', '#e0a050'], 9, {dist:52, sz:6, shape:'shard', spin:5, grav:44, dur:560}); } catch(x){} updateUnit(t); } } break;
           case 'phantomduel': ev.dmgBy = ev.dmgBy || {}; { const k = S.round + ':' + A.id; ev.dmgBy[k] = (ev.dmgBy[k] || 0) + Math.max(lost, 0); }
             if(t.status && t.status.intangible) phCounter(t, A); break;
@@ -519,7 +519,7 @@ window.EL_NOTES = {
   bloodbloom:'Bloodroot (4 Zuege, reinigbar) auf den gesunden Helden: Heilung der Koenigin = halber HP-Verlust des Helden (solo 35 %). Blood Harvest (Zug 2, starker Einzelangriff) zielt auf den Verwurzelten (sonst deterministisch zufaelliger Held), ihre Pflanzen greifen ihn immer an.',
   briarblades:'Entwined: faellt ein Zwilling, waechst er immer nach 2 Zuegen mit 50 % HP aus dem Vine Seed nach; der Ueberlebende bekommt Grief +2 Str.',
   bramblegolem:'Bramble Grip: Thorn Hug packt den vordersten Helden (6 Schaden pro Gegnerzug, 3-4 Helden: 9); 28 % max HP Schaden am Golem befreien ihn (Golem dann Vulnerable). Crush nur solange er haelt.',
-  vampirelord:'Blood Chalice: Lebensraub fuellt den Kelch (max 35 % max HP), Drink Deep (jeder 4. Zug) heilt den Inhalt; ein Einzeltreffer ab 10 % max HP verschuettet die Haelfte.',
+  vampirelord:'Blood Chalice: Lebensraub fuellt den Kelch (max 35 % max HP), Drink Deep (jeder 4. Zug) heilt den Inhalt; ein Einzeltreffer ab 5 % max HP verschuettet die Haelfte.',
   lichking:'Phylactery (Objekt, 20 HP x Biomfaktor, Armored 2): solange es steht, steht der Lich nach dem Tod mit 30 % HP wieder auf (Hollow-Runde). Zerbricht es: Lich Vulnerable 2, alle Hex-Karten verschwinden.',
   necromancer:'Bone Ward: solange Raised Bones stehen, werden 40 % jedes Treffers gleichmaessig auf alle Raised Bones verteilt (Rest der Reihe nach). DoT ignoriert den Ward. Raise Dead ab < 2 Bones (3-4 Helden: < 3), hoechstens jeden 2. Zug (ungerade Zuege).',
   phantomduel:'Phantom-Runde: En Garde (2 Konterschaden pro Treffer (alle Heldenzahlen), max 1 pro Held und Runde). Feste Runde: Exposed (+25 % Schaden), er fordert den staerksten Angreifer heraus (Challenged).',
