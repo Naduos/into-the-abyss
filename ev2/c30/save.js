@@ -36,6 +36,12 @@ function c3SaveNow(){
     } else if(C3SV.lastRoom !== sv.room){ alog('save write: room ' + sv.room + ', ' + acts.length + ' actions'); }
     C3SV.lastRoom = sv.room;
     sv.owners = c3Owners();
+    /* 05.12.: Prüfpunkte [Aktionen, Prüfwert, Raum] – beim Fortsetzen wird jeder Prüfpunkt verglichen; scheitert das Nachspielen,
+       geht es ab dem letzten passenden Prüfpunkt weiter statt den ganzen Run zu verlieren */
+    if(C3SV.cpKey !== key){ C3SV.cpKey = key; C3SV.cp = []; }
+    const cp = C3SV.cp || (C3SV.cp = []), lc = cp[cp.length - 1];
+    if(!lc || lc[0] !== sv.n){ cp.push([sv.n, sv.hash, sv.room]); if(cp.length > 3000) C3SV.cp = cp.filter((x, i) => i % 2 || i > cp.length - 200); }
+    sv.cp = C3SV.cp;
     localStorage.setItem(C3_SAVE_KEY, JSON.stringify(sv));
   } catch(e){ console.warn('Speichern fehlgeschlagen', e); }
 }
@@ -46,7 +52,15 @@ addEventListener('visibilitychange', () => { if(document.hidden) c3SaveNow(); })
 { const _ex = execute; execute = async function(a){
     if(C3SV.resuming){
       if(performance.now() - C3SV.lastYield > 24){ await new Promise(r => setTimeout(r, 0)); C3SV.lastYield = performance.now(); }
-      const r = await _ex.apply(this, arguments); C3SV.done++; c3LoadProgress(); return r;
+      let r;
+      try { r = await _ex.apply(this, arguments); }
+      catch(err){ if(C3SV.chk && !C3SV.chk.err) C3SV.chk.err = {i:C3SV.done + 1, t:a && a.t, m:String(err && err.message || err).slice(0, 120)}; throw err; }
+      finally { C3SV.done++; c3LoadProgress(); }
+      const K = C3SV.chk;
+      if(K && K.map && K.map.has(C3SV.done)){ const cp = K.map.get(C3SV.done);
+        if(stateHash() === cp[1]){ if(!K.bad) K.good = cp; }
+        else if(!K.bad) K.bad = {i:C3SV.done, t:a && a.t, room:S.room || 0}; }
+      return r;
     }
     if(a && a.t === 'start'){ C3SV.over = false; NET.owners = {}; alog(`run start, ${(a.party || []).length} heroes, ${a.mode || 'solo'}`); }
     const r = await _ex.apply(this, arguments);
@@ -159,6 +173,7 @@ async function c3ResumeRun(){
   S.mode = 'solo'; S.waiting = false; NET.isHost = !!sv.coop;   // Koop-Run: beim Nachspielen wie damals als Host
   NET.seq = 0; NET.log = []; NET.runStart = 0;
   C3SV.resuming = true; C3SV.done = 0; C3SV.total = sv.acts.length; C3SV.over = false; C3SV.lastYield = performance.now();
+  C3SV.chk = {map:new Map((sv.cp || []).filter(x => x[0] <= sv.acts.length).map(x => [x[0], x])), good:null, bad:null, err:null};
   const t0 = performance.now(), MIN = 2600; C3SV.timeCap = 0;
   const capTick = setInterval(() => { C3SV.timeCap = Math.min(1, (performance.now() - t0) / MIN); c3LoadProgress(true); }, 50);
   let ok = true; const stg = document.getElementById('stage'); if(stg) stg.style.display = 'none';   // keine Layout-Arbeit während des Nachspielens
@@ -172,19 +187,39 @@ async function c3ResumeRun(){
   while(performance.now() - t0 < MIN) await new Promise(r => setTimeout(r, 40));
   clearInterval(capTick); C3SV.timeCap = 1; C3SV.done = C3SV.total; c3LoadProgress(true);
   C3SV.resuming = false;
-  if(ok && stateHash() !== sv.hash){ ok = false; console.warn('Spielstand weicht ab', stateStr()); }
-  if(!ok || !S.runActive){
+  const why = !ok ? 'error while replaying' : !S.runActive ? 'run not active after replay' : stateHash() !== sv.hash ? 'state differs after replay' : '';
+  if(why){
+    const K = C3SV.chk || {}, A = i => { const a = sv.acts[i - 1]; return a ? `${i} (${a.t}${a.h ? ' ' + a.h : ''})` : String(i); };
+    alog(`continue failed: ${why}` + (K.err ? `, action ${A(K.err.i)} threw: ${K.err.m}` : '') + (K.bad ? `, first wrong checkpoint after action ${A(K.bad.i)}, room ${K.bad.room}` : '')
+      + (K.good ? `, last good checkpoint: action ${K.good[0]}, room ${K.good[2]}` : ', no good checkpoint'));
+    if(K.good){ const lo = K.good[0], hi = K.bad ? K.bad.i : sv.acts.length;    // Abschnitt mit dem Fehler
+      alog(`replay: suspect actions ${lo + 1}..${hi}: ${sv.acts.slice(lo, Math.min(hi, lo + 12)).map(a => a.t).join(', ')}`); }
+    /* Rückfall: bis zum letzten passenden Prüfpunkt nachspielen (einmal), der vollständige Stand bleibt in der Sicherung */
+    if(K.good && !sv.fallback && K.good[0] >= 2 && K.good[0] < sv.acts.length){
+      const g = K.good, sv2 = {...sv, fallback:{from:sv.acts.length, at:g[0], why}, acts:sv.acts.slice(0, g[0]), n:g[0], hash:g[1], room:g[2], cp:(sv.cp || []).filter(x => x[0] <= g[0])};
+      C3SV.resuming = false; NET.isHost = false;
+      resetRunState(); const ps0 = $('#playerSide'); if(ps0) ps0.innerHTML = ''; S.runActive = false;
+      c3SaveBackup('replay failed (' + why + '), falling back to action ' + g[0]);
+      try { localStorage.setItem(C3_SAVE_KEY, JSON.stringify(sv2)); alog(`continue: falling back to the last good checkpoint (action ${g[0]} of ${sv.acts.length}, room ${g[2]})`); }
+      catch(e){ alog('continue: fallback save failed'); }
+      await c3LoadHide();
+      return c3ResumeRun();
+    }
+    ok = false; console.warn('Spielstand weicht ab', stateStr());
+  }
+  if(!ok){
     NET.isHost = false;
-    resetRunState(); const ps = $('#playerSide'); if(ps) ps.innerHTML = ''; S.runActive = false; c3SaveBackup(ok ? 'replay deviation (state hash differs)' : 'replay error');
-    alog('continue failed: ' + (ok ? 'state differs after replay' : 'error while replaying'));
+    resetRunState(); const ps = $('#playerSide'); if(ps) ps.innerHTML = ''; S.runActive = false; c3SaveBackup('replay error: ' + why);
     await c3LoadHide();
     showTitle(c3SaveCompat(sv) ? "This run couldn't be continued." : C3_OLDMSG);
     return;
   }
   NET.isHost = false; NET.owners = sv.owners || {}; C3SV.curKey = JSON.stringify(sv.acts[0]);
   alog('continue ok: room ' + sv.room);
-  for(const id in S.roles || {}) S.roles[id] = 'host';                // Koop-Spielstand: erst alle Helden selbst, Freunde über Menü → Players einladen
-  S.mode = 'solo';
+  S.mode = 'solo'; C3SV.cp = (sv.cp || []).slice(); C3SV.cpKey = C3SV.curKey;
+  { const back = {}; for(const id in S.roles || {}) if(S.roles[id] !== 'host') back[id] = 'host';   // Koop-Spielstand: erst alle Helden selbst, Freunde über Menü → Players einladen
+    if(Object.keys(back).length) dispatch({t:'assign', roles:back}); }       // 05.12.: als Aktion (im Log), nicht still – sonst stimmen Abstimmungen beim nächsten Nachspielen nicht
+  if(sv.fallback) setTimeout(() => toast(`Your run was restored to room ${sv.room || 1}. The last moves could not be replayed and were skipped.`), 1200);
   refreshUI(); try { postFlow(); } catch(e){}
   await c3LoadHide();
   refreshUI(); c3SaveNow();

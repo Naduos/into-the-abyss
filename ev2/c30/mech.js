@@ -1053,12 +1053,26 @@ const C3_RING = {};
 function c3DsSave(rep){ try { localStorage.setItem('abyssDesync', JSON.stringify(rep)); } catch(e){} }
 function c3DsReport(q, hostHash){                                         // Gast: Abweichung erkannt
   const rep = {when:new Date().toISOString(), side:'guest', me:NET.me, q, hostHash, mine:STATE_HASH[q], ring:C3_RING};
-  c3DsSave(rep);
+  c3DsSave(rep); NET.dsLogged = q; c3DsLog('guest', q, hostHash);
   try { NET.g && NET.g.emit('dsrep', {me:NET.me, name:myName(), q, hostHash, ring:C3_RING}).catch(() => {}); } catch(e){}
+  try { c3SyncDlg(q); } catch(e){}
+}
+/* 05.12.: bei jedem Sync-Fehler schreibt jeder Client seinen stateHash-Verlauf ins Protokoll (Save log) */
+function c3DsLog(side, q, other){
+  try {
+    alog(`sync error (${side}) at action ${q}${other ? ', host hash ' + other + ', mine ' + (STATE_HASH[q] || '-') : ''}, room ${S.room || 0}, round ${S.round || 0}`);
+    const ks = Object.keys(C3_RING).map(Number).sort((a, b) => a - b).slice(-12);
+    for(const k of ks){ const r = C3_RING[k]; let t = '?'; try { t = JSON.parse(r.a).t; } catch(e){ t = String(r.a).slice(0, 30); }
+      alog(`  #${k} ${t} hash ${r.h} ${String(r.a).slice(0, 110)}`); }
+    if(ks.length) alog(`  state ${String(C3_RING[ks[ks.length - 1]].s).slice(0, 280)}`);
+    alogSave();
+  } catch(e){}
 }
 function c3DsGot(d, peer){                                                // Host: Bericht eines Gasts
   if(!d || !d.ring) return;
   c3DsSave({when:new Date().toISOString(), side:'host', q:d.q, from:d.name || d.me, guest:d.ring, host:C3_RING, round:S.round, room:S.room});
+  c3DsLog('host, reported by ' + (d.name || 'a guest'), d.q);
+  try { NET.g && NET.g.emit('dslog', {q:d.q}).catch(() => {}); } catch(e){}
   toast('A sync problem was recorded – Menu → Players → “Copy sync report”.');
 }
 { const _rpp = renderPlayersPage; renderPlayersPage = function(){ const r = _rpp.apply(this, arguments);
@@ -1068,6 +1082,7 @@ function c3DsGot(d, peer){                                                // Hos
         box.querySelector('#mpDsr').onclick = async () => { const t = box.querySelector('#mpDsrT'); t.value = rep; t.style.display = 'block'; t.select();
           let ok = false; try { await navigator.clipboard.writeText(rep); ok = true; } catch(e){ try { ok = document.execCommand('copy'); } catch(e2){} }
           box.querySelector('#mpDsr').textContent = ok ? 'Copied – paste it to Claude' : 'Select the text below and copy it'; };
+        box.querySelector('#mpDsr').insertAdjacentHTML('afterend', ' <button class="mbtn" id="mpDsrLog" onclick="alogExport()">Save log</button>');
       } } catch(e){}
     return r; }; }
 /* Regrowth: ausstehende Heilung als Status sichtbar (mehrere Regrowths addieren sich) */

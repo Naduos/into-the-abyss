@@ -40,7 +40,9 @@ function alogDownload(){
 }
 function alogExport(){
   alog('log export requested');
-  if(typeof GODOT !== 'undefined' && GODOT){
+  /* 05.12.: Die exe-Hülle kennt 'alog_export' (noch) nicht – bisher kam der Download erst nach 2,5 s Warten (ausserhalb des Klicks;
+     beim Gast während des Nachspielens gar nicht, weil die Seite blockiert war). Jetzt sofort herunterladen, ausser die exe meldet den Export. */
+  if(typeof GODOT !== 'undefined' && GODOT && typeof GD !== 'undefined' && GD.info && GD.info.alog_export){
     let done = false;
     const off = GD.on('log_saved', m => { done = true; off(); toast(m.ok ? 'Log saved to your Downloads folder.' : 'Could not save the log.'); });
     GD.send('alog_export');
