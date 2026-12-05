@@ -149,11 +149,11 @@ P('runeshaman', {elk:'runeshaman', passive:{}, desc:'Charges Storm Runes. Lightn
 P('colossalworm', {elk:'colossalworm', passive:{}, desc:'Marks a hero with Tremor while burrowed, then bursts out under them. A fully blocked bite makes it choke.',
   ai:e => { if(e.status && e.status.choking) return {name:'Choking', elx:'choke'}; return [{burrow:1, block:10, elx:'burrow', name:'Burrow'}, {atk:'normal', dmg:16, leech:1, elx:'devour', name:'Emerge & Devour'}, {atk:'aoe', dmg:9, name:'Sand Quake'}][(e.turn - 1) % 3]; }});
 P('scarabqueen', {elk:'scarabqueen', desc:'Lays Scarab Eggs that hatch into scarabs. Smash the eggs before they hatch.',
-  ai:e => { const t = e.turn % 3; if(t === 1) return alive().length < 5 ? {block:10, elx:'eggs', name:'Lay Eggs'} : {atk:'splash', dmg:9, poison:5, name:'Acid Spray'};
-    return t === 2 ? {atk:'splash', dmg:9, poison:5, name:'Acid Spray'} : {block:14, rallyStr:1, atk:'normal', dmg:8, name:'Royal Mandible'}; }});
+  ai:e => { const t = e.turn % 3; if(t === 1) return alive().length < 5 ? {block:10, elx:'eggs', name:'Lay Eggs'} : {atk:'splash', dmg:7, poison:5, name:'Acid Spray'};
+    return t === 2 ? {atk:'splash', dmg:7, poison:5, name:'Acid Spray'} : {block:14, rallyStr:1, atk:'normal', dmg:8, name:'Royal Mandible'}; }});
 P('cactuswarlord', {elk:'cactuswarlord', passive:{thorns:2, bristling:1}, desc:'Every hit against him grows Thorns. Whirling Scimitars shed them as damage to all heroes.',
   ai:e => [{atk:'aoe', dmg:4, elx:'shed', name:'Whirling Scimitars'}, {atk:'pierce', dmg:10, name:'Spine Lance'}, {atk:'front', dmg:6, hits:2, name:'Desert Fury'}][(e.turn - 1) % 3]});
-P('miragedjinn', {elk:'miragedjinn', passive:{shimmer:1}, hp:84, desc:'Hides among Mirages and is Intangible while they stand. Only the real Djinn casts a shadow. Any hit pops a Mirage.',
+P('miragedjinn', {elk:'miragedjinn', passive:{shimmer:1}, hp:78, desc:'Hides among Mirages and is Intangible while they stand. Only the real Djinn casts a shadow. Any hit pops a Mirage.',
   ai:e => { const t = (e.turn - 1) % 3, m = alive().some(o => o.mirage);
     if(t === 0) return {atk:'splash', dmg:10, weak:1, brittle:1, block:6, elx:'shimmer', name:'Sandstorm Curse'};
     if(t === 1) return m ? {atk:'back', dmg:18, name:'Mirage Strike'} : {atk:'splash', dmg:10, weak:1, brittle:1, block:6, name:'Sandstorm Curse'};

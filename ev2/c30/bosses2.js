@@ -7,7 +7,7 @@
 
 /* ---------- Werte ---------- */
 try { SHIFTER_BOSS.hp = 142; BIOME_BOSSES.morrgan.hp = 142; } catch(e){}
-try { KHEPRI_BOSS.hp = 172; BIOME_BOSSES.khepri.hp = 172; } catch(e){}
+try { KHEPRI_BOSS.hp = 150; BIOME_BOSSES.khepri.hp = 150; } catch(e){}
 const BS_LOCK = ['shifting', 'decree', 'decree2', 'charging', 'sundial', 'sunRad', 'sunless', 'corona'];
 BS_LOCK.forEach(k => LOCKED_BUFFS.add(k));
 const bsHeroN = () => Math.max(1, (S.party || []).length);
@@ -139,7 +139,7 @@ const malAI = e => {
   if(ph === 1) return [{atk:'front', dmg:13, name:"Sovereign's Edge"}, {atk:'normal', dmg:9, brittle:1, name:'Dread Command'}, EX][(t - 1) % 3];
   if(ph === 2){ if(malHeralds().length < 2 && t % 3 === 1) return {summon:'imp', block:12, name:'Call the Shadows'};
     return [{atk:'aoe', dmg:6, hits:2, burn:5, name:'Hellfire'}, {atk:'pierce', dmg:15, name:'Molten Cleave'}, EX][(t - 1) % 3]; }
-  return t % 2 === 1 ? {block:25, strength:3, name:'Gathering Doom (Cataclysm next!)'} : {atk:'aoe', dmg:16 + 3 * st, cata:1, name:'Cataclysm'};
+  return t % 2 === 1 ? {block:25, strength:3, name:'Gathering Doom (Cataclysm next!)'} : {atk:'aoe', dmg:14 + 3 * st, cata:1, name:'Cataclysm'};
 };
 function malRename(e){                                                    // Shadow Imps heissen Heralds of the Crown
   for(const x of S.enemies) if(x.key === 'imp' && x.summoner === e.id && !x.herald){ x.herald = true; x.name = 'Herald of the Crown';
