@@ -3,31 +3,42 @@
    Drueberfahren zeigt der normale Tooltip den vollstaendigen Karteneffekt (Hand, Deck, Belohnung, Shop, Sockel-Auswahl: ueberall makeCard). */
 const CP_MIN = 8.5;
 { const st = document.createElement('style'); st.textContent = `
-.card .cdesc.cpcut{max-height:68px;-webkit-mask-image:linear-gradient(#000 calc(100% - 12px),transparent);mask-image:linear-gradient(#000 calc(100% - 12px),transparent)}
-.card .cpplus{position:absolute;right:7px;bottom:7px;width:13px;height:13px;border-radius:50%;background:rgba(10,8,16,.55);border:1px solid rgba(255,255,255,.28);color:rgba(255,255,255,.7);font:700 11px/11px Inter,sans-serif;text-align:center;z-index:5;pointer-events:none}
-.card:hover .cpplus{border-color:#ffe08a;color:#ffe08a}
-.card .cptgt{position:absolute;left:14px;right:14px;bottom:14px;text-align:center;z-index:4;pointer-events:none}
-.card .cptgt .tgt{margin-top:0}
+.card .cpbody{overflow:hidden;display:block}
+.card .cppill{display:block;width:max-content;margin:2px auto 0;padding:0 7px;border-radius:8px;border:1px solid currentColor;font:700 8px/11px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.6);background:rgba(8,6,12,.35);pointer-events:none}
+.card.attack .cppill{color:#ff9a8a}.card.skill .cppill{color:#c9a4ff}.card.block .cppill{color:#8cc4ff}.card.buff .cppill{color:#ffd86a}
+.card:hover .cppill{background:rgba(255,255,255,.12)}
 #tip .cpfull{margin-top:4px;text-align:center;font-size:12px;line-height:1.25}
 #tip .cpfull .tgt{margin-top:4px}
 #tip .cpfull b{display:inline;font:inherit;font-weight:800;margin:0;color:#ffe08a}`; document.head.appendChild(st); }
 
 const cpUndo = el => {
-  const d = el.querySelector('.cdesc'); if(d) d.classList.remove('cpcut');
-  el.querySelectorAll('.cpplus').forEach(x => x.remove());
-  const t = el.querySelector('.cptgt'); if(t && d){ while(t.firstChild) d.appendChild(t.firstChild); t.remove(); }
+  const d = el.querySelector('.cdesc'), bd = d && d.querySelector('.cpbody');
+  if(bd){ const P = bd.parentNode; while(bd.firstChild) P.insertBefore(bd.firstChild, bd); bd.remove(); }
+  el.querySelectorAll('.cppill').forEach(x => x.remove());
   if(el.dataset.cpfull){ delete el.dataset.cpfull; delete el.dataset.tip; delete el.dataset.tiph; }
 };
 const cpCheck = (el, tries = 0) => { try {
   const d = el.querySelector('.cdesc'); if(!d) return;
   if(!el.isConnected || !d.clientHeight){ if(tries < 30) requestAnimationFrame(() => cpCheck(el, tries + 1)); return; }
-  if(el.dataset.cpfull) cpUndo(el);                                    // neu messen (Rune-Fit o. Ae. hat evtl. schon Platz geschaffen)
+  if(el.dataset.cpfull) cpUndo(el);                                    // neu messen
   if(d.scrollHeight <= d.clientHeight + 1) return;
   const full = d.innerHTML, tg = d.querySelector('.tgt');
   const nm = (el.querySelector('.cname') || {}).textContent || 'Card';
-  if(tg){ const w = document.createElement('div'); w.className = 'cptgt'; w.appendChild(tg); el.appendChild(w); }
-  d.classList.add('cpcut');
-  const b = document.createElement('div'); b.className = 'cpplus'; b.textContent = '+'; el.appendChild(b);
+  const inner = d.querySelector('.tinydesc') || d;
+  const lh = parseFloat(getComputedStyle(inner).lineHeight) || 11;
+  const bd = document.createElement('div'); bd.className = 'cpbody';
+  if(tg && tg.parentNode !== d) d.appendChild(tg);                      // .tgt kann in .tinydesc stecken: auf Ebene von .cdesc holen
+  const P = d;
+  [...P.childNodes].forEach(n => { if(n !== tg) bd.appendChild(n); });
+  P.insertBefore(bd, tg || null);
+  const pill = document.createElement('div'); pill.className = 'cppill'; pill.textContent = '+ more'; P.insertBefore(pill, tg || null);
+  d.style.maxHeight = 'none';                                           // frei messen
+  const cs = getComputedStyle(d), pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
+  const avail = 86 - pad - pill.offsetHeight - 2 - (tg ? tg.offsetHeight + 3 : 0);
+  d.style.maxHeight = '';
+  const h = Math.max(lh * 2, Math.floor(avail / lh) * lh);
+  bd.style.height = h + 'px';
+  bd.style.webkitMaskImage = bd.style.maskImage = `linear-gradient(#000 calc(100% - ${Math.round(lh)}px),rgba(0,0,0,.25))`;
   const tip = `<b>${nm}</b><div class="cpfull">${full}</div>`;
   el.dataset.cpfull = '1'; el.dataset.tip = nm + ': full text'; el.dataset.tiph = encodeURIComponent(tip);
 } catch(e){ console.error(e); } };
