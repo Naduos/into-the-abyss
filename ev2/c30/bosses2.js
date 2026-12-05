@@ -135,7 +135,7 @@ function malCondemn(h){
     const hold = ex.map(e => [e, e.intent]); ex.forEach(e => { e.intent = {...e.intent, hits:Math.max(1, h.status.condemned || 0), dmg:(h.status.condemned || 0) > 0 ? e.intent.dmg : 0}; });
     try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, it]) => { e.intent = it; }); } }; }
 const malAI = e => {
-  const t = e.turn, ph = e.phase, st = malStacks(), EX = {atk:'exec', exec:1, dmg:4, name:'Royal Execution'};
+  const t = e.turn, ph = e.phase, st = malStacks(), EX = {atk:'exec', exec:1, dmg:6, name:'Royal Execution'};
   if(ph === 1) return [{atk:'front', dmg:13, name:"Sovereign's Edge"}, {atk:'normal', dmg:9, brittle:1, name:'Dread Command'}, EX][(t - 1) % 3];
   if(ph === 2){ if(malHeralds().length < 2 && t % 3 === 1) return {summon:'imp', block:12, name:'Call the Shadows'};
     return [{atk:'aoe', dmg:6, hits:2, burn:5, name:'Hellfire'}, {atk:'pierce', dmg:15, name:'Molten Cleave'}, EX][(t - 1) % 3]; }

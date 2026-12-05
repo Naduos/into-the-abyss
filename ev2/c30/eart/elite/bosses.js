@@ -133,7 +133,7 @@ EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3,
     + `<path d="M186 208 L188 204 L190 207 L192 203 L194 208Z" fill="${dk(sc, .45)}"/>` + `<path d="M188 216 L186 228 M192 216 L195 227" stroke="${sc}" stroke-width="2.4" stroke-linecap="round"/></g>`;
   const sword = `<g transform="translate(56 0)">` + P('M-5 40 L0 22 L5 40 L5 196 L-5 196Z', `url(#${id}bl)`, 2) + line('M0 40 L0 192', '#6a7488', 1.2) + P('M-20 196 L20 196 L16 204 L-16 204Z', `url(#${id}gd)`, 2)
     + P('M-4 204 L4 204 L4 226 L-4 226Z', '#3a1a2a', 1.8) + C(0, 232, 7, `url(#${id}gd)`, 2) + C(0, 232, 3.2, '#ff3a3a', 0) + C(0, 200, 3.2, '#b45cff', 0) + `</g>`;
-  const frontArm = f(-6, 2, limb('M84 106 Q66 140 62 196', 14, `url(#${id}a)`) + P('M50 194 Q62 186 72 196 L70 214 Q60 218 50 212Z', `url(#${id}a)`, 2.2) + line('M54 202 L68 202 M54 208 L68 208', STD, 1.2));
+  const frontArm = f(-6, 2, limb('M84 106 Q66 144 62 206', 14, `url(#${id}a)`) + P('M51 206 Q62 199 71 207 L69 222 Q60 226 51 220Z', `url(#${id}a)`, 2.2) + line('M54 212 L67 212 M54 217 L67 217', STD, 1.2));
   const crownY = p3 ? 34 : 40;
   const crown = glow(120, crownY + 18, 34, id + 'vg') + `<path d="M108 ${crownY + 40} Q112 ${crownY + 30} 116 ${crownY + 36} M132 ${crownY + 40} Q128 ${crownY + 30} 124 ${crownY + 36}" stroke="${VI}" stroke-width="2" fill="none" opacity=".6"/>`
     + `<g transform="translate(120 ${crownY})">` + P('M-26 18 L-30 -10 L-16 2 L-8 -20 L0 -4 L8 -20 L16 2 L30 -10 L26 18Z', `url(#${id}gd)`, 2.4)
