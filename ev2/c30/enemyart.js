@@ -2,6 +2,8 @@
    - Zustandsbilder (EBA_ART[name](st)) folgen den echten Gimmick-Status aus elites2.js / bosses2.js; das Sprite-SVG wird nur bei
      geändertem Zustand getauscht (Signatur am SVG-Element, nie im Spielzustand S -> Koop-sicher).
    - Verbindungslinien (links.js) mit den echten Schlüsseln; Thane-Diener erscheinen immer vor dem Thane.
+   - Event-Gegner (events.js): Schmied, Dämon, Kristallriese, Bärengeist, Wilderer, Master of the House, Candle Imp, Herald,
+     Spirit-Hunt-Overlays (nur bei efk), Hired-Blades-Beutel (efpurse/desperate) an der jeweiligen Elite.
    - Platzhalter aus elites2.js (Phylactery, Scarab Egg) durch die neuen Figuren ersetzt. */
 (() => {
 ebaInstall();
@@ -15,6 +17,21 @@ const live = () => (S.enemies || []).filter(o => !o.dead);
 const MEM = new WeakMap();   // je Einheiten-Element: vorige Werte (Kelch, Griff) und kurze Übergangs-Zustände
 function eaState(u){
   const s = u.status || {}, ev = u.elv || {}, pa = u.passive || {}, k = u.key, now = performance.now(), m = MEM.get(u.el) || {};
+  /* Event-Gegner (eart/elite/events.js), an die Status aus eventfoes2.js gekoppelt */
+  if(u.efk2 === 'master') return ['masterhouse', s.intangible ? {phase:1, candle:live().some(o => o.efk === 'candle') ? 1 : 0} : {}];
+  if(k === 'imp' && u.herald) return ['herald', {}];
+  if(u.efk === 'wolf') return ['wolfstalker', {pack:Math.min(2, S.efPreyN | 0)}];
+  if(u.efk === 'falcon' && (k === 'b_reedarcher' || k === 'b_pinesniper')) return [k === 'b_reedarcher' ? 'falconarcher' : 'falconsniper', pa.updraft ? {up:1} : {}];
+  if(u.efk === 'serpentheart') return ['serpentshaman', {}];
+  const ef = u.efv || {};
+  switch(k){
+    case 'smith': return ['smith', {heat:(s.strength || 0) >= 4 ? 2 : ef.thief ? 1 : 0}];
+    case 'b_demon': { const h = ef.hunger | 0; return ['hollowdemon', {hunger:h >= 4 ? 4 : h >= 2 ? 2 : 0}]; }
+    case 'b_crystalgiant': { const L = ef.light | 0; return ['crystalgiant', {light:L >= 20 ? 20 : L >= 10 ? 10 : 0}]; }
+    case 'b_spiritbear': { const b = u.block || 0; return ['spiritbear', {hide:b >= 20 ? 2 : b > 0 ? 1 : 0}]; }
+    case 'b_poacharcher': return ['poacharcher', heroList().some(h => !h.dead && h.status && h.status.quarry) ? {aim:1} : {}];
+    case 'candleimp': return ['candleimp', u.dead ? {out:1} : {}];
+  }
   if(KEY_FORM[k]) return [k === 'wolfform' && u.form ? (FORM[u.form] || 'morrganWolf') : KEY_FORM[k], {shifting:s.shifting ? 1 : 0}];
   switch(k){
     case 'boss': { const st = {}; if(u.phase >= 3) st.phase = 3; else if(u.decrees && u.decrees[0]) st.decree = u.decrees[0]; return ['malgrath', st]; }
@@ -54,11 +71,15 @@ function eaState(u){
 function eaApply(u){
   if(PREVIEW || !u || u.hero || !u.el) return;
   let p; try { p = eaState(u); } catch(x){ return; }
-  if(!p || !EBA_ART[p[0]]) return;
+  if(p && !EBA_ART[p[0]]) p = null;
+  const pa = u.passive || {}, hired = !u.mirage && !!(u.efpurse || pa.desperate);   // Hired Blades: Geldbeutel bzw. Desperate
+  if(!p && !hired) return;
   const sp = u.el.querySelector('.sprite'); if(!sp) return;
-  const cur = sp.querySelector(':scope > svg'), sig = p[0] + JSON.stringify(p[1]);
+  const cur = sp.querySelector(':scope > svg'), sig = (p ? p[0] + JSON.stringify(p[1]) : u.key) + (hired ? (pa.desperate ? '|D' : '|P') : '');
   if(cur && cur.dataset.eaSig === sig) return;
-  const t = document.createElement('div'); t.innerHTML = EBA_ART[p[0]](p[1]); const nu = t.firstElementChild; if(!nu) return;
+  let str = p ? EBA_ART[p[0]](p[1]) : SVG[u.key];
+  if(hired && EBA.evPurse) try { str = EBA.evPurse(str, p ? p[0] : (u.elk || ''), !!pa.desperate); } catch(x){}
+  const t = document.createElement('div'); t.innerHTML = str; const nu = t.firstElementChild; if(!nu) return;
   nu.dataset.eaSig = sig;
   if(cur) cur.replaceWith(nu); else sp.prepend(nu);
   u.el.classList.toggle('ea-burrowart', u.key === 'b_colossalworm');
@@ -67,12 +88,20 @@ function eaApply(u){
 }
 { const _uu = updateUnit;
   updateUnit = function(u){ const r = _uu.apply(this, arguments);
-    try { if(!PREVIEW && u && !u.hero){ eaApply(u);
+    try { if(!PREVIEW && u && u.hero && S.enemies) for(const q of live()) if(q.key === 'b_poacharcher' || q.key === 'smith' || q.efk === 'wolf') eaApply(q);
+      if(!PREVIEW && u && !u.hero){ eaApply(u);
         if(u.elk === 'dwarfthane' || (u.minion && isThane(byId(u.summoner))) || u.key === 'bones' || u.elk === 'phylactery') for(const o of live()) if(o !== u && (o.key === 'b_dwarfthane' || o.key === 'necromancer' || o.key === 'lich')) eaApply(o); } } catch(x){}
     return r; }; }
+/* Event-Gegner: Candle Imp eigener Schlüssel; Quarry/Thief liegen auf Helden -> Marksman bzw. Schmied mitziehen (updateUnit) */
+{ const _esl = evSpawnList;
+  evSpawnList = function(){ const r = _esl.apply(this, arguments); try { for(const e of r.list) if(e.efk === 'candle') e.key = 'candleimp'; } catch(x){} return r; }; }
+/* Herald of the Crown: sofort nach der Umbenennung das neue Bild */
+if(typeof malRename === 'function'){ const _mr = malRename;
+  malRename = function(){ const r = _mr.apply(this, arguments); try { if(!PREVIEW) for(const x of live()) if(x.herald) eaApply(x); } catch(x){} return r; }; }
 /* Bloodroot liegt auf Helden: Queen mitziehen */
 { const _as = applyStatus;
-  applyStatus = function(u, k){ const r = _as.apply(this, arguments); try { if(!PREVIEW && u && u.hero && k === 'bloodroot') for(const q of live()) if(q.key === 'b_bloodbloom') eaApply(q); } catch(x){} return r; }; }
+  applyStatus = function(u, k){ const r = _as.apply(this, arguments); try { if(!PREVIEW && u && u.hero && k === 'bloodroot') for(const q of live()) if(q.key === 'b_bloodbloom') eaApply(q);
+} catch(x){} return r; }; }
 /* Thane: gerufener Tank stellt sich immer direkt vor den Thane */
 { const _sm = summonMinion;
   summonMinion = async function(leader, kind){

@@ -3,6 +3,7 @@
 # Weitere Figuren-Dateien (z. B. Event-Gegner events.js): einfach nach ev2/c30/eart/elite/ kopieren – jede dort liegende,
 # nicht in _EB_ORDER genannte .js-Datei wird automatisch nach den Biomen und vor links.js geladen.
 # Laufzeit (Zustände, Verbindungslinien, Thane-Diener vorn): ev2/c30/enemyart.js (in c30.py nach eventfoes2.js).
+# Event-Gegner (events.js): alter Schmied hier gestrichen, alte Wilderer-/Dämon-Körper direkt in data.js entfernt.
 # Hier: alte Körper/Waffen/Elite-/Boss-Bilder streichen (nicht doppelt im Build), neue Figuren vor den ersten enemyArt-Aufrufen laden.
 import re as _re, os as _os
 _EA = '/home/claude/ev2/c30/eart/'
@@ -30,7 +31,7 @@ R("const BIOME_BOSS_T = {morrgan:SHIFTER_BOSS, malgrath:BOSS, vaelor:AEGIS_BOSS,
 R("""return SVG.boss.replace('width="230" height="252"', 'width="64" height="70"');""", """return eaMini(SVG.boss, 64, 70);""")
 R("""['hard', SVG.boss.replace('width="230" height="252"', 'width="64" height="70"'),""", """['hard', eaMini(SVG.boss, 64, 70),""")
 # 3) alte Elite-/Boss-/Diener-Bilder im SVG-Objekt streichen (werden von ebaInstall gesetzt)
-_old = ['bramble', 'vampire', 'lich', 'bones', 'juggernaut', 'necromancer', 'phantom', 'aegis', 'wolfform', 'bearform', 'serpentform', 'hawkform', 'imp', 'boss']
+_old = ['bramble', 'vampire', 'lich', 'bones', 'juggernaut', 'necromancer', 'phantom', 'aegis', 'wolfform', 'bearform', 'serpentform', 'hawkform', 'imp', 'boss', 'smith']
 _n1 = 0
 for _k in _old:
     _r = _re.compile(r'\n' + _k + r':`<svg width="(\d+)" height="\d+"[^`]*`')

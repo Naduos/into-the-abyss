@@ -13,7 +13,7 @@ const KHEPRI_BG = (() => {
   /* Himmel [oben, Mitte, Horizont], Tönung der Landschaft [Farbe, Stärke], Boden-Tönung, Sterne, Korona */
   const LOOK = {
     dawn:   {sky:['#e2785a', '#f6ae78', '#ffe2b4'], tint:['#ffe0c8', .35], floor:['#ffd8b8', .25], stars:0,   corona:0},
-    zenith: {sky:['#f2a24a', '#fcd088', '#fff2cc'], tint:['#ffffff', 0],   floor:['#ffffff', 0],   stars:0,   corona:0},
+    'zenith': {sky:['#f2a24a', '#fcd088', '#fff2cc'], tint:['#ffffff', 0],   floor:['#ffffff', 0],   stars:0,   corona:0},
     dusk:   {sky:['#7a2a3a', '#d8582a', '#ffa050'], tint:['#ff9a6a', .55], floor:['#ff9060', .45], stars:.15, corona:0},
     night:  {sky:['#060a24', '#16224e', '#34386a'], tint:['#3a4a90', 1],   floor:['#34407a', .95], stars:1,   corona:0},
     eclipse:{sky:['#020104', '#0c0610', '#24100c'], tint:['#2a1e2c', 1],   floor:['#241a24', 1],   stars:.55, corona:1},
