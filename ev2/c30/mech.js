@@ -419,14 +419,14 @@ function c3BossChainSync(e){
   if(!T || e.dead){ if(ch) ch.remove(); return; }
   if(ch && (!ch.querySelector('.bsc') || ch.parentElement !== bars)){ ch.remove(); ch = null; }
   if(!ch){ ch = document.createElement('div'); ch.className = 'bschain'; ch.innerHTML = c3BossChainSvg(T); bars.appendChild(ch); e.el.classList.add('bschained'); }   // in .bars (nicht in .hp: das schneidet ab); unter der HP-Zahl (z-index)
-  const p = e.hp / e.maxHp * 100, nb = T.filter(t => p < t).length;
-  ch.querySelectorAll('.bsc').forEach(g => g.classList.toggle('broke', p < T[+g.dataset.i]));
-  if(e._bsBroke) T.forEach((t, i) => { if(p >= t) delete e._bsBroke[i]; });
+  const p = e.hp / e.maxHp * 100, U = e._bsUsed || {}, nb = T.filter(t => p < t || U[t]).length;
+  ch.querySelectorAll('.bsc').forEach(g => g.classList.toggle('broke', p < T[+g.dataset.i] || !!U[T[+g.dataset.i]]));
+  // Nutzer 05.12.: gebrochene Ketten bleiben gebrochen (Heilung ueber die Schwelle baut sie nicht neu auf)
   if(e._bsN == null) e._bsN = nb;
   if(nb > e._bsN){ for(let i = e._bsN; i < nb; i++) c3BossChainBreak(e, i, T[i]); e._bsN = nb; } else if(nb < e._bsN) e._bsN = nb;
   ch.dataset.tip = T.map(t => `${Math.round(t)}% HP`).join(', ');
   const sh = Math.round(e.maxHp * 0.2);                                  // jede Sperre einzeln hoverbar (Maus + Tippen über das globale data-tip)
-  ch.querySelectorAll('.bsc').forEach(g => { const i = +g.dataset.i, t = T[i], pc = Math.round(t), hv = Math.floor(e.maxHp * t / 100), broke = p < t;
+  ch.querySelectorAll('.bsc').forEach(g => { const i = +g.dataset.i, t = T[i], pc = Math.round(t), hv = Math.floor(e.maxHp * t / 100), broke = p < t || !!U[t];
     const tx = `HP Lock ${pc}%: One hit can't take the boss below ${pc}% HP (${hv}). When it's reached, the boss gains ${sh} Shield.`;
     g.dataset.tip = tx; g._tipHtml = `<b>HP Lock ${pc}%</b><span class="krp">One hit can't take the boss below <b style="color:#5fd46a;display:inline">${pc}% HP</b> (${hv}).</span><span class="krp">When it's reached, the boss gains <b style="color:#5aa9ff;display:inline">${sh} Shield</b>.</span>${broke ? '<span class="krp" style="color:#9a90a8">Already broken.</span>' : ''}`; });
 }

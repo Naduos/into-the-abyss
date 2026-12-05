@@ -341,3 +341,7 @@ try { KW_SCAN = null; } catch(e){}
 /*BOSSES2-END*/
 /* Nutzer 05.12.: Heralds erscheinen direkt als Herald of the Crown (nicht erst als Imp) */
 { const _bu = buildUnit; buildUnit = function(g){ try { if(g && g.key === 'imp' && !g.herald && g.summoner){ const m = malBoss(); if(m && m.id === g.summoner){ g.herald = true; g.name = 'Herald of the Crown'; } } } catch(x){} return _bu.apply(this, arguments); }; }
+/* Nutzer 05.12.: jede Boss-Schwelle (HP-Lock) greift nur einmal; heilt sich der Boss darueber, kommt kein neues Lock */
+c3BossCapAt = function(t, hp){ const T = c3BossThr(t); if(!T || t.dead) return null;
+  for(const x of T){ if(t._bsUsed && t._bsUsed[x]) continue; const v = Math.floor(t.maxHp * x / 100); if(hp > v) return v; if(!PREVIEW && hp === t.hp) (t._bsUsed = t._bsUsed || {})[x] = 1; }
+  return null; };
