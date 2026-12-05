@@ -1,7 +1,7 @@
 # Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Cthulhu's Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental Mage,
 # Knockout Champion, Street Fighter at Night, Drunk Kung Fu Master (ev2/art4/; gemeinsame Brawler-Helfer in brawl_base.js).
 # 03.12.: Deadeye, Stormweaver, Rift Architect (Figur, Ruhe A/B, Tod je Spec), Celestial-Ruhe v2 (celestial_idle.js, Licht A/B + Wrath A/B).
-# 03.12.: Diss Rapper (nur Figur; Ruhe/Tod/Angriff aus art3/anim.js + singer/), Pop Idol (Figur, Ruhe, Cheer-Geste, Tod a4idol), Celestial Mage (Licht-/Wrathform, Formwechsel, Ruhe, Höllenportal-Tod je Form).
+# 03.12.: Diss Rapper (nur Figur; Ruhe/Tod/Angriff aus art3/anim.js + singer/), Pop Idol (05.12. Modell M: Figur, Ruhe, Angriffe, Gesten, Treffer, Tod a4idolM), Celestial Mage (Licht-/Wrathform, Formwechsel, Ruhe, Höllenportal-Tod je Form).
 # Läuft als letzter Schritt in post29.py, arbeitet auf s (ganze game.html).
 # 1) Alte Modelle, Partikel (ART_ANIM), Tode (DEATH_STYLE/DEATH_PROPS + CSS) und die Thief-Goldaura dieser Klassen werden entfernt
 #    ("Ersetzen heißt löschen"). Alte Ruhe-Momente/Todesklänge sind direkt in idle.py, fx4.py, art3/* gestrichen.

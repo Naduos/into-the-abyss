@@ -124,14 +124,8 @@ function sgLegendFx(t){ AX.ring(t, '#ffe27a', 120, {s:2.4, dur:800}); AX.burst(t
       AX.icon(t, `<b class="sg-rap-word">${w}</b>`, [{transform:'translate(-40px,6px) scale(.5) rotate(-12deg)', opacity:0}, {transform:'translate(-6px,-6px) scale(1.1) rotate(-8deg)', opacity:1, offset:.35}, {transform:`translate(6px,-14px) scale(${s}) rotate(-8deg)`, opacity:1, offset:.7}, {transform:'translate(12px,-22px) scale(1)', opacity:0}], 520, {delay:d + 150, z:28});
       AX.ring(t, '#ff7a3a', 70 * s, {delay:d + 200, dur:360}); AX.ring(t, '#ffd24a', 46 * s, {delay:d + 260, dur:320});
       AX.burst(t, '#ff7a3a', 50 * s, {delay:d + 220, core:'#fff4c0'}); AX.flash(t, '#ff7a3a', {delay:d + 220}); AX.knock(t, 7 * s, {delay:d + 220}); } };
-  /* Pop Idol: holografischer Lichtstrahl / Glitzer-Laser */
-  ATK_DEFS.popidol = {cols:() => ['#ffc4ec', '#b8fff0'], snd:'sglaser', band:() => ({c1:'#ffc4ec', c2:'#b8fff0', h:34, cls:'sg-holo-band'}),
-    core(h, t, o){ const s = o.big ? 1.3 : 1, d = o.delay;
-      if(!o.area && !o.pierce) AX.streak(h, t, `<i class="sg-holo-beam"></i>`, {h:16 * s, delay:d, dur:300, c:'#ffc4ec'});
-      AX.burst(t, '#ffc4ec', 56 * s, {delay:d + 180, core:'#fff', n:10}); AX.ring(t, '#b8fff0', 60 * s, {delay:d + 200, dur:360});
-      AX.sparks(t, ['#ffc4ec', '#b8fff0', '#a8d8ff', '#fff', '#e0c4ff'], 9, {dist:46 * s, sz:4, shape:'glint', delay:d + 180, dur:560});
-      AX.flash(t, '#ffc4ec', {delay:d + 180, b:1.7}); AX.knock(t, 6 * s, {delay:d + 180}); } };
-  for(const k of ['melody', 'dissrapper', 'popidol']) try { ATK_FX[k] = axSpec(ATK_DEFS[k]); } catch(e){}
+  /* Pop Idol: ATK_DEFS.popidol in ev2/art4/popidol.js (Modell M) */
+  for(const k of ['melody', 'dissrapper']) try { ATK_FX[k] = axSpec(ATK_DEFS[k]); } catch(e){}
   /* ---------- Ruhe-Momente ---------- */
   IDLE.melody = function(h){                                          // dreht sich, das Haar schwingt einmal um sie herum und fällt wieder herunter
     const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); if(!svg) return null;

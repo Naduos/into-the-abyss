@@ -53,7 +53,6 @@
 .sg-holo-beam.big{box-shadow:0 0 16px #ffc4ec,0 0 34px #b8fff0}
 @keyframes sgHoloMove{to{background-position:-200% 0}}
 .ax-band.sg-band{background:repeating-linear-gradient(90deg,transparent 0 14px,var(--c1) 14px 18px,transparent 18px 26px)!important}
-.ax-band.sg-holo-band{background:linear-gradient(90deg,#a8d8ff88,#ffc4ecaa,#b8fff0aa,#ffffffaa,#d4b8ffaa)!important;filter:blur(1px) drop-shadow(0 0 8px #ffc4ec)}
 /* Choose: Ziel auf beiden Seiten, Karte zeigt die gewählte Seite */
 #arena.sgBoth .unit.enemy:not(.dead) .sprite{cursor:crosshair;filter:drop-shadow(0 0 6px rgba(255,90,58,.75))}
 #arena.sgBoth .unit.player:not(.dead) .sprite{cursor:crosshair;filter:drop-shadow(0 0 6px rgba(255,210,74,.75))}
