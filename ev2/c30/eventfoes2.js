@@ -30,7 +30,7 @@ ST('updraft', 'Updraft', `<path d="M34 4 Q16 6 8 24 Q6 32 8 40 Q16 30 22 26 L16 
 ST('candleLight', 'Candle Flame', `<rect x="14" y="20" width="12" height="22" rx="2" fill="#f4ecd0" stroke="#5a4a2a" stroke-width="3"/><path d="M20 4 Q30 14 26 20 Q20 24 14 20 Q10 14 20 4Z" fill="#ffb02a" stroke="#6a2a04" stroke-width="2.4"/><path d="M20 12 Q24 16 20 20 Q16 16 20 12Z" fill="#fff0a0"/>`,
   () => `Candle Imp: while it burns, the Master of the House stays a phantom for 2 turns.`, {flag:true});
 ST('wellPaid', 'Well Paid', `<path d="M14 12 Q20 4 26 12 L32 36 Q32 44 20 44 Q8 44 8 36Z" fill="#c8a040" stroke="#4a2a08" stroke-width="3"/><path d="M13 12 H27" stroke="#4a2a08" stroke-width="4" stroke-linecap="round"/><path d="M20 22 V36 M16 26 H24 M16 32 H24" stroke="#4a2a08" stroke-width="2.4" stroke-linecap="round"/>`,
-  () => `Well Paid: starts with Block and carries a purse. At 25% HP it drops the purse and becomes Desperate.`, {flag:true});
+  () => `Well Paid: only the elite itself starts with Block and carries a purse. At 25% HP it drops the purse and becomes Desperate.`, {flag:true});
 ST('desperate', 'Desperate', `<path d="M20 3 L25 15 L38 14 L28 24 L33 38 L20 30 L7 38 L12 24 L2 14 L15 15Z" fill="#e84a2a" stroke="#3a0a04" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="22" r="4" fill="#ffd86a"/>`,
   () => `Desperate: the purse is dropped, it fights on with +2 Strength.`, {flag:true});
 ST('quarry', 'Quarry', `<circle cx="20" cy="23" r="15" fill="none" stroke="#c8a050" stroke-width="3.4"/><path d="M20 2 V14 M20 32 V44 M2 23 H12 M28 23 H38" stroke="#c8a050" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="23" r="3.4" fill="#d83a2a" stroke="#3a0a04" stroke-width="1.4"/><circle cx="20" cy="23" r="15" fill="none" stroke="#2a1a08" stroke-width="1" opacity=".6"/>`,
@@ -109,7 +109,7 @@ const NAMES = {smith:'Furious Blacksmith'};
     try {
       if(kind === 'smith' && r.list[0]){ r.list[0].efk = 'smith'; }
       if(kind === 'elite' && S.hiredBlades){                             // Hired Blades: Well Paid
-        for(const e of r.list){ if(e.minion || e.mirage || e.elite === false || e.elk === 'phylactery' || e.elk === 'egg') continue;
+        for(const e of r.list){ if(e.minion || e.mirage || e.elite !== true || !e.elk || e.elk === 'phylactery' || e.elk === 'egg') continue;   // nur die Elite selbst, nie Biom-Zusatzeinheiten/Summons
           e.hp = e.maxHp = Math.max(1, Math.round(e.maxHp * .92)); e.block = Math.max(1, Math.round(e.maxHp * .1)); e.efpurse = true; e.passive.wellPaid = 1; } }
     } catch(x){ console.error('eventfoes2 biome', x); }
     return r; }; }
@@ -283,7 +283,7 @@ window.EF_NOTES = {
   'Serpent Spirit (2 Nightshade + Spore Shaman)':'Coiling Venom: solange der Spore Shaman (Serpent Heart) lebt, zerfaellt Poison auf Helden nicht. Toxic Bloom Poison 2 (vorher 3).',
   'Falcon Spirit (2 Reed Archer + Pinecone Sniper)':'Updraft: nach jedem 2. Zug eines Falken weicht der naechste Heldentreffer gegen ihn aus (je Falke). Aimed Shot 10, Pinecone Shot 10.',
   'The Master of the House':'Candle Imps (statt Shadow Imps): solange einer brennt, dauert die Phantom-Runde des Duelisten 2 statt 1 Runde. HP-Faktor x1,1 (vorher x1,3).',
-  'Hired Blades':'Well Paid: der Biom-Elite startet mit Block = 10 % max HP, HP -8 %. Bei 25 % HP laesst er den Geldbeutel fallen (kein Bonus-Gold) und wird Desperate (+2 Str).',
+  'Hired Blades':'Well Paid: nur die Elite selbst (nicht Zusatzeinheiten/Summons) startet mit Block = 10 % max HP, HP -8 %. Bei 25 % HP laesst er den Geldbeutel fallen (kein Bonus-Gold) und wird Desperate (+2 Str).',
   'Poachers (Snared Stag)':'Quarry: der Marksman markiert zu Kampfbeginn und alle 3 Runden einen Helden (2 Zuege, reinigbar). Alle Einzeltreffer der Wilderer gehen auf ihn, +2 Schaden. Stirbt der Marksman, endet Quarry. Aimed Shot 10.',
   'Arena (hard)':'Keine Paare Necromancer + Lich King, Mirage Djinn + Scarab Queen, Dwarf Thane + Granite Titan.'
 };
