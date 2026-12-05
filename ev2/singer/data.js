@@ -126,7 +126,7 @@ sgAdd({
   sgpose:       {name:'Pose', rarity:'common', basic:true, cost:1, type:'block', block:5, up:{block:3}, upText:'8 Block'},
   sgwarmup:     {name:'Warm-Up', rarity:'common', basic:true, cost:1, type:'skill', selfOnly:true, draw:1, ax:{sgCheer:2}, up:{ax:{sgCheer:1}}, upText:'3 Cheer', txtPre:(s, x, b) => [`Gain ${SGV(x.sgCheer, b('sgCheer'))} Cheer.`]},
   sgglitter:    {name:'Glitter Burst', rarity:'common', cost:1, type:'attack', dmg:3, aoe:true, up:{dmg:2}, upText:'5 damage'},
-  sgcatchyhook: {name:'Catchy Hook', rarity:'common', cost:1, type:'attack', dmg:4, ax:{sgEncore:1}, up:{dmg:2}, upText:'6 damage', txt:sgEncTxt},
+  sgcatchyhook: {name:'Catchy Hook', rarity:'common', cost:1, type:'attack', dmg:4, ax:{sgEncore:2}, up:{dmg:2}, upText:'6 damage', txt:sgEncTxt},
   sgdancestep:  {name:'Dance Step', rarity:'common', cost:1, type:'block', selfOnly:true, block:4, ax:{sgCheer:1}, up:{block:2}, upText:'6 Block', txt:(s, x) => [`Gain ${x.sgCheer} Cheer.`]},
   sgblowkiss:   {name:'Blow a Kiss', rarity:'common', cost:0, type:'skill', weak:1, up:{weak:1}, upText:'2 Weak'},
   sgstepinto:   {name:'Step Into the Light', rarity:'common', cost:1, type:'skill', allyTarget:true, draw:1, ax:{sgSpotMove:1}, up:{cost:-1}, upText:'Costs 0', txtPre:() => ['Move the <b>Spotlight</b> to the hero.']},
