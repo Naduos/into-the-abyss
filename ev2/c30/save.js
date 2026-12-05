@@ -276,3 +276,119 @@ function c3Owners(){
 
 /* 03.12.: dezenter Hinweis für Spielstände älterer Versionen (im Continue-Button) */
 (function(){ try { const st = document.createElement('style'); st.textContent = '#tiCont:disabled{opacity:.72 !important}.ti-cont small.ti-old{color:#3d2f47 !important;opacity:1 !important;font-style:italic;font-size:12.5px !important;letter-spacing:.02em}'; document.head.appendChild(st); } catch(e){} })();
+
+/* ===== Schnappschuss des ganzen Spielzustands (05.12.) =====
+   Der Spielzustand steckt in S (+ Zufallszahl _seed, ID-Zähler uid, wenige Modul-Zustände in C3_SNAP_EXTRA).
+   c3SnapTake() serialisiert ihn als Objekt-Graph: gleiche Objekte bleiben gleich (Hand-Karte === Deck-Karte, Ziel === Gegner),
+   DOM-Elemente fallen weg (werden beim Wiederherstellen neu gebaut), Funktionen und unveränderliche Tabellen-Einträge
+   (CARDS, STATUS, Gegner-Vorlagen …) werden als Verweis gespeichert. c3SnapApply() stellt den Stand in jeder Phase
+   (auch mitten im Kampf) wieder her und baut die Anzeige neu auf.
+   Verwendung: Spielstand (letzter Raum-Schnappschuss + Aktionen danach), Rückkehr eines Gasts, Neu-Synchronisieren nach Desync. */
+const C3_SNAP_TABLES = ['CARDS','HEROES','SPECS','STATUS','GEM_TYPES','ENEMY_CLASSES','ENEMY_ROLES','BIOME_ENEMIES','BIOME_ELITES','BIOME_BOSSES','ELITES','BOSSES','BOSS',
+  'MINIONS','NORMALS','SERVANTS','EVENT_TYPES','BIOME_EVENTS','BIOMES','AFFIXES','RUNE_TYPES','ROOM_TYPES','RARITY','GOLEM_STATS','SONGS','M2_SPIRITS','SHIFT_FORMS',
+  'IMPRINTS','SOUL_CARDS','SPEC_GEMS','ATK_DEFS','KHEPRI_BOSS','SHIFTER_BOSS','AEGIS_BOSS','EV_CRYSTAL_GIANT','EV_DEMON','EV_SPIRIT_BEAR','RA_POWERS','SUPPORTS','SVG'];
+/* Zustand außerhalb von S, der das Spiel beeinflusst: [Name, lesen, schreiben] */
+const C3_SNAP_EXTRA = [
+  ['seed', () => _seed, v => { _seed = v; }],
+  ['uid', () => uid, v => { uid = v; }],
+];
+let C3_SREG = null;
+function c3SnapReg(){
+  if(C3_SREG) return C3_SREG;
+  const obj = new Map(), fn = new Map(), G = n => { try { return (0, eval)(n); } catch(e){ return undefined; } };
+  for(const k of Object.getOwnPropertyNames(window)){ let v; try { v = window[k]; } catch(e){ continue; } if(typeof v === 'function' && !fn.has(v)) fn.set(v, 'w:' + k); }
+  const walk = (v, p, d) => {
+    if(!v || d > 5) return;
+    if(typeof v === 'function'){ if(!fn.has(v)) fn.set(v, p); return; }
+    if(typeof v !== 'object' || (typeof Node !== 'undefined' && v instanceof Node) || obj.has(v)) return;
+    obj.set(v, p); for(const k of Object.keys(v)) walk(v[k], p + '\u0001' + k, d + 1); };
+  for(const n of C3_SNAP_TABLES){ const v = G(n); if(v && typeof v === 'object') walk(v, n, 0); }
+  C3_SREG = {obj, fn}; return C3_SREG;
+}
+function c3SnapPath(p){
+  if(p.startsWith('w:')) return window[p.slice(2)];
+  const parts = p.split('\u0001'); let v = (0, eval)(parts[0]);
+  for(let i = 1; i < parts.length && v != null; i++) v = v[parts[i]];
+  return v;
+}
+function c3SnapEnc(root){
+  const R = c3SnapReg(), ids = new Map(), miss = new Set(); let n = 0;
+  const enc = (v, p) => {
+    if(v === undefined) return {$u:1};
+    if(typeof v === 'number') return Number.isFinite(v) ? v : {$n:String(v)};
+    if(typeof v === 'function'){ const q = R.fn.get(v); if(q) return {$f:q}; miss.add('fn ' + p); return null; }
+    if(v === null || typeof v !== 'object') return v;
+    if(typeof Node !== 'undefined' && v instanceof Node) return null;
+    if(ids.has(v)) return {$r:ids.get(v)};
+    const sp = R.obj.get(v); if(sp) return {$k:sp};
+    const id = ++n; ids.set(v, id);
+    if(Array.isArray(v)){ const a = new Array(v.length); for(let i = 0; i < v.length; i++) a[i] = enc(v[i], p); return {$i:id, $a:a}; }
+    if(v instanceof Map) return {$i:id, $m:[...v].map(([k, x]) => [enc(k, p), enc(x, p + '.' + k)])};
+    if(v instanceof Set) return {$i:id, $s:[...v].map(x => enc(x, p))};
+    const pr = Object.getPrototypeOf(v);
+    if(pr !== Object.prototype && pr !== null){ miss.add('class ' + ((v.constructor && v.constructor.name) || '?') + ' ' + p); return null; }
+    const o = {}; for(const k of Object.keys(v)) if(!C3_SNAP_UI.has(k)) o[k] = enc(v[k], p + '.' + k); return {$i:id, $o:o};
+  };
+  return {data:enc(root, 'S'), miss:[...miss]};
+}
+function c3SnapDec(x){
+  const ids = new Map();
+  const dec = v => {
+    if(v === null || typeof v !== 'object') return v;
+    if(v.$u) return undefined;
+    if('$n' in v) return Number(v.$n);
+    if('$f' in v) return c3SnapPath(v.$f);
+    if('$k' in v) return c3SnapPath(v.$k);
+    if('$r' in v) return ids.get(v.$r);
+    if(v.$a){ const a = []; ids.set(v.$i, a); for(let i = 0; i < v.$a.length; i++){ const d = dec(v.$a[i]); if(d !== undefined || (v.$a[i] && v.$a[i].$u)) a[i] = d; } return a; }
+    if(v.$m){ const m = new Map(); ids.set(v.$i, m); for(const [k, y] of v.$m) m.set(dec(k), dec(y)); return m; }
+    if(v.$s){ const s = new Set(); ids.set(v.$i, s); for(const y of v.$s) s.add(dec(y)); return s; }
+    const o = {}; ids.set(v.$i, o); for(const k in v.$o) o[k] = dec(v.$o[k]); return o;
+  };
+  return dec(x);
+}
+const C3_SNAP_SKIP = new Set(['runId', 'paused', 'waiting']);
+/* reine Anzeige-Felder (Animationen, Schwebetexte, DOM) – gehören nicht zum Spielzustand */
+const C3_SNAP_UI = new Set(['el', '_gxCard', '_atkN', '_gxHitsTotal', '_gxAtkType', '_lastTgt', '_dq', '_atkLast', '_atkCard', '_sgGest', '_atkGap', '_idleLast', '_lastFloat', '_txtF', '_incHits', '_incRaw', 'readySent', '_rsAt']);   // readySent: nur 'mein ready ist unterwegs' (lokal)
+/* Schnappschuss nur in Ruhe (keine Aktion läuft, keine Vorschau) */
+const c3SnapIdle = () => !qRunning && !Q.length && !PREVIEW && !FASTFWD;
+function c3SnapTake(){
+  const src = {}; for(const k of Object.keys(S)) if(!C3_SNAP_SKIP.has(k)) src[k] = S[k];
+  const r = c3SnapEnc(src), x = {};
+  for(const [k, get] of C3_SNAP_EXTRA) try { x[k] = c3SnapEnc(get()).data; } catch(e){}
+  if(r.miss.length && !C3SV.missLogged){ C3SV.missLogged = true; alog('snapshot: skipped ' + r.miss.slice(0, 6).join(', ')); }
+  return {v:1, S:r.data, x, hash:stateHash(), room:S.room || 0, phase:S.phase, miss:r.miss.length};
+}
+/* Anzeige nach dem Wiederherstellen neu aufbauen (Einheiten, Hintergrund, Bildschirm der Phase) */
+function c3SnapDom(){
+  const ps = $('#playerSide'), es = $('#enemySide');
+  if(ps){ ps.innerHTML = '';
+    for(const id of (S.party || []).slice().reverse()){ const h = S.heroes && S.heroes[id]; if(!h) continue; const el = buildUnit(h, true); if(id !== S.party[0]) el.classList.add('back'); ps.appendChild(el); }
+    for(const id in S.heroes || {}) if(!(S.party || []).includes(id)){ const el = buildUnit(S.heroes[id], true); el.classList.add('ally'); ps.appendChild(el); }
+    try { arrangePlayerSide(); } catch(e){} }
+  if(es){ es.innerHTML = ''; const L = S.enemies || [];
+    es.classList.toggle('crowd', L.length >= 4); es.classList.toggle('joined', !!(S.special && S.special.parts && !S.special.double));
+    for(const e of L){ const el = buildUnit(e, false); if(e.dead) el.style.display = 'none'; es.appendChild(el); } }
+  try { if(S.biome){ setBiomeBg(S.biome); updateBiomeLabel(); } } catch(e){}
+  try { heroList().forEach(u => updateUnit(u)); (S.enemies || []).forEach(u => { if(!u.dead) updateUnit(u); }); } catch(e){}
+  hideAllScreens();
+  try {
+    const ph = S.phase;
+    if(ph === 'map') showMap();
+    else if(ph === 'event') showEvent();
+    else if(ph === 'formation') showFormation();
+    else if(ph === 'biome') showBiomeIntro();
+    else if(ph === 'deeper') showDeeperChoice();
+  } catch(e){ console.warn('snapshot screen', e); }
+  refreshUI(); try { renderHand(); } catch(e){} try { postFlow(); } catch(e){}
+}
+function c3SnapApply(sn){
+  const dec = c3SnapDec(sn.S), xs = {};
+  for(const k in sn.x || {}) xs[k] = c3SnapDec(sn.x[k]);
+  resetRunState();                                                    // Warteschlange leeren, Bildschirme zu (S.runId++)
+  for(const k of Object.keys(S)) if(!C3_SNAP_SKIP.has(k)) delete S[k];
+  Object.assign(S, dec); S.paused = false; S.waiting = false;
+  for(const [k, , set] of C3_SNAP_EXTRA) if(k in xs) set(xs[k]);
+  if(!PREVIEW && !FASTFWD && !(C3SV.resuming)) c3SnapDom();
+  return stateHash() === sn.hash;
+}
