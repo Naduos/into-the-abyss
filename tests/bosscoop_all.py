@@ -70,7 +70,11 @@ async def main():
                 await H.evaluate("dispatch({t:'room', type:'elite'})")
             else:
                 await both("(async()=>{ " + EVJS[key].strip()[len("(async()=>{"):-len("})()")] + " })()")
-            await H.wait_for_timeout(6000); await idle()
+            await H.wait_for_timeout(3000)
+            for w in range(60):
+                if await H.evaluate("S.enemies && S.enemies.length>0 && !['post','map','lost','won','biome','deeper'].includes(S.phase)"): break
+                await H.wait_for_timeout(500)
+            await idle()
             diffs = 0; rounds = 0; last = None; rj = ''
             for k in range(700):
                 ph = await H.evaluate("S.phase")
