@@ -1,3 +1,5 @@
+/* Nutzer 05.12.: Aktion im Namen eines Helden ausfuehren (Statistik-Zuordnung) */
+function c3As(h, fn){ const a = S.actor; S.actor = h; try { return fn(); } finally { S.actor = a; } }
 /*BOSSES2-BEGIN*/
 /* ===== Boss-Rework (04.12.): Morrgan, Malgrath, Vaelor, Khepri =====
    Entwurf: tools/elite_boss_rework.md. Nur Mechanik, keine neue Optik (Artwork zeichnen die Grafiker).
@@ -162,9 +164,9 @@ async function malExecAction(e, it){
       if(!e.dead){ const st = h.status;
         if(st.thorns){ try { plThornFx(h, e); } catch(x){} c3ThornDmg(h, e, plThornDmg(h)); }
         { const ow = h.kxOath && S.heroes[h.kxOath]; if(ow && ow !== h && !ow.dead && ow.status.thorns && e.hp > 0){ try { plThornFx(ow, e); c3OathShieldHit(h); } catch(x){} c3ThornDmg(ow, e, plThornDmg(ow)); } }
-        if(st.staticArmor) dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor));
+        if(st.staticArmor) c3As(h, () => dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor)));
         m2Retaliate(h, e);
-        if(e.hp <= 0) killEnemy(e); else { if(st.flameArmor) applyStatus(e, 'burn', st.flameArmor); if(st.frostArmor) applyStatus(e, 'ice', st.frostArmor); } }
+        if(e.hp <= 0) killEnemy(e); else { if(st.flameArmor) c3As(h, () => applyStatus(e, 'burn', st.flameArmor)); if(st.frostArmor) c3As(h, () => applyStatus(e, 'ice', st.frostArmor)); } }
       if(e.dead){ checkHeroDeaths(); return; }
       if(e.passive && e.passive.lifesteal && total > 0){ await sleep(100); heal(e, total); }
       checkHeroDeaths(); if(allHeroesDead()) return; await sleep(160);

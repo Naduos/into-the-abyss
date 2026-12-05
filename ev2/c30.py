@@ -851,6 +851,11 @@ R("""const name = {atk:'an Attack', blk:'a Block card', skl:'a Skill', none:'not
 R("""(red = Attack, blue = Block, green = Skill).""", """(red = Attack, purple = Skill, blue = Block, yellow = Power).""")
 R("""const RHUD_MAGIC = """, """const RHUD_POWER = `<svg width="16" height="16" viewBox="0 0 40 40"><path d="M20 3 L25 15 L38 16 L28 25 L31 37 L20 30 L9 37 L12 25 L2 16 L15 15Z" fill="#fff3c0"/></svg>`;
 const RHUD_MAGIC = """)
+# Nutzer 05.12.: Schaden/Debuffs der Mage-Ruestungen (Static/Flame/Frost Armor) zaehlen fuer den Helden (Statistik, Leaderboard)
+R("""if(st.staticArmor) dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor));""", """if(st.staticArmor) c3As(h, () => dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor)));""")
+R("""if(st.staticArmor){ dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor)); }""", """if(st.staticArmor){ c3As(h, () => dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor))); }""")
+R("""if(st.flameArmor) applyStatus(e, 'burn', st.flameArmor);""", """if(st.flameArmor) c3As(h, () => applyStatus(e, 'burn', st.flameArmor));""", 2)
+R("""if(st.frostArmor) applyStatus(e, 'ice', st.frostArmor);""", """if(st.frostArmor) c3As(h, () => applyStatus(e, 'ice', st.frostArmor));""", 2)
 # Nutzer 05.12.: Fractured Halo Farben getauscht (Focused rot, Unstable gold)
 R("""triggers Wrath.', M2_ART.haloIcon('#ffd24a')]""", """triggers Wrath.', M2_ART.haloIcon('#ff5a3a')]""")
 R("""needed for Wrath.', M2_ART.haloIcon('#ff5a3a')]""", """needed for Wrath.', M2_ART.haloIcon('#ffd24a')]""")
