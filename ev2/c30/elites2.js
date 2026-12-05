@@ -1,3 +1,7 @@
+/* Nutzer 05.12.: Einzeltreffer-Schwellen haengen nicht an der Heldenzahl: Basis = Anteil der HP, die der Gegner mit 4 Helden haette;
+   mit weniger Helden etwas niedriger (1 Held: 90 %, 2: 93 %, 3: 97 %). */
+function elThr(u, pct){ const n = Math.max(1, Math.min(4, (S.party || []).length || 1)), mx = (u && u.maxHp) || 20;
+  const m4 = mx / (partyHpMult() || 1) * (PARTY_HP[4] || 1); return Math.max(1, Math.round(pct * m4 * (1 - .1 * (4 - n) / 3))); }
 /* ===== ELITES2 (04.12.): Mechanik der 16 Elite-Gegner nach tools/elite_boss_rework.md =====
    Pro Elite ein Gimmick mit Statussymbol (Unremovable), Gegenspiel und Absichts-Vorschau.
    Zustand liegt in e.elv (Wahrheit) und wird in e.passive / e.status gespiegelt (Anzeige). Keine Optik: nur Mechanik und Platzhalter-Symbole. */
@@ -14,7 +18,7 @@ const rootFx = (u, c) => { if(PREVIEW) return; try { AX.sparks(u, c, 6, {dist:40
 const ico = b => `<svg width="16" height="18" viewBox="0 0 40 46">${b}</svg>`;
 const ST = (k, body, tip, o = {}) => { SVG['el_' + k] = ico(body); STATUS[k] = Object.assign({icon:'el_' + k, tip:(...a) => String(typeof tip === 'function' ? tip(...a) : tip).replace(/ ?Unremovable\.$/, ''), locked:true}, o); };   // das Spiel haengt bei locked selbst "Unremovable" an
 const ring = (c, s = '#2a1a08') => `<circle cx="20" cy="23" r="17" fill="${c}" stroke="${s}" stroke-width="3"/><circle cx="20" cy="23" r="11" fill="none" stroke="${s}" stroke-width="2.5"/><circle cx="20" cy="23" r="5" fill="none" stroke="${s}" stroke-width="2.5"/>`;
-ST('growthRing', ring('#e0a040'), (n, u) => `Growth Rings ${n}: +${n} Thorns, Root Smash deals +${3 * (+n || 0)} damage. A Burn tick or a single-target hit that costs it ${Math.max(1, Math.round(.05 * ((u && u.maxHp) || 10)))}+ HP (after Block) strips one ring (area, splash and random hits do not). Unremovable.`);
+ST('growthRing', ring('#e0a040'), (n, u) => `Growth Rings ${n}: +${n} Thorns, Root Smash deals +${3 * (+n || 0)} damage. A Burn tick or a single-target hit that costs it ${elThr(u, .05)}+ HP (after Block) strips one ring (area, splash and random hits do not). Unremovable.`);
 ST('bloodroot', `<path d="M8 40 Q10 22 20 14 Q18 8 22 4 M20 40 Q22 26 18 18 M32 40 Q30 24 26 16" stroke="#8a1a2a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="6" r="5" fill="#ff5a7a" stroke="#4a0a18" stroke-width="2"/>`,
   n => `Bloodroot: whenever the hero loses HP, the Bloodbloom Queen heals ${NH() === 1 ? '35%' : 'half'} of it. Her plants attack only this hero. ${n} turn${n > 1 ? 's' : ''} left. Cleansable.`);
 ST('entwined', `<path d="M12 4 Q30 14 12 24 Q-2 32 14 42 M28 4 Q10 14 28 24 Q42 32 26 42" stroke="#3a8a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 4 Q30 14 12 24 Q-2 32 14 42 M28 4 Q10 14 28 24 Q42 32 26 42" stroke="#1a3a10" stroke-width="1.6" fill="none"/>`,
@@ -25,7 +29,7 @@ ST('bGrip', `<path d="M8 40 L8 20 Q8 10 14 12 L14 8 Q14 2 20 4 L20 6 Q24 0 28 4 
 ST('gripped', `<path d="M4 8 Q20 20 36 8 M4 24 Q20 36 36 24 M4 40 Q20 46 36 40" stroke="#4a8a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 12 L4 8 M32 12 L36 8 M8 28 L4 24 M32 28 L36 24" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`,
   () => `Gripped: held by the Bramble Golem. Takes 6 damage at the start of each enemy turn until the golem lets go. Unremovable.`, {flag:true});
 ST('chalice', `<path d="M8 6 H32 Q32 24 20 26 Q8 24 8 6Z" fill="#c8a030" stroke="#5a3a08" stroke-width="3"/><path d="M12 10 H28 Q28 20 20 22 Q12 20 12 10Z" fill="#b01a2a"/><path d="M20 26 V36 M10 40 H30" stroke="#5a3a08" stroke-width="4" stroke-linecap="round"/>`,
-  (n, u) => `Blood Chalice ${n}: stores the blood it drains. Drink Deep heals the Vampire Lord by ${n}. A single hit of ${Math.max(1, Math.round(.05 * ((u && u.maxHp) || 20)))}+ damage spills half. Unremovable.`);
+  (n, u) => `Blood Chalice ${n}: stores the blood it drains. Drink Deep heals the Vampire Lord by ${n}. A single hit of ${elThr(u, .05)}+ damage spills half. Unremovable.`);
 ST('phylactery', `<path d="M12 12 H28 L32 24 Q32 40 20 42 Q8 40 8 24Z" fill="#2a5a3a" stroke="#0a1a10" stroke-width="3"/><path d="M20 4 Q28 12 20 20 Q12 12 20 4Z" fill="#7aff6a" stroke="#1a4a10" stroke-width="2"/>`,
   () => `Phylactery: holds the Lich King's soul. While it stands, he rises again. Breaking it lifts his curses. Unremovable.`, {flag:true});
 ST('undying', `<circle cx="20" cy="22" r="15" fill="#2a4a3a" stroke="#0a1a10" stroke-width="3"/><path d="M13 26 Q20 14 27 26 M20 12 V22" stroke="#7aff6a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
@@ -246,8 +250,8 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
     try {
       if(byHero){
         switch(t.elk){
-          case 'thornwood': if(single && lost >= Math.max(1, Math.round(.05 * t.maxHp)) && ev.cut !== (A.id + ':' + S.round)){ ev.cut = A.id + ':' + S.round; ringStrip(t, 'cut'); } break;
-          case 'vampirelord': if(amount >= Math.max(1, Math.round(.05 * t.maxHp)) && single){ ev.chal = Math.floor((ev.chal || 0) / 2); sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c01a2a', '#ff6a7a'], 9, {dist:50, sz:5, shape:'drop', grav:50, dur:560}); } catch(x){} updateUnit(t); } } break;
+          case 'thornwood': if(single && lost >= elThr(t, .05) && ev.cut !== (A.id + ':' + S.round)){ ev.cut = A.id + ':' + S.round; ringStrip(t, 'cut'); } break;
+          case 'vampirelord': if(amount >= elThr(t, .05) && single){ ev.chal = Math.floor((ev.chal || 0) / 2); sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c01a2a', '#ff6a7a'], 9, {dist:50, sz:5, shape:'drop', grav:50, dur:560}); } catch(x){} updateUnit(t); } } break;
           case 'granitetitan': if(single && ev.plates > 0 && amount >= Math.max(1, Math.round(12 * t.mult))){ ev.plates--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#8a8a94', '#5a5a64', '#e0a050'], 9, {dist:52, sz:6, shape:'shard', spin:5, grav:44, dur:560}); } catch(x){} updateUnit(t); } } break;
           case 'phantomduel': ev.dmgBy = ev.dmgBy || {}; { const k = S.round + ':' + A.id; ev.dmgBy[k] = (ev.dmgBy[k] || 0) + Math.max(lost, 0); }
             if(t.status && t.status.intangible) phCounter(t, A); break;
