@@ -284,7 +284,7 @@ try { SHIFTER_BOSS.desc = BIOME_BOSSES.morrgan.desc = SHIFTER_BOSS.desc.replace(
       let r; try { r = await _ea.apply(this, arguments); } finally { if(sun) e.intent = it; }
       if(sun) for(const [h, v] of hp0) if(!h.dead && h.hp < v) applyStatus(h, 'burn', it.burn);
       if(!e.dead){
-        if(it.rad) khGain(e, it.rad === 'rollers' ? khRoll().length : it.rad);
+        if(it.rad && e.phase < 3) khGain(e, it.rad === 'rollers' ? khRoll().length : it.rad);   // Phase 3: kein Radiance mehr (alte Absicht beim Phasenwechsel)
         if(it.night){ delete e.status.sunRad;
           if(e.phase >= 2){ for(const x of khRoll()) x.status.sunless = 1; } else e.status.sunless = 1;
           updateUnit(e); for(const x of khRoll()) updateUnit(x); }
