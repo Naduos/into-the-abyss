@@ -512,7 +512,7 @@ dealDamage = function(t, amount){
   const spot = (S.sgSpot || []).includes(t.id);
   if(t.spec === 'popidol'){
     if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);
-    else if(dmg > 0 && !spot) sgIdolCheer(t, -2);
+    else if(dmg > 0 && !spot) sgIdolCheer(t, -4);   // Nutzer 05.12.: -4 pro unblockten Treffer (auch je Treffer eines Mehrfachangriffs)
   }
   if(spot){ for(const i of living()) if(i.spec === 'popidol') sgIdolCheer(i, 1);
     if(S.sgBlind && S.sgBlind.round === S.round && !atk.dead){ const by = living().find(x => x.spec === 'popidol') || t; const n = S.sgBlind.n; setTimeout(() => {}, 0); sgStrike(by, atk, n); } }

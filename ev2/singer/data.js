@@ -12,7 +12,7 @@ SPECS.singer = [
     starter:['sgmiccheck','sgmiccheck','sgmiccheck','sgduck','sgduck','sgduck','sghook','sghook','sgpunchline','sgopeningbars']},
   {id:'popidol', name:'Pop Idol', color:'#ff9ae0', icon:'sgStarIcon', tag:'Star Power',
     desc:'The star of the show: her Cheer grows over the fight and makes her hit harder. Hoard it – or spend it to play her songs again (Encore). She can also put an ally in the Spotlight.',
-    passiveName:'Star Power', passive:'<span class="krp"><span class="sgk">+1 Cheer</span> per card she plays (max 3 per turn, 20 in total).</span><span class="krp">Every <span class="sgk">3 Cheer</span>: her attacks deal +1 damage per hit – the Spotlight hero too.</span><span class="krp">Taking an unblocked hit: <span class="sgk">−2 Cheer</span>.</span><span class="krp">The <span class="sgk">Spotlight</span> starts on the ally with the most HP. Whenever an enemy hits the Spotlight hero: <span class="sgk">+1 Cheer</span>.</span>',
+    passiveName:'Star Power', passive:'<span class="krp"><span class="sgk">+1 Cheer</span> per card she plays (max 3 per turn, 20 in total).</span><span class="krp">Every <span class="sgk">4 Cheer</span>: her attacks deal +1 damage per hit – the Spotlight hero too.</span><span class="krp">Every unblocked hit she takes: <span class="sgk">−4 Cheer</span>.</span><span class="krp">The <span class="sgk">Spotlight</span> starts on the ally with the most HP. Whenever an enemy hits the Spotlight hero: <span class="sgk">+1 Cheer</span>.</span>',
     starter:['sghighnote','sghighnote','sghighnote','sgpose','sgpose','sgpose','sgwarmup','sgcatchyhook','sgglitter','sgdancestep']},
 ];
 CLASS_ORDER.push('singer');
@@ -139,7 +139,7 @@ sgAdd({
   sgbackup:     {name:'Backup Dancers', rarity:'uncommon', cost:2, type:'block', blockAll:4, ax:{sgBackup:4}, up:{blockAll:2, ax:{sgBackup:2}}, upText:'6 Block / 6 more', txt:(s, x, b) => [`The Spotlight hero gains ${SGV(x.sgBackup, b('sgBackup'))} more.`]},
   sgdivamoment: {name:'Diva Moment', rarity:'uncommon', cost:1, type:'skill', selfOnly:true, ax:{sgSpotTake:1, sgGuardSelf:2}, up:{ax:{sgGuardSelf:1}}, upText:'3 Guard', txt:(s, x, b) => ['Take the <b>Spotlight</b>.', `Gain ${SGV(x.sgGuardSelf, b('sgGuardSelf'))} Guard.`]},
   sgshowgoeson: {name:'The Show Must Go On', rarity:'rare', cost:2, type:'buff', buff:{key:'sgShowGo', n:1}, buffText:'You no longer lose Cheer when hit. Gain 1 Cheer whenever an enemy hits you.', up:{cost:-1}, upText:'Costs 1'},
-  sgstagepres:  {name:'Stage Presence', rarity:'rare', cost:2, type:'buff', buff:{key:'sgStagePres', n:1}, buffText:'Star Power gives +1 damage per 2 Cheer instead of 3.', up:{cost:-1}, upText:'Costs 1'},
+  sgstagepres:  {name:'Stage Presence', rarity:'rare', cost:2, type:'buff', buff:{key:'sgStagePres', n:1}, buffText:'Star Power gives +1 damage per 3 Cheer instead of 4.', up:{cost:-1}, upText:'Costs 1'},
   sgcollab:     {name:'Collab', rarity:'rare', cost:2, type:'skill', ax:{sgCollab:2}, up:{ax:{sgCollab:1}}, upText:'3 Energy', txt:(s, x, b) => [`The Spotlight hero gains ${SGV(x.sgCollab, b('sgCollab'))} Energy and draws 2 extra cards next turn.`]},
   sgearworm:    {name:'Earworm', rarity:'rare', cost:2, type:'attack', dmg:8, ax:{sgEncore:3, sgEarworm:4}, up:{ax:{sgEarworm:2}}, upText:'+6 damage', txt:(s, x, b) => [`<b>Encore ${x.sgEncore}</b>.`, `Each time this card is played this fight: +${SGV(x.sgEarworm, b('sgEarworm'))} damage.`]},
   sglaser:      {name:'Laser Finale', rarity:'rare', cost:3, type:'attack', dmg:5, aoe:true, ax:{sgLaser:1}, up:{dmg:2}, upText:'7 damage', txt:() => ['Hits once for every 5 Cheer (min 1).']},
@@ -194,7 +194,7 @@ Object.assign(STATUS, {
   sgCurtain:   {icon:'sgCurtainIcon', tip:n => `Curtain Call: after each Ovation, Shutdown or Tumult, ${n > 1 ? n + ' Encore! cards are' : 'an Encore! card is'} added to your hand next turn.`},
   sgWorldTour: {icon:'sgTourIcon', tip:n => `World Tour: gain ${n} Cheer and ${n} Boo at the start of each of your turns.`},
   sgShowGo:    {icon:'sgShowIcon', flag:true, tip:(n, u) => 'The Show Must Go On: no Cheer lost when hit; +' + (c3fx(u, 'sgShowGo') ? 2 : 1) + ' Cheer whenever an enemy hits you.'},
-  sgStagePres: {icon:'sgStageIcon', flag:true, tip:() => 'Stage Presence: Star Power gives +1 damage per 2 Cheer.'},
+  sgStagePres: {icon:'sgStageIcon', flag:true, tip:() => 'Stage Presence: Star Power gives +1 damage per 3 Cheer.'},
   sgChart:     {icon:'sgChartIcon', tip:n => `Chart Topper: max Cheer 30, +${n} Cheer at the start of each of your turns.`},
   sgPrism:     {icon:'sgPrismIcon', flag:true, tip:() => 'Prismatic Stage: the Spotlight can be on 2 heroes.'},
   sgSuperstar: {icon:'sgSuperIcon', flag:true, tip:(n, u) => 'Superstar: Encore costs 1 less Cheer; every Encore draws ' + (c3fx(u, 'sgSuperstar') ? 2 : 1) + '.'},
@@ -212,7 +212,7 @@ DEBUFF_SET.add('sgShut');
 GLOSS_STATUS.push(
   ['sgNoteIcon', 'Cheer', 'Every Singer uses Cheer differently.<span class="sgcr"><span class="sgcn" style="color:#9ae87a">Melody:</span> Her cards cost Cheer instead of Energy. +1 whenever an ally plays a card that costs Energy; lost at the end of the round.</span><span class="sgcr"><span class="sgcn" style="color:#ff7a3a">Diss Rapper:</span> +1 for every hero he buffs. At 10 Cheer: Ovation.</span><span class="sgcr"><span class="sgcn" style="color:#ff9ae0">Pop Idol:</span> +1 per card she plays (max 3 per turn). Every 3 Cheer give her attacks +1 damage per hit. Spent on Encore.</span>'],
   ['sgBooMini', 'Boo', 'Diss Rapper only: +1 for every enemy he debuffs. Lasts the whole fight. At 10 Boo: Shutdown. With 5 Cheer and 5 Boo: Tumult.'],
-  ['sgStarIcon', 'Star Power', 'Pop Idol passive: her Attacks deal +1 damage per hit for every 3 Cheer. The hero in the Spotlight gets the same bonus.'],
+  ['sgStarIcon', 'Star Power', 'Pop Idol passive: her Attacks deal +1 damage per hit for every 4 Cheer. The hero in the Spotlight gets the same bonus.'],
   ['sgMelodyKwIcon', 'Melody', "Melody's aura: Melancholy, Drive or Lament. One is active (two with Polyphony) until it is changed with Change Melody."],
   ['sgMelancholyIcon', 'Melancholy', 'Whenever an ally plays a card, a random debuff on an ally loses 1 stack. Melody\'s Cleanse and debuff cards cost 1 less (min 1).'],
   ['sgDriveIcon', 'Drive', 'Melody\'s Buff cards cost 1 less (min 1). Buffs she gives to heroes have +1 stack.'],

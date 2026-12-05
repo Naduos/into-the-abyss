@@ -421,7 +421,7 @@ R("""  loseHP(e, Math.round(e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_P
 R("""  h.sgMel = poly ? [...act, opt].slice(-2) : [opt];""", """  h.sgMel = poly ? [...act, opt].slice(-(1 + c3Cps(h, 'sgPoly'))) : [opt];""")
 R("""  const carry = h.status.sgMagnum ? (h.status.sgMagnum >= 2 ? h.energy : Math.min(5, h.energy)) : 0;""", """  const carry = h.status.sgMagnum ? Math.min(c3MagCarry(h), h.energy) : 0;""")
 R("""const sgNeed = h => h.status.sgPlatinum ? 7 : 10;""", """const sgNeed = h => h.status.sgPlatinum ? Math.max(4, 10 - 3 * c3Cps(h, 'sgPlatinum')) : 10;""")
-R("""function sgStarPer(h){ return h.status && h.status.sgStagePres ? 2 : 3; }""", """function sgStarPer(h){ return h.status && h.status.sgStagePres ? Math.max(1, 3 - c3Cps(h, 'sgStagePres')) : 3; }""")
+R("""function sgStarPer(h){ return h.status && h.status.sgStagePres ? 2 : 3; }""", """function sgStarPer(h){ return h.status && h.status.sgStagePres ? Math.max(1, 4 - c3Cps(h, 'sgStagePres')) : 4; }   /* Nutzer 05.12.: 1 Cheer mehr pro +1 Schaden */""")
 R("""  const max = by && by.status && by.status.sgPrism ? 2 : 1;""", """  const max = by && by.status && by.status.sgPrism ? 1 + c3Cps(by, 'sgPrism') : 1;""")
 R("""  return Math.max(1, n - (h.status.sgSuperstar ? 1 : 0));""", """  return Math.max(1, n - (h.status.sgSuperstar ? c3Cps(h, 'sgSuperstar') : 0));""")
 R("""    if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);""", """    if(t.status.sgShowGo) sgIdolCheer(t, (c3fx(t, 'sgShowGo') ? 2 : 1) * c3Cps(t, 'sgShowGo'));""")
