@@ -2,13 +2,13 @@
    Proportionen wie art4-Helden, aber erwachsen schlank: Kopf in Kopf-Koordinaten gezeichnet und um (62 70) auf .8 verkleinert,
    Schultern y~77 (x 49-75), Taille y~97, Beine bis y157. Kontur 1.4-1.9, flache Verläufe, Glanz sehr schwach.
    pre = Id-Präfix je Variante (mehrere Varianten auf einer Seite). === */
-const PIDB = (pre) => {
+const PIDB = (pre, o = {}) => {
   const {sv, lg, shadow} = A3, f1 = v => (+v).toFixed(1), id = n => pre + n, u = n => `url(#${pre}${n})`;
-  const OL = '#160c22', SK = '#ffdcc4', SKD = '#d9a088', TQ = '#3ee0d0', TQD = '#1a9aa0', PK = '#ff5aa8', GD = '#ffd84a', BL = '#4c80f4';
+  const OL = '#160c22', SK = o.skinFlat || '#ffdcc4', SKD = o.skinDark || '#d9a088', TQ = '#3ee0d0', TQD = '#1a9aa0', PK = '#ff5aa8', GD = '#ffd84a', BL = '#4c80f4';
   const HS = .8, HO = [62, 70];
   const holo = (n, dir = 0) => `<linearGradient id="${id(n)}" x1="0" y1="0" x2="${dir ? 0 : 1}" y2="${dir ? 1 : 0}"><stop offset="0" stop-color="#8ff2ff"/><stop offset=".33" stop-color="#ffa6dc"/><stop offset=".66" stop-color="#cdb0ff"/><stop offset="1" stop-color="#b0ffe0"/></linearGradient>`;
-  const baseDefs = lg(id('Sk'), '#ffe2cc', '#f2bea0') + lg(id('Mic'), '#f4f6ff', '#9aa8c8') + holo('Holo') + holo('HoloV', 1)
-    + `<radialGradient id="${id('Iris')}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#b8fff4"/><stop offset=".6" stop-color="#1ab8b0"/><stop offset="1" stop-color="#0a5060"/></radialGradient>`;
+  const baseDefs = lg(id('Sk'), ...(o.skin || ['#ffe2cc', '#f2bea0'])) + lg(id('Mic'), '#f4f6ff', '#9aa8c8') + holo('Holo') + holo('HoloV', 1)
+    + `<radialGradient id="${id('Iris')}" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="${(o.iris || [])[0] || '#b8fff4'}"/><stop offset=".6" stop-color="${(o.iris || [])[1] || '#1ab8b0'}"/><stop offset="1" stop-color="${(o.iris || [])[2] || '#0a5060'}"/></radialGradient>`;
   const P = (d, fill, sw = 1.7, x = '') => `<path d="${d}" fill="${fill}" stroke="${OL}" stroke-width="${sw}" stroke-linejoin="round"${x}/>`;
   const limb = (d, w, col) => `<path d="${d}" stroke="${OL}" stroke-width="${w + 2.8}" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
   const star = (x, y, s, fill, sw = .9) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -4 L1.2 -1.2 L4 -1.2 L1.8 .7 L2.6 3.6 L0 2 L-2.6 3.6 L-1.8 .7 L-4 -1.2 L-1.2 -1.2Z" fill="${fill}" stroke="${OL}" stroke-width="${f1(sw / s)}" stroke-linejoin="round"/>`;
@@ -35,8 +35,8 @@ const PIDB = (pre) => {
   const hp = (x, y) => [HO[0] + (x - HO[0]) * HS, HO[1] + (y - HO[1]) * HS];
   const neck = (choker = PK) => `${P('M58.8 64 H65.2 V76 Q62 77.6 58.8 76Z', u('Sk'), 1.5)}${choker ? `<path d="M58.6 71.6 Q62 73 65.4 71.6" stroke="${OL}" stroke-width="2.6" fill="none"/><path d="M58.6 71.6 Q62 73 65.4 71.6" stroke="${choker}" stroke-width="1.3" fill="none"/>` : ''}`;
   /* Handmikro: Griff von (x0,y0) zur Kugel (x1,y1) */
-  const handMic = (x0, y0, x1, y1) => { const a = Math.atan2(y1 - y0, x1 - x0), cx = x1 + Math.cos(a) * 3.4, cy = y1 + Math.sin(a) * 3.4;
-    return `<g class="sgp-mic"><path d="M${x0} ${y0} L${x1} ${y1}" stroke="${OL}" stroke-width="5.4" stroke-linecap="round"/><path d="M${x0} ${y0} L${x1} ${y1}" stroke="#ff8ac8" stroke-width="3.4" stroke-linecap="round"/>
+  const handMic = (x0, y0, x1, y1, col = '#ff8ac8') => { const a = Math.atan2(y1 - y0, x1 - x0), cx = x1 + Math.cos(a) * 3.4, cy = y1 + Math.sin(a) * 3.4;
+    return `<g class="sgp-mic"><path d="M${x0} ${y0} L${x1} ${y1}" stroke="${OL}" stroke-width="5.4" stroke-linecap="round"/><path d="M${x0} ${y0} L${x1} ${y1}" stroke="${col}" stroke-width="3.4" stroke-linecap="round"/>
     <circle cx="${f1(cx)}" cy="${f1(cy)}" r="3.6" fill="${u('Mic')}" stroke="${OL}" stroke-width="1.3"/><path d="M${f1(cx - 3)} ${f1(cy)} Q${f1(cx)} ${f1(cy - 1.6)} ${f1(cx + 3)} ${f1(cy + .4)} M${f1(cx)} ${f1(cy - 3)} Q${f1(cx + 1)} ${f1(cy)} ${f1(cx - .4)} ${f1(cy + 3)}" stroke="#6a7698" stroke-width=".6" fill="none"/>
     <circle cx="${f1(cx - 1.2)}" cy="${f1(cy - 1.3)}" r=".7" fill="#fff" opacity=".7"/></g>`; };
   const glints = pts => `<g class="pi-glint" fill="#fff">${pts.map(([x, y, b]) => `<path transform="translate(${x} ${y})" d="M0 -2 L.5 -.5 L2 0 L.5 .5 L0 2 L-.5 .5 L-2 0 L-.5 -.5Z" opacity="0"><animate attributeName="opacity" values="0;.8;0;0" keyTimes="0;.08;.18;1" dur="3.4s" begin="${b}s" repeatCount="indefinite"/></path>`).join('')}</g>`;

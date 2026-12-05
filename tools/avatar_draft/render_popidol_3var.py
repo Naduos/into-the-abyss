@@ -4,12 +4,13 @@
 import asyncio, json, os, sys
 LET = sys.argv[1] if len(sys.argv) > 1 else 'ABC'
 OUT = sys.argv[2] if len(sys.argv) > 2 else '/tmp/popidol_3var.png'
+REF = sys.argv[3] if len(sys.argv) > 3 else ''   # optional: Vorlagenbild, klein oben links
 from playwright.async_api import async_playwright
 D = os.path.dirname(os.path.abspath(__file__))
 GAME = os.environ.get('GAME', '/tmp/pidraft/g.html')
-JS = '\n'.join(open(os.path.join(D, f)).read() for f in ['popidol_base.js'] + [f'popidol_{k.lower()}.js' for k in LET])
+JS = '\n'.join(open(os.path.join(D, f)).read() for f in ['popidol_base.js'] + (['popidol_ribi.js'] if set(LET) & set('HIJK') else []) + [f'popidol_{k.lower()}.js' for k in LET])
 OTHERS = ['celestial', 'stormweaver', 'dissrapper', 'druid']
-NAMES = {'A':'A  Klassischer Pop-Star', 'B':'B  Glam/Diva', 'C':'C  Idol/Streetstyle', 'D':'D  Futuristischer Holo-Star', 'E':'E  Retro-80s-Disco', 'F':'F  Magical-Girl-Idol', 'G':'G  Rockstar'}
+NAMES = {'A':'A  Klassischer Pop-Star', 'B':'B  Glam/Diva', 'C':'C  Idol/Streetstyle', 'D':'D  Futuristischer Holo-Star', 'E':'E  Retro-80s-Disco', 'F':'F  Magical-Girl-Idol', 'G':'G  Rockstar', 'H':'H  originalgetreu', 'I':'I  Bühnen-Glam', 'J':'J  Dance + Headset', 'K':'K  Holo-Cape + Spotlight'}
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
@@ -21,8 +22,9 @@ async def main():
         others = await pg.evaluate(f'{json.dumps(OTHERS)}.map(k => SPEC_ART[k])')
         w, h = 122, 144   # Spielgröße der Helden-Figur im Kampf (gemessen)
         fit = (lambda s, W, H: s.replace('<svg ', f'<svg style="width:{W}px;height:{H}px" ', 1))
-        BW, BH = (400, 470) if len(LET) < 4 else (300, 352)
-        big = ''.join(f'<div style="display:inline-block;text-align:center;margin:0 6px"><div style="width:{BW}px;height:{BH}px">{fit(V[k], BW, BH)}</div><div style="font-size:24px">{NAMES[k]}</div></div>' for k in LET)
+        BW, BH = (400, 470) if len(LET) < 4 else ((262, 308) if REF else (300, 352))
+        refh = f'<div style="display:inline-block;text-align:center;vertical-align:top;margin:0 6px"><img src="file://{REF}" style="height:200px;image-rendering:pixelated"><div>Vorlage</div></div>' if REF else ''
+        big = refh + ''.join(f'<div style="display:inline-block;text-align:center;margin:0 6px"><div style="width:{BW}px;height:{BH}px">{fit(V[k], BW, BH)}</div><div style="font-size:24px">{NAMES[k]}</div></div>' for k in LET)
         cell = lambda s, lab: f'<div style="display:inline-block;text-align:center;margin:0 8px;vertical-align:top"><div style="width:{w}px;height:{h}px">{fit(s, w, h)}</div><div>{lab}</div></div>'
         rows = ''.join(f'<div style="display:inline-block;background:#2e2a40;padding:6px 4px;margin:4px 6px">{cell(V[k], k)}{"".join(cell(s, n) for s, n in zip(others, OTHERS))}</div>' for k in LET)
         html = f'<body style="background:#231f30;color:#eee;font:15px sans-serif;margin:0;padding:12px;width:1290px"><div style="text-align:center">{big}</div><div style="text-align:center;margin:14px 0 4px">Spielgröße ({w}x{h} px), gleicher Maßstab</div><div style="text-align:center">{rows}</div></body>'
