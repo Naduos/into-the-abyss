@@ -43,6 +43,7 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 12. Jeder Debuff bekommt eine Animation (`DBF_FX` + `DBF_COL` + Klang). Debuffs mit Dauer: Zahl = Züge, Stärke im Tooltip.
 13. Edelsteine auf möglichst vielen Karten, wo sie wirken; Einzeltreffer-Angriffe doppelter Edelstein-Wert (nicht bei Schwellen). Nie ein Edelstein ohne Wirkung.
 13b. Jeder neue Gem mit **Prismatic-Stufe** bekommt eine kleine „im Deck“-Fähigkeit (wirkt, solange die Karte mit dem Prismatic-Gem im Deck ist; Plan/Vorlage: tools/prism_gems_plan.md, Anzeige über Statussymbol „Prismatic“).
+13b. Jeder neue prismatische Gem (Stufe prismatic) braucht zusätzlich einen Deck-Effekt („In your deck: …“, eigene Zeile unter dem normalen Effekt, pro Kopie max 3, gesperrtes Statussymbol) – Tabelle in `ev2/c30/prismdeck.js`.
 14. Feste Gegner-/Boss-Mechaniken sind **Unremovable** (`STATUS[k].locked`/`LOCKED_BUFFS`), Tooltip „Unremovable“.
 
 **Klassen/Helden** – Checkliste bei jeder neuen Subklasse (Nutzer daran erinnern!):
