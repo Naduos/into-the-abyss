@@ -11,6 +11,7 @@ _files += ['idolpv.js', 'aegishist.js', 'choosepv.js']   # 05.12.: Pop-Idol Chee
 _files += ['enemyart.js']   # 05.12.: neue Gegnerfiguren – Laufzeit (Zustaende, Links); Figuren selbst in c30/eart ueber ev2/enemyart.py
 _files += ['svguniq.js']   # 06.12.: eigene SVG-IDs je Figur im Kampffeld (gleiche Gegner doppelt -> sonst schwarze Umrisse)
 _files += ['prismdeck.js']   # 05.12.: Prismatic-Deck-Effekte aller prismatischen Edelsteine + Text unter dem normalen Effekt
+_files += ['notoken.js']   # 06.12.: Token-Karten (Spark Arrow) nie in Belohnungs-/Shop-/Zufallspools
 _files += ['cardplus.js']   # 05.12.: langer Kartentext: Mindestschrift, Ausblendverlauf, "+" und Voll-Tooltip beim Hover
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
@@ -881,3 +882,7 @@ exec(open('/home/claude/ev2/bosses2.py').read())
 exec(open('/home/claude/ev2/eventfoes2.py').read())
 # 05.12.: Neue Gegnerfiguren (ev2/c30/eart), alte Koerper/Waffen/Elite-/Boss-Bilder raus
 exec(open('/home/claude/ev2/enemyart.py').read())
+
+# 06.12.: Spark Arrow (Token, char ranger ohne spec) im Glossar nur unter Stormweaver, nicht bei jedem Ranger
+R("""const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid));""", """const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid) && !(k === 'sparkarrow' && spid !== 'stormweaver'));""")
+R("""const pool = Object.keys(CARDS).filter(k => !CARDS[k].custom && (!sub ||""", """const pool = Object.keys(CARDS).filter(k => !CARDS[k].custom && !(k === 'sparkarrow' && sub && sub.split(':')[1] !== 'stormweaver') && (!sub ||""")
