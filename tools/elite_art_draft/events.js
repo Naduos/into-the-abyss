@@ -48,7 +48,7 @@ EBA_ART.smith = (st = {}) => { const id = uid('fs', st), h = st.heat || 0;
   const look = {skin:SK, beard:'#2e2420', beardD:'#0e0a08', hair:'#2e2420', W:19, jaw:'square', bst:'braid', st:'walrus', nose:'broad', brow:'angry', helm:'bald', mouth:'snarl', age:1, scar:1, eye:{c:h >= 2 ? '#ff4a1a' : '#c8501a', glow:h >= 2 ? 1 : 0}};
   const head = typeof DWARF_HEAD !== 'undefined' ? DWARF_HEAD.draw(EBA, id, look, 85, 84, 1.38) : C(85, 80, 26, SK);
   /* Schmiedebrille auf der Stirn */
-  const goggles = line('M58 58 Q85 50 112 58', '#3a2010', 3.4) + C(75, 56, 6.4, `url(#${id}br)`, 1.8) + C(95, 56, 6.4, `url(#${id}br)`, 1.8) + C(75, 56, 4, '#3a6a7a', 1) + C(95, 56, 4, '#3a6a7a', 1)
+  const goggles = '';   // Nutzer 05.12.: nur eine Brille (die aus DWARF_HEAD)
     + hl('M72 54 l2 -1.4 M92 54 l2 -1.4', .5, .9);
   const rage = h >= 2 ? E(70, 92, 7, 4, '#ff3a2a', 0, ' opacity=".35"') + E(100, 92, 7, 4, '#ff3a2a', 0, ' opacity=".35"')
     + [[60, 40, -20], [110, 40, 20]].map(([x, y, a]) => `<g transform="translate(${x} ${y}) rotate(${a})">${C(0, 0, 5, '#f4f4f8', 1.4)}${C(-3, -7, 4, '#f4f4f8', 1.2)}${C(2, -13, 3, '#f4f4f8', 1)}</g>`).join('') : '';
