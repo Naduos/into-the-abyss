@@ -162,13 +162,9 @@ const RUNE_FX = {
     apply(s){ s.ax = {...(s.ax || {}), rfRelay:1, rfRune:1}; },
   },
   rn_still:{
-    fits(D){
-      if(D.power) return 'Not on Power cards';
-      if(D.x.retain || D.d.ax && D.d.ax.retain) return 'Already has Retain';
-      return '';
-    },
-    apply(s, c){ s.ax = {...(s.ax || {}), retain:1, rfStill:1};
-      const n = c.c3retF === S.fight ? (c.c3ret || 0) : 0; if(n && inCombat()){ s.cost = Math.max(0, s.cost - n); s.rfStillN = n; } },
+    fits(D){ return ''; },                                                                                   // passt in jede Karte: Retain wirkt immer (auch bei Retain/0 Kosten/X/Power), Kosten sinken nie unter 0
+    apply(s, c, D){ s.ax = {...(s.ax || {}), retain:1, rfStill:1};
+      const n = c.c3retF === S.fight ? (c.c3ret || 0) : 0; if(n && inCombat() && typeof s.cost === 'number' && !(D && D.xcost) && s.cost > 0){ s.cost = Math.max(0, s.cost - n); s.rfStillN = n; } },
   },
   rn_twin:{
     fits(D){
@@ -202,7 +198,7 @@ function rfFitsBase(c, key){
   if(!D.play) return 'No Rune slot';
   const r = RUNE_FX[rk].fits(D); if(r) return r;
   const probe = rfApplyTo(rfPlain(c2), c2, rk, D);
-  if(rfSame(rfPlain(c2), probe)) return 'No effect on this card';
+  if(rfSame(rfPlain(c2), probe) && rk !== 'rn_still') return 'No effect on this card';
   return '';
 }
 const rfSig = s => { const o = {}; for(const k of Object.keys(s)){ if(k === 'gemX2' || k === '_gemD' || k === '_gemDD') continue; const v = s[k]; if(typeof v === 'number' || typeof v === 'boolean' || typeof v === 'string') o[k] = v; else if(k === 'ax' && v) for(const a of Object.keys(v)) if(typeof v[a] !== 'object') o['ax.' + a] = v[a]; } return JSON.stringify(o); };
@@ -424,7 +420,7 @@ const rfPlusTip = (c, lines) => { const T = RUNE_TYPES[c.rune.type] || {}, txt =
 { const _ask = askSocket; askSocket = function(h, c, g){
     try { if(g && g.rune){ const ej = rfEjectList(c, g.type);
       if(ej.length){ const nm = ej.map(x => (GEM_TYPES[x.type] || {}).name).join(', ');
-        return openConfirm('Socket this Rune?', `${RUNE_TYPES[g.type].name}: ${RUNE_TYPES[g.type].fx.replace(/\.$/, '')}. Runes can only be taken out at a Campfire.<br><b>${nm} Gem would have no effect and goes back into the bag.</b>`, 'Socket', makeCard(c), makeCard({...c, gems:c.gems.filter(x => !ej.includes(x)), rune:g}),
+        return openConfirm('Socket this Rune?', `${RUNE_TYPES[g.type].name}: ${RUNE_TYPES[g.type].fx.replace(/\.$/, '')}. Runes can only be taken out at a Campfire. ${nm} Gem would have no effect and goes back into the bag.`, 'Socket', makeCard(c), makeCard({...c, gems:c.gems.filter(x => !ej.includes(x)), rune:g}),
           () => { gxHintDone(); dispatch({t:'socket', h:h.id, card:c.id, gem:g.id}); gxAfter(); }); } } } catch(e){ console.error(e); }
     return _ask.apply(this, arguments); }; }
 
