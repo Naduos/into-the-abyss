@@ -88,7 +88,7 @@ function eaApply(u){
 }
 { const _uu = updateUnit;
   updateUnit = function(u){ const r = _uu.apply(this, arguments);
-    try { if(!PREVIEW && u && u.hero && S.enemies) for(const q of live()) if(q.key === 'b_poacharcher' || q.key === 'smith' || q.efk === 'wolf') eaApply(q);
+    try { if(!PREVIEW && u && u.hero && S.enemies) for(const q of live()) if(q.key === 'b_poacharcher' || q.key === 'smith' || q.efk === 'wolf' || q.key === 'b_bloodbloom') eaApply(q);   // Bloodroot weg (Ablauf/Cleanse/Tod): Koenigin-Bild sofort zurueck
       if(!PREVIEW && u && !u.hero){ eaApply(u);
         if(u.elk === 'dwarfthane' || (u.minion && isThane(byId(u.summoner))) || u.key === 'bones' || u.elk === 'phylactery') for(const o of live()) if(o !== u && (o.key === 'b_dwarfthane' || o.key === 'necromancer' || o.key === 'lich')) eaApply(o); } } catch(x){}
     return r; }; }
