@@ -129,9 +129,7 @@ EBA_ART.miragedjinn = (st = {}) => { const id = uid('md', st), mir = st.mirage;
     + P('M64 46 Q64 20 86 18 Q108 20 108 46 Q98 38 86 38 Q74 38 64 46Z', `url(#${id}tb)`, 2.4) + line('M70 34 Q86 26 102 34', '#a82a78', 1.6, .8) + C(86, 32, 4.4, `url(#${id}gd)`, 1.6) + C(86, 32, 2, '#3ad0c0', 0)
     + P('M106 40 Q124 34 128 46 Q118 42 108 48Z', `url(#${id}tb)`, 1.8);
   const fig = tail + body + arms + head;
-  if(mir) return svg(170, 214, d + `<g opacity=".6">${fig}</g>` + [[40, 70], [130, 140], [60, 170], [120, 50]].map(([x, y]) => `<path d="M${x - 8} ${y} q4 -3 8 0 q4 3 8 0" stroke="#ffe8c0" stroke-width="1.4" fill="none" opacity=".7"/>`).join('')
-    + `<path d="M40 100 q6 -3 12 0 q6 3 12 0 M110 160 q6 -3 12 0 q6 3 12 0" stroke="#ffe8c0" stroke-width="1.2" fill="none" opacity=".6"/>`);
-  return svg(170, 214, d + shadow(88, 206, 40, 6) + fig);
+  return svg(170, 214, d + fig);   // Nutzer 05.12.: echt und Mirage sehen gleich aus, kein Schatten
 };
 EBA_KEYS.miragedjinn = 'b_miragedjinn';
 EBA_STATES.miragedjinn = [['echt (Schatten)', {}], ['Mirage (kein Schatten)', {mirage:1}]];

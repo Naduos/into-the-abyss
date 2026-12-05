@@ -61,7 +61,7 @@ ST('scarabEgg', `<ellipse cx="20" cy="25" rx="13" ry="17" fill="#f0c850" stroke=
 ST('bristling', `<path d="M20 44 V12 M20 28 L8 20 V10 M20 24 L32 18 V8" stroke="#2a7a2a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M6 6 L10 2 M34 4 L38 0 M2 14 L-2 12 M38 24 L42 24" stroke="#e8d890" stroke-width="2.5" stroke-linecap="round"/>`,
   () => `Bristling: every third hit against the Cactus Warlord grows 1 Thorns (max 5). Whirling Scimitars sheds them as extra damage. Unremovable.`, {flag:true});
 ST('shimmer', `<path d="M4 30 Q10 22 16 30 T28 30 T40 30 M4 20 Q10 12 16 20 T28 20 T40 20" stroke="#f0d070" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
-  () => `Shimmer: hides among Mirages. The real Djinn is Intangible while Mirages stand and is the only one that casts a shadow. Any hit makes a Mirage vanish. Unremovable.`, {flag:true});
+  () => `Shimmer: hides among Mirages. The real Djinn is Intangible while Mirages stand and looks exactly like them. Any hit makes a Mirage vanish. Unremovable.`, {flag:true});
 for(const k of ['bloodroot', 'gripped', 'tremor', 'challenged']) DEBUFF_SET.add(k);
 HERO_DEBUFF_KEYS.push('bloodroot');
 const HERO_KEYS = ['bloodroot', 'gripped', 'tremor', 'challenged'];
@@ -153,7 +153,7 @@ P('scarabqueen', {elk:'scarabqueen', desc:'Lays Scarab Eggs that hatch into scar
     return t === 2 ? {atk:'splash', dmg:7, poison:5, name:'Acid Spray'} : {block:14, rallyStr:1, atk:'normal', dmg:8, name:'Royal Mandible'}; }});
 P('cactuswarlord', {elk:'cactuswarlord', passive:{thorns:2, bristling:1}, desc:'Every hit against him grows Thorns. Whirling Scimitars shed them as damage to all heroes.',
   ai:e => [{atk:'aoe', dmg:4, elx:'shed', name:'Whirling Scimitars'}, {atk:'pierce', dmg:10, name:'Spine Lance'}, {atk:'front', dmg:6, hits:2, name:'Desert Fury'}][(e.turn - 1) % 3]});
-P('miragedjinn', {elk:'miragedjinn', passive:{shimmer:1}, hp:78, desc:'Hides among Mirages and is Intangible while they stand. Only the real Djinn casts a shadow. Any hit pops a Mirage.',
+P('miragedjinn', {elk:'miragedjinn', passive:{shimmer:1}, hp:78, desc:'Hides among Mirages and is Intangible while they stand. Find the real one: any hit pops a Mirage.',
   ai:e => { const t = (e.turn - 1) % 3, m = alive().some(o => o.mirage);
     if(t === 0) return {atk:'splash', dmg:10, weak:1, brittle:1, block:6, elx:'shimmer', name:'Sandstorm Curse'};
     if(t === 1) return m ? {atk:'back', dmg:18, name:'Mirage Strike'} : {atk:'splash', dmg:10, weak:1, brittle:1, block:6, name:'Sandstorm Curse'};
@@ -401,13 +401,22 @@ const elStrike = (e, h, v) => { const b0 = h.block; const tot = dealDamage(h, v)
   try { plOnHit(h, v, b0, e); } catch(x){} try { c3AfterHit(e, h); } catch(x){} try { gainFury(h, 1, 'hit'); } catch(x){}
   try { if(h.status.thorns && !e.dead){ plThornFx(h, e); c3ThornDmg(h, e, plThornDmg(h)); } } catch(x){}
   if(e.hp <= 0 && !e.dead) killEnemy(e); return tot; };
+/* Nutzer 05.12.: echter Djinn und Mirages erscheinen gleichzeitig, schweben synchron (nur Optik, kein Spielzustand) */
+{ const st = document.createElement('style'); st.textContent = '.unit.mdPuff{animation:mdPuff .7s ease-out both !important}@keyframes mdPuff{0%,35%{opacity:0;filter:blur(6px)}100%{opacity:1;filter:none}}'; document.head.appendChild(st); }
+function mdSync(){ if(PREVIEW) return; try {
+  const els = (S.enemies || []).filter(x => x.elk === 'miragedjinn' && !x.dead && x.el).map(x => x.el);
+  els.forEach(el => { el.style.opacity = ''; el.classList.remove('mdPuff'); void el.offsetWidth; el.classList.add('mdPuff'); });
+  requestAnimationFrame(() => els.forEach(el => { try { el.getAnimations({subtree:true}).forEach(a => { if(a.animationName !== 'mdPuff') a.currentTime = 0; }); } catch(x){} }));
+} catch(x){} }
 const doShimmer = async e => {
   const olds = S.enemies.filter(o => o.mirage && !o.dead); olds.forEach(m => { m.hp = 0; killEnemy(m); });
   const n = Math.min(1 + Math.floor(NH() / 2), Math.max(0, MAX_ENEMIES - alive().length));
   for(let k = 0; k < n; k++){ const m = makeEnemy(MIRAGE_T, e.mult, {elite:true}); m.mirage = true; m.hp = m.maxHp = e.hp; m.summoner = null; addUnit(m, e); }
   const grp = S.enemies.filter(x => x.elk === 'miragedjinn' && !x.dead), slots = grp.map(x => S.enemies.indexOf(x)), sh = shuffle(grp.slice());
+  if(!PREVIEW) grp.forEach(x => { if(x.el) x.el.style.opacity = '0'; });   // Nutzer 05.12.: kein sichtbares Umziehen des echten Djinn
   slots.forEach((i, j) => { S.enemies[i] = sh[j]; });
   const side = document.querySelector('#enemySide'); if(side) S.enemies.forEach(x => { if(x.el) side.appendChild(x.el); });
+  mdSync();
   S.enemies.forEach(x => x.elk === 'miragedjinn' && x.mirage ? rollIntent(x) : null);
   S.enemies.forEach(x => x.mirage && (x.intentDone = true));
   updateUnit(e); await sleep(300); };
@@ -498,12 +507,11 @@ const PH_LIFT = () => { try { heroList().forEach(h => { for(const k of ['deck', 
 { const _sf = startFight; startFight = function(){ clearHero(); return _sf.apply(this, arguments); }; }
 { const _v = victory; victory = function(){ clearHero(); return _v.apply(this, arguments); }; }
 
-/* ---------- Mirage-Optik (nur Spielzeichen): Schatten nur beim echten Djinn ---------- */
+/* ---------- Mirage-Optik (Nutzer 05.12.): echter Djinn und Mirages sehen identisch aus, kein Schatten ---------- */
 { const st = document.createElement('style'); st.textContent = `
-.unit.mj-mirage .sprite svg ellipse[opacity=".4"], .unit.mj-mirage .sprite svg ellipse[fill="#000"]{display:none}
-.unit.mj-mirage .sprite svg{animation:mjflick 2.4s ease-in-out infinite}
-@keyframes mjflick{0%,100%{filter:none}50%{filter:blur(.6px) brightness(1.06)}}
-.unit.mj-real .sprite::after{content:'';position:absolute;left:50%;bottom:-6px;width:64%;height:12px;margin-left:-32%;border-radius:50%;background:rgba(0,0,0,.38);filter:blur(2px);pointer-events:none}`;
+.unit.mj-mirage .sprite svg ellipse[opacity=".4"], .unit.mj-mirage .sprite svg ellipse[fill="#000"], .unit.mj-real .sprite svg ellipse[opacity=".4"], .unit.mj-real .sprite svg ellipse[fill="#000"]{display:none}
+.unit.mj-mirage .sprite svg, .unit.mj-real .sprite svg{animation:mjflick 2.4s ease-in-out infinite}
+@keyframes mjflick{0%,100%{filter:none}50%{filter:blur(.6px) brightness(1.06)}}`;
   document.head.appendChild(st); }
 
 window.EL_NOTES = {
@@ -525,3 +533,12 @@ window.EL_NOTES = {
   miragedjinn:'Shimmer: Start und jeder 3. Zug erzeugt Mirages (1 + 1 pro 2 Helden) und mischt die Plaetze. Mirages platzen bei jedem Treffer; nur der echte Djinn wirft einen Schatten.'
 };
 })();
+
+/* Nutzer 05.12.: Mirage Djinn ohne Schatten-Hinweis; Schadensvorschau ueber allen Djinns '?' solange Mirages leben */
+{ const _dpMd = dmgPreviewStart; dmgPreviewStart = async function(){ const r = await _dpMd.apply(this, arguments);
+    try { if((S.enemies || []).some(o => o.mirage && !o.dead)) for(const u of S.enemies) if(u.elk === 'miragedjinn' && !u.dead && u.el)
+      { let L = [...u.el.querySelectorAll('.dmgprev')];
+        if(!L.length && document.querySelector('.unit.enemy .dmgprev')){ const hs = u.el.querySelector('.hudstack'); if(hs){ const x = document.createElement('div'); x.className = 'incoming dmgprev'; hs.appendChild(x); L = [x]; } }
+        L.forEach(x => { x.classList.remove('lethal', 'broken', 'healprev', 'selfhurt'); x.innerHTML = '<b>?</b>'; x.dataset.tip = 'Hidden among Mirages'; }); } } catch(x){}
+    return r; }; }
+{ const _sfMd = startFight; startFight = async function(){ const r = await _sfMd.apply(this, arguments); try { if((S.enemies || []).some(x => x.elk === 'miragedjinn')) mdSync(); } catch(x){} return r; }; }
