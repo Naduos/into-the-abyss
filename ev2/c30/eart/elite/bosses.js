@@ -133,7 +133,7 @@ EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3,
     + `<path d="M186 208 L188 204 L190 207 L192 203 L194 208Z" fill="${dk(sc, .45)}"/>` + `<path d="M188 216 L186 228 M192 216 L195 227" stroke="${sc}" stroke-width="2.4" stroke-linecap="round"/></g>`;
   const sword = `<g transform="translate(56 0)">` + P('M-5 40 L0 22 L5 40 L5 196 L-5 196Z', `url(#${id}bl)`, 2) + line('M0 40 L0 192', '#6a7488', 1.2) + P('M-20 196 L20 196 L16 204 L-16 204Z', `url(#${id}gd)`, 2)
     + P('M-4 204 L4 204 L4 226 L-4 226Z', '#3a1a2a', 1.8) + C(0, 232, 7, `url(#${id}gd)`, 2) + C(0, 232, 3.2, '#ff3a3a', 0) + C(0, 200, 3.2, '#b45cff', 0) + `</g>`;
-  const frontArm = f(-6, 2, limb('M84 106 Q66 144 62 206', 14, `url(#${id}a)`) + P('M51 206 Q62 199 71 207 L69 222 Q60 226 51 220Z', `url(#${id}a)`, 2.2) + line('M54 212 L67 212 M54 217 L67 217', STD, 1.2));
+  const armLimb = f(-6, 2, limb('M84 106 Q66 144 62 206', 14, `url(#${id}a)`)), armFist = f(-6, 2, P('M51 206 Q62 199 71 207 L69 222 Q60 226 51 220Z', `url(#${id}a)`, 2.2) + line('M54 212 L67 212 M54 217 L67 217', STD, 1.2));   // Nutzer 05.12.: Schwert vor dem Arm, Faust darueber
   const crownY = p3 ? 34 : 40;
   const crown = glow(120, crownY + 18, 34, id + 'vg') + `<path d="M108 ${crownY + 40} Q112 ${crownY + 30} 116 ${crownY + 36} M132 ${crownY + 40} Q128 ${crownY + 30} 124 ${crownY + 36}" stroke="${VI}" stroke-width="2" fill="none" opacity=".6"/>`
     + `<g transform="translate(120 ${crownY})">` + P('M-26 18 L-30 -10 L-16 2 L-8 -20 L0 -4 L8 -20 L16 2 L30 -10 L26 18Z', `url(#${id}gd)`, 2.4)
@@ -144,7 +144,7 @@ EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3,
   const spirit = `<path d="M96 84 Q120 70 146 84 Q172 110 168 170 Q166 220 152 256 L92 256 Q76 220 74 170 Q70 110 96 84Z" fill="${VI}" opacity=".32"/>` + `<path d="M96 84 Q120 70 146 84 Q172 110 168 170 Q166 220 152 256 L92 256 Q76 220 74 170 Q70 110 96 84Z" fill="none" stroke="#e0c0ff" stroke-width="1.4" opacity=".45"/>`;
   const aura = glow(120, 150, 100, id + 'vg') + spirit + `<ellipse cx="122" cy="260" rx="84" ry="9" fill="${VI}" opacity=".35"/>` + `<path d="M60 260 q10 -6 20 0 q10 6 20 0 M140 260 q10 -6 20 0 q10 6 20 0" stroke="${EC}" stroke-width="2" fill="none" opacity=".6"/>`;
   const ecto = drip(98, 176, 10) + drip(140, 176, 14) + drip(120, 200, 9) + drip(58, 216, 12) + drip(182, 166, 9) + wisp(70, 96, 1) + wisp(176, 92, -1) + wisp(110, 250, 1) + wisp(150, 250, -1);
-  const upper = `<g opacity=".82">` + torso + p3fx + pauld(84, -1, `url(#${id}a)`) + pauld(156, 1, `url(#${id}av)`) + neck + backArm + scroll + sword + frontArm + `</g>`;
+  const upper = `<g opacity=".82">` + torso + p3fx + pauld(84, -1, `url(#${id}a)`) + pauld(156, 1, `url(#${id}av)`) + neck + backArm + scroll + armLimb + sword + armFist + `</g>`;
   return bsvg(240, 268, d + aura + `<g opacity=".55">${cape}</g>` + `<g opacity=".78">${legs}${f(0, 1.5, fauld)}</g>` + glow(120, 172, 22, id + 'vg') + upper + ecto + crown);
 };
 EBA_KEYS.malgrath = 'boss';
