@@ -86,7 +86,9 @@ async def main():
             return await h.evaluate("NET.code")
         async def join(name, code, host):
             peerno[0] += 1; peer = f'P{peerno[0]}'
-            g = await mk(name, peer); t0 = await g.evaluate("performance.now()"); await g.evaluate(f"joinGame('{code}')")
+            g = await mk(name, peer)
+            if os.environ.get('PV'): await g.evaluate("""window.__pvi=setInterval(()=>{ try{ const L=heroList().filter(x=>x.hand&&x.hand.length&&!x.dead); if(!L.length) return; const h=L[(Math.random()*L.length)|0], c=h.hand[(Math.random()*h.hand.length)|0], e=alive()[0]; if(c) simulatePlay(h.id, c.id, stats(c).dmg&&e?e.id:h.id); }catch(e){} }, 11); 0""")
+            t0 = await g.evaluate("performance.now()"); await g.evaluate(f"joinGame('{code}')")
             for i in range(240):
                 await g.wait_for_timeout(250)
                 if await g.evaluate("S.runActive && !NET.lateJoin"): break
@@ -108,7 +110,8 @@ async def main():
         def firstdiff(A, B):
             for q in sorted(map(int, A)):
                 a, bq = A.get(str(q)), B.get(str(q))
-                if bq is None or a[1] != bq[1]: return (q, a, bq)
+                if bq is None: continue                          # aus dem Raum-Schnappschuss, nicht nachgespielt
+                if a[1] != bq[1]: return (q, a, bq)
         ok = True
         H = await mk('host', 'P0')
         await H.evaluate(f"dispatch({{t:'start', seed:{SEED}, roles:{{knight:'host',mage:'host',mage2:'host',singer:'host'}}, party:['knight','mage','mage2','singer'], specs:{{knight:'templar',mage:'elemental',mage2:'celestial',singer:'popidol'}}, mode:'solo'}})")
@@ -117,6 +120,9 @@ async def main():
         G1, p1 = await join('ben', code, H); G2, p2 = await join('cara', code, H)
         await H.evaluate("hostCommit({t:'assign', roles:{mage:'g1', singer:'g2'}}); closeMenu()"); await H.wait_for_timeout(500)
         seg = STEPS // 5
+        if os.environ.get('PV'):                                         # Vorschau-Stress: alle Seiten "hovern" laufend Karten (auch fremde Helden)
+            for pg in (H, G1, G2):
+                await pg.evaluate("""window.__pvi=setInterval(()=>{ try{ const L=heroList().filter(x=>x.hand&&x.hand.length&&!x.dead); if(!L.length) return; const h=L[(Math.random()*L.length)|0], c=h.hand[(Math.random()*h.hand.length)|0], e=alive()[0]; if(c) simulatePlay(h.id, c.id, stats(c).dmg&&e?e.id:h.id); }catch(e){} }, 11); 0""")
         await drive([H, G1, G2], seg); ok &= await check('seg1', [H, G1, G2])
         # Session-Ende wie im Log: Gaeste weg, Host zu, Continue
         await leave(G1, p1, H); await leave(G2, p2, H); await H.wait_for_timeout(1200)

@@ -295,7 +295,7 @@ function c3TitleCont(){
 function c3SlotList(){ const L = []; for(let n = 1; n <= C3_SLOTS; n++){ let sv = null; try { const raw = localStorage.getItem(c3SlotKey(n)); if(raw){ const o = JSON.parse(raw); if(o && (o.v === 1 || o.v === 2)) sv = o; } } catch(e){} L.push({n, sv}); } return L; }
 function c3SlotFace(h){
   try { const svg = (h.spec && SPEC_ART[h.spec]) || SVG[clsOf(h.id)] || ''; const m = /width="(\d+)" height="(\d+)"/.exec(svg), ratio = m ? m[2] / m[1] : 1.3;
-    return svgUid(svg.replace(/width="\d+" height="\d+"/, `width="30" height="${Math.round(30 * ratio)}"`)); } catch(e){ return ''; }
+    return svgUid(svg.replace(/width="\d+" height="\d+"/, `width="40" height="${Math.round(40 * ratio)}"`)); } catch(e){ return ''; }
 }
 /* Speicherplätze: Fortsetzen (mode 'continue') oder Platz für einen neuen Run wählen (mode 'new') */
 function c3SlotMenu(mode, onNew){
