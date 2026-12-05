@@ -53,6 +53,9 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 
 - **Ersetzen heißt löschen:** Sagt der Nutzer, Avatar/Animationen einer Klasse sollen ersetzt werden, die alten Grafiken, Ruhe-/Todes-Animationen, Klänge und Hooks dieser Klasse vollständig entfernen (keine toten Reste). Verworfene Entwürfe ebenfalls löschen.
 
+**Neues Biom – Checkliste** (Nutzer daran erinnern!):
+`BIOMES`-Eintrag (Name, Schrift, Farbe/Glow, Untertitel) + Biom-Intro-Screen · Kampf-Hintergrund (`BIOME_BG`/`BIOME_FLOOR`, Wetter-/Partikel-FX) · Karten-/Map-Optik + Raum-Icons · Lagerfeuer-Szene mit Hintergrundtieren (`CAMPBG`) + Ruhe-Moment · Musik + Ambient-Sound · 3 Affixe (mit Statussymbol/Glossar) · Minion · 16 normale Gegner (je 2 Tank/Berserker/Assassin/Archer/Warlock/Mage/Summoner/Healer, Angriffs-/Todes-Animation, neue Art im Gegnerstil) · 4 Elites mit klarem Gimmick + Gegenspiel (Regel 17b) · Boss mit Phasen, HP-Locks, eigener Optik (Zustände), Boss-Intro, ggf. Hintergrundwechsel · Event-Gegner · ~4 Biom-Events (Startbild, 2 Absätze Story, Optionen als Bildkarten, Abstimmung/pro Held, Kampf-Optionen mit Gimmick-Gegnern, ein Event mit Boss-Bezug wie Spirit Hunt) · Shop-/Händler-Deko · Sim-Balance (1/2/4 Helden) · Koop-Test · `gegnerliste.md` + `events-uebersicht.md` aktualisieren.
+
 **Gegner/Events**
 15. Gegner geändert → Projekt-Dok `into-the-abyss/gegnerliste.md` neu erzeugen (Generator `tools/gegnerliste.py`). Event geändert → `into-the-abyss/events-uebersicht.md` sofort anpassen.
 16. Jedes Event: Startbildschirm mit Szenenbild, Geschichte (2 Absätze), Optionen als bebilderte Karten. HP-Verlust-Text: „Take damage equal to X% of your max HP“.
