@@ -82,7 +82,7 @@ function morUi(u){
 const MAL_DEC = {
   silence:{name:'Decree of Silence', who:'play a Skill'},
   steel:{name:'Decree of Steel', who:'play a Block card'},
-  fealty:{name:'Decree of Fealty', who:'attack a Herald of the Crown'},
+  fealty:{name:'Decree of Fealty', who:'attack a Herald of the Crown (area attacks included)'},
   haste:{name:'Decree of Haste', who:'play fewer than 3 cards'},
 };
 const malHeralds = () => (S.enemies || []).filter(x => !x.dead && x.key === 'imp');
@@ -105,6 +105,7 @@ function malViolates(h, c, target){                                       // Ver
   if(A.includes('silence') && d.type === 'skill') return true;
   if(A.includes('steel') && d.type === 'block') return true;
   if(A.includes('fealty') && d.type === 'attack' && tg && !tg.hero && tg.key === 'imp') return true;
+  if(A.includes('fealty') && malHeralds().length){ let aoe = false; try { const s = stats(c); aoe = !!(s.aoe && ((s.dmg || 0) > 0 || (s.hits || 0) > 0)); } catch(x){} if(aoe) return true; }   // Nutzer 05.12.: Flaechenkarten treffen die Heralds mit
   return false;
 }
 function malCondemn(h){
