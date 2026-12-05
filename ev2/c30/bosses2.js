@@ -138,7 +138,7 @@ const malAI = e => {
   const t = e.turn, ph = e.phase, st = malStacks(), EX = {atk:'exec', exec:1, dmg:4, name:'Royal Execution'};
   if(ph === 1) return [{atk:'front', dmg:13, name:"Sovereign's Edge"}, {atk:'normal', dmg:9, brittle:1, name:'Dread Command'}, EX][(t - 1) % 3];
   if(ph === 2){ if(malHeralds().length < 2 && t % 3 === 1) return {summon:'imp', block:12, name:'Call the Shadows'};
-    return [{atk:'aoe', dmg:6, hits:2, burn:2, name:'Hellfire'}, {atk:'pierce', dmg:15, name:'Molten Cleave'}, EX][(t - 1) % 3]; }
+    return [{atk:'aoe', dmg:6, hits:2, burn:5, name:'Hellfire'}, {atk:'pierce', dmg:15, name:'Molten Cleave'}, EX][(t - 1) % 3]; }
   return t % 2 === 1 ? {block:25, strength:3, name:'Gathering Doom (Cataclysm next!)'} : {atk:'aoe', dmg:16 + 3 * st, cata:1, name:'Cataclysm'};
 };
 function malRename(e){                                                    // Shadow Imps heissen Heralds of the Crown
