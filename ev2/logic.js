@@ -133,7 +133,7 @@ function evSpawnList(f){
   const n = f.list.length, mult = f.elite ? roomMult(r, 'elite') : roomMult(r, 'normal') * (COUNT_MULT[Math.min(5, n)] || 1);
   for(const x of f.list){
     const T = x.t ? EV_TPL[x.t] : x.be ? BE[x.be] : x.mn ? MINIONS[x.mn] : BT[x.bt]; if(!T) continue;
-    const e = makeEnemy(T, x.be ? roomMult(r, 'elite') : mult, (f.elite && x.t) || x.be ? {elite:true} : {});
+    const e = makeEnemy(T, x.be || x.t ? roomMult(r, 'elite') : mult, (f.elite && x.t) || x.be ? {elite:true} : {});   // Event-Einzelgegner (EV_TPL) sind schon fuer Solo bemessen: kein COUNT_MULT (sonst Spirit Bear x1,7)
     if(x.hpMul){ e.hp = e.maxHp = Math.max(1, Math.round(e.hp * x.hpMul)); }
     list.push(e);
   }
