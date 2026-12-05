@@ -5,6 +5,8 @@ _files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 
 _files += [f for f in ['elites2.js'] if _os.path.exists(_D + f)]   # 04.12.: Elite-Rework (Mechanik der 16 Elites)
 _files += [f for f in ['khepri_bg.js', 'bosses2.js', 'eventfoes2.js'] if _os.path.exists(_D + f)]   # Boss-Rework 04.12.
 _files += [f for f in ['enrage.js'] if _os.path.exists(_D + f)]   # 05.12.: Enrage (alle 3 Runden +10 % Gegnerschaden)
+_files += [f for f in ['embrace2.js'] if _os.path.exists(_D + f)]   # 05.12.: Crimson Embrace pro Held + Vampir-Status
+_files += [f for f in ['affixused.js'] if _os.path.exists(_D + f)]   # 05.12.: Restless Dead ausgegraut nach Ausloesen
 _files += ['enemyart.js']   # 05.12.: neue Gegnerfiguren – Laufzeit (Zustaende, Links); Figuren selbst in c30/eart ueber ev2/enemyart.py
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
@@ -849,6 +851,9 @@ R("""const name = {atk:'an Attack', blk:'a Block card', skl:'a Skill', none:'not
 R("""(red = Attack, blue = Block, green = Skill).""", """(red = Attack, purple = Skill, blue = Block, yellow = Power).""")
 R("""const RHUD_MAGIC = """, """const RHUD_POWER = `<svg width="16" height="16" viewBox="0 0 40 40"><path d="M20 3 L25 15 L38 16 L28 25 L31 37 L20 30 L9 37 L12 25 L2 16 L15 15Z" fill="#fff3c0"/></svg>`;
 const RHUD_MAGIC = """)
+# Nutzer 05.12.: Fractured Halo Farben getauscht (Focused rot, Unstable gold)
+R("""triggers Wrath.', M2_ART.haloIcon('#ffd24a')]""", """triggers Wrath.', M2_ART.haloIcon('#ff5a3a')]""")
+R("""needed for Wrath.', M2_ART.haloIcon('#ff5a3a')]""", """needed for Wrath.', M2_ART.haloIcon('#ffd24a')]""")
 # Nutzer 04.12.: kein roter Schwebetext beim Diener-Beschwoeren
 R("""  floatText(h, `${sv.name}!`, 'crit-f');""", """""")
 # 04.12.: Boss-Rework (Quell-Patches fuer ev2/c30/bosses2.js)
