@@ -468,7 +468,9 @@ const PH_LIFT = () => { try { heroList().forEach(h => { for(const k of ['deck', 
       if(e.elk === 'lichking' && !ev.hollow){ const ph = S.enemies.find(o => o.elk === 'phylactery' && !o.dead);
         if(ph){ ev.hollow = true; e.hp = 1; e.block = 0; e.status = {intangible:1}; e.intent = {name:'Rising from death', elx:'rise'}; e.intentDone = false; if(!PREVIEW){ floatText(e, 'Hollow!', 'status-f'); updateUnit(e); } return; } }
       if(e.elk === 'briarblade' || e.elk === 'thornblade'){ const pr = alive().find(o => o !== e && (o.elk === 'briarblade' || o.elk === 'thornblade'));
-        if(pr){ e.passive.regrow = 1; ev.seed = true; if(!EV(pr).grief){ EV(pr).grief = 2; applyStatus(pr, 'strength', 2); } } else delete e.passive.regrow; }
+        if(pr){ e.passive.regrow = 1; ev.seed = true; if(!EV(pr).grief){ EV(pr).grief = 2; applyStatus(pr, 'strength', 2); } } else { delete e.passive.regrow;
+          const sd = S.enemies.find(o => o !== e && (o.elk === 'briarblade' || o.elk === 'thornblade') && o.dead && EV(o).seed);   // zweiter Zwilling faellt, waehrend der erste noch Samen ist: beide besiegt, der Samen verschwindet (auch wenn noch andere Gegner stehen)
+          if(sd){ EV(sd).seed = false; sd.regrowIn = 0; delete sd.passive.regrow; delete sd.passive.vineSeed; if(!PREVIEW){ try { sd.el && sd.el.classList.remove('regrowing'); updateUnit(sd); } catch(x){} } } } }
     } catch(x){ console.error('elites2 kill pre', x); }
     const r = _ke.apply(this, arguments);
     try {

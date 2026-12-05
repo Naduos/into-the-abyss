@@ -97,7 +97,7 @@ const NAMES = {smith:'Furious Blacksmith'};
           if(e.name === 'Spore Shaman'){ e.efk = 'serpentheart'; e.passive.coilingVenom = 1; } }
         else if(ev === 'hunt' && f.spirit === 'falcon'){ e.efk = 'falcon'; e.moves = mod(e.moves, {'Aimed Shot':{dmg:10}, 'Pinecone Shot':{dmg:10}}); }
         else if(ev === 'attic'){
-          if(e.name === 'Phantom Duelist') e.efk2 = 'master';
+          if(e.name === 'Phantom Duelist'){ e.efk2 = 'master'; e.name = 'The Master of the House'; }   // nur Anzeigename, Logik laeuft ueber elk/efk2
           if(e.key === 'imp'){ e.name = 'Candle Imp'; e.efk = 'candle'; e.passive.candleLight = 1; } }
         else if(ev === 'rob' || ev === 'stagfree'){ e.efk = 'poach'; if(e.name === 'Poacher Marksman'){ e.efm = true; e.moves = mod(e.moves, {'Aimed Shot':{dmg:10}}); } }
       }
@@ -246,6 +246,7 @@ const setMark = (h, k, n) => { if(!h) return; delete h.status[k]; applyStatus(h,
       if(e.dead) return r;
       if(e.efk === 'demon'){ const ev = EF(e); ev.hunger = (ev.hunger | 0) + 1; syncE(e); updateUnit(e); }
       else if(e.efk === 'bear' && it.efx === 'maul'){ e.block = 0; updateUnit(e); }
+      else if(e.efk === 'crystal' && it.efx === 'refract'){ EF(e).light = 0; syncE(e); updateUnit(e); }   // Refract verbraucht das gespeicherte Light
       else if(e.efk === 'falcon' && (e.turn || 0) % 2 === 0){ e.passive.updraft = 1; fx(e, ['#e8f0f8', '#9ad8ff'], 8, {dist:40, sz:4, shape:'glint', dur:520}); updateUnit(e); }
       else if(e.efk === 'wolf' && hitsPrey){ S.efPreyN = (S.efPreyN | 0) + 1; }
     } catch(x){ console.error('eventfoes2 act', x); }
