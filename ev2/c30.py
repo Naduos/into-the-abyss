@@ -7,8 +7,9 @@ _files += [f for f in ['khepri_bg.js', 'bosses2.js', 'eventfoes2.js'] if _os.pat
 _files += [f for f in ['enrage.js'] if _os.path.exists(_D + f)]   # 05.12.: Enrage (alle 3 Runden +10 % Gegnerschaden)
 _files += [f for f in ['embrace2.js'] if _os.path.exists(_D + f)]   # 05.12.: Crimson Embrace pro Held + Vampir-Status
 _files += [f for f in ['affixused.js'] if _os.path.exists(_D + f)]   # 05.12.: Restless Dead ausgegraut nach Ausloesen
-_files += ['idolpv.js', 'aegishist.js', 'choosepv.js']   # 05.12.: Pop-Idol Cheer-Verlust-Vorschau nur beim Hover, Aegis-History, Vorschau-Spanne bei Auswahlkarten
+_files += ['idolpv.js', 'aegishist.js', 'choosepv.js']   # 05.12.: Pop-Idol Cheer-Verlust-Vorschau nur beim Hover
 _files += ['enemyart.js']   # 05.12.: neue Gegnerfiguren – Laufzeit (Zustaende, Links); Figuren selbst in c30/eart ueber ev2/enemyart.py
+_files += ['prismdeck.js']   # 05.12.: Prismatic-Deck-Effekte aller prismatischen Edelsteine + Text unter dem normalen Effekt
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -857,6 +858,14 @@ R("""if(st.staticArmor) dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.
 R("""if(st.staticArmor){ dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor)); }""", """if(st.staticArmor){ c3As(h, () => dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor))); }""")
 R("""if(st.flameArmor) applyStatus(e, 'burn', st.flameArmor);""", """if(st.flameArmor) c3As(h, () => applyStatus(e, 'burn', st.flameArmor));""", 2)
 R("""if(st.frostArmor) applyStatus(e, 'ice', st.frostArmor);""", """if(st.frostArmor) c3As(h, () => applyStatus(e, 'ice', st.frostArmor));""", 2)
+# Nutzer 05.12.: Dornen-Eigenschaden bei Einzelziel-Karten nur fuer das gerade anvisierte Ziel zeigen
+R("""  const hurt = {};                                                   // eigener Schaden""", """  const hurt = {}, hurtBy = {};                                      // eigener Schaden""")
+R("""if(r[e.id]) add(e.id, r[e.id]); addHurt(r);""", """if(r[e.id]) add(e.id, r[e.id]); addHurt(r); if(r._hurt){ const o = hurtBy[e.id] || (hurtBy[e.id] = {}); for(const k in r._hurt) o[k] = Math.max(o[k] || 0, r._hurt[k] || 0); }""")
+R("""    const st = u.el.querySelector('.hudstack'); if(st) st.prepend(el); else u.el.appendChild(el); }
+  for(const e of alive()){""", """    if(targeted){ const by = {}; for(const eid in hurtBy) by[eid] = hurtBy[eid][u.id] || 0; el.dataset.by = JSON.stringify(by); el.style.display = 'none'; }
+    const st = u.el.querySelector('.hudstack'); if(st) st.prepend(el); else u.el.appendChild(el); }
+  if(targeted) c3HurtSync();
+  for(const e of alive()){""")
 # Nutzer 05.12.: Fractured Halo Farben getauscht (Focused rot, Unstable gold)
 R("""triggers Wrath.', M2_ART.haloIcon('#ffd24a')]""", """triggers Wrath.', M2_ART.haloIcon('#ff5a3a')]""")
 R("""needed for Wrath.', M2_ART.haloIcon('#ff5a3a')]""", """needed for Wrath.', M2_ART.haloIcon('#ffd24a')]""")

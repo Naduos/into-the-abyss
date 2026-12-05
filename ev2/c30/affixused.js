@@ -19,3 +19,8 @@ const carryTxt = u => { try { const L = (u && u.c3cr && u.c3cr.next) || []; let 
 for(const k of ['empower', 'hot']){ const S0 = STATUS[k]; if(!S0 || typeof S0.tip !== 'function') continue; const _t = S0.tip;
   S0.tip = function(n, u){ return _t.apply(this, arguments) + carryTxt(u); }; }
 })();
+/* Nutzer 05.12.: Dornen-Eigenschaden-Vorschau bei Einzelziel-Karten nur, wenn das anvisierte Ziel ihn ausloest */
+function c3HurtSync(){ try { document.querySelectorAll('.dmgprev.selfhurt[data-by]').forEach(el => {
+  const by = JSON.parse(el.dataset.by || '{}'), o = DRAG.over, v = o && !o.hero ? (by[o.id] || 0) : 0;
+  el.style.display = v > 0 ? '' : 'none'; if(v > 0){ el.innerHTML = `<b>−${v}</b>`; el.dataset.tip = `You take ${v} damage (Thorns)`; } }); } catch(x){} }
+{ const _dh = dragHighlight; dragHighlight = function(){ const r = _dh.apply(this, arguments); c3HurtSync(); return r; }; }
