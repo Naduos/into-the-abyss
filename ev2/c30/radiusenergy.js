@@ -27,7 +27,13 @@ c3RadiusWhy = function(c){ const r = c3RadiusWhyBase.apply(this, arguments); ret
     const r = _cs.apply(this, arguments);
     if(r && c && g && !g.rune && g.type === 'radius' && /^(Nothing to spread|This buff only works for you|No effect on this card|Attacks, heals, Block or buffs only|Class-specific buff|Already .*)$/.test(r) && c3RadiusEnergyOK(c)) return '';
     return r; }; }
-try { GEM_TYPES.radius.fx = t => `Hits +${t-2} more enem${t>3?'ies':'y'} (heals, Block, buffs: +${t-2} more hero${t>3?'es':''}). On Energy and draw cards, ${t-2} more hero${t>3?'es':''} also gain the card's Energy and cards: Energy goes to the lowest Energy first, cards to the fewest cards in hand first`; } catch(e){}
+try { GEM_TYPES.radius.fx = t => `Hits ${t-2} more target${t>3?'s':''}: +${t-2} enem${t>3?'ies':'y'} on attacks, +${t-2} hero${t>3?'es':''} on heals, Block, buffs, Energy and draw. Not on cards that already hit all.`;
+  GEM_TYPES.radius.noOnlyLabel = true;     // Kurztext enthaelt die Einschraenkung schon
+  GEM_TYPES.radius.tipExtra = 'On Energy and draw cards, the extra heroes also gain the card\'s Energy and cards: Energy goes to the hero with the lowest Energy first, cards to the hero with the fewest cards in hand first.'; } catch(e){}
+/* Details im Hover-Tooltip der Gem-Kachel (Shop, Beutel, Belohnung, Sockel-Auswahl) */
+{ const _gt = gemTileHTML; gemTileHTML = function(g){ const h = _gt.apply(this, arguments);
+    const T = g && !g.rune && GEM_TYPES[g.type];
+    return T && T.tipExtra && /^<div class="gemtile/.test(h) ? h.replace('<div class="gemtile', `<div data-tip="${(gemFx(g) + ' ' + T.tipExtra).replace(/"/g, '&quot;')}" class="gemtile`) : h; }; }
 /* Draw zaehlen */
 let C3_DRAWLOG = null;
 { const _dc = drawCards; drawCards = function(h, n){ if(C3_DRAWLOG && h && !h.noDraw && n > 0) C3_DRAWLOG.set(h, Math.max(C3_DRAWLOG.get(h) || 0, 0) + n); return _dc.apply(this, arguments); }; }

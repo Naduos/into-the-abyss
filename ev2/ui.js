@@ -7,7 +7,7 @@ const ev2Pip = sl => `<span class="vpip" style="--vc:${voteColor(sl)}" title="${
 const ev2Tok = h => `<span class="ev2-tok" title="${h.name}">${heroPortrait(h.id, 22, true)}</span>`;
 function ev2Show(){
   const ev = S.event, D = EV2[ev.type], t = ev.type;
-  roomScreen.className = `show event evx ev2 evx-${t}`;
+  const cls0 = `show event evx ev2 evx-${t}`; if(roomScreen.className !== cls0) roomScreen.className = cls0;
   roomScreen.style.setProperty('--ac', D.ac);
   if(!roomScreen.querySelector(`.evx-bg[data-t="${t}"]`))
     roomScreen.innerHTML = `<div class="evx-bg" data-t="${t}">${EVBG2[t]()}</div><div class="evx-shade"></div><div class="ev2-over"></div><div class="evx-ui"></div>`;
@@ -22,12 +22,22 @@ function ev2Show(){
   else if(EV3_PANEL[D.mode]) panel = EV3_PANEL[D.mode](ev);
   const extraStory = D.storyNow ? D.storyNow(ev) : '';
   const story = D.story.map(p => `<p>${p}</p>`).join('') + (extraStory || `<p class="evx-rules">${D.rules}</p>`);
-  ui.innerHTML = `<div class="ev2-scroll"><div class="evx-main ev2-main"><div class="evx-kicker">Event</div><h1>${D.name}</h1>
+  const uiHtml = `<div class="ev2-scroll"><div class="evx-main ev2-main"><div class="evx-kicker">Event</div><h1>${D.name}</h1>
     <div class="evx-story">${story}</div>${panel}</div>${D.overlayTop ? `<div class="ev2-top-over">${D.overlayTop(ev)}</div>` : ''}</div>${ev2ClaimHTML(ev)}`;
-  ui.querySelector('.ev2-scroll').scrollTop = keep;
+  /* Flackern vermeiden (Koop: jede fremde Stimme löst ev2Show aus): unveränderte Oberfläche bleibt stehen, und bereits gezeigte Marken/Stimm-Pips
+     spielen ihre Einblend-Animation nicht erneut ab (nur neue Marken poppen). */
+  const sameUi = ui._h === uiHtml && ui._tw === ev.tieWin;
+  if(!sameUi){
+    const tokSig = u => new Set([...u.querySelectorAll('.ev2-tok,.vpip')].map(el => { const o = el.closest('[data-v]'); return (o ? o.dataset.v : '') + '|' + (el.title || '') + '|' + el.className; }));
+    const had = ui.querySelector('.ev2-scroll') && ui._h ? tokSig(ui) : null;
+    ui.innerHTML = uiHtml; ui._h = uiHtml; ui._tw = ev.tieWin;
+    if(had) ui.querySelectorAll('.ev2-tok,.vpip').forEach(el => { const o = el.closest('[data-v]'); if(had.has((o ? o.dataset.v : '') + '|' + (el.title || '') + '|' + el.className)) el.style.animation = 'none'; });
+    ui.querySelector('.ev2-scroll').scrollTop = keep;
+  }
   const over = roomScreen.querySelector('.ev2-over');
-  if(over){ const cart0 = over.querySelector('.mine-cart'), d0 = cart0 ? cart0.style.getPropertyValue('--d') : null;
-    over.innerHTML = D.overlay ? D.overlay(ev) : '';
+  const overH = over ? (D.overlay ? D.overlay(ev) : '') : '';
+  if(over && over._h !== overH){ over._h = overH; const cart0 = over.querySelector('.mine-cart'), d0 = cart0 ? cart0.style.getPropertyValue('--d') : null;
+    over.innerHTML = overH;
     const cart = over.querySelector('.mine-cart');                       // Karren gleitet von der alten Tiefe zur neuen (statt zu springen)
     if(cart && d0 != null && d0 !== '' && cart.style.getPropertyValue('--d') !== d0){ const d1 = cart.style.getPropertyValue('--d'); cart.style.setProperty('--d', d0); cart.getBoundingClientRect(); requestAnimationFrame(() => cart.style.setProperty('--d', d1)); } }
   ev2Bind(ev);

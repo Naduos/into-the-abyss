@@ -7,6 +7,7 @@ _files += [f for f in ['khepri_bg.js', 'bosses2.js', 'eventfoes2.js'] if _os.pat
 _files += [f for f in ['enrage.js'] if _os.path.exists(_D + f)]   # 05.12.: Enrage (alle 3 Runden +10 % Gegnerschaden)
 _files += [f for f in ['embrace2.js'] if _os.path.exists(_D + f)]   # 05.12.: Crimson Embrace pro Held + Vampir-Status
 _files += [f for f in ['affixused.js'] if _os.path.exists(_D + f)]   # 05.12.: Restless Dead ausgegraut nach Ausloesen
+_files += ['idolpv.js', 'aegishist.js', 'choosepv.js']   # 05.12.: Pop-Idol Cheer-Verlust-Vorschau nur beim Hover, Aegis-History, Vorschau-Spanne bei Auswahlkarten
 _files += ['enemyart.js']   # 05.12.: neue Gegnerfiguren – Laufzeit (Zustaende, Links); Figuren selbst in c30/eart ueber ev2/enemyart.py
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
@@ -819,7 +820,7 @@ R("""(u.hero ? !!et : !!tauntHero())""", """(u.hero ? !!et : !!tauntHero() && !c
 
 # Thief Lucky Streak: Wuerfe vor Schaden/Block der Karte; Schadensvorschau zeigt Bereich
 R("""const KX = krPre(h, c, s, d, target, recipient);""", """const KX = krPre(h, c, s, d, target, recipient); await thRollPhase(h, c, s, d, KX, recipient);""")
-R("""const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm');""", """const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm' || (s.ax && (s.ax.thRoll || s.ax.c3 === 'thAllIn')));""")
+R("""const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm');""", """const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm' || (s.ax && (s.ax.thRoll || s.ax.c3 === 'thAllIn')) || (typeof c3PvOpts === 'function' && c3PvOpts(s)));""")
 # Acolyte: Whisper-Karten bleiben am Zugende auf der Hand
 R("""const isRetain = c => !c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain); } catch(e){ return false; } })();""", """const isRetain = c => (typeof swKeepSpark === 'function' && swKeepSpark(c)) || (!c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain) || acHasWh(c); } catch(e){ return false; } })());""")
 # Kartentexte kuerzen (Textfeld-Ueberlauf 02.12.)

@@ -166,7 +166,7 @@ function sgHud(u){
   if(u.spec === 'popidol'){
     const g = sgS(u), max = sgIdolMax(u), b = Math.floor(g.cheer / sgStarPer(u));
     key = `p${g.cheer}/${max}/${b}`;
-    const per = sgStarPer(u), nx = (b + 1) * per; html = `<div class="sgstar" ${sgTipAttr('Star Power', ['Bonus for her and the hero in the Spotlight.', g.cheer < max && nx <= max ? `Next +1 at <em>${nx}</em> Cheer.` : '', 'Unblocked hit taken: −2 Cheer.'], '+1 damage per ' + per + ' Cheer', `<span>Cheer <em>${g.cheer}</em>/${max}</span><span><em>+${b}</em> damage per hit</span>`)}>${SVG.sgStarHud}<b>${g.cheer}</b><span>+${b}</span></div>`;
+    const per = sgStarPer(u), nx = (b + 1) * per; html = `<div class="sgstar" ${sgTipAttr('Star Power', ['Bonus for her and the hero in the Spotlight.', g.cheer < max && nx <= max ? `Next +1 at <em>${nx}</em> Cheer.` : '', 'Unblocked hit taken: −4 Cheer.'], '+1 damage per ' + per + ' Cheer', `<span>Cheer <em>${g.cheer}</em>/${max}</span><span><em>+${b}</em> damage per hit</span>`)}>${SVG.sgStarHud}<b>${g.cheer}</b><span>+${b}</span></div>`;
   }
   if(box.dataset.k !== key){ box.dataset.k = key; box.innerHTML = html; }
 }
