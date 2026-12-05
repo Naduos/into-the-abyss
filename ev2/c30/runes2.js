@@ -130,10 +130,11 @@ const RUNE_FX = {
       const hits = Math.max(1, s.hits || 1), per = Math.max(1, s.dmgMax ? s.dmgMax : s.dmg), sum = per * hits, ex = s.extra || 0, mode = D.mode;
       s.dmg = 0; s.dmgMin = 0; s.dmgMax = 0; s.hits = 1; s.hitsMin = 0; s.hitsMax = 0; s.aoe = false; s.random = false; s.crit = false; s.assn = false; s.atkType = null;
       for(const k of [...RF_ENEMY_DEBUFFS, 'detonate', 'extra', 'leech', 'leechCap']) s[k] = 0;
-      s.pull = false; s.rfTgt = 'any'; s.rfShelter = true;
-      if(mode === 'aoe'){ s.blockAll = (s.blockAll || 0) + sum; s.rfTgt = 'all'; }
+      s.pull = false; s.rfTgt = 'any'; s.rfShelter = true; s.rfShN = 0; s.rfShH = 1;
+      if(mode === 'aoe'){ s.blockAll = (s.blockAll || 0) + sum; s.rfTgt = 'all'; s.rfShH = hits; }
       else if(mode === 'random'){ s.rfRnd = hits; s.rfRndV = per; s.rfTgt = 'all'; }
-      else { s.block = (s.block || 0) + sum;
+      else if(mode === 'single' && hits > 1){ s.block = (s.block || 0) + per; s.rfShN = hits; }   // Mehrfachtreffer bleibt: je Treffer eine Block-Instanz (Bonus pro Treffer geht auf jede Instanz)
+      else { s.block = (s.block || 0) + sum; s.rfShH = hits;
         if(mode === 'splash') s.rfShSp = Math.max(2, ex);
         else if(mode === 'pierce') s.rfShPi = 1 + ex; }
     },
@@ -272,6 +273,7 @@ function rfViolet(html, base){
 }
 /* Shelter: Zielform im Kartentext (Splash/Pierce ersetzen die Block-Zeile, Random bekommt eine eigene Zeile) */
 function rfShelterText(out, s){
+  if(s.rfShN > 1) out = out.replace(/Gain (<b[^>]*>\d+<\/b>) (<span class=\"kwy\">Block<\/span>|Block)\./, `Gain $1 $2 ${s.rfShN === 2 ? 'twice' : s.rfShN + ' times'}.`);
   const b2 = Math.max(1, Math.round(s.block * .5));
   if(s.rfShSp){ const N = s.rfShSp, w = N === 2 ? 'adjacent heroes' : `the ${N} nearest heroes`;
     return out.replace(/Gain (<b[^>]*>\d+<\/b>) (<span class=\"kwy\">Block<\/span>|Block)\./, `The hero gains $1 $2, ${w} gain <b>${b2}</b>.`); }
@@ -300,9 +302,10 @@ function rfDeadLine(html){
 /* Shelter: Block an Nachbarn / dahinter / zufaellige Helden (nach dem Ausspielen; Twin wiederholt) */
 { const _ps = krPost; krPost = async function(h, c, s, d, K){
     const r = await _ps.apply(this, arguments);
-    try { if(s && s.rfShelter && !h.dead && (s.rfShSp || s.rfShPi || s.rfRnd)){
+    try { if(s && s.rfShelter && !h.dead && (s.rfShSp || s.rfShPi || s.rfRnd || s.rfShN > 1)){
       const reps = Math.max(1, s.repeats || 1);
       for(let q = 0; q < reps; q++){
+        if(s.rfShN > 1){ const tg = K.c3r && K.c3r.hero ? K.c3r : h; for(let k = 1; k < s.rfShN; k++){ await sleep(150); if(!tg.dead) gainBlock(tg, s.block, true); } continue; }
         if(s.rfRnd){ for(let k = 0; k < s.rfRnd; k++){ const L = living(); if(!L.length) break; gainBlock(pick(L), s.rfRndV, true); await sleep(150); } continue; }
         const L = living(), rec = K.c3r && K.c3r.hero ? K.c3r : h, i = L.indexOf(rec); if(i < 0) continue;
         const v = Math.max(1, Math.round(s.block * .5)), out = [];
