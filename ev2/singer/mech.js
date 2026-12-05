@@ -630,3 +630,10 @@ function sgCurtGive(h){
       let px = cands.find(x => !hit(x, top, pr) && !hit(x, top, cr)); if(px === undefined) px = sc(cr.l - bw - 14, 4, 1126);
       pv.style.left = px + 'px'; pv.style.top = top + 'px';
     } catch(e){} }; }
+/* Nutzer 05.12.: Prismatic Stage setzt das Spotlight zusaetzlich auf einen zufaelligen zweiten Helden (geteilter rng, Koop) */
+{ const _pcPr = playCard; playCard = async function(h, i){
+    const c = h && h.hand ? h.hand[i] : null, isPr = !PREVIEW && c && c.key === 'sgprismatic';
+    const r = await _pcPr.apply(this, arguments);
+    try { if(isPr && !h.hand.includes(c)){ const L = living().filter(x => !(S.sgSpot || []).includes(x.id));
+      if(L.length){ const pick = L[Math.floor(rng() * L.length)]; sgSpotSet(pick, h); if((S.sgSpot || []).length < 2 && L.length > 1){ const L2 = L.filter(x => x !== pick); sgSpotSet(L2[Math.floor(rng() * L2.length)], h); } } } } catch(x){ console.error('prism', x); }
+    return r; }; }
