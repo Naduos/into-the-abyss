@@ -416,11 +416,15 @@ const rfPlusTip = (c, lines) => { const T = RUNE_TYPES[c.rune.type] || {}, txt =
       requestAnimationFrame(() => requestAnimationFrame(() => fit(0))); } } catch(e){}
     return el; }; }
 
+/* Sockel-Dialog: Erklaerzeile umbrechen (nicht links abschneiden), kein doppelter Punkt */
+{ const st = document.createElement('style'); st.textContent = '.cf-warn{max-width:min(760px,88vw);margin-left:auto;margin-right:auto;line-height:1.4}'; document.head.appendChild(st);
+  const _oc = openConfirm; openConfirm = function(t, w, ...r){ if(typeof w === 'string') w = w.replace(/\.\.(?=\s|<|$)/g, '.'); return _oc.call(this, t, w, ...r); }; }
+
 /* Beim Einsetzen: Gems ohne Wirkung gehen zurueck in den Beutel (Bestaetigung nennt sie vorher) */
 { const _ask = askSocket; askSocket = function(h, c, g){
     try { if(g && g.rune){ const ej = rfEjectList(c, g.type);
       if(ej.length){ const nm = ej.map(x => (GEM_TYPES[x.type] || {}).name).join(', ');
-        return openConfirm('Socket this Rune?', `${RUNE_TYPES[g.type].name}: ${RUNE_TYPES[g.type].fx} Runes can only be taken out at a Campfire.<br><b>${nm} Gem would have no effect and goes back into the bag.</b>`, 'Socket', makeCard(c), makeCard({...c, gems:c.gems.filter(x => !ej.includes(x)), rune:g}),
+        return openConfirm('Socket this Rune?', `${RUNE_TYPES[g.type].name}: ${RUNE_TYPES[g.type].fx.replace(/\.$/, '')}. Runes can only be taken out at a Campfire.<br><b>${nm} Gem would have no effect and goes back into the bag.</b>`, 'Socket', makeCard(c), makeCard({...c, gems:c.gems.filter(x => !ej.includes(x)), rune:g}),
           () => { gxHintDone(); dispatch({t:'socket', h:h.id, card:c.id, gem:g.id}); gxAfter(); }); } } } catch(e){ console.error(e); }
     return _ask.apply(this, arguments); }; }
 

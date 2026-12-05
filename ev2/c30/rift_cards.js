@@ -4,7 +4,7 @@ FOIL_FIELDS.ax.push('rfWeak', 'rfMark');
 const pl = (n, w) => n === 1 ? w : w + 's';
 const RFL = {
   rfPortal:(s, x, b, V) => `The hero gains ${V('rfPortal')} Portal.`,
-  rfPortalAll:(s, x, b, V) => s.blockAll ? null : `ALL heroes gain ${V('rfPortalAll')} Portal.`,
+  rfPortalAll:(s, x, b, V) => s.blockAll && s.rfRune !== 'rn_wide' ? null : `ALL heroes gain ${V('rfPortalAll')} Portal.`,
   rfFewest:(s, x, b, V) => `The hero with the fewest Portal gains ${V('rfFewest')} Portal.`,
   rfRelay:() => 'Relay.',
   rfBp:(s, x) => `The next card with a Rune you play this turn costs ${x.rfBp} less.`,
