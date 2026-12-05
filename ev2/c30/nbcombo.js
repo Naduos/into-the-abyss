@@ -162,7 +162,7 @@ try { ['sq_feint', 'sq_cross', 'sq_false', 'sq_cadence', 'sq_hidden', 'sq_endles
 /* ---------- Spec-Edelstein "Twin Blade" (Nightblade): nur Angriffe, ab Rare (blau) bis Prismatic ---------- */
 const NB_PRISM_TXT = ' Prismatic: while in your deck, the first Follow up card you play each turn gains 4 Block.';
 GEM_TYPES.twinblade = {name:'Twin Blade', spec:'assassin', minTier:3, attackOnly:true, noFleet:true, prism:true, color:'#7a8cff', adj:'Twinned',
-  fx:t => t >= 6 ? 'Follow up: Killing Thrust (Foil+Upgrade).' + NB_PRISM_TXT : t === 5 ? 'Follow up: Killing Thrust' : t === 4 ? 'Follow up: Reverse Grip' : 'Follow up: Off-hand Stab'};
+  fx:t => t >= 6 ? 'Follow up: Killing Thrust (Foil+Upgrade)' : t === 5 ? 'Follow up: Killing Thrust' : t === 4 ? 'Follow up: Reverse Grip' : 'Follow up: Off-hand Stab'};
 { const L = SPEC_GEMS.assassin = SPEC_GEMS.assassin || []; if(!L.includes('twinblade')){ L.push('twinblade'); L.sort((a, b) => GEM_TYPES[a].minTier - GEM_TYPES[b].minTier); } }
 { const _asg = applySpecGem; applySpecGem = function(s, type, t, f){
     if(type === 'twinblade'){ const a = s.ax || {}; s.ax = {...a, ...(a.gemFu ? {gemFu2:t} : {gemFu:t})}; return; }

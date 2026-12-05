@@ -329,7 +329,7 @@ try { if(!PRISM_TYPES.includes('nimbusgem')) PRISM_TYPES.push('nimbusgem'); GEM_
       const n = c.gems.filter(g => g.type === 'nimbusgem').reduce((a, g) => a + (g.tier - 1) * (g.fleeting ? FLEET_MULT : 1), 0);
       if(n) s.ax = {...(s.ax || {}), gemNimbus:((s.ax || {}).gemNimbus || 0) + n, c3:(s.ax && s.ax.c3) || 'sw'}; } } catch(e){}
     return s; }; }
-{ const _gf = gemFx; gemFx = function(g){ const r = _gf.apply(this, arguments); return g && !g.rune && g.type === 'nimbusgem' && typeof r === 'string' && g.fleeting ? `You gain +${(g.tier - 1) * FLEET_MULT} Thundercloud, card gains Vanish` : (g && !g.rune && g.type === 'nimbusgem' && g.tier >= 6 && typeof r === 'string' ? r + '. Prismatic: while the card is in your deck, fight start: gain 3 Thundercloud (+3 per copy, max 9)' : r); }; }
+{ const _gf = gemFx; gemFx = function(g){ const r = _gf.apply(this, arguments); return g && !g.rune && g.type === 'nimbusgem' && typeof r === 'string' && g.fleeting ? `You gain +${(g.tier - 1) * FLEET_MULT} Thundercloud, card gains Vanish` : r; }; }
 
 /* ---------- Passiv-Text und Symbol ---------- */
 { const sp = SPECS.ranger.find(x => x.id === 'stormweaver'), mom = sp.passive.slice(sp.passive.indexOf('<br>'));

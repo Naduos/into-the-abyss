@@ -228,8 +228,8 @@ function rfStartFight(h){
 
 /* ---------- Edelsteine: Mercy Gate (relaygem), Gateway (gategem) ---------- */
 Object.assign(GEM_TYPES, {
-  relaygem:{name:'Mercy Gate', spec:'rift', minTier:2, color:'#8fd6b4', adj:'Merciful', fx:t => t >= 6 ? 'When played: every hero with Portal heals 5 HP. In your deck: at the end of each fight, every hero with Portal heals 3 HP (+3 per copy, max 9)' : `When played: every hero with Portal heals ${t - 1} HP. Only on Self cards`},
-  gategem:{name:'Gateway', spec:'rift', minTier:3, color:'#a070ff', adj:'Gated', fx:t => t >= 6 ? 'When played: the hero with the fewest Portal gains 1 Portal. In your deck: at the start of each fight, the hero with the fewest Portal gains 1 Portal' : 'When played: the hero with the fewest Portal gains 1 Portal (2 on single-hit Attacks)'},
+  relaygem:{name:'Mercy Gate', spec:'rift', minTier:2, color:'#8fd6b4', adj:'Merciful', fx:t => t >= 6 ? 'When played: every hero with Portal heals 5 HP. Only on Self cards' : `When played: every hero with Portal heals ${t - 1} HP. Only on Self cards`},
+  gategem:{name:'Gateway', spec:'rift', minTier:3, color:'#a070ff', adj:'Gated', fx:t => t >= 6 ? 'When played: the hero with the fewest Portal gains 1 Portal (2 on single-hit Attacks)' : 'When played: the hero with the fewest Portal gains 1 Portal (2 on single-hit Attacks)'},
 });
 { const L = SPEC_GEMS.rift = SPEC_GEMS.rift || []; ['relaygem', 'gategem'].forEach(k => { if(!L.includes(k)) L.push(k); }); L.sort((a, b) => GEM_TYPES[a].minTier - GEM_TYPES[b].minTier); }
 try { ['relaygem', 'gategem'].forEach(k => { if(!PRISM_TYPES.includes(k)) PRISM_TYPES.push(k); GEM_TYPES[k].prism = true; }); } catch(e){}

@@ -110,7 +110,7 @@ C3_FOILCOST.add('thLady');
 
 /* ---------- Spec-Edelstein "Lucky" (Thief): ab Legendary, Prismatic: 2 Luck und Maximum 6 ---------- */
 GEM_TYPES.luckgem = {name:'Lucky', spec:'thief', minTier:5, noFleet:true, prism:true, color:'#2fd062', adj:'Lucky',
-  fx:t => t >= 6 ? 'Gain 2 Luck. While it is in your deck, max Luck is 6' : 'Gain 1 Luck'};
+  fx:t => t >= 6 ? 'Gain 2 Luck' : 'Gain 1 Luck'};
 { SPEC_GEMS.thief = [...(SPEC_GEMS.thief || []).filter(k => k !== 'luckgem'), 'luckgem'].sort((a, b) => GEM_TYPES[a].minTier - GEM_TYPES[b].minTier); }
 const thRollCard = key => { const d = CARDS[key]; return !!(d && ((d.ax && (d.ax.thRoll || d.ax.c3 === 'thAllIn')) || (d.up && d.up.ax && d.up.ax.thRoll))); };
 { const _asg = applySpecGem; applySpecGem = function(s, type, t, f){

@@ -63,7 +63,7 @@ const prismRarHTML = g => g && !g.rune && g.tier >= 6 ? '<span class="pz-txt">Pr
 { const _st = showTip, _ht = hideTip;                                  // Tooltip für Prismatic-Edelsteine (Regenbogenrahmen)
   showTip = function(el){ tipEl.classList.remove('prism'); _st(el); const ty = el.dataset && el.dataset.pz; if(!ty || !GEM_TYPES[ty]) return;
     const T = GEM_TYPES[ty]; let fx = el.dataset.tip || ''; const m = fx.match(/^Prismatic [^:]*Gem: /); if(m) fx = fx.slice(m[0].length);
-    tipEl.innerHTML = `<div class="pz-tip"><span class="pz-r pz-txt">Prismatic Gem</span><span class="pz-n pz-txt soft">${el.dataset.pzf ? 'Fleeting ' : ''}${T.adj} ${T.name} Gem</span><div class="pz-fx">${fx}</div><div class="pz-flav">Beyond Legendary. Light bends around it.</div></div>`;
+    tipEl.innerHTML = `<div class="pz-tip"><span class="pz-r pz-txt">Prismatic Gem</span><span class="pz-n pz-txt soft">${el.dataset.pzf ? 'Fleeting ' : ''}${T.adj} ${T.name} Gem</span><div class="pz-fx">${fx.replace(/\n([\s\S]*)$/, '<div class="pz-deck">$1</div>')}</div><div class="pz-flav">Beyond Legendary. Light bends around it.</div></div>`;
     tipEl.classList.add('prism');
     const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect(); let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8; if(y < 6) y = r.bottom + 8;
     y = Math.max(6, Math.min(innerHeight - t.height - 6, y)); x = Math.max(6, Math.min(innerWidth - t.width - 6, x)); tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px'; };

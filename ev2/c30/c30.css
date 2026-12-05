@@ -478,3 +478,7 @@
 #upGrid .card.pickable:hover::after{content:none}
 /* Momentum-Symbol (Ranger): Farben wie die Kartentypen */
 .rh-atk{background:#c0504a}.rh-skl{background:#8a62d6}.rh-blk{background:#4a86c4}.rh-pwr{background:#d9a82a}
+/* Prismatic-Deck-Effekt: eigene Zeile unter dem normalen Edelstein-Effekt (05.12.) */
+#tip,.gt-fx,.gxt-fx,.pz-fx,.gxbl-gem span,.gxfx-lbl{white-space:pre-line}
+.gxar-lbl span{white-space:pre}
+.pz-tip .pz-deck{margin-top:5px;padding-top:4px;border-top:1px solid rgba(244,240,255,.18);color:#e9dcff;font-size:12px}
