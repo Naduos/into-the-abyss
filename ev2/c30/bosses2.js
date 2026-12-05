@@ -338,3 +338,5 @@ GLOSS_STATUS.push(
   ['sunlessIcon', 'Sunless', 'Takes 30% more damage until the sun rises again.']);
 try { KW_SCAN = null; } catch(e){}
 /*BOSSES2-END*/
+/* Nutzer 05.12.: Heralds erscheinen direkt als Herald of the Crown (nicht erst als Imp) */
+{ const _bu = buildUnit; buildUnit = function(g){ try { if(g && g.key === 'imp' && !g.herald && g.summoner){ const m = malBoss(); if(m && m.id === g.summoner){ g.herald = true; g.name = 'Herald of the Crown'; } } } catch(x){} return _bu.apply(this, arguments); }; }
