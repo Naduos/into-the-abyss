@@ -57,24 +57,8 @@ const A = {
   c3_bleedout:`${bg('#c0182a')}${blade(27, 20, 180, .9)}${drop(18, 34, 1)}${drop(27, 40, 1.2)}${drop(36, 34, 1)}`,
   c3_sealedveins:`${bg('#7cd42a')}<path d="M10 20 Q20 14 27 22 Q34 30 44 24" stroke="#4a8a1a" stroke-width="4" fill="none"/><path d="M10 34 Q20 28 27 36 Q34 44 44 38" stroke="#4a8a1a" stroke-width="4" fill="none"/><rect x="21" y="18" width="12" height="10" rx="2" fill="#d8a83a" stroke="#4a3008" stroke-width="1.4"/><path d="M23 18 V15 A4 4 0 0 1 31 15 V18" fill="none" stroke="#e8e0d0" stroke-width="2"/>`,
   /* Soulbinder – Chainweaver */
-  c3_shackle:`${bg('#5ff0e0')}<circle cx="15" cy="27" r="7" fill="none" stroke="#9aa6b4" stroke-width="3"/><circle cx="39" cy="27" r="7" fill="none" stroke="#9aa6b4" stroke-width="3"/>${chainL(21, 27, 0, 3)}`,
-  c3_sharedagony:`${bg('#5ff0e0', .25)}<circle cx="14" cy="22" r="7" fill="#6a4a5a" stroke="#1a0a14" stroke-width="1.4"/><circle cx="40" cy="22" r="7" fill="#6a4a5a" stroke="#1a0a14" stroke-width="1.4"/>${chainL(20, 22, 0, 3, '#5ff0e0')}<path d="M10 38 L14 32 L18 38 M36 38 L40 32 L44 38" stroke="#ff4a4a" stroke-width="2" fill="none"/>`,
-  c3_tighten:`${bg('#5ff0e0')}${chainL(8, 27, 0, 5)}<path d="M8 16 L4 27 L8 38 M46 16 L50 27 L46 38" stroke="#5ff0e0" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
-  c3_chaingang:`${bg('#5ff0e0', .25)}${[[12, 14], [42, 14], [27, 42]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="6" fill="#6a4a5a" stroke="#1a0a14" stroke-width="1.4"/>`).join('')}${chainL(17, 14, 0, 3)}${chainL(15, 19, 60, 3)}${chainL(39, 19, 120, 3)}`,
-  c3_lifeline:`${bg('#ff8aa8', .25)}${hearth(14, 20, .7)}${hearth(40, 34, .7)}<path d="M18 24 Q27 12 30 27 Q33 42 37 30" stroke="#ff8aa8" stroke-width="2.4" fill="none"/>`,
-  c3_borrowed:`${bg('#5ff0e0')}${shield(16, 28, .8, '#8ab8ff')}${shield(38, 28, .8, '#8ab8ff')}<path d="M22 22 Q27 14 32 22" stroke="#ff8aa8" stroke-width="2.4" fill="none"/>`,
   /* Runebinder */
-  c3_sigilruin:`${bg('#ff7a3a', .25)}${sigil(27, 27, 15)}`,
-  c3_feedsigil:`${bg('#ff7a3a', .25)}${sigil(27, 30, 11)}${[[12, 12], [42, 12], [27, 6]].map(([x, y]) => `<path d="M${x} ${y} L27 22" stroke="#ffb07a" stroke-width="1.6" stroke-dasharray="2 2"/>${rune(x, y, .4, '#ffb07a')}`).join('')}`,
-  c3_sigilbinding:`${bg('#ff7a3a', .25)}${sigil(27, 27, 13)}${chainL(4, 44, -20, 3)}${chainL(36, 40, 20, 2)}`,
-  c3_chaindet:`${bg('#ff7a3a', .3)}${sigil(14, 30, 8)}${sigil(40, 30, 8)}<circle cx="27" cy="20" r="10" fill="#ffd24a" opacity=".85"/>${star(27, 20, 9, '#fff')}`,
   /* Soulforger */
-  c3_meltdown:`${bg('#ffb03a', .25)}<path d="M12 40 H42 Q40 46 27 46 Q14 46 12 40Z" fill="#5a626a" stroke="#14161a" stroke-width="1.4"/>${spark(27, 22, 1)}${flame(18, 36, .6)}${flame(36, 36, .6)}`,
-  c3_reforge:`${bg('#ffb03a', .25)}${spark(16, 18, .7)}${spark(38, 18, .7)}${anvil(27, 38, .9)}<path d="M20 22 L25 30 M34 22 L29 30" stroke="#ffd08a" stroke-width="1.6" stroke-dasharray="2 2"/>`,
-  c3_scraparmor:`${bg('#ffb03a', .25)}${shield(27, 26, 1.2, '#8a96a4', '#2a3038')}<path d="M18 20 L24 24 M30 30 L36 34 M30 18 L34 22" stroke="#4a525a" stroke-width="2"/>${spark(40, 12, .45)}`,
-  c3_overheat:`${bg('#ff7a2a', .3)}${spark(27, 30, 1.1)}${flame(16, 18, .8)}${flame(38, 18, .8)}${flame(27, 12, .7, '#ffd24a')}`,
-  c3_soulblade:`${bg('#ffb03a', .25)}${blade(27, 24, 30, 1.2, '#bff4ff')}${spark(14, 38, .55)}${spark(40, 12, .45)}`,
-  c3_whetstone:`${bg('#ffb03a', .25)}<rect x="10" y="34" width="34" height="8" rx="3" fill="#8a8a7a" stroke="#2a2a20" stroke-width="1.4"/>${blade(30, 22, 70, .9, '#bff4ff')}${star(16, 28, 3, '#ffd08a')}${star(20, 24, 2, '#ffd08a')}`,
   /* Eldritch */
   c3_sweetdreams:`${bg('#9a7aff', .25)}${moon(22, 24, 1)}<path d="M30 14 h6 l-6 6 h6 M38 6 h4 l-4 4 h4" stroke="#e0d8ff" stroke-width="1.6" fill="none"/>${shield(38, 38, .55, '#c8b8ff', '#3a2a6a')}`,
   c3_daydream:`${bg('#9a7aff', .25)}<path d="M10 34 Q10 22 20 22 Q22 14 30 16 Q40 14 42 24 Q48 28 44 34Z" fill="#e8e0ff" stroke="#4a3a8a" stroke-width="1.5"/>${star(20, 30, 3, '#9a7aff')}${star(32, 26, 2.4, '#9a7aff')}<path d="M24 42 L30 42" stroke="#e0d8ff" stroke-width="2" stroke-dasharray="2 2"/>`,

@@ -144,78 +144,7 @@ c3Add({
 }, 'assassin', 'deathbringer');
 C3H.sealed = {post:async (h, c, s) => { const u = S.round + s.ax.c3n - 1; S.c3sealed = {until:Math.max(u, S.c3sealed ? S.c3sealed.until : 0)}; c3SealedSync(); }};
 
-/* ======================= SOULBINDER ======================= */
-c3Add({
-  c3_shackle:{name:'Shackle', rarity:'common', cost:1, type:'skill', draw:1, ax:{needT:1, c3:'shackle'}, up:{cost:-1}, upText:'Costs 0', c3kw:['Pain Chain'],
-    txtPre:() => ['<b>Pain Chain</b>: chain the target to the nearest other enemy.']},
-  c3_sharedagony:{name:'Shared Agony', rarity:'uncommon', cost:2, type:'attack', dmg:8, ax:{c3:'agony'}, up:{dmg:3}, upText:'11 damage', c3kw:['Pain Chain'],
-    c3txt:() => [C3K(null, 'If the target is in a Pain Chain: its partner takes the same damage instead of 30%.')]},
-  c3_tighten:{name:'Tighten the Chain', rarity:'rare', cost:1, type:'skill', ax:{c3:'tighten', c3p:60}, up:{ax:{c3p:20}}, upText:'80%', c3kw:['Pain Chain'],
-    c3txt:(s, x, b) => [`This turn, Pain Chains pass on ${C3V(x, b, 'c3p')}% instead of 30%.`]},
-  c3_chaingang:{name:'Chain Gang', rarity:'epic', cost:3, type:'skill', exhaust:true, ax:{c3:'gang', c3p:20}, up:{ax:{c3p:10}}, upText:'30%', c3kw:['Pain Chain'],
-    c3txt:(s, x, b) => [`Chain ALL enemies together: damage to one passes ${C3V(x, b, 'c3p')}% to each of the others.`]},
-  c3_lifeline:{name:'Lifeline', rarity:'uncommon', cost:1, type:'skill', allyTarget:true, exhaust:true, ax:{c3:'lifeline', c3n:0}, up:{ax:{c3n:5}}, upText:'Both also heal 5 HP', c3kw:['Lifeline'],
-    c3txt:(s, x) => ['<b>Lifeline</b>: link the target hero and you until the end of the fight. Whenever one is healed, the other heals 50% of it.', ...(x.c3n ? [`Both heal <b class="up">${x.c3n}</b> HP.`] : [])]},
-  c3_borrowed:{name:'Borrowed Strength', rarity:'rare', cost:2, type:'block', ax:{c3:'borrowed', c3n:8}, up:{ax:{c3n:3}}, upText:'11 Block', c3kw:['Lifeline', 'Block'],
-    c3txt:(s, x, b) => [`The linked heroes each gain ${C3V(x, b, 'c3n')} Block.`, `Without a Lifeline: you gain ${C3V(x, b, 'c3n')} Block.`]},
-}, 'soulbinder', 'chainweaver');
-C3H.shackle = {post:async (h, c, s, d, K) => { const t = K.c3t; if(!t || t.hero || t.dead) return; const A = alive(), i = A.indexOf(t); const o = A[i + 1] || A[i - 1];
-  if(!o){ if(!PREVIEW) floatText(t, 'No other enemy', 'status-f'); return; } c3MakeChain([t, o], 30); }};
-C3H.agony = {pre:(h, c, s, d, t, r, K) => { if(t && !t.hero && c3ChainOf(t)) K.c3agony = t; }};
-C3H.tighten = {post:async (h, c, s) => { S.c3tight = {pct:Math.max(s.ax.c3p, S.c3tight && S.c3tight.r === S.round ? S.c3tight.pct : 0), r:S.round}; S.c3tight.h = h.id; if(!PREVIEW){ c3ChainDraw(); updateUnit(h); } }};
-C3H.gang = {need:() => alive().length >= 2 ? '' : 'Needs at least 2 enemies', post:async (h, c, s) => { c3MakeChain(alive(), s.ax.c3p); }};
-C3H.lifeline = {post:async (h, c, s, d, K) => { let t = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h;
-  if(t === h) t = living().filter(x => x !== h).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
-  if(!t) return;
-  c3SetLife(h, t); if(s.ax.c3n){ S._c3lifeIn = true; try { heal(h, s.ax.c3n); heal(t, s.ax.c3n); } finally { S._c3lifeIn = false; } } }};
-C3H.borrowed = {post:async (h, c, s) => { const p = c3LifeOf(h); const L = S.c3life ? [S.heroes[S.c3life.a], S.heroes[S.c3life.b]].filter(u => u && !u.dead) : [];
-  if(L.length) L.forEach(u => gainBlock(u, s.ax.c3n, true)); else gainBlock(h, s.ax.c3n, true); }};
-c3Add({
-  c3_sigilruin:{name:'Sigil of Ruin', rarity:'common', cost:1, type:'skill', ax:{needT:1, c3:'sigil', c3n:8}, up:{ax:{c3n:3}}, upText:'Sigil 11', c3kw:['Sigil'],
-    txtPre:(s, x, b) => [`Place a <b>Sigil ${C3V(x, b, 'c3n')}</b> on an enemy. It detonates at the start of your next turn.`]},
-  c3_feedsigil:{name:'Feed the Sigil', rarity:'uncommon', cost:1, type:'skill', draw:1, ax:{needT:1, c3:'feed', c3n:5}, up:{ax:{c3n:3}}, upText:'+8', c3kw:['Sigil', 'Imprint (Soulbinder)'],
-    txtPre:(s, x, b) => { const n = c3Live() ? teamImprints() : 0; return [`A Sigil gains +${C3V(x, b, 'c3n')}, and +1 for every Imprint on your team's cards.${n ? ` <b class="up">Now: +${x.c3n + n}</b>` : ''}`]; }},
-  c3_sigilbinding:{name:'Sigil of Binding', rarity:'rare', cost:2, type:'skill', ax:{needT:1, c3:'sigil', c3n:6, c3m:2}, up:{ax:{c3n:3}}, upText:'Sigil 9', c3kw:['Sigil', 'Weak', 'Vulnerable'],
-    txtPre:(s, x, b) => [`Place a <b>Sigil ${C3V(x, b, 'c3n')}</b> on an enemy. It detonates at the start of your next turn and applies 2 Weak and 2 Vulnerable.`]},
-  c3_chaindet:{name:'Chain Detonation', rarity:'epic', cost:3, type:'skill', ax:{c3:'chaindet', c3p:50}, up:{ax:{c3p:25}}, upText:'75%', c3kw:['Sigil'],
-    c3txt:(s, x, b) => [`ALL Sigils detonate now. Each also deals ${C3V(x, b, 'c3p')}% of its damage to the neighbors.`]},
-}, 'soulbinder', 'runebinder');
-C3H.sigil = {post:async (h, c, s, d, K) => { const t = K.c3t; if(t && !t.hero && !t.dead) c3AddSigil(h, t, s.ax.c3n, s.ax.c3m || 0); }};
-C3H.feed = {need:() => alive().some(e => e.status.c3sigil) ? '' : 'No enemy has a Sigil',
-  post:async (h, c, s, d, K) => { let t = K.c3t && !K.c3t.hero && K.c3t.status.c3sigil ? K.c3t : alive().filter(e => e.status.c3sigil).sort((a, b) => b.status.c3sigil - a.status.c3sigil)[0];
-    if(t) c3AddSigil(h, t, s.ax.c3n + teamImprints(), 0); }};
-C3H.chaindet = {need:() => alive().some(e => e.status.c3sigil) ? '' : 'No enemy has a Sigil',
-  post:async (h, c, s) => { for(const e of alive().slice()) if(e.status.c3sigil) await c3Detonate(e, s.ax.c3p); }};
-c3Add({
-  c3_meltdown:{name:'Melt Down', rarity:'common', cost:1, type:'skill', allyTarget:true, ax:{c3:'melt', c3n:6}, up:{ax:{c3n:3}}, upText:'9 Block', c3kw:['Soulcraft (Soulbinder)'],
-    c3txt:(s, x, b) => [`Vanish a created card in the hero's hand: it gains ${C3V(x, b, 'c3n')} Block and draws 1 card.`]},
-  c3_reforge:{name:'Reforge', rarity:'uncommon', cost:1, type:'skill', allyTarget:true, ax:{c3:'reforge'}, up:{draw:1}, upText:'Draw 1 card', c3kw:['Soulcraft (Soulbinder)'],
-    txtPre:() => ["Merge 2 created cards in the hero's hand: one card, both effects."]},
-  c3_scraparmor:{name:'Scrap Armor', rarity:'rare', cost:2, type:'buff', buff:{key:'c3scrap', n:2}, buffText:'Whenever a created card vanishes (played or melted), you gain 2 Block.', up:{buffN:1}, upText:'3 Block', c3kw:['Soulcraft (Soulbinder)']},
-  c3_overheat:{name:'Overheat', rarity:'epic', cost:2, type:'skill', ax:{c3:'overheat', c3p:50}, up:{ax:{c3p:25}}, upText:'+75%', c3kw:['Soulcraft (Soulbinder)'],
-    c3txt:(s, x, b) => [`This turn, all created cards in your team's hands have +${C3V(x, b, 'c3p')}% on all values.`]},
-  c3_soulblade:{name:'Soulblade', rarity:'uncommon', cost:2, type:'skill', allyTarget:true, ax:{c3:'soulblade', c3n:3}, up:{ax:{c3n:1}}, upText:'4 charges', c3kw:['Soul Weapon'],
-    c3txt:(s, x, b) => [`The hero gets a <b>Soul Weapon</b> with ${C3V(x, b, 'c3n')} charges (+4 damage on the first hit of each Attack card).`]},
-  c3_whetstone:{name:'Whetstone', rarity:'common', cost:1, type:'skill', allyTarget:true, ax:{c3:'whet', c3n:2, c3m:1}, up:{ax:{c3m:1}}, upText:'+2 damage', c3kw:['Soul Weapon'],
-    c3txt:(s, x, b) => [`The hero's Soul Weapon gains ${C3V(x, b, 'c3n')} charges and deals +${C3V(x, b, 'c3m')} more damage.`, 'Without a weapon: the hero gets 1 Soul Spark.']},
-}, 'soulbinder', 'soulforger');
-const c3CreatedIn = u => (u.hand || []).filter(c3Created);
-C3H.melt = {need:() => living().some(u => c3CreatedIn(u).length) ? '' : 'No created card in any hand',
-  post:async (h, c, s, d, K) => { let u = K.c3r && K.c3r.hero ? K.c3r : h; if(!c3CreatedIn(u).length) u = living().find(x => c3CreatedIn(x).length) || u;
-    const L = c3CreatedIn(u).sort((a, b) => c3CardWorth(a) - c3CardWorth(b)); const v = L[0]; if(!v){ if(!PREVIEW) floatText(u, 'No created card', 'status-f'); return; }
-    u.hand = u.hand.filter(x => x !== v); (u.vanished = u.vanished || []).push(v);
-    if(!PREVIEW){ floatText(u, `${cardName(v)} melted`, 'status-f'); renderHand(); }
-    gainBlock(u, s.ax.c3n, true); drawCards(u, 1); c3ScrapBlock(); }};
-C3H.reforge = {need:() => living().some(u => c3CreatedIn(u).length >= 2) ? '' : 'No hero holds 2 created cards',
-  post:async (h, c, s, d, K) => { let u = K.c3r && K.c3r.hero ? K.c3r : h; if(c3CreatedIn(u).length < 2) u = living().find(x => c3CreatedIn(x).length >= 2) || u;
-    const L = c3CreatedIn(u).filter(x => !x.c3merge).sort((a, b) => c3CardWorth(b) - c3CardWorth(a)); if(L.length < 2){ if(!PREVIEW) floatText(u, 'Need 2 created cards', 'status-f'); return; }
-    const [A, B] = L; u.hand = u.hand.filter(x => x !== B); A.c3merge = {key:B.key, up:!!B.upgraded};
-    if(!PREVIEW){ floatText(u, `Reforged: ${cardName(A)}`, 'gold-f'); renderHand(); updateUnit(u); } }};
-C3H.overheat = {post:async (h, c, s) => { S.c3heat = {pct:Math.max(s.ax.c3p, S.c3heat && S.c3heat.r === S.round ? S.c3heat.pct : 0), r:S.round}; S.c3heat.h = h.id; if(!PREVIEW){ renderHand(); updateUnit(h); } }};
-C3H.soulblade = {post:async (h, c, s, d, K) => { const u = K.c3r && K.c3r.hero ? K.c3r : h; c3GiveWeapon(u, s.ax.c3n, 4); }};
-C3H.whet = {post:async (h, c, s, d, K) => { const u = K.c3r && K.c3r.hero ? K.c3r : h;
-  if(u.status.c3wep > 0){ u.status.c3wep += s.ax.c3n; u.c3wepDmg = (u.c3wepDmg || 4) + s.ax.c3m; if(!PREVIEW) updateUnit(u); }
-  else craftCards(h, {kind:'soulspark', n:1, to:'target'}, u); }};
+/* SOULBINDER: alle Karten entfernt (07.12., Soulforger-Rework). Neue Soulforger-Karten: c30/soulforge.js */
 
 /* ======================= ELDRITCH ======================= */
 c3Add({

@@ -59,8 +59,6 @@ PAIRS = [
      """["Your Melody is locked for the run: it plays every round on its own and its effect is doubled (not its cost reduction). Next campfire: upgrade 1 more card."]"""),
     ("""[`For this fight, ${C3V(x, b, 'c3p')}% of the target's overheal becomes <b>Radiance</b> (max ${C3V(x, b, 'c3q')}): bonus damage on its next Attack's first hit.`]""",
      """[`For this fight, ${C3V(x, b, 'c3p')}% of the target's overheal becomes <b>Radiance</b> (max ${C3V(x, b, 'c3q')}), boosting its next Attack's first hit.`]"""),
-    ("""link the target hero and you until the end of the fight. Whenever one is healed""",
-     """link the target and you for the fight. Whenever one is healed"""),
     ("""`If you have ${T} or more Lucidity: whenever you play a Dreamcopy, draw 1 card.`""",
      """`If you have ${T}+ Lucidity: every Dreamcopy you play draws 1 card.`"""),
     ("""(3 damage each on skills)""", """(3 damage on skills)"""),
@@ -73,7 +71,6 @@ PAIRS = [
     ("""  if(s.corrupt) L.push(`<b class="poison">${s.corrupt > 0 ? '+' : '−'}${Math.abs(s.corrupt)} Corruption</b>`);""", """  if(s.corrupt && !s.draw) L.push(`<b class="poison">${s.corrupt > 0 ? '+' : '−'}${Math.abs(s.corrupt)} Corruption</b>`);"""),
     ("""  if(s.draw) L.push(`Draw ${n(s.draw, d.draw||0)} card${s.draw > 1 ? 's' : ''}.`);""", """  if(s.draw) L.push(`Draw ${n(s.draw, d.draw||0)} card${s.draw > 1 ? 's' : ''}.`);
   if(s.corrupt && s.draw) L.push(`<b class="poison">${s.corrupt > 0 ? '+' : '−'}${Math.abs(s.corrupt)} Corruption</b>`);"""),
-    ("""Whenever one is healed, the other heals 50% of it.""", """When one is healed, the other heals 50% of it."""),
     ("""  return plain > (d.cond ? 78 : 100) ? `<span class="tinydesc">${body}</span>` : body;""",
      """  return plain > 140 ? `<span class="tinydesc" style="font-size:9px;line-height:1.08">${body}</span>` : plain > (d.cond ? 78 : 100) ? `<span class="tinydesc">${body}</span>` : body;"""),
 ]
