@@ -18,6 +18,7 @@ _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hi
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
 _js += '\n' + open(_D + 'easystart.js').read()   # Leichterer Einstieg: Kampf 1 -30 %, Kampf 2 -15 % (03.12.)
 _js += '\n' + open(_D + 'rune_fx.js').read()   # Rift: Runen-Animationen (Rune einsetzen, Gem-Auswurf), 03.12.
+_js += '\n' + open(_D + 'runefuse.js').read()   # 06.12.: Runen-Fusion (5 gleiche Seltenheit -> 1 naechste) im Gem-Bildschirm
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
@@ -886,3 +887,7 @@ exec(open('/home/claude/ev2/enemyart.py').read())
 # 06.12.: Spark Arrow (Token, char ranger ohne spec) im Glossar nur unter Stormweaver, nicht bei jedem Ranger
 R("""const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid));""", """const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid) && !(k === 'sparkarrow' && spid !== 'stormweaver'));""")
 R("""const pool = Object.keys(CARDS).filter(k => !CARDS[k].custom && (!sub ||""", """const pool = Object.keys(CARDS).filter(k => !CARDS[k].custom && !(k === 'sparkarrow' && sub && sub.split(':')[1] !== 'stormweaver') && (!sub ||""")
+
+# 06.12.: Runen-Fusion – Aktion 'runefuse' im Reduzierer (Logik in c30/runefuse.js, rfuseApply)
+R("""    case 'fuse': {                                     // 3 Edelsteine""", """    case 'runefuse': return rfuseApply(h, a);
+    case 'fuse': {                                     // 3 Edelsteine""")

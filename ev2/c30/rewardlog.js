@@ -86,6 +86,7 @@ function rwSource(a, pre){
     case 'bmbuy': return 'black market';
     case 'sendgold': return 'gold gift';
     case 'fuse': return 'gem fusion';
+    case 'runefuse': return 'rune fusion';
     case 'ev': return 'event ' + (pre.ev || 'unknown');
     case 'play': case 'end': return pre.ph !== 'post' && S.phase === 'post' ? 'fight' : 'combat';
     default: return (a && a.t) || 'other';
