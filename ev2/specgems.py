@@ -39,8 +39,8 @@ R("    case 'summongem':", """    case 'aegisgem':   s.ax = {...(s.ax || {}), ge
     case 'tipsygem':   s._tipsy = true; break;
     case 'collectgem': s.owedGold = (s.owedGold || 0) + (t - 1) * f; break;
     case 'paybackgem': s.ax = {...(s.ax || {}), gemPayback:((s.ax || {}).gemPayback || 0) + f}; break;
-    case 'tethergem':  s.link = (s.link || 0) + f; break;
-    case 'anchorgem':  s.link = Math.max(s.link || 0, 1); s.linkBlock = (s.linkBlock || 0) + 3 * f; break;
+    case 'tethergem':  s.link = (s.link || 0) + f; s._tetN = (s._tetN || 0) + f; break;
+    case 'anchorgem':  s._anchor = 1; s.linkBlock = (s.linkBlock || 0) + 3 * f; break;   // Anchor: Grund-Soulbind sichern, Auswertung nach allen Steinen (reihenfolgeunabhaengig)
     case 'wardgem':    if(!s.imprint) s.imprint = {type:'ward', n:(t - 1) * f}; else s.imprintWard = (s.imprintWard || 0) + (t - 1) * f; break;
     case 'permgem':    s.imprintPerm = true; break;
     case 'mastergem':  s.craftUp = true; break;
@@ -51,6 +51,8 @@ R("    case 'summongem':", """    case 'aegisgem':   s.ax = {...(s.ax || {}), ge
     case 'tidegem':    s.depthGain = (s.depthGain || 0) + (t >= 4 ? 2 : 1) * f; break;
     case 'summongem':""")
 R("  if(s._flex){ gemFlexApply(s); delete s._flex; }", """  if(s._flex){ gemFlexApply(s); delete s._flex; }
+  if(s._anchor){ if((s.link || 0) - (s._tetN || 0) < 1) s.link = (s.link || 0) + 1; }   // Anchor ohne eigenes Soulbind: 1 Paar, Tether kommt dazu (Reihenfolge egal)
+  delete s._anchor; delete s._tetN;
   if(s.ax && s.ax.gemFold && inCombat()){ const o = heroOfCard(c); if(o && o.runeTurn) s.cost = Math.max(0, s.cost - 1); }   // Fold""")
 R("m2StatsHook(c, s, d);", "m2StatsHook(c, s, d); if(s._tipsy && (s.style === 'def' || s.style === 'off')) s.style = 'both';")
 # Einsetzen: Sonderbedingungen

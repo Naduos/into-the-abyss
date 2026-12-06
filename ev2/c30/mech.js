@@ -355,7 +355,7 @@ const C3_FOILCOST = new Set(['sgStagePres']);                          // keine 
     return _af.call(this, s, d); };
   const _cd = cardDesc;
   cardDesc = function(c){ let out = _cd.apply(this, arguments); const d = c && CARDS[c.key], k = d && d.buff && d.buff.key;
-    if(c && c.foil && k && C3_FOILFX[k]) for(const [a, b] of C3_FOILFX[k]) out = out.split(a).join(b);
+    if(c && isFoil(c) && k && C3_FOILFX[k]) for(const [a, b] of C3_FOILFX[k]) out = out.split(a).join(b);
     if(k === 'sgWorldTour'){ const n = stats(c).buff.n, up = n !== d.buff.n; const N = up ? `<b class="up">${n}</b>` : String(n);   // beide Zahlen (Cheer und Boo) gleich
       out = out.replace(/Gain (?:<b class="up">)?\d+(?:<\/b>)?( (?:<span[^>]*>)?Cheer(?:<\/span>)? and )(?:<b class="up">)?\d+(?:<\/b>)?/, (m, mid) => `Gain ${N}${mid}${N}`); }
     return out; };
@@ -695,9 +695,9 @@ function c3ThornDmg(h, e, v){ const pa = S.actor; S.actor = h; S._thornDmg = 1; 
 /* Foil einheitlich: Wird die normale Foil-Version 1 Energie billiger, gilt das auch für Foil+ (statt anderer Foil-Boni) */
 { const _st3 = stats; stats = function(c){
     const s = _st3.apply(this, arguments);
-    try { if(c && c.foil && c.upgraded && !s.foilCost && !c._c3fb){
+    try { if(c && isFoil(c) && c.upgraded && !s.foilCost && !c._c3fb){
       const b = _st3.call(this, {...c, upgraded:false, _c3fb:1});
-      if(b.foilCost){ const u = _st3.call(this, {...c, foil:false, _c3fb:1}); if(u.cost > 0) return {...s, ...u, cost:u.cost - 1, foilCost:true}; } } } catch(e){}
+      if(b.foilCost){ const u = _st3.call(this, {...c, foil:false, gems:(c.gems || []).filter(g => g.type !== 'foilgem'), _c3fb:1}); if(u.cost > 0) return {...s, ...u, cost:u.cost - 1, foilCost:true}; } } } catch(e){}
     return s; }; }
 /* Mehrzahl: „draw 2 card“ → „draw 2 cards“ */
 { const _cd4 = cardDesc; cardDesc = function(c){ let out = _cd4.apply(this, arguments);

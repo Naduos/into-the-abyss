@@ -43,6 +43,7 @@ exec(open('/home/claude/ev2/singer.py').read())
 exec(open('/home/claude/ev2/art3.py').read())
 exec(open('/home/claude/ev2/gems2.py').read())
 exec(open('/home/claude/ev2/c30.py').read())
+exec(open('/home/claude/ev2/gemcombo.py').read())      # Karten x Gem-Kombinationen (06.12.): Summoning, Duplikat-Sperre, Cuts, Prozent-Texte
 exec(open('/home/claude/ev2/plague.py').read())
 exec(open('/home/claude/ev2/starters.py').read())
 exec(open('/home/claude/ev2/artv2.py').read())

@@ -78,5 +78,5 @@ r"""function fuGems(h, src, key){                                         // Gem
 }
 function addTempCard(h, key, n = 1, follow = false, bonus = null, up = false, foil = false, src = null){""")
 rep("...(foil ? {foil:true} : {})});\n  floatText(h, `+${n} ${CARDS[key].name}", "...(foil ? {foil:true} : {}), ...(src ? fuGems(h, src, key) : {})});\n  floatText(h, `+${n} ${CARDS[key].name}")
-rep("!!c.upgraded, !!c.foil);   // Follow up: Karte mit Vanish", "!!c.upgraded, !!c.foil, c);   // Follow up: Karte mit Vanish (erbt passende Gems)")
+rep("!!c.upgraded, !!c.foil);   // Follow up: Karte mit Vanish", "!!c.upgraded, isFoil(c), c);   // Follow up: Karte mit Vanish (erbt passende Gems)")
 rep("pv.appendChild(makeCard(fu ? {...{id:'pv-' + made, key:made, gems:[]}, tmp:true, follow:true,", "pv.appendChild(makeCard(fu ? {...{id:'pv-' + made, key:made, gems:[]}, ...(c.gems && c.gems.length || c.rune ? fuGems(heroOfCard(c) || viewHero(), c, made) : {}), tmp:true, follow:true,")

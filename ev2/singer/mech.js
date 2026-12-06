@@ -342,7 +342,7 @@ krPost = async function(h, c, s, d, K){
   if(h.dead) return;
   const x = s.ax || {}, tgt = K.sgTarget, rec = tgt && tgt.hero && !tgt.dead ? tgt : h, eT = tgt && !tgt.hero && !tgt.dead ? tgt : null;
   /* ---- allgemein / Melody ---- */
-  if(c.key === 'sgcurtain') (h.sgCurt = h.sgCurt || []).push({foil:!!c.foil, up:!!c.upgraded});   // Curtain Call: pro gespielter Karte ein Eintrag (Foil/Upgrade merken)
+  if(c.key === 'sgcurtain') (h.sgCurt = h.sgCurt || []).push({foil:isFoil(c), up:!!c.upgraded});   // Curtain Call: pro gespielter Karte ein Eintrag (Foil/Upgrade merken)
   if(x.sgChange){ sgChangeMelody(h, K.sgOpt, rec); }
   if(x.sgHeal){ if(sgHeadHeal(h, d) && eT){ sgStrike(h, eT, x.sgHeal); sgFx(() => sgNoteFx(h, eT, '#ffd24a')); } else sgHealOut(h, rec, x.sgHeal); }
   if(x.sgHealAll){ if(sgHeadHeal(h, d) && eT){ for(const e of alive().slice()) sgStrike(h, e, x.sgHealAll); } else living().forEach(u => sgHealOut(h, u, x.sgHealAll, true)); await sleep(PREVIEW ? 0 : 150); }
@@ -469,7 +469,7 @@ playCardInner = async function(h, i, target){
 function sgOfferEncore(h, src, tid){
   const cost = h.sgViral > 0 ? 0 : sgEncCost(h, src);
   if(!src || sgS(h).cheer < cost || !alive().length) return;
-  h.sgEnc = {card:src.id, key:src.key, cost, tid, up:!!src.upgraded, foil:!!src.foil, gems:(src.gems || []).map(g => ({...g})), bonusDmg:src.bonusDmg || 0, orig:src.sgOrig || src.id};
+  h.sgEnc = {card:src.id, key:src.key, cost, tid, up:!!src.upgraded, foil:isFoil(src), gems:(src.gems || []).map(g => ({...g})), bonusDmg:src.bonusDmg || 0, orig:src.sgOrig || src.id};
   sgEncUI(h);
 }
 async function sgDoEncore(h){
@@ -495,7 +495,7 @@ async function sgOneMoreTime(h, self){
   sgFloat(h, 'One More Time!', 'crit-f'); sgSnd('sgencore'); sgFx(() => sgEncoreFx(h, true));
   for(const p of L){
     if(h.dead || !alive().length) break;
-    const src = p.c, copy = {...newCard(src.key), tmp:true, sgEcho:true, sgOmtCopy:true, upgraded:!!src.upgraded, foil:!!src.foil, gems:(src.gems || []).map(g => ({...g})), bonusDmg:src.bonusDmg || 0, sgOrig:src.sgOrig || src.id};
+    const src = p.c, copy = {...newCard(src.key), tmp:true, sgEcho:true, sgOmtCopy:true, upgraded:!!src.upgraded, foil:isFoil(src), gems:(src.gems || []).map(g => ({...g})), bonusDmg:src.bonusDmg || 0, sgOrig:src.sgOrig || src.id};
     h.hand.push(copy);
     const sc = stats(copy), dd = CARDS[copy.key];
     const t = needsTarget(sc) || sc.dmg ? pick(alive()) : (heroTargetable(dd) || dd.choose) ? (dd.choose && rng() < .5 && alive().length ? pick(alive()) : pick(living())) : null;
@@ -612,7 +612,7 @@ function sgCurtGive(h){
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); if(c && c.sgVan) s.exhaust = true; return s; }; }   // erzeugtes Encore! ohne Upgrade: Vanish
 { const _cd = cardDesc;
   cardDesc = function(c){ let out = _cd.apply(this, arguments); const d = c && CARDS[c.key];
-    if(d && c.key === 'sgcurtain'){ const up = !!c.upgraded, K = w => `<span class="kwy">${w}</span>`, nm = c.foil ? '<b class="up">Foil</b> ' : '';
+    if(d && c.key === 'sgcurtain'){ const up = !!c.upgraded, K = w => `<span class="kwy">${w}</span>`, nm = isFoil(c) ? '<b class="up">Foil</b> ' : '';
       out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?next turn\./, (m, a1) => `${a1}After each ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, add ${up ? 'an' : 'a'} ${up ? '<b class="up">upgraded</b> ' : 'vanishing '}${nm}Encore! to your hand next turn.${up ? ' <b class="up">It won\'t vanish.</b>' : ''}`); }
     return out; }; }
 { const _sk = showKeywords;                                              // Vorschau der erzeugten Encore!-Karte (Foil/Upgrade/Vanish wie sie entsteht)
@@ -620,7 +620,7 @@ function sgCurtGive(h){
     try { if(!c || c.key !== 'sgcurtain' || PREVIEW || document.getElementById('kwPrev')) return;
       const st = $('#stage'), sr = st.getBoundingClientRect(), k = stageScale(), r = el.getBoundingClientRect(), box = document.getElementById('kwPanel');
       const pv = document.createElement('div'); pv.id = 'kwPrev'; pv.innerHTML = `<div class="kwpt">Creates: ${CARDS.sgdencore.name}</div>`;
-      pv.appendChild(makeCard({id:'pv-sgdencore', key:'sgdencore', gems:[], ...(c.upgraded ? {upgraded:true} : {sgVan:1}), ...(c.foil ? {foil:true} : {})}));
+      pv.appendChild(makeCard({id:'pv-sgdencore', key:'sgdencore', gems:[], ...(c.upgraded ? {upgraded:true} : {sgVan:1}), ...(isFoil(c) ? {foil:true} : {})}));
       st.appendChild(pv);
       const bw = 150, bh = pv.offsetHeight || 240, sc = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
       const cr = {l:(r.left - sr.left) / k, r:(r.right - sr.left) / k, t:(r.top - sr.top) / k, b:(r.bottom - sr.top) / k};
