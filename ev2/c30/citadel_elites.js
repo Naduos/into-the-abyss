@@ -116,19 +116,124 @@ const hasRoll = e => { try { rollIntent(e); } catch(x){} };
       r.tip += (r.tip.endsWith(': ') ? '' : ', ') + T[1]; r.tipHtml += `<div class="tl"><span class="ti">${ic}</span><span>${T[1]}</span></div>`;
     } catch(x){}
     return r; }; }
-/* Reiter sitzt im Sattel: eigenes Einheiten-Element schwebt ueber dem Mammut (logisch Slot 2, eigene HP-Leiste) */
-function citPlaceRider(){
-  try { if(PREVIEW) return; const m = mammoth(), rd = rider(); if(!m || !rd || !m.el || !rd.el || rd.dead || m.dead || !EV(rd).mnt) return;
-    const side = document.getElementById('enemySide'); if(!side) return;
-    const k = typeof stageScale === 'function' ? stageScale() : 1, ms = m.el.querySelector('.sprite svg'), rs = rd.el.querySelector('.sprite svg'); if(!ms || !rs) return;
-    rd.el.classList.add('cit-rider'); m.el.classList.add('cit-mount'); const a = ms.getBoundingClientRect(), b = rs.getBoundingClientRect();
-    const sx = a.width / 236, sy = a.height / 266, wantX = a.left + 150 * sx - 85 * b.width / 150, wantY = a.top + 94 * sy - 172 * b.height / 216;
-    const cl = parseFloat(rd.el.style.left) || 0, ct = parseFloat(rd.el.style.top) || 0;
-    rd.el.style.left = (cl + (wantX - b.left) / k) + 'px'; rd.el.style.top = (ct + (wantY - b.top) / k) + 'px';
-  } catch(x){}
+/* Reiter sitzt im Sattel: eigenes Einheiten-Element schwebt ueber dem Mammut (logisch Slot 2, eigene HP-Leiste).
+   Zielklarheit (06.12.): Reiter-HUD direkt ueber seinem Kopf, Mammut-HUD ueber dem Mammutkopf daneben, Namensschilder an den Absichten
+   und unten getrennt ("Grimhorn" / "Brann"). Getrennte Trefferflaechen: der Reiter nur auf seinen Pixeln + Koerperkern, sonst das Mammut.
+   Hover/Zielen: getroffenes Teil leuchtet (Nebenziel von Pierce/Splash schwaecher), das andere wird abgedunkelt; nicht getroffen (Front/Back/Taunt) = grau + "not hit". */
+const CIT_NM = {grimhorn:'Grimhorn', grimrider:'Brann'}, CIT_FX = ['cit-hl', 'cit-hl2', 'cit-dim', 'cit-out', 'cit-atk'];
+const citLS = el => { const r = el.getBoundingClientRect(); return el.offsetWidth ? r.width / el.offsetWidth || 1 : 1; };   // Skalierung der Buehne
+function citTagEl(u){ let t = u.el.querySelector(':scope > .citTag'); if(!t){ t = document.createElement('div'); t.className = 'citTag'; t.innerHTML = `<b>${CIT_NM[u.elk]}</b><i>not hit</i>`; u.el.appendChild(t); } return t; }
+function citUnpair(){
+  for(const u of [mammoth(), rider()]) if(u && u.el){ u.el.classList.remove(...CIT_FX); u.el.querySelectorAll(':scope > .citTag, :scope > .citHit').forEach(x => x.remove());
+    u.el.style.removeProperty('--citdx'); const sp = u.el.querySelector('.sprite'); if(sp) sp.style.marginTop = '';
+    const nm = u.el.querySelector('.uname'); if(nm) nm.style.left = nm.style.top = nm.style.translate = ''; }
 }
-{ const st = document.createElement('style'); st.textContent = '.unit.cit-rider{position:absolute!important;z-index:7;margin:0!important;transition:none!important}.unit.cit-rider .uname{display:none}.unit.cit-mount .intent,.unit.cit-mount .bars,.unit.cit-mount .statuses{transform:translateX(-96px)}'; document.head.appendChild(st); }
+function citPlaceRider(){
+  try { if(PREVIEW) return; const m = mammoth(), rd = rider(); if(!m || !rd || !m.el || !rd.el) return;
+    if(rd.dead || m.dead || !EV(rd).mnt){ if(document.querySelector('#enemySide .citTag')) citUnpair(); return; }
+    const side = document.getElementById('enemySide'); if(!side) return;
+    const ms = m.el.querySelector('.sprite svg'), rs = rd.el.querySelector('.sprite svg'); if(!ms || !rs) return;
+    rd.el.classList.add('cit-rider'); m.el.classList.add('cit-mount');
+    const f = citLS(rd.el), fm = citLS(m.el), R = el => el.getBoundingClientRect();
+    /* 1) Reiter-HUD an den Kopf: Abstand Statuszeile -> Helmspitze ueber den Sprite-Rand verkleinern */
+    { const sp = rd.el.querySelector('.sprite'), st = rd.el.querySelector(':scope > .statuses'), b = R(rs);
+      const head = b.top + 36 * b.height / 216, gap = head - R(st).bottom, mt = parseFloat(sp.style.marginTop) || 0;
+      if(Math.abs(gap - 5 * f) > 1) sp.style.marginTop = Math.round(mt - (gap - 5 * f) / f) + 'px'; }
+    /* 2) Reiter-Sprite auf den Sattel */
+    { const a = R(ms), b = R(rs), k = f;
+      const sx = a.width / 236, sy = a.height / 266, wantX = a.left + 150 * sx - 85 * b.width / 150, wantY = a.top + 94 * sy - 172 * b.height / 216;
+      const cl = parseFloat(rd.el.style.left) || 0, ct = parseFloat(rd.el.style.top) || 0;
+      rd.el.style.left = (cl + (wantX - b.left) / k) + 'px'; rd.el.style.top = (ct + (wantY - b.top) / k) + 'px'; }
+    const a = R(ms), b = R(rs), ru = R(rd.el), mu = R(m.el);
+    /* 3) Mammut-HUD ueber den Mammutkopf, ohne den Reiter-HUD zu beruehren */
+    { const bar = m.el.querySelector(':scope > .bars'), dx0 = parseFloat(m.el.style.getPropertyValue('--citdx')) || 0, br = R(bar);
+      const nat = br.left + br.width / 2 - dx0 * fm, headX = a.left + 74 * a.width / 236;
+      const rb = R(rd.el.querySelector(':scope > .bars')), rTop = R(rd.el.querySelector(':scope > .intent')).top, mBot = R(m.el.querySelector(':scope > .statuses')).bottom;
+      let cx = headX; if(mBot > rTop - 4 * f) cx = Math.min(cx, rb.left - 26 * f - br.width / 2);   // hoehengleich: nie ueberlappen
+      else cx = Math.max(Math.min(cx, rb.left - 26 * f - br.width / 2), a.left - 56 * fm + 22 * fm + br.width / 2);   // sonst moeglichst links neben den Reiter, aber nicht weit ueber das Mammut hinaus
+      const dx = Math.round((cx - nat) / fm); if(dx !== dx0) m.el.style.setProperty('--citdx', dx + 'px'); }
+    /* 4) Namensschilder rechts neben der Absicht */
+    for(const u of [m, rd]){ const t = citTagEl(u), uf = u === m ? fm : f, ur = u === m ? mu : ru, it = u.el.querySelector(':scope > .intent'), bar = R(u.el.querySelector(':scope > .bars'));
+      const ir = R(it), vis = !it.classList.contains('hidden') && ir.width > 4;
+      const x = vis ? ir.right + 5 * uf : bar.left + bar.width / 2 - t.offsetWidth * uf / 2, y = bar.top - 21 * uf - t.offsetHeight * uf / 2;
+      t.style.left = Math.round((x - ur.left) / uf) + 'px'; t.style.top = Math.round((y - ur.top) / uf) + 'px'; }
+    /* 5) Namen unten nebeneinander: "ELITE Grimhorn   Brann" */
+    { const mn = m.el.querySelector(':scope > .uname'), rn = rd.el.querySelector(':scope > .uname');
+      if(mn && rn){ if(!rn.dataset.cit){ rn.dataset.cit = 1; for(const n of rn.childNodes) if(n.nodeType === 3 && n.textContent.trim()) n.textContent = CIT_NM.grimrider; }
+        const w = R(rn).width, tx0 = parseFloat(mn.style.translate) || 0, r0 = R(mn), gap = 20 * fm, tx = -Math.round((gap + w) / 2 / fm);
+        if(tx !== tx0) mn.style.translate = tx + 'px 0';
+        const L = r0.left + (tx - tx0) * fm + r0.width + gap;
+        rn.style.left = Math.round((L - ru.left) / f) + 'px'; rn.style.top = Math.round((r0.top - ru.top) / f) + 'px'; } }
+    /* 6) Koerperkern des Reiters als Trefferflaeche (Luecken zwischen Arm, Schild und Kopf) */
+    { let hb = rd.el.querySelector(':scope > .citHit'); if(!hb){ hb = document.createElement('div'); hb.className = 'citHit'; rd.el.appendChild(hb); }
+      const sx = b.width / 150, sy = b.height / 216;
+      Object.assign(hb.style, {left:Math.round((b.left + 34 * sx - ru.left) / f) + 'px', top:Math.round((b.top + 40 * sy - ru.top) / f) + 'px', width:Math.round(100 * sx / f) + 'px', height:Math.round(130 * sy / f) + 'px'}); }
+  } catch(x){ console.error('grimhorn place', x); }
+}
+/* Wer wird getroffen? (gleiche Regeln wie playCard: Taunt, Front/Back, Pierce, Splash/Radius, Flaeche) */
+function citHitSet(c, hov){
+  const s = stats(c), d = cardD(c), AL = alive(), tgt = needsTarget(s);
+  if(!tgt && !d0Damaging(c)) return null;
+  let prim = null;
+  if(tgt){ if(!hov) return null; const A0 = AL[0]; prim = s.dmg && A0 && A0.status.etaunt && !A0.status.intangible ? A0 : hov; }
+  else prim = s.aoe ? null : s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1] : null;
+  if(!prim) return {all:true, set:new Set(AL), prim:null};
+  const j = AL.indexOf(prim); let g = [prim];
+  if(s.aoe) g = AL;
+  else if(s.dmg && s.atkType === 'pierce') g = [prim, ...AL.slice(j + 1, j + 2 + Math.max(0, s.extra || 0))];
+  else if(s.dmg && d.atk === 'splash' && !(s.extra > 2)) g = [prim, AL[j - 1], AL[j + 1]].filter(Boolean);
+  else if(s.dmg && s.extra) g = withNeighbors(prim, s.extra);
+  return {set:new Set(g), prim, tgt};
+}
+const CIT_PT = {x:-1, y:-1}; let citFxR = 0;
+function citFx(){
+  const m = mammoth(), rd = rider(), P = [m, rd].filter(u => u && u.el);
+  const set = (u, L) => CIT_FX.forEach(k => u.el.classList.toggle(k, L.includes(k)));
+  try {
+    if(PREVIEW || P.length < 2 || m.dead || rd.dead || !EV(rd).mnt || S.phase !== 'hero'){ P.forEach(u => set(u, [])); return; }
+    let hov = null;
+    if(DRAG.active) hov = DRAG.over && !DRAG.over.hero ? DRAG.over : null;
+    else if(CIT_PT.x >= 0){ const el = document.elementFromPoint(CIT_PT.x, CIT_PT.y), ue = el && el.closest('#enemySide .unit'); hov = ue ? alive().find(e => e.el === ue) || null : null; }
+    const h = activeHero(); let c = null;
+    if(h && DRAG.active && (DRAG.kind === 'enemy' || DRAG.kind === 'both' || DRAG.kind === 'none')) c = h.hand[DRAG.i];
+    else if(h && S.selected != null && (S.selKind === 'enemy' || S.selKind === 'both')) c = h.hand[S.selected];
+    const H = c ? citHitSet(c, hov) : null;
+    for(const u of P){ let L = [];
+      if(H){ L = ['cit-atk'];
+        if(H.set.has(u)) L.push(H.all || u === H.prim ? 'cit-hl' : 'cit-hl2');
+        else L.push(!H.tgt || u === hov ? 'cit-out' : 'cit-dim'); }
+      else if(!DRAG.active && P.includes(hov)) L = c ? ['cit-atk', u === hov ? 'cit-hl' : 'cit-dim'] : [u === hov ? 'cit-hl' : 'cit-dim'];
+      set(u, L); }
+  } catch(x){ P.forEach(u => set(u, [])); }
+}
+const citFxQ = () => { if(!citFxR) citFxR = requestAnimationFrame(() => { citFxR = 0; citFx(); }); };
+addEventListener('pointermove', ev => { CIT_PT.x = ev.clientX; CIT_PT.y = ev.clientY; if(S.enemies && S.enemies.some(o => o.elk === 'grimrider')) citFxQ(); }, true);
+addEventListener('pointerup', () => setTimeout(citFxQ, 0), true);
+{ const st = document.createElement('style'); st.textContent = `
+.unit.cit-rider{position:absolute!important;z-index:7;margin:0!important;transition:none!important;pointer-events:none}
+.unit.cit-rider>:is(.intent,.bars,.statuses,.uname,.citTag,.citHit){pointer-events:auto}
+.unit.cit-rider .sprite svg *{pointer-events:visiblePainted}
+.unit.cit-rider>.statuses:empty{height:0;min-height:0}
+.unit.cit-rider>.uname{position:absolute;margin:0;white-space:nowrap}.unit.cit-rider>.uname .etag{display:none}
+.unit.cit-rider>.citHit{position:absolute;cursor:inherit}
+.unit.cit-mount>:is(.intent,.bars,.statuses){transform:translateX(var(--citdx,-96px))}
+.unit.cit-mount>.incoming.dmgprev{translate:var(--citdx,-96px) 0}
+.citTag{position:absolute;z-index:6;white-space:nowrap;font:700 10.5px/14px Inter,sans-serif;letter-spacing:.2px;padding:0 6px;border-radius:7px;color:#f0e4cc;
+  background:linear-gradient(#2a2030,#17111c);border:1px solid #6a5a48;box-shadow:0 1px 2px #000a;pointer-events:auto;cursor:help;transition:filter .15s,border-color .15s}
+.unit.cit-rider>.citTag{border-color:#5f87a8;color:#e2eefa}
+.citTag i{font-style:normal;font-weight:600;color:#ff9a8a;margin-left:5px;display:none}
+#enemySide .unit.cit-out>.citTag i{display:inline}
+#enemySide .unit.cit-hl>.citTag{border-color:#ffd070;color:#fff;box-shadow:0 0 6px #ffc85a99}
+#enemySide .unit.cit-hl.cit-atk>.citTag{border-color:#ff6a50;box-shadow:0 0 6px #ff4a3a99}
+#enemySide .unit.cit-hl:not(.cit-atk) .sprite{filter:drop-shadow(0 0 2px #fff4d0) drop-shadow(0 0 8px #ffcf6a) brightness(1.06)!important}
+#enemySide .unit.cit-hl.cit-atk .sprite{filter:drop-shadow(0 0 2px #ffd8c8) drop-shadow(0 0 12px #ff4a3a) brightness(1.12)!important}
+#enemySide .unit.cit-hl2 .sprite{filter:drop-shadow(0 0 7px #ff6a46cc) brightness(1.04)!important}
+#enemySide .unit.cit-dim .sprite{filter:brightness(.6) saturate(.7)!important}
+#enemySide .unit.cit-out .sprite{filter:grayscale(.85) brightness(.5)!important}
+#enemySide .unit:is(.cit-dim,.cit-out)>:is(.bars,.statuses,.citTag,.intent:not(.hidden)){filter:brightness(.62) saturate(.6)}
+#enemySide .unit.cit-hl.cit-atk>.uname{color:#ff9a8a}`; document.head.appendChild(st); }
 { const _uu = updateUnit;
   updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(u && (u.elk === 'grimhorn' || u.elk === 'grimrider')) requestAnimationFrame(citPlaceRider); } catch(x){} return r; }; }
-setInterval(() => { try { if(S.enemies && S.enemies.some(o => o.elk === 'grimrider')) citPlaceRider(); } catch(x){} }, 250);
+{ const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { if(S.enemies && S.enemies.some(o => o.elk === 'grimrider')) citFxQ(); } catch(x){} return r; }; }
+setInterval(() => { try { if(S.enemies && S.enemies.some(o => o.elk === 'grimrider')){ citPlaceRider(); citFx(); } } catch(x){} }, 250);
 })();
