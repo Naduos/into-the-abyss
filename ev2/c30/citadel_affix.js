@@ -79,9 +79,7 @@ const KEYSVG = `<svg viewBox="0 0 40 46" width="22" height="26"><path d="M20 25V
 { const _uu = updateUnit;
   updateUnit = function(u){
     const r = _uu.apply(this, arguments);
-    try { if(!PREVIEW && u && !u.hero && u.el && S.affix === 'windUpKey' && u._wu){ const sp = u.el.querySelector('.sprite');
-        if(sp){ let k = sp.querySelector(':scope > .cit-key'); if(!k){ k = document.createElement('div'); k.className = 'cit-key'; k.innerHTML = KEYSVG; sp.appendChild(k); }
-          const n = u._wuTicks | 0, sv = k.firstElementChild; if(sv) sv.style.transform = `rotate(${n * 90}deg)`; } } } catch(x){}
+    try { if(!PREVIEW && u && !u.hero && u.el){ const k = u.el.querySelector('.sprite > .cit-key'); if(k) k.remove(); } } catch(x){}   // 06.12. Nutzer: kein Schluessel-Sprite neben Gegnern (Status-Symbol reicht)
     return r; }; }
 
 /* ---------- Steam Vents ---------- */
