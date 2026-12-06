@@ -44,7 +44,7 @@ Object.assign(EV2, {
          {id:'none', name:'Struggle alone', fx:'', btn:true}]},   // 01.12.: allein gab es keinen Ausweg
 });
 const DJINN = {
-  riches:{name:'Riches', fx:() => `+${evL([100, 120, 140, 160])} gold for every hero.`, price:'Every hero loses 10% of their max HP permanently (at least 3).'},
+  riches:{name:'Riches', fx:() => `+${evL([100, 120, 140, 160])} gold for every hero.`, price:'Every hero loses 10% of their max HP permanently (at least 3).', price2:'Every hero loses 10% of their max HP permanently, twice (at least 3 each).'},
   power:{name:'Power', fx:() => 'Every hero upgrades 2 cards of their choice.', price:'Every hero gets 1 Hex in their deck.', price2:'Every hero gets 2 Hex in their deck.'},
   brilliance:{name:'Brilliance', fx:() => 'Every hero makes 1 card of their choice Foil.', price:'That card also gains Vanish.'},
   life:{name:'Life', fx:() => 'All heroes heal fully and gain +8 max HP.', price:'Every hero loses 60 gold (or all they have).', price2:'Every hero loses 120 gold (or all they have).'},
@@ -103,9 +103,9 @@ EV3_RESOLVE.djinn = async (ev, v) => {
   if(v === 'more'){ ev.double = true; ev.max += 2; const sn = GXS(); for(const m of ev.made) djinnPrice(m, true); heroList().forEach(updateUnit); GXE(sn, {title:'All prices double!', theme:'smoke', notes:['+2 more wishes']}) || toast('All prices double!'); return; }
   if(v === 'freedom'){ ev.count++; ev.made.push({w:'freedom', rec:{}}); ev.stage = 'free'; return; }
   const m = {w:v, rec:{}}; ev.made.push(m); ev.count++;
-  const sn = GXS(); rwSrc('djinn wish: ' + v); djinnGift(m); djinnPrice(m, false);
+  const sn = GXS(); rwSrc('djinn wish: ' + v); djinnGift(m); djinnPrice(m, false); if(ev.double) djinnPrice(m, true);   // 06.12.: nach Wish for More Wishes doppelter Preis wie angezeigt
   heroList().forEach(updateUnit); updateCounters();
-  GXE(sn, {title:`Wish: ${DJINN[v].name}`, theme:'smoke', notes:[DJINN[v].fx(), 'Price: ' + DJINN[v].price]});
+  GXE(sn, {title:`Wish: ${DJINN[v].name}`, theme:'smoke', notes:[DJINN[v].fx(), 'Price: ' + (ev.double && DJINN[v].price2 ? DJINN[v].price2 : DJINN[v].price)]});
   return djinnNext(ev);
 };
 function djinnNext(ev){ if(ev.count >= ev.max && !heroList().some(h => (ev.pend[h.id] || []).length)) return ev2Finish(); }
