@@ -161,6 +161,20 @@ const mrCcVal = (e, s, k) => { let v = sc(e, 6, true) * k; if(s.status.weak) v =
 const mrCcHits = e => { const out = [];
   for(const [a, b] of (e.intent.cc || [])){ const s = S.heroes[a], t = S.heroes[b]; if(!s || !t || s.dead || t.dead || !(s.status.strings > 0)) continue; out.push([t, mrCcVal(e, s, s.status.strings)]); }
   return out; };
+/* Zielpfeile Curtain Call: kein Angriff des Marionettist (Taunt aendert nichts, curtainCall kehrt vor dem Taunt-Zusatzschlag zurueck) -> Pfeile vom schlagenden zum geschlagenen Helden */
+{ const _sa2 = showAtkArrows; showAtkArrows = function(e){ const r = _sa2.apply(this, arguments);
+    try { if(PREVIEW || !e || e.dead || e.elk !== 'marionettist' || !e.intent || e.intent.elx !== 'curtain' || !inCombat()) return r;
+      const pairs = (e.intent.cc || []).map(([a, b]) => [S.heroes[a], S.heroes[b]]).filter(([s, t]) => s && t && !s.dead && !t.dead && s !== t && s.el && t.el && s.status.strings > 0);
+      if(!pairs.length) return r;
+      const st = $('#stage'), sr = st.getBoundingClientRect(), k = stageScale();
+      const ctr = (el, dy) => { const q = (el.querySelector('.sprite') || el).getBoundingClientRect(); return [(q.left + q.width / 2 - sr.left) / k, (q.top + q.height * dy - sr.top) / k]; };
+      const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.id = 'atkArrows'; svg.setAttribute('viewBox', '0 0 1280 720');
+      let html = '<defs><marker id="ahead" markerWidth="5" markerHeight="5" refX="3.2" refY="2.5" orient="auto"><path d="M0 0 L5 2.5 L0 5Z" fill="#ff3a3a"/></marker></defs>';
+      pairs.forEach(([s, t], i) => { const [x1, y1] = ctr(s.el, .4), [x2, y2] = ctr(t.el, .4), mx = (x1 + x2) / 2, my = Math.min(y1, y2) - 70 - i * 18;
+        html += `<path d="M${x1} ${y1} Q${mx} ${my} ${x2} ${y2}" fill="none" stroke="#ff3a3a" stroke-width="5" stroke-linecap="round" marker-end="url(#ahead)" opacity=".9"/>`; });
+      svg.innerHTML = html; st.appendChild(svg);
+    } catch(x){}
+    return r; }; }
 window.incExtraHits = (e, h) => { if(!e || e.elk !== 'marionettist' || !e.intent || e.intent.elx !== 'curtain' || e.intentDone || e.frozen || e.mindStun) return []; return mrCcHits(e).filter(([t]) => t === h).map(x => x[1]); };
 { const _am = c3AtkMod;                                             // Tempo: +2 Schaden je Punkt auf die gemeinsamen Angriffe
   c3AtkMod = function(e, v){ v = _am.apply(this, arguments);

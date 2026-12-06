@@ -28,6 +28,7 @@ _files += [f for f in ['citadel_evart.js', 'citadel_fortune_art.js', 'citadel_ev
 _files += ['mapthemes.js']   # 06.12.: Wegwahl im Biom-Thema fuer Wald/Nacht/Berge/Wueste (Hintergrund, Deko, Stempel, Tuer-Rahmen, Raum-Plaketten)
 _files += ['drunken.js']   # 06.12.: Drunk Master – 14 DoT-Utility-Karten (Dodge, temporaere max HP, Sage's Fumes), Startdeck, Poison-/Burn-Gem-Gewicht; Quelle tools/drunken_wip/
 _files += ['sf_gold_art.js', 'sf_gold.js']   # 07.12.: Street Fighter at Night, Gold-Spielweise (14 Karten, Protection Money, Bribed)
+_files += ['noscroll.js']   # 06.12.: keine Scrollbalken, kein horizontales Scrollen
 _files += ['aimfx.js']   # 06.12.: Ziel-Hervorhebung beim Zielen (alle Gegner/Helden, lokal); Grimhorn-Sonderlogik ersetzt
 _files += ['popidol_sup_art.js', 'popidol_sup.js']   # 07.12.: Pop Idol Support-Karten + Timed Spotlight (sgSpotT)
 _js = '\n'.join(open(_D + f).read() for f in _files)
@@ -844,6 +845,15 @@ R("""    for(let k = 0; k < 2; k++){
 # Duel geht vor Taunt (Gladiator): Ziel/Anzeige des Duellgegners (Basis-Zielwahl atkTargets wird in duel.js umhuellt)
 R("""const h = tauntHero(); if(!h || e.dead) return;""", """const h0 = tauntHero(), h = h0 && c3TauntTgt(e); if(!h || e.dead) return;""")
 R("""const tx = tauntExtra(e); if(tx){ const tn = tauntHero();""", """const tx = tauntExtra(e); if(tx){ const tn = c3TauntTgt(e);""")
+# Curtain Call (Marionettist) ist kein Angriff: kein Taunt-Zusatzschlag/-pfeil
+R("""const tauntExtra = e => !e.dead && e.intent && !e.intent.dmg && tauntHero()""", """const tauntExtra = e => !e.dead && e.intent && !e.intent.dmg && !(e.elk === 'marionettist' && e.intent.elx === 'curtain') && tauntHero()""")
+# Zielpfeile: gleiche Ziele zu einem Pfeil zusammenlegen (mit Zahl), z.B. Tangle/Mehrfachtreffer auf denselben Helden
+R("""  if(!list.length) return;
+  const st = $('#stage'), sr = st.getBoundingClientRect(), k = stageScale();""", """  if(!list.length) return;
+  const arrN = new Map(); { const merged = []; for(const x of list){ const key = x[0].id + '|' + x[1]; if(arrN.has(key)) arrN.set(key, arrN.get(key) + 1); else { arrN.set(key, 1); merged.push(x); } } list = merged; }
+  const st = $('#stage'), sr = st.getBoundingClientRect(), k = stageScale();""")
+R("""    if(m !== 1) html += `<text x="${x2}" y="${y2 - 46}" text-anchor="middle" fill="#ff8a8a" font-size="16" font-weight="800" font-family="Inter,sans-serif">½</text>`;""", """    const nn = arrN.get(h.id + '|' + m) || 1, lab = (m !== 1 ? '½' : '') + (nn > 1 ? '\\u00d7' + nn : '');
+    if(lab) html += `<text x="${x2}" y="${y2 - 46}" text-anchor="middle" fill="#ff8a8a" font-size="${nn > 1 ? 20 : 16}" font-weight="800" font-family="Inter,sans-serif">${lab}</text>`;""")
 R("""    const tn = tauntHero();
     parts.push""", """    const tn = c3TauntTgt(e);
     parts.push""")
