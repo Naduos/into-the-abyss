@@ -192,7 +192,7 @@ const FORM = {
 };
 function formFx(u, f){
   const F = FORM[f]; if(!F) return;
-  AX.icon(u, `<svg viewBox="-20 -20 40 40" width="40" height="40">${F.svg}</svg>`, [{transform:'translate(0,-40px) scale(.3)', opacity:0}, {transform:'translate(0,-56px) scale(1.15)', opacity:1, offset:.35}, {transform:'translate(0,-60px) scale(1)', opacity:1, offset:.7}, {transform:'translate(0,-66px) scale(.9)', opacity:0}], 720, {cls:'ax-g', c:F.c, z:28, at:'top'});
+  AX.icon(u, `<svg viewBox="-20 -20 40 40" width="40" height="40">${F.svg}</svg>`, [{transform:'translate(0,6px) scale(.4)', opacity:0}, {transform:'translate(0,-8px) scale(1.5)', opacity:1, offset:.35}, {transform:'translate(0,-12px) scale(1.4)', opacity:1, offset:.7}, {transform:'translate(0,-18px) scale(1.2)', opacity:0}], 720, {cls:'ax-g', c:F.c, z:28});   // mitten auf dem Koerper, nie ueber HP/Status
   AX.ring(u, F.c, 110, {at:'feet', flat:true, dur:520, s:1.6});
   AX.sparks(u, [F.c, '#fff'], 9, {dist:44, sz:5, shape:F.sh, dur:560});
   AX.flash(u, F.c, {b:1.35, r:14, dur:420});
