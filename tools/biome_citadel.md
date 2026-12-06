@@ -691,3 +691,4 @@ Szene: Kleiner Hinterhof zwischen Messingrohren, Feuer in einem umgebauten Ofenk
 ## Nutzer-Entscheidungen 06.12. (09:15)
 - Pawnbroker: nur Karten ohne Upgrade verpfändbar.
 - Fortune Engine: Explosion zerstört nur den Automaten des jeweiligen Helden, die anderen spielen weiter.
+- Citadel-Event-Pool (Nutzer 09:16): NUR Build your Buddy, Fortune Engine, Pawnbroker of Hours, Steam Tram, Replicator. Tinkerer's Workshop, Broken Automaton, Time Vault, Stopped Clock NICHT.
