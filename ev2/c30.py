@@ -10,6 +10,7 @@ _files += [f for f in ['affixused.js'] if _os.path.exists(_D + f)]   # 05.12.: R
 _files += ['idolpv.js', 'aegishist.js', 'choosepv.js']   # 05.12.: Pop-Idol Cheer-Verlust-Vorschau nur beim Hover
 _files += ['enemyart.js']   # 05.12.: neue Gegnerfiguren – Laufzeit (Zustaende, Links); Figuren selbst in c30/eart ueber ev2/enemyart.py
 _files += ['svguniq.js']   # 06.12.: eigene SVG-IDs je Figur im Kampffeld (gleiche Gegner doppelt -> sonst schwarze Umrisse)
+_files += ['avfit.js']   # 06.12.: fitAvatar (Glossar-Subklassenliste): Figurenrahmen mit clip-path, Fuesse buendig (Tidecaller war winzig)
 _files += ['prismdeck.js']   # 05.12.: Prismatic-Deck-Effekte aller prismatischen Edelsteine + Text unter dem normalen Effekt
 _files += ['notoken.js']   # 06.12.: Token-Karten (Spark Arrow) nie in Belohnungs-/Shop-/Zufallspools
 _files += ['cardplus.js']   # 05.12.: langer Kartentext: Mindestschrift, Ausblendverlauf, "+" und Voll-Tooltip beim Hover
