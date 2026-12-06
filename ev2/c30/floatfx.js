@@ -94,6 +94,7 @@ function c30pl(n){ return +n === 1 ? '' : 's'; }
     // Diener (Eldritch): Zahl steht auf dem Diener, Symbol pulsiert
     [/^Servants \+\d+$/, u => { pulseServants(u); return true; }],
   ];
+  window.UFX = {ufxPulse, ufxRing, ufxGlitter, ufxEnergy, pulseServants, keyOf};   // fuer floatfx2.js
   let _svRe = null;
   const _ftf = floatText;
   floatText = function(u, t, cls){
