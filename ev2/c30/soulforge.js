@@ -14,8 +14,9 @@ const sfDurable = c => !!(c && c.sf && c.durMax);
 const sfHasDur = u => !!(u && (u.hand.some(sfDurable) || (u.sfQ || []).some(sfDurable) || u.sfDurW));
 
 /* ---------- Karten ---------- */
-const sfTail = (c) => { const L = []; if(c && c.sfTemper) L.push('Tempered.'); if(c && c.durMax) L.push(`Durability ${c.dur}.`); return L; };
-const sfTok = (key, lines) => (s, x, b, c) => [...lines(s, x, b, c), ...sfTail(c)];
+const sfTail = (c) => { const L = []; if(c && c.durMax) L.push(`Durability ${c.dur}.`); return L; };
+// Entwurf: erste Zeile "Equipment." bzw. "Tempered Equipment."
+const sfTok = (key, lines) => (s, x, b, c) => [`${c && c.sfTemper ? 'Tempered ' : ''}Equipment.`, ...lines(s, x, b, c), ...sfTail(c)];
 const SF_KW = ['Equipment', 'Soulcraft (Soulbinder)', 'Fading'];
 c3Add({
   spirit_ward:   {name:'Spirit Ward', rarity:'common', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'block', block:5, ax:{c3:'sfeq'}, c3kw:SF_KW, c3txt:sfTok('spirit_ward', () => [])},
@@ -23,14 +24,14 @@ c3Add({
     c3txt:sfTok('spirit_armor', (s, x, b) => [`Gain ${SF_UP(x.sfAr, b('sfAr'))} Block at the start of each of the next 2 rounds.`])},
   spirit_weapon: {name:'Spirit Weapon', rarity:'common', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'skill', ax:{c3:'sfeq', sfWp:3, sfWl:2}, c3kw:[...SF_KW, 'Spirit Weapon'],
     c3txt:sfTok('spirit_weapon', (s, x, b) => [`Your next 2 Attacks deal ${SF_UP(x.sfWp, b('sfWp'))} additional damage.`])},
-  spirit_banner: {name:'Spirit Banner', rarity:'common', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'block', block:8, taunt:1, ax:{c3:'sfeq'}, c3kw:SF_KW, c3txt:sfTok('spirit_banner', () => [])},
+  spirit_banner: {name:'Spirit Banner', rarity:'uncommon', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'block', block:8, taunt:1, ax:{c3:'sfeq'}, c3kw:SF_KW, c3txt:sfTok('spirit_banner', () => [])},
   spirit_boots:  {name:'Spirit Boots', rarity:'common', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'skill', ax:{c3:'sfeq', sfBt:1}, c3kw:SF_KW,
     c3txt:sfTok('spirit_boots', () => ['Gain 1 Energy at the start of the next round.'])},
   spirit_helmet: {name:'Spirit Helmet', rarity:'common', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'skill', ax:{c3:'sfeq', sfHm:4}, c3kw:SF_KW,
     c3txt:sfTok('spirit_helmet', (s, x, b) => [`Reduce the next incoming attack's damage by ${SF_UP(x.sfHm, b('sfHm'))}.`])},
-  eternal_shield:{name:'Eternal Shield', rarity:'epic', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'block', block:8, ax:{c3:'sfeq'}, c3kw:['Equipment', 'Soulcraft (Soulbinder)', 'Durability'], c3txt:sfTok('eternal_shield', () => [])},
-  eternal_armor: {name:'Eternal Armor', rarity:'epic', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'block', block:4, thorns:1, ax:{c3:'sfeq'}, c3kw:['Equipment', 'Soulcraft (Soulbinder)', 'Durability'], c3txt:sfTok('eternal_armor', () => [])},
-  eternal_blade: {name:'Eternal Blade', rarity:'epic', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'skill', ax:{c3:'sfeq', sfWp:6, sfWl:1}, c3kw:['Equipment', 'Soulcraft (Soulbinder)', 'Durability', 'Spirit Weapon'],
+  eternal_shield:{name:'Eternal Shield', rarity:'legendary', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'block', block:8, ax:{c3:'sfeq'}, c3kw:['Equipment', 'Soulcraft (Soulbinder)', 'Durability'], c3txt:sfTok('eternal_shield', () => [])},
+  eternal_armor: {name:'Eternal Armor', rarity:'legendary', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'block', block:4, thorns:1, ax:{c3:'sfeq'}, c3kw:['Equipment', 'Soulcraft (Soulbinder)', 'Durability'], c3txt:sfTok('eternal_armor', () => [])},
+  eternal_blade: {name:'Eternal Blade', rarity:'legendary', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'skill', ax:{c3:'sfeq', sfWp:6, sfWl:1}, c3kw:['Equipment', 'Soulcraft (Soulbinder)', 'Durability', 'Spirit Weapon'],
     c3txt:sfTok('eternal_blade', (s, x, b) => [`Your next Attack deals ${SF_UP(x.sfWp, b('sfWp'))} additional damage.`])},
   /* Startdeck-Grundkarten (vorlaeufig, bis der Pool kommt) */
   sf_strike:     {name:'Anvil Strike', rarity:'common', basic:true, cost:1, type:'attack', dmg:6, up:{dmg:3}, upText:'9 damage'},
@@ -43,24 +44,27 @@ c3Add({
   soul_interception:{name:'Soul Interception', rarity:'rare', cost:2, type:'block', block:10, allyTarget:true, ax:{c3:'sfk', sfk:'intercept'}, up:{block:3}, upText:'13 Block',
     c3txt:() => ['Redirect the next single-target attack against the target hero to yourself.']},
   emergency_forge:{name:'Emergency Forge', rarity:'rare', cost:1, type:'skill', allyTarget:true, ax:{c3:'sfk', sfk:'emerg'}, up:{cost:-1}, upText:'Costs 0', c3kw:['Soulcraft (Soulbinder)', 'Equipment', 'Temper'],
-    c3txt:(s, x, b, c) => [`Forge a Spirit Ward for the target hero${c && isFoil(c) ? ' <b class="up">with 8 Block</b>' : ''}.`, cnd(cndOn('sfLow25'), 'If the target is below 25% HP: Temper the Spirit Ward.')]},
+    c3txt:(s, x, b, c) => [`Forge a Spirit Ward for the target hero.${c && isFoil(c) ? ' <b class="up">The Spirit Ward grants 8 Block.</b>' : ''}`, cnd(cndOn('sfLow25'), 'If the target is below 25% HP: Temper the Spirit Ward.')]},
   guardian_of_souls:{name:'Guardian of Souls', rarity:'legendary', cost:3, type:'buff', selfOnly:true, buff:{key:'sfGoS', n:8},
     buffText:'The first time another hero would take unblocked attack damage each round, redirect up to 8 of that damage to yourself.',
     buffTextUp:'The first time another hero would take unblocked attack damage each round, redirect up to <b class="up">10</b> of that damage to yourself.', up:{buffN:2}, upText:'10 damage'},
   master_smith:  {name:'Master Smith', rarity:'rare', cost:2, type:'skill', allyTarget:true, ax:{c3:'sfk', sfk:'smith'}, up:{cost:-1}, upText:'Costs 1', c3kw:['Soulcraft (Soulbinder)', 'Equipment', 'Temper'],
-    c3txt:(s, x, b, c) => [c && isFoil(c) ? 'Forge a Tempered Spirit Armor that grants <b class="up">6</b> Block per round before Temper.' : 'Forge a Tempered Spirit Armor for the target hero.']},
+    c3txt:(s, x, b, c) => ['Forge a Tempered Spirit Armor for the target hero.' + (c && isFoil(c) ? ' <b class="up">The Spirit Armor grants 6 Block per round before Temper.</b>' : '')]},
   full_equipment:{name:'Full Equipment', rarity:'epic', cost:3, type:'skill', allyTarget:true, ax:{c3:'sfk', sfk:'full'}, up:{cost:-1}, upText:'Costs 2', c3kw:['Soulcraft (Soulbinder)', 'Equipment', 'Temper'],
-    c3txt:(s, x, b, c) => [`Forge a${c && isFoil(c) ? ' <b class="up">Tempered</b>' : ''} Spirit Armor, Spirit Weapon and Spirit Ward for the target hero.`]},
+    c3txt:(s, x, b, c) => ['Forge a Spirit Armor, Spirit Weapon and Spirit Ward for the target hero.' + (c && isFoil(c) ? ' <b class="up">All three are Tempered.</b>' : '')]},
   personal_commission:{name:'Personal Commission', rarity:'rare', cost:2, type:'skill', allyTarget:true, ax:{c3:'sfk', sfk:'commission'}, up:{cost:-1}, upText:'Costs 1', c3kw:['Soulcraft (Soulbinder)', 'Equipment', 'Temper'],
-    c3txt:(s, x, b, c) => [`Forge the target hero's Tailored Gift and a ${c && isFoil(c) ? '<b class="up">Tempered</b> ' : ''}Spirit Ward.`]},
-  legendary_forge:{name:'Legendary Forge', rarity:'legendary', cost:3, type:'buff', selfOnly:true, buff:{key:'sfLegend', n:1}, buffText:'Each round, Temper the first 1 Equipment you forge.', up:{cost:-1}, upText:'Costs 2', c3kw:['Equipment', 'Temper']},
+    c3txt:(s, x, b, c) => ["Forge the target hero's Tailored Gift and a Spirit Ward." + (c && isFoil(c) ? ' <b class="up">Temper the Spirit Ward.</b>' : '')]},
+  legendary_forge:{name:'Legendary Forge', rarity:'legendary', cost:3, type:'buff', selfOnly:true, buff:{key:'sfLegend', n:1}, buffText:'The first 1 Equipment you forge each round are automatically Tempered.', up:{cost:-1}, upText:'Costs 2', c3kw:['Equipment', 'Temper']},
   recycling_forge:{name:'Recycling Forge', rarity:'epic', cost:2, type:'buff', selfOnly:true, buff:{key:'sfRecycle', n:1}, buffText:'At round end, Salvage up to 1 unused Equipment. Forge a Spirit Ward per item at the start of the next round.', up:{cost:-1}, upText:'Costs 1', c3kw:['Equipment', 'Salvage', 'Soulcraft (Soulbinder)']},
   enduring_forge:{name:'Enduring Forge', rarity:'legendary', cost:3, type:'skill', allyTarget:true, exhaust:true, ax:{c3:'sfk', sfk:'enduring'}, up:{cost:-1}, upText:'Costs 2', c3kw:['Soulcraft (Soulbinder)', 'Equipment', 'Durability'],
-    c3txt:(s, x, b, c) => [`Choose and forge an Eternal Equipment for the target hero${c && isFoil(c) ? ' with <b class="up">Durability 4</b>' : ''}.`]},
+    c3txt:(s, x, b, c) => [`Choose and forge an Eternal Equipment${c && isFoil(c) ? ' with <b class="up">Durability 4</b>' : ''} for the target hero.`]},
 }, 'soulbinder', 'soulforger');
 for(const k of SF_TOK) CARDS[k].spec = 'soulforger';
-// Foil der Schmiedekarten: kein Standard-Foil (Kosten/Karte ziehen), sondern Temper bzw. staerkere Ausruestung (Text oben)
-{ const _af = applyFoil; applyFoil = function(s, d){ if(s.ax && s.ax.c3 === 'sfk') return; return _af.apply(this, arguments); }; }
+// Foil der Schmiedekarten: Werte laut Entwurf (Standard-Steigerung der Zahlen), aber nie -1 Kosten / +1 Karte; Textvarianten (Temper, 8 Block, Durability 4) stehen in c3txt/sfk
+{ const _af = applyFoil; applyFoil = function(s, d){ if(!(d && d.sfKey)) return _af.apply(this, arguments);
+    const c0 = s.cost, dr = s.draw, r = _af.apply(this, arguments); s.cost = c0; s.draw = dr; delete s.foilCost; delete s.foilDraw; return r; }; }
+for(const k of [...SF_KEYC, ...SF_TOK]) if(CARDS[k]) CARDS[k].sfKey = true;
+for(const k of ['legendary_forge', 'recycling_forge', 'guardian_of_souls']) delete CARDS[k].selfOnly;
 
 /* ---------- Temper / Foil der erzeugten Karteninstanz, Haltbarkeit ---------- */
 { const _st = stats; stats = function(c){
@@ -83,11 +87,15 @@ for(const k of SF_TOK) CARDS[k].spec = 'soulforger';
       if(c && c.sf){ el.classList.add('sfeq'); el.dataset.sf = c.sfTemper ? 'Tempered Equipment' : 'Equipment';
         if(c.durMax){ const b = document.createElement('div'); b.className = 'sfdur'; b.innerHTML = `${SVG.sfDurIcon}<b>${c.dur}</b>`; el.appendChild(b); } } } catch(e){}
     return el; }; }
-{ const s = document.createElement('style'); s.textContent = `.card.sfeq.crafted::before{content:attr(data-sf);color:#e4d0ff;border-color:#b47cff;background:#1e1038}.card .sfdur{position:absolute;left:5px;bottom:34px;z-index:4;display:flex;align-items:center;gap:1px;background:#2a2008;border:1px solid #ffcf4a;border-radius:8px;padding:0 4px 0 1px;font:800 11px Inter,sans-serif;color:#ffe08a;pointer-events:none}.card .sfdur svg{width:15px;height:15px}`; document.head.appendChild(s); }
+{ const s = document.createElement('style'); s.textContent = `.card.sfeq.crafted::before{content:attr(data-sf);color:#e4d0ff;border-color:#b47cff;background:#1e1038}.card .sfdur{position:absolute;right:11px;top:34%;z-index:4;display:flex;align-items:center;gap:1px;background:#2a2008;border:1px solid #ffcf4a;border-radius:8px;padding:0 4px 0 1px;font:800 11px Inter,sans-serif;color:#ffe08a;pointer-events:none}.card .sfdur svg{width:15px;height:15px}`; document.head.appendChild(s); }
 // Textzeile Fading direkt vor Vanish (Vanish bleibt letzte Zeile); haltbare Gegenstaende verfallen nicht
 { const _cd = cardDesc; cardDesc = function(c){ let o = _cd.apply(this, arguments);
     try { if(c && c.sf && !c.durMax) o = o.replace(/<b class="vanishkw">(?:(?!<\/b>)[\s\S])*Vanish(?:(?!<\/b>)[\s\S])*<\/b>/, m => '<b class="vanishkw"><span class="kwy">Fading</span></b><br>' + m);
-      if(c && c.key === 'soul_interception') o = o.replace('>Any hero<', '>Other hero<'); } catch(e){} return o; }; }
+      if(c && c.key === 'legendary_forge') o = o.replace(/The first 1 (<span class="kwy">Equipment<\/span>) you forge each round are/, 'The first $1 you forge each round is');
+      // Entwurf: "Equipment." steht in der ersten Zeile, vor dem Block-Wert
+      if(c && SF_TOK.includes(c.key)){ const re = /(<span class="kwy">Tempered<\/span> )?<span class="kwy">Equipment<\/span>\./, m = o.match(re);
+        if(m && o.indexOf(m[0]) > 0){ o = m[0] + ' ' + o.replace(/(<br>)?(<span class="kwy">Tempered<\/span> )?<span class="kwy">Equipment<\/span>\./, ''); } }
+      if(c && c.key === 'soul_interception') o = o.replace('>Any hero<', '>Any ally<'); } catch(e){} return o; }; }
 { const _co = cndOn; cndOn = function(key, n){ if(key === 'sfLow25'){ const x = CND_CTX; return !!(x && x.live && living().some(u => u.hp < u.maxHp * .25)); } return _co.apply(this, arguments); }; }
 
 /* ---------- Schmieden, Zielort, Warteschlange ---------- */
