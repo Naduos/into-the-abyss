@@ -29,6 +29,7 @@ const cdAI = e => { const c = Math.max(0, S.round || 0) % 4;
     {block:16, elx:'duck', name:'Mind your Heads!'}, {atk:'aoe', dmg:10, elx:'aboard', name:'All Aboard!'}][c]; };
 SVG.b_conductor = EBA_ART.conductor();
 BE.conductor = {id:'conductor', key:'b_conductor', name:'The Conductor', hp:90, passive:{}, desc:CDD, ai:cdAI, elk:'conductor', flyer:false};
+window.citCdAI = cdAI;   // Koop (06.12.): BE ist keine Schnappschuss-Tabelle, als window-Funktion registriert (sonst fehlt e.ai nach Resync/Rejoin/Laden)
 { const _me = makeEnemy;
   makeEnemy = function(t){ const e = _me.apply(this, arguments);
     if(t && t.elk === 'conductor'){ e.elk = 'conductor'; const ev = EV(e); ev.tt = 3; ev.bridge = false; e.status.timetable = 3; }

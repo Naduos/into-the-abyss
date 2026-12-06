@@ -61,13 +61,18 @@ const bodyAI = e => { const ev = EV(e), b = e, i = Math.max(0, rollRound() - (ev
   if(e.phase === 1 && P.some(k => missing(e, k))) return {atk:'normal', dmg:8, elx:'jet', name:'Steam Jet'};
   if(e.phase === 2 && i % 3 === 2) return {atk:'aoe', dmg:6, elx:'pulse', name:'Dome Pulse'};
   return {name:'Directing', elx:'direct'}; };
-const tmpl = (k) => ({key:'b_arm' + k, name:ARMN[k], hp:ARMHP[k], passive:{}, ai:armAI(k), elk:'arm' + k, desc:'An arm of the Clockwork King. Destroy it, and he rebuilds it as a stronger Mk II.', flyer:false});
+/* Koop (06.12.): Schnappschuss (Resync, Rejoin, Laden) speichert Gegner-KI nur als Verweis auf registrierte Funktionen (C3_SNAP_TABLES).
+   armAI(k) und die Core-KI sind Closures: ohne Eintrag in BIOME_BOSSES fehlten sie nach dem Uebernehmen (e.ai null, Gast-Desync jede Runde). */
+const ARM_AI = {}; for(const k of ARMK) ARM_AI[k] = armAI(k);
+const CORE_AI = () => ({name:'Reactor', elx:'idle'});
+const tmpl = (k) => ({key:'b_arm' + k, name:ARMN[k], hp:ARMHP[k], passive:{}, ai:ARM_AI[k], elk:'arm' + k, desc:'An arm of the Clockwork King. Destroy it, and he rebuilds it as a stronger Mk II.', flyer:false});
 const BOSS_T = {id:'gearheart', key:'b_gearheart', name:'Archimedes Gearheart', hp:150, boss:true, phased:true, passive:{}, ai:bodyAI, elk:'gearheart', desc:BDESC, flyer:false};
-const CORE_T = {key:'b_gearcore', name:'Reactor Core', hp:60, passive:{}, ai:() => ({name:'Reactor', elx:'idle'}), elk:'gearcore', desc:'The exposed reactor. Immune to damage, only Ice can cool it.', flyer:false};
+const CORE_T = {key:'b_gearcore', name:'Reactor Core', hp:60, passive:{}, ai:CORE_AI, elk:'gearcore', desc:'The exposed reactor. Immune to damage, only Ice can cool it.', flyer:false};
 SVG.b_gearheart = EBA_ART.gearheart({phase:1}); SVG.b_gearcore = EBA_ART.reactorcore();
 for(const k of ARMK) SVG['b_arm' + k] = EBA_ART.gearArm({kind:k});
 const FULL = Object.assign({}, BOSS_T, {name:'Archimedes Gearheart, the Clockwork King'});
 BIOME_BOSSES.gearheart = {id:'gearheart', key:'b_gearheart', name:'Archimedes Gearheart, the Clockwork King', hp:150, boss:true, phased:true, desc:BDESC, ai:bodyAI};
+BIOME_BOSSES.gearheart.partAI = Object.assign({core:CORE_AI}, ARM_AI);   // registriert fuer c3SnapEnc/Dec (siehe oben)
 BIOME_BOSS_T.gearheart = Object.assign({}, BOSS_T, {name:'Archimedes Gearheart, the Clockwork King', nick:'Archimedes Gearheart'});
 BOSS_PHASES.b_gearheart = {
   2:{name:'The Upgrade', desc:'The surviving arms are welded to the throne and Overclocked. A Shield Dome, powered by the arms, protects Archimedes.', enter:async e => p2(e)},
