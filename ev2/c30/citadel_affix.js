@@ -41,7 +41,7 @@ const rustOn = () => S.affix === 'rust' && !PREVIEW;
     return r; }; }
 { const _gb = gainBlock;
   gainBlock = function(u, amount, fromCard){
-    try { if(S.affix === 'rust' && amount > 0 && u && u.status && u.status.rust){
+    try { if(amount > 0 && u && u.status && u.status.rust){
         if(u._rustR !== S.round){ u._rustR = S.round; u._rustEaten = 0; }
         const left = Math.max(0, u.status.rust - (u._rustEaten || 0)), eat = Math.min(amount, left);
         if(eat > 0){
@@ -53,7 +53,7 @@ const rustOn = () => S.affix === 'rust' && !PREVIEW;
 { const _lh = loseHP;
   loseHP = function(t, amount, cls){
     const r = _lh.apply(this, arguments);
-    try { if(cls === 'burn-f' && t && t.status && t.status.rust && S.affix === 'rust'){ t.status.rust -= citAfx().rustBurn; if(t.status.rust <= 0) delete t.status.rust; if(!PREVIEW) updateUnit(t); } } catch(e){}
+    try { if(cls === 'burn-f' && t && t.status && t.status.rust){ t.status.rust -= citAfx().rustBurn; if(t.status.rust <= 0) delete t.status.rust; if(!PREVIEW) updateUnit(t); } } catch(e){}
     return r; }; }
 
 /* ---------- Wind-Up Key ---------- */
