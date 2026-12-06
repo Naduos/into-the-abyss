@@ -64,7 +64,7 @@ function dsClick(tile){
   const ctx = HSEL.ctx; if(!ctx) return; const k = tile.dataset.ds, ov = dsOwnerView(ctx); if(!ov.mine) return;
   const cur = C3DS.mine.slice(), i = cur.indexOf(k);
   if(i >= 0) cur.splice(i, 1);
-  else if(cur.length >= 2){ C3DS.hint = 'Already 2 chosen – deselect one first.'; return drawHeroSelect(); }
+  else if(cur.length >= 2){ return; }
   else { cur.push(k); C3DS.flash = DS_PKG[k].slice(); }
   if(i >= 0) C3DS.flash = [];
   C3DS.hint = ''; C3DS.mine = dsNorm(cur);
