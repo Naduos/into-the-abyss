@@ -87,3 +87,8 @@ Stand 06.12. Klasse **mage**, Subklasse **Druid** (`spec:'druid'`). Vorschau mit
 5. Raven's Council kostet 2 statt 3 (die anderen 3) – ok? Ursine Bulwark mit 3 Energie im Koop sehr stark – Block auf 20 senken?
 6. Soll der Dialog nur die Karte des aktuellen Spirits erlauben, oder alle 5 (Entwurf: **alle 5** wählbar, wie gewünscht; falsche Karte wartet auf den Spirit-Wechsel)?
 7. Sollen Spirit-Wechsel-Karten (Call of the …) im Dialog-Kontext erwähnt werden? Vorschlag: nein, Text bleibt kurz.
+
+## Nutzer-Änderungen 06.12. 18:09
+- Raven's Council: kostet 3 Energie (statt 2).
+- Queen of Venom: "Apply 15 Poison. Apply 9 Poison to ALL other enemies." (Upgrade/Foil im Verhältnis neu ableiten.)
+- Pack Frenzy: Upgrade gibt +1 Treffer (7×5) statt +2 Schaden.
