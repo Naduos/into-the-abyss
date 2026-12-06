@@ -160,26 +160,30 @@ EA2.fist = (at, rot, col, s = 1, claw) => `<g transform="translate(${EA2.n(at[0]
   `${EA2.P('M-5.4 -4 Q0 -5.6 5.4 -4 Q7 0 5.4 4 Q0 5.6 -5.4 4 Q-7 0 -5.4 -4Z', col, 1.5)}${EA2.line('M-4.8 -1.3 H4.8 M-4.8 1.5 H4.8', EA2.OL, .9, .6)}` +
   (claw ? `${EA2.P('M-6.4 -2.6 L-9.6 -1.4 L-6.4 -.2Z M-6.4 .8 L-9.6 2 L-6.4 3.2Z', '#ece2cc', .8)}` : '') + `</g>`;
 
+/* 06.12. (enemyfx.js): Arm/Waffe als eigene Gruppe mit Drehpunkt p (Figur-Koordinaten) – .ewf vorn, .ewb hinten, .edp Todes-Teil.
+   Ohne Transform sieht die Figur unverändert aus; die Angriffs-Animation bewegt nur diese Gruppen. */
+EA2.grp = (cls, s, p) => p ? `<g class="${cls}" style="transform-origin:${EA2.n(p[0])}px ${EA2.n(p[1])}px">${s}</g>` : `<g class="${cls}">${s}</g>`;
 /* Gegnerbild aus art-Daten (gleiche Daten wie enemyArt) */
 function enemyArt2(art){
   const base = EPAL[art.pal] || EPAL.oak, body = EA2_BODY[art.body], WP = k => EA2_WPN[k] || WPN[k];
   const Pl = {...base, id:'ea2' + (art.pal || 'oak') + '_' + art.body, two:EA2_GRIP[art.weapon] && !art.off ? art.weapon : ''};
   const B = body ? body(Pl) : BODY[art.body](base), sc = art.scale || 1;
   const w = art.weapon, o = art.off;
-  const place = (k, at, rot, flip) => `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot})${flip ? ' scale(-1 1)' : ''}">${WP(k)(art.orb || art.glow)}</g>`;
+  const place = (k, at, rot, flip, c = 'eww') => `<g class="${c}" transform="translate(${at[0]} ${at[1]}) rotate(${rot})${flip ? ' scale(-1 1)' : ''}">${WP(k)(art.orb || art.glow)}</g>`;
+  const GF = s => EA2.grp('ewf', s, B.pf || B.f), GB = s => EA2.grp('ewb', s, B.pb || B.b);
   let back = '', front = '';
   if(!B.noHands){
     if(w && B.two && Pl.two === w){                                     // Zweihandwaffe: beide Fäuste gleich über dem Griff
       const T2 = B.two, g = EA2.grip2(w, T2.at, T2.rot, T2.s || 1), fr = T2.rot + EA2_GRIP[w].ax, fs = T2.fs || 1;
-      front += `<g transform="translate(${T2.at[0]} ${T2.at[1]}) rotate(${T2.rot}) scale(${T2.s || 1})">${WP(w)(art.orb || art.glow)}</g>` +
-        EA2.fist(g.b, fr, T2.skinB || B.skin || T2.skin, fs, T2.claw) + EA2.fist(g.f, fr, T2.skin || B.skin, fs, T2.claw); }
+      front += EA2.grp('ewf', `<g class="eww" transform="translate(${T2.at[0]} ${T2.at[1]}) rotate(${T2.rot}) scale(${T2.s || 1})">${WP(w)(art.orb || art.glow)}</g>` +
+        EA2.fist(g.b, fr, T2.skinB || B.skin || T2.skin, fs, T2.claw) + EA2.fist(g.f, fr, T2.skin || B.skin, fs, T2.claw), B.pf || T2.at); }
     else if(w && TWIN[w]){                                                  // rechte Waffe = gespiegelte linke; beide vor dem Körper,
       const fist = (at, rot, flip) => B.skin ? `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot})${flip ? ' scale(-1 1)' : ''}">` +   // Finger umgreifen den Stiel sichtbar
         `${EA2.P('M-5 -3.6 Q0 -5 5 -3.6 Q6.4 0 5 3.6 Q0 5 -5 3.6 Q-6.4 0 -5 -3.6Z', B.skin, 1.4)}${EA2.line('M-4.4 -1.2 H4.4 M-4.4 1.4 H4.4', EA2.OL, .9, .6)}</g>` : '';
-      front += place(w, B.b, 24, true) + place(w, B.f, -24) + fist(B.b, 24, true) + fist(B.f, -24); }
-    else if(w && o){ back += place(w, B.b, 18); front += place(o, [B.f[0] + 4, B.f[1] - 4], 0); }
-    else if(w){ front += place(w, B.f, w === 'bow' || w === 'crossbow' ? 0 : -18); }
-    else if(o){ front += place(o, [B.f[0] + 4, B.f[1] - 4], 0); }
+      front += GB(place(w, B.b, 24, true, 'ewwb') + fist(B.b, 24, true)) + GF(place(w, B.f, -24) + fist(B.f, -24)); }
+    else if(w && o){ back += GB(place(w, B.b, 18)); front += GF(place(o, [B.f[0] + 4, B.f[1] - 4], 0, false, 'ewo')); }
+    else if(w){ front += GF(place(w, B.f, w === 'bow' || w === 'crossbow' ? 0 : -18)); }
+    else if(o){ front += GF(place(o, [B.f[0] + 4, B.f[1] - 4], 0, false, 'ewo')); }
   }
   const crown = art.crown ? `<g transform="translate(${B.h[0]} ${B.h[1]})">${EA2.P('M-14 4 L-16 -12 L-7 -4 L0 -16 L7 -4 L16 -12 L14 4Z', '#ffcf3a', 1.5)}${EA2.C(0, -2, 2.6, '#d8304a', 1)}</g>` : '';
   const W = Math.round(124 * sc), H = Math.round(150 * sc);
