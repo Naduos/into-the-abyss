@@ -33,6 +33,7 @@ _files += ['sf_gold_art.js', 'sf_gold.js']   # 07.12.: Street Fighter at Night, 
 _files += ['noscroll.js']   # 06.12.: keine Scrollbalken, kein horizontales Scrollen
 _files += ['aimfx.js']   # 06.12.: Ziel-Hervorhebung beim Zielen (alle Gegner/Helden, lokal); Grimhorn-Sonderlogik ersetzt
 _files += ['popidol_sup_art.js', 'popidol_sup.js']   # 07.12.: Pop Idol Support-Karten + Timed Spotlight (sgSpotT)
+_files += ['wolfcards.js']   # 07.12.: Druid Wolf-Angriffe (Snapping Jaws, Wild Leap, Howling Rush, Bloodmoon Fangs)
 _files += ['floatfx2.js']   # 06.12.: Schwebetexte Teil 2: 139 Muster -> Animation statt Text (Mapping FX2_MAP), muss die aeusserste floatText-Huelle bleiben
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
