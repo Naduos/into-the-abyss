@@ -1,5 +1,8 @@
 # Soulforger-Rework – Kartenpool (Entwurf, nicht eingebaut)
 
+> **ÄNDERUNG 07.12. (Nutzer):** Die Energie-Rückerstattung des Passivs entfällt komplett. Balance-Annahmen, die darauf beruhen, sind überholt und müssen neu geprüft werden: Emergency Forge U (0 Kosten), Reforge/Reclamation (0/1 Kosten, Salvage-Tausch), Swift Boots, Zeilen „Rückerstattung insgesamt“ und „mit Rückerstattung bis 7 E“ weiter unten, Heart of the Forge (Draw/Block beim ersten Ausspielen bleibt unberührt, nur Passiv betroffen).
+
+
 Grundlage: `tools/soulforger_rework.md` (Konzept des Nutzers, verbindlich). Klasse **Soulbinder**, Subklasse **Soulforger** (Rollen tank, support). Builds: **Soul Guardian** (G) und **Spirit Smith** (S).
 Stand 06.12.2026. Alle Karten wurden mit dem echten `makeCard` gerendert (Laufzeit per `c3Add`, nichts eingebaut).
 
@@ -32,7 +35,7 @@ Die defensive Rolle bildet den Kern: die große Mehrheit der Karten gibt Block, 
 - **Tokens:** Zeile 1 „Equipment.“ (bzw. „Tempered Equipment.“) mit dem Effekt in einer Zeile, darunter „Fading Vanish“ in einer Zeile (sonst läuft die Banner-Karte über). Haltbare Items: „Durability N.“ statt Fading/Vanish. Tokens ohne Gem-Slots. Tempered-Zustand zusätzlich als goldenes Hammer-Abzeichen auf der Karte.
 - **Redirect** (Soul Interception, Soul Sanctum, Guardian of Souls) ist eine neue Mechanik ohne eigenes Keyword (bewusst Klartext). Bei Bedarf Statussymbol am Ziel (Regel 11) – z. B. „Intercepted“ mit Seelenschild.
 - **Salvage-Auswahl** deterministisch: älteste eigene, ungespielte Equipment-Instanz der Zielhand (Reclamation: Team-Hände, älteste zuerst). Karten mit Salvage sind ohne passendes Equipment nicht spielbar (`c30BlockReason`: „Needs Equipment“).
-- **Rückerstattung (Passiv):** zählt nur frisch geschmiedete Instanzen. Reforge/Reclamation-Ergebnis zählt als neu geschmiedet (Original wurde nie gespielt), Phoenix-Forge-Rückgaben nicht.
+- **Rückerstattung (Passiv): ENTFÄLLT** (Nutzer 07.12.). Hinweise zu Reforge/Reclamation/Emergency-Forge-Balance (Rückerstattung) sind damit hinfällig.
 - **Titan's Vow** hebt für diesen Helden die Front-Slot-Bedingung von Taunt auf (Taunt-Tooltip: „Only works in the front slot“).
 - Statussymbole nötig für: Hot-Iron-Flag (nächstes Equipment Tempered), Iron Retort, Shattered Guard, Final Strike, Bulwark Pact, Titan's Vow, Heart of the Forge, Legendary Forge, Recycling Forge, Guardian of Souls, Soul Bastion (verzögerter Block), Unbroken Vigil (HP-Untergrenze), Spirit Armor/Weapon/Boots/Helmet (laufende Effekte am Empfänger). Größe mit `tests/stfit_measure.py` prüfen.
 - Bilder: `ARTS` aus `/tmp/sfr/arts.py` als `CARD_ART` + `SVG['card_'+key]`, `ART_V2[key]` löschen (wie Druiden-Vorlage). Gradient-IDs sind pro Karte eindeutig.
@@ -40,7 +43,6 @@ Die defensive Rolle bildet den Kern: die große Mehrheit der Karten gibt Block, 
 ## Passiv – Soulforge (Text aus dem Konzept)
 
 > At the start of each round, forge a Spirit Ward for the hero facing the highest incoming damage.
-> Whenever a hero plays a card you forged for the first time, gain 1 Energy. Max 2 per round.
 
 `SPEC_PASSIVE_ICON`: kleiner Amboss mit violetter Seelenflamme (Motiv wie `sf_wardforge`, ohne Schild). Ersetzt Kinship.
 

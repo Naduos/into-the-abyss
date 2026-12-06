@@ -36,6 +36,7 @@ function botStep(specIdx){
         if(BOTSTATE.stuck[c.id]) continue;
         let target = null, opt, target2, pickArr;
         if(needsTarget(s)){ const al = alive(); if(!al.length) continue; let best = al[0]; for(const e of al) if(e.hp < best.hp) best = e; if(typeof malActive === 'function'){ const mb = al.find(x => x.key === 'boss'); if(mb && malActive(mb).includes('fealty')) best = mb; } if(window.BOT_FOCUS){ const f = al.find(x => x.elk === window.BOT_FOCUS); if(f) best = f; } target = best.id; }   // Malgrath: bei Decree of Fealty nur den Koenig angreifen
+        if(c.key === 'enduring_forge') opt = ['eternal_shield', 'eternal_armor', 'eternal_blade'][(c.id + S.round) % 3];   // Soulforger: Ausruestung waehlen (sonst Standard Eternal Shield)
         if(typeof sgBothCard === 'function' && CARDS[c.key].char === 'singer'){        // Singer: Ziele für Helden-/Choose-Karten, Melodie-Wahl
           const x = s.ax || {}, L = living(), low = L.slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0], strong = L.filter(u => u !== h).sort((a, b) => b.maxHp - a.maxHp)[0] || h;
           if(s.style === 'melody'){ const act = h.sgMel || []; opt = (L.some(u => u.hp < u.maxHp * .6) && !act.includes('lament')) ? 'lament' : !act.includes('drive') ? 'drive' : SG_MELS.find(m => !act.includes(m)); if(heroTargetable(d)) target = strong.id; }

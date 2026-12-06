@@ -10,8 +10,8 @@ CONF = [
     {'knight':'barbarian', 'mage':'druid', 'brawler':'drunkmaster', 'eldritch':'tidecaller'},
     {'knight':'templar', 'mage':'elemental', 'assassin':'thief', 'singer':'melody'},
     {'knight':'gladiator', 'mage':'celestial', 'assassin':'assassin', 'singer':'dissrapper'},
-    {'brawler':'knockout', 'soulbinder':'chainweaver', 'eldritch':'acolyte', 'singer':'popidol'},
-    {'brawler':'nightfighter', 'soulbinder':'runebinder', 'eldritch':'dreamweaver', 'assassin':'deathbringer'},
+    {'brawler':'knockout', 'soulbinder':'soulforger', 'eldritch':'acolyte', 'singer':'popidol'},
+    {'brawler':'nightfighter', 'soulbinder':'soulforger', 'eldritch':'dreamweaver', 'assassin':'deathbringer'},
     {'soulbinder':'soulforger', 'ranger':'deadeye', 'knight':'barbarian', 'singer':'melody'},
 ]
 HOOK = r"""window.__dbgState=1; OPT.speed=3;

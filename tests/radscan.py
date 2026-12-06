@@ -1,5 +1,5 @@
 import asyncio, sys, json
-DEFSPEC = {'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye','brawler':'knockout','soulbinder':'chainweaver','eldritch':'acolyte','singer':'melody'}   # echte Subklassen, nie Grundmodell
+DEFSPEC = {'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye','brawler':'knockout','soulbinder':'soulforger','eldritch':'acolyte','singer':'melody'}   # echte Subklassen, nie Grundmodell
 sys.path.insert(0,'/tmp'); import r40
 from playwright.async_api import async_playwright
 JS_LIST = """(()=>{ const out=[]; for(const k in CARDS){ const d=CARDS[k]; if(d.token||d.curse||d.dmg||d.dmgMin||d.blockStrike||(d.ax&&(d.ax.cata||d.ax.efuse))) continue;

@@ -1,7 +1,7 @@
 /* === Soulforger-Rework Teil 1 (07.12.): Passiv Soulforge, Equipment, Temper, Salvage, Durability, 10 Schluesselkarten (tools/soulforger_rework.md) ===
    Zustand liegt nur in S/Heldenobjekten (Koop deterministisch, Save = Aktionslog, Vorschau klont S):
    h.sfPk {arm,wep,helm,boots} Pakete, h.sfQ Warteschlange (Hand voll), h.sfDurW haltbarer Gegenstand wartet auf Rueckkehr, h.sfLeft ungenutzte Ausruestung der Runde,
-   h.sfRedir Umleitung (Soul Interception), h.sfRecN Wards aus Recycling. Karteninstanz: c.sf (Equipment), c.sfTemper, c.sfFoil, c.durMax/c.dur, c.sfCnt (Energie gezaehlt),
+   h.sfRedir Umleitung (Soul Interception), h.sfRecN Wards aus Recycling. Karteninstanz: c.sf (Equipment), c.sfTemper, c.sfFoil, c.durMax/c.dur,
    c.sfPass/c.sfRec (automatische/recycelte Wards), c.sfMan (manuell geschmiedet, recycelbar). */
 const SF_DUR = ['eternal_shield', 'eternal_armor', 'eternal_blade'];
 const SF_TOK = ['spirit_ward', 'spirit_armor', 'spirit_weapon', 'spirit_banner', 'spirit_boots', 'spirit_helmet', ...SF_DUR];
@@ -154,12 +154,8 @@ function sfRoundStart(){
   H.forEach(sfFlush);
 }
 { const _ad = m2AfterDraw; m2AfterDraw = function(){ const r = _ad.apply(this, arguments); try { sfRoundStart(); } catch(e){ console.error(e); } return r; }; }
-// Passiv-Energie: erstes Ausspielen einer geschmiedeten Karteninstanz, max. 2 pro Runde
-kinship = function(c){
-  if(!c || !c.by || c.sfCnt) return; c.sfCnt = 1;
-  const f = S.heroes[c.by]; if(!f || f.dead || f.spec !== 'soulforger' || (f.kinshipGot || 0) >= 2) return;
-  f.kinshipGot = (f.kinshipGot || 0) + 1; c3Energy(f, 1);
-};
+// Soulforge-Passiv hat keine Energie-Rueckgabe mehr (Nutzer 07.12.): Kinship der alten Soulbinder-Fassung neutralisieren
+kinship = function(c){};
 // Hand-Limit auch fuer Tailored Gifts
 { const _cc = craftCards; craftCards = function(h, craft, target){ const r = _cc.apply(this, arguments);
     try { for(const u of heroList()){ while(u.hand.length > MAX_HAND){ const x = u.hand.pop(); (u.sfQ = u.sfQ || []).push(x); sfSync(u); } } } catch(e){} return r; }; }
@@ -278,7 +274,7 @@ GLOSS_STATUS.push(
   ['sfTemperIcon', 'Temper', 'Increase the eligible base values of Equipment by 50%, rounded up. Equipment can only be Tempered once. Costs, Energy, duration, Taunt, repeats and Durability are not changed.'],
   ['sfSalvIcon', 'Salvage', 'Destroy unused Equipment without playing it.'],
   ['sfDurIcon', 'Durability', 'Lose 1 Durability when played. Return to hand next round if Durability remains. Break at 0. Each hero can hold only 1 durable item.'],
-  ['sfForgeIcon', 'Soulforge', 'Soulforger passive: at the start of each round, forge a Spirit Ward for the hero facing the highest incoming damage. Whenever a hero plays a card you forged for the first time, gain 1 Energy (max 2 per round).'],
+  ['sfForgeIcon', 'Soulforge', 'Soulforger passive: at the start of each round, forge a Spirit Ward for the hero facing the highest incoming damage.'],
   ['sfArmorIcon', 'Spirit Armor', 'Gain this much Block at the start of each of your next rounds. Several Spirit Armors add their Block.'],
   ['sfWepIcon', 'Spirit Weapon', 'Your next Attacks deal this much additional damage (first hit). Each forged weapon lasts for a number of Attacks; several weapons add their damage to the same Attack.'],
   ['sfBootsIcon', 'Spirit Boots', 'Gain this much Energy at the start of the next round.'],
@@ -309,7 +305,7 @@ Object.assign(STATUS_LABEL, {sfArmor:'Spirit Armor', sfWep:'Spirit Weapon', sfBo
 { const sp = SPECS.soulbinder.find(x => x.id === 'soulforger');
   sp.desc = 'Forges Equipment for the whole team: Spirit Wards, Armor, Weapons and more. Protects the hero in danger and can take hits for the team.';
   sp.tag = 'Soulcraft'; sp.passiveName = 'Soulforge';
-  sp.passive = 'At the start of each round, forge a Spirit Ward for the hero facing the highest incoming damage.<br>Whenever a hero plays a card you forged for the first time, gain 1 Energy. Max 2 per round.';
+  sp.passive = 'At the start of each round, forge a Spirit Ward for the hero facing the highest incoming damage.';
   sp.starter = ['sf_strike', 'sf_strike', 'sf_strike', 'sf_strike', 'sf_guard', 'sf_guard', 'sf_guard', 'sf_forgeward', 'sf_forgeward', 'raise_banner'];
   for(const id of ['chainweaver', 'runebinder']){ const x = SPECS.soulbinder.find(y => y.id === id); x.locked = 'Rework in progress'; x.starter = []; x.desc = 'Rework in progress. This subclass is not available yet.'; x.passiveName = 'Rework in progress'; x.passive = 'Coming back with a new card pool.'; } }
 SPEC_PASSIVE_ICON.soulforger = 'sfForgeIcon';

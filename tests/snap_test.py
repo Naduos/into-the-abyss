@@ -16,9 +16,9 @@ STEP = SRC.split('STEP = """')[1].split('"""')[0]
 # Bot zusaetzlich: Shop/Lager/Events laenger offen lassen, damit dort Schnappschuesse entstehen
 PARTIES = [
   ({'knight':'templar','mage':'elemental','mage2':'celestial','singer':'popidol'}, 21),
-  ({'assassin':'thief','ranger':'stormweaver','brawler':'drunkmaster','soulbinder':'runebinder'}, 22),
+  ({'assassin':'thief','ranger':'stormweaver','brawler':'drunkmaster','soulbinder':'soulforger'}, 22),
   ({'eldritch':'acolyte','ranger':'rift','assassin':'deathbringer','knight':'barbarian'}, 23),
-  ({'eldritch':'dreamweaver','soulbinder':'chainweaver','mage':'druid','singer':'melody'}, 24),
+  ({'eldritch':'dreamweaver','soulbinder':'soulforger','mage':'druid','singer':'melody'}, 24),
   ({'eldritch':'tidecaller','soulbinder':'soulforger','ranger':'deadeye','brawler':'nightfighter'}, 25),
   ({'knight':'gladiator','assassin':'assassin','singer':'dissrapper','brawler':'knockout'}, 26),
 ]

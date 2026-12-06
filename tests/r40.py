@@ -1,7 +1,7 @@
 import asyncio, json, sys
 from playwright.async_api import async_playwright
 STEP = open('/tmp/latejoin.py').read().split('STEP = """')[1].split('"""')[0]
-DEFSPEC = {'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye','brawler':'knockout','soulbinder':'chainweaver','eldritch':'acolyte','singer':'melody'}   # echte Subklassen, nie Grundmodell
+DEFSPEC = {'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye','brawler':'knockout','soulbinder':'soulforger','eldritch':'acolyte','singer':'melody'}   # echte Subklassen, nie Grundmodell
 async def boot(p, party=['knight','mage','assassin','ranger'], seed=21, specs=None):
     specs = {c:(specs or {}).get(c, DEFSPEC[c]) for c in party if c in DEFSPEC}
     b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])

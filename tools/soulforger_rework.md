@@ -22,9 +22,8 @@ Die offensive Unterstützung durch Waffen und Gifts ist eine Ergänzung der defe
 **English passive text:**
 
 > At the start of each round, forge a Spirit Ward for the hero facing the highest incoming damage.\
-> Whenever a hero plays a card you forged for the first time, gain 1 Energy. Max 2 per round.
 
-Ersetzt Kinship als bisheriges Passiv, übernimmt aber dessen Energie-Rückgewinnung mit reduziertem Limit (bisher 3, neu 2). Die automatische Herstellung geschieht nach dem regulären Kartenziehen und vor der Freigabe der Heldenaktionen. Keine Auswahl oder Bestätigung am Rundenanfang.
+Ersetzt Kinship als bisheriges Passiv; die Energie-Rückgewinnung (Kinship) entfällt komplett (Nutzer 07.12.). Die automatische Herstellung geschieht nach dem regulären Kartenziehen und vor der Freigabe der Heldenaktionen. Keine Auswahl oder Bestätigung am Rundenanfang.
 
 - Ziel anhand der bekannten gegnerischen Intents, bei Gleichstand der vorderste lebende Held. Falls kein Ziel eindeutig bestimmbar ist, ebenfalls der vorderste lebende Held. Solo mit einem Helden: dieser Held.
 - Für die Energie-Rückgewinnung zählt jede ursprünglich geschmiedete Karteninstanz höchstens einmal. Wiederholungen und weitere Einsätze haltbarer Ausrüstung lösen sie nicht erneut aus. Das Limit gilt für den erzeugenden Soulforger insgesamt pro Heldenrunde, auch bei mehreren Empfängern. Allgemeine Energiegrenzen bleiben erhalten.
