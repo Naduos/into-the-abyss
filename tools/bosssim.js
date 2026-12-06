@@ -29,6 +29,7 @@ w = dom.window;
     w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map(id=>[id,(SPECS[id][${(seed % 2)}] || SPECS[id][0]).id])), mode:'solo'})`);
     await idle();
     let g = 0; while(g++ < 300 && !['map','hero'].includes(w.eval('S.phase'))){ const a = w.eval('JSON.stringify(botStep(0))'); if(a === 'null') break; w.eval(`botApply(${a})`); await idle(); }
+    if(process.env.BOSS_FOCUS) w.eval(`window.BOT_FOCUS = ${JSON.stringify(process.env.BOSS_FOCUS)}`);
     process.stderr.write("pre-fight phase "+w.eval("S.phase")+" g"+g+"\n");
     const bonus = +(process.env.BOSS_BONUS || 0);
     w.eval(`(()=>{ S.biome=${JSON.stringify(process.env.BOSS_BIOME || 'night')}; BIOMES[S.biome].boss=${JSON.stringify(bossS)}; S.biomeIdx=${+(process.env.BOSS_TIER || 0)}; S.room=${+(process.env.BOSS_ROOM || 8)}; for(const h of heroList()){ h.maxHp=Math.round(h.maxHp*${1 + bonus}); h.hp=h.maxHp; } window.__hp0 = heroList().reduce((a,h)=>a+h.hp,0); window.__fight = startFight('boss'); })()`);
