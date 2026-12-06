@@ -13,8 +13,7 @@ def u(kind, name, art): return [kind, name, art]
 SHOTS = {
   'grimhorn':   ('mountain', [u('elite', 'Grimhorn', "EBA_ART.grimhorn()"), u('elite', 'Brann Frostbeard', "EBA_ART.grimrider({mounted:1})")], 'ride'),
   'grimhorn_states': ('mountain', [u('elite', 'Grimhorn', "EBA_ART.grimhorn({stampede:1})"), u('elite', 'Brann Frostbeard', "EBA_ART.grimrider({dismounted:1})")], None),
-  'brasshydra': ('citadel', [u('min', 'Saw Head', "EBA_ART.hydrahead({kind:'saw'})"), u('min', 'Furnace Head', "EBA_ART.hydrahead({kind:'furnace'})"), u('min', 'Drill Head', "EBA_ART.hydrahead({kind:'drill'})"), u('elite', 'Brass Hydra', "EBA_ART.brasshydra()")], None),
-  'brasshydra_4': ('citadel', [u('min', 'Saw Head', "EBA_ART.hydrahead({kind:'saw', loose:1})"), u('min', 'Furnace Head', "EBA_ART.hydrahead({kind:'furnace'})"), u('min', 'Drill Head', "EBA_ART.hydrahead({kind:'drill'})"), u('min', 'Clamp Head', "EBA_ART.hydrahead({kind:'clamp'})"), u('elite', 'Brass Hydra', "EBA_ART.brasshydra({heads:4, hurt:1})")], None),
+  'marionettist': ('citadel', [u('elite', 'The Grand Marionettist', "EBA_ART.marionettist()")], None),   # Fäden/Strings-Vorschau: marionettist_shot.py
   'gearworktwins': ('citadel', [u('elite', 'Tick', "EBA_ART.ticktwin()"), u('elite', 'Tock', "EBA_ART.tocktwin()")], None),
   'gearworktwins_states': ('citadel', [u('elite', 'Tick', "EBA_ART.ticktwin({out:1})"), u('elite', 'Tock', "EBA_ART.tocktwin({out:1})"), u('elite', 'Tock', "EBA_ART.tocktwin({offbeat:1})")], None),
   'greatclock': ('citadel', [u('elite', 'The Great Clock', "EBA_ART.greatclock({hours:4})")], None),

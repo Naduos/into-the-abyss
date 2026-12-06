@@ -262,22 +262,22 @@ window.MARIO_STRINGS = {
   icon:() => { const K = '#0a0614', S = MR_STR, bar = d => `<path d="${d}" stroke="${K}" stroke-width="7.6" stroke-linecap="round"/><path d="${d}" stroke="#e8b440" stroke-width="4.4" stroke-linecap="round"/>`,
       str = d => `<path d="${d}" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${S}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`,
       ring = (x, y) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#e8b440" stroke="${K}" stroke-width="1.4"/>`;
-    return `<svg width="22" height="22" viewBox="0 0 40 40">${str('M8 13 Q6 23 9 32')}${str('M20 24 L20 35')}${str('M32 13 Q34 20 31 27')}${ring(9, 33)}${ring(20, 36)}${ring(31, 28)}`
+    return `<svg width="18" height="18" viewBox="1 0 38 40">${str('M8 13 Q6 23 9 32')}${str('M20 24 L20 35')}${str('M32 13 Q34 20 31 27')}${ring(9, 33)}${ring(20, 36)}${ring(31, 28)}`
       + `${bar('M6 12 L34 12')}${bar('M20 4 L20 23')}<path d="M8 10.6 L32 10.6" stroke="#fff3b8" stroke-width="1.1" opacity=".8" stroke-linecap="round"/><circle cx="20" cy="12" r="2.4" fill="#a8701a" stroke="${K}" stroke-width="1.2"/></svg>`; },
   /* from = Faden-Öse am Kreuz, top = Sammelpunkt über dem Helden, pts = Befestigungspunkte (Kopf, vordere Hand, hintere Hand, Knie) – n Fäden,
      mode: 'idle' (leicht durchhängend, wiegt), 'shoot' (schießt aus dem Kreuz heraus), 'taut' (straff, leuchtet) */
-  overlay:(from, top, pts, k, mode = 'idle') => { const OLs = '#140d0a', taut = mode === 'taut', [fx, fy] = from, [tx, ty] = top;
+  overlay:(from, top, pts, k, mode = 'idle', part = 'all') => {   /* part 'back' = ganzer Faden (Ebene hinter den Einheiten), 'fan' = nur Aufspaltung + Ösen (vor dem Helden) */ const OLs = '#140d0a', taut = mode === 'taut', [fx, fy] = from, [tx, ty] = top;
     const dx = tx - fx, dy = ty - fy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, sag = taut ? 0 : Math.min(60, L * .14);
     let s = '';
     pts.slice(0, k).forEach((p, i) => { const o = (i - (k - 1) / 2) * 2.2, a0 = [fx + nx * o * .4, fy + ny * o * .4], a1 = [tx + nx * o, ty + ny * o];
       const cpx = (a0[0] + a1[0]) / 2, cpy = (a0[1] + a1[1]) / 2 + sag;
-      const d = `M${n(a0[0])} ${n(a0[1])} Q${n(cpx)} ${n(cpy)} ${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}`;
-      const d2 = `M${n(a0[0])} ${n(a0[1])} Q${n(cpx)} ${n(cpy + (taut ? 0 : 6))} ${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}`;
+      const fan = part === 'fan', d = fan ? `M${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}` : `M${n(a0[0])} ${n(a0[1])} Q${n(cpx)} ${n(cpy)} ${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}`;
+      const d2 = fan ? d : `M${n(a0[0])} ${n(a0[1])} Q${n(cpx)} ${n(cpy + (taut ? 0 : 6))} ${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}`;
       const sw = mode === 'idle' ? `<animate attributeName="d" values="${d};${d2};${d}" dur="${3 + i * .25}s" repeatCount="indefinite"/>` : '';
       const sh = mode === 'shoot' ? ` pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"` : '', shA = mode === 'shoot' ? `<animate attributeName="stroke-dashoffset" from="1" to="0" dur=".32s" begin="${(i * .05).toFixed(2)}s" fill="freeze"/>` : '';
       s += `<path d="${d}" stroke="${OLs}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"${sh}>${sw}${shA}</path>`
         + `<path d="${d}" stroke="${taut ? '#fff2b0' : MR_STR}" stroke-width="${taut ? 1.8 : 1.4}" fill="none" stroke-linecap="round"${sh}>${sw}${shA}</path>`
-        + `<circle cx="${n(p[0])} " cy="${n(p[1])}" r="2.6" fill="#e8b440" stroke="${OLs}" stroke-width="1.3"${mode === 'shoot' ? ` opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".05s" begin="${(.3 + i * .05).toFixed(2)}s" fill="freeze"/></circle>` : '/>'}`; });
+        + (part === 'back' ? '' : `<circle cx="${n(p[0])}" cy="${n(p[1])}" r="2.6" fill="#e8b440" stroke="${OLs}" stroke-width="1.3"${mode === 'shoot' ? ` opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".05s" begin="${(.3 + i * .05).toFixed(2)}s" fill="freeze"/></circle>` : '/>'}`); });
     if(taut) s = `<g style="filter:drop-shadow(0 0 3px #ffd860)">${s}</g>`;
     return s; }
 };
