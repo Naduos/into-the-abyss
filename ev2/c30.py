@@ -41,6 +41,7 @@ _files += ['spiritfade.js']   # 07.12.: Spirit-Karten zeigen Fading (verschwinde
 _files += ['roles.js']   # 07.12.: Rollen-Tags Rift/Druide
 # 07.12. AUSGETRAGEN (Nutzer: Soulbinder vorerst ohne Karten): _files += ['soulforge_art.js', 'soulforge_art_v2.js', 'soulforge.js']   # 07.12.: Soulforger-Rework Teil 1 (Passiv, Equipment, Temper, Salvage, Durability, 10 Schluesselkarten)
 _files += ['sb_lock.js']   # 07.12.: Soulbinder-Klasse ausgegraut (Rework in progress), Heldenwahl + Glossar
+_files += ['recap.js']   # 07.12.: Run-Recap-Bildschirm (Sieg/Niederlage), Tracking S.rs.rm; alter Statschirm ueber Full stats
 _files += ['floatfx2.js']   # 06.12.: Schwebetexte Teil 2: 139 Muster -> Animation statt Text (Mapping FX2_MAP), muss die aeusserste floatText-Huelle bleiben
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
@@ -56,6 +57,7 @@ _gl = "if(!h.guardLock) g--; }"
 assert s.count(_gl) >= 2, s.count(_gl)
 s = s.replace(_gl, "if(!h.guardLock) g--; else if(h.koComeR != null && h.koComeR >= S.round) g += 1 + (h.status.koGranite || 0); }")
 if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
+if _os.path.exists(_D + 'recap.css'): s = s.replace('</head>', '<style>' + open(_D + 'recap.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'leaderboard.css'): s = s.replace('</head>', '<style>' + open(_D + 'leaderboard.css').read() + '</style></head>', 1)
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
