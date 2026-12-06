@@ -905,3 +905,9 @@ R("""ignored for ${S.hydrated} fights`""", """ignored for ${S.hydrated} fight${S
 R("""`${h.name}: ${h.deck.length} cards`""", """`${h.name}: ${h.deck.length} card${h.deck.length === 1 ? '' : 's'}`""")
 R("""`Run – ${S.fight || 0} fights`""", """`Run – ${S.fight || 0} fight${(S.fight || 0) === 1 ? '' : 's'}`""")
 R("""<div class="gt-only">${t.skillDebuff ? 'Attacks and Skills that hit enemies' : 'Attacks only'}""", """<div class="gt-only">${t.skillDebuff ? 'Works on Attacks and Skills that hit enemies' : 'Works on Attacks only'}""")
+# 06.12.: Plural bei Zahl 1 (Zaehltexte aus Kartenwerten)
+R("""Your next ${n(x.sentN, b('sentN'))} attacks against""", """Your next ${n(x.sentN, b('sentN'))} attack${c30pl(x.sentN)} against""")
+R("""for ${m2v(x.scorchT, b('scorchT'))} turns.`]}""", """for ${m2v(x.scorchT, b('scorchT'))} turn${c30pl(m2v(x.scorchT, b('scorchT')))}.`]}""")
+R("""gain ${m2v(x.lnHits, b('lnHits'))} hits.`]}""", """gain ${m2v(x.lnHits, b('lnHits'))} hit${c30pl(m2v(x.lnHits, b('lnHits')))}.`]}""")
+R("""refreshed – ${tgt.m2scT} turns`""", """refreshed – ${tgt.m2scT} turn${c30pl(tgt.m2scT)}`""")
+exec(open('/home/claude/ev2/music2.py').read())   # 06.12.: Musik pro Spielbereich + taktgenaue Ueberblendung

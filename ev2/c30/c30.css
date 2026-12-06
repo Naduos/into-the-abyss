@@ -485,7 +485,7 @@
 
 /* 06.12.: Oberflaechen-Pruefung: Shop-Karten ohne Ueberdeckung (Kostenkugel/Rarity-Raute), Gem-Kachel-Zusatz, Sieg-Kopf */
 .shop-item .card .cname{padding:0 10px 0 29px}
-.shop-item .card .gem{bottom:-17px}
-.shop-item{gap:24px}
+.shop-item .card .gem{bottom:-19px}
+.shop-item{gap:26px}
 .gemtile .gt-only{display:block;margin-top:4px;font-style:italic}
 .herohead{margin-bottom:8px}

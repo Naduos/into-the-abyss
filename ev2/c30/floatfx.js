@@ -1,6 +1,9 @@
 /* 06.12.: Schwebetext-Regel (Nutzerregel 11): Schwebetext nur fuer Schaden/Heilung, Ausweichen/Immun, Fehlschlag und echte Einmal-Ereignisse.
    Alles andere (Energie, Status-Aenderungen, Taunt, Cleanse, Diebstahl ...) zeigt statt Text eine kurze Animation am Statussymbol / am Helden.
    Reine Anzeige: aendert keinen Spielzustand, laeuft bei jedem Spieler gleich (kein rng, kein dispatch). Aeusserste Huelle um floatText. */
+/* Plural-Endung: 's' ausser bei genau 1 (fuer Texte mit Zahl aus Karten-/Statuswerten) */
+function c30pl(n){ return +n === 1 ? '' : 's'; }
+
 {
   const st = document.createElement('style');
   st.textContent = `
