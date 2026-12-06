@@ -500,3 +500,7 @@
 .hudstack>.sfpm.max{border-color:rgba(255,217,104,.7)}
 @keyframes sfpmGlint{0%{left:-6px;opacity:0}20%{opacity:1}100%{left:15px;opacity:0}}
 @keyframes sfpmPop{0%{color:#fff3c4}100%{color:#ffd968}}
+
+/* Block-Schild belegt immer seinen Platz (unsichtbar ohne Block): fieldgap.js misst es dann immer, Einheiten springen bei Block an/aus nicht */
+.unit .blockb{display:block;visibility:hidden;pointer-events:none}
+.unit.blocked .blockb{visibility:visible;pointer-events:auto}
