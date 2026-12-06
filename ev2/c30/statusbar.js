@@ -31,6 +31,10 @@ const sbRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => { f
   if(sbRoQ.size) requestAnimationFrame(() => { const L = [...sbRoQ]; sbRoQ.clear(); L.forEach(sb => { if(sb.isConnected && sb._u && sb._u.el && sb._u.el.contains(sb)) try { sb._fk = null; sbFit(sb._u); } catch(x){} }); }); }) : null;
 function sbFit(u){
   const sb = u && u.el && u.el.querySelector && u.el.querySelector('.statuses'); if(!sb) return;
+  /* 06.12.: Gegner breiter als die HP-Leiste (Juggernaut, Marionettist, Great Clock, Twins …): die Statusleiste war so breit wie die Einheit (min-width 100 %)
+     und die Leiste mittig -> Symbole sassen links neben der HP-Leiste. Jetzt immer genau so breit wie die HP-Leiste (offsetWidth = ohne Transform, wackelt nicht mit). */
+  if(!u.el.classList.contains('player')){ const bw = (u.el.querySelector(':scope > .bars') || {}).offsetWidth;
+    if(bw && sb._bw !== bw){ sb._bw = bw; sb.style.width = sb.style.minWidth = bw + 'px'; sb._fk = null; } }
   sb._u = u; if(!sb._ro && typeof ResizeObserver === 'function'){ sb._ro = 1; sbRO.observe(sb); }   /* Breite der Einheit aendert sich auch ohne updateUnit (Gleiten/Stauchen) */
   /* 02.12.: Inhalt und Block unveraendert -> nicht neu messen (clientWidth erzwingt sonst nach jedem updateUnit ein Layout der ganzen Seite).
      Breitenaenderungen meldet sbRO (setzt _fk zurueck), Fenstergroesse der resize-Handler. */
