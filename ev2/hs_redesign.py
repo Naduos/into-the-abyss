@@ -46,7 +46,7 @@ rep("""  const [vCls, vSpec] = HSEL.view, sp = specOf(vCls, vSpec);
 """)
 rep("""    const txt = !t ? `${HEROES[cls].maxHp} HP` : ks.length > 1""", """    const txt = !t ? '' : ks.length > 1""")
 rep("""    row.classList.toggle('taken', !!t);""", """    row.classList.toggle('taken', !!t);
-    row.classList.toggle('open', HSEL.open === cls);
+    row.classList.toggle('open', HSEL.open === cls && !!row.querySelector('.hs-tiles'));   // ohne Kacheln (heutiges Layout) nie zuklappen, sonst ist die Zeile leer
     row.querySelectorAll('.hs-mini').forEach(m => { const k = ks.find(x => team[x].spec === m.dataset.spec), hit = !!HSEL.filter && rolesOf(m.dataset.spec).includes(HSEL.filter);
       m.classList.toggle('picked', !!k); if(k) m.style.setProperty('--pc', HS_PCOL[team[k].owner] || '#ffcf4a');
       m.classList.toggle('hit', hit); m.classList.toggle('dim', !!HSEL.filter && !hit); m.classList.toggle('view', cls === vCls && m.dataset.spec === vSpec); });""")
