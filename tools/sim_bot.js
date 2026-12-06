@@ -196,6 +196,7 @@ function botApply(a){
 const _botDigest = botDigest;
 botDigest = function(){
   try { if(typeof heroList === 'function' && S.heroes){ BOTSTATE.hs = BOTSTATE.hs || {}; for(const h of heroList()){ const hs = BOTSTATE.hs[h.id] = BOTSTATE.hs[h.id] || {plays:0, st:{}}; const mx = (k, v) => { if(typeof v === 'number' && v > (hs.st[k] || 0)) hs.st[k] = v; }; mx('_links', typeof activeLinks === 'function' ? activeLinks() : 0); mx('_corr', h.corruption); mx('_servants', (h.servants || []).length); mx('_imprinted', (h.hand || []).filter(q => q.imprints && q.imprints.length).length); for(const k in h.status){ const v = h.status[k]; if(typeof v === 'number' && v > (hs.st[k] || 0)) hs.st[k] = v; } } } } catch(e){}   // Messung: höchster Wert je Status (zeigt, ob die Mechanik aufgebaut wird)
+  try { if((S.enemies || []).length){ const H = (BOTSTATE.heal = BOTSTATE.heal || {total:0, attributed:0, noActor:0, byActor:{}, camp:0}); const E = S.enemies; H.lastEn = {room:S.room, round:S.round || 0, n:E.length, hp:E.reduce((a, e) => a + (e.dead ? 0 : e.hp), 0), max:E.reduce((a, e) => a + e.maxHp, 0), names:E.map(e => e.name).join('+'), boss:E.some(e => e.boss)}; } } catch(x){}   // Messung: Gegner-Lebensanteil beim letzten Zustand (zeigt, wie nah ein Boss-Kampf war)
   const L = BOTSTATE.last;
   if(L){ const h = S.heroes[L.h]; if(h && h.energy + ':' + h.hand.length === L.before && h.hand.some(c => c.id === L.id)) BOTSTATE.stuck[L.id] = true; BOTSTATE.last = null; }
   return _botDigest();
