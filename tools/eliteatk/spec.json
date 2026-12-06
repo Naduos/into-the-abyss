@@ -345,61 +345,6 @@
    }
   ]
  },
- "juggernaut": {
-  "biome": "mountain",
-  "spawn": "(BE.juggernaut.parts||[BE.juggernaut]).map(p=>makeEnemy(p,1))",
-  "seq": [
-   {
-    "it": {
-     "block": 14,
-     "atk": "normal",
-     "dmg": 7,
-     "name": "Grind"
-    },
-    "wait": 800,
-    "after": 650
-   },
-   {
-    "it": {
-     "atk": "pierce",
-     "dmg": 8,
-     "brittle": 1,
-     "elx": "pw",
-     "name": "Piston Punch"
-    },
-    "wait": 800,
-    "after": 650
-   },
-   {
-    "it": {
-     "atk": "front",
-     "dmg": 14,
-     "elx": "pw",
-     "name": "Steamroll"
-    },
-    "wait": 800,
-    "after": 650
-   },
-   {
-    "it": {
-     "atk": "pierce",
-     "dmg": 12,
-     "elx": "fs",
-     "name": "Full Steam!"
-    },
-    "wait": 800,
-    "after": 650
-   },
-   {
-    "it": {
-     "elx": "vent",
-     "name": "Venting"
-    },
-    "wait": 800,
-    "after": 650
-   }
-  ]
- },
  "granitetitan": {
   "biome": "mountain",
   "spawn": "(BE.granitetitan.parts||[BE.granitetitan]).map(p=>makeEnemy(p,1))",
@@ -657,6 +602,488 @@
      "dmg": 6,
      "hits": 2,
      "name": "Sand Blast"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "morrgan": {
+  "biome": "forest",
+  "spawn": "[makeEnemy(BIOME_BOSS_T.morrgan,1)]",
+  "seq": [
+   {
+    "it": {
+     "dmg": 3,
+     "hits": 3,
+     "name": "Savage Pounce"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "pre": "e.form='bear'; updateUnit(e)",
+    "it": {
+     "block": 14,
+     "dmg": 9,
+     "name": "Maul"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "pre": "e.form='serpent'; updateUnit(e)",
+    "it": {
+     "dmg": 4,
+     "poison": 3,
+     "weak": 1,
+     "name": "Venom Fang"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "pre": "e.form='hawk'; updateUnit(e)",
+    "it": {
+     "dmg": 5,
+     "hits": 2,
+     "brittle": 1,
+     "name": "Diving Talons"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "malgrath": {
+  "biome": "night",
+  "spawn": "[makeEnemy(BIOME_BOSS_T.malgrath,1)]",
+  "seq": [
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 13,
+     "name": "Sovereign's Edge"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "normal",
+     "dmg": 9,
+     "brittle": 1,
+     "name": "Dread Command"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "summon": "imp",
+     "block": 12,
+     "name": "Call the Shadows"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 6,
+     "hits": 2,
+     "burn": 5,
+     "name": "Hellfire"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 15,
+     "name": "Molten Cleave"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "block": 25,
+     "strength": 3,
+     "name": "Gathering Doom (Cataclysm next!)"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 14,
+     "cata": 1,
+     "name": "Cataclysm"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "vaelor": {
+  "biome": "mountain",
+  "spawn": "[makeEnemy(BIOME_BOSS_T.vaelor,1)]",
+  "seq": [
+   {
+    "it": {
+     "aegis": 10,
+     "layers": 3,
+     "atk": "normal",
+     "dmg": 8,
+     "cleanseHalf": 1,
+     "cleanseOwn": 1,
+     "name": "Raise Aegis"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "charge": 1,
+     "name": "Charging (1/2)"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 20,
+     "vaBase": 20,
+     "perLayer": 4,
+     "needsAegis": true,
+     "name": "Annihilation Beam"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 10,
+     "hits": 2,
+     "brittle": 1,
+     "name": "Shield Bash"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "khepri": {
+  "biome": "desert",
+  "spawn": "[makeEnemy(BIOME_BOSS_T.khepri,1)]",
+  "seq": [
+   {
+    "it": {
+     "block": 20,
+     "rad": 2,
+     "dawn": 1,
+     "st": 0,
+     "name": "Rising Sun"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 17,
+     "burn": 2,
+     "sun": 1,
+     "rad": 1,
+     "st": 1,
+     "name": "Solar Beam"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 9,
+     "burn": 2,
+     "sun": 1,
+     "st": 2,
+     "name": "Sun Flare"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 12,
+     "night": 1,
+     "st": 3,
+     "name": "Sunset"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 24,
+     "name": "Umbral Bite",
+     "leech": 1
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 9,
+     "name": "Black Corona"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "smith": {
+  "biome": "forest",
+  "spawn": "(()=>{const e=makeEnemy(SMITH,1); e.efk='smith'; return [e];})()",
+  "seq": [
+   {
+    "it": {
+     "strength": 3,
+     "block": 8,
+     "name": "Stoke the Forge"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 24,
+     "strength": 2,
+     "name": "Hammer Blow"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "dmg": 5,
+     "burn": 3,
+     "strength": 2,
+     "name": "Molten Spray"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "block": 12,
+     "strength": 2,
+     "name": "Temper"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "hollowdemon": {
+  "biome": "night",
+  "spawn": "(()=>{const e=makeEnemy(EV_DEMON,1); e.efk='demon'; e.efv={hunger:0}; return [e];})()",
+  "seq": [
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 11,
+     "efx": "hunger",
+     "name": "Claw"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 11,
+     "efx": "hunger",
+     "name": "Rend"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 11,
+     "efx": "hunger",
+     "name": "Devour"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "crystalgiant": {
+  "biome": "mountain",
+  "spawn": "(()=>{const e=makeEnemy(EV_CRYSTAL_GIANT,1); e.efk='crystal'; e.efv={light:0}; return [e];})()",
+  "seq": [
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 10,
+     "name": "Crystal Fist"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 6,
+     "efx": "refract",
+     "name": "Refract"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "spiritbear": {
+  "biome": "forest",
+  "spawn": "(()=>{const e=makeEnemy(EV_SPIRIT_BEAR,1); e.efk='bear'; return [e];})()",
+  "seq": [
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 12,
+     "name": "Crushing Paw"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "block": 14,
+     "taunt": 1,
+     "name": "Stand Your Ground"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 10,
+     "efx": "maul",
+     "name": "Maul"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "masterhouse": {
+  "biome": "night",
+  "spawn": "(()=>{const e=makeEnemy(BE.phantomduel,1); e.efk2='master'; e.name='The Master of the House'; return [e];})()",
+  "seq": [
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 15,
+     "name": "Lunge"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "normal",
+     "dmg": 5,
+     "hits": 3,
+     "name": "Flurry"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "block": 12,
+     "atk": "back",
+     "dmg": 7,
+     "name": "Riposte"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "grimhorn": {
+  "biome": "mountain",
+  "spawn": "(BE.grimhorn.parts).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 12,
+     "elx": "trample",
+     "name": "Trample"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "e": 1,
+    "it": {
+     "atk": "pierce",
+     "dmg": 8,
+     "elx": "spear",
+     "name": "Spear Toss"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 8,
+     "elx": "sweep",
+     "name": "Tusk Sweep"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "e": 1,
+    "it": {
+     "elx": "horn",
+     "name": "War Horn"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "block": 12,
+     "elx": "bellow",
+     "name": "Bellow"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 6,
+     "hits": 2,
+     "elx": "gore",
+     "name": "Gore"
     },
     "wait": 800,
     "after": 650

@@ -9,7 +9,7 @@
    EBA_KEYS = echte Ersetzungen; EVA_OLD = altes Bild nur für Vergleichsbilder; EVA_NEWKEY = Vorschlag für neue Schlüssel (Einbau). */
 const EVA_OLD = {}, EVA_NEWKEY = {};
 (() => {
-const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
+const {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 const rad = a => a * Math.PI / 180;
 /* Punkt auf einem Griff: Ursprung o, Drehung rot (Grad, 0 = senkrecht nach oben), Abstand t */
 const pt = (o, rot, t) => [o[0] + Math.sin(rad(rot)) * t, o[1] - Math.cos(rad(rot)) * t];
@@ -61,7 +61,7 @@ EBA_ART.smith = (st = {}) => { const id = uid('fs', st), h = st.heat || 0;
   const backArm = limb(`M120 116 Q128 146 ${n(f2[0] + 3)} ${n(f2[1] + 2)}`, 13, `url(#${id}sk)`);
   const frontArm = limb(`M50 118 Q42 152 ${n(f1[0] - 3)} ${n(f1[1] + 2)}`, 14, `url(#${id}sk)`) + line('M44 132 Q46 140 50 144', SKD, 1.2, .7);
   const anvil = P('M2 184 Q12 182 18 182 L52 182 L52 190 L44 192 L42 200 L50 208 L14 208 L22 200 L20 192 Q8 190 2 184Z', `url(#${id}an)`, 2.2) + hl('M10 184 L48 184', .3);
-  return svg(172, 216, d + shadow(86, 208, 74, 6) + forge + legs + torso + apron + backArm + head + goggles + rage + hammer + frontArm + fist(f2, R, SK, 1.4) + fist(f1, R, SK, 1.4) + anvil + sparks);
+  return svg(172, 216, d + shadow(86, 208, 74, 6) + forge + legs + torso + apron + backArm + head + goggles + rage + pv('arm', 50, 118, hammer + frontArm + fist(f2, R, SK, 1.4) + fist(f1, R, SK, 1.4)) + anvil + sparks);
 };
 EBA_KEYS.smith = 'smith';
 EBA_STATES.smith = [['Glühend', {}], ['Grudge: Thief markiert', {heat:1}], ['Wut (Str hoch)', {heat:2}]];
@@ -100,7 +100,7 @@ EBA_ART.hollowdemon = (st = {}) => { const id = uid('hd', st), hu = st.hunger ||
   const arm = (dd, hx, hy, s) => limb(dd, 10, `url(#${id}r)`) + [0, 1, 2].map(i => spike(hx, hy, 160 + s * (i - 1) * (18 + k * 8), 12 + k * 3, 3.6, BN)).join('');
   const backArm = arm('M114 98 Q132 118 128 140', 128, 142, -1);
   const frontArm = arm(`M62 98 Q42 ${112 - k * 4} ${34 - k * 2} ${128 - k * 6}`, 34 - k * 2, 128 - k * 6, 1);
-  return svg(180, 220, d + shadow(88, 210, 60, 6) + wings + backArm + legs + torso + maw + head + crown + frontArm);
+  return svg(180, 220, d + shadow(88, 210, 60, 6) + wings + backArm + legs + torso + pv('head', 88, 88, maw + head + crown) + pv('arm', 62, 98, frontArm));
 };
 EBA_KEYS.hollowdemon = 'b_demon';
 EBA_STATES.hollowdemon = [['Hunger 0', {}], ['Hunger 2', {hunger:2}], ['Hunger 4+', {hunger:4}]];
@@ -128,7 +128,7 @@ EBA_ART.crystalgiant = (st = {}) => { const id = uid('cg', st), L = st.light || 
   const shoulders = cl(50, 82, -40, 26, 8) + cl(62, 72, -18, 30, 7, `url(#${id}cv)`) + cl(142, 72, 22, 28, 8) + cl(154, 80, 44, 22, 7, `url(#${id}cv)`);
   const frontArm = facet('M48 80 L20 94 L16 138 L42 144Z') + facet('M6 140 L46 136 L50 176 L10 180Z') + line('M8 156 L48 152', CBD, 1.2, .6) + cl(14, 140, -40, 16, 6) + hl('M22 100 L20 132', .25);
   const sparkle = k === 2 ? [[30, 40], [168, 50], [20, 196], [176, 196], [140, 20]].map(([x, y]) => spark(x, y, 4.4, '#fff6c0')).join('') : k ? [[30, 44], [168, 54]].map(([x, y]) => spark(x, y, 3.4, '#e8fbff')).join('') : '';
-  return svg(192, 222, d + shadow(100, 212, 80, 7) + backArm + legs + body + coreG + shoulders + head + frontArm + sparkle);
+  return svg(192, 222, d + shadow(100, 212, 80, 7) + pv('back', 150, 72, backArm) + legs + body + coreG + shoulders + head + pv('arm', 48, 80, frontArm) + anc('core', 100, 124) + sparkle);
 };
 EBA_KEYS.crystalgiant = 'b_crystalgiant';   // eigener Schlüssel: b_crystalgolem bleibt der normale Crystal Golem
 EBA_STATES.crystalgiant = [['Light 0', {}], ['Light 10', {light:10}], ['Light 20 (voll)', {light:20}]];

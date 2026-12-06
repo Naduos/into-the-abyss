@@ -6,7 +6,7 @@
    Vaelor: Steinkoloss mit Rundschild, Aegis-Ringsegmente vor dem Körper (st.layers 0–4), st.charge 0–2 Kristallauge, st.stagger kniend.
    Khepri: aufgerichteter Skarabäus, hält die Sonne über dem Kopf und betet sie an; st.stage 0–2 + st.rad 1–3, 3 = Night (Sonne hinter ihm, Arme hängen), 'eclipse'; Sonnenuhr-Intarsie auf den Flügeldecken. */
 (() => {
-const {OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
+const {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 const BS = 1.12, bsvg = (w, h, b) => svg(Math.round(w * BS), Math.round(h * BS), b, `0 0 ${w} ${h}`);   // Bosse 12 % größer als bisher
 const AMBER = '#ffb21e', RUNE = '#7cf07a';
 /* Druiden-Spirale (Morrgans Zeichen) */
@@ -36,7 +36,7 @@ EBA_ART.morrganWolf = (st = {}) => { const id = uid('mw', st);
     + teeth(14, 111, 26, 5, '#f4ecd8', 5) + `<g transform="translate(18 120) scale(1 -1)">${teeth(0, 0, 22, 4, '#f4ecd8', 4)}</g>`
     + E(9, 100, 4.6, 3.4, OL, 0) + shade('M14 96 L36 84 Q46 92 42 100 Q28 104 14 104Z', FL, .45)
     + geye(48, 86, 4.2, 3.2, AMBER, id + 'eg') + `<path d="M40 80 L56 84" stroke="${OL}" stroke-width="2.6" stroke-linecap="round"/>` + line('M60 98 Q66 104 64 110', FD, 1.3) + hl('M40 76 Q50 70 62 72', .25);
-  return bsvg(230, 200, d + shadow(118, 191, 92, 7) + (st.shifting ? swirl(118, 186, 96, id) : '') + tail + farLegs + body + nearBack + nearFront + rune(150, 110, 1.5, id, st.shifting) + mane + ears + head);
+  return bsvg(230, 200, d + shadow(118, 191, 92, 7) + (st.shifting ? swirl(118, 186, 96, id) : '') + tail + farLegs + body + nearBack + pv('arm', 96, 132, nearFront) + rune(150, 110, 1.5, id, st.shifting) + mane + pv('head', 82, 98, ears + head));
 };
 
 /* ---------------- Bär ---------------- */
@@ -56,7 +56,7 @@ EBA_ART.morrganBear = (st = {}) => { const id = uid('mb', st);
     + P('M124 62 Q120 38 96 38 Q74 40 68 58 L48 66 Q38 72 44 82 Q50 90 64 88 Q82 98 106 92 Q126 84 124 62Z', `url(#${id}f)`, 2.6)
     + P('M44 80 Q50 72 66 72 Q74 78 70 88 Q58 92 48 88Z', MZ, 1.8) + P('M48 86 Q58 102 76 96 L68 88Z', '#5a1418', 2) + teeth(50, 86, 16, 4, '#f4ecd8', 3)
     + E(43, 74, 5.6, 4.4, OL, 0) + geye(84, 58, 4, 3.2, AMBER, id + 'eg') + `<path d="M76 51 L92 55" stroke="${OL}" stroke-width="2.8" stroke-linecap="round"/>` + hl('M84 44 Q96 40 108 44', .24);
-  return bsvg(230, 230, d + shadow(120, 221, 70, 7) + (st.shifting ? swirl(120, 216, 84, id) : '') + farLeg + farArm + body + rune(118, 156, 1.6, id, st.shifting) + moss + nearLeg + nearArm + head);
+  return bsvg(230, 230, d + shadow(120, 221, 70, 7) + (st.shifting ? swirl(120, 216, 84, id) : '') + farLeg + farArm + body + rune(118, 156, 1.6, id, st.shifting) + moss + nearLeg + pv('arm', 134, 102, nearArm) + pv('head', 108, 52, head));
 };
 
 /* ---------------- Schlange ---------------- */
@@ -75,7 +75,7 @@ EBA_ART.morrganSerpent = (st = {}) => { const id = uid('ms', st);
     + `<path d="M30 50 L14 52 L6 46 M14 52 L6 58" stroke="#d8303a" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
     + E(36, 42, 2.4, 1.6, OL, 0) + geye(66, 36, 5, 3.6, AMBER, id + 'eg') + `<path d="M58 29 L76 33" stroke="${OL}" stroke-width="2.6" stroke-linecap="round"/>`
     + line('M80 28 Q92 26 104 32', GD, 1.4) + [[90, 34], [98, 40], [86, 44]].map(([x, y]) => E(x, y, 3.5, 2.4, GL, 0, ' opacity=".8"')).join('') + hl('M58 26 Q74 22 90 24', .25);
-  return bsvg(230, 230, d + shadow(128, 220, 86, 7) + (st.shifting ? swirl(128, 214, 92, id) : '') + coils + neck + hood + rune(118, 72, 1.3, id, st.shifting) + leaf(122, 42, -70, 1.7, `url(#${id}lf)`) + leaf(130, 50, -30, 1.5, `url(#${id}lf)`) + head);
+  return bsvg(230, 230, d + shadow(128, 220, 86, 7) + (st.shifting ? swirl(128, 214, 92, id) : '') + coils + pv('head', 124, 162, neck + hood + rune(118, 72, 1.3, id, st.shifting) + leaf(122, 42, -70, 1.7, `url(#${id}lf)`) + leaf(130, 50, -30, 1.5, `url(#${id}lf)`) + head));
 };
 
 /* ---------------- Falke ---------------- */
@@ -98,7 +98,7 @@ EBA_ART.morrganHawk = (st = {}) => { const id = uid('mh', st);
     + P('M74 56 Q56 56 50 70 Q52 82 64 82 Q62 72 72 72Z', `url(#${id}by)`, 2) + `<path d="M52 76 Q56 84 64 82" stroke="${OL}" stroke-width="1.4" fill="none"/>`
     + geye(88, 62, 4.2, 3.5, AMBER, id + 'eg') + `<path d="M79 55 L97 58" stroke="${OL}" stroke-width="2.8" stroke-linecap="round"/>`
     + P('M118 52 L128 38 L126 54 L138 48 L130 62Z', BD, 1.6) + leaf(120, 48, -110, 1.6, `url(#${id}lf)`) + line('M96 80 Q108 84 118 80', '#c8b088', 1.3);
-  return bsvg(240, 220, d + shadow(120, 212, 64, 6) + (st.shifting ? swirl(120, 206, 80, id) : '') + backWing + tail + body + rune(132, 128, 1.3, id, st.shifting) + legs + frontWing + head);
+  return bsvg(240, 220, d + shadow(120, 212, 64, 6) + (st.shifting ? swirl(120, 206, 80, id) : '') + pv('back', 116, 100, backWing) + tail + body + rune(132, 128, 1.3, id, st.shifting) + legs + pv('arm', 116, 104, frontWing) + pv('head', 110, 82, head));
 };
 Object.assign(EBA_KEYS, {morrganWolf:'wolfform', morrganBear:'bearform', morrganSerpent:'serpentform', morrganHawk:'hawkform'});
 EBA_STATES.morrganWolf = [['Wolf', {}], ['Shifting', {shifting:1}]];
@@ -144,7 +144,7 @@ EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3,
   const spirit = `<path d="M96 84 Q120 70 146 84 Q172 110 168 170 Q166 220 152 256 L92 256 Q76 220 74 170 Q70 110 96 84Z" fill="${VI}" opacity=".32"/>` + `<path d="M96 84 Q120 70 146 84 Q172 110 168 170 Q166 220 152 256 L92 256 Q76 220 74 170 Q70 110 96 84Z" fill="none" stroke="#e0c0ff" stroke-width="1.4" opacity=".45"/>`;
   const aura = glow(120, 150, 100, id + 'vg') + spirit + `<ellipse cx="122" cy="260" rx="84" ry="9" fill="${VI}" opacity=".35"/>` + `<path d="M60 260 q10 -6 20 0 q10 6 20 0 M140 260 q10 -6 20 0 q10 6 20 0" stroke="${EC}" stroke-width="2" fill="none" opacity=".6"/>`;
   const ecto = drip(98, 176, 10) + drip(140, 176, 14) + drip(120, 200, 9) + drip(58, 216, 12) + drip(182, 166, 9) + wisp(70, 96, 1) + wisp(176, 92, -1) + wisp(110, 250, 1) + wisp(150, 250, -1);
-  const upper = `<g opacity=".82">` + torso + p3fx + pauld(84, -1, `url(#${id}a)`) + pauld(156, 1, `url(#${id}av)`) + neck + backArm + scroll + armLimb + sword + armFist + `</g>`;
+  const upper = `<g opacity=".82">` + torso + p3fx + pauld(84, -1, `url(#${id}a)`) + pauld(156, 1, `url(#${id}av)`) + neck + backArm + scroll + pv('arm', 78, 106, armLimb + sword + armFist) + `</g>`;
   return bsvg(240, 268, d + aura + `<g opacity=".55">${cape}</g>` + `<g opacity=".78">${legs}${f(0, 1.5, fauld)}</g>` + glow(120, 172, 22, id + 'vg') + upper + ecto + crown);
 };
 EBA_KEYS.malgrath = 'boss';
@@ -189,7 +189,7 @@ EBA_ART.vaelor = (st = {}) => { const id = uid('va', st), L = st.layers == null 
     + P('M88 162 L152 162 L146 190 L94 190Z', `url(#${id}sd)`, 2) + crack('M80 110 L92 124 L86 138 M156 104 L146 122 M100 176 L106 186 M136 172 L130 184') + hl('M74 92 L66 150', .22) + core(120, 124);
   const shoulders = P('M56 72 Q78 58 98 76 L94 100 Q72 108 56 96Z', `url(#${id}s)`, 2.4) + P('M144 76 Q164 58 186 72 L186 98 Q168 108 148 100Z', `url(#${id}sd)`, 2.4);
   const frontArm = limb('M72 98 Q50 126 58 150', 22, `url(#${id}s)`);
-  return bsvg(240, 268, d + shadow(122, 260, 96, 8) + backArm + legs + body + shoulders + head(120, 62) + frontArm + shield(56, 156, 44) + aegis(122, 132));
+  return bsvg(240, 268, d + shadow(122, 260, 96, 8) + pv('back', 166, 98, backArm) + legs + body + shoulders + head(120, 62) + pv('arm', 72, 98, frontArm + shield(56, 156, 44)) + aegis(122, 132));
 };
 EBA_KEYS.vaelor = 'aegis';
 EBA_STATES.vaelor = [['Aegis 3/3', {}], ['2/3', {layers:2}], ['1/3', {layers:1}], ['4/4 (<50%)', {layers:4, max:4}], ['Charging 1', {layers:2, charge:1}], ['Charging 2', {layers:1, charge:2}], ['Staggered', {layers:0, stagger:1}]];
@@ -245,7 +245,7 @@ EBA_ART.khepri = (st = {}) => { const id = uid('kh', st), stage = st.stage == nu
     ? ant + P(`M100 132 Q98 118 ${X} 114 Q152 118 150 132 L146 146 L140 138 L134 148 L${X} 140 L116 148 L110 138 L104 146Z`, `url(#${id}gd)`, 2.4) + eyeU(106, 128, false) + eyeU(144, 128, false)
     : ant + P(`M100 134 Q92 118 96 104 Q98 96 104 94 Q106 88 112 89 Q116 84 121 86 Q${X} 82 129 86 Q134 84 138 89 Q144 88 146 94 Q152 96 154 104 Q158 118 150 134 Q${X} 141 100 134Z`, `url(#${id}gd)`, 2.4)
       + line(`M${X} 110 L${X} 89 M${X} 110 L113 92 M${X} 110 L137 92 M${X} 110 L103 99 M${X} 110 L147 99`, '#c8901e', 1.3, .8) + eyeU(105, 120, true) + eyeU(145, 120, true) + hl('M106 104 Q112 96 118 94', .25, 1);
-  return bsvg(250, 290, d + shadow(X, 281, 92, 8) + sun + hind + mid + ely + dialSvg + fore + pron + head);
+  return bsvg(250, 290, d + shadow(X, 281, 92, 8) + sun + hind + mid + ely + dialSvg + fore + pron + head + anc('sun', sx, sy));
 };
 EBA_KEYS.khepri = 'b_khepri';
 EBA_STATES.khepri = [['Dawn (Radiance 1)', {stage:0, rad:1}], ['Zenith (2)', {stage:1, rad:2}], ['Dusk (3)', {stage:2, rad:3}], ['Night', {stage:3}], ['Eclipse', {stage:'eclipse'}]];

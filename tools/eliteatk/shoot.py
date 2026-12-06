@@ -51,7 +51,7 @@ async def run(name, still=False):
     await hold(400)
     for st in sp['seq']:
       ei = st.get('e', 0)
-      await pg.evaluate("""([ei, it, pre])=>{ const e=S.enemies.filter(o=>!o.dead)[ei]; window.__E=e; e.intent=Object.assign({}, it); e.intentDone=false; if(pre) (new Function('e', pre))(e);
+      await pg.evaluate("""([ei, it, pre])=>{ const e=S.enemies.filter(o=>!o.dead && !o.minion)[ei]; window.__E=e; e.intent=Object.assign({}, it); e.intentDone=false; if(pre) (new Function('e', pre))(e);
         heroList().forEach(h=>{ if(!h.dead){ h.hp=h.maxHp; h.block=0; updateUnit(h); } }); updateUnit(e); refreshUI(); }""", [ei, st['it'], st.get('pre')])
       await hold(st.get('wait', 500))
       await pg.evaluate("()=>{ window.__done=false; S.phase='enemy'; S.actor=__E; enemyAct(__E).catch(x=>console.error(x)).finally(()=>{ S.actor=null; window.__done=true; }); }")

@@ -189,10 +189,10 @@ const MOVES = {
   /* Fernkampf: Teil zieht zurück und stößt vor, Projektil vom Griffpunkt zum Ziel */
   shot(c, mv){ const pt = SIDE(c.k, mv), up = mv.up == null ? 24 : mv.up, dn = mv.down == null ? -20 : mv.down;
     pose(c.e, [[55, {x:10, r:4, p:{[pt]:{r:up}}}], [110, {x:-16 * BIG(c), r:-4, p:{[pt]:{r:dn}}}], [190, {x:-12, p:{[pt]:{r:dn * .8}}}]], 400);
-    later(55, () => { const A = figPt(c.e, mv.from[0], mv.from[1], mv.fromPart || pt); const tg = c.T.length ? c.T : heroes().slice(0, 1);
+    later(55, () => { const A = srcPt(c, mv, pt); const tg = c.T.length ? c.T : heroes().slice(0, 1);
       const list = mv.each ? tg : tg.slice(0, 1);
       for(const h of list){ const b = box(h); if(!b) continue; proj(A, b.chest, 78, Object.assign({}, mv.proj, {size:(mv.proj.size || 6) * BIG(c)})); } });
-    if(mv.cast) flash(...figPt(c.e, mv.from[0], mv.from[1], mv.fromPart || pt), mv.cast, 20, 40, .3); },
+    if(mv.cast) flash(...srcPt(c, mv, pt), mv.cast, 20, 40, .3); },
   /* Fläche am Boden: Körper hebt sich (Teil hoch) und stampft/schlägt in den Boden, Welle läuft über alle Helden */
   slam(c, mv){ const pt = mv.part || 'arm', up = mv.up == null ? 60 : mv.up, dn = mv.down == null ? -30 : mv.down;
     pose(c.e, [[62, {y:-14, sy:1.05, r:5, p:{[pt]:{r:up, y:-6}}}], [118, {y:6, sy:.9, sx:1.06, r:-3, x:-10, p:{[pt]:{r:dn, y:6}}}], [210, {y:3, sy:.95, sx:1.03}]], 460);
@@ -201,14 +201,14 @@ const MOVES = {
   /* Fläche aus der Luft: Teil streckt sich, je Held fällt etwas herab (Blitz, Splitter, Meteor) */
   rain(c, mv){ const pt = mv.part || 'arm';
     pose(c.e, [[60, {y:-6, r:3, sy:1.04, p:{[pt]:{r:mv.up == null ? 70 : mv.up}}}], [120, {y:-4, r:-2, p:{[pt]:{r:mv.down == null ? 80 : mv.down}}}]], 420);
-    if(mv.cast) later(30, () => flash(...figPt(c.e, mv.from[0], mv.from[1], mv.fromPart || pt), mv.cast, 26, 0, .32));
+    if(mv.cast) later(30, () => flash(...srcPt(c, mv, pt), mv.cast, 26, 0, .32));
     later(60, () => { for(const h of (c.T.length ? c.T : heroes())){ const b = box(h); if(!b) continue; const B = [b.cx + R(-6, 6), b.y + b.h * .4];
-        const A = mv.fromSky ? [B[0] + R(-40, 40), Math.max(0, b.y - 160)] : figPt(c.e, mv.from[0], mv.from[1], mv.fromPart || pt);
+        const A = mv.fromSky ? [B[0] + R(-40, 40), Math.max(0, b.y - 160)] : srcPt(c, mv, pt);
         proj(A, B, 72, Object.assign({}, mv.proj, {size:(mv.proj.size || 6) * BIG(c)})); } }); },
   /* Durchschlag: Stoß nach vorn, ein Strahl/Speer/Druckwelle fliegt durch die Reihe */
   pierce(c, mv){ const pt = mv.part || 'arm', L = (mv.lunge == null ? 30 : mv.lunge);
     pose(c.e, [[60, {x:12, r:5, p:{[pt]:{r:mv.up == null ? 30 : mv.up}}}], [115, {x:-L, r:-6, p:{[pt]:{r:mv.down == null ? -40 : mv.down}}}], [220, {x:-L * .8, p:{[pt]:{r:(mv.down == null ? -40 : mv.down) * .8}}}]], 460);
-    later(62, () => { const A = figPt(c.e, mv.from[0], mv.from[1], mv.fromPart || pt), tg = c.T.length ? c.T : heroes().slice(0, 2); const last = tg.map(box).filter(Boolean).sort((a, b) => a.x - b.x)[0];
+    later(62, () => { const A = srcPt(c, mv, pt), tg = c.T.length ? c.T : heroes().slice(0, 2); const last = tg.map(box).filter(Boolean).sort((a, b) => a.x - b.x)[0];
       if(!last) return; const B = [last.x - 40, last.y + last.h * .45]; proj(A, [B[0], A[1] + (B[1] - A[1]) * .6], mv.beam ? 120 : 90, Object.assign({}, mv.proj)); }); },
   /* Spritzer (Splash): Stoß/Wurf auf das Ziel, Nachbarn bekommen Tropfen ab */
   spray(c, mv){ MOVES[mv.base || 'shot'](c, Object.assign({}, mv, {each:false})); },
@@ -231,6 +231,10 @@ const MOVES = {
         sigil(q.cx, q.bot - 2, Math.max(30, q.w * .45), col, mv.sig); burst(q.cx, q.bot - 6, {n:10, cols:mv.cols || [col], shape:mv.shape || 'ember', spd:30, dir:-90, spread:100, grav:-60, size:3, life:560, spin:0}); } });
     snd(mv.snd || 'swirl'); },
 };
+/* Startpunkt von Projektilen: Ankerpunkt der Figur (mv.anc) oder Figur-Koordinate mv.from am Teil */
+function srcPt(c, mv, pt){ if(mv.anc){ const a = sprSvg(c.e) && sprSvg(c.e).querySelector(`.ebaAnc[data-k="${mv.anc}"]`); if(a){ const r = a.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; } }
+  if(mv.rel){ const b = box(c.e), st = PST.get(c.e) || P0(); if(b) return [b.x + b.w * mv.rel[0] + st.x, b.y + b.h * mv.rel[1] + st.y]; }
+  const f = mv.from || [0, 0]; return figPt(c.e, f[0], f[1], mv.fromPart || pt); }
 /* Schwung-Spur am Waffenende (Bogen hinter dem Teil, dezent) */
 function swingTrail(c, pt, mv){ const [fx_, fy] = mv.tip || [0, 0], e = c.e, col = mv.trail; let pts = [];
   fx(300, p => { if(p < .2 || p > .6){ pts = p > .6 ? pts : []; } else pts.push(figPt(e, fx_, fy, pt)); if(pts.length < 2) return '';
@@ -277,7 +281,7 @@ function impact(h, c, imp, k){
    ====================================================================================== */
 const EATK = window.EATK = {};
 const artName = e => { const s = sprSvg(e), g = s && s.dataset && s.dataset.eaSig; return g ? (g.match(/^[a-zA-Z]+/) || [''])[0] : ''; };
-const cfgOf = e => { if(!e || e.hero || e.mirage) return null; const a = artName(e); return EATK[a] ? Object.assign({name:a}, EATK[a]) : null; };
+const cfgOf = e => { if(!e || e.hero || e.mirage) return null; let a = artName(e); if(!a && e.key && /^b_grim/.test(e.key)) a = e.key.slice(2); return EATK[a] ? Object.assign({name:a}, EATK[a]) : null; };
 function kindOf(it){ if(!it) return 'special'; const t = (typeof atkOf === 'function' ? atkOf(it) : it.atk) || 'normal';
   if(it.dmg){ if(t === 'aoe') return 'area'; if(t === 'pierce') return 'pierce'; if(t === 'splash') return 'splash'; if((it.hits || 1) > 1) return 'multi'; return 'single'; }
   if(it.summon) return 'summon'; if(it.strength || it.rallyStr || it.thornsUp || it.armorUp || it.healSelf || it.healAllies) return it.block && !it.strength && !it.rallyStr ? 'block' : 'buff';
@@ -316,7 +320,7 @@ let CUR = null;   // laufender Angriff {e, it, cfg, mv, k, N, T}
     return _sf.apply(this, arguments); }; }
 
 /* Bausteine für die Gegner-Dateien */
-window.EATK_LIB = {MOVES, fx, burst, flash, ring, claws, shake, proj, wave, pose, figPt, box, heroes, lineX, snd, sigil, impact, later, tw, SH, E, seg, cl, n, R, rad, OL};
+window.EATK_LIB = {shell, srcPt, MOVES, fx, burst, flash, ring, claws, shake, proj, wave, pose, figPt, box, heroes, lineX, snd, sigil, impact, later, tw, SH, E, seg, cl, n, R, rad, OL};
 })();
 
 /* ======================================================================================
@@ -324,7 +328,7 @@ window.EATK_LIB = {MOVES, fx, burst, flash, ring, claws, shake, proj, wave, pose
    ====================================================================================== */
 (() => {
 const L = window.EATK_LIB, A = window.EATK; if(!L) return;
-const {burst, flash, ring, wave, box, fx, n, R, OL, shake} = L;
+const {burst, flash, ring, wave, box, fx, n, R, OL, shake, seg, shell} = L;
 /* Dornen/Wurzeln brechen unter dem Ziel aus dem Boden */
 const rootsUp = (b, cols, k = 1) => wave(b.x + b.w * 1.05, b.x - b.w * .05, b.bot, 340, {n:9, shape:'spike', cols, size:6.5 * k, h:44 * k});
 
@@ -425,19 +429,7 @@ A.phantomduel = A.masterhouse = {moves:{
 /* ---------- Berge ---------- */
 const STEAM = ['#eef0f4', '#c8ccd8', '#a8acb8'], IRON = ['#8a8e9a', '#5a5e6a', '#ffb050'], STONE = ['#8a8a94', '#6a6a74', '#b0aab0'];
 const steamPuff = (x, y, k = 1, dir = 180) => burst(x, y, {n:7, cols:STEAM, shape:'puff', spd:40 * k, dir, spread:80, grav:-50, size:5 * k, life:620, spin:0, drag:1.4});
-A.juggernaut = {moves:{
-  grind:{t:'melee', part:'arm', up:-25, down:55, lunge:40, snd:'atk:hammer', imp:{cols:IRON, shape:['chip', 'spark'], n:9, spd:50, size:4.4, ring:'#ffb050'}},
-  pistonpunch:{t:'fn', fn:(c, mv) => { L.MOVES.pierce(c, mv); L.later(70, () => { const [x, y] = L.figPt(c.e, 140, 50, '-'); steamPuff(x, y, .8, -60); }); },
-    part:'arm', up:-30, down:75, lunge:52, from:[10, 150], proj:{kind:'orb', col:'#eef0f4', col2:'#c8ccd8', size:9}, snd:'atk:ram',
-    imp:{cols:STEAM.concat(['#ffb050']), shape:['puff', 'spark'], n:9, spd:50, size:4.6, grav:-30, spin:0}},
-  steamroll:{t:'fn', fn:(c, mv) => { L.MOVES.melee(c, mv); L.later(40, () => { const b = box(c.e); if(b){ steamPuff(b.x + b.w * .85, b.bot - 20, 1.2, 0); steamPuff(b.x + b.w * .8, b.y + 20, .9, -50); } }); },
-    part:'arm', up:-20, down:70, lunge:96, lean:10, hop:1, snd:'atk:ram', imp:{cols:IRON.concat(STEAM), shape:['chip', 'puff', 'spark'], n:12, spd:58, size:5, shake:4, ground:'#c8ccd8'}},
-  fullsteam:{t:'fn', fn:(c, mv) => { L.MOVES.pierce(c, mv); L.later(50, () => { const b = box(c.e); if(!b) return; for(let i = 0; i < 3; i++) steamPuff(b.x + b.w * .85, b.y + b.h * (.2 + i * .3), 1.3, 10); shake(3, 220); }); },
-    part:'arm', up:-20, down:80, lunge:110, from:[10, 150], proj:{kind:'orb', col:'#eef0f4', col2:'#ffb050', size:14}, snd:'atk:ram',
-    imp:{cols:STEAM.concat(['#ffb050', '#ff6a2a']), shape:['puff', 'spark', 'chip'], n:13, spd:60, size:5.4, grav:-20, shake:4}},
-  venting:{t:'fn', fn:(c) => { L.pose(c.e, [[80, {x:3, sy:.96}], [160, {x:-3, sy:.98}], [240, {x:3, sy:.96}], [320, {x:-2}], [420, {x:2, sy:.97}]], 640);
-    const b = box(c.e); if(!b) return; [[.8, .1, -70], [.15, .85, 180], [.9, .8, 0], [.5, .05, -90]].forEach(([fx_, fy, d], i) => L.later(i * 90, () => steamPuff(b.x + b.w * fx_, b.y + b.h * fy, 1.2, d))); L.snd('smoke'); }},
-}};
+/* Iron Juggernaut ist jetzt die Citadel-Elite Steam Dreadnought (citadel_elites.js) – Animationen dort, hier bewusst keine. */
 A.granitetitan = {moves:{
   area:{t:'slam', part:'arm', up:130, down:-10, ringCol:'#b0aab0', shake:4, snd:'rock', wave:{shape:'chip', cols:STONE, n:16, size:7, h:34},
     imp:{cols:STONE, shape:'chip', n:9, spd:44, size:5, grav:120}},
@@ -465,6 +457,26 @@ A.runeshaman = {moves:{
     imp:{cols:ZAP.concat(['#5a7aa8']), shape:['spark', 'shard'], n:9, spd:48, size:4, grav:0}},
   block:{t:'guard', part:'arm', up:10, shell:{kind:'hex', col:'#9ad8ff', n:9}},
 }};
+/* Grimhorn & Rider (Berge, Figur aus eart/elite/citadel.js – nur Körperbewegung, keine herausgelösten Teile) */
+const SNOW = ['#eef6ff', '#bcd4ea', '#8a9ab0'];
+A.grimhorn = {moves:{
+  trample:{t:'fn', fn:(c, mv) => { L.MOVES.melee(c, mv); L.later(110, () => { const b = box(c.e); if(b){ burst(b.x + b.w * .3, b.bot - 4, {n:10, cols:SNOW, shape:'puff', spd:50, dir:-120, spread:80, grav:80, size:5, life:560, spin:0}); shake(4, 220); } }); },
+    lunge:96, lean:6, hop:1, snd:'atk:ram', imp:{cols:SNOW.concat(STONE), shape:['puff', 'chip'], n:12, spd:56, size:5, ground:'#bcd4ea', spin:0}},
+  gore:{t:'melee', lunge:70, lean:12, snd:'atk:spear', imp:{cols:BLOOD.concat(['#efe6cf']), shape:['drop', 'chip'], n:9, spd:52, size:4.4, slash:'#efe6cf', clawAng:-30}},
+  sweep:{t:'fn', fn:(c, mv) => { L.pose(c.e, [[70, {x:10, r:8}], [130, {x:-40, r:-10}], [220, {x:-34, r:-8}]], 460); }, snd:'atk:maul',
+    imp:{cols:SNOW.concat(['#efe6cf']), shape:['puff', 'chip'], n:10, spd:50, size:4.6, slash:'#efe6cf', clawAng:15, spin:0}},
+  bellow:{t:'fn', fn:(c) => { L.pose(c.e, [[140, {x:6, r:6, y:-4}], [460, {x:4, r:5}]], 680); const b = box(c.e); if(!b) return;
+    L.later(140, () => { for(let i = 0; i < 3; i++) ring(b.x + b.w * .12, b.y + b.h * .4, '#bcd4ea', 40 + i * 16, i * 110, 3); burst(b.x + b.w * .1, b.y + b.h * .42, {n:10, cols:SNOW, shape:'puff', spd:60, dir:180, spread:50, grav:-20, size:5, life:620, spin:0, drag:1.4}); });
+    fx(560, p => shell(b, p, {kind:'hex', col:'#bcd4ea', n:9})); L.snd('roar'); }},
+}};
+A.grimrider = {moves:{
+  spotprey:{t:'shot', rel:[.25, .3], proj:{kind:'spine', col:'#c8ccd8', size:6}, snd:'atk:arrow', imp:{cols:['#c8ccd8', '#c8203a'], shape:['spark', 'drop'], n:7, spd:44, size:4}},
+  speartoss:{t:'pierce', rel:[.25, .25], lunge:30, proj:{kind:'spine', col:'#c8ccd8', col2:'#8a7a58', size:11}, snd:'atk:spear', imp:{cols:['#c8ccd8', '#c8203a', '#8a7a58'], shape:['spark', 'drop'], n:9, spd:50, size:4.4, slash:'#e8ecf4', clawAng:0}},
+  axechop:{t:'melee', lunge:64, lean:10, hop:1, snd:'atk:axe', imp:{cols:['#c8ccd8', '#c8203a'], shape:['spark', 'drop'], n:10, spd:52, size:4.6, slash:'#e8ecf4', clawAng:-50, shake:2}},
+  shieldup:{t:'guard', shell:{kind:'stone', col:'#8a7a58', n:9}},
+  warhorn:{t:'fn', fn:(c) => { L.pose(c.e, [[120, {y:-4, r:-4}], [460, {y:-5, r:-4}]], 680); const b = box(c.e); if(!b) return; for(let i = 0; i < 3; i++) ring(b.x + b.w * .3, b.y + b.h * .3, '#ffd860', 28 + i * 12, i * 110, 3); L.snd('warcry'); }},
+}};
+
 /* ---------- Wüste ---------- */
 const SAND = ['#e8c888', '#c89a52', '#a87a3a'], ACID = ['#b8e040', '#7aa020', '#e8f8a0'];
 const sandPlume = (x, y, k = 1) => { burst(x, y, {n:12, cols:SAND, shape:['puff', 'grain', 'grain'], spd:60 * k, dir:-90, spread:70, grav:160, size:5 * k, life:640, spin:0}); ring(x, y, '#c89a52', 40 * k, 0, 3, .3); };
@@ -508,6 +520,107 @@ A.miragedjinn = {moves:{
     imp:{cols:SAND.concat(['#9a6aff']), shape:['grain', 'spark'], n:11, spd:56, size:4.6, slash:'#ffe8b0', clawAng:40}},
   area:{t:'rain', part:'arm', up:40, down:60, from:[34, 112], cast:'#e8c888', proj:{kind:'orb', col:'#e8c888', col2:'#c89a52', size:7, arc:40}, snd:'atk:wind',
     imp:{cols:SAND, shape:['grain', 'puff'], n:9, spd:42, size:4.2, grav:60, spin:0}},
+}};
+/* ---------- Bosse ---------- (Achtung: Schlüssel, die alten Kartennamen gleichen, z. B. cataclysm, in Anführungszeichen – archer_del.py löscht sonst die Zeile) */
+const FUR = ['#8a8a9a', '#5a5a6a', '#d8d0c0'];
+A.morrganWolf = {moves:{
+  multi:{t:'melee', part:'head', alt:'arm', up:14, down:-20, dx:-8, lunge:70, lean:8, hop:1, snd:'atk:claw', imp:{cols:BLOOD.concat(FUR), shape:['drop', 'chip'], n:8, spd:48, size:4, claws:'#f4ecec', clawN:3, clawAng:60}},
+  single:{t:'melee', part:'head', up:14, down:-20, lunge:70, snd:'atk:bite', imp:{cols:BLOOD, shape:'drop', n:9, spd:48, size:4, claws:'#f4ecec', clawN:2, clawAng:80}},
+}};
+A.morrganBear = {moves:{
+  single:{t:'fn', fn:(c, mv) => { const b = box(c.e); if(b) fx(560, p => shell(b, p, {kind:'bark', col:'#6a5a3a', n:9})); L.MOVES.melee(c, mv); },
+    part:'arm', up:70, down:-20, lunge:58, lean:9, hop:1, snd:'atk:maul', imp:{cols:BLOOD.concat(['#6a5a3a', '#efe6cf']), shape:['drop', 'chip'], n:11, spd:54, size:4.8, claws:'#efe6cf', clawN:4, clawAng:70, shake:4}},
+}};
+A.morrganSerpent = {moves:{
+  single:{t:'melee', part:'head', up:14, down:-24, dx:-14, lunge:62, lean:6, snd:'atk:venom', imp:{cols:['#9ad040', '#6a8a20', '#d8f070'], shape:['drop', 'drop', 'puff'], n:11, spd:46, size:4.4, claws:'#f2ead6', clawN:2, clawAng:85}},
+}};
+A.morrganHawk = {moves:{
+  multi:{t:'fn', fn:(c, mv) => { L.MOVES.melee(c, mv); L.pose; }, part:'arm', alt:'back', up:-40, down:30, lunge:90, lean:14, hop:1, snd:'atk:peck',
+    imp:{cols:['#c89a52', '#8a5a2a', '#f4ecd8'], shape:['feather', 'drop'], n:9, spd:50, size:4.4, claws:'#ffd860', clawN:3, clawAng:110}},
+}};
+const VIO = ['#9a5aff', '#5a2aa8', '#e0c8ff'], FIRE = ['#ffb030', '#ff6a1a', '#ffe08a'];
+A.malgrath = {moves:{
+  sovereignsedge:{t:'melee', part:'arm', up:-25, down:50, lunge:56, lean:6, snd:'atk:axe', trail:'#c8ccff', tip:[56, 30],
+    imp:{cols:VIO.concat(['#c8ccd8']), shape:['spark', 'shard'], n:10, spd:56, size:4.4, slash:'#e0e4ff', clawAng:-40, shake:3}},
+  dreadcommand:{t:'shot', part:'arm', up:-15, down:30, from:[62, 120], cast:'#9a5aff', proj:{kind:'wisp', col:'#9a5aff', col2:'#5a2aa8', size:8}, snd:'atk:shadow',
+    imp:{cols:VIO, shape:['wisp', 'shard'], n:9, spd:44, size:4.4, ring:'#9a5aff', grav:20}},
+  royalexecution:{t:'rain', part:'arm', up:-30, down:-10, fromSky:1, from:[60, 40], cast:'#ffd860', proj:{kind:'shard', col:'#ffd860', col2:'#9a5aff', size:9}, snd:'atk:axe',
+    imp:{cols:['#ffd860', '#9a5aff', '#c8203a'], shape:['shard', 'drop'], n:10, spd:50, size:4.6, slash:'#ffd860', clawAng:90, ring:'#ffd860'}},
+  summon:{t:'call', part:'arm', up:-30, from:[60, 40], col:'#9a5aff', cols:VIO, shape:'wisp', snd:'atk:shadow'},
+  hellfire:{t:'rain', part:'arm', up:-40, down:-20, fromSky:1, from:[60, 40], cast:'#ff6a1a', proj:{kind:'orb', col:'#ff8a2a', col2:'#ffd860', size:8}, snd:'atk:fire',
+    imp:{cols:FIRE, shape:['ember', 'drop'], n:10, spd:46, size:4.4, grav:-40, ring:'#ff6a1a'}},
+  moltencleave:{t:'pierce', part:'arm', up:-30, down:60, lunge:60, from:[56, 40], proj:{kind:'beam', col:'#ff8a2a', size:9}, beam:1, snd:'atk:firepunch',
+    imp:{cols:FIRE, shape:['ember', 'spark'], n:11, spd:52, size:4.6, slash:'#ffd860', clawAng:0, shake:3}},
+  gatheringdoomcataclysmnext:{t:'power', part:'arm', up:-30, col:'#9a5aff', cols:VIO, shape:'ember', snd:'atk:shadow'},
+  'cataclysm':{t:'slam', part:'arm', up:-40, down:50, ringCol:'#9a5aff', shake:5, snd:'atk:shadow', wave:{shape:'ember', cols:VIO.concat(FIRE), n:18, size:6, h:40},
+    imp:{cols:VIO.concat(FIRE), shape:['ember', 'shard'], n:12, spd:54, size:5, grav:-30, ring:'#9a5aff'}},
+  block:{t:'power', part:'arm', up:-30, col:'#9a5aff', cols:VIO, shape:'ember'},
+}};
+const CY = ['#8af0ff', '#3ab8e8', '#e8fcff'];
+A.vaelor = {moves:{
+  raiseaegis:{t:'fn', fn:(c, mv) => { L.MOVES.melee(c, mv); const [x, y] = L.figPt(c.e, 122, 132, '-'); L.later(200, () => { ring(x, y, '#8af0ff', 60, 0, 4); ring(x, y, '#8af0ff', 80, 120, 3); }); },
+    part:'arm', up:-20, down:50, lunge:50, snd:'atk:ram', imp:{cols:CY.concat(['#8a8e9a']), shape:['shard', 'chip'], n:10, spd:52, size:4.6, ring:'#8af0ff', shake:3}},
+  charging:{t:'fn', fn:(c) => { L.pose(c.e, [[200, {y:4, sy:.95, sx:1.03}], [500, {y:4, sy:.95}]], 700); const [x, y] = L.figPt(c.e, 122, 132, '-');
+    fx(700, p => { let s = ''; for(let i = 0; i < 10; i++){ const a = i * 36 + p * 90, r = 90 * (1 - ((p * 1.6 + i * .1) % 1)); s += `<circle cx="${n(x + Math.cos(a * Math.PI / 180) * r)}" cy="${n(y + Math.sin(a * Math.PI / 180) * r * .8)}" r="3" fill="#8af0ff" stroke="${OL}" stroke-width="1" opacity="${n(.9 * Math.min(1, (1 - p) * 3))}"/>`; } return s; });
+    flash(x, y, '#8af0ff', 40, 300, .3); L.snd('atk:beam'); }},
+  annihilationbeam:{t:'fn', fn:(c, mv) => { L.pose(c.e, [[60, {x:10, y:-4, sy:1.03}], [120, {x:-8, sy:.97}], [360, {x:-6}]], 600);
+    const A0 = L.figPt(c.e, 122, 132, '-'), tg = c.T.length ? c.T : L.heroes().slice(0, 2), bs = tg.map(box).filter(Boolean).sort((a, b) => a.x - b.x), far = bs[0];
+    if(!far) return; const B = [far.x - 60, far.y + far.h * .45]; flash(A0[0], A0[1], '#8af0ff', 50, 0, .35);
+    fx(460, p => { const w = 26 * (p < .25 ? p / .25 : 1 - seg(p, .6, 1)), y2 = A0[1] + (B[1] - A0[1]); return `<path d="M${n(A0[0])} ${n(A0[1])} L${n(B[0])} ${n(y2)}" stroke="${OL}" stroke-width="${n(w + 6)}" stroke-linecap="round" opacity=".5"/><path d="M${n(A0[0])} ${n(A0[1])} L${n(B[0])} ${n(y2)}" stroke="#3ab8e8" stroke-width="${n(w)}" stroke-linecap="round"/><path d="M${n(A0[0])} ${n(A0[1])} L${n(B[0])} ${n(y2)}" stroke="#e8fcff" stroke-width="${n(w * .35)}" stroke-linecap="round"/>`; }, 60);
+    L.later(120, () => shake(5, 300)); }, snd:'atk:beam', imp:{cols:CY, shape:['shard', 'spark'], n:12, spd:58, size:5, ring:'#8af0ff', grav:0}},
+  shieldbash:{t:'melee', part:'arm', alt:'back', up:-20, down:50, lunge:56, lean:8, snd:'atk:ram', imp:{cols:['#8a8e9a', '#8af0ff', '#c8ccd8'], shape:['chip', 'spark'], n:10, spd:52, size:4.6, ring:'#8af0ff', shake:3}},
+}};
+A.vaelor.moves.multi = A.vaelor.moves.shieldbash;
+const SUNC = ['#ffd860', '#ff9a2a', '#fff4c0'], UMB = ['#2a1a3a', '#7a4ad8', '#d81a2a'];
+A.khepri = {moves:{
+  risingsun:{t:'power', col:'#ffd860', cols:SUNC, shape:'ember', snd:'atk:fire'},
+  emerge:{t:'fn', fn:(c, mv) => { const b = box(c.e); if(b) sandPlume(b.cx, b.bot - 4, 1.4); L.MOVES.melee(c, mv); }, lunge:70, lean:6, hop:1, snd:'atk:maul',
+    imp:{cols:SAND.concat(SUNC), shape:['grain', 'ember'], n:12, spd:56, size:5, claws:'#e8b020', clawN:3, shake:4}},
+  solarbeam:{t:'pierce', anc:'sun', lunge:24, proj:{kind:'beam', col:'#ffb030', size:16}, beam:1, snd:'atk:beam',
+    imp:{cols:SUNC, shape:['ember', 'spark'], n:11, spd:52, size:4.8, grav:-30, ring:'#ffd860'}},
+  sunflare:{t:'rain', anc:'sun', cast:'#ffd860', proj:{kind:'orb', col:'#ffb030', col2:'#ffd860', size:9, arc:60}, snd:'atk:fire',
+    imp:{cols:SUNC, shape:['ember', 'drop'], n:10, spd:46, size:4.4, grav:-40, ring:'#ff9a2a'}},
+  sunset:{t:'melee', lunge:60, lean:6, snd:'atk:maul', imp:{cols:['#ff9a2a', '#7a4ad8', '#2a1a3a'], shape:['ember', 'chip'], n:10, spd:52, size:4.6, claws:'#ff9a2a', clawN:3}},
+  sandtomb:{t:'fn', fn:(c) => { L.pose(c.e, [[150, {y:-8, sy:1.04}], [360, {y:40, sy:.75}]], 560); L.later(250, () => { const b = box(c.e); if(b) sandPlume(b.cx, b.bot - 4, 1.6); }); L.snd('sandfx'); }},
+  umbralbite:{t:'melee', lunge:80, lean:10, hop:1, snd:'atk:bite', imp:{cols:UMB, shape:['shard', 'drop'], n:11, spd:54, size:4.8, claws:'#d81a2a', clawN:4, clawAng:85, shake:3}},
+  blackcorona:{t:'rain', anc:'sun', cast:'#7a4ad8', proj:{kind:'orb', col:'#2a1a3a', col2:'#7a4ad8', size:9, arc:50}, snd:'atk:shadow', imp:{cols:UMB, shape:['shard', 'wisp'], n:10, spd:46, size:4.4, ring:'#7a4ad8'}},
+  devourthesun:{t:'slam', ringCol:'#7a4ad8', shake:5, snd:'atk:shadow', wave:{shape:'shard', cols:UMB, n:18, size:6, h:40}, imp:{cols:UMB, shape:['shard', 'drop'], n:12, spd:54, size:5, ring:'#d81a2a'}},
+  block:{t:'power', col:'#ffd860', cols:SUNC, shape:'ember'},
+}};
+/* ---------- Event-Elites ---------- */
+const MOLT = ['#ffb030', '#ff6a1a', '#ffe08a', '#5a5e6a'];
+A.smith = {moves:{
+  stoketheforge:{t:'power', part:'arm', up:20, col:'#ff6a1a', cols:FIRE, shape:'ember', snd:'atk:fire'},
+  hammerblow:{t:'melee', part:'arm', up:40, down:-55, lunge:52, lean:9, hop:1, snd:'atk:hammer', trail:'#ffb030', tip:[58, 50],
+    imp:{cols:MOLT, shape:['ember', 'spark', 'chip'], n:13, spd:58, size:5, ring:'#ffb030', shake:4, ground:'#ff6a1a'}},
+  moltenspray:{t:'shot', part:'arm', up:20, down:-30, from:[50, 70], proj:{kind:'drop', col:'#ff8a2a', col2:'#ffd860', size:7, arc:50}, each:1, snd:'atk:fire',
+    imp:{cols:FIRE, shape:['drop', 'ember'], n:10, spd:42, size:4.4, grav:120}},
+  temper:{t:'fn', fn:(c) => { L.pose(c.e, [[100, {y:-4, p:{arm:{r:30}}}], [180, {y:3, sy:.96, p:{arm:{r:-30}}}], [300, {y:-2, p:{arm:{r:24}}}], [380, {y:3, sy:.96, p:{arm:{r:-30}}}]], 620);
+    [180, 380].forEach(t => L.later(t, () => { const [x, y] = L.figPt(c.e, 130, 200, '-'); burst(x, y, {n:10, cols:FIRE, shape:'spark', spd:50, dir:-90, spread:150, grav:120, size:3.4, life:420}); L.snd('hammer'); })); }},
+  single:{t:'melee', part:'arm', up:40, down:-50, lunge:50, snd:'atk:hammer', imp:{cols:MOLT, shape:['ember', 'spark'], n:10, spd:52, size:4.6}},
+}};
+const DMN = ['#c8203a', '#5a0a1a', '#ffd860', '#2a0408'];
+A.hollowdemon = {moves:{
+  single:{t:'melee', part:'arm', up:60, down:-25, lunge:64, lean:9, hop:1, snd:'atk:claw', trail:'#ff4a3a', tip:[30, 128],
+    imp:{cols:DMN, shape:['drop', 'shard'], n:10, spd:50, size:4.6, claws:'#ff6a4a', clawN:3, clawAng:55, shake:2}},
+  devour:{t:'melee', part:'head', up:14, down:-22, dx:-10, lunge:70, lean:10, hop:1, snd:'atk:bite', imp:{cols:DMN, shape:['drop', 'shard'], n:12, spd:54, size:4.8, claws:'#f2ead6', clawN:4, clawAng:85, shake:3}},
+}};
+A.hollowdemon.moves.unmake = A.hollowdemon.moves.devour;
+const PRISM = ['#ff6a8a', '#ffd860', '#6ae0ff', '#b08aff'];
+A.crystalgiant = {moves:{
+  crystalfist:{t:'melee', part:'arm', up:110, down:20, lunge:50, lean:8, snd:'atk:maul', trail:'#9ad8ff', tip:[26, 178],
+    imp:{cols:['#bfe8ff', '#6ab8e8', '#e8f8ff'], shape:'shard', n:12, spd:56, size:5.4, shake:3, ring:'#9ad8ff'}},
+  refract:{t:'fn', fn:(c) => { L.pose(c.e, [[60, {y:-4, sy:1.03}], [120, {y:2, sy:.97}]], 420); const A0 = L.srcPt(c, {anc:'core'}), tg = c.T.length ? c.T : L.heroes().slice(0, 1);
+      flash(A0[0], A0[1], '#e8f8ff', 40, 0, .35);
+      tg.forEach((h, i) => { const b = box(h); if(b) L.proj(A0, [b.cx, b.y + b.h * .45], 90, {kind:'beam', col:PRISM[i % 4], size:i ? 4 : 7}, 40); }); },
+    snd:'atk:light', imp:{cols:PRISM, shape:['shard', 'spark'], n:10, spd:50, size:4.4, grav:0, ring:'#e8f8ff'}},
+}};
+const SPIR = ['#8af0ff', '#3ab8e8', '#e8fcff', '#6a5a3a'];
+A.spiritbear = {moves:{
+  crushingpaw:{t:'melee', part:'arm', up:70, down:-20, lunge:58, lean:9, hop:1, snd:'atk:maul', imp:{cols:SPIR, shape:['shard', 'chip'], n:11, spd:54, size:4.8, claws:'#e8fcff', clawN:4, clawAng:70, shake:3}},
+  maul:{t:'melee', part:'head', up:14, down:-22, lunge:70, lean:10, hop:1, snd:'atk:bite', imp:{cols:SPIR, shape:['shard', 'wisp'], n:12, spd:56, size:5, claws:'#e8fcff', clawN:2, clawAng:85, shake:3}},
+  block:{t:'guard', part:'arm', up:20, shell:{kind:'hex', col:'#8af0ff', n:11}, snd:'atk:wind'},
+  single:{t:'melee', part:'arm', up:70, down:-20, lunge:56, snd:'atk:maul', imp:{cols:SPIR, shape:'shard', n:10, spd:52, size:4.6, claws:'#e8fcff', clawN:4}},
 }};
 /* Parier-Schimmer vor der Figur */
 const shellG = (b, p, c) => `<path d="M${n(b.x + b.w * .2)} ${n(b.y + b.h * .2)} Q${n(b.x - 6)} ${n(b.y + b.h * .5)} ${n(b.x + b.w * .2)} ${n(b.y + b.h * .85)}" stroke="${c}" stroke-width="4" fill="none" opacity="${n(.6 * (1 - p))}"/>`;
