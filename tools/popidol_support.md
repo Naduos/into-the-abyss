@@ -197,3 +197,6 @@ Werte-Basis (Median): Common 1 E ≈ 6 Schaden / 5 Block; Step Into the Light (C
 3. Residency und Crowd Goes Wild: nach Sim ggf. Schwelle 12 bzw. Kosten 4 Cheer.
 4. Star Maker Foil: Kosten −1 (Standard) oder lieber +5 Cheer?
 5. Big Reveal bei Melody: +2 Cheer pro Runde als Ersatz ok?
+
+## Nutzer-Feedback 06.12. 13:55
+- Guest Spot: nur noch 1 Runde Timed Spotlight (statt 2); Upgrade: bekommt Initiate (statt +1 Runde).
