@@ -830,6 +830,9 @@ R("""      <button class="mbtn" id="mBack">Back</button>
 # der neue Phasen-Intent kommt beim normalen Würfeln am Ende des Gegnerzugs (turn = 0 → erster Phasenzug). Gilt für Malgrath und Khepri.
 R("""    e.turn = 0; rollIntent(e);""", """    e.turn = 0; updateUnit(e);""")
 
+# 06.12.: High Roller wuerfelt ueber thRoll (Luck = 2 Wuerfel/hoeherer zaehlt, Rigged, Lady Luck, Hot Streak, Jackpot-Folgen, Sore Loser)
+R("""  const r = 1 + Math.floor(rng() * 6);
+  diceAnim(h, r); histNote(`🎲 rolled a ${r}`); await sleep(900);""", """  const r = (await thRoll(h)).r; await sleep(PREVIEW ? 0 : 500);""")
 # 01.12.: High Roller (Thief, Epic) war in der Grundfassung zu schwach (Gold-Gewinn 20 < Kosten 25): Basis spend 20, Verlust 8 HP, Gold-Gewinn 30; Upgrade bleibt darueber
 R("""spec:'thief', cost:1, type:'skill', ax:{spend:25, dice:1}, selfOnly:true, up:{ax:{spend:-10, dice:1}}, upText:'Spend 15 Gold, better odds'},""", """spec:'thief', cost:1, type:'skill', ax:{spend:20, dice:1}, selfOnly:true, up:{ax:{spend:-5, dice:1}}, upText:'Spend 15 Gold, better odds'},""")
 R("""'Roll a die: <b>1</b> lose 5 HP; <b>2–3</b> gain 20 Gold; <b>4–5</b> draw 3, gain 1 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 10 HP; <b>3–4</b> gain 20 Gold; <b>5</b> draw 3, gain 2 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.'""", """'Roll a die: <b>1</b> lose 5 HP; <b>2–3</b> gain 30 Gold; <b>4–5</b> draw 3, gain 1 Energy; <b>6</b> gain 30 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 8 HP; <b>3–4</b> gain 30 Gold; <b>5</b> draw 3, gain 2 Energy; <b>6</b> gain 30 Gold, draw 3, gain 2 Energy.'""")

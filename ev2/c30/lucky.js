@@ -104,9 +104,8 @@ C3_FOILCOST.add('thLady');
     return out; }; }
 /* Bedingung "Jackpot": nur grün, wenn der nächste Wurf sicher ein Jackpot ist (Rigged) */
 { const _co = cndOn; cndOn = function(key, n){ if(key === 'thJackpot'){ const x = CND_CTX; return !!(x && x.live && x.h && (x.h.thRigged || 0) > 0); } return _co.apply(this, arguments); }; }
-/* Keywords: Edelstein-Zeile, High Roller würfelt ohne Luck (kein Roll-Hover) */
+/* Keywords: Edelstein-Zeile (High Roller würfelt jetzt über thRoll: Luck, Rigged, Hot Streak … und zeigt Roll-Hover) */
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments); try { if(s && s.ax && s.ax.gemLuck > 0) add('Luck'); } catch(e){} return r; }; }
-{ const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments); try { if(c && c.key === 'highroller' && Array.isArray(r)) return r.filter(n => (Array.isArray(n) ? n[1] : n) !== 'Roll'); } catch(e){} return r; }; }
 
 /* ---------- Spec-Edelstein "Lucky" (Thief): ab Legendary, Prismatic: 2 Luck und Maximum 6 ---------- */
 GEM_TYPES.luckgem = {name:'Lucky', spec:'thief', minTier:5, noFleet:true, prism:true, color:'#2fd062', adj:'Lucky',
