@@ -209,3 +209,57 @@ function c3SnapDone(d, t0, prevHash){
     return r; }; }
 /* Desync: der Gast meldet ihn (dsrep) kurz vor 'needsync' – der Host schickt dann seinen Stand mit Anlass 'desync' */
 { const _dg = c3DsGot; c3DsGot = function(d){ try { if(d && d.me) (NET.c3ds = NET.c3ds || {})[d.me] = Date.now(); } catch(e){} return _dg.apply(this, arguments); }; }
+/* 06.12.: Pause nur im Solo-Spiel. Wurde das Menü solo geöffnet (S.paused = true) und dann über Players -> Invite friends
+   ein Koop-Raum geöffnet, blieb die Pause stehen: Gast-Aktionen zogen beim Host die Energie ab, ihre Wirkung (sleep wartet
+   auf !S.paused) kam erst nach closeMenu -> Host und Gast verschieden. Jetzt wirkt S.paused nur, solange S.mode 'solo' ist,
+   egal an welcher Stelle der Modus wechselt. */
+{ let _c3p = !!S.paused;
+  Object.defineProperty(S, 'paused', {configurable:true, enumerable:true,
+    get(){ return _c3p && S.mode === 'solo'; },
+    set(v){ _c3p = !!v; } }); }
+/* 06.12.: "Joining…" hängt nicht mehr ohne Ende.
+   Host: hat er (nach Continue aus einem Raum-Schnappschuss) kein volles Aktions-Protokoll, schickt er auf 'needfull' einen
+   frischen Schnappschuss (bis zu 3x je Spieler), danach 'syncfail' mit klarer Meldung beim Gast.
+   Gast: kommt in 'Joining…' 20 s lang nichts an, fragt er erneut (needsync, bis zu 3x), danach Meldung mit Retry/Save log. */
+{ const _sf = _c3SendFull; _c3SendFull = function(to){
+    const from = NET.runStart || 1; let gap = false; for(let q = from; q <= NET.seq; q++) if(!NET.log[q]){ gap = true; break; }
+    if(!gap) return _sf.apply(this, arguments);
+    const R = NET.c3fullTry = NET.c3fullTry || {}, T = NET.c3fullAt = NET.c3fullAt || {};
+    if(Date.now() - (T[to] || 0) > 60000) R[to] = 0;                      // neuer Versuch später: Zähler zurück
+    R[to] = (R[to] || 0) + 1; T[to] = Date.now();
+    if(R[to] > 3){ alog('coop: full action log not available and state send failed 3x, telling the player');
+      NET.g && NET.g.emit('syncfail', {to}).catch(() => {}); return; }
+    alog(`coop: full action log not available (continued from a room snapshot), sending the current state again (try ${R[to]})`);
+    setTimeout(() => c3SnapSend(to, 'retry').catch(e => { alog('coop: state send failed (' + (e && e.message) + ')'); NET.g && NET.g.emit('syncfail', {to}).catch(() => {}); }), 400 * R[to]);
+  }; }
+function c3JoinFail(why){
+  alog('coop: joining failed (' + why + ')');
+  showOverlay(`<h1>Could not join</h1><p>The host's game could not be loaded (${why}). Try again, or ask the host to save, continue and invite you once more.</p>
+    <div class="mrow"><button class="mbtn" id="c3JoinRetry">Try again</button>${C3_LOGBTN}</div>`, null);
+  const b = document.getElementById('c3JoinRetry');
+  if(b) b.onclick = () => { NET.c3jf = false; NET.c3lj = {at:Date.now(), n:0}; NET.lateJoin = true; NET.sync = null; NET.pend = {};
+    showOverlay(`<h1>Joining…</h1><p>Loading the run from the host.</p><div class="spinner"></div>`, null);
+    NET.g && NET.g.emit('needsync', {me:NET.me}).catch(() => {}); };
+}
+const C3_JOIN_WAIT = 20000;
+function c3JoinWatch(){                                                   // Gast: Zeitlimit + Wiederholung, solange 'Joining…'
+  if(NET.isHost || !NET.g || !NET.lateJoin || C3SV.resuming || NET.c3jf){ if(!NET.lateJoin) NET.c3lj = null; return; }
+  const now = Date.now(), L = NET.c3lj = NET.c3lj || {at:now, n:0};
+  if(NET.snapIn || NET.sync) L.at = Math.max(L.at, NET.c3rx || 0);     // es kommen gerade Teile an
+  if(now - Math.max(L.at, NET.c3rx || 0) < C3_JOIN_WAIT) return;
+  if(L.n >= 3){ NET.c3jf = true; c3JoinFail('no answer from the host'); return; }
+  L.n++; L.at = now; alog(`coop: no data from the host for ${C3_JOIN_WAIT / 1000} s, asking again (${L.n}/3)`);
+  NET.snapIn = null; NET.sync = null;
+  NET.g.emit('needsync', {me:NET.me}).catch(() => {});
+}
+{ const _jg4 = joinGame; joinGame = async function(){
+    const r = await _jg4.apply(this, arguments);
+    try { if(NET.g && !NET.isHost && !NET.c3jwOn){ NET.c3jwOn = true; NET.c3jf = false; NET.c3lj = null;
+      ['snapx', 'sync'].forEach(t => listen(t, () => { NET.c3rx = Date.now(); }));
+      listen('syncfail', msg => { const d = msg.data; if(!d || d.to !== NET.me || (NET.hostPeer && msg.peer !== NET.hostPeer)) return;
+        NET.c3jf = true; c3JoinFail('the host has no complete copy of the run'); });
+      clearInterval(NET.c3jw); NET.c3jw = setInterval(() => { try { c3JoinWatch(); } catch(e){} }, 2000);
+    } } catch(e){}
+    return r; }; }
+{ const _ln3 = leaveNet; leaveNet = async function(){ NET.c3jwOn = false; clearInterval(NET.c3jw); NET.c3jw = null; NET.c3fullTry = {}; return _ln3.apply(this, arguments); }; }
+{ const _sd = c3SnapDone; c3SnapDone = function(){ NET.c3jf = false; NET.c3lj = null; return _sd.apply(this, arguments); }; }

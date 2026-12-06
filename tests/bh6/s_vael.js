@@ -1,0 +1,10 @@
+for(let i = 0; i < 600 && S.phase !== "hero"; i++) await new Promise(r => setTimeout(r, 50)); await __idle();
+const kn = S.heroes.knight, mg = S.heroes.mage;
+heroList().forEach(h => { h.hp = h.maxHp = 400; h.block = 0; for(const k in h.status) delete h.status[k]; }); applyStatus(kn, "thorns", 40);
+const e = S.enemies.find(x => x.key === 'aegis'); S.enemies.forEach(x => { if(x !== e){ x.dead = true; x.hp = 0; } });
+e.aegisL = [30, 30, 30]; e.status.aegis = 30;
+e.intent = {atk:'pierce', dmg:52, vaBase:52, perLayer:4, needsAegis:true, name:'Annihilation Beam'}; e.intentDone = false; vaSyncBeam(e);
+const shown = intentValue(e, e.intent.dmg), log = [];
+const _dd = dealDamage; dealDamage = function(t, a){ if(t && t.hero) log.push([t.id, a, (e.aegisL||[]).length]); return _dd.apply(this, arguments); };
+await enemyAct(e); await __idle(); dealDamage = _dd;
+return JSON.stringify({shown, log, layersAfter: (e.aegisL||[]).length});

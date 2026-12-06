@@ -10,6 +10,8 @@ const NH = () => Math.max(1, (S.party || []).length);
 const MVX = 1.45;
 const sc = (e, base, single) => Math.max(1, Math.round(base * (e.mult || 1) * MVX * (single ? (PARTY_DMG[NH()] || 1) : 1)));
 const EV = e => e.elv || (e.elv = {});
+const gripDmg = e => sc(e || {}, NH() >= 3 ? 9 : 6, false);       // 06.12.: Griff-Schaden je Gegnerzug (Tooltip == Wirkung, skaliert wie jeder Gegnerschaden)
+const gripGolem = u => (S.enemies || []).find(e => e.elk === 'bramblegolem' && !e.dead && EV(e).grip && (!u || EV(e).grip.h === u.id)) || (S.enemies || []).find(e => e.elk === 'bramblegolem');
 const isEl = (e, k) => !!e && e.elk === k;
 const front = () => formationLiving()[0];
 const rootFx = (u, c) => { if(PREVIEW) return; try { AX.sparks(u, c, 6, {dist:40, sz:5, shape:'shard', spin:4, dur:520}); } catch(x){} };
@@ -27,7 +29,7 @@ ST('vineSeed', `<ellipse cx="20" cy="26" rx="13" ry="16" fill="#6a8a2a" stroke="
 ST('bGrip', `<path d="M8 40 L8 20 Q8 10 14 12 L14 8 Q14 2 20 4 L20 6 Q24 0 28 4 L28 8 Q34 6 34 14 L34 26 Q34 40 20 42Z" fill="#4a8a2a" stroke="#1a2a08" stroke-width="3"/><path d="M14 16 L10 12 M22 12 L22 6 M30 14 L34 10" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`,
   n => `Bramble Grip ${n}: holds a hero. ${n} more damage breaks the grip and leaves the Bramble Golem Vulnerable. Unremovable.`);
 ST('gripped', `<path d="M4 8 Q20 20 36 8 M4 24 Q20 36 36 24 M4 40 Q20 46 36 40" stroke="#4a8a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 12 L4 8 M32 12 L36 8 M8 28 L4 24 M32 28 L36 24" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`,
-  () => `Gripped: held by the Bramble Golem. Takes 6 damage at the start of each enemy turn until the golem lets go. Unremovable.`, {flag:true});
+  (n, u) => `Gripped: held by the Bramble Golem. Takes ${gripDmg(gripGolem(u))} damage at the start of each enemy turn until the golem lets go. Unremovable.`, {flag:true});
 ST('chalice', `<path d="M8 6 H32 Q32 24 20 26 Q8 24 8 6Z" fill="#c8a030" stroke="#5a3a08" stroke-width="3"/><path d="M12 10 H28 Q28 20 20 22 Q12 20 12 10Z" fill="#b01a2a"/><path d="M20 26 V36 M10 40 H30" stroke="#5a3a08" stroke-width="4" stroke-linecap="round"/>`,
   (n, u) => `Blood Chalice ${n}: stores the blood it drains. Drink Deep heals the Vampire Lord by ${n}. A single hit of ${elThr(u, .05)}+ damage spills half. Unremovable.`);
 ST('phylactery', `<path d="M12 12 H28 L32 24 Q32 40 20 42 Q8 40 8 24Z" fill="#2a5a3a" stroke="#0a1a10" stroke-width="3"/><path d="M20 4 Q28 12 20 20 Q12 12 20 4Z" fill="#7aff6a" stroke="#1a4a10" stroke-width="2"/>`,
@@ -37,7 +39,7 @@ ST('undying', `<circle cx="20" cy="22" r="15" fill="#2a4a3a" stroke="#0a1a10" st
 ST('boneWard', `<path d="M20 3 L35 9 V24 Q35 38 20 43 Q5 38 5 24 V9Z" fill="#e8e0cc" stroke="#4a4a3a" stroke-width="3"/><circle cx="14" cy="20" r="3.5" fill="#2a2a1a"/><circle cx="26" cy="20" r="3.5" fill="#2a2a1a"/><path d="M15 31 H25" stroke="#2a2a1a" stroke-width="3"/>`,
   () => `Bone Ward: while Raised Bones stand, 40% of every hit on the Necromancer is split evenly among all his Raised Bones instead. Poison and Burn ignore it. Unremovable.`, {flag:true});
 ST('enGarde', `<path d="M6 40 L32 8 M34 40 L8 8" stroke="#b8d8ff" stroke-width="4" stroke-linecap="round"/><path d="M4 12 L12 4 M36 12 L28 4" stroke="#4a6a9a" stroke-width="4" stroke-linecap="round"/>`,
-  () => `En Garde: every hit against the Phantom Duelist is answered with damage to the attacker (at most once per hero each round). Unremovable.`, {flag:true});
+  (n, u) => `En Garde: every attack hit against the Phantom Duelist is answered with ${u && !u.hero ? sc(u, 2, true) : 2} damage to the attacker (at most once per hero each round, not from Thorns). Unremovable.`, {flag:true});
 ST('exposed', `<path d="M20 4 L32 40" stroke="#b8d8ff" stroke-width="4" stroke-linecap="round"/><path d="M26 22 L16 26 L24 32" stroke="#ff6a4a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   () => `Exposed: takes 25% more damage. Unremovable.`, {flag:true});
 ST('challenged', `<path d="M10 40 V20 Q10 12 18 12 H30 V28 Q30 40 20 42Z" fill="#d8ecff" stroke="#3a5a8a" stroke-width="3"/><path d="M14 12 V4 M20 12 V2 M26 12 V4" stroke="#3a5a8a" stroke-width="4" stroke-linecap="round"/>`,
@@ -97,7 +99,7 @@ const heroTotalHp = h => h.hp;
 
 /* ---------- Zustand und Spiegelung ---------- */
 const mirror = (e, k, v, keepZero) => { if(v > 0) e.passive[k] = v; else if(keepZero) e.passive[k] = '0'; else delete e.passive[k]; };
-const pressureOf = e => { const it = e.intent; if(!it || it.elx === 'vent' && false) return 0; const idx = ((e.turn || 1) - 1) % 5; return idx <= 3 ? Math.max(0, Math.min(3, idx - (e.status.ice || 0))) : 0; };
+const pressureOf = e => { const it = e.intent; if(!it || it.elx === 'vent' && false) return 0; const idx = ((e.turn || 1) - 1) % 5; return idx <= 3 ? Math.max(0, Math.min(3, idx - (e.status.ice || 0) - ((e.elv && e.elv.ventCut) | 0))) : 0; };
 const SYNC = {
   thornwood: e => { const r = EV(e).ring || 0; mirror(e, 'growthRing', r, true); e.passive.thorns = 3 + r; },
   vampirelord: e => mirror(e, 'chalice', EV(e).chal || 0, true),
@@ -139,7 +141,7 @@ P('necromancer', {elk:'necromancer', passive:{summoner:1, boneWard:1}, hp:64, de
     if(m < need && alive().length < 5 && e.turn % 2 === 1) return {summon:'bones', block:8, name:'Raise Dead'};
     return e.turn % 2 ? {healAllies:6, atk:'normal', dmg:7, name:'Dark Mending'} : {atk:'splash', dmg:7, weak:1, name:'Soul Drain'}; }});
 P('phantomduel', {elk:'phantomduel', hp:90, desc:'Phases in and out. Phantom rounds answer every hit with a counter, solid rounds expose him and he challenges his best attacker.'});
-P('juggernaut', {elk:'juggernaut', passive:{}, hp:125, desc:'Boiler pressure builds each turn until Full Steam, then it must vent. Ice cools the boiler.',
+P('juggernaut', {elk:'juggernaut', passive:{}, hp:125, desc:'A brass war engine on legs. Boiler pressure builds each turn until Full Steam, then it must vent. Ice cools the boiler.',
   ai:e => { const t = (e.turn - 1) % 5; return [{block:14, atk:'normal', dmg:7, name:'Grind'}, {atk:'pierce', dmg:8, brittle:1, elx:'pw', name:'Piston Punch'}, {atk:'front', dmg:14, elx:'pw', name:'Steamroll'},
     {atk:'pierce', dmg:12, elx:'fs', name:'Full Steam!'}, {elx:'vent', name:'Venting'}][t]; }});
 P('granitetitan', {elk:'granitetitan', passive:{stonePlates:3}, desc:'Plated in Stone Plates that shrug off damage. Crack them with big single-target hits.',
@@ -254,7 +256,7 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
           case 'vampirelord': if(amount >= elThr(t, .05) && single){ ev.chal = Math.floor((ev.chal || 0) / 2); sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c01a2a', '#ff6a7a'], 9, {dist:50, sz:5, shape:'drop', grav:50, dur:560}); } catch(x){} updateUnit(t); } } break;
           case 'granitetitan': if(single && ev.plates > 0 && amount >= Math.max(1, Math.round(12 * t.mult))){ ev.plates--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#8a8a94', '#5a5a64', '#e0a050'], 9, {dist:52, sz:6, shape:'shard', spin:5, grav:44, dur:560}); } catch(x){} updateUnit(t); } } break;
           case 'phantomduel': ev.dmgBy = ev.dmgBy || {}; { const k = S.round + ':' + A.id; ev.dmgBy[k] = (ev.dmgBy[k] || 0) + Math.max(lost, 0); }
-            if(t.status && t.status.intangible) phCounter(t, A); break;
+            if(t.status && t.status.intangible && !S._thornDmg && !C3_ACTING.has(t)) phCounter(t, A); break;   // 06.12.: nur echte Helden-Treffer, kein Rueckschlag (Thorns/Ruestung) waehrend seines eigenen Angriffs
           case 'runeshaman': { const Y = 2 + 2 * NH(); if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; } ev.hits++; if(ev.hits % Y === 0 && ev.runes > 0){ ev.runes--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#7ad8ff', '#fff06a'], 8, {dist:44, sz:4, shape:'glint', dur:480}); } catch(x){} updateUnit(t); } } break; }
           case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ t.passive.thorns = Math.min(5, (t.passive.thorns || 2) + 1); if(!PREVIEW) updateUnit(t); } break;
         }
@@ -439,7 +441,7 @@ const hatch = async egg => {
     try {
       if(e.mirage) return;                                          // Mirages tun nichts
       switch(e.elk){
-        case 'bramblegolem': { const g = ev.grip; if(g){ const h = S.heroes[g.h]; if(h && !h.dead){ const pa = S.actor; S.actor = e; try { dealDamage(h, sc(e, NH() >= 3 ? 9 : 6, false)); } finally { S.actor = pa; } checkHeroDeaths(); await sleep(200); } else gripRelease(e, false); }
+        case 'bramblegolem': { const g = ev.grip; if(g){ const h = S.heroes[g.h]; if(h && !h.dead){ const pa = S.actor; S.actor = e; try { dealDamage(h, gripDmg(e)); } finally { S.actor = pa; } checkHeroDeaths(); await sleep(200); } else gripRelease(e, false); }
           if(it.elx === 'hug'){ const t = atkTargets(e, it)[0]; ev.hugT = t && t[0].id; } break; }
         case 'lichking': if(it.elx === 'rise'){ ev.hollow = false; delete e.status.intangible; e.hp = Math.max(1, Math.ceil(e.maxHp * .3)); e.passive.undying = 1; floatText(e, 'Rises!', 'heal-f'); updateUnit(e); await sleep(500); skip = true; } break;
         case 'phantomduel': if(!(e.status && e.status.intangible)){ const h = challengeTarget(e); if(h){ ev.chal = h.id; applyStatus(h, 'challenged', 1); await sleep(250); } } break;
@@ -527,7 +529,7 @@ window.EL_NOTES = {
   lichking:'Phylactery (Objekt, 20 HP x Biomfaktor, Armored 2): solange es steht, steht der Lich nach dem Tod mit 30 % HP wieder auf (Hollow-Runde). Zerbricht es: Lich Vulnerable 2, alle Hex-Karten verschwinden.',
   necromancer:'Bone Ward: solange Raised Bones stehen, werden 40 % jedes Treffers gleichmaessig auf alle Raised Bones verteilt (Rest der Reihe nach). DoT ignoriert den Ward. Raise Dead ab < 2 Bones (3-4 Helden: < 3), hoechstens jeden 2. Zug (ungerade Zuege).',
   phantomduel:'Phantom-Runde: En Garde (2 Konterschaden pro Treffer (alle Heldenzahlen), max 1 pro Held und Runde). Feste Runde: Exposed (+25 % Schaden), er fordert den staerksten Angreifer heraus (Challenged).',
-  juggernaut:'Pressure 0-3 (+3 Schaden pro Punkt), Zyklus 5: Grind, Piston Punch, Steamroll, Full Steam, Venting (kein Angriff, Vulnerable 2). Jeder Ice-Stapel senkt den Druck um 1, Frozen verschiebt den Zyklus.',
+  juggernaut:'Pressure 0-3 (+2 Schaden pro Punkt), Zyklus 5: Grind, Piston Punch, Steamroll, Full Steam, Venting (kein Angriff, Vulnerable 2). Jeder Ice-Stapel senkt den Druck um 1, Frozen verschiebt den Zyklus.',
   granitetitan:'Stone Plates 3: jeder Treffer -N Schaden; ein Einzelziel-Treffer ab 12 x Biomfaktor bricht eine Platte (Area/Splash/Zufall nicht); 0 Platten = Crumbling (+25 %). Titan Fist +2 pro Platte, Stone Skin +1 Platte.',
   dwarfthane:'Shield Wall: steht ein Verbuendeter vor ihm, nehmen Einzeltreffer 50 % weniger (Flaeche, Zufall, DoT ignorieren). War Horn ruft genau einen Tank (Pebble Golem oder Shieldbearer im Wechsel), nie mehr als einen vor ihm; nach dessen Tod Neubeschwoerung nach 1-2 Runden. Ohne Wand: Last Stand +2 Str.',
   runeshaman:'Storm Runes (max 4): Gather +2, Static +1. Lightning Storm = Runen+1 Blitze auf Zufallshelden, danach 0. Je 2 + 2 x Heldenzahl Treffer pro Runde erden eine Rune.',
@@ -546,3 +548,24 @@ window.EL_NOTES = {
         L.forEach(x => { x.classList.remove('lethal', 'broken', 'healprev', 'selfhurt'); x.innerHTML = '<b>?</b>'; x.dataset.tip = 'Hidden among Mirages'; }); } } catch(x){}
     return r; }; }
 { const _sfMd = startFight; startFight = async function(){ const r = await _sfMd.apply(this, arguments); try { if((S.enemies || []).some(x => x.elk === 'miragedjinn')) mdSync(); } catch(x){} return r; }; }
+/* 06.12.: Rally-Strength, die ein allein stehender Gegner VOR seinem eigenen Angriff auf sich legt (Scarab Queen „Royal Mandible“,
+   Taktiker „Battle Cry“), zählt in Intent und Schadensvorschau schon mit (vorher 1 zu wenig angezeigt). Nur Anzeige, Zustand bleibt gleich. */
+const c3RallySelf = e => { const it = e && e.intent; const A = it && it.rallyStr && it.dmg && !e.dead && !e.frozen && !e.mindStun && !e.intentDone ? alive() : null;
+  return A && A.length === 1 && A[0] === e ? it.rallyStr : 0; };
+function c3WithRally(list, fn){
+  const hold = [];
+  for(const e of list){ const r = c3RallySelf(e); if(r){ hold.push([e, 'strength' in e.status, e.status.strength]); e.status.strength = (e.status.strength || 0) + r; } }
+  try { return fn(); } finally { for(const [e, had, v] of hold){ if(had) e.status.strength = v; else delete e.status.strength; } }
+}
+{ const _ihR = intentHTML; intentHTML = function(e){ const a = arguments; return c3WithRally([e], () => _ihR.apply(this, a)); }; }
+{ const _ifR = incomingFor; incomingFor = function(h){ const a = arguments; return c3WithRally(alive(), () => _ifR.apply(this, a)); }; }
+/* 06.12.: Ein Schwung (Treffer k) eines Gegnerangriffs hat für alle Ziele denselben Wert, berechnet beim ersten Ziel
+   (Mehrziel: Pierce/Splash/AoE). Rückschlag des ersten Ziels (Thorns bricht eine Aegis-Schicht, Gegner fällt und verliert
+   Strength) senkt nicht mehr den Treffer aufs zweite Ziel (Vaelor Beam 59->26, Cataclysm 37->30, Blood Feast 14->13).
+   Spätere Schwünge (k+1) rechnen neu. Nur lokal (WeakMap), kein Zufall -> koop-gleich. */
+const C3_SWING = new WeakMap(), C3_ACTING = new WeakSet();   // C3_ACTING: Gegner führt gerade seine Aktion aus
+function c3SwingVal(e, it, k){ const c = C3_SWING.get(e); if(c && c.it === it && c.k === k) return c.v; const v = attackValue(e, it.dmg); C3_SWING.set(e, {it, k, v}); return v; }
+{ const _eaS = enemyAct; enemyAct = async function(e){
+    if(!e) return _eaS.apply(this, arguments);
+    C3_SWING.delete(e); const was = C3_ACTING.has(e); C3_ACTING.add(e);
+    try { return await _eaS.apply(this, arguments); } finally { if(!was) C3_ACTING.delete(e); C3_SWING.delete(e); } }; }

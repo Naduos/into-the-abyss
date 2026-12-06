@@ -12,3 +12,6 @@ _sub(r"if\(t && !t\.hero && t\.status && t\.status\.aegis && amount > 0\)\{ cons
      "if(t && !t.hero && t.status && t.status.aegis && amount > 0){ amount = bsAegisHit(t, amount); updateUnit(t); if(amount <= 0) return; }")
 # Malgrath: Schaden/Block-Faktor 1,15 -> 1,10
 R("const MVk = e.key === 'boss' ? 1.15 : 1;", "const MVk = e.key === 'boss' ? 1.10 : 1;")
+# 06.12.: Ein Schwung eines Gegnerangriffs trifft alle Ziele mit demselben Wert (Intent == Wirkung). Vorher konnte der Rueckschlag
+# des ersten Ziels (Thorns bricht Aegis-Schicht, Gegner stirbt und verliert Strength) den Wert fuer das zweite Ziel senken.
+R("let v = attackValue(e, it.dmg); if(m !== 1) v = Math.max(1, Math.round(v * m));", "let v = c3SwingVal(e, it, k); if(m !== 1) v = Math.max(1, Math.round(v * m));")
