@@ -74,10 +74,10 @@ C.sgextset = {name:'Extended Set', rarity:'common', cost:0, type:'skill', draw:1
   c3fix:(s, x, L) => { L.unshift('Spend 2 Cheer.', `Every timed <b>${SP}</b> lasts 1 more round.`); }};
 C.sgpassmic = {name:'Pass the Mic', rarity:'uncommon', cost:1, type:'skill', allyTarget:true, ax:{c3:'pipm', piR:2}, up:{cost:-1}, upText:'Costs 0', c3kw:[SP],
   c3txt:(s, x, b) => [`Move the <b>${SP}</b> to the hero.`, `The hero who had it stays in the ${SP} for ${V(x, b, 'piR')} rounds.`]};
-C.sgsolo = {name:'Spotlight Solo', rarity:'uncommon', cost:1, type:'skill', allyTarget:true, ax:{c3:'pisolo', piM:2, piSpot:1}, up:{ax:{piM:1}}, upText:'3 Might', c3kw:[SP, 'Power'],
-  c3txt:(s, x, b) => [`The <b>${SP}</b> hero gains ${V(x, b, 'piM')} Power.`, ...sgPiLines(s)]};
-C.sgglowup = {name:'Glow Up', rarity:'uncommon', cost:1, type:'skill', allyTarget:true, ax:{c3:'pigl', piB:5, piSpot:1}, up:{ax:{piB:2}}, upText:'7 Block', c3kw:[SP],
-  c3txt:(s, x, b) => [`The <b>${SP}</b> hero gains ${V(x, b, 'piB')} Block and removes 1 debuff.`, ...sgPiLines(s)]};
+C.sgsolo = {name:'Spotlight Solo', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'pisolo', piM:2, piSpot:1}, up:{ax:{piM:1}}, upText:'3 Might', c3kw:[SP, 'Power'],
+  c3txt:(s, x, b) => [`Each <b>${SP}</b> hero gains ${V(x, b, 'piM')} Power.`, ...sgPiLines(s, {noFallback:true, other:true})]};
+C.sgglowup = {name:'Glow Up', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'pigl', piB:5, piSpot:1}, up:{ax:{piB:2}}, upText:'7 Block', c3kw:[SP],
+  c3txt:(s, x, b) => [`Each <b>${SP}</b> hero gains ${V(x, b, 'piB')} Block and removes 1 debuff.`, ...sgPiLines(s, {noFallback:true, other:true})]};
 C.sgbigreveal = {name:'Big Reveal', rarity:'rare', cost:0, type:'skill', allyTarget:true, ax:{c3:'pibr', piMx:2}, up:{ax:{piMx:1}}, upText:'Max 3', c3kw:[SP],
   c3txt:(s, x, b) => [`End the hero's timed <b>${SP}</b>: +1 Energy per round left (max ${V(x, b, 'piMx')}).`]};
 C.sgmeetsplit = {name:'Shared Spotlight', rarity:'rare', cost:3, type:'skill', ax:{c3:'pimg', piP:20}, up:{ax:{piP:10}}, upText:'30% less damage', c3kw:[SP],
@@ -121,7 +121,7 @@ window.sgResidNeed = sgResidNeed; window.sgCrowdCost = sgCrowdCost;
 
 /* ---------- Zielzeilen, Sperren ---------- */
 /* Alle Pop-Idol-Karten, die sich auf einen Spotlight-Helden beziehen: Zielzeile "Any ally" (Ziel nicht im Spotlight: Ersatz steht grau im Text) */
-const PI_ANYALLY = ['sgguestspot', 'sgstarmaker', 'sgcollab', 'sgbackup', 'sgfanwall', 'sgglowup', 'sgsolo', 'sgpassmic', 'sgbigreveal', 'sgshowstop', 'sgstepinto'];
+const PI_ANYALLY = ['sgguestspot', 'sgstarmaker', 'sgfanwall', 'sgpassmic', 'sgbigreveal', 'sgshowstop', 'sgstepinto'];
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
     try { const k = c && c.key; if(k && PIS_KEYS.includes(k)){
       if(['sgextset', 'sgsolo', 'sgglowup', 'sgstadium', 'sgmeetsplit'].includes(k)) out = out.replace('<span class="tgt">Self only</span>', '');
@@ -145,8 +145,8 @@ C3H.pies = {need:(h, s) => isIdol(h) && sgS(h).cheer < s.ax.piCh ? `Needs ${s.ax
 C3H.pipm = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h;
   const before = (S.sgSpot || []).slice(); sgSpotSet(r, h);                  // nur das Haupt-Spotlight wird verschoben
   for(const id of before){ if((S.sgSpot || []).includes(id)) continue; const u = S.heroes[id]; if(u && !u.dead && u !== r) sgSpotTAdd(u, s.ax.piR); } }};
-C3H.pisolo = {post:async (h, c, s, d, K) => { for(const u of sgSpotRecips(h, K.c3r, s)) applyStatus(u, 'power', s.ax.piM); }};
-C3H.pigl = {post:async (h, c, s, d, K) => { for(const u of sgSpotRecips(h, K.c3r, s)){ gainBlock(u, s.ax.piB, true); sgCleanse(u, 1); } }};
+C3H.pisolo = {post:async (h, c, s, d, K) => { for(const u of sgSpotEach(s)) applyStatus(u, 'power', s.ax.piM); }};
+C3H.pigl = {post:async (h, c, s, d, K) => { for(const u of sgSpotEach(s)){ gainBlock(u, s.ax.piB, true); sgCleanse(u, 1); } }};
 C3H.pibr = {need:() => sgAnyTimed() ? '' : 'No timed Spotlight', badTarget:(h, t) => ((t || h).status.sgSpotT || 0) > 0 ? '' : 'The hero has no timed Spotlight',
   post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h; const left = sgSpotTEnd(r); const n = Math.min(left, s.ax.piMx); if(!n) return;
     if(r.spec === 'melody') sgMelCheer(r, n); else c3Energy(r, n); }};

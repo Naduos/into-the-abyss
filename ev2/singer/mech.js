@@ -228,12 +228,14 @@ function sgSpotRecips(h, rec, s){
   const main = rec && sgInSpot(rec) ? rec : (L.find(u => (S.sgSpot || []).includes(u.id)) || L[0]);
   return [main, ...sgSpotNext(main, s && s.extra)];
 }
+/* Collab, Backup Dancers, Glow Up, Solo: wirken auf JEDEN Spotlight-Helden; Radius: dazu die ersten s.extra Helden ohne Spotlight (Formationsreihenfolge) */
+function sgSpotEach(s){ const L = sgSpotAll(); return [...L, ...living().filter(u => !sgInSpot(u)).slice(0, Math.max(0, (s && s.extra) || 0))]; }
 const sgPiNotSpot = () => { try { if(!(CND_CTX && CND_CTX.live)) return false; const t = cndDragTgt(); return !!(t && t.hero && !sgInSpot(t)); } catch(e){ return false; } };
 function sgPiLines(s, opt){                                              // graue Zusatzzeilen: Ersatzziel und Radius
   const L = [], n = (s && s.extra) || 0; opt = opt || {};
   if(!opt.noFallback) L.push(cnd(sgPiNotSpot(), 'If not in the <b>Spotlight</b>: a Spotlight hero instead.'));
-  if(n > 0) L.push(cnd((() => { try { return !!(CND_CTX && CND_CTX.live) && (opt.join ? living().some(u => !isIdol0(u) && !sgInSpot(u)) : sgSpotAll().length > 1); } catch(e){ return false; } })(),
-    opt.join ? `Radius: ${n === 1 ? 'another ally also joins' : n + ' more allies also join'} the <b>Spotlight</b>.` : `Radius: also affects ${n === 1 ? 'another' : n + ' more'} <b>Spotlight</b> hero${n > 1 ? 'es' : ''}.`));
+  if(n > 0) L.push(cnd((() => { try { return !!(CND_CTX && CND_CTX.live) && (opt.join || opt.other ? living().some(u => !sgInSpot(u)) : sgSpotAll().length > 1); } catch(e){ return false; } })(),
+    opt.other ? `Radius: ${n === 1 ? 'another ally' : n + ' more allies'} without the <b>Spotlight</b> also ${n === 1 ? 'gets' : 'get'} this.` : opt.join ? `Radius: ${n === 1 ? 'another ally also joins' : n + ' more allies also join'} the <b>Spotlight</b>.` : `Radius: also affects ${n === 1 ? 'another' : n + ' more'} <b>Spotlight</b> hero${n > 1 ? 'es' : ''}.`));
   return L;
 }
 const isIdol0 = u => !!(u && u.spec === 'popidol');
@@ -457,8 +459,8 @@ krPost = async function(h, c, s, d, K){
     if(x.sgSpotTake) sgSpotSet(h, h);
     if(x.sgGuardSelf) applyStatus(h, 'guard', x.sgGuardSelf);
     if(x.sgViral){ h.sgViral = (h.sgViral || 0) + 1; if(!PREVIEW) updateUnit(h); }
-    if(x.sgBackup) sgSpotRecips(h, rec, s).forEach(u => gainBlock(u, x.sgBackup, true));
-    if(x.sgCollab) sgSpotRecips(h, rec, s).forEach(u => { if(u && !u.dead){ if(u.spec !== 'melody'){ u.energy = Math.min(MAX_SAVED_ENERGY, u.energy + x.sgCollab); sgFloat(u, `+${x.sgCollab} Energy`, 'blk'); } applyStatus(u, 'sgDrawNext', 2); } });
+    if(x.sgBackup) sgSpotEach(s).forEach(u => gainBlock(u, x.sgBackup, true));
+    if(x.sgCollab) sgSpotEach(s).forEach(u => { if(u && !u.dead){ if(u.spec !== 'melody'){ u.energy = Math.min(MAX_SAVED_ENERGY, u.energy + x.sgCollab); sgFloat(u, `+${x.sgCollab} Energy`, 'blk'); } applyStatus(u, 'sgDrawNext', 2); } });
     if(x.sgSRO){ const n = alive().filter(e => e.intent && e.intent.dmg > 0).length; if(n) sgIdolCheer(h, n); }
     if(x.sgMeet){ if(sgS(h).cheer >= 5){ sgIdolCheer(h, -5); living().forEach(u => m2Heal(h, u, x.sgMeet)); sgFx(() => sgCrowdFx(h)); } }
     if(x.sgGrand && eT){ const g = sgS(h), n = g.cheer; g.cheer = 0; if(!PREVIEW) updateUnit(h); sgSnd('sgfinale'); sgFx(() => sgFinaleFx(h, eT)); await sleep(PREVIEW ? 0 : 420); if(n) sgStrike(h, eT, n * x.sgGrand, {buffs:true}); else sgFloat(h, 'No Cheer', 'status-f'); }
