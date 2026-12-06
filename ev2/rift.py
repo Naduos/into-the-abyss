@@ -39,6 +39,9 @@ s = s.replace("heroTargetable(CARDS[x.c.key])", "heroTargetable(CARDS[x.c.key], 
 R("""const tag = s.morphed ? '' : (d.selfOnly || selfish) ?""", """const tag = s.morphed ? '' : ((d.selfOnly || selfish) && !s.rfTgt) ?""")
 R("const rOwner = !d.unplayable && (c.rune || (heroOfCard(c) || {}).spec === 'rift');", "const rOwner = rfSlotShown(c, d);")
 R("Runes cannot be taken out again.", "Runes can only be taken out at a Campfire.")
+R("${RUNE_TYPES[g.type].name}: ${RUNE_TYPES[g.type].fx}. Runes can only", "${RUNE_TYPES[g.type].name} (${RARITY[runeRarOf(g)].name}): ${runeFxOf(g).replace(/\\.$/, '')}. Runes can only")
+R('title="${RUNE_TYPES[c.rune.type].name}: ${RUNE_TYPES[c.rune.type].fx}">${runeSVG(c.rune, 13)}', 'title="${RUNE_TYPES[c.rune.type].name} (${RARITY[runeRarOf(c.rune)].name}): ${runeFxOf(c.rune)}">${runeSVG(c.rune, 13)}')
+R("  if(g.rune) return RUNE_TYPES[g.type].fx;", "  if(g.rune) return runeFxOf(g);")
 # Rune Forge nie entfernen
 R("|| CARDS[c.key].punchCard || h.gold < removeCost(h)", "|| CARDS[c.key].punchCard || CARDS[c.key].noRemove || h.gold < removeCost(h)")
 R("if(!c || CARDS[c.key].punchCard || c3DeckLen(h) <= MIN_DECK) return null;", "if(!c || CARDS[c.key].punchCard || CARDS[c.key].noRemove || c3DeckLen(h) <= MIN_DECK) return null;")

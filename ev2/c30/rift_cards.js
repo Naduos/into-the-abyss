@@ -9,9 +9,9 @@ const RFL = {
   rfRelay:() => 'Relay.',
   rfBp:(s, x) => `The next card with a Rune you play this turn costs ${x.rfBp} less.`,
   rfBeacon:() => 'This turn, your cards have Relay.',
-  rfMirror:(s) => s.block > 0 ? `If the hero is an ally, you gain ${s.block} Block too.` : null,
-  rfAnchor:(s, x, b, V) => `Every hero with Portal gains ${V('rfAnchor')} Block.`,
-  rfPhase:(s, x, b, V) => `At the start of your next turn, the hero gains ${V('rfPhase')} Block.`,
+  rfMirror:(s) => s.rfMend ? (s.rfMendB ? `If the hero is an ally, you heal ${s.rfMendB} HP too.` : null) : (s.block > 0 ? `If the hero is an ally, you gain ${s.block} Block too.` : null),
+  rfAnchor:(s, x, b, V) => s.rfMend ? `Every hero with Portal heals ${V('rfAnchor')} HP.` : `Every hero with Portal gains ${V('rfAnchor')} Block.`,
+  rfPhase:(s, x, b, V) => s.rfMend ? `At the start of your next turn, the hero heals ${V('rfPhase')} HP.` : `At the start of your next turn, the hero gains ${V('rfPhase')} Block.`,
   rfBreach:(s, x, b, V) => s.rfShelter ? `Every hero with Portal gives the hero ${V('rfBreach')} Block and loses 1 Portal.` : `Every hero with Portal deals ${V('rfBreach')} damage to the target and loses 1 Portal.`,
   rfHorizon:() => 'Until your next turn, heroes with Portal ignore the first attack.',
   rfCleanse:() => 'Cleanse 1 debuff from ALL heroes.',
@@ -30,14 +30,15 @@ const RFL = {
   rfDraw:(s, x, b, V) => cnd(cndOn('rfRune'), `If this card has a Rune: draw ${V('rfDraw')} ${pl(x.rfDraw, 'card')}.`),
   rfRuneHit:(s, x) => cnd(cndOn('rfRune'), `If this card has a Rune: hits ${(s.hits || 1) + (CND_CTX && CND_CTX.c && CND_CTX.c.rune ? 0 : x.rfRuneHit)} times.`),
   rfPSdraw:(s, x, b, V) => cnd(cndOn('rfMom', 3), `If you have 3 or more Momentum: draw ${V('rfPSdraw')} ${pl(x.rfPSdraw, 'card')}.`),
-  rfShard:(s, x, b, V) => cnd(cndOn('rfMom', 3), `Spend 3 Momentum: ALL heroes gain ${V('rfShard')} Block.`),
+  rfShard:(s, x, b, V) => cnd(cndOn('rfMom', 3), s.rfMend ? `Spend 3 Momentum: heal ALL heroes ${V('rfShard')} HP.` : `Spend 3 Momentum: ALL heroes gain ${V('rfShard')} Block.`),
   rfSing:(s, x, b, V) => cnd(cndOn('rfMom', 1), s.rfShelter ? (s.rfTgt === 'all' ? `Spend all Momentum: ALL heroes gain ${V('rfSing')} Block per Momentum.` : `Spend all Momentum: +${V('rfSing')} Block per Momentum.`) : `Spend all Momentum: +${V('rfSing')} damage per Momentum.`),
   rfKT:(s, x, b, V) => cnd(cndOn('rfMom', x.rfKTneed), `Spend ${V('rfKTneed')} Momentum: the hero gains ${x.rfKT} Energy.`),
   rfHarm:(s, x) => cnd(cndOn('rfMom', 4), `Spend all Momentum: ALL heroes gain ${x.rfHarm} Strength per 4 Momentum.`),
 };
 const RFORDER = ['rfWorm', 'rfChalk', 'rfForge', 'rfWeak', 'rfMark', 'rfPortal', 'rfPortalAll', 'rfFewest', 'rfPush', 'rfBp', 'rfBeacon', 'rfMirror', 'rfAnchor', 'rfPhase', 'rfBreach', 'rfHorizon', 'rfCleanse', 'rfAllDraw', 'rfInscribed', 'rfHeart', 'rfMomEn', 'rfVector', 'rfRelay',
   'rfDraw', 'rfRuneHit', 'rfPSdraw', 'rfShard', 'rfSing', 'rfKT', 'rfHarm'];
-const T = (s, x, b, c) => { const V = k => C3V(x, b, k), L = []; for(const k of RFORDER) if(x[k]){ const t = RFL[k](s, x, b, V); if(t) L.push(t); } return L; };
+const RF_SHK = ['rfInscribed', 'rfHeart', 'rfSing', 'rfBreach'], RF_MDK = ['rfAnchor', 'rfPhase', 'rfShard'];   // Werte, die Shelter (Schaden -> Block) bzw. Mending (Block -> Heilung) mit dem Stufenfaktor umrechnen
+const T = (s, x, b, c) => { const V = k => s.rfCF && s.rfCF !== 1 && (s.rfShelter ? RF_SHK : s.rfMend ? RF_MDK : []).includes(k) ? m2v(rfSc(x[k], s.rfCF), rfSc(b(k), s.rfCF)) : C3V(x, b, k), L = []; for(const k of RFORDER) if(x[k]){ const t = RFL[k](s, x, b, V); if(t) L.push(t); } return L; };
 const RF = e => ({ax:{c3:'rf', ...e}});
 const kwP = 'Portal', kwR = 'Relay', kwM = 'Momentum (Archer)';
 const D = {
@@ -127,12 +128,13 @@ const rfChalkEl = (h, w) => h.hand.filter(y => y !== w && !y.rune && rfHasSlot(y
 const rfChalkOpts = (h, y, n) => { const R = rfRand(((h.rfSeed || 1) ^ Math.imul(y.id + 7, 0x9E3779B1) ^ (S.round * 977)) >>> 0), L = RUNE_ORDER.filter(k => !rfFits(y, k) && (rfEpicOk() || RUNE_TYPES[k].rarity !== 'epic'));
   for(let i = L.length - 1; i > 0; i--){ const j = Math.floor(R() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L.slice(0, n); };
 function rfCleanse1(u){ for(const [k] of HERO_DEBUFFS){ if(u.status[k]){ delete u.status[k]; break; } } if(!PREVIEW) updateUnit(u); }
-C3H.raphase = {delayed(h, f){ if(h && !h.dead) gainBlock(h, f.n, true); }};
+const rfHealU = (u, n, from) => { if(!u || u.dead || !(n > 0)) return; const pa = S.actor; S.actor = from || null; heal(u, n); S.actor = pa; };
+C3H.raphase = {delayed(h, f){ if(h && !h.dead){ if(f.heal) rfHealU(h, f.n, h); else gainBlock(h, f.n, true); } }};
 const RFH = {
   pre0(h, c, s, d, target, recipient){
     const x = s.ax;
-    if(x.rfInscribed) rfAddDmg(s, x.rfInscribed * h.hand.filter(y => y !== c && y.rune).length);
-    if(x.rfHeart) rfAddDmg(s, x.rfHeart * rfDiffRunes(h));
+    if(x.rfInscribed) rfAddDmg(s, x.rfInscribed, h.hand.filter(y => y !== c && y.rune).length);
+    if(x.rfHeart) rfAddDmg(s, x.rfHeart, rfDiffRunes(h));
   },
   need(h, s){
     const x = s.ax || {};
@@ -164,10 +166,10 @@ const RFH = {
       if(x.rfPortal) rfPortalAdd(rec, x.rfPortal);
       if(x.rfPortalAll) living().forEach(u => rfPortalAdd(u, x.rfPortalAll));
       if(x.rfFewest) rfPortalAdd(rfFewest(), x.rfFewest);
-      if(x.rfAnchor) living().forEach(u => { if(portalOf(u) > 0) gainBlock(u, x.rfAnchor, true); });
-      if(x.rfMirror && rec !== h && s.block) gainBlock(h, s.block, true);
-      if(x.rfPhase && s.block + (s.heal || 0) >= 0){ (S.pendingFx = S.pendingFx || []).push({kind:'c3raphase', round:S.round + 1, h:rec.id, n:x.rfPhase}); }
-      if(x.rfBreach && s.rfShelter){ for(const u of living()){ if(u === h || portalOf(u) <= 0 || rec.dead) continue; gainBlock(rec, x.rfBreach, true); rfLose(u); rfFx(u, 4); } }   // Shelter: jeder Portal-Held gibt dem Ziel Block statt Schaden
+      if(x.rfAnchor) living().forEach(u => { if(portalOf(u) > 0){ if(s.rfMend) rfHealU(u, rfSc(x.rfAnchor, s.rfCF), h); else gainBlock(u, x.rfAnchor, true); } });
+      if(x.rfMirror && rec !== h){ if(s.rfMend){ if(s.rfMendB) rfHealU(h, s.rfMendB, h); } else if(s.block) gainBlock(h, s.block, true); }
+      if(x.rfPhase && s.block + (s.heal || 0) >= 0){ (S.pendingFx = S.pendingFx || []).push({kind:'c3raphase', round:S.round + 1, h:rec.id, n:s.rfMend ? rfSc(x.rfPhase, s.rfCF) : x.rfPhase, ...(s.rfMend ? {heal:1} : {})}); }
+      if(x.rfBreach && s.rfShelter){ for(const u of living()){ if(u === h || portalOf(u) <= 0 || rec.dead) continue; gainBlock(rec, rfSc(x.rfBreach, s.rfCF || 1), true); rfLose(u); rfFx(u, 4); } }   // Shelter: jeder Portal-Held gibt dem Ziel Block statt Schaden
       else if(x.rfBreach){ const t = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : null;
         for(const u of living()){ if(u === h || portalOf(u) <= 0 || !t || t.dead) continue; dealDamage(t, x.rfBreach); rfLose(u); rfFx(u, 4); if(t.hp <= 0) killEnemy(t); else if(!PREVIEW) updateUnit(t); } }
       if(x.rfHorizon) living().forEach(u => { if(portalOf(u) > 0) applyStatus(u, 'raHorizon', 1); });
@@ -224,5 +226,5 @@ BUDDY_CLASS.rift = [{add:{blockAll:3}, label:'Crystal Lattice: ALL heroes gain 3
 Object.assign(CARDS.giftrift, {dmg:4, momentum:1, ...RF({rfFewest:1}), c3txt:T, c3kw:[kwP, kwM]}); delete CARDS.giftrift.runeScale;
 CARDS.giftrift.c3 = true; CARDS.giftrift.char = 'ranger';
 { const _cd = cardDesc; cardDesc = function(c){ const o = _cd.apply(this, arguments); try { if(c && c.key === 'ra_wormhole') return o.replace('>Any hero<', '>Other hero<'); } catch(e){} return o; }; }   // Wormhole gibt nur an andere Helden
-Object.assign(globalThis, {rfMakesBase, rfMakes, rfCanGive, rfChalkEl, rfChalkOpts});
+Object.assign(globalThis, {rfMakesBase, rfMakes, rfCanGive, rfChalkEl, rfChalkOpts, rfHealU});
 }

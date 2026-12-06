@@ -2,8 +2,8 @@
    5 lose Runen derselben Seltenheit (gemischte Arten erlaubt) -> 1 zufaellige Rune der naechsten Seltenheit.
    Epic ist die hoechste Stufe. Gesockelte Runen (c.rune) liegen nicht in h.gems und zaehlen nie.
    Aktion {t:'runefuse', h, gems:[5 ids]}; Zufall ueber rng() im Reduzierer (execute, case 'runefuse', per c30.py eingehaengt). */
-const RUNE_FUSE_N = 5, RUNE_NEXT = {common:'uncommon', uncommon:'rare', rare:'epic'}, RUNE_RAR_ORDER = ['common', 'uncommon', 'rare', 'epic'];
-const rfuseRar = g => (RUNE_TYPES[g.type] || {}).rarity || 'common';
+const RUNE_FUSE_N = 3, RUNE_NEXT = {common:'uncommon', uncommon:'rare', rare:'epic', epic:'legendary'}, RUNE_RAR_ORDER = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
+const rfuseRar = g => RUNE_TYPES[g.type] ? runeRarOf(g) : 'common';          // Seltenheit = Stufe der Rune (alte Runen ohne lv: Basis-Seltenheit)
 function rfuseGroups(h){ const g = {}; (h.gems || []).forEach(x => { if(x.rune && !x.temp && RUNE_TYPES[x.type]) (g[rfuseRar(x)] = g[rfuseRar(x)] || []).push(x); });
   for(const k in g) g[k].sort((a, b) => RUNE_TYPES[a.type].name.localeCompare(RUNE_TYPES[b.type].name) || a.id - b.id); return g; }
 /* Reduzierer: gleiche Pruefung bei allen Spielern, ein rng()-Aufruf */
@@ -14,9 +14,9 @@ function rfuseApply(h, a){
   if(gs.length !== RUNE_FUSE_N || new Set(ids).size !== RUNE_FUSE_N || gs.some(g => !g || !g.rune || g.temp || !RUNE_TYPES[g.type])) return;
   const rar = rfuseRar(gs[0]), nx = RUNE_NEXT[rar];
   if(!nx || gs.some(g => rfuseRar(g) !== rar)) return;
-  const pool = RUNE_ORDER.filter(k => RUNE_TYPES[k].rarity === nx); if(!pool.length) return;
+  const nl = RUNE_RAR.indexOf(nx), pool = RUNE_ORDER.filter(k => rfLevels(k).includes(nl)); if(!pool.length) return;   // jede Rune, die es in der naechsten Seltenheit gibt (auch hoehere Stufen alter Runen)
   h.gems = h.gems.filter(g => !gs.includes(g));
-  const nr = rfNewRune(pool[Math.floor(rng() * pool.length)]); h.gems.push(nr);
+  const nr = rfNewRune(rfOpt(pool[Math.floor(rng() * pool.length)], nl)); h.gems.push(nr);
   const p = S.post[a.h]; if(p) p.lastFused = nr.id;
 }
 let rfuseSel = [], rfuseInit = false;
@@ -48,7 +48,7 @@ function rfuseRender(){
     const info = !nx ? 'Cannot be fused further' : enough ? `${sel}/${RUNE_FUSE_N} selected` : `${list.length}/${RUNE_FUSE_N} – ${RUNE_FUSE_N - list.length} more needed`;
     const go = enough ? `<button class="gxf-go rfuse-go" data-r="${r}" ${sel === RUNE_FUSE_N ? '' : 'disabled'}>Fuse → 1 <b style="color:${RARITY[nx].color}">${rfuseName(nx)}</b> Rune</button>` : '';
     return `<div class="gxf rfuse ${enough ? '' : 'short'}" data-r="${r}"><div class="gxf-h"><b style="color:${col}">${rfuseName(r)} Runes</b><span class="gxf-n">${info}</span>${go}</div>
-      <div class="gxf-row">${list.map(g => gxTile(g, rfuseSel.includes(g.id) ? 'pick' : enough ? '' : 'dim', false).replace('<small>Rune</small>', `<small style="color:${col}">${rfuseName(r)} Rune</small>`)).join('')}</div></div>`; }).join(''));
+      <div class="gxf-row">${list.map(g => gxTile(g, rfuseSel.includes(g.id) ? 'pick' : enough ? '' : 'dim', false).replace(/<small>[^<]*Rune<\/small>/, `<small style="color:${col}">${rfuseName(r)} Rune</small>`)).join('')}</div></div>`; }).join(''));
   fv.querySelectorAll('.rfuse .gxt').forEach(t => t.addEventListener('click', () => {
     const g = h.gems.find(x => x.id === +t.dataset.id); if(!g || !g.rune) return; const r = rfuseRar(g);
     if(!RUNE_NEXT[r] || (groups[r] || []).length < RUNE_FUSE_N) return;

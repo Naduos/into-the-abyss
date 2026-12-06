@@ -701,7 +701,7 @@ R("""(eh.hand.includes(c) || eh.draw.includes(c) || eh.discard.includes(c) || (e
 R("""function combatCards(h){ return [...(h.hand || []), ...(h.draw || []), ...(h.discard || [])]; }""", """function combatCards(h){ return [...(h.hand || []), ...(h.draw || []), ...(h.discard || []), ...(h.c3lim || [])]; }""")
 R("""for(const pile of [h.hand, h.draw, h.discard, h.vanished || [], h.deck]){""", """for(const pile of [h.hand, h.draw, h.discard, h.vanished || [], h.c3lim || [], h.deck]){""")
 # ---- Prismatic (Stufe 6, geheim): Daten in c30/prismatic.js, hier nur Ersetzungen ----
-R("""const gemRarity = g => g.rune ? 'rare' : RARITY_ORDER[g.tier - 1];""", """const gemRarity = g => g.rune ? 'rare' : g.tier >= 6 ? 'prismatic' : RARITY_ORDER[g.tier - 1];""")
+R("""const gemRarity = g => g.rune ? 'rare' : RARITY_ORDER[g.tier - 1];""", """const gemRarity = g => g.rune ? (typeof runeRarOf === 'function' ? runeRarOf(g) : 'rare') : g.tier >= 6 ? 'prismatic' : RARITY_ORDER[g.tier - 1];""")
 R("""const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier);""", """const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier) && (tier < 6 || !!GEM_TYPES[t].prism);""")
 R("""      if(gs.some(g => g.tier !== tier || g.rune)) return;   // Legendary → neuer Legendary
       const nt2 = Math.min(5, tier + 1);

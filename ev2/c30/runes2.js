@@ -16,7 +16,10 @@ function rfMigrateRunes(){ try { for(const h of heroList()){ (h.gems || []).forE
 const rfHasSlot = c => { const d = c && CARDS[c.key]; return !!(d && !d.unplayable && d.type !== 'curse' && d.type !== 'status' && !c.tmp && !d.noRuneSlot); };
 const rfSlotShown = (c, d) => !!(c.rune || ((heroOfCard(c) || {}).spec === 'rift' && rfHasSlot(c)));
 /* Beutel-Rune: Karten in Hand/Deck des Rift */
-const rfNewRune = (type, temp) => ({id:uid++, rune:true, type, tier:3, ...(temp ? {temp:true} : {})});
+/* Option-Schluessel: 'rn_focus' = Basis-Stufe, 'rn_focus@2' = Stufe 2 (Rare) */
+const rfOptSplit = o => { const [k, l] = String(o).split('@'); return {k, lv:l == null ? null : +l}; };
+const rfOpt = (k, lv) => lv == null || lv === rfBaseLv(k) ? k : k + '@' + lv;
+const rfNewRune = (opt, temp) => { const {k, lv} = rfOptSplit(opt); return {id:uid++, rune:true, type:k, tier:3, ...(lv != null && lv !== rfBaseLv(k) ? {lv} : {}), ...(temp ? {temp:true} : {})}; };
 const rfRuneKinds = h => { const s = new Set(); for(const c of (h.deck || [])) if(c.rune && !c.rune.temp) s.add(rfRuneKey(c.rune)); return s.size; };
 const rfRuneCards = list => list.filter(c => c.rune).length;
 
@@ -83,7 +86,7 @@ const RUNE_FX = {
       return '';
     },
     apply(s, c, D){
-      const f = .6;
+      const f = rfRv(c, 'rn_wide');
       if(D.singleEnemy){
         if(D.dmg){ s.aoe = true; s.atkType = 'aoe'; if(s.dmg) s.dmg = rfSc(s.dmg, f); if(s.dmgMax){ s.dmgMin = rfSc(s.dmgMin, f); s.dmgMax = rfSc(s.dmgMax, f); } for(const k of RF_ENEMY_DEBUFFS) if(s[k]) s[k] = rfSc(s[k], f); }
         else for(const k of RF_ENEMY_DEBUFFS) if(s[k]){ s[RF_ENEMY_ALL[k]] = (s[RF_ENEMY_ALL[k]] || 0) + rfSc(s[k], f); s[k] = 0; }
@@ -107,7 +110,7 @@ const RUNE_FX = {
       return 'Already single target';
     },
     apply(s, c, D){
-      const f = 1.75;
+      const f = rfRv(c, 'rn_focus');
       if(D.mode === 'aoe'){ s.aoe = false; s.atkType = null; if(s.dmg) s.dmg = rfSc(s.dmg, f); if(s.dmgMax){ s.dmgMin = rfSc(s.dmgMin, f); s.dmgMax = rfSc(s.dmgMax, f); } for(const k of RF_ENEMY_DEBUFFS) if(s[k]) s[k] = rfSc(s[k], f); }
       else if(D.mode === 'random'){ s.random = false; }
       if(!D.dmg || D.mode === 'aoe') for(const k of RF_ENEMY_DEBUFFS) if(s[RF_ENEMY_ALL[k]] > 0){ s[k] = (s[k] || 0) + rfSc(s[RF_ENEMY_ALL[k]], f); s[RF_ENEMY_ALL[k]] = 0; }
@@ -127,10 +130,10 @@ const RUNE_FX = {
       return '';
     },
     apply(s, c, D){                                                                 // Zielform bleibt: Area -> ALL heroes, Splash -> Held + Nachbarn (50 %), Pierce -> Held + dahinter (50 %), Random -> je Treffer ein zufaelliger Held
-      const hits = Math.max(1, s.hits || 1), gx = ((D.d.rfType0 || D.d.type) === 'attack' && !D.d.xCost && (s.hits || 1) === 1 && !(s.hitsMax > 1) && s._gemD && s._gemD.dmg > 0 && !(s.ax && s.ax.thAgain)) ? s._gemD.dmg : 0, per = Math.max(1, (s.dmgMax ? s.dmgMax : s.dmg) + gx), sum = per * hits, ex = s.extra || 0, mode = D.mode;
+      const f = rfRv(c, 'rn_shelter'), hits = Math.max(1, s.hits || 1), gx = ((D.d.rfType0 || D.d.type) === 'attack' && !D.d.xCost && (s.hits || 1) === 1 && !(s.hitsMax > 1) && s._gemD && s._gemD.dmg > 0 && !(s.ax && s.ax.thAgain)) ? s._gemD.dmg : 0, per = rfSc(Math.max(1, (s.dmgMax ? s.dmgMax : s.dmg) + gx), f), sum = per * hits, ex = s.extra || 0, mode = D.mode;
       s.dmg = 0; s.dmgMin = 0; s.dmgMax = 0; s.hits = 1; s.hitsMin = 0; s.hitsMax = 0; s.aoe = false; s.random = false; s.crit = false; s.assn = false; s.atkType = null;
       for(const k of [...RF_ENEMY_DEBUFFS, 'detonate', 'extra', 'leech', 'leechCap']) s[k] = 0;
-      s.pull = false; s.rfTgt = 'any'; s.rfShelter = true; s.rfShN = 0; s.rfShH = 1;
+      s.pull = false; s.rfTgt = 'any'; s.rfShelter = true; s.rfShN = 0; s.rfShH = 1; s.rfCF = f;
       if(mode === 'aoe'){ s.blockAll = (s.blockAll || 0) + sum; s.rfTgt = 'all'; s.rfShH = hits; }
       else if(mode === 'random'){ s.rfRnd = hits; s.rfRndV = per; s.rfTgt = 'all'; }
       else if(mode === 'single' && hits > 1){ s.block = (s.block || 0) + per; s.rfShN = hits; }   // Mehrfachtreffer bleibt: je Treffer eine Block-Instanz (Bonus pro Treffer geht auf jede Instanz)
@@ -142,12 +145,13 @@ const RUNE_FX = {
   rn_mend:{
     fits(D){
       if(D.power) return 'Not on Power cards';
-      if(!D.block && !D.blockAll) return 'No Block on this card';
+      if(!D.block && !D.blockAll && !D.x.rfShard) return 'No Block on this card';
       return '';
     },
-    apply(s, c, D){
-      if(D.block){ s.heal = (s.heal || 0) + rfSc(s.block, 2/3); s.block = 0; if(D.d.selfOnly || !heroTargetable(D.d)) s.rfTgt = 'any'; }
-      if(D.blockAll){ s.healAll = (s.healAll || 0) + rfSc(s.blockAll * Math.max(1, s.hits || 1), 2/3); s.blockAll = 0; s.hits = 1; }
+    apply(s, c, D){                                                               // Alles, was Block gaebe, gibt Heilung (Faktor je Stufe): Block, Block fuer ALL, Anchor/Mirror/Phase/Shard (Handler lesen s.rfMend)
+      const f = rfRv(c, 'rn_mend'); s.rfMend = true; s.rfCF = f; s.rfMendB = 0;
+      if(D.block){ const v = rfSc(s.block, f); s.heal = (s.heal || 0) + v; s.rfMendB = v; s.block = 0; if(D.d.selfOnly || !heroTargetable(D.d)) s.rfTgt = 'any'; }
+      if(D.blockAll){ s.healAll = (s.healAll || 0) + rfSc(s.blockAll * Math.max(1, s.hits || 1), f); s.blockAll = 0; s.hits = 1; }
     },
   },
   rn_relay:{
@@ -173,19 +177,19 @@ const RUNE_FX = {
       if(D.s.repeats > 1) return 'Can\'t be twinned';
       return '';
     },
-    apply(s){ s.cost += 1; s.repeats = Math.max(1, s.repeats || 1) * 2; s.rfTwin = true; },
+    apply(s, c){ if(!(c && c.rune && rfLv(c.rune) >= 4)) s.cost += 1; s.repeats = Math.max(1, s.repeats || 1) * 2; s.rfTwin = true; },
   },
   rn_impact:{
     fits(D){ if(D.power) return 'Not on Power cards'; if(!D.dmg) return 'No damage on this card'; return ''; },
-    apply(s){ s.rfRn = 'impact'; s.rfSpend = 1; },
+    apply(s, c){ s.rfRn = 'impact'; s.rfSpend = 1; s.rfRnV = rfRv(c, 'rn_impact'); },
   },
   rn_hinder:{
     fits(D){ if(D.power) return 'Not on Power cards'; return ''; },
-    apply(s){ s.rfRn = 'hinder'; s.rfSpend = 3; },
+    apply(s, c){ const v = rfRv(c, 'rn_hinder'); s.rfRn = 'hinder'; s.rfSpend = v[1]; s.rfRnV = v[1]; s.rfRnB = v[0]; },
   },
   rn_valor:{
     fits(D){ if(D.power) return 'Not on Power cards'; return ''; },
-    apply(s){ s.rfRn = 'valor'; s.rfSpend = 3; },
+    apply(s, c){ const v = rfRv(c, 'rn_valor'); s.rfRn = 'valor'; s.rfSpend = v[1]; s.rfRnV = v[1]; s.rfRnB = v[0]; },
   },
 };
 /* Zielwechsel beidseitig: Gem "nur Self" (Mercy Gate) gegen Runen, die das Ziel aendern; Shelter gegen Angriffs-Edelsteine */
@@ -233,7 +237,7 @@ function rfEjectGems(h, c){                   // beim Einsetzen: Gems ohne Wirku
   return out;
 }
 function rfApplyTo(s0, c, rk, D){ const s = {...s0, ax:s0.ax ? {...s0.ax} : s0.ax}; RUNE_FX[rk].apply(s, c, D || rfDesc(c)); return s; }
-const RF_CMP = ['dmg', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll', 'weak', 'vuln', 'mark', 'weakAll', 'vulnAll', 'markAll', 'poison', 'burn', 'ice', 'cost', 'repeats', 'aoe', 'random', 'rfSpend', 'rfTgt', 'pull'];
+const RF_CMP = ['dmg', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll', 'weak', 'vuln', 'mark', 'weakAll', 'vulnAll', 'markAll', 'poison', 'burn', 'ice', 'cost', 'repeats', 'aoe', 'random', 'rfSpend', 'rfTgt', 'pull', 'rfMend', 'rfRnV', 'rfRnB'];
 function rfSame(a, b){ if(RF_CMP.some(k => a[k] !== b[k])) return false; const x = a.ax || {}, y = b.ax || {}; for(const k of new Set([...Object.keys(x), ...Object.keys(y)])) if(x[k] !== y[k]) return false; return true; }
 
 /* ---------- Stats: Rune am Ende anwenden ---------- */
@@ -251,8 +255,8 @@ function rfApplyRune(s, c){
       if(x && x.rfRuneHit && c.rune) s.hits += x.rfRuneHit;                 // Glyph Barrage: mit Rune ein Treffer mehr
       if(c.wormFrom){ s.cost = 0; s.exhaust = true; }                                             // Wormhole: weitergegebene Karte kostet 0
       if(c.rune && !c._rfNo) rfApplyRune(s, c);
-      if(c.wormFrom && s.rfRn){ s.rfRn = null; s.rfSpend = 0; }          // Geliehene Karte: Momentum gehoert dem Architect, Impact/Hinder/Valor entfallen (auch im Text)
-      if(c.wormFrom){ s.cost = 0; s.exhaust = true; }                    // Wormhole: nach der Rune erneut (Twinning addiert +1)
+      if(c.wormFrom && s.rfRn){ s.rfRn = null; s.rfSpend = 0; s.rfRnV = 0; s.rfRnB = 0; }          // Geliehene Karte: Momentum gehoert dem Architect, Impact/Hinder/Valor entfallen (auch im Text)
+      if(c.wormFrom){ s.cost = 0; s.exhaust = true; }                                             // Wormhole: nach der Rune erneut (Twinning addiert +1)
       const o = inCombat() ? c3Owner(c) : null;
       if(o && c.rune && o.status && o.status.raBlueprint && s.cost > 0) s.cost = Math.max(0, s.cost - o.status.raBlueprint), s.rfBp = true;   // Blueprint
       /* Relay als Wahrheitswert: gedruckt, Passage, Keystone, Beacon */
@@ -347,14 +351,15 @@ function rfClearTemp(){ for(const h of heroList()){ for(const c of [...(h.deck |
 
 /* ---------- Forge: 1 aus n, deterministisch (Wuerfel aus Seed, nie aus dem geteilten Zufallsstrom) ---------- */
 function rfRand(seed){ let a = seed >>> 0; return () => { a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
-const rfEpicOk = () => (S.biomeIdx || 0) > 0;
+const rfEpicOk = () => (S.biomeIdx || 0) > 0;                               // Epic- und Legendary-Runen erst ab dem 2. Biom (Biom-Index >= 1)
 function rfForgeOpts(h, idx, size){
   const R = rfRand((h.rfSeed || 1) ^ Math.imul(idx + 1, 0x9E3779B1) ^ 0x51ED270B), out = [];
-  for(let guard = 0; out.length < Math.min(size, RUNE_ORDER.length) && guard < 200; guard++){
-    const ks = rfEpicOk() ? ['common', 'uncommon', 'rare', 'epic'] : ['common', 'uncommon', 'rare'];     // Epic-Runen erst ab Akt 2 (Biom-Stufe >= 2), Anteil proportional auf die uebrigen Stufen
+  for(let guard = 0; out.length < Math.min(size, RUNE_ORDER.length) && guard < 300; guard++){
+    const ks = rfEpicOk() ? ['common', 'uncommon', 'rare', 'epic', 'legendary'] : ['common', 'uncommon', 'rare'];     // Epic-Runen erst ab Akt 2 (Biom-Stufe >= 2), Anteil proportional auf die uebrigen Stufen
     let r = R() * ks.reduce((a, k) => a + RUNE_WEIGHT[k], 0), rar = 'common'; for(const k of ks){ if(r < RUNE_WEIGHT[k]){ rar = k; break; } r -= RUNE_WEIGHT[k]; }
-    const pool = RUNE_ORDER.filter(k => RUNE_TYPES[k].rarity === rar && !out.includes(k)); if(!pool.length) continue;
-    out.push(pool[Math.floor(R() * pool.length)]);
+    const li = RUNE_RAR.indexOf(rar), have = out.map(o => rfOptSplit(o).k);                          // Pool: jede Rune, die es in dieser Seltenheit gibt (Basis oder hoehere Stufe), nie dieselbe Rune zweimal
+    const pool = RUNE_ORDER.filter(k => rfLevels(k).includes(li) && !have.includes(k)); if(!pool.length) continue;
+    out.push(rfOpt(pool[Math.floor(R() * pool.length)], li));
   }
   return out;
 }
@@ -422,7 +427,7 @@ const rfPlusTip = (c, lines) => { const T = RUNE_TYPES[c.rune.type] || {}, txt =
 { const _ask = askSocket; askSocket = function(h, c, g){
     try { if(g && g.rune){ const ej = rfEjectList(c, g.type);
       if(ej.length){ const nm = ej.map(x => (GEM_TYPES[x.type] || {}).name).join(', ');
-        return openConfirm('Socket this Rune?', `${RUNE_TYPES[g.type].name}: ${RUNE_TYPES[g.type].fx.replace(/\.$/, '')}. Runes can only be taken out at a Campfire. ${nm} Gem would have no effect and goes back into the bag.`, 'Socket', makeCard(c), makeCard({...c, gems:c.gems.filter(x => !ej.includes(x)), rune:g}),
+        return openConfirm('Socket this Rune?', `${RUNE_TYPES[g.type].name} (${RARITY[runeRarOf(g)].name}): ${runeFxOf(g).replace(/\.$/, '')}. Runes can only be taken out at a Campfire. ${nm} Gem would have no effect and goes back into the bag.`, 'Socket', makeCard(c), makeCard({...c, gems:c.gems.filter(x => !ej.includes(x)), rune:g}),
           () => { gxHintDone(); dispatch({t:'socket', h:h.id, card:c.id, gem:g.id}); gxAfter(); }); } } } catch(e){ console.error(e); }
     return _ask.apply(this, arguments); }; }
 
@@ -436,5 +441,5 @@ const RF_GEM_NOTE = {
 { const _mc2 = makeCard; makeCard = function(c){
     const el = _mc2.apply(this, arguments);
     try { const k = c && c.rune && rfRuneKey(c.rune), tab = k && RF_GEM_NOTE[k];
-      if(tab && c.gems && c.gems.length){ const soc = el.querySelectorAll('.socket.full'); c.gems.forEach((g, i) => { const n = tab[g.type]; if(n && soc[i]) soc[i].title = (soc[i].title || '') + ` (${n})`; }); } } catch(e){}
+      if(tab && c.gems && c.gems.length){ const soc = el.querySelectorAll('.socket.full'); c.gems.forEach((g, i) => { let n = tab[g.type]; if(n){ const v = rfRv(c, k); n = n.replace('two thirds', RF_FRAC[v.toFixed(4)] || rfPct(v)).replace(/60%|175%/, rfPct(v)); } if(n && soc[i]) soc[i].title = (soc[i].title || '') + ` (${n})`; }); } } catch(e){}
     return el; }; }

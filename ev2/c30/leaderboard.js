@@ -26,14 +26,14 @@ const LB_TROPHY = '<svg viewBox="0 0 20 20" width="1em" height="1em" class="lb-t
 /* Deck kompakt: [Karten-Key, upgraded 0/1, foil 0/1, [[Edelstein-Typ, Stufe, fleeting 0/1], ...], Runen-Typ oder ''] (max 60 je Held, keine Token) */
 const LB_DECK_MAX = 60;
 const lbPackDeck = deck => sortCards(deck || []).filter(c => CARDS[c.key] && !CARDS[c.key].token).slice(0, LB_DECK_MAX)
-  .map(c => [c.key, c.upgraded ? 1 : 0, c.foil ? 1 : 0, (c.gems || []).filter(g => g && g.type).map(g => [g.type, g.tier | 0, g.fleeting ? 1 : 0]), c.rune && c.rune.type || '']);
+  .map(c => [c.key, c.upgraded ? 1 : 0, c.foil ? 1 : 0, (c.gems || []).filter(g => g && g.type).map(g => [g.type, g.tier | 0, g.fleeting ? 1 : 0]), c.rune && c.rune.type ? (typeof rfLv === 'function' && rfLv(c.rune) !== rfBaseLv(c.rune.type) ? c.rune.type + '@' + rfLv(c.rune) : c.rune.type) : '']);
 function lbUnpackDeck(list){   // zurueck zu Kartenobjekten; unbekannte Karten (aeltere/neuere Version) bleiben als {unknown:key}
   let n = 1000; const out = [];
   for(const e of Array.isArray(list) ? list : []){ if(!Array.isArray(e) || typeof e[0] !== 'string') continue; const key = e[0];
     if(!CARDS[key]){ out.push({unknown:key}); continue; }
     const gems = (Array.isArray(e[3]) ? e[3] : []).filter(g => Array.isArray(g) && GEM_TYPES[g[0]]).map(g => ({id:'lbg' + (n++), type:g[0], tier:Math.min(9, Math.max(1, g[1] | 0)), fleeting:!!g[2]}));
     const c = {id:'lbd' + (n++), key, upgraded:!!e[1], foil:!!e[2], gems};
-    if(e[4] && typeof RUNE_TYPES !== 'undefined' && RUNE_TYPES[e[4]]) c.rune = {id:'lbr' + (n++), rune:true, type:e[4], tier:3};
+    { const [rt, rl] = String(e[4] || '').split('@'); if(rt && typeof RUNE_TYPES !== 'undefined' && RUNE_TYPES[rt]){ c.rune = {id:'lbr' + (n++), rune:true, type:rt, tier:3}; if(rl != null && +rl >= 0 && +rl <= 4) c.rune.lv = +rl; } }
     out.push(c); }
   return out;
 }

@@ -33,7 +33,7 @@ var RUNEFX = (() => {
       if(off() || !cardEl) return 0; const cr = vis(cardEl); if(!cr) return 0;
       const now = performance.now(); if(cardEl._rfxT && now - cardEl._rfxT < 900) return 0; cardEl._rfxT = now;   // nie doppelt auf derselben Karte
       const key = (runeKey && runeKey.type) || runeKey, G = (typeof RUNE_GLYPH !== 'undefined' && RUNE_GLYPH[key]) || {c:'#c9a2ff'};
-      const rar = typeof runeRarity === 'function' ? runeRarity(key) : 'common', epic = rar === 'epic', gc = G.c, k = K();
+      const rar = runeKey && runeKey.type && typeof runeRarOf === 'function' ? runeRarOf(runeKey) : typeof runeRarity === 'function' ? runeRarity(key) : 'common', epic = rar === 'epic' || rar === 'legendary', gc = G.c, k = K();
       const slot = cardEl.querySelector('.sockets .socket.rune') || cardEl.querySelector('.sockets'), sr = vis(slot) || cr;
       const [tx, ty] = slot ? mid(sr) : [cr.left + cr.width / 2, cr.top + 18];
       const z = cr.width / (cardEl.offsetWidth || cr.width), end = 19 * z, big = Math.max(30, Math.min(46, 40 * z));
@@ -43,7 +43,7 @@ var RUNEFX = (() => {
       lines.forEach(l => l.animate([{opacity:0}, {opacity:0}], {duration:hit - 30 * k, fill:'none'}));
       sfx('runesock', {epic});
       /* Stein schwebt von schräg oben heran, dreht sich gerade, rastet ein */
-      const st = put(L, 'rfx-st' + (epic ? ' ep' : ''), tx, ty, (typeof runeStoneSVG === 'function' ? runeStoneSVG(key, 64, {gem:true}) : ''));
+      const st = put(L, 'rfx-st' + (epic ? ' ep' : ''), tx, ty, (typeof runeStoneSVG === 'function' ? runeStoneSVG(key, 64, {gem:true, rar}) : ''));
       st.style.width = st.style.height = big + 'px'; st.style.setProperty('--gc', gc);
       const s0 = 1, s1 = end / big * 1.12, dx = -22 * Math.min(1.4, z + .3), dy = -64 * Math.min(1.3, z + .25);
       st.animate([

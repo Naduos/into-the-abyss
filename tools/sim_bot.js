@@ -99,7 +99,7 @@ function botStep(specIdx){
           const fewest = (others.length ? others : L).slice().sort((a, b) => portalOf(a) - portalOf(b))[0], low = L.slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
           const strong = (others.length ? others : L).slice().sort((a, b) => b.maxHp - a.maxHp)[0];
           if(x.rfForge){ const o = rfForgeOpts(h, h.rfForgeN || 0, x.rfForge), want = ['rn_impact', 'rn_relay', 'rn_valor', 'rn_hinder', 'rn_twin', 'rn_wide', 'rn_mend', 'rn_focus', 'rn_shelter', 'rn_still'];
-            const n = x.rfForgeN || 1; pickArr = []; for(let i = 0; i < n; i++){ const oo = rfForgeOpts(h, (h.rfForgeN || 0) + i, x.rfForge); pickArr.push(want.find(k => oo.includes(k)) || oo[0]); } sc = 130; }
+            const n = x.rfForgeN || 1; pickArr = []; for(let i = 0; i < n; i++){ const oo = rfForgeOpts(h, (h.rfForgeN || 0) + i, x.rfForge); pickArr.push(oo.slice().sort((p, q) => (rfOptSplit(q).lv || 0) - (rfOptSplit(p).lv || 0)).find(o => want.indexOf(rfOptSplit(o).k) >= 0 && want.indexOf(rfOptSplit(o).k) === Math.min(...oo.map(z => want.indexOf(rfOptSplit(z).k)).filter(i => i >= 0))) || oo[0]); } sc = 130; }
           if(x.rfChalk){ const el = rfChalkEl(h, c); if(!el.length) continue; const y = el.slice().sort((a, b) => stats(b).cost - stats(a).cost)[0]; pickArr = [y.id]; const oo = rfChalkOpts(h, y, x.rfChoose || 1); opt = oo[0]; sc = 110; }
           if(x.rfWorm){ const el = h.hand.filter(y => y !== c && rfCanGive(y, c) && stats(y).cost >= 2); if(!el.length || !others.length) continue; pickArr = [el.sort((a, b) => stats(b).cost - stats(a).cost)[0].id]; target = strong.id; sc = 90; }
           if(heroTargetable(d, c) && !x.rfWorm){ target = (x.rfPortal || x.rfFewest ? fewest : s.heal || x.rfCleanse ? low : strong).id; }

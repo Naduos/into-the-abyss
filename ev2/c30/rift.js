@@ -68,7 +68,7 @@ function rfPortalAdd(u, n){ if(!u || u.dead || !(n > 0)) return; applyStatus(u, 
     return _as.call(this, u, key, n); }; }
 const rfLose = (u, n = 1) => { const v = portalOf(u) - n; if(v > 0) u.status.raPortal = v; else delete u.status.raPortal; if(!PREVIEW) updateUnit(u); };
 const rfDiffRunes = h => { const s = new Set(); (h.deck || []).forEach(c => { if(c.rune && !c.rune.temp){ const k = rfRuneKey(c.rune); if(k) s.add(k); } }); return s.size; };
-const rfAddDmg = (s, v) => { if(!(v > 0)) return; if(s.rfShelter){ if(s.rfRnd) s.rfRndV += v; else if(s.rfTgt === 'all') s.blockAll = (s.blockAll || 0) + v * Math.max(1, s.rfShH || 1); else s.block += v * Math.max(1, s.rfShH || 1); } else s.dmg += v; };
+const rfAddDmg = (s, v, n = 1) => { if(!(v > 0)) return; if(s.rfShelter){ v = rfSc(v, s.rfCF || 1) * n; if(s.rfRnd) s.rfRndV += v; else if(s.rfTgt === 'all') s.blockAll = (s.blockAll || 0) + v * Math.max(1, s.rfShH || 1); else s.block += v * Math.max(1, s.rfShH || 1); } else s.dmg += v * n; };
 const rfT = h => h.rfT || (h.rfT = {types:[], liv:0, rel:0});
 
 /* ---------- Bedingungen fuer Kartentexte ---------- */
@@ -83,13 +83,13 @@ const rfT = h => h.rfT || (h.rfT = {types:[], liv:0, rel:0});
     try {
       const x = s.ax || {}, mom = h.status.momentum || 0; let all = false, max = 0, n = 0;
       K.rfM0 = mom; K.rfBonus = 0;
-      if(x.rfSing && mom >= 1){ if(s.rfShelter) rfAddDmg(s, x.rfSing * mom); else K.rfBonus += x.rfSing * mom; all = true; n++; }
+      if(x.rfSing && mom >= 1){ if(s.rfShelter) rfAddDmg(s, x.rfSing, mom); else K.rfBonus += x.rfSing * mom; all = true; n++; }
       if(x.rfHarm && mom >= 4){ K.rfHarm = Math.floor(mom / 4); all = true; n++; }
       if(x.rfShard && mom >= 3){ K.rfShardOn = true; max = Math.max(max, 3); n++; }
       if(x.rfKT && mom >= (x.rfKTneed || 4)){ K.rfKTOn = true; max = Math.max(max, x.rfKTneed || 4); n++; }
       if(s.rfRn && mom >= s.rfSpend){
         K.rfRn = s.rfRn; K.rfRnMom = mom; all = true; n++;
-        if(s.rfRn === 'impact') K.rfBonus += 2 * mom;
+        if(s.rfRn === 'impact') K.rfBonus += (s.rfRnV || 2) * mom;
       }
       if(n) K.rfSp = {all, max, n};
       K.rfSeen = new Set();
@@ -216,13 +216,13 @@ const rfHzIgn = u => !!(_rfHzE && u && u.hero && u.rfHzCur === _rfHzE.id + ':' +
       }
       if(K.rfSp && K.rfSpent > 0 && h.status.raInsight) drawCards(h, h.status.raInsight);
       if(K.rfRn && !h.dead){
-        if(K.rfRn === 'hinder'){ const w = Math.floor(K.rfRnMom / 3); let L = (K.c3hits || []).filter(e => !e.dead); if(s.random) L = L.slice(0, 1);
+        if(K.rfRn === 'hinder'){ const w = (s.rfRnB || 0) + Math.floor(K.rfRnMom / (s.rfRnV || 3)); let L = (K.c3hits || []).filter(e => !e.dead); if(s.random) L = L.slice(0, 1);
           if(!L.length){ const e = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : (alive().length ? pick(alive()) : null); if(e) L = [e]; }
           for(const e of L){ applyStatus(e, 'weak', w); applyStatus(e, 'vulnerable', w); } }
-        if(K.rfRn === 'valor'){ const w = Math.floor(K.rfRnMom / 3); if(w) living().forEach(u => applyStatus(u, 'power', w)); }
+        if(K.rfRn === 'valor'){ const w = (s.rfRnB || 0) + Math.floor(K.rfRnMom / (s.rfRnV || 3)); if(w) living().forEach(u => applyStatus(u, 'power', w)); }
       }
       if(K.rfHarm) living().forEach(u => applyStatus(u, 'strength', K.rfHarm));
-      if(K.rfShardOn) living().forEach(u => gainBlock(u, x.rfShard, true));
+      if(K.rfShardOn) living().forEach(u => { if(s.rfMend) rfHealU(u, rfSc(x.rfShard, s.rfCF), h); else gainBlock(u, x.rfShard, true); });
       if(K.rfKTOn){ const u = K.c3r || h; c3Energy(u, x.rfKT); }
       if(!T.types.includes(d.type)) T.types.push(d.type);
       if(rfIs(h) && !c.wormFrom && s.rfRelay && !h.dead){ for(let i = 0; i < Math.max(1, s.repeats || 1); i++) globalThis.rfRelayRun(h, c, s, K); }
@@ -269,9 +269,9 @@ GEM_TYPES.runegem.fx = () => 'The first time this card is played each fight: for
       if(x.rfRune && !L.some(l => /^Relay\.$/.test(l))) L.push('Relay.');
       const rnd = !needsTarget(s) && !s.dmg && !s.aoe;
       const rfx = h => h.replace('class="cnd', 'class="cnd rfx');   // markiert die Runen-Zeile: passt sie nicht auf die Karte, wird sie zum "+"-Abzeichen (runes2.js)
-      if(s.rfRn === 'impact') L.push(rfx(cnd(cndOn('rfMom', 1), 'Spend all Momentum: +2 damage per Momentum on the first hit per target.')));
-      if(s.rfRn === 'hinder') L.push(rfx(cnd(cndOn('rfMom', 3), `Spend all Momentum: 1 Weak and Vulnerable per 3 Momentum${rnd ? ' on a random enemy' : ' on each enemy hit'}.`)));
-      if(s.rfRn === 'valor') L.push(rfx(cnd(cndOn('rfMom', 3), 'Spend all Momentum: ALL heroes gain 1 Might per 3 Momentum.'))); } catch(e){}
+      if(s.rfRn === 'impact') L.push(rfx(cnd(cndOn('rfMom', 1), `Spend all Momentum: +${s.rfRnV || 2} damage per Momentum on the first hit per target.`)));
+      if(s.rfRn === 'hinder') L.push(rfx(cnd(cndOn('rfMom', s.rfSpend), `Spend all Momentum: ${s.rfRnB || 1} Weak and Vulnerable${s.rfRnB ? ', +1 more' : ''} per ${s.rfRnV || 3} Momentum${rnd ? ' on a random enemy' : ' on each enemy hit'}.`)));
+      if(s.rfRn === 'valor') L.push(rfx(cnd(cndOn('rfMom', s.rfSpend), `Spend all Momentum: ALL heroes gain ${s.rfRnB ? s.rfRnB + ' Might, +1 more' : '1 Might'} per ${s.rfRnV || 3} Momentum.`))); } catch(e){}
     return r; }; }
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments);
     try { if(s.rfRelay) add('Relay'); if(s.ax && (s.ax.rfRelay || s.ax.rfPortal || s.ax.rfPortalAll || s.ax.rfFewest || s.ax.rfGate || s.ax.rfMercy)) add('Portal'); } catch(e){}

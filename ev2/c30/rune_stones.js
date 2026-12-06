@@ -14,11 +14,11 @@ var RUNE_GLYPH = {
   rn_hinder: {c:'#c4e45a', d:'M32 17 V47 M24 27 L40 37'},                                                       // Naudiz: Hemmnis
   rn_valor:  {c:'#ff9c3e', d:'M32 18 V47 M22.5 28 L32 18 L41.5 28'},                                            // Tiwaz: Mut
 };
-var RS_GLOW = {common:0, uncommon:.5, rare:.75, epic:.95};
+var RS_GLOW = {common:0, uncommon:.5, rare:.75, epic:.95, legendary:1};
 function rsCush(r, c){ return `M32 ${32 - r} Q${32 + c} ${32 - c} ${32 + r} 32 Q${32 + c} ${32 + c} 32 ${32 + r} Q${32 - c} ${32 + c} ${32 - r} 32 Q${32 - c} ${32 - c} 32 ${32 - r}Z`; }
 function runeRarity(k){ const T = RUNE_TYPES[k] || {}; return T.rarity || 'common'; }
 function runeStoneSVG(k, size = 16, o = {}){
-  const G = RUNE_GLYPH[k] || RUNE_GLYPH.rn_still, rar = runeRarity(k), small = size < 24, gem = o.gem != null ? o.gem : size >= 28;
+  const G = RUNE_GLYPH[k] || RUNE_GLYPH.rn_still, rar = o.rar || runeRarity(k), small = size < 24, gem = o.gem != null ? o.gem : size >= 28;
   const u = 'rs' + (runeStoneSVG.n = (runeStoneSVG.n || 0) + 1), glow = small ? 0 : RS_GLOW[rar] || 0, rc = (RARITY[rar] || RARITY.common).color;
   const outer = rsCush(29, 22), inner = rsCush(19.5, 14.8);
   const speck = small ? '' : '<g fill="#000" opacity=".28"><circle cx="24" cy="38" r=".9"/><circle cx="41" cy="27" r=".7"/><circle cx="36" cy="44" r=".8"/><circle cx="22" cy="28" r=".6"/></g><g fill="#fff" opacity=".07"><circle cx="38" cy="21" r=".8"/><circle cx="27" cy="44" r=".7"/></g>';
@@ -40,21 +40,21 @@ function runeStoneSVG(k, size = 16, o = {}){
     + (small ? '' : `<path d="M12.5 32 Q17.2 17.2 32 12.5 Q46.8 17.2 51.5 32" stroke="#000" stroke-width="2.2" fill="none" opacity=".35" transform="translate(.8 1)"/><path d="M51.5 32 Q46.8 46.8 32 51.5 Q17.2 46.8 12.5 32" stroke="#a894d0" stroke-width="1" fill="none" opacity=".28"/>`)
     + `${speck}${glyph}`
     + (small ? '' : `<path d="M13 24 Q19 12 29 7.5" stroke="#fff" stroke-width="1.3" fill="none" opacity=".2"/>`)   // feine Glanzlinie, dezent (Regel 1b)
-    + (rar === 'epic' && !small ? `<path d="${rsCush(26.6, 20.2)}" stroke="#e8c070" stroke-width="1" fill="none" opacity=".75"/>` : '')   // Epic: feiner Goldrand
+    + ((rar === 'epic' || rar === 'legendary') && !small ? `<path d="${rsCush(26.6, 20.2)}" stroke="#e8c070" stroke-width="1" fill="none" opacity=".75"/>` : '')   // Epic: feiner Goldrand
     + `${gemEl}</g></svg>`;
 }
 /* Rune-Symbole ueberall auf den Stein umstellen */
 for(const k in RUNE_GLYPH){ SVG['rune_' + k] = runeStoneSVG(k, 18); if(RUNE_TYPES[k]) RUNE_TYPES[k].icon = SVG['rune_' + k]; }
 
 /* ---------- Stein mit Seltenheits-Wirkung (Forge-Fenster, groß) ---------- */
-function runeStoneFX(k, size){
-  const rar = runeRarity(k), G = RUNE_GLYPH[k] || {}, pc = rar === 'epic' ? 10 : rar === 'rare' ? 5 : 0;
+function runeStoneFX(k, size, rarIn){
+  const rar = rarIn || runeRarity(k), G = RUNE_GLYPH[k] || {}, pc = rar === 'legendary' ? 14 : rar === 'epic' ? 10 : rar === 'rare' ? 5 : 0;
   let parts = '';
-  for(let i = 0; i < pc; i++){ const x = 12 + ((i * 37) % 76), dl = -(i * 0.53 % 3.2).toFixed(2), du = (2.6 + (i * 0.41) % 1.4).toFixed(2), gold = rar === 'epic' && i % 3 === 0;
+  for(let i = 0; i < pc; i++){ const x = 12 + ((i * 37) % 76), dl = -(i * 0.53 % 3.2).toFixed(2), du = (2.6 + (i * 0.41) % 1.4).toFixed(2), gold = (rar === 'epic' || rar === 'legendary') && i % 3 === 0;
     parts += `<i class="rs-p" style="left:${x}%;animation-delay:${dl}s;animation-duration:${du}s;--pc:${gold ? '#ffe2a0' : 'var(--gc)'}"></i>`; }
   return `<div class="rs-wrap r-${rar}" style="--gc:${G.c};--rc:${RARITY[rar].color};width:${size}px;height:${size}px">`
-    + (rar === 'epic' ? '<div class="rs-aura"></div>' : '') + (rar === 'rare' || rar === 'epic' ? '<div class="rs-halo"></div>' : '')
-    + `${runeStoneSVG(k, size, {gem:true})}${parts}</div>`;
+    + (rar === 'epic' || rar === 'legendary' ? '<div class="rs-aura"></div>' : '') + (rar === 'rare' || rar === 'epic' || rar === 'legendary' ? '<div class="rs-halo"></div>' : '')
+    + `${runeStoneSVG(k, size, {gem:true, rar})}${parts}</div>`;
 }
 
 /* ---------- Forge-Auswahlfenster ---------- */
@@ -78,6 +78,9 @@ function runeStoneFX(k, size){
 .rp-card.r-uncommon{--bc1:#3fbf78;--bc2:#1d5a3a}
 .rp-card.r-rare{--bc1:#5b9dff;--bc2:#1f3f86}
 .rp-card.r-epic{--bc1:#f0cc78;--bc2:#8a4ad8;background:radial-gradient(ellipse at 50% 22%,#3a1f63,#1a1030 62%,#120b22) padding-box,linear-gradient(160deg,#f6d88a,#b06bff 35%,#5a2aa8 65%,#e8c070) border-box}
+.rp-card.r-legendary{--bc1:#ffb04a;--bc2:#c4560a;background:radial-gradient(ellipse at 50% 22%,#5a2a0e,#2a1408 62%,#1a0d06) padding-box,linear-gradient(160deg,#ffd98a,#ff8a1e 35%,#a8400a 65%,#ffc060) border-box}
+.rs-wrap.r-legendary .rs-halo{inset:-24%;background:radial-gradient(circle,color-mix(in srgb,var(--gc) 34%,transparent) 0,color-mix(in srgb,#ff8a1e 26%,transparent) 40%,transparent 68%)}
+.rs-wrap.r-legendary .rs-p{width:3.5px;height:3.5px}
 .rp-card .rs-wrap{margin:2px auto 8px;transition:transform .2s ease-out;transform-origin:50% 35%}
 .rp-opt:hover .rs-wrap{transform:scale(1.06)}
 .rp-rar{font:800 10px/1 Inter,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--rc);opacity:.95;margin-top:2px}
@@ -124,17 +127,17 @@ function rfRuneChoice2(h, opts, title, done){
   const nm = h && h.name ? `<b>${h.name}</b>` : '', who = opts.length === 1 ? (nm ? `${nm} gets this Rune` : 'You get this Rune') : (nm ? `${nm} chooses 1 of ${opts.length}` : `Choose 1 of ${opts.length}`);
   const h3 = box.querySelector('h3'); h3.textContent = main;
   h3.insertAdjacentHTML('afterend', `<div class="rp-sub">${who}${m && m[2] ? `<span class="rp-step">Forge ${m[2]} of ${m[3]}</span>` : ''}</div>`);
-  opts.forEach(k => { const t = RUNE_TYPES[k], rar = runeRarity(k), rc = RARITY[rar].color, b = document.createElement('div');
-    b.className = 'rp-opt'; b.dataset.rune = k;
-    b.innerHTML = `<div class="rp-card r-${rar}" style="--rc:${rc}">${rar === 'epic' ? ['tl', 'tr', 'bl', 'br'].map(p => `<span class="rp-orn ${p}">${RP_ORN}</span>`).join('') : ''}`
-      + `${runeStoneFX(k, 100)}<div class="rp-rar">${RARITY[rar].name}</div><div class="rp-name">${t.name}</div><div class="rp-div"></div><div class="rp-fx">${rfFxHTML(t.fx)}</div></div>`;
-    b.onclick = ev => { ev.stopPropagation(); box.remove(); done(k); }; row.appendChild(b); });
+  opts.forEach(opt => { const {k, lv} = rfOptSplit(opt), t = RUNE_TYPES[k], rar = lv == null ? runeRarity(k) : RUNE_RAR[lv], rc = RARITY[rar].color, b = document.createElement('div');
+    b.className = 'rp-opt'; b.dataset.rune = opt;
+    b.innerHTML = `<div class="rp-card r-${rar}" style="--rc:${rc}">${rar === 'epic' || rar === 'legendary' ? ['tl', 'tr', 'bl', 'br'].map(p => `<span class="rp-orn ${p}">${RP_ORN}</span>`).join('') : ''}`
+      + `${runeStoneFX(k, 100, rar)}<div class="rp-rar">${RARITY[rar].name}</div><div class="rp-name">${t.name}</div><div class="rp-div"></div><div class="rp-fx">${rfFxHTML(runeFx(k, lv))}</div></div>`;
+    b.onclick = ev => { ev.stopPropagation(); box.remove(); done(opt); }; row.appendChild(b); });
   rfKwTips(row);
 }
 
 /* ---------- Beutel / Lagerfeuer: Rune-Kachel mit Seltenheit ---------- */
 { const _gt = gemTileHTML; gemTileHTML = function(g, extra = ''){
     if(!g || !g.rune) return _gt.apply(this, arguments);
-    const k = rfRuneKey(g) || g.type, T = RUNE_TYPES[k] || {}, rar = runeRarity(k), rc = RARITY[rar].color;
+    const k = rfRuneKey(g) || g.type, T = RUNE_TYPES[k] || {}, rar = runeRarOf(g), rc = RARITY[rar].color;
     return `<div class="gemtile rune ${extra}" data-id="${g.id}" style="--sr:${rc}">${runeSVG(g, extra.includes('big') ? 58 : 40)}
-    <div><div class="gt-r" style="color:${rc}">${RARITY[rar].name} Rune</div><div class="gt-name">${T.name}</div><div class="gt-fx">${T.fx}</div><div class="gt-only">Rift Architect rune slot</div></div></div>`; }; }
+    <div><div class="gt-r" style="color:${rc}">${RARITY[rar].name} Rune</div><div class="gt-name">${T.name}</div><div class="gt-fx">${runeFxOf(g)}</div><div class="gt-only">Rift Architect rune slot</div></div></div>`; }; }

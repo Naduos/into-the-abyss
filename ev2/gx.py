@@ -23,11 +23,11 @@ function gxFuseGroups(h){ const g = {}; h.gems.forEach(x => { if(!x.rune && x.ti
 function gxTile(g, cls, isNew){                                       // kompakt: Symbol + Name; Wirkung nur beim ausgewählten (sonst Tooltip)
   const t = g.rune ? null : GEM_TYPES[g.type], sel = cls.includes('sel');
   const name = g.rune ? RUNE_TYPES[g.type].name : `${g.fleeting ? '<span class="fleet">Fleeting</span> ' : ''}${t.name}`;
-  const fx = g.rune ? RUNE_TYPES[g.type].fx : gemFx(g);
+  const fx = g.rune ? runeFxOf(g) : gemFx(g);
   const only = g.rune ? 'Rift Architect only' : [t.spec ? ((Object.values(SPECS).flat().find(x => x.id === t.spec) || {}).name || 'Other') + ' only' : '', t.attackOnly && !t.noOnlyLabel ? (t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only') + (t.noAoe ? ' (not ALL-enemy)' : '') : ''].filter(Boolean).join(', ');
   const tip = sel ? '' : ` data-tip="${(fx + (only ? ', ' + only : '') + (t && t.tipExtra ? ' ' + t.tipExtra : '')).replace(/<[^>]+>/g, '').replace(/"/g, '&quot;')}"`;
   return `<div class="gxt ${cls}" data-id="${g.id}" style="--sr:${gemColor(g)}"${tip}>${gemSVG(g, 30)}
-    <div class="gxt-t"><b>${name}</b><small>${g.rune ? 'Rune' : RARITY[gemRarity(g)].name}</small>${sel ? `<div class="gxt-fx">${fx}</div>${only ? `<div class="gxt-only">${only}</div>` : ''}` : ''}</div>${isNew ? '<i class="gxt-new">NEW</i>' : ''}</div>`;
+    <div class="gxt-t"><b>${name}</b><small>${g.rune ? (typeof runeRarOf === 'function' ? RARITY[runeRarOf(g)].name + ' Rune' : 'Rune') : RARITY[gemRarity(g)].name}</small>${sel ? `<div class="gxt-fx">${fx}</div>${only ? `<div class="gxt-only">${only}</div>` : ''}` : ''}</div>${isNew ? '<i class="gxt-new">NEW</i>' : ''}</div>`;
 }
 function gxPreselectFuse(h){
   const groups = gxFuseGroups(h), tr = Object.keys(groups).map(Number).sort((a, b) => a - b).find(t => groups[t].length >= 3);
