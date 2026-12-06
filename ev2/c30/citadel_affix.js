@@ -115,8 +115,7 @@ window.citVentBurst = async () => {
   try { gxAffixFlash('Steam Vents!', '#e8e8e0'); citSfx('steam'); const g = document.getElementById('citVent');
     if(g) g.animate([{transform:'scale(1)'}, {transform:'scale(1.4)'}, {transform:'scale(1)'}], 500);
     tg.forEach(u => { AX.sparks(u, ['#ffffff', '#e8e4dc', '#cfc8bc'], 14, {at:'feet', dir:-Math.PI / 2, spread:1.1, dist:90, sz:13, shape:'dust', grow:true, delay:0, dur:900}); }); await sleep(420); } catch(e){}
-  for(const u of tg){ const d = Math.max(1, Math.round(u.maxHp * a.vent / 100)); loseHP(u, d, 'dmg');
-    if(!u.hero && u.elk === 'juggernaut' && u.passive && u.passive.pressure && window.citDreadVent) window.citDreadVent(u); }
+  for(const u of tg){ const d = Math.max(1, Math.round(u.maxHp * a.vent / 100)); loseHP(u, d, 'dmg'); }
   histEnd(he);
   for(const e of alive()) if(e.hp <= 0) killEnemy(e);
   checkHeroDeaths(); await sleep(350);

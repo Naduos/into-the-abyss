@@ -52,7 +52,9 @@ function eaState(u){
     case 'b_phylactery': { const r = u.hp / Math.max(1, u.maxHp); return ['phylactery', {crack:r > .67 ? 0 : r > .34 ? 1 : 2}]; }
     case 'necromancer': return ['necromancer', {bones:Math.min(3, live().filter(o => o.key === 'bones').length)}];
     case 'phantom': return ['phantomduel', s.intangible ? {phase:1} : {}];
-    case 'juggernaut': return ['juggernaut', pa.overheated ? {vent:1} : {p:Math.min(3, +pa.pressure || 0)}];
+    case 'juggernaut': return ['juggernautBrass', pa.overheated ? {vent:1} : {p:Math.min(3, +pa.pressure || 0)}];
+    case 'b_grimhorn': return ['grimhorn', ev.stp ? {stampede:1} : (u.intent && u.intent.elx === 'bellow' && !u.intentDone ? {bellow:1} : {})];   // Citadel Phase 1 (Berge-Elite)
+    case 'b_grimrider': return ['grimrider', ev.mnt ? {mounted:1} : ev.dis ? {dismounted:1} : {}];
     case 'b_granitetitan': return ['granitetitan', {plates:Math.max(0, Math.min(4, ev.plates || 0))}];
     case 'b_dwarfthane': { const i = S.enemies.indexOf(u);
       return ['dwarfthane', {wall:live().some(o => o.summoner === u.id && o.minion && o.ecls === 'tank' && S.enemies.indexOf(o) < i) ? 1 : 0}]; }
