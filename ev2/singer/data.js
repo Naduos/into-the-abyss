@@ -196,7 +196,7 @@ Object.assign(STATUS, {
   sgShowGo:    {icon:'sgShowIcon', flag:true, tip:(n, u) => 'The Show Must Go On: no Cheer lost when hit; +' + (c3fx(u, 'sgShowGo') ? 2 : 1) + ' Cheer whenever an enemy hits you.'},
   sgStagePres: {icon:'sgStageIcon', flag:true, tip:() => 'Stage Presence: Star Power gives +1 damage per 3 Cheer.'},
   sgChart:     {icon:'sgChartIcon', tip:n => `Chart Topper: max Cheer 30, +${n} Cheer at the start of each of your turns.`},
-  sgPrism:     {icon:'sgPrismIcon', flag:true, tip:(n, u) => { let m = 2; try { m = 1 + c3Cps(u, 'sgPrism'); } catch(e){} return 'Prismatic Stage: the Spotlight can be on ' + m + ' heroes.'; }},
+  sgPrism:     {icon:'sgPrismIcon', show:(n, u) => { try { return c3Cps(u, 'sgPrism'); } catch(e){ return n; } }, tip:(n, u) => { let m = 2; try { m = 1 + c3Cps(u, 'sgPrism'); } catch(e){} return 'Prismatic Stage ' + (m - 1) + ': the Spotlight can be on ' + m + ' heroes.'; }},
   sgSuperstar: {icon:'sgSuperIcon', flag:true, tip:(n, u) => 'Superstar: Encore costs 1 less Cheer; every Encore draws ' + (c3fx(u, 'sgSuperstar') ? 2 : 1) + '.'},
   sgLegends:   {icon:'sgLegendIcon', tip:(n, u) => `Legends Never Die: once this fight, survive a deadly hit with ${c3fx(u, 'sgLegends') ? 10 : 1} HP, full Cheer and the Spotlight${n >= 2 ? ' (+15 Block)' : ''}.`},
   sgShut:      {icon:'sgShutIcon', flag:true, locked:true, tip:() => 'Shutdown: its buffs are silenced until the end of its next turn.'},
