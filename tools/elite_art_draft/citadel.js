@@ -7,7 +7,8 @@
    Einheiten (je eigenes Sprite, alle EBA_ART[name](st)):
    - grimhorn (Mammut) st: {bellow}, {stampede}          · grimrider (Brann Frostbeard) st: {mounted} (klein, sitzt per Overlay im Sattel), {dismounted}
      Overlay: Ankerpunkt 'saddle' (Mammut) ↔ 'seat' (Reiter); Vorschau-Skript verschiebt das Reiter-Sprite auf den Sattel.
-   - brasshydra (Rumpf) st: {heads:3|4, off:[i…] abgerissene Hälse, hurt}  · hydrahead st: {kind:'saw'|'furnace'|'drill'|'clamp', loose}
+   - marionettist (The Grand Marionettist, ersetzt die verworfene Brass Hydra) st: {tangle}, {curtain}, {hurt:1|2}, {snap}, {used:[…]}
+     MARIO_STRINGS.icon() Status-Symbol „Strings“, MARIO_STRINGS.overlay(...) Fäden Kreuz → Held (Vorschau: marionettist_shot.py)
    - ticktwin / tocktwin st: {sync (Standard), out (Out of Sync), offbeat}
    - greatclock st: {hours:1–6, toll, chime}
    - gearheart (Körper) st: {phase:1|2|3, dome:0–90, build:[Sockel…]}  · gearArm st: {kind:'saw'|'cannon'|'grabber'|'repair', dmg, mk2, weld}
@@ -128,58 +129,158 @@ EBA_ART.grimrider = (st = {}) => { const id = uid('gr', st), mt = st.mounted, di
 };
 EBA_STATES.grimrider = [['Brann (im Sattel)', {mounted:1}], ['Brann stehend', {}], ['Dismounted', {dismounted:1}]];
 
-/* ====================================================================== Brass Hydra */
-const HH = {saw:{c:'#e0483a', cd:'#7a1a10', e:'#ff7a4a'}, furnace:{c:'#f59a3a', cd:'#8a3a0a', e:'#ffd04a'}, drill:{c:'#4a8ae0', cd:'#123a7a', e:'#7ae0ff'}, clamp:{c:'#5ab85a', cd:'#1a5a1a', e:'#b0ff7a'}};
-EBA_ART.brasshydra = (st = {}) => { const id = uid('bh', st), H = st.heads || 3, off = st.off || [], hurt = st.hurt, a = ani(st);
-  const d = defs(cdefs(id) + glowG(id + 'fg', '#ff8a2a', .8));
-  const legs = (far) => [[60, 0], [96, 1], [132, 0], [166, 1]].filter((x, i) => far ? i % 2 : !(i % 2)).map(([x]) => { const dx = far ? 12 : 0;
-    return limb(`M${x + dx} 156 L${x + dx - 12} 176 L${x + dx - 6} 194`, 7, far ? '#6a4418' : U(id, 'b')) + C(x + dx - 12, 176, 4, far ? '#7a5020' : BR[1], 1.4)
-      + P(`M${x + dx - 14} 192 L${x + dx - 18} 200 L${x + dx + 4} 200 L${x + dx} 192Z`, far ? '#3a2410' : U(id, 'k'), 1.4); }).join('');
-  const tail = P('M184 122 Q216 104 210 70 Q204 52 188 56 Q200 66 198 86 Q194 106 174 116Z', U(id, 'b'), 2.4) + line('M196 112 L188 100 M206 94 L194 90 M206 76 L196 78', BR[3], 1.4, .8)
-    + spike(190, 58, -150, 20, 12, U(id, 's'));
-  const sockets = [[40, 96], [62, 82], [86, 76], [110, 76]];
-  const body = P('M28 158 Q12 120 34 96 Q56 72 96 74 Q134 80 164 98 Q200 112 200 146 Q198 166 182 170 L42 172 Q28 170 28 158Z', U(id, 'b'), 2.8)
-    + line('M62 80 Q56 120 62 150 M100 76 Q94 116 98 150 M138 86 Q132 120 136 150 M170 104 Q166 126 170 150', BR[3], 1.5, .55)
-    + shade('M162 96 Q200 108 200 146 Q198 166 182 170 L168 170 Q190 130 162 96Z', BR[3], .45)
-    + [0, 1, 2, 3].map(i => spike(122 + i * 15, 84 + i * 5, -80 + i * 8, 15, 11, U(id, 'c'))).join('')
-    + P('M32 150 L198 150 L194 162 L36 164Z', U(id, 'c'), 1.6) + rivets([[44, 156], [70, 156], [96, 156], [122, 156], [148, 156], [174, 156], [188, 156]], BR[0], 1.6)
-    + rivets([[62, 112], [98, 110], [136, 116], [170, 128]], BR[0], 1.5)
-    + gear(150, 118, 7, 8, U(id, 'c'), {th:2.2, nohl:1}) + gear(176, 128, 6, 7, U(id, 'c'), {th:2, nohl:1})
-    /* Ofenklappe vorn (Brust) */
-    + P('M26 118 L48 114 L50 142 L28 146Z', U(id, 'k'), 1.8) + glow(38, 130, 14, id + 'fg') + line('M30 122 L46 120 M30 128 L47 126 M31 134 L48 132 M31 140 L48 138', '#ffb04a', 1.4)
-    + hl('M24 120 Q28 96 50 84', .25);
-  const sock = sockets.map(([x, y], i) => { const cap = i >= H, ripped = off.includes(i);
-    if(cap) return E(x, y, 11, 5, U(id, 'b'), 1.8) + P(`M${x - 8} ${y - 3} L${x + 8} ${y - 3} L${x + 8} ${y + 1} L${x - 8} ${y + 1}Z`, U(id, 'k'), 1.4) + rivets([[x - 5, y - 1], [x + 5, y - 1]], BR[0], 1.2);
-    const stub = ripped ? rod(`M${x} ${y} L${x - 6} ${y - 10}`, 9) + sparks(x - 7, y - 13, .9) : rod(`M${x} ${y} L${x - 10} ${y - 20}`, 9);
-    return E(x, y + 1, 12, 5.4, U(id, 'b'), 1.8) + stub + E(x, y + 1, 7, 3, U(id, 'k'), 1.2); }).join('');
-  const steam = hurt ? line('M118 100 L126 114 L120 128 M160 134 L168 146', '#2a1a0a', 1.8) + (a ? risePuff(122, 96, 7, id, 2.2) + risePuff(164, 128, 6, id, 2.6, .9) : puff(122, 92, 7, id, .8) + puff(166, 124, 6, id, .7)) : '';
-  return svg(214, 206, d + shadow(112, 200, 92, 6) + legs(1) + tail + body + sock + legs(0) + steam + sockets.slice(0, H).map(([x, y], i) => anc('neck' + i, x - 10, y - 20)).join(''));
-};
-EBA_STATES.brasshydra = [['Rumpf (3 Köpfe)', {}], ['4 Köpfe', {heads:4}], ['1 Kopf ab + <50 %', {off:[1], hurt:1}]];
+/* ====================================================================== The Grand Marionettist (ersetzt Brass Hydra, Rev. 2) */
+/* EINE Figur: überlanger Messing-Puppenspieler im roten Frack, Zylinder mit Zahnrad-Hutband, Porzellan-Theatermaske (links lachend,
+   rechts weinend). Vier dünne Gliederarme: oben das goldene Spielkreuz, unten Taktstock und graue Uhrwerk-Puppe. Stelzenbeine mit
+   Kniefedern, Brust = offene Spieluhr (Walze dreht sich).
+   st: {tangle} Fäden schießen nach vorn · {curtain} Curtain Call (Verbeugung, Kreuz hoch, Vorhang hängt vom Kreuz, weinende Seite vorn,
+       Fäden straff) · {hurt:1} unter 2/3 (1 Faden gerissen, Frack eingerissen) · {hurt:2} unter 1/3 (2 Fäden gerissen, Frack zerfetzt,
+       Maske gesprungen, unterer Arm schlaff, Walze stottert) · {snap} Moment des Reißens (Funken) · {used:[i…]} Fadenösen, deren Faden
+       gerade zu einem Helden läuft (Overlay), dort hängt kein eigener Faden.
+   Anker 's0'…'s3' = Fadenösen am Kreuz → MARIO_STRINGS.overlay zieht von dort die Fäden zu den Helden. */
+const MR_COAT = ['#ff6a64', '#d0202e', '#5a0812'], MR_STR = '#ffe48a';
+const mrPt = (cx, cy, rot, x, y) => { const r = rot * Math.PI / 180; return [cx + x * Math.cos(r) - y * Math.sin(r), cy + x * Math.sin(r) + y * Math.cos(r)]; };
+const mrRot = ([x, y], deg, ox, oy) => { const r = deg * Math.PI / 180, dx = x - ox, dy = y - oy; return [ox + dx * Math.cos(r) - dy * Math.sin(r), oy + dx * Math.sin(r) + dy * Math.cos(r)]; };
+/* Faden: dunkle Kontur + Gold */
+const mrStr = (d, w = 1.3, x = '') => `<path d="${d}" stroke="${OL}" stroke-width="${n(w + 1.6)}" fill="none" stroke-linecap="round" opacity=".85"${x}/><path d="${d}" stroke="${MR_STR}" stroke-width="${w}" fill="none" stroke-linecap="round"${x}/>`;
+/* Gliederarm: Schulter → Ellbogen (Knick bend) → Hand; Messingstab mit Gelenkkugeln, weißer Handschuh */
+const mrArm = (s, h, bend, id, w = 3.4, glove = 1) => { const mx = (s[0] + h[0]) / 2, my = (s[1] + h[1]) / 2, dx = h[0] - s[0], dy = h[1] - s[1], L = Math.hypot(dx, dy) || 1;
+  const e = [mx - dy / L * bend, my + dx / L * bend];
+  return limb(`M${n(s[0])} ${n(s[1])} L${n(e[0])} ${n(e[1])} L${n(h[0])} ${n(h[1])}`, w, U(id, 'bv')) + C(e[0], e[1], 2.8, BR[1], 1.2) + C(s[0], s[1], 3, BR[2], 1.2)
+    + (glove ? C(h[0], h[1], 4.2, '#f6f2ea', 1.4) + line(`M${n(h[0] - 2)} ${n(h[1] - 1.5)} L${n(h[0] + 1.5)} ${n(h[1] - 1.5)}`, '#b8b0a4', .8) : ''); };
+/* Porzellan-Theatermaske: links lachend, rechts weinend; flip = weinende Seite nach vorn (links) */
+const mrMask = (cx, cy, id, flip, crack) => {
+  const laugh = P(`M${cx - 10} ${cy - 3} Q${cx - 6} ${cy - 9} ${cx - 2} ${cy - 3} Q${cx - 6} ${cy - 6} ${cx - 10} ${cy - 3}Z`, '#1e1018', 1.1)
+    + P(`M${cx} ${cy + 6} Q${cx - 6} ${cy + 12} ${cx - 11} ${cy + 3} Q${cx - 6} ${cy + 7} ${cx} ${cy + 6}Z`, '#3a0a12', 1.1)
+    + E(cx - 8, cy + 3, 2.6, 1.6, '#ff8a8a', 0, ' opacity=".6"') + line(`M${cx - 11} ${cy - 8} Q${cx - 6} ${cy - 12} ${cx - 2} ${cy - 8}`, BR[2], 1.3);
+  const weep = P(`M${cx + 2} ${cy - 4} Q${cx + 6} ${cy + 1} ${cx + 10} ${cy - 4} Q${cx + 6} ${cy - 2} ${cx + 2} ${cy - 4}Z`, '#1e1018', 1.1)
+    + P(`M${cx} ${cy + 9} Q${cx + 5} ${cy + 6} ${cx + 9} ${cy + 12} Q${cx + 5} ${cy + 8.4} ${cx} ${cy + 9}Z`, '#3a0a12', 1.1)
+    + P(`M${cx + 7} ${cy + 1} Q${cx + 9} ${cy + 5} ${cx + 7} ${cy + 6.4} Q${cx + 5} ${cy + 5} ${cx + 7} ${cy + 1}Z`, '#6ac8ff', .9)
+    + line(`M${cx + 2} ${cy - 9} Q${cx + 7} ${cy - 10} ${cx + 11} ${cy - 6}`, BR[2], 1.3);
+  const face = E(cx, cy, 12.5, 16.5, U(id, 'ms'), 2) + line(`M${cx} ${cy - 15} L${cx} ${cy + 15}`, '#c8b8a0', .8, .8) + laugh + weep
+    + (crack ? line(`M${cx + 6} ${cy - 15} L${cx + 3} ${cy - 9} L${cx + 7} ${cy - 5} L${cx + 4} ${cy + 1}`, '#3a2a2a', 1) : '') + hl(`M${cx - 9} ${cy - 10} Q${cx - 10} ${cy - 2} ${cx - 8} ${cy + 6}`, .5, 1);
+  return flip ? `<g transform="translate(${2 * cx} 0) scale(-1 1)">${face}</g>` : face; };
+/* goldenes Spielkreuz (lokal: Querbalken ±24 bei y 0, Längsbalken y −14…20, zweiter Querbalken ±12 bei y 12) */
+const MR_EYES = [[-23, 2.4], [23, 2.4], [-11, 14.4], [11, 14.4]];
+const mrCross = (cx, cy, rot, id, glowOn) => { const bar = (d, w) => `<path d="${d}" stroke="${OL}" stroke-width="${w + 3}" stroke-linecap="round"/><path d="${d}" stroke="#e8b440" stroke-width="${w}" stroke-linecap="round"/>`;
+  return `<g transform="translate(${n(cx)} ${n(cy)}) rotate(${rot})">${glowOn ? glow(0, 4, 34, id + 'sg') : ''}${bar('M-24 0 L24 0', 4.6)}${bar('M0 -14 L0 20', 4.6)}${bar('M-12 12 L12 12', 3.6)}`
+    + C(-25, 0, 3, BR[0], 1.2) + C(25, 0, 3, BR[0], 1.2) + C(0, -15, 3, BR[0], 1.2) + C(0, 0, 2.6, BR[2], 1.1)
+    + MR_EYES.map(([x, y]) => C(x, y, 1.5, 'none', 0, ` stroke="${BR[3]}" stroke-width="1.2"`)).join('') + line('M-22 -1.1 L22 -1.1 M-1.1 -12 L-1.1 18', '#fff3b0', .9, .7) + line('M-22 1.3 L22 1.3', '#9a6418', .8, .6) + '</g>'; };
 
-EBA_ART.hydrahead = (st = {}) => { const kind = st.kind || 'saw', K = HH[kind], id = uid('hh' + kind, st), loose = st.loose, a = ani(st);
-  const d = defs(cdefs(id) + lg(id + 'h', lt(K.c, .25), K.c, false, K.cd) + glowG(id + 'eg', K.e, .85) + glowG(id + 'em', '#ff8a2a', .9) + rg(id + 'mo', '#fff0a0', '#d83a0a', .5, .5, .7));
-  const neck = rod('M112 186 Q104 142 88 122 Q72 102 74 80', 11) + E(110, 182, 13, 5, U(id, 'b'), 1.8) + E(84, 112, 9, 4, U(id, 'b'), 1.6) + E(76, 90, 9, 4, U(id, 'b'), 1.6);
-  /* Kopf: Messing-Schädel mit Farbkamm (Typfarbe), Kiefer je Typ */
-  let jaw = '', front = '';
-  if(kind === 'saw') { jaw = P('M20 68 L72 78 L68 92 Q42 98 18 84Z', U(id, 'h'), 2.2) + teeth(22, 66, 46, 6, '#e8eef4', 8) + `<g transform="translate(0 84) scale(1 -1)">${teeth(22, 0, 40, 5, '#e8eef4', 7)}</g>`;
-    front = gear(70, 80, 10, 12, U(id, 's'), {th:3, hole:K.cd, spin:a ? 1.2 : 0, dir:-1}); }
-  if(kind === 'furnace') { jaw = glow(38, 74, 22, id + 'em') + P('M22 70 L66 76 L64 94 Q40 100 20 86Z', U(id, 'h'), 2.2) + E(40, 75, 17, 6, U(id, 'mo'), 1.4) + line('M28 72 L28 80 M36 72 L36 81 M44 72 L44 81 M52 73 L52 80', '#5a1a0a', 1.6);
-    front = a ? risePuff(24, 40, 5, id, 2, 0, '#6a6064') + risePuff(30, 36, 4, id, 2, 1, '#6a6064') : puff(22, 34, 5, id, .7, '#6a6064'); }
-  if(kind === 'drill') { jaw = P('M24 68 L62 76 L60 86 Q40 90 22 80Z', U(id, 'h'), 2) ;
-    front = P('M26 48 L-6 60 L26 74Z', U(id, 's'), 2) + line('M20 52 L14 70 M12 54 L6 66 M4 57 L0 63', '#4a4e5a', 1.4) + P('M24 46 L32 46 L32 76 L24 76Z', U(id, 'h'), 1.8); }
-  if(kind === 'clamp') { jaw = P('M24 70 Q4 82 -2 72 Q2 70 8 74 Q14 74 24 66Z', U(id, 'h'), 2) + P('M24 58 Q4 50 -2 60 Q2 62 8 58 Q14 58 24 62Z', U(id, 'h'), 2)
-    + P('M-2 72 L4 70 L2 76Z', U(id, 's'), 1) + P('M-2 60 L4 62 L2 56Z', U(id, 's'), 1); }
-  const skull = P('M22 64 Q24 40 48 32 Q74 26 88 44 Q96 60 86 76 Q72 86 52 84 L24 78Z', U(id, 'b'), 2.4) + shade('M80 40 Q96 60 86 76 Q78 82 70 84 Q90 62 80 40Z', BR[3], .45)
-    + P('M38 38 Q58 20 84 32 L90 46 Q66 34 42 48Z', U(id, 'h'), 2) + spike(62, 30, -100, 14, 9, U(id, 'h')) + spike(76, 34, -70, 13, 8, U(id, 'h'))
-    + rivets([[58, 60], [72, 58], [80, 68]], BR[0], 1.4) + C(26, 58, 1.8, OL, 0)
-    + glow(48, 54, 12, id + 'eg') + E(48, 54, 5.4, 3.4, K.e, 1.4) + E(46.6, 53, 1.8, 1.1, '#fff', 0, ' opacity=".8"') + line('M40 46 L58 51', OL, 2.4) + hl('M30 50 Q34 40 46 36', .32);
-  const headG = `${skull}${jaw}${front}`;
-  const off = loose ? `<g transform="translate(10 -22) rotate(-20 76 80)">` : '<g>';
-  const thread = loose ? rod('M74 84 L80 58', 9) + sparks(70, 66, .9) : '';
-  return svg(122, 190, d + shadow(108, 186, 20, 4) + neck + thread + off + `<g transform="translate(8 2)">${headG}</g></g>` + anc('neck', 110, 182));
+EBA_ART.marionettist = (st = {}) => { const id = uid('mn', st), a = ani(st), tg = st.tangle, cc = st.curtain, hurt = st.hurt || 0, used = st.used || [];
+  const d = defs(cdefs(id) + lg(id + 'fr', MR_COAT[0], MR_COAT[1], false, MR_COAT[2]) + lg(id + 'fl', '#8a1020', '#3a040c') + rg(id + 'ms', '#ffffff', '#e2d4bc', .4, .3, .85)
+    + lg(id + 'ht', '#4e4660', '#1c1824', false, '#0a080e') + lg(id + 'cr', '#fff2a8', '#e8b038', true, '#9a6418') + glowG(id + 'sg', '#ffd860', .55)
+    + lg(id + 'cv', '#e8404a', '#a8101e', false, '#4a0610') + lg(id + 'pp', '#c8ccd4', '#6a707c') + glowG(id + 'mb', '#ffc860', .7)
+    + `<clipPath id="${id}cy"><rect x="85" y="101" width="13" height="10" rx="2"/></clipPath>`);
+  const HIP = [92, 152], lean = cc ? -15 : 0;
+  /* Pose: Kreuz-Mitte + Drehung (vor der Verbeugungsdrehung) */
+  const [kx, ky, kr] = tg ? [24, 58, -22] : cc ? [60, 8, -4] : [40, 38, -8];
+  const eyes = MR_EYES.map(([x, y]) => mrRot(mrPt(kx, ky, kr, x, y), lean, HIP[0], HIP[1]));
+  const snapped = hurt >= 2 ? [2, 3] : hurt >= 1 ? [3] : [];
+  /* ---- Rückseite: Vorhang (Curtain Call) hängt am Kreuz */
+  const curtain = cc ? (() => { const [l, r] = [mrPt(kx, ky, kr, -23, 3), mrPt(kx, ky, kr, 23, 3)], B = 96, w = r[0] - l[0];
+    const sc = Array.from({length:4}, (_, i) => { const x0 = l[0] + 2 + i * (w - 2) / 4; return `Q${n(x0 + (w - 2) / 8)} ${B + 8} ${n(x0 + (w - 2) / 4)} ${B}`; }).join(' ');
+    return P(`M${n(l[0])} ${n(l[1])} L${n(r[0])} ${n(r[1])} Q${n(r[0] + 3)} ${n((r[1] + B) / 2)} ${n(r[0])} ${B} L${n(l[0] + 2)} ${B} Q${n(l[0] - 3)} ${n((l[1] + B) / 2)} ${n(l[0])} ${n(l[1])}Z`, U(id, 'cv'), 2)
+      + `<path d="M${n(l[0] + 2)} ${B} ${sc} Z" fill="${MR_COAT[1]}" stroke="${OL}" stroke-width="1.4"/>`
+      + [.25, .5, .75].map(t => line(`M${n(l[0] + w * t)} ${n(l[1] + 4)} Q${n(l[0] + w * t + (t - .5) * 6)} ${n((l[1] + B) / 2)} ${n(l[0] + w * t)} ${B + 3}`, '#5a0812', 1.5, .75)).join('')
+      + hl(`M${n(l[0] + 4)} ${n(l[1] + 8)} Q${n(l[0] + 2)} ${n((l[1] + B) / 2)} ${n(l[0] + 4)} ${B - 6}`, .25)
+      + Array.from({length:8}, (_, i) => C(l[0] + 4 + i * (w - 6) / 7, B + 5, 1.6, BR[0], .8)).join(''); })() : '';
+  /* ---- obere Arme (hinterer zuerst) + Kreuz */
+  const top = mrPt(kx, ky, kr, 0, -13), bot = mrPt(kx, ky, kr, 0, 19);
+  const armBackUp = mrArm([100, 88], top, tg ? -10 : cc ? 12 : -14, id);
+  const armFrontUp = mrArm([78, 92], bot, tg ? 10 : cc ? -8 : 12, id);
+  /* ---- Fäden am Kreuz: frei hängend (idle) / nach vorn geschossen (Tangle) / straff (Curtain Call) / gerissen */
+  const strs = eyes.map((p, i) => { if(used.includes(i)) return '';
+    const [x, y] = p;
+    if(snapped.includes(i)) return mrStr(`M${n(x)} ${n(y)} L${n(x - 1)} ${n(y + 7)} L${n(x + 1.5)} ${n(y + 9)} L${n(x - .5)} ${n(y + 11)}`, 1.1) + (st.snap ? sparks(x, y + 11, .55) : '');
+    if(tg) return mrStr(`M${n(x)} ${n(y)} L${n(x - 64 - i * 6)} ${n(y - 10 + i * 6)}`, 1.5) + line(`M${n(x - 40)} ${n(y - 13 + i * 6)} L${n(x - 54)} ${n(y - 15 + i * 6)}`, '#fff6c8', 1, .7);
+    if(cc) return mrStr(`M${n(x)} ${n(y)} L${n(x - 46 - i * 4)} ${n(y + 30 + i * 4)}`, 1.5);
+    const L = [34, 42, 28, 36][i], sw = [3, -3, 2.5, -2.5][i], dd = s => `M${n(x)} ${n(y)} Q${n(x + s)} ${n(y + L * .6)} ${n(x + s * .6)} ${n(y + L)}`;
+    const hook = `<g>${C(x, y + L + 2, 1.8, 'none', 0, ` stroke="${OL}" stroke-width="2.4"`)}${C(x, y + L + 2, 1.8, 'none', 0, ` stroke="${BR[1]}" stroke-width="1.1"`)}${a ? `<animateTransform attributeName="transform" type="translate" values="0 0;${sw * .6} 0;0 0" dur="${2.6 + i * .3}s" repeatCount="indefinite"/>` : ''}</g>`;
+    return `<path d="${dd(sw)}" stroke="${OL}" stroke-width="2.6" fill="none" opacity=".8">${a ? `<animate attributeName="d" values="${dd(sw)};${dd(-sw)};${dd(sw)}" dur="${2.6 + i * .3}s" repeatCount="indefinite"/>` : ''}</path>`
+      + `<path d="${dd(sw)}" stroke="${MR_STR}" stroke-width="1.1" fill="none">${a ? `<animate attributeName="d" values="${dd(sw)};${dd(-sw)};${dd(sw)}" dur="${2.6 + i * .3}s" repeatCount="indefinite"/>` : ''}</path>` + hook; }).join('');
+  const cross = mrCross(kx, ky, kr, id, tg || cc);
+  /* ---- Frack-Schwalbenschwänze (hinter den Beinen) */
+  const tailD = hurt >= 2 ? 'M96 136 L106 134 Q112 160 116 182 L110 178 L112 188 L104 180 L102 190 Q98 166 96 150Z' : hurt ? 'M96 136 L106 134 Q114 168 124 208 L117 199 L118 205 L112 200 L108 212 Q100 176 96 150Z'
+    : 'M96 136 L106 134 Q114 168 124 208 L114 200 L108 212 Q100 176 96 150Z';
+  const tails = P(tailD, U(id, 'fr'), 2) + shade(hurt >= 2 ? 'M104 140 Q110 164 112 186 L108 180 Q104 160 100 142Z' : 'M104 140 Q112 172 120 204 L114 200 Q106 170 100 142Z', MR_COAT[2], .5)
+    + (hurt ? line(hurt >= 2 ? 'M110 178 L114 186 M104 180 L104 188' : 'M117 199 L120 206 M112 200 L113 207', '#ffb0a0', .8, .8) : '');
+  /* ---- Beine: schwarze Hose, Messing-Stelzen mit Kniefeder */
+  const spring = (x, y) => line(`M${x - 3} ${y - 4} L${x + 3} ${y - 2} L${x - 3} ${y} L${x + 3} ${y + 2} L${x - 3} ${y + 4}`, OL, 3.6) + line(`M${x - 3} ${y - 4} L${x + 3} ${y - 2} L${x - 3} ${y} L${x + 3} ${y + 2} L${x - 3} ${y + 4}`, BR[1], 1.6);
+  const leg = (hx, kx2, ax, sx, back) => limb(`M${hx} 152 L${kx2} 184`, 6.4, back ? '#1a1620' : '#2e2838') + spring(kx2, 189) + limb(`M${kx2} 194 L${ax} 238`, 3.4, back ? BR[2] : U(id, 'bv'))
+    + C(ax, 238, 3, BR[1], 1.2) + P(`M${ax + 5} 236 L${ax + 6} 244 L${sx} 245 Q${sx - 4} 243 ${sx + 2} 239 Q${ax - 6} 238 ${ax - 2} 236Z`, back ? '#1a1418' : '#2a1e26', 1.6) + C(sx + 4, 241, 1.4, BR[0], 0);
+  const legs = leg(98, 108, 114, 100, 1) + leg(87, 78, 70, 54, 0);
+  /* ---- Rumpf: roter Frack, Revers, Spieluhr-Brust, Epauletten, Knöpfe */
+  const torso = P('M73 86 Q91 79 109 85 L104 118 Q101 138 103 150 L81 150 Q83 136 80 118Z', U(id, 'fr'), 2.4) + shade('M100 86 L109 85 L104 118 Q101 138 103 150 L96 150 Q96 120 100 86Z', MR_COAT[2], .45)
+    + P('M76 88 L85 95 L85 128 L80 122 L79 104Z', U(id, 'fl'), 1.4) + P('M106 87 L98 95 L98 128 L103 122 L104 104Z', U(id, 'fl'), 1.4)
+    + glow(91, 108, 14, id + 'mb') + P('M83 96 L100 96 L100 124 L83 124Z', '#1e140e', 1.8) + P('M83 96 L100 96 L100 99 L83 99Z', U(id, 'b'), 1) + P('M83 121 L100 121 L100 124 L83 124Z', U(id, 'b'), 1)
+    + `<rect x="85" y="101" width="13" height="10" rx="2" fill="url(#${id}b)" stroke="${OL}" stroke-width="1.2"/>`
+    + `<g clip-path="url(#${id}cy)"><g>${[0, 1, 2, 3, 4, 5].map(k => [87, 90.5, 94, 96.5].map((x, j) => C(x + (k + j) % 2, 99 + k * 4 + j % 2 * 2, .9, '#5e3a18', 0)).join('')).join('')}`
+    + (a ? `<animateTransform attributeName="transform" type="translate" values="0 0;0 -8" dur="${hurt >= 2 ? '1.6' : '1.2'}s"${hurt >= 2 ? ' calcMode="discrete" keyTimes="0;.7"' : ''} repeatCount="indefinite"/>` : '') + '</g></g>'
+    + line('M86 114 L86 119 M88.5 114 L88.5 119 M91 114 L91 119 M93.5 114 L93.5 119 M96 114 L96 119', '#c8ccd8', 1.1)
+    + rivets([[85, 97.5], [98, 97.5], [85, 122.5], [98, 122.5]], BR[0], .9)
+    + rivets([[86, 134], [97, 134], [86, 142], [97, 142]], BR[0], 1.4)
+    + E(75, 87, 6, 3.2, U(id, 'b'), 1.4) + line('M70 89 L70 93 M73 90 L73 94 M76 90 L76 94 M79 89 L79 93', BR[1], 1.1)
+    + (hurt >= 2 ? '' : E(107, 85, 5.4, 3, U(id, 'b'), 1.4) + line('M103 87 L103 91 M106 88 L106 92 M109 88 L109 92', BR[1], 1.1))
+    + hl('M78 92 Q80 110 82 136', .22)
+    + (hurt ? P('M93 124 L97 119 L99 125 L103 118 L105 126 L103 134 L106 140 L101 146 L98 141 L94 146 L95 136 L92 131Z', '#1e140e', 1.4)
+      + line('M95 127 L103 125 M95 132 L103 131 M95 137 L102 137 M96 142 L100 142', BR[1], 1.3) + P('M103 118 L109 121 L106 131 L104 126Z', MR_COAT[2], 1.2)
+      + line('M101 146 Q104 152 100 157', '#e86a6a', 1) : '')
+    + (hurt >= 2 ? P('M76 98 L81 102 L78 108 L83 113 L79 119 L83 126 L77 124 L75 112Z', '#1e140e', 1.3) + line('M77 104 L80 106 M77 110 L80 112 M78 117 L81 119', BR[1], 1.2)
+      + line('M76 124 Q73 130 75 136', '#e86a6a', 1) : '')
+    + C(92, 152, 5.4, U(id, 'b'), 1.6) + C(92, 152, 2, BR[3], 0);
+  /* ---- Kopf: Messinghals, Kragen + Fliege, Maske, Zylinder mit Zahnrad-Hutband */
+  const head = line('M91 66 L91 84', OL, 5.6) + line('M91 66 L91 84', BR[1], 3.2)
+    + P('M84 80 L91 86 L98 80 L97 86 L91 89 L85 86Z', '#f6f2ea', 1.2) + P('M85 84 L91 87 L85 90Z', '#1a1220', 1) + P('M97 84 L91 87 L97 90Z', '#1a1220', 1) + C(91, 87, 1.6, MR_COAT[1], .9)
+    + mrMask(91, 50, id, cc, hurt >= 2)
+    + `<g transform="rotate(${hurt >= 2 ? 8 : 5} 91 34)">` + P('M79 33 L81 3 Q92 -1 103 3 L104 33Z', U(id, 'ht'), 2) + (hurt >= 2 ? P('M81 8 L86 12 L82 15Z', '#0a080e', 1) : '')
+    + P('M80 22 L104 22 L104 29 L80 29Z', U(id, 'c'), 1.4) + gear(97, 25.5, 3.6, 7, BR[0], {th:1.4, nohl:1, sw:1}) + E(92, 33, 19, 3.8, U(id, 'ht'), 1.8) + hl('M84 6 L83 20', .3) + '</g>';
+  /* ---- untere Arme: Taktstock vorn, graue Uhrwerk-Puppe hinten (unter 1/3 hängt der Arm schlaff) */
+  const bHand = hurt >= 2 ? [106, 150] : cc ? [130, 126] : [128, 136];
+  const doll = (() => { const [x, y] = bHand;
+    const fig = line(`M${x} ${y + 3} L${x + 1} ${y + 9}`, MR_STR, .9) + C(x + 1, y + 13, 4.4, U(id, 'pp'), 1.3) + line(`M${x - 1} ${y + 12} L${x + 3} ${y + 14} M${x + 3} ${y + 12} L${x - 1} ${y + 14}`, OL, .7)
+      + P(`M${x - 3} ${y + 17} L${x + 5} ${y + 17} L${x + 4} ${y + 29} L${x - 2} ${y + 29}Z`, U(id, 'pp'), 1.3) + C(x + 1, y + 22, 1.4, BR[1], .6)
+      + limb(`M${x - 3} ${y + 19} L${x - 5} ${y + 28}`, 1.8, '#9aa0ac') + limb(`M${x + 5} ${y + 19} L${x + 7} ${y + 28}`, 1.8, '#9aa0ac')
+      + limb(`M${x} ${y + 29} L${x - 1} ${y + 40}`, 2, '#8a909c') + limb(`M${x + 3} ${y + 29} L${x + 4} ${y + 40}`, 2, '#8a909c');
+    return `<g>${fig}${a ? `<animateTransform attributeName="transform" type="rotate" values="-6 ${x} ${y};6 ${x} ${y};-6 ${x} ${y}" dur="${hurt >= 2 ? 1.4 : 2.4}s" repeatCount="indefinite"/>` : ''}</g>`; })();
+  const armBackLow = mrArm([102, 106], bHand, hurt >= 2 ? 2 : 10, id, 3);
+  const fHand = tg ? [46, 104] : cc ? [56, 140] : [50, 114], tip = tg ? [26, 98] : cc ? [40, 154] : [30, 94];
+  const armFrontLow = mrArm([82, 108], fHand, tg ? -8 : cc ? 6 : -12, id, 3)
+    + line(`M${fHand[0]} ${fHand[1]} L${tip[0]} ${tip[1]}`, OL, 3.4) + line(`M${fHand[0]} ${fHand[1]} L${tip[0]} ${tip[1]}`, '#2a1e26', 1.8) + C(tip[0], tip[1], 1.6, '#f6f2ea', .8);
+  /* ---- Ober­körper als Gruppe (Atmen/Wiegen, Verbeugung) */
+  const sway = a && !cc ? `<animateTransform attributeName="transform" type="rotate" values="${lean - 1.3} 92 152;${lean + 1.3} 92 152;${lean - 1.3} 92 152" dur="3.4s" repeatCount="indefinite"/>` : '';
+  const upper = `<g${lean && !sway ? ` transform="rotate(${lean} 92 152)"` : ''}>${sway}${curtain}${armBackUp}${armBackLow}${doll}${tails}</g>`;
+  const upperF = `<g${lean && !sway ? ` transform="rotate(${lean} 92 152)"` : ''}>${sway}${torso}${head}${armFrontLow}${armFrontUp}${cross}${strs}</g>`;
+  const fx = st.snap ? snapped.map(i => sparks(eyes[i][0], eyes[i][1] + 4, .7)).join('') : '';
+  return svg(172, 256, d + shadow(92, 247, 40, 5) + upper + legs + upperF + fx + eyes.map((p, i) => anc('s' + i, p[0], p[1])).join(''));
 };
-EBA_STATES.hydrahead = [['Saw Head', {kind:'saw'}], ['Furnace Head', {kind:'furnace'}], ['Drill Head', {kind:'drill'}], ['Clamp Head', {kind:'clamp'}], ['halb abgeschraubt', {kind:'saw', loose:1}]];
+EBA_STATES.marionettist = [['Idle', {}], ['Tangle', {tangle:1}], ['Curtain Call', {curtain:1}], ['unter 2/3 (1 Faden)', {hurt:1}], ['unter 1/3 (2 Fäden)', {hurt:2}], ['Snap (Moment)', {hurt:1, snap:1}]];
+
+/* Strings: Status-Symbol (Helden-Debuff, 40er-viewBox wie DE_ICON) + Faden-Overlay Kreuz → Held (Seitenkoordinaten, Laufzeit-SVG) */
+window.MARIO_STRINGS = {
+  col:'#e8c050',
+  icon:() => { const K = '#0a0614', S = MR_STR, bar = d => `<path d="${d}" stroke="${K}" stroke-width="7.6" stroke-linecap="round"/><path d="${d}" stroke="#e8b440" stroke-width="4.4" stroke-linecap="round"/>`,
+      str = d => `<path d="${d}" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/><path d="${d}" stroke="${S}" stroke-width="1.7" fill="none" stroke-linecap="round"/>`,
+      ring = (x, y) => `<circle cx="${x}" cy="${y}" r="2.4" fill="#e8b440" stroke="${K}" stroke-width="1.4"/>`;
+    return `<svg width="22" height="22" viewBox="0 0 40 40">${str('M8 13 Q6 23 9 32')}${str('M20 24 L20 35')}${str('M32 13 Q34 20 31 27')}${ring(9, 33)}${ring(20, 36)}${ring(31, 28)}`
+      + `${bar('M6 12 L34 12')}${bar('M20 4 L20 23')}<path d="M8 10.6 L32 10.6" stroke="#fff3b8" stroke-width="1.1" opacity=".8" stroke-linecap="round"/><circle cx="20" cy="12" r="2.4" fill="#a8701a" stroke="${K}" stroke-width="1.2"/></svg>`; },
+  /* from = Faden-Öse am Kreuz, top = Sammelpunkt über dem Helden, pts = Befestigungspunkte (Kopf, vordere Hand, hintere Hand, Knie) – n Fäden,
+     mode: 'idle' (leicht durchhängend, wiegt), 'shoot' (schießt aus dem Kreuz heraus), 'taut' (straff, leuchtet) */
+  overlay:(from, top, pts, k, mode = 'idle') => { const OLs = '#140d0a', taut = mode === 'taut', [fx, fy] = from, [tx, ty] = top;
+    const dx = tx - fx, dy = ty - fy, L = Math.hypot(dx, dy) || 1, nx = -dy / L, ny = dx / L, sag = taut ? 0 : Math.min(60, L * .14);
+    let s = '';
+    pts.slice(0, k).forEach((p, i) => { const o = (i - (k - 1) / 2) * 2.2, a0 = [fx + nx * o * .4, fy + ny * o * .4], a1 = [tx + nx * o, ty + ny * o];
+      const cpx = (a0[0] + a1[0]) / 2, cpy = (a0[1] + a1[1]) / 2 + sag;
+      const d = `M${n(a0[0])} ${n(a0[1])} Q${n(cpx)} ${n(cpy)} ${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}`;
+      const d2 = `M${n(a0[0])} ${n(a0[1])} Q${n(cpx)} ${n(cpy + (taut ? 0 : 6))} ${n(a1[0])} ${n(a1[1])} L${n(p[0])} ${n(p[1])}`;
+      const sw = mode === 'idle' ? `<animate attributeName="d" values="${d};${d2};${d}" dur="${3 + i * .25}s" repeatCount="indefinite"/>` : '';
+      const sh = mode === 'shoot' ? ` pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1"` : '', shA = mode === 'shoot' ? `<animate attributeName="stroke-dashoffset" from="1" to="0" dur=".32s" begin="${(i * .05).toFixed(2)}s" fill="freeze"/>` : '';
+      s += `<path d="${d}" stroke="${OLs}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".75"${sh}>${sw}${shA}</path>`
+        + `<path d="${d}" stroke="${taut ? '#fff2b0' : MR_STR}" stroke-width="${taut ? 1.8 : 1.4}" fill="none" stroke-linecap="round"${sh}>${sw}${shA}</path>`
+        + `<circle cx="${n(p[0])} " cy="${n(p[1])}" r="2.6" fill="#e8b440" stroke="${OLs}" stroke-width="1.3"${mode === 'shoot' ? ` opacity="0"><animate attributeName="opacity" from="0" to="1" dur=".05s" begin="${(.3 + i * .05).toFixed(2)}s" fill="freeze"/></circle>` : '/>'}`; });
+    if(taut) s = `<g style="filter:drop-shadow(0 0 3px #ffd860)">${s}</g>`;
+    return s; }
+};
 
 /* ====================================================================== Gearwork Twins */
 const twin = (who, st = {}) => { const tick = who === 'tick', id = uid(who, st), M = tick ? CU : AG, a = ani(st), out = st.out, ob = st.offbeat;
@@ -256,7 +357,7 @@ EBA_STATES.greatclock = [['Hours 4', {hours:4}], ['Hours 3', {hours:3}], ['Hours
 /* ====================================================================== Archimedes Gearheart, the Clockwork King */
 const GH_SOCK = [[30, 178], [24, 222], [226, 92], [228, 156]];   // Sockel der 4 Arme (Saw, Cannon, Grabber, Repair)
 EBA_ART.gearheart = (st = {}) => { const ph = st.phase || 1, id = uid('gh', st), a = ani(st), dome = st.dome ?? 90, build = st.build || [];
-  const d = defs(cdefs(id) + lg(id + 'cg', '#5ab06a', '#2a6a3a', false, '#123a1e') + rg(id + 'sk', '#fbe0c8', '#d8a888', .4, .35, .85) + lg(id + 'vl', '#c83a4a', '#5a0a1a')
+  const d = defs(cdefs(id) + lg(id + 'cg', '#5ab06a', '#2a6a3a', false, '#123a1e') + rg(id + 'sk', '#ffd8b8', '#e09a78', .4, .35, .85) + lg(id + 'hr', '#ffffff', '#c8ccd6') + rg(id + 'ns', '#ffb8a0', '#d8605a', .35, .3, .85) + rg(id + 'gl', '#5a7a8a', '#141e28', .35, .3, .85) + lg(id + 'vl', '#c83a4a', '#5a0a1a')
     + rg(id + 'dm', '#c8fff4', '#4ac8d8', .35, .3, .9) + glowG(id + 'mg', '#6aff7a', .9) + rg(id + 'ml', '#e8ffe0', '#2aa84a', .4, .35, .8)
     + rg(id + 'rc', '#fff6b0', '#ff5a1a', .45, .45, .7) + glowG(id + 'rg', '#ff5a1a', .9) + glowG(id + 'al', '#ff2a1a', .9) + glowG(id + 'bg', '#ffc84a', .7) + rg(id + 'sm', '#5a5258', '#1e1a1e', .4, .35, .8));
   const B = U(id, 'b'), K = U(id, 'k');
@@ -281,24 +382,42 @@ EBA_ART.gearheart = (st = {}) => { const ph = st.phase || 1, id = uid('gh', st),
   const seat = P('M62 162 L152 162 L158 188 L56 188Z', U(id, 'vl'), 2.2) + P('M58 186 L196 186 L200 212 L54 212Z', B, 2.4) + gear(92, 199, 7, 8, U(id, 'c'), {th:2.2, nohl:1}) + rivets([[70, 199], [116, 199], [140, 199], [184, 199]], BR[0], 1.6);
   const armrest = P('M40 124 L94 118 L98 160 L44 168Z', B, 2.4) + P('M48 130 L88 126 L90 140 L50 144Z', K, 1.4) + C(58, 150, 6, '#f4ecd8', 1.4) + line('M58 150 L61 146', '#c8201a', 1.4)
     + line('M66 128 L60 108', OL, 4) + line('M66 128 L60 108', '#9a9ea8', 2.4) + C(60, 106, 4.4, '#d83a2a', 1.4) + line('M80 126 L82 110', OL, 4) + line('M80 126 L82 110', '#9a9ea8', 2.4) + C(82, 108, 4, '#3aa84a', 1.4);
-  /* Archimedes */
-  const lgs = limb('M112 172 L84 172 L80 204', 7, U(id, 'cg')) + P('M70 200 L88 200 L90 210 L66 210Z', '#2a1a10', 1.6);
-  const torso = P('M96 112 Q120 100 144 112 L150 174 L94 176Z', U(id, 'cg'), 2.4) + P('M106 110 L118 140 L130 110Z', '#f4ecd8', 1.4) + P('M114 112 L118 126 L122 112Z', '#c83a4a', 1)
-    + P('M98 114 L114 152 L104 176 L94 176Z', '#3a8a4a', 1.4) + rivets([[112, 150], [114, 160], [116, 170]], BR[0], 1.6) + hl('M100 120 Q98 140 98 164', .22);
-  const fArm = limb('M102 120 Q82 132 66 126', 6.4, U(id, 'cg')) + C(64, 124, 5, U(id, 'sk'), 1.6);
+  /* Archimedes: kleiner, verrückter Gnom-Erfinder (große Nase, riesige Spitzohren, wilder Haarschopf + Bart, Schweißer-Lupenbrille, Grinsen, schiefe Krone, Werkzeuggürtel, Ölflecken) */
+  const HR = U(id, 'hr'), SK = U(id, 'sk'), oil = (x, y, rx, ry) => E(x, y, rx, ry, '#1e1812', 0, ' opacity=".55"');
+  const lgs = limb('M118 170 L102 174 L100 192', 6, '#7a3a2a') + limb('M128 172 L116 178 L116 194', 5.4, '#5e2a1e')
+    + P('M106 190 L106 200 Q92 205 82 201 Q75 197 79 192 Q83 197 89 195 Q96 191 106 190Z', '#5a2e18', 1.6) + C(80, 191, 2.4, BR[1], 1)   // Ringelschuh
+    + P('M121 192 L121 200 Q110 204 102 200 Q98 196 101 193 Q106 196 112 194Z', '#4a2412', 1.4);
+  const torso = P('M100 128 Q121 118 142 128 L148 176 L96 177Z', U(id, 'cg'), 2.2) + P('M100 130 L112 162 L104 176 L96 177Z', '#3a8a4a', 1.4) + hl('M104 136 Q101 150 101 166', .2)
+    + oil(134, 146, 4, 3) + oil(128, 152, 2, 1.6)
+    + P('M97 158 L147 155 L148 164 L97 167Z', '#4a2a14', 1.6) + P('M110 156 L120 156 L120 166 L110 166Z', B, 1.4) + C(115, 161, 1.6, '#4a2a14', 0)
+    + P('M128 158 L124 140 L127 139 L132 157Z', '#c8201a', 1.2) + line('M125 140 L122 132', '#b8bec8', 1.8)                     // Schraubenzieher
+    + limb('M139 158 L141 136', 3.4, AG[1]) + P('M136 134 Q141 126 146 134 L144 137 L141 133 L138 137Z', AG[1], 1.3)               // Schraubenschlüssel
+    + P('M144 160 L150 150 L153 152 L148 162Z', BR[1], 1.2);                                                                     // Ölkännchen-Tülle
+  const fArm = limb('M106 134 Q92 142 84 122', 5.6, U(id, 'cg')) + C(83, 116, 5, SK, 1.6) + line('M80 114 L86 114 M80 118 L86 118', OL, .9, .6) + oil(84, 118, 2, 1.4);
   const laugh = ph === 3;
-  const face = `<g transform="${laugh ? 'rotate(-16 120 104)' : ''}">`
-    /* Haare wild, hinten */
-    + [[140, 70, 10], [146, 84, 9], [136, 58, 9], [124, 54, 8], [142, 98, 7], [110, 56, 7]].map(([x, y, r]) => C(x, y, r, '#f4f6fa', 1.8)).join('')
-    + P('M100 72 Q102 56 120 56 Q138 58 138 78 Q138 98 124 104 Q108 106 102 96Z', U(id, 'sk'), 2.2)
-    + P('M102 90 Q92 92 90 86 Q96 82 102 80Z', U(id, 'sk'), 1.8)   // Nase
-    + (laugh ? P('M104 94 Q114 106 124 96 Q114 100 104 94Z', '#3a0e0a', 1.4) + P('M106 95 L122 97 L120 99 L108 98Z', '#fff', 0) : P('M104 96 Q112 101 120 96', 'none', 1.6) + line('M106 97 L118 97', '#fff', 1, .8))
-    + P('M104 100 Q110 112 116 104 Q114 116 108 114 Q102 110 104 100Z', '#f4f6fa', 1.4)   // Spitzbart
-    + C(126, 82, 2.4, OL, 0) + line('M120 74 L132 76', '#e8eaf0', 2.4)
-    + glow(108, 80, 12, id + 'mg') + C(108, 80, 7, B, 1.8) + `<circle cx="108" cy="80" r="4.8" fill="url(#${id}ml)">${a ? '<animate attributeName="opacity" values="1;.6;1" dur="1.6s" repeatCount="indefinite"/>' : ''}</circle>` + line('M114 84 Q120 96 118 108', '#c8a040', 1.2)
-    + line('M100 72 L112 70', '#e8eaf0', 2.4)
-    /* Zahnradkrone */
-    + P('M104 58 L136 58 L134 48 L106 48Z', B, 1.8) + [108, 116, 124, 132].map(x => P(`M${x - 3} 49 L${x - 2} 40 L${x + 2} 40 L${x + 3} 49Z`, B, 1.4)).join('') + gear(120, 40, 5, 8, '#ffd060', {th:2, nohl:1}) + C(120, 52, 2, '#3ad8e8', 1)
+  const tilt = laugh ? (a ? '<animateTransform attributeName="transform" type="rotate" values="12 120 104;20 120 104;12 120 104" dur=".45s" repeatCount="indefinite"/>' : '') : '';
+  const face = `<g${laugh && !a ? ' transform="rotate(16 120 104)"' : ''}>${tilt}`
+    + P('M106 70 L96 54 L110 58 L106 40 L120 52 L122 34 L132 50 L144 38 L142 56 L158 50 L148 66 L164 70 L150 80 L162 92 L146 94 L152 108 L136 100Z', HR, 1.8)   // wilder Schopf
+    + line('M118 46 L124 56 M140 48 L136 60 M152 72 L142 74', '#9aa0ac', 1.2, .8)
+    + P('M105 77 Q94 66 82 48 Q97 55 108 67Z', SK, 1.8) + shade('M104 74 Q96 66 88 55 Q99 62 106 69Z', '#d87a6a', .6)                 // fernes Ohr
+    + P('M102 82 Q102 66 118 64 Q136 64 138 82 Q138 98 124 104 Q106 106 102 94Z', SK, 2.2)
+    + P('M134 80 Q152 70 172 48 Q168 74 154 90 Q146 97 134 95Z', SK, 2) + shade('M138 84 Q152 76 164 60 Q158 78 148 88Z', '#d87a6a', .7) // riesiges Spitzohr
+    + C(152, 92, 2, BR[1], 1)                                                                                                     // Ohrring
+    + P('M101 92 Q96 104 103 114 Q99 123 108 128 Q110 139 120 136 Q129 141 133 130 Q143 128 141 116 Q147 106 139 96 Q128 104 118 104 Q108 104 101 92Z', HR, 1.8)   // Bart
+    + line('M108 112 Q110 120 114 126 M122 110 Q124 120 124 130 M134 106 Q136 114 134 122', '#9aa0ac', 1.1, .8)
+    + (laugh ? P('M101 93 Q114 126 137 95 Q122 101 101 93Z', '#4a0e0a', 1.5) + P('M103 94 Q118 100 135 96 L133 100 Q118 103 105 98Z', '#fff8e8', .8) + P('M110 110 Q118 104 126 110 Q118 116 110 110Z', '#d8484a', 0)
+             : P('M99 91 Q118 120 140 93 Q124 102 99 91Z', '#4a0e0a', 1.6) + P('M101 92 Q119 102 138 94 L135 100 Q119 109 103 97Z', '#fff8e8', .9) + P('M108 104 Q118 109 128 104 Q118 112 108 104Z', '#fff8e8', .7))
+    + line(laugh ? 'M110 97 L110 101 M116 98 L116 102 M122 98 L122 102 M128 97 L128 101' : 'M108 96 L108 101 M114 98 L114 104 M120 98 L120 104 M126 98 L126 103 M132 96 L132 101', OL, .8, .7)
+    + E(127, 91, 5, 3, '#f07a6a', 0, ' opacity=".5"') + oil(131, 95, 3.4, 2.4) + oil(114, 69, 2.4, 1.6)
+    + E(96, 87, 11, 8.5, U(id, 'ns'), 2) + hl('M90 82 Q94 79 98 80', .4, 1.1) + C(92, 90, 1.4, '#a8403a', 0)                                                     // Knollennase
+    + P('M103 73 Q120 68 139 75 L139 82 Q120 76 103 80Z', '#5a3a1e', 1.4)                                                         // Brillenband
+    + line('M117 79 L120 79', OL, 3) + C(128, 79, 9, B, 2) + C(128, 79, 6, U(id, 'gl'), 1.2) + hl('M125 75 Q127 74 130 75', .55, 1.1)
+    + glow(108, 78, 18, id + 'mg') + C(108, 78, 10.5, B, 2) + `<circle cx="108" cy="78" r="7.4" fill="url(#${id}ml)" stroke="${OL}" stroke-width="1.2">${a ? '<animate attributeName="opacity" values="1;.65;1" dur="1.6s" repeatCount="indefinite"/>' : ''}</circle>`
+    + C(106, 78, 2.6, OL, 0) + C(105, 77, .9, '#fff', 0) + rivets([[100, 72], [116, 72], [100, 84]], BR[0], 1)
+    + line('M100 70 L92 62', OL, 3) + line('M100 70 L92 62', BR[1], 1.6) + C(90, 60, 4, B, 1.4) + C(90, 60, 2.4, '#bfffc8', .8)   // Klapp-Lupe
+    + P('M98 68 Q105 58 117 63 Q108 64 101 71Z', HR, 1.4) + P('M120 67 Q131 57 142 66 Q132 65 124 71Z', HR, 1.4)                   // wilde Brauen
+    + `<g transform="rotate(16 124 52)">${P('M109 58 L139 58 L137 48 L111 48Z', B, 1.8)}${[113, 120, 127, 134].map(x => P(`M${x - 3} 49 L${x - 2} 41 L${x + 2} 41 L${x + 3} 49Z`, B, 1.3)).join('')}`
+    + `${gear(124, 41, 5, 8, '#ffd060', {th:2, nohl:1})}${C(124, 53, 2, '#3ad8e8', 1)}${C(114, 53, 1.4, '#e8304a', .8)}${C(134, 53, 1.4, '#e8304a', .8)}</g>`
     + '</g>';
   const domeSvg = ph === 2 ? (() => { const cr = Math.round((1 - dome / 90) * 6);
     const cracks = ['M60 120 L76 104 L72 92', 'M190 40 L178 60 L188 72', 'M44 170 L60 160 L56 146', 'M120 22 L128 44 L118 56', 'M216 120 L200 130 L204 146', 'M90 50 L100 66']
@@ -368,4 +487,5 @@ EBA_ART.juggernautBrass = (st = {}) => { if(!EBA_ART.juggernaut) return '';
   return s.replace(/<\/svg>$/, em + '</svg>');
 };
 EBA_STATES.juggernautBrass = [['Pressure 0', {p:0}], ['3 (Full Steam)', {p:3}], ['Venting', {vent:1}]];
+EBA.cit = {BR, CU, AG, U, cdefs, gear, gearD, rivets, puff, risePuff, sparks, rod, spinA, ani};
 })();
