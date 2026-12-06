@@ -51,5 +51,6 @@ exec(open('/home/claude/ev2/artprune.py').read())
 exec(open('/home/claude/ev2/art4.py').read())     # Neue Avatare (02.12.): Gladiator, Barbarian, Dreamweaver, Acolyte, Thief, Chainweaver, Runebinder, Soulforger, Elemental, Knockout Champion, Street Fighter at Night, Drunk Kung Fu Master; alte Modelle/Tode/Klänge entfernt
 exec(open('/home/claude/ev2/archer.py').read())      # Archer-Umbau (03.12.): alte Archer-Karten raus, neue Module (c30/archer*.js)
 exec(open('/home/claude/ev2/druid_del.py').read())       # Druid-Karten entfernt (06.12.): Antler Charge, Predatory Vines, Thorn Armor, Ravenous Roots, Feral Ascension, Living Sanctuary
+exec(open('/home/claude/ev2/druidstart.py').read())     # Druid: 2 Start-Spirits (07.12.)
 exec(open('/home/claude/ev2/rift.py').read())      # Rift Architect Runen 2.0 + Portale (03.12.): alte Runen raus, c30/rift*.js, runes2.js
 open(P, 'w').write(s); print('post29 ok')

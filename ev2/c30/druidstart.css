@@ -1,0 +1,28 @@
+/* Druid: Start-Spirits Auswahl (07.12.), sitzt rechts neben "Starting deck / Cards in Glossary" */
+#heroSelect .hs-dbody h3{flex-wrap:wrap;row-gap:4px}
+#heroSelect .ds-box{margin-left:auto;display:flex;flex-direction:column;align-items:flex-end;gap:3px;padding:4px 8px 5px;border-radius:10px;background:linear-gradient(#1b2a26,#142019);border:1px solid #3d7a62;font-weight:400;text-transform:none;letter-spacing:0}
+#heroSelect .ds-title{display:flex;align-items:center;gap:8px;align-self:stretch;font-size:11.5px;color:#e8f6ee;line-height:1}
+#heroSelect .ds-title b{font-weight:800;font-size:11.5px;white-space:nowrap}
+#heroSelect .ds-title.warn b{color:#ffcf8a}
+#heroSelect .ds-count{margin-left:auto;font-weight:800;font-size:11px;padding:1px 7px;border-radius:8px;background:#3a3030;color:#ffcf8a;border:1px solid #6a5030}
+#heroSelect .ds-count.ok{background:#1f4a35;color:#9dffc0;border-color:#4ac888}
+#heroSelect .ds-tiles{display:flex;gap:4px}
+#heroSelect .ds-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:1px;width:50px;padding:3px 0 2px;border-radius:8px;border:2px solid #34483f;background:#101a16;color:#cfe3d8;font:inherit;cursor:pointer;transition:transform .12s,border-color .12s}
+#heroSelect .ds-tile:hover:not(:disabled){transform:translateY(-1px);border-color:#6fc9a0}
+#heroSelect .ds-tile .ds-pic,#heroSelect .ds-tile .ds-pic svg{width:32px;height:32px;display:block}
+#heroSelect .ds-tile .ds-pic{border-radius:6px;overflow:hidden}
+#heroSelect .ds-tile b{font-size:10px;font-weight:700;line-height:1.1;white-space:nowrap}
+#heroSelect .ds-tile .ds-chk{position:absolute;right:-5px;top:-6px;width:15px;height:15px;border-radius:50%;box-sizing:border-box;font-style:normal;font-size:10px;line-height:15px;text-align:center;color:#0a1a10;background:#5ae8a0;display:none}
+#heroSelect .ds-tile.on{border-color:#5ae8a0;background:linear-gradient(#1f4a38,#143226);color:#fff;box-shadow:0 0 9px rgba(90,232,160,.5)}
+#heroSelect .ds-tile.on .ds-chk{display:block}
+#heroSelect .ds-tile.dim{opacity:.45}
+#heroSelect .ds-tile:disabled{cursor:default}
+@keyframes dsPulse{0%,100%{box-shadow:0 0 0 0 rgba(255,207,138,0)}30%,70%{box-shadow:0 0 0 4px #ffcf8a,0 0 20px #ffcf8a}}
+#heroSelect .ds-box.pulse{animation:dsPulse 1.8s ease-in-out}
+@keyframes dsNew{0%{box-shadow:0 0 0 3px #5ae8a0,0 0 22px #5ae8a0;transform:scale(1.06)}100%{box-shadow:none;transform:none}}
+#heroSelect .hs-cards .card.ds-new{animation:dsNew .9s ease-out}
+#dsPop{position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:rgba(5,3,8,.72);backdrop-filter:blur(3px)}
+#dsPop .ds-panel{max-width:min(460px,86vw);padding:20px 26px 18px;text-align:center}
+#dsPop .ds-panel h2{margin:0 0 8px;color:#5ad89a}
+#dsPop .ds-p1{margin:0 0 6px;font-size:17px;font-weight:700;color:#fff2d0}
+#dsPop .ds-p2{margin:0 0 14px;font-size:13px;color:#b8aec8}
