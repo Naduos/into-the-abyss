@@ -41,8 +41,18 @@ function sbFit(u){
   sb.querySelectorAll('.sb-chip').forEach(c => c.remove());
   const its = [...sb.querySelectorAll('.status')];
   its.forEach(i => i.classList.remove('sb-hid'));
+  {   /* Block-Schild (Held und Gegner) haengt links unten in Reihe 1: alle Reihen beginnen 3px rechts davon, bleiben aber innerhalb der HP-Leistenbreite (Innenabstand statt Versatz -> weniger Symbole pro Reihe, kein Ueberstand rechts) */
+    let pl = 0; const bk = u.el.querySelector('.blockb');
+    if(sb.style.paddingLeft) sb.style.paddingLeft = '';
+    if(sb.style.translate) sb.style.translate = '';
+    if(u.el.classList.contains('blocked') && bk && bk.offsetWidth){ const sr = sb.getBoundingClientRect(), k = sr.width / (sb.offsetWidth || sr.width) || 1;
+      pl = Math.max(0, Math.ceil((bk.getBoundingClientRect().right + 3 - sr.left) / k)); }
+    if(pl){ sb.style.paddingLeft = pl + 'px'; }
+    if(sb._pl !== pl){ sb._pl = pl; if(typeof fitEnemySide === 'function') requestAnimationFrame(() => { try { fitEnemySide(); } catch(e){} }); }   /* Feldabstand neu messen */
+  }
+
   sb.classList.remove('sb2');
-  if(!its.length || !W){ sb._fk = null; if(!its.length){ sbSet2(sb, false); sb.style.translate = ''; sb._fk = '0'; sb._fk0 = K0; sb._ff = sb.firstElementChild; } return; }
+  if(!its.length || !W){ sb._fk = null; if(!its.length){ sbSet2(sb, false); sb._fk = '0'; sb._fk0 = K0; sb._ff = sb.firstElementChild; } return; }
   const rowOf = el => Math.round((el.offsetTop - its[0].offsetTop) / Math.max(1, its[0].offsetHeight));
   const rows = () => its.filter(i => !i.classList.contains('sb-hid')).reduce((m, i) => Math.max(m, rowOf(i)), 0);
   if(rows() > 0){
@@ -58,14 +68,6 @@ function sbFit(u){
     }
   }
   sbSet2(sb, sb.classList.contains('sb2'));
-  {   /* (Held und Gegner) Block-Schild (mittig auf der HP-Leiste, haengt links unten in Reihe 1): Reihe nur so weit nach rechts, dass 3px Luft bleiben.
-     Leiste und Reihe sind beide mittig -> der Versatz haengt nicht von der Einheitenbreite ab. */
-    let dx = 0; const bk = u.el.querySelector('.blockb');
-    if(u.el.classList.contains('blocked') && bk && bk.offsetWidth){ const r0 = [...sb.children].filter(e => !e.classList.contains('sb-hid') && e.offsetTop - its[0].offsetTop < its[0].offsetHeight / 2);
-      const sr = sb.getBoundingClientRect(), k = sr.width / (sb.offsetWidth || sr.width) || 1, cur = parseFloat(sb.style.translate) || 0;
-      if(r0.length){ const L = Math.min(...r0.map(e => e.getBoundingClientRect().left)) / k - cur, B = bk.getBoundingClientRect().right / k; dx = Math.max(0, Math.ceil(B + 3 - L)); } }
-    const v = dx ? dx + 'px 0' : ''; if(sb.style.translate !== v){ sb.style.translate = v; if(typeof fitEnemySide === 'function') requestAnimationFrame(() => { try { fitEnemySide(); } catch(e){} }); }   /* Feldabstand neu messen */
-  }
   sb._fk = K; sb._fk0 = K0; sb._ff = sb.firstElementChild;
   if(sb._open) sbPanelOpen(sb.querySelector('.sb-chip'));
 }
