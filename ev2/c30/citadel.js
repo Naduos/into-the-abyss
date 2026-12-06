@@ -8,7 +8,7 @@
    - Das Biom ist erst im Biom-Pool, wenn BIOMES.citadel.ready === true. Phase 4 setzt am Ende ready:true (eine Zeile, unten bei CIT_READY).
    - Tests: vor dem Run  BIOMES.citadel.ready = true  setzen (und die anderen Biome auf ready:false, um die Citadel zu erzwingen). */
 
-const CIT_READY = false;   // <<< Phase 4: am Ende auf true setzen (Citadel kommt dann in den zufaelligen Biom-Pool)
+const CIT_READY = true;    // <<< Phase 4: am Ende auf true setzen (Citadel kommt dann in den zufaelligen Biom-Pool)
 const CIT_CONTENT = {
   normals: [],                                          // Phase 2: 16 Keys aus BIOME_ENEMIES (Zwei Tank, zwei Berserker …, siehe Entwurf 3)
   elites: ['juggernaut', 'marionettist', 'gearworktwins', 'greatclock'],
