@@ -220,7 +220,8 @@ function haulMove(c){
   const sp = () => h.el && h.el.querySelector('.sprite'), k = () => (typeof stageScale === 'function' ? stageScale() : 1) || 1;
   /* Held wird nach vorn gezogen (rein optisch), bis arrangePlayerSide ihn wirklich umstellt */
   later(170, () => { if(HAUL !== H) return; const fb = front && box(front), hb = box(h); if(!fb || !hb) return; const dx = solo ? -18 : (fb.cx - hb.cx) * .72;
-    tw(solo ? 160 : 340, p => { if(HAUL !== H || H.state === 'flip') return; const s = sp(); if(s) s.style.translate = `${n(dx * eo(p) / k())}px 0px`; H.pull = dx * eo(p); },
+    tw(solo ? 160 : 340, p => { if(HAUL !== H || H.state !== 'fly') return;   // 07.12.: nach flip/release nie wieder schreiben (sonst blieb der Sprite um dx versetzt)
+      const s = sp(); if(s) s.style.translate = `${n(dx * eo(p) / k())}px 0px`; H.pull = dx * eo(p); },
       () => { if(solo) later(140, () => release(H)); }); });
   later(solo ? 700 : 1500, () => release(H));
   fx(4000, p => { if(H.end) return ''; const a = ancPt(e, 'tip'); if(!a) return ''; const now = (performance.now() - H.t0) * spd(); let pos;
@@ -228,7 +229,7 @@ function haulMove(c){
     if(now < 125) pos = [a[0] + (B[0] - a[0]) * eo(seg(now, 60, 125)), a[1] + (B[1] - a[1]) * eo(seg(now, 60, 125))];
     else if(H.state !== 'back') pos = B;
     else { const f = seg((performance.now() - H.rel) * spd(), 0, 220); pos = [H.relP[0] + (a[0] - H.relP[0]) * ei(f), H.relP[1] + (a[1] - H.relP[1]) * ei(f)];
-      if(f >= 1){ H.end = 1; partEl(e, 'tool').forEach(g => g.style.opacity = ''); if(HAUL === H) HAUL = null; return ''; } }
+      if(f >= 1){ H.end = 1; partEl(e, 'tool').forEach(g => g.style.opacity = ''); if(HAUL === H) HAUL = null; const s = sp(); if(s) s.style.translate = ''; return ''; } }
     if(H.state !== 'back') H.lastP = pos;
     const closed = now > 125 && H.state !== 'back', open = closed ? 4 : 18, ang = Math.atan2(pos[1] - a[1], pos[0] - a[0]) * 180 / Math.PI;
     const d = `M${n(a[0])} ${n(a[1])} L${n(pos[0])} ${n(pos[1])}`;

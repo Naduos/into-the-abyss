@@ -45,6 +45,7 @@ ROT[0] = ['saw', 'cannon'];
 const alive1 = k => { const a = arm(k); return !!a && !a.dead; };
 function plan(b){ const ev = EV(b), i = Math.max(0, rollRound() - (ev.rbase | 0));
   if(b.phase >= 3){ const o = ['saw', 'cannon', 'grabber'].filter(alive1); return o.length ? [o[i % o.length]] : []; }
+  if(b.phase === 2){ const P = []; for(let j = 0; j < 4 && P.length < 2; j++) for(const k of ROT[(i + j) % 4]) if(P.length < 2 && alive1(k) && !P.includes(k)) P.push(k); return P; }   // 07.12.: Entwurf P2 "fehlende uebersprungen" (vorher: tote Arme geplant, Koerper "2 arms" im Leerlauf)
   return ROT[i % 4]; }
 const missing = (b, k) => !alive1(k);
 const armAct = (e, k) => { const mk = EV(e).mk2, nh = NH(), f = AF;
@@ -61,6 +62,7 @@ const bodyAI = e => { const ev = EV(e), b = e, i = Math.max(0, rollRound() - (ev
   const P = plan(e);
   if(e.phase === 1 && P.some(k => missing(e, k))) return {atk:'normal', dmg:8 * DF, elx:'jet', name:'Steam Jet'};
   if(e.phase === 2 && i % 3 === 2) return {atk:'aoe', dmg:6 * DF, elx:'pulse', name:'Dome Pulse'};
+  if(e.phase === 2 && P.length < 2) return {atk:'normal', dmg:8 * DF, elx:'jet', name:'Steam Jet'};   // weniger als 2 Arme: Ersatz Steam Jet (Entwurf)
   return {name:'Directing', elx:'direct'}; };
 /* Koop (06.12.): Schnappschuss (Resync, Rejoin, Laden) speichert Gegner-KI nur als Verweis auf registrierte Funktionen (C3_SNAP_TABLES).
    armAI(k) und die Core-KI sind Closures: ohne Eintrag in BIOME_BOSSES fehlten sie nach dem Uebernehmen (e.ai null, Gast-Desync jede Runde). */
@@ -99,7 +101,9 @@ BOSS_PHASES.b_gearheart[2].name = 'The Upgrade';
 { const _at = atkTargets;
   atkTargets = function(e, it){ let r = _at.apply(this, arguments);
     try { if(e && e.elk === 'armcannon' && it && it.elx === 'shell'){ const L = formationLiving(); if(L.length){ const n = L.length;
-          r = n >= 3 ? [[L[n - 1], 1], [L[n - 2], 1]] : n === 2 ? [[L[1], 1], [L[0], .5]] : [[L[0], 1]]; } } } catch(x){}
+          const T = tauntOn(e) && r.length ? r[0][0] : null;            // 07.12.: Taunt lenkt den Hauptschuss um (Basis-Ziel r[0] = Taunt-/Duell-Held), Nachbar wie sonst
+          if(T && L.includes(T)){ const j = L.indexOf(T), nb = L[j + 1] || L[j - 1]; r = [[T, 1], ...(nb ? [[nb, n >= 3 ? 1 : .5]] : [])]; }
+          else r = n >= 3 ? [[L[n - 1], 1], [L[n - 2], 1]] : n === 2 ? [[L[1], 1], [L[0], .5]] : [[L[0], 1]]; } } } catch(x){}
     return r; }; }
 { const _am = c3AtkMod;
   c3AtkMod = function(e, v){ v = _am.apply(this, arguments);
@@ -108,10 +112,13 @@ BOSS_PHASES.b_gearheart[2].name = 'The Upgrade';
 
 /* Reihenfolge: der Grabber zieht VOR Saege und Kanone (Entwurf: der hergezogene Held faengt die Saege). Die Absichten von Saege/Kanone zeigen die Aufstellung nach dem Zug. */
 const haulPend = () => { const g = arm('grabber'); return !!(g && !g.dead && !g.frozen && !g.mindStun && !g.intentDone && g.intent && g.intent.elx === 'haul' && NH() > 1); };
+/* Taunt (07.12.): vorne stehender Taunt-Held oder Duell-Taunt -> Einzelziele gehen auf ihn. Nur lesen (tauntHero() loescht sonst Taunts, hier mit virtueller Aufstellung falsch). */
+const tauntOn = e => { try { if(e && typeof c3DuelTaunter === 'function' && c3DuelTaunter(e)) return true; if(e && typeof dmTauntedBy === 'function' && dmTauntedBy(e)) return true; } catch(x){}
+  const L = formationLiving(); return !!(L[0] && L[0].status && L[0].status.taunt); };
 { const _at2 = atkTargets;
   atkTargets = function(e, it){
     let virt = null;
-    try { if(e && (e.elk === 'armsaw' || e.elk === 'armcannon' || e.elk === 'gearheart') && haulPend()){ const L = formationLiving(), bk = L[L.length - 1]; if(L.length > 1 && bk) virt = [bk.id, ...formationOrder().filter(id => id !== bk.id)]; } } catch(x){}
+    try { if(e && (e.elk === 'armsaw' || e.elk === 'armcannon' || e.elk === 'gearheart') && haulPend() && !tauntOn(e) && !tauntOn(arm('grabber'))){ const L = formationLiving(), bk = L[L.length - 1]; if(L.length > 1 && bk) virt = [bk.id, ...formationOrder().filter(id => id !== bk.id)]; } } catch(x){}
     if(!virt) return _at2.apply(this, arguments);
     const sv = S.formation; S.formation = virt; try { return _at2.apply(this, arguments); } finally { S.formation = sv; } }; }
 { const _etg = enemyTurn;
@@ -212,7 +219,7 @@ const kindOf = e => (e.elk || '').slice(3);
         if(it.elx === 'direct'){ await sleep(gfx() ? 350 : 0); return; } }
       if(it.elx === 'patch'){ await patch(e); return; }
     } catch(x){ console.error('gearheart pre', x); }
-    const hp0 = it.elx === 'haul' ? (backOf() || {}) : null;
+    let hp0 = null; if(it.elx === 'haul'){ try { const T = atkTargets(e, it); hp0 = (T[0] && T[0][0]) || backOf() || {}; } catch(x){ hp0 = backOf() || {}; } }   // gezogen wird, wen der Greifer trifft (Taunt: der Taunt-Held, bleibt vorn)
     const r = await _ea.apply(this, arguments);
     try { if(e.dead) return r;
       if(it.elx === 'haul'){ const h = hp0; if(h && !h.dead){ const mk = EV(e).mk2;
@@ -248,9 +255,9 @@ async function patch(e){ const b = body(), ev = EV(e), h = EV(b), mk = ev.mk2; l
       const add = (pill, icon, text) => { if(pill) r.html += pill; r.tip += (r.tip.endsWith(': ') ? '' : ', ') + text.replace(/<[^>]+>/g, ''); r.tipHtml += `<div class="tl"><span class="ti">${icon}</span><span>${text}</span></div>`; };
       const b = body();
       if(it.elx === 'idle') add('<span class="ip frz">Standby</span>', SVG.cit_mk2, 'Standby: this arm does not act this round');
-      if(it.elx === 'direct' && b){ const P = b.phase >= 3 ? [] : plan(b); add(`<span class="ip buf">${P.length || 2} arms</span>`, SVG.cit_overclocked, P.length ? `Directs two arms this round: <b>${P.map(k => ARMN[k]).join(' + ')}</b>. Watch their intents.` : 'Directs his arms'); }
+      if(it.elx === 'direct' && b){ const P = b.phase >= 3 ? [] : plan(b); add(`<span class="ip buf">${P.length} arm${P.length === 1 ? '' : 's'}</span>`, SVG.cit_overclocked, P.length ? `Directs ${P.length === 1 ? 'one arm' : 'two arms'} this round: <b>${P.map(k => ARMN[k]).join(' + ')}</b>. Watch their intents.` : 'Directs his arms'); }
       if(it.elx === 'jet') add('', SVG.cit_overclocked, 'Steam Jet: an arm is missing, so the throne attacks itself');
-      if(it.elx === 'shell') add('', SVG.cit_dome, NH() >= 3 ? 'Shells the <b>two rearmost</b> heroes. Taunt does not redirect it.' : NH() === 2 ? 'Hits the rearmost hero, half damage to the next. Taunt does not redirect it.' : 'Shells the hero. Taunt does not redirect it.');
+      if(it.elx === 'shell') add('', SVG.cit_dome, NH() >= 3 ? 'Shells the <b>two rearmost</b> heroes.' : NH() === 2 ? 'Hits the rearmost hero, half damage to the next.' : 'Shells the hero. Taunt does not redirect it.');
       if(it.elx === 'haul') add('<span class="ip deb">' + SVG.cit_hauled + '</span><span class="ip deb">' + (SVG.citRustIcon || '') + '1</span>', SVG.cit_hauled, (NH() > 1 ? `Hits the rearmost hero and <b>drags him to the front</b>${EV(e).mk2 ? ', Weak 1' : ''}` : 'Alone, the hero is not dragged: <b>Weak 1</b> instead') + `. Its oily clamp adds <b>1 Rust</b> (the next Block gain is lost).`);
       if(it.elx === 'patch') add(`<span class="ip buf">${SVG.cit_rebuildrepair}</span>`, SVG.cit_rebuildrepair, `Patch Up: heals the most damaged arm for <b>${Math.round((EV(e).mk2 ? 14 : 10) * (e.mult || 1) * 1.45 * ENEMY_HEAL_MULT)}</b> and gives it Block, speeds up a rebuild by 1 turn. If all is well: Block for the throne.`);
       if(it.elx === 'pulse') add('', SVG.cit_dome, 'Dome Pulse: the dome discharges on every hero');

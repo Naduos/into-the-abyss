@@ -24,6 +24,7 @@ _files += ['eliteatk.js']   # 06.12.: Angriffs-Animationen Elites/Bosse/Event-El
 _files += ['citadel_fx.js']   # 06.12.: Citadel Phase 2 – Angriffs-/Todes-Animationen, Klaenge, Rust-Absicht der Citadel-Gegner
 _files += ['enemyfx.js']   # 06.12.: Angriffs-/Todes-Animationen normale Gegner (Wald/Nacht/Berge/Wueste), Diener, Event-Gegner
 _files += [f for f in ['citadel_p3.js', 'citadel_boss.js', 'citadel_p3atk.js'] if _os.path.exists(_D + f)]   # 06.12.: Citadel Phase 3 (Elites, Boss, Animationen)
+_files += ['formreset.js']   # 07.12.: Formation nach dem Kampf wieder wie vor dem Kampf (Haul, Swap, Push/Pull)
 _files += [f for f in ['citadel_evart.js', 'citadel_fortune_art.js', 'citadel_events.js', 'citadel_conductor.js'] if _os.path.exists(_D + f)]   # 06.12.: Citadel Phase 4 (Events, Conductor)
 _files += ['mapthemes.js']   # 06.12.: Wegwahl im Biom-Thema fuer Wald/Nacht/Berge/Wueste (Hintergrund, Deko, Stempel, Tuer-Rahmen, Raum-Plaketten)
 _files += ['drunken.js']   # 06.12.: Drunk Master – 14 DoT-Utility-Karten (Dodge, temporaere max HP, Sage's Fumes), Startdeck, Poison-/Burn-Gem-Gewicht; Quelle tools/drunken_wip/
