@@ -4,7 +4,7 @@
    Design wie bisher: Skelette mit Robe in Palettenfarbe (außer Paletten-Akzent #7a6a52 = ohne Robe), Zombies mit zerrissenem Hemd,
    Geister als Tuch mit hohlen Augen, Fledermäuse. Kleine Eigenheiten: nurse = Haube mit rotem Kreuz, banshee = wehendes Haar. */
 (() => {
-const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, teeth, tones} = EA2;
+const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, teeth, tones, grp} = EA2;
 const has = (Pl, k) => Pl.id.startsWith('ea2' + k + '_');
 
 /* Knochen-Glied: Linie mit Gelenkknubbeln an beiden Enden */
@@ -27,7 +27,7 @@ EA2_BODY.skeleton = Pl => { const T = tones(Pl), id = Pl.id, robe = Pl.a !== '#7
     ${shade('M74 58 L82 58 L88 114 L82 110 L77 118 Q80 88 74 58Z', '#000', .25)}${hl('M41 66 Q38 86 37 104', .2, 1)}` : '';
   const sternum = robe ? '' : `${ribs}${P('M57 60 H63 L62 88 H58Z', B, 1.3)}`;
   const shoulders = limb('M38 59 L82 59', 5, Pl.m) + C(38, 59, 4, Pl.m, 1.3) + C(82, 59, 4, BS, 1.3);
-  const arms = bone(38, 60, 31, 74, 4, Pl.m) + bone(31, 74, 26, 84, 3.6, Pl.m) + bone(82, 60, 89, 72, 4, BS) + bone(89, 72, 92, 82, 3.6, BS);
+  const arms = grp('ewf', bone(38, 60, 31, 74, 4, Pl.m) + bone(31, 74, 26, 84, 3.6, Pl.m), [38, 60]) + grp('ewb', bone(82, 60, 89, 72, 4, BS) + bone(89, 72, 92, 82, 3.6, BS), [82, 60]);
   const neck = `<rect x="56.4" y="48" width="7.2" height="9" rx="2" fill="${B}" stroke="${OL}" stroke-width="1.2"/>`;
   const skull = `${P('M40 30 Q40 9 60 9 Q80 9 80 30 Q80 40 74 43 L72 52 Q60 56 48 52 L46 43 Q40 40 40 30Z', `url(#${id}sk)`, 2)}
     ${shade('M72 14 Q80 20 80 30 Q80 40 74 43 L72 52 Q66 54 62 54 Q76 40 72 14Z', Pl.d, .22)}
@@ -35,7 +35,7 @@ EA2_BODY.skeleton = Pl => { const T = tones(Pl), id = Pl.id, robe = Pl.a !== '#7
     ${glowEye(51, 30, 2.4, 2.4, Pl.e)}${glowEye(69, 30, 2.4, 2.4, Pl.e)}${P('M60 36 L57 42 H63Z', '#160c0c', 0)}
     ${P('M48 46 H72 L71 52 Q60 55 49 52Z', mix(Pl.m, Pl.d, .15), 1.2)}${line('M53 46 V52.6 M57 46 V53.4 M61 46 V53.6 M65 46 V53.2 M69 46 V52.4', Pl.d, 1.1)}
     ${line('M43 34 Q44 40 47 42 M77 34 Q76 40 73 42', Pl.d, 1, .5)}${hl('M46 19 Q50 13 57 12', .32, 1)}`;
-  return {svg:`${d}${shadow(60, 32)}${legs}${pelvis}${robe ? '' : spine}${sternum}${robeSvg}${shoulders}${arms}${neck}${skull}`, f:[26, 84], b:[92, 82], h:[60, 10], skin:Pl.m}; };
+  return {svg:`${d}${shadow(60, 32)}${legs}${pelvis}${robe ? '' : spine}${sternum}${robeSvg}${shoulders}${arms}${neck}${grp('edp', skull, [60, 32])}`, f:[26, 84], b:[92, 82], h:[60, 10], skin:Pl.m, pf:[38, 60], pb:[82, 60]}; };
 
 /* ---------- Zombie (Grave Warden, Plague Nurse, Rotting Crossbowman, Ghoul Ravager) ---------- */
 EA2_BODY.zombie = Pl => { const T = tones(Pl), id = Pl.id, nurse = has(Pl, 'nurse'), ghoul = has(Pl, 'ghoul');
@@ -49,10 +49,9 @@ EA2_BODY.zombie = Pl => { const T = tones(Pl), id = Pl.id, nurse = has(Pl, 'nurs
   /* Zweihandwaffe: beide Arme vor dem Körper zur Waffe (Hackbeil schräg hochgerissen, Armbrust waagrecht im Anschlag) */
   const two = Pl.two === 'cleaver' ? {at:[66, 104], rot:-52, skin:T.m, skinB:T.mD, claw:1} : Pl.two === 'crossbow' ? {at:[70, 93], rot:-4, skin:T.m, skinB:T.mD} : null;
   const g2 = two && EA2.grip2(Pl.two, two.at, two.rot);
-  const arms = !two ? limb('M39 64 Q27 72 23 86', 8.4, T.m) + limb('M81 64 Q93 74 96 88', 8.4, T.mD) + C(23, 87, 4.6, T.m, 1.5) + C(96, 89, 4.6, T.mD, 1.5) +
-    line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6)
-    : Pl.two === 'cleaver' ? limb(`M81 64 Q96 98 ${g2.b[0]} ${g2.b[1]}`, 8.4, T.mD) + limb(`M39 64 Q30 84 ${g2.f[0]} ${g2.f[1]}`, 8.4, T.m) + line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6)
-    : limb(`M81 64 Q92 86 ${g2.b[0]} ${g2.b[1]}`, 8.4, T.mD) + limb(`M39 64 Q26 76 ${g2.f[0]} ${g2.f[1]}`, 8.4, T.m) + line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6);
+  const arms = !two ? grp('ewf', limb('M39 64 Q27 72 23 86', 8.4, T.m) + C(23, 87, 4.6, T.m, 1.5) + line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6), [39, 64]) + grp('ewb', limb('M81 64 Q93 74 96 88', 8.4, T.mD) + C(96, 89, 4.6, T.mD, 1.5), [81, 64])
+    : grp('ewf', Pl.two === 'cleaver' ? limb(`M81 64 Q96 98 ${g2.b[0]} ${g2.b[1]}`, 8.4, T.mD) + limb(`M39 64 Q30 84 ${g2.f[0]} ${g2.f[1]}`, 8.4, T.m) + line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6)
+    : limb(`M81 64 Q92 86 ${g2.b[0]} ${g2.b[1]}`, 8.4, T.mD) + limb(`M39 64 Q26 76 ${g2.f[0]} ${g2.f[1]}`, 8.4, T.m) + line('M30 70 l3 3 M28 74 l4 0', OL, 1, .6), two.at);
   const head = `${P('M41 30 Q41 9 62 9 Q81 11 81 32 Q81 55 60 55 Q41 53 41 30Z', `url(#${id}hd)`, 2.2)}
     ${shade('M74 14 Q81 20 81 32 Q81 55 60 55 Q78 44 74 14Z', T.mD, .5)}
     ${nurse ? `${P('M42 22 Q44 6 62 6 Q80 6 80 22 Q62 16 42 22Z', '#f2eee8', 1.6)}${P('M59 8 H64 V11 H67 V15 H64 V18 H59 V15 H56 V11 H59Z', Pl.a2, .8)}`
@@ -61,7 +60,7 @@ EA2_BODY.zombie = Pl => { const T = tones(Pl), id = Pl.id, nurse = has(Pl, 'nurs
     ${line('M46 25 L57 27 M64 27.6 L72 26', OL, 1.8)}
     ${ghoul ? teeth(59, 45, 18, 7, '#ece2cc', 5) : `${P('M50 44 Q58 40 69 46 Q60 50 50 44Z', '#3a0a0a', 1.6)}${line('M55 43 v2.6 M62 43.4 v2.8', '#ece2cc', 1.6)}`}
     ${hl('M46 20 Q50 14 57 12', .28, 1)}`;
-  return {svg:`${d}${shadow(60, 32)}${legs}${shirt}${arms}${head}`, f:[22, 88], b:[96, 88], h:[60, 8], two}; };
+  return {svg:`${d}${shadow(60, 32)}${legs}${shirt}${arms}${head}`, f:[22, 88], b:[96, 88], h:[60, 8], two, pf:two ? two.at : [39, 64], pb:[81, 64]}; };
 EA2_ART_FIX.ghoulravager = {weapon:'cleaver'};   // Ghoul Ravager: grobes Knochen-Hackbeil statt Klauen
 
 /* ---------- Geist (Blood Acolyte, Moaning Wraith, Banshee, Phantom Shade) ---------- */
@@ -71,13 +70,13 @@ EA2_BODY.ghost = Pl => { const T = tones(Pl), id = Pl.id, banshee = has(Pl, 'ban
   const body = `${P('M28 46 Q28 7 60 7 Q92 7 92 46 L94 104 Q87 95 80 110 Q72 98 64 121 Q56 104 48 125 Q42 104 34 113 Q30 96 26 104Z', `url(#${id}gh)`, 2.4, ' fill-opacity=".95"')}
     ${shade('M76 12 Q92 22 92 46 L94 104 Q87 95 80 110 Q86 60 76 12Z', Pl.d, .3)}
     ${line('M44 84 Q46 100 42 114 M60 90 Q62 104 60 116 M74 86 Q76 98 76 106', Pl.d, 1.2, .45)}${hl('M36 40 Q36 18 58 15', .3, 1.2)}`;
-  const arms = limb('M31 60 Q19 66 14 80', 8, lt(Pl.m, .1)) + limb('M89 60 Q101 64 106 76', 8, mix(Pl.m, Pl.d, .3)) +
-    P('M10 80 Q12 74 16 76 Q19 80 16 84Z', lt(Pl.m, .1), 1.3) + P('M110 76 Q108 70 104 72 Q101 76 104 80Z', mix(Pl.m, Pl.d, .3), 1.3);
+  const arms = grp('ewf', limb('M31 60 Q19 66 14 80', 8, lt(Pl.m, .1)) + P('M10 80 Q12 74 16 76 Q19 80 16 84Z', lt(Pl.m, .1), 1.3), [31, 60]) +
+    grp('ewb', limb('M89 60 Q101 64 106 76', 8, mix(Pl.m, Pl.d, .3)) + P('M110 76 Q108 70 104 72 Q101 76 104 80Z', mix(Pl.m, Pl.d, .3), 1.3), [89, 60]);
   const sock = dark ? '#06060c' : '#0e0c18';
   const face = `${E(60, 44, 24, 18, `url(#${id}gl)`, 0, ' opacity=".45"')}${P('M41 44 Q41 33 48 33 Q55 34 55 44 Q55 55 48 55 Q41 54 41 44Z', sock, 1.2)}${P('M65 44 Q65 34 72 33 Q79 33 79 44 Q79 54 72 55 Q65 55 65 44Z', sock, 1.2)}
     ${glowEye(47, 44, 2.8, 3.2, Pl.e)}${glowEye(71, 44, 2.8, 3.2, Pl.e)}${P('M50 66 Q50 56 58 56 Q66 57 66 67 Q65 80 58 80 Q50 79 50 66Z', sock, 1.2)}
     ${line('M42 30 L54 36 M78 30 L66 36', OL, 2)}`;
-  return {svg:`${d}${shadow(60, 22)}${hair}${body}${arms}${face}`, f:[14, 80], b:[106, 76], h:[60, 6], fly:1}; };
+  return {svg:`${d}${shadow(60, 22)}${hair}${body}${arms}${face}`, f:[14, 80], b:[106, 76], h:[60, 6], fly:1, pf:[31, 60], pb:[89, 60]}; };
 
 /* ---------- Fledermaus (Bat Matriarch, Blood Bat, Vampire Bat) ---------- */
 EA2_BODY.bat = Pl => { const T = tones(Pl), id = Pl.id;
@@ -92,7 +91,7 @@ EA2_BODY.bat = Pl => { const T = tones(Pl), id = Pl.id;
   const face = `${eye(53, 67, 4, Pl.e, -1)}${eye(67, 67, 4, Pl.e, 1)}${E(60, 73, 2.6, 1.6, mix(Pl.m, '#000', .5), 0)}
     ${P('M54 76 l2.4 6.4 l2.4 -6.4Z', Pl.a2, .9)}${P('M61.2 76 l2.4 6.4 l2.4 -6.4Z', Pl.a2, .9)}${line('M53 76 Q60 79 67 76', OL, 1.6)}`;
   const feet = line('M53 101 l-2 8 M51 109 l-2 2 M51 109 l1 2.6 M67 101 l2 8 M69 109 l2 2 M69 109 l-1 2.6', OL, 2.6);
-  return {svg:`${d}${shadow(60, 22)}${wing(0)}${wing(1)}${feet}${body}${ears}${face}`, f:[24, 72], b:[96, 72], h:[60, 42], fly:1}; };
+  return {svg:`${d}${shadow(60, 22)}${grp('ewf', wing(0), [50, 70])}${grp('ewb', wing(1), [70, 70])}${feet}${body}${ears}${face}`, f:[24, 72], b:[96, 72], h:[60, 42], fly:1, pf:[50, 70], pb:[70, 70]}; };
 
 /* ---------- Kultist (Blood Acolyte) – menschlicher Blut-Akolyth: steht auf dem Boden, kein Flieger ----------
    Behält Farbe und Wiedererkennung des alten roten „Geistes“: rote Kapuzenrobe mit gezacktem Saum, Gesicht im Kapuzenschatten
@@ -103,12 +102,11 @@ EA2_BODY.cultist = Pl => { const T = tones(Pl), id = Pl.id;
   const robe = `${P('M38 52 Q60 42 82 52 L90 136 L84 132 L79 142 L72 135 L66 144 L60 136 L54 144 L48 135 L41 142 L36 132 L30 136Z', `url(#${id}rb)`, 2.4)}
     ${shade('M74 50 Q80 51 82 52 L90 136 L84 132 L79 142 Q82 92 74 50Z', Pl.d, .35)}${line('M48 70 Q46 100 44 130 M60 64 V136 M72 70 Q74 100 76 130', Pl.d, 1.3, .5)}
     ${P('M38 96 H82 L82.6 103 H37.4Z', mix(Pl.d, '#000', .2), 1.4)}${P('M56.6 95 H63.4 V104 H56.6Z', 'url(#ea2Gold)', 1.2)}${hl('M41 62 Q39 84 38 104', .22, 1)}`;
-  const arms = limb('M40 60 Q28 68 24 82', 8.6, lt(Pl.m, .1)) + limb('M80 60 Q92 70 95 84', 8.6, mix(Pl.m, Pl.d, .35)) +
-    C(23, 85, 4.2, '#e8c8b4', 1.4) + C(95, 87, 4.2, '#d8b8a4', 1.4);
+  const arms = grp('ewf', limb('M40 60 Q28 68 24 82', 8.6, lt(Pl.m, .1)) + C(23, 85, 4.2, '#e8c8b4', 1.4), [40, 60]) + grp('ewb', limb('M80 60 Q92 70 95 84', 8.6, mix(Pl.m, Pl.d, .35)) + C(95, 87, 4.2, '#d8b8a4', 1.4), [80, 60]);
   const hood = `${P('M34 52 Q32 8 60 7 Q88 8 86 52 Q80 60 60 61 Q40 60 34 52Z', `url(#${id}rb)`, 2.4)}${shade('M74 12 Q88 22 86 52 Q80 58 72 60 Q82 36 74 12Z', Pl.d, .35)}
     ${P('M42 50 Q40 20 60 18 Q80 20 78 50 Q70 56 60 56 Q50 56 42 50Z', `url(#${id}in)`, 1.6)}
     ${glowEye(51, 36, 2.8, 3.2, Pl.e)}${glowEye(69, 36, 2.8, 3.2, Pl.e)}${line('M45 29 L56 33 M75 29 L64 33', OL, 2)}
     ${P('M55.4 45 Q55.4 41 60 41 Q64.6 41 64.6 45 Q64.4 51 60 51 Q55.6 51 55.4 45Z', '#05020a', 1)}${hl('M40 34 Q41 18 54 12', .28, 1.1)}`;
-  return {svg:`${d}${shadow(60, 30)}${feet}${robe}${arms}${hood}`, f:[22, 86], b:[96, 86], h:[60, 4]}; };
+  return {svg:`${d}${shadow(60, 30)}${feet}${robe}${arms}${hood}`, f:[22, 86], b:[96, 86], h:[60, 4], pf:[40, 60], pb:[80, 60]}; };
 EA2_ART_FIX.bloodacolyte = {body:'cultist'};
 })();
