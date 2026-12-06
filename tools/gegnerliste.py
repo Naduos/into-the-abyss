@@ -37,6 +37,14 @@ const collect = (ai, base) => { const seen=new Map(); const forms=['wolf','bear'
     try{ const m=ai(e); if(m && !seen.has(m.name)) seen.set(m.name,{m,phase,form}); }catch(err){}
   }}
   S.enemies=saveE; return [...seen.values()]; };
+/* Citadel-Gimmicks (Text aus dem Code; Elites/Boss ohne EL_NOTES-Eintrag) */
+const CITN={
+ marionettist:'Strings: Debuff aus Faeden. Beim Curtain Call schlaegt der Marionettist einen Helden mit Strings gegen einen Verbuendeten (6 Schaden je String), ohne eigenen Schaden. Puppet Master: bei 2/3 und 1/3 HP verliert jeder Held 1 String. Tangle mit Taunt: jeder Tangle-Treffer trifft den Provokateur.',
+ greatclock:'Hours: die Stunden laufen jede Runde um 1 ab; bei 0 trifft Midnight Toll alle Helden. Genug Einzelziel-Treffer in einer Runde drehen 1 Stunde zurueck (einmal pro Runde).',
+ gearworktwins:'In Sync: Tick und Tock handeln nur gemeinsam; faellt einer aus (Frozen, Stun), setzt auch der andere aus, beide nehmen 15 % mehr Schaden.',
+ gearheart:'Shield Dome: nimmt weniger Schaden, solange die Arme leben (90 % mal Armanteil). Ohne Arme: Phase 1 Steam Jet (7.2), solange ein Arm fehlt; Phase 2 Dome Pulse (AoE 5.4) jede 3. Runde, sonst Steam Jet, wenn weniger als 2 Arme leben; Phase 3 Spark Spray (AoE 5.4) und Flail (12.6) im Wechsel. Meltdown (AoE 21.6) als Ausnahme-Aktion.',
+ conductor:'Timetable 3, 2, 1, 0: bei 0 Low Bridge in der Heldenrunde; jede gespielte Angriffskarte trifft den eigenen Helden (Basis 5, skaliert mit der Heldenzahl), ignoriert Block.'
+};
 const out=[]; const biomeName={forest:'Der Wütende Wald',night:'Die Ewige Nacht',mountain:'Die Zersplitterten Gipfel',desert:'Die Sengende Wüste',citadel:'Die Uhrwerk-Zitadelle'};
 for(const [bk,B] of Object.entries(BIOMES)){
   out.push(`\n## ${biomeName[bk]} (${B.name})\n\n### Normale Gegner\n`);
@@ -53,12 +61,14 @@ for(const [bk,B] of Object.entries(BIOMES)){
   for(const ek of B.elites){ const el=BIOME_ELITES[ek];
     for(const p of (el.parts||[el])){ const acts=collect(p.ai,{}).map(x=>fmt(x.m));
       out.push(`- **${p.name}**${el.parts?` (${el.name})`:''} · ${p.hp} HP${p.passive?` · ${pas(p.passive)}`:''}\n`+acts.map(a=>`  - ${a}`).join('\n')); }
-    if(window.EL_NOTES && EL_NOTES[ek]) out.push(`  - *Gimmick:* ${EL_NOTES[ek]}`); }
+    if(window.EL_NOTES && EL_NOTES[ek]) out.push(`  - *Gimmick:* ${EL_NOTES[ek]}`);
+    else if(CITN[ek]) out.push(`  - *Gimmick:* ${CITN[ek]}`); }
   const bk2=B.boss, bd=BIOME_BOSSES[bk2];
   out.push(`\n### Boss\n`);
   const bacts=collect(bd.ai,{});
   const lab = x => bk2==='morrgan' ? `Form ${({wolf:'Wolf',bear:'Bär',serpent:'Schlange',hawk:'Falke'})[x.form]}: ` : bd.phased ? `Phase ${x.phase}: ` : '';
   out.push(`- **${bd.name}** · ${bd.hp} HP${bd.passive?` · ${pas(bd.passive)}`:''}\n`+bacts.map(x=>`  - ${lab(x)}${fmt(x.m)}`).join('\n'));
+if(CITN[bk2]) out.push(`  - *Gimmick:* ${CITN[bk2]}`);
 }
 out.push(`\n## Weitere Diener (Bosse/Elites)\n`);
 for(const k of ['imp','bones','dwshield']){ const d=MINIONS[k]; out.push(`- **${d.name}** · ${roleName(d.ecls)} · ${d.hp[0]}–${d.hp[1]} HP\n`+d.moves.map(fmt).map(a=>`  - ${a}`).join('\n')); }
@@ -70,6 +80,7 @@ out.push('*The Snared Stag (Wilderer):*'); for(const k of ['poachbrute','poachar
 out.push('\n*The Spirit Hunt:*'); out.push(evEn(EV_SPIRIT_BEAR));
 out.push('\n*The Dark Bargain (Elite):*'); out.push(evEn(EV_DEMON));
 out.push('\n*The Crystal Golem – Smash it (Elite):*'); out.push(evEn(EV_CRYSTAL_GIANT));
+out.push('\n*The Steam Tram (Elite, Citadel):*'); out.push(evEn(BE.conductor)); out.push(`  - *Gimmick:* ${CITN.conductor}`);
 out.push('\n*Gimmicks der Event-Gegner (Rework 04.12.):*'); if(window.EF_NOTES) for(const [k,v] of Object.entries(EF_NOTES)) out.push(`- **${k}:** ${v}`);
 //SKIP
 if(0) out.push(`- **${SMITH.name}** · ${SMITH.hp} HP · ${pas(SMITH.passive)}\n`+collect(SMITH.ai,{}).map(x=>`  - ${fmt(x.m)}`).join('\n'));
