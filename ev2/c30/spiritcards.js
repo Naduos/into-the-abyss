@@ -67,6 +67,10 @@ for(const k of SPK){ CARD_ART[k] = SPC_ARTS[k]; SVG['card_' + k] = `<svg width="
 { const _mp = m2Pre; m2Pre = function(h, c, s){ const MX = _mp.apply(this, arguments);
     try { const x = s.ax || {}; if(h.spec === 'druid' && spirit(h) === 'spider'){ if(x.spiderP) s.poison += x.spiderP; if(x.spiderHitP) s.poison += x.spiderHitP; } } catch(e){}
     return MX; }; }
+// Poison-Gem auf Silk Snare erhoeht auch den Form-Zusatz-Poison (Gem-Anteil = Differenz zur Karte ohne Gems)
+{ const _sh = m2StatsHook; m2StatsHook = function(c, s, d){ const r = _sh.apply(this, arguments);
+    try { if(s.ax && s.ax.spiderP && c.gems && c.gems.some(g => g.type === 'poison')){ const b0 = stats({...c, gems:[]}); const ex = Math.max(0, s.poison - b0.poison); if(ex) s.ax = {...s.ax, spiderP:s.ax.spiderP + ex}; } } catch(e){}
+    return r; }; }
 // Kartenlogik
 C3H.roar = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h; if(spirit(h) === 'bear' && s.ax.bearGuard) applyStatus(r, 'guard', s.ax.bearGuard); }};
 C3H.shelter = {post:async (h, c, s) => { const f = formationLiving()[0]; if(spirit(h) === 'bear' && f) for(let i = 0; i < reps(s); i++) gainBlock(f, s.ax.bearFront, true); }};
