@@ -9,7 +9,7 @@ const RFL = {
   rfRelay:() => 'Relay.',
   rfBp:(s, x) => `The next card with a Rune you play this turn costs ${x.rfBp} less.`,
   rfBeacon:() => 'This turn, your cards have Relay.',
-  rfMirror:(s) => `If the hero is an ally, you gain ${s.block} Block too.`,
+  rfMirror:(s) => s.block > 0 ? `If the hero is an ally, you gain ${s.block} Block too.` : null,
   rfAnchor:(s, x, b, V) => `Every hero with Portal gains ${V('rfAnchor')} Block.`,
   rfPhase:(s, x, b, V) => `At the start of your next turn, the hero gains ${V('rfPhase')} Block.`,
   rfBreach:(s, x, b, V) => s.rfShelter ? `Every hero with Portal gives the hero ${V('rfBreach')} Block and loses 1 Portal.` : `Every hero with Portal deals ${V('rfBreach')} damage to the target and loses 1 Portal.`,
@@ -91,7 +91,7 @@ const D = {
   ra_crystalbastion:{name:'Crystal Bastion', rarity:'epic', cost:3, type:'block', selfOnly:true, blockAll:8, momentum:3, ...RF({}), up:{blockAll:3}, upText:'11 Block', c3kw:[kwM]},
   ra_harmonic:{name:'Harmonic Lattice', rarity:'epic', cost:2, type:'skill', selfOnly:true, exhaust:true, ...RF({rfHarm:1, rfNoTwin:1}), up:{cost:-1}, upText:'Costs 1', c3kw:[kwM], c3txt:T},
   ra_gravitylock:{name:'Gravity Lock', rarity:'epic', cost:2, type:'skill', selfOnly:true, vulnAll:2, momentum:2, ...RF({}), up:{vulnAll:1}, upText:'3 Vulnerable', c3kw:[kwM]},
-  ra_relaybeacon:{name:'Relay Beacon', rarity:'epic', cost:2, type:'skill', selfOnly:true, ...RF({rfBeacon:1}), up:{cost:-1}, upText:'Costs 1', c3kw:[kwR], c3txt:T},
+  ra_relaybeacon:{name:'Relay Beacon', rarity:'epic', cost:2, type:'skill', selfOnly:true, ...RF({rfBeacon:1, rfNoTwin:1}), up:{cost:-1}, upText:'Costs 1', c3kw:[kwR], c3txt:T},
   ra_wormhole:{name:'Wormhole', rarity:'epic', cost:3, type:'skill', allyTarget:true, ...RF({rfWorm:1, rfNoTwin:1}), up:{cost:-1}, upText:'Costs 2', c3txt:T},
   ra_livingrunes:{name:'Living Runes', rarity:'epic', cost:3, type:'buff', buff:{key:'raLiving', n:2}, buffText:'Whenever you play a card with a Rune, draw 1 card (max 2 per turn).', buffTextUp:'Whenever you play a card with a Rune, draw 1 card (max <b class="up">3</b> per turn).', up:{cost:-1, buffN:1}, upText:'Costs 2, max 3 per turn', c3kw:['Runes (Rift Architect)']},
   ra_openrift:{name:'Open Rift', rarity:'epic', cost:2, type:'buff', buff:{key:'raOpenRift', n:1}, buffText:'At the start of your turn, the hero with the fewest Portal gains 1 Portal.', up:{cost:-1}, upText:'Costs 1', c3kw:[kwP]},
@@ -101,7 +101,7 @@ const D = {
   ra_runeheart:{name:'Runeheart Bow', rarity:'legendary', cost:3, type:'attack', dmg:3, hits:2, ...RF({rfHeart:4}), up:{dmg:1, ax:{rfHeart:1}}, upText:'4 damage per hit, +5', c3kw:['Runes (Rift Architect)'], c3txt:T},
   ra_singularity:{name:'Singularity', rarity:'legendary', cost:3, type:'attack', aoe:true, dmg:4, ...RF({rfSing:3, rfHitFx:1}), up:{ax:{rfSing:1}}, upText:'+4 per Momentum', c3kw:[kwM], c3txt:T},
   ra_prismcitadel:{name:'Prism Citadel', rarity:'legendary', cost:3, type:'block', selfOnly:true, blockAll:10, ...RF({rfPortalAll:2}), up:{blockAll:3}, upText:'13 Block', c3kw:[kwP],
-    c3txt:(s, x, b, c) => [`ALL heroes gain <b>${x.rfPortalAll}</b> Portal.`]},
+    c3txt:(s, x, b, c) => x.rfPortalAll ? [`ALL heroes gain <b>${x.rfPortalAll}</b> Portal.`] : x.rfPortal ? [`The hero gains <b>${x.rfPortal}</b> Portal.`] : []},
   ra_grandnexus:{name:'Grand Nexus', rarity:'legendary', cost:2, type:'skill', selfOnly:true, exhaust:true, ...RF({rfAllEnergy:1, rfAllDraw:2}), up:{cost:-1}, upText:'Costs 1', c3txt:T},
   ra_infinitecorridor:{name:'Infinite Corridor', rarity:'legendary', cost:3, type:'buff', buff:{key:'raCorridor', n:1}, buffText:'Relay no longer uses up Portal.', up:{cost:-1}, upText:'Costs 2', c3kw:[kwR, kwP]},
   ra_keystone:{name:'Keystone', rarity:'legendary', cost:3, type:'buff', buff:{key:'raKeystone', n:1}, buffText:'Your cards with a Rune have Relay.', up:{cost:-1}, upText:'Costs 2', c3kw:[kwR, 'Runes (Rift Architect)']},
@@ -154,28 +154,31 @@ const RFH = {
         if(!PREVIEW){ renderHand(); updateUnit(rec); }
       } else if(!PREVIEW) floatText(h, 'No effect', 'status-f');
     }
-    if(x.rfWeak && K.c3t && !K.c3t.hero && !K.c3t.dead) applyStatus(K.c3t, 'weak', x.rfWeak);
-    if(x.rfMark && K.c3t && !K.c3t.hero && !K.c3t.dead) applyStatus(K.c3t, 'mark', x.rfMark);
-    if(x.rfPush && K.c3t && !K.c3t.hero && !K.c3t.dead) c3Push(K.c3t);
-    if(x.rfPortal) rfPortalAdd(rec, x.rfPortal);
-    if(x.rfPortalAll) living().forEach(u => rfPortalAdd(u, x.rfPortalAll));
-    if(x.rfFewest) rfPortalAdd(rfFewest(), x.rfFewest);
-    if(x.rfAnchor) living().forEach(u => { if(portalOf(u) > 0) gainBlock(u, x.rfAnchor, true); });
-    if(x.rfMirror && rec !== h && s.block) gainBlock(h, s.block, true);
-    if(x.rfPhase && s.block + (s.heal || 0) >= 0){ (S.pendingFx = S.pendingFx || []).push({kind:'c3raphase', round:S.round + 1, h:rec.id, n:x.rfPhase}); }
-    if(x.rfBreach && s.rfShelter){ for(const u of living()){ if(u === h || portalOf(u) <= 0 || rec.dead) continue; gainBlock(rec, x.rfBreach, true); rfLose(u); rfFx(u, 4); } }   // Shelter: jeder Portal-Held gibt dem Ziel Block statt Schaden
-    else if(x.rfBreach){ const t = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : null;
-      for(const u of living()){ if(u === h || portalOf(u) <= 0 || !t || t.dead) continue; dealDamage(t, x.rfBreach); rfLose(u); rfFx(u, 4); if(t.hp <= 0) killEnemy(t); else if(!PREVIEW) updateUnit(t); } }
-    if(x.rfHorizon) living().forEach(u => { if(portalOf(u) > 0) applyStatus(u, 'raHorizon', 1); });
-    if(x.rfCleanse) living().forEach(rfCleanse1);
-    if(x.rfAllEnergy) living().forEach(u => c3Energy(u, x.rfAllEnergy));
-    if(x.rfAllDraw) living().forEach(u => drawCards(u, x.rfAllDraw));
     if(x.rfBp) applyStatus(h, 'raBlueprint', x.rfBp);
     if(x.rfBeacon) applyStatus(h, 'raBeacon', 1);
-    if(x.rfDraw && c.rune) drawCards(h, x.rfDraw);
-    if(x.rfPSdraw && K.rfM0 >= 3) drawCards(h, x.rfPSdraw);
-    if(x.rfMomEn) gainMomentum(h, x.rfMomEn * (s.rfShelter ? living().length : (K.c3hits || []).length));      // Shelter: je Held, der Block erhaelt
-    if(x.rfVector) gainMomentum(h, new Set([...T.types, d.type]).size);
+    const reps = Math.max(1, s.repeats || 1);                                   // Twinning: Nach-Effekte laufen je Wiederholung (Text steht unter "Twice:")
+    for(let q = 0; q < reps; q++){
+      if(x.rfWeak && K.c3t && !K.c3t.hero && !K.c3t.dead) applyStatus(K.c3t, 'weak', x.rfWeak);
+      if(x.rfMark && K.c3t && !K.c3t.hero && !K.c3t.dead) applyStatus(K.c3t, 'mark', x.rfMark);
+      if(x.rfPush && K.c3t && !K.c3t.hero && !K.c3t.dead) c3Push(K.c3t);
+      if(x.rfPortal) rfPortalAdd(rec, x.rfPortal);
+      if(x.rfPortalAll) living().forEach(u => rfPortalAdd(u, x.rfPortalAll));
+      if(x.rfFewest) rfPortalAdd(rfFewest(), x.rfFewest);
+      if(x.rfAnchor) living().forEach(u => { if(portalOf(u) > 0) gainBlock(u, x.rfAnchor, true); });
+      if(x.rfMirror && rec !== h && s.block) gainBlock(h, s.block, true);
+      if(x.rfPhase && s.block + (s.heal || 0) >= 0){ (S.pendingFx = S.pendingFx || []).push({kind:'c3raphase', round:S.round + 1, h:rec.id, n:x.rfPhase}); }
+      if(x.rfBreach && s.rfShelter){ for(const u of living()){ if(u === h || portalOf(u) <= 0 || rec.dead) continue; gainBlock(rec, x.rfBreach, true); rfLose(u); rfFx(u, 4); } }   // Shelter: jeder Portal-Held gibt dem Ziel Block statt Schaden
+      else if(x.rfBreach){ const t = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : null;
+        for(const u of living()){ if(u === h || portalOf(u) <= 0 || !t || t.dead) continue; dealDamage(t, x.rfBreach); rfLose(u); rfFx(u, 4); if(t.hp <= 0) killEnemy(t); else if(!PREVIEW) updateUnit(t); } }
+      if(x.rfHorizon) living().forEach(u => { if(portalOf(u) > 0) applyStatus(u, 'raHorizon', 1); });
+      if(x.rfCleanse) living().forEach(rfCleanse1);
+      if(x.rfAllEnergy) living().forEach(u => c3Energy(u, x.rfAllEnergy));
+      if(x.rfAllDraw) living().forEach(u => drawCards(u, x.rfAllDraw));
+      if(x.rfDraw && c.rune) drawCards(h, x.rfDraw);
+      if(x.rfPSdraw && K.rfM0 >= 3) drawCards(h, x.rfPSdraw);
+      if(x.rfMomEn) gainMomentum(h, x.rfMomEn * (s.rfShelter ? living().length : (K.c3hits || []).length));      // Shelter: je Held, der Block erhaelt
+      if(x.rfVector) gainMomentum(h, new Set([...T.types, d.type]).size);
+    }
     if(!PREVIEW) updateUnit(h);
   },
 };

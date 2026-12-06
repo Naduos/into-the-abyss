@@ -226,8 +226,10 @@ const rfHzIgn = u => !!(_rfHzE && u && u.hero && u.rfHzCur === _rfHzE.id + ':' +
       if(K.rfKTOn){ const u = K.c3r || h; c3Energy(u, x.rfKT); }
       if(!T.types.includes(d.type)) T.types.push(d.type);
       if(rfIs(h) && !c.wormFrom && s.rfRelay && !h.dead){ for(let i = 0; i < Math.max(1, s.repeats || 1); i++) globalThis.rfRelayRun(h, c, s, K); }
-      if(x.rfMercy){ for(const u of living()) if(portalOf(u) > 0) heal(u, x.rfMercy); }
-      if(x.rfGate && !h.dead){ rfPortalAdd(rfFewest(), x.rfGate); }
+      for(let q = 0, n = Math.max(1, s.repeats || 1); q < n; q++){       // Twinning: Gem-Nacheffekte je Wiederholung
+        if(x.rfMercy){ for(const u of living()) if(portalOf(u) > 0) heal(u, x.rfMercy); }
+        if(x.rfGate && !h.dead){ rfPortalAdd(rfFewest(), x.rfGate); }
+      }
       if(!PREVIEW) updateUnit(h);
     } catch(e){ console.error(e); }
     return r; }; }
@@ -267,9 +269,9 @@ GEM_TYPES.runegem.fx = () => 'The first time this card is played each fight: for
       if(x.rfRune && !L.some(l => /^Relay\.$/.test(l))) L.push('Relay.');
       const rnd = !needsTarget(s) && !s.dmg && !s.aoe;
       const rfx = h => h.replace('class="cnd', 'class="cnd rfx');   // markiert die Runen-Zeile: passt sie nicht auf die Karte, wird sie zum "+"-Abzeichen (runes2.js)
-      if(s.rfRn === 'impact') L.push(rfx(cnd(cndOn('rfMom', 1), 'Spend all Momentum: +2 damage each.')));
-      if(s.rfRn === 'hinder') L.push(rfx(cnd(cndOn('rfMom', 3), `Spend all Momentum: 1 Weak and Vulnerable per 3${rnd ? ', random enemy' : ''}.`)));
-      if(s.rfRn === 'valor') L.push(rfx(cnd(cndOn('rfMom', 3), 'Spend all Momentum: ALL gain 1 Might per 3.'))); } catch(e){}
+      if(s.rfRn === 'impact') L.push(rfx(cnd(cndOn('rfMom', 1), 'Spend all Momentum: +2 damage per Momentum on the first hit per target.')));
+      if(s.rfRn === 'hinder') L.push(rfx(cnd(cndOn('rfMom', 3), `Spend all Momentum: 1 Weak and Vulnerable per 3 Momentum${rnd ? ' on a random enemy' : ' on each enemy hit'}.`)));
+      if(s.rfRn === 'valor') L.push(rfx(cnd(cndOn('rfMom', 3), 'Spend all Momentum: ALL heroes gain 1 Might per 3 Momentum.'))); } catch(e){}
     return r; }; }
 { const _kw = krKeywords; krKeywords = function(c, s, d, add){ const r = _kw.apply(this, arguments);
     try { if(s.rfRelay) add('Relay'); if(s.ax && (s.ax.rfRelay || s.ax.rfPortal || s.ax.rfPortalAll || s.ax.rfFewest || s.ax.rfGate || s.ax.rfMercy)) add('Portal'); } catch(e){}

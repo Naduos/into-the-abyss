@@ -127,7 +127,7 @@ const RUNE_FX = {
       return '';
     },
     apply(s, c, D){                                                                 // Zielform bleibt: Area -> ALL heroes, Splash -> Held + Nachbarn (50 %), Pierce -> Held + dahinter (50 %), Random -> je Treffer ein zufaelliger Held
-      const hits = Math.max(1, s.hits || 1), per = Math.max(1, s.dmgMax ? s.dmgMax : s.dmg), sum = per * hits, ex = s.extra || 0, mode = D.mode;
+      const hits = Math.max(1, s.hits || 1), gx = ((D.d.rfType0 || D.d.type) === 'attack' && !D.d.xCost && (s.hits || 1) === 1 && !(s.hitsMax > 1) && s._gemD && s._gemD.dmg > 0 && !(s.ax && s.ax.thAgain)) ? s._gemD.dmg : 0, per = Math.max(1, (s.dmgMax ? s.dmgMax : s.dmg) + gx), sum = per * hits, ex = s.extra || 0, mode = D.mode;
       s.dmg = 0; s.dmgMin = 0; s.dmgMax = 0; s.hits = 1; s.hitsMin = 0; s.hitsMax = 0; s.aoe = false; s.random = false; s.crit = false; s.assn = false; s.atkType = null;
       for(const k of [...RF_ENEMY_DEBUFFS, 'detonate', 'extra', 'leech', 'leechCap']) s[k] = 0;
       s.pull = false; s.rfTgt = 'any'; s.rfShelter = true; s.rfShN = 0; s.rfShH = 1;
@@ -251,6 +251,8 @@ function rfApplyRune(s, c){
       if(x && x.rfRuneHit && c.rune) s.hits += x.rfRuneHit;                 // Glyph Barrage: mit Rune ein Treffer mehr
       if(c.wormFrom){ s.cost = 0; s.exhaust = true; }                                             // Wormhole: weitergegebene Karte kostet 0
       if(c.rune && !c._rfNo) rfApplyRune(s, c);
+      if(c.wormFrom && s.rfRn){ s.rfRn = null; s.rfSpend = 0; }          // Geliehene Karte: Momentum gehoert dem Architect, Impact/Hinder/Valor entfallen (auch im Text)
+      if(c.wormFrom){ s.cost = 0; s.exhaust = true; }                    // Wormhole: nach der Rune erneut (Twinning addiert +1)
       const o = inCombat() ? c3Owner(c) : null;
       if(o && c.rune && o.status && o.status.raBlueprint && s.cost > 0) s.cost = Math.max(0, s.cost - o.status.raBlueprint), s.rfBp = true;   // Blueprint
       /* Relay als Wahrheitswert: gedruckt, Passage, Keystone, Beacon */
