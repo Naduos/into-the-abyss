@@ -38215,9 +38215,7 @@ const KEYSVG = `<svg viewBox="0 0 40 46" width="22" height="26"><path d="M20 25V
 { const _uu = updateUnit;
   updateUnit = function(u){
     const r = _uu.apply(this, arguments);
-    try { if(!PREVIEW && u && !u.hero && u.el && S.affix === 'windUpKey' && u._wu){ const sp = u.el.querySelector('.sprite');
-        if(sp){ let k = sp.querySelector(':scope > .cit-key'); if(!k){ k = document.createElement('div'); k.className = 'cit-key'; k.innerHTML = KEYSVG; sp.appendChild(k); }
-          const n = u._wuTicks | 0, sv = k.firstElementChild; if(sv) sv.style.transform = `rotate(${n * 90}deg)`; } } } catch(x){}
+    try { if(!PREVIEW && u && !u.hero && u.el){ const k = u.el.querySelector('.sprite > .cit-key'); if(k) k.remove(); } } catch(x){}   // 06.12. Nutzer: kein Schluessel-Sprite neben Gegnern (Status-Symbol reicht)
     return r; }; }
 
 /* ---------- Steam Vents ---------- */
@@ -52520,7 +52518,7 @@ function dsClick(tile){
   const ctx = HSEL.ctx; if(!ctx) return; const k = tile.dataset.ds, ov = dsOwnerView(ctx); if(!ov.mine) return;
   const cur = C3DS.mine.slice(), i = cur.indexOf(k);
   if(i >= 0) cur.splice(i, 1);
-  else if(cur.length >= 2){ C3DS.hint = 'Already 2 chosen – deselect one first.'; return drawHeroSelect(); }
+  else if(cur.length >= 2){ return; }
   else { cur.push(k); C3DS.flash = DS_PKG[k].slice(); }
   if(i >= 0) C3DS.flash = [];
   C3DS.hint = ''; C3DS.mine = dsNorm(cur);
