@@ -45,8 +45,8 @@ c3Add({
     c3txt:(s, x, b) => [R(`In Raven Spirit: draw ${C3V(x, b, 'ravenDraw')} card.`)]},
   c3_shroudfeath:{name:'Shroud of Feathers', rarity:'common', cost:1, type:'block', block:6, allyTarget:true, ax:{c3:'shroud', ravenAlly:1}, up:{block:3}, upText:'9 Block', c3kw:KWS,
     c3txt:(s, x, b) => [R(`In Raven Spirit: the target also draws ${C3V(x, b, 'ravenAlly')} card.`)]},
-  c3_augury:     {name:'Augury', rarity:'rare', cost:0, type:'skill', draw:1, ax:{ravenDraw:1}, up:{draw:1}, upText:'Draw 2', c3kw:KWS,
-    c3txt:(s, x, b) => [R(`In Raven Spirit: draw ${C3V(x, b, 'ravenDraw')} more.`)]},
+  c3_augury:     {name:'Augury', rarity:'rare', cost:1, type:'skill', draw:1, ax:{ravenDraw:1, ravenEn:1, c3:'augury'}, up:{draw:1}, upText:'Draw 2', c3kw:KWS,
+    c3txt:(s, x, b) => [R(`In Raven Spirit: gain ${C3V(x, b, 'ravenEn')} Energy and draw ${C3V(x, b, 'ravenDraw')} more.`)]},
   c3_talons:     {name:'Shadow Talons', rarity:'rare', cost:2, type:'attack', dmg:6, hits:2, ax:{c3:'talons', ravenHitDraw:1}, up:{dmg:2}, upText:'8 damage per hit', c3kw:KWS,
     c3txt:(s, x, b) => [R(`In Raven Spirit: draw ${C3V(x, b, 'ravenHitDraw')} card per hit.`)]},
   c3_silksnare:  {name:'Silk Snare', rarity:'common', cost:1, type:'skill', poison:3, ax:{needT:1, spiderP:4}, up:{poison:1, ax:{spiderP:1}}, upText:'Poison 4, +5', c3kw:KWS,
@@ -78,6 +78,7 @@ C3H.fawn = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.
   if(spirit(h) === 'deer') for(let i = 0; i < reps(s); i++) (r.m2later = r.m2later || []).push({n:s.ax.deerRegrow, at:(S.round || 1) + 1, by:h.id}); if(!PREVIEW) updateUnit(r); }};
 C3H.hoof = {post:async (h, c, s) => { if(spirit(h) !== 'deer') return; for(let i = 0; i < reps(s); i++){ const t = lowest(); if(t) m2Heal(h, t, s.ax.deerLow); } }};
 C3H.shroud = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h; if(spirit(h) === 'raven') drawCards(r, s.ax.ravenAlly * reps(s)); }};
+C3H.augury = {post:async (h, c, s) => { if(spirit(h) === 'raven' && s.ax.ravenEn){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + s.ax.ravenEn); if(!PREVIEW) updateUnit(h); } }};
 C3H.talons = {onHit:(h, s, t, K, dealt) => { if(spirit(h) === 'raven' && !PREVIEW) drawCards(h, s.ax.ravenHitDraw); }};
 C3H.cocoon = {post:async (h, c, s) => { if(spirit(h) !== 'spider') return; const pa = S.actor; S.actor = h;
   for(let i = 0; i < reps(s); i++) alive().forEach(e => applyStatus(e, 'poison', s.ax.spiderAll)); S.actor = pa; }};
