@@ -111,7 +111,7 @@ C3_FOILCOST.add('thLady');
 GEM_TYPES.luckgem = {name:'Lucky', spec:'thief', minTier:5, noFleet:true, prism:true, color:'#2fd062', adj:'Lucky',
   fx:t => t >= 6 ? 'Gain 2 Luck' : 'Gain 1 Luck'};
 { SPEC_GEMS.thief = [...(SPEC_GEMS.thief || []).filter(k => k !== 'luckgem'), 'luckgem'].sort((a, b) => GEM_TYPES[a].minTier - GEM_TYPES[b].minTier); }
-const thRollCard = key => { const d = CARDS[key]; return !!(d && ((d.ax && (d.ax.thRoll || d.ax.c3 === 'thAllIn')) || (d.up && d.up.ax && d.up.ax.thRoll))); };
+const thRollCard = key => { const d = CARDS[key]; return !!(d && ((d.ax && (d.ax.thRoll || d.ax.dice || d.ax.c3 === 'thAllIn')) || (d.up && d.up.ax && d.up.ax.thRoll))); };
 { const _asg = applySpecGem; applySpecGem = function(s, type, t, f){
     if(type === 'luckgem'){ s.ax = {...(s.ax || {}), gemLuck:((s.ax || {}).gemLuck || 0) + (t >= 6 ? 2 : 1) * f}; return; }
     return _asg.apply(this, arguments); }; }
@@ -248,7 +248,7 @@ async function thRollPhase(h, c, s, d, K, recipient){
       }
       if(x.thRig){ h.thRigged = (h.thRigged || 0) + x.thRig; }
       if(x.thLuck){ thLuckAdd(h, x.thLuck); }
-      if(x.gemLuck && (x.thRoll || x.c3 === 'thAllIn')) thLuckAdd(h, x.gemLuck);
+      if(x.gemLuck && (x.thRoll || x.dice || x.c3 === 'thAllIn')) thLuckAdd(h, x.gemLuck);
       if(!PREVIEW) updateUnit(h);
     } catch(e){ console.error(e); }
     return r; }; }
