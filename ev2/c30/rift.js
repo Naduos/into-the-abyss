@@ -43,7 +43,7 @@ PW('raCorridor', 'raCorridorIcon', (n, u) => { const k = (u && u.bcopy && u.bcop
 PW('raKeystone', 'raKeystoneIcon', (n, u) => { const k = (u && u.bcopy && u.bcopy.raKeystone) || 1; return `Keystone (power): your cards with a Rune have Relay.${k > 1 ? ` Each also gives ${k - 1} Momentum.` : ''}`; });
 PW('raBulwark', 'raBulwarkIcon', n => `Kinetic Bulwark (power): at the end of your turn, ALL heroes gain Block equal to ${n > 1 ? n + '× ' : ''}your Momentum.`);
 PW('raBeacon', 'raBeaconIcon', () => 'Relay Beacon: this turn, your cards have Relay. Your 2nd Relay this turn gives +50%.');
-PW('raHorizon', 'raHorizonIcon', n => `Event Horizon: until the Rift Architect's next turn, the next ${n > 1 ? n + ' enemy attacks' : 'enemy attack'} on this hero ${n > 1 ? 'are' : 'is'} ignored completely: no damage and no effects on the hero (no debuffs). Then the hero loses 1 Portal each time. Disappears if the Rift Architect dies.`);
+PW('raHorizon', 'raHorizonIcon', n => `Event Horizon: until the Rift Architect's next turn, the next ${n > 1 ? n + ' enemy attacks' : 'enemy attack'} on this hero ${n > 1 ? 'are' : 'is'} ignored completely: no damage and no effects on the hero (no debuffs). Only attacks that deal damage count; enemy skills, curses and buffs are not blocked and do not use it up. The hero loses 1 Portal each time. Disappears if the Rift Architect dies.`);
 PW('raBlueprint', 'raBlueprintIcon', n => `Blueprint: your next card with a Rune this turn costs ${n} less.`);
 PW('raPhase', 'raPhaseIcon', n => `Phase Barrier: at the start of the Rift Architect's next turn, gain ${n} Block.`);
 PW('raPrismMercy', 'raPrismIcon', n => `Prismatic Mercy Gate (in your deck): at the end of each fight, every hero with Portal heals ${n} HP.`);

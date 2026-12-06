@@ -15,6 +15,9 @@ function c30BlockReason(h, s){
   set('gshieldstrike', {kx:{blockDmgPct:100, halfBlock:1}});
   set('enduringthorns', {buffText:'At the start of your turn you keep 50% of your Thorns.', buffTextUp:'At the start of your turn you keep <b class="up">75%</b> of your Thorns.', upText:'Keep 75%'});
   try { STATUS.enduring.tip = n => `Enduring Thorns (buff): at the start of your turn you keep ${n >= 2 ? 75 : 50}% of your Thorns.`; } catch(e){}
+  /* ---- Thief / Soulforger: Epic-Block-Powers auf 6 (vorher 4, schwächer als Nice Suit) ---- */
+  set('fatpurse', {buff:{key:'fortify', n:6}, buffText:'Gain 6 Block at the start of each of your turns.', up:{buffN:3}, upText:'9 Block'});
+  set('smithoath', {buff:{key:'fortify', n:6}, buffText:'Gain 6 Block at the start of each of your turns.', up:{buffN:3}, upText:'9 Block'});
   /* ---- Mage ---- */
   set('sunfall', {dmg:32, burnAll:12, up:{dmg:8, burnAll:4}, upText:'40 damage, Burn 16'});
   const rng = (k, a, b, ua, ub, ut) => set(k, {dmgMin:a, dmgMax:b, dmg:Math.round((a + b) / 2), up:{dmgMin:ua, dmgMax:ub, dmg:Math.round((ua + ub) / 2)}, upText:ut});
