@@ -68,11 +68,13 @@ function applyPose(e, q){
   const rest = !q.x && !q.y && !q.r && q.sx === 1 && q.sy === 1;
   if(rest){ s.style.transform = ''; s.style.transition = ''; s.style.transformOrigin = ''; }
   else { s.style.transition = 'none'; s.style.transformOrigin = '50% 100%'; s.style.transform = `translate(${n(q.x)}px,${n(q.y)}px) rotate(${n(q.r)}deg) scale(${q.sx.toFixed(3)},${q.sy.toFixed(3)})`; }
+  const fo = FOL.get(e); if(fo) for(const u of fo){ const s2 = sprSvg(u); if(!s2) continue;
+    if(rest){ s2.style.transform = ''; s2.style.transition = ''; s2.style.transformOrigin = ''; } else { s2.style.transition = 'none'; s2.style.transformOrigin = '50% 100%'; s2.style.transform = s.style.transform; } }
   const G = geo(e);
   s.querySelectorAll('.eaP').forEach(g => { const v = q.p[g.dataset.p]; const o = G.o[g.dataset.p] || [0, 0];
     if(!v || (!v.r && !v.x && !v.y)) g.removeAttribute('transform'); else g.setAttribute('transform', `translate(${n(v.x || 0)} ${n(v.y || 0)}) rotate(${n(v.r || 0)} ${o[0]} ${o[1]})`); });
 }
-const ANIM = new WeakMap();
+const ANIM = new WeakMap(), FOL = new WeakMap();   // FOL: Einheiten, die die Körperbewegung mitmachen (Reiter auf dem Mammut)
 /* keys: [[ms, {x,y,r,sx,sy,p:{arm:{r}}}], …] – fehlende Werte kommen vom vorigen Schlüssel; zuletzt immer Ruhe */
 function pose(e, keys, restAt){
   if(off() || !sprSvg(e)) return;
@@ -227,7 +229,7 @@ const MOVES = {
     pose(c.e, [[100, {y:-4, r:3, p:{[pt]:{r:mv.up == null ? 70 : mv.up}}}], [300, {y:-8, r:-2, p:{[pt]:{r:(mv.up == null ? 70 : mv.up) + 10}}}]], 620);
     const before = new Set(S.enemies), col = mv.col || '#b070ff';
     const b = box(c.e); if(b) flash(...figPt(c.e, mv.from ? mv.from[0] : 0, mv.from ? mv.from[1] : 0, pt), col, 22, 60, .3);
-    let seen = 0; tw(900, () => { if(seen > 3) return; for(const o of S.enemies) if(!before.has(o) && o.el && !o._eaCalled){ o._eaCalled = 1; seen++; const q = box(o); if(!q) continue;
+    let seen = 0; tw(900, () => { if(seen > 3) return; for(const o of S.enemies) if(!before.has(o) && o.el && !CALLED.has(o)){ CALLED.add(o); seen++; const q = box(o); if(!q) continue;
         sigil(q.cx, q.bot - 2, Math.max(30, q.w * .45), col, mv.sig); burst(q.cx, q.bot - 6, {n:10, cols:mv.cols || [col], shape:mv.shape || 'ember', spd:30, dir:-90, spread:100, grav:-60, size:3, life:560, spin:0}); } });
     snd(mv.snd || 'swirl'); },
 };
@@ -235,6 +237,7 @@ const MOVES = {
 function srcPt(c, mv, pt){ if(mv.anc){ const a = sprSvg(c.e) && sprSvg(c.e).querySelector(`.ebaAnc[data-k="${mv.anc}"]`); if(a){ const r = a.getBoundingClientRect(); return [r.x + r.width / 2, r.y + r.height / 2]; } }
   if(mv.rel){ const b = box(c.e), st = PST.get(c.e) || P0(); if(b) return [b.x + b.w * mv.rel[0] + st.x, b.y + b.h * mv.rel[1] + st.y]; }
   const f = mv.from || [0, 0]; return figPt(c.e, f[0], f[1], mv.fromPart || pt); }
+const CALLED = new WeakSet();   // Beschwörungskreis je neuer Einheit nur einmal (nicht im Spielzustand)
 /* Schwung-Spur am Waffenende (Bogen hinter dem Teil, dezent) */
 function swingTrail(c, pt, mv){ const [fx_, fy] = mv.tip || [0, 0], e = c.e, col = mv.trail; let pts = [];
   fx(300, p => { if(p < .2 || p > .6){ pts = p > .6 ? pts : []; } else pts.push(figPt(e, fx_, fy, pt)); if(pts.length < 2) return '';
@@ -289,8 +292,8 @@ function kindOf(it){ if(!it) return 'special'; const t = (typeof atkOf === 'func
   return 'special'; }
 const slug = s => String(s || '').toLowerCase().replace(/[^a-z]+/g, '');
 function moveFor(cfg, it){ const M = cfg.moves || {}, k = kindOf(it);
-  const pick = [it && slug(it.name), it && it.elx, it && it.efx, k, k === 'multi' ? 'single' : null, k === 'splash' || k === 'pierce' ? 'single' : null, k === 'buff' ? 'block' : null, k === 'block' ? 'buff' : null]
-    .find(x => x && M[x]);
+  const fb = it && it.dmg ? [(it.hits || 1) > 1 ? 'multi' : null, 'single', 'multi', 'splash', 'pierce', 'area'] : k === 'buff' ? ['block'] : k === 'block' ? ['buff'] : [];
+  const pick = [it && slug(it.name), it && it.elx, it && it.efx, k, ...fb].find(x => x && M[x]);
   return pick ? M[pick] : null; }
 
 let CUR = null;   // laufender Angriff {e, it, cfg, mv, k, N, T}
@@ -301,6 +304,7 @@ let CUR = null;   // laufender Angriff {e, it, cfg, mv, k, N, T}
     try { if(!off() && it && !PREVIEW) cfg = cfgOf(e); } catch(x){ cfg = null; }
     if(!cfg) return _ea.apply(this, arguments);
     const mv = moveFor(cfg, it), prev = CUR, me = {e, it, cfg, mv, k:-1, N:it.hits || 1, T:[]};
+    try { if(cfg.follow) FOL.set(e, cfg.follow(e) || []); else FOL.delete(e); } catch(x){ FOL.delete(e); }
     CUR = me;
     try { if(mv && !it.dmg){ const run = MOVES[mv.t] || (mv.t === 'fn' && mv.fn); if(run) run(Object.assign({}, me, {k:0, last:true}), mv); }
       else if(mv && it.dmg && mv.pre) mv.pre(me); } catch(x){ console.error('eliteatk', x); }
@@ -459,7 +463,7 @@ A.runeshaman = {moves:{
 }};
 /* Grimhorn & Rider (Berge, Figur aus eart/elite/citadel.js – nur Körperbewegung, keine herausgelösten Teile) */
 const SNOW = ['#eef6ff', '#bcd4ea', '#8a9ab0'];
-A.grimhorn = {moves:{
+A.grimhorn = {follow:e => (S.enemies || []).filter(o => o !== e && !o.dead && o.elk === 'grimrider' && o.elv && o.elv.mnt), moves:{
   trample:{t:'fn', fn:(c, mv) => { L.MOVES.melee(c, mv); L.later(110, () => { const b = box(c.e); if(b){ burst(b.x + b.w * .3, b.bot - 4, {n:10, cols:SNOW, shape:'puff', spd:50, dir:-120, spread:80, grav:80, size:5, life:560, spin:0}); shake(4, 220); } }); },
     lunge:96, lean:6, hop:1, snd:'atk:ram', imp:{cols:SNOW.concat(STONE), shape:['puff', 'chip'], n:12, spd:56, size:5, ground:'#bcd4ea', spin:0}},
   gore:{t:'melee', lunge:70, lean:12, snd:'atk:spear', imp:{cols:BLOOD.concat(['#efe6cf']), shape:['drop', 'chip'], n:9, spd:52, size:4.4, slash:'#efe6cf', clawAng:-30}},

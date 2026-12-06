@@ -952,6 +952,25 @@
     },
     "wait": 800,
     "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 10,
+     "name": "Crystal Fist"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 6,
+     "efx": "refract",
+     "name": "Refract"
+    },
+    "wait": 800,
+    "after": 650
    }
   ]
  },
