@@ -4,7 +4,7 @@
    Cactus Warlord: st.th = Thorns 2–8 (Stacheln in 3 Stufen länger, dichter und röter, ab 7 rote Aura).
    Mirage Djinn: echt mit Schatten; st.mirage = Trugbild (flimmert, kein Schatten). */
 (() => {
-const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
+const {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 
 /* ---------------- Colossal Sandworm ---------------- */
 EBA_ART.colossalworm = (st = {}) => { const id = uid('cw', st), bur = st.burrow, ch = st.choke;
@@ -25,7 +25,7 @@ EBA_ART.colossalworm = (st = {}) => { const id = uid('cw', st), bur = st.burrow,
     + [[90, 44], [100, 62], [94, 82]].map(([x, y]) => E(x, y, 3.4, 2.6, '#ffd23a', 1.2)).join('') + hl('M70 34 Q84 28 98 36', .25);
   const choke = ch ? `<g transform="translate(${hx - 4} ${hy}) rotate(-25) scale(1.3)">` + P('M-16 -12 L16 -14 L18 16 Q0 24 -18 16Z', `url(#${id}sh)`, 2.4) + P('M-10 -8 L10 -9 L11 12 Q0 16 -11 12Z', `url(#${id}wood)`, 1.4) + C(0, 2, 3, '#c8a040', 1) + `</g>`
     + `<path d="M98 34 q4 -6 8 0 q4 6 8 0 M104 26 q3 -4 6 0" stroke="#fff" stroke-width="1.6" fill="none" opacity=".8"/>` + [[36, 40], [30, 54]].map(([x, y]) => C(x, y, 2, '#fff', 1)).join('') : '';
-  return svg(186, 226, d + shadow(104, 216, 80, 6) + segs + mound(74, 24) + head + choke);
+  return svg(186, 226, d + shadow(104, 216, 80, 6) + segs + mound(74, 24) + pv('head', 92, 94, head) + choke);
 };
 EBA_KEYS.colossalworm = 'b_colossalworm';
 EBA_STATES.colossalworm = [['Normal', {}], ['Burrow', {burrow:1}], ['Choking', {choke:1}]];
@@ -61,7 +61,7 @@ EBA_ART.scarabqueen = (st = {}) => { const id = uid('sq', st), lay = st.lay, leg
     + `<g clip-path="url(#${id}nc)">${[0, 1, 2, 3, 4, 5, 6].map(i => `<rect x="20" y="${108 + i * 7}" width="50" height="3.2" fill="${GD}"/>`).join('')}</g>`
     + P('M24 122 Q34 104 54 108 Q64 118 64 148 Q58 156 50 150 L48 132 Q42 122 30 126Z', 'none', 2.2) + P('M22 124 Q36 116 50 124 L48 128 Q36 122 24 128Z', `url(#${id}gd)`, 1.4)
     + geye(32, 134, 4.4, 3.6, '#5ff0e0', id + 'tg') + `<path d="M25 129 L39 131" stroke="${OL}" stroke-width="2.2" stroke-linecap="round"/>` + uraeus(id, 28, 124, .85);
-  return svg(196, 222, d + shadow(108, 213, 86, 6) + farLegs + sac + shell + nearLegs + thorax + head);
+  return svg(196, 222, d + shadow(108, 213, 86, 6) + farLegs + sac + shell + nearLegs + pv('head', 74, 140, thorax + head));
 };
 
 EBA_KEYS.scarabqueen = 'b_scarabqueen';
@@ -107,8 +107,8 @@ EBA_ART.cactuswarlord = (st = {}) => { const id = uid('cr', st), th = st.th == n
     + teeth(68, 122, 44, 6, '#f4ecd8', 6) + `<path d="M70 137 L74 130 L78 138 M84 140 L88 131 L92 140 M98 139 L102 130 L106 137" fill="#f4ecd8" stroke="${OL}" stroke-width="1" stroke-linejoin="round"/>`;
   const crown = `<g transform="rotate(-8 92 64)">` + P('M72 70 L69 46 L79 56 L85 38 L92 54 L100 38 L104 56 L114 46 L112 70Z', `url(#${id}gd)`, 2) + P('M72 66 L112 66 L112 72 L72 72Z', '#c8901e', 1.4)
     + C(92, 60, 3.6, '#e8302a', 1.2) + C(91, 59, 1, '#fff', 0, ' opacity=".7"') + hl('M76 64 L75 52', .4) + `</g>`;
-  return svg(180, 222, d + shadow(90, 214, 62, 6) + blade(149, 92, 18, 1) + backArm + hilt(149, 92, 18, 1) + fist(149, 92, -1)
-    + blade(31, 96, -18, -1) + frontArm + hilt(31, 96, -18, -1) + fist(31, 96, 1) + mound + body + spines(bodySp) + face + crown);
+  return svg(180, 222, d + shadow(90, 214, 62, 6) + pv('back', 118, 142, blade(149, 92, 18, 1) + backArm + hilt(149, 92, 18, 1) + fist(149, 92, -1))
+    + pv('arm', 62, 148, blade(31, 96, -18, -1) + frontArm + hilt(31, 96, -18, -1) + fist(31, 96, 1)) + mound + body + spines(bodySp) + face + crown);
 };
 EBA_KEYS.cactuswarlord = 'b_cactuswarlord';
 EBA_STATES.cactuswarlord = [['Thorns 2', {th:2}], ['Thorns 5', {th:5}], ['Thorns 8', {th:8}]];
@@ -128,7 +128,7 @@ EBA_ART.miragedjinn = (st = {}) => { const id = uid('md', st), mir = st.mirage;
     + `<path d="M78 66 Q86 70 94 66" stroke="${OL}" stroke-width="2" fill="none" stroke-linecap="round"/>` + P('M72 66 Q86 90 100 66 Q94 80 86 84 Q78 80 72 66Z', '#2a1050', 1.6)
     + P('M64 46 Q64 20 86 18 Q108 20 108 46 Q98 38 86 38 Q74 38 64 46Z', `url(#${id}tb)`, 2.4) + line('M70 34 Q86 26 102 34', '#a82a78', 1.6, .8) + C(86, 32, 4.4, `url(#${id}gd)`, 1.6) + C(86, 32, 2, '#3ad0c0', 0)
     + P('M106 40 Q124 34 128 46 Q118 42 108 48Z', `url(#${id}tb)`, 1.8);
-  const fig = tail + body + arms + head;
+  const fig = tail + body + pv('arm', 62, 82, arms) + head;
   return svg(170, 214, d + fig);   // Nutzer 05.12.: echt und Mirage sehen gleich aus, kein Schatten
 };
 EBA_KEYS.miragedjinn = 'b_miragedjinn';

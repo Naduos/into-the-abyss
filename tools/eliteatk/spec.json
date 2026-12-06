@@ -10,8 +10,8 @@
      "elx": "smash",
      "name": "Root Smash"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -19,8 +19,8 @@
      "dmg": 5,
      "name": "Thorn Barrage"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -28,8 +28,8 @@
      "elx": "bark",
      "name": "Barkskin"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -38,8 +38,8 @@
      "elx": "smash",
      "name": "Root Smash"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    }
   ]
  },
@@ -53,8 +53,8 @@
      "elx": "root",
      "name": "Bloodroot"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -63,8 +63,8 @@
      "elx": "harvest",
      "name": "Blood Harvest"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -72,8 +72,8 @@
      "block": 8,
      "name": "Royal Seedling"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -82,8 +82,8 @@
      "poison": 2,
      "name": "Pollen Burst"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    }
   ]
  },
@@ -97,8 +97,8 @@
      "dmg": 10,
      "name": "Thorn Lunge"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "e": 1,
@@ -107,8 +107,8 @@
      "dmg": 5,
      "name": "Whirling Thorns"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -116,8 +116,8 @@
      "dmg": 13,
      "name": "Cross Cut"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "e": 1,
@@ -126,8 +126,8 @@
      "dmg": 11,
      "name": "Backstab"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "e": 1,
@@ -137,8 +137,8 @@
      "poison": 2,
      "name": "Venom Thorn"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -146,8 +146,8 @@
      "strength": 1,
      "name": "Vine Parry"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    }
   ]
  },
@@ -163,8 +163,8 @@
      "elx": "hug",
      "name": "Thorn Hug"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -172,8 +172,8 @@
      "dmg": 10,
      "name": "Bramble Burst"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -182,8 +182,8 @@
      "elx": "crush",
      "name": "Crush"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -192,8 +192,8 @@
      "cleanse": 1,
      "name": "Regrowth"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    }
   ]
  },
@@ -207,8 +207,8 @@
      "dmg": 14,
      "name": "Drain Bite"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -217,8 +217,8 @@
      "hits": 3,
      "name": "Blood Feast"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -226,8 +226,8 @@
      "block": 10,
      "name": "Bat Swarm"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -236,8 +236,8 @@
      "elx": "drink",
      "name": "Drink Deep"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    }
   ]
  },
@@ -251,8 +251,8 @@
      "block": 9,
      "name": "Curse of Ages"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -260,8 +260,8 @@
      "dmg": 11,
      "name": "Soul Burst"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -270,8 +270,8 @@
      "weak": 1,
      "name": "Frost Nova"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    }
   ]
  },
@@ -285,8 +285,8 @@
      "block": 8,
      "name": "Raise Dead"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -295,8 +295,8 @@
      "dmg": 7,
      "name": "Dark Mending"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -305,8 +305,8 @@
      "weak": 1,
      "name": "Soul Drain"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    }
   ]
  },
@@ -320,8 +320,8 @@
      "dmg": 15,
      "name": "Lunge"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -330,8 +330,8 @@
      "hits": 3,
      "name": "Flurry"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
    },
    {
     "it": {
@@ -340,8 +340,326 @@
      "dmg": 7,
      "name": "Riposte"
     },
-    "wait": 600,
-    "after": 500
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "juggernaut": {
+  "biome": "mountain",
+  "spawn": "(BE.juggernaut.parts||[BE.juggernaut]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "block": 14,
+     "atk": "normal",
+     "dmg": 7,
+     "name": "Grind"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 8,
+     "brittle": 1,
+     "elx": "pw",
+     "name": "Piston Punch"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 14,
+     "elx": "pw",
+     "name": "Steamroll"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 12,
+     "elx": "fs",
+     "name": "Full Steam!"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "elx": "vent",
+     "name": "Venting"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "granitetitan": {
+  "biome": "mountain",
+  "spawn": "(BE.granitetitan.parts||[BE.granitetitan]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 7,
+     "name": "Earthquake"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 16,
+     "elx": "fist",
+     "name": "Titan Fist"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "block": 16,
+     "elx": "skin",
+     "name": "Stone Skin"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "dwarfthane": {
+  "biome": "mountain",
+  "spawn": "(BE.dwarfthane.parts||[BE.dwarfthane]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "summon": "pebble",
+     "rallyStr": 1,
+     "elx": "horn",
+     "name": "War Horn"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 15,
+     "name": "Hammerfall"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 11,
+     "blockAllies": 6,
+     "name": "Shield Throw"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "runeshaman": {
+  "biome": "mountain",
+  "spawn": "(BE.runeshaman.parts||[BE.runeshaman]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "block": 10,
+     "strength": 1,
+     "atk": "normal",
+     "dmg": 6,
+     "elx": "gather",
+     "name": "Gather Storm (1/2)"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 8,
+     "brittle": 1,
+     "blockAllies": 4,
+     "elx": "static",
+     "name": "Static Charge (2/2)"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 7,
+     "hits": 3,
+     "elx": "storm",
+     "name": "Lightning Storm!"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "colossalworm": {
+  "biome": "desert",
+  "spawn": "(BE.colossalworm.parts||[BE.colossalworm]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 9,
+     "name": "Sand Quake"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "burrow": 1,
+     "block": 10,
+     "elx": "burrow",
+     "name": "Burrow"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "normal",
+     "dmg": 16,
+     "leech": 1,
+     "elx": "devour",
+     "name": "Emerge & Devour"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "pre": "e.status.choking=1",
+    "it": {
+     "name": "Choking",
+     "elx": "choke"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "scarabqueen": {
+  "biome": "desert",
+  "spawn": "(BE.scarabqueen.parts||[BE.scarabqueen]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "block": 10,
+     "elx": "eggs",
+     "name": "Lay Eggs"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 7,
+     "poison": 5,
+     "name": "Acid Spray"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "block": 14,
+     "rallyStr": 1,
+     "atk": "normal",
+     "dmg": 8,
+     "name": "Royal Mandible"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "cactuswarlord": {
+  "biome": "desert",
+  "spawn": "(BE.cactuswarlord.parts||[BE.cactuswarlord]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 4,
+     "elx": "shed",
+     "name": "Whirling Scimitars"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 10,
+     "name": "Spine Lance"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 6,
+     "hits": 2,
+     "name": "Desert Fury"
+    },
+    "wait": 800,
+    "after": 650
+   }
+  ]
+ },
+ "miragedjinn": {
+  "biome": "desert",
+  "spawn": "(BE.miragedjinn.parts||[BE.miragedjinn]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 10,
+     "weak": 1,
+     "brittle": 1,
+     "block": 6,
+     "name": "Sandstorm Curse"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "back",
+     "dmg": 18,
+     "name": "Mirage Strike"
+    },
+    "wait": 800,
+    "after": 650
+   },
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 6,
+     "hits": 2,
+     "name": "Sand Blast"
+    },
+    "wait": 800,
+    "after": 650
    }
   ]
  }

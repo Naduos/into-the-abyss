@@ -5,7 +5,7 @@
    Shieldbearer: Tank-Diener des Thane (bildet die Shield Wall), großer Turmschild mit derselben Rune.
    Storm Rune-Shaman: st.runes 0–4 (Runensteine kreisen um den Stab, leuchtend = geladen). */
 (() => {
-const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
+const {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 
 /* ---------------- Iron Juggernaut ---------------- */
 EBA_ART.juggernaut = (st = {}) => { const id = uid('ij', st), vent = st.vent, p = vent ? 0 : (st.p || 0), hot = p >= 3;
@@ -33,7 +33,7 @@ EBA_ART.juggernaut = (st = {}) => { const id = uid('ij', st), vent = st.vent, p 
   const frontArm = P('M48 76 L22 88 L20 128 L38 134Z', `url(#${id}i)`, 2.2) + P('M8 128 L40 126 L42 162 L8 164Z', `url(#${id}i)`, 2.6) + line('M8 140 L42 138 M8 152 L42 150', IRD, 1.4) + line('M30 92 L28 124', BR, 2.4)
     + [[14, 132], [36, 132], [14, 158], [36, 156]].map(([x, y]) => C(x, y, 1.8, CU, 1)).join('');
   const steam = vent ? cloud(140, 30, 18, .95) + cloud(30, 186, 14, .85) + cloud(160, 176, 13, .85) + cloud(96, 22, 12, .8) + glow(94, 110, 46, id + 'hg') : '';
-  return svg(184, 216, d + shadow(92, 208, 74, 7) + chimney + backArm + legs + body + gauge + head + frontArm + steam);
+  return svg(184, 216, d + shadow(92, 208, 74, 7) + chimney + pv('back', 136, 80, backArm) + legs + body + gauge + pv('head', 94, 70, head) + pv('arm', 46, 80, frontArm) + steam);
 };
 EBA_KEYS.juggernaut = 'juggernaut';
 EBA_STATES.juggernaut = [['Pressure 0', {p:0}], ['1', {p:1}], ['2', {p:2}], ['3 (Full Steam)', {p:3}], ['Venting', {vent:1}]];
@@ -56,7 +56,7 @@ EBA_ART.granitetitan = (st = {}) => { const id = uid('gt', st), N = st.plates ==
   const head = P('M80 56 L82 32 Q100 24 118 32 L120 56 Q100 64 80 56Z', `url(#${id}s)`, 2.6) + P('M84 40 L116 40 L114 48 L86 48Z', '#2a2a30', 1.6) + glow(92, 44, 10, id + 'eg') + glow(108, 44, 10, id + 'eg') + E(92, 44, 4, 2.4, '#ffb02a', 1) + E(108, 44, 4, 2.4, '#ffb02a', 1);
   const frontArm = P('M44 74 Q18 80 16 116 L14 152 L38 152 L40 112Z', `url(#${id}s)`, 2.4) + P('M6 148 L44 146 L46 182 L8 184Z', `url(#${id}s)`, 2.6) + line('M6 160 L46 158 M8 172 L46 170', GD, 1.4, .8);
   const crumbs = N ? '' : [[30, 200], [160, 204], [118, 198], [20, 186]].map(([x, y], i) => P(`M${x} ${y} l6 -4 l5 4 l-3 5 l-7 0Z`, i % 2 ? '#8a8a90' : '#6a6a70', 1.2)).join('');
-  return svg(192, 222, d + shadow(98, 212, 82, 7) + backArm + legs + body + head + frontArm + plateSvg + crumbs);
+  return svg(192, 222, d + shadow(98, 212, 82, 7) + pv('back', 150, 72, backArm) + legs + body + pv('head', 100, 58, head) + pv('arm', 44, 76, frontArm) + plateSvg + crumbs);
 };
 EBA_KEYS.granitetitan = 'b_granitetitan';
 EBA_STATES.granitetitan = [['4 Plates', {plates:4}], ['3', {plates:3}], ['2', {plates:2}], ['1', {plates:1}], ['0 (Crumbling)', {plates:0}]];
@@ -86,7 +86,7 @@ EBA_ART.dwarfthane = (st = {}) => { const id = uid('dt', st), wall = st.wall;
     + [[22, 106], [52, 102], [22, 176], [52, 174]].map(([x, y]) => C(x, y, 2.2, '#c8a040', 1)).join('') + P('M26 128 L50 126 L50 152 L26 154Z', `url(#${id}gd)`, 1.8) + rune(38, 140, 1, wall, id)
     + hl('M18 104 L18 176', .2);
   const frontArm = limb('M54 116 Q44 130 46 140', 10, `url(#${id}cl)`);
-  return svg(170, 216, d + shadow(84, 208, 64, 6) + hammer + backArm + D.legs + D.body + horn + D.head + frontArm + shield + anc('rune', 38, 140) + anc('rune', 128, 164));
+  return svg(170, 216, d + shadow(84, 208, 64, 6) + pv('back', 118, 112, hammer + backArm) + D.legs + D.body + horn + D.head + pv('arm', 54, 116, frontArm + shield) + anc('rune', 38, 140) + anc('rune', 128, 164));
 };
 EBA_KEYS.dwarfthane = 'b_dwarfthane';
 EBA_STATES.dwarfthane = [['Shield Wall aus', {}], ['Shield Wall aktiv', {wall:1}]];
@@ -120,7 +120,7 @@ EBA_ART.runeshaman = (st = {}) => { const id = uid('rs', st), R = st.runes || 0;
       + `<path d="M${x - 1} ${y - 5} L${x - 3} ${y + 1} L${x + 2} ${y} L${x} ${y + 5}" stroke="${i < R ? RUNE : '#3a3e48'}" stroke-width="1.8" fill="none" stroke-linejoin="round"/>`).join('');
   const frontArm = limb('M54 116 Q42 124 38 132', 9, `url(#${id}cl)`) + C(38, 132, 6, pal.skin, 1.8);
   const backArm = limb('M116 114 Q130 124 126 140', 9, `url(#${id}cl)`) + C(126, 142, 6, pal.skin, 1.8);
-  return svg(170, 216, d + shadow(84, 208, 60, 6) + D.legs + backArm + D.body + D.head + staff + frontArm + orbit);
+  return svg(170, 216, d + shadow(84, 208, 60, 6) + D.legs + pv('back', 116, 114, backArm) + D.body + D.head + pv('arm', 54, 116, staff + frontArm) + orbit);
 };
 EBA_KEYS.runeshaman = 'b_runeshaman';
 EBA_STATES.runeshaman = [['0 Runen', {runes:0}], ['2 Runen', {runes:2}], ['3 Runen', {runes:3}], ['4 Runen', {runes:4}]];
