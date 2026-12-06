@@ -5,7 +5,7 @@ const RUNE_TYPES = {
   rn_shelter:{name:'Rune of Shelter',   rarity:'common',   fx:'Damage becomes Block: all of the card\'s damage is given as Block to a chosen hero.'},
   rn_mend:   {name:'Rune of Mending',   rarity:'uncommon', fx:'Block becomes healing: the card\'s Block is healed at two thirds instead.'},
   rn_relay:  {name:'Rune of Passage',   rarity:'rare',     fx:'The card gains Relay.'},
-  rn_still:  {name:'Rune of Stillness', rarity:'common',   fx:'The card gains Retain and costs 1 less for every turn it stays in your hand.'},
+  rn_still:  {name:'Rune of Stillness', rarity:'rare',     fx:''},
   rn_twin:   {name:'Rune of Twinning',  rarity:'epic',     fx:'The card costs 1 more and is played twice.'},
   rn_impact: {name:'Rune of Impact',    rarity:'rare',     fx:'Spend all Momentum: +2 damage per Momentum.'},
   rn_hinder: {name:'Rune of Hindrance', rarity:'uncommon', fx:'Spend all Momentum: 1 Weak and 1 Vulnerable per 3 Momentum.'},
@@ -18,7 +18,7 @@ const RUNE_RAR = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
 const RUNE_VAL = {
   rn_wide:[null, .6, .65, .75, .85], rn_focus:[1.75, 1.9, 2.1, 2.3, 2.5], rn_shelter:[1, 1.1, 1.25, 1.4, 1.6], rn_mend:[null, 2/3, .75, 5/6, 1],
   rn_impact:[null, null, 2, 3, 4], rn_hinder:[null, [0, 3], [0, 2], [1, 2], [2, 2]], rn_valor:[null, null, [0, 3], [0, 2], [1, 2]],
-  rn_relay:[null, null, 1, null, null], rn_still:[1, null, null, null, null], rn_twin:[null, null, null, 1, 1],
+  rn_relay:[null, null, 1, null, null], rn_still:[null, null, [1, 0], [1, 1], [2, 1]], rn_twin:[null, null, null, 1, 1],
 };
 const rfBaseLv = k => RUNE_RAR.indexOf((RUNE_TYPES[k] || {}).rarity || 'common');
 const rfLevels = k => (RUNE_VAL[k] || []).map((v, i) => v == null ? -1 : i).filter(i => i >= 0 && i >= rfBaseLv(k));
@@ -34,7 +34,7 @@ const RUNE_FXTXT = {
   rn_shelter:v => `Damage becomes Block: all of the card's damage is given as Block to a chosen hero at ${rfPct(v)} strength.`,
   rn_mend:v => `Block becomes healing: the card's Block is healed ${v >= 1 ? 'in full' : 'at ' + (RF_FRAC[v.toFixed(4)] || rfPct(v))} instead.`,
   rn_relay:() => 'The card gains Relay.',
-  rn_still:() => 'The card gains Retain and costs 1 less for every turn it stays in your hand.',
+  rn_still:v => `The card gains Retain and costs ${v[1] ? v[1] + ' less right away and ' : ''}${v[0]} less for every turn it stays in your hand.`,
   rn_twin:(v, lv) => lv >= 4 ? 'The card is played twice.' : 'The card costs 1 more and is played twice.',
   rn_impact:v => `Spend all Momentum: +${v} damage per Momentum.`,
   rn_hinder:v => `Spend all Momentum: ${v[0] ? `${v[0]} Weak and Vulnerable, plus 1 more per ${v[1]} Momentum` : `1 Weak and 1 Vulnerable per ${v[1]} Momentum`}.`,
@@ -46,7 +46,7 @@ for(const k in RUNE_TYPES) RUNE_TYPES[k].fx = runeFx(k);   // Anzeige ohne Insta
 const RUNE_ORDER = Object.keys(RUNE_TYPES);
 const RUNE_WEIGHT = {common:45, uncommon:30, rare:20, epic:5, legendary:2};
 /* alte Runen aus Spielstaenden/Ranglisten: auf eine Common-Rune der neuen Liste abbilden (kein Absturz bei RUNE_TYPES[typ]) */
-const RUNE_LEGACY = ['marking', 'flow', 'ruin', 'echo', 'siphon', 'precision', 'growth'], RUNE_COMMON = ['rn_focus', 'rn_shelter', 'rn_still'];
+const RUNE_LEGACY = ['marking', 'flow', 'ruin', 'echo', 'siphon', 'precision', 'growth'], RUNE_COMMON = ['rn_focus', 'rn_shelter', 'rn_focus'];
 RUNE_LEGACY.forEach((k, i) => { RUNE_TYPES[k] = RUNE_TYPES[RUNE_COMMON[i % 3]]; });   // alte Runen in Spielstaenden/Ranglisten: kein Absturz, wirken als Common-Rune
 /* ---------- Symbole (Socket 13 px, Kachel 34 px): RA_RUNE_ICONS aus rift_art.js ---------- */
 const runeSVG = (g, size = 16) => { if(typeof runeStoneSVG === 'function' && g && RUNE_TYPES[g.type]) return runeStoneSVG(RUNE_TYPES[g.type].key, size, {rar:runeRarOf(g)}); const k = g && g.type ? (RUNE_TYPES[g.type] || {}).key : null, ic = (typeof RA_RUNE_ICONS !== 'undefined' && RA_RUNE_ICONS[k]) || '';

@@ -167,8 +167,9 @@ const RUNE_FX = {
   },
   rn_still:{
     fits(D){ return ''; },                                                                                   // passt in jede Karte: Retain wirkt immer (auch bei Retain/0 Kosten/X/Power), Kosten sinken nie unter 0
-    apply(s, c, D){ s.ax = {...(s.ax || {}), retain:1, rfStill:1};
-      const n = c.c3retF === S.fight ? (c.c3ret || 0) : 0; if(n && inCombat() && typeof s.cost === 'number' && !(D && D.xcost) && s.cost > 0){ s.cost = Math.max(0, s.cost - n); s.rfStillN = n; } },
+    apply(s, c, D){ s.ax = {...(s.ax || {}), retain:1, rfStill:1};                                           // Stufen Rare/Epic/Legendary: [je Zug, sofort]
+      const v = rfRv(c, 'rn_still'), t = c.c3retF === S.fight ? (c.c3ret || 0) : 0, n = t * v[0] + v[1];
+      if(n && inCombat() && typeof s.cost === 'number' && !(D && D.xcost) && s.cost > 0){ s.cost = Math.max(0, s.cost - n); s.rfStillN = n; } },
   },
   rn_twin:{
     fits(D){
