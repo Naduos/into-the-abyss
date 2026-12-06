@@ -499,32 +499,53 @@ function citTramTunnel(){
               Funkenregen, dumpfes „Plopp“, Papier-Reißen, Edelsteine klimpern in die Tasche. Alles dezent, keine hohen Töne. */
 async function citRepAnim(kind, h, card){
   const W = ms => new Promise(r => setTimeout(r, ms));
-  const L = document.createElement('div'); L.className = 'cit-rep'; L.style.cssText = 'position:fixed;inset:0;z-index:9000;pointer-events:none';
-  const MX = 640 - 160, MY = 52, SC = 1.07;                      // Maschine 300×560 → zentriert
-  L.innerHTML = `<style>.cit-rep .rp-dim{position:absolute;inset:0;background:rgba(6,10,10,.88);opacity:0;transition:opacity .4s}
+  /* Vollbild: äußere Ebene (fixed, Abdunklung über den ganzen Schirm) + Bühne 1280×720, per scale() auf das Fenster eingepasst und zentriert.
+     Früher lag alles in festen 1280×720-px direkt im body → bei 1920/2560 nur klein oben links. */
+  const L = document.createElement('div'); L.className = 'cit-rep'; L.style.cssText = 'position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden';
+  const VW = innerWidth, VH = innerHeight, K = Math.min(VW / 1280, VH / 720), OX = (VW - 1280 * K) / 2, OY = (VH - 720 * K) / 2;
+  const MX = 640 - 160, MY = 52, SC = 1.07;                      // Maschine 300×560 → zentriert (Bühnen-Koordinaten)
+  L.innerHTML = `<style>body:has(.cit-rep) #tip,body:has(.cit-rep) #kwPanel,body:has(.cit-rep) #kwPrev,body:has(.cit-rep) #kwCor{display:none!important}
+.cit-rep .rp-dim{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(14,12,22,.86),rgba(4,6,8,.95) 75%);opacity:0;transition:opacity .4s}
+.cit-rep .rp-stage{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0}
 .cit-rep svg.rp-svg{position:absolute;left:0;top:0;width:1280px;height:720px;overflow:visible}
 .cit-rep .rp-cardw{position:absolute;left:0;top:0;transform-origin:50% 50%}
 .cit-rep .rp-cardw .card{margin:0}
 .cit-rep .rp-flash{position:absolute;border-radius:50%;pointer-events:none}
 .cit-rep .rp-bit{position:absolute;width:7px;height:7px;background:#1a0e06;border:1px solid #3a2414}</style>
-   <div class="rp-dim"></div><svg class="rp-svg" viewBox="0 0 1280 720"><defs>${REP_DEFS}<radialGradient id="rpHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b890ff" stop-opacity=".45"/><stop offset="1" stop-color="#b890ff" stop-opacity="0"/></radialGradient></defs>
+   <div class="rp-dim"></div><div class="rp-stage" style="transform:translate(${OX}px,${OY}px) scale(${K})"><svg class="rp-svg" viewBox="0 0 1280 720"><defs>${REP_DEFS}<radialGradient id="rpHalo" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#b890ff" stop-opacity=".45"/><stop offset="1" stop-color="#b890ff" stop-opacity="0"/></radialGradient></defs>
    <ellipse cx="640" cy="360" rx="330" ry="360" fill="url(#rpHalo)"/><g class="rp-pos" transform="translate(${MX} ${MY}) scale(${SC})">${repMachine({dial:-55})}</g>
-   <g class="rp-big"></g></svg>`;
+   <g class="rp-big"></g></svg></div>`;
   document.body.appendChild(L);
+  const St = L.querySelector('.rp-stage');                       // alle Teile (Karten, Funken, Rauch) kommen in die Bühne
   const svg = L.querySelector('svg'), mach = L.querySelector('.rp-mach'), big = L.querySelector('.rp-big'), dim = L.querySelector('.rp-dim');
-  const P = (x, y) => [MX + x * SC, MY + y * SC];                // Maschinen-Koordinate → Bildschirm
+  const P = (x, y) => [MX + x * SC, MY + y * SC];                // Maschinen-Koordinate → Bühne
   const ui = roomScreen.querySelector('.evx-ui'); if(ui) ui.animate([{opacity:1}, {opacity:.08}], {duration:400, fill:'forwards'});
   svg.style.opacity = 0; svg.animate([{opacity:0, transform:'translateY(16px)'}, {opacity:1, transform:'translateY(0)'}], {duration:450, fill:'forwards'});
   requestAnimationFrame(() => dim.style.opacity = 1); dim.style.opacity = 1;
   const sfx = (n, o) => { try { AUDIO.sfx(n, o); } catch(e){} };
   // Karten: echte Spielkarten (makeCard), Größe 0.72
   const CS = .72, CW = 140 * CS, CH = 214 * CS;
-  const mkW = c => { const w = document.createElement('div'); w.className = 'rp-cardw'; w.appendChild(makeCard(c)); w.style.zoom = ''; w.firstChild.style.transformOrigin = '0 0'; L.appendChild(w); return w; };
+  const mkW = c => { const w = document.createElement('div'); w.className = 'rp-cardw'; w.appendChild(makeCard(c)); w.style.zoom = ''; w.firstChild.style.transformOrigin = '0 0'; St.appendChild(w); return w; };
   const place = (w, x, y, s = CS, rot = 0) => { w.style.transform = `translate(${x - 70}px,${y - 107}px) scale(${s}) rotate(${rot}deg)`; };
   const fly = (w, a, b, ms, ease = 'cubic-bezier(.4,0,.2,1)') => w.animate([{transform:`translate(${a[0] - 70}px,${a[1] - 107}px) scale(${a[2]}) rotate(${a[3] || 0}deg)`, opacity:a[4] == null ? 1 : a[4]},
       {transform:`translate(${b[0] - 70}px,${b[1] - 107}px) scale(${b[2]}) rotate(${b[3] || 0}deg)`, opacity:b[4] == null ? 1 : b[4]}], {duration:ms, easing:ease, fill:'forwards'}).finished;
   const [lx, ly] = P(78, 260), [rx, ry] = P(222, 260);
-  const inv = (document.getElementById('invBtn') || document.body).getBoundingClientRect(), ix = inv.left + inv.width / 2, iy = inv.top + inv.height / 2;
+  const inv = (document.getElementById('invBtn') || document.body).getBoundingClientRect(), ix = (inv.left + inv.width / 2 - OX) / K, iy = (inv.top + inv.height / 2 - OY) / K;
+  const fin = async () => { svg.animate([{opacity:1}, {opacity:0}], {duration:400, fill:'forwards'}); dim.style.opacity = 0;
+    if(ui) ui.animate([{opacity:.08}, {opacity:1}], {duration:400, fill:'forwards'}); await W(420); L.remove(); };
+  if(kind === 'leave'){
+    /* Leave: Schalter auf AUS, Bögen flackern aus, Rauch versiegt, Maschine wird dunkel */
+    await W(650);
+    const nd = mach.querySelector('.rp-needle'), ar = mach.querySelector('.rp-arcs'), sm = mach.querySelector('.rp-smoke'), halo = svg.querySelector('ellipse');
+    sfx('click', {p:.55});
+    nd.animate([{transform:'rotate(-55deg)'}, {transform:'rotate(-104deg)'}, {transform:'rotate(-96deg)'}], {duration:450, easing:'ease-out', fill:'forwards'});
+    await W(250); sfx('rumble', {p:.35});
+    ar.animate([{opacity:.75}, {opacity:.1}, {opacity:.95}, {opacity:0, offset:.55}, {opacity:.45, offset:.7}, {opacity:0}], {duration:750, fill:'forwards'});
+    if(sm) sm.animate([{opacity:.35}, {opacity:0}], {duration:900, fill:'forwards'});
+    halo.animate([{opacity:1}, {opacity:.15}], {duration:900, fill:'forwards'});
+    svg.animate([{filter:'brightness(1)'}, {filter:'brightness(.5) saturate(.6)'}], {duration:900, delay:300, fill:'forwards'});
+    await W(1500); return fin();
+  }
   const orig = mkW(card); place(orig, 640, 820);
   await W(500);
   /* 1) Original in die linke Kammer */
@@ -532,6 +553,48 @@ async function citRepAnim(kind, h, card){
   await fly(orig, [640, 820, CS, 8], [lx, ly, CS * .98, 0], 900);
   const lid = (on, col) => mach.querySelectorAll('rect[y="94"]').forEach(r => r.animate([{fill:r.getAttribute('fill')}, {fill:col}], {duration:300, fill:'forwards', direction:on ? 'normal' : 'reverse'}));
   lid(true, '#ffe0a0'); await W(250);
+  if(kind === 'recycle'){
+    /* Recycle: Schredder-Klinge fährt durch die linke Kammer, Karte zerfällt in Streifen, unten fallen Schnipsel,
+       rechts springen Münzen heraus (25 Gold). */
+    const pos = L.querySelector('.rp-pos'), base = `translate(${MX}px,${MY}px) scale(${SC})`; pos.removeAttribute('transform'); pos.style.transform = base;
+    const shake = pos.animate([0, 1, 2, 3].map(i => ({transform:`translate(${MX + (i % 2 ? 2 : -2)}px,${MY + (i % 3 - 1) * 1.2}px) scale(${SC})`})), {duration:150, iterations:Infinity});
+    sfx('rumble', {p:.55});
+    const R = rnd(44), [bx0, by0] = P(28, 118), [bx1] = P(128, 0), [, by1] = P(0, 392);
+    let teeth = ''; for(let x = bx0; x < bx1; x += 12) teeth += `L${f1(x + 6)} ${f1(by0 + 12)} L${f1(Math.min(x + 12, bx1))} ${f1(by0)} `;
+    const blade = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+    blade.innerHTML = `<rect x="${f1(bx0 - 8)}" y="${f1(by0 - 12)}" width="${f1(bx1 - bx0 + 16)}" height="12" rx="3" fill="#8a929e" stroke="${O}" stroke-width="3"/>
+      <path d="M${f1(bx0)} ${f1(by0)} ${teeth}Z" fill="#d8dee6" stroke="${O}" stroke-width="2.5" stroke-linejoin="round"/><path d="M${f1(bx0 - 4)} ${f1(by0 - 8)} H${f1(bx1 + 4)}" stroke="#fff" stroke-width="2" opacity=".5"/>`;
+    const bs = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); bs.setAttribute('viewBox', '0 0 1280 720');   // eigene Ebene über der Karte
+    bs.style.cssText = 'position:absolute;left:0;top:0;width:1280px;height:720px;overflow:visible'; bs.appendChild(blade); St.appendChild(bs);
+    await W(300); sfx('shuffle', {p:.8});
+    const cut = blade.animate([{transform:'translateY(0)'}, {transform:`translateY(${f1(by1 - by0 - 16)}px)`}], {duration:650, easing:'ease-in-out', fill:'forwards'});
+    await cut.finished;
+    /* Streifen: 7 Kopien der Karte mit senkrechtem Ausschnitt, kippen und fallen in den Sockel */
+    const N = 7, strips = [];
+    for(let i = 0; i < N; i++){ const w = mkW(card); w.firstChild.style.clipPath = `inset(0 ${f1(100 - (i + 1) * 100 / N)}% 0 ${f1(i * 100 / N)}%)`; place(w, lx, ly, CS * .98); strips.push(w); }
+    orig.remove(); sfx('poof', {p:.55});
+    strips.forEach((w, i) => { const sx = (i - (N - 1) / 2) * 5, rot = (R() - .5) * 26, dy = 60 + R() * 70;
+      w.animate([{transform:`translate(${lx - 70}px,${ly - 107}px) scale(${CS * .98}) rotate(0deg)`, opacity:1},
+        {transform:`translate(${lx - 70 + sx}px,${ly - 107 + 6}px) scale(${CS * .98}) rotate(${rot * .3}deg)`, opacity:1, offset:.25},
+        {transform:`translate(${lx - 70 + sx * 2}px,${ly - 107 + dy}px) scale(${CS * .98}, ${CS * .6}) rotate(${rot}deg)`, opacity:0}], {duration:900 + R() * 300, delay:i * 40, easing:'ease-in', fill:'forwards'}); });
+    blade.animate([{transform:`translateY(${f1(by1 - by0 - 16)}px)`, opacity:1}, {transform:'translateY(0)', opacity:0}], {duration:600, fill:'forwards'});
+    for(let i = 0; i < 40; i++){ const b = document.createElement('i'); b.className = 'rp-bit'; b.style.left = f1(lx + (R() - .5) * CW) + 'px'; b.style.top = f1(ly + (R() - .5) * CH * .6) + 'px';
+      b.style.background = R() < .4 ? '#efe2bc' : R() < .7 ? '#c8b48a' : '#8a6a4a'; b.style.width = f1(3 + R() * 6) + 'px'; St.appendChild(b);
+      b.animate([{transform:'translate(0,0) rotate(0)', opacity:0}, {opacity:1, offset:.1}, {transform:`translate(${f1((R() - .5) * 50)}px,${f1(90 + R() * 80)}px) rotate(${f1(R() * 360)}deg)`, opacity:0}], {duration:900 + R() * 500, delay:R() * 400, easing:'ease-in', fill:'forwards'}); }
+    await W(800); shake.cancel(); pos.style.transform = base; lid(false, '#ffe0a0');
+    /* Münzen aus der rechten Kammer */
+    const fl = document.createElement('div'); fl.className = 'rp-flash';
+    fl.style.cssText += `;left:${rx - 110}px;top:${ry - 110}px;width:220px;height:220px;background:radial-gradient(rgba(255,240,190,.9),rgba(255,200,90,.4) 35%,rgba(0,0,0,0) 70%)`;
+    St.appendChild(fl); fl.animate([{transform:'scale(.2)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.25}, {transform:'scale(1.3)', opacity:0}], {duration:700, fill:'forwards'});
+    const coin = `<svg width="34" height="34" viewBox="0 0 34 34"><defs><radialGradient id="rpCoin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff2a8"/><stop offset=".45" stop-color="#f0b83a"/><stop offset="1" stop-color="#a8641a"/></radialGradient></defs>
+      <circle cx="17" cy="17" r="14" fill="url(#rpCoin)" stroke="${O}" stroke-width="2.5"/><circle cx="17" cy="17" r="9" fill="none" stroke="#a8641a" stroke-width="1.8"/><path d="M10 12 Q13 8 18 7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7"/></svg>`;
+    for(let i = 0; i < 6; i++){ const e = document.createElement('div'); e.innerHTML = coin; e.style.cssText = 'position:absolute;left:0;top:0;filter:drop-shadow(0 0 6px #ffcf60)'; St.appendChild(e);
+      const sx = rx - 17 + (R() - .5) * 30, sy = ry - 17, mx = sx + (i - 2.5) * 34, my = sy - 150 - R() * 60, ex = mx + (i - 2.5) * 14, ey = sy + 40 + R() * 40;
+      e.animate([{transform:`translate(${sx}px,${sy}px) scale(.3)`, opacity:0}, {transform:`translate(${mx}px,${my}px) scale(1.1) rotate(${(i - 2.5) * 30}deg)`, opacity:1, offset:.4},
+        {transform:`translate(${ex}px,${ey}px) scale(.9) rotate(${(i - 2.5) * 70}deg)`, opacity:0}], {duration:1200, delay:i * 70, easing:'cubic-bezier(.3,0,.5,1)', fill:'forwards'}); }
+    sfx('coin', {p:.8}); setTimeout(() => sfx('coinclink', {p:.6}), 380);
+    await W(1300); return fin();
+  }
   /* 2) Regler (Overclock) */
   const needle = mach.querySelector('.rp-needle');
   if(kind !== 'careful'){ sfx('click', {p:.7});
@@ -565,13 +628,13 @@ async function citRepAnim(kind, h, card){
     glow.animate([{opacity:.65}, {opacity:0}], {duration:300, fill:'forwards'}); arcs.animate([{opacity:1}, {opacity:0}], {duration:120, fill:'forwards'});
     for(let i = 0; i < 34; i++){ const [x0, y0] = P(150 + (R() - .5) * 40, 120 + R() * 220), dx = (R() - .5) * 360, dy = 120 + R() * 260; const sp = document.createElement('i');
       sp.style.cssText = `position:absolute;left:${x0}px;top:${y0}px;width:${3 + R() * 3}px;height:${3 + R() * 3}px;border-radius:50%;background:${R() < .5 ? '#fff6b0' : '#ff8a2a'};box-shadow:0 0 6px #ffb070`;
-      L.appendChild(sp); sp.animate([{transform:'translate(0,0)', opacity:1}, {transform:`translate(${dx * .5}px,${-40 - R() * 60}px)`, opacity:1, offset:.35}, {transform:`translate(${dx}px,${dy}px)`, opacity:0}], {duration:900 + R() * 500, delay:R() * 400, easing:'ease-out', fill:'forwards'}); }
+      St.appendChild(sp); sp.animate([{transform:'translate(0,0)', opacity:1}, {transform:`translate(${dx * .5}px,${-40 - R() * 60}px)`, opacity:1, offset:.35}, {transform:`translate(${dx}px,${dy}px)`, opacity:0}], {duration:900 + R() * 500, delay:R() * 400, easing:'ease-out', fill:'forwards'}); }
     for(let i = 0; i < 5; i++){ const [x0, y0] = P(78 + (R() - .5) * 60, 140), pf = document.createElement('i'); pf.style.cssText = `position:absolute;left:${x0 - 30}px;top:${y0 - 30}px;width:60px;height:60px;border-radius:50%;background:radial-gradient(rgba(90,80,76,.75),rgba(90,80,76,0) 70%)`;
-      L.appendChild(pf); pf.animate([{transform:'scale(.4)', opacity:0}, {transform:'scale(1.2) translateY(-10px)', opacity:.9, offset:.3}, {transform:'scale(2.2) translateY(-60px)', opacity:0}], {duration:1800, delay:300 + i * 220, fill:'forwards'}); }
+      St.appendChild(pf); pf.animate([{transform:'scale(.4)', opacity:0}, {transform:'scale(1.2) translateY(-10px)', opacity:.9, offset:.3}, {transform:'scale(2.2) translateY(-60px)', opacity:0}], {duration:1800, delay:300 + i * 220, fill:'forwards'}); }
     await W(500);
     /* Gems springen aus der Karte und fliegen in die Tasche (Inventory) */
     const gems = (card.gems || []).slice();
-    gems.forEach((g, i) => { const e = document.createElement('div'); e.innerHTML = gemSVG(g, 34); e.style.cssText = `position:absolute;left:0;top:0;filter:drop-shadow(0 0 8px ${gemColor(g)})`; L.appendChild(e);
+    gems.forEach((g, i) => { const e = document.createElement('div'); e.innerHTML = gemSVG(g, 34); e.style.cssText = `position:absolute;left:0;top:0;filter:drop-shadow(0 0 8px ${gemColor(g)})`; St.appendChild(e);
       const sx = lx - 10 + i * 18, sy = ly + 20;
       e.animate([{transform:`translate(${sx}px,${sy}px) scale(.4)`, opacity:0}, {transform:`translate(${sx - 60 - i * 30}px,${sy - 120}px) scale(1.2)`, opacity:1, offset:.3}, {transform:`translate(${ix - 17}px,${iy - 17}px) scale(.5)`, opacity:1, offset:.92}, {transform:`translate(${ix - 17}px,${iy - 17}px) scale(.2)`, opacity:0}],
         {duration:1300, delay:i * 160, easing:'cubic-bezier(.3,0,.3,1)', fill:'forwards'}); setTimeout(() => sfx('gemeject', {p:.6}), 1100 + i * 160); });
@@ -584,13 +647,13 @@ async function citRepAnim(kind, h, card){
     await W(1400); sfx('poof', {p:.9});
     // Reißen: zwei Hälften (gezackter Schnitt), driften auseinander und zerbröseln
     const cut = 'polygon(0 0,58% 0,48% 18%,60% 34%,46% 52%,58% 70%,44% 86%,54% 100%,0 100%)', cut2 = 'polygon(58% 0,100% 0,100% 100%,54% 100%,44% 86%,58% 70%,46% 52%,60% 34%,48% 18%)';
-    const half = orig.cloneNode(true); L.appendChild(half);
+    const half = orig.cloneNode(true); St.appendChild(half);
     orig.firstChild.style.clipPath = cut; half.firstChild.style.clipPath = cut2;
     const [ox, oy] = [lx, ly];
     orig.animate([{transform:`translate(${ox - 70}px,${oy - 107}px) scale(${CS * .98}) rotate(0deg)`}, {transform:`translate(${ox - 86}px,${oy - 97}px) scale(${CS * .98}) rotate(-9deg)`, opacity:1, offset:.45}, {transform:`translate(${ox - 92}px,${oy - 60}px) scale(${CS * .9}) rotate(-14deg)`, opacity:0}], {duration:1500, fill:'forwards'});
     half.animate([{transform:`translate(${ox - 70}px,${oy - 107}px) scale(${CS * .98}) rotate(0deg)`}, {transform:`translate(${ox - 52}px,${oy - 99}px) scale(${CS * .98}) rotate(8deg)`, opacity:1, offset:.45}, {transform:`translate(${ox - 44}px,${oy - 62}px) scale(${CS * .9}) rotate(13deg)`, opacity:0}], {duration:1500, fill:'forwards'});
     for(let i = 0; i < 60; i++){ const b = document.createElement('i'); b.className = 'rp-bit'; const x0 = ox + (R() - .5) * CW, y0 = oy + (R() - .5) * CH;
-      b.style.left = x0 + 'px'; b.style.top = y0 + 'px'; b.style.background = R() < .25 ? '#ff7a2a' : R() < .5 ? '#3a2414' : '#140a04'; L.appendChild(b);
+      b.style.left = x0 + 'px'; b.style.top = y0 + 'px'; b.style.background = R() < .25 ? '#ff7a2a' : R() < .5 ? '#3a2414' : '#140a04'; St.appendChild(b);
       b.animate([{transform:'translate(0,0) rotate(0)', opacity:0}, {opacity:1, offset:.1}, {transform:`translate(${(R() - .5) * 60}px,${120 + R() * 140}px) rotate(${R() * 360}deg)`, opacity:0}], {duration:1100 + R() * 700, delay:500 + R() * 700, easing:'ease-in', fill:'forwards'}); }
     await W(2100);
   } else {
@@ -598,7 +661,7 @@ async function citRepAnim(kind, h, card){
     shake.cancel(); pos.style.transform = base;
     const fl = document.createElement('div'); fl.className = 'rp-flash'; const fr = hot ? 190 : 130;
     fl.style.cssText += `;left:${rx - fr}px;top:${ry - fr}px;width:${fr * 2}px;height:${fr * 2}px;background:radial-gradient(${hot ? 'rgba(255,240,210,.95),rgba(255,160,80,.5) 35%' : 'rgba(230,250,255,.95),rgba(140,210,255,.45) 35%'},rgba(0,0,0,0) 70%)`;
-    L.appendChild(fl); fl.animate([{transform:'scale(.2)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.25}, {transform:'scale(1.3)', opacity:0}], {duration:700, fill:'forwards'});
+    St.appendChild(fl); fl.animate([{transform:'scale(.2)', opacity:0}, {transform:'scale(1)', opacity:1, offset:.25}, {transform:'scale(1.3)', opacity:0}], {duration:700, fill:'forwards'});
     sfx('reveal', {p:1});
     const cp = {...card, gems:[], id:'copy'}; if(kind === 'careful') cp.foil = false;
     const copy = mkW(cp); place(copy, rx, ry, CS * .98);

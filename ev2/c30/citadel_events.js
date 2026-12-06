@@ -278,6 +278,8 @@ EV2.replicator = {name:'The Replicator', biome:'citadel', ac:'#b890ff', mode:'he
     {id:'leave', icon:'rpLeave', name:'Leave', fx:'Switch the machine off and go.'}]};
 const repOkC = c => ['common', 'uncommon', 'rare'].includes(rarityOf(c)) && !(CARDS[c.key] || {}).token && (CARDS[c.key] || {}).type !== 'curse';
 EV3_PICK.replicator = (ev, h, o) => { const k = {careful:'citRepC', over:'citRepO', recycle:'citRepR'}[o.id]; if(k) ev.pend[h.id] = [{kind:k}]; };
+{ const _hp = ev2HeroPick;                                         // Leave: Maschine schaltet ab (nur Optik, vor dem Abschluss abgewartet)
+  ev2HeroPick = async function(ev, h, o){ if(ev && ev.type === 'replicator' && o && o.id === 'leave' && fx()){ try { await citRepAnim('leave', h, null); } catch(x){ console.error('rep anim', x); } } return _hp.apply(this, arguments); }; }
 EV3_ACT.replicator = async (ev, a, h) => {
   if(a.op === 'citBack'){ if(h && (ev.pend[h.id] || []).length) backPick(ev, h); return; }
   if(a.op !== 'repCard') return 'next';
@@ -286,6 +288,7 @@ EV3_ACT.replicator = async (ev, a, h) => {
   const sn = GXS();
   if(q.kind === 'citRepR'){
     if(h.deck.length <= MIN_DECK) return;
+    if(fx()){ const snap = {...JSON.parse(JSON.stringify(c)), gems:(c.gems || []).map(g => ({...g}))}; ev.pend[h.id] = []; try { await citRepAnim('recycle', h, snap); } catch(x){ console.error('rep anim', x); } ev.pend[h.id] = [q]; }
     const rc = evRemoveCard(h, c.id); if(!rc) return; h.gold += 25; floatText(h, '+25 Gold', 'gold-f'); try { histGold(h, 25); } catch(x){} updateCounters();
     ev.pend[h.id] = []; GXE(sn, {title:'Recycled', theme:'gold', col:'#b890ff'});
     updateUnit(h); return ev2HeroCheck(ev);
