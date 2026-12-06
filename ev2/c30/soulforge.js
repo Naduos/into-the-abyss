@@ -322,5 +322,6 @@ Object.assign(SPEC_ROLES, {soulforger:['tank', 'support']});
     try { const c = HSEL.ctx; if(c && !c._sfLock){ c._sfLock = 1; const _p = c.onPick;
         c.onPick = function(cls, spec){ if(spec && SF_LOCKED.includes(spec)) return toast('Rework in progress: this subclass is not available yet.'); return _p.apply(this, arguments); }; }
       const el = document.getElementById('heroSelect');
+      if(el && HSEL.view && HSEL.view[0] === 'soulbinder' && SF_LOCKED.includes(HSEL.view[1])){ el.querySelectorAll('.hs-detail .hs-act, .hs-detail h3').forEach(n => n.remove()); }   // saubere Rework-Ansicht: kein Starterdeck, kein Hinweis zum Hinzufuegen
       if(el) el.querySelectorAll('[data-spec]').forEach(n => { if(SF_LOCKED.includes(n.dataset.spec)){ n.setAttribute('data-tip', (n.getAttribute('data-tip') || '') + ' (Rework in progress)'); if(n.dataset.act === 'pick') n.disabled = true; } }); } catch(e){}
     return r; }; }
