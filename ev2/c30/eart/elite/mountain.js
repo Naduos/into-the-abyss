@@ -16,7 +16,8 @@ EBA_ART.juggernaut = (st = {}) => { const id = uid('ij', st), vent = st.vent, p 
   const cloud = (x, y, r, op = .9) => [[0, 0, 1], [-r * .7, r * .2, .7], [r * .7, r * .15, .75], [0, -r * .5, .7]].map(([dx, dy, k]) => C(x + dx, y + dy, r * k, `url(#${id}st)`, 1.8, ` opacity="${op}"`)).join('');
   const chimney = P('M128 56 L146 56 L144 96 L130 96Z', `url(#${id}id)`, 2.2) + P('M124 50 L150 50 L150 58 L124 58Z', `url(#${id}br)`, 1.8)
     + (vent ? '' : p ? cloud(140, 34 - p * 4, 6 + p * 3.5) : '');
-  const legs = P('M58 168 L52 206 L86 206 L84 168Z', `url(#${id}id)`, 2.4) + P('M98 168 L100 206 L134 206 L126 168Z', `url(#${id}i)`, 2.4) + line('M52 196 L86 196 M100 196 L134 196', IRD, 1.6) + [58, 68, 78, 106, 116, 126].map(x => C(x, 201, 2, CU, 1)).join('');
+  const legs = pv('legF', 71, 168, P('M58 168 L52 206 L86 206 L84 168Z', `url(#${id}id)`, 2.4) + line('M52 196 L86 196', IRD, 1.6) + [58, 68, 78].map(x => C(x, 201, 2, CU, 1)).join(''))
+    + pv('legB', 112, 168, P('M98 168 L100 206 L134 206 L126 168Z', `url(#${id}i)`, 2.4) + line('M100 196 L134 196', IRD, 1.6) + [106, 116, 126].map(x => C(x, 201, 2, CU, 1)).join(''));
   const backArm = P('M134 76 L160 84 L164 130 L148 136Z', `url(#${id}id)`, 2.2) + P('M144 132 L170 130 L172 160 L144 162Z', `url(#${id}id)`, 2.4) + line('M150 96 L154 128', BR, 2.4);
   const body = P('M46 70 L140 70 L148 150 L128 172 L60 172 L40 150Z', `url(#${id}i)`, 2.8) + shade('M124 70 L140 70 L148 150 L128 172 L118 172 Q132 120 124 70Z', IRD, .45)
     + P('M46 140 L148 140 L146 150 L42 150Z', `url(#${id}br)`, 1.8) + seam('M60 70 L56 140 M126 70 L132 140 M46 104 L60 104 M128 104 L146 104')
@@ -27,13 +28,13 @@ EBA_ART.juggernaut = (st = {}) => { const id = uid('ij', st), vent = st.vent, p 
   const gauge = C(92, 106, 22, `url(#${id}br)`, 2.4) + C(92, 106, 16, `url(#${id}g)`, 1.8) + `<path d="M${n(92 + Math.cos(130 * Math.PI / 180) * 13)} ${n(106 + Math.sin(130 * Math.PI / 180) * 13)} A13 13 0 1 1 ${n(92 + Math.cos(50 * Math.PI / 180) * 13)} ${n(106 + Math.sin(50 * Math.PI / 180) * 13)}" stroke="#2a2a2a" stroke-width="1.2" fill="none"/>`
     + `<path d="M${n(92 + Math.cos(20 * Math.PI / 180) * 13)} ${n(106 + Math.sin(20 * Math.PI / 180) * 13)} A13 13 0 0 1 ${n(92 + Math.cos(50 * Math.PI / 180) * 13)} ${n(106 + Math.sin(50 * Math.PI / 180) * 13)}" stroke="#e8302a" stroke-width="3" fill="none"/>`
     + [0, 1, 2, 3].map(i => { const t = (-200 + i * 73) * Math.PI / 180; return `<path d="M${n(92 + Math.cos(t) * 11)} ${n(106 + Math.sin(t) * 11)} L${n(92 + Math.cos(t) * 14)} ${n(106 + Math.sin(t) * 14)}" stroke="#2a2a2a" stroke-width="1.4"/>`; }).join('')
-    + `<path d="M92 106 L${n(92 + Math.cos(a) * 12)} ${n(106 + Math.sin(a) * 12)}" stroke="#c8201a" stroke-width="2.4" stroke-linecap="round"/>` + C(92, 106, 2.6, IRD, 1) + hl('M76 98 Q80 90 88 88', .3);
+    + pv('needle', 92, 106, `<path d="M92 106 L${n(92 + Math.cos(a) * 12)} ${n(106 + Math.sin(a) * 12)}" stroke="#c8201a" stroke-width="2.4" stroke-linecap="round"/>`) + C(92, 106, 2.6, IRD, 1) + hl('M76 98 Q80 90 88 88', .3);
   const head = P('M70 70 Q70 40 94 38 Q118 40 118 70Z', `url(#${id}i)`, 2.6) + P('M76 54 L112 54 L112 62 L76 62Z', '#1a1a1e', 1.8) + glow(90, 58, 14, id + 'vg') + `<rect x="78" y="56" width="26" height="4" rx="2" fill="${vent ? '#ff3a1a' : '#ff9a2a'}"/>`
     + C(94, 38, 4, `url(#${id}br)`, 1.6) + hl('M76 50 Q80 44 88 42', .25);
   const frontArm = P('M48 76 L22 88 L20 128 L38 134Z', `url(#${id}i)`, 2.2) + P('M8 128 L40 126 L42 162 L8 164Z', `url(#${id}i)`, 2.6) + line('M8 140 L42 138 M8 152 L42 150', IRD, 1.4) + line('M30 92 L28 124', BR, 2.4)
     + [[14, 132], [36, 132], [14, 158], [36, 156]].map(([x, y]) => C(x, y, 1.8, CU, 1)).join('');
   const steam = vent ? cloud(140, 30, 18, .95) + cloud(30, 186, 14, .85) + cloud(160, 176, 13, .85) + cloud(96, 22, 12, .8) + glow(94, 110, 46, id + 'hg') : '';
-  return svg(184, 216, d + shadow(92, 208, 74, 7) + chimney + pv('back', 136, 80, backArm) + legs + body + gauge + pv('head', 94, 70, head) + pv('arm', 46, 80, frontArm) + steam);
+  return svg(184, 216, d + shadow(92, 208, 74, 7) + pv('chim', 137, 96, chimney + anc('chim', 137, 48)) + pv('back', 136, 80, backArm) + legs + body + gauge + pv('head', 94, 70, head) + pv('arm', 46, 80, frontArm + anc('fist', 25, 146)) + steam);
 };
 EBA_KEYS.juggernaut = 'juggernaut';
 EBA_STATES.juggernaut = [['Pressure 0', {p:0}], ['1', {p:1}], ['2', {p:2}], ['3 (Full Steam)', {p:3}], ['Venting', {vent:1}]];

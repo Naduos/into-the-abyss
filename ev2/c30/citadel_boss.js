@@ -161,10 +161,10 @@ let DYING = false;
       if(/^arm/.test(e.elk || '') && b && !b.dead){ if(b.phase === 1){ const k = e.elk.slice(3); EV(b).rb[k] = 3; b.status['rebuild' + k] = 3; EV(e).rbd = 1; e.regrowIn = 0;
           if(e.el){ e.el.classList.add('cit-rebuild'); } updateUnit(b); }
         domeSync(); }
-      if(e.elk === 'gearheart'){ DYING = true; const L = (S.enemies || []).filter(o => o !== e && !o.dead && (/^arm/.test(o.elk || '') || o.elk === 'gearcore'));
+      if(e.elk === 'gearheart'){ DYING = !window.CIT3_DIE; const L = (S.enemies || []).filter(o => o !== e && !o.dead && (/^arm/.test(o.elk || '') || o.elk === 'gearcore'));
         for(const o of S.enemies) if(o !== e && /^arm/.test(o.elk || '')){ EV(o).rbd = 0; if(o.el) o.el.classList.remove('cit-rebuild'); if(o.dead && o.el) o.el.classList.add('dead'); }
         for(const o of L){ o.dead = true; o.hp = 0; o.intentDone = true; o.status = {}; o.block = 0; updateUnit(o); if(o.el) setTimeout(() => o.el.classList.add('dead'), 600); }
-        bossDie(e, L); }
+        if(!window.CIT3_DIE) bossDie(e, L); }
     } catch(x){ console.error('gearheart kill', x); }
     return r; }; }
 function bossDie(e, L){ if(!gfx() || !window.EATK_LIB) return; const E = EATK_LIB, b = E.box(e); if(!b) return; const sp = e.el.querySelector('.sprite');
@@ -238,12 +238,17 @@ async function patch(e){ const b = body(), ev = EV(e), h = EV(b), mk = ev.mk2; l
     return r; }; }
 
 /* ---------- Hintergrund P3 (rote Alarmlampen), Kampfende, Intro ---------- */
+/* Reactor Core ist immun: HP-Leiste aus, sichtbar bleiben Kuehlzaehler (coolant 0/4) und Meltdown am Thron */
+{ const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(u && u.elk === 'gearcore' && u.el) u.el.classList.add('cit-core'); } catch(x){} return r; }; }
 { const st = document.createElement('style'); st.textContent = `
-#citAlarm{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden;mix-blend-mode:screen}
-#citAlarm i{position:absolute;top:-30px;width:900px;height:900px;margin-left:-450px;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,40,20,.34) 0 14%,transparent 14% 50%,rgba(255,40,20,.34) 50% 64%,transparent 64% 100%);animation:citSpin 3.2s linear infinite}
-#citAlarm i:nth-child(2){left:20%;animation-duration:2.6s;animation-direction:reverse}#citAlarm i:nth-child(3){left:80%}
-#citAlarm b{position:absolute;inset:0;background:rgba(150,10,0,.14);animation:citPulse 1.2s ease-in-out infinite}
-@keyframes citSpin{to{transform:rotate(360deg)}}@keyframes citPulse{0%,100%{opacity:.2}50%{opacity:1}}
+/* P3-Alarm (07.12. dezent): nur im Hintergrund (#wall), Himmel pulsiert rötlich, kleine Lampen an der Wand mit kurzem, schmalem Drehschein */
+#citAlarm{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+#citAlarm b{position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(170,24,12,.26),rgba(140,14,6,.1) 60%,rgba(140,14,6,0));animation:citPulse 1.8s ease-in-out infinite}
+#citAlarm i{position:absolute;top:196px;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffb0a0,#e8201a 60%,#7a0a06);border:2px solid #1c1014;box-shadow:0 0 8px 2px rgba(255,40,20,.55);animation:citLamp 1s ease-in-out infinite}
+#citAlarm i::before{content:"";position:absolute;left:50%;top:50%;width:110px;height:110px;margin:-55px 0 0 -55px;border-radius:50%;background:conic-gradient(from 0deg,rgba(255,60,30,.2) 0 7%,transparent 7% 50%,rgba(255,60,30,.2) 50% 57%,transparent 57%);-webkit-mask:radial-gradient(circle,#000 18%,transparent 70%);mask:radial-gradient(circle,#000 18%,transparent 70%);animation:citSpin 2.4s linear infinite}
+#citAlarm i:nth-child(2){left:4%}#citAlarm i:nth-child(3){left:96%;animation-delay:.5s}#citAlarm i:nth-child(4){left:50%;top:150px;animation-delay:.25s}#citAlarm i:nth-child(3)::before{animation-direction:reverse}
+@keyframes citSpin{to{transform:rotate(360deg)}}@keyframes citPulse{0%,100%{opacity:.25}50%{opacity:1}}@keyframes citLamp{0%,100%{filter:brightness(.7)}50%{filter:brightness(1.25)}}
+.unit.cit-core .bars{visibility:hidden}
 .unit.cit-rebuild.dead{opacity:1!important;transform:none!important;filter:none!important}
 .unit.cit-rebuild .bars,.unit.cit-rebuild .intent,.unit.cit-rebuild .statuses{visibility:hidden}
 .unit.cit-rebuild .sprite{position:relative}.unit.cit-rebuild .sprite>svg{opacity:.18;filter:grayscale(1)}

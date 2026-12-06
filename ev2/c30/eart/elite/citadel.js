@@ -16,7 +16,7 @@
    - drone (Diener)
    - juggernautBrass: Farbvariante des Iron Juggernaut für die Citadel (Messing/Kupfer, Zahnrad-Emblem). */
 (() => {
-const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, geye, teeth, spike, svg, uid} = EBA;
+const {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, geye, teeth, spike, svg, uid} = EBA;
 const BS = 1.12, bsvg = (w, h, b) => svg(Math.round(w * BS), Math.round(h * BS), b, `0 0 ${w} ${h}`);
 const BR = ['#ffe8a0', '#e0a845', '#a8702c', '#5e3a18'], CU = ['#f8b080', '#d0703e', '#8a4224', '#4a2014'], AG = ['#f4f6fa', '#b8bec8', '#6a7080', '#343844'];
 const U = (id, k) => `url(#${id}${k})`;
@@ -63,16 +63,16 @@ EBA_ART.grimhorn = (st = {}) => { const id = uid('gh', st), stp = st.stampede, b
   const F = ['#d8945e', '#9a4e28', '#4a1e0c'];
   const d = defs(cdefs(id) + lg(id + 'f', F[0], F[1], false, F[2]) + lg(id + 'fd', '#7a3a1c', '#341208') + lg(id + 't', '#fffaf0', '#e0d0a8', false, '#a89268') + lg(id + 'pl', '#d0d4de', '#4e525e', false)
     + glowG(id + 'rg', RUNE, .75) + glowG(id + 're', '#ff3a1a', .9) + glowG(id + 'fl', '#ffa030', .85) + lg(id + 'bl', '#4a6ec0', '#1a2a5a') + lg(id + 'sd', '#9a6a3a', '#3a2010') + lg(id + 'pe', '#f0dcb0', '#b08a5a'));
-  const farLegs = P('M114 150 L112 204 L136 204 L138 150Z', U(id, 'fd'), 2.2) + P('M192 150 L194 204 L216 204 L214 150Z', U(id, 'fd'), 2.2)
-    + P('M111 192 L137 192 L137 199 L111 199Z', '#3a3e48', 1.4) + P('M193 192 L217 192 L217 199 L193 199Z', '#3a3e48', 1.4);
+  /* Beine als eigene Teile (eliteatk): legF/legB nah, legF2/legB2 fern */
+  const farLegs = pv('legF2', 126, 150, P('M114 150 L112 204 L136 204 L138 150Z', U(id, 'fd'), 2.2) + P('M111 192 L137 192 L137 199 L111 199Z', '#3a3e48', 1.4))
+    + pv('legB2', 203, 150, P('M192 150 L194 204 L216 204 L214 150Z', U(id, 'fd'), 2.2) + P('M193 192 L217 192 L217 199 L193 199Z', '#3a3e48', 1.4));
   const body = P('M64 98 Q70 54 122 46 Q168 36 202 60 Q230 84 228 130 Q226 162 206 178 L84 180 Q60 160 64 98Z', U(id, 'f'), 2.8)
     + shade('M202 62 Q230 84 228 130 Q226 162 206 178 L190 178 Q216 130 202 62Z', F[2], .45)
     + line('M92 74 Q98 92 94 112 M122 64 Q130 86 124 110 M160 58 Q166 82 160 106 M196 78 Q202 100 196 122 M110 120 Q116 140 110 160 M150 118 Q156 140 150 160 M186 128 Q192 148 186 166', F[2], 1.3, .55)
     + P('M80 172 L88 186 L96 174 L104 188 L114 174 L124 188 L134 174 L146 188 L156 174 L168 188 L178 174 L190 186 L200 174 L206 178 L84 180Z', U(id, 'f'), 1.6)
     + P('M98 54 Q110 40 126 44 Q140 34 158 38 Q174 34 190 48 Q178 52 168 48 Q152 52 140 48 Q124 54 112 52 Q104 56 98 54Z', '#f4f8ff', 1.6) + hl('M74 92 Q78 70 96 58', .25);
-  const nearLegs = P('M90 150 L86 206 L114 206 L116 152Z', U(id, 'f'), 2.4) + P('M168 152 L166 206 L196 206 L198 150Z', U(id, 'f'), 2.4)
-    + P('M85 190 L115 190 L115 198 L85 198Z', U(id, 'pl'), 1.5) + P('M165 190 L197 190 L197 198 L165 198Z', U(id, 'pl'), 1.5)
-    + [92, 100, 108, 172, 181, 190].map(x => E(x, 206, 3.6, 2, '#f0e4c8', 1)).join('');
+  const nearLegs = pv('legF', 103, 151, P('M90 150 L86 206 L114 206 L116 152Z', U(id, 'f'), 2.4) + P('M85 190 L115 190 L115 198 L85 198Z', U(id, 'pl'), 1.5) + [92, 100, 108].map(x => E(x, 206, 3.6, 2, '#f0e4c8', 1)).join(''))
+    + pv('legB', 183, 151, P('M168 152 L166 206 L196 206 L198 150Z', U(id, 'f'), 2.4) + P('M165 190 L197 190 L197 198 L165 198Z', U(id, 'pl'), 1.5) + [172, 181, 190].map(x => E(x, 206, 3.6, 2, '#f0e4c8', 1)).join(''));
   /* Sattel mit Decke, Fell, Gurt und zwei Fackelhaltern */
   const torch = (x0, y0, x1, y1, far) => line(`M${x0} ${y0} L${x1} ${y1}`, OL, 5) + line(`M${x0} ${y0} L${x1} ${y1}`, far ? '#5a3418' : '#8a5a2a', 2.8)
     + (stp ? '' : glow(x1, y1 - 6, 14, id + 'fl') + P(`M${x1 - 5} ${y1} Q${x1 - 6} ${y1 - 8} ${x1} ${y1 - 16} Q${x1 + 6} ${y1 - 8} ${x1 + 5} ${y1}Z`, '#ff8a2a', 1.3) + P(`M${x1 - 2.4} ${y1} Q${x1 - 2} ${y1 - 5} ${x1} ${y1 - 9} Q${x1 + 2} ${y1 - 5} ${x1 + 2.4} ${y1}Z`, '#ffe08a', 0));
@@ -94,7 +94,8 @@ EBA_ART.grimhorn = (st = {}) => { const id = uid('gh', st), stp = st.stampede, b
   const mouth = line('M48 114 Q56 120 64 116', OL, 1.6);
   const breath = bel ? puff(10, 40, 9, id, .9) + puff(-4, 30, 7, id, .8) + [[30, 30], [6, 60], [44, 40], [-6, 46], [20, 18]].map(([x, y]) => C(x, y, 1.6, '#fff', .8)).join('') : '';
   const snort = stp ? puff(4, 166, 6, id, .8) + puff(-6, 160, 4.4, id, .7) : '';
-  const fig = farLegs + tuskFar + body + saddle + nearLegs + ear + head + eyeS + trunk + mouth + tusk + breath + snort + anc('saddle', 150, 44);
+  const HP = [98, 96];   // Nacken: Kopf, Rüssel und Stoßzähne drehen sich hier (eliteatk 'head', Rüssel zusätzlich 'trunk')
+  const fig = farLegs + pv('head', HP[0], HP[1], tuskFar) + body + saddle + nearLegs + pv('head', HP[0], HP[1], ear + head + eyeS + pv('trunk', 40, 104, trunk + anc('trunk', bel ? 12 : stp ? 6 : 12, bel ? 52 : stp ? 156 : 184)) + mouth + tusk + anc('tusk', 10, 140) + breath + snort) + anc('saddle', 150, 44);
     /* beritten: 50 px Kopffreiheit oben, damit der Reiter (Overlay) unter der HP-Leiste sitzt; Stampede ohne Reiter = normale Höhe */
   return stp ? svg(236, 216, d + shadow(126, 207, 102, 7) + `<g transform="rotate(-6 206 206)">${fig}</g>`) : svg(236, 266, d + `<g transform="translate(0 50)">${shadow(126, 207, 102, 7)}${fig}</g>`);
 };
@@ -124,7 +125,8 @@ EBA_ART.grimrider = (st = {}) => { const id = uid('gr', st), mt = st.mounted, di
     + C(35, 136, 1.4, OL, 0) + C(45, 136, 1.4, OL, 0) + rivets([[40, 118], [40, 174], [14, 146], [66, 146]], '#c8a040', 2) + hl('M18 130 Q24 120 34 116', .3);
   const dust = dis ? puff(26, 204, 7, id, .7, '#e8e4dc') + puff(120, 206, 6, id, .6, '#e8e4dc') : '';
   const headG = dis ? `<g transform="rotate(9 85 70)">${head}</g>` : head;
-  const body2 = spear + backArm + legs + body + horn + headG + frontArm + shield + dust + anc('seat', 85, 172);
+  /* Teile (eliteatk): arm = Speerarm (Schulter 116,112), horn (Gürtel), shield = Schildarm (54,116), head */
+  const body2 = pv('arm', 116, 112, pv('spear', 128, 70, spear + anc('spear', 40, 27)) + backArm) + legs + body + pv('horn', 112, 158, horn + anc('hornM', 134, 172)) + pv('head', 85, 104, headG) + pv('shield', 54, 116, frontArm + shield) + dust + anc('seat', 85, 172);
   return mt ? svg(98, 141, d + body2, '0 0 150 216') : svg(150, 216, d + shadow(76, 208, 60, 6) + body2);
 };
 EBA_STATES.grimrider = [['Brann (im Sattel)', {mounted:1}], ['Brann stehend', {}], ['Dismounted', {dismounted:1}]];
@@ -209,7 +211,7 @@ EBA_ART.marionettist = (st = {}) => { const id = uid('mn', st), a = ani(st), tg 
   const spring = (x, y) => line(`M${x - 3} ${y - 4} L${x + 3} ${y - 2} L${x - 3} ${y} L${x + 3} ${y + 2} L${x - 3} ${y + 4}`, OL, 3.6) + line(`M${x - 3} ${y - 4} L${x + 3} ${y - 2} L${x - 3} ${y} L${x + 3} ${y + 2} L${x - 3} ${y + 4}`, BR[1], 1.6);
   const leg = (hx, kx2, ax, sx, back) => limb(`M${hx} 152 L${kx2} 184`, 6.4, back ? '#1a1620' : '#2e2838') + spring(kx2, 189) + limb(`M${kx2} 194 L${ax} 238`, 3.4, back ? BR[2] : U(id, 'bv'))
     + C(ax, 238, 3, BR[1], 1.2) + P(`M${ax + 5} 236 L${ax + 6} 244 L${sx} 245 Q${sx - 4} 243 ${sx + 2} 239 Q${ax - 6} 238 ${ax - 2} 236Z`, back ? '#1a1418' : '#2a1e26', 1.6) + C(sx + 4, 241, 1.4, BR[0], 0);
-  const legs = leg(98, 108, 114, 100, 1) + leg(87, 78, 70, 54, 0);
+  const legs = pv('legB', 98, 152, leg(98, 108, 114, 100, 1)) + pv('legF', 87, 152, leg(87, 78, 70, 54, 0));
   /* ---- Rumpf: roter Frack, Revers, Spieluhr-Brust, Epauletten, Knöpfe */
   const torso = P('M73 86 Q91 79 109 85 L104 118 Q101 138 103 150 L81 150 Q83 136 80 118Z', U(id, 'fr'), 2.4) + shade('M100 86 L109 85 L104 118 Q101 138 103 150 L96 150 Q96 120 100 86Z', MR_COAT[2], .45)
     + P('M76 88 L85 95 L85 128 L80 122 L79 104Z', U(id, 'fl'), 1.4) + P('M106 87 L98 95 L98 128 L103 122 L104 104Z', U(id, 'fl'), 1.4)
@@ -249,8 +251,8 @@ EBA_ART.marionettist = (st = {}) => { const id = uid('mn', st), a = ani(st), tg 
     + line(`M${fHand[0]} ${fHand[1]} L${tip[0]} ${tip[1]}`, OL, 3.4) + line(`M${fHand[0]} ${fHand[1]} L${tip[0]} ${tip[1]}`, '#2a1e26', 1.8) + C(tip[0], tip[1], 1.6, '#f6f2ea', .8);
   /* ---- Ober­körper als Gruppe (Atmen/Wiegen, Verbeugung) */
   const sway = a && !cc ? `<animateTransform attributeName="transform" type="rotate" values="${lean - 1.3} 92 152;${lean + 1.3} 92 152;${lean - 1.3} 92 152" dur="3.4s" repeatCount="indefinite"/>` : '';
-  const upper = `<g${lean && !sway ? ` transform="rotate(${lean} 92 152)"` : ''}>${sway}${curtain}${armBackUp}${armBackLow}${doll}${tails}</g>`;
-  const upperF = `<g${lean && !sway ? ` transform="rotate(${lean} 92 152)"` : ''}>${sway}${torso}${head}${armFrontLow}${armFrontUp}${cross}${strs}</g>`;
+  const upper = `<g${lean && !sway ? ` transform="rotate(${lean} 92 152)"` : ''}>${sway}${pv('cross', 89, 90, curtain + armBackUp)}${pv('back', 102, 106, armBackLow + doll)}${tails}</g>`;
+  const upperF = `<g${lean && !sway ? ` transform="rotate(${lean} 92 152)"` : ''}>${sway}${torso}${pv('head', 91, 84, head)}${pv('arm', 82, 108, armFrontLow + anc('baton', tip[0], tip[1]))}${pv('cross', 89, 90, armFrontUp + cross + strs + anc('xc', kx, ky))}</g>`;
   const fx = st.snap ? snapped.map(i => sparks(eyes[i][0], eyes[i][1] + 4, .7)).join('') : '';
   return svg(172, 256, d + shadow(92, 247, 40, 5) + upper + legs + upperF + fx + eyes.map((p, i) => anc('s' + i, p[0], p[1])).join(''));
 };
@@ -286,19 +288,20 @@ window.MARIO_STRINGS = {
 const twin = (who, st = {}) => { const tick = who === 'tick', id = uid(who, st), M = tick ? CU : AG, a = ani(st), out = st.out, ob = st.offbeat;
   const d = defs(cdefs(id) + lg(id + 'm', M[0], M[1], false, M[3]) + lg(id + 'md', M[2], M[3]) + rg(id + 'df', '#fffaf0', '#e8dcc0', .4, .35, .85) + glowG(id + 'cg', ob ? '#ff3a2a' : '#ffd060', .8));
   const MM = U(id, 'm'), MD = U(id, 'md');
-  const legs = tick ? limb('M90 148 L108 176 L122 204', 6, MD) + limb('M66 148 L48 174 L34 202', 6, MM) + C(108, 176, 4.4, U(id, 'b'), 1.4) + C(48, 174, 4.4, U(id, 'b'), 1.4)
-      + P('M114 200 L132 202 L130 208 L112 208Z', '#2a1a10', 1.6) + P('M20 200 L40 198 L40 206 L18 206Z', '#2a1a10', 1.6)
-    : limb('M92 148 L100 178 L112 204', 6, MD) + limb('M66 148 L58 176 L48 204', 6, MM) + C(100, 178, 4.4, U(id, 'b'), 1.4) + C(58, 176, 4.4, U(id, 'b'), 1.4)
-      + P('M104 200 L124 202 L122 208 L102 208Z', '#2a1a10', 1.6) + P('M34 200 L54 198 L54 206 L32 206Z', '#2a1a10', 1.6);
+  /* Beine als eigene Teile (eliteatk: legB hinten, legF vorn) */
+  const legs = tick ? pv('legB', 90, 148, limb('M90 148 L108 176 L122 204', 6, MD) + C(108, 176, 4.4, U(id, 'b'), 1.4) + P('M114 200 L132 202 L130 208 L112 208Z', '#2a1a10', 1.6))
+      + pv('legF', 66, 148, limb('M66 148 L48 174 L34 202', 6, MM) + C(48, 174, 4.4, U(id, 'b'), 1.4) + P('M20 200 L40 198 L40 206 L18 206Z', '#2a1a10', 1.6))
+    : pv('legB', 92, 148, limb('M92 148 L100 178 L112 204', 6, MD) + C(100, 178, 4.4, U(id, 'b'), 1.4) + P('M104 200 L124 202 L122 208 L102 208Z', '#2a1a10', 1.6))
+      + pv('legF', 66, 148, limb('M66 148 L58 176 L48 204', 6, MM) + C(58, 176, 4.4, U(id, 'b'), 1.4) + P('M34 200 L54 198 L54 206 L32 206Z', '#2a1a10', 1.6));
   const torso = P('M54 86 Q78 76 104 86 L98 132 Q78 140 58 132Z', MM, 2.4) + shade('M92 82 L104 86 L98 132 Q92 136 86 136 Q98 110 92 82Z', M[3], .45)
     + P('M58 130 L98 130 L108 152 L48 152Z', MD, 2) + line('M68 132 L64 152 M78 132 L78 152 M88 132 L92 152', M[3], 1.2, .8)
     + line('M78 86 L78 96', OL, 1.2) + rivets([[62, 92], [96, 92], [64, 124], [94, 124]], BR[0], 1.4) + hl('M60 94 Q58 110 62 126', .22);
-  const chest = glow(78, 106, 16, id + 'cg') + gear(78, 106, 9, 10, tick ? U(id, 'c') : U(id, 's'), {th:2.6, hole:ob ? '#5a0a0a' : '#2a1a10', spin:a && !out && !ob ? 3 : 0, dir:tick ? 1 : -1});
+  const chest = glow(78, 106, 16, id + 'cg') + pv('gear', 78, 106, gear(78, 106, 9, 10, tick ? U(id, 'c') : U(id, 's'), {th:2.6, hole:ob ? '#5a0a0a' : '#2a1a10', spin:a && !out && !ob ? 3 : 0, dir:tick ? 1 : -1}));
   const sw = `<path d="M0 0 L46 0" stroke="${OL}" stroke-width="4.6" stroke-linecap="round"/><path d="M0 0 L46 0" stroke="#e8eef6" stroke-width="2.4" stroke-linecap="round"/>`;
   const hilt = (x, y, r) => `<g transform="translate(${x} ${y}) rotate(${r})">${`<g transform="translate(-48 0)">${sw}</g>`}${P('M-4 -6 Q4 -8 6 0 Q4 8 -4 6Z', U(id, 'b'), 1.4)}${line('M6 0 L13 0', OL, 4)}${line('M6 0 L13 0', '#5a3418', 2.4)}</g>`;
   /* Tick: tiefer Ausfall nach vorn, Tock: hohe Garde (Spiegelpose) */
-  const arms = tick ? limb('M98 92 Q118 76 114 56', 6, MD) + C(114, 54, 4, M[1], 1.4) + limb('M60 92 Q42 106 34 112', 6.4, MM) + hilt(30, 114, 12)
-    : limb('M98 92 Q112 108 104 126', 6, MD) + C(104, 128, 4, M[1], 1.4) + limb('M60 92 Q42 84 40 66', 6.4, MM) + hilt(40, 62, 48);
+  const arms = tick ? pv('back', 98, 92, limb('M98 92 Q118 76 114 56', 6, MD) + C(114, 54, 4, M[1], 1.4)) + pv('arm', 60, 92, limb('M60 92 Q42 106 34 112', 6.4, MM) + hilt(30, 114, 12) + anc('tip', -17, 104))
+    : pv('back', 98, 92, limb('M98 92 Q112 108 104 126', 6, MD) + C(104, 128, 4, M[1], 1.4)) + pv('arm', 60, 92, limb('M60 92 Q42 84 40 66', 6.4, MM) + hilt(40, 62, 48) + anc('tip', 8, 26));
   /* Zifferblatt-Kopf: Zeiger synchron (Sync), wild (Out of Sync), roter Zeiger + Sprung (Off Beat) */
   const hx = 78, hy = 52, hr = 23;
   const hand = (ang, len, w, col, spin) => `<g transform="translate(${hx} ${hy}) rotate(${ang})"><path d="M0 3 L0 ${-len}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>${spin ? spinA(spin) : ''}</g>`;
@@ -307,7 +310,7 @@ const twin = (who, st = {}) => { const tick = who === 'tick', id = uid(who, st),
     : out ? hand(tick ? 205 : 40, 12, 3, '#2a1a10') + hand(tick ? 110 : 290, 17, 2, '#2a1a10')
     : hand(60, 12, 3, '#2a1a10') + hand(0, 17, 2, '#2a1a10', a ? 6 : 0);
   const cap = tick ? P('M70 30 L78 4 L86 30Z', MM, 1.8) + C(78, 4, 4, U(id, 'b'), 1.4) : P('M62 32 Q62 18 78 16 Q94 18 94 32Z', MM, 1.8) + P('M74 16 L74 8 Q78 4 82 8 L82 16', 'none', 2.2) + C(78, 10, 1.2, OL, 0);
-  const head = line(`M78 74 L78 84`, OL, 6) + line(`M78 74 L78 84`, M[2], 3.6) + cap + C(hx, hy, hr, MM, 2.6) + C(hx, hy, 19, U(id, 'df'), 1.6) + ticks + hands + C(hx, hy, 2.4, U(id, 'b'), 1) + hl('M60 40 Q66 32 76 30', .35);
+  const head = pv('head', 78, 84, line(`M78 74 L78 84`, OL, 6) + line(`M78 74 L78 84`, M[2], 3.6) + cap + C(hx, hy, hr, MM, 2.6) + C(hx, hy, 19, U(id, 'df'), 1.6) + ticks + pv('hands', hx, hy, hands) + C(hx, hy, 2.4, U(id, 'b'), 1) + hl('M60 40 Q66 32 76 30', .35));
   const cable = ob ? rod('M78 106 Q96 116 100 140 Q100 150 106 156', 3.2) + sparks(106, 158, .6, '#ff9a4a') : '';
   const fx = out ? sparks(44, 40, .9) + sparks(112, 70, .7) : '';
   const fig = legs + torso + chest + arms + head + cable + fx + anc('sync', 78, 106);
@@ -328,13 +331,13 @@ EBA_ART.greatclock = (st = {}) => { const h = st.toll ? 0 : (st.hours ?? 4), id 
   const base = P('M42 176 L134 176 L140 208 L36 208Z', W, 2.6) + P('M38 196 L138 196 L140 204 L36 204Z', B, 1.6) + P('M62 180 L114 180 L116 194 L60 194Z', 'none', 1.4) + gear(88, 187, 5, 8, B, {th:1.8, nohl:1});
   const swing = a ? `<animateTransform attributeName="transform" type="rotate" values="-11 88 114;11 88 114;-11 88 114" dur="2s" repeatCount="indefinite"/>` : '';
   const waist = P('M52 110 L124 110 L128 180 L48 180Z', W, 2.6) + shade('M112 110 L124 110 L128 180 L116 180Z', '#1a0a04', .45)
-    + P('M62 118 L114 118 L116 172 L60 172Z', U(id, 'gl'), 2) + `<g>${line('M88 114 L88 156', OL, 4)}${line('M88 114 L88 156', BR[1], 2.2)}${C(88, 160, 11, B, 2)}${C(88, 160, 6, BR[0], 1)}${swing}</g>`
+    + P('M62 118 L114 118 L116 172 L60 172Z', U(id, 'gl'), 2) + pv('pend', 88, 114, `<g>${line('M88 114 L88 156', OL, 4)}${line('M88 114 L88 156', BR[1], 2.2)}${C(88, 160, 11, B, 2)}${C(88, 160, 6, BR[0], 1)}${anc('bob', 88, 160)}${swing}</g>`)
     + P('M62 118 L72 118 L64 172 L60 172Z', '#fff', 0, ' opacity=".1"') + P('M58 112 L118 112 L118 116 L58 116Z', B, 1.2) + rivets([[56, 124], [120, 124], [54, 168], [122, 168]], BR[0], 1.6);
   const hood = P('M34 108 L34 44 Q34 20 88 14 Q142 20 142 44 L142 108Z', W, 2.8) + shade('M126 22 Q142 26 142 44 L142 108 L128 108Z', '#1a0a04', .45)
     + P('M30 100 L146 100 L146 110 L30 110Z', B, 1.8) + P('M32 40 L42 40 L42 100 L32 100Z', B, 1.6) + P('M134 40 L144 40 L144 100 L134 100Z', B, 1.6)
     /* Giebel mit Glocke */
     + P('M44 22 Q58 4 78 12 L78 18 Q60 12 50 26Z', B, 1.6) + P('M132 22 Q118 4 98 12 L98 18 Q116 12 126 26Z', B, 1.6)
-    + P('M80 12 Q80 0 88 -2 Q96 0 96 12 L99 16 L77 16Z', B, 1.8) + C(88, 18, 2.2, BR[2], 1.2) + hl('M38 50 L38 96', .18);
+    + pv('bell', 88, -2, P('M80 12 Q80 0 88 -2 Q96 0 96 12 L99 16 L77 16Z', B, 1.8) + C(88, 18, 2.2, BR[2], 1.2) + anc('bellc', 88, 8)) + hl('M38 50 L38 96', .18);
   /* Zifferblatt: 12 oben, 3/6/9 als Ziffern, Augen auf 10 und 2, Stundenzeiger auf (12 − Hours) */
   const cx = 88, cy = 60, R = 31;
   const ang = hh => hh * Math.PI / 6, px = (hh, r) => n(cx + Math.sin(ang(hh)) * r), py = (hh, r) => n(cy - Math.cos(ang(hh)) * r);
@@ -344,9 +347,9 @@ EBA_ART.greatclock = (st = {}) => { const h = st.toll ? 0 : (st.hours ?? 4), id 
     + line(`M${n(x - 6)} ${n(y - (k === 10 ? 7 : 4))} L${n(x + 6)} ${n(y - (k === 10 ? 4 : 7))}`, OL, 2.2); };
   const hp = 12 - h, hourA = hp * 30;
   const hand = (deg, len, w, tip) => `<g transform="translate(${cx} ${cy}) rotate(${deg})"><path d="M0 4 L0 ${-len}" stroke="${OL}" stroke-width="${w + 1.6}" stroke-linecap="round"/><path d="M0 4 L0 ${-len}" stroke="${red ? '#8a1a0a' : '#2a1608'}" stroke-width="${w}" stroke-linecap="round"/>${tip ? P(`M-3.4 ${-len + 6} L0 ${-len - 2} L3.4 ${-len + 6}Z`, red ? '#8a1a0a' : '#2a1608', 1) : ''}</g>`;
-  const dial = (red ? glow(cx, cy, 50, id + 'rd') : '') + C(cx, cy, R + 4, B, 2.6) + C(cx, cy, R, U(id, 'df'), 1.8) + ticks
+  const dial = pv('dial', cx, cy, (red ? glow(cx, cy, 50, id + 'rd') : '') + C(cx, cy, R + 4, B, 2.6) + C(cx, cy, R, U(id, 'df'), 1.8) + ticks
     + num('12', 0, 10) + num('3', 3) + num('6', 6) + num('9', 9) + eyeAt(10) + eyeAt(2)
-    + hand(0, 23, 1.8) + hand(hourA, 15, 3.4, 1) + C(cx, cy, 3, B, 1.2) + hl('M64 46 Q70 36 82 32', .35);
+    + pv('min', cx, cy, hand(0, 23, 1.8)) + pv('hour', cx, cy, hand(hourA, 15, 3.4, 1)) + C(cx, cy, 3, B, 1.2) + hl('M64 46 Q70 36 82 32', .35));
   const shake = red ? line('M24 60 L18 62 M24 76 L16 76 M24 92 L18 90 M152 60 L158 62 M152 76 L160 76 M152 92 L158 90', '#ff6a4a', 1.8) : '';
   const rings = toll ? [0, 1, 2].map(i => `<path d="M${88 - 70 - i * 16} ${40 - i * 4} Q88 ${-40 - i * 18} ${88 + 70 + i * 16} ${40 - i * 4}" stroke="#ffe08a" stroke-width="${3 - i * .7}" fill="none" opacity="${.85 - i * .22}"/>`).join('') + glow(88, 6, 22, id + 'gd') : '';
   const notes = chime ? glow(150, 40, 18, id + 'gd') + [[150, 34], [164, 18], [22, 26]].map(([x, y]) => E(x, y + 8, 4, 3, '#ffd860', 1.2) + line(`M${x + 3.6} ${y + 8} L${x + 3.6} ${y - 6} L${x + 9} ${y - 3}`, OL, 1.6)).join('') : '';
@@ -381,7 +384,7 @@ EBA_ART.gearheart = (st = {}) => { const ph = st.phase || 1, id = uid('gh', st),
   /* Sitz, Armlehne mit Hebeln */
   const seat = P('M62 162 L152 162 L158 188 L56 188Z', U(id, 'vl'), 2.2) + P('M58 186 L196 186 L200 212 L54 212Z', B, 2.4) + gear(92, 199, 7, 8, U(id, 'c'), {th:2.2, nohl:1}) + rivets([[70, 199], [116, 199], [140, 199], [184, 199]], BR[0], 1.6);
   const armrest = P('M40 124 L94 118 L98 160 L44 168Z', B, 2.4) + P('M48 130 L88 126 L90 140 L50 144Z', K, 1.4) + C(58, 150, 6, '#f4ecd8', 1.4) + line('M58 150 L61 146', '#c8201a', 1.4)
-    + line('M66 128 L60 108', OL, 4) + line('M66 128 L60 108', '#9a9ea8', 2.4) + C(60, 106, 4.4, '#d83a2a', 1.4) + line('M80 126 L82 110', OL, 4) + line('M80 126 L82 110', '#9a9ea8', 2.4) + C(82, 108, 4, '#3aa84a', 1.4);
+    + pv('lever', 66, 128, line('M66 128 L60 108', OL, 4) + line('M66 128 L60 108', '#9a9ea8', 2.4) + C(60, 106, 4.4, '#d83a2a', 1.4)) + pv('lever2', 80, 126, line('M80 126 L82 110', OL, 4) + line('M80 126 L82 110', '#9a9ea8', 2.4) + C(82, 108, 4, '#3aa84a', 1.4));
   /* Archimedes: kleiner, verrückter Gnom-Erfinder (große Nase, riesige Spitzohren, wilder Haarschopf + Bart, Schweißer-Lupenbrille, Grinsen, schiefe Krone, Werkzeuggürtel, Ölflecken) */
   const HR = U(id, 'hr'), SK = U(id, 'sk'), oil = (x, y, rx, ry) => E(x, y, rx, ry, '#1e1812', 0, ' opacity=".55"');
   const lgs = limb('M118 170 L102 174 L100 192', 6, '#7a3a2a') + limb('M128 172 L116 178 L116 194', 5.4, '#5e2a1e')
@@ -428,7 +431,7 @@ EBA_ART.gearheart = (st = {}) => { const ph = st.phase || 1, id = uid('gh', st),
     + [[6, 270], [118, 272], [238, 268]].map(([x, y], i) => P(`M${x} ${y} l9 -6 l6 7 l-6 4Z`, '#c8fff4', 1.2, ' opacity=".7"')).join('') : '';
   const redGlow = ph === 3 ? `<g>${glow(128, 140, 140, id + 'al')}${a ? '<animate attributeName="opacity" values=".55;.15;.55" dur=".7s" repeatCount="indefinite"/>' : ''}</g>` : '';
   const body = chimney(156, 10, 14, 34) + chimney(198, 20, 14, 30) + boiler(146, 38, 30, 52) + boiler(186, 46, 32, 46) + back + emblem
-    + treads + seat + lgs + torso + face + fArm + armrest + sockets + domeSvg + alarm + GH_SOCK.map(([x, y], i) => anc('arm' + i, x, y)).join('');
+    + treads + seat + pv('gnome', 120, 176, lgs + torso + pv('head', 120, 104, face + anc('mouth', 118, 100)) + pv('arm', 106, 134, fArm + anc('hand', 83, 116))) + armrest + sockets + (domeSvg ? pv('dome', 128, 210, domeSvg) : '') + alarm + GH_SOCK.map(([x, y], i) => anc('arm' + i, x, y)).join('') + anc('core', 180, 124);
   return svg(252, 274, d + `<g opacity=".55">${redGlow}</g>` + shadow(126, 266, 112, 8) + body);
 };
 EBA_STATES.gearheart = [['Phase 1', {phase:1}], ['Phase 1, Neubau', {phase:1, build:[0]}], ['Phase 2 Dome 90 %', {phase:2, dome:90}], ['Phase 2 Dome 30 %', {phase:2, dome:30}], ['Phase 3', {phase:3}]];
@@ -444,21 +447,22 @@ EBA_ART.gearArm = (st = {}) => { const kind = st.kind || 'saw', id = uid('ga' + 
   const stripe = kind === 'grabber' ? (dd, w) => `<path d="${dd}" stroke="#1a1a1a" stroke-width="${w}" fill="none" stroke-dasharray="5 5"/>` : () => '';
   const lower = limb('M60 154 L84 98', 13, G) + stripe('M60 154 L84 98', 13) + line('M66 150 L86 104', '#d8dce4', 2.4, .7);
   const upper = limb('M84 98 L48 62', 11, G) + stripe('M84 98 L48 62', 11);
-  const glowStrip = mk2 ? line('M64 148 L82 104 M78 92 L52 66', '#7ae0ff', 2.6) + glow(72, 124, 18, id + 'bl') : '';
+  const glowLo = mk2 ? line('M64 148 L82 104', '#7ae0ff', 2.6) + glow(72, 124, 18, id + 'bl') : '', glowUp = mk2 ? line('M78 92 L52 66', '#7ae0ff', 2.6) : '';
   const joints = C(84, 98, 9, B, 2) + C(84, 98, 3.4, BR[3], 0) + C(48, 62, 7, B, 1.8) + rivets(mk2 ? [[84, 90], [92, 98], [84, 106], [76, 98]] : [], '#ffe060', 1.6)
     + (weld ? glow(84, 98, 16, id + 'wd') + `<circle cx="84" cy="98" r="10" fill="none" stroke="#ffb04a" stroke-width="2"/>` : '');
   let tool = '';
-  if(kind === 'saw') tool = P('M52 28 Q74 34 70 60 L62 58 Q64 40 50 36Z', G, 1.8) + gear(34, 46, 23, 20, U(id, 's'), {th:4.4, hole:'#c83a2a', spin:a ? .6 : 0, dir:-1});
+  if(kind === 'saw') tool = P('M52 28 Q74 34 70 60 L62 58 Q64 40 50 36Z', G, 1.8) + pv('blade', 34, 46, gear(34, 46, 23, 20, U(id, 's'), {th:4.4, hole:'#c83a2a', spin:a ? .6 : 0, dir:-1}));
   if(kind === 'cannon') tool = `<g transform="translate(48 62) rotate(-140)">${P('M-2 -10 L50 -12 L50 12 L-2 10Z', U(id, 'k'), 2.2)}${P('M42 -14 L54 -14 L54 14 L42 14Z', B, 1.8)}${P('M14 -11 L22 -11 L22 11 L14 11Z', B, 1.6)}${E(54, 0, 4, 10, '#0a0a0a', 1.6)}${hl('M4 -6 L40 -8', .3)}</g>`
     + (a ? risePuff(10, 28, 6, id, 2.4, 0, '#8a8a90') : puff(8, 26, 5, id, .7, '#8a8a90'));
-  if(kind === 'grabber') tool = P('M36 50 L54 46 L58 66 L40 70Z', U(id, 'k'), 2) + P('M38 52 Q18 40 10 52 Q16 50 22 54 Q26 58 36 60Z', U(id, 's'), 1.8) + P('M38 64 Q20 74 14 66 Q20 66 24 62 Q28 60 36 58Z', U(id, 's'), 1.8)
-    + P('M44 48 Q36 28 22 30 Q28 34 30 40 Q34 46 42 52Z', U(id, 's'), 1.8);
+  if(kind === 'grabber') tool = P('M36 50 L54 46 L58 66 L40 70Z', U(id, 'k'), 2) + pv('jawU', 38, 56, P('M38 52 Q18 40 10 52 Q16 50 22 54 Q26 58 36 60Z', U(id, 's'), 1.8)) + pv('jawL', 38, 60, P('M38 64 Q20 74 14 66 Q20 66 24 62 Q28 60 36 58Z', U(id, 's'), 1.8))
+    + pv('jawT', 42, 50, P('M44 48 Q36 28 22 30 Q28 34 30 40 Q34 46 42 52Z', U(id, 's'), 1.8));
   if(kind === 'repair') tool = P('M30 54 L50 50 L54 66 L34 70Z', U(id, 'k'), 1.8) + P('M32 58 L10 70 L14 74 L34 64Z', U(id, 's'), 1.6) + glow(9, 74, 12, id + 'bl')
     + `<path d="M12 72 L2 80 L8 76 L0 84" stroke="#bff4ff" stroke-width="2.2" fill="none" stroke-linecap="round">${a ? '<animate attributeName="opacity" values="1;.4;1" dur=".25s" repeatCount="indefinite"/>' : ''}</path>`
     + line('M46 70 L44 86', '#6a6e78', 1.4) + P('M36 86 L52 86 L54 100 L34 100Z', U(id, 'c'), 1.6) + P('M52 88 L62 82 L63 85 L54 92Z', U(id, 'c'), 1.2);
   const fx = dmg ? sparks(86, 96, 1) + sparks(50, 60, .7) : '';
   const mkp = mk2 ? P('M44 162 L76 162 L76 170 L44 170Z', '#1a2a3a', 1.2) + line('M48 166 L72 166', '#7ae0ff', 2.4) : '';
-  return svg(99, 163, d + shadow(60, 198, 50, 5) + base + mkp + lower + upper + glowStrip + joints + tool + fx + anc('arm', 110, 154), '0 0 124 204');
+  /* Gelenkkette als Teile (eliteatk): arm (Schulter 60,154) > fore (Ellbogen 84,98) > tool (Handgelenk 48,62) */
+  return svg(99, 163, d + shadow(60, 198, 50, 5) + base + mkp + pv('arm', 60, 154, lower + glowLo + pv('fore', 84, 98, upper + glowUp + joints + pv('tool', 48, 62, tool + anc('tip', ...({saw:[34, 46], cannon:[6.6, 27.3], grabber:[14, 58], repair:[2, 80]}[kind]))))) + fx + anc('arm', 110, 154), '0 0 124 204');
 };
 EBA_STATES.gearArm = [['Saw Arm', {kind:'saw'}], ['Cannon Arm', {kind:'cannon'}], ['Grabber Arm', {kind:'grabber'}], ['Repair Arm', {kind:'repair'}], ['Saw Mk II', {kind:'saw', mk2:1}], ['Cannon (P2 angeschweißt)', {kind:'cannon', weld:1}], ['beschädigt', {kind:'grabber', dmg:1}]];
 

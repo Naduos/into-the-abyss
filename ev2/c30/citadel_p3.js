@@ -250,7 +250,7 @@ async function curtainCall(e, it){
     const was = e && e.dead, r = _ke.apply(this, arguments);
     try { if(!PREVIEW && e && !was && (e.elk === 'tick' || e.elk === 'tock')){ const o = twins()[0];
         if(o){ delete o.status.tempo; delete o.status.outOfSync; delete o.status.inSync; o.status.offBeat = 1; EV(o).recal = 0; applyStatus(o, 'strength', 2); updateUnit(o); if(gfx()){ p3Sfx('desync'); try { AX.flash(o, '#ff3a2a', {b:1.3}); AX.sparks(o, ['#ff6a3a', '#ffd860'], 10, {dist:50, sz:4, shape:'spark', dur:560}); } catch(x){} } } }
-      if(!PREVIEW && e && !was && mine(e)) p3Die(e);
+      if(!PREVIEW && e && !was && mine(e) && !window.CIT3_DIE) p3Die(e);   // CIT3_DIE: Todes-Animationen aus citadel_p3atk.js
     } catch(x){ console.error('p3 kill', x); }
     return r; }; }
 /* Hours: Zeiger folgen dem Zustand, Zaehler wird mit Rundenwechsel sichtbar 0 */
