@@ -1,18 +1,9 @@
 /* === 01.12.: Knockout – Counter Punch in der Schadensvorschau (finaler Schaden mit allen Buffs) === */
 let C3_PV_PUNCHED = null;                                               // Gegner-IDs, die der Counter Punch in der Vorschau trifft
 const koWillPunch = k => k && !k.dead && k.spec === 'knockout' && (k.status.fury || 0) >= FURY_NEED && (k.koDelayR == null || S.round >= k.koDelayR + 1);
-/* Ziehen einer Karte: nach der Karte feuert in der Vorschau auch der Counter Punch (er käme spätestens am Zugende) */
-{ const _pc = playCard; let depth = 0; playCard = async function(){
-    if(!PREVIEW) return _pc.apply(this, arguments);
-    depth++; let r;
-    try { r = await _pc.apply(this, arguments); } finally { depth--; }
-    if(depth === 0 && inCombat() && alive().length){
-      const KO = living().filter(koWillPunch);
-      if(KO.length){ const hp0 = new Map(S.enemies.map(e => [e.id, e.hp])); S._koEnd = true;
-        try { for(const k of KO) await checkPunchInner(k); } catch(e){ console.warn('punch preview', e); } finally { S._koEnd = false; }
-        C3_PV_PUNCHED = C3_PV_PUNCHED || new Set(); for(const e of S.enemies) if(e.hp < hp0.get(e.id)) C3_PV_PUNCHED.add(e.id); }
-    }
-    return r; }; }
+/* 06.12.: Die Kartenvorschau spielt den Counter Punch NICHT mehr nach jeder Karte ab – sie zeigt nur, was die Karte selbst auslöst.
+   Vorher bekam der Knockout bei jeder Karte (auch eines Mitspielers) die Punch-Heilung als grünes „+N“ und der Punch-Schaden
+   floss in die Kartenzahl ein. Den Schlag zeigt allein der Punch-Chip (c3PunchIdle). Karten, die den Punch selbst feuern (Last Resort), bleiben drin. */
 { const _dps = dmgPreviewStart; dmgPreviewStart = async function(){          // Kartenvorschau und Counter-Punch-Chip stehen gestapelt (kein Zusammenführen mehr)
     C3_PV_PUNCHED = null;
     return _dps.apply(this, arguments); }; }
