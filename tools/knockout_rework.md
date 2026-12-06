@@ -1,6 +1,6 @@
 # Knockout Champion – Umbau-Entwurf (06.12.)
 
-Subklasse **Knockout Champion** (`knockout`), Überklasse Brawler. Nur Entwurf, nichts eingebaut.
+Subklasse **Knockout Champion** (`knockout`), Überklasse Brawler. **Implementiert als Modul** `tools/knockout_wip/knockout_new.js` (nicht eingehaengt, nicht gebaut). Test: `tools/knockout_wip/inject.py` (private Kopie), Tests probe/analyze/t_new/t_flow/t_replay, Bericht siehe Testbericht (/tmp/kow/testbericht.md). Nutzeraenderungen eingearbeitet: Rope-a-Dope (+entferne 2 Debuffs, Upgrade Taunt 2 Zuege), Cover Up max 12, Showboat 2 Guard, Tough as Nails Heilung 3, Roaring Crowd 3 Might, Unleash Zielwahl bei 15 Fury, neue Epic-Power Muscle Memory. Einhaengen: ein Eintrag in ev2/c30.py nach Nutzer-ja.
 Der Nutzer hat den Umbau ausdrücklich angesagt, die alte Sperre „Knockout Champion nicht ändern“ gilt dafür nicht mehr.
 
 Bilder (echter Renderer `makeCard`, Stand Build 06.12.):
