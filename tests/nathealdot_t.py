@@ -1,5 +1,4 @@
-# Regression 06.12.: Nature's Healing (Wald-Affix, jede cleanseEvery-te Runde) darf Poison/Burn nicht anfassen
-# und andere Debuffs nur EINMAL halbieren (vorher: Schluessel doppelt in HERO_DEBUFF_KEYS+ENEMY_DEBUFFS -> 29 Poison wurde 7).
+# Regression 06.12.: Nature's Healing (Wald-Affix, jede cleanseEvery-te Runde) darf jeden Debuff (auch Poison/Burn) nur EINMAL halbieren (vorher: Schluessel doppelt in HERO_DEBUFF_KEYS+ENEMY_DEBUFFS -> 29 Poison wurde 7).
 # Prueft Runde 39/40/41/60 (und 5er-Takt) fuer Gegner und Held.  GAME_URL=file:///... optional.
 import asyncio, sys, json
 sys.path.insert(0,'/home/claude/dev/tests'); import r40
@@ -28,10 +27,11 @@ async def main():
       r = await pg.evaluate(JS + "(%d)" % start); await b.close()
       for s in r['out']:
         B, A = s['b'], s['a']
-        for k in ('ep','eb','hp','hb'):          # DoT: hoechstens normaler Abbau (-1..-2), nie halbiert
-          if B[k] - A[k] > 2: bad.append((s['round'], k, B[k], A[k]))
-        for k in ('ew','hw'):                     # Weak: im Reinigungs-Takt genau einmal halbiert
-          if s['cleanse'] and B[k] >= 4 and A[k] < (B[k] - 1) // 2 - 1: bad.append((s['round'], k, 'mehrfach halbiert', B[k], A[k]))
+        for k in ('ep','eb','hp','hb','ew','hw'):  # im Reinigungs-Takt hoechstens einmal halbiert (+Rundenabbau/Rundung), sonst nur normaler Abbau
+          if s['cleanse'] and B[k] >= 4:
+            if A[k] < B[k] // 2 - 2: bad.append((s['round'], k, 'mehrfach halbiert', B[k], A[k]))
+            if A[k] > B[k] // 2 + 2 and k[1] == 'w': bad.append((s['round'], k, 'nicht halbiert', B[k], A[k]))
+          elif not s['cleanse'] and B[k] - A[k] > 2: bad.append((s['round'], k, B[k], A[k]))
         print(start, s['round'], s['cleanse'], B, '->', A)
       if errs: bad.append(('errs', errs[:2]))
   print('OK' if not bad else 'FAIL %s' % bad)

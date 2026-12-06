@@ -108,10 +108,8 @@ rep("  g.querySelectorAll('.hdmg[data-bd]').forEach(el => { const l = HIST_BD[+e
     "  g.querySelectorAll('.hdmg[data-bd]').forEach(el => { const l = HIST_BD[+el.dataset.bd]; if(l) el._tipHtml = bdHTML(l); });\n  g.querySelectorAll('.hafx[data-afx]').forEach(el => { const A = AFFIXES[el.dataset.afx]; if(A) el._tipHtml = `<b>${A.name}</b>${A.desc}<div class=\"tpsub\">Biome affix</div>`; });")
 
 # 06.12.: Nature's Healing halbierte Debuffs mehrfach (poison/burn/vulnerable/rust stehen in HERO_DEBUFF_KEYS UND ENEMY_DEBUFFS
-# -> 29 Poison wurde zu 7, kleine Stapel waren sofort weg). Jetzt: jeder Schluessel nur einmal, Poison/Burn bauen normal ab.
+# -> 29 Poison wurde zu 7, kleine Stapel waren sofort weg). Jetzt: jeder Schluessel nur einmal halbiert (Set).
 rep("  if(A === 'naturesHealing' && S.round % AFX().cleanseEvery === 0){\n    const he = afxHist(A), deb = all.filter(u => [...HERO_DEBUFF_KEYS, ...ENEMY_DEBUFFS, 'vulnerable'].some(k => u.status[k]));",
-    "  if(A === 'naturesHealing' && S.round % AFX().cleanseEvery === 0){\n    const nhKeys = [...new Set([...HERO_DEBUFF_KEYS, ...ENEMY_DEBUFFS, 'vulnerable'])].filter(k => k !== 'poison' && k !== 'burn');\n    const he = afxHist(A), deb = all.filter(u => nhKeys.some(k => u.status[k]));")
+    "  if(A === 'naturesHealing' && S.round % AFX().cleanseEvery === 0){\n    const nhKeys = [...new Set([...HERO_DEBUFF_KEYS, ...ENEMY_DEBUFFS, 'vulnerable'])];\n    const he = afxHist(A), deb = all.filter(u => nhKeys.some(k => u.status[k]));")
 rep("    for(const u of all) for(const k of [...HERO_DEBUFF_KEYS, ...ENEMY_DEBUFFS, 'vulnerable']){ const v = u.status[k];",
     "    for(const u of all) for(const k of nhKeys){ const v = u.status[k];")
-rep("round, half of all debuffs on heroes and enemies are cleansed.`",
-    "round, half of all debuffs on heroes and enemies are cleansed. Poison and Burn are not affected.`")
