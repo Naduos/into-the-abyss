@@ -23,17 +23,17 @@ const lbMyName = () => (typeof myName === 'function' && myName()) || cleanName(l
 const LB_TROPHY = '<svg viewBox="0 0 20 20" width="1em" height="1em" class="lb-tro"><path d="M5 2 H15 V8 C15 11 12.5 13 10 13 C7.5 13 5 11 5 8 Z" fill="#ffd24a" stroke="#6a4208" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 4 H2.5 C2.5 8 3.8 9.5 5.6 9.8 M15 4 H17.5 C17.5 8 16.2 9.5 14.4 9.8" fill="none" stroke="#c99422" stroke-width="1.5" stroke-linecap="round"/><path d="M10 13 V16 M6.5 18 H13.5 M7.5 16 H12.5 V18 H7.5 Z" stroke="#6a4208" stroke-width="1.2" fill="#c99422" stroke-linejoin="round"/><path d="M7 4 V8" stroke="#fff3b0" stroke-width="1" stroke-linecap="round" opacity=".7"/></svg>';
 
 /* ---------- Run einsammeln und hochladen ---------- */
-/* Deck kompakt: [Karten-Key, upgraded 0/1, foil 0/1, [[Edelstein-Typ, Stufe, fleeting 0/1], ...], Runen-Typ oder ''] (max 60 je Held, keine Token) */
+/* Deck kompakt: [Karten-Key, upgraded 0/1, foil 0/1, [[Edelstein-Typ, Stufe, fleeting 0/1], ...], Runen-Typ oder ''; hoehere Runen-Stufe als 'typ__lv' (Worker-KEYRE /^[a-z0-9_]{1,40}$/ laesst '@' nicht durch), alte '@'-Form wird noch gelesen] (max 60 je Held, keine Token) */
 const LB_DECK_MAX = 60;
 const lbPackDeck = deck => sortCards(deck || []).filter(c => CARDS[c.key] && !CARDS[c.key].token).slice(0, LB_DECK_MAX)
-  .map(c => [c.key, c.upgraded ? 1 : 0, c.foil ? 1 : 0, (c.gems || []).filter(g => g && g.type).map(g => [g.type, g.tier | 0, g.fleeting ? 1 : 0]), c.rune && c.rune.type ? (typeof rfLv === 'function' && rfLv(c.rune) !== rfBaseLv(c.rune.type) ? c.rune.type + '@' + rfLv(c.rune) : c.rune.type) : '']);
+  .map(c => [c.key, c.upgraded ? 1 : 0, c.foil ? 1 : 0, (c.gems || []).filter(g => g && g.type).map(g => [g.type, g.tier | 0, g.fleeting ? 1 : 0]), c.rune && c.rune.type ? (typeof rfLv === 'function' && rfLv(c.rune) !== rfBaseLv(c.rune.type) ? c.rune.type + '__' + rfLv(c.rune) : c.rune.type) : '']);
 function lbUnpackDeck(list){   // zurueck zu Kartenobjekten; unbekannte Karten (aeltere/neuere Version) bleiben als {unknown:key}
   let n = 1000; const out = [];
   for(const e of Array.isArray(list) ? list : []){ if(!Array.isArray(e) || typeof e[0] !== 'string') continue; const key = e[0];
     if(!CARDS[key]){ out.push({unknown:key}); continue; }
     const gems = (Array.isArray(e[3]) ? e[3] : []).filter(g => Array.isArray(g) && GEM_TYPES[g[0]]).map(g => ({id:'lbg' + (n++), type:g[0], tier:Math.min(9, Math.max(1, g[1] | 0)), fleeting:!!g[2]}));
     const c = {id:'lbd' + (n++), key, upgraded:!!e[1], foil:!!e[2], gems};
-    { const [rt, rl] = String(e[4] || '').split('@'); if(rt && typeof RUNE_TYPES !== 'undefined' && RUNE_TYPES[rt]){ c.rune = {id:'lbr' + (n++), rune:true, type:rt, tier:3}; if(rl != null && +rl >= 0 && +rl <= 4) c.rune.lv = +rl; } }
+    { const [rt, rl] = String(e[4] || '').split(/__(?=\d$)|@/); if(rt && typeof RUNE_TYPES !== 'undefined' && RUNE_TYPES[rt]){ c.rune = {id:'lbr' + (n++), rune:true, type:rt, tier:3}; if(rl != null && +rl >= 0 && +rl <= 4) c.rune.lv = +rl; } }
     out.push(c); }
   return out;
 }
