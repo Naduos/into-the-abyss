@@ -228,8 +228,16 @@ function sgStarBonus(h){                                                 // Star
   let best = 0; for(const i of living()) if(i.spec === 'popidol') best = Math.max(best, Math.floor(sgS(i).cheer / sgStarPer(i)));
   return best * (h.status && h.status.sgStarMade ? 2 : 1);                // Star Maker: Bonus verdoppelt
 }
+/* Licht-Haltezeit: Der Kegel (Klasse sg-spot) wird erst gezeigt/entfernt, wenn der Strahl/Blitz den Helden erreicht (sgSpotFx),
+   sonst leuchtet das Licht schon am Ziel, bevor der Strahl losgeht. Sicherheitsnetz: nach 1,2 s wird immer freigegeben. */
+const SG_SPOT_HOLD = new Set(); let sgSpotHoldT = 0;
+function sgSpotHoldOn(){ if(PREVIEW || (typeof FASTFWD !== 'undefined' && FASTFWD)) return; for(const x of heroList()) SG_SPOT_HOLD.add(x.id);
+  clearTimeout(sgSpotHoldT); sgSpotHoldT = setTimeout(sgSpotHoldOff, 1200); }
+function sgSpotHoldOff(){ clearTimeout(sgSpotHoldT); if(!SG_SPOT_HOLD.size) return; SG_SPOT_HOLD.clear(); try { sgSpotSync(); } catch(e){} }
 function sgSpotSet(hero, by){
   if(!hero || hero.dead) return;
+  sgSpotHoldOn();
+  delete hero.status.sgSpotT;                                            // Haupt-Spotlight und Timed Spotlight nie doppelt: Timed verfaellt (Restrunden gehen verloren)
   const max = by && by.status && by.status.sgPrism ? 2 : 1;
   let L = (S.sgSpot || []).filter(id => id !== hero.id && S.heroes[id] && !S.heroes[id].dead);
   L.push(hero.id); while(L.length > max) L.shift();
@@ -237,7 +245,7 @@ function sgSpotSet(hero, by){
   for(const x of heroList()){ if(L.includes(x.id)) x.status.sgSpotlight = 1; else delete x.status.sgSpotlight; if(!PREVIEW) updateUnit(x); }
   sgSnd('sgspot'); sgFx(() => sgSpotFx(hero));
 }
-function sgSpotSync(){ if(PREVIEW) return; for(const x of heroList()){ const on = sgInSpot(x); if(x.el) x.el.classList.toggle('sg-spot', on); } }
+function sgSpotSync(){ if(PREVIEW) return; for(const x of heroList()){ if(SG_SPOT_HOLD.has(x.id)) continue; const on = sgInSpot(x); if(x.el) x.el.classList.toggle('sg-spot', on); } }
 function sgEncCost(h, c){
   const s = stats(c), n = (s.ax && s.ax.sgEncore) || 0; if(!n) return 0;
   return Math.max(1, n - (h.status.sgSuperstar ? 1 : 0));               // mindestens 1 (Viral Hit macht sie gratis)

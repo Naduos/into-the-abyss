@@ -36,7 +36,7 @@
 .unit.player.sg-spot.dead .sprite::before,.unit.player.sg-spot.dead .sprite::after{display:none}
 @keyframes sgSpotOn{0%{opacity:0;transform:scaleX(.3)}100%{opacity:1;transform:none}}
 @keyframes sgSpotFlick{0%,100%{opacity:1}50%{opacity:.82}}
-.sg-spot-flash{display:block;width:120px;height:220px;margin:-220px 0 0 -60px;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,240,250,.55));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 100%}
+.sg-spot-flash{display:block;width:120px;height:220px;margin:0;background:linear-gradient(180deg,rgba(255,255,255,0),rgba(255,240,250,.55));clip-path:polygon(40% 0,60% 0,100% 100%,0 100%);transform-origin:50% 100%}
 /* Effekt-Wörter */
 .sg-boo-word,.sg-hype-word,.sg-diss-word,.sg-rap-word,.sg-big-word{display:block;font:900 15px 'Inter',sans-serif;letter-spacing:.5px;white-space:nowrap;transform:translate(-50%,-50%)}
 .sg-boo-word{color:#ff5a3a;-webkit-text-stroke:3px #2a0400;paint-order:stroke fill;font-size:14px}

@@ -37,8 +37,8 @@ GEM_FLEX.blk.fields.push('piB');
 
 /* ---------- Timed Spotlight ---------- */
 function sgSpotTAdd(u, n){
-  if(!u || !u.hero || u.dead || isIdol(u) || !(n > 0)) return false;
-  applyStatus(u, 'sgSpotT', n); sgSnd('sgspot'); sgFx(() => sgSpotFx(u)); if(!PREVIEW){ updateUnit(u); sgSpotSync(); }
+  if(!u || !u.hero || u.dead || isIdol(u) || !(n > 0) || (S.sgSpot || []).includes(u.id) || (u.status.sgStarMade || 0) > 0) return false;   // Haupt-Spotlight-Held bekommt kein Timed Spotlight
+  sgSpotHoldOn(); applyStatus(u, 'sgSpotT', n); sgSnd('sgspot'); sgFx(() => sgSpotFx(u)); if(!PREVIEW){ updateUnit(u); sgSpotSync(); }
   return true;
 }
 function sgSpotTEnd(u){                                                  // Rest-Runden entfernen, Afterglow ausloesen; gibt die entfernten Runden zurueck
@@ -50,6 +50,7 @@ function sgSpotTEnd(u){                                                  // Rest
 }
 function sgSpotTTick(){                                                  // Rundenbeginn: Restrunden -1, Ende, Residency haelt sie
   const resid = living().some(i => isIdol(i) && i.status.sgResid && sgS(i).cheer >= sgResidNeed(i));
+  for(const u of living()) if(sgMainSpot(u) && u.status.sgSpotT){ delete u.status.sgSpotT; if(!PREVIEW) updateUnit(u); }   // alte Staende: nie beides
   for(const u of living()){
     if(!((u.status.sgSpotT || 0) > 0) || resid) continue;
     u.status.sgSpotT--;
@@ -125,10 +126,12 @@ window.sgResidNeed = sgResidNeed; window.sgCrowdCost = sgCrowdCost;
       if(k === 'sgguestspot' || k === 'sgstarmaker') out = out.replace('>Any hero<', '>Any ally<');
     } } catch(e){}
     return out; }; }
+const sgMainSpot = u => !!u && (S.sgSpot || []).includes(u.id);
 const sgAnyTimed = () => living().some(u => (u.status.sgSpotT || 0) > 0);
 const noIdolTgt = (h, t) => (!t || isIdol(t)) ? 'The Pop Idol cannot have a timed Spotlight' : '';
+const noSpotTgt = (h, t) => { const w = noIdolTgt(h, t); return w || (sgMainSpot(t) ? 'The hero already has the Spotlight' : ''); };
 const hasAlly = h => living().some(u => !isIdol(u));
-C3H.pigs = {need:(h, s) => hasAlly(h) ? '' : 'No ally for the Spotlight', badTarget:(h, t) => noIdolTgt(h, t || h),
+C3H.pigs = {need:(h, s) => living().some(u => !isIdol(u) && !sgMainSpot(u)) ? '' : 'No ally for the Spotlight', badTarget:(h, t) => noSpotTgt(h, t || h),
   post:async (h, c, s, d, K) => { const r = K.c3r; if(!r || !r.hero || r.dead || isIdol(r)) return; sgSpotTAdd(r, s.ax.piR); if(isIdol(h)) sgIdolCheer(h, s.ax.piC); }};
 C3H.pifw = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h; if(sgInSpot(r)) gainBlock(r, s.ax.piFw, true); }};
 C3H.pies = {need:(h, s) => isIdol(h) && sgS(h).cheer < s.ax.piCh ? `Needs ${s.ax.piCh} Cheer` : '', pre0:(h, c, s) => { if(isIdol(h)) sgIdolCheer(h, -s.ax.piCh, true); },
@@ -146,13 +149,13 @@ C3H.pimg = {post:async (h, c, s) => { const p = Math.max(s.ax.piP, S.piShare && 
   if(!isIdol(h)){ h.status.sgShare = p; if(!PREVIEW) updateUnit(h); } sgSnd('sgspot'); sgFx(() => sgSpotAll().forEach(u => sgSpotFx(u))); }};
 C3H.pifav = {post:async (h, c, s) => { buffApply(h, 'sgFanFav', s.ax.piN); }};
 C3H.piag = {post:async (h, c, s) => { buffApply(h, 'sgAfterglow', s.ax.piN); }};
-C3H.pist = {post:async (h, c, s) => { for(const u of living()) if(!isIdol(u)) sgSpotTAdd(u, s.ax.piR); }};
+C3H.pist = {post:async (h, c, s) => { for(const u of living()) if(!isIdol(u) && !sgMainSpot(u)) sgSpotTAdd(u, s.ax.piR); }};
 C3H.piss = {need:() => sgAnyTimed() ? '' : 'No timed Spotlight',
   post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h; let n = 0; for(const u of living()) n += sgSpotTEnd(u);
     if(n > 0) gainBlock(r, n * s.ax.piB, true); }};
 C3H.pires = {post:async (h, c, s) => { buffApply(h, 'sgResid', s.ax.piT); }};
 C3H.pism = {badTarget:(h, t) => noIdolTgt(h, t || h),
-  post:async (h, c, s, d, K) => { const r = K.c3r; if(!r || !r.hero || r.dead || isIdol(r)) return; applyStatus(r, 'sgStarMade', 1); r.status.sgStarMade = 1; sgSnd('sgspot'); sgFx(() => sgSpotFx(r)); if(!PREVIEW){ updateUnit(r); sgSpotSync(); } }};
+  post:async (h, c, s, d, K) => { const r = K.c3r; if(!r || !r.hero || r.dead || isIdol(r)) return; sgSpotHoldOn(); delete r.status.sgSpotT; applyStatus(r, 'sgStarMade', 1); r.status.sgStarMade = 1; sgSnd('sgspot'); sgFx(() => sgSpotFx(r)); if(!PREVIEW){ updateUnit(r); sgSpotSync(); } }};
 C3H.picw = {post:async (h, c, s) => { buffApply(h, 'sgCrowd', s.ax.piC); }};
 
 /* Ziel pruefen (auf allen Clients gleich): Idol als Ziel von Guest Spot / Star Maker, Big Reveal ohne Timed Spotlight */
