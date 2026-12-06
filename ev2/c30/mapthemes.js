@@ -142,11 +142,33 @@ const MT_DECO = {
     ${mtVine(1)}${mtVine(-1)}
     ${[[200, 560, 0], [1080, 240, 3], [140, 300, 6], [1150, 560, 2]].map(([x, y, d]) => `<circle class="mt-fly" cx="${x}" cy="${y}" r="3" fill="#e8ff9a" style="animation-delay:-${d}s"/>`).join('')}`,
   night: () => `<defs><pattern id="mtNiW" width="120" height="64" patternUnits="userSpaceOnUse"><path d="M0 .5H120M0 32.5H120M.5 0V32M60.5 32V64" stroke="#c8b4ff" stroke-opacity="0.07" stroke-width="1.4" fill="none"/></pattern>
-    <radialGradient id="mtNiM" cx="1035" cy="150" r="520" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c8d4ff" stop-opacity=".32"/><stop offset=".45" stop-color="#8a8ae0" stop-opacity=".1"/><stop offset="1" stop-color="#8a8ae0" stop-opacity="0"/></radialGradient>
-    <linearGradient id="mtNiR" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d8e0ff" stop-opacity=".16"/><stop offset="1" stop-color="#d8e0ff" stop-opacity="0"/></linearGradient></defs>
+    <radialGradient id="mtNiM" cx="1080" cy="262" r="380" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c8d4ff" stop-opacity=".22"/><stop offset=".4" stop-color="#8a8ae0" stop-opacity=".07"/><stop offset="1" stop-color="#8a8ae0" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mtNiR" gradientUnits="userSpaceOnUse" x1="1090" y1="270" x2="720" y2="720"><stop offset="0" stop-color="#d8e0ff" stop-opacity=".04"/><stop offset=".2" stop-color="#d8e0ff" stop-opacity=".18"/><stop offset=".65" stop-color="#d8e0ff" stop-opacity=".07"/><stop offset="1" stop-color="#d8e0ff" stop-opacity=".1"/></linearGradient>
+    <linearGradient id="mtNiSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a1e4a"/><stop offset="1" stop-color="#3a3a78"/></linearGradient>
+    <radialGradient id="mtNiMg" cx="1103" cy="256" r="34" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#e8ecff" stop-opacity=".55"/><stop offset="1" stop-color="#e8ecff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="mtNiSt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#6a6488"/><stop offset="1" stop-color="#3e3858"/></linearGradient>
+    <radialGradient id="mtNiF" cx="700" cy="712" r="230" gradientUnits="userSpaceOnUse" gradientTransform="translate(700 712) scale(1 .12) translate(-700 -712)"><stop offset="0" stop-color="#d8e0ff" stop-opacity=".22"/><stop offset="1" stop-color="#d8e0ff" stop-opacity="0"/></radialGradient>
+    <clipPath id="mtNiWin"><path d="M1038 334V244C1038 216 1056 198 1080 190C1104 198 1122 216 1122 244V334Z"/></clipPath>
+    <clipPath id="mtNiBeam"><path d="M1040 262L1122 236V334L880 720H560Z"/></clipPath></defs>
     <rect width="1280" height="720" fill="url(#mtNiW)"/><rect class="mt-moonglow" width="1280" height="720" fill="url(#mtNiM)"/>
-    <path class="mt-moonglow" d="M990 150L1080 150L760 720L470 720Z" fill="url(#mtNiR)"/>
-    <g transform="translate(1035 150)"><circle r="44" fill="#e8ecff" opacity=".85"/><circle cx="16" cy="-10" r="40" fill="#141026"/><circle r="44" fill="none" stroke="#e8ecff" stroke-opacity="0.25" stroke-width="10"/></g>
+    <ellipse class="mt-moonglow" cx="700" cy="712" rx="230" ry="28" fill="url(#mtNiF)"/>
+    <path d="M1022 340V244C1022 206 1048 182 1080 172C1112 182 1138 206 1138 244V340Z" fill="url(#mtNiSt)" stroke="${MT_O}" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M1022 244H1038M1122 244H1138M1027 212L1041 222M1133 212L1119 222M1050 184L1058 198M1110 184L1102 198M1080 172V190M1022 290H1038M1122 290H1138" stroke="${MT_O}" stroke-opacity=".55" stroke-width="1.6"/>
+    <path d="M1027 330V246C1027 214 1046 192 1070 181" stroke="#fff" stroke-opacity=".14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+    <g clip-path="url(#mtNiWin)"><rect x="1030" y="186" width="100" height="150" fill="url(#mtNiSky)"/>
+      ${[[1050, 212], [1066, 300], [1114, 316], [1048, 262], [1092, 206], [1060, 240]].map(([x, y], i) => `<circle cx="${x}" cy="${y}" r="${i % 2 ? .9 : 1.3}" fill="#e8ecff" opacity=".8"/>`).join('')}
+      <circle class="mt-moonglow" cx="1103" cy="256" r="34" fill="url(#mtNiMg)"/>
+      <circle cx="1103" cy="256" r="12" fill="#eef0ff"/><circle cx="1110" cy="251" r="11" fill="#262a5e"/>
+      <path d="M1084 278C1094 274 1108 276 1124 272M1036 296C1048 292 1062 295 1074 291" stroke="#a8acd8" stroke-opacity=".35" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M1038 334V244C1038 216 1056 198 1080 190C1104 198 1122 216 1122 244V334Z" fill="none" stroke="#141026" stroke-width="7"/></g>
+    <g fill="none" stroke-linejoin="round" stroke-linecap="round">
+      <g stroke="${MT_O}" stroke-width="6"><path d="M1080 233V334M1038 268C1040 252 1050 242 1059 240C1068 242 1078 252 1080 268M1080 268C1082 252 1092 242 1101 240C1110 242 1120 252 1122 268M1038 302H1122"/><circle cx="1080" cy="219" r="12"/></g>
+      <g stroke="#5a5478" stroke-width="3"><path d="M1080 233V334M1038 268C1040 252 1050 242 1059 240C1068 242 1078 252 1080 268M1080 268C1082 252 1092 242 1101 240C1110 242 1120 252 1122 268M1038 302H1122"/><circle cx="1080" cy="219" r="12"/></g>
+      <path d="M1080 211A4 4 0 0 1 1080 227A4 4 0 0 1 1080 211ZM1072 219A4 4 0 0 1 1088 219A4 4 0 0 1 1072 219Z" stroke="#5a5478" stroke-width="2"/></g>
+    <path d="M1012 340H1148V352H1012Z" fill="#5a5478" stroke="${MT_O}" stroke-width="2.4" stroke-linejoin="round"/><path d="M1018 352H1142V357H1018Z" fill="#2a2440" stroke="${MT_O}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M1016 343.5H1060" stroke="#fff" stroke-opacity=".16" stroke-width="1.4"/><path d="M1040 340L1028 352M1122 340L1110 352" stroke="#d8e0ff" stroke-opacity=".18" stroke-width="2"/>
+    <path class="mt-moonglow" d="M1040 262L1122 236V334L880 720H560Z" fill="url(#mtNiR)"/>
+    <g clip-path="url(#mtNiBeam)" fill="#e8ecff">${[[960, 420, 1.6, 0], [1010, 360, 1.2, 2.5], [840, 560, 1.8, 5], [760, 640, 1.3, 1.2], [900, 500, 1.1, 3.8], [700, 690, 1.5, 6.3], [1050, 330, 1, 4.4]].map(([x, y, r, d]) => `<circle class="mt-dust" cx="${x}" cy="${y}" r="${r}" style="animation-delay:-${d}s"/>`).join('')}</g>
     <path d="M40 706V250C40 160 300 92 640 66C980 92 1240 160 1240 250V706" fill="none" stroke="#c8b4ff" stroke-opacity="0.2" stroke-width="2"/>
     <path d="M52 706V256C52 172 306 106 640 80C974 106 1228 172 1228 256V706" fill="none" stroke="#c8b4ff" stroke-opacity="0.1" stroke-width="1.4"/>
     ${[[96, 612, 46], [128, 628, 30], [160, 618, 38]].map(([x, y, h], i) => `<g><rect x="${x - 7}" y="${y}" width="14" height="${h}" rx="2" fill="#e8e0d0" stroke="${MT_O}" stroke-width="2"/><path d="M${x - 7} ${y + 5}C${x - 4} ${y + 9} ${x - 3} ${y + 3} ${x + 1} ${y + 8}" stroke="#fff" stroke-opacity="0.34" stroke-width="1.6" fill="none"/>
@@ -199,13 +221,15 @@ ${M} .mt-stamp b,${M} .mt-stamp i{display:block;white-space:nowrap}
 @keyframes mtFly{0%,100%{opacity:0;transform:translate(0,0)}40%{opacity:.55}60%{opacity:.45;transform:translate(14px,-18px)}}
 .mt-moonglow{animation:mtMoon 10s ease-in-out infinite}
 @keyframes mtMoon{0%,100%{opacity:.75}50%{opacity:1}}
+.mt-dust{animation:mtDust 9s ease-in-out infinite;opacity:0}
+@keyframes mtDust{0%,100%{opacity:0;transform:translate(0,0)}30%{opacity:.45}70%{opacity:.35;transform:translate(-22px,26px)}}
 .mt-flick{animation:mtFlick 2.6s ease-in-out infinite}
 @keyframes mtFlick{0%,100%{transform:scale(1,1)}30%{transform:scale(.94,1.06)}60%{transform:scale(1.04,.95)}}
 .mt-rune{stroke-opacity:.22;animation:mtRune 9s ease-in-out infinite}
 @keyframes mtRune{0%,70%,100%{stroke-opacity:.22}82%{stroke-opacity:.75}}
 .mt-glint{animation:mtGlint 11s linear infinite}
 @keyframes mtGlint{0%{transform:translateY(0)}70%,100%{transform:translateY(1040px)}}
-@media (prefers-reduced-motion:reduce){.mt-sway,.mt-fly,.mt-moonglow,.mt-flick,.mt-rune,.mt-glint{animation:none}}
+@media (prefers-reduced-motion:reduce){.mt-sway,.mt-fly,.mt-moonglow,.mt-dust,.mt-flick,.mt-rune,.mt-glint{animation:none}}
 
 /* Wald: dunkles Kraeuterbuch-Pergament, Ranken, Herbarium-Etikett */
 ${M}.mt-forest{background:${noise(.85, .78, .5, .09)},radial-gradient(ellipse at 50% 42%,rgba(46,62,30,.97),rgba(16,24,12,.99) 75%),#121a0e}
