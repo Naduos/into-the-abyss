@@ -123,7 +123,7 @@ const RUNE_FX = {
     fits(D){
       if(D.power) return 'Not on Power cards';
       if(!D.dmg) return 'No damage on this card';
-      if(D.hitFx || D.s.pull) return 'Shelter would remove effects';
+      if(D.s.pull || (D.hitFx && !(D.x.rfSing || D.x.rfMomEn || D.x.rfBreach))) return 'Shelter would remove effects';   // Bonus-/Treffer-Effekte mit Block-Entsprechung (Singularity, Shatter Line, Breach) bleiben erlaubt
       return '';
     },
     apply(s, c, D){                                                                 // Zielform bleibt: Area -> ALL heroes, Splash -> Held + Nachbarn (50 %), Pierce -> Held + dahinter (50 %), Random -> je Treffer ein zufaelliger Held

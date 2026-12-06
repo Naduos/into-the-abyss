@@ -12,13 +12,13 @@ const RFL = {
   rfMirror:(s) => `If the hero is an ally, you gain ${s.block} Block too.`,
   rfAnchor:(s, x, b, V) => `Every hero with Portal gains ${V('rfAnchor')} Block.`,
   rfPhase:(s, x, b, V) => `At the start of your next turn, the hero gains ${V('rfPhase')} Block.`,
-  rfBreach:(s, x, b, V) => `Every hero with Portal deals ${V('rfBreach')} damage to the target and loses 1 Portal.`,
+  rfBreach:(s, x, b, V) => s.rfShelter ? `Every hero with Portal gives the hero ${V('rfBreach')} Block and loses 1 Portal.` : `Every hero with Portal deals ${V('rfBreach')} damage to the target and loses 1 Portal.`,
   rfHorizon:() => 'Until your next turn, heroes with Portal ignore the first attack.',
   rfCleanse:() => 'Cleanse 1 debuff from ALL heroes.',
   rfAllDraw:(s, x, b, V) => `ALL heroes gain ${x.rfAllEnergy} Energy and draw ${V('rfAllDraw')} cards.`,
-  rfInscribed:(s, x, b, V) => `+${V('rfInscribed')} damage for every other card with a Rune in your hand.`,
-  rfHeart:(s, x, b, V) => s.rfShelter ? `+${V('rfHeart')} Block${s.rfShN > 1 ? ' per instance' : ''} for every different Rune socketed in your deck.` : `+${V('rfHeart')} damage per hit for every different Rune socketed in your deck.`,
-  rfMomEn:() => 'Gain 1 Momentum for every enemy hit.',
+  rfInscribed:(s, x, b, V) => s.rfShelter ? `+${V('rfInscribed')} Block${s.rfShN > 1 || s.rfRnd > 1 ? ' per instance' : ''} for every other card with a Rune in your hand.` : `+${V('rfInscribed')} damage for every other card with a Rune in your hand.`,
+  rfHeart:(s, x, b, V) => s.rfShelter ? `+${V('rfHeart')} Block${s.rfShN > 1 || s.rfRnd > 1 ? ' per instance' : ''} for every different Rune socketed in your deck.` : `+${V('rfHeart')} damage per hit for every different Rune socketed in your deck.`,
+  rfMomEn:(s) => s.rfShelter ? 'Gain 1 Momentum for every hero that gains Block.' : 'Gain 1 Momentum for every enemy hit.',
   rfVector:() => 'Gain 1 Momentum for every card type you played this turn.',
   rfPush:() => 'Push.',
   rfWorm:() => 'Give a card in your hand to another hero. It costs 0 and has Vanish.',
@@ -31,7 +31,7 @@ const RFL = {
   rfRuneHit:(s, x) => cnd(cndOn('rfRune'), `If this card has a Rune: hits ${(s.hits || 1) + (CND_CTX && CND_CTX.c && CND_CTX.c.rune ? 0 : x.rfRuneHit)} times.`),
   rfPSdraw:(s, x, b, V) => cnd(cndOn('rfMom', 3), `If you have 3 or more Momentum: draw ${V('rfPSdraw')} ${pl(x.rfPSdraw, 'card')}.`),
   rfShard:(s, x, b, V) => cnd(cndOn('rfMom', 3), `Spend 3 Momentum: ALL heroes gain ${V('rfShard')} Block.`),
-  rfSing:(s, x, b, V) => cnd(cndOn('rfMom', 1), `Spend all Momentum: +${V('rfSing')} damage per Momentum.`),
+  rfSing:(s, x, b, V) => cnd(cndOn('rfMom', 1), s.rfShelter ? (s.rfTgt === 'all' ? `Spend all Momentum: ALL heroes gain ${V('rfSing')} Block per Momentum.` : `Spend all Momentum: +${V('rfSing')} Block per Momentum.`) : `Spend all Momentum: +${V('rfSing')} damage per Momentum.`),
   rfKT:(s, x, b, V) => cnd(cndOn('rfMom', x.rfKTneed), `Spend ${V('rfKTneed')} Momentum: the hero gains ${x.rfKT} Energy.`),
   rfHarm:(s, x) => cnd(cndOn('rfMom', 4), `Spend all Momentum: ALL heroes gain ${x.rfHarm} Strength per 4 Momentum.`),
 };
@@ -163,7 +163,8 @@ const RFH = {
     if(x.rfAnchor) living().forEach(u => { if(portalOf(u) > 0) gainBlock(u, x.rfAnchor, true); });
     if(x.rfMirror && rec !== h && s.block) gainBlock(h, s.block, true);
     if(x.rfPhase && s.block + (s.heal || 0) >= 0){ (S.pendingFx = S.pendingFx || []).push({kind:'c3raphase', round:S.round + 1, h:rec.id, n:x.rfPhase}); }
-    if(x.rfBreach){ const t = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : null;
+    if(x.rfBreach && s.rfShelter){ for(const u of living()){ if(u === h || portalOf(u) <= 0 || rec.dead) continue; gainBlock(rec, x.rfBreach, true); rfLose(u); rfFx(u, 4); } }   // Shelter: jeder Portal-Held gibt dem Ziel Block statt Schaden
+    else if(x.rfBreach){ const t = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : null;
       for(const u of living()){ if(u === h || portalOf(u) <= 0 || !t || t.dead) continue; dealDamage(t, x.rfBreach); rfLose(u); rfFx(u, 4); if(t.hp <= 0) killEnemy(t); else if(!PREVIEW) updateUnit(t); } }
     if(x.rfHorizon) living().forEach(u => { if(portalOf(u) > 0) applyStatus(u, 'raHorizon', 1); });
     if(x.rfCleanse) living().forEach(rfCleanse1);
@@ -173,7 +174,7 @@ const RFH = {
     if(x.rfBeacon) applyStatus(h, 'raBeacon', 1);
     if(x.rfDraw && c.rune) drawCards(h, x.rfDraw);
     if(x.rfPSdraw && K.rfM0 >= 3) drawCards(h, x.rfPSdraw);
-    if(x.rfMomEn) gainMomentum(h, x.rfMomEn * (K.c3hits || []).length);
+    if(x.rfMomEn) gainMomentum(h, x.rfMomEn * (s.rfShelter ? living().length : (K.c3hits || []).length));      // Shelter: je Held, der Block erhaelt
     if(x.rfVector) gainMomentum(h, new Set([...T.types, d.type]).size);
     if(!PREVIEW) updateUnit(h);
   },
