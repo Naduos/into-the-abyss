@@ -69,8 +69,8 @@ c3Add({
   ac2_swallow:{name:'Swallow the Words', rarity:'epic', cost:2, type:'attack', dmg:7, ax:{whSwallow:1}, up:{dmg:2}, upText:'+2 damage per card', c3kw:['Whisper'],
     c3txt:() => ['Then discard them.']},
   ac2_choir:{name:'The Choir Assembles', rarity:'legendary', cost:1, type:'buff', buff:{key:'acChoir', n:1}, buffText:'Whispers cost no Sanity.', up:{cost:-1}, upText:'Costs 0', c3kw:['Whisper']},
-  ac2_fhtagn:{name:'Fhtagn', rarity:'legendary', cost:4, type:'attack', aoe:true, dmg:10, corrupt:3, ax:{whGrow:10}, tiers:[[100, {}, 'Whispers twice']], up:{dmg:3, ax:{whGrow:2}}, upText:'+3 damage, Whisper +2 damage', c3kw:['Whisper', 'Corruption'],
-    c3txt:(s, x, b) => [`Whisper: this card gains +${AC_V(x, b, 'whGrow')} damage.`]},
+  ac2_fhtagn:{name:'Fhtagn', rarity:'legendary', cost:4, type:'attack', aoe:true, dmg:10, corrupt:3, ax:{whGrow:5, whAtk:1, whCap:100}, tiers:[[100, {}, 'Whispers twice']], up:{dmg:3, ax:{whGrow:1}}, upText:'+3 damage, Whisper +1 damage', c3kw:['Whisper', 'Corruption'],
+    c3txt:(s, x, b) => [`Whisper: deal half this card's damage to all enemies, then this card gains +${AC_V(x, b, 'whGrow')} damage (max +${x.whCap || 100}).`]},
   ac2_litany:{name:'Eternal Litany', rarity:'legendary', cost:1, type:'skill', exhaust:true, selfOnly:true, ax:{c3:'acLitany', whLit:1}, up:{ax:{whPick:1}}, upText:'Choose the card', c3kw:['Whisper', 'Eternal Litany'],
     c3txt:(s, x) => [x.whPick ? 'Choose a card in your hand that gains Whisper: play this card.' : 'One random card in your hand gains Whisper: play this card.']},
 }, 'eldritch', 'acolyte');
@@ -78,7 +78,7 @@ FOIL_FIELDS.ax.push('whDmg', 'whLow', 'whAll', 'whGrow', 'whPer');
 
 /* ---------- Grundlagen ---------- */
 const AC_WH_KEYS = ['whDmg', 'whLow', 'whAll', 'whGrow', 'whCD'];
-function acHasWh(c){ try { if(!c) return false; if(c.whLit) return true; const x = CARDS[c.key] && CARDS[c.key].ax; return !!(x && AC_WH_KEYS.some(k => x[k])); } catch(e){ return false; } }
+function acHasWh(c){ try { if(!c || c.acHalf) return false; if(c.whLit) return true; const x = CARDS[c.key] && CARDS[c.key].ax; return !!(x && AC_WH_KEYS.some(k => x[k])); } catch(e){ return false; } }
 const acWhList = h => (h && h.hand ? h.hand.filter(acHasWh) : []);
 const acWhCount = (h, except) => acWhList(h).filter(x => x !== except).length;
 const acMouths = h => (h && h.status && h.status.acMouths) || 0;
@@ -95,6 +95,7 @@ const acFx = () => !PREVIEW && !FASTFWD;
       if(!c || !c.key || String(c.key).startsWith('__acwh')) return s;
       const x = s.ax;
       if(c.whGrow && s.dmg > 0) s.dmg += c.whGrow;
+      if(c.acHalf && s.dmg > 0) s.dmg = Math.max(1, Math.ceil(s.dmg / 2));      // Fhtagn-Whisper: halber Angriff
       if(c.whCD) s.cost = Math.max(0, s.cost - c.whCD);
       if(x && (x.whPer || x.whHits || x.whSwallow) && inCombat()){
         const o = c3Owner(c), n = o ? acWhCount(o, c) : 0;
@@ -179,6 +180,13 @@ async function acPlayFree(h, c, opts){                                    // Kar
   if(!PREVIEW) await sleep(180);
   return true;
 }
+async function acWhAtk(h, c){                                            // Fhtagn: halber Angriff auf alle Gegner, Karte bleibt in der Hand (Kopie wird gespielt)
+  const copy = {...newCard(c.key), tmp:true, sgEcho:true, acHalf:true, whFree:true, whNoCorr:true, whGrow:c.whGrow || 0, upgraded:!!c.upgraded, foil:isFoil(c), bonusDmg:c.bonusDmg || 0,
+    gems:(c.gems || []).filter(g => g && !g.rune && AC_WH_GEMS.has(g.type)).map(g => ({...g}))};
+  h.hand.push(copy); const nr = h.c3noRec; h.c3noRec = true; S.c3depth = (S.c3depth || 0) + 1;
+  try { await playCard(h, h.hand.indexOf(copy), null); } finally { S.c3depth--; h.c3noRec = nr; h.hand = h.hand.filter(y => y !== copy); h.discard = (h.discard || []).filter(y => y !== copy); h.vanished = (h.vanished || []).filter(y => y !== copy); }
+  if(acFx()) await sleep(180);
+}
 async function acWhEffect(h, c){                                          // der eigene Effekt einer Whisper-Karte (ein Mal)
   const d = CARDS[c.key], x = d.ax || {}, sx = c.upgraded && d.up && d.up.ax || {};
   const prev = S.actor; S.actor = h;
@@ -204,7 +212,8 @@ async function acWhEffect(h, c){                                          // der
       if(w.sanity > 0){ h.sanity = Math.min(SANITY_MAX, sanityOf(h) + w.sanity); if(acFx()) floatText(h, `+${w.sanity} Sanity`, 'heal-f'); }
       if(w.corrupt) addCorruption(h, w.corrupt);
     }
-    if(x.whGrow){ const g = x.whGrow + (c.upgraded ? (sx.whGrow || 0) : 0), up = acWhGrowVal(c); c.whGrow = (c.whGrow || 0) + up; }
+    if(x.whAtk && alive().length && !h.dead) await acWhAtk(h, c);
+    if(x.whGrow){ const up = acWhGrowVal(c); c.whGrow = Math.min(x.whCap || 1e9, (c.whGrow || 0) + up); }
     if(x.whCD) c.whCD = (c.whCD || 0) + 1;
   } finally { S.actor = prev; }
   if(acFx()){ try { renderHand(); } catch(e){} }
