@@ -37,6 +37,7 @@ _files += ['popidol_sup_art.js', 'popidol_sup.js']   # 07.12.: Pop Idol Support-
 _files += ['wolfcards.js']   # 07.12.: Druid Wolf-Angriffe (Snapping Jaws, Wild Leap, Howling Rush, Bloodmoon Fangs)
 _files += ['spiritcards.js']   # 07.12.: Druid Spirit-Karten (Bear/Deer/Raven/Spider, 15 Karten) + Crippling Bite (Thorn Whip), Front-Hero-Ziel, White Hart
 _files += ['primal_art.js', 'primal.js']   # 06.12.: Primal Calling + 5 Primal Cards (Druid), Auswahl-Dialog, Fading
+_files += ['roles.js']   # 07.12.: Rollen-Tags Rift/Druide
 _files += ['floatfx2.js']   # 06.12.: Schwebetexte Teil 2: 139 Muster -> Animation statt Text (Mapping FX2_MAP), muss die aeusserste floatText-Huelle bleiben
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
