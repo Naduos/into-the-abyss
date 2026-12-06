@@ -565,7 +565,7 @@ R("""return 'Knockout Punch only'""", """return 'Counter Punch only'""")
 R("""const o = living().filter(u => u !== h && u.spec !== 'popidol').sort((a, b) => b.maxHp - a.maxHp)[0]; if(o) sgSpotSet(o, h);""",
 """const o = formationLiving().filter(u => u !== h && !u.ally && u.spec !== 'popidol')[0]; if(o) sgSpotSet(o, h);""")
 R("""The <span class="sgk">Spotlight</span> starts on the ally with the most HP.""", """The <span class="sgk">Spotlight</span> starts on the frontmost ally.""")
-R("""Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP.""", """Lies on one ally of the Pop Idol – at the start of the fight on the frontmost ally.""")
+R("""Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP.""", """Lies on an ally of the Pop Idol (2 with Prismatic Stage) – at the start of the fight on the frontmost ally.""")
 # Koop: Desync-Bericht (Gast schickt die letzten Zustände an den Host, Host speichert sie zum Kopieren)
 R("""      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh);""", """      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh); try { c3DsReport(d.hq, d.hh); } catch(e){}""")
 R("""  listen('hello', msg => {                                         // bis zu drei Gäste""", """  listen('dsrep', msg => { try { c3DsGot(msg.data, msg.peer); } catch(e){} });

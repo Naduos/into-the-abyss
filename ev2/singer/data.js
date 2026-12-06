@@ -12,7 +12,7 @@ SPECS.singer = [
     starter:['sgmiccheck','sgmiccheck','sgmiccheck','sgduck','sgduck','sgduck','sghook','sghook','sgpunchline','sgopeningbars']},
   {id:'popidol', name:'Pop Idol', color:'#ff9ae0', icon:'sgStarIcon', tag:'Star Power',
     desc:'The star of the show: her Cheer grows over the fight and makes her hit harder. Hoard it – or spend it to play her songs again (Encore). She can also put an ally in the Spotlight.',
-    passiveName:'Star Power', passive:'<span class="krp"><span class="sgk">+1 Cheer</span> per card she plays (max 3 per turn, 20 in total).</span><span class="krp">Every <span class="sgk">4 Cheer</span>: her attacks deal +1 damage per hit – the Spotlight hero too.</span><span class="krp">Every unblocked hit she takes: <span class="sgk">−4 Cheer</span>.</span><span class="krp">The <span class="sgk">Spotlight</span> starts on the ally with the most HP. Whenever an enemy hits the Spotlight hero: <span class="sgk">+1 Cheer</span>.</span>',
+    passiveName:'Star Power', passive:'<span class="krp"><span class="sgk">+1 Cheer</span> per card she plays (max 3 per turn, 20 in total).</span><span class="krp">Every <span class="sgk">4 Cheer</span>: her attacks deal +1 damage per hit, and so do the attacks of every hero in the Spotlight.</span><span class="krp">Every unblocked hit she takes: <span class="sgk">−4 Cheer</span>.</span><span class="krp">The <span class="sgk">Spotlight</span> starts on the ally with the most HP. Whenever an enemy hits the Spotlight hero: <span class="sgk">+1 Cheer</span>.</span>',
     starter:['sghighnote','sghighnote','sghighnote','sgpose','sgpose','sgpose','sgwarmup','sgcatchyhook','sgglitter','sgdancestep']},
 ];
 CLASS_ORDER.push('singer');
@@ -200,7 +200,7 @@ Object.assign(STATUS, {
   sgSuperstar: {icon:'sgSuperIcon', flag:true, tip:(n, u) => 'Superstar: Encore costs 1 less Cheer; every Encore draws ' + (c3fx(u, 'sgSuperstar') ? 2 : 1) + '.'},
   sgLegends:   {icon:'sgLegendIcon', tip:(n, u) => `Legends Never Die: once this fight, survive a deadly hit with ${c3fx(u, 'sgLegends') ? 10 : 1} HP, full Cheer and the Spotlight${n >= 2 ? ' (+15 Block)' : ''}.`},
   sgShut:      {icon:'sgShutIcon', flag:true, locked:true, tip:() => 'Shutdown: its buffs are silenced until the end of its next turn.'},
-  sgSpotlight: {icon:'sgSpotIcon', flag:true, locked:true, tip:() => 'Spotlight: gets the Pop Idol\'s Star Power damage bonus. Hits on this hero give her 1 Cheer.'},
+  sgSpotlight: {icon:'sgSpotIcon', flag:true, locked:true, tip:(n, u) => { let b = 0; try { b = sgStarBonus(u) || 0; } catch(e){} return 'Spotlight: Attacks deal +1 damage per hit for every ' + (function(){ try { return sgStarPer(living().find(x => x.spec === 'popidol') || {}); } catch(e){ return 4; } })() + ' Cheer of the Pop Idol (now +' + b + '). Hits on this hero give her 1 Cheer.'; }},
 });
 Object.assign(STATUS_LABEL, {sgMelancholy:'Melancholy', sgDrive:'Drive', sgLament:'Lament', sgMetro:'Metronome', sgSustain:'Sustain', sgPoly:'Polyphony', sgMagnum:'Magnum Opus', sgDrawNext:'Extra draw', sgOvation:'Ovation',
   sgHypeTrain:'Hype Train', sgHaters:'Haters Gonna Hate', sgPlatinum:'Platinum Record', sgRiot:'Riot Starter', sgGoat:'G.O.A.T.', sgWorldTour:'World Tour', sgCurtain:'Curtain Call', sgShowGo:'The Show Must Go On', sgStagePres:'Stage Presence',
@@ -212,7 +212,7 @@ DEBUFF_SET.add('sgShut');
 GLOSS_STATUS.push(
   ['sgNoteIcon', 'Cheer', 'Every Singer uses Cheer differently.<span class="sgcr"><span class="sgcn" style="color:#9ae87a">Melody:</span> Her cards cost Cheer instead of Energy. +1 whenever an ally plays a card that costs Energy; lost at the end of the round.</span><span class="sgcr"><span class="sgcn" style="color:#ff7a3a">Diss Rapper:</span> +1 for every hero he buffs. At 10 Cheer: Ovation.</span><span class="sgcr"><span class="sgcn" style="color:#ff9ae0">Pop Idol:</span> +1 per card she plays (max 3 per turn). Every 3 Cheer give her attacks +1 damage per hit. Spent on Encore.</span>'],
   ['sgBooMini', 'Boo', 'Diss Rapper only: +1 for every enemy he debuffs. Lasts the whole fight. At 10 Boo: Shutdown. With 5 Cheer and 5 Boo: Tumult.'],
-  ['sgStarIcon', 'Star Power', 'Pop Idol passive: her Attacks deal +1 damage per hit for every 4 Cheer. The hero in the Spotlight gets the same bonus.'],
+  ['sgStarIcon', 'Star Power', 'Pop Idol passive: her Attacks deal +1 damage per hit for every 4 Cheer. Every hero in the Spotlight gets the same bonus.'],
   ['sgMelodyKwIcon', 'Melody', "Melody's aura: Melancholy, Drive or Lament. One is active (two with Polyphony) until it is changed with Change Melody."],
   ['sgMelancholyIcon', 'Melancholy', 'Whenever an ally plays a card, a random debuff on an ally loses 1 stack. Melody\'s Cleanse and debuff cards cost 1 less (min 1).'],
   ['sgDriveIcon', 'Drive', 'Melody\'s Buff cards cost 1 less (min 1). Buffs she gives to heroes have +1 stack.'],
@@ -225,7 +225,7 @@ GLOSS_STATUS.push(
   ['sgRiotIcon', 'Tumult', '5 Cheer and 5 Boo (Diss Rapper): all Cheer and Boo are used up. Each one lets a random other ally hit a random enemy for 4 damage (with that ally\'s buffs).'],
   ['sgCurtainIcon', 'Curtain Call', 'Diss Rapper card: after each Ovation, Shutdown or Tumult, an Encore! card is added to your hand at the start of your next turn (once per Curtain Call played). Whatever triggers by playing Encore! itself does not count.'],
   ['sgEncoreIcon', 'Encore', 'Encore X (Pop Idol): after playing the card you may pay X Cheer to play it again right away for free. As often as your Cheer allows.'],
-  ['sgSpotIcon', 'Spotlight', 'Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP. That hero gets her Star Power damage bonus; when an enemy hits it, she gains 1 Cheer.'],
+  ['sgSpotIcon', 'Spotlight', 'Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP. Every Spotlight hero gets her Star Power damage bonus; whenever an enemy hits one, she gains 1 Cheer.'],
   ['sgStunIcon', 'Stun', 'The enemy loses its next turn (like Corrupted Mind; CC immunity applies).'],
 );
 Object.assign(KW_TERMS, {'Cheer':['Cheer'], 'Boo':['Boo'], 'Melody':[], 'Choose':['Hype', 'Diss'], 'Reposition':['Reposition'], 'Encore':['Encore'], 'Spotlight':['Spotlight'], 'Stun':['Stun'],
