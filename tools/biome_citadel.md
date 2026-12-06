@@ -1,6 +1,6 @@
 # Neues Biom: The Clockwork Citadel (Entwurf)
 
-Stand: 06.12.2026, **nur Entwurf, kein Code**. Grundlage: `CLAUDE.md` (Regel 11, 14, 15, 16, 17b, Checkliste „Neues Biom“), `tools/elite_boss_rework.md`, Gegnerliste (Build vom 06.12.), `AFFIXES`/`AFX`/`BIOMES`/`EVENT_TYPES` in der gebauten HTML.
+Stand: 06.12.2026, **Rev. 2 nach Nutzer-Feedback 06.12.** (Hydra raus → Marionettist, Juggernaut-Name, Great-Clock-Werte, Buddy-Event ins Citadel, 5 neue Event-Ideen, Boss als Gnom), **nur Entwurf, kein Code**. Grundlage: `CLAUDE.md` (Regel 11, 14, 15, 16, 17b, Checkliste „Neues Biom“), `tools/elite_boss_rework.md`, Gegnerliste (Build vom 06.12.), `AFFIXES`/`AFX`/`BIOMES`/`EVENT_TYPES` in der gebauten HTML.
 
 **Werte-Konvention (wie Gegnerliste/Rework-Dok):** alle Zahlen sind Basiswerte im 1. Biom bei 1 Held, ohne Raum-Skalierung. Im Spiel kommen dazu: Aktionsstärke normale Gegner ×0,85, Elites/Bosse ×1,45, Biom-Faktor, `PARTY_DMG`, HP × `ENEMY_HP_MULT` × `PARTY_HP`, die normalen `up`-Stufen (`UP_ATK`, `UP_BLK`, `UP_HEAL`) und die Gruppengrößen-Faktoren. HP-Schwellen als „% max HP“, Treffer-Zähler skalieren mit der Heldenzahl, Foil/Upgrade verdoppeln nie Gegner-Schwellen.
 **Alle Gimmick-Status sind Unremovable** (`LOCKED_BUFFS`, Tooltip-Zusatz „Unremovable“), außer ausdrücklich „reinigbar“.
@@ -16,7 +16,7 @@ Legende: **[Nutzer]** = vom Nutzer so entschieden, **[Vorschlag]** = zusätzlich
 citadel: {name:'The Clockwork Citadel', font:"'IM Fell English SC', serif", color:'#f0c070', glow:'#9a5a1a',
   sub:'The city never stops ticking. Every gear turns for its mad king.',
   affixes:['rust', 'steamVents', 'windUpKey'], minion:'drone', boss:'gearheart',
-  normals:[16 Keys unten], elites:['juggernaut','brasshydra','gearworktwins','greatclock']}
+  normals:[16 Keys unten], elites:['juggernaut','marionettist','gearworktwins','greatclock']   // juggernaut = Anzeigename neu (4.1)}
 ```
 - **Schrift:** `IM Fell English SC` (viktorianischer Buchdruck, passt zu Messing-Schildern). Alternative: `Rye`. Muss in den Google-Fonts-Link (`family=IM+Fell+English+SC`) – ⚠ Notiz für den Umsetzer: prüfen, ob die exe offline auf eingebettete Fonts angewiesen ist; dann wie die anderen Biom-Schriften einbetten.
 - **Farbe:** Messing `#f0c070`, Glow Kupferbraun `#9a5a1a`.
@@ -184,87 +184,118 @@ Je Rolle: erste Zeile = Nutzer-Vorschlag **[Nutzer]**, zweite = **[Vorschlag]** 
 
 ---
 
-## 4. Elites (4)
+## 4. Elites (4) – Rev. 2 (Nutzer-Feedback 06.12.)
 
-Referenz (2 Helden, Basiswerte, Methode wie `elite_boss_rework.md`): Iron Juggernaut D 15,8 / EHP 126; Ziel aller neuen Elites ±10 % davon.
+Referenz (2 Helden, Basiswerte, Methode wie `elite_boss_rework.md`): Iron Juggernaut D 15,8 / EHP 126 → D×EHP ≈ 1990. Ziel aller neuen Elites ±10 % davon **bei „mittel“ gespieltem Team**. Kampflänge für alle Rechnungen: 8 Gegnerzüge.
 
-**Gegenspiel-Verteilung im Biom** (damit nicht alles „große Treffer“ belohnt):
+**Gegenspiel-Verteilung im Biom** (jede Elite belohnt etwas anderes):
 | Elite | Gegenspiel |
 |---|---|
-| Iron Juggernaut | Ice / Rhythmus (Venting-Fenster) |
-| Brass Hydra | Gebündelter Schaden auf ein Ziel pro Runde |
+| The Steam Dreadnought (ex Iron Juggernaut) | Ice / Rhythmus (Venting-Fenster) |
+| The Grand Marionettist **(neu, ersetzt Brass Hydra)** | Cleanse + Block auf den Verbündeten (Koop-Schutz) |
 | Gearwork Twins | Zug-Ausfall (Freeze/Stun) / Ziel-Priorität |
-| The Great Clock | Viele Einzeltreffer |
+| The Great Clock | Viele Einzeltreffer, jede Runde |
 
-### 4.1 Iron Juggernaut → wechselt aus den Bergen **[Nutzer]**
+### 4.1 Iron Juggernaut → neuer Name, wechselt aus den Bergen **[Nutzer: Optik + Mechanik bleiben, neuer Name]**
+**Namensvorschläge** (alle im Spiel noch frei; „Colossus“ und „Titan“ sind schon vergeben, „Brass“ trägt schon der Brass Golem):
+1. **The Steam Dreadnought** – **Favorit.** Klingt nach gepanzertem Dampf-Kriegsschiff auf Beinen, passt zu Kessel/Pressure/Venting, deutlich eigenständig.
+2. **The Boilerclad Engine** – betont den Kessel (Pressure-Gimmick) direkt im Namen.
+3. **The Brass Behemoth** – griffig, Messing-Optik, aber „Brass“ doppelt sich mit Brass Golem.
+- Intern bleibt der Key `juggernaut` (Saves, Sim, Tests); nur Anzeigename, Gegnerliste und Glossar ändern sich.
 - **Werte unverändert** (HP 125, Zyklus 5: Grind 7 + Block 14 → Piston Punch Pierce 8 Brittle 1 → Steamroll F14 → Full Steam! F12 auf vordersten + dahinter → Venting: keine Aktion, `overheated` Vulnerable 2, Druck 0). Pressure 0–3, +2 Schaden pro Punkt, je Ice-Stapel −1 Druck, Frozen verschiebt den Zyklus.
-- **Neu im Citadel:** Steam-Vents-Dampfstoß auf ihn senkt Pressure um 1 (Tooltip-Satz ergänzen: „Steam Vents also release 1 pressure.“ – nur, wenn das Affix aktiv ist). Rust-Affix trifft seinen Grind-Block (gewollt: Gegenspiel für Nicht-Ice-Teams).
-- **Optik-Anpassung:** Von „Zwergen-Kriegsmaschine“ zu Citadel-Kriegsmaschine: Messing statt Eisengrau als Hauptfarbe, Zahnrad-Emblem statt Zwergenrune auf der Brust, Manometer und Kamin bleiben. Gimmick-Zustände wie bisher (Dampfwolke wächst mit Pressure, Venting: weißer Dampf aus allen Fugen, Körper leicht rot).
-- ⚠ **Gefunden:** Gegnerliste-Generator-Text (`elites2.js` Zeile ~530) sagt „+3 Schaden pro Punkt“, Code und Tooltip rechnen +2. Beim Umzug den Text auf +2 korrigieren.
-- **Schwierigkeit:** ≈ 0 % (Vent-Synergie ≈ −2 %, durch Wind-Up-Affix ausgeglichen).
+- **Citadel-Synergie:** Steam-Vents-Dampfstoß senkt Pressure um 1 (Tooltip-Satz nur bei aktivem Affix: „Steam Vents also release 1 pressure.“). Rust trifft seinen Grind-Block.
+- **Optik [Nutzer: gefällt]:** Messing statt Eisengrau, Zahnrad-Emblem statt Zwergenrune, Manometer und Kamin bleiben. Zustände wie bisher.
+- ⚠ Generator-Text (`elites2.js` ~Z. 530) sagt „+3 Schaden pro Punkt“, Code/Tooltip +2 → beim Umzug korrigieren.
+- **Schwierigkeit:** ≈ 0 %.
 
-### 4.2 Brass Hydra → „Threaded Heads“ **[Nutzer-Idee, Werte Vorschlag]**
-**Idee:** Ein Messing-Rumpf mit 3 mechanischen Köpfen an Schraubhälsen. Jeder Kopf ist ein **eigenes Ziel**. Ein Kopf, der bis Rundenende nicht ganz abgeschraubt ist (HP > 0), schraubt sich wieder fest: volle HP.
-- **Einheiten:** Rumpf **80 HP** (die Elite; stirbt er, fallen alle Köpfe ab = Sieg). Köpfe je **18 HP** (eigene Einheiten, skalieren wie Gegner-HP). 1–2 Helden: 3 Köpfe, 3–4 Helden: 4 Köpfe (Platzgrenze 5 genau erreicht).
-- **Gimmick `threaded` (an jedem Kopf):** Am Ende jeder Heldenrunde: jeder Kopf mit HP > 0 heilt auf volle HP („screws back on“, kleines Schraub-Wirbel-FX, kein Schwebetext außer Heilzahl). Kopf bei 0 → abgeschraubt: fällt scheppernd ab, der Rumpf erleidet **10 % seiner max HP** Schaden (Gewinde reißt) und ist **Vulnerable 1**.
-- **Ersatzköpfe `spareHeads`** (Rumpf, Zahl): Start 1 (3–4 Helden: 2). Rumpf-Aktion **Spare Head** schraubt einen neuen Kopf mit 50 % HP an, nur wenn ein Kopf fehlt.
-- **Köpfe (handeln jede Runde alle, feste Aktion je Kopf, unterscheidbar an Farbe):**
-  - **Saw Head** (rot) – **Saw Bite**: Front Attack 6
-  - **Furnace Head** (orange) – **Furnace Breath**: Area Attack 3, Burn 1
-  - **Drill Head** (blau) – **Drill Lance**: Piercing Attack 5, Brittle 1
-  - **Clamp Head** (grün, nur 3–4 Helden) – **Clamp**: Angriff 7, Weak 1
-- **Rumpf-Zyklus 3:** **Tighten Bolts** (Block 6 für jeden Kopf) → **Tail Sweep** (Front Attack 8) → **Spare Head** (wenn Kopf fehlt und Ersatz da, sonst **Oil Hiss**: Block 12).
+### 4.2 The Grand Marionettist → „Strings“ **[Vorschlag, ersetzt Brass Hydra]**
+**Idee:** Ein Uhrwerk-Puppenspieler hängt Fäden an die Helden und zwingt sie beim **Curtain Call**, auf den eigenen Verbündeten einzuschlagen. Gegenspiel: **Cleanse** schneidet die Fäden, **Block auf dem Verbündeten** fängt den erzwungenen Schlag ab. Koop pur: wer sich nicht reinigt, verletzt den Partner.
+- **HP 128.** Eine Einheit, Key `marionettist`.
+- **Strings** (`strings`, **Helden-Debuff, reinigbar**, Zahl = Stapel, max 4, keine Dauer): bleibt, bis gereinigt oder gerissen.
+- **Puppet Master** (`puppetmaster`, Unremovable, am Marionettist): Bei 66,7 % und 33,3 % seiner max HP **reißen die Fäden**: jeder Held verliert 1 String (kurzes Reiß-FX, kein Schwebetext). Fallback für Teams ohne Cleanse: Druck machen.
+- **Zyklus 3:**
+  1. **Tangle** – Angriff 7 auf **2 zufällige Helden** (3–4 Helden: 3 Helden; Solo: Angriff 9 auf den Helden), jeder getroffene Held **+2 Strings**. Fäden zählen auch, wenn der Angriff geblockt wird.
+  2. **Jig** – Front Attack 14, Block 8.
+  3. **Curtain Call** – keine eigene Attacke: **Jeder Held mit Strings schlägt den Verbündeten mit den meisten HP** (nicht sich selbst; Gleichstand: der vordere) für **6 Schaden pro String**. Blockbar. Solo: der Held trifft sich selbst. Strings bleiben danach.
+  - Absicht bei Curtain Call: Theatermasken-Icon am Marionettist, dazu an jedem Faden-Helden ein kleines Dolch-Symbol mit der Zahl und eine gestrichelte Linie zum Ziel-Verbündeten (Ziel wird beim Anzeigen festgelegt, damit Block geplant werden kann).
+- **Regeln für den erzwungenen Schlag:** zählt als Gegner-Schaden (Quelle Marionettist): löst keine Helden-Kartenwirkungen, Lebensraub oder Thorns aus, gibt kein Rust (kein Angriff im Sinne des Affixes), Edelsteine wirken nicht. Weak auf dem Faden-Helden senkt den Schlag (−25 %), Vulnerable auf dem Ziel erhöht ihn – das bleibt lesbar und belohnt Debuff-Pflege.
 - **Status EN:**
-  - `threaded` (Kopf): „Threaded: at the end of your round, if this head is not fully unscrewed, it screws itself back on and heals to full. Unremovable.“ Symbol: Schraube mit Gewinde und Kreispfeil, Messing.
-  - `spareHeads` (Rumpf): „Spare Heads N: can screw on N new heads with half HP.“ Symbol: kleiner Kopf mit Plus.
-  - Rumpf passiv `torn` (kein Status nötig; Vulnerable 1 normal).
-- **Gegenspiel:** Pro Runde einen Kopf gemeinsam ganz abschrauben (Koop: absprechen!), Area verteilt sinnlos. Alternativ Köpfe ignorieren und den Rumpf hauen (mehr Schaden einstecken). Jeder abgerissene Kopf schadet dem Rumpf – Fokus lohnt doppelt.
-- **Optik:** Liegender Messing-Drachenrumpf auf Gliederfüßen, Rücken mit Nieten und Ventilen. Hälse sind sichtbare Gewindestangen. Köpfe: Säge-Kiefer (rot), Ofenmaul mit Glut (orange), Bohrer-Schnauze (blau), Zangenmaul (grün). **Zustände:** Kopf beschädigt = halb herausgedreht (Gewinde sichtbar, schief); abgeschraubt = Hals endet in sprühendem Gewinde-Stumpf mit Funken; wieder festgeschraubt = Kopf dreht sich 1 Umdrehung zurück in Position. Rumpf unter 50 %: Dampf aus Rissen.
-- **Schwierigkeit:** D alle Köpfe 6 + 8 + 9,5 = 23,5 + Rumpf Ø 2,7 ≈ 26 (hoch), fällt mit jedem Kopf um 6–9. Mit „mittel“ (1 Kopf in Runde 2, 1 in Runde 4) Ø D ≈ 17. EHP Rumpf 80 + Block + 2×Kopf-Bonusschaden → ≈ 118 (Köpfe zählen nicht, sind Wahl). **≈ +2 %**. ⚠ Teams, die Köpfe nie fokussieren: bis +25 %.
-- **Notiz für den Umsetzer:** Köpfe als `summoned`-artige Einheiten ohne Flucht (dürfen nicht fliehen) mit Rumpf-Bindung (wie Eier der Scarab Queen). Heilen der Köpfe am Ende der **Helden**runde (nicht Gegnerrunde), damit Gift/Burn-Ticks im Gegnerzug nicht zählen. Head-Intents an den Köpfen anzeigen.
+  - `strings`: „Strings N: at the Curtain Call, you strike the ally with the most HP for 6 damage per String. Alone, you strike yourself. Cleanse cuts all Strings.“ – Symbol: goldenes Holzkreuz (Marionetten-Spielkreuz) mit 3 herabhängenden Fäden, Zahl unten rechts. `DBF_COL` `#e8c050`. FX: 2–3 goldene Fäden fallen von oben auf den Helden und spannen sich kurz; Klang: gezupfte Saite (tief) + Holzklacken.
+  - `puppetmaster`: „Puppet Master: pulls your Strings at the Curtain Call. At 2/3 and 1/3 of his HP, every hero's Strings snap by 1. Unremovable.“ – Symbol: Theatermaske (halb lachend, halb weinend) mit einem Faden.
+- **Gegenspiel:**
+  - Cleanse auf Faden-Helden (am wertvollsten direkt vor Curtain Call, also in Runde 2/5/8). Eigenes Cleanse geht, Cleanse auf Verbündete erst recht – absprechen.
+  - Den Verbündeten mit den meisten HP gezielt blocken (Tank, Block-All-Karten). Der Tank „fängt“ den Schlag.
+  - HP-Schwellen schnell erreichen (2 Snaps).
+  - Weak auf sich selbst ist ausnahmsweise nicht schlimm – Weak-Cleanse kostet sonst Wert.
+- **Optik (für den Grafiker, EINE Figur, nichts wächst aus dem Boden):** Hagere, über­lange Messing-Gestalt in rotem Frack mit Schwalbenschwanz, Zylinder mit Zahnrad-Hutband, Gesicht eine **Theatermaske aus Porzellan** (links lachend, rechts weinend; anders als die einfache Maske des Spring-Heel Stalkers). Vier dünne Gliederarme: die oberen zwei halten ein großes goldenes **Spielkreuz**, von dem leuchtend goldene Fäden **nach vorn oben in Richtung der Helden** laufen; die unteren zwei halten einen Taktstock und eine kleine Uhrwerk-Puppe (eine Mini-Version eines Helden in Grau). Steht auf zwei Stelzenbeinen mit Gelenkfedern, Brust ein offenes Spieluhr-Werk mit Walze.
+  - **Zustände:** Fäden-Linien zu jedem Helden mit Strings (Dicke ~ Stapel, 1–4 Fäden). Curtain Call: Maske dreht sich auf die weinende Seite, Arme reißen das Kreuz hoch, kleiner roter Vorhang-Streifen fällt hinter ihm herab. Snap: Fäden reißen mit Funken, ausgefranste Enden hängen kurz. Unter 33 %: ein unterer Arm hängt schlaff, die Spieluhr-Walze läuft stotternd. Tod: Fäden fallen, Figur knickt wie eine Marionette ohne Fäden zusammen (Gelenke einzeln), Zylinder rollt.
+- **Koop/Solo:**
+  - Solo: Tangle 9 + Strings 2 auf den Helden, Curtain Call trifft ihn selbst (blockbar). Gegenspiel bleibt Cleanse/Block.
+  - 2 Helden: die beiden treffen sich gegenseitig (das Ziel „meiste HP“ ist immer der andere).
+  - 3–4 Helden: Tangle auf 3; mehrere Faden-Helden schlagen oft **denselben** Tank. ⚠ 3 × 6 × 2 = 36 Schaden auf einen Helden möglich – blockbar und angesagt, aber Tank-Pflicht. Sim prüfen; Fallback: Ziel = Verbündeter mit den meisten HP **ohne bereits zugewiesenen Schlag** (verteilt).
+- **Schwierigkeit (2 Helden, 8 Züge, EHP 128 + Jig-Block ≈ 150):**
+  - ohne Gegenspiel (Strings 2→3 durch Snaps gebremst): D ≈ 17,3 → D×EHP 2590 (**+30 %** ⚠)
+  - mittel (pro Curtain Call ~1 String gereinigt/geblockt): D ≈ 13,5 → 2025 (**+2 %**)
+  - gut (meist 0–1 String beim Call): D ≈ 12,4 → 1860 (**−7 %**)
+  - ⚠ Teams ohne jede Cleanse-Karte: nur Block + Snaps → zwischen „mittel“ und „ohne“, ≈ +12 %. Siehe offene Frage 2.
+- **Notiz für den Umsetzer:** Erster Gegner, der Helden „gegeneinander“ schlagen lässt: als Gegner-Angriff mit fremdem Ziel umsetzen (Quelle = Marionettist, Ziel = Verbündeter), nicht als Heldenaktion. Faden-Linien als Overlay zwischen Gegner- und Helden-Sprite. Sim-Bot: Cleanse vor Curtain Call priorisieren, Block auf den „meiste HP“-Helden.
 
-### 4.3 Gearwork Twins → „In Sync“ **[Nutzer-Idee, Werte Vorschlag]**
-**Idee:** Zwei Uhrwerk-Fechter **Tick** und **Tock** greifen nur **gemeinsam im Takt** an (eine gemeinsame Absicht, auf beiden angezeigt, durch eine pulsierende Messing-Linie verbunden). Fällt einer aus (Zug verloren durch Frozen oder Stun-Effekte), kommt der andere aus dem Takt und setzt ebenfalls aus.
+### 4.3 Gearwork Twins → „In Sync“ **[Nutzer: bleibt]**
+Unverändert gegenüber Rev. 1.
 - **HP:** Tick **56**, Tock **56**.
-- **Gemeinsamer Zyklus 3:**
-  1. **Pincer** – Tick Front Attack 9, Tock Back Attack 9
-  2. **Crossfire** – beide Piercing Attack 7 auf dasselbe Ziel
-  3. **Mainspring** – beide Block 8, **Tempo +1**
-- **Tempo** (`tempo`, beide teilen den Wert, max 3): +2 Schaden pro Punkt auf alle gemeinsamen Angriffe.
-- **Out of Sync** (`outOfSync`, Flag): Verliert ein Zwilling einen Zug (Frozen, mindStun/sgStun/dreamStun usw., alles was den Zug überspringt), setzt der andere in diesem Gegnerzug ebenfalls aus („Recalibrating“-Absicht: keine Aktion), **Tempo fällt auf 0**, der Zyklus rückt nicht weiter. Beide nehmen bis zum nächsten Zug 15 % mehr Schaden.
-- **Stirbt einer:** Der Überlebende wird `offBeat`: handelt allein, nutzt jede Runde seine eigene Hälfte des nächsten Zyklus-Schritts (Pincer 9 / Crossfire P7 / Mainspring Block 8), +2 Stärke („Rushed“), kein Tempo mehr. Kein Wiederbeleben (Unterschied zu Briarblade Twins!).
+- **Gemeinsamer Zyklus 3:** 1. **Pincer** – Tick Front Attack 9, Tock Back Attack 9 · 2. **Crossfire** – beide Piercing Attack 7 auf dasselbe Ziel · 3. **Mainspring** – beide Block 8, **Tempo +1**
+- **Tempo** (`tempo`, geteilt, max 3): +2 Schaden pro Punkt auf alle gemeinsamen Angriffe.
+- **Out of Sync** (`outOfSync`): Verliert ein Zwilling einen Zug (Frozen, mindStun/sgStun/dreamStun usw.), setzt der andere ebenfalls aus („Recalibrating“), Tempo 0, Zyklus rückt nicht weiter, beide +15 % Schaden genommen bis zum nächsten Zug.
+- **Stirbt einer:** Überlebender `offBeat`: allein, eigene Hälfte des Zyklus, +2 Stärke, kein Tempo, kein Wiederbeleben.
 - **Status EN:**
-  - `inSync`: „In Sync: Tick and Tock only act together. If one loses a turn, the other falls out of sync and skips too. Unremovable.“ Symbol: zwei ineinandergreifende Zahnräder (eins Kupfer, eins Silber).
-  - `tempo`: „Tempo N: their joint attacks deal +2 damage per point. Resets when they fall out of sync.“ Symbol: Metronom, Pendel schlägt bei jeder Stufe weiter aus.
-  - `outOfSync`: „Out of Sync: skips this turn and takes 15% more damage until its next turn.“ Symbol: zwei Zahnräder, auseinandergesprungen, roter Blitz dazwischen.
-  - `offBeat`: „Off Beat: its twin is gone. Acts alone every turn with +2 Strength.“ Symbol: ein einzelnes Zahnrad mit Sprung.
-- **Gegenspiel:** Ice/Stun auf **einen** Zwilling = zwei Züge gespart und Tempo zurückgesetzt (ccImmune verhindert Dauer-Freeze). Ohne Kontrolle: einen fokussieren, dann ist der Rest halb so stark. Koop: ein Held friert, der andere bursted im 15 %-Fenster.
-- **Optik:** Zwei schlanke Uhrwerk-Fechter in Spiegelpose, Tick in Kupfer mit Degen rechts, Tock in Silber mit Degen links, Köpfe als kleine Uhrzifferblätter (Zeiger drehen sich synchron). **Zustände:** In Sync = beide Zeiger zeigen dieselbe Zeit, dünne Messinglinie zwischen den Brustzahnrädern; Out of Sync = Zeiger springen wild, Linie reißt mit Funken, beide taumeln; Off Beat = verbliebener Zwilling mit rot rotierendem Zeiger, zerrissene Linie hängt herab.
-- **Schwierigkeit:** D Ø (18 + 21 + 0)/3 = 13 + Tempo Ø 2,7 → ≈ 15,7; EHP 112 + Block 16 je Zyklus ≈ 128. Mit „mittel“ (1 Out of Sync pro 4 Runden) ≈ **−4 %**. ⚠ Teams ohne Ice/Stun ≈ +3 %.
+  - `inSync`: „In Sync: Tick and Tock only act together. If one loses a turn, the other falls out of sync and skips too. Unremovable.“
+  - `tempo`: „Tempo N: their joint attacks deal +2 damage per point. Resets when they fall out of sync.“
+  - `outOfSync`: „Out of Sync: skips this turn and takes 15% more damage until its next turn.“
+  - `offBeat`: „Off Beat: its twin is gone. Acts alone every turn with +2 Strength.“
+- **Optik:** wie Rev. 1 (Tick Kupfer/Tock Silber, Zifferblatt-Köpfe, Messinglinie; Zustände In Sync / Out of Sync / Off Beat).
+- **Schwierigkeit:** ≈ −4 % (mittel), ohne Ice/Stun ≈ +3 %.
 
-### 4.4 The Great Clock → „Midnight“ **[Nutzer]**
-**Idee:** Eine lebende Turmuhr. Ihre Zeiger zeigen, **in wie vielen Zügen** der Riesenschlag **Midnight Toll** kommt. **Alle 3 Einzeltreffer** auf die Uhr drehen sie **1 Zug zurück** [Nutzer].
+### 4.4 The Great Clock → „Midnight“ **[Nutzer-Regel 06.12., Werte Vorschlag]**
+**Idee:** Lebende Turmuhr. Ihre Stunden laufen jeden Zug ab; bei 0 schlägt **Midnight Toll** alle Helden. Das Team dreht die Uhr nur zurück, wenn es **in einer Runde genug Einzeltreffer** auf sie landet – und das jede Runde aufs Neue.
 - **HP 116.**
-- **Hours** (`hours`, Zahl = Züge bis Midnight Toll): Start **4**, max **6**. Jeder Uhr-Zug −1 (Chime −2). Bei 0 ersetzt **Midnight Toll** die Absicht, danach Hours = 4.
-- **Zurückdrehen:** Jeder Treffer auf die Uhr aus einem Einzelziel-Angriff zählt (jeder Treffer eines Mehrfachtreffers einzeln; Area/Splash/Zufall/DoT nicht). Je **3** Treffer: Hours +1. **Höchstens 1× pro Runde** (3–4 Helden: 2×), sonst stoppt ein Mehrfachtreffer-Team die Uhr für immer. Zähler 0/3 sichtbar unter der Zahl (wie Storm Runes).
-- **Zyklus 3 (normal):**
-  1. **Pendulum Swing** – Front Attack 14
-  2. **Cog Spit** – Splash Attack 8
-  3. **Chime** – Block 12, Hours −2 (statt −1)
-  - **Midnight Toll** (bei Hours 0) – Area Attack 20, danach Hours 4. Absicht zeigt den Schlag eine Runde vorher als Glocke mit roter Zahl.
-- **Status EN:**
-  - `hours`: „Hours N: Midnight Toll strikes in N turns. Every 3 single-target hits on the Great Clock turn it back 1 turn (once per round). Unremovable.“ Symbol: Zifferblatt, Stundenzeiger zeigt auf die jeweilige Position (N Stunden vor 12), Zähler-Punkte darunter.
+- **Hours** (`hours`, Zahl = verbleibende Stunden): **Start 3, max 4.** Jeder Uhr-Zug **−1**, Chime **−2** (nie unter 0).
+- **Zurückdrehen [Nutzer]:** In einer Heldenrunde **(3 + Heldenzahl) Einzeltreffer** auf die Uhr → **+1 Hour**, **höchstens 1× pro Runde** (alle Heldenzahlen gleich). Benötigt: **Solo 4 · 2 Helden 5 · 3 Helden 6 · 4 Helden 7.** Zähler (z. B. „3/5“) klein unter der Zahl; **setzt sich am Rundenende auf 0 zurück** (kein Ansparen). Zählt: jeder Treffer eines Einzelziel-Angriffs (Mehrfachtreffer einzeln). Zählt nicht: Area/Splash/Zufallsziel/DoT/Thorns.
+- **Midnight Toll:** Steht Hours zu Beginn des Uhr-Zugs auf **0**, ersetzt **Midnight Toll** die Aktion: **Area Attack 22**, danach Hours = 3. Die Absicht zeigt den Toll schon, sobald Hours 0 erreicht (eine ganze Heldenrunde vorher). **Letzte Chance:** Schafft das Team in dieser Runde noch die Treffer, springt Hours auf 1 und der Toll fällt aus (die Uhr macht ihre normale Aktion, Absicht wechselt sichtbar zurück).
+- **Zyklus 3 (normal):** 1. **Pendulum Swing** – Front Attack 15 · 2. **Cog Spit** – Splash Attack 9 · 3. **Chime** – Block 12, Hours −2. (Ein Toll schiebt den Zyklus nicht weiter.)
+- **Ablauf ohne Gegenspiel:** Hours 3 → 2 → 1 → 0 (Chime) → **Toll in Zug 4**, wieder in Zug 8 usw.
+- **Ablauf perfekt (jede Runde zurückgedreht):** pro Zyklus netto −1 (−4 + 3). Ab etwa Zug 9 steht die Uhr dauerhaft auf 0/1: **jede einzelne** Runde muss sitzen, sonst kommt der Toll. Genau die gewünschte Anspannung.
+
+**Vorrechnung (Simulation 20 000 Kämpfe, 8 Uhr-Züge, `/tmp/clk/sim2.py`):**
+| Team-Qualität (Anteil Runden mit Rückdrehung) | Tolls pro Kampf | D (2 Helden) | D×EHP vs. Juggernaut |
+|---|---|---|---|
+| ohne Gegenspiel (0 %) | 2,0 (Zug 4 + 8) | 18,1 | **+27 %** ⚠ |
+| schwach (40 %) | 1,2 | 15,1 | +6 % |
+| **mittel (50 %)** | **1,0** | **14,5** | **+2 %** |
+| **gut (75 %)** | **0,5** | 12,5 | −12 % |
+| sehr gut (90 %) | 0,1 | 11,1 | −22 % |
+| perfekt (100 %) | 0 | 10,7 | −25 % |
+(EHP ≈ 116 + Chime-Block ≈ 140.)
+
+**Was heißt „mittel/gut“ je Heldenzahl (Einzeltreffer pro Runde):**
+| Helden | nötig/Runde | pro Held | mittel erreicht | gut erreicht | Einschätzung |
+|---|---|---|---|---|---|
+| 1 | 4 | 4 | ~40 % → 1,2 Tolls | ~70 % → 0,6 | am schwersten: braucht billige Angriffe/Mehrfachtreffer (z. B. 2 Twin-Strike-artige Karten) |
+| 2 | 5 | 2,5 | ~50 % → 1,0 | ~80 % → 0,4 | Referenzfall |
+| 4 | 7 | 1,75 | ~55 % → 0,9 | ~90 % → 0,1 | leichter pro Held, aber **alle** müssen mitmachen (Support/Tank auch) |
+- **Fazit:** Midnight Toll zu verhindern verlangt konsequent **jede Runde** Einzeltreffer – schon ein „mittleres“ Team kassiert etwa 1 Toll (22 Area). Ein Team, das gezielt kleine Angriffe sammelt, schafft 0–1. Im Vergleich: mittel ≈ Juggernaut (+2 %), Marionettist (+2 %), Twins (−4 %). ⚠ Solo ist pro Held die härteste Schwelle (4) – wie vom Nutzer gewünscht gleich gedeckelt; Sim mit Solo-Bot prüfen.
+- **Status EN (neu):**
+  - `hours`: „Hours N: when the hours run out, Midnight Toll strikes all heroes. Loses 1 hour each turn, 2 on Chime. X single-target hits on the Great Clock in one round turn it back 1 hour (once per round). Unremovable.“ (X = 3 + Heldenzahl, im Tooltip als feste Zahl eingesetzt.)
   - Midnight Toll nutzt den normalen Intent mit Glocken-Icon (kein eigener Status).
-- **Gegenspiel:** Mehrfachtreffer und viele kleine Angriffe drehen zurück; Block für den Toll stapeln. Perfektes Spiel verschiebt den Toll auf ~Runde 12 (Netto −1 Stunde pro Zyklus), d. h. er kommt praktisch nie – das ist der Gewinn fürs Gegenspiel (wie Vaelors Strahl).
-- **Optik:** Hohe Standuhr aus dunklem Holz mit Messingbeschlägen auf zwei kurzen Uhrwerk-Beinen, Pendel als Waffe (schwingt beim Angriff heraus), Zifferblatt als Gesicht mit Augen in der 10 und 2. **Zustände:** Zeiger stehen sichtbar auf (12 − Hours); beim Zurückdrehen dreht der Zeiger rückwärts mit Ratschen-Geräusch; Hours 1 = Zifferblatt glüht rot, Gehäuse zittert; Midnight Toll = Glockenschlag, Schallwellen-Ringe über das ganze Feld; Chime = kleines Glockenspiel, goldene Noten.
-- **Schwierigkeit:** ohne Gegenspiel Zyklus T1 F14, T2 Spl 12, T3 Block, T4 Toll A20×2 → D ≈ 16,5; „mittel“ (Toll jeden ~6. Zug) D ≈ 13,5. EHP 116 + Block ≈ 140 → **≈ −5 %**.
+- **Symbol:** Zifferblatt, Stundenzeiger auf (12 − Hours), darunter Zähler „k/X“ klein.
+- **Optik:** wie Rev. 1 (Standuhr, Pendel als Waffe, Zifferblatt-Gesicht). Zustände: Zeiger auf 12 − Hours, Zurückdrehen = Zeiger rückwärts mit Ratschen, Hours 0 = Zifferblatt glüht rot + Gehäuse zittert + Glocke schwingt schon, Toll = Glockenschlag mit Schallringen, „Toll averted“ = Glocke stoppt mit dumpfem „Klonk“ (Schwebetext erlaubt: echtes Einmal-Ereignis).
 
 ---
 
 ## 5. Boss: Archimedes Gearheart, the Clockwork King **[Nutzer-Idee, Werte Vorschlag]**
 
 **Boss-Intro-Satz (EN):** „Splendid, fresh test subjects! Do hold still. This will be *very* educational.“
-Kurzbeschreibung fürs Intro: „Archimedes Gearheart, the Clockwork King“ – Untertitel: „He built the city. Now he wants to see you take it apart.“
+Kurzbeschreibung fürs Intro: „Archimedes Gearheart, the Clockwork King“ – Untertitel: „The smallest mind in the city built all of it. Now he wants to see you take it apart.“
+**Rev. 2 [Nutzer]:** Mechanik bleibt. Der Mensch in der Maschine ist jetzt ein **verrückter Gnom-Erfinder** (Name bleibt Archimedes Gearheart; Optik wird separat überarbeitet). Intro-Satz passt weiter; Untertitel an den Gnom angepasst (alt: „He built the city. Now he wants to see you take it apart.“). Optionaler Zusatz-Satz für das Intro-Bild (EN): „Don't mind the height. Mind the saw.“
 
 ### Ziele
 | Ziel | Basis-HP | Rolle |
@@ -306,7 +337,7 @@ Kurzbeschreibung fürs Intro: „Archimedes Gearheart, the Clockwork King“ –
 - ⚠ Ice ist an Gems/Klassen gebunden. Ohne Ice ist das Gegenspiel „vorher töten“: P3 = 50 Basis-HP in 5 Zügen, für 2 Helden ≈ 88 HP → schaffbar. Zur Not ein weiteres Kühlmittel (offene Frage 4).
 
 ### Optik
-- **Archimedes:** Hagerer alter Erfinder mit wilden weißen Haaren, Monokel-Lupe vor dem rechten Auge (grün leuchtend), Messing-Krone aus Zahnrädern, grüner Gehrock. Sitzt in einem riesigen Messing-Kampfthron auf Raupenketten, Lehne mit Kesseln und zwei Schornsteinen. Vier Arme aus dem Thron: **Kreissäge** (rot lackiert), **Kanonenrohr** (schwarz mit Messingring), **Greifzange** (gelbe Warnstreifen), **Reparaturarm** (grün, mit Schweißbrenner und Ölkännchen).
+- **Archimedes (Rev. 2, Gnom):** Kleiner, verrückter **Gnom-Erfinder** mit riesiger Nase, wilden weißen Haarbüscheln an den Seiten, Lupenbrille mit mehreren klappbaren Linsen (eine grün leuchtend), viel zu große Messing-Krone aus Zahnrädern, grüner Gehrock mit hochgekrempelten Ärmeln, Werkzeuggürtel. Sitzt winzig im Cockpit (Kissenstapel, Hebel und Pedale, an die er kaum herankommt) in einem riesigen Messing-Kampfthron auf Raupenketten, Lehne mit Kesseln und zwei Schornsteinen. Vier Arme aus dem Thron: **Kreissäge** (rot lackiert), **Kanonenrohr** (schwarz mit Messingring), **Greifzange** (gelbe Warnstreifen), **Reparaturarm** (grün, mit Schweißbrenner und Ölkännchen).
 - **Zustände:** Arm beschädigt = Funken aus dem Gelenk; zerstört = Stumpf mit Rauch, Sockel mit drehendem „Bau“-Zahnrad + Zahl; Mk II = Arm mit goldenen Nieten und blauem Leuchtstreifen. **P2:** grünlich-blaue Glaskuppel über dem Thron, Sprünge wachsen mit sinkendem Dome; Arme sind sichtbar angeschweißt (Schweißnähte glühen orange). **P3:** Kuppel zerbirst, Brust des Throns klappt auf, rot-oranger Reaktor pulsiert; ganze Figur blinkt rot im Takt des Countdowns (schneller bei 1–2), schwarzer Rauch aus den Schornsteinen, Archimedes lacht (kleine Animation, Kopf zurückgeworfen). Ice auf dem Core: Reifkristalle am Reaktor, Pulsieren verlangsamt sich.
 - **Hintergrundwechsel:** P3 Kampfhintergrund mit roten Alarmlampen, die kreisen; Dampf wird rot angestrahlt.
 
@@ -320,7 +351,7 @@ D: P1 Ø 2 Arme ≈ 12 + 12,5 → ~21, P2 ~23, P3 ~18 + Meltdown (alle ~5 Züge 
 
 ---
 
-## 6. Neuer Elite für die Berge (Ersatz Iron Juggernaut) **[Vorschlag]**
+## 6. Neuer Elite für die Berge (Ersatz Iron Juggernaut) **[Nutzer 06.12.: super, bleibt]**
 
 ### Grimhorn & Rider → „Mounted“
 **Idee:** Ein Zwergen-Reiter auf einem gepanzerten Berg-Mammut. Zwei Ziele, aber im Gegensatz zu den Zwillingen ist es eine **Reihenfolge-Entscheidung mit Preis**: Reiter zuerst → Mammut wird wild; Mammut zuerst → langsam, aber sicher. Unterscheidet sich von Granite Titan (große Treffer), Dwarf Thane (Front aufräumen, Schadensreduktion) und Storm Rune-Shaman (viele Treffer).
@@ -343,7 +374,7 @@ D: P1 Ø 2 Arme ≈ 12 + 12,5 → ~21, P2 ~23, P3 ~18 + Meltdown (alle ~5 Züge 
 
 ---
 
-## 7. Biom-Events (4) **[Vorschlag, Nutzer-Ideen]**
+## 7. Biom-Events (4 + Buddy + 5 Ideen) **[Vorschlag, Nutzer-Ideen]**
 
 Alle mit Startbildschirm (Szenenbild), 2 Absätzen Story, Optionen als Bildkarten, Abstimmung (Host darf nicht überspringen) bzw. pro Held. HP-Verlust immer „Take damage equal to X% of your max HP“.
 
@@ -399,6 +430,93 @@ Alle mit Startbildschirm (Szenenbild), 2 Absätzen Story, Optionen als Bildkarte
   - **Leave**
 - **Event-Gegner Clockwork Keeper** · 85–95 HP · *Pendulum:* abwechselnd **Tick** (Front Attack 12, Pendel schwingt nach links) und **Tock** (Splash 8, Pendel rechts). Zwischen Tick und Tock ist er **Exposed** (+25 % Schaden genommen) auf der Seite, wo das Pendel nicht ist – vereinfacht: in jedem 2. Heldenzug Exposed (Status `pendulum`, Pendel-Symbol mit Richtung). Gegenspiel: Burst in die offene Runde (Rhythmus).
 
+### 7.5 Build your Buddy → wird Citadel-Event (Uhrturm) – `buddy`, mode wie bisher **[Nutzer 06.12.]**
+- **Mechanik unverändert** (Seltenheit würfeln, mind. Uncommon; pro Stufe 1 Modifikation aus 2 + 1 Gem-Slot; Klassen-Mods aus `BUDDY_CLASS`; nach dem Würfeln kein Leave/Back).
+- **Neue Story (EN, ersetzt die Fabrik):**
+  1. „Halfway up the great clock tower, behind the pendulum, a cramped workshop clings to the wall. Tiny tools hang from every hook, all of them sized for very small hands, and the workbench still hums with a faint glow.“
+  2. „A half-finished little machine stares up at you with one lit eye. Next to it, a note in frantic handwriting: BUILD YOUR OWN BUDDY! (Do NOT tell the King.)“
+  - `desc`/`rules` bleiben gleich.
+- **Szenenbild:** Enges Werkstatt-Kämmerchen im Uhrturm: im Hintergrund die Rückseite eines riesigen Zifferblatts (Ziffern spiegelverkehrt, Licht fällt durch), links schwingt das große Pendel vorbei, Zahnräder an der Decke. Auf der Werkbank der kleine Buddy-Rohling (Messing, ein grünes Auge), Gnom-Werkzeug (Mini-Schraubenzieher, Lupenbrille) – Bezug zu Archimedes Gearheart, ohne ihn zu zeigen. Farben wie das Biom (Messing/Kupfer, amberes Licht).
+- **Notiz für den Umsetzer:** Beim Einbau der Citadel `'buddy'` aus `EVENT_TYPES` (allgemeiner Pool) entfernen und in `BIOME_EVENTS.citadel` aufnehmen; `story` im Event-Eintrag + Szenenbild tauschen, `biome:'citadel'` setzen. Prüfen: `c30.py` (~Z. 745, Buddy-Sonderlogik), `kind === 'buddy'`-Upgrade-Regel, Tests/Vorschau, die das Event direkt aufrufen. `events-uebersicht.md` anpassen (Regel 15).
+- ⚠ Folge: Da Biome zufällig gewählt werden, kommt Buddy nur noch in Runs mit Citadel (bisher in jedem Run möglich) – siehe offene Frage 5.
+
+---
+
+## 7b. Fünf neue Event-Ideen **[Vorschlag, 06.12.]**
+Geprüft gegen alle bestehenden Events (forge, arena, anomaly, campfire, spring, altar, hunt, stag, bargain, manor, ferry, embrace, mine, guild, golem, avalanche, armory, oasis, djinn, caravan, quicksand) und die Citadel-Entwürfe 7.1–7.5: keine Dopplung. Neu im Spielsystem sind jeweils markiert (⚠ neue Wirkung). Werte mit `evL([…])` = Biom-Stufe 1–4.
+
+### 7.6 The Fortune Engine – `fortune`, Citadel, mode `hero` (Preis pro Held steigend wie `anomaly`)
+- **Story:**
+  1. „In a dusty arcade, a brass fortune teller sits inside a glass booth, her painted smile cracked. Three reels spin in her chest, and a lever as long as your arm waits beside her.“
+  2. „A plate below the coin slot reads: ‚Every fortune is fair. Not every fortune is kind.‘ Somewhere inside her, a bell is waiting to ring.“
+- **Rules:** „Every hero spins for themselves. The first spin costs 20 gold, every further spin 15 gold more. Spin as often as you dare.“
+- **Ablauf:** 3 Walzen, je 4 Symbole (Coin, Gem, Card, Rust), gleichverteilt, Zufall koop-synchron über `rng()`.
+  - **3 gleiche (6 %):** Coin: +`evL([100, 120, 140, 160])` gold · Gem: ein Epic gem · Card: choose 1 of 3 Epic cards · **Rust:** „Rust Jackpot: start your next 2 fights with 4 Rust.“
+  - **2 gleiche (56 %, nicht Rust):** Coin: +30 gold · Gem: ein Uncommon gem · Card: choose 1 of 3 Uncommon cards. (2× Rust: nichts.)
+  - **sonst:** nichts („The bell stays silent.“)
+- **Bild-Idee:** Glaskabine mit Messing-Wahrsagerin (Turban mit Zahnrad-Brosche), drei Walzen in der Brust sichtbar, roter Hebel; Optionskarten = je ein Walzensymbol.
+- **Warum spannend:** Persönliches Zocken mit sichtbar steigendem Preis; jeder Held entscheidet selbst, wann Schluss ist. Rust-Jackpot verbindet es mit dem Biom-Affix.
+
+### 7.7 The Pawnbroker of Hours – `pawn`, Citadel, mode `hero` (private Wahl)
+- **Story:**
+  1. „A narrow shop wedged between two clock towers. Behind the counter, an ancient automaton polishes a monocle, surrounded by shelves of pawned things – swords, rings, and a surprising number of left boots.“
+  2. „‚Leave something with me,‘ it rattles, ‚and time will make it better. Interest is paid in hours, not gold. Do come back.‘“
+- **Rules:** „Every hero may pawn one thing. Pawned things come back after your 4th fight from now (the biome boss counts) – if you live that long.“
+- **Optionen (pro Held):**
+  - **Pawn a card** – „Remove a card from your deck now (its gems return to your bag) and gain 30 gold. It comes back upgraded. If it was already upgraded, it comes back Foil.“
+  - **Pawn a gem** – „Hand over a gem (up to Epic). It comes back one tier higher.“
+  - **Pawn an hour** – „Choose 1 of 3 Rare cards now. Your next 3 fights start with 1 less Energy.“
+  - **Leave** – kein Effekt.
+- ⚠ Neu: **verzögerte Rückgabe** (Run-Flag pro Held mit Kampfzähler; Endet der Run vorher, ist das Pfand verloren – Text im Tooltip). „Fights“ zählt Kampfräume, Event-Kämpfe zählen mit.
+- **Bild-Idee:** Pfandleihe mit Gitterfenster, Automat mit Monokel, Regale voller Pfandmarken mit Uhren statt Zahlen; Optionskarten: Karte mit Pfandmarke, Edelstein mit Pfandmarke, Sanduhr mit Pfandmarke.
+- **Warum spannend:** Erstes Event mit Belohnung **in der Zukunft** – man schwächt sich jetzt bewusst für später (Karte fehlt 4 Kämpfe lang). Strategisch, gut im Koop zu besprechen.
+
+### 7.8 The Steam Tram – `tram`, Citadel, mode `vote`, Kampf-Option mit Gimmick
+- **Story:**
+  1. „A steam tram screeches to a halt beside you, its brass bell clanging. The driver's seat is empty, but the doors hiss open all the same.“
+  2. „On the roof, three masked figures are already prying open the cargo hatch. The tram will not wait long – it never does.“
+- **Optionen:**
+  - **Ride inside** – „All heroes heal 15% of their max HP.“ / „The tram carries you past the next room on the map: you skip it, and its reward.“ ⚠ Neu: **Raum überspringen** (Map-Funktion; Boss-/Elite-Pflichtraum nie überspringbar, nur der nächste normale Raum auf dem gewählten Pfad).
+  - **Fight on the roof** – „Fight the Tram Robbers on a moving tram.“ / „Victory: +`evL([60, 75, 90, 105])` gold and an Uncommon gem for every hero.“
+  - **Let it go** – kein Effekt.
+- **Event-Kampf „Tram Robbers“ (Gimmick, Regel 17b):** 2 Spring-Heel Stalker + **Rattlejaw, the Coupling Cutter** (Berserker, 80–90 HP: Hacksaw F12 / Uncouple: Block 10, Strength 1 / Cargo Toss Splash 7).
+  - **Tunnel!** (`tunnel`, Umgebungsstatus am Kampffeld, Unremovable): jeden **3. Rundenende** rast die Tram durch einen Tunnel: **jede Einheit (Helden und Gegner) ohne Block** nimmt Schaden in Höhe von 15 % ihrer max HP. Countdown-Symbol (Tunnelbogen mit Zahl) wie bei Steam Vents. Tooltip EN: „Tunnel in N rounds: everyone without Block takes damage equal to 15% of their max HP.“
+  - Gegenspiel: Block zum richtigen Zeitpunkt halten; Gegnern den Block wegschlagen (Brittle/Pierce/Rust), damit der Tunnel sie trifft.
+- **Bild-Idee:** Messing-Tram von der Seite auf Hochgleisen, Dampf aus dem Schornstein, drei maskierte Gestalten auf dem Dach; Optionskarten: Fahrkarte (Ride), Dach mit Brecheisen (Fight), Haltestellen-Schild (Let it go).
+- **Warum spannend:** Echte Weg-Entscheidung (Raum sparen + heilen vs. Kampf um Beute), Kampf mit Umgebungs-Gimmick, das Block-Timing belohnt.
+
+### 7.9 The Brass Grandmaster – `chess`, Citadel, mode `vote`, Kampf-Option mit Gimmick
+- **Story:**
+  1. „In the back of a smoky café sits a turbaned automaton behind a chessboard, its hand hovering over a pawn. A crowd of clockwork patrons falls silent as you enter.“
+  2. „It has never lost a game. Some say there is someone small hidden inside the cabinet. Nobody has ever dared to look.“
+- **Optionen:**
+  - **Challenge him** – „Fight the Brass Grandmaster.“ / „Victory: every hero chooses 1 of 3 Epic cards and gets a Rare gem.“
+  - **Study his games** – „Every hero pays 40 gold and upgrades 1 card of their choice.“
+  - **Peek inside the cabinet** – „50%: a hidden gnome flees and drops a Rare gem for every hero. 50%: he was not alone – fight 2 Workmasters.“ (Victory: normale Kampfbelohnung.)
+  - **Leave**
+- **Event-Gegner Brass Grandmaster** · 95–105 HP · **Anticipation** (`anticipate`, Unremovable): Er liest, welchen Kartentyp das Team in der **letzten** Heldenrunde am häufigsten gespielt hat, und kontert in seinem nächsten Zug – die Absicht ist also bereits sichtbar:
+  - meist **Attack** → **Fortify**: Block 20, Thorns 3.
+  - meist **Block** → **Breakthrough**: Piercing Attack 14, Brittle 1.
+  - meist **Skill/Power** oder Gleichstand → **Gambit**: Area Attack 7, Weak 1.
+  - Status EN: „Anticipation: counters the card type your team played most last round. Attacks: he fortifies. Block: he breaks through. Skills or Powers: he strikes everyone. Unremovable.“ Symbol: Schachspringer mit Auge.
+  - Gegenspiel: Typen bewusst mischen/wechseln; im Koop absprechen („diese Runde blocken wir, nächste schlagen wir“). Runde nach Fortify mit Brittle/Pierce arbeiten.
+- **Bild-Idee:** „Mechanischer Türke“: Automat mit Turban und Pfeife hinter einem Schrank mit Schachbrett, kleine Klappe am Schrank einen Spalt offen (zwei Gnom-Augen leuchten). Optionskarten: Schachkönig, Buch mit Partien, offene Schrankklappe, Tür.
+- **Warum spannend:** Kampf, der das eigene Spielmuster gegen das Team wendet – anders als alle bisherigen Event-Gegner. Gnom-Anspielung auf Archimedes.
+
+### 7.10 The Replicator – `replicator`, Citadel (passt auch allgemein), mode `hero`
+- **Story:**
+  1. „A machine the size of a wardrobe hums in an empty laboratory. Two glass chambers stand side by side, connected by a tangle of copper wire. A sign says: INSERT ORIGINAL. RECEIVE COPY. RESULTS MAY VARY.“
+  2. „The left chamber is spotless. The right one is scorched black, and something inside it is still smoking.“
+- **Rules:** „Every hero may use the machine once.“
+- **Optionen (pro Held):**
+  - **Careful copy** – „Pay 60 gold: copy a Common, Uncommon or Rare card. The copy has no gems and is not Foil.“
+  - **Overclocked copy** – „Copy any card, upgrades and Foil included (no gems). 25% chance the machine jams: you lose the original instead (its gems return to your bag).“
+  - **Recycle** – „Remove a card from your deck and gain 25 gold.“
+  - **Leave**
+- ⚠ Neu: **Karte kopieren** (gibt es als Event-Wirkung noch nicht; nur Kampf-Kopien in die Hand). Legendary-Kopien über „Overclocked“ bewusst möglich, aber mit Risiko.
+- **Bild-Idee:** Zwei Glaskammern mit Kupferspulen, Blitzbogen dazwischen, rechte Kammer verrußt; Optionskarten: zwei identische Karten, Karte mit Blitz und Rissen, Mülltonne mit Zahnrad.
+- **Warum spannend:** Deckbau-Kern (die eine Lieblingskarte verdoppeln) mit klarer Risiko-Abwägung; jeder Held für sich.
+
 ---
 
 ## 8. Lagerfeuer-Szene (`CAMPBG`) – mechanische Hintergrundtiere
@@ -433,21 +551,27 @@ Szene: Kleiner Hinterhof zwischen Messingrohren, Feuer in einem umgebauten Ofenk
 
 ---
 
-## 11. Offene Fragen an den Nutzer
-1. **Wind-Up Key:** Bleibt die gewonnene Stärke nach Ablauf (Vorschlag) oder geht sie wieder verloren (Feder entspannt sich, schwächer)? Und nur Gegner (Vorschlag) oder auch Helden?
-2. **Rust:** Wirkt „erste N Block pro Runde gehen verloren“ wie gewünscht, oder lieber „jede Block-Quelle −N“ (deutlich härter)? Max-Stapel 3 + Stufe ok?
-3. **Steam Vents:** Block ignorieren (Vorschlag), oder normal blockbar mit höherem Wert (z. B. 10 %)?
-4. **Boss P3:** Reicht „vorher töten“ als Gegenspiel für Teams ohne Ice, oder soll ein zweites Kühlmittel dazu (z. B. Block, der an den Core „abgegeben“ wird)? Soll Meltdown ihn wirklich selbst verletzen (20 %)?
-5. **Great Clock:** Deckel „höchstens 1× pro Runde zurückdrehen“ (2× bei 3–4 Helden) ok? Ohne Deckel steht die Uhr bei Mehrfachtreffer-Teams für immer still.
-6. **Brass Hydra:** 4. Kopf bei 3–4 Helden (füllt die Platzgrenze) oder immer 3?
-7. **Berge-Elite Grimhorn & Rider:** passt die Richtung (Reihenfolge-Entscheidung)? Alternativ-Ideen wären ein Lawinen-Riese mit Schneelast (Burn schmilzt sie) – ähnelt aber dem Juggernaut-Prinzip.
-8. **Time Vault:** „Upgrade entfernen“ als Preis ok oder lieber Gold?
-9. **Schrift:** `IM Fell English SC` oder `Rye`?
+## 11. Offene Fragen an den Nutzer (Stand Rev. 2)
+1. **Wind-Up Key:** Bleibt die gewonnene Stärke nach Ablauf (Vorschlag) oder geht sie wieder verloren? Nur Gegner (Vorschlag) oder auch Helden?
+2. **Marionettist:** Ok, dass Helden ohne Cleanse nur über Block + Fäden-Reißen (66/33 %) gegensteuern (≈ +12 %)? Alternative: zusätzlich „jede gespielte Skill-Karte schneidet 1 eigenen String“. Und bei 3–4 Helden: dürfen mehrere Faden-Helden denselben Tank schlagen (Vorschlag) oder verteilt?
+3. **Juggernaut-Name:** The Steam Dreadnought (Favorit), The Boilerclad Engine oder The Brass Behemoth?
+4. **Great Clock:** Werte ok (Start 3, max 4, Toll 22 Area, Toll alle 4 Züge ohne Gegenspiel)? „Letzte Chance“ (Toll fällt aus, wenn in der Toll-Runde noch zurückgedreht wird) ok?
+5. **Build your Buddy:** Nur noch im Citadel heißt: in Runs ohne Citadel gibt es Buddy gar nicht mehr. So gewollt?
+6. **Rust:** „erste N Block pro Runde gehen verloren“ oder härter „jede Block-Quelle −N“? Max-Stapel 3 + Stufe ok?
+7. **Steam Vents:** Block ignorieren (Vorschlag) oder blockbar mit 10 %?
+8. **Boss P3:** Reicht „vorher töten“ ohne Ice, oder zweites Kühlmittel? Meltdown verletzt ihn selbst (20 %) – ok?
+9. **Time Vault:** „Upgrade entfernen“ als Preis oder lieber Gold?
+10. **Neue Events 7.6–7.10:** Welche sollen rein? Drei bringen neue Wirkungen (verzögerte Rückgabe, Raum überspringen, Karte kopieren). Mit Buddy hätte die Citadel dann bis zu 10 Events – Vorschlag: 4 Basis (7.1–7.4) + Buddy + 2–3 der neuen.
+11. **Schrift:** `IM Fell English SC` oder `Rye`?
 
 ## 12. Notizen für den Umsetzer (gesammelt)
 - Biom-Reihenfolge zufällig ohne Wiederholung (Abschnitt 0).
-- Neue Status: `rust`, `windUp`, `threaded`, `spareHeads`, `inSync`, `tempo`, `outOfSync`, `offBeat`, `hours`, `dome`, `rebuild`, `meltdown`, `coolant`, `hauled`, `mounted`, `spotted`, `stampede`, `dismounted`, Event: `spinUp`, `clamped`, `faulty`, `pendulum`. Alle Gimmick-Status Unremovable außer `rust`, `spotted` (reinigbar). Debuffs (`rust`, `spotted`, `hauled`, `clamped`) brauchen `DBF_FX` + `DBF_COL` + Klang; Symbole mit `tests/stfit_measure.py` prüfen. Neue Buffs (`windUp`, `tempo`) in `buffs-mehrfach.md` eintragen (Projekt-Doc, Sync durch Hauptchat). Glossar/Hover-Keywords für Rust, Wind-Up, Steam Vents.
-- Mehrteil-Gegner (Hydra-Köpfe, Boss-Arme, Reactor Core, Reiter) brauchen Einheiten-Bindung ohne Flucht-Regel; Platzgrenze 5 beachten.
-- Juggernaut: `BIOMES.mountain.elites` → `grimhorn`, `BIOMES.citadel.elites` enthält `juggernaut`; Generator-Text +3 → +2 korrigieren.
-- `gegnerliste.md` neu erzeugen (`tools/gegnerliste.py`) und `events-uebersicht.md` um die 4 Events ergänzen (Regel 15), Sim 1/2/4 Helden für alle Elites/Boss (±10 %).
-- Checkliste-Erinnerung an den Nutzer: Kartenbilder sind hier nicht betroffen; offen bleiben Grafik (alle Gegner, Boss-Zustände, Hintergründe, Lagerfeuer), Musik/Ambient, Sim-Bot-Logik (Hydra-Fokus, Twins-Freeze, Clock-Mehrfachtreffer, Core-Ice), Koop-Test.
+- **Brass Hydra gestrichen** [Nutzer]: Status `threaded`/`spareHeads` und Kopf-Einheiten entfallen ersatzlos (keine Reste anlegen).
+- Neue Status: `rust`, `windUp`, `strings`, `puppetmaster`, `inSync`, `tempo`, `outOfSync`, `offBeat`, `hours`, `dome`, `rebuild`, `meltdown`, `coolant`, `hauled`, `mounted`, `spotted`, `stampede`, `dismounted`, Event: `spinUp`, `clamped`, `faulty`, `pendulum`, `tunnel`, `anticipate`. Alle Gimmick-Status Unremovable außer `rust`, `spotted`, `strings` (reinigbar). Debuffs (`rust`, `spotted`, `strings`, `hauled`, `clamped`) brauchen `DBF_FX` + `DBF_COL` + Klang; Symbole mit `tests/stfit_measure.py` prüfen. Neue Buffs (`windUp`, `tempo`) in `buffs-mehrfach.md` (Projekt-Doc, Sync durch Hauptchat). Glossar/Hover-Keywords für Rust, Wind-Up, Steam Vents, Strings.
+- Mehrteil-Gegner (Boss-Arme, Reactor Core, Reiter) brauchen Einheiten-Bindung ohne Flucht-Regel; Platzgrenze 5.
+- Juggernaut: Key bleibt `juggernaut`, Anzeigename nach Nutzerwahl (Favorit „The Steam Dreadnought“); `BIOMES.mountain.elites` → `grimhorn`, `BIOMES.citadel.elites` = `['juggernaut','marionettist','gearworktwins','greatclock']`; Generator-Text +3 → +2.
+- Great Clock: Rückdreh-Zähler pro Runde, Schwelle `3 + NH()`, Deckel 1×/Runde für alle Heldenzahlen; Toll-Absicht bei Hours 0 und Rücknahme bei „letzter Chance“.
+- Buddy-Event: aus `EVENT_TYPES` in `BIOME_EVENTS.citadel` verschieben, Story/Szenenbild tauschen (7.5).
+- Boss-Optik: Archimedes ist jetzt ein **verrückter Gnom-Erfinder** in der Maschine (Grafiker separat, Abschnitt 5).
+- `gegnerliste.md` neu erzeugen (`tools/gegnerliste.py`), `events-uebersicht.md` um die Citadel-Events + Buddy-Umzug ergänzen (Regel 15), Sim 1/2/4 Helden für alle Elites/Boss (±10 %).
+- Checkliste-Erinnerung an den Nutzer: offen bleiben Grafik (alle Gegner inkl. Marionettist, Boss-Zustände, Hintergründe, Lagerfeuer, Event-Szenenbilder), Musik/Ambient, Sim-Bot-Logik (Marionettist-Cleanse, Twins-Freeze, Clock-Einzeltreffer, Core-Ice), Koop-Test.
