@@ -17,6 +17,10 @@ _files += ['ferrycoin.js']   # 06.12.: Muenze des Faehrmanns (Nacht-Event) – D
 _files += ['roomfade.js']   # 06.12.: Blende bei Event -> Lagerfeuer/Karawanen-Laden
 _files += ['floatfx.js']   # 06.12.: Schwebetext nur fuer Schaden/Heilung/Fehlschlag/Einmal-Ereignisse, sonst Animation (Regel 11)
 _files += ['evfix.js']   # 06.12.: Event-Pruefung: Forge-Text, Optionskarten (Forge/Anomaly/Buddy/Gilde), Event-Fenster passt immer auf den Schirm
+_files += ['citadel.js', 'citadel_bg.js', 'citadel_camp.js']   # 06.12.: Clockwork Citadel Phase 1 (Rahmen, Hintergrund, Lagerfeuer); citadel_affix.js/citadel_elites.js folgen
+_files += [f for f in ['citadel_affix.js', 'citadel_elites.js'] if _os.path.exists(_D + f)]
+_files += ['eliteatk.js']   # 06.12.: Angriffs-Animationen Elites/Bosse/Event-Elites (Koerper/Waffe, Projektil, Treffer im Thema)
+_files += ['citadel_fx.js']   # 06.12.: Citadel Phase 2 – Angriffs-/Todes-Animationen, Klaenge, Rust-Absicht der Citadel-Gegner
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -27,6 +31,12 @@ _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'leaderboard.css'): s = s.replace('</head>', '<style>' + open(_D + 'leaderboard.css').read() + '</style></head>', 1)
+# 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
+R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
+R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')
+R('const CAMP_FIRE = () => {', 'const CAMP_FIRE_BASE = () => {')
+R('const SHOPBG = () => {', 'const SHOPBG_BASE = () => {')
+R('base + (e.status.strength || 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)', 'base + (e.status.strength || 0) + (typeof citWindPend === "function" ? citWindPend(e) : 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)')
 # Mark: höchstens +30 %
 _n0 = len(_re.findall(r'(\b[\w.]+)\.status\.mark / 100', s))
 s = _re.sub(r'(\b[\w.]+)\.status\.mark / 100', r'Math.min(MARK_CAP, \1.status.mark) / 100', s)
