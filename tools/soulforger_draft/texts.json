@@ -1,0 +1,1400 @@
+[
+ {
+  "k": "sf_wardforge",
+  "v": " N",
+  "cost": 1,
+  "txt": "Forge a Spirit Ward for the target hero. Gain 3 Block . Any hero"
+ },
+ {
+  "k": "sf_wardforge",
+  "v": " +",
+  "cost": 1,
+  "txt": "Forge a Spirit Ward for the target hero. Gain 5 Block . Any hero"
+ },
+ {
+  "k": "sf_wardforge",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Forge a Spirit Ward for the target hero. Gain 5 Block . Any hero"
+ },
+ {
+  "k": "sf_wardforge",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Forge a Spirit Ward for the target hero. Gain 8 Block . Any hero"
+ },
+ {
+  "k": "sf_holdline",
+  "v": " N",
+  "cost": 2,
+  "txt": "Gain 11 Block . Taunt . Self only"
+ },
+ {
+  "k": "sf_holdline",
+  "v": " +",
+  "cost": 2,
+  "txt": "Gain 14 Block . Taunt . Self only"
+ },
+ {
+  "k": "sf_holdline",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Gain 17 Block . Taunt . Self only"
+ },
+ {
+  "k": "sf_holdline",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Gain 21 Block . Taunt . Self only"
+ },
+ {
+  "k": "sf_shoulder",
+  "v": " N",
+  "cost": 1,
+  "txt": "Gain 4 Block . The target hero gains 4 Block . Any ally"
+ },
+ {
+  "k": "sf_shoulder",
+  "v": " +",
+  "cost": 1,
+  "txt": "Gain 6 Block . The target hero gains 6 Block . Any ally"
+ },
+ {
+  "k": "sf_shoulder",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Gain 6 Block . The target hero gains 6 Block . Any ally"
+ },
+ {
+  "k": "sf_shoulder",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Gain 9 Block . The target hero gains 9 Block . Any ally"
+ },
+ {
+  "k": "sf_anvilbrace",
+  "v": " N",
+  "cost": 1,
+  "txt": "Gain 6 Block . If another hero has Block : gain 3 more Block . Self only"
+ },
+ {
+  "k": "sf_anvilbrace",
+  "v": " +",
+  "cost": 1,
+  "txt": "Gain 8 Block . If another hero has Block : gain 3 more Block . Self only"
+ },
+ {
+  "k": "sf_anvilbrace",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Gain 9 Block . If another hero has Block : gain 5 more Block . Self only"
+ },
+ {
+  "k": "sf_anvilbrace",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Gain 12 Block . If another hero has Block : gain 5 more Block . Self only"
+ },
+ {
+  "k": "sf_rimstrike",
+  "v": " N",
+  "cost": 1,
+  "txt": "Deal 5 damage. If you have 10 or more Block : deal 5 more damage."
+ },
+ {
+  "k": "sf_rimstrike",
+  "v": " +",
+  "cost": 1,
+  "txt": "Deal 7 damage. If you have 10 or more Block : deal 6 more damage."
+ },
+ {
+  "k": "sf_rimstrike",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Deal 8 damage. If you have 10 or more Block : deal 8 more damage."
+ },
+ {
+  "k": "sf_rimstrike",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Deal 11 damage. If you have 10 or more Block : deal 9 more damage."
+ },
+ {
+  "k": "sf_bracefor",
+  "v": " N",
+  "cost": 1,
+  "txt": "The target hero gains 6 Block . If the target is below 50% HP: 3 more Block . Any hero"
+ },
+ {
+  "k": "sf_bracefor",
+  "v": " +",
+  "cost": 1,
+  "txt": "The target hero gains 8 Block . If the target is below 50% HP: 4 more Block . Any hero"
+ },
+ {
+  "k": "sf_bracefor",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "The target hero gains 9 Block . If the target is below 50% HP: 5 more Block . Any hero"
+ },
+ {
+  "k": "sf_bracefor",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "The target hero gains 12 Block . If the target is below 50% HP: 6 more Block . Any hero"
+ },
+ {
+  "k": "sf_hotiron",
+  "v": " N",
+  "cost": 1,
+  "txt": "Deal 6 damage. The next Equipment you forge this round is Tempered ."
+ },
+ {
+  "k": "sf_hotiron",
+  "v": " +",
+  "cost": 1,
+  "txt": "Deal 9 damage. The next Equipment you forge this round is Tempered ."
+ },
+ {
+  "k": "sf_hotiron",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Deal 9 damage. The next Equipment you forge this round is Tempered ."
+ },
+ {
+  "k": "sf_hotiron",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Deal 14 damage. The next Equipment you forge this round is Tempered ."
+ },
+ {
+  "k": "sf_honededge",
+  "v": " N",
+  "cost": 1,
+  "txt": "Forge a Spirit Weapon for the target hero. The target hero draws 1 card. Any hero"
+ },
+ {
+  "k": "sf_honededge",
+  "v": " +",
+  "cost": 1,
+  "txt": "Forge a Tempered Spirit Weapon for the target hero. The target hero draws 1 card. Any hero"
+ },
+ {
+  "k": "sf_honededge",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Forge a Spirit Weapon for the target hero. The target hero draws 2 cards. Any hero"
+ },
+ {
+  "k": "sf_honededge",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Forge a Tempered Spirit Weapon for the target hero. The target hero draws 2 cards. Any hero"
+ },
+ {
+  "k": "sf_platefit",
+  "v": " N",
+  "cost": 1,
+  "txt": "Forge a Spirit Armor for the target hero. If the target has no Block : Temper the Spirit Armor. Any hero"
+ },
+ {
+  "k": "sf_platefit",
+  "v": " +",
+  "cost": 1,
+  "txt": "Forge a Spirit Armor for the target hero. Draw 1 card. If the target has no Block : Temper the Spirit Armor. Any hero"
+ },
+ {
+  "k": "sf_platefit",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Forge a Spirit Armor ( 6 Block per round) for the target hero. If the target has no Block : Temper the Spirit Armor. Any hero"
+ },
+ {
+  "k": "sf_platefit",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Forge a Spirit Armor ( 6 Block per round) for the target hero. Draw 1 card. If the target has no Block : Temper the Spirit Armor. Any hero"
+ },
+ {
+  "k": "sf_helmsmith",
+  "v": " N",
+  "cost": 1,
+  "txt": "Forge a Spirit Helmet for the target hero. Draw 1 card. Any hero"
+ },
+ {
+  "k": "sf_helmsmith",
+  "v": " +",
+  "cost": 1,
+  "txt": "Forge a Tempered Spirit Helmet for the target hero. Draw 1 card. Any hero"
+ },
+ {
+  "k": "sf_helmsmith",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Forge a Spirit Helmet for the target hero. Draw 2 cards. Any hero"
+ },
+ {
+  "k": "sf_helmsmith",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Forge a Tempered Spirit Helmet for the target hero. Draw 2 cards. Any hero"
+ },
+ {
+  "k": "sf_scraphaul",
+  "v": " N",
+  "cost": 1,
+  "txt": "Salvage 1 Equipment in the target hero's hand. Draw 2 cards. Any hero"
+ },
+ {
+  "k": "sf_scraphaul",
+  "v": " +",
+  "cost": 1,
+  "txt": "Salvage 1 Equipment in the target hero's hand. Draw 3 cards. Any hero"
+ },
+ {
+  "k": "sf_scraphaul",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Salvage 1 Equipment in the target hero's hand. Draw 2 cards. The target hero draws 1 card. Any hero"
+ },
+ {
+  "k": "sf_scraphaul",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Salvage 1 Equipment in the target hero's hand. Draw 3 cards. The target hero draws 2 cards. Any hero"
+ },
+ {
+  "k": "raise_banner",
+  "v": " N",
+  "cost": 2,
+  "txt": "Forge a Spirit Banner for the target hero. Any hero"
+ },
+ {
+  "k": "raise_banner",
+  "v": " +",
+  "cost": 1,
+  "txt": "Forge a Spirit Banner for the target hero. Any hero"
+ },
+ {
+  "k": "raise_banner",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Forge a Tempered Spirit Banner for the target hero. Any hero"
+ },
+ {
+  "k": "raise_banner",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Forge a Tempered Spirit Banner for the target hero. Any hero"
+ },
+ {
+  "k": "sf_anviloath",
+  "v": " N",
+  "cost": 2,
+  "txt": "Gain 9 Block . ALL other heroes gain 3 Block . Self only"
+ },
+ {
+  "k": "sf_anviloath",
+  "v": " +",
+  "cost": 2,
+  "txt": "Gain 12 Block . ALL other heroes gain 4 Block . Self only"
+ },
+ {
+  "k": "sf_anviloath",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Gain 14 Block . ALL other heroes gain 5 Block . Self only"
+ },
+ {
+  "k": "sf_anviloath",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Gain 18 Block . ALL other heroes gain 6 Block . Self only"
+ },
+ {
+  "k": "sf_bulwarkslam",
+  "v": " N",
+  "cost": 1,
+  "txt": "Deal damage equal to your Block ."
+ },
+ {
+  "k": "sf_bulwarkslam",
+  "v": " +",
+  "cost": 0,
+  "txt": "Deal damage equal to your Block ."
+ },
+ {
+  "k": "sf_bulwarkslam",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Deal 4 damage plus damage equal to your Block ."
+ },
+ {
+  "k": "sf_bulwarkslam",
+  "v": " Foil+",
+  "cost": 0,
+  "txt": "Deal 4 damage plus damage equal to your Block ."
+ },
+ {
+  "k": "sf_challenge",
+  "v": " N",
+  "cost": 1,
+  "txt": "Taunt . Apply 1 Weak to ALL enemies. Self only"
+ },
+ {
+  "k": "sf_challenge",
+  "v": " +",
+  "cost": 1,
+  "txt": "Taunt . Apply 2 Weak to ALL enemies. Self only"
+ },
+ {
+  "k": "sf_challenge",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Taunt . Apply 2 Weak to ALL enemies. Self only"
+ },
+ {
+  "k": "sf_challenge",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Taunt . Apply 3 Weak to ALL enemies. Self only"
+ },
+ {
+  "k": "sf_shieldecho",
+  "v": " N",
+  "cost": 1,
+  "txt": "The target hero gains Block equal to your Block , max 10 . Any ally"
+ },
+ {
+  "k": "sf_shieldecho",
+  "v": " +",
+  "cost": 1,
+  "txt": "The target hero gains Block equal to your Block , max 14 . Any ally"
+ },
+ {
+  "k": "sf_shieldecho",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "The target hero gains Block equal to your Block , max 15 . Any ally"
+ },
+ {
+  "k": "sf_shieldecho",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "The target hero gains Block equal to your Block , max 21 . Any ally"
+ },
+ {
+  "k": "sf_swiftboots",
+  "v": " N",
+  "cost": 1,
+  "txt": "Forge Spirit Boots for the target hero. Draw 1 card. Any hero"
+ },
+ {
+  "k": "sf_swiftboots",
+  "v": " +",
+  "cost": 1,
+  "txt": "Forge Spirit Boots for the target hero. Draw 2 cards. Any hero"
+ },
+ {
+  "k": "sf_swiftboots",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Forge Spirit Boots for the target hero. Draw 1 card. The target hero draws 1 card. Any hero"
+ },
+ {
+  "k": "sf_swiftboots",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Forge Spirit Boots for the target hero. Draw 2 cards. The target hero draws 1 card. Any hero"
+ },
+ {
+  "k": "sf_reforge",
+  "v": " N",
+  "cost": 0,
+  "txt": "Salvage 1 Equipment in the target hero's hand. Choose and forge a Spirit Ward, Armor, Weapon or Helmet for the target hero. Any hero"
+ },
+ {
+  "k": "sf_reforge",
+  "v": " +",
+  "cost": 0,
+  "txt": "Salvage 1 Equipment in the target hero's hand. Choose and forge a Tempered Spirit Ward, Armor, Weapon or Helmet for the target hero. Any hero"
+ },
+ {
+  "k": "sf_reforge",
+  "v": " Foil",
+  "cost": 0,
+  "txt": "Salvage 1 Equipment in the target hero's hand. Choose and forge a Spirit Ward, Armor, Weapon or Helmet for the target hero. Draw 1 card. Any hero"
+ },
+ {
+  "k": "sf_reforge",
+  "v": " Foil+",
+  "cost": 0,
+  "txt": "Salvage 1 Equipment in the target hero's hand. Choose and forge a Tempered Spirit Ward, Armor, Weapon or Helmet for the target hero. Draw 1 card. Any hero"
+ },
+ {
+  "k": "sf_meltdown",
+  "v": " N",
+  "cost": 0,
+  "txt": "Salvage 1 Equipment in the target hero's hand. The target hero gains 6 Block . Any hero"
+ },
+ {
+  "k": "sf_meltdown",
+  "v": " +",
+  "cost": 0,
+  "txt": "Salvage 1 Equipment in the target hero's hand. The target hero gains 9 Block . Any hero"
+ },
+ {
+  "k": "sf_meltdown",
+  "v": " Foil",
+  "cost": 0,
+  "txt": "Salvage 1 Equipment in the target hero's hand. The target hero gains 9 Block . Any hero"
+ },
+ {
+  "k": "sf_meltdown",
+  "v": " Foil+",
+  "cost": 0,
+  "txt": "Salvage 1 Equipment in the target hero's hand. The target hero gains 14 Block . Any hero"
+ },
+ {
+  "k": "sf_hardened",
+  "v": " N",
+  "cost": 1,
+  "txt": "The newest Equipment you forged in the target hero's hand gains Durability 2 . Any hero"
+ },
+ {
+  "k": "sf_hardened",
+  "v": " +",
+  "cost": 0,
+  "txt": "The newest Equipment you forged in the target hero's hand gains Durability 2 . Any hero"
+ },
+ {
+  "k": "sf_hardened",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "The newest Equipment you forged in the target hero's hand gains Durability 3 . Any hero"
+ },
+ {
+  "k": "sf_hardened",
+  "v": " Foil+",
+  "cost": 0,
+  "txt": "The newest Equipment you forged in the target hero's hand gains Durability 3 . Any hero"
+ },
+ {
+  "k": "sf_qualitycheck",
+  "v": " N",
+  "cost": 1,
+  "txt": "Temper up to 2 Equipment in the target hero's hand. Draw 1 card. Any hero"
+ },
+ {
+  "k": "sf_qualitycheck",
+  "v": " +",
+  "cost": 0,
+  "txt": "Temper up to 2 Equipment in the target hero's hand. Draw 1 card. Any hero"
+ },
+ {
+  "k": "sf_qualitycheck",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Temper up to 2 Equipment in the target hero's hand. Draw 2 cards. Any hero"
+ },
+ {
+  "k": "sf_qualitycheck",
+  "v": " Foil+",
+  "cost": 0,
+  "txt": "Temper up to 2 Equipment in the target hero's hand. Draw 2 cards. Any hero"
+ },
+ {
+  "k": "sf_sparkfall",
+  "v": " N",
+  "cost": 2,
+  "txt": "Deal 10 damage. Each hero holding Equipment you forged gains 3 Block ."
+ },
+ {
+  "k": "sf_sparkfall",
+  "v": " +",
+  "cost": 2,
+  "txt": "Deal 13 damage. Each hero holding Equipment you forged gains 4 Block ."
+ },
+ {
+  "k": "sf_sparkfall",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Deal 15 damage. Each hero holding Equipment you forged gains 5 Block ."
+ },
+ {
+  "k": "sf_sparkfall",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Deal 20 damage. Each hero holding Equipment you forged gains 6 Block ."
+ },
+ {
+  "k": "soul_interception",
+  "v": " N",
+  "cost": 2,
+  "txt": "Gain 10 Block . Redirect the next single-target attack against the target hero to yourself. Any ally"
+ },
+ {
+  "k": "soul_interception",
+  "v": " +",
+  "cost": 2,
+  "txt": "Gain 13 Block . Redirect the next single-target attack against the target hero to yourself. Any ally"
+ },
+ {
+  "k": "soul_interception",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Gain 15 Block . Redirect the next single-target attack against the target hero to yourself. Any ally"
+ },
+ {
+  "k": "soul_interception",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Gain 20 Block . Redirect the next single-target attack against the target hero to yourself. Any ally"
+ },
+ {
+  "k": "emergency_forge",
+  "v": " N",
+  "cost": 1,
+  "txt": "Forge a Spirit Ward for the target hero. If the target is below 25% HP: Temper the Spirit Ward. Any hero"
+ },
+ {
+  "k": "emergency_forge",
+  "v": " +",
+  "cost": 0,
+  "txt": "Forge a Spirit Ward for the target hero. If the target is below 25% HP: Temper the Spirit Ward. Any hero"
+ },
+ {
+  "k": "emergency_forge",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Forge a Spirit Ward for the target hero. The Spirit Ward grants 8 Block . If the target is below 25% HP: Temper the Spirit Ward. Any hero"
+ },
+ {
+  "k": "emergency_forge",
+  "v": " Foil+",
+  "cost": 0,
+  "txt": "Forge a Spirit Ward for the target hero. The Spirit Ward grants 8 Block . If the target is below 25% HP: Temper the Spirit Ward. Any hero"
+ },
+ {
+  "k": "sf_soulrampart",
+  "v": " N",
+  "cost": 2,
+  "txt": "Gain 5 Block . Gain Block equal to the other heroes' total Block , max 20 . Self only"
+ },
+ {
+  "k": "sf_soulrampart",
+  "v": " +",
+  "cost": 2,
+  "txt": "Gain 7 Block . Gain Block equal to the other heroes' total Block , max 20 . Self only"
+ },
+ {
+  "k": "sf_soulrampart",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Gain 8 Block . Gain Block equal to the other heroes' total Block , max 20 . Self only"
+ },
+ {
+  "k": "sf_soulrampart",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Gain 11 Block . Gain Block equal to the other heroes' total Block , max 20 . Self only"
+ },
+ {
+  "k": "sf_soulaegis",
+  "v": " N",
+  "cost": 1,
+  "txt": "The target hero takes 30 % less damage this round. Gain 5 Block . Any ally"
+ },
+ {
+  "k": "sf_soulaegis",
+  "v": " +",
+  "cost": 1,
+  "txt": "The target hero takes 40 % less damage this round. Gain 5 Block . Any ally"
+ },
+ {
+  "k": "sf_soulaegis",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "The target hero takes 45 % less damage this round. Gain 8 Block . Any ally"
+ },
+ {
+  "k": "sf_soulaegis",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "The target hero takes 60 % less damage this round. Gain 8 Block . Any ally"
+ },
+ {
+  "k": "sf_ironretort",
+  "v": " N",
+  "cost": 1,
+  "txt": "Until the end of the fight: Whenever an enemy attack hits you, deal 4 damage to the attacker. Vanish"
+ },
+ {
+  "k": "sf_ironretort",
+  "v": " +",
+  "cost": 1,
+  "txt": "Until the end of the fight: Whenever an enemy attack hits you, deal 6 damage to the attacker. Vanish"
+ },
+ {
+  "k": "sf_ironretort",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Until the end of the fight: Whenever an enemy attack hits you, deal 6 damage to the attacker. Vanish"
+ },
+ {
+  "k": "sf_ironretort",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Until the end of the fight: Whenever an enemy attack hits you, deal 9 damage to the attacker. Vanish"
+ },
+ {
+  "k": "master_smith",
+  "v": " N",
+  "cost": 2,
+  "txt": "Forge a Tempered Spirit Armor for the target hero. Any hero"
+ },
+ {
+  "k": "master_smith",
+  "v": " +",
+  "cost": 1,
+  "txt": "Forge a Tempered Spirit Armor for the target hero. Any hero"
+ },
+ {
+  "k": "master_smith",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Forge a Tempered Spirit Armor for the target hero. The Spirit Armor grants 6 Block per round before Temper . Any hero"
+ },
+ {
+  "k": "master_smith",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Forge a Tempered Spirit Armor for the target hero. The Spirit Armor grants 6 Block per round before Temper . Any hero"
+ },
+ {
+  "k": "personal_commission",
+  "v": " N",
+  "cost": 2,
+  "txt": "Forge the target hero's Tailored Gift and a Spirit Ward. Any hero"
+ },
+ {
+  "k": "personal_commission",
+  "v": " +",
+  "cost": 1,
+  "txt": "Forge the target hero's Tailored Gift and a Spirit Ward. Any hero"
+ },
+ {
+  "k": "personal_commission",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Forge the target hero's Tailored Gift and a Spirit Ward. Temper the Spirit Ward. Any hero"
+ },
+ {
+  "k": "personal_commission",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Forge the target hero's Tailored Gift and a Spirit Ward. Temper the Spirit Ward. Any hero"
+ },
+ {
+  "k": "sf_reinforced",
+  "v": " N",
+  "cost": 2,
+  "txt": "Forge a Spirit Armor with Durability 2 for the target hero. Any hero"
+ },
+ {
+  "k": "sf_reinforced",
+  "v": " +",
+  "cost": 2,
+  "txt": "Forge a Tempered Spirit Armor with Durability 2 for the target hero. Any hero"
+ },
+ {
+  "k": "sf_reinforced",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Forge a Spirit Armor with Durability 3 for the target hero. Any hero"
+ },
+ {
+  "k": "sf_reinforced",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Forge a Tempered Spirit Armor with Durability 3 for the target hero. Any hero"
+ },
+ {
+  "k": "sf_shatteredguard",
+  "v": " N",
+  "cost": 1,
+  "txt": "Until the end of the fight: Whenever Equipment you forged breaks, ALL heroes gain 6 Block . Vanish"
+ },
+ {
+  "k": "sf_shatteredguard",
+  "v": " +",
+  "cost": 1,
+  "txt": "Until the end of the fight: Whenever Equipment you forged breaks, ALL heroes gain 8 Block . Vanish"
+ },
+ {
+  "k": "sf_shatteredguard",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Until the end of the fight: Whenever Equipment you forged breaks, ALL heroes gain 9 Block . Vanish"
+ },
+ {
+  "k": "sf_shatteredguard",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Until the end of the fight: Whenever Equipment you forged breaks, ALL heroes gain 12 Block . Vanish"
+ },
+ {
+  "k": "sf_lastingcraft",
+  "v": " N",
+  "cost": 2,
+  "txt": "Forge a Spirit Ward with Durability 2 for the target hero. Its first use grants 5 more Block . Any hero"
+ },
+ {
+  "k": "sf_lastingcraft",
+  "v": " +",
+  "cost": 2,
+  "txt": "Forge a Spirit Ward with Durability 2 for the target hero. Its first use grants 8 more Block . Any hero"
+ },
+ {
+  "k": "sf_lastingcraft",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Forge a Spirit Ward with Durability 3 for the target hero. Its first use grants 5 more Block . Any hero"
+ },
+ {
+  "k": "sf_lastingcraft",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Forge a Spirit Ward with Durability 3 for the target hero. Its first use grants 8 more Block . Any hero"
+ },
+ {
+  "k": "sf_reclamation",
+  "v": " N",
+  "cost": 1,
+  "txt": "Salvage 2 Equipment in your team's hands. Choose and forge a Tempered Equipment for the target hero. Any hero"
+ },
+ {
+  "k": "sf_reclamation",
+  "v": " +",
+  "cost": 0,
+  "txt": "Salvage 2 Equipment in your team's hands. Choose and forge a Tempered Equipment for the target hero. Any hero"
+ },
+ {
+  "k": "sf_reclamation",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Salvage 2 Equipment in your team's hands. Choose and forge a Tempered Equipment for the target hero. The target hero draws 1 card. Any hero"
+ },
+ {
+  "k": "sf_reclamation",
+  "v": " Foil+",
+  "cost": 0,
+  "txt": "Salvage 2 Equipment in your team's hands. Choose and forge a Tempered Equipment for the target hero. The target hero draws 1 card. Any hero"
+ },
+ {
+  "k": "full_equipment",
+  "v": " N",
+  "cost": 3,
+  "txt": "Forge a Spirit Armor, Spirit Weapon and Spirit Ward for the target hero. Any hero"
+ },
+ {
+  "k": "full_equipment",
+  "v": " +",
+  "cost": 2,
+  "txt": "Forge a Spirit Armor, Spirit Weapon and Spirit Ward for the target hero. Any hero"
+ },
+ {
+  "k": "full_equipment",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "Forge a Spirit Armor, Spirit Weapon and Spirit Ward for the target hero. All three are Tempered . Any hero"
+ },
+ {
+  "k": "full_equipment",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Forge a Spirit Armor, Spirit Weapon and Spirit Ward for the target hero. All three are Tempered . Any hero"
+ },
+ {
+  "k": "recycling_forge",
+  "v": " N",
+  "cost": 2,
+  "txt": "Until the end of the fight: At round end, Salvage up to 1 unused Equipment . Forge a Spirit Ward per item at the start of the next round. Vanish"
+ },
+ {
+  "k": "recycling_forge",
+  "v": " +",
+  "cost": 1,
+  "txt": "Until the end of the fight: At round end, Salvage up to 1 unused Equipment . Forge a Spirit Ward per item at the start of the next round. Vanish"
+ },
+ {
+  "k": "recycling_forge",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Until the end of the fight: At round end, Salvage up to 2 unused Equipment . Forge a Spirit Ward per item at the start of the next round. Vanish"
+ },
+ {
+  "k": "recycling_forge",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Until the end of the fight: At round end, Salvage up to 2 unused Equipment . Forge a Spirit Ward per item at the start of the next round. Vanish"
+ },
+ {
+  "k": "sf_finalstrike",
+  "v": " N",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever Equipment you forged breaks, deal 12 damage to ALL enemies. Vanish"
+ },
+ {
+  "k": "sf_finalstrike",
+  "v": " +",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever Equipment you forged breaks, deal 16 damage to ALL enemies. Vanish"
+ },
+ {
+  "k": "sf_finalstrike",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever Equipment you forged breaks, deal 18 damage to ALL enemies. Vanish"
+ },
+ {
+  "k": "sf_finalstrike",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever Equipment you forged breaks, deal 24 damage to ALL enemies. Vanish"
+ },
+ {
+  "k": "sf_phoenixforge",
+  "v": " N",
+  "cost": 2,
+  "txt": "Return up to 2 Equipment without Durability used this round to their owners' hands. Vanish"
+ },
+ {
+  "k": "sf_phoenixforge",
+  "v": " +",
+  "cost": 2,
+  "txt": "Return up to 3 Equipment without Durability used this round to their owners' hands. Vanish"
+ },
+ {
+  "k": "sf_phoenixforge",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Return up to 2 Equipment without Durability used this round to their owners' hands. They are Tempered . Vanish"
+ },
+ {
+  "k": "sf_phoenixforge",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Return up to 3 Equipment without Durability used this round to their owners' hands. They are Tempered . Vanish"
+ },
+ {
+  "k": "sf_armory",
+  "v": " N",
+  "cost": 3,
+  "txt": "Forge a Spirit Ward for each hero."
+ },
+ {
+  "k": "sf_armory",
+  "v": " +",
+  "cost": 3,
+  "txt": "Forge a Tempered Spirit Ward for each hero."
+ },
+ {
+  "k": "sf_armory",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "Forge a Spirit Ward for each hero. The Spirit Wards grant 8 Block ."
+ },
+ {
+  "k": "sf_armory",
+  "v": " Foil+",
+  "cost": 3,
+  "txt": "Forge a Tempered Spirit Ward for each hero. The Spirit Wards grant 8 Block ."
+ },
+ {
+  "k": "sf_soulbastion",
+  "v": " N",
+  "cost": 3,
+  "txt": "Gain 20 Block . Taunt . At the start of the next round: gain 8 Block . Self only"
+ },
+ {
+  "k": "sf_soulbastion",
+  "v": " +",
+  "cost": 3,
+  "txt": "Gain 25 Block . Taunt . At the start of the next round: gain 10 Block . Self only"
+ },
+ {
+  "k": "sf_soulbastion",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "Gain 30 Block . Taunt . At the start of the next round: gain 12 Block . Self only"
+ },
+ {
+  "k": "sf_soulbastion",
+  "v": " Foil+",
+  "cost": 3,
+  "txt": "Gain 38 Block . Taunt . At the start of the next round: gain 15 Block . Self only"
+ },
+ {
+  "k": "sf_shieldquake",
+  "v": " N",
+  "cost": 2,
+  "txt": "Deal damage equal to 50 % of your Block to ALL enemies."
+ },
+ {
+  "k": "sf_shieldquake",
+  "v": " +",
+  "cost": 2,
+  "txt": "Deal damage equal to 75 % of your Block to ALL enemies."
+ },
+ {
+  "k": "sf_shieldquake",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Deal damage equal to 75 % of your Block to ALL enemies."
+ },
+ {
+  "k": "sf_shieldquake",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Deal damage equal to 100 % of your Block to ALL enemies."
+ },
+ {
+  "k": "sf_bulwarkpact",
+  "v": " N",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever another hero plays a Block card, gain 3 Block . Vanish"
+ },
+ {
+  "k": "sf_bulwarkpact",
+  "v": " +",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever another hero plays a Block card, gain 4 Block . Vanish"
+ },
+ {
+  "k": "sf_bulwarkpact",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever another hero plays a Block card, gain 5 Block . Vanish"
+ },
+ {
+  "k": "sf_bulwarkpact",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever another hero plays a Block card, gain 6 Block . Vanish"
+ },
+ {
+  "k": "sf_sanctuary",
+  "v": " N",
+  "cost": 2,
+  "txt": "ALL heroes gain 7 Block . Heroes below 50% HP gain 4 more."
+ },
+ {
+  "k": "sf_sanctuary",
+  "v": " +",
+  "cost": 2,
+  "txt": "ALL heroes gain 9 Block . Heroes below 50% HP gain 4 more."
+ },
+ {
+  "k": "sf_sanctuary",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "ALL heroes gain 11 Block . Heroes below 50% HP gain 6 more."
+ },
+ {
+  "k": "sf_sanctuary",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "ALL heroes gain 14 Block . Heroes below 50% HP gain 6 more."
+ },
+ {
+  "k": "sf_titansvow",
+  "v": " N",
+  "cost": 2,
+  "txt": "Until the end of the fight: Your Taunt also works outside the front slot. At the start of each round, gain 3 Block . Vanish"
+ },
+ {
+  "k": "sf_titansvow",
+  "v": " +",
+  "cost": 1,
+  "txt": "Until the end of the fight: Your Taunt also works outside the front slot. At the start of each round, gain 3 Block . Vanish"
+ },
+ {
+  "k": "sf_titansvow",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Until the end of the fight: Your Taunt also works outside the front slot. At the start of each round, gain 5 Block . Vanish"
+ },
+ {
+  "k": "sf_titansvow",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Until the end of the fight: Your Taunt also works outside the front slot. At the start of each round, gain 5 Block . Vanish"
+ },
+ {
+  "k": "guardian_of_souls",
+  "v": " N",
+  "cost": 3,
+  "txt": "Until the end of the fight: The first time another hero would take unblocked attack damage each round, redirect up to 8 of that damage to yourself. Vanish"
+ },
+ {
+  "k": "guardian_of_souls",
+  "v": " +",
+  "cost": 3,
+  "txt": "Until the end of the fight: The first time another hero would take unblocked attack damage each round, redirect up to 10 of that damage to yourself. Vanish"
+ },
+ {
+  "k": "guardian_of_souls",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "Until the end of the fight: The first time another hero would take unblocked attack damage each round, redirect up to 12 of that damage to yourself. Vanish"
+ },
+ {
+  "k": "guardian_of_souls",
+  "v": " Foil+",
+  "cost": 3,
+  "txt": "Until the end of the fight: The first time another hero would take unblocked attack damage each round, redirect up to 15 of that damage to yourself. Vanish"
+ },
+ {
+  "k": "sf_soulsanctum",
+  "v": " N",
+  "cost": 3,
+  "txt": "ALL heroes gain 10 Block . This round, redirect the first single-target attack against each other hero to yourself. Vanish"
+ },
+ {
+  "k": "sf_soulsanctum",
+  "v": " +",
+  "cost": 3,
+  "txt": "ALL heroes gain 13 Block . This round, redirect the first single-target attack against each other hero to yourself. Vanish"
+ },
+ {
+  "k": "sf_soulsanctum",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "ALL heroes gain 15 Block . This round, redirect the first single-target attack against each other hero to yourself. Vanish"
+ },
+ {
+  "k": "sf_soulsanctum",
+  "v": " Foil+",
+  "cost": 3,
+  "txt": "ALL heroes gain 20 Block . This round, redirect the first single-target attack against each other hero to yourself. Vanish"
+ },
+ {
+  "k": "sf_unbrokenvigil",
+  "v": " N",
+  "cost": 3,
+  "txt": "Gain 15 Block . Taunt . Until the next round, you can't drop below 1 HP. Vanish Self only"
+ },
+ {
+  "k": "sf_unbrokenvigil",
+  "v": " +",
+  "cost": 3,
+  "txt": "Gain 20 Block . Taunt . Until the next round, you can't drop below 1 HP. Vanish Self only"
+ },
+ {
+  "k": "sf_unbrokenvigil",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "Gain 23 Block . Taunt . Until the next round, you can't drop below 1 HP. Vanish Self only"
+ },
+ {
+  "k": "sf_unbrokenvigil",
+  "v": " Foil+",
+  "cost": 3,
+  "txt": "Gain 30 Block . Taunt . Until the next round, you can't drop below 1 HP. Vanish Self only"
+ },
+ {
+  "k": "legendary_forge",
+  "v": " N",
+  "cost": 3,
+  "txt": "Until the end of the fight: The first Equipment you forge each round is automatically Tempered . Vanish"
+ },
+ {
+  "k": "legendary_forge",
+  "v": " +",
+  "cost": 2,
+  "txt": "Until the end of the fight: The first Equipment you forge each round is automatically Tempered . Vanish"
+ },
+ {
+  "k": "legendary_forge",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "Until the end of the fight: The first 2 Equipment you forge each round are automatically Tempered . Vanish"
+ },
+ {
+  "k": "legendary_forge",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Until the end of the fight: The first 2 Equipment you forge each round are automatically Tempered . Vanish"
+ },
+ {
+  "k": "enduring_forge",
+  "v": " N",
+  "cost": 3,
+  "txt": "Choose and forge an Eternal Equipment for the target hero. Once per fight. Vanish Any hero"
+ },
+ {
+  "k": "enduring_forge",
+  "v": " +",
+  "cost": 2,
+  "txt": "Choose and forge an Eternal Equipment for the target hero. Once per fight. Vanish Any hero"
+ },
+ {
+  "k": "enduring_forge",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "Choose and forge an Eternal Equipment with Durability 4 for the target hero. Once per fight. Vanish Any hero"
+ },
+ {
+  "k": "enduring_forge",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Choose and forge an Eternal Equipment with Durability 4 for the target hero. Once per fight. Vanish Any hero"
+ },
+ {
+  "k": "sf_heartforge",
+  "v": " N",
+  "cost": 3,
+  "txt": "Until the end of the fight: Whenever a hero plays Equipment you forged for the first time, the hero draws 1 card. Max 1 per hero per round. Vanish"
+ },
+ {
+  "k": "sf_heartforge",
+  "v": " +",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever a hero plays Equipment you forged for the first time, the hero draws 1 card. Max 1 per hero per round. Vanish"
+ },
+ {
+  "k": "sf_heartforge",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "Until the end of the fight: Whenever a hero plays Equipment you forged for the first time, the hero draws 1 card and gains 3 Block . Max 1 per hero per round. Vanish"
+ },
+ {
+  "k": "sf_heartforge",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Until the end of the fight: Whenever a hero plays Equipment you forged for the first time, the hero draws 1 card and gains 3 Block . Max 1 per hero per round. Vanish"
+ },
+ {
+  "k": "sf_colossus",
+  "v": " N",
+  "cost": 3,
+  "txt": "Gain 16 Block . Deal 16 damage. Forge a Spirit Weapon for each other hero. Vanish"
+ },
+ {
+  "k": "sf_colossus",
+  "v": " +",
+  "cost": 3,
+  "txt": "Gain 20 Block . Deal 20 damage. Forge a Spirit Weapon for each other hero. Vanish"
+ },
+ {
+  "k": "sf_colossus",
+  "v": " Foil",
+  "cost": 3,
+  "txt": "Gain 24 Block . Deal 24 damage. Forge a Spirit Weapon for each other hero. Vanish"
+ },
+ {
+  "k": "sf_colossus",
+  "v": " Foil+",
+  "cost": 3,
+  "txt": "Gain 30 Block . Deal 30 damage. Forge a Spirit Weapon for each other hero. Vanish"
+ },
+ {
+  "k": "spirit_ward",
+  "v": " N",
+  "cost": 0,
+  "txt": "Equipment . Gain 5 Block . Fading Vanish Self only"
+ },
+ {
+  "k": "spirit_armor",
+  "v": " N",
+  "cost": 0,
+  "txt": "Equipment . Gain 4 Block at the start of each of the next 2 rounds. Fading Vanish Self only"
+ },
+ {
+  "k": "spirit_weapon",
+  "v": " N",
+  "cost": 0,
+  "txt": "Equipment . Your next 2 Attacks deal 3 additional damage. Fading Vanish Self only"
+ },
+ {
+  "k": "spirit_banner",
+  "v": " N",
+  "cost": 0,
+  "txt": "Equipment . Gain 8 Block . Taunt . Fading Vanish Self only"
+ },
+ {
+  "k": "spirit_boots",
+  "v": " N",
+  "cost": 0,
+  "txt": "Equipment . Gain 1 Energy at the start of the next round. Fading Vanish Self only"
+ },
+ {
+  "k": "spirit_helmet",
+  "v": " N",
+  "cost": 0,
+  "txt": "Equipment . Reduce the next incoming attack's damage by 4 . Fading Vanish Self only"
+ },
+ {
+  "k": "eternal_shield",
+  "v": " N",
+  "cost": 0,
+  "txt": "Equipment . Gain 8 Block . Durability 3 . Self only"
+ },
+ {
+  "k": "eternal_armor",
+  "v": " N",
+  "cost": 0,
+  "txt": "Equipment . Gain 4 Block . Gain 1 Thorns this round. Durability 3 . Self only"
+ },
+ {
+  "k": "eternal_blade",
+  "v": " N",
+  "cost": 0,
+  "txt": "Equipment . Your next Attack deals 6 additional damage. Durability 3 . Self only"
+ },
+ {
+  "k": "spirit_ward",
+  "v": " Tempered",
+  "cost": 0,
+  "txt": "Tempered Equipment . Gain 8 Block . Fading Vanish Self only"
+ },
+ {
+  "k": "spirit_armor",
+  "v": " Tempered",
+  "cost": 0,
+  "txt": "Tempered Equipment . Gain 6 Block at the start of each of the next 2 rounds. Fading Vanish Self only"
+ },
+ {
+  "k": "spirit_weapon",
+  "v": " Tempered",
+  "cost": 0,
+  "txt": "Tempered Equipment . Your next 2 Attacks deal 5 additional damage. Fading Vanish Self only"
+ },
+ {
+  "k": "spirit_banner",
+  "v": " Tempered",
+  "cost": 0,
+  "txt": "Tempered Equipment . Gain 12 Block . Taunt . Fading Vanish Self only"
+ },
+ {
+  "k": "spirit_helmet",
+  "v": " Tempered",
+  "cost": 0,
+  "txt": "Tempered Equipment . Reduce the next incoming attack's damage by 6 . Fading Vanish Self only"
+ },
+ {
+  "k": "eternal_shield",
+  "v": " D4",
+  "cost": 0,
+  "txt": "Equipment . Gain 8 Block . Durability 4 . Self only"
+ },
+ {
+  "k": "eternal_armor",
+  "v": " D4",
+  "cost": 0,
+  "txt": "Equipment . Gain 4 Block . Gain 1 Thorns this round. Durability 4 . Self only"
+ },
+ {
+  "k": "eternal_blade",
+  "v": " D4",
+  "cost": 0,
+  "txt": "Equipment . Your next Attack deals 6 additional damage. Durability 4 . Self only"
+ },
+ {
+  "k": "sb_soulstrike",
+  "v": " N",
+  "cost": 1,
+  "txt": "Deal 6 damage."
+ },
+ {
+  "k": "sb_soulstrike",
+  "v": " +",
+  "cost": 1,
+  "txt": "Deal 9 damage."
+ },
+ {
+  "k": "sb_soulstrike",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Deal 9 damage."
+ },
+ {
+  "k": "sb_soulstrike",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Deal 14 damage."
+ },
+ {
+  "k": "sb_spiritguard",
+  "v": " N",
+  "cost": 1,
+  "txt": "Gain 6 Block . Self only"
+ },
+ {
+  "k": "sb_spiritguard",
+  "v": " +",
+  "cost": 1,
+  "txt": "Gain 9 Block . Self only"
+ },
+ {
+  "k": "sb_spiritguard",
+  "v": " Foil",
+  "cost": 1,
+  "txt": "Gain 9 Block . Self only"
+ },
+ {
+  "k": "sb_spiritguard",
+  "v": " Foil+",
+  "cost": 1,
+  "txt": "Gain 14 Block . Self only"
+ },
+ {
+  "k": "sb_soulrend",
+  "v": " N",
+  "cost": 2,
+  "txt": "Deal 12 damage."
+ },
+ {
+  "k": "sb_soulrend",
+  "v": " +",
+  "cost": 2,
+  "txt": "Deal 16 damage."
+ },
+ {
+  "k": "sb_soulrend",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "Deal 18 damage."
+ },
+ {
+  "k": "sb_soulrend",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "Deal 24 damage."
+ },
+ {
+  "k": "sb_kinward",
+  "v": " N",
+  "cost": 2,
+  "txt": "The target hero gains 10 Block . Any hero"
+ },
+ {
+  "k": "sb_kinward",
+  "v": " +",
+  "cost": 2,
+  "txt": "The target hero gains 13 Block . Any hero"
+ },
+ {
+  "k": "sb_kinward",
+  "v": " Foil",
+  "cost": 2,
+  "txt": "The target hero gains 15 Block . Any hero"
+ },
+ {
+  "k": "sb_kinward",
+  "v": " Foil+",
+  "cost": 2,
+  "txt": "The target hero gains 20 Block . Any hero"
+ }
+]
