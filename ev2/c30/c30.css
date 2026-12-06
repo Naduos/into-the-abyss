@@ -490,6 +490,13 @@
 .gemtile .gt-only{display:block;margin-top:4px;font-style:italic}
 .herohead{margin-bottom:8px}
 
-/* Protection Money (Street Fighter at Night): Zaehler x/30 neben dem Icon */
-.status.s-sfProt{width:auto;min-width:24px;padding:0 4px 0 2px;display:inline-flex;align-items:center;gap:2px}
-.status.s-sfProt span{position:static;font-size:11px;color:#ffe9a8;white-space:nowrap}
+/* Protection Money (Street Fighter at Night): eigene Anzeige ganz oben im HUD-Stapel ueber der HP-Leiste (sfPmHud) */
+.hudstack>.sfpm{order:9;display:inline-flex;align-items:center;gap:3px;height:17px;padding:0 6px 0 3px;border-radius:9px;background:rgba(10,6,20,.72);border:1px solid rgba(255,207,58,.35);box-shadow:0 1px 3px rgba(0,0,0,.6);font-size:11px;font-weight:800;line-height:1;color:#ffd968;text-shadow:0 1px 2px #000;white-space:nowrap;cursor:help}
+.hudstack>.sfpm i{display:block;width:13px;height:13px;position:relative;overflow:hidden;border-radius:50%}
+.hudstack>.sfpm i svg{display:block}
+.hudstack>.sfpm i::after{content:'';position:absolute;top:-2px;bottom:-2px;left:-10px;width:5px;background:linear-gradient(90deg,transparent,rgba(255,255,240,.85),transparent);transform:skewX(-20deg);opacity:0}
+.hudstack>.sfpm.gain i::after{animation:sfpmGlint .7s ease-out}
+.hudstack>.sfpm.gain b{animation:sfpmPop .42s ease-out}
+.hudstack>.sfpm.max{border-color:rgba(255,217,104,.7)}
+@keyframes sfpmGlint{0%{left:-6px;opacity:0}20%{opacity:1}100%{left:15px;opacity:0}}
+@keyframes sfpmPop{0%{color:#fff3c4}100%{color:#ffd968}}

@@ -1,5 +1,5 @@
 /* === STREET FIGHTER AT NIGHT: zweite Spielweise "Bribes & Protection Money" (14 Karten, 07.12.) ===
-   Protection Money: Gold aus Shakedowns, max. 30 pro Kampf und Held (h.sfPM), Statussymbol sfProt "x/30" am Helden (Unremovable).
+   Protection Money: Gold aus Shakedowns, max. 30 pro Kampf und Held (h.sfPM), Anzeige "x/30" ueber der HP-Leiste (sfPmHud).
    Bribed: Gegner-Debuff, -33 % Schaden (auch Bosse), Zahl = Zuege, stapelt multiplikativ mit Weak.
    Karten als normale CARDS-Eintraege (addExpansion, spec nightfighter) mit ax.c3-Handlern (C3H). Bilder: sf_gold_art.js. */
 {
@@ -17,7 +17,7 @@ const pmGot = u => (u && u.sfPM) || 0;
 Object.assign(STATUS, {
   sfProt:{icon:'sfProtIcon', locked:true, show:(n, u) => `${pmGot(u)}/${PM_MAX}`,
     tip:(n, u) => `Protection Money: ${pmGot(u)} of ${PM_MAX} Gold collected this fight${pmGot(u) >= PM_MAX ? ' (limit reached)' : `, ${PM_MAX - pmGot(u)} more can still be collected`}. Only Gold from Street Fighter shakedown cards counts.`},
-  sfBribed:{icon:'sfBribedIcon', tip:n => `Bribed: deals ${BR_PCT}% less attack damage (Bosses too). Stacks with Weak. ${n} turn${n > 1 ? 's' : ''} left.`},
+  sfBribed:{icon:'sfBribedIcon', tip:n => `Bribed: deals ${BR_PCT}% less attack damage. Stacks with Weak. ${n} turn${n > 1 ? 's' : ''} left.`},
   sfTake:{icon:'sfSt_sfg_take', tip:n => `On the Take (buff): Bribed enemies take ${n} more damage per hit from every hero.`},
   sfPayroll:{icon:'sfSt_sfg_payroll', tip:n => `Payroll (buff): at the start of your turn, pay 5 Gold: a random enemy gets ${n} Bribed. Without 5 Gold, nothing happens.`},
   sfKingpin:{icon:'sfSt_sfg_kingpin', tip:(n, u) => { const c = bcp(u, 'sfKingpin'); return `Kingpin (buff): Bribed enemies (not Bosses or Elites) attack another enemy instead of a hero${c > 1 ? `, dealing ×${c} damage (played ${c}×)` : ''}.`; }},
@@ -33,8 +33,8 @@ DBF_FX.sfBribed = (u, c, d) => {
   AX.sparks(u, [c, '#fff6c0', '#b8860b'], 9, {dir:Math.PI / 2, spread:2.4, dist:40, sz:4, shape:'glint', grav:60, delay:d + 260, dur:600}); AX.flash(u, c, {delay:d + 240, b:1.25}); };
 { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){ if(n === 'dbf' && o && o.k === 'sfBribed') o = {...o, k:'owed'}; return _sfx.call(this, n, o); }; }   // Klimpern wie Deserves a Beating
 GLOSS_STATUS.push(
-  ['sfBribedIcon', BR, `Debuff on an enemy: it deals ${BR_PCT}% less attack damage (Bosses too). Number = turns. Stacks with Weak (both reductions apply one after the other).`],
-  ['sfProtIcon', PM, `Gold collected from shakedowns (Street Fighter at Night). At most ${PM_MAX} per fight and hero. The icon shows how much you have collected so far. Unremovable.`],
+  ['sfBribedIcon', BR, `Debuff on an enemy: it deals ${BR_PCT}% less attack damage. Number = turns. Stacks with Weak (both reductions apply one after the other).`],
+  ['sfProtIcon', PM, `Gold collected from shakedowns (Street Fighter at Night). At most ${PM_MAX} per fight and hero. Shown above the hero's health bar as collected/${PM_MAX}.`],
 );
 KW_TERMS[BR] = [BR]; KW_TERMS[PM] = [PM];
 try { KW_SCAN = null; } catch(e){}
@@ -130,12 +130,35 @@ C3H.sftakeover = {pre0:(h, c, s) => {
     if(s.gemX2 && s._gemD){ for(const p of GEM_PH_PATHS){ const v = s._gemD[p]; if(v) gemPut(s, p, gemGet(s, p) - v); } s.gemX2 = false; }   // Mehrfachtreffer: Edelsteine nicht doppelt
   } }};
 
-/* ---------- Statussymbol Protection Money: immer am Helden ---------- */
+/* ---------- Protection Money: eigene Anzeige ganz oben im HUD-Stapel (nicht in der Statusleiste) ----------
+   Sichtbar im Kampf beim Street Fighter at Night (alle Protection-Money-Karten gehoeren zu dieser Subklasse) und bei jedem Helden mit sfPM > 0.
+   Wert kommt aus h.sfPM (Lockstep-Zustand) -> in Koop bei allen Spielern gleich. */
 { const _fs = krFightStart; krFightStart = function(h){ const r = _fs.apply(this, arguments);
-    try { if(h) { h.sfPM = 0; delete h.status.sfMuscle; if(h.spec === 'nightfighter') h.status.sfProt = 1; } } catch(e){ console.error(e); }
+    try { if(h) { h.sfPM = 0; delete h.status.sfProt; delete h.status.sfMuscle; if(!PREVIEW) sfPmHud(h); } } catch(e){ console.error(e); }
     return r; };
   const _fe = krFightEnd; krFightEnd = function(h){ try { if(h){ delete h.status.sfProt; delete h.status.sfMuscle; } } catch(e){} return _fe.apply(this, arguments); }; }
-{ const _ts = dmTurnStart; dmTurnStart = function(h){ try { if(h && h.spec === 'nightfighter' && inCombat() && !h.status.sfProt){ h.status.sfProt = 1; if(!PREVIEW) updateUnit(h); } } catch(e){} return _ts.apply(this, arguments); }; }
+const SFPM_COIN = `<svg viewBox="0 0 20 20" width="13" height="13"><defs><radialGradient id="sfpmG" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff2a8"/><stop offset=".55" stop-color="#f2c14a"/><stop offset="1" stop-color="#b07a18"/></radialGradient></defs><circle cx="10" cy="10" r="8.6" fill="url(#sfpmG)" stroke="#2a1a04" stroke-width="1.6"/><circle cx="10" cy="10" r="5.4" fill="none" stroke="#a8741a" stroke-width="1.1"/><path d="M6.2 6.8 Q8 4.6 10.6 4.4" fill="none" stroke="#fffbe0" stroke-width="1.1" stroke-linecap="round" opacity=".9"/></svg>`;
+SVG.sfProtIcon = SFPM_COIN.replace('width="13" height="13"', 'width="18" height="18"').replace('sfpmG', 'sfpmG2').replace('url(#sfpmG)', 'url(#sfpmG2)');
+function sfPmHud(u){ if(PREVIEW || !u || !u.hero || !u.el) return;
+  const st = u.el.querySelector('.hudstack'); if(!st) return;
+  let el = st.querySelector(':scope > .sfpm');
+  const on = !u.dead && inCombat() && (u.spec === 'nightfighter' || pmGot(u) > 0);
+  if(!on){ if(el) el.remove(); return; }
+  if(!el){ el = document.createElement('div'); el.className = 'sfpm'; el.dataset.tip = `Protection Money: gold from shakedowns this fight (max ${PM_MAX}).`;
+    el.innerHTML = `<i>${SFPM_COIN}</i><b></b>`; st.appendChild(el); el._v = el._shown = pmGot(u); el.querySelector('b').textContent = `${el._v}/${PM_MAX}`; }
+  const v = pmGot(u), b = el.querySelector('b');
+  el.classList.toggle('max', v >= PM_MAX);
+  if(v === el._v) return;
+  const a = el._shown ?? el._v, up = v > el._v; el._v = v;
+  const put = n => { el._shown = n; b.textContent = `${n}/${PM_MAX}`; };
+  if(!up){ put(v); return; }
+  el.classList.remove('gain'); void el.offsetWidth; el.classList.add('gain');
+  const t0 = performance.now(), D = 420;                                 // Zahl zaehlt hoch, Muenze glaenzt kurz
+  const step = () => { if(el._v !== v) return; const k = Math.min(1, (performance.now() - t0) / D); put(Math.round(a + (v - a) * (1 - (1 - k) * (1 - k)))); if(k < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+  clearTimeout(el._ft); el._ft = setTimeout(() => { if(el._v === v) put(v); }, D + 80);   // Endwert sicher setzen (auch wenn rAF gedrosselt ist)
+  clearTimeout(el._gt); el._gt = setTimeout(() => el.classList.remove('gain'), 900); }
+{ const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(u && u.hero) sfPmHud(u); } catch(e){ console.error(e); } return r; }; }
 
 /* ---------- Bribed: -33 % Schaden (vor Weak, multiplikativ), Dauer sinkt nach der Aktion ---------- */
 { const _am = c3AtkMod; c3AtkMod = function(e, v){ v = _am.apply(this, arguments);
