@@ -142,11 +142,26 @@ const clockOf = () => (S.enemies || []).find(o => o.elk === 'greatclock' && !o.d
       if(e.elk === 'greatclock') e.status.hours = (ev.h | 0) > 0 ? ev.h : '0';
     } catch(x){ console.error('p3 roll', x); }
     return r; }; }
-/* Tangle trifft zufaellig gewaehlte Helden (Ziele stehen schon in der Absicht) */
+/* Tangle trifft zufaellig gewaehlte Helden (Ziele stehen schon in der Absicht).
+   Taunt (06.12., Nutzer): wie bei anderen Einzelzielangriffen geht JEDER Treffer auf den Taunt-Helden (auch Duel-Taunt), die Strings landen dann alle auf ihm. */
+const mrTgList = (e, it) => { const L = (it.tg || []).map(id => S.heroes[id]).filter(h => h && !h.dead); if(!L.length) return L;
+  const tn = dmTauntedBy(e) || c3TauntTgt(e); return tn && !tn.dead ? L.map(() => tn) : L; };
+const mrAllSame = L => L.length > 1 && L.every(x => x === L[0]);
 { const _at = atkTargets;
   atkTargets = function(e, it){ let r = _at.apply(this, arguments);
-    try { if(e && e.elk === 'marionettist' && it && it.elx === 'tangle' && it.tg){ const L = it.tg.map(id => S.heroes[id]).filter(h => h && !h.dead); if(L.length) r = L.map(h => [h, 1]); } } catch(x){}
+    try { if(e && e.elk === 'marionettist' && it && it.elx === 'tangle' && it.tg){ const L = mrTgList(e, it); if(L.length) r = L.map(h => [h, 1]); } } catch(x){}
     return r; }; }
+{ const _inc = incomingFor; incomingFor = function(h){                    // Vorschau: bei Taunt trifft jeder Tangle-Treffer den Provokateur (n Treffer auf einem Helden)
+    const ts = (S.enemies || []).filter(e => !e.dead && e.elk === 'marionettist' && e.intent && e.intent.elx === 'tangle' && e.intent.tg && !e.intentDone && !e.frozen && !e.mindStun);
+    if(!ts.length) return _inc.apply(this, arguments);
+    const hold = ts.map(e => [e, e.intent]); ts.forEach(e => { const L = mrTgList(e, e.intent); e.intent = {...e.intent, hits:mrAllSame(L) ? L.length : 1}; });
+    try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, it]) => { e.intent = it; }); } }; }
+/* Curtain Call: Schlaege der Strings-Helden als rohe Treffer in der Helden-Schadensvorschau (Hook incExtraHits in c30.py) */
+const mrCcVal = (e, s, k) => { let v = sc(e, 6, true) * k; if(s.status.weak) v = Math.max(1, Math.round(v * WEAK_MULT)); return v; };
+const mrCcHits = e => { const out = [];
+  for(const [a, b] of (e.intent.cc || [])){ const s = S.heroes[a], t = S.heroes[b]; if(!s || !t || s.dead || t.dead || !(s.status.strings > 0)) continue; out.push([t, mrCcVal(e, s, s.status.strings)]); }
+  return out; };
+window.incExtraHits = (e, h) => { if(!e || e.elk !== 'marionettist' || !e.intent || e.intent.elx !== 'curtain' || e.intentDone || e.frozen || e.mindStun) return []; return mrCcHits(e).filter(([t]) => t === h).map(x => x[1]); };
 { const _am = c3AtkMod;                                             // Tempo: +2 Schaden je Punkt auf die gemeinsamen Angriffe
   c3AtkMod = function(e, v){ v = _am.apply(this, arguments);
     try { if(e && (e.elk === 'tick' || e.elk === 'tock') && e.status.tempo && e.intent && (e.intent.elx === 'pincer' || e.intent.elx === 'crossfire')) v += sc(e, 2 * e.status.tempo, true); } catch(x){}
@@ -199,7 +214,7 @@ async function curtainCall(e, it){
   for(const [h, tg0] of list){
     if(h.dead || !(h.status.strings > 0)) continue;
     let tg = tg0 && !tg0.dead ? tg0 : null; if(!tg){ const al = formationLiving().filter(o => o !== h); tg = al.length ? al.slice().sort((a, b) => b.hp - a.hp)[0] : h; }
-    let v = per * h.status.strings; if(h.status.weak) v = Math.max(1, Math.round(v * WEAK_MULT));
+    const v = mrCcVal(e, h, h.status.strings);
     await lungeAt(h, tg, 190);
     tg._rustAct = S.citAid;                                           // kein Rust (kein Angriff im Sinne des Affixes)
     try { slashFx(tg); } catch(x){}
@@ -233,7 +248,7 @@ async function curtainCall(e, it){
     try {
       if(e.dead) return r;
       if(e.elk === 'marionettist' && it.elx === 'tangle' && it.tg){
-        for(const id of it.tg){ const h = S.heroes[id]; if(h && !h.dead) applyStatus(h, 'strings', 2); } if(gfx()) await sleep(260); }
+        for(const h of mrTgList(e, it)) if(h && !h.dead) applyStatus(h, 'strings', 2); if(gfx()) await sleep(260); }
       if(e.elk === 'tick' || e.elk === 'tock'){
         const T = twins(), first = T[0] === e;
         if(it.elx === 'mainspring' && T.length >= 2 && ev.tpR !== S.round){ for(const o of T){ EV(o).tpR = S.round; applyStatus(o, 'tempo', Math.min(1, 3 - (o.status.tempo | 0))); } if(gfx()){ p3Sfx('twin'); } }
@@ -263,11 +278,13 @@ async function curtainCall(e, it){
     try { const it = e && e.intent; if(!it || !it.elx || e.frozen || e.mindStun || !mine(e)) return r;
       const add = (pill, icon, text) => { if(pill) r.html += pill; r.tip += (r.tip.endsWith(': ') ? '' : ', ') + text.replace(/<[^>]+>/g, ''); r.tipHtml += `<div class="tl"><span class="ti">${icon}</span><span>${text}</span></div>`; };
       const ic = k => SVG['cit_' + k] || '';
-      if(it.elx === 'tangle') add(`<span class="ip deb">${ic('strings')}2</span>`, ic('strings'), NH() === 1 ? 'Adds <b>2 Strings</b> (also if the attack is blocked)' : `Strikes <b>${it.tg ? it.tg.length : (NH() >= 3 ? 3 : 2)}</b> random heroes and adds <b>2 Strings</b> to each (also if blocked)`);
+      if(it.elx === 'tangle'){ const f = t => t.replace(/Targets?: (<b>)?([^<,]+?)(?:, \2)+(<\/b>)?/, (m, b1, nm, b2) => `Target: ${b1 || ''}${nm} ×${m.split(', ').length}${b2 || ''}`); r.tipHtml = f(r.tipHtml); r.tip = f(r.tip); }
+      if(it.elx === 'tangle') add(`<span class="ip deb">${ic('strings')}2</span>`, ic('strings'), NH() === 1 ? 'Adds <b>2 Strings</b> (also if the attack is blocked)' : it.tg && mrAllSame(mrTgList(e, it)) ? `Taunted: all <b>${mrTgList(e, it).length}</b> hits land on <b>${mrTgList(e, it)[0].name}</b>, adding <b>2 Strings</b> per hit (also if blocked)` : `Strikes <b>${it.tg ? it.tg.length : (NH() >= 3 ? 3 : 2)}</b> random heroes and adds <b>2 Strings</b> to each (also if blocked)`);
       if(it.elx === 'curtain'){
         const per = sc(e, 6, true), cc = (it.cc || []).filter(([a]) => S.heroes[a] && !S.heroes[a].dead);
-        add(`<span class="ip atk at-normal">${ic('puppetmaster')}${cc.length ? '' : ''}</span>`, ic('puppetmaster'), `Every hero with <b>Strings</b> strikes an ally (spread out, most HP first) for <b>${per}</b> damage per String (blockable). Alone, the hero strikes himself. Strings stay.`);
-        for(const [a, b] of cc){ const h = S.heroes[a], g = S.heroes[b], k = h.status.strings | 0; if(h) r.tipHtml += `<div class="tl"><span class="ti">${ic('strings')}</span><span><b>${h.name}</b> strikes <b>${g === h ? 'himself' : g.name}</b> for <b>${per * k}</b></span></div>`; }
+        const tot = mrCcHits(e).reduce((a, x) => a + x[1], 0);
+        add(`<span class="ip atk at-normal">${ic('puppetmaster')}${tot || ''}</span>`, ic('puppetmaster'), `Every hero with <b>Strings</b> strikes an ally (spread out, most HP first) for <b>${per}</b> damage per String (blockable). Alone, the hero strikes himself. Strings stay.`);
+        for(const [a, b] of cc){ const h = S.heroes[a], g = S.heroes[b], k = h.status.strings | 0; if(h) r.tipHtml += `<div class="tl"><span class="ti">${ic('strings')}</span><span><b>${h.name}</b> strikes <b>${g === h ? 'himself' : g.name}</b> for <b>${mrCcVal(e, h, k)}</b></span></div>`; }
         if(!cc.length) r.tipHtml += `<div class="tl"><span class="ti">${ic('strings')}</span><span>No hero has Strings: the curtain falls on an empty stage.</span></div>`; }
       if(it.elx === 'crossfire') add('', ic('inSync'), 'Both twins pierce the <b>same</b> hero');
       if(it.elx === 'mainspring') add(`<span class="ip buf">${ic('tempo')}+1</span>`, ic('tempo'), '<b>Tempo +1</b> for both twins (max 3): +2 damage per point on their joint attacks');

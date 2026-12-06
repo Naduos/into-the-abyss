@@ -851,6 +851,9 @@ R("""Taunted: also attacks <b>${tn.name}</b>""", """${c3DuelTaunter(e) ? 'Duel' 
 R("""const tauntH = tauntH0 && !TAUNT_KEEPS.has(atkOf(it)) ? tauntH0 : null;""", """const duelH = c3DuelTaunter(e), tauntH = !TAUNT_KEEPS.has(atkOf(it)) ? (duelH || tauntH0) : null;""")
 R("""`Taunted: <b>${T.name}</b> on""", """`${duelH ? 'Duel' : 'Taunted'}: <b>${T.name}</b> on""")
 R("""if(tx && taunter === h)""", """if(tx && (c3DuelTaunter(e) || taunter) === h)""")
+# 06.12.: Sonderschaden ausserhalb von it.dmg (Marionettist Curtain Call) in der Helden-Schadensvorschau: Hook incExtraHits(e, h) -> Liste roher Treffer
+R("""if(tx && (c3DuelTaunter(e) || taunter) === h) list.push(hitFor(tx));""", """if(tx && (c3DuelTaunter(e) || taunter) === h) list.push(hitFor(tx));
+    try { if(typeof incExtraHits === 'function') for(const xv of incExtraHits(e, h)) list.push(hitFor(xv)); } catch(x){}""")
 R("""(u.hero ? !!et : !!tauntHero())""", """(u.hero ? !!et : !!tauntHero() && !c3DuelTaunter(u))""")
 
 # Thief Lucky Streak: Wuerfe vor Schaden/Block der Karte; Schadensvorschau zeigt Bereich

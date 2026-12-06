@@ -192,15 +192,9 @@ EBA_ART.marionettist = (st = {}) => { const id = uid('mn', st), a = ani(st), tg 
   const armBackUp = mrArm([100, 88], top, tg ? -10 : cc ? 12 : -14, id);
   const armFrontUp = mrArm([78, 92], bot, tg ? 10 : cc ? -8 : 12, id);
   /* ---- Fäden am Kreuz: frei hängend (idle) / nach vorn geschossen (Tangle) / straff (Curtain Call) / gerissen */
-  const strs = eyes.map((p, i) => { if(used.includes(i)) return '';
-    const [x, y] = p;
-    if(snapped.includes(i)) return mrStr(`M${n(x)} ${n(y)} L${n(x - 1)} ${n(y + 7)} L${n(x + 1.5)} ${n(y + 9)} L${n(x - .5)} ${n(y + 11)}`, 1.1) + (st.snap ? sparks(x, y + 11, .55) : '');
-    if(tg) return mrStr(`M${n(x)} ${n(y)} L${n(x - 64 - i * 6)} ${n(y - 10 + i * 6)}`, 1.5) + line(`M${n(x - 40)} ${n(y - 13 + i * 6)} L${n(x - 54)} ${n(y - 15 + i * 6)}`, '#fff6c8', 1, .7);
-    if(cc) return mrStr(`M${n(x)} ${n(y)} L${n(x - 46 - i * 4)} ${n(y + 30 + i * 4)}`, 1.5);
-    const L = [34, 42, 28, 36][i], sw = [3, -3, 2.5, -2.5][i], dd = s => `M${n(x)} ${n(y)} Q${n(x + s)} ${n(y + L * .6)} ${n(x + s * .6)} ${n(y + L)}`;
-    const hook = `<g>${C(x, y + L + 2, 1.8, 'none', 0, ` stroke="${OL}" stroke-width="2.4"`)}${C(x, y + L + 2, 1.8, 'none', 0, ` stroke="${BR[1]}" stroke-width="1.1"`)}${a ? `<animateTransform attributeName="transform" type="translate" values="0 0;${sw * .6} 0;0 0" dur="${2.6 + i * .3}s" repeatCount="indefinite"/>` : ''}</g>`;
-    return `<path d="${dd(sw)}" stroke="${OL}" stroke-width="2.6" fill="none" opacity=".8">${a ? `<animate attributeName="d" values="${dd(sw)};${dd(-sw)};${dd(sw)}" dur="${2.6 + i * .3}s" repeatCount="indefinite"/>` : ''}</path>`
-      + `<path d="${dd(sw)}" stroke="${MR_STR}" stroke-width="1.1" fill="none">${a ? `<animate attributeName="d" values="${dd(sw)};${dd(-sw)};${dd(sw)}" dur="${2.6 + i * .3}s" repeatCount="indefinite"/>` : ''}</path>` + hook; }).join('');
+  /* 06.12. (Nutzer): keine Faeden am Modell, die nirgends enden (frei haengend, nach vorn geschossen, straff, gerissen) -> entfernt, in allen Posen.
+     Es bleiben nur die Faeden zu Helden mit Strings (Overlay MARIO_STRINGS/citStringsDraw, Anker s0..s3); beim Reissen nur der Funke. */
+  const strs = st.snap ? snapped.map(i => sparks(eyes[i][0], eyes[i][1] + 11, .55)).join('') : '';
   const cross = mrCross(kx, ky, kr, id, tg || cc);
   /* ---- Frack-Schwalbenschwänze (hinter den Beinen) */
   const tailD = hurt >= 2 ? 'M96 136 L106 134 Q112 160 116 182 L110 178 L112 188 L104 180 L102 190 Q98 166 96 150Z' : hurt ? 'M96 136 L106 134 Q114 168 124 208 L117 199 L118 205 L112 200 L108 212 Q100 176 96 150Z'
