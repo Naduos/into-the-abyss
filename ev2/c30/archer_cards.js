@@ -25,7 +25,7 @@ function DE(cards, spec){ for(const k in cards){ const d = cards[k]; if(!d.c3txt
 /* ---------- Allgemeine Archer-Karten ---------- */
 DE({
   ar_loosearrow:{name:'Loose Arrow', rarity:'common', basic:true, cost:1, type:'attack', dmg:6, up:{dmg:3}, upText:'9 damage'},
-  ar_crouch:{name:"Hunter's Crouch", rarity:'common', basic:true, cost:1, type:'block', block:5, up:{block:3}, upText:'8 Block'},
+  ar_crouch:{name:"Hunter's Crouch", rarity:'common', basic:true, cost:1, type:'block', block:6, up:{block:3}, upText:'9 Block'},
   ar_twinarrows:{name:'Twin Arrows', rarity:'common', cost:1, type:'attack', dmg:3, hits:2, up:{dmg:1}, upText:'4 damage per hit'},
   ar_scoutahead:{name:'Scout Ahead', rarity:'common', cost:1, type:'skill', selfOnly:true, draw:2, up:{draw:1}, upText:'Draw 3 cards', foilCost0:true},
   ar_leatherguard:{name:'Leather Guard', rarity:'common', cost:1, type:'block', block:4, draw:1, up:{block:2}, upText:'6 Block'},
