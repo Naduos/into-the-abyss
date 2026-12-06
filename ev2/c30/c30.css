@@ -423,7 +423,7 @@
 .statuses .status{flex:none}
 .statuses .status.sb-deb{border-color:#d04a4a;background:rgba(150,24,36,.45)}
 .statuses .status.sb-hid{display:none}
-.statuses .status:not(.s-constel){width:21px;height:20px}
+.statuses .status:not(.s-constel):not(.s-sfProt){width:21px;height:20px}
 .statuses.sb2 .status>svg{max-width:100%;max-height:100%}
 .statuses .status span{font-size:10px;right:-3px;bottom:-2px}
 .sb-chip{flex:none;min-width:21px;height:20px;padding:0 4px;box-sizing:border-box;border-radius:6px;background:#2a2233;border:1px solid #c8a030;color:#ffe08a;font:800 11px/18px Inter,system-ui,sans-serif;text-align:center;cursor:pointer}
@@ -489,3 +489,7 @@
 .shop-item{gap:26px}
 .gemtile .gt-only{display:block;margin-top:4px;font-style:italic}
 .herohead{margin-bottom:8px}
+
+/* Protection Money (Street Fighter at Night): Zaehler x/30 neben dem Icon */
+.status.s-sfProt{width:auto;min-width:24px;padding:0 4px 0 2px;display:inline-flex;align-items:center;gap:2px}
+.status.s-sfProt span{position:static;font-size:11px;color:#ffe9a8;white-space:nowrap}
