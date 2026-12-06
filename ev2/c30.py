@@ -899,6 +899,7 @@ exec(open('/home/claude/ev2/bosses2.py').read())
 exec(open('/home/claude/ev2/eventfoes2.py').read())
 # 05.12.: Neue Gegnerfiguren (ev2/c30/eart), alte Koerper/Waffen/Elite-/Boss-Bilder raus
 exec(open('/home/claude/ev2/enemyart.py').read())
+exec(open('/home/claude/ev2/citadel_enemies.py').read())   # 06.12.: Clockwork Citadel Phase 2 (16 Gegner + Drone)
 
 # 06.12.: Spark Arrow (Token, char ranger ohne spec) im Glossar nur unter Stormweaver, nicht bei jedem Ranger
 R("""const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid));""", """const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid) && !(k === 'sparkarrow' && spid !== 'stormweaver'));""")

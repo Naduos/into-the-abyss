@@ -5,7 +5,7 @@ const ATK={normal:'Angriff',front:'Front Attack',back:'Back Attack',aoe:'Area At
 const fmt = m => { const p=[];
   if(m.dmg) p.push(`${ATK[m.atk||'normal']||'Angriff'} ${m.dmg}${m.hits>1?'×'+m.hits:''}`);
   const k={block:'Block',taunt:'Taunt',bulwark:'Bulwark %',healLow:'heilt schwächsten Verbündeten',healAllies:'heilt alle Verbündeten',healSelf:'heilt sich',cleanse:'Cleanse (neuester Debuff, ganz)',cleanseHalf:'Cleanse (Hälfte aller Debuffs)',cleanseOwn:'',
-   summon:'beschwört',rallyStr:'Stärke für alle Verbündeten',strength:'Stärke',poison:'Poison',burn:'Burn',brittle:'Brittle',weak:'Weak',vulnerable:'Vulnerable',drain:'Drain (−Energie)',hex:'Hex-Karten',
+   summon:'beschwört',rallyStr:'Stärke für alle Verbündeten',strength:'Stärke',poison:'Poison',rust:'Rust',burn:'Burn',brittle:'Brittle',weak:'Weak',vulnerable:'Vulnerable',drain:'Drain (−Energie)',hex:'Hex-Karten',
    leech:'Lebensraub',protect:'Block für schwächsten Verbündeten',blockAllies:'Block für alle Verbündeten',armorUp:'Rüstung +',thornsUp:'Thorns +',burrow:'gräbt sich ein (Intangible)',vanish:'verschwindet (Intangible)',aegis:'Aegis',needsAegis:'nur solange Aegis hält'};
   if(m.exec) p.push('trifft jeden Condemned-Helden einmal pro Stapel (danach Condemned 0; sonst: Block + Stärke 1)');
   if(m.cata) p.push('+3 Schaden pro Condemned-Stapel im Team');
@@ -37,7 +37,7 @@ const collect = (ai, base) => { const seen=new Map(); const forms=['wolf','bear'
     try{ const m=ai(e); if(m && !seen.has(m.name)) seen.set(m.name,{m,phase,form}); }catch(err){}
   }}
   S.enemies=saveE; return [...seen.values()]; };
-const out=[]; const biomeName={forest:'Der Wütende Wald',night:'Die Ewige Nacht',mountain:'Die Zersplitterten Gipfel',desert:'Die Sengende Wüste'};
+const out=[]; const biomeName={forest:'Der Wütende Wald',night:'Die Ewige Nacht',mountain:'Die Zersplitterten Gipfel',desert:'Die Sengende Wüste',citadel:'Die Uhrwerk-Zitadelle'};
 for(const [bk,B] of Object.entries(BIOMES)){
   out.push(`\n## ${biomeName[bk]} (${B.name})\n\n### Normale Gegner\n`);
   const order = B.normals.slice().sort((a,b)=>(ENEMY_CLASSES[BIOME_ENEMIES[a].cls].pos-ENEMY_CLASSES[BIOME_ENEMIES[b].cls].pos));

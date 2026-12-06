@@ -7,7 +7,7 @@
 # Hier: alte Körper/Waffen/Elite-/Boss-Bilder streichen (nicht doppelt im Build), neue Figuren vor den ersten enemyArt-Aufrufen laden.
 import re as _re, os as _os
 _EA = '/home/claude/ev2/c30/eart/'
-_EA_ORDER = ['common.js', 'forest.js', 'night.js', 'mountain.js', 'desert.js']
+_EA_ORDER = ['common.js', 'forest.js', 'night.js', 'mountain.js', 'desert.js', 'citadel.js']
 _EB_ORDER = ['common.js', 'bosses.js', 'forest.js', 'night.js', 'mountain.js', 'desert.js', 'summons.js']
 _eb_extra = sorted(f for f in _os.listdir(_EA + 'elite') if f.endswith('.js') and f not in _EB_ORDER and f != 'links.js')
 _ea_js = '\n'.join(open(_EA + 'enemy/' + f).read() for f in _EA_ORDER)
