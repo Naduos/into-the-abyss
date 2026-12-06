@@ -122,7 +122,6 @@ rep("const nt = pick(types); const ng = {id:uid++, type:nt, tier:tier + 1,", "co
 rep("if(!x.rune && x.tier < 5) (g[x.tier]", "if(!x.rune) (g[x.tier]")
 rep("Fuse → 1 random <b style=\"color:${RARITY[RARITY_ORDER[tr]].color}\">${RARITY[RARITY_ORDER[tr]].name}</b> gem</button>",
     "Fuse → 1 ${tr >= 5 ? 'new' : 'random'} <b style=\"color:${RARITY[RARITY_ORDER[Math.min(tr, 4)]].color}\">${RARITY[RARITY_ORDER[Math.min(tr, 4)]].name}</b> gem</button>")
-rep("`<div class=\"vempty\">No gems that can be fused. Legendary gems and Runes can't be fused.</div>`", "`<div class=\"vempty\">No gems that can be fused. Runes can't be fused.</div>`")
 rep("they become <b>1 random gem of the next rarity</b>.`", "they become <b>1 random gem of the next rarity</b> (3 Legendary → 1 new Legendary).`")
 rep("Fuse 3 gems of one rarity into 1 of the next.", "Fuse 3 gems of one rarity into 1 of the next (3 Legendary → 1 new Legendary).")
 # Astral Infusion +50 % (28.11.): 3 → 5, Upgrade 5 → 8 (gerundet)

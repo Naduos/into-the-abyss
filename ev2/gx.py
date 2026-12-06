@@ -79,7 +79,7 @@ function renderGemScreen(){
         <span class="gxf-n">${enough ? `${sel}/3 selected` : `${list.length}/3 – ${3 - list.length} more needed`}</span>
         ${enough ? `<button class="gxf-go" data-t="${tr}" ${sel === 3 ? '' : 'disabled'}>Fuse → 1 random <b style="color:${RARITY[RARITY_ORDER[tr]].color}">${RARITY[RARITY_ORDER[tr]].name}</b> gem</button>` : ''}</div>
         <div class="gxf-row">${list.map(g => gxTile(g, gsFuse.includes(g.id) ? 'pick' : enough ? '' : 'dim', false)).join('')}</div></div>`;
-    }).join('') : `<div class="vempty">No gems that can be fused. Legendary gems and Runes can't be fused.</div>`;
+    }).join('') : `<div class="vempty">No gems or Runes that can be fused.</div>`;
     fv.querySelectorAll('.gxt').forEach(t => t.addEventListener('click', () => {
       const g = h.gems.find(x => x.id === +t.dataset.id); if(!g || (groups[g.tier] || []).length < 3) return;
       if(gsFuse.includes(g.id)) gsFuse = gsFuse.filter(x => x !== g.id);
