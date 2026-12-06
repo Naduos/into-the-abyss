@@ -44,12 +44,13 @@ async function renderLive(plan, secs, sr = 44100){
   const A = AUDIO.state, {graph, pump} = AUDIO._int, ctx = new OfflineAudioContext(2, Math.ceil(sr * secs), sr);
   A.ctx = ctx; A.g = graph(ctx, ctx.destination); A.cur = null; A.old = []; A.want = null; A.g.master.gain.value = 1; A.g.music.gain.value = 1;
   const ev = plan.map(([name, at, opt]) => ({name, at, opt})).sort((a, b) => a.at - b.at), log = [];
-  const tick = t => { for(const e of ev) if(!e.done && e.at <= t + 1e-6){ e.done = 1; AUDIO.music(e.name, e.opt);
+  let lastT = 0; const tick = t => { if(t - lastT > 0.5) log.push(`Lücke im Takt-Takt: ${lastT.toFixed(2)} -> ${t.toFixed(2)}`); lastT = t; if(A.cur && A.cur.t < t + 0.3 && t > 1) log.push(`Unterlauf ${t.toFixed(2)}: ${A.cur.name} t=${A.cur.t.toFixed(2)}`); for(const e of ev) if(!e.done && e.at <= t + 1e-6){ e.done = 1; AUDIO.music(e.name, e.opt);
       const c = A.cur; log.push(`${t.toFixed(2)}s -> ${e.name}: Einsatz ${c ? c.t0.toFixed(2) : '-'}s, Takt ${c ? c.bar : '-'}`); } pump(); };
   tick(0);
-  for(let t = 0.12; t < secs - 0.2; t += 0.12){ const tt = Math.round(t * sr / 128) * 128 / sr; ctx.suspend(tt).then(() => { tick(tt); ctx.resume(); }); }
+  for(let t = 0.12; t < secs - 0.2; t += 0.12){ const tt = Math.round(t * sr / 128) * 128 / sr; try { ctx.suspend(tt).then(() => { tick(tt); ctx.resume(); }, () => {}); } catch(e){} }   // einzelne Fehlschläge: Vorlauf 1,5 s deckt ab
   const buf = await ctx.startRendering(); A.ctx = null; return {buf, log};
 }
+process.on('unhandledRejection', e => console.warn('skip', e && e.message));
 (async () => {
   const out = process.argv[2]; fs.mkdirSync(out, {recursive: true});
   for(const job of process.argv.slice(3)){
@@ -59,7 +60,7 @@ async function renderLive(plan, secs, sr = 44100){
       const {buf} = await renderLive([[spec, 0]], +end); const pk = wav(path.join(out, spec + '.wav'), buf);
       console.log(`${spec}: ${end}s peak ${pk.toFixed(3)} (${((Date.now() - t0) / 1000).toFixed(0)}s)`);
     } else if(kind === 'trans'){
-      const [label, list] = spec.split('='), plan = list.split(',').map(x => { const [n, a, f] = x.split('@'); return [n, +a, f ? {fade: +f} : undefined]; });
+      const [label, list] = spec.split('='), plan = list.split(',').map(x => { const [n, a, f, k] = x.split('@'); return [n, +a, f ? {fade: +f, skip: !!k} : undefined]; });
       const {buf, log} = await renderLive(plan, +end); const pk = wav(path.join(out, label + '.wav'), buf);
       console.log(`${label}: ${end}s peak ${pk.toFixed(3)}\n  ` + log.join('\n  '));
     }

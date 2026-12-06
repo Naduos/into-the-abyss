@@ -8,6 +8,7 @@ const MUS2_ROLE = {};
 for(const b of ['night', 'forest', 'mountain', 'desert']) MUS2_ROLE[b] = {explore: b + '_explore', fight: b, boss: b + '_boss', boss3: b + '_boss3', camp: b + '_amb'};
 MUS2_ROLE.citadel = {explore: 'citadel', fight: 'citadel_fight', boss: 'citadel_boss', boss3: 'citadel_boss3', camp: 'citadel_amb'};   // Biom kommt später
 const MUS2_FADE = {explore: 2.6, fight: 1.6, boss: 2, boss3: 1.2, camp: 3};
+const mus2Opt = a => ({fade: MUS2_FADE[a], skip: a === 'fight'});   // Kampf: ohne leises Intro einsetzen
 function mus2Area(){
   if(typeof S === 'undefined' || !S.runActive || !S.biome) return null;
   const ph = S.phase;
@@ -22,7 +23,7 @@ function mus2Area(){
 function mus2Song(area){ const r = MUS2_ROLE[S.biome]; const n = r && r[area]; return n && SONGS[n] ? n : (SONGS[S.biome] ? S.biome : null); }
 { const _am = AUDIO.music;                                         // bisherige Aufrufe AUDIO.music(S.biome) -> Lied des aktuellen Bereichs
   AUDIO.music = function(name, opt){
-    if(name && MUS2_ROLE[name] && typeof S !== 'undefined' && S.runActive){ const a = mus2Area() || 'explore', n = mus2Song(a); if(n) return _am(n, opt || {fade: MUS2_FADE[a]}); }
+    if(name && MUS2_ROLE[name] && typeof S !== 'undefined' && S.runActive){ const a = mus2Area() || 'explore', n = mus2Song(a); if(n) return _am(n, opt || mus2Opt(a)); }
     return _am(name, opt);
   };
   let pend = null, since = 0;
@@ -34,7 +35,7 @@ function mus2Song(area){ const r = MUS2_ROLE[S.biome]; const n = r && r[area]; r
       if(A.want === 'title' || !A.want) { _am(n, {fade: 2.4}); pend = null; return; }
       if(pend !== n){ pend = n; since = Date.now(); return; }
       if(Date.now() - since < 350) return;                           // kurz stabil (keine Hin-und-her-Wechsel)
-      pend = null; _am(n, {fade: MUS2_FADE[a]});
+      pend = null; _am(n, mus2Opt(a));
     } catch(e){}
   }, 150);
 }

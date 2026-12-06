@@ -72,10 +72,11 @@ R("""  function pump(){
       let st = bd, tb = c.t - Math.floor((c.t - early) / st) * st;
       if(!cont && tb - now > 2.6){ st = 60 / os.bpm; tb = c.t - Math.floor((c.t - early) / st) * st; }
       if(cont){ const h = Math.abs(c.t - tb) < 0.01 ? [c.t, c.bar] : (c.hist || []).find(x => Math.abs(x[0] - tb) < 0.01); if(h && h[1] < compile(s).length) n.bar = h[1]; }
-      const fs = Math.max(now + 0.02, tb - (cont ? 0.2 : F * 0.3));
+      const fs = Math.max(now + 0.02, tb - (cont ? 0.2 : F * 0.5));   // Mitte der Blende auf dem Taktstrich
       n.t = n.t0 = tb; n.slot = {t0: tb, fs, fd: F, lin: cont};
       fadeBus(bus, 1, fs, F, cont); fadeBus(c.bus, 0, fs, F, cont); c.end = fs + F; (A.old = A.old || []).push(c);
     }
+    if(opt.skip && n.bar === 0 && s.loopBar && (c || slot)) n.bar = s.loopBar;   // aus einem anderen Lied: ruhiges Intro überspringen (Kampf setzt voll ein)
     A.g.dly.delayTime.setTargetAtTime(Math.min(1.9, 60 / s.bpm * 0.75), n.t0, 0.1);
     A.cur = n; pump();
   }

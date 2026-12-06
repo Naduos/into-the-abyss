@@ -85,7 +85,7 @@ const MUSIC2 = {
   songs: {
     /* ---------------- Ewige Nacht (c-Moll harmonisch, 116 BPM, Swing) ---------------- */
     /* Erkundung: Glasharmonika + Orgelfläche, Ride-Becken, halbe Bewegung */
-    night_explore: {gain: -1.3, bpm: 116, beats: 4, spb: 4, mres: 2, swing: 0.75, root: 48, mb: 60, scale: 'hm', loopBar: 4, arpOct: -12,
+    night_explore: {gain: -3.3, bpm: 116, beats: 4, spb: 4, mres: 2, swing: 0.75, root: 48, mb: 60, scale: 'hm', loopBar: 4, arpOct: -12,
       inst: {mel: 'glass', cm: 'celesta', arp: 'celesta', stab: 'pizz', bass: 'bass', pad: 'pad'},
       mix: {mel: 1.1, pad: 0.85, ch: 0.6, bass: 0.85, stab: 0.6, arp: 0.45, cm: 0.5, drum: 0.65},
       pat: {bass: {a: 'R - - - - - - -', b: 'R - - - F - - -'}, stab: {a: '. . S . . . . .'},
@@ -111,7 +111,7 @@ const MUSIC2 = {
       ]},
 
     /* Boss (Malgrath): gleiches Motiv, 132 BPM, Orgel führt, Streicher, Kick/Snare treibend */
-    night_boss: {gain: 4, bpm: 132, beats: 4, spb: 4, mres: 2, swing: 0.35, root: 48, mb: 60, scale: 'hm', loopBar: 4, arpOct: -12,
+    night_boss: {gain: 5.5, bpm: 132, beats: 4, spb: 4, mres: 2, swing: 0.35, root: 48, mb: 60, scale: 'hm', loopBar: 4, arpOct: -12,
       inst: {mel: 'organ', cm: 'strings', arp: 'celesta', stab: 'pizz', bass: 'bass', pad: 'pad'},
       mix: {mel: 1, pad: 0.6, ch: 0.8, bass: 1, stab: 0.9, arp: 0.5, cm: 0.8, drum: 1},
       pat: {bass: {a: 'R . R . F . R .', b: 'R R F O R . A .'}, stab: {a: 'S . . S . . S .', b: 'S . S . . S . S'},
@@ -153,7 +153,7 @@ const MUSIC2 = {
 
     /* ---------------- Wütende Wälder (D-dorisch, 6/8, 76 BPM) ---------------- */
     /* Erkundung: Flöte eine Oktave tiefer, Harfen-Arpeggien, kaum Trommel */
-    forest_explore: {gain: -3, bpm: 76, beats: 2, spb: 3, swing: 0, root: 50, mb: 62, scale: 'dor', loopBar: 4, arpOct: -12,
+    forest_explore: {gain: -4, bpm: 76, beats: 2, spb: 3, swing: 0, root: 50, mb: 62, scale: 'dor', loopBar: 4, arpOct: -12,
       inst: {mel: 'flute', cm: 'harp', arp: 'harp', stab: 'harp', bass: 'bass', pad: 'pad'},
       mix: {mel: 0.95, pad: 0.8, ch: 0.55, bass: 0.75, arp: 0.65, cm: 0.6, drum: 0.6},
       pat: {bass: {a: 'R - - - - -', b: 'R - - F - -'}, stab: {a: 'S . . . . .'}, arp: {a: '1 . 5 . 8 .', b: '1 5 8 . 5 .', c: '8 5 3 1 . .'},
@@ -177,7 +177,7 @@ const MUSIC2 = {
       ]},
 
     /* Boss (Morrgan): D-äolisch (dunkler), 88 BPM, Streicher, Rahmentrommel + tiefe Schläge */
-    forest_boss: {gain: -0.7, bpm: 88, beats: 2, spb: 3, swing: 0, root: 50, mb: 74, scale: 'aeo', loopBar: 4, arpOct: -12,
+    forest_boss: {gain: -1.3, bpm: 88, beats: 2, spb: 3, swing: 0, root: 50, mb: 74, scale: 'aeo', loopBar: 4, arpOct: -12,
       inst: {mel: 'flute', cm: 'strings', arp: 'harp', stab: 'pizz', bass: 'bass', pad: 'pad'},
       mix: {mel: 0.95, pad: 0.6, ch: 0.8, bass: 1, arp: 0.6, cm: 0.85, stab: 0.8, drum: 1},
       pat: {bass: {a: 'R . R F . R', b: 'R R F O . F'}, stab: {a: 'S . . S . .', b: 'S . S S . S'}, arp: {a: '1 3 5 8 5 3', b: '8 5 3 5 8 5'},
@@ -203,7 +203,7 @@ const MUSIC2 = {
       ]},
 
     /* Lagerfeuer: Brummton auf D, Blätter, Kauz, knarrende Äste, Harfen-Splitter des Jig-Motivs */
-    forest_amb: {gain: 0.8, bpm: 60, beats: 4, spb: 2, mres: 2, swing: 0, root: 50, mb: 62, scale: 'dor', loopBar: 0,
+    forest_amb: {gain: 1.6, bpm: 60, beats: 4, spb: 2, mres: 2, swing: 0, root: 50, mb: 62, scale: 'dor', loopBar: 0,
       inst: {mel: 'harp', pad: 'hum'},
       mix: {mel: 0.55, pad: 1, drum: 0.9},
       pat: {drum: {a: {wind: 'x.......', leaves: '...x....'}, b: {owl: '..x.....', leaves: '......x.'}, c: {creak: 'x.......', leaves: '....x...'}, t: {wind: 'x.......'}}},
@@ -217,7 +217,7 @@ const MUSIC2 = {
 
     /* ---------------- Zerbrochene Gipfel (a-Moll äolisch, 96 BPM) ---------------- */
     /* Erkundung: weiches Horn, Chorfläche, eine Taiko pro Takt */
-    mountain_explore: {gain: -2.6, bpm: 96, beats: 4, spb: 4, mres: 2, swing: 0.15, root: 45, mb: 57, scale: 'aeo', loopBar: 4,
+    mountain_explore: {gain: -4.2, bpm: 96, beats: 4, spb: 4, mres: 2, swing: 0.15, root: 45, mb: 57, scale: 'aeo', loopBar: 4,
       inst: {mel: 'hornf', cm: 'choir', arp: 'pluck', stab: 'stab', bass: 'bass', pad: 'pad'},
       mix: {mel: 1, pad: 0.8, ch: 0.7, bass: 0.8, arp: 0.45, cm: 0.6, drum: 0.7},
       pat: {bass: {a: 'R - - - - - - -', b: 'R - - - O - - -'}, stab: {a: '. . . . . . . .'}, arp: {a: '1 . 5 . 8 . 5 .'},
@@ -267,7 +267,7 @@ const MUSIC2 = {
       ]},
 
     /* Lagerfeuer: Bergwind, Tropfen, ferne Schmiede, Hornrufe aus dem Marsch-Motiv */
-    mountain_amb: {gain: 1.8, bpm: 60, beats: 4, spb: 2, mres: 2, swing: 0, root: 45, mb: 57, scale: 'aeo', loopBar: 0,
+    mountain_amb: {gain: 0.9, bpm: 60, beats: 4, spb: 2, mres: 2, swing: 0, root: 45, mb: 57, scale: 'aeo', loopBar: 0,
       inst: {mel: 'hornf', pad: 'hum'},
       mix: {mel: 0.5, pad: 1, drum: 0.9},
       pat: {drum: {a: {gust: 'x.......', drip: '...x....'}, b: {drip: '..x...x.', faranvil: '.....x..'}, c: {gust: 'x.......'}, t: {gust: '....x...', drip: 'x.......'}}},
@@ -281,7 +281,7 @@ const MUSIC2 = {
 
     /* ---------------- Wüste (E-phrygisch-dominant, 102 BPM) ---------------- */
     /* Erkundung: Ney-Flöte, Oud-Tupfer, leise Darbuka */
-    desert_explore: {gain: -4.4, bpm: 102, beats: 4, spb: 4, mres: 2, swing: 0.2, root: 40, mb: 64, scale: 'phd', loopBar: 4, bassOct: 0,
+    desert_explore: {gain: -7.5, bpm: 102, beats: 4, spb: 4, mres: 2, swing: 0.2, root: 40, mb: 64, scale: 'phd', loopBar: 4, bassOct: 0,
       inst: {mel: 'ney', cm: 'oud', arp: 'oud', stab: 'oud', bass: 'bass', pad: 'pad'},
       mix: {mel: 0.95, pad: 0.7, ch: 0.55, bass: 0.75, arp: 0.6, cm: 0.6, drum: 0.6},
       pat: {bass: {a: 'R - - - - - - -', b: 'R - - - R - - -'}, stab: {a: 'S . . . . . . .'}, arp: {a: '1 . . 5 . . 3 .', b: '1 . 3 . 5 . 8 .'},
@@ -304,7 +304,7 @@ const MUSIC2 = {
       ]},
 
     /* Boss: 116 BPM, Rohrblatt führt, Streicher, Darbuka verdichtet + tiefe Schläge */
-    desert_boss: {gain: 0, bpm: 116, beats: 4, spb: 4, mres: 2, swing: 0.12, root: 40, mb: 64, scale: 'phd', loopBar: 4, bassOct: 0,
+    desert_boss: {gain: -1, bpm: 116, beats: 4, spb: 4, mres: 2, swing: 0.12, root: 40, mb: 64, scale: 'phd', loopBar: 4, bassOct: 0,
       inst: {mel: 'reed', cm: 'strings', arp: 'oud', stab: 'oud', bass: 'bass', pad: 'pad'},
       mix: {mel: 0.95, pad: 0.55, ch: 0.8, bass: 1, arp: 0.7, cm: 0.8, stab: 0.8, drum: 1.05},
       pat: {bass: {a: 'R . R R . . F .', b: 'R R . R F . O .'}, stab: {a: 'S . . S . . S .', b: 'S . S . S . S .'},
@@ -331,7 +331,7 @@ const MUSIC2 = {
       ]},
 
     /* Lagerfeuer: Sandwehen, Wind, ferne Karawanentrommel, Ney-Splitter */
-    desert_amb: {gain: 0.4, bpm: 60, beats: 4, spb: 2, mres: 2, swing: 0, root: 40, mb: 64, scale: 'phd', loopBar: 0, bassOct: 0,
+    desert_amb: {gain: -0.3, bpm: 60, beats: 4, spb: 2, mres: 2, swing: 0, root: 40, mb: 64, scale: 'phd', loopBar: 0, bassOct: 0,
       inst: {mel: 'ney', pad: 'hum'},
       mix: {mel: 0.5, pad: 1, drum: 0.9},
       pat: {drum: {a: {sand: 'x.......'}, b: {wind: 'x.......', fardum: '....x...'}, c: {sand: 'x.......', fardum: '......x.'}, t: {wind: 'x.......'}}},

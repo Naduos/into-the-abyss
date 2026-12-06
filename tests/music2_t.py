@@ -43,9 +43,10 @@ async def main():
     b64 = await pg.evaluate("(async()=>{ const bl = new Blob(window.__chunks, {type:'audio/webm'}); const u = new Uint8Array(await bl.arrayBuffer()); let s=''; for(let i=0;i<u.length;i+=8192) s += String.fromCharCode.apply(null, u.subarray(i,i+8192)); return btoa(s); })()")
     open(OUT, 'wb').write(base64.b64decode(b64)); tf = await pg.evaluate("window.__tFight"); log.append('fight requested at %.2fs of recording' % tf)
     # Boss, Phase 3, Lagerfeuer, Elite
-    await pg.evaluate("(async()=>{ S.room=8; await startFight('boss'); })()")
+    await pg.evaluate("(async()=>{ S.biome='night'; S.room=8; await startFight('boss'); })()")
     await want('boss', 6000)
-    await pg.evaluate("(async()=>{ const e = S.enemies.find(x=>x.boss) || S.enemies[0]; e.hp = Math.round(e.maxHp * 0.3); await checkBossPhase(e); })()")
+    await pg.evaluate("(async()=>{ const e = S.enemies.find(x=>BOSS_PHASES[x.key]) || S.enemies[0]; e.hp = Math.round(e.maxHp * 0.3); await checkBossPhase(e); window.__bp = [e.key, e.phase, !!BOSS_PHASES[e.key], S.enemies.map(x=>x.key+':'+x.phase).join(',')]; })()")
+    await pg.wait_for_timeout(1500); log.append('boss phase ' + json.dumps(await pg.evaluate("window.__bp")))
     await want('boss3', 3000)
     await pg.evaluate("enterRoomCamp()")
     await want('camp', 4000)
