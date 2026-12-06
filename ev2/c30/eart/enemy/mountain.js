@@ -166,7 +166,7 @@ const DWARF_LOOK = {
 };
 
 (() => {
-const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, tones} = EA2;
+const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, tones, grp} = EA2;
 const has = (Pl, k) => Pl.id.startsWith('ea2' + k + '_');
 
 /* Steinblock mit abgeschrägten Ecken: helle Oberkante, dunkle rechte Seite */
@@ -198,7 +198,7 @@ EA2_BODY.golem = Pl => { const T = tones(Pl), id = Pl.id;
   if(snow) extra += P('M42 24 Q44 15 52 18 Q58 13 64 18 Q72 14 78 23 L76 26 Q68 22 60 25 Q52 22 44 26Z', '#ffffff', 1.6) + P('M8 56 Q12 48 20 52 Q26 48 32 54 L30 57 Q20 53 10 58Z', '#ffffff', 1.4) + P('M88 56 Q92 48 100 52 Q106 48 112 54 L110 57 Q100 53 90 58Z', '#ffffff', 1.4);
   if(obs) extra += [[26, 70, -30], [94, 66, 30], [60, 50, 0]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})">${P('M-3 0 L0 -9 L3 0Z', lt(Pl.m, .25), 1.2)}</g>`).join('');
   const dots = `<g fill="${Pl.a2}" opacity=".85">${C(34, 64, 2.4, Pl.a2, 0)}${C(86, 104, 2, Pl.a2, 0)}${C(58, 104, 2.4, Pl.a2, 0)}</g>`;
-  return {svg:`${d}${shadow(60, 41)}${legs}${torso}${arm(10)}${arm(90)}${head}${lichen ? '' : dots}${extra}`, f:[20, 100], b:[100, 100], h:[60, 20]}; };
+  return {svg:`${d}${shadow(60, 41)}${legs}${torso}${grp('ewf', arm(10), [20, 56])}${grp('ewb', arm(90), [100, 56])}${grp('edp', head, [60, 36])}${lichen ? '' : dots}${extra}`, f:[20, 100], b:[100, 100], h:[60, 20], pf:[20, 56], pb:[100, 56]}; };
 
 /* ---------- Zwerg (Shieldwall, Runesmith Cleric, Deep Delver Hexer, Thunder Rune-Priest, Crossbowman, Golem Shaper, Slayer, Cutthroat) ---------- */
 EA2_BODY.dwarf = Pl => { const T = tones(Pl), id = Pl.id, look = DWARF_LOOK[id.slice(3, -6)] || DWARF_LOOK.shieldwall, SKN = look.skin || SKN;
@@ -212,9 +212,9 @@ EA2_BODY.dwarf = Pl => { const T = tones(Pl), id = Pl.id, look = DWARF_LOOK[id.s
   /* Zweihand-Armbrust: vordere Hand am Schaft, hintere am Kolben/Abzug, beide Fäuste gleich über der Waffe */
   const two = Pl.two === 'crossbow' ? {at:[76, 101], rot:-4, s:.92, fs:1.25, skin:`url(#${id}sk)`, skinB:mix(SKN, Pl.d, .25)} : null;
   const g2 = two && EA2.grip2(Pl.two, two.at, two.rot, two.s);
-  const arms = !two ? limb('M31 80 Q19 88 17 101', 11, lt(Pl.a, .08)) + limb('M89 80 Q101 88 103 101', 11, TD) + line('M20 92 l8 3 M100 92 l-8 3', OL, 1.2, .6) +
-    C(16, 104, 6.4, `url(#${id}sk)`, 1.8) + C(104, 104, 6.4, mix(SKN, Pl.d, .25), 1.8)
-    : limb(`M89 80 Q104 98 ${g2.b[0]} ${g2.b[1]}`, 11, TD) + limb(`M31 80 Q18 96 ${g2.f[0]} ${g2.f[1]}`, 11, lt(Pl.a, .08)) + line('M21 90 l8 3 M99 92 l-8 3', OL, 1.2, .6);
+  const arms = !two ? grp('ewf', limb('M31 80 Q19 88 17 101', 11, lt(Pl.a, .08)) + line('M20 92 l8 3', OL, 1.2, .6) + C(16, 104, 6.4, `url(#${id}sk)`, 1.8), [31, 80]) +
+    grp('ewb', limb('M89 80 Q101 88 103 101', 11, TD) + line('M100 92 l-8 3', OL, 1.2, .6) + C(104, 104, 6.4, mix(SKN, Pl.d, .25), 1.8), [89, 80])
+    : grp('ewf', limb(`M89 80 Q104 98 ${g2.b[0]} ${g2.b[1]}`, 11, TD) + limb(`M31 80 Q18 96 ${g2.f[0]} ${g2.f[1]}`, 11, lt(Pl.a, .08)) + line('M21 90 l8 3 M99 92 l-8 3', OL, 1.2, .6), two.at);
   const headSvg = DWARF_HEAD.draw(EA2, id, {...look, skin:SKN}, 60, 56, 1);
-  return {svg:`${d}${shadow(60, 36)}${legs}${body}${arms}${headSvg}`, f:[16, 104], b:[104, 104], h:[60, 24], skin:`url(#${id}sk)`, two}; };
+  return {svg:`${d}${shadow(60, 36)}${legs}${body}${arms}${headSvg}`, f:[16, 104], b:[104, 104], h:[60, 24], skin:`url(#${id}sk)`, two, pf:two ? two.at : [31, 80], pb:[89, 80]}; };
 })();
