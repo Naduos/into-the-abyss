@@ -34,8 +34,13 @@ _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden n
 _js += '\n' + open(_D + 'easystart.js').read()   # Leichterer Einstieg: Kampf 1 -30 %, Kampf 2 -15 % (03.12.)
 _js += '\n' + open(_D + 'rune_fx.js').read()   # Rift: Runen-Animationen (Rune einsetzen, Gem-Auswurf), 03.12.
 _js += '\n' + open(_D + 'runefuse.js').read()   # 06.12.: Runen-Fusion (5 gleiche Seltenheit -> 1 naechste) im Gem-Bildschirm
+_js += '\n' + open(_D + 'ko_new.js').read()   # 07.12.: Knockout Champion Umbau (Ring Entrance, Kampfstile, 15 neue Karten; Quelle tools/knockout_rework.md)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
+# 07.12.: Come and Get It (Knockout) – Schadensvorschau: Treffer entfernen kein Guard, geben +1 Guard (+Granite Chin)
+_gl = "if(!h.guardLock) g--; }"
+assert s.count(_gl) >= 2, s.count(_gl)
+s = s.replace(_gl, "if(!h.guardLock) g--; else if(h.koComeR != null && h.koComeR >= S.round) g += 1 + (h.status.koGranite || 0); }")
 if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'leaderboard.css'): s = s.replace('</head>', '<style>' + open(_D + 'leaderboard.css').read() + '</style></head>', 1)
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht

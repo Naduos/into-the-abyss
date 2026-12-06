@@ -13,8 +13,8 @@
   const D = style === 'def';
   const fury = x => x;   // Fury aus Guard (DEF): +1 je Guard
   // Rope-a-Dope
-  for(const v of ['N', 'U', 'F', 'FU']){ reset({weak:2, poison:3, burn:1}); const {s} = await play('ko_rope', v);
-    const g = s.guard; rec('rope ' + v, h.status.guard === g && h.status.taunt === (v === 'U' || v === 'FU' ? 2 : 1) && (['weak', 'poison', 'burn'].filter(k => h.status[k]).length === 1) && (h.status.fury || 0) === (D ? g : 0), {g:h.status.guard, taunt:h.status.taunt, left:['weak', 'poison', 'burn'].filter(k => h.status[k]), f:h.status.fury}, {g, taunt:(v === 'U' || v === 'FU') ? 2 : 1}); }
+  for(const v of ['N', 'U', 'F', 'FU']){ reset({weak:2, poison:3, burn:1}); const {s} = await play('ko_rope', v); const tt = {N:1, U:2, F:2, FU:3}[v];
+    rec('rope ' + v, !h.status.guard && h.status.taunt === tt && s.cost === ({N:1, U:1, F:0, FU:0})[v] && ['weak', 'poison', 'burn'].every(k => h.status[k]) && !(h.status.fury), {g:h.status.guard, taunt:h.status.taunt, cost:s.cost, f:h.status.fury}, {taunt:tt}); }
   // Cover Up
   for(const v of ['N', 'U', 'F', 'FU']){ for(const pre of [0, 3, 9]){ reset({guard:pre}); const {s} = await play('ko_cover', v); const G = pre + s.ax.c3g, blk = Math.min(s.ax.c3m, 2 * G);
     rec(`cover ${v} pre${pre}`, h.status.guard === G && h.block === blk && (h.status.fury || 0) === (D ? s.ax.c3g : 0), {g:h.status.guard, b:h.block, f:h.status.fury}, {g:G, b:blk}); } }
