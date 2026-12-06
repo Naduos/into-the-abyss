@@ -291,7 +291,6 @@ function ferryRevive(h){
   h.hp = Math.max(1, Math.round(h.maxHp * pct));
   if(f.coin === 'silver') for(const k of HERO_DEBUFF_KEYS) delete h.status[k];
   if(f.coin === 'gold') h.block = (h.block || 0) + 15;
-  floatText(h, 'The ferryman refuses you!', 'heal-f');
   updateUnit(h); return true;
 }
 /* Lebensraub für Helden (Crimson Embrace) – aus dealDamage */

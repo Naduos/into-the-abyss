@@ -1,13 +1,15 @@
 /* 06.12.: Münze des Fährmanns (Nacht-Event "The Ferryman's Toll") – Animation beim Auslösen.
    Reine Anzeige: ferryRevive läuft bei allen Spielern (checkHeroDeaths im Lockstep), hier nur umhüllt.
    Ablauf ~1,1 s: Münze erscheint vor dem Kopf, dreht sich, leuchtet auf, sinkt in die Brust des Helden
-   (Ring + kleine Splitter in Münzfarbe), Held blitzt kurz auf; danach erst der Schwebetext (keine Überlappung). */
+   (Ring + kleine Splitter in Münzfarbe), Held blitzt kurz auf. Kein Schwebetext (nur die Münzanimation).
+   HP-Leiste: bleibt bis zum Einsinken der Münze auf dem alten Anzeigewert (ferryHold, nur Anzeige; S/h.hp sind sofort gesetzt). */
 const FERRY_COIN_FX = {
   copper:{c:'#c87a3a', d:'#5a2a0a', g:'#ffb070', t:'I'},
   silver:{c:'#d8dce4', d:'#4a4e58', g:'#e8f4ff', t:'II'},
   gold:  {c:'#ffd23a', d:'#7a4a0a', g:'#ffe680', t:'III'}};
-const FERRY_COIN_TXT = 'The ferryman refuses you!';
-let _ferryMute = false;
+const _ferryHold = new Set();                                          // Helden, deren Anzeige bis zur Münzanimation eingefroren ist
+function ferryRelease(h){ if(!_ferryHold.delete(h)) return; try { if(h.el && h.el.isConnected) updateUnit(h); } catch(e){} }
+{ const _uu = updateUnit; updateUnit = function(u){ if(u && _ferryHold.has(u)) return; return _uu.apply(this, arguments); }; }
 { const st = document.createElement('style');
   st.textContent = `.fcoin{position:fixed;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;pointer-events:none;will-change:transform,opacity,filter}
 .fcoin svg{display:block;width:56px;height:56px;overflow:visible}
@@ -20,7 +22,7 @@ function ferryCoinSvg(P){
 }
 async function ferryCoinFx(h, coin){
   try {
-    if((typeof PREVIEW !== 'undefined' && PREVIEW) || (typeof FASTFWD !== 'undefined' && FASTFWD) || !h) return;
+    if((typeof PREVIEW !== 'undefined' && PREVIEW) || (typeof FASTFWD !== 'undefined' && FASTFWD) || !h){ if(h) ferryRelease(h); return; }
     const P = FERRY_COIN_FX[coin] || FERRY_COIN_FX.copper;
     { let t0 = performance.now(), k0 = typeof gxK === 'function' ? gxK() : 1;   // alle sichtbaren Treffer (auch Mehrfachtreffer) und Debuff-Symbole abwarten, höchstens ~3 s
       const busyH = () => (typeof gxDqPending === 'function' && gxDqPending(h)) || (h.el && h.el.querySelector('.ax-dbi, .float'));   // auch Schadenszahlen
@@ -28,7 +30,7 @@ async function ferryCoinFx(h, coin){
         while(busyH() && performance.now() - t0 < 3000) await new Promise(r => setTimeout(r, 30));
         await new Promise(r => setTimeout(r, 160 * k0));                // kurz nachsehen, ob ein weiterer Treffer folgt
         if(!busyH()) break; } }
-    if(!h.el || !h.el.isConnected){ floatText(h, FERRY_COIN_TXT, 'heal-f'); return; }
+    if(!h.el || !h.el.isConnected){ ferryRelease(h); return; }
     const k = typeof gxK === 'function' ? gxK() : 1, D = 1100 * k;
     const b = (h.el.querySelector('.sprite') || h.el).getBoundingClientRect();
     const x = b.left + b.width / 2, y0 = b.top + b.height * .2, y1 = b.top + b.height * .56;   // vor Kopf/Oberkörper (über der Figur, nicht auf HP-Leiste/HUD)
@@ -55,16 +57,18 @@ async function ferryCoinFx(h, coin){
       s.animate([{transform:`translate(${x}px,${yy}px) rotate(0deg) scale(1)`, opacity:0}, {transform:`translate(${x + dx * .3}px,${yy + 2}px) rotate(40deg) scale(1)`, opacity:1, offset:.2},
         {transform:`translate(${x + dx}px,${yy + dy}px) rotate(${120 + i * 30}deg) scale(.5)`, opacity:0}], {duration:520 * k, delay:D * .74, easing:'cubic-bezier(.3,.5,.6,1)', fill:'both'}); }
     try { AUDIO.sfx('ferrycoin', {k:coin}); } catch(e){}
-    setTimeout(() => { try { AX.flash(h, P.g, {b:coin === 'gold' ? 1.35 : 1.25, r:12, dur:420}); } catch(e){} }, D * .93);
-    setTimeout(() => { try { if(h.el && h.el.isConnected && !h.dead) floatText(h, FERRY_COIN_TXT, 'heal-f'); } catch(e){} }, D + 60);
-  } catch(e){ try { floatText(h, FERRY_COIN_TXT, 'heal-f'); } catch(x){} }
+    setTimeout(() => { ferryRelease(h); try { AX.flash(h, P.g, {b:coin === 'gold' ? 1.35 : 1.25, r:12, dur:420}); } catch(e){} }, D * .93);   // HP-Leiste springt beim Einsinken
+    setTimeout(() => ferryRelease(h), D + 400);
+  } catch(e){ try { ferryRelease(h); } catch(x){} }
 }
 { const _fr = ferryRevive; ferryRevive = function(h){
     const f = S.ferry && h && S.ferry[h.id], coin = f && f.coin;
-    _ferryMute = true; let r; try { r = _fr.apply(this, arguments); } finally { _ferryMute = false; }
-    if(r) ferryCoinFx(h, coin);                                          // nicht abwarten: Kampf läuft weiter
+    const quiet = (typeof PREVIEW !== 'undefined' && PREVIEW) || (typeof FASTFWD !== 'undefined' && FASTFWD);
+    if(!quiet && h && f) _ferryHold.add(h);
+    let r; try { r = _fr.apply(this, arguments); } catch(e){ _ferryHold.delete(h); throw e; }
+    if(r) ferryCoinFx(h, coin); else ferryRelease(h);                    // nicht abwarten: Kampf läuft weiter
+    setTimeout(() => ferryRelease(h), 9000);                              // Sicherung
     return r; }; }
-{ const _ft = floatText; floatText = function(u, t){ if(_ferryMute && t === FERRY_COIN_TXT) return; return _ft.apply(this, arguments); }; }
 
 /* Klang: leises "Schnippen" + drei kurze Metall-Ticks (Münze dreht sich), dann ein warmer, tiefer Zweiklang beim Einsinken.
    Kupfer tiefer, Silber heller, Gold voller (Quinte dazu). Keine grellen Töne (Grundtöne ≤ 1,3 kHz, Tiefpass). Pegel etwa coinclink. */

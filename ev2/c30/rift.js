@@ -43,7 +43,7 @@ PW('raCorridor', 'raCorridorIcon', (n, u) => { const k = (u && u.bcopy && u.bcop
 PW('raKeystone', 'raKeystoneIcon', (n, u) => { const k = (u && u.bcopy && u.bcopy.raKeystone) || 1; return `Keystone (power): your cards with a Rune have Relay.${k > 1 ? ` Each also gives ${k - 1} Momentum.` : ''}`; });
 PW('raBulwark', 'raBulwarkIcon', n => `Kinetic Bulwark (power): at the end of your turn, ALL heroes gain Block equal to ${n > 1 ? n + '× ' : ''}your Momentum.`);
 PW('raBeacon', 'raBeaconIcon', () => 'Relay Beacon: this turn, your cards have Relay. Your 2nd Relay this turn gives +50%.');
-PW('raHorizon', 'raHorizonIcon', n => `Event Horizon: until the Rift Architect's next turn, the next ${n > 1 ? n + ' enemy attacks' : 'enemy attack'} on this hero ${n > 1 ? 'deal' : 'deals'} no damage. Then the hero loses 1 Portal each time.`);
+PW('raHorizon', 'raHorizonIcon', n => `Event Horizon: until the Rift Architect's next turn, the next ${n > 1 ? n + ' enemy attacks' : 'enemy attack'} on this hero ${n > 1 ? 'are' : 'is'} ignored completely: no damage and no effects on the hero (no debuffs). Then the hero loses 1 Portal each time. Disappears if the Rift Architect dies.`);
 PW('raBlueprint', 'raBlueprintIcon', n => `Blueprint: your next card with a Rune this turn costs ${n} less.`);
 PW('raPhase', 'raPhaseIcon', n => `Phase Barrier: at the start of the Rift Architect's next turn, gain ${n} Block.`);
 PW('raPrismMercy', 'raPrismIcon', n => `Prismatic Mercy Gate (in your deck): at the end of each fight, every hero with Portal heals ${n} HP.`);
@@ -83,7 +83,7 @@ const rfT = h => h.rfT || (h.rfT = {types:[], liv:0, rel:0});
     try {
       const x = s.ax || {}, mom = h.status.momentum || 0; let all = false, max = 0, n = 0;
       K.rfM0 = mom; K.rfBonus = 0;
-      if(x.rfSing && mom >= 1){ K.rfBonus += x.rfSing * mom; all = true; n++; }
+      if(x.rfSing && mom >= 1){ if(s.rfShelter) rfAddDmg(s, x.rfSing * mom); else K.rfBonus += x.rfSing * mom; all = true; n++; }
       if(x.rfHarm && mom >= 4){ K.rfHarm = Math.floor(mom / 4); all = true; n++; }
       if(x.rfShard && mom >= 3){ K.rfShardOn = true; max = Math.max(max, 3); n++; }
       if(x.rfKT && mom >= (x.rfKTneed || 4)){ K.rfKTOn = true; max = Math.max(max, x.rfKTneed || 4); n++; }
@@ -151,6 +151,8 @@ function rfFoldArrive(h){
 /* ---------- Haken: Zugbeginn, Zugende, Karte gespielt ---------- */
 { const _ks = krTurnStart; krTurnStart = function(h){
     const r = _ks.apply(this, arguments);
+    try { if(heroList().some(u => u.status.raHorizon > 0) && !heroList().some(u => rfIs(u) && !u.dead))      // Rift Architect tot: Event Horizon verschwindet zu Beginn des nächsten Heldenzugs
+        for(const u of heroList()) if(u.status.raHorizon){ delete u.status.raHorizon; if(!PREVIEW) updateUnit(u); } } catch(e){ console.error(e); }
     try { if(h && !h.dead){
       const T = h.rfT = {types:[], liv:0, rel:0};
       if(rfIs(h)){
@@ -181,8 +183,19 @@ function rfStartFight(h){
     return _f.apply(this, arguments); }; }
 
 /* ---------- Event Horizon ---------- */
+let _rfHzE = null;                                                       // Gegner, dessen Aktion gerade läuft (nur für den Horizon-Filter)
 { const _ea = enemyAction; enemyAction = async function(e){ try { for(const u of heroList()) delete u.rfHzCur; } catch(x){}   // Merker 'dieser Gegner hat diese Runde schon getroffen' gilt nur pro Aktion (sonst wird eine 2. Aktion desselben Gegners auch ignoriert)
-    return _ea.apply(this, arguments); }; }
+    const prev = _rfHzE; _rfHzE = e;
+    try { return await _ea.apply(this, arguments); } finally { _rfHzE = prev; try { for(const u of heroList()) delete u.rfHzCur; } catch(x){} } }; }
+/* Ignorierter Angriff = komplett ignoriert: Debuffs des Angriffs (Weak, Poison, Brittle, Burn, Vulnerable, Drained) und Furor-Gewinn
+   'Treffer erlitten' entfallen für den Helden, dessen Horizon den Angriff dieses Gegners schluckt. Eigene Effekte des Gegners (Block, Buffs, Heilung) bleiben. */
+const rfHzIgn = u => !!(_rfHzE && u && u.hero && u.rfHzCur === _rfHzE.id + ':' + S.round);
+{ const _as = applyStatus; applyStatus = function(u, key, n){
+    try { if(rfHzIgn(u) && n > 0 && HERO_DEBUFF_KEYS.includes(key)) return; } catch(x){}
+    return _as.apply(this, arguments); }; }
+{ const _gf = gainFury; gainFury = function(h, n, why){
+    try { if(why === 'hit' && rfHzIgn(h)) return; } catch(x){}
+    return _gf.apply(this, arguments); }; }
 { const _gm = c3GuardMul; c3GuardMul = function(e, h){ let m = _gm.apply(this, arguments);
     try { if(h && h.hero && e && !e.hero && (h.status.raHorizon > 0 || h.rfHzCur === e.id + ':' + S.round)) m = 0; } catch(x){}
     return m; }; }
