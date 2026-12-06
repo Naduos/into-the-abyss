@@ -354,8 +354,8 @@ EBA_STATES.greatclock = [['Hours 4', {hours:4}], ['Hours 3', {hours:3}], ['Hours
 /* ====================================================================== Archimedes Gearheart, the Clockwork King */
 const GH_SOCK = [[30, 178], [24, 222], [226, 92], [228, 156]];   // Sockel der 4 Arme (Saw, Cannon, Grabber, Repair)
 EBA_ART.gearheart = (st = {}) => { const ph = st.phase || 1, id = uid('gh', st), a = ani(st), dome = st.dome ?? 90, build = st.build || [];
-  const d = defs(cdefs(id) + lg(id + 'cg', '#5ab06a', '#2a6a3a', false, '#123a1e') + rg(id + 'sk', '#ffd8b8', '#e09a78', .4, .35, .85) + lg(id + 'hr', '#ffffff', '#c8ccd6') + rg(id + 'ns', '#ffb8a0', '#d8605a', .35, .3, .85) + rg(id + 'gl', '#5a7a8a', '#141e28', .35, .3, .85) + lg(id + 'vl', '#c83a4a', '#5a0a1a')
-    + rg(id + 'dm', '#c8fff4', '#4ac8d8', .35, .3, .9) + glowG(id + 'mg', '#6aff7a', .9) + rg(id + 'ml', '#e8ffe0', '#2aa84a', .4, .35, .8)
+  const d = defs(cdefs(id) + lg(id + 'cg', '#5a7ac0', '#26407a', false, '#121e44') + lg(id + 'sh', '#fff6e0', '#e2cfa4') + lg(id + 'ap', '#a8703e', '#6a4020', false, '#3e2410') + rg(id + 'sk', '#ffd8b8', '#e09a78', .4, .35, .85) + lg(id + 'hr', '#ffffff', '#c8ccd6') + rg(id + 'ns', '#ffb8a0', '#d8605a', .35, .3, .85) + rg(id + 'gl', '#5a7a8a', '#141e28', .35, .3, .85) + lg(id + 'vl', '#8a4a8e', '#341238')
+    + rg(id + 'dm', '#c8fff4', '#4ac8d8', .35, .3, .9) + glowG(id + 'mg', '#6ae0ff', .9) + rg(id + 'ml', '#e8fbff', '#2a9ac8', .4, .35, .8)
     + rg(id + 'rc', '#fff6b0', '#ff5a1a', .45, .45, .7) + glowG(id + 'rg', '#ff5a1a', .9) + glowG(id + 'al', '#ff2a1a', .9) + glowG(id + 'bg', '#ffc84a', .7) + rg(id + 'sm', '#5a5258', '#1e1a1e', .4, .35, .8));
   const B = U(id, 'b'), K = U(id, 'k');
   const smokeCol = ph === 3 ? U(id, 'sm') : null;
@@ -378,19 +378,20 @@ EBA_ART.gearheart = (st = {}) => { const ph = st.phase || 1, id = uid('gh', st),
   /* Sitz, Armlehne mit Hebeln */
   const seat = P('M62 162 L152 162 L158 188 L56 188Z', U(id, 'vl'), 2.2) + P('M58 186 L196 186 L200 212 L54 212Z', B, 2.4) + gear(92, 199, 7, 8, U(id, 'c'), {th:2.2, nohl:1}) + rivets([[70, 199], [116, 199], [140, 199], [184, 199]], BR[0], 1.6);
   const armrest = P('M40 124 L94 118 L98 160 L44 168Z', B, 2.4) + P('M48 130 L88 126 L90 140 L50 144Z', K, 1.4) + C(58, 150, 6, '#f4ecd8', 1.4) + line('M58 150 L61 146', '#c8201a', 1.4)
-    + pv('lever', 66, 128, line('M66 128 L60 108', OL, 4) + line('M66 128 L60 108', '#9a9ea8', 2.4) + C(60, 106, 4.4, '#d83a2a', 1.4)) + pv('lever2', 80, 126, line('M80 126 L82 110', OL, 4) + line('M80 126 L82 110', '#9a9ea8', 2.4) + C(82, 108, 4, '#3aa84a', 1.4));
+    + pv('lever', 66, 128, line('M66 128 L60 108', OL, 4) + line('M66 128 L60 108', '#9a9ea8', 2.4) + C(60, 106, 4.4, '#d83a2a', 1.4)) + pv('lever2', 80, 126, line('M80 126 L82 110', OL, 4) + line('M80 126 L82 110', '#9a9ea8', 2.4) + C(82, 108, 4, '#3a8ad8', 1.4));
   /* Archimedes: kleiner, verrückter Gnom-Erfinder (große Nase, riesige Spitzohren, wilder Haarschopf + Bart, Schweißer-Lupenbrille, Grinsen, schiefe Krone, Werkzeuggürtel, Ölflecken) */
   const HR = U(id, 'hr'), SK = U(id, 'sk'), oil = (x, y, rx, ry) => E(x, y, rx, ry, '#1e1812', 0, ' opacity=".55"');
-  const lgs = limb('M118 170 L102 174 L100 192', 6, '#7a3a2a') + limb('M128 172 L116 178 L116 194', 5.4, '#5e2a1e')
+  const lgs = limb('M118 170 L102 174 L100 192', 6, '#5a4a3e') + limb('M128 172 L116 178 L116 194', 5.4, '#44382e')
     + P('M106 190 L106 200 Q92 205 82 201 Q75 197 79 192 Q83 197 89 195 Q96 191 106 190Z', '#5a2e18', 1.6) + C(80, 191, 2.4, BR[1], 1)   // Ringelschuh
     + P('M121 192 L121 200 Q110 204 102 200 Q98 196 101 193 Q106 196 112 194Z', '#4a2412', 1.4);
-  const torso = P('M100 128 Q121 118 142 128 L148 176 L96 177Z', U(id, 'cg'), 2.2) + P('M100 130 L112 162 L104 176 L96 177Z', '#3a8a4a', 1.4) + hl('M104 136 Q101 150 101 166', .2)
+  const torso = P('M100 128 Q121 118 142 128 L148 176 L96 177Z', U(id, 'cg'), 2.2) + P('M112 124 Q121 121 130 124 L121 150Z', U(id, 'sh'), 1.4) + line('M116 126 L121 132 L126 126', OL, 1, .6) + C(121, 138, 1.7, BR[1], 1) + C(121, 146, 1.7, BR[1], 1) + P('M100 130 L112 162 L104 176 L96 177Z', '#1a2c5a', 1.4) + hl('M104 136 Q101 150 101 166', .2)
     + oil(134, 146, 4, 3) + oil(128, 152, 2, 1.6)
+    + P('M100 163 L146 160 L150 186 Q124 190 96 186Z', U(id, 'ap'), 1.8) + line('M101 182 Q124 186 148 182', '#f0d8a8', 1, .55) + P('M114 170 L132 169 L132 179 L114 180Z', '#7a4a24', 1.2) + hl('M102 168 L100 182', .22)
     + P('M97 158 L147 155 L148 164 L97 167Z', '#4a2a14', 1.6) + P('M110 156 L120 156 L120 166 L110 166Z', B, 1.4) + C(115, 161, 1.6, '#4a2a14', 0)
     + P('M128 158 L124 140 L127 139 L132 157Z', '#c8201a', 1.2) + line('M125 140 L122 132', '#b8bec8', 1.8)                     // Schraubenzieher
     + limb('M139 158 L141 136', 3.4, AG[1]) + P('M136 134 Q141 126 146 134 L144 137 L141 133 L138 137Z', AG[1], 1.3)               // Schraubenschlüssel
     + P('M144 160 L150 150 L153 152 L148 162Z', BR[1], 1.2);                                                                     // Ölkännchen-Tülle
-  const fArm = limb('M106 134 Q92 142 84 122', 5.6, U(id, 'cg')) + C(83, 116, 5, SK, 1.6) + line('M80 114 L86 114 M80 118 L86 118', OL, .9, .6) + oil(84, 118, 2, 1.4);
+  const fArm = limb('M106 134 Q92 142 84 122', 5.6, U(id, 'sh')) + line('M88 128 L84 124', OL, 1, .5) + C(83, 116, 5, SK, 1.6) + line('M80 114 L86 114 M80 118 L86 118', OL, .9, .6) + oil(84, 118, 2, 1.4);
   const laugh = ph === 3;
   const tilt = laugh ? (a ? '<animateTransform attributeName="transform" type="rotate" values="12 120 104;20 120 104;12 120 104" dur=".45s" repeatCount="indefinite"/>' : '') : '';
   const face = `<g${laugh && !a ? ' transform="rotate(16 120 104)"' : ''}>${tilt}`
@@ -402,17 +403,19 @@ EBA_ART.gearheart = (st = {}) => { const ph = st.phase || 1, id = uid('gh', st),
     + C(152, 92, 2, BR[1], 1)                                                                                                     // Ohrring
     + P('M101 92 Q96 104 103 114 Q99 123 108 128 Q110 139 120 136 Q129 141 133 130 Q143 128 141 116 Q147 106 139 96 Q128 104 118 104 Q108 104 101 92Z', HR, 1.8)   // Bart
     + line('M108 112 Q110 120 114 126 M122 110 Q124 120 124 130 M134 106 Q136 114 134 122', '#9aa0ac', 1.1, .8)
-    + (laugh ? P('M101 93 Q114 126 137 95 Q122 101 101 93Z', '#4a0e0a', 1.5) + P('M103 94 Q118 100 135 96 L133 100 Q118 103 105 98Z', '#fff8e8', .8) + P('M110 110 Q118 104 126 110 Q118 116 110 110Z', '#d8484a', 0)
+    + '<g transform="translate(0 5)">' + (laugh ? P('M101 93 Q114 126 137 95 Q122 101 101 93Z', '#4a0e0a', 1.5) + P('M103 94 Q118 100 135 96 L133 100 Q118 103 105 98Z', '#fff8e8', .8) + P('M110 110 Q118 104 126 110 Q118 116 110 110Z', '#d8484a', 0)
              : P('M99 91 Q118 120 140 93 Q124 102 99 91Z', '#4a0e0a', 1.6) + P('M101 92 Q119 102 138 94 L135 100 Q119 109 103 97Z', '#fff8e8', .9) + P('M108 104 Q118 109 128 104 Q118 112 108 104Z', '#fff8e8', .7))
-    + line(laugh ? 'M110 97 L110 101 M116 98 L116 102 M122 98 L122 102 M128 97 L128 101' : 'M108 96 L108 101 M114 98 L114 104 M120 98 L120 104 M126 98 L126 103 M132 96 L132 101', OL, .8, .7)
-    + E(127, 91, 5, 3, '#f07a6a', 0, ' opacity=".5"') + oil(131, 95, 3.4, 2.4) + oil(114, 69, 2.4, 1.6)
-    + E(96, 87, 11, 8.5, U(id, 'ns'), 2) + hl('M90 82 Q94 79 98 80', .4, 1.1) + C(92, 90, 1.4, '#a8403a', 0)                                                     // Knollennase
+    + line(laugh ? 'M110 97 L110 101 M116 98 L116 102 M122 98 L122 102 M128 97 L128 101' : 'M108 96 L108 101 M114 98 L114 104 M120 98 L120 104 M126 98 L126 103 M132 96 L132 101', OL, .8, .7) + '</g>'
+    + E(137, 90, 4, 2.6, '#f07a6a', 0, ' opacity=".5"') + E(99, 89, 3.4, 2.2, '#f07a6a', 0, ' opacity=".45"') + oil(136, 96, 3, 2.2) + oil(114, 69, 2.4, 1.6)
     + P('M103 73 Q120 68 139 75 L139 82 Q120 76 103 80Z', '#5a3a1e', 1.4)                                                         // Brillenband
     + line('M117 79 L120 79', OL, 3) + C(128, 79, 9, B, 2) + C(128, 79, 6, U(id, 'gl'), 1.2) + hl('M125 75 Q127 74 130 75', .55, 1.1)
     + glow(108, 78, 18, id + 'mg') + C(108, 78, 10.5, B, 2) + `<circle cx="108" cy="78" r="7.4" fill="url(#${id}ml)" stroke="${OL}" stroke-width="1.2">${a ? '<animate attributeName="opacity" values="1;.65;1" dur="1.6s" repeatCount="indefinite"/>' : ''}</circle>`
     + C(106, 78, 2.6, OL, 0) + C(105, 77, .9, '#fff', 0) + rivets([[100, 72], [116, 72], [100, 84]], BR[0], 1)
-    + line('M100 70 L92 62', OL, 3) + line('M100 70 L92 62', BR[1], 1.6) + C(90, 60, 4, B, 1.4) + C(90, 60, 2.4, '#bfffc8', .8)   // Klapp-Lupe
+    + line('M100 70 L92 62', OL, 3) + line('M100 70 L92 62', BR[1], 1.6) + C(90, 60, 4, B, 1.4) + C(90, 60, 2.4, '#bff4ff', .8)   // Klapp-Lupe
     + P('M98 68 Q105 58 117 63 Q108 64 101 71Z', HR, 1.4) + P('M120 67 Q131 57 142 66 Q132 65 124 71Z', HR, 1.4)                   // wilde Brauen
+    + P('M118 93 Q110 90 104 95 Q99 100 95 96 Q99 104 108 101 Q114 99 118 97 Q122 99 128 101 Q137 104 141 96 Q137 100 132 95 Q126 90 118 93Z', HR, 1.6)   // Schnurrbart
+    + line('M108 96 Q104 98 100 98 M128 96 Q132 98 136 98', '#9aa0ac', 1, .8)
+    + E(118, 87, 7.4, 6.6, U(id, 'ns'), 2) + hl('M113 84 Q115 82 118 82', .45, 1.1) + C(115.6, 91, 1.3, '#a8403a', 0) + C(120.4, 91, 1.3, '#a8403a', 0)   // Knollennase mittig zwischen den Glaesern
     + `<g transform="rotate(16 124 52)">${P('M109 58 L139 58 L137 48 L111 48Z', B, 1.8)}${[113, 120, 127, 134].map(x => P(`M${x - 3} 49 L${x - 2} 41 L${x + 2} 41 L${x + 3} 49Z`, B, 1.3)).join('')}`
     + `${gear(124, 41, 5, 8, '#ffd060', {th:2, nohl:1})}${C(124, 53, 2, '#3ad8e8', 1)}${C(114, 53, 1.4, '#e8304a', .8)}${C(134, 53, 1.4, '#e8304a', .8)}</g>`
     + '</g>';

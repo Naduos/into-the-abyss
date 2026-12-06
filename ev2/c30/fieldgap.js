@@ -112,14 +112,17 @@ function fieldGapFit(light){
     const gp = parseFloat(getComputedStyle(es).columnGap) || 0;
     const need = kids.reduce((w, x) => w + x.offsetWidth, 0) + gp * Math.max(0, kids.length - 1);
     let L = FG_E_LEFT;
-    if(need > 0){ const want = 1280 - (parseFloat(es.style.right) || FG_E_RIGHT) - need / FG_PREF_Z; L = Math.max(h[1] + FG_GAP, Math.min(FG_E_LEFT, Math.floor(want))); }
+    if(need > 0){ const want = 1280 - (parseFloat(es.style.right) || FG_E_RIGHT) - need / FG_PREF_Z; L = Math.max(Math.ceil(h[1] + FG_GAP), Math.min(FG_E_LEFT, Math.floor(want))); }
+    /* 06.12.: ganze Pixel + 3 px Toleranz. h[1] kommt aus den Bounding-Boxen der (wippenden) Helden -> sonst wandert die Grenze bei jedem Status-/Hover-Update um Bruchteile,
+       die Gegnerhälfte wird minimal breiter/schmaler und umbrechende Namen (Bosse) ändern die Einheitenbreite: Gegner zucken 1 px seitlich. */
+    { const cl = parseFloat(es.style.left); if(L !== FG_E_LEFT && !isNaN(cl) && Math.abs(L - cl) <= 3 && cl >= h[1] + FG_GAP - 3) L = cl; }
     const v = L === FG_E_LEFT ? '' : L + 'px';
     if(es.style.left !== v){ es.style.left = v; if(typeof fgBase === 'function') fgBase(); }
   }
   for(let i = 0; i < 3; i++){
     const e = fgExtent(es); if(!e) return;
     const minL = h[1] + FG_GAP, z = parseFloat(es.style.scale) || 1;
-    if(e[0] >= minL - 0.5) return;
+    if(e[0] >= minL - 3) return;                                        // 3 px Toleranz: Helden-Wippen soll die Skalierung nicht nachziehen
     const z2 = Math.max(FG_MIN_Z, z * (e[1] - minL) / (e[1] - e[0]));
     if(Math.abs(z2 - z) < 0.002) return;
     if(es.style.justifyContent !== 'flex-end') es.style.justifyContent = 'flex-end';
@@ -128,6 +131,16 @@ function fieldGapFit(light){
   }
 }
 let fgBase = null;
+/* 06.12.: Skalierung der Gegnerhälfte mit Haltebereich. Basis + Stauch-Schleife rechnen bei jedem Update neu (Helden-Wippen, Hover, Status) und landen mal bei .971, mal bei .973:
+   bei Ursprung rechts unten springen die linken Gegner dann 1 px seitlich. Gleiche Aufstellung + Abweichung <= .004 -> bisherige Skalierung behalten. */
+{ const _fgf = fieldGapFit; let lastZ = 0, lastK = '';
+  fieldGapFit = function(){ const r = _fgf.apply(this, arguments);
+    try { const es = document.getElementById('enemySide'); if(!es) return r;
+      const k = [...es.children].filter(x => x.offsetParent !== null && !x.classList.contains('fly')).length + '|' + es.style.left + '|' + es.style.right;
+      const z = parseFloat(es.style.scale) || 1;
+      if(k === lastK && lastZ && z !== lastZ && Math.abs(z - lastZ) <= 0.004){ const v = lastZ === 1 ? '' : lastZ.toFixed(3); if(es.style.scale !== v) es.style.scale = v; }
+      else { lastZ = z; lastK = k; } } catch(e){}
+    return r; }; }
 { const _fes = fitEnemySide; fgBase = _fes; fitEnemySide = function(){ const r = _fes.apply(this, arguments); try { fieldGapFit(); } catch(e){} return r; }; }
 { let q = 0; const sched = () => { if(q) return; q = requestAnimationFrame(() => { q = 0; try { fitEnemySide(); } catch(e){} }); };
   setTimeout(() => { const en = document.getElementById('enemySide');
