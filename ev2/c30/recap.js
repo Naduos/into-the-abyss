@@ -134,7 +134,7 @@ const rcTipSub = c => { const r = c.r || {}, p = [`Room ${c.n}`];
 /* Helden: Daten sammeln */
 function rcGems(h){
   const list = []; for(const g of h.gems || []) list.push(g); for(const c of h.deck || []) for(const g of c.gems || []) list.push(g);
-  return list.filter(g => g && g.type && !g.rune && GEM_TYPES[g.type]).sort((a, b) => (b.tier | 0) - (a.tier | 0) || (a.fleeting ? 1 : 0) - (b.fleeting ? 1 : 0)).slice(0, 3);
+  return list.filter(g => g && g.type && !g.rune && GEM_TYPES[g.type]).sort((a, b) => (b.tier | 0) - (a.tier | 0) || (a.fleeting ? 1 : 0) - (b.fleeting ? 1 : 0)).slice(0, 2);
 }
 function rcTopCards(h){
   const cp = (S.rs.h[h.id] || {}).cp || {}, all = Object.entries(cp).filter(([k]) => CARDS[k] && !CARDS[k].token);
@@ -155,7 +155,7 @@ function rcAwards(D){
     ['skull', () => { const t = top(x => x.v.culls); return t ? {x:t.x, t:'Executioner', s:`${rcFmt(t.v)} execution${t.v === 1 ? '' : 's'}`} : null; }],
     ['gold', () => { const t = top(x => x.v.goldIn); return t && (n > 1 || t.v >= 400) ? {x:t.x, t:'Hoarder', s:`${rcFmt(t.v)} gold earned`} : null; }],
   ];
-  for(const [k, f] of cats){ const a = f(); if(a && res[a.x.h.id].length < 2) res[a.x.h.id].push([k, a.t, a.s]); }
+  for(const [k, f] of cats){ const a = f(); if(a && res[a.x.h.id].length < 1) res[a.x.h.id].push([k, a.t, a.s]); }
   return res;
 }
 /* Rangliste: Platz nach dem Upload (asynchron); Gaeste laden nichts hoch */
@@ -229,7 +229,7 @@ function recapShow(won, instant){
       return `<div class="${cls}"><div class="rc-pl">${inner}${c.end ? `<div class="rc-endb">${won ? RC_ICON.crown : RC_ICON.skull}</div>` : ''}</div>${tip}</div>`; }).join('');
     const bm = biomeAt(bi), done = (bi + 1) * BIOME_ROOMS <= reached, cur = !done && bi * BIOME_ROOMS < reached;
     jr += `<div class="rc-bio${!done && !cur ? ' fut' : ''}"><div class="rc-row">${cells}</div>
-      <div class="rc-bl"><em>${['I', 'II', 'III', 'IV'][bi]}</em>${bm && (done || cur) ? rcEsc(bm.name) : ''}${done ? '' : cur ? `<small>${won ? 'Run ended here' : 'Defeated here'}</small>` : '<small>Not reached</small>'}</div></div>`;
+      <div class="rc-bl"><em>${['I', 'II', 'III', 'IV'][bi]}</em>${bm && (done || cur) ? rcEsc(bm.name) : ''}${done ? '' : cur ? `` : ''}</div></div>`;
   }
   // ----- Helden -----
   const heroHTML = x => {
@@ -242,7 +242,7 @@ function recapShow(won, instant){
       CD_BUILD = pb;
       return `<div class="rc-mc"><div class="rc-mcs">${html}</div><div class="rc-cnt">×${rcFmt(n)}</div></div>`; }).join('');
     const gems = rcGems(h).map((g, i) => `<div class="rc-gem" data-tip="${rcEsc(gemTitle(g))}">${gemSVG(Object.assign({}, g, {id:'rcg' + h.id + i}), 26)}<span>${rcEsc(GEM_TYPES[g.type].name)}</span></div>`).join('');
-    const awh = (aw[h.id] || []).map(([k, t, s]) => `<div class="rc-aw" style="--a:${RC_AW[k][0]};--b:${RC_AW[k][1]}">${RC_ICON[k]}<b>${t}</b><span>${rcEsc(s)}</span></div>`).join('');
+    const awh = (aw[h.id] || []).map(([k, t, s]) => `<div class="rc-aw" style="--b:${RC_AW[k][1]}">${RC_ICON[k]}<b>${t}</b><span>${rcEsc(s)}</span></div>`).join('');
     const fell = h.dead ? (x.ex.fr ? `Fell in Room ${x.ex.fr}` : 'Fallen') : `${Math.max(0, h.hp)} / ${h.maxHp} HP`;
     return `<div class="rc-pan rc-hero${dead ? ' dead' : ''}">
       <div class="rc-htop">
@@ -250,13 +250,11 @@ function recapShow(won, instant){
         <div class="rc-hinfo">
           <div class="rc-hn">${rcEsc(sp ? sp.name : heroLabel(h.id))}</div><div class="rc-hs">${rcEsc(cls)}</div>
           <div class="rc-hp"><i style="width:${pct}%"></i><span>${fell}</span></div>
-          <div class="rc-gold">${RC_ICON.gold}<b>${rcFmt(h.gold || 0)}</b> gold</div>
         </div>
       </div>
-      <div class="rc-nums"><div><b>${rcFmt(v.dmg)}</b><small>Dealt</small></div><div><b>${rcFmt(v.blocked)}</b><small>Blocked</small></div><div><b>${rcFmt(v.heal)}</b><small>Healed</small></div></div>
+      <div class="rc-nums"><div><b>${rcFmt(v.dmg)}</b><small>Dealt</small></div><div><b>${rcFmt(v.blocked)}</b><small>Blocked</small></div><div><b>${rcFmt(v.heal)}</b><small>Healed</small></div><div class="g"><b>${rcFmt(h.gold || 0)}</b><small>Gold</small></div></div>
       <div class="rc-aws">${awh}</div>
-      <div class="rc-lab">Most played</div>
-      <div class="rc-cards">${cards || '<div class="rc-none">No cards played</div>'}</div>
+      <div class="rc-cs"><div class="rc-lab">Most played</div><div class="rc-cards">${cards || '<div class="rc-none">No cards played</div>'}</div></div>
       <div class="rc-lab">Best gems</div>
       <div class="rc-gems">${gems || '<div class="rc-none">No gems</div>'}</div>
     </div>`;
