@@ -687,3 +687,7 @@ Szene: Kleiner Hinterhof zwischen Messingrohren, Feuer in einem umgebauten Ofenk
 - **The Conductor** (7.8): Event-Elite nur über `tram`, Elite-Belohnungen; Hook „Attack-Karte gespielt in der Brückenrunde“ → Schaden am Spieler, ignoriert Block; Attack-Karten in der Hand in der Brückenrunde markieren. Tunnel-Schaden vorher über `evHurt` (HP-Leisten-Animation). Tram Robbers / Rattlejaw / `tunnel` aus Rev. 2 nicht anlegen.
 - **Event-Bilder (Grafiker):** Szenenbild + alle Optionskarten je Event nach den Beschreibungen in 7.1–7.10; Fortune Engine zusätzlich Zieh-Animation, 6 Rost-Stufen, Explosion und 5 Walzensymbole.
 - **Brass Grandmaster:** nicht gewählt – nichts anlegen.
+
+## Nutzer-Entscheidungen 06.12. (09:15)
+- Pawnbroker: nur Karten ohne Upgrade verpfändbar.
+- Fortune Engine: Explosion zerstört nur den Automaten des jeweiligen Helden, die anderen spielen weiter.
