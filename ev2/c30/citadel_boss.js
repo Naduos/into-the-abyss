@@ -6,6 +6,7 @@
 const {NH, sc, EV, p3Sfx, defST, ico, G, O, gfx} = P3;
 const ARMK = ['saw', 'grabber', 'cannon', 'repair'], ARMN = {saw:'Saw Arm', grabber:'Grabber Arm', cannon:'Cannon Arm', repair:'Repair Arm'}, ARMHP = {saw:24, cannon:22, grabber:22, repair:18};
 const AF = 1.45 / .85;                                              // Arme sind weder Boss noch Elite: Aktionsstaerke wie beim Boss
+const DF = .9;                                                      // Nutzer 06.12.: alle Schadenszahlen von Archimedes -10 % (rollIntent rundet, mind. 1)
 const body = () => (S.enemies || []).find(o => o.elk === 'gearheart');
 const arm = k => (S.enemies || []).find(o => o.elk === 'arm' + k);
 const core = () => (S.enemies || []).find(o => o.elk === 'gearcore' && !o.dead);
@@ -47,7 +48,7 @@ function plan(b){ const ev = EV(b), i = Math.max(0, rollRound() - (ev.rbase | 0)
   return ROT[i % 4]; }
 const missing = (b, k) => !alive1(k);
 const armAct = (e, k) => { const mk = EV(e).mk2, nh = NH(), f = AF;
-  const R = n => Math.round(n * f);
+  const R = n => Math.max(1, Math.round(n * DF * f));
   if(k === 'saw') return {atk:'front', dmg:R(mk ? 15 : 12), elx:'buzzsaw', name:'Buzzsaw'};
   if(k === 'cannon') return {atk:'back', dmg:R(mk ? 13 : 10), elx:'shell', name:'Back-Row Shell'};
   if(k === 'grabber') return {atk:'back', dmg:R(6), elx:'haul', name:'Haul In'};
@@ -55,11 +56,11 @@ const armAct = (e, k) => { const mk = EV(e).mk2, nh = NH(), f = AF;
 const armAI = k => e => { const b = body(); if(!b || b.dead || EV(e).rbd) return {name:'Standby', elx:'idle'};
   return plan(b).includes(k) ? armAct(e, k) : {name:'Standby', elx:'idle'}; };
 const bodyAI = e => { const ev = EV(e), b = e, i = Math.max(0, rollRound() - (ev.rbase | 0));
-  if(e.phase >= 3){ if((ev.md | 0) === 1) return {atk:'aoe', dmg:24, elx:'meltdown', name:'Meltdown'};
-    return i % 2 === 0 ? {atk:'aoe', dmg:6, elx:'spark', name:'Spark Spray'} : {atk:'front', dmg:14, elx:'flail', name:'Flail'}; }
+  if(e.phase >= 3){ if((ev.md | 0) === 1) return {atk:'aoe', dmg:24 * DF, elx:'meltdown', name:'Meltdown'};
+    return i % 2 === 0 ? {atk:'aoe', dmg:6 * DF, elx:'spark', name:'Spark Spray'} : {atk:'front', dmg:14 * DF, elx:'flail', name:'Flail'}; }
   const P = plan(e);
-  if(e.phase === 1 && P.some(k => missing(e, k))) return {atk:'normal', dmg:8, elx:'jet', name:'Steam Jet'};
-  if(e.phase === 2 && i % 3 === 2) return {atk:'aoe', dmg:6, elx:'pulse', name:'Dome Pulse'};
+  if(e.phase === 1 && P.some(k => missing(e, k))) return {atk:'normal', dmg:8 * DF, elx:'jet', name:'Steam Jet'};
+  if(e.phase === 2 && i % 3 === 2) return {atk:'aoe', dmg:6 * DF, elx:'pulse', name:'Dome Pulse'};
   return {name:'Directing', elx:'direct'}; };
 /* Koop (06.12.): Schnappschuss (Resync, Rejoin, Laden) speichert Gegner-KI nur als Verweis auf registrierte Funktionen (C3_SNAP_TABLES).
    armAI(k) und die Core-KI sind Closures: ohne Eintrag in BIOME_BOSSES fehlten sie nach dem Uebernehmen (e.ai null, Gast-Desync jede Runde). */
@@ -102,7 +103,7 @@ BOSS_PHASES.b_gearheart[2].name = 'The Upgrade';
     return r; }; }
 { const _am = c3AtkMod;
   c3AtkMod = function(e, v){ v = _am.apply(this, arguments);
-    try { if(e && e.status && e.status.overclocked) v += Math.max(1, Math.round(2 * (e.mult || 1) * 1.45 * (PARTY_DMG[NH()] || 1))); } catch(x){}
+    try { if(e && e.status && e.status.overclocked) v += Math.max(1, Math.round(2 * DF * (e.mult || 1) * 1.45 * (PARTY_DMG[NH()] || 1))); } catch(x){}
     return v; }; }
 
 /* Reihenfolge: der Grabber zieht VOR Saege und Kanone (Entwurf: der hergezogene Held faengt die Saege). Die Absichten von Saege/Kanone zeigen die Aufstellung nach dem Zug. */
