@@ -17,6 +17,8 @@ const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts: 'da
 } });
 w = dom.window;
  setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8'));
+  w.eval('if(typeof fitEnemySide === "function") fitEnemySide = function(){};');   // reine Layout-Anpassung (getComputedStyle in jsdom sehr teuer, ~60 % der Zeit)
+  w.eval('window.RUNWON = false; BOTSTATE.hs = {}; { const _rw = runWon; runWon = function(){ window.RUNWON = true; return _rw.apply(this, arguments); }; }');
   w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; }'.replace('process_fast', process.env.FAST ? 'true' : 'false')); res(); }, 800); });
 (async () => {
   const idle = async () => { const te = Date.now() + 1000 * +(process.env.SIM_IDLE_SEC || 120); for(let i = 0; i < 40000 && Date.now() < te; i++){ if(!w.eval('busy()')) return true; await new Promise(r => setTimeout(r, 0)); } return false; };   // hängende Aktion: nach SIM_IDLE_SEC als stuck melden
@@ -29,7 +31,7 @@ w = dom.window;
     if(dom) dom.window.close(); await mkDom();   // jeder Lauf in frischem Fenster (keine Timer/Zustände aus dem Vorlauf)
     const party = partyS.split(',');
     const seed = JOBS ? +JOBS[r][2] : +seed0S + r;
-    w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map(id=>[id,(SPECS[id][${+String(specS).split(',')[0] || 0}] || SPECS[id][0]).id])), mode:'solo'})`);
+    w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map((id,i)=>[id,(SPECS[id][${JSON.stringify(String(specS).split(',').map(Number))}[i] || 0] || SPECS[id][0]).id])), mode:'solo'})`);   // Spec je Held: Liste "1,0,2" = Index je Held in Party-Reihenfolge (ein Wert = für alle)
     await idle();
     let steps = 0, stuck = false, limit = null; const bio = [];
     const t0 = Date.now(); let tLast = t0;
@@ -43,7 +45,7 @@ w = dom.window;
       if(!(await idle())){ stuck = true; break; }
       w.eval('botDigest()');
     }
-    const info = JSON.parse(w.eval(`JSON.stringify({room:S.room, phase:S.phase, biomes:S.biomesSeen, affix:S.affix, specs:heroList().map(h => h.spec), fights:S.fight, runStats:heroList().map(h => { const o = (S.stats && S.stats.run && S.stats.run[h.id]) || {}; return {id:h.id, spec:h.spec, dmg:o.dmg||0, heal:o.heal||0, block:o.block||0, dead:!!h.dead}; }), ev:S.event ? JSON.stringify(S.event).slice(0,600) : null, deadIn:S.special ? S.special.name : (S.enemies||[]).map(e=>e.name).join('+')})`));
+    const info = JSON.parse(w.eval(`JSON.stringify({room:S.room, phase:S.phase, won:!!window.RUNWON, healDiag:BOTSTATE.heal || null, biomes:S.biomesSeen, affix:S.affix, specs:heroList().map(h => h.spec), fights:S.fight, rounds:(S.rs && S.rs.rounds) || 0, kN:S.rs && S.rs.kN, kE:S.rs && S.rs.kE, kB:S.rs && S.rs.kB, runStats:heroList().map(h => { const o = (S.stats && S.stats.run && S.stats.run[h.id]) || {}, d = o.det || {}, hl = d.heal || {}, bk = d.block || {}, ex = (S.rs && S.rs.h && S.rs.h[h.id]) || {}; const bs = (BOTSTATE.hs && BOTSTATE.hs[h.id]) || {}; return {id:h.id, spec:h.spec, dmg:o.dmg||0, heal:o.heal||0, healSelf:hl.self||0, healOth:hl.others||0, block:o.block||0, blockOth:bk.others||0, debuff:o.debuff||0, buff:o.buff||0, taken:ex.taken||0, falls:ex.falls||0, plays:bs.plays||0, st:bs.st||{}, hp:h.hp, maxHp:h.maxHp, deck:h.deck.length, dead:!!h.dead}; }), ev:S.event ? JSON.stringify(S.event).slice(0,600) : null, deadIn:S.special ? S.special.name : (S.enemies||[]).map(e=>e.name).join('+')})`));
     info.seed = seed; info.party = party; info.steps = steps; info.stuck = stuck; info.limit = limit; info.sec = Math.round((Date.now() - t0) / 1000); info.errs = errs.splice(0);
     res.push(info);
     fs.writeFileSync(out, JSON.stringify(res));

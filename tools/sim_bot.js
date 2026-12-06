@@ -45,6 +45,16 @@ function botStep(specIdx){
           if(x.sgMeet && sgS(h).cheer < 5) continue;
           if((x.sgMicDrop && sgS(h).boo < 4) || (x.sgCrowdSurf && sgS(h).cheer < 3) || (x.sgGrand && sgS(h).cheer < 10)) continue;
         }
+        let recip = null;                                                               // Allgemein: Heil-/Block-/Buff-Karten mit Heldenziel gehen an den Bedürftigsten (ohne Ziel trifft die Karte nur den Spieler selbst)
+        if(target == null && !needsTarget(s) && typeof heroTargetable === 'function' && heroTargetable(d) && CARDS[c.key].char !== 'singer' && h.spec !== 'rift' && !s.dmg){
+          const L = living(); if(L.length > 1){
+            const need = u => Math.max(0, (typeof incomingFor === 'function' ? incomingFor(u) : 0) - u.block);
+            if(s.heal && !s.block){ const low = L.slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if(low.hp < low.maxHp) recip = low; }
+            else if(s.block || d.type === 'block'){ const th = L.slice().sort((a, b) => need(b) - need(a) || a.hp / a.maxHp - b.hp / b.maxHp)[0]; recip = th; }
+            else { const o = L.filter(u => u !== h).sort((a, b) => ((S.stats.run[b.id] || {}).dmg || 0) - ((S.stats.run[a.id] || {}).dmg || 0))[0]; if(o && (s.draw || s.energy || d.buff)) recip = o; }
+            if(recip && recip !== h) target = recip.id; else recip = null;
+          }
+        }
         let calmSc = null;                                                              // Celestial: Quiet Vespers / Atonement (Wrath verlassen + Zähler zurücksetzen)
         if(h.spec === 'celestial' && h.m2 && (c.key === 'quietvespers' || c.key === 'atonement')){
           const M = h.m2, L = living(), low = L.slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0];
@@ -56,7 +66,7 @@ function botStep(specIdx){
         if(BOTSTATE.smart === false) return {t:'play', h:h.id, card:c.id, target, opt};
         let sc = 0;
         if(d.type === 'buff') sc = 100; else if(d.type === 'skill') sc = 60;
-        else if(d.type === 'block') sc = h.block < inc ? 85 : 15;
+        else if(d.type === 'block') sc = recip ? ((typeof incomingFor === 'function' ? incomingFor(recip) : 0) > recip.block ? 85 : 15) : h.block < inc ? 85 : 15;
         else sc = 50 + (s.dmg || 0) * (s.hits || 1) * (s.aoe ? alive().length : 1);
         if(s.ax && s.ax.c3 === 'cull'){                                                 // Nightblade: Cull-Karten nur spielen, wenn die Schwelle nach dem Grundtreffer erreicht wird
           const x = s.ax, al = alive(), thr = x.c3n / 100, below = e => e && !e.dead && e.hp - s.dmg < thr * e.maxHp;
@@ -82,6 +92,16 @@ function botStep(specIdx){
           if(x.c3 === 'overdrive'){ if(mom > 3) continue; sc = 90; }
           if(x.c3 === 'verdict'){ const tot = heroList().reduce((a, u) => a + (u.status.deCover || 0), 0); if(tot < 20) continue; sc = 140; }
           if(x.c3 === 'bulwark' && !heroList().some(u => u.status.deCover)) sc = Math.min(sc, 20);
+        }
+        if(h.spec === 'elemental' && h.m2 && d.el){                                     // Elemental: alle 3 Elemente in einem Zug -> nächste Elementkarte doppelt (stärkste Karte dafür aufheben)
+          const M = h.m2, els = M.els || {}, miss = ['fire', 'ice', 'light'].filter(e => !els[e]);
+          if(M.dbl && !M.dblUsed) sc += 60 + (s.dmg || 0) * (s.hits || 1);
+          else if(!M.dblUsed){ if(!els[d.el]) sc += 35; else if(miss.some(e => h.hand.some(q => q !== c && CARDS[q.key].el === e && stats(q).cost <= h.energy - s.cost))) sc -= 20; }
+        }
+        if(h.spec === 'acolyte'){                                                       // Acolyte: Sanity nicht auf 0 fallen lassen (Corrupted Mind = Zug und Energie weg)
+          const san = typeof sanityOf === 'function' ? sanityOf(h) : (h.sanity ?? 30), drain = Math.floor((h.corruption || 0) / 10);
+          if(s.sanity && san < 12 + drain) sc += 70;
+          if(s.sanityCost && san - s.sanityCost <= drain + 2) continue;
         }
         if(h.spec === 'stormweaver' && s.ax && s.ax.c3 === 'sw'){                       // Stormweaver: Sparks im selben Zug verwerten, Zaehler-Karten vor den Sparks, Wolke aufbauen
           const x = s.ax, cl = h.status.swCloud || 0, sp = h.hand.filter(q => q.key === 'sparkarrow').length;
@@ -144,7 +164,14 @@ function botStep(specIdx){
 // Jeder Knopf höchstens 2×, Auswahl über einen festen Zähler (deterministisch), nach 40 Klicks wird das Event verlassen.
 function botEvent(){
   const ev = S.event; if(BOTSTATE.ev !== ev){ BOTSTATE.ev = ev; BOTSTATE.evN = 0; BOTSTATE.evSeen = {}; }
-  BOTSTATE.evN++; if(BOTSTATE.evN > 120) return null;                       // hängt fest → Lauf als "stuck" melden
+  BOTSTATE.evN++; if(BOTSTATE.evN > 160) return null;
+  if(ev && ev.type === 'buddy' && BOTSTATE.evN <= 30){                      // Buddy-Event: Würfeln, Held wählen (nicht Heiler/Singer), erste Modifikation
+    if(ev.stage === 'roll') return {t:'ev', op:'buddyroll'};
+    if(ev.stage === 'hero'){ const L = heroList().filter(x => !x.dead), pick = L.find(x => x.spec !== 'melody' && x.spec !== 'knockout') || L[0]; return {t:'ev', op:'buddyhero', h:pick.id}; }
+    if(ev.stage === 'mods') return {t:'ev', op:'buddymod', h:ev.hero, i:0};
+    return {t:'ev', op:'leave', h:S.party[0]};
+  }
+  if(BOTSTATE.evN > 120) return {t:'ev', op:'leave', h:S.party[BOTSTATE.evN % S.party.length]};                       // hängt fest → Lauf als "stuck" melden
   try { showEvent(); } catch(e){}
   const rs = typeof roomScreen !== 'undefined' ? roomScreen : document.body;
   const key = b => (b.id || '') + '|' + (b.textContent || '').trim().slice(0, 40) + '|' + JSON.stringify(Object.assign({}, b.dataset));
@@ -162,12 +189,22 @@ function botApply(a){
     const h = S.heroes[a.h]; const before = h.energy + ':' + h.hand.length;
     BOTSTATE.last = {id:a.card, h:a.h, before};
   } else BOTSTATE.last = null;
+  if(a.t === 'play'){ const hs = (BOTSTATE.hs = BOTSTATE.hs || {})[a.h] = (BOTSTATE.hs || {})[a.h] || {plays:0, st:{}}; hs.plays++; }
   dispatch(a);
 }
 // nach der Aktion prüfen, ob eine Karte nicht spielbar war (dann nicht nochmal versuchen)
 const _botDigest = botDigest;
 botDigest = function(){
+  try { if(typeof heroList === 'function' && S.heroes){ BOTSTATE.hs = BOTSTATE.hs || {}; for(const h of heroList()){ const hs = BOTSTATE.hs[h.id] = BOTSTATE.hs[h.id] || {plays:0, st:{}}; const mx = (k, v) => { if(typeof v === 'number' && v > (hs.st[k] || 0)) hs.st[k] = v; }; mx('_links', typeof activeLinks === 'function' ? activeLinks() : 0); mx('_corr', h.corruption); mx('_servants', (h.servants || []).length); mx('_imprinted', (h.hand || []).filter(q => q.imprints && q.imprints.length).length); for(const k in h.status){ const v = h.status[k]; if(typeof v === 'number' && v > (hs.st[k] || 0)) hs.st[k] = v; } } } } catch(e){}   // Messung: höchster Wert je Status (zeigt, ob die Mechanik aufgebaut wird)
   const L = BOTSTATE.last;
   if(L){ const h = S.heroes[L.h]; if(h && h.energy + ':' + h.hand.length === L.before && h.hand.some(c => c.id === L.id)) BOTSTATE.stuck[L.id] = true; BOTSTATE.last = null; }
   return _botDigest();
+};
+// Messung: tatsächliche Heilung (HP-Differenz) gegen die Spielstatistik (S.stats.run.heal). Nicht zugeordnet = ohne S.actor (Statuswirkungen, Gegnerzug, Lager/Edelstein) oder falsche Seite.
+const _botHeal = heal;
+heal = function(t, amount){
+  const b = t && t.hp, r = _botHeal.apply(this, arguments);
+  try { if(!PREVIEW && t && t.hero){ const e = t.hp - b; if(e > 0){ const H = (BOTSTATE.heal = BOTSTATE.heal || {total:0, attributed:0, noActor:0, byActor:{}, camp:0}); H.total += e;
+    if(S.actor && S.actor.hero){ H.attributed += e; H.byActor[S.actor.id] = (H.byActor[S.actor.id] || 0) + e; } else if(S.phase === 'post') H.camp += e; else H.noActor += e; } } } catch(x){}
+  return r;
 };
