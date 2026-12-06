@@ -41,15 +41,6 @@ function sbFit(u){
   sb.querySelectorAll('.sb-chip').forEach(c => c.remove());
   const its = [...sb.querySelectorAll('.status')];
   its.forEach(i => i.classList.remove('sb-hid'));
-  {   /* Block-Schild (Held und Gegner) haengt links unten in Reihe 1: alle Reihen beginnen 3px rechts davon, bleiben aber innerhalb der HP-Leistenbreite (Innenabstand statt Versatz -> weniger Symbole pro Reihe, kein Ueberstand rechts) */
-    let pl = 0; const bk = u.el.querySelector('.blockb');
-    if(sb.style.paddingLeft) sb.style.paddingLeft = '';
-    if(sb.style.translate) sb.style.translate = '';
-    if(u.el.classList.contains('blocked') && bk && bk.offsetWidth){ const sr = sb.getBoundingClientRect(), k = sr.width / (sb.offsetWidth || sr.width) || 1;
-      pl = Math.max(0, Math.ceil((bk.getBoundingClientRect().right + 3 - sr.left) / k)); }
-    if(pl){ sb.style.paddingLeft = pl + 'px'; }
-    if(sb._pl !== pl){ sb._pl = pl; if(typeof fitEnemySide === 'function') requestAnimationFrame(() => { try { fitEnemySide(); } catch(e){} }); }   /* Feldabstand neu messen */
-  }
 
   sb.classList.remove('sb2');
   if(!its.length || !W){ sb._fk = null; if(!its.length){ sbSet2(sb, false); sb._fk = '0'; sb._fk0 = K0; sb._ff = sb.firstElementChild; } return; }
