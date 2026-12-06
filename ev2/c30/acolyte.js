@@ -118,6 +118,7 @@ const acFx = () => !PREVIEW && !FASTFWD;
         const rx = /Deal (?:<b[^>]*>)?\d+(?:<\/b>)? damage\./, ln = `Deal ${N} damage per <span class="kwy">Whisper</span> card in your hand.`;
         out = rx.test(out) ? out.replace(rx, ln) : ln + '<br>' + out;
         const live = c3Live(); if(live && s.ax && s.ax.whSwN != null) out = out.replace('Then discard them.', 'Then discard them.' + ' ' + cnd(s.ax.whSwN > 0, `(${s.ax.whSwN} now: ${s.dmg} damage)`)); }
+      if(d && d.c3kw && d.c3kw.includes('Whisper')) out = out.replace(/(<\/b>|\.) (<span class="kwy">Whisper<\/span>:)/, '$1<br>$2');   // Whisper-Zeile immer in eigener Zeile (lange Texte werden sonst mit Leerzeichen verbunden)
       if(d && d.buff && d.buff.key === 'acCeaseless'){ const n = stats(c).buff.n; if(n > 1) out = out.replace(/Whisper(<\/span>)? card from/, 'Whisper$1 cards from'); }
     } catch(e){}
     return out; }; }
