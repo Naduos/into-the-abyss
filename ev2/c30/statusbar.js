@@ -58,7 +58,7 @@ function sbFit(u){
     }
   }
   sbSet2(sb, sb.classList.contains('sb2'));
-  if(u.hero){   /* Block-Schild (mittig auf der HP-Leiste, haengt links unten in Reihe 1): Reihe nur so weit nach rechts, dass 3px Luft bleiben.
+  {   /* (Held und Gegner) Block-Schild (mittig auf der HP-Leiste, haengt links unten in Reihe 1): Reihe nur so weit nach rechts, dass 3px Luft bleiben.
      Leiste und Reihe sind beide mittig -> der Versatz haengt nicht von der Einheitenbreite ab. */
     let dx = 0; const bk = u.el.querySelector('.blockb');
     if(u.el.classList.contains('blocked') && bk && bk.offsetWidth){ const r0 = [...sb.children].filter(e => !e.classList.contains('sb-hid') && e.offsetTop - its[0].offsetTop < its[0].offsetHeight / 2);

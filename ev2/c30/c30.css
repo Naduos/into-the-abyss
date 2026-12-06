@@ -413,11 +413,11 @@
 #tip .card .cdesc b{display:inline;font:inherit;font-weight:800;margin:0;color:#ffe08a}
 
 /* === Statusleiste (statusbar.js): feste Breite, max. 2 Reihen, +N-Chip === */
-.statuses{width:0;min-width:100%;box-sizing:border-box;padding:0 6px;flex-wrap:wrap;justify-content:center;align-content:flex-start;gap:3px 4px;position:relative;z-index:30}
+.statuses{width:0;min-width:100%;box-sizing:border-box;padding:0;flex-wrap:wrap;justify-content:flex-start;align-content:flex-start;gap:3px 4px;position:relative;z-index:30}
 .unit.player .statuses,.unit.player .statuses:empty{height:20px;margin:-2px 0 4px;transition:height .22s ease-out;clip-path:inset(-10px -10px -3px -10px)}   /* Helden: Platz fuer 1 Reihe; bei 2. Reihe waechst die Leiste (Einheit ist unten verankert -> HP-Leiste und alles darueber gleiten hoch, Sprite/Energie bleiben) */
 /* Helden-Block-Schild: volle Groesse, mittig auf der HP-Leiste (wie Gegner). Er ragt ~8px unter die Leiste in die erste Statusreihe;
    sbFit (statusbar.js) rueckt die Statusreihe dann nur so weit nach rechts wie noetig (translate, ohne Umbruch -> 5 pro Reihe und +N bleiben). */
-.unit.player .statuses{min-width:max(100%,133px);padding:0 max(6px,calc(50% - 66px))}   /* Helden: Reihe fasst immer genau 5 Symbole, egal wie breit die Einheit gerade ist (gestaucht 124px, breit bis 158px) */
+.unit.player .statuses{width:124px;min-width:124px;margin:-2px 0 4px}   /* 14.12.: genau so breit wie die HP-Leiste (.bars 124px) -> Reihen linksbuendig an der Leistenkante, 5 Symbole pro Reihe */
 .unit.player .statuses.sbt2{height:43px}
 .unit.player .statuses.sb-na{transition:none}
 .statuses .status{flex:none}
