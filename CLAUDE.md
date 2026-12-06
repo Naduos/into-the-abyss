@@ -27,6 +27,7 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 1b. **Glanz sehr dezent (alle Grafiken: Karten, Figuren, Effekte, ab sofort immer):** minimal ok, aber sehr zurückhaltend – kleine, schwache Glanzlichter, nie großflächig oder auffällig.
 2. Neue Karten als normaler `CARDS`-Eintrag mit `spec` + `rarity` → erscheinen automatisch in Glossar und Kartenvorschau der Klassenwahl.
 3. Kartenfarbe nur nach Typ: Attack rot, Skill lila, Block blau, Power gelb. Typ `'buff'` heißt im Spiel **Power** („Power card“); „Buff“ = nur Status-Effekte.
+3a. Zielzeile bei Helden-Zielen einheitlich **„Any hero“** (nie „Any ally“).
 4. Keine Mittelpunkte „ · “ als Trenner in sichtbaren Texten (wirkt „nach KI“) – Zeilenumbruch, Komma oder natürlich formulieren. Kartentexte kurz, grammatikalisch korrekt. Einzelner Held: kein „it/they“, sondern „the hero“/„the target“ oder Pronomen weglassen; „they“ nur für mehrere.
 5. Mehrfachtreffer mit Status pro Treffer → im Text „per hit“. Keine halben Werte (immer mind. 1).
 6. Bedingte Effekte stehen unten, als `cnd(cndOn('…'), text)` (grau/grün). Danach nur Once per fight, Banish, Vanish (Vanish immer letzte Zeile).
@@ -48,7 +49,9 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 
 **Klassen/Helden** – Checkliste bei jeder neuen Subklasse (Nutzer daran erinnern!):
 Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`, `SPEC_ART_BASE`) · Rollen · Hover-Keywords · Status + Glossar · `BUDDY_CLASS` (2 Mods) · Soulforger-Gift (`SOUL_CARDS` + `GIFT_BY_SPEC`, eigenes Bild) · Spec-Gems (`SPEC_GEMS`) · Angriffs-Animation (Einzel/Multi/Area/Pierce, `ATK_DEFS`) · Todes-Animation + Sound (`DEATH_STYLE`/`DEATH_PROPS`/`hdeath`) · Ruhe-Moment · Sim-Bot · Balance-Test.
-- Kartenzahl pro Spec ist frei (keine feste Quote mehr; Stand 03.12.: Ø 41,5 Karten = 10 Common, 9 Uncommon, 9 Rare, 8 Epic, 5–6 Legendary). Neue Karten kommen dazu, nichts muss dafür tiefer rutschen. Namen: Subklasse „Thornwarden“ (intern `templar`), „Nightblade“ (intern `assassin`).
+- Kartenzahl pro Spec ist frei (keine feste Quote mehr; Stand 06.12., im Code gezählt je Spec ohne Singer/Soulbinder, ohne Token/noPool/crafted: Ø 11 Common, 11 Uncommon, 11 Rare, 10 Epic, 7 Legendary). Neue Karten kommen dazu, nichts muss dafür tiefer rutschen. Namen: Subklasse „Thornwarden“ (intern `templar`), „Nightblade“ (intern `assassin`).
+- **Soulbinder gesperrt (06.12.):** ohne Karten, alle 3 Subklassen ausgegraut. Rework: `tools/soulforger_rework.md`, Pool-Entwurf `tools/soulforger_pool.md`. Code `ev2/c30/soulforge*.js` ist ausgehängt (in `c30.py` auskommentiert, Dateien bleiben). Nicht wieder einhängen, bis der Nutzer den Umbau ansagt.
+- **Druide:** wählt in der Heldenwahl 2 von 5 Spirits; Grunddeck fest, dazu ein Paket je Spirit (`ev2/c30/druidstart.js`, `DS_PKG`).
 - Knockout Champion nicht ändern, bis der Nutzer den Umbau ansagt.
 
 - **Ersetzen heißt löschen:** Sagt der Nutzer, Avatar/Animationen einer Klasse sollen ersetzt werden, die alten Grafiken, Ruhe-/Todes-Animationen, Klänge und Hooks dieser Klasse vollständig entfernen (keine toten Reste). Verworfene Entwürfe ebenfalls löschen.
@@ -56,6 +59,8 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 **Neues Biom – Checkliste** (Nutzer daran erinnern!):
 `BIOMES`-Eintrag (Name, Schrift, Farbe/Glow, Untertitel) + Biom-Intro-Screen · Kampf-Hintergrund (`BIOME_BG`/`BIOME_FLOOR`, Wetter-/Partikel-FX) · Karten-/Map-Optik + Raum-Icons · Lagerfeuer-Szene mit Hintergrundtieren (`CAMPBG`) + Ruhe-Moment · Musik + Ambient-Sound · 3 Affixe (mit Statussymbol/Glossar) · Minion · 16 normale Gegner (je 2 Tank/Berserker/Assassin/Archer/Warlock/Mage/Summoner/Healer, Angriffs-/Todes-Animation, neue Art im Gegnerstil) · 4 Elites mit klarem Gimmick + Gegenspiel (Regel 17b) · Boss mit Phasen, HP-Locks, eigener Optik (Zustände), Boss-Intro, ggf. Hintergrundwechsel · Event-Gegner · ~4 Biom-Events (Startbild, 2 Absätze Story, Optionen als Bildkarten, Abstimmung/pro Held, Kampf-Optionen mit Gimmick-Gegnern, ein Event mit Boss-Bezug wie Spirit Hunt) · Shop-/Händler-Deko · Sim-Balance (1/2/4 Helden) · Koop-Test · `gegnerliste.md` + `events-uebersicht.md` aktualisieren.
 
+- **Wegwahl pro Biom (06.12.):** Wald, Nacht, Berge und Wüste haben je ein eigenes Wegwahl-Thema (`ev2/c30/mapthemes.js`). Die Citadel bleibt unverändert und ist die Vorlage.
+- **Fading (generierte Karten):** Spirit- und andere tmp-Karten verfallen am Zugende statt in die Ablage. Die Textzeile „Fading“ (gelb, Hover über `KW_TERMS`) steht vor der Vanish-Zeile (`ev2/c30/spiritfade.js`).
 - Biom-Reihenfolge (Nutzer 06.12.): Die 4 Biome eines Runs werden zufällig aus dem Pool aller Biome gewählt, jedes höchstens einmal pro Run.
 
 **Gegner/Events**
