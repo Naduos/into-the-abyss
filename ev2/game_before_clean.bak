@@ -6483,7 +6483,7 @@ m2Add({
     txt:(s, x, b) => [cnd(cndOn('spChanged'), `If you changed your Spirit this turn: gain ${m2v(x.smE, b('smE'))} Energy and draw <b>${x.smD}</b> card.`)]},
   thornarmor:   {name:'Thorn Armor',       rarity:'uncommon', cost:2, type:'block', block:10, allyTarget:true, ax:{tArmor:3}, up:{block:4, ax:{tArmor:2}}, upText:'14 Block, 5 back',
     txt:(s, x, b) => [`Until your next turn, whenever the target is hit, deal ${m2v(x.tArmor, b('tArmor'))} damage back.`]},
-  predvines:    {name:'Predatory Vines',   rarity:'uncommon', cost:2, type:'attack', dmg:8, ax:{weakDmg:5}, up:{dmg:3, ax:{weakDmg:2}}, upText:'11 + 7',
+  predvines:    {name:'Predatory Vines',   rarity:'uncommon', cost:2, type:'attack', dmg:8, ax:{weakDmg:8}, up:{dmg:3, ax:{weakDmg:3}}, upText:'11 + 11',
     txt:(s, x, b) => [cnd(cndOn('enemyWeak'), `If the target has Weak: ${m2v(x.weakDmg, b('weakDmg'))} more damage.`)]},
   spiritbond:   {name:'Spirit Bond',       rarity:'uncommon', cost:1, type:'skill', ax:{bond:1}, up:{ax:{bond:1}}, upText:'Next 2 Spirit cards',
     txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw.`]},

@@ -111,6 +111,13 @@ const D = {
   ra_runeforge:{name:'Rune Forge', rarity:'common', basic:true, initiate:true, noRemove:true, noRuneSlot:true, cost:1, type:'skill', selfOnly:true, exhaust:true, ...RF({rfForge:3, rfForgeN:1}), up:{cost:-1}, upText:'Costs 0', c3kw:['Runes (Rift Architect)', 'Initiate'], c3txt:T,
     rfKeep:['cost'], rfFoil:s => { s.ax = {...s.ax, rfForge:4}; }},
 };
+/* Balance 06.12.: alle Schadenswerte der Rift-Karten +25 % (aufgerundet, mind. +1). Block/Heilung unveraendert. Upgrade-Zuwachs = neuer Upgrade-Wert minus neuer Basiswert. */
+{ const f = v => Math.ceil(v * 5 / 4), DK = ['rfInscribed', 'rfHeart', 'rfSing', 'rfBreach'];
+  const UP = {ra_riftshot:'9 damage', ra_shardvolley:'5 damage', ra_glintarrow:'9 damage', ra_shardfall:'9 damage, 5 Block', ra_gatewayarrow:'15 damage', ra_rifthook:'13 damage', ra_glyphbarrage:'7 damage per hit', ra_shatterline:'9 damage',
+    ra_inscribedbolt:'14 damage, +5', ra_riftlance:'17 damage', ra_refraction:'8 damage', ra_crystalstorm:'7 damage per hit', ra_boundarrow:'17 damage', ra_breach:'14 damage, 7', ra_runeheart:'5 damage per hit, +7', ra_singularity:'+5 per Momentum'};
+  const bump = (o, u, k) => { if(o[k] == null) return; const b = o[k], i = u && u[k] || 0; o[k] = f(b); if(u && u[k] != null) u[k] = f(b + i) - f(b); };
+  for(const k in D){ const d = D[k]; bump(d, d.up, 'dmg'); if(d.ax) for(const a of DK) bump(d.ax, d.up && d.up.ax, a); if(UP[k]) d.upText = UP[k]; }
+  const lost = Object.keys(UP).filter(k => !D[k]); if(lost.length) console.warn('rift +25%: Karte fehlt', lost.join(',')); }
 /* Kartenzeilen Prism Citadel: stock-Zeile "ALL heroes gain X Block." um Portal ergaenzen */
 D.ra_prismcitadel.c3fix = (s, x, L) => { const i = L.findIndex(l => /^ALL heroes gain <b[^>]*>\d+<\/b> Portal/.test(l)); const j = L.findIndex(l => /Block\.?$/.test(l) && /^ALL heroes/.test(l)); if(i >= 0 && j >= 0){ L[j] = L[j].replace(/\.$/, '') + ' and ' + L[i].replace(/^ALL heroes gain /, '').replace(/\.$/, '') + '.'; L.splice(i, 1); } };
 D.ra_openportal.c3fix = (s, x, L) => { const i = L.findIndex(l => /Portal\.$/.test(l)); if(i > 0) L.unshift(L.splice(i, 1)[0]); };
@@ -223,7 +230,7 @@ function rfRuneChoice(h, opts, title, done){
   const L = ['ar_loosearrow', 'ra_riftshot', 'ra_riftshot', 'ra_shardvolley', 'ra_shardfall', 'ar_crouch', 'ra_crystalward', 'ra_waystone', 'ra_measure', 'ra_runeforge'], miss = L.filter(k => !CARDS[k]);
   if(miss.length) console.warn('rift: Startdeck', miss.join(',')); else sp.starter = L; }
 BUDDY_CLASS.rift = [{add:{blockAll:3}, label:'Crystal Lattice: ALL heroes gain 3 Block'}, {add:{allyDraw:1, block:3}, label:'Riftwalk: an ally draws 1, +3 Block'}];
-Object.assign(CARDS.giftrift, {dmg:4, momentum:1, ...RF({rfFewest:1}), c3txt:T, c3kw:[kwP, kwM]}); delete CARDS.giftrift.runeScale;
+Object.assign(CARDS.giftrift, {dmg:5, momentum:1, ...RF({rfFewest:1}), c3txt:T, c3kw:[kwP, kwM]}); delete CARDS.giftrift.runeScale;
 CARDS.giftrift.c3 = true; CARDS.giftrift.char = 'ranger';
 { const _cd = cardDesc; cardDesc = function(c){ const o = _cd.apply(this, arguments); try { if(c && c.key === 'ra_wormhole') return o.replace('>Any hero<', '>Other hero<'); } catch(e){} return o; }; }   // Wormhole gibt nur an andere Helden
 Object.assign(globalThis, {rfMakesBase, rfMakes, rfCanGive, rfChalkEl, rfChalkOpts, rfHealU});

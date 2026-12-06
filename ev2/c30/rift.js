@@ -89,7 +89,7 @@ const rfT = h => h.rfT || (h.rfT = {types:[], liv:0, rel:0});
       if(x.rfKT && mom >= (x.rfKTneed || 4)){ K.rfKTOn = true; max = Math.max(max, x.rfKTneed || 4); n++; }
       if(s.rfRn && mom >= s.rfSpend){
         K.rfRn = s.rfRn; K.rfRnMom = mom; all = true; n++;
-        if(s.rfRn === 'impact') K.rfBonus += (s.rfRnV || 2) * mom;
+        if(s.rfRn === 'impact') K.rfBonus += (s.rfRnV || 4) * mom;
       }
       if(n) K.rfSp = {all, max, n};
       K.rfSeen = new Set();
@@ -269,7 +269,7 @@ GEM_TYPES.runegem.fx = () => 'The first time this card is played each fight: for
       if(x.rfRune && !L.some(l => /^Relay\.$/.test(l))) L.push('Relay.');
       const rnd = !needsTarget(s) && !s.dmg && !s.aoe;
       const rfx = h => h.replace('class="cnd', 'class="cnd rfx');   // markiert die Runen-Zeile: passt sie nicht auf die Karte, wird sie zum "+"-Abzeichen (runes2.js)
-      if(s.rfRn === 'impact') L.push(rfx(cnd(cndOn('rfMom', 1), `Spend all Momentum: +${s.rfRnV || 2} damage per Momentum on the first hit per target.`)));
+      if(s.rfRn === 'impact') L.push(rfx(cnd(cndOn('rfMom', 1), `Spend all Momentum: +${s.rfRnV || 4} damage per Momentum on the first hit per target.`)));
       if(s.rfRn === 'hinder') L.push(rfx(cnd(cndOn('rfMom', s.rfSpend), `Spend all Momentum: ${s.rfRnB || 1} Weak and Vulnerable${s.rfRnB ? ', +1 more' : ''} per ${s.rfRnV || 3} Momentum${rnd ? ' on a random enemy' : ' on each enemy hit'}.`)));
       if(s.rfRn === 'valor') L.push(rfx(cnd(cndOn('rfMom', s.rfSpend), `Spend all Momentum: ALL heroes gain ${s.rfRnB ? s.rfRnB + ' Might, +1 more' : '1 Might'} per ${s.rfRnV || 3} Momentum.`))); } catch(e){}
     return r; }; }

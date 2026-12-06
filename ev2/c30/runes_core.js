@@ -7,7 +7,7 @@ const RUNE_TYPES = {
   rn_relay:  {name:'Rune of Passage',   rarity:'rare',     fx:'The card gains Relay.'},
   rn_still:  {name:'Rune of Stillness', rarity:'rare',     fx:''},
   rn_twin:   {name:'Rune of Twinning',  rarity:'epic',     fx:'The card costs 1 more and is played twice.'},
-  rn_impact: {name:'Rune of Impact',    rarity:'rare',     fx:'Spend all Momentum: +2 damage per Momentum.'},
+  rn_impact: {name:'Rune of Impact',    rarity:'rare',     fx:'Spend all Momentum: +4 damage per Momentum.'},
   rn_hinder: {name:'Rune of Hindrance', rarity:'uncommon', fx:'Spend all Momentum: 1 Weak and 1 Vulnerable per 3 Momentum.'},
   rn_valor:  {name:'Rune of Valor',     rarity:'rare',     fx:'Spend all Momentum: ALL heroes gain 1 Might per 3 Momentum.'},
 };
@@ -17,7 +17,7 @@ for(const k in RUNE_TYPES) RUNE_TYPES[k].key = k;
 const RUNE_RAR = ['common', 'uncommon', 'rare', 'epic', 'legendary'];
 const RUNE_VAL = {
   rn_wide:[null, .6, .65, .75, .85], rn_focus:[1.75, 1.9, 2.1, 2.3, 2.5], rn_shelter:[1, 1.1, 1.25, 1.4, 1.6], rn_mend:[null, 2/3, .75, 5/6, 1],
-  rn_impact:[null, null, 2, 3, 4], rn_hinder:[null, [0, 3], [0, 2], [1, 2], [2, 2]], rn_valor:[null, null, [0, 3], [0, 2], [1, 2]],
+  rn_impact:[null, null, 4, 6, 8], rn_hinder:[null, [0, 3], [0, 2], [1, 2], [2, 2]], rn_valor:[null, null, [0, 3], [0, 2], [1, 2]],
   rn_relay:[null, null, 1, null, null], rn_still:[null, null, [1, 0], [1, 1], [2, 1]], rn_twin:[null, null, null, 1, 1],
 };
 const rfBaseLv = k => RUNE_RAR.indexOf((RUNE_TYPES[k] || {}).rarity || 'common');
