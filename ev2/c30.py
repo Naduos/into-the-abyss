@@ -13,6 +13,7 @@ _files += ['svguniq.js']   # 06.12.: eigene SVG-IDs je Figur im Kampffeld (gleic
 _files += ['prismdeck.js']   # 05.12.: Prismatic-Deck-Effekte aller prismatischen Edelsteine + Text unter dem normalen Effekt
 _files += ['notoken.js']   # 06.12.: Token-Karten (Spark Arrow) nie in Belohnungs-/Shop-/Zufallspools
 _files += ['cardplus.js']   # 05.12.: langer Kartentext: Mindestschrift, Ausblendverlauf, "+" und Voll-Tooltip beim Hover
+_files += ['ferrycoin.js']   # 06.12.: Muenze des Faehrmanns (Nacht-Event) – Dreh-Animation + Klang beim Ausloesen
 _files += ['roomfade.js']   # 06.12.: Blende bei Event -> Lagerfeuer/Karawanen-Laden
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
