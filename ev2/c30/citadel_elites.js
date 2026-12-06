@@ -119,12 +119,12 @@ const hasRoll = e => { try { rollIntent(e); } catch(x){} };
 /* Reiter sitzt im Sattel: eigenes Einheiten-Element schwebt ueber dem Mammut (logisch Slot 2, eigene HP-Leiste).
    Zielklarheit (06.12.): Reiter-HUD direkt ueber seinem Kopf, Mammut-HUD ueber dem Mammutkopf daneben, Namensschilder an den Absichten
    und unten getrennt ("Grimhorn" / "Brann"). Getrennte Trefferflaechen: der Reiter nur auf seinen Pixeln + Koerperkern, sonst das Mammut.
-   Hover/Zielen: getroffenes Teil leuchtet (Nebenziel von Pierce/Splash schwaecher), das andere wird abgedunkelt; nicht getroffen (Front/Back/Taunt) = grau + "not hit". */
-const CIT_NM = {grimhorn:'Grimhorn', grimrider:'Brann'}, CIT_FX = ['cit-hl', 'cit-hl2', 'cit-dim', 'cit-out', 'cit-atk'];
+   Zielen: allgemeine Hervorhebung aus aimfx.js (aim-*), hier nur das Namensschild ("not hit" bei aim-out). */
+const CIT_NM = {grimhorn:'Grimhorn', grimrider:'Brann'};
 const citLS = el => { const r = el.getBoundingClientRect(); return el.offsetWidth ? r.width / el.offsetWidth || 1 : 1; };   // Skalierung der Buehne
 function citTagEl(u){ let t = u.el.querySelector(':scope > .citTag'); if(!t){ t = document.createElement('div'); t.className = 'citTag'; t.innerHTML = `<b>${CIT_NM[u.elk]}</b><i>not hit</i>`; u.el.appendChild(t); } return t; }
 function citUnpair(){
-  for(const u of [mammoth(), rider()]) if(u && u.el){ u.el.classList.remove(...CIT_FX); u.el.querySelectorAll(':scope > .citTag, :scope > .citHit').forEach(x => x.remove());
+  for(const u of [mammoth(), rider()]) if(u && u.el){ u.el.querySelectorAll(':scope > .citTag, :scope > .citHit').forEach(x => x.remove());
     u.el.style.removeProperty('--citdx'); const sp = u.el.querySelector('.sprite'); if(sp) sp.style.marginTop = '';
     const nm = u.el.querySelector('.uname'); if(nm) nm.style.left = nm.style.top = nm.style.translate = ''; }
 }
@@ -170,45 +170,6 @@ function citPlaceRider(){
       Object.assign(hb.style, {left:Math.round((b.left + 34 * sx - ru.left) / f) + 'px', top:Math.round((b.top + 40 * sy - ru.top) / f) + 'px', width:Math.round(100 * sx / f) + 'px', height:Math.round(130 * sy / f) + 'px'}); }
   } catch(x){ console.error('grimhorn place', x); }
 }
-/* Wer wird getroffen? (gleiche Regeln wie playCard: Taunt, Front/Back, Pierce, Splash/Radius, Flaeche) */
-function citHitSet(c, hov){
-  const s = stats(c), d = cardD(c), AL = alive(), tgt = needsTarget(s);
-  if(!tgt && !d0Damaging(c)) return null;
-  let prim = null;
-  if(tgt){ if(!hov) return null; const A0 = AL[0]; prim = s.dmg && A0 && A0.status.etaunt && !A0.status.intangible ? A0 : hov; }
-  else prim = s.aoe ? null : s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1] : null;
-  if(!prim) return {all:true, set:new Set(AL), prim:null};
-  const j = AL.indexOf(prim); let g = [prim];
-  if(s.aoe) g = AL;
-  else if(s.dmg && s.atkType === 'pierce') g = [prim, ...AL.slice(j + 1, j + 2 + Math.max(0, s.extra || 0))];
-  else if(s.dmg && d.atk === 'splash' && !(s.extra > 2)) g = [prim, AL[j - 1], AL[j + 1]].filter(Boolean);
-  else if(s.dmg && s.extra) g = withNeighbors(prim, s.extra);
-  return {set:new Set(g), prim, tgt};
-}
-const CIT_PT = {x:-1, y:-1}; let citFxR = 0;
-function citFx(){
-  const m = mammoth(), rd = rider(), P = [m, rd].filter(u => u && u.el);
-  const set = (u, L) => CIT_FX.forEach(k => u.el.classList.toggle(k, L.includes(k)));
-  try {
-    if(PREVIEW || P.length < 2 || m.dead || rd.dead || !EV(rd).mnt || S.phase !== 'hero'){ P.forEach(u => set(u, [])); return; }
-    let hov = null;
-    if(DRAG.active) hov = DRAG.over && !DRAG.over.hero ? DRAG.over : null;
-    else if(CIT_PT.x >= 0){ const el = document.elementFromPoint(CIT_PT.x, CIT_PT.y), ue = el && el.closest('#enemySide .unit'); hov = ue ? alive().find(e => e.el === ue) || null : null; }
-    const h = activeHero(); let c = null;
-    if(h && DRAG.active && (DRAG.kind === 'enemy' || DRAG.kind === 'both' || DRAG.kind === 'none')) c = h.hand[DRAG.i];
-    else if(h && S.selected != null && (S.selKind === 'enemy' || S.selKind === 'both')) c = h.hand[S.selected];
-    const H = c ? citHitSet(c, hov) : null;
-    for(const u of P){ let L = [];
-      if(H){ L = ['cit-atk'];
-        if(H.set.has(u)) L.push(H.all || u === H.prim ? 'cit-hl' : 'cit-hl2');
-        else L.push(!H.tgt || u === hov ? 'cit-out' : 'cit-dim'); }
-      else if(!DRAG.active && P.includes(hov)) L = c ? ['cit-atk', u === hov ? 'cit-hl' : 'cit-dim'] : [u === hov ? 'cit-hl' : 'cit-dim'];
-      set(u, L); }
-  } catch(x){ P.forEach(u => set(u, [])); }
-}
-const citFxQ = () => { if(!citFxR) citFxR = requestAnimationFrame(() => { citFxR = 0; citFx(); }); };
-addEventListener('pointermove', ev => { CIT_PT.x = ev.clientX; CIT_PT.y = ev.clientY; if(S.enemies && S.enemies.some(o => o.elk === 'grimrider')) citFxQ(); }, true);
-addEventListener('pointerup', () => setTimeout(citFxQ, 0), true);
 { const st = document.createElement('style'); st.textContent = `
 .unit.cit-rider{position:absolute!important;z-index:7;margin:0!important;transition:none!important;pointer-events:none}
 .unit.cit-rider>:is(.intent,.bars,.statuses,.uname,.citTag,.citHit){pointer-events:auto}
@@ -222,18 +183,10 @@ addEventListener('pointerup', () => setTimeout(citFxQ, 0), true);
   background:linear-gradient(#2a2030,#17111c);border:1px solid #6a5a48;box-shadow:0 1px 2px #000a;pointer-events:auto;cursor:help;transition:filter .15s,border-color .15s}
 .unit.cit-rider>.citTag{border-color:#5f87a8;color:#e2eefa}
 .citTag i{font-style:normal;font-weight:600;color:#ff9a8a;margin-left:5px;display:none}
-#enemySide .unit.cit-out>.citTag i{display:inline}
-#enemySide .unit.cit-hl>.citTag{border-color:#ffd070;color:#fff;box-shadow:0 0 6px #ffc85a99}
-#enemySide .unit.cit-hl.cit-atk>.citTag{border-color:#ff6a50;box-shadow:0 0 6px #ff4a3a99}
-#enemySide .unit.cit-hl:not(.cit-atk) .sprite{filter:drop-shadow(0 0 2px #fff4d0) drop-shadow(0 0 8px #ffcf6a) brightness(1.06)!important}
-#enemySide .unit.cit-hl.cit-atk .sprite{filter:drop-shadow(0 0 2px #ffd8c8) drop-shadow(0 0 12px #ff4a3a) brightness(1.12)!important}
-#enemySide .unit.cit-hl2 .sprite{filter:drop-shadow(0 0 7px #ff6a46cc) brightness(1.04)!important}
-#enemySide .unit.cit-dim .sprite{filter:brightness(.6) saturate(.7)!important}
-#enemySide .unit.cit-out .sprite{filter:grayscale(.85) brightness(.5)!important}
-#enemySide .unit:is(.cit-dim,.cit-out)>:is(.bars,.statuses,.citTag,.intent:not(.hidden)){filter:brightness(.62) saturate(.6)}
-#enemySide .unit.cit-hl.cit-atk>.uname{color:#ff9a8a}`; document.head.appendChild(st); }
+#enemySide .unit.aim-out>.citTag i{display:inline}
+#enemySide .unit.aim-hl>.citTag{border-color:#ffd070;color:#fff;box-shadow:0 0 6px #ffc85a99}
+#enemySide .unit.aim-hl.aim-atk>.citTag{border-color:#ff6a50;box-shadow:0 0 6px #ff4a3a99}`; document.head.appendChild(st); }
 { const _uu = updateUnit;
   updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(u && (u.elk === 'grimhorn' || u.elk === 'grimrider')) requestAnimationFrame(citPlaceRider); } catch(x){} return r; }; }
-{ const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { if(S.enemies && S.enemies.some(o => o.elk === 'grimrider')) citFxQ(); } catch(x){} return r; }; }
-setInterval(() => { try { if(S.enemies && S.enemies.some(o => o.elk === 'grimrider')){ citPlaceRider(); citFx(); } } catch(x){} }, 250);
+setInterval(() => { try { if(S.enemies && S.enemies.some(o => o.elk === 'grimrider')){ citPlaceRider(); } } catch(x){} }, 250);
 })();

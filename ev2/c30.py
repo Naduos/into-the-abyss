@@ -27,6 +27,7 @@ _files += [f for f in ['citadel_p3.js', 'citadel_boss.js', 'citadel_p3atk.js'] i
 _files += [f for f in ['citadel_evart.js', 'citadel_fortune_art.js', 'citadel_events.js', 'citadel_conductor.js'] if _os.path.exists(_D + f)]   # 06.12.: Citadel Phase 4 (Events, Conductor)
 _files += ['drunken.js']   # 06.12.: Drunk Master – 14 DoT-Utility-Karten (Dodge, temporaere max HP, Sage's Fumes), Startdeck, Poison-/Burn-Gem-Gewicht; Quelle tools/drunken_wip/
 _files += ['sf_gold_art.js', 'sf_gold.js']   # 07.12.: Street Fighter at Night, Gold-Spielweise (14 Karten, Protection Money, Bribed)
+_files += ['aimfx.js']   # 06.12.: Ziel-Hervorhebung beim Zielen (alle Gegner/Helden, lokal); Grimhorn-Sonderlogik ersetzt
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -927,4 +928,5 @@ R("""Your next ${n(x.sentN, b('sentN'))} attacks against""", """Your next ${n(x.
 R("""for ${m2v(x.scorchT, b('scorchT'))} turns.`]}""", """for ${m2v(x.scorchT, b('scorchT'))} turn${c30pl(m2v(x.scorchT, b('scorchT')))}.`]}""")
 R("""gain ${m2v(x.lnHits, b('lnHits'))} hits.`]}""", """gain ${m2v(x.lnHits, b('lnHits'))} hit${c30pl(m2v(x.lnHits, b('lnHits')))}.`]}""")
 R("""refreshed – ${tgt.m2scT} turns`""", """refreshed – ${tgt.m2scT} turn${c30pl(tgt.m2scT)}`""")
+exec(open('/home/claude/ev2/aimfx.py').read())   # 06.12.: cardHitGroup/tauntPeek gemeinsam fuer playCard + aimfx.js
 exec(open('/home/claude/ev2/music2.py').read())   # 06.12.: Musik pro Spielbereich + taktgenaue Ueberblendung
