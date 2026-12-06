@@ -6,7 +6,7 @@
 const SF_DUR = ['eternal_shield', 'eternal_armor', 'eternal_blade'];
 const SF_TOK = ['spirit_ward', 'spirit_armor', 'spirit_weapon', 'spirit_banner', 'spirit_boots', 'spirit_helmet', ...SF_DUR];
 const SF_KEYC = ['raise_banner', 'soul_interception', 'emergency_forge', 'guardian_of_souls', 'master_smith', 'full_equipment', 'personal_commission', 'legendary_forge', 'recycling_forge', 'enduring_forge', 'sf_forgeward'];
-const SF_TEMPER = {spirit_ward:['block'], spirit_armor:['ax.sfAr'], spirit_weapon:['ax.sfWp'], spirit_banner:['block'], spirit_helmet:['ax.sfHm'],
+const SF_TEMPER = {spirit_ward:['block'], spirit_armor:['ax.sfAr'], spirit_weapon:['ax.sfWp'], spirit_banner:['block'], spirit_helmet:['ax.sfHm'], spirit_boots:['ax.sfBt'],
   eternal_shield:['block'], eternal_armor:['block', 'thorns'], eternal_blade:['ax.sfWp']};
 const SF_UP = (v, base) => `<b${v > base ? ' class="up"' : ''}>${v}</b>`;
 const sfPrev = () => typeof PREVIEW !== 'undefined' && PREVIEW;
@@ -26,7 +26,7 @@ c3Add({
     c3txt:sfTok('spirit_weapon', (s, x, b) => [`Your next 2 Attacks deal ${SF_UP(x.sfWp, b('sfWp'))} additional damage.`])},
   spirit_banner: {name:'Spirit Banner', rarity:'uncommon', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'block', block:8, taunt:1, ax:{c3:'sfeq'}, c3kw:SF_KW, c3txt:sfTok('spirit_banner', () => [])},
   spirit_boots:  {name:'Spirit Boots', rarity:'common', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'skill', ax:{c3:'sfeq', sfBt:1}, c3kw:SF_KW,
-    c3txt:sfTok('spirit_boots', () => ['Gain 1 Energy at the start of the next round.'])},
+    c3txt:sfTok('spirit_boots', (s, x) => [`Gain ${(x && x.sfBt) || 1} Energy at the start of the next round.`])},
   spirit_helmet: {name:'Spirit Helmet', rarity:'common', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'skill', ax:{c3:'sfeq', sfHm:4}, c3kw:SF_KW,
     c3txt:sfTok('spirit_helmet', (s, x, b) => [`Reduce the next incoming attack's damage by ${SF_UP(x.sfHm, b('sfHm'))}.`])},
   eternal_shield:{name:'Eternal Shield', rarity:'legendary', token:true, noPool:true, custom:true, crafted:true, noUpgrade:true, selfOnly:true, cost:0, type:'block', block:8, ax:{c3:'sfeq'}, c3kw:['Equipment', 'Soulcraft (Soulbinder)', 'Durability'], c3txt:sfTok('eternal_shield', () => [])},
