@@ -27,7 +27,7 @@ const cfmKeySpin = (a, speed) => { a.kp = (a.kp || 0) + a.dt * speed; a.q('[data
 
 const CFM = {
   /* 1) Aufzieh-Vogel: hüpft in kleinen Serien, pickt, Schlüssel am Rücken dreht sich (langsamer, wenn er steht) */
-  windbird: {name:'Wind-up Bird', sc:1.25,
+  windbird: {name:'Wind-up Bird', sc:1.25, shw:11,
     svg:() => `<g data-bd>`
       + cfmP('M-8 -15L-19 -22L-18.5 -12Z', cfmG('cu')) + `<path d="M-2 -7L-3 0M2 -7L3 0M-6 0h5M0 0h6" stroke="${CFM_O}" stroke-width="1.5" stroke-linecap="round"/>`
       + cfmKey(-3, -20.5, 1)
@@ -39,15 +39,15 @@ const CFM = {
       cfmPlan(a, [H(3), P(1.1), H(2), {k:'look', d:.8}, P(1), H(2)]); },
     tick(a){ const {s, u, sec} = cfmSeg(a); let yo = 0, rot = 0, hd = 0, x = s.x0;
       if(s.k === 'hop'){ const ph = u * s.n, i = Math.floor(ph), w = ph - i, f = Math.min(1, w / .72);
-        x = s.x0 + a.dir * 20 * (i + cfmSm(f)); yo = -Math.sin(Math.PI * f) * 8; rot = -10 * Math.cos(Math.PI * f) * (f < 1 ? 1 : 0); hd = -6 * Math.sin(Math.PI * f); }
-      else if(s.k === 'peck'){ const p = Math.max(0, Math.sin(sec * 9)); hd = 12 + 30 * Math.pow(p, 3) * (sec < s.d - .2 ? 1 : 0); rot = 6 * cfmSm(sec / .2) * (1 - cfmSm((sec - s.d + .2) / .2)); }
+        x = s.x0 + a.dir * 20 * (i + cfmSm(f)); yo = -Math.sin(Math.PI * f) * 8; rot = -8 * Math.sin(2 * Math.PI * f); hd = -6 * Math.sin(Math.PI * f); }
+      else if(s.k === 'peck'){ const p = Math.max(0, Math.sin(sec * 9)); hd = 12 + 20 * Math.pow(p, 3) * (sec < s.d - .2 ? 1 : 0); rot = 6 * cfmSm(sec / .2) * (1 - cfmSm((sec - s.d + .2) / .2)); }
       else { hd = -14 * Math.sin(sec * 3.5); }
-      a.x = x; a.yo = yo; cfmT(a.q('[data-bd]'), `rotate(${rot.toFixed(1)} 0 -8)`);
+      a.x = x; a.yo = yo; cfmT(a.q('[data-bd]'), `rotate(${rot.toFixed(1)} ${s.k === 'peck' ? 3 : 0} 0)`);
       cfmT(a.q('[data-hd]'), `rotate(${hd.toFixed(1)} 6 -19)`); cfmKeySpin(a, s.k === 'hop' ? 9 : 3); } },
 
   /* 2) Mechanische Katze: schleicht, setzt sich, Gliederschwanz schwingt, Augen glimmen, Kopf dreht zum Feuer */
-  cat: {name:'Clockwork Cat', sc:1.15,
-    svg(){ const leg = (i, hx, far) => `<g data-leg="${i}" data-hx="${hx}"><g transform="translate(${hx} -16)">${cfmP('M-2 0L-1.6 13.5H2.2L2 0Z', far ? '#3e4450' : cfmG('st'), 1.2)}<circle cy="6.5" r="1.4" fill="#e0a845" stroke="${CFM_O}" stroke-width=".6"/></g></g>`;
+  cat: {name:'Clockwork Cat', sc:1.15, shw:22,
+    svg(){ const leg = (i, hx, far) => `<g data-leg="${i}" data-hx="${hx}"><g transform="translate(${hx} -16)">${cfmP('M-2 0L-1.8 15.4Q.3 16.4 2.4 15.4L2 0Z', far ? '#3e4450' : cfmG('st'), 1.2)}<circle cy="6.5" r="1.4" fill="#e0a845" stroke="${CFM_O}" stroke-width=".6"/></g></g>`;
       let tail = ''; for(let i = 5; i >= 0; i--) tail = `<g data-ts="${i}">${cfmP('M0 -1.8L-6.5 -1.4L-6.5 1.4L0 1.8Z', i % 2 ? cfmG('br') : cfmG('st'), 1)}<circle cx="-6.5" r="1" fill="#e0a845"/>${tail}</g>`;
       return `<g data-bd>${leg(0, 12, 1)}${leg(1, -12, 1)}<g data-tail transform="translate(-20 -23)">${tail}</g>`
         + cfmP('M-22 -26Q-22 -31 -14 -31H10Q18 -31 19 -25L18 -16Q16 -13 10 -13H-16Q-22 -13 -22 -19Z', cfmG('st'))
@@ -64,12 +64,15 @@ const CFM = {
       else sit = cfmSm(sec / .6) * (1 - cfmSm((sec - s.d + .6) / .6));
       const mv = s.k === 'walk' ? 1 : 0;
       a.qa('[data-leg]').forEach((l, i) => { const hx = +l.dataset.hx, back = hx < 0, off = [0, .5, .5, 0][i];
-        let r = mv * 20 * Math.sin(2 * Math.PI * (ph + off)); if(back) r += sit * -75; else r += sit * 30;
-        cfmT(l, `rotate(${r.toFixed(1)} ${hx} -16)` + (!back ? ` translate(${hx} -16) scale(1 ${(1 + .5 * sit).toFixed(3)}) translate(${-hx} 16)` : '')); });
-      a.yo = -Math.abs(Math.sin(2 * Math.PI * ph)) * .8 * mv;
+        let r = mv * 20 * Math.sin(2 * Math.PI * (ph + off)); if(back) r += sit * -38; else r += sit * 30;
+        cfmT(l, `rotate(${r.toFixed(1)} ${hx} -16)` + (!back ? ` translate(${hx} -16) scale(1 ${(1 + .25 * sit).toFixed(3)}) translate(${-hx} 16)` : '')); });
+      // Beinschwung hebt die Pfoten an -> Körper um genau diesen Betrag absenken, damit alle Pfoten am Boden bleiben
+      a.yo = mv * 16 * (1 - Math.cos(20 * Math.abs(Math.sin(2 * Math.PI * ph)) * Math.PI / 180));
       cfmT(a.q('[data-bd]'), `translate(0 ${(9 * sit).toFixed(2)}) rotate(${(-30 * sit).toFixed(1)} -12 -16)`);
-      const tb = 28 * (1 - sit) - 40 * sit, w = mv ? 1.8 : 1.1;
-      a.qa('[data-ts]').forEach((g, i) => { const ang = (i ? (-6 + sit * 22) : tb) + (6 + i * 1.5) * Math.sin(a.t * w * 2 - i * .7);
+      // Schwanz: beim Gehen erhoben, im Sitzen liegt er auf dem Boden und nur die Spitze ringelt sich hoch (nie unter die Bodenlinie)
+      const SIT_T = [-15, 30, 15, 12, 13, 15], w = mv ? 1.8 : 1.1;
+      a.qa('[data-ts]').forEach((g, i) => { const wg = (6 + i * 1.5) * Math.sin(a.t * w * 2 - i * .7) * (1 - sit + sit * (i >= 3 ? (i - 2) / 4 : 0));
+        const ang = (i ? -6 : 28) * (1 - sit) + SIT_T[i] * sit + wg;
         cfmT(g, (i ? 'translate(-6.5 0) ' : '') + `rotate(${ang.toFixed(1)})`); });
       const look = sit * (sec > 1 && sec < 2.4 ? cfmSm((sec - 1) / .4) * (1 - cfmSm((sec - 2) / .4)) : 0);
       cfmT(a.q('[data-hd]'), `rotate(${(26 * sit - 10 * look + 2 * Math.sin(a.t * 3) * mv).toFixed(1)} 17 -28)`);
@@ -91,19 +94,19 @@ const CFM = {
       a.yo = 0; } },
 
   /* 4) Zahnrad-Maus: rollt auf Rädchen, huscht und hält zum Schnuppern, Schlüssel dreht, Drahtschwanz wippt */
-  mouse: {name:'Cogwheel Mouse', sc:1.3,
+  mouse: {name:'Cogwheel Mouse', sc:1.3, shw:13,
     svg:() => `<g data-bd><path data-tl d="M-11 -5C-17 -4 -19 -9 -24 -7" fill="none" stroke="#c8903a" stroke-width="1.4" stroke-linecap="round"/>`
       + cfmKey(-3, -10.5, .8)
       + cfmP('M-11 -3C-12 -11 -4 -13 3 -11C8 -10 12 -7 14 -4L12 -2.5H-10Z', cfmG('st'))
       + cfmRiv([[-6, -6], [0, -7.5]], .7) + cfmHl('M-7 -10.5Q-1 -12.5 4 -10.5')
       + `<g data-hd>${cfmC(5, -11, 3, cfmG('cu'), 1)}<circle cx="13.6" cy="-4" r="1.1" fill="#e0603a" stroke="${CFM_O}" stroke-width=".6"/><circle cx="9.4" cy="-7.4" r="1" fill="#1a0e08"/>`
       + `<path data-wh d="M12.5 -4.5L17 -6.5M12.5 -3.8L17.5 -3.5" stroke="#d8d0c0" stroke-width=".5"/></g>`
-      + `<g transform="translate(-6 -1.6)">${cfmGear(0, 0, 2, 6, cfmG('br'), 'data-wl')}</g><g transform="translate(7 -1.6)">${cfmGear(0, 0, 2, 6, cfmG('br'), 'data-wl')}</g></g>`,
+      + `<g transform="translate(-6 -3.2)">${cfmGear(0, 0, 2, 6, cfmG('br'), 'data-wl')}</g><g transform="translate(7 -3.2)">${cfmGear(0, 0, 2, 6, cfmG('br'), 'data-wl')}</g></g>`,
     plan(a){ cfmPlan(a, [{k:'run', d:.9, dx:70}, {k:'sniff', d:1.2}, {k:'run', d:.6, dx:40}, {k:'back', d:.9}, {k:'run', d:1.1, dx:120}]); },
     tick(a){ const {s, u, sec} = cfmSeg(a); const run = s.k === 'run';
       if(run) a.x = s.x0 + a.dir * s.dx * (.5 * u + .5 * cfmSm(u));
       a.wr = (a.wr || 0) + (run ? a.dt * 900 : 0); a.qa('[data-wl]').forEach(w => cfmT(w, `rotate(${a.wr.toFixed(0)})`));
-      a.yo = run ? -Math.abs(Math.sin(a.t * 30)) * .6 : 0;
+      a.yo = 0;
       const sn = s.k === 'sniff' ? Math.sin(sec * 18) * 3 * cfmSm(sec / .2) : 0;
       a.flip = s.k === 'back' && sec > .2 && sec < s.d - .2 ? -1 : 1;
       cfmT(a.q('[data-hd]'), `rotate(${(sn + (s.k === 'sniff' ? 8 : 0)).toFixed(1)} 4 -9)`);
@@ -164,7 +167,7 @@ const CFM = {
       a.q('[data-eyes]').setAttribute('opacity', (.7 + .3 * Math.sin(t * 4)).toFixed(2)); } },
 
   /* 7) Uhrwerk-Käfer: krabbelt im Dreifußgang, hält an, klappt den Panzer auf und surrt kurz mit den Zahnradflügeln */
-  beetle: {name:'Clockwork Beetle', sc:1.35,
+  beetle: {name:'Clockwork Beetle', sc:1.35, shw:15,
     svg(){ const leg = (i, hx, far) => `<g data-leg="${i}" data-hx="${hx}"><path d="M${hx} -7L${hx - 3} -3L${hx - 1.5} 0" fill="none" stroke="${far ? '#3a2a24' : CFM_O}" stroke-width="${far ? 1.6 : 1.9}" stroke-linejoin="round" stroke-linecap="round"/></g>`;
       return `<g data-bd>${leg(0, -7, 1)}${leg(1, 1, 1)}${leg(2, 8, 1)}`
         + `<g data-ant><path d="M14 -11L20 -18L23 -18M13 -10L21 -15L24 -14" fill="none" stroke="${CFM_O}" stroke-width="1"/><circle cx="23" cy="-18" r="1" fill="#e0a845"/><circle cx="24" cy="-14" r="1" fill="#e0a845"/></g>`
@@ -184,11 +187,14 @@ const CFM = {
       const w = a.q('[data-wings]'); w.setAttribute('opacity', open.toFixed(2));
       cfmT(w, `translate(0 ${(-.8 * Math.abs(Math.sin(a.t * 60)) * open).toFixed(2)})`);
       a.qa('[data-wg]').forEach(g => cfmT(g, `rotate(${(a.t * 600).toFixed(0)})`));
-      a.yo = mv ? -Math.abs(Math.sin(2 * Math.PI * a.cp)) * .5 : open * -1.2 * Math.abs(Math.sin(a.t * 45));
+      a.yo = mv ? 3 * (1 - Math.cos(22 * Math.abs(Math.sin(2 * Math.PI * a.cp)) * Math.PI / 180)) : 0;   // Füße bleiben am Boden
       cfmT(a.q('[data-ant]'), `rotate(${(4 * Math.sin(a.t * (mv ? 6 : 3))).toFixed(1)} 14 -10)`); } },
 };
 
-/* Start eines mechanischen Tiers (gleiches Muster wie cfaSpawn) */
+/* Start eines mechanischen Tiers (gleiches Muster wie cfaSpawn).
+   Bodentiere: Fußpunkt (y=0 im Tier) liegt jedes Bild exakt auf der Bodenlinie (citCampGroundY + CFM_FOOT); der Schatten bleibt am Boden,
+   a.yo (in Tier-Einheiten) hebt nur den Körper an (z. B. Hüpfer), der Schatten wird dann kleiner. */
+const CFM_FOOT = 3;   // Füße knapp unter der Kante, also sichtbar auf der Bodenfläche
 function cfmSpawn(kind, o){
   o = o || {};
   const L = cfaLayer(); if(!L) return false;
@@ -197,10 +203,10 @@ function cfmSpawn(kind, o){
   const M = CFM[kind];
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   g.setAttribute('class', 'cfa-a cfm'); g.setAttribute('filter', 'url(#cfaNight)');
-  g.innerHTML = (M.air ? '' : `<ellipse class="cfa-gs" cx="0" cy="0" rx="${kind === 'cat' ? 22 : 12}" ry="2.2" fill="#000" opacity=".32"/>`) + `<g class="cfa-bd">${M.svg()}</g>`;
+  g.innerHTML = (M.air ? '' : `<ellipse class="cfa-gs" cx="0" cy="0" rx="${M.shw || 12}" ry="2" fill="#000" opacity=".36"/>`) + `<g class="cfa-bd"><g class="cfm-lift">${M.svg()}</g></g>`;
   L.appendChild(g);
-  const a = {kind, M, el:g, bd:g.querySelector('.cfa-bd'), t:0, dt:0, yo:0, rot:0, flip:1, sc:M.sc * cfaRnd(.95, 1.05),
-    dir:o.dir || (Math.random() < .5 ? 1 : -1), y:o.y != null ? o.y : cfaRnd(528, 533), x:o.x != null ? o.x : cfaRnd(220, 900)};
+  const a = {kind, M, el:g, bd:g.querySelector('.cfa-bd'), lift:g.querySelector('.cfm-lift'), gs:g.querySelector('.cfa-gs'), t:0, dt:0, yo:0, rot:0, flip:1, sc:M.sc * cfaRnd(.95, 1.05),
+    dir:o.dir || (Math.random() < .5 ? 1 : -1), y:o.y != null ? o.y : 0, x:o.x != null ? o.x : cfaRnd(220, 900)};
   a.q = s => g.querySelector(s); a.qa = s => [...g.querySelectorAll(s)];
   g.querySelectorAll('[data-key]').forEach(k => { const p = k.querySelector('path'); k._x = p ? parseFloat(p.getAttribute('d').slice(1)) + .7 : 0; });
   M.plan(a, o);
@@ -211,7 +217,11 @@ function cfmSpawn(kind, o){
     a.t += dt; a.dt = dt;
     try { M.tick(a); } catch(e){ console.error(e); cfaKill(); return; }
     const f = cfmSm(a.t / .6) * (1 - cfmSm((a.t - (a.T - .6)) / .6)), sc = a.sc * (M.air ? 1 : 1 - .06 * (1 - f));
-    g.setAttribute('transform', `translate(${a.x.toFixed(1)} ${(a.y + (a.yo || 0)).toFixed(1)}) rotate(${(a.rot || 0).toFixed(1)}) scale(${(a.dir * a.flip * sc).toFixed(3)} ${sc.toFixed(3)})`);
+    if(!M.air) a.y = citCampGroundY(a.x) + CFM_FOOT;
+    g.setAttribute('transform', `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)})`);
+    a.bd.setAttribute('transform', `rotate(${(a.rot || 0).toFixed(1)}) scale(${(a.dir * a.flip * sc).toFixed(3)} ${sc.toFixed(3)})`);
+    a.lift.setAttribute('transform', `translate(0 ${(a.yo || 0).toFixed(2)})`);
+    if(a.gs){ const h = Math.max(0, -(a.yo || 0)), k = sc * Math.max(.55, 1 - h * .05); a.gs.setAttribute('transform', `scale(${k.toFixed(3)} ${sc.toFixed(3)})`); a.gs.setAttribute('opacity', (.36 * Math.max(.5, 1 - h * .06)).toFixed(3)); }
     g.setAttribute('opacity', f.toFixed(3));
     if(a.t >= a.T){ cfaKill(); return; }
     CFA_ST.raf = requestAnimationFrame(step); };

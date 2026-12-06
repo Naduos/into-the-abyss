@@ -145,16 +145,15 @@ const CITADEL_BG = () => {
     <g fill="#d8c8c0">${Array.from({length:8}, (_, i) => `<circle cx="-30" cy="${300 + (i * 23) % 120}" r="${10 + (i % 3) * 6}" opacity=".06"><animate attributeName="cx" values="-30;1310" dur="${30 + i * 4}s" begin="-${i * 5}s" repeatCount="indefinite"/></circle>`).join('')}</g>
     <rect width="1280" height="470" fill="#ffcf80" opacity="0" style="mix-blend-mode:screen"><animate attributeName="opacity" values="0;0;.1;.02;.07;0;0" keyTimes="0;0.6;0.6015;0.604;0.607;0.615;1" dur="70s" repeatCount="indefinite"/></rect>`;
 };
-/* Boden: Metallplatten mit Nieten, mittig Gitterrost, Messing-Kante oben */
+/* Boden: große, ruhige Metallplatten (320×124), feine Nähte, wenige gedeckte Nieten nur an den Plattenecken, kein Rost/Gitter.
+   Leichte Tonwechsel von Platte zu Platte statt Muster; oben eine gedämpfte Messing-Kante. Lesbar unter Figuren und Schatten. */
 const CITADEL_FLOOR_CSS = `
 #floor.bf-citadel{background:
-  radial-gradient(circle at 8px 8px,#d8a860 0 2px,#3a2416 2.6px,transparent 3.2px) 0 6px/160px 58px,
-  radial-gradient(circle at 152px 8px,#d8a860 0 2px,#3a2416 2.6px,transparent 3.2px) 0 6px/160px 58px,
-  repeating-linear-gradient(90deg,transparent 0 158px,#1a0e0a 158px 160px,rgba(255,220,160,.12) 160px 161px),
-  repeating-linear-gradient(0deg,transparent 0 56px,#1a0e0a 56px 58px,rgba(255,220,160,.1) 58px 59px),
-  linear-gradient(#6a4a32,#3e2a1e 55%,#22160f)!important}
-#floor.bf-citadel::before{background:linear-gradient(90deg,transparent,#c8903a 25%,#ffe08a 50%,#c8903a 75%,transparent)!important;box-shadow:0 0 14px #e0a845!important;opacity:.6!important}
-#floor.bf-citadel::after{background:
-  radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,170,80,.14),transparent 70%),
-  repeating-linear-gradient(90deg,transparent 0 6px,rgba(0,0,0,.4) 6px 9px) 50% 96px/170px 40px no-repeat,
-  linear-gradient(rgba(20,10,8,.45),rgba(20,10,8,.45)) 50% 96px/170px 40px no-repeat!important}`;
+  radial-gradient(circle at 12px 12px,#5c4232 0 1.6px,#2e1e15 2.2px,transparent 2.8px) 0 0/320px 124px,
+  radial-gradient(circle at 308px 12px,#5c4232 0 1.6px,#2e1e15 2.2px,transparent 2.8px) 0 0/320px 124px,
+  repeating-linear-gradient(90deg,transparent 0 318px,rgba(22,12,8,.55) 318px 320px),
+  repeating-linear-gradient(180deg,transparent 0 122px,rgba(22,12,8,.45) 122px 124px),
+  linear-gradient(90deg,rgba(0,0,0,0) 0 320px,rgba(0,0,0,.07) 320px 640px) 0 0/640px 100%,
+  linear-gradient(#5a3e2c,#3e2a1e 55%,#24170f)!important}
+#floor.bf-citadel::before{background:linear-gradient(90deg,transparent,#9a7040 25%,#c8a060 50%,#9a7040 75%,transparent)!important;box-shadow:0 0 8px rgba(200,144,58,.35)!important;opacity:.45!important}
+#floor.bf-citadel::after{background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(255,170,80,.1),transparent 70%)!important}`;

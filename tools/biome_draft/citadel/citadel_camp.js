@@ -4,6 +4,10 @@
    Feuer = Kohlebecken (Schmiede-Glutschale) mit denselben Klassen (.cpx-fire/.cpx-halo/.cpx-emb/.cpx-fl f1–f3), damit die Flacker-CSS greift.
    Benötigt citGearD/citGear/citSteam/citWins/citTower aus citadel_bg.js. */
 const CIT_CAMP_SPOTS = {owl:[188, 452], spider:[1104, 404]};          // Sitzplatz der Eule (Rohrkappe), Aufhängung der Spinne (Laternen-Ausleger)
+/* Bodenlinie der Szene (zwei Bögen); Bodentiere stellen ihre Füße genau darauf (citCampGroundY) */
+const CIT_CAMP_GROUND = 'M0 556Q320 540 640 550Q960 540 1280 556';
+const citCampGroundY = x => { x = Math.max(0, Math.min(1280, x)); const L = x <= 640, t = (L ? x : x - 640) / 640, a = L ? 556 : 550, b = L ? 550 : 556;
+  return a * (1 - t) * (1 - t) + 2 * 540 * t * (1 - t) + b * t * t; };
 const CAMPBG_CITADEL = () => {
   const R = evRand(71), O = '#120d14';
   let stars = '';
@@ -64,8 +68,8 @@ ${clock}
 ${cloudLayer(120, '#2a1828', .7, 240, .9, 4)}
 <g>${far}</g><rect y="400" width="1280" height="150" fill="url(#ctHaze)"/>
 <g>${back}</g>
-<path d="M0 556Q320 540 640 550Q960 540 1280 556V720H0Z" fill="url(#ctGround)"/>${seams}
-<path d="M0 556Q320 540 640 550Q960 540 1280 556" fill="none" stroke="#c8903a" stroke-opacity=".3" stroke-width="2"/>
+<path d="${CIT_CAMP_GROUND}V720H0Z" fill="url(#ctGround)"/>${seams}
+<path d="${CIT_CAMP_GROUND}" fill="none" stroke="#c8903a" stroke-opacity=".3" stroke-width="2"/>
 <ellipse class="cpx-gl" cx="640" cy="650" rx="560" ry="170" fill="url(#cpGlow)"/>
 ${mid}${bolts}
 <rect width="1280" height="720" fill="url(#cpVig)"/>
