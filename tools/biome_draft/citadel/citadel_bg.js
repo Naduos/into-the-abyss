@@ -53,15 +53,20 @@ const citWins = (x, y, cols, rows, gap = 11, c = '#ffc35a', seed = 1) => {
     s += `<rect x="${x + k * gap}" y="${y + r * 14}" width="4" height="6" rx="1" fill="${c}" opacity="${v < 2 ? .9 : .55}">${v === 0 ? `<animate attributeName="opacity" values=".9;.45;.9" dur="${3 + seed % 3}s" repeatCount="indefinite"/>` : ''}</rect>`; }
   return s;
 };
-/* Messingbrücke (Fachwerkbogen) von x0 bis x1 auf Höhe y */
-const citBridge = (x0, x1, y, col, lt) => {
-  const w = x1 - x0, n = Math.round(w / 34), seg = w / n;
+/* Messingbrücke zwischen zwei Turmwänden (x0 = rechte Wand des linken Turms, x1 = linke Wand des rechten Turms), Fahrbahn auf Höhe y.
+   Fachwerk-Fahrbahn, darunter ein tragender Bogen, der tief an beiden Türmen ansetzt (Kämpfer auf Konsolen) und Ständer zur Fahrbahn. */
+const citBridge = (x0, x1, y, col, lt, dk) => {
+  const w = x1 - x0, n = Math.round(w / 34), seg = w / n, ys = y + 44, cy = y + 6 - (ys - y - 6);   // Bogenscheitel berührt die Fahrbahn
   let truss = '';
   for(let i = 0; i < n; i++){ const a = x0 + i * seg; truss += `M${a.toFixed(1)} ${y}L${(a + seg / 2).toFixed(1)} ${y - 16}L${(a + seg).toFixed(1)} ${y}`; }
-  return `<path d="M${x0} ${y + 6}Q${x0 + w / 2} ${y + 44} ${x1} ${y + 6}" fill="none" stroke="${col}" stroke-width="7"/>
+  const archY = a => { const t = (a - x0) / w; return (1 - t) * (1 - t) * ys + 2 * t * (1 - t) * cy + t * t * ys; };
+  const posts = Array.from({length:7}, (_, i) => { const a = x0 + (i + 1) * w / 8; return `<path d="M${a.toFixed(1)} ${y}V${archY(a).toFixed(1)}" stroke="${col}" stroke-width="2.4"/>`; }).join('');
+  // Konsolen/Auflager an beiden Turmwänden: Fahrbahnlager oben, Bogenkämpfer unten
+  const pads = [[x0, 1], [x1, -1]].map(([x, s]) => `<path d="M${x} ${y - 20}h${s * 9}v26h${-s * 9}Z" fill="${dk}" stroke="${CIT.O}" stroke-width="1.4"/>
+    <path d="M${x} ${ys - 8}h${s * 12}l${-s * 6} 16h${-s * 6}Z" fill="${dk}" stroke="${CIT.O}" stroke-width="1.4"/>`).join('');
+  return `<path d="M${x0} ${ys}Q${x0 + w / 2} ${cy} ${x1} ${ys}" fill="none" stroke="${col}" stroke-width="7"/>${posts}
     <path d="M${x0} ${y - 16}H${x1}M${x0} ${y}H${x1}" stroke="${col}" stroke-width="5"/><path d="${truss}" fill="none" stroke="${col}" stroke-width="3"/>
-    <path d="M${x0} ${y - 17.5}H${x1}" stroke="${lt}" stroke-width="1.4" opacity=".55"/>
-    ${Array.from({length:6}, (_, i) => { const a = x0 + (i + .5) * w / 6, yy = y + 6 + 38 * (1 - Math.pow((a - x0 - w / 2) / (w / 2), 2)) * .95; return `<path d="M${a.toFixed(1)} ${y}V${yy.toFixed(1)}" stroke="${col}" stroke-width="2.4"/>`; }).join('')}`;
+    <path d="M${x0} ${y - 17.5}H${x1}" stroke="${lt}" stroke-width="1.4" opacity=".45"/>${pads}`;
 };
 /* Rohrleitung (Pfad), mit Flanschen */
 const citPipe = (d, w, col, lt, flanges = []) => `<path d="${d}" fill="none" stroke="${CIT.O}" stroke-width="${w + 4}" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round"/>
@@ -89,30 +94,61 @@ const CITADEL_BG = () => {
       <path d="M${C.x} ${C.y + 12}V${C.y - C.r * .84}" stroke="#a8342a" stroke-width="1.4" stroke-linecap="round"/></g>
     <circle cx="${C.x}" cy="${C.y}" r="5" fill="${CIT.br[1]}" stroke="${O}" stroke-width="1.6"/>
     <path d="M${C.x - C.r * .72} ${C.y - C.r * .3}A${C.r * .78} ${C.r * .78} 0 0 1 ${C.x - C.r * .2} ${C.y - C.r * .75}" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.5" stroke-linecap="round"/>`;
-  // ferne Skyline: Uhrtürme, dahinter große Zahnräder (sehr langsam)
-  const farGears = citGear(170, 210, 92, 22, [far2, far2, far], 160, 1, {noShine:true, hole:'#3a2438', sw:0})
-    + citGear(560, 175, 64, 16, [far2, far2, far], 110, -1, {noShine:true, hole:'#3a2438', sw:0})
-    + citGear(1210, 230, 80, 20, [far2, far2, far], 140, -1, {noShine:true, hole:'#3a2438', sw:0});
+  // Großer Uhrturm (ganz hinten): trägt das Zifferblatt, Dach läuft über den oberen Bildrand
+  const GT = {x0:C.x - 96, x1:C.x + 96};
+  const greatTower = `<g fill="url(#ccGT)"><path d="M${GT.x0 - 12} 22L${C.x} -70L${GT.x1 + 12} 22Z"/><rect x="${GT.x0 - 10}" y="14" width="${GT.x1 - GT.x0 + 20}" height="12"/>
+      <rect x="${GT.x0}" y="20" width="${GT.x1 - GT.x0}" height="312"/><rect x="${GT.x0 - 10}" y="${C.y + C.r + 14}" width="${GT.x1 - GT.x0 + 20}" height="9"/></g>
+    <path d="M${GT.x0 + 14} 26V${C.y - C.r - 4}M${GT.x1 - 14} 26V${C.y - C.r - 4}M${GT.x0 + 14} ${C.y + C.r + 24}V330M${GT.x1 - 14} ${C.y + C.r + 24}V330" stroke="#24152c" stroke-width="5" opacity=".6"/>
+    <path d="M${GT.x0} 26V330M${GT.x1} 26V330M${GT.x0 - 12} 22L${C.x} -70L${GT.x1 + 12} 22" fill="none" stroke="#c88a58" stroke-opacity=".16" stroke-width="1.5"/>
+    ${citWins(C.x - 40, C.y + C.r + 40, 4, 3, 26, '#e0a050', 4)}`;
+  // ferne Skyline: Uhrtürme, dahinter große Zahnräder (sehr langsam) – jedes sitzt auf einer Achse mit Stützpfeiler bis zum Boden
+  const fGear = (x, y, r, n, spin, dir) => citGear(x, y, r, n, [far2, far2, far], spin, dir, {noShine:true, hole:'#3a2438', sw:0})
+    + `<path d="M${x - 8} ${y}H${x + 8}L${x + 16} 330H${x - 16}Z" fill="${far}"/><circle cx="${x}" cy="${y}" r="${r * .2}" fill="${far}" stroke="#3a2438" stroke-width="2"/><circle cx="${x}" cy="${y}" r="${r * .07}" fill="#3a2438"/>`;
+  const farGears = fGear(170, 210, 92, 22, 160, 1) + fGear(560, 175, 64, 16, 110, -1) + fGear(1210, 230, 80, 20, 140, -1);
   const farTowers = [[60, 34, 150, 'spire'], [130, 46, 112, 'flat'], [250, 40, 175, 'spire'], [330, 56, 120, 'dome'], [420, 30, 140, 'spire'], [500, 60, 108, 'flat'],
     [640, 44, 190, 'spire'], [730, 54, 126, 'dome'], [820, 36, 150, 'spire'], [900, 62, 104, 'flat'], [1100, 42, 160, 'spire'], [1180, 58, 118, 'dome'], [1260, 36, 140, 'spire']]
     .map(([x, w, h, r], i) => citTower(x, 330, w, h, far, i % 3 === 0 ? '#c89058' : '', r, citWins(x - w * .3, 330 - h + 40, Math.max(2, Math.round(w / 14)), Math.round(h / 40), 11, '#ffb850', i))).join('');
   // Mittelebene: großes Messing-Zahnrad, Brücke, Rohre mit Dampf
-  const midCity = [[40, 70, 120], [170, 56, 92], [700, 60, 100], [1030, 72, 110], [1170, 60, 132]]
+  // Türme 700 und 1030 sind die Brückentürme (höher, Brücke setzt an ihren Wänden an)
+  const midCity = [[40, 70, 120], [170, 56, 92], [700, 60, 140], [1030, 72, 150], [1170, 60, 132]]
     .map(([x, w, h], i) => citTower(x, 372, w, h, mid, '', i % 2 ? 'flat' : 'dome', citWins(x - w * .32, 372 - h + 22, Math.round(w / 13), Math.round(h / 30), 12, '#ffa84a', i + 7))).join('');
   const dbr = ['#d8a85a', '#9a6a34', '#5a3818'], dcu = ['#d88a5a', '#8e4e2c', '#4e2414'];   // gedämpft: hinter Lebensbalken/Absichten
-  const midGears = citGear(612, 262, 60, 16, dbr, 48, 1) + citGear(688, 318, 32, 10, dcu, 48 * 32 / 60, -1)
-    + citGear(1236, 330, 46, 12, dcu, 40, -1) + citGear(30, 352, 28, 9, dbr, 30, 1);
-  const bridge = citBridge(700, 1100, 250, '#7a4e2a', '#ffd27a');
-  const pipes = citPipe('M0 340H120V300H250', 11, '#6a3e26', '#d88a5a', [[60, 340, 0], [120, 318, 1], [200, 300, 0]])
+  // Zahnradpaar auf gemeinsamem Lagerbock (A-Gestell bis zum Boden, Lasche verbindet beide Achsen); Zähne passend (16:9), Drehzahl nach Zähnezahl
+  const gStand = `<path d="M600 262H624L646 368H578Z" fill="#4a3020" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M676 318H700L710 368H666Z" fill="#4a3020" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M612 262L688 318" stroke="${O}" stroke-width="14" stroke-linecap="round"/><path d="M612 262L688 318" stroke="#5a3a22" stroke-width="10" stroke-linecap="round"/>`;
+  const midGears = gStand + citGear(612, 262, 60, 16, dbr, 48, 1) + citGear(688, 318, 34, 9, dcu, 48 * 9 / 16, -1);
+  const bridge = citBridge(730, 994, 250, '#7a4e2a', '#ffd27a', '#4a3020');
+  // Kessel links: Zuleitung kommt über den linken Bildrand, ist auf einem Pfosten abgestützt und endet im Kessel; Ventil mit Dampf oben, Feuerloch unten
+  const BX = 255;
+  const boiler = `<path d="M${BX - 34} 366V300A34 20 0 0 1 ${BX + 34} 300V366Z" fill="url(#ccBoil)" stroke="${O}" stroke-width="2.4"/>
+    <path d="M${BX - 34} 318H${BX + 34}M${BX - 34} 346H${BX + 34}" stroke="#3a2014" stroke-width="2" opacity=".8"/>
+    ${[318, 346].map(y => [-26, -10, 6, 22].map(dx => `<circle cx="${BX + dx}" cy="${y}" r="1.5" fill="#c08050" opacity=".6"/>`).join('')).join('')}
+    <rect x="${BX - 13}" y="338" width="26" height="22" rx="3" fill="#2a140c" stroke="${O}" stroke-width="2"/>
+    <rect x="${BX - 9}" y="342" width="18" height="15" rx="2" fill="#ff8a30"><animate attributeName="fill" values="#ff8a30;#ffb050;#e8702a;#ff8a30" dur="2.6s" repeatCount="indefinite"/></rect>
+    <path d="M${BX - 3} 342v15M${BX + 3} 342v15" stroke="#2a140c" stroke-width="2"/>
+    <circle cx="${BX + 18}" cy="306" r="6" fill="#ecd09a" stroke="${O}" stroke-width="1.6"/><path d="M${BX + 18} 306l-3 -3.5" stroke="#3a2418" stroke-width="1.4" stroke-linecap="round"><animateTransform attributeName="transform" type="rotate" values="0 ${BX + 18} 306;25 ${BX + 18} 306;8 ${BX + 18} 306;0 ${BX + 18} 306" dur="4s" repeatCount="indefinite"/></path>
+    <rect x="${BX - 5}" y="270" width="10" height="14" fill="#6a3e26" stroke="${O}" stroke-width="1.8"/><rect x="${BX - 9}" y="264" width="18" height="7" rx="2" fill="#5a3a24" stroke="${O}" stroke-width="1.8"/>`;
+  const pipes = citPipe(`M0 306H${BX - 34}`, 11, '#6a3e26', '#d88a5a', [[70, 306, 0], [BX - 40, 306, 0]])
+    + `<path d="M150 312V368" stroke="${O}" stroke-width="7"/><path d="M150 312V368" stroke="#4a3020" stroke-width="4"/><rect x="142" y="300" width="16" height="13" rx="2" fill="#4a3020" stroke="${O}" stroke-width="1.6"/>`
     + citPipe('M470 372V300H520V250', 11, '#6a5032', '#d8b070', [[470, 340, 1], [495, 300, 0], [520, 275, 1]])
-    + citPipe('M1280 304H1120V270', 12, '#6a3e26', '#d88a5a', [[1200, 304, 0], [1120, 285, 1]]);
-  const stacks = [[520, 246], [1120, 266], [250, 296]].map(([x, y]) => `<rect x="${x - 9}" y="${y - 10}" width="18" height="12" rx="2" fill="#5a3a24" stroke="${O}" stroke-width="2"/>`).join('');
-  const steam = citSteam(520, 236, 3, 1.1, 4.6) + citSteam(1120, 256, 3, 1, 5) + citSteam(250, 286, 3, .9, 4.2) + citSteam(900, 232, 2, .7, 5.4, '#d8c8c8');
-  // Vordergrund: dunkle Maschinenkante mit Kupfer-Lichtkanten
+    + citPipe('M1280 284H1120V262', 12, '#6a3e26', '#d88a5a', [[1240, 284, 0], [1120, 272, 1]])
+    + [1150, 1190].map(x => `<rect x="${x - 5}" y="272" width="10" height="24" rx="2" fill="#3a2418" stroke="${O}" stroke-width="1.6"/><circle cx="${x}" cy="276" r="1.4" fill="#c08050"/><circle cx="${x}" cy="292" r="1.4" fill="#c08050"/>`).join('');
+  const stacks = [[520, 246], [1120, 258]].map(([x, y]) => `<rect x="${x - 9}" y="${y - 10}" width="18" height="12" rx="2" fill="#5a3a24" stroke="${O}" stroke-width="2"/>`).join('');
+  const steam = citSteam(520, 236, 3, 1.1, 4.6) + citSteam(1120, 248, 3, 1, 5) + citSteam(BX, 262, 3, .9, 4.2);
+  // Vordergrund: dunkle Maschinenkante mit Kupfer-Lichtkanten (Kanten hinter den Zahnrädern)
   const nearD = `M0 470V372L40 372V352H96V380H150V360L190 340L230 360V384H330V372H372V392H900V376H960V350H1010L1040 330L1070 350V378H1150V356H1200V340H1250V366H1280V470Z`;
-  const nearDeco = citGear(1215, 336, 34, 10, ['#6a4a34', '#4a3022', '#2a1810'], 30, 1, {hole:near}) + citGear(48, 352, 26, 9, ['#6a4a34', '#4a3022', '#2a1810'], 26, -1, {hole:near})
-    + `<path d="M40 372V352H96V380M150 360L190 340L230 360M960 350H1010L1040 330L1070 350M1150 356H1200V340H1250" fill="none" stroke="#d0703e" stroke-opacity=".5" stroke-width="2"/>`
-    + citSteam(1040, 326, 2, .8, 5.2, '#cbb8b0', 1);
+  const ng = ['#6a4a34', '#4a3022', '#2a1810'];
+  const nearDeco = `<path d="M40 372V352H96V380M150 360L190 340L230 360M960 350H1010L1040 330L1070 350M1150 356H1200V340H1250" fill="none" stroke="#d0703e" stroke-opacity=".5" stroke-width="2"/>`
+    // Lüftungsgitter mit Glut im Maschinenblock (Quelle der aufsteigenden Glut)
+    + [[560, 384], [800, 384]].map(([x, y]) => `<rect x="${x}" y="${y}" width="46" height="8" rx="2" fill="#ff8a3a" opacity=".5"><animate attributeName="opacity" values=".5;.25;.45;.5" dur="${3 + x % 3}s" repeatCount="indefinite"/></rect><path d="M${x + 8} ${y}v8M${x + 17} ${y}v8M${x + 26} ${y}v8M${x + 35} ${y}v8" stroke="${near}" stroke-width="3"/>`).join('')
+    // Achslager-Böcke unter den Vordergrund-Zahnrädern
+    + `<path d="M36 372L42 352H54L60 372Z" fill="#2a1810"/><path d="M1203 366L1209 336H1221L1227 366Z" fill="#2a1810"/>`
+    + citGear(1215, 336, 34, 10, ng, 30, 1, {hole:near}) + citGear(48, 352, 26, 9, ng, 26, -1, {hole:near})
+    // Sperrklinke (schleift am rechten Rad, Funkenquelle), drehbar auf dem Block gelagert
+    + `<path d="M1268 362L1246 312" stroke="${O}" stroke-width="7" stroke-linecap="round"/><path d="M1268 362L1246 312" stroke="#5a3a26" stroke-width="4" stroke-linecap="round"/><circle cx="1268" cy="362" r="4.5" fill="#6a4a34" stroke="${O}" stroke-width="1.6"/>`
+    // Abluftstutzen auf der Spitze (Quelle des Dampfs)
+    + `<rect x="1034" y="316" width="12" height="16" fill="#2e1a14" stroke="${O}" stroke-width="1.6"/><rect x="1030" y="312" width="20" height="6" rx="1.5" fill="#3a2418" stroke="${O}" stroke-width="1.6"/>`
+    + citSteam(1040, 306, 2, .8, 5.2, '#cbb8b0', 1);
   // Partikel: fallende Funken (von zwei Schleifstellen), aufsteigende Glut, gelegentlicher Funkenregen
   const sparks = (x, y, n, seed, dur = 1.6, per = 7) => Array.from({length:n}, (_, i) => {
     const dx = ((i * 37 + seed * 11) % 60) - 30, b = (i * .13 + seed * .7) % per, len = 2.5 + (i % 3);
@@ -120,30 +156,38 @@ const CITADEL_BG = () => {
       <animateMotion path="M${x} ${y} q${dx} -${14 + i % 10} ${dx * 2} ${60 + (i * 13) % 50}" dur="${dur}s" begin="${b.toFixed(2)}s;sp${seed}x${i}.end+${(per - dur).toFixed(1)}s" id="sp${seed}x${i}" fill="freeze"/>
       <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.05;.7;1" dur="${dur}s" begin="${b.toFixed(2)}s;sp${seed}x${i}.end+${(per - dur).toFixed(1)}s"/></path>`;
   }).join('');
-  const embers = `<g fill="#ffb050">${Array.from({length:14}, (_, i) => `<circle cx="${60 + (i * 97) % 1180}" cy="470" r="${1.1 + (i % 3) * .5}" opacity="0"><animate attributeName="cy" values="470;${260 - (i % 4) * 30}" dur="${7 + (i % 5)}s" begin="${(i * .8).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="cx" values="${60 + (i * 97) % 1180};${60 + (i * 97) % 1180 + (i % 2 ? 30 : -30)}" dur="${7 + (i % 5)}s" begin="${(i * .8).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="${7 + (i % 5)}s" begin="${(i * .8).toFixed(1)}s" repeatCount="indefinite"/></circle>`).join('')}</g>`;
+  // Glut steigt nur aus Quellen auf: Feuerloch/Ventil des Kessels und die zwei Glutgitter im Vordergrund
+  const embSrc = [[255, 262], [583, 384], [823, 384]];
+  const embers = `<g fill="#ffb050">${Array.from({length:12}, (_, i) => { const [x, y] = embSrc[i % 3], d = 6 + (i % 5), dx = (i % 2 ? 1 : -1) * (14 + (i * 7) % 24);
+    return `<circle cx="${x}" cy="${y}" r="${1.1 + (i % 3) * .5}" opacity="0"><animate attributeName="cy" values="${y};${y - 150 - (i % 4) * 25}" dur="${d}s" begin="${(i * .9).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="cx" values="${x};${x + dx}" dur="${d}s" begin="${(i * .9).toFixed(1)}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.85;0" dur="${d}s" begin="${(i * .9).toFixed(1)}s" repeatCount="indefinite"/></circle>`; }).join('')}</g>`;
   return `
     <defs><linearGradient id="ccSky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#1c1530"/><stop offset=".38" stop-color="#3c2440"/><stop offset=".7" stop-color="#6e3a3c"/><stop offset="1" stop-color="#b06a3e"/></linearGradient>
       <radialGradient id="ccSun" cx="45%" cy="88%" r="60%"><stop offset="0" stop-color="#ffb060" stop-opacity=".55"/><stop offset=".45" stop-color="#e07a40" stop-opacity=".18"/><stop offset="1" stop-color="#e07a40" stop-opacity="0"/></radialGradient>
       <radialGradient id="ccFace" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fff2cc"/><stop offset=".7" stop-color="#ecd09a"/><stop offset="1" stop-color="#c8a068"/></radialGradient>
       <radialGradient id="ccGlow"><stop offset="0" stop-color="#ffd890" stop-opacity=".28"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/></radialGradient>
       <linearGradient id="ccHaze" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#b8805a" stop-opacity="0"/><stop offset="1" stop-color="#9a6a54" stop-opacity=".32"/></linearGradient>
+      <linearGradient id="ccGT" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2e1d3a"/><stop offset=".6" stop-color="#3a2540"/><stop offset="1" stop-color="#4a2c42"/></linearGradient>
+      <linearGradient id="ccBoil" x1="0" x2="1"><stop offset="0" stop-color="#4a2a18"/><stop offset=".35" stop-color="#7a4628"/><stop offset="1" stop-color="#3a2014"/></linearGradient>
+      <radialGradient id="ccFire"><stop offset="0" stop-color="#ffc070" stop-opacity=".55"/><stop offset=".5" stop-color="#ff9040" stop-opacity=".15"/><stop offset="1" stop-color="#ff9040" stop-opacity="0"/></radialGradient>
       <linearGradient id="ccSmog" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#2a1a24" stop-opacity="0"/><stop offset="1" stop-color="#1a0e14" stop-opacity=".55"/></linearGradient></defs>
     <rect width="1280" height="470" fill="url(#ccSky)"/><rect width="1280" height="470" fill="url(#ccSun)"/>
     <g fill="#ffe8c8">${Array.from({length:22}, (_, i) => `<circle cx="${(i * 233) % 1280}" cy="${(i * 53) % 150}" r="${i % 5 ? .8 : 1.3}" opacity=".45"><animate attributeName="opacity" values=".1;.6;.1" dur="${3 + (i % 4)}s" begin="${(i % 5) * .6}s" repeatCount="indefinite"/></circle>`).join('')}</g>
     ${cloudLayer(40, '#3e2638', .8, 210, .8, 3)}
     ${cloudLayer(110, '#2c1a2a', .55, 150, .9, 6)}
+    ${greatTower}
     ${clock}
     ${plx(() => `<g>${farGears}</g><g>${farTowers}</g><rect y="300" width="1280" height="40" fill="${far}"/>`, 300)}
     <rect y="180" width="1280" height="200" fill="url(#ccHaze)"/>
     ${cloudLayer(250, '#5a3a40', .22, 90, 1.2, 4)}
-    ${plx(() => `<g>${midCity}</g>${midGears}<g>${bridge}</g>${pipes}${stacks}<rect y="366" width="1280" height="110" fill="${mid}"/>`, 160)}
+    ${plx(() => `<g>${midCity}</g><g>${bridge}</g>${midGears}${pipes}${boiler}${stacks}<rect y="366" width="1280" height="110" fill="${mid}"/>`, 160)}
     <g>${steam}</g>
     <rect y="300" width="1280" height="170" fill="url(#ccSmog)"/>
     ${plx(() => `<path d="${nearD}" fill="${near}"/>${nearDeco}`, 80)}
-    <g>${sparks(688, 300, 9, 1, 1.5, 6)}${sparks(1236, 300, 8, 2, 1.4, 8.5)}</g>
+    <g>${sparks(662, 299, 9, 1, 1.5, 6)}${sparks(1246, 310, 8, 2, 1.4, 8.5)}</g>
     ${embers}
     <g fill="#d8c8c0">${Array.from({length:8}, (_, i) => `<circle cx="-30" cy="${300 + (i * 23) % 120}" r="${10 + (i % 3) * 6}" opacity=".06"><animate attributeName="cx" values="-30;1310" dur="${30 + i * 4}s" begin="-${i * 5}s" repeatCount="indefinite"/></circle>`).join('')}</g>
-    <rect width="1280" height="470" fill="#ffcf80" opacity="0" style="mix-blend-mode:screen"><animate attributeName="opacity" values="0;0;.1;.02;.07;0;0" keyTimes="0;0.6;0.6015;0.604;0.607;0.615;1" dur="70s" repeatCount="indefinite"/></rect>`;
+    <circle cx="255" cy="350" r="46" fill="url(#ccFire)" opacity=".7"><animate attributeName="opacity" values=".7;.45;.65;.7" dur="2.6s" repeatCount="indefinite"/></circle>
+    <circle cx="255" cy="350" r="170" fill="url(#ccFire)" opacity="0"><animate attributeName="opacity" values="0;0;.9;.25;.7;0;0" keyTimes="0;0.6;0.6015;0.604;0.607;0.615;1" dur="70s" repeatCount="indefinite"/></circle>`;
 };
 /* Boden: große, ruhige Metallplatten (320×124), feine Nähte, wenige gedeckte Nieten nur an den Plattenecken, kein Rost/Gitter.
    Leichte Tonwechsel von Platte zu Platte statt Muster; oben eine gedämpfte Messing-Kante. Lesbar unter Figuren und Schatten. */
