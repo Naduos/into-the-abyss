@@ -233,14 +233,14 @@ ${M} .mt-stamp b,${M} .mt-stamp i{display:block;white-space:nowrap}
 
 /* Wald: dunkles Kraeuterbuch-Pergament, Ranken, Herbarium-Etikett */
 ${M}.mt-forest{background:${noise(.85, .78, .5, .09)},radial-gradient(ellipse at 50% 42%,rgba(46,62,30,.97),rgba(16,24,12,.99) 75%),#121a0e}
-${M}.mt-forest .rs-panel h1{font-family:'Uncial Antiqua',Cinzel,serif;color:#c8f08a;text-shadow:0 2px 0 #0e1608,0 0 16px rgba(90,170,50,.45)}
+${M}.mt-forest .rs-panel h1{font-family:'IM Fell English SC',Cinzel,serif;letter-spacing:1px;color:#c8f08a;text-shadow:0 2px 0 #0e1608,0 0 16px rgba(90,170,50,.45)}
 ${M}.mt-forest .rs-panel p{color:#dcd8b8}
 ${M}.mt-forest .doors::before{content:"";position:absolute;left:2%;right:2%;top:50%;height:0;border-top:3px dotted rgba(150,200,90,.45);z-index:0}
 ${M}.mt-forest .door{border-radius:16px;border:2px solid #a89858;background:${noise(.9, .85, .6, .07)},linear-gradient(170deg,rgba(52,60,30,.97),rgba(26,32,16,.98));box-shadow:0 0 0 4px rgba(18,24,12,.92),0 0 0 5.5px rgba(200,184,110,.45),0 10px 26px rgba(0,0,0,.55)}
 ${M}.mt-forest .door::after{content:"";position:absolute;left:8px;right:8px;top:8px;bottom:8px;border:1px solid rgba(200,184,110,.22);border-radius:10px;pointer-events:none}
 ${M}.mt-forest .door:hover:not(:disabled){border-color:#c8f08a;box-shadow:0 0 0 4px rgba(18,24,12,.92),0 0 0 5.5px #c8f08a,0 0 26px rgba(160,230,100,.35)}
 ${M}.mt-forest .door.voted{box-shadow:0 0 0 4px rgba(18,24,12,.92),0 0 0 5.5px #ffcf6a,0 0 26px rgba(255,207,106,.4)}
-${M}.mt-forest .door b{font-family:'Uncial Antiqua',Cinzel,serif;color:#c8f08a;font-size:21px}
+${M}.mt-forest .door b{font-family:'IM Fell English SC',Cinzel,serif;color:#c8f08a;font-size:24px;letter-spacing:.5px}
 ${M}.mt-forest .door span{color:#e0dcc0}
 ${M}.mt-forest .door-info{border-top-color:rgba(200,184,110,.25)}
 ${M}.mt-forest .mt-stamp{flex-direction:column;align-items:flex-start;gap:3px;padding:7px 14px 8px;background:linear-gradient(#e8dcb4,#cfbf8e);border:1px solid #6a5a2a;box-shadow:0 0 0 3px rgba(20,26,12,.9),0 0 0 4px rgba(200,184,110,.5),0 4px 10px rgba(0,0,0,.5);transform:rotate(-1.2deg);border-radius:2px}
