@@ -26,3 +26,6 @@
 #dsPop .ds-panel h2{margin:0 0 8px;color:#5ad89a}
 #dsPop .ds-p1{margin:0 0 6px;font-size:17px;font-weight:700;color:#fff2d0}
 #dsPop .ds-p2{margin:0 0 14px;font-size:13px;color:#b8aec8}
+@keyframes dsNeed{0%,100%{border-color:#3d7a62;box-shadow:0 0 0 0 rgba(255,207,138,0)}50%{border-color:#ffcf8a;box-shadow:0 0 0 2px rgba(255,207,138,.55),0 0 14px rgba(255,207,138,.45)}}
+#heroSelect .ds-box.need{animation:dsNeed 1.8s ease-in-out infinite;border-color:#c9a560}
+@media (prefers-reduced-motion:reduce){#heroSelect .ds-box.need{animation:none;border-color:#ffcf8a;box-shadow:0 0 0 2px rgba(255,207,138,.5)}}
