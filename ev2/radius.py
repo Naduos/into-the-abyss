@@ -13,9 +13,9 @@ R("fx:t=>`Hits +${t-2} more enem${t>3?'ies':'y'} (heals: +${t-2} more hero${t>3?
   "fx:t=>`Hits +${t-2} more enem${t>3?'ies':'y'} (heals, Block, buffs: +${t-2} more hero${t>3?'es':''})`},")
 R("  if(s.heal && !s.dmg && s.extra > 0) L.push(`<b class=\"up\">Also heals ${s.extra} more hero${s.extra > 1 ? 'es' : ''}</b> (lowest HP).`);",
   """  if(s.heal && !s.dmg && s.extra > 0) L.push(`<b class="up">Also heals ${s.extra} more hero${s.extra > 1 ? 'es' : ''}</b> (lowest HP).`);
-  if(s.block && !s.heal && !s.dmg && s.extra > 0) L.push(`<b class="up">${s.extra} more hero${s.extra > 1 ? 'es' : ''} also gain${s.extra > 1 ? '' : 's'} the Block</b> (most threatened).`);
-  if(s.buff && !s.buffAll && !s.dmg && s.extra > 0 && !RADIUS_NO_BUFF.has(s.buff.key)) L.push(`<b class="up">${s.extra} more hero${s.extra > 1 ? 'es' : ''} also get${s.extra > 1 ? '' : 's'} this buff.</b>`);
-  else if(!s.block && !s.heal && !s.dmg && !s.buff && s.extra > 0 && !(s.ax && s.ax.efuse)) L.push(needsTarget(s) ? `<b class="up">Its debuffs also hit ${s.extra} nearby enem${s.extra > 1 ? 'ies' : 'y'}.</b>` : `<b class="up">${s.extra} more hero${s.extra > 1 ? 'es' : ''} also get${s.extra > 1 ? '' : 's'} its Block and buffs.</b>`);""")
+  if(s.block && !s.heal && !s.dmg && s.extra > 0 && !(s.ax && s.ax.piSpot)) L.push(`<b class="up">${s.extra} more hero${s.extra > 1 ? 'es' : ''} also gain${s.extra > 1 ? '' : 's'} the Block</b> (most threatened).`);
+  if(s.buff && !s.buffAll && !s.dmg && s.extra > 0 && !(s.ax && s.ax.piSpot) && !RADIUS_NO_BUFF.has(s.buff.key)) L.push(`<b class="up">${s.extra} more hero${s.extra > 1 ? 'es' : ''} also get${s.extra > 1 ? '' : 's'} this buff.</b>`);
+  else if(!s.block && !s.heal && !s.dmg && !s.buff && s.extra > 0 && !(s.ax && s.ax.piSpot) && !(s.ax && s.ax.efuse)) L.push(needsTarget(s) ? `<b class="up">Its debuffs also hit ${s.extra} nearby enem${s.extra > 1 ? 'ies' : 'y'}.</b>` : `<b class="up">${s.extra} more hero${s.extra > 1 ? 'es' : ''} also get${s.extra > 1 ? '' : 's'} its Block and buffs.</b>`);""")
 R("function buffApply(u, key, n){", """/* Radius: weitere Helden für Block/Buff – zuerst die mit dem meisten eingehenden Schaden, dann die mit den wenigsten HP */
 function radiusHeroes(main, n){
   const inc = u => { try { return typeof incomingFor === 'function' ? incomingFor(u) || 0 : 0; } catch(e){ return 0; } };
