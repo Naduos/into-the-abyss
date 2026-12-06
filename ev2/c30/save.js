@@ -41,7 +41,11 @@ function c3StoreSet(k, v){
   alog('storage full: could not write ' + k + ' (' + Math.round(v.length / 1024) + ' KB)'); return false;
 }
 /* Build-Nummer des Spielstands gegen die laufende Version prüfen (ohne Build-Angabe, z. B. Dev: kein Sperren) */
-function c3SaveCompat(sv){ const b = typeof aBuild === 'function' ? aBuild() : 0; return !(sv && sv.build && b && sv.build !== b); }
+/* 06.12.: gelöschte Druiden-Karten (druid_del.py). Ein Spielstand, der sie noch enthält, wird wie ein Spielstand einer älteren Version behandelt (kein Absturz, Hinweis statt Fortsetzen). */
+const C3_DROPPED = ['c3_antler', 'predvines', 'thornarmor', 'ravenousroots', 'feralascension', 'livingsanct'];
+try { C3_DROPPED.forEach(k => SEEN.delete(k)); } catch(e){}
+function c3SaveCompat(sv){ const b = typeof aBuild === 'function' ? aBuild() : 0; if(sv && !c3SaveNoDropped(sv)) return false; return !(sv && sv.build && b && sv.build !== b); }
+function c3SaveNoDropped(sv){ try { const j = JSON.stringify(sv); return !C3_DROPPED.some(k => j.indexOf('"' + k + '"') >= 0 || j.indexOf(k + '+') >= 0); } catch(e){ return true; } }
 function c3SaveNow(){
   try {
     clearTimeout(C3SV.timer); C3SV.timer = 0;

@@ -77,8 +77,6 @@ C3H.overflow = {post:async (h, c, s, d, K) => { const u = K.c3r && K.c3r.hero ? 
   u.c3ovl = {p:Math.max(o.p, s.ax.c3p), q:Math.max(o.q, s.ax.c3q)}; u.status.c3ovl = u.c3ovl.p; if(!PREVIEW) updateUnit(u); }};
 C3H.sunrise = {};
 c3Add({
-  c3_antler:{name:'Antler Charge', rarity:'uncommon', cost:2, type:'attack', dmg:9, ax:{c3:'antler'}, up:{dmg:3}, upText:'12 damage',
-    c3txt:() => [C3K(c3Spirit('deer'), 'In Deer Spirit: heal the hero with the lowest HP for half the damage dealt.')]},
   c3_grove:{name:'Sacred Grove', rarity:'rare', cost:2, type:'skill', ax:{c3:'grove', c3p:30}, up:{ax:{c3p:10}}, upText:'40%',
     c3txt:(s, x, b) => ['Transform your Spirit into <b>Deer Spirit</b>.', `Until your next turn, ALL heroes below 50% HP take ${C3V(x, b, 'c3p')}% less damage.`]},
   c3_omen:{name:'Feathered Omen', rarity:'uncommon', cost:1, type:'skill', draw:1, ax:{c3:'omen'}, up:{block:3}, upText:'Also gain 3 Block',
@@ -86,7 +84,6 @@ c3Add({
   c3_crows:{name:'Murder of Crows', rarity:'epic', cost:2, type:'skill', ax:{c3:'crows', c3n:4}, up:{ax:{c3n:1}}, upText:'5 damage',
     c3txt:(s, x, b) => ['Transform your Spirit into <b>Raven Spirit</b>.', `Deal ${C3V(x, b, 'c3n')} damage to a random enemy for each card in your hand.`]},
 }, 'mage', 'druid');
-C3H.antler = {post:async (h, c, s, d, K) => { if(!(h.m2 && h.m2.spirit === 'deer') || !K.dealt) return; const t = living().slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if(t) m2Heal(h, t, Math.floor(K.dealt / 2)); }};
 C3H.grove = {post:async (h, c, s, d, K) => { m2SetSpirit(h, 'deer'); S.c3grove = {pct:s.ax.c3p, r:S.round}; heroList().forEach(x => { x.status.c3grove = s.ax.c3p; if(!PREVIEW) updateUnit(x); }); }};
 C3H.omen = {pre0:(h, c, s) => { if(h.m2 && h.m2.spirit === 'raven'){ s.c3omenAll = s.draw; s.draw = 0; } },
   post:async (h, c, s) => { if(s.c3omenAll) living().forEach(u => drawCards(u, s.c3omenAll)); }};
