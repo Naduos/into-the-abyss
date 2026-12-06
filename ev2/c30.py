@@ -17,6 +17,7 @@ _files += ['cardplus.js']   # 05.12.: langer Kartentext: Mindestschrift, Ausblen
 _files += ['ferrycoin.js']   # 06.12.: Muenze des Faehrmanns (Nacht-Event) – Dreh-Animation + Klang beim Ausloesen
 _files += ['roomfade.js']   # 06.12.: Blende bei Event -> Lagerfeuer/Karawanen-Laden
 _files += ['uifix.js']   # 06.12.: UI-Pruefung (Fuse-Knopf Seltenheitswort lesbar, Gegnernamen auf heller Wueste lesbar)
+_files += ['aspect.js']   # 06.12.: schmale Seitenverhaeltnisse (4:3, 16:10 ...): Buehne waechst in die Hoehe statt schwarzer Balken
 _files += ['floatfx.js']   # 06.12.: Schwebetext nur fuer Schaden/Heilung/Fehlschlag/Einmal-Ereignisse, sonst Animation (Regel 11)
 _files += ['evfix.js']   # 06.12.: Event-Pruefung: Forge-Text, Optionskarten (Forge/Anomaly/Buddy/Gilde), Event-Fenster passt immer auf den Schirm
 _files += ['citadel.js', 'citadel_bg.js', 'citadel_camp.js']   # 06.12.: Clockwork Citadel Phase 1 (Rahmen, Hintergrund, Lagerfeuer); citadel_affix.js/citadel_elites.js folgen
