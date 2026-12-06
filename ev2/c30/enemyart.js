@@ -53,6 +53,12 @@ function eaState(u){
     case 'necromancer': return ['necromancer', {bones:Math.min(3, live().filter(o => o.key === 'bones').length)}];
     case 'phantom': return ['phantomduel', s.intangible ? {phase:1} : {}];
     case 'juggernaut': return ['juggernautBrass', pa.overheated ? {vent:1} : {p:Math.min(3, +pa.pressure || 0)}];
+    case 'b_marionettist': { const it = u.intent, st = {}, n = ev.snap ? Object.keys(ev.snap).length : 0; if(it && !u.intentDone){ if(it.elx === 'tangle') st.tangle = 1; if(it.elx === 'curtain') st.curtain = 1; } if(n) st.hurt = Math.min(2, n); return ['marionettist', st]; }
+    case 'b_ticktwin': case 'b_tocktwin': return [k === 'b_ticktwin' ? 'ticktwin' : 'tocktwin', s.offBeat ? {offbeat:1} : s.outOfSync ? {out:1} : {}];
+    case 'b_greatclock': { const h = ev.h | 0, it = u.intent; return ['greatclock', h <= 0 ? {toll:1} : it && it.elx === 'chime' && !u.intentDone ? {hours:h, chime:1} : {hours:h}]; }
+    case 'b_gearheart': return ['gearheart', u.phase >= 3 ? {phase:3} : u.phase === 2 ? {phase:2, dome:Math.max(0, Math.min(90, Math.round(s.dome || 0)))} : {phase:1}];
+    case 'b_armsaw': case 'b_armcannon': case 'b_armgrabber': case 'b_armrepair': return ['gearArm', Object.assign({kind:k.slice(5)}, ev.mk2 ? {mk2:1} : {}, (S.enemies.find(o => o.elk === 'gearheart') || {}).phase >= 2 ? {weld:1} : {}, u.hp < u.maxHp * .5 ? {dmg:1} : {})];
+    case 'b_gearcore': return ['reactorcore', {ice:Math.min(4, ev.cool | 0)}];
     case 'b_grimhorn': return ['grimhorn', ev.stp ? {stampede:1} : (u.intent && u.intent.elx === 'bellow' && !u.intentDone ? {bellow:1} : {})];   // Citadel Phase 1 (Berge-Elite)
     case 'b_grimrider': return ['grimrider', ev.mnt ? {mounted:1} : ev.dis ? {dismounted:1} : {}];
     case 'b_granitetitan': return ['granitetitan', {plates:Math.max(0, Math.min(4, ev.plates || 0))}];

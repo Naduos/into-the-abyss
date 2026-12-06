@@ -11,7 +11,7 @@
 const CIT_READY = false;   // <<< Phase 4: am Ende auf true setzen (Citadel kommt dann in den zufaelligen Biom-Pool)
 const CIT_CONTENT = {
   normals: [],                                          // Phase 2: 16 Keys aus BIOME_ENEMIES (Zwei Tank, zwei Berserker …, siehe Entwurf 3)
-  elites: ['juggernaut'],                               // Phase 3: ['juggernaut', 'marionettist', 'gearworktwins', 'greatclock']
+  elites: ['juggernaut', 'marionettist', 'gearworktwins', 'greatclock'],
   boss: 'gearheart',                                    // Phase 3: Schluessel in BIOME_BOSS_T
   minion: 'drone',                                      // Phase 2: Diener (MINIONS.drone)
   events: [],                                           // Phase 4: Event-IDs, die EVENT_TYPES/BIOME_EVENTS.citadel nutzen ('fortune', 'pawn', 'tram', 'replicator', 'buddy')
