@@ -635,7 +635,7 @@ function sgCurtGive(h){
     const c = h && h.hand ? h.hand[i] : null, isPr = !PREVIEW && c && c.key === 'sgprismatic';
     const r = await _pcPr.apply(this, arguments);
     try { if(isPr && !h.hand.includes(c)){ const L = living().filter(x => !(S.sgSpot || []).includes(x.id));
-      if(L.length){ const pick = L[Math.floor(rng() * L.length)]; sgSpotSet(pick, h); if((S.sgSpot || []).length < 2 && L.length > 1){ const L2 = L.filter(x => x !== pick); sgSpotSet(L2[Math.floor(rng() * L2.length)], h); } } } } catch(x){ console.error('prism', x); }
+      if(L.length){ const pick = L[Math.floor(rng() * L.length)]; sgSpotSet(pick, h); let L2 = L.filter(x => x !== pick); const mx = 1 + (typeof c3Cps === 'function' ? c3Cps(h, 'sgPrism') : 1); while((S.sgSpot || []).length < mx && L2.length){ const p2 = L2[Math.floor(rng() * L2.length)]; sgSpotSet(p2, h); L2 = L2.filter(x => x !== p2); } } } } catch(x){ console.error('prism', x); }
     return r; }; }
 /* Nutzer 05.12.: Blinding Lights endet mit dem Kampf (S.round beginnt im naechsten Kampf wieder bei 1) */
 { const _sfBl = startFight; startFight = function(){ delete S.sgBlind; return _sfBl.apply(this, arguments); }; }
