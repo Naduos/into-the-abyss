@@ -225,7 +225,7 @@ GLOSS_STATUS.push(
   ['sgRiotIcon', 'Tumult', '5 Cheer and 5 Boo (Diss Rapper): all Cheer and Boo are used up. Each one lets a random other ally hit a random enemy for 4 damage (with that ally\'s buffs).'],
   ['sgCurtainIcon', 'Curtain Call', 'Diss Rapper card: after each Ovation, Shutdown or Tumult, an Encore! card is added to your hand at the start of your next turn (once per Curtain Call played). Whatever triggers by playing Encore! itself does not count.'],
   ['sgEncoreIcon', 'Encore', 'Encore X (Pop Idol): after playing the card you may pay X Cheer to play it again right away for free. As often as your Cheer allows.'],
-  ['sgSpotIcon', 'Spotlight', 'Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP. Every Spotlight hero gets her Star Power damage bonus; whenever an enemy hits one, she gains 1 Cheer.'],
+  ['sgSpotIcon', 'Spotlight', 'Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP. Every Spotlight hero gets her Star Power damage bonus; whenever an enemy hits one, she gains 1 Cheer. A timed Spotlight shows the rounds left (they add up) and ends at the start of a round; it also counts, and never takes the place of the main Spotlight. The Pop Idol cannot have a timed Spotlight.'],
   ['sgStunIcon', 'Stun', 'The enemy loses its next turn (like Corrupted Mind; CC immunity applies).'],
 );
 Object.assign(KW_TERMS, {'Cheer':['Cheer'], 'Boo':['Boo'], 'Melody':[], 'Choose':['Hype', 'Diss'], 'Reposition':['Reposition'], 'Encore':['Encore'], 'Spotlight':['Spotlight'], 'Stun':['Stun'],

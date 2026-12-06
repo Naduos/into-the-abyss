@@ -28,6 +28,7 @@ _files += [f for f in ['citadel_evart.js', 'citadel_fortune_art.js', 'citadel_ev
 _files += ['drunken.js']   # 06.12.: Drunk Master – 14 DoT-Utility-Karten (Dodge, temporaere max HP, Sage's Fumes), Startdeck, Poison-/Burn-Gem-Gewicht; Quelle tools/drunken_wip/
 _files += ['sf_gold_art.js', 'sf_gold.js']   # 07.12.: Street Fighter at Night, Gold-Spielweise (14 Karten, Protection Money, Bribed)
 _files += ['aimfx.js']   # 06.12.: Ziel-Hervorhebung beim Zielen (alle Gegner/Helden, lokal); Grimhorn-Sonderlogik ersetzt
+_files += ['popidol_sup_art.js', 'popidol_sup.js']   # 07.12.: Pop Idol Support-Karten + Timed Spotlight (sgSpotT)
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)

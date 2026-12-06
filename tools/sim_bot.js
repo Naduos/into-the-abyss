@@ -43,6 +43,9 @@ function botStep(specIdx){
           else if(x.sgHeal || x.sgSonata || x.sgCleanse) target = low.id;
           else if(heroTargetable(d)) target = (x.sgSpotMove ? strong : x.sgDuett || x.sgRising ? strong : x.sgPower || x.sgPowerOther || x.sgCresc || x.sgEnergy || x.sgChange || x.sgDrawNext ? strong : low).id;
           if(x.sgMeet && sgS(h).cheer < 5) continue;
+          if(x.c3 === 'pigs' || x.c3 === 'pism' || x.c3 === 'pipm'){ const o = L.filter(u => u.spec !== 'popidol').sort((a, b) => b.maxHp - a.maxHp)[0]; if(!o) continue; target = o.id; }   // Pop Idol Support: Guest Spot / Star Maker nie auf die Idol
+          if(x.c3 === 'pibr'){ const o = L.filter(u => (u.status.sgSpotT || 0) > 0).sort((a, b) => b.status.sgSpotT - a.status.sgSpotT)[0]; if(!o) continue; target = o.id; }
+          if(x.c3 === 'piss'){ if(!L.some(u => (u.status.sgSpotT || 0) > 0)) continue; target = L.slice().sort((a, b) => b.maxHp - a.maxHp)[0].id; }
           if((x.sgMicDrop && sgS(h).boo < 4) || (x.sgCrowdSurf && sgS(h).cheer < 3) || (x.sgGrand && sgS(h).cheer < 10)) continue;
         }
         let recip = null;                                                               // Allgemein: Heil-/Block-/Buff-Karten mit Heldenziel gehen an den Bedürftigsten (ohne Ziel trifft die Karte nur den Spieler selbst)

@@ -289,7 +289,7 @@ function c3StatusSync(u){
     const mel = (S.party ? living() : []).filter(m => m.spec === 'melody' && !m.dead);
     set('sgDuettOn', mel.some(m => m.sgDuett === u.id) ? 1 : 0); set('sgRisingOn', mel.some(m => m.sgRising === u.id) ? 1 : 0);
     set('sgRequiemOn', !u.dead && S.sgRequiem && S.sgRequiem.round === S.round ? S.sgRequiem.n : 0);
-    set('sgBlindOn', !u.dead && S.sgBlind && S.sgBlind.round === S.round && (S.sgSpot || []).includes(u.id) ? S.sgBlind.n : 0);
+    set('sgBlindOn', !u.dead && S.sgBlind && S.sgBlind.round === S.round && sgInSpot(u) ? S.sgBlind.n : 0);
   }
 }
 { const _uu2 = updateUnit; updateUnit = function(u){ try { if(!PREVIEW) c3StatusSync(u); } catch(e){} return _uu2.apply(this, arguments); }; }

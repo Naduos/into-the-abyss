@@ -269,7 +269,7 @@ function pm4StarFx(h){ if(pm4Off() || !pm4On(h)) return;
     AX.sparks(h, [PM4.YE, '#fff', PM4.PK], 8, {dist:40, sz:3.5, shape:'glint', dur:620}); });
   for(let i = 0; i < 5; i++) a3Later(h, 260 + i * 110, () => { const x = [-30, 26, -18, 34, -38][i], c = i % 2 ? PM4.TQ : PM4.PK;
     AX.icon(h, pm4Heart(c, 14 + (i % 3) * 3), [{transform:`translate(${x}px,20px) scale(.3)`, opacity:0}, {transform:`translate(${x * 1.1}px,-6px) scale(1)`, opacity:1, offset:.35}, {transform:`translate(${x * 1.25}px,-34px) scale(.85)`, opacity:0}], 900, {z:27}); });
-  (S.sgSpot || []).map(id => S.heroes[id]).filter(u => u && !u.dead && u !== h && u.el).forEach(u => a3Later(h, D * .5, () => {
+  sgSpotAll().filter(u => u !== h && u.el).forEach(u => a3Later(h, D * .5, () => {
     AX.proj(h, u, pm4StarSvg(PM4.YE, 20), {dur:420, arc:40, c:PM4.YE}); setTimeout(() => { if(u.el){ AX.sparks(u, [PM4.YE, '#fff'], 6, {dist:30, sz:3, shape:'glint', dur:520}); AX.flash(u, PM4.YE, {b:1.4, r:12, dur:500}); } }, 420); }));
 }
 

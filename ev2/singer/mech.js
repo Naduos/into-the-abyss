@@ -100,7 +100,7 @@ function sgStrike(a, e, amount, o = {}){
   return dealt;
 }
 /* ---------- Diss Rapper ---------- */
-const SG_NOT_BUFF = new Set(['krnext', 'krnextpct', 'krnextls', 'krturn', 'krkillgold', 'sgSpotlight', 'sgMelancholy', 'sgDrive', 'sgLament', 'taunted', 'depth', 'momentum', 'fury', 'combo', 'reach', 'payback']);
+const SG_NOT_BUFF = new Set(['krnext', 'krnextpct', 'krnextls', 'krturn', 'krkillgold', 'sgSpotlight', 'sgSpotT', 'sgStarMade', 'sgMelancholy', 'sgDrive', 'sgLament', 'taunted', 'depth', 'momentum', 'fury', 'combo', 'reach', 'payback']);
 const sgHeroBuffKeys = u => Object.keys(u.status || {}).filter(k => (u.status[k] || 0) > 0 && STATUS[k] && !SG_NOT_BUFF.has(k) && !HERO_DEBUFF_KEYS.includes(k) && !DEBUFF_SET.has(k));
 const sgEnemyDebuffKeys = u => Object.keys(u.status || {}).filter(k => (u.status[k] || 0) > 0 && (ENEMY_DEBUFFS.includes(k) || DEBUFF_SET.has(k) || k === 'taunted' || k === 'bleed' || k === 'shaken' || k === 'fear'));
 function sgSnap(){ const m = new Map(); for(const u of [...heroList(), ...(S.enemies || [])]) if(!u.dead) m.set(u, {...u.status}); return m; }
@@ -216,13 +216,17 @@ function sgIdolCheer(h, n, quiet){
   if(!PREVIEW) updateUnit(h);
   return d;
 }
+/* Timed Spotlight (sgSpotT, Zahl = Restrunden) und Star Maker (sgStarMade) zaehlen ueberall als Spotlight */
+const sgSpotTL = u => !!(u && u.status && !u.dead && ((u.status.sgSpotT || 0) > 0 || (u.status.sgStarMade || 0) > 0));
+const sgInSpot = u => !!(u && u.hero && !u.dead && ((S.sgSpot || []).includes(u.id) || sgSpotTL(u)));
+const sgSpotAll = () => living().filter(sgInSpot);
 function sgStarPer(h){ return h.status && h.status.sgStagePres ? 2 : 3; }
 function sgStarBonus(h){                                                 // Star Power: eigener Bonus bzw. Spotlight-Bonus
   if(!h || !h.hero) return 0;
   if(h.spec === 'popidol') return Math.floor(sgS(h).cheer / sgStarPer(h));
-  if(!(S.sgSpot || []).includes(h.id)) return 0;
+  if(!sgInSpot(h)) return 0;
   let best = 0; for(const i of living()) if(i.spec === 'popidol') best = Math.max(best, Math.floor(sgS(i).cheer / sgStarPer(i)));
-  return best;
+  return best * (h.status && h.status.sgStarMade ? 2 : 1);                // Star Maker: Bonus verdoppelt
 }
 function sgSpotSet(hero, by){
   if(!hero || hero.dead) return;
@@ -233,7 +237,7 @@ function sgSpotSet(hero, by){
   for(const x of heroList()){ if(L.includes(x.id)) x.status.sgSpotlight = 1; else delete x.status.sgSpotlight; if(!PREVIEW) updateUnit(x); }
   sgSnd('sgspot'); sgFx(() => sgSpotFx(hero));
 }
-function sgSpotSync(){ if(PREVIEW) return; for(const x of heroList()){ const on = (S.sgSpot || []).includes(x.id) && !x.dead; if(x.el) x.el.classList.toggle('sg-spot', on); } }
+function sgSpotSync(){ if(PREVIEW) return; for(const x of heroList()){ const on = sgInSpot(x); if(x.el) x.el.classList.toggle('sg-spot', on); } }
 function sgEncCost(h, c){
   const s = stats(c), n = (s.ax && s.ax.sgEncore) || 0; if(!n) return 0;
   return Math.max(1, n - (h.status.sgSuperstar ? 1 : 0));               // mindestens 1 (Viral Hit macht sie gratis)
@@ -250,7 +254,7 @@ krFightStart = function(h){
 };
 const _sgKFE = krFightEnd;
 krFightEnd = function(h){ _sgKFE(h); if(!sgOn(h)) return; delete h.sgEnc; delete h.sgCurt; delete h.sgCurtPend;
-  for(const k of ['sgMelancholy', 'sgDrive', 'sgLament', 'sgSpotlight', 'sgOvation']) delete h.status[k];
+  for(const k of ['sgMelancholy', 'sgDrive', 'sgLament', 'sgSpotlight', 'sgOvation', 'sgSpotT', 'sgStarMade']) delete h.status[k];
   h.hand = (h.hand || []).filter(c => c.key !== 'sgchangemel'); h.draw = (h.draw || []).filter(c => c.key !== 'sgchangemel'); h.discard = (h.discard || []).filter(c => c.key !== 'sgchangemel'); h.vanished = (h.vanished || []).filter(c => c.key !== 'sgchangemel');
   for(const x of heroList()) delete x.status.sgSpotlight; S.sgSpot = []; };
 const _sgKTS = krTurnStart;
@@ -428,8 +432,8 @@ krPost = async function(h, c, s, d, K){
     if(x.sgSpotTake) sgSpotSet(h, h);
     if(x.sgGuardSelf) applyStatus(h, 'guard', x.sgGuardSelf);
     if(x.sgViral){ h.sgViral = (h.sgViral || 0) + 1; if(!PREVIEW) updateUnit(h); }
-    if(x.sgBackup) (S.sgSpot || []).forEach(id => { const u = S.heroes[id]; if(u && !u.dead) gainBlock(u, x.sgBackup, true); });
-    if(x.sgCollab) (S.sgSpot || []).forEach(id => { const u = S.heroes[id]; if(u && !u.dead){ if(u.spec !== 'melody'){ u.energy = Math.min(MAX_SAVED_ENERGY, u.energy + x.sgCollab); sgFloat(u, `+${x.sgCollab} Energy`, 'blk'); } applyStatus(u, 'sgDrawNext', 2); } });
+    if(x.sgBackup) sgSpotAll().forEach(u => gainBlock(u, x.sgBackup, true));
+    if(x.sgCollab) sgSpotAll().forEach(u => { if(u && !u.dead){ if(u.spec !== 'melody'){ u.energy = Math.min(MAX_SAVED_ENERGY, u.energy + x.sgCollab); sgFloat(u, `+${x.sgCollab} Energy`, 'blk'); } applyStatus(u, 'sgDrawNext', 2); } });
     if(x.sgSRO){ const n = alive().filter(e => e.intent && e.intent.dmg > 0).length; if(n) sgIdolCheer(h, n); }
     if(x.sgMeet){ if(sgS(h).cheer >= 5){ sgIdolCheer(h, -5); living().forEach(u => m2Heal(h, u, x.sgMeet)); sgFx(() => sgCrowdFx(h)); } }
     if(x.sgGrand && eT){ const g = sgS(h), n = g.cheer; g.cheer = 0; if(!PREVIEW) updateUnit(h); sgSnd('sgfinale'); sgFx(() => sgFinaleFx(h, eT)); await sleep(PREVIEW ? 0 : 420); if(n) sgStrike(h, eT, n * x.sgGrand, {buffs:true}); else sgFloat(h, 'No Cheer', 'status-f'); }
@@ -506,10 +510,10 @@ async function sgOneMoreTime(h, self){
 /* ---------- Treffer auf Helden (Pop Idol, Spotlight, Blinding Lights) ---------- */
 const _sgDD = dealDamage;
 dealDamage = function(t, amount){
-  const atk = S.actor, enemyHit = t && t.hero && atk && !atk.hero && !S.dotTick;
+  const atk = S.actor, enemyHit = t && t.hero && atk && !atk.hero && !S.dotTick && !S.piSub;   // piSub: Anteil aus Shared Spotlight loest Cheer/Blinding nicht noch einmal aus
   const dmg = _sgDD(t, amount);
   if(!enemyHit || t.dead) return dmg;
-  const spot = (S.sgSpot || []).includes(t.id);
+  const spot = sgInSpot(t);
   if(t.spec === 'popidol'){
     if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);
     else if(dmg > 0 && !spot) sgIdolCheer(t, -4);   // Nutzer 05.12.: -4 pro unblockten Treffer (auch je Treffer eines Mehrfachangriffs)

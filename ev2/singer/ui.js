@@ -179,7 +179,7 @@ updateUnit = function(u){
     if(box){ const mel = u.spec === 'melody'; box.classList.toggle('sg-cheer', mel);
       if(mel){ const t = document.createElement('i'); t.innerHTML = `<i ${sgTipAttr('Melody\'s Cheer', ['Her cards cost Cheer instead of Energy.', '+1 whenever an ally plays a card that costs Energy.', sgMelStart(u) ? `+${sgMelStart(u)} at the start of each round (small group).` : '', 'Lost at the end of the round.'], 'Melody', `<span>Cheer <em>${u.energy}</em>/10</span>`)}></i>`; box.dataset.tip = t.firstChild.dataset.tip; box.dataset.tiph = t.firstChild.dataset.tiph; }
       else if(box.dataset.tiph){ delete box.dataset.tiph; } }
-    u.el.classList.toggle('sg-spot', (S.sgSpot || []).includes(u.id) && !u.dead && inCombat());
+    u.el.classList.toggle('sg-spot', sgInSpot(u) && inCombat());
   } catch(e){}
   return r;
 };
