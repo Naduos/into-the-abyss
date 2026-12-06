@@ -122,7 +122,7 @@ function rsShow(won, instant){
   const nb = Math.floor(S.room / BIOME_ROOMS);
   const sub = won ? (nb >= RUN_BIOMES ? 'All bosses have fallen. The dungeon is cleared!' : `The heroes leave the abyss after ${nb} biome${nb === 1 ? '' : 's'}.`) : `All heroes have fallen in room ${S.room} of ${ROOMS_PER_RUN}.`;
   const kills = rs.kN + rs.kE + rs.kB;
-  const tiles = [['Run time', rsFmtTime(rs.ms), ''], ['Rooms', `<span data-n="${S.room}">${S.room}</span><small>/${ROOMS_PER_RUN}</small>`, `${rs.fights} fights`], ['Rounds', `<span data-n="${D.rounds || 0}">${rsNum(D.rounds)}</span>`, ''],
+  const tiles = [['Run time', rsFmtTime(rs.ms), ''], ['Rooms', `<span data-n="${S.room}">${S.room}</span><small>/${ROOMS_PER_RUN}</small>`, `${rs.fights} fight${rs.fights === 1 ? "" : "s"}`], ['Rounds', `<span data-n="${D.rounds || 0}">${rsNum(D.rounds)}</span>`, ''],
     ['Enemies slain', `<span data-n="${kills}">${rsNum(kills)}</span>`, `${rs.kN} normal, ${rs.kE} elite, ${rs.kB} boss`], ['Events', rs.events, ''], ['Shops', rs.shops, ''], ['Campfires', rs.camps, ''],
     ['Biomes', rs.biomes.length || 1, `<span class="rs-dots">${(rs.biomes.length ? rs.biomes : [S.biome]).map(k => `<i title="${(BIOMES[k] && BIOMES[k].name || k).replace(/"/g, '')}" style="background:${BIOMES[k] && BIOMES[k].color || '#999'};box-shadow:0 0 6px ${BIOMES[k] && BIOMES[k].glow || '#999'}"></i>`).join('')}</span>`]];
   const best = {}; for(const [k, , , crown] of RS_ROWS){ if(!crown || n < 2) continue; const m = Math.max(...D.heroes.map(x => x.v[k])); if(m > 0) best[k] = m; }

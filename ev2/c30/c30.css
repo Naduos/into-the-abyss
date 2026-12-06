@@ -482,3 +482,10 @@
 #tip,.gt-fx,.gxt-fx,.pz-fx,.gxbl-gem span,.gxfx-lbl{white-space:pre-line}
 .gxar-lbl span{white-space:pre}
 .pz-tip .pz-deck{margin-top:5px;padding-top:4px;border-top:1px solid rgba(244,240,255,.18);color:#e9dcff;font-size:12px}
+
+/* 06.12.: Oberflaechen-Pruefung: Shop-Karten ohne Ueberdeckung (Kostenkugel/Rarity-Raute), Gem-Kachel-Zusatz, Sieg-Kopf */
+.shop-item .card .cname{padding:0 10px 0 29px}
+.shop-item .card .gem{bottom:-17px}
+.shop-item{gap:24px}
+.gemtile .gt-only{display:block;margin-top:4px;font-style:italic}
+.herohead{margin-bottom:8px}

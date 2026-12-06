@@ -15,6 +15,7 @@ _files += ['notoken.js']   # 06.12.: Token-Karten (Spark Arrow) nie in Belohnung
 _files += ['cardplus.js']   # 05.12.: langer Kartentext: Mindestschrift, Ausblendverlauf, "+" und Voll-Tooltip beim Hover
 _files += ['ferrycoin.js']   # 06.12.: Muenze des Faehrmanns (Nacht-Event) – Dreh-Animation + Klang beim Ausloesen
 _files += ['roomfade.js']   # 06.12.: Blende bei Event -> Lagerfeuer/Karawanen-Laden
+_files += ['floatfx.js']   # 06.12.: Schwebetext nur fuer Schaden/Heilung/Fehlschlag/Einmal-Ereignisse, sonst Animation (Regel 11)
 _files += ['evfix.js']   # 06.12.: Event-Pruefung: Forge-Text, Optionskarten (Forge/Anomaly/Buddy/Gilde), Event-Fenster passt immer auf den Schirm
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
@@ -894,3 +895,13 @@ R("""const pool = Object.keys(CARDS).filter(k => !CARDS[k].custom && (!sub ||"""
 # 06.12.: Runen-Fusion – Aktion 'runefuse' im Reduzierer (Logik in c30/runefuse.js, rfuseApply)
 R("""    case 'fuse': {                                     // 3 Edelsteine""", """    case 'runefuse': return rfuseApply(h, a);
     case 'fuse': {                                     // 3 Edelsteine""")
+
+# 06.12.: Oberflaechen-Pruefung (Bereich 6): Texte, Plural, Mittelpunkt
+R("""Servants with 20+ attack attack twice at the end of his turn.""", """From 20 attack, Servants attack twice at the end of your turn.""")
+R("""Servants with 20+ attack attack twice at the end of your turn.""", """From 20 attack, Servants attack twice at the end of your turn.""")
+R("""<h3>Choose one <span>· each hero for themselves</span></h3>""", """<h3>Choose one <span>(each hero for themselves)</span></h3>""")
+R("""The heroes recover fully. ${ROOMS_PER_RUN - S.room} rooms to go.""", """The heroes recover fully. ${ROOMS_PER_RUN - S.room} room${ROOMS_PER_RUN - S.room === 1 ? '' : 's'} to go.""")
+R("""ignored for ${S.hydrated} fights`""", """ignored for ${S.hydrated} fight${S.hydrated === 1 ? '' : 's'}`""")
+R("""`${h.name}: ${h.deck.length} cards`""", """`${h.name}: ${h.deck.length} card${h.deck.length === 1 ? '' : 's'}`""")
+R("""`Run – ${S.fight || 0} fights`""", """`Run – ${S.fight || 0} fight${(S.fight || 0) === 1 ? '' : 's'}`""")
+R("""<div class="gt-only">${t.skillDebuff ? 'Attacks and Skills that hit enemies' : 'Attacks only'}""", """<div class="gt-only">${t.skillDebuff ? 'Works on Attacks and Skills that hit enemies' : 'Works on Attacks only'}""")
