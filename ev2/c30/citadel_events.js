@@ -96,7 +96,7 @@ const plaque = () => `<div class="fs-plq"><i style="left:5px;top:5px"></i><i sty
 EV2.fortune = {name:'The Fortune Engine', biome:'citadel', ac:'#f0c070', mode:'fortune', verb:'plays',
   story:['In a dusty arcade stands a brass slot machine as tall as a door. A painted fortune teller smiles from its top, her smile cracked, and three reels wait behind a glass window in its chest. The lever is as long as your arm.',
     'A plate below the coin slot reads: "Every fortune is fair. Not every fortune is kind." Orange rust creeps across the casing, and something inside it rattles like a loose bolt.'],
-  rules:'Every hero plays for themselves. The first pull costs 15 gold, each further pull costs 10 gold more. Every pull makes the machine rustier. Three Rust on the reels and it explodes.'};
+  get rules(){ const p1 = FS.price(1), st = FS.price(2) - p1; return `Every hero plays for themselves. The first pull costs ${p1} gold, each further pull costs ${st} gold more. Every pull makes the machine rustier. Three Rust on the reels and it explodes.`; }};
 EV3_INIT.fortune = ev => { ev.fs = {}; };
 const fsSelHero = ev => { const W = evMyHeroes().filter(h => !h.dead && !fsState(ev, h).done);
   if(!W.find(h => h.id === ev2Sel.id)){ const mineAny = evMyHeroes().find(h => !h.dead); ev2Sel.id = W.length ? W[0].id : (mineAny ? mineAny.id : null); }
