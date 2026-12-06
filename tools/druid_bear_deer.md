@@ -107,3 +107,23 @@ Varianten (aus der Vorschau gemessen, Foil = ×1,5 aufgerundet bzw. mind. +1):
 3. Great Bear's Roar: Taunt beim Druiden gewollt (macht den Mage in Bärenform zum Tank)?
 4. Thorn-Whip-Bild: soll das alte Dornenbild für eine spätere Dornen-Karte aufgehoben werden?
 5. Namensnähe: Gegner-Angriff „Maul“ existiert, „Grizzly Maul“ ist trotzdem eindeutig. Okay?
+
+## Ersatz für Grizzly Maul (Nutzerwunsch 06.12.: defensive Team-Schildkarte statt Angriff)
+Alle: **Subklasse Druid (Mage)**, **Rare**, Typ Block (blau), Zielt auf alle Helden. Nicht eingebaut. Vorschau (echter `makeCard`): `/tmp/grizzrep/options.png` (normal / Bear Spirit / Upgrade), `/tmp/grizzrep/foil.png`, `/tmp/grizzrep/arts.png`; Defs + Bilder: `/tmp/grizzrep/py/render.py`, `/tmp/grizzrep/py/arts_g.py`, Texte: `/tmp/grizzrep/texts.json`.
+
+| Variante | Key | Kosten | Normal | Bear Spirit | Upgrade | Foil / Foil+Up |
+|---|---|---|---|---|---|---|
+| A Mother Bear's Shelter | `c3_grz_shelter` | 2 | ALL heroes gain 7 Block. | Front hero +8 Block | 9 / +10 | 11/+12, 14/+15 |
+| B Thornfur Mantle | `c3_grz_thornfur` | 2 | ALL heroes gain 6 Block. | ALL heroes gain 2 Thorns | 8 / 3 | 9/3, 12/5 |
+| C Ironfur Huddle | `c3_grz_huddle` | 1 | ALL heroes gain 4 Block. | ALL heroes gain 2 Guard | 5 / 3 | 6/3, 8/5 |
+
+Balance-Bezug: Spirit Bulwark (Rare 2E) 6 an alle; Ancient Forest (Rare 3E) 12 an alle + Bear 5 an alle; Colossus (Epic 2E) 10 an alle + Form; Primordial Guardian (Ultimate) 25 an alle + 25 % DR 2 Züge.
+- **A** (Empfehlung): 7 an alle knapp über Spirit Bulwark, Bear-Bonus nur auf einen Helden (Front-Tank) – passt zu Roar (Taunt) ohne zweite Tank-Karte zu sein. Edelsteine: Block (`blockAll`, `bearFront` in `GEM_FLEX.blk`).
+- **B**: etwas weniger Block, dafür Thorns an alle (hält bis zum nächsten eigenen Zug). Stark gegen Mehrfachtreffer/Schwärme. Edelsteine: Block.
+- **C**: 1E, 16 Block gesamt bei 4 Helden ist für Rare günstig; Guard 2 = 20 % auf die nächsten 2 Treffer je Held. **Auffällig:** klar schwächer als Primordial, aber 1E + Guard an alle ist effizient; Foil+Up Guard 5 = 50 % (unter `GUARD_MAX` 60 %). Notbremse: Guard 1 / Upgrade 2.
+
+Notiz für den Umsetzer (nach Wahl des Nutzers):
+- Alten `c3_grizzmaul` samt Stats-Hook (`bearMaul`) streichen; Key der gewählten Variante neu, Bild aus `arts_g.py`.
+- Neue ax-Felder in `FOIL_FIELDS.ax` (`bearFront` / `bearThAll` / `bearGdAll`). Wirkung nur bei `M.spirit === 'bear'`: A `gainBlock(frontHero(), x.bearFront)`, B `applyStatus(u, 'thorns', n)` für `living()`, C `applyStatus(u, 'guard', n)` für `living()`.
+- A: prüfen, ob `Front` als Hover-Begriff in `KW_TERMS` erkannt wird (sonst eintragen). B/C: `c3kw` Thorns/Guard.
+- Sim-Bot: Bear-Bedingung bewerten.
