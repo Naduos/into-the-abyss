@@ -1,0 +1,348 @@
+{
+ "thornwood": {
+  "biome": "forest",
+  "spawn": "(BE.thornwood.parts||[BE.thornwood]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 14,
+     "elx": "smash",
+     "name": "Root Smash"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 5,
+     "name": "Thorn Barrage"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "block": 18,
+     "elx": "bark",
+     "name": "Barkskin"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 17,
+     "elx": "smash",
+     "name": "Root Smash"
+    },
+    "wait": 600,
+    "after": 500
+   }
+  ]
+ },
+ "bloodbloom": {
+  "biome": "forest",
+  "spawn": "(BE.bloodbloom.parts||[BE.bloodbloom]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "block": 8,
+     "elx": "root",
+     "name": "Bloodroot"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "normal",
+     "dmg": 14,
+     "elx": "harvest",
+     "name": "Blood Harvest"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "summon": "sprout",
+     "block": 8,
+     "name": "Royal Seedling"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 7,
+     "poison": 2,
+     "name": "Pollen Burst"
+    },
+    "wait": 600,
+    "after": 500
+   }
+  ]
+ },
+ "briarblades": {
+  "biome": "forest",
+  "spawn": "(BE.briarblades.parts||[BE.briarblades]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 10,
+     "name": "Thorn Lunge"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "e": 1,
+    "it": {
+     "atk": "aoe",
+     "dmg": 5,
+     "name": "Whirling Thorns"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 13,
+     "name": "Cross Cut"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "e": 1,
+    "it": {
+     "atk": "back",
+     "dmg": 11,
+     "name": "Backstab"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "e": 1,
+    "it": {
+     "atk": "normal",
+     "dmg": 7,
+     "poison": 2,
+     "name": "Venom Thorn"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "block": 10,
+     "strength": 1,
+     "name": "Vine Parry"
+    },
+    "wait": 600,
+    "after": 500
+   }
+  ]
+ },
+ "bramblegolem": {
+  "biome": "forest",
+  "spawn": "(BE.bramblegolem.parts||[BE.bramblegolem]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "front",
+     "dmg": 12,
+     "taunt": 1,
+     "elx": "hug",
+     "name": "Thorn Hug"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 10,
+     "name": "Bramble Burst"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "normal",
+     "dmg": 20,
+     "elx": "crush",
+     "name": "Crush"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "healSelf": 12,
+     "block": 8,
+     "cleanse": 1,
+     "name": "Regrowth"
+    },
+    "wait": 600,
+    "after": 500
+   }
+  ]
+ },
+ "vampirelord": {
+  "biome": "night",
+  "spawn": "(BE.vampirelord.parts||[BE.vampirelord]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "normal",
+     "dmg": 14,
+     "name": "Drain Bite"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 5,
+     "hits": 3,
+     "name": "Blood Feast"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "summon": "nightbat",
+     "block": 10,
+     "name": "Bat Swarm"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "normal",
+     "dmg": 12,
+     "elx": "drink",
+     "name": "Drink Deep"
+    },
+    "wait": 600,
+    "after": 500
+   }
+  ]
+ },
+ "lichking": {
+  "biome": "night",
+  "spawn": "(BE.lichking.parts||[BE.lichking]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "hex": 2,
+     "block": 9,
+     "name": "Curse of Ages"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 11,
+     "name": "Soul Burst"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "aoe",
+     "dmg": 7,
+     "weak": 1,
+     "name": "Frost Nova"
+    },
+    "wait": 600,
+    "after": 500
+   }
+  ]
+ },
+ "necromancer": {
+  "biome": "night",
+  "spawn": "(BE.necromancer.parts||[BE.necromancer]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "summon": "bones",
+     "block": 8,
+     "name": "Raise Dead"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "healAllies": 6,
+     "atk": "normal",
+     "dmg": 7,
+     "name": "Dark Mending"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "splash",
+     "dmg": 7,
+     "weak": 1,
+     "name": "Soul Drain"
+    },
+    "wait": 600,
+    "after": 500
+   }
+  ]
+ },
+ "phantomduel": {
+  "biome": "night",
+  "spawn": "(BE.phantomduel.parts||[BE.phantomduel]).map(p=>makeEnemy(p,1))",
+  "seq": [
+   {
+    "it": {
+     "atk": "pierce",
+     "dmg": 15,
+     "name": "Lunge"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "atk": "normal",
+     "dmg": 5,
+     "hits": 3,
+     "name": "Flurry"
+    },
+    "wait": 600,
+    "after": 500
+   },
+   {
+    "it": {
+     "block": 12,
+     "atk": "back",
+     "dmg": 7,
+     "name": "Riposte"
+    },
+    "wait": 600,
+    "after": 500
+   }
+  ]
+ }
+}

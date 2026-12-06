@@ -39,7 +39,9 @@ const EBA = (() => {
   /* eindeutiger Präfix für Verläufe je Zustand (mehrere Figuren gleichzeitig im DOM) */
   const uid = (name, st) => 'eb' + name + Object.entries(st || {}).map(([k, v]) => String(k)[0] + String(v)).join('').replace(/[^a-zA-Z0-9]/g, '');
   /* unsichtbarer Ankerpunkt für Laufzeit-Verbindungslinien (links.js) */
+  /* herausgelöster Teil für Angriffs-Animationen (eliteatk.js): Gruppe ohne eigene Optik, Drehpunkt x,y */
+  const pv = (k, x, y, body) => `<g class="eaP" data-p="${k}" data-o="${n(x)} ${n(y)}">${body}</g>`;
   const anc = (k, x, y) => `<circle class="ebaAnc" data-k="${k}" cx="${n(x)}" cy="${n(y)}" r=".6" fill="none"/>`;
-  return {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid};
+  return {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid};
 })();
 function ebaInstall(){ for(const [name, key] of Object.entries(EBA_KEYS)) if(EBA_ART[name]) SVG[key] = EBA_ART[name](); }

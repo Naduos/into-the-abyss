@@ -5,7 +5,7 @@
    Necromancer: st.bones 0 = keine Skelette (keine Fäden), sonst grüne Fäden nach vorn zu den Bones.
    Phantom Duelist: st.phase = Phantom-Runde (durchscheinend, Nebelschweif), sonst fest mit leuchtendem Riss (Exposed). */
 (() => {
-const {anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
+const {pv, anc, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, hl, shade, line, shadow, glow, eye, geye, teeth, leaf, spike, svg, uid} = EBA;
 
 /* ---------------- Vampire Lord ---------------- */
 EBA_ART.vampirelord = (st = {}) => { const id = uid('vl', st), F = st.fill == null ? 1 : st.fill, sp = st.spill;
@@ -35,7 +35,7 @@ EBA_ART.vampirelord = (st = {}) => { const id = uid('vl', st), F = st.fill == nu
   const spill = sp ? `<path d="M26 104 Q16 112 18 128 Q20 140 14 150" stroke="${OL}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M26 104 Q16 112 18 128 Q20 140 14 150" stroke="#c8203a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`
     + [[10, 162, 3], [22, 170, 2.4], [6, 178, 2], [18, 186, 2.6]].map(([x, y, r]) => C(x, y, r, '#c8203a', 1.2)).join('') + E(16, 204, 14, 3, '#8a0a1e', 1.2) : '';
   const frontArm = limb('M66 88 Q48 100 44 122', 7, `url(#${id}su)`) + E(44, 124, 5.5, 5, SK, 1.6);
-  return svg(170, 216, d + shadow(86, 208, 54, 6) + cape + legs + body + backArm + collar + head + frontArm + chalice + spill);
+  return svg(170, 216, d + shadow(86, 208, 54, 6) + cape + legs + body + pv('back', 106, 88, backArm) + pv('head', 86, 80, collar + head) + pv('arm', 66, 88, frontArm + chalice + spill));
 };
 EBA_KEYS.vampirelord = 'vampire';
 EBA_STATES.vampirelord = [['Kelch leer', {fill:0}], ['1/3', {fill:1}], ['2/3', {fill:2}], ['voll', {fill:3}], ['Spill', {fill:1, spill:1}]];
@@ -60,7 +60,7 @@ EBA_ART.lichking = (st = {}) => { const id = uid('lk', st), hol = st.hollow, fre
   const staff = limb('M34 206 L40 52', 3.6, '#4a3a5a') + glow(41, 40, 20, id + 'og') + P('M41 22 Q52 34 46 46 Q41 52 36 46 Q30 34 41 22Z', `url(#${id}ic)`, 1.8) + P('M32 54 L50 54 L48 60 L34 60Z', `url(#${id}gd)`, 1.4) + C(41, 41, 3.4, '#fff', 0, ' opacity=".7"');
   const hand = limb('M62 92 Q48 108 42 120', 6, `url(#${id}rd)`) + `<path d="M36 116 L44 114 M36 122 L44 120 M38 128 L45 124" stroke="${BN}" stroke-width="2.4" stroke-linecap="round"/><path d="M36 116 L44 114 M36 122 L44 120 M38 128 L45 124" stroke="${OL}" stroke-width=".6" stroke-linecap="round" opacity=".4"/>`;
   const backHand = limb('M110 92 Q122 110 116 128', 6, `url(#${id}rd)`) + C(116, 130, 4, BN, 1.4);
-  const fig = thread + robe + backHand + mantle + skull + crown + staff + hand;
+  const fig = thread + robe + pv('back', 110, 92, backHand) + mantle + pv('head', 86, 70, skull + crown) + pv('arm', 62, 92, staff + hand);
   if(hol) return svg(170, 218, d + shadow(86, 210, 46, 5).replace('opacity=".4"', 'opacity=".2"') + `<g opacity=".42">${fig}</g>` + `<path d="M44 206 Q60 180 86 196 Q112 180 132 206" stroke="${IC}" stroke-width="1.6" fill="none" opacity=".6" stroke-dasharray="4 5"/>` + glow(78, 50, 10, id + 'eg') + glow(96, 50, 10, id + 'eg'));
   return svg(170, 218, d + shadow(86, 210, 52, 6) + fig + anc('soul', 100, 104));
 };
@@ -97,7 +97,7 @@ EBA_ART.necromancer = (st = {}) => { const id = uid('nc', st), nb = st.bones == 
   /* grüne Fäden zu den Skeletten (vorn = links) */
   const threads = nb ? glow(42, 118, 14, id + 'gg') : '';   // Fäden zu den Bones: Laufzeit-Linien (links.js)
   const frontArm = limb('M62 88 Q46 102 44 116', 7, `url(#${id}rd)`) + `<path d="M38 114 L46 112 M38 120 L46 118 M40 125 L47 121" stroke="${BN}" stroke-width="2.4" stroke-linecap="round"/>`;
-  return svg(170, 216, d + shadow(86, 208, 52, 6) + threads + staff + robe + backArm + hood + frontArm + shards + anc('bone', 42, 118) + anc('bone', 129, 116));
+  return svg(170, 216, d + shadow(86, 208, 52, 6) + threads + pv('back', 112, 88, staff) + robe + pv('back', 112, 88, backArm) + pv('head', 86, 80, hood) + pv('arm', 62, 88, frontArm) + shards + anc('bone', 42, 118) + anc('bone', 129, 116));
 };
 EBA_KEYS.necromancer = 'necromancer';
 EBA_STATES.necromancer = [['Bone Ward (2 Bones)', {bones:2}], ['3 Bones', {bones:3}], ['keine Bones', {bones:0}]];
@@ -117,7 +117,7 @@ EBA_ART.phantomduel = (st = {}) => { const id = uid('pd', st), ph = st.phase;
   const rapier = `<g transform="translate(44 106) rotate(-42) scale(.8)">${P('M-1.6 0 L-1.4 -70 L0 -78 L1.4 -70 L1.6 0Z', `url(#${id}bl)`, 1.4)}<path d="M-10 4 Q-12 -4 0 -2 Q12 -4 10 4" stroke="${OL}" stroke-width="4.4" fill="none"/><path d="M-10 4 Q-12 -4 0 -2 Q12 -4 10 4" stroke="#d8c070" stroke-width="2.4" fill="none"/>${P('M-2 2 L2 2 L2 14 L-2 14Z', '#2a2a5a', 1.2)}${C(0, 16, 3, '#d8c070', 1.2)}</g>`;
   const arm = limb('M66 82 Q52 96 44 106', 6, `url(#${id}a)`) + C(44, 106, 5, `url(#${id}ad)`, 1.6);
   const backArm = limb('M102 82 Q118 92 122 74', 6, `url(#${id}ad)`) + C(122, 72, 4.4, `url(#${id}ad)`, 1.4);
-  const fig = cape + legs + backArm + torso + helm + arm + rapier;
+  const fig = cape + legs + pv('back', 102, 82, backArm) + torso + helm + pv('arm', 66, 82, arm + rapier);
   if(ph) return svg(170, 216, d + shadow(90, 208, 40, 5).replace('opacity=".4"', 'opacity=".18"') + `<g opacity=".55">${fig}</g>` + [[50, 140], [130, 120], [110, 186], [40, 70]].map(([x, y]) => C(x, y, 2, MBL, 0, ' opacity=".6"')).join(''));
   return svg(170, 216, d + shadow(86, 208, 46, 6) + fig);
 };
