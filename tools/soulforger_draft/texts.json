@@ -51,25 +51,25 @@
   "k": "sf_shoulder",
   "v": " N",
   "cost": 1,
-  "txt": "Gain 4 Block . The target hero gains 4 Block . Any ally"
+  "txt": "Gain 4 Block . The target hero gains 4 Block . Any hero"
  },
  {
   "k": "sf_shoulder",
   "v": " +",
   "cost": 1,
-  "txt": "Gain 6 Block . The target hero gains 6 Block . Any ally"
+  "txt": "Gain 6 Block . The target hero gains 6 Block . Any hero"
  },
  {
   "k": "sf_shoulder",
   "v": " Foil",
   "cost": 1,
-  "txt": "Gain 6 Block . The target hero gains 6 Block . Any ally"
+  "txt": "Gain 6 Block . The target hero gains 6 Block . Any hero"
  },
  {
   "k": "sf_shoulder",
   "v": " Foil+",
   "cost": 1,
-  "txt": "Gain 9 Block . The target hero gains 9 Block . Any ally"
+  "txt": "Gain 9 Block . The target hero gains 9 Block . Any hero"
  },
  {
   "k": "sf_anvilbrace",
@@ -363,25 +363,25 @@
   "k": "sf_shieldecho",
   "v": " N",
   "cost": 1,
-  "txt": "The target hero gains Block equal to your Block , max 10 . Any ally"
+  "txt": "The target hero gains Block equal to your Block , max 10 . Any hero"
  },
  {
   "k": "sf_shieldecho",
   "v": " +",
   "cost": 1,
-  "txt": "The target hero gains Block equal to your Block , max 14 . Any ally"
+  "txt": "The target hero gains Block equal to your Block , max 14 . Any hero"
  },
  {
   "k": "sf_shieldecho",
   "v": " Foil",
   "cost": 1,
-  "txt": "The target hero gains Block equal to your Block , max 15 . Any ally"
+  "txt": "The target hero gains Block equal to your Block , max 15 . Any hero"
  },
  {
   "k": "sf_shieldecho",
   "v": " Foil+",
   "cost": 1,
-  "txt": "The target hero gains Block equal to your Block , max 21 . Any ally"
+  "txt": "The target hero gains Block equal to your Block , max 21 . Any hero"
  },
  {
   "k": "sf_swiftboots",
@@ -531,25 +531,25 @@
   "k": "soul_interception",
   "v": " N",
   "cost": 2,
-  "txt": "Gain 10 Block . Redirect the next single-target attack against the target hero to yourself. Any ally"
+  "txt": "Gain 10 Block . Redirect the next single-target attack against the target hero to yourself. Any hero"
  },
  {
   "k": "soul_interception",
   "v": " +",
   "cost": 2,
-  "txt": "Gain 13 Block . Redirect the next single-target attack against the target hero to yourself. Any ally"
+  "txt": "Gain 13 Block . Redirect the next single-target attack against the target hero to yourself. Any hero"
  },
  {
   "k": "soul_interception",
   "v": " Foil",
   "cost": 2,
-  "txt": "Gain 15 Block . Redirect the next single-target attack against the target hero to yourself. Any ally"
+  "txt": "Gain 15 Block . Redirect the next single-target attack against the target hero to yourself. Any hero"
  },
  {
   "k": "soul_interception",
   "v": " Foil+",
   "cost": 2,
-  "txt": "Gain 20 Block . Redirect the next single-target attack against the target hero to yourself. Any ally"
+  "txt": "Gain 20 Block . Redirect the next single-target attack against the target hero to yourself. Any hero"
  },
  {
   "k": "emergency_forge",
@@ -603,25 +603,25 @@
   "k": "sf_soulaegis",
   "v": " N",
   "cost": 1,
-  "txt": "The target hero takes 30 % less damage this round. Gain 5 Block . Any ally"
+  "txt": "The target hero takes 30 % less damage this round. Gain 5 Block . Any hero"
  },
  {
   "k": "sf_soulaegis",
   "v": " +",
   "cost": 1,
-  "txt": "The target hero takes 40 % less damage this round. Gain 5 Block . Any ally"
+  "txt": "The target hero takes 40 % less damage this round. Gain 5 Block . Any hero"
  },
  {
   "k": "sf_soulaegis",
   "v": " Foil",
   "cost": 1,
-  "txt": "The target hero takes 45 % less damage this round. Gain 8 Block . Any ally"
+  "txt": "The target hero takes 45 % less damage this round. Gain 8 Block . Any hero"
  },
  {
   "k": "sf_soulaegis",
   "v": " Foil+",
   "cost": 1,
-  "txt": "The target hero takes 60 % less damage this round. Gain 8 Block . Any ally"
+  "txt": "The target hero takes 60 % less damage this round. Gain 8 Block . Any hero"
  },
  {
   "k": "sf_ironretort",

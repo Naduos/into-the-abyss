@@ -95,7 +95,7 @@ for(const k of ['legendary_forge', 'recycling_forge', 'guardian_of_souls']) dele
       // Entwurf: "Equipment." steht in der ersten Zeile, vor dem Block-Wert
       if(c && SF_TOK.includes(c.key)){ const re = /(<span class="kwy">Tempered<\/span> )?<span class="kwy">Equipment<\/span>\./, m = o.match(re);
         if(m && o.indexOf(m[0]) > 0){ o = m[0] + ' ' + o.replace(/(<br>)?(<span class="kwy">Tempered<\/span> )?<span class="kwy">Equipment<\/span>\./, ''); } }
-      if(c && c.key === 'soul_interception') o = o.replace('>Any hero<', '>Any ally<'); } catch(e){} return o; }; }
+      } catch(e){} return o; }; }
 { const _co = cndOn; cndOn = function(key, n){ if(key === 'sfLow25'){ const x = CND_CTX; return !!(x && x.live && living().some(u => u.hp < u.maxHp * .25)); } return _co.apply(this, arguments); }; }
 
 /* ---------- Schmieden, Zielort, Warteschlange ---------- */
@@ -233,6 +233,7 @@ C3H.sfeq = {post:async (h, c, s) => { const x = s.ax || {}, P = sfPk(h);
   sfSync(h); }};
 const sfFreeDur = (rec) => [rec, ...living().filter(u => u !== rec)].find(u => u && !u.dead && !sfHasDur(u));
 C3H.sfk = {
+  badTarget:(h, t, s) => (s && s.ax && s.ax.sfk === 'intercept' && t === h) ? 'Choose another hero (redirect goes to you)' : '',
   need(h, s){ const k = s.ax.sfk;
     if(k === 'intercept' && living().filter(u => u !== h).length < 1) return 'No other hero';
     if(k === 'enduring' && living().every(sfHasDur)) return 'All heroes hold durable Equipment'; return ''; },
