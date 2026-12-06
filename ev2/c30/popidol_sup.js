@@ -120,12 +120,12 @@ window.sgResidNeed = sgResidNeed; window.sgCrowdCost = sgCrowdCost;
     return r; }; }
 
 /* ---------- Zielzeilen, Sperren ---------- */
-/* Alle Pop-Idol-Karten, die sich auf einen Spotlight-Helden beziehen: Zielzeile "Any hero" (Ziel nicht im Spotlight: Ersatz steht grau im Text) */
+/* Alle Pop-Idol-Karten, die sich auf einen Spotlight-Helden beziehen: Zielzeile "Any ally" (Ziel nicht im Spotlight: Ersatz steht grau im Text) */
 const PI_ANYALLY = ['sgguestspot', 'sgstarmaker', 'sgfanwall', 'sgpassmic', 'sgbigreveal', 'sgshowstop', 'sgstepinto'];
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
     try { const k = c && c.key; if(k && PIS_KEYS.includes(k)){
       if(['sgextset', 'sgsolo', 'sgglowup', 'sgstadium', 'sgmeetsplit'].includes(k)) out = out.replace('<span class="tgt">Self only</span>', '');
-    } if(k && PI_ANYALLY.includes(k)) out = out.replace('<span class="tgt">Self only</span>', '<span class="tgt">Any hero</span>');
+    } if(k && PI_ANYALLY.includes(k)) out = out.replace('>Any hero<', '>Any ally<').replace('<span class="tgt">Self only</span>', '<span class="tgt">Any ally</span>');
     } catch(e){}
     return out; }; }
 const sgMainSpot = u => !!u && (S.sgSpot || []).includes(u.id);

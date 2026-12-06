@@ -96,7 +96,6 @@ const SF = {
   sf_sparkfall:  {name:'Sparkfall Hammer', rarity:'uncommon', cost:2, type:'attack', dmg:10, b:'S', c3kw:['Equipment'], up:{dmg:3}, upText:'13 damage, 4 Block',
     c3txt:(s, x, b, c) => [`Each hero holding Equipment you forged gains ${N(c, [3, 4, 5, 6])} Block.`]},
 // ===== RARE =====
-  /* Hinweis: Footer immer "Any hero"; Soul Interception lehnt Selbstziel ab (C3H.sfk.badTarget, Toast) */
   soul_interception:{name:'Soul Interception', rarity:'rare', cost:2, type:'block', allyTarget:true, sfAlly:true, b:'G', up:{}, upText:'13 Block',
     c3txt:(s, x, b, c) => [`Gain ${N(c, [10, 13, 15, 20])} Block.`, 'Redirect the next single-target attack against the target hero to yourself.']},
   emergency_forge:{name:'Emergency Forge', rarity:'rare', cost:1, type:'skill', allyTarget:true, b:'G', c3kw:KWF, up:{cost:-1}, upText:'Costs 0',
