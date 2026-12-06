@@ -100,6 +100,20 @@ BOSS_PHASES.b_gearheart[2].name = 'The Upgrade';
     try { if(e && e.status && e.status.overclocked) v += Math.max(1, Math.round(2 * (e.mult || 1) * 1.45 * (PARTY_DMG[NH()] || 1))); } catch(x){}
     return v; }; }
 
+/* Reihenfolge: der Grabber zieht VOR Saege und Kanone (Entwurf: der hergezogene Held faengt die Saege). Die Absichten von Saege/Kanone zeigen die Aufstellung nach dem Zug. */
+const haulPend = () => { const g = arm('grabber'); return !!(g && !g.dead && !g.frozen && !g.mindStun && !g.intentDone && g.intent && g.intent.elx === 'haul' && NH() > 1); };
+{ const _at2 = atkTargets;
+  atkTargets = function(e, it){
+    let virt = null;
+    try { if(e && (e.elk === 'armsaw' || e.elk === 'armcannon' || e.elk === 'gearheart') && haulPend()){ const L = formationLiving(), bk = L[L.length - 1]; if(L.length > 1 && bk) virt = [bk.id, ...formationOrder().filter(id => id !== bk.id)]; } } catch(x){}
+    if(!virt) return _at2.apply(this, arguments);
+    const sv = S.formation; S.formation = virt; try { return _at2.apply(this, arguments); } finally { S.formation = sv; } }; }
+{ const _etg = enemyTurn;
+  enemyTurn = async function(){ let sw = null;
+    try { if(!PREVIEW){ const i = S.enemies.findIndex(o => o.elk === 'armsaw'), j = S.enemies.findIndex(o => o.elk === 'armgrabber'); if(i >= 0 && j > i){ const a = S.enemies[i]; S.enemies[i] = S.enemies[j]; S.enemies[j] = a; sw = [a, S.enemies[i]]; } } } catch(x){}
+    try { return await _etg.apply(this, arguments); }
+    finally { try { if(sw){ const i = S.enemies.indexOf(sw[0]), j = S.enemies.indexOf(sw[1]); if(i >= 0 && j >= 0){ S.enemies[i] = sw[1]; S.enemies[j] = sw[0]; } } } catch(x){} } }; }
+
 /* ---------- Dome, Core, Schaden ---------- */
 function domeSync(){ const b = body(); if(!b || b.dead || b.phase !== 2 || PREVIEW) return;
   let cur = 0, mx = 0; for(const k of ARMK){ const a = arm(k); if(!a) continue; mx += a.maxHp; if(!a.dead) cur += Math.max(0, a.hp); }
@@ -197,7 +211,8 @@ const kindOf = e => (e.elk || '').slice(3);
     try { if(e.dead) return r;
       if(it.elx === 'haul'){ const h = hp0; if(h && !h.dead){ const mk = EV(e).mk2;
           if(NH() > 1){ const L = formationOrder(); S.formation = [h.id, ...L.filter(id => id !== h.id)]; arrangePlayerSide(); applyStatus(h, 'hauled', 1); if(gfx()) await sleep(260); }
-          if(NH() === 1 || mk) applyStatus(h, 'weak', 1); } }
+          if(NH() === 1 || mk) applyStatus(h, 'weak', 1);
+          applyStatus(h, 'rust', 1); } }
       if(it.elx === 'meltdown'){ const L = heroList().filter(h => !h.dead); for(const h of L) applyStatus(h, 'burn', 2);
         const self = Math.max(0, Math.min(Math.round(e.maxHp * .2), e.hp - 1)); if(self > 0){ loseHP(e, self, 'dmg'); }
         EV(e).md = 3; e.status.meltdown = 3;
@@ -230,16 +245,16 @@ async function patch(e){ const b = body(), ev = EV(e), h = EV(b), mk = ev.mk2; l
       if(it.elx === 'direct' && b){ const P = b.phase >= 3 ? [] : plan(b); add(`<span class="ip buf">${P.length || 2} arms</span>`, SVG.cit_overclocked, P.length ? `Directs two arms this round: <b>${P.map(k => ARMN[k]).join(' + ')}</b>. Watch their intents.` : 'Directs his arms'); }
       if(it.elx === 'jet') add('', SVG.cit_overclocked, 'Steam Jet: an arm is missing, so the throne attacks itself');
       if(it.elx === 'shell') add('', SVG.cit_dome, NH() >= 3 ? 'Shells the <b>two rearmost</b> heroes. Taunt does not redirect it.' : NH() === 2 ? 'Hits the rearmost hero, half damage to the next. Taunt does not redirect it.' : 'Shells the hero. Taunt does not redirect it.');
-      if(it.elx === 'haul') add('<span class="ip deb">' + SVG.cit_hauled + '</span>', SVG.cit_hauled, NH() > 1 ? `Hits the rearmost hero and <b>drags him to the front</b>${EV(e).mk2 ? ', Weak 1' : ''}` : 'Alone, the hero is not dragged: <b>Weak 1</b> instead');
+      if(it.elx === 'haul') add('<span class="ip deb">' + SVG.cit_hauled + '</span><span class="ip deb">' + (SVG.citRustIcon || '') + '1</span>', SVG.cit_hauled, (NH() > 1 ? `Hits the rearmost hero and <b>drags him to the front</b>${EV(e).mk2 ? ', Weak 1' : ''}` : 'Alone, the hero is not dragged: <b>Weak 1</b> instead') + `. Its oily clamp adds <b>1 Rust</b> (the next Block gain is lost).`);
       if(it.elx === 'patch') add(`<span class="ip buf">${SVG.cit_rebuildrepair}</span>`, SVG.cit_rebuildrepair, `Patch Up: heals the most damaged arm for <b>${Math.round((EV(e).mk2 ? 14 : 10) * (e.mult || 1) * 1.45 * ENEMY_HEAL_MULT)}</b> and gives it Block, speeds up a rebuild by 1 turn. If all is well: Block for the throne.`);
       if(it.elx === 'pulse') add('', SVG.cit_dome, 'Dome Pulse: the dome discharges on every hero');
       if(it.elx === 'meltdown') add(`<span class="ip atk at-aoe">${SVG.cit_meltdown}</span>`, SVG.cit_meltdown, 'Meltdown: <b>Burn 2</b> on every hero, and Gearheart takes 20% of his max HP as damage. Cool the Reactor Core with Ice to stop it this turn.');
     } catch(x){}
     return r; }; }
 
-/* ---------- Hintergrund P3 (rote Alarmlampen), Kampfende, Intro ---------- */
 /* Reactor Core ist immun: HP-Leiste aus, sichtbar bleiben Kuehlzaehler (coolant 0/4) und Meltdown am Thron */
 { const _uu = updateUnit; updateUnit = function(u){ const r = _uu.apply(this, arguments); try { if(u && u.elk === 'gearcore' && u.el) u.el.classList.add('cit-core'); } catch(x){} return r; }; }
+/* ---------- Hintergrund P3 (rote Alarmlampen), Kampfende, Intro ---------- */
 { const st = document.createElement('style'); st.textContent = `
 /* P3-Alarm (07.12. dezent): nur im Hintergrund (#wall), Himmel pulsiert rötlich, kleine Lampen an der Wand mit kurzem, schmalem Drehschein */
 #citAlarm{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}

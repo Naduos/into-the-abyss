@@ -6,7 +6,7 @@ const [,, file, jobsF, out] = process.argv;
 const JOBS = fs.readFileSync(jobsF, 'utf8').trim().split('\n').filter(Boolean).map(l => l.split(' '));
 const html = fs.readFileSync(file, 'utf8').replace(/<script src="https:\/\/unpkg[^>]*><\/script>/, '');
 const BIO = {thornwood:'forest', bloodbloom:'forest', briarblades:'forest', bramblegolem:'forest', vampirelord:'night', lichking:'night', necromancer:'night', phantomduel:'night',
-  juggernaut:'mountain', granitetitan:'mountain', dwarfthane:'mountain', runeshaman:'mountain', colossalworm:'desert', scarabqueen:'desert', cactuswarlord:'desert', miragedjinn:'desert'};
+  juggernaut:'mountain', granitetitan:'mountain', dwarfthane:'mountain', runeshaman:'mountain', colossalworm:'desert', scarabqueen:'desert', cactuswarlord:'desert', miragedjinn:'desert', marionettist:'citadel', gearworktwins:'citadel', greatclock:'citadel', grimhorn:'mountain'};
 const HEROSETS = {1:['knight'], 2:['knight', 'mage'], 3:['knight', 'mage', 'assassin'], 4:['knight', 'mage', 'assassin', 'ranger']};
 process.on('uncaughtException', e => { try { process.stderr.write('UNCAUGHT ' + String(e).slice(0, 100) + '\n'); } catch(x){} });
 const errs = [];
@@ -35,8 +35,8 @@ const idle = async () => { const te = Date.now() + 1000 * idleSec; for(let i = 0
       await idle();
       let steps = 0;
       while(steps < 400 && w.eval('S.phase') !== 'map'){ const a = w.eval('JSON.stringify(botStep(0))'); if(a === 'null') break; w.eval(`botApply(${a})`); steps++; if(!(await idle())) break; w.eval('botDigest()'); }
-      const b = BIO[elk];
-      w.eval(`S.biome = '${b}'; S.biomeIdx = 0; S.biomesSeen = ['${b}']; S.affix = BIOMES['${b}'].affixes[0]; S.eliteBag = ['${elk}']; S.room = 7; S.phase = 'map'; S.mapOpts = ['elite']; S.mapVote = {};`);
+      const b = (elk === 'juggernaut' && process.env.ES_CIT) ? 'citadel' : BIO[elk];
+      w.eval(`S.biome = '${b}'; S.biomeIdx = ${+(process.env.ES_IDX || 0)}; S.biomesSeen = ['${b}']; S.affix = ${process.env.ES_AFFIX === 'none' ? 'null' : `BIOMES['${b}'].affixes[0]`}; S.eliteBag = ['${elk}']; S.room = 7; S.phase = 'map'; S.mapOpts = ['elite']; S.mapVote = {};`);
       w.eval(`enterRoom('elite')`);
       await idle();
       steps = 0; let done = false; let lastR = -1, nulls = 0; r.trace = [];

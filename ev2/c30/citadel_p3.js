@@ -62,7 +62,7 @@ SVG.cit_hauled = ico(`<path d="M20 2V16" stroke="${O}" stroke-width="5" stroke-l
 const defST = (k, svgKey, tip, o = {}) => { STATUS[k] = Object.assign({icon:svgKey, tip:(...a) => String(typeof tip === 'function' ? tip(...a) : tip).replace(/ ?Unremovable\.$/, ''), locked:true}, o); try { STATUS_LABEL[k] = o.label || k; } catch(x){} };
 const mrPer = () => { const m = (S.enemies || []).find(o => o.elk === 'marionettist'); return m ? sc(m, 6, true) : 6; };
 defST('puppetmaster', 'cit_puppetmaster', "Puppet Master: pulls your Strings at the Curtain Call. At 2/3 and 1/3 of his HP, every hero's Strings snap by 1. Unremovable.", {flag:true, label:'Puppet Master'});
-defST('strings', 'cit_strings', n => `Strings ${n}: at the Curtain Call, you strike the ally with the most HP for ${mrPer()} damage per String. Alone, you strike yourself. Cleanse cuts all Strings.`, {locked:false, label:'Strings'});
+defST('strings', 'cit_strings', n => `Strings ${n}: at the Curtain Call, you strike an ally for ${mrPer()} damage per String (the ally with the most HP, spread out so nobody is struck twice if avoidable). Alone, you strike yourself. Cleanse cuts all Strings.`, {locked:false, label:'Strings'});
 defST('inSync', 'cit_inSync', 'In Sync: Tick and Tock only act together. If one loses a turn, the other falls out of sync and skips too. Unremovable.', {flag:true, label:'In Sync'});
 defST('tempo', 'cit_tempo', n => `Tempo ${n}: their joint attacks deal +2 damage per point. Resets when they fall out of sync. Unremovable.`, {label:'Tempo'});
 defST('outOfSync', 'cit_outOfSync', 'Out of Sync: skips this turn and takes 15% more damage until its next turn. Unremovable.', {flag:true, label:'Out of Sync'});
@@ -76,7 +76,7 @@ DBF_FX.strings = (u, c, d) => { try {
   AX.icon(u, `<svg viewBox="-30 -90 60 110" width="60" height="110"><path d="M-14 -86H14M0 -90V-70" stroke="#a8701a" stroke-width="7" stroke-linecap="round"/><path d="M-14 -86H14M0 -90V-70" stroke="#e8b440" stroke-width="4" stroke-linecap="round"/><path d="M-10 -84L-6 0M0 -70L0 2M10 -84L6 -4" stroke="#140d0a" stroke-width="3.4" stroke-linecap="round"/><path d="M-10 -84L-6 0M0 -70L0 2M10 -84L6 -4" stroke="${c}" stroke-width="1.8" stroke-linecap="round"/></svg>`,
     [{transform:'translate(0,-40px)', opacity:0}, {transform:'translate(0,0)', opacity:1, offset:.3}, {transform:'translate(0,0) scaleY(1.04)', opacity:1, offset:.7}, {transform:'translate(0,6px)', opacity:0}], 720, {delay:d, z:27, at:'top', dy:30}); } catch(x){}
   try { AX.flash(u, c, {delay:d + 220, b:1.25}); AX.sparks(u, [c, '#fff2b0'], 6, {dist:30, sz:3.4, shape:'glint', delay:d + 260, dur:520}); } catch(x){} };
-GLOSS_STATUS.push(['cit_strings', 'Strings', 'Debuff from The Grand Marionettist: at his Curtain Call, you strike the ally with the most HP for 6 damage per String (blockable). Alone, you strike yourself. Cleanse cuts all Strings. Max 4.'],
+GLOSS_STATUS.push(['cit_strings', 'Strings', 'Debuff from The Grand Marionettist: at his Curtain Call, you strike an ally for 6 damage per String (most HP first, spread out; blockable). Alone, you strike yourself. Cleanse cuts all Strings. Max 4.'],
   ['cit_puppetmaster', 'Puppet Master', 'The Grand Marionettist pulls your Strings at the Curtain Call. At 2/3 and 1/3 of his HP, every hero loses 1 String. Unremovable.'],
   ['cit_inSync', 'In Sync', 'Tick and Tock only act together. If one loses a turn (Frozen, Stun), the other skips too and both take 15% more damage. Unremovable.'],
   ['cit_tempo', 'Tempo', 'The Gearwork Twins deal +2 damage with their joint attacks per point of Tempo (max 3). Resets when they fall out of sync. Unremovable.'],
@@ -136,7 +136,8 @@ const clockOf = () => (S.enemies || []).find(o => o.elk === 'greatclock' && !o.d
         if(it.elx === 'tangle'){ const L = formationLiving(); const n = NH() >= 3 ? 3 : NH() === 1 ? 1 : 2;
           it.tg = shuffle(L.slice()).slice(0, n).map(h => h.id); }
         if(it.elx === 'curtain'){ const L = formationLiving(); it.cc = [];
-          for(const h of L) if(h.status.strings > 0){ const al = L.filter(o => o !== h); const tg = al.length ? al.slice().sort((a, b) => b.hp - a.hp || L.indexOf(a) - L.indexOf(b))[0] : h; it.cc.push([h.id, tg.id]); } } }
+          const cnt = {}; for(const h of L) if(h.status.strings > 0){ const al = L.filter(o => o !== h);   // verteilt: zuerst Verbuendete ohne zugewiesenen Schlag, davon der mit den meisten HP (Gleichstand: vorderer)
+            const tg = al.length ? al.slice().sort((a, b) => (cnt[a.id] | 0) - (cnt[b.id] | 0) || b.hp - a.hp || L.indexOf(a) - L.indexOf(b))[0] : h; cnt[tg.id] = (cnt[tg.id] | 0) + 1; it.cc.push([h.id, tg.id]); } } }
       if(e.elk === 'tock' && it && it.elx === 'crossfire'){ const tk = S.enemies.find(o => o.elk === 'tick' && !o.dead); if(tk && tk.intent && tk.intent.elx === 'crossfire' && tk.intent.tgt) it.tgt = tk.intent.tgt; }
       if(e.elk === 'greatclock') e.status.hours = (ev.h | 0) > 0 ? ev.h : '0';
     } catch(x){ console.error('p3 roll', x); }
@@ -265,7 +266,7 @@ async function curtainCall(e, it){
       if(it.elx === 'tangle') add(`<span class="ip deb">${ic('strings')}2</span>`, ic('strings'), NH() === 1 ? 'Adds <b>2 Strings</b> (also if the attack is blocked)' : `Strikes <b>${it.tg ? it.tg.length : (NH() >= 3 ? 3 : 2)}</b> random heroes and adds <b>2 Strings</b> to each (also if blocked)`);
       if(it.elx === 'curtain'){
         const per = sc(e, 6, true), cc = (it.cc || []).filter(([a]) => S.heroes[a] && !S.heroes[a].dead);
-        add(`<span class="ip atk at-normal">${ic('puppetmaster')}${cc.length ? '' : ''}</span>`, ic('puppetmaster'), `Every hero with <b>Strings</b> strikes the ally with the most HP for <b>${per}</b> damage per String (blockable). Alone, the hero strikes himself. Strings stay.`);
+        add(`<span class="ip atk at-normal">${ic('puppetmaster')}${cc.length ? '' : ''}</span>`, ic('puppetmaster'), `Every hero with <b>Strings</b> strikes an ally (spread out, most HP first) for <b>${per}</b> damage per String (blockable). Alone, the hero strikes himself. Strings stay.`);
         for(const [a, b] of cc){ const h = S.heroes[a], g = S.heroes[b], k = h.status.strings | 0; if(h) r.tipHtml += `<div class="tl"><span class="ti">${ic('strings')}</span><span><b>${h.name}</b> strikes <b>${g === h ? 'himself' : g.name}</b> for <b>${per * k}</b></span></div>`; }
         if(!cc.length) r.tipHtml += `<div class="tl"><span class="ti">${ic('strings')}</span><span>No hero has Strings: the curtain falls on an empty stage.</span></div>`; }
       if(it.elx === 'crossfire') add('', ic('inSync'), 'Both twins pierce the <b>same</b> hero');

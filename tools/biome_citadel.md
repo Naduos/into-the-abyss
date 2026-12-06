@@ -35,16 +35,14 @@ Neue `AFX`-Werte (t = Biom-Stufe 0–3):
 rustMax: 3 + t, rustBurn: 2, ventEvery: 2, vent: 5 + t (% max HP), windTurns: 4, windStr: 1, windStart: t >= 2 ? 1 : 0
 ```
 
-### Rust [Nutzer] – `rust`
-- **Regel:** Jede Angriffs-Aktion, die beim Ziel HP-Schaden macht (nach Block), gibt dem Ziel **1 Rust** – für Helden **und** Gegner. Mehrfachtreffer/Area: pro Ziel höchstens 1 Rust pro Karte bzw. Gegneraktion (sonst stapelt Area-Spam absurd). Max `rustMax` (3/4/5/6).
-- **Wirkung:** In jeder Runde gehen die **ersten N Punkte Block** verloren, die die Einheit gewinnt (N = Rust). Danach normal. (Umsetzung: pro Einheit und Runde Zähler `rustEaten`; Block-Gewinn zieht erst davon ab.) Das ist bewusst anders als Brittle (pro Karte, nur Karten): Rust trifft jede Block-Quelle, aber nur einmal pro Runde.
-- **Entfernen:** Cleanse entfernt alle Rust (zählt als ein Debuff). Jeder Burn-Tick entfernt **2 Rust** (`rustBurn`). Kein natürlicher Abbau, darum die Obergrenze.
-- **Status:** `rust` (Debuff, Zahl = Stapel, reinigbar). Tooltip EN:
-  „Rust N: the first N Block gained each round is lost. Cleanse removes Rust, and every Burn tick removes 2.“
-  Affix-Text (`desc`): „Every attack that deals HP damage inflicts 1 Rust (max X) – on heroes and enemies. Rust eats the first Block gained each round.“
-- **Symbol:** Eine Schraubenmutter, halb orange-braun zerfressen, drei Rostflecken; Kontur dunkelbraun. `DBF_COL` `#c0602a`. Animation (`DBF_FX`): orange Rostflocken bröckeln vom Ziel nach unten, kurzes Knistern; Klang: trockenes Kratzen + leises Metallknarzen.
-- **Icon Affix-Leiste:** dieselbe Mutter. `AFX_COL.rust = '#d0783a'`.
-- **Gegenspiel:** Cleanse-Karten werden wertvoll; Burn-Klassen entrosten Gegner (Nachteil) bzw. sich selbst (Vorteil). Tanks/Block-Decks leiden am meisten – gewollt, Biom-Thema „Rüstung rostet“. ⚠ Für Block-Helden (Thornwarden, Paladin) spürbar härter als Stoneskin/Iron Veins. Bei Rust 3 verliert ein Held ~3 Block pro Runde, also etwa so viel wie Stoneskin gibt – vertretbar.
+### Rust [Nutzer, Rev. 4 06.12.] – `rust`
+- **Regel:** Jede Rust-Stufe **negiert eine ganze Block-Gabe**: das nächste Mal, wenn die Einheit Block erhielte (egal wie viel; alle Blockwerte dieser einen Gabe inkl. Gems/Buffs), gibt es keinen Block und 1 Rust wird verbraucht. Ein `gainBlock`-Aufruf = eine Gabe (Block zweimal = 2 Gaben, Block für ALLE = pro Held eine Gabe). Ausnahme: Holy Retribution (+1 Block des Thornwarden) ist keine eigene Gabe. Max `rustMax` = 2 (+1 ab Biom-Stufe 2).
+- **Quellen:** Affix: zu Rundenbeginn 1 Rust auf einen zufälligen Helden (ab Biom-Stufe 2 auf zwei Helden, rng, Koop-sicher). Gegner: Rust Alchemist (Corroding Mist alle Helden 1, Acid Flask 1), Spring-Heel Stalker (Rusty Shiv 1), Archimedes Grabber Arm (Haul In, 1 Rust auf den herangezogenen Helden; thematisch: die ölige Greifzange hält ihn fest und verklemmt seine Panzerung).
+- **Entfernen:** Cleanse entfernt alle Rust (ein Debuff). Jeder Burn-Tick entfernt 2 Rust (bleibt: Gegenspiel).
+- **Balance-Begründung:** alt: bis 3 Rust fraß je Held ~3 Block/Runde (Team ≈ 6/Runde). Neu: 1 Stufe = 1 ganze Gabe (≈ 6 bis 8 Block, Stoneskin-Niveau) pro Runde auf einem Helden, bei 3 bis 4 Helden seltener je Held. Vergleichbar, aber punktueller; Cap verhindert Anhäufen bei Helden ohne Block.
+- **Status:** `rust` (Debuff, Zahl = Stufen, reinigbar). Tooltip EN: „Rust N: the next N times you would gain Block, you gain none instead. Cleanse removes Rust, and every Burn tick removes 2.“
+  Affix-Text: „At the start of each round, a random hero gets 1 Rust (max 2). Each Rust cancels one whole Block gain.“
+- **Symbol:** Schraubenmutter, halb orange-braun zerfressen. `DBF_COL` `#c0602a`. Verbrauch: Rost bröckelt am Helden und am Statussymbol (kurzer Puls), Schwebetext „Rusted!“ (Fehlschlag), Klang Kratzen.
 
 ### Steam Vents [Nutzer] – `steamVents`
 - **Regel:** Alle 2 Runden (Runde 2, 4, 6 …) zu Rundenbeginn, vor dem Heldenzug, schießt ein Dampfstoß aus dem Bodengitter zwischen den Fronten: trifft den **vordersten Helden** und den **vordersten Gegner** für **5 % ihrer max HP** (+1 % pro Biom-Stufe; mind. 1). **Ignoriert Block** (sonst wirkungslos bei 5 %). Taunt lenkt nicht um – es zählt die Position.
@@ -314,7 +312,7 @@ Kurzbeschreibung fürs Intro: „Archimedes Gearheart, the Clockwork King“ –
 ### Arm-Aktionen (Basis; Mk II = verbessert neu gebaut)
 - **Saw Arm – Buzzsaw:** Front Attack 12 (Mk II 15)
 - **Cannon Arm – Back-Row Shell:** Angriff 10 auf den **hintersten** Helden, Splash auf seinen Nachbarn (halb). Taunt lenkt nicht um. 3–4 Helden: zwei hinterste voll. Mk II 13. Solo: trifft den einen Helden.
-- **Grabber Arm – Haul In:** Angriff 6 auf den hintersten Helden und **zieht ihn ganz nach vorn** (die anderen rücken eine Position zurück). Status `hauled` (1 Zug, Flag): „Hauled: dragged to the front by the Grabber Arm.“ Mk II zusätzlich Weak 1. Solo: kein Zug, stattdessen Weak 1.
+- **Grabber Arm – Haul In** (zieht VOR Säge und Kanone; deren Absichten zeigen die Aufstellung danach; Rev. 4: dazu **1 Rust** auf den Helden): Angriff 6 auf den hintersten Helden und **zieht ihn ganz nach vorn** (die anderen rücken eine Position zurück). Status `hauled` (1 Zug, Flag): „Hauled: dragged to the front by the Grabber Arm.“ Mk II zusätzlich Weak 1. Solo: kein Zug, stattdessen Weak 1.
 - **Repair Arm – Patch Up:** heilt den am stärksten beschädigten Arm um 10 und gibt ihm Block 6; ist ein Arm im Neubau, −1 Runde Neubau. Ist alles heil: Block 10 für den Körper. Mk II heilt 14.
 - **Fehlt ein geplanter Arm:** Körper nutzt **Steam Jet** (Angriff 8) als Ersatz.
 

@@ -1,7 +1,7 @@
 /* ===== CITADEL (06.12.) Affixe: Rust, Steam Vents, Wind-Up Key (Entwurf tools/biome_citadel.md Abschnitt 1) =====
    Werte je Biom-POSITION t = S.biomeIdx (0-3), nie nach Biom-Typ.
-   Zustand liegt in Einheiten-Feldern (u._rustAct, u._rustR/_rustEaten, e._wu, e._windR, e._wuTicks) und in e.status.windUp/rust -> Save/Load-sicher. */
-const citAfx = () => { const t = S.biomeIdx || 0; return {rustMax:3 + t, rustBurn:2, ventEvery:2, vent:5 + t, windTurns:4, windStr:1, windStart:t >= 2 ? 1 : 0}; };
+   Rust (Rev. 4, 06.12.): jede Stufe hebt EINE ganze Block-Gabe auf (ein gainBlock-Aufruf), Affix legt zu Rundenbeginn Rust auf zufaellige Helden. Zustand: e._wu, e._windR, e._wuTicks) und in e.status.windUp/rust -> Save/Load-sicher. */
+const citAfx = () => { const t = S.biomeIdx || 0; return {rustMax:2 + (t >> 1), rustPer:t >= 2 ? 2 : 1, rustBurn:2, ventEvery:2, vent:5 + t, windTurns:4, windStr:1, windStart:t >= 2 ? 1 : 0}; };
 (() => {
 const ico = b => `<svg width="16" height="18" viewBox="0 0 40 46">${b}</svg>`, O = '#2a1408';
 /* ---------- Symbole ---------- */
@@ -9,7 +9,7 @@ SVG.citRustIcon = ico(`<path d="M20 4L35 12.5V30L20 38.5L5 30V12.5Z" fill="#a070
 SVG.citVentIcon = ico(`<path d="M5 41H35M8 45V37M20 45V37M32 45V37" stroke="${O}" stroke-width="3.6" stroke-linecap="round"/><path d="M5 41H35M8 45V37M20 45V37M32 45V37" stroke="#9aa2b2" stroke-width="1.6" stroke-linecap="round"/><circle cx="20" cy="30" r="7" fill="#f4f0e8" stroke="#6a6a70" stroke-width="2.4"/><circle cx="14" cy="21" r="6.5" fill="#fff" stroke="#6a6a70" stroke-width="2.4"/><circle cx="26" cy="18" r="7.5" fill="#fff" stroke="#6a6a70" stroke-width="2.4"/><circle cx="20" cy="9" r="6" fill="#f4f0e8" stroke="#6a6a70" stroke-width="2.4"/>`);
 SVG.citKeyIcon = ico(`<path d="M20 25V43M20 36h7M20 42h5" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M20 25V43M20 36h7M20 42h5" stroke="#e0a845" stroke-width="2.6" stroke-linecap="round"/><circle cx="11" cy="14" r="8" fill="#e0a845" stroke="${O}" stroke-width="3"/><circle cx="29" cy="14" r="8" fill="#e0a845" stroke="${O}" stroke-width="3"/><rect x="10" y="9" width="20" height="12" fill="#f0c060" stroke="${O}" stroke-width="3"/><rect x="11.5" y="10.5" width="17" height="9" fill="#f0c060"/><circle cx="11" cy="14" r="3" fill="#6a4418"/><circle cx="29" cy="14" r="3" fill="#6a4418"/>`);
 /* ---------- Status ---------- */
-STATUS.rust = {icon:'citRustIcon', tip:n => `Rust ${n}: the first ${n} Block gained each round is lost. Cleanse removes Rust, and every Burn tick removes ${citAfx().rustBurn}.`};
+STATUS.rust = {icon:'citRustIcon', tip:n => `Rust ${n}: the next ${n} time${n > 1 ? 's' : ''} you would gain Block, you gain none instead. Cleanse removes Rust, and every Burn tick removes ${citAfx().rustBurn}.`};
 STATUS.windUp = {icon:'citKeyIcon', locked:true, tip:(n) => { const a = citAfx(); return `Wind-Up ${n}: gains ${a.windStr} Strength at the start of each of its next ${n} turns${a.windStart ? ` (the first tick gives ${a.windStr + 1})` : ''}. A skipped turn still winds down, but gives no Strength.`; }};
 DEBUFF_SET.add('rust'); HERO_DEBUFF_KEYS.push('rust'); ENEMY_DEBUFFS.push('rust'); try { STATUS_LABEL.rust = 'Rust'; STATUS_LABEL.windUp = 'Wind-Up'; } catch(e){}
 Object.assign(DBF_COL, {rust:'#c0602a'});
@@ -17,11 +17,11 @@ const FXI = (u, body, d, o = {}) => { try { AX.icon(u, `<svg viewBox="-20 -24 40
 DBF_FX.rust = (u, c, d) => { FXI(u, `<path d="M0 -18L15 -9.5V8L0 16.5L-15 8V-9.5Z" fill="#a0702e" stroke="${O}" stroke-width="2.6" stroke-linejoin="round"/><circle r="5.5" fill="${O}"/><circle cx="-8" cy="-6" r="3.6" fill="#d0702a"/><circle cx="8" cy="5" r="4" fill="#c8601e"/>`, d);
   AX.sparks(u, [c, '#8a4a1a', '#e08a3a'], 9, {dir:Math.PI / 2, spread:1.6, dist:46, sz:5, shape:'shard', grav:70, spin:3, delay:d + 260, dur:700}); };
 /* ---------- Affixe ---------- */
-AFFIXES.rust = {name:'Rust', icon:'citRustIcon', get desc(){ return `Every attack that deals HP damage inflicts 1 Rust (max ${citAfx().rustMax}) on heroes and enemies. Rust eats the first Block gained each round.`; }};
+AFFIXES.rust = {name:'Rust', icon:'citRustIcon', get desc(){ return `At the start of each round, ${citAfx().rustPer > 1 ? citAfx().rustPer + ' random heroes get' : 'a random hero gets'} 1 Rust (max ${citAfx().rustMax}). Each Rust cancels one whole Block gain.`; }};
 AFFIXES.steamVents = {name:'Steam Vents', icon:'citVentIcon', get desc(){ const a = citAfx(); return `Every ${a.ventEvery === 2 ? '2nd' : a.ventEvery + 'th'} round, a burst of steam hits the frontmost hero and the frontmost enemy for ${a.vent}% of their max HP. Ignores Block.`; }};
 AFFIXES.windUpKey = {name:'Wind-Up Key', icon:'citKeyIcon', get desc(){ const a = citAfx(); return `Enemies start wound up: +${a.windStr} Strength at the start of each of their first ${a.windTurns} turns${a.windStart ? ' (the first tick gives +' + (a.windStr + 1) + ')' : ''}. Skipped turns give nothing.`; }};
 Object.assign(AFX_COL, {rust:'#d0783a', steamVents:'#e8e8e0', windUpKey:'#f0c070'});
-GLOSS_STATUS.push(['citRustIcon', 'Rust', 'Debuff from the Clockwork Citadel: the first Block you gain each round is lost, as much as the Rust stacks. Every attack that deals HP damage adds 1. Cleanse removes it, and every Burn tick removes 2.'],
+GLOSS_STATUS.push(['citRustIcon', 'Rust', 'Debuff from the Clockwork Citadel: each Rust cancels one whole Block gain (all Block of that card or effect). Cleanse removes it, and every Burn tick removes 2.'],
   ['citKeyIcon', 'Wind-Up', 'Enemy buff from the Clockwork Citadel: gains Strength at the start of each of its next turns. A skipped turn (Frozen, Stun) still winds down but gives nothing. Unremovable.'],
   ['citVentIcon', 'Steam Vents', 'Biome affix of the Clockwork Citadel: every 2nd round steam hits the frontmost hero and the frontmost enemy. Ignores Block.']);
 
@@ -32,23 +32,15 @@ const rustOn = () => S.affix === 'rust' && !PREVIEW;
   applyStatus = function(u, key, n){
     if(key === 'rust' && n > 0){ const mx = citAfx().rustMax, cur = (u.status && u.status.rust) || 0; n = Math.min(n, mx - cur); if(n <= 0) return; }
     return _as.call(this, u, key, n); }; }
-{ const _dd = dealDamage;
-  dealDamage = function(t, amount){
-    const r = _dd.apply(this, arguments);
-    try { const a = S.actor;
-      if(rustOn() && r > 0 && t && !t.dead && a && !!a.hero !== !!t.hero && !S.dotTick){
-        if(t._rustAct !== S.citAid){ t._rustAct = S.citAid; applyStatus(t, 'rust', 1); } } } catch(e){}
-    return r; }; }
-{ const _gb = gainBlock;
+{ const _gb = gainBlock;                                            // Jede Rust-Stufe hebt EINE ganze Block-Gabe auf (ein gainBlock-Aufruf = eine Gabe, mit Gems/Buffs)
   gainBlock = function(u, amount, fromCard){
-    try { if(amount > 0 && u && u.status && u.status.rust){
-        if(u._rustR !== S.round){ u._rustR = S.round; u._rustEaten = 0; }
-        const left = Math.max(0, u.status.rust - (u._rustEaten || 0)), eat = Math.min(amount, left);
-        if(eat > 0){
-          if(!PREVIEW) u._rustEaten = (u._rustEaten || 0) + eat;
-          amount -= eat;
-          if(!PREVIEW){ try { AX.sparks(u, ['#c0602a', '#8a4a1a'], 5, {dir:Math.PI / 2, spread:1.4, dist:30, sz:4, shape:'shard', grav:60, dur:520}); citSfx('rust'); const ic = u.el && u.el.querySelector('.st-rust, [data-st="rust"]'); if(ic) ic.animate([{transform:'scale(1)'}, {transform:'scale(1.35)'}, {transform:'scale(1)'}], 320); } catch(e){} }
-          if(amount <= 0) return; } } } catch(e){}
+    try { if(amount > 0 && u && u.status && u.status.rust > 0 && !(u.hero && u.spec === 'templar' && !fromCard && amount === 1 && S.actor === u)){   // (Holy Retribution des Thornwarden: +1 Block nach jeder Nicht-Angriffskarte ist keine eigene Gabe fuer Rust)
+        if(PREVIEW) return;
+        u.status.rust--; if(u.status.rust <= 0) delete u.status.rust;
+        try { floatText(u, 'Rusted!', 'status-f'); AX.sparks(u, ['#c0602a', '#8a4a1a', '#e08a3a'], 8, {dir:Math.PI / 2, spread:1.4, dist:34, sz:4, shape:'shard', grav:70, spin:3, dur:640}); citSfx('rust');
+          const ic = u.el && u.el.querySelector('.st-rust, [data-st="rust"]'); if(ic) ic.animate([{transform:'scale(1)'}, {transform:'scale(1.45) rotate(-12deg)'}, {transform:'scale(1)'}], 360);
+          const bl = u.el && u.el.querySelector('.block, .blk, .bar-block'); if(bl) AX.sparks(u, ['#c0602a', '#d88a3a'], 4, {dir:Math.PI / 2, spread:1, dist:20, sz:3, shape:'shard', grav:60, delay:120, dur:500}); } catch(e){}
+        updateUnit(u); return; } } catch(e){}
     return _gb.call(this, u, amount, fromCard); }; }
 { const _lh = loseHP;
   loseHP = function(t, amount, cls){
@@ -81,13 +73,9 @@ function citWindTick(e){
     return r; }; }
 const KEYSVG = `<svg viewBox="0 0 40 46" width="22" height="26"><path d="M20 25V43M20 36h7M20 42h5" stroke="${O}" stroke-width="6" stroke-linecap="round"/><path d="M20 25V43M20 36h7M20 42h5" stroke="#e0a845" stroke-width="2.6" stroke-linecap="round"/><circle cx="11" cy="14" r="8" fill="#e0a845" stroke="${O}" stroke-width="3"/><circle cx="29" cy="14" r="8" fill="#e0a845" stroke="${O}" stroke-width="3"/><rect x="10" y="9" width="20" height="12" fill="#f0c060" stroke="${O}" stroke-width="3"/><rect x="11.5" y="10.5" width="17" height="9" fill="#f0c060"/></svg>`;
 { const st = document.createElement('style'); st.textContent = `.cit-key{position:absolute;right:-6px;top:38%;width:22px;height:26px;z-index:4;pointer-events:none;filter:drop-shadow(0 1px 1px #000)}.cit-key svg{display:block;transition:transform .45s cubic-bezier(.5,0,.3,1.4)}
-#citVent{position:absolute;z-index:6;width:74px;height:74px;margin:-37px 0 0 -37px;pointer-events:auto;cursor:help}
-#citVent .cv-g{position:absolute;inset:0;border-radius:50%;border:3px solid #1c1014;background:radial-gradient(circle at 38% 30%,#f4f0e8,#b8b4a8 70%,#6a665a);box-shadow:0 3px 8px #000}
-#citVent .cv-n{position:absolute;inset:0;display:grid;place-items:center;font:800 28px Inter,sans-serif;color:#2a1a10}
-#citVent .cv-r{position:absolute;inset:-10px;border-radius:50%;box-shadow:0 0 0 0 rgba(255,150,50,0);transition:box-shadow .5s}
-#citVent.warm .cv-r{box-shadow:0 0 26px 8px rgba(255,140,40,.65);animation:cvPulse 1s ease-in-out infinite}
-#citVent.warm .cv-g{background:radial-gradient(circle at 38% 30%,#ffe8c0,#e0a060 70%,#8a4a20)}
-@keyframes cvPulse{50%{opacity:.45}}`; document.head.appendChild(st); }
+.bl-affix{position:relative}.bl-affix .cv-badge{position:absolute;right:-5px;bottom:-5px;min-width:15px;height:15px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:#f4f0e8;color:#2a1a10;border:1.5px solid #1c1014;font:800 11px/12px Inter,sans-serif;text-align:center;pointer-events:none;box-shadow:0 1px 3px #000}
+.bl-affix.cv-warm{animation:cvPulse 1.1s ease-in-out infinite}.bl-affix.cv-warm .cv-badge{background:#ffd8a0;border-color:#8a4a20}
+@keyframes cvPulse{0%,100%{filter:none;box-shadow:0 0 0 0 rgba(255,150,50,0)}50%{filter:brightness(1.25);box-shadow:0 0 12px 3px rgba(255,150,50,.5);border-radius:8px}}`; document.head.appendChild(st); }
 { const _uu = updateUnit;
   updateUnit = function(u){
     const r = _uu.apply(this, arguments);
@@ -98,21 +86,23 @@ const KEYSVG = `<svg viewBox="0 0 40 46" width="22" height="26"><path d="M20 25V
 
 /* ---------- Steam Vents ---------- */
 const ventN = () => (S.round % 2 === 0 ? 2 : 1);                      // Runden bis zum naechsten Stoss (ab Rundenbeginn)
-function ventGauge(){
-  let el = document.getElementById('citVent');
+function ventGauge(){                                                // Zaehler am Affix-Symbol der oberen Leiste (kein Objekt mehr im Kampffeld)
+  const old = document.getElementById('citVent'); if(old) old.remove();
+  const ax = document.querySelector('#biomeLbl .bl-affix'); if(!ax) return;
   const on = S.affix === 'steamVents' && S.runActive && inCombat() && S.enemies && S.enemies.length;
-  if(!on){ if(el) el.remove(); return; }
-  if(!el){ el = document.createElement('div'); el.id = 'citVent'; el.innerHTML = '<div class="cv-r"></div><div class="cv-g"></div><div class="cv-n"></div>'; document.getElementById('stage').appendChild(el); }
-  const fl = document.getElementById('floor'), st = document.getElementById('stage'), k = typeof stageScale === 'function' ? stageScale() : 1;
-  if(fl && st){ const fr = fl.getBoundingClientRect(), sr = st.getBoundingClientRect(); el.style.left = '640px'; el.style.top = ((fr.top - sr.top) / k + 38) + 'px'; }
-  const n = ventN(), a = citAfx(); el.classList.toggle('warm', n === 1); el.querySelector('.cv-n').textContent = n;
-  el.dataset.tip = `Steam Vents: in ${n} round${n > 1 ? 's' : ''}`;
-  el._tipHtml = `<b>Steam Vents</b>In ${n} round${n > 1 ? 's' : ''}, steam bursts between the front lines. The frontmost hero and the frontmost enemy take damage equal to ${a.vent}% of their max HP. Ignores Block.<div class="tpsub">Biome affix</div>`;
+  let bd = ax.querySelector('.cv-badge');
+  if(!on){ if(bd) bd.remove(); ax.classList.remove('cv-warm'); return; }
+  const n = ventN(), a = citAfx();
+  if(!bd){ bd = document.createElement('span'); bd.className = 'cv-badge'; ax.appendChild(bd); }
+  if(bd.textContent !== String(n)) bd.textContent = n;
+  ax.classList.toggle('cv-warm', n === 1);
+  const tip = `<div class="tpsub">Next steam burst in ${n} round${n > 1 ? 's' : ''}${n === 1 ? ' (the vents glow)' : ''}.</div>`;
+  if(ax._tipHtml && !ax._tipHtml.includes('Next steam burst')) ax._tipHtml += tip; else if(ax._tipHtml) ax._tipHtml = ax._tipHtml.replace(/<div class="tpsub">Next steam burst[\s\S]*?<\/div>/, tip);
 }
 setInterval(() => { try { ventGauge(); } catch(e){} }, 300);
 window.citVentBurst = async () => {
   const a = citAfx(), he = afxHist('steamVents'), hero = formationLiving()[0], en = alive()[0], tg = [hero, en].filter(Boolean);
-  try { gxAffixFlash('Steam Vents!', '#e8e8e0'); citSfx('steam'); const g = document.getElementById('citVent');
+  try { gxAffixFlash('Steam Vents!', '#e8e8e0'); citSfx('steam'); const g = document.querySelector('#biomeLbl .bl-affix');
     if(g) g.animate([{transform:'scale(1)'}, {transform:'scale(1.4)'}, {transform:'scale(1)'}], 500);
     tg.forEach(u => { AX.sparks(u, ['#ffffff', '#e8e4dc', '#cfc8bc'], 14, {at:'feet', dir:-Math.PI / 2, spread:1.1, dist:90, sz:13, shape:'dust', grow:true, delay:0, dur:900}); }); await sleep(420); } catch(e){}
   for(const u of tg){ const d = Math.max(1, Math.round(u.maxHp * a.vent / 100)); loseHP(u, d, 'dmg'); }
@@ -127,3 +117,15 @@ window.citVentBurst = async () => {
     else if(S.affix === 'steamVents' && S.round % 2 === 1){ try { citSfx('hiss'); } catch(e){} } };
 }
 })();
+/* Rust-Affix: zu Rundenbeginn bekommen zufaellige Helden 1 Rust (rng, Koop-deterministisch) */
+{ const _ar2 = affixRoundStart;
+  affixRoundStart = async function(){
+    await _ar2.apply(this, arguments);
+    try { if(S.affix === 'rust' && !PREVIEW){ const a = citAfx(), L = shuffle(living().filter(h => (h.status.rust | 0) < a.rustMax)).slice(0, a.rustPer);
+        if(L.length){ try { gxAffixFlash('Rust', '#d0783a'); } catch(e){} for(const h of L) applyStatus(h, 'rust', 1); await sleep(300); } } } catch(e){ console.error('rust affix', e); } }; }
+
+/* Cleanse entfernt ALLE Rust-Stufen auf einmal (zaehlt als ein Debuff, wie im Entwurf) */
+{ const _kc2 = krCleanse;
+  krCleanse = function(h, n){ if(h && h.status && h.status.rust > 0 && n > 0){ delete h.status.rust; n--; if(!PREVIEW){ try { AX.sparks(h, ['#c0602a', '#e08a3a'], 6, {dir:Math.PI / 2, spread:1.4, dist:30, sz:4, shape:'shard', grav:60, dur:520}); } catch(x){} updateUnit(h); }
+      if(n <= 0){ if(!PREVIEW){ try { floatText(h, 'Cleansed', 'heal-f'); } catch(x){} } return; } }
+    return _kc2.call(this, h, n); }; }
