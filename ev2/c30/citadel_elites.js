@@ -135,28 +135,40 @@ function citPlaceRider(){
     const ms = m.el.querySelector('.sprite svg'), rs = rd.el.querySelector('.sprite svg'); if(!ms || !rs) return;
     rd.el.classList.add('cit-rider'); m.el.classList.add('cit-mount');
     const f = citLS(rd.el), fm = citLS(m.el), R = el => el.getBoundingClientRect();
+    /* Ruhe-Geometrie (06.12.): nur Layout-Boxen (offset*), keine Transforms. Sprite-Wippen, Angriffs-Posen (eliteatk), Treffer-Wackeln
+       und das Absichten-Wippen verschieben so weder Reiter noch Leisten/Namensschilder. */
+    const LR = (el, u) => { const root = u.el, k = u === m ? fm : f; let x = 0, y = 0, q = el;
+      while(q && q !== root){ x += q.offsetLeft; y += q.offsetTop; q = q.offsetParent; }
+      if(q !== root) return R(el); const r = R(root), L = r.left + (x + root.clientLeft) * k, T = r.top + (y + root.clientTop) * k, w = el.offsetWidth * k, h = el.offsetHeight * k;
+      return {left:L, top:T, width:w, height:h, right:L + w, bottom:T + h}; };
+    const SP = u => { const sp = u.el.querySelector('.sprite'), r = LR(sp, u), k = u === m ? fm : f, cs = getComputedStyle(sp);   // Figur = Sprite-Box (das SVG fuellt sie aus)
+      const sc = cs.scale && cs.scale !== 'none' ? cs.scale.split(' ').map(parseFloat) : [1], sx = sc[0] || 1, sy = sc[1] || sx;   // feste Groesse (scale-Eigenschaft); Animationen laufen ueber transform
+      const tr = cs.translate && cs.translate !== 'none' ? cs.translate.split(' ').map(parseFloat) : [0, 0], o = cs.transformOrigin.split(' ').map(parseFloat);
+      const L = r.left + ((o[0] || 0) * (1 - sx) + (tr[0] || 0)) * k, T = r.top + ((o[1] || 0) * (1 - sy) + (tr[1] || 0)) * k, w = r.width * sx, h = r.height * sy;
+      return {left:L, top:T, width:w, height:h, right:L + w, bottom:T + h}; };
     /* 1) Reiter-HUD an den Kopf: Abstand Statuszeile -> Helmspitze ueber den Sprite-Rand verkleinern */
-    { const sp = rd.el.querySelector('.sprite'), st = rd.el.querySelector(':scope > .statuses'), b = R(rs);
-      const head = b.top + 36 * b.height / 216, gap = head - R(st).bottom, mt = parseFloat(sp.style.marginTop) || 0;
+    { const sp = rd.el.querySelector('.sprite'), st = rd.el.querySelector(':scope > .statuses'), b = SP(rd);
+      const head = b.top + 36 * b.height / 216, gap = head - LR(st, rd).bottom, mt = parseFloat(sp.style.marginTop) || 0;
       if(Math.abs(gap - 5 * f) > 1) sp.style.marginTop = Math.round(mt - (gap - 5 * f) / f) + 'px'; }
     /* 2) Reiter-Sprite auf den Sattel */
-    { const a = R(ms), b = R(rs), k = f;
+    { const a = SP(m), b = SP(rd), k = f;
       const sx = a.width / 236, sy = a.height / 266, wantX = a.left + 150 * sx - 85 * b.width / 150, wantY = a.top + 94 * sy - 172 * b.height / 216;
-      const cl = parseFloat(rd.el.style.left) || 0, ct = parseFloat(rd.el.style.top) || 0;
-      rd.el.style.left = (cl + (wantX - b.left) / k) + 'px'; rd.el.style.top = (ct + (wantY - b.top) / k) + 'px'; }
-    const a = R(ms), b = R(rs), ru = R(rd.el), mu = R(m.el);
+      const cl = parseFloat(rd.el.style.left) || 0, ct = parseFloat(rd.el.style.top) || 0, nl = cl + (wantX - b.left) / k, nt = ct + (wantY - b.top) / k;
+      if(Math.abs(nl - cl) > .5 || Math.abs(nt - ct) > .5){ rd.el.style.left = Math.round(nl) + 'px'; rd.el.style.top = Math.round(nt) + 'px'; } }
+    const a = SP(m), b = SP(rd), ru = R(rd.el), mu = R(m.el);
     /* 3) Mammut-HUD ueber den Mammutkopf, ohne den Reiter-HUD zu beruehren */
-    { const bar = m.el.querySelector(':scope > .bars'), dx0 = parseFloat(m.el.style.getPropertyValue('--citdx')) || 0, br = R(bar);
-      const nat = br.left + br.width / 2 - dx0 * fm, headX = a.left + 74 * a.width / 236;
-      const rb = R(rd.el.querySelector(':scope > .bars')), rTop = R(rd.el.querySelector(':scope > .intent')).top, mBot = R(m.el.querySelector(':scope > .statuses')).bottom;
+    const dx0 = parseFloat(m.el.style.getPropertyValue('--citdx')) || 0; let dxN = dx0;
+    { const bar = m.el.querySelector(':scope > .bars'), br = LR(bar, m);
+      const nat = br.left + br.width / 2, headX = a.left + 74 * a.width / 236;
+      const rb = LR(rd.el.querySelector(':scope > .bars'), rd), rTop = LR(rd.el.querySelector(':scope > .intent'), rd).top, mBot = LR(m.el.querySelector(':scope > .statuses'), m).bottom;
       let cx = headX; if(mBot > rTop - 4 * f) cx = Math.min(cx, rb.left - 26 * f - br.width / 2);   // hoehengleich: nie ueberlappen
       else cx = Math.max(Math.min(cx, rb.left - 26 * f - br.width / 2), a.left - 56 * fm + 22 * fm + br.width / 2);   // sonst moeglichst links neben den Reiter, aber nicht weit ueber das Mammut hinaus
-      const dx = Math.round((cx - nat) / fm); if(dx !== dx0) m.el.style.setProperty('--citdx', dx + 'px'); }
-    /* 4) Namensschilder rechts neben der Absicht */
-    for(const u of [m, rd]){ const t = citTagEl(u), uf = u === m ? fm : f, ur = u === m ? mu : ru, it = u.el.querySelector(':scope > .intent'), bar = R(u.el.querySelector(':scope > .bars'));
-      const ir = R(it), vis = !it.classList.contains('hidden') && ir.width > 4;
-      const x = vis ? ir.right + 5 * uf : bar.left + bar.width / 2 - t.offsetWidth * uf / 2, y = bar.top - 21 * uf - t.offsetHeight * uf / 2;
-      t.style.left = Math.round((x - ur.left) / uf) + 'px'; t.style.top = Math.round((y - ur.top) / uf) + 'px'; }
+      dxN = Math.round((cx - nat) / fm); if(Math.abs(dxN - dx0) > 1) m.el.style.setProperty('--citdx', dxN + 'px'); else dxN = dx0; }
+    /* 4) Namensschilder rechts neben der Absicht (Absicht ohne ihr Wippen gemessen) */
+    for(const u of [m, rd]){ const t = citTagEl(u), uf = u === m ? fm : f, ur = u === m ? mu : ru, it = u.el.querySelector(':scope > .intent'), sh = u === m ? dxN * fm : 0;
+      const ir = LR(it, u), bar = LR(u.el.querySelector(':scope > .bars'), u), vis = !it.classList.contains('hidden') && ir.width > 4;
+      const x = vis ? ir.right + sh + 5 * uf : bar.left + sh + bar.width / 2 - t.offsetWidth * uf / 2, y = bar.top - 21 * uf - t.offsetHeight * uf / 2;
+      const L = Math.round((x - ur.left) / uf) + 'px', T = Math.round((y - ur.top) / uf) + 'px'; if(t.style.left !== L) t.style.left = L; if(t.style.top !== T) t.style.top = T; }
     /* 5) Namen unten nebeneinander: "ELITE Grimhorn   Brann" */
     { const mn = m.el.querySelector(':scope > .uname'), rn = rd.el.querySelector(':scope > .uname');
       if(mn && rn){ if(!rn.dataset.cit){ rn.dataset.cit = 1; for(const n of rn.childNodes) if(n.nodeType === 3 && n.textContent.trim()) n.textContent = CIT_NM.grimrider; }
