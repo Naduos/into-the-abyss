@@ -28,7 +28,7 @@ async function renderInc(name, secs, sr = 44100){
   const bus = songBus(ctx, g); let t = 0.05, i = 0;
   const fill = until => { while(t < Math.min(until, secs)){ t += scheduleBar(bus, song, bs[i], t); i++; if(i >= bs.length) i = song.loopBar || 0; } };
   fill(3);
-  for(let k = 1; k * 2 < secs; k++){ const at = k * 2; ctx.suspend(at).then(() => { fill(at + 3); ctx.resume(); }); }
+  for(let k = 1; k * 2 < secs - 1; k++){ const at = k * 2; ctx.suspend(at).then(() => { fill(at + 4); ctx.resume(); }, () => fill(secs)); }
   return ctx.startRendering();
 }
 (async () => {
