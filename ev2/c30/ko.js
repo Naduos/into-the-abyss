@@ -257,46 +257,90 @@ function koPunchPlan(h, hiRoll){
 }
 const koPunchHealPv = (h, hiRoll) => koPunchPlan(h, hiRoll).heal;
 /* Fury-Tooltip neu: alle Zahlen aus koPunchPlan (vorher alte Formel: Strength fehlte im Schlag, Ziel-Max-HP fehlte im Tooltip) */
-furyTipHTML = function(h){
+furyTipHTML = function(h){                                               // 07.12.: neu gestaltet – Kopfzeile mit Kartenbild statt Mini-Karte, Zeilen Label/Wert, Abschnitte
   const c = punchCardOf(h); if(!c) return '';
-  const s = stats(c), st = h.status, fury = st.fury || 0, L = [];
+  const d = cardD(c), s = stats(c), st = h.status, fury = st.fury || 0;
   const lo = koPunchPlan(h, false), hi = koPunchPlan(h, true), rng = (a, b) => a === b ? `${a}` : `${a}–${b}`;
   const main = lo.list[0], hits = lo.hits || ((s.punchHits || 1) + (st.combo || 0));
-  L.push(`Card: <b>${rng(s.punchDmg, s.punchDmg + (s.punchRange || 0))}</b> damage${s.punchHits > 1 ? ` × ${s.punchHits}` : ''}${c.upgraded || isFoil(c) || c.gems.length ? ' <i>(upgrades & gems included)</i>' : ''}`);
-  L.push(`10% of your Max HP (${h.maxHp}): <b>+${Math.round(h.maxHp * KO_HP_PCT)}</b> per hit`);
-  if(main && s.punchEhp) L.push(`${s.punchEhp}% of the target's Max HP (${main.maxHp}): <b>+${koEhp(s, main)}</b> per hit`);
-  if(st.training) L.push(`Training: <b>+${st.training}</b> per hit`);
-  if(st.strength) L.push(`Strength: <b>+${st.strength}</b> per hit`);
-  if(st.power) L.push(`Wind-Up: <b>+${st.power * POWER_DMG}</b> on the first hit (used up)`);
-  if(h.koLast) L.push(`Last Resort: <b>+${koLastBonus(h)}</b> per hit, hits every enemy`);
-  if(h.koAM) L.push('All Mighty: <b>double</b> damage');
-  if(lo.bonus) L.push(`<b>Overcharged:</b> +1 punch at <b>${Math.round(lo.bonus * 100)}%</b>${lo.bonus < 1 ? ' <i>(20 Fury: 120%)</i>' : ''}`);
-  if(h.koOver) L.push(`Overcharge: <b>+${Math.max(0, fury - FURY_NEED) * 10}%</b> damage`);
-  if(st.combo) L.push(`Combo: <b>+${st.combo}</b> hit${st.combo > 1 ? 's' : ''}`);
-  if(st.reach) L.push(`Reach: <b>+${st.reach}</b> enem${st.reach > 1 ? 'ies' : 'y'}`);
-  if(s.punchExtra) L.push(`Gems: <b>+${s.punchExtra}</b> enem${s.punchExtra > 1 ? 'ies' : 'y'}`);
-  if((h.koTimes || 1) > 1) L.push(`Repeats: the punch lands <b>${h.koTimes}×</b>`);
-  if(lo.reps > 1) L.push(`Thousand Cuts: the whole punch fires <b>${lo.reps}×</b>`);
-  if(h.koFeint) L.push('Feint: ignores Block');
-  if(s.punchLeech) L.push(`Vampire: heal <b>${s.punchLeech}</b> per hit (max ${s.punchLeechCap})`);
-  if(s.punchRange) L.push(st.maxRange ? `Overload: lightning always at its maximum (+${s.punchRange})` : `Lightning: <b>+0–${s.punchRange}</b> per hit`);
-  for(const [k, n] of [['poison', s.punchFx.poison], ['burn', s.punchFx.burn], ['weak', s.punchFx.weak], ['vulnerable', s.punchFx.vuln], ['ice', s.punchFx.ice]]) if(n) L.push(`Applies <b>${n}</b> ${STATUS_LABEL[k]} per hit`);
+  const row = (l, v, cls = '') => `<div class="ft2r${cls ? ' ' + cls : ''}"><span class="ft2l">${l}</span><span class="ft2v">${v}</span></div>`;
+  const sec = (t, rows) => rows.length ? `<div class="ft2s"><div class="ft2h">${t}</div>${rows.join('')}</div>` : '';
+  const D = [], Hh = [], E = [], Hl = [];
+  D.push(row(`Card${c.upgraded || isFoil(c) || c.gems.length ? ' <i>(upgrades and gems included)</i>' : ''}`, rng(s.punchDmg, s.punchDmg + (s.punchRange || 0))));
+  D.push(row(`10% of Max HP <i>(${h.maxHp})</i>`, `+${Math.round(h.maxHp * KO_HP_PCT)}`));
+  if(main && s.punchEhp) D.push(row(`${s.punchEhp}% of the target's Max HP <i>(${main.maxHp})</i>`, `+${koEhp(s, main)}`));
+  if(st.training) D.push(row('Training', `+${st.training}`));
+  if(st.strength) D.push(row('Strength', `+${st.strength}`));
+  if(st.power) D.push(row('Wind-Up <i>(first hit, used up)</i>', `+${st.power * POWER_DMG}`));
+  if(h.koLast) D.push(row('Last Resort <i>(hits every enemy)</i>', `+${koLastBonus(h)}`));
+  if(s.punchRange) D.push(row(st.maxRange ? 'Overload <i>(lightning always maximum)</i>' : 'Lightning', st.maxRange ? `+${s.punchRange}` : `+0–${s.punchRange}`));
   if(main){ const ms = main.status;
-    if(ms.mark) L.push(`Mark on ${main.name}: <b>+${Math.min(MARK_CAP, ms.mark)}%</b> damage`);
-    if(ms.vulnerable) L.push(`Vulnerable on ${main.name}: <b>+${Math.round((VULN_MULT - 1) * 100)}%</b> damage`);
-    if(ms.owed) L.push(`Payback owed by ${main.name}: <b>+${ms.owed}</b> on the first hit`); }
-  if(s.punchLs) L.push(`Blood gem: heal <b>${s.punchLs}%</b> of each hit`);
-  if(st.weak) L.push(`<span class="ftneg">Weak: damage reduced</span>`);
+    if(ms.owed) D.push(row(`Payback owed by ${main.name} <i>(first hit)</i>`, `+${ms.owed}`));
+    if(ms.mark) D.push(row(`Mark on ${main.name}`, `+${Math.min(MARK_CAP, ms.mark)}%`));
+    if(ms.vulnerable) D.push(row(`Vulnerable on ${main.name}`, `+${Math.round((VULN_MULT - 1) * 100)}%`)); }
+  if(h.koAM) D.push(row('All Mighty', '×2'));
+  if(h.koOver) D.push(row('Overcharge', `+${Math.max(0, fury - FURY_NEED) * 10}%`));
+  if(st.weak) D.push(row('Weak', `−${Math.round((1 - WEAK_MULT) * 100)}%`, 'neg'));
+  Hh.push(row(`Hits per enemy${st.combo ? ` <i>(Combo +${st.combo})</i>` : ''}`, `${hits}`));
+  const enem = Math.max(1, Math.min(1 + (st.reach || 0) + (s.punchExtra || 0), lo.list.length || 1));
+  if(enem > 1) Hh.push(row(`Enemies hit${st.reach && s.punchExtra ? ' <i>(Reach and gems)</i>' : st.reach ? ' <i>(Reach)</i>' : ' <i>(gems)</i>'}`, `${enem}`));
+  if((h.koTimes || 1) > 1) Hh.push(row('Repeats', `${h.koTimes}×`));
+  if(lo.reps > 1) Hh.push(row('Thousand Cuts <i>(whole punch)</i>', `${lo.reps}×`));
+  if(lo.bonus) Hh.push(row('Overcharged bonus punch', `${Math.round(lo.bonus * 100)}%`, 'hot'));
+  if(h.koFeint) Hh.push(row('Feint', 'ignores Block'));
+  for(const [k, n] of [['poison', s.punchFx.poison], ['burn', s.punchFx.burn], ['weak', s.punchFx.weak], ['vulnerable', s.punchFx.vuln], ['ice', s.punchFx.ice]]) if(n) E.push(row(`${STATUS_LABEL[k]} <i>(per hit)</i>`, `${n}`));
+  Hl.push(row('10% of the damage dealt to HP', `${rng(Math.floor(lo.toHp * PUNCH_HEAL), Math.floor(hi.toHp * PUNCH_HEAL))}`));
+  if(s.punchLeech) Hl.push(row(`Vampire <i>(per hit, max ${s.punchLeechCap})</i>`, `${s.punchLeech}`));
+  if(s.punchLs) Hl.push(row('Blood gem <i>(of each hit)</i>', `${s.punchLs}%`));
+  Hl.push(row('Max HP <i>(per hit)</i>', '+1'));
   const T = [...lo.byT.keys()];
-  const next = T.length ? T.map(t => { const a = lo.byT.get(t), b = hi.byT.get(t) || a, mh = lo.mainBy && lo.mainBy.get(t) || 0, ph = lo.bonus ? ` <span>(punch ${mh} + bonus ${a.hp - mh})</span>` : a.hits.length > 1 ? ` <span>(${a.hits.length} hits)</span>` : '';
-      return `<b>${rng(a.hp, b.hp)}</b> damage to ${t.name}${ph}`; }).join(', ') : 'no target';
-  return `<div class="ftip"><div class="ftcard">${makeCard(c).outerHTML}</div><div class="fttxt">
-    <b>Fury ${fury}/${FURY_NEED}</b><span>Every hit taken gives 1 Fury. At ${FURY_NEED} Fury the Counter Punch fires at the start or end of your turn (15 Fury: an extra punch for 60% damage, 20 Fury: 120%)${fury >= KO_BONUS_AT ? ` <b>${fury} Fury: all of it is used up.</b>` : ' All Fury is used up.'}</span>
-    <div class="ftnext">Next Counter Punch: ${next}</div>
-    <ul>${L.map(x => `<li>${x}</li>`).join('')}</ul>
-    <div class="ftheal">Heals <b>${rng(lo.heal, hi.heal)} HP</b> <span>(10% of the damage dealt to HP${s.punchLeech ? ' + Vampire' : ''}, +1 Max HP per hit)</span></div>
-    <span class="ftsm">${alive().some(e => e.status.mark) ? 'Marks on the target add +1% each. ' : ''}Block on the target absorbs damage and does not heal.</span></div></div>`;
+  const next = T.length ? T.map(t => { const a = lo.byT.get(t), b = hi.byT.get(t) || a, mh = lo.mainBy && lo.mainBy.get(t) || 0;
+      const sub = lo.bonus ? `punch ${mh} + bonus ${a.hp - mh}` : a.hits.length > 1 ? `${a.hits.length} hits` : '';
+      return `<div class="ft2t"><span class="ft2n">${rng(a.hp, b.hp)}</span><span class="ft2tn">to ${t.name}${sub ? ` <i>(${sub})</i>` : ''}</span></div>`; }).join('') : '<div class="ft2t"><span class="ft2tn">no target</span></div>';
+  const pct = Math.min(1, fury / KO_BONUS_AT2) * 100, tick = n => `<i class="ft2k${fury >= n ? ' on' : ''}" style="left:${n / KO_BONUS_AT2 * 100}%"><em>${n}</em></i>`;
+  const ready = fury >= FURY_NEED, nRows = D.length + Hh.length + E.length + Hl.length + T.length;
+  const est = 290 + nRows * 20, z = Math.max(.8, Math.min(1.8, Math.max(1, stageScale()), (innerHeight - 16) / est));   // mit der Bühne mitwachsen (große Auflösungen), nie höher als der Bildschirm
+  return `<div class="ftip2${ready ? ' rdy' : ''}" style="zoom:${z.toFixed(3)}"><div class="ft2top"><div class="ft2art r-${d.rarity}">${d.art()}</div><div class="ft2hd"><div class="ft2nm${c.upgraded ? ' upg' : ''}${isFoil(c) ? ' foil' : ''}">${cardName(c)}</div><div class="ft2fu"><span>Fury</span> <span class="ft2fv">${fury}</span><span class="ft2fm">/${FURY_NEED}</span>${ready ? '<span class="ft2go">Ready</span>' : ''}</div></div></div>`
+    + `<div class="ft2bar"><div class="ft2fill" style="width:${pct}%"></div>${tick(FURY_NEED)}${tick(KO_BONUS_AT)}${tick(KO_BONUS_AT2)}</div>`
+    + `<div class="ft2d">Every hit taken gives 1 Fury. At ${FURY_NEED} Fury the Counter Punch fires at the start or end of your turn and uses up all Fury. At ${KO_BONUS_AT} Fury a bonus punch adds 60% damage, at ${KO_BONUS_AT2} Fury 120%.</div>`
+    + `<div class="ft2nx"><div class="ft2h">Next Counter Punch</div>${next}</div>`
+    + sec('Damage per hit', D) + sec('Hits', Hh) + sec('On hit', E)
+    + `<div class="ft2s ft2heal"><div class="ft2h">Healing <span class="ft2hv">${rng(lo.heal, hi.heal)} HP</span></div>${Hl.join('')}</div>`
+    + `<div class="ft2sm">${alive().some(e => e.status.mark) ? 'Marks on the target add +1% each. ' : ''}Block on the target absorbs damage and does not heal.</div></div>`;
 };
+{ const st = document.createElement('style'); st.textContent = `#tip:has(.ftip2){max-width:none;padding:10px 12px;background:#120d19}
+.ftip2{width:380px;max-width:calc(100vw - 40px);white-space:normal;text-align:left;font-size:13px;line-height:1.35;color:#e6def0}
+.ftip2 i{font-style:normal;color:#9a90a8;font-size:11.5px}
+.ft2top{display:flex;align-items:center;gap:10px}
+.ft2art{flex:none;width:52px;height:52px;border-radius:9px;border:2px solid #e0503a;background:radial-gradient(circle at 50% 40%,#5a2a2a,#22141a);box-shadow:0 0 0 1px #000,inset 0 0 8px #0009;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.ft2art svg{width:46px;height:46px}
+.ft2hd{flex:1;min-width:0}
+.ft2nm{font-family:Cinzel,serif;font-weight:800;font-size:15px;color:#ffcf6a;line-height:1.15}
+.ft2nm.foil{background:linear-gradient(90deg,#ffcf6a,#ff9ae0,#8ad8ff,#ffcf6a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ft2fu{margin-top:3px;font-size:12px;color:#cfc6dc;display:flex;align-items:baseline;gap:3px}
+.ft2fv{font-size:18px;font-weight:800;color:#ffb03a;margin-left:2px}.ft2fm{color:#9a90a8;margin-left:-2px}
+.ft2go{margin-left:8px;padding:1px 7px;border-radius:9px;background:#ff8a2a;color:#2a1400;font-weight:800;font-size:11px;letter-spacing:.5px;text-transform:uppercase}
+.ft2bar{position:relative;height:7px;margin:8px 0 16px;border-radius:4px;background:#ffffff14;box-shadow:inset 0 0 0 1px #0008}
+.ft2fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:linear-gradient(90deg,#ff8a2a,#ffcf6a)}
+.ft2k{position:absolute;top:-2px;width:2px;height:11px;margin-left:-1px;background:#ffffff44}.ft2k:last-child{margin-left:-2px}
+.ft2k.on{background:#fff}
+.ft2k em{position:absolute;top:12px;left:50%;transform:translateX(-50%);font-style:normal;font-size:10px;color:#9a90a8}.ft2k:last-child em{left:auto;right:0;transform:none}
+.ft2k.on em{color:#ffcf6a}
+.ft2d{font-size:12.5px;color:#cfc6dc}
+.ft2nx{margin-top:8px;padding:6px 9px;border-radius:8px;background:rgba(255,176,58,.10);border:1px solid rgba(255,176,58,.35)}
+.ft2t{display:flex;align-items:baseline;gap:7px;margin-top:2px}
+.ft2n{font-size:19px;font-weight:800;color:#ffb03a;min-width:30px}
+.ft2tn{flex:1;min-width:0;overflow-wrap:anywhere}
+.ft2s{margin-top:8px;padding-top:6px;border-top:1px solid #ffffff1c}
+.ft2h{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#a89cb8;font-weight:700;display:flex;justify-content:space-between;align-items:baseline}
+.ft2nx .ft2h{color:#ffcf6a}
+.ft2r{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:1px 0}
+.ft2l{flex:1;min-width:0;overflow-wrap:anywhere}
+.ft2v{flex:none;font-weight:800;color:#ffe08a;font-variant-numeric:tabular-nums;text-align:right}
+.ft2r.neg .ft2l,.ft2r.neg .ft2v{color:#ff8a8a}
+.ft2r.hot .ft2v{color:#ffb03a}
+.ft2heal .ft2h{color:#7fe08a}.ft2hv{font-size:14px;letter-spacing:0;text-transform:none;color:#7fe08a;font-weight:800}
+.ft2heal .ft2v{color:#a6f0ae}
+.ft2sm{margin-top:8px;font-size:11px;color:#9a90a8}`; document.head.appendChild(st); }
 /* 01.12.: Name „Counter Punch“ auch in Verlauf, Status-Tooltips und Bell-Edelstein */
 checkPunch = async function(h){ const hi = histBegin(h, 'Counter Punch', true); try { return await checkPunchInner(h); } finally { histEnd(hi); } };
 STATUS.combo.tip = n => `Combo: the next Counter Punch hits ${n} more time${n > 1 ? 's' : ''}.`;
