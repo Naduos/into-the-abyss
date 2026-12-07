@@ -91,7 +91,7 @@ for(const k in HARD_PTXT){
 { const _uu = updateUnit; updateUnit = function(u){                    // Plated Aegis zeigen, solange die Aegis haelt
     try { if(u && u.hpAeg && u.passive && u.status){ if(u.status.aegis) u.passive.hpPlatedAegis = 1; else delete u.passive.hpPlatedAegis; } } catch(x){}   // hpAeg: Flag bleibt, damit die Passive beim naechsten Raise Aegis wiederkommt
     return _uu.apply(this, arguments); }; }
-try { const b = BIOME_ENEMIES.burrower; if(b && b.ai){ const a0 = b.ai; b.ai = function(e){ const it = a0.apply(this, arguments); return hardOn() && it && it.name === 'Ambush' ? {...it, burn:2} : it; }; } } catch(x){}   // Dune Burrower: Ambush + Burn 2
+try { const b = BIOME_ENEMIES.burrower; if(b && b.ai){ const a0 = b.ai, w = function(e){ const it = a0.apply(this, arguments); return hardOn() && it && it.name === 'Ambush' ? {...it, burn:2} : it; }; for(const o of [b, BT.burrower]) if(o && o.ai === a0) o.ai = w; } } catch(x){}   // Dune Burrower: Ambush + Burn 2 (eine Wrapper-Funktion fuer BIOME_ENEMIES und BT, damit der Koop-Schnappschuss sie findet)
 
 /* ---------- Bosse: Zusaetze je Phase (aufgerufen aus malAI/vaAI/khAI in bosses2.js) ---------- */
 function hardBossIt(e, it){
