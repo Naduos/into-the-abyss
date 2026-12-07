@@ -16,7 +16,7 @@ os.makedirs(fonts, exist_ok=True)
 
 # Schriften: dieselben Familien und Stärken wie der Google-Fonts-Link der HTML
 FAMILIES = {'cinzel': [600, 800], 'inter': [400, 600, 800], 'uncial-antiqua': [400],
-            'pirata-one': [400], 'germania-one': [400], 'aladin': [400]}
+            'pirata-one': [400], 'germania-one': [400], 'aladin': [400], 'im-fell-english-sc': [400]}
 css = []
 for fam, weights in FAMILIES.items():
     base = os.path.join(nm, '@fontsource', fam)
