@@ -14,7 +14,7 @@ window.dmOn = dmOn;
   dimDoses:{name:'Diminishing Doses', f:1.10, desc:'Damage over time effects on enemies are capped at 50 stacks.'},
   eliteEscort:{name:'Elite Escort', f:1.05, desc:'Every elite and boss fight adds 1 extra normal enemy.'},
   inflation:{name:'Inflation', f:1.05, desc:'Shop prices and card removal cost 50% more.'},
-  fragileGems:{name:'Fragile Gems', f:1.05, desc:'Gems on removed or lost cards are destroyed.'},
+  fragileGems:{name:'Fragile Gems', f:1.05, desc:'Removed gems are destroyed.'},
   abyssCurse:{name:'Curse of the Abyss', f:1.10, desc:'Every hero starts with 1 Hex in the deck.'},
   shortFuse:{name:'Short Fuse', f:1.10, desc:'Unspent Energy is lost at the end of every turn.'},
   loneWolves:{name:'Lone Wolves', f:1.10, solo:false, desc:'Healing and Block you give to other heroes are 25% weaker.'},
