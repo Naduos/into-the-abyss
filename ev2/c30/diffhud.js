@@ -1,7 +1,7 @@
 /* ===== 07.12.: Schwierigkeit + Hard-Modifiers sichtbar (Topbar im Run, Run-Recap). Nutzt nur die Helfer aus difficulty.js
    (diffIcon, diffModIcon, DIFF_MODS, DIFF_MOD_NAME, diffScoreMult). Optik des Modifiers-Fensters: difficulty.js/.css. ===== */
 const DH_COL = {easy:'#7ed87e', normal:'#a9a2b8', hard:'#ff7a6a'};
-const dhFmt = f => String(parseFloat((+f).toFixed(2))).replace(/^(\d+)$/, '$1.0');
+const dhFmt = f => (+f).toFixed(2);   // immer zwei Nachkommastellen (x1.10, x2.94)
 function diffRunInfo(){
   const k = DIFFS[S.difficulty] ? S.difficulty : 'normal';
   const ids = k === 'hard' && Array.isArray(S.diffMods) ? S.diffMods.filter(id => DIFF_MODS[id]) : [];
