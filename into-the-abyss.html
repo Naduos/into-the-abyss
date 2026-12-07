@@ -2729,8 +2729,8 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 .rc-cs{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;justify-content:center}
 .rc-cards{display:flex;justify-content:space-between;align-items:flex-start;width:100%;max-width:300px;margin:0 auto}
 .rc-mc{position:relative;display:flex;flex-direction:column;align-items:center}
-.rc-mcs{width:81px;height:80px;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
-.rc-mcs>.card{transform-origin:0 0!important;transform:scale(.58)!important;position:absolute!important;left:0!important;top:0!important}
+.rc-mcs{width:92px;height:90px;cursor:zoom-in;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
+.rc-mcs>.card{transform-origin:0 0!important;transform:scale(.58)!important;position:absolute!important;left:11px!important;top:10px!important}
 .rc-cnt{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);padding:1px 9px;border-radius:9px;background:#1b1324;border:1px solid rgba(255,255,255,.14);font:700 12px Cinzel,serif;color:#ecd9a4}
 .rc-gems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rc-gem{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px 0 6px;border-radius:8px;background:rgba(255,255,255,.04);min-width:0}
@@ -2755,6 +2755,12 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 .rc-wait{font:600 14px Inter;color:#a89cbc}
 .rc-back{position:absolute;left:18px;top:14px;right:auto;bottom:auto;width:auto;min-width:0;z-index:5;height:38px;padding:0 18px;border-radius:10px;font:800 15px Cinzel,serif;cursor:pointer}
 .rc-hl{min-width:0;flex:1 1 auto}.rc-sub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Grosse Karte beim Drueberfahren */
+#rcBig{position:fixed;z-index:1100;pointer-events:none;opacity:0;transition:opacity .12s;filter:drop-shadow(0 10px 28px rgba(0,0,0,.75))}
+#rcBig.show{opacity:1}
+#rcBig>.card{position:relative!important;margin:0!important;left:auto!important;top:auto!important;transform:none!important}
+#tip{z-index:1200!important}
 </style><style>/* 07.12.: Schwierigkeitswahl in der Heldenwahl-Fusszeile (ersetzt .hs-cov) */
 .hs-bar .hs-cov{display:none}
 .hs-diff{flex:1;min-width:0;display:grid;grid-template-columns:max-content max-content;justify-content:start;align-items:center;gap:2px 8px;height:44px;grid-template-rows:24px 16px;align-content:center;overflow:visible;font-family:Inter,sans-serif}
@@ -2879,7 +2885,7 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 .fx-crk path{fill:none;stroke-dasharray:1 1;stroke-dashoffset:1;stroke-linecap:round;stroke-linejoin:round;opacity:0;transition:stroke-dashoffset 1s ease-in-out,opacity .2s linear .85s}
 .fx-crk .k{stroke:#050208;stroke-width:2.2}
 .fx-crk .h{stroke:rgba(255,220,240,.13);stroke-width:.9;transform:translate(1.2px,1.4px)}
-.dmod-box.t-b .fx-crk.b path,.dmod-box.t-c .fx-crk path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1s ease-in-out,opacity .1s linear}
+.dmod-box.t-b .fx-crk.b path,.dmod-box.t-c .fx-crk:not(.d) path,.dmod-box.t-d .fx-crk.d path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset 1s ease-in-out,opacity .1s linear}
 .dmod-box.t-c .fx-crk.b .k{stroke-width:2.8}
 .fx-crk.tl{left:5%;top:16px;width:20%;height:96px}
 .fx-crk.tr{right:5%;top:20px;width:20%;height:96px}
@@ -2950,6 +2956,82 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 /* 07.12. (2): Modifiers-Knopf und Faktor 3px tiefer (klarer Abstand zum Hard-Knopf), ohne Layoutverschiebung der Leiste */
 #heroSelect .hs-diff .dmodbtn,.hs-diff .dfac{transform:translateY(3px)}
 #heroSelect .hs-diff .dmodbtn:active{transform:translateY(5px)}
+/* 07.12. (Nutzer): Modifiers-Knopf rechts buendig mit dem Hard-Knopf */
+#heroSelect .hs-diff .dmodbtn{justify-self:end!important}
+
+/* 07.12. (3): Stufe d ab x2.50 (traegt t-c mit): Huellen blenden in ~1 s, innere Animationen laufen dauernd (kein Sprung) */
+.dmod-fx>.fx-hell,.dmod-fx>.fx-brk,.dmod-fx>.fx-frac,.dmod-fx>.fx-rub,.dmod-fx>.fx-pool,.dmod-fx>.fx-thn,.dmod-fx>.fx-bone,.dmod-fx>.fx-smk,.dmod-fx>.fx-spk{opacity:0;transition:opacity 1s ease,transform 1.1s cubic-bezier(.4,0,.3,1),clip-path 1.1s ease-in-out}
+.dmod-box.t-d .dmod-fx>*{transition-delay:0s}
+/* Hoellenlicht von unten */
+.fx-hell{left:0;right:0;bottom:0;height:46%}
+.fx-hell b{position:absolute;inset:0;background:radial-gradient(ellipse 46% 60% at 50% 112%,rgba(255,90,20,.42),rgba(200,20,20,.18) 55%,transparent 75%),radial-gradient(ellipse 18% 40% at 32% 110%,rgba(255,120,30,.28),transparent 70%),radial-gradient(ellipse 18% 40% at 68% 110%,rgba(255,120,30,.28),transparent 70%);animation:dfxHell 3.2s ease-in-out infinite alternate}
+@keyframes dfxHell{from{opacity:.65}to{opacity:1}}
+.dmod-box.t-d .fx-hell{opacity:1}
+/* gluehende Risse unten (zeichnen sich ein) und gluehende Kanten der bestehenden Risse */
+.fx-crk.d.bm{bottom:4px;width:24%;height:70px}.fx-crk.d.bm.l{left:12%}.fx-crk.d.bm.r{right:12%}
+.fx-crk .hl{stroke:#ff6a22;stroke-width:1;filter:drop-shadow(0 0 2px rgba(255,90,20,.95))}
+.fx-crk .h{transition:stroke-dashoffset 1s ease-in-out,opacity .2s linear .85s,stroke 1s}
+.dmod-box.t-d .fx-crk .h{stroke:rgba(255,120,40,.75)}
+/* eingestuerzter Bogen oben */
+.fx-brk{left:60%;width:15%;top:0;height:22px;clip-path:inset(0 0 100% 0)}
+.fx-brk .v{fill:#060309}.fx-brk .gl{fill:none;stroke:#b0201a;stroke-width:1.2;vector-effect:non-scaling-stroke;filter:drop-shadow(0 0 2px rgba(255,60,20,.8))}
+.dmod-box.t-d .fx-brk{opacity:1;clip-path:inset(0)}
+/* zersplitterte Saeulen + Truemmer */
+.fx-frac{top:38%;width:40px;height:58px;overflow:visible;clip-path:inset(0 100% 0 0)}
+.fx-frac.l{left:3px}.fx-frac.r{right:3px;transform:scaleX(-1)}
+.fx-frac .v{fill:#050208;stroke:#0a0614;stroke-width:.8;stroke-linejoin:round}
+.fx-frac .gl{fill:none;stroke:#ff5a1e;stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 2px rgba(255,70,20,.9))}
+.fx-frac .k{fill:none;stroke:#050208;stroke-width:1.4;stroke-linecap:round}
+.fx-frac .ch{fill:#0c0812;stroke:#0a0614;stroke-width:.8}.fx-frac .sh{fill:#4a3e58;stroke:#0a0614;stroke-width:.8}
+.dmod-box.t-d .fx-frac{opacity:1;clip-path:inset(0 -10px 0 0)}
+.fx-rub{bottom:7px;width:78px;height:25px;overflow:visible;transform:translateY(-26px)}
+.fx-rub.l{left:4px}.fx-rub.r{right:4px;transform:translateY(-26px) scaleX(-1)}
+.fx-rub path{fill:#3e3450;stroke:#0a0614;stroke-width:1;stroke-linejoin:round}
+.fx-rub .g{fill:none;stroke:rgba(255,255,255,.18);stroke-width:.8;stroke-linecap:round}
+.dmod-box.t-d .fx-rub.l{opacity:1;transform:none}.dmod-box.t-d .fx-rub.r{opacity:1;transform:scaleX(-1)}
+/* Blutlachen am Boden */
+.fx-pool{bottom:3px;height:13px;transform:scale(.1,.4);transform-origin:50% 60%}
+.fx-pool.pl{left:4px;width:70px}.fx-pool.pr{right:4px;width:70px}.fx-pool.fl{left:20%;width:96px;bottom:5px}.fx-pool.fr{right:21%;width:84px;bottom:4px}
+.fx-pool path{fill:#6a0812;stroke:#1a0208;stroke-width:1;vector-effect:non-scaling-stroke}
+.fx-pool .g{fill:none;stroke:rgba(255,170,170,.28);stroke-linecap:round}
+.dmod-box.t-d .fx-pool{opacity:.95;transform:none}
+/* Rahmen aus Dornen (Seiten) und Knochen (unten) */
+.fx-thn{top:74px;bottom:22px;width:12px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 26' width='12' height='26'%3E%3Cpath d='M6 0V26' stroke='%230a0614' stroke-width='3.2'/%3E%3Cpath d='M6 0V26' stroke='%233a1420' stroke-width='1.6'/%3E%3Cpath d='M6 5L0.6 1.6L5 8.4Z' fill='%234a1824' stroke='%230a0614' stroke-width='.7' stroke-linejoin='round'/%3E%3Cpath d='M6 18L11.4 14.6L7 21.4Z' fill='%234a1824' stroke='%230a0614' stroke-width='.7' stroke-linejoin='round'/%3E%3Ccircle cx='1.3' cy='2.1' r='.7' fill='%23c8202a'/%3E%3Ccircle cx='10.7' cy='15.1' r='.7' fill='%23c8202a'/%3E%3C/svg%3E") repeat-y;transform:scaleY(0);transform-origin:50% 0}
+.fx-thn.l{left:0}.fx-thn.r{right:0;background-position:0 13px}
+.fx-bone{left:84px;right:84px;bottom:0;height:12px;background-size:auto 12px!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 10' width='34' height='10'%3E%3Cpath d='M6 3.6H22V6.4H6Z' fill='%23b8aa90' stroke='%230a0614' stroke-width='.8'/%3E%3Ccircle cx='5' cy='3.4' r='2.1' fill='%23c9bba0' stroke='%230a0614' stroke-width='.8'/%3E%3Ccircle cx='5' cy='6.6' r='2.1' fill='%23b8aa90' stroke='%230a0614' stroke-width='.8'/%3E%3Ccircle cx='23' cy='3.4' r='2.1' fill='%23c9bba0' stroke='%230a0614' stroke-width='.8'/%3E%3Ccircle cx='23' cy='6.6' r='2.1' fill='%23b8aa90' stroke='%230a0614' stroke-width='.8'/%3E%3Cpath d='M6.5 4.4H21' stroke='%23fff' stroke-opacity='.25' stroke-width='.6'/%3E%3Cpath d='M28 9L30.5 1.5L33 9Z' fill='%234a1824' stroke='%230a0614' stroke-width='.7' stroke-linejoin='round'/%3E%3C/svg%3E") repeat-x center;transform:scaleX(0)}
+.dmod-box.t-d .fx-thn,.dmod-box.t-d .fx-bone{opacity:.9;transform:none}
+/* Rauch steigt, Funken regnen */
+.fx-smk,.fx-spk{inset:0}
+.fx-smk i{position:absolute;bottom:-50px;width:150px;height:90px;margin-left:-75px;border-radius:50%;background:radial-gradient(rgba(30,20,30,.55),transparent 68%);animation:dfxSmk 10s linear infinite}
+@keyframes dfxSmk{0%{transform:translateY(0) scale(.8);opacity:0}20%{opacity:.8}100%{transform:translateY(-300px) scale(1.7);opacity:0}}
+.fx-spk i{position:absolute;top:-8px;width:2px;height:7px;border-radius:1px;background:linear-gradient(transparent,#ffb04a);box-shadow:0 0 3px rgba(255,120,30,.9);animation:dfxSpk 3s linear infinite}
+@keyframes dfxSpk{0%{transform:translate(0,0);opacity:0}10%{opacity:1}80%{opacity:.7}100%{transform:translate(var(--dx),420px);opacity:0}}
+.dmod-box.t-d .fx-smk{opacity:.7}.dmod-box.t-d .fx-spk{opacity:.85}
+.dmod-box.t-d .fx-emb{opacity:1}
+/* Kacheln mit glimmenden Rissen */
+.dmt:before{content:"";position:absolute;right:2px;bottom:2px;width:34px;height:22px;background-size:100% 100%!important;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 46 30' width='46' height='30'%3E%3Cg fill='none' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M46 30L37 22L39 16L31 11L32 5L26 0M37 22L29 25L23 22M31 11L24 13' stroke='%230a0408' stroke-width='2.4'/%3E%3Cpath d='M46 30L37 22L39 16L31 11L32 5L26 0M37 22L29 25L23 22M31 11L24 13' stroke='%23ff6a28' stroke-width='.9'/%3E%3C/g%3E%3C/svg%3E") no-repeat;opacity:0;transition:opacity 1s;pointer-events:none;filter:drop-shadow(0 0 2px rgba(255,90,20,.7))}
+.dmt:nth-child(2n):before{transform:scale(-.85,.85)}
+.dmt:nth-child(3n):before{transform:scale(.75)}
+.dmod-box.t-d .dmt:before{opacity:.6}
+.dmod-box.t-d .dmt:not(.on){border-color:#4a1e2a}
+/* Pentagramm brennt und pulsiert */
+.dmod-pent .pb{opacity:0;transition:opacity 1.1s}
+.dmod-pent .pb circle,.dmod-pent .pb path{stroke:#ff8a2a;stroke-width:2.4;stroke-dasharray:none;stroke-dashoffset:0;filter:blur(1.2px)}
+.dmod-pent .pbi{animation:dfxPentB 1.8s ease-in-out infinite alternate}
+@keyframes dfxPentB{from{opacity:.35}to{opacity:1}}
+.dmod-box.t-d .dmod-pent{opacity:.6}.dmod-box.t-d .dmod-pent .pb{opacity:.8}
+/* schwarz-rote Fackeln */
+.dmod-torch b{position:absolute;left:50%;bottom:100%;width:20px;height:30px;margin:0 0 -3px -10px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 30'%3E%3Cpath d='M10 0.5C12 6 18.5 10 18.5 19A8.5 8.5 0 0 1 1.5 19C1.5 13 6 11 7 6C8.5 9 9.5 10 10 0.5Z' fill='%23d8141c' stroke='%233a0206' stroke-width='1'/%3E%3Cpath d='M10 6C11.5 11 15.5 13.5 15.5 20A5.5 5.5 0 0 1 4.5 20C4.5 16 7.5 14.5 8 11C9 13 9.6 13 10 6Z' fill='%235a0610'/%3E%3Cpath d='M10 12C11 15.5 13 17 13 21A3 3 0 0 1 7 21C7 18.5 9 17.5 10 12Z' fill='%230a0004'/%3E%3Cpath d='M14.5 15Q16 17.5 15.6 20' fill='none' stroke='%23ff8a5a' stroke-opacity='.35' stroke-width='.8' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat center/100% 100%;filter:drop-shadow(0 0 7px rgba(255,20,20,.75));animation:dmodFl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%;opacity:0;transition:opacity 1s;pointer-events:none}
+.dmod-torch.r b{animation-delay:-.7s}
+.dmod-box.t-d .dmod-torch b{opacity:1}
+.dmod-box.t-d .dmod-torch:after{filter:hue-rotate(-40deg) saturate(2) brightness(.8)}
+/* Titel-Schaedel mit brennenden Augen */
+.dmod-eye{position:absolute;top:22%;width:20%;height:34%;margin-left:-10%;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 78%,#fff2a0,#ffa030 30%,#ff3a1a 60%,transparent 74%);filter:drop-shadow(0 0 3px rgba(255,80,20,.9));transform-origin:50% 90%;animation:dmodFl 1.1s ease-in-out infinite alternate;opacity:0;transition:opacity 1s;pointer-events:none}
+.dmod-eye.l{left:39.6%}.dmod-eye.r{left:60.4%;animation-delay:-.5s}
+.dmod-box.t-d .dmod-eye{opacity:1}
+.dmod-box.t-d .dmod-title .dico-m{filter:drop-shadow(0 0 14px rgba(255,30,20,1)) brightness(1.15)}
+/* Fenster-Rand dunkler, gluehend */
+.dmod-box.t-c.t-d{border-color:#6a1218;box-shadow:0 0 0 2px #0a0614,0 0 0 6px #22080e,0 0 0 8px #7a1a1e,0 14px 50px rgba(0,0,0,.75),0 0 46px rgba(200,30,10,.3),inset 0 2px 0 rgba(255,255,255,.04),inset 0 0 80px rgba(0,0,0,.65)}
 </style><style>/* Schwierigkeit im Run (Topbar) und im Recap-Kopf */
 .dh-top{position:relative;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 5px;margin-right:2px;border-radius:12px;cursor:help;opacity:.85}
 .dh-top .dico{width:18px;height:18px}
@@ -2973,6 +3055,7 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 #tip .dh-trow .dico{width:24px;height:24px;margin-top:1px}
 #tip .dh-trow b{display:inline;margin:0;color:#ffd9a8}
 #tip .dh-trow em{font-style:normal;font-weight:700;color:#ffcf6a;font-size:11px}
+.dh-top .dh-sc{font:800 12px/1 Cinzel,serif;color:#ecd9a4;margin-left:3px;white-space:nowrap;letter-spacing:.3px}
 </style><style>/* Leaderboard (02.12.) */
 .ti-lb{position:absolute;right:24px;bottom:46px;z-index:4;width:46px;height:46px;padding:0;border-radius:50%;border:1px solid #5a4478;background:rgba(18,12,30,.78);color:#ffd24a;font-size:26px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:border-color .15s,box-shadow .15s,transform .15s}
 .ti-lb:hover{border-color:#ffd24a;box-shadow:0 0 14px rgba(255,210,74,.35);transform:translateY(-1px)}
@@ -34596,7 +34679,7 @@ function lbDetailHtml(d){
     ['Enemies slain', has ? lbFmt(kills) : '–', has ? `${st.kN} normal, ${st.kE} elite, ${st.kB} boss` : ''],
     ['Other rooms', d.events, has ? `${st.ev} event${st.ev === 1 ? '' : 's'}, ${st.sh} shop${st.sh === 1 ? '' : 's'}, ${st.ca} camp${st.ca === 1 ? '' : 's'}` : 'events, shops, camps'], ['Deaths', d.deaths, ''], ['Run time', has && st.rt ? lbTime(st.rt) : '–', '']];
   const pts = bd ? [['Fights', '+' + R(bd.fights), 0], ['Events and camps', '+' + R(bd.other), 0], bd.pen ? ['Death penalty', '−' + R(bd.pen), 1] : null, bd.win ? ['Victory bonus', '+' + R(bd.win), 0] : null, bd.clear ? ['Dungeon cleared', '+' + R(bd.clear), 0] : null,
-    f !== 1 ? ['Difficulty ' + df.name, '×' + f, 2] : null].filter(Boolean) : [];
+    f !== 1 ? ['Difficulty ' + df.name, '×' + (+f).toFixed(2), 2] : null].filter(Boolean) : [];
   let h = `<div class="lb-dsum"><div class="lb-dteam"><div class="lb-team">${lbTeam(d.names, d.classes, st.own)}</div></div><div class="lb-dmeta"><span>${lbEsc(df.name)}</span>${d.date ? '<span>' + lbEsc(d.date) + '</span>' : ''}</div></div>`;
   h += `<div class="lb-dtop"><div class="lb-tiles">${tiles.map(([t, v, s]) => `<div class="lb-tile"><em>${t}</em><b>${v}</b><small>${s}</small></div>`).join('')}</div>
     <div class="lb-pts"><div class="lb-pt-h"><span>Score</span>${d.rank ? `<i>rank ${d.rank}</i>` : ''}</div>${pts.map(([t, v, k]) => `<div class="lb-pt${k === 1 ? ' neg' : ''}"><span>${t}</span><b>${v}</b></div>`).join('')}<div class="lb-pt tot"><span>Total</span><b>${lbFmt(d.score)}</b></div></div></div>`;
@@ -36140,10 +36223,10 @@ function bsAegisHit(t, amount){                                           // ers
   vaSyncBeam(t); if(!PREVIEW) updateUnit(t);
   return amount;
 }
-const vaAI0 = e => {
+const vaAI0 = e => {   // 07.12.: Aegis-Wert -10 % (Rundung erst nach Skalierung, Easy/Hard-Faktoren obendrauf)
   const t = e.turn, low = e.hp < e.maxHp / 2, L = 3 + (low ? 1 : 0), solo = bsHeroN() === 1, base = (solo ? 30 : 28) + (low ? 6 : 0);   // solo: Schichten 10 Punkte, Strahl 30; Gruppe: 8 Punkte, Strahl 28 (Sim-Abgleich)
   switch((t - 1) % 4){
-    case 0: return {aegis:solo ? 10 : 8, layers:L, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
+    case 0: return {aegis:(solo ? 10 : 8) * 0.9, layers:L, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
     case 1: return {charge:1, name:'Charging (1/2)'};
     case 2: return {atk:'pierce', dmg:base, vaBase:base, perLayer:4, needsAegis:true, name:'Annihilation Beam'};
     default: return {atk:'front', dmg:10, hits:2, brittle:1, name:'Shield Bash'};
@@ -36353,9 +36436,9 @@ DBF_FX.quarry = (u, c, d) => { FXI(u, `<circle cx="0" cy="0" r="15" fill="none" 
 
 /* ---------- Vorlagen: neue Zugfolgen und Passive ---------- */
 const mod = (moves, o) => moves.map(m => o[m.name] ? {...m, ...o[m.name]} : m);
-{ // Schmied: Hammer Blow wird Einzelangriff (zielt auf den Thief), Werte bleiben (Nutzer: keine Schadenssenkung)
+{ // 07.12.: Hammer Blow -5 % (24*0.95, Rundung nach Skalierung). Schmied: Hammer Blow wird Einzelangriff (zielt auf den Thief), Werte bleiben (Nutzer: keine Schadenssenkung)
   SMITH.ai = e => e.turn === 1 ? {strength:3, block:8, name:'Stoke the Forge'}
-       : e.turn % 3 === 2 ? {atk:'splash', dmg:24, strength:2, name:'Hammer Blow'}
+       : e.turn % 3 === 2 ? {atk:'splash', dmg:24 * 0.95, strength:2, name:'Hammer Blow'}
        : e.turn % 3 === 0 ? {dmg:5, burn:3, strength:2, name:'Molten Spray'}
        : {block:12, strength:2, name:'Temper'};
   SMITH.desc = 'He caught you at his anvil. The hero who upgraded the most is the Thief: his hammer blows go there. Heats up more every round (+2 Strength, stacking).'; }
@@ -44495,16 +44578,17 @@ function recapShow(won, instant){
       <div class="rc-bl"><em>${['I', 'II', 'III', 'IV'][bi]}</em>${bm && (done || cur) ? rcEsc(bm.name) : ''}${done ? '' : cur ? `` : ''}</div></div>`;
   }
   // ----- Helden -----
+  const RC_OBJ = [], RC_GOBJ = [];
   const heroHTML = x => {
     const h = x.h, v = x.v, dead = !!h.dead, pct = Math.round(Math.max(0, h.hp) / Math.max(1, h.maxHp) * 100), sp = h.spec && specOf(h.id, h.spec), cls = (HEROES[clsOf(h.id)] || {}).name || '';
     const art = (h.spec === 'acolyte' ? SPEC_ART['acolyte_' + corruptStage(h)] : (h.spec && SPEC_ART[h.spec])) || SVG[h.key] || '';
     const cards = rcTopCards(h).map(([k, n]) => {
-      let c = (h.deck || []).filter(d => d.key === k).sort((a, b) => ((b.upgraded ? 1 : 0) + (isFoil(b) ? 1 : 0)) - ((a.upgraded ? 1 : 0) + (isFoil(a) ? 1 : 0)))[0] || {id:'rc' + k, key:k, gems:[]};
+      let c = (h.deck || []).filter(d => d.key === k).sort((a, b) => ((b.gems || []).length - (a.gems || []).length) || (((b.upgraded ? 1 : 0) + (isFoil(b) ? 1 : 0)) - ((a.upgraded ? 1 : 0) + (isFoil(a) ? 1 : 0))))[0] || {id:'rc' + k, key:k, gems:[]};
       const pb = CD_BUILD; CD_BUILD = true; let html = '';
       try { const el = makeCard(c); el.style.cssText += ';position:relative;margin:0;transform:none;left:auto;top:auto'; html = el.outerHTML; } catch(e){ html = `<div class="rc-nocard">${rcEsc((CARDS[k] || {}).name || k)}</div>`; }
-      CD_BUILD = pb;
-      return `<div class="rc-mc"><div class="rc-mcs">${html}</div><div class="rc-cnt">×${rcFmt(n)}</div></div>`; }).join('');
-    const gems = rcGems(h).map((g, i) => `<div class="rc-gem" data-tip="${rcEsc(gemTitle(g))}">${gemSVG(Object.assign({}, g, {id:'rcg' + h.id + i}), 26)}<span>${rcEsc(GEM_TYPES[g.type].name)}</span></div>`).join('');
+      CD_BUILD = pb; RC_OBJ.push(c);
+      return `<div class="rc-mc"><div class="rc-mcs" data-rcc="${RC_OBJ.length - 1}">${html}</div><div class="rc-cnt">×${rcFmt(n)}</div></div>`; }).join('');
+    const gems = rcGems(h).map((g, i) => `<div class="rc-gem" data-rcg="${RC_GOBJ.push(g) - 1}" data-tip="${rcEsc(gemTitle(g))}">${gemSVG(Object.assign({}, g, {id:'rcg' + h.id + i}), 26)}<span>${rcEsc(GEM_TYPES[g.type].name)}</span></div>`).join('');
     const awh = (aw[h.id] || []).map(([k, t, s]) => `<div class="rc-aw" style="--a:${RC_AW[k][0]};--b:${RC_AW[k][1]}">${RC_ICON[k]}<b>${t}</b><span>${rcEsc(s)}</span></div>`).join('');
     const fell = h.dead ? (x.ex.fr ? `Fell in Room ${x.ex.fr}` : 'Fallen') : `${Math.max(0, h.hp)} / ${h.maxHp} HP`;
     return `<div class="rc-pan rc-hero${dead ? ' dead' : ''}">
@@ -44550,13 +44634,26 @@ function recapShow(won, instant){
   ${HL.length ? `<div class="rc-hls" style="grid-template-columns:repeat(${HL.length},1fr)">${HL.map(([t, i, m, s]) => `<div class="rc-h rc-pan">${i}<div class="rc-ht"><small>${t}</small><div>${m}</div><em>${s}</em></div></div>`).join('')}</div>` : ''}
   <div class="rc-btns"><button class="b-sec" id="rcFull">Full stats</button><button class="b-sec" id="rcLb">${LB_TROPHY}Leaderboard</button>${guest ? '<div class="rc-wait">Waiting for the host to start a new run…</div>' : '<button class="b-pri" id="rcNew">New run</button>'}<button class="b-sec" id="rcMenu">Main menu</button></div>`;
   stage.appendChild(el);
-  el.addEventListener('pointerdown', e => e.stopPropagation());
+  el.addEventListener('pointerdown', e => { e.stopPropagation(); const b = document.getElementById('rcBig'); if(b) b.remove(); });
   el.querySelector('#rcFull').onclick = () => rcFull(won);
   el.querySelector('#rcLb').onclick = () => lbOpen();
   el.querySelector('#rcMenu').onclick = () => rcMainMenu();
   { const nw = el.querySelector('#rcNew'); if(nw) nw.onclick = () => { if(nw.disabled) return; nw.disabled = true; setTimeout(() => { nw.disabled = false; }, 2500); restartRun(); }; }
   el.querySelectorAll('.rc-cell.v').forEach(c => c.addEventListener('mouseenter', () => rcTipPlace(c)));
-  el.querySelectorAll('.rc-gem[data-tip]').forEach(g => g.addEventListener('mouseenter', () => { try { showTip(g); } catch(e){} }));
+  el.querySelectorAll('.rc-gem[data-rcg]').forEach(g => g.addEventListener('mouseenter', () => { try { const o = RC_GOBJ[+g.dataset.rcg]; g._tipHtml = `<div class="shx-tipgem">${gemTileHTML(o)}</div>`; showTip(g); } catch(e){} }));
+  // Grosse Karte beim Drueberfahren (echter makeCard, Karte wie im Deck am Ende)
+  el.querySelectorAll('.rc-mcs[data-rcc]').forEach(m => {
+    const hide = () => { const b = document.getElementById('rcBig'); if(b) b.remove(); };
+    m.addEventListener('mouseenter', () => { hide(); try {
+      const pb = CD_BUILD; CD_BUILD = true; let cd; try { cd = makeCard(Object.assign({}, RC_OBJ[+m.dataset.rcc])); } finally { CD_BUILD = pb; }
+      const b = document.createElement('div'); b.id = 'rcBig'; b.appendChild(cd); document.body.appendChild(b);
+      const k = stageScale(); b.style.transformOrigin = '0 0'; b.style.transform = `scale(${k})`;
+      const r = m.getBoundingClientRect(), w = b.offsetWidth * k, h = b.offsetHeight * k;
+      let x = r.left + r.width / 2 - w / 2, y = r.top - h - 8; if(y < 8) y = Math.min(r.bottom + 8, innerHeight - h - 8);
+      b.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px'; b.style.top = Math.max(8, Math.min(innerHeight - h - 8, y)) + 'px';
+      requestAnimationFrame(() => b.classList.add('show')); } catch(e){} });
+    m.addEventListener('mouseleave', hide);
+  });
   { const v = document.getElementById('rsVeil'); if(v){ v.getAnimations().forEach(a => a.finish()); } else { const nv = document.createElement('div'); nv.id = 'rsVeil'; nv.className = won ? 'won' : 'lost'; nv.style.opacity = 1; nv.style.setProperty('--rsr', '-40%'); stage.insertBefore(nv, el); } }
   document.querySelectorAll('.gxl').forEach(l => l.style.opacity = 0);
   rcRank(won, el);
@@ -45758,7 +45855,7 @@ window.DIFF_ICON = DIFF_ICON; window.diffIcon = diffIcon;
 const DIFF_KEY = 'abyssDiff';
 const DIFFS = {easy:{name:'Easy', f:0.6}, normal:{name:'Normal', f:1.0}, hard:{name:'Hard', f:1.5}};
 const DIFF_TIP = {easy:'Less enemy HP and damage, stronger rests and a free reroll.', normal:'The intended experience.', hard:'An extra challenge: slightly more enemy HP and damage, tougher movesets.'};
-const diffTipHtml = k => `<div class="dtip"><b><i class="dico dico-t">${diffIcon(k)}</i>${DIFFS[k].name}</b>${DIFF_TIP[k]}<div class="dtip-f">Score ×${String(DIFFS[k].f).replace(/^(\d+)$/, '$1.0')}</div></div>`;
+const diffTipHtml = k => `<div class="dtip"><b><i class="dico dico-t">${diffIcon(k)}</i>${DIFFS[k].name}</b>${DIFF_TIP[k]}<div class="dtip-f">Score ×${DIFFS[k].f.toFixed(2)}</div></div>`;
 const DIFF_ORDER = ['easy', 'normal', 'hard'];
 /* Hard-Modifier: Register id -> {name, f, desc, icon, solo}. hardmods.js (Wirkungen) traegt eigene Eintraege ein und ueberschreibt
    diese Fallbacks (gleiche ids). solo:false = im Solo-Run nicht waehlbar. */
@@ -45900,8 +45997,9 @@ function diffScoreMult(k, mods){
   return Math.round(m * 100) / 100;
 }
 window.diffScoreMult = diffScoreMult; window.DIFF_MODS = DIFF_MODS; window.diffModsEff = diffModsEff;
-const diffFac = (k, mods) => { const v = diffScoreMult(k, mods); return String(parseFloat(v.toFixed(2))).replace(/^(\d+)$/, '$1.0'); };
-const modFac = f => String(parseFloat((+f).toFixed(2))).replace(/^(\d+(\.\d)?)$/, (m, a, b) => b ? a + '0' : a + '.00');
+/* Faktoren immer mit zwei Nachkommastellen (x1.50, x2.10, x1.05) */
+const diffFac = (k, mods) => diffScoreMult(k, mods).toFixed(2);
+const modFac = f => (+f).toFixed(2);
 try { const v = localStorage.getItem(DIFF_KEY); HSEL.diff = DIFFS[v] ? v : 'normal'; } catch(e){ HSEL.diff = 'normal'; }
 try { const v = JSON.parse(localStorage.getItem(DIFF_MODS_KEY) || '[]'); HSEL.mods = Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch(e){ HSEL.mods = HSEL.mods || []; }
 function diffCur(ctx){                                   // Gast: Wert vom Host, sonst eigener Zustand
@@ -45923,13 +46021,40 @@ function diffModToggle(id){
   try { localStorage.setItem(DIFF_MODS_KEY, JSON.stringify(HSEL.mods)); } catch(e){}
   diffSync();
 }
-/* 07.12.: Stufen-Optik nach Gesamtfaktor: a < x2.0, b ab x2.0 (Risse, rote Fackeln, erste Blutspuren, Glyphen), c ab x2.5
-   (mehr Risse, Blut rinnt, Pentagramm hinter dem Titel, Glut). Ebenen liegen immer im Fenster, die Stufe blendet sie per CSS ein/aus. */
-const diffTier = m => m >= 2.5 ? 'c' : m >= 2.0 ? 'b' : 'a';
+/* 07.12.: Stufen-Optik: a = kein Modifier, b ab dem ersten Modifier (Risse, rote Fackeln, erste Blutspuren, Glyphen), c ab x2.00
+   (mehr Risse, Blut rinnt, Pentagramm hinter dem Titel, Glut), d ab x2.50 (Tempel bricht ein: zersplitterte Saeulen, Blutlachen,
+   gluehende Risse mit Hoellenlicht, brennendes Pentagramm, schwarz-rote Fackeln, Rauch/Funkenregen, Dornen-/Knochenrahmen).
+   d traegt zusaetzlich t-c (baut auf c auf). Ebenen liegen immer im Fenster, die Stufe blendet sie per CSS ein/aus. */
+const diffTier = (m, n) => !n ? 'a' : m >= 2.5 ? 'd' : m >= 2.0 ? 'c' : 'b';
+const diffTierCls = on => { const t = diffTier(diffScoreMult('hard', on), on.length); return t === 'd' ? ['t-c', 't-d'] : ['t-' + t]; };
 const _dfxCrk = (cls, d, vb) => `<svg class="fx-crk ${cls}" viewBox="${vb}" preserveAspectRatio="none">${d.map(x =>
   `<path d="${x}" pathLength="1" class="k"/><path d="${x}" pathLength="1" class="h"/>`).join('')}</svg>`;
 const _dfxBl = 'M2 5Q8 1 15 4Q22 1 30 3Q38 2 38 6Q37 10 31 10L30 17Q29 21 27 17L26 11Q20 12 16 11L15 24Q14 28 12 24L11 11Q3 11 2 5Z';
 const _dfxGly = ['M12 3V21M6 8L12 3L18 8M7 16H17', 'M5 5L19 19M19 5L5 19M12 3V21', 'M7 4V20M7 12L17 4M7 12L17 20', 'M4 12Q12 4 20 12Q12 20 4 12ZM12 9V15', 'M12 21L4 6H20ZM12 3V12'];
+/* Stufe d: Ebenen (Huellen blenden per Uebergang, innere Animationen laufen immer -> kein Sprung beim Ab-/Aufstufen) */
+const DMOD_FX_D = (() => {
+  const frac = side => `<svg class="fx-frac ${side}" viewBox="0 0 40 58"><path d="M9 20L15 13L19 21L24 10L29 18L32 14V27L28 31L23 24L18 34L13 26L9 30Z" class="v"/>
+    <path d="M10 25L15 18L19 26L24 15L29 22L31 19" class="gl"/><path d="M18 34L16 43L19 50M28 31L30 40M15 13L13 5" class="k"/>
+    <path d="M24 10L26 3L30 1H33V11L29 18Z" class="ch"/><path d="M33 40L37 38L38 43L34 44Z M3 47L7 45L8 49L4 50Z" class="sh"/></svg>`;
+  const rub = side => `<svg class="fx-rub ${side}" viewBox="0 0 56 18"><path d="M3 17L5 10L12 8L16 12L15 17Z"/><path d="M17 17L19 6L28 4L32 9L30 17Z"/><path d="M33 17L36 12L42 13L43 17Z"/>
+    <path d="M45 17L46 14L51 13L53 17Z"/><path d="M20 8L26 6" class="g"/></svg>`;
+  const pool = (cls, w) => `<svg class="fx-pool ${cls}" viewBox="0 0 ${w} 14" preserveAspectRatio="none"><path d="M4 9Q2 4 12 3Q${w * .3} 0 ${w * .5} 3Q${w * .7} 1 ${w - 10} 4Q${w - 1} 7 ${w - 6} 10Q${w * .6} 14 ${w * .35} 12Q8 14 4 9Z"/><path d="M12 6Q${w * .3} 3.5 ${w * .45} 5" class="g"/></svg>`;
+  const crk = (cls, d) => `<svg class="fx-crk d ${cls}" viewBox="0 0 100 60" preserveAspectRatio="none">${d.map(x =>
+    `<path d="${x}" pathLength="1" class="k"/><path d="${x}" pathLength="1" class="hl"/>`).join('')}</svg>`;
+  let spk = ''; for(let i = 0; i < 14; i++){ const d = 2.6 + (i * 5) % 7 * .3;
+    spk += `<i style="left:${6 + (i * 41) % 88}%;animation-duration:${d.toFixed(1)}s;animation-delay:${(-(i * 0.83) % d).toFixed(2)}s;--dx:${(i % 5 - 2) * 14}px"></i>`; }
+  let smk = ''; for(let i = 0; i < 6; i++){ const d = 9 + i % 3 * 2;
+    smk += `<i style="left:${4 + i * 16}%;animation-duration:${d}s;animation-delay:${-(i * 2.3) % d}s"></i>`; }
+  return `<i class="fx-hell"><b></b></i>
+    <svg class="fx-brk" viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 0H100L97 5L90 4L85 11L78 8L71 16L63 10L55 14L47 7L39 11L31 4L22 8L14 3L6 6Z" class="v"/>
+      <path d="M97 5L90 4L85 11L78 8L71 16L63 10L55 14L47 7L39 11L31 4L22 8L14 3L6 6" class="gl"/></svg>
+    ${crk('bm l', ['M30 60L34 46L28 38L36 26L33 14L40 4', 'M34 46L44 42L50 48', 'M36 26L26 20'])}
+    ${crk('bm r', ['M70 60L66 48L72 40L64 28L68 16L60 6', 'M66 48L56 44L50 50', 'M64 28L74 22'])}
+    ${frac('l')}${frac('r')}${rub('l')}${rub('r')}
+    ${pool('pl', 70)}${pool('pr', 70)}${pool('fl', 96)}${pool('fr', 84)}
+    <i class="fx-thn l"></i><i class="fx-thn r"></i><i class="fx-bone"></i>
+    <div class="fx-smk">${smk}</div><div class="fx-spk">${spk}</div>`;
+})();
 const DMOD_FX = (() => {
   const gl = side => `<div class="fx-gly ${side}">${[0, 1, 2].map(i => { const g = _dfxGly[(side === 'l' ? i : i + 2) % 5];
     return `<svg viewBox="0 0 24 24" style="animation-delay:${-i * 1.3 - (side === 'l' ? 0 : .6)}s"><path d="${g}" class="o"/><path d="${g}" class="i"/></svg>`; }).join('')}</div>`;
@@ -45952,12 +46077,13 @@ const DMOD_FX = (() => {
     ${st('left', 23, 4, .62, 'c', .1)}${st('left', 17, 3, .34, 'c', .4)}${st('left', 28, 3, .18, 'c', .6)}
     ${st('right', 24, 4, .48, 'c', .2)}${st('right', 17, 3, .78, 'c', 0)}
     ${ad(19, 0, 'b')}${ad(79, .3, 'b')}${ad(23, .6, 'c')}${ad(26.5, .15, 'c')}${ad(73, .8, 'c')}${ad(76, .1, 'c')}
-    <div class="fx-emb">${emb}</div></div>`;
+    <div class="fx-emb">${emb}</div>${DMOD_FX_D}</div>`;
 })();
 const DMOD_PENT = `<svg class="dmod-pent" viewBox="-50 -50 100 100" aria-hidden="true"><g class="pr">
   <circle r="46" pathLength="1"/><circle r="40" pathLength="1"/>
   <path d="M0 40L-23.5 -32.4L38 12.4L-38 12.4L23.5 -32.4Z" pathLength="1"/>
-  ${[0, 72, 144, 216, 288].map(a => `<path d="M-2 -43.5L0 -41.5L2 -43.5M0 -45V-42" transform="rotate(${a + 36})" pathLength="1"/>`).join('')}</g></svg>`;
+  ${[0, 72, 144, 216, 288].map(a => `<path d="M-2 -43.5L0 -41.5L2 -43.5M0 -45V-42" transform="rotate(${a + 36})" pathLength="1"/>`).join('')}
+  <g class="pb"><g class="pbi"><circle r="46"/><circle r="40"/><path d="M0 40L-23.5 -32.4L38 12.4L-38 12.4L23.5 -32.4Z"/></g></g></g></svg>`;
 function diffModTile(ctx, id, on, guest){
   const q = DIFF_MODS[id], ok = diffModOk(ctx, id), act = ok && on.includes(id);
   return `<div class="dmt${act ? ' on' : ''}${ok ? '' : ' lock'}${guest ? ' ro' : ''}" data-dmod="${id}" role="button" aria-pressed="${act}" ${ok && !guest ? 'tabindex="0"' : ''}>
@@ -45970,11 +46096,11 @@ const diffModLay = ctx => diffModList().map(id => id + (diffModOk(ctx, id) ? '' 
 function diffModsHtml(ctx){
   const on = diffModsEff(ctx), guest = ctx && ctx.mode === 'guest';
   const tiles = diffModList().map(id => diffModTile(ctx, id, on, guest)).join('');
-  return `<div class="dmod-box t-${diffTier(diffScoreMult('hard', on))}"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>${DMOD_FX.replace('<div class="fx-emb">', DMOD_PENT + '<div class="fx-emb">')}
-    <div class="dmod-head"><i class="dmod-torch"></i>
-      <div><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}</i>Hard Modifiers</div>
+  return `<div class="dmod-box ${diffTierCls(on).join(' ')}"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>${DMOD_FX.replace('<div class="fx-emb">', DMOD_PENT + '<div class="fx-emb">')}
+    <div class="dmod-head"><i class="dmod-torch"><b></b></i>
+      <div><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}<b class="dmod-eye l"></b><b class="dmod-eye r"></b></i>Hard Modifiers</div>
       <div class="dmod-fac">${diffModFacHtml(ctx, on)}</div></div>
-      <i class="dmod-torch r"></i></div>
+      <i class="dmod-torch r"><b></b></i></div>
     <div class="dmod-runes"><i></i><b></b><i></i></div>
     <div class="dmod-grid">${tiles}</div>
     <button class="mbtn b-pri dmod-done" data-dact="done">Done</button></div>`;
@@ -45987,8 +46113,8 @@ function diffModsPatch(o, ctx){
   o.querySelectorAll('.dmt').forEach(t => { const act = diffModOk(ctx, t.dataset.dmod) && on.includes(t.dataset.dmod);
     t.classList.toggle('on', act); t.setAttribute('aria-pressed', act); });
   const f = box.querySelector('.dmod-fac'); if(f) f.innerHTML = diffModFacHtml(ctx, on);
-  const tr = 't-' + diffTier(diffScoreMult('hard', on));
-  if(!box.classList.contains(tr)){ box.classList.remove('t-a', 't-b', 't-c'); box.classList.add(tr); }
+  const tr = diffTierCls(on), all = ['t-a', 't-b', 't-c', 't-d'];
+  all.forEach(c => { if(!tr.includes(c)) box.classList.remove(c); }); tr.forEach(c => box.classList.add(c));
 }
 /* Platz: passt das Raster nicht, erst kompakter (cmp), dann noch kompakter (cmp2), sonst Scrollen nur im Kachelbereich */
 function diffModsFit(o){
@@ -46140,7 +46266,7 @@ const HARD_PTXT = {
 for(const k in HARD_PTXT){
   const [nm, tx] = HARD_PTXT[k];
   if(!SVG[k]) SVG[k] = `<svg width="16" height="16" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#6a5a8a" stroke="#1a1020" stroke-width="3"/></svg>`;   // Platzhalter, falls hardart.js fehlt
-  STATUS[k] = {icon:k, flag:true, locked:true, tip:() => tx};
+  STATUS[k] = {icon:k, flag:true, locked:true, tip:() => `${nm}: ${tx}`};
   STATUS_LABEL[k] = nm; try { LOCKED_BUFFS.add(k); } catch(x){}
   GLOSS_STATUS.push([k, nm, tx + ' Hard difficulty. Unremovable.']);
 }
@@ -46453,10 +46579,21 @@ function diffRunInfo(){
   const f = S.diffMult > 0 ? S.diffMult : diffScoreMult(k, ids);
   return {k, name:DIFFS[k].name, f, fac:dhFmt(f), mods:ids.map(id => ({id, name:DIFF_MOD_NAME[id] || DIFF_MODS[id].name, f:DIFF_MODS[id].f, desc:DIFF_MODS[id].desc || ''}))};
 }
-function diffRunTipHtml(I){
-  I = I || diffRunInfo();
+/* Aktueller Score = was der Run jetzt beim Ende bekaeme (gleiche Funktion wie Recap: rcScore -> lbScore, inkl. S.diffMult). Nur neu gerechnet, wenn sich Raeume/Tode/Faktor aendern. */
+let _dhScKey = '', _dhScVal = null;
+function dhScore(){
+  try {
+    const rs = S.rs; if(!rs) return null;
+    let d = 0; for(const id in rs.h) d += rs.h[id].falls || 0;
+    const key = (rs.fl || []).length + '|' + (rs.ol || []).length + '|' + d + '|' + (S.diffMult || 0) + '|' + S.difficulty;
+    if(key !== _dhScKey){ _dhScKey = key; _dhScVal = rcScore(false); }
+    return _dhScVal;
+  } catch(x){ return null; }
+}
+function diffRunTipHtml(I, sc){
+  I = I || diffRunInfo(); if(sc === undefined) sc = dhScore();
   const mods = I.mods.map(m => `<div class="dh-trow"><i class="dico">${diffModIcon((DIFF_MODS[m.id] && DIFF_MODS[m.id].icon) || m.id)}</i><span><b>${m.name}</b> <em>×${dhFmt(m.f)}</em><br>${m.desc}</span></div>`).join('');
-  return `<div class="dtip dtip-run"><b><i class="dico dico-t">${diffIcon(I.k)}</i>${I.name}</b>${DIFF_TIP[I.k]}<div class="dtip-f">Score ×${I.fac}</div>${mods ? `<div class="dh-tmods">${mods}</div>` : ''}</div>`;
+  return `<div class="dtip dtip-run"><b><i class="dico dico-t">${diffIcon(I.k)}</i>${I.name}</b>${DIFF_TIP[I.k]}<div class="dtip-f">Score ×${I.fac}</div>${sc != null ? `<div class="dtip-f dh-cur">Current score: ${sc.toLocaleString('en-US')} (×${I.fac} included)</div>` : ''}${mods ? `<div class="dh-tmods">${mods}</div>` : ''}</div>`;
 }
 function diffModTipHtml(m){
   return `<div class="dtip dtip-run"><b><i class="dico dico-t">${diffModIcon((DIFF_MODS[m.id] && DIFF_MODS[m.id].icon) || m.id)}</i>${m.name}</b>${m.desc}<div class="dtip-f">Score ×${dhFmt(m.f)}</div></div>`;
@@ -46464,7 +46601,7 @@ function diffModTipHtml(m){
 /* Block fuer den Recap-Kopf */
 function diffRunBlock(){
   const I = diffRunInfo();
-  return `<div class="dh-rc dh-${I.k}" data-tip="${I.name}" data-tiph="${encodeURIComponent(diffRunTipHtml(I))}">
+  return `<div class="dh-rc dh-${I.k}" data-tip="${I.name}" data-tiph="${encodeURIComponent(diffRunTipHtml(I, null))}">
     <div class="dh-r1"><i class="dico">${diffIcon(I.k)}</i><b>${I.name}</b><span>×${I.fac}</span></div>
     ${I.mods.length ? `<div class="dh-r2">${I.mods.map(m => `<i class="dico dh-m" data-tip="${m.name}" data-tiph="${encodeURIComponent(diffModTipHtml(m))}">${diffModIcon((DIFF_MODS[m.id] && DIFF_MODS[m.id].icon) || m.id)}</i>`).join('')}</div>` : ''}</div>`;
 }
@@ -46475,13 +46612,13 @@ function diffHudUpdate(){
   const R = document.querySelector('#hud .hudR'); if(!R) return;
   let e = document.getElementById('diffHud');
   if(!S.runActive || !S.heroes){ if(e) e.style.display = 'none'; _dhSig = ''; return; }
-  const I = diffRunInfo(), sig = I.k + '|' + I.fac + '|' + I.mods.map(m => m.id).join(',');
+  const I = diffRunInfo(), sc = dhScore(), sig = I.k + '|' + I.fac + '|' + I.mods.map(m => m.id).join(',') + '|' + sc;
   if(!e){ e = document.createElement('span'); e.id = 'diffHud'; R.insertBefore(e, R.firstChild); }
   e.style.display = '';
   if(sig === _dhSig) return; _dhSig = sig;
   e.className = 'dh-top dh-' + I.k;
-  e.innerHTML = `<i class="dico">${diffIcon(I.k)}</i>${I.mods.length ? `<small>${I.mods.length}</small>` : ''}`;
-  e.dataset.tip = I.name; e.dataset.tiph = encodeURIComponent(diffRunTipHtml(I));
+  e.innerHTML = `<i class="dico">${diffIcon(I.k)}</i>${I.mods.length ? `<small>${I.mods.length}</small>` : ''}${sc != null ? `<b class="dh-sc">\u2605 ${sc.toLocaleString('en-US')}</b>` : ''}`;
+  e.dataset.tip = I.name; e.dataset.tiph = encodeURIComponent(diffRunTipHtml(I, sc));
 }
 setInterval(() => { try { diffHudUpdate(); } catch(x){} }, 400);
 
@@ -52441,9 +52578,9 @@ const COVERFX = (() => {
 /* ===== Archer-Umbau (03.12.): Mechanik des Deadeye. Karten stehen in archer_cards.js (Entwurf tools/archer_rework.md). =====
    Mark:      kein Hoechststand, Wirkung hoechstens +30 %, jeder Gegner verliert am Ende der Gegnerrunde 5 Mark (Endless Hunt: nie). Detonate zaehlt hoechstens 30 % Bonus.
    Fallen:    Deadeye-Fallen stapeln (gleiche Falle auf demselben Gegner addiert Zahlen), Crit ab 20 Mark (Passiv).
-   Cover:     Heldenstatus deCover (Zahl = Schaden). Greift ein Gegner den Helden das erste Mal an, schiesst der Deadeye vorher einmal (Mark %, Crit ab 20 Mark).
+   Cover:     Heldenstatus deCover (Zahl = Schaden). Greift ein Gegner den Helden an (jeder Angreifer, den ganzen Gegnerzug), schiesst der Deadeye vorher (Eternal Vigil: mehrfach) (Mark %, Crit ab 20 Mark).
               h.deCovBy[deadeyeId] = Anteil je Deadeye (mehrere Deadeyes: Summe, Schuetze = groesster Anteil), h.deCovFired = bisherige Schuesse (Eternal Vigil).
-   Safeguard: Heldenstatus deSafeguard, Block beim ersten Cover-Schuss.
+   Safeguard: Heldenstatus deSafeguard, Block bei jeder Cover-Ausloesung.
    Zustand pro Deadeye (alles im Spielzustand, deterministisch): h.deFired (Return Fire), h.deRoof (Rooftop Perch), h.deLock (Lock On). */
 const DE_ICON = (body) => `<svg width="22" height="22" viewBox="0 0 40 40">${body}</svg>`;
 const DE_K = '#0a0614';
@@ -52465,15 +52602,15 @@ Object.assign(SVG, {
 });
 const DE_COVER_SHOT_NOTE = 'Crits against enemies with 20+ Marks.';
 GLOSS_STATUS.push(
-  ['deCoverIcon', 'Cover', 'A hero with Cover X: the first time an enemy attacks this hero, the Deadeye shoots that enemy first for X damage (with Mark bonus, Crit against 20+ Marks). Then Cover is used up. Unused Cover fades at the start of the Deadeye\'s next turn. Several Cover cards add up to one stronger shot.'],
-  ['deSafeguardIcon', 'Safeguard', 'When the Cover of this hero fires, the hero gains that much Block first. Then Safeguard is used up. Fades together with Cover.']);
+  ['deCoverIcon', 'Cover', 'A hero with Cover X: every enemy that attacks this hero during the enemy turn is shot first by the Deadeye for X damage (with Mark bonus, Crit against 20+ Marks). Cover fades at the start of the Deadeye\'s next turn. Several Cover cards add up to one stronger shot.'],
+  ['deSafeguardIcon', 'Safeguard', 'Each time the Cover of this hero fires, the hero gains that much Block first. Fades together with Cover.']);
 Object.assign(KW_TERMS, {'Cover':['Cover'], 'Safeguard':['Safeguard']});
 try { KW_SCAN = null; } catch(e){}
 const deShotsOf = sh => sh && sh.status.deEternal ? Math.min(3, sh.status.deEternal) : 1;
 Object.assign(STATUS, {
   deCover:{icon:'deCoverIcon', tip:(n, u) => { const sh = deShooter(u), k = deShotsOf(sh), g = sh && sh.status.deSteady;
-    return `Cover ${n}: the first time an enemy attacks this hero, the Deadeye shoots it first for ${n} damage${k > 1 ? ` (${k} shots, each for the full value)` : ''}. ${DE_COVER_SHOT_NOTE} Then Cover is used up. ${g ? `Does not fade, grows by ${g} each turn.` : 'Fades at the start of the Deadeye\'s next turn.'}`; }},
-  deSafeguard:{icon:'deSafeguardIcon', tip:n => `Safeguard ${n}: when this hero's Cover fires, the hero gains ${n} Block first. Then Safeguard is used up.`},
+    return `Cover ${n}: each enemy that attacks this hero is shot first by the Deadeye for ${n} damage${k > 1 ? ` (${k} shots, each for the full value)` : ''}. ${DE_COVER_SHOT_NOTE} ${g ? `Does not fade, grows by ${g} each turn.` : 'Fades at the start of the Deadeye\'s next turn.'}`; }},
+  deSafeguard:{icon:'deSafeguardIcon', tip:n => `Safeguard ${n}: each time this hero's Cover fires, the hero gains ${n} Block first.`},
   deFocus:{icon:'deFocusIcon', tip:n => `Hunter's Focus (power): at the start of your turn, apply ${n} Mark to the enemy with the most Marks.`},
   deCrossfire:{icon:'deCrossfireIcon', tip:n => `Crossfire (power): your Cover shots apply ${n} Mark before they hit.`},
   deRhythm:{icon:'deRhythmIcon', tip:(n, u) => `Hunter's Rhythm (power): your first Crit each turn gives you ${n} Energy${c3fx(u, 'deRhythm') ? ' and draws 1 card' : ''}.`},
@@ -52481,7 +52618,7 @@ Object.assign(STATUS, {
   deTrapI:{icon:'deTrapIIcon', tip:n => `Trapper's Instinct (power): whenever one of your Traps triggers, apply ${n} Mark to that enemy first and gain 1 Momentum.`},
   deFiring:{icon:'deFiringIcon', tip:n => `Firing Line (power): at the start of your turn, ALL heroes gain ${n} Cover.`},
   deSteady:{icon:'deSteadyIcon', tip:n => `Steady Vigil (power): Cover no longer fades at the start of your turn. Instead it grows by ${n}.`},
-  deEternal:{icon:'deEternalIcon', tip:n => `Eternal Vigil (power): each Cover fires ${Math.min(3, n)} times instead of once.`},
+  deEternal:{icon:'deEternalIcon', tip:n => `Eternal Vigil (power): each Cover shoots ${Math.min(3, n)} times per attacker.`},
   deEndless:{icon:'deEndlessIcon', tip:n => `Endless Hunt (power): Whenever a Marked enemy dies, its Marks move to a random enemy and you draw ${n} card${n > 1 ? 's' : ''}.`},
   deGround:{icon:'deGroundIcon', tip:n => `Killing Ground (power): at the start of your turn, set a Trap on the enemy with the most Marks. When triggered: ${n} damage, Crit if it has 20+ Marks.`},
   deLock:{icon:'deLockIcon', flag:true, tip:() => 'Lock On: your next Crit card this turn Crits.'},
@@ -52576,14 +52713,11 @@ function deShotDmg(sh, n, e){                                          // Schade
   if(sh.status.weak) v = Math.round(v * WEAK_MULT);
   return {v, crit};
 }
-async function deCoverShot(hero, e){
+async function deCoverShot(hero, e, first){                          // Cover bleibt den ganzen Gegnerzug: jeder Angreifer loest K Schuesse aus, Safeguard bei jeder Ausloesung (erster Schuss)
   const sh = deShooter(hero); if(!sh || e.dead) return;
-  const n = hero.status.deCover, K = deShotsOf(sh), first = !hero.deCovFired;
-  hero.deCovFired = (hero.deCovFired || 0) + 1;
-  const done = hero.deCovFired >= K;
+  const n = hero.status.deCover;
   const sg = first ? (hero.status.deSafeguard || 0) : 0;
-  if(first && sg){ delete hero.status.deSafeguard; gainBlock(hero, sg, true); }
-  if(done){ delete hero.status.deCover; delete hero.status.deSafeguard; hero.deCovBy = {}; hero.deCovFired = 0; }
+  if(sg) gainBlock(hero, sg, true);
   if(!PREVIEW) updateUnit(hero);
   const he = histBegin(sh, `Cover shot (${hero.name})`);
   sh.deFired = true;
@@ -52607,7 +52741,7 @@ async function deCoverShot(hero, e){
 async function deCoverFire(e, it){
   if(!e || e.dead || !it || !it.dmg) return;
   const T = atkTargets(e, it).map(x => x[0]).filter(u => u && u.hero && !u.dead && u.status.deCover > 0);
-  for(const u of T){ if(e.dead) break; if(u.status.deCover > 0) await deCoverShot(u, e); }
+  for(const u of T){ for(let i = 0, K = deShotsOf(deShooter(u)); i < K && !e.dead && u.status.deCover > 0; i++) await deCoverShot(u, e, i === 0); }
 }
 /* ---------- Schadensvorschau: wer stirbt durch Cover, wie viel Schaden gibt es ---------- */
 function deCoverPlan(){
@@ -52617,11 +52751,10 @@ function deCoverPlan(){
     if(e.frozen || e.mindStun || e.intentDone || !e.intent || !e.intent.dmg) continue;
     if(e.intent.needsAegis && !e.status.aegis) continue;
     let T = []; try { T = atkTargets(e, e.intent).map(x => x[0]); } catch(x){}
-    const hero = T.find(u => u && u.hero && !u.dead && u.status.deCover > 0 && (used.get(u) || 0) < deShotsOf(deShooter(u)));
-    if(!hero) continue; const sh = deShooter(hero); if(!sh) continue;
-    used.set(hero, (used.get(hero) || 0) + 1);
+    const hero = T.find(u => u && u.hero && !u.dead && u.status.deCover > 0 && deShooter(u));
+    if(!hero) continue; const sh = deShooter(hero), K = deShotsOf(sh);
     const {v, crit} = deShotDmg(sh, hero.status.deCover, e);
-    P.set(e, {shot:v, crit, hero, lethal:v >= e.hp, sg:(used.get(hero) === 1 ? hero.status.deSafeguard || 0 : 0)});
+    P.set(e, {shot:v * K, crit, hero, lethal:v * K >= e.hp, sg:hero.status.deSafeguard || 0});
   }
   return P;
 }
@@ -52636,7 +52769,7 @@ function deCoverPlan(){
     try { if(PREVIEW) return r; const P = deCoverPlan();
       for(const h of heroList()){ const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
         const sgN = [...P.values()].filter(o => o.hero === h).reduce((a, o) => a + o.sg, 0);
-        if(sgN && box.className.includes('hit') || sgN && box.className.includes('broken')){ box.dataset.tip = (box.dataset.tip || '') + ` Safeguard: ${sgN} Block when the Cover fires.`; } } } catch(x){}
+        if(sgN && box.className.includes('hit') || sgN && box.className.includes('broken')){ box.dataset.tip = (box.dataset.tip || '') + ` Safeguard: ${sgN} Block each time the Cover fires.`; } } } catch(x){}
     return r; }; }
 const deCoverNote = o => `Cover shot: −${o.shot}${o.crit ? ' (Crit)' : ''}${o.lethal ? ' – dies to Cover, its attack is cancelled' : ''}`;
 { const _dp = dotPreview; dotPreview = function(u, el){
@@ -52822,7 +52955,7 @@ const DE_C = {
   de_granddet:{name:'Grand Detonation', rarity:'legendary', cost:4, type:'attack', aoe:true, dmg:8, detonateAll:2, exhaust:true, up:{dmg:4}, upText:'12 damage'},
   de_verdict:{name:"Watcher's Verdict", rarity:'legendary', cost:4, type:'attack', dmg:16, crit:true, exhaust:true, ax:{c3:'verdict', vdMax:250}, up:{dmg:4}, upText:'20 damage', c3kw:['Cover'],
     c3txt:(s, x) => { const n = c3Live() ? Math.min(x.vdMax, living().reduce((a, u) => a + (u.status.deCover || 0), 0)) : 0; return [`Remove all Cover from ALL heroes: +1 damage per Cover removed (max +${x.vdMax}).${n ? ` <b class="up">Now: +${n}</b>` : ''}`]; }},
-  de_eternalvigil:{name:'Eternal Vigil', rarity:'legendary', cost:3, type:'buff', buff:{key:'deEternal', n:2}, buffText:'Each Cover fires 2 times instead of once.', up:{cost:-1}, upText:'Costs 2', c3kw:['Cover']},
+  de_eternalvigil:{name:'Eternal Vigil', rarity:'legendary', cost:3, type:'buff', buff:{key:'deEternal', n:2}, buffText:'Each Cover shoots 2 times per attacker.', up:{cost:-1}, upText:'Costs 2', c3kw:['Cover']},
   de_overdrive:{name:'Overdrive', rarity:'legendary', cost:1, type:'skill', selfOnly:true, draw:2, exhaust:true, ax:{c3:'overdrive'}, up:{cost:-1}, upText:'Costs 0', c3kw:['Momentum (Archer)'],
     c3txt:() => ['Set your Momentum to 10.']},
   de_endlesshunt:{name:'Endless Hunt', rarity:'legendary', cost:3, type:'buff', buff:{key:'deEndless', n:1}, buffText:'When a Marked enemy dies: move its Marks to a random enemy, draw 1 card.', up:{cost:-1}, upText:'Costs 2', c3kw:['Mark (Archer)']},
