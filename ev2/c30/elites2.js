@@ -213,6 +213,7 @@ const rootHeal = (lost) => { const q = S.enemies.find(o => o.elk === 'bloodbloom
 const lordOf = a => !a || a.hero ? null : a.elk === 'vampirelord' ? a : (a.minion && a.summoner ? S.enemies.find(o => o.id === a.summoner && o.elk === 'vampirelord' && !o.dead) : null);
 const chalAdd = (l, v) => { const e = EV(l); e.chal = Math.min(Math.round(l.maxHp * (hardOn() ? .45 : .35)), (e.chal || 0) + v); sync(l); };
 const gripProgress = (t, lost) => { const g = t.elk === 'bramblegolem' && EV(t).grip; if(!g || lost <= 0) return; g.left -= lost; if(g.left <= 0) gripRelease(t, true); else { sync(t); if(!PREVIEW) updateUnit(t); } };
+window.gripIncFor = (e, h) => { const g = e && e.elk === 'bramblegolem' && !e.dead && EV(e).grip; return g && h && g.h === h.id && !h.dead ? gripDmg(e) : 0; };   // 08.12.: fuer die Schadensvorschau (gripinc.js)
 const gripRelease = (t, vuln) => { const g = EV(t).grip; if(!g) return; const h = S.heroes[g.h]; if(h) delete h.status.gripped; EV(t).grip = null; delete t.passive.bGrip; if(vuln && !t.dead) applyStatus(t, 'vulnerable', 1); if(h && !PREVIEW) updateUnit(h); updateUnit(t); };
 const ringStrip = (t, why) => { const e = EV(t); if(!(e.ring > 0)) return; e.ring--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c8883a', '#8a5a20', '#e8c070'], 8, {dist:44, sz:5, shape:'shard', spin:5, grav:30, dur:520}); } catch(x){} updateUnit(t); } };
 const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt = e.cnt || {}; if((e.cnt[key] || 0) >= 1 || h.dead) return; e.cnt[key] = (e.cnt[key] || 0) + 1;
