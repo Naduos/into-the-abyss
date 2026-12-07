@@ -11,15 +11,15 @@ function c3Add(cards, char, spec){
 /* ---------- Fallen ---------- */
 const c3TrapCard = (key) => ({needT:1, c3:'trap', c3trap:key});
 Object.assign(C3_TRAPS, {
-  tripwire:{name:'Tripwire', tip:t => `When this enemy attacks: it takes ${t.n} damage and the attack deals 25% less.`,
+  tripwire:{stack:true, name:'Tripwire', tip:t => `When this enemy attacks: it takes ${t.n} damage and the attack deals 25% less.`,
     prev:(e, v) => Math.round(v * .75),
     fire:async (h, e, t) => { c3OwnerHit(h, e, t.n); if(!e.dead){ e.c3atkMul = (e.c3atkMul ?? 1) * .75; if(!PREVIEW) updateUnit(e); } }},
-  snare:{name:'Snare Purse', tip:t => `When this enemy attacks: steal ${t.n} Gold and apply 1 Weak (already affects that attack).`,
+  snare:{stack:true, name:'Snare Purse', tip:t => `When this enemy attacks: steal ${t.n} Gold and apply 1 Weak (already affects that attack).`,
     prev:(e, v) => e.status.weak ? v : Math.round(v * WEAK_MULT),
     fire:async (h, e, t) => { c3Gold(h, t.n); if(!e.dead) applyStatus(e, 'weak', 1); }},
-  spring:{name:'Spring Blade', tip:t => `When this enemy attacks: it takes ${t.n} damage. If that kills it: +${t.m} Gold.`,
+  spring:{stack:true, name:'Spring Blade', tip:t => `When this enemy attacks: it takes ${t.n} damage. If that kills it: +${t.m} Gold.`,
     fire:async (h, e, t) => { c3OwnerHit(h, e, t.n); if(e.dead || e.hp <= 0) c3Gold(h, t.m); }},
-  decoy:{name:'Decoy Chest', tip:t => `When this enemy makes a single-target attack: the attack is cancelled, you gain Gold equal to the damage prevented (max ${t.q}).`,
+  decoy:{stack:true, name:'Decoy Chest', tip:t => `When this enemy makes a single-target attack: the attack is cancelled, you gain Gold equal to the damage prevented (max ${t.q}).`,
     prev:(e, v) => e.intent && INVIS_SINGLE.has(atkOf(e.intent) || 'normal') ? 0 : v,
     fire:async (h, e, t, ctx) => {
       if(!ctx.single){ (e.c3traps = e.c3traps || []).push(t); if(!PREVIEW) floatText(e, 'Decoy ignored (not single-target)', 'status-f'); return; }
@@ -27,7 +27,7 @@ Object.assign(C3_TRAPS, {
       for(const [u, m] of atkTargets(e, it)) if(!u.dead) sum += (m === 1 ? v : Math.max(1, Math.round(v * m))) * (it.hits || 1);
       if(!PREVIEW) floatText(e, 'Attack cancelled!', 'crit-f');
       c3Gold(h, Math.min(t.q, sum)); return 'cancel'; }},
-  house:{name:'House of Traps', tip:t => `When this enemy attacks: it takes ${t.n} damage, you steal ${t.m} Gold and it gets 2 Vulnerable.`,
+  house:{stack:true, name:'House of Traps', tip:t => `When this enemy attacks: it takes ${t.n} damage, you steal ${t.m} Gold and it gets 2 Vulnerable.`,
     fire:async (h, e, t) => { c3OwnerHit(h, e, t.n); c3Gold(h, t.m); if(!e.dead) applyStatus(e, 'vulnerable', 2); }},
 });
 C3H.trap = {

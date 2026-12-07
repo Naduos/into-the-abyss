@@ -29,9 +29,9 @@ function gcrSweep(){
     const s = _st.apply(this, arguments);
     try { if(c && c.gcrOne && s && s.repeats > 1) s.repeats = 1; } catch(e){}
     return s; }; }
-/* Thief-Fallen ersetzen sonst die gleiche Falle: bei Thousand Cuts stapelt die Wiederholung (Wert addiert sich, wie bei Deadeye-Fallen) */
+/* Thief-Fallen stapeln (stack:true, Wert addiert sich); Cuts-Wiederholung stapelt ebenfalls */
 { const _tr = c3SetTrap; c3SetTrap = function(h, e, key, v){
-    if(S.gcrStack && e && !e.dead && h){ const cur = (e.c3traps || []).find(t => t.k === key && t.by === h.id);
+    if((S.gcrStack || (C3_TRAPS[key] && C3_TRAPS[key].stack)) && e && !e.dead && h){ const cur = (e.c3traps || []).find(t => t.k === key && t.by === h.id);
       if(cur){ cur.n = (cur.n || 0) + (v.n || 0); cur.m = (cur.m || 0) + (v.m || 0); cur.q = (cur.q || 0) + (v.q || 0); if(!PREVIEW){ c3TrapRender(e, key); try { AUDIO.sfx('card', 'skill'); } catch(x){} } return; } }
     return _tr.apply(this, arguments); }; }
 const gcrPurge = (h, cp) => { h.hand = h.hand.filter(y => y !== cp); h.discard = (h.discard || []).filter(y => y !== cp); h.draw = (h.draw || []).filter(y => y !== cp); h.vanished = (h.vanished || []).filter(y => y !== cp); };

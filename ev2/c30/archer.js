@@ -77,7 +77,7 @@ const deCritOk = (h, t, K) => !!(t && ((t.status.mark || 0) >= 20 || (K && K.deL
 { const _st = c3SetTrap; c3SetTrap = function(h, e, key, v){
     const D = C3_TRAPS[key];
     if(D && D.stack && e && !e.dead){ const cur = (e.c3traps || []).find(t => t.k === key && t.by === h.id);
-      if(cur){ cur.n = (cur.n || 0) + (v.n || 0); cur.m = (cur.m || 0) + (v.m || 0); if(!PREVIEW){ c3TrapRender(e, key); try { AUDIO.sfx('card', 'skill'); } catch(x){} } return; } }
+      if(cur){ cur.n = (cur.n || 0) + (v.n || 0); cur.m = (cur.m || 0) + (v.m || 0); cur.q = (cur.q || 0) + (v.q || 0); if(!PREVIEW){ c3TrapRender(e, key); try { AUDIO.sfx('card', 'skill'); } catch(x){} } return; } }
     return _st.apply(this, arguments); }; }
 function deTrapDmg(h, e, n, extra){ c3OwnerHit(h, e, n, {crit:deCritOk(h, e)}); }
 Object.assign(C3_TRAPS, {
