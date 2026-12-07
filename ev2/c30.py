@@ -53,6 +53,7 @@ _js += '\n' + open(_D + 'rune_fx.js').read()   # Rift: Runen-Animationen (Rune e
 _js += '\n' + open(_D + 'runefuse.js').read()   # 06.12.: Runen-Fusion (5 gleiche Seltenheit -> 1 naechste) im Gem-Bildschirm
 _js += '\n' + open(_D + 'ko_new.js').read()   # 07.12.: Knockout Champion Umbau (Ring Entrance, Kampfstile, 15 neue Karten; Quelle tools/knockout_rework.md)
 _js += '\n' + open(_D + 'difficulty.js').read()   # 07.12.: Schwierigkeitswahl in der Heldenwahl (UI)
+_js += '\n' + open(_D + 'hardmods.js').read()   # 07.12.: Hard-Modifier-Wirkungen (9 Stueck, S.diffMods)
 _js += '\n' + open(_D + 'easydiff.js').read()   # 07.12.: Easy wirksam (-20 % Gegner HP/Schaden, Lagerfeuer 40 %, freier Neuwurf)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -70,6 +71,9 @@ R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')
 R('const CAMP_FIRE = () => {', 'const CAMP_FIRE_BASE = () => {')
 R('const SHOPBG = () => {', 'const SHOPBG_BASE = () => {')
 R('base + (e.status.strength || 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)', 'base + (e.status.strength || 0) + (typeof citWindPend === "function" ? citWindPend(e) : 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)')
+R("const removeCost = h => REMOVE_COST + 25 * ((h && h.removals) || 0);", "const removeCost = h => Math.round((REMOVE_COST + 25 * ((h && h.removals) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
+R("const shopRerollCost = p => 50 + 50 * ((p && p.shopRerolls) || 0);", "const shopRerollCost = p => Math.round((50 + 50 * ((p && p.shopRerolls) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
+R("const evGemsBack = (h, c) => { const back = [...(c.gems || [])];", "const evGemsBack = (h, c) => { if(typeof dmOn === 'function' && dmOn('fragileGems')){ try { dmGemsLost(h, c); } catch(e){} return; } const back = [...(c.gems || [])];")   # Hard-Modifier Fragile Gems
 # Mark: höchstens +30 %
 _n0 = len(_re.findall(r'(\b[\w.]+)\.status\.mark / 100', s))
 s = _re.sub(r'(\b[\w.]+)\.status\.mark / 100', r'Math.min(MARK_CAP, \1.status.mark) / 100', s)
