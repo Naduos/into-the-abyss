@@ -100,7 +100,7 @@ Code: Bedingung in der Crit-Zeile (`h.spec === 'deadeye' ? mark >= 20`) bleibt, 
 - Animation: beim Erhalt ein grüner Fadenkreuz-Ring, der sich über dem Helden zusammenzieht. Beim Feuern: Einzelschuss aus `ATK_DEFS.deadeye` vom Deadeye zum Angreifer, kurzer Zielblitz am Angreifer, danach Schadenszahl. Klang: `arrow` + kurzes „Klick“.
 
 **Safeguard (neu, Helden-Buff `deSafeguard`, Icon: kleiner blauer Schild mit grünem Punkt):** der Verbündete, der den Schuss auslöst, wird gebufft.
-- Safeguard X: Wenn das Cover dieses Helden feuert, bekommt der Held **sofort X Block** (vor dem Angriff), dann ist Safeguard verbraucht. Stapelt additiv. Verfällt zusammen mit dem Cover (bei Steady Vigil bleibt es ebenfalls). Bei Eternal Vigil nur beim ersten Schuss.
+- Safeguard X: Wenn das Cover dieses Helden feuert, bekommt der Held **sofort X Block** (vor dem Angriff), bei jeder Auslösung (Stand 07.12.). Stapelt additiv. Verfällt zusammen mit dem Cover (bei Steady Vigil bleibt es ebenfalls).
 - Tooltip: ``Safeguard ${n}: when this hero's Cover fires, the hero gains ${n} Block first. Then Safeguard is used up.``
 - Weiterer Verbündeten-Buff: **Brothers in Arms** (Might beim Feuern). Might = vorhandener Status `power`.
 

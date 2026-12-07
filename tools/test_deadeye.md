@@ -55,7 +55,7 @@ Build: /tmp/p1t/g3.html (dev, Commit 87aa9f1 + 0336666). Tests in tests/deadeye/
 | Rooftop Perch - 7 +50% mit Crit bei 20 Mark | 26 | 26 | OK |
 | Crossfire - Cover 7, 12 Mark +8 Mark vor dem Schuss = 20: Crit | 17 | 17 | OK |
 | Eternal Vigil - 2 Schuesse je 12 (Gegner 1+2 verlieren 12, Gegner 3 nicht) | [12,12,0] | [12,12,0] | OK |
-| Eternal Vigil - Safeguard nur beim ersten Schuss: Held verliert 3x10 - 8 | 22 | 22 | OK |
+| Eternal Vigil - Safeguard (alter Stand vor 07.12.: nur beim ersten Schuss; jetzt bei jeder Auslösung, Test veraltet) | 22 | 22 | veraltet |
 | Eternal Vigil - Foil: 3 Schuesse | [12,12,12] | [12,12,12] | OK |
 | Eternal Vigil - 2. Kopie: 3 Schuesse (Status 4) | [12,12,12] | [12,12,12] | OK |
 | Eternal Vigil - 3. Kopie: weiter nur 3 (Status 6) | [12,12,12] | [12,12,12] | OK |
