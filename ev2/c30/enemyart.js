@@ -89,7 +89,10 @@ function eaApply(u){
   if(hired && EBA.evPurse) try { str = EBA.evPurse(str, p ? p[0] : (u.elk || ''), !!pa.desperate); } catch(x){}
   const t = document.createElement('div'); t.innerHTML = str; const nu = t.firstElementChild; if(!nu) return;
   nu.dataset.eaSig = sig;
+  let burn = null;   // Malgrath -> Phase 3: Schriftrolle des alten Bildes verbrennt im neuen (nur Optik, mgscroll.js)
+  try { if(p && p[0] === 'malgrath' && p[1].phase === 3 && cur && /^malgrath/.test(cur.dataset.eaSig || '') && cur.dataset.eaSig.indexOf('"phase":3') < 0){ const sc = cur.querySelector('.mgScroll'); if(sc) burn = [...cur.querySelectorAll('defs')].map(d => d.outerHTML).join('') + sc.outerHTML; } } catch(x){}
   if(cur) cur.replaceWith(nu); else sp.prepend(nu);
+  if(burn && typeof mgScrollBurn === 'function') try { mgScrollBurn(nu, burn); } catch(x){}
   u.el.classList.toggle('ea-burrowart', u.key === 'b_colossalworm');
   if(p[0] === 'royalscarab' && u.name === 'Scarab'){ u.name = 'Royal Scarab'; try { u.el.querySelector('.uname').childNodes.forEach(c => { if(c.nodeType === 3) c.textContent = u.name; }); } catch(x){} }
   const m = MEM.get(u.el); if(m && (m.spill > performance.now() || m.broke > performance.now())) setTimeout(() => eaApply(u), Math.max(m.spill || 0, m.broke || 0) - performance.now() + 30);

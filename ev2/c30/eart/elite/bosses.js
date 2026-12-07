@@ -127,10 +127,10 @@ EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3,
   const pauld = (x, flip, g) => f(flip * 5, -5, P(`M${x} 84 Q${x + flip * 30} 76 ${x + flip * 40} 96 Q${x + flip * 42} 112 ${x + flip * 34} 118 L${x + flip * 26} 110 L${x + flip * 18} 120 L${x + flip * 10} 108 L${x} 112Z`, g, 2.4)
     + line(`M${x + flip * 4} 96 Q${x + flip * 22} 88 ${x + flip * 36} 100`, '#ffd76a', 1.6, .85) + spike(x + flip * 26, 80, -90 - flip * 30, 14, 6, `url(#${id}av)`));
   const backArm = f(6, 0, limb('M164 108 Q178 130 176 150', 13, `url(#${id}av)`) + P('M168 146 Q182 142 186 154 L182 164 L168 160Z', `url(#${id}av)`, 2));
-  const scroll = P('M170 150 Q186 146 200 152 L204 224 Q190 218 176 222Z', `url(#${id}pa)`, 2) + E(185, 150, 16, 4, '#e8d4a0', 1.8) + E(190, 224, 15, 4, '#cbb27a', 1.8)
+  const scroll = p3 ? '<g class="mgScrollSlot"></g>' : '<g class="mgScroll">' + P('M170 150 Q186 146 200 152 L204 224 Q190 218 176 222Z', `url(#${id}pa)`, 2) + E(185, 150, 16, 4, '#e8d4a0', 1.8) + E(190, 224, 15, 4, '#cbb27a', 1.8)
     + line('M180 164 L196 166 M180 172 L198 174 M180 180 L196 182 M180 188 L198 190 M180 196 L192 198', '#6a5030', 1.2, .8)
     + glow(190, 208, 20, id + 'sg') + `<g transform="translate(190 208) scale(1.45) translate(-190 -208)"><path d="M182 206 Q184 198 192 200 Q200 202 198 210 Q196 218 188 216 Q180 214 182 206Z" fill="${sc}" stroke="${OL}" stroke-width="1.6"/>`
-    + `<path d="M186 208 L188 204 L190 207 L192 203 L194 208Z" fill="${dk(sc, .45)}"/>` + `<path d="M188 216 L186 228 M192 216 L195 227" stroke="${sc}" stroke-width="2.4" stroke-linecap="round"/></g>`;
+    + `<path d="M186 208 L188 204 L190 207 L192 203 L194 208Z" fill="${dk(sc, .45)}"/>` + `<path d="M188 216 L186 228 M192 216 L195 227" stroke="${sc}" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
   const sword = `<g transform="translate(56 0)">` + P('M-5 40 L0 22 L5 40 L5 196 L-5 196Z', `url(#${id}bl)`, 2) + line('M0 40 L0 192', '#6a7488', 1.2) + P('M-20 196 L20 196 L16 204 L-16 204Z', `url(#${id}gd)`, 2)
     + P('M-4 204 L4 204 L4 226 L-4 226Z', '#3a1a2a', 1.8) + C(0, 232, 7, `url(#${id}gd)`, 2) + C(0, 232, 3.2, '#ff3a3a', 0) + C(0, 200, 3.2, '#b45cff', 0) + `</g>`;
   const armLimb = f(-6, 2, limb('M84 106 Q66 144 62 206', 14, `url(#${id}a)`)), armFist = f(-6, 2, P('M51 206 Q62 199 71 207 L69 222 Q60 226 51 220Z', `url(#${id}a)`, 2.2) + line('M54 212 L67 212 M54 217 L67 217', STD, 1.2));   // Nutzer 05.12.: Schwert vor dem Arm, Faust darueber
