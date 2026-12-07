@@ -52,7 +52,7 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 - Kartenzahl pro Spec ist frei (keine feste Quote mehr; Stand 06.12., im Code gezählt je Spec ohne Singer/Soulbinder, ohne Token/noPool/crafted: Ø 11 Common, 11 Uncommon, 11 Rare, 10 Epic, 7 Legendary). Neue Karten kommen dazu, nichts muss dafür tiefer rutschen. Namen: Subklasse „Thornwarden“ (intern `templar`), „Nightblade“ (intern `assassin`).
 - **Soulbinder gesperrt (06.12.):** ohne Karten, alle 3 Subklassen ausgegraut. Rework: `tools/soulforger_rework.md`, Pool-Entwurf `tools/soulforger_pool.md`. Code `ev2/c30/soulforge*.js` ist ausgehängt (in `c30.py` auskommentiert, Dateien bleiben). Nicht wieder einhängen, bis der Nutzer den Umbau ansagt.
 - **Druide:** wählt in der Heldenwahl 2 von 5 Spirits; Grunddeck fest, dazu ein Paket je Spirit (`ev2/c30/druidstart.js`, `DS_PKG`).
-- Knockout Champion nicht ändern, bis der Nutzer den Umbau ansagt.
+- Knockout Champion ist frei änderbar (Nutzer 07.12.); gesperrt ist nur Soulbinder.
 
 - **Ersetzen heißt löschen:** Sagt der Nutzer, Avatar/Animationen einer Klasse sollen ersetzt werden, die alten Grafiken, Ruhe-/Todes-Animationen, Klänge und Hooks dieser Klasse vollständig entfernen (keine toten Reste). Verworfene Entwürfe ebenfalls löschen.
 
