@@ -37,7 +37,7 @@ w = dom.window;
     if(dom) dom.window.close(); await mkDom();   // jeder Lauf in frischem Fenster (keine Timer/Zustände aus dem Vorlauf)
     const party = partyS.split(',');
     const seed = JOBS ? +JOBS[r][2] : +seed0S + r;
-    w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map((id,i)=>[id,(SPECS[id][${JSON.stringify(String(specS).split(',').map(Number))}[i] || 0] || SPECS[id][0]).id])), mode:'solo'})`);   // Spec je Held: Liste "1,0,2" = Index je Held in Party-Reihenfolge (ein Wert = für alle)
+    w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map((id,i)=>[id,(SPECS[id][${JSON.stringify(String(specS).split(',').map(Number))}[i] || 0] || SPECS[id][0]).id])), mode:'solo', difficulty:${JSON.stringify(process.env.SIM_DIFF || 'normal')}, diffMods:${JSON.stringify((process.env.SIM_MODS || '').split(',').filter(Boolean))}})`);   // Spec je Held: Liste "1,0,2" = Index je Held in Party-Reihenfolge (ein Wert = für alle)
     await idle();
     let steps = 0, stuck = false, limit = null; const bio = [];
     const t0 = Date.now(); let tLast = t0;
@@ -54,6 +54,7 @@ w = dom.window;
     }
     const info = JSON.parse(w.eval(`JSON.stringify({room:S.room, phase:S.phase, won:!!window.RUNWON, healDiag:BOTSTATE.heal || null, biomes:S.biomesSeen, affix:S.affix, specs:heroList().map(h => h.spec), fights:S.fight, rounds:(S.rs && S.rs.rounds) || 0, kN:S.rs && S.rs.kN, kE:S.rs && S.rs.kE, kB:S.rs && S.rs.kB, runStats:heroList().map(h => { const o = (S.stats && S.stats.run && S.stats.run[h.id]) || {}, d = o.det || {}, hl = d.heal || {}, bk = d.block || {}, ex = (S.rs && S.rs.h && S.rs.h[h.id]) || {}; const bs = (BOTSTATE.hs && BOTSTATE.hs[h.id]) || {}; return {id:h.id, spec:h.spec, dmg:o.dmg||0, heal:o.heal||0, healSelf:hl.self||0, healOth:hl.others||0, block:o.block||0, blockOth:bk.others||0, debuff:o.debuff||0, buff:o.buff||0, taken:ex.taken||0, falls:ex.falls||0, plays:bs.plays||0, st:bs.st||{}, hp:h.hp, maxHp:h.maxHp, deck:h.deck.length, dead:!!h.dead}; }), ev:S.event ? JSON.stringify(S.event).slice(0,600) : null, deadIn:S.special ? S.special.name : (S.enemies||[]).map(e=>e.name).join('+')})`));
     if(BOT2){ const b = JSON.parse(w.eval('JSON.stringify({use:B2.use, mech:B2.mech, sims:B2.sims, simMs:Math.round(B2.simMs), dec:B2.dec})')); info.bot2 = b; if(process.env.SIM_B2LOG) fs.writeFileSync(process.env.SIM_B2LOG + '_' + seed + '.txt', w.eval('B2.log.join("\\n")')); }
+    try { info.diff = w.eval('S.difficulty'); info.mods = w.eval('S.diffMods'); const lb = w.eval('lbBuild(!!window.RUNWON)'); info.score = lb && lb.run ? lb.run.score : null; info.dm = w.eval('S.diffMult || 0'); } catch(e){ info.scoreErr = String(e).slice(0, 100); }
     info.seed = seed; info.party = party; info.steps = steps; info.stuck = stuck; info.limit = limit; info.sec = Math.round((Date.now() - t0) / 1000); info.errs = errs.splice(0);
     res.push(info);
     fs.writeFileSync(out, JSON.stringify(res));
