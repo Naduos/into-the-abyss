@@ -122,6 +122,9 @@ C3H.sfprice = {need:(h, s) => sfNeed(h, s.ax.sfPay), pre0:(h, c, s) => { sfSpend
 C3H.sfrain = {need:(h, s) => sfNeed(h, s.ax.sfPay), pre0:(h, c, s) => { sfSpend(h, s.ax.sfPay); }};
 C3H.sfpayroll = {post:async (h, c, s) => { buffApply(h, 'sfPayroll', s.ax.sfN); }};
 C3H.sfkingpin = {post:async (h, c, s) => { buffApply(h, 'sfKingpin', 1); }};
+{ const _gd = c3GemDouble; c3GemDouble = function(s, d, c){     // Einzeltreffer-Doppelwert nur, wenn Takeover wirklich nur einmal trifft
+    try { if(s && s.ax && s.ax.sfPer && c && inCombat()){ const h = c3Owner(c); if(h && Math.floor(Math.min(PM_MAX, sfEarned(h) * 2) / s.ax.sfPer) > 0) return; } } catch(e){}
+    return _gd.apply(this, arguments); }; }
 C3H.sftakeover = {pre0:(h, c, s) => {
   const p0 = sfEarned(h), p1 = Math.min(PM_MAX, p0 * 2);                                                // verdoppeln (gibt das Gold wirklich), Treffer nach dem Verdoppeln
   if(p1 > p0) sfGainPM(h, p1 - p0);

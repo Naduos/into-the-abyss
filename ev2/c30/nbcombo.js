@@ -71,6 +71,9 @@ const nbPrismOn = h => !!(h && (h.deck || []).some(c => (c.gems || []).some(g =>
     return _af.apply(this, arguments); }; }
 const NB_GEMFU = {3:'sq_t_stab', 4:'sq_t_grip', 5:'sq_t_thrust', 6:'sq_t_thrust'};
 
+{ const _gd = c3GemDouble; c3GemDouble = function(s, d, c){     // Einzeltreffer-Doppelwert nur ohne Combo-Zusatztreffer (Anzeige wie beim Spielen)
+    try { if(s && s.ax && s.ax.nbAgain && c && inCombat()){ const h = c3Owner(c); if(h && nbNow(h, c, 'follow')) return; } } catch(e){}
+    return _gd.apply(this, arguments); }; }
 /* ---------- Spielen: Vorkarte merken, Combo-Entscheidungen, danach Wirkungen ---------- */
 { const _pre = krPre; krPre = function(h, c, s, d, target, recipient){
     const prev = h.nbLast || null; h.nbPrev = prev;

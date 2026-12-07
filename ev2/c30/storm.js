@@ -256,6 +256,11 @@ async function swPlaySparks(h, bonus){                                          
   } finally { S.c3depth--; delete h.swAF; delete h.swNoChain; h.lastType = snap.lt; h.status.momentum = snap.mo; if(!snap.mo) delete h.status.momentum; if(!PREVIEW) updateUnit(h); }
   return n;
 }
+/* Einzeltreffer-Doppelwert (Gem): nur, wenn die Karte wirklich nur einmal trifft. Bedingung schon in stats pruefen, damit die Anzeige stimmt */
+{ const _gd = c3GemDouble; c3GemDouble = function(s, d, c){
+    try { const x = s && s.ax; if(x && (x.swEcho || x.swGA || x.swHQ) && c && inCombat()){ const h = c3Owner(c), T = h && swIs(h) ? swT(h) : null;
+        if(T && ((x.swEcho && Math.min(x.swEcho, T.sparks) > 0) || (x.swGA && Math.min(x.swGA, T.cards) > 0) || (x.swHQ && swSparksIn(h) >= 2))) return; } } catch(e){}
+    return _gd.apply(this, arguments); }; }
 const SWH = {
   pre0(h, c, s, d){
     const x = s.ax, T = swT(h), cl = swCloud(h), mom = h.status.momentum || 0;
