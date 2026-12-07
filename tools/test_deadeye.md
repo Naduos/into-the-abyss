@@ -380,10 +380,10 @@ Kuerzel: N normal, U Upgrade, F Foil, FU Foil+Upgrade. Spalten: Karte, Variante,
 | Watcher's Verdict | U | Deal 20 damage. Crit. Remove all Cover from ALL heroes: +1 damage per Cover removed (max +250). Vanish | {"dmg": 20} | {"dmg": 20} | OK |
 | Watcher's Verdict | F | Deal 24 damage. Crit. Remove all Cover from ALL heroes: +1 damage per Cover removed (max +250). Vanish | {"dmg": 24} | {"dmg": 24} | OK |
 | Watcher's Verdict | FU | Deal 30 damage. Crit. Remove all Cover from ALL heroes: +1 damage per Cover removed (max +250). Vanish | {"dmg": 30} | {"dmg": 30} | OK |
-| Eternal Vigil | N | Until the end of the fight: Each Cover fires 2 times instead of once. Vanish | {} | {} | OK |
-| Eternal Vigil | U | Until the end of the fight: Each Cover fires 2 times instead of once. Vanish | {} | {} | OK |
-| Eternal Vigil | F | Until the end of the fight: Each Cover fires 3 times instead of once. Vanish | {} | {} | OK |
-| Eternal Vigil | FU | Until the end of the fight: Each Cover fires 3 times instead of once. Vanish | {} | {} | OK |
+| Eternal Vigil | N | Until the end of the fight: Each Cover shoots 2 times per attacker. Vanish | {} | {} | OK |
+| Eternal Vigil | U | Until the end of the fight: Each Cover shoots 2 times per attacker. Vanish | {} | {} | OK |
+| Eternal Vigil | F | Until the end of the fight: Each Cover shoots 3 times per attacker. Vanish | {} | {} | OK |
+| Eternal Vigil | FU | Until the end of the fight: Each Cover shoots 3 times per attacker. Vanish | {} | {} | OK |
 | Overdrive | N | Draw 2 cards. / Set your Momentum to 10. / VanishSelf only | {"draw": 2} | {"draw": 2} | OK |
 | Overdrive | U | Draw 2 cards. / Set your Momentum to 10. / VanishSelf only | {"draw": 2} | {"draw": 2} | OK |
 | Overdrive | F | Draw 3 cards. / Set your Momentum to 10. / VanishSelf only | {"draw": 3} | {"draw": 3} | OK |
