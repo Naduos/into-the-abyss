@@ -36009,7 +36009,7 @@ shiftEffect = async function(e){                                         // wie 
   const k = e.shifts = (e.shifts || 0) + 1, n = Math.min(4, k);
   if(e.form === 'bear'){ gainBlock(e, 10 + 6 * n); heal(e, Math.round(e.maxHp * 0.15)); floatText(e, 'Bear: Shield + Heal', 'status-f'); }
   else if(e.form === 'hawk'){ applyStatus(e, 'strength', 2 + n); floatText(e, `Hawk: +${2 + n} Strength`, 'dmg'); }
-  else if(e.form === 'serpent'){ S.actor = e; living().forEach(h => applyStatus(h, 'poison', 3 + 2 * n)); S.actor = null; floatText(e, `Serpent: ${3 + 2 * n} Poison on all`, 'poison-f'); }
+  else if(e.form === 'serpent'){ S.actor = e; living().forEach(h => applyStatus(h, 'poison', 3 + 2 * n + enemyDotBonus())); S.actor = null; floatText(e, `Serpent: ${3 + 2 * n + enemyDotBonus()} Poison on all`, 'poison-f'); }
   updateUnit(e); await sleep(700);
 };
 function morUi(u){
@@ -40733,7 +40733,7 @@ const kindOf = e => (e.elk || '').slice(3);
           if(NH() > 1){ const L = formationOrder(); S.formation = [h.id, ...L.filter(id => id !== h.id)]; arrangePlayerSide(); applyStatus(h, 'hauled', 1); if(gfx()) await sleep(260); }
           if(NH() === 1 || mk) applyStatus(h, 'weak', 1);
           applyStatus(h, 'rust', 1); } }
-      if(it.elx === 'meltdown'){ const L = heroList().filter(h => !h.dead); for(const h of L) applyStatus(h, 'burn', 2);
+      if(it.elx === 'meltdown'){ const L = heroList().filter(h => !h.dead); for(const h of L) applyStatus(h, 'burn', 2 + enemyDotBonus());
         const self = Math.max(0, Math.min(Math.round(e.maxHp * .2), e.hp - 1)); if(self > 0){ loseHP(e, self, 'dmg'); }
         EV(e).md = 3; e.status.meltdown = 3;
         if(gfx()){ p3Sfx('boom'); try { EATK_LIB.shake(8, 500); const c = core(); if(c){ AX.flash(c, '#ffd060', {b:1.8}); } AX.flash(e, '#ff5a2a', {b:1.6}); } catch(x){} await sleep(400); }
@@ -46229,7 +46229,7 @@ function hardTmpClear(by){ for(const o of S.enemies || []){ if(!o.hpTmp || !o.hp
     try { if(e && h && !h.dead && !e.hero && hardOn()){ const it = e.intent;
         if(it && it.pbleed) applyStatus(h, 'bleed', it.pbleed);
         if(it && it.ppoison) applyStatus(h, 'poison', it.ppoison);
-        if(e.hpHit) for(const k in e.hpHit) applyStatus(h, k, e.hpHit[k]); } } catch(x){}
+        if(e.hpHit) for(const k in e.hpHit) applyStatus(h, k, e.hpHit[k] + ((k === 'poison' || k === 'burn' || k === 'bleed') ? enemyDotBonus() : 0)); } } catch(x){}
     return r; }; }
 
 /* ---------- Beschwoeren: Start-Werte der Diener ---------- */
@@ -46266,7 +46266,7 @@ function hardTmpClear(by){ for(const o of S.enemies || []){ if(!o.hpTmp || !o.hp
       if(e.dead){
         hardTmpClear(e);
         const pa = S.actor, mv = (e.mult || 1) * 0.85;
-        if(p.hpDeathBloom){ S.actor = e; try { living().forEach(h => applyStatus(h, 'poison', 2)); } finally { S.actor = pa; } }
+        if(p.hpDeathBloom){ S.actor = e; try { living().forEach(h => applyStatus(h, 'poison', 2 + enemyDotBonus())); } finally { S.actor = pa; } }
         if(p.hpVolatileFlasks){ S.actor = e; try { living().forEach(h => applyStatus(h, 'rust', 1)); } finally { S.actor = pa; } }
         if(p.hpBlastingCharge){ const v = Math.max(1, Math.round(4 * mv * easyF())); S.actor = e; try { living().forEach(h => dealDamage(h, v)); } finally { S.actor = pa; } try { checkHeroDeaths(); } catch(x){} }
         if(p.hpLastSap){ const w = alive().slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if(w) heal(w, Math.max(1, Math.round(3 * mv * (typeof ENEMY_HEAL_MULT === 'number' ? ENEMY_HEAL_MULT : 1)))); }
@@ -46426,6 +46426,19 @@ const dmFogHtml = h => typeof h === 'string' ? ('>' + h + '<').replace(/>([^<]*)
     return r; }; }
 { const _ar = showAtkArrows; showAtkArrows = function(e){ const r = _ar.apply(this, arguments);
     try { if(dmOn('fogOfWar')){ const a = document.getElementById('atkArrows'); if(a) a.querySelectorAll('text').forEach(t => t.remove()); } } catch(x){}
+    return r; }; }
+
+/* === 07.12.: DoT-Skalierung der Gegner nach Biom (Nutzerentscheidung) ===
+   Poison/Burn/Bleed, die GEGNER auf Helden legen: +1 Stapel pro Biomstufe (Biom 1 +0, Biom 2 +1, Biom 3 +2, Biom 4 +3).
+   Intents: Bonus direkt beim Bestimmen des Intents (Anzeige zeigt die erhoehte Zahl); Direktpfade (Death Bloom, hpHit, Serpent, Meltdown) rufen enemyDotBonus().
+   Nicht: Scorching Sun (Affix, Khepri Sun-Burn it.sun), Selbst-DoTs, DoTs der Helden auf Gegner. Deterministisch (nur S.biomeIdx). */
+function enemyDotBonus(){ try { return Math.max(0, Math.min(3, (S && S.biomeIdx) || 0)); } catch(x){ return 0; } }
+{ const _ri = rollIntent; rollIntent = function(e){ const r = _ri.apply(this, arguments);
+    try { const it = e && e.intent, b = enemyDotBonus();
+      if(it && b > 0 && !it._dotb && !e.hero){
+        let ch = false; const o = {...it};
+        for(const k of ['poison', 'burn', 'bleed', 'pbleed', 'ppoison']){ if(!(o[k] > 0)) continue; if(k === 'burn' && o.sun) continue; o[k] += b; ch = true; }
+        if(ch){ o._dotb = 1; e.intent = o; if(!PREVIEW) updateUnit(e); } } } catch(x){}
     return r; }; }
 
 /* ===== 07.12.: Schwierigkeit + Hard-Modifiers sichtbar (Topbar im Run, Run-Recap). Nutzt nur die Helfer aus difficulty.js
