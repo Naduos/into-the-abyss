@@ -253,7 +253,7 @@ function rfApplyRune(s, c){
     try {
       if(!c || !c.key || !CARDS[c.key]) return s;
       const x = s.ax;
-      if(x && x.rfRuneHit && c.rune) s.hits += x.rfRuneHit;                 // Glyph Barrage: mit Rune ein Treffer mehr
+      if(x && x.rfRuneHit && c.rune){ s.hits += x.rfRuneHit; c3GemUndo(s, c); }                 // Glyph Barrage: mit Rune ein Treffer mehr
       if(c.wormFrom){ s.cost = 0; s.exhaust = true; }                                             // Wormhole: weitergegebene Karte kostet 0
       if(c.rune && !c._rfNo) rfApplyRune(s, c);
       if(c.wormFrom && s.rfRn){ s.rfRn = null; s.rfSpend = 0; s.rfRnV = 0; s.rfRnB = 0; }          // Geliehene Karte: Momentum gehoert dem Architect, Impact/Hinder/Valor entfallen (auch im Text)

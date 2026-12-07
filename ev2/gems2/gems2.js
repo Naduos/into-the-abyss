@@ -96,6 +96,15 @@ function c3GemDouble(s, d, c){
   if(D.runeScale) s.runeScale = (s.runeScale || 0) + D.runeScale;
   s.gemX2 = true;
 }
+function c3GemUndo(s, c){                                                  // Karte trifft doch mehrfach (Bedingung erfuellt): Einzeltreffer-Doppelwert zuruecknehmen, normaler Edelstein-Wert pro Treffer
+  const D = s && s.gemX2 ? s._gemD : null; if(!D || (s.hits || 1) < 2) return;
+  for(const p of GEM_PH_PATHS){ const v = D[p]; if(!v) continue; gemPut(s, p, gemGet(s, p) - v);
+    if(p === 'dmg'){ if(s.dmgMax){ s.dmgMin = Math.max(0, (s.dmgMin || 0) - v); s.dmgMax -= v; } if(s.backstab) s.backstab = s.backstab.map(x => x - v); } }
+  if(D.perDepth){ s.perDepth = Math.max(0, (s.perDepth || 0) - D.perDepth);
+    const eh = inCombat() && c ? clsHero('eldritch', c) : null; if(eh) s.dmg = Math.max(1, s.dmg - D.perDepth * (eh.status.depth || 0)); }
+  if(D.runeScale) s.runeScale = Math.max(0, (s.runeScale || 0) - D.runeScale);
+  s.gemX2 = false;
+}
 function gemAddDepth(s, depth){ if(!s.gemPerDepth) return; const v = s.gemPerDepth * depth; if(v <= 0) return; const L = gemL(v); s.dmg += L; s.gh = s.gh || {}; s.gh.dmg = (s.gh.dmg || 0) + gemF(v) - L; }
 /* Erster Treffer: Zusatz an/aus */
 function gemFirstApply(s, sg){

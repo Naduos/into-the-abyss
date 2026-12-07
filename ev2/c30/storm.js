@@ -259,7 +259,7 @@ async function swPlaySparks(h, bonus){                                          
 const SWH = {
   pre0(h, c, s, d){
     const x = s.ax, T = swT(h), cl = swCloud(h), mom = h.status.momentum || 0;
-    if(x.swCV && T.sparks > 0) s.hits += 1;                                       // Chain Volley
+    if(x.swCV && T.sparks > 0){ s.hits += 1; c3GemUndo(s, c); }                                       // Chain Volley
     if(x.swAtk) s.dmg += x.swAtk * T.atk;                                          // Rapid Fire
     if(x.swCard) s.block += x.swCard * T.cards;                                    // Weathered Stance
     if(x.swCT && cl >= 5) s.dmg += x.swCT;                                         // Crack of Thunder
@@ -267,9 +267,9 @@ const SWH = {
     if(x.swSBu) s.dmg += x.swSBu * T.sparks;                                       // Static Burst
     if(x.swSC) s.block += x.swSC * swSparksIn(h);                                  // Stormcoat
     if(x.swSW) s.blockAll = Math.max(s.blockAll, x.swSW * T.sparks);               // Static Ward
-    if(x.swEcho) s.hits += Math.min(x.swEcho, T.sparks);                           // Echo Bolt
-    if(x.swGA) s.hits += Math.min(x.swGA, T.cards);                                // Grand Arc
-    if(x.swHQ) s.hits = Math.max(1, swSparksIn(h));                                // Humming Quiver
+    if(x.swEcho){ s.hits += Math.min(x.swEcho, T.sparks); c3GemUndo(s, c); }                           // Echo Bolt
+    if(x.swGA){ s.hits += Math.min(x.swGA, T.cards); c3GemUndo(s, c); }                                // Grand Arc
+    if(x.swHQ){ s.hits = Math.max(1, swSparksIn(h)); c3GemUndo(s, c); }                                // Humming Quiver
     if(x.swFork) s.dmg += Math.min(x.swForkMax, cl * x.swFork);                    // Forked Lightning
     if(x.swSky){ const n = cl; if(n > 0){ s.dmg += x.swSky * n; swCloudSet(h, 0); } }   // Skybreaker: alles verbrauchen
     if(x.swCF){ const bonus = s.block - x.swCFmin; s.block = bonus + Math.min(x.swCFmax, Math.max(x.swCFmin, x.swCF * cl)); }   // Cloud Fortress

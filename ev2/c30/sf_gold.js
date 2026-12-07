@@ -127,7 +127,7 @@ C3H.sftakeover = {pre0:(h, c, s) => {
   if(p1 > p0) sfGainPM(h, p1 - p0);
   const n = Math.floor(p1 / s.ax.sfPer);
   if(n > 0){ s.hits = (s.hits || 1) + n;
-    if(s.gemX2 && s._gemD){ for(const p of GEM_PH_PATHS){ const v = s._gemD[p]; if(v) gemPut(s, p, gemGet(s, p) - v); } s.gemX2 = false; }   // Mehrfachtreffer: Edelsteine nicht doppelt
+    c3GemUndo(s, c);   // Mehrfachtreffer: Edelsteine nicht doppelt
   } }};
 
 /* ---------- Protection Money: eigene Anzeige ganz oben im HUD-Stapel (nicht in der Statusleiste) ----------

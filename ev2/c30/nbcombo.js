@@ -79,7 +79,7 @@ const NB_GEMFU = {3:'sq_t_stab', 4:'sq_t_grip', 5:'sq_t_thrust', 6:'sq_t_thrust'
     const use = (cond, fn) => { if(cond && ok(cond)){ N.hit = true; fn && fn(); return true; } return false; };
     if(x.nbDrawSk) use('skill', () => { s.draw = (s.draw || 0) + x.nbDrawSk; });
     if(x.nbInvis) use('back', () => { s.invis = true; });
-    if(x.nbAgain) use('follow', () => { s.hits = (s.hits || 1) + 1; });
+    if(x.nbAgain) use('follow', () => { s.hits = (s.hits || 1) + 1; c3GemUndo(s, c); });
     if(x.nbDraw) use('back', () => { s.draw = (s.draw || 0) + x.nbDraw; });
     if(x.nbFuStab) N.fuStab = use('back');
     if(x.nbFuFade) N.fuFade = use('skill');

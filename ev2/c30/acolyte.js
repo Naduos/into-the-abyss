@@ -60,7 +60,7 @@ c3Add({
     c3txt:(s, x, b) => [`Whisper: ALL heroes gain ${AC_V(x, b, 'whAll')} Block.`]},
   ac2_ceaseless:{name:'Ceaseless Whisper', rarity:'rare', cost:2, type:'buff', buff:{key:'acCeaseless', n:1}, buffText:'At the start of your turn, draw 1 Whisper card from your draw pile.', up:{cost:-1}, upText:'Costs 1', c3kw:['Whisper']},
   ac2_shriek:{name:'Shriek of Truth', rarity:'rare', cost:2, type:'attack', aoe:true, dmg:3, corrupt:1, ax:{whHits:1}, up:{dmg:1}, upText:'+1 damage', c3kw:['Whisper', 'Corruption'],
-    c3txt:(s, x, b) => [`+${AC_V(x, b, 'whHits')} hit per Whisper card in your hand.`]},
+    c3txt:(s, x, b) => [`<br>+${AC_V(x, b, 'whHits')} hit per Whisper card in your hand.`]},
   ac2_waits:{name:'It Waits Beneath', rarity:'rare', cost:3, type:'attack', dmg:26, corrupt:1, ax:{whCD:1}, up:{dmg:4}, upText:'+4 damage', c3kw:['Whisper', 'Corruption'],
     c3txt:() => ['Whisper: this card costs 1 less until played.']},
   ac2_silence:{name:'The Silence', rarity:'epic', cost:3, type:'skill', exhaust:true, selfOnly:true, ax:{c3:'acSilence'}, up:{cost:-1}, upText:'Costs 2', c3kw:['Whisper'],
@@ -100,7 +100,7 @@ const acFx = () => !PREVIEW && !FASTFWD;
       if(x && (x.whPer || x.whHits || x.whSwallow) && inCombat()){
         const o = c3Owner(c), n = o ? acWhCount(o, c) : 0;
         if(x.whPer && s.dmg > 0) s.dmg += x.whPer * n;
-        if(x.whHits) s.hits += x.whHits * n;
+        if(x.whHits){ s.hits += x.whHits * n; c3GemUndo(s, c); }   // mehrfach: normaler Edelstein-Wert pro Treffer
         if(x.whSwallow){ s.ax = {...s.ax, whSwPer:s.dmg, whSwN:n}; s.dmg = s.dmg * n; }
       }
       if(c.whFree){ s.cost = 0; s.sanityCost = 0; s.sanityAll = false; if(c.whNoCorr && s.corrupt > 0) s.corrupt = 0; }
