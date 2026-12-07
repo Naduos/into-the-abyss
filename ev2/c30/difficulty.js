@@ -18,7 +18,15 @@ window.DIFF_ICON = DIFF_ICON; window.diffIcon = diffIcon;
 const DIFF_KEY = 'abyssDiff';
 const DIFFS = {easy:{name:'Easy', f:0.6}, normal:{name:'Normal', f:1.0}, hard:{name:'Hard', f:1.5}};
 const DIFF_ORDER = ['easy', 'normal', 'hard'];
-const diffFac = k => (DIFFS[k] || DIFFS.normal).f.toFixed(1);
+const DIFF_MODS = {};                                    // Modifier-Register: id -> {name, f} (f = Punktefaktor), folgt
+/* Gesamtfaktor = Basis der Stufe x Produkt der Faktoren aller aktiven Modifier (nur bei Hard). Fuer lbScore nutzbar. */
+function diffScoreMult(k, mods){
+  const d = DIFFS[k] || DIFFS.normal; let m = d.f;
+  if(k === 'hard') (mods || HSEL.mods || []).forEach(id => { const q = DIFF_MODS[id]; if(q && q.f) m *= q.f; });
+  return Math.round(m * 100) / 100;
+}
+window.diffScoreMult = diffScoreMult; window.DIFF_MODS = DIFF_MODS;
+const diffFac = (k, mods) => { const v = diffScoreMult(k, mods); return String(parseFloat(v.toFixed(2))).replace(/^(\d+)$/, '$1.0'); };
 try { const v = localStorage.getItem(DIFF_KEY); HSEL.diff = DIFFS[v] ? v : 'normal'; } catch(e){ HSEL.diff = 'normal'; }
 HSEL.mods = HSEL.mods || [];
 function diffCur(ctx){                                   // Gast: Wert vom Host, sonst eigener Zustand
@@ -33,7 +41,7 @@ function diffSet(k){
 }
 function diffModsHtml(){
   return `<div class="dmod-box"><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}</i>Hard Modifiers</div>
-    <div class="dmod-fac">Total <b>×${diffFac('hard')}</b> score</div>
+    <div class="dmod-fac">Total <b>×${diffFac('hard', HSEL.mods)}</b> score</div>
     <div class="dmod-grid"><div class="dmod-empty">More modifiers coming soon</div></div>
     <button class="mbtn b-pri dmod-done" data-dact="done">Done</button></div>`;
 }
@@ -49,8 +57,8 @@ function drawDiff(){
     box._sig = sig;
     box.innerHTML = `<div class="dseg" role="group" aria-label="Difficulty">${DIFF_ORDER.map(k =>
       `<button class="dbtn b-no d-${k} ${k === cur ? 'on' : ''}" data-dsel="${k}" ${canSet ? '' : 'disabled'}><i class="dico">${diffIcon(k)}</i>${DIFFS[k].name}</button>`).join('')}</div>
-      ${cur === 'hard' ? `<button class="dmodbtn b-no" data-dact="mods"><i class="dico dico-s">${diffIcon('hard')}</i>Modifiers (${HSEL.mods.length})</button>` : ''}
-      <div class="dfac d-${cur}">×${diffFac(cur)} score${canSet ? '' : ' (set by host)'}</div>`;
+      <button class="dmodbtn b-no" data-dact="mods" ${cur === 'hard' ? '' : 'tabindex="-1" aria-hidden="true" style="visibility:hidden"'}><i class="dico dico-s">${diffIcon('hard')}</i>Modifiers (${HSEL.mods.length})</button>
+      <div class="dfac d-${cur}">×${diffFac(cur, HSEL.mods)} score${canSet ? '' : ' (set by host)'}</div>`;
   }
   if(cur !== 'hard'){ const o = el.querySelector('.dmod'); if(o) o.remove(); }
 }
