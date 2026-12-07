@@ -215,7 +215,7 @@ const DMOD_FX_D = (() => {
     ${crk('bm r', ['M70 60L66 48L72 40L64 28L68 16L60 6', 'M66 48L56 44L50 50', 'M64 28L74 22'])}
     ${frac('l')}${frac('r')}${rub('l')}${rub('r')}
     ${pool('pl', 70)}${pool('pr', 70)}${pool('fl', 96)}${pool('fr', 84)}
-    <i class="fx-thn l"></i><i class="fx-thn r"></i><i class="fx-bone"></i>
+    <i class="fx-thn l"></i><i class="fx-thn r"></i>
     <div class="fx-smk">${smk}</div><div class="fx-spk">${spk}</div>`;
 })();
 const DMOD_FX = (() => {

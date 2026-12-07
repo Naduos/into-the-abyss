@@ -269,3 +269,5 @@
 .dmod-box.t-d .dmod-title .dico-m{filter:drop-shadow(0 0 14px rgba(255,30,20,1)) brightness(1.15)}
 /* Fenster-Rand dunkler, gluehend */
 .dmod-box.t-c.t-d{border-color:#6a1218;box-shadow:0 0 0 2px #0a0614,0 0 0 6px #22080e,0 0 0 8px #7a1a1e,0 14px 50px rgba(0,0,0,.75),0 0 46px rgba(200,30,10,.3),inset 0 2px 0 rgba(255,255,255,.04),inset 0 0 80px rgba(0,0,0,.65)}
+/* 07.12. (Nutzer): Knochen-/Zackenleiste unten entfernt */
+.fx-bone{display:none!important}
