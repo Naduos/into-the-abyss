@@ -192,7 +192,8 @@ const DMOD_FX = (() => {
   const gl = side => `<div class="fx-gly ${side}">${[0, 1, 2].map(i => { const g = _dfxGly[(side === 'l' ? i : i + 2) % 5];
     return `<svg viewBox="0 0 24 24" style="animation-delay:${-i * 1.3 - (side === 'l' ? 0 : .6)}s"><path d="${g}" class="o"/><path d="${g}" class="i"/></svg>`; }).join('')}</div>`;
   const st = (side, x, w, h, cls, dl) => `<i class="fx-st ${cls}" style="${side}:${x}px;width:${w}px;--h:${h};transition-delay:${dl}s"><b></b></i>`;
-  const ad = (x, h, cls) => { const L = 9 + h * 16; return `<svg class="fx-ad ${cls}" style="left:${x}%" viewBox="0 0 16 30"><path d="M0 0H16Q15 3 12 3.5Q10.5 4.5 10 7L9.6 ${L}Q9.4 ${L + 3.5} 8 ${L + 3.5}Q6.6 ${L + 3.5} 6.4 ${L}L6 7Q5.5 4.5 4 3.5Q1 3 0 0Z"/><path d="M7.4 7.5V${L - 1}" class="g"/></svg>`; };
+  const ad = (x, h, cls) => { const L = 10 + h * 14, r = 3.4;   /* Tropfen: Lauf vom Bogen, unten runde Tropfenform */
+    return `<svg class="fx-ad ${cls}" style="left:${x}%" viewBox="0 0 18 36"><path d="M0 0H18Q16 3 12.5 3.8Q10.6 5 10.3 8L10.2 ${L - 1}Q${9 + r * 1.1} ${L + .6} ${9 + r} ${L + r + .4}A${r} ${r} 0 1 1 ${9 - r} ${L + r + .4}Q${9 - r * 1.1} ${L + .6} 7.8 ${L - 1}L7.7 8Q7.4 5 5.5 3.8Q2 3 0 0Z"/><path d="M8.6 8V${L - 1}M${9 - r + 1.2} ${L + r - .6}Q${9 - r + 1.4} ${L + 1.6} ${9 - 1} ${L + 1.2}" class="g"/></svg>`; };
   let emb = ''; for(let i = 0; i < 18; i++){ const a = (i * 37) % 100, d = 5 + (i * 7) % 5, s = 2 + (i % 3);
     emb += `<i class="${i % 4 === 3 ? 'ash' : ''}" style="left:${4 + a * .92}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${-(i * 1.7) % d}s;--dx:${(i % 5 - 2) * 9}px"></i>`; }
   return `<div class="dmod-fx" aria-hidden="true"><i class="fx-dark"></i><i class="fx-red"></i>
@@ -227,8 +228,8 @@ const diffModLay = ctx => diffModList().map(id => id + (diffModOk(ctx, id) ? '' 
 function diffModsHtml(ctx){
   const on = diffModsEff(ctx), guest = ctx && ctx.mode === 'guest';
   const tiles = diffModList().map(id => diffModTile(ctx, id, on, guest)).join('');
-  return `<div class="dmod-box t-${diffTier(diffScoreMult('hard', on))}"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>${DMOD_FX}
-    <div class="dmod-head">${DMOD_PENT}<i class="dmod-torch"></i>
+  return `<div class="dmod-box t-${diffTier(diffScoreMult('hard', on))}"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>${DMOD_FX.replace('<div class="fx-emb">', DMOD_PENT + '<div class="fx-emb">')}
+    <div class="dmod-head"><i class="dmod-torch"></i>
       <div><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}</i>Hard Modifiers</div>
       <div class="dmod-fac">${diffModFacHtml(ctx, on)}</div></div>
       <i class="dmod-torch r"></i></div>
