@@ -439,7 +439,7 @@ Object.assign(ENEMYFX.CFG, {
   dunestalker:  {m:'sting', p:'f', imp:['stab', '#ff5a3a'], snd:'sting', d:{t:'sand', bits:[['shard', 5, '#7a6a4a'], ['grain', 12, '#d8b070']], part:'edp', v:'shell'}},
   scarab:       {m:'stab', p:'f', imp:['bite', '#5ad8b8'], snd:'skitter', s:.8, d:{t:'sand', bits:[['shard', 4, ['#2a7a6a', '#5ad8b8']], ['grain', 8, '#d8b070']], part:null, v:'shell'}},
   /* ---------- Event-Gegner (Wilderer; Geister-Jagd nutzt die Wald-Rezepte über ihren Schlüssel) ---------- */
-  poachbrute:   {m:'chop', p:'f', imp:['thud', '#a87a46'], snd:'chop', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 3, '#5a8a3a'], ['splinter', 2, '#a87a46']], part:'edp', mv:'drop', v:'crack'}},
+  poachbrute:   {m:'chop', p:'b', imp:['thud', '#a87a46'], snd:'chop', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 3, '#5a8a3a'], ['splinter', 2, '#a87a46']], part:'ewo', mv:'roll', v:'crack'}},
   poacharcher:  {m:'shoot', p:'f', proj:['arrow', '#c83a2a'], imp:['stab', '#e8d8a8'], band:['rain', '#c83a2a', 'arrow'], snd:'twang', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 4, '#3a6a2a']], part:'eww', mv:'drop'}},
   poachknife:   {m:'stab', p:'fb', imp:['stab', '#e8b83a'], snd:'stab', d:{t:'wood', css:'bones', bits:[['puff', 3, '#8a7a6a'], ['leaf', 3, '#4a2a2a']], part:'eww', mv:'fly'}},
   poachhex:     {m:'cast', p:'f', proj:['glob', '#8aff5a'], imp:['puff', '#8aff5a'], cc:'#8aff5a', snd:'squelch', d:{t:'wood', css:'bones', bits:[['puff', 3, '#6a3a6a'], ['spore', 5, '#8aff5a']], part:'eww'}},

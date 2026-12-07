@@ -205,102 +205,234 @@ EVA_OLD.serpentshaman = 'b_sporeshaman';
 EBA_STATES.serpentshaman = [['Serpent Heart (Coiling Venom)', {}]];
 
 /* =============== 6. Poachers (Menschen, viewBox wie Normalgegner) =============== */
-/* 06.12.: Arme/Waffen als Gruppen .ewf/.ewb (Drehpunkt), Waffe .eww, Todes-Teil .edp – Angriffs-/Todes-Animation in c30/enemyfx.js */
+/* 07.12. neu gezeichnet: gemeinsame Bande = karminrotes Tuch mit knochenweißem Krallenzeichen, Reißzahn-Kette, Leder/Moos-Töne.
+   Brute = Tank (Rundschild mit Bandenzeichen .ewo, Nagelkeule hinten .ewb/.eww), Marksman = Langbogen + Köcher (st.aim = Quarry),
+   Cutthroat = geduckt mit zwei Häutemessern, Hedge-Witch = Hirschschädel-Stab + grüne Hexenflamme.
+   Arme/Waffen als Gruppen .ewf/.ewb (Drehpunkt), Waffe .eww, Schild .ewo, Todes-Teil .edp – Animation in c30/enemyfx.js */
 const EG = (c, b, p) => EA2.grp(c, b, p);
 const VB = '-2 -12 124 162';
 const hsvg = body => svg(124, 150, body, VB);
 const gsh = (cx = 60, rx = 30) => `<ellipse cx="${cx}" cy="146" rx="${rx}" ry="5.5" fill="#000" opacity=".38"/>`;
-/* Gesicht (Blick nach links): Ohr rechts, Nase links */
-const face = (id, x, y, r, sk, o = {}) => { const skD = mix(sk, '#5a2a1a', .3);
-  return P(`M${x - r} ${y - r * .2} Q${x - r} ${y - r * 1.1} ${x} ${y - r * 1.1} Q${x + r} ${y - r * 1.1} ${x + r} ${y - r * .1} Q${x + r * .9} ${y + r * .9} ${x} ${y + r} Q${x - r * .8} ${y + r * .9} ${x - r} ${y - r * .2}Z`, sk, 1.8)
-    + P(`M${x + r * .85} ${y - r * .2} Q${x + r * 1.3} ${y - r * .2} ${x + r * 1.1} ${y + r * .3} Q${x + r} ${y + r * .4} ${x + r * .85} ${y + r * .3}Z`, skD, 1.3)
-    + shade(`M${x + r * .5} ${y - r} Q${x + r} ${y - r * .6} ${x + r * .9} ${y + r * .4} Q${x + r * .6} ${y + r * .9} ${x + r * .2} ${y + r} Q${x + r * .7} ${y} ${x + r * .5} ${y - r}Z`, skD, .35)
-    + (o.mask ? '' : P(`M${x - r * .78} ${y - r * .05} L${x - r * 1.18} ${y + r * .3} L${x - r * .72} ${y + r * .36}Z`, skD, 1.2))
-    + (o.eyes === false ? '' : eye(x - r * .48, y - r * .26, r * .2, o.ec || '#5a3a1a', true) + eye(x + r * .12, y - r * .24, r * .2, o.ec || '#5a3a1a', true))
-    + (o.mask || o.noMouth ? '' : line(`M${x - r * .6} ${y + r * .58} Q${x - r * .3} ${y + r * .5} ${x - r * .05} ${y + r * .62}`, OL, 1.6));
-};
-const boots = (x1, x2, col = '#3a2414') => P(`M${x1 - 10} 138 L${x1 + 6} 138 L${x1 + 6} 147 L${x1 - 12} 147Z`, col, 1.6) + P(`M${x2 - 8} 138 L${x2 + 8} 138 L${x2 + 9} 147 L${x2 - 9} 147Z`, col, 1.6);
 const pelt = (x, y, s, col = '#c8782a') => `<g transform="translate(${x} ${y}) scale(${s})">${P('M0 0 Q-4 10 -2 22 Q0 28 4 22 Q6 10 4 0Z', col, 1.4)}${P('M-2 18 Q0 28 4 22 Q3 20 1 19Z', '#f4ead8', 0)}</g>`;
+const GR = '#b02c28', GRD = '#5e1416', BONE = '#efe4c8', BONED = '#b8a47e';
+/* Bandenzeichen: drei Krallen-Risse */
+const claw = (x, y, s = 1, rot = 0, c = BONE) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${rot}) scale(${s})">${[-3.6, 0, 3.6].map((dx, i) => { const h = i === 1 ? 6 : 4.8; return P(`M${dx - .4} ${-h} Q${dx + 2.6} ${-h * .2} ${dx + .2} ${h} Q${dx - .6} ${h * .1} ${dx - 1.4} ${-h * .7}Z`, c, .7); }).join('')}</g>`;
+/* Reißzahn-Kette entlang einer Kurve */
+const fangs = (a, c, b, k = 5, s = 1) => { const q = t => [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]];
+  let o = line(`M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`, '#3a2414', 1.4);
+  for(let i = 1; i <= k; i++){ const [x, y] = q(i / (k + 1)), big = i === Math.ceil(k / 2); const w = (big ? 2 : 1.4) * s, h = (big ? 6.5 : 4.4) * s;
+    o += P(`M${n(x - w)} ${n(y)} Q${n(x - w * .4)} ${n(y + h * .7)} ${n(x + w * .2)} ${n(y + h)} Q${n(x + w * .5)} ${n(y + h * .5)} ${n(x + w)} ${n(y)}Z`, big ? '#fff6dc' : BONE, .8); }
+  return o; };
+/* Naht-Stiche */
+const stitch = (d, c = '#2a160a', w = 1.1) => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-dasharray="2 2.2" stroke-linecap="round" opacity=".8"/>`;
+/* Gesicht im Halbprofil (Blick nach links): o.jaw, o.nose ('broken'|'hook'|'sharp'), o.mouth ('grin'|'snarl'|'smirk'|'crone'|none),
+   o.ec Iris, o.squint (vorderes Auge zu), o.milky (hinteres Auge trüb), o.stub Bartschatten, o.scar, o.lines Falten, o.noMouth */
+const face2 = (x, y, r, sk, o = {}) => { const skD = mix(sk, '#4a1a10', .32), j = o.jaw || 1;
+  let s = P(`M${x - r * .98} ${y - r * .2} Q${x - r} ${y - r * 1.12} ${x + r * .08} ${y - r * 1.1} Q${x + r * 1.06} ${y - r * 1.02} ${x + r} ${y - r * .05} Q${x + r * (.95 + (j - 1) * .5)} ${y + r * .8} ${x + r * .2} ${y + r * 1.08} Q${x - r * .55 * j} ${y + r * 1.12} ${x - r * .92 * j} ${y + r * .5}Z`, sk, 1.8);
+  s += shade(`M${x + r * .45} ${y - r * 1.02} Q${x + r * 1.06} ${y - r * .8} ${x + r} ${y} Q${x + r * .9} ${y + r * .8} ${x + r * .2} ${y + r * 1.06} Q${x + r * .72} ${y + r * .2} ${x + r * .45} ${y - r * 1.02}Z`, skD, .4);
+  if(o.stub) s += shade(`M${x - r * .92 * j} ${y + r * .45} Q${x - r * .4} ${y + r * .3} ${x - r * .1} ${y + r * .42} Q${x + r * .5} ${y + r * .3} ${x + r * .92} ${y + r * .3} Q${x + r * .9} ${y + r * .8} ${x + r * .2} ${y + r * 1.06} Q${x - r * .55 * j} ${y + r * 1.1} ${x - r * .92 * j} ${y + r * .45}Z`, o.stub, .5);
+  /* Ohr */
+  if(!o.noEar) s += P(`M${x + r * .86} ${y - r * .22} Q${x + r * 1.34} ${y - r * .3} ${x + r * 1.16} ${y + r * .3} Q${x + r * 1.04} ${y + r * .46} ${x + r * .86} ${y + r * .32}Z`, sk, 1.3) + line(`M${x + r * .98} ${y - r * .1} Q${x + r * 1.18} ${y - r * .08} ${x + r * 1.04} ${y + r * .22}`, skD, 1);
+  /* Augen + Brauen (innen = zwischen den Augen, böse = innen tief) */
+  const er = r * .19, e1 = [x - r * .5, y - r * .2], e2 = [x + r * .14, y - r * .18], ec = o.ec || '#5a3a1a';
+  const eyeO = (p, closed, milky) => closed ? line(`M${n(p[0] - er * 1.2)} ${n(p[1] + er * .2)} Q${n(p[0])} ${n(p[1] - er * .5)} ${n(p[0] + er * 1.2)} ${n(p[1] + er * .1)}`, OL, 1.6)
+    : E(p[0], p[1], er * 1.05, er * .8, '#fff6e4', 1.3) + (milky ? C(p[0] - er * .15, p[1] + er * .05, er * .62, '#c8d0c4', 0) + C(p[0] - er * .2, p[1], er * .25, '#e8eee4', 0)
+      : C(p[0] - er * .3, p[1] + er * .05, er * .6, ec, 0) + C(p[0] - er * .36, p[1] + er * .05, er * .28, OL, 0) + C(p[0] - er * .55, p[1] - er * .25, er * .15, '#fff', 0))
+      + `<path d="M${n(p[0] - er * 1.1)} ${n(p[1] - er * .1)} Q${n(p[0])} ${n(p[1] - er * .95)} ${n(p[0] + er * 1.1)} ${n(p[1] - er * .2)}" stroke="${OL}" stroke-width="1.4" fill="none"/>`;
+  if(o.eyes !== false) s += eyeO(e1, o.squint) + eyeO(e2, false, o.milky);
+  const bw = r * (o.bw || .16), bc = o.bc || OL;
+  s += `<path d="M${n(e1[0] - er * 1.5)} ${n(e1[1] - er * 1.7)} L${n(e1[0] + er * 1.3)} ${n(e1[1] - er * (o.calm ? 1.4 : .9))}" stroke="${bc}" stroke-width="${n(bw)}" stroke-linecap="round"/>`
+    + `<path d="M${n(e2[0] - er * 1.1)} ${n(e2[1] - er * (o.calm ? 1.4 : .95))} L${n(e2[0] + er * 1.6)} ${n(e2[1] - er * 1.9)}" stroke="${bc}" stroke-width="${n(bw)}" stroke-linecap="round"/>`;
+  if(o.lines) s += line(`M${n(e2[0] + er * 1.4)} ${n(e2[1] + er * .3)} l${n(er * .9)} ${n(er * .6)} M${n(e2[0] + er * 1.4)} ${n(e2[1] - er * .2)} l${n(er)} ${n(-er * .1)} M${n(x - r * .35)} ${n(y - r * .78)} q${n(r * .3)} ${n(-r * .08)} ${n(r * .6)} 0`, skD, .9, .9);
+  /* Nase */
+  const N = o.nose || 'sharp';
+  if(N === 'hook') s += P(`M${x - r * .62} ${y - r * .1} Q${x - r * 1.5} ${y + r * .05} ${x - r * 1.18} ${y + r * .58} Q${x - r * .98} ${y + r * .62} ${x - r * .9} ${y + r * .4} Q${x - r * .66} ${y + r * .5} ${x - r * .56} ${y + r * .3}Z`, sk, 1.3) + C(x - r * 1.18, y + r * .1, r * .09, mix(sk, '#3a2a10', .45), .7);
+  else if(N === 'broken') s += P(`M${x - r * .66} ${y - r * .1} L${x - r * 1.12} ${y + r * .12} L${x - r * .98} ${y + r * .2} L${x - r * 1.2} ${y + r * .42} Q${x - r * .9} ${y + r * .56} ${x - r * .62} ${y + r * .38}Z`, sk, 1.3) + line(`M${x - r * .86} ${y + r * .1} l${n(r * .1)} ${n(r * .12)}`, skD, .9);
+  else s += P(`M${x - r * .7} ${y - r * .08} L${x - r * 1.16} ${y + r * .38} L${x - r * .66} ${y + r * .42}Z`, sk, 1.3);
+  if(o.scar) s += line(`M${n(e2[0] - er * .2)} ${n(e2[1] - er * 3)} L${n(e2[0] + er * 1.2)} ${n(e2[1] + er * 2.2)}`, '#9a3a2a', 1.3, .9) + line(`M${n(e2[0])} ${n(e2[1] - er * 2)} l${n(er * .9)} ${n(-er * .3)} M${n(e2[0] + er * .6)} ${n(e2[1] + er * .6)} l${n(er * .9)} ${n(-er * .3)}`, '#9a3a2a', .8, .8);
+  /* Mund */
+  const M = o.noMouth ? '' : o.mouth || 'flat', my = y + r * .62;
+  if(M === 'grin') s += P(`M${x - r * .78} ${my - r * .06} Q${x - r * .2} ${my + r * .06} ${x + r * .32} ${my - r * .2} Q${x + r * .1} ${my + r * .3} ${x - r * .3} ${my + r * .26} Q${x - r * .66} ${my + r * .2} ${x - r * .78} ${my - r * .06}Z`, '#4a1a14', 1.3)
+    + P(`M${x - r * .7} ${my - r * .02} Q${x - r * .2} ${my + r * .07} ${x + r * .26} ${my - r * .14} L${x + r * .2} ${my + r * .04} Q${x - r * .2} ${my + r * .16} ${x - r * .66} ${my + r * .08}Z`, '#f4ead0', .8) + line(`M${x - r * .36} ${my + r * .02} v${n(r * .12)} M${x - r * .02} ${my - r * .04} v${n(r * .14)}`, OL, .8)
+    + P(`M${x - r * .5} ${my + .2} h${n(r * .16)} v${n(r * .1)} h${n(-r * .16)}Z`, '#4a1a14', 0);
+  else if(M === 'snarl') s += P(`M${x - r * .74} ${my} Q${x - r * .3} ${my - r * .12} ${x + r * .2} ${my - r * .04} Q${x - r * .2} ${my + r * .2} ${x - r * .74} ${my}Z`, '#4a1a14', 1.3) + line(`M${x - r * .6} ${my} H${x + r * .05}`, '#f4ead0', 1.1);
+  else if(M === 'smirk') s += line(`M${x - r * .7} ${my + r * .06} Q${x - r * .3} ${my + r * .1} ${x + r * .08} ${my - r * .12}`, OL, 1.6) + line(`M${x + r * .06} ${my - r * .14} l${n(r * .1)} ${n(-r * .04)}`, OL, 1.2);
+  else if(M === 'crone') s += P(`M${x - r * .8} ${my - r * .04} Q${x - r * .2} ${my + r * .14} ${x + r * .3} ${my - r * .12} Q${x - r * .1} ${my + r * .42} ${x - r * .8} ${my - r * .04}Z`, '#3a1010', 1.3)
+    + P(`M${x - r * .42} ${my + r * .04} l${n(r * .1)} ${n(r * .2)} l${n(r * .1)} ${n(-r * .18)}Z`, '#e8dcb0', .7) + line(`M${x - r * .9} ${my - r * .2} q${n(-r * .1)} ${n(r * .25)} ${n(r * .02)} ${n(r * .4)}`, skD, 1, .8);
+  else if(M === 'flat') s += line(`M${x - r * .7} ${my} Q${x - r * .3} ${my - r * .06} ${x + r * .05} ${my + r * .04}`, OL, 1.6);
+  return s;
+};
+/* Krähenfeder (Spule unten bei x,y, Drehung r) */
+const feather = (x, y, r, s = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${P('M0 0 Q-4 -8 -2 -18 Q0 -24 2 -18 Q4 -8 0 0Z', '#232030', 1)}${line('M0 -1 Q0 -10 .2 -20', '#6a6a7e', .7)}${line('M-2.6 -10 l1.4 1 M2.4 -12 l-1.4 1', '#0e0c14', .7)}</g>`;
+const boot = (x, w, col, cuff) => P(`M${x - w * .5} 136 L${x + w * .5} 136 L${x + w * .55} 147 L${x - w * .9} 147 Q${x - w * 1.05} 142 ${x - w * .5} 141Z`, col, 1.6) + (cuff ? P(`M${x - w * .62} 132 L${x + w * .62} 132 L${x + w * .58} 139 L${x - w * .6} 139Z`, cuff, 1.4) : '') + line(`M${x - w * .85} 145.6 H${x + w * .5}`, '#0a0604', 1.4, .6);
 
+/* ---------------- Poacher Brute: Tank mit Rundschild (Bandenzeichen) und Nagelkeule, Bärenfell-Haube ---------------- */
 EBA_ART.poachbrute = (st = {}) => { const id = uid('pbr', st);
-  const SK = '#d89a76', TU = '#6a4a2a', FU = '#8a6a4a';
-  const d = defs(lg(id + 't', '#8a6038', TU, false, '#3a2410') + lg(id + 'fu', '#b4946a', FU, true, '#4a3420') + lg(id + 'wd', '#a87a46', '#5a3818', false) + lg(id + 'p', '#5a5048', '#2a2420') + lg(id + 'st', '#c8ccd4', '#5a5e6a'));
-  const legs = P('M36 104 L34 140 L52 140 L54 106Z', `url(#${id}p)`, 2) + P('M64 106 L68 140 L86 140 L84 104Z', `url(#${id}p)`, 2) + boots(40, 76);
-  const torso = P('M24 54 Q60 40 96 54 L98 108 Q60 118 22 108Z', `url(#${id}t)`, 2.4) + line('M22 96 H98', '#2a1408', 4) + C(60, 96, 3.6, '#c8a040', 1.2) + shade('M84 50 L96 54 L98 108 L86 110Z', '#2a1408', .4);
-  /* Fellumhang über den Schultern mit Wolfskopf */
-  const fur = P('M20 60 Q24 40 60 38 Q96 40 100 60 L94 70 L88 62 L80 72 L70 62 L60 72 L50 62 L40 72 L32 62 L26 70Z', `url(#${id}fu)`, 2) + P('M84 40 Q96 30 104 38 L108 34 L108 44 Q106 52 96 52Z', `url(#${id}fu)`, 1.8) + E(98, 42, 1.6, 1.2, OL, 0);
-  /* Bärenfalle am Gürtel */
-  const trap = `<g transform="translate(96 108)">${line('M-8 -12 L0 -2', '#6a6a72', 1.6)}${C(0, 6, 9, 'none', 0, ` stroke="${OL}" stroke-width="4"`)}${C(0, 6, 9, 'none', 0, ' stroke="#9aa0aa" stroke-width="2"')}${[...Array(8)].map((_, i) => { const a = i / 8 * Math.PI * 2; return spike(Math.cos(a) * 9, 6 + Math.sin(a) * 9, a * 180 / Math.PI + 180, 4, 2.6, '#d8dce4'); }).join('')}</g>`;
-  const head = face(id, 58, 28, 17, SK, {ec:'#4a2a1a'}) + P('M44 36 Q50 50 60 47 Q70 46 74 36 Q66 42 58 42 Q50 42 44 36Z', '#5a3a22', 0, ' opacity=".55"') + P('M43 24 Q44 10 58 10 Q72 10 73 22 L70 18 Q58 14 46 20Z', '#3a2414', 1.4) /* Kopftuch */
-    + `<path d="M44 34 Q50 46 60 44 Q68 44 72 36" fill="none" stroke="#3a2414" stroke-width="3" stroke-dasharray="1 2.4"/>` + line('M66 22 l4 8', '#a84a3a', 1.4, .8);
-  /* Keule beidhändig, Kopf schräg nach vorn oben */
-  const O = [80, 110], R = -38, f1 = pt(O, R, 12), f2 = pt(O, R, 32);
-  const club = `<g transform="translate(${O[0]} ${O[1]}) rotate(${R})">${P('M-3.4 8 L-4.2 -50 Q-10 -60 -8 -82 Q0 -98 9 -84 Q12 -62 5 -50 L3.4 8Z', `url(#${id}wd)`, 2)}`
-    + [[-4, -70], [5, -78], [3, -60], [-5, -84]].map(([x, y]) => spike(x, y, x < 0 ? 180 : 0, 5, 2.6, '#c8ccd4')).join('') + `${line('M-1 -20 Q0 -40 -2 -56', '#3a220e', 1, .5)}${hl('M-6 -64 Q-6 -80 0 -88', .3)}</g>`;
-  const backArm = limb(`M88 60 Q100 84 ${n(f1[0] + 2)} ${n(f1[1])}`, 10, SK);
-  const frontArm = limb(`M30 62 Q24 84 ${n(f2[0] - 2)} ${n(f2[1] + 2)}`, 11, SK) + line('M26 70 l3 3', mix(SK, '#000', .3), 1.2, .6);
-  return hsvg(d + gsh(58, 34) + legs + torso + EG('edp', trap, [96, 112]) + EG('ewf', backArm, O) + fur + head + EG('ewf', EG('eww', club) + frontArm + fist(f1, R, SK, 1.1) + fist(f2, R, SK, 1.1), O));
+  const SK = '#d99872', LE = '#6e4626', FU = '#7a5236';
+  const d = defs(lg(id + 'l', '#8e6038', LE, false, '#3a2210') + lg(id + 'fu', '#a27a52', FU, true, '#3e2614') + lg(id + 'wd', '#b88650', '#5c3a1a', false) + lg(id + 'pl', '#a8784a', '#6a4422', false, '#4a2c14')
+    + lg(id + 'p', '#5e5248', '#2a2420') + rg(id + 'ir', '#d4d8e0', '#5a5e6a', .35, .3, .8) + lg(id + 'r', '#d0443a', GR, true, GRD));
+  /* Bärenfell-Umhang hinter dem Körper */
+  const cape = P('M18 58 Q16 92 22 118 L30 110 L36 120 L40 70Z', `url(#${id}fu)`, 2) + P('M102 58 Q106 92 100 120 L92 112 L86 122 L80 70Z', `url(#${id}fu)`, 2);
+  const legs = P('M38 108 L34 134 L54 134 L56 110Z', `url(#${id}p)`, 2) + P('M64 110 L66 134 L86 134 L84 108Z', `url(#${id}p)`, 2)
+    + line('M36 116 L54 120 M35 124 L54 128 M66 118 L85 114 M66 126 L86 122', '#1e1814', 1.6, .7) + boot(46, 22, '#3a2414', `url(#${id}fu)`) + boot(77, 22, '#3a2414', `url(#${id}fu)`);
+  /* Lederwams, Querriemen mit Nieten, karminrote Schärpe mit Bandenzeichen */
+  const torso = P('M26 56 Q60 44 94 56 L98 112 Q60 122 22 112Z', `url(#${id}l)`, 2.4) + shade('M82 52 L94 56 L98 112 L84 116Z', '#2a1408', .4)
+    + stitch('M40 62 Q38 86 40 104 M80 62 Q82 86 80 104') + line('M30 60 L90 100', OL, 6.4) + line('M30 60 L90 100', '#4a2c16', 4)
+    + [[40, 66.6], [55, 76.6], [70, 86.6], [84, 96]].map(([x, y]) => C(x, y, 1.3, '#c8ccd4', .7)).join('')
+    + P('M22 98 Q60 108 98 98 L99 112 Q60 122 21 112Z', `url(#${id}r)`, 2) + claw(46, 108, .85, -8) + P('M30 104 L22 128 L30 126 L34 132 L38 108Z', `url(#${id}r)`, 1.6) + line('M28 112 L26 124', GRD, 1, .6)
+    + P('M54 100 h12 v12 h-12Z', '#c8a040', 1.5) + P('M57 103 h6 v6 h-6Z', '#6a4a1a', 1);
+  /* Bärenfalle am Gürtel (Todes-Teil) */
+  const trap = `<g transform="translate(96 112)">${line('M-6 -8 L0 0', '#6a6a72', 1.6)}${C(0, 9, 9, 'none', 0, ` stroke="${OL}" stroke-width="4.4"`)}${C(0, 9, 9, 'none', 0, ' stroke="#9aa0aa" stroke-width="2.2"')}${[...Array(9)].map((_, i) => { const a = i / 9 * Math.PI * 2; return spike(Math.cos(a) * 9, 9 + Math.sin(a) * 9, a * 180 / Math.PI + 180, 4.4, 2.6, '#e0e4ea'); }).join('')}${C(0, 9, 2.4, '#6a6e78', 1)}</g>`;
+  /* Kopf: Bärenkopf-Haube mit Schnauze und Zähnen über der Stirn */
+  const FL = '#b8946a';
+  const mantle = P('M44 28 Q32 38 21 52 Q23 60 29 57 L34 62 L39 55 L45 57 L50 44Z', `url(#${id}fu)`, 2) + P('M74 28 Q88 38 99 52 Q97 60 91 57 L86 62 L81 55 L75 57 L70 44Z', `url(#${id}fu)`, 2)
+    + line('M30 48 l4 3 M38 42 l3 4 M90 48 l-3 4 M82 42 l-3 4', '#3e2614', 1, .7);
+  const head = face2(58, 34, 15, SK, {jaw:1.25, nose:'broken', mouth:'grin', stub:'#5a3420', scar:1, ec:'#4a2a1a'})
+    /* Bärenkopf: Ohren, Schädel, Schnauze nach vorn mit Oberkiefer-Zähnen */
+    + P('M50 6 Q46 -4 53 -5 Q58 -3 57 4Z', `url(#${id}fu)`, 1.6) + P('M51 2 Q51 -2 53.4 -2 Q55 0 54.6 3Z', '#5a3420', 0)
+    + P('M70 5 Q72 -4 78 -2 Q80 4 76 9Z', `url(#${id}fu)`, 1.6)
+    + P('M40 30 Q35 14 46 6 Q60 -2 74 6 Q84 14 78 30 L74 26 L71 30 Q66 20 60 19 Q52 18 47 24 L44 29Z', `url(#${id}fu)`, 2)
+    + P('M48 9 Q36 7 26 12 Q20 15 21 20 Q24 24 30 24 Q38 25 48 22Z', `url(#${id}fu)`, 1.8) + P('M26 14 Q22 16 22 19 Q25 22 30 21 Q32 16 26 14Z', FL, 1)
+    + P('M21 15 Q20 18.6 22.6 19.4 Q25 18.4 24.4 15.4 Q22.6 14 21 15Z', '#1e120a', 1) + teeth(27, 23, 16, 4.4, '#f2ead6', 4)
+    + `<path d="M40 12 Q43 9.6 46 11" stroke="${OL}" stroke-width="1.6" fill="none" stroke-linecap="round"/>` + line('M58 4 l-2 4 M64 4 l0 4 M70 6 l1 4', '#3e2614', 1, .6) + hl('M48 6 Q58 1 68 3', .16);
+  /* Reißzahn-Kette */
+  const neck = fangs([46, 50], [60, 62], [74, 50], 5, 1.1);
+  /* Rundschild vorne (vordere Hand): Planken, Eisenrand, Buckel, Bandenzeichen rot */
+  const SC = [30, 92], SR = 25;
+  const shield = `<g>${C(SC[0], SC[1], SR, `url(#${id}pl)`, 2.4)}${line(`M${SC[0] - 13} ${SC[1] - 21} V${SC[1] + 21} M${SC[0]} ${SC[1] - 25} V${SC[1] + 25} M${SC[0] + 13} ${SC[1] - 21} V${SC[1] + 21}`, '#4a2c14', 1.3, .8)}`
+    + `${C(SC[0], SC[1], SR - 1.6, 'none', 0, ` stroke="#7a7e88" stroke-width="3.2"`)}${C(SC[0], SC[1], SR - 3.4, 'none', 0, ` stroke="${OL}" stroke-width=".9" opacity=".6"`)}`
+    + [0, 60, 120, 180, 240, 300].map(a => C(SC[0] + Math.cos(rad(a)) * (SR - 1.6), SC[1] + Math.sin(rad(a)) * (SR - 1.6), 1.2, '#d4d8e0', .6)).join('')
+    + `${P(`M${SC[0] - 13} ${SC[1] - 12} Q${SC[0] + 6} ${SC[1] - 18} ${SC[0] + 14} ${SC[1] + 2} Q${SC[0] + 6} ${SC[1] + 16} ${SC[0] - 12} ${SC[1] + 13} Q${SC[0] - 18} ${SC[1]} ${SC[0] - 13} ${SC[1] - 12}Z`, GR, 1.2, ' opacity=".9"')}`
+    + `${claw(SC[0] + 1, SC[1], 1.6, -14)}${C(SC[0] + 10, SC[1] - 12, 4.2, `url(#${id}ir)`, 1.4)}`
+    + `${line(`M${SC[0] - 16} ${SC[1] + 6} l8 4 M${SC[0] + 6} ${SC[1] + 18} l3 -6`, '#3a2210', 1.2, .7)}${hl(`M${SC[0] - 19} ${SC[1] - 10} Q${SC[0] - 14} ${SC[1] - 20} ${SC[0] - 4} ${SC[1] - 23}`, .22, 1.3)}</g>`;
+  const frontArm = limb('M32 62 Q22 74 26 88', 12, SK) + line('M24 70 l4 2 M23 75 l4 1', '#8a5a3a', 1, .6);
+  const shieldGrp = frontArm + shield;
+  /* Nagelkeule über der hinteren Schulter */
+  const O = [88, 60], hand = [100, 50], R = 24;
+  const club = `<g transform="translate(${hand[0]} ${hand[1]}) rotate(${R})">${P('M-3 10 L-3.8 -26 Q-10 -36 -8 -54 Q0 -70 9 -56 Q12 -36 4.6 -26 L3 10Z', `url(#${id}wd)`, 2)}`
+    + `${P('M-4 4 h8 v6 h-8Z', '#3a2414', 1.2)}${line('M-3 -16 L3 -13 M-3 -20 L3 -17', '#3a2414', 1.4)}`
+    + [[-7, -40, 180], [-6, -50, 200], [7, -46, 0], [8, -36, -10], [2, -60, -80]].map(([x, y, a]) => spike(x, y, a, 6, 2.2, '#c8ccd4')).join('')
+    + `${line('M-1 -6 Q0 -24 -2 -36', '#3a220e', 1, .5)}${hl('M-5 -36 Q-6 -50 0 -60', .22)}</g>`;
+  const backArm = limb(`M88 60 Q106 70 ${hand[0]} ${hand[1] + 2}`, 11, SK) + line('M98 68 l3 -3', '#8a5a3a', 1, .6);
+  const clubGrp = backArm + EG('eww', club) + fist(hand, R, SK, 1.15) + P(`M94 64 l9 2 l-1 5 l-9 -2Z`, `url(#${id}r)`, 1.2);
+  return hsvg(d + gsh(58, 36) + cape + legs + torso + EG('edp', trap, [96, 116]) + EG('ewb', clubGrp, O) + mantle + neck + head + EG('ewo', shieldGrp, [32, 62]));
 };
 EBA_KEYS.poachbrute = 'b_poachbrute';
 EBA_STATES.poachbrute = [['Poacher Brute', {}]];
 
+/* ---------------- Poacher Marksman: Kapuze mit Laubfransen, Langbogen, Köcher, erlegter Fasan am Gürtel ---------------- */
 EBA_ART.poacharcher = (st = {}) => { const id = uid('pma', st), aim = st.aim;
-  const SK = '#e0aa86', CL = '#3a6a2a', CLD = '#1a3a14';
-  const d = defs(lg(id + 'c', '#5a8a3a', CL, false, CLD) + lg(id + 'h', '#7a5a34', '#3a2410') + lg(id + 'wd', '#a87a46', '#5a3818') + lg(id + 'p', '#6a5038', '#2a2016') + glowG(id + 'r', '#ff3a2a', .7));
-  const legs = P('M44 102 L40 140 L54 140 L56 104Z', `url(#${id}p)`, 2) + P('M64 104 L70 140 L84 140 L78 102Z', `url(#${id}p)`, 2) + boots(46, 76);
-  const quiver = `<g transform="translate(84 74) rotate(20)">${P('M-6 -30 L6 -30 L5 20 L-5 20Z', `url(#${id}h)`, 1.8)}${[-3, 0, 3].map(x => line(`M${x} -30 L${x} -40`, '#d8c8a8', 1.4) + P(`M${x - 2} -40 L${x} -46 L${x + 2} -40Z`, '#c83a2a', .8)).join('')}</g>`;
-  const torso = P('M38 52 Q60 44 84 52 L88 106 Q62 114 36 106Z', `url(#${id}c)`, 2.2) + line('M36 92 H88', '#2a1a0e', 3.4) + shade('M76 50 L84 52 L88 106 L78 108Z', CLD, .4) + pelt(42, 92, .9, '#a8642a');
-  const hat = P('M38 22 Q60 16 84 22 Q80 26 60 25 Q42 26 38 22Z', '#4a3420', 1.6) + P('M46 22 Q48 6 62 6 Q74 8 74 22Z', '#5a4028', 1.8) + P('M72 14 Q90 2 98 6 Q88 10 74 18Z', '#e8d8a8', 1.2) + line('M74 16 L94 6', '#a89060', .8);
-  const head = face(id, 60, 32, 13, SK, {ec:'#3a6a2a'}) + (aim ? line('M47 26 L56 29', OL, 2.4) : '') + hat + line('M48 40 Q54 46 66 44', '#6a4a2a', 2.6, .9);
-  /* Bogen: normal gesenkt in der vorderen Hand; Quarry: gespannt, Pfeil zielt nach links, roter Ziel-Strahl */
-  const bowAt = aim ? [16, 62] : [26, 96], bowS = aim ? 1 : .9;
-  const bow = `<g transform="translate(${bowAt[0]} ${bowAt[1]}) scale(${bowS})${aim ? '' : ' rotate(-12)'}">${P('M2 -40 Q-16 0 2 40 L5 39 Q-11 0 5 -39Z', `url(#${id}wd)`, 1.6)}${P('M-1 -5 H5 V5 H-1Z', '#3a2410', 1)}</g>`;
-  const string = aim ? line(`M${bowAt[0] + 3} ${bowAt[1] - 39} L56 60 L${bowAt[0] + 3} ${bowAt[1] + 39}`, '#efe6cc', 1.1) : line(`M${bowAt[0] + 2} ${bowAt[1] - 36} L${bowAt[0] + 10} ${bowAt[1] + 34}`, '#efe6cc', 1.1);
-  const arrow = aim ? line('M56 60 H0', OL, 3) + line('M56 60 H0', '#9a7444', 1.6) + P('M-8 60 L1 56.6 L1 63.4Z', '#c8ccd4', 1.1) + P('M56 60 L62 56 L64 56.6 L59 60 L64 63.4 L62 64Z', '#c83a2a', .9)
-    + glow(-4, 60, 9, id + 'r') + `<circle cx="-4" cy="60" r="6.4" fill="none" stroke="#ff3a2a" stroke-width="1.5"/><path d="M-4 50 v5 M-4 65 v5" stroke="#ff3a2a" stroke-width="1.5"/>` + glow(53, 29, 5, id + 'r') : '';
-  const frontArm = aim ? limb(`M44 58 L${bowAt[0] + 6} ${bowAt[1]}`, 7.4, `url(#${id}c)`) + fist([bowAt[0] + 2, bowAt[1]], 0, SK) : limb(`M42 58 Q34 80 ${bowAt[0] + 2} ${bowAt[1]}`, 7.4, `url(#${id}c)`) + fist([bowAt[0] + 1, bowAt[1]], -12, SK);
-  const backArm = aim ? limb('M78 58 Q70 60 58 60', 7.4, `url(#${id}c)`) + fist([56, 60], 90, SK) : limb('M80 58 Q88 80 82 92', 7.4, `url(#${id}c)`) + C(82, 94, 4, SK, 1.4);
-  return hsvg(d + gsh(60, 28) + quiver + legs + torso + head + backArm + EG('ewf', EG('eww', bow + string) + arrow + frontArm, [42, 58]));
+  const SK = '#e0a884', CL = '#4e7430', CLD = '#1e3a14';
+  const d = defs(lg(id + 'c', '#6a9440', CL, false, CLD) + lg(id + 'h', '#7a5a34', '#3a2410') + lg(id + 'wd', '#b88a50', '#5a3818') + lg(id + 'p', '#6a5038', '#2a2016') + lg(id + 'lj', '#8a6440', '#4a2c16', false)
+    + lg(id + 'r', '#d0443a', GR, true, GRD) + glowG(id + 'g', '#ff3a2a', .7));
+  /* Köcher auf dem Rücken */
+  const quiver = `<g transform="translate(86 70) rotate(22)">${[-4, -1, 2, 5].map((x, i) => line(`M${x} -30 L${x + (i - 1.5) * .6} -42`, '#d8c8a8', 1.4) + P(`M${x + (i - 1.5) * .6 - 2.2} -40 L${x + (i - 1.5) * .6} -48 L${x + (i - 1.5) * .6 + 2.2} -40 L${x + (i - 1.5) * .6} -38Z`, i % 2 ? '#e8e0cc' : GR, .8)).join('')}`
+    + `${P('M-8 -32 L8 -32 L6 22 L-6 22Z', `url(#${id}h)`, 1.8)}${line('M-7 -24 H7 M-6 14 H6', '#2a1608', 1.6)}${stitch('M-4 -20 V12')}${claw(1, -4, .7, 0)}</g>`;
+  const legs = P('M46 104 L42 134 L56 134 L57 106Z', `url(#${id}p)`, 2) + P('M64 106 L68 134 L82 134 L78 104Z', `url(#${id}p)`, 2)
+    + line('M44 118 L56 120 M44 126 L56 128 M66 120 L80 118 M67 128 L81 126', '#3a2a1a', 1.2, .8) + boot(50, 16, '#3a2414', `url(#${id}lj)`) + boot(76, 16, '#3a2414', `url(#${id}lj)`);
+  /* Wams + Ghillie-Umhang mit Laubfransen */
+  const torso = P('M40 54 Q61 46 82 54 L86 108 Q62 116 38 108Z', `url(#${id}c)`, 2.2) + shade('M74 52 L82 54 L86 108 L76 110Z', CLD, .4)
+    + line('M38 94 H86', '#2a1a0e', 3.8) + P('M57 91 h8 v7 h-8Z', '#c8a040', 1.2) + line('M44 60 L80 92', '#3a2410', 3) + stitch('M48 98 L46 108 M74 98 L76 108');
+  const ghillie = P('M36 52 Q61 40 86 52 L90 74 L84 70 L82 80 L76 72 L72 80 L66 72 L60 78 L54 70 L48 78 L44 70 L38 76 L34 70Z', `url(#${id}c)`, 2)
+    + [[40, 72, 120], [50, 76, 80], [62, 74, 100], [74, 76, 70], [84, 72, 60]].map(([x, y, r], i) => leaf(x, y, r, 1.2, i % 2 ? '#7aa448' : '#a87a2a')).join('');
+  /* Fasan am Gürtel (Beute) */
+  /* erlegter Hase am Gürtel (kopfüber an den Hinterläufen) */
+  const HA = '#a88a6a', HAD = '#6e5640';
+  const bird = `<g transform="translate(44 94) rotate(4)">${line('M-3 0 H3', '#3a2410', 2)}${limb('M-1.6 1 L-3 12', 2.4, HA)}${limb('M1.6 1 L3 12', 2.4, HA)}`
+    + `${P('M-6 12 Q-7 22 -3 28 Q0 30 3 28 Q7 22 6 12 Q0 9 -6 12Z', HA, 1.4)}${shade('M2 11 Q7 16 5 24 Q3 28 1 29 Q4 20 2 11Z', HAD, .5)}${P('M-2 14 Q0 22 -1 27 Q-3 22 -2 14Z', '#f2ead8', 0, ' opacity=".7"')}`
+    + `${P('M-4 27 Q-5 33 0 34 Q5 33 4 27Z', HA, 1.3)}${P('M-3 32 Q-6 40 -4 46 Q-2 46 -1 40 L-.6 33Z', HA, 1.1)}${P('M1 33 Q3 40 3 45 Q5 45 5 39 Q4 34 2.6 32Z', HAD, 1.1)}${C(-1.6, 30.6, .8, OL, 0)}${C(0, 34.4, .7, '#3a2018', 0)}</g>`;
+  /* Kopf mit Kapuze */
+  const hoodBack = P('M44 40 Q42 12 62 10 Q82 12 80 40 L84 54 Q62 58 40 54Z', `url(#${id}c)`, 2.2);
+  const head = face2(60, 34, 12.5, SK, {nose:'sharp', mouth:aim ? 'flat' : 'smirk', ec:'#3a6a2a', squint:aim, stub:'#8a5a3a'})
+    + P('M44 36 Q42 12 62 12 Q80 14 78 34 Q74 22 62 21 Q50 22 46 34Z', `url(#${id}c)`, 1.8) + line('M50 18 Q62 14 72 20', CLD, 1.1, .6)
+    + P('M70 14 Q86 -4 100 -6 Q90 4 74 20Z', '#e8d8a8', 1.2) + line('M74 18 L96 -4', '#a89060', .8) + line('M80 10 l-2 -4 M86 4 l-2 -4 M90 0 l-1 -4', '#a89060', .7)
+    /* Halstuch der Bande */
+    + P('M48 44 Q60 52 74 44 L76 50 Q62 58 46 50Z', `url(#${id}r)`, 1.6) + P('M68 50 L76 60 L72 60 L70 54Z', `url(#${id}r)`, 1.2) + claw(56, 49, .5, -80)
+    + (aim ? glow(50.5, 30, 5, id + 'g') : '');
+  /* Bogen: gesenkt in der vorderen Hand; Quarry: gespannt, Pfeil zielt nach links, roter Ziel-Strahl */
+  const bowAt = aim ? [16, 62] : [24, 92], bowS = aim ? 1.08 : 1;
+  const bow = `<g transform="translate(${bowAt[0]} ${bowAt[1]}) scale(${bowS})${aim ? '' : ' rotate(-8)'}">${P('M2 -46 Q-18 0 2 46 L5.4 45 Q-12 0 5.4 -45Z', `url(#${id}wd)`, 1.6)}`
+    + `${P('M0 -46 l4 -2 l1.6 3 Z M0 46 l4 2 l1.6 -3Z', BONE, .8)}${P('M-5.6 -6 H2 V6 H-5.6Z', '#3a2410', 1)}${line('M-5 -3 H1.6 M-5 0 H1.6 M-5 3 H1.6', '#6a4a2a', .7)}${hl('M-3 -30 Q-10 -14 -9 0', .18)}</g>`;
+  const top = [bowAt[0] + 5.2 * bowS - (aim ? 0 : 6.4), bowAt[1] - 45 * bowS], bot = [bowAt[0] + 5.2 * bowS + (aim ? 0 : 6.4), bowAt[1] + 45 * bowS];
+  const string = aim ? line(`M${n(top[0])} ${n(top[1])} L56 60 L${n(bot[0])} ${n(bot[1])}`, '#efe6cc', 1.1) : line(`M${n(top[0])} ${n(top[1])} L${n(bot[0])} ${n(bot[1])}`, '#efe6cc', 1.1);
+  const arrow = aim ? line('M56 60 H0', OL, 3) + line('M56 60 H0', '#9a7444', 1.6) + P('M-8 60 L1 56.6 L1 63.4Z', '#c8ccd4', 1.1) + P('M56 60 L62 56 L64 56.6 L59 60 L64 63.4 L62 64Z', GR, .9)
+    + glow(-4, 60, 9, id + 'g') + `<circle cx="-4" cy="60" r="6.4" fill="none" stroke="#ff3a2a" stroke-width="1.5"/><path d="M-4 50 v5 M-4 65 v5" stroke="#ff3a2a" stroke-width="1.5"/>` : '';
+  const bracer = (x, y, rot) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${rot})">${P('M-4.6 -5 H4.6 V5 H-4.6Z', `url(#${id}lj)`, 1.2)}${line('M-4.6 -1.6 H4.6 M-4.6 1.6 H4.6', '#2a1608', .8)}</g>`;
+  const frontArm = aim ? limb(`M44 58 L${bowAt[0] + 6} ${bowAt[1]}`, 7.4, `url(#${id}c)`) + bracer(28, 61, 90) + fist([bowAt[0] + 2, bowAt[1]], 0, SK)
+    : limb(`M42 58 Q32 74 ${bowAt[0] + 2} ${bowAt[1]}`, 7.4, `url(#${id}c)`) + bracer(31, 80, 30) + fist([bowAt[0] + 1, bowAt[1]], -8, SK);
+  const backArm = aim ? limb('M78 58 Q70 60 58 60', 7.4, `url(#${id}c)`) + fist([56, 60], 90, SK)
+    : limb('M80 58 Q90 76 84 90', 7.4, `url(#${id}c)`) + `<g transform="translate(84 92) rotate(-30)">${line('M0 -14 V12', OL, 2.6)}${line('M0 -14 V12', '#9a7444', 1.4)}${P('M-2.2 -14 L0 -19 L2.2 -14Z', '#c8ccd4', .8)}${P('M0 12 l-2.4 4 M0 12 l2.4 4', GR, 0)}${P('M-2.4 8 L0 12 L2.4 8 L2.4 14 L0 11 L-2.4 14Z', GR, .8)}</g>` + C(84, 92, 4.2, SK, 1.4);
+  return hsvg(d + gsh(62, 28) + quiver + legs + torso + bird + ghillie + hoodBack + head + backArm + EG('ewf', EG('eww', bow + string) + arrow + frontArm, [42, 58]));
 };
 EBA_KEYS.poacharcher = 'b_poacharcher';
 EBA_STATES.poacharcher = [['Poacher Marksman', {}], ['Quarry: zielt', {aim:1}]];
 
+/* ---------------- Poacher Cutthroat: geduckt, Kapuze, Bandentuch als Maske, zwei Häutemesser, Wurfmesser-Gurt ---------------- */
 EBA_ART.poachknife = (st = {}) => { const id = uid('pct', st);
-  const SK = '#c8946e', HO = '#4a2a2a', HOD = '#1e0e10';
-  const d = defs(lg(id + 'h', '#6a3a3a', HO, false, HOD) + lg(id + 'p', '#3a3030', '#161212') + lg(id + 'st', '#f2f5fa', '#8a93a2', false) + lg(id + 'lt', '#7a4a2a', '#3a2010'));
-  /* geduckt: Knie gebeugt */
-  const legs = P('M40 104 L24 122 L34 140 L46 140 L40 124 L54 108Z', `url(#${id}p)`, 2) + P('M66 106 L88 120 L82 140 L94 140 L100 118 L78 102Z', `url(#${id}p)`, 2) + boots(36, 88, '#241614');
-  const torso = P('M36 58 Q60 50 84 58 L86 106 Q62 112 36 106Z', `url(#${id}h)`, 2.2) + line('M36 96 H86', '#1a0e0a', 3) + C(62, 96, 2.6, '#9aa0aa', 1) + pelt(80, 96, .8, '#d87a2a') + pelt(72, 98, .7, '#8a6a4a');
-  const hood = P('M40 40 Q40 12 62 12 Q82 14 82 40 L86 58 Q62 64 38 58Z', `url(#${id}h)`, 2.2);
-  const head = hood + face(id, 58, 36, 12.5, SK, {mask:1, ec:'#e8b83a'}) + P('M45 38 Q58 46 71 38 L72 50 Q58 56 44 50Z', '#2a1a1a', 1.6) + line('M48 46 H68', '#4a2a2a', 1, .7)
-    + P('M42 26 Q60 18 80 28 L80 22 Q60 10 40 22Z', `url(#${id}h)`, 1.4);
-  /* zwei Häutemesser, umgekehrt gegriffen, beide Fäuste gleich */
-  const knife = (at, rot, flip) => `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot}) scale(${flip} 1)">${P('M-2.4 -6 L-2.4 10 L2.4 10 L2.4 -6Z', `url(#${id}lt)`, 1.2)}${P('M-3 10 Q-14 22 -10 38 Q-4 28 3 12Z', `url(#${id}st)`, 1.4)}${hl('M-6 18 Q-10 26 -9 32', .4)}</g>`;
+  const SK = '#c8946e', HO = '#4a3a34', HOD = '#1a1210';
+  const d = defs(lg(id + 'h', '#6a5650', HO, false, HOD) + lg(id + 'p', '#3a3030', '#161212') + lg(id + 'st', '#f4f7fb', '#8a93a2', false) + lg(id + 'lt', '#7a4a2a', '#3a2010')
+    + lg(id + 'r', '#d0443a', GR, true, GRD) + glowG(id + 'y', '#ffc83a', .55));
+  const legs = P('M40 104 L24 122 L32 134 L46 134 L40 124 L54 108Z', `url(#${id}p)`, 2) + P('M66 106 L88 120 L84 134 L96 134 L100 118 L78 102Z', `url(#${id}p)`, 2)
+    + line('M30 122 L42 114 M86 118 L96 124', '#3a2e2a', 1.4, .8) + boot(38, 16, '#241614', `url(#${id}lt)`) + boot(91, 16, '#241614', `url(#${id}lt)`);
+  /* Lederweste mit Wurfmesser-Gurt, Felle am Gürtel */
+  const torso = P('M36 58 Q60 50 84 58 L86 106 Q62 112 36 106Z', `url(#${id}h)`, 2.2) + shade('M76 56 L84 58 L86 106 L78 108Z', HOD, .4)
+    + line('M40 60 L82 96', OL, 6) + line('M40 60 L82 96', '#5a3418', 4)
+    + [[50, 68.6], [60, 77], [70, 85.6]].map(([x, y]) => `<g transform="translate(${x} ${y}) rotate(40)">${P('M-1.6 -2 L1.6 -2 L1.2 -9 L0 -12 L-1.2 -9Z', `url(#${id}st)`, .8)}${P('M-1.4 -2 h2.8 v4 h-2.8Z', '#2a1a10', .6)}</g>`).join('')
+    + line('M36 96 H86', '#1a0e0a', 3.4) + C(62, 96, 2.8, '#9aa0aa', 1) + pelt(80, 96, .85, '#d87a2a') + pelt(72, 98, .7, '#8a6a4a') + pelt(44, 98, .7, '#e8e0d0');
+  /* Kapuze mit zerfranstem Saum */
+  const hood = P('M38 42 Q38 10 62 10 Q84 12 84 42 L90 60 L84 56 L80 62 L74 56 Q62 62 50 56 L44 62 L40 56 L34 60Z', `url(#${id}h)`, 2.2);
+  const head = hood + glow(52, 32, 10, id + 'y') + face2(58, 34, 12.5, SK, {ec:'#e8b83a', noMouth:1, nose:'sharp', bw:.2})
+    /* Bandentuch als Maske */
+    + P('M44 36 Q58 44 72 36 L73 48 Q66 54 58 54 Q50 54 44 48Z', `url(#${id}r)`, 1.6) + P('M70 44 L80 52 L76 54 L72 50Z', `url(#${id}r)`, 1.2) + claw(56, 46, .6, -80) + line('M46 38 Q58 45 71 38', '#e8685a', .8, .5)
+    + P('M40 28 Q60 16 82 28 L82 22 Q60 8 38 22Z', `url(#${id}h)`, 1.4) + hl('M44 18 Q56 12 70 14', .16);
+  /* zwei Häutemesser, umgekehrt gegriffen */
+  const knife = (at, rot, flip) => `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot}) scale(${flip} 1)">${P('M-2.4 -7 L-2.4 9 L2.4 9 L2.4 -7Z', `url(#${id}lt)`, 1.2)}${line('M-2.4 -3 H2.4 M-2.4 1 H2.4 M-2.4 5 H2.4', '#1a0e06', .7)}${P('M-5 9 H5 V11.6 H-5Z', '#9aa0aa', 1)}`
+    + `${P('M-3 11.6 Q-16 22 -11 42 Q-8 36 -4 32 Q-2 24 3 11.6Z', `url(#${id}st)`, 1.4)}${line('M-2 14 Q-8 24 -8 34', '#7a8290', .7, .7)}${hl('M-6 18 Q-11 26 -10 36', .3)}${P('M-10 38 L-11 42 L-8 39Z', '#8a2a20', 0)}</g>`;
   const fa = [26, 82], ba = [94, 80];
-  const backArm = limb(`M80 62 Q96 68 ${ba[0]} ${ba[1]}`, 7, `url(#${id}h)`);
-  const frontArm = limb(`M42 62 Q28 70 ${fa[0]} ${fa[1]}`, 7, `url(#${id}h)`);
-  return hsvg(d + gsh(60, 34) + legs + EG('ewb', backArm + knife(ba, 20, -1) + fist(ba, 0, SK), [80, 62]) + torso + head + EG('ewf', frontArm + EG('eww', knife(fa, -20, 1)) + fist(fa, 0, SK), [42, 62]));
+  const wrap2 = (p, r) => `<g transform="translate(${p[0]} ${p[1]}) rotate(${r})">${P('M-4 -3.4 H4 V3.4 H-4Z', `url(#${id}lt)`, 1)}</g>`;
+  const backArm = limb(`M80 62 Q96 68 ${ba[0]} ${ba[1]}`, 7, `url(#${id}h)`) + wrap2([90, 72], 60);
+  const frontArm = limb(`M42 62 Q28 70 ${fa[0]} ${fa[1]}`, 7, `url(#${id}h)`) + wrap2([32, 72], -60);
+  return hsvg(d + gsh(62, 36) + legs + EG('ewb', backArm + knife(ba, 20, -1) + fist(ba, 0, SK), [80, 62]) + torso + head + EG('ewf', frontArm + EG('eww', knife(fa, -20, 1)) + fist(fa, 0, SK), [42, 62]));
 };
 EBA_KEYS.poachknife = 'b_poachknife';
 EBA_STATES.poachknife = [['Poacher Cutthroat', {}]];
 
+/* ---------------- Poacher Hedge-Witch: gebeugte Alte, Federkapuze, Hirschschädel-Stab mit Amuletten, grüne Hexenflamme ---------------- */
 EBA_ART.poachhex = (st = {}) => { const id = uid('phw', st);
-  const SK = '#d8b494', SH = '#6a3a6a', SHD = '#2a102a', G = '#8aff5a';
-  const d = defs(lg(id + 's', '#8a5a8a', SH, false, SHD) + lg(id + 'sk', '#7a6a4a', '#3a3020') + lg(id + 'wd', '#8a6a4a', '#3a2818') + lg(id + 'bn', '#fbf2dc', '#b8a47e') + glowG(id + 'g', G, .8));
-  const skirt = P('M34 84 Q60 76 88 84 L96 140 Q60 148 26 140Z', `url(#${id}sk)`, 2.2) + line('M30 120 L94 122', '#2a2010', 1.4, .6) + [[40, 104, '#8a3a2a'], [74, 112, '#3a5a2a'], [56, 130, '#6a5a2a']].map(([x, y, c]) => P(`M${x} ${y} h12 v10 h-12Z`, c, 1.2)).join('');
-  const shawl = P('M30 56 Q60 42 90 56 L92 92 L80 86 L70 96 L60 86 L50 96 L40 86 L28 92Z', `url(#${id}s)`, 2.2) + line('M44 58 L40 84 M60 54 L60 86 M76 58 L80 84', SHD, 1.2, .5);
-  const head = face(id, 54, 34, 13, SK, {ec:'#6aff4a', noMouth:1}) + line('M44 40 Q48 42 52 40', '#6a3a2a', 1.4) + P('M42 33 L36 40 L42 39Z', mix(SK, '#5a2a1a', .3), 1.2) + C(38, 40, 1.6, '#6a4a2a', .6)
-    + P('M40 28 Q36 12 54 10 Q74 10 74 30 Q80 40 78 52 L70 40 L66 50 L62 36 Q54 22 44 30Z', '#c8c8c0', 1.6) + line('M48 16 Q60 14 70 22', '#8a8a84', 1, .7);
+  const SK = '#d4b494', SH = '#5e3a5e', SHD = '#24102a', G = '#8aff5a';
+  const d = defs(lg(id + 's', '#7e5480', SH, false, SHD) + lg(id + 'sk', '#6e6446', '#3a3222', true, '#241e14') + lg(id + 'wd', '#8a6a4a', '#3a2818', false) + lg(id + 'bn', '#fbf2dc', BONED)
+    + lg(id + 'r', '#d0443a', GR, true, GRD) + glowG(id + 'g', G, .8) + lg(id + 'hr', '#e4e4dc', '#9a9a92'));
+  /* Rock mit Fell-Flicken und Saum */
+  const skirt = P('M34 84 Q60 76 88 84 L96 138 Q90 142 84 138 Q78 144 70 140 Q62 146 54 140 Q46 144 40 139 Q32 142 26 138Z', `url(#${id}sk)`, 2.2)
+    + P('M40 102 h14 l-2 12 h-12Z', '#8a5a2a', 1.2) + stitch('M40 102 h14 l-2 12 h-12Z', '#e8d8a8', .8) + P('M68 112 h13 l1 11 h-14Z', '#4a5a2a', 1.2) + stitch('M68 112 h13 l1 11 h-14Z', '#e8d8a8', .8)
+    + pelt(56, 116, .8, '#a8682a') + shade('M78 84 L88 84 L96 138 L86 140Z', '#000', .25);
+  const feet = P('M44 136 Q34 138 32 146 L50 146 L52 138Z', '#3a2818', 1.6) + P('M70 138 L72 146 L88 146 Q88 140 82 136Z', '#3a2818', 1.6);
+  /* Schultertuch (Federn) + Bandenschärpe */
+  const shawl = P('M30 56 Q60 42 90 56 L92 92 L84 86 L78 96 L70 88 L60 98 L50 88 L42 96 L36 86 L28 92Z', `url(#${id}s)`, 2.2) + line('M44 58 L40 84 M60 54 L60 86 M76 58 L80 84', SHD, 1.2, .5)
+    + [[36, 60, 200], [44, 54, 230], [80, 54, 300], [88, 60, 330]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})">${P('M0 0 Q4 -3 12 0 Q4 3 0 0Z', '#1e1a26', .8)}${line('M1 0 H11', '#4a4a5a', .5)}</g>`).join('')
+    + P('M32 80 Q60 90 90 78 L92 86 Q60 98 30 88Z', `url(#${id}r)`, 1.6) + claw(66, 87, .55, -84) + P('M84 84 L90 100 L86 100 L84 90Z', `url(#${id}r)`, 1.2)
+    /* Strohpuppe und Knochen am Gürtel */
+    + `<g transform="translate(46 92)">${line('M0 0 V6', '#3a2410', 1)}${C(0, 9, 3, '#c8a860', 1)}${P('M-1.6 11 L-4 22 L4 22 L1.6 11Z', '#c8a860', 1)}${line('M-5 14 H5', '#a8884a', 1.6)}${line('M-1.4 8.6 h.6 M1 8.6 h.6', OL, .8)}${line('M-1 16 L1 18 M1 16 L-1 18', GR, .8)}</g>`
+    + `<g transform="translate(80 94) rotate(-10)">${line('M0 0 V8', '#3a2410', 1)}${P('M-1.4 8 L1.4 8 L1.2 18 L-1.2 18Z', BONE, .8)}${C(-1.4, 8.4, 1.6, BONE, .7)}${C(1.4, 8.4, 1.6, BONE, .7)}${C(-1.4, 18, 1.6, BONE, .7)}${C(1.4, 18, 1.6, BONE, .7)}</g>`;
+  /* Kopf: Hakennase, trübes Auge, Zahnlücken-Grinsen, Haarsträhnen, Kapuze mit Federn */
+  const hair = P('M40 30 Q34 46 38 60 L42 50 L44 58 L46 42Z', `url(#${id}hr)`, 1.4) + P('M70 30 Q80 42 78 56 L74 48 L72 56 L68 40Z', `url(#${id}hr)`, 1.4);
+  const head = hair + face2(54, 34, 13, SK, {ec:'#6aff4a', nose:'hook', mouth:'crone', milky:1, lines:1, bc:'#8a8a84', bw:.18})
+    + feather(70, 14, 28, 1.1) + feather(64, 10, 6, 1) + feather(74, 22, 52, .9) + P('M36 32 Q34 8 56 6 Q78 8 76 32 Q78 44 74 50 Q72 30 60 20 Q46 18 38 34Z', `url(#${id}s)`, 2) + C(37, 40, 1.4, '#7a5a3a', .6);
   /* Stab mit Hirschschädel und Geweih, Amulette */
-  const sx = 20;
-  const staff = P(`M${sx - 2.4} 140 L${sx - 2} 34 L${sx + 2} 34 L${sx + 2.4} 140Z`, `url(#${id}wd)`, 1.6)
-    + glow(sx, 22, 16, id + 'g') + P(`M${sx - 8} 16 Q${sx - 8} 6 ${sx} 6 Q${sx + 8} 6 ${sx + 8} 16 L${sx + 4} 30 L${sx - 4} 30Z`, `url(#${id}bn)`, 1.5)
-    + E(sx - 3, 16, 2.2, 2.6, '#1a0a0a', 0) + E(sx + 3, 16, 2.2, 2.6, '#1a0a0a', 0) + C(sx - 3, 16, 1, G, 0) + C(sx + 3, 16, 1, G, 0)
-    + limb(`M${sx - 6} 8 L${sx - 14} -4 L${sx - 20} -2 M${sx - 14} -4 L${sx - 14} -12`, 2.2, '#ece0c4') + limb(`M${sx + 6} 8 L${sx + 14} -4 L${sx + 20} -2 M${sx + 14} -4 L${sx + 14} -12`, 2.2, '#ece0c4')
-    + line(`M${sx - 3} 34 L${sx - 6} 48 M${sx + 3} 34 L${sx + 6} 46`, '#5a4a2a', 1) + P(`M${sx - 8} 48 L${sx - 4} 48 L${sx - 6} 56Z`, '#e8d8a8', .8) + C(sx + 6, 48, 2, '#c83a2a', .8);
-  const frontArm = limb(`M36 62 Q26 66 ${sx} 70`, 7, `url(#${id}s)`) + fist([sx, 70], 0, SK);
-  const backArm = limb('M84 62 Q100 58 102 44', 7, `url(#${id}s)`) + glow(104, 38, 14, id + 'g') + P('M98 40 Q100 28 104 34 Q106 24 110 36 Q112 44 104 46 Q98 46 98 40Z', G, 1.2) + C(102, 44, 4, SK, 1.4);
-  return hsvg(d + gsh(58, 32) + skirt + backArm + shawl + head + EG('ewf', EG('eww', staff) + frontArm, [36, 62]));
+  const sx = 18;
+  const staff = P(`M${sx - 2.6} 146 Q${sx - 4} 90 ${sx - 2} 34 L${sx + 2} 34 Q${sx} 90 ${sx + 2.6} 146Z`, `url(#${id}wd)`, 1.6) + line(`M${sx - 1} 60 l2 4 M${sx - 1} 100 l2 -3`, '#2a1808', 1)
+    + glow(sx, 18, 18, id + 'g') + P(`M${sx - 8} 14 Q${sx - 9} 4 ${sx} 3 Q${sx + 9} 4 ${sx + 8} 14 L${sx + 4} 30 Q${sx} 32 ${sx - 4} 30Z`, `url(#${id}bn)`, 1.5)
+    + E(sx - 3.4, 13, 2.4, 2.8, '#1a0a0a', 0) + E(sx + 3.4, 13, 2.4, 2.8, '#1a0a0a', 0) + C(sx - 3.4, 13.4, 1.1, G, 0) + C(sx + 3.4, 13.4, 1.1, G, 0) + line(`M${sx - 1.4} 22 L${sx - .4} 26 M${sx + 1.4} 22 L${sx + .4} 26`, '#5a4a30', 1)
+    + line(`M${sx} 4 V10`, '#b8a47e', .8)
+    + limb(`M${sx - 6} 6 L${sx - 14} -4 L${sx - 22} -3 M${sx - 14} -4 L${sx - 15} -12 M${sx - 10} 1 L${sx - 7} -7`, 2.2, '#ece0c4') + limb(`M${sx + 6} 6 L${sx + 14} -4 L${sx + 22} -3 M${sx + 14} -4 L${sx + 15} -12 M${sx + 10} 1 L${sx + 7} -7`, 2.2, '#ece0c4')
+    + line(`M${sx - 3} 34 L${sx - 7} 50 M${sx + 3} 34 L${sx + 7} 46`, '#5a4a2a', 1) + P(`M${sx - 9} 50 L${sx - 5} 50 L${sx - 7} 58Z`, BONE, .8) + C(sx + 7, 48, 2.2, GR, .8)
+    + P(`M${sx - 4} 34 h8 v4 h-8Z`, GR, 1) + line(`M${sx + 2} 38 l2 8`, GR, 1.4);
+  const frontArm = limb(`M36 62 Q26 66 ${sx + 2} 70`, 7, `url(#${id}s)`) + fist([sx, 70], 0, SK);
+  /* hintere Hand: Hexenflamme mit Rune */
+  const backArm = limb('M84 62 Q100 58 102 46', 7, `url(#${id}s)`) + glow(104, 34, 16, id + 'g')
+    + P('M97 38 Q98 24 103 30 Q104 18 109 30 Q113 22 112 36 Q112 44 104 45 Q97 45 97 38Z', G, 1.2) + P('M101 38 Q102 32 104 34 Q106 28 108 36 Q108 41 104 41 Q101 41 101 38Z', '#e8ffc8', 0)
+    + spark(96, 22, 2.6, G) + spark(112, 16, 2, '#d8ffb0') + P('M98 46 q3 -4 6 -2 l4 -2 q2 2 -1 5 q-4 3 -9 -1Z', SK, 1.3) + line('M100 44 l-1 -2 M103 43 l-1 -3', OL, .8);
+  return hsvg(d + gsh(58, 32) + skirt + feet + backArm + shawl + head + EG('ewf', EG('eww', staff) + frontArm, [36, 62]));
 };
 EBA_KEYS.poachhex = 'b_poachhex';
 EBA_STATES.poachhex = [['Poacher Hedge-Witch', {}]];
