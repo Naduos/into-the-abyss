@@ -56,6 +56,7 @@ _js += '\n' + open(_D + 'difficulty.js').read()   # 07.12.: Schwierigkeitswahl i
 _js += '\n' + open(_D + 'easydiff.js').read()   # 07.12.: Easy wirksam (-20 % Gegner HP/Schaden, Lagerfeuer 40 %, freier Neuwurf)
 _js += '\n' + open(_D + 'hardmode.js').read()   # 07.12.: Hard wirksam (+5 % HP/Schaden, Zusatzstaerken, Passive, Elite-/Boss-Zahlen, Intent-Zusaetze, Score-Faktor)
 _js += '\n' + open(_D + 'hardmods.js').read()   # 07.12.: Hard-Modifier-Wirkungen (9 Stueck, S.diffMods)
+_js += '\n' + open(_D + 'dotscale.js').read()   # 07.12.: Gegner-DoTs auf Helden +1 Stapel pro Biomstufe (enemyDotBonus)
 _js += '\n' + open(_D + 'diffhud.js').read()   # 07.12.: Schwierigkeit + Modifiers sichtbar (Topbar, Recap-Kopf)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]

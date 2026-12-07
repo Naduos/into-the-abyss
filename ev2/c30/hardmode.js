@@ -155,7 +155,7 @@ function hardTmpClear(by){ for(const o of S.enemies || []){ if(!o.hpTmp || !o.hp
     try { if(e && h && !h.dead && !e.hero && hardOn()){ const it = e.intent;
         if(it && it.pbleed) applyStatus(h, 'bleed', it.pbleed);
         if(it && it.ppoison) applyStatus(h, 'poison', it.ppoison);
-        if(e.hpHit) for(const k in e.hpHit) applyStatus(h, k, e.hpHit[k]); } } catch(x){}
+        if(e.hpHit) for(const k in e.hpHit) applyStatus(h, k, e.hpHit[k] + ((k === 'poison' || k === 'burn' || k === 'bleed') ? enemyDotBonus() : 0)); } } catch(x){}
     return r; }; }
 
 /* ---------- Beschwoeren: Start-Werte der Diener ---------- */
@@ -192,7 +192,7 @@ function hardTmpClear(by){ for(const o of S.enemies || []){ if(!o.hpTmp || !o.hp
       if(e.dead){
         hardTmpClear(e);
         const pa = S.actor, mv = (e.mult || 1) * 0.85;
-        if(p.hpDeathBloom){ S.actor = e; try { living().forEach(h => applyStatus(h, 'poison', 2)); } finally { S.actor = pa; } }
+        if(p.hpDeathBloom){ S.actor = e; try { living().forEach(h => applyStatus(h, 'poison', 2 + enemyDotBonus())); } finally { S.actor = pa; } }
         if(p.hpVolatileFlasks){ S.actor = e; try { living().forEach(h => applyStatus(h, 'rust', 1)); } finally { S.actor = pa; } }
         if(p.hpBlastingCharge){ const v = Math.max(1, Math.round(4 * mv * easyF())); S.actor = e; try { living().forEach(h => dealDamage(h, v)); } finally { S.actor = pa; } try { checkHeroDeaths(); } catch(x){} }
         if(p.hpLastSap){ const w = alive().slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if(w) heal(w, Math.max(1, Math.round(3 * mv * (typeof ENEMY_HEAL_MULT === 'number' ? ENEMY_HEAL_MULT : 1)))); }

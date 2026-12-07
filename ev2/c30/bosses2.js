@@ -70,7 +70,7 @@ shiftEffect = async function(e){                                         // wie 
   const k = e.shifts = (e.shifts || 0) + 1, n = Math.min(4, k);
   if(e.form === 'bear'){ gainBlock(e, 10 + 6 * n); heal(e, Math.round(e.maxHp * 0.15)); floatText(e, 'Bear: Shield + Heal', 'status-f'); }
   else if(e.form === 'hawk'){ applyStatus(e, 'strength', 2 + n); floatText(e, `Hawk: +${2 + n} Strength`, 'dmg'); }
-  else if(e.form === 'serpent'){ S.actor = e; living().forEach(h => applyStatus(h, 'poison', 3 + 2 * n)); S.actor = null; floatText(e, `Serpent: ${3 + 2 * n} Poison on all`, 'poison-f'); }
+  else if(e.form === 'serpent'){ S.actor = e; living().forEach(h => applyStatus(h, 'poison', 3 + 2 * n + enemyDotBonus())); S.actor = null; floatText(e, `Serpent: ${3 + 2 * n + enemyDotBonus()} Poison on all`, 'poison-f'); }
   updateUnit(e); await sleep(700);
 };
 function morUi(u){

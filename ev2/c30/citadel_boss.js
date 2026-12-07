@@ -226,7 +226,7 @@ const kindOf = e => (e.elk || '').slice(3);
           if(NH() > 1){ const L = formationOrder(); S.formation = [h.id, ...L.filter(id => id !== h.id)]; arrangePlayerSide(); applyStatus(h, 'hauled', 1); if(gfx()) await sleep(260); }
           if(NH() === 1 || mk) applyStatus(h, 'weak', 1);
           applyStatus(h, 'rust', 1); } }
-      if(it.elx === 'meltdown'){ const L = heroList().filter(h => !h.dead); for(const h of L) applyStatus(h, 'burn', 2);
+      if(it.elx === 'meltdown'){ const L = heroList().filter(h => !h.dead); for(const h of L) applyStatus(h, 'burn', 2 + enemyDotBonus());
         const self = Math.max(0, Math.min(Math.round(e.maxHp * .2), e.hp - 1)); if(self > 0){ loseHP(e, self, 'dmg'); }
         EV(e).md = 3; e.status.meltdown = 3;
         if(gfx()){ p3Sfx('boom'); try { EATK_LIB.shake(8, 500); const c = core(); if(c){ AX.flash(c, '#ffd060', {b:1.8}); } AX.flash(e, '#ff5a2a', {b:1.6}); } catch(x){} await sleep(400); }
