@@ -9,7 +9,7 @@ const koWillPunch = k => k && !k.dead && k.spec === 'knockout' && (k.status.fury
     return _dps.apply(this, arguments); }; }
 const C3_FIST = '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 11 Q5 7 8 7 L8 6 Q8 4 10 4 Q12 4 12 6 Q12 4 14 4 Q16 4 16 6 Q16 5 18 5 Q20 5 20 8 L20 14 Q20 20 14 20 L10 20 Q5 20 5 15Z" fill="#ff6a3a" stroke="#3a0a04" stroke-width="1.6"/><path d="M8 7 V10 M12 6 V10 M16 6 V10" stroke="#3a0a04" stroke-width="1.2"/><path d="M5 12 Q8 11 10 13" stroke="#3a0a04" stroke-width="1.2" fill="none"/></svg>';
 /* Ruhezustand: steht der Counter Punch an (Fury ≥ 10), zeigt das Ziel dauerhaft seinen finalen Schaden */
-async function c3SimPunch(){
+async function c3SimPunch(force){   // force = Held-ID: nur dieser Schlag, bei Fury < 10 mit 10 Fury gerechnet (Hover-Vorschau)
   if(qRunning || PREVIEW) return null;
   const real = {...S}, savedSeed = _seed, savedUid = uid, sfx = AUDIO.sfx, out = {};
   const snap = pvClone(real, new Map());
@@ -17,10 +17,12 @@ async function c3SimPunch(){
   try {
     for(const k of Object.keys(S)) delete S[k];
     Object.assign(S, snap);
-    const before = new Map(S.enemies.map(e => [e.id, e.hp]));
+    const before = new Map(S.enemies.map(e => [e.id, [e.hp, (e.block || 0) + (e.status.aegis || 0)]]));
     S._koEnd = true;
-    for(const k of living().filter(koWillPunch)) await checkPunchInner(k);
-    for(const e of S.enemies){ const b = before.get(e.id); if(b != null && e.hp < b) out[e.id] = {hp:b - Math.max(0, e.hp), dead:!!e.dead || e.hp <= 0}; }
+    if(force){ const k = living().find(x => x.id === force); if(k && k.spec === 'knockout'){ k.status.fury = Math.max(k.status.fury || 0, FURY_NEED); k.koDelayR = null; await checkPunchInner(k); } }
+    else for(const k of living().filter(koWillPunch)) await checkPunchInner(k);
+    for(const e of S.enemies){ const b = before.get(e.id); if(!b) continue; const blk = Math.max(0, b[1] - ((e.block || 0) + (e.status.aegis || 0)));
+      if(e.hp < b[0] || blk) out[e.id] = {hp:b[0] - Math.max(0, e.hp), blk, dead:!!e.dead || e.hp <= 0}; }
   } catch(err){ console.warn('punch preview', err); }
   finally {
     for(const k of Object.keys(S)) delete S[k];
@@ -51,3 +53,28 @@ function c3PunchIdle(){
 }
 { const _ru = refreshUI; refreshUI = function(){ const r = _ru.apply(this, arguments); if(!PREVIEW){ try { c3PunchIdle(); } catch(e){} } return r; }; }
 { const _dc = dmgPreviewClear; dmgPreviewClear = function(){ const r = _dc.apply(this, arguments); if(!PREVIEW) setTimeout(() => { try { c3PunchIdle(); } catch(e){} }, 0); return r; }; }
+
+/* 08.12.: Hover ueber den Fury-Status (Counter-Punch-Tooltip) zeigt die Schadensvorschau ueber den getroffenen Gegnern.
+   Rechnet den echten Schlag in PREVIEW durch (c3SimPunch mit force): unter 10 Fury mit 10 Fury, ab 10 mit der echten Fury. Nur Anzeige. */
+let kofHero = null, kofTok = 0;
+function kofPvClear(){ kofHero = null; kofTok++; document.body.classList.remove('kofpvon'); document.querySelectorAll('.kofpv').forEach(x => x.remove()); }
+async function kofPvShow(hid){
+  if(PREVIEW || qRunning || !inCombat() || S.phase !== 'hero') return;
+  const h = living().find(x => x.id === hid); if(!h || h.spec !== 'knockout' || !alive().length) return;
+  kofHero = hid; const tok = ++kofTok;
+  const r = await c3SimPunch(hid); if(tok !== kofTok || kofHero !== hid || !r) return;
+  document.querySelectorAll('.kofpv').forEach(x => x.remove()); document.body.classList.add('kofpvon');
+  for(const e of alive()){ const x = r[e.id]; if(!x || !e.el) continue; const tot = x.hp + x.blk;
+    const el = document.createElement('div'); el.className = 'incoming dmgprev kofpv hit' + (x.dead ? ' lethal' : '');
+    el.innerHTML = `<span class="c3fist">${C3_FIST}</span><b>${tot}</b>${x.dead ? `<i class="dpk">${INC_ICON.skull}</i>` : ''}`;
+    el.dataset.tip = `Counter Punch: ${tot} damage${x.blk ? `, ${x.blk} absorbed by Block` : ''}${(h.status.fury || 0) < FURY_NEED ? ` (calculated with ${FURY_NEED} Fury)` : ''}${x.dead ? ' – lethal' : ''}`;
+    e.el.appendChild(el); }
+}
+document.addEventListener('mouseover', ev => {
+  const f = ev.target.closest && ev.target.closest('.s-fury'), u = f && f.closest('.unit.hero, .unit');
+  if(f && u){ const h = heroList().find(x => x.el === u); if(h && h.spec === 'knockout' && kofHero !== h.id) kofPvShow(h.id); }
+  else if(kofHero && !(ev.target.closest && ev.target.closest('#tip'))) kofPvClear();
+});
+document.addEventListener('mouseleave', () => kofPvClear());
+{ const _ru2 = refreshUI; refreshUI = function(){ const r = _ru2.apply(this, arguments); if(!PREVIEW && kofHero){ const id = kofHero; if(!document.querySelector('.s-fury:hover')) kofPvClear(); else { kofHero = null; kofPvShow(id); } } return r; }; }
+{ const st = document.createElement('style'); st.textContent = 'body.kofpvon .c3punchpv{display:none}'; document.head.appendChild(st); }

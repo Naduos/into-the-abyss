@@ -227,8 +227,8 @@ function koPunchPlan(h, hiRoll){
     if((t.status.dream || 0) >= 7) a = Math.floor(a * 1.25);
     if(t.passive && t.passive.armor) a = Math.max(0, a - t.passive.armor);
     if(t.status.intangible) a = Math.min(a, 1);
-    const R = P.byT.get(t) || {hp:0, hits:[]}; P.byT.set(t, R); R.hits.push(a);
-    if(!h.koFeint){ const ab = Math.min(v.aegis, a); v.aegis -= ab; a -= ab; const b = Math.min(v.block, a); v.block -= b; a -= b; }
+    const R = P.byT.get(t) || {hp:0, blk:0, hits:[]}; P.byT.set(t, R); R.hits.push(a);
+    if(!h.koFeint){ const ab = Math.min(v.aegis, a); v.aegis -= ab; a -= ab; const b = Math.min(v.block, a); v.block -= b; a -= b; R.blk += ab + b; }   // 08.12.: von Block/Aegis geschluckter Teil wird mitgezaehlt (Anzeige: Gesamtschaden)
     if(s.punchLeech && a > 0 && P.leech < s.punchLeechCap) P.leech += Math.min(s.punchLeech, s.punchLeechCap - P.leech);   // Vampir-Edelstein
     if(s.punchLs && a > 0) P.leech += Math.max(1, Math.round(a * s.punchLs / 100));                                    // Blood-Edelstein (Lifesteal %)
     const d = Math.min(a, v.hp); R.hp += d; P.toHp += d; v.hp -= d; maxHp += v.hp <= 0 ? 2 : 1; };   // +1 Max HP pro Treffer, +1 pro Kill
@@ -245,12 +245,13 @@ function koPunchPlan(h, hiRoll){
       a = Math.round(a * mult);
       if(half.has(t)) a = Math.max(1, Math.round(a * .5));
       if(st.weak) a = Math.round(a * WEAK_MULT);
+      if(st.overgrown) a = Math.round(a * (1 + AFX().overgrown / 100));   // 08.12.: Biom-Affix Overgrowth wirkt auch im echten Schlag (dealDamage)
       first.push({t, a}); hit(t, a);
     }
     for(let x = 1; x < times; x++) for(const f of first){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, f.a); }
   }
   P.bonus = koBonusFrac(st.fury);
-  P.mainBy = new Map([...P.byT].map(([t, r]) => [t, r.hp]));
+  P.mainBy = new Map([...P.byT].map(([t, r]) => [t, r.hp + r.blk]));
   if(P.bonus){ bon = true; for(const f of log.slice()){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, koBonusAmt(f.a, P.bonus)); } }
   P.heal = Math.floor(P.toHp * PUNCH_HEAL) + P.leech;
   return P;
@@ -288,14 +289,14 @@ furyTipHTML = function(h){                                               // 07.1
   if(lo.bonus) Hh.push(row('Overcharged bonus punch', `${Math.round(lo.bonus * 100)}%`, 'hot'));
   if(h.koFeint) Hh.push(row('Feint', 'ignores Block'));
   for(const [k, n] of [['poison', s.punchFx.poison], ['burn', s.punchFx.burn], ['weak', s.punchFx.weak], ['vulnerable', s.punchFx.vuln], ['ice', s.punchFx.ice]]) if(n) E.push(row(`${STATUS_LABEL[k]} <i>(per hit)</i>`, `${n}`));
-  Hl.push(row('10% of the damage dealt to HP', `${rng(Math.floor(lo.toHp * PUNCH_HEAL), Math.floor(hi.toHp * PUNCH_HEAL))}`));
+  Hl.push(row('10% of the damage that gets through Block', `${rng(Math.floor(lo.toHp * PUNCH_HEAL), Math.floor(hi.toHp * PUNCH_HEAL))}`));
   if(s.punchLeech) Hl.push(row(`Vampire <i>(per hit, max ${s.punchLeechCap})</i>`, `${s.punchLeech}`));
   if(s.punchLs) Hl.push(row('Blood gem <i>(of each hit)</i>', `${s.punchLs}%`));
   Hl.push(row('Max HP <i>(per hit)</i>', '+1'));
   const T = [...lo.byT.keys()];
   const next = T.length ? T.map(t => { const a = lo.byT.get(t), b = hi.byT.get(t) || a, mh = lo.mainBy && lo.mainBy.get(t) || 0;
-      const sub = lo.bonus ? `punch ${mh} + bonus ${a.hp - mh}` : a.hits.length > 1 ? `${a.hits.length} hits` : '';
-      return `<div class="ft2t"><span class="ft2n">${rng(a.hp, b.hp)}</span><span class="ft2tn">to ${t.name}${sub ? ` <i>(${sub})</i>` : ''}</span></div>`; }).join('') : '<div class="ft2t"><span class="ft2tn">no target</span></div>';
+      const ta = a.hp + a.blk, tb = b.hp + b.blk, sub = [lo.bonus ? `punch ${mh} + bonus ${ta - mh}` : a.hits.length > 1 ? `${a.hits.length} hits` : '', a.blk ? `${a.blk} absorbed by Block` : ''].filter(Boolean).join(', ');
+      return `<div class="ft2t"><span class="ft2n">${rng(ta, tb)}</span><span class="ft2tn">to ${t.name}${sub ? ` <i>(${sub})</i>` : ''}</span></div>`; }).join('') : '<div class="ft2t"><span class="ft2tn">no target</span></div>';
   const pct = Math.min(1, fury / KO_BONUS_AT2) * 100, tick = n => `<i class="ft2k${fury >= n ? ' on' : ''}" style="left:${n / KO_BONUS_AT2 * 100}%"><em>${n}</em></i>`;
   const ready = fury >= FURY_NEED, nRows = D.length + Hh.length + E.length + Hl.length + T.length;
   const est = 290 + nRows * 20, z = Math.max(.7, Math.min(1.45, Math.max(1, stageScale()) * .8, (innerHeight - 16) / est));   // 07.12.: insgesamt ca. 20 % kleiner (Nutzer)   // mit der Bühne mitwachsen (große Auflösungen), nie höher als der Bildschirm
