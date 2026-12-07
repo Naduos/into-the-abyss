@@ -144,6 +144,8 @@ let fgBase = null;
 { const _fes = fitEnemySide; fgBase = _fes; fitEnemySide = function(){ const r = _fes.apply(this, arguments); try { fieldGapFit(); } catch(e){} return r; }; }
 { let q = 0; const sched = () => { if(q) return; q = requestAnimationFrame(() => { q = 0; try { fitEnemySide(); } catch(e){} }); };
   setTimeout(() => { const en = document.getElementById('enemySide');
-    if(en) new MutationObserver(() => { try { fieldGapFit(true); } catch(e){} }).observe(en, {attributes:true, attributeFilter:['style']});   // das Original-fitEnemySide (vom ersten Beobachter gehalten) setzt die Skalierung zurück: sofort (Mikrotask, vor dem Zeichnen) wieder einhalten
+    if(en){ let n = 0, rs = 0; new MutationObserver(() => {   /* 08.12.: Endlosschleife verhindert (Spiel hing beim Laden): fieldGapFit schreibt selbst style -> Beobachter -> fieldGapFit ... schaukelte sich in Mikrotasks auf. Hoechstens 4 Durchlaeufe, dann erst im naechsten Task wieder. */
+      if(++n > 4){ if(!rs) rs = setTimeout(() => { rs = 0; n = 0; }, 0); return; } if(!rs) rs = setTimeout(() => { rs = 0; n = 0; }, 0);
+      try { fieldGapFit(true); } catch(e){} }).observe(en, {attributes:true, attributeFilter:['style']}); }   // das Original-fitEnemySide (vom ersten Beobachter gehalten) setzt die Skalierung zurück: sofort (Mikrotask, vor dem Zeichnen) wieder einhalten
     for(const id of ['playerSide', 'enemySide']){ const s = document.getElementById(id); if(s) { new MutationObserver(ms => { sched(); if(ms.some(m => m.type === 'childList' && m.target === s && m.addedNodes.length)) c3FitLoop(700); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});   // neue Einheit (Beschwörung): Einblend-Animation läuft 0,45 s, bis dahin jeden Frame nachziehen
       s.addEventListener('animationend', sched, true); } } }, 0); }
