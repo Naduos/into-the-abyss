@@ -85,18 +85,18 @@ for(const k in HARD_PTXT){
       if(k === 'dustdjinn'){ e.status.intangible = 1; e.hpIntang = 1; }
       if(HARD_PASS[k]) e.passive[HARD_PASS[k]] = 1;
       if(t && /^arm(saw|cannon|grabber|repair)$/.test(t.elk || '')) e.passive.armor = (e.passive.armor || 0) + 1;   // Archimedes, Phase 1: Arme Armored 1
-      if(t && t.key === 'aegis' || e.key === 'aegis') e.passive.hpPlatedAegis = 1;
+      if(t && t.key === 'aegis' || e.key === 'aegis'){ e.passive.hpPlatedAegis = 1; e.hpAeg = 1; }
     } catch(x){ console.error('hard makeEnemy', x); }
     return e; }; }
 { const _uu = updateUnit; updateUnit = function(u){                    // Plated Aegis zeigen, solange die Aegis haelt
-    try { if(u && u.passive && u.passive.hpPlatedAegis !== undefined && u.status){ if(u.status.aegis) u.passive.hpPlatedAegis = 1; else delete u.passive.hpPlatedAegis; } } catch(x){}
+    try { if(u && u.hpAeg && u.passive && u.status){ if(u.status.aegis) u.passive.hpPlatedAegis = 1; else delete u.passive.hpPlatedAegis; } } catch(x){}   // hpAeg: Flag bleibt, damit die Passive beim naechsten Raise Aegis wiederkommt
     return _uu.apply(this, arguments); }; }
 try { const b = BIOME_ENEMIES.burrower; if(b && b.ai){ const a0 = b.ai; b.ai = function(e){ const it = a0.apply(this, arguments); return hardOn() && it && it.name === 'Ambush' ? {...it, burn:2} : it; }; } } catch(x){}   // Dune Burrower: Ambush + Burn 2
 
 /* ---------- Bosse: Zusaetze je Phase (aufgerufen aus malAI/vaAI/khAI in bosses2.js) ---------- */
 function hardBossIt(e, it){
   if(!it || !hardOn()) return it;
-  const n = it.name || '', k = e.key;
+  const n = it.name || '', k = String(e.key || '').replace(/^b_/, '');   // Khepri hat key 'b_khepri'
   if(k === 'boss'){                                                        // Malgrath
     if(e.phase === 1 && n === 'Dread Command') return {...it, weak:1};
     if(e.phase >= 3 && /^Gathering Doom/.test(n)) return {...it, hex:1};
