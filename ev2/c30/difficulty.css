@@ -193,3 +193,5 @@
 /* 07.12. (2): Modifiers-Knopf und Faktor 3px tiefer (klarer Abstand zum Hard-Knopf), ohne Layoutverschiebung der Leiste */
 #heroSelect .hs-diff .dmodbtn,.hs-diff .dfac{transform:translateY(3px)}
 #heroSelect .hs-diff .dmodbtn:active{transform:translateY(5px)}
+/* 07.12. (Nutzer): Modifiers-Knopf rechts buendig mit dem Hard-Knopf */
+#heroSelect .hs-diff .dmodbtn{justify-self:end!important}
