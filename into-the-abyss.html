@@ -2644,6 +2644,14 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 /* Block-Schild belegt immer seinen Platz (unsichtbar ohne Block): fieldgap.js misst es dann immer, Einheiten springen bei Block an/aus nicht */
 .unit .blockb{display:block;visibility:hidden;pointer-events:none}
 .unit.blocked .blockb{visibility:visible;pointer-events:auto}
+
+/* 07.12. (Nutzer): Fallen unter den Gegnern besser sichtbar – größer, heller Leuchtrand, sanftes Pulsieren */
+.unit.enemy .c3traps{height:44px;gap:6px;z-index:40}
+.c3trap{width:48px;height:43px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 4px rgba(255,214,110,.85)) drop-shadow(0 0 9px rgba(255,170,60,.45));background:radial-gradient(ellipse 55% 26% at 50% 84%,rgba(255,190,80,.35),rgba(0,0,0,.5) 60%,transparent 75%)}
+.c3trap:not(.new){animation:c3TrapGlow 2.4s ease-in-out infinite}
+@keyframes c3TrapGlow{0%,100%{filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 4px rgba(255,214,110,.85)) drop-shadow(0 0 9px rgba(255,170,60,.45))}50%{filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 6px rgba(255,224,140,1)) drop-shadow(0 0 14px rgba(255,170,60,.7))}}
+.unit.enemy .c3traps.many{gap:3px}
+.unit.enemy .c3traps.many .c3trap{width:38px;height:34px}
 </style><style>/* Run-Recap (07.12., ueberarbeitet): ruhiges Raster, neutrale Panels, Farbe nur als kleiner Akzent */
 #rcp{position:absolute;inset:0;z-index:60;opacity:0;transition:opacity .45s;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:12px 26px 14px;box-sizing:border-box;color:#e6dcc8;font-family:Inter,system-ui,sans-serif;
   background:radial-gradient(ellipse at 50% -15%,var(--glow),transparent 55%),linear-gradient(180deg,#0d0912,#08050b)}
@@ -4546,7 +4554,7 @@ Object.assign(SVG, {
   trainingIcon:`<svg width="16" height="16" viewBox="0 0 40 40"><circle cx="20" cy="20" r="17" fill="#3a2a08" stroke="#ffcf4a" stroke-width="3"/><path d="M8 20 H32 M10 14 V26 M30 14 V26 M6 17 V23 M34 17 V23" stroke="#ffe0a0" stroke-width="3.5" stroke-linecap="round"/></svg>`,
 });
 
-const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.6;
+const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.5;
 const BRAWLER_CARDS = {
   // ---- Allgemein (alle Brawler) – 26.11. neu aus der Excel „Karten 4“, Reiter „Brawler – Allgemeine Karten“ ----
   ironjaw:     {name:'Iron Jaw',        rarity:'common',   cost:1, type:'skill', guard:2, up:{guard:1}, upText:'+1 Guard'},
@@ -5009,11 +5017,11 @@ function foilBuffText(t){                                                  // Wi
   return t.replace(/<b class="up">([^<]*)<\/b>/g, '$1')
     .replace(/(\d+)% more/g, (m, v) => B(+v, 1) + '% more').replace(/heal (\d+)(?! *%)/g, (m, v) => 'heal ' + B(+v)).replace(/Lifesteal (\d+)%/g, (m, v) => 'Lifesteal ' + B(+v, 1) + '%')
     .replace(/(\d+) (turns?) longer/g, (m, v, w) => B(+v) + ` ${+v > 1 || fx(+v) > 1 ? 'turns' : 'turn'} longer`)
-    .replace(new RegExp('(^|[^\\w])(\\+?)(\\d+)(%?)(?=(\\s*' + UNIT + ')?)', 'g'), (m, a, plus, num, pc, off, unit) => {
+    .replace(new RegExp('(^|[^\\w])(\\+?)(\\d+(?:\\.\\d+)?)(%?)(?=(\\s*' + UNIT + ')?)', 'g'), (m, a, plus, num, pc, off, unit) => {
       const v = +num, pre = t; if(pc && !plus) return m;                    // Prozent ohne + = Schwelle
       if(!plus && !unit) return m;                                           // Zahl ohne Einheit/+ (Runden, "after 4") bleibt
       if(/(after|every|each|first|last|below|above|Below|Above)\s*$/.test(a)) return m;
-      let w = fx(v); if(pc) w = Math.min(100, w); return `${a}${plus}<b class="up">${w}</b>${pc}`; });
+      let w = Number.isInteger(v) ? fx(v) : Math.round(v * 1.5 * 100) / 100; if(pc) w = Math.min(100, w); return `${a}${plus}<b class="up">${w}</b>${pc}`; });
 }
 function applyFoil(s, d){
   const f = v => Math.max(v + 1, Math.round(v * 1.5));
@@ -11709,10 +11717,10 @@ EBA_ART.malgrath = (st = {}) => { const id = uid('mg', st), p3 = st.phase === 3,
   const pauld = (x, flip, g) => f(flip * 5, -5, P(`M${x} 84 Q${x + flip * 30} 76 ${x + flip * 40} 96 Q${x + flip * 42} 112 ${x + flip * 34} 118 L${x + flip * 26} 110 L${x + flip * 18} 120 L${x + flip * 10} 108 L${x} 112Z`, g, 2.4)
     + line(`M${x + flip * 4} 96 Q${x + flip * 22} 88 ${x + flip * 36} 100`, '#ffd76a', 1.6, .85) + spike(x + flip * 26, 80, -90 - flip * 30, 14, 6, `url(#${id}av)`));
   const backArm = f(6, 0, limb('M164 108 Q178 130 176 150', 13, `url(#${id}av)`) + P('M168 146 Q182 142 186 154 L182 164 L168 160Z', `url(#${id}av)`, 2));
-  const scroll = P('M170 150 Q186 146 200 152 L204 224 Q190 218 176 222Z', `url(#${id}pa)`, 2) + E(185, 150, 16, 4, '#e8d4a0', 1.8) + E(190, 224, 15, 4, '#cbb27a', 1.8)
+  const scroll = p3 ? '<g class="mgScrollSlot"></g>' : '<g class="mgScroll">' + P('M170 150 Q186 146 200 152 L204 224 Q190 218 176 222Z', `url(#${id}pa)`, 2) + E(185, 150, 16, 4, '#e8d4a0', 1.8) + E(190, 224, 15, 4, '#cbb27a', 1.8)
     + line('M180 164 L196 166 M180 172 L198 174 M180 180 L196 182 M180 188 L198 190 M180 196 L192 198', '#6a5030', 1.2, .8)
     + glow(190, 208, 20, id + 'sg') + `<g transform="translate(190 208) scale(1.45) translate(-190 -208)"><path d="M182 206 Q184 198 192 200 Q200 202 198 210 Q196 218 188 216 Q180 214 182 206Z" fill="${sc}" stroke="${OL}" stroke-width="1.6"/>`
-    + `<path d="M186 208 L188 204 L190 207 L192 203 L194 208Z" fill="${dk(sc, .45)}"/>` + `<path d="M188 216 L186 228 M192 216 L195 227" stroke="${sc}" stroke-width="2.4" stroke-linecap="round"/></g>`;
+    + `<path d="M186 208 L188 204 L190 207 L192 203 L194 208Z" fill="${dk(sc, .45)}"/>` + `<path d="M188 216 L186 228 M192 216 L195 227" stroke="${sc}" stroke-width="2.4" stroke-linecap="round"/></g></g>`;
   const sword = `<g transform="translate(56 0)">` + P('M-5 40 L0 22 L5 40 L5 196 L-5 196Z', `url(#${id}bl)`, 2) + line('M0 40 L0 192', '#6a7488', 1.2) + P('M-20 196 L20 196 L16 204 L-16 204Z', `url(#${id}gd)`, 2)
     + P('M-4 204 L4 204 L4 226 L-4 226Z', '#3a1a2a', 1.8) + C(0, 232, 7, `url(#${id}gd)`, 2) + C(0, 232, 3.2, '#ff3a3a', 0) + C(0, 200, 3.2, '#b45cff', 0) + `</g>`;
   const armLimb = f(-6, 2, limb('M84 106 Q66 144 62 206', 14, `url(#${id}a)`)), armFist = f(-6, 2, P('M51 206 Q62 199 71 207 L69 222 Q60 226 51 220Z', `url(#${id}a)`, 2.2) + line('M54 212 L67 212 M54 217 L67 217', STD, 1.2));   // Nutzer 05.12.: Schwert vor dem Arm, Faust darueber
@@ -13326,102 +13334,234 @@ EVA_OLD.serpentshaman = 'b_sporeshaman';
 EBA_STATES.serpentshaman = [['Serpent Heart (Coiling Venom)', {}]];
 
 /* =============== 6. Poachers (Menschen, viewBox wie Normalgegner) =============== */
-/* 06.12.: Arme/Waffen als Gruppen .ewf/.ewb (Drehpunkt), Waffe .eww, Todes-Teil .edp – Angriffs-/Todes-Animation in c30/enemyfx.js */
+/* 07.12. neu gezeichnet: gemeinsame Bande = karminrotes Tuch mit knochenweißem Krallenzeichen, Reißzahn-Kette, Leder/Moos-Töne.
+   Brute = Tank (Rundschild mit Bandenzeichen .ewo, Nagelkeule hinten .ewb/.eww), Marksman = Langbogen + Köcher (st.aim = Quarry),
+   Cutthroat = geduckt mit zwei Häutemessern, Hedge-Witch = Hirschschädel-Stab + grüne Hexenflamme.
+   Arme/Waffen als Gruppen .ewf/.ewb (Drehpunkt), Waffe .eww, Schild .ewo, Todes-Teil .edp – Animation in c30/enemyfx.js */
 const EG = (c, b, p) => EA2.grp(c, b, p);
 const VB = '-2 -12 124 162';
 const hsvg = body => svg(124, 150, body, VB);
 const gsh = (cx = 60, rx = 30) => `<ellipse cx="${cx}" cy="146" rx="${rx}" ry="5.5" fill="#000" opacity=".38"/>`;
-/* Gesicht (Blick nach links): Ohr rechts, Nase links */
-const face = (id, x, y, r, sk, o = {}) => { const skD = mix(sk, '#5a2a1a', .3);
-  return P(`M${x - r} ${y - r * .2} Q${x - r} ${y - r * 1.1} ${x} ${y - r * 1.1} Q${x + r} ${y - r * 1.1} ${x + r} ${y - r * .1} Q${x + r * .9} ${y + r * .9} ${x} ${y + r} Q${x - r * .8} ${y + r * .9} ${x - r} ${y - r * .2}Z`, sk, 1.8)
-    + P(`M${x + r * .85} ${y - r * .2} Q${x + r * 1.3} ${y - r * .2} ${x + r * 1.1} ${y + r * .3} Q${x + r} ${y + r * .4} ${x + r * .85} ${y + r * .3}Z`, skD, 1.3)
-    + shade(`M${x + r * .5} ${y - r} Q${x + r} ${y - r * .6} ${x + r * .9} ${y + r * .4} Q${x + r * .6} ${y + r * .9} ${x + r * .2} ${y + r} Q${x + r * .7} ${y} ${x + r * .5} ${y - r}Z`, skD, .35)
-    + (o.mask ? '' : P(`M${x - r * .78} ${y - r * .05} L${x - r * 1.18} ${y + r * .3} L${x - r * .72} ${y + r * .36}Z`, skD, 1.2))
-    + (o.eyes === false ? '' : eye(x - r * .48, y - r * .26, r * .2, o.ec || '#5a3a1a', true) + eye(x + r * .12, y - r * .24, r * .2, o.ec || '#5a3a1a', true))
-    + (o.mask || o.noMouth ? '' : line(`M${x - r * .6} ${y + r * .58} Q${x - r * .3} ${y + r * .5} ${x - r * .05} ${y + r * .62}`, OL, 1.6));
-};
-const boots = (x1, x2, col = '#3a2414') => P(`M${x1 - 10} 138 L${x1 + 6} 138 L${x1 + 6} 147 L${x1 - 12} 147Z`, col, 1.6) + P(`M${x2 - 8} 138 L${x2 + 8} 138 L${x2 + 9} 147 L${x2 - 9} 147Z`, col, 1.6);
 const pelt = (x, y, s, col = '#c8782a') => `<g transform="translate(${x} ${y}) scale(${s})">${P('M0 0 Q-4 10 -2 22 Q0 28 4 22 Q6 10 4 0Z', col, 1.4)}${P('M-2 18 Q0 28 4 22 Q3 20 1 19Z', '#f4ead8', 0)}</g>`;
+const GR = '#b02c28', GRD = '#5e1416', BONE = '#efe4c8', BONED = '#b8a47e';
+/* Bandenzeichen: drei Krallen-Risse */
+const claw = (x, y, s = 1, rot = 0, c = BONE) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${rot}) scale(${s})">${[-3.6, 0, 3.6].map((dx, i) => { const h = i === 1 ? 6 : 4.8; return P(`M${dx - .4} ${-h} Q${dx + 2.6} ${-h * .2} ${dx + .2} ${h} Q${dx - .6} ${h * .1} ${dx - 1.4} ${-h * .7}Z`, c, .7); }).join('')}</g>`;
+/* Reißzahn-Kette entlang einer Kurve */
+const fangs = (a, c, b, k = 5, s = 1) => { const q = t => [(1 - t) * (1 - t) * a[0] + 2 * (1 - t) * t * c[0] + t * t * b[0], (1 - t) * (1 - t) * a[1] + 2 * (1 - t) * t * c[1] + t * t * b[1]];
+  let o = line(`M${a[0]} ${a[1]} Q${c[0]} ${c[1]} ${b[0]} ${b[1]}`, '#3a2414', 1.4);
+  for(let i = 1; i <= k; i++){ const [x, y] = q(i / (k + 1)), big = i === Math.ceil(k / 2); const w = (big ? 2 : 1.4) * s, h = (big ? 6.5 : 4.4) * s;
+    o += P(`M${n(x - w)} ${n(y)} Q${n(x - w * .4)} ${n(y + h * .7)} ${n(x + w * .2)} ${n(y + h)} Q${n(x + w * .5)} ${n(y + h * .5)} ${n(x + w)} ${n(y)}Z`, big ? '#fff6dc' : BONE, .8); }
+  return o; };
+/* Naht-Stiche */
+const stitch = (d, c = '#2a160a', w = 1.1) => `<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" stroke-dasharray="2 2.2" stroke-linecap="round" opacity=".8"/>`;
+/* Gesicht im Halbprofil (Blick nach links): o.jaw, o.nose ('broken'|'hook'|'sharp'), o.mouth ('grin'|'snarl'|'smirk'|'crone'|none),
+   o.ec Iris, o.squint (vorderes Auge zu), o.milky (hinteres Auge trüb), o.stub Bartschatten, o.scar, o.lines Falten, o.noMouth */
+const face2 = (x, y, r, sk, o = {}) => { const skD = mix(sk, '#4a1a10', .32), j = o.jaw || 1;
+  let s = P(`M${x - r * .98} ${y - r * .2} Q${x - r} ${y - r * 1.12} ${x + r * .08} ${y - r * 1.1} Q${x + r * 1.06} ${y - r * 1.02} ${x + r} ${y - r * .05} Q${x + r * (.95 + (j - 1) * .5)} ${y + r * .8} ${x + r * .2} ${y + r * 1.08} Q${x - r * .55 * j} ${y + r * 1.12} ${x - r * .92 * j} ${y + r * .5}Z`, sk, 1.8);
+  s += shade(`M${x + r * .45} ${y - r * 1.02} Q${x + r * 1.06} ${y - r * .8} ${x + r} ${y} Q${x + r * .9} ${y + r * .8} ${x + r * .2} ${y + r * 1.06} Q${x + r * .72} ${y + r * .2} ${x + r * .45} ${y - r * 1.02}Z`, skD, .4);
+  if(o.stub) s += shade(`M${x - r * .92 * j} ${y + r * .45} Q${x - r * .4} ${y + r * .3} ${x - r * .1} ${y + r * .42} Q${x + r * .5} ${y + r * .3} ${x + r * .92} ${y + r * .3} Q${x + r * .9} ${y + r * .8} ${x + r * .2} ${y + r * 1.06} Q${x - r * .55 * j} ${y + r * 1.1} ${x - r * .92 * j} ${y + r * .45}Z`, o.stub, .5);
+  /* Ohr */
+  if(!o.noEar) s += P(`M${x + r * .86} ${y - r * .22} Q${x + r * 1.34} ${y - r * .3} ${x + r * 1.16} ${y + r * .3} Q${x + r * 1.04} ${y + r * .46} ${x + r * .86} ${y + r * .32}Z`, sk, 1.3) + line(`M${x + r * .98} ${y - r * .1} Q${x + r * 1.18} ${y - r * .08} ${x + r * 1.04} ${y + r * .22}`, skD, 1);
+  /* Augen + Brauen (innen = zwischen den Augen, böse = innen tief) */
+  const er = r * .19, e1 = [x - r * .5, y - r * .2], e2 = [x + r * .14, y - r * .18], ec = o.ec || '#5a3a1a';
+  const eyeO = (p, closed, milky) => closed ? line(`M${n(p[0] - er * 1.2)} ${n(p[1] + er * .2)} Q${n(p[0])} ${n(p[1] - er * .5)} ${n(p[0] + er * 1.2)} ${n(p[1] + er * .1)}`, OL, 1.6)
+    : E(p[0], p[1], er * 1.05, er * .8, '#fff6e4', 1.3) + (milky ? C(p[0] - er * .15, p[1] + er * .05, er * .62, '#c8d0c4', 0) + C(p[0] - er * .2, p[1], er * .25, '#e8eee4', 0)
+      : C(p[0] - er * .3, p[1] + er * .05, er * .6, ec, 0) + C(p[0] - er * .36, p[1] + er * .05, er * .28, OL, 0) + C(p[0] - er * .55, p[1] - er * .25, er * .15, '#fff', 0))
+      + `<path d="M${n(p[0] - er * 1.1)} ${n(p[1] - er * .1)} Q${n(p[0])} ${n(p[1] - er * .95)} ${n(p[0] + er * 1.1)} ${n(p[1] - er * .2)}" stroke="${OL}" stroke-width="1.4" fill="none"/>`;
+  if(o.eyes !== false) s += eyeO(e1, o.squint) + eyeO(e2, false, o.milky);
+  const bw = r * (o.bw || .16), bc = o.bc || OL;
+  s += `<path d="M${n(e1[0] - er * 1.5)} ${n(e1[1] - er * 1.7)} L${n(e1[0] + er * 1.3)} ${n(e1[1] - er * (o.calm ? 1.4 : .9))}" stroke="${bc}" stroke-width="${n(bw)}" stroke-linecap="round"/>`
+    + `<path d="M${n(e2[0] - er * 1.1)} ${n(e2[1] - er * (o.calm ? 1.4 : .95))} L${n(e2[0] + er * 1.6)} ${n(e2[1] - er * 1.9)}" stroke="${bc}" stroke-width="${n(bw)}" stroke-linecap="round"/>`;
+  if(o.lines) s += line(`M${n(e2[0] + er * 1.4)} ${n(e2[1] + er * .3)} l${n(er * .9)} ${n(er * .6)} M${n(e2[0] + er * 1.4)} ${n(e2[1] - er * .2)} l${n(er)} ${n(-er * .1)} M${n(x - r * .35)} ${n(y - r * .78)} q${n(r * .3)} ${n(-r * .08)} ${n(r * .6)} 0`, skD, .9, .9);
+  /* Nase */
+  const N = o.nose || 'sharp';
+  if(N === 'hook') s += P(`M${x - r * .62} ${y - r * .1} Q${x - r * 1.5} ${y + r * .05} ${x - r * 1.18} ${y + r * .58} Q${x - r * .98} ${y + r * .62} ${x - r * .9} ${y + r * .4} Q${x - r * .66} ${y + r * .5} ${x - r * .56} ${y + r * .3}Z`, sk, 1.3) + C(x - r * 1.18, y + r * .1, r * .09, mix(sk, '#3a2a10', .45), .7);
+  else if(N === 'broken') s += P(`M${x - r * .66} ${y - r * .1} L${x - r * 1.12} ${y + r * .12} L${x - r * .98} ${y + r * .2} L${x - r * 1.2} ${y + r * .42} Q${x - r * .9} ${y + r * .56} ${x - r * .62} ${y + r * .38}Z`, sk, 1.3) + line(`M${x - r * .86} ${y + r * .1} l${n(r * .1)} ${n(r * .12)}`, skD, .9);
+  else s += P(`M${x - r * .7} ${y - r * .08} L${x - r * 1.16} ${y + r * .38} L${x - r * .66} ${y + r * .42}Z`, sk, 1.3);
+  if(o.scar) s += line(`M${n(e2[0] - er * .2)} ${n(e2[1] - er * 3)} L${n(e2[0] + er * 1.2)} ${n(e2[1] + er * 2.2)}`, '#9a3a2a', 1.3, .9) + line(`M${n(e2[0])} ${n(e2[1] - er * 2)} l${n(er * .9)} ${n(-er * .3)} M${n(e2[0] + er * .6)} ${n(e2[1] + er * .6)} l${n(er * .9)} ${n(-er * .3)}`, '#9a3a2a', .8, .8);
+  /* Mund */
+  const M = o.noMouth ? '' : o.mouth || 'flat', my = y + r * .62;
+  if(M === 'grin') s += P(`M${x - r * .78} ${my - r * .06} Q${x - r * .2} ${my + r * .06} ${x + r * .32} ${my - r * .2} Q${x + r * .1} ${my + r * .3} ${x - r * .3} ${my + r * .26} Q${x - r * .66} ${my + r * .2} ${x - r * .78} ${my - r * .06}Z`, '#4a1a14', 1.3)
+    + P(`M${x - r * .7} ${my - r * .02} Q${x - r * .2} ${my + r * .07} ${x + r * .26} ${my - r * .14} L${x + r * .2} ${my + r * .04} Q${x - r * .2} ${my + r * .16} ${x - r * .66} ${my + r * .08}Z`, '#f4ead0', .8) + line(`M${x - r * .36} ${my + r * .02} v${n(r * .12)} M${x - r * .02} ${my - r * .04} v${n(r * .14)}`, OL, .8)
+    + P(`M${x - r * .5} ${my + .2} h${n(r * .16)} v${n(r * .1)} h${n(-r * .16)}Z`, '#4a1a14', 0);
+  else if(M === 'snarl') s += P(`M${x - r * .74} ${my} Q${x - r * .3} ${my - r * .12} ${x + r * .2} ${my - r * .04} Q${x - r * .2} ${my + r * .2} ${x - r * .74} ${my}Z`, '#4a1a14', 1.3) + line(`M${x - r * .6} ${my} H${x + r * .05}`, '#f4ead0', 1.1);
+  else if(M === 'smirk') s += line(`M${x - r * .7} ${my + r * .06} Q${x - r * .3} ${my + r * .1} ${x + r * .08} ${my - r * .12}`, OL, 1.6) + line(`M${x + r * .06} ${my - r * .14} l${n(r * .1)} ${n(-r * .04)}`, OL, 1.2);
+  else if(M === 'crone') s += P(`M${x - r * .8} ${my - r * .04} Q${x - r * .2} ${my + r * .14} ${x + r * .3} ${my - r * .12} Q${x - r * .1} ${my + r * .42} ${x - r * .8} ${my - r * .04}Z`, '#3a1010', 1.3)
+    + P(`M${x - r * .42} ${my + r * .04} l${n(r * .1)} ${n(r * .2)} l${n(r * .1)} ${n(-r * .18)}Z`, '#e8dcb0', .7) + line(`M${x - r * .9} ${my - r * .2} q${n(-r * .1)} ${n(r * .25)} ${n(r * .02)} ${n(r * .4)}`, skD, 1, .8);
+  else if(M === 'flat') s += line(`M${x - r * .7} ${my} Q${x - r * .3} ${my - r * .06} ${x + r * .05} ${my + r * .04}`, OL, 1.6);
+  return s;
+};
+/* Krähenfeder (Spule unten bei x,y, Drehung r) */
+const feather = (x, y, r, s = 1) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">${P('M0 0 Q-4 -8 -2 -18 Q0 -24 2 -18 Q4 -8 0 0Z', '#232030', 1)}${line('M0 -1 Q0 -10 .2 -20', '#6a6a7e', .7)}${line('M-2.6 -10 l1.4 1 M2.4 -12 l-1.4 1', '#0e0c14', .7)}</g>`;
+const boot = (x, w, col, cuff) => P(`M${x - w * .5} 136 L${x + w * .5} 136 L${x + w * .55} 147 L${x - w * .9} 147 Q${x - w * 1.05} 142 ${x - w * .5} 141Z`, col, 1.6) + (cuff ? P(`M${x - w * .62} 132 L${x + w * .62} 132 L${x + w * .58} 139 L${x - w * .6} 139Z`, cuff, 1.4) : '') + line(`M${x - w * .85} 145.6 H${x + w * .5}`, '#0a0604', 1.4, .6);
 
+/* ---------------- Poacher Brute: Tank mit Rundschild (Bandenzeichen) und Nagelkeule, Bärenfell-Haube ---------------- */
 EBA_ART.poachbrute = (st = {}) => { const id = uid('pbr', st);
-  const SK = '#d89a76', TU = '#6a4a2a', FU = '#8a6a4a';
-  const d = defs(lg(id + 't', '#8a6038', TU, false, '#3a2410') + lg(id + 'fu', '#b4946a', FU, true, '#4a3420') + lg(id + 'wd', '#a87a46', '#5a3818', false) + lg(id + 'p', '#5a5048', '#2a2420') + lg(id + 'st', '#c8ccd4', '#5a5e6a'));
-  const legs = P('M36 104 L34 140 L52 140 L54 106Z', `url(#${id}p)`, 2) + P('M64 106 L68 140 L86 140 L84 104Z', `url(#${id}p)`, 2) + boots(40, 76);
-  const torso = P('M24 54 Q60 40 96 54 L98 108 Q60 118 22 108Z', `url(#${id}t)`, 2.4) + line('M22 96 H98', '#2a1408', 4) + C(60, 96, 3.6, '#c8a040', 1.2) + shade('M84 50 L96 54 L98 108 L86 110Z', '#2a1408', .4);
-  /* Fellumhang über den Schultern mit Wolfskopf */
-  const fur = P('M20 60 Q24 40 60 38 Q96 40 100 60 L94 70 L88 62 L80 72 L70 62 L60 72 L50 62 L40 72 L32 62 L26 70Z', `url(#${id}fu)`, 2) + P('M84 40 Q96 30 104 38 L108 34 L108 44 Q106 52 96 52Z', `url(#${id}fu)`, 1.8) + E(98, 42, 1.6, 1.2, OL, 0);
-  /* Bärenfalle am Gürtel */
-  const trap = `<g transform="translate(96 108)">${line('M-8 -12 L0 -2', '#6a6a72', 1.6)}${C(0, 6, 9, 'none', 0, ` stroke="${OL}" stroke-width="4"`)}${C(0, 6, 9, 'none', 0, ' stroke="#9aa0aa" stroke-width="2"')}${[...Array(8)].map((_, i) => { const a = i / 8 * Math.PI * 2; return spike(Math.cos(a) * 9, 6 + Math.sin(a) * 9, a * 180 / Math.PI + 180, 4, 2.6, '#d8dce4'); }).join('')}</g>`;
-  const head = face(id, 58, 28, 17, SK, {ec:'#4a2a1a'}) + P('M44 36 Q50 50 60 47 Q70 46 74 36 Q66 42 58 42 Q50 42 44 36Z', '#5a3a22', 0, ' opacity=".55"') + P('M43 24 Q44 10 58 10 Q72 10 73 22 L70 18 Q58 14 46 20Z', '#3a2414', 1.4) /* Kopftuch */
-    + `<path d="M44 34 Q50 46 60 44 Q68 44 72 36" fill="none" stroke="#3a2414" stroke-width="3" stroke-dasharray="1 2.4"/>` + line('M66 22 l4 8', '#a84a3a', 1.4, .8);
-  /* Keule beidhändig, Kopf schräg nach vorn oben */
-  const O = [80, 110], R = -38, f1 = pt(O, R, 12), f2 = pt(O, R, 32);
-  const club = `<g transform="translate(${O[0]} ${O[1]}) rotate(${R})">${P('M-3.4 8 L-4.2 -50 Q-10 -60 -8 -82 Q0 -98 9 -84 Q12 -62 5 -50 L3.4 8Z', `url(#${id}wd)`, 2)}`
-    + [[-4, -70], [5, -78], [3, -60], [-5, -84]].map(([x, y]) => spike(x, y, x < 0 ? 180 : 0, 5, 2.6, '#c8ccd4')).join('') + `${line('M-1 -20 Q0 -40 -2 -56', '#3a220e', 1, .5)}${hl('M-6 -64 Q-6 -80 0 -88', .3)}</g>`;
-  const backArm = limb(`M88 60 Q100 84 ${n(f1[0] + 2)} ${n(f1[1])}`, 10, SK);
-  const frontArm = limb(`M30 62 Q24 84 ${n(f2[0] - 2)} ${n(f2[1] + 2)}`, 11, SK) + line('M26 70 l3 3', mix(SK, '#000', .3), 1.2, .6);
-  return hsvg(d + gsh(58, 34) + legs + torso + EG('edp', trap, [96, 112]) + EG('ewf', backArm, O) + fur + head + EG('ewf', EG('eww', club) + frontArm + fist(f1, R, SK, 1.1) + fist(f2, R, SK, 1.1), O));
+  const SK = '#d99872', LE = '#6e4626', FU = '#7a5236';
+  const d = defs(lg(id + 'l', '#8e6038', LE, false, '#3a2210') + lg(id + 'fu', '#a27a52', FU, true, '#3e2614') + lg(id + 'wd', '#b88650', '#5c3a1a', false) + lg(id + 'pl', '#a8784a', '#6a4422', false, '#4a2c14')
+    + lg(id + 'p', '#5e5248', '#2a2420') + rg(id + 'ir', '#d4d8e0', '#5a5e6a', .35, .3, .8) + lg(id + 'r', '#d0443a', GR, true, GRD));
+  /* Bärenfell-Umhang hinter dem Körper */
+  const cape = P('M18 58 Q16 92 22 118 L30 110 L36 120 L40 70Z', `url(#${id}fu)`, 2) + P('M102 58 Q106 92 100 120 L92 112 L86 122 L80 70Z', `url(#${id}fu)`, 2);
+  const legs = P('M38 108 L34 134 L54 134 L56 110Z', `url(#${id}p)`, 2) + P('M64 110 L66 134 L86 134 L84 108Z', `url(#${id}p)`, 2)
+    + line('M36 116 L54 120 M35 124 L54 128 M66 118 L85 114 M66 126 L86 122', '#1e1814', 1.6, .7) + boot(46, 22, '#3a2414', `url(#${id}fu)`) + boot(77, 22, '#3a2414', `url(#${id}fu)`);
+  /* Lederwams, Querriemen mit Nieten, karminrote Schärpe mit Bandenzeichen */
+  const torso = P('M26 56 Q60 44 94 56 L98 112 Q60 122 22 112Z', `url(#${id}l)`, 2.4) + shade('M82 52 L94 56 L98 112 L84 116Z', '#2a1408', .4)
+    + stitch('M40 62 Q38 86 40 104 M80 62 Q82 86 80 104') + line('M30 60 L90 100', OL, 6.4) + line('M30 60 L90 100', '#4a2c16', 4)
+    + [[40, 66.6], [55, 76.6], [70, 86.6], [84, 96]].map(([x, y]) => C(x, y, 1.3, '#c8ccd4', .7)).join('')
+    + P('M22 98 Q60 108 98 98 L99 112 Q60 122 21 112Z', `url(#${id}r)`, 2) + claw(46, 108, .85, -8) + P('M30 104 L22 128 L30 126 L34 132 L38 108Z', `url(#${id}r)`, 1.6) + line('M28 112 L26 124', GRD, 1, .6)
+    + P('M54 100 h12 v12 h-12Z', '#c8a040', 1.5) + P('M57 103 h6 v6 h-6Z', '#6a4a1a', 1);
+  /* Bärenfalle am Gürtel (Todes-Teil) */
+  const trap = `<g transform="translate(96 112)">${line('M-6 -8 L0 0', '#6a6a72', 1.6)}${C(0, 9, 9, 'none', 0, ` stroke="${OL}" stroke-width="4.4"`)}${C(0, 9, 9, 'none', 0, ' stroke="#9aa0aa" stroke-width="2.2"')}${[...Array(9)].map((_, i) => { const a = i / 9 * Math.PI * 2; return spike(Math.cos(a) * 9, 9 + Math.sin(a) * 9, a * 180 / Math.PI + 180, 4.4, 2.6, '#e0e4ea'); }).join('')}${C(0, 9, 2.4, '#6a6e78', 1)}</g>`;
+  /* Kopf: Bärenkopf-Haube mit Schnauze und Zähnen über der Stirn */
+  const FL = '#b8946a';
+  const mantle = P('M44 28 Q32 38 21 52 Q23 60 29 57 L34 62 L39 55 L45 57 L50 44Z', `url(#${id}fu)`, 2) + P('M74 28 Q88 38 99 52 Q97 60 91 57 L86 62 L81 55 L75 57 L70 44Z', `url(#${id}fu)`, 2)
+    + line('M30 48 l4 3 M38 42 l3 4 M90 48 l-3 4 M82 42 l-3 4', '#3e2614', 1, .7);
+  const head = face2(58, 34, 15, SK, {jaw:1.25, nose:'broken', mouth:'grin', stub:'#5a3420', scar:1, ec:'#4a2a1a'})
+    /* Bärenkopf: Ohren, Schädel, Schnauze nach vorn mit Oberkiefer-Zähnen */
+    + P('M50 6 Q46 -4 53 -5 Q58 -3 57 4Z', `url(#${id}fu)`, 1.6) + P('M51 2 Q51 -2 53.4 -2 Q55 0 54.6 3Z', '#5a3420', 0)
+    + P('M70 5 Q72 -4 78 -2 Q80 4 76 9Z', `url(#${id}fu)`, 1.6)
+    + P('M40 30 Q35 14 46 6 Q60 -2 74 6 Q84 14 78 30 L74 26 L71 30 Q66 20 60 19 Q52 18 47 24 L44 29Z', `url(#${id}fu)`, 2)
+    + P('M48 9 Q36 7 26 12 Q20 15 21 20 Q24 24 30 24 Q38 25 48 22Z', `url(#${id}fu)`, 1.8) + P('M26 14 Q22 16 22 19 Q25 22 30 21 Q32 16 26 14Z', FL, 1)
+    + P('M21 15 Q20 18.6 22.6 19.4 Q25 18.4 24.4 15.4 Q22.6 14 21 15Z', '#1e120a', 1) + teeth(27, 23, 16, 4.4, '#f2ead6', 4)
+    + `<path d="M40 12 Q43 9.6 46 11" stroke="${OL}" stroke-width="1.6" fill="none" stroke-linecap="round"/>` + line('M58 4 l-2 4 M64 4 l0 4 M70 6 l1 4', '#3e2614', 1, .6) + hl('M48 6 Q58 1 68 3', .16);
+  /* Reißzahn-Kette */
+  const neck = fangs([46, 50], [60, 62], [74, 50], 5, 1.1);
+  /* Rundschild vorne (vordere Hand): Planken, Eisenrand, Buckel, Bandenzeichen rot */
+  const SC = [30, 92], SR = 25;
+  const shield = `<g>${C(SC[0], SC[1], SR, `url(#${id}pl)`, 2.4)}${line(`M${SC[0] - 13} ${SC[1] - 21} V${SC[1] + 21} M${SC[0]} ${SC[1] - 25} V${SC[1] + 25} M${SC[0] + 13} ${SC[1] - 21} V${SC[1] + 21}`, '#4a2c14', 1.3, .8)}`
+    + `${C(SC[0], SC[1], SR - 1.6, 'none', 0, ` stroke="#7a7e88" stroke-width="3.2"`)}${C(SC[0], SC[1], SR - 3.4, 'none', 0, ` stroke="${OL}" stroke-width=".9" opacity=".6"`)}`
+    + [0, 60, 120, 180, 240, 300].map(a => C(SC[0] + Math.cos(rad(a)) * (SR - 1.6), SC[1] + Math.sin(rad(a)) * (SR - 1.6), 1.2, '#d4d8e0', .6)).join('')
+    + `${P(`M${SC[0] - 13} ${SC[1] - 12} Q${SC[0] + 6} ${SC[1] - 18} ${SC[0] + 14} ${SC[1] + 2} Q${SC[0] + 6} ${SC[1] + 16} ${SC[0] - 12} ${SC[1] + 13} Q${SC[0] - 18} ${SC[1]} ${SC[0] - 13} ${SC[1] - 12}Z`, GR, 1.2, ' opacity=".9"')}`
+    + `${claw(SC[0] + 1, SC[1], 1.6, -14)}${C(SC[0] + 10, SC[1] - 12, 4.2, `url(#${id}ir)`, 1.4)}`
+    + `${line(`M${SC[0] - 16} ${SC[1] + 6} l8 4 M${SC[0] + 6} ${SC[1] + 18} l3 -6`, '#3a2210', 1.2, .7)}${hl(`M${SC[0] - 19} ${SC[1] - 10} Q${SC[0] - 14} ${SC[1] - 20} ${SC[0] - 4} ${SC[1] - 23}`, .22, 1.3)}</g>`;
+  const frontArm = limb('M32 62 Q22 74 26 88', 12, SK) + line('M24 70 l4 2 M23 75 l4 1', '#8a5a3a', 1, .6);
+  const shieldGrp = frontArm + shield;
+  /* Nagelkeule über der hinteren Schulter */
+  const O = [88, 60], hand = [100, 50], R = 24;
+  const club = `<g transform="translate(${hand[0]} ${hand[1]}) rotate(${R})">${P('M-3 10 L-3.8 -26 Q-10 -36 -8 -54 Q0 -70 9 -56 Q12 -36 4.6 -26 L3 10Z', `url(#${id}wd)`, 2)}`
+    + `${P('M-4 4 h8 v6 h-8Z', '#3a2414', 1.2)}${line('M-3 -16 L3 -13 M-3 -20 L3 -17', '#3a2414', 1.4)}`
+    + [[-7, -40, 180], [-6, -50, 200], [7, -46, 0], [8, -36, -10], [2, -60, -80]].map(([x, y, a]) => spike(x, y, a, 6, 2.2, '#c8ccd4')).join('')
+    + `${line('M-1 -6 Q0 -24 -2 -36', '#3a220e', 1, .5)}${hl('M-5 -36 Q-6 -50 0 -60', .22)}</g>`;
+  const backArm = limb(`M88 60 Q106 70 ${hand[0]} ${hand[1] + 2}`, 11, SK) + line('M98 68 l3 -3', '#8a5a3a', 1, .6);
+  const clubGrp = backArm + EG('eww', club) + fist(hand, R, SK, 1.15) + P(`M94 64 l9 2 l-1 5 l-9 -2Z`, `url(#${id}r)`, 1.2);
+  return hsvg(d + gsh(58, 36) + cape + legs + torso + EG('edp', trap, [96, 116]) + EG('ewb', clubGrp, O) + mantle + neck + head + EG('ewo', shieldGrp, [32, 62]));
 };
 EBA_KEYS.poachbrute = 'b_poachbrute';
 EBA_STATES.poachbrute = [['Poacher Brute', {}]];
 
+/* ---------------- Poacher Marksman: Kapuze mit Laubfransen, Langbogen, Köcher, erlegter Fasan am Gürtel ---------------- */
 EBA_ART.poacharcher = (st = {}) => { const id = uid('pma', st), aim = st.aim;
-  const SK = '#e0aa86', CL = '#3a6a2a', CLD = '#1a3a14';
-  const d = defs(lg(id + 'c', '#5a8a3a', CL, false, CLD) + lg(id + 'h', '#7a5a34', '#3a2410') + lg(id + 'wd', '#a87a46', '#5a3818') + lg(id + 'p', '#6a5038', '#2a2016') + glowG(id + 'r', '#ff3a2a', .7));
-  const legs = P('M44 102 L40 140 L54 140 L56 104Z', `url(#${id}p)`, 2) + P('M64 104 L70 140 L84 140 L78 102Z', `url(#${id}p)`, 2) + boots(46, 76);
-  const quiver = `<g transform="translate(84 74) rotate(20)">${P('M-6 -30 L6 -30 L5 20 L-5 20Z', `url(#${id}h)`, 1.8)}${[-3, 0, 3].map(x => line(`M${x} -30 L${x} -40`, '#d8c8a8', 1.4) + P(`M${x - 2} -40 L${x} -46 L${x + 2} -40Z`, '#c83a2a', .8)).join('')}</g>`;
-  const torso = P('M38 52 Q60 44 84 52 L88 106 Q62 114 36 106Z', `url(#${id}c)`, 2.2) + line('M36 92 H88', '#2a1a0e', 3.4) + shade('M76 50 L84 52 L88 106 L78 108Z', CLD, .4) + pelt(42, 92, .9, '#a8642a');
-  const hat = P('M38 22 Q60 16 84 22 Q80 26 60 25 Q42 26 38 22Z', '#4a3420', 1.6) + P('M46 22 Q48 6 62 6 Q74 8 74 22Z', '#5a4028', 1.8) + P('M72 14 Q90 2 98 6 Q88 10 74 18Z', '#e8d8a8', 1.2) + line('M74 16 L94 6', '#a89060', .8);
-  const head = face(id, 60, 32, 13, SK, {ec:'#3a6a2a'}) + (aim ? line('M47 26 L56 29', OL, 2.4) : '') + hat + line('M48 40 Q54 46 66 44', '#6a4a2a', 2.6, .9);
-  /* Bogen: normal gesenkt in der vorderen Hand; Quarry: gespannt, Pfeil zielt nach links, roter Ziel-Strahl */
-  const bowAt = aim ? [16, 62] : [26, 96], bowS = aim ? 1 : .9;
-  const bow = `<g transform="translate(${bowAt[0]} ${bowAt[1]}) scale(${bowS})${aim ? '' : ' rotate(-12)'}">${P('M2 -40 Q-16 0 2 40 L5 39 Q-11 0 5 -39Z', `url(#${id}wd)`, 1.6)}${P('M-1 -5 H5 V5 H-1Z', '#3a2410', 1)}</g>`;
-  const string = aim ? line(`M${bowAt[0] + 3} ${bowAt[1] - 39} L56 60 L${bowAt[0] + 3} ${bowAt[1] + 39}`, '#efe6cc', 1.1) : line(`M${bowAt[0] + 2} ${bowAt[1] - 36} L${bowAt[0] + 10} ${bowAt[1] + 34}`, '#efe6cc', 1.1);
-  const arrow = aim ? line('M56 60 H0', OL, 3) + line('M56 60 H0', '#9a7444', 1.6) + P('M-8 60 L1 56.6 L1 63.4Z', '#c8ccd4', 1.1) + P('M56 60 L62 56 L64 56.6 L59 60 L64 63.4 L62 64Z', '#c83a2a', .9)
-    + glow(-4, 60, 9, id + 'r') + `<circle cx="-4" cy="60" r="6.4" fill="none" stroke="#ff3a2a" stroke-width="1.5"/><path d="M-4 50 v5 M-4 65 v5" stroke="#ff3a2a" stroke-width="1.5"/>` + glow(53, 29, 5, id + 'r') : '';
-  const frontArm = aim ? limb(`M44 58 L${bowAt[0] + 6} ${bowAt[1]}`, 7.4, `url(#${id}c)`) + fist([bowAt[0] + 2, bowAt[1]], 0, SK) : limb(`M42 58 Q34 80 ${bowAt[0] + 2} ${bowAt[1]}`, 7.4, `url(#${id}c)`) + fist([bowAt[0] + 1, bowAt[1]], -12, SK);
-  const backArm = aim ? limb('M78 58 Q70 60 58 60', 7.4, `url(#${id}c)`) + fist([56, 60], 90, SK) : limb('M80 58 Q88 80 82 92', 7.4, `url(#${id}c)`) + C(82, 94, 4, SK, 1.4);
-  return hsvg(d + gsh(60, 28) + quiver + legs + torso + head + backArm + EG('ewf', EG('eww', bow + string) + arrow + frontArm, [42, 58]));
+  const SK = '#e0a884', CL = '#4e7430', CLD = '#1e3a14';
+  const d = defs(lg(id + 'c', '#6a9440', CL, false, CLD) + lg(id + 'h', '#7a5a34', '#3a2410') + lg(id + 'wd', '#b88a50', '#5a3818') + lg(id + 'p', '#6a5038', '#2a2016') + lg(id + 'lj', '#8a6440', '#4a2c16', false)
+    + lg(id + 'r', '#d0443a', GR, true, GRD) + glowG(id + 'g', '#ff3a2a', .7));
+  /* Köcher auf dem Rücken */
+  const quiver = `<g transform="translate(86 70) rotate(22)">${[-4, -1, 2, 5].map((x, i) => line(`M${x} -30 L${x + (i - 1.5) * .6} -42`, '#d8c8a8', 1.4) + P(`M${x + (i - 1.5) * .6 - 2.2} -40 L${x + (i - 1.5) * .6} -48 L${x + (i - 1.5) * .6 + 2.2} -40 L${x + (i - 1.5) * .6} -38Z`, i % 2 ? '#e8e0cc' : GR, .8)).join('')}`
+    + `${P('M-8 -32 L8 -32 L6 22 L-6 22Z', `url(#${id}h)`, 1.8)}${line('M-7 -24 H7 M-6 14 H6', '#2a1608', 1.6)}${stitch('M-4 -20 V12')}${claw(1, -4, .7, 0)}</g>`;
+  const legs = P('M46 104 L42 134 L56 134 L57 106Z', `url(#${id}p)`, 2) + P('M64 106 L68 134 L82 134 L78 104Z', `url(#${id}p)`, 2)
+    + line('M44 118 L56 120 M44 126 L56 128 M66 120 L80 118 M67 128 L81 126', '#3a2a1a', 1.2, .8) + boot(50, 16, '#3a2414', `url(#${id}lj)`) + boot(76, 16, '#3a2414', `url(#${id}lj)`);
+  /* Wams + Ghillie-Umhang mit Laubfransen */
+  const torso = P('M40 54 Q61 46 82 54 L86 108 Q62 116 38 108Z', `url(#${id}c)`, 2.2) + shade('M74 52 L82 54 L86 108 L76 110Z', CLD, .4)
+    + line('M38 94 H86', '#2a1a0e', 3.8) + P('M57 91 h8 v7 h-8Z', '#c8a040', 1.2) + line('M44 60 L80 92', '#3a2410', 3) + stitch('M48 98 L46 108 M74 98 L76 108');
+  const ghillie = P('M36 52 Q61 40 86 52 L90 74 L84 70 L82 80 L76 72 L72 80 L66 72 L60 78 L54 70 L48 78 L44 70 L38 76 L34 70Z', `url(#${id}c)`, 2)
+    + [[40, 72, 120], [50, 76, 80], [62, 74, 100], [74, 76, 70], [84, 72, 60]].map(([x, y, r], i) => leaf(x, y, r, 1.2, i % 2 ? '#7aa448' : '#a87a2a')).join('');
+  /* Fasan am Gürtel (Beute) */
+  /* erlegter Hase am Gürtel (kopfüber an den Hinterläufen) */
+  const HA = '#a88a6a', HAD = '#6e5640';
+  const bird = `<g transform="translate(44 94) rotate(4)">${line('M-3 0 H3', '#3a2410', 2)}${limb('M-1.6 1 L-3 12', 2.4, HA)}${limb('M1.6 1 L3 12', 2.4, HA)}`
+    + `${P('M-6 12 Q-7 22 -3 28 Q0 30 3 28 Q7 22 6 12 Q0 9 -6 12Z', HA, 1.4)}${shade('M2 11 Q7 16 5 24 Q3 28 1 29 Q4 20 2 11Z', HAD, .5)}${P('M-2 14 Q0 22 -1 27 Q-3 22 -2 14Z', '#f2ead8', 0, ' opacity=".7"')}`
+    + `${P('M-4 27 Q-5 33 0 34 Q5 33 4 27Z', HA, 1.3)}${P('M-3 32 Q-6 40 -4 46 Q-2 46 -1 40 L-.6 33Z', HA, 1.1)}${P('M1 33 Q3 40 3 45 Q5 45 5 39 Q4 34 2.6 32Z', HAD, 1.1)}${C(-1.6, 30.6, .8, OL, 0)}${C(0, 34.4, .7, '#3a2018', 0)}</g>`;
+  /* Kopf mit Kapuze */
+  const hoodBack = P('M44 40 Q42 12 62 10 Q82 12 80 40 L84 54 Q62 58 40 54Z', `url(#${id}c)`, 2.2);
+  const head = face2(60, 34, 12.5, SK, {nose:'sharp', mouth:aim ? 'flat' : 'smirk', ec:'#3a6a2a', squint:aim, stub:'#8a5a3a'})
+    + P('M44 36 Q42 12 62 12 Q80 14 78 34 Q74 22 62 21 Q50 22 46 34Z', `url(#${id}c)`, 1.8) + line('M50 18 Q62 14 72 20', CLD, 1.1, .6)
+    + P('M70 14 Q86 -4 100 -6 Q90 4 74 20Z', '#e8d8a8', 1.2) + line('M74 18 L96 -4', '#a89060', .8) + line('M80 10 l-2 -4 M86 4 l-2 -4 M90 0 l-1 -4', '#a89060', .7)
+    /* Halstuch der Bande */
+    + P('M48 44 Q60 52 74 44 L76 50 Q62 58 46 50Z', `url(#${id}r)`, 1.6) + P('M68 50 L76 60 L72 60 L70 54Z', `url(#${id}r)`, 1.2) + claw(56, 49, .5, -80)
+    + (aim ? glow(50.5, 30, 5, id + 'g') : '');
+  /* Bogen: gesenkt in der vorderen Hand; Quarry: gespannt, Pfeil zielt nach links, roter Ziel-Strahl */
+  const bowAt = aim ? [16, 62] : [24, 92], bowS = aim ? 1.08 : 1;
+  const bow = `<g transform="translate(${bowAt[0]} ${bowAt[1]}) scale(${bowS})${aim ? '' : ' rotate(-8)'}">${P('M2 -46 Q-18 0 2 46 L5.4 45 Q-12 0 5.4 -45Z', `url(#${id}wd)`, 1.6)}`
+    + `${P('M0 -46 l4 -2 l1.6 3 Z M0 46 l4 2 l1.6 -3Z', BONE, .8)}${P('M-5.6 -6 H2 V6 H-5.6Z', '#3a2410', 1)}${line('M-5 -3 H1.6 M-5 0 H1.6 M-5 3 H1.6', '#6a4a2a', .7)}${hl('M-3 -30 Q-10 -14 -9 0', .18)}</g>`;
+  const top = [bowAt[0] + 5.2 * bowS - (aim ? 0 : 6.4), bowAt[1] - 45 * bowS], bot = [bowAt[0] + 5.2 * bowS + (aim ? 0 : 6.4), bowAt[1] + 45 * bowS];
+  const string = aim ? line(`M${n(top[0])} ${n(top[1])} L56 60 L${n(bot[0])} ${n(bot[1])}`, '#efe6cc', 1.1) : line(`M${n(top[0])} ${n(top[1])} L${n(bot[0])} ${n(bot[1])}`, '#efe6cc', 1.1);
+  const arrow = aim ? line('M56 60 H0', OL, 3) + line('M56 60 H0', '#9a7444', 1.6) + P('M-8 60 L1 56.6 L1 63.4Z', '#c8ccd4', 1.1) + P('M56 60 L62 56 L64 56.6 L59 60 L64 63.4 L62 64Z', GR, .9)
+    + glow(-4, 60, 9, id + 'g') + `<circle cx="-4" cy="60" r="6.4" fill="none" stroke="#ff3a2a" stroke-width="1.5"/><path d="M-4 50 v5 M-4 65 v5" stroke="#ff3a2a" stroke-width="1.5"/>` : '';
+  const bracer = (x, y, rot) => `<g transform="translate(${n(x)} ${n(y)}) rotate(${rot})">${P('M-4.6 -5 H4.6 V5 H-4.6Z', `url(#${id}lj)`, 1.2)}${line('M-4.6 -1.6 H4.6 M-4.6 1.6 H4.6', '#2a1608', .8)}</g>`;
+  const frontArm = aim ? limb(`M44 58 L${bowAt[0] + 6} ${bowAt[1]}`, 7.4, `url(#${id}c)`) + bracer(28, 61, 90) + fist([bowAt[0] + 2, bowAt[1]], 0, SK)
+    : limb(`M42 58 Q32 74 ${bowAt[0] + 2} ${bowAt[1]}`, 7.4, `url(#${id}c)`) + bracer(31, 80, 30) + fist([bowAt[0] + 1, bowAt[1]], -8, SK);
+  const backArm = aim ? limb('M78 58 Q70 60 58 60', 7.4, `url(#${id}c)`) + fist([56, 60], 90, SK)
+    : limb('M80 58 Q90 76 84 90', 7.4, `url(#${id}c)`) + `<g transform="translate(84 92) rotate(-30)">${line('M0 -14 V12', OL, 2.6)}${line('M0 -14 V12', '#9a7444', 1.4)}${P('M-2.2 -14 L0 -19 L2.2 -14Z', '#c8ccd4', .8)}${P('M0 12 l-2.4 4 M0 12 l2.4 4', GR, 0)}${P('M-2.4 8 L0 12 L2.4 8 L2.4 14 L0 11 L-2.4 14Z', GR, .8)}</g>` + C(84, 92, 4.2, SK, 1.4);
+  return hsvg(d + gsh(62, 28) + quiver + legs + torso + bird + ghillie + hoodBack + head + backArm + EG('ewf', EG('eww', bow + string) + arrow + frontArm, [42, 58]));
 };
 EBA_KEYS.poacharcher = 'b_poacharcher';
 EBA_STATES.poacharcher = [['Poacher Marksman', {}], ['Quarry: zielt', {aim:1}]];
 
+/* ---------------- Poacher Cutthroat: geduckt, Kapuze, Bandentuch als Maske, zwei Häutemesser, Wurfmesser-Gurt ---------------- */
 EBA_ART.poachknife = (st = {}) => { const id = uid('pct', st);
-  const SK = '#c8946e', HO = '#4a2a2a', HOD = '#1e0e10';
-  const d = defs(lg(id + 'h', '#6a3a3a', HO, false, HOD) + lg(id + 'p', '#3a3030', '#161212') + lg(id + 'st', '#f2f5fa', '#8a93a2', false) + lg(id + 'lt', '#7a4a2a', '#3a2010'));
-  /* geduckt: Knie gebeugt */
-  const legs = P('M40 104 L24 122 L34 140 L46 140 L40 124 L54 108Z', `url(#${id}p)`, 2) + P('M66 106 L88 120 L82 140 L94 140 L100 118 L78 102Z', `url(#${id}p)`, 2) + boots(36, 88, '#241614');
-  const torso = P('M36 58 Q60 50 84 58 L86 106 Q62 112 36 106Z', `url(#${id}h)`, 2.2) + line('M36 96 H86', '#1a0e0a', 3) + C(62, 96, 2.6, '#9aa0aa', 1) + pelt(80, 96, .8, '#d87a2a') + pelt(72, 98, .7, '#8a6a4a');
-  const hood = P('M40 40 Q40 12 62 12 Q82 14 82 40 L86 58 Q62 64 38 58Z', `url(#${id}h)`, 2.2);
-  const head = hood + face(id, 58, 36, 12.5, SK, {mask:1, ec:'#e8b83a'}) + P('M45 38 Q58 46 71 38 L72 50 Q58 56 44 50Z', '#2a1a1a', 1.6) + line('M48 46 H68', '#4a2a2a', 1, .7)
-    + P('M42 26 Q60 18 80 28 L80 22 Q60 10 40 22Z', `url(#${id}h)`, 1.4);
-  /* zwei Häutemesser, umgekehrt gegriffen, beide Fäuste gleich */
-  const knife = (at, rot, flip) => `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot}) scale(${flip} 1)">${P('M-2.4 -6 L-2.4 10 L2.4 10 L2.4 -6Z', `url(#${id}lt)`, 1.2)}${P('M-3 10 Q-14 22 -10 38 Q-4 28 3 12Z', `url(#${id}st)`, 1.4)}${hl('M-6 18 Q-10 26 -9 32', .4)}</g>`;
+  const SK = '#c8946e', HO = '#4a3a34', HOD = '#1a1210';
+  const d = defs(lg(id + 'h', '#6a5650', HO, false, HOD) + lg(id + 'p', '#3a3030', '#161212') + lg(id + 'st', '#f4f7fb', '#8a93a2', false) + lg(id + 'lt', '#7a4a2a', '#3a2010')
+    + lg(id + 'r', '#d0443a', GR, true, GRD) + glowG(id + 'y', '#ffc83a', .55));
+  const legs = P('M40 104 L24 122 L32 134 L46 134 L40 124 L54 108Z', `url(#${id}p)`, 2) + P('M66 106 L88 120 L84 134 L96 134 L100 118 L78 102Z', `url(#${id}p)`, 2)
+    + line('M30 122 L42 114 M86 118 L96 124', '#3a2e2a', 1.4, .8) + boot(38, 16, '#241614', `url(#${id}lt)`) + boot(91, 16, '#241614', `url(#${id}lt)`);
+  /* Lederweste mit Wurfmesser-Gurt, Felle am Gürtel */
+  const torso = P('M36 58 Q60 50 84 58 L86 106 Q62 112 36 106Z', `url(#${id}h)`, 2.2) + shade('M76 56 L84 58 L86 106 L78 108Z', HOD, .4)
+    + line('M40 60 L82 96', OL, 6) + line('M40 60 L82 96', '#5a3418', 4)
+    + [[50, 68.6], [60, 77], [70, 85.6]].map(([x, y]) => `<g transform="translate(${x} ${y}) rotate(40)">${P('M-1.6 -2 L1.6 -2 L1.2 -9 L0 -12 L-1.2 -9Z', `url(#${id}st)`, .8)}${P('M-1.4 -2 h2.8 v4 h-2.8Z', '#2a1a10', .6)}</g>`).join('')
+    + line('M36 96 H86', '#1a0e0a', 3.4) + C(62, 96, 2.8, '#9aa0aa', 1) + pelt(80, 96, .85, '#d87a2a') + pelt(72, 98, .7, '#8a6a4a') + pelt(44, 98, .7, '#e8e0d0');
+  /* Kapuze mit zerfranstem Saum */
+  const hood = P('M38 42 Q38 10 62 10 Q84 12 84 42 L90 60 L84 56 L80 62 L74 56 Q62 62 50 56 L44 62 L40 56 L34 60Z', `url(#${id}h)`, 2.2);
+  const head = hood + glow(52, 32, 10, id + 'y') + face2(58, 34, 12.5, SK, {ec:'#e8b83a', noMouth:1, nose:'sharp', bw:.2})
+    /* Bandentuch als Maske */
+    + P('M44 36 Q58 44 72 36 L73 48 Q66 54 58 54 Q50 54 44 48Z', `url(#${id}r)`, 1.6) + P('M70 44 L80 52 L76 54 L72 50Z', `url(#${id}r)`, 1.2) + claw(56, 46, .6, -80) + line('M46 38 Q58 45 71 38', '#e8685a', .8, .5)
+    + P('M40 28 Q60 16 82 28 L82 22 Q60 8 38 22Z', `url(#${id}h)`, 1.4) + hl('M44 18 Q56 12 70 14', .16);
+  /* zwei Häutemesser, umgekehrt gegriffen */
+  const knife = (at, rot, flip) => `<g transform="translate(${at[0]} ${at[1]}) rotate(${rot}) scale(${flip} 1)">${P('M-2.4 -7 L-2.4 9 L2.4 9 L2.4 -7Z', `url(#${id}lt)`, 1.2)}${line('M-2.4 -3 H2.4 M-2.4 1 H2.4 M-2.4 5 H2.4', '#1a0e06', .7)}${P('M-5 9 H5 V11.6 H-5Z', '#9aa0aa', 1)}`
+    + `${P('M-3 11.6 Q-16 22 -11 42 Q-8 36 -4 32 Q-2 24 3 11.6Z', `url(#${id}st)`, 1.4)}${line('M-2 14 Q-8 24 -8 34', '#7a8290', .7, .7)}${hl('M-6 18 Q-11 26 -10 36', .3)}${P('M-10 38 L-11 42 L-8 39Z', '#8a2a20', 0)}</g>`;
   const fa = [26, 82], ba = [94, 80];
-  const backArm = limb(`M80 62 Q96 68 ${ba[0]} ${ba[1]}`, 7, `url(#${id}h)`);
-  const frontArm = limb(`M42 62 Q28 70 ${fa[0]} ${fa[1]}`, 7, `url(#${id}h)`);
-  return hsvg(d + gsh(60, 34) + legs + EG('ewb', backArm + knife(ba, 20, -1) + fist(ba, 0, SK), [80, 62]) + torso + head + EG('ewf', frontArm + EG('eww', knife(fa, -20, 1)) + fist(fa, 0, SK), [42, 62]));
+  const wrap2 = (p, r) => `<g transform="translate(${p[0]} ${p[1]}) rotate(${r})">${P('M-4 -3.4 H4 V3.4 H-4Z', `url(#${id}lt)`, 1)}</g>`;
+  const backArm = limb(`M80 62 Q96 68 ${ba[0]} ${ba[1]}`, 7, `url(#${id}h)`) + wrap2([90, 72], 60);
+  const frontArm = limb(`M42 62 Q28 70 ${fa[0]} ${fa[1]}`, 7, `url(#${id}h)`) + wrap2([32, 72], -60);
+  return hsvg(d + gsh(62, 36) + legs + EG('ewb', backArm + knife(ba, 20, -1) + fist(ba, 0, SK), [80, 62]) + torso + head + EG('ewf', frontArm + EG('eww', knife(fa, -20, 1)) + fist(fa, 0, SK), [42, 62]));
 };
 EBA_KEYS.poachknife = 'b_poachknife';
 EBA_STATES.poachknife = [['Poacher Cutthroat', {}]];
 
+/* ---------------- Poacher Hedge-Witch: gebeugte Alte, Federkapuze, Hirschschädel-Stab mit Amuletten, grüne Hexenflamme ---------------- */
 EBA_ART.poachhex = (st = {}) => { const id = uid('phw', st);
-  const SK = '#d8b494', SH = '#6a3a6a', SHD = '#2a102a', G = '#8aff5a';
-  const d = defs(lg(id + 's', '#8a5a8a', SH, false, SHD) + lg(id + 'sk', '#7a6a4a', '#3a3020') + lg(id + 'wd', '#8a6a4a', '#3a2818') + lg(id + 'bn', '#fbf2dc', '#b8a47e') + glowG(id + 'g', G, .8));
-  const skirt = P('M34 84 Q60 76 88 84 L96 140 Q60 148 26 140Z', `url(#${id}sk)`, 2.2) + line('M30 120 L94 122', '#2a2010', 1.4, .6) + [[40, 104, '#8a3a2a'], [74, 112, '#3a5a2a'], [56, 130, '#6a5a2a']].map(([x, y, c]) => P(`M${x} ${y} h12 v10 h-12Z`, c, 1.2)).join('');
-  const shawl = P('M30 56 Q60 42 90 56 L92 92 L80 86 L70 96 L60 86 L50 96 L40 86 L28 92Z', `url(#${id}s)`, 2.2) + line('M44 58 L40 84 M60 54 L60 86 M76 58 L80 84', SHD, 1.2, .5);
-  const head = face(id, 54, 34, 13, SK, {ec:'#6aff4a', noMouth:1}) + line('M44 40 Q48 42 52 40', '#6a3a2a', 1.4) + P('M42 33 L36 40 L42 39Z', mix(SK, '#5a2a1a', .3), 1.2) + C(38, 40, 1.6, '#6a4a2a', .6)
-    + P('M40 28 Q36 12 54 10 Q74 10 74 30 Q80 40 78 52 L70 40 L66 50 L62 36 Q54 22 44 30Z', '#c8c8c0', 1.6) + line('M48 16 Q60 14 70 22', '#8a8a84', 1, .7);
+  const SK = '#d4b494', SH = '#5e3a5e', SHD = '#24102a', G = '#8aff5a';
+  const d = defs(lg(id + 's', '#7e5480', SH, false, SHD) + lg(id + 'sk', '#6e6446', '#3a3222', true, '#241e14') + lg(id + 'wd', '#8a6a4a', '#3a2818', false) + lg(id + 'bn', '#fbf2dc', BONED)
+    + lg(id + 'r', '#d0443a', GR, true, GRD) + glowG(id + 'g', G, .8) + lg(id + 'hr', '#e4e4dc', '#9a9a92'));
+  /* Rock mit Fell-Flicken und Saum */
+  const skirt = P('M34 84 Q60 76 88 84 L96 138 Q90 142 84 138 Q78 144 70 140 Q62 146 54 140 Q46 144 40 139 Q32 142 26 138Z', `url(#${id}sk)`, 2.2)
+    + P('M40 102 h14 l-2 12 h-12Z', '#8a5a2a', 1.2) + stitch('M40 102 h14 l-2 12 h-12Z', '#e8d8a8', .8) + P('M68 112 h13 l1 11 h-14Z', '#4a5a2a', 1.2) + stitch('M68 112 h13 l1 11 h-14Z', '#e8d8a8', .8)
+    + pelt(56, 116, .8, '#a8682a') + shade('M78 84 L88 84 L96 138 L86 140Z', '#000', .25);
+  const feet = P('M44 136 Q34 138 32 146 L50 146 L52 138Z', '#3a2818', 1.6) + P('M70 138 L72 146 L88 146 Q88 140 82 136Z', '#3a2818', 1.6);
+  /* Schultertuch (Federn) + Bandenschärpe */
+  const shawl = P('M30 56 Q60 42 90 56 L92 92 L84 86 L78 96 L70 88 L60 98 L50 88 L42 96 L36 86 L28 92Z', `url(#${id}s)`, 2.2) + line('M44 58 L40 84 M60 54 L60 86 M76 58 L80 84', SHD, 1.2, .5)
+    + [[36, 60, 200], [44, 54, 230], [80, 54, 300], [88, 60, 330]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})">${P('M0 0 Q4 -3 12 0 Q4 3 0 0Z', '#1e1a26', .8)}${line('M1 0 H11', '#4a4a5a', .5)}</g>`).join('')
+    + P('M32 80 Q60 90 90 78 L92 86 Q60 98 30 88Z', `url(#${id}r)`, 1.6) + claw(66, 87, .55, -84) + P('M84 84 L90 100 L86 100 L84 90Z', `url(#${id}r)`, 1.2)
+    /* Strohpuppe und Knochen am Gürtel */
+    + `<g transform="translate(46 92)">${line('M0 0 V6', '#3a2410', 1)}${C(0, 9, 3, '#c8a860', 1)}${P('M-1.6 11 L-4 22 L4 22 L1.6 11Z', '#c8a860', 1)}${line('M-5 14 H5', '#a8884a', 1.6)}${line('M-1.4 8.6 h.6 M1 8.6 h.6', OL, .8)}${line('M-1 16 L1 18 M1 16 L-1 18', GR, .8)}</g>`
+    + `<g transform="translate(80 94) rotate(-10)">${line('M0 0 V8', '#3a2410', 1)}${P('M-1.4 8 L1.4 8 L1.2 18 L-1.2 18Z', BONE, .8)}${C(-1.4, 8.4, 1.6, BONE, .7)}${C(1.4, 8.4, 1.6, BONE, .7)}${C(-1.4, 18, 1.6, BONE, .7)}${C(1.4, 18, 1.6, BONE, .7)}</g>`;
+  /* Kopf: Hakennase, trübes Auge, Zahnlücken-Grinsen, Haarsträhnen, Kapuze mit Federn */
+  const hair = P('M40 30 Q34 46 38 60 L42 50 L44 58 L46 42Z', `url(#${id}hr)`, 1.4) + P('M70 30 Q80 42 78 56 L74 48 L72 56 L68 40Z', `url(#${id}hr)`, 1.4);
+  const head = hair + face2(54, 34, 13, SK, {ec:'#6aff4a', nose:'hook', mouth:'crone', milky:1, lines:1, bc:'#8a8a84', bw:.18})
+    + feather(70, 14, 28, 1.1) + feather(64, 10, 6, 1) + feather(74, 22, 52, .9) + P('M36 32 Q34 8 56 6 Q78 8 76 32 Q78 44 74 50 Q72 30 60 20 Q46 18 38 34Z', `url(#${id}s)`, 2) + C(37, 40, 1.4, '#7a5a3a', .6);
   /* Stab mit Hirschschädel und Geweih, Amulette */
-  const sx = 20;
-  const staff = P(`M${sx - 2.4} 140 L${sx - 2} 34 L${sx + 2} 34 L${sx + 2.4} 140Z`, `url(#${id}wd)`, 1.6)
-    + glow(sx, 22, 16, id + 'g') + P(`M${sx - 8} 16 Q${sx - 8} 6 ${sx} 6 Q${sx + 8} 6 ${sx + 8} 16 L${sx + 4} 30 L${sx - 4} 30Z`, `url(#${id}bn)`, 1.5)
-    + E(sx - 3, 16, 2.2, 2.6, '#1a0a0a', 0) + E(sx + 3, 16, 2.2, 2.6, '#1a0a0a', 0) + C(sx - 3, 16, 1, G, 0) + C(sx + 3, 16, 1, G, 0)
-    + limb(`M${sx - 6} 8 L${sx - 14} -4 L${sx - 20} -2 M${sx - 14} -4 L${sx - 14} -12`, 2.2, '#ece0c4') + limb(`M${sx + 6} 8 L${sx + 14} -4 L${sx + 20} -2 M${sx + 14} -4 L${sx + 14} -12`, 2.2, '#ece0c4')
-    + line(`M${sx - 3} 34 L${sx - 6} 48 M${sx + 3} 34 L${sx + 6} 46`, '#5a4a2a', 1) + P(`M${sx - 8} 48 L${sx - 4} 48 L${sx - 6} 56Z`, '#e8d8a8', .8) + C(sx + 6, 48, 2, '#c83a2a', .8);
-  const frontArm = limb(`M36 62 Q26 66 ${sx} 70`, 7, `url(#${id}s)`) + fist([sx, 70], 0, SK);
-  const backArm = limb('M84 62 Q100 58 102 44', 7, `url(#${id}s)`) + glow(104, 38, 14, id + 'g') + P('M98 40 Q100 28 104 34 Q106 24 110 36 Q112 44 104 46 Q98 46 98 40Z', G, 1.2) + C(102, 44, 4, SK, 1.4);
-  return hsvg(d + gsh(58, 32) + skirt + backArm + shawl + head + EG('ewf', EG('eww', staff) + frontArm, [36, 62]));
+  const sx = 18;
+  const staff = P(`M${sx - 2.6} 146 Q${sx - 4} 90 ${sx - 2} 34 L${sx + 2} 34 Q${sx} 90 ${sx + 2.6} 146Z`, `url(#${id}wd)`, 1.6) + line(`M${sx - 1} 60 l2 4 M${sx - 1} 100 l2 -3`, '#2a1808', 1)
+    + glow(sx, 18, 18, id + 'g') + P(`M${sx - 8} 14 Q${sx - 9} 4 ${sx} 3 Q${sx + 9} 4 ${sx + 8} 14 L${sx + 4} 30 Q${sx} 32 ${sx - 4} 30Z`, `url(#${id}bn)`, 1.5)
+    + E(sx - 3.4, 13, 2.4, 2.8, '#1a0a0a', 0) + E(sx + 3.4, 13, 2.4, 2.8, '#1a0a0a', 0) + C(sx - 3.4, 13.4, 1.1, G, 0) + C(sx + 3.4, 13.4, 1.1, G, 0) + line(`M${sx - 1.4} 22 L${sx - .4} 26 M${sx + 1.4} 22 L${sx + .4} 26`, '#5a4a30', 1)
+    + line(`M${sx} 4 V10`, '#b8a47e', .8)
+    + limb(`M${sx - 6} 6 L${sx - 14} -4 L${sx - 22} -3 M${sx - 14} -4 L${sx - 15} -12 M${sx - 10} 1 L${sx - 7} -7`, 2.2, '#ece0c4') + limb(`M${sx + 6} 6 L${sx + 14} -4 L${sx + 22} -3 M${sx + 14} -4 L${sx + 15} -12 M${sx + 10} 1 L${sx + 7} -7`, 2.2, '#ece0c4')
+    + line(`M${sx - 3} 34 L${sx - 7} 50 M${sx + 3} 34 L${sx + 7} 46`, '#5a4a2a', 1) + P(`M${sx - 9} 50 L${sx - 5} 50 L${sx - 7} 58Z`, BONE, .8) + C(sx + 7, 48, 2.2, GR, .8)
+    + P(`M${sx - 4} 34 h8 v4 h-8Z`, GR, 1) + line(`M${sx + 2} 38 l2 8`, GR, 1.4);
+  const frontArm = limb(`M36 62 Q26 66 ${sx + 2} 70`, 7, `url(#${id}s)`) + fist([sx, 70], 0, SK);
+  /* hintere Hand: Hexenflamme mit Rune */
+  const backArm = limb('M84 62 Q100 58 102 46', 7, `url(#${id}s)`) + glow(104, 34, 16, id + 'g')
+    + P('M97 38 Q98 24 103 30 Q104 18 109 30 Q113 22 112 36 Q112 44 104 45 Q97 45 97 38Z', G, 1.2) + P('M101 38 Q102 32 104 34 Q106 28 108 36 Q108 41 104 41 Q101 41 101 38Z', '#e8ffc8', 0)
+    + spark(96, 22, 2.6, G) + spark(112, 16, 2, '#d8ffb0') + P('M98 46 q3 -4 6 -2 l4 -2 q2 2 -1 5 q-4 3 -9 -1Z', SK, 1.3) + line('M100 44 l-1 -2 M103 43 l-1 -3', OL, .8);
+  return hsvg(d + gsh(58, 32) + skirt + feet + backArm + shawl + head + EG('ewf', EG('eww', staff) + frontArm, [36, 62]));
 };
 EBA_KEYS.poachhex = 'b_poachhex';
 EBA_STATES.poachhex = [['Poacher Hedge-Witch', {}]];
@@ -25445,7 +25585,7 @@ sgAdd({
 }, 'popidol');
 /* Soulforger: Tailored Gifts */
 Object.assign(SOUL_CARDS, {
-  giftsong:  {name:'Gift of Song',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', allyTarget:true, ax:{sgHeal:5, sgCheerAny:2}, txt:() => ['Heal 5 HP.', 'A Singer on your team gains 2 Cheer.']},
+  giftsong:  {name:'Gift of Song',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', allyTarget:true, ax:{sgHeal:5, sgCheerAny:2}, txt:(s, x, b) => [`Heal ${SGV(x.sgHeal, b('sgHeal'))} HP.`, `A Singer on your team gains ${SGV(x.sgCheerAny, b('sgCheerAny'))} Cheer.`]},
   gifthype:  {name:'Gift of Hype',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', ax:{sgGiftHype:1}, txt:() => ['Gain 1 Cheer and 1 Boo.'], draw:1},
   giftfame:  {name:'Gift of Fame',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'attack', dmg:6, ax:{sgCheer:3}, txt:(s, x) => [`Gain ${x.sgCheer} Cheer.`]},
 });
@@ -28926,6 +29066,12 @@ const T = {
   house:`<path d="M5 14 L16 5 L27 14 V24 H5Z" fill="#6a4a2a" stroke="#1a0e04" stroke-width="1.3"/><rect x="13" y="16" width="6" height="8" fill="#1a0e04"/><path d="M7 24 L9 20 L11 24 M21 24 L23 20 L25 24" stroke="#e8eef4" stroke-width="1.1" fill="none"/>`,
   overwatch:`<ellipse cx="16" cy="18" rx="13" ry="5" fill="rgba(60,10,10,.7)" stroke="#ff4a4a" stroke-width="1.3"/><g fill="none" stroke="#ff4a4a" stroke-width="1.4"><ellipse cx="16" cy="18" rx="6" ry="2.4"/><path d="M16 12 V15 M16 21 V24 M5 18 H9 M23 18 H27"/></g><circle cx="16" cy="18" r="1.2" fill="#ff4a4a"/>`,
   corridor:`<path d="M3 24 L9 10 M29 24 L23 10" stroke="#ff8a4a" stroke-width="1.8"/><path d="M8 20 H24 M10 15 H22" stroke="#ff8a4a" stroke-width="1.3" stroke-dasharray="2 2"/><circle cx="16" cy="18" r="3" fill="none" stroke="#ffd24a" stroke-width="1.3"/>`,
+  /* 07.12.: Deadeye-Fallen (archer.js), passend zu den Kartenbildern */
+  bellwire:`<path d="M3 26 L4 5 H7 L7.5 26Z M24.5 26 L25 5 H28 L29 26Z" fill="#8a5424" stroke="#1a0e04" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 7.5 H27" stroke="#14161a" stroke-width="2.6"/><path d="M5 7.5 H27" stroke="#e8eef4" stroke-width="1.2"/><path d="M16 7.5 V10.5" stroke="#14161a" stroke-width="1.4"/><path d="M10.5 20 Q10.5 10.5 16 10 Q21.5 10.5 21.5 20 L23 21.8 H9Z" fill="#ffc83a" stroke="#4a3008" stroke-width="1.3" stroke-linejoin="round"/><path d="M13.2 18.5 Q13.2 13.4 15.4 12.4" stroke="#fff4c0" stroke-width="1.1" fill="none" stroke-linecap="round"/><circle cx="16" cy="23.4" r="1.7" fill="#d89a1a" stroke="#4a3008" stroke-width=".8"/><path d="M8.6 12.5 Q7.2 15.5 8.6 18.5 M23.4 12.5 Q24.8 15.5 23.4 18.5" stroke="#f0d890" stroke-width="1" fill="none" stroke-linecap="round"/>`,
+  springsnare:`<path d="M27.5 26 Q29.5 14 20 4" stroke="#1a0e04" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M27.5 26 Q29.5 14 20 4" stroke="#b8742e" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M20 4 Q14 7 13 17" stroke="#1a0e04" stroke-width="2.2" fill="none"/><path d="M20 4 Q14 7 13 17" stroke="#f0d890" stroke-width="1" fill="none"/><ellipse cx="13" cy="20" rx="7.5" ry="3.3" fill="none" stroke="#1a0e04" stroke-width="3"/><ellipse cx="13" cy="20" rx="7.5" ry="3.3" fill="none" stroke="#f0d890" stroke-width="1.5"/><path d="M2 25 Q6.5 20.5 11 24 Q6.5 27.5 2 25Z M10 26 Q14.5 22 19 25 Q14.5 28 10 26Z" fill="#5ac83a" stroke="#0a3a10" stroke-width="1"/><path d="M8 2 L9 5 M5 6 L7 7.5" stroke="#f0d890" stroke-width="1" stroke-linecap="round"/>`,
+  snarefield:`<ellipse cx="16" cy="19.5" rx="15" ry="7" fill="#3a8a3a" stroke="#0a2a10" stroke-width="1.3"/><path d="M5 17 Q16 13.5 27 17" stroke="#6ac85a" stroke-width="1" fill="none" opacity=".7"/><path d="M10.6 18.5 V13.5" stroke="#1a0e04" stroke-width="2.2" stroke-linecap="round"/><path d="M10.6 18.5 V13.5" stroke="#a8682a" stroke-width="1"/><ellipse cx="8" cy="18.5" rx="3.2" ry="1.5" fill="none" stroke="#1a0e04" stroke-width="2.4"/><ellipse cx="8" cy="18.5" rx="3.2" ry="1.5" fill="none" stroke="#f0d890" stroke-width="1.1"/><path d="M24.1 17.5 V12.5" stroke="#1a0e04" stroke-width="2.2" stroke-linecap="round"/><path d="M24.1 17.5 V12.5" stroke="#a8682a" stroke-width="1"/><ellipse cx="21.5" cy="17.5" rx="3.2" ry="1.5" fill="none" stroke="#1a0e04" stroke-width="2.4"/><ellipse cx="21.5" cy="17.5" rx="3.2" ry="1.5" fill="none" stroke="#f0d890" stroke-width="1.1"/><path d="M17.1 23.5 V18.5" stroke="#1a0e04" stroke-width="2.2" stroke-linecap="round"/><path d="M17.1 23.5 V18.5" stroke="#a8682a" stroke-width="1"/><ellipse cx="14.5" cy="23.5" rx="3.2" ry="1.5" fill="none" stroke="#1a0e04" stroke-width="2.4"/><ellipse cx="14.5" cy="23.5" rx="3.2" ry="1.5" fill="none" stroke="#f0d890" stroke-width="1.1"/><path d="M11.5 14.5 L11 12 M13 14.5 L13.6 12 M24 22.5 L23.5 20 M25.5 22.5 L26.2 20.2 M4.5 22.5 L4 20.5" stroke="#9aff7a" stroke-width=".9" stroke-linecap="round"/>`,
+  beartrap:`<ellipse cx="15" cy="17.5" rx="14" ry="7.6" fill="#5a3a1c" stroke="#1a0e04" stroke-width="1.3"/><ellipse cx="15" cy="17" rx="11.5" ry="5.8" fill="#4a525c" stroke="#14161a" stroke-width="1.2"/><ellipse cx="15" cy="17" rx="10" ry="4.6" fill="#140c08"/><path d="M6.2 14.3 L7.5 17.6 L8.8 14.3Z M9.2 13.2 L10.5 17.6 L11.8 13.2Z M12.2 12.8 L13.5 17.6 L14.8 12.8Z M15.2 12.8 L16.5 17.6 L17.8 12.8Z M18.2 13.2 L19.5 17.6 L20.8 13.2Z M21.2 14.3 L22.5 17.6 L23.8 14.3Z M7.8 20.4 L9 16.6 L10.2 20.4Z M10.8 21.1 L12 16.6 L13.2 21.1Z M13.8 21.3 L15 16.6 L16.2 21.3Z M16.8 21.1 L18 16.6 L19.2 21.1Z M19.8 20.4 L21 16.6 L22.2 20.4Z" fill="#eef2f6" stroke="#14161a" stroke-width=".6" stroke-linejoin="round"/><ellipse cx="15" cy="17" rx="2.6" ry="1.2" fill="#c8862a" stroke="#4a3008" stroke-width=".6"/><path d="M6 13.4 Q10 11.6 14 11.4" stroke="#d8e0ea" stroke-width=".8" fill="none" stroke-linecap="round"/><g fill="none" stroke="#14161a" stroke-width="2.4"><ellipse cx="26" cy="23.5" rx="1.8" ry="1.2"/><ellipse cx="29" cy="25.6" rx="1.8" ry="1.2"/></g><g fill="none" stroke="#b8c4d0" stroke-width="1"><ellipse cx="26" cy="23.5" rx="1.8" ry="1.2"/><ellipse cx="29" cy="25.6" rx="1.8" ry="1.2"/></g>`,
+  groundtrap:`<ellipse cx="16" cy="19" rx="15" ry="7.6" fill="#3a0a0a" stroke="#1a0404" stroke-width="1.3"/><ellipse cx="16" cy="19" rx="13.4" ry="6.2" fill="none" stroke="#ff4a3a" stroke-width="1" stroke-dasharray="2.4 1.6"/><ellipse cx="16" cy="19" rx="6.5" ry="3" fill="#e0301a" opacity=".55"/><rect x="12.4" y="14.9" width="7.2" height="1.8" rx=".6" fill="#2a3038" stroke="#0a0c10" stroke-width=".7"/><path d="M13 15.1 Q13 11.5 16 11.5 Q19 11.5 19 15.1Z" fill="#b8c4d0" stroke="#14161a" stroke-width="1"/><path d="M14.4 14.1 Q14.6 12.5 16 12.4" stroke="#fff" stroke-width=".7" fill="none" opacity=".8"/><circle cx="16" cy="11.2" r=".8" fill="#ff4a3a"/><rect x="4.4" y="18.9" width="7.2" height="1.8" rx=".6" fill="#2a3038" stroke="#0a0c10" stroke-width=".7"/><path d="M5 19.1 Q5 15.5 8 15.5 Q11 15.5 11 19.1Z" fill="#b8c4d0" stroke="#14161a" stroke-width="1"/><path d="M6.4 18.1 Q6.6 16.5 8 16.4" stroke="#fff" stroke-width=".7" fill="none" opacity=".8"/><circle cx="8" cy="15.2" r=".8" fill="#ff4a3a"/><rect x="20.4" y="18.9" width="7.2" height="1.8" rx=".6" fill="#2a3038" stroke="#0a0c10" stroke-width=".7"/><path d="M21 19.1 Q21 15.5 24 15.5 Q27 15.5 27 19.1Z" fill="#b8c4d0" stroke="#14161a" stroke-width="1"/><path d="M22.4 18.1 Q22.6 16.5 24 16.4" stroke="#fff" stroke-width=".7" fill="none" opacity=".8"/><circle cx="24" cy="15.2" r=".8" fill="#ff4a3a"/><rect x="12.4" y="23.4" width="7.2" height="1.8" rx=".6" fill="#2a3038" stroke="#0a0c10" stroke-width=".7"/><path d="M13 23.6 Q13 20 16 20 Q19 20 19 23.6Z" fill="#b8c4d0" stroke="#14161a" stroke-width="1"/><path d="M14.4 22.6 Q14.6 21 16 20.9" stroke="#fff" stroke-width=".7" fill="none" opacity=".8"/><circle cx="16" cy="19.7" r=".8" fill="#ff4a3a"/>`,
 };
 const trapSvg = k => `<svg viewBox="0 0 32 28" width="100%" height="100%">${T[k] || ''}</svg>`;
 Object.keys(T).forEach(k => { if(C3_TRAPS[k]) C3_TRAPS[k].art = trapSvg(k); });
@@ -28997,7 +29143,7 @@ function c3TrapRender(e, placed, fade){
     el.innerHTML = C3_TRAP_SVG(t.k); el.dataset.tip = `${C3_TRAPS[t.k].name} (Trap): ${C3_TRAPS[t.k].tip(t)}`;
     box.appendChild(el);
   }
-  const top = sp.offsetTop + sp.offsetHeight - 32; box.style.top = top + 'px';
+  const top = sp.offsetTop + sp.offsetHeight - (box.offsetHeight || 44) + 4; box.style.top = top + 'px';   // 07.12.: unten buendig an den Fuessen, nicht ueber dem Namen
   box.classList.toggle('many', L.length > 2);
 }
 function c3TrapFireFx(e, k){
@@ -29189,7 +29335,7 @@ c3Add({
   ko_down:      {name:'Down With All of You', rarity:'epic', cost:3, type:'buff', buff:{key:'koDown', n:1}, buffText:'Next Counter Punch hits ALL.', ax:{c3:'kodown', c3n:2}, up:{fury:2, ax:{c3n:2}}, upText:'+2 Fury, +2 Might on trigger',
     c3txt:(s, x, b) => [cnd(cndOn('koSplash'), `Splash Attack already: hits ALL for the fight, +${x.c3n > b('c3n') ? `<b class="up">${x.c3n}</b>` : x.c3n} Might.`)]},
   ko_lastresort:{name:'Last Resort', rarity:'legendary', cost:5, type:'skill', selfOnly:true, ax:{c3:'kolast', c3n:8}, up:{delayed:true, ax:{c3n:-8}}, upText:'Delayed, no permanent Max HP loss',
-    c3txt:(s, x) => ['Gain Fury up to 10. Counter Punch hits ALL now.', '+2 damage per Might gained, Guard or HP lost.', `Take damage equal to 25% of your Max HP${x.c3n > 0 ? `, lose ${x.c3n} Max HP permanently` : ''}.`]},
+    c3txt:(s, x) => ['Gain Fury up to 10. Counter Punch hits ALL now.', '+2 damage per Might gained, Guard or HP lost.', `Take damage equal to 25% of your Max HP (can't kill you)${x.c3n > 0 ? `, lose ${x.c3n} Max HP permanently` : ''}.`]},
   ko_knockyou:  {name:'I Knock You Out', rarity:'legendary', cost:3, type:'skill', selfOnly:true, ax:{c3:'kodouble'}, up:{delayed:true}, upText:'Delayed',
     c3txt:() => ['Double your Might.']},
   ko_round1:    {name:'Round One K.O.', rarity:'legendary', cost:5, type:'skill', exhaust:true, ax:{needT:1, c3:'koround'}, up:{initiate:true}, upText:'Initiate',
@@ -29206,7 +29352,7 @@ delete CARDS.knockout.draw;
   sp.starter = ['ironjaw', 'grit', 'provoke', 'provoke', 'mouthguard', 'mouthguard', 'ko_gloves', 'ko_standing', 'ko_again', 'handwraps', 'knockout'];
   sp.desc = 'No Attack cards: he soaks up hits, builds Fury, Might and Guard – and at 10 Fury his Counter Punch hits the enemy with the most HP. Fragile at first, he grows with every punch.';
   sp.passiveName = 'Counter Punch';
-  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (upgraded: +5% of the target\'s Max HP), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury: an extra punch for 60% damage, at 20 Fury: 120%.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch hit and every kill gives +1 Max HP permanently.'; }
+  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (upgraded: +5% of the target\'s Max HP), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury: an extra punch for 60% damage, at 20 Fury: 120%.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch gives +1 Max HP permanently (max +3 per fight).'; }
 /* ---------- Kartenbilder (alte Knockout-Bilder wiederverwendet, 2 neu) ---------- */
 { const A = (to, from) => { if(CARD_ART[from]) { CARD_ART[to] = CARD_ART[from]; SVG['card_' + to] = `<svg width="54" height="54" viewBox="0 0 54 54">${CARD_ART[from]}</svg>`; if(CARDS[to]) CARDS[to].art = () => SVG['card_' + to]; } };
   A('ko_gloves', 'heavyhands'); A('ko_standing', 'brickwall'); A('ko_mate', 'onetwo'); A('ko_strong', 'montage'); A('ko_focus', 'southpaw'); A('ko_corner', 'ropebounce');
@@ -29305,7 +29451,7 @@ knockoutPunch = async function(h){                                      // Count
     total += dealt; toHp += Math.max(0, Math.min(dealt, hp0));                                                              // Champion's Blood: nur Schaden aufs Leben (ohne Overkill/Block)
     if(s.punchLeech && dealt > 0 && leeched < s.punchLeechCap){ const x = Math.min(s.punchLeech, s.punchLeechCap - leeched); leeched += x; heal(h, x); }   // Vampir-Edelstein
     if(s.punchLs && dealt > 0) heal(h, Math.max(1, Math.round(dealt * s.punchLs / 100)));                                   // Blood-Edelstein (Lifesteal %)
-    if(!h.dead){ h.maxHp += 1; h.hp += 1; nHits++; }                                                                         // jeder Treffer: +1 Max HP dauerhaft
+    if(!h.dead) nHits++;                                                                                                       // 07.12. (Nutzer): Max HP nur noch +1 pro Counter Punch (nicht pro Treffer/Kill)
     if(t.hp <= 0) killEnemy(t);
     else for(const st of ['poison', 'burn', 'weak', 'vuln']){ const v = s.punchFx[st]; if(v) applyStatus(t, st === 'vuln' ? 'vulnerable' : st, v); }
     if(!t.dead && s.punchFx.ice) applyStatus(t, 'ice', s.punchFx.ice);
@@ -29344,7 +29490,8 @@ knockoutPunch = async function(h){                                      // Count
     finally { histEnd(bh); } }
   h._gxCard = gxP; h._gxAtkType = gxT;
   if(toHp > 0 && !h.dead) heal(h, Math.floor(toHp * PUNCH_HEAL));          // Champion's Blood: heilt 10 % des Schadens aufs Leben (fehlte seit dem Umbau 30.11.)
-  if(nHits) floatText(h, `+${nHits} Max HP`, 'heal-f');
+  if(nHits && !h.dead){ if(!h.koHpG || h.koHpG.f !== S.fight) h.koHpG = {f:S.fight, n:0};   // 08.12. (Nutzer): hoechstens +3 Max HP pro Kampf
+    if(h.koHpG.n < KO_HP_CAP){ h.koHpG.n++; h.maxHp += 1; h.hp += 1; if(!PREVIEW) floatText(h, '+1 Max HP', 'heal-f'); } }   // +1 Max HP pro Einsatz
   if(h.status.koDown){ h.status.koDown--; if(h.status.koDown <= 0) delete h.status.koDown; }
   h.koFocus = null; h.koTimes = 0; h.koFeint = false; h.koLast = false; h.koAM = false; h.koOver = false; h.koOverFury = 0;
   (S.enemies || []).forEach(e => { if(e.status.koFocused){ delete e.status.koFocused; updateUnit(e); } });
@@ -29373,11 +29520,11 @@ function koPunchPlan(h, hiRoll){
     if((t.status.dream || 0) >= 7) a = Math.floor(a * 1.25);
     if(t.passive && t.passive.armor) a = Math.max(0, a - t.passive.armor);
     if(t.status.intangible) a = Math.min(a, 1);
-    const R = P.byT.get(t) || {hp:0, hits:[]}; P.byT.set(t, R); R.hits.push(a);
-    if(!h.koFeint){ const ab = Math.min(v.aegis, a); v.aegis -= ab; a -= ab; const b = Math.min(v.block, a); v.block -= b; a -= b; }
+    const R = P.byT.get(t) || {hp:0, blk:0, hits:[]}; P.byT.set(t, R); R.hits.push(a);
+    if(!h.koFeint){ const ab = Math.min(v.aegis, a); v.aegis -= ab; a -= ab; const b = Math.min(v.block, a); v.block -= b; a -= b; R.blk += ab + b; }   // 08.12.: von Block/Aegis geschluckter Teil wird mitgezaehlt (Anzeige: Gesamtschaden)
     if(s.punchLeech && a > 0 && P.leech < s.punchLeechCap) P.leech += Math.min(s.punchLeech, s.punchLeechCap - P.leech);   // Vampir-Edelstein
     if(s.punchLs && a > 0) P.leech += Math.max(1, Math.round(a * s.punchLs / 100));                                    // Blood-Edelstein (Lifesteal %)
-    const d = Math.min(a, v.hp); R.hp += d; P.toHp += d; v.hp -= d; maxHp += v.hp <= 0 ? 2 : 1; };   // +1 Max HP pro Treffer, +1 pro Kill
+    const d = Math.min(a, v.hp); R.hp += d; P.toHp += d; v.hp -= d; };   // 07.12.: Max HP waechst erst nach dem Schlag (+1 pro Counter Punch)
   const nextT = d => { const j = S.enemies.indexOf(d); for(const e of S.enemies.slice(j + 1).concat(S.enemies.slice(0, j).reverse())) if(!e.dead && V.get(e).hp > 0) return e; return null; };
   for(let r = 0; r < reps; r++){
     const first = [];
@@ -29391,12 +29538,13 @@ function koPunchPlan(h, hiRoll){
       a = Math.round(a * mult);
       if(half.has(t)) a = Math.max(1, Math.round(a * .5));
       if(st.weak) a = Math.round(a * WEAK_MULT);
+      if(st.overgrown) a = Math.round(a * (1 + AFX().overgrown / 100));   // 08.12.: Biom-Affix Overgrowth wirkt auch im echten Schlag (dealDamage)
       first.push({t, a}); hit(t, a);
     }
     for(let x = 1; x < times; x++) for(const f of first){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, f.a); }
   }
   P.bonus = koBonusFrac(st.fury);
-  P.mainBy = new Map([...P.byT].map(([t, r]) => [t, r.hp]));
+  P.mainBy = new Map([...P.byT].map(([t, r]) => [t, r.hp + r.blk]));
   if(P.bonus){ bon = true; for(const f of log.slice()){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, koBonusAmt(f.a, P.bonus)); } }
   P.heal = Math.floor(P.toHp * PUNCH_HEAL) + P.leech;
   return P;
@@ -29434,17 +29582,17 @@ furyTipHTML = function(h){                                               // 07.1
   if(lo.bonus) Hh.push(row('Overcharged bonus punch', `${Math.round(lo.bonus * 100)}%`, 'hot'));
   if(h.koFeint) Hh.push(row('Feint', 'ignores Block'));
   for(const [k, n] of [['poison', s.punchFx.poison], ['burn', s.punchFx.burn], ['weak', s.punchFx.weak], ['vulnerable', s.punchFx.vuln], ['ice', s.punchFx.ice]]) if(n) E.push(row(`${STATUS_LABEL[k]} <i>(per hit)</i>`, `${n}`));
-  Hl.push(row('10% of the damage dealt to HP', `${rng(Math.floor(lo.toHp * PUNCH_HEAL), Math.floor(hi.toHp * PUNCH_HEAL))}`));
+  Hl.push(row('10% of the damage that gets through Block', `${rng(Math.floor(lo.toHp * PUNCH_HEAL), Math.floor(hi.toHp * PUNCH_HEAL))}`));
   if(s.punchLeech) Hl.push(row(`Vampire <i>(per hit, max ${s.punchLeechCap})</i>`, `${s.punchLeech}`));
   if(s.punchLs) Hl.push(row('Blood gem <i>(of each hit)</i>', `${s.punchLs}%`));
-  Hl.push(row('Max HP <i>(per hit)</i>', '+1'));
+  Hl.push(row(`Max HP <i>(per Counter Punch, ${Math.max(0, KO_HP_CAP - (h.koHpG && h.koHpG.f === S.fight ? h.koHpG.n : 0))} of ${KO_HP_CAP} left this fight)</i>`, (h.koHpG && h.koHpG.f === S.fight && h.koHpG.n >= KO_HP_CAP) ? '+0' : '+1'));
   const T = [...lo.byT.keys()];
   const next = T.length ? T.map(t => { const a = lo.byT.get(t), b = hi.byT.get(t) || a, mh = lo.mainBy && lo.mainBy.get(t) || 0;
-      const sub = lo.bonus ? `punch ${mh} + bonus ${a.hp - mh}` : a.hits.length > 1 ? `${a.hits.length} hits` : '';
-      return `<div class="ft2t"><span class="ft2n">${rng(a.hp, b.hp)}</span><span class="ft2tn">to ${t.name}${sub ? ` <i>(${sub})</i>` : ''}</span></div>`; }).join('') : '<div class="ft2t"><span class="ft2tn">no target</span></div>';
+      const ta = a.hp + a.blk, tb = b.hp + b.blk, sub = [lo.bonus ? `punch ${mh} + bonus ${ta - mh}` : a.hits.length > 1 ? `${a.hits.length} hits` : '', a.blk ? `${a.blk} absorbed by Block` : ''].filter(Boolean).join(', ');
+      return `<div class="ft2t"><span class="ft2n">${rng(ta, tb)}</span><span class="ft2tn">to ${t.name}${sub ? ` <i>(${sub})</i>` : ''}</span></div>`; }).join('') : '<div class="ft2t"><span class="ft2tn">no target</span></div>';
   const pct = Math.min(1, fury / KO_BONUS_AT2) * 100, tick = n => `<i class="ft2k${fury >= n ? ' on' : ''}" style="left:${n / KO_BONUS_AT2 * 100}%"><em>${n}</em></i>`;
   const ready = fury >= FURY_NEED, nRows = D.length + Hh.length + E.length + Hl.length + T.length;
-  const est = 290 + nRows * 20, z = Math.max(.8, Math.min(1.8, Math.max(1, stageScale()), (innerHeight - 16) / est));   // mit der Bühne mitwachsen (große Auflösungen), nie höher als der Bildschirm
+  const est = 290 + nRows * 20, z = Math.max(.7, Math.min(1.45, Math.max(1, stageScale()) * .8, (innerHeight - 16) / est));   // 07.12.: insgesamt ca. 20 % kleiner (Nutzer)   // mit der Bühne mitwachsen (große Auflösungen), nie höher als der Bildschirm
   return `<div class="ftip2${ready ? ' rdy' : ''}" style="zoom:${z.toFixed(3)}"><div class="ft2top"><div class="ft2art r-${d.rarity}">${d.art()}</div><div class="ft2hd"><div class="ft2nm${c.upgraded ? ' upg' : ''}${isFoil(c) ? ' foil' : ''}">${cardName(c)}</div><div class="ft2fu"><span>Fury</span> <span class="ft2fv">${fury}</span><span class="ft2fm">/${FURY_NEED}</span>${ready ? '<span class="ft2go">Ready</span>' : ''}</div></div></div>`
     + `<div class="ft2bar"><div class="ft2fill" style="width:${pct}%"></div>${tick(FURY_NEED)}${tick(KO_BONUS_AT)}${tick(KO_BONUS_AT2)}</div>`
     + `<div class="ft2d">Every hit taken gives 1 Fury. At ${FURY_NEED} Fury the Counter Punch fires at the start or end of your turn and uses up all Fury. At ${KO_BONUS_AT} Fury a bonus punch adds 60% damage, at ${KO_BONUS_AT2} Fury 120%.</div>`
@@ -29494,6 +29642,7 @@ STATUS.reach.tip = n => `Reach: the next Counter Punch hits ${n} more enem${n > 
 STATUS.training.tip = n => `Training (buff): your Counter Punch deals +${n} damage per hit.`;
 GEM_TYPES.bellgem.fx = () => 'Counter Punch only: +1 hit';
 async function koFireOnce(h){ const hi = histBegin(h, 'Counter Punch', true); try { await koFireOnce0(h); } finally { histEnd(hi); } }
+const KO_HP_CAP = 3;
 async function koFireOnce0(h){                                           // genau ein Counter Punch sofort (Last Resort), ignoriert Verzögerung
   if(h.dead || h.spec !== 'knockout' || (h.status.fury || 0) < FURY_NEED || !alive().length) return;
   h.koOverFury = h.status.fury; h.status.fury = 0;                  // 02.12.: gesamte Fury wird verbraucht updateUnit(h);
@@ -29526,7 +29675,7 @@ checkPunchInner = async function(h){
     try { if(ko){ hurt(t, hp0, 0); if(amount > 0 && /poison|burn|bleed/.test(cls || '')) gainFury(t, 1, 'dot'); } } catch(e){}
     return r; };
   const _as = applyStatus; applyStatus = function(u, k, n){ const r = _as.apply(this, arguments); try { if(u && u.hero && u.spec === 'knockout' && k === 'power' && n > 0) u.koPowGain = (u.koPowGain || 0) + n; } catch(e){} return r; };
-  const _ke2 = killEnemy; killEnemy = function(e){ const a = S.actor; const r = _ke2.apply(this, arguments); try { if(a && a.hero && a.spec === 'knockout' && !a.dead && !PREVIEW){ a.maxHp += 1; a.hp += 1; floatText(a, '+1 Max HP', 'heal-f'); updateUnit(a); } } catch(x){} return r; };
+  const _ke2 = killEnemy; killEnemy = function(e){ const a = S.actor; const r = _ke2.apply(this, arguments); return r; };   // 07.12. (Nutzer): kein +1 Max HP mehr pro Kill
   const _ks2 = krTurnStart; krTurnStart = function(h){ const r = _ks2.apply(this, arguments);
     try { if(h && h.spec === 'knockout'){ if(h.status.koInvul){ h.status.koInvul--; if(!h.status.koInvul) delete h.status.koInvul; } h.koPrepTurn = false; if(h.koPrep){ h.koPrep = false; if(h.koPrepE){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + h.koPrepE); h.koPrepE = 0; } } updateUnit(h); } } catch(e){}
     return r; }; }
@@ -29557,7 +29706,7 @@ Object.assign(C3H, {
   koover:{post:async (h) => { h.koOver = true; h.koDelayR = S.round; updateUnit(h); }},
   kofff:{post:async (h, c) => { h.koFFF = {r:S.round, cid:c.id}; updateUnit(h); }},
   kolast:{post:async (h, c, s) => { h.koLast = true; const f = h.status.fury || 0; if(f < FURY_NEED) gainFury(h, FURY_NEED - f, 'card');
-    const loss = Math.round(h.maxHp * .25); if(loss > 0){ const pa = S.actor; S.actor = null; loseHP(h, loss, 'dmg'); S.actor = pa; }
+    const loss = Math.min(Math.round(h.maxHp * .25), Math.max(0, (h.hp || 0) - 1)); if(loss > 0){   /* 07.12.: kann dich nicht toeten (hoechstens bis 1 HP) */ const pa = S.actor; S.actor = null; loseHP(h, loss, 'dmg'); S.actor = pa; }
     if(s.ax.c3n > 0){ h.maxHp = Math.max(1, h.maxHp - s.ax.c3n); h.hp = Math.min(h.hp, h.maxHp); }
     updateUnit(h); checkHeroDeaths();
     if(!h.dead && alive().length){ h.koDelayR = null; const hp0 = new Map(S.enemies.map(e => [e.id, e.hp])); await koFireOnce(h);   // sofort, auch wenn Overcharge den Schlag verzögert
@@ -30799,18 +30948,21 @@ const koWillPunch = k => k && !k.dead && k.spec === 'knockout' && (k.status.fury
     return _dps.apply(this, arguments); }; }
 const C3_FIST = '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M5 11 Q5 7 8 7 L8 6 Q8 4 10 4 Q12 4 12 6 Q12 4 14 4 Q16 4 16 6 Q16 5 18 5 Q20 5 20 8 L20 14 Q20 20 14 20 L10 20 Q5 20 5 15Z" fill="#ff6a3a" stroke="#3a0a04" stroke-width="1.6"/><path d="M8 7 V10 M12 6 V10 M16 6 V10" stroke="#3a0a04" stroke-width="1.2"/><path d="M5 12 Q8 11 10 13" stroke="#3a0a04" stroke-width="1.2" fill="none"/></svg>';
 /* Ruhezustand: steht der Counter Punch an (Fury ≥ 10), zeigt das Ziel dauerhaft seinen finalen Schaden */
-async function c3SimPunch(){
+async function c3SimPunch(force, seed){   // force = Held-ID: nur dieser Schlag, bei Fury < 10 mit 10 Fury gerechnet (Hover-Vorschau)
   if(qRunning || PREVIEW) return null;
   const real = {...S}, savedSeed = _seed, savedUid = uid, sfx = AUDIO.sfx, out = {};
   const snap = pvClone(real, new Map());
   PREVIEW = true; AUDIO.sfx = () => {};
   try {
+    if(seed != null) _seed = seed;   // 07.12.: Zufall (Lightning, Schadensspanne) je Durchlauf variieren
     for(const k of Object.keys(S)) delete S[k];
     Object.assign(S, snap);
-    const before = new Map(S.enemies.map(e => [e.id, e.hp]));
+    const before = new Map(S.enemies.map(e => [e.id, [e.hp, (e.block || 0) + (e.status.aegis || 0)]]));
     S._koEnd = true;
-    for(const k of living().filter(koWillPunch)) await checkPunchInner(k);
-    for(const e of S.enemies){ const b = before.get(e.id); if(b != null && e.hp < b) out[e.id] = {hp:b - Math.max(0, e.hp), dead:!!e.dead || e.hp <= 0}; }
+    if(force){ const k = living().find(x => x.id === force); if(k && k.spec === 'knockout'){ k.status.fury = Math.max(k.status.fury || 0, FURY_NEED); k.koDelayR = null; await checkPunchInner(k); } }
+    else for(const k of living().filter(koWillPunch)) await checkPunchInner(k);
+    for(const e of S.enemies){ const b = before.get(e.id); if(!b) continue; const blk = Math.max(0, b[1] - ((e.block || 0) + (e.status.aegis || 0)));
+      if(e.hp < b[0] || blk) out[e.id] = {hp:b[0] - Math.max(0, e.hp), blk, dead:!!e.dead || e.hp <= 0}; }
   } catch(err){ console.warn('punch preview', err); }
   finally {
     for(const k of Object.keys(S)) delete S[k];
@@ -30819,6 +30971,21 @@ async function c3SimPunch(){
   }
   return out;
 }
+/* 07.12. (Nutzer): Der Schlag hat Zufall (Lightning, Kartenspanne). Die Vorschau rechnet ihn mehrfach mit verschiedenem Zufall durch:
+   Zahl = Spanne (min–max); Totenkopf nur, wenn er sicher toetet; Totenkopf mit "?", wenn er nur manchmal toetet. */
+async function c3SimPunchRange(force){
+  const N = 12, base = _seed, R = {}; let any = false;
+  for(let i = 0; i < N; i++){
+    const r = await c3SimPunch(force, i === 0 ? null : ((base + i * 7919) >>> 0) || (i + 1)); if(!r) return null;
+    for(const id in r){ const x = r[id], t = x.hp + x.blk, o = R[id] || (R[id] = {lo:1e9, hi:-1, hlo:1e9, hhi:-1, blk:0, kills:0, n:0});
+      o.lo = Math.min(o.lo, t); o.hi = Math.max(o.hi, t); o.hlo = Math.min(o.hlo, x.hp); o.hhi = Math.max(o.hhi, x.hp); o.blk = Math.max(o.blk, x.blk); o.n++; if(x.dead) o.kills++; any = true; }
+  }
+  for(const id in R){ const o = R[id]; if(o.n < N){ o.lo = 0; o.hlo = 0; } o.dead = o.kills === N ? 'sure' : o.kills ? 'maybe' : ''; }
+  return R;
+}
+const c3Rng = (a, b) => a === b ? `${a}` : `${a}–${b}`;
+const c3Skull = d => d === 'sure' ? `<i class="dpk">${INC_ICON.skull}</i>` : d === 'maybe' ? `<i class="dpk dpkq">${INC_ICON.skull}<em>?</em></i>` : '';
+{ const st = document.createElement('style'); st.textContent = '.dpk.dpkq{position:relative;opacity:.9}.dpk.dpkq em{position:absolute;right:-9px;top:-7px;font:900 13px/1 Inter,sans-serif;font-style:normal;color:#ffd24a;text-shadow:0 0 2px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000}'; document.head.appendChild(st); }
 function c3PunchIdleClear(){ document.querySelectorAll('.c3punchpv').forEach(x => x.remove()); }
 let c3PunchTok = 0, c3PunchTimer = null, c3PunchKey = '';
 function c3PunchIdle(){
@@ -30829,18 +30996,43 @@ function c3PunchIdle(){
       if(!ok){ c3PunchIdleClear(); c3PunchKey = ''; return; }
       const key = JSON.stringify([S.round, living().map(k => [k.id, k.status.fury, k.status.power, k.status.strength, k.status.combo, k.status.reach, k.koTimes, k.maxHp, k.status.weak]), alive().map(e => [e.id, e.hp, e.block, e.status.mark, e.status.vulnerable])]);
       if(key === c3PunchKey && document.querySelector('.c3punchpv')) return;
-      const tok = ++c3PunchTok; const r = await c3SimPunch(); if(tok !== c3PunchTok || !r) return;
+      const tok = ++c3PunchTok; const r = await c3SimPunchRange(); if(tok !== c3PunchTok || !r) return;
       c3PunchIdleClear(); c3PunchKey = key;
       for(const e of alive()){ const x = r[e.id]; if(!x || !e.el) continue;
-        const el = document.createElement('div'); el.className = 'incoming c3punchpv hit' + (x.dead ? ' lethal' : '');
-        el.innerHTML = `<span class="c3fist">${C3_FIST}</span><b>${x.hp}</b>${x.dead ? `<i class="dpk">${INC_ICON.skull}</i>` : ''}`;
-        el.dataset.tip = `Counter Punch (fires at the end of your turn): ${x.hp} damage with all current buffs${x.dead ? ' – lethal' : ''}`;
+        const el = document.createElement('div'); el.className = 'incoming c3punchpv hit' + (x.dead === 'sure' ? ' lethal' : '');
+        el.innerHTML = `<span class="c3fist">${C3_FIST}</span><b>${c3Rng(x.hlo, x.hhi)}</b>${c3Skull(x.dead)}`;
+        el.dataset.tip = `Counter Punch (fires at the end of your turn): ${c3Rng(x.hlo, x.hhi)} damage with all current buffs${x.dead === 'sure' ? ' – lethal' : x.dead === 'maybe' ? ' – may be lethal, depends on the roll' : ''}`;
         e.el.appendChild(el); }
     } catch(err){ console.warn(err); }
   }, 180);
 }
 { const _ru = refreshUI; refreshUI = function(){ const r = _ru.apply(this, arguments); if(!PREVIEW){ try { c3PunchIdle(); } catch(e){} } return r; }; }
 { const _dc = dmgPreviewClear; dmgPreviewClear = function(){ const r = _dc.apply(this, arguments); if(!PREVIEW) setTimeout(() => { try { c3PunchIdle(); } catch(e){} }, 0); return r; }; }
+
+/* 08.12.: Hover ueber den Fury-Status (Counter-Punch-Tooltip) zeigt die Schadensvorschau ueber den getroffenen Gegnern.
+   Rechnet den echten Schlag in PREVIEW durch (c3SimPunch mit force): unter 10 Fury mit 10 Fury, ab 10 mit der echten Fury. Nur Anzeige. */
+let kofHero = null, kofTok = 0;
+function kofPvClear(){ kofHero = null; kofTok++; document.body.classList.remove('kofpvon'); document.querySelectorAll('.kofpv').forEach(x => x.remove()); }
+async function kofPvShow(hid){
+  if(PREVIEW || qRunning || !inCombat() || S.phase !== 'hero') return;
+  const h = living().find(x => x.id === hid); if(!h || h.spec !== 'knockout' || !alive().length) return;
+  kofHero = hid; const tok = ++kofTok;
+  const r = await c3SimPunchRange(hid); if(tok !== kofTok || kofHero !== hid || !r) return;
+  document.querySelectorAll('.kofpv').forEach(x => x.remove()); document.body.classList.add('kofpvon');
+  for(const e of alive()){ const x = r[e.id]; if(!x || !e.el) continue; const tot = c3Rng(x.lo, x.hi);
+    const el = document.createElement('div'); el.className = 'incoming dmgprev kofpv hit' + (x.dead === 'sure' ? ' lethal' : '');
+    el.innerHTML = `<span class="c3fist">${C3_FIST}</span><b>${tot}</b>${c3Skull(x.dead)}`;
+    el.dataset.tip = `Counter Punch: ${tot} damage${x.blk ? `, up to ${x.blk} absorbed by Block` : ''}${(h.status.fury || 0) < FURY_NEED ? ` (calculated with ${FURY_NEED} Fury)` : ''}${x.dead === 'sure' ? ' – lethal' : x.dead === 'maybe' ? ' – may be lethal, depends on the roll' : ''}`;
+    e.el.appendChild(el); }
+}
+document.addEventListener('mouseover', ev => {
+  const f = ev.target.closest && ev.target.closest('.s-fury'), u = f && f.closest('.unit.hero, .unit');
+  if(f && u){ const h = heroList().find(x => x.el === u); if(h && h.spec === 'knockout' && kofHero !== h.id) kofPvShow(h.id); }
+  else if(kofHero && !(ev.target.closest && ev.target.closest('#tip'))) kofPvClear();
+});
+document.addEventListener('mouseleave', () => kofPvClear());
+{ const _ru2 = refreshUI; refreshUI = function(){ const r = _ru2.apply(this, arguments); if(!PREVIEW && kofHero){ const id = kofHero; if(!document.querySelector('.s-fury:hover')) kofPvClear(); else { kofHero = null; kofPvShow(id); } } return r; }; }
+{ const st = document.createElement('style'); st.textContent = 'body.kofpvon .c3punchpv{display:none}'; document.head.appendChild(st); }
 
 /* === 01.12.: Keine zwei Karten mit gleichem Namen – die neuere/andere wird umbenannt === */
 Object.entries({c3_feint:'False Opening', gquickjab:'Trident Jab', gshieldbash:'Shield Slam', ko_focus:'Stare Down', sgtempo:'Upbeat',
@@ -32863,7 +33055,9 @@ let fgBase = null;
 { const _fes = fitEnemySide; fgBase = _fes; fitEnemySide = function(){ const r = _fes.apply(this, arguments); try { fieldGapFit(); } catch(e){} return r; }; }
 { let q = 0; const sched = () => { if(q) return; q = requestAnimationFrame(() => { q = 0; try { fitEnemySide(); } catch(e){} }); };
   setTimeout(() => { const en = document.getElementById('enemySide');
-    if(en) new MutationObserver(() => { try { fieldGapFit(true); } catch(e){} }).observe(en, {attributes:true, attributeFilter:['style']});   // das Original-fitEnemySide (vom ersten Beobachter gehalten) setzt die Skalierung zurück: sofort (Mikrotask, vor dem Zeichnen) wieder einhalten
+    if(en){ let n = 0, rs = 0; new MutationObserver(() => {   /* 08.12.: Endlosschleife verhindert (Spiel hing beim Laden): fieldGapFit schreibt selbst style -> Beobachter -> fieldGapFit ... schaukelte sich in Mikrotasks auf. Hoechstens 4 Durchlaeufe, dann erst im naechsten Task wieder. */
+      if(++n > 4){ if(!rs) rs = setTimeout(() => { rs = 0; n = 0; }, 0); return; } if(!rs) rs = setTimeout(() => { rs = 0; n = 0; }, 0);
+      try { fieldGapFit(true); } catch(e){} }).observe(en, {attributes:true, attributeFilter:['style']}); }   // das Original-fitEnemySide (vom ersten Beobachter gehalten) setzt die Skalierung zurück: sofort (Mikrotask, vor dem Zeichnen) wieder einhalten
     for(const id of ['playerSide', 'enemySide']){ const s = document.getElementById(id); if(s) { new MutationObserver(ms => { sched(); if(ms.some(m => m.type === 'childList' && m.target === s && m.addedNodes.length)) c3FitLoop(700); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});   // neue Einheit (Beschwörung): Einblend-Animation läuft 0,45 s, bis dahin jeden Frame nachziehen
       s.addEventListener('animationend', sched, true); } } }, 0); }
 
@@ -35605,6 +35799,7 @@ const rootHeal = (lost) => { const q = S.enemies.find(o => o.elk === 'bloodbloom
 const lordOf = a => !a || a.hero ? null : a.elk === 'vampirelord' ? a : (a.minion && a.summoner ? S.enemies.find(o => o.id === a.summoner && o.elk === 'vampirelord' && !o.dead) : null);
 const chalAdd = (l, v) => { const e = EV(l); e.chal = Math.min(Math.round(l.maxHp * (hardOn() ? .45 : .35)), (e.chal || 0) + v); sync(l); };
 const gripProgress = (t, lost) => { const g = t.elk === 'bramblegolem' && EV(t).grip; if(!g || lost <= 0) return; g.left -= lost; if(g.left <= 0) gripRelease(t, true); else { sync(t); if(!PREVIEW) updateUnit(t); } };
+window.gripIncFor = (e, h) => { const g = e && e.elk === 'bramblegolem' && !e.dead && EV(e).grip; return g && h && g.h === h.id && !h.dead ? gripDmg(e) : 0; };   // 08.12.: fuer die Schadensvorschau (gripinc.js)
 const gripRelease = (t, vuln) => { const g = EV(t).grip; if(!g) return; const h = S.heroes[g.h]; if(h) delete h.status.gripped; EV(t).grip = null; delete t.passive.bGrip; if(vuln && !t.dead) applyStatus(t, 'vulnerable', 1); if(h && !PREVIEW) updateUnit(h); updateUnit(t); };
 const ringStrip = (t, why) => { const e = EV(t); if(!(e.ring > 0)) return; e.ring--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c8883a', '#8a5a20', '#e8c070'], 8, {dist:44, sz:5, shape:'shard', spin:5, grav:30, dur:520}); } catch(x){} updateUnit(t); } };
 const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt = e.cnt || {}; if((e.cnt[key] || 0) >= 1 || h.dead) return; e.cnt[key] = (e.cnt[key] || 0) + 1;
@@ -36915,7 +37110,10 @@ function eaApply(u){
   if(hired && EBA.evPurse) try { str = EBA.evPurse(str, p ? p[0] : (u.elk || ''), !!pa.desperate); } catch(x){}
   const t = document.createElement('div'); t.innerHTML = str; const nu = t.firstElementChild; if(!nu) return;
   nu.dataset.eaSig = sig;
+  let burn = null;   // Malgrath -> Phase 3: Schriftrolle des alten Bildes verbrennt im neuen (nur Optik, mgscroll.js)
+  try { if(p && p[0] === 'malgrath' && p[1].phase === 3 && cur && /^malgrath/.test(cur.dataset.eaSig || '') && cur.dataset.eaSig.indexOf('"phase":3') < 0){ const sc = cur.querySelector('.mgScroll'); if(sc) burn = [...cur.querySelectorAll('defs')].map(d => d.outerHTML).join('') + sc.outerHTML; } } catch(x){}
   if(cur) cur.replaceWith(nu); else sp.prepend(nu);
+  if(burn && typeof mgScrollBurn === 'function') try { mgScrollBurn(nu, burn); } catch(x){}
   u.el.classList.toggle('ea-burrowart', u.key === 'b_colossalworm');
   if(p[0] === 'royalscarab' && u.name === 'Scarab'){ u.name = 'Royal Scarab'; try { u.el.querySelector('.uname').childNodes.forEach(c => { if(c.nodeType === 3) c.textContent = u.name; }); } catch(x){} }
   const m = MEM.get(u.el); if(m && (m.spill > performance.now() || m.broke > performance.now())) setTimeout(() => eaApply(u), Math.max(m.spill || 0, m.broke || 0) - performance.now() + 30);
@@ -36969,6 +37167,87 @@ ebaLinksStart();
 window.eaApply = eaApply;
 })();
 
+/* ===== MGSCROLL (07.12.): Malgrath, the Hollow King – die Dekret-Schriftrolle verbrennt beim Uebergang in die letzte Phase =====
+   Phase 3 ("The Crown Cracks") ist die letzte Phase. Das Bild in Phase 3 (EBA_ART.malgrath, st.phase === 3) hat keine Rolle mehr,
+   nur einen leeren Platz <g class="mgScrollSlot">. Der Wechsel des Bildes (eaApply, enemyart.js) uebergibt die Rolle des alten
+   Bildes hierher; sie brennt ca. 1,8 s in lila Geisterfeuer ab, zerfaellt in Funken/Asche und wird entfernt.
+   Sichtbarkeit haengt nur an e.phase (Speichern/Laden, Koop gleich), die Animation ist reine Optik (Math.random nur fuer Funken). */
+let MG_N = 0;
+function mgScrollBurn(svg, html){
+  if(!svg || !html || (typeof gxOff === 'function' && gxOff())) return;
+  const slot = svg.querySelector('.mgScrollSlot'); if(!slot) return;
+  const NS = 'http://www.w3.org/2000/svg', id = 'mgsb' + (++MG_N), OL = '#1a0826', T = 2000;
+  const g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'mgBurn');
+  const FL = (x, s, k) => `<g transform="translate(${x} 0) scale(${s})"><g class="mgFl" style="transform-box:fill-box;transform-origin:50% 100%">`
+    + `<path d="M0 0 Q-8 -4 -6 -14 Q-4 -22 0 -32 Q3 -24 6 -18 Q9 -8 0 0Z" fill="url(#${id}f)" stroke="${OL}" stroke-width="1.4" stroke-linejoin="round"/>`
+    + `<path d="M0 -2 Q-4 -5 -3 -11 Q-1 -16 0 -21 Q2 -15 3 -11 Q4 -5 0 -2Z" fill="#e6c4ff"/>`
+    + `<path d="M0 -3 Q-1.6 -6 0 -11 Q1.6 -6 0 -3Z" fill="#fbf4ff"/>`
+    + (k ? `<path d="M-3 -16 Q-4 -24 -1 -27" stroke="#fbf4ff" stroke-width="1" fill="none" opacity=".55" stroke-linecap="round"/>` : '') + `</g></g>`;
+  const flames = [[171, .95, 0], [177, 1.3, 1], [183, 1.05, 0], [189, 1.45, 1], [195, 1.1, 0], [200, 1.25, 1], [205, .9, 0]].map(a => FL(...a)).join('');
+  g.innerHTML = `<defs><linearGradient id="${id}f" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#5a1ec8"/><stop offset=".55" stop-color="#9a4cff"/><stop offset="1" stop-color="#c890ff"/></linearGradient>`
+    + `<radialGradient id="${id}g"><stop offset="0" stop-color="#c47cff" stop-opacity=".75"/><stop offset=".5" stop-color="#8a3cff" stop-opacity=".3"/><stop offset="1" stop-color="#8a3cff" stop-opacity="0"/></radialGradient>`
+    + `<clipPath id="${id}c"><rect class="mgChar" x="150" y="236" width="80" height="120"/></clipPath></defs>`
+    + `<ellipse class="mgGlow" cx="188" cy="190" rx="34" ry="52" fill="url(#${id}g)" opacity="0"/>`
+    + `<g class="mgPaper">${html}`
+    + `<g clip-path="url(#${id}c)"><path d="M170 150 Q186 146 200 152 L204 224 Q190 218 176 222Z" fill="#241030" stroke="${OL}" stroke-width="2" opacity=".93"/>`
+    + `<ellipse cx="185" cy="150" rx="16" ry="4" fill="#2e1640" stroke="${OL}" stroke-width="1.8"/><ellipse cx="190" cy="224" rx="15" ry="4" fill="#2e1640" stroke="${OL}" stroke-width="1.8"/>`
+    + `<path d="M174 196 L182 192 L180 200 L190 196 M186 172 L194 176 L198 170" stroke="#8a3cff" stroke-width="1.2" fill="none" opacity=".8"/></g></g>`
+    + `<g class="mgFront"><path d="M168 0 Q178 -3 188 0 Q198 3 206 0" stroke="#f0d8ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+    + `<path d="M168 0 Q178 -3 188 0 Q198 3 206 0" stroke="#a45cff" stroke-width="5.5" fill="none" opacity=".45" stroke-linecap="round"/>${flames}</g>`
+    + `<g class="mgAsh"></g>`;
+  slot.appendChild(g);
+  g.querySelector('.mgFront').setAttribute('opacity', 0);
+  setTimeout(() => { if(g.isConnected) mgBurnRun(g, T, OL, NS); }, 280);   // erst nach dem Abdunkeln des Phasenwechsels zuenden (Rolle bleibt bis dahin heil)
+}
+function mgBurnRun(g, T, OL, NS){
+  const Q = s => g.querySelector(s), ease = 'cubic-bezier(.45,.05,.35,1)';
+  const Y0 = 236, Y1 = 142;                                                   // Brandkante: von unten (Siegel) nach oben
+  const ch = Q('.mgChar'), fr = Q('.mgFront'), t0 = performance.now();   // Brandkante per rAF (clipPath-Kinder lassen sich in Chrome nicht per WAAPI bewegen)
+  const step = () => { if(!g.isConnected) return; const k = (performance.now() - t0) / T, u = Math.max(0, Math.min(1, (k - .06) / .62)), e = u * (1.25 - .25 * u);   // gleichmaessig, oben leicht langsamer
+    const y = Y0 - (Y0 - Y1) * e; ch.setAttribute('y', y - 2); fr.setAttribute('transform', `translate(0 ${(y - (k > .68 ? (k - .68) * 40 : 0)).toFixed(1)})`);
+    fr.setAttribute('opacity', k < .06 ? k / .06 : k > .7 ? Math.max(0, 1 - (k - .7) / .18) : 1); if(k < 1) requestAnimationFrame(step); };
+  ch.setAttribute('y', Y0); fr.setAttribute('transform', `translate(0 ${Y0})`); fr.setAttribute('opacity', 0); requestAnimationFrame(step);
+  Q('.mgGlow').animate([{opacity:0}, {opacity:1, offset:.15}, {opacity:.9, offset:.65}, {opacity:0}], {duration:T, fill:'forwards'});
+  Q('.mgPaper').style.cssText = 'transform-box:fill-box;transform-origin:50% 0%';
+  Q('.mgPaper').animate([{opacity:1, transform:'scale(1)', filter:'none'}, {opacity:1, transform:'scale(1)', filter:'brightness(1.15)', offset:.55}, {opacity:.9, transform:'scale(.97,.9)', filter:'brightness(.8)', offset:.72}, {opacity:0, transform:'translateY(-6px) scale(.9,.7)', filter:'brightness(.6)'}], {duration:T, easing:'ease-in', fill:'forwards'});
+  g.querySelectorAll('.mgFl').forEach((f, i) => {                            // Flammen zuengeln
+    f.animate([{transform:'scale(.55,.4)'}, {transform:'scale(1,1.15)', offset:.3}, {transform:'scale(.8,.85)', offset:.55}, {transform:'scale(1.05,1.3)', offset:.8}, {transform:'scale(.6,.55)'}], {duration:300 + (i % 3) * 70, delay:i * 37, iterations:Infinity, easing:'ease-in-out'});
+    f.animate([{opacity:0}, {opacity:1, offset:.2}], {duration:220, delay:i * 37, fill:'backwards'}); });
+  const ash = Q('.mgAsh'), part = (delay, fromY) => {                       // Funken (lila/weiss) und Asche (dunkel) steigen auf
+    const em = Math.random() < .6, x = 172 + Math.random() * 32, s = em ? 1.6 + Math.random() * 1.4 : 1.8 + Math.random() * 1.8;
+    const el = document.createElementNS(NS, em ? 'circle' : 'rect');
+    if(em){ el.setAttribute('cx', x); el.setAttribute('cy', fromY); el.setAttribute('r', s); el.setAttribute('fill', Math.random() < .35 ? '#fbf0ff' : '#c48cff'); }
+    else { el.setAttribute('x', x); el.setAttribute('y', fromY); el.setAttribute('width', s * 1.6); el.setAttribute('height', s); el.setAttribute('fill', '#3a2a44'); el.setAttribute('stroke', OL); el.setAttribute('stroke-width', '.6'); }
+    ash.appendChild(el);
+    const dx = (Math.random() - .5) * 26, dy = -(30 + Math.random() * 46), r = (Math.random() - .5) * 220;
+    el.style.cssText = 'transform-box:fill-box;transform-origin:50% 50%';
+    el.animate([{transform:'translate(0,0) rotate(0deg)', opacity:0}, {opacity:1, offset:.15}, {transform:`translate(${dx}px,${dy}px) rotate(${r}deg)`, opacity:0}], {duration:700 + Math.random() * 500, delay, easing:'cubic-bezier(.2,.6,.4,1)', fill:'both'});
+  };
+  for(let i = 0; i < 22; i++){ const k = i / 22; part(120 + k * 1050, Y0 - 4 - (Y0 - Y1) * Math.min(1, k * 1.08)); }   // waehrend des Brennens an der Kante
+  for(let i = 0; i < 14; i++) part(1180 + Math.random() * 380, 150 + Math.random() * 74);                                   // Zerfall der ganzen Rolle
+  mgScrollSnd();
+  setTimeout(() => g.remove(), T + 1300);
+}
+/* Klang: weiches Fauchen beim Entzuenden, Knistern, tiefes Flammenrauschen, dumpfer Zerfall. Keine hohen Toene (Tiefpass), Pegel wie cover_fx. */
+function mgScrollSnd(){
+  try { if(typeof FASTFWD !== 'undefined' && FASTFWD) return; const A = AUDIO.state, c = A && A.ctx, gr = A && A.g; if(!c || !gr || !gr.sfx || c.state === 'closed') return;
+    const t = c.currentTime + .01, out = c.createGain(); out.gain.value = .85; out.connect(gr.sfx);
+    if(!mgScrollSnd.b || mgScrollSnd.c !== c){ const b = c.createBuffer(1, c.sampleRate * 2, c.sampleRate), d = b.getChannelData(0); for(let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1; mgScrollSnd.b = b; mgScrollSnd.c = c; }
+    const noise = (t0, len) => { const s = c.createBufferSource(); s.buffer = mgScrollSnd.b; s.loop = true; s.start(t0, Math.random()); s.stop(t0 + len); return s; };
+    const filt = (type, f, q) => { const x = c.createBiquadFilter(); x.type = type; x.frequency.value = f; x.Q.value = q || .7; return x; };
+    const env = (t0, a, peak, hold, dec) => { const g = c.createGain(); g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(peak, t0 + a); g.gain.setValueAtTime(peak, t0 + a + hold); g.gain.exponentialRampToValueAtTime(.0001, t0 + a + hold + dec); return g; };
+    { const n = noise(t, 1.1), x = filt('bandpass', 320, .9), l = filt('lowpass', 1400), g = env(t, .16, .16, .05, .8);   // Entzuenden: Fauchen
+      x.frequency.setValueAtTime(320, t); x.frequency.exponentialRampToValueAtTime(950, t + .32); x.frequency.exponentialRampToValueAtTime(520, t + 1); n.connect(x); x.connect(l); l.connect(g); g.connect(out); }
+    { const n = noise(t + .1, 1.9), l = filt('lowpass', 520, 1.1), g = env(t + .1, .25, .11, .9, .6);                        // Flammenrauschen
+      l.frequency.setValueAtTime(380, t + .1); l.frequency.linearRampToValueAtTime(700, t + .9); l.frequency.linearRampToValueAtTime(320, t + 1.8); n.connect(l); l.connect(g); g.connect(out);
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(88, t + .1); o.frequency.exponentialRampToValueAtTime(62, t + 1.7); const og = env(t + .1, .3, .05, .7, .6); o.connect(og); og.connect(out); o.start(t + .1); o.stop(t + 1.9); }
+    for(let i = 0; i < 18; i++){ const tt = t + .18 + Math.random() * 1.35, n = noise(tt, .03), x = filt('bandpass', 1300 + Math.random() * 900, 1.6), l = filt('lowpass', 2600), g = env(tt, .002, .035 + Math.random() * .05, 0, .02 + Math.random() * .02);   // Knistern
+      n.connect(x); x.connect(l); l.connect(g); g.connect(out); }
+    { const tt = t + 1.25, n = noise(tt, .7), l = filt('lowpass', 1100, .8), g = env(tt, .04, .1, .05, .5);                    // Zerfall: dumpfer Luftstoss
+      l.frequency.setValueAtTime(1100, tt); l.frequency.exponentialRampToValueAtTime(260, tt + .55); n.connect(l); l.connect(g); g.connect(out); }
+  } catch(x){}
+}
+
 /* ===== SVGUNIQ (06.12.): eigene Verlaufs-IDs für jede Figur auf dem Kampffeld =====
    Gegnerbilder (SVG[key], EBA_ART[...]) haben feste IDs. Stehen zwei gleiche Gegner im Feld (z. B. 2 Nightshade in der
    Spirit Hunt) und der erste stirbt/wird ausgeblendet, zeigt url(#id) des zweiten auf die versteckte Kopie -> nur schwarze
@@ -36977,13 +37256,30 @@ window.eaApply = eaApply;
 (() => {
 let N = 0;
 const REF = /url\(#([^)"']+)\)/g;
+/* 07.12.: gilt jetzt fuer JEDES SVG im Spiel (Karten in Hand/Deck/Belohnung/Lagerfeuer/Glossar, Tooltips, Figuren ...).
+   Ursache des Fehlers: Kartenbilder mit Verlaeufen haben feste IDs (z. B. a3fb1). Steht dieselbe Karte mehrfach im DOM und
+   die ERSTE Kopie ist versteckt (display:none, z. B. Lagerfeuer-/Deck-Ansicht im Hintergrund), zeigt url(#a3fb1) aller
+   anderen Kopien auf die versteckte -> Verlauf faellt weg, Bild wird dunkel. Umbenannt werden nur IDs, die im selben SVG
+   auch benutzt werden (url(#…)/href="#…"); IDs, auf die nur von aussen gezeigt wird (gemeinsame defs), bleiben unveraendert. */
+const HREF = /^#(.+)$/;
 function uniq(svg){
-  if(!svg || svg.dataset.uq) return; svg.dataset.uq = '1';
+  if(!svg) return;
+  if(svg.dataset.uq){   // schon umbenannt – aber als Kopie (cloneNode/outerHTML) eingefuegt? Dann ID doppelt -> neu vergeben
+    const f = svg.querySelector('[id]'); if(!f || !svg.isConnected || document.getElementById(f.id) === f) return; }
+  svg.dataset.uq = '1';
   const ids = svg.querySelectorAll('[id]'); if(!ids.length) return;
+  const all = svg.querySelectorAll('*'), used = new Set();
+  for(const el of all){
+    for(const a of el.attributes){ const v = a.value;
+      if(v.indexOf('url(#') >= 0){ let m; REF.lastIndex = 0; while((m = REF.exec(v))) used.add(m[1]); }
+      else if(a.localName === 'href'){ const m = HREF.exec(v); if(m) used.add(m[1]); } }
+    if(el.tagName === 'style'){ let m; REF.lastIndex = 0; while((m = REF.exec(el.textContent))) used.add(m[1]); }
+  }
   const sfx = '_q' + (++N), map = new Map();
-  ids.forEach(el => { const o = el.id; map.set(o, o + sfx); el.id = o + sfx; });
+  ids.forEach(el => { const o = el.id; if(used.has(o)){ map.set(o, o + sfx); el.id = o + sfx; } });
+  if(!map.size) return;
   const fix = v => v.replace(REF, (m, id) => map.has(id) ? `url(#${map.get(id)})` : m);
-  for(const el of svg.querySelectorAll('*')){
+  for(const el of all){
     for(const a of Array.from(el.attributes)){
       const v = a.value;
       if(v.indexOf('url(#') >= 0){ const nv = fix(v); if(nv !== v) el.setAttribute(a.name, nv); }
@@ -36994,9 +37290,9 @@ function uniq(svg){
 }
 const scan = root => {
   if(!root || root.nodeType !== 1) return;
-  if(root.tagName === 'svg' || root.tagName === 'SVG'){ if(root.closest('.unit')) uniq(root); return; }
-  if(!root.querySelector('svg') || !(root.closest('.unit') || root.querySelector('.unit'))) return;
-  root.querySelectorAll('svg').forEach(s => { if(!s.dataset.uq && s.closest('.unit') && !s.parentElement.closest('svg')) uniq(s); });
+  if(root.tagName === 'svg' || root.tagName === 'SVG'){ uniq(root); return; }
+  if(!root.querySelector('svg')) return;
+  root.querySelectorAll('svg').forEach(s => { if(!(s.parentElement && s.parentElement.closest('svg'))) uniq(s); });
 };
 window.svgUniqScan = scan;
 try {
@@ -40206,7 +40502,7 @@ Object.assign(ENEMYFX.CFG, {
   dunestalker:  {m:'sting', p:'f', imp:['stab', '#ff5a3a'], snd:'sting', d:{t:'sand', bits:[['shard', 5, '#7a6a4a'], ['grain', 12, '#d8b070']], part:'edp', v:'shell'}},
   scarab:       {m:'stab', p:'f', imp:['bite', '#5ad8b8'], snd:'skitter', s:.8, d:{t:'sand', bits:[['shard', 4, ['#2a7a6a', '#5ad8b8']], ['grain', 8, '#d8b070']], part:null, v:'shell'}},
   /* ---------- Event-Gegner (Wilderer; Geister-Jagd nutzt die Wald-Rezepte über ihren Schlüssel) ---------- */
-  poachbrute:   {m:'chop', p:'f', imp:['thud', '#a87a46'], snd:'chop', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 3, '#5a8a3a'], ['splinter', 2, '#a87a46']], part:'edp', mv:'drop', v:'crack'}},
+  poachbrute:   {m:'chop', p:'b', imp:['thud', '#a87a46'], snd:'chop', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 3, '#5a8a3a'], ['splinter', 2, '#a87a46']], part:'ewo', mv:'roll', v:'crack'}},
   poacharcher:  {m:'shoot', p:'f', proj:['arrow', '#c83a2a'], imp:['stab', '#e8d8a8'], band:['rain', '#c83a2a', 'arrow'], snd:'twang', d:{t:'wood', css:'bones', bits:[['puff', 3, '#b8a888'], ['leaf', 4, '#3a6a2a']], part:'eww', mv:'drop'}},
   poachknife:   {m:'stab', p:'fb', imp:['stab', '#e8b83a'], snd:'stab', d:{t:'wood', css:'bones', bits:[['puff', 3, '#8a7a6a'], ['leaf', 3, '#4a2a2a']], part:'eww', mv:'fly'}},
   poachhex:     {m:'cast', p:'f', proj:['glob', '#8aff5a'], imp:['puff', '#8aff5a'], cc:'#8aff5a', snd:'squelch', d:{t:'wood', css:'bones', bits:[['puff', 3, '#6a3a6a'], ['spore', 5, '#8aff5a']], part:'eww'}},
@@ -43702,7 +43998,8 @@ html,body,#stage{overflow-x:hidden!important}
     if((cs.overflowY === 'auto' || cs.overflowY === 'scroll') && cs.overflowX !== 'hidden' && cs.overflowX !== 'clip') el.style.setProperty('overflow-x', 'hidden', 'important');
     if(el.scrollLeft) el.scrollLeft = 0;
   }
-  function scan(){ document.querySelectorAll('#stage *').forEach(e => { if(e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) lockX(e); }); }
+  // 07.12. (Perf): SVG-Innenleben kann nie scrollen -> nicht pruefen (Kampf: ~70 % der #stage-Knoten); unsichtbarer Tab: gar nicht
+  function scan(){ if(document.hidden) return; document.querySelectorAll('#stage *:not(svg):not(svg *)').forEach(e => { if(e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) lockX(e); }); }
   function more(){
     const r = document.getElementById('roomScreen'); if(!r) return;
     r.classList.toggle('scrollmore', r.classList.contains('show') && r.scrollHeight - r.scrollTop - r.clientHeight > 12);
@@ -44670,6 +44967,46 @@ rsShow = function(won, instant){ return recapShow(won, instant); };
   window.addEventListener('keydown', ev => { if(ev.key === 'Escape'){ escNow = true; setTimeout(() => { escNow = false; }, 0); } }, true);
   const _om = openMenu;
   openMenu = function(){ if(escNow && !S.runActive) return; return _om.apply(this, arguments); }; }
+
+/* 07.12. (Nutzer): "Resume Turn" zeigt wieder die eigene Hand – bei mehreren eigenen Helden die des zuletzt gewaehlten.
+   Rein lokal (Ansicht), kein Spielzustand -> Koop-sicher. Haengt an dispatch (der End-Turn-Knopf ist fest an die
+   urspruengliche localEndTurn gebunden). Gast: Antwort des Hosts kommt verzoegert, daher "want" in pickLocalHero. */
+{ let lastOwn = null, want = null;
+  const ok = id => { const h = id && S.heroes[id]; return !!(h && mine(id) && !h.dead); };
+  const _sw = switchHero; switchHero = function(id){ const r = _sw.apply(this, arguments); try { if(ok(id)) lastOwn = id; } catch(e){} return r; };
+  const _pl = pickLocalHero; pickLocalHero = function(){
+    const r = _pl.apply(this, arguments);
+    try { if(want){ if(S.phase !== 'hero' || !ok(want)) want = null; else { S.active = want; if(!S.heroes[want].turnDone) want = null; } } } catch(e){}
+    return r; };
+  const _dp = dispatch; dispatch = function(a){
+    let pre = null;
+    try { if(a && a.h && mine(a.h) && S.phase === 'hero'){
+      if(a.t === 'end' && ok(S.active) && !S.heroes[S.active].turnDone) lastOwn = S.active;   // wessen Hand zuletzt offen war
+      if(a.t === 'resume'){ const L = heroList().filter(x => ok(x.id) && !x.forcedEnd); pre = L.find(x => x.id === lastOwn) || L[0] || null; } } } catch(e){}
+    const r = _dp.apply(this, arguments);
+    if(pre){ try { S.peek = null; S.peekPin = null; S.viewOverride = null; want = pre.id; S.active = pre.id; S.selected = null; S.selKind = null; refreshUI(); } catch(e){} }
+    return r; }; }
+
+/* 08.12. (Nutzer): Gripped (Bramble Golem) erscheint in der Schadensvorschau des gehaltenen Helden – der Griff-Schaden
+   trifft ihn zu Beginn des Golem-Zugs (wie dealDamage, also ueber Block/Guard wie ein normaler Treffer). Nur Anzeige. */
+{ const _ix = window.incExtraHits;
+  window.incExtraHits = (e, h) => {
+    const r = typeof _ix === 'function' ? _ix(e, h) : [];
+    try { const v = window.gripIncFor ? window.gripIncFor(e, h) : 0; if(v > 0) return [...r, v]; } catch(x){}
+    return r; }; }
+
+/* 08.12. (Nutzer): Grove-Gem (Druide) um 25 % verstaerkt: Heilung an ALLE Helden = (Stufe − 1) × 1,25, gerundet
+   (Stufe 3: 2 → 3, Stufe 4: 3 → 4, Stufe 5: 4 → 5). Deck-Effekt (Prismatic) ebenfalls ×1,25. */
+const GROVE_MUL = 1.25, groveVal = (t, f = 1) => Math.max(1, Math.round((t - 1) * GROVE_MUL)) * f;
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+    try { if(c && c.gems && s && s.healAll != null) for(const g of c.gems){ if(g.type !== 'naturegem') continue; const f = g.fleeting ? FLEET_MULT : 1; s.healAll += groveVal(g.tier, f) - (g.tier - 1) * f; } } catch(e){}
+    return s; }; }
+try { GEM_TYPES.naturegem.fx = t => `Heal ALL heroes ${groveVal(t)} HP`; } catch(e){}
+try { if(typeof PD !== 'undefined' && PD.naturegem){ const P = PD.naturegem, t0 = P.t, r0 = P.run; P.t = n => t0(Math.max(1, Math.round(n * GROVE_MUL))); P.run = (h, n) => r0(h, Math.max(1, Math.round(n * GROVE_MUL))); } } catch(e){}
+
+/* 08.12. (Nutzer): Guard hoechstens 50 % (GUARD_MAX) – Obergrenze steht jetzt auch im Status-Tooltip. */
+try { STATUS.guard.tip = n => `Guard ${n}: takes ${Math.round(Math.min(GUARD_MAX, n * GUARD_PCT) * 100)}% less damage (max ${Math.round(GUARD_MAX * 100)}%). Each hit taken removes 1 stack.`; } catch(e){}
+try { for(const g of GLOSS_STATUS) if(g[1] === 'Guard (Brawler)') g[2] = `Each stack: ${Math.round(GUARD_PCT * 100)}% less damage taken, stacks up to at most ${Math.round(GUARD_MAX * 100)}%. Every hit taken removes 1 stack.`; } catch(e){}
 
 /* 07.12.: Hart-Modus – Grafik und Klang (Logik in c30/hardmode.js).
    1) HARD_ICON: 16 Statussymbole der Hart-Passiven (viewBox 0 0 40 40, 16 px wie die uebrigen Status-Symbole, passt in die Kachel innen 19x18).
@@ -46440,7 +46777,7 @@ function hardTmpClear(by){ for(const o of S.enemies || []){ if(!o.hpTmp || !o.hp
 
 /* ---------- Punkte: Faktor beim Start in S.diffMult sichern (Koop/Speicherstand stabil) ---------- */
 { const _la = logAct; logAct = function(a){ if(a && a.t === 'start' && a.dm == null){ try { const d = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; a.dm = diffScoreMult(a.difficulty || d); } catch(x){} } return _la.apply(this, arguments); }; }
-{ const _sr = startRun; startRun = function(a){ const r = _sr.apply(this, arguments); try { S.diffMult = a && a.dm > 0 ? a.dm : diffScoreMult(S.difficulty || 'normal'); } catch(x){} return r; }; }
+{ const _sr = startRun; startRun = function(a){ const r = _sr.apply(this, arguments); try { S.diffMult = a && a.dm > 0 ? a.dm : diffScoreMult(S.difficulty || 'normal', Array.isArray(S.diffMods) ? S.diffMods : undefined); } catch(x){} return r; }; }
 
 /* ---------- Schwierigkeit in Recap/Statistikschirm anzeigen ---------- */
 { const st = document.createElement('style'); st.textContent = '.rc-diff{display:inline-flex;align-items:center;gap:2px;margin-top:4px;font:700 12px sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}.rs-diff{display:inline-flex;align-items:center;margin-top:6px;font:700 12px sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}.rs-diff .dico{width:14px;height:14px}';
@@ -52584,6 +52921,109 @@ const COVERFX = (() => {
   return {fire, icon:iconSvg, SND, log, T};
 })();
 
+/* === Fallen-Vorschau (08.12.): Schaden der liegenden Fallen am Gegner, Intent-Markierung, tödlich -> Angriff faellt aus.
+   Nur Anzeige (PREVIEW-sicher, nur lesend, deterministisch pro Client). Laeuft VOR archer.js, damit der Fallen-Streifen rechts von Cover liegt (Falle loest zuerst aus). === */
+const TRP_DMG = new Set(['tripwire', 'spring', 'house', 'bellwire', 'springsnare', 'beartrap', 'groundtrap']);
+const TRP_CRIT = new Set(['bellwire', 'springsnare', 'beartrap', 'groundtrap']);
+const TRP_FX = {
+  tripwire:t => 'the attack deals 25% less', snare:t => `steal ${t.n} Gold, 1 Weak (the attack deals less)`, spring:t => `+${t.m} Gold if it dies`,
+  decoy:t => 'single-target attack is cancelled', house:t => `steal ${t.m} Gold, 2 Vulnerable`,
+  bellwire:t => `${t.m} Mark`, springsnare:t => `${t.m} Momentum`, snarefield:t => `${t.n} Mark, ${t.m} Momentum`, beartrap:t => 'the attack deals 50% less', groundtrap:t => ''
+};
+function trPlan(){
+  const P = new Map(); if(PREVIEW || S.phase !== 'hero') return P;
+  for(const e of alive()){
+    if(e.frozen || e.mindStun || e.intentDone || !e.intent || !e.intent.dmg || !(e.c3traps && e.c3traps.length)) continue;
+    if(e.intent.needsAegis && !e.status.aegis) continue;
+    const st = e.status || {}; let hp = e.hp, blk = e.block || 0, mark = st.mark || 0, vuln = !!st.vulnerable, dmg = 0, blocked = 0, crit = false, unc = !!st.aegis, lethal = false;
+    const names = [], fx = [], cut = [];
+    for(const t of e.c3traps){
+      const D = C3_TRAPS[t.k]; if(!D) continue; const h = S.heroes[t.by] || null;
+      names.push(D.name); const f = TRP_FX[t.k] ? TRP_FX[t.k](t) : ''; if(f) fx.push(`${D.name}: ${f}`);
+      if(t.k === 'tripwire') cut.push([D.name, 'attack deals 25% less']); if(t.k === 'beartrap') cut.push([D.name, 'attack deals 50% less']);
+      if(t.k === 'snare' && !st.weak) cut.push([D.name, 'applies Weak, attack deals less']); if(t.k === 'decoy') cut.push([D.name, 'single-target attack is cancelled']);
+      if(TRP_CRIT.has(t.k) && h && h.status.deTrapI) mark += h.status.deTrapI;
+      if(TRP_DMG.has(t.k)){
+        let v = (t.n || 0) + (h ? (h.status.strength || 0) + greedBonus(h) : 0);
+        const c = TRP_CRIT.has(t.k) && mark >= 20; if(c){ v *= 2; crit = true; }
+        if(mark) v = Math.round(v * (1 + Math.min(MARK_CAP, mark) / 100));
+        if(h && h.status.weak) v = Math.round(v * WEAK_MULT);
+        if(st.bulwark) v = Math.round(v * (1 - st.bulwark / 100));
+        if(vuln) v = Math.round(v * VULN_MULT);
+        if((st.dream || 0) >= 7) v = Math.floor(v * 1.25);
+        if(e.passive && e.passive.armor) v = Math.max(0, v - e.passive.armor);
+        if(st.intangible) v = Math.min(v, 1);
+        const b = Math.min(blk, v); blk -= b; blocked += b; v -= b; v = Math.min(v, hp); hp -= v; dmg += v;
+        if(t.cr) unc = true;
+        if(hp <= 0){ lethal = true; break; }
+      }
+      if(t.k === 'bellwire') mark += t.m || 0; if(t.k === 'snarefield') mark += t.n || 0; if(t.k === 'house') vuln = true;
+    }
+    if(!dmg && !blocked && !fx.length && !cut.length) continue;
+    P.set(e, {dmg, blocked, crit, lethal, unc, names, fx, cut, mark});
+  }
+  return P;
+}
+const trNote = o => (o.dmg || o.blocked ? `Trap: −${o.dmg}${o.blocked ? ` (${o.blocked} Block)` : ''}${o.crit ? ' (Crit)' : ''}${o.unc ? ' (approx.)' : ''}${o.lethal ? (o.unc ? ' – may die to the trap' : ' – dies to the trap, its attack is cancelled') : ''}` : '');
+const trCertain = o => !!(o && o.lethal && !o.unc);
+/* Cover: Falle loest zuerst aus (tödlich -> kein Cover-Schuss, sonst weniger Leben für die Cover-Schwelle) */
+{ const _cp = deCoverPlan; deCoverPlan = function(){
+    const P = _cp.apply(this, arguments); if(!P.size) return P;
+    try { const T = trPlan(); for(const [e, o] of [...P]){ const t = T.get(e); if(!t) continue; if(trCertain(t)) P.delete(e); else { if(t.mark !== (e.status.mark || 0)){ const m0 = e.status.mark; e.status.mark = t.mark; try { const sh = deShooter(o.hero); const r = deShotDmg(sh, o.hero.status.deCover, e); o.shot = r.v * deShotsOf(sh); o.crit = r.crit; } finally { e.status.mark = m0; } } o.lethal = o.shot >= e.hp - t.dmg; } } } catch(x){}
+    return P; }; }
+{ const _inc = incomingFor; incomingFor = function(h){
+    if(h.dead || S.phase !== 'hero' || !alive().some(e => e.c3traps && e.c3traps.length)) return _inc.apply(this, arguments);
+    const skip = [...trPlan()].filter(([e, o]) => trCertain(o)).map(([e]) => e);
+    if(!skip.length) return _inc.apply(this, arguments);
+    const hold = skip.map(e => [e, e.intentDone]); skip.forEach(e => { e.intentDone = true; });
+    try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, v]) => { e.intentDone = v; }); } }; }
+{ const _dp = dotPreview; dotPreview = function(u, el){
+    const r = _dp.apply(this, arguments);
+    try { if(PREVIEW || u.hero) return r; const bar = el.querySelector('.hp'); if(!bar) return r;
+      let D = bar.querySelector('.hpdot.trp'); if(!D){ D = document.createElement('div'); D.className = 'hpdot trp'; bar.appendChild(D); }
+      const o = trPlan().get(u), M = u.maxHp || 1, hp = Math.max(0, u.hp);
+      if(!o || !o.dmg){ D.classList.remove('on', 'lethal'); return r; }
+      const used = [...bar.querySelectorAll('.hpdot.on:not(.trp):not(.decov)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
+      const w = Math.min(o.dmg, Math.max(0, hp - used));
+      D.classList.add('on'); D.style.width = (w / M * 100) + '%'; D.style.left = ((hp - used - w) / M * 100) + '%'; D.classList.toggle('lethal', !!o.lethal);
+      const add = trNote(o); bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : add; } catch(x){}
+    return r; }; }
+/* Intent: Streichung, alter Wert bei gekürzter Angriffskraft, Tooltip */
+function trIntentMark(u){
+  const it = u.el && u.el.querySelector('.intent'); if(!it || it.classList.contains('hidden')) return;
+  it.classList.remove('trlethal'); it.querySelectorAll('.trold,.trmark').forEach(x => x.remove());
+  if(S.phase !== 'hero' || !u.intent || !u.intent.dmg || !(u.c3traps && u.c3traps.length) || u.intentDone) return;
+  const o = trPlan().get(u); if(!o) return;
+  const hold = [u.c3traps, u.c3atkMul]; let v0 = null, v1 = null;
+  try { v1 = intentValue(u, u.intent.dmg); u.c3traps = []; delete u.c3atkMul; v0 = intentValue(u, u.intent.dmg); } catch(x){} finally { u.c3traps = hold[0]; if(hold[1] != null) u.c3atkMul = hold[1]; }
+  const ip = it.querySelector('.ip.atk'), cutK = o.cut.length && v0 != null && v1 != null && v0 !== v1;
+  if(ip && cutK){
+    const tn = [...ip.childNodes].find(n => n.nodeType === 3 && n.textContent.trim() === String(v1));
+    if(tn){ const s = document.createElement('s'); s.className = 'trold'; s.textContent = v0; const m = document.createElement('span'); m.className = 'trmark';
+      const key = (u.c3traps.find(t => t.k === 'beartrap') || u.c3traps.find(t => ['tripwire', 'snare', 'decoy'].includes(t.k)) || {}).k; if(key){ try { m.innerHTML = C3_TRAP_SVG(key); } catch(x){} }
+      ip.insertBefore(s, tn); ip.insertBefore(m, s); } }
+  if(trCertain(o)) it.classList.add('trlethal');
+  const lines = []; o.cut.filter(c => cutK || c[1].indexOf('cancel') >= 0).forEach(c => lines.push(`${c[0]}: ${c[1]}`));
+  const n = trNote(o); if(n) lines.push(n);
+  o.fx.filter(f => !o.cut.some(c => f.startsWith(c[0] + ':') && /less|cancel|Weak/.test(f))).forEach(f => lines.push(f));
+  if(!lines.length) return;
+  const txt = lines.join(' | '); if(!(it.dataset.tip || '').includes(txt)) it.dataset.tip = (it.dataset.tip || '') + (it.dataset.tip ? ' | ' : '') + txt;
+  if(it._tipHtml) it._tipHtml += `<div class="trtip">${lines.map(l => `<div class="tl"><span class="ti">▸</span><span>${l}</span></div>`).join('')}</div>`; else it._tipHtml = `<div class="trtip">${lines.join('<br>')}</div>`;
+}
+{ const _uu = updateUnit; updateUnit = function(u){
+    const r = _uu.apply(this, arguments);
+    try { if(!PREVIEW && u && !u.hero && u.el) trIntentMark(u); } catch(x){}
+    return r; }; }
+{ const _st = c3SetTrap; c3SetTrap = function(h, e){
+    const r = _st.apply(this, arguments);
+    try { if(!PREVIEW && e && !e.dead){ updateUnit(e); queueIncoming(); } } catch(x){}
+    return r; }; }
+{ const st = document.createElement('style'); st.textContent = `.hpdot.trp{background:repeating-linear-gradient(135deg,#ffc83a 0 3px,#8a4a06 3px 6px);opacity:0;pointer-events:none;position:absolute;top:0;bottom:0}
+.hpdot.trp.on{opacity:.9}.hpdot.trp.lethal{box-shadow:0 0 6px #ffc83a}
+.intent.trlethal{position:relative;opacity:.8}.intent.trlethal::after{content:'';position:absolute;inset:-3px;background:linear-gradient(to top right,transparent 46%,#ff3a3a 46% 54%,transparent 54%);pointer-events:none;border-radius:6px}
+.intent .trold{opacity:.65;font-size:.8em;margin-right:2px;text-decoration-color:#ff5a3a;text-decoration-thickness:2px}
+.intent .trmark{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:2px}.intent .trmark svg{width:14px;height:14px}`; document.head.appendChild(st); }
+
 /* ===== Archer-Umbau (03.12.): Mechanik des Deadeye. Karten stehen in archer_cards.js (Entwurf tools/archer_rework.md). =====
    Mark:      kein Hoechststand, Wirkung hoechstens +30 %, jeder Gegner verliert am Ende der Gegnerrunde 5 Mark (Endless Hunt: nie). Detonate zaehlt hoechstens 30 % Bonus.
    Fallen:    Deadeye-Fallen stapeln (gleiche Falle auf demselben Gegner addiert Zahlen), Crit ab 20 Mark (Passiv).
@@ -52854,7 +53294,8 @@ C3H.ghillie = {delayed:async (h, f) => { if(!h || h.dead) return; c3Energy(h, f.
 C3H.lockon = {post:async (h) => { h.deLock = true; h.status.deLock = 1; if(!PREVIEW) updateUnit(h); }};
 C3H.retfire = {hit:(h, s, t) => h.deFired ? s.ax.rf : 0};
 C3H.headshot = {};
-C3H.verdict = {pre:(h, c, s, d, t, r, K) => { let n = 0; for(const u of living()) n += u.status.deCover || 0; K.deVerdict = Math.min(s.ax.vdMax, n); for(const u of living()) if(u.status.deCover) deClearCover(u); },
+function deVerdictBonus(x, n){ return n > 0 ? Math.min(x.vdMax, Math.max(1, Math.round(n * (x.vdPct || 100) / 100))) : 0; }
+C3H.verdict = {pre:(h, c, s, d, t, r, K) => { let n = 0; for(const u of living()) n += u.status.deCover || 0; K.deVerdict = deVerdictBonus(s.ax, n); for(const u of living()) if(u.status.deCover) deClearCover(u); },
   hit:(h, s, t, K) => K.deVerdict || 0};
 C3H.rhythmhunt = {pre:(h, c, s, d, t, r, K) => { K.rhM = h.status.momentum || 0; h.status.momentum = 0; if(!PREVIEW) updateUnit(h); },
   post:async (h, c, s, d, K) => { const n = Math.min(s.ax.rhMax, Math.floor((K.rhM || 0) / 2)); if(n) drawCards(h, n); if(s.ax.rhE) c3Energy(h, s.ax.rhE); }};
@@ -52954,7 +53395,7 @@ const DE_C = {
   de_firingline:{name:'Firing Line', rarity:'epic', cost:3, type:'buff', buff:{key:'deFiring', n:4}, buffText:'At the start of your turn, ALL heroes gain 4 Cover.', up:{cost:-1}, upText:'Costs 2', c3kw:['Cover']},
   de_steadyvigil:{name:'Steady Vigil', rarity:'epic', cost:2, type:'buff', buff:{key:'deSteady', n:3}, buffText:'Cover no longer fades at the start of your turn. Instead, it grows by 3.', up:{cost:-1}, upText:'Costs 1', c3kw:['Cover']},
   de_bulwark:{name:"Hunter's Bulwark", rarity:'epic', cost:3, type:'block', block:12, ax:{bwMax:16, c3:'bulwark'}, up:{block:4}, upText:'16 Block', c3kw:['Cover']},
-  de_glancing:{name:'Glancing Round', rarity:'epic', cost:3, type:'attack', dmg:15, crit:true, ax:{glCov:6}, up:{dmg:4}, upText:'19 damage', c3kw:['Cover'],
+  de_glancing:{name:'Glancing Round', rarity:'epic', cost:3, type:'attack', dmg:15, crit:true, ax:{glCov:9}, up:{dmg:4, ax:{glCov:3}}, upText:'19 damage, 12 Cover', c3kw:['Cover'],   // 07.12. (Nutzer): 9 Cover bei Crit, Upgrade 12
     c3txt:(s, x, b) => [C3K(null, `If it Crits: ALL heroes gain ${x.glCov} Cover.`)]},
   de_markedpack:{name:'Marked Pack', rarity:'epic', cost:2, type:'skill', ax:{needT:1, c3:'markpack', c3q:25}, up:{cost:-1}, upText:'Costs 1', c3kw:['Mark (Archer)'], deFoil:s => { s.ax = {...s.ax, c3q:35}; },
     c3txt:(s, x, b) => [`Copy the target's Marks to ALL other enemies (max ${C3V(x, b, 'c3q')} each).`]},
@@ -52962,8 +53403,8 @@ const DE_C = {
   de_headshot:{name:'Headshot', rarity:'legendary', cost:4, type:'attack', dmg:25, crit:true, ax:{c3:'headshot', hsTriple:1}, up:{dmg:5}, upText:'30 damage',
     c3txt:() => [cnd(!!(CND_CTX && CND_CTX.live && cndTargets().some(e => (e.status.mark || 0) >= 30)), 'If the target has 30+ Marks: the Crit deals triple damage.')]},
   de_granddet:{name:'Grand Detonation', rarity:'legendary', cost:4, type:'attack', aoe:true, dmg:8, detonateAll:2, exhaust:true, up:{dmg:4}, upText:'12 damage'},
-  de_verdict:{name:"Watcher's Verdict", rarity:'legendary', cost:4, type:'attack', dmg:16, crit:true, exhaust:true, ax:{c3:'verdict', vdMax:250}, up:{dmg:4}, upText:'20 damage', c3kw:['Cover'],
-    c3txt:(s, x) => { const n = c3Live() ? Math.min(x.vdMax, living().reduce((a, u) => a + (u.status.deCover || 0), 0)) : 0; return [`Remove all Cover from ALL heroes: +1 damage per Cover removed (max +${x.vdMax}).${n ? ` <b class="up">Now: +${n}</b>` : ''}`]; }},
+  de_verdict:{name:"Watcher's Verdict", rarity:'legendary', cost:2, type:'attack', dmg:16, crit:true, exhaust:true, ax:{c3:'verdict', vdMax:250, vdPct:150}, up:{ax:{vdPct:50}}, upText:'200% of the Cover removed', c3kw:['Cover'],   // 07.12. (Nutzer): Bonus 150 % der entfernten Cover, Upgrade 200 %
+    c3txt:(s, x) => { const n = c3Live() ? deVerdictBonus(x, living().reduce((a, u) => a + (u.status.deCover || 0), 0)) : 0; return [`Remove all Cover from ALL heroes: deal bonus damage equal to ${x.vdPct > 150 ? `<b class="up">${x.vdPct}%</b>` : `${x.vdPct}%`} of the Cover removed (max +${x.vdMax}).${n ? ` <b class="up">Now: +${n}</b>` : ''}`]; }},
   de_eternalvigil:{name:'Eternal Vigil', rarity:'legendary', cost:3, type:'buff', buff:{key:'deEternal', n:2}, buffText:'Each Cover shoots 2 times per attacker.', up:{cost:-1}, upText:'Costs 2', c3kw:['Cover']},
   de_overdrive:{name:'Overdrive', rarity:'legendary', cost:1, type:'skill', selfOnly:true, draw:2, exhaust:true, ax:{c3:'overdrive'}, up:{cost:-1}, upText:'Costs 0', c3kw:['Momentum (Archer)'],
     c3txt:() => ['Set your Momentum to 10.']},
@@ -54046,7 +54487,7 @@ function dsPopup(ctx, m){
 }
 /* Start ohne 2 Spirits: Popup statt Start (Solo, Host, Gast); Host wartet auf den Druiden-Spieler */
 { const _shs = showHeroSelect; showHeroSelect = function(ctx){
-    if(ctx && ctx.onGo){ const og = ctx.onGo; ctx.onGo = function(){ const m = dsMissing(ctx); if(m.own || m.others.length){ dsPopup(ctx, m); return; } return og.apply(this, arguments); }; }
+    if(ctx && ctx.onGo){ const og = ctx.onGo; ctx.onGo = function(){ const m = dsMissing(ctx); if(m.own){ dsPopup(ctx, m); return; }   /* 07.12.: nur der Druiden-Spieler bekommt den Hinweis; alle anderen duerfen Ready druecken (Start wartet ohnehin auf die Spirits, c3DsAllSet) */ return og.apply(this, arguments); }; }
     return _shs.apply(this, arguments); }; }
 document.addEventListener('click', ev => { const t = ev.target.closest && ev.target.closest('#heroSelect .ds-tile'); if(t && !t.disabled){ ev.stopPropagation(); dsClick(t); } }, true);
 
