@@ -90,7 +90,7 @@ const DE_C = {
   de_firingline:{name:'Firing Line', rarity:'epic', cost:3, type:'buff', buff:{key:'deFiring', n:4}, buffText:'At the start of your turn, ALL heroes gain 4 Cover.', up:{cost:-1}, upText:'Costs 2', c3kw:['Cover']},
   de_steadyvigil:{name:'Steady Vigil', rarity:'epic', cost:2, type:'buff', buff:{key:'deSteady', n:3}, buffText:'Cover no longer fades at the start of your turn. Instead, it grows by 3.', up:{cost:-1}, upText:'Costs 1', c3kw:['Cover']},
   de_bulwark:{name:"Hunter's Bulwark", rarity:'epic', cost:3, type:'block', block:12, ax:{bwMax:16, c3:'bulwark'}, up:{block:4}, upText:'16 Block', c3kw:['Cover']},
-  de_glancing:{name:'Glancing Round', rarity:'epic', cost:3, type:'attack', dmg:15, crit:true, ax:{glCov:6}, up:{dmg:4}, upText:'19 damage', c3kw:['Cover'],
+  de_glancing:{name:'Glancing Round', rarity:'epic', cost:3, type:'attack', dmg:15, crit:true, ax:{glCov:9}, up:{dmg:4, ax:{glCov:3}}, upText:'19 damage, 12 Cover', c3kw:['Cover'],   // 07.12. (Nutzer): 9 Cover bei Crit, Upgrade 12
     c3txt:(s, x, b) => [C3K(null, `If it Crits: ALL heroes gain ${x.glCov} Cover.`)]},
   de_markedpack:{name:'Marked Pack', rarity:'epic', cost:2, type:'skill', ax:{needT:1, c3:'markpack', c3q:25}, up:{cost:-1}, upText:'Costs 1', c3kw:['Mark (Archer)'], deFoil:s => { s.ax = {...s.ax, c3q:35}; },
     c3txt:(s, x, b) => [`Copy the target's Marks to ALL other enemies (max ${C3V(x, b, 'c3q')} each).`]},
