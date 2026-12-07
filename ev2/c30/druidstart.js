@@ -130,6 +130,6 @@ function dsPopup(ctx, m){
 }
 /* Start ohne 2 Spirits: Popup statt Start (Solo, Host, Gast); Host wartet auf den Druiden-Spieler */
 { const _shs = showHeroSelect; showHeroSelect = function(ctx){
-    if(ctx && ctx.onGo){ const og = ctx.onGo; ctx.onGo = function(){ const m = dsMissing(ctx); if(m.own || m.others.length){ dsPopup(ctx, m); return; } return og.apply(this, arguments); }; }
+    if(ctx && ctx.onGo){ const og = ctx.onGo; ctx.onGo = function(){ const m = dsMissing(ctx); if(m.own){ dsPopup(ctx, m); return; }   /* 07.12.: nur der Druiden-Spieler bekommt den Hinweis; alle anderen duerfen Ready druecken (Start wartet ohnehin auf die Spirits, c3DsAllSet) */ return og.apply(this, arguments); }; }
     return _shs.apply(this, arguments); }; }
 document.addEventListener('click', ev => { const t = ev.target.closest && ev.target.closest('#heroSelect .ds-tile'); if(t && !t.disabled){ ev.stopPropagation(); dsClick(t); } }, true);

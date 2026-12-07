@@ -30,9 +30,9 @@ async def main():
         print('guest popup:', await G.evaluate("!!document.querySelector('#dsPop')"), '| guest ready:', await H.evaluate("JSON.stringify(lobbyData().ready)"))
         await G.evaluate("document.querySelector('#dsPopOk').click()")
         await H.evaluate("HSEL.ctx.onGo()"); await H.wait_for_timeout(300)
-        print('host popup:', await H.evaluate("document.querySelector('#dsPop') ? document.querySelector('#dsPop .ds-p1').textContent : null"), '| run:', await H.evaluate("S.runActive"))
-        await H.evaluate("document.querySelector('#dsPopOk').click()")
-        await H.screenshot(path='/tmp/druidstart/popup_host.png')
+        # 07.12.: Nicht-Druide (Host) bekommt KEIN Popup, darf Ready druecken; Start wartet trotzdem auf die Spirits
+        print('host popup (soll None):', await H.evaluate("document.querySelector('#dsPop') ? document.querySelector('#dsPop .ds-p1').textContent : null"), '| host ready (soll true):', await H.evaluate("!!NET.hostReady"), '| run (soll False):', await H.evaluate("S.runActive"))
+        await H.screenshot(path='/tmp/druidstart/ready_host.png')
         # Gast waehlt 2 Spirits per Klick (Wolf + Raven), Host sieht sie
         await G.evaluate("HSEL.view=['mage','druid']; drawHeroSelect()"); await G.wait_for_timeout(300)
         await G.click('.ds-tile[data-ds=wolf]'); await G.click('.ds-tile[data-ds=raven]'); await G.wait_for_timeout(800)
@@ -41,8 +41,7 @@ async def main():
         print('host preview title:', await H.evaluate("document.querySelector('.ds-title').textContent"), '| deck:', await H.evaluate("document.querySelector('.hs-dbody h3').textContent.slice(0,40)"))
         await H.screenshot(path='/tmp/druidstart/coop_host_view.png')
         # beide bereit -> Start
-        await G.evaluate("HSEL.ctx.onGo()"); await G.wait_for_timeout(600)
-        await H.evaluate("HSEL.ctx.onGo()"); await H.wait_for_timeout(4000)
+        await G.evaluate("HSEL.ctx.onGo()"); await G.wait_for_timeout(4000)   # Host ist schon bereit -> Start sobald der Druide bereit ist
         sn = "({run:S.runActive, mode:S.mode, h:stateHash(), dsp:S.heroes.mage && S.heroes.mage.dsp, deck:S.heroes.mage && S.heroes.mage.deck.map(c=>c.key).join(','), phase:S.phase})"
         a, c = await H.evaluate(sn), await G.evaluate(sn)
         print('H', a); print('G', c); print('hash same:', a['h'] == c['h'], '| errs', errs[:3])
