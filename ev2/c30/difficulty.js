@@ -18,63 +18,231 @@ window.DIFF_ICON = DIFF_ICON; window.diffIcon = diffIcon;
 const DIFF_KEY = 'abyssDiff';
 const DIFFS = {easy:{name:'Easy', f:0.6}, normal:{name:'Normal', f:1.0}, hard:{name:'Hard', f:1.5}};
 const DIFF_ORDER = ['easy', 'normal', 'hard'];
-const DIFF_MODS = {};                                    // Modifier-Register: id -> {name, f} (f = Punktefaktor), folgt
+/* Hard-Modifier: Register id -> {name, f, desc, icon, solo}. hardmods.js (Wirkungen) traegt eigene Eintraege ein und ueberschreibt
+   diese Fallbacks (gleiche ids). solo:false = im Solo-Run nicht waehlbar. */
+const DIFF_MODS = window.DIFF_MODS || {};
+const DIFF_MOD_ORDER = ['tightPockets', 'dimDoses', 'eliteEscort', 'inflation', 'fragileGems', 'abyssCurse', 'shortFuse', 'loneWolves', 'fogOfWar'];
+[
+  ['tightPockets', 'Tight Pockets', 1.05, 'You can hold at most 1 Reroll Token.'],
+  ['dimDoses', 'Diminishing Doses', 1.10, 'Damage-over-time stacks on enemies are capped at 50.'],
+  ['eliteEscort', 'Elite Escort', 1.05, 'Every Elite and Boss brings one extra normal enemy from the biome.'],
+  ['inflation', 'Inflation', 1.05, 'Shop prices and card removal cost 50% more.'],
+  ['fragileGems', 'Fragile Gems', 1.05, 'Gems in removed or lost cards are lost too.'],
+  ['abyssCurse', 'Curse of the Abyss', 1.10, 'Every hero starts with 1 Hex in the deck.'],
+  ['shortFuse', 'Short Fuse', 1.10, 'Unspent Energy is always lost at the end of your turn.'],
+  ['loneWolves', 'Lone Wolves', 1.10, 'Healing and Block on other heroes is 25% weaker.', false],
+  ['fogOfWar', 'Fog of War', 1.10, 'Enemy intents hide their numbers.'],
+].forEach(([id, name, f, desc, solo]) => { if(!DIFF_MODS[id]) DIFF_MODS[id] = solo === false ? {name, f, desc, icon:id, solo:false} : {name, f, desc, icon:id}; });
+
+/* Modifier-Symbole (viewBox 0 0 48 48): flach, kraeftige Farben, dunkle Kontur, dezenter Glanz */
+const _dmO = 'stroke="#0a0614" stroke-width="1.8" stroke-linejoin="round"';
+const _dmG = (id, a, b, c) => `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/>${c ? `<stop offset=".55" stop-color="${b}"/><stop offset="1" stop-color="${c}"/>` : `<stop offset="1" stop-color="${b}"/>`}</linearGradient>`;
+const _dmSH = d => `<path d="${d}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="1.4" stroke-linecap="round"/>`;
+const _dmSvg = (defs, body) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="100%" height="100%"><defs>${defs}</defs>${body}</svg>`;
+const DIFF_MOD_ICON = {
+  /* leere Tasche, davor eine einzelne Muenze */
+  tightPockets: _dmSvg(_dmG('tpP', '#d09456', '#5e2f14') + _dmG('tpC', '#fff08a', '#e0a020', '#9a5c08'),
+    `<path d="M15.5 19C7 25 6.5 42.5 23 43C39.5 42.5 39 25 30.5 19Z" fill="url(#tpP)" ${_dmO}/>
+     <path d="M15.5 19.5L11 9.5Q23 13.5 35 9.5L30.5 19.5Q23 21.5 15.5 19.5Z" fill="url(#tpP)" ${_dmO}/>
+     <path d="M11 9.5Q23 13.5 35 9.5Q23 6 11 9.5Z" fill="#1e0e08" ${_dmO} stroke-width="1.5"/>
+     <path d="M14.5 19.2Q23 22.6 31.5 19.2" fill="none" stroke="#f0d09a" stroke-width="2" stroke-linecap="round"/>
+     <path d="M20.5 21.3L17.5 27.5M25.5 21.3L27 27" fill="none" stroke="#f0d09a" stroke-width="1.4" stroke-linecap="round"/>
+     <path d="M14 35Q18.5 37.5 23 36" fill="none" stroke="#3a1a0a" stroke-width="1.2" stroke-dasharray="1.6 1.6" stroke-linecap="round"/>
+     ${_dmSH('M12.5 28Q12 34.5 15.5 38.5')}
+     <circle cx="35" cy="36" r="7.5" fill="url(#tpC)" ${_dmO}/>
+     <circle cx="35" cy="36" r="4.6" fill="none" stroke="#a8680a" stroke-width="1.2"/>
+     <path d="M35 33.1V38.9M33.5 34.7H36.5" stroke="#a8680a" stroke-width="1.2" stroke-linecap="round"/>
+     ${_dmSH('M30.5 33.5Q31.5 31 34 30.5')}`),
+  /* Giftflasche mit Korken, rote Grenzlinie quer */
+  dimDoses: _dmSvg(_dmG('ddL', '#c4ff6a', '#3aa82a', '#16601a') + _dmG('ddK', '#d8a06a', '#7a4620') + `<clipPath id="ddC"><path d="M20 10H28V18.5C33 20.5 36 25 36 30.5C36 37 30.6 42.5 24 42.5C17.4 42.5 12 37 12 30.5C12 25 15 20.5 20 18.5Z"/></clipPath>`,
+    `<path d="M20 10H28V18.5C33 20.5 36 25 36 30.5C36 37 30.6 42.5 24 42.5C17.4 42.5 12 37 12 30.5C12 25 15 20.5 20 18.5Z" fill="#26323e"/>
+     <g clip-path="url(#ddC)"><rect x="8" y="27" width="32" height="18" fill="url(#ddL)"/>
+       <circle cx="20" cy="34" r="1.6" fill="#e8ffb0" opacity=".8"/><circle cx="27" cy="37.5" r="1.1" fill="#e8ffb0" opacity=".8"/><circle cx="25" cy="31" r=".9" fill="#e8ffb0" opacity=".8"/></g>
+     <path d="M20 10H28V18.5C33 20.5 36 25 36 30.5C36 37 30.6 42.5 24 42.5C17.4 42.5 12 37 12 30.5C12 25 15 20.5 20 18.5Z" fill="none" ${_dmO}/>
+     <rect x="18.5" y="4.5" width="11" height="6.5" rx="1.8" fill="url(#ddK)" ${_dmO}/>
+     <path d="M7 27H41" stroke="#0a0614" stroke-width="4.2" stroke-linecap="round"/>
+     <path d="M7 27H41" stroke="#ff5a44" stroke-width="2.2" stroke-linecap="round"/>
+     <path d="M7 23.5V30.5M41 23.5V30.5" stroke="#0a0614" stroke-width="3.6" stroke-linecap="round"/>
+     <path d="M7 23.5V30.5M41 23.5V30.5" stroke="#ff8a6a" stroke-width="1.6" stroke-linecap="round"/>
+     ${_dmSH('M15.5 31Q15.5 36 18.5 39')}`),
+  /* Krone mit kleinem Begleiter */
+  eliteEscort: _dmSvg(_dmG('eeC', '#fff08a', '#f0b020', '#a86408') + _dmG('eeM', '#c88aff', '#6a2aa8'),
+    `<path d="M7.5 32L5 13.5L14 21L20.5 8.5L27 21L36 13.5L33.5 32Z" fill="url(#eeC)" ${_dmO}/>
+     <rect x="7" y="31" width="27" height="6.5" rx="1.5" fill="url(#eeC)" ${_dmO}/>
+     <circle cx="5" cy="13" r="2.2" fill="#ff5a6a" ${_dmO} stroke-width="1.3"/><circle cx="20.5" cy="8" r="2.4" fill="#5ad0ff" ${_dmO} stroke-width="1.3"/><circle cx="36" cy="13" r="2.2" fill="#ff5a6a" ${_dmO} stroke-width="1.3"/>
+     <circle cx="20.5" cy="34.2" r="2" fill="#ff4a5a" stroke="#0a0614" stroke-width="1.1"/><circle cx="13" cy="34.2" r="1.4" fill="#5ad0ff" stroke="#0a0614" stroke-width="1"/><circle cx="28" cy="34.2" r="1.4" fill="#5ad0ff" stroke="#0a0614" stroke-width="1"/>
+     ${_dmSH('M10 28L8.8 17.5')}
+     <path d="M31.5 44.5C31.5 37 34 32.5 38.5 32.5C43 32.5 45.5 37 45.5 44.5Z" fill="url(#eeM)" ${_dmO}/>
+     <path d="M34.5 34L33.5 29.5L37 32.6M42.5 34L43.5 29.5L40 32.6" fill="#8a4ac8" ${_dmO} stroke-width="1.3"/>
+     <circle cx="36.3" cy="38" r="1.7" fill="#fff"/><circle cx="40.7" cy="38" r="1.7" fill="#fff"/><circle cx="36.6" cy="38.3" r=".8" fill="#0a0614"/><circle cx="41" cy="38.3" r=".8" fill="#0a0614"/>
+     ${_dmSH('M34 41Q34.5 36.5 36.5 35')}`),
+  /* Muenze mit rotem Pfeil nach oben */
+  inflation: _dmSvg(_dmG('inC', '#fff08a', '#e8a820', '#9a5c08') + _dmG('inA', '#ff8a6a', '#d82a20', '#8a0e10'),
+    `<circle cx="20" cy="29" r="14" fill="url(#inC)" ${_dmO}/>
+     <circle cx="20" cy="29" r="9.5" fill="none" stroke="#a8680a" stroke-width="1.5"/>
+     <path d="M20 22.5L25 29L20 35.5L15 29Z" fill="#ffe27a" stroke="#a8680a" stroke-width="1.4" stroke-linejoin="round"/>
+     ${_dmSH('M10.5 24Q12.5 19 17.5 17.2')}
+     <path d="M35.5 4L45.5 16H40V31H31V16H25.5Z" fill="url(#inA)" ${_dmO}/>
+     ${_dmSH('M33.5 18V27')}`),
+  /* gesprungener Edelstein mit abgebrochenem Splitter */
+  fragileGems: _dmSvg(_dmG('fgG', '#c4fbff', '#38b4f0', '#1648a8'),
+    `<path d="M10.5 17L17.5 8H30.5L35.5 15.5L24 41Z" fill="url(#fgG)" ${_dmO}/>
+     <path d="M10.5 17H35M17.5 8L21 17L24 41M30.5 8L27 17" fill="none" stroke="#e8feff" stroke-opacity=".55" stroke-width="1.1" stroke-linejoin="round"/>
+     <path d="M27.5 8.5L23.5 15L28 21L22.5 28L26 34" fill="none" stroke="#0a0614" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M28.7 9L24.8 15L29.2 21L23.8 28" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width=".8" stroke-linecap="round"/>
+     <path d="M37 19.5L43.5 22.5L38 28Z" fill="url(#fgG)" ${_dmO}/>
+     <path d="M40.5 31.5L42 34M36 32.5L36.6 35" stroke="#7ad8ff" stroke-width="1.5" stroke-linecap="round"/>
+     ${_dmSH('M14 16.5L18.5 10.5')}`),
+  /* Hex-Karte mit Abyss-Auge */
+  abyssCurse: _dmSvg(_dmG('acK', '#9a4ad8', '#3a1068', '#1a0630') + `<radialGradient id="acI"><stop offset="0" stop-color="#ffb04a"/><stop offset=".55" stop-color="#e2281e"/><stop offset="1" stop-color="#6a0612"/></radialGradient><radialGradient id="acW"><stop offset="0" stop-color="#ff6ad8" stop-opacity=".6"/><stop offset="1" stop-color="#ff6ad8" stop-opacity="0"/></radialGradient>`,
+    `<g transform="rotate(-9 24 24)"><rect x="10.5" y="4.5" width="27" height="39" rx="4" fill="url(#acK)" ${_dmO}/>
+     <rect x="13.5" y="7.5" width="21" height="33" rx="2.5" fill="none" stroke="#d6a8ff" stroke-opacity=".45" stroke-width="1"/>
+     <circle cx="24" cy="24" r="10" fill="url(#acW)"/>
+     <path d="M14.5 24Q24 14.5 33.5 24Q24 33.5 14.5 24Z" fill="#f6ecff" ${_dmO} stroke-width="1.5"/>
+     <circle cx="24" cy="24" r="5" fill="url(#acI)" stroke="#0a0614" stroke-width="1.1"/>
+     <ellipse cx="24" cy="24" rx="1.3" ry="4" fill="#0a0614"/>
+     <circle cx="22.4" cy="22.4" r=".9" fill="#fff" opacity=".85"/>
+     <path d="M24 9.5L25 12L24 14.5L23 12Z M24 33.5L25 36L24 38.5L23 36Z" fill="#d6a8ff" opacity=".8"/>
+     ${_dmSH('M13.5 18V9.5Q13.5 7.8 15.5 7.8')}</g>`),
+  /* verloeschender Energie-Blitz mit Rauch */
+  shortFuse: _dmSvg(_dmG('sfB', '#fff6a0', '#ffb820', '#5e5870'),
+    `<path d="M14 40C9 37 14.5 33 10.5 29.5C7.5 27 11 23 9 20" fill="none" stroke="#a49cb4" stroke-opacity=".7" stroke-width="2.4" stroke-linecap="round"/>
+     <path d="M29 3.5L12.5 26.5H22.5L17.5 44.5L37 17.5H26.5L32.5 3.5Z" fill="url(#sfB)" ${_dmO}/>
+     <path d="M21.5 38L23 33" stroke="#0a0614" stroke-opacity=".35" stroke-width="1.2" stroke-linecap="round"/>
+     <circle cx="17.5" cy="44" r="2.2" fill="#ff7a2a" stroke="#0a0614" stroke-width="1.1"/>
+     <circle cx="14.8" cy="41.4" r=".9" fill="#ffb04a"/><circle cx="20.5" cy="41.8" r=".7" fill="#ffb04a" opacity=".7"/>
+     ${_dmSH('M28.5 6L18.5 22')}`),
+  /* einsamer Wolf vor Sichelmond */
+  loneWolves: _dmSvg(_dmG('lwW', '#d6d2e2', '#8a8498', '#46425a') + _dmG('lwM', '#fff6c8', '#e8c86a'),
+    `<path d="M38 1.8A9 9 0 1 0 46.5 13.5A7 7 0 1 1 38 1.8Z" fill="url(#lwM)" ${_dmO} stroke-width="1.4"/>
+     <g transform="translate(1.5 4.5) scale(.88)"><path d="M8 6L16.5 17Q24 14 31.5 17L40 6L40.5 24Q40.5 31 34.5 35L27.5 43Q24 45.5 20.5 43L13.5 35Q7.5 31 7.5 24Z" fill="url(#lwW)" ${_dmO}/>
+     <path d="M10.5 10.5L14.5 17L11 19.5Z M37.5 10.5L33.5 17L37 19.5Z" fill="#a07890" stroke="#0a0614" stroke-width="1" stroke-linejoin="round"/>
+     <path d="M18.5 30Q24 26.5 29.5 30L26.5 41Q24 42.5 21.5 41Z" fill="#f0ecf6" stroke="#0a0614" stroke-width="1.2" stroke-linejoin="round"/>
+     <ellipse cx="24" cy="38.5" rx="2.8" ry="1.8" fill="#0a0614"/>
+     <path d="M13.5 24L20.5 26.5L15 28Z M34.5 24L27.5 26.5L33 28Z" fill="#ffc83a" stroke="#0a0614" stroke-width="1.1" stroke-linejoin="round"/>
+     <path d="M24 18V24" stroke="#5a566a" stroke-width="1.2" stroke-linecap="round"/>
+     ${_dmSH('M10 23Q10.5 15 9.5 9.5')}</g>`),
+  /* Auge hinter Nebelschwaden mit Fragezeichen */
+  fogOfWar: _dmSvg(_dmG('fwF', '#e2dcf0', '#9a92b4') + `<radialGradient id="fwI"><stop offset="0" stop-color="#ffd86a"/><stop offset=".6" stop-color="#e0801e"/><stop offset="1" stop-color="#7a2a08"/></radialGradient>`,
+    `<path d="M5 20Q19 6 33 20Q19 34 5 20Z" fill="#f4eefc" ${_dmO} stroke-width="1.6"/>
+     <circle cx="19" cy="20" r="5.6" fill="url(#fwI)" stroke="#0a0614" stroke-width="1.1"/>
+     <circle cx="19" cy="20" r="2.2" fill="#0a0614"/><circle cx="17.4" cy="18.4" r=".9" fill="#fff"/>
+     <path d="M3.5 30.5Q8 25.5 13 28.5Q17.5 24.5 22.5 28Q27.5 24.5 31.5 29Q35 31 33 34.5H5.5Q1.5 33.5 3.5 30.5Z" fill="url(#fwF)" ${_dmO} stroke-width="1.5"/>
+     <path d="M9 38Q14 34.5 19 37Q24 33.5 29 37.5Q32 39.5 30 42.5H10.5Q6.5 41.5 9 38Z" fill="url(#fwF)" ${_dmO} stroke-width="1.5"/>
+     ${_dmSH('M8 31Q10.5 28.5 13 30')}
+     <path d="M35.5 10.5Q35.5 5 40.5 5Q45.5 5 45.5 9.5Q45.5 13 41.5 14.5V18" fill="none" stroke="#0a0614" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M35.5 10.5Q35.5 5 40.5 5Q45.5 5 45.5 9.5Q45.5 13 41.5 14.5V18" fill="none" stroke="#c8a8ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+     <circle cx="41.5" cy="23.5" r="2.6" fill="#c8a8ff" stroke="#0a0614" stroke-width="1.4"/>`),
+};
+function diffModIcon(k){
+  const svg = DIFF_MOD_ICON[k] || DIFF_MOD_ICON.tightPockets, n = (window._diffIconN = (window._diffIconN || 0) + 1);
+  return svg.replace(/id="([^"]+)"/g, 'id="$1_m' + n + '"').replace(/url\(#([^)]+)\)/g, 'url(#$1_m' + n + ')');
+}
+window.DIFF_MOD_ICON = DIFF_MOD_ICON; window.diffModIcon = diffModIcon;
+
+const DIFF_MODS_KEY = 'abyssDiffMods';
+const diffModList = () => DIFF_MOD_ORDER.filter(id => DIFF_MODS[id]).concat(Object.keys(DIFF_MODS).filter(id => !DIFF_MOD_ORDER.includes(id)));
+const diffModOk = (ctx, id) => !!DIFF_MODS[id] && !(ctx && ctx.mode === 'solo' && DIFF_MODS[id].solo === false);
+/* wirksame Modifier: Gast = Auswahl des Hosts, sonst eigene; im Solo ohne Koop-Modifier */
+function diffModsEff(ctx){
+  const src = ctx && ctx.mode === 'guest' ? ((NET.lobby && NET.lobby.mods) || []) : (HSEL.mods || []);
+  return src.filter(id => diffModOk(ctx, id));
+}
 /* Gesamtfaktor = Basis der Stufe x Produkt der Faktoren aller aktiven Modifier (nur bei Hard). Fuer lbScore nutzbar. */
 function diffScoreMult(k, mods){
   const d = DIFFS[k] || DIFFS.normal; let m = d.f;
-  if(k === 'hard') (mods || HSEL.mods || []).forEach(id => { const q = DIFF_MODS[id]; if(q && q.f) m *= q.f; });
+  if(k === 'hard') (mods || (HSEL.ctx ? diffModsEff(HSEL.ctx) : HSEL.mods) || []).forEach(id => { const q = DIFF_MODS[id]; if(q && q.f) m *= q.f; });
   return Math.round(m * 100) / 100;
 }
-window.diffScoreMult = diffScoreMult; window.DIFF_MODS = DIFF_MODS;
+window.diffScoreMult = diffScoreMult; window.DIFF_MODS = DIFF_MODS; window.diffModsEff = diffModsEff;
 const diffFac = (k, mods) => { const v = diffScoreMult(k, mods); return String(parseFloat(v.toFixed(2))).replace(/^(\d+)$/, '$1.0'); };
+const modFac = f => String(parseFloat((+f).toFixed(2))).replace(/^(\d+(\.\d)?)$/, (m, a, b) => b ? a + '0' : a + '.00');
 try { const v = localStorage.getItem(DIFF_KEY); HSEL.diff = DIFFS[v] ? v : 'normal'; } catch(e){ HSEL.diff = 'normal'; }
-HSEL.mods = HSEL.mods || [];
+try { const v = JSON.parse(localStorage.getItem(DIFF_MODS_KEY) || '[]'); HSEL.mods = Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch(e){ HSEL.mods = HSEL.mods || []; }
 function diffCur(ctx){                                   // Gast: Wert vom Host, sonst eigener Zustand
   if(ctx && ctx.mode === 'guest'){ const d = NET.lobby && NET.lobby.diff; return DIFFS[d] ? d : 'normal'; }
   return DIFFS[HSEL.diff] ? HSEL.diff : 'normal';
 }
-function diffSet(k){
-  if(!DIFFS[k]) return;
-  HSEL.diff = k; try { localStorage.setItem(DIFF_KEY, k); } catch(e){}
+function diffSync(){
   if(HSEL.ctx && HSEL.ctx.mode === 'host'){ try { sendLobby(); } catch(e){} }
   drawDiff();
 }
-function diffModsHtml(){
-  return `<div class="dmod-box"><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}</i>Hard Modifiers</div>
-    <div class="dmod-fac">Total <b>×${diffFac('hard', HSEL.mods)}</b> score</div>
-    <div class="dmod-grid"><div class="dmod-empty">More modifiers coming soon</div></div>
+function diffSet(k){
+  if(!DIFFS[k]) return;
+  HSEL.diff = k; try { localStorage.setItem(DIFF_KEY, k); } catch(e){}
+  diffSync();
+}
+function diffModToggle(id){
+  const ctx = HSEL.ctx; if(!ctx || ctx.mode === 'guest' || !diffModOk(ctx, id)) return;
+  const i = HSEL.mods.indexOf(id); if(i >= 0) HSEL.mods.splice(i, 1); else HSEL.mods.push(id);
+  try { localStorage.setItem(DIFF_MODS_KEY, JSON.stringify(HSEL.mods)); } catch(e){}
+  diffSync();
+}
+function diffModsHtml(ctx){
+  const on = diffModsEff(ctx), guest = ctx && ctx.mode === 'guest';
+  const tiles = diffModList().map(id => {
+    const q = DIFF_MODS[id], ok = diffModOk(ctx, id), act = ok && on.includes(id);
+    return `<div class="dmt${act ? ' on' : ''}${ok ? '' : ' lock'}${guest ? ' ro' : ''}" data-dmod="${id}" role="button" aria-pressed="${act}" ${ok && !guest ? 'tabindex="0"' : ''}>
+      <span class="dmt-ico">${diffModIcon(q.icon || id)}</span>
+      <span class="dmt-txt"><span class="dmt-name">${q.name}</span><span class="dmt-desc">${q.desc || ''}</span></span>
+      <span class="dmt-f">×${modFac(q.f || 1)}</span>${ok ? '' : '<span class="dmt-tag">Co-op only</span>'}</div>`;
+  }).join('');
+  const n = on.length;
+  return `<div class="dmod-box"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>
+    <div class="dmod-head"><i class="dmod-torch"></i>
+      <div><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}</i>Hard Modifiers</div>
+      <div class="dmod-fac">Total score <b>×${diffFac('hard', on)}</b><span>${n ? n + ' active' : 'none active'}${guest ? ', chosen by the host' : ''}</span></div></div>
+      <i class="dmod-torch r"></i></div>
+    <div class="dmod-runes"><i></i><b></b><i></i></div>
+    <div class="dmod-grid">${tiles}</div>
     <button class="mbtn b-pri dmod-done" data-dact="done">Done</button></div>`;
 }
 function drawDiff(){
   const el = heroSelectEl(), ctx = HSEL.ctx; if(!el || !ctx) return;
   const bar = el.querySelector('.hs-bar'); if(!bar) return;
   const cov = bar.querySelector('.hs-cov'); if(cov) cov.remove();
-  const cur = diffCur(ctx), canSet = ctx.mode !== 'guest';
+  const cur = diffCur(ctx), canSet = ctx.mode !== 'guest', mods = diffModsEff(ctx);
   let box = bar.querySelector('.hs-diff');
-  const sig = [cur, canSet, HSEL.mods.length].join('|');
+  const sig = [cur, canSet, ctx.mode, mods.join(',')].join('|');
   if(!box){ box = document.createElement('div'); box.className = 'hs-diff'; bar.insertBefore(box, bar.firstChild); }
   if(box._sig !== sig){
     box._sig = sig;
     box.innerHTML = `<div class="dseg" role="group" aria-label="Difficulty">${DIFF_ORDER.map(k =>
       `<button class="dbtn b-no d-${k} ${k === cur ? 'on' : ''}" data-dsel="${k}" ${canSet ? '' : 'disabled'}><i class="dico">${diffIcon(k)}</i>${DIFFS[k].name}</button>`).join('')}</div>
-      <button class="dmodbtn b-no" data-dact="mods" ${cur === 'hard' ? '' : 'tabindex="-1" aria-hidden="true" style="visibility:hidden"'}><i class="dico dico-s">${diffIcon('hard')}</i>Modifiers (${HSEL.mods.length})</button>
-      <div class="dfac d-${cur}">×${diffFac(cur, HSEL.mods)} score${canSet ? '' : ' (set by host)'}</div>`;
+      <button class="dmodbtn b-no${mods.length ? ' has' : ''}" data-dact="mods" ${cur === 'hard' ? '' : 'tabindex="-1" aria-hidden="true" style="visibility:hidden"'}><i class="dico dico-s">${diffIcon('hard')}</i>Modifiers (${mods.length})</button>
+      <div class="dfac d-${cur}">×${diffFac(cur, mods)} score${canSet ? '' : ' (set by host)'}</div>`;
   }
-  if(cur !== 'hard'){ const o = el.querySelector('.dmod'); if(o) o.remove(); }
+  const o = el.querySelector('.dmod');
+  if(o && cur !== 'hard') o.remove();
+  else if(o && o._sig !== sig){ o._sig = sig; o.innerHTML = diffModsHtml(ctx); }
 }
 if(!window._diffClick){
   window._diffClick = 1;
   document.addEventListener('click', ev => {
-    const t = ev.target.closest && ev.target.closest('[data-dsel],[data-dact]'); if(!t || !t.closest('#heroSelect')) return;
+    const t = ev.target.closest && ev.target.closest('[data-dsel],[data-dact],[data-dmod]'); if(!t || !t.closest('#heroSelect')) return;
     if(t.dataset.dsel){ if(!t.disabled && HSEL.ctx && HSEL.ctx.mode !== 'guest') diffSet(t.dataset.dsel); return; }
+    if(t.dataset.dmod){ diffModToggle(t.dataset.dmod); return; }
     const el = heroSelectEl(), a = t.dataset.dact;
     if(a === 'mods' && !el.querySelector('.dmod')){
-      const o = document.createElement('div'); o.className = 'dmod'; o.innerHTML = diffModsHtml(); el.appendChild(o);
+      const o = document.createElement('div'); o.className = 'dmod'; o.innerHTML = diffModsHtml(HSEL.ctx); el.appendChild(o);
       o.addEventListener('click', e => { if(e.target === o) o.remove(); });
     } else if(a === 'done'){ const o = el.querySelector('.dmod'); if(o) o.remove(); }
   });
+  document.addEventListener('keydown', ev => {
+    const t = ev.target; if(!t || !t.dataset || !t.dataset.dmod || (ev.key !== 'Enter' && ev.key !== ' ')) return;
+    ev.preventDefault(); diffModToggle(t.dataset.dmod);
+  });
 }
 { const _d = drawHeroSelect; drawHeroSelect = function(){ const r = _d.apply(this, arguments); try { drawDiff(); } catch(e){ console.warn('diff', e); } return r; }; }
-{ const _ld = lobbyData; lobbyData = function(){ const d = _ld.apply(this, arguments); d.diff = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; return d; }; }
-{ const _la = logAct; logAct = function(a){ if(a && a.t === 'start' && !a.difficulty) a.difficulty = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; return _la.apply(this, arguments); }; }
-{ const _sr = startRun; startRun = function(a){ S.difficulty = DIFFS[a && a.difficulty] ? a.difficulty : 'normal'; const r = _sr.apply(this, arguments); S.difficulty = DIFFS[a && a.difficulty] ? a.difficulty : 'normal'; return r; }; }
+{ const _ld = lobbyData; lobbyData = function(){ const d = _ld.apply(this, arguments); d.diff = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; d.mods = d.diff === 'hard' ? diffModsEff({mode:'host'}) : []; return d; }; }
+{ const _la = logAct; logAct = function(a){
+  if(a && a.t === 'start'){
+    if(!a.difficulty) a.difficulty = DIFFS[HSEL.diff] ? HSEL.diff : 'normal';
+    if(!a.diffMods) a.diffMods = a.difficulty === 'hard' ? diffModsEff({mode: a.mode === 'solo' ? 'solo' : 'host'}) : [];
+  }
+  return _la.apply(this, arguments); }; }
+{ const _sr = startRun; startRun = function(a){
+  const k = DIFFS[a && a.difficulty] ? a.difficulty : 'normal';
+  const m = k === 'hard' && a && Array.isArray(a.diffMods) ? a.diffMods.filter(id => DIFF_MODS[id]) : [];
+  S.difficulty = k; S.diffMods = m.slice();
+  const r = _sr.apply(this, arguments); S.difficulty = k; S.diffMods = m.slice(); return r; }; }

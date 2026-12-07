@@ -16,21 +16,66 @@
 #heroSelect .hs-diff .dmodbtn{margin:0!important;font-family:Cinzel,serif;font-weight:800;font-size:11px;padding:4px 8px;border-radius:8px;cursor:pointer;color:#ffd9d2!important;border:2px solid #7a2a1a!important;background:linear-gradient(#6a2a22,#3a1410)!important;box-shadow:0 2px 0 #2a0c08!important;white-space:nowrap}
 .dmodbtn:hover{filter:brightness(1.15)}
 .dmodbtn:active{transform:translateY(2px);box-shadow:none}
-.dmod{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(6,3,12,.78)}
-.dmod-box{width:min(560px,90%);padding:20px 24px;border-radius:16px;border:3px solid #6b4a12;background:linear-gradient(#2a1e3c,#150e22);box-shadow:0 8px 30px rgba(0,0,0,.6);text-align:center}
-.dmod-title{font-family:Cinzel,serif;font-weight:800;font-size:24px;color:#ff8a7a}
-.dmod-fac{margin-top:4px;font-size:14px;color:#cfc6da}.dmod-fac b{color:#ffcf6a}
-.dmod-grid{margin:14px 0;min-height:140px;border-radius:12px;border:2px dashed #3a2f4c;background:#120c1c;display:flex;align-items:center;justify-content:center}
-.dmod-empty{font-size:13px;color:#7d7390}
-.dmod-box .dmod-done{width:auto;min-width:140px;display:inline-block;margin:0;padding:8px 24px;font-size:16px}
 .dico{display:inline-block;width:20px;height:20px;flex:none;vertical-align:middle;pointer-events:none}.dico svg{display:block;width:100%;height:100%}
 .dico-s{width:12px;height:12px;margin-right:4px}.dico-m{width:30px;height:30px;margin-right:8px}
 #heroSelect .hs-diff .dbtn{display:flex;align-items:center;gap:4px;padding:2px 9px 2px 5px}
 #heroSelect .hs-diff .dmodbtn{display:flex;align-items:center}
 .dbtn:not(.on) .dico{filter:saturate(.55) brightness(.8)}
-.dmod-title{display:flex;align-items:center;justify-content:center}
 .hs-diff .dseg{grid-column:1/3;grid-row:1}
 .hs-diff .dfac{grid-column:1;grid-row:2}
 #heroSelect .hs-diff .dmodbtn{grid-column:2;grid-row:2;justify-self:start;padding:1px 8px;line-height:1.2}
 #heroSelect .hs-diff .dmodbtn{height:16px;box-sizing:border-box;padding-top:0;padding-bottom:0;font-size:10px}
 .hs-diff .dfac{min-width:9em}
+
+/* 07.12.: Hard-Modifiers-Fenster im Stil eines duesteren Tempels */
+.dmod{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,rgba(40,8,40,.55),rgba(4,2,8,.88) 70%);font-family:Inter,sans-serif}
+.dmod-box{position:relative;box-sizing:border-box;width:min(1060px,94%);max-height:96%;padding:26px 48px 18px;display:flex;flex-direction:column;align-items:center;
+ border-radius:220px 220px 16px 16px/64px 64px 16px 16px;border:3px solid #4a3458;
+ background:radial-gradient(ellipse 70% 40% at 50% 108%,rgba(150,30,120,.32),transparent 70%),radial-gradient(ellipse 30% 26% at 7% 10%,rgba(255,140,60,.13),transparent),radial-gradient(ellipse 30% 26% at 93% 10%,rgba(255,140,60,.13),transparent),
+ repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 2px,transparent 2px 38px),linear-gradient(#211a2c,#120d1a 60%,#0c0812);
+ box-shadow:0 0 0 2px #0a0614,0 0 0 6px #1a1222,0 0 0 8px #3a2a46,0 14px 50px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,255,255,.06),inset 0 0 60px rgba(0,0,0,.5)}
+.dmod-pil{position:absolute;top:58px;bottom:12px;width:22px;border-radius:4px;border:2px solid #0a0614;background:linear-gradient(90deg,#2a2234,#4a3e58 35%,#5a4c6a 50%,#2e2638 80%,#1e1828);opacity:.85;pointer-events:none}
+.dmod-pil:before,.dmod-pil:after{content:"";position:absolute;left:-6px;right:-6px;height:9px;border:2px solid #0a0614;border-radius:3px;background:linear-gradient(#5e5070,#2e2638)}
+.dmod-pil:before{top:-11px}.dmod-pil:after{bottom:-11px}
+.dmod-pil.l{left:12px}.dmod-pil.r{right:12px}
+.dmod-head{display:flex;align-items:center;justify-content:center;gap:22px;text-align:center}
+.dmod-title{font-family:Cinzel,serif;font-weight:800;font-size:28px;line-height:1.1;color:#ff8a7a;display:flex;align-items:center;justify-content:center;text-shadow:0 0 14px rgba(255,60,40,.35),0 2px 0 #0a0614}
+.dmod-title .dico-m{width:36px;height:36px;margin-right:10px;filter:drop-shadow(0 0 6px rgba(255,60,40,.5))}
+.dmod-fac{margin-top:4px;font-size:14px;color:#cfc6da;display:flex;gap:10px;align-items:baseline;justify-content:center}
+.dmod-fac b{color:#ffcf6a;font-size:18px;text-shadow:0 0 8px rgba(255,190,80,.35)}
+.dmod-fac span{font-size:12px;color:#8d839c}
+.dmod-torch{position:relative;width:12px;height:30px;margin-top:10px;border-radius:2px 2px 4px 4px;border:2px solid #0a0614;background:linear-gradient(90deg,#4a2e1a,#8a5a30,#4a2e1a);flex:none}
+.dmod-torch:before{content:"";position:absolute;left:50%;bottom:100%;width:16px;height:22px;margin-left:-8px;border-radius:50% 50% 45% 45%/65% 65% 35% 35%;background:radial-gradient(ellipse at 50% 75%,#fff2a0,#ffa030 45%,#e0401e 75%,transparent 78%);filter:drop-shadow(0 0 8px rgba(255,130,40,.8));animation:dmodFl 1.6s ease-in-out infinite alternate;transform-origin:50% 100%}
+.dmod-torch:after{content:"";position:absolute;left:50%;bottom:100%;width:90px;height:90px;margin:0 0 -45px -45px;border-radius:50%;background:radial-gradient(rgba(255,140,60,.16),transparent 65%);pointer-events:none}
+.dmod-torch.r:before{animation-delay:-.7s}
+@keyframes dmodFl{0%{transform:scale(1,1) rotate(-2deg);opacity:.92}50%{transform:scale(.94,1.08) rotate(2deg)}100%{transform:scale(1.04,.95) rotate(-1deg);opacity:1}}
+.dmod-runes{position:relative;margin:8px 0 12px;width:72%;height:12px;display:flex;align-items:center;gap:10px;pointer-events:none}
+.dmod-runes i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(176,106,255,.55),transparent)}
+.dmod-runes b{width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#e0b0ff,#8a2ad0);border:1px solid #0a0614;box-shadow:0 0 8px rgba(190,110,255,.9),-18px 18px 0 -2px rgba(176,106,255,.5),18px -18px 0 -2px rgba(176,106,255,.5)}
+.dmod-grid{width:100%;display:grid;grid-template-columns:repeat(3,1fr);gap:10px;min-height:0;overflow:auto}
+.dmt{position:relative;display:flex;align-items:center;gap:10px;min-height:88px;box-sizing:border-box;padding:8px 12px 8px 8px;border-radius:12px;border:2px solid #3a2f4c;cursor:pointer;
+ background:linear-gradient(#251c32,#150f1e);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 3px 0 #0a0614;transition:border-color .15s,box-shadow .15s,filter .15s,transform .1s}
+.dmt:hover{border-color:#6a4a86;filter:brightness(1.12)}
+.dmt:active{transform:translateY(1px)}
+.dmt-ico{flex:none;width:62px;height:62px;border-radius:50%;padding:5px;box-sizing:border-box;background:radial-gradient(circle at 50% 40%,#3a2c4a,#140e1c 72%);border:2px solid #0a0614;box-shadow:inset 0 0 0 1px #3a2f4c;transition:filter .15s}
+.dmt-ico svg{display:block;width:100%;height:100%}
+.dmt:not(.on) .dmt-ico svg{filter:saturate(.45) brightness(.78)}
+.dmt-txt{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px;text-align:left}
+.dmt-name{font-family:Cinzel,serif;font-weight:800;font-size:16px;line-height:1.1;color:#d8cfe6}
+.dmt-desc{font-size:13px;line-height:1.3;color:#9a90ac}
+.dmt-f{position:absolute;top:6px;right:8px;font-size:11px;font-weight:800;color:#8d839c;padding:1px 6px;border-radius:7px;background:#0e0a14;border:1px solid #3a2f4c}
+.dmt-name{padding-right:44px}
+.dmt.on{border-color:#ff6a4a;background:linear-gradient(#3e1a2a,#1e0e1a);box-shadow:0 0 0 1px #ffb07a inset,0 0 16px rgba(255,80,50,.55),0 0 34px rgba(190,40,140,.25),0 3px 0 #0a0614;animation:dmtGl 2.4s ease-in-out infinite alternate}
+.dmt.on .dmt-name{color:#fff}.dmt.on .dmt-desc{color:#e6d6ea}
+.dmt.on .dmt-f{color:#ffd76a;border-color:#a8501e;background:#2a0e0a}
+.dmt.on .dmt-ico{box-shadow:inset 0 0 0 1px #ff8a5a,0 0 10px rgba(255,90,50,.6);background:radial-gradient(circle at 50% 40%,#6a2430,#1e0a14 72%)}
+@keyframes dmtGl{from{box-shadow:0 0 0 1px #ffb07a inset,0 0 12px rgba(255,80,50,.45),0 0 26px rgba(190,40,140,.2),0 3px 0 #0a0614}to{box-shadow:0 0 0 1px #ffb07a inset,0 0 20px rgba(255,80,50,.65),0 0 40px rgba(190,40,140,.3),0 3px 0 #0a0614}}
+.dmt.lock{cursor:not-allowed;filter:grayscale(.85) brightness(.6)}
+.dmt.lock:hover{filter:grayscale(.85) brightness(.6);border-color:#3a2f4c}
+.dmt.ro{cursor:default}.dmt.ro:active{transform:none}
+.dmt-tag{position:absolute;top:6px;right:8px;font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase;color:#ffcf6a;background:#0e0a14;border:1px solid #6b4a12;border-radius:6px;padding:1px 6px}
+.dmod-box .dmod-done{width:auto;min-width:150px;display:inline-block;margin:14px 0 0;padding:8px 26px;font-size:16px;flex:none}
+#heroSelect .hs-diff .dmodbtn.has{border-color:#d4503f!important;box-shadow:0 0 6px rgba(255,80,50,.5),0 2px 0 #2a0c08!important}
+.dmod-runes i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(176,106,255,.55),transparent)}
+.dmod-runes b{width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#e0b0ff,#8a2ad0);border:1px solid #0a0614;box-shadow:0 0 8px rgba(190,110,255,.9),-18px 18px 0 -2px rgba(176,106,255,.5),18px -18px 0 -2px rgba(176,106,255,.5)}
+.dmt.lock .dmt-name{padding-right:92px;white-space:nowrap}.dmt.lock .dmt-f{display:none}
