@@ -229,7 +229,7 @@ function hardTmpClear(by){ for(const o of S.enemies || []){ if(!o.hpTmp || !o.hp
 
 /* ---------- Punkte: Faktor beim Start in S.diffMult sichern (Koop/Speicherstand stabil) ---------- */
 { const _la = logAct; logAct = function(a){ if(a && a.t === 'start' && a.dm == null){ try { const d = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; a.dm = diffScoreMult(a.difficulty || d); } catch(x){} } return _la.apply(this, arguments); }; }
-{ const _sr = startRun; startRun = function(a){ const r = _sr.apply(this, arguments); try { S.diffMult = a && a.dm > 0 ? a.dm : diffScoreMult(S.difficulty || 'normal'); } catch(x){} return r; }; }
+{ const _sr = startRun; startRun = function(a){ const r = _sr.apply(this, arguments); try { S.diffMult = a && a.dm > 0 ? a.dm : diffScoreMult(S.difficulty || 'normal', Array.isArray(S.diffMods) ? S.diffMods : undefined); } catch(x){} return r; }; }
 
 /* ---------- Schwierigkeit in Recap/Statistikschirm anzeigen ---------- */
 { const st = document.createElement('style'); st.textContent = '.rc-diff{display:inline-flex;align-items:center;gap:2px;margin-top:4px;font:700 12px sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}.rs-diff{display:inline-flex;align-items:center;margin-top:6px;font:700 12px sans-serif;letter-spacing:.08em;text-transform:uppercase;opacity:.9}.rs-diff .dico{width:14px;height:14px}';
