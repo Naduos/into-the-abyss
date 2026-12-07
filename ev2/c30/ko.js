@@ -60,7 +60,7 @@ delete CARDS.knockout.draw;
   sp.starter = ['ironjaw', 'grit', 'provoke', 'provoke', 'mouthguard', 'mouthguard', 'ko_gloves', 'ko_standing', 'ko_again', 'handwraps', 'knockout'];
   sp.desc = 'No Attack cards: he soaks up hits, builds Fury, Power and Guard – and at 10 Fury his Counter Punch hits the enemy with the most HP. Fragile at first, he grows with every punch.';
   sp.passiveName = 'Counter Punch';
-  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (upgraded: +5% of the target\'s Max HP), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury: an extra punch for 60% damage, at 20 Fury: 120%.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch gives +1 Max HP permanently.'; }
+  sp.passive = 'Every hit he takes gives 1 <span class="sp-mom">Fury</span> (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his <span class="sp-mom">Counter Punch</span> fires: 10 damage + 10% of his Max HP (upgraded: +5% of the target\'s Max HP), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury: an extra punch for 60% damage, at 20 Fury: 120%.<br>The Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it!<br>Block from other heroes: −50%. Starts with 60 Max HP; every Counter Punch gives +1 Max HP permanently (max +3 per fight).'; }
 /* ---------- Kartenbilder (alte Knockout-Bilder wiederverwendet, 2 neu) ---------- */
 { const A = (to, from) => { if(CARD_ART[from]) { CARD_ART[to] = CARD_ART[from]; SVG['card_' + to] = `<svg width="54" height="54" viewBox="0 0 54 54">${CARD_ART[from]}</svg>`; if(CARDS[to]) CARDS[to].art = () => SVG['card_' + to]; } };
   A('ko_gloves', 'heavyhands'); A('ko_standing', 'brickwall'); A('ko_mate', 'onetwo'); A('ko_strong', 'montage'); A('ko_focus', 'southpaw'); A('ko_corner', 'ropebounce');
@@ -198,7 +198,8 @@ knockoutPunch = async function(h){                                      // Count
     finally { histEnd(bh); } }
   h._gxCard = gxP; h._gxAtkType = gxT;
   if(toHp > 0 && !h.dead) heal(h, Math.floor(toHp * PUNCH_HEAL));          // Champion's Blood: heilt 10 % des Schadens aufs Leben (fehlte seit dem Umbau 30.11.)
-  if(nHits && !h.dead && !PREVIEW){ h.maxHp += 1; h.hp += 1; floatText(h, '+1 Max HP', 'heal-f'); } else if(nHits && !h.dead){ h.maxHp += 1; h.hp += 1; }   // +1 Max HP pro Einsatz
+  if(nHits && !h.dead){ if(!h.koHpG || h.koHpG.f !== S.fight) h.koHpG = {f:S.fight, n:0};   // 08.12. (Nutzer): hoechstens +3 Max HP pro Kampf
+    if(h.koHpG.n < KO_HP_CAP){ h.koHpG.n++; h.maxHp += 1; h.hp += 1; if(!PREVIEW) floatText(h, '+1 Max HP', 'heal-f'); } }   // +1 Max HP pro Einsatz
   if(h.status.koDown) delete h.status.koDown;
   h.koFocus = null; h.koTimes = 0; h.koFeint = false; h.koLast = false; h.koAM = false; h.koOver = false; h.koOverFury = 0;
   (S.enemies || []).forEach(e => { if(e.status.koFocused){ delete e.status.koFocused; updateUnit(e); } });
@@ -292,7 +293,7 @@ furyTipHTML = function(h){                                               // 07.1
   Hl.push(row('10% of the damage that gets through Block', `${rng(Math.floor(lo.toHp * PUNCH_HEAL), Math.floor(hi.toHp * PUNCH_HEAL))}`));
   if(s.punchLeech) Hl.push(row(`Vampire <i>(per hit, max ${s.punchLeechCap})</i>`, `${s.punchLeech}`));
   if(s.punchLs) Hl.push(row('Blood gem <i>(of each hit)</i>', `${s.punchLs}%`));
-  Hl.push(row('Max HP <i>(per Counter Punch)</i>', '+1'));
+  Hl.push(row(`Max HP <i>(per Counter Punch, ${Math.max(0, KO_HP_CAP - (h.koHpG && h.koHpG.f === S.fight ? h.koHpG.n : 0))} of ${KO_HP_CAP} left this fight)</i>`, (h.koHpG && h.koHpG.f === S.fight && h.koHpG.n >= KO_HP_CAP) ? '+0' : '+1'));
   const T = [...lo.byT.keys()];
   const next = T.length ? T.map(t => { const a = lo.byT.get(t), b = hi.byT.get(t) || a, mh = lo.mainBy && lo.mainBy.get(t) || 0;
       const ta = a.hp + a.blk, tb = b.hp + b.blk, sub = [lo.bonus ? `punch ${mh} + bonus ${ta - mh}` : a.hits.length > 1 ? `${a.hits.length} hits` : '', a.blk ? `${a.blk} absorbed by Block` : ''].filter(Boolean).join(', ');
@@ -349,6 +350,7 @@ STATUS.reach.tip = n => `Reach: the next Counter Punch hits ${n} more enem${n > 
 STATUS.training.tip = n => `Training (buff): your Counter Punch deals +${n} damage per hit.`;
 GEM_TYPES.bellgem.fx = () => 'Counter Punch only: +1 hit';
 async function koFireOnce(h){ const hi = histBegin(h, 'Counter Punch', true); try { await koFireOnce0(h); } finally { histEnd(hi); } }
+const KO_HP_CAP = 3;
 async function koFireOnce0(h){                                           // genau ein Counter Punch sofort (Last Resort), ignoriert Verzögerung
   if(h.dead || h.spec !== 'knockout' || (h.status.fury || 0) < FURY_NEED || !alive().length) return;
   h.koOverFury = h.status.fury; h.status.fury = 0;                  // 02.12.: gesamte Fury wird verbraucht updateUnit(h);

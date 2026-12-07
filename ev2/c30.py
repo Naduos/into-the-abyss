@@ -47,6 +47,7 @@ _files += ['recap.js']   # 07.12.: Run-Recap-Bildschirm (Sieg/Niederlage), Track
 _files += ['escnomenu.js']   # 07.12.: Esc oeffnet im Hauptmenue kein Pausenmenue
 _files += ['resumehand.js']   # 07.12.: Resume Turn zeigt wieder die eigene Hand (zuletzt gewaehlter eigener Held)
 _files += ['gripinc.js']   # 08.12.: Gripped-Schaden in der Schadensvorschau des Helden
+_files += ['gemgrove.js']   # 08.12.: Grove-Gem +25 %
 _files += ['hardart.js']   # 07.12.: Hart-Modus Grafik: HARD_ICON (16 Passiv-Symbole), Bleed-Debuff-Animation + Klang auf Helden; vor hardmode.js
 _files += ['floatfx2.js']   # 06.12.: Schwebetexte Teil 2: 139 Muster -> Animation statt Text (Mapping FX2_MAP), muss die aeusserste floatText-Huelle bleiben
 _js = '\n'.join(open(_D + f).read() for f in _files)
