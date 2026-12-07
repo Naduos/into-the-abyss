@@ -156,7 +156,7 @@ sgAdd({
 }, 'popidol');
 /* Soulforger: Tailored Gifts */
 Object.assign(SOUL_CARDS, {
-  giftsong:  {name:'Gift of Song',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', allyTarget:true, ax:{sgHeal:5, sgCheerAny:2}, txt:() => ['Heal 5 HP.', 'A Singer on your team gains 2 Cheer.']},
+  giftsong:  {name:'Gift of Song',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', allyTarget:true, ax:{sgHeal:5, sgCheerAny:2}, txt:(s, x, b) => [`Heal ${SGV(x.sgHeal, b('sgHeal'))} HP.`, `A Singer on your team gains ${SGV(x.sgCheerAny, b('sgCheerAny'))} Cheer.`]},
   gifthype:  {name:'Gift of Hype',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', ax:{sgGiftHype:1}, txt:() => ['Gain 1 Cheer and 1 Boo.'], draw:1},
   giftfame:  {name:'Gift of Fame',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'attack', dmg:6, ax:{sgCheer:3}, txt:(s, x) => [`Gain ${x.sgCheer} Cheer.`]},
 });

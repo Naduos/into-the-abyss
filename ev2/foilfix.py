@@ -38,11 +38,11 @@ function foilBuffText(t){                                                  // Wi
   return t.replace(/<b class="up">([^<]*)<\\/b>/g, '$1')
     .replace(/(\\d+)% more/g, (m, v) => B(+v, 1) + '% more').replace(/heal (\\d+)(?! *%)/g, (m, v) => 'heal ' + B(+v)).replace(/Lifesteal (\\d+)%/g, (m, v) => 'Lifesteal ' + B(+v, 1) + '%')
     .replace(/(\\d+) (turns?) longer/g, (m, v, w) => B(+v) + ` ${+v > 1 || fx(+v) > 1 ? 'turns' : 'turn'} longer`)
-    .replace(new RegExp('(^|[^\\\\w])(\\\\+?)(\\\\d+)(%?)(?=(\\\\s*' + UNIT + ')?)', 'g'), (m, a, plus, num, pc, off, unit) => {
+    .replace(new RegExp('(^|[^\\\\w])(\\\\+?)(\\\\d+(?:\\\\.\\\\d+)?)(%?)(?=(\\\\s*' + UNIT + ')?)', 'g'), (m, a, plus, num, pc, off, unit) => {
       const v = +num, pre = t; if(pc && !plus) return m;                    // Prozent ohne + = Schwelle
       if(!plus && !unit) return m;                                           // Zahl ohne Einheit/+ (Runden, "after 4") bleibt
       if(/(after|every|each|first|last|below|above|Below|Above)\\s*$/.test(a)) return m;
-      let w = fx(v); if(pc) w = Math.min(100, w); return `${a}${plus}<b class="up">${w}</b>${pc}`; });
+      let w = Number.isInteger(v) ? fx(v) : Math.round(v * 1.5 * 100) / 100; if(pc) w = Math.min(100, w); return `${a}${plus}<b class="up">${w}</b>${pc}`; });
 }
 function applyFoil(s, d){""")
 # Foil-Faktor der Stufen-Buffs: bcp liefert Kopien × Foil; Ergebnisse runden
