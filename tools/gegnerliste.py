@@ -3,13 +3,13 @@ from playwright.async_api import async_playwright
 JS = r"""(()=>{
 const ATK={normal:'Angriff',front:'Front Attack',back:'Back Attack',aoe:'Area Attack',splash:'Splash Attack',pierce:'Piercing Attack',exec:'Royal Execution'};
 const fmt = m => { const p=[];
-  if(m.dmg) p.push(`${ATK[m.atk||'normal']||'Angriff'} ${m.dmg}${m.hits>1?'×'+m.hits:''}`);
+  if(m.dmg) p.push(`${ATK[m.atk||'normal']||'Angriff'} ${+m.dmg.toFixed(1)}${m.hits>1?'×'+m.hits:''}`);
   const k={block:'Block',taunt:'Taunt',bulwark:'Bulwark %',healLow:'heilt schwächsten Verbündeten',healAllies:'heilt alle Verbündeten',healSelf:'heilt sich',cleanse:'Cleanse (neuester Debuff, ganz)',cleanseHalf:'Cleanse (Hälfte aller Debuffs)',cleanseOwn:'',
    summon:'beschwört',rallyStr:'Stärke für alle Verbündeten',strength:'Stärke',poison:'Poison',rust:'Rust',burn:'Burn',brittle:'Brittle',weak:'Weak',vulnerable:'Vulnerable',drain:'Drain (−Energie)',hex:'Hex-Karten',
    leech:'Lebensraub',protect:'Block für schwächsten Verbündeten',blockAllies:'Block für alle Verbündeten',armorUp:'Rüstung +',thornsUp:'Thorns +',burrow:'gräbt sich ein (Intangible)',vanish:'verschwindet (Intangible)',aegis:'Aegis',needsAegis:'nur solange Aegis hält'};
   if(m.exec) p.push('trifft jeden Condemned-Helden einmal pro Stapel (danach Condemned 0; sonst: Block + Stärke 1)');
   if(m.cata) p.push('+3 Schaden pro Condemned-Stapel im Team');
-  if(m.layers) p.push(`Aegis-Schichten ${m.layers} (je ${m.aegis} Punkte, ein Treffer bricht höchstens eine Schicht)`);
+  if(m.layers) p.push(`Aegis-Schichten ${m.layers} (je ${+m.aegis.toFixed(1)} Punkte, ein Treffer bricht höchstens eine Schicht)`);
   if(m.charge) p.push('lädt (stellt 1 gebrochene Schicht her), Strahl feuert im nächsten Zug');
   if(m.perLayer) p.push(`+${m.perLayer} Schaden pro stehender Schicht`);
   if(m.rad) p.push(m.rad==='rollers'?'Radiance +1 pro Sun-Roller':`Radiance +${m.rad}`);
