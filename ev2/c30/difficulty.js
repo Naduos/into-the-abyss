@@ -181,25 +181,82 @@ function diffModToggle(id){
   try { localStorage.setItem(DIFF_MODS_KEY, JSON.stringify(HSEL.mods)); } catch(e){}
   diffSync();
 }
-function diffModsHtml(ctx){
-  const on = diffModsEff(ctx), guest = ctx && ctx.mode === 'guest';
-  const tiles = diffModList().map(id => {
-    const q = DIFF_MODS[id], ok = diffModOk(ctx, id), act = ok && on.includes(id);
-    return `<div class="dmt${act ? ' on' : ''}${ok ? '' : ' lock'}${guest ? ' ro' : ''}" data-dmod="${id}" role="button" aria-pressed="${act}" ${ok && !guest ? 'tabindex="0"' : ''}>
+/* 07.12.: Stufen-Optik nach Gesamtfaktor: a < x2.0, b ab x2.0 (Risse, rote Fackeln, erste Blutspuren, Glyphen), c ab x2.5
+   (mehr Risse, Blut rinnt, Pentagramm hinter dem Titel, Glut). Ebenen liegen immer im Fenster, die Stufe blendet sie per CSS ein/aus. */
+const diffTier = m => m >= 2.5 ? 'c' : m >= 2.0 ? 'b' : 'a';
+const _dfxCrk = (cls, d, vb) => `<svg class="fx-crk ${cls}" viewBox="${vb}" preserveAspectRatio="none">${d.map(x =>
+  `<path d="${x}" pathLength="1" class="k"/><path d="${x}" pathLength="1" class="h"/>`).join('')}</svg>`;
+const _dfxBl = 'M2 5Q8 1 15 4Q22 1 30 3Q38 2 38 6Q37 10 31 10L30 17Q29 21 27 17L26 11Q20 12 16 11L15 24Q14 28 12 24L11 11Q3 11 2 5Z';
+const _dfxGly = ['M12 3V21M6 8L12 3L18 8M7 16H17', 'M5 5L19 19M19 5L5 19M12 3V21', 'M7 4V20M7 12L17 4M7 12L17 20', 'M4 12Q12 4 20 12Q12 20 4 12ZM12 9V15', 'M12 21L4 6H20ZM12 3V12'];
+const DMOD_FX = (() => {
+  const gl = side => `<div class="fx-gly ${side}">${[0, 1, 2].map(i => { const g = _dfxGly[(side === 'l' ? i : i + 2) % 5];
+    return `<svg viewBox="0 0 24 24" style="animation-delay:${-i * 1.3 - (side === 'l' ? 0 : .6)}s"><path d="${g}" class="o"/><path d="${g}" class="i"/></svg>`; }).join('')}</div>`;
+  const st = (side, x, w, h, cls, dl) => `<i class="fx-st ${cls}" style="${side}:${x}px;width:${w}px;--h:${h};transition-delay:${dl}s"><b></b></i>`;
+  const ad = (x, h, cls) => { const L = 9 + h * 16; return `<svg class="fx-ad ${cls}" style="left:${x}%" viewBox="0 0 16 30"><path d="M0 0H16Q15 3 12 3.5Q10.5 4.5 10 7L9.6 ${L}Q9.4 ${L + 3.5} 8 ${L + 3.5}Q6.6 ${L + 3.5} 6.4 ${L}L6 7Q5.5 4.5 4 3.5Q1 3 0 0Z"/><path d="M7.4 7.5V${L - 1}" class="g"/></svg>`; };
+  let emb = ''; for(let i = 0; i < 18; i++){ const a = (i * 37) % 100, d = 5 + (i * 7) % 5, s = 2 + (i % 3);
+    emb += `<i class="${i % 4 === 3 ? 'ash' : ''}" style="left:${4 + a * .92}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${-(i * 1.7) % d}s;--dx:${(i % 5 - 2) * 9}px"></i>`; }
+  return `<div class="dmod-fx" aria-hidden="true"><i class="fx-dark"></i><i class="fx-red"></i>
+    ${_dfxCrk('tl b', ['M0 20L20 27L29 22L47 37L60 34L73 52L92 57', 'M47 37L50 51L58 61', 'M20 27L23 41'], '0 0 160 100')}
+    ${_dfxCrk('tl c', ['M92 57L108 72L121 69L138 88', 'M73 52L80 68L75 82', 'M29 22L44 10L60 8L70 1'], '0 0 160 100')}
+    ${_dfxCrk('tr b', ['M160 34L139 30L130 38L112 31L99 44L83 46L70 62', 'M112 31L109 17L116 8', 'M99 44L102 58'], '0 0 160 100')}
+    ${_dfxCrk('tr c', ['M70 62L54 70L46 86L30 92', 'M83 46L76 30L64 24', 'M130 38L134 54L126 66L128 80'], '0 0 160 100')}
+    ${_dfxCrk('bl c', ['M0 44L16 38L24 44L42 32L52 36L70 22L84 26', 'M42 32L40 18L48 8', 'M52 36L60 50'], '0 0 160 60')}
+    ${_dfxCrk('br c', ['M160 46L142 40L132 46L116 34L104 38L88 26L74 30', 'M116 34L120 20L112 10'], '0 0 160 60')}
+    ${gl('l')}${gl('r')}
+    <svg class="fx-cap l b" viewBox="0 0 40 30"><path d="${_dfxBl}"/><path d="M6 5Q11 3 15 5" class="g"/></svg>
+    <svg class="fx-cap r b" viewBox="0 0 40 30"><path d="${_dfxBl}"/><path d="M6 5Q11 3 15 5" class="g"/></svg>
+    ${st('left', 23, 4, .07, 'b', 0)}${st('left', 17, 3, .04, 'b', .2)}${st('right', 24, 4, .05, 'b', .1)}
+    ${st('left', 23, 4, .62, 'c', .1)}${st('left', 17, 3, .34, 'c', .4)}${st('left', 28, 3, .18, 'c', .6)}
+    ${st('right', 24, 4, .48, 'c', .2)}${st('right', 17, 3, .78, 'c', 0)}
+    ${ad(19, 0, 'b')}${ad(79, .3, 'b')}${ad(23, .6, 'c')}${ad(26.5, .15, 'c')}${ad(73, .8, 'c')}${ad(76, .1, 'c')}
+    <div class="fx-emb">${emb}</div></div>`;
+})();
+const DMOD_PENT = `<svg class="dmod-pent" viewBox="-50 -50 100 100" aria-hidden="true"><g class="pr">
+  <circle r="46" pathLength="1"/><circle r="40" pathLength="1"/>
+  <path d="M0 40L-23.5 -32.4L38 12.4L-38 12.4L23.5 -32.4Z" pathLength="1"/>
+  ${[0, 72, 144, 216, 288].map(a => `<path d="M-2 -43.5L0 -41.5L2 -43.5M0 -45V-42" transform="rotate(${a + 36})" pathLength="1"/>`).join('')}</g></svg>`;
+function diffModTile(ctx, id, on, guest){
+  const q = DIFF_MODS[id], ok = diffModOk(ctx, id), act = ok && on.includes(id);
+  return `<div class="dmt${act ? ' on' : ''}${ok ? '' : ' lock'}${guest ? ' ro' : ''}" data-dmod="${id}" role="button" aria-pressed="${act}" ${ok && !guest ? 'tabindex="0"' : ''}>
       <span class="dmt-ico">${diffModIcon(q.icon || id)}</span>
       <span class="dmt-txt"><span class="dmt-name">${DIFF_MOD_NAME[id] || q.name}</span><span class="dmt-desc">${q.desc || ''}</span></span>
       <span class="dmt-f">×${modFac(q.f || 1)}</span>${ok ? '' : '<span class="dmt-tag">Co-op only</span>'}</div>`;
-  }).join('');
-  const n = on.length;
-  return `<div class="dmod-box"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>
-    <div class="dmod-head"><i class="dmod-torch"></i>
+}
+const diffModFacHtml = (ctx, on) => `Total score <b>×${diffFac('hard', on)}</b><span>${on.length ? on.length + ' active' : 'none active'}${ctx && ctx.mode === 'guest' ? ', chosen by the host' : ''}</span>`;
+const diffModLay = ctx => diffModList().map(id => id + (diffModOk(ctx, id) ? '' : '!')).join(',') + '|' + (ctx && ctx.mode === 'guest');
+function diffModsHtml(ctx){
+  const on = diffModsEff(ctx), guest = ctx && ctx.mode === 'guest';
+  const tiles = diffModList().map(id => diffModTile(ctx, id, on, guest)).join('');
+  return `<div class="dmod-box t-${diffTier(diffScoreMult('hard', on))}"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>${DMOD_FX}
+    <div class="dmod-head">${DMOD_PENT}<i class="dmod-torch"></i>
       <div><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}</i>Hard Modifiers</div>
-      <div class="dmod-fac">Total score <b>×${diffFac('hard', on)}</b><span>${n ? n + ' active' : 'none active'}${guest ? ', chosen by the host' : ''}</span></div></div>
+      <div class="dmod-fac">${diffModFacHtml(ctx, on)}</div></div>
       <i class="dmod-torch r"></i></div>
     <div class="dmod-runes"><i></i><b></b><i></i></div>
     <div class="dmod-grid">${tiles}</div>
     <button class="mbtn b-pri dmod-done" data-dact="done">Done</button></div>`;
 }
+/* Fenster in place aktualisieren (Kacheln, Faktor, Stufe), damit die CSS-Uebergaenge laufen; neu aufbauen nur bei anderem Kachel-Satz */
+function diffModsPatch(o, ctx){
+  const box = o.querySelector('.dmod-box'), lay = diffModLay(ctx);
+  if(!box || o._lay !== lay){ o._lay = lay; o.innerHTML = diffModsHtml(ctx); diffModsFit(o); return; }
+  const on = diffModsEff(ctx);
+  o.querySelectorAll('.dmt').forEach(t => { const act = diffModOk(ctx, t.dataset.dmod) && on.includes(t.dataset.dmod);
+    t.classList.toggle('on', act); t.setAttribute('aria-pressed', act); });
+  const f = box.querySelector('.dmod-fac'); if(f) f.innerHTML = diffModFacHtml(ctx, on);
+  const tr = 't-' + diffTier(diffScoreMult('hard', on));
+  if(!box.classList.contains(tr)){ box.classList.remove('t-a', 't-b', 't-c'); box.classList.add(tr); }
+}
+/* Platz: passt das Raster nicht, erst kompakter (cmp), dann noch kompakter (cmp2), sonst Scrollen nur im Kachelbereich */
+function diffModsFit(o){
+  const box = o && o.querySelector('.dmod-box'), g = box && box.querySelector('.dmod-grid'); if(!g) return;
+  box.classList.remove('cmp', 'cmp2', 'scr');
+  const over = () => g.scrollHeight > g.clientHeight + 1;
+  if(over()) box.classList.add('cmp');
+  if(over()) box.classList.add('cmp2');
+  if(over()) box.classList.add('scr');
+}
+window.diffModsFit = diffModsFit;
 function drawDiff(){
   const el = heroSelectEl(), ctx = HSEL.ctx; if(!el || !ctx) return;
   const bar = el.querySelector('.hs-bar'); if(!bar) return;
@@ -217,7 +274,7 @@ function drawDiff(){
   }
   const o = el.querySelector('.dmod');
   if(o && cur !== 'hard') o.remove();
-  else if(o && o._sig !== sig){ o._sig = sig; o.innerHTML = diffModsHtml(ctx); }
+  else if(o && o._sig !== sig){ o._sig = sig; diffModsPatch(o, ctx); }
 }
 if(!window._diffClick){
   window._diffClick = 1;
@@ -227,7 +284,7 @@ if(!window._diffClick){
     if(t.dataset.dmod){ diffModToggle(t.dataset.dmod); return; }
     const el = heroSelectEl(), a = t.dataset.dact;
     if(a === 'mods' && !el.querySelector('.dmod')){
-      const o = document.createElement('div'); o.className = 'dmod'; o.innerHTML = diffModsHtml(HSEL.ctx); el.appendChild(o);
+      const o = document.createElement('div'); o.className = 'dmod'; o._lay = diffModLay(HSEL.ctx); o.innerHTML = diffModsHtml(HSEL.ctx); el.appendChild(o); diffModsFit(o);
       o.addEventListener('click', e => { if(e.target === o) o.remove(); });
     } else if(a === 'done'){ const o = el.querySelector('.dmod'); if(o) o.remove(); }
   });
@@ -235,6 +292,7 @@ if(!window._diffClick){
     const t = ev.target; if(!t || !t.dataset || !t.dataset.dmod || (ev.key !== 'Enter' && ev.key !== ' ')) return;
     ev.preventDefault(); diffModToggle(t.dataset.dmod);
   });
+  let _rz = 0; window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { const o = document.querySelector('#heroSelect .dmod'); if(o) diffModsFit(o); }, 120); });
 }
 { const _d = drawHeroSelect; drawHeroSelect = function(){ const r = _d.apply(this, arguments); try { drawDiff(); } catch(e){ console.warn('diff', e); } return r; }; }
 { const _ld = lobbyData; lobbyData = function(){ const d = _ld.apply(this, arguments); d.diff = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; d.mods = d.diff === 'hard' ? diffModsEff({mode:'host'}) : []; return d; }; }
