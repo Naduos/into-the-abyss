@@ -238,7 +238,7 @@ function recapShow(won, instant){
     const h = x.h, v = x.v, dead = !!h.dead, pct = Math.round(Math.max(0, h.hp) / Math.max(1, h.maxHp) * 100), sp = h.spec && specOf(h.id, h.spec), cls = (HEROES[clsOf(h.id)] || {}).name || '';
     const art = (h.spec === 'acolyte' ? SPEC_ART['acolyte_' + corruptStage(h)] : (h.spec && SPEC_ART[h.spec])) || SVG[h.key] || '';
     const cards = rcTopCards(h).map(([k, n]) => {
-      let c = (h.deck || []).filter(d => d.key === k).sort((a, b) => ((b.upgraded ? 1 : 0) + (isFoil(b) ? 1 : 0)) - ((a.upgraded ? 1 : 0) + (isFoil(a) ? 1 : 0)))[0] || {id:'rc' + k, key:k, gems:[]};
+      let c = (h.deck || []).filter(d => d.key === k).sort((a, b) => ((b.gems || []).length - (a.gems || []).length) || (((b.upgraded ? 1 : 0) + (isFoil(b) ? 1 : 0)) - ((a.upgraded ? 1 : 0) + (isFoil(a) ? 1 : 0))))[0] || {id:'rc' + k, key:k, gems:[]};
       const pb = CD_BUILD; CD_BUILD = true; let html = '';
       try { const el = makeCard(c); el.style.cssText += ';position:relative;margin:0;transform:none;left:auto;top:auto'; html = el.outerHTML; } catch(e){ html = `<div class="rc-nocard">${rcEsc((CARDS[k] || {}).name || k)}</div>`; }
       CD_BUILD = pb; RC_OBJ.push(c);
