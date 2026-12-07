@@ -108,3 +108,4 @@
 .rc-btns button svg{width:18px;height:18px}
 .rc-wait{font:600 14px Inter;color:#a89cbc}
 .rc-back{position:absolute;left:18px;top:14px;right:auto;bottom:auto;width:auto;min-width:0;z-index:5;height:38px;padding:0 18px;border-radius:10px;font:800 15px Cinzel,serif;cursor:pointer}
+.rc-hl{min-width:0;flex:1 1 auto}.rc-sub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}

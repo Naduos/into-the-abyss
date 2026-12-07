@@ -279,8 +279,8 @@ function recapShow(won, instant){
   const el = document.createElement('div'); el.id = 'rcp'; el.className = won ? 'win' : 'lose';
   el.innerHTML = `<div class="rc-head">
     <div class="rc-hl"><div class="rc-title">${won ? 'VICTORY' : 'DEFEAT'}</div>
-      <div class="rc-diff" title="Difficulty: ${rcEsc(DIFFS[S.difficulty] ? DIFFS[S.difficulty].name : 'Normal')}"><i class="dico dico-s">${diffIcon(S.difficulty || 'normal')}</i>${rcEsc(DIFFS[S.difficulty] ? DIFFS[S.difficulty].name : 'Normal')}</div>
       <div class="rc-sub">${won ? RC_ICON.crown : RC_ICON.skull}<span>${subTxt}</span></div></div>
+    ${typeof diffRunBlock === 'function' ? diffRunBlock() : ''}
     <div class="rc-stats">${stats.map(([l, v], i) => `<div class="rc-st rc-pan${i === 3 ? ' lb' : ''}"><small>${l}</small><b>${i === 3 ? LB_TROPHY : ''}${v}</b></div>`).join('')}</div>
   </div>
   <div class="rc-jr rc-pan"><div class="rc-jh">THE JOURNEY<span>Hover a room for details</span></div><div class="rc-bios">${jr}</div></div>

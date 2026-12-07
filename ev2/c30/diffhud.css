@@ -1,0 +1,23 @@
+/* Schwierigkeit im Run (Topbar) und im Recap-Kopf */
+.dh-top{position:relative;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 5px;margin-right:2px;border-radius:12px;cursor:help;opacity:.85}
+.dh-top .dico{width:18px;height:18px}
+.dh-top small{font:800 11px/1 Inter,sans-serif;color:#ffd0c8;min-width:9px;text-align:center}
+.dh-top.dh-normal{opacity:.6}.dh-top.dh-normal .dico{filter:saturate(.5)}
+.dh-top.dh-easy{opacity:.75}
+.dh-top.dh-hard{opacity:1;background:rgba(120,20,16,.45);box-shadow:inset 0 0 0 1px rgba(255,110,90,.4)}
+.dh-top:hover{opacity:1}
+.dh-rc{flex:none;display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:5px 12px;margin-right:6px;border-radius:12px;border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.035);cursor:help;max-width:290px}
+.dh-r1{display:flex;align-items:center;gap:7px;font:700 13px Inter,sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+.dh-r1 .dico{width:22px;height:22px}
+.dh-r1 span{margin-left:2px;font:800 15px Cinzel,serif;letter-spacing:.5px;color:#ecd9a4}
+.dh-easy .dh-r1 b{color:#7ed87e}.dh-normal .dh-r1 b{color:#a9a2b8}.dh-hard .dh-r1 b{color:#ff7a6a}
+.dh-hard{border-color:rgba(255,110,90,.28)}
+.dh-r2{display:flex;flex-wrap:wrap;gap:3px;pointer-events:auto}
+.dh-r2 .dh-m{width:20px;height:20px;pointer-events:auto;border-radius:50%;background:rgba(0,0,0,.35);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.dh-r2 .dh-m:hover{box-shadow:inset 0 0 0 1px #ff8a5a}
+#tip:has(.dtip-run){max-width:300px}
+#tip .dh-tmods{margin-top:7px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:6px}
+#tip .dh-trow{display:flex;gap:7px;align-items:flex-start;font-size:12px;line-height:1.35}
+#tip .dh-trow .dico{width:24px;height:24px;margin-top:1px}
+#tip .dh-trow b{display:inline;margin:0;color:#ffd9a8}
+#tip .dh-trow em{font-style:normal;font-weight:700;color:#ffcf6a;font-size:11px}
