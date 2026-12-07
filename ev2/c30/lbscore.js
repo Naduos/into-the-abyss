@@ -3,6 +3,7 @@
    Eingabe: run = {fl:[[raum, 'n'|'e'|'b', zuege], ...] gewonnene Kaempfe, ol:[raum, ...] Raeume ohne Kampf, deaths, won, difficulty}
    Raeume 1..40, 4 Akte (Biome) a 10 Raeume, Boss in Raum 10/20/30/40. Alle Zahlen ganzzahlig gerundet. */
 const LB_DIFFS = {easy:{name:'Easy', f:0.6, on:true}, normal:{name:'Normal', f:1, on:true}, hard:{name:'Hard', f:1.5, on:true}};   // Faktor je Stufe (Modifikatoren spaeter hier)
+const LB_DM_MAX = 20;   // Obergrenze des Gesamtfaktors (Hard-Modifier/kuenftige Affixe); Worker prueft zusaetzlich dm <= 1.5 * 2^Modifier
 const LB_ROOMS_PER_ACT = 10, LB_ROOMS_MAX = 40, LB_TURNS_CAP = 60;
 const LB_FIGHT_BASE = [100, 150, 210, 280];      // Basispunkte eines normalen Kampfes im Akt 1..4 (Raum 1 des Akts)
 const LB_ROOM_RAMP = 0.04;                       // +4 % je Raum im Akt (Raum 10 = +36 %)
@@ -26,7 +27,7 @@ function lbBreakdown(run){   // Aufschluesselung der Punkte (fuer die Detailansi
   for(const r of run.ol || []){ other += lbOtherPts(r); maxRoom = Math.max(maxRoom, r); }
   const raw = fights + other, pen = Math.min(raw * LB_DEATH_CAP, (run.deaths || 0) * LB_DEATH_PEN);
   const win = run.won ? LB_WIN_BONUS : 0, clear = run.won && maxRoom >= LB_ROOMS_MAX ? LB_CLEAR_BONUS : 0;
-  const d = LB_DIFFS[run.difficulty] || LB_DIFFS.normal, fm = run.dm > 0 && run.dm <= 3 ? run.dm : d.f;   // dm = beim Start gesicherter Gesamtfaktor (Stufe x Modifier)
+  const d = LB_DIFFS[run.difficulty] || LB_DIFFS.normal, fm = run.dm > 0 && run.dm <= LB_DM_MAX ? run.dm : d.f;   // dm = beim Start gesicherter Gesamtfaktor (Stufe x Modifier)
   return {fights, other, pen, win, clear, f:fm, maxRoom, total:Math.max(0, Math.round((raw - pen + win + clear) * fm))};
 }
 const lbScore = run => lbBreakdown(run).total;

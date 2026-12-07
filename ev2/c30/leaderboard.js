@@ -59,7 +59,7 @@ function lbBuild(won){
   const D = rsData(), stats = {own, rt:Math.round((rs.ms || 0) / 1000), rounds:D.rounds || 0, ev:rs.events || 0, sh:rs.shops || 0, ca:rs.camps || 0, kN:rs.kN || 0, kE:rs.kE || 0, kB:rs.kB || 0, bio:(rs.biomes || []).length || 1,
     h:D.heroes.map(({h, v}) => { const o = {dead:h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) o[k] = Math.max(0, Math.round(v[k] || 0)); o.d = lbPackDeck(h.deck); return o; })};
   const {fl, ol} = lbRooms(rs.fl, rs.ol);
-  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined, fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0,
+  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined, mods:S.difficulty === 'hard' && Array.isArray(S.diffMods) ? S.diffMods.slice(0, 30) : undefined, fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0,
     version:(window.GAME_VER && window.GAME_VER.label) || 'dev', run_id:rid};
   run.score = lbScore(run);   // nur zur Anzeige, der Server rechnet selbst
   return {run, needName};
@@ -215,7 +215,7 @@ function lbTeam(names, classes, own){
 const lbTime = s => { s = Math.round(s || 0); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), p = n => String(n).padStart(2, '0'); return h ? `${h}:${p(m)}:${p(s % 60)}` : `${m}:${p(s % 60)}`; };
 function lbDetailHtml(d){
   const st = d.stats || {}, n = (d.classes || []).length, has = Array.isArray(st.h) && st.h.length === n && n > 0, df = LB_DIFFS[d.difficulty] || LB_DIFFS.normal;
-  const bd = Array.isArray(st.fl) ? lbBreakdown({fl:st.fl, ol:st.ol || [], deaths:d.deaths, won:d.won, difficulty:d.difficulty}) : null, f = bd ? bd.f : 1, R = x => lbFmt(Math.round(x * f));
+  const bd = Array.isArray(st.fl) ? lbBreakdown({fl:st.fl, ol:st.ol || [], deaths:d.deaths, won:d.won, difficulty:d.difficulty, dm:st.dm}) : null, f = bd ? bd.f : 1, R = x => lbFmt(Math.round(x * f));
   const room = bd ? bd.maxRoom : 0, kills = (st.kN || 0) + (st.kE || 0) + (st.kB || 0);
   const tiles = [['Result', d.won ? 'Victory' : 'Defeat', d.won ? (room >= LB_ROOMS_MAX ? 'dungeon cleared' : 'left the abyss') : 'fell in act ' + (d.act || 1)],
     ['Reached', room ? `Room ${room}<small>/${LB_ROOMS_MAX}</small>` : 'Act ' + (d.act || 1), room ? 'act ' + lbAct(room) + ' of 4' : ''],

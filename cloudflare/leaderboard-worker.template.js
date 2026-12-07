@@ -48,7 +48,11 @@ function lbValidate(b){
   const won = b.won ? 1 : 0;
   if(won && !bosses) return {err: 'won without boss'};
   const maxRoom = Math.max(used.size ? Math.max(...used) : 1, isInt(b.room, 1, LB_ROOMS_MAX) && b.room <= (used.size ? Math.max(...used) : 0) + 1 ? b.room : 1);
-  const run = {players, names, classes, difficulty, fl, ol, deaths: b.deaths, won};
+  /* Gesamtfaktor dm + Modifier-ids: easy/normal immer Basisfaktor; hard: Basis <= dm <= min(LB_DM_MAX, 1.5 * 2^Anzahl(mods)), sonst Basisfaktor */
+  const mods = Array.isArray(b.mods) ? b.mods.slice(0, 30).filter(x => typeof x === 'string' && /^[a-zA-Z0-9_]{1,40}$/.test(x)) : [];
+  const base = LB_DIFFS[difficulty].f, dmIn = Number(b.dm);
+  const dm = difficulty === 'hard' && Number.isFinite(dmIn) && dmIn >= base && dmIn <= LB_DM_MAX && dmIn <= base * Math.pow(2, mods.length) + 1e-9 ? Math.round(dmIn * 1000) / 1000 : base;
+  const run = {players, names, classes, difficulty, dm, mods: difficulty === 'hard' ? mods : [], fl, ol, deaths: b.deaths, won};
   return {run, runId, raw: b, fights: fl.length, elites, bosses, events: ol.length, turns, act: lbAct(maxRoom), version: String(b.version || '').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 20)};
 }
 
@@ -77,6 +81,8 @@ function lbStats(b, v){
     o.h = st.h.map(h => { const q = {dead: h && h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) q[k] = statNum(h && h[k]); q.d = lbDeck(h && h.d); return q; });
     if(Array.isArray(st.own) && st.own.length === v.run.players && st.own.every(i => isInt(i, 0, v.run.names.length - 1))) o.own = st.own;
     o.fl = v.run.fl; o.ol = v.run.ol;
+    if(v.run.mods.length) o.mods = v.run.mods;
+    if(v.run.dm !== LB_DIFFS[v.run.difficulty].f) o.dm = v.run.dm;
     const out = JSON.stringify(o);
     if(out.length <= STAT_BYTES) return out;
     for(const q of o.h) q.d = [];   // zu gross: Decks weglassen, Zahlen behalten
