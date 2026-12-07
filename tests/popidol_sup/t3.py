@@ -1,5 +1,5 @@
 import asyncio, sys, json
-sys.path.insert(0,'/tmp/idolsup/t'); from lib import *
+sys.path.insert(0,"/home/claude/dev/tests/popidol_sup"); from lib import *
 JS = r"""async () => {
   const R = []; const ok = (n, c, x) => R.push([c ? 'OK ' : 'FAIL', n, c ? '' : JSON.stringify(x)]);
   const I = T.idol(), K = T.ally(0), G = T.ally(1), M = T.ally(2);

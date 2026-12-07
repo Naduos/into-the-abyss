@@ -1,11 +1,11 @@
 import asyncio, sys, json
-sys.path.insert(0,'/tmp/idolsup/t'); from lib import *
+sys.path.insert(0,"/home/claude/dev/tests/popidol_sup"); from lib import *
 JS = r"""async () => {
   const R = []; const ok = (n, c, x) => R.push([c ? 'OK ' : 'FAIL', n, c ? '' : JSON.stringify(x)]);
   const I = T.idol(), K = T.ally(0), G = T.ally(1), M = T.ally(2);
   const cheer = () => sgS(I).cheer, setCh = n => { sgS(I).cheer = n; };
   const hpAll = () => { for(const u of heroList()){ u.hp = u.maxHp; u.block = 0; } for(const e of S.enemies){ e.maxHp = e.hp = 9999; } };
-  const clearSpot = () => { for(const u of heroList()){ delete u.status.sgSpotT; delete u.status.sgStarMade; } };
+  const clearSpot = () => { S.sgSpot = []; for(const u of heroList()){ delete u.status.sgSpotT; delete u.status.sgStarMade; delete u.status.sgSpotlight; } };
   hpAll();
   // Stadium Lights
   clearSpot(); await T.play(I.id, 'sgstadium', {upgraded:true}, null);

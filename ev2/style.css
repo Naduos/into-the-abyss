@@ -89,7 +89,8 @@
 #roomScreen.event .evm:not(.evm-buddy) .evm-head h2,#roomScreen.event .evm:not(.evm-buddy)>.evx-note{text-shadow:0 2px 6px rgba(0,0,0,.85)}
 /* Fenster ohne eigene Szenen-Ebene (Anomalie innen): Szene wird dahinter eingesetzt (ev2/c30/evscene.js) */
 #roomScreen.evs-on{isolation:isolate}
-#roomScreen.evs-on>.evs-back{position:fixed;inset:0;z-index:-2;filter:blur(4px) brightness(.5) saturate(.9);transform:scale(1.03)}
+#roomScreen.evs-on>.evs-back{position:fixed;inset:0;z-index:-2;filter:blur(4px) brightness(.5) saturate(.9)}
+#roomScreen.evs-on>.evs-back>svg{transform:scale(1.03)}   /* 07.12.: Skalierung am SVG (Container clippt), sonst +19 px horizontales Scrollen */
 #roomScreen.evs-on>.evs-shade{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(180deg,rgba(6,4,12,.8) 0,rgba(6,4,12,.45) 170px,rgba(6,4,12,.3) 50%,rgba(6,4,12,.55) 100%)}
 .ev2-cgrid{display:flex;flex-wrap:wrap;gap:18px 14px;justify-content:center;padding-top:10px}
 .ev2-cgrid>.card{position:relative;margin:0}

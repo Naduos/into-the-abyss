@@ -1,10 +1,10 @@
 import asyncio, sys, json
-sys.path.insert(0,'/tmp/idolsup/t'); from lib import *
+sys.path.insert(0,"/home/claude/dev/tests/popidol_sup"); from lib import *
 JS = r"""async () => {
   const R = []; const ok = (n, c, x) => R.push([c ? 'OK ' : 'FAIL', n, c ? '' : JSON.stringify(x)]);
   const I = T.idol(), K = T.ally(0), G = T.ally(1), M = T.ally(2);
   const hpAll = () => { for(const u of heroList()){ u.hp = u.maxHp; u.block = 0; u.energy = 6; } for(const e of S.enemies){ e.maxHp = e.hp = 9999; } };
-  const clear = () => { for(const u of heroList()){ for(const k of ['sgSpotT','sgStarMade','sgSpotlight','weak','power','sgDrawNext','sgFanFav','sgAfterglow','sgResid','sgCrowd','sgShare']) delete u.status[k]; u.bcopy={}; u.bcl={}; } S.sgSpot = []; delete S.piShare; hpAll(); sgS(I).cheer = 8; };
+  const clear = () => { for(const u of heroList()){ for(const k of ['sgSpotT','sgStarMade','sgSpotlight','weak','power','sgDrawNext','sgFanFav','sgAfterglow','sgResid','sgCrowd','sgShare']) delete u.status[k]; u.bcopy={}; u.bcl={}; } sgS(I).turnCheer = 0; S.sgSpot = []; delete S.piShare; hpAll(); sgS(I).cheer = 8; };
   const VS = [['N',{}],['U',{upgraded:true}],['F',{foil:true}],['FU',{foil:true,upgraded:true}]];
   const exp = {gs:[[1,1],[1,1],[2,2],[2,2]], fw:[[4,4],[6,5],[6,6],[9,8]], pm:[2,2,3,3], solo:[2,3,3,5], gl:[5,7,8,11], br:[2,3,2,3], st:[1,2,1,2], ss:[5,7,8,11], res:[15,10,12,8], ff:[1,1,2,2], ag:[1,1,2,2], cw:[4,4,3,3], cost:{sgguestspot:[1,1,1,1], sgfanwall:[1,1,1,1], sgextset:[0,0,0,0], sgpassmic:[1,0,1,0], sgsolo:[1,1,1,1], sgglowup:[1,1,1,1], sgbigreveal:[0,0,0,0], sgmeetsplit:[3,3,3,3], sgfanfav:[2,1,2,1], sgafterglow:[2,1,2,1], sgstadium:[2,2,1,1], sgshowstop:[2,2,2,2], sgresidency:[3,3,3,3], sgstarmaker:[3,2,2,1], sgcrowdwild:[4,3,4,3]}};
   for(let i=0;i<4;i++){ const [l,v] = VS[i];

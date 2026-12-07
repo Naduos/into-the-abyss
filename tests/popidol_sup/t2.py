@@ -1,5 +1,5 @@
 import asyncio, sys, json
-sys.path.insert(0,'/tmp/idolsup/t'); from lib import *
+sys.path.insert(0,"/home/claude/dev/tests/popidol_sup"); from lib import *
 JS = r"""async () => {
   const R = []; const ok = (n, c, x) => R.push([c ? 'OK ' : 'FAIL', n, c ? '' : JSON.stringify(x)]);
   const I = T.idol(), K = T.ally(0), G = T.ally(1), M = T.ally(2);
@@ -19,8 +19,8 @@ JS = r"""async () => {
   ok('A idol target rejected', !T.st(I,'sgSpotT'), I.status);
   ok('A no hero got timed', !T.st(K,'sgSpotT'));
   // foil / upgrade
-  await T.play(I.id, 'sgguestspot', {foil:true}, K.id);
-  ok('A foil 2 rounds', T.st(K,'sgSpotT') === 2, K.status);
+  await T.play(I.id, 'sgguestspot', {foil:true}, M.id);
+  ok('A foil 2 rounds', T.st(M,'sgSpotT') === 2, M.status);
   // J. all spotlight heroes get bonus
   const all = sgSpotAll().map(u => u.id);
   ok('J spot set = main + timed', all.includes(K.id) && all.includes(G.id) && all.length >= 2, all);

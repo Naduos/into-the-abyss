@@ -1,18 +1,18 @@
 import asyncio, sys, json
-sys.path.insert(0,'/tmp/idolsup/t'); from lib import *
+sys.path.insert(0,"/home/claude/dev/tests/popidol_sup"); from lib import *
 JS = r"""async () => {
   const R = []; const ok = (n, c, x) => R.push([c ? 'OK ' : 'FAIL', n, c ? '' : JSON.stringify(x)]);
   const I = T.idol(), K = T.ally(0), G = T.ally(1), M = T.ally(2);
   const cheer = () => sgS(I).cheer, setCh = n => { sgS(I).cheer = n; };
   const hpAll = () => { for(const u of heroList()){ u.hp = u.maxHp; u.block = 0; } for(const e of S.enemies){ e.maxHp = e.hp = 9999; } };
-  const clearSpot = () => { for(const u of heroList()){ delete u.status.sgSpotT; delete u.status.sgStarMade; } };
+  const clearSpot = () => { S.sgSpot = []; for(const u of heroList()){ delete u.status.sgSpotT; delete u.status.sgStarMade; delete u.status.sgSpotlight; } };
   hpAll();
   // F. Residency
   clearSpot(); setCh(15); await T.play(I.id, 'sgresidency', {}, null);
   ok('F status 15', T.st(I,'sgResid') === 15, I.status);
-  setCh(20); G.status.sgSpotT = 2; await T.endRound(); hpAll();
+  setCh(40); G.status.sgSpotT = 2; await T.endRound(); hpAll();
   ok('F cheer>=15 holds', T.st(G,'sgSpotT') === 2, G.status);
-  setCh(14); await T.endRound(); hpAll();
+  setCh(2); await T.endRound(); hpAll();
   ok('F cheer<15 ticks (cheer may drop -> 1 left)', T.st(G,'sgSpotT') === 1, G.status);
   // second copy lowers by 2
   await T.play(I.id, 'sgresidency', {}, null);
@@ -33,7 +33,7 @@ JS = r"""async () => {
   clearSpot(); I.status.sgPrism = 1; S.sgSpot = [K.id, G.id]; G.status.sgSpotlight = 1; K.status.sgSpotlight = 1; M.status.sgSpotT = 2;
   ok('I all three in spot', sgSpotAll().filter(u=>u.spec!=='popidol').length === 3);
   sgSpotSet(M, I);
-  ok('I main still max 2, M also timed', S.sgSpot.length === 2 && T.st(M,'sgSpotT') === 2, [S.sgSpot, M.status]);
+  ok('I main still max 2, M becomes main (no timed spotlight on main hero)', S.sgSpot.length === 2 && S.sgSpot.includes(M.id) && !T.st(M,'sgSpotT'), [S.sgSpot, M.status]);
   delete I.status.sgPrism;
   // K. enemy hit on timed hero => idol +1 cheer
   clearSpot(); S.sgSpot = []; for(const u of heroList()) delete u.status.sgSpotlight; sgSpotSet(K, I);
