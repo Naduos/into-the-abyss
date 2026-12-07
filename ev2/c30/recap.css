@@ -83,8 +83,8 @@
 .rc-cs{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;justify-content:center}
 .rc-cards{display:flex;justify-content:space-between;align-items:flex-start;width:100%;max-width:300px;margin:0 auto}
 .rc-mc{position:relative;display:flex;flex-direction:column;align-items:center}
-.rc-mcs{width:81px;height:80px;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
-.rc-mcs>.card{transform-origin:0 0!important;transform:scale(.58)!important;position:absolute!important;left:0!important;top:0!important}
+.rc-mcs{width:92px;height:90px;cursor:zoom-in;position:relative;overflow:hidden;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 92%);mask-image:linear-gradient(180deg,#000 55%,transparent 92%)}
+.rc-mcs>.card{transform-origin:0 0!important;transform:scale(.58)!important;position:absolute!important;left:11px!important;top:10px!important}
 .rc-cnt{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);padding:1px 9px;border-radius:9px;background:#1b1324;border:1px solid rgba(255,255,255,.14);font:700 12px Cinzel,serif;color:#ecd9a4}
 .rc-gems{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .rc-gem{display:flex;align-items:center;gap:8px;height:30px;padding:0 10px 0 6px;border-radius:8px;background:rgba(255,255,255,.04);min-width:0}
@@ -109,3 +109,9 @@
 .rc-wait{font:600 14px Inter;color:#a89cbc}
 .rc-back{position:absolute;left:18px;top:14px;right:auto;bottom:auto;width:auto;min-width:0;z-index:5;height:38px;padding:0 18px;border-radius:10px;font:800 15px Cinzel,serif;cursor:pointer}
 .rc-hl{min-width:0;flex:1 1 auto}.rc-sub span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+/* Grosse Karte beim Drueberfahren */
+#rcBig{position:fixed;z-index:1100;pointer-events:none;opacity:0;transition:opacity .12s;filter:drop-shadow(0 10px 28px rgba(0,0,0,.75))}
+#rcBig.show{opacity:1}
+#rcBig>.card{position:relative!important;margin:0!important;left:auto!important;top:auto!important;transform:none!important}
+#tip{z-index:1200!important}

@@ -233,6 +233,7 @@ function recapShow(won, instant){
       <div class="rc-bl"><em>${['I', 'II', 'III', 'IV'][bi]}</em>${bm && (done || cur) ? rcEsc(bm.name) : ''}${done ? '' : cur ? `` : ''}</div></div>`;
   }
   // ----- Helden -----
+  const RC_OBJ = [], RC_GOBJ = [];
   const heroHTML = x => {
     const h = x.h, v = x.v, dead = !!h.dead, pct = Math.round(Math.max(0, h.hp) / Math.max(1, h.maxHp) * 100), sp = h.spec && specOf(h.id, h.spec), cls = (HEROES[clsOf(h.id)] || {}).name || '';
     const art = (h.spec === 'acolyte' ? SPEC_ART['acolyte_' + corruptStage(h)] : (h.spec && SPEC_ART[h.spec])) || SVG[h.key] || '';
@@ -240,9 +241,9 @@ function recapShow(won, instant){
       let c = (h.deck || []).filter(d => d.key === k).sort((a, b) => ((b.upgraded ? 1 : 0) + (isFoil(b) ? 1 : 0)) - ((a.upgraded ? 1 : 0) + (isFoil(a) ? 1 : 0)))[0] || {id:'rc' + k, key:k, gems:[]};
       const pb = CD_BUILD; CD_BUILD = true; let html = '';
       try { const el = makeCard(c); el.style.cssText += ';position:relative;margin:0;transform:none;left:auto;top:auto'; html = el.outerHTML; } catch(e){ html = `<div class="rc-nocard">${rcEsc((CARDS[k] || {}).name || k)}</div>`; }
-      CD_BUILD = pb;
-      return `<div class="rc-mc"><div class="rc-mcs">${html}</div><div class="rc-cnt">×${rcFmt(n)}</div></div>`; }).join('');
-    const gems = rcGems(h).map((g, i) => `<div class="rc-gem" data-tip="${rcEsc(gemTitle(g))}">${gemSVG(Object.assign({}, g, {id:'rcg' + h.id + i}), 26)}<span>${rcEsc(GEM_TYPES[g.type].name)}</span></div>`).join('');
+      CD_BUILD = pb; RC_OBJ.push(c);
+      return `<div class="rc-mc"><div class="rc-mcs" data-rcc="${RC_OBJ.length - 1}">${html}</div><div class="rc-cnt">×${rcFmt(n)}</div></div>`; }).join('');
+    const gems = rcGems(h).map((g, i) => `<div class="rc-gem" data-rcg="${RC_GOBJ.push(g) - 1}" data-tip="${rcEsc(gemTitle(g))}">${gemSVG(Object.assign({}, g, {id:'rcg' + h.id + i}), 26)}<span>${rcEsc(GEM_TYPES[g.type].name)}</span></div>`).join('');
     const awh = (aw[h.id] || []).map(([k, t, s]) => `<div class="rc-aw" style="--a:${RC_AW[k][0]};--b:${RC_AW[k][1]}">${RC_ICON[k]}<b>${t}</b><span>${rcEsc(s)}</span></div>`).join('');
     const fell = h.dead ? (x.ex.fr ? `Fell in Room ${x.ex.fr}` : 'Fallen') : `${Math.max(0, h.hp)} / ${h.maxHp} HP`;
     return `<div class="rc-pan rc-hero${dead ? ' dead' : ''}">
@@ -288,13 +289,26 @@ function recapShow(won, instant){
   ${HL.length ? `<div class="rc-hls" style="grid-template-columns:repeat(${HL.length},1fr)">${HL.map(([t, i, m, s]) => `<div class="rc-h rc-pan">${i}<div class="rc-ht"><small>${t}</small><div>${m}</div><em>${s}</em></div></div>`).join('')}</div>` : ''}
   <div class="rc-btns"><button class="b-sec" id="rcFull">Full stats</button><button class="b-sec" id="rcLb">${LB_TROPHY}Leaderboard</button>${guest ? '<div class="rc-wait">Waiting for the host to start a new run…</div>' : '<button class="b-pri" id="rcNew">New run</button>'}<button class="b-sec" id="rcMenu">Main menu</button></div>`;
   stage.appendChild(el);
-  el.addEventListener('pointerdown', e => e.stopPropagation());
+  el.addEventListener('pointerdown', e => { e.stopPropagation(); const b = document.getElementById('rcBig'); if(b) b.remove(); });
   el.querySelector('#rcFull').onclick = () => rcFull(won);
   el.querySelector('#rcLb').onclick = () => lbOpen();
   el.querySelector('#rcMenu').onclick = () => rcMainMenu();
   { const nw = el.querySelector('#rcNew'); if(nw) nw.onclick = () => { if(nw.disabled) return; nw.disabled = true; setTimeout(() => { nw.disabled = false; }, 2500); restartRun(); }; }
   el.querySelectorAll('.rc-cell.v').forEach(c => c.addEventListener('mouseenter', () => rcTipPlace(c)));
-  el.querySelectorAll('.rc-gem[data-tip]').forEach(g => g.addEventListener('mouseenter', () => { try { showTip(g); } catch(e){} }));
+  el.querySelectorAll('.rc-gem[data-rcg]').forEach(g => g.addEventListener('mouseenter', () => { try { const o = RC_GOBJ[+g.dataset.rcg]; g._tipHtml = `<div class="shx-tipgem">${gemTileHTML(o)}</div>`; showTip(g); } catch(e){} }));
+  // Grosse Karte beim Drueberfahren (echter makeCard, Karte wie im Deck am Ende)
+  el.querySelectorAll('.rc-mcs[data-rcc]').forEach(m => {
+    const hide = () => { const b = document.getElementById('rcBig'); if(b) b.remove(); };
+    m.addEventListener('mouseenter', () => { hide(); try {
+      const pb = CD_BUILD; CD_BUILD = true; let cd; try { cd = makeCard(Object.assign({}, RC_OBJ[+m.dataset.rcc])); } finally { CD_BUILD = pb; }
+      const b = document.createElement('div'); b.id = 'rcBig'; b.appendChild(cd); document.body.appendChild(b);
+      const k = stageScale(); b.style.transformOrigin = '0 0'; b.style.transform = `scale(${k})`;
+      const r = m.getBoundingClientRect(), w = b.offsetWidth * k, h = b.offsetHeight * k;
+      let x = r.left + r.width / 2 - w / 2, y = r.top - h - 8; if(y < 8) y = Math.min(r.bottom + 8, innerHeight - h - 8);
+      b.style.left = Math.max(8, Math.min(innerWidth - w - 8, x)) + 'px'; b.style.top = Math.max(8, Math.min(innerHeight - h - 8, y)) + 'px';
+      requestAnimationFrame(() => b.classList.add('show')); } catch(e){} });
+    m.addEventListener('mouseleave', hide);
+  });
   { const v = document.getElementById('rsVeil'); if(v){ v.getAnimations().forEach(a => a.finish()); } else { const nv = document.createElement('div'); nv.id = 'rsVeil'; nv.className = won ? 'won' : 'lost'; nv.style.opacity = 1; nv.style.setProperty('--rsr', '-40%'); stage.insertBefore(nv, el); } }
   document.querySelectorAll('.gxl').forEach(l => l.style.opacity = 0);
   rcRank(won, el);
