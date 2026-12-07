@@ -38,6 +38,7 @@ function c3ValueParts(s){                                                   // w
     const d = CARDS[c.key] || {};
     if(d.curse || c.key === 'hex') return 'Curses cannot hold gems';
     if(g.type === 'lightning' && c.key === 'efusion') return 'No Lightning effect on this card';
+    if(g.type === 'energy' && d.sanityAll) return 'Corrupted Mind takes all Energy';   // Eldritch Restraint: kostet ALLE Sanity -> Corrupted Mind setzt Energie immer auf 0 (Audit 07.12.)
     return r; }; }
 /* Strength-Power-Karten (Anthem, Bottomless Gourd): kein Value-/Status-Edelstein mehr – war zu stark */
 GEM_FLEX.dmg.buffs = GEM_FLEX.dmg.buffs.filter(k => k !== 'strength');

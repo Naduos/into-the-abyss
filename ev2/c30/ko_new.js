@@ -130,7 +130,8 @@ const KO_NOFLAT = new Set(['ko_transfer', 'ko_fff', 'ko_mighty', 'ko_tricked', '
       const isKo = d.spec === 'knockout';
       if(isKo && KOV[c.key]){ const v = isFoil(c) ? (c.upgraded ? 'FU' : 'F') : (c.upgraded ? 'U' : 'N'); s.ax = {...s.ax, ...KOV[c.key][v]}; }
       if(isKo && KO_FOILFURY.has(c.key) && isFoil(c) && s.fury > 0) s.fury = Math.max(s.fury + 1, Math.round(s.fury * 1.5));
-      if(isKo && KOV_KEEPCOST.has(c.key) && s.foilCost){ s.cost += 1; delete s.foilCost; }
+      if(isKo && KOV_KEEPCOST.has(c.key) && s.foilCost){                // Foil-Rabatt zuruecknehmen: Kosten wie ohne Foil (inkl. Infinite), nicht pauschal +1 (Infinite ging sonst an der 0-Grenze verloren)
+        const u = _st.call(this, {...c, foil:false, gems:(c.gems || []).filter(g => g.type !== 'foilgem'), _c3fb:1}); s.cost = u.cost; delete s.foilCost; }
       if(!isKo && !(s.fury > 0)) return s;
       const st = koStyleOfCard(c, d);
       if(c.key === 'ko_gloves'){ const n = s.ax.c3n; s.ax = {...s.ax, c3f:n + (st === 'off' ? 1 : 0)}; if(st === 'def'){ s.style = null; s.guard = (s.guard || 0) + n; } }
