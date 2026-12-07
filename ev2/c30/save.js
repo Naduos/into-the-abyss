@@ -46,7 +46,9 @@ const C3_DROPPED = ['c3_antler', 'predvines', 'thornarmor', 'ravenousroots', 'fe
   /* 07.12.: alle Soulbinder-Karten (soulbinder_del.py) */
   'soullash', 'spiritveil', 'soulbindc', 'etchedge', 'etchward', 'kindredgift', 'etchmend', 'etchhaste', 'soulsiphon', 'sharedsoul', 'spiritbulwark', 'chainlink', 'tetherlash', 'kinshield', 'resonate', 'networkpulse', 'soulwebc', 'fateweave', 'tapestry', 'spiritknot', 'boundblow', 'linkguard', 'threadheal', 'weavestrike', 'soulchorus', 'twinbond', 'netlash', 'harmonics', 'spiderweb', 'soulspear', 'bondshield', 'grandweave', 'soulstorm', 'oneheart', 'unbreakbond', 'worldweb', 'finalchord', 'deepetch', 'runeburst', 'glyphguard', 'overwrite', 'etchstorm', 'layered', 'runicstrike', 'masterwork', 'eternalrune', 'etchspark', 'inscribewall', 'quicketch', 'glyphstrike', 'doubleetch', 'mendglyph', 'runelash', 'hasteglyph', 'engrave', 'glyphnova', 'echoglyph', 'runearmor', 'grandinscribe', 'amplifier', 'codex', 'sealedward', 'livingscript', 'eternityrune', 'spiritblade', 'wardcraft', 'forgestrike', 'soulforgec', 'giftplenty', 'soulhammer', 'soulanvil', 'avatarforge', 'handspark', 'sharedward', 'anvilstrike', 'temper', 'twinforge', 'sparkrain', 'emberingot', 'quench', 'masterforge', 'arsenal', 'forgeshield', 'grandforge', 'starmetal', 'smithoath', 'heartforge', 'legendforge', 'soulsteel', 'soulavatar', 'spiritward', 'c3_shackle', 'c3_sharedagony', 'c3_tighten', 'c3_chaingang', 'c3_lifeline', 'c3_borrowed', 'c3_sigilruin', 'c3_feedsigil', 'c3_sigilbinding', 'c3_chaindet', 'c3_meltdown', 'c3_reforge', 'c3_scraparmor', 'c3_overheat', 'c3_soulblade', 'c3_whetstone'];
 try { C3_DROPPED.forEach(k => SEEN.delete(k)); } catch(e){}
-function c3SaveCompat(sv){ const b = typeof aBuild === 'function' ? aBuild() : 0; if(sv && !c3SaveNoDropped(sv)) return false; return !(sv && sv.build && b && sv.build !== b); }
+function c3SaveCompat(sv){ const b = typeof aBuild === 'function' ? aBuild() : 0; if(sv && !c3SaveNoDropped(sv)) return false; if(sv && sv.snap && (sv.v || 0) >= 2) return true;   /* 08.12.: Spielstaende mit Raum-Schnappschuss laden auch nach einem Update (nur die Aktionen des aktuellen Raums werden nachgespielt) */
+  return !(sv && sv.build && b && sv.build !== b); }
+const c3SaveOlder = sv => { const b = typeof aBuild === 'function' ? aBuild() : 0; return !!(sv && sv.build && b && sv.build !== b); };
 function c3SaveNoDropped(sv){ try { const j = JSON.stringify(sv); return !C3_DROPPED.some(k => j.indexOf('"' + k + '"') >= 0 || j.indexOf(k + '+') >= 0) && !/"(soulbinder|soulforger|chainweaver|runebinder)"/.test(j); } catch(e){ return true; } }   // 07.12.: Soulbinder-Klasse gesperrt
 function c3SaveNow(){
   try {
@@ -233,7 +235,8 @@ async function c3ResumeRun(){
   while(performance.now() - t0 < MIN) await new Promise(r => setTimeout(r, 40));
   clearInterval(capTick); C3SV.timeCap = 1; C3SV.done = C3SV.total; c3LoadProgress(true);
   C3SV.resuming = false;
-  const why = !ok ? 'error while replaying' : !S.runActive ? 'run not active after replay' : stateHash() !== sv.hash ? 'state differs after replay' : '';
+  const why = !ok ? 'error while replaying' : !S.runActive ? 'run not active after replay' : (stateHash() !== sv.hash && !c3SaveOlder(sv)) ? 'state differs after replay' : '';   // 08.12.: nach einem Update darf der nachgespielte Raum leicht abweichen (neue Werte)
+  if(!why && c3SaveOlder(sv) && stateHash() !== sv.hash) alog(`continue: save from build ${sv.build}, state after replay differs slightly (game updated) – continuing`);
   if(why){
     const K = C3SV.chk || {}, A = i => { const a = sv.acts[i - 1]; return a ? `${i} (${a.t}${a.h ? ' ' + a.h : ''})` : String(i); };
     alog(`continue failed: ${why}` + (K.err ? `, action ${A(K.err.i)} threw: ${K.err.m}` : '') + (K.bad ? `, first wrong checkpoint after action ${A(K.bad.i)}, room ${K.bad.room}` : '')
