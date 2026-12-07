@@ -201,10 +201,10 @@ function bsAegisHit(t, amount){                                           // ers
   vaSyncBeam(t); if(!PREVIEW) updateUnit(t);
   return amount;
 }
-const vaAI0 = e => {
+const vaAI0 = e => {   // 07.12.: Aegis-Wert -10 % (Rundung erst nach Skalierung, Easy/Hard-Faktoren obendrauf)
   const t = e.turn, low = e.hp < e.maxHp / 2, L = 3 + (low ? 1 : 0), solo = bsHeroN() === 1, base = (solo ? 30 : 28) + (low ? 6 : 0);   // solo: Schichten 10 Punkte, Strahl 30; Gruppe: 8 Punkte, Strahl 28 (Sim-Abgleich)
   switch((t - 1) % 4){
-    case 0: return {aegis:solo ? 10 : 8, layers:L, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
+    case 0: return {aegis:(solo ? 10 : 8) * 0.9, layers:L, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
     case 1: return {charge:1, name:'Charging (1/2)'};
     case 2: return {atk:'pierce', dmg:base, vaBase:base, perLayer:4, needsAegis:true, name:'Annihilation Beam'};
     default: return {atk:'front', dmg:10, hits:2, brittle:1, name:'Shield Bash'};

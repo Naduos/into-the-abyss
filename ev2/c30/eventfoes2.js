@@ -61,9 +61,9 @@ DBF_FX.quarry = (u, c, d) => { FXI(u, `<circle cx="0" cy="0" r="15" fill="none" 
 
 /* ---------- Vorlagen: neue Zugfolgen und Passive ---------- */
 const mod = (moves, o) => moves.map(m => o[m.name] ? {...m, ...o[m.name]} : m);
-{ // Schmied: Hammer Blow wird Einzelangriff (zielt auf den Thief), Werte bleiben (Nutzer: keine Schadenssenkung)
+{ // 07.12.: Hammer Blow -5 % (24*0.95, Rundung nach Skalierung). Schmied: Hammer Blow wird Einzelangriff (zielt auf den Thief), Werte bleiben (Nutzer: keine Schadenssenkung)
   SMITH.ai = e => e.turn === 1 ? {strength:3, block:8, name:'Stoke the Forge'}
-       : e.turn % 3 === 2 ? {atk:'splash', dmg:24, strength:2, name:'Hammer Blow'}
+       : e.turn % 3 === 2 ? {atk:'splash', dmg:24 * 0.95, strength:2, name:'Hammer Blow'}
        : e.turn % 3 === 0 ? {dmg:5, burn:3, strength:2, name:'Molten Spray'}
        : {block:12, strength:2, name:'Temper'};
   SMITH.desc = 'He caught you at his anvil. The hero who upgraded the most is the Thief: his hammer blows go there. Heats up more every round (+2 Strength, stacking).'; }
