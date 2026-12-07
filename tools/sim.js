@@ -7,7 +7,6 @@ const { JSDOM, VirtualConsole } = require('jsdom');
 let [,, file, seed0S, nS, partyS, specS, out] = process.argv;
 const JOBS = seed0S === 'jobs' ? fs.readFileSync(nS, 'utf8').trim().split('\n').map(l => l.split(' ')) : null;
 let html = fs.readFileSync(file, 'utf8').replace(/<script src="https:\/\/unpkg[^>]*><\/script>/, '');
-html = html.split('${pick(W)}').join('${W[0]}');   // Diss-Rapper-Wortblase zieht im setTimeout aus dem Spiel-RNG (zeitabhängig) -> im Sim fest, sonst nicht deterministisch
 const LITE = process.env.SIM_LITE !== '0';
 if(LITE){ const A = 'function updateUnit(u){ if(PREVIEW) return;\n  dmSyncTaunted(u);\n  if(u) setTimeout(() => syncRage(u), 0);\n  const el = u.el; if(!el) return;'; if(html.includes(A)) html = html.replace(A, A + '\n  if(window.SIM_LITE) return;'); else process.stderr.write('SIM_LITE: updateUnit-Muster fehlt, langsamer Modus\n'); }
 if(LITE){ const A = 'function refreshUI(){ if(PREVIEW) return;'; if(html.includes(A)) html = html.replace(A, A + '\n  if(window.SIM_LITE){ heroList().forEach(updateUnit); return; }'); }   // Kopfzeile/Hand/Knöpfe neu zeichnen entfällt, die Status-Abgleiche in updateUnit bleiben
