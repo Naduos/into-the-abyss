@@ -6,7 +6,7 @@
 const SPK = ['sp_wolf', 'sp_bear', 'sp_deer', 'sp_raven', 'sp_spider'];
 const FADE = '<b class="vanishkw"><span class="kwy">Fading</span></b> ';
 const _cd = cardDesc; cardDesc = function(c){ let o = _cd.apply(this, arguments);
-  try { if(c && SPK.includes(c.key) && !/>Fading</.test(o)){ const i = o.indexOf('<i class="dur">'); o = i >= 0 ? o.slice(0, i) + FADE + o.slice(i) : o + (o ? '<br>' : '') + FADE.trim(); }
+  try { if(c && SPK.includes(c.key) && !/>Fading</.test(o)){ const i = o.indexOf('<i class="dur">'), vk = o.indexOf('<b class="vanishkw"><span class="kwy">Vanish</span></b>'); o = i >= 0 ? o.slice(0, i) + FADE + o.slice(i) : vk >= 0 ? o.slice(0, vk) + FADE.trim() + '<br>' + o.slice(vk) : o + (o ? '<br>' : '') + FADE.trim(); }
     // tmp-Karten: Reihenfolge Effekttext, Fading, Vanish (letzte Zeile); die generische tmp-Zeile steht sonst vor spaeter angehaengtem Effekttext
     if(c && c.tmp){ const m = /(?:<br>)?(?:<b class="vanishkw"><span class="kwy">Fading<\/span><\/b> )?<i class="dur">[^]*?<\/i>/.exec(o);
       if(m){ const seg = m[0].replace(/^<br>/, ''), rest = o.slice(0, m.index) + o.slice(m.index + m[0].length), t = rest.search(/<span class="tgt">[^]*$/);
