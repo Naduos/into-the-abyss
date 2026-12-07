@@ -420,7 +420,7 @@ function evMapScout(){                                                      // S
   if(S.mapOpts.includes('elite')){ if(!S.eliteBag || !S.eliteBag.length) S.eliteBag = shuffle(BIOMES[S.biome].elites.slice()); S.scoutElite = S.eliteBag[S.eliteBag.length - 1]; }
 }
 const evDoorInfo = t => t === 'elite' && S.scoutElite && BE[S.scoutElite] ? `<div class="door-scout">Scouted: <b>${BE[S.scoutElite].name}</b></div>` : '';
-const campHeal = h => h && h.embrace ? .15 : CAMP_HEAL;
+const campHeal = h => h && h.embrace ? .15 : (typeof isEasyDiff === 'function' && isEasyDiff() ? .4 : CAMP_HEAL);   // Easy: 40 % (07.12.)
 
 /* ---------------- Karawanen-Laden: eigene Wüstenszene mit Kamelen ---------------- */
 function caravanCamel(x, y, s, col, flip, pack, rider){

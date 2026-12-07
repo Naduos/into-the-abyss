@@ -55,4 +55,4 @@ if(!window._diffClick){
 { const _d = drawHeroSelect; drawHeroSelect = function(){ const r = _d.apply(this, arguments); try { drawDiff(); } catch(e){ console.warn('diff', e); } return r; }; }
 { const _ld = lobbyData; lobbyData = function(){ const d = _ld.apply(this, arguments); d.diff = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; return d; }; }
 { const _la = logAct; logAct = function(a){ if(a && a.t === 'start' && !a.difficulty) a.difficulty = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; return _la.apply(this, arguments); }; }
-{ const _sr = startRun; startRun = function(a){ const r = _sr.apply(this, arguments); S.difficulty = DIFFS[a && a.difficulty] ? a.difficulty : 'normal'; return r; }; }
+{ const _sr = startRun; startRun = function(a){ S.difficulty = DIFFS[a && a.difficulty] ? a.difficulty : 'normal'; const r = _sr.apply(this, arguments); S.difficulty = DIFFS[a && a.difficulty] ? a.difficulty : 'normal'; return r; }; }
