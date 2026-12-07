@@ -48,6 +48,7 @@ _files += ['escnomenu.js']   # 07.12.: Esc oeffnet im Hauptmenue kein Pausenmenu
 _files += ['resumehand.js']   # 07.12.: Resume Turn zeigt wieder die eigene Hand (zuletzt gewaehlter eigener Held)
 _files += ['gripinc.js']   # 08.12.: Gripped-Schaden in der Schadensvorschau des Helden
 _files += ['gemgrove.js']   # 08.12.: Grove-Gem +25 %
+_files += ['guardtip.js']   # 08.12.: Guard max 50 % in Tooltip/Keyword
 _files += ['hardart.js']   # 07.12.: Hart-Modus Grafik: HARD_ICON (16 Passiv-Symbole), Bleed-Debuff-Animation + Klang auf Helden; vor hardmode.js
 _files += ['floatfx2.js']   # 06.12.: Schwebetexte Teil 2: 139 Muster -> Animation statt Text (Mapping FX2_MAP), muss die aeusserste floatText-Huelle bleiben
 _js = '\n'.join(open(_D + f).read() for f in _files)
@@ -268,7 +269,7 @@ R("""      if(t % 3 === 1) return {aegis:low ? 24 : 18, atk:'normal', dmg:8, cle
 
 # 30.11. abends: Knockout Champion neu (Counter Punch)
 R("""PUNCH_HEAL = 0.35,""", """PUNCH_HEAL = 0.10,""")   # 01.12.: Champion's Blood heilt 10 % statt 35 %
-R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""", """const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""")
+R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""", """const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.5;""")   # 08.12. (Nutzer): Guard max 50 %
 R("""    if(s.fury){ gainFury(h, s.fury); await checkPunch(h); }""", """    if(s.fury){ gainFury(h, s.fury, 'card'); }   // Counter Punch feuert nur zu Beginn/Ende des eigenen Zugs""")
 _n = s.count("gainFury(h, 1);"); assert _n == 2, _n
 s = s.replace("gainFury(h, 1);", "gainFury(h, 1, 'hit');")
