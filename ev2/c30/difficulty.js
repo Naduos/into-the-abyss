@@ -17,10 +17,13 @@ window.DIFF_ICON = DIFF_ICON; window.diffIcon = diffIcon;
 
 const DIFF_KEY = 'abyssDiff';
 const DIFFS = {easy:{name:'Easy', f:0.6}, normal:{name:'Normal', f:1.0}, hard:{name:'Hard', f:1.5}};
+const DIFF_TIP = {easy:'Less enemy HP and damage, stronger rests and a free reroll.', normal:'The intended experience.', hard:'An extra challenge: slightly more enemy HP and damage, tougher movesets.'};
+const diffTipHtml = k => `<div class="dtip"><b><i class="dico dico-t">${diffIcon(k)}</i>${DIFFS[k].name}</b>${DIFF_TIP[k]}<div class="dtip-f">Score ×${String(DIFFS[k].f).replace(/^(\d+)$/, '$1.0')}</div></div>`;
 const DIFF_ORDER = ['easy', 'normal', 'hard'];
 /* Hard-Modifier: Register id -> {name, f, desc, icon, solo}. hardmods.js (Wirkungen) traegt eigene Eintraege ein und ueberschreibt
    diese Fallbacks (gleiche ids). solo:false = im Solo-Run nicht waehlbar. */
 const DIFF_MODS = window.DIFF_MODS || {};
+const DIFF_MOD_NAME = {};                                // Anzeigenamen (Nutzer-Vorgabe), gelten im Fenster vor hardmods.js-Namen
 const DIFF_MOD_ORDER = ['tightPockets', 'dimDoses', 'eliteEscort', 'inflation', 'fragileGems', 'abyssCurse', 'shortFuse', 'loneWolves', 'fogOfWar'];
 [
   ['tightPockets', 'Tight Pockets', 1.05, 'You can hold at most 1 Reroll Token.'],
@@ -32,7 +35,7 @@ const DIFF_MOD_ORDER = ['tightPockets', 'dimDoses', 'eliteEscort', 'inflation', 
   ['shortFuse', 'Short Fuse', 1.10, 'Unspent Energy is always lost at the end of your turn.'],
   ['loneWolves', 'Lone Wolves', 1.10, 'Healing and Block on other heroes is 25% weaker.', false],
   ['fogOfWar', 'Fog of War', 1.10, 'Enemy intents hide their numbers.'],
-].forEach(([id, name, f, desc, solo]) => { if(!DIFF_MODS[id]) DIFF_MODS[id] = solo === false ? {name, f, desc, icon:id, solo:false} : {name, f, desc, icon:id}; });
+].forEach(([id, name, f, desc, solo]) => { DIFF_MOD_NAME[id] = name; if(!DIFF_MODS[id]) DIFF_MODS[id] = solo === false ? {name, f, desc, icon:id, solo:false} : {name, f, desc, icon:id}; });
 
 /* Modifier-Symbole (viewBox 0 0 48 48): flach, kraeftige Farben, dunkle Kontur, dezenter Glanz */
 const _dmO = 'stroke="#0a0614" stroke-width="1.8" stroke-linejoin="round"';
@@ -184,7 +187,7 @@ function diffModsHtml(ctx){
     const q = DIFF_MODS[id], ok = diffModOk(ctx, id), act = ok && on.includes(id);
     return `<div class="dmt${act ? ' on' : ''}${ok ? '' : ' lock'}${guest ? ' ro' : ''}" data-dmod="${id}" role="button" aria-pressed="${act}" ${ok && !guest ? 'tabindex="0"' : ''}>
       <span class="dmt-ico">${diffModIcon(q.icon || id)}</span>
-      <span class="dmt-txt"><span class="dmt-name">${q.name}</span><span class="dmt-desc">${q.desc || ''}</span></span>
+      <span class="dmt-txt"><span class="dmt-name">${DIFF_MOD_NAME[id] || q.name}</span><span class="dmt-desc">${q.desc || ''}</span></span>
       <span class="dmt-f">×${modFac(q.f || 1)}</span>${ok ? '' : '<span class="dmt-tag">Co-op only</span>'}</div>`;
   }).join('');
   const n = on.length;
@@ -208,7 +211,7 @@ function drawDiff(){
   if(box._sig !== sig){
     box._sig = sig;
     box.innerHTML = `<div class="dseg" role="group" aria-label="Difficulty">${DIFF_ORDER.map(k =>
-      `<button class="dbtn b-no d-${k} ${k === cur ? 'on' : ''}" data-dsel="${k}" ${canSet ? '' : 'disabled'}><i class="dico">${diffIcon(k)}</i>${DIFFS[k].name}</button>`).join('')}</div>
+      `<button class="dbtn b-no d-${k} ${k === cur ? 'on' : ''}" data-dsel="${k}" data-tip="${DIFFS[k].name}: ${DIFF_TIP[k]}" data-tiph="${encodeURIComponent(diffTipHtml(k))}" ${canSet ? '' : 'aria-disabled="true"'}><i class="dico">${diffIcon(k)}</i>${DIFFS[k].name}</button>`).join('')}</div>
       <button class="dmodbtn b-no${mods.length ? ' has' : ''}" data-dact="mods" ${cur === 'hard' ? '' : 'tabindex="-1" aria-hidden="true" style="visibility:hidden"'}><i class="dico dico-s">${diffIcon('hard')}</i>Modifiers (${mods.length})</button>
       <div class="dfac d-${cur}">×${diffFac(cur, mods)} score${canSet ? '' : ' (set by host)'}</div>`;
   }
