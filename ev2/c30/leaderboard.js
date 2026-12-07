@@ -223,7 +223,7 @@ function lbDetailHtml(d){
     ['Enemies slain', has ? lbFmt(kills) : '–', has ? `${st.kN} normal, ${st.kE} elite, ${st.kB} boss` : ''],
     ['Other rooms', d.events, has ? `${st.ev} event${st.ev === 1 ? '' : 's'}, ${st.sh} shop${st.sh === 1 ? '' : 's'}, ${st.ca} camp${st.ca === 1 ? '' : 's'}` : 'events, shops, camps'], ['Deaths', d.deaths, ''], ['Run time', has && st.rt ? lbTime(st.rt) : '–', '']];
   const pts = bd ? [['Fights', '+' + R(bd.fights), 0], ['Events and camps', '+' + R(bd.other), 0], bd.pen ? ['Death penalty', '−' + R(bd.pen), 1] : null, bd.win ? ['Victory bonus', '+' + R(bd.win), 0] : null, bd.clear ? ['Dungeon cleared', '+' + R(bd.clear), 0] : null,
-    f !== 1 ? ['Difficulty ' + df.name, '×' + f, 2] : null].filter(Boolean) : [];
+    f !== 1 ? ['Difficulty ' + df.name, '×' + (+f).toFixed(2), 2] : null].filter(Boolean) : [];
   let h = `<div class="lb-dsum"><div class="lb-dteam"><div class="lb-team">${lbTeam(d.names, d.classes, st.own)}</div></div><div class="lb-dmeta"><span>${lbEsc(df.name)}</span>${d.date ? '<span>' + lbEsc(d.date) + '</span>' : ''}</div></div>`;
   h += `<div class="lb-dtop"><div class="lb-tiles">${tiles.map(([t, v, s]) => `<div class="lb-tile"><em>${t}</em><b>${v}</b><small>${s}</small></div>`).join('')}</div>
     <div class="lb-pts"><div class="lb-pt-h"><span>Score</span>${d.rank ? `<i>rank ${d.rank}</i>` : ''}</div>${pts.map(([t, v, k]) => `<div class="lb-pt${k === 1 ? ' neg' : ''}"><span>${t}</span><b>${v}</b></div>`).join('')}<div class="lb-pt tot"><span>Total</span><b>${lbFmt(d.score)}</b></div></div></div>`;

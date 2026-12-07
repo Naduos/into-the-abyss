@@ -18,7 +18,7 @@ window.DIFF_ICON = DIFF_ICON; window.diffIcon = diffIcon;
 const DIFF_KEY = 'abyssDiff';
 const DIFFS = {easy:{name:'Easy', f:0.6}, normal:{name:'Normal', f:1.0}, hard:{name:'Hard', f:1.5}};
 const DIFF_TIP = {easy:'Less enemy HP and damage, stronger rests and a free reroll.', normal:'The intended experience.', hard:'An extra challenge: slightly more enemy HP and damage, tougher movesets.'};
-const diffTipHtml = k => `<div class="dtip"><b><i class="dico dico-t">${diffIcon(k)}</i>${DIFFS[k].name}</b>${DIFF_TIP[k]}<div class="dtip-f">Score ×${String(DIFFS[k].f).replace(/^(\d+)$/, '$1.0')}</div></div>`;
+const diffTipHtml = k => `<div class="dtip"><b><i class="dico dico-t">${diffIcon(k)}</i>${DIFFS[k].name}</b>${DIFF_TIP[k]}<div class="dtip-f">Score ×${DIFFS[k].f.toFixed(2)}</div></div>`;
 const DIFF_ORDER = ['easy', 'normal', 'hard'];
 /* Hard-Modifier: Register id -> {name, f, desc, icon, solo}. hardmods.js (Wirkungen) traegt eigene Eintraege ein und ueberschreibt
    diese Fallbacks (gleiche ids). solo:false = im Solo-Run nicht waehlbar. */
@@ -160,8 +160,9 @@ function diffScoreMult(k, mods){
   return Math.round(m * 100) / 100;
 }
 window.diffScoreMult = diffScoreMult; window.DIFF_MODS = DIFF_MODS; window.diffModsEff = diffModsEff;
-const diffFac = (k, mods) => { const v = diffScoreMult(k, mods); return String(parseFloat(v.toFixed(2))).replace(/^(\d+)$/, '$1.0'); };
-const modFac = f => String(parseFloat((+f).toFixed(2))).replace(/^(\d+(\.\d)?)$/, (m, a, b) => b ? a + '0' : a + '.00');
+/* Faktoren immer mit zwei Nachkommastellen (x1.50, x2.10, x1.05) */
+const diffFac = (k, mods) => diffScoreMult(k, mods).toFixed(2);
+const modFac = f => (+f).toFixed(2);
 try { const v = localStorage.getItem(DIFF_KEY); HSEL.diff = DIFFS[v] ? v : 'normal'; } catch(e){ HSEL.diff = 'normal'; }
 try { const v = JSON.parse(localStorage.getItem(DIFF_MODS_KEY) || '[]'); HSEL.mods = Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch(e){ HSEL.mods = HSEL.mods || []; }
 function diffCur(ctx){                                   // Gast: Wert vom Host, sonst eigener Zustand
@@ -183,13 +184,40 @@ function diffModToggle(id){
   try { localStorage.setItem(DIFF_MODS_KEY, JSON.stringify(HSEL.mods)); } catch(e){}
   diffSync();
 }
-/* 07.12.: Stufen-Optik nach Gesamtfaktor: a < x2.0, b ab x2.0 (Risse, rote Fackeln, erste Blutspuren, Glyphen), c ab x2.5
-   (mehr Risse, Blut rinnt, Pentagramm hinter dem Titel, Glut). Ebenen liegen immer im Fenster, die Stufe blendet sie per CSS ein/aus. */
-const diffTier = m => m >= 2.5 ? 'c' : m >= 2.0 ? 'b' : 'a';
+/* 07.12.: Stufen-Optik: a = kein Modifier, b ab dem ersten Modifier (Risse, rote Fackeln, erste Blutspuren, Glyphen), c ab x2.00
+   (mehr Risse, Blut rinnt, Pentagramm hinter dem Titel, Glut), d ab x2.50 (Tempel bricht ein: zersplitterte Saeulen, Blutlachen,
+   gluehende Risse mit Hoellenlicht, brennendes Pentagramm, schwarz-rote Fackeln, Rauch/Funkenregen, Dornen-/Knochenrahmen).
+   d traegt zusaetzlich t-c (baut auf c auf). Ebenen liegen immer im Fenster, die Stufe blendet sie per CSS ein/aus. */
+const diffTier = (m, n) => !n ? 'a' : m >= 2.5 ? 'd' : m >= 2.0 ? 'c' : 'b';
+const diffTierCls = on => { const t = diffTier(diffScoreMult('hard', on), on.length); return t === 'd' ? ['t-c', 't-d'] : ['t-' + t]; };
 const _dfxCrk = (cls, d, vb) => `<svg class="fx-crk ${cls}" viewBox="${vb}" preserveAspectRatio="none">${d.map(x =>
   `<path d="${x}" pathLength="1" class="k"/><path d="${x}" pathLength="1" class="h"/>`).join('')}</svg>`;
 const _dfxBl = 'M2 5Q8 1 15 4Q22 1 30 3Q38 2 38 6Q37 10 31 10L30 17Q29 21 27 17L26 11Q20 12 16 11L15 24Q14 28 12 24L11 11Q3 11 2 5Z';
 const _dfxGly = ['M12 3V21M6 8L12 3L18 8M7 16H17', 'M5 5L19 19M19 5L5 19M12 3V21', 'M7 4V20M7 12L17 4M7 12L17 20', 'M4 12Q12 4 20 12Q12 20 4 12ZM12 9V15', 'M12 21L4 6H20ZM12 3V12'];
+/* Stufe d: Ebenen (Huellen blenden per Uebergang, innere Animationen laufen immer -> kein Sprung beim Ab-/Aufstufen) */
+const DMOD_FX_D = (() => {
+  const frac = side => `<svg class="fx-frac ${side}" viewBox="0 0 40 58"><path d="M9 20L15 13L19 21L24 10L29 18L32 14V27L28 31L23 24L18 34L13 26L9 30Z" class="v"/>
+    <path d="M10 25L15 18L19 26L24 15L29 22L31 19" class="gl"/><path d="M18 34L16 43L19 50M28 31L30 40M15 13L13 5" class="k"/>
+    <path d="M24 10L26 3L30 1H33V11L29 18Z" class="ch"/><path d="M33 40L37 38L38 43L34 44Z M3 47L7 45L8 49L4 50Z" class="sh"/></svg>`;
+  const rub = side => `<svg class="fx-rub ${side}" viewBox="0 0 56 18"><path d="M3 17L5 10L12 8L16 12L15 17Z"/><path d="M17 17L19 6L28 4L32 9L30 17Z"/><path d="M33 17L36 12L42 13L43 17Z"/>
+    <path d="M45 17L46 14L51 13L53 17Z"/><path d="M20 8L26 6" class="g"/></svg>`;
+  const pool = (cls, w) => `<svg class="fx-pool ${cls}" viewBox="0 0 ${w} 14" preserveAspectRatio="none"><path d="M4 9Q2 4 12 3Q${w * .3} 0 ${w * .5} 3Q${w * .7} 1 ${w - 10} 4Q${w - 1} 7 ${w - 6} 10Q${w * .6} 14 ${w * .35} 12Q8 14 4 9Z"/><path d="M12 6Q${w * .3} 3.5 ${w * .45} 5" class="g"/></svg>`;
+  const crk = (cls, d) => `<svg class="fx-crk d ${cls}" viewBox="0 0 100 60" preserveAspectRatio="none">${d.map(x =>
+    `<path d="${x}" pathLength="1" class="k"/><path d="${x}" pathLength="1" class="hl"/>`).join('')}</svg>`;
+  let spk = ''; for(let i = 0; i < 14; i++){ const d = 2.6 + (i * 5) % 7 * .3;
+    spk += `<i style="left:${6 + (i * 41) % 88}%;animation-duration:${d.toFixed(1)}s;animation-delay:${(-(i * 0.83) % d).toFixed(2)}s;--dx:${(i % 5 - 2) * 14}px"></i>`; }
+  let smk = ''; for(let i = 0; i < 6; i++){ const d = 9 + i % 3 * 2;
+    smk += `<i style="left:${4 + i * 16}%;animation-duration:${d}s;animation-delay:${-(i * 2.3) % d}s"></i>`; }
+  return `<i class="fx-hell"><b></b></i>
+    <svg class="fx-brk" viewBox="0 0 100 24" preserveAspectRatio="none"><path d="M0 0H100L97 5L90 4L85 11L78 8L71 16L63 10L55 14L47 7L39 11L31 4L22 8L14 3L6 6Z" class="v"/>
+      <path d="M97 5L90 4L85 11L78 8L71 16L63 10L55 14L47 7L39 11L31 4L22 8L14 3L6 6" class="gl"/></svg>
+    ${crk('bm l', ['M30 60L34 46L28 38L36 26L33 14L40 4', 'M34 46L44 42L50 48', 'M36 26L26 20'])}
+    ${crk('bm r', ['M70 60L66 48L72 40L64 28L68 16L60 6', 'M66 48L56 44L50 50', 'M64 28L74 22'])}
+    ${frac('l')}${frac('r')}${rub('l')}${rub('r')}
+    ${pool('pl', 70)}${pool('pr', 70)}${pool('fl', 96)}${pool('fr', 84)}
+    <i class="fx-thn l"></i><i class="fx-thn r"></i><i class="fx-bone"></i>
+    <div class="fx-smk">${smk}</div><div class="fx-spk">${spk}</div>`;
+})();
 const DMOD_FX = (() => {
   const gl = side => `<div class="fx-gly ${side}">${[0, 1, 2].map(i => { const g = _dfxGly[(side === 'l' ? i : i + 2) % 5];
     return `<svg viewBox="0 0 24 24" style="animation-delay:${-i * 1.3 - (side === 'l' ? 0 : .6)}s"><path d="${g}" class="o"/><path d="${g}" class="i"/></svg>`; }).join('')}</div>`;
@@ -212,12 +240,13 @@ const DMOD_FX = (() => {
     ${st('left', 23, 4, .62, 'c', .1)}${st('left', 17, 3, .34, 'c', .4)}${st('left', 28, 3, .18, 'c', .6)}
     ${st('right', 24, 4, .48, 'c', .2)}${st('right', 17, 3, .78, 'c', 0)}
     ${ad(19, 0, 'b')}${ad(79, .3, 'b')}${ad(23, .6, 'c')}${ad(26.5, .15, 'c')}${ad(73, .8, 'c')}${ad(76, .1, 'c')}
-    <div class="fx-emb">${emb}</div></div>`;
+    <div class="fx-emb">${emb}</div>${DMOD_FX_D}</div>`;
 })();
 const DMOD_PENT = `<svg class="dmod-pent" viewBox="-50 -50 100 100" aria-hidden="true"><g class="pr">
   <circle r="46" pathLength="1"/><circle r="40" pathLength="1"/>
   <path d="M0 40L-23.5 -32.4L38 12.4L-38 12.4L23.5 -32.4Z" pathLength="1"/>
-  ${[0, 72, 144, 216, 288].map(a => `<path d="M-2 -43.5L0 -41.5L2 -43.5M0 -45V-42" transform="rotate(${a + 36})" pathLength="1"/>`).join('')}</g></svg>`;
+  ${[0, 72, 144, 216, 288].map(a => `<path d="M-2 -43.5L0 -41.5L2 -43.5M0 -45V-42" transform="rotate(${a + 36})" pathLength="1"/>`).join('')}
+  <g class="pb"><g class="pbi"><circle r="46"/><circle r="40"/><path d="M0 40L-23.5 -32.4L38 12.4L-38 12.4L23.5 -32.4Z"/></g></g></g></svg>`;
 function diffModTile(ctx, id, on, guest){
   const q = DIFF_MODS[id], ok = diffModOk(ctx, id), act = ok && on.includes(id);
   return `<div class="dmt${act ? ' on' : ''}${ok ? '' : ' lock'}${guest ? ' ro' : ''}" data-dmod="${id}" role="button" aria-pressed="${act}" ${ok && !guest ? 'tabindex="0"' : ''}>
@@ -230,11 +259,11 @@ const diffModLay = ctx => diffModList().map(id => id + (diffModOk(ctx, id) ? '' 
 function diffModsHtml(ctx){
   const on = diffModsEff(ctx), guest = ctx && ctx.mode === 'guest';
   const tiles = diffModList().map(id => diffModTile(ctx, id, on, guest)).join('');
-  return `<div class="dmod-box t-${diffTier(diffScoreMult('hard', on))}"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>${DMOD_FX.replace('<div class="fx-emb">', DMOD_PENT + '<div class="fx-emb">')}
-    <div class="dmod-head"><i class="dmod-torch"></i>
-      <div><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}</i>Hard Modifiers</div>
+  return `<div class="dmod-box ${diffTierCls(on).join(' ')}"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>${DMOD_FX.replace('<div class="fx-emb">', DMOD_PENT + '<div class="fx-emb">')}
+    <div class="dmod-head"><i class="dmod-torch"><b></b></i>
+      <div><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}<b class="dmod-eye l"></b><b class="dmod-eye r"></b></i>Hard Modifiers</div>
       <div class="dmod-fac">${diffModFacHtml(ctx, on)}</div></div>
-      <i class="dmod-torch r"></i></div>
+      <i class="dmod-torch r"><b></b></i></div>
     <div class="dmod-runes"><i></i><b></b><i></i></div>
     <div class="dmod-grid">${tiles}</div>
     <button class="mbtn b-pri dmod-done" data-dact="done">Done</button></div>`;
@@ -247,8 +276,8 @@ function diffModsPatch(o, ctx){
   o.querySelectorAll('.dmt').forEach(t => { const act = diffModOk(ctx, t.dataset.dmod) && on.includes(t.dataset.dmod);
     t.classList.toggle('on', act); t.setAttribute('aria-pressed', act); });
   const f = box.querySelector('.dmod-fac'); if(f) f.innerHTML = diffModFacHtml(ctx, on);
-  const tr = 't-' + diffTier(diffScoreMult('hard', on));
-  if(!box.classList.contains(tr)){ box.classList.remove('t-a', 't-b', 't-c'); box.classList.add(tr); }
+  const tr = diffTierCls(on), all = ['t-a', 't-b', 't-c', 't-d'];
+  all.forEach(c => { if(!tr.includes(c)) box.classList.remove(c); }); tr.forEach(c => box.classList.add(c));
 }
 /* Platz: passt das Raster nicht, erst kompakter (cmp), dann noch kompakter (cmp2), sonst Scrollen nur im Kachelbereich */
 function diffModsFit(o){
