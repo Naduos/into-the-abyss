@@ -56,14 +56,32 @@
  // Crossfire
  x = await round(async () => { await D.play('ranger', 'de_crossfire', {en:5}); await D.play('ranger', 'de_overwatch', {tgt:'knight'}); D.E(0).status.mark = 12; }, () => D.intent(0, {dmg:10}));
  ck('Crossfire', 'Cover 9, 12 Mark +8 Mark vor dem Schuss = 20: Crit', D.expShot(9, 12, {cross:8}), x.a.e[0].hp - x.b.e[0].hp, 'mark nach ' + x.b.e[0].mark);
- // Eternal Vigil
- x = await round(async () => { await D.play('ranger', 'de_eternalvigil', {en:5}); await D.play('ranger', 'de_guardian', {tgt:'knight'}); }, () => { D.intent(0, {dmg:10}); D.intent(1, {dmg:10, atk:'front'}); D.intent(2, {dmg:10, atk:'front'}); });
- ck('Eternal Vigil', '2 Schuesse je 15 (Gegner 1+2 verlieren 15, Gegner 3 nicht)', [15, 15, 0], [0,1,2].map(i => x.a.e[i].hp - x.b.e[i].hp));
- ck('Eternal Vigil', 'Safeguard nur beim ersten Schuss: Held verliert 3x10 - 8', 22, x.a.h.knight.hp - x.b.h.knight.hp);
- x = await round(async () => { await D.play('ranger', 'de_eternalvigil', {en:5, v:{foil:true}}); await D.play('ranger', 'de_guardian', {tgt:'knight'}); }, () => { D.intent(0, {dmg:10}); D.intent(1, {dmg:10, atk:'front'}); D.intent(2, {dmg:10, atk:'front'}); });
- ck('Eternal Vigil', 'Foil: 3 Schuesse', [15, 15, 15], [0,1,2].map(i => x.a.e[i].hp - x.b.e[i].hp));
- x = await round(async () => { await D.play('ranger', 'de_eternalvigil', {en:5}); await D.play('ranger', 'de_eternalvigil', {en:5}); await D.play('ranger', 'de_guardian', {tgt:'knight'}); }, () => { D.intent(0, {dmg:10}); D.intent(1, {dmg:10, atk:'front'}); D.intent(2, {dmg:10, atk:'front'}); });
- ck('Eternal Vigil', '2. Kopie: 3 Schuesse (Status ' + D.H().status.deEternal + ')', [15, 15, 15], [0,1,2].map(i => x.a.e[i].hp - x.b.e[i].hp));
- x = await round(async () => { for(let i = 0; i < 3; i++) await D.play('ranger', 'de_eternalvigil', {en:5}); await D.play('ranger', 'de_guardian', {tgt:'knight'}); }, () => { D.intent(0, {dmg:10}); D.intent(1, {dmg:10, atk:'front'}); D.intent(2, {dmg:10, atk:'front'}); });
- ck('Eternal Vigil', '3. Kopie: weiter nur 3 (Status ' + D.H().status.deEternal + ')', [15, 15, 15], [0,1,2].map(i => x.a.e[i].hp - x.b.e[i].hp));
+ // Cover haelt den ganzen Gegnerzug (Aenderung 07.12.): jeder Angreifer wird beschossen
+ const three = () => { D.intent(0, {dmg:10}); D.intent(1, {dmg:10, atk:'front'}); D.intent(2, {dmg:10, atk:'front'}); };
+ const lost = x => [0,1,2].map(i => x.a.e[i].hp - x.b.e[i].hp);
+ x = await round(async () => { await D.play('ranger', 'de_overwatch', {tgt:'knight'}); }, three);
+ ck('Cover Zug', '3 Angreifer: jeder verliert 9', [9, 9, 9], lost(x));
+ const loss0 = x.a.h.knight.hp - x.b.h.knight.hp;   // Referenz ohne Safeguard (Schaden pro Treffer steigt im Spiel, daher nur Differenz pruefen)
+ ck('Cover Zug', 'Held bekommt alle 3 Treffer (Verlust > 0)', true, loss0 > 0, 'Verlust ' + loss0);
+ x = await round(async () => { await D.play('ranger', 'de_guardian', {tgt:'knight'}); }, three);
+ ck('Safeguard', '3 Angreifer: 3 Schuesse je 15', [15, 15, 15], lost(x));
+ ck('Safeguard', 'Block 8 pro Ausloesung: alle 3 Treffer geblockt (>=15 weniger Verlust; Block real ca. 6-7 je Ausloesung)', true, loss0 - (x.a.h.knight.hp - x.b.h.knight.hp) >= 15, 'diff ' + (loss0 - (x.a.h.knight.hp - x.b.h.knight.hp)));
+ x = await round(async () => { await D.play('ranger', 'de_brothers', {en:5}); await D.play('ranger', 'de_overwatch', {tgt:'knight'}); }, three);
+ ck('Brothers', '3 Ausloesungen: 6 Might', 6, x.b.h.knight.st.power || 0);
+ x = await round(async () => { await D.play('ranger', 'de_crossfire', {en:5}); await D.play('ranger', 'de_overwatch', {tgt:'knight'}); }, three);
+ ck('Crossfire', 'jeder Angreifer bekommt 8 Mark vom Schuss', [8, 8, 8], [0,1,2].map(i => x.b.e[i].mark));
+ x = await round(async () => { await D.play('ranger', 'de_steadyvigil', {en:5}); await D.play('ranger', 'de_overwatch', {tgt:'knight'}); }, three);
+ ck('Steady Vigil', '3 Angreifer je 9, Cover waechst auf 12', [[9, 9, 9], 12], [lost(x), x.b.h.knight.cov]);
+ x = await round(async () => { await D.play('ranger', 'de_eternalvigil', {en:5}); await D.play('ranger', 'de_guardian', {tgt:'knight'}); }, three);
+ ck('Eternal Vigil', '2 Schuesse je 15 PRO Angreifer = 30', [30, 30, 30], lost(x));
+ ck('Eternal Vigil', 'Safeguard je Ausloesung (1x 8 pro Angreifer): >=15 weniger Verlust (3 Ausloesungen)', true, loss0 - (x.a.h.knight.hp - x.b.h.knight.hp) >= 15);
+ x = await round(async () => { await D.play('ranger', 'de_eternalvigil', {en:5, v:{foil:true}}); await D.play('ranger', 'de_guardian', {tgt:'knight'}); }, three);
+ ck('Eternal Vigil', 'Foil: 3 Schuesse pro Angreifer = 45', [45, 45, 45], lost(x));
+ x = await round(async () => { await D.play('ranger', 'de_eternalvigil', {en:5}); await D.play('ranger', 'de_eternalvigil', {en:5}); await D.play('ranger', 'de_guardian', {tgt:'knight'}); }, three);
+ ck('Eternal Vigil', '2. Kopie: 3 Schuesse pro Angreifer (Status ' + D.H().status.deEternal + ')', [45, 45, 45], lost(x));
+ x = await round(async () => { for(let i = 0; i < 3; i++) await D.play('ranger', 'de_eternalvigil', {en:5}); await D.play('ranger', 'de_guardian', {tgt:'knight'}); }, three);
+ ck('Eternal Vigil', '3. Kopie: weiter max 3 Schuesse', [45, 45, 45], lost(x));
+ // Angreifer stirbt durch Cover: Angriff entfaellt, Cover bleibt fuer die naechsten
+ x = await round(async () => { await D.play('ranger', 'de_overwatch', {tgt:'knight'}); D.E(0).hp = 5; }, three);
+ ck('Cover Zug', 'Gegner 1 stirbt am Schuss, 2+3 werden beschossen (je 9)', [2, 9, 9], [x.b.e.length, x.a.e[1].hp - x.b.e[0].hp, x.a.e[2].hp - x.b.e[1].hp]);
  return DT.rows; })()

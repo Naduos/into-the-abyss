@@ -100,7 +100,7 @@ const DE_C = {
   de_granddet:{name:'Grand Detonation', rarity:'legendary', cost:4, type:'attack', aoe:true, dmg:8, detonateAll:2, exhaust:true, up:{dmg:4}, upText:'12 damage'},
   de_verdict:{name:"Watcher's Verdict", rarity:'legendary', cost:4, type:'attack', dmg:16, crit:true, exhaust:true, ax:{c3:'verdict', vdMax:250}, up:{dmg:4}, upText:'20 damage', c3kw:['Cover'],
     c3txt:(s, x) => { const n = c3Live() ? Math.min(x.vdMax, living().reduce((a, u) => a + (u.status.deCover || 0), 0)) : 0; return [`Remove all Cover from ALL heroes: +1 damage per Cover removed (max +${x.vdMax}).${n ? ` <b class="up">Now: +${n}</b>` : ''}`]; }},
-  de_eternalvigil:{name:'Eternal Vigil', rarity:'legendary', cost:3, type:'buff', buff:{key:'deEternal', n:2}, buffText:'Each Cover fires 2 times instead of once.', up:{cost:-1}, upText:'Costs 2', c3kw:['Cover']},
+  de_eternalvigil:{name:'Eternal Vigil', rarity:'legendary', cost:3, type:'buff', buff:{key:'deEternal', n:2}, buffText:'Each Cover shoots 2 times per attacker.', up:{cost:-1}, upText:'Costs 2', c3kw:['Cover']},
   de_overdrive:{name:'Overdrive', rarity:'legendary', cost:1, type:'skill', selfOnly:true, draw:2, exhaust:true, ax:{c3:'overdrive'}, up:{cost:-1}, upText:'Costs 0', c3kw:['Momentum (Archer)'],
     c3txt:() => ['Set your Momentum to 10.']},
   de_endlesshunt:{name:'Endless Hunt', rarity:'legendary', cost:3, type:'buff', buff:{key:'deEndless', n:1}, buffText:'When a Marked enemy dies: move its Marks to a random enemy, draw 1 card.', up:{cost:-1}, upText:'Costs 2', c3kw:['Mark (Archer)']},

@@ -1,9 +1,9 @@
 /* ===== Archer-Umbau (03.12.): Mechanik des Deadeye. Karten stehen in archer_cards.js (Entwurf tools/archer_rework.md). =====
    Mark:      kein Hoechststand, Wirkung hoechstens +30 %, jeder Gegner verliert am Ende der Gegnerrunde 5 Mark (Endless Hunt: nie). Detonate zaehlt hoechstens 30 % Bonus.
    Fallen:    Deadeye-Fallen stapeln (gleiche Falle auf demselben Gegner addiert Zahlen), Crit ab 20 Mark (Passiv).
-   Cover:     Heldenstatus deCover (Zahl = Schaden). Greift ein Gegner den Helden das erste Mal an, schiesst der Deadeye vorher einmal (Mark %, Crit ab 20 Mark).
+   Cover:     Heldenstatus deCover (Zahl = Schaden). Greift ein Gegner den Helden an (jeder Angreifer, den ganzen Gegnerzug), schiesst der Deadeye vorher (Eternal Vigil: mehrfach) (Mark %, Crit ab 20 Mark).
               h.deCovBy[deadeyeId] = Anteil je Deadeye (mehrere Deadeyes: Summe, Schuetze = groesster Anteil), h.deCovFired = bisherige Schuesse (Eternal Vigil).
-   Safeguard: Heldenstatus deSafeguard, Block beim ersten Cover-Schuss.
+   Safeguard: Heldenstatus deSafeguard, Block bei jeder Cover-Ausloesung.
    Zustand pro Deadeye (alles im Spielzustand, deterministisch): h.deFired (Return Fire), h.deRoof (Rooftop Perch), h.deLock (Lock On). */
 const DE_ICON = (body) => `<svg width="22" height="22" viewBox="0 0 40 40">${body}</svg>`;
 const DE_K = '#0a0614';
@@ -25,15 +25,15 @@ Object.assign(SVG, {
 });
 const DE_COVER_SHOT_NOTE = 'Crits against enemies with 20+ Marks.';
 GLOSS_STATUS.push(
-  ['deCoverIcon', 'Cover', 'A hero with Cover X: the first time an enemy attacks this hero, the Deadeye shoots that enemy first for X damage (with Mark bonus, Crit against 20+ Marks). Then Cover is used up. Unused Cover fades at the start of the Deadeye\'s next turn. Several Cover cards add up to one stronger shot.'],
-  ['deSafeguardIcon', 'Safeguard', 'When the Cover of this hero fires, the hero gains that much Block first. Then Safeguard is used up. Fades together with Cover.']);
+  ['deCoverIcon', 'Cover', 'A hero with Cover X: every enemy that attacks this hero during the enemy turn is shot first by the Deadeye for X damage (with Mark bonus, Crit against 20+ Marks). Cover fades at the start of the Deadeye\'s next turn. Several Cover cards add up to one stronger shot.'],
+  ['deSafeguardIcon', 'Safeguard', 'Each time the Cover of this hero fires, the hero gains that much Block first. Fades together with Cover.']);
 Object.assign(KW_TERMS, {'Cover':['Cover'], 'Safeguard':['Safeguard']});
 try { KW_SCAN = null; } catch(e){}
 const deShotsOf = sh => sh && sh.status.deEternal ? Math.min(3, sh.status.deEternal) : 1;
 Object.assign(STATUS, {
   deCover:{icon:'deCoverIcon', tip:(n, u) => { const sh = deShooter(u), k = deShotsOf(sh), g = sh && sh.status.deSteady;
-    return `Cover ${n}: the first time an enemy attacks this hero, the Deadeye shoots it first for ${n} damage${k > 1 ? ` (${k} shots, each for the full value)` : ''}. ${DE_COVER_SHOT_NOTE} Then Cover is used up. ${g ? `Does not fade, grows by ${g} each turn.` : 'Fades at the start of the Deadeye\'s next turn.'}`; }},
-  deSafeguard:{icon:'deSafeguardIcon', tip:n => `Safeguard ${n}: when this hero's Cover fires, the hero gains ${n} Block first. Then Safeguard is used up.`},
+    return `Cover ${n}: each enemy that attacks this hero is shot first by the Deadeye for ${n} damage${k > 1 ? ` (${k} shots, each for the full value)` : ''}. ${DE_COVER_SHOT_NOTE} ${g ? `Does not fade, grows by ${g} each turn.` : 'Fades at the start of the Deadeye\'s next turn.'}`; }},
+  deSafeguard:{icon:'deSafeguardIcon', tip:n => `Safeguard ${n}: each time this hero's Cover fires, the hero gains ${n} Block first.`},
   deFocus:{icon:'deFocusIcon', tip:n => `Hunter's Focus (power): at the start of your turn, apply ${n} Mark to the enemy with the most Marks.`},
   deCrossfire:{icon:'deCrossfireIcon', tip:n => `Crossfire (power): your Cover shots apply ${n} Mark before they hit.`},
   deRhythm:{icon:'deRhythmIcon', tip:(n, u) => `Hunter's Rhythm (power): your first Crit each turn gives you ${n} Energy${c3fx(u, 'deRhythm') ? ' and draws 1 card' : ''}.`},
@@ -41,7 +41,7 @@ Object.assign(STATUS, {
   deTrapI:{icon:'deTrapIIcon', tip:n => `Trapper's Instinct (power): whenever one of your Traps triggers, apply ${n} Mark to that enemy first and gain 1 Momentum.`},
   deFiring:{icon:'deFiringIcon', tip:n => `Firing Line (power): at the start of your turn, ALL heroes gain ${n} Cover.`},
   deSteady:{icon:'deSteadyIcon', tip:n => `Steady Vigil (power): Cover no longer fades at the start of your turn. Instead it grows by ${n}.`},
-  deEternal:{icon:'deEternalIcon', tip:n => `Eternal Vigil (power): each Cover fires ${Math.min(3, n)} times instead of once.`},
+  deEternal:{icon:'deEternalIcon', tip:n => `Eternal Vigil (power): each Cover shoots ${Math.min(3, n)} times per attacker.`},
   deEndless:{icon:'deEndlessIcon', tip:n => `Endless Hunt (power): Whenever a Marked enemy dies, its Marks move to a random enemy and you draw ${n} card${n > 1 ? 's' : ''}.`},
   deGround:{icon:'deGroundIcon', tip:n => `Killing Ground (power): at the start of your turn, set a Trap on the enemy with the most Marks. When triggered: ${n} damage, Crit if it has 20+ Marks.`},
   deLock:{icon:'deLockIcon', flag:true, tip:() => 'Lock On: your next Crit card this turn Crits.'},
@@ -136,14 +136,11 @@ function deShotDmg(sh, n, e){                                          // Schade
   if(sh.status.weak) v = Math.round(v * WEAK_MULT);
   return {v, crit};
 }
-async function deCoverShot(hero, e){
+async function deCoverShot(hero, e, first){                          // Cover bleibt den ganzen Gegnerzug: jeder Angreifer loest K Schuesse aus, Safeguard bei jeder Ausloesung (erster Schuss)
   const sh = deShooter(hero); if(!sh || e.dead) return;
-  const n = hero.status.deCover, K = deShotsOf(sh), first = !hero.deCovFired;
-  hero.deCovFired = (hero.deCovFired || 0) + 1;
-  const done = hero.deCovFired >= K;
+  const n = hero.status.deCover;
   const sg = first ? (hero.status.deSafeguard || 0) : 0;
-  if(first && sg){ delete hero.status.deSafeguard; gainBlock(hero, sg, true); }
-  if(done){ delete hero.status.deCover; delete hero.status.deSafeguard; hero.deCovBy = {}; hero.deCovFired = 0; }
+  if(sg) gainBlock(hero, sg, true);
   if(!PREVIEW) updateUnit(hero);
   const he = histBegin(sh, `Cover shot (${hero.name})`);
   sh.deFired = true;
@@ -167,7 +164,7 @@ async function deCoverShot(hero, e){
 async function deCoverFire(e, it){
   if(!e || e.dead || !it || !it.dmg) return;
   const T = atkTargets(e, it).map(x => x[0]).filter(u => u && u.hero && !u.dead && u.status.deCover > 0);
-  for(const u of T){ if(e.dead) break; if(u.status.deCover > 0) await deCoverShot(u, e); }
+  for(const u of T){ for(let i = 0, K = deShotsOf(deShooter(u)); i < K && !e.dead && u.status.deCover > 0; i++) await deCoverShot(u, e, i === 0); }
 }
 /* ---------- Schadensvorschau: wer stirbt durch Cover, wie viel Schaden gibt es ---------- */
 function deCoverPlan(){
@@ -177,11 +174,10 @@ function deCoverPlan(){
     if(e.frozen || e.mindStun || e.intentDone || !e.intent || !e.intent.dmg) continue;
     if(e.intent.needsAegis && !e.status.aegis) continue;
     let T = []; try { T = atkTargets(e, e.intent).map(x => x[0]); } catch(x){}
-    const hero = T.find(u => u && u.hero && !u.dead && u.status.deCover > 0 && (used.get(u) || 0) < deShotsOf(deShooter(u)));
-    if(!hero) continue; const sh = deShooter(hero); if(!sh) continue;
-    used.set(hero, (used.get(hero) || 0) + 1);
+    const hero = T.find(u => u && u.hero && !u.dead && u.status.deCover > 0 && deShooter(u));
+    if(!hero) continue; const sh = deShooter(hero), K = deShotsOf(sh);
     const {v, crit} = deShotDmg(sh, hero.status.deCover, e);
-    P.set(e, {shot:v, crit, hero, lethal:v >= e.hp, sg:(used.get(hero) === 1 ? hero.status.deSafeguard || 0 : 0)});
+    P.set(e, {shot:v * K, crit, hero, lethal:v * K >= e.hp, sg:hero.status.deSafeguard || 0});
   }
   return P;
 }
@@ -196,7 +192,7 @@ function deCoverPlan(){
     try { if(PREVIEW) return r; const P = deCoverPlan();
       for(const h of heroList()){ const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
         const sgN = [...P.values()].filter(o => o.hero === h).reduce((a, o) => a + o.sg, 0);
-        if(sgN && box.className.includes('hit') || sgN && box.className.includes('broken')){ box.dataset.tip = (box.dataset.tip || '') + ` Safeguard: ${sgN} Block when the Cover fires.`; } } } catch(x){}
+        if(sgN && box.className.includes('hit') || sgN && box.className.includes('broken')){ box.dataset.tip = (box.dataset.tip || '') + ` Safeguard: ${sgN} Block each time the Cover fires.`; } } } catch(x){}
     return r; }; }
 const deCoverNote = o => `Cover shot: −${o.shot}${o.crit ? ' (Crit)' : ''}${o.lethal ? ' – dies to Cover, its attack is cancelled' : ''}`;
 { const _dp = dotPreview; dotPreview = function(u, el){
