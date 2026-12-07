@@ -88,11 +88,12 @@ R("""  if(x.efuse && tgt){
     delete tgt.status.burn; delete tgt.status.ice; updateUnit(tgt);
     if(n){ floatText(tgt, 'Fusion!', 'crit-f'); dealDamage(tgt, n * x.efuse); if(tgt.hp <= 0) killEnemy(tgt); await sleep(250); }
   }""", """  if(x.efuse && tgt){
+    let fuseLeeched = 0;   // Vampir-Edelstein: Heilung pro Fusion, gedeckelt
     for(const ft of [tgt, ...(s.extra > 0 ? withNeighbors(tgt, s.extra).filter(e => e !== tgt) : [])]){   // Radius: Nachbarn auch fusionieren
       if(ft.dead) continue;
       const n = (ft.status.burn || 0) + (ft.status.ice || 0);
       delete ft.status.burn; delete ft.status.ice; updateUnit(ft);
       const v = n * x.efuse + (n || x.fuseAdd ? (x.fuseAdd || 0) : 0);
-      if(v){ floatText(ft, 'Fusion!', 'crit-f'); dealDamage(ft, v); if(ft.hp <= 0) killEnemy(ft); await sleep(250); }
+      if(v){ floatText(ft, 'Fusion!', 'crit-f'); const hp0 = ft.hp; dealDamage(ft, v); const dealt = hp0 - Math.max(0, ft.hp); if(s.leech && dealt > 0 && fuseLeeched < s.leechCap){ const lx = Math.min(s.leech, s.leechCap - fuseLeeched); fuseLeeched += lx; heal(h, lx); } if(ft.hp <= 0) killEnemy(ft); await sleep(250); }
     }
   }""")

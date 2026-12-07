@@ -19,7 +19,8 @@ const RADIUS_OK = new Set([
 try { ['c3grove', 'dmparty'].forEach(k => RADIUS_NO_KEYS.add(k)); } catch(e){}        // Party-weite Effekte: nichts zu verteilen
 function c3RadiusPlain(c, up){ try { return cardDesc({...c, gems:[], upgraded:up}).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' '); } catch(e){ return ''; } }
 function c3RadiusWhy(c){                                                 // '' = Radius wirkt, sonst Grund
-  const d = CARDS[c.key]; if(!d || d.type === 'attack' || RADIUS_OK.has(c.key)) return '';
+  const d = CARDS[c.key]; if(!d || RADIUS_OK.has(c.key)) return '';
+  if(d.type === 'attack'){ try { const s0 = stats({...c, gems:[]}); if(s0.aoe && !s0.random) return 'Already hits ALL'; } catch(e){} return ''; }   // Area-Angriff ohne Grundschaden (Gladiator: Schaden aus Block) trifft schon alle
   let allSeen = false;
   for(const up of (d.up ? [!!c.upgraded, !c.upgraded] : [false])){
     let s; try { s = stats({...c, gems:[], upgraded:up}); } catch(e){ return ''; }
