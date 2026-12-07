@@ -6,6 +6,8 @@
 (() => {
 let N = 0;
 const REF = /url\(#([^)"']+)\)/g;
+/* 07.12.: auch Kartenbilder (.card) – Druiden-Spiritkarten (Crippling Bite, Fawn's Blessing ...) haben Verlaufs-IDs; war eine Kopie versteckt (z. B. Lagerfeuer-Auswahl), wurden alle anderen dunkel */
+const UQ = '.unit, .card';
 function uniq(svg){
   if(!svg || svg.dataset.uq) return; svg.dataset.uq = '1';
   const ids = svg.querySelectorAll('[id]'); if(!ids.length) return;
@@ -23,9 +25,9 @@ function uniq(svg){
 }
 const scan = root => {
   if(!root || root.nodeType !== 1) return;
-  if(root.tagName === 'svg' || root.tagName === 'SVG'){ if(root.closest('.unit')) uniq(root); return; }
-  if(!root.querySelector('svg') || !(root.closest('.unit') || root.querySelector('.unit'))) return;
-  root.querySelectorAll('svg').forEach(s => { if(!s.dataset.uq && s.closest('.unit') && !s.parentElement.closest('svg')) uniq(s); });
+  if(root.tagName === 'svg' || root.tagName === 'SVG'){ if(root.closest(UQ)) uniq(root); return; }
+  if(!root.querySelector('svg') || !(root.closest(UQ) || root.querySelector(UQ))) return;
+  root.querySelectorAll('svg').forEach(s => { if(!s.dataset.uq && s.closest(UQ) && !s.parentElement.closest('svg')) uniq(s); });
 };
 window.svgUniqScan = scan;
 try {
