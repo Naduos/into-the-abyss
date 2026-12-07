@@ -94,15 +94,15 @@ C3H.crows = {post:async (h, c, s, d, K) => { m2SetSpirit(h, 'raven');
 
 /* ======================= ASSASSIN ======================= */
 c3Add({
-  c3_tripwire:{name:'Tripwire', rarity:'common', cost:1, type:'skill', ax:{...c3TrapCard('tripwire'), c3n:8}, up:{ax:{c3n:3}}, upText:'11 damage', c3kw:['Trap'],
+  c3_tripwire:{name:'Tripwire', rarity:'common', cost:1, type:'skill', ax:{...c3TrapCard('tripwire'), c3n:8}, up:{ax:{c3n:3}}, upText:'11 damage', c3kw:['Trap'], foilAx:['c3n'],
     txt:c3TrapTxt('', (s, x, b) => `the enemy takes ${C3V(x, b, 'c3n')} damage and this attack deals 25% less damage.`)},
-  c3_snarepurse:{name:'Snare Purse', rarity:'uncommon', cost:1, type:'skill', ax:{...c3TrapCard('snare'), c3n:12}, up:{ax:{c3n:4}}, upText:'16 Gold', c3kw:['Trap'],
+  c3_snarepurse:{name:'Snare Purse', rarity:'uncommon', cost:1, type:'skill', ax:{...c3TrapCard('snare'), c3n:12}, up:{ax:{c3n:4}}, upText:'16 Gold', c3kw:['Trap'], foilAx:['c3n'],
     txt:c3TrapTxt('', (s, x, b) => `steal ${C3V(x, b, 'c3n')} Gold and apply 1 Weak (it already affects this attack).`)},
-  c3_springblade:{name:'Spring Blade', rarity:'rare', cost:2, type:'skill', ax:{...c3TrapCard('spring'), c3n:16, c3m:15}, up:{ax:{c3n:5}}, upText:'21 damage', c3kw:['Trap'],
+  c3_springblade:{name:'Spring Blade', rarity:'rare', cost:2, type:'skill', ax:{...c3TrapCard('spring'), c3n:16, c3m:15}, up:{ax:{c3n:5}}, upText:'21 damage', c3kw:['Trap'], foilAx:['c3n', 'c3m'],
     txt:c3TrapTxt('', (s, x, b) => `the enemy takes ${C3V(x, b, 'c3n')} damage. If this kills it: gain ${C3V(x, b, 'c3m')} Gold.`)},
-  c3_decoychest:{name:'Decoy Chest', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{...c3TrapCard('decoy'), c3q:25}, up:{ax:{c3q:15}}, upText:'Max 40', c3kw:['Trap'],
+  c3_decoychest:{name:'Decoy Chest', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{...c3TrapCard('decoy'), c3q:25}, up:{ax:{c3q:15}}, upText:'Max 40', c3kw:['Trap'], foilAx:['c3q'],
     txt:c3TrapTxt('', (s, x, b) => `if it is a single-target attack, it is cancelled. Gain Gold equal to the damage prevented (max ${C3V(x, b, 'c3q')}).`)},
-  c3_houseoftraps:{name:'House of Traps', rarity:'legendary', cost:3, type:'skill', exhaust:true, ax:{c3:'trap', c3trap:'house', c3all:1, c3n:10, c3m:10}, up:{ax:{c3n:4}}, upText:'14 damage', c3kw:['Trap', 'Vulnerable'],
+  c3_houseoftraps:{name:'House of Traps', rarity:'legendary', cost:3, type:'skill', exhaust:true, ax:{c3:'trap', c3trap:'house', c3all:1, c3n:10, c3m:10}, up:{ax:{c3n:4}}, upText:'14 damage', c3kw:['Trap', 'Vulnerable'], foilAx:['c3n', 'c3m'],
     txt:(s, x, b) => [`Set a <b>Trap</b> on ALL enemies. When triggered: ${C3V(x, b, 'c3n')} damage, steal ${C3V(x, b, 'c3m')} Gold and apply 2 Vulnerable.`]},
   c3_stickyfingers:{name:'Sticky Fingers', rarity:'uncommon', cost:1, type:'skill', draw:1, c3steal:true, ax:{needT:1, c3:'sticky', c3n:2}, up:{ax:{c3n:1}}, upText:'Up to 3 stacks',
     txtPre:(s, x, b) => [`Steal up to ${C3V(x, b, 'c3n')} stacks of one buff from an enemy.`]},
