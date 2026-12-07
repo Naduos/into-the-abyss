@@ -6,8 +6,8 @@
 const RADIUS_OK = new Set([
   'aegisseraph', 'angelicveil', 'assnwindow', 'astralbened', 'battlerhythm', 'bbloodlust',
   'bloodcatalyst', 'bloodforblood', 'bringit', 'bwarcry', 'c3_borrowed', 'c3_guardsleep',
-  'c3_soulblade', 'celestialbond', 'celimmortal', 'constellation', 'danceofdeath', 'db2_epidemic',
-  'db2_fleaswarm', 'deadmanstreasure', 'deathsentence', 'dmhitback', 'dw2_dreamerspact', 'fade',
+  'c3_soulblade', 'celestialbond', 'celimmortal', 'constellation', 'danceofdeath', 
+  'deadmanstreasure', 'deathsentence', 'dmhitback', 'fade',
   'flexcard', 'gadapt', 'gcrowdfav', 'gduelist', 'ghostchain', 'giftfury',
   'giftshadow', 'goldencontract', 'grit', 'gtactical', 'handwraps', 'hymndawn',
   'immovable', 'ironjaw', 'killingrhythm', 'ko_again', 'ko_corner', 'ko_standing',
