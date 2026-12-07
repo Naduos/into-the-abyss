@@ -16,13 +16,13 @@ const ST = (k, label, body, tip, o = {}) => { SVG['ef_' + k] = ico(body); STATUS
 ST('thief', 'Thief', `<circle cx="20" cy="23" r="16" fill="#5a0e14" stroke="#2a0408" stroke-width="3"/><circle cx="20" cy="23" r="10.5" fill="none" stroke="#ff5a4a" stroke-width="2.6"/><circle cx="20" cy="23" r="3.6" fill="#ff8a6a"/><g transform="rotate(-40 20 23)"><rect x="18" y="16" width="4.4" height="24" rx="2" fill="#a8622a" stroke="#2a1404" stroke-width="2"/><rect x="8" y="6" width="24" height="12" rx="2.4" fill="#ffb03a" stroke="#2a1404" stroke-width="2.6"/><rect x="8" y="6" width="9" height="12" rx="2" fill="#ff7a1a" stroke="#2a1404" stroke-width="2.6"/><path d="M19 9.5 H29" stroke="#fff2c0" stroke-width="1.8" stroke-linecap="round" opacity=".85"/></g>`,
   () => `Thief: the Furious Blacksmith wants his hammer back. His single-target attacks hit the hero (Taunt still goes first). Unremovable.`, {flag:true});
 ST('hunger', 'Hunger', `<path d="M4 34 L8 10 L14 22 L20 6 L26 22 L32 10 L36 34Z" fill="#e8b84a" stroke="#3a1a0a" stroke-width="3" stroke-linejoin="round"/><path d="M8 34 H32" stroke="#3a1a0a" stroke-width="3"/><path d="M10 34 V40 M15 34 V41 M20 34 V40 M25 34 V41 M30 34 V40" stroke="#f0e8d8" stroke-width="3" stroke-linecap="round"/>`,
-  n => `Hunger ${n}: attacks deal +${4 * (+n || 0)} damage. Taking 25% of its max HP in damage within a round lowers Hunger by 2. Hunger grows by 1 every turn.`);
+  n => `Hunger ${n}: attacks deal +${(hardOn() ? 5 : 4) * (+n || 0)} damage. Taking 25% of its max HP in damage within a round lowers Hunger by 2. Hunger grows by 1 every turn.`);
 ST('storedLight', 'Stored Light', `<path d="M20 4 L36 34 H4Z" fill="#a8d8ff" stroke="#2a3a6a" stroke-width="3" stroke-linejoin="round"/><path d="M20 4 L20 34 M12 20 L28 20" stroke="#fff" stroke-width="1.8" opacity=".75"/><path d="M2 40 H38" stroke="#ff9ad8" stroke-width="3" stroke-linecap="round"/><path d="M8 44 H32" stroke="#ffe86a" stroke-width="2.4" stroke-linecap="round"/>`,
-  n => `Stored Light ${n}: every Area hit against the Crystal Giant stores 2 Light. Refract adds ${n} damage, then the Light is spent.`);
+  n => `Stored Light ${n}: every Area hit against the Crystal Giant stores ${hardOn() ? 3 : 2} Light. Refract adds ${n} damage, then the Light is spent.`);
 ST('thickHide', 'Thick Hide', `<path d="M6 8 Q20 2 34 8 Q38 24 30 34 Q24 42 20 44 Q16 42 10 34 Q2 24 6 8Z" fill="#4a9a8a" stroke="#0a2a24" stroke-width="3"/><path d="M12 14 Q20 10 28 14 M10 22 Q20 18 30 22 M14 30 Q20 27 26 30" stroke="#8ae8d0" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M14 36 L12 40 M26 36 L28 40" stroke="#3a7a2a" stroke-width="3" stroke-linecap="round"/>`,
   () => `Thick Hide: Block does not expire. Maul spends all Block and deals half of it as extra damage.`, {flag:true});
 ST('prey', 'Prey', `<path d="M8 4 L18 40 M18 4 L26 40 M28 4 L34 40" stroke="#d8e8f4" stroke-width="5" stroke-linecap="round"/><path d="M8 4 L18 40 M18 4 L26 40 M28 4 L34 40" stroke="#6a4a3a" stroke-width="1.8" stroke-linecap="round"/><circle cx="20" cy="26" r="3" fill="#ff5a5a" stroke="#3a0a0a" stroke-width="1.4"/>`,
-  () => `Prey: the wolves hunt the hero this round (Taunt still goes first). Each wolf attack after the first deals 2 more damage. Cleansable.`, {flag:true});
+  () => `Prey: the wolves hunt the hero this round (Taunt still goes first). Each wolf attack after the first deals ${hardOn() ? 3 : 2} more damage. Cleansable.`, {flag:true});
 ST('coilingVenom', 'Coiling Venom', `<path d="M10 40 Q-2 30 12 26 Q30 22 24 14 Q20 6 30 6" stroke="#3a8a3a" stroke-width="7" fill="none" stroke-linecap="round"/><path d="M10 40 Q-2 30 12 26 Q30 22 24 14 Q20 6 30 6" stroke="#a8e86a" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="32" cy="7" r="4" fill="#3a8a3a" stroke="#0a2a0a" stroke-width="2"/><path d="M14 40 H34" stroke="#8a3aca" stroke-width="3" stroke-linecap="round"/>`,
   () => `Coiling Venom: while the Serpent Heart lives, Poison on heroes does not decay.`, {flag:true});
 ST('updraft', 'Updraft', `<path d="M34 4 Q16 6 8 24 Q6 32 8 40 Q16 30 22 26 L16 40 Q30 32 34 4Z" fill="#e8f0f8" stroke="#3a4a5a" stroke-width="3" stroke-linejoin="round"/><path d="M14 30 Q22 20 30 10" stroke="#8ab8d8" stroke-width="2" fill="none"/><path d="M3 12 Q10 10 14 14 M2 20 Q8 18 11 21" stroke="#9ad8ff" stroke-width="2.4" fill="none" stroke-linecap="round"/>`,
@@ -34,7 +34,7 @@ ST('wellPaid', 'Well Paid', `<path d="M14 12 Q20 4 26 12 L32 36 Q32 44 20 44 Q8 
 ST('desperate', 'Desperate', `<path d="M20 3 L25 15 L38 14 L28 24 L33 38 L20 30 L7 38 L12 24 L2 14 L15 15Z" fill="#e84a2a" stroke="#3a0a04" stroke-width="3" stroke-linejoin="round"/><circle cx="20" cy="22" r="4" fill="#ffd86a"/>`,
   () => `Desperate: the purse is dropped, it fights on with +2 Strength.`, {flag:true});
 ST('quarry', 'Quarry', `<circle cx="20" cy="23" r="15" fill="none" stroke="#c8a050" stroke-width="3.4"/><path d="M20 2 V14 M20 32 V44 M2 23 H12 M28 23 H38" stroke="#c8a050" stroke-width="3.4" stroke-linecap="round"/><circle cx="20" cy="23" r="3.4" fill="#d83a2a" stroke="#3a0a04" stroke-width="1.4"/><circle cx="20" cy="23" r="15" fill="none" stroke="#2a1a08" stroke-width="1" opacity=".6"/>`,
-  n => `Quarry ${n}: the poachers target the hero with their single-target attacks (Taunt still goes first) and deal 2 more damage. ${n} turn${n > 1 ? 's' : ''} left. Cleansable.`);
+  n => `Quarry ${n}: the poachers target the hero with their single-target attacks (Taunt still goes first) and deal ${hardOn() ? 3 : 2} more damage. ${n} turn${n > 1 ? 's' : ''} left. Cleansable.`);
 const HERO_KEYS = ['thief', 'prey', 'quarry'];
 for(const k of HERO_KEYS) DEBUFF_SET.add(k);
 HERO_DEBUFF_KEYS.push('prey', 'quarry');
@@ -75,7 +75,7 @@ EV_CRYSTAL_GIANT.desc = 'Half-buried and very much awake. Armor 3. Every Area hi
 EV_CRYSTAL_GIANT.ai = e => e.turn % 2 ? {atk:'front', dmg:10, name:'Crystal Fist'} : {atk:'splash', dmg:6, efx:'refract', name:'Refract'};
 EV_SPIRIT_BEAR.passive = {thickHide:1};
 EV_SPIRIT_BEAR.desc = "One of Morrgan's shapes, roaming without him. Its fur shield never fades, and Maul spends all of it.";
-EV_SPIRIT_BEAR.ai = e => e.turn % 3 === 1 ? {atk:'front', dmg:12, name:'Crushing Paw'} : e.turn % 3 === 2 ? {block:14, taunt:1, name:'Stand Your Ground'} : {atk:'front', dmg:10, efx:'maul', name:'Maul'};
+EV_SPIRIT_BEAR.ai = e => e.turn % 3 === 1 ? {atk:'front', dmg:12, name:'Crushing Paw', ...(hardOn() ? {vulnerable:1} : {})} : e.turn % 3 === 2 ? {block:14, taunt:1, name:'Stand Your Ground'} : {atk:'front', dmg:10, efx:'maul', name:'Maul'};
 MINIONS.imp.efCandle = true;
 
 /* ---------- Erzeugung: Event-Kaempfe markieren und anpassen ---------- */
@@ -83,7 +83,7 @@ const NAMES = {smith:'Furious Blacksmith'};
 { const _esl = evSpawnList;
   evSpawnList = function(f){
     let f2 = f;
-    if(f && f.ev === 'attic') f2 = {...f, list:f.list.map(x => x.be ? {...x, hpMul:1.1} : x), special:{name:'The Master of the House', desc:'A phantom duelist with two candle imps. While one burns, he stays a phantom for 2 turns.'}};
+    if(f && f.ev === 'attic') f2 = {...f, list:f.list.map(x => x.be ? {...x, hpMul:1.1} : x).concat(hardOn() ? [{mn:'imp'}] : []), special:{name:'The Master of the House', desc:'A phantom duelist with two candle imps. While one burns, he stays a phantom for 2 turns.'}};
     const r = _esl.call(this, f2);
     try {
       const L = r.list, ev = f && f.ev;
@@ -93,7 +93,7 @@ const NAMES = {smith:'Furious Blacksmith'};
         else if(ev === 'hunt' && f.spirit === 'bear'){ e.efk = 'bear'; }
         else if(ev === 'hunt' && f.spirit === 'wolf' && e.name === 'Thorn Stalker'){ e.efk = 'wolf'; e.moves = mod(e.moves, {Backstab:{dmg:10}, 'Poison Barb':{dmg:6}}); }
         else if(ev === 'hunt' && f.spirit === 'serpent'){
-          if(e.name === 'Nightshade') e.moves = mod(e.moves, {'Toxic Bloom':{poison:2}});
+          if(e.name === 'Nightshade') e.moves = mod(e.moves, {'Toxic Bloom':{poison:hardOn() ? 3 : 2}});
           if(e.name === 'Spore Shaman'){ e.efk = 'serpentheart'; e.passive.coilingVenom = 1; } }
         else if(ev === 'hunt' && f.spirit === 'falcon'){ e.efk = 'falcon'; e.moves = mod(e.moves, {'Aimed Shot':{dmg:10}, 'Pinecone Shot':{dmg:10}}); }
         else if(ev === 'attic'){
@@ -107,10 +107,10 @@ const NAMES = {smith:'Furious Blacksmith'};
   spawnBiome = function(kind){
     const r = _sb.apply(this, arguments);
     try {
-      if(kind === 'smith' && r.list[0]){ r.list[0].efk = 'smith'; }
+      if(kind === 'smith' && r.list[0]){ r.list[0].efk = 'smith'; if(hardOn()) r.list[0].status.strength = (r.list[0].status.strength || 0) + 2; }
       if(kind === 'elite' && S.hiredBlades){                             // Hired Blades: Well Paid
         for(const e of r.list){ if(e.minion || e.mirage || e.elite !== true || !e.elk || e.elk === 'phylactery' || e.elk === 'egg') continue;   // nur die Elite selbst, nie Biom-Zusatzeinheiten/Summons
-          e.hp = e.maxHp = Math.max(1, Math.round(e.maxHp * .92)); e.block = Math.max(1, Math.round(e.maxHp * .1)); e.efpurse = true; e.passive.wellPaid = 1; } }
+          e.hp = e.maxHp = Math.max(1, Math.round(e.maxHp * .92)); e.block = Math.max(1, Math.round(e.maxHp * (hardOn() ? .15 : .1))); e.efpurse = true; e.passive.wellPaid = 1; } }
     } catch(x){ console.error('eventfoes2 biome', x); }
     return r; }; }
 
@@ -160,11 +160,11 @@ const preyAhead = e => { let n = 0; for(const o of S.enemies){ if(o === e) break
     try {
       if(!e || e.hero || !e.efk) return v;
       const it = e.intent; if(!it || !it.dmg) return v;
-      if(e.efk === 'demon' && it.efx === 'hunger') v += efSc(e, 4 * (EF(e).hunger | 0), true);
+      if(e.efk === 'demon' && it.efx === 'hunger') v += efSc(e, (hardOn() ? 5 : 4) * (EF(e).hunger | 0), true);
       else if(e.efk === 'crystal' && it.efx === 'refract') v += (EF(e).light | 0);
       else if(e.efk === 'bear' && it.efx === 'maul') v += Math.floor((e.block || 0) / 2);
-      else if(e.efk === 'wolf'){ const t = atkTargets(e, it)[0]; if(t && t[0].status && t[0].status.prey){ const n = (S.efPreyN | 0) + preyAhead(e); v += 2 * Math.min(2, n); } }
-      else if(e.efk === 'poach' && atkOf(it) !== 'aoe'){ const t = atkTargets(e, it)[0]; if(t && t[0].status && t[0].status.quarry) v += 2; }
+      else if(e.efk === 'wolf'){ const t = atkTargets(e, it)[0]; if(t && t[0].status && t[0].status.prey){ const n = (S.efPreyN | 0) + preyAhead(e); v += (hardOn() ? 3 : 2) * Math.min(2, n); } }
+      else if(e.efk === 'poach' && atkOf(it) !== 'aoe'){ const t = atkTargets(e, it)[0]; if(t && t[0].status && t[0].status.quarry) v += (hardOn() ? 3 : 2); }
     } catch(x){}
     return v; }; }
 
@@ -180,7 +180,7 @@ const afterLoss = (t, lost) => { if(lost > 0){ if(t.efk === 'demon') hungerHit(t
     if(!t || t.dead || t.hero || !(t.efk || t.efpurse)) return _dd.apply(this, arguments);
     const A = S.actor, byHero = !!(A && A.hero) && !S.dotTick;
     if(byHero && amount > 0 && t.passive && t.passive.updraft){ delete t.passive.updraft; if(!PREVIEW){ floatText(t, 'Dodged', 'blk'); updateUnit(t); } return 0; }
-    if(t.efk === 'crystal' && byHero && S._efCtx && S._efCtx.aoe){ EF(t).light = Math.min(20, (EF(t).light | 0) + 2); syncE(t); if(!PREVIEW) updateUnit(t); }
+    if(t.efk === 'crystal' && byHero && S._efCtx && S._efCtx.aoe){ EF(t).light = Math.min(20, (EF(t).light | 0) + (hardOn() ? 3 : 2)); syncE(t); if(!PREVIEW) updateUnit(t); }
     const hp0 = t.hp;
     const r = _dd.apply(this, arguments);
     try { afterLoss(t, hp0 - t.hp); } catch(x){ console.error('eventfoes2 dd', x); }
@@ -197,11 +197,11 @@ const afterLoss = (t, lost) => { if(lost > 0){ if(t.efk === 'demon') hungerHit(t
 const ICN = k => SVG['ef_' + k] || '';
 const LINES = (e, it) => {
   const L = [], add = (icon, text, part) => L.push({icon, text, part});
-  if(it.efx === 'hunger'){ const h = EF(e).hunger | 0; add(ICN('hunger'), `Hunger <b>${h}</b>: <b>+${efSc(e, 4 * h, true)}</b> damage`, ''); }
+  if(it.efx === 'hunger'){ const h = EF(e).hunger | 0; add(ICN('hunger'), `Hunger <b>${h}</b>: <b>+${efSc(e, (hardOn() ? 5 : 4) * h, true)}</b> damage`, ''); }
   if(it.efx === 'refract'){ const n = EF(e).light | 0; add(ICN('storedLight'), `Refract: spends <b>${n}</b> stored Light as extra damage`, ''); }
   if(it.efx === 'maul'){ const b = e.block | 0; add(ICN('thickHide'), `Maul: spends all Block (<b>${b}</b>), half of it is extra damage`, ''); }
-  if(e.efk === 'falcon' && (e.turn || 0) % 2 === 0) add(ICN('updraft'), 'Take Wing: dodges the next hit against it', `<span class="ip buf">${ICN('updraft')}</span>`);
-  if(e.efk === 'wolf' && it.dmg){ const t = atkTargets(e, it)[0]; if(t && t[0].status && t[0].status.prey) add(ICN('prey'), `Hunts the Prey: <b>+${2 * Math.min(2, (S.efPreyN | 0) + preyAhead(e))}</b> damage from earlier wolf attacks`, ''); }
+  if(e.efk === 'falcon' && ((e.turn || 0) % 2 === 0 || hardOn())) add(ICN('updraft'), 'Take Wing: dodges the next hit against it', `<span class="ip buf">${ICN('updraft')}</span>`);
+  if(e.efk === 'wolf' && it.dmg){ const t = atkTargets(e, it)[0]; if(t && t[0].status && t[0].status.prey) add(ICN('prey'), `Hunts the Prey: <b>+${(hardOn() ? 3 : 2) * Math.min(2, (S.efPreyN | 0) + preyAhead(e))}</b> damage from earlier wolf attacks`, ''); }
   if(e.efk === 'smith' && it.dmg && markKey(e) && heroWith('thief')) add(ICN('thief'), `Goes for the Thief: <b>${heroWith('thief').name}</b>`, '');
   return L; };
 { const _ih = intentHTML;
@@ -247,7 +247,7 @@ const setMark = (h, k, n) => { if(!h) return; delete h.status[k]; applyStatus(h,
       if(e.efk === 'demon'){ const ev = EF(e); ev.hunger = (ev.hunger | 0) + 1; syncE(e); updateUnit(e); }
       else if(e.efk === 'bear' && it.efx === 'maul'){ e.block = 0; updateUnit(e); }
       else if(e.efk === 'crystal' && it.efx === 'refract'){ EF(e).light = 0; syncE(e); updateUnit(e); }   // Refract verbraucht das gespeicherte Light
-      else if(e.efk === 'falcon' && (e.turn || 0) % 2 === 0){ e.passive.updraft = 1; fx(e, ['#e8f0f8', '#9ad8ff'], 8, {dist:40, sz:4, shape:'glint', dur:520}); updateUnit(e); }
+      else if(e.efk === 'falcon' && ((e.turn || 0) % 2 === 0 || hardOn())){ e.passive.updraft = 1; fx(e, ['#e8f0f8', '#9ad8ff'], 8, {dist:40, sz:4, shape:'glint', dur:520}); updateUnit(e); }
       else if(e.efk === 'wolf' && hitsPrey){ S.efPreyN = (S.efPreyN | 0) + 1; }
     } catch(x){ console.error('eventfoes2 act', x); }
     return r; }; }

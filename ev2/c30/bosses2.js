@@ -137,7 +137,7 @@ function malCondemn(h){
     if(!ex.length) return _inc.apply(this, arguments);
     const hold = ex.map(e => [e, e.intent]); ex.forEach(e => { e.intent = {...e.intent, hits:Math.max(1, h.status.condemned || 0), dmg:(h.status.condemned || 0) > 0 ? e.intent.dmg : 0}; });
     try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, it]) => { e.intent = it; }); } }; }
-const malAI = e => {
+const malAI0 = e => {
   const t = e.turn, ph = e.phase, st = malStacks(), EX = {atk:'exec', exec:1, dmg:6, name:'Royal Execution'};
   if(ph === 1) return [{atk:'front', dmg:13, name:"Sovereign's Edge"}, {atk:'normal', dmg:9, brittle:1, name:'Dread Command'}, EX][(t - 1) % 3];
   if(ph === 2){ if(malHeralds().length < 2 && t % 3 === 1) return {summon:'imp', block:12, name:'Call the Shadows'};
@@ -181,10 +181,12 @@ function vaSyncBeam(t){ const it = t.intent; if(!it || it.vaBase == null || t.in
 function bsAegisHit(t, amount){                                           // ersetzt den Aegis-Block in dealDamage/loseHP (Patch in bosses2.py)
   const L = t.aegisL;
   if(!L || !L.length){                                                    // alte Aegis ohne Schichten
+    if(hardOn() && amount > 0) amount = Math.max(0, amount - 1);
     const ab = Math.min(t.status.aegis, amount); t.status.aegis -= ab; amount -= ab;
     if(S.actor && S.actor.hero) statAdd(S.actor, 'dmg', ab, 'shield');
     if(!t.status.aegis){ delete t.status.aegis; floatText(t, 'Aegis broken!', 'crit-f'); retrigger(t.el, 'hit'); }
     return amount; }
+  if(hardOn() && amount > 0) amount = Math.max(0, amount - 1);           // Hard: Plated Aegis, jeder Treffer auf die Aegis 1 weniger
   const ab = Math.min(L[0], amount); L[0] -= ab; amount -= ab;            // ein Treffer: hoechstens eine Schicht
   if(S.actor && S.actor.hero) statAdd(S.actor, 'dmg', ab, 'shield');
   if(L[0] <= 0){
@@ -199,7 +201,7 @@ function bsAegisHit(t, amount){                                           // ers
   vaSyncBeam(t); if(!PREVIEW) updateUnit(t);
   return amount;
 }
-const vaAI = e => {
+const vaAI0 = e => {
   const t = e.turn, low = e.hp < e.maxHp / 2, L = 3 + (low ? 1 : 0), solo = bsHeroN() === 1, base = (solo ? 30 : 28) + (low ? 6 : 0);   // solo: Schichten 10 Punkte, Strahl 30; Gruppe: 8 Punkte, Strahl 28 (Sim-Abgleich)
   switch((t - 1) % 4){
     case 0: return {aegis:solo ? 10 : 8, layers:L, atk:'normal', dmg:8, cleanseHalf:1, cleanseOwn:1, name:'Raise Aegis'};
@@ -212,7 +214,7 @@ const vaAI = e => {
 /* ======================= Khepri ======================= */
 const KH_ST = ['Dawn', 'Zenith', 'Dusk', 'Night'];
 const khRoll = () => (S.enemies || []).filter(x => !x.dead && x.roller);
-const khAI = e => {
+const khAI0 = e => {
   const t = e.turn, ph = e.phase, rad = e.status.sunRad || 0, bn = Math.max(1, Math.ceil(rad / 2));
   if(ph >= 3){ const k = t % 3, left = 3 - ((t - 1) % 3);
     const it = k === 1 ? {atk:'front', dmg:24, name:'Umbral Bite', leech:1} : k === 2 ? {atk:'aoe', dmg:9, name:'Black Corona'} : {atk:'aoe', dmg:22, leech:1, name:'Devour the Sun'};
@@ -230,6 +232,7 @@ const KH_STAGE = ['dawn', 'zenith', 'dusk', 'night', 'eclipse'];
 function khBg(e){ try { if(e && e.intent && e.intent.st != null) e.sunStage = KH_STAGE[e.intent.st]; if(typeof KHEPRI_BG !== 'undefined' && KHEPRI_BG && KHEPRI_BG.sync) KHEPRI_BG.sync(); } catch(x){} }   // Hintergrund der Grafiker (liest e.sunStage / status.eclipse), Logik haengt nicht davon ab
 
 /* ---------- Bosse ersetzen (ai + Phasen) ---------- */
+const malAI = e => hardBossIt(e, malAI0(e)), vaAI = e => hardBossIt(e, vaAI0(e)), khAI = e => hardBossIt(e, khAI0(e));   // Hard: Zusaetze je Phase (c30/hardmode.js)
 try { BIOME_BOSSES.malgrath.ai = malAI; BOSS.ai = malAI; BOSS.desc = BIOME_BOSSES.malgrath.desc = 'The king of the eternal night is an empty armor moved by a cursed crown. Every turn he issues a Royal Decree: obey it, or become Condemned and face his Royal Execution.'; } catch(e){}
 try { BIOME_BOSSES.vaelor.ai = vaAI; AEGIS_BOSS.ai = vaAI; AEGIS_BOSS.desc = BIOME_BOSSES.vaelor.desc = 'The guardian of the peaks raises a layered Aegis. A single hit breaks only one layer. Break them all before the Annihilation Beam fires!'; } catch(e){}
 try { BIOME_BOSSES.khepri.ai = khAI; KHEPRI_BOSS.ai = khAI; KHEPRI_BOSS.desc = BIOME_BOSSES.khepri.desc = 'A colossal scarab that holds the sun high above its head. Its Sun Dial turns from Dawn to Night: Block shades its burning light, and at Night the sun sets. At 2/3 HP its Sun-Rollers feed the sun, at 1/3 HP the eclipse begins.'; } catch(e){}

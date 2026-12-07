@@ -9,7 +9,7 @@ const NH = () => Math.max(1, (S.party || []).length);
 const EV = e => e.elv || (e.elv = {});
 const isCd = e => !!e && e.elk === 'conductor';
 const cond = () => (S.enemies || []).find(o => o.elk === 'conductor' && !o.dead);
-const BRIDGE_X = e => sc(e, 5, true);                                    // Schaden pro Attack-Karte in der Brueckenrunde
+const BRIDGE_X = e => sc(e, hardOn() ? 7 : 5, true);                                    // Schaden pro Attack-Karte in der Brueckenrunde
 
 /* ---------- Symbole, Status ---------- */
 for(let k = 0; k <= 3; k++) SVG['cit_timetable' + k] = CONDUCTOR_FX.timetable(k);

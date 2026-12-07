@@ -172,7 +172,7 @@ function rcRank(won, el){
   set('…'); setTimeout(poll, 500);
 }
 function rcScore(won){
-  try { const rs = S.rs; let deaths = 0; for(const id in rs.h) deaths += rs.h[id].falls || 0; const {fl, ol} = lbRooms(rs.fl, rs.ol); return lbScore({fl, ol, deaths, won:won ? 1 : 0, difficulty:'normal'}); } catch(e){ return null; }
+  try { const rs = S.rs; let deaths = 0; for(const id in rs.h) deaths += rs.h[id].falls || 0; const {fl, ol} = lbRooms(rs.fl, rs.ol); return lbScore({fl, ol, deaths, won:won ? 1 : 0, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined}); } catch(e){ return null; }
 }
 function rcClose(){ const e = document.getElementById('rcp'); if(e) e.remove(); }
 { const _rc = rsClose; rsClose = function(){ rcClose(); return _rc.apply(this, arguments); }; }
@@ -181,6 +181,7 @@ function rcFull(won){
   const el = document.getElementById('rcp'); if(el) el.style.display = 'none';
   try { rcOldShow(won, true); } catch(e){ console.error(e); }
   const old = document.getElementById('rsScreen'); if(!old){ if(el) el.style.display = ''; return; }
+  try { const h = old.querySelector('.rs-head'); if(h && !h.querySelector('.rs-diff')){ const d = DIFFS[S.difficulty] ? S.difficulty : 'normal'; h.insertAdjacentHTML('beforeend', `<div class="rs-diff"><i class="dico dico-s">${diffIcon(d)}</i>${DIFFS[d].name}</div>`); } } catch(x){}
   const b = document.createElement('button'); b.className = 'mbtn b-sec rc-back'; b.id = 'rcBack'; b.textContent = '← Back to recap';
   b.onclick = ev => { ev.stopPropagation(); const o = document.getElementById('rsScreen'); if(o) o.remove(); if(typeof rsDeckClose === 'function') rsDeckClose(); const e2 = document.getElementById('rcp'); if(e2) e2.style.display = ''; };
   old.appendChild(b);
@@ -278,6 +279,7 @@ function recapShow(won, instant){
   const el = document.createElement('div'); el.id = 'rcp'; el.className = won ? 'win' : 'lose';
   el.innerHTML = `<div class="rc-head">
     <div class="rc-hl"><div class="rc-title">${won ? 'VICTORY' : 'DEFEAT'}</div>
+      <div class="rc-diff" title="Difficulty: ${rcEsc(DIFFS[S.difficulty] ? DIFFS[S.difficulty].name : 'Normal')}"><i class="dico dico-s">${diffIcon(S.difficulty || 'normal')}</i>${rcEsc(DIFFS[S.difficulty] ? DIFFS[S.difficulty].name : 'Normal')}</div>
       <div class="rc-sub">${won ? RC_ICON.crown : RC_ICON.skull}<span>${subTxt}</span></div></div>
     <div class="rc-stats">${stats.map(([l, v], i) => `<div class="rc-st rc-pan${i === 3 ? ' lb' : ''}"><small>${l}</small><b>${i === 3 ? LB_TROPHY : ''}${v}</b></div>`).join('')}</div>
   </div>

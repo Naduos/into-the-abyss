@@ -59,7 +59,7 @@ function lbBuild(won){
   const D = rsData(), stats = {own, rt:Math.round((rs.ms || 0) / 1000), rounds:D.rounds || 0, ev:rs.events || 0, sh:rs.shops || 0, ca:rs.camps || 0, kN:rs.kN || 0, kE:rs.kE || 0, kB:rs.kB || 0, bio:(rs.biomes || []).length || 1,
     h:D.heroes.map(({h, v}) => { const o = {dead:h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) o[k] = Math.max(0, Math.round(v[k] || 0)); o.d = lbPackDeck(h.deck); return o; })};
   const {fl, ol} = lbRooms(rs.fl, rs.ol);
-  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:'normal', fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0,
+  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined, fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0,
     version:(window.GAME_VER && window.GAME_VER.label) || 'dev', run_id:rid};
   run.score = lbScore(run);   // nur zur Anzeige, der Server rechnet selbst
   return {run, needName};
@@ -267,7 +267,7 @@ function lbDraw(){
     return `<div class="lb-row${me ? ' mine' : ''}" data-id="${lbEsc(r.run_id || '')}" tabindex="0" role="button" title="Show run statistics">
       <span class="lb-rk">${r.rank <= 3 ? lbMedal(r.rank) : '<i>' + r.rank + '</i>'}</span>
       <span class="lb-who"><span class="lb-team">${lbTeam(r.names, r.classes, r.own)}</span>${me ? '<em>you</em>' : ''}</span>
-      <span class="lb-df">${lbEsc((LB_DIFFS[r.difficulty] || LB_DIFFS.normal).name)}<small>${r.won ? 'Victory' : 'Fell in act ' + (r.act || 1)}</small></span>
+      <span class="lb-df"><i class="dico dico-s">${diffIcon(LB_DIFFS[r.difficulty] ? r.difficulty : 'normal')}</i>${lbEsc((LB_DIFFS[r.difficulty] || LB_DIFFS.normal).name)}<small>${r.won ? 'Victory' : 'Fell in act ' + (r.act || 1)}</small></span>
       <span class="lb-sc">${lbFmt(r.score)}</span><span class="lb-go">&#8250;</span></div>`; }).join('');
   const lvl = !V ? 0 : (V.deck != null && V.data && V.data.stats && V.data.stats.h && V.data.stats.h[V.deck] ? 2 : 1), ol = LB._lvl; LB.sp = LB.sp || [];
   if(ol != null && ol !== lvl) LB.sp[ol] = y0;   // Scroll-Position der verlassenen Ebene merken
@@ -295,7 +295,7 @@ function lbKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault
 function lbOpen(){
   lbClose();
   const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'lbWin';
-  const dis = Object.entries(LB_DIFFS).map(([k, d]) => `<button class="lb-df-b b-no${d.on ? ' on' : ''}" ${d.on ? '' : 'disabled title="Coming soon"'} data-d="${k}">${d.name}</button>`).join('');
+  const dis = Object.entries(LB_DIFFS).map(([k, d]) => `<button class="lb-df-b b-no${d.on ? ' on' : ''}" ${d.on ? '' : 'disabled title="Coming soon"'} data-d="${k}"><i class="dico dico-s">${diffIcon(k)}</i>${d.name}</button>`).join('');
   w.innerHTML = `<div class="lb-box"><div class="lb-top"><h1>${LB_TROPHY}<span>Leaderboard</span></h1><div class="lb-prof" hidden title="Your profile name"></div><button class="lb-x b-no" id="lbX" title="Close (Esc)">&times;</button></div>
     <div class="lb-nav"><div class="lb-tabs">${[1, 2, 3, 4].map(n => `<button class="lb-tab b-no" data-p="${n}">${n} ${n > 1 ? 'Heroes' : 'Hero'}</button>`).join('')}</div><div class="lb-diffs">${dis}</div></div>
     <div class="lb-body"></div><div class="lb-foot"><div class="lb-foot-t"></div><button class="lb-close b-no" id="lbClose">Close</button></div></div>`;

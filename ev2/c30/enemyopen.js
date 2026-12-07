@@ -27,7 +27,7 @@ function openCands(e){
     try {
       if(e && !e.boss && !e.elite && !e.turn && S.round === 0 && e.moves && e.moves.length && e.ai === moveAI && OPEN_TYPE[e.ecls]){
         const r = rng();
-        if(r < OPEN_CHANCE){ const c = openCands(e); if(c.length){ saved = e.moves; e.moves = c; e._openFirst = true; } }
+        if(r < (hardOn() ? 1 : OPEN_CHANCE)){ const c = openCands(e); if(c.length){ saved = e.moves; e.moves = c; e._openFirst = true; } }
       }
     } catch(x){}
     try { return _ri0.apply(this, arguments); } finally { if(saved) e.moves = saved; }

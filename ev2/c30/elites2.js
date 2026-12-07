@@ -10,7 +10,7 @@ const NH = () => Math.max(1, (S.party || []).length);
 const MVX = 1.45;
 const sc = (e, base, single) => Math.max(1, Math.round(base * (e.mult || 1) * MVX * (single ? (PARTY_DMG[NH()] || 1) : 1)));
 const EV = e => e.elv || (e.elv = {});
-const gripDmg = e => sc(e || {}, NH() >= 3 ? 9 : 6, false);       // 06.12.: Griff-Schaden je Gegnerzug (Tooltip == Wirkung, skaliert wie jeder Gegnerschaden)
+const gripDmg = e => sc(e || {}, (NH() >= 3 ? 9 : 6) * (hardOn() ? 4 / 3 : 1), false);       // 06.12.: Griff-Schaden je Gegnerzug (Tooltip == Wirkung, skaliert wie jeder Gegnerschaden)
 const gripGolem = u => (S.enemies || []).find(e => e.elk === 'bramblegolem' && !e.dead && EV(e).grip && (!u || EV(e).grip.h === u.id)) || (S.enemies || []).find(e => e.elk === 'bramblegolem');
 const isEl = (e, k) => !!e && e.elk === k;
 const front = () => formationLiving()[0];
@@ -22,30 +22,30 @@ const ST = (k, body, tip, o = {}) => { SVG['el_' + k] = ico(body); STATUS[k] = O
 const ring = (c, s = '#2a1a08') => `<circle cx="20" cy="23" r="17" fill="${c}" stroke="${s}" stroke-width="3"/><circle cx="20" cy="23" r="11" fill="none" stroke="${s}" stroke-width="2.5"/><circle cx="20" cy="23" r="5" fill="none" stroke="${s}" stroke-width="2.5"/>`;
 ST('growthRing', ring('#e0a040'), (n, u) => `Growth Rings ${n}: +${n} Thorns, Root Smash deals +${3 * (+n || 0)} damage. A Burn tick or a single-target hit that costs it ${elThr(u, .05)}+ HP (after Block) strips one ring (area, splash and random hits do not). Unremovable.`);
 ST('bloodroot', `<path d="M8 40 Q10 22 20 14 Q18 8 22 4 M20 40 Q22 26 18 18 M32 40 Q30 24 26 16" stroke="#8a1a2a" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="22" cy="6" r="5" fill="#ff5a7a" stroke="#4a0a18" stroke-width="2"/>`,
-  n => `Bloodroot: whenever the hero loses HP, the Bloodbloom Queen heals ${NH() === 1 ? '35%' : 'half'} of it. Her plants attack only this hero. ${n} turn${n > 1 ? 's' : ''} left. Cleansable.`);
+  n => `Bloodroot: whenever the hero loses HP, the Bloodbloom Queen heals ${Math.round(bbPct() * 100)}% of it. Her plants attack only this hero. ${n} turn${n > 1 ? 's' : ''} left. Cleansable.`);
 ST('entwined', `<path d="M12 4 Q30 14 12 24 Q-2 32 14 42 M28 4 Q10 14 28 24 Q42 32 26 42" stroke="#3a8a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M12 4 Q30 14 12 24 Q-2 32 14 42 M28 4 Q10 14 28 24 Q42 32 26 42" stroke="#1a3a10" stroke-width="1.6" fill="none"/>`,
-  () => `Entwined: if one twin falls while the other still stands, it regrows from a seed after 2 turns with 50% HP. Defeat both to end it. Unremovable.`, {flag:true});
+  () => `Entwined: if one twin falls while the other still stands, it regrows from a seed after 2 turns with ${hardOn() ? 65 : 50}% HP. Defeat both to end it. Unremovable.`, {flag:true});
 ST('vineSeed', `<ellipse cx="20" cy="26" rx="13" ry="16" fill="#6a8a2a" stroke="#1a2a08" stroke-width="3"/><path d="M20 12 Q24 4 30 6 M20 12 Q14 4 8 8" stroke="#2a6a1a" stroke-width="3" fill="none"/>`, n => `Vine Seed ${n}: regrows in ${n} turn${n > 1 ? 's' : ''}. Unremovable.`);
 ST('bGrip', `<path d="M8 40 L8 20 Q8 10 14 12 L14 8 Q14 2 20 4 L20 6 Q24 0 28 4 L28 8 Q34 6 34 14 L34 26 Q34 40 20 42Z" fill="#4a8a2a" stroke="#1a2a08" stroke-width="3"/><path d="M14 16 L10 12 M22 12 L22 6 M30 14 L34 10" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`,
   n => `Bramble Grip ${n}: holds a hero. ${n} more damage breaks the grip and leaves the Bramble Golem Vulnerable. Unremovable.`);
 ST('gripped', `<path d="M4 8 Q20 20 36 8 M4 24 Q20 36 36 24 M4 40 Q20 46 36 40" stroke="#4a8a2a" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M8 12 L4 8 M32 12 L36 8 M8 28 L4 24 M32 28 L36 24" stroke="#d8c060" stroke-width="3" stroke-linecap="round"/>`,
   (n, u) => `Gripped: held by the Bramble Golem. Takes ${gripDmg(gripGolem(u))} damage at the start of each enemy turn until the golem lets go. Unremovable.`, {flag:true});
 ST('chalice', `<path d="M8 6 H32 Q32 24 20 26 Q8 24 8 6Z" fill="#c8a030" stroke="#5a3a08" stroke-width="3"/><path d="M12 10 H28 Q28 20 20 22 Q12 20 12 10Z" fill="#b01a2a"/><path d="M20 26 V36 M10 40 H30" stroke="#5a3a08" stroke-width="4" stroke-linecap="round"/>`,
-  (n, u) => `Blood Chalice ${n}: stores the blood it drains. Drink Deep heals the Vampire Lord by ${n}. A single hit of ${elThr(u, .05)}+ damage spills half. Unremovable.`);
+  (n, u) => `Blood Chalice ${n}: stores the blood it drains. Drink Deep heals the Vampire Lord by ${n} (at most ${hardOn() ? 45 : 35}% of his max HP). A single hit of ${elThr(u, .05)}+ damage spills half. Unremovable.`);
 ST('phylactery', `<path d="M12 12 H28 L32 24 Q32 40 20 42 Q8 40 8 24Z" fill="#2a5a3a" stroke="#0a1a10" stroke-width="3"/><path d="M20 4 Q28 12 20 20 Q12 12 20 4Z" fill="#7aff6a" stroke="#1a4a10" stroke-width="2"/>`,
   () => `Phylactery: holds the Lich King's soul. While it stands, he rises again. Breaking it lifts his curses. Unremovable.`, {flag:true});
 ST('undying', `<circle cx="20" cy="22" r="15" fill="#2a4a3a" stroke="#0a1a10" stroke-width="3"/><path d="M13 26 Q20 14 27 26 M20 12 V22" stroke="#7aff6a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   () => `Undying: rises again with 30% HP while the Phylactery stands. Unremovable.`, {flag:true});
 ST('boneWard', `<path d="M20 3 L35 9 V24 Q35 38 20 43 Q5 38 5 24 V9Z" fill="#e8e0cc" stroke="#4a4a3a" stroke-width="3"/><circle cx="14" cy="20" r="3.5" fill="#2a2a1a"/><circle cx="26" cy="20" r="3.5" fill="#2a2a1a"/><path d="M15 31 H25" stroke="#2a2a1a" stroke-width="3"/>`,
-  () => `Bone Ward: while Raised Bones stand, 40% of every hit on the Necromancer is split evenly among all his Raised Bones instead. Poison and Burn ignore it. Unremovable.`, {flag:true});
+  () => `Bone Ward: while Raised Bones stand, ${hardOn() ? 50 : 40}% of every hit on the Necromancer is split evenly among all his Raised Bones instead. Poison and Burn ignore it. Unremovable.`, {flag:true});
 ST('enGarde', `<path d="M6 40 L32 8 M34 40 L8 8" stroke="#b8d8ff" stroke-width="4" stroke-linecap="round"/><path d="M4 12 L12 4 M36 12 L28 4" stroke="#4a6a9a" stroke-width="4" stroke-linecap="round"/>`,
-  (n, u) => `En Garde: every attack hit against the Phantom Duelist is answered with ${u && !u.hero ? sc(u, 2, true) : 2} damage to the attacker (at most once per hero each round, not from Thorns). Unremovable.`, {flag:true});
+  (n, u) => `En Garde: every attack hit against the Phantom Duelist is answered with ${u && !u.hero ? sc(u, hardOn() ? 3 : 2, true) : (hardOn() ? 3 : 2)} damage to the attacker (at most once per hero each round, not from Thorns). Unremovable.`, {flag:true});
 ST('exposed', `<path d="M20 4 L32 40" stroke="#b8d8ff" stroke-width="4" stroke-linecap="round"/><path d="M26 22 L16 26 L24 32" stroke="#ff6a4a" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   () => `Exposed: takes 25% more damage. Unremovable.`, {flag:true});
 ST('challenged', `<path d="M10 40 V20 Q10 12 18 12 H30 V28 Q30 40 20 42Z" fill="#d8ecff" stroke="#3a5a8a" stroke-width="3"/><path d="M14 12 V4 M20 12 V2 M26 12 V4" stroke="#3a5a8a" stroke-width="4" stroke-linecap="round"/>`,
   () => `Challenged: the Phantom Duelist's next attack targets the hero (Taunt still goes first). Unremovable.`, {flag:true});
 ST('pressure', `<circle cx="20" cy="22" r="17" fill="#6a5a48" stroke="#2a2018" stroke-width="3"/><path d="M8 28 A13 13 0 0 1 32 28" stroke="#d8c8a0" stroke-width="3" fill="none"/><path d="M20 24 L28 12" stroke="#ff5a2a" stroke-width="3.5" stroke-linecap="round"/>`,
-  n => `Pressure ${n}: attacks deal +2 damage per point. At 3 the boiler blows: Full Steam, then it must vent. Ice cools it down by 1 per stack. Unremovable.`);
+  n => `Pressure ${n}: attacks deal +${hardOn() ? 3 : 2} damage per point. At 3 the boiler blows: Full Steam, then it must vent. Ice cools it down by 1 per stack. Unremovable.`);
 ST('overheated', `<path d="M8 36 Q4 26 12 22 Q10 12 20 10 Q30 12 28 22 Q36 26 32 36Z" fill="#e8e8f0" stroke="#5a5a68" stroke-width="3"/>`,
   () => `Overheated: venting steam, takes no action and is Vulnerable. Unremovable.`, {flag:true});
 ST('stonePlates', `<path d="M6 8 H34 L36 36 H4Z" fill="#8a8a94" stroke="#2a2a32" stroke-width="3"/><path d="M20 8 L16 20 L24 26 L18 36" stroke="#2a2a32" stroke-width="2.5" fill="none"/>`,
@@ -53,19 +53,19 @@ ST('stonePlates', `<path d="M6 8 H34 L36 36 H4Z" fill="#8a8a94" stroke="#2a2a32"
 ST('crumbling', `<path d="M6 8 H34 L36 36 H4Z" fill="#c07a3a" stroke="#2a1a0a" stroke-width="3"/><path d="M20 8 L12 22 L26 28 L16 40" stroke="#2a1a0a" stroke-width="3" fill="none"/>`,
   () => `Crumbling: all plates are gone, takes 25% more damage. Unremovable.`, {flag:true});
 ST('shieldWall', `<path d="M8 4 H32 V26 Q32 38 20 43 Q8 38 8 26Z" fill="#8a7a58" stroke="#2a2010" stroke-width="3"/><path d="M20 10 V34 M12 20 H28" stroke="#ffd860" stroke-width="3.5"/>`,
-  () => `Shield Wall: while his tank stands in front of the Dwarf Thane, single-target hits deal 50% less damage to him. Area, random and damage-over-time ignore it. Unremovable.`, {flag:true});
+  () => `Shield Wall: while his tank stands in front of the Dwarf Thane, single-target hits deal 50% less damage to him. Area, random and damage-over-time ignore it.${hardOn() ? ' A fallen tank is replaced after 1 round.' : ''} Unremovable.`, {flag:true});
 ST('lastStand', `<path d="M20 4 L26 16 L38 18 L29 27 L32 40 L20 33 L8 40 L11 27 L2 18 L14 16Z" fill="#d84a2a" stroke="#3a0a04" stroke-width="3"/>`,
   () => `Last Stand: his tank has fallen, the Dwarf Thane fights on with +2 Strength. Unremovable.`, {flag:true});
 ST('stormRunes', `<path d="M8 38 L12 8 H28 L32 38Z" fill="#5a7aa8" stroke="#1a2a4a" stroke-width="3"/><path d="M22 10 L14 24 H21 L17 36 L28 20 H21Z" fill="#fff06a" stroke="#6a5a0a" stroke-width="1.5"/>`,
   (n, u) => `Storm Runes ${n}: Lightning Storm hits all heroes ${(+n || 0) + 1} time${(+n || 0) ? 's' : ''}. Every ${3 + NH()} hits the Storm Rune-Shaman takes in a round ground one rune. Unremovable.`);
 ST('tremor', `<ellipse cx="20" cy="34" rx="16" ry="6" fill="none" stroke="#d8b060" stroke-width="3.5"/><ellipse cx="20" cy="34" rx="8" ry="3" fill="none" stroke="#d8b060" stroke-width="3"/><path d="M20 4 L14 16 L22 20 L16 30" stroke="#8a5a20" stroke-width="3" fill="none"/>`,
-  () => `Tremor: the Colossal Sandworm bursts out under the hero next turn. Block the whole bite to make it choke. Unremovable.`, {flag:true});
+  () => `Tremor: the Colossal Sandworm bursts out under the hero next turn. Block the whole bite to make it choke.${hardOn() ? ' The marked hero is Vulnerable.' : ''} Unremovable.`, {flag:true});
 ST('choking', `<circle cx="20" cy="22" r="16" fill="#c8a050" stroke="#4a3010" stroke-width="3"/><path d="M12 18 L18 22 L12 26 M28 18 L22 22 L28 26" stroke="#4a3010" stroke-width="3" fill="none"/><path d="M12 32 Q20 28 28 32" stroke="#4a3010" stroke-width="3" fill="none"/>`,
   () => `Choking: skips its next turn and is Vulnerable. Unremovable.`, {flag:true});
 ST('scarabEgg', `<ellipse cx="20" cy="25" rx="13" ry="17" fill="#f0c850" stroke="#5a3a08" stroke-width="3"/><path d="M14 16 L20 22 L16 28 L24 34" stroke="#5a3a08" stroke-width="2.5" fill="none"/>`,
   n => `Scarab Egg ${n}: hatches into a Scarab in ${n} turn${n > 1 ? 's' : ''} (a Royal Scarab with +1 Strength while the Queen lives). Unremovable.`);
 ST('bristling', `<path d="M20 44 V12 M20 28 L8 20 V10 M20 24 L32 18 V8" stroke="#2a7a2a" stroke-width="7" stroke-linecap="round" fill="none"/><path d="M6 6 L10 2 M34 4 L38 0 M2 14 L-2 12 M38 24 L42 24" stroke="#e8d890" stroke-width="2.5" stroke-linecap="round"/>`,
-  () => `Bristling: every third hit against the Cactus Warlord grows 1 Thorns (max 5). Whirling Scimitars sheds them as extra damage. Unremovable.`, {flag:true});
+  () => `Bristling: every third hit against the Cactus Warlord grows 1 Thorns (max ${hardOn() ? 6 : 5}). Whirling Scimitars sheds them as extra damage. Unremovable.`, {flag:true});
 ST('shimmer', `<path d="M4 30 Q10 22 16 30 T28 30 T40 30 M4 20 Q10 12 16 20 T28 20 T40 20" stroke="#f0d070" stroke-width="3.5" fill="none" stroke-linecap="round"/>`,
   () => `Shimmer: hides among Mirages. The real Djinn is Intangible while Mirages stand and looks exactly like them. Any hit makes a Mirage vanish. Unremovable.`, {flag:true});
 for(const k of ['bloodroot', 'gripped', 'tremor', 'challenged']) DEBUFF_SET.add(k);
@@ -176,9 +176,9 @@ const EGG_T = {key:'b_scarabegg', name:'Scarab Egg', hp:6, passive:{scarabEgg:2}
   makeEnemy = function(t, mult, extra){
     const e = _me.apply(this, arguments);
     if(t && t.elk){ e.elk = t.elk; e.elv = {};
-      if(t.elk === 'thornwood') e.elv.ring = 1;
-      if(t.elk === 'granitetitan') e.elv.plates = 3;
-      if(t.elk === 'cactuswarlord') e.passive.thorns = 2;
+      if(t.elk === 'thornwood') e.elv.ring = hardOn() ? 2 : 1;      // Hard: startet mit 2 Rings
+      if(t.elk === 'granitetitan') e.elv.plates = hardOn() ? 4 : 3;      // Hard: 4 Platten (Bruchschwelle gleich)
+      if(t.elk === 'cactuswarlord') e.passive.thorns = hardOn() ? 3 : 2;      // Hard: Grundwert 3
       if(t.elk === 'egg') e.elv.hatch = 2;
       if(t.elk === 'phylactery' || t.elk === 'egg') e.elite = false;
       sync(e); }
@@ -191,9 +191,9 @@ const EGG_T = {key:'b_scarabegg', name:'Scarab Egg', hp:6, passive:{scarabEgg:2}
       const L = r.list, mult = L[0] ? L[0].mult : 1;
       const cap = () => { while(L.length > 5){ const i = L.findIndex(x => x.elk !== 'lichking' && x.elk !== 'miragedjinn' && !x.elite); if(i < 0) break; L.splice(i, 1); } };
       for(const e of L.slice()){
-        if(e.elk === 'lichking' && !L.some(x => x.elk === 'phylactery')){ const p = makeEnemy(PHYL_T, e.mult, {elite:false}); p.summoner = e.id; L.splice(L.indexOf(e) + 1, 0, p); cap(); }
+        if(e.elk === 'lichking' && !L.some(x => x.elk === 'phylactery')){ const p = makeEnemy(PHYL_T, e.mult, {elite:false}); p.summoner = e.id; if(hardOn()) p.passive.armor = 3; L.splice(L.indexOf(e) + 1, 0, p); cap(); }
         if(e.elk === 'miragedjinn' && !e.mirage && !L.some(x => x.mirage)){
-          const n = Math.min(1 + Math.floor(NH() / 2), Math.max(0, 5 - L.length));
+          const n = Math.min(1 + Math.floor(NH() / 2) + (hardOn() ? 1 : 0), Math.max(0, 5 - L.length));
           for(let k = 0; k < n; k++){ const m = makeEnemy(MIRAGE_T, e.mult, {elite:true}); m.mirage = true; m.hp = m.maxHp = e.hp; L.push(m); }
           const grp = L.filter(x => x.elk === 'miragedjinn'), idx = grp.map(x => L.indexOf(x)), sh = shuffle(grp.slice());
           idx.forEach((i, j) => { L[i] = sh[j]; }); } }
@@ -208,14 +208,15 @@ const EGG_T = {key:'b_scarabegg', name:'Scarab Egg', hp:6, passive:{scarabEgg:2}
     try { return await _pc.apply(this, arguments); } finally { S._elCtx = pv; } }; }
 
 /* ---------- Schaden auf Gegner / Helden ---------- */
-const rootHeal = (lost) => { const q = S.enemies.find(o => o.elk === 'bloodbloom' && !o.dead); if(q && lost > 0) heal(q, Math.max(1, Math.round(lost * (NH() === 1 ? .35 : .5)))); };
+const bbPct = () => hardOn() ? (NH() === 1 ? .45 : .65) : (NH() === 1 ? .35 : .5);   // Bloodroot-Heilanteil (Hard +15 Punkte)
+const rootHeal = (lost) => { const q = S.enemies.find(o => o.elk === 'bloodbloom' && !o.dead); if(q && lost > 0) heal(q, Math.max(1, Math.round(lost * bbPct()))); };
 const lordOf = a => !a || a.hero ? null : a.elk === 'vampirelord' ? a : (a.minion && a.summoner ? S.enemies.find(o => o.id === a.summoner && o.elk === 'vampirelord' && !o.dead) : null);
-const chalAdd = (l, v) => { const e = EV(l); e.chal = Math.min(Math.round(l.maxHp * .35), (e.chal || 0) + v); sync(l); };
+const chalAdd = (l, v) => { const e = EV(l); e.chal = Math.min(Math.round(l.maxHp * (hardOn() ? .45 : .35)), (e.chal || 0) + v); sync(l); };
 const gripProgress = (t, lost) => { const g = t.elk === 'bramblegolem' && EV(t).grip; if(!g || lost <= 0) return; g.left -= lost; if(g.left <= 0) gripRelease(t, true); else { sync(t); if(!PREVIEW) updateUnit(t); } };
 const gripRelease = (t, vuln) => { const g = EV(t).grip; if(!g) return; const h = S.heroes[g.h]; if(h) delete h.status.gripped; EV(t).grip = null; delete t.passive.bGrip; if(vuln && !t.dead) applyStatus(t, 'vulnerable', 1); if(h && !PREVIEW) updateUnit(h); updateUnit(t); };
 const ringStrip = (t, why) => { const e = EV(t); if(!(e.ring > 0)) return; e.ring--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#c8883a', '#8a5a20', '#e8c070'], 8, {dist:44, sz:5, shape:'shard', spin:5, grav:30, dur:520}); } catch(x){} updateUnit(t); } };
 const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt = e.cnt || {}; if((e.cnt[key] || 0) >= 1 || h.dead) return; e.cnt[key] = (e.cnt[key] || 0) + 1;
-  const pa = S.actor; S.actor = t; try { dealDamage(h, sc(t, 2, true)); } finally { S.actor = pa; } };
+  const pa = S.actor; S.actor = t; try { dealDamage(h, sc(t, hardOn() ? 3 : 2, true)); } finally { S.actor = pa; } };
 
 { const _dd = dealDamage;
   dealDamage = function(t, amount){
@@ -243,7 +244,7 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
       case 'phantomduel': if(!(t.status && t.status.intangible)) amt = Math.round(amt * 1.25); break;
       case 'granitetitan': if(ev.plates > 0) amt = Math.max(0, amt - ev.plates); else amt = Math.round(amt * 1.25); break;
       case 'dwarfthane': if(single && hasWall(t) && amt > 0) amt = Math.max(1, Math.round(amt / 2)); break;
-      case 'necromancer': { bone = !S.dotTick && alive().find(o => o.key === 'bones' && !o.dead); if(bone && amt > 1){ boneHit = Math.floor(amt * .4); amt -= boneHit; } break; }
+      case 'necromancer': { bone = !S.dotTick && alive().find(o => o.key === 'bones' && !o.dead); if(bone && amt > 1){ boneHit = Math.floor(amt * (hardOn() ? .5 : .4)); amt -= boneHit; } break; }
     }
     const args = [...arguments]; args[1] = amt;
     const hp0 = t.hp;
@@ -258,7 +259,7 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
           case 'phantomduel': ev.dmgBy = ev.dmgBy || {}; { const k = S.round + ':' + A.id; ev.dmgBy[k] = (ev.dmgBy[k] || 0) + Math.max(lost, 0); }
             if(t.status && t.status.intangible && !S._thornDmg && !C3_ACTING.has(t)) phCounter(t, A); break;   // 06.12.: nur echte Helden-Treffer, kein Rueckschlag (Thorns/Ruestung) waehrend seines eigenen Angriffs
           case 'runeshaman': { const Y = 2 + 2 * NH(); if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; } ev.hits++; if(ev.hits % Y === 0 && ev.runes > 0){ ev.runes--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#7ad8ff', '#fff06a'], 8, {dist:44, sz:4, shape:'glint', dur:480}); } catch(x){} updateUnit(t); } } break; }
-          case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ t.passive.thorns = Math.min(5, (t.passive.thorns || 2) + 1); if(!PREVIEW) updateUnit(t); } break;
+          case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ t.passive.thorns = Math.min(hardOn() ? 6 : 5, (t.passive.thorns || (hardOn() ? 3 : 2)) + 1); if(!PREVIEW) updateUnit(t); } break;
         }
       }
       if(lost > 0) gripProgress(t, lost);
@@ -317,8 +318,8 @@ const challengeTarget = e => { const ev = EV(e), by = ev.dmgBy || {}; let best =
       const it = e.intent; if(!it) return v;
       if(e.elk === 'thornwood' && it.elx === 'smash') v += sc(e, 3 * (EV(e).ring || 0), true);
       else if(e.elk === 'granitetitan' && it.elx === 'fist') v += sc(e, 2 * (EV(e).plates || 0), true);
-      else if(e.elk === 'juggernaut' && (it.elx === 'pw' || it.elx === 'fs' || !it.elx && it.name === 'Grind')) v += sc(e, 2 * pressureOf(e), atkOf(it) !== 'aoe');
-      else if(e.elk === 'cactuswarlord' && it.elx === 'shed') v += sc(e, Math.max(0, (e.passive.thorns || 2) - 2), false);
+      else if(e.elk === 'juggernaut' && (it.elx === 'pw' || it.elx === 'fs' || !it.elx && it.name === 'Grind')) v += sc(e, (hardOn() ? 3 : 2) * pressureOf(e), atkOf(it) !== 'aoe');
+      else if(e.elk === 'cactuswarlord' && it.elx === 'shed') v += sc(e, Math.max(0, (e.passive.thorns || 2) - (hardOn() ? 3 : 2)), false);
     } catch(x){}
     return v; }; }
 
@@ -341,8 +342,8 @@ const LINES = (e, it) => {
     case 'burrow': add(ICN('tremor'), 'Marks a hero with Tremor: it bursts out under them next turn', `<span class="ip deb">${ICN('tremor')}</span>`); break;
     case 'devour': add(ICN('tremor'), 'If the bite is fully blocked, it chokes (loses its next turn, Vulnerable)', ''); break;
     case 'choke': add(ICN('choking'), 'Choking: does nothing this turn', `<span class="ip frz">${ICN('choking')}</span>`); break;
-    case 'eggs': add(ICN('scarabEgg'), 'Lays 2 Scarab Eggs that hatch in 2 turns', `<span class="ip sum">${ICN('scarabEgg')}</span>`); break;
-    case 'shed': add(ICN('bristling'), 'Sheds its Thorns above 2 as extra damage, then drops to Thorns 2', ''); break;
+    case 'eggs': add(ICN('scarabEgg'), `Lays ${hardOn() ? 3 : 2} Scarab Eggs that hatch in 2 turns`, `<span class="ip sum">${ICN('scarabEgg')}</span>`); break;
+    case 'shed': add(ICN('bristling'), `Sheds its Thorns above ${hardOn() ? 3 : 2} as extra damage, then drops to Thorns ${hardOn() ? 3 : 2}`, ''); break;
     case 'shimmer': add(ICN('shimmer'), 'Shimmer: conjures Mirages and swaps places', `<span class="ip buf">${ICN('shimmer')}</span>`); break;
     case 'vent': add(ICN('overheated'), 'Venting: no attack, Vulnerable, pressure drops to 0', `<span class="ip frz">${ICN('overheated')}</span>`); break;
   }
@@ -399,7 +400,7 @@ const LINES = (e, it) => {
       sync(e);
     } catch(x){ console.error('elites2 roll', x); }
     return r; }; }
-const twinRegrown = e => { const ev = EV(e); ev.seed = false; delete e.passive.vineSeed; e.passive.entwined = 1; e.hp = Math.min(e.maxHp, Math.ceil(e.maxHp * .5)); const pr = S.enemies.find(o => o !== e && (o.elk === 'briarblade' || o.elk === 'thornblade') && !o.dead);
+const twinRegrown = e => { const ev = EV(e); ev.seed = false; delete e.passive.vineSeed; e.passive.entwined = 1; e.hp = Math.min(e.maxHp, Math.ceil(e.maxHp * (hardOn() ? .65 : .5))); const pr = S.enemies.find(o => o !== e && (o.elk === 'briarblade' || o.elk === 'thornblade') && !o.dead);
   if(pr && EV(pr).grief){ pr.status.strength = Math.max(0, (pr.status.strength || 0) - EV(pr).grief); if(!pr.status.strength) delete pr.status.strength; EV(pr).grief = 0; updateUnit(pr); } };
 
 /* ---------- Aktionen: Vor- und Nachbearbeitung ---------- */
@@ -416,7 +417,7 @@ function mdSync(){ if(PREVIEW) return; try {
 } catch(x){} }
 const doShimmer = async e => {
   const olds = S.enemies.filter(o => o.mirage && !o.dead); olds.forEach(m => { m.hp = 0; killEnemy(m); });
-  const n = Math.min(1 + Math.floor(NH() / 2), Math.max(0, MAX_ENEMIES - alive().length));
+  const n = Math.min(1 + Math.floor(NH() / 2) + (hardOn() ? 1 : 0), Math.max(0, MAX_ENEMIES - alive().length));
   for(let k = 0; k < n; k++){ const m = makeEnemy(MIRAGE_T, e.mult, {elite:true}); m.mirage = true; m.hp = m.maxHp = e.hp; m.summoner = null; addUnit(m, e); }
   const grp = S.enemies.filter(x => x.elk === 'miragedjinn' && !x.dead), slots = grp.map(x => S.enemies.indexOf(x)), sh = shuffle(grp.slice());
   if(!PREVIEW) grp.forEach(x => { if(x.el) x.el.style.opacity = '0'; });   // Nutzer 05.12.: kein sichtbares Umziehen des echten Djinn
@@ -460,15 +461,15 @@ const hatch = async egg => {
         case 'phantomduel': if(ev.chal){ const h = S.heroes[ev.chal]; if(h){ delete h.status.challenged; updateUnit(h); } ev.chal = null; } break;
         case 'granitetitan': if(it.elx === 'skin'){ ev.plates = Math.min(3, (ev.plates || 0) + 1); sync(e); updateUnit(e); } break;
         case 'dwarfthane': if(it.elx === 'horn'){ const n = thSummons(e).pop(); if(n){ ev.hornN = (ev.hornN || 0) + 1; const i = S.enemies.indexOf(n); S.enemies.splice(i, 1); S.enemies.splice(S.enemies.indexOf(e), 0, n); if(n.el && e.el) e.el.before(n.el); updateUnit(n); updateUnit(e); } } break;
-        case 'runeshaman': if(it.elx === 'storm'){ ev.runes = 0; sync(e); updateUnit(e); } else if(it.elx === 'gather'){ ev.runes = Math.min(4, (ev.runes || 0) + 2); sync(e); updateUnit(e); } else if(it.elx === 'static'){ ev.runes = Math.min(4, (ev.runes || 0) + 2); sync(e); updateUnit(e); } break;
+        case 'runeshaman': if(it.elx === 'storm'){ ev.runes = 0; sync(e); updateUnit(e); } else if(it.elx === 'gather'){ ev.runes = Math.min(hardOn() ? 5 : 4, (ev.runes || 0) + 2); sync(e); updateUnit(e); } else if(it.elx === 'static'){ ev.runes = Math.min(hardOn() ? 5 : 4, (ev.runes || 0) + 2); sync(e); updateUnit(e); } break;
         case 'colossalworm':
-          if(it.elx === 'burrow'){ const L = living(); const h = L.length ? L[Math.floor(rng() * L.length)] : null; if(h){ const old = S.heroes[ev.tremor]; if(old) delete old.status.tremor; ev.tremor = h.id; applyStatus(h, 'tremor', 1); await sleep(250); } }
+          if(it.elx === 'burrow'){ const L = living(); const h = L.length ? L[Math.floor(rng() * L.length)] : null; if(h){ const old = S.heroes[ev.tremor]; if(old) delete old.status.tremor; ev.tremor = h.id; applyStatus(h, 'tremor', 1); if(hardOn()) applyStatus(h, 'vulnerable', 1); await sleep(250); } }
           else if(it.elx === 'devour'){ const h = S.heroes[ev.tremor]; if(h){ delete h.status.tremor; updateUnit(h); }
             if(!e.dead && (ev.lost || 0) === 0 && !allHeroesDead()){ e.status.choking = 1; applyStatus(e, 'vulnerable', 3); updateUnit(e); await sleep(300); } ev.tremor = null; }
           break;
-        case 'scarabqueen': if(it.elx === 'eggs'){ const n = Math.min(2, MAX_ENEMIES - alive().length); for(let k = 0; k < n; k++){ const g = makeEnemy(EGG_T, e.mult); g.summoner = e.id; addUnit(g, e); } await sleep(300); } break;
+        case 'scarabqueen': if(it.elx === 'eggs'){ const n = Math.min(hardOn() ? 3 : 2, MAX_ENEMIES - alive().length); for(let k = 0; k < n; k++){ const g = makeEnemy(EGG_T, e.mult); g.summoner = e.id; addUnit(g, e); } await sleep(300); } break;
         case 'egg': { g_egg(e); if(e.passive.scarabEgg <= 0) await hatch(e); break; }
-        case 'cactuswarlord': if(it.elx === 'shed'){ e.passive.thorns = 2; updateUnit(e); } break;
+        case 'cactuswarlord': if(it.elx === 'shed'){ e.passive.thorns = hardOn() ? 3 : 2; updateUnit(e); } break;
         case 'miragedjinn': if(it.elx === 'shimmer' && !e.dead) await doShimmer(e); break;
       }
     } catch(x){ console.error('elites2 post', x); }
@@ -499,7 +500,7 @@ const PH_LIFT = () => { try { heroList().forEach(h => { for(const k of ['deck', 
       if(e.elk === 'miragedjinn' && !e.mirage){ S.enemies.filter(o => o.mirage && !o.dead).forEach(m => { m.hp = 0; _ke.call(this, m); }); }
       if(e.elk === 'bramblegolem') gripRelease(e, false);
       const th = e.summoner && S.enemies.find(o => o.elk === 'dwarfthane' && !o.dead && o.id === e.summoner);
-      if(th && e.minion && e.ecls === 'tank'){ EV(th).cd = 1 + (S.round % 2); if(!EV(th).ls){ EV(th).ls = true; th.passive.lastStand = 1; applyStatus(th, 'strength', 2); } if(!PREVIEW) updateUnit(th); }
+      if(th && e.minion && e.ecls === 'tank'){ EV(th).cd = hardOn() ? 1 : 1 + (S.round % 2); if(!EV(th).ls){ EV(th).ls = true; th.passive.lastStand = 1; applyStatus(th, 'strength', 2); } if(!PREVIEW) updateUnit(th); }
       if(e.mirage){ const rl = S.enemies.find(o => o.elk === 'miragedjinn' && !o.mirage && !o.dead); if(rl){ sync(rl); if(!PREVIEW) updateUnit(rl); } }
       if(!e.hero && e.elk && !alive().length) clearHero();
     } catch(x){ console.error('elites2 kill post', x); }

@@ -60,7 +60,7 @@ SVG.cit_tempo = ico(`<path d="M12 40L16 8H24L28 40Z" fill="#c8903a" stroke="${O}
 SVG.cit_hauled = ico(`<path d="M20 2V16" stroke="${O}" stroke-width="5" stroke-linecap="round"/><path d="M20 2V16" stroke="#9aa2b2" stroke-width="2.2" stroke-linecap="round"/><path d="M20 16Q8 18 10 30Q12 40 22 38Q30 36 28 30" fill="none" stroke="${O}" stroke-width="6.4" stroke-linecap="round"/><path d="M20 16Q8 18 10 30Q12 40 22 38Q30 36 28 30" fill="none" stroke="#ffd040" stroke-width="3.2" stroke-linecap="round"/><path d="M30 26L26 32L32 33Z" fill="#ffd040" stroke="${O}" stroke-width="2" stroke-linejoin="round"/>`);
 
 const defST = (k, svgKey, tip, o = {}) => { STATUS[k] = Object.assign({icon:svgKey, tip:(...a) => String(typeof tip === 'function' ? tip(...a) : tip).replace(/ ?Unremovable\.$/, ''), locked:true}, o); try { STATUS_LABEL[k] = o.label || k; } catch(x){} };
-const mrPer = () => { const m = (S.enemies || []).find(o => o.elk === 'marionettist'); return m ? sc(m, 6, true) : 6; };
+const mrPer = () => { const m = (S.enemies || []).find(o => o.elk === 'marionettist'); return m ? sc(m, hardOn() ? 8 : 6, true) : (hardOn() ? 8 : 6); };
 defST('puppetmaster', 'cit_puppetmaster', "Puppet Master: pulls your Strings at the Curtain Call. At 2/3 and 1/3 of his HP, every hero's Strings snap by 1. Unremovable.", {flag:true, label:'Puppet Master'});
 defST('strings', 'cit_strings', n => `Strings ${n}: at the Curtain Call, you strike an ally for ${mrPer()} damage per String (the ally with the most HP, spread out so nobody is struck twice if avoidable). Alone, you strike yourself. Cleanse cuts all Strings.`, {locked:false, label:'Strings'});
 defST('inSync', 'cit_inSync', 'In Sync: Tick and Tock only act together. If one loses a turn, the other falls out of sync and skips too. Unremovable.', {flag:true, label:'In Sync'});
@@ -98,7 +98,7 @@ const GCD = 'A living tower clock. Its Hours run down every turn, and at midnigh
 const mrAI = e => { const c = (e.turn - 1) % 3, solo = NH() === 1;
   return [{atk:'normal', dmg:solo ? 9 : 7, elx:'tangle', name:'Tangle'}, {atk:'front', dmg:14, block:8, elx:'jig', name:'Jig'}, {elx:'curtain', name:'Curtain Call'}][c]; };
 const twAI = e => { const c = (EV(e).cyc | 0) % 3, tick = e.elk === 'tick';
-  if(c === 0) return {atk:tick ? 'front' : 'back', dmg:9, elx:'pincer', name:'Pincer'};
+  if(c === 0) return {atk:tick ? 'front' : 'back', dmg:9, elx:'pincer', name:'Pincer', ...(hardOn() ? {rust:1} : {})};
   if(c === 1) return {atk:'pierce', dmg:7, elx:'crossfire', name:'Crossfire'};
   return {block:8, elx:'mainspring', name:'Mainspring'}; };
 const gcAI = e => { const ev = EV(e); if((ev.h | 0) <= 0) return {atk:'aoe', dmg:22, elx:'toll', name:'Midnight Toll'};
@@ -122,7 +122,7 @@ const clockOf = () => (S.enemies || []).find(o => o.elk === 'greatclock' && !o.d
     if(t && CIT_ELK.includes(t.elk)){ e.elk = t.elk; const ev = EV(e);
       if(t.elk === 'marionettist') e.status.puppetmaster = 1;
       if(t.elk === 'tick' || t.elk === 'tock'){ e.status.inSync = 1; ev.cyc = 0; }
-      if(t.elk === 'greatclock'){ ev.h = 2; ev.cyc = 0; ev.hits = 0; ev.hr = -1; e.status.hours = 2; } }
+      if(t.elk === 'greatclock'){ const h0 = hardOn() ? 1 : 2; ev.h = h0; ev.cyc = 0; ev.hits = 0; ev.hr = -1; e.status.hours = h0; } }
     return e; }; }
 
 /* ---------- Absichten rollen ---------- */
@@ -269,7 +269,7 @@ async function curtainCall(e, it){
         if(first || T.length === 1){ for(const o of T) EV(o).cyc = (EV(o).cyc | 0) + 1; }
       }
       if(e.elk === 'greatclock'){
-        if(it.elx === 'toll'){ ev.h = 2; e.status.hours = 2; ev.hits = 0; updateUnit(e); }
+        if(it.elx === 'toll'){ const h0 = hardOn() ? 1 : 2; ev.h = h0; e.status.hours = h0; ev.hits = 0; updateUnit(e); }
         else ev.cyc = (ev.cyc | 0) + 1;
       }
     } catch(x){ console.error('p3 post', x); }

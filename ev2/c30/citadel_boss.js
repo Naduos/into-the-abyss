@@ -58,10 +58,10 @@ const armAI = k => e => { const b = body(); if(!b || b.dead || EV(e).rbd) return
   return plan(b).includes(k) ? armAct(e, k) : {name:'Standby', elx:'idle'}; };
 const bodyAI = e => { const ev = EV(e), b = e, i = Math.max(0, rollRound() - (ev.rbase | 0));
   if(e.phase >= 3){ if((ev.md | 0) === 1) return {atk:'aoe', dmg:24 * DF, elx:'meltdown', name:'Meltdown'};
-    return i % 2 === 0 ? {atk:'aoe', dmg:6 * DF, elx:'spark', name:'Spark Spray'} : {atk:'front', dmg:14 * DF, elx:'flail', name:'Flail'}; }
+    return i % 2 === 0 ? {atk:'aoe', dmg:6 * DF, elx:'spark', name:'Spark Spray', ...(hardOn() ? {strength:1} : {})} : {atk:'front', dmg:14 * DF, elx:'flail', name:'Flail'}; }
   const P = plan(e);
   if(e.phase === 1 && P.some(k => missing(e, k))) return {atk:'normal', dmg:8 * DF, elx:'jet', name:'Steam Jet'};
-  if(e.phase === 2 && i % 3 === 2) return {atk:'aoe', dmg:6 * DF, elx:'pulse', name:'Dome Pulse'};
+  if(e.phase === 2 && i % 3 === 2) return {atk:'aoe', dmg:6 * DF, elx:'pulse', name:'Dome Pulse', ...(hardOn() ? {rust:1} : {})};
   if(e.phase === 2 && P.length < 2) return {atk:'normal', dmg:8 * DF, elx:'jet', name:'Steam Jet'};   // weniger als 2 Arme: Ersatz Steam Jet (Entwurf)
   return {name:'Directing', elx:'direct'}; };
 /* Koop (06.12.): Schnappschuss (Resync, Rejoin, Laden) speichert Gegner-KI nur als Verweis auf registrierte Funktionen (C3_SNAP_TABLES).

@@ -21,13 +21,13 @@ window.citDreadVent = e => { const ev = EV(e); ev.ventCut = Math.min(3, (ev.vent
 
 /* ---------- Grimhorn & Rider (Berge) ---------- */
 ST('mounted', `<path d="M4 30Q20 22 36 30L34 38Q20 44 6 38Z" fill="#8a5a2a" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M10 30Q20 8 30 30Z" fill="#a8aeb8" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M12 14L7 8M28 14L33 8" stroke="#f0e4c8" stroke-width="3.4" stroke-linecap="round"/><path d="M12 24H28" stroke="#3a4a6a" stroke-width="3"/>`,
-  () => `Mounted: Brann aims for Grimhorn. Grimhorn's single-target attacks hit the Spotted hero and deal 4 more damage. Unremovable.`, {flag:true});
+  () => `Mounted: Brann aims for Grimhorn. Grimhorn's single-target attacks hit the Spotted hero and deal ${hardOn() ? 6 : 4} more damage. Unremovable.`, {flag:true});
 ST('stampede', `<path d="M6 30Q6 10 22 8Q36 10 36 24L30 40L20 38Q8 40 6 30Z" fill="#9a4e28" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M8 32Q2 38 6 44M12 36Q10 42 16 44" stroke="#f0e4c8" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M22 14L30 18M24 22L32 24" stroke="#ff3a2a" stroke-width="3.4" stroke-linecap="round"/><circle cx="26" cy="20" r="2.4" fill="#ff3a2a"/>`,
   () => `Stampede: its rider is gone! Attacks wildly with +3 Strength and takes 25% more damage. Unremovable.`, {flag:true});
 ST('dismounted', `<path d="M6 36Q22 44 36 30L32 22Q20 30 8 26Z" fill="#8a5a2a" stroke="${O}" stroke-width="3" stroke-linejoin="round" transform="rotate(-24 20 30)"/><path d="M10 12Q14 4 20 6" stroke="#a8aeb8" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M26 8L34 14" stroke="#f0e4c8" stroke-width="3.4" stroke-linecap="round"/>`,
   () => `Dismounted: lost his mammoth. Skips his next turn, then fights on with +2 Strength. Unremovable.`, {flag:true});
 ST('spotted', `<circle cx="20" cy="22" r="15" fill="#2a1a22" stroke="#e0503a" stroke-width="3"/><circle cx="20" cy="22" r="8" fill="none" stroke="#e0503a" stroke-width="2.6"/><path d="M20 2V12M20 32V42M2 22H12M28 22H38" stroke="#e0503a" stroke-width="3" stroke-linecap="round"/><circle cx="20" cy="22" r="2.6" fill="#ff7a5a"/>`,
-  n => `Spotted ${n}: the rider has marked you. Grimhorn's attacks seek you out and deal 4 more damage. Lasts ${n} turn${n > 1 ? 's' : ''}.`, {locked:false});
+  n => `Spotted ${n}: the rider has marked you. Grimhorn's attacks seek you out and deal ${hardOn() ? 6 : 4} more damage. Lasts ${n} turn${n > 1 ? 's' : ''}.`, {locked:false});
 DEBUFF_SET.add('spotted'); HERO_DEBUFF_KEYS.push('spotted'); try { STATUS_LABEL.spotted = 'Spotted'; STATUS_LABEL.mounted = 'Mounted'; STATUS_LABEL.stampede = 'Stampede'; STATUS_LABEL.dismounted = 'Dismounted'; } catch(x){}
 DBF_COL.spotted = '#e0503a';
 DBF_FX.spotted = (u, c, d) => { try { AX.icon(u, `<svg viewBox="-30 -80 60 100" width="60" height="100"><path d="M-4 -80L4 -80L28 14L-28 14Z" fill="${c}" opacity=".35"/><circle cx="0" cy="-6" r="13" fill="none" stroke="${c}" stroke-width="3.4"/><circle cx="0" cy="-6" r="5" fill="${c}"/><path d="M0 -24V-18M0 6V12M-18 -6H-12M12 -6H18" stroke="${c}" stroke-width="3.4" stroke-linecap="round"/></svg>`,
@@ -74,7 +74,7 @@ const spotted = () => heroList().filter(h => !h.dead && h.status && h.status.spo
     return r; }; }
 { const _am = c3AtkMod;
   c3AtkMod = function(e, v){ v = _am.apply(this, arguments);
-    try { if(e && e.elk === 'grimhorn' && EV(e).mnt && e.intent && e.intent.elx === 'trample' && spotted().length) v += sc(e, 4, true); } catch(x){}
+    try { if(e && e.elk === 'grimhorn' && EV(e).mnt && e.intent && e.intent.elx === 'trample' && spotted().length) v += sc(e, hardOn() ? 6 : 4, true); } catch(x){}
     return v; }; }
 { const _dd = dealDamage;                                         // Stampede: Panik, 25 % mehr Schaden
   dealDamage = function(t, amount){ if(t && !t.hero && t.status && t.status.stampede && amount > 0) arguments[1] = Math.ceil(amount * 1.25); return _dd.apply(this, arguments); }; }
@@ -110,7 +110,7 @@ const hasRoll = e => { try { rollIntent(e); } catch(x){} };
 { const _ih = intentHTML;
   intentHTML = function(e){ const r = _ih.apply(this, arguments);
     try { const it = e.intent; if(!it || !it.elx || e.frozen || e.mindStun) return r;
-      const T = {trample:['spotted', 'Seeks out the Spotted hero: +4 damage'], spot:['spotted', NH() > 1 ? 'Marks the hero with the least HP: Spotted' : 'Alone against the party: Vulnerable instead of Spotted'], horn:['mounted', 'War Horn: Brann and Grimhorn gain 1 Strength'], bellow:['mounted', 'Bellow: Block for itself and the rider'], dazed:['dismounted', 'Dismounted: loses this turn']}[it.elx];
+      const T = {trample:['spotted', `Seeks out the Spotted hero: +${hardOn() ? 6 : 4} damage`], spot:['spotted', NH() > 1 ? 'Marks the hero with the least HP: Spotted' : 'Alone against the party: Vulnerable instead of Spotted'], horn:['mounted', 'War Horn: Brann and Grimhorn gain 1 Strength'], bellow:['mounted', 'Bellow: Block for itself and the rider'], dazed:['dismounted', 'Dismounted: loses this turn']}[it.elx];
       if(!T || (e.elk !== 'grimhorn' && e.elk !== 'grimrider')) return r;
       const ic = SVG['cit_' + T[0]] || '';
       r.tip += (r.tip.endsWith(': ') ? '' : ', ') + T[1]; r.tipHtml += `<div class="tl"><span class="ti">${ic}</span><span>${T[1]}</span></div>`;
