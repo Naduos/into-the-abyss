@@ -70,7 +70,7 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 17b. **Elites und Bosse (auch Event-Gegner, auch künftige):** klares Gimmick/Besonderheit, deutlich anders als normale Gegner (sichtbar an Absicht/Status/Optik, mit Gegenspiel, koop-tauglich). Überarbeitungen machen Kämpfe weder leichter noch viel schwerer (Sim vorher/nachher, ±10 %). Optik aller Gegner im Stil der Helden-Avatare/Kartenbilder (flach, kräftige Farben, dunkle Kontur, sehr dezenter Glanz), Gimmick optisch erkennbar. Pro Gegner vorher/nachher zur Freigabe zeigen.
 
 **Veröffentlichen**
-18. `tools/release.sh` **nur auf ausdrückliche Ansage** des Nutzers. Version nur 0.6.x hochzählen (ohne `LABEL`). Spieler sehen nie die Build-Nummer.
+18. `tools/release.sh` **nur auf ausdrückliche Ansage** des Nutzers. Version ab 07.12. 0.7.x hochzählen (ohne `LABEL`; 0.7 einmalig mit LABEL=0.7). Spieler sehen nie die Build-Nummer.
 19. Nach JS-Änderungen alle `<script>`-Blöcke mit `node --check` prüfen. `build.sh` lädt danach die HTML headless (`tools/smoke.py`): nur bei „smoke ok“ ist der Build gültig (`SMOKE=0` überspringt).
 20. Projekt-Sync (claude.ai-Projekt) macht Claude selbst: erst `project_read`, dann `project_write`.
 

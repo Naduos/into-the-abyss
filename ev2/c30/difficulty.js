@@ -145,7 +145,9 @@ window.DIFF_MOD_ICON = DIFF_MOD_ICON; window.diffModIcon = diffModIcon;
 
 const DIFF_MODS_KEY = 'abyssDiffMods';
 const diffModList = () => DIFF_MOD_ORDER.filter(id => DIFF_MODS[id]).concat(Object.keys(DIFF_MODS).filter(id => !DIFF_MOD_ORDER.includes(id)));
-const diffModOk = (ctx, id) => !!DIFF_MODS[id] && !(ctx && ctx.mode === 'solo' && DIFF_MODS[id].solo === false);
+/* solo:false = braucht mindestens 2 Helden im Team (Nutzer 07.12.: Lone Wolves ist kein Koop-Modifier, sondern wirkt zwischen den Helden) */
+const diffTeamN = ctx => { try { const t = (ctx && ctx.team) || (HSEL.ctx && HSEL.ctx.team) || {}; return teamKeys().filter(id => t[id]).length; } catch(e){ return 0; } };
+const diffModOk = (ctx, id) => !!DIFF_MODS[id] && !(DIFF_MODS[id].solo === false && diffTeamN(ctx) < 2);
 /* wirksame Modifier: Gast = Auswahl des Hosts, sonst eigene; im Solo ohne Koop-Modifier */
 function diffModsEff(ctx){
   const src = ctx && ctx.mode === 'guest' ? ((NET.lobby && NET.lobby.mods) || []) : (HSEL.mods || []);
@@ -221,7 +223,7 @@ function diffModTile(ctx, id, on, guest){
   return `<div class="dmt${act ? ' on' : ''}${ok ? '' : ' lock'}${guest ? ' ro' : ''}" data-dmod="${id}" role="button" aria-pressed="${act}" ${ok && !guest ? 'tabindex="0"' : ''}>
       <span class="dmt-ico">${diffModIcon(q.icon || id)}</span>
       <span class="dmt-txt"><span class="dmt-name">${DIFF_MOD_NAME[id] || q.name}</span><span class="dmt-desc">${q.desc || ''}</span></span>
-      <span class="dmt-f">×${modFac(q.f || 1)}</span>${ok ? '' : '<span class="dmt-tag">Co-op only</span>'}</div>`;
+      <span class="dmt-f">×${modFac(q.f || 1)}</span>${ok ? '' : '<span class="dmt-tag">2+ heroes</span>'}</div>`;
 }
 const diffModFacHtml = (ctx, on) => `Total score <b>×${diffFac('hard', on)}</b><span>${on.length ? on.length + ' active' : 'none active'}${ctx && ctx.mode === 'guest' ? ', chosen by the host' : ''}</span>`;
 const diffModLay = ctx => diffModList().map(id => id + (diffModOk(ctx, id) ? '' : '!')).join(',') + '|' + (ctx && ctx.mode === 'guest');
@@ -296,11 +298,11 @@ if(!window._diffClick){
   let _rz = 0; window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { const o = document.querySelector('#heroSelect .dmod'); if(o) diffModsFit(o); }, 120); });
 }
 { const _d = drawHeroSelect; drawHeroSelect = function(){ const r = _d.apply(this, arguments); try { drawDiff(); } catch(e){ console.warn('diff', e); } return r; }; }
-{ const _ld = lobbyData; lobbyData = function(){ const d = _ld.apply(this, arguments); d.diff = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; d.mods = d.diff === 'hard' ? diffModsEff({mode:'host'}) : []; return d; }; }
+{ const _ld = lobbyData; lobbyData = function(){ const d = _ld.apply(this, arguments); d.diff = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; d.mods = d.diff === 'hard' ? diffModsEff(HSEL.ctx || {mode:'host'}) : []; return d; }; }
 { const _la = logAct; logAct = function(a){
   if(a && a.t === 'start'){
     if(!a.difficulty) a.difficulty = DIFFS[HSEL.diff] ? HSEL.diff : 'normal';
-    if(!a.diffMods) a.diffMods = a.difficulty === 'hard' ? diffModsEff({mode: a.mode === 'solo' ? 'solo' : 'host'}) : [];
+    if(!a.diffMods) a.diffMods = a.difficulty === 'hard' ? diffModsEff(HSEL.ctx || {mode: a.mode === 'solo' ? 'solo' : 'host'}) : [];
   }
   return _la.apply(this, arguments); }; }
 { const _sr = startRun; startRun = function(a){
