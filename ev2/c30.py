@@ -27,6 +27,7 @@ _files += ['citadel_fx.js']   # 06.12.: Citadel Phase 2 – Angriffs-/Todes-Anim
 _files += ['enemyfx.js']   # 06.12.: Angriffs-/Todes-Animationen normale Gegner (Wald/Nacht/Berge/Wueste), Diener, Event-Gegner
 _files += [f for f in ['citadel_p3.js', 'citadel_boss.js', 'citadel_p3atk.js'] if _os.path.exists(_D + f)]   # 06.12.: Citadel Phase 3 (Elites, Boss, Animationen)
 _files += ['formreset.js']   # 07.12.: Formation nach dem Kampf wieder wie vor dem Kampf (Haul, Swap, Push/Pull)
+_files += ['biomefade.js']   # 07.12.: Biom-Intro deckt sofort (kein Aufblitzen des Kampfbildschirms)
 _files += [f for f in ['citadel_evart.js', 'citadel_fortune_art.js', 'citadel_events.js', 'citadel_conductor.js'] if _os.path.exists(_D + f)]   # 06.12.: Citadel Phase 4 (Events, Conductor)
 _files += ['mapthemes.js']   # 06.12.: Wegwahl im Biom-Thema fuer Wald/Nacht/Berge/Wueste (Hintergrund, Deko, Stempel, Tuer-Rahmen, Raum-Plaketten)
 _files += ['drunken.js']   # 06.12.: Drunk Master – 14 DoT-Utility-Karten (Dodge, temporaere max HP, Sage's Fumes), Startdeck, Poison-/Burn-Gem-Gewicht; Quelle tools/drunken_wip/
@@ -58,6 +59,7 @@ assert s.count(_gl) >= 2, s.count(_gl)
 s = s.replace(_gl, "if(!h.guardLock) g--; else if(h.koComeR != null && h.koComeR >= S.round) g += 1 + (h.status.koGranite || 0); }")
 if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'recap.css'): s = s.replace('</head>', '<style>' + open(_D + 'recap.css').read() + '</style></head>', 1)
+if _os.path.exists(_D + 'hsfoot.css'): s = s.replace('</head>', '<style>' + open(_D + 'hsfoot.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'leaderboard.css'): s = s.replace('</head>', '<style>' + open(_D + 'leaderboard.css').read() + '</style></head>', 1)
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
