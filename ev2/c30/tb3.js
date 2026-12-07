@@ -34,6 +34,7 @@ let C3_STATGEM_NONE = new Set(['sgblinding', 'estaticarmor', 'arcanecircuit', 'e
     try { if(r || !c || !g || g.rune) return r;
       const d = CARDS[c.key]; if(!d) return r;
       if(g.type === 'infinite'){ const st = stats(c); if(typeof st.cost === 'number' && st.cost <= 0) return 'Already costs 0'; }
+      if(g.type === 'shadowgem' && (g.tier || 0) < 3 && (d.crit || d.assn || (c.upgraded && d.up && (d.up.crit || d.up.assn)) || (c.gems || []).some(x => x.type === 'critgem'))) return 'Already has Assassinate';   // Tier 2 gibt nur Assassinate: auf Karten mit Assassinate wirkungslos (ab Tier 3 kommt Schaden dazu)
       if(g.type === 'vampire' && !d.dmg && !d.dmgMin && !d.blockStrike && !(d.ax && (d.ax.cata || d.ax.efuse)) && !c3IsDirect(c.key)) return 'No own damage on this card';
       if(g.type === 'radius' && !d.dmg && !d.dmgMin && !d.blockStrike && C3_RADIUS_NONE.has(c.key) && !(d.block > 0)) return 'Nothing to spread';
       if(C3_ATKGEM_NONE.has(c.key) && (C3_CARRY_GEMS.includes(g.type) || g.type === 'damage')) return 'No damage on this card';
