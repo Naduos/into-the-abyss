@@ -98,8 +98,8 @@ const DE_C = {
   de_headshot:{name:'Headshot', rarity:'legendary', cost:4, type:'attack', dmg:25, crit:true, ax:{c3:'headshot', hsTriple:1}, up:{dmg:5}, upText:'30 damage',
     c3txt:() => [cnd(!!(CND_CTX && CND_CTX.live && cndTargets().some(e => (e.status.mark || 0) >= 30)), 'If the target has 30+ Marks: the Crit deals triple damage.')]},
   de_granddet:{name:'Grand Detonation', rarity:'legendary', cost:4, type:'attack', aoe:true, dmg:8, detonateAll:2, exhaust:true, up:{dmg:4}, upText:'12 damage'},
-  de_verdict:{name:"Watcher's Verdict", rarity:'legendary', cost:4, type:'attack', dmg:16, crit:true, exhaust:true, ax:{c3:'verdict', vdMax:250}, up:{dmg:4}, upText:'20 damage', c3kw:['Cover'],
-    c3txt:(s, x) => { const n = c3Live() ? Math.min(x.vdMax, living().reduce((a, u) => a + (u.status.deCover || 0), 0)) : 0; return [`Remove all Cover from ALL heroes: +1 damage per Cover removed (max +${x.vdMax}).${n ? ` <b class="up">Now: +${n}</b>` : ''}`]; }},
+  de_verdict:{name:"Watcher's Verdict", rarity:'legendary', cost:4, type:'attack', dmg:16, crit:true, exhaust:true, ax:{c3:'verdict', vdMax:250, vdPct:150}, up:{ax:{vdPct:50}}, upText:'200% of the Cover removed', c3kw:['Cover'],   // 07.12. (Nutzer): Bonus 150 % der entfernten Cover, Upgrade 200 %
+    c3txt:(s, x) => { const n = c3Live() ? deVerdictBonus(x, living().reduce((a, u) => a + (u.status.deCover || 0), 0)) : 0; return [`Remove all Cover from ALL heroes: deal bonus damage equal to ${x.vdPct > 150 ? `<b class="up">${x.vdPct}%</b>` : `${x.vdPct}%`} of the Cover removed (max +${x.vdMax}).${n ? ` <b class="up">Now: +${n}</b>` : ''}`]; }},
   de_eternalvigil:{name:'Eternal Vigil', rarity:'legendary', cost:3, type:'buff', buff:{key:'deEternal', n:2}, buffText:'Each Cover shoots 2 times per attacker.', up:{cost:-1}, upText:'Costs 2', c3kw:['Cover']},
   de_overdrive:{name:'Overdrive', rarity:'legendary', cost:1, type:'skill', selfOnly:true, draw:2, exhaust:true, ax:{c3:'overdrive'}, up:{cost:-1}, upText:'Costs 0', c3kw:['Momentum (Archer)'],
     c3txt:() => ['Set your Momentum to 10.']},

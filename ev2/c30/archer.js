@@ -268,7 +268,8 @@ C3H.ghillie = {delayed:async (h, f) => { if(!h || h.dead) return; c3Energy(h, f.
 C3H.lockon = {post:async (h) => { h.deLock = true; h.status.deLock = 1; if(!PREVIEW) updateUnit(h); }};
 C3H.retfire = {hit:(h, s, t) => h.deFired ? s.ax.rf : 0};
 C3H.headshot = {};
-C3H.verdict = {pre:(h, c, s, d, t, r, K) => { let n = 0; for(const u of living()) n += u.status.deCover || 0; K.deVerdict = Math.min(s.ax.vdMax, n); for(const u of living()) if(u.status.deCover) deClearCover(u); },
+function deVerdictBonus(x, n){ return n > 0 ? Math.min(x.vdMax, Math.max(1, Math.round(n * (x.vdPct || 100) / 100))) : 0; }
+C3H.verdict = {pre:(h, c, s, d, t, r, K) => { let n = 0; for(const u of living()) n += u.status.deCover || 0; K.deVerdict = deVerdictBonus(s.ax, n); for(const u of living()) if(u.status.deCover) deClearCover(u); },
   hit:(h, s, t, K) => K.deVerdict || 0};
 C3H.rhythmhunt = {pre:(h, c, s, d, t, r, K) => { K.rhM = h.status.momentum || 0; h.status.momentum = 0; if(!PREVIEW) updateUnit(h); },
   post:async (h, c, s, d, K) => { const n = Math.min(s.ax.rhMax, Math.floor((K.rhM || 0) / 2)); if(n) drawCards(h, n); if(s.ax.rhE) c3Energy(h, s.ax.rhE); }};
