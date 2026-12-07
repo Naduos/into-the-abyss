@@ -504,3 +504,11 @@
 /* Block-Schild belegt immer seinen Platz (unsichtbar ohne Block): fieldgap.js misst es dann immer, Einheiten springen bei Block an/aus nicht */
 .unit .blockb{display:block;visibility:hidden;pointer-events:none}
 .unit.blocked .blockb{visibility:visible;pointer-events:auto}
+
+/* 07.12. (Nutzer): Fallen unter den Gegnern besser sichtbar – größer, heller Leuchtrand, sanftes Pulsieren */
+.unit.enemy .c3traps{height:44px;gap:6px;z-index:40}
+.c3trap{width:48px;height:43px;filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 4px rgba(255,214,110,.85)) drop-shadow(0 0 9px rgba(255,170,60,.45));background:radial-gradient(ellipse 55% 26% at 50% 84%,rgba(255,190,80,.35),rgba(0,0,0,.5) 60%,transparent 75%)}
+.c3trap:not(.new){animation:c3TrapGlow 2.4s ease-in-out infinite}
+@keyframes c3TrapGlow{0%,100%{filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 4px rgba(255,214,110,.85)) drop-shadow(0 0 9px rgba(255,170,60,.45))}50%{filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 6px rgba(255,224,140,1)) drop-shadow(0 0 14px rgba(255,170,60,.7))}}
+.unit.enemy .c3traps.many{gap:3px}
+.unit.enemy .c3traps.many .c3trap{width:38px;height:34px}

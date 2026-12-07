@@ -156,7 +156,7 @@ function c3TrapRender(e, placed, fade){
     el.innerHTML = C3_TRAP_SVG(t.k); el.dataset.tip = `${C3_TRAPS[t.k].name} (Trap): ${C3_TRAPS[t.k].tip(t)}`;
     box.appendChild(el);
   }
-  const top = sp.offsetTop + sp.offsetHeight - 32; box.style.top = top + 'px';
+  const top = sp.offsetTop + sp.offsetHeight - (box.offsetHeight || 44) + 4; box.style.top = top + 'px';   // 07.12.: unten buendig an den Fuessen, nicht ueber dem Namen
   box.classList.toggle('many', L.length > 2);
 }
 function c3TrapFireFx(e, k){
