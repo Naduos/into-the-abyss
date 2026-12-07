@@ -74,11 +74,11 @@
 .rc-nums b{font:700 16px/1 Cinzel,serif;color:#f1e4c8}
 .rc-nums .g b{color:#ecd9a4}
 .rc-nums small{font:600 9px Inter;letter-spacing:1.4px;text-transform:uppercase;color:#8d80a4}
-.rc-aws{height:24px;display:flex;align-items:center}
-.rc-aw{flex:1;display:flex;align-items:center;gap:9px;height:24px;padding:0 10px 0 8px;border-radius:7px;background:rgba(255,255,255,.04);border-left:2px solid var(--b)}
-.rc-aw svg{flex:none;width:15px;height:15px}
-.rc-aw b{font:700 12px Inter,sans-serif;color:#eadfc8}
-.rc-aw span{margin-left:auto;font:500 12px Inter;color:#a89cbc}
+.rc-aws{height:50px;flex:none;display:flex;flex-direction:column;gap:4px;justify-content:flex-start}
+.rc-aw{display:flex;align-items:center;gap:6px;height:23px;padding:0 9px 0 5px;border-radius:6px;border:1px solid var(--b);background:linear-gradient(90deg,var(--a),rgba(20,12,28,.6));box-shadow:inset 3px 0 0 var(--b)}
+.rc-aw svg{flex:none;width:15px;height:15px;margin-left:3px}
+.rc-aw b{font:800 11.5px Cinzel,serif;color:#f6ead0;letter-spacing:.4px}
+.rc-aw span{margin-left:auto;font:600 11px Inter;color:#e0d2c0}
 .rc-lab{font:600 9.5px Inter;letter-spacing:1.8px;text-transform:uppercase;color:#8d80a4;height:12px;line-height:12px}
 .rc-cs{flex:1;min-height:0;display:flex;flex-direction:column;gap:8px;justify-content:center}
 .rc-cards{display:flex;justify-content:space-between;align-items:flex-start;width:100%;max-width:300px;margin:0 auto}

@@ -155,7 +155,7 @@ function rcAwards(D){
     ['skull', () => { const t = top(x => x.v.culls); return t ? {x:t.x, t:'Executioner', s:`${rcFmt(t.v)} execution${t.v === 1 ? '' : 's'}`} : null; }],
     ['gold', () => { const t = top(x => x.v.goldIn); return t && (n > 1 || t.v >= 400) ? {x:t.x, t:'Hoarder', s:`${rcFmt(t.v)} gold earned`} : null; }],
   ];
-  for(const [k, f] of cats){ const a = f(); if(a && res[a.x.h.id].length < 1) res[a.x.h.id].push([k, a.t, a.s]); }
+  for(const [k, f] of cats){ const a = f(); if(a && res[a.x.h.id].length < 2) res[a.x.h.id].push([k, a.t, a.s]); }
   return res;
 }
 /* Rangliste: Platz nach dem Upload (asynchron); Gaeste laden nichts hoch */
@@ -242,7 +242,7 @@ function recapShow(won, instant){
       CD_BUILD = pb;
       return `<div class="rc-mc"><div class="rc-mcs">${html}</div><div class="rc-cnt">×${rcFmt(n)}</div></div>`; }).join('');
     const gems = rcGems(h).map((g, i) => `<div class="rc-gem" data-tip="${rcEsc(gemTitle(g))}">${gemSVG(Object.assign({}, g, {id:'rcg' + h.id + i}), 26)}<span>${rcEsc(GEM_TYPES[g.type].name)}</span></div>`).join('');
-    const awh = (aw[h.id] || []).map(([k, t, s]) => `<div class="rc-aw" style="--b:${RC_AW[k][1]}">${RC_ICON[k]}<b>${t}</b><span>${rcEsc(s)}</span></div>`).join('');
+    const awh = (aw[h.id] || []).map(([k, t, s]) => `<div class="rc-aw" style="--a:${RC_AW[k][0]};--b:${RC_AW[k][1]}">${RC_ICON[k]}<b>${t}</b><span>${rcEsc(s)}</span></div>`).join('');
     const fell = h.dead ? (x.ex.fr ? `Fell in Room ${x.ex.fr}` : 'Fallen') : `${Math.max(0, h.hp)} / ${h.maxHp} HP`;
     return `<div class="rc-pan rc-hero${dead ? ' dead' : ''}">
       <div class="rc-htop">
