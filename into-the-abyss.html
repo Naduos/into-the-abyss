@@ -3032,6 +3032,8 @@ body.lockview .status.locked .st-lock{display:block;animation:lockPop .25s ease-
 .dmod-box.t-d .dmod-title .dico-m{filter:drop-shadow(0 0 14px rgba(255,30,20,1)) brightness(1.15)}
 /* Fenster-Rand dunkler, gluehend */
 .dmod-box.t-c.t-d{border-color:#6a1218;box-shadow:0 0 0 2px #0a0614,0 0 0 6px #22080e,0 0 0 8px #7a1a1e,0 14px 50px rgba(0,0,0,.75),0 0 46px rgba(200,30,10,.3),inset 0 2px 0 rgba(255,255,255,.04),inset 0 0 80px rgba(0,0,0,.65)}
+/* 07.12. (Nutzer): Knochen-/Zackenleiste unten entfernt */
+.fx-bone{display:none!important}
 </style><style>/* Schwierigkeit im Run (Topbar) und im Recap-Kopf */
 .dh-top{position:relative;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 5px;margin-right:2px;border-radius:12px;cursor:help;opacity:.85}
 .dh-top .dico{width:18px;height:18px}
@@ -44662,6 +44664,13 @@ function recapShow(won, instant){
 }
 rsShow = function(won, instant){ return recapShow(won, instant); };
 
+/* 07.12. (Nutzer): Im Hauptmenue (kein laufender Run) oeffnet Esc das Pausenmenue nicht mehr – "Quit Game" fuehrte dort nur zurueck ins Hauptmenue.
+   Klick auf "Options" im Titelbildschirm oeffnet das Menue weiterhin (nur der Esc-Weg ist gesperrt). */
+{ let escNow = false;
+  window.addEventListener('keydown', ev => { if(ev.key === 'Escape'){ escNow = true; setTimeout(() => { escNow = false; }, 0); } }, true);
+  const _om = openMenu;
+  openMenu = function(){ if(escNow && !S.runActive) return; return _om.apply(this, arguments); }; }
+
 /* 07.12.: Hart-Modus – Grafik und Klang (Logik in c30/hardmode.js).
    1) HARD_ICON: 16 Statussymbole der Hart-Passiven (viewBox 0 0 40 40, 16 px wie die uebrigen Status-Symbole, passt in die Kachel innen 19x18).
       Zusaetzlich in SVG eingetragen, damit STATUS[k].icon = 'hpSpinyBulwark' usw. direkt funktioniert.
@@ -46052,7 +46061,7 @@ const DMOD_FX_D = (() => {
     ${crk('bm r', ['M70 60L66 48L72 40L64 28L68 16L60 6', 'M66 48L56 44L50 50', 'M64 28L74 22'])}
     ${frac('l')}${frac('r')}${rub('l')}${rub('r')}
     ${pool('pl', 70)}${pool('pr', 70)}${pool('fl', 96)}${pool('fr', 84)}
-    <i class="fx-thn l"></i><i class="fx-thn r"></i><i class="fx-bone"></i>
+    <i class="fx-thn l"></i><i class="fx-thn r"></i>
     <div class="fx-smk">${smk}</div><div class="fx-spk">${spk}</div>`;
 })();
 const DMOD_FX = (() => {
