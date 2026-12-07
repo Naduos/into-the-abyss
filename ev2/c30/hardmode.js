@@ -64,7 +64,7 @@ const HARD_PTXT = {
 for(const k in HARD_PTXT){
   const [nm, tx] = HARD_PTXT[k];
   if(!SVG[k]) SVG[k] = `<svg width="16" height="16" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="#6a5a8a" stroke="#1a1020" stroke-width="3"/></svg>`;   // Platzhalter, falls hardart.js fehlt
-  STATUS[k] = {icon:k, flag:true, locked:true, tip:() => tx};
+  STATUS[k] = {icon:k, flag:true, locked:true, tip:() => `${nm}: ${tx}`};
   STATUS_LABEL[k] = nm; try { LOCKED_BUFFS.add(k); } catch(x){}
   GLOSS_STATUS.push([k, nm, tx + ' Hard difficulty. Unremovable.']);
 }
