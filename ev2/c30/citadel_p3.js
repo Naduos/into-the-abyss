@@ -6,6 +6,7 @@ const P3 = (() => {
 const NH = () => Math.max(1, (S.party || []).length), MVX = 1.45, O = '#1c1014';
 const sc = (e, base, single) => Math.max(1, Math.round(base * ((e && e.mult) || 1) * MVX * (single ? (PARTY_DMG[NH()] || 1) : 1)));
 const EV = e => e.elv || (e.elv = {});
+const GC_HMAX = 4, GC_H0 = () => hardOn() ? 3 : 4;   // 08.12. Nutzer: Uhr startet bei 4 Stunden (Hart 3), -1 pro Zug, X Treffer in einer Runde +1 (max 4)
 const gfx = () => { try { return !PREVIEW && !gxOff(); } catch(x){ return false; } };
 const sleepP = ms => sleep(ms);
 
@@ -67,7 +68,7 @@ defST('inSync', 'cit_inSync', 'In Sync: Tick and Tock only act together. If one 
 defST('tempo', 'cit_tempo', n => `Tempo ${n}: their joint attacks deal +2 damage per point. Resets when they fall out of sync. Unremovable.`, {label:'Tempo'});
 defST('outOfSync', 'cit_outOfSync', 'Out of Sync: skips this turn and takes 15% more damage until its next turn. Unremovable.', {flag:true, label:'Out of Sync'});
 defST('offBeat', 'cit_offBeat', 'Off Beat: its twin is gone. Acts alone every turn with +2 Strength. Unremovable.', {flag:true, label:'Off Beat'});
-defST('hours', 'cit_hours3', n => { const m = (S.enemies || []).find(o => o.elk === 'greatclock'), X = 3 + NH(); const ev = m && m.elv, k = ev && ev.hr === S.round ? ev.hits | 0 : 0, h0 = hardOn() ? 1 : 2; return `Hours ${n}: the Great Clock loses 1 hour on each of its turns. If it starts a turn at 0 hours, it casts Midnight Toll on all heroes and resets to ${h0}. The counter below (${k}/${X}) counts single-target hits on the clock this round. At ${X}/${X} it gains 1 hour (max 3, once per round), even at 0 hours, which stops the Toll. Unremovable.`; },
+defST('hours', 'cit_hours3', n => { const m = (S.enemies || []).find(o => o.elk === 'greatclock'), X = 3 + NH(); const ev = m && m.elv, k = ev && ev.hr === S.round ? ev.hits | 0 : 0, h0 = GC_H0(); return `Hours ${n}: the Great Clock loses 1 hour on each of its turns. If it starts a turn at 0 hours, it casts Midnight Toll on all heroes and resets to ${h0}. The counter below (${k}/${X}) counts single-target hits on the clock this round. At ${X}/${X} it gains 1 hour (max ${GC_HMAX}, once per round), even at 0 hours, which stops the Toll. Unremovable.`; },
   {label:'Hours', iconFor:u => 'cit_hours' + Math.max(0, Math.min(3, (u && u.elv && u.elv.h != null) ? u.elv.h : 3)), show:(n, u) => (u && u.elv && u.elv.h != null) ? u.elv.h : n,
    turns:u => { const ev = u && u.elv; return ev ? ((ev.hr === S.round ? ev.hits | 0 : 0) + '/' + (3 + NH())) : 0; }});
 DEBUFF_SET.add('strings'); HERO_DEBUFF_KEYS.push('strings');
@@ -122,7 +123,7 @@ const clockOf = () => (S.enemies || []).find(o => o.elk === 'greatclock' && !o.d
     if(t && CIT_ELK.includes(t.elk)){ e.elk = t.elk; const ev = EV(e);
       if(t.elk === 'marionettist') e.status.puppetmaster = 1;
       if(t.elk === 'tick' || t.elk === 'tock'){ e.status.inSync = 1; ev.cyc = 0; }
-      if(t.elk === 'greatclock'){ const h0 = hardOn() ? 1 : 2; ev.h = h0; ev.cyc = 0; ev.hits = 0; ev.hr = -1; e.status.hours = h0; } }
+      if(t.elk === 'greatclock'){ const h0 = GC_H0(); ev.h = h0; ev.cyc = 0; ev.hits = 0; ev.hr = -1; e.status.hours = h0; } }
     return e; }; }
 
 /* ---------- Absichten rollen ---------- */
@@ -191,7 +192,7 @@ const clockHit = (t, amount, single) => {
   if(PREVIEW || !single || !(amount > 0) || t.dead) return; const ev = EV(t);
   if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; }
   ev.hits++; const X = 3 + NH();
-  if(ev.hits >= X && ev.back !== S.round && (ev.h | 0) < 3){ ev.back = S.round; const was = ev.h | 0; ev.h = was + 1; t.status.hours = ev.h; p3Sfx('ratchet');
+  if(ev.hits >= X && ev.back !== S.round && (ev.h | 0) < GC_HMAX){ ev.back = S.round; const was = ev.h | 0; ev.h = was + 1; t.status.hours = ev.h; p3Sfx('ratchet');
     try { AX.sparks(t, ['#ffe8a0', '#e0a845', '#fff'], 10, {dist:44, sz:4, shape:'glint', dur:520}); AX.ring(t, '#ffd860', 90, {at:'top', flat:true, dur:480}); } catch(x){}
     if(was === 0){ try { floatText(t, 'Toll averted', 'status-f'); p3Sfx('klonk'); } catch(x){} t.intentDone = false; rollIntent(t); }   // letzte Chance: Toll faellt aus, neue Absicht
     updateUnit(t); }
@@ -269,7 +270,7 @@ async function curtainCall(e, it){
         if(first || T.length === 1){ for(const o of T) EV(o).cyc = (EV(o).cyc | 0) + 1; }
       }
       if(e.elk === 'greatclock'){
-        if(it.elx === 'toll'){ const h0 = hardOn() ? 1 : 2; ev.h = h0; e.status.hours = h0; ev.hits = 0; updateUnit(e); }
+        if(it.elx === 'toll'){ const h0 = GC_H0(); ev.h = h0; e.status.hours = h0; ev.hits = 0; updateUnit(e); }
         else ev.cyc = (ev.cyc | 0) + 1;
       }
     } catch(x){ console.error('p3 post', x); }
