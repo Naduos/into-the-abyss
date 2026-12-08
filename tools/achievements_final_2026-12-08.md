@@ -41,7 +41,7 @@ Spalte „Tr“ = Zuständigkeit Tracking: A = Agent A (Datei ev2/c30/ach_defs_c
 | 33 | boss_vaelor | Bosses | Aegis Shattered | Break every Aegis layer before the Annihilation Beam fires. | A |
 | 34 | boss_khepri | Bosses | Eclipse Averted | Defeat Khepri before Devour the Sun. | A |
 | 35 | boss_gearheart | Bosses | Disarmed | Destroy all of Archimedes' arms before the Shield Dome phase ends. | A |
-| 36 | el_thornwood | Elites | Kindling | Strip every Growth Ring of the Elder Thornwood with Burn. | A |
+| 36 | el_thornwood | Elites | Kindling | Strip 3 Growth Rings of the Elder Thornwood with Burn, without any hit cutting one. | A |
 | 37 | el_bloodbloom | Elites | Bloodless | Defeat the Bloodbloom Queen without Bloodroot ever healing her. | A |
 | 38 | el_briar | Elites | Cut Both Ways | Kill both Briarblade Twins in the same turn. | A |
 | 39 | el_bramble | Elites | Slipped the Grip | Break free from Bramble Grip. | A |
@@ -97,7 +97,7 @@ Spalte „Tr“ = Zuständigkeit Tracking: A = Agent A (Datei ev2/c30/ach_defs_c
 | 89 | sp_drunk_2 | Subclasses | Firewater | Drunk Kung Fu Master: have Poison and Burn on 5 enemies at once. | B |
 | 90 | sp_street_1 | Subclasses | Debt Collector | Street Fighter at Night: collect a debt of 30 or more. | B |
 | 91 | sp_street_2 | Subclasses | Payback Time | Street Fighter at Night: have 50 Payback at once. | B |
-| 92 | sp_acolyte_1 | Subclasses | Embrace the Void | Cthulhu's Acolyte: reach maximum Void in a fight. | B |
+| 92 | sp_acolyte_1 | Subclasses | Embrace the Void | Cthulhu's Acolyte: reach 100 Corruption. | B |
 | 93 | sp_acolyte_2 | Subclasses | Sound Mind | Cthulhu's Acolyte: win a run without ever reaching 50 Corruption. | B |
 | 94 | sp_dream_1 | Subclasses | Night Terrors | Cthulhu's Dreamweaver: trigger 3 Nightmares in one turn. | B |
 | 95 | sp_dream_2 | Subclasses | Lucid Dreamer | Cthulhu's Dreamweaver: reach 10 Lucidity. | B |
@@ -109,12 +109,12 @@ Spalte „Tr“ = Zuständigkeit Tracking: A = Agent A (Datei ev2/c30/ach_defs_c
 | 101 | sp_diss_2 | Subclasses | Riot | Diss Rapper: trigger Tumult 3 times in one fight. | B |
 | 102 | sp_pop_1 | Subclasses | Limelight | Pop Idol: keep a Timed Spotlight on a hero for 5 turns. | B |
 | 103 | sp_pop_2 | Subclasses | Guest Star | Pop Idol: win a fight with 4 heroes where every hero was in the Spotlight. | B |
-| 104 | sec_allcards | Secret | Seen It All | See every card in the game. (dynamisch, neue Karten zählen automatisch) | B |
+| 104 | sec_allcards | Secret | Seen It All | See every card in the game. | B |
 | 105 | sec_overkill | Secret | Overkill | Deal 200 damage or more with a single hit. | B |
 | 106 | sec_thread | Secret | By a Thread | Win a fight with exactly 1 HP. | B |
 | 107 | sec_pacifist | Secret | Pacifist | Win a fight without playing an Attack. | B |
 | 108 | sec_nothing | Secret | Wish for Nothing | Make the Djinn leave insulted. | B |
-| 109 | sec_jammed | Secret | Jammed | Make the Replicator jam 3 times. (Ziel 3, über Runs) | B |
+| 109 | sec_jammed | Secret | Jammed | Make the Replicator jam 3 times. | B |
 | 110 | sec_broke | Secret | Broke and Proud | Defeat a boss as the Thief with 0 gold. | B |
 
 Hinweise:
