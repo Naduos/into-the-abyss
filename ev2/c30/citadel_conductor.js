@@ -98,7 +98,7 @@ const clearBridge = () => { bridgeOn = false; const g = document.getElementById(
     try { if(bridge && !h.dead && !h.hand.includes(c)){
       const e = cond() || cdE(), x = BRIDGE_X(e);
       if(gfx()){ try { const b = EATK_LIB.box(h); if(b) EATK_LIB.fx(900, p => CONDUCTOR_FX.bridgeHit(p, b.cx, b.y + b.h * .12)); } catch(y){} p3Sfx('klonk'); try { EATK_LIB.shake(4, 260); } catch(y){} await sleep(380); }
-      S.actor = null; loseHP(h, x, 'dmg'); checkHeroDeaths(); updateUnit(h);
+      S.actor = null; const hbr = histBegin(e || h, 'Low Bridge', true); try { loseHP(h, x, 'dmg'); } finally { histEnd(hbr); } checkHeroDeaths(); updateUnit(h);   // 08.12.: Fight History: "Conductor - Low Bridge"
       if(allHeroesDead()){ await sleep(400); return defeat(); } } } catch(x){ console.error('cd bridge', x); }
     return r; }; }
 /* Karten in der Brueckenrunde markieren */

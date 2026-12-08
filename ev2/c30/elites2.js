@@ -443,7 +443,7 @@ const hatch = async egg => {
     try {
       if(e.mirage) return;                                          // Mirages tun nichts
       switch(e.elk){
-        case 'bramblegolem': { const g = ev.grip; if(g){ const h = S.heroes[g.h]; if(h && !h.dead){ const pa = S.actor; S.actor = e; try { dealDamage(h, gripDmg(e)); } finally { S.actor = pa; } checkHeroDeaths(); await sleep(200); } else gripRelease(e, false); }
+        case 'bramblegolem': { const g = ev.grip; if(g){ const h = S.heroes[g.h]; if(h && !h.dead){ const pa = S.actor; S.actor = e; const hg = histBegin(e, 'Grip', true); try { dealDamage(h, gripDmg(e)); } finally { histEnd(hg); S.actor = pa; } checkHeroDeaths(); await sleep(200); } else gripRelease(e, false); }
           if(it.elx === 'hug'){ const t = atkTargets(e, it)[0]; ev.hugT = t && t[0].id; } break; }
         case 'lichking': if(it.elx === 'rise'){ ev.hollow = false; delete e.status.intangible; e.hp = Math.max(1, Math.ceil(e.maxHp * .3)); e.passive.undying = 1; floatText(e, 'Rises!', 'heal-f'); updateUnit(e); await sleep(500); skip = true; } break;
         case 'phantomduel': if(!(e.status && e.status.intangible)){ const h = challengeTarget(e); if(h){ ev.chal = h.id; applyStatus(h, 'challenged', 1); await sleep(250); } } break;
