@@ -80,6 +80,7 @@ _js += '\n' + open(_D + 'fxtiers.js').read()   # 08.12.: Stufen-Animationen (Gem
 _js += '\n' + open(_D + 'ach_icons_1.js').read()   # 08.12.: Achievement-Symbole Nr. 1-55 (ACH_ICONS, Medaillen-Rahmen je Kategorie)
 _js += '\n' + open(_D + 'achievements.js').read()   # 08.12.: Achievements: System-Kern (ACH_DEFS noch leer), Hauptmenue-Knopf, Galerie, Einblendung; nur beobachtend
 _js += '\n' + open(_D + 'enamefit.js').read()   # 08.12.: lange Gegnernamen einzeilig, Schrift passt sich an (kein Hochrutschen der Figur)
+_js += '\n' + open(_D + 'ach_icons_2.js').read()   # 08.12.: Achievement-Symbole Nr. 56-110 (ACH_ICONS, Elites Rest, Subclasses, Secret; Generator /tmp/achicons2/gen.py)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 07.12.: Come and Get It (Knockout) – Schadensvorschau: Treffer entfernen kein Guard, geben +1 Guard (+Granite Chin)
