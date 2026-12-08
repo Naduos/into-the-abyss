@@ -1,0 +1,13 @@
+/* 08.12.: Run-Zustaende beim neuen Run zuruecksetzen. Diese Felder auf S wurden von startRun nicht geleert und hingen in den naechsten Run hinein
+   (Spirit-Hunt-Totems, Crimson Embrace, Hydrated, Marked by the Forest, Stag's Blessing, Kristallgolem, Djinn-Wuensche/-Preise, Scout/Karte,
+   Karawane (Hired Blades), Abyss-Curse-Merker, Ember-Forge-Upgrades, Imprint-Sperre je Kampf). Laeuft in startRun (auch beim Koop-Gast, da per dispatch),
+   VOR allen inneren Fassungen; Spielstaende stellen S vollstaendig wieder her und sind davon nicht betroffen. */
+const RUN_RESET_KEYS = ['totems', 'embraced', 'hydrated', 'hydraNow', 'markedForest', 'stagBlessing', 'allyGolem',
+  'bossHp', 'swift', 'swiftVuln', 'protect', 'djinnFire', 'scoutLeft', 'scoutElite', 'mapThree', 'forcedElite', 'hiredBlades',
+  'dmCurse', 'efUp', 'efUpUse', 'efPreyN', 'c30Perm'];
+function runResetState(){ for(const k of RUN_RESET_KEYS) delete S[k]; }
+{ const _sr = startRun; startRun = function(){ runResetState(); return _sr.apply(this, arguments); }; }
+/* 08.12.: Upgrade-Vorschau nie gestapelt: neue Vorschau ersetzt eine offene (sonst blieben Karten-Knoten + Escape-Listener liegen, z. B. wenn
+   das Event/der Bildschirm unter der offenen Vorschau endet); beim Run-Wechsel offene Vorschau entfernen. */
+{ const _sup = showUpgradePreview; showUpgradePreview = function(){ document.querySelectorAll('#upPreview').forEach(b => b.remove()); return _sup.apply(this, arguments); }; }
+{ const _rr = resetRunState; resetRunState = function(){ document.querySelectorAll('#upPreview').forEach(b => b.remove()); return _rr.apply(this, arguments); }; }
