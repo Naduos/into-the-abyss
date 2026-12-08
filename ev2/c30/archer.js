@@ -167,18 +167,10 @@ async function deCoverFire(e, it){
   for(const u of T){ for(let i = 0, K = deShotsOf(deShooter(u)); i < K && !e.dead && u.status.deCover > 0; i++) await deCoverShot(u, e, i === 0); }
 }
 /* ---------- Schadensvorschau: wer stirbt durch Cover, wie viel Schaden gibt es ---------- */
-function deCoverPlan(){
+function deCoverPlan(){                                                // aus der gemeinsamen Simulation (trapprev.js cvSim): echter Ablauf Falle -> Cover
   const P = new Map(); if(PREVIEW || S.phase !== 'hero' || !alive().length) return P;
-  const used = new Map();
-  for(const e of alive()){
-    if(e.frozen || e.mindStun || e.intentDone || !e.intent || !e.intent.dmg) continue;
-    if(e.intent.needsAegis && !e.status.aegis) continue;
-    let T = []; try { T = atkTargets(e, e.intent).map(x => x[0]); } catch(x){}
-    const hero = T.find(u => u && u.hero && !u.dead && u.status.deCover > 0 && deShooter(u));
-    if(!hero) continue; const sh = deShooter(hero), K = deShotsOf(sh);
-    const {v, crit} = deShotDmg(sh, hero.status.deCover, e);
-    P.set(e, {shot:v * K, crit, hero, lethal:v * K >= e.hp, sg:hero.status.deSafeguard || 0});
-  }
+  for(const [e, R] of cvSim()){ const c = R.cover; if(!c) continue;
+    P.set(e, {shot:c.dmg, blocked:c.blk, aeg:c.aeg, K:c.K, crit:c.crit, hero:S.heroes[c.hero], lethal:R.dead === 'cover', sg:c.sg}); }
   return P;
 }
 { const _inc = incomingFor; incomingFor = function(h){
@@ -194,17 +186,13 @@ function deCoverPlan(){
         const sgN = [...P.values()].filter(o => o.hero === h).reduce((a, o) => a + o.sg, 0);
         if(sgN && box.className.includes('hit') || sgN && box.className.includes('broken')){ box.dataset.tip = (box.dataset.tip || '') + ` Safeguard: ${sgN} Block each time the Cover fires.`; } } } catch(x){}
     return r; }; }
-const deCoverNote = o => `Cover shot: −${o.shot}${o.crit ? ' (Crit)' : ''}${o.lethal ? ' – dies to Cover, its attack is cancelled' : ''}`;
+const deCoverNote = o => `Cover shot${o.K > 1 ? 's' : ''}: −${o.shot}${cvBlk(o) ? ` (${cvBlk(o)})` : ''}${o.crit ? ' (Crit)' : ''}${o.lethal ? ' – dies to Cover, its attack is cancelled' : ''}`;
 { const _dp = dotPreview; dotPreview = function(u, el){
     const r = _dp.apply(this, arguments);
     try { if(PREVIEW || u.hero) return r; const bar = el.querySelector('.hp'); if(!bar) return r;
-      let D = bar.querySelector('.hpdot.decov'); if(!D){ D = document.createElement('div'); D.className = 'hpdot decov'; bar.appendChild(D); }
-      const o = deCoverPlan().get(u), M = u.maxHp || 1, hp = Math.max(0, u.hp);
-      const it = el.querySelector('.intent'); if(it){ it.classList.toggle('decovlethal', !!(o && o.lethal)); }
-      if(!o){ D.classList.remove('on'); return r; }
-      const used = [...bar.querySelectorAll('.hpdot.on:not(.decov)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
-      const w = Math.min(o.shot, Math.max(0, hp - used));
-      D.classList.add('on'); D.style.width = (w / M * 100) + '%'; D.style.left = ((hp - used - w) / M * 100) + '%'; D.classList.toggle('lethal', !!o.lethal);
+      const o = deCoverPlan().get(u), it = el.querySelector('.intent'); if(it){ it.classList.toggle('decovlethal', !!(o && o.lethal)); }
+      if(!o){ cvBarSeg(bar, u, 'decov', 0, 0, false, []); return r; }
+      cvBarSeg(bar, u, 'decov', o.shot, o.blocked + o.aeg, o.lethal, []);
       const add = deCoverNote(o);
       bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : add;
       if(it){ it.dataset.tip = (it.dataset.tip || '') + (it.dataset.tip ? ' | ' : '') + add; } } catch(x){}
@@ -217,11 +205,14 @@ const deCoverNote = o => `Cover shot: −${o.shot}${o.crit ? ' (Crit)' : ''}${o.
         if(it && !it.classList.contains('hidden')){ const o = deCoverPlan().get(u); it.classList.toggle('decovlethal', !!(o && o.lethal));
           if(o){ const add = deCoverNote(o); if(!(it.dataset.tip || '').includes(add)) it.dataset.tip = (it.dataset.tip || '') + (it.dataset.tip ? ' | ' : '') + add; } } } } catch(x){}
     return r; }; }
-{ const st = document.createElement('style'); st.textContent = `.hpdot.decov{background:repeating-linear-gradient(135deg,#5aff8a 0 3px,#ffb04a 3px 6px);opacity:0;pointer-events:none;position:absolute;top:0;bottom:0}
-.hpdot.decov.on{opacity:.85}.hpdot.decov.lethal{box-shadow:0 0 6px #5aff8a}
-.intent.decovlethal{position:relative;opacity:.8}.intent.decovlethal::after{content:'';position:absolute;inset:-3px;background:linear-gradient(to top right,transparent 46%,#ff3a3a 46% 54%,transparent 54%);pointer-events:none;border-radius:6px}
+{ const st = document.createElement('style'); st.textContent = `.intent.decovlethal{position:relative;opacity:.8}.intent.decovlethal::after{content:'';position:absolute;inset:-3px;background:linear-gradient(to top right,transparent 46%,#ff3a3a 46% 54%,transparent 54%);pointer-events:none;border-radius:6px}
 .decovgain{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;height:64px;pointer-events:none;z-index:9;animation:decovgain .7s ease-out forwards}
 @keyframes decovgain{0%{opacity:0;transform:scale(1.9)}35%{opacity:1}100%{opacity:0;transform:scale(.8)}}`; document.head.appendChild(st); }
+/* Taunt-Zusatzschlag (Gegner ohne Angriff, z. B. Grave Warden mit Block/Taunt-Zug, trifft den Provokateur): Cover des Provokateurs schiesst auch dann */
+{ const _ts = tauntStrike; tauntStrike = async function(e){
+    try { const h = e && !e.dead && c3TauntTgt(e);
+      if(h && !h.dead && h.hero && h.status.deCover > 0){ for(let i = 0, K = deShotsOf(deShooter(h)); i < K && !e.dead && h.status.deCover > 0; i++) await deCoverShot(h, e, i === 0); if(e.dead){ checkHeroDeaths(); return; } } } catch(x){ console.error(x); }
+    return _ts.apply(this, arguments); }; }
 /* Cover: nach der Falle, vor dem eigentlichen Angriff (Einhaengen in enemyAct: archer.py) */
 /* ---------- Rundenablauf: Mark-Abbau, Cover-Verfall, Machtkarten zu Zugbeginn ---------- */
 { const _rp = runPendingFx; runPendingFx = async function(){

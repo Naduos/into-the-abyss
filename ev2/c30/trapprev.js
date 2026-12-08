@@ -7,62 +7,146 @@ const TRP_FX = {
   decoy:t => 'single-target attack is cancelled', house:t => `steal ${t.m} Gold, 2 Vulnerable`,
   bellwire:t => `${t.m} Mark`, springsnare:t => `${t.m} Momentum`, snarefield:t => `${t.n} Mark, ${t.m} Momentum`, beartrap:t => 'the attack deals 50% less', groundtrap:t => ''
 };
+/* ---------- Gemeinsame Simulation: Falle -> Cover genau wie im echten Gegnerzug (08.12.) ----------
+   Der echte Ablauf (Fallen-Feuer, deCoverShot) laeuft auf einer Kopie des Zustands in PREVIEW durch: Block, Aegis, Vulnerable (auch von der Falle gesetzt),
+   Weak/Might, Mark/Crit, Eternal Vigil (mehrere Schuesse), Edelstein-Zusatz der Falle. Nur Anzeige, nur lesend, Zufall (_seed) bleibt unberuehrt.
+   Das Ergebnis wird je Zustand gemerkt (Signatur), damit das Neuzeichnen der Leiste nichts neu rechnet. Einzige Unschaerfe: Edelstein-Zufallsschaden "light" der Falle (0 bis X). */
+const CVS = {sig:'', map:new Map()};
+function cvSig(){
+  const J = JSON.stringify, P = [S.round, heroList().map(h => h.id).join()];
+  for(const e of alive()){ const i = e.intent || {}; P.push([e.id, e.hp, e.block || 0, e.frozen ? 1 : 0, e.mindStun ? 1 : 0, e.intentDone ? 1 : 0, i.dmg, i.atk, i.tgt, i.hits, i.name, i.needsAegis ? 1 : 0, J(e.status), J(e.c3traps), J(e.m2dot), e.c3atkMul, J(e.passive), e.mult].join('~')); }
+  for(const h of heroList()) P.push([h.id, h.hp, h.dead ? 1 : 0, h.block || 0, J(h.status), J(h.deCovBy), h.deRoof ? 1 : 0, h.deLock ? 1 : 0].join('~'));
+  return P.join('|');
+}
+/* Vor dem Angriff passiert im echten Zug (enemyAction): Block/Schutz/Heilung/Bulwark/Haerten/Eingraben -> Falle und Cover treffen den Gegner NACH diesen Effekten.
+   Aller Gegner-Block faellt zu Beginn des Gegnerzugs weg (nur das, was der Gegner oder ein vorher handelnder Verbuendeter in diesem Zug neu gibt, zaehlt). */
+function cvPreAct(e, it){
+  try {
+    if(it.healAllies){ alive().forEach(o => { if(o !== e) heal(o, it.healAllies); }); heal(e, Math.round(it.healAllies / 2)); }
+    if(it.healLow){ const w = alive().slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if(w) heal(w, it.healLow); }
+    if(it.healSelf) heal(e, it.healSelf);
+    if(it.protect){ const al = alive().filter(o => o !== e), w = (al.length ? al : [e]).sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; gainBlock(w, it.protect); }
+    if(it.blockAllies) alive().forEach(o => gainBlock(o, it.blockAllies));
+    if(it.block) gainBlock(e, it.block);
+    if(it.bulwark) e.status.bulwark = it.bulwark;
+    if(it.armorUp){ e.passive = e.passive || {}; e.passive.armor = (e.passive.armor || 0) + it.armorUp; }
+    if(it.burrow || it.vanish) e.status.intangible = 1;
+  } catch(x){}
+}
+function cvRunAll(){
+  const real = {...S}, sSeed = _seed, sUid = uid, sfx = AUDIO.sfx, out = new Map();
+  const snap = pvClone({...real, history:[]}, new Map());
+  PREVIEW = true; AUDIO.sfx = () => {};
+  try {
+    for(const k of Object.keys(S)) delete S[k];
+    Object.assign(S, snap);
+    const acting = alive(); for(const e of acting) e.block = 0;       // wie der echte Gegnerzug
+    for(const h of heroList()) if(h.status.weak > 0) h.status.weak--;   // Weak der Helden haelt nur den eigenen Zug: ist weg, wenn die Gegner handeln
+    for(const e of acting){
+      const it = e.intent; if(e.dead || e.hp <= 0 || !it || e.frozen || e.mindStun || e.intentDone) continue;
+      if(it.needsAegis && !e.status.aegis) continue;
+      try {                                                              // Zugbeginn des Gegners: Burn und weitere Ticks kommen vor Falle und Cover
+        if(e.status.burn){ S.actor = dotOwner(e, 'burn'); S.dotTick = true; loseHP(e, m2BurnTick(e), 'burn-f'); S.dotTick = false; S.actor = null; if(e.hp <= 0) continue; }
+        if(m2EnemyTick(e) || e.hp <= 0) continue;
+      } catch(x){ S.dotTick = false; S.actor = null; }
+      const R = {trap:null, cover:null, cancel:false, dead:null, lightMax:0};
+      const grab = () => ({hp:Math.max(0, e.hp), blk:e.block || 0, aeg:e.status.aegis || 0});
+      const diff = (a, b) => ({dmg:a.hp - b.hp, blk:Math.max(0, a.blk - b.blk), aeg:Math.max(0, a.aeg - b.aeg)});
+      cvPreAct(e, it);
+      const s0 = grab(); let cancel = false;
+      if(it.dmg && e.c3traps && e.c3traps.length){
+        const L = e.c3traps.slice(); e.c3traps = []; const single = INVIS_SINGLE.has(atkOf(it) || 'normal');
+        for(const t of L){
+          if(e.dead || e.hp <= 0) break;
+          const h = S.heroes[t.by] || null, D = C3_TRAPS[t.k]; if(!D) continue;
+          const cr = t.cr; t.cr = null;                                    // Edelstein-Zusatz rechnen wir unten selbst (die Huelle von tb3 liefe sonst spaeter ausserhalb der Kopie)
+          try { const p = D.fire(h, e, t, {it, single}); if(p && p.catch) p.catch(() => {}); } catch(x){}   // in PREVIEW komplett synchron
+          if(t.k === 'decoy' && single) cancel = true;
+          if(cr && !e.dead && e.hp > 0 && !(e.c3traps || []).includes(t)){ R.lightMax += cr.light || 0; const pa = S.actor; S.actor = h || pa; try { c3CarryHit(e, {...cr, light:0}); } finally { S.actor = pa; } }
+        }
+      }
+      const s1 = grab(); R.trap = diff(s0, s1); R.cancel = cancel;
+      if(e.dead || e.hp <= 0){ R.dead = 'trap'; out.set(e.id, R); continue; }
+      if(!cancel){
+        let T = [];
+        if(it.dmg){ try { T = atkTargets(e, it).map(x => x[0]); } catch(x){} }
+        else if(tauntExtra(e)){ const tn = c3TauntTgt(e); if(tn) T = [tn]; }
+        T = T.filter(u => u && u.hero && !u.dead && u.status.deCover > 0);
+        let fired = null;
+        for(const u of T){
+          const sh0 = deShooter(u); if(!sh0) continue; const K = deShotsOf(sh0);
+          for(let i = 0; i < K && !e.dead && e.hp > 0 && u.status.deCover > 0; i++){
+            const sh = deShooter(u); if(!sh) break;
+            if(!fired){ let c = false; try { c = deShotDmg(sh, u.status.deCover, e).crit; } catch(x){} fired = {hero:u.id, K:0, crit:c, sg:u.status.deSafeguard || 0, n:u.status.deCover}; }
+            try { const p = deCoverShot(u, e, i === 0); if(p && p.catch) p.catch(() => {}); } catch(x){}
+            fired.K++;
+          }
+        }
+        if(fired){ const s2 = grab(); R.cover = {...diff(s1, s2), ...fired}; if(e.dead || e.hp <= 0) R.dead = 'cover'; }
+      }
+      if(R.trap.dmg || R.trap.blk || R.trap.aeg || R.cover || R.cancel || R.dead) out.set(e.id, R);
+    }
+  } catch(x){ console.warn('cvSim', x); }
+  finally {
+    for(const k of Object.keys(S)) delete S[k];
+    Object.assign(S, real);
+    _seed = sSeed; uid = sUid; AUDIO.sfx = sfx; PREVIEW = false;
+  }
+  return out;
+}
+function cvSim(){
+  if(PREVIEW || S.phase !== 'hero' || !S.enemies || !alive().length) return new Map();
+  const sig = cvSig(); if(sig === CVS.sig) return CVS.map;
+  const anyCover = heroList().some(h => h.status.deCover > 0 && !h.dead), anyTrap = alive().some(e => e.c3traps && e.c3traps.length);
+  const out = new Map();
+  if(anyCover || anyTrap){ const r = cvRunAll(); for(const e of alive()) if(r.has(e.id)) out.set(e, r.get(e.id)); }
+  CVS.sig = sig; CVS.map = out; return out;
+}
 function trPlan(){
   const P = new Map(); if(PREVIEW || S.phase !== 'hero') return P;
+  const SIM = cvSim();
   for(const e of alive()){
     if(e.frozen || e.mindStun || e.intentDone || !e.intent || !e.intent.dmg || !(e.c3traps && e.c3traps.length)) continue;
     if(e.intent.needsAegis && !e.status.aegis) continue;
-    const st = e.status || {}; let hp = e.hp, blk = e.block || 0, mark = st.mark || 0, vuln = !!st.vulnerable, dmg = 0, blocked = 0, crit = false, unc = !!st.aegis, lethal = false;
-    const names = [], fx = [], cut = [];
+    const st = e.status || {}, names = [], fx = [], cut = [], R = SIM.get(e), T0 = R && R.trap || {dmg:0, blk:0, aeg:0};
     for(const t of e.c3traps){
-      const D = C3_TRAPS[t.k]; if(!D) continue; const h = S.heroes[t.by] || null;
+      const D = C3_TRAPS[t.k]; if(!D) continue;
       names.push(D.name); const f = TRP_FX[t.k] ? TRP_FX[t.k](t) : ''; if(f) fx.push(`${D.name}: ${f}`);
       if(t.k === 'tripwire') cut.push([D.name, 'attack deals 25% less']); if(t.k === 'beartrap') cut.push([D.name, 'attack deals 50% less']);
       if(t.k === 'snare' && !st.weak) cut.push([D.name, 'applies Weak, attack deals less']); if(t.k === 'decoy') cut.push([D.name, 'single-target attack is cancelled']);
-      if(TRP_CRIT.has(t.k) && h && h.status.deTrapI) mark += h.status.deTrapI;
-      if(TRP_DMG.has(t.k)){
-        let v = (t.n || 0) + (h ? (h.status.strength || 0) + greedBonus(h) : 0);
-        const c = TRP_CRIT.has(t.k) && mark >= 20; if(c){ v *= 2; crit = true; }
-        if(mark) v = Math.round(v * (1 + Math.min(MARK_CAP, mark) / 100));
-        if(h && h.status.weak) v = Math.round(v * WEAK_MULT);
-        if(st.bulwark) v = Math.round(v * (1 - st.bulwark / 100));
-        if(vuln) v = Math.round(v * VULN_MULT);
-        if((st.dream || 0) >= 7) v = Math.floor(v * 1.25);
-        if(e.passive && e.passive.armor) v = Math.max(0, v - e.passive.armor);
-        if(st.intangible) v = Math.min(v, 1);
-        const b = Math.min(blk, v); blk -= b; blocked += b; v -= b; v = Math.min(v, hp); hp -= v; dmg += v;
-        if(t.cr) unc = true;
-        if(hp <= 0){ lethal = true; break; }
-      }
-      if(t.k === 'bellwire') mark += t.m || 0; if(t.k === 'snarefield') mark += t.n || 0; if(t.k === 'house') vuln = true;
     }
-    if(!dmg && !blocked && !fx.length && !cut.length) continue;
-    P.set(e, {dmg, blocked, crit, lethal, unc, names, fx, cut, mark});
+    const lethal = !!(R && R.dead === 'trap'), light = R ? R.lightMax : 0;
+    if(!T0.dmg && !T0.blk && !T0.aeg && !fx.length && !cut.length) continue;
+    P.set(e, {dmg:T0.dmg, blocked:T0.blk, aeg:T0.aeg, crit:false, lethal, unc:light > 0, light, names, fx, cut});
   }
   return P;
 }
-const trNote = o => (o.dmg || o.blocked ? `Trap: −${o.dmg}${o.blocked ? ` (${o.blocked} Block)` : ''}${o.crit ? ' (Crit)' : ''}${o.unc ? ' (approx.)' : ''}${o.lethal ? (o.unc ? ' – may die to the trap' : ' – dies to the trap, its attack is cancelled') : ''}` : '');
-const trCertain = o => !!(o && o.lethal && !o.unc);
-/* Cover: Falle loest zuerst aus (tödlich -> kein Cover-Schuss, sonst weniger Leben für die Cover-Schwelle) */
-{ const _cp = deCoverPlan; deCoverPlan = function(){
-    const P = _cp.apply(this, arguments); if(!P.size) return P;
-    try { const T = trPlan(); for(const [e, o] of [...P]){ const t = T.get(e); if(!t) continue; if(trCertain(t)) P.delete(e); else { if(t.mark !== (e.status.mark || 0)){ const m0 = e.status.mark; e.status.mark = t.mark; try { const sh = deShooter(o.hero); const r = deShotDmg(sh, o.hero.status.deCover, e); o.shot = r.v * deShotsOf(sh); o.crit = r.crit; } finally { e.status.mark = m0; } } o.lethal = o.shot >= e.hp - t.dmg; } } } catch(x){}
-    return P; }; }
+const cvBlk = o => [o.blocked ? `${o.blocked} Block` : '', o.aeg ? 'breaks Aegis' : ''].filter(Boolean).join(', ');
+const trNote = o => (o.dmg || o.blocked || o.aeg ? `Trap: −${o.dmg}${cvBlk(o) ? ` (${cvBlk(o)})` : ''}${o.unc ? ` (+0–${o.light} random)` : ''}${o.lethal ? ' – dies to the trap, its attack is cancelled' : ''}` : '');
+const trCertain = o => !!(o && o.lethal);
 { const _inc = incomingFor; incomingFor = function(h){
     if(h.dead || S.phase !== 'hero' || !alive().some(e => e.c3traps && e.c3traps.length)) return _inc.apply(this, arguments);
     const skip = [...trPlan()].filter(([e, o]) => trCertain(o)).map(([e]) => e);
     if(!skip.length) return _inc.apply(this, arguments);
     const hold = skip.map(e => [e, e.intentDone]); skip.forEach(e => { e.intentDone = true; });
     try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, v]) => { e.intentDone = v; }); } }; }
+/* Leistenstueck fuer Falle/Cover (gemeinsame Hilfe, auch von archer.js genutzt): glatte Flaeche wie Burn/Gift, blauer Rand = Block/Aegis wurde mit abgebaut */
+function cvBarSeg(bar, u, cls, dmg, blk, lethal, skip){
+  let D = bar.querySelector('.hpdot.' + cls); if(!D){ D = document.createElement('div'); D.className = 'hpdot cvp ' + cls; bar.appendChild(D); }
+  if(!(dmg > 0 || blk > 0)){ D.classList.remove('on', 'lethal', 'blk', 'blkonly'); return D; }
+  const M = u.maxHp || 1, hp = Math.max(0, u.hp);
+  const used = [...bar.querySelectorAll('.hpdot.on')].filter(x => x !== D && !skip.some(c => x.classList.contains(c))).reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
+  const w = Math.min(dmg, Math.max(0, hp - used));
+  D.classList.add('on'); D.style.width = (w / M * 100) + '%'; D.style.left = ((hp - used - w) / M * 100) + '%';
+  D.classList.toggle('lethal', !!lethal); D.classList.toggle('blk', blk > 0 && w > 0); D.classList.toggle('blkonly', blk > 0 && !(w > 0));
+  return D;
+}
 { const _dp = dotPreview; dotPreview = function(u, el){
     const r = _dp.apply(this, arguments);
     try { if(PREVIEW || u.hero) return r; const bar = el.querySelector('.hp'); if(!bar) return r;
-      let D = bar.querySelector('.hpdot.trp'); if(!D){ D = document.createElement('div'); D.className = 'hpdot trp'; bar.appendChild(D); }
-      const o = trPlan().get(u), M = u.maxHp || 1, hp = Math.max(0, u.hp);
-      if(!o || !o.dmg){ D.classList.remove('on', 'lethal'); return r; }
-      const used = [...bar.querySelectorAll('.hpdot.on:not(.trp):not(.decov)')].reduce((a, x) => a + (parseFloat(x.style.width) || 0), 0) / 100 * M;
-      const w = Math.min(o.dmg, Math.max(0, hp - used));
-      D.classList.add('on'); D.style.width = (w / M * 100) + '%'; D.style.left = ((hp - used - w) / M * 100) + '%'; D.classList.toggle('lethal', !!o.lethal);
+      const o = trPlan().get(u);
+      if(!o || !(o.dmg || o.blocked || o.aeg)){ cvBarSeg(bar, u, 'trp', 0, 0, false, []); return r; }
+      cvBarSeg(bar, u, 'trp', o.dmg, o.blocked + o.aeg, o.lethal, ['decov']);
       const add = trNote(o); bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : add; } catch(x){}
     return r; }; }
 /* Intent: Streichung, alter Wert bei gekürzter Angriffskraft, Tooltip */
@@ -95,8 +179,12 @@ function trIntentMark(u){
     const r = _st.apply(this, arguments);
     try { if(!PREVIEW && e && !e.dead){ updateUnit(e); queueIncoming(); } } catch(x){}
     return r; }; }
-{ const st = document.createElement('style'); st.textContent = `.hpdot.trp{background:repeating-linear-gradient(135deg,#ffc83a 0 3px,#8a4a06 3px 6px);opacity:0;pointer-events:none;position:absolute;top:0;bottom:0}
-.hpdot.trp.on{opacity:.9}.hpdot.trp.lethal{box-shadow:0 0 6px #ffc83a}
+{ const st = document.createElement('style'); st.textContent = `.hpdot.cvp.trp{background:linear-gradient(#ffd76a,#c27a12);border-left:1px solid #fff0b8}
+.hpdot.cvp.decov{background:linear-gradient(#6af5cf,#1b9a82);border-left:1px solid #c8fff0}
+.hpdot.cvp.blk{box-shadow:inset 0 2px 0 rgba(255,255,255,.35),inset 0 -3px 0 #62b6ff}
+.hpdot.cvp.blkonly::after{content:'';position:absolute;right:0;top:0;bottom:0;width:4px;background:#62b6ff;box-shadow:0 0 4px #62b6ff}
+.hpdot.cvp.on:not(.lethal){animation:cvpPulse 1.5s ease-in-out infinite alternate}
+@keyframes cvpPulse{to{filter:brightness(1.22)}}
 .intent.trlethal{position:relative;opacity:.8}.intent.trlethal::after{content:'';position:absolute;inset:-3px;background:linear-gradient(to top right,transparent 46%,#ff3a3a 46% 54%,transparent 54%);pointer-events:none;border-radius:6px}
 .intent .trold{opacity:.65;font-size:.8em;margin-right:2px;text-decoration-color:#ff5a3a;text-decoration-thickness:2px}
 .intent .trmark{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:2px}.intent .trmark svg{width:14px;height:14px}`; document.head.appendChild(st); }
