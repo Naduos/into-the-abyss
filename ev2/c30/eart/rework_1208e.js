@@ -240,13 +240,19 @@ EA2_BODY.rw_acolyte = Pl => { const id = Pl.id, M = Pl.m, Dk = Pl.d, EYc = Pl.e 
   const hood = P('M34 52 Q30 16 50 8 Q58 2 64 6 Q90 12 86 52 Q80 60 60 61 Q40 60 34 52Z', RB, 2.4) + PF('M70 10 Q90 18 86 52 Q80 58 72 60 Q84 34 70 10Z', Dk, .38)
     + line('M50 10 Q42 24 40 46 M76 18 Q80 30 80 48', Dk, 1, .5)
     + P('M42 50 Q40 22 60 19 Q80 22 78 50 Q70 57 60 57 Q50 57 42 50Z', `url(#${id}in)`, 1.6);
-  const face = P('M48 34 Q48 26 60 25 Q72 26 72 34 Q72 46 66 52 Q60 56 54 52 Q48 46 48 34Z', `url(#${id}sk)`, 1.6)
+  /* 08.12. Nutzerwunsch: Gesicht der alten Fassung (EA2_BODY.cultist) im neuen Körper – Glutaugen im Kapuzenschatten, finstere Brauen,
+     offener dunkler Mund. OLD_FACE = 0 -> bleiches Gesicht der Rework-Fassung. */
+  const OLD_FACE = 1, GE = EA2.glowEye;
+  const faceOld = GE(51, 36.4, 2.8, 3.2, EYc) + GE(69, 36.4, 2.8, 3.2, EYc) + line('M45 29.4 L56 33.4 M75 29.4 L64 33.4', OL, 2)
+    + P('M55.4 45.4 Q55.4 41.4 60 41.4 Q64.6 41.4 64.6 45.4 Q64.4 51.4 60 51.4 Q55.6 51.4 55.4 45.4Z', '#05020a', 1);
+  const faceNew = P('M48 34 Q48 26 60 25 Q72 26 72 34 Q72 46 66 52 Q60 56 54 52 Q48 46 48 34Z', `url(#${id}sk)`, 1.6)
     + PF('M48 32 Q50 27 60 25.6 Q70 27 72 32 Q66 30 60 30 Q54 30 48 32Z', '#0a0406', .55)
     + PF('M66 30 Q72 34 71 42 Q69 49 64 52 Q69 42 66 30Z', '#5a3a3a', .3)
     + P('M49.6 36 Q54 33.6 58 36.4 L57.6 38 Q54 36 50 37.6Z', '#2a0a0e', .8) + P('M70.4 36 Q66 33.6 62 36.4 L62.4 38 Q66 36 70 37.6Z', '#2a0a0e', .8)
     + neye(54, 39.4, 8, EYc, .58, '#3a0a06') + neye(66, 39.4, -8, EYc, .58, '#3a0a06')
     + nose(60, 38.6, 7, '#d8bcae', 1) + line('M52 43 Q51 47 53 50 M68 43 Q69 47 67 50', '#a8202a', 1.2, .8)
     + P('M55.6 49.4 Q60 48.4 64.4 49.4 Q60 51.6 55.6 49.4Z', '#3a0a10', 1) + line('M60 50.6 L60 54', '#a8202a', 1, .7);
+  const face = OLD_FACE ? faceOld : faceNew;
   return {svg:`${d}${shadow(60, 30)}${feet}${grp('ewb', bArm, [80, 60])}${robe}${hood}${grp('edp', face, [60, 40])}${grp('ewf', fArm, [40, 60])}`,
     f:[22, 86], b:[96, 86], h:[60, 4], pf:[40, 60], pb:[80, 60]}; };
 
