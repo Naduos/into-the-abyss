@@ -5,7 +5,9 @@
 const RUN_RESET_KEYS = ['totems', 'embraced', 'hydrated', 'hydraNow', 'markedForest', 'stagBlessing', 'allyGolem',
   'bossHp', 'swift', 'swiftVuln', 'protect', 'djinnFire', 'scoutLeft', 'scoutElite', 'mapThree', 'forcedElite', 'hiredBlades',
   'dmCurse', 'efUp', 'efUpUse', 'efPreyN', 'c30Perm'];
-function runResetState(){ for(const k of RUN_RESET_KEYS) delete S[k]; }
+/* 08.12.: S.round blieb vom letzten Kampf des vorigen Runs stehen; steckt im Koop-Pruefwert (stateStr) -> Host nach einem Solo-Run
+   ohne Neuladen meldete bei Aktion 1 (Run-Start) einen Desync ("A sync problem was recorded"), Gaeste luden den Run neu. */
+function runResetState(){ for(const k of RUN_RESET_KEYS) delete S[k]; S.round = 0; }
 { const _sr = startRun; startRun = function(){ runResetState(); return _sr.apply(this, arguments); }; }
 /* 08.12.: Upgrade-Vorschau nie gestapelt: neue Vorschau ersetzt eine offene (sonst blieben Karten-Knoten + Escape-Listener liegen, z. B. wenn
    das Event/der Bildschirm unter der offenen Vorschau endet); beim Run-Wechsel offene Vorschau entfernen. */
