@@ -44,7 +44,7 @@ function botStep(specIdx){
           else if(x.sgHeal || x.sgSonata || x.sgCleanse) target = low.id;
           else if(heroTargetable(d)) target = (x.sgSpotMove ? strong : x.sgDuett || x.sgRising ? strong : x.sgPower || x.sgPowerOther || x.sgCresc || x.sgEnergy || x.sgChange || x.sgDrawNext ? strong : low).id;
           if(x.sgMeet && sgS(h).cheer < 5) continue;
-          if(x.c3 === 'pigs' || x.c3 === 'pism' || x.c3 === 'pipm'){ const o = L.filter(u => u.spec !== 'popidol').sort((a, b) => b.maxHp - a.maxHp)[0]; if(!o) continue; target = o.id; }   // Pop Idol Support: Guest Spot / Star Maker nie auf die Idol
+          if(x.c3 === 'pigs' || x.c3 === 'pism' || x.c3 === 'pipm'){ const bt = typeof C3H !== 'undefined' && C3H[x.c3] && C3H[x.c3].badTarget; const o = L.filter(u => u.spec !== 'popidol' && !(bt && bt(h, u, s))).sort((a, b) => b.maxHp - a.maxHp)[0]; if(!o) continue; target = o.id; }   // Pop Idol Support: Guest Spot / Star Maker nie auf die Idol
           if(x.c3 === 'pibr'){ const o = L.filter(u => (u.status.sgSpotT || 0) > 0).sort((a, b) => b.status.sgSpotT - a.status.sgSpotT)[0]; if(!o) continue; target = o.id; }
           if(x.c3 === 'piss'){ if(!L.some(u => (u.status.sgSpotT || 0) > 0)) continue; target = L.slice().sort((a, b) => b.maxHp - a.maxHp)[0].id; }
           if((x.sgMicDrop && sgS(h).boo < 4) || (x.sgCrowdSurf && sgS(h).cheer < 3) || (x.sgGrand && sgS(h).cheer < 10)) continue;
@@ -65,6 +65,8 @@ function botStep(specIdx){
           if(c.key === 'quietvespers'){ if(!((M.wrath && L.some(u => u.hp < u.maxHp * .6)) || ((M.haloHeals || 0) === (M.haloThr || 3) - 1 && h.hand.some(q => q !== c && CARDS[q.key].heal)))) continue; target = low.id; calmSc = 70; }
           else { const eff = L.reduce((a, u) => a + Math.min(u.maxHp - u.hp, (s.ax.atone || 0) * (M.heals || 0)), 0); if(eff < 15 && !(M.wrath && eff > 0 && h.hand.length <= 1)) continue; calmSc = 75; }
         }
+        { const H3 = s.ax && s.ax.c3 && typeof C3H !== 'undefined' && C3H[s.ax.c3];   // 08.12.: Spiel lehnt ungueltige Helden-Ziele ab (badTarget, z. B. Guest Spot auf Held im Spotlight) -> nicht endlos dieselbe Aktion schicken
+          if(H3 && H3.badTarget){ const tg = target ? (S.heroes[target] || null) : null; if(H3.badTarget(h, tg, s)) continue; } }
         if(typeof malViolates === 'function' && malViolates(h, c, target)){                // Malgrath-Dekret: gehorchen, wenn hoechstens 1 Karte verloren geht (nach dem 1. Verstoss der Runde ist es egal)
           const mb = malBoss(); if(mb && !(mb.malViol || {})[h.id] && h.hand.filter(q => malViolates(h, q, target)).length <= 1) continue; }
         if(BOTSTATE.smart === false) return {t:'play', h:h.id, card:c.id, target, opt};

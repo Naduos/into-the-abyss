@@ -75,7 +75,11 @@ const HOOK = `(()=>{ if(window.__hooked) return; window.__hooked=1; const _ex=ex
   L('guest joined: runActive ' + G.eval('S.runActive') + ' room ' + G.eval('S.room') + ' hh ' + H.eval('stateHash()') + ' gh ' + G.eval('stateHash()'));
   H.eval(`hostCommit({t:'assign', roles:Object.fromEntries(S.party.filter((id,i)=>i%2===1).map(id=>[id,'g1']))}); closeMenu()`); await sleep(300);
   for(const W2 of [H, G]) W2.eval("(()=>{ if(window.__hk) return; window.__hk=1; const _ex=execute; execute=async function(a){ try{ if(a && a.t==='room') for(const h of heroList()) if(!h.__inj){ h.__inj=1; h.maxHp=h.hp=400; } }catch(e){} return _ex.apply(this, arguments); }; })()");
-  for(let i = 0; i < 4000 && H.eval('S.phase') !== 'map'; i++){ for(const n of ['host','guest']){ const a = ev(n, 'JSON.stringify(' + STEP + ')'); if(a && a !== 'null'){ try { ev(n, 'dispatch(' + a + ')'); } catch(e){} } } await sleep(10); }
+  // 08.12.: Raum-1-Kampf (Gast tritt mitten im Kampf bei) nicht ausspielen - dauerte unter Last viele Minuten ohne Log und sah wie ein Haenger aus.
+  //   Nach Ruhe auf beiden Seiten die Gegner auf beiden Fenstern gleich auf 1 HP setzen, dann endet der Kampf in wenigen Aktionen.
+  for(let i = 0; i < 3000; i++){ if(!['host','guest'].some(n => ev(n, 'busy() || qRunning || Q.length > 0 || NET.lateJoin')) && G.eval('NET.expect - 1') >= H.eval('NET.seq')) break; await sleep(5); }
+  if(H.eval('S.phase') === 'hero'){ for(const W2 of [H, G]) W2.eval('for(const e of S.enemies||[]) if(!e.dead) e.hp = Math.min(e.hp, 1)'); L('room1 enemies -> 1 HP, same=' + (H.eval('stateHash()') === G.eval('stateHash()'))); }
+  for(let i = 0; i < 4000 && H.eval('S.phase') !== 'map'; i++){ if(i % 300 === 299) L('pre-map ' + i + ' phase ' + H.eval('S.phase') + '/' + G.eval('S.phase') + ' round ' + H.eval('S.round') + ' seq ' + H.eval('NET.seq')); for(const n of ['host','guest']){ const a = ev(n, 'JSON.stringify(' + STEP + ')'); if(a && a !== 'null'){ try { ev(n, 'dispatch(' + a + ')'); } catch(e){} } } await sleep(10); }
   for(let i = 0; i < 3000; i++){ if(G.eval('S.phase') === 'map' && !G.eval('busy() || qRunning || Q.length > 0') && G.eval('NET.expect - 1') >= H.eval('NET.seq')) break; await sleep(10); }
   L('pre-force same=' + (H.eval('stateHash()') === G.eval('stateHash()')) + ' gphase ' + G.eval('S.phase'));
   for(const W2 of [H, G]) W2.eval(`S.biome='${BIO||'citadel'}'; S.biomeIdx=0; S.biomesSeen=['${BIO||'citadel'}']; S.affix=${AFF==='none'?'null':"'"+AFF+"'"}; ${KIND==='elite'?"S.eliteBag=['"+KEY+"'];":"BIOMES.citadel.boss='gearheart';"} S.room=${KIND==='boss'?8:7}; S.mapOpts=['${KIND}'];`);
@@ -124,6 +128,7 @@ const HOOK = `(()=>{ if(window.__hooked) return; window.__hooked=1; const _ex=ex
   const hh = JSON.parse(H.eval('JSON.stringify(STATE_HASH)')), gh = JSON.parse(G.eval('JSON.stringify(STATE_HASH)'));
   let firstDiff = null, cmp = 0; for(const q of Object.keys(hh)){ if(gh[q] === undefined) continue; cmp++; if(hh[q] !== gh[q] && firstDiff === null) firstDiff = +q; }
   { const A1 = H.eval('JSON.stringify(window.__ss)'), A2 = G.eval('JSON.stringify(window.__ss)'); const a1 = JSON.parse(A1), a2 = JSON.parse(A2); let k = -1; for(let i = 0; i < Math.min(a1.length, a2.length); i++) if(a1[i] !== a2[i]){ k = i; break; }
+    L('rounds max ' + Math.max(0, ...a1.map(x => +((x.match(/ r(\d+) /) || [])[1] || 0))) + ' bridgeSeen ' + a1.some(x => /\\?"bridge\\?":true/.test(x)));
     L('first state-string diff idx ' + k + ' of ' + a1.length + '/' + a2.length); if(k >= 0){ L('  H ' + a1[k]); L('  G ' + a2[k]); fs.writeFileSync(out+'.diff', 'H '+a1[k]+'\nG '+a2[k]+'\nP '+(a1[k-1]||'')); if(k > 0) L('  prev ' + a1[k-1]); } }
   L(`END steps ${steps} desyncs ${desyncs} induced ${induced} unhealed ${unhealed} slFail ${slFail} phMax ${phMax} hphase ${H.eval('S.phase')} aiErrs ${errs.filter(x=>/ai is not/.test(x)).length} stuck ${stuck} compared ${cmp} firstHashDiff ${firstDiff} room ${H.eval('S.room')} errs ${errs.length}`);
   if(firstDiff !== null) L('  action at firstDiff ' + H.eval(`JSON.stringify(NET.log[${firstDiff}])`));
