@@ -280,7 +280,7 @@ function fxtScoreFx(won, host, replay){
     bv._stop = true; bv.textContent = fxtFmt(P.base); mx.textContent = '×' + P.f.toFixed(2); setTier(P.f, P.mul.length > 1 ? P.mul.length - 1 : (P.f > 1.001 ? 1 : 0));
     tb.style.opacity = 1; lock(); done(); };
   const done = () => { state = 1; const k = el.querySelector('.fxs-skip'); if(k) k.textContent = 'Click to close'; };
-  if(!replay) at(T + 1700, close);   // erster Aufbau schliesst selbst, erneut geoeffnet bleibt die Auflistung bis zum Klick
+  if(!replay) at(T + 6000, close);   // 08.12. Nutzer: erster Aufbau bleibt ~6 s stehen (zum Anschauen), schliesst dann selbst, erneut geoeffnet bleibt die Auflistung bis zum Klick
   at(T, done);
   el.addEventListener('pointerdown', e => { e.stopPropagation(); if(state === 0) skip(); else close(); });
   window._fxtScoreLast = {P, T:T + 1700};
