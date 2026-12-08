@@ -30,3 +30,14 @@ Ergebnis je Lauf (out.json) zusätzlich `bot2`: `use` (gespielte Kartentypen, Ka
 
 ## Anpassen
 Gewichte stehen oben in `sim_bot2.js` (`B2_EST` Gegner-Status, `B2_HST` Helden-Status, `B2SPEC` Subklassen). Neue Subklasse: Eintrag in `B2SPEC` + Zähler in `b2Track`.
+
+## Änderungen 08.12. (Bot v2.1; alte Fassung als `sim_bot2_v1.js`, wählbar mit `SIM_BOT2FILE=sim_bot2_v1.js`)
+- Eis: `B2_EST.ice` plus Fortschritt zur Freeze-Schwelle (10, Boss 20, nicht bei freezeCD/Immun); eingefrorene Gegner zählen nur noch 20 % Bedrohung.
+- `b2Hint` (Planung über mehrere Karten): Elemental spielt bei erreichbarer Dreier-Kombo nur fehlende Elemente (billigste zuerst), danach die stärkste Elementkarte; Deadeye Mark-Karten vor Crit (Mark auf 20), Crit nicht auf Ziele unter 20 Mark, wenn Mark-Karte + Crit bezahlbar; Rift Portal vor Relay.
+- Runen (`b2RuneTarget`): Sockel nach Wirkung mit `rfFits` (Shelter/Mending auf schwache Karten, Twin auf billige starke, Impact/Hinder auf Angriffe, Relay auf Block/Draw); passt keine Karte, bleibt die Rune im Beutel.
+- Deadeye-Cover zählt nur dort, wo Angreifer hinzielen; Fallen auf Gegnern (`c3traps`) zählen als Wert.
+- Short Fuse (`dmOn('shortFuse')`): Sparwert für Energie entfällt, der Bot gibt sie aus.
+- Events mit wartenden Auswahlen (`ev.pend`: Gilde, Waffenkammer, Schmiede …) werden per `op:'claim'` beantwortet (vorher endete der Lauf dort fälschlich, `botStep` gab null zurück).
+- `sim.js`: Meldung `botStep=null in Phase …` im Fortschritt; `SIM_BOT2FILE`.
+- Verworfen: HP-Gewicht 1.3, Elite nur bei >= 92 % HP, früheres Rasten (`cmp_v3_verworfen`): 11.2 gegen 13.1 Räume auf 9 gleichen Seeds, nicht besser.
+- Werkzeuge: `balance_run.py` (Jobliste, 1 Prozess, nice 15, wiederaufnehmbar), `balance_jobs.py` (ausgewogene Paar-Runden ohne Soulbinder, Hart-Jobs), `balance_an.py` (cmp / hard / rank mit Standardfehler und Ridge-Schätzung je Subklasse).

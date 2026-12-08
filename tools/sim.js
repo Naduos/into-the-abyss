@@ -22,7 +22,7 @@ const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts: 'da
   win.Element.prototype.getAnimations = function(){ return []; }; win.document.getAnimations = () => [];
 } });
 w = dom.window;
- setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8')); if(BOT2) w.eval(fs.readFileSync(__dirname + '/sim_bot2.js', 'utf8')); if(LITE){ w.eval('window.SIM_LITE = true'); const cs = new w.Proxy({getPropertyValue: () => ''}, {get: (t, k) => k in t ? t[k] : ''}); w.getComputedStyle = () => cs; }   // Layout-/Animationsschleifen (rAF) fragen sonst je Frame teure jsdom-Styles ab if(process.env.SIM_TRACE) w.B2TRACE = m => fs.writeFileSync(process.env.SIM_TRACE, m);
+ setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8')); if(BOT2) w.eval(fs.readFileSync(__dirname + '/' + (process.env.SIM_BOT2FILE || 'sim_bot2.js'), 'utf8')); if(LITE){ w.eval('window.SIM_LITE = true'); const cs = new w.Proxy({getPropertyValue: () => ''}, {get: (t, k) => k in t ? t[k] : ''}); w.getComputedStyle = () => cs; }   // Layout-/Animationsschleifen (rAF) fragen sonst je Frame teure jsdom-Styles ab if(process.env.SIM_TRACE) w.B2TRACE = m => fs.writeFileSync(process.env.SIM_TRACE, m);
   w.eval('if(typeof fitEnemySide === "function") fitEnemySide = function(){};');   // reine Layout-Anpassung (getComputedStyle in jsdom sehr teuer, ~60 % der Zeit)
   w.eval('window.RUNWON = false; BOTSTATE.hs = {}; { const _rw = runWon; runWon = function(){ window.RUNWON = true; return _rw.apply(this, arguments); }; }');
   w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; }'.replace('process_fast', process.env.FAST ? 'true' : 'false')); res(); }, 800); });
@@ -46,7 +46,7 @@ w = dom.window;
       if((Date.now() - t0) / 1000 > MAX_SEC){ limit = 'time'; break; }
       if(MAX_ROOM && w.eval('S.room || 0') >= MAX_ROOM){ limit = 'room'; break; }
       const a = await w.eval(`Promise.resolve(botStep(${specS.includes(',') ? '[' + specS + ']' : +specS})).then(x => JSON.stringify(x === undefined ? null : x))`);
-      if(a === 'null') break;
+      if(a === 'null'){ try { prog(`seed${seed} botStep=null in Phase ${w.eval('S.phase')} Raum ${w.eval('S.room')} Event ${w.eval('S.event ? S.event.type + "/" + S.event.stage : "-"')}`); } catch(e){} break; }
       if(process.env.SIM_TRACE) fs.writeFileSync(process.env.SIM_TRACE, 'apply ' + a + '\n' + w.eval(`(()=>{ try { const a = ${a}; const h = S.heroes[a.h]; const c = h && h.hand.find(x => x.id === a.card); return c ? c.key + ' ' + JSON.stringify(stats(c)).slice(0,300) : ''; } catch(e){ return '' } })()`) + '\n' + w.eval('JSON.stringify({room:S.room, round:S.round, ph:S.phase, E:(S.enemies||[]).map(e=>[e.name,e.elk,e.hp,e.dead,e.intent&&e.intent.name,Object.keys(e.status||{}).join(",")]), H:heroList().map(h=>[h.spec,h.hp,h.dead,h.turnDone,Object.keys(h.status||{}).join(",")])})'));
       w.eval(`botApply(${a})`); steps++;
       if(!(await idle())){ stuck = true; break; }

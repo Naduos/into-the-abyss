@@ -27,7 +27,7 @@ function b2Old(h){                                   // -> {cardId: {target, opt
 }
 
 // ---------- Bewertung eines Zustands (Team-Sicht) ----------
-const B2_EST = {poison:1.1, burn:1.4, bleed:1.2, weak:2.6, vulnerable:3, brittle:1.6, mark:0.3, dream:0.55, taunted:1.5, stun:8, stunned:8, frozen:8, rust:1, drained:1.5, spotted:1, strings:1, prey:1, quarry:1, infection:1.2, plague:1.2, strength:-3.5, power:-2, regen:-1.5, thorns:-1.5};
+const B2_EST = {ice:1.0, poison:1.1, burn:1.4, bleed:1.2, weak:2.6, vulnerable:3, brittle:1.6, mark:0.3, dream:0.55, taunted:1.5, stun:8, stunned:8, frozen:8, rust:1, drained:1.5, spotted:1, strings:1, prey:1, quarry:1, infection:1.2, plague:1.2, strength:-3.5, power:-2, regen:-1.5, thorns:-1.5};
 const B2_HST = {strength:4, power:2.5, guard:1.2, thorns:1.1, hot:1.5, regrowHeal:0.8, invis:3, deCover:0.7, momentum:1.1, swCloud:0.7, fury:1.3, depth:1.1, empower:0.4, taunt:0, payback:0.5, paybackNext:0.5, gcounter:0.5, krnext:0.6, counterhit:0.03, bulwark:0.2, veil:0.2, intangible:6, toughen:2, fortify:0.6, dmcombo:1.5, dmdelay:1.2, nbCadence:0.8, hunterBuff:0.6, thLuck:1, thStreak:0.8, thHotDice:0.6, dwLucid:0.6, dwReverie:1, acWhisper:1, sgSustain:0.3, divBastion:0.15, thornHalo:0.05, constel:0.6, hymn:0.6, arcaneFocus:1.2, spWolf:0.4, swIon:1, swSuper:1.5, raPortal:2.5};
 const B2_FLAGLIKE = 15;                                // größere Zahlen sind meist Prozent-/Zählerwerte: wie ein Flag behandeln
 function b2HpVal(u, hp){ const x = Math.max(0, Math.min(1, hp / u.maxHp)); return u.maxHp * (x + 0.5 * (1 - (1 - x) * (1 - x))); }
@@ -48,10 +48,12 @@ function b2Prio(e){                                    // Gimmick-Ziele (Phylact
 }
 function b2EnemyVal(e){
   if(e.dead || e.hp <= 0) return 0;
-  let v = -(e.hp + 0.7 * (e.block || 0)) - 1.1 * b2Threat(e) - 12 - b2Prio(e);
+  let v = -(e.hp + 0.7 * (e.block || 0)) - (e.frozen ? 0.2 : 1.1) * b2Threat(e) - 12 - b2Prio(e);   // eingefrorener Gegner setzt aus: Bedrohung fast weg
+  if(e.c3traps && e.c3traps.length && !e.dead) v += (e.intent && e.intent.dmg ? 8 : 4) * Math.min(e.c3traps.length, 3);   // Fallen lösen beim nächsten Angriff aus
   for(const k in e.status || {}){ const n = e.status[k]; if(typeof n !== 'number' || !n) continue;
     if(k === 'aegis'){ v -= e.aegisL && e.aegisL.length ? 16 * e.aegisL.length + 0.8 * n : 1.3 * n; continue; }   // Vaelor: jede Aegis-Schicht braucht einen Treffer (Überschaden verfällt), gebrochen -> Staggered, Strahl fällt aus
     const w = B2_EST[k] != null ? B2_EST[k] : HERO_DEBUFF_KEYS.includes(k) ? 1.2 : 0; if(!w) continue;
+    if(k === 'ice'){ const th = e.boss ? ICE_BOSS : ICE_NORMAL; v += (e.freezeCD || e.ccImmune || e.mindStun ? 0.25 : B2_EST.ice) * Math.min(n, th) + (n >= th * 0.6 && !e.frozen ? 2 : 0); continue; }   // Eis: Fortschritt zur Freeze-Schwelle (10, Boss 20)
     const m = n >= B2_FLAGLIKE && k !== 'poison' && k !== 'burn' && k !== 'mark' ? 4 : n;
     v += w * (k === 'poison' || k === 'burn' || k === 'bleed' ? Math.min(m, e.hp) : Math.min(m, 30)); }
   if(e.frozen) v += 6; if(e.mindStun) v += 6;
@@ -62,12 +64,14 @@ function b2HeroStat(u){
   for(const k in u.status || {}){ const n = u.status[k]; if(typeof n !== 'number' || !n) continue;
     if(HERO_DEBUFF_KEYS.includes(k)){ v -= (k === 'poison' ? 0.6 : 2) * Math.min(n, 20); continue; }
     if(LOCKED_BUFFS && LOCKED_BUFFS.has && LOCKED_BUFFS.has(k) && B2_HST[k] == null) { v += 1; continue; }
+    if(k === 'deCover'){ let at = 0; try { for(const e of alive()) if(e.intent && e.intent.dmg && atkTargets(e, e.intent).some(x => x[0] === u)) at++; } catch(x){} v += (0.25 + 0.6 * Math.min(at, 3)) * Math.min(n, 40); continue; }   // Cover nur dort, wo Angreifer hinzielen
     const w = B2_HST[k] != null ? B2_HST[k] : 0.7;
     v += w * (n >= B2_FLAGLIKE && B2_HST[k] == null ? 4 : Math.min(n, 40)); }
   return v;
 }
 function b2Value(actId){
-  let v = 0; const E = S.enemies || [];
+  let v = 0; const b2SF = typeof dmOn === 'function' && dmOn('shortFuse');   // Short Fuse: ungenutzte Energie verfällt -> kein Sparwert
+  const E = S.enemies || [];
   const live = E.filter(e => !e.dead && e.hp > 0);
   for(const e of E) v += b2EnemyVal(e);
   if(!live.length) v += 250;
@@ -79,7 +83,7 @@ function b2Value(actId){
     v -= (70 + 0.5 * u.maxHp) / (1 + Math.exp(-(L - u.hp + 1) / (0.1 * u.maxHp)));   // weiche Todesgefahr: auch Teil-Abwehr gegen tödlichen Schaden zählt
     v += 0.06 * Math.max(0, (u.block || 0) - inc);
     v += b2HeroStat(u);
-    { const e = u.energy || 0; v += 1.8 * Math.min(e, 3) + 0.6 * Math.max(0, Math.min(e, 5) - 3) + 0.1 * Math.max(0, e - 5); }   // gesparte Energie: die ersten 3 lohnen, mehr verfällt meist
+    if(!(b2SF && u.spec !== 'melody')){ const e = u.energy || 0; v += 1.8 * Math.min(e, 3) + 0.6 * Math.max(0, Math.min(e, 5) - 3) + 0.1 * Math.max(0, e - 5); }   // gesparte Energie: die ersten 3 lohnen, mehr verfällt meist
     v += 1.6 * Math.min((u.hand || []).length, 8);
     const f = B2SPEC[u.spec]; if(f) try { v += f(u, live) || 0; } catch(x){}
   }
@@ -148,7 +152,7 @@ async function b2Sim(act, seed){
       const played = !(h.hand.some(x => x.id === act.card) && h.energy === e0 && h.hand.length === n0);
       out = {v:b2Value(act.h), played};
     } else out = {v:b2Value(null), played:true};
-  } catch(err){ out = null; }
+  } catch(err){ out = null; if(!B2.errN || B2.errN < 3){ B2.errN = (B2.errN || 0) + 1; try { B2.log.push('SIMERR ' + (err && err.stack ? err.stack.split('\n').slice(0, 3).join(' | ') : err)); } catch(x){} } }
   finally {
     for(const k of Object.keys(S)) delete S[k];
     Object.assign(S, real);
@@ -163,6 +167,46 @@ async function b2Eval(act, h, s){                      // Mittel über feste Ers
   let sum = 0;
   for(const sd of seeds){ const r = await b2Sim(act, sd); if(!r || !r.played) return null; sum += r.v; }
   return sum / seeds.length;
+}
+
+// ---------- Reihenfolge-Hinweise (Planung über mehrere Karten) ----------
+const b2Cost = c => { try { return stats(c).cost || 0; } catch(e){ return 9; } };
+function b2Hint(h, c, d, s, t){                        // -> {skip, bonus}
+  const H = {skip:false, bonus:0}; const hand = h.hand.filter(x => x !== c && b2Playable(h, x));
+  const en = h.energy, cc = b2Cost(c);
+  if(h.spec === 'elemental' && h.m2){
+    const M = h.m2, el = x => { const dd = cardD(x); return dd.ax && dd.ax.giftEl ? 'any' : dd.el || null; };
+    if(!M.dbl && !M.dblUsed){
+      const mine = el(c);
+      if(mine && mine !== 'any'){
+        const have = ['fire', 'ice', 'light'].filter(k => M.els[k]), missing = ['fire', 'ice', 'light'].filter(k => !M.els[k]);
+        const inHand = missing.filter(k => hand.some(x => el(x) === k) || mine === k);
+        const costMin = k => Math.min(...h.hand.filter(x => b2Playable(h, x) && (el(x) === k)).map(b2Cost), 99);
+        const need = missing.reduce((a, k) => a + costMin(k), 0);
+        if(missing.length && inHand.length === missing.length && need <= en){     // Kombo ist diesen Zug erreichbar: nur fehlende Elemente, billigste zuerst
+          if(!missing.includes(mine)) H.skip = true;
+          else H.bonus += 4 - 0.6 * cc;
+        } else if(missing.length === 0) H.bonus += 3;
+      }
+    } else if(M.dbl && el(c)) H.bonus += 2 + 0.4 * cc;                          // doppelt spielen: teuerste/stärkste Elementkarte
+  }
+  if(h.spec === 'deadeye' && t && S.enemies){
+    const e = S.enemies.find(x => x.id === t);
+    if(e){
+      const mk = e.status.mark || 0, isMark = (d.mark || 0) + (d.markAll || 0), isCrit = !!d.crit || !!(s && s.crit);
+      const others = h.hand.filter(x => x !== c && b2Playable(h, x));
+      if(isCrit && mk < 20){ const m = others.find(x => { const dd = cardD(x); return ((dd.mark || 0) + (dd.markAll || 0)) + mk >= 20 && b2Cost(x) + cc <= en; }); if(m) H.skip = true; }   // erst Mark auf 20, dann Crit
+      if(isMark && mk < 20 && mk + isMark >= 20 && others.some(x => (cardD(x).crit || (stats(x) || {}).crit) && b2Cost(x) + cc <= en)) H.bonus += 6;
+      else if(isMark && mk < 20 && others.some(x => (cardD(x).crit) && b2Cost(x) + cc <= en)) H.bonus += 2;
+    }
+  }
+  if(h.spec === 'rift'){
+    const isPortal = !!(d.rfPortal || d.rfPortalAll || (s && (s.rfPortal || s.rfPortalAll))), isRelay = !!(d.rfRelay || (c.rune && /relay/.test(String(c.rune.type || ''))) || (s && s.rfRelay));
+    const anyPortal = living().some(u => u !== h && typeof portalOf === 'function' && portalOf(u) > 0);
+    if(isRelay && !isPortal && !anyPortal && living().length > 1 && hand.some(x => { const dd = cardD(x); return (dd.rfPortal || dd.rfPortalAll) && b2Cost(x) + cc <= en; })) H.skip = true;   // Portal vor Relay
+    if(isPortal && !anyPortal && living().length > 1 && hand.some(x => cardD(x).rfRelay)) H.bonus += 3;
+  }
+  return H;
 }
 
 // ---------- Kampfzug eines Helden ----------
@@ -211,10 +255,12 @@ async function b2HeroTurn(h){
       const key = sig + '|' + t + '|' + op;
       let r;
       if(seen.has(key)) continue;
+      let hint = {skip:false, bonus:0}; try { hint = b2Hint(h, c, d, s, t); } catch(x){}
+      if(hint.skip) continue;
       const act = {t:'play', h:h.id, card:c.id, target:t, opt:op || undefined, pick:o.pick};
       r = await b2Eval(act, h, s); seen.set(key, r);
       if(r == null) continue;
-      let sc = r - V0 + 0.03 * Math.max(-50, Math.min(150, o.sc || 0));
+      let sc = r - V0 + hint.bonus + 0.03 * Math.max(-50, Math.min(150, o.sc || 0));
       if(d.type === 'buff') sc += (S.round || 1) <= 2 ? 6 : 2;          // Powers früh
       if(shifter) sc -= shiftPen;                                          // Morrgan: jede Karte zählt zur Unterbrechung -> nur lohnende Karten
       if(!best || sc > best.sc) best = {sc, act, c, dv:r - V0};
@@ -256,7 +302,29 @@ function b2UpgradeTarget(h){
   const L = h.deck.filter(c => canUpgrade(c));
   return L.sort((a, b) => (B2_R.indexOf(CARDS[b.key].rarity) + (CARDS[b.key].type === 'buff' ? 1.5 : 0) + (CARDS[b.key].spec === h.spec ? 0.5 : 0)) - (B2_R.indexOf(CARDS[a.key].rarity) + (CARDS[a.key].type === 'buff' ? 1.5 : 0) + (CARDS[a.key].spec === h.spec ? 0.5 : 0)))[0];
 }
-function b2GemTarget(h, g){                            // Edelstein in passende Karte: höchste Seltenheit, eigene Subklasse, oft gespielt (Angriff/Block)
+function b2RuneTarget(h, g){                          // Runen nach Wirkung sockeln (rfFits prüft, ob die Rune auf der Karte wirkt)
+  const k = g.type, cs = h.deck.filter(c => !c.rune && !canSocket(c, g));
+  let best = null, bs = -99;
+  for(const c of cs){
+    let fit = ''; try { fit = typeof rfFits === 'function' ? rfFits(c, k) : ''; } catch(e){ fit = 'x'; }
+    if(fit) continue;
+    const d = CARDS[c.key], st = stats(c), r = B2_R.indexOf(d.rarity) + (c.upgraded ? 0.5 : 0), dmg = st.dmg || 0, blk = st.block || 0, cost = st.cost || 0;
+    let v = 0;
+    if(k === 'rn_shelter') v = 6 - dmg * 0.25 - r - cost * 0.3;                  // Schaden -> Block: schwache Angriffe, nie die starken
+    else if(k === 'rn_mend') v = 6 - blk * 0.25 - r;                              // Block -> Heilung: schwache Blockkarten
+    else if(k === 'rn_wide') v = (d.type === 'block' ? blk * 0.3 : st.aoe ? -9 : dmg * 0.15) + r * 0.3;
+    else if(k === 'rn_focus') v = (st.aoe || st.blockAll || st.healAll ? 5 : 0) + r * 0.3;
+    else if(k === 'rn_relay') v = (d.type === 'block' ? blk * 0.3 : 0) + (st.draw || 0) * 2 + (st.energy ? 4 : 0) + r * 0.3 - cost * 0.2;
+    else if(k === 'rn_twin') v = (cost <= 1 ? 4 : 1) + r * 0.7 + (d.type === 'attack' ? dmg * 0.12 : d.type === 'block' ? blk * 0.12 : 0);
+    else if(k === 'rn_impact') v = (d.type === 'attack' ? 3 + dmg * 0.2 : -9) + r * 0.3;
+    else if(k === 'rn_hinder') v = (d.type === 'attack' ? 2 + (st.hits || 1) * 0.5 : 0) + r * 0.3;
+    else v = r * 0.8 + (d.spec === h.spec ? 0.7 : 0);
+    if(v > bs){ bs = v; best = c; }
+  }
+  return best;
+}
+function b2GemTarget(h, g){
+  if(g.rune){ const c = b2RuneTarget(h, g); if(c) return c; if(h.spec === 'rift') return null; }                            // Edelstein in passende Karte: höchste Seltenheit, eigene Subklasse, oft gespielt (Angriff/Block)
   const cs = h.deck.filter(c => !canSocket(c, g));
   return cs.sort((x, y) => { const f = c => slotsOf(CARDS[c.key].rarity) * 0.5 + B2_R.indexOf(CARDS[c.key].rarity) + (c.upgraded ? 0.5 : 0) + (CARDS[c.key].spec === h.spec ? 0.7 : 0) - 0.6 * (c.gems || []).length; return f(y) - f(x); })[0];
 }
@@ -326,6 +394,18 @@ botEvent = (function(){ const _be = botEvent; return function(){
   const ev = S.event;
   if(!ev || ev.type === 'buddy') return _be.apply(this, arguments);
   if(BOTSTATE.ev !== ev){ BOTSTATE.ev = ev; BOTSTATE.evN = 0; BOTSTATE.evSeen = {}; }
+  if(ev.pend){                                          // ausstehende Auswahlen (Gilde, Waffenkammer, Schmiede …): direkt per op 'claim' beantworten
+    for(const id of Object.keys(ev.pend)){
+      const q = ev.pend[id], h = S.heroes[id]; if(!q || !q.length || !h || h.dead) continue; const c = q[0];
+      let a = null;
+      if(c.kind === 'cards'){ const cs = (c.keys || []).map((k, i) => [i, b2CardScore(h, k)]).sort((x, y) => y[1] - x[1]); a = {t:'ev', op:'claim', h:id, i: cs.length && (cs[0][1] >= 2.4 || c3DeckLen(h) < 12) ? cs[0][0] : -1}; }
+      else if(c.kind === 'forage'){ a = {t:'ev', op:'claim', h:id, i:-2}; }
+      else if(c.kind === 'prune' || c.kind === 'remove'){ const rm = b2Weakest(h); a = {t:'ev', op:'claim', h:id, card: rm && c3DeckLen(h) > MIN_DECK + 2 && B2_R.indexOf(CARDS[rm.key].rarity) === 0 ? rm.id : -1}; }
+      else if(c.kind === 'upgrade'){ const up = b2UpgradeTarget(h); a = {t:'ev', op:'claim', h:id, card: up ? up.id : -1}; }
+      else if(c.kind === 'foil'){ const fc = h.deck.filter(x => !x.foil).sort((x, y) => B2_R.indexOf(CARDS[y.key].rarity) - B2_R.indexOf(CARDS[x.key].rarity))[0]; a = {t:'ev', op:'claim', h:id, card: fc ? fc.id : -1}; }
+      if(a){ B2USE('team', 'evClaim:' + c.kind); BOTSTATE.evClaimN = (BOTSTATE.evClaimN || 0) + 1; if(BOTSTATE.evClaimN < 400) return a; }
+    }
+  }
   if(BOTSTATE.evN >= 40) return _be.apply(this, arguments);
   BOTSTATE.evN++;
   try { showEvent(); } catch(e){}
@@ -333,13 +413,14 @@ botEvent = (function(){ const _be = botEvent; return function(){
   const key = b => (b.id || '') + '|' + (b.textContent || '').trim().slice(0, 40) + '|' + JSON.stringify(Object.assign({}, b.dataset));
   const vis = b => !b.disabled && !b.closest('[disabled],.hidden') && b.getAttribute('aria-disabled') !== 'true';
   const L = [...rs.querySelectorAll('button,[data-v],[data-i],[data-a],[data-g],.card')].filter(b => vis(b) && b.id !== 'evLeave' && !/^(leave|close|back|skip|menu|stats|inventory)/i.test((b.textContent || '').trim()) && (BOTSTATE.evSeen[key(b)] || 0) < 2);
+  B2LOG(null, `event ${ev.type} n${BOTSTATE.evN} buttons ${L.length} phase ${S.phase}`);
   if(L.length){
     const i0 = (BOTSTATE.evN * 7 + (S.room || 0)) % L.length;
     const b = L.map((x, i) => [x, b2EvScore(x) - 0.01 * ((i - i0 + L.length) % L.length)]).sort((p, q) => q[1] - p[1])[0][0];
     BOTSTATE.evSeen[key(b)] = (BOTSTATE.evSeen[key(b)] || 0) + 1; BOTSTATE.evEl = b; B2USE('team', 'evClick');
     return {t:'evclick', k:key(b)};
   }
-  BOTSTATE.evN = 40; return _be.apply(this, arguments);
+  BOTSTATE.evN = Math.max(BOTSTATE.evN, 40); const r = _be.apply(this, arguments); B2LOG(null, 'event fallback ' + JSON.stringify(r) + ' pend ' + JSON.stringify(ev.pend || null).slice(0, 160)); return r;
 }; })();
 
 // ---------- Messung: werden die Klassenmechaniken wirklich benutzt? (B2.mech[spec][Zähler]) ----------
