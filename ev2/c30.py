@@ -167,6 +167,15 @@ R("""  if(s.weak) L.push(`Apply ${n(s.weak, d.weak)} Weak.`);
   if(s.vuln) L.push(`Apply ${n(s.vuln, d.vuln)} Vulnerable.`);""", """  if(s.weak) L.push(`Apply ${n(s.weak, d.weak)} Weak${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);
   if(s.vuln) L.push(`Apply ${n(s.vuln, d.vuln)} Vulnerable${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);""")
 R("""  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed.`);""", """  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""")
+# 2b) 08.12.: Night Hag (dreamFirst): erst Dream aufs Ziel (ggf. normaler Nightmare), dann Reality Distortion mit dem dann aktuellen Dream, dann der Treffer
+R("""dreamDouble:!!d.dreamDouble,""", """dreamDouble:!!d.dreamDouble, dreamFirst:!!d.dreamFirst,""")
+R("""bleed:true, dream:2, up:{dmg:3, dream:1}, upText:'+3 damage, +1 Dream'},""", """bleed:true, dreamFirst:true, dream:2, up:{dmg:3, dream:1}, upText:'+3 damage, +1 Dream'},""")
+R("""const dPre = t.status.dream || 0;""", """if(s.dreamFirst && s.dream){ addDream(t, s.dream); if(t.dead){ killed = true; continue; } }
+const dPre = t.status.dream || 0;""")
+R("""if(s.dream && !t.dead) addDream(t, s.dream);""", """if(s.dream && !s.dreamFirst && !t.dead) addDream(t, s.dream);""")
+R("""  if(s.dream) L.push(`Apply <b>${s.dream}</b> Dream${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""", """  if(s.dream && s.dreamFirst){ const _dl = `Apply ${n(s.dream, d.dream || 0)} Dream${s.dmg && s.hits > 1 ? ' per hit' : ''}.`, _di = L.findIndex(l => /^Deal /.test(l));
+    if(_di >= 0){ L[_di] = L[_di].replace(/^Deal /, 'Then deal '); L.splice(_di, 0, _dl); } else L.push(_dl); }
+  else if(s.dream) L.push(`Apply <b>${s.dream}</b> Dream${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""")
 # 3) Spirit Bond: auch die Geisterkarte auf der Hand, Spinne +2 Poison
 R("""    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw.`]},""",
   """    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit (also one in your hand) get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw; Spider +2 Poison.`]},""")
