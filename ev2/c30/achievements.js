@@ -17,7 +17,7 @@ const ACH_CATS = [
   {id:'abyssal', name:'Abyssal', tag:'×2.5', tip:'Score factor 2.5 or higher'},
   {id:'bosses', name:'Bosses'},
   {id:'elites', name:'Elites'},
-  {id:'subclasses', name:'Subclasses'},
+  {id:'subclasses', name:'Classes'},
   {id:'secret', name:'Secret'}];
 const ACH_DEFS = [];          // noch leer: der Nutzer legt die Achievements fest
 const ACH_ABYSSAL = 2.5;      // Score-Faktor fuer die Kategorie Abyssal
@@ -31,17 +31,28 @@ function achListSubclasses(){ try { return Object.values(SPECS).flat().filter(s 
 
 /* ---------- Speicher (lokal, mit Version, robust ohne localStorage) ---------- */
 const ACH = {d:null, saveT:0, q:[], qT:0, seenRun:null, ended:null, on:null, onN:-1};
-function achBlank(){ return {v:ACH_VER, got:{}, prog:{}, sets:{}, seen:{}}; }
+function achBlank(){ return {v:ACH_VER, got:{}, prog:{}, sets:{}, seen:{}, rw:{}, runT0:0}; }
 function achLoad(){
   if(ACH.d) return ACH.d;
   let d = null;
   try { const raw = window.localStorage && localStorage.getItem(ACH_KEY); if(raw) d = JSON.parse(raw); } catch(e){ d = null; }
   if(!d || typeof d !== 'object') d = achBlank();
   if(!(d.v >= 1)) d = Object.assign(achBlank(), d, {v:ACH_VER});   // Migration alter Staende: hier je Version ergaenzen
-  for(const k of ['got', 'prog', 'sets', 'seen']) if(!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
+  for(const k of ['got', 'prog', 'sets', 'seen', 'rw']) if(!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
   return ACH.d = d;
 }
-function achSave(){ clearTimeout(ACH.saveT); ACH.saveT = setTimeout(() => { try { if(window.localStorage) localStorage.setItem(ACH_KEY, JSON.stringify(achLoad())); } catch(e){} }, 250); }
+function achFlush(){ clearTimeout(ACH.saveT); ACH.saveT = 0; try { if(ACH.d && window.localStorage) localStorage.setItem(ACH_KEY, JSON.stringify(ACH.d)); } catch(e){} }
+function achSave(){ clearTimeout(ACH.saveT); ACH.saveT = setTimeout(achFlush, 250); }
+addEventListener('pagehide', () => { if(ACH.saveT) achFlush(); }); addEventListener('visibilitychange', () => { if(document.hidden && ACH.saveT) achFlush(); });
+/* Belohnungen (noch keine vergeben): reward ist optional. Beim Freischalten und beim Laden gleicht achSyncRewards() ab, dass jede Belohnung genau einmal vergeben wurde (s.rw[id] = erhaltene rewardIds), auch rueckwirkend. */
+function achGrantReward(def){ /* Platzhalter: es gibt noch keine Belohnungen */ }
+function achSyncRewards(){
+  try { const s = achLoad(); let ch = false;
+    for(const d of ACH_DEFS){ if(!d.reward || !s.got[d.id]) continue; const rid = String(d.rewardId || d.id), g = s.rw[d.id] = s.rw[d.id] || [];
+      if(g.includes(rid)) continue; g.push(rid); ch = true; try { achGrantReward(d); } catch(e){} }
+    if(ch) achSave(); } catch(e){}
+}
+addEventListener('load', () => setTimeout(achSyncRewards, 0));
 
 /* ---------- Abfragen ---------- */
 const achDef = id => ACH_DEFS.find(d => d.id === id);
@@ -74,7 +85,7 @@ function achOff(){ try { return PREVIEW || FASTFWD || window.SIM_LITE || /jsdom/
 function achUnlock(id){
   const d = achDef(id); if(!d || achGot(id)) return false;
   const s = achLoad(); s.got[id] = Date.now(); if(typeof d.list !== 'function') s.prog[id] = Math.max(s.prog[id] || 0, achGoal(d));
-  achSave(); achToast(d); try { achMenuCount(); } catch(e){}
+  achSave(); try { achSyncRewards(); } catch(e){} achToast(d); try { achMenuCount(); achHudSync(); } catch(e){}
   return true;
 }
 function achProgress(id, n = 1, absolute = false){
@@ -115,7 +126,7 @@ const achHas = evt => { if(!ACH_DEFS.length) return false; const m = achOnMap();
 
 /* ---------- Hooks (beobachtend; alles in try/catch, Original immer unveraendert aufgerufen) ---------- */
 const achNameMap = (() => { let m = null; return () => { if(m) return m; m = {}; try { for(const k in BIOME_ELITES) m[BIOME_ELITES[k].name] = k; for(const k in BIOME_BOSSES) m[BIOME_BOSSES[k].name] = k; } catch(e){} return m; }; })();
-{ const _sr = startRun; startRun = function(){ const r = _sr.apply(this, arguments); try { ACH.ended = null; achEmit('runStart', {difficulty:S.difficulty, mult:achMult()}); } catch(e){} return r; }; }
+{ const _sr = startRun; startRun = function(){ const r = _sr.apply(this, arguments); try { ACH.ended = null; if(!achOff()){ achLoad().runT0 = Date.now(); achSave(); } achEmit('runStart', {difficulty:S.difficulty, mult:achMult()}); } catch(e){} return r; }; }
 { const _sf = startFight; startFight = function(kind){ const r = _sf.apply(this, arguments); try { if(!achOff()) achEmit('fightStart', {kind}); } catch(e){} return r; }; }
 { const _v = victory; victory = function(){
     try { if(!achOff() && (achHas('fightWon') || achHas('bossWon') || achHas('eliteWon'))){
@@ -178,11 +189,20 @@ function achSnd(k){
   } catch(e){}
 }
 
-/* ---------- Einblendung (Toast) unten rechts, wartet auf ruhige Stelle (nicht im laufenden Kampf, nicht waehrend busy()/Banner), stapelbar ---------- */
+/* ---------- Symbole je Achievement: Bild der Grafiker (window.ACH_ICONS[id]) oder Platzhalter je Kategorie ---------- */
+const ACH_CAT_EMB = {general:'star', difficulty:'flame', abyssal:'eye', bosses:'crown', elites:'skull', subclasses:'sword', secret:'gem'};
+function achIconOf(d){
+  try { const g = window.ACH_ICONS && window.ACH_ICONS[d.id]; if(g) return g; } catch(e){}
+  return achIcon(d.icon || {e:ACH_CAT_EMB[d.cat] || 'star'}, d.cat);
+}
+const achSecretIcon = () => achIcon({e:'question', c:'#4a4460'}, 'secret');
+
+/* ---------- Einblendung (Toast) unten rechts, wartet auf ruhige Stelle, stapelbar, fliegt danach zum Menue-Symbol ---------- */
+const achInFight = () => { try { return ['hero', 'enemy', 'fight'].includes(S.phase) && (S.enemies || []).some(e => !e.dead); } catch(e){ return false; } };
 function achCalm(){
   try { if(typeof busy === 'function' && busy()) return false; if(typeof S === 'undefined') return true;
-    if(['hero', 'enemy', 'fight'].includes(S.phase) && S.enemies && S.enemies.some(e => !e.dead)) return false;   // im Kampf nie: erst nach Kampfende (Gegner, Absichten und Stapel bleiben frei)
-    if(document.querySelector('.banner.show, #bannerWrap.show, .gx-banner')) return false; } catch(e){}
+    if(achInFight() && S.phase !== 'hero') return false;                                  // Gegnerzug und Animationen: warten; in der Heldenphase ohne laufende Animation ist es ruhig
+    if(document.querySelector('.banner.show, #bannerWrap.show, .gx-banner, #overlay.show, .ovl.show')) return false; } catch(e){}
   return true;
 }
 function achToast(d){ ACH.q.push(d); achToastTick(); }
@@ -193,27 +213,52 @@ function achToastPos(box, stage){
       const r = e.getBoundingClientRect(); if(r.width && r.height && r.right > sr.right - 330 * k && r.bottom > sr.bottom - 260 * k) top = Math.min(top, r.top); }
     box.style.bottom = Math.round((sr.bottom - top) / k + 16) + 'px'; } catch(e){ box.style.bottom = ''; }
 }
+/* Ziel des Fluges: Hauptmenue-Knopf, auf der Karte das Medaillen-Symbol neben Stats, im Kampf der Stats-Knopf */
+function achFlyTarget(){
+  const vis = q => { const e = document.querySelector(q); return e && e.offsetParent && e.getBoundingClientRect().width ? e : null; };
+  try { if(document.body.classList.contains('ontitle')) return vis('#tiAch'); } catch(e){}
+  return vis('#achHud') || vis('#statsBtn') || vis('#tiAch');
+}
+function achPulse(el){ if(!el) return; el.classList.remove('ach-pulse'); void el.offsetWidth; el.classList.add('ach-pulse'); setTimeout(() => el.classList.remove('ach-pulse'), 1300); }
+function achFly(el, done){
+  try { const tg = achFlyTarget(), ic = el.querySelector('.ach-tst-ic'); if(!tg || !ic || !el.isConnected) return done(false);
+    const stage = document.getElementById('stage') || document.body, sr = stage.getBoundingClientRect(), k = sr.height / (stage.offsetHeight || sr.height) || 1;
+    el.classList.add('fly');
+    setTimeout(() => { try {
+      if(!el.isConnected || !tg.isConnected) return done(false);
+      const a = ic.getBoundingClientRect(), b = tg.getBoundingClientRect(), er = el.getBoundingClientRect();
+      const dx = (b.left + b.width / 2 - a.left - a.width / 2) / k, dy = (b.top + b.height / 2 - a.top - a.height / 2) / k;
+      el.style.transformOrigin = ((a.left + a.width / 2 - er.left) / k) + 'px ' + ((a.top + a.height / 2 - er.top) / k) + 'px';
+      const an = el.animate([{transform:'translate(0,0) scale(1)', opacity:1}, {transform:`translate(${dx * .45}px,${dy * .45 - 36}px) scale(.8)`, opacity:1, offset:.45}, {transform:`translate(${dx}px,${dy}px) scale(.2)`, opacity:.25}],
+        {duration:820, easing:'cubic-bezier(.45,0,.7,.8)', fill:'forwards'});
+      an.onfinish = () => { achPulse(tg); done(true); };
+    } catch(e){ done(false); } }, 230);
+  } catch(e){ done(false); }
+}
 function achToastTick(){
-  clearTimeout(ACH.qT); if(!ACH.q.length) return;
+  clearTimeout(ACH.qT); ACH.qT = 0; if(!ACH.q.length) return;
   if(!achCalm()){ ACH.qT = setTimeout(achToastTick, 450); return; }
   const stage = document.getElementById('stage') || document.body; let box = document.getElementById('achToasts');
   if(!box){ box = document.createElement('div'); box.id = 'achToasts'; stage.appendChild(box); }
   achToastPos(box, stage);
-  const list = ACH.q.splice(0, 3);
+  const list = ACH.q.splice(0, 3), dwell = achInFight() ? 2300 : 3300;
   list.forEach((d, i) => setTimeout(() => {
     const el = document.createElement('div'); el.className = 'ach-tst';
-    el.innerHTML = `<div class="ach-tst-ic">${achIcon(d.icon, d.cat)}</div><div class="ach-tst-t"><small>${ACH_MEDAL(12)}Achievement unlocked</small><b>${d.name}</b><span>${d.desc || ''}</span></div>`;
+    el.innerHTML = `<div class="ach-tst-ic">${achIconOf(d)}</div><div class="ach-tst-t"><small>${ACH_MEDAL(12)}Achievement unlocked</small><b>${d.name}</b><span>${d.desc || ''}</span></div>`;
     box.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
     if(i === 0) achSnd('unlock');
-    setTimeout(() => { el.classList.remove('in'); el.classList.add('out'); setTimeout(() => el.remove(), 450); }, 3600);
+    const rm = () => { el.remove(); const b = document.getElementById('achToasts'); if(b && !b.children.length) b.remove(); };
+    setTimeout(() => achFly(el, ok => { if(ok) rm(); else { el.classList.remove('in'); el.classList.add('out'); setTimeout(rm, 450); } }), dwell);
   }, i * 380));
   if(ACH.q.length) ACH.qT = setTimeout(achToastTick, 1600);
 }
 
-/* ---------- Galerie ---------- */
-const ACHW = {cat:'all'};
-function achOpen(){
-  achClose(); achSnd('open');
+/* ---------- Galerie und Detailansicht ---------- */
+const ACHW = {cat:'all', detail:null};
+const achCatName = id => { const c = ACH_CATS.find(x => x.id === id); return c ? c.name : ''; };
+const achEsc = t => String(t == null ? '' : t).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
+function achOpen(id){
+  achClose(); achSnd('open'); ACHW.detail = id && achDef(id) ? id : null;
   const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'achWin';
   w.innerHTML = `<div class="ach-box"><div class="ach-top"><h1>${ACH_MEDAL(28)}<span>Achievements</span></h1><button class="ach-x b-no" id="achX" title="Close (Esc)">&times;</button></div>
     <div class="ach-sum"></div><div class="ach-tabs"></div><div class="ach-body"></div>
@@ -222,11 +267,37 @@ function achOpen(){
   w.addEventListener('pointerdown', e => e.stopPropagation());
   w.addEventListener('click', e => { if(e.target === w) achClose(); });
   w.querySelector('#achX').onclick = w.querySelector('#achClose').onclick = achClose;
+  w.querySelector('.ach-body').addEventListener('click', e => {
+    const t = e.target.closest && e.target.closest('.ach-tile'); if(t && t.dataset.id){ ACHW.detail = t.dataset.id; achRender(); return; }
+    if(e.target.closest && e.target.closest('.ach-back')){ ACHW.detail = null; achRender(); } });
   addEventListener('keydown', achKey, true);
   achRender();
 }
-function achClose(){ const w = document.getElementById('achWin'); if(w) w.remove(); document.body.classList.remove('ach-open'); removeEventListener('keydown', achKey, true); }
-function achKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); achClose(); } }
+function achClose(){ const w = document.getElementById('achWin'); if(w) w.remove(); document.body.classList.remove('ach-open'); removeEventListener('keydown', achKey, true); ACHW.detail = null; }
+function achKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(ACHW.detail){ ACHW.detail = null; achRender(); } else achClose(); } }
+const ACH_CHECK = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="7" fill="#3a8a4a" stroke="#0e2a14" stroke-width="1.2"/><path d="M4.4 8.4 L7 11 L11.8 5.4" fill="none" stroke="#f2ffe8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ACH_MISS = '<svg class="ach-chk" viewBox="0 0 16 16" width="16" height="16"><circle cx="8" cy="8" r="6.4" fill="none" stroke="#5a4e70" stroke-width="1.4"/></svg>';
+function achProgHtml(d, sm){ const got = achGot(d.id), g = achGoal(d), n = Math.min(g, got ? g : achCount(d));
+  return g > 1 ? `<div class="ach-pr"><div class="ach-bar sm"><i style="width:${Math.round(n / g * 100)}%"></i></div><em>${n}/${g}</em></div>` : ''; }
+function achRenderDetail(w){
+  const d = achDef(ACHW.detail), body = w.querySelector('.ach-body'); if(!d){ ACHW.detail = null; return achRender(); }
+  const got = achGot(d.id), sec = d.hidden && !got, g = achGoal(d), n = Math.min(g, got ? g : achCount(d));
+  const when = got ? new Date(achLoad().got[d.id]).toLocaleDateString() : '';
+  let list = '';
+  if(!sec && typeof d.list === 'function'){
+    let keys = []; try { keys = d.list(); } catch(e){}
+    const have = new Set(achLoad().sets[d.id] || []);
+    list = `<div class="ach-lh">${n} of ${keys.length} done</div><div class="ach-dl">` + keys.map(k => { const ok = got || have.has(String(k)); let nm = k, art = '';
+      try { if(d.label) nm = d.label(k); } catch(e){} try { if(d.art) art = d.art(k); } catch(e){}
+      return `<div class="ach-li ${ok ? 'done' : 'miss'}">${ok ? ACH_CHECK : ACH_MISS}${art ? `<span class="ach-art">${art}</span>` : ''}<b>${achEsc(nm)}</b></div>`; }).join('') + '</div>';
+  }
+  body.innerHTML = `<div class="ach-det${got ? ' got' : ''}${sec ? ' sec' : ''}"><button class="ach-back b-no">&lsaquo; All achievements</button>
+    <div class="ach-det-hd"><div class="ach-big">${sec ? achSecretIcon() : achIconOf(d)}</div><div class="ach-det-t"><h2>${sec ? '???' : achEsc(d.name)}</h2><div class="ach-cat">${achCatName(d.cat)}</div>
+      <p>${sec ? 'Secret achievement.' : achEsc(d.desc || '')}</p>
+      ${!sec && g > 1 ? `<div class="ach-pr big"><div class="ach-bar"><i style="width:${Math.round(n / g * 100)}%"></i></div><em>${n}/${g}</em></div>` : ''}
+      <div class="ach-state">${got ? 'Unlocked ' + when : (sec ? 'Not unlocked yet' : 'Not unlocked yet')}</div>
+      ${!sec && d.reward ? `<div class="ach-rw big">Reward: ${achEsc(d.reward)}</div>` : ''}</div></div>${list}</div>`;
+}
 function achRender(){
   const w = document.getElementById('achWin'); if(!w) return;
   const T = achTotals(), pct = T.all ? Math.round(T.got / T.all * 100) : 0;
@@ -234,18 +305,60 @@ function achRender(){
   const tabs = [{id:'all', name:'All'}].concat(ACH_CATS);
   w.querySelector('.ach-tabs').innerHTML = tabs.map(c => { const t = achTotals(c.id === 'all' ? null : c.id);
     return `<button class="ach-tab b-no${ACHW.cat === c.id ? ' on' : ''}" data-c="${c.id}"${c.tip ? ` title="${c.tip}"` : ''}>${c.name}${c.tag ? ` <em>${c.tag}</em>` : ''}<span>${t.got}/${t.all}</span></button>`; }).join('');
-  w.querySelectorAll('.ach-tab').forEach(b => b.onclick = () => { ACHW.cat = b.dataset.c; achRender(); });
+  w.querySelectorAll('.ach-tab').forEach(b => b.onclick = () => { ACHW.cat = b.dataset.c; ACHW.detail = null; achRender(); });
+  if(ACHW.detail) return achRenderDetail(w);
   const L = ACH_DEFS.filter(d => ACHW.cat === 'all' || d.cat === ACHW.cat), body = w.querySelector('.ach-body');
   if(!L.length){ body.innerHTML = `<div class="ach-empty">${ACH_MEDAL(56)}<b>No achievements yet.</b></div>`; return; }
   const ord = d => achGot(d.id) ? 0 : (d.hidden ? 2 : 1);
   body.innerHTML = '<div class="ach-grid">' + L.slice().sort((a, b) => ord(a) - ord(b)).map(d => {
-    const got = achGot(d.id), sec = d.hidden && !got, g = achGoal(d), n = Math.min(g, got ? g : achCount(d));
-    const ic = sec ? achIcon({e:'question', c:'#4a4460'}, 'secret') : achIcon(d.icon, d.cat);
+    const got = achGot(d.id), sec = d.hidden && !got, ic = sec ? achSecretIcon() : achIconOf(d);
     const when = got ? new Date(achLoad().got[d.id]).toLocaleDateString() : '';
-    return `<div class="ach-tile${got ? ' got' : ''}${sec ? ' sec' : ''}"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec ? '???' : d.name}</b><span>${sec ? 'Secret achievement.' : (d.desc || '')}</span>
-      ${!sec && g > 1 && !got ? `<div class="ach-pr"><div class="ach-bar sm"><i style="width:${Math.round(n / g * 100)}%"></i></div><em>${n}/${g}</em></div>` : ''}
-      ${got ? `<div class="ach-done">Unlocked ${when}</div>` : ''}${!sec && d.reward ? `<div class="ach-rw">Reward: ${d.reward}</div>` : ''}</div></div>`; }).join('') + '</div>';
+    return `<div class="ach-tile${got ? ' got' : ''}${sec ? ' sec' : ''}" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec ? '???' : achEsc(d.name)}</b><span>${sec ? 'Secret achievement.' : achEsc(d.desc || '')}</span>
+      ${!sec && !got ? achProgHtml(d) : ''}
+      ${got ? `<div class="ach-done">Unlocked ${when}</div>` : ''}${!sec && d.reward ? `<div class="ach-rw">Reward: ${achEsc(d.reward)}</div>` : ''}</div></div>`; }).join('') + '</div>';
 }
+
+/* ---------- Zugriff im Run: Medaillen-Symbol mit Zaehler neben "Stats" (nur auf der Karte) und Reiter "Achievements" im Stats-Fenster ---------- */
+function achHudBtn(){
+  try { const st = document.getElementById('statsBtn'); if(!st) return null; let b = document.getElementById('achHud');
+    if(!b){ b = document.createElement('button'); b.id = 'achHud'; b.className = 'hudBtn ach-hud'; b.title = 'Achievements'; b.style.display = 'none';
+      b.innerHTML = `${ACH_MEDAL(18)}<span id="achHudN"></span>`; b.addEventListener('click', ev => { ev.stopPropagation(); achOpen(); });
+      st.parentNode.insertBefore(b, st.nextSibling); }
+    return b; } catch(e){ return null; }
+}
+function achHudSync(){
+  try { const b = achHudBtn(); if(!b) return; const on = !!(ACH_DEFS.length && S.runActive && S.phase === 'map'); b.style.display = on ? '' : 'none';
+    if(on){ const T = achTotals(), n = document.getElementById('achHudN'); if(n) n.textContent = T.got + '/' + T.all; } } catch(e){}
+}
+{ const _ru = refreshUI; refreshUI = function(){ const r = _ru.apply(this, arguments); achHudSync(); return r; }; }
+function achNear(){
+  const L = [];
+  for(const d of ACH_DEFS){ if(achGot(d.id) || d.hidden) continue; const g = achGoal(d), n = achCount(d); if(g > 1 && n > 0) L.push({d, g, n, r:n / g}); }
+  return L.sort((a, b) => b.r - a.r).slice(0, 6);
+}
+function achStatsHtml(){
+  const s = achLoad(), t0 = s.runT0 || 0, run = ACH_DEFS.filter(d => s.got[d.id] && s.got[d.id] >= t0 && t0 > 0).sort((a, b) => s.got[a.id] - s.got[b.id]), near = achNear();
+  const row = (d, extra) => `<div class="ach-sr" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${achIconOf(d)}</div><div class="ach-tx"><b>${achEsc(d.name)}</b><span>${achEsc(d.desc || '')}</span>${extra || ''}</div></div>`;
+  return `<div class="ach-st"><div class="ach-sh">Unlocked this run <em>${run.length}</em></div>
+    ${run.length ? '<div class="ach-sg">' + run.map(d => row(d)).join('') + '</div>' : '<div class="ach-se">Nothing unlocked yet in this run.</div>'}
+    <div class="ach-sh">Close to unlocking</div>
+    ${near.length ? '<div class="ach-sg">' + near.map(o => row(o.d, `<div class="ach-pr"><div class="ach-bar sm"><i style="width:${Math.round(o.r * 100)}%"></i></div><em>${o.n}/${o.g}</em></div>`)).join('') + '</div>' : '<div class="ach-se">No achievement is close yet. Keep playing.</div>'}
+    <div class="ach-sf"><button class="ach-all b-no">${ACH_MEDAL(16)}All achievements</button></div></div>`;
+}
+function achStatsTab(){
+  try { const g = document.getElementById('vGrid'), n = document.getElementById('vNote'); if(!g || !n) return;
+    n.querySelectorAll('.gtab').forEach(b => b.classList.toggle('on', b.dataset.t === 'ach'));
+    g.innerHTML = achStatsHtml();
+    g.onclick = ev => { const r = ev.target.closest && ev.target.closest('.ach-sr'); if(r){ ev.stopPropagation(); achOpen(r.dataset.id); } else if(ev.target.closest && ev.target.closest('.ach-all')){ ev.stopPropagation(); achOpen(); } };
+    document.getElementById('viewer').classList.add('show'); } catch(e){}
+}
+{ const _ss = showStats; showStats = function(scope){
+    const ach = scope === 'ach'; const g = document.getElementById('vGrid'); if(g && !ach) g.onclick = null;
+    const r = _ss.apply(this, ach ? ['fight'] : arguments);
+    try { if(ACH_DEFS.length && S.heroes && heroList().length){ const n = document.getElementById('vNote');
+      if(n && !n.querySelector('[data-t="ach"]')){ const b = document.createElement('button'); b.className = 'gtab'; b.dataset.t = 'ach'; b.textContent = 'Achievements'; b.onclick = ev => { ev.stopPropagation(); showStats('ach'); }; n.appendChild(b); }
+      if(ach) achStatsTab(); } } catch(e){}
+    return r; }; }
 
 /* ---------- Hauptmenue-Knopf (Zeile mit "How to play") ---------- */
 function achMenuCount(){ const n = document.getElementById('tiAchN'); if(!n) return; const T = achTotals(); n.textContent = T.all ? `${T.got}/${T.all}` : ''; n.hidden = !T.all; }
