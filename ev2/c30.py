@@ -51,6 +51,7 @@ _files += ['escnomenu.js']   # 07.12.: Esc oeffnet im Hauptmenue kein Pausenmenu
 _files += ['resumehand.js']   # 07.12.: Resume Turn zeigt wieder die eigene Hand (zuletzt gewaehlter eigener Held)
 _files += ['gripinc.js']   # 08.12.: Gripped-Schaden in der Schadensvorschau des Helden
 _files += ['ventprev.js']   # 08.12.: Steam Vents (Citadel-Affix) in der Schadensvorschau: Incoming-Anzeige (ignoriert Block, Totenkopf) + HP-Leiste Held/Gegner
+_files += ['rockprev.js']   # 08.12.: Rockslide (Peaks-Affix) in der Schadensvorschau wie Steam Vents
 _files += ['gemgrove.js']   # 08.12.: Grove-Gem +25 %
 _files += ['guardtip.js']   # 08.12.: Guard max 50 % in Tooltip/Keyword
 _files += ['blinkstrike.js']   # 08.12.: Blink Strike Assassinate + Kopie bei Kill
