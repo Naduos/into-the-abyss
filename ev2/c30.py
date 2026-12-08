@@ -38,6 +38,7 @@ _files += ['sf_gold_art.js', 'sf_gold.js']   # 07.12.: Street Fighter at Night, 
 _files += ['noscroll.js']   # 06.12.: keine Scrollbalken, kein horizontales Scrollen
 _files += ['aimfx.js']   # 06.12.: Ziel-Hervorhebung beim Zielen (alle Gegner/Helden, lokal); Grimhorn-Sonderlogik ersetzt
 _files += ['popidol_sup_art.js', 'popidol_sup.js']   # 07.12.: Pop Idol Support-Karten + Timed Spotlight (sgSpotT)
+_files += ['hitcounter.js']   # 08.12.: Team-Trefferzaehler (Pille unter dem Gegner: Great Clock, Storm Rune-Shaman, Cactus Warlord)
 _files += ['wolfcards.js']   # 07.12.: Druid Wolf-Angriffe (Snapping Jaws, Wild Leap, Howling Rush, Bloodmoon Fangs)
 _files += ['spiritcards.js']   # 07.12.: Druid Spirit-Karten (Bear/Deer/Raven/Spider, 15 Karten) + Crippling Bite (Thorn Whip), Front-Hero-Ziel, White Hart
 _files += ['primal_art.js', 'primal.js']   # 06.12.: Primal Calling + 5 Primal Cards (Druid), Auswahl-Dialog, Fading

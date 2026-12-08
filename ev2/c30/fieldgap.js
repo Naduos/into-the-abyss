@@ -2,7 +2,7 @@
    skaliert, gilt also für jede Fenstergröße). Die Gegner schrumpfen dafür (wie bei vielen Gegnern) statt auf die Heldenseite zu rutschen;
    die Heldenseite wird nur bei absurder Breite gestaucht. Gemessen werden Sprite, Balken, Block-Schild, Statusreihe, Intent und Name –
    ohne die Sprite-Verschiebung von Angriffs-Ausfallschritten (sonst würden die Gegner mitten im Angriff zucken). Rein optisch. */
-const FG_GAP = 60, FG_HERO_MAX = 610, FG_MIN_Z = 0.3, FG_PREF_Z = 0.9, FG_E_LEFT = 500, FG_E_RIGHT = 24, FG_MARGIN = 8, FG_PARTS = '.sprite, .sprite > svg, .bars, .bars .blockb, .bars .hp, .statuses, .intent, .uname, .servants, .energy, .shiftctr';
+const FG_GAP = 60, FG_HERO_MAX = 610, FG_MIN_Z = 0.3, FG_PREF_Z = 0.9, FG_E_LEFT = 500, FG_E_RIGHT = 24, FG_MARGIN = 8, FG_PARTS = '.sprite, .sprite > svg, .bars, .bars .blockb, .bars .hp, .statuses, .intent, .uname, .servants, .energy, .shiftctr, .hcchip';
 function fgExtent(side){                                              // [links, rechts] in Bühnenpixeln, null wenn leer
   const st = document.getElementById('stage'); if(!st || !side) return null;
   const sc = st.getBoundingClientRect().width / 1280 || 1, x0 = st.getBoundingClientRect().left;
@@ -26,7 +26,7 @@ function fgExtent(side){                                              // [links,
   return L > R ? null : [(L - x0) / sc, (R - x0) / sc];
 }
 
-const FG_NB = '.bars, .bars .blockb, .bars .hp, .statuses, .intent, .servants, .uname, .shiftctr', FG_NB_GAP = 3;
+const FG_NB = '.bars, .bars .blockb, .bars .hp, .statuses, .intent, .servants, .uname, .shiftctr, .hcchip', FG_NB_GAP = 3;
 function fgUnitBoxes(u, sc, x0){                                      // Kästen der Anzeigeteile einer Einheit (Bühnenpixel, ohne Gleit-Verschiebung)
   const ur = u.getBoundingClientRect(); const k = ur.width / (u.offsetWidth || ur.width), cs = getComputedStyle(u);
   let du = 0; if(cs.transform && cs.transform !== 'none'){ try { du += new DOMMatrix(cs.transform).m41; } catch(e){} } if(cs.translate && cs.translate !== 'none'){ const n = parseFloat(cs.translate); if(!isNaN(n)) du += n; }

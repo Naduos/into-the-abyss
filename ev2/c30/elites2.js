@@ -57,7 +57,7 @@ ST('shieldWall', `<path d="M8 4 H32 V26 Q32 38 20 43 Q8 38 8 26Z" fill="#8a7a58"
 ST('lastStand', `<path d="M20 4 L26 16 L38 18 L29 27 L32 40 L20 33 L8 40 L11 27 L2 18 L14 16Z" fill="#d84a2a" stroke="#3a0a04" stroke-width="3"/>`,
   () => `Last Stand: his tank has fallen, the Dwarf Thane fights on with +2 Strength. Unremovable.`, {flag:true});
 ST('stormRunes', `<path d="M8 38 L12 8 H28 L32 38Z" fill="#5a7aa8" stroke="#1a2a4a" stroke-width="3"/><path d="M22 10 L14 24 H21 L17 36 L28 20 H21Z" fill="#fff06a" stroke="#6a5a0a" stroke-width="1.5"/>`,
-  (n, u) => `Storm Runes ${n}: Lightning Storm hits all heroes ${(+n || 0) + 1} time${(+n || 0) ? 's' : ''}. Every ${3 + NH()} hits the Storm Rune-Shaman takes in a round ground one rune. Unremovable.`);
+  (n, u) => `Storm Runes ${n}: Lightning Storm hits all heroes ${(+n || 0) + 1} time${(+n || 0) ? 's' : ''}. Every ${2 + 2 * NH()} hits the team lands on the Storm Rune-Shaman in a round ground one rune (counter under his name). Unremovable.`);
 ST('tremor', `<ellipse cx="20" cy="34" rx="16" ry="6" fill="none" stroke="#d8b060" stroke-width="3.5"/><ellipse cx="20" cy="34" rx="8" ry="3" fill="none" stroke="#d8b060" stroke-width="3"/><path d="M20 4 L14 16 L22 20 L16 30" stroke="#8a5a20" stroke-width="3" fill="none"/>`,
   () => `Tremor: the Colossal Sandworm bursts out under the hero next turn. Block the whole bite to make it choke.${hardOn() ? ' The marked hero is Vulnerable.' : ''} Unremovable.`, {flag:true});
 ST('choking', `<circle cx="20" cy="22" r="16" fill="#c8a050" stroke="#4a3010" stroke-width="3"/><path d="M12 18 L18 22 L12 26 M28 18 L22 22 L28 26" stroke="#4a3010" stroke-width="3" fill="none"/><path d="M12 32 Q20 28 28 32" stroke="#4a3010" stroke-width="3" fill="none"/>`,
