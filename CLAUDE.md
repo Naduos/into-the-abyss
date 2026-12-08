@@ -75,4 +75,4 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 20. Projekt-Sync (claude.ai-Projekt) macht Claude selbst: erst `project_read`, dann `project_write`.
 
 ## Werkzeuge
-Auf `dev`: `tools/fn.py` (Code nachschlagen, sucht in der gebauten HTML), `tools/build.sh`, `tools/sim.js` + `sim_bot.js` (Balance-Sim), `tools/gegnerliste.py`, Tests in `tests/`. Release: `source/godot/tools/release.sh` auf `main`.
+Build verdichtet die HTML (SVG, Kommentare, Einrückung; `tools/shrink_svg.js`, Gegnerbilder lazy über `ev2/lazyart.py`) – zum Debuggen `SHRINK=0 LAZY=0`. Neuer Code darf SVG-Strings nicht per Regex auf `"` durchsuchen (außer `id`/`href`). Auf `dev`: `tools/fn.py` (Code nachschlagen, sucht in der gebauten HTML), `tools/build.sh`, `tools/sim.js` + `sim_bot.js` (Balance-Sim), `tools/gegnerliste.py`, Tests in `tests/`. Release: `source/godot/tools/release.sh` auf `main`.
