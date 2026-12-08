@@ -369,8 +369,7 @@ function achStatsHtml(){
   return `<div class="ach-st"><div class="ach-sh">Unlocked this run <em>${run.length}</em></div>
     ${run.length ? '<div class="ach-sg">' + run.map(d => row(d)).join('') + '</div>' : '<div class="ach-se">Nothing unlocked yet in this run.</div>'}
     <div class="ach-sh">Close to unlocking</div>
-    ${near.length ? '<div class="ach-sg">' + near.map(o => row(o.d, `<div class="ach-pr"><div class="ach-bar sm"><i style="width:${Math.round(o.r * 100)}%"></i></div><em>${o.n}/${o.g}</em></div>`)).join('') + '</div>' : '<div class="ach-se">No achievement is close yet. Keep playing.</div>'}
-    <div class="ach-sf"><button class="ach-all b-no">${ACH_MEDAL(16)}All achievements</button></div></div>`;
+    ${near.length ? '<div class="ach-sg">' + near.map(o => row(o.d, `<div class="ach-pr"><div class="ach-bar sm"><i style="width:${Math.round(o.r * 100)}%"></i></div><em>${o.n}/${o.g}</em></div>`)).join('') + '</div>' : '<div class="ach-se">No achievement is close yet. Keep playing.</div>'}</div>`;   // 08.12. Nutzer: Knopf 'All achievements' im Stats-Reiter entfernt (Zugang ueber die Medaille)
 }
 function achStatsTab(){
   try { const g = document.getElementById('vGrid'), n = document.getElementById('vNote'); if(!g || !n) return;
