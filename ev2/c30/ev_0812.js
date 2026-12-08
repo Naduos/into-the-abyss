@@ -351,7 +351,7 @@ Object.assign(EV2, {
 EV2_VOTES.sleeplessbell = ev => ev.resolved ? [] : [
   {id:'silence', icon:'bellSilence', name:'Silence the Bell', lines:['Fight the Bell Warden.', `Every hero gains ${evL([60, 75, 90, 105])} gold and chooses 1 of 3 Rare cards.`]},
   {id:'ring', icon:'bellRing', name:'Ring it Louder', lines:['Every hero takes damage equal to 10% of max HP and chooses 1 of 3 Epic cards.', 'The next fight has 1 extra enemy.']},
-  {id:'pray', icon:'bellPray', name:'Pray for the Dead', lines:['All heroes heal 20% of max HP.', 'Every hero gets 1 Hex in the deck.']},
+  {id:'pray', icon:'bellPray', name:'Pray for the Dead', lines:['All heroes heal 40% of max HP.', 'Every hero gets 1 Hex in the deck.']},
   {id:'leave', name:'Slip past', btn:true}];
 EV3_DONE.sleeplessbell = ev => ev2Finish();
 EV3_RESOLVE.sleeplessbell = async (ev, v) => {
@@ -362,7 +362,8 @@ EV3_RESOLVE.sleeplessbell = async (ev, v) => {
   }
   const sn = GXS();
   if(v === 'pray'){
-    alive_().forEach(h => { evHeal(h, .2); h.deck.push(newCard('hex')); floatText(h, '+1 Hex', 'status-f'); updateUnit(h); });
+    await bellPrayFx();   // 08.12. (Nutzer): kurze Gebets-Animation, Heilung 40 %
+    alive_().forEach(h => { evHeal(h, .4); h.deck.push(newCard('hex')); floatText(h, '+1 Hex', 'status-f'); updateUnit(h); });
     GXE(sn, {title:'A prayer for the dead', theme:'curse', col:'#ffd86a', notes:['The dead rest easier. A Hex lingers.']});
     return ev2Finish();
   }
@@ -407,3 +408,26 @@ EV3_PICK.glassstorm = (ev, h, o) => {
 { const st = document.createElement('style'); st.id = 'ev0812Css'; st.textContent = '.evx-fairyring,.evx-sleeplessbell,.evx-glassstorm{--evx-dummy:0}'; document.head.appendChild(st); }
 window.EV0812 = {tollN, doToll, swapOk, foilOk};
 })();
+
+/* 08.12.: Gebets-Animation fuer "Pray for the Dead" (ca. 1,6 s, nur Optik): warmes Kerzenlicht, ein Lichtschein faellt herab,
+   goldene Seelenlichter steigen von den Graebern auf und verblassen. */
+async function bellPrayFx(){
+  if(typeof PREVIEW !== 'undefined' && PREVIEW) return;
+  try {
+    if(!document.getElementById('bellPrayCss')){ const st = document.createElement('style'); st.id = 'bellPrayCss'; st.textContent = `
+#bellPray{position:fixed;inset:0;z-index:9000;pointer-events:none;overflow:hidden;animation:bpFade 1.7s ease-in-out forwards}
+#bellPray .bp-glow{position:absolute;left:50%;top:58%;width:70vmin;height:70vmin;margin:-35vmin 0 0 -35vmin;border-radius:50%;background:radial-gradient(circle,rgba(255,220,140,.55),rgba(255,190,90,.18) 40%,transparent 70%);animation:bpGlow 1.7s ease-in-out forwards}
+#bellPray .bp-ray{position:absolute;left:50%;top:-10%;width:26vmin;height:80%;margin-left:-13vmin;background:linear-gradient(180deg,rgba(255,236,180,.0),rgba(255,230,160,.35) 45%,rgba(255,220,140,0));filter:blur(6px);transform-origin:top center;animation:bpRay 1.7s ease-out forwards}
+#bellPray .bp-mote{position:absolute;bottom:18%;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,#fff6d6,#ffd86a 55%,rgba(255,200,90,0) 72%);box-shadow:0 0 10px 3px rgba(255,214,110,.6);opacity:0;animation:bpRise 1.5s ease-out forwards}
+@keyframes bpFade{0%{background:rgba(10,8,20,0)}25%{background:rgba(10,8,20,.35)}75%{background:rgba(10,8,20,.35)}100%{background:rgba(10,8,20,0)}}
+@keyframes bpGlow{0%{opacity:0;transform:scale(.6)}35%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.15)}}
+@keyframes bpRay{0%{opacity:0;transform:scaleY(.2)}40%{opacity:1;transform:scaleY(1)}100%{opacity:0;transform:scaleY(1)}}
+@keyframes bpRise{0%{opacity:0;transform:translateY(0) scale(.6)}20%{opacity:1}100%{opacity:0;transform:translateY(-42vh) scale(1.1)}}`; document.head.appendChild(st); }
+    const o = document.createElement('div'); o.id = 'bellPray';
+    let h = '<div class="bp-glow"></div><div class="bp-ray"></div>';
+    for(let i = 0; i < 14; i++){ const x = 18 + (i * 61 % 64), d = (i % 7) * 0.08; h += `<div class="bp-mote" style="left:${x}%;animation-delay:${d}s"></div>`; }
+    o.innerHTML = h; document.body.appendChild(o);
+    try { AUDIO.sfx('chime'); } catch(e){}
+    await new Promise(r => setTimeout(r, 1700)); o.remove();
+  } catch(e){}
+}
