@@ -24,3 +24,16 @@ function c3HurtSync(){ try { document.querySelectorAll('.dmgprev.selfhurt[data-b
   const by = JSON.parse(el.dataset.by || '{}'), o = DRAG.over, v = o && !o.hero ? (by[o.id] || 0) : 0;
   el.style.display = v > 0 ? '' : 'none'; if(v > 0){ el.innerHTML = `<b>−${v}</b>`; el.dataset.tip = `You take ${v} damage (Thorns)`; } }); } catch(x){} }
 { const _dh = dragHighlight; dragHighlight = function(){ const r = _dh.apply(this, arguments); c3HurtSync(); return r; }; }
+/* Nutzer 08.12.: Biom-Affix-Symbol oben sitzt mit festem Abstand (20 px) rechts neben Fortschrittsleiste/Medaille statt mittig (die Medaille steht jetzt den ganzen Run neben Stats).
+   Lage wird aus der Leiste gelesen (Layout-Pixel, unabhaengig von Skalierung); alle Animationen lesen das Symbol per getBoundingClientRect und folgen automatisch. */
+(() => {
+const GAP = 20;
+const place = () => { try { const hud = document.getElementById('hud'), lbl = document.getElementById('biomeLbl'), L = hud && hud.firstElementChild, R = hud && hud.querySelector('.hudR');
+  if(!hud || !lbl || !L) return; const w = lbl.offsetWidth || 30; let x = L.offsetLeft + L.offsetWidth + GAP;
+  if(R && R.offsetWidth) x = Math.min(x, R.offsetLeft - GAP - w);
+  lbl.style.left = (x + w / 2) + 'px'; } catch(x){} };
+{ const _u = updateBiomeLabel; updateBiomeLabel = function(){ const r = _u.apply(this, arguments); place(); return r; }; }
+const hook = () => { const hud = document.getElementById('hud'); if(!hud) return setTimeout(hook, 300); place();
+  if(window.ResizeObserver){ const ro = new ResizeObserver(place); ro.observe(hud); if(hud.firstElementChild) ro.observe(hud.firstElementChild); const R = hud.querySelector('.hudR'); if(R) ro.observe(R); const lb = document.getElementById('biomeLbl'); if(lb) ro.observe(lb); } };
+hook(); window.addEventListener('resize', place);
+})();
