@@ -48,7 +48,7 @@ const D = {
   ra_glintarrow:{name:'Glint Arrow', rarity:'common', cost:1, type:'attack', dmg:5, mark:10, ...RF({rfDraw:1}), up:{dmg:2}, upText:'7 damage', c3txt:T},
   ra_shardfall:{name:'Shardfall', rarity:'common', cost:1, type:'attack', dmg:5, ...RF({rfShard:4}), up:{dmg:2, ax:{rfShard:1}}, upText:'7 damage, 5 Block', c3kw:[kwM], c3txt:T},
   ra_crystalward:{name:'Crystal Ward', rarity:'common', cost:1, type:'block', selfOnly:true, block:6, ...RF({rfRelay:1}), up:{block:2}, upText:'8 Block', c3kw:[kwR], c3txt:T},
-  ra_waystone:{name:'Waystone', rarity:'common', cost:1, type:'block', block:6, ...RF({rfPortal:1}), up:{block:2}, upText:'8 Block', c3kw:[kwP], c3txt:T},
+  ra_waystone:{name:'Waystone', rarity:'common', cost:1, type:'block', block:6, ...RF({rfPortal:2}), up:{block:2}, upText:'8 Block', c3kw:[kwP], c3txt:T},
   ra_scaffold:{name:'Scaffold', rarity:'common', cost:2, type:'block', block:11, ...RF({}), up:{block:3}, upText:'14 Block'},
   ra_prismscreen:{name:'Prism Screen', rarity:'common', cost:1, type:'block', selfOnly:true, block:5, ...RF({rfPSdraw:1}), up:{block:2}, upText:'7 Block', c3kw:[kwM], c3txt:T},
   ra_openportal:{name:'Open Portal', rarity:'common', cost:1, type:'skill', allyTarget:true, draw:1, ...RF({rfPortal:2}), up:{ax:{rfPortal:1}}, upText:'3 Portal', c3kw:[kwP], c3txt:T},
@@ -108,8 +108,8 @@ const D = {
   ra_keystone:{name:'Keystone', rarity:'legendary', cost:3, type:'buff', buff:{key:'raKeystone', n:1}, buffText:'Your cards with a Rune have Relay.', up:{cost:-1}, upText:'Costs 2', c3kw:[kwR, 'Runes (Rift Architect)']},
   ra_kineticbulwark:{name:'Kinetic Bulwark', rarity:'legendary', cost:3, type:'buff', buff:{key:'raBulwark', n:1}, buffText:'At the end of your turn, ALL heroes gain Block equal to your Momentum.', up:{cost:-1}, upText:'Costs 2', c3kw:[kwM]},
   /* Startdeck: Rune Forge */
-  ra_runeforge:{name:'Rune Forge', rarity:'common', basic:true, initiate:true, noRemove:true, noRuneSlot:true, cost:1, type:'skill', selfOnly:true, exhaust:true, ...RF({rfForge:3, rfForgeN:1}), up:{cost:-1}, upText:'Costs 0', c3kw:['Runes (Rift Architect)', 'Initiate'], c3txt:T,
-    rfKeep:['cost'], rfFoil:s => { s.ax = {...s.ax, rfForge:4}; }},
+  ra_runeforge:{name:'Rune Forge', rarity:'common', basic:true, initiate:true, noRemove:true, noRuneSlot:true, cost:0, type:'skill', selfOnly:true, exhaust:true, ...RF({rfForge:3, rfForgeN:1}), up:{draw:1}, upText:'Also: draw 1 card', c3kw:['Runes (Rift Architect)', 'Initiate'], c3txt:T,
+    rfKeep:['cost', 'draw'], rfFoil:s => { s.ax = {...s.ax, rfForge:4}; }},
 };
 /* Balance 06.12.: alle Schadenswerte der Rift-Karten +25 % (aufgerundet, mind. +1). Block/Heilung unveraendert. Upgrade-Zuwachs = neuer Upgrade-Wert minus neuer Basiswert. */
 { const f = v => Math.ceil(v * 5 / 4), DK = ['rfInscribed', 'rfHeart', 'rfSing', 'rfBreach'];
@@ -118,6 +118,8 @@ const D = {
   const bump = (o, u, k) => { if(o[k] == null) return; const b = o[k], i = u && u[k] || 0; o[k] = f(b); if(u && u[k] != null) u[k] = f(b + i) - f(b); };
   for(const k in D){ const d = D[k]; bump(d, d.up, 'dmg'); if(d.ax) for(const a of DK) bump(d.ax, d.up && d.up.ax, a); if(UP[k]) d.upText = UP[k]; }
   const lost = Object.keys(UP).filter(k => !D[k]); if(lost.length) console.warn('rift +25%: Karte fehlt', lost.join(',')); }
+/* Rune Forge: Zielzeile "Self only" entfaellt (kein Ziel; mit Draw-Zeile sonst abgeschnitten) */
+{ const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments); try { if(c && c.key === 'ra_runeforge') out = out.replace('<span class="tgt">Self only</span>', ''); } catch(e){} return out; }; }
 /* Kartenzeilen Prism Citadel: stock-Zeile "ALL heroes gain X Block." um Portal ergaenzen */
 D.ra_prismcitadel.c3fix = (s, x, L) => { const i = L.findIndex(l => /^ALL heroes gain <b[^>]*>\d+<\/b> Portal/.test(l)); const j = L.findIndex(l => /Block\.?$/.test(l) && /^ALL heroes/.test(l)); if(i >= 0 && j >= 0){ L[j] = L[j].replace(/\.$/, '') + ' and ' + L[i].replace(/^ALL heroes gain /, '').replace(/\.$/, '') + '.'; L.splice(i, 1); } };
 D.ra_openportal.c3fix = (s, x, L) => { const i = L.findIndex(l => /Portal\.$/.test(l)); if(i > 0) L.unshift(L.splice(i, 1)[0]); };
