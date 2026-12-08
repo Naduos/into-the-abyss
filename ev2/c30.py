@@ -54,6 +54,7 @@ _files += ['hardart.js']   # 07.12.: Hart-Modus Grafik: HARD_ICON (16 Passiv-Sym
 _files += ['dbfaudit.js']   # 08.12.: Debuff-Audit Regel 12: fehlende DBF_FX/Klaenge (Shaken, Fearful, Taunted, Shutdown, c3-Debuffs), Gegner-Debuffs auf Helden mit Animation + Klang
 _files += ['floatfx2.js']   # 06.12.: Schwebetexte Teil 2: 139 Muster -> Animation statt Text (Mapping FX2_MAP), muss die aeusserste floatText-Huelle bleiben
 _js = '\n'.join(open(_D + f).read() for f in _files)
+_files += ['evlinecolor.js']   # 08.12.: Event-Optionskarten Zeilenfarben (gut/schlecht/Belohnung/neutral), Schalter AUS (EV_LINE_COLORS / localStorage abyssEvColors)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
 _js += '\n' + open(_D + 'easystart.js').read()   # Leichterer Einstieg: Kampf 1 -30 %, Kampf 2 -15 % (03.12.)
