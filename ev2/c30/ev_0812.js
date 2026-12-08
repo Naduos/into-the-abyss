@@ -176,7 +176,7 @@ async function doToll(b){
       if(e && !was && e.dead && !PREVIEW){
         if(e.elk === 'thebell'){
           const w = wardenOf();
-          if(w){ w.status.bwSilenced = 2; updateUnit(w); if(fx()){ try { AX.sparks(w, ['#8a8a98', '#d8d8e8'], 10, {dist:44, sz:5, shape:'puff', dur:600}); AX.ring(w, '#d8d8e8', 90, {dur:500}); } catch(x){} } }
+          if(w){ w.status.bwSilenced = 2; updateUnit(w); if(fx()){ try { if(DBF_FX.bwSilenced) DBF_FX.bwSilenced(w, DBF_COL.bwSilenced || '#aeb0c0', 260); setTimeout(() => { try { AUDIO.sfx('dbf', {k:'bwSilenced'}); } catch(x){} }, 280); } catch(x){} } }
           if(fx()){ try { AUDIO.sfx('chime'); const bx = boxOf(e); if(bx && ART.fx && ART.fx.bellBreak) EATK_LIB.fx(1100, p => ART.fx.bellBreak(p, bx.cx, bx.cy)); else AX.sparks(e, ['#e8b840', '#fff0a0', '#caa040'], 16, {dist:70, sz:6, shape:'shard', spin:5, dur:700}); } catch(x){} }
         }
         if(e.elk === 'bellwarden'){ const b = bellOf(); if(b){ b.hp = 0; killEnemy(b); } }

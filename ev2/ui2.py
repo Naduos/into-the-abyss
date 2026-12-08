@@ -49,7 +49,7 @@ rep("""  return Object.keys(STATUS).filter(k => all[k]).map(k => {
     return `<div class="status s-${k}" data-tip="${d.tip(n, u)}">${SVG[d.icon]}${d.flag ? '' : `<span>${d.show ? d.show(n, u) : n}</span>`}</div>`; };
   const ks = Object.keys(STATUS).filter(k => all[k]), deb = ks.filter(k => DEBUFF_SET.has(k)), buf = ks.filter(k => !DEBUFF_SET.has(k));
   return buf.map(one).join('') + (deb.length ? `<div class="st-deb">${deb.map(one).join('')}</div>` : '');""")
-rep("function statusHTML(u){", "const DEBUFF_SET = new Set(['poison','burn','weak','vulnerable','ice','mark','dream','owed','brittle','drained','frozen','corruptedMind','hunted','sentence','deepmark','binding']);   // Anzeige: rechts in roter Kapsel\nfunction statusHTML(u){")
+rep("function statusHTML(u){", "const DEBUFF_SET = new Set(['poison','burn','weak','vulnerable','ice','mark','dream','owed','brittle','drained','frozen','corruptedMind','hunted','sentence']);   // Anzeige: rechts in roter Kapsel\nfunction statusHTML(u){")
 rep(".statuses{display:flex;gap:4px;height:22px;margin:-2px 0 4px}", ".statuses{display:flex;gap:4px;height:22px;margin:-2px 0 4px}\n.st-deb{display:flex;gap:3px;align-items:center;padding:0 3px;margin-left:2px;border-radius:7px;background:rgba(150,24,36,.32);box-shadow:inset 0 0 0 1px rgba(255,96,96,.38)}")
 # 6) Karte entfernen: verpufft in Rauch
 rep("() => { gsMode = 'socket'; dispatch({t:'remove', h:h.id, card:c.id}); gxAfter(); });",

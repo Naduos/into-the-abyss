@@ -14,7 +14,7 @@ const daIcon = (u, body, d, kf, dur, o = {}) => { try { AX.icon(u, DA_SVG(body, 
 const daSp = (u, kf, dur, d) => { try { const sp = AX.sp(u); if(sp) sp.animate(kf, {duration:dur, delay:d, composite:'add'}); } catch(x){} };
 
 Object.assign(DBF_COL, {shaken:DBF_COL.shaken || '#ff8a6a', fear:DBF_COL.fear || '#b89adf', taunted:'#ff4a3a', sgShut:'#ff5aa8', c3sigil:'#5ac8ff', c3sealed:'#7cd42a',
-  c3chain:'#c8303a', c3trapped:'#c8a050', c3portal:'#a46aff', c3decoy:'#ffd040', c3duel:'#ffb03a', corruptedMind:DBF_COL.paralyze || '#c05ad8'});
+  c3chain:'#c8303a', c3trapped:'#c8a050', c3portal:'#a46aff', c3decoy:'#ffd040', c3duel:'#ffb03a', bwSilenced:'#aeb0c0', corruptedMind:DBF_COL.paralyze || '#c05ad8'});
 
 /* Shaken: drei Erschuetterungslinien links/rechts, Figur zittert kurz, Schweisstropfen */
 DBF_FX.shaken = (u, c, d) => {
@@ -104,6 +104,15 @@ DBF_FX.c3duel = (u, c, d) => {
   AX.burst(u, c, 40, {dy:-30, delay:d + 180, dur:260, n:6});
   AX.sparks(u, ['#fff3c0', c], 5, {dy:-30, dist:30, sz:4, shape:'glint', delay:d + 190, dur:360}); };
 
+/* Silenced (Bell Warden): graue Glocke schwingt, verstummt (Schwingung erlischt) und eine daempfende graue Welle zieht ueber die Figur */
+DBF_FX.bwSilenced = (u, c, d) => {
+  const bell = `<path d="M0 -15 Q11 -13 12 2 L16 11 H-16 L-12 2 Q-11 -13 0 -15Z" fill="#8a8a98" stroke="#1a1a24" stroke-width="2.4" stroke-linejoin="round"/><circle cy="14" r="3.2" fill="#6a6a78" stroke="#1a1a24" stroke-width="1.6"/>${DA_GL('M-8 -8 Q-4 -12 1 -12')}`
+    + `<path d="M-15 -14 L15 16" stroke="#1a0606" stroke-width="6" stroke-linecap="round"/><path d="M-15 -14 L15 16" stroke="#d83a3a" stroke-width="3.2" stroke-linecap="round"/>`;
+  daIcon(u, bell, d, [{transform:'scale(.5) rotate(-18deg)', opacity:0}, {transform:'scale(1.1) rotate(14deg)', opacity:1, offset:.2}, {transform:'scale(1) rotate(-9deg)', opacity:1, offset:.38}, {transform:'scale(1) rotate(4deg)', opacity:1, offset:.55}, {transform:'scale(1) rotate(0)', opacity:1, offset:.75}, {transform:'scale(.9)', opacity:0}], 820);
+  AX.ring(u, c, 84, {delay:d + 60, dur:560}); AX.ring(u, '#6a6a78', 54, {delay:d + 220, dur:520});
+  AX.sparks(u, [c, '#d8d8e8'], 8, {dist:40, sz:9, shape:'dust', grav:-20, delay:d + 160, dur:600});
+  daSp(u, [{filter:'brightness(1)'}, {filter:'brightness(.7)', offset:.4}, {filter:'brightness(1)'}], 520, d + 120); };
+
 /* Corrupted Mind = dieselbe Szene wie Paralyze (dbfIcon zeigt dafuer schon das Mind-Symbol) */
 if(DBF_FX.paralyze && !DBF_FX.corruptedMind) DBF_FX.corruptedMind = DBF_FX.paralyze;
 
@@ -129,10 +138,11 @@ function daSfx(k){
     case 'c3trapped': noise(.05, 'bandpass', 1200, 2, .16); tone(200, .14, 'sine', .14, 0, 90); tone(740, .18, 'triangle', .03, .01); break;                 // Zuschnappen
     case 'c3portal': noise(.5, 'bandpass', 400, 2.2, .1, 0, 1300); tone(220, .45, 'triangle', .04, .05, 440); break;                                          // Sog
     case 'c3decoy': tone(300, .1, 'sine', .12, 0, 180); [880, 784, 988].forEach((f, i) => tone(f, .1, 'triangle', .025, .1 + i * .08)); break;              // Plumps + kleine Sterne
+    case 'bwSilenced': tone(523, .5, 'triangle', .07, 0, 330); tone(1046, .3, 'sine', .03, 0, 700); noise(.5, 'lowpass', 600, .8, .08, .05, 180); tone(110, .2, 'sine', .08, .3, 70); break;   // Glockenton verstummt (faellt, gedaempft) + dumpfer Schlag
     case 'c3duel': noise(.12, 'bandpass', 1800, 3, .1); tone(1046, .35, 'triangle', .03, 0, 1000, 1600); tone(784, .4, 'triangle', .03, .01, 770); break;    // Klingen kreuzen
   }
 }
-const DA_SND = new Set(['shaken', 'fear', 'taunted', 'sgShut', 'c3sigil', 'c3sealed', 'c3chain', 'c3trapped', 'c3portal', 'c3decoy', 'c3duel']);
+const DA_SND = new Set(['shaken', 'fear', 'taunted', 'sgShut', 'c3sigil', 'c3sealed', 'c3chain', 'c3trapped', 'c3portal', 'c3decoy', 'c3duel', 'bwSilenced']);
 { const _sfx = AUDIO.sfx; AUDIO.sfx = function(n, o){
     try { if(n === 'dbf' && o && o.k === 'corruptedMind') o = {...o, k:'paralyze'};
       if(n === 'dbf' && o && DA_SND.has(o.k)){ daSfx(o.k); return; } } catch(x){}

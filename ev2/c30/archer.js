@@ -220,6 +220,7 @@ const deCoverNote = o => `Cover shot${o.K > 1 ? 's' : ''}: −${o.shot}${cvBlk(o
         args = [e, Math.max(1, a)]; } } catch(x){ console.error(x); }
     try { const h = e && !e.dead && c3TauntTgt(e);
       if(h && !h.dead && h.hero && h.status.deCover > 0){ for(let i = 0, K = deShotsOf(deShooter(h)); i < K && !e.dead && h.status.deCover > 0; i++) await deCoverShot(h, e, i === 0); if(e.dead){ checkHeroDeaths(); return; } } } catch(x){ console.error(x); }
+    try { if(e && !e.dead && args[1] > 0) args = [e, Math.max(1, c3TauntPrev(e, args[1]))]; } catch(x){ console.error(x); }   // Enrage/Bribe/Silenced usw. (c3AtkMod) wirken auch auf den Zusatzschlag, wie in der Vorschau
     return _ts.apply(this, args); }; }
 /* Cover: nach der Falle, vor dem eigentlichen Angriff (Einhaengen in enemyAct: archer.py) */
 /* ---------- Rundenablauf: Mark-Abbau, Cover-Verfall, Machtkarten zu Zugbeginn ---------- */

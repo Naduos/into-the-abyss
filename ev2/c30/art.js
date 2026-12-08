@@ -231,7 +231,7 @@ Object.assign(SVG, {
 });
 const c3Nm = u => u ? (u.hero ? heroLabel(u.id) : u.name) : '?';
 Object.assign(STATUS, {
-  c3chain:{icon:'c3chainIcon', tip:(n, u) => { const g = c3ChainOf(u); if(!g) return 'Pain Chain'; const o = g.ids.filter(id => id !== u.id).map(id => S.enemies.find(x => x.id === id)).filter(x => x && !x.dead).map(c3Nm);
+  c3chain:{icon:'c3chainIcon', tip:(n, u) => { const g = c3ChainOf(u); if(!g) return `Pain Chain ${n}%: whenever a chained enemy takes Attack damage, the others lose ${n}% of it as HP (ignores Block). Ends when a chained enemy dies.`; const o = g.ids.filter(id => id !== u.id).map(id => S.enemies.find(x => x.id === id)).filter(x => x && !x.dead).map(c3Nm);
     return `Pain Chain: chained to ${o.join(', ')}. Whenever this enemy takes Attack damage, ${o.length > 1 ? 'each of the others loses' : 'its partner loses'} ${n}% of it as HP (ignores Block). Ends when a chained enemy dies.`; }},
   c3trapped:{icon:'c3trapKwIcon', tip:(n, u) => `Trapped: ${(u.c3traps || []).map(t => `${C3_TRAPS[t.k].name} – ${C3_TRAPS[t.k].tip(t).replace(/^When this enemy attacks: /, '')}`).join('; ')} Triggers right before its next attack.`},
   c3portal:{icon:'c3portalIcon', tip:n => `Unstable Portal: takes ${n} damage at the start of the Rift Architect's next turn.`},

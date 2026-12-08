@@ -114,7 +114,7 @@ SVG.c3victoryIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M8
 SVG.c3undefIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M20 4 L33 9 V19 Q33 30 20 36 Q7 30 7 19 V9Z" fill="#c9a24a" stroke="#4a3208" stroke-width="2"/><path d="M13 20 L18 25 L28 14" stroke="#fff6d0" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 Object.assign(STATUS, {
   c3duel:{icon:'c3duelIcon', tip:(n, u) => { const D = u && u.c3duel || {}, g = S.heroes[D.by], nm = g ? (typeof heroLabel === 'function' ? heroLabel(g.id) : g.name) : 'the Gladiator';
-    return `Duel ${n}: attacks ${nm} with every single-target attack, wherever ${nm} stands. ${nm}'s Attacks deal +${n} damage per hit against it.` + (D.sc ? ` Other enemies deal ${Math.round(D.sc * 100)}% less damage to ${nm}.` : '') + (D.sd ? ` Sudden Death: ${nm}'s Attacks against it Crit, its attacks deal 25% more damage to ${nm}.` : '') + ' Lasts until it dies.'; }},
+    return `Duel ${n}: attacks ${nm} with every single-target attack, wherever ${nm} stands. ${nm.replace(/^the /, 'The ')}'s Attacks deal +${n} damage per hit against it.` + (D.sc ? ` Other enemies deal ${Math.round(D.sc * 100)}% less damage to ${nm}.` : '') + (D.sd ? ` Sudden Death: ${nm.replace(/^the /, 'The ')}'s Attacks against it Crit, its attacks deal 25% more damage to ${nm}.` : '') + ' Lasts until it dies.'; }},
   c3todeath:{icon:'c3victoryIcon', tip:n => `To the Death (buff): Victory – gain 1 Energy, draw ${n} card${n > 1 ? 's' : ''} and Duel ${n + 1} the enemy with the most HP.`},
   c3undef:{icon:'c3undefIcon', tip:n => `Undefeated (buff): Victory – gain ${n} Strength and ${8 + (n - 3) * 4} Block.`},
 });
