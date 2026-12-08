@@ -43,7 +43,7 @@ c3Add({
   ko_down:      {name:'Down With All of You', rarity:'epic', cost:3, type:'buff', buff:{key:'koDown', n:1}, buffText:'Next Counter Punch hits ALL.', ax:{c3:'kodown', c3n:2}, up:{fury:2, ax:{c3n:2}}, upText:'+2 Fury, +2 Power on trigger',
     c3txt:(s, x, b) => [cnd(cndOn('koSplash'), `Splash Attack already: hits ALL for the fight, +${x.c3n > b('c3n') ? `<b class="up">${x.c3n}</b>` : x.c3n} Power.`)]},
   ko_lastresort:{name:'Last Resort', rarity:'legendary', cost:5, type:'skill', selfOnly:true, ax:{c3:'kolast', c3n:8}, up:{delayed:true, ax:{c3n:-8}}, upText:'Delayed, no permanent Max HP loss',
-    c3txt:(s, x) => ['Fill Fury to 10. Counter Punch hits ALL.', '+2 damage per Power gained, Guard or HP lost.', `Take damage equal to 25% of your Max HP (never lethal)${x.c3n > 0 ? `. Lose ${x.c3n} Max HP permanently` : ''}.`]},   // 08.12.: kuerzer, passt auf die Karte
+    c3txt:(s, x) => ['Gain Fury up to 10. Counter Punch hits ALL now.', '+2 damage per Power gained, Guard or HP lost.', `Take damage equal to 25% of your Max HP (can't kill you)${x.c3n > 0 ? `, lose ${x.c3n} Max HP permanently` : ''}.`]},
   ko_knockyou:  {name:'I Knock You Out', rarity:'legendary', cost:3, type:'skill', selfOnly:true, ax:{c3:'kodouble'}, up:{delayed:true}, upText:'Delayed',
     c3txt:() => ['Double your Power.']},
   ko_round1:    {name:'Round One K.O.', rarity:'legendary', cost:5, type:'skill', exhaust:true, ax:{needT:1, c3:'koround'}, up:{initiate:true}, upText:'Initiate',
@@ -435,5 +435,3 @@ STATUS.fury.tip = n => `Fury ${n}/${FURY_NEED}: every hit taken gives 1 Fury (Do
 function c3DeckLen(h){ return (h && h.deck || []).filter(c => !(CARDS[c.key] && CARDS[c.key].punchCard)).length; }
 /* Fury-Tooltip: Text bricht um statt über den Rand zu laufen (lange Gegnernamen, mehrere Ziele) */
 { const st = document.createElement('style'); st.textContent = '.ftip{max-width:calc(100vw - 24px)}.ftip .fttxt{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.ftip .fttxt span,.ftip li,.ftip .ftnext{overflow-wrap:anywhere}#tip .ftip .ftheal b,#tip .ftip .ftheal span{display:inline!important;margin:0!important}'; document.head.appendChild(st); }
-/* 08.12.: Last Resort braucht kein Ziel – Zeile 'Self only' ausblenden, sonst wird der Text unten abgeschnitten */
-{ const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments); try { if(c && c.key === 'ko_lastresort') out = out.replace('<span class="tgt">Self only</span>', ''); } catch(e){} return out; }; }
