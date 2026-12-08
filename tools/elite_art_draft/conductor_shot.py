@@ -30,7 +30,7 @@ async def setup(pg, party_ids=('druid', 'deadeye', 'tidecaller')):
     if await pg.evaluate("S.phase==='hero' && !busy()"): break
     await pg.evaluate(STEP); await pg.wait_for_timeout(120)
   await pg.add_script_tag(content=BGJS)
-  await pg.evaluate("""()=>{ document.querySelectorAll('#overlay,#specScreen,#banner').forEach(e=>e.classList.remove('show'));
+  await pg.evaluate("""()=>{ document.querySelectorAll('#overlay,#banner').forEach(e=>e.classList.remove('show'));
     const e=S.enemies[0]; e.maxHp=e.hp=Math.round(90*1.0); e.block=0; e.el.querySelector('.sprite').innerHTML=EBA_ART.conductor(); const nm=e.el.querySelector('.uname'); if(nm) nm.textContent='The Conductor';
     e.el.classList.add('elite'); if(!e.el.querySelector('.regrowTag')){ const rt=document.createElement('div'); rt.className='regrowTag'; rt.style.display='none'; e.el.appendChild(rt); } cdInit(); e.status={timetable:3}; e.intent={name:'Ticket Punch', dmg:11, hits:1}; try{ fieldGapFit(); updateUnit(e); refreshUI(); }catch(x){ console.log('uu0', x.stack.split(String.fromCharCode(10)).slice(0,3).join('|')); } }""")
   await pg.wait_for_timeout(1200)

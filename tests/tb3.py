@@ -17,7 +17,6 @@ async def main(TESTS):
         other='knight' if cls!='knight' else 'mage'
         await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:5, roles:{{{cls}:'host', {other}:'host'}}, party:['{cls}','{other}'], specs:{{{cls}:'{DEFSPEC[cls]}', {other}:'{DEFSPEC[other]}'}}, mode:'solo'}})")
         for k in range(200):
-          if await pg.evaluate("S.phase")=='spec': await pg.evaluate(f"dispatch({{t:'spec',h:'{cls}',spec:'{sp}'}}); dispatch({{t:'spec',h:'{other}',spec:(SPECS['{other}'][0].id||SPECS['{other}'][0])}})")
           if await pg.evaluate("S.phase==='hero' && !busy()"): break
           await pg.evaluate(r40.STEP); await pg.wait_for_timeout(60)
         cur=(cls,sp)

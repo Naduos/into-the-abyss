@@ -57,7 +57,7 @@ async def setup(pg, sp):
   for i in range(400):
     if await pg.evaluate("S.phase==='hero' && !busy()"): break
     await pg.evaluate(STEP); await pg.evaluate("__vc.tick(250)")
-  await pg.evaluate("""()=>{ document.querySelectorAll('#overlay,#specScreen,#banner').forEach(e=>e.classList.remove('show')); OPT.speed=1;
+  await pg.evaluate("""()=>{ document.querySelectorAll('#overlay,#banner').forEach(e=>e.classList.remove('show')); OPT.speed=1;
     heroList().forEach(h=>{ h.maxHp=Math.max(h.maxHp,150); h.hp=h.maxHp; updateUnit(h); }); refreshUI(); }""")
   await pg.evaluate("(b)=>{ try { if(S.biome!==b){ S.biome=b; setBiomeBg(b); } } catch(x){ console.error(x); } }", sp.get('biome', 'forest'))
   for _ in range(30): await pg.evaluate("__vc.tick(50)")

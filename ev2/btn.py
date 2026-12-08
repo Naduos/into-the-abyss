@@ -1,6 +1,6 @@
 # Einheitliche Knopf-Stile (29.11.): Gold = weiter/bestätigen, Dunkel-Bronze = zurück/abbrechen/verlassen; Gefahr (rot) und Auswahl-Kacheln bleiben
 rep("/* ---------- Kleine Animationen (28.11.) ---------- */", r"""/* ---------- Einheitliche Knopf-Stile ---------- */
-const BTN_SKIP = /\b(door|campopt|ev2-obj|op-btn|gxtab|hs-|gtab|inv-tab|hsw|m2opt|sp-opt|buddyopt|rp|gcoin|ti-btn|hudBtn|evx-fight|ev2-hero|ev2-vbtn|ev2-hbtn|gspec|danger|digbtn|gs-send|copybtn|on-off|gxt)\b/;
+const BTN_SKIP = /\b(door|campopt|ev2-obj|op-btn|gxtab|hs-|gtab|inv-tab|hsw|m2opt|buddyopt|rp|gcoin|ti-btn|hudBtn|evx-fight|ev2-hero|ev2-vbtn|ev2-hbtn|gspec|danger|digbtn|gs-send|copybtn|on-off|gxt)\b/;
 const BTN_SEC_ID = new Set(['lobbyBack', 'mpBack', 'mBack', 'upBack', 'vBack', 'vClose', 'cfNo', 'mcNo', 'evmClose', 'ev2Skip', 'bmSkip', 'shopLeave', 'gsContinue', 'rerollBtn', 'evLeave']);
 const BTN_NO_ID = new Set(['endTurn', 'menuBtn', 'statsBtn', 'invBtn', 'glossBtn', 'mOptions', 'mPlayersBtn', 'mRestart', 'mStats', 'mQuit', 'mcYes', 'dpGo', 'dpEnd', 'mpCopy', 'mpOpen', 'tiPlay', 'tiTut', 'tiGloss', 'tiOpts', 'tiExit', 'tiSolo', 'tiHost', 'tiJoin', 'tiBack']);
 const BTN_SEC_TXT = /^\s*(←\s*)?(back|cancel|close|skip|leave|refuse|wish for nothing|buy nothing|no thanks|not now|decline|walk away|reroll)\b/i;

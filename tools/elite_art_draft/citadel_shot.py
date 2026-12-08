@@ -46,7 +46,7 @@ BIOME_BG.citadel = CITADEL_BG; BIOME_FLOOR.citadel = 'bf-citadel';
 { const st = document.createElement('style'); st.textContent = CITADEL_FLOOR_CSS; document.head.appendChild(st); }
 const _w = document.querySelector('#wall'); _w.dataset.biome = ''; _w.innerHTML = ''; setBiomeBg('citadel');""")
     except Exception as e: print('bg', e)
-  await pg.evaluate("""([units])=>{ document.querySelectorAll('#overlay,#specScreen,#banner').forEach(e=>e.classList.remove('show'));
+  await pg.evaluate("""([units])=>{ document.querySelectorAll('#overlay,#banner').forEach(e=>e.classList.remove('show'));
     S.enemies.forEach((e,i)=>{ const U=units[i]; if(!U) return; const sp=e.el.querySelector('.sprite'); sp.innerHTML=eval(U[2]); const nm=e.el.querySelector('.uname'); if(nm) nm.textContent=U[1];
       e.el.classList.toggle('elite', U[0]==='elite'); e.el.classList.toggle('boss', U[0]==='boss'); });
     try{ fieldGapFit(); }catch(x){} }""", [units])

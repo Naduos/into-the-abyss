@@ -9,7 +9,6 @@ async def main():
     await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file:///home/claude/src/game.html'); await pg.wait_for_timeout(1200)
     await pg.evaluate("OPT.speed=5; dispatch({t:'start', seed:5, roles:{brawler:'host', mage:'host'}, party:['brawler','mage'], specs:{brawler:'knockout',mage:'elemental'}, mode:'solo'})")
     for k in range(150):
-      if await pg.evaluate("S.phase")=='spec': await pg.evaluate("dispatch({t:'spec',h:'brawler',spec:'knockout'}); dispatch({t:'spec',h:'mage',spec:'druid'})")
       if await pg.evaluate("S.phase==='hero' && !busy()"): break
       await pg.evaluate(r40.STEP); await pg.wait_for_timeout(120)
     print(await pg.evaluate("[S.heroes.brawler.spec, alive().length]"))

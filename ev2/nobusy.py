@@ -1,7 +1,7 @@
 # 29.11. spät: Bedienung blockiert nicht mehr, während andere (oder man selbst) etwas ausführen.
 # Klicks/Karten/End Turn werden einfach in die Aktions-Warteschlange gestellt und danach ausgeführt (execute prüft alles erneut).
 import re as _re
-_keep = ('setInterval', 'autoLeave', 'STATE_HASH', 'function specFlow', 'function postFlow', 'if(busy() || menuOpen()) return;', 'const busy =')
+_keep = ('setInterval', 'autoLeave', 'STATE_HASH', 'function postFlow', 'if(busy() || menuOpen()) return;', 'const busy =')
 _L = s.split('\n'); _n = 0
 _in = None
 for _i, _l in enumerate(_L):

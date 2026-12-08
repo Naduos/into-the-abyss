@@ -30,7 +30,7 @@ async def arena(pg, units):
 BIOME_BG.citadel = CITADEL_BG; BIOME_FLOOR.citadel = 'bf-citadel';
 { const st = document.createElement('style'); st.textContent = CITADEL_FLOOR_CSS; document.head.appendChild(st); }
 const _w = document.querySelector('#wall'); _w.dataset.biome = ''; _w.innerHTML = ''; setBiomeBg('citadel');""")
-  await pg.evaluate("document.querySelectorAll('#overlay,#specScreen,#banner').forEach(e=>e.classList.remove('show'))")
+  await pg.evaluate("document.querySelectorAll('#overlay,#banner').forEach(e=>e.classList.remove('show'))")
   await swap(pg, units)
 
 async def swap(pg, units):

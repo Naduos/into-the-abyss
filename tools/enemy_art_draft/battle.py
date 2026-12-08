@@ -25,7 +25,7 @@ async def main():
             ph = await pg.evaluate("S.phase")
             if ph=='hero' and await pg.evaluate("!busy()"): break
             r = await pg.evaluate(open("/tmp/ead/step.js").read()); await pg.wait_for_timeout(150)
-        await pg.evaluate("document.querySelectorAll('#overlay,#specScreen,#banner').forEach(e=>e.classList.remove('show'))")
+        await pg.evaluate("document.querySelectorAll('#overlay,#banner').forEach(e=>e.classList.remove('show'))")
         await pg.wait_for_timeout(1200)
         await pg.screenshot(path=out)
         print('phase', await pg.evaluate("S.phase"), 'biome', await pg.evaluate("S.biome"), await pg.evaluate("S.enemies.map(e=>e.key).join(',')"), errs[:3])

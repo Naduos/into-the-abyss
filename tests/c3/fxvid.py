@@ -35,8 +35,6 @@ async def main():
     party=['assassin','ranger','soulbinder','mage']; specs={'assassin':'thief','ranger':'stormweaver','soulbinder':'soulforger','mage':'druid'}
     await pg.evaluate(f"OPT.speed=1; dispatch({{t:'start', seed:5, roles:{json.dumps({k:'host' for k in party})}, party:{json.dumps(party)}, specs:{json.dumps(specs)}, mode:'solo'}})")
     for k in range(200):
-      if await pg.evaluate("S.phase")=='spec':
-        await pg.evaluate(f"Object.entries({json.dumps(specs)}).forEach(([h,s])=>{{ if(S.heroes[h] && !S.heroes[h].spec) dispatch({{t:'spec',h,spec:s}}); }})")
       if await pg.evaluate("S.phase==='hero' && !busy()"): break
       await pg.evaluate(r40.STEP); await pg.wait_for_timeout(150)
     await pg.wait_for_timeout(1200)

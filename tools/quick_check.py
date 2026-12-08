@@ -10,7 +10,7 @@ async def main():
           dispatch({t:'start', seed:42, roles:{brawler:'host'}, party:['brawler'], specs:Object.fromEntries(['brawler'].map(id=>[id,SPECS[id][0].id])), mode:'solo'});
           await new Promise(r=>setTimeout(r,300)); dispatch({t:'spec', h:'brawler', spec:'knockout'}); })()""")
         await pg.wait_for_timeout(3500)
-        await pg.evaluate("document.querySelectorAll('#overlay,#specScreen,#banner,#formScreen').forEach(e=>e.classList.remove('show'))")
+        await pg.evaluate("document.querySelectorAll('#overlay,#banner,#formScreen').forEach(e=>e.classList.remove('show'))")
         print(await pg.evaluate("document.querySelector('#viewName').textContent"))
         print(await pg.evaluate("(()=>{const h=S.heroes.brawler; const c=newCard('montage'); return cardDesc(c)})()"))
         await pg.screenshot(path='/home/claude/tools/qc.png')

@@ -41,10 +41,6 @@ async def main():
       await pg.evaluate(f"OPT.speed=3; dispatch({{t:'start', seed:7, roles:{{{roles}}}, party:{json.dumps(party)}, specs:{json.dumps({c:DEFSPEC[c] for c in party if c in DEFSPEC})}, mode:'solo'}})")
       ok=False
       for k in range(300):
-        if await pg.evaluate("S.phase")=='spec':
-          for x in party:
-            spx = sp if x==cls else None
-            await pg.evaluate(f"(()=>{{ const x='{x}'; if(S.heroes[x] && !S.heroes[x].spec) dispatch({{t:'spec',h:x,spec:{json.dumps(spx) if spx else 'SPECS[x][0].id||SPECS[x][0]'}}}); }})()")
         if await pg.evaluate("S.phase==='hero' && !busy()"): ok=True; break
         await pg.evaluate(r40.STEP); await pg.wait_for_timeout(50)
       if not ok: print('no fight', cls, sp); continue

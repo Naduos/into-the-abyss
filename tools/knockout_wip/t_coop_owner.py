@@ -16,7 +16,6 @@ HERO = """(()=>{ if(busy()||S.phase!=='hero') return; const h=heroList().find(x=
   if(c) dispatch({t:'play', h:h.id, card:c.id, target:stats(c).dmg?e.id:h.id}); else dispatch({t:'end', h:h.id}); })()"""
 # Oberflaeche bedienen wie ein Spieler (klickt, was sichtbar ist)
 UI = """(()=>{ const vis = s => { const e=document.querySelector(s); return e && e.offsetParent !== null ? e : null; };
-  if(S.phase==='spec'){ S.party.filter(mine).filter(id=>!S.heroes[id].spec).forEach(id=>dispatch({t:'spec',h:id,spec:SPECS[id][0].id})); return 'spec'; }
   if(S.phase==='formation'){ const me=S.party.filter(mine); if(!me.length) return 'form'; const o=S.formation.slice(), bench=S.party.filter(id=>!o.includes(id)); if(bench.length && o.includes(null)){ o[o.indexOf(null)]=bench[0]; dispatch({t:'formation', h:me[0], order:o}); } else if(!(S.formReady||{})[myRole()]) dispatch({t:'fready',h:me[0]}); return 'form'; }
   if(S.phase==='biome'){ const me=S.party.filter(mine); if(me.length && !(S.biomeOk||{})[myRole()]) dispatch({t:'biomego',h:me[0]}); return 'biome'; }
   if(S.phase==='event'){ const me=S.party.filter(mine); for(const id of me) dispatch({t:'ev',op:'leave',h:id}); return 'event'; }

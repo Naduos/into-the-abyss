@@ -29,7 +29,6 @@ async def main():
         await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + GAME); await pg.wait_for_timeout(1000)
         await pg.evaluate(f"OPT.speed=5; dispatch({{t:'start', seed:11, roles:{{{cls}:'host',brawler:'host'}}, party:['{cls}','brawler'], mode:'solo', specs:{{{cls}:'{spec}',brawler:'knockout'}}}})")
         for _ in range(200):
-          if await pg.evaluate("S.phase") == 'spec': await pg.evaluate(f"dispatch({{t:'spec',h:'{cls}',spec:'{spec}'}}); dispatch({{t:'spec',h:'brawler',spec:'knockout'}})")
           if await pg.evaluate("S.phase==='hero' && !busy()"): break
           await pg.evaluate(r40.STEP); await pg.wait_for_timeout(60)
         r = await pg.evaluate("(async()=>{ const PID='%s', STY='%s'; %s })()" % (cls, sty, JS))

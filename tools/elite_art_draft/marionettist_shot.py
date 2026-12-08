@@ -55,7 +55,7 @@ async def setup(pg, party_ids=('druid', 'deadeye', 'tidecaller')):
 BIOME_BG.citadel = CITADEL_BG; BIOME_FLOOR.citadel = 'bf-citadel';
 { const st = document.createElement('style'); st.textContent = CITADEL_FLOOR_CSS; document.head.appendChild(st); }
 const _w = document.querySelector('#wall'); _w.dataset.biome = ''; _w.innerHTML = ''; setBiomeBg('citadel');""")
-  await pg.evaluate("""()=>{ document.querySelectorAll('#overlay,#specScreen,#banner').forEach(e=>e.classList.remove('show'));
+  await pg.evaluate("""()=>{ document.querySelectorAll('#overlay,#banner').forEach(e=>e.classList.remove('show'));
     const e=S.enemies[0]; e.el.querySelector('.sprite').innerHTML=EBA_ART.marionettist(); const nm=e.el.querySelector('.uname'); if(nm) nm.textContent='The Grand Marionettist';
     e.el.classList.add('elite'); try{ fieldGapFit(); }catch(x){} mrInit(); }""")
   await pg.wait_for_timeout(1200)

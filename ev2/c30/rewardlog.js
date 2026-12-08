@@ -100,7 +100,7 @@ function rwFlush(src, a, pre){
   try { rwTake(); } catch(e){}
 }
 { const _rwEx = execute; execute = async function(a){
-    const NOQ = ['start', 'tolobby', 'assign', 'spec', 'formation', 'fready'].includes(a && a.t);
+    const NOQ = ['start', 'tolobby', 'assign', 'formation', 'fready'].includes(a && a.t);
     let pre = null;
     try {
       pre = {ph:S.phase, ev:S.event && S.event.type, kind:a && a.h && S.post && S.post[a.h] ? S.post[a.h].kind : ''};

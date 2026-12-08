@@ -717,7 +717,6 @@ body.ontitle #hud{visibility:hidden}
 .card.linked{box-shadow:0 0 0 2px var(--lc),0 0 16px var(--lc),0 10px 20px rgba(0,0,0,.65)}
 .card.linked.resonant{animation:resoPulse 1.1s ease-in-out infinite alternate}
 #playerSide .unit.player .sprite svg{animation:breathe 3.2s ease-in-out infinite;transform-origin:50% 92%}
-.sp-model svg{animation:breathe 3.2s ease-in-out infinite;transform-origin:50% 92%}
 @keyframes breathe{50%{transform:scale(1.012,1.022)}}
 @keyframes resoPulse{from{box-shadow:0 0 0 2px var(--lc),0 0 10px var(--lc)}to{box-shadow:0 0 0 3px #fff,0 0 30px var(--lc),0 0 50px var(--lc)}}
 .linkbadge{position:absolute;top:30px;left:-10px;z-index:3;display:flex;align-items:center;gap:2px;padding:1px 6px 1px 2px;border-radius:10px;background:#0c1a1e;border:2px solid var(--lc);
@@ -792,7 +791,6 @@ body.ontitle #hud{visibility:hidden}
 .rh-atk{background:#c0392b}.rh-blk{background:#2a6fd6}.rh-skl{background:#2f9a4a}.rh-none{background:#3a3342;border-style:dashed;border-color:#6b6078}
 .rh-type svg{max-width:16px;max-height:16px}
 .rh-spark{display:flex;align-items:center;gap:3px;background:#1a2440;border:1.5px solid #5aa0ff;border-radius:10px;padding:1px 7px 1px 4px;font:800 12px Inter,sans-serif;color:#dff0ff;cursor:help;box-shadow:0 2px 6px #000}
-.sp-pas .sp-mom{font-weight:800;color:#8ac4ff;font-size:inherit;font-family:inherit}
 #playerSide.crowd{left:6px}
 #playerSide.crowd .unit.player{zoom:.86}
 #playerSide.crowd .unit.player.back{margin-right:-4px}
@@ -841,35 +839,10 @@ body.ontitle #hud{visibility:hidden}
 .tutorial .keys{text-align:center;margin:4px 0 0}
 
 /* ---------- Specs ---------- */
-#specScreen{position:absolute;inset:0;z-index:43;display:none;flex-direction:column;padding:54px 36px 0;background:rgba(5,3,8,.95)}
-#specScreen.show{display:flex}
-.sp-head h1{font-family:Cinzel,serif;color:#ffcf6a;margin:0;font-size:30px;text-align:center}
-.sp-head p{text-align:center;color:#9a90a8;margin:4px 0 12px;font-size:13px}
-.sp-row{display:flex;gap:16px;justify-content:center}
-.sp-opt{flex:1;max-width:370px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 14px;border-radius:14px;cursor:pointer;color:#ddd;
-  background:linear-gradient(#2a2233,#16111c);border:2px solid #3a3342;font-family:Inter;text-align:center;transition:transform .1s,border-color .1s}
-.sp-opt:hover{transform:translateY(-3px);border-color:var(--sc)}
-.sp-opt.on{border-color:var(--sc);box-shadow:0 0 18px color-mix(in srgb,var(--sc) 50%,transparent)}
-.sp-ic{height:56px;display:grid;place-items:center}.sp-top{display:flex;align-items:flex-end;justify-content:center;gap:14px}.sp-model{height:84px;display:flex;align-items:flex-end}.sp-model svg{height:84px;width:auto;filter:drop-shadow(0 3px 4px rgba(0,0,0,.6))}
-.sp-opt b{font-family:Cinzel,serif;font-size:20px;color:var(--sc)}
-.sp-tag{font-size:10px;letter-spacing:2px;text-transform:uppercase;color:#9a90a8}
-.sp-desc{font-size:12px;color:#cfc6da;line-height:1.4}
-.sp-pas{font-size:12px;line-height:1.4;color:#e8dcf0;background:rgba(255,255,255,.05);border-radius:8px;padding:6px 8px;margin-top:4px}
-.sp-pas em{font-style:normal;font-weight:800;color:var(--sc)}
-.sp-row{position:relative;z-index:3}
-.sp-pas{position:relative;display:flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border-radius:20px;cursor:help}
 .sp-pic{width:30px;height:30px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(#3a3046,#1a141f);border:2px solid var(--sc);box-shadow:0 0 6px color-mix(in srgb,var(--sc) 45%,transparent)}
 .sp-pic svg{width:20px;height:20px}
-.sp-pname{font-size:12px;color:#cfc6da;white-space:nowrap}
-.sp-ptip{display:none;position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);width:330px;z-index:50;text-align:left;
-  font-size:12px;line-height:1.4;color:#e8dcf0;background:#1b1522;border:1px solid var(--sc);border-radius:8px;padding:8px 10px;box-shadow:0 6px 18px rgba(0,0,0,.7)}
-.sp-pas:hover .sp-ptip{display:block}
-.sp-detail{flex:1;overflow-y:auto;position:relative;z-index:1;margin-top:8px;padding:0 6px 70px}
-.sp-detail h3{font-family:Cinzel,serif;color:#e8dcf0;font-size:15px;margin:10px 0 4px}
 .cgrid{display:flex;flex-wrap:wrap;gap:22px 14px;zoom:.72;padding:16px 10px 10px}
 .cgrid .card{margin:0;transform:none;cursor:default}
-.sp-foot{position:absolute;right:28px;bottom:12px;z-index:60;pointer-events:none}.sp-foot .mbtn{pointer-events:auto;box-shadow:0 6px 20px #000}
-.sp-foot .mbtn{width:auto;min-width:300px}
 .specname{font-family:Inter;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:#9a90a8;text-align:center}
 .glory{color:#ffe08a!important;font-size:13px}
 /* ---------- Energie bis 10 ---------- */
@@ -8711,12 +8684,6 @@ async function execute(a){
       return enterRoom(a.type);
     }
     case 'ev': return eventAction(a);
-    case 'spec': {                                     // nur noch für Starts ohne a.specs (Testwerkzeuge)
-      if(S.phase !== 'spec' || !h || h.spec || !specOf(a.h, a.spec)) return;
-      applySpec(h, a.spec);
-      if(heroList().every(x => x.spec)) afterSpecs();
-      return;
-    }
     case 'formation': {                                 // neue Reihenfolge (vorne -> hinten)
       if(S.phase !== 'formation' || !Array.isArray(a.order) || a.order.length !== S.party.length) return;
       const placed = a.order.filter(Boolean);
@@ -11356,12 +11323,10 @@ function startRun(a){
     ps.appendChild(el);
   }
   arrangePlayerSide();
-  S.phase = 'spec';                                  // ohne a.specs wählt jeder Held seine Spec erst nach dem Start
-  const specs = a.specs || {};
-  if(S.party.every(id => specs[id] && specOf(id, specs[id]))){      // Heldenauswahl: Specs stehen schon fest -> weiter zur Formation
-    for(const id of S.party) applySpec(S.heroes[id], specs[id]);
-    afterSpecs();
-  }
+  const specs = {...(a.specs || {})};                // Kopie: die Start-Aktion im Log bleibt unverändert
+  for(const id of S.party) if(!specs[id] || !specOf(id, specs[id])) specs[id] = SPECS[clsOf(id)][0].id;   // Start ohne Subklasse (alter Client/Save): erste Subklasse statt Absturz
+  for(const id of S.party) applySpec(S.heroes[id], specs[id]);
+  afterSpecs();
   refreshUI();
 }
 
@@ -12297,13 +12262,11 @@ const SMITH = {id:'smith', key:'smith', name:'Furious Blacksmith', hp:85, passiv
 /* =====================================================================
    SPEZIALISIERUNG WÄHLEN
    ===================================================================== */
-const specScreen = document.createElement('div'); specScreen.id = 'specScreen'; $('#stage').appendChild(specScreen);
 /* ---------- Formationsfenster ---------- */
 const FORM_LABEL = ['Front', '2nd', '3rd', '4th'];
 let formSel = null;
 function showFormation(){
   if(menuOpen()) return;
-  specScreen.classList.remove('show');
   const slotsN = S.party.length;
   const order = (S.formation && S.formation.length === slotsN ? S.formation : S.party.map(() => null)).slice();
   const bench = S.party.filter(id => !order.includes(id));
@@ -12363,16 +12326,6 @@ function showFormation(){
   const fb = document.querySelector('.formation .fbench'); if(fb) fb.addEventListener('click', ev => { if(formSel && myHero && !ev.target.closest('.fhero')) moveTo(formSel, 'bench'); });
   $('#formReady').onclick = () => { if(!myHero || busy() || $('#formReady').disabled) return; dispatch({t:'fready', h:myHero, off:!!ready[me]}); };
 }
-function specFlow(){
-  if(S.phase !== 'spec' || busy() || menuOpen()) return;
-  const id = S.party.find(x => mine(x) && !S.heroes[x].spec);
-  if(!id){
-    specScreen.classList.remove('show');
-    return showOverlay(`<h1>Waiting…</h1><p>${waitNames(S.party.filter(x => !S.heroes[x].spec))} ${waitVerb()} choosing a specialization.</p><div class="spinner"></div>`, null);
-  }
-  hideOverlay();
-  showSpecPick(S.heroes[id], specScreen.dataset.hero === id ? specScreen.dataset.sel : null);
-}
 function cardGrid(keys, cls = ''){
   const box = document.createElement('div'); box.className = 'cgrid ' + cls;
   keys.forEach(k => box.appendChild(makeCard(typeof k === 'string' ? {key:k, gems:[]} : k)));
@@ -12383,32 +12336,6 @@ const SPEC_PASSIVE_ICON = {templar:'thornsIcon', barbarian:'rageIcon', gladiator
   knockout:'furyIcon', drunkmaster:'bottle', nightfighter:'owedIcon', chainweaver:'linkIcon', runebinder:'etchIcon', soulforger:'anvilIcon',
   acolyte:'corruptIcon', dreamweaver:'dreamIcon', tidecaller:'depthIcon'};
 function passiveIconOf(sp){ const a = SVG[SPEC_PASSIVE_ICON[sp.id] || sp.icon]; return (typeof a === 'function' ? a(1) : a) || ''; }
-function showSpecPick(h, selId){
-  const specs = SPECS[clsOf(h.id)];
-  specScreen.dataset.hero = h.id; specScreen.dataset.sel = selId || '';
-  const sel = selId && specOf(h.id, selId);
-  const ic = sp => { const a = SVG[sp.icon]; return typeof a === 'function' ? a(1) : a; };
-  specScreen.innerHTML = `
-    <div class="sp-head"><h1>${h.name} – choose a Specialization</h1>
-      <p>${S.mode !== 'solo' ? 'You play the ' + h.name + '. ' : ''}Click a specialization to see its starting deck and the cards it can find.</p></div>
-    <div class="sp-row">${specs.map(sp => `
-      <button class="sp-opt ${sel && sel.id === sp.id ? 'on' : ''}" data-id="${sp.id}" style="--sc:${sp.color}">
-        <div class="sp-top"><div class="sp-model">${svgUid(SPEC_ART[sp.id] || SVG[h.key] || '')}</div><div class="sp-ic">${ic(sp)}</div></div><b>${sp.name}</b><span class="sp-tag">${sp.tag}</span>
-        <span class="sp-desc">${sp.desc}</span>
-        <span class="sp-pas"><span class="sp-pic">${passiveIconOf(sp)}</span><span class="sp-pname">Passive: <em>${sp.passiveName}</em></span>
-          <span class="sp-ptip"><em>${sp.passiveName}:</em> ${sp.passive}</span></span>
-      </button>`).join('')}</div>
-    <div class="sp-detail" id="spDetail">${sel ? '' : '<div class="vempty">Select a specialization above.</div>'}</div>
-    <div class="sp-foot"><button class="mbtn" id="spChoose" ${sel ? '' : 'disabled'}>${sel ? 'Play as ' + sel.name : 'Choose a specialization'}</button></div>`;
-  specScreen.classList.add('show');
-  specScreen.querySelectorAll('.sp-opt').forEach(b => b.onclick = () => showSpecPick(h, b.dataset.id));
-  $('#spChoose').onclick = () => { if(!sel || busy()) return; specScreen.classList.remove('show'); dispatch({t:'spec', h:h.id, spec:sel.id}); };
-  if(sel){
-    const det = $('#spDetail');
-    det.insertAdjacentHTML('beforeend', `<h3>Starting deck (${sel.starter.length} cards)</h3>`);
-    det.appendChild(cardGrid(sel.starter));
-  }
-}
 
 /* =====================================================================
    GLOSSAR
@@ -12698,7 +12625,6 @@ function postFlow(){
   hideBiomeIntro();
   if(S.phase === 'formation') return showFormation();
   if(document.querySelector('#panel .formation')) hideOverlay();
-  if(S.phase === 'spec') return specFlow();
   if(busy() || menuOpen()) return;
   if(S.phase === 'map') return showMap();
   if(S.phase === 'event') return showEvent();
@@ -14928,7 +14854,7 @@ function resetRunState(keepQueue = false){
   if(!keepQueue){ S.runId++; Q.length = 0; qRunning = false; }
   S.paused = false; S.waiting = false; S.selected = null; S.selKind = null; S.phase = 'idle'; S.active = null;
   S.enemies = []; S.post = {}; S.uiHero = null; gsHero = null;
-  ['#viewer','#gemScreen','#confirm','#menu','#specScreen','#roomScreen','#heroSelect','#biomeIntro'].forEach(sel => $(sel) && $(sel).classList.remove('show'));
+  ['#viewer','#gemScreen','#confirm','#menu','#roomScreen','#heroSelect','#biomeIntro'].forEach(sel => $(sel) && $(sel).classList.remove('show'));
   hideOverlay();
   $('#enemySide').innerHTML = ''; $('#hand').innerHTML = '';
   $('#banner').classList.remove('show');

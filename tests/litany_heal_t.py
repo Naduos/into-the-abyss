@@ -12,7 +12,6 @@ async def main():
     await pg.route('**/unpkg.com/**', lambda r: r.abort()); await pg.goto('file://' + GAME); await pg.wait_for_timeout(1200)
     await pg.evaluate("OPT.speed=5; dispatch({t:'start', seed:9, roles:{mage:'host',knight:'host'}, party:['mage','knight'], mode:'solo', specs:{mage:'celestial',knight:'templar'}, formation:['knight','mage']})")
     for k in range(150):
-      if await pg.evaluate("S.phase==='spec'"): await pg.evaluate("dispatch({t:'spec',h:'mage',spec:'celestial'}); if(S.heroes.knight && S.phase==='spec') dispatch({t:'spec',h:'knight',spec:'templar'})")
       if await pg.evaluate("S.phase==='hero' && !busy()"): break
       await pg.evaluate(r40.STEP); await pg.wait_for_timeout(120)
     rows = await pg.evaluate(JS)

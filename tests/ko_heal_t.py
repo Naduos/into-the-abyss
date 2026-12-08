@@ -11,7 +11,6 @@ async def main():
     await pg.evaluate("OPT.speed=5; dispatch({t:'start', seed:7, roles:{brawler:'host',knight:'host'}, party:['brawler','knight'], mode:'solo', specs:{brawler:'knockout',knight:'templar'}})")
     for k in range(200):
       ph = await pg.evaluate("S.phase")
-      if ph == 'spec': await pg.evaluate("dispatch({t:'spec',h:'brawler',spec:'knockout'}); dispatch({t:'spec',h:'knight',spec:'templar'})")
       if await pg.evaluate("S.phase==='hero' && !busy()"): break
       await pg.evaluate(r40.STEP); await pg.wait_for_timeout(80)
     r = await pg.evaluate("(async()=>{ " + JS + " })()")

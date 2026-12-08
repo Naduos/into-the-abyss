@@ -8,7 +8,7 @@ async def shot(pg, party, specs, out):
       for(const [h,s] of Object.entries({json.dumps(specs)})) dispatch({{t:'spec', h, spec:s}});
     }})()""")
     await pg.wait_for_timeout(2500)
-    await pg.evaluate("document.querySelectorAll('#overlay,#specScreen,#banner').forEach(e=>e.classList.remove('show'))")
+    await pg.evaluate("document.querySelectorAll('#overlay,#banner').forEach(e=>e.classList.remove('show'))")
     await pg.wait_for_timeout(300)
     await pg.screenshot(path=out)
 async def main():

@@ -18,11 +18,10 @@ async def main():
     for k in range(150):
       if await pg.evaluate("S.phase==='hero' && !busy()"): break
       await pg.evaluate(r40.STEP); await pg.wait_for_timeout(120)
-    await pg.evaluate("document.querySelector('#specScreen').classList.remove('show')"); n = await pg.evaluate(SETUP); print('enemies', n); await pg.wait_for_timeout(500)
+    n = await pg.evaluate(SETUP); print('enemies', n); await pg.wait_for_timeout(500)
     on = "(() => { const el = document.querySelector('#hand .card .cnd, .dragGhost .cnd'); return el ? el.classList.contains('on') : null; })()"
     onG = "(() => { const el = document.querySelector('.dragGhost .cnd'); return el ? el.classList.contains('on') : null; })()"
     print(await pg.evaluate("(() => { let e = document.querySelector('.sp-detail'); const o = []; while(e && e !== document.body){ o.push(e.tagName + '#' + e.id + '.' + e.className); e = e.parentElement; } return o; })()"))
-    await pg.evaluate("document.querySelector('#specScreen').classList.remove('show')")
     res = {}
     print(await pg.evaluate("[S.phase, activeHero() && activeHero().id, activeHero().turnDone, activeHero().hand.length, mine('mage'), !!peekHero(), activeHero().energy, stats(activeHero().hand[0]).cost]"), bb0 := None)
     res['hand'] = await pg.evaluate(on)

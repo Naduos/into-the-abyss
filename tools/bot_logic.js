@@ -16,10 +16,6 @@ function botStep(specIdx){
     if(bench.length){ o[o.indexOf(null)] = bench[0]; return {t:'formation', h:S.party[0], order:o}; }
     return {t:'fready', h:S.party[0]};
   }
-  if(ph === 'spec'){
-    for(const id of S.party){ const h = S.heroes[id]; if(!h.spec){ const L = SPECS[id]; const si = Array.isArray(specIdx) ? specIdx[S.party.indexOf(id)] : specIdx; return {t:'spec', h:id, spec:L[si % L.length].id}; } }
-    return null;
-  }
   if(ph === 'hero'){
     for(const h of heroList()){
       if(h.dead || h.turnDone) continue;
