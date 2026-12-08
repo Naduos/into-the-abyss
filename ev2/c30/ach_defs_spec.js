@@ -194,9 +194,9 @@ B('sp_pop_1', 'Limelight', 'Pop Idol: keep a Timed Spotlight on a hero for 5 tur
   for(const u of d.all){ if(u.dead || !((u.status.sgSpotT || 0) > 0)) continue; const o = ACHB.spot[u.id] = ACHB.spot[u.id] || {r:-9, n:0}; if(o.r === S.round) { if(o.n >= 5) return true; continue; }
     o.n = o.r === S.round - 1 ? o.n + 1 : 1; o.r = S.round; if(o.n >= 5) return true; }
   return false; }});
-B('sp_pop_2', 'Guest Star', 'Pop Idol: win a co-op fight where every hero was in the Spotlight.', {on:['bSweep', 'fightWon'], check:(e, d, ctx) => {
+B('sp_pop_2', 'Guest Star', 'Pop Idol: win a fight with 4 heroes where every hero was in the Spotlight.', {on:['bSweep', 'fightWon'], check:(e, d, ctx) => {
   const mineIdol = ctx.myHeroes().some(h => h.spec === 'popidol' && !h.dead); if(!mineIdol) return false;
-  const all = heroList(); if(all.length < 2) return false;
+  const all = heroList(); if(all.length < 4) return false;   // 08.12. Nutzer: nur ab 4 Helden
   for(const u of all) if(sgInSpot(u)) ACHB.spotSeen.add(u.id);
   return e === 'fightWon' && all.every(u => ACHB.spotSeen.has(u.id)); }});
 

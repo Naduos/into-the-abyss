@@ -108,7 +108,7 @@ Spalte „Tr“ = Zuständigkeit Tracking: A = Agent A (Datei ev2/c30/ach_defs_c
 | 100 | sp_diss_1 | Subclasses | Love and Hate | Diss Rapper: trigger Ovation and Shutdown in the same fight. | B |
 | 101 | sp_diss_2 | Subclasses | Riot | Diss Rapper: trigger Tumult 3 times in one fight. | B |
 | 102 | sp_pop_1 | Subclasses | Limelight | Pop Idol: keep a temporary Spotlight on a hero for 5 turns. | B |
-| 103 | sp_pop_2 | Subclasses | Guest Star | Pop Idol: win a co-op fight where every hero was in the Spotlight. | B |
+| 103 | sp_pop_2 | Subclasses | Guest Star | Pop Idol: win a fight with 4 heroes where every hero was in the Spotlight. | B |
 | 104 | sec_allcards | Secret | Seen It All | See every card in the game. (dynamisch, neue Karten zählen automatisch) | B |
 | 105 | sec_overkill | Secret | Overkill | Deal 200 damage or more with a single hit. | B |
 | 106 | sec_thread | Secret | By a Thread | Win a fight with exactly 1 HP. | B |
