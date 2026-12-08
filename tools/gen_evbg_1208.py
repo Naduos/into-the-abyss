@@ -57,6 +57,9 @@ BEAR = ('M0 0L4 -52Q0 -92 42 -102Q92 -114 132 -98Q148 -112 166 -102L170 -90Q190 
         'L128 -40Q92 -34 62 -40L52 -2L36 -2L32 -42Q20 -40 18 -30L16 -2Z')
 FALCON = ('M0 0Q-34 -30 -96 -26Q-60 -14 -34 -2Q-60 2 -82 14Q-44 14 -18 10Q-26 22 -22 40L-6 18Q0 22 6 18L22 40Q26 22 18 10'
           'Q44 14 82 14Q60 2 34 -2Q60 -14 96 -26Q34 -30 0 0ZM-6 -4Q0 -18 8 -6Z')
+WOLF2 = ('M18 -62Q-10 -62 -30 -40Q-40 -26 -34 -18Q-22 -32 -2 -44L12 -24L8 0L20 0L26 -26Q34 -38 46 -40Q72 -42 98 -42L100 -20L98 0L110 0'
+         'L114 -24L118 -44Q128 -54 132 -62Q138 -72 150 -68L174 -64Q180 -68 176 -74L156 -84L148 -94L150 -112L138 -98L132 -110L126 -92'
+         'Q112 -82 100 -76Q70 -70 40 -68Q28 -66 18 -62Z')
 STAG = ('M20 -118Q6 -110 10 -86Q14 -62 22 -48L17 -4L18 0L26 0L28 -40Q32 -58 42 -70Q80 -80 118 -76L124 -40L124 0L132 0L134 -44'
         'Q140 -70 146 -88Q156 -112 170 -140Q178 -152 192 -156L206 -162Q210 -168 202 -172L186 -178L182 -198L172 -180Q162 -172 156 -160'
         'Q146 -136 126 -122Q80 -116 20 -118Z')
@@ -152,57 +155,78 @@ def altar():
   s.vignette(.72)
   return s.svg()
 
+def tube(pts, w0, w1):
+  """Spitz zulaufender Koerper entlang einer Mittellinie (w0 Schwanz -> w1 Hals)."""
+  L, R = [], []
+  for i, (x, y) in enumerate(pts):
+    a_ = pts[max(0, i - 1)]; b_ = pts[min(len(pts) - 1, i + 1)]
+    dx, dy = b_[0] - a_[0], b_[1] - a_[1]; d = math.hypot(dx, dy) or 1
+    w = (w0 + (w1 - w0) * (i / (len(pts) - 1)) ** .7) / 2
+    L.append((x - dy / d * w, y + dx / d * w)); R.append((x + dy / d * w, y - dx / d * w))
+  return cr_path(L) + 'L' + cr_path(R[::-1])[1:] + 'Z'
+
+def spirit_glow(d, fill, edge, glow, tr='', op=.92):
+  t = f' transform="{tr}"' if tr else ''
+  return (f'<g{t}><path d="{d}" fill="none" stroke="{glow}" stroke-width="26" stroke-linejoin="round" opacity=".12"/>'
+          f'<path d="{d}" fill="none" stroke="{glow}" stroke-width="12" stroke-linejoin="round" opacity=".22"/>'
+          f'<path d="{d}" fill="{fill}" opacity="{op}" stroke="{OL}" stroke-width="3.5" stroke-linejoin="round"/>'
+          f'<path d="{d}" fill="none" stroke="{edge}" stroke-width="1.6" stroke-linejoin="round" opacity=".7"/></g>')
+
 @scene
 def hunt():
-  s = Scene('hu', 803)
-  s.sky([(0, '#04101e'), (.45, '#0e2e3e'), (.72, '#1e5a5a'), (1, '#0e2a2a')])
-  s.stars(70, 0, 300, '#d8fff8')
-  s.moon(1090, 120, 58, '#f0fffa', '#a8d8d0', '#a8fff0', 3.4, .32)
-  s.add(s.pines(30, 420, 120, 210, '#1a4a50', ol='#143c42', sw=1.5))
-  s.add(s.fog(350, 140, '#7ae0d0', .18))
-  s.add(s.pines(18, 470, 180, 280, '#0e3036', ol='#08201e', sw=2))
-  s.add(s.pines(8, 520, 260, 360, '#061a1c', dark='#020c0c', sw=3, skip=(240, 1040)))
-  s.ridge(520, 12, s.lin('gr', [(0, '#1e4e44'), (1, '#061614')]), sw=3)
-  # Faehrten, jede laeuft sichtbar zu ihrem Tier
-  def paw(x, y, sc, col, ang):
-    return (f'<g transform="translate({n(x)} {n(y)}) rotate({n(ang)}) scale({sc:.2f} {sc * .55:.2f})"><ellipse cx="0" cy="3" rx="6" ry="5" fill="{col}"/>'
-            + ''.join(f'<ellipse cx="{dx}" cy="{dy}" rx="2.4" ry="2.8" fill="{col}"/>' for dx, dy in [(-6, -5), (-2, -9), (3, -9), (7, -5)]) + '</g>')
-  def steps(p0, p1, cnt, fn):
-    o = ''; ang = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0])) + 90
-    for k in range(cnt):
-      t = k / (cnt - 1); x = p0[0] + (p1[0] - p0[0]) * t; y = p0[1] + (p1[1] - p0[1]) * t
-      side = 7 if k % 2 else -7; nx, ny = math.cos(math.radians(ang)), math.sin(math.radians(ang))
-      o += fn(x + nx * side, y + ny * side, .75 + .45 * (y - 560) / 160, ang, k)
-    return o
-  tr = '<g class="shx-glint">'
-  # Wolf: Pfoten von der Mitte zum Wolf (Fuesse bei 250/668)
-  tr += steps((640, 714), (212, 700), 12, lambda x, y, sc, a, k: paw(x, y, sc * 1.1, '#7affe8', a))
-  # Baer: grosse Pfoten zum Baer (Fuesse bei 200/590)
-  tr += steps((540, 580), (204, 566), 9, lambda x, y, sc, a, k: paw(x, y, sc * 1.7, '#9ae8f0', a))
-  # Falke: dreizehige Krallen bis unter den Falken, dann Federn hinauf
-  def claw(x, y, sc, a, k):
-    return f'<path transform="translate({n(x)} {n(y)}) rotate({n(a)}) scale({sc:.2f} {sc * .6:.2f})" d="M0 6V-2M0 -2L-6 -10M0 -2V-12M0 -2L6 -10" stroke="#c8f0ff" stroke-width="2.6" stroke-linecap="round" fill="none"/>'
-  tr += steps((700, 650), (1104, 548), 11, claw)
-  tr += '</g>'
-  tr += f'<ellipse cx="1112" cy="540" rx="46" ry="12" fill="#a8e8ff" opacity=".35" class="shx-lglow"/>'
-  for k, (fx, fy, fr) in enumerate([(1112, 510, -20), (1124, 470, 30), (1106, 428, -10), (1126, 388, 25), (1114, 350, -30)]):
-    tr += f'<g class="b8-bob" style="animation-delay:-{k * .7:.1f}s"><path transform="translate({fx} {fy}) rotate({fr})" d="M0 -10Q6 -2 0 10Q-6 -2 0 -10ZM0 -10V12" fill="#d8f4ff" stroke="#7ad0ff" stroke-width="1.4" opacity="{.85 - k * .1:.2f}"/></g>'
-  tr += f'<path d="M1112 536Q1124 450 1116 330" stroke="#a8e8ff" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round" opacity=".55"/>'
-  # Schlange: durchgehende S-Linie im Boden bis zur Schwanzspitze
-  sp = 'M600 718C660 690 700 722 760 704S860 676 900 700S980 722 1020 704S1056 690 1068 694'
-  tr += f'<path d="{sp}" stroke="#7affc8" stroke-width="12" fill="none" stroke-linecap="round" opacity=".14"/><path d="{sp}" stroke="#9affd8" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".75" class="shx-glint"/>'
-  s.add(tr)
-  # Geister: Wolf und Baer links, Falke und Schlange rechts
-  s.add(f'<g opacity=".72">{glowshape(BEAR, "#3a9a9a", "#b8fff4", "#7affe8", .6, "translate(22 562) scale(.88)")}</g>')
-  s.add(glowshape(WOLF, '#5ad8c8', '#e8fffa', '#7affe8', .8, 'translate(40 694) scale(1.05)'))
-  s.add(f'<g class="b8-bob">{glowshape(FALCON, "#8ad8ff", "#f0ffff", "#a8e8ff", .85, "translate(1116 290) rotate(-8) scale(1.05)")}</g>')
-  serp = 'M1060 706Q1000 680 1040 650Q1100 620 1160 650Q1210 676 1180 620Q1160 590 1196 570L1214 580Q1186 600 1200 630Q1230 690 1150 672Q1100 660 1066 676Q1050 690 1080 700Z'
-  s.add(glowshape(serp, '#4ac8a0', '#e0fff4', '#7affc8', .8))
-  s.add(f'<circle cx="1206" cy="576" r="3" fill="#fff"/>')
-  # Vordergrund: Farne, Totholz
-  s.add(s.plant(1270, 724, 170, '#1e5a4a', '#123e34', 8, 140) + s.plant(10, 724, 150, '#1e5a4a', '#123e34', 7, 130))
-  s.add(s.motes(30, '#b8fff0', 0, 1280, 160, 660, glow=True))
-  s.vignette(.72)
+  s = Scene('hu', 823)
+  s.sky([(0, '#040c1a'), (.45, '#0c2434'), (.72, '#163e48'), (1, '#0a2226')])
+  s.stars(70, 0, 300, '#d8f4ff')
+  s.moon(150, 100, 48, '#f0fbff', '#a8c8d8', '#bfe8ff', 3.2, .3)
+  s.add(s.pines(30, 430, 120, 210, '#163c48', ol='#12323c', sw=1.5))
+  s.add(s.fog(360, 130, '#6ab0c0', .16))
+  s.add(s.pines(18, 480, 180, 280, '#0c2a32', ol='#06181c', sw=2))
+  s.add(s.pines(6, 528, 260, 360, '#05161a', dark='#020a0c', sw=3, skip=(230, 1060)))
+  s.ridge(528, 10, s.lin('gr', [(0, '#1a4040'), (.5, '#10302e'), (1, '#061412')]), sw=3)
+  s.add(s.fog(560, 90, '#8ad0d0', .12))
+  # Bodenschein unter den Geistern
+  for (x, y, rx, c) in [(120, 652, 120, '#ff5a4a'), (360, 714, 150, '#5a8aff'), (950, 712, 200, '#4aff7a')]:
+    s.glow(x, y, rx, rx * .22, c, .45)
+  # Wolf (rot), Mittelgrund links
+  gW = s.lin('gw', [(0, '#ffb0a0'), (.45, '#ff5a4a'), (1, '#b8222a')]); gB = s.lin('gb', [(0, '#b8d4ff'), (.45, '#4a86ff'), (1, '#2240b0')])
+  gS = s.lin('gs', [(0, '#b8ffc8'), (.5, '#34d06a'), (1, '#127a3a')]); gF = s.lin('gf', [(0, '#fff2b0'), (.5, '#ffcc33'), (1, '#c88a10')])
+  def wisp(pts, col):
+    d = cr_path(pts); return f'<path d="{d}" stroke="{col}" stroke-width="10" fill="none" stroke-linecap="round" opacity=".12"/><path d="{d}" stroke="{col}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".4"/>'
+  s.add(wisp([(46, 596), (10, 590), (-20, 606)], '#ff7a6a') + wisp([(40, 646), (8, 650), (-20, 640)], '#ff7a6a'))
+  s.add(wisp([(256, 700), (220, 690), (190, 700), (160, 690)], '#7aa8ff') + wisp([(262, 660), (226, 650), (196, 656)], '#7aa8ff'))
+  s.add(wisp([(760, 708), (720, 700), (690, 712)], '#6aff9a'))
+  wo = 'translate(46 660) scale(1.05)'
+  s.add(spirit_glow(WOLF2, gW, '#ffd8d0', '#ff6a5a', wo))
+  s.add(f'<g transform="{wo}"><path d="M46 -64Q80 -68 112 -78" stroke="#ffc8b8" stroke-width="2.5" fill="none" opacity=".45"/><path d="M-20 -44Q-6 -56 14 -58" stroke="#ffc8b8" stroke-width="2" fill="none" opacity=".4"/>'
+        f'<path d="M140 -98L136 -92M131 -100L130 -94" stroke="#8a1414" stroke-width="3" stroke-linecap="round"/>'
+        f'<path d="M144 -84Q150 -88 156 -84Q150 -80 144 -84Z" fill="#fff4d0" stroke="{OL}" stroke-width="1.4"/><circle cx="176" cy="-71" r="3" fill="{OL}"/><path d="M158 -68Q166 -66 174 -66" stroke="{OL}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>')
+  # Baer (blau), vorne unten links
+  be = 'translate(248 712) scale(1.1)'
+  s.add(spirit_glow(BEAR, gB, '#d8e8ff', '#6aa0ff', be))
+  s.add(f'<g transform="{be}"><path d="M40 -96Q90 -108 130 -94" stroke="#b8d0ff" stroke-width="2.5" fill="none" opacity=".45"/>'
+        f'<circle cx="156" cy="-104" r="5" fill="#2a4aa8"/><circle cx="170" cy="-84" r="3.6" fill="#fff4d0" stroke="{OL}" stroke-width="1.5"/><circle cx="186" cy="-70" r="3" fill="{OL}"/>'
+        f'<path d="M174 -66Q180 -62 186 -64" stroke="{OL}" stroke-width="2" fill="none" stroke-linecap="round"/></g>')
+  # Schlange (gruen), vorne rechts: Schwanz links, Kopf rechts aufgerichtet
+  cl = [(760, 708), (810, 694), (866, 706), (930, 712), (996, 696), (1052, 682), (1094, 654), (1110, 618), (1100, 586)]
+  body = tube(cl, 3, 30)
+  s.add(spirit_glow(body, gS, '#d8ffe0', '#5aff8a'))
+  s.add(f'<path d="{cr_path([(x, y + 6) for x, y in cl[2:-1]])}" stroke="#b8ffc8" stroke-width="3" fill="none" stroke-dasharray="6 7" opacity=".45"/>')
+  head = 'M1084 594Q1074 566 1092 552Q1116 540 1132 556Q1142 572 1124 588Q1108 600 1084 594Z'
+  s.add(spirit_glow(head, gS, '#e0ffe8', '#5aff8a'))
+  s.add(f'<circle cx="1110" cy="562" r="3.6" fill="#fff4b0" stroke="{OL}" stroke-width="1.5"/><path d="M1110 560v4" stroke="{OL}" stroke-width="1.4"/>'
+        f'<path d="M1130 566Q1124 574 1112 576" stroke="{OL}" stroke-width="2" fill="none"/><path d="M1136 566l14 -2m0 0l6 -5m-6 5l6 5" stroke="#ff5a6a" stroke-width="2.2" fill="none" stroke-linecap="round"/>')
+  # Falke (gelb), fliegt oben rechts
+  fa = 'translate(1166 250) scale(.98)'
+  falcon = ('M0 -2Q-30 -34 -96 -30Q-62 -16 -40 -4Q-64 0 -86 14Q-46 14 -20 10Q-24 24 -18 42L0 28L18 42Q24 24 20 10'
+            'Q46 14 86 14Q64 0 40 -4Q62 -16 96 -30Q30 -34 0 -2Z')
+  s.add(f'<g class="b8-bob">' + spirit_glow(falcon, gF, '#fff4c8', '#ffd84a', fa)
+        + f'<g transform="{fa}"><path d="M-80 -26Q-50 -24 -24 -8M80 -26Q50 -24 24 -8M-70 10Q-44 8 -22 6M70 10Q44 8 22 6" stroke="#a87810" stroke-width="2" fill="none" opacity=".6"/>'
+        + f'<path d="M-11 -6Q-12 -26 0 -28Q12 -26 11 -6Q6 2 0 2Q-6 2 -11 -6Z" fill="#ffd84a" stroke="{OL}" stroke-width="3"/>'
+        + f'<circle cx="-5" cy="-17" r="2.6" fill="#fff8e0" stroke="{OL}" stroke-width="1.2"/><circle cx="5" cy="-17" r="2.6" fill="#fff8e0" stroke="{OL}" stroke-width="1.2"/>'
+        + f'<path d="M-3 -12L3 -12L0 -5Z" fill="#e08a1a" stroke="{OL}" stroke-width="1.4" stroke-linejoin="round"/></g></g>')
+  s.add(s.plant(1275, 724, 120, '#1e5050', '#123a3a', 6, 120))
+  s.add(s.motes(26, '#d8fff8', 0, 1280, 160, 660, glow=True))
+  s.vignette(.7)
   return s.svg()
 
 @scene
