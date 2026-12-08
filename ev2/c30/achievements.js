@@ -213,9 +213,9 @@ function achToastPos(box, stage){
       const r = e.getBoundingClientRect(); if(r.width && r.height && r.right > sr.right - 330 * k && r.bottom > sr.bottom - 260 * k) top = Math.min(top, r.top); }
     box.style.bottom = Math.round((sr.bottom - top) / k + 16) + 'px'; } catch(e){ box.style.bottom = ''; }
 }
-/* Ziel des Fluges: Hauptmenue-Knopf, auf der Karte das Medaillen-Symbol neben Stats, im Kampf der Stats-Knopf */
+/* Ziel des Fluges: Hauptmenue-Knopf, im Run (Karte und Kampf) das Medaillen-Symbol neben Stats */
 function achFlyTarget(){
-  const vis = q => { const e = document.querySelector(q); return e && e.offsetParent && e.getBoundingClientRect().width ? e : null; };
+  const vis = q => { const e = document.querySelector(q); return e && e.getBoundingClientRect().width ? e : null; };
   try { if(document.body.classList.contains('ontitle')) return vis('#tiAch'); } catch(e){}
   return vis('#achHud') || vis('#statsBtn') || vis('#tiAch');
 }
@@ -327,7 +327,7 @@ function achHudBtn(){
     return b; } catch(e){ return null; }
 }
 function achHudSync(){
-  try { const b = achHudBtn(); if(!b) return; const on = !!(ACH_DEFS.length && S.runActive && S.phase === 'map'); b.style.display = on ? '' : 'none';
+  try { const b = achHudBtn(); if(!b) return; const st = document.getElementById('statsBtn'); const on = !!(ACH_DEFS.length && S.runActive && st && st.getBoundingClientRect().width > 0); b.style.display = on ? '' : 'none';   // 08.12. Nutzer: auch im Kampf sichtbar (ueberall, wo Stats sichtbar ist)
     if(on){ const T = achTotals(), n = document.getElementById('achHudN'); if(n) n.textContent = T.got + '/' + T.all; } } catch(e){}
 }
 { const _ru = refreshUI; refreshUI = function(){ const r = _ru.apply(this, arguments); achHudSync(); return r; }; }
