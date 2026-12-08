@@ -163,21 +163,39 @@ def hunt():
   s.add(s.pines(18, 470, 180, 280, '#0e3036', ol='#08201e', sw=2))
   s.add(s.pines(8, 520, 260, 360, '#061a1c', dark='#020c0c', sw=3, skip=(240, 1040)))
   s.ridge(520, 12, s.lin('gr', [(0, '#1e4e44'), (1, '#061614')]), sw=3)
-  # vier leuchtende Faehrten
-  trail = ''
-  for (pts, c) in [([(40, 700), (180, 660), (330, 620), (500, 600)], '#7affe8'), ([(1240, 712), (1080, 670), (900, 640), (760, 610)], '#b8f8ff'),
-                   ([(300, 724), (420, 680), (560, 650), (640, 620)], '#8ad8ff'), ([(1000, 724), (880, 690), (760, 660), (680, 630)], '#c8fff0')]:
-    for i in range(len(pts) - 1):
-      for k in range(6):
-        t = k / 6; x = pts[i][0] + (pts[i + 1][0] - pts[i][0]) * t; y = pts[i][1] + (pts[i + 1][1] - pts[i][1]) * t
-        rr = 5 - (y < 640) * 1.5
-        trail += f'<ellipse cx="{n(x + (k % 2) * 6)}" cy="{n(y + (k % 2) * 4)}" rx="{n(rr * 1.3)}" ry="{n(rr * .7)}" fill="{c}" opacity=".7" class="shx-glint" style="animation-delay:-{(i * 6 + k) * .3:.1f}s"/>'
-  s.add(trail)
+  # Faehrten, jede laeuft sichtbar zu ihrem Tier
+  def paw(x, y, sc, col, ang):
+    return (f'<g transform="translate({n(x)} {n(y)}) rotate({n(ang)}) scale({sc:.2f} {sc * .55:.2f})"><ellipse cx="0" cy="3" rx="6" ry="5" fill="{col}"/>'
+            + ''.join(f'<ellipse cx="{dx}" cy="{dy}" rx="2.4" ry="2.8" fill="{col}"/>' for dx, dy in [(-6, -5), (-2, -9), (3, -9), (7, -5)]) + '</g>')
+  def steps(p0, p1, cnt, fn):
+    o = ''; ang = math.degrees(math.atan2(p1[1] - p0[1], p1[0] - p0[0])) + 90
+    for k in range(cnt):
+      t = k / (cnt - 1); x = p0[0] + (p1[0] - p0[0]) * t; y = p0[1] + (p1[1] - p0[1]) * t
+      side = 7 if k % 2 else -7; nx, ny = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+      o += fn(x + nx * side, y + ny * side, .75 + .45 * (y - 560) / 160, ang, k)
+    return o
+  tr = '<g class="shx-glint">'
+  # Wolf: Pfoten von der Mitte zum Wolf (Fuesse bei 250/668)
+  tr += steps((640, 714), (212, 700), 12, lambda x, y, sc, a, k: paw(x, y, sc * 1.1, '#7affe8', a))
+  # Baer: grosse Pfoten zum Baer (Fuesse bei 200/590)
+  tr += steps((540, 580), (204, 566), 9, lambda x, y, sc, a, k: paw(x, y, sc * 1.7, '#9ae8f0', a))
+  # Falke: dreizehige Krallen bis unter den Falken, dann Federn hinauf
+  def claw(x, y, sc, a, k):
+    return f'<path transform="translate({n(x)} {n(y)}) rotate({n(a)}) scale({sc:.2f} {sc * .6:.2f})" d="M0 6V-2M0 -2L-6 -10M0 -2V-12M0 -2L6 -10" stroke="#c8f0ff" stroke-width="2.6" stroke-linecap="round" fill="none"/>'
+  tr += steps((700, 650), (1104, 548), 11, claw)
+  tr += '</g>'
+  tr += f'<ellipse cx="1112" cy="540" rx="46" ry="12" fill="#a8e8ff" opacity=".35" class="shx-lglow"/>'
+  for k, (fx, fy, fr) in enumerate([(1112, 510, -20), (1124, 470, 30), (1106, 428, -10), (1126, 388, 25), (1114, 350, -30)]):
+    tr += f'<g class="b8-bob" style="animation-delay:-{k * .7:.1f}s"><path transform="translate({fx} {fy}) rotate({fr})" d="M0 -10Q6 -2 0 10Q-6 -2 0 -10ZM0 -10V12" fill="#d8f4ff" stroke="#7ad0ff" stroke-width="1.4" opacity="{.85 - k * .1:.2f}"/></g>'
+  tr += f'<path d="M1112 536Q1124 450 1116 330" stroke="#a8e8ff" stroke-width="3" fill="none" stroke-dasharray="2 10" stroke-linecap="round" opacity=".55"/>'
+  # Schlange: durchgehende S-Linie im Boden bis zur Schwanzspitze
+  sp = 'M600 718C660 690 700 722 760 704S860 676 900 700S980 722 1020 704S1056 690 1068 694'
+  tr += f'<path d="{sp}" stroke="#7affc8" stroke-width="12" fill="none" stroke-linecap="round" opacity=".14"/><path d="{sp}" stroke="#9affd8" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".75" class="shx-glint"/>'
+  s.add(tr)
   # Geister: Wolf und Baer links, Falke und Schlange rechts
-  s.add(f'<g opacity=".5">{glowshape(BEAR, "#3a9a9a", "#b8fff4", "#7affe8", .55, "translate(18 590) scale(.95)")}</g>')
-  s.add(glowshape(WOLF, '#5ad8c8', '#e8fffa', '#7affe8', .8, 'translate(70 668) scale(1.1)'))
-  s.add(f'<path d="M190 600l2 -4" stroke="#fff" stroke-width="4" stroke-linecap="round"/>')
-  s.add(f'<g class="b8-bob">{glowshape(FALCON, "#8ad8ff", "#f0ffff", "#a8e8ff", .85, "translate(1130 300) rotate(-8) scale(1.05)")}</g>')
+  s.add(f'<g opacity=".72">{glowshape(BEAR, "#3a9a9a", "#b8fff4", "#7affe8", .6, "translate(22 562) scale(.88)")}</g>')
+  s.add(glowshape(WOLF, '#5ad8c8', '#e8fffa', '#7affe8', .8, 'translate(40 694) scale(1.05)'))
+  s.add(f'<g class="b8-bob">{glowshape(FALCON, "#8ad8ff", "#f0ffff", "#a8e8ff", .85, "translate(1116 290) rotate(-8) scale(1.05)")}</g>')
   serp = 'M1060 706Q1000 680 1040 650Q1100 620 1160 650Q1210 676 1180 620Q1160 590 1196 570L1214 580Q1186 600 1200 630Q1230 690 1150 672Q1100 660 1066 676Q1050 690 1080 700Z'
   s.add(glowshape(serp, '#4ac8a0', '#e0fff4', '#7affc8', .8))
   s.add(f'<circle cx="1206" cy="576" r="3" fill="#fff"/>')
@@ -246,21 +264,22 @@ def fairyring():
   # Mondschein auf die Lichtung
   s.add(s.rays(380, -60, [58, 63, 68], 860, '#e8fff0', .12, 90))
   s.glow(640, 640, 640, 130, '#c8ffb0', .35)
-  # rahmende Baeume
-  for (x, w, flip) in [(70, 70, 1), (1210, 80, -1)]:
-    s.add(f'<path d="M{x - w} 724Q{x - w * .5} 560 {x - w * .45} 300L{x - w * .4} -20L{x + w * .4} -20L{x + w * .45} 300Q{x + w * .5} 560 {x + w} 724Z" fill="#2a1e14" stroke="{OL}" stroke-width="4"/>')
-    s.add(f'<path d="M{x - w * .2} 700Q{x - w * .25} 400 {x - w * .15} 100" stroke="#4a3620" stroke-width="4" fill="none" opacity=".6"/><path d="M{x + w * .15} 690Q{x + w * .2} 420 {x + w * .1} 60" stroke="#1a120a" stroke-width="5" fill="none"/>')
+  # Tiefenstaffelung (hinten -> vorne): Hintergrundwald, Lichtung mit Pilzring (y 560-680, Groesse nach Tiefe),
+  # Vordergrundstaemme links/rechts (stehen auf dem Boden bei y 706, verdecken was dahinter liegt), grosse Pilze ganz vorne (y 716).
+  ring = []
+  for i in range(20):
+    a = math.pi * 2 * i / 20 + .07
+    x, y = 640 + math.cos(a) * 450, 618 + math.sin(a) * 62
+    ring.append((y, x, .62 + (y - 556) / 124 * .5))
+  s.add(f'<ellipse cx="640" cy="618" rx="450" ry="62" fill="none" stroke="#d8ffb0" stroke-opacity=".3" stroke-width="3" stroke-dasharray="4 12"/>')
+  s.add(''.join(mushroom(s, x, y, sc) for y, x, sc in sorted(ring)))
+  for (x, w) in [(70, 66), (1214, 74)]:
+    s.add(f'<ellipse cx="{x}" cy="708" rx="{w * 1.9}" ry="16" fill="#061a0e" opacity=".55"/>')
+    s.add(f'<path d="M{x - w * 1.7} 708Q{x - w * .9} 700 {x - w * .7} 640Q{x - w * .5} 560 {x - w * .45} 300L{x - w * .4} -20L{x + w * .4} -20L{x + w * .45} 300Q{x + w * .5} 560 {x + w * .7} 640Q{x + w * .9} 700 {x + w * 1.7} 708Q{x + w * .6} 696 {x + w * .3} 704Q{x} 690 {x - w * .3} 704Q{x - w * .6} 696 {x - w * 1.7} 708Z" fill="#2a1e14" stroke="{OL}" stroke-width="4" stroke-linejoin="round"/>')
+    s.add(f'<path d="M{x - w * .2} 690Q{x - w * .25} 400 {x - w * .15} 100" stroke="#4a3620" stroke-width="4" fill="none" opacity=".6"/><path d="M{x + w * .15} 680Q{x + w * .2} 420 {x + w * .1} 60" stroke="#1a120a" stroke-width="5" fill="none"/>')
   s.add(s.crown(110, 20, 260, 120, ('#0e3020', '#17462c', '#24603a'), 20))
   s.add(s.crown(1180, 10, 280, 120, ('#0e3020', '#17462c', '#24603a'), 20))
-  # Pilzring (perspektivisch, vordere Pilze gross)
-  ring = []
-  for i in range(22):
-    a = math.pi * 2 * i / 22 + .07
-    x, y = 640 + math.cos(a) * 560, 620 + math.sin(a) * 70
-    ring.append((y, x, .7 + (y - 550) / 140 * .55))
-  s.add(f'<ellipse cx="640" cy="620" rx="560" ry="70" fill="none" stroke="#d8ffb0" stroke-opacity=".3" stroke-width="3" stroke-dasharray="4 12"/>')
-  s.add(''.join(mushroom(s, x, y, sc) for y, x, sc in sorted(ring)))
-  s.add(mushroom(s, 250, 716, 2.1) + mushroom(s, 190, 712, 1.4) + mushroom(s, 1060, 714, 1.9) + mushroom(s, 1130, 718, 1.3))
+  s.add(mushroom(s, 262, 718, 1.8) + mushroom(s, 330, 714, 1.15) + mushroom(s, 1030, 718, 1.7) + mushroom(s, 958, 712, 1.1))
   # Feenlichter
   for (x, y) in [(200, 470), (300, 400), (1000, 420), (1110, 500), (150, 560), (1180, 380), (960, 520), (340, 540)]:
     s.add(f'<g class="b8-bob" style="animation-delay:-{s.r(0, 4):.1f}s"><circle cx="{x}" cy="{y}" r="16" fill="#fff6b0" opacity=".25"/><path d="M{x} {y}q-12 -12 -16 -2q6 8 16 2zM{x} {y}q12 -12 16 -2q-6 8 -16 2z" fill="#e8fff8" opacity=".8"/><circle cx="{x}" cy="{y}" r="4" fill="#fffbe0"/></g>')
