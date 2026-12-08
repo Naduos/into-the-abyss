@@ -14,11 +14,11 @@ const ACH_VER = 1, ACH_KEY = 'abyssAch';
 const ACH_CATS = [
   {id:'general', name:'General'},
   {id:'difficulty', name:'Difficulty'},
-  {id:'abyssal', name:'Abyssal', tag:'×2.5', tip:'Score factor 2.5 or higher'},
   {id:'bosses', name:'Bosses'},
   {id:'elites', name:'Elites'},
   {id:'subclasses', name:'Classes'},
-  {id:'secret', name:'Secret'}];
+  {id:'secret', name:'Secret'},
+  {id:'abyssal', name:'Abyssal', tag:'×2.5', tip:'Score factor 2.5 or higher'}];   // 08.12. Nutzer: Abyssal als letzter Reiter
 const ACH_DEFS = [];          // noch leer: der Nutzer legt die Achievements fest
 const ACH_ABYSSAL = 2.5;      // Score-Faktor fuer die Kategorie Abyssal
 
@@ -235,33 +235,47 @@ function achFly(el, done){
     } catch(e){ done(false); } }, 230);
   } catch(e){ done(false); }
 }
+/* 08.12. Nutzer: Datum fest englisch ("Dec 8, 2026"), unabhaengig vom Browser-Locale */
+const ACH_MON = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+function achDate(ts){ const d = new Date(ts); return isNaN(d) ? '' : `${ACH_MON[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`; }
+/* 08.12. Nutzer: hoechstens 3 Popups gleichzeitig; weitere warten, bis eins verschwunden ist */
+const ACH_TST_MAX = 3;
+ACH.live = 0;
 function achToastTick(){
   clearTimeout(ACH.qT); ACH.qT = 0; if(!ACH.q.length) return;
+  if(ACH.live && !document.querySelector('#achToasts .ach-tst') && Date.now() - (ACH.liveT || 0) > 1500) ACH.live = 0;   // Sicherung, falls die Einblendungen von aussen entfernt wurden
+  if(ACH.live >= ACH_TST_MAX) return;                                                     // freier Platz meldet sich per rm()
   if(!achCalm()){ ACH.qT = setTimeout(achToastTick, 450); return; }
   const stage = document.getElementById('stage') || document.body; let box = document.getElementById('achToasts');
   if(!box){ box = document.createElement('div'); box.id = 'achToasts'; stage.appendChild(box); }
   achToastPos(box, stage);
-  const list = ACH.q.splice(0, 3), dwell = achInFight() ? 2300 : 3300;
+  const list = ACH.q.splice(0, ACH_TST_MAX - ACH.live), dwell = achInFight() ? 2300 : 3300;
+  ACH.live += list.length; ACH.liveT = Date.now();
   list.forEach((d, i) => setTimeout(() => {
     const el = document.createElement('div'); el.className = 'ach-tst';
     el.innerHTML = `<div class="ach-tst-ic">${achIconOf(d)}</div><div class="ach-tst-t"><small>${ACH_MEDAL(12)}Achievement unlocked</small><b>${d.name}</b><span>${d.desc || ''}</span></div>`;
     box.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
     if(i === 0) achSnd('unlock');
-    const rm = () => { el.remove(); const b = document.getElementById('achToasts'); if(b && !b.children.length) b.remove(); };
+    const rm = () => { if(el._gone) return; el._gone = 1; el.remove(); const b = document.getElementById('achToasts'); if(b && !b.children.length) b.remove();
+      ACH.live = Math.max(0, ACH.live - 1); if(ACH.q.length) setTimeout(achToastTick, 120); };
     setTimeout(() => achFly(el, ok => { if(ok) rm(); else { el.classList.remove('in'); el.classList.add('out'); setTimeout(rm, 450); } }), dwell);
   }, i * 380));
-  if(ACH.q.length) ACH.qT = setTimeout(achToastTick, 1600);
 }
 
 /* ---------- Galerie und Detailansicht ---------- */
 const ACHW = {cat:'all', detail:null};
 const achCatName = id => { const c = ACH_CATS.find(x => x.id === id); return c ? c.name : ''; };
 const achEsc = t => String(t == null ? '' : t).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
+const ACH_FLAME = '<svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 .5C12 6 18.5 10 18.5 19A8.5 8.5 0 0 1 1.5 19C1.5 13 6 11 7 6C8.5 9 9.5 10 10 .5Z" fill="#ff8a24" stroke="#3a1204" stroke-width="1.1"/><path d="M10 7C11.5 11.5 15.4 14 15.4 20A5.4 5.4 0 0 1 4.6 20C4.6 16 7.5 14.6 8 11.4C9 13.2 9.6 13 10 7Z" fill="#ffc04a"/><path d="M10 13C11 16 12.8 17.5 12.8 21A2.8 2.8 0 0 1 7.2 21C7.2 18.6 9 17.6 10 13Z" fill="#fff4c0"/><path d="M14.6 15Q16.2 17.6 15.8 20.4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".9" stroke-linecap="round"/></svg>';
+/* Pentagramm hinter dem Abyssal-Reiter: Doppelkreis, Stern, kleine Spitzen-Kerben */
+const ACH_PENT = `<svg class="ach-pent" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="45"/><circle r="39" class="th"/><path d="M0 39L-22.9 -31.6L37.1 12.1H-37.1L22.9 -31.6Z"/></svg>`;
 function achOpen(id){
   achClose(); achSnd('open'); ACHW.detail = id && achDef(id) ? id : null;
   const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'achWin';
-  w.innerHTML = `<div class="ach-box"><div class="ach-top"><h1>${ACH_MEDAL(28)}<span>Achievements</span></h1><button class="ach-x b-no" id="achX" title="Close (Esc)">&times;</button></div>
-    <div class="ach-sum"></div><div class="ach-tabs"></div><div class="ach-body"></div>
+  /* 08.12. Nutzer: Optik wie der Hard-Modifiers-Tempel (Saeulen, Fackeln, Runenlinie) */
+  w.innerHTML = `<div class="ach-box"><i class="ach-pil l"></i><i class="ach-pil r"></i><button class="ach-x b-no" id="achX" title="Close (Esc)">&times;</button>
+    <div class="ach-top"><i class="ach-torch">${ACH_FLAME}</i><h1>${ACH_MEDAL(30)}<span>Achievements</span></h1><i class="ach-torch r">${ACH_FLAME}</i></div>
+    <div class="ach-sum"></div><div class="ach-runes"><i></i><b></b><i></i></div><div class="ach-tabs"></div><div class="ach-body"></div>
     <div class="ach-foot"><button class="ach-close b-no" id="achClose">Close</button></div></div>`;
   stage.appendChild(w); document.body.classList.add('ach-open');
   w.addEventListener('pointerdown', e => e.stopPropagation());
@@ -282,7 +296,7 @@ function achProgHtml(d, sm){ const got = achGot(d.id), g = achGoal(d), n = Math.
 function achRenderDetail(w){
   const d = achDef(ACHW.detail), body = w.querySelector('.ach-body'); if(!d){ ACHW.detail = null; return achRender(); }
   const got = achGot(d.id), sec = d.hidden && !got, g = achGoal(d), n = Math.min(g, got ? g : achCount(d));
-  const when = got ? new Date(achLoad().got[d.id]).toLocaleDateString() : '';
+  const when = got ? achDate(achLoad().got[d.id]) : '';
   let list = '';
   if(!sec && typeof d.list === 'function'){
     let keys = []; try { keys = d.list(); } catch(e){}
@@ -304,7 +318,8 @@ function achRender(){
   w.querySelector('.ach-sum').innerHTML = `<div class="ach-sum-t"><b>${T.got} / ${T.all}</b> unlocked</div><div class="ach-bar"><i style="width:${pct}%"></i></div><div class="ach-pct">${pct}%</div>`;
   const tabs = [{id:'all', name:'All'}].concat(ACH_CATS);
   w.querySelector('.ach-tabs').innerHTML = tabs.map(c => { const t = achTotals(c.id === 'all' ? null : c.id);
-    return `<button class="ach-tab b-no${ACHW.cat === c.id ? ' on' : ''}" data-c="${c.id}"${c.tip ? ` title="${c.tip}"` : ''}>${c.name}${c.tag ? ` <em>${c.tag}</em>` : ''}<span>${t.got}/${t.all}</span></button>`; }).join('');
+    const aby = c.id === 'abyssal';
+    return `<button class="ach-tab b-no${aby ? ' aby' : ''}${ACHW.cat === c.id ? ' on' : ''}" data-c="${c.id}"${c.tip ? ` title="${c.tip}"` : ''}>${aby ? ACH_PENT : ''}<u>${c.name}${c.tag ? ` <em>${c.tag}</em>` : ''}</u><span>${t.got}/${t.all}</span></button>`; }).join('');
   w.querySelectorAll('.ach-tab').forEach(b => b.onclick = () => { ACHW.cat = b.dataset.c; ACHW.detail = null; achRender(); });
   if(ACHW.detail) return achRenderDetail(w);
   const L = ACH_DEFS.filter(d => ACHW.cat === 'all' || d.cat === ACHW.cat), body = w.querySelector('.ach-body');
@@ -312,7 +327,7 @@ function achRender(){
   const ord = d => achGot(d.id) ? 0 : (d.hidden ? 2 : 1);
   body.innerHTML = '<div class="ach-grid">' + L.slice().sort((a, b) => ord(a) - ord(b)).map(d => {
     const got = achGot(d.id), sec = d.hidden && !got, ic = sec ? achSecretIcon() : achIconOf(d);
-    const when = got ? new Date(achLoad().got[d.id]).toLocaleDateString() : '';
+    const when = got ? achDate(achLoad().got[d.id]) : '';
     return `<div class="ach-tile${got ? ' got' : ''}${sec ? ' sec' : ''}" data-id="${d.id}" tabindex="0"><div class="ach-ic-w">${ic}</div><div class="ach-tx"><b>${sec ? '???' : achEsc(d.name)}</b><span>${sec ? 'Secret achievement.' : achEsc(d.desc || '')}</span>
       ${!sec && !got ? achProgHtml(d) : ''}
       ${got ? `<div class="ach-done">Unlocked ${when}</div>` : ''}${!sec && d.reward ? `<div class="ach-rw">Reward: ${achEsc(d.reward)}</div>` : ''}</div></div>`; }).join('') + '</div>';
