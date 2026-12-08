@@ -6,7 +6,7 @@
    Phantom-Runde (halb durchsichtig, Nebelbeine), Riss in der Brust = Exposed, Kerzenflammen um den Hausherrn, Kerze brennt/erloschen.
    Maße und Animations-Gruppen wie bisher: EBA-Bilder (pv 'arm'/'back'), Citadel-Körper (<g class="cwpn cw-…"> mit gleichem Drehpunkt),
    Blood Acolyte als EA2-Körper (Kelch an der vorderen Hand). Eingehängt in ev2/c30.py nach rework_1208d.js (sonst nach rework_1208c.js). */
-const REWORK_1208E = {phantomduel:1, masterhouse:1, candleimp:1, herald:1, bloodacolyte:1, oilcan:1, boilerimp:1, pistonbrute:1, rustalchemist:1};
+const REWORK_1208E = {phantomduel:1, masterhouse:1, candleimp:0, herald:1, bloodacolyte:1, oilcan:1, boilerimp:0, pistonbrute:1, rustalchemist:1};
 (() => {
 const {pv, OL, n, mix, lt, dk, lg, rg, glowG, defs, P, C, E, limb, shade, line, shadow, glow, svg, uid, teeth} = EBA;
 const grp = (c, s, p) => EA2.grp(c, s, p);
