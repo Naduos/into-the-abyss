@@ -54,13 +54,14 @@ function cvRunAll(){
       const diff = (a, b) => ({dmg:a.hp - b.hp, blk:Math.max(0, a.blk - b.blk), aeg:Math.max(0, a.aeg - b.aeg)});
       cvPreAct(e, it);
       const s0 = grab(); let cancel = false;
-      if(it.dmg && e.c3traps && e.c3traps.length){
-        const L = e.c3traps.slice(); e.c3traps = []; const single = INVIS_SINGLE.has(atkOf(it) || 'normal');
+      const tx = it.dmg ? 0 : tauntExtra(e), itT = it.dmg ? it : tx && c3TauntTgt(e) ? trTauntIt(e, tx) : null;   // Taunt-Zusatzschlag loest Fallen genauso aus
+      if(itT && e.c3traps && e.c3traps.length){
+        const L = e.c3traps.slice(); e.c3traps = []; const single = INVIS_SINGLE.has(atkOf(itT) || 'normal');
         for(const t of L){
           if(e.dead || e.hp <= 0) break;
           const h = S.heroes[t.by] || null, D = C3_TRAPS[t.k]; if(!D) continue;
           const cr = t.cr; t.cr = null;                                    // Edelstein-Zusatz rechnen wir unten selbst (die Huelle von tb3 liefe sonst spaeter ausserhalb der Kopie)
-          try { const p = D.fire(h, e, t, {it, single}); if(p && p.catch) p.catch(() => {}); } catch(x){}   // in PREVIEW komplett synchron
+          try { const p = D.fire(h, e, t, {it:itT, single}); if(p && p.catch) p.catch(() => {}); } catch(x){}   // in PREVIEW komplett synchron
           if(t.k === 'decoy' && single) cancel = true;
           if(cr && !e.dead && e.hp > 0 && !(e.c3traps || []).includes(t)){ R.lightMax += cr.light || 0; const pa = S.actor; S.actor = h || pa; try { c3CarryHit(e, {...cr, light:0}); } finally { S.actor = pa; } }
         }
@@ -106,7 +107,7 @@ function trPlan(){
   const P = new Map(); if(PREVIEW || S.phase !== 'hero') return P;
   const SIM = cvSim();
   for(const e of alive()){
-    if(e.frozen || e.mindStun || e.intentDone || !e.intent || !e.intent.dmg || !(e.c3traps && e.c3traps.length)) continue;
+    if(e.frozen || e.mindStun || e.intentDone || !e.intent || !(e.intent.dmg || tauntExtra(e)) || !(e.c3traps && e.c3traps.length)) continue;
     if(e.intent.needsAegis && !e.status.aegis) continue;
     const st = e.status || {}, names = [], fx = [], cut = [], R = SIM.get(e), T0 = R && R.trap || {dmg:0, blk:0, aeg:0};
     for(const t of e.c3traps){
@@ -121,6 +122,9 @@ function trPlan(){
   }
   return P;
 }
+/* Taunt-Zusatzschlag: Wert nach den noch liegenden Fallen (Tripwire/Bear Trap/Snare mindern, Decoy 0); Vorschau und echter Schlag rechnen gleich */
+function c3TauntPrev(e, v){ const r = c3AtkMod(e, v); return r <= 0 && v > 0 && !c3TrapPending(e).some(t => t.k === 'decoy') ? 1 : r; }
+function trTauntIt(e, amount){ return {name:'Taunt strike', dmg:Math.max(1, Math.round(amount / (e.mult || 1))), atk:'normal', hits:1}; }
 const cvBlk = o => [o.blocked ? `${o.blocked} Block` : '', o.aeg ? 'breaks Aegis' : ''].filter(Boolean).join(', ');
 const trNote = o => (o.dmg || o.blocked || o.aeg ? `Trap: −${o.dmg}${cvBlk(o) ? ` (${cvBlk(o)})` : ''}${o.unc ? ` (+0–${o.light} random)` : ''}${o.lethal ? ' – dies to the trap, its attack is cancelled' : ''}` : '');
 const trCertain = o => !!(o && o.lethal);
@@ -153,13 +157,15 @@ function cvBarSeg(bar, u, cls, dmg, blk, lethal, skip){
 function trIntentMark(u){
   const it = u.el && u.el.querySelector('.intent'); if(!it || it.classList.contains('hidden')) return;
   it.classList.remove('trlethal'); it.querySelectorAll('.trold,.trmark').forEach(x => x.remove());
-  if(S.phase !== 'hero' || !u.intent || !u.intent.dmg || !(u.c3traps && u.c3traps.length) || u.intentDone) return;
+  const tx = u.intent && !u.intent.dmg ? tauntExtra(u) : 0;                 // Taunt-Zusatzschlag (kein eigener Angriff)
+  if(S.phase !== 'hero' || !u.intent || !(u.intent.dmg || tx) || !(u.c3traps && u.c3traps.length) || u.intentDone) return;
   const o = trPlan().get(u); if(!o) return;
   const hold = [u.c3traps, u.c3atkMul]; let v0 = null, v1 = null;
-  try { v1 = intentValue(u, u.intent.dmg); u.c3traps = []; delete u.c3atkMul; v0 = intentValue(u, u.intent.dmg); } catch(x){} finally { u.c3traps = hold[0]; if(hold[1] != null) u.c3atkMul = hold[1]; }
+  try { if(tx){ v0 = tx; v1 = c3TauntPrev(u, tx); } else { v1 = intentValue(u, u.intent.dmg); u.c3traps = []; delete u.c3atkMul; v0 = intentValue(u, u.intent.dmg); } } catch(x){} finally { u.c3traps = hold[0]; if(hold[1] != null) u.c3atkMul = hold[1]; }
   const ip = it.querySelector('.ip.atk'), cutK = o.cut.length && v0 != null && v1 != null && v0 !== v1;
   if(ip && cutK){
-    const tn = [...ip.childNodes].find(n => n.nodeType === 3 && n.textContent.trim() === String(v1));
+    const tn = [...ip.childNodes].find(n => n.nodeType === 3 && n.textContent.trim() === String(tx ? v0 : v1));
+    if(tn && tx) tn.textContent = String(v1);
     if(tn){ const s = document.createElement('s'); s.className = 'trold'; s.textContent = v0; const m = document.createElement('span'); m.className = 'trmark';
       const key = (u.c3traps.find(t => t.k === 'beartrap') || u.c3traps.find(t => ['tripwire', 'snare', 'decoy'].includes(t.k)) || {}).k; if(key){ try { m.innerHTML = C3_TRAP_SVG(key); } catch(x){} }
       ip.insertBefore(s, tn); ip.insertBefore(m, s); } }

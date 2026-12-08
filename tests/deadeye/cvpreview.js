@@ -36,5 +36,31 @@ await sc('leftover block ignored (block 30 now, none in turn)', async E=>{await 
 await sc('taunt-strike block9 absorbs 9', async E=>{D.H('knight').status.taunt=2; await cover(); D.intent(0,{name:'Guard',dmg:0,block:9});});
 await sc('burn5 + cover', async E=>{await cover(); E.status.burn=5; D.intent(0,{dmg:10});});
 await sc('burn+trap+cover+block6 +weakshooter', async E=>{D.H('ranger').status.weak=2; await cover(); trap(E,'groundtrap',{n:8,m:0,q:0}); E.status.burn=3; D.intent(0,{dmg:10,block:6});});
-return rows.map(r=>`${r.ok?'OK  ':'FAIL'} ${r.name} | pv ${r.pvTotal} real ${r.realLoss} dead:${r.real.dead} blk ${r.real.blkLoss} aeg ${r.real.aegLoss} | ${JSON.stringify(r.pv)}`);
+// ---- Taunt-Zusatzschlag + Fallen (08.12.): Vorschau (HP-Leiste, Tödlich, Bear-Trap-Markierung, incomingFor) gegen echten Zug ----
+const trows = [];
+const tst = async (name, trapKey, v, withCover, hp=100) => {
+  S.round = 1; D.fresh({ehp:100}); const E = D.E(0); alive().forEach(e=>{e.hp=e.maxHp=hp;}); D.silence();
+  const K = D.H('knight'); K.status.taunt = 2; K.block = 0;
+  if(withCover) await D.play('ranger','de_overwatch',{tgt:'knight'});
+  if(trapKey) c3SetTrap(D.H('assassin'), E, trapKey, v);
+  D.intent(0,{name:'Guard',dmg:0,block:4}); alive().slice(1).forEach(x=>{x.intentDone=true;}); alive().forEach(updateUnit); await D.sleep(150);
+  const tp = trPlan().get(E), plan = deCoverPlan().get(E);
+  const inc = incomingFor(K), tx = tauntExtra(E); globalThis.__d = JSON.stringify({h:K._incHits, o:alive().map(e=>[e.intentDone,e.intent&&e.intent.name,e.intent&&e.intent.dmg,tauntExtra(e)]), kst:K.status});
+  const ip = E.el.querySelector('.intent .ip.atk'), shown = ip ? ip.textContent.trim() : '', trold = !!E.el.querySelector('.intent .trold'), struck = E.el.querySelector('.intent').classList.contains('trlethal');
+  const barOn = ['trp','decov'].map(c=>{const d=E.el.querySelector('.hp .hpdot.'+c); return d&&d.classList.contains('on')?d.style.width:'-';}).join('/');
+  const pvE = (tp?tp.dmg:0) + (plan?plan.shot:0), g0 = D.H('assassin').gold, hp0 = E.hp, k0 = K.hp, tr0 = (E.c3traps||[]).length;
+  await D.endRound();
+  const realE = hp0 - Math.max(0, E.hp), realK = k0 - K.hp;
+  trows.push(`${(pvE===realE && inc===realK)?'OK  ':'FAIL'} ${name} | enemy pv ${pvE} real ${realE} | knight incoming pv ${inc} real ${realK} | intent shows ${shown} html ${E.el.querySelector('.intent .ip.atk')?.innerHTML.replace(/<svg.*?<\/svg>/gs,'§').slice(0,120)} (old-strike ${trold}) lethalMark ${struck} bar ${barOn} | dbg ${globalThis.__d} traps left ${(E.c3traps||[]).length} dead ${!!E.dead} gold+${D.H('assassin').gold-g0}`);
+};
+for(const cv of [false,true]){ const c = cv?' +cover':'';
+  await tst('no trap'+c, null, null, cv);
+  await tst('beartrap n6'+c, 'beartrap', {n:6,m:0,q:0}, cv);
+  await tst('springsnare n5'+c, 'springsnare', {n:5,m:2,q:0}, cv);
+  await tst('tripwire n4'+c, 'tripwire', {n:4,m:0,q:0}, cv);
+  await tst('snare purse'+c, 'snare', {n:3,m:0,q:0}, cv);
+  await tst('decoy q10'+c, 'decoy', {n:0,m:0,q:10}, cv);
+  await tst('groundtrap lethal'+c, 'groundtrap', {n:60,m:0,q:0}, cv, 30);
+}
+return trows.concat(rows.map(r=>`${r.ok?'OK  ':'FAIL'} ${r.name} | pv ${r.pvTotal} real ${r.realLoss} dead:${r.real.dead} blk ${r.real.blkLoss} aeg ${r.real.aegLoss} | ${JSON.stringify(r.pv)}`));
 })()

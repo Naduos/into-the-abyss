@@ -209,10 +209,18 @@ const deCoverNote = o => `Cover shot${o.K > 1 ? 's' : ''}: −${o.shot}${cvBlk(o
 .decovgain{position:absolute;left:50%;top:50%;margin:-32px 0 0 -32px;width:64px;height:64px;pointer-events:none;z-index:9;animation:decovgain .7s ease-out forwards}
 @keyframes decovgain{0%{opacity:0;transform:scale(1.9)}35%{opacity:1}100%{opacity:0;transform:scale(.8)}}`; document.head.appendChild(st); }
 /* Taunt-Zusatzschlag (Gegner ohne Angriff, z. B. Grave Warden mit Block/Taunt-Zug, trifft den Provokateur): Cover des Provokateurs schiesst auch dann */
-{ const _ts = tauntStrike; tauntStrike = async function(e){
+{ const _ts = tauntStrike; tauntStrike = async function(e, amount){
+    let args = arguments;
+    try { const h0 = e && !e.dead && c3TauntTgt(e);                                  // Fallen vor Cover und Schlag (wie beim normalen Angriff); jede Falle nur einmal
+      if(h0 && !h0.dead && e.c3traps && e.c3traps.length){
+        const w0 = !!e.status.weak; delete e.c3atkMul; const cancel = await c3TrapsFire(e, trTauntIt(e, amount));
+        let a = amount; if(e.c3atkMul != null) a = Math.round(a * e.c3atkMul); if(!w0 && e.status.weak) a = Math.round(a * WEAK_MULT); delete e.c3atkMul;
+        if(e.dead){ checkHeroDeaths(); return; }
+        if(cancel) return;
+        args = [e, Math.max(1, a)]; } } catch(x){ console.error(x); }
     try { const h = e && !e.dead && c3TauntTgt(e);
       if(h && !h.dead && h.hero && h.status.deCover > 0){ for(let i = 0, K = deShotsOf(deShooter(h)); i < K && !e.dead && h.status.deCover > 0; i++) await deCoverShot(h, e, i === 0); if(e.dead){ checkHeroDeaths(); return; } } } catch(x){ console.error(x); }
-    return _ts.apply(this, arguments); }; }
+    return _ts.apply(this, args); }; }
 /* Cover: nach der Falle, vor dem eigentlichen Angriff (Einhaengen in enemyAct: archer.py) */
 /* ---------- Rundenablauf: Mark-Abbau, Cover-Verfall, Machtkarten zu Zugbeginn ---------- */
 { const _rp = runPendingFx; runPendingFx = async function(){

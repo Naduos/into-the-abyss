@@ -899,7 +899,7 @@ R("""const tauntH = tauntH0 && !TAUNT_KEEPS.has(atkOf(it)) ? tauntH0 : null;""",
 R("""`Taunted: <b>${T.name}</b> on""", """`${duelH ? 'Duel' : 'Taunted'}: <b>${T.name}</b> on""")
 R("""if(tx && taunter === h)""", """if(tx && (c3DuelTaunter(e) || taunter) === h)""")
 # 06.12.: Sonderschaden ausserhalb von it.dmg (Marionettist Curtain Call) in der Helden-Schadensvorschau: Hook incExtraHits(e, h) -> Liste roher Treffer
-R("""if(tx && (c3DuelTaunter(e) || taunter) === h) list.push(hitFor(tx));""", """if(tx && (c3DuelTaunter(e) || taunter) === h) list.push(hitFor(tx));
+R("""if(tx && (c3DuelTaunter(e) || taunter) === h) list.push(hitFor(tx));""", """if(tx && (c3DuelTaunter(e) || taunter) === h){ const tx2 = c3TauntPrev(e, tx); if(tx2) list.push(hitFor(tx2)); }   // Taunt-Schlag nach noch liegenden Fallen
     try { if(typeof incExtraHits === 'function') for(const xv of incExtraHits(e, h)) list.push(hitFor(xv)); } catch(x){}""")
 R("""(u.hero ? !!et : !!tauntHero())""", """(u.hero ? !!et : !!tauntHero() && !c3DuelTaunter(u))""")
 
