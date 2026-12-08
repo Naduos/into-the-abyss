@@ -188,3 +188,6 @@ body.ach-open .ti-prof,body.ach-open .ti-lb{visibility:hidden}
 .ach-sf{display:flex;justify-content:flex-end}
 .ach-all{display:flex;align-items:center;gap:8px;padding:7px 18px;border-radius:10px;border:1px solid #5a4478;background:rgba(40,28,60,.8);color:#e9dcc0;font:700 13px Cinzel,serif;letter-spacing:1px;cursor:pointer}
 .ach-all:hover{border-color:#b48cff}
+/* 08.12.: Zähler als Abzeichen an der Ecke, damit der 164-px-Knopf nicht abschneidet */
+#titleScreen #tiAch{position:relative;overflow:visible}
+#titleScreen .ti-ach small{position:absolute;top:-9px;right:-10px;margin:0;font:700 11px Georgia,serif;padding:2px 7px;border-radius:10px;background:#2a1c10;border:1px solid #7a5a3a;color:#f3cd78;box-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none}
