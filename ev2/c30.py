@@ -62,6 +62,7 @@ _files += ['dbfaudit.js']   # 08.12.: Debuff-Audit Regel 12: fehlende DBF_FX/Kla
 _files += ['floatfx2.js']   # 06.12.: Schwebetexte Teil 2: 139 Muster -> Animation statt Text (Mapping FX2_MAP), muss die aeusserste floatText-Huelle bleiben
 _files += ['evlinecolor.js']   # 08.12.: Event-Optionskarten Zeilenfarben (gut/schlecht/Belohnung/neutral), Schalter AUS (EV_LINE_COLORS / localStorage abyssEvColors)
 _files += ['evbg_1208.js']   # 08.12.: 18 schwache Event-Szenenbilder neu gestaltet (Generator tools/gen_evbg_1208.py, Bewertung tools/evbg_2026-12-08.md)
+_files += ['elitebanner.js']   # 08.12.: keine Banner bei Elite-Gegnern (nur Bosse), zentral in banner(), Report tools/elitebanner_2026-12-08.md
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
