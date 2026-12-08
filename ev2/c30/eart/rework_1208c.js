@@ -4,7 +4,7 @@
    (Regel 17b): dunkle Kontur, Schattenseite, weiche Verläufe, sehr dezenter Glanz (Regel 1b), Nase mittig zwischen den Augen.
    Geister: halbtransparent nach unten, feine helle Kante. Fledermäuse: Flughäute mit Fingerknochen, Fell, Ohren.
    Gruppen ewf/ewb/edp für enemyfx.js. Eingehängt in ev2/c30.py direkt nach rework_1208.js. */
-const REWORK_1208C = {moaningwraith:1, banshee:1, shade:1, batmother:1, bloodbat:1, bones:1, imp:1};
+const REWORK_1208C = {moaningwraith:0, banshee:0, shade:0, batmother:1, bloodbat:1, bones:1, imp:1};
 (() => {
 const {OL, n, mix, lt, dk, lg, rg, defs, P, C, E, line, grp, limb} = EA2;
 /* Verlauf mit Deckkraft je Stopp: st = [[offset, farbe, deckkraft], ...] */
