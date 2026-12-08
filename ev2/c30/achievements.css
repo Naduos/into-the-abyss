@@ -212,3 +212,9 @@ body.ach-open .ti-prof,body.ach-open .ti-lb{visibility:hidden}
 /* 08.12.: Zähler als Abzeichen an der Ecke, damit der 164-px-Knopf nicht abschneidet */
 #titleScreen #tiAch{position:relative;overflow:visible}
 #titleScreen .ti-ach small{position:absolute;top:-9px;right:-10px;margin:0;font:700 11px Georgia,serif;padding:2px 7px;border-radius:10px;background:#2a1c10;border:1px solid #7a5a3a;color:#f3cd78;box-shadow:0 2px 6px rgba(0,0,0,.6);pointer-events:none}
+
+/* 08.12.: Einblendung anklickbar (oeffnet das Achievement) */
+#achToasts{pointer-events:none}
+#achToasts .ach-tst{pointer-events:auto;cursor:pointer}
+#achToasts .ach-tst:hover{border-color:#e6b86a;box-shadow:0 0 0 1px rgba(230,184,106,.5),0 6px 18px rgba(0,0,0,.55)}
+#achToasts .ach-tst.fly{pointer-events:none}
