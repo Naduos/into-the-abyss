@@ -28,7 +28,7 @@ function b2Old(h){                                   // -> {cardId: {target, opt
 
 // ---------- Bewertung eines Zustands (Team-Sicht) ----------
 const B2_EST = {ice:1.0, poison:1.1, burn:1.4, bleed:1.2, weak:2.6, vulnerable:3, brittle:1.6, mark:0.3, dream:0.55, taunted:1.5, stun:8, stunned:8, frozen:8, rust:1, drained:1.5, spotted:1, strings:1, prey:1, quarry:1, infection:1.2, plague:1.2, strength:-3.5, power:-2, regen:-1.5, thorns:-1.5};
-const B2_HST = {strength:4, power:2.5, guard:1.2, thorns:1.1, hot:1.5, regrowHeal:0.8, invis:3, deCover:0.7, momentum:1.1, swCloud:0.7, fury:1.3, depth:1.1, empower:0.4, taunt:0, payback:0.5, paybackNext:0.5, gcounter:0.5, krnext:0.6, counterhit:0.03, bulwark:0.2, veil:0.2, intangible:6, toughen:2, fortify:0.6, dmcombo:1.5, dmdelay:1.2, nbCadence:0.8, hunterBuff:0.6, thLuck:1, thStreak:0.8, thHotDice:0.6, dwLucid:0.6, dwReverie:1, acWhisper:1, sgSustain:0.3, divBastion:0.15, thornHalo:0.05, constel:0.6, hymn:0.6, arcaneFocus:1.2, spWolf:0.4, swIon:1, swSuper:1.5, raPortal:2.5};
+const B2_HST = {strength:4, power:2.5, guard:1.2, thorns:1.1, hot:1.5, regrowHeal:0.8, invis:3, deCover:0.7, momentum:1.1, swCloud:0.7, fury:1.3, depth:1.1, empower:0.4, taunt:0, payback:0.5, paybackNext:0.5, gcounter:0.5, krnext:0.6, counterhit:0.03, bulwark:0.2, veil:0.2, intangible:6, toughen:2, fortify:0.6, dmcombo:1.5, dmdelay:1.2, nbCadence:0.8, hunterBuff:0.6, thLuck:1, thStreak:0.8, thHotDice:0.6, dwLucid:0.6, dwReverie:1, acWhisper:1, sgSustain:0.3, divBastion:0.15, thornHalo:0.05, constel:0.6, hymn:0.6, arcaneFocus:1.2, spWolf:0.4, swIon:1, swSuper:1.5, raPortal:2.5, sgPlatinum:9, sgRiot:3, sgHypeTrain:3, sgHaters:3, sgWorldTour:9, sgChart:7, sgMetro:4, sgPoly:12, sgStagePres:7, sgPrism:9, sgSuperstar:6, sgShowGo:5, sgCurtain:7, sgGoat:9, sgMagnum:5, sgLegends:6, sgDrive:2, sgLament:1, sgMelancholy:1};
 const B2_FLAGLIKE = 15;                                // größere Zahlen sind meist Prozent-/Zählerwerte: wie ein Flag behandeln
 function b2HpVal(u, hp){ const x = Math.max(0, Math.min(1, hp / u.maxHp)); return u.maxHp * (x + 0.5 * (1 - (1 - x) * (1 - x))); }
 function b2Threat(e){
@@ -120,10 +120,13 @@ const B2SPEC = {
   dreamweaver: (h, live) => live.reduce((a, e) => a + 0.9 * Math.min(e.status.dream || 0, 12), 0),
   tidecaller: (h) => (h.servants || []).reduce((a, s) => a + 9 + 0.4 * (s.hp || 0), 0) + 1.2 * Math.min(h.status.depth || 0, 40),
   // Singer
-  melody: (h) => typeof sgS === 'function' ? 1.2 * Math.min(sgS(h).cheer || 0, 20) : 0,
-  dissrapper: (h) => typeof sgS === 'function' ? 0.8 * Math.min(sgS(h).cheer || 0, 20) + 0.8 * Math.min(sgS(h).boo || 0, 20) : 0,
-  popidol: (h) => { if(typeof sgS !== 'function') return 0; const g = sgS(h); const sp = (S.sgSpot || []).map(id => S.heroes[id]).filter(u => u && !u.dead);
-    return 1.1 * Math.min(g.cheer || 0, 40) + sp.reduce((a, u) => a + 6 + Math.min(12, b2Dps(u) / Math.max(1, S.fight || 1) / 6), 0); },
+  melody: (h) => 0,
+  dissrapper: (h) => { if(typeof sgS !== 'function') return 0; const g = sgS(h), need = typeof sgNeed === 'function' ? sgNeed(h) : 10, c = g.cheer || 0, b = g.boo || 0, m = Math.max(c, b) * 10 / need;
+    return 1.3 * (Math.min(c, 14) + Math.min(b, 14)) + 0.13 * m * m + (m >= 7 && Math.min(c, b) < 3 ? 3 : 0); },     // Cheer/Boo zählen mehr, nahe der Schwelle (Ovation/Shutdown) überproportional, ein Stapel bleibt unter 5 (sonst Tumult)
+  popidol: (h) => { if(typeof sgS !== 'function') return 0; const g = sgS(h); const sp = (typeof sgSpotAll === 'function' ? sgSpotAll() : []); const L = living();
+    const tot = L.reduce((a, u) => a + b2Dps(u), 0) || 1, per = typeof sgStarPer === 'function' ? sgStarPer(h) : 4, star = Math.floor((g.cheer || 0) / per);
+    const spv = u => { const share = b2Dps(u) / tot; return (4 + 16 * share) * (1 + star / 3) * Math.min(3, 1 + (u.status.sgSpotT || 0) * 0.4); };
+    return 1.1 * Math.min(g.cheer || 0, 40) + sp.reduce((a, u) => a + spv(u), 0); },
 };
 function b2SpiritFit(h, sp){                           // Druide: passender Geist für die Lage (Bär = viel eingehender Schaden, Reh = Verletzte, Spinne/Wolf = Angriff)
   if(!sp) return 0;
@@ -228,13 +231,24 @@ function b2Options(s){
   if(s.style === 'both') return ['steal|plunder', 'heal|plunder', 'steal|pierce', 'heal|pierce', 'transfer|plunder'];
   const L = DRUNK_OPTS[s.style]; return L && L.length > 1 ? L.map(o => o.id) : [null];
 }
+function b2MelPick(h){                                  // Melodie wählen: Kosten-Ersparnis für die Handkarten, Lage (Verletzte, Debuffs), sonst Drive (Might für alle, stapelt jede Runde)
+  const act = h.sgMel || [], L = living(), cand = (typeof SG_MELS !== 'undefined' ? SG_MELS : ['melancholy', 'drive', 'lament']).filter(m => !act.includes(m)); if(!cand.length) return null;
+  const cat = c => { const d = cardD(c); return (d.ax && d.ax.sgCat) || (d.type === 'buff' && d.buff ? 'buff' : null); };
+  const MAP = {cleanse:'melancholy', buff:'drive', heal:'lament'}, save = {melancholy:0, drive:0, lament:0};
+  for(const c of h.hand){ const m = MAP[cat(c)]; if(m && stats(c).cost >= 2) save[m] += 2.2; }
+  for(const c of [...(h.draw || []), ...(h.discard || [])]){ const m = MAP[cat(c)]; if(m && stats(c).cost >= 2) save[m] += 0.3; }
+  const miss = L.reduce((a, u) => a + Math.max(0, 1 - u.hp / u.maxHp), 0), low = L.some(u => u.hp < u.maxHp * 0.35);
+  let deb = 0; for(const u of L) for(const k of HERO_DEBUFF_KEYS) deb += Math.min(u.status[k] || 0, 4);
+  const sc = {drive: 3 + 2.5 * L.length + save.drive, lament: 1.5 * L.length + 7 * miss + (low ? 8 : 0) + save.lament, melancholy: (deb ? 1.5 : 0) + 2.2 * Math.min(deb, 6) + save.melancholy};
+  return cand.sort((a, b) => sc[b] - sc[a])[0];
+}
 async function b2HeroTurn(h){
   // Sonderentscheidungen ohne Karte
   if(h.m2pick){ const v = h.m2pick.kind === 'halo' ? (living().some(u => u.hp < u.maxHp * 0.5) ? 'unstable' : 'focused') : b2BestSpirit(h);
     B2USE(h.spec, 'pick:' + v); B2LOG(h, 'm2pick ' + v); return {t:'m2pick', h:h.id, v}; }
-  if(h.sgEnc && typeof sgS === 'function'){ const ok = sgS(h).cheer >= h.sgEnc.cost && alive().length && (h.sgEnc.cost <= 3 || sgS(h).cheer >= 10 || alive().some(e => e.boss));
+  if(h.sgEnc && typeof sgS === 'function'){ const ok = sgS(h).cheer >= h.sgEnc.cost && alive().length && (h.sgEnc.cost <= 4 || sgS(h).cheer >= h.sgEnc.cost + 6 || alive().some(e => e.boss));
     B2USE(h.spec, ok ? 'encore' : 'encoreNo'); return {t: ok ? 'sgencore' : 'sgencno', h:h.id}; }
-  if(h.spec === 'melody' && typeof sgMelCanPick === 'function' && sgMelCanPick(h)){ const o = b2OldStepFor(h); if(o && o.t === 'sgmel'){ B2USE(h.spec, 'melody:' + o.m); return o; } }
+  if(h.spec === 'melody' && typeof sgMelCanPick === 'function' && sgMelCanPick(h)){ const m = b2MelPick(h); if(m){ B2USE(h.spec, 'melody:' + m); B2LOG(h, 'melody ' + m); return {t:'sgmel', h:h.id, m}; } }
   const old = b2Old(h);
   const base = await b2Sim(null, null); if(!base) return {t:'end', h:h.id};
   const V0 = base.v;
@@ -285,6 +299,9 @@ function b2CardScore(h, key){                          // Wert einer neuen Karte
   const d = CARDS[key]; if(!d) return -9;
   let v = 1 + 1.3 * B2_R.indexOf(d.rarity);
   if(d.spec && d.spec === h.spec) v += 1.5;
+  if(h.spec === 'melody' && key === 'sgpolyphony') v += 3;                                   // zwei Melodien pro Runde
+  if(h.spec === 'dissrapper' && ['sgplatinum', 'sgworldtour', 'sgriot', 'sgdoubletime', 'sgroast', 'sgcallresp'].includes(key)) v += 1.5;   // Schwellen schneller, beide Seiten, mehrere Ziele
+  if(h.spec === 'popidol' && ['sgchart', 'sgcharttopper', 'sgprismatic', 'sgstepinto', 'sgsuperstar', 'sgstagepres'].includes(key)) v += 1.2;
   const n = c3DeckLen(h), types = {}; for(const c of h.deck){ const t = CARDS[c.key] && CARDS[c.key].type; types[t] = (types[t] || 0) + 1; }
   const tp = d.type;
   if(tp === 'buff') v += (types.buff || 0) < 3 ? 1.2 : -0.5;
@@ -442,8 +459,9 @@ function b2Track(){
     if(sp === 'deadeye'){ M(sp, 'coverMax', heroList().reduce((a, u) => a + (u.status.deCover || 0), 0), 1); M(sp, 'markMax', alive().reduce((a, e) => Math.max(a, e.status.mark || 0), 0), 1); }
     if(sp === 'dreamweaver') M(sp, 'dreamMax', alive().reduce((a, e) => Math.max(a, e.status.dream || 0), 0), 1);
     if(sp === 'templar'){ M(sp, 'thornsMax', h.status.thorns || 0, 1); if(h.status.taunt && !P.taunt) M(sp, 'taunt', 1); P.taunt = !!h.status.taunt; }
-    if(sp === 'popidol'){ const on = (S.sgSpot || []).filter(id => id !== h.id).join(','); if(on && on !== P.spot) M(sp, 'spotlightAlly', 1); P.spot = on; if(typeof sgS === 'function') M(sp, 'cheerMax', sgS(h).cheer || 0, 1); }
-    if(sp === 'dissrapper' && typeof sgS === 'function'){ M(sp, 'cheerMax', sgS(h).cheer || 0, 1); M(sp, 'booMax', sgS(h).boo || 0, 1); }
+    if(sp === 'popidol'){ const on = (S.sgSpot || []).filter(id => id !== h.id).join(','); if(on && on !== P.spot) M(sp, 'spotlightAlly', 1); P.spot = on; if(on) M(sp, 'spotRounds', 1); if(typeof sgS === 'function') M(sp, 'cheerMax', sgS(h).cheer || 0, 1); }
+    if(sp === 'dissrapper' && typeof sgS === 'function'){ const g = sgS(h); M(sp, 'cheerMax', g.cheer || 0, 1); M(sp, 'booMax', g.boo || 0, 1);
+      if(g.last && g.last !== P.last){ M(sp, g.last.k === 'ovation' ? 'ovation' : g.last.k === 'shutdown' ? 'shutdown' : 'tumult', 1); P.last = g.last; } }
     if(sp === 'melody' && typeof sgS === 'function'){ M(sp, 'melodies', (h.sgMel || []).length, 1); }
     if(sp === 'barbarian' && typeof krStage === 'function') M(sp, 'stageMax', krStage(h), 1);
     if(sp === 'drunkmaster' || sp === 'nightfighter' || sp === 'gladiator'){ if(h.status.taunt && !P.taunt) M(sp, 'taunt', 1); P.taunt = !!h.status.taunt; }
