@@ -66,7 +66,7 @@ C3H.crowdpleaser = {post:async (h, c, s, d, K) => { if(K.killed) c3Gold(h, K.gcU
 
 /* ======================= MAGE ======================= */
 c3Add({
-  c3_overflow:{name:'Overflowing Light', rarity:'epic', cost:3, type:'skill', allyTarget:true, exhaust:true, ax:{c3:'overflow', c3p:50, c3q:15}, up:{ax:{c3p:25, c3q:5}}, upText:'75%, max 20', c3kw:['Radiance'],
+  c3_overflow:{name:'Overflowing Light', rarity:'epic', cost:3, type:'skill', allyTarget:true, exhaust:true, ax:{c3:'overflow', c3p:50, c3q:30}, up:{ax:{c3p:25, c3q:10}}, upText:'75%, max 40', c3kw:['Radiance'],
     c3txt:(s, x, b) => [`For this fight, ${C3V(x, b, 'c3p')}% of the target's overheal becomes <b>Radiance</b> (max ${C3V(x, b, 'c3q')}): bonus damage on its next Attack's first hit.`]},
   c3_patientlight:{name:'Patient Light', rarity:'uncommon', cost:1, type:'skill', heal:5, allyTarget:true, cel:true, ax:{retain:1, c3ret:'heal', c3n:2, c3q:6}, up:{heal:2}, upText:'Heal 7',
     c3txt:(s, x, b) => [`+${C3V(x, b, 'c3n')} heal per turn retained (max +${C3V(x, b, 'c3q')}).${s.c3retN ? ` <b class="up">Retained: ${s.c3retN}</b>` : ''}`]},
@@ -176,3 +176,6 @@ C3H.brood = {need:h => servantsOf(h).length >= 2 ? '' : 'You need at least 2 Ser
   post:async (h, c, s) => { const sv = c3Strongest(h); if(!sv) return; const rest = servantsOf(h).filter(x => x !== sv); if(!rest.length) return;
     const add = rest.reduce((a, x) => a + (x.atk || 0), 0) + s.ax.c3n; h.servants = [sv]; sv.atk = (sv.atk || 0) + add;
     if(!PREVIEW) floatText(h, `${SERVANTS[sv.key].name} devours ${rest.length}! +${add}`, 'crit-f'); gainDepth(h, rest.length); updateUnit(h); }};
+
+/* 09.12. (Nutzer): Sleep Paralysis (Cthulhu's Dreamweaver) ist jetzt Epic */
+CARDS.sleepparalysis.rarity = 'epic';

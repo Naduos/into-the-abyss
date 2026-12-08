@@ -35,7 +35,7 @@ c3Add({
     c3txt:() => ['Choose: lose all Guard, gain 1 Power and 2 Fury per stack.', 'Or: lose all Power, gain 1 Guard per stack (max 6), then heal 5 per stack.']},
   ko_tricked:   {name:'Tricked You', rarity:'epic', cost:3, type:'buff', buff:{key:'koTricked', n:1}, buffText:'You gain double Fury for every hit you take.', buffTextUp:'You gain double Fury for every hit you take <b class="up">and 1 Power</b>.', up:{buffN:1}, upText:'+1 Power per hit'},
   ko_overcharge:{name:'Overcharge', rarity:'epic', cost:2, type:'skill', selfOnly:true, power:2, ax:{c3:'koover'}, up:{fury:2}, upText:'Gain 2 Fury',
-    c3txt:() => ['Next Counter Punch is delayed 1 turn, then uses all Fury: +10% damage per Fury above 10.']},
+    c3txt:() => ['The next time your Counter Punch would fire, it is delayed 1 turn instead. Then it uses all Fury: +10% damage per Fury above 10.']},
   ko_fff:       {name:'FURY FURY FURY', rarity:'epic', cost:5, type:'skill', selfOnly:true, exhaust:true, ax:{c3:'kofff'}, up:{cost:-1, delayed:true}, upText:'Costs 4, Delayed',
     c3txt:() => ['This turn: every card a hero plays gives you 1 Fury.']},
   ko_triple:    {name:'Double, No Triple', rarity:'epic', cost:2, type:'skill', selfOnly:true, fury:2, ax:{c3:'kotriple'}, up:{delayed:true}, upText:'Delayed',
@@ -94,7 +94,7 @@ Object.assign(STATUS, {
   koDown:{icon:'koDownIcon', flag:true, tip:() => 'Down With All of You: your next Counter Punch hits ALL enemies.'},
   koAoe:{icon:'koDownIcon', flag:true, tip:() => 'Your Counter Punch hits ALL enemies for the rest of the fight.'},
   koTricked:{icon:'koTrickIcon', tip:n => `Tricked You: double Fury for every hit you take${n >= 2 ? ', and +1 Power' : ''}.`},
-  koOver:{icon:'koOverIcon', flag:true, tip:() => 'Overcharge: Counter Punch delayed one turn; it then uses all your Fury (+10% damage per Fury above 10).'},
+  koOver:{icon:'koOverIcon', flag:true, tip:n => n === 2 ? 'Overcharge: your Counter Punch is delayed and fires at the end of next turn. It then uses all your Fury (+10% damage per Fury above 10).' : 'Overcharge: the next time your Counter Punch would fire (10 Fury), it is delayed one turn instead. It then uses all your Fury (+10% damage per Fury above 10).'},
   koTimes:{icon:'koTimesIcon', tip:n => `Your next Counter Punch is repeated ${n === 2 ? '1 more time' : (n - 1) + ' more times'} with its original damage (all buffs included). If the target dies, the repeats hit the next enemy.`},
   koFeint:{icon:'koFeintIcon', flag:true, tip:() => 'Feint: your next Counter Punch ignores Block and Aegis.'},
   koFocused:{icon:'koFocusIcon', flag:true, tip:() => 'Focus: the next Counter Punch hits this enemy.'},
@@ -112,7 +112,7 @@ GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit t
   ['koInvulIcon', 'Invulnerable', 'Takes no damage while it lasts.']);
 /* ---------- Mechanik ---------- */
 function koLastBonus(h){ return h && h.koLast ? 2 * ((h.koPowGain || 0) + (h.koGuardLost || 0) + (h.koHpLost || 0)) : 0; }
-function koFightReset(h){ if(!h || !h.hero) return; h.koDmgBy = {}; h.koFocus = null; h.koTimes = 0; h.koPowGain = 0; h.koGuardLost = 0; h.koHpLost = 0; h.koLast = false; h.koFeint = false; h.koOver = false; h.koDelayR = null; h.koAM = false; h.koFFF = null; h.koPrep = false; h.koPrepE = 0; h.koLockR = null; h.koCornerHeal = 0; h.koPrepR = null; h.koPrepTurn = false; h.koFightK = S.fight; }
+function koFightReset(h){ if(!h || !h.hero) return; h.koDmgBy = {}; h.koFocus = null; h.koTimes = 0; h.koPowGain = 0; h.koGuardLost = 0; h.koHpLost = 0; h.koLast = false; h.koFeint = false; h.koOver = false; h.koOverD = false; h.koDelayR = null; h.koAM = false; h.koFFF = null; h.koPrep = false; h.koPrepE = 0; h.koLockR = null; h.koCornerHeal = 0; h.koPrepR = null; h.koPrepTurn = false; h.koFightK = S.fight; }
 gainFury = function(h, n, src){
   if(!h || h.dead || h.spec !== 'knockout') return;
   if(src === 'hit'){ if(h.status.koTricked){ n *= 2; if(h.status.koTricked >= 2) applyStatus(h, 'power', 1); } if(h.koPrep) applyStatus(h, 'sgDrawNext', 1); }
@@ -121,7 +121,7 @@ gainFury = function(h, n, src){
 };
 const koSync = h => { if(!h || !h.hero || h.spec !== 'knockout') return; const st = h.status, set = (k, v) => { if(v) st[k] = v; else delete st[k]; };
   if(h.koFightK !== S.fight) koFightReset(h);
-  set('koTimes', h.koTimes >= 2 ? h.koTimes : 0); set('koFeint', h.koFeint ? 1 : 0); set('koOver', h.koOver ? 1 : 0); set('koAM', h.koAM ? 1 : 0); set('koLast', h.koLast ? 1 : 0);
+  set('koTimes', h.koTimes >= 2 ? h.koTimes : 0); set('koFeint', h.koFeint ? 1 : 0); set('koOver', h.koOver ? (h.koOverD ? 2 : 1) : 0); set('koAM', h.koAM ? 1 : 0); set('koLast', h.koLast ? 1 : 0);
   set('koFFF', h.koFFF && h.koFFF.r === S.round ? 1 : 0); set('koPrep', h.koPrep ? 1 : 0); set('koLock', h.koLockR != null && S.round <= h.koLockR ? h.koLockR - S.round + 1 : 0);
   if(inCombat() && !st.fury) st.fury = 0; };
 { const _uu5 = updateUnit; updateUnit = function(u){ try { if(!PREVIEW && u && u.hero && u.spec === 'knockout') koSync(u); } catch(e){} return _uu5.apply(this, arguments); }; }
@@ -201,7 +201,7 @@ knockoutPunch = async function(h){                                      // Count
   if(nHits && !h.dead){ if(!h.koHpG || h.koHpG.f !== S.fight) h.koHpG = {f:S.fight, n:0};   // 08.12. (Nutzer): hoechstens +3 Max HP pro Kampf
     if(h.koHpG.n < KO_HP_CAP){ h.koHpG.n++; h.maxHp += 1; h.hp += 1; if(!PREVIEW) floatText(h, '+1 Max HP', 'heal-f'); } }   // +1 Max HP pro Einsatz
   if(h.status.koDown) delete h.status.koDown;
-  h.koFocus = null; h.koTimes = 0; h.koFeint = false; h.koLast = false; h.koAM = false; h.koOver = false; h.koOverFury = 0;
+  h.koFocus = null; h.koTimes = 0; h.koFeint = false; h.koLast = false; h.koAM = false; h.koOver = false; h.koOverD = false; h.koOverFury = 0;
   (S.enemies || []).forEach(e => { if(e.status.koFocused){ delete e.status.koFocused; updateUnit(e); } });
   S.actor = prevActor; updateUnit(h);
   for(const e of S.enemies) if(e.boss && !e.dead) await checkBossPhase(e);
@@ -359,6 +359,7 @@ async function koFireOnce0(h){                                           // gena
 }
 checkPunchInner = async function(h){
   while(!h.dead && h.spec === 'knockout' && (h.status.fury || 0) >= FURY_NEED && alive().length){
+    if(h.koOver && !h.koOverD){ h.koOverD = true; h.koDelayR = S.round; updateUnit(h); }   // Overcharge: Schlag ab 10 Fury um eine Runde verzoegert, Buff bleibt bis zum Schlag
     if(h.koDelayR != null){ const ok = S._koEnd ? S.round >= h.koDelayR + 1 : S.round >= h.koDelayR + 2; if(!ok) break; h.koDelayR = null; }
     h.koOverFury = h.status.fury; h.status.fury = 0;                  // 02.12.: gesamte Fury wird verbraucht updateUnit(h);
     await knockoutPunch(h);
@@ -412,7 +413,7 @@ Object.assign(C3H, {
     if(o === 'kTG'){ const g = h.status.guard || 0; if(!g) return; delete h.status.guard; h.koGuardLost = (h.koGuardLost || 0) + g; applyStatus(h, 'power', g); gainFury(h, 2 * g, 'card'); }
     else { const p = h.status.power || 0; if(!p) return; delete h.status.power; const room = Math.max(0, 6 - (h.status.guard || 0)), g = Math.min(room, p); if(g) applyStatus(h, 'guard', g); if(p > g) heal(h, 5 * (p - g)); }
     updateUnit(h); }},
-  koover:{post:async (h) => { h.koOver = true; h.koDelayR = S.round; updateUnit(h); }},
+  koover:{post:async (h) => { h.koOver = true; updateUnit(h); }},   // scharf: verzoegert den naechsten Schlag erst, wenn er bei 10 Fury ausloesen wuerde
   kofff:{post:async (h, c) => { h.koFFF = {r:S.round, cid:c.id}; updateUnit(h); }},
   kolast:{post:async (h, c, s) => { h.koLast = true; const f = h.status.fury || 0; if(f < FURY_NEED) gainFury(h, FURY_NEED - f, 'card');
     const loss = Math.min(Math.round(h.maxHp * .25), Math.max(0, (h.hp || 0) - 1)); if(loss > 0){   /* 07.12.: kann dich nicht toeten (hoechstens bis 1 HP) */ const pa = S.actor; S.actor = null; loseHP(h, loss, 'dmg'); S.actor = pa; }
