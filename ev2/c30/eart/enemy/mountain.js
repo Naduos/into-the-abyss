@@ -276,4 +276,4 @@ EA2_BODY.pebblet = Pl => { const id = Pl.id, st = Pl.m || '#aaa294', G = '#7aa83
   return {svg:`${d}${shadow(60, 42)}${grp('ewb', back, [96, 62])}${legs}${torso}${grp('edp', head, [hx, hy + 4])}${pebbles}${grp('ewf', front, [28, 60])}`,
     f:[18, 118], b:[104, 112], h:[hx, hy - 16], pf:[28, 60], pb:[96, 62], noHands:1}; };
 })();
-EA2_ART_FIX.pebble = {body:'pebblet'};
+EA2_ART_FIX.pebble = {body:'pebblet', scale:1.05};   /* 08.12.: größer (ca. 70 % der Körperhöhe des Dwarf Thane), vorher .62 */

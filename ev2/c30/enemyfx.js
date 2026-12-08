@@ -300,7 +300,7 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
 
   /* ---------- Tod: Figur vergeht, Teilchen im Thema, eigenes Teil fällt weg ---------- */
   const THEME_BITS = {wood:[['leaf', 5], ['splinter', 3]], night:[['puff', 4], ['soul', 1]], bones:[['bone', 4], ['puff', 2]], stone:[['rock', 4], ['chip', 4]], sand:[['grain', 14], ['sand', 3]]};
-  function partFly(L, e, sel, mv, z, gy){
+  function partFly(L, e, sel, mv, z, gy, rl = 1){   /* rl: Rollweg-Faktor (großer Kopf rollt weiter, Drehung passend) */
     const s = sSvg(e), el = s && s.querySelector('.' + sel); if(!el) return; const sr = rect(s), pr = rect(el); if(!sr || !pr) return;
     const vb = s.viewBox.baseVal, ov = document.createElementNS(NS, 'svg'); ov.setAttribute('width', sr.width); ov.setAttribute('height', sr.height);
     ov.setAttribute('viewBox', `${vb.x} ${vb.y} ${vb.width} ${vb.height}`); ov.setAttribute('overflow', 'visible'); ov.style.cssText = 'display:block;overflow:visible';
@@ -309,7 +309,7 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
     const ox = pr.left + pr.width / 2 - sr.left, oy = pr.top + pr.height / 2 - sr.top; d.style.transformOrigin = `${ox}px ${oy}px`;
     e.el.classList.add('efh-' + sel);
     const x0 = sr.left, y0 = sr.top, fall = gy - (pr.top + pr.height * .75), kf = (pts, o) => d.animate(pts.map(([x, y, r, op = 1]) => ({transform:`translate(${x0 + x}px,${y0 + y}px) rotate(${r}deg)`, opacity:op})), o);
-    if(mv === 'roll') kf([[0, 0, 0], [12 * z, fall * .6, 50], [40 * z, fall, 200], [78 * z, fall, 400, 0]], {duration:T(950), easing:'cubic-bezier(.3,.3,.6,1)', fill:'forwards'});
+    if(mv === 'roll') kf([[0, 0, 0], [12 * z * rl, fall * .6, 50], [40 * z * rl, fall, 200], [78 * z * rl, fall, 400, 0]], {duration:T(950), easing:'cubic-bezier(.3,.3,.6,1)', fill:'forwards'});
     else if(mv === 'fly') kf([[0, 0, 0], [30 * z, -50 * z, 300], [64 * z, -70 * z, 600, 0]], {duration:T(700), fill:'forwards'});
     else if(mv === 'drop') kf([[0, 0, 0], [6 * z, fall, 8], [8 * z, fall - 6 * z, 4], [10 * z, fall, 10], [10 * z, fall, 10, 0]], {duration:T(900), easing:'cubic-bezier(.5,0,.8,1)', fill:'forwards'});
     else if(mv === 'float') kf([[0, 0, 0], [10 * z, -30 * z, -20], [24 * z, -70 * z, 20, 0]], {duration:T(1000), fill:'forwards'});
@@ -333,7 +333,7 @@ ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.
       else { const d = div(L, html, x, y); fly(d, x, y, x + sgn * 20 * z, gy, T(700), {fade:.8, spin:sgn * 200, delay:T(k * 30)}); }
     } });
     const part = D.part || (sSvg(e) && (sSvg(e).querySelector('.ewo') ? 'ewo' : sSvg(e).querySelector('.eww') ? 'eww' : sSvg(e).querySelector('.edp') ? 'edp' : null));
-    if(part) try { partFly(L, e, part, D.mv || 'fall', z, gy); } catch(x){}
+    if(part) try { partFly(L, e, part, D.mv || 'fall', z, gy, D.rl || 1); } catch(x){}
   }
 
   /* ---------- Hooks ---------- */
@@ -419,7 +419,7 @@ Object.assign(ENEMYFX.CFG, {
   avalanchegolem:{m:'punch', p:'f', imp:['chips', '#c8d4e2'], snd:'rock', d:{t:'stone', bits:[['snow', 6, '#f2f8ff'], ['rock', 3, '#c8d4e2']], part:'edp', mv:'roll', v:'snow'}},
   crystalgolem: {m:'punch', p:'f', proj:['crystal', '#7ac8f0'], mz:[.12, .7], imp:['shards', '#c8f0ff'], snd:'crystal', d:{t:'stone', bits:[['shard', 7, ['#7ac8f0', '#c8f0ff']], ['chip', 2, '#3a8ac8']], part:'edp', mv:'roll', v:'crystal'}},
   cutthroat:    {m:'slash', p:'fb', imp:['slash', '#c84a4a'], snd:'swish', d:{t:'stone', bits:[['chip', 4, '#6a5a4a'], ['snow', 2, '#f2f8ff']], part:'eww', mv:'fly', v:'helm'}},
-  pebble:       {m:'punch', p:'f', imp:['chips', '#a8a098'], snd:'rock', s:.8, d:{t:'stone', bits:[['chip', 5, '#a8a098'], ['rock', 1, '#8a8278']], part:'edp', mv:'roll'}},
+  pebble:       {m:'punch', p:'f', imp:['chips', '#a8a098'], snd:'rock', d:{t:'stone', bits:[['chip', 6, '#a8a098'], ['rock', 2, '#8a8278']], part:'edp', mv:'roll', rl:1.35}},
   /* ---------- Sengende Wüste ---------- */
   cactusguard:  {m:'bash', p:'f', imp:['stab', '#f2e8c8'], snd:'thud', d:{t:'sand', bits:[['spike', 5, '#f2e8c8'], ['grain', 12, '#d8b070'], ['sand', 2, '#d8b070']], part:'ewo', mv:'roll', v:'plant'}},
   scarabshield: {m:'stab', p:'f', imp:['thud', '#5aa8e8'], snd:'thud', d:{t:'sand', bits:[['shard', 6, ['#2a5a9a', '#5aa8e8']], ['grain', 12, '#d8b070'], ['sand', 2, '#d8b070']], part:null, v:'shell'}},
