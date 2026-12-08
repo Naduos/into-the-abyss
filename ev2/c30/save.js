@@ -485,6 +485,7 @@ function c3SnapScreen(){
     else if(ph === 'biome') showBiomeIntro();
     else if(ph === 'deeper') showDeeperChoice();
   } catch(e){ console.warn('snapshot screen', e); }
+  try { if(S.phase === 'hero') pickLocalHero(); } catch(e){}          // 08.12.: S.active ist lokal (nicht im Schnappschuss) – eigenen Helden wählen, sonst bleibt die Hand leer
   refreshUI(); try { renderHand(); } catch(e){} try { postFlow(); } catch(e){}
 }
 function c3SnapApply(sn){
@@ -496,6 +497,25 @@ function c3SnapApply(sn){
   for(const [k, , set] of C3_SNAP_EXTRA) if(k in xs) set(xs[k]);
   if(!PREVIEW){ c3SnapUnits(); if(!FASTFWD && !C3SV.resuming) c3SnapScreen(); }
   return stateHash() === sn.hash;
+}
+
+/* 08.12.: Notlösung, wenn die Aktionen im Raum nicht nachspielbar sind: Schnappschuss (Karte) herstellen und nur die Aktionen
+   bis einschließlich der Wegwahl nachspielen – man steht am Anfang des Raums (Kampf ab Zug 1, Event-Startbild, Shop, Lager),
+   nicht auf der Karte davor. Klappt auch das nicht, bleibt der Schnappschuss (Karte) als letzte Stufe. */
+async function c3ResumeRoomStart(sv, setLog){
+  if(!c3SnapApply(sv.snap) && !c3SaveOlder(sv)) return false;
+  setLog();
+  const drain = async () => { if(!qRunning && Q.length) runQueue(); for(let n = 0; (qRunning || Q.length) && n < 4000; n++) await new Promise(r => setTimeout(r, 25)); };
+  for(const a of sv.acts){
+    if(S.phase !== 'map' || !S.runActive) break;
+    logAct(a); Q.push(a); await drain();
+  }
+  if(S.phase === 'map' || qRunning || Q.length || !S.runActive){         // Raum nicht betreten: zurück auf den Schnappschuss
+    alog('continue: room start not reachable, back to the room snapshot (map)');
+    const ok = c3SnapApply(sv.snap) || c3SaveOlder(sv); setLog(); return ok;
+  }
+  alog(`continue: restarted room ${S.room || 0} (${S.phase}) from the room snapshot + ${NET.seq - sv.base} actions`);
+  return true;
 }
 
 /* ---------- Fortsetzen aus Schnappschuss (Spielstand v2) ---------- */
@@ -517,20 +537,23 @@ async function c3ResumeSnap(sv){
   const setLog = () => { NET.log = []; if(full) full.forEach((a, i) => { NET.log[i + 1] = a; }); else NET.log[1] = sv.start; NET.seq = sv.base; NET.runStart = 1; };
   FASTFWD = true;
   try {
-    if(!c3SnapApply(sv.snap)) why = 'room snapshot differs';
+    if(!c3SnapApply(sv.snap) && !c3SaveOlder(sv)) why = 'room snapshot differs';   // nach einem Update kann der Prüfwert selbst anders gerechnet sein
     else {
       setLog(); stage = 'rest';
       for(const a of sv.acts){ logAct(a); Q.push(a); }
       if(!qRunning) runQueue();
       for(let n = 0; (qRunning || Q.length) && n < 24000; n++) await new Promise(r => setTimeout(r, 25));
-      ok = !!S.runActive && stateHash() === sv.hash;
-      if(!ok) why = !S.runActive ? 'run not active after replay' : `state differs after the last ${sv.acts.length} actions`;
+      const same = stateHash() === sv.hash, stuck = qRunning || Q.length;
+      /* 08.12.: nach einem Update darf der nachgespielte Raum leicht abweichen (neue Werte) – man bleibt trotzdem im Raum */
+      ok = !!S.runActive && !stuck && (same || c3SaveOlder(sv));
+      if(ok && !same) alog(`continue: save from build ${sv.build}, state after replay differs slightly (game updated) – continuing in the room`);
+      if(!ok) why = !S.runActive ? 'run not active after replay' : stuck ? 'replay did not finish' : `state differs after the last ${sv.acts.length} actions`;
     }
   } catch(e){ why = 'error: ' + String(e && e.message || e).slice(0, 100); console.error(e); }
-  if(!ok && stage === 'rest'){                                          // Rückfall: Raum-Schnappschuss ohne die letzten Aktionen
-    alog(`continue: replaying the last ${sv.acts.length} actions failed (${why}), back to the room snapshot (room ${sv.snap.room})`);
+  if(!ok && stage === 'rest'){                                          // Rückfall: Raumbeginn (Schnappschuss + nur die Aktionen bis zum Betreten des Raums)
+    alog(`continue: replaying the last ${sv.acts.length} actions failed (${why}), back to the start of room ${sv.room}`);
     try { if(raw) c3StoreSet(K + '.bak', raw); } catch(e){}
-    try { ok = c3SnapApply(sv.snap); setLog(); sv.fellBack = true; if(!ok) why = 'room snapshot differs'; } catch(e){ ok = false; why = 'error: ' + String(e && e.message || e).slice(0, 100); }
+    try { ok = await c3ResumeRoomStart(sv, setLog); sv.fellBack = true; if(!ok) why = 'room snapshot differs'; } catch(e){ ok = false; why = 'error: ' + String(e && e.message || e).slice(0, 100); }
   }
   FASTFWD = false; if(stg) stg.style.display = '';
   while(performance.now() - t0 < MIN) await new Promise(r => setTimeout(r, 40));
@@ -556,6 +579,6 @@ async function c3ResumeSnap(sv){
   c3SnapScreen();
   await c3LoadHide();
   refreshUI(); c3SaveNow();
-  if(sv.fellBack) setTimeout(() => toast(`Your run continues at the start of room ${S.room || 1}. The last moves could not be replayed.`), 1200);
+  if(sv.fellBack) setTimeout(() => toast(S.phase === 'map' ? `Your run continues on the map before room ${(S.room || 0) + 1}. The last moves could not be replayed.` : `Your run continues at the start of room ${S.room || 1}. The last moves could not be replayed.`), 1200);
   else if(sv.coop) toast('Run continued. Invite your friends via Menu → Players.');
 }

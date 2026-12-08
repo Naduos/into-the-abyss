@@ -190,7 +190,8 @@ function c3SnapDone(d, t0, prevHash){
   const pend = NET.pend; NET.pend = {};
   Object.keys(pend).map(Number).filter(q => q > d.q).sort((x, y) => x - y).forEach(q => guestReceive(q, pend[q]));
   try { if(document.querySelector('#overlay.show #panel .c3cu')) $('#overlay').classList.remove('show'); } catch(e){}
-  refreshUI(); try { postFlow(); } catch(e){}
+  try { if(S.phase === 'hero') pickLocalHero(); } catch(e){}          // 08.12.: Einstieg mitten im Kampf – eigenen Helden wählen (Hand sichtbar)
+  refreshUI(); try { renderHand(); } catch(e){} try { postFlow(); } catch(e){}
   alog(`coop: took over the host's state (${d.why}), action ${d.q}, room ${S.room || 0}, ${Math.round(performance.now() - t0)} ms`);
   if(d.why === 'desync'){ toast('Resynced with host'); try { NET.g && NET.g.emit('dsfix', {q:d.q, hh:STATE_HASH[d.q], mine:prevHash, ok:true}).catch(() => {}); } catch(e){} }
   else toast(S.party.some(mine) ? 'You joined the run.' : 'You joined the run – the host can give you heroes.');
@@ -263,3 +264,10 @@ function c3JoinWatch(){                                                   // Gas
     return r; }; }
 { const _ln3 = leaveNet; leaveNet = async function(){ NET.c3jwOn = false; clearInterval(NET.c3jw); NET.c3jw = null; NET.c3fullTry = {}; return _ln3.apply(this, arguments); }; }
 { const _sd = c3SnapDone; c3SnapDone = function(){ NET.c3jf = false; NET.c3lj = null; return _sd.apply(this, arguments); }; }
+/* 08.12.: nach einer Helden-Zuteilung mitten im Kampf (Gast steigt ein / Host übernimmt) den eigenen Helden wählen,
+   sonst zeigt die Hand weiter den Helden eines anderen Spielers. Nur lokale Anzeige (S.active ist nicht im Zustand). */
+{ const _exA = execute; execute = async function(a){
+    const r = await _exA.apply(this, arguments);
+    try { if(a && a.t === 'assign' && !PREVIEW && !FASTFWD && S.phase === 'hero'){ const cur = S.heroes[S.active];
+      if(!cur || !mine(cur.id) || cur.dead){ pickLocalHero(true); renderHand(); refreshUI(); } } } catch(e){}
+    return r; }; }
