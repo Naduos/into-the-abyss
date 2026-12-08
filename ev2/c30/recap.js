@@ -273,7 +273,7 @@ function recapShow(won, instant){
   { const f = rs.ef;
     if(f){ let ic = '', nm = '';
       if(f.k === 'gem' && GEM_TYPES[f.ty]){ const g = {type:f.ty, tier:f.ti, fleeting:!!f.fl, id:'rcef'}; ic = `<div class="rc-hgem">${gemSVG(g, 40)}</div>`; nm = gemTitle(g); }
-      else if(f.k === 'card' && CARDS[f.key]){ ic = `<svg width="40" height="40" viewBox="0 0 54 54">${CARD_ART[f.key] || ''}</svg>`; nm = cardName({key:f.key, upgraded:!!f.up, foil:!!f.fo}); }
+      else if(f.k === 'card' && CARDS[f.key]){ ic = `<svg width="40" height="40" viewBox="0 0 54 54">${CARD_ART[f.key] || ''}</svg>`; nm = cardName({key:f.key, upgraded:!!f.up, foil:!!f.fo, gems:[]}); }
       if(nm) HL.push(['Best event find', ic, `<b>${rcEsc(nm)}</b>${f.ev ? ' from ' + rcEsc(f.ev) : ''}`, `${S.heroes[f.h] && D.length > 1 ? rcEsc(heroLabel(f.h)) + ', ' : ''}Room ${f.r}${rcBiomeName(f.b) ? ', ' + rcEsc(rcBiomeName(f.b)) : ''}`]); } }
   // ----- Aufbau -----
   const guest = S.mode === 'guest';
