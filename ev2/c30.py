@@ -76,7 +76,7 @@ _js += '\n' + open(_D + 'hardmode.js').read()   # 07.12.: Hard wirksam (+5 % HP/
 _js += '\n' + open(_D + 'hardmods.js').read()   # 07.12.: Hard-Modifier-Wirkungen (9 Stueck, S.diffMods)
 _js += '\n' + open(_D + 'dotscale.js').read()   # 07.12.: Gegner-DoTs auf Helden +1 Stapel pro Biomstufe (enemyDotBonus)
 _js += '\n' + open(_D + 'diffhud.js').read()   # 07.12.: Schwierigkeit + Modifiers sichtbar (Topbar, Recap-Kopf)
-_js += '\n' + open(_D + 'fxtiers.js').read()   # 08.12.: ENTWURF Stufen-Animationen (Gem-Fusion Stufe fuer Stufe, Score-Aufbau im Recap), Schalter AUS (FX_TIERS / localStorage abyssFxTiers)
+_js += '\n' + open(_D + 'fxtiers.js').read()   # 08.12.: Stufen-Animationen (Gem-Fusion Stufe fuer Stufe, Score-Aufbau im Recap, Score-Kachel klickbar), Standard AN (localStorage abyssFxTiers='0' = aus)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 07.12.: Come and Get It (Knockout) – Schadensvorschau: Treffer entfernen kein Guard, geben +1 Guard (+Granite Chin)

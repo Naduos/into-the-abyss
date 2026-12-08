@@ -1,11 +1,12 @@
-/* ===== 08.12.: FX_TIERS (ENTWURF, Schalter Standard AUS: window.FX_TIERS / localStorage abyssFxTiers='1') =====
+/* ===== 08.12.: FX_TIERS (eingebaut, Standard AN; localStorage abyssFxTiers='0' schaltet aus) =====
    Formensprache der Hart-Modus-Modifikatoren (Stufen a..d, Linien zeichnen sich per stroke-dashoffset, Glut/Risse, Faktor mit zwei Nachkommastellen):
    1) Edelstein-Fusion: der neue Edelstein steigt Stufe fuer Stufe auf (Common bis zur Ergebnisstufe), je Stufe Farbsprung, Ringsegment,
       Einrast-Puls und leiser, aufsteigender Ton; Prismatic mit eigenem Abschluss. 1,3 bis 2,5 s, Klick ueberspringt.
    2) Recap: Score-Aufbau aus den echten lbBreakdown-Teilen (Kaempfe/Elites/Bosse/andere Raeume/Stuerze/Sieg/alle Biome),
       dann Faktoren (Schwierigkeit, Hart-Modifier) als Stufen auf den Multiplikator, Gesamtscore zaehlt hoch und rastet ein. Klick ueberspringt/schliesst.
+   3) Score-Kachel im Recap ist klickbar und zeigt die Auflistung erneut (nur lokal).
    Nur Anzeige: kein Spielzustand, kein rng(), keine Netz-Nachricht -> koop-sicher. */
-window.FX_TIERS = (() => { try { return localStorage.getItem('abyssFxTiers') === '1'; } catch(e){ return false; } })();
+window.FX_TIERS = (() => { try { return localStorage.getItem('abyssFxTiers') !== '0'; } catch(e){ return true; } })();
 const FXT_RAR = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'prismatic'];
 const fxtOn = () => !!window.FX_TIERS && !(typeof FASTFWD !== 'undefined' && FASTFWD);
 /* ---------- Klang: weich, Sinus/Dreieck, Tonhoehe steigt je Stufe; Pegel wie fuse/reveal (0.05) ---------- */
@@ -108,6 +109,10 @@ if(!document.getElementById('fxtCss')){ const st = document.createElement('style
 .fxs-box.t-c .fxs-emb,.fxs-box.t-d .fxs-emb{opacity:1}
 .fxs-emb i{position:absolute;bottom:-6px;border-radius:50%;background:#ff8a3a;box-shadow:0 0 6px 1px #ff5a1a;animation:fxsEmb linear infinite}
 @keyframes fxsEmb{0%{transform:translate(0,0);opacity:0}10%{opacity:.9}70%{opacity:.5}100%{transform:translate(var(--dx),-330px);opacity:0}}
+.rc-st.fxs-tile{cursor:pointer;border-radius:10px;transition:background .15s,box-shadow .15s}
+.rc-st.fxs-tile:hover,.rc-st.fxs-tile:focus-visible{background:rgba(255,215,130,.07);box-shadow:inset 0 0 0 1px rgba(236,217,164,.35),0 0 14px rgba(255,200,90,.18);outline:none}
+.rc-st.fxs-tile:hover b{color:#ffe9a8;text-shadow:0 0 8px rgba(255,200,90,.45)}
+.rc-st.fxs-tile small:after{content:'';display:inline-block;width:5px;height:5px;margin:0 0 1px 6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(-45deg);opacity:.7}
 .fxs-skip{position:absolute;right:14px;bottom:8px;font:600 10px Inter,sans-serif;letter-spacing:1.4px;color:#6e6284;text-transform:uppercase}
 `; document.head.appendChild(st); }
 
@@ -213,7 +218,7 @@ function fxtScoreParts(won){
 }
 const fxtTier = (m, n) => m < .999 ? 'e' : !n ? 'a' : m >= 2.5 ? 'd' : m >= 2.0 ? 'c' : 'b';   // wie diffTier, dazu e = unter x1.00 (Easy)
 const fxtFmt = n => (Math.round(n) || 0).toLocaleString('en-US');
-function fxtScoreFx(won, host){
+function fxtScoreFx(won, host, replay){
   const P = fxtScoreParts(won); if(!P) return;
   const el = document.createElement('div'); el.className = 'fxs ' + (won ? 'win' : 'lose'); el.id = 'fxsScore';
   let emb = ''; for(let i = 0; i < 14; i++){ const d = 4 + (i * 7) % 4, s = 2 + i % 3; emb += `<i style="left:${4 + (i * 37) % 92}%;width:${s}px;height:${s}px;animation-duration:${d}s;animation-delay:${-(i * 1.3) % d}s;--dx:${(i % 5 - 2) * 10}px"></i>`; }
@@ -231,7 +236,7 @@ function fxtScoreFx(won, host){
     <div class="fxs-tot"><small>Total score</small><b>0</b><svg class="fxs-tring" viewBox="0 0 100 100" preserveAspectRatio="none">${rk}</svg></div>
     <div class="fxs-skip">Click to skip</div></div>`;
   host.appendChild(el); requestAnimationFrame(() => el.classList.add('on'));
-  const stB = host.querySelectorAll('.rc-st')[2] && host.querySelectorAll('.rc-st')[2].querySelector('b'); if(stB) stB.style.visibility = 'hidden';   // Recap-Score erst nach dem Aufbau zeigen
+  const stB = host.querySelectorAll('.rc-st')[2] && host.querySelectorAll('.rc-st')[2].querySelector('b'); if(stB && !replay) stB.style.visibility = 'hidden';   // Recap-Score erst nach dem Aufbau zeigen
   const box = el.querySelector('.fxs-box'), bv = el.querySelector('.fxs-bv'), mx = el.querySelector('.fxs-mx'), tb = el.querySelector('.fxs-tot b');
   const timers = [], at = (ms, f) => timers.push(setTimeout(f, ms));
   const NOTES = won ? [57, 60, 62, 64, 67, 69, 72] : [55, 57, 60, 62, 63, 65, 67], MN = won ? [64, 67, 69, 72, 74, 76, 79] : [60, 62, 63, 65, 67, 70, 72];
@@ -273,13 +278,24 @@ function fxtScoreFx(won, host){
     RS.forEach(r => { r.getAnimations().forEach(a => a.cancel()); r.style.opacity = 1; r.style.transform = 'none'; });
     MS.forEach(t => { t.getAnimations().forEach(a => a.cancel()); t.style.opacity = 1; t.style.transform = 'none'; });
     bv._stop = true; bv.textContent = fxtFmt(P.base); mx.textContent = '×' + P.f.toFixed(2); setTier(P.f, P.mul.length > 1 ? P.mul.length - 1 : (P.f > 1.001 ? 1 : 0));
-    tb.style.opacity = 1; lock(); at(1400, close); };
-  at(T + 1700, close);
-  at(T, () => { state = 1; });
+    tb.style.opacity = 1; lock(); done(); };
+  const done = () => { state = 1; const k = el.querySelector('.fxs-skip'); if(k) k.textContent = 'Click to close'; };
+  if(!replay) at(T + 1700, close);   // erster Aufbau schliesst selbst, erneut geoeffnet bleibt die Auflistung bis zum Klick
+  at(T, done);
   el.addEventListener('pointerdown', e => { e.stopPropagation(); if(state === 0) skip(); else close(); });
   window._fxtScoreLast = {P, T:T + 1700};
 }
+/* Score-Kachel (3. Kachel im Recap-Kopf): Klick/Enter zeigt den Score-Aufbau erneut; Schliessen fuehrt zurueck, der Recap bleibt stehen */
+function fxtScoreTile(won, host){
+  const t = host.querySelectorAll('.rc-st')[2]; if(!t || t.classList.contains('fxs-tile')) return;
+  try { if(!fxtScoreParts(won)) return; } catch(e){ return; }
+  t.classList.add('fxs-tile'); t.dataset.tip = 'Show score breakdown'; t.setAttribute('role', 'button'); t.tabIndex = 0;
+  const open = e => { e.stopPropagation(); if(host.querySelector('.fxs')) return; try { if(typeof hideTip === 'function') hideTip(); } catch(x){} try { fxtScoreFx(won, host, true); } catch(x){ console.warn('fxtiers score', x); } };
+  t.addEventListener('click', open);
+  t.addEventListener('keydown', e => { if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(e); } });
+}
 { const _rs = recapShow; recapShow = function(won, instant){
     const r = _rs.apply(this, arguments);
+    if(fxtOn()){ try { const host = document.getElementById('rcp'); if(host) fxtScoreTile(won, host); } catch(e){} }
     if(fxtOn() && !instant){ try { const host = document.getElementById('rcp'); if(host && !host.querySelector('.fxs')) setTimeout(() => { if(host.isConnected && !host.querySelector('.fxs')) try { fxtScoreFx(won, host); } catch(e){ console.warn('fxtiers score', e); } }, 450); } catch(e){} }
     return r; }; }
