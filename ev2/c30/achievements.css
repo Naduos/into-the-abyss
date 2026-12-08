@@ -1,0 +1,74 @@
+/* Achievements (08.12.) */
+/* Hauptmenue: "How to play" und "Achievements" teilen sich die schmale Zeile */
+#titleScreen .ti-row-slim{width:340px;gap:10px}
+#titleScreen .ti-row-slim .ti-slim{width:auto;flex:1 1 0;min-width:0;letter-spacing:1.5px;white-space:nowrap;padding-left:6px;padding-right:6px}
+#titleScreen .ti-row-slim #tiTut{flex:0 0 150px}
+#titleScreen #tiAch{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+#titleScreen .ti-ach .ach-medal{flex:none;filter:drop-shadow(0 1px 1px #000)}
+#titleScreen .ti-ach small{font:700 11px Georgia,serif;letter-spacing:0;color:#e6c884;padding:1px 6px;border-radius:8px;background:rgba(0,0,0,.35);margin-left:1px}
+#titleScreen .ti-ach small[hidden]{display:none}
+#titleScreen .ti-ach:hover:not(:disabled){border-color:#e6b86a}
+#titleScreen .ti-ach:hover .ach-medal{transform:rotate(-8deg) scale(1.08)}
+#titleScreen .ti-ach .ach-medal{transition:transform .18s}
+body.ach-open .ti-prof,body.ach-open .ti-lb{visibility:hidden}
+
+/* Galerie (Optik wie Leaderboard-Fenster) */
+#achWin{position:absolute;inset:0;z-index:95;display:flex;align-items:center;justify-content:center;background:rgba(6,4,10,.84);font-family:Cinzel,serif;color:#e9dcc0;animation:achFade .18s ease-out}
+@keyframes achFade{from{opacity:0}to{opacity:1}}
+#achWin .ach-box{width:900px;height:640px;display:flex;flex-direction:column;gap:12px;padding:22px 30px 18px;border-radius:16px;border:1px solid #4a3a66;background:linear-gradient(180deg,rgba(38,26,50,.98),rgba(16,11,26,.99));box-shadow:0 12px 50px #000;box-sizing:border-box}
+#achWin .ach-top{display:flex;align-items:center}
+#achWin h1{margin:0;margin-right:auto;font-size:26px;letter-spacing:3px;color:#f3cd78;display:flex;align-items:center;gap:12px;font-weight:700}
+#achWin .ach-x{width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:#9a8cb0;font-size:24px;line-height:1;cursor:pointer;transition:color .15s,background .15s}
+#achWin .ach-x:hover{color:#fff;background:rgba(255,255,255,.08)}
+#achWin .ach-sum{display:flex;align-items:center;gap:14px;font:14px Georgia,serif;color:#cbbfd8}
+#achWin .ach-sum-t{white-space:nowrap}
+#achWin .ach-sum-t b{font:800 17px Cinzel,serif;color:#f3cd78;letter-spacing:1px;margin-right:4px}
+#achWin .ach-pct{font:700 14px Cinzel,serif;color:#f3cd78;min-width:42px;text-align:right}
+#achWin .ach-bar{flex:1;height:10px;border-radius:6px;background:rgba(0,0,0,.45);border:1px solid #3a2c50;overflow:hidden}
+#achWin .ach-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(180deg,#f6d27a,#c8901e)}
+#achWin .ach-bar.sm{height:6px;flex:1}
+#achWin .ach-tabs{display:flex;gap:2px;border-bottom:1px solid rgba(255,255,255,.08)}
+#achWin .ach-tab{display:flex;align-items:baseline;gap:6px;padding:8px 12px 9px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:transparent;color:#9a8cb0;font:700 13px Cinzel,serif;letter-spacing:.5px;cursor:pointer;transition:color .15s,border-color .15s;white-space:nowrap}
+#achWin .ach-tab em{font-style:normal;font-size:11px;color:#c08aff}
+#achWin .ach-tab span{font:600 11px Georgia,serif;color:#7d7096}
+#achWin .ach-tab:hover{color:#e9dcc0}
+#achWin .ach-tab.on{color:#f3cd78;border-bottom-color:#e2b23a}
+#achWin .ach-body{flex:1;overflow-y:auto;min-height:0;padding-right:4px}
+#achWin .ach-empty{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:#9a8cb0}
+#achWin .ach-empty .ach-medal{opacity:.4;filter:grayscale(.6)}
+#achWin .ach-empty b{font:700 18px Cinzel,serif;letter-spacing:1px;color:#b8acd0}
+#achWin .ach-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+#achWin .ach-tile{position:relative;display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border-radius:12px;border:1px solid #352a48;background:rgba(10,7,18,.55);overflow:hidden}
+#achWin .ach-tile .ach-ic-w{flex:none;width:54px;height:54px;filter:grayscale(.85) brightness(.6)}
+#achWin .ach-tile .ach-tx{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+#achWin .ach-tile b{font:700 15px Cinzel,serif;letter-spacing:.5px;color:#a89cbc}
+#achWin .ach-tile span{font:13px/1.3 Georgia,serif;color:#857a98}
+#achWin .ach-pr{display:flex;align-items:center;gap:8px;margin-top:3px}
+#achWin .ach-pr em{font:600 11px Georgia,serif;font-style:normal;color:#9a8cb0;white-space:nowrap}
+#achWin .ach-done{font:600 11px Georgia,serif;color:#c8a860;margin-top:2px}
+#achWin .ach-rw{font:italic 11.5px Georgia,serif;color:#8a7aa8}
+#achWin .ach-tile.got{border-color:#8a6a2a;background:linear-gradient(160deg,rgba(70,50,22,.55),rgba(20,13,10,.6))}
+#achWin .ach-tile.got .ach-ic-w{filter:drop-shadow(0 0 5px rgba(255,200,90,.28))}
+#achWin .ach-tile.got b{color:#f3cd78}
+#achWin .ach-tile.got span{color:#d8ccb0}
+#achWin .ach-tile.got .ach-rw{color:#c8b088}
+/* freigeschaltet: sehr dezenter Glanzstreif, laeuft selten durch */
+#achWin .ach-tile.got::after{content:'';position:absolute;top:0;bottom:0;left:-40%;width:30%;background:linear-gradient(100deg,transparent,rgba(255,236,180,.07),transparent);animation:achShine 7s ease-in-out infinite;pointer-events:none}
+@keyframes achShine{0%,80%{left:-40%}100%{left:120%}}
+#achWin .ach-tile.sec{border-style:dashed}
+#achWin .ach-tile.sec .ach-ic-w{filter:none;opacity:.8}
+#achWin .ach-tile.sec b{color:#7d7096;letter-spacing:3px}
+#achWin .ach-foot{display:flex;justify-content:flex-end}
+#achWin .ach-close{padding:7px 22px;border-radius:10px;border:1px solid #5a4478;background:rgba(40,28,60,.8);color:#e9dcc0;font:700 14px Cinzel,serif;letter-spacing:1px;cursor:pointer}
+#achWin .ach-close:hover{border-color:#b48cff}
+
+/* Einblendung: unten rechts; sichtbare Stapel/Knoepfe dort werden per achToastPos freigehalten */
+#achToasts{position:absolute;right:12px;bottom:16px;z-index:96;display:flex;flex-direction:column;gap:8px;align-items:flex-end;pointer-events:none}
+.ach-tst{display:flex;gap:9px;align-items:center;width:252px;box-sizing:border-box;padding:7px 10px 7px 7px;border-radius:12px;border:1px solid #8a6a2a;background:linear-gradient(160deg,rgba(52,36,22,.96),rgba(18,12,24,.97));box-shadow:0 8px 24px rgba(0,0,0,.6);color:#e9dcc0;opacity:0;transform:translateX(30px);transition:opacity .35s,transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.ach-tst.in{opacity:1;transform:none}
+.ach-tst.out{opacity:0;transform:translateX(20px)}
+.ach-tst-ic{flex:none;width:54px;height:54px}
+.ach-tst-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ach-tst-t small{display:flex;align-items:center;gap:4px;font:700 9.5px Cinzel,serif;letter-spacing:.6px;white-space:nowrap;color:#c8a860;text-transform:uppercase}
+.ach-tst-t b{font:700 15px Cinzel,serif;color:#f3cd78;letter-spacing:.5px}
+.ach-tst-t span{font:12px/1.25 Georgia,serif;color:#cbbfd8}

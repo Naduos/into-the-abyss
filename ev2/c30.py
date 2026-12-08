@@ -77,6 +77,7 @@ _js += '\n' + open(_D + 'hardmods.js').read()   # 07.12.: Hard-Modifier-Wirkunge
 _js += '\n' + open(_D + 'dotscale.js').read()   # 07.12.: Gegner-DoTs auf Helden +1 Stapel pro Biomstufe (enemyDotBonus)
 _js += '\n' + open(_D + 'diffhud.js').read()   # 07.12.: Schwierigkeit + Modifiers sichtbar (Topbar, Recap-Kopf)
 _js += '\n' + open(_D + 'fxtiers.js').read()   # 08.12.: Stufen-Animationen (Gem-Fusion Stufe fuer Stufe, Score-Aufbau im Recap, Score-Kachel klickbar), Standard AN (localStorage abyssFxTiers='0' = aus)
+_js += '\n' + open(_D + 'achievements.js').read()   # 08.12.: Achievements: System-Kern (ACH_DEFS noch leer), Hauptmenue-Knopf, Galerie, Einblendung; nur beobachtend
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 07.12.: Come and Get It (Knockout) – Schadensvorschau: Treffer entfernen kein Guard, geben +1 Guard (+Granite Chin)
@@ -88,6 +89,7 @@ if _os.path.exists(_D + 'recap.css'): s = s.replace('</head>', '<style>' + open(
 if _os.path.exists(_D + 'difficulty.css'): s = s.replace('</head>', '<style>' + open(_D + 'difficulty.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'diffhud.css'): s = s.replace('</head>', '<style>' + open(_D + 'diffhud.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'leaderboard.css'): s = s.replace('</head>', '<style>' + open(_D + 'leaderboard.css').read() + '</style></head>', 1)
+if _os.path.exists(_D + 'achievements.css'): s = s.replace('</head>', '<style>' + open(_D + 'achievements.css').read() + '</style></head>', 1)
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
 R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')
