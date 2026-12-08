@@ -50,6 +50,7 @@ _files += ['resumehand.js']   # 07.12.: Resume Turn zeigt wieder die eigene Hand
 _files += ['gripinc.js']   # 08.12.: Gripped-Schaden in der Schadensvorschau des Helden
 _files += ['gemgrove.js']   # 08.12.: Grove-Gem +25 %
 _files += ['guardtip.js']   # 08.12.: Guard max 50 % in Tooltip/Keyword
+_files += ['blinkstrike.js']   # 08.12.: Blink Strike Assassinate + Kopie bei Kill
 _files += [f for f in ['ev_scene_0812.js', 'ev_art_0812.js', 'ev_0812.js'] if _os.path.exists(_D + f)]   # 08.12.: Events Fairy Ring, Sleepless Bell (+ Bell Warden), Glass Storm; Art-Datei vor der Logik
 _files += ['ev_optart_1208.js']   # 08.12.: Options-Bilder der aelteren Events neu (Grafiker), Liste tools/evoptart_2026-12-08.md
 _files += ['evoptfx.js']   # 08.12.: Auswahl-Animationen aller Event-Optionen + Hover auf Optionskarten (Grafiker), Liste tools/evoptanim_2026-12-08.md
