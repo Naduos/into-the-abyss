@@ -13,8 +13,8 @@ s = s.replace('</head>', """<style>
 .gxev-card small{margin-top:2px}
 .gxev.gxev-hasc>*{flex-shrink:0}.gxev.gxev-hasc .gxev-gems{flex:none}   /* Edelstein-Zeile wird bei hohem Fenster nicht mehr zusammengedrückt */
 </style></head>""", 1)
-R("""  const show = (el, at) => el.animate([{opacity:0, maxHeight:'0px', transform:'scale(.94)'}, {opacity:.45, maxHeight:'200px', transform:'scale(.96)', offset:.35}, {opacity:1, maxHeight:'200px', transform:'scale(1)'}]""",
-"""  const show = (el, at, mh = '200px') => el.animate([{opacity:0, maxHeight:'0px', transform:'scale(.94)'}, {opacity:.45, maxHeight:mh, transform:'scale(.96)', offset:.35}, {opacity:1, maxHeight:mh, transform:'scale(1)'}]""")
+R("""  const show = (el, at) => el.animate([{opacity:0, maxHeight:'0px', transform:'scale(.94)'}, {opacity:.45, maxHeight:'200px', transform:'scale(.96)', offset:.35}, {opacity:1, maxHeight:'200px', transform:'none'}]""",
+"""  const show = (el, at, mh = '200px') => el.animate([{opacity:0, maxHeight:'0px', transform:'scale(.94)'}, {opacity:.45, maxHeight:mh, transform:'scale(.96)', offset:.35}, {opacity:1, maxHeight:mh, transform:'none'}]""")
 R("""const wrapEl = box.querySelector('.gxev-cards'); show(wrapEl, tCard);""", """const wrapEl = box.querySelector('.gxev-cards'); show(wrapEl, tCard, (wrapEl.scrollHeight + 30) + 'px');""")
 
 # Black Market: Overlay haengt am body (nicht in #stage) und wurde bei grossen Fenstern nicht mitskaliert -> Karten kleiner als Reward-Karten

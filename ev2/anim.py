@@ -501,8 +501,11 @@ function gxEvShow(snap, cfg = {}){
   box.querySelectorAll('.gxev-card').forEach((el, i) => { const ce = makeCard(cards[i].c); el.querySelector('.gxev-cw').appendChild(ce); });
   if(gems.length > 2){ const gw = document.createElement('div'); gw.className = 'gxev-gems'; box.querySelectorAll('.gxbl-gem').forEach(g => gw.appendChild(g)); const after = box.querySelector('.gxev-cards') || box.querySelector('.gxev-note'); after ? box.insertBefore(gw, after) : box.appendChild(gw); }
   { const hh = box.offsetHeight, lim = innerHeight * .9; if(hh > lim) box.style.zoom = String(lim / hh); }
-  box.animate([{opacity:0, transform:'translate(-50%,-46%) scale(.94)'}, {opacity:1, transform:'translate(-50%,-50%) scale(1)', offset:.05}, {opacity:1, transform:'translate(-50%,-50%)', offset:.9}, {opacity:0, transform:'translate(-50%,-52%)'}], {duration:T, fill:'forwards'});
-  const show = (el, at) => el.animate([{opacity:0, maxHeight:'0px', transform:'scale(.94)'}, {opacity:.45, maxHeight:'200px', transform:'scale(.96)', offset:.35}, {opacity:1, maxHeight:'200px', transform:'scale(1)'}], {duration:520 * k, delay:at, fill:'both', easing:'ease-out'});
+  /* 08.12.: Fenster per CSS zentriert (inset:0, margin:auto) statt translate(-50%) und nur beim Ein-/Ausblenden animiert – sonst lag der Text dauerhaft auf einer Halbpixel-Ebene (Karten verwaschen) */
+  box.style.opacity = 1;
+  box.animate([{opacity:0, transform:'translateY(4%) scale(.94)'}, {opacity:1, transform:'none'}], {duration:Math.max(60, T * .05), fill:'backwards'});
+  box.animate([{opacity:1, transform:'none'}, {opacity:0, transform:'translateY(-2%)'}], {duration:Math.max(60, T * .1), delay:T * .9, fill:'forwards'});
+  const show = (el, at) => el.animate([{opacity:0, maxHeight:'0px', transform:'scale(.94)'}, {opacity:.45, maxHeight:'200px', transform:'scale(.96)', offset:.35}, {opacity:1, maxHeight:'200px', transform:'none'}], {duration:520 * k, delay:at, fill:'both', easing:'ease-out'});
   const snd = (n, o) => { if(!L.isConnected) return; try { AUDIO.sfx(n, o); } catch(e){} };   // abgebrochenes Fenster bleibt still
   /* HP / max HP */
   bars.forEach((s, i) => {
@@ -556,7 +559,7 @@ function gxEvShow(snap, cfg = {}){
           if(th === 'sand'){ cw.animate([{transform:'translateY(0)', clipPath:'inset(0 0 0 0)'}, {transform:'translateY(50px)', clipPath:'inset(0 0 100% 0)'}], {duration:900 * k, easing:'ease-in', fill:'forwards'});
             const r = cw.getBoundingClientRect(); for(let q = 0; q < 16; q++) setTimeout(() => gxPart(L, 'sand', r.left + Math.random() * r.width, r.bottom - 6, k), q * 50 * k); }
           else gxPoofFx(cw.querySelector('.card')), cw.style.visibility = 'hidden'; }, at); }
-      else { cw.animate([{transform:'translateY(-40px) scale(.7) rotate(-8deg)', opacity:0, filter:'brightness(2)'}, {transform:'translateY(4px) scale(1.04)', opacity:1, filter:`drop-shadow(0 0 16px ${col}) brightness(1.2)`, offset:.6}, {transform:'none', opacity:1, filter:`drop-shadow(0 0 8px ${col})`}], {duration:600 * k, delay:at, fill:'both'}); setTimeout(() => snd(th === 'curse' ? 'curse' : 'whoosh', {d:.35, v:.3}), at);
+      else { const an = cw.animate([{transform:'translateY(-40px) scale(.7) rotate(-8deg)', opacity:0, filter:'brightness(2)'}, {transform:'translateY(4px) scale(1.04)', opacity:1, filter:`drop-shadow(0 0 16px ${col}) brightness(1.2)`, offset:.6}, {transform:'none', opacity:1, filter:'none'}], {duration:600 * k, delay:at, fill:'both'}); /* Endzustand ohne filter/transform: Karte bleibt scharf, Glow per box-shadow (evcard) */ an.finished.then(() => an.cancel(), () => {}); setTimeout(() => snd(th === 'curse' ? 'curse' : 'whoosh', {d:.35, v:.3}), at);
         setTimeout(() => {                                             // nach dem Lesen: zum Deck nach unten rechts
           const ce = cw.querySelector('.card'); if(!ce) return; const dp = $('#drawPile'), dr = dp && dp.getBoundingClientRect();
           const tx = dr && dr.width ? dr.left + dr.width / 2 : innerWidth - 90, ty = dr && dr.width ? dr.top + dr.height / 2 : innerHeight - 100;
@@ -584,7 +587,7 @@ const GXE = (sn, cfg) => {                                             // Ergebn
   setTimeout(run, wait); return wait + 2600;
 };
 /* Sieg: Konfetti""")
-rep(".gxrk-rock{position:absolute;", """.gxev{max-width:520px}.gxev .gxbl-row{width:360px}
+rep(".gxrk-rock{position:absolute;", """.gxev{max-width:520px;left:0;right:0;top:0;bottom:0;margin:auto;width:fit-content;height:fit-content}.gxev .gxbl-row{width:360px}
 .gxev-track{width:100%;display:flex}.gxev .gxrk-bar{flex:none;overflow:visible}.gxev .gxrk-bar>i,.gxev .gxrk-bar>span{border-radius:10px}
 .gxev-cut{position:absolute;top:-2px;bottom:-2px;right:-2px;border-radius:0 12px 12px 0;background:repeating-linear-gradient(-60deg,color-mix(in srgb,var(--cc) 70%,#000) 0 6px,color-mix(in srgb,var(--cc) 40%,#000) 6px 12px);border:2px solid #000;box-shadow:0 0 12px var(--cc);opacity:0}
 .gxev-gold{display:flex;align-items:center;justify-content:center;gap:8px;font:800 20px Inter,sans-serif;color:#ffd770;text-shadow:0 1px 3px #000;overflow:hidden}

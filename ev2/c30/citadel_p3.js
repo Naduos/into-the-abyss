@@ -51,7 +51,7 @@ const ico = b => `<svg width="16" height="18" viewBox="0 0 40 46">${b}</svg>`;
 const G = (x, y, r, n, th, fill, hub = O) => `<path d="${citGearPath(r, n, th)}" transform="translate(${x} ${y})" fill="${fill}" stroke="${O}" stroke-width="2.3" stroke-linejoin="round"/><circle cx="${x}" cy="${y}" r="${(r * .36).toFixed(1)}" fill="${hub}"/>`;
 const dial = (h, red) => { const a = (12 - Math.max(0, Math.min(12, h))) / 12 * Math.PI * 2, hx = (20 + Math.sin(a) * 11).toFixed(1), hy = (23 - Math.cos(a) * 11).toFixed(1), col = red ? '#d83a2a' : '#1c1014';
   return ico(`<circle cx="20" cy="23" r="17" fill="${red ? '#ffd8cc' : '#f8f0dc'}" stroke="${O}" stroke-width="3"/>${[0, 3, 6, 9].map(i => { const q = i / 12 * Math.PI * 2; return `<path d="M${(20 + Math.sin(q) * 13).toFixed(1)} ${(23 - Math.cos(q) * 13).toFixed(1)}L${(20 + Math.sin(q) * 15.5).toFixed(1)} ${(23 - Math.cos(q) * 15.5).toFixed(1)}" stroke="${O}" stroke-width="2.4"/>`; }).join('')}<path d="M20 23L${hx} ${hy}" stroke="${col}" stroke-width="3.2" stroke-linecap="round"/><path d="M20 23L20 13" stroke="${O}" stroke-width="2.4" stroke-linecap="round" opacity=".55"/><circle cx="20" cy="23" r="2.6" fill="${red ? '#d83a2a' : '#e0a845'}" stroke="${O}" stroke-width="1.4"/>`); };
-for(let h = 0; h <= 3; h++) SVG['cit_hours' + h] = dial(h, h <= 1);
+for(let h = 0; h <= 4; h++) SVG['cit_hours' + h] = dial(h, h <= 1);
 SVG.cit_strings = (window.MARIO_STRINGS && MARIO_STRINGS.icon) ? MARIO_STRINGS.icon() : ico(`<path d="M6 12H34M20 4V24" stroke="#e8b440" stroke-width="5" stroke-linecap="round"/>`);
 SVG.cit_puppetmaster = ico(`<path d="M20 3V8" stroke="#e8b440" stroke-width="2.4" stroke-linecap="round"/><path d="M5 9Q20 3 35 9V25Q35 40 20 44Q5 40 5 25Z" fill="#f4ecdc" stroke="${O}" stroke-width="3" stroke-linejoin="round"/><path d="M20 7V42" stroke="${O}" stroke-width="1.6" opacity=".5"/><path d="M9 20Q13 15 17 20" stroke="${O}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M23 18Q27 23 31 18" stroke="${O}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M9 29Q14 36 18 30" stroke="${O}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 34Q27 28 32 34" stroke="${O}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M27 22Q25 27 27 29Q29 27 27 22Z" fill="#7ab8ff" stroke="${O}" stroke-width="1"/>`);
 SVG.cit_inSync = ico(`${G(14, 17, 8, 9, 3.4, '#e0a845')}${G(28, 30, 9, 10, 3.6, '#d0703e')}<path d="M9 40Q20 46 34 40" stroke="#5ae06a" stroke-width="2.4" fill="none" stroke-linecap="round"/>`);
@@ -68,9 +68,9 @@ defST('inSync', 'cit_inSync', 'In Sync: Tick and Tock only act together. If one 
 defST('tempo', 'cit_tempo', n => `Tempo ${n}: their joint attacks deal +2 damage per point. Resets when they fall out of sync. Unremovable.`, {label:'Tempo'});
 defST('outOfSync', 'cit_outOfSync', 'Out of Sync: skips this turn and takes 15% more damage until its next turn. Unremovable.', {flag:true, label:'Out of Sync'});
 defST('offBeat', 'cit_offBeat', 'Off Beat: its twin is gone. Acts alone every turn with +2 Strength. Unremovable.', {flag:true, label:'Off Beat'});
-defST('hours', 'cit_hours3', n => { const m = (S.enemies || []).find(o => o.elk === 'greatclock'), X = 3 + NH(); const ev = m && m.elv, k = ev && ev.hr === S.round ? ev.hits | 0 : 0, h0 = GC_H0(); return `Hours ${n}: the Great Clock loses 1 hour on each of its turns. If it starts a turn at 0 hours, it casts Midnight Toll on all heroes and resets to ${h0}. The counter below (${k}/${X}) counts single-target hits on the clock this round. At ${X}/${X} it gains 1 hour (max ${GC_HMAX}, once per round), even at 0 hours, which stops the Toll. Unremovable.`; },
-  {label:'Hours', iconFor:u => 'cit_hours' + Math.max(0, Math.min(3, (u && u.elv && u.elv.h != null) ? u.elv.h : 3)), show:(n, u) => (u && u.elv && u.elv.h != null) ? u.elv.h : n,
-   turns:u => { const ev = u && u.elv; return ev ? ((ev.hr === S.round ? ev.hits | 0 : 0) + '/' + (3 + NH())) : 0; }});
+defST('hours', 'cit_hours4', n => { const m = (S.enemies || []).find(o => o.elk === 'greatclock'), X = 5 + NH(); const ev = m && m.elv, k = ev && ev.hr === S.round ? ev.hits | 0 : 0, h0 = GC_H0(); return `Hours ${n}: the Great Clock loses 1 hour on each of its turns. If it starts a turn at 0 hours, it casts Midnight Toll on all heroes and resets to ${h0}. The counter below (${k}/${X}) counts single-target hits on the clock this round. At ${X}/${X} it gains 1 hour (max ${GC_HMAX}, once per round), even at 0 hours, which stops the Toll. Unremovable.`; },
+  {label:'Hours', iconFor:u => 'cit_hours' + Math.max(0, Math.min(4, (u && u.elv && u.elv.h != null) ? u.elv.h : 4)), show:(n, u) => (u && u.elv && u.elv.h != null) ? u.elv.h : n,
+   turns:u => { const ev = u && u.elv; return ev ? ((ev.hr === S.round ? ev.hits | 0 : 0) + '/' + (5 + NH())) : 0; }});
 DEBUFF_SET.add('strings'); HERO_DEBUFF_KEYS.push('strings');
 DBF_COL.strings = '#e8c050';
 DBF_FX.strings = (u, c, d) => { try {
@@ -83,7 +83,7 @@ GLOSS_STATUS.push(['cit_strings', 'Strings', 'Debuff from The Grand Marionettist
   ['cit_tempo', 'Tempo', 'The Gearwork Twins deal +2 damage with their joint attacks per point of Tempo (max 3). Resets when they fall out of sync. Unremovable.'],
   ['cit_outOfSync', 'Out of Sync', 'Skips this turn and takes 15% more damage until its next turn. Unremovable.'],
   ['cit_offBeat', 'Off Beat', 'The twin is gone: acts alone every turn with +2 Strength and no Tempo. Unremovable.'],
-  ['cit_hours3', 'Hours', 'The Great Clock loses 1 hour each turn. At 0, Midnight Toll strikes all heroes. Enough single-target hits in one round turn it back 1 hour (once per round). Unremovable.']);
+  ['cit_hours4', 'Hours', 'The Great Clock loses 1 hour each turn. At 0, Midnight Toll strikes all heroes. Enough single-target hits in one round turn it back 1 hour (once per round). Unremovable.']);
 { const _as = applyStatus;                                           // Strings: hoechstens 4
   applyStatus = function(u, key, n){ if(key === 'strings' && n > 0){ n = Math.min(n, 4 - ((u.status && u.status.strings) || 0)); if(n <= 0) return; } return _as.call(this, u, key, n); }; }
 { const _kc = krCleanse;                                             // Cleanse schneidet zuerst alle Fäden
@@ -191,7 +191,7 @@ const mrSnap = t => {                                                 // bei 2/3
 const clockHit = (t, amount, single) => {
   if(PREVIEW || !single || !(amount > 0) || t.dead) return; const ev = EV(t);
   if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; }
-  ev.hits++; const X = 3 + NH();
+  ev.hits++; const X = 5 + NH();
   if(ev.hits >= X && ev.back !== S.round && (ev.h | 0) < GC_HMAX){ ev.back = S.round; const was = ev.h | 0; ev.h = was + 1; t.status.hours = ev.h; p3Sfx('ratchet');
     try { AX.sparks(t, ['#ffe8a0', '#e0a845', '#fff'], 10, {dist:44, sz:4, shape:'glint', dur:520}); AX.ring(t, '#ffd860', 90, {at:'top', flat:true, dur:480}); } catch(x){}
     if(was === 0){ try { floatText(t, 'Toll averted', 'status-f'); p3Sfx('klonk'); } catch(x){} t.intentDone = false; rollIntent(t); }   // letzte Chance: Toll faellt aus, neue Absicht
@@ -303,7 +303,7 @@ async function curtainCall(e, it){
         if(!cc.length) r.tipHtml += `<div class="tl"><span class="ti">${ic('strings')}</span><span>No hero has Strings: the curtain falls on an empty stage.</span></div>`; }
       if(it.elx === 'crossfire') add('', ic('inSync'), 'Both twins pierce the <b>same</b> hero');
       if(it.elx === 'mainspring') add(`<span class="ip buf">${ic('tempo')}+1</span>`, ic('tempo'), '<b>Tempo +1</b> for both twins (max 3): +2 damage per point on their joint attacks');
-      if(it.elx === 'toll'){ const ev = EV(e), k = ev.hr === S.round ? ev.hits | 0 : 0, X = 3 + NH(); add(`<span class="ip atk at-aoe">${SVG.cit_hours0}</span>`, SVG.cit_hours0, `Hours ran out: <b>Midnight Toll</b>. Last chance: <b>${X}</b> single-target hits this round (${k}/${X}) turn the clock back and stop the Toll.`); }
+      if(it.elx === 'toll'){ const ev = EV(e), k = ev.hr === S.round ? ev.hits | 0 : 0, X = 5 + NH(); add(`<span class="ip atk at-aoe">${SVG.cit_hours0}</span>`, SVG.cit_hours0, `Hours ran out: <b>Midnight Toll</b>. Last chance: <b>${X}</b> single-target hits this round (${k}/${X}) turn the clock back and stop the Toll.`); }
       if(it.elx === 'chime') add('', SVG.cit_hours2, 'Chime: its cabinet doors close as Block');
     } catch(x){}
     return r; }; }
