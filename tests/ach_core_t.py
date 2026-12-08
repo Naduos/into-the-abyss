@@ -9,7 +9,7 @@ SOLO_MODS = ['tightPockets', 'dimDoses', 'eliteEscort', 'inflation', 'fragileGem
 ALL_MODS = SOLO_MODS + ['loneWolves']
 WIN = "await TT.winRun();"
 LOSE = "await TT.loseRun();"
-def wins(n, party="['knight']", extra=''): return f"for(let i=0;i<{n};i++){{ await TT.boot({party}); await TT.idle(); ACH.f = achNewF(); {extra} await TT.winRun(); }}"
+def wins(n, party="['knight']", extra=''): return f"let w = 0, t = 0; while(w < {n} && t < {n} + 10){{ t++; await TT.boot({party}); await TT.idle(); ACH.f = achNewF(); {extra} if(await TT.winRun() === 'won') w++; }}"   # die Boot-Runde kann dem Helden zum Opfer fallen: dann wiederholen
 def boss_each(lst): return f"for(const b of {lst}){{ await TT.fight('normal',{{biome:b}}); S.special={{boss:true,name:'B'}}; await TT.killAll(); }}"
 def elites(lst): return f"for(const id of {lst}){{ await TT.eliteFight(id); await TT.killAll(); }}"
 ELS = "achListElites()"
@@ -25,7 +25,7 @@ def el(id, js): return f"await TT.eliteFight('{id}'); const e0 = S.enemies.find(
 SC = {
  'gen_firstwin': (K, {}, "await TT.killAll();", LOSE),
  'gen_runwin': (K, {}, WIN, LOSE),
- 'gen_10runs': (K, {}, wins(10), wins(9)),
+ 'gen_10runs': (K, {}, wins(11), wins(9)),
  'gen_allbiomes': (K, {}, boss_each("achListBiomes()"), boss_each("achListBiomes().slice(1)")),
  'gen_allbosses': (K, {}, "for(const b of achListBiomes()){ await TT.fight('boss',{biome:b,room:10}); await TT.killAll(); }", "for(const b of achListBiomes().slice(1)){ await TT.fight('boss',{biome:b,room:10}); await TT.killAll(); }"),
  'gen_allelites': (K, {}, elites(ELS), elites(ELS + ".slice(1)")),

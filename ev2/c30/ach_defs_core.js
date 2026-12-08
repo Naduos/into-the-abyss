@@ -50,17 +50,18 @@ function achFightData(){
   const F = ACH.f;
   return {boss, bossKey:boss ? ((BIOMES[S.biome] || {}).boss || null) : null, biome:S.biome, elites:boss ? [] : ids, F, falls:F ? achFalls() - F.falls0 : -1};
 }
-const achSeq = () => { const F = ACH.f; if(F) F.seq++; };
+const achSeq = () => { const F = achF(); if(F) F.seq++; };
 
-/* ---------- Beobachter pro Kampf ---------- */
+/* ---------- Beobachter pro Kampf (nie in Vorschau/Schnellvorlauf) ---------- */
+const achF = () => (PREVIEW || FASTFWD) ? null : ACH.f;
 function achNewF(){ return {falls0:achFalls(), seq:0, kills:{}, ringBurn:0, ringCut:0, ringPeak:0, bones:0, bridgeN:0}; }
 { const _sf = startFight; startFight = function(){ try { ACH.f = achOff() ? null : achNewF(); } catch(e){ ACH.f = null; } return _sf.apply(this, arguments); }; }
 { const _sr = startRun; startRun = function(){ ACH.f = null; return _sr.apply(this, arguments); }; }
-{ const _as = applyStatus; applyStatus = function(u, key, n){ try { if(ACH.f && key === 'condemned' && n > 0 && u && u.hero) ACH.f.cond = true; } catch(e){} return _as.apply(this, arguments); }; }
+{ const _as = applyStatus; applyStatus = function(u, key, n){ try { if(achF() && key === 'condemned' && n > 0 && u && u.hero) ACH.f.cond = true; } catch(e){} return _as.apply(this, arguments); }; }
 
 /* Treffer: vorher/nachher-Vergleich an Elite-Zustaenden (elv/efv), nur wenn ein Beobachter laeuft und das Ziel relevant ist */
 function achHitPre(t, cls){
-  const F = ACH.f; if(!F || !t) return null;
+  const F = achF(); if(!F || !t) return null;
   const ev = t.elv || {};
   if(t.hero){ if(t.status && t.status.bloodroot){ const q = (S.enemies || []).find(o => o.elk === 'bloodbloom' && !o.dead); if(q) return {q, qhp:q.hp, hp:t.hp}; } return null; }
   switch(t.elk){
@@ -76,7 +77,7 @@ function achHitPre(t, cls){
   return null;
 }
 function achHitPost(t, pre, cls){
-  const F = ACH.f; if(!F || !pre) return; const ev = t.elv || {};
+  const F = achF(); if(!F || !pre) return; const ev = t.elv || {};
   if(t.hero){ if(pre.q && pre.q.hp > pre.qhp && t.hp < pre.hp) F.rootHeal = true; return; }
   switch(t.elk){
     case 'thornwood': { const r = ev.ring | 0; F.ringPeak = Math.max(F.ringPeak, pre.ring, r);
@@ -92,15 +93,15 @@ function achHitPost(t, pre, cls){
 }
 /* Fehltreffer-Schutz: zaehlt nur echte Heldentreffer auf Mirage-Gruppe (Flaechenkarten und DoTs zaehlen nicht) */
 function achMirageHit(t){
-  const F = ACH.f; if(!F || !F.mirShim || !t || t.elk !== 'miragedjinn') return;
+  const F = achF(); if(!F || !F.mirShim || !t || t.elk !== 'miragedjinn') return;
   const A = S.actor; if(!(A && A.hero) || S.dotTick) return; const cx = S._elCtx; if(cx && (cx.aoe || cx.rnd)) return;
   F.mirShim = false; if(t.mirage) F.mirFail = true; else F.mirHits = (F.mirHits | 0) + 1;
 }
 { const _dd = dealDamage; dealDamage = function(t, amount){
-    let pre = null; try { if(ACH.f && t){ pre = achHitPre(t); achMirageHit(t); } } catch(e){}
+    let pre = null; try { if(achF() && t){ pre = achHitPre(t); achMirageHit(t); } } catch(e){}
     const r = _dd.apply(this, arguments); try { if(pre) achHitPost(t, pre, 'hit'); } catch(e){} return r; }; }
 { const _lh = loseHP; loseHP = function(t, amount, cls){
-    let pre = null; try { if(ACH.f && t){ pre = achHitPre(t, cls); if(t.elk === 'miragedjinn' && cls !== 'burn-f' && !S.dotTick) achMirageHit(t); } } catch(e){}
+    let pre = null; try { if(achF() && t){ pre = achHitPre(t, cls); if(t.elk === 'miragedjinn' && cls !== 'burn-f' && !S.dotTick) achMirageHit(t); } } catch(e){}
     const r = _lh.apply(this, arguments); try { if(pre) achHitPost(t, pre, cls); } catch(e){} return r; }; }
 { const _ba = bsAegisHit; bsAegisHit = function(t){
     const n0 = t && t.aegisL ? t.aegisL.length : 0;
@@ -108,7 +109,7 @@ function achMirageHit(t){
 
 /* Gegneraktionen: vor und nach der Ausfuehrung */
 { const _ea = enemyAction; enemyAction = async function(e){
-    const F = ACH.f, it = e && e.intent; let pre = null;
+    const F = achF(), it = e && e.intent; let pre = null;
     try { if(F && e && it && !e.mirage){ F.seq++; const ev = e.elv || {}, ef = e.efv || {};
       pre = {c:ev.chal | 0, hp:e.hp, light:ef.light | 0};
       if(e.elk === 'runeshaman' && it.elx === 'storm') F.storm = true;
@@ -125,15 +126,15 @@ function achMirageHit(t){
       if(e.elk === 'cactuswarlord' && e.passive && e.passive.thorns > 3) F.thorns4 = true; } } catch(x){}
     return r; }; }
 { const _et = enemyTurn; enemyTurn = async function(){
-    try { if(ACH.f){ const c = (S.enemies || []).find(o => o.elk === 'conductor' && !o.dead); if(c && c.elv && c.elv.bridge) ACH.f.bridgeN++; } } catch(e){}
+    try { if(achF()){ const c = (S.enemies || []).find(o => o.elk === 'conductor' && !o.dead); if(c && c.elv && c.elv.bridge) achF().bridgeN++; } } catch(e){}
     return _et.apply(this, arguments); }; }
 { const _pc = playCard; playCard = function(h, i){
-    try { const F = ACH.f; if(F){ F.seq++; const c = h && h.hand && h.hand[i]; if(c && h.status && h.status.lowBridge && cardD(c).type === 'attack' && (S.enemies || []).some(o => o.elk === 'conductor' && !o.dead)) F.bridgeAtk = true; } } catch(e){}
+    try { const F = achF(); if(F){ F.seq++; const c = h && h.hand && h.hand[i]; if(c && h.status && h.status.lowBridge && cardD(c).type === 'attack' && (S.enemies || []).some(o => o.elk === 'conductor' && !o.dead)) F.bridgeAtk = true; } } catch(e){}
     return _pc.apply(this, arguments); }; }
 
 /* Tod: Zustand vor dem Tod lesen (Thane-Wall, Reiter), danach Ereignis */
 { const _ke = killEnemy; killEnemy = function(e){
-    let pre = null; const F = ACH.f;
+    let pre = null; const F = achF();
     try { if(F && e && !e.dead){ pre = {};
       if(e.elk === 'dwarfthane') pre.wall = (S.enemies || []).some(o => !o.dead && o.summoner === e.id && o.minion && o.ecls === 'tank' && S.enemies.indexOf(o) < S.enemies.indexOf(e));
       if(e.elk === 'grimhorn') pre.rider = (S.enemies || []).some(o => o.elk === 'grimrider' && !o.dead);

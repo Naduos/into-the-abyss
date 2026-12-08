@@ -31,22 +31,25 @@ async def save_test():
 async def perf_test():
     p, b, pg, errs = await launch(); cdp = await pg.context.new_cdp_session(pg); await cdp.send('Performance.enable')
     async def metrics():
+        await cdp.send('HeapProfiler.collectGarbage')
         m = {x['name']: x['value'] for x in (await cdp.send('Performance.getMetrics'))['metrics']}
         return {'nodes':m['Nodes'], 'listeners':m['JSEventListeners'], 'heapMB':round(m['JSHeapUsedSize'] / 1e6, 1)}
     if SW == 'off': await pg.evaluate("window.SIM_LITE = true")
-    await pg.evaluate("TT.boot(['knight','mage'])"); await pg.evaluate("TT.idle()")
-    await pg.evaluate("window.__acts = []; window.__fights = 0; const _v = victory; victory = function(){ __fights++; return _v.apply(this, arguments); };")
-    m0 = await metrics(); await pg.evaluate("if(window.gc) gc()"); t0 = time.time(); series = []
-    LOOP = """(async()=>{ const t = []; let fights0 = __fights; const end = performance.now() + 20000;
-      while(performance.now() < end && __fights < 50 && S.phase !== 'lost' && S.phase !== 'won'){ const a = botStep(0); if(!a){ await sleep(40); continue; } const s = performance.now(); botApply(a); await TT.idle(300); t.push(performance.now() - s); }
-      return {fights:__fights, n:t.length, t:t}; })()"""
-    allt = []
-    for chunk in range(60):
-        r = await pg.evaluate(LOOP); allt += r['t']
-        if chunk % 5 == 4: series.append({'fights':r['fights'], **(await metrics())})
-        if r['fights'] >= 50 or await pg.evaluate("S.phase === 'lost' || S.phase === 'won'"): break
-    m1 = await metrics(); allt.sort(); n = len(allt)
-    res = {'mode':SW, 'fights':r['fights'], 'actions':n, 'wall_s':round(time.time() - t0), 'mean_ms':round(sum(allt) / max(1, n), 1), 'p50_ms':round(allt[n // 2], 1) if n else 0, 'p95_ms':round(allt[int(n * .95)], 1) if n else 0, 'start':m0, 'end':m1, 'series':series,
+    await pg.evaluate("TT.boot(['knight','mage','assassin'], {diff:'easy'})"); await pg.evaluate("TT.idle()")
+    await pg.evaluate("window.__fights = 0; const _v = victory; victory = function(){ __fights++; return _v.apply(this, arguments); };")
+    RUN = """(async()=>{ const t = []; const end = performance.now() + 60000;
+      while(performance.now() < end && S.phase !== 'lost' && S.phase !== 'won'){ if(S.phase === 'hero') for(const h of heroList()){ if(!h.dead && h.hp < h.maxHp * .6) h.hp = h.maxHp; } if(S.phase === 'map' && !busy() && t.length > 3) break; const a = botStep(0); if(!a){ await sleep(40); continue; } const s = performance.now(); botApply(a); await TT.idle(300); t.push(performance.now() - s); }
+      return {fights:__fights, t:t, phase:S.phase}; })()"""
+    allt = []; series = []; t0 = time.time(); last = -1
+    for k in range(400):
+        r = await pg.evaluate(RUN); allt += r['t']
+        if r['phase'] in ('lost', 'won'): break
+        if r['fights'] != last and r['phase'] == 'map':
+            last = r['fights']; await pg.wait_for_timeout(1200)
+            if r['fights'] % 5 == 0: series.append({'fights':r['fights'], **(await metrics())})
+        if r['fights'] >= 50: break
+    allt.sort(); n = len(allt); m1 = await metrics()
+    res = {'mode':SW, 'fights':r['fights'], 'end_phase':r['phase'], 'actions':n, 'wall_s':round(time.time() - t0), 'mean_ms':round(sum(allt) / max(1, n), 1), 'p50_ms':round(allt[n // 2], 1) if n else 0, 'p95_ms':round(allt[int(n * .95)], 1) if n else 0, 'end':m1, 'series':series,
            'ach_state': await pg.evaluate("({q:ACH.q.length, toastBoxes:document.querySelectorAll('#achToasts').length, toasts:document.querySelectorAll('.ach-tst').length, got:Object.keys(achLoad().got).length})"), 'errors':errs[:3]}
     print(json.dumps(res)); json.dump(res, open(f'/tmp/ach/robust_perf_{SW}.json', 'w'), indent=1)
     await b.close(); await p.stop()
