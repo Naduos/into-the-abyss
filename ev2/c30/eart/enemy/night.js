@@ -110,3 +110,64 @@ EA2_BODY.cultist = Pl => { const T = tones(Pl), id = Pl.id;
   return {svg:`${d}${shadow(60, 30)}${feet}${robe}${arms}${hood}`, f:[22, 86], b:[96, 86], h:[60, 4], pf:[40, 60], pb:[80, 60]}; };
 EA2_ART_FIX.bloodacolyte = {body:'cultist'};
 })();
+
+/* ===== 08.12. Neu gezeichnet (Stil wie die neuen Poacher, Regel 17b): Phantom Shade, Vampire Bat ===== */
+(() => {
+const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, teeth, leaf, tones, grp} = EA2;
+/* ---------- Phantom Shade: zerrissener Schattenmantel mit Kapuze, violetter Randschein, Nachbild = Phase-Gimmick ---------- */
+EA2_BODY.shadewraith = Pl => { const id = Pl.id, VI = '#a88aff', VL = '#d8c8ff';
+  const d = defs(lg(id + 'c', '#56507a', '#2a273e', true, '#0e0c18') + rg(id + 'v', '#000', '#06050c', .5, .4, .8) + lg(id + 'ar', '#4a4568', '#1a1828', false)
+    + rg(id + 'gw', VI, '#2a1a4a', .5, .5, .6));
+  const cloakD = 'M40 30 Q42 8 62 6 Q84 8 86 32 Q92 52 96 76 Q100 96 108 118 Q98 112 94 124 Q88 112 82 132 Q76 116 70 138 Q64 120 58 132 Q54 114 48 124 Q46 108 38 112 Q40 90 36 70 Q34 48 40 30Z';
+  /* Nachbild (Phase): versetzte, durchscheinende Kopie hinter der Figur */
+  const after = `<g opacity=".28" transform="translate(9 -3)"><path d="${cloakD}" fill="none" stroke="${VI}" stroke-width="2" stroke-dasharray="5 4"/></g>`
+    + `<g opacity=".16" transform="translate(17 -6)"><path d="${cloakD}" fill="${VI}"/></g>`;
+  const cloak = P(cloakD, `url(#${id}c)`, 2.4) + shade('M74 12 Q86 20 86 32 Q92 52 96 76 Q100 96 108 118 Q98 112 94 124 Q90 80 74 12Z', '#06050c', .35)
+    + line('M48 70 Q50 96 46 114 M62 80 Q64 104 60 128 M76 76 Q80 98 80 126', '#0a0914', 1.6, .6)
+    + line('M40 30 Q34 48 36 70 Q40 90 38 112', VI, 1.4, .55) + line('M62 7 Q44 10 41 30', VL, 1, .4)
+    + [[52, 132, 3], [66, 144, 2.4], [86, 140, 2.2], [100, 130, 1.8]].map(([x, y, r]) => C(x, y, r, '#2a273e', 1, ' opacity=".7"')).join('');
+  /* Kapuze mit Leere und Augen */
+  const hood = P('M44 34 Q46 16 62 14 Q78 16 80 36 Q78 52 62 56 Q46 52 44 34Z', `url(#${id}v)`, 1.8)
+    + `<ellipse cx="62" cy="38" rx="14" ry="12" fill="url(#${id}gw)" opacity=".35"/>`
+    + glowEye(54, 37, 3.4, 2.2, Pl.e, -12) + glowEye(69, 37, 3.2, 2.1, Pl.e, 12)
+    + P('M55 47 Q62 44 69 47 L67 50 L64 47.6 L62 51 L60 47.6 L57 50Z', '#c8b8f0', .9, ' opacity=".55"')
+    + line('M44 34 Q46 16 62 14', VL, 1, .35);
+  /* Arme: lange Schattenkrallen */
+  const claw = (x, y, rot, col) => `<g transform="translate(${x} ${y}) rotate(${rot})">${[-5, 0, 5].map(dx => P(`M${dx - 1.6} 0 Q${dx - 1} 8 ${dx + .4} 15 Q${dx + 1.6} 8 ${dx + 1.8} 0Z`, col, 1.1)).join('')}</g>`;
+  const front = limb('M42 56 Q28 66 20 84', 9, '#3a3654') + P('M12 80 Q18 74 26 80 Q28 88 20 92 Q12 90 12 80Z', '#3a3654', 1.4)
+    + claw(16, 90, 40, '#d8c8ff') + line('M42 58 Q30 66 22 82', VI, 1, .5);
+  const back = limb('M84 56 Q98 64 104 80', 8, '#1e1c2e') + P('M100 80 Q106 74 112 80 Q112 88 104 90 Q98 88 100 80Z', '#1e1c2e', 1.4) + claw(108, 88, -30, '#9a88c8');
+  const wisps = [[24, 116, 3], [14, 100, 2], [106, 58, 2.4], [30, 40, 1.8]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r * 2}" fill="${VI}" opacity=".12"/><circle cx="${x}" cy="${y}" r="${r}" fill="${VL}" opacity=".6"/>`).join('');
+  return {svg:`${d}${shadow(66, 24)}${after}${grp('ewb', back, [84, 56])}${cloak}${hood}${wisps}${grp('ewf', front, [42, 56])}`,
+    f:[16, 90], b:[108, 88], h:[62, 6], fly:1, pf:[42, 56], pb:[84, 56], noHands:1}; };
+EA2_BODY_FLY.shadewraith = 1;
+
+/* ---------- Vampire Bat (Diener des Vampire Lord): Flügel mit blutrotem Innenfutter wie der Umhang des Lords,
+   goldenes Halsband mit Rubin, lange Fangzähne mit Blutstropfen (Blood Bite) ---------- */
+EA2_BODY.vampbat = Pl => { const id = Pl.id, RD = '#b01a2a';
+  const d = defs(lg(id + 'wo', '#4a3048', '#1a0e1a') + lg(id + 'wi', '#d8303e', '#5a0a14') + rg(id + 'bd', '#5a4258', '#1e121e', .4, .3, .85) + rg(id + 'fz', '#8a6a7a', '#3a2a3a', .5, .3, .8));
+  const wing = m => { const X = x => m ? n(120 - x) : x;
+    const pts = s => s.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (_, x, y) => `${X(+x)} ${y}`);
+    const outer = pts('M50 70 Q40 40 20 28 Q8 22 0 30 Q6 40 2 50 Q12 48 14 58 Q22 54 24 66 Q32 62 36 76 Q42 72 46 82Z');
+    const inner = pts('M48 72 Q38 46 20 33 Q12 30 7 33 Q11 41 8 47 Q16 47 18 55 Q25 53 27 63 Q34 61 37 72 Q42 70 45 78Z');
+    return P(outer, `url(#${id}wo)`, 2) + `<path d="${inner}" fill="url(#${id}wi)" opacity="${m ? .55 : .85}"/>`
+      + line(pts('M48 70 Q34 44 20 30 M46 74 Q30 56 14 56 M44 78 Q34 68 24 64'), '#1a0a14', 1.8)
+      + P(pts('M20 28 L17 22 L22 25Z'), '#e8dcc8', .9) + hl(pts('M44 62 Q36 44 22 32'), .18, 1); };
+  const ears = P('M48 58 L42 30 L58 50Z', `url(#${id}bd)`, 1.8) + P('M72 58 L78 30 L62 50Z', `url(#${id}bd)`, 1.8)
+    + P('M49 54 L45.6 38 L54 50Z', '#c83a4a', 0, ' opacity=".7"') + P('M71 54 L74.4 38 L66 50Z', '#c83a4a', 0, ' opacity=".55"');
+  const body = E(60, 80, 17, 22, `url(#${id}bd)`, 2.2) + P('M48 72 Q52 66 60 70 Q68 66 72 72 Q70 82 66 78 Q62 86 60 80 Q57 86 54 78 Q50 82 48 72Z', `url(#${id}fz)`, 1.2)
+    + shade('M66 62 Q78 70 76 84 Q72 98 62 101 Q72 86 66 62Z', '#0a040a', .35) + hl('M47 72 Q48 64 54 60', .22, 1);
+  /* Halsband mit Rubin = Bindung an den Vampire Lord */
+  const collar = P('M46 70 Q60 76 74 70 L74 74 Q60 80 46 74Z', '#e0b040', 1.4) + P('M57 75 L60 71.6 L63 75 L60 79Z', RD, 1) + C(59.2, 74.4, .7, '#ffd0d0', 0);
+  const face = P('M48 52 Q60 44 72 52 Q74 62 66 68 Q60 70 54 68 Q46 62 48 52Z', `url(#${id}bd)`, 1.8)
+    + eye(54, 57, 3.6, '#ff3a3a', -1) + eye(66, 57, 3.6, '#ff3a3a', 1)
+    + P('M57.4 60 Q60 58.6 62.6 60 Q62 63 60 63.6 Q58 63 57.4 60Z', '#2a1420', 1) + C(59, 61.4, .6, '#000', 0) + C(61, 61.4, .6, '#000', 0)
+    + line('M53 65 Q60 68 67 65', OL, 1.6) + P('M55 65.6 l1.4 6.4 l1.8 -6Z', '#fff6ea', .9) + P('M61.8 65.8 l1.8 6.4 l1.4 -6.6Z', '#fff6ea', .9)
+    + P('M56.4 72.6 Q55.6 75 56.6 76 Q57.8 75 57.2 72.6Z', RD, .7);
+  const feet = line('M54 100 l-2 7 M52 107 l-2.4 2 M52 107 l1 2.6 M66 100 l2 7 M68 107 l2.4 2 M68 107 l-1 2.6', OL, 2.6);
+  return {svg:`${d}${shadow(60, 22)}${grp('ewb', wing(1), [70, 72])}${grp('ewf', wing(0), [50, 72])}${feet}${body}${collar}${ears}${face}`,
+    f:[20, 60], b:[100, 60], h:[60, 40], fly:1, pf:[50, 72], pb:[70, 72], noHands:1}; };
+EA2_BODY_FLY.vampbat = 1;
+})();
+EA2_ART_FIX.shade = {body:'shadewraith'};
+EA2_ART_FIX.nightbat = {body:'vampbat'};

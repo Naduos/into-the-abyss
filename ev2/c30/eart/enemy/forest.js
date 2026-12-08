@@ -144,3 +144,34 @@ EA2_BODY.flytrap = Pl => { const T = tones(Pl), id = Pl.id;
   const face = `<g transform="rotate(12 68 62)">${eye(58, 30, 5, Pl.e, 1)}</g>`, upJaw = grp('ewf', upJaw0 + face, [68, 62]);
   return {svg:`${d}${shadow(60, 31)}${stem}${leaves}${lowJaw}${drip}${upJaw}`, f:[30, 108], b:[96, 92], h:[44, 16]}; };
 })();
+
+/* ===== 08.12. Neu gezeichnet (Stil wie die neuen Poacher, Regel 17b): Sprout ===== */
+(() => {
+const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, teeth, leaf, tones, grp} = EA2;
+/* ---------- Sprout (Heiler-Diener im Wald): Keimling mit Eichel-Kappe, zwei Keimblättern, Wurzelfüßen;
+   hält einen leuchtenden Saft-Tropfen (Sap Mend) ---------- */
+EA2_BODY.sproutling = Pl => { const id = Pl.id, GL = '#c8ff8a';
+  const d = defs(rg(id + 'b', '#c8f08a', '#5aa82a', .38, .3, .85) + lg(id + 'cap', '#c8904a', '#6a4218') + lg(id + 'lf', '#9ae05a', '#3a7a1a', false) + rg(id + 'dr', '#ffffe0', '#8ae04a', .4, .35, .8));
+  const roots = limb('M50 126 Q44 136 36 140 Q32 142 30 146', 4, '#a8743a') + limb('M56 128 Q56 138 52 146', 3.6, '#a8743a')
+    + limb('M70 126 Q76 136 86 140 Q90 142 92 146', 4, '#8a5a2a') + limb('M64 128 Q66 138 70 146', 3.6, '#8a5a2a')
+    + E(60, 145, 30, 3.4, '#5a3a1a', 0, ' opacity=".5"');
+  const body = P('M38 104 Q36 78 60 74 Q84 78 82 104 Q80 128 60 130 Q40 128 38 104Z', `url(#${id}b)`, 2.4)
+    + shade('M70 78 Q84 84 82 104 Q80 126 62 130 Q78 112 70 78Z', '#2a5a12', .3)
+    + line('M48 112 Q52 116 50 122 M70 108 Q72 114 70 120', '#3a7a1a', 1.2, .6) + hl('M42 96 Q44 84 54 80', .25, 1.2);
+  /* Keimblätter oben (wie Ohren), Eichelkappe als Helm */
+  const lf = (x, y, rot, s, col) => `<g transform="translate(${x} ${y}) rotate(${rot}) scale(${s})">${P('M0 0 Q8 -12 26 -8 Q18 6 0 0Z', col, 1.6 / s)}${line('M2 -1 Q12 -6 22 -7', '#2a5a12', 1 / s, .7)}</g>`;
+  const top = limb('M60 62 Q60 50 62 40', 3, '#6ab83a') + lf(61, 42, -160, 1, `url(#${id}lf)`) + lf(62, 40, -20, 1.05, `url(#${id}lf)`) + C(62, 38, 3.4, '#ffd0e0', 1.2) + C(61, 37.4, 1.2, '#fff', 0);
+  const cap = P('M38 76 Q40 56 60 54 Q80 56 82 76 Q60 70 38 76Z', `url(#${id}cap)`, 2.2)
+    + [[46, 68], [54, 64], [62, 62], [70, 64], [76, 69], [50, 72], [60, 69], [70, 71]].map(([x, y]) => line(`M${x - 2.4} ${y} l2.4 -2.4 l2.4 2.4`, '#5a3410', 1, .8)).join('')
+    + P('M36 76 Q60 68 84 76 Q84 80 80 80 Q60 74 40 80 Q36 80 36 76Z', '#8a5a2a', 1.6) + hl('M44 64 Q50 58 58 57', .22, 1);
+  const face = eye(52, 92, 4.6, '#2a3a10', -1) + eye(67, 92, 4.4, '#2a3a10', 1) + P('M58.6 96 Q60 99 61.6 96.6', 'none', 1.3)
+    + line('M54 104 Q60 101 66 104', OL, 1.8) + C(46, 100, 3, '#ff9a8a', 0, ' opacity=".35"') + C(73, 100, 2.8, '#ff9a8a', 0, ' opacity=".3"');
+  /* Arme: Blatt-Arme; vorn mit leuchtendem Saft-Tropfen */
+  const drop = `<circle cx="20" cy="88" r="11" fill="${GL}" opacity=".22"/>` + P('M20 76 Q28 88 26 92 Q24 98 20 98 Q14 98 13 92 Q12 88 20 76Z', `url(#${id}dr)`, 1.6) + C(17.6, 90, 1.6, '#fff', 0, ' opacity=".8"')
+    + [[10, 80], [30, 80], [12, 98]].map(([x, y]) => P(`M${x} ${y - 3} l.8 2.2 l2.2 .8 l-2.2 .8 l-.8 2.2 l-.8 -2.2 l-2.2 -.8 l2.2 -.8Z`, '#f8ffd0', 0, ' opacity=".85"')).join('');
+  const front = limb('M42 100 Q32 102 26 98', 4.4, '#6ab83a') + lf(24, 100, 160, .55, '#7ac84a') + drop;
+  const back = limb('M78 100 Q88 102 94 96', 4.4, '#4a8a2a') + lf(94, 97, -30, .55, '#4a8a2a');
+  return {svg:`${d}${shadow(60, 28)}${roots}${grp('ewb', back, [78, 100])}${body}${top}${cap}${face}${grp('ewf', front, [42, 100])}`,
+    f:[22, 96], b:[96, 96], h:[60, 54], pf:[42, 100], pb:[78, 100], noHands:1}; };
+})();
+EA2_ART_FIX.sprout = {body:'sproutling'};
