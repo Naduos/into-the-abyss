@@ -48,7 +48,7 @@ function ventPrevFor(u){                       // erwarteter Steam-Schaden auf u
       cvBarSeg(bar, u, 'cvent', v, 0, lethal, []);
       if(lethal) bar.querySelectorAll('.hpdot.on').forEach(x => x.classList.add('lethal'));
       const add = `Steam Vents: −${Math.min(v, h0)} at the start of the next round, ignores Block${lethal ? ' – lethal!' : ''}`;
-      bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : add;
+      bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; { const hx = tpSeg('cvent', add); bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + hx : hx; }
     } catch(e){}
     return r; }; }
 { const st = document.createElement('style'); st.textContent = `.hpdot.cvp.cvent{background:linear-gradient(#ffffff,#b8b4ac);border-left:1px solid #fff}`; document.head.appendChild(st); }

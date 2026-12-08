@@ -60,7 +60,8 @@ s = s[:i] + r"""function dotPreview(u, el){ if(PREVIEW) return;                 
   const lethal = burn + pois + bleed >= hp && hp > 0;
   const set = (E, from, w) => { if(!E) return; E.classList.toggle('on', w > 0); E.classList.toggle('lethal', lethal && w > 0); E.style.left = (from / M * 100) + '%'; E.style.width = (w / M * 100) + '%'; };
   set(B, hp - burn, burn); set(P, hp - burn - pois, pois); set(BL, hp - burn - pois - bleed, bleed);
-  const parts = [burn ? burn + ' Burn' : '', pois ? pois + ' Poison' : '', bleed ? bleed + ' Bleed (start of the next round)' : ''].filter(Boolean);
+  const sg = (k, t) => typeof tpSeg === 'function' ? tpSeg(k, t) : t;   // 08.12.: Zeilen in der Farbe ihres Leistenstuecks
+  const parts = [burn ? sg('burn', burn + ' Burn') : '', pois ? sg('pois', pois + ' Poison') : '', bleed ? sg('bleed', bleed + ' Bleed (start of the next round)') : ''].filter(Boolean);
   let tip = parts.length ? `${u.hero ? 'Coming up' : 'Next'}: ${parts.join(' + ')} damage${lethal ? ' – lethal!' : ''}` : '';
   if(u.hero && u.spec === 'barbarian'){ const T = krThr(u), at = p => Math.ceil(M * p / 100) - 1, st = krStage(u), A = u.status.avatarRage || 0;
     const fx = [`+${2 + A} damage`, `+${6 + 2 * A} damage`, `+${6 + 3 * A} damage, Crit`];

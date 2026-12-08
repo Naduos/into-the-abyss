@@ -31,8 +31,7 @@ function rbTickAmount(u, aegisUsed = 0){
       const lethal = n >= h0 && hp > 0; R.classList.toggle('lethal', lethal);
       if(lethal) bar.querySelectorAll('.hpdot.on').forEach(x => x.classList.add('lethal'));
       const add = `${w} Radiant Burn damage${lethal ? ' – lethal!' : ''}`;
-      bar.dataset.tip = bar.dataset.tip ? `${bar.dataset.tip}; ${add}` : `Next: ${add}`;
-      bar._tipHtml = bar.dataset.tip;
+      { const hx = tpSeg('rad', add); bar.dataset.tip = bar.dataset.tip ? `${bar.dataset.tip}; ${add}` : `Next: ${add}`; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + hx : 'Next: ' + hx; }
     } catch(e){}
     return r; }; }
 

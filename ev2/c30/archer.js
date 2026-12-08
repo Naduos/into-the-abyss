@@ -194,7 +194,7 @@ const deCoverNote = o => `Cover shot${o.K > 1 ? 's' : ''}: −${o.shot}${cvBlk(o
       if(!o){ cvBarSeg(bar, u, 'decov', 0, 0, false, []); return r; }
       cvBarSeg(bar, u, 'decov', o.shot, o.blocked + o.aeg, o.lethal, []);
       const add = deCoverNote(o);
-      bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : add;
+      bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; { const hx = tpSeg('decov', add); bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + hx : hx; }
       if(it){ it.dataset.tip = (it.dataset.tip || '') + (it.dataset.tip ? ' | ' : '') + add; } } catch(x){}
     return r; }; }
 /* updateUnit schreibt die Absicht zuletzt neu (className/Tooltip): Durchstreichen und Hinweis danach wieder setzen */

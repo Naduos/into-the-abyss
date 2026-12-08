@@ -1,5 +1,25 @@
 /* === Fallen-Vorschau (08.12.): Schaden der liegenden Fallen am Gegner, Intent-Markierung, tödlich -> Angriff faellt aus.
    Nur Anzeige (PREVIEW-sicher, nur lesend, deterministisch pro Client). Laeuft VOR archer.js, damit der Fallen-Streifen rechts von Cover liegt (Falle loest zuerst aus). === */
+/* === 08.12. (Nutzer): HP-Leisten-Tooltip in den Farben der Leistenstuecke. Jede Vorschau-Zeile bekommt Farbquadrat + Text in der Farbe ihres Segments
+   (Farben aus dem CSS der Segmente); zu dunkle Toene werden mit Weiss gemischt, bis der Kontrast zum Tooltip-Hintergrund (#100c16) >= 4,5:1 ist. Nur Anzeige. === */
+const TPC_SEG = {burn:['#ffae3a', '#b8480f'], pois:['#8cf04a', '#3d8a1e'], bleed:['#e0283a', '#7a0612'], trp:['#ffd76a', '#c27a12'], decov:['#6af5cf', '#1b9a82'],
+  cvent:['#ffffff', '#b8b4ac'], rad:['#fff1c4', '#e8c56a'], dbvir:['#cf9bff', '#8a35e0'], c3sig:['#ff7a3a', '#ffd0a0'], blk:['#62b6ff', '#62b6ff']};
+const TPC_CACHE = {};
+function tpLum(r, g, b){ const f = c => { c /= 255; return c <= .03928 ? c / 12.92 : Math.pow((c + .055) / 1.055, 2.4); }; return .2126 * f(r) + .7152 * f(g) + .0722 * f(b); }
+function tpReadable(hex){                                          // Kontrast >= 4,5:1 auf dem dunklen Tooltip
+  if(TPC_CACHE[hex]) return TPC_CACHE[hex];
+  let c = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16)); const bg = tpLum(16, 12, 22);
+  for(let k = 0; k < 20 && (tpLum(...c) + .05) / (bg + .05) < 4.5; k++) c = c.map(v => Math.round(v + (255 - v) * .12));
+  return TPC_CACHE[hex] = '#' + c.map(v => v.toString(16).padStart(2, '0')).join('');
+}
+function tpSeg(key, text){
+  const D = TPC_SEG[key]; if(!D) return text;
+  const body = String(text).replace(/\((\d+ Block[^)]*|breaks Aegis[^)]*)\)/g, (m, a) => `(<span class="tpb" style="--tb:${tpReadable(TPC_SEG.blk[0])}">${a}</span>)`);
+  return `<span class="tpseg" style="--tc:${tpReadable(D[0])};--sw:linear-gradient(${D[0]},${D[1]})"><i class="tpsw"></i>${body}</span>`;
+}
+{ const st = document.createElement('style'); st.textContent = `#tip .tpseg{color:var(--tc);font-weight:600}
+#tip .tpsw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;background:var(--sw);border:1px solid rgba(255,255,255,.5);vertical-align:-1px}
+#tip .tpb{color:var(--tb)}`; document.head.appendChild(st); }
 const TRP_DMG = new Set(['tripwire', 'spring', 'house', 'bellwire', 'springsnare', 'beartrap', 'groundtrap']);
 const TRP_CRIT = new Set(['bellwire', 'springsnare', 'beartrap', 'groundtrap']);
 const TRP_FX = {
@@ -151,7 +171,7 @@ function cvBarSeg(bar, u, cls, dmg, blk, lethal, skip){
       const o = trPlan().get(u);
       if(!o || !(o.dmg || o.blocked || o.aeg)){ cvBarSeg(bar, u, 'trp', 0, 0, false, []); return r; }
       cvBarSeg(bar, u, 'trp', o.dmg, o.blocked + o.aeg, o.lethal, ['decov']);
-      const add = trNote(o); bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : add; } catch(x){}
+      const add = trNote(o); bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; const hx = tpSeg('trp', add); bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + hx : hx; } catch(x){}
     return r; }; }
 /* Intent: Streichung, alter Wert bei gekürzter Angriffskraft, Tooltip */
 function trIntentMark(u){

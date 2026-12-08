@@ -207,7 +207,7 @@ addEventListener('resize', () => { try { c3ChainDraw(); } catch(e){} });
       const M = u.maxHp || 1, hp = Math.max(0, u.hp), w = Math.min(n, Math.max(0, hp - used / 100 * M));
       S_.classList.add('on'); S_.style.width = (w / M * 100) + '%'; S_.style.left = ((hp - used / 100 * M - w) / M * 100) + '%';
       S_.classList.toggle('lethal', n >= hp - used / 100 * M);
-      { const add = `Sigil: ${n} damage at the start of the Runebinder's next turn`; bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + add : null; }
+      { const add = `Sigil: ${n} damage at the start of the Runebinder's next turn`; bar.dataset.tip = (bar.dataset.tip ? bar.dataset.tip + '; ' : '') + add; const hx = tpSeg('c3sig', add); bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + hx : hx; }
     } catch(e){}
     return r; }; }
 /* ---------- Status-Anzeigen für alle neuen Effekte (aus dem Zustand abgeleitet, vor jedem Zeichnen) ---------- */

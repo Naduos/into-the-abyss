@@ -162,7 +162,7 @@ function dbPvCap(e, lost){ if(DB_CAP && e) DB_CAP[e.id] = {n:(DB_CAP[e.id] ? DB_
       const lethal = (pv && pv.dead) || n >= h0; D.classList.toggle('lethal', lethal);
       if(lethal) bar.querySelectorAll('.hpdot.on').forEach(x => x.classList.add('lethal'));
       const add = pv ? `${n} Outbreak damage if this card is played${lethal ? ' – lethal!' : ''}` : `${n} Outbreak damage at the end of its turn${lethal ? ' – lethal!' : ''}`;
-      bar.dataset.tip = bar.dataset.tip ? `${bar.dataset.tip}; ${add}` : `Next: ${add}`; bar._tipHtml = bar.dataset.tip;
+      { const hx = tpSeg('dbvir', add); bar.dataset.tip = bar.dataset.tip ? `${bar.dataset.tip}; ${add}` : `Next: ${add}`; bar._tipHtml = bar._tipHtml ? bar._tipHtml + '<br>' + hx : 'Next: ' + hx; }
     } catch(x){}
     return r; }; }
 /* Kartenvorschau: Hover, Auswahl (Klick) oder Zug einer Karte, die eine Infection sofort ausbrechen laesst (Fever Break, Fever Spike, Epidemic, Plague Bell) */
