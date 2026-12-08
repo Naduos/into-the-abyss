@@ -54,4 +54,5 @@ exec(open('/home/claude/ev2/druid_del.py').read())       # Druid-Karten entfernt
 exec(open('/home/claude/ev2/soulbinder_del.py').read())      # Soulbinder-Karten entfernt (07.12.): allgemeine + Chainweaver + Runebinder + Soulforger
 exec(open('/home/claude/ev2/druidstart.py').read())     # Druid: 2 Start-Spirits (07.12.)
 exec(open('/home/claude/ev2/rift.py').read())      # Rift Architect Runen 2.0 + Portale (03.12.): alte Runen raus, c30/rift*.js, runes2.js
+if __import__('os').environ.get('LAZY', '1') != '0': exec(open('/home/claude/ev2/lazyart.py').read())      # Ladezeit (08.12.): Gegnerbilder erst bei Bedarf
 open(P, 'w').write(s); print('post29 ok')
