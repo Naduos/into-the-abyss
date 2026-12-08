@@ -221,43 +221,59 @@ EA2_BODY.dwarf = Pl => { const T = tones(Pl), id = Pl.id, look = DWARF_LOOK[id.s
 
 /* ===== 08.12. Neu gezeichnet (Stil wie die neuen Poacher, Regel 17b): Pebble Golem ===== */
 (() => {
-const {OL, n, mix, lt, dk, lum, lg, rg, defs, P, C, E, limb, hl, shade, line, shadow, eye, glowEye, frown, teeth, leaf, tones, grp} = EA2;
-/* unregelmäßiger Stein/Blob: Radien-Faktoren ks rund um (cx, cy), weich über Q-Kurven geschlossen */
-const lump = (cx, cy, rx, ry, ks, rot = 0) => { const k = ks.length, pts = ks.map((f, i) => { const a = (i / k) * Math.PI * 2 + rot; return [cx + Math.cos(a) * rx * f, cy + Math.sin(a) * ry * f]; });
-  const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; let s = 'M' + mid(pts[k - 1], pts[0]).map(n).join(' ');
-  for(let i = 0; i < k; i++){ const m = mid(pts[i], pts[(i + 1) % k]); s += ` Q${n(pts[i][0])} ${n(pts[i][1])} ${n(m[0])} ${n(m[1])}`; } return s + 'Z'; };
+const {OL, n, mix, lt, lg, defs, P, C, E, line, shadow, grp} = EA2;
+/* Polygon mit abgerundeten Ecken (Felsbrocken) */
+const rpoly = (pts, r) => { const k = pts.length; let s = '';
+  for(let i = 0; i < k; i++){ const p = pts[i], a = pts[(i + k - 1) % k], b = pts[(i + 1) % k];
+    const da = Math.hypot(a[0] - p[0], a[1] - p[1]), db = Math.hypot(b[0] - p[0], b[1] - p[1]), ra = Math.min(r, da * .45), rb = Math.min(r, db * .45);
+    s += (i ? ' L' : 'M') + n(p[0] + (a[0] - p[0]) * ra / da) + ' ' + n(p[1] + (a[1] - p[1]) * ra / da) + ` Q${n(p[0])} ${n(p[1])} ${n(p[0] + (b[0] - p[0]) * rb / db)} ${n(p[1] + (b[1] - p[1]) * rb / db)}`; }
+  return s + 'Z'; };
+/* Fels: dunkler Sockel (Schattenseite), Frontfläche nach oben-links versetzt, helle Kanten oben/links. Punkte im Uhrzeigersinn. */
+const rock = (pts, T, r = 6, k = .8) => { const cx = pts.reduce((s, p) => s + p[0], 0) / pts.length, cy = pts.reduce((s, p) => s + p[1], 0) / pts.length;
+  const inner = pts.map(([x, y]) => [cx + (x - cx) * k - 1.4, cy + (y - cy) * k - 1.8]);
+  let e = ''; inner.forEach((p, i) => { const q = inner[(i + 1) % inner.length], dx = q[0] - p[0], dy = q[1] - p[1], L = Math.hypot(dx, dy), t = Math.min(.3, r * .9 / L);
+    if(-dx / L < -.35 || dy / L < -.6) e += `M${n(p[0] + dx * t)} ${n(p[1] + dy * t)} L${n(q[0] - dx * t)} ${n(q[1] - dy * t)} `; });
+  return P(rpoly(pts, r), T.sd, 2.4) + `<path d="${rpoly(inner, r * .8)}" fill="${T.sf}"/>` + (e ? line(e, T.edge, 1.5, .75) : ''); };
+/* Rune / Runenaugen im Blau der Thane-Runen */
+const RU = '#3a9cf0', RL = '#9ee0ff';
+const rune = d => `<path d="${d}" stroke="${OL}" stroke-width="4.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+  + `<path d="${d}" stroke="${RU}" stroke-width="5.4" fill="none" opacity=".22" stroke-linecap="round" stroke-linejoin="round"/>`
+  + `<path d="${d}" stroke="${RL}" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+const runeEye = (x, y, rot) => `<g transform="rotate(${rot} ${x} ${y})"><ellipse cx="${x}" cy="${y}" rx="8.4" ry="5.6" fill="${RU}" opacity=".42"/>`
+  + `<path d="M${x - 5.6} ${y + .4} Q${x} ${y - 4.8} ${x + 5.6} ${y + .4} Q${x} ${y + 3.6} ${x - 5.6} ${y + .4}Z" fill="#0e1622" stroke="${OL}" stroke-width="1"/>`
+  + `<path d="M${x - 4.4} ${y + .4} Q${x} ${y - 3.4} ${x + 4.4} ${y + .4} Q${x} ${y + 2.6} ${x - 4.4} ${y + .4}Z" fill="${RU}"/>`
+  + `<ellipse cx="${n(x - .3)}" cy="${y}" rx="2.8" ry="1.5" fill="${RL}"/><circle cx="${n(x - 1.3)}" cy="${n(y - .5)}" r=".6" fill="#fff"/></g>`;
+/* Moos-/Flechtenpolster */
+const moss = (pts, G) => pts.map(([x, y, r]) => E(x, y, r * 1.25 + 1.1, r * .8 + 1.1, OL, 0)).join('') + pts.map(([x, y, r]) => E(x, y, r * 1.25, r * .8, G, 0)).join('')
+  + pts.map(([x, y, r]) => E(x - r * .35, y - r * .3, r * .5, r * .28, lt(G, .4), 0)).join('');
 
-/* ---------- Pebble Golem (Diener des Dwarf Thane): runder Geröll-Golem, Brust-Rune leuchtet wie die Thane-Runen ---------- */
-EA2_BODY.pebblet = Pl => { const id = Pl.id, RU = '#6ad8ff';
-  const d = defs(rg(id + 's', '#d4cec4', '#7a736a', .36, .3, .85) + rg(id + 'sd', '#b4aca2', '#5a534c', .36, .3, .85) + rg(id + 'ru', '#e8fbff', RU, .5, .5, .7));
-  const S = `url(#${id}s)`, SD = `url(#${id}sd)`, DK = '#4a4440';
-  const chip = (x, y, r) => P(lump(x, y, r, r * .8, [1, .8, 1.1, .9, 1, .85]), SD, 1.3);
-  const feet = P(lump(44, 137, 13, 9, [1, .9, 1.05, 1, .95, 1.1, 1]), SD, 2) + P(lump(78, 137, 13, 9, [1.05, 1, .9, 1, 1.1, .95, 1]), SD, 2)
-    + line('M36 141 l3 -3 M84 141 l3 -3', DK, 1.2, .6);
-  /* Rumpf aus einem großen Brocken + eingesetzte Steine; Rune in der Mitte */
-  const torso = P(lump(62, 98, 36, 32, [1, .94, 1.04, .98, 1.06, .96, 1.02, .92, 1.05, .97]), S, 2.6)
-    + shade(lump(74, 104, 24, 24, [1, .9, 1, .95, 1.05, .9, 1]), DK, .28)
-    + P(lump(40, 112, 10, 7, [1, .9, 1.1, 1, .9, 1.05]), SD, 1.4) + line('M33 110 Q40 106 47 110', '#5a534c', 1.2, .7) + P(lump(88, 86, 8, 6.4, [1, 1.1, .9, 1, 1.05, .9]), SD, 1.4)
-    + line('M44 78 L50 86 L47 94 M90 100 L82 106 L84 114 M58 124 L62 118', DK, 1.6, .8)
-    + `<circle cx="62" cy="96" r="13" fill="${RU}" opacity=".18"/>` + P(lump(62, 96, 10, 10, [1, .9, 1.05, .95, 1, .9, 1.05, 1]), '#3a3632', 1.6)
-    + `<path d="M58 88 V104 M58 88 L66 92 L58 96 L66 104" stroke="${OL}" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
-    + `<path d="M58 88 V104 M58 88 L66 92 L58 96 L66 104" stroke="url(#${id}ru)" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
-    + hl('M34 84 Q38 72 50 68', .22, 1.2);
-  /* Kopf: kleinerer Stein, Stirnwulst, tiefe gelbe Augen, Moosbüschel */
-  const head = P(lump(58, 54, 19, 16, [1, .95, 1.05, 1, .92, 1.04, .98, 1.02]), S, 2.4) + shade('M66 40 Q78 46 76 60 Q72 68 62 70 Q72 58 66 40Z', DK, .3)
-    + P('M40 50 Q50 44 58 48 Q66 44 75 49 Q73 54 66 53 Q58 52 50 54 Q43 55 40 50Z', '#8a8278', 1.6)
-    + `<ellipse cx="49" cy="57" rx="5.4" ry="4" fill="#120a08"/><ellipse cx="66" cy="57" rx="5" ry="3.8" fill="#120a08"/>`
-    + glowEye(49, 57, 2.8, 2, Pl.e) + glowEye(66, 57, 2.6, 1.9, Pl.e)
-    + line('M50 66 Q57 63 64 66', OL, 2) + line('M57 40 l-2 5 M65 42 l1 4', DK, 1.1, .7)
-    + [[52, 40, 3.2], [47, 41.6, 2.6], [57, 39, 2.6], [61, 41, 2]].map(([x, y, r]) => C(x, y, r + .9, OL, 0)).join('') + [[52, 40, 3.2], [47, 41.6, 2.6], [57, 39, 2.6], [61, 41, 2]].map(([x, y, r]) => C(x, y, r, '#7aa84a', 0)).join('')
-    + C(51, 39, 1, '#b8e07a', 0) + hl('M44 50 Q46 42 54 40', .2, 1);
-  /* Arme: Kieselkette + Faust-Brocken */
-  const arm = (pts, fist, col) => pts.map(([x, y, r]) => P(lump(x, y, r, r * .9, [1, .9, 1.05, .95, 1]), col, 1.6)).join('') + P(lump(fist[0], fist[1], fist[2], fist[2] * .9, [1, .92, 1.06, .96, 1.04, .9, 1]), col, 2.2)
-    + line(`M${fist[0] - fist[2] * .5} ${fist[1] - 2} l${fist[2] * .5} 2 M${fist[0] - fist[2] * .4} ${fist[1] + 3} l${fist[2] * .45} 1.4`, DK, 1.2, .7);
-  const front = arm([[32, 82, 7], [25, 93, 6.4], [21, 104, 6]], [18, 118, 12], S) + hl('M10 114 Q12 108 18 107', .2, 1);
-  const back = arm([[92, 80, 6.6], [99, 91, 6], [103, 102, 5.6]], [105, 115, 11], SD);
-  const pebbles = chip(28, 144, 3) + chip(96, 144, 2.6) + chip(104, 141, 2);
-  return {svg:`${d}${shadow(60, 40)}${grp('ewb', back, [92, 80])}${feet}${torso}${grp('edp', head, [58, 56])}${pebbles}${grp('ewf', front, [32, 82])}`,
-    f:[18, 118], b:[105, 115], h:[58, 38], pf:[32, 82], pb:[92, 80], noHands:1}; };
+/* ---------- Pebble Golem (Diener des Dwarf Thane, Tank): kleiner Steingolem aus wenigen großen Brocken,
+   Gorilla-Haltung mit breiten Schultern und schweren Fäusten, Runenaugen + Brust-Rune im Thane-Blau, Moos.
+   Kopf (edp) = Todes-Teil, rollt weg. ---------- */
+EA2_BODY.pebblet = Pl => { const id = Pl.id, st = Pl.m || '#aaa294', G = '#7aa83a';
+  const d = defs(lg(id + 'f', lt(st, .12), mix(st, '#000', .12)) + lg(id + 'd', mix(st, '#000', .3), mix(st, '#000', .5)) + lg(id + 'bf', mix(st, '#000', .2), mix(st, '#000', .34)));
+  const T = {sf:`url(#${id}f)`, sd:`url(#${id}d)`, edge:lt(st, .45)}, BK = {sf:`url(#${id}bf)`, sd:mix(st, '#000', .55), edge:mix(st, '#fff', .15)}, CR = mix(st, '#000', .55);
+  const legs = rock([[37, 120], [48, 116], [57, 120], [58, 146], [34, 146], [35, 132]], BK, 5) + rock([[62, 119], [74, 116], [83, 121], [86, 146], [60, 146], [61, 132]], T, 5);
+  const torso = rock([[30, 58], [46, 50], [62, 53], [78, 49], [95, 60], [93, 82], [86, 100], [74, 118], [56, 121], [44, 116], [34, 100], [29, 80]], T, 9, .82)
+    + line('M38 68 L46 78 L41 88 M88 72 L81 82 L86 92 M62 112 L66 104', CR, 1.6, .85) + rune('M56 78 V98 M56 78 L66 84 L56 89 L66 98')
+    + moss([[40, 106, 2], [44, 109.6, 1.4], [84, 102, 1.6]], '#c8c060');
+  /* Kopf: Brauenfelsen schräg zur Mitte (wehrhaft), Nase mittig zwischen den Augen */
+  const hx = 58, hy = 43;
+  const head = rock([[42, 35], [50, 27], [62, 25], [73, 30], [77, 44], [72, 57], [60, 61], [47, 59], [40, 49]], T, 6)
+    + P(`M${hx - 17} ${hy - 2} L${hx - 15} ${hy - 8} L${hx - 3} ${hy - 5} L${hx - 2} ${hy + .5} Q${hx - 9} ${hy - 2} ${hx - 17} ${hy - 2}Z`, mix(st, '#000', .22), 1.6)
+    + P(`M${hx + 15} ${hy - 1} L${hx + 13} ${hy - 7} L${hx + 1} ${hy - 5} L${hx} ${hy + .5} Q${hx + 7} ${hy - 1.6} ${hx + 15} ${hy - 1}Z`, mix(st, '#000', .3), 1.6)
+    + runeEye(hx - 9, hy + 4, 6) + runeEye(hx + 7, hy + 4, -6)
+    + P(`M${hx - 1} ${hy + 1} L${hx + 2} ${hy + 9} Q${hx - 1} ${hy + 11} ${hx - 4} ${hy + 9}Z`, lt(st, .05), 1.4)
+    + line(`M${hx - 7} ${hy + 15} Q${hx - 1} ${hy + 13.4} ${hx + 5} ${hy + 15}`, OL, 2.2)
+    + moss([[52, 28, 3], [58, 26.4, 3.4], [64, 28.6, 2.4], [47.4, 31, 2]], G);
+  /* Arme: Schulterbrocken, Oberarm, schwere Faust (Knöchelkerben vorn) */
+  const front = rock([[13, 58], [20, 49], [33, 46], [43, 55], [40, 70], [30, 77], [17, 74]], T, 7) + rock([[15, 76], [24, 72], [33, 77], [31, 97], [22, 100], [15, 95]], T, 5)
+    + rock([[3, 104], [12, 96], [27, 95], [35, 104], [35, 122], [28, 134], [12, 135], [3, 126]], T, 7, .78) + line('M5 110 L13 111 M4 118 L13 119 M5 126 L13 126.6', CR, 1.4, .8)
+    + moss([[24, 48.4, 3], [30, 48.6, 2.4], [18.6, 51, 2]], G);
+  const back = rock([[94, 70], [104, 68], [110, 74], [109, 94], [97, 95]], BK, 5) + rock([[91, 100], [99, 92], [112, 92], [119, 102], [118, 118], [110, 128], [96, 126], [90, 114]], BK, 7, .78)
+    + rock([[84, 52], [92, 46], [104, 48], [112, 58], [106, 72], [90, 72]], BK, 7);
+  const pebbles = C(26, 145, 2.6, T.sd, 1.3) + C(98, 145, 2.2, T.sd, 1.3) + C(104, 143, 1.6, T.sd, 1.1);
+  return {svg:`${d}${shadow(60, 42)}${grp('ewb', back, [96, 62])}${legs}${torso}${grp('edp', head, [hx, hy + 4])}${pebbles}${grp('ewf', front, [28, 60])}`,
+    f:[18, 118], b:[104, 112], h:[hx, hy - 16], pf:[28, 60], pb:[96, 62], noHands:1}; };
 })();
 EA2_ART_FIX.pebble = {body:'pebblet'};
