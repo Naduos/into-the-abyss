@@ -98,6 +98,6 @@
     }
   }
   window.evlSet = evlSet;
-  if(window.EV_LINE_COLORS === undefined){ let v = false; try { v = localStorage.getItem('abyssEvColors') === '1'; } catch(e){} window.EV_LINE_COLORS = v; }
+  if(window.EV_LINE_COLORS === undefined){ let v = true; try { v = localStorage.getItem('abyssEvColors') !== '0'; } catch(e){} window.EV_LINE_COLORS = v; }
   if(window.EV_LINE_COLORS) evlSet(true);
 })();
