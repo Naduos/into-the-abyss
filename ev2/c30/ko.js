@@ -223,6 +223,7 @@ function koPunchPlan(h, hiRoll){
   let maxHp = h.maxHp, pw = st.power || 0;
   const log = []; let bon = false;
   const hit = (t, a) => { const v = V.get(t); if(!v || v.hp <= 0) return; if(!bon) log.push({t, a});
+    if(st.overgrown) a = Math.round(a * (1 + AFX().overgrown / 100));   // 08.12.: Biom-Affix Overgrowth – wie affixDmg im echten Schlag: erst NACH Marke/Weak, der Bonus-Schlag rechnet vom Wert davor
     if(t.status.bulwark) a = Math.round(a * (1 - t.status.bulwark / 100));
     if(t.status.vulnerable) a = Math.round(a * VULN_MULT);
     if((t.status.dream || 0) >= 7) a = Math.floor(a * 1.25);
@@ -246,7 +247,6 @@ function koPunchPlan(h, hiRoll){
       a = Math.round(a * mult);
       if(half.has(t)) a = Math.max(1, Math.round(a * .5));
       if(st.weak) a = Math.round(a * WEAK_MULT);
-      if(st.overgrown) a = Math.round(a * (1 + AFX().overgrown / 100));   // 08.12.: Biom-Affix Overgrowth wirkt auch im echten Schlag (dealDamage)
       first.push({t, a}); hit(t, a);
     }
     for(let x = 1; x < times; x++) for(const f of first){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, f.a); }
@@ -282,6 +282,7 @@ furyTipHTML = function(h){                                               // 07.1
   if(h.koAM) D.push(row('All Mighty', '×2'));
   if(h.koOver) D.push(row('Overcharge', `+${Math.max(0, fury - FURY_NEED) * 10}%`));
   if(st.weak) D.push(row('Weak', `−${Math.round((1 - WEAK_MULT) * 100)}%`, 'neg'));
+  if(st.overgrown) D.push(row('Overgrowth <i>(biome affix)</i>', `+${AFX().overgrown}%`));
   Hh.push(row(`Hits per enemy${st.combo ? ` <i>(Combo +${st.combo})</i>` : ''}`, `${hits}`));
   const enem = Math.max(1, Math.min(1 + (st.reach || 0) + (s.punchExtra || 0), lo.list.length || 1));
   if(enem > 1) Hh.push(row(`Enemies hit${st.reach && s.punchExtra ? ' <i>(Reach and gems)</i>' : st.reach ? ' <i>(Reach)</i>' : ' <i>(gems)</i>'}`, `${enem}`));
