@@ -97,6 +97,9 @@ if _os.path.exists(_D + 'difficulty.css'): s = s.replace('</head>', '<style>' + 
 if _os.path.exists(_D + 'diffhud.css'): s = s.replace('</head>', '<style>' + open(_D + 'diffhud.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'leaderboard.css'): s = s.replace('</head>', '<style>' + open(_D + 'leaderboard.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'achievements.css'): s = s.replace('</head>', '<style>' + open(_D + 'achievements.css').read() + '</style></head>', 1)
+if _os.path.exists(_D + 'menufont.css'):
+    import base64 as _b64
+    s = s.replace('</head>', '<style>' + open(_D + 'menufont.css').read().replace('__ABYSSSERIF__', _b64.b64encode(open(_D + 'abyssserif.woff2','rb').read()).decode()) + '</style></head>', 1)
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
 R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')

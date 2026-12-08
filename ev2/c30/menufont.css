@@ -1,0 +1,10 @@
+/* 08.12.: Hauptmenue-Buttons in 'Abyss Serif' (DejaVu Serif Bold, Latin-Subset, eingebettet) – Gross-/Kleinschreibung, in exe und HTML gleich */
+@font-face{font-family:'Abyss Serif';font-style:normal;font-weight:400 900;font-display:block;src:url(data:font/woff2;base64,__ABYSSSERIF__) format('woff2')}
+#titleScreen .ti-btn{font-family:'Abyss Serif',Georgia,serif;font-weight:700;letter-spacing:.4px}
+#titleScreen .ti-play{font-size:28px}
+#titleScreen .ti-sec{font-size:17px}
+#titleScreen .ti-slim{font-size:15px}
+#titleScreen .ti-mode{font-size:19px}
+#titleScreen .ti-row-slim .ti-slim{font-size:17px;letter-spacing:.2px}
+#titleScreen #tiAch{gap:4px;padding-left:7px;padding-right:9px}
+#titleScreen #tiAch span{font-size:16px;letter-spacing:0}
