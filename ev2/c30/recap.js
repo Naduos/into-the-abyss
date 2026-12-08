@@ -315,4 +315,33 @@ function recapShow(won, instant){
   if(!instant) rsSnd(won ? 'rest' : 'whoosh', won ? undefined : {d:.5, v:.06});
   requestAnimationFrame(() => el.classList.add('on'));
 }
-rsShow = function(won, instant){ return recapShow(won, instant); };
+// 08.12.: nie schwarzer Schirm nach Sieg/Niederlage. Wirft die Recap-Anzeige (0.7.3: cardName ohne gems bei
+// 'Best event find'), alter Statistikschirm; wirft der auch, schlichter Ergebnis-Kasten mit Main menu.
+function rcFallback(won, err){
+  try { console.error('recap failed', err); alog && alog('recap failed: ' + (err && err.message || err)); } catch(x){}
+  rcClose();
+  try { rcOldShow(won, true); } catch(e){ console.error(e); }
+  if(document.getElementById('rsScreen')) return;
+  const stage = document.getElementById('stage') || document.body;
+  if(!document.getElementById('rsVeil')){ const v = document.createElement('div'); v.id = 'rsVeil'; v.className = won ? 'won' : 'lost'; v.style.opacity = 1; stage.appendChild(v); }
+  const el = document.createElement('div'); el.id = 'rcp'; el.className = 'rc-safe on ' + (won ? 'win' : 'lose');
+  el.style.cssText = 'position:absolute;inset:0;z-index:60;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;opacity:1';
+  el.innerHTML = `<div style="font:700 46px Georgia,serif;letter-spacing:.3em;color:${won ? '#f2d27a' : '#d8726a'}">${won ? 'VICTORY' : 'DEFEAT'}</div>`
+    + `<div style="color:#cdbfd8;font-size:17px">Room ${S.room || 1}</div>`;
+  const b = document.createElement('button'); b.className = 'mbtn'; b.style.cssText = 'width:auto;min-width:220px;align-self:center'; b.textContent = 'Main menu';
+  b.onclick = ev => { ev.stopPropagation(); try { rcMainMenu(); } catch(e){ location.reload(); } };
+  el.appendChild(b); stage.appendChild(el);
+}
+const RC_SEEN = new WeakSet();   // S.rs-Objekte, deren Ende schon angezeigt wurde (nur Anzeige-Merker, kein Spielzustand)
+rsShow = function(won, instant){ try { if(S.rs) RC_SEEN.add(S.rs); } catch(x){} try { return recapShow(won, instant); } catch(e){ rcFallback(won, e); } };
+// Waechter: Run verloren, aber kein Ende-Bildschirm, z. B. weil die Niederlage beim Koop-Nachspielen (Resync,
+// FASTFWD/C3SV.resuming) passierte und rsBegin uebersprungen wurde -> Recap nachholen statt stehenbleiben.
+{ let since = 0;
+  setInterval(() => { try {
+    const ph = S.phase, end = ph === 'lost';   // nur Niederlage: 'won' ist auch nach jedem Kampfsieg kurz gesetzt
+    if(!end || !S.rs || RC_SEEN.has(S.rs) || PREVIEW || FASTFWD || (typeof C3SV !== 'undefined' && C3SV.resuming) || RS_T
+      || document.getElementById('rcp') || document.getElementById('rsScreen') || document.querySelector('#overlay.show') || (typeof busy === 'function' && busy())){ since = 0; return; }
+    if(!since){ since = Date.now(); return; }
+    if(Date.now() - since < 2500) return;
+    since = 0; alog && alog('recap watchdog: run ended without end screen (' + ph + ')'); rsBegin(false, 0);
+  } catch(e){} }, 500); }
