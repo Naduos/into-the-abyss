@@ -43,7 +43,7 @@ c3Add({
   ko_down:      {name:'Down With All of You', rarity:'epic', cost:3, type:'buff', buff:{key:'koDown', n:1}, buffText:'Next Counter Punch hits ALL.', ax:{c3:'kodown', c3n:2}, up:{fury:2, ax:{c3n:2}}, upText:'+2 Fury, +2 Power on trigger',
     c3txt:(s, x, b) => [cnd(cndOn('koSplash'), `Splash Attack already: hits ALL for the fight, +${x.c3n > b('c3n') ? `<b class="up">${x.c3n}</b>` : x.c3n} Power.`)]},
   ko_lastresort:{name:'Last Resort', rarity:'legendary', cost:5, type:'skill', selfOnly:true, ax:{c3:'kolast', c3n:8}, up:{delayed:true, ax:{c3n:-8}}, upText:'Delayed, no permanent Max HP loss',
-    c3txt:(s, x) => ['Gain Fury up to 10. Counter Punch hits ALL now.', '+2 damage per Power gained, Guard or HP lost.', `Take damage equal to 25% of your Max HP (can't kill you)${x.c3n > 0 ? `, lose ${x.c3n} Max HP permanently` : ''}.`]},
+    c3txt:(s, x) => ['Fill Fury to 10. Counter Punch hits ALL now.', '+2 damage per Power gained, Guard or HP lost.', `Take damage equal to 25% of your Max HP (never lethal)${x.c3n > 0 ? `. Lose ${x.c3n} Max HP permanently` : ''}.`]},   // 08.12.: kuerzer, Wirkung gleich
   ko_knockyou:  {name:'I Knock You Out', rarity:'legendary', cost:3, type:'skill', selfOnly:true, ax:{c3:'kodouble'}, up:{delayed:true}, upText:'Delayed',
     c3txt:() => ['Double your Power.']},
   ko_round1:    {name:'Round One K.O.', rarity:'legendary', cost:5, type:'skill', exhaust:true, ax:{needT:1, c3:'koround'}, up:{initiate:true}, upText:'Initiate',
