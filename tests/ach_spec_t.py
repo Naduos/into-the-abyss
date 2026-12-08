@@ -105,8 +105,8 @@ TESTS['C'] = [
 ]
 TESTS['D'] = [
  ('ko_1', """T.clean(); const h=T.H('knockout'); h.maxHp=h.hp=60; for(let i=0;i<2;i++){ h.status.fury=10; await koFireOnce(h); } await T.swp(); const n=T.got('sp_ko_1'); h.status.fury=10; await koFireOnce(h); await T.swp(); return {neg:{sp_ko_1:n}, pos:['sp_ko_1'], info:h.koHpG};"""),
- ('acolyte_1', "T.clean(); const h=T.H('acolyte'); h.status.corruption=99; await T.swp(); const n=T.got('sp_acolyte_1'); applyStatus(h,'corruption',1); await T.swp(); return {neg:{sp_acolyte_1:n}, pos:['sp_acolyte_1']};"),
- ('acolyte_2_neg', "T.clean(); const h=T.H('acolyte'); h.status.corruption=60; await T.swp(); h.status.corruption=0; ACH.ended=null; achRunEnd(true); return {neg:{sp_acolyte_2:T.got('sp_acolyte_2')}, pos:[]};"),
+ ('acolyte_1', "T.clean(); const h=T.H('acolyte'); h.corruption=99; await T.swp(); const n=T.got('sp_acolyte_1'); h.corruption=100; await T.swp(); return {neg:{sp_acolyte_1:n}, pos:['sp_acolyte_1']};"),
+ ('acolyte_2_neg', "T.clean(); const h=T.H('acolyte'); h.corruption=60; await T.swp(); h.corruption=0; ACH.ended=null; achRunEnd(true); return {neg:{sp_acolyte_2:T.got('sp_acolyte_2')}, pos:[]};"),
  ('melody_1', "T.clean(); const h=T.H('melody'); h.sgMel=['drive']; await T.swp(); h.sgMel=['lament']; await T.swp(); const n=T.got('sp_melody_1'); h.sgMel=['melancholy']; await T.swp(); return {neg:{sp_melody_1:n}, pos:['sp_melody_1']};"),
  ('melody_2_neg', "T.clean(); S.special={boss:true,name:'Test Boss'}; await T.win(T.H('barbarian').id); return {neg:{sp_melody_2:T.got('sp_melody_2')}, pos:[]};"),
  ('melody_2', "T.clean(); sgRun(T.H('melody')).head=true; S.special={boss:true,name:'Test Boss'}; await T.win(T.H('barbarian').id); return {neg:{}, pos:['sp_melody_2']};"),
@@ -132,7 +132,7 @@ TESTS['F'] = [
 ]
 P['G'] = (['eldritch','knight'], {'eldritch':'acolyte','knight':'barbarian'})
 TESTS['G'] = [
- ('acolyte_2', "T.clean(); const h=T.H('acolyte'); h.status.corruption=20; await T.swp(); ACH.ended=null; achRunEnd(true); return {neg:{}, pos:['sp_acolyte_2']};"),
+ ('acolyte_2', "T.clean(); const h=T.H('acolyte'); h.corruption=20; await T.swp(); ACH.ended=null; achRunEnd(true); return {neg:{}, pos:['sp_acolyte_2']};"),
  ('allcards', """const L=achDef('sec_allcards').list(); for(const k of L) SEEN.delete(k); for(const k of L.slice(0,-1)) markSeen(k); await T.sleep(100); const n=T.got('sec_allcards'), c=achCount(achDef('sec_allcards')); markSeen(L[L.length-1]); await T.sleep(100); return {neg:{sec_allcards:n}, pos:['sec_allcards'], info:[L.length,c]};"""),
  ('nothing', """const ev={type:'djinn', made:[], pend:{}, log:[]}; S.event=ev; let err=null; try{ await EV3_RESOLVE.djinn(ev,'stop'); }catch(e){ err=String(e).slice(0,100); } return {neg:{}, pos:['sec_nothing'], info:err};"""),
  ('jammed', """const h=S.heroes.eldritch; for(let i=0;i<8;i++) h.deck.push(T.mk(h.deck[0].key)); const run=async(r)=>{ const c=h.deck[0]; const ev={type:'replicator', pend:{[h.id]:[{kind:'citRepO'}]}}; S.event=ev; const _r=rng; rng=()=>r; let err=null; try{ await EV3_ACT.replicator(ev,{op:'repCard',card:c.id},h); }catch(e){ err=String(e).slice(0,120); } rng=_r; return err; };

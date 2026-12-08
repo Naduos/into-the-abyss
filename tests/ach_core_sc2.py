@@ -7,7 +7,7 @@ KILL = "await TT.killAll();"
 PICK = "const pick = async (e, elx, max = 12) => { for(let i = 0; i < max; i++){ e.intentDone = false; rollIntent(e); if(e.intent && e.intent.elx === elx) return true; e.turn = (e.turn || 1) + 1; } return false; };"
 SC.update({
  # --- Bosse ---
- 'boss_morrgan': (K, {}, "S.totems = ['bear','wolf']; " + B('forest', KILL), "S.totems = ['bear']; " + B('forest', KILL)),
+ 'boss_morrgan': (K, {}, "achTotemsRun().t = ['bear','wolf']; " + B('forest', KILL), "achTotemsRun().t = ['bear']; " + B('forest', KILL)),
  'boss_malgrath': (K, {}, B('night', KILL), B('night', "applyStatus(TT.hero(), 'condemned', 1); " + KILL)),
  'boss_vaelor': (K, {}, B('mountain', "B0.aegisL = [1, 1]; B0.aegisTot = 2; B0.aegisPts = 1; B0.status.aegis = 1; await TT.hit(B0); await TT.hit(B0);"), B('mountain', "B0.aegisL = [1, 1]; B0.aegisTot = 2; B0.aegisPts = 1; B0.status.aegis = 1; await TT.hit(B0);")),
  'boss_khepri': (K, {}, B('desert', KILL), B('desert', "B0.intent = {atk:'aoe', dmg:1, name:'Devour the Sun', st:4}; await TT.act(B0); " + KILL)),

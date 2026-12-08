@@ -205,7 +205,11 @@ achAdd('abyssal', 'aby_four', 'Abyssal Fellowship', 'Win a 4-hero run at ×2.5 o
 achAdd('abyssal', 'aby_allspecs', 'Master of the Abyss', 'Win a run at ×2.5 or higher with every subclass.', {list:achListSubclasses, label:achSpecName, on:['runEnd'], check:(e, d, c) => { if(d.won && c.abyssal) ownSpecs().forEach(s => c.collect(s)); }});
 
 /* --- Bosses --- */
-achAdd('bosses', 'boss_morrgan', 'Spirit-Bound', 'Defeat Morrgan after taking 2 Spirit Hunt totems.', {on:['fwx'], check:(e, d) => d.boss && d.bossKey === 'morrgan' && (S.totems || []).length >= 2});
+/* S.totems wird im Spiel beim neuen Run nicht geleert (alte Totems bleiben stehen): eigene Zaehlung der Totems DIESES Runs (Schluessel = Run-Start, ueberlebt Speichern/Laden) */
+const achTotemsRun = () => { try { const st = achLoad().seen, t0 = achLoad().runT0 || 0, o = st.boss_morrgan; if(!o || o.t0 !== t0) return (st.boss_morrgan = {t0, t:[]}); return o; } catch(e){ return {t0:0, t:[]}; } };
+{ const _eav = evAfterVictory; evAfterVictory = function(){ let sp = null; try { const f = S.evFight; if(f && f.ev === 'hunt' && f.spirit && !achOff()) sp = f.spirit; } catch(e){}
+    const r = _eav.apply(this, arguments); try { if(sp){ const o = achTotemsRun(); if(!o.t.includes(sp)){ o.t.push(sp); achSave(); } } } catch(e){} return r; }; }
+achAdd('bosses', 'boss_morrgan', 'Spirit-Bound', 'Defeat Morrgan after taking 2 Spirit Hunt totems.', {on:['fwx'], check:(e, d) => d.boss && d.bossKey === 'morrgan' && achTotemsRun().t.length >= 2});
 achAdd('bosses', 'boss_malgrath', 'Uncondemned', 'Defeat Malgrath without any hero ever gaining Condemned in the fight.', {on:['fwx'], check:(e, d) => d.boss && d.bossKey === 'malgrath' && d.F && !d.F.cond});
 achAdd('bosses', 'boss_vaelor', 'Aegis Shattered', 'Break every Aegis layer before the Annihilation Beam fires.', {on:['vaStagger'], check:() => true});
 achAdd('bosses', 'boss_khepri', 'Eclipse Averted', 'Defeat Khepri before Devour the Sun.', {on:['fwx'], check:(e, d) => d.boss && d.bossKey === 'khepri' && d.F && !d.F.devour});
@@ -215,7 +219,7 @@ achAdd('bosses', 'boss_gearheart', 'Disarmed', "Destroy all of Archimedes' arms 
 
 /* --- Elites (Team-Bedingungen, Pruefung beim Tod des genannten Gegners) --- */
 const elDie = (id, name, desc, elk, test, o) => achAdd('elites', id, name, desc, Object.assign({on:['edie'], check:(e, d) => d.e.elk === elk && test(d.e, d.F, d.pre, d)}, o));
-achAdd('elites', 'el_thornwood', 'Kindling', 'Strip every Growth Ring of the Elder Thornwood with Burn.', {on:['hit'], check:(e, d) => d.k === 'ringsBurned'});
+achAdd('elites', 'el_thornwood', 'Kindling', 'Strip 3 Growth Rings of the Elder Thornwood with Burn, without any hit cutting one.', {on:['hit'], check:(e, d) => d.k === 'ringsBurned'});
 elDie('el_bloodbloom', 'Bloodless', 'Defeat the Bloodbloom Queen without Bloodroot ever healing her.', 'bloodbloom', (x, F) => !F.rootHeal);
 achAdd('elites', 'el_briar', 'Cut Both Ways', 'Kill both Briarblade Twins in the same turn.', {on:['edie'], check:(e, d) => {
   if(d.e.elk !== 'briarblade' && d.e.elk !== 'thornblade') return; const K = d.F.kills; K[d.e.elk] = S.round;

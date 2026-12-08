@@ -119,6 +119,8 @@ const bHero = (d, spec) => d.by[spec] || [];
 const bAny = (d, spec, f) => bHero(d, spec).some(f);
 const B = (id, name, desc, o) => ACH_DEFS.push(Object.assign({id, cat:'subclasses', name, desc}, o));
 const bMyHeroes = (ctx, spec) => ctx.myHeroes().filter(h => h.spec === spec && !h.dead);
+/* Corruption liegt am Helden (h.corruption, 0 bis 100), nicht in h.status. Zeitweise Werte durch Gaze/Verwandlung (h.corrRestore = Originalwert) zaehlen nicht. */
+const bCor = h => { try { return (h.corrRestore != null ? h.corrRestore : h.corruption) | 0; } catch(e){ return 0; } };
 
 /* Thornwarden (templar) */
 B('sp_templar_1', 'Bramble Wall', 'Thornwarden: have 100 Thorns at once.', {on:['bSweep'], check:(e, d) => bAny(d, 'templar', h => (h.status.thorns || 0) >= 100)});
@@ -173,10 +175,10 @@ B('sp_drunk_2', 'Firewater', 'Drunk Kung Fu Master: have Poison and Burn on 5 en
 B('sp_street_1', 'Debt Collector', 'Street Fighter at Night: collect a debt of 30 or more.', {on:['bCash'], check:() => true});
 B('sp_street_2', 'Payback Time', 'Street Fighter at Night: have 50 Payback at once.', {on:['bSweep'], check:(e, d) => bAny(d, 'nightfighter', h => (h.status.payback || 0) + (h.status.paybackNext || 0) >= 50)});
 /* Cthulhu: Acolyte (Corruption, kein Void im Spiel), Dreamweaver, Tidecaller */
-B('sp_acolyte_1', 'Embrace the Void', "Cthulhu's Acolyte: reach 100 Corruption.", {on:['bSweep'], check:(e, d) => bAny(d, 'acolyte', h => (h.status.corruption || 0) >= 100)});
+B('sp_acolyte_1', 'Embrace the Void', "Cthulhu's Acolyte: reach 100 Corruption.", {on:['bSweep'], check:(e, d) => bAny(d, 'acolyte', h => bCor(h) >= 100)});
 B('sp_acolyte_2', 'Sound Mind', "Cthulhu's Acolyte: win a run without ever reaching 50 Corruption.", {on:['bSweep', 'runEnd'], check:(e, d, ctx) => {
   const L = e === 'runEnd' ? ctx.myHeroes().filter(h => h.spec === 'acolyte') : (d.by.acolyte || []);
-  for(const h of L) ACHB.corr[h.id] = Math.max(ACHB.corr[h.id] || 0, h.status.corruption || 0);
+  for(const h of L) ACHB.corr[h.id] = Math.max(ACHB.corr[h.id] || 0, bCor(h));
   if(e !== 'runEnd' || !d.won) return false;
   return L.length > 0 && L.every(h => (ACHB.corr[h.id] || 0) < 50); }});
 B('sp_dream_1', 'Night Terrors', "Cthulhu's Dreamweaver: trigger 3 Nightmares in one turn.", {on:['bNightmare'], check:() => true});
