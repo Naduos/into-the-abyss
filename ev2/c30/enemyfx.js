@@ -45,6 +45,8 @@ const ENEMYFX = (() => {
 ${Object.entries(MOVES).map(([k, kf]) => `@keyframes efm_${k}{${kf}}
 .unit.enemy.lunge.efm-${k}.efp-f .ewf,.unit.enemy.lunge.efm-${k}.efp-fb .ewf,.unit.enemy.lunge.efm-${k}.efp-b .ewb{animation:efm_${k} .32s cubic-bezier(.3,.1,.3,1)}
 .unit.enemy.lunge.efm-${k}.efp-fb .ewb{animation:efm_${k} .32s cubic-bezier(.3,.1,.3,1) .06s}`).join('\n')}
+/* Verbündeter Crystal Golem (08.12.): Schlagarm bewegt sich beim Angriff wie bei den Gegner-Golems */
+.unit.ally.attack .ewf{animation:efm_punch .32s cubic-bezier(.3,.1,.3,1)}
 .unit.enemy.efr.lunge .sprite{animation:efKick .3s ease-out}
 @keyframes efKick{25%{transform:translateX(6px)}}
 ${Object.entries(DIE).map(([k, kf]) => `@keyframes efd_${k}{${kf}}\n.unit.enemy.efd-${k} .sprite{animation:efd_${k} ${k === 'sand' ? .75 : .6}s ease-in forwards}`).join('\n')}
