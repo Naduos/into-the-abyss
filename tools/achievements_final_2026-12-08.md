@@ -71,30 +71,30 @@ Spalte „Tr“ = Zuständigkeit Tracking: A = Agent A (Datei ev2/c30/ach_defs_c
 | 63 | sp_templar_2 | Subclasses | Living Bulwark | Thornwarden: heal 30 HP and gain 30 Block in the same turn. | B |
 | 64 | sp_barbarian_1 | Subclasses | On the Edge | Barbarian: win a fight with 3 HP or less. | B |
 | 65 | sp_barbarian_2 | Subclasses | Skullsplitter | Barbarian: deal 150 damage in a single hit. | B |
-| 66 | sp_gladiator_1 | Subclasses | Crowd Pleaser | Gladiator: max out the crowd mechanic in one fight. | B |
+| 66 | sp_gladiator_1 | Subclasses | Crowd Pleaser | Gladiator: carry 30 or more Counterstrike damage into a turn. | B |
 | 67 | sp_gladiator_2 | Subclasses | Champion of the Arena | Gladiator: win the Arena on Hard difficulty. | B |
-| 68 | sp_elemental_1 | Subclasses | In the Flow | Elemental Mage: trigger the passive 3 turns in a row. | B |
+| 68 | sp_elemental_1 | Subclasses | In the Flow | Elemental Mage: trigger Elemental Instability 3 turns in a row. | B |
 | 69 | sp_elemental_2 | Subclasses | Deep Freeze | Elemental Mage: freeze 3 enemies at the same time. | B |
 | 70 | sp_druid_1 | Subclasses | Call of the Wild | Druid: have all 5 spirits in the same fight. | B |
-| 71 | sp_druid_2 | Subclasses | Stampede | Druid: play 6 spirit cards in one turn. | B |
+| 71 | sp_druid_2 | Subclasses | Stampede | Druid: play 6 Spirit cards in one turn. | B |
 | 72 | sp_celestial_1 | Subclasses | Wrath of Heaven | Celestial Mage: deal 100 damage in one turn while in Wrath. | B |
 | 73 | sp_celestial_2 | Subclasses | Grounded Grace | Celestial Mage: win a boss fight without entering Wrath. | B |
 | 74 | sp_thief_1 | Subclasses | Filthy Rich | Thief: hold 500 gold at once. | B |
 | 75 | sp_thief_2 | Subclasses | Loaded Dice | Thief: roll a 6 three times in a row. | B |
 | 76 | sp_assassin_1 | Subclasses | Blink and Gone | Nightblade: kill 3 enemies in one turn with Blink Strike and its copies. | B |
-| 77 | sp_assassin_2 | Subclasses | Executioner | Nightblade: execute 20 enemies in total. (Ziel 20) | B |
+| 77 | sp_assassin_2 | Subclasses | Executioner | Nightblade: execute 20 enemies in total. | B |
 | 78 | sp_plague_1 | Subclasses | Pandemic | Plaguedoctor: have 10 Poison on 5 enemies at once. | B |
 | 79 | sp_plague_2 | Subclasses | Plague Incarnate | Plaguedoctor: reach 100 Virulence on an enemy. | B |
 | 80 | sp_deadeye_1 | Subclasses | Watcher's Judgment | Deadeye: deal 150 damage with one Watcher's Verdict. | B |
 | 81 | sp_deadeye_2 | Subclasses | Trapper | Deadeye: trigger 5 traps in one fight. | B |
-| 82 | sp_storm_1 | Subclasses | Live Wire | Stormweaver: chain lightning through 5 enemies. | B |
-| 83 | sp_storm_2 | Subclasses | Gathering Storm | Stormweaver: have 50 cloud stacks at once. (Name der Wolken-Stapel im Code prüfen) | B |
+| 82 | sp_storm_1 | Subclasses | Live Wire | Stormweaver: hit 5 different enemies in one turn. | B |
+| 83 | sp_storm_2 | Subclasses | Gathering Storm | Stormweaver: have 50 Thundercloud at once. | B |
 | 84 | sp_rift_1 | Subclasses | Portal Master | Rift Architect: have 5 Portal at once. | B |
 | 85 | sp_rift_2 | Subclasses | Runelord | Rift Architect: own a Legendary rune. | B |
 | 86 | sp_ko_1 | Subclasses | Undisputed | Knockout Champion: gain the full +3 Max HP from Counter Punch in one fight. | B |
 | 87 | sp_ko_2 | Subclasses | Last Resort | Knockout Champion: survive Last Resort at exactly 1 HP and win the fight. | B |
-| 88 | sp_drunk_1 | Subclasses | One More Round | Drunk Kung Fu Master: play 6 drunk cards in one turn. | B |
-| 89 | sp_drunk_2 | Subclasses | Firewater | Drunk Kung Fu Master: have your Fire and Burn on 5 enemies at once. | B |
+| 88 | sp_drunk_1 | Subclasses | One More Round | Drunk Kung Fu Master: play 6 of her cards in one turn. | B |
+| 89 | sp_drunk_2 | Subclasses | Firewater | Drunk Kung Fu Master: have Poison and Burn on 5 enemies at once. | B |
 | 90 | sp_street_1 | Subclasses | Debt Collector | Street Fighter at Night: collect a debt of 30 or more. | B |
 | 91 | sp_street_2 | Subclasses | Payback Time | Street Fighter at Night: have 50 Payback at once. | B |
 | 92 | sp_acolyte_1 | Subclasses | Embrace the Void | Cthulhu's Acolyte: reach maximum Void in a fight. | B |
@@ -103,11 +103,11 @@ Spalte „Tr“ = Zuständigkeit Tracking: A = Agent A (Datei ev2/c30/ach_defs_c
 | 95 | sp_dream_2 | Subclasses | Lucid Dreamer | Cthulhu's Dreamweaver: reach 10 Lucidity. | B |
 | 96 | sp_tide_1 | Subclasses | Leviathan | Cthulhu's Tidecaller: have a summon with 100 attack. | B |
 | 97 | sp_tide_2 | Subclasses | Deep Slumber | Cthulhu's Tidecaller: have 5 Sleeping Ones summoned at once. | B |
-| 98 | sp_melody_1 | Subclasses | Perfect Pitch | Melody: complete 3 melodies in one fight. | B |
+| 98 | sp_melody_1 | Subclasses | Perfect Pitch | Melody: perform all 3 Melodies in one fight. | B |
 | 99 | sp_melody_2 | Subclasses | Tuned Out | Melody: win a boss fight with Headphones active. | B |
 | 100 | sp_diss_1 | Subclasses | Love and Hate | Diss Rapper: trigger Ovation and Shutdown in the same fight. | B |
 | 101 | sp_diss_2 | Subclasses | Riot | Diss Rapper: trigger Tumult 3 times in one fight. | B |
-| 102 | sp_pop_1 | Subclasses | Limelight | Pop Idol: keep a temporary Spotlight on a hero for 5 turns. | B |
+| 102 | sp_pop_1 | Subclasses | Limelight | Pop Idol: keep a Timed Spotlight on a hero for 5 turns. | B |
 | 103 | sp_pop_2 | Subclasses | Guest Star | Pop Idol: win a fight with 4 heroes where every hero was in the Spotlight. | B |
 | 104 | sec_allcards | Secret | Seen It All | See every card in the game. (dynamisch, neue Karten zählen automatisch) | B |
 | 105 | sec_overkill | Secret | Overkill | Deal 200 damage or more with a single hit. | B |
