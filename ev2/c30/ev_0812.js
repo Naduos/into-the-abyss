@@ -369,8 +369,7 @@ EV3_RESOLVE.sleeplessbell = async (ev, v) => {
   }
   if(v === 'ring'){
     ev.resolved = true; S.bellExtra = true;
-    try { AUDIO.sfx('toll'); } catch(x){}
-    if(fx()){ try { roomScreen.animate([{transform:'translate(0,0)'}, {transform:'translate(-6px,3px)'}, {transform:'translate(5px,-3px)'}, {transform:'translate(-3px,-2px)'}, {transform:'translate(0,0)'}], {duration:420, iterations:2}); } catch(x){} }
+    /* Glocken-Animation + Klang: c30/evoptfx.js (Rezept sleeplessbell.ring) */
     alive_().forEach(h => { evHurt(h, pct(h, .1)); hitFx(h, ['#ffd86a', '#fff0a0', '#e8b840'], 'glint'); (ev.pend[h.id] = ev.pend[h.id] || []).push({kind:'cards', keys:evSpecCards(h, 'epic')}); updateUnit(h); });
     GXE(sn, {title:'The bell rings louder', theme:'curse', col:'#ffd86a', notes:['Something answers the call: the next fight has 1 extra enemy']});
   }
