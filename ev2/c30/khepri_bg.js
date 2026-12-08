@@ -30,10 +30,10 @@ const KHEPRI_BG = (() => {
           return `<circle cx="${x}" cy="${y}" r="${r}" fill="#f4f0ff"><animate attributeName="opacity" values=".35;1;.35" dur="${2.4 + (i % 5) * .7}s" begin="${(i % 7) * .4}s" repeatCount="indefinite"/></circle>`; }).join('')}</g>`
       + `<g class="kbg-cor" style="opacity:0;transition:opacity ${T}s ease"><circle cx="640" cy="120" r="150" fill="url(#kbg_cor)"><animate attributeName="r" values="146;156;146" dur="4s" repeatCount="indefinite"/><animate attributeName="opacity" values=".75;1;.75" dur="3s" repeatCount="indefinite"/></circle>`
       + `<circle cx="640" cy="120" r="64" fill="none" stroke="#ffb070" stroke-width="1.2" opacity=".35"/></g>`;
-    const sky = svg.querySelector('rect[fill="url(#dSky)"]') || svg.querySelector('rect');
+    const sky = svg.querySelector('rect[fill^="url(#dSky"]') || svg.querySelector('rect');
     sky.after(g);
     /* Hintergrund-Sonne ausblenden (nur in diesem Kampf) */
-    svg.querySelectorAll('circle[fill="url(#dSun)"], circle[fill="#fff4c8"]').forEach(c => { c.style.transition = `opacity ${T}s ease`; c.style.opacity = 0; c.classList.add('kbg-sunhidden'); });
+    svg.querySelectorAll('circle[fill^="url(#dSun"], circle[fill="#fff4c8" i], circle[fill="#fff4c8"]')   /* 08.12.: IDs werden durch svguniq umbenannt (dSun_qN) – daher Praefix */.forEach(c => { c.style.transition = `opacity ${T}s ease`; c.style.opacity = 0; c.classList.add('kbg-sunhidden'); });
     for(const [sel, cls] of [['#wall', 'kbg-tint'], ['#floor', 'kbg-ftint']]){ const host = document.querySelector(sel); if(!host || host.querySelector('.' + cls)) continue; host.style.isolation = 'isolate';   // Tönung bleibt in #wall/#floor (Figuren, HUD, Karten unberührt)
       const t = document.createElement('div'); t.className = cls; t.style.cssText = `position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;background:#fff;opacity:0;transition:background-color ${T}s ease,opacity ${T}s ease;z-index:1`; host.appendChild(t); }
   }
