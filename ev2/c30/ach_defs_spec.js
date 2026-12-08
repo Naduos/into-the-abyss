@@ -130,7 +130,7 @@ B('sp_barbarian_1', 'On the Edge', 'Barbarian: win a fight with 3 HP or less.', 
 B('sp_barbarian_2', 'Skullsplitter', 'Barbarian: deal 150 damage in a single hit.', {on:['damageDealt'], check:(e, d) => !!(d.mine && d.h && d.h.spec === 'barbarian' && d.amount >= 150 && !bIsDot())});
 /* Gladiator: kein "Crowd" im Spiel, Passiv heisst Counterstrike */
 B('sp_gladiator_1', 'Crowd Pleaser', 'Gladiator: carry 30 or more Counterstrike damage into a turn.', {on:['bGlad'], check:() => true});
-B('sp_gladiator_2', 'Champion of the Arena', 'Gladiator: win the Arena on Hard difficulty.', {on:['fightWon'], check:(e, d, ctx) => !!(S.event && S.event.type === 'arena' && S.arena === 'hard' && bMyHeroes(ctx, 'gladiator').length)});
+B('sp_gladiator_2', 'Champion of the Arena', 'Gladiator: win the Hard fight in the Arena.', {on:['fightWon'], check:(e, d, ctx) => !!(S.event && S.event.type === 'arena' && S.arena === 'hard' && bMyHeroes(ctx, 'gladiator').length)});
 /* Elemental Mage */
 B('sp_elemental_1', 'In the Flow', 'Elemental Mage: trigger Elemental Instability 3 turns in a row.', {on:['bSweep'], check:(e, d) => {
   for(const h of bHero(d, 'elemental')){ if(!(h.m2 && h.m2.dblUsed)) continue;

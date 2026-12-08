@@ -72,7 +72,7 @@ Spalte „Tr“ = Zuständigkeit Tracking: A = Agent A (Datei ev2/c30/ach_defs_c
 | 64 | sp_barbarian_1 | Subclasses | On the Edge | Barbarian: win a fight with 3 HP or less. | B |
 | 65 | sp_barbarian_2 | Subclasses | Skullsplitter | Barbarian: deal 150 damage in a single hit. | B |
 | 66 | sp_gladiator_1 | Subclasses | Crowd Pleaser | Gladiator: carry 30 or more Counterstrike damage into a turn. | B |
-| 67 | sp_gladiator_2 | Subclasses | Champion of the Arena | Gladiator: win the Arena on Hard difficulty. | B |
+| 67 | sp_gladiator_2 | Subclasses | Champion of the Arena | Gladiator: win the Hard fight in the Arena. | B |
 | 68 | sp_elemental_1 | Subclasses | In the Flow | Elemental Mage: trigger Elemental Instability 3 turns in a row. | B |
 | 69 | sp_elemental_2 | Subclasses | Deep Freeze | Elemental Mage: freeze 3 enemies at the same time. | B |
 | 70 | sp_druid_1 | Subclasses | Call of the Wild | Druid: have all 5 spirits in the same fight. | B |

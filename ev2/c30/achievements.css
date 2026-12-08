@@ -1,8 +1,9 @@
 /* Achievements (08.12.) */
 /* Hauptmenue: "How to play" und "Achievements" teilen sich die schmale Zeile */
-#titleScreen .ti-row-slim{width:340px;gap:10px}
-#titleScreen .ti-row-slim .ti-slim{width:auto;flex:1 1 0;min-width:0;letter-spacing:1.5px;white-space:nowrap;padding-left:6px;padding-right:6px}
-#titleScreen .ti-row-slim #tiTut{flex:0 0 150px}
+/* 08.12. Nutzer: untere Zeile wie Glossary/Options (gleiche Breite, Schrift, Hoehe) */
+#titleScreen .ti-row-slim{width:auto;gap:12px}
+#titleScreen .ti-row-slim .ti-slim{width:164px;flex:none;min-width:0;letter-spacing:normal;white-space:nowrap;padding:9px 8px;font-size:18px;font-weight:800}
+#titleScreen .ti-row-slim #tiTut{flex:none}
 #titleScreen #tiAch{display:flex;flex-direction:row;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
 #titleScreen .ti-ach .ach-medal{flex:none;filter:drop-shadow(0 1px 1px #000)}
 #titleScreen .ti-ach small{font:700 11px Georgia,serif;letter-spacing:0;color:#e6c884;padding:1px 6px;border-radius:8px;background:rgba(0,0,0,.35);margin-left:1px}
