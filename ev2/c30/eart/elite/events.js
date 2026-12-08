@@ -244,11 +244,14 @@ const face2 = (x, y, r, sk, o = {}) => { const skD = mix(sk, '#4a1a10', .32), j 
   s += `<path d="M${n(e1[0] - er * 1.5)} ${n(e1[1] - er * 1.7)} L${n(e1[0] + er * 1.3)} ${n(e1[1] - er * (o.calm ? 1.4 : .9))}" stroke="${bc}" stroke-width="${n(bw)}" stroke-linecap="round"/>`
     + `<path d="M${n(e2[0] - er * 1.1)} ${n(e2[1] - er * (o.calm ? 1.4 : .95))} L${n(e2[0] + er * 1.6)} ${n(e2[1] - er * 1.9)}" stroke="${bc}" stroke-width="${n(bw)}" stroke-linecap="round"/>`;
   if(o.lines) s += line(`M${n(e2[0] + er * 1.4)} ${n(e2[1] + er * .3)} l${n(er * .9)} ${n(er * .6)} M${n(e2[0] + er * 1.4)} ${n(e2[1] - er * .2)} l${n(er)} ${n(-er * .1)} M${n(x - r * .35)} ${n(y - r * .78)} q${n(r * .3)} ${n(-r * .08)} ${n(r * .6)} 0`, skD, .9, .9);
-  /* Nase */
-  const N = o.nose || 'sharp';
-  if(N === 'hook') s += P(`M${x - r * .62} ${y - r * .1} Q${x - r * 1.5} ${y + r * .05} ${x - r * 1.18} ${y + r * .58} Q${x - r * .98} ${y + r * .62} ${x - r * .9} ${y + r * .4} Q${x - r * .66} ${y + r * .5} ${x - r * .56} ${y + r * .3}Z`, sk, 1.3) + C(x - r * 1.18, y + r * .1, r * .09, mix(sk, '#3a2a10', .45), .7);
-  else if(N === 'broken') s += P(`M${x - r * .66} ${y - r * .1} L${x - r * 1.12} ${y + r * .12} L${x - r * .98} ${y + r * .2} L${x - r * 1.2} ${y + r * .42} Q${x - r * .9} ${y + r * .56} ${x - r * .62} ${y + r * .38}Z`, sk, 1.3) + line(`M${x - r * .86} ${y + r * .1} l${n(r * .1)} ${n(r * .12)}`, skD, .9);
-  else s += P(`M${x - r * .7} ${y - r * .08} L${x - r * 1.16} ${y + r * .38} L${x - r * .66} ${y + r * .42}Z`, sk, 1.3);
+  /* Nase: mittig zwischen/unter den Augen (nx = Augenmitte), Spitze leicht nach links (Blickrichtung) */
+  const N = o.nose || 'sharp', nx = (e1[0] + e2[0]) / 2, nt = y - r * .02;
+  if(N === 'hook') s += P(`M${n(nx + r * .04)} ${n(nt)} Q${n(nx - r * .4)} ${n(y + r * .12)} ${n(nx - r * .28)} ${n(y + r * .5)} Q${n(nx - r * .12)} ${n(y + r * .58)} ${n(nx)} ${n(y + r * .44)} Q${n(nx + r * .16)} ${n(y + r * .5)} ${n(nx + r * .2)} ${n(y + r * .34)} Q${n(nx + r * .14)} ${n(y + r * .1)} ${n(nx + r * .04)} ${n(nt)}Z`, sk, 1.3)
+    + C(nx - r * .2, y + r * .16, r * .07, mix(sk, '#3a2a10', .45), .6) + line(`M${n(nx - r * .06)} ${n(y + r * .4)} q${n(r * .06)} ${n(r * .04)} ${n(r * .1)} 0`, skD, .8, .8);
+  else if(N === 'broken') s += P(`M${n(nx + r * .04)} ${n(nt)} L${n(nx - r * .16)} ${n(y + r * .1)} L${n(nx - r * .06)} ${n(y + r * .18)} L${n(nx - r * .28)} ${n(y + r * .38)} Q${n(nx - r * .02)} ${n(y + r * .52)} ${n(nx + r * .22)} ${n(y + r * .36)} Q${n(nx + r * .16)} ${n(y + r * .1)} ${n(nx + r * .04)} ${n(nt)}Z`, sk, 1.3)
+    + line(`M${n(nx - r * .12)} ${n(y + r * .12)} l${n(r * .1)} ${n(r * .06)}`, skD, .9) + line(`M${n(nx - r * .08)} ${n(y + r * .4)} q${n(r * .07)} ${n(r * .05)} ${n(r * .13)} 0`, skD, .8, .8);
+  else s += P(`M${n(nx + r * .02)} ${n(nt)} L${n(nx - r * .2)} ${n(y + r * .34)} Q${n(nx - r * .02)} ${n(y + r * .44)} ${n(nx + r * .16)} ${n(y + r * .34)} Q${n(nx + r * .12)} ${n(y + r * .1)} ${n(nx + r * .02)} ${n(nt)}Z`, sk, 1.3)
+    + line(`M${n(nx - r * .06)} ${n(y + r * .33)} q${n(r * .05)} ${n(r * .04)} ${n(r * .1)} 0`, skD, .8, .8);
   if(o.scar) s += line(`M${n(e2[0] - er * .2)} ${n(e2[1] - er * 3)} L${n(e2[0] + er * 1.2)} ${n(e2[1] + er * 2.2)}`, '#9a3a2a', 1.3, .9) + line(`M${n(e2[0])} ${n(e2[1] - er * 2)} l${n(er * .9)} ${n(-er * .3)} M${n(e2[0] + er * .6)} ${n(e2[1] + er * .6)} l${n(er * .9)} ${n(-er * .3)}`, '#9a3a2a', .8, .8);
   /* Mund */
   const M = o.noMouth ? '' : o.mouth || 'flat', my = y + r * .62;
@@ -287,14 +290,18 @@ EBA_ART.poachbrute = (st = {}) => { const id = uid('pbr', st);
   const FL = '#b8946a';
   const mantle = P('M44 28 Q32 38 21 52 Q23 60 29 57 L34 62 L39 55 L45 57 L50 44Z', `url(#${id}fu)`, 2) + P('M74 28 Q88 38 99 52 Q97 60 91 57 L86 62 L81 55 L75 57 L70 44Z', `url(#${id}fu)`, 2)
     + line('M30 48 l4 3 M38 42 l3 4 M90 48 l-3 4 M82 42 l-3 4', '#3e2614', 1, .7);
-  const head = face2(58, 34, 15, SK, {jaw:1.25, nose:'broken', mouth:'grin', stub:'#5a3420', scar:1, ec:'#4a2a1a'})
-    /* Bärenkopf: Ohren, Schädel, Schnauze nach vorn mit Oberkiefer-Zähnen */
-    + P('M50 6 Q46 -4 53 -5 Q58 -3 57 4Z', `url(#${id}fu)`, 1.6) + P('M51 2 Q51 -2 53.4 -2 Q55 0 54.6 3Z', '#5a3420', 0)
-    + P('M70 5 Q72 -4 78 -2 Q80 4 76 9Z', `url(#${id}fu)`, 1.6)
-    + P('M40 30 Q35 14 46 6 Q60 -2 74 6 Q84 14 78 30 L74 26 L71 30 Q66 20 60 19 Q52 18 47 24 L44 29Z', `url(#${id}fu)`, 2)
-    + P('M48 9 Q36 7 26 12 Q20 15 21 20 Q24 24 30 24 Q38 25 48 22Z', `url(#${id}fu)`, 1.8) + P('M26 14 Q22 16 22 19 Q25 22 30 21 Q32 16 26 14Z', FL, 1)
-    + P('M21 15 Q20 18.6 22.6 19.4 Q25 18.4 24.4 15.4 Q22.6 14 21 15Z', '#1e120a', 1) + teeth(27, 23, 16, 4.4, '#f2ead6', 4)
-    + `<path d="M40 12 Q43 9.6 46 11" stroke="${OL}" stroke-width="1.6" fill="none" stroke-linecap="round"/>` + line('M58 4 l-2 4 M64 4 l0 4 M70 6 l1 4', '#3e2614', 1, .6) + hl('M48 6 Q58 1 68 3', .16);
+  /* Bärenfell hängt hinten vom Kopf (hinter dem Kopf), Bärenkopf-Mütze sitzt oben AUF dem Kopf, Stirn darunter frei */
+  const peltBack = P('M64 14 Q84 14 88 34 Q88 42 84 46 L80 40 L76 46 L72 34 Q70 24 64 22Z', `url(#${id}fu)`, 2) + line('M78 24 l3 5 M83 32 l2 4', '#3e2614', 1, .6);
+  const cap = P('M43 7 Q40 -3 47 -4 Q53 -3 52 4Z', `url(#${id}fu)`, 1.6) + P('M45 3 Q45 -1 47.4 -1 Q49.4 1 49 4Z', '#5a3420', 0)
+    + P('M66 4 Q68 -5 74 -3 Q76 3 72 8Z', `url(#${id}fu)`, 1.6)
+    + P('M40 25 C35 10 45 1 59 1 C73 1 82 10 78 25 Q59 18 40 25Z', `url(#${id}fu)`, 2)
+    + line('M58 5 l-2 4 M65 5 l0 4 M71 8 l1 4 M50 8 l-1 4', '#3e2614', 1, .6) + hl('M48 6 Q57 2 66 3', .14)
+    /* Schnauze nach vorn über der Stirn, Oberkiefer-Zähne */
+    + P('M48 11 Q36 9 27 13 Q21 16 22 20 Q25 24 31 23 Q39 24 47 22Z', `url(#${id}fu)`, 1.8) + P('M27 15 Q23 17 23 19.6 Q26 22.6 31 21.6 Q33 17 27 15Z', FL, 1)
+    + P('M22 15.6 Q21 19 23.6 19.8 Q26 18.8 25.4 15.8 Q23.6 14.4 22 15.6Z', '#1e120a', 1) + teeth(28, 23.4, 16, 4, '#f2ead6', 4)
+    + E(45, 13, 1.8, 1.5, '#1e120a', .6) + C(44.6, 12.6, .5, '#fff', 0) + `<path d="M41.6 11 Q44.6 9 47.6 10.6" stroke="${OL}" stroke-width="1.4" fill="none" stroke-linecap="round"/>`;
+  const capShadow = shade('M44 22.6 Q59 17.6 75 22.6 Q59 21.6 44 25.4Z', '#2a1408', .35);
+  const head = peltBack + face2(58, 34, 15, SK, {jaw:1.25, nose:'broken', mouth:'grin', stub:'#5a3420', scar:1, ec:'#4a2a1a'}) + capShadow + cap;
   /* Reißzahn-Kette */
   const neck = fangs([46, 50], [60, 62], [74, 50], 5, 1.1);
   /* Rundschild vorne (vordere Hand): Planken, Eisenrand, Buckel, Bandenzeichen rot */
@@ -308,7 +315,7 @@ EBA_ART.poachbrute = (st = {}) => { const id = uid('pbr', st);
   const frontArm = limb('M32 62 Q22 74 26 88', 12, SK) + line('M24 70 l4 2 M23 75 l4 1', '#8a5a3a', 1, .6);
   const shieldGrp = frontArm + shield;
   /* Nagelkeule über der hinteren Schulter */
-  const O = [88, 60], hand = [100, 50], R = 24;
+  const O = [88, 60], hand = [98, 53], R = 13;   /* Keule ganz im viewBox (rechts <=122, oben >=-12), auch für Vorschau-Boxen mit overflow:hidden */
   const club = `<g transform="translate(${hand[0]} ${hand[1]}) rotate(${R})">${P('M-3 10 L-3.8 -26 Q-10 -36 -8 -54 Q0 -70 9 -56 Q12 -36 4.6 -26 L3 10Z', `url(#${id}wd)`, 2)}`
     + `${P('M-4 4 h8 v6 h-8Z', '#3a2414', 1.2)}${line('M-3 -16 L3 -13 M-3 -20 L3 -17', '#3a2414', 1.4)}`
     + [[-7, -40, 180], [-6, -50, 200], [7, -46, 0], [8, -36, -10], [2, -60, -80]].map(([x, y, a]) => spike(x, y, a, 6, 2.2, '#c8ccd4')).join('')
