@@ -1,0 +1,149 @@
+R1.1 -: STATE knockout 60/60 b0 inc10, dissrapper 60/60 b0 inc0 | Bone Bulwark 42/42 {} [Shield Wall ], Blood Bat 46/46 {} [Dive 9]
+R1.1 knockout: play ironjaw sc=5.3
+R1.1 knockout: play mouthguard sc=3.4
+R1.1 knockout: play grit sc=3.2
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 knockout: play handwraps sc=2.5
+R1.1 dissrapper: play sgmiccheck -> e24 sc=4.5
+R1.1 dissrapper: play sgmiccheck -> e24 sc=4.4
+R1.1 dissrapper: play sgpunchline -> e24 sc=2.2
+R1.2 -: STATE knockout 55/60 b0 inc6, dissrapper 60/60 b0 inc8 | Bone Bulwark 28/42 b12 {} [Rusty Slash 7], Blood Bat 46/46 {} [Blood Frenzy 2]
+R1.2 knockout: play ko_again sc=18.4
+R1.2 knockout: play mouthguard sc=7.9
+R1.2 knockout: play handwraps sc=2.5
+R1.2 dissrapper: play sgduck sc=6.3
+R1.2 dissrapper: play sgopeningbars -> brawler sc=5.4
+R1.2 dissrapper: play sgmiccheck -> e23 sc=4.4
+R1.2 dissrapper: play sghook -> brawler sc=2.9
+R1.2 dissrapper: play sghook -> brawler sc=1.7
+R1.3 -: STATE knockout 57/60 b0 inc5, dissrapper 57/60 b0 inc0 | Bone Bulwark 28/42 {} [Rattle ], Blood Bat 41/46 {} [Dive 9]
+R1.3 knockout: play mouthguard sc=5.7
+R1.3 knockout: play grit sc=2.1
+R1.3 knockout: play ironjaw sc=1.8
+R1.3 dissrapper: play sgmiccheck -> e24 sc=4.9
+R1.3 dissrapper: play sgopeningbars -> brawler sc=4.3
+R1.3 dissrapper: play sghook -> brawler sc=2.9
+R1.3 dissrapper: play sghook -> brawler sc=2.9
+R1.4 -: STATE knockout 59/61 b0 inc6, dissrapper 57/60 b0 inc0 | Blood Bat 41/46 {} [Blood Frenzy 2]
+R1.4 knockout: play ko_again sc=18.9
+R1.4 knockout: play handwraps sc=3.7
+R1.4 knockout: play ko_gloves [kF] sc=6.4
+R1.4 dissrapper: play sgmiccheck -> e23 sc=5.0
+R1.4 dissrapper: play sgmiccheck -> e23 sc=4.9
+R1.4 dissrapper: play sgpunchline -> e23 sc=3.9
+R1.5 knockout: pick safetynet
+R1.5 dissrapper: pick sgcallresp
+R2.5 -: event bargain n1 buttons 6 phase event
+R2.5 -: event bargain n2 buttons 5 phase event
+R3.5 knockout: upgrade knockout
+R3.5 dissrapper: upgrade sgplatinum
+R4.5 -: event anomaly n1 buttons 1 phase event
+R4.5 -: event anomaly n2 buttons 58 phase event
+R4.5 -: event anomaly n3 buttons 58 phase event
+R4.5 -: event anomaly n4 buttons 58 phase event
+R4.5 -: event anomaly n5 buttons 58 phase event
+R4.5 -: event anomaly n6 buttons 45 phase event
+R4.5 -: event anomaly n7 buttons 29 phase event
+R4.5 -: event anomaly n8 buttons 29 phase event
+R4.5 -: event anomaly n9 buttons 28 phase event
+R4.5 -: event anomaly n10 buttons 27 phase event
+R4.5 -: event anomaly n11 buttons 27 phase event
+R4.5 -: event anomaly n12 buttons 26 phase event
+R4.5 -: event anomaly n13 buttons 26 phase event
+R4.5 -: event anomaly n14 buttons 26 phase event
+R4.5 -: event anomaly n15 buttons 25 phase event
+R4.5 -: event anomaly n16 buttons 24 phase event
+R4.5 -: event anomaly n17 buttons 24 phase event
+R4.5 -: event anomaly n18 buttons 23 phase event
+R4.5 -: event anomaly n19 buttons 23 phase event
+R4.5 -: event anomaly n20 buttons 22 phase event
+R4.5 -: event anomaly n21 buttons 22 phase event
+R4.5 -: event anomaly n22 buttons 21 phase event
+R4.5 -: event anomaly n23 buttons 21 phase event
+R4.5 -: event anomaly n24 buttons 21 phase event
+R4.5 -: event anomaly n25 buttons 21 phase event
+R4.5 -: event anomaly n26 buttons 20 phase event
+R4.5 -: event anomaly n27 buttons 19 phase event
+R4.5 -: event anomaly n28 buttons 19 phase event
+R4.5 -: event anomaly n29 buttons 19 phase event
+R4.5 -: event anomaly n30 buttons 19 phase event
+R4.5 -: event anomaly n31 buttons 18 phase event
+R4.5 -: event anomaly n32 buttons 18 phase event
+R4.5 -: event anomaly n33 buttons 18 phase event
+R4.5 -: event anomaly n34 buttons 18 phase event
+R4.5 -: event anomaly n35 buttons 18 phase event
+R4.5 -: event anomaly n36 buttons 16 phase event
+R4.5 -: event anomaly n37 buttons 16 phase event
+R4.5 -: event anomaly n38 buttons 14 phase event
+R4.5 -: event anomaly n39 buttons 13 phase event
+R4.5 -: event anomaly n40 buttons 10 phase event
+R5.1 -: STATE knockout 56/62 b0 inc0, dissrapper 57/60 b0 inc0 | Lich King 148/148 {} [Curse of Ages ], Phylactery 37/37 {} [Holding the soul ]
+R5.1 knockout: play ko_megaton sc=17.1
+R5.1 knockout: play grit sc=2.1
+R5.1 dissrapper: play sgheckle sc=5.8
+R5.1 dissrapper: play sgpunchline -> e35 sc=4.2
+R5.1 dissrapper: play sgmiccheck -> e35 sc=3.2
+R5.1 dissrapper: play sgopeningbars -> brawler sc=2.6
+R5.2 -: STATE knockout 53/62 b0 inc14, dissrapper 57/60 b0 inc9 | Lich King 137/148 b16 {} [Soul Burst 17], Phylactery 37/37 {} [Holding the soul ]
+R5.2 knockout: play safetynet sc=12.9
+R5.2 knockout: play ironjaw sc=5.8
+R5.2 knockout: play handwraps sc=2.5
+R5.2 knockout: play deepbreath sc=1.6
+R5.2 dissrapper: play sgopeningbars -> brawler sc=8.1
+R5.2 dissrapper: play sgduck sc=6.2
+R5.2 dissrapper: play sgmiccheck -> e36 sc=3.3
+R5.2 dissrapper: play sghook -> brawler sc=1.7
+R5.2 dissrapper: play sghook -> brawler sc=1.7
+R5.3 -: STATE knockout 44/62 b0 inc6, dissrapper 53/60 b0 inc11 | Lich King 137/148 {} [Frost Nova 11], Phylactery 32/37 {} [Holding the soul ]
+R5.3 knockout: play mouthguard sc=9.3
+R5.3 knockout: play ko_muscle sc=0.5
+R5.3 dissrapper: play sgcallresp sc=12.7
+R5.3 dissrapper: play sgpunchline -> e35 sc=6.7
+R5.3 dissrapper: play sgduck sc=5.5
+R5.3 dissrapper: play sgopeningbars -> singer sc=4.0
+R5.4 -: STATE knockout 41/62 b0 inc0, dissrapper 45/60 b0 inc0 | Lich King 126/148 {mark:5} [Curse of Ages ], Phylactery 32/37 {mark:5} [Holding the soul ]
+R5.4 knockout: play ko_again sc=14.5
+R5.4 knockout: play handwraps sc=5.0
+R5.4 dissrapper: play sgheckle sc=22.4
+R5.4 dissrapper: play sghook -> brawler sc=4.2
+R5.5 -: STATE knockout 37/62 b0 inc5, dissrapper 42/60 b0 inc19 | Lich King 102/148 b16 {mark:5} [Soul Burst 17], Phylactery 27/37 {mark:5} [Holding the soul ]
+R5.5 knockout: play ironjaw sc=3.5
+R5.5 knockout: play deepbreath sc=3.3
+R5.5 knockout: play handwraps sc=6.2
+R5.5 knockout: play provoke sc=2.9
+R5.5 knockout: play grit sc=2.1
+R5.5 dissrapper: play sgopeningbars -> singer sc=9.0
+R5.5 dissrapper: play sghook -> brawler sc=5.9
+R5.5 dissrapper: play sgmiccheck -> e36 sc=4.5
+R5.5 dissrapper: play sgmiccheck -> e35 sc=2.9
+R5.6 -: STATE knockout 21/62 b0 inc6, dissrapper 31/60 b0 inc11 | Lich King 102/148 {mark:5} [Frost Nova 11], Phylactery 22/37 {mark:5} [Holding the soul ]
+R5.6 knockout: play ko_again sc=21.4
+R5.6 knockout: play ko_gloves [kF] sc=6.0
+R5.6 dissrapper: play sgcallresp sc=13.7
+R5.6 dissrapper: play sgduck sc=11.2
+R5.6 dissrapper: play sgpunchline -> e35 sc=7.9
+R5.6 dissrapper: play sghook -> brawler sc=5.4
+R5.7 -: STATE knockout 11/62 b0 inc0, dissrapper 21/60 b0 inc0 | Lich King 91/148 {mark:10} [Curse of Ages ], Phylactery 22/37 {mark:10} [Holding the soul ]
+R5.7 knockout: play mouthguard sc=20.3
+R5.7 dissrapper: play sgheckle sc=6.8
+R5.7 dissrapper: play sgmiccheck -> e35 sc=5.0
+R5.7 dissrapper: play sgmiccheck -> e35 sc=3.4
+R5.8 -: STATE knockout 10/62 b0 inc10, dissrapper 15/60 b0 inc10 | Lich King 82/148 b16 {mark:10} [Soul Burst 17], Phylactery 22/37 {mark:10} [Holding the soul ]
+R5.8 knockout: play mouthguard sc=33.0
+R5.8 knockout: play ironjaw sc=3.5
+R5.8 knockout: play grit sc=2.1
+R5.8 dissrapper: play sgduck sc=25.9
+R5.8 dissrapper: play sgopeningbars -> singer sc=16.2
+R5.8 dissrapper: play sgopeningbars -> singer sc=9.9
+R5.8 dissrapper: play sghook -> brawler sc=5.9
+R5.9 -: STATE knockout 1/62 b0 inc7, dissrapper 12/60 b0 inc10 | Lich King 82/148 {mark:10} [Frost Nova 11], Phylactery 22/37 {mark:10} [Holding the soul ]
+R5.9 knockout: play ko_standing sc=1.7
+R5.9 dissrapper: play sghook -> brawler sc=78.6
+R5.10 -: STATE knockout DEAD, dissrapper 8/60 b0 inc0 | Lich King 82/148 {mark:10} [Curse of Ages ], Phylactery 22/37 {mark:10} [Holding the soul ]
+R5.10 dissrapper: play sgcallresp sc=7.9
+R5.10 dissrapper: play sgmiccheck -> e35 sc=4.5
+R5.10 dissrapper: play sghook -> singer sc=3.4
+R5.11 -: STATE knockout DEAD, dissrapper 2/60 b0 inc22 | Lich King 75/148 b16 {mark:15} [Soul Burst 17], Phylactery 22/37 {mark:15} [Holding the soul ]
+R5.11 dissrapper: play sgopeningbars -> singer sc=9.2
+R5.11 dissrapper: play sgmiccheck -> e36 sc=8.5
+R5.11 dissrapper: play sgpunchline -> e36 sc=4.9

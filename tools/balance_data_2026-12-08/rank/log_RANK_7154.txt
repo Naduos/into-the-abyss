@@ -1,0 +1,99 @@
+R1.1 -: STATE assassin 60/60 b0 inc6, popidol 60/60 b0 inc0 | Blood Bat 46/46 {} [Blood Frenzy 2], Bat Matriarch 32/32 {} [Call the Swarm ]
+R1.1 popidol: play sgglitter sc=6.6
+R1.1 popidol: play sgpose -> assassin sc=4.6
+R1.1 popidol: play sgcatchyhook -> e21 sc=3.3
+R1.1 popidol: play sgwarmup sc=2.2
+R1.1 assassin: play stab -> e21 sc=10.7
+R1.1 assassin: play quickexec sc=6.5
+R1.1 assassin: play sq_main sc=5.3
+R1.1 assassin: play sq_cross sc=2.1
+R1.1 assassin: play sq_t_stab sc=4.9
+R1.2 -: STATE assassin 60/60 b0 inc13, popidol 60/60 b0 inc9 | Blood Bat 25/46 {} [Dive 9], Bat Matriarch 12/32 {} [Screech 3], Vampire Bat 12/12 {c3summon:1} [Swoop 5]
+R1.2 popidol: play sgfanwall -> assassin sc=11.2
+R1.2 popidol: play sghighnote -> e21 sc=7.6
+R1.2 popidol: play sghighnote -> e21 sc=8.6
+R1.2 popidol: play sgpose -> singer sc=4.7
+R1.2 assassin: play stab -> e22 sc=78.3
+R1.2 assassin: play nightblade -> e21 sc=283.0
+R1.2 assassin: pick deathblossom
+R1.2 popidol: pick sglightshow
+R2.2 -: event bargain n1 buttons 6 phase event
+R2.2 -: event bargain n2 buttons 5 phase event
+R3.1 -: STATE assassin 60/60 b0 inc3, popidol 60/60 b0 inc16 | Phantom Shade 55/55 {} [Soul Rend 4], Plague Nurse 32/32 {} [Bile Splash 5]
+R3.1 popidol: play sglightshow sc=34.6
+R3.1 popidol: play sgresidency sc=5.9
+R3.1 assassin: play stab -> e36 sc=9.8
+R3.1 assassin: play throatslit -> e36 sc=6.5
+R3.1 assassin: play quickexec sc=5.9
+R3.2 -: STATE assassin 58/60 b0 inc1, popidol 47/60 b0 inc15 | Phantom Shade 31/55 {bleed:1 intangible:1} [Shadow Strike 12], Plague Nurse 19/32 {} [Foul Tonic ]
+R3.2 popidol: play sgpose -> singer sc=8.9
+R3.2 popidol: play sgpose -> singer sc=7.1
+R3.2 popidol: play sgdancestep sc=6.5
+R3.2 popidol: play sghighnote -> e37 sc=5.3
+R3.2 assassin: play stab -> e37 sc=10.9
+R3.2 assassin: play shadowstep sc=6.0
+R3.2 assassin: play fade sc=2.1
+R3.3 -: STATE assassin 51/60 b0 inc0, popidol 46/60 b0 inc8 | Phantom Shade 42/55 {} [Fade ], Plague Nurse 7/32 {} [Scratch 7]
+R3.3 popidol: play sghighnote -> e37 sc=38.9
+R3.3 popidol: play sgwarmup sc=4.5
+R3.3 popidol: play sgglitter sc=4.3
+R3.3 assassin: play deathblossom sc=31.4
+R3.3 assassin: play nightblade -> e36 sc=279.5
+R3.3 assassin: pick ex_reaperchain
+R3.3 popidol: pick sgsolo
+R4.3 -: event manor n1 buttons 3 phase event
+R4.3 -: event manor n2 buttons 2 phase event
+R4.1 -: STATE assassin 42/60 b0 inc13, popidol 37/60 b0 inc17 | Phantom Shade 45/45 {} [Shadow Strike 11], Moaning Wraith 27/27 {} [Chilling Splash 5], Banshee 27/27 {} [Keening 3], Grave Hexer 33/33 {} [Hex Bolt 8]
+R4.1 popidol: play sgresidency sc=16.8
+R4.1 popidol: play sgfanwall -> assassin sc=12.5
+R4.1 popidol: play sgpose -> singer sc=9.2
+R4.1 assassin: play shadowstep sc=14.2
+R4.1 assassin: play throatslit -> e42 sc=8.3
+R4.1 assassin: play sq_feint sc=7.6
+R4.1 assassin: play sq_t_stab sc=4.5
+R4.2 -: STATE assassin 36/60 b0 inc2, popidol 29/60 b0 inc15 | Phantom Shade 24/45 {bleed:1 intangible:1} [Fade ], Moaning Wraith 27/27 {} [Chilling Splash 5], Banshee 27/27 {} [Spectral Lance 13], Grave Hexer 29/33 {} [Bone Curse ]
+R4.2 popidol: play sglightshow sc=44.7
+R4.2 popidol: play sgglitter sc=6.6
+R4.2 popidol: play sgsolo sc=4.5
+R4.2 popidol: play sgwarmup sc=2.2
+R4.2 assassin: play nightblade -> e45 sc=11.9
+R4.2 assassin: play ex_reaperchain sc=27.8
+R4.2 assassin: play sq_cross sc=3.9
+R4.2 assassin: play stab -> e44 sc=2.2
+R4.2 assassin: play sq_t_stab sc=3.4
+R4.3 -: STATE assassin 36/60 b0 inc4, popidol 19/60 b0 inc18 | Phantom Shade 21/45 b6 {} [Soul Rend 4], Moaning Wraith 21/27 {} [Soul Touch 10], Banshee 8/27 {} [Keening 3]
+R4.3 popidol: play sgdancestep sc=26.4
+R4.3 popidol: play sgfanwall -> singer sc=22.0
+R4.3 popidol: play sgglitter sc=4.9
+R4.3 popidol: play sghighnote -> e43 sc=3.3
+R4.3 assassin: play deathblossom sc=121.3
+R4.3 assassin: play fade sc=2.1
+R4.4 -: STATE assassin 33/60 b0 inc0, popidol 18/60 b0 inc10 | Phantom Shade 13/45 {intangible:1} [Shadow Strike 11]
+R4.4 popidol: play sglightshow sc=20.3
+R4.4 popidol: play sgsolo sc=4.5
+R4.4 assassin: play fade sc=6.1
+R4.5 -: STATE assassin 33/60 b0 inc0, popidol 8/60 b0 inc10 | Phantom Shade 13/45 {} [Shadow Strike 11]
+R4.5 popidol: play sgpose -> singer sc=28.4
+R4.5 popidol: play sgpose -> singer sc=29.5
+R4.5 popidol: play sghighnote -> e42 sc=6.6
+R4.5 popidol: play sgcatchyhook -> e42 sc=3.4
+R4.5 assassin: pick serrated
+R4.5 popidol: pick sgsolo
+R4.5 -: event manor n3 buttons 1 phase event
+R4.1 -: STATE assassin 33/60 b0 inc6, popidol 8/60 b0 inc18 | The Master of the House 205/205 {exposed:1} [Riposte 12], Candle Imp 29/29 {} [Hellsparks 3], Candle Imp 29/29 {} [Hellsparks 3]
+R4.1 popidol: play sgresidency sc=18.3
+R4.1 popidol: play sgpose -> singer sc=18.2
+R4.1 popidol: play sgglitter sc=9.5
+R4.1 assassin: play assassinate sc=73.5
+R4.2 -: STATE assassin 31/60 b0 inc0, popidol 2/60 b0 inc33 | The Master of the House 201/205 b21 {intangible:1 enGarde:1} [Flurry 9], Candle Imp 26/29 {} [Fire Bolt 6]
+R4.2 popidol: play sghighnote -> e58 sc=6.6
+R4.2 popidol: play sgsolo sc=5.7
+R4.2 popidol: play sgcatchyhook -> e58 sc=3.3
+R4.2 assassin: play ex_reaperchain sc=33.6
+R4.3 -: STATE assassin 20/60 b0 inc12, popidol DEAD | The Master of the House 202/205 {exposed:1} [Riposte 12]
+R4.3 assassin: play shadowstep sc=32.1
+R4.3 assassin: play fade sc=3.8
+R4.4 -: STATE assassin 11/60 b0 inc29, popidol DEAD | The Master of the House 202/205 b21 {intangible:1 enGarde:1} [Lunge 26]
+R4.4 assassin: play sq_cross sc=7.1
+R4.4 assassin: play assassinate sc=1.7
+R4.4 assassin: play deathblossom sc=1.1

@@ -1,0 +1,227 @@
+R1.1 -: STATE templar 69/70 b0 inc5, deadeye 61/62 b0 inc3 | Scarab Shieldback 47/47 {burn:1} [Carapace ], Oasis Bloom 25/25 {burn:1} [Pollen Splash 4]
+R1.1 templar: play retribution sc=12.6
+R1.1 templar: play smite -> e22 sc=9.5
+R1.1 templar: play shieldfaith sc=7.0
+R1.1 templar: play pholystrike -> e22 sc=5.3
+R1.1 templar: play playonhands -> ranger sc=2.9
+R1.1 deadeye: play de_overwatch -> knight sc=7.8
+R1.1 deadeye: play de_lightfeet -> ranger sc=7.4
+R1.1 deadeye: play de_steadyshot -> e22 sc=4.4
+R1.1 deadeye: play de_finishing -> e22 sc=1.4
+R1.2 -: STATE templar 68/70 b0 inc7, deadeye 61/62 b0 inc0 | Scarab Shieldback 14/47 b11 {burn:1 bulwark:25} [Pinch 6], Oasis Bloom 4/25 {burn:1} [Bloom ]
+R1.2 templar: play pholystrike -> e21 sc=17.8
+R1.2 templar: play blessedarmor sc=16.4
+R1.2 templar: play tauntpresence sc=4.4
+R1.2 templar: play shieldfaith sc=1.0
+R1.2 deadeye: play de_tagshot -> e22 sc=9.1
+R1.2 deadeye: play de_spotglass -> e22 sc=7.5
+R1.2 deadeye: play ar_loosearrow -> e22 sc=4.9
+R1.2 deadeye: play ar_loosearrow -> e22 sc=3.9
+R1.3 -: STATE templar 67/70 b0 inc7, deadeye 60/62 b0 inc0 | Scarab Shieldback 1/47 {burn:1 mark:15} [Pinch 6]
+R1.3 templar: play pholystrike -> e22 sc=268.2
+R1.3 templar: pick c3_mendbulwark
+R1.3 deadeye: pick de_piercinground
+R2.3 templar: upgrade pholystrike
+R2.3 deadeye: upgrade de_piercinground
+R3.1 -: STATE templar 66/70 b0 inc0, deadeye 59/62 b0 inc0 | Colossal Sandworm 187/187 {burn:1} [Burrow ]
+R3.1 templar: play retribution sc=11.6
+R3.1 templar: play pholystrike -> e27 sc=9.7
+R3.1 templar: play blessedarmor sc=6.0
+R3.1 templar: play shieldfaith sc=1.0
+R3.1 templar: play shieldfaith sc=1.0
+R3.1 deadeye: play de_spotglass -> e27 sc=7.6
+R3.1 deadeye: play de_piercinground -> e27 sc=16.0
+R3.1 deadeye: play ar_loosearrow -> e27 sc=4.3
+R3.1 deadeye: play de_overwatch -> knight sc=1.5
+R3.1 deadeye: play de_finishing -> e27 sc=3.1
+R3.2 -: STATE templar 65/70 b0 inc22, deadeye 60/62 b0 inc0 | Colossal Sandworm 145/187 b16 {burn:1 intangible:1} [Emerge & Devour 22]
+R3.2 templar: play tauntpresence sc=14.6
+R3.2 templar: play protectweak -> knight sc=12.6
+R3.2 templar: play playonhands -> knight sc=8.7
+R3.2 templar: play c3_mendbulwark -> ranger sc=4.9
+R3.2 deadeye: play de_lightfeet -> knight sc=8.5
+R3.2 deadeye: play de_tagshot -> e27 sc=10.4
+R3.3 -: STATE templar 69/70 b0 inc0, deadeye 61/62 b0 inc0 | Colossal Sandworm 136/187 {burn:1 mark:10 choking:1 vulnerable:2} [Choking ]
+R3.3 templar: play smite -> e27 sc=14.5
+R3.3 templar: play retribution sc=11.6
+R3.3 templar: play pholystrike -> e27 sc=9.3
+R3.3 templar: play tauntpresence sc=4.2
+R3.3 deadeye: play ar_loosearrow -> e27 sc=9.0
+R3.3 deadeye: play de_spotglass -> e27 sc=9.5
+R3.3 deadeye: play de_finishing -> e27 sc=12.5
+R3.3 deadeye: play ar_loosearrow -> e27 sc=9.0
+R3.3 deadeye: play de_steadyshot -> e27 sc=6.7
+R3.3 deadeye: play ar_crouch -> knight sc=0.5
+R3.4 -: STATE templar 68/70 b0 inc13, deadeye 60/62 b0 inc13 | Colossal Sandworm 52/187 {burn:1 mark:15 vulnerable:1} [Sand Quake 12]
+R3.4 templar: play pholystrike -> e27 sc=18.0
+R3.4 templar: play shieldfaith sc=13.9
+R3.4 templar: play protectweak -> ranger sc=11.9
+R3.4 templar: play c3_mendbulwark -> ranger sc=5.1
+R3.4 templar: play shieldfaith sc=1.0
+R3.4 deadeye: play de_piercinground -> e27 sc=322.4
+R3.4 templar: pick radiantexorc
+R3.4 deadeye: pick de_beartrap
+R4.4 -: event arena n1 buttons 3 phase event
+R4.1 -: STATE templar 67/70 b0 inc39, deadeye 61/62 b0 inc9 | Sandworm Ravager 103/103 {burn:1} [Burrow Strike 15], Saguaro Brute 88/88 {burn:1} [Scimitar Cleave 19]
+R4.1 templar: play blessedarmor sc=21.1
+R4.1 templar: play shieldfaith sc=17.3
+R4.1 templar: play shieldfaith sc=14.5
+R4.1 templar: play tauntpresence sc=11.2
+R4.1 deadeye: play de_beartrap -> e32 sc=38.3
+R4.1 deadeye: play de_piercinground -> e32 sc=13.4
+R4.1 deadeye: play de_overwatch -> knight sc=13.9
+R4.2 -: STATE templar 66/70 b0 inc40, deadeye 56/62 b0 inc0 | Sandworm Ravager 57/103 {burn:1 ice:4} [Engulf 19], Saguaro Brute 67/88 {burn:1} [Flurry 8]
+R4.2 templar: play radiantexorc -> e32 sc=21.2
+R4.2 templar: play protectweak -> knight sc=16.4
+R4.2 templar: play retribution sc=11.9
+R4.2 templar: play playonhands -> ranger sc=9.6
+R4.2 deadeye: play de_tagshot -> e32 sc=12.8
+R4.2 deadeye: play de_lightfeet -> knight sc=12.9
+R4.2 deadeye: play de_spotglass -> e32 sc=9.5
+R4.2 deadeye: play ar_crouch -> knight sc=9.2
+R4.2 deadeye: play ar_loosearrow -> e32 sc=7.2
+R4.2 deadeye: play de_finishing -> e32 sc=5.2
+R4.3 -: STATE templar 49/70 b0 inc22, deadeye 61/62 b0 inc0 | Saguaro Brute 44/88 {burn:1} [Scimitar Cleave 19]
+R4.3 templar: play shieldfaith sc=19.5
+R4.3 templar: play c3_mendbulwark -> knight sc=14.9
+R4.3 templar: play tauntpresence sc=12.1
+R4.3 templar: play pholystrike -> e33 sc=9.7
+R4.3 deadeye: play de_beartrap -> e33 sc=26.0
+R4.3 deadeye: play de_tagshot -> e33 sc=10.5
+R4.3 deadeye: play de_overwatch -> knight sc=8.5
+R4.3 deadeye: play ar_loosearrow -> e33 sc=6.1
+R4.3 templar: pick retribaura
+R4.3 deadeye: pick de_brothers
+R5.3 -: event oasis n1 buttons 6 phase event
+R5.3 -: event oasis n2 buttons 6 phase event
+R5.3 -: event oasis n3 buttons 5 phase event
+R5.3 -: event oasis n4 buttons 2 phase event
+R5.1 -: STATE templar 67/70 b0 inc19, deadeye 62/62 b0 inc12 | Scarab Shieldback 72/72 {burn:1} [Horn Charge 13], Scarab 20/20 {burn:1} [Pinch 6], Scorpion Stinger 40/40 {burn:1} [Impaling Sting 12]
+R5.1 templar: play blessedarmor sc=17.8
+R5.1 templar: play shieldfaith sc=14.1
+R5.1 templar: play smite -> e40 sc=8.3
+R5.1 templar: play shieldfaith sc=6.1
+R5.1 templar: play playonhands -> knight sc=4.9
+R5.1 deadeye: play de_beartrap -> e41 sc=23.0
+R5.1 deadeye: play de_lightfeet -> ranger sc=7.2
+R5.1 deadeye: play ar_loosearrow -> e40 sc=6.2
+R5.2 -: STATE templar 70/70 b0 inc31, deadeye 62/62 b0 inc6 | Scarab Shieldback 44/72 {burn:1} [Horn Charge 13], Scarab 8/20 {burn:1} [Pinch 6], Scorpion Stinger 25/40 {burn:1} [Impaling Sting 12]
+R5.2 templar: play radiantexorc -> e42 sc=43.6
+R5.2 templar: play protectweak -> knight sc=12.1
+R5.2 templar: play retribaura sc=11.1
+R5.2 deadeye: play de_overwatch -> knight sc=13.7
+R5.2 deadeye: play de_brothers sc=9.5
+R5.2 deadeye: play de_spotglass -> e40 sc=9.5
+R5.2 deadeye: play de_piercinground -> e40 sc=15.5
+R5.2 deadeye: play de_steadyshot -> e40 sc=2.5
+R5.3 -: STATE templar 62/70 b0 inc13, deadeye 56/62 b0 inc13 | Scarab Shieldback 6/72 {burn:1 ice:4} [Horn Charge 13], Scorpion Stinger 9/40 {burn:1} [Tail Strike 13]
+R5.3 templar: play pholystrike -> e41 sc=41.8
+R5.3 templar: play pholystrike -> e40 sc=289.7
+R5.3 templar: pick holyreversal
+R5.3 deadeye: pick de_huntvolley
+R6.3 -: event djinn n1 buttons 6 phase event
+R6.3 -: event djinn n2 buttons 6 phase event
+R6.3 -: event djinn n3 buttons 5 phase event
+R7.1 -: STATE templar 78/78 b0 inc31, deadeye 70/70 b0 inc12 | Sandworm Ravager 69/69 {burn:1} [Engulf 14], Saguaro Brute 67/67 {burn:1} [Flurry 6], Scorpion Stinger 38/38 {burn:1} [Impaling Sting 10], Needle Cactus 34/34 {burn:1} [Long Needle 11], Scarab Caller 31/31 {burn:1} [Mandible 9]
+R7.1 templar: play shieldfaith sc=16.0
+R7.1 templar: play retribaura sc=12.5
+R7.1 templar: play smite -> e51 sc=8.3
+R7.1 templar: play pholystrike -> e51 sc=5.3
+R7.1 deadeye: play ar_crouch -> knight sc=7.8
+R7.1 deadeye: play de_spotglass -> e51 sc=9.5
+R7.1 deadeye: play de_brothers sc=8.3
+R7.1 deadeye: play ar_loosearrow -> e51 sc=6.2
+R7.1 deadeye: play de_finishing -> e51 sc=2.3
+R7.2 -: STATE templar 63/78 b0 inc23, deadeye 58/70 b0 inc16 | Sandworm Ravager 28/69 {burn:1 mark:5} [Burrow Strike 11], Saguaro Brute 54/67 {burn:1} [Scimitar Cleave 14], Scorpion Stinger 31/38 {burn:1} [Barb Rain 3], Needle Cactus 33/34 {burn:1} [Long Needle 11], Scarab Caller 24/31 {burn:1} [Dung Bomb 4]
+R7.2 templar: play shieldfaith sc=17.1
+R7.2 templar: play protectweak -> ranger sc=14.8
+R7.2 templar: play pholystrike -> e51 sc=12.1
+R7.2 deadeye: play de_piercinground -> e51 sc=58.2
+R7.2 deadeye: play de_tagshot -> e50 sc=11.6
+R7.2 deadeye: play ar_crouch -> ranger sc=7.0
+R7.2 deadeye: play ar_loosearrow -> e50 sc=7.2
+R7.3 -: STATE templar 60/78 b0 inc26, deadeye 60/70 b0 inc5 | Saguaro Brute 47/67 {burn:1} [Scimitar Cleave 14], Scorpion Stinger 12/38 {burn:1 mark:10} [Barb Rain 3], Needle Cactus 32/34 {burn:1} [Long Needle 11], Scarab Caller 17/31 {burn:1} [Mandible 9]
+R7.3 templar: play radiantexorc -> e49 sc=59.2
+R7.3 templar: play holyreversal -> e50 sc=29.5
+R7.3 templar: play blessedarmor sc=16.8
+R7.3 templar: play retribution sc=11.5
+R7.3 templar: play playonhands -> knight sc=10.1
+R7.3 deadeye: play de_beartrap -> e52 sc=22.3
+R7.3 deadeye: play de_overwatch -> knight sc=12.0
+R7.3 deadeye: play de_huntvolley sc=10.7
+R7.4 -: STATE templar 68/78 b0 inc11, deadeye 60/70 b0 inc0 | Saguaro Brute 10/67 {burn:1 mark:5} [Scimitar Cleave 14]
+R7.4 templar: play blessedarmor sc=17.5
+R7.4 templar: play retribution sc=12.7
+R7.4 templar: play c3_mendbulwark -> knight sc=10.7
+R7.4 templar: play shieldfaith sc=5.1
+R7.4 deadeye: play de_finishing -> e53 sc=272.0
+R7.4 templar: pick judgmentdivine
+R7.4 deadeye: pick de_sandbag
+R8.1 -: STATE templar 74/78 b0 inc9, deadeye 58/70 b0 inc9 | Cactus Warlord 258/258 {burn:1} [Whirling Scimitars 8]
+R8.1 templar: play blessedarmor sc=16.7
+R8.1 templar: play protectweak -> ranger sc=13.6
+R8.1 templar: play playonhands -> ranger sc=9.8
+R8.1 templar: play tauntpresence sc=4.4
+R8.1 deadeye: play de_overwatch -> knight sc=7.8
+R8.1 deadeye: play de_sandbag -> ranger sc=8.9
+R8.1 deadeye: play de_firingline sc=6.7
+R8.2 -: STATE templar 73/78 b0 inc0, deadeye 63/70 b0 inc21 | Cactus Warlord 232/258 {burn:1} [Spine Lance 21]
+R8.2 templar: play retribution sc=11.6
+R8.2 templar: play pholystrike -> e58 sc=9.6
+R8.2 templar: play c3_mendbulwark -> ranger sc=7.5
+R8.2 templar: play smite -> e58 sc=7.1
+R8.2 templar: play shieldfaith sc=1.0
+R8.2 deadeye: play de_piercinground -> e58 sc=11.4
+R8.2 deadeye: play de_spotglass -> e58 sc=9.5
+R8.2 deadeye: play de_brothers sc=7.1
+R8.2 deadeye: play de_finishing -> e58 sc=0.5
+R8.3 -: STATE templar 71/78 b0 inc24, deadeye 41/70 b0 inc0 | Cactus Warlord 183/258 {burn:1 ice:4 mark:5} [Desert Fury 12]
+R8.3 templar: play radiantexorc -> e58 sc=26.6
+R8.3 templar: play judgmentdivine -> e58 sc=22.4
+R8.3 deadeye: play de_beartrap -> e58 sc=36.5
+R8.3 deadeye: play de_tagshot -> e58 sc=15.3
+R8.3 deadeye: play de_lightfeet -> knight sc=10.1
+R8.3 deadeye: play ar_crouch -> knight sc=5.8
+R8.4 -: STATE templar 72/78 b0 inc15, deadeye 40/70 b0 inc15 | Cactus Warlord 87/258 {burn:5 ice:4 mark:15} [Whirling Scimitars 8]
+R8.4 templar: play judgmentdivine -> e58 sc=30.7
+R8.4 templar: play blessedarmor sc=16.8
+R8.4 templar: play shieldfaith sc=12.2
+R8.4 deadeye: play de_sandbag -> ranger sc=14.3
+R8.4 deadeye: play de_spotglass -> e58 sc=13.5
+R8.4 deadeye: play de_finishing -> e58 sc=17.3
+R8.4 deadeye: play ar_crouch -> ranger sc=10.4
+R8.4 templar: pick holychains
+R8.4 deadeye: pick de_spottercall
+R9.4 -: event quicksand n1 buttons 5 phase event
+R10.1 -: STATE templar 66/78 b0 inc31, deadeye 39/70 b0 inc0 | Barrel Cactus Guard 89/89 {burn:1} [Needle Ram 13], Saguaro Brute 98/98 {burn:1} [Scimitar Cleave 18], Khepri, the Sun Devourer 393/393 {sundial:1 burn:1} [Rising Sun ]
+R10.1 templar: play judgmentdivine -> e63 sc=29.3
+R10.1 templar: play holyreversal -> e63 sc=12.1
+R10.1 deadeye: play de_lightfeet -> knight sc=12.1
+R10.1 deadeye: play ar_crouch -> knight sc=9.3
+R10.1 deadeye: play de_firingline sc=6.7
+R10.2 -: STATE templar 46/78 b0 inc16, deadeye 38/70 b0 inc37 | Barrel Cactus Guard 86/89 {burn:1} [Spiny Wall ], Saguaro Brute 95/98 {burn:1} [Flurry 8], Khepri, the Sun Devourer 350/393 b39 {sundial:1 burn:5 sunRad:2} [Solar Beam 37]
+R10.2 templar: play protectweak -> ranger sc=43.5
+R10.2 templar: play shieldfaith sc=19.2
+R10.2 templar: play retribaura sc=11.6
+R10.2 templar: play pholystrike -> e65 sc=9.9
+R10.2 deadeye: play de_sandbag -> ranger sc=26.1
+R10.2 deadeye: play de_piercinground -> e65 sc=17.2
+R10.2 deadeye: play de_overwatch -> knight sc=10.2
+R10.2 deadeye: play ar_loosearrow -> e63 sc=4.4
+R10.3 -: STATE templar 41/78 b0 inc42, deadeye 12/70 b0 inc34 | Barrel Cactus Guard 85/89 b13 {burn:1} [Spine Swipe 10], Saguaro Brute 40/98 {burn:1 ice:4} [Scimitar Cleave 18], Khepri, the Sun Devourer 336/393 {sundial:1 burn:5 sunRad:3} [Sun Flare 24]
+R10.3 templar: play radiantexorc -> e63 sc=67.4
+R10.3 templar: play blessedarmor sc=35.4
+R10.3 templar: play holychains sc=23.8
+R10.3 deadeye: play de_beartrap -> e63 sc=118.8
+R10.3 deadeye: play ar_crouch -> ranger sc=31.1
+R10.3 deadeye: play de_tagshot -> e63 sc=13.5
+R10.3 deadeye: play de_finishing -> e63 sc=4.2
+R10.4 -: STATE templar 28/78 b0 inc58, deadeye 6/70 b0 inc0 | Barrel Cactus Guard 69/89 {burn:1 taunted:1} [Needle Ram 13], Saguaro Brute 24/98 {burn:1 ice:4 taunted:1} [Flurry 8], Khepri, the Sun Devourer 262/393 b64 {sundial:1 burn:5 sunRad:3 taunted:1 mark:10} [Sunset 24]
+R10.4 templar: play judgmentdivine -> e65 sc=53.7
+R10.4 templar: play shieldfaith sc=24.6
+R10.4 templar: play retribution sc=13.5
+R10.4 deadeye: play de_spottercall -> knight sc=33.3
+R10.4 deadeye: play de_tagshot -> e67 sc=14.7
+R10.4 deadeye: play de_spotglass -> e64 sc=9.5
+R10.4 deadeye: play de_huntvolley sc=11.4
+R10.4 deadeye: play de_finishing -> e63 sc=8.8

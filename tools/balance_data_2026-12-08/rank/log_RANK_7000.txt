@@ -1,0 +1,386 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc0, stormweaver 62/62 b0 inc0 | Smog Weaver 30/30 {windUp:4} [Choking Smog ], Assembly Line 30/30 {windUp:4} [Print Drone ]
+R1.1 nightfighter: play suckerpunch -> e22 sc=5.5
+R1.1 nightfighter: play brassknucks -> e22 sc=5.5
+R1.1 nightfighter: play brassknucks -> e22 sc=4.3
+R1.1 nightfighter: play sfg_shakedown -> e22 sc=3.2
+R1.1 stormweaver: play sw_galeshot -> e22 sc=27.4
+R1.1 stormweaver: play sw_gatheringclouds sc=6.0
+R1.1 stormweaver: play sw_gust sc=5.6
+R1.1 stormweaver: play sw_crackleshot -> e21 sc=5.9
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.2 -: STATE nightfighter 84/84 b0 inc12, stormweaver 62/62 b0 inc5 | Assembly Line 11/30 {windUp:3 strength:1} [Conveyor Slam 8], Drone 19/19 {c3summon:1 windUp:2} [Needle Drop 3]
+R1.2 nightfighter: play brassknucks -> e21 sc=344.3
+R1.2 nightfighter: pick toohard
+R1.2 stormweaver: pick sw_gust
+R3.1 -: STATE nightfighter 84/84 b0 inc13, stormweaver 62/62 b0 inc0 | Rust Alchemist 34/34 {windUp:4} [Vial Toss 10], Assembly Line 41/41 {windUp:4} [Print Drone ]
+R3.1 nightfighter: play suckerpunch -> e31 sc=7.8
+R3.1 nightfighter: play brassknucks -> e31 sc=5.5
+R3.1 nightfighter: play brassknucks -> e31 sc=4.3
+R3.1 stormweaver: play sw_crackleshot -> e31 sc=16.4
+R3.1 stormweaver: play sw_sparkscreen -> brawler sc=10.4
+R3.1 stormweaver: play sw_rainshield -> brawler sc=9.7
+R3.1 stormweaver: play sw_chainvolley -> e31 sc=5.4
+R3.1 stormweaver: play sparkarrow sc=16.2
+R3.1 stormweaver: play sparkarrow sc=16.2
+R3.1 stormweaver: play sparkarrow sc=2.6
+R3.2 -: STATE nightfighter 84/84 b0 inc15, stormweaver 62/62 b0 inc0 | Assembly Line 25/41 {windUp:3 strength:1} [Conveyor Slam 11], Drone 18/18 {c3summon:1 windUp:2} [Hover ]
+R3.2 nightfighter: play brassknucks -> e30 sc=14.0
+R3.2 nightfighter: play sturdybody sc=11.5
+R3.2 nightfighter: play sfg_shakedown -> e30 sc=8.5
+R3.2 nightfighter: play slipaway -> brawler sc=4.4
+R3.2 stormweaver: play sw_crackleshot -> e30 sc=326.1
+R3.2 nightfighter: pick nicesuit
+R3.2 stormweaver: pick sw_supercharge
+R5.1 -: STATE nightfighter 84/84 b0 inc28, stormweaver 62/62 b0 inc14 | Rivet Gunner 33/33 {windUp:4} [Rivet Shot 13], The Grand Marionettist 278/278 {puppetmaster:1 windUp:4} [Tangle 13]
+R5.1 nightfighter: play slipaway -> brawler sc=8.2
+R5.1 nightfighter: play nicesuit sc=6.8
+R5.1 nightfighter: play brassknucks -> e42 sc=4.3
+R5.1 stormweaver: play sw_crackleshot -> e42 sc=16.9
+R5.1 stormweaver: play sw_sparkscreen -> brawler sc=11.2
+R5.1 stormweaver: play sw_crackleshot -> e42 sc=11.9
+R5.1 stormweaver: play sw_rainshield -> brawler sc=8.9
+R5.1 stormweaver: play sparkarrow sc=3.7
+R5.1 stormweaver: play ar_scoutahead sc=2.7
+R5.1 stormweaver: play sw_gust sc=5.6
+R5.1 stormweaver: play sparkarrow sc=3.7
+R5.1 stormweaver: play sparkarrow sc=2.6
+R5.1 stormweaver: play sparkarrow sc=2.6
+R5.1 stormweaver: play sparkarrow sc=2.6
+R5.2 -: STATE nightfighter 73/84 b6 inc27, stormweaver 51/62 b0 inc0 | The Grand Marionettist 264/278 {puppetmaster:1 windUp:3 strength:1} [Jig 25]
+R5.2 nightfighter: play sfg_grease -> e41 sc=22.5
+R5.2 nightfighter: play sturdybody sc=12.0
+R5.2 nightfighter: play suckerpunch -> e41 sc=8.6
+R5.2 nightfighter: play brassknucks -> e41 sc=8.3
+R5.2 stormweaver: play sw_crackleshot -> e41 sc=14.5
+R5.2 stormweaver: play sw_supercharge sc=8.8
+R5.2 stormweaver: play sw_gatheringclouds sc=7.3
+R5.2 stormweaver: play sparkarrow sc=6.7
+R5.2 stormweaver: play sparkarrow sc=5.6
+R5.2 stormweaver: play sparkarrow sc=5.6
+R5.2 stormweaver: play sw_rainshield -> brawler sc=1.3
+R5.3 -: STATE nightfighter 73/84 b6 inc22, stormweaver 51/62 b0 inc22 | The Grand Marionettist 203/278 b14 {puppetmaster:1 windUp:2 strength:2 poison:3} [Curtain Call ]
+R5.3 nightfighter: play slipaway -> ranger sc=10.4
+R5.3 nightfighter: play sfg_collection -> e41 sc=9.8
+R5.3 nightfighter: play suckerpunch -> e41 sc=17.7
+R5.3 nightfighter: play sfg_shakedown -> e41 sc=5.2
+R5.3 stormweaver: play sw_sparkscreen -> ranger sc=9.4
+R5.3 stormweaver: play sw_galeshot -> e41 sc=9.0
+R5.3 stormweaver: play sw_downdraft -> e41 sc=9.8
+R5.3 stormweaver: play sw_gust sc=3.1
+R5.3 stormweaver: play sw_crackleshot -> e41 sc=4.9
+R5.3 stormweaver: play ar_scoutahead sc=5.2
+R5.3 stormweaver: play sw_crackleshot -> e41 sc=9.2
+R5.3 stormweaver: play sparkarrow sc=2.6
+R5.3 stormweaver: play sparkarrow sc=2.6
+R5.3 stormweaver: play sparkarrow sc=2.6
+R5.3 stormweaver: play sparkarrow sc=2.6
+R5.3 stormweaver: play sparkarrow sc=2.6
+R5.3 stormweaver: play sparkarrow sc=2.6
+R5.4 -: STATE nightfighter 71/84 b6 inc19, stormweaver 51/62 b0 inc19 | The Grand Marionettist 127/278 {puppetmaster:1 windUp:1 strength:3 poison:6} [Tangle 13]
+R5.4 nightfighter: play brassknucks -> e41 sc=14.0
+R5.4 nightfighter: play brassknucks -> e41 sc=13.5
+R5.4 nightfighter: play sturdybody sc=11.1
+R5.4 nightfighter: play provoke sc=5.5
+R5.4 stormweaver: play sw_downdraft -> e41 sc=17.1
+R5.4 stormweaver: play sw_supercharge sc=7.7
+R5.4 stormweaver: play sw_galeshot -> e41 sc=9.3
+R5.4 stormweaver: play sparkarrow sc=5.6
+R5.4 stormweaver: play sparkarrow sc=5.6
+R5.4 stormweaver: play sparkarrow sc=5.6
+R5.4 stormweaver: play sw_gatheringclouds sc=3.7
+R5.4 stormweaver: play sw_gust sc=2.0
+R5.4 stormweaver: play ar_crouch -> brawler sc=10.7
+R5.4 stormweaver: play sparkarrow sc=5.6
+R5.5 -: STATE nightfighter 61/84 b6 inc32, stormweaver 51/62 b0 inc0 | The Grand Marionettist 38/278 {puppetmaster:1 strength:4 poison:5} [Jig 25]
+R5.5 nightfighter: play sfg_collection -> e41 sc=20.0
+R5.5 nightfighter: play brassknucks -> e41 sc=10.1
+R5.5 nightfighter: play provoke sc=9.3
+R5.5 stormweaver: play sw_crackleshot -> e41 sc=346.8
+R5.5 nightfighter: pick sfg_hush
+R5.5 stormweaver: pick sw_galeforce
+R6.1 -: STATE nightfighter 53/84 b0 inc22, stormweaver 45/62 b0 inc0 | The Conductor 205/205 {timetable:3 windUp:4} [Ticket Punch 21]
+R6.1 nightfighter: play sfg_grease -> e66 sc=21.0
+R6.1 nightfighter: play slipaway -> brawler sc=10.1
+R6.1 nightfighter: play suckerpunch -> e66 sc=8.5
+R6.1 nightfighter: play sfg_shakedown -> e66 sc=3.2
+R6.1 nightfighter: play sfg_tip -> brawler sc=1.7
+R6.1 stormweaver: play sw_crackleshot -> e66 sc=12.9
+R6.1 stormweaver: play sw_sparkscreen -> brawler sc=12.4
+R6.1 stormweaver: play sw_crackleshot -> e66 sc=10.8
+R6.1 stormweaver: play sw_rainshield -> brawler sc=6.1
+R6.1 stormweaver: play sw_galeshot -> e66 sc=5.7
+R6.1 stormweaver: play ar_scoutahead sc=4.7
+R6.1 stormweaver: play sparkarrow sc=5.3
+R6.1 stormweaver: play sw_gust sc=3.1
+R6.1 stormweaver: play sparkarrow sc=3.7
+R6.1 stormweaver: play sparkarrow sc=2.6
+R6.1 stormweaver: play sparkarrow sc=2.6
+R6.1 stormweaver: play sparkarrow sc=2.6
+R6.1 stormweaver: play sparkarrow sc=2.6
+R6.2 -: STATE nightfighter 53/84 b0 inc43, stormweaver 45/62 b0 inc0 | The Conductor 144/205 {timetable:2 windUp:3 poison:3 strength:1} [Brake Lever 30]
+R6.2 nightfighter: play provoke sc=32.1
+R6.2 nightfighter: play sfg_collection -> e66 sc=12.8
+R6.2 nightfighter: play brassknucks -> e66 sc=6.3
+R6.2 nightfighter: play brassknucks -> e66 sc=6.3
+R6.2 stormweaver: play sw_downdraft -> e66 sc=29.3
+R6.2 stormweaver: play ar_crouch -> brawler sc=16.4
+R6.2 stormweaver: play sw_gatheringclouds sc=8.4
+R6.2 stormweaver: play sparkarrow sc=3.7
+R6.2 stormweaver: play sw_gust sc=2.0
+R6.2 stormweaver: play sw_galeshot -> e66 sc=5.7
+R6.2 stormweaver: play ar_scoutahead sc=6.3
+R6.2 stormweaver: play sparkarrow sc=2.6
+R6.2 stormweaver: play sparkarrow sc=2.6
+R6.3 -: STATE nightfighter 27/84 b0 inc0, stormweaver 45/62 b0 inc0 | The Conductor 72/205 {timetable:1 windUp:2 poison:2 strength:2 ice:3} [Mind your Heads! ]
+R6.3 nightfighter: play brassknucks -> e66 sc=19.5
+R6.3 nightfighter: play sfg_tip -> brawler sc=2.9
+R6.3 nightfighter: play sfg_grease -> e66 sc=0.4
+R6.3 stormweaver: play sw_crackleshot -> e66 sc=15.0
+R6.3 stormweaver: play sw_galeforce sc=8.0
+R6.3 stormweaver: play sw_supercharge sc=11.2
+R6.3 stormweaver: play sparkarrow sc=6.7
+R6.3 stormweaver: play sparkarrow sc=5.6
+R6.3 stormweaver: play sparkarrow sc=5.6
+R6.3 stormweaver: play sw_crackleshot -> e66 sc=4.9
+R6.3 stormweaver: play sparkarrow sc=5.6
+R6.3 stormweaver: play ar_scoutahead sc=1.6
+R6.3 stormweaver: play sw_gust sc=5.6
+R6.3 stormweaver: play sparkarrow sc=2.3
+R6.3 nightfighter: pick sfg_take
+R6.3 stormweaver: pick sw_cracklingaura
+R7.3 stormweaver: upgrade sw_cracklingaura
+R10.1 -: STATE nightfighter 77/84 b0 inc31, stormweaver 62/62 b0 inc18 | Saw Arm 57/57 {windUp:4} [Buzzsaw 21], Grabber Arm 52/52 {windUp:4} [Standby ], Archimedes Gearheart 357/357 {windUp:4} [Directing ], Cannon Arm 52/52 {windUp:4} [Back-Row Shell 17], Repair Arm 43/43 {windUp:4} [Standby ]
+R10.1 nightfighter: play sfg_grease -> e96 sc=25.6
+R10.1 nightfighter: play sfg_collection -> e94 sc=11.0
+R10.1 nightfighter: play nicesuit sc=5.6
+R10.1 stormweaver: play sw_galeshot -> e94 sc=13.1
+R10.1 stormweaver: play sw_supercharge sc=13.4
+R10.1 stormweaver: play sw_cracklingaura sc=12.4
+R10.1 stormweaver: play sparkarrow sc=10.0
+R10.1 stormweaver: play sparkarrow sc=8.8
+R10.1 stormweaver: play ar_crouch -> brawler sc=8.6
+R10.1 stormweaver: play sw_gust sc=3.1
+R10.2 -: STATE nightfighter 56/84 b6 inc0, stormweaver 61/62 b0 inc35 | Saw Arm 40/57 {windUp:3 ice:3 strength:1} [Buzzsaw 21], Grabber Arm 46/52 {windUp:3 strength:1} [Haul In 10], Archimedes Gearheart 355/357 {windUp:3 strength:1} [Directing ], Cannon Arm 44/52 {windUp:3 strength:1} [Standby ], Repair Arm 43/43 {windUp:3 strength:1} [Standby ]
+R10.2 nightfighter: play sfg_hush -> ranger sc=26.3
+R10.2 nightfighter: play slipaway -> ranger sc=7.6
+R10.2 nightfighter: play sfg_tip -> brawler sc=1.7
+R10.2 stormweaver: play sw_supercharge sc=13.4
+R10.2 stormweaver: play sw_crackleshot -> e94 sc=12.0
+R10.2 stormweaver: play sw_sparkscreen -> ranger sc=14.8
+R10.2 stormweaver: play sparkarrow sc=10.2
+R10.2 stormweaver: play sw_rainshield -> ranger sc=9.7
+R10.2 stormweaver: play sparkarrow sc=8.9
+R10.2 stormweaver: play sparkarrow sc=5.8
+R10.2 stormweaver: play sparkarrow sc=5.8
+R10.2 stormweaver: play sw_downdraft -> e94 sc=5.0
+R10.2 stormweaver: play sw_crackleshot -> e94 sc=8.5
+R10.2 stormweaver: play sparkarrow sc=5.8
+R10.2 stormweaver: play sparkarrow sc=5.8
+R10.2 stormweaver: play sw_gatheringclouds sc=2.6
+R10.3 -: STATE nightfighter 56/84 b6 inc20, stormweaver 61/62 b0 inc10 | Saw Arm 18/57 {windUp:2 ice:3 strength:2 poison:3} [Standby ], Grabber Arm 38/52 {windUp:2 strength:2} [Standby ], Archimedes Gearheart 347/357 {windUp:2 strength:2} [Directing ], Cannon Arm 22/52 {windUp:2 strength:2} [Back-Row Shell 17], Repair Arm 27/43 {windUp:2 strength:2} [Patch Up ]
+R10.3 nightfighter: play sfg_grease -> e96 sc=30.0
+R10.3 nightfighter: play sfg_collection -> e94 sc=13.5
+R10.3 nightfighter: play suckerpunch -> e94 sc=34.6
+R10.3 nightfighter: play brassknucks -> e95 sc=4.3
+R10.3 nightfighter: play brassknucks -> e95 sc=4.3
+R10.3 stormweaver: play sw_galeforce sc=55.6
+R10.3 stormweaver: play sw_rainshield -> ranger sc=8.3
+R10.3 stormweaver: play sw_galeshot -> e95 sc=9.3
+R10.3 stormweaver: play ar_crouch -> brawler sc=3.2
+R10.3 stormweaver: play sparkarrow sc=3.9
+R10.3 stormweaver: play sparkarrow sc=2.8
+R10.3 stormweaver: play sw_gust sc=2.0
+R10.4 -: STATE nightfighter 56/84 b6 inc27, stormweaver 61/62 b0 inc23 | Grabber Arm 41/52 b12 {windUp:1 strength:3 poison:3} [Haul In 10], Archimedes Gearheart 334/357 {windUp:1 strength:3 rebuildsaw:1 poison:3} [Directing ], Cannon Arm 8/52 {windUp:1 strength:3 poison:3} [Back-Row Shell 17], Repair Arm 11/43 {windUp:1 strength:3 poison:3} [Standby ]
+R10.4 nightfighter: play sfg_shakedown -> e96 sc=129.2
+R10.4 nightfighter: play slipaway -> brawler sc=9.0
+R10.4 nightfighter: play provoke sc=4.3
+R10.4 nightfighter: play sfg_take sc=1.2
+R10.4 stormweaver: play sw_supercharge sc=7.9
+R10.4 stormweaver: play sw_downdraft -> e93 sc=6.2
+R10.4 stormweaver: play sw_crackleshot -> e93 sc=8.5
+R10.4 stormweaver: play sparkarrow sc=4.9
+R10.4 stormweaver: play sparkarrow sc=5.8
+R10.4 stormweaver: play sparkarrow sc=4.9
+R10.4 stormweaver: play sw_gatheringclouds sc=2.6
+R10.4 stormweaver: play sw_sparkscreen -> brawler sc=0.9
+R10.4 stormweaver: play sparkarrow sc=20.5
+R10.5 -: STATE nightfighter 56/84 b0 inc27, stormweaver 61/62 b0 inc20 | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Grabber Arm 32/52 {strength:4 poison:2} [Standby ], Archimedes Gearheart 312/357 {strength:4 poison:2 rebuildcannon:2 rebuildrepair:2} [Steam Jet 14]
+R10.5 nightfighter: play sturdybody sc=18.4
+R10.5 nightfighter: play sfg_hush -> brawler sc=12.9
+R10.5 stormweaver: play sw_sparkscreen -> brawler sc=11.0
+R10.5 stormweaver: play sw_crackleshot -> e94 sc=8.7
+R10.5 stormweaver: play sw_downdraft -> e94 sc=8.6
+R10.5 stormweaver: play sparkarrow sc=6.5
+R10.5 stormweaver: play sparkarrow sc=6.4
+R10.5 stormweaver: play sparkarrow sc=6.2
+R10.5 stormweaver: play sw_galeshot -> e94 sc=4.7
+R10.5 stormweaver: play sparkarrow sc=6.1
+R10.5 stormweaver: play sw_gust sc=3.1
+R10.5 stormweaver: play sw_gatheringclouds sc=7.3
+R10.5 stormweaver: play sparkarrow sc=5.9
+R10.6 -: STATE nightfighter 54/84 b6 inc0, stormweaver 58/62 b0 inc45 | Saw Arm 50/74 {mk2:1} [Buzzsaw 27], Grabber Arm 16/52 {strength:4 poison:1} [Haul In 10], Archimedes Gearheart 301/357 {strength:4 poison:1 rebuildcannon:1 rebuildrepair:1} [Directing ]
+R10.6 nightfighter: play slipaway -> ranger sc=18.8
+R10.6 nightfighter: play sfg_collection -> e94 sc=11.0
+R10.6 nightfighter: play suckerpunch -> e94 sc=12.9
+R10.6 nightfighter: play brassknucks -> e94 sc=4.3
+R10.6 nightfighter: play brassknucks -> e94 sc=4.3
+R10.6 stormweaver: play sw_galeforce sc=49.9
+R10.6 stormweaver: play sw_supercharge sc=15.3
+R10.6 stormweaver: play sw_rainshield -> ranger sc=15.1
+R10.6 stormweaver: play sw_crackleshot -> e93 sc=9.2
+R10.6 stormweaver: play sparkarrow sc=9.2
+R10.6 stormweaver: play sparkarrow sc=41.6
+R10.6 stormweaver: play sparkarrow sc=3.6
+R10.7 -: STATE nightfighter 54/84 b6 inc14, stormweaver 58/62 b0 inc28 | Archimedes Gearheart 282/357 {strength:4 poison:8 rebuildsaw:2 rebuildgrabber:2} [Directing ], Cannon Arm 68/68 {mk2:1} [Back-Row Shell 23], Repair Arm 56/56 {mk2:1} [Patch Up ]
+R10.7 nightfighter: play brassknucks -> e93 sc=23.5
+R10.7 nightfighter: play suckerpunch -> e93 sc=24.6
+R10.7 nightfighter: play sfg_shakedown -> e96 sc=12.3
+R10.7 stormweaver: play sw_sparkscreen -> ranger sc=11.7
+R10.7 stormweaver: play sw_crackleshot -> e96 sc=10.9
+R10.7 stormweaver: play sw_rainshield -> brawler sc=12.6
+R10.7 stormweaver: play ar_crouch -> ranger sc=7.3
+R10.7 stormweaver: play sparkarrow sc=6.5
+R10.7 stormweaver: play sparkarrow sc=6.3
+R10.7 stormweaver: play sparkarrow sc=6.2
+R10.7 stormweaver: play sw_galeshot -> e96 sc=4.7
+R10.7 stormweaver: play sparkarrow sc=6.2
+R10.8 -: STATE nightfighter 53/84 b6 inc16, stormweaver 53/62 b0 inc32 | Archimedes Gearheart 238/357 {strength:4 dome:41} [Directing ], Cannon Arm 68/68 b12 {mk2:1 overclocked:1} [Back-Row Shell 23], Repair Arm 47/56 {mk2:1 overclocked:1} [Patch Up ]
+R10.8 nightfighter: play sfg_collection -> e97 sc=27.0
+R10.8 nightfighter: play sfg_hush -> ranger sc=18.6
+R10.8 nightfighter: play sturdybody sc=12.2
+R10.8 nightfighter: play slipaway -> ranger sc=8.4
+R10.8 stormweaver: play sw_crackleshot -> e97 sc=17.9
+R10.8 stormweaver: play sw_supercharge sc=14.3
+R10.8 stormweaver: play sparkarrow sc=9.8
+R10.8 stormweaver: play sw_downdraft -> e97 sc=8.6
+R10.8 stormweaver: play sparkarrow sc=7.5
+R10.8 stormweaver: play sparkarrow sc=6.6
+R10.8 stormweaver: play sw_gatheringclouds sc=2.6
+R10.8 stormweaver: play sw_gust sc=2.0
+R10.9 -: STATE nightfighter 53/84 b6 inc34, stormweaver 51/62 b0 inc50 | Archimedes Gearheart 224/357 {strength:4 dome:43} [Dome Pulse 11], Cannon Arm 68/68 {mk2:1 overclocked:1} [Back-Row Shell 23], Repair Arm 52/56 b12 {mk2:1 overclocked:1 ice:3 poison:3} [Patch Up ]
+R10.9 nightfighter: play slipaway -> ranger sc=34.7
+R10.9 nightfighter: play brassknucks -> e96 sc=11.5
+R10.9 nightfighter: play brassknucks -> e96 sc=10.3
+R10.9 nightfighter: play sfg_shakedown -> e96 sc=6.3
+R10.9 nightfighter: play sfg_grease -> e96 sc=77.1
+R10.9 stormweaver: play sw_downdraft -> e96 sc=29.7
+R10.9 stormweaver: play sw_supercharge sc=16.4
+R10.9 stormweaver: play sw_sparkscreen -> ranger sc=16.7
+R10.9 stormweaver: play sparkarrow sc=12.6
+R10.9 stormweaver: play sparkarrow sc=8.4
+R10.9 stormweaver: play sparkarrow sc=9.0
+R10.9 stormweaver: play sw_galeshot -> e96 sc=6.7
+R10.9 stormweaver: play sparkarrow sc=9.8
+R10.9 stormweaver: play sw_gust sc=3.1
+R10.9 stormweaver: play sw_crackleshot -> e96 sc=14.2
+R10.9 stormweaver: play sparkarrow sc=11.5
+R10.9 stormweaver: play sparkarrow sc=8.4
+R10.10 -: STATE nightfighter 43/84 b6 inc23, stormweaver 51/62 b0 inc0 | Archimedes Gearheart 209/357 {strength:4 dome:19} [Steam Jet 14], Repair Arm 53/56 b12 {mk2:1 overclocked:1 ice:3 poison:2} [Patch Up ]
+R10.10 nightfighter: play sfg_collection -> e97 sc=24.9
+R10.10 nightfighter: play suckerpunch -> e97 sc=23.1
+R10.10 nightfighter: play sturdybody sc=16.0
+R10.10 stormweaver: play sw_galeforce sc=24.8
+R10.10 stormweaver: play sw_crackleshot -> e93 sc=10.4
+R10.10 stormweaver: play sw_rainshield -> brawler sc=11.6
+R10.10 stormweaver: play sparkarrow sc=3.9
+R10.10 stormweaver: play sparkarrow sc=2.8
+R10.10 stormweaver: play sw_gatheringclouds sc=2.6
+R10.11 -: STATE nightfighter 43/84 b6 inc23, stormweaver 51/62 b0 inc0 | Archimedes Gearheart 180/357 {strength:4 dome:18 poison:7} [Steam Jet 14], Repair Arm 50/56 b12 {mk2:1 overclocked:1 ice:6 poison:5} [Patch Up ]
+R10.11 nightfighter: play sfg_hush -> brawler sc=20.3
+R10.11 nightfighter: play suckerpunch -> e93 sc=12.0
+R10.11 nightfighter: play sfg_shakedown -> e93 sc=6.2
+R10.11 nightfighter: play sfg_grease -> e93 sc=17.6
+R10.11 stormweaver: play sw_crackleshot -> e93 sc=18.0
+R10.11 stormweaver: play sw_downdraft -> e93 sc=8.2
+R10.11 stormweaver: play sw_crackleshot -> e93 sc=10.7
+R10.11 stormweaver: play sparkarrow sc=1.9
+R10.11 stormweaver: play sparkarrow sc=1.9
+R10.11 stormweaver: play sparkarrow sc=2.9
+R10.11 stormweaver: play sw_sparkscreen -> ranger sc=1.0
+R10.11 stormweaver: play sparkarrow sc=2.9
+R10.12 -: STATE nightfighter 43/84 b6 inc20, stormweaver 51/62 b0 inc20 | Archimedes Gearheart 122/357 {strength:4 dome:18 poison:10} [Dome Pulse 11], Repair Arm 51/56 b12 {mk2:1 overclocked:1 ice:6 poison:4} [Patch Up ]
+R10.12 nightfighter: play sturdybody sc=19.4
+R10.12 nightfighter: play sfg_collection -> e97 sc=16.4
+R10.12 nightfighter: play brassknucks -> e97 sc=10.3
+R10.12 nightfighter: play slipaway -> ranger sc=8.4
+R10.12 stormweaver: play sw_galeshot -> e97 sc=22.5
+R10.12 stormweaver: play sw_supercharge sc=14.8
+R10.12 stormweaver: play ar_crouch -> ranger sc=12.7
+R10.12 stormweaver: play sw_gatheringclouds sc=3.8
+R10.12 stormweaver: play sw_gust sc=2.0
+R10.13 -: STATE nightfighter 41/84 b6 inc21, stormweaver 49/62 b0 inc21 | Archimedes Gearheart 119/357 b71 {strength:4 meltdown:5} [Spark Spray 11], Reactor Core 143/143 {coolant:0} [Reactor ]
+R10.13 nightfighter: play sturdybody sc=20.3
+R10.13 nightfighter: play sfg_hush -> ranger sc=14.3
+R10.13 nightfighter: play brassknucks -> e93 sc=9.5
+R10.13 nightfighter: play brassknucks -> e93 sc=9.5
+R10.13 stormweaver: play sw_galeforce sc=20.1
+R10.13 stormweaver: play ar_crouch -> ranger sc=9.9
+R10.13 stormweaver: play sw_downdraft -> e93 sc=9.7
+R10.13 stormweaver: play sparkarrow sc=4.4
+R10.13 stormweaver: play sw_galeshot -> e93 sc=4.3
+R10.13 stormweaver: play sw_gatheringclouds sc=4.8
+R10.14 -: STATE nightfighter 38/84 b6 inc41, stormweaver 49/62 b0 inc0 | Archimedes Gearheart 115/357 {strength:4 meltdown:4 poison:3} [Flail 25], Reactor Core 143/143 {coolant:0 windUp:1} [Reactor ]
+R10.14 nightfighter: play slipaway -> brawler sc=30.1
+R10.14 nightfighter: play suckerpunch -> e93 sc=18.3
+R10.14 nightfighter: play sfg_shakedown -> e93 sc=7.3
+R10.14 nightfighter: play sfg_grease -> e93 sc=60.9
+R10.14 stormweaver: play sw_crackleshot -> e93 sc=21.3
+R10.14 stormweaver: play sw_rainshield -> brawler sc=14.3
+R10.14 stormweaver: play sw_crackleshot -> e93 sc=11.7
+R10.14 stormweaver: play sw_supercharge sc=7.9
+R10.14 stormweaver: play sparkarrow sc=3.8
+R10.14 stormweaver: play sparkarrow sc=3.8
+R10.14 stormweaver: play sparkarrow sc=3.8
+R10.14 stormweaver: play sparkarrow sc=7.8
+R10.14 stormweaver: play sw_gust sc=2.0
+R10.14 stormweaver: play sw_sparkscreen -> brawler sc=15.7
+R10.14 stormweaver: play sparkarrow sc=3.8
+R10.15 -: STATE nightfighter 36/84 b6 inc21, stormweaver 49/62 b0 inc21 | Archimedes Gearheart 44/357 {strength:4 meltdown:3 poison:6} [Spark Spray 11], Reactor Core 143/143 {coolant:0} [Reactor ]
+R10.15 nightfighter: play sfg_hush -> brawler sc=24.1
+R10.15 nightfighter: play sfg_collection -> e93 sc=20.0
+R10.15 nightfighter: play suckerpunch -> e93 sc=20.8
+R10.15 nightfighter: play brassknucks -> e93 sc=5.9
+R10.15 stormweaver: play sw_crackleshot -> e93 sc=110.0
+R10.15 nightfighter: pick sfg_takeover
+R10.15 stormweaver: pick sw_sharedsky
+R11.1 -: STATE nightfighter 84/84 b0 inc30, stormweaver 62/62 b0 inc0 | Thornhide Bush 97/97 {overgrown:1} [Spiked Shell ], Venus Snapjaw 97/97 {} [Snap 26]
+R11.1 nightfighter: play sfg_collection -> e157 sc=14.0
+R11.1 nightfighter: play slipaway -> brawler sc=9.8
+R11.1 nightfighter: play brassknucks -> e157 sc=6.3
+R11.1 nightfighter: play loosentie sc=3.6
+R11.1 nightfighter: play brassknucks -> e157 sc=6.3
+R11.1 stormweaver: play sw_galeforce sc=32.9
+R11.1 stormweaver: play sw_sparkscreen -> brawler sc=12.1
+R11.1 stormweaver: play sw_supercharge sc=11.4
+R11.1 stormweaver: play ar_crouch -> brawler sc=8.9
+R11.1 stormweaver: play sparkarrow sc=6.7
+R11.1 stormweaver: play sparkarrow sc=5.6
+R11.1 stormweaver: play sparkarrow sc=5.6
+R11.2 -: STATE nightfighter 81/84 b0 inc65, stormweaver 60/62 b0 inc0 | Thornhide Bush 77/97 b31 {overgrown:1 poison:3} [Thorn Ram 23], Venus Snapjaw 42/97 {ice:3 poison:3} [Snap 26]
+R11.2 nightfighter: play sfg_takeover -> e157 sc=141.2
+R11.2 nightfighter: play sfg_grease -> e156 sc=27.3
+R11.2 nightfighter: play sfg_shakedown -> e156 sc=6.8
+R11.2 stormweaver: play sw_crackleshot -> e156 sc=9.1
+R11.2 stormweaver: play sw_cracklingaura sc=10.0
+R11.2 stormweaver: play sw_gust sc=9.4
+R11.2 stormweaver: play sw_sharedsky sc=3.8
+R11.2 stormweaver: play sw_gust sc=3.1
+R11.2 stormweaver: play sparkarrow sc=0.8
+R11.2 stormweaver: play sparkarrow sc=1.8
+R11.3 -: STATE nightfighter 56/84 b0 inc0, stormweaver 56/62 b0 inc0 | Thornhide Bush 70/97 {overgrown:1 poison:6} [Bramble Taunt ]
+R11.3 nightfighter: play suckerpunch -> e156 sc=8.5
+R11.3 nightfighter: play brassknucks -> e156 sc=5.3
+R11.3 nightfighter: play sparkarrow sc=2.4
+R11.3 nightfighter: play sfg_tip -> brawler sc=1.7
+R11.3 stormweaver: play sw_crackleshot -> e156 sc=21.1
+R11.3 stormweaver: play sw_galeforce sc=5.8
+R11.3 stormweaver: play sw_gatheringclouds sc=8.4
+R11.3 stormweaver: play sw_gust sc=2.0
+R11.3 stormweaver: play sw_supercharge sc=6.7
+R11.3 stormweaver: play sw_downdraft -> e156 sc=8.4
+R11.3 stormweaver: play sparkarrow sc=3.5
+R11.3 stormweaver: play sparkarrow sc=5.7
+R11.3 nightfighter: pick toohard
+R11.3 stormweaver: pick sw_stormcoat
+R13.3 stormweaver: upgrade sw_sharedsky

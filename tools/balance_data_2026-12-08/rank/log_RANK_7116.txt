@@ -1,0 +1,262 @@
+R1.1 -: STATE thief 60/60 b0 inc9, deadeye 62/62 b0 inc5 | Oakshield Sapling 52/52 {} [Heartwood ], Pinecone Sniper 30/30 {} [Needle Pierce 8]
+R1.1 thief: play th2_luckydodge -> assassin sc=5.9
+R1.1 thief: play evade -> assassin sc=5.6
+R1.1 thief: play duckroll -> ranger sc=4.4
+R1.1 thief: play tcheapshot -> e22 sc=3.2
+R1.1 thief: play pickpocket -> e22 sc=1.7
+R1.1 deadeye: play de_overwatch -> assassin sc=7.8
+R1.1 deadeye: play de_spotglass -> e22 sc=7.6
+R1.1 deadeye: play ar_loosearrow -> e22 sc=7.4
+R1.1 deadeye: play de_steadyshot -> e22 sc=2.5
+R1.1 deadeye: play de_lightfeet -> assassin sc=1.2
+R1.2 -: STATE thief 60/60 b0 inc0, deadeye 62/62 b0 inc10 | Oakshield Sapling 35/52 b6 {mark:5 bulwark:25} [Bark Wall ], Pinecone Sniper 21/30 {} [Pinecone Shot 9]
+R1.2 thief: play precision -> e21 sc=11.4
+R1.2 thief: play stab -> e21 sc=40.6
+R1.2 thief: play cointoss sc=2.4
+R1.2 thief: play th2_knucklebones -> e22 sc=2.0
+R1.2 deadeye: play de_tagshot -> e22 sc=12.0
+R1.2 deadeye: play ar_loosearrow -> e22 sc=4.5
+R1.2 deadeye: play de_steadyshot -> e22 sc=3.7
+R1.3 -: STATE thief 60/60 b0 inc8, deadeye 62/62 b0 inc0 | Oakshield Sapling 22/52 b12 {mark:15} [Branch Bash 7]
+R1.3 thief: play precision -> e22 sc=9.8
+R1.3 thief: play stab -> e22 sc=9.8
+R1.3 thief: play duckroll -> assassin sc=4.6
+R1.3 thief: play tcheapshot -> e22 sc=3.2
+R1.3 thief: play evade -> assassin sc=2.3
+R1.3 deadeye: play ar_loosearrow -> e22 sc=268.0
+R1.3 thief: pick th2_snakeeyes
+R1.3 deadeye: pick de_lightfeet
+R2.3 -: event arena n1 buttons 3 phase event
+R2.1 -: STATE thief 60/60 b0 inc5, deadeye 62/62 b0 inc18 | Thorn Stalker 50/50 {} [Backstab 13], Moss Mender 30/30 {} [Spore Splash 4]
+R2.1 thief: play stab -> e28 sc=9.0
+R2.1 thief: play evade -> ranger sc=5.5
+R2.1 thief: play th2_luckydodge -> ranger sc=4.5
+R2.1 thief: play cointoss sc=2.4
+R2.1 thief: play th2_knucklebones -> e28 sc=3.2
+R2.1 deadeye: play de_lightfeet -> assassin sc=7.5
+R2.1 deadeye: play de_steadyshot -> e28 sc=5.6
+R2.1 deadeye: play ar_crouch -> ranger sc=5.3
+R2.1 deadeye: play de_finishing -> e28 sc=3.2
+R2.2 -: STATE thief 60/60 b0 inc1, deadeye 62/62 b0 inc1 | Thorn Stalker 19/50 {} [Fade into Leaves ], Moss Mender 30/30 {} [Moss Poultice ]
+R2.2 thief: play precision -> e27 sc=10.9
+R2.2 thief: play th2_snakeeyes -> e28 sc=8.5
+R2.2 thief: play tcheapshot -> e28 sc=3.2
+R2.2 thief: play pickpocket -> e28 sc=1.7
+R2.2 deadeye: play de_tagshot -> e28 sc=17.9
+R2.2 deadeye: play de_spotglass -> e27 sc=7.5
+R2.2 deadeye: play ar_loosearrow -> e27 sc=7.4
+R2.2 deadeye: play ar_loosearrow -> e27 sc=5.5
+R2.2 deadeye: play de_lightfeet -> ranger sc=4.3
+R2.2 deadeye: play de_overwatch -> assassin sc=2.0
+R2.3 -: STATE thief 59/60 b0 inc3, deadeye 61/62 b0 inc5 | Moss Mender 30/30 {mark:5} [Spore Splash 4]
+R2.3 thief: play stab -> e27 sc=10.0
+R2.3 thief: play evade -> ranger sc=4.4
+R2.3 thief: play th2_knucklebones -> e27 sc=4.2
+R2.3 thief: play cointoss sc=2.4
+R2.3 thief: play th2_luckydodge -> assassin sc=3.4
+R2.3 deadeye: play de_overwatch -> ranger sc=10.0
+R2.3 deadeye: play ar_loosearrow -> e27 sc=7.4
+R2.3 deadeye: play de_steadyshot -> e27 sc=267.8
+R2.3 thief: pick th2_allin
+R2.3 deadeye: pick de_huntvolley
+R3.1 -: STATE thief 59/60 b0 inc0, deadeye 61/62 b0 inc0 | Hexroot 35/35 {} [Root Hex ], Bloodbloom Queen 180/180 {} [Bloodroot ]
+R3.1 thief: play th2_knucklebones -> e34 sc=9.0
+R3.1 thief: play cointoss sc=2.4
+R3.1 thief: play precision -> e33 sc=11.7
+R3.1 deadeye: play de_tagshot -> e34 sc=12.8
+R3.1 deadeye: play ar_loosearrow -> e34 sc=6.5
+R3.1 deadeye: play de_lightfeet -> assassin sc=1.2
+R3.1 deadeye: play de_finishing -> e34 sc=4.2
+R3.2 -: STATE thief 59/60 b0 inc0, deadeye 61/62 b0 inc30 | Hexroot 10/35 {mark:10} [Sap Drain 7], Bloodbloom Queen 166/180 b13 {} [Blood Harvest 23]
+R3.2 thief: play stab -> e34 sc=34.8
+R3.2 thief: play th2_luckydodge -> ranger sc=10.6
+R3.2 thief: play th2_snakeeyes -> e33 sc=9.8
+R3.2 thief: play pickpocket -> e33 sc=2.7
+R3.2 deadeye: play de_huntvolley sc=8.9
+R3.2 deadeye: play de_spotglass -> e33 sc=9.5
+R3.2 deadeye: play de_overwatch -> ranger sc=9.5
+R3.2 deadeye: play ar_crouch -> ranger sc=7.3
+R3.2 deadeye: play ar_loosearrow -> e33 sc=5.2
+R3.2 deadeye: play de_steadyshot -> e33 sc=1.5
+R3.3 -: STATE thief 59/60 b0 inc0, deadeye 50/62 b0 inc0 | Bloodbloom Queen 143/180 {mark:10} [Royal Seedling ]
+R3.3 thief: play precision -> e33 sc=14.4
+R3.3 thief: play th2_knucklebones -> e33 sc=5.4
+R3.3 thief: play tcheapshot -> e33 sc=4.2
+R3.3 thief: play cointoss sc=2.4
+R3.3 deadeye: play de_spotglass -> e33 sc=7.6
+R3.3 deadeye: play ar_loosearrow -> e33 sc=8.4
+R3.3 deadeye: play de_finishing -> e33 sc=5.2
+R3.3 deadeye: play de_steadyshot -> e33 sc=3.5
+R3.3 deadeye: play de_overwatch -> assassin sc=2.0
+R3.3 deadeye: play de_lightfeet -> assassin sc=1.2
+R3.4 -: STATE thief 59/60 b0 inc12, deadeye 50/62 b0 inc12 | Bloodbloom Queen 89/180 b13 {mark:15} [Pollen Burst 11], Sprout 18/18 {c3summon:1} [Nibble 5]
+R3.4 thief: play th2_snakeeyes -> e35 sc=16.7
+R3.4 thief: play stab -> e35 sc=30.3
+R3.4 thief: play duckroll -> assassin sc=6.1
+R3.4 thief: play evade -> assassin sc=4.4
+R3.4 deadeye: play de_tagshot -> e33 sc=10.0
+R3.4 deadeye: play de_lightfeet -> ranger sc=10.5
+R3.4 deadeye: play ar_loosearrow -> e33 sc=6.1
+R3.4 deadeye: play ar_crouch -> ranger sc=2.5
+R3.5 -: STATE thief 59/60 b0 inc1, deadeye 50/62 b0 inc1 | Bloodbloom Queen 88/180 {mark:12} [Bloodroot ]
+R3.5 thief: play th2_snakeeyes -> e33 sc=23.9
+R3.5 thief: play stab -> e33 sc=11.0
+R3.5 thief: play pickpocket -> e33 sc=2.7
+R3.5 thief: play th2_luckydodge -> ranger sc=0.6
+R3.5 deadeye: play ar_loosearrow -> e33 sc=7.0
+R3.5 deadeye: play de_steadyshot -> e33 sc=4.7
+R3.5 deadeye: play de_lightfeet -> assassin sc=2.4
+R3.6 -: STATE thief 58/60 b0 inc25, deadeye 49/62 b0 inc0 | Bloodbloom Queen 41/180 b13 {mark:12} [Blood Harvest 23]
+R3.6 thief: play precision -> e33 sc=11.5
+R3.6 thief: play duckroll -> assassin sc=7.7
+R3.6 thief: play cointoss sc=2.4
+R3.6 thief: play th2_knucklebones -> e33 sc=5.7
+R3.6 deadeye: play de_tagshot -> e33 sc=12.3
+R3.6 deadeye: play de_overwatch -> assassin sc=11.9
+R3.6 deadeye: play ar_loosearrow -> e33 sc=7.0
+R3.6 deadeye: play de_lightfeet -> assassin sc=6.3
+R3.6 deadeye: play de_spotglass -> e33 sc=4.8
+R3.6 deadeye: play de_finishing -> e33 sc=290.4
+R3.6 thief: pick smokebomb
+R3.6 deadeye: pick de_piercinground
+R4.6 -: event spring n1 buttons 5 phase event
+R4.6 -: event spring n2 buttons 4 phase event
+R5.1 -: STATE thief 60/60 b0 inc5, deadeye 62/62 b0 inc9 | Thornhide Bush 81/81 {} [Bramble Taunt ], Hexroot 48/48 {} [Hex Splash 8]
+R5.1 thief: play smokebomb sc=20.9
+R5.1 thief: play stab -> e41 sc=10.6
+R5.1 thief: play th2_luckydodge -> ranger sc=5.8
+R5.1 thief: play cointoss sc=2.4
+R5.1 deadeye: play de_tagshot -> e41 sc=12.8
+R5.1 deadeye: play de_spotglass -> e40 sc=9.5
+R5.1 deadeye: play ar_loosearrow -> e41 sc=8.4
+R5.1 deadeye: play ar_crouch -> assassin sc=4.3
+R5.1 deadeye: play de_steadyshot -> e41 sc=5.4
+R5.1 deadeye: play de_finishing -> e41 sc=20.5
+R5.2 -: STATE thief 60/60 b0 inc17, deadeye 62/62 b0 inc0 | Thornhide Bush 81/81 b9 {mark:5 etaunt:1} [Thorn Ram 15]
+R5.2 thief: play evade -> assassin sc=10.2
+R5.2 thief: play tcheapshot -> e40 sc=3.5
+R5.2 thief: play th2_knucklebones -> e40 sc=4.9
+R5.2 thief: play pickpocket -> e40 sc=1.2
+R5.2 deadeye: play de_lightfeet -> assassin sc=11.8
+R5.2 deadeye: play de_overwatch -> assassin sc=11.4
+R5.2 deadeye: play de_lightfeet -> assassin sc=9.4
+R5.2 deadeye: play de_piercinground -> e40 sc=7.5
+R5.3 -: STATE thief 59/60 b0 inc0, deadeye 60/62 b0 inc0 | Thornhide Bush 45/81 {ice:2} [Spiked Shell ]
+R5.3 thief: play th2_snakeeyes -> e40 sc=17.3
+R5.3 thief: play precision -> e40 sc=11.9
+R5.3 thief: play stab -> e40 sc=6.5
+R5.3 thief: play tcheapshot -> e40 sc=267.3
+R5.3 thief: pick dirtytrick
+R5.3 deadeye: pick de_readfield
+R6.3 thief: upgrade th2_allin
+R6.3 deadeye: upgrade de_huntvolley
+R7.3 -: event anomaly n1 buttons 1 phase event
+R7.3 -: event anomaly n2 buttons 56 phase event
+R7.3 -: event anomaly n3 buttons 56 phase event
+R7.3 -: event anomaly n4 buttons 55 phase event
+R7.3 -: event anomaly n5 buttons 55 phase event
+R7.3 -: event anomaly n6 buttons 54 phase event
+R7.3 -: event anomaly n7 buttons 54 phase event
+R7.3 -: event anomaly n8 buttons 53 phase event
+R7.3 -: event anomaly n9 buttons 54 phase event
+R7.3 -: event anomaly n10 buttons 54 phase event
+R7.3 -: event anomaly n11 buttons 54 phase event
+R7.3 -: event anomaly n12 buttons 54 phase event
+R7.3 -: event anomaly n13 buttons 53 phase event
+R7.3 -: event anomaly n14 buttons 53 phase event
+R7.3 -: event anomaly n15 buttons 53 phase event
+R7.3 -: event anomaly n16 buttons 53 phase event
+R7.3 -: event anomaly n17 buttons 53 phase event
+R7.3 -: event anomaly n18 buttons 39 phase event
+R7.3 -: event anomaly n19 buttons 39 phase event
+R7.3 -: event anomaly n20 buttons 25 phase event
+R7.3 -: event anomaly n21 buttons 25 phase event
+R7.3 -: event anomaly n22 buttons 25 phase event
+R7.3 -: event anomaly n23 buttons 24 phase event
+R7.3 -: event anomaly n24 buttons 24 phase event
+R7.3 -: event anomaly n25 buttons 24 phase event
+R7.3 -: event anomaly n26 buttons 23 phase event
+R7.3 -: event anomaly n27 buttons 22 phase event
+R7.3 -: event anomaly n28 buttons 22 phase event
+R7.3 -: event anomaly n29 buttons 21 phase event
+R7.3 -: event anomaly n30 buttons 20 phase event
+R7.3 -: event anomaly n31 buttons 19 phase event
+R7.3 -: event anomaly n32 buttons 19 phase event
+R7.3 -: event anomaly n33 buttons 18 phase event
+R7.3 -: event anomaly n34 buttons 18 phase event
+R7.3 -: event anomaly n35 buttons 18 phase event
+R7.3 -: event anomaly n36 buttons 18 phase event
+R7.3 -: event anomaly n37 buttons 18 phase event
+R7.3 -: event anomaly n38 buttons 17 phase event
+R7.3 -: event anomaly n39 buttons 16 phase event
+R7.3 -: event anomaly n40 buttons 16 phase event
+R8.1 -: STATE thief 53/60 b0 inc10, deadeye 60/62 b0 inc31 | Briarblade 129/129 {} [Thorn Lunge 21], Thornblade 129/129 {} [Whirling Thorns 10]
+R8.1 thief: play c3_snarepurse -> e46 sc=26.4
+R8.1 thief: play c3_houseoftraps sc=14.6
+R8.1 thief: play tcheapshot -> e46 sc=3.2
+R8.1 deadeye: play de_huntvolley sc=36.6
+R8.1 deadeye: play de_overwatch -> ranger sc=16.8
+R8.1 deadeye: play de_lightfeet -> ranger sc=14.0
+R8.1 deadeye: play de_tagshot -> e46 sc=11.5
+R8.2 -: STATE thief 45/60 b0 inc27, deadeye 44/62 b0 inc23 | Briarblade 79/129 {poison:3 mark:15 vulnerable:1} [Cross Cut 27], Thornblade 86/129 {poison:3 mark:5 vulnerable:1} [Backstab 23]
+R8.2 thief: play dirtytrick -> e46 sc=33.4
+R8.2 thief: play stab -> e46 sc=16.5
+R8.2 thief: play evade -> ranger sc=15.9
+R8.2 thief: play duckroll -> assassin sc=7.4
+R8.2 thief: play th2_knucklebones -> e46 sc=5.2
+R8.2 deadeye: play de_finishing -> e46 sc=10.1
+R8.2 deadeye: play ar_crouch -> ranger sc=11.8
+R8.2 deadeye: play ar_loosearrow -> e46 sc=9.2
+R8.2 deadeye: play ar_crouch -> assassin sc=9.9
+R8.2 deadeye: play de_steadyshot -> e46 sc=7.4
+R8.3 -: STATE thief 38/60 b0 inc14, deadeye 35/62 b0 inc0 | Briarblade 11/129 {poison:2 mark:15} [Vine Parry ], Thornblade 83/129 {poison:2 mark:5} [Venom Thorn 14]
+R8.3 thief: play smokebomb sc=38.6
+R8.3 thief: play dirtytrick -> e47 sc=4.6
+R8.3 thief: play vanish sc=2.6
+R8.3 deadeye: play de_doublenock -> e46 sc=11.7
+R8.3 deadeye: play ar_loosearrow -> e47 sc=5.5
+R8.3 deadeye: play ar_twinarrows -> e47 sc=4.3
+R8.3 deadeye: play de_readfield sc=4.1
+R8.4 -: STATE thief 38/60 b0 inc7, deadeye 35/62 b0 inc31 | Briarblade 2/129 b21 {poison:1 mark:23 strength:1} [Thorn Lunge 21], Thornblade 69/129 {poison:1 mark:5 weak:1} [Whirling Thorns 10]
+R8.4 thief: play c3_snarepurse -> e46 sc=50.7
+R8.4 thief: play evade -> ranger sc=26.4
+R8.4 thief: play stab -> e47 sc=11.5
+R8.4 deadeye: play de_piercinground -> e46 sc=43.7
+R8.4 deadeye: play de_tagshot -> e47 sc=13.3
+R8.4 deadeye: play de_overwatch -> assassin sc=11.4
+R8.4 deadeye: play de_finishing -> e47 sc=7.2
+R8.4 deadeye: play de_steadyshot -> e47 sc=3.5
+R8.5 -: STATE thief 29/60 b0 inc0, deadeye 34/62 b0 inc28 | Thornblade 14/129 {mark:7 strength:2} [Backstab 23]
+R8.5 thief: play duckroll -> ranger sc=24.6
+R8.5 thief: play stab -> e47 sc=12.0
+R8.5 thief: play th2_sharedfortune sc=3.4
+R8.5 thief: play vanish sc=2.6
+R8.5 deadeye: play de_doublenock -> e47 sc=353.0
+R8.5 thief: pick dirtymoney
+R8.5 deadeye: pick de_lockon
+R9.5 -: event altar n1 buttons 6 phase event
+R9.5 -: event altar n2 buttons 4 phase event
+R10.1 -: STATE thief 29/60 b0 inc17, deadeye 34/62 b0 inc24 | Oakshield Sapling 84/84 {} [Provoke ], Briar Brute 94/94 {} [Cleave 17], Morrgan the Shapeshifter 338/338 {} [Flanking Pounce 8]
+R10.1 thief: play dirtymoney -> e53 sc=9.5
+R10.1 thief: play th2_sharedfortune sc=4.1
+R10.1 thief: play th2_knucklebones -> e53 sc=2.2
+R10.1 deadeye: play de_lightfeet -> ranger sc=27.5
+R10.1 deadeye: play de_piercinground -> e53 sc=16.0
+R10.1 deadeye: play de_tagshot -> e53 sc=9.6
+R10.1 deadeye: play ar_loosearrow -> e53 sc=3.3
+R10.2 -: STATE thief 12/60 b0 inc17, deadeye 22/62 b0 inc24 | Oakshield Sapling 41/84 b8 {ice:2 mark:10 etaunt:1} [Bark Wall ], Briar Brute 94/94 {} [Cleave 17], Morrgan the Shapeshifter 338/338 {} [Flanking Pounce 8]
+R10.2 thief: play smokebomb sc=157.3
+R10.2 thief: play duckroll -> ranger sc=19.5
+R10.2 thief: play dirtytrick -> e54 sc=2.6
+R10.2 deadeye: play de_huntvolley sc=48.5
+R10.3 -: STATE thief 12/60 b0 inc23, deadeye 12/62 b0 inc30 | Oakshield Sapling 31/84 b13 {ice:2 mark:15 poison:3} [Branch Bash 12], Briar Brute 78/94 {weak:1 poison:3 mark:5} [Cleave 17], Morrgan (Hawk) 322/338 {poison:3 mark:5 shifting:1 strength:3} [Diving Talons 12]
+R10.3 thief: play c3_snarepurse -> e52 sc=31.8
+R10.3 thief: play evade -> ranger sc=26.1
+R10.3 thief: play duckroll -> ranger sc=28.0
+R10.3 thief: play dirtytrick -> e53 sc=16.0
+R10.3 thief: play th2_knucklebones -> e52 sc=2.4
+R10.3 deadeye: play ar_crouch -> ranger sc=28.0
+R10.3 deadeye: play ar_crouch -> assassin sc=19.7
+R10.3 deadeye: play de_doublenock -> e52 sc=13.1
+R10.4 -: STATE thief DEAD, deadeye 11/62 b0 inc52 | Oakshield Sapling 28/84 {ice:2 mark:15 poison:2} [Bark Wall ], Briar Brute 75/94 {poison:2 mark:5} [Frenzy 8], Morrgan (Hawk) 301/338 {poison:2 mark:13 strength:3} [Diving Talons 12]
+R10.4 deadeye: play de_overwatch -> ranger sc=6.6

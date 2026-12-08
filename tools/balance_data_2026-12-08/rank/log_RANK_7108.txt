@@ -1,0 +1,320 @@
+R1.1 -: STATE gladiator 70/70 b0 inc0, dreamweaver 66/66 b0 inc6 | Dune Burrower 42/42 {} [Burrow ], Oasis Bloom 25/25 {} [Thorn 5]
+R1.1 gladiator: play gcounterattack -> e22 sc=9.0
+R1.1 gladiator: play gcounterattack -> e22 sc=6.6
+R1.1 gladiator: play gquickjab -> e22 sc=4.3
+R1.1 dreamweaver: play pillowfort -> eldritch sc=8.9
+R1.1 dreamweaver: play dreamseed sc=4.2
+R1.1 dreamweaver: play whispers -> e22 sc=4.5
+R1.2 -: STATE gladiator 70/70 b0 inc2, dreamweaver 66/66 b0 inc16 | Dune Burrower 18/42 b7 {dream:3 intangible:1} [Ambush 11], Oasis Bloom 22/25 {dream:5} [Pollen Splash 4]
+R1.2 gladiator: play gshieldbash -> e22 sc=11.4
+R1.2 gladiator: play gcounterattack -> e21 sc=10.5
+R1.2 gladiator: play gcrowdfav sc=6.4
+R1.2 gladiator: play gdefstance sc=5.0
+R1.2 dreamweaver: play realitybleeds -> e21 sc=24.4
+R1.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.6
+R1.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.3
+R1.3 -: STATE gladiator 70/70 b0 inc0, dreamweaver 65/66 b0 inc6 | Dune Burrower 18/42 {dream:4} [Sand Fangs 4]
+R1.3 gladiator: play gshieldbash -> e22 sc=272.9
+R1.3 gladiator: pick gduelist
+R1.3 dreamweaver: pick lullaby
+R2.3 gladiator: upgrade gduelist
+R2.3 dreamweaver: upgrade realitybleeds
+R3.3 -: event arena n1 buttons 3 phase event
+R3.1 -: STATE gladiator 70/70 b0 inc11, dreamweaver 65/66 b0 inc0 | Saguaro Brute 55/55 {} [Scimitar Cleave 11], Colossal Sandworm 187/187 {} [Burrow ]
+R3.1 gladiator: play gshieldup sc=11.6
+R3.1 gladiator: play gshieldbash -> e29 sc=8.0
+R3.1 gladiator: play gcounterattack -> e29 sc=14.6
+R3.1 dreamweaver: play realitybleeds -> e29 sc=9.1
+R3.2 -: STATE gladiator 70/70 b0 inc11, dreamweaver 65/66 b0 inc22 | Saguaro Brute 55/55 {} [Scimitar Cleave 11], Colossal Sandworm 147/187 b16 {intangible:1} [Emerge & Devour 22]
+R3.2 gladiator: play gdefstance sc=15.0
+R3.2 gladiator: play gduelist sc=3.8
+R3.2 gladiator: play gquickjab -> e30 sc=6.6
+R3.2 gladiator: play gcrowdfav sc=7.6
+R3.2 gladiator: play gshieldup sc=3.0
+R3.2 dreamweaver: play pillowfort -> eldritch sc=11.6
+R3.2 dreamweaver: play whispers -> e30 sc=7.8
+R3.2 dreamweaver: play dreamseed sc=22.9
+R3.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.8
+R3.2 dreamweaver: play dw2_afterimage -> e30 sc=1.5
+R3.3 -: STATE gladiator 70/70 b0 inc15, dreamweaver 57/66 b0 inc9 | Saguaro Brute 30/55 {dream:6} [Flurry 5], Colossal Sandworm 155/187 {dream:5} [Sand Quake 12]
+R3.3 gladiator: play gdefstance sc=15.6
+R3.3 gladiator: play gcounterattack -> e30 sc=30.1
+R3.3 gladiator: play gcounterattack -> e29 sc=17.3
+R3.3 gladiator: play gcrowdfav sc=6.4
+R3.3 dreamweaver: play realitybleeds -> e29 sc=12.3
+R3.3 dreamweaver: play abyssalward -> eldritch sc=7.6
+R3.3 dreamweaver: play dw2_afterimage -> e29 sc=4.7
+R3.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=2.5
+R3.3 dreamweaver: play lullaby sc=1.5
+R3.3 dreamweaver: play whispers -> e29 sc=18.0
+R3.4 -: STATE gladiator 67/70 b0 inc0, dreamweaver 57/66 b0 inc0 | Colossal Sandworm 91/187 {} [Burrow ]
+R3.4 gladiator: play gcounterattack -> e29 sc=5.5
+R3.4 gladiator: play gshieldbash -> e29 sc=5.5
+R3.4 gladiator: play gduelist sc=2.6
+R3.4 dreamweaver: play eldritchbite -> e29 sc=4.0
+R3.5 -: STATE gladiator 67/70 b0 inc0, dreamweaver 57/66 b0 inc24 | Colossal Sandworm 81/187 b16 {intangible:1} [Emerge & Devour 22]
+R3.5 gladiator: play gcrowdfav sc=8.1
+R3.5 gladiator: play gdefstance sc=2.7
+R3.5 dreamweaver: play abyssalward -> eldritch sc=10.1
+R3.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.5
+R3.5 dreamweaver: play lullaby sc=3.2
+R3.5 dreamweaver: play pillowfort -> eldritch sc=9.1
+R3.5 dreamweaver: play dreamseed sc=15.2
+R3.6 -: STATE gladiator 67/70 b0 inc10, dreamweaver 55/66 b0 inc10 | Colossal Sandworm 83/187 {dream:4} [Sand Quake 12]
+R3.6 gladiator: play gshieldup sc=12.3
+R3.6 gladiator: play gduelist sc=4.3
+R3.6 gladiator: play gcounterattack -> e29 sc=5.7
+R3.6 gladiator: play gcounterattack -> e29 sc=21.8
+R3.6 gladiator: play gcounterattack -> e29 sc=17.2
+R3.6 gladiator: play gshieldup sc=2.0
+R3.6 dreamweaver: play realitybleeds -> e29 sc=146.4
+R3.6 gladiator: pick c3_sponsor
+R3.6 dreamweaver: pick c3_dreamcatcher
+R4.1 -: STATE gladiator 67/70 b0 inc51, dreamweaver 55/66 b0 inc27 | Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17], Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17], Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17]
+R4.1 gladiator: play gquickjab -> e41 sc=263.5
+R4.1 gladiator: play gcounterattack -> e42 sc=247.0
+R4.1 gladiator: play gdefstance sc=14.7
+R4.1 gladiator: play gshieldup sc=8.3
+R4.1 gladiator: play gduelist sc=2.6
+R4.1 dreamweaver: play c3_dreamcatcher sc=22.4
+R4.1 dreamweaver: play eldritchbite -> e40 sc=1.6
+R4.2 -: STATE gladiator 67/70 b0 inc0, dreamweaver 55/66 b0 inc93 | Mirage Djinn 151/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 151/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 151/161 b10 {intangible:1} [Mirage Strike 31]
+R4.2 gladiator: play gshieldbash -> e43 sc=217.0
+R4.2 gladiator: play gcounterattack -> e44 sc=321.9
+R4.2 gladiator: play gcrowdfav sc=6.4
+R4.2 dreamweaver: play pillowfort -> eldritch sc=12.6
+R4.2 dreamweaver: play realitybleeds -> e40 sc=8.4
+R4.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.5
+R4.3 -: STATE gladiator 67/70 b0 inc20, dreamweaver 36/66 b0 inc20 | Mirage Djinn 151/161 {dream:1} [Sand Blast 10]
+R4.3 gladiator: play c3_sponsor sc=27.4
+R4.3 gladiator: play gcounterattack -> e40 sc=22.8
+R4.3 gladiator: play gshieldbash -> e40 sc=8.7
+R4.3 gladiator: play gshieldup sc=3.0
+R4.3 dreamweaver: play pillowfort -> eldritch sc=42.7
+R4.3 dreamweaver: play abyssalward -> eldritch sc=9.3
+R4.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.4
+R4.3 dreamweaver: play lullaby sc=1.5
+R4.4 -: STATE gladiator 67/70 b0 inc7, dreamweaver 36/66 b0 inc13 | Mirage Djinn 106/161 {dream:5 ice:4} [Sandstorm Curse 17]
+R4.4 gladiator: play gdefstance sc=12.0
+R4.4 gladiator: play gcrowdfav sc=7.6
+R4.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=8.9
+R4.4 dreamweaver: play eldritchbite -> e40 sc=4.7
+R4.4 dreamweaver: play whispers -> e40 sc=4.3
+R4.4 dreamweaver: play dreamseed sc=13.9
+R4.5 -: STATE gladiator 70/70 b0 inc0, dreamweaver 30/66 b0 inc102 | Mirage Djinn 59/161 b10 {ice:4 intangible:1} [Mirage Strike 31], Mirage Djinn 59/161 b10 {ice:4 intangible:1} [Mirage Strike 31], Mirage Djinn 59/161 b10 {ice:4 intangible:1} [Mirage Strike 31]
+R4.5 gladiator: play gquickjab -> e46 sc=102.1
+R4.5 gladiator: play gcounterattack -> e47 sc=144.0
+R4.5 gladiator: play gcrowdfav sc=8.1
+R4.5 gladiator: play gduelist sc=4.3
+R4.5 gladiator: play gshieldbash -> e40 sc=1.1
+R4.5 dreamweaver: play pillowfort -> eldritch sc=21.8
+R4.5 dreamweaver: play abyssalward -> eldritch sc=27.5
+R4.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=16.1
+R4.5 dreamweaver: play realitybleeds -> e40 sc=9.6
+R4.6 -: STATE gladiator 70/70 b0 inc22, dreamweaver 10/66 b0 inc22 | Mirage Djinn 51/161 {ice:4 dream:2} [Sand Blast 10]
+R4.6 gladiator: play c3_sponsor sc=25.9
+R4.6 gladiator: play gcounterattack -> e40 sc=29.9
+R4.6 gladiator: play gdefstance sc=12.5
+R4.6 dreamweaver: play eldritchbite -> e40 sc=37.9
+R4.6 dreamweaver: play lullaby sc=28.9
+R4.6 dreamweaver: play dw2_hazyshelter -> eldritch sc=9.0
+R4.6 dreamweaver: play dw2_hazyshelter -> eldritch sc=10.4
+R4.7 -: STATE gladiator 70/70 b0 inc14, dreamweaver DEAD | Mirage Djinn 22/161 {ice:8 dream:4} [Sandstorm Curse 17]
+R4.7 gladiator: play gcounterattack -> e40 sc=11.5
+R4.7 gladiator: play gcounterattack -> e40 sc=143.3
+R4.7 gladiator: pick gsandstorm
+R4.7 dreamweaver: skip reward 
+R5.7 -: event quicksand n1 buttons 5 phase event
+R6.1 -: STATE gladiator 70/70 b0 inc21, dreamweaver 17/66 b0 inc0 | Sun Cactus Mage 44/44 {} [Sun Bolt 18], Brood Worm 50/50 {} [Spawn Scarabs ]
+R6.1 gladiator: play gdefstance sc=16.0
+R6.1 gladiator: play gsandstorm sc=10.4
+R6.1 gladiator: play gcounterattack -> e51 sc=5.3
+R6.1 gladiator: play gquickjab -> e52 sc=3.8
+R6.1 dreamweaver: play whispers -> e52 sc=8.7
+R6.1 dreamweaver: play pillowfort -> knight sc=4.4
+R6.1 dreamweaver: play dw2_afterimage -> e52 sc=9.6
+R6.2 -: STATE gladiator 70/70 b0 inc31, dreamweaver 17/66 b0 inc6 | Scarab 28/28 {c3summon:1} [Frenzied Bite 3], Sun Cactus Mage 29/44 {dream:4} [Solar Flare 7], Brood Worm 26/50 {dream:3} [Bite 14]
+R6.2 gladiator: play c3_sponsor sc=33.3
+R6.2 gladiator: play gshieldbash -> e51 sc=106.0
+R6.2 gladiator: play gcounterattack -> e52 sc=17.2
+R6.2 gladiator: play gduelist sc=2.6
+R6.2 dreamweaver: play realitybleeds -> e52 sc=299.3
+R6.2 gladiator: pick gveteran
+R6.2 dreamweaver: pick pillowfort
+R8.2 gladiator: upgrade c3_sponsor
+R9.1 -: STATE gladiator 70/70 b0 inc10, dreamweaver 37/66 b0 inc10 | Cactus Warlord 269/269 {} [Whirling Scimitars 9]
+R9.1 gladiator: play gdefstance sc=14.4
+R9.1 gladiator: play gcrowdfav sc=7.6
+R9.1 gladiator: play gduelist sc=2.6
+R9.1 dreamweaver: play pillowfort -> eldritch sc=11.6
+R9.1 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.4
+R9.2 -: STATE gladiator 70/70 b0 inc21, dreamweaver 37/66 b0 inc11 | Cactus Warlord 269/269 {dream:1} [Spine Lance 21]
+R9.2 gladiator: play gsandstorm sc=14.7
+R9.2 gladiator: play gshieldup sc=12.1
+R9.2 gladiator: play gcounterattack -> e68 sc=5.6
+R9.2 gladiator: play gshieldup sc=4.9
+R9.2 dreamweaver: play c3_dreamcatcher sc=31.9
+R9.2 dreamweaver: play realitybleeds -> e68 sc=9.3
+R9.2 dreamweaver: play lullaby sc=1.4
+R9.2 dreamweaver: play dreamseed sc=15.0
+R9.3 -: STATE gladiator 70/70 b0 inc18, dreamweaver 37/66 b0 inc0 | Cactus Warlord 259/269 {dream:5} [Desert Fury 13]
+R9.3 gladiator: play gshieldup sc=13.0
+R9.3 gladiator: play gcounterattack -> e68 sc=15.5
+R9.3 gladiator: play gveteran sc=4.9
+R9.3 gladiator: play gcounterattack -> e68 sc=3.8
+R9.3 gladiator: play gshieldbash -> e68 sc=1.5
+R9.3 dreamweaver: play pillowfort -> knight sc=9.4
+R9.3 dreamweaver: play abyssalward -> knight sc=6.8
+R9.3 dreamweaver: play lullaby sc=1.5
+R9.3 dreamweaver: play dreamseed sc=34.0
+R9.4 -: STATE gladiator 56/70 b0 inc12, dreamweaver 46/66 b0 inc12 | Cactus Warlord 176/269 {} [Whirling Scimitars 9]
+R9.4 gladiator: play gshieldup sc=13.6
+R9.4 gladiator: play gcrowdfav sc=7.6
+R9.4 dreamweaver: play pillowfort -> eldritch sc=10.2
+R9.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.7
+R9.4 dreamweaver: play dw2_hazyshelter -> knight sc=3.5
+R9.5 -: STATE gladiator 56/70 b0 inc23, dreamweaver 46/66 b0 inc12 | Cactus Warlord 176/269 {dream:1} [Spine Lance 21]
+R9.5 gladiator: play gdefstance sc=19.5
+R9.5 gladiator: play gsandstorm sc=15.7
+R9.5 gladiator: play gshieldup sc=6.2
+R9.5 gladiator: play gcounterattack -> e68 sc=3.3
+R9.5 dreamweaver: play whispers -> e68 sc=24.9
+R9.5 dreamweaver: play abyssalward -> eldritch sc=9.4
+R9.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.5
+R9.6 -: STATE gladiator 56/70 b0 inc20, dreamweaver 43/66 b0 inc0 | Cactus Warlord 139/269 {dream:4} [Desert Fury 13]
+R9.6 gladiator: play gcounterattack -> e68 sc=10.0
+R9.6 gladiator: play gcrowdfav sc=8.1
+R9.6 dreamweaver: play realitybleeds -> e68 sc=14.7
+R9.6 dreamweaver: play pillowfort -> knight sc=12.1
+R9.6 dreamweaver: play dw2_hazyshelter -> knight sc=6.8
+R9.6 dreamweaver: play lullaby sc=1.5
+R9.6 dreamweaver: play dreamseed sc=45.4
+R9.7 -: STATE gladiator 44/70 b0 inc16, dreamweaver 50/66 b0 inc16 | Cactus Warlord 52/269 {} [Whirling Scimitars 9]
+R9.7 gladiator: play gdefstance sc=21.1
+R9.7 gladiator: play gsandstorm sc=11.4
+R9.7 gladiator: play gcounterattack -> e68 sc=17.4
+R9.7 gladiator: play gshieldup sc=0.6
+R9.7 dreamweaver: play pillowfort -> eldritch sc=10.7
+R9.7 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.8
+R9.7 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.6
+R9.7 dreamweaver: play lullaby sc=1.4
+R9.7 dreamweaver: play dreamseed sc=13.0
+R9.8 -: STATE gladiator 44/70 b0 inc18, dreamweaver 50/66 b0 inc9 | Cactus Warlord 24/269 {dream:4} [Spine Lance 21]
+R9.8 gladiator: play gshieldup sc=18.3
+R9.8 gladiator: play gcounterattack -> e68 sc=165.5
+R9.8 gladiator: play gcrowdfav sc=8.1
+R9.8 dreamweaver: play realitybleeds -> e68 sc=15.5
+R9.8 dreamweaver: play whispers -> e68 sc=159.5
+R9.8 dreamweaver: play pillowfort -> knight sc=9.2
+R9.8 dreamweaver: play dw2_hazyshelter -> knight sc=7.6
+R9.9 -: STATE gladiator 43/70 b0 inc22, dreamweaver 37/66 b0 inc0 | Cactus Warlord 8/269 {dream:6} [Desert Fury 13]
+R9.9 gladiator: play gquickjab -> e68 sc=312.8
+R9.9 gladiator: pick gtactical
+R9.9 dreamweaver: pick dreameater
+R10.1 -: STATE gladiator 40/70 b0 inc16, dreamweaver 37/66 b0 inc13 | Saguaro Brute 89/89 {} [Flurry 8], Scorpion Stinger 43/43 {} [Impaling Sting 13], Khepri, the Sun Devourer 357/357 {sundial:1} [Rising Sun ]
+R10.1 gladiator: play c3_sponsor sc=40.1
+R10.1 gladiator: play gcrowdfav sc=7.6
+R10.1 gladiator: play gtactical sc=1.4
+R10.1 gladiator: play gdefstance sc=0.9
+R10.1 dreamweaver: play pillowfort -> eldritch sc=15.5
+R10.1 dreamweaver: play dreamseed sc=7.1
+R10.1 dreamweaver: play lullaby sc=20.0
+R10.1 dreamweaver: play abyssalward -> eldritch sc=4.0
+R10.2 -: STATE gladiator 40/70 b0 inc39, dreamweaver 37/66 b0 inc24 | Saguaro Brute 89/89 {dream:4} [Flurry 8], Scorpion Stinger 43/43 {dream:4} [Tail Strike 14], Khepri, the Sun Devourer 357/357 b39 {sundial:1 dream:4 sunRad:2} [Solar Beam 37]
+R10.2 gladiator: play gshieldup sc=49.3
+R10.2 gladiator: play gshieldup sc=33.1
+R10.2 gladiator: play gshieldup sc=22.0
+R10.2 gladiator: play gquickjab -> e79 sc=16.0
+R10.2 gladiator: play gveteran sc=7.7
+R10.2 dreamweaver: play c3_dreamcatcher sc=54.0
+R10.2 dreamweaver: play whispers -> e79 sc=36.1
+R10.3 -: STATE gladiator 38/70 b0 inc21, dreamweaver 29/66 b0 inc21 | Scorpion Stinger 38/43 {dream:6} [Barb Rain 4], Khepri, the Sun Devourer 357/357 {sundial:1 dream:4 sunRad:3} [Sun Flare 24]
+R10.3 gladiator: play gcounterattack -> e80 sc=14.5
+R10.3 gladiator: play gcounterattack -> e80 sc=12.4
+R10.3 gladiator: play gcounterattack -> e80 sc=3.3
+R10.3 gladiator: play gshieldbash -> e80 sc=23.0
+R10.3 dreamweaver: play realitybleeds -> e78 sc=24.7
+R10.3 dreamweaver: play pillowfort -> eldritch sc=18.5
+R10.3 dreamweaver: play dw2_hazyshelter -> knight sc=9.2
+R10.4 -: STATE gladiator 22/70 b0 inc20, dreamweaver 16/66 b0 inc0 | Khepri, the Sun Devourer 357/357 {sundial:1 dream:5 sunRad:3} [Sunset 24]
+R10.4 gladiator: play gsandstorm sc=51.5
+R10.4 gladiator: play gshieldup sc=29.9
+R10.4 gladiator: play gquickjab -> e78 sc=11.7
+R10.4 gladiator: play gshieldup sc=3.4
+R10.4 dreamweaver: play dw2_afterimage -> e78 sc=10.3
+R10.4 dreamweaver: play lullaby sc=2.6
+R10.4 dreamweaver: play dreameater sc=0.5
+R10.5 -: STATE gladiator 21/70 b0 inc0, dreamweaver 15/66 b0 inc0 | Khepri, the Sun Devourer 335/357 {sundial:1 dream:8 sunless:1} [Rising Sun ]
+R10.5 gladiator: play gcounterattack -> e78 sc=24.8
+R10.5 gladiator: play gcounterattack -> e78 sc=7.7
+R10.5 gladiator: play gshieldbash -> e78 sc=4.0
+R10.5 gladiator: play gtactical sc=1.4
+R10.5 gladiator: play gdefstance sc=0.9
+R10.5 dreamweaver: play dw2_afterimage -> e78 sc=23.7
+R10.5 dreamweaver: play whispers -> e78 sc=15.6
+R10.5 dreamweaver: play dw2_dejavu sc=1.2
+R10.6 -: STATE gladiator 21/70 b0 inc30, dreamweaver 15/66 b0 inc15 | Khepri, the Sun Devourer 261/357 b39 {sundial:1 dream:14 sunRad:2} [Solar Beam 37]
+R10.6 gladiator: play c3_sponsor sc=101.4
+R10.6 gladiator: play gsandstorm sc=30.1
+R10.6 gladiator: play gcrowdfav sc=6.4
+R10.6 gladiator: play gduelist sc=2.6
+R10.6 dreamweaver: play abyssalward -> eldritch sc=35.1
+R10.6 dreamweaver: play pillowfort -> eldritch sc=22.9
+R10.6 dreamweaver: play dw2_hazyshelter -> eldritch sc=11.1
+R10.6 dreamweaver: play dw2_dejavu sc=2.0
+R10.7 -: STATE gladiator 21/70 b0 inc22, dreamweaver 15/66 b0 inc22 | Khepri, the Sun Devourer 261/357 {sundial:1 dream:15 sunRad:3} [Sun Flare 24]
+R10.7 gladiator: play gshieldup sc=49.5
+R10.7 gladiator: play gshieldup sc=36.6
+R10.7 gladiator: play gtactical sc=2.6
+R10.7 dreamweaver: play pillowfort -> eldritch sc=20.9
+R10.7 dreamweaver: play dw2_hazyshelter -> eldritch sc=22.6
+R10.7 dreamweaver: play dw2_hazyshelter -> eldritch sc=22.7
+R10.7 dreamweaver: play dw2_dejavu sc=1.7
+R10.7 dreamweaver: play lullaby sc=1.2
+R10.7 dreamweaver: play pillowfort -> eldritch sc=24.8
+R10.8 -: STATE gladiator 21/70 b0 inc22, dreamweaver 11/66 b0 inc0 | Khepri, the Sun Devourer 261/357 {sundial:1 dream:18 sunRad:3} [Sunset 24]
+R10.8 gladiator: play gdefstance sc=56.1
+R10.8 gladiator: play gshieldup sc=35.3
+R10.8 dreamweaver: play abyssalward -> knight sc=9.9
+R10.8 dreamweaver: play dw2_dejavu sc=2.0
+R10.8 dreamweaver: play lullaby sc=1.7
+R10.9 -: STATE gladiator 21/70 b0 inc0, dreamweaver 10/66 b0 inc0 | Khepri, the Sun Devourer 261/357 {sundial:1 dream:19 sunless:1} [Rising Sun ]
+R10.9 gladiator: play c3_sponsor sc=7.5
+R10.9 gladiator: play gshieldup sc=0.6
+R10.9 gladiator: play gshieldup sc=0.6
+R10.9 dreamweaver: play realitybleeds -> e78 sc=9.9
+R10.9 dreamweaver: play pillowfort -> knight sc=4.3
+R10.9 dreamweaver: play dw2_dejavu sc=1.7
+R10.9 dreamweaver: play lullaby sc=5.5
+R10.9 dreamweaver: play whispers -> e87 sc=20.9
+R10.10 -: STATE gladiator 30/70 b0 inc72, dreamweaver 19/66 b0 inc0 | Sun-Roller 10/19 {c3summon:1 dream:4} [Frenzied Bite 2], Sun-Roller 19/24 {c3summon:1 dream:4} [Pinch 6], Khepri, the Sun Devourer 238/357 b39 {sundial:1 dream:2 sunRad:2} [Emerge 47]
+R10.10 gladiator: play gcounterattack -> e78 sc=73.8
+R10.10 gladiator: play gshieldbash -> e78 sc=25.8
+R10.10 gladiator: play gsandstorm sc=7.2
+R10.10 gladiator: play gshieldup sc=16.0
+R10.10 gladiator: play gtactical sc=2.6
+R10.10 dreamweaver: play pillowfort -> knight sc=23.6
+R10.10 dreamweaver: play pillowfort -> knight sc=33.0
+R10.10 dreamweaver: play abyssalward -> knight sc=31.2
+R10.10 dreamweaver: play dw2_hazyshelter -> knight sc=16.5
+R10.10 dreamweaver: play dreamseed sc=7.1
+R10.10 dreamweaver: play dw2_dejavu sc=2.0
+R10.11 -: STATE gladiator 13/70 b0 inc57, dreamweaver 19/66 b0 inc0 | Sun-Roller 10/19 {c3summon:1 dream:8} [Pinch 6], Sun-Roller 19/24 {c3summon:1 dream:8} [Pinch 6], Khepri, the Sun Devourer 136/357 {sundial:1 dream:8 eclipse:2 corona:3} [Umbral Bite 47]
+R10.11 gladiator: play gcounterattack -> e78 sc=45.4
+R10.11 gladiator: play gcounterattack -> e87 sc=17.7
+R10.11 gladiator: play gquickjab -> e88 sc=6.7
+R10.11 gladiator: play gdefstance sc=4.7
+R10.11 gladiator: play gshieldup sc=5.3
+R10.11 dreamweaver: play realitybleeds -> e88 sc=23.9
+R10.11 dreamweaver: play whispers -> e78 sc=10.5
+R10.11 dreamweaver: play dw2_hazyshelter -> knight sc=8.1
+R10.11 dreamweaver: play dw2_hazyshelter -> knight sc=9.1
+R10.12 -: STATE gladiator DEAD, dreamweaver 19/66 b0 inc20 | Khepri, the Sun Devourer 100/357 {sundial:1 dream:11 eclipse:2 corona:2 ice:2} [Black Corona 18]
+R10.12 dreamweaver: play pillowfort -> eldritch sc=33.9
+R10.12 dreamweaver: play abyssalward -> eldritch sc=28.2
+R10.12 dreamweaver: play pillowfort -> eldritch sc=18.8
+R10.12 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.8
+R10.13 -: STATE gladiator DEAD, dreamweaver 19/66 b0 inc46 | Khepri, the Sun Devourer 100/357 {sundial:1 dream:13 eclipse:2 corona:1 ice:2} [Devour the Sun 43]
+R10.13 dreamweaver: play realitybleeds -> e78 sc=23.1
+R10.13 dreamweaver: play whispers -> e78 sc=2.1
+R10.13 dreamweaver: play dw2_hazyshelter -> eldritch sc=0.7

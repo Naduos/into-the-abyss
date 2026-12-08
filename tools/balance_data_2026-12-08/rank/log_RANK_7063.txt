@@ -1,0 +1,259 @@
+R1.1 -: STATE templar 70/70 b0 inc10, dreamweaver 66/66 b0 inc0 | Blood Bat 41/41 {} [Dive 9], Moaning Wraith 22/22 {} [Wail ]
+R1.1 templar: play blessedarmor sc=16.5
+R1.1 templar: play retribution sc=12.5
+R1.1 templar: play pholystrike -> e21 sc=5.3
+R1.1 templar: play shieldfaith sc=5.0
+R1.1 templar: play protectweak -> knight sc=0.9
+R1.1 dreamweaver: play whispers -> e21 sc=12.7
+R1.1 dreamweaver: play dreamseed sc=7.7
+R1.1 dreamweaver: play dw2_afterimage -> e21 sc=2.6
+R1.2 -: STATE templar 70/70 b0 inc9, dreamweaver 66/66 b0 inc0 | Blood Bat 10/41 {dream:5} [Blood Frenzy 2], Moaning Wraith 19/22 {dream:4} [Soul Touch 8]
+R1.2 templar: play shieldfaith sc=13.3
+R1.2 templar: play smite -> e21 sc=6.7
+R1.2 templar: play pholystrike -> e21 sc=8.5
+R1.2 templar: play playonhands -> knight sc=1.9
+R1.2 dreamweaver: play realitybleeds -> e22 sc=14.9
+R1.2 dreamweaver: play eldritchbite -> e22 sc=264.5
+R1.2 templar: pick c3_mendbulwark
+R1.2 dreamweaver: pick dreamsnare
+R2.1 -: STATE templar 70/70 b0 inc3, dreamweaver 66/66 b0 inc6 | Moaning Wraith 33/33 {} [Wail ], Plague Nurse 30/30 {} [Bile Splash 5]
+R2.1 templar: play protectweak -> eldritch sc=11.1
+R2.1 templar: play pholystrike -> e28 sc=6.5
+R2.1 templar: play shieldfaith sc=5.0
+R2.1 templar: play c3_mendbulwark -> knight sc=1.9
+R2.1 templar: play playonhands -> knight sc=1.9
+R2.1 dreamweaver: play whispers -> e28 sc=12.7
+R2.1 dreamweaver: play eldritchbite -> e28 sc=8.1
+R2.2 -: STATE templar 70/70 b0 inc1, dreamweaver 66/66 b0 inc8 | Moaning Wraith 11/33 {dream:3} [Wail ], Plague Nurse 19/30 {dream:2} [Scratch 6]
+R2.2 templar: play retribution sc=12.5
+R2.2 templar: play smite -> e28 sc=6.7
+R2.2 templar: play blessedarmor sc=6.0
+R2.2 templar: play shieldfaith sc=1.0
+R2.2 dreamweaver: play dreamsnare -> e29 sc=17.1
+R2.2 dreamweaver: play pillowfort -> eldritch sc=5.7
+R2.2 dreamweaver: play dreamseed sc=4.2
+R2.2 dreamweaver: play dw2_afterimage -> e28 sc=2.6
+R2.3 -: STATE templar 69/70 b0 inc9, dreamweaver 65/66 b0 inc0 | Moaning Wraith 1/33 {dream:8} [Soul Touch 11], Plague Nurse 19/30 {dream:8 weak:1} [Stitch Up ]
+R2.3 templar: play pholystrike -> e28 sc=20.7
+R2.3 templar: play retribution sc=10.4
+R2.3 templar: play smite -> e29 sc=7.7
+R2.3 templar: play shieldfaith sc=1.0
+R2.3 dreamweaver: play realitybleeds -> e29 sc=260.4
+R2.3 templar: pick enduringthorns
+R2.3 dreamweaver: pick dreamsnare
+R3.3 -: event anomaly n1 buttons 1 phase event
+R3.3 -: event anomaly n2 buttons 48 phase event
+R3.3 -: event anomaly n3 buttons 48 phase event
+R3.3 -: event anomaly n4 buttons 48 phase event
+R3.3 -: event anomaly n5 buttons 48 phase event
+R3.3 -: event anomaly n6 buttons 47 phase event
+R3.3 -: event anomaly n7 buttons 47 phase event
+R3.3 -: event anomaly n8 buttons 47 phase event
+R3.3 -: event anomaly n9 buttons 35 phase event
+R3.3 -: event anomaly n10 buttons 23 phase event
+R3.3 -: event anomaly n11 buttons 23 phase event
+R3.3 -: event anomaly n12 buttons 22 phase event
+R3.3 -: event anomaly n13 buttons 22 phase event
+R3.3 -: event anomaly n14 buttons 22 phase event
+R3.3 -: event anomaly n15 buttons 22 phase event
+R3.3 -: event anomaly n16 buttons 21 phase event
+R3.3 -: event anomaly n17 buttons 20 phase event
+R3.3 -: event anomaly n18 buttons 20 phase event
+R3.3 -: event anomaly n19 buttons 20 phase event
+R3.3 -: event anomaly n20 buttons 20 phase event
+R3.3 -: event anomaly n21 buttons 18 phase event
+R3.3 -: event anomaly n22 buttons 17 phase event
+R3.3 -: event anomaly n23 buttons 15 phase event
+R3.3 -: event anomaly n24 buttons 15 phase event
+R3.3 -: event anomaly n25 buttons 15 phase event
+R3.3 -: event anomaly n26 buttons 14 phase event
+R3.3 -: event anomaly n27 buttons 13 phase event
+R3.3 -: event anomaly n28 buttons 13 phase event
+R3.3 -: event anomaly n29 buttons 12 phase event
+R3.3 -: event anomaly n30 buttons 11 phase event
+R3.3 -: event anomaly n31 buttons 11 phase event
+R3.3 -: event anomaly n32 buttons 11 phase event
+R3.3 -: event anomaly n33 buttons 11 phase event
+R3.3 -: event anomaly n34 buttons 11 phase event
+R3.3 -: event anomaly n35 buttons 11 phase event
+R3.3 -: event anomaly n36 buttons 11 phase event
+R3.3 -: event anomaly n37 buttons 9 phase event
+R3.3 -: event anomaly n38 buttons 9 phase event
+R3.3 -: event anomaly n39 buttons 7 phase event
+R3.3 -: event anomaly n40 buttons 7 phase event
+R4.3 -: event bargain n1 buttons 6 phase event
+R4.3 -: event bargain n2 buttons 5 phase event
+R5.1 -: STATE templar 69/70 b0 inc6, dreamweaver 65/66 b0 inc3 | Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Moaning Wraith 30/30 {} [Chilling Splash 6], Necromancer 139/139 {} [Raise Dead ]
+R5.1 templar: play blessedarmor sc=15.3
+R5.1 templar: play retribution sc=11.6
+R5.1 templar: play thornsjudg sc=20.3
+R5.1 dreamweaver: play whispers -> e45 sc=12.7
+R5.1 dreamweaver: play eldritchbite -> e45 sc=19.3
+R5.2 -: STATE templar 69/70 b0 inc30, dreamweaver 56/66 b0 inc7 | Raised Bones 28/28 {c3summon:1} [Rattle Rush 3], Moaning Wraith 9/30 {dream:2} [Soul Touch 11], Necromancer 131/139 b14 {} [Soul Drain 13]
+R5.2 templar: play tauntpresence sc=15.1
+R5.2 templar: play holyreversal -> e44 sc=36.2
+R5.2 templar: play c3_mendbulwark -> eldritch sc=7.9
+R5.2 dreamweaver: play dreamsnare -> e43 sc=24.9
+R5.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.9
+R5.2 dreamweaver: play c3_daydream -> knight sc=0.6
+R5.3 -: STATE templar 60/70 b0 inc6, dreamweaver 56/66 b0 inc0 | Raised Bones 24/28 {c3summon:1} [Bone Claw 6], Necromancer 129/139 {weak:1 dream:3} [Raise Dead ]
+R5.3 templar: play blessedarmor sc=16.1
+R5.3 templar: play smite -> e43 sc=7.9
+R5.3 templar: play smite -> e43 sc=6.7
+R5.3 templar: play shieldfaith sc=1.0
+R5.3 templar: play shieldfaith sc=1.0
+R5.3 dreamweaver: play eldritchbite -> e43 sc=8.4
+R5.3 dreamweaver: play dw2_afterimage -> e43 sc=2.8
+R5.4 -: STATE templar 60/70 b0 inc33, dreamweaver 50/66 b0 inc7 | Raised Bones 9/28 {c3summon:1 witching:1} [Bone Claw 6], Raised Bones 33/33 {c3summon:1 witching:1} [Rattle Rush 3], Necromancer 112/139 b14 {dream:7 witching:1} [Soul Drain 13]
+R5.4 templar: play holyreversal -> e46 sc=43.5
+R5.4 templar: play braceyourself sc=16.8
+R5.4 templar: play retribution sc=11.6
+R5.4 dreamweaver: play eldritchbite -> e43 sc=14.5
+R5.4 dreamweaver: play dw2_afterimage -> e43 sc=8.5
+R5.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.2
+R5.4 dreamweaver: play hourawakening sc=4.9
+R5.5 -: STATE templar 48/70 b0 inc0, dreamweaver 44/66 b0 inc0 | Necromancer 37/139 {witching:1} [Raise Dead ]
+R5.5 templar: play c3_mendbulwark -> eldritch sc=8.3
+R5.5 templar: play pholystrike -> e43 sc=6.6
+R5.5 templar: play shieldfaith sc=1.0
+R5.5 dreamweaver: play whispers -> e43 sc=7.7
+R5.5 dreamweaver: play dw2_afterimage -> e43 sc=5.3
+R5.6 -: STATE templar 48/70 b0 inc7, dreamweaver 42/66 b0 inc12 | Necromancer 6/139 {witching:1 dream:4} [Soul Drain 13]
+R5.6 templar: play holyreversal -> e43 sc=312.5
+R5.6 templar: pick divineprotect
+R5.6 dreamweaver: pick bleeddream
+R6.1 -: STATE templar 48/70 b0 inc21, dreamweaver 42/66 b0 inc21 | Crypt Stalker 66/66 {} [Backstab 18], Bone Mage 44/44 {} [Death Bolt 18]
+R6.1 templar: play shieldfaith sc=19.5
+R6.1 templar: play shieldfaith sc=17.1
+R6.1 templar: play holyreversal -> e57 sc=5.9
+R6.1 templar: play smite -> e57 sc=4.3
+R6.1 dreamweaver: play whispers -> e57 sc=12.6
+R6.1 dreamweaver: play bleeddream -> e57 sc=25.6
+R6.2 -: STATE templar 45/70 b0 inc21, dreamweaver 24/66 b0 inc15 | Crypt Stalker 32/66 {dream:4} [Grave Daggers 6], Bone Mage 41/44 {dream:2} [Death Bolt 18]
+R6.2 templar: play divineprotect sc=68.9
+R6.2 templar: play blessedarmor sc=17.8
+R6.2 templar: play c3_mendbulwark -> eldritch sc=15.8
+R6.2 dreamweaver: play dreamsnare -> e57 sc=25.2
+R6.2 dreamweaver: play realitybleeds -> e57 sc=30.2
+R6.2 dreamweaver: play dw2_afterimage -> e58 sc=2.6
+R6.3 -: STATE templar 43/70 b0 inc0, dreamweaver 31/66 b0 inc31 | Crypt Stalker 1/66 {dream:8 weak:1 vulnerable:1} [Backstab 18], Bone Mage 29/44 {dream:3} [Death Bolt 18]
+R6.3 templar: play tauntpresence sc=68.1
+R6.3 templar: play thornsjudg sc=46.9
+R6.3 dreamweaver: play abyssalward -> knight sc=10.2
+R6.3 dreamweaver: play dw2_hazyshelter -> knight sc=4.8
+R6.3 dreamweaver: play dw2_afterimage -> e58 sc=4.7
+R6.4 -: STATE templar 43/70 b0 inc9, dreamweaver 22/66 b0 inc9 | Bone Mage 20/44 {dream:5 witching:1} [Bone Storm 7]
+R6.4 templar: play tauntpresence sc=15.8
+R6.4 templar: play pholystrike -> e58 sc=11.7
+R6.4 templar: play holyreversal -> e58 sc=299.3
+R6.4 templar: pick c3_sanctshield
+R6.4 dreamweaver: skip reward sleepwalk,dreamseed,eldritchbite
+R7.1 -: STATE templar 43/70 b0 inc18, dreamweaver 22/66 b0 inc0 | Bone Bulwark 89/89 {} [Shield Wall ], Bat Matriarch 56/56 {} [Swoop 16]
+R7.1 templar: play divineprotect sc=26.4
+R7.1 templar: play enduringthorns sc=12.3
+R7.1 dreamweaver: play eldritchbite -> e65 sc=9.0
+R7.1 dreamweaver: play dw2_afterimage -> e65 sc=1.2
+R7.1 dreamweaver: play abyssalward -> knight sc=0.9
+R7.2 -: STATE templar 43/70 b0 inc16, dreamweaver 22/66 b0 inc18 | Bone Bulwark 76/89 b16 {} [Bone Bash 14], Bat Matriarch 52/56 {} [Swoop 16]
+R7.2 templar: play blessedarmor sc=21.4
+R7.2 templar: play shieldfaith sc=17.5
+R7.2 templar: play smite -> e64 sc=4.3
+R7.2 templar: play shieldfaith sc=1.0
+R7.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=22.0
+R7.2 dreamweaver: play whispers -> e65 sc=11.2
+R7.2 dreamweaver: play realitybleeds -> e64 sc=8.1
+R7.2 dreamweaver: play dw2_afterimage -> e64 sc=31.5
+R7.3 -: STATE templar 43/70 b0 inc5, dreamweaver 10/66 b0 inc5 | Bone Bulwark 65/89 {dream:2} [Brace ], Bat Matriarch 30/56 {dream:4} [Screech 6]
+R7.3 templar: play c3_mendbulwark -> eldritch sc=25.3
+R7.3 templar: play thornsjudg sc=16.1
+R7.3 templar: play pholystrike -> e64 sc=9.7
+R7.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=17.8
+R7.3 dreamweaver: play c3_daydream -> eldritch sc=3.7
+R7.4 -: STATE templar 41/70 b0 inc16, dreamweaver 3/66 b0 inc0 | Bone Bulwark 56/89 b8 {dream:3 bulwark:25 witching:1} [Shield Wall ], Bat Matriarch 7/56 {dream:6 witching:1} [Swoop 16]
+R7.4 templar: play smite -> e64 sc=53.1
+R7.4 templar: play thornsjudg sc=3.5
+R7.4 templar: play shieldfaith sc=1.0
+R7.4 dreamweaver: play dreamsnare -> e65 sc=15.5
+R7.4 dreamweaver: play bleeddream -> e65 sc=15.9
+R7.4 dreamweaver: play hourawakening sc=4.9
+R7.5 -: STATE templar 41/70 b0 inc11, dreamweaver DEAD | Bone Bulwark 51/89 b16 {dream:9 witching:1 weak:1 vulnerable:3} [Bone Bash 14]
+R7.5 templar: play blessedarmor sc=21.0
+R7.5 templar: play holyreversal -> e65 sc=17.0
+R7.5 templar: play pholystrike -> e65 sc=16.4
+R7.5 templar: play shieldfaith sc=5.9
+R7.6 -: STATE templar 41/70 b0 inc0, dreamweaver DEAD | Bone Bulwark 8/89 {dream:9 witching:1 vulnerable:2} [Shield Wall ]
+R7.6 templar: play smite -> e65 sc=265.0
+R7.6 templar: pick retribaura
+R7.6 dreamweaver: skip reward abyssalward,dw2_afterimage,eldritchbite
+R8.1 -: STATE templar 41/70 b0 inc18, dreamweaver 17/66 b0 inc13 | Moaning Wraith 51/51 {} [Chilling Splash 9], Banshee 41/41 {} [Shriek 7]
+R8.1 templar: play divineprotect sc=78.1
+R8.1 templar: play enduringthorns sc=12.5
+R8.1 dreamweaver: play eldritchbite -> e71 sc=9.0
+R8.1 dreamweaver: play dw2_hazyshelter -> eldritch sc=2.3
+R8.1 dreamweaver: play dw2_hazyshelter -> knight sc=2.2
+R8.2 -: STATE templar 41/70 b0 inc8, dreamweaver 17/66 b0 inc28 | Moaning Wraith 37/51 {} [Soul Touch 17], Banshee 37/41 {} [Shriek 7]
+R8.2 templar: play c3_sanctshield -> eldritch sc=30.4
+R8.2 templar: play retribaura sc=11.6
+R8.2 templar: play smite -> e71 sc=2.3
+R8.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=20.6
+R8.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=23.7
+R8.2 dreamweaver: play bleeddream -> e71 sc=7.3
+R8.2 dreamweaver: play eldritchbite -> e71 sc=6.3
+R8.2 dreamweaver: play dw2_afterimage -> e71 sc=30.8
+R8.3 -: STATE templar 32/70 b0 inc8, dreamweaver 8/66 b0 inc8 | Moaning Wraith 19/51 {dream:4} [Wail ], Banshee 28/41 {} [Shriek 7]
+R8.3 templar: play c3_mendbulwark -> eldritch sc=28.4
+R8.3 templar: play blessedarmor sc=22.1
+R8.3 templar: play smite -> e71 sc=6.7
+R8.3 templar: play shieldfaith sc=1.0
+R8.3 dreamweaver: play dreamsnare -> e70 sc=32.0
+R8.3 dreamweaver: play realitybleeds -> e70 sc=17.5
+R8.3 dreamweaver: play whispers -> e71 sc=7.2
+R8.3 dreamweaver: play dw2_afterimage -> e71 sc=3.7
+R8.4 -: STATE templar 32/70 b0 inc6, dreamweaver 2/66 b0 inc10 | Moaning Wraith 7/51 {dream:8 witching:1} [Chilling Splash 9]
+R8.4 templar: play pholystrike -> e71 sc=324.2
+R8.4 templar: pick exorcism
+R8.4 dreamweaver: pick c3_sharedvision
+R10.1 -: STATE templar 53/70 b0 inc28, dreamweaver 22/66 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 templar: play braceyourself sc=23.0
+R10.1 templar: play exorcism -> e79 sc=17.9
+R10.1 templar: play shieldfaith sc=15.9
+R10.1 dreamweaver: play eldritchbite -> e79 sc=9.0
+R10.1 dreamweaver: play abyssalward -> knight sc=7.1
+R10.2 -: STATE templar 51/70 b0 inc20, dreamweaver 13/66 b0 inc0 | Malgrath, the Hollow King 274/309 {decree:1} [Dread Command 20]
+R10.2 templar: play c3_mendbulwark -> eldritch sc=17.8
+R10.2 templar: play tauntpresence sc=14.9
+R10.2 templar: play smite -> e79 sc=8.3
+R10.2 dreamweaver: play dreamsnare -> e79 sc=27.4
+R10.2 dreamweaver: play realitybleeds -> e79 sc=23.8
+R10.2 dreamweaver: play eldritchbite -> e79 sc=8.1
+R10.3 -: STATE templar 48/70 b0 inc0, dreamweaver 17/66 b0 inc0 | Malgrath, the Hollow King 234/309 {decree:1 weak:1 dream:5} [Royal Execution 13]
+R10.3 templar: play holyreversal -> e79 sc=15.1
+R10.3 templar: play pholystrike -> e79 sc=8.0
+R10.3 dreamweaver: play whispers -> e79 sc=8.2
+R10.4 -: STATE templar 46/70 b0 inc25, dreamweaver 14/66 b0 inc0 | Malgrath, the Hollow King 207/309 b43 {decree:1 dream:9 strength:1 witching:1} [Sovereign's Edge 28]
+R10.4 templar: play retribution sc=14.4
+R10.4 templar: play enduringthorns sc=11.8
+R10.4 templar: play retribaura sc=10.5
+R10.4 dreamweaver: play dw2_hazyshelter -> knight sc=6.8
+R10.4 dreamweaver: play dw2_hazyshelter -> knight sc=6.3
+R10.4 dreamweaver: play hourawakening sc=5.4
+R10.5 -: STATE templar 31/70 b0 inc0, dreamweaver 11/66 b0 inc25 | Malgrath, the Hollow King 175/309 b22 {decree:1 strength:1 witching:1} [Dread Command 20]
+R10.5 templar: play exorcism -> e79 sc=22.7
+R10.5 templar: play pholystrike -> e79 sc=9.1
+R10.5 templar: play shieldfaith sc=2.1
+R10.5 templar: play shieldfaith sc=2.1
+R10.5 dreamweaver: play whispers -> e83 sc=17.7
+R10.5 dreamweaver: play realitybleeds -> e82 sc=13.4
+R10.5 dreamweaver: play dw2_afterimage -> e82 sc=7.5
+R10.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.5
+R10.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=9.6
+R10.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=12.2
+R10.6 -: STATE templar 31/70 b0 inc50, dreamweaver DEAD | Malgrath, the Hollow King 165/309 {decree:1 witching:1 strength:3 decree2:1} [Hellfire 13], Herald of the Crown 33/40 {c3summon:1 dream:2} [Hellsparks 3], Herald of the Crown 16/38 {c3summon:1 dream:4} [Fire Bolt 7]
+R10.6 templar: play divineprotect sc=43.4
+R10.6 templar: play c3_sanctshield -> knight sc=50.4
+R10.6 templar: play holyreversal -> e82 sc=35.8
+R10.6 templar: play smite -> e83 sc=10.3
+R10.7 -: STATE templar 8/70 b0 inc53, dreamweaver DEAD | Malgrath, the Hollow King 165/309 {decree:1 witching:1 strength:3 decree2:1} [Molten Cleave 33], Herald of the Crown 21/40 {c3summon:1 dream:2} [Fire Bolt 7]
+R10.7 templar: play retribution sc=11.5
+R10.7 templar: play thornsjudg sc=17.7
+R10.7 templar: play blessedarmor sc=7.9

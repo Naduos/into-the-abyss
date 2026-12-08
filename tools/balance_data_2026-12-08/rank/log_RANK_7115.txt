@@ -1,0 +1,450 @@
+R1.1 -: STATE rift 62/62 b0 inc5, acolyte 61/61 b0 inc15 | Boulder Hurler 30/30 {} [Rolling Boulder 9], Thunder Rune-Priest 24/24 {} [Thunderclap 4]
+R1.1 rift: play ra_waystone -> eldritch sc=21.1
+R1.1 rift: play ra_shardvolley sc=11.3
+R1.1 rift: play ar_crouch -> eldritch sc=8.5
+R1.1 rift: play ra_shardfall -> e22 sc=6.2
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 acolyte: play corruptstrike -> e22 sc=5.4
+R1.2 -: STATE rift 62/62 b0 inc16, acolyte 61/61 b0 inc2 | Boulder Hurler 13/30 {} [Gravel Spray 3], Thunder Rune-Priest 20/24 {} [Lightning Bolt 11]
+R1.2 rift: play ra_riftshot -> e22 sc=10.8
+R1.2 rift: play ra_riftshot -> e22 sc=33.7
+R1.2 rift: play ra_crystalward sc=6.6
+R1.2 rift: play ar_loosearrow -> e21 sc=6.2
+R1.2 rift: play ra_measure sc=0.7
+R1.2 rift: play ra_shardfall -> e21 sc=7.8
+R1.2 acolyte: play eldritchbite -> e21 sc=284.1
+R1.2 rift: pick ra_perpetual
+R1.2 acolyte: pick piercingtentacle
+R2.2 -: event forge n1 buttons 1 phase event
+R2.2 -: event forge n2 buttons 23 phase event
+R2.2 -: event forge n3 buttons 23 phase event
+R2.2 -: event forge n4 buttons 22 phase event
+R2.2 -: event forge n5 buttons 22 phase event
+R2.2 -: event forge n6 buttons 20 phase event
+R2.2 -: event forge n7 buttons 20 phase event
+R2.2 -: event forge n8 buttons 19 phase event
+R2.2 -: event forge n9 buttons 19 phase event
+R2.2 -: event forge n10 buttons 18 phase event
+R2.2 -: event forge n11 buttons 18 phase event
+R2.2 -: event forge n12 buttons 18 phase event
+R2.2 -: event forge n13 buttons 18 phase event
+R2.2 -: event forge n14 buttons 18 phase event
+R2.2 -: event forge n15 buttons 17 phase event
+R2.2 -: event forge n16 buttons 17 phase event
+R2.2 -: event forge n17 buttons 17 phase event
+R2.2 -: event forge n18 buttons 17 phase event
+R2.2 -: event forge n19 buttons 17 phase event
+R2.2 -: event forge n20 buttons 17 phase event
+R2.2 -: event forge n21 buttons 15 phase event
+R2.2 -: event forge n22 buttons 14 phase event
+R2.2 -: event forge n23 buttons 13 phase event
+R2.2 -: event forge n24 buttons 12 phase event
+R2.2 -: event forge n25 buttons 10 phase event
+R2.2 -: event forge n26 buttons 9 phase event
+R2.2 -: event forge n27 buttons 8 phase event
+R2.2 -: event forge n28 buttons 7 phase event
+R2.2 -: event forge n29 buttons 7 phase event
+R2.2 -: event forge n30 buttons 6 phase event
+R2.2 -: event forge n31 buttons 6 phase event
+R2.2 -: event forge n32 buttons 6 phase event
+R2.2 -: event forge n33 buttons 6 phase event
+R2.2 -: event forge n34 buttons 6 phase event
+R2.2 -: event forge n35 buttons 6 phase event
+R2.2 -: event forge n36 buttons 6 phase event
+R2.2 -: event forge n37 buttons 5 phase event
+R2.2 -: event forge n38 buttons 4 phase event
+R2.2 -: event forge n39 buttons 3 phase event
+R2.2 -: event forge n40 buttons 2 phase event
+R3.1 -: STATE rift 62/62 b0 inc0, acolyte 61/61 b0 inc0 | Deep Delver Hexer 39/39 {} [Lantern Curse ], Golem Shaper 34/34 {} [Shape Pebble ]
+R3.1 rift: play ra_shardvolley sc=9.4
+R3.1 rift: play ar_loosearrow -> e28 sc=5.5
+R3.1 rift: play ra_runeforge sc=4.2
+R3.1 rift: play ra_measure sc=0.6
+R3.1 rift: play ra_riftshot -> e28 sc=11.0
+R3.1 acolyte: play piercingtentacle -> e28 sc=21.0
+R3.1 acolyte: play corruptstrike -> e28 sc=3.0
+R3.2 -: STATE rift 62/62 b0 inc5, acolyte 61/61 b0 inc5 | Pebble Golem 28/28 {c3summon:1} [Rock Guard ], Deep Delver Hexer 1/39 {} [Mine Gas ], Golem Shaper 22/34 {} [Stone Shower 4]
+R3.2 rift: play ra_riftshot -> e28 sc=21.3
+R3.2 rift: play ra_waystone -> eldritch sc=19.4
+R3.2 rift: play ra_perpetual sc=14.7
+R3.2 rift: play ra_shardfall -> e31 sc=2.3
+R3.2 acolyte: play ac2_festering -> e31 sc=6.6
+R3.2 acolyte: play ac2_drone -> e31 sc=3.0
+R3.2 acolyte: play corruptstrike -> e31 sc=1.0
+R3.3 -: STATE rift 62/62 b0 inc0, acolyte 61/61 b0 inc12 | Pebble Golem 7/28 {c3summon:1} [Pebble Taunt ], Golem Shaper 22/34 b9 {} [Chisel 10]
+R3.3 rift: play ra_riftshot -> e31 sc=25.4
+R3.3 rift: play ra_waystone -> eldritch sc=18.2
+R3.3 rift: play ra_crystalward sc=2.9
+R3.3 rift: play ra_shardvolley sc=2.2
+R3.3 acolyte: play piercingtentacle -> e29 sc=13.2
+R3.3 acolyte: play eldritchbite -> e29 sc=6.6
+R3.4 -: STATE rift 62/62 b0 inc0, acolyte 61/61 b0 inc0 | Golem Shaper 2/34 {} [Shape Pebble ]
+R3.4 rift: play ra_riftshot -> e29 sc=268.5
+R3.4 rift: pick ra_runicresonance
+R3.4 acolyte: pick trance
+R4.1 -: STATE rift 62/62 b0 inc7, acolyte 61/61 b0 inc28 | Dwarf Cutthroat 66/66 {} [Ambush 18], Thunder Rune-Priest 37/37 {} [Thunderclap 6]
+R4.1 rift: play ra_waystone -> eldritch sc=23.2
+R4.1 rift: play ra_riftshot -> e36 sc=12.2
+R4.1 rift: play ar_crouch -> eldritch sc=11.3
+R4.1 rift: play ra_riftshot -> e36 sc=11.0
+R4.1 rift: play ra_runeforge sc=4.2
+R4.1 acolyte: play tentacleguard sc=9.9
+R4.1 acolyte: play abyssalward -> ranger sc=7.8
+R4.1 acolyte: play eldritchbite -> e36 sc=6.6
+R4.1 acolyte: play ac2_drone -> e36 sc=3.8
+R4.2 -: STATE rift 62/62 b0 inc23, acolyte 57/61 b0 inc15 | Dwarf Cutthroat 37/66 {} [Throat Cut 14], Thunder Rune-Priest 37/37 {} [Thunderclap 6]
+R4.2 rift: play ar_loosearrow -> e36 sc=22.4
+R4.2 rift: play ra_perpetual sc=19.4
+R4.2 rift: play ra_shardvolley sc=11.1
+R4.2 rift: play ra_runicresonance sc=6.4
+R4.2 rift: play ra_measure sc=0.7
+R4.2 acolyte: play ac2_festering -> e36 sc=12.6
+R4.2 acolyte: play tentacleguard sc=10.6
+R4.2 acolyte: play ac2_mutterward -> ranger sc=7.9
+R4.2 acolyte: play corruptstrike -> e36 sc=6.6
+R4.3 -: STATE rift 60/62 b0 inc0, acolyte 52/61 b0 inc35 | Dwarf Cutthroat 5/66 {weak:1 vulnerable:1} [Ambush 18], Thunder Rune-Priest 33/37 {} [Lightning Bolt 18]
+R4.3 rift: play ar_loosearrow -> e36 sc=72.9
+R4.3 rift: play ra_waystone -> eldritch sc=24.2
+R4.3 rift: play ra_shardfall -> e37 sc=10.3
+R4.3 rift: play ar_crouch -> eldritch sc=6.3
+R4.3 rift: play ra_shardvolley sc=7.0
+R4.3 acolyte: play eldritchbite -> e37 sc=12.0
+R4.3 acolyte: play ac2_drone -> e37 sc=271.8
+R4.3 rift: pick ra_gatewayarrow
+R4.3 acolyte: pick ac2_recitation
+R5.1 -: STATE rift 60/62 b0 inc19, acolyte 52/61 b0 inc16 | Deep Delver Hexer 30/30 {} [Blasting Splash 6], Granite Titan 256/256 {} [Earthquake 13]
+R5.1 rift: play ra_waystone -> eldritch sc=22.6
+R5.1 rift: play ra_gatewayarrow sc=18.8
+R5.1 rift: play ra_riftshot -> e44 sc=9.1
+R5.1 rift: play ra_runeforge sc=4.2
+R5.1 acolyte: play piercingtentacle -> e44 sc=62.0
+R5.1 acolyte: play trance sc=3.8
+R5.1 acolyte: play ac2_mutterward -> ranger sc=8.6
+R5.2 -: STATE rift 55/62 b0 inc40, acolyte 53/61 b0 inc0 | Granite Titan 242/256 {} [Titan Fist 29]
+R5.2 rift: play ar_loosearrow -> e43 sc=45.1
+R5.2 rift: play ra_runicresonance sc=8.8
+R5.2 rift: play ra_riftshot -> e43 sc=9.0
+R5.2 rift: play ra_shardfall -> e43 sc=8.6
+R5.2 rift: play ra_shardvolley sc=1.1
+R5.2 acolyte: play abyssalward -> ranger sc=12.4
+R5.2 acolyte: play eldritchbite -> e43 sc=6.8
+R5.2 acolyte: play corruptstrike -> e43 sc=2.0
+R5.3 -: STATE rift 39/62 b0 inc0, acolyte 56/61 b0 inc0 | Granite Titan 213/256 {} [Stone Skin ]
+R5.3 rift: play ra_perpetual sc=4.2
+R5.3 rift: play ra_shardvolley sc=3.0
+R5.3 acolyte: play piercingtentacle -> e43 sc=17.7
+R5.3 acolyte: play ac2_festering -> e43 sc=6.4
+R5.3 acolyte: play ac2_drone -> e43 sc=1.7
+R5.4 -: STATE rift 39/62 b0 inc14, acolyte 56/61 b0 inc14 | Granite Titan 182/256 b36 {} [Earthquake 13]
+R5.4 rift: play ar_loosearrow -> e43 sc=28.2
+R5.4 rift: play ra_waystone -> eldritch sc=20.4
+R5.4 rift: play ra_gatewayarrow sc=13.7
+R5.4 rift: play ra_shardfall -> e43 sc=6.8
+R5.4 rift: play ra_riftshot -> e43 sc=5.6
+R5.4 acolyte: play ac2_mutterward -> ranger sc=12.0
+R5.4 acolyte: play tentacleguard sc=2.4
+R5.4 acolyte: play abyssalward -> ranger sc=0.9
+R5.4 acolyte: play corruptstrike -> e43 sc=0.5
+R5.5 -: STATE rift 42/62 b0 inc29, acolyte 59/61 b0 inc0 | Granite Titan 182/256 {weak:1 vulnerable:1} [Titan Fist 29]
+R5.5 rift: play ar_crouch -> ranger sc=23.5
+R5.5 rift: play ra_crystalward sc=12.2
+R5.5 rift: play ra_riftshot -> e43 sc=10.2
+R5.5 rift: play ra_riftshot -> e43 sc=5.2
+R5.5 rift: play ar_loosearrow -> e43 sc=2.0
+R5.5 acolyte: play abyssalward -> ranger sc=12.9
+R5.5 acolyte: play trance sc=5.3
+R5.5 acolyte: play corruptstrike -> e43 sc=2.0
+R5.5 acolyte: play ac2_festering -> e43 sc=1.2
+R5.6 -: STATE rift 37/62 b8 inc0, acolyte 61/61 b0 inc0 | Granite Titan 160/256 {weak:3 vulnerable:3} [Stone Skin ]
+R5.6 rift: play ra_gatewayarrow sc=14.4
+R5.6 rift: play ra_waystone -> eldritch sc=8.0
+R5.6 rift: play ra_shardfall -> e43 sc=6.4
+R5.6 rift: play ra_measure sc=1.9
+R5.6 rift: play ra_shardvolley sc=3.0
+R5.6 acolyte: play piercingtentacle -> e43 sc=25.7
+R5.6 acolyte: play eldritchbite -> e43 sc=8.6
+R5.7 -: STATE rift 40/62 b0 inc11, acolyte 61/61 b0 inc11 | Granite Titan 105/256 b36 {weak:2 vulnerable:2} [Earthquake 13]
+R5.7 rift: play ra_waystone -> ranger sc=18.7
+R5.7 rift: play ra_gatewayarrow sc=11.8
+R5.7 rift: play ra_crystalward sc=8.5
+R5.7 rift: play ra_shardfall -> e43 sc=4.7
+R5.7 rift: play ra_riftshot -> e43 sc=3.7
+R5.7 acolyte: play piercingtentacle -> e43 sc=22.9
+R5.7 acolyte: play ac2_drone -> e43 sc=5.4
+R5.7 acolyte: play ac2_festering -> e43 sc=2.2
+R5.8 -: STATE rift 43/62 b8 inc29, acolyte 61/61 b0 inc0 | Granite Titan 88/256 {weak:1 vulnerable:1} [Titan Fist 29]
+R5.8 rift: play ra_gatewayarrow sc=13.0
+R5.8 rift: play ra_riftshot -> e43 sc=5.3
+R5.8 rift: play ra_riftshot -> e43 sc=5.3
+R5.8 rift: play ra_shardvolley sc=1.2
+R5.8 acolyte: play corruptstrike -> e43 sc=15.6
+R5.8 acolyte: play ac2_mutterward -> ranger sc=14.2
+R5.8 acolyte: play corruptstrike -> e43 sc=13.2
+R5.9 -: STATE rift 30/62 b0 inc0, acolyte 61/61 b0 inc0 | Granite Titan 31/256 {} [Stone Skin ]
+R5.9 rift: play ra_shardfall -> e43 sc=6.3
+R5.9 rift: play ra_waystone -> ranger sc=8.0
+R5.9 rift: play ar_loosearrow -> e43 sc=5.8
+R5.9 acolyte: play corruptstrike -> e43 sc=15.6
+R5.9 acolyte: play corruptstrike -> e43 sc=253.6
+R5.9 rift: pick ra_crystalbastion
+R5.9 acolyte: pick tentaclesorder
+R6.9 -: event golem n1 buttons 1 phase event
+R6.1 -: STATE rift 33/62 b0 inc19, acolyte 61/61 b0 inc0 | Crystal Giant 189/189 {} [Crystal Fist 19]
+R6.1 rift: play ra_waystone -> ranger sc=27.1
+R6.1 rift: play ra_riftshot -> e50 sc=9.2
+R6.1 rift: play ra_runicresonance sc=6.4
+R6.1 rift: play ra_runeforge sc=4.2
+R6.1 rift: play ra_shardvolley sc=3.0
+R6.1 acolyte: play ac2_mutterward -> ranger sc=15.4
+R6.1 acolyte: play corruptstrike -> e50 sc=8.4
+R6.1 acolyte: play tentaclesorder sc=6.3
+R6.2 -: STATE rift 30/62 b0 inc19, acolyte 61/61 b0 inc10 | Crystal Giant 162/189 {} [Refract 11]
+R6.2 rift: play ar_crouch -> ranger sc=25.9
+R6.2 rift: play ra_crystalward sc=13.4
+R6.2 rift: play ra_gatewayarrow sc=8.2
+R6.2 rift: play ra_shardfall -> e50 sc=4.8
+R6.2 acolyte: play piercingtentacle -> e50 sc=27.2
+R6.2 acolyte: play corruptstrike -> e50 sc=7.2
+R6.3 -: STATE rift 28/62 b8 inc19, acolyte 53/61 b0 inc0 | Crystal Giant 117/189 {} [Crystal Fist 19]
+R6.3 rift: play ra_crystalbastion -> ranger sc=28.2
+R6.3 rift: play ar_loosearrow -> e50 sc=9.8
+R6.3 rift: play ra_riftshot -> e50 sc=8.1
+R6.3 acolyte: play clarity sc=9.5
+R6.3 acolyte: play ac2_drone -> e50 sc=4.9
+R6.3 acolyte: play ac2_festering -> e50 sc=2.2
+R6.4 -: STATE rift 28/62 b0 inc4, acolyte 53/61 b0 inc8 | Crystal Giant 99/189 {weak:2 vulnerable:2} [Refract 11]
+R6.4 rift: play ra_waystone -> eldritch sc=18.3
+R6.4 rift: play ra_shardfall -> e50 sc=13.4
+R6.4 rift: play ra_gatewayarrow sc=7.4
+R6.4 rift: play ra_measure sc=1.9
+R6.4 rift: play ra_riftshot -> e50 sc=10.0
+R6.4 acolyte: play corruptstrike -> e50 sc=16.6
+R6.4 acolyte: play corruptstrike -> e50 sc=15.6
+R6.4 acolyte: play eldritchbite -> e50 sc=8.6
+R6.4 acolyte: play ac2_mutterward -> ranger sc=8.0
+R6.5 -: STATE rift 31/62 b0 inc14, acolyte 55/61 b0 inc0 | Crystal Giant 35/189 {weak:1 vulnerable:1} [Crystal Fist 19]
+R6.5 rift: play ar_crouch -> ranger sc=18.7
+R6.5 rift: play ra_gatewayarrow sc=15.7
+R6.5 rift: play ra_shardfall -> e50 sc=10.0
+R6.5 rift: play ra_riftshot -> e50 sc=8.1
+R6.5 acolyte: play piercingtentacle -> e50 sc=296.0
+R6.5 rift: pick ra_riftlance
+R6.5 acolyte: pick steadfast
+R7.1 -: STATE rift 34/62 b0 inc22, acolyte 58/61 b0 inc12 | Granite Sentinel 83/83 {} [Rumble ], Dwarf Shieldwall 67/67 {} [Shield Wall ], Boulder Hurler 45/45 {} [Rolling Boulder 13], Dwarf Crossbowman 36/36 {} [Armor-Piercing Bolt 13]
+R7.1 rift: play ra_crystalbastion -> ranger sc=53.9
+R7.1 rift: play ra_waystone -> eldritch sc=19.9
+R7.1 rift: play ar_loosearrow -> e59 sc=17.3
+R7.1 rift: play ra_runeforge sc=4.2
+R7.1 acolyte: play piercingtentacle -> e59 sc=51.9
+R7.1 acolyte: play corruptstrike -> e59 sc=34.0
+R7.2 -: STATE rift 34/62 b0 inc11, acolyte 58/61 b0 inc2 | Granite Sentinel 83/83 b9 {etaunt:1} [Slab Smash 12], Dwarf Shieldwall 67/67 b13 {bulwark:20} [Shield Wall ], Dwarf Crossbowman 10/36 {poison:2} [Bolt Spray 3]
+R7.2 rift: play ra_perpetual sc=25.3
+R7.2 rift: play ra_runicresonance sc=4.5
+R7.2 rift: play ra_shardfall -> e58 sc=6.2
+R7.2 rift: play ra_measure sc=0.7
+R7.2 acolyte: play trance sc=6.5
+R7.2 acolyte: play tentaclesorder sc=88.7
+R7.2 acolyte: play ac2_drone -> e58 sc=5.7
+R7.2 acolyte: play steadfast sc=2.7
+R7.3 -: STATE rift 34/62 b0 inc0, acolyte 61/61 b0 inc7 | Granite Sentinel 45/83 {burn:8} [Bedrock ], Dwarf Shieldwall 53/67 b13 {burn:8 bulwark:20} [Hammer 9]
+R7.3 rift: play ra_gatewayarrow sc=19.1
+R7.3 rift: play ra_riftshot -> e58 sc=9.1
+R7.3 rift: play ar_loosearrow -> e60 sc=5.4
+R7.3 rift: play ra_shardvolley sc=7.6
+R7.3 acolyte: play corruptstrike -> e58 sc=17.6
+R7.3 acolyte: play ac2_festering -> e58 sc=13.2
+R7.3 acolyte: play tentacleguard sc=5.3
+R7.4 -: STATE rift 34/62 b0 inc0, acolyte 61/61 b0 inc5 | Dwarf Shieldwall 40/67 {burn:7 weak:2 vulnerable:2} [Hammer 9]
+R7.4 rift: play ra_riftlance -> e60 sc=22.1
+R7.4 rift: play ra_riftshot -> e60 sc=14.6
+R7.4 rift: play ra_shardfall -> e60 sc=258.1
+R7.4 rift: skip reward ra_glintarrow,ra_tracelines,ra_openportal
+R7.4 acolyte: pick ac2_recitation
+R8.4 -: event guild n1 buttons 6 phase event
+R8.4 -: event guild n2 buttons 6 phase event
+R8.4 -: event guild n3 buttons 5 phase event
+R8.4 -: event guild n4 buttons 2 phase event
+R8.4 -: event guild n5 buttons 2 phase event
+R8.4 -: event guild n6 buttons 6 phase event
+R8.4 -: event guild n7 buttons 6 phase event
+R8.4 -: event guild n8 buttons 6 phase event
+R8.4 -: event guild n9 buttons 4 phase event
+R8.4 -: event guild n10 buttons 2 phase event
+R8.4 -: event guild n11 buttons 1 phase event
+R8.4 -: event guild n12 buttons 1 phase event
+R8.4 -: event guild n13 buttons 0 phase event
+R8.4 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R9.4 -: event anomaly n1 buttons 1 phase event
+R9.4 -: event anomaly n2 buttons 67 phase event
+R9.4 -: event anomaly n3 buttons 67 phase event
+R9.4 -: event anomaly n4 buttons 66 phase event
+R9.4 -: event anomaly n5 buttons 66 phase event
+R9.4 -: event anomaly n6 buttons 65 phase event
+R9.4 -: event anomaly n7 buttons 65 phase event
+R9.4 -: event anomaly n8 buttons 64 phase event
+R9.4 -: event anomaly n9 buttons 64 phase event
+R9.4 -: event anomaly n10 buttons 64 phase event
+R9.4 -: event anomaly n11 buttons 63 phase event
+R9.4 -: event anomaly n12 buttons 62 phase event
+R9.4 -: event anomaly n13 buttons 62 phase event
+R9.4 -: event anomaly n14 buttons 61 phase event
+R9.4 -: event anomaly n15 buttons 61 phase event
+R9.4 -: event anomaly n16 buttons 59 phase event
+R9.4 -: event anomaly n17 buttons 59 phase event
+R9.4 -: event anomaly n18 buttons 58 phase event
+R9.4 -: event anomaly n19 buttons 58 phase event
+R9.4 -: event anomaly n20 buttons 57 phase event
+R9.4 -: event anomaly n21 buttons 40 phase event
+R9.4 -: event anomaly n22 buttons 24 phase event
+R9.4 -: event anomaly n23 buttons 24 phase event
+R9.4 -: event anomaly n24 buttons 23 phase event
+R9.4 -: event anomaly n25 buttons 23 phase event
+R9.4 -: event anomaly n26 buttons 22 phase event
+R9.4 -: event anomaly n27 buttons 22 phase event
+R9.4 -: event anomaly n28 buttons 20 phase event
+R9.4 -: event anomaly n29 buttons 20 phase event
+R9.4 -: event anomaly n30 buttons 20 phase event
+R9.4 -: event anomaly n31 buttons 20 phase event
+R9.4 -: event anomaly n32 buttons 20 phase event
+R9.4 -: event anomaly n33 buttons 20 phase event
+R9.4 -: event anomaly n34 buttons 20 phase event
+R9.4 -: event anomaly n35 buttons 20 phase event
+R9.4 -: event anomaly n36 buttons 20 phase event
+R9.4 -: event anomaly n37 buttons 20 phase event
+R9.4 -: event anomaly n38 buttons 19 phase event
+R9.4 -: event anomaly n39 buttons 18 phase event
+R9.4 -: event anomaly n40 buttons 17 phase event
+R10.1 -: STATE rift 60/62 b0 inc0, acolyte 61/61 b0 inc16 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 rift: play ra_riftshot -> e71 sc=10.3
+R10.1 rift: play ar_crouch -> eldritch sc=9.8
+R10.1 rift: play ra_runeforge sc=4.2
+R10.1 rift: play ra_shardfall -> e71 sc=4.3
+R10.1 acolyte: play corruptstrike -> e71 sc=17.6
+R10.1 acolyte: play lucidterror -> e71 sc=16.1
+R10.1 acolyte: play ac2_drone -> e71 sc=5.8
+R10.1 acolyte: play clarity sc=5.4
+R10.2 -: STATE rift 62/62 b0 inc0, acolyte 58/61 b0 inc0 | Vaelor, the Aegis Colossus 274/333 aegis[25,25,25] {aegis:25} [Charging (1/2) ]
+R10.2 rift: play ra_waystone -> eldritch sc=12.6
+R10.2 rift: play ra_gatewayarrow sc=13.9
+R10.2 rift: play ra_riftlance -> e71 sc=8.3
+R10.3 -: STATE rift 62/62 b0 inc0, acolyte 58/61 b0 inc79 | Vaelor, the Aegis Colossus 274/333 aegis[4,25,25] {aegis:4 charging:1} [Annihilation Beam 79]
+R10.3 rift: play ra_riftshot -> e71 sc=15.9
+R10.3 rift: play ra_crystalward sc=14.2
+R10.3 rift: play ar_loosearrow -> e71 sc=135.7
+R10.3 rift: play ra_runicresonance sc=3.6
+R10.3 rift: play ra_kineticinsight sc=0.5
+R10.3 acolyte: play tentacleguard sc=27.9
+R10.3 acolyte: play corruptstrike -> e71 sc=39.4
+R10.3 acolyte: play ac2_festering -> e71 sc=101.9
+R10.3 acolyte: play trance sc=15.0
+R10.3 acolyte: play ac2_recitation sc=1.2
+R10.3 acolyte: play clarity sc=1.4
+R10.3 acolyte: play abyssalbinding sc=3.9
+R10.4 -: STATE rift 62/62 b8 inc44, acolyte 61/61 b0 inc0 | Vaelor, the Aegis Colossus 262/333 {vulnerable:2 poison:5} [Shield Bash 20]
+R10.4 rift: play ra_perpetual sc=20.0
+R10.4 rift: play ra_riftshot -> e71 sc=13.0
+R10.4 rift: play ra_riftshot -> e71 sc=11.1
+R10.4 rift: play ra_displace -> e71 sc=6.3
+R10.4 acolyte: play piercingtentacle -> e71 sc=45.7
+R10.4 acolyte: play eldritchbite -> e71 sc=12.6
+R10.4 acolyte: play steadfast sc=10.8
+R10.5 -: STATE rift 36/62 b0 inc18, acolyte 61/61 b0 inc0 | Vaelor, the Aegis Colossus 176/333 {vulnerable:3 poison:4} [Raise Aegis 16]
+R10.5 rift: play ar_loosearrow -> e71 sc=29.0
+R10.5 rift: play ra_crystalward sc=6.5
+R10.5 rift: play ra_measure sc=2.5
+R10.5 rift: play ar_crouch -> ranger sc=12.3
+R10.6 -: STATE rift 36/62 b6 inc0, acolyte 61/61 b0 inc0 | Vaelor, the Aegis Colossus 166/333 aegis[22,25,25] {vulnerable:2 poison:1 aegis:22} [Charging (1/2) ]
+R10.6 rift: play ra_waystone -> eldritch sc=12.6
+R10.6 rift: play ra_riftshot -> e71 sc=12.9
+R10.6 rift: play ra_displace -> e71 sc=5.6
+R10.6 rift: play ra_shardvolley sc=3.4
+R10.6 acolyte: play steadfast sc=31.5
+R10.6 acolyte: play corruptstrike -> e71 sc=13.5
+R10.6 acolyte: play ac2_drone -> e71 sc=7.6
+R10.6 acolyte: play clarity sc=4.0
+R10.6 acolyte: play ac2_recitation sc=0.8
+R10.6 acolyte: play trance sc=3.3
+R10.6 acolyte: play lucidterror -> e71 sc=3.2
+R10.6 acolyte: play ac2_festering -> e71 sc=41.8
+R10.7 -: STATE rift 36/62 b0 inc0, acolyte 61/61 b0 inc0 | Vaelor, the Aegis Colossus 155/333 {vulnerable:5} [Annihilation Beam 67]
+R10.7 rift: play ar_loosearrow -> e71 sc=68.7
+R10.7 rift: play ra_gatewayarrow sc=18.9
+R10.7 rift: play ra_shardfall -> e71 sc=9.6
+R10.7 rift: play ar_crouch -> eldritch sc=0.7
+R10.7 acolyte: play piercingtentacle -> e71 sc=45.7
+R10.7 acolyte: play corruptstrike -> e71 sc=29.9
+R10.8 -: STATE rift 36/62 b6 inc32, acolyte 61/61 b0 inc0 | Vaelor, the Aegis Colossus 48/333 {weak:2 vulnerable:9 poison:5} [Shield Bash 20]
+R10.8 rift: play ra_riftlance -> e71 sc=33.4
+R10.8 rift: play ra_gatewayarrow sc=23.4
+R10.8 rift: play ar_crouch -> ranger sc=14.2
+R10.8 rift: play ra_riftshot -> e71 sc=8.6
+R10.8 rift: play ra_shardvolley sc=300.4
+R10.8 rift: pick ra_runeheart
+R10.8 acolyte: pick forbiddenone
+R11.1 -: STATE rift 62/62 b6 inc30, acolyte 61/61 b0 inc20 | Dune Burrower 83/83 {} [Burrow ], Needle Cactus 54/54 {} [Long Needle 20], Sun Cactus Mage 54/54 {} [Solar Flare 10]
+R11.1 rift: play ra_gatewayarrow sc=29.1
+R11.1 rift: play ra_shardvolley sc=8.4
+R11.1 rift: play ar_loosearrow -> e78 sc=4.3
+R11.1 rift: play ra_runeforge sc=4.2
+R11.1 acolyte: play piercingtentacle -> e78 sc=52.5
+R11.1 acolyte: play ac2_festering -> e78 sc=13.6
+R11.1 acolyte: play abyssalward -> ranger sc=7.3
+R11.2 -: STATE rift 42/62 b0 inc0, acolyte 51/61 b0 inc43 | Dune Burrower 18/83 b12 {burn:5 intangible:1} [Ambush 23], Needle Cactus 25/54 {} [Needle Shot 20], Sun Cactus Mage 42/54 {} [Bask ]
+R11.2 rift: play ra_runeheart -> e79 sc=167.2
+R11.2 rift: play ra_riftshot -> e77 sc=9.1
+R11.2 rift: play ar_crouch -> eldritch sc=6.8
+R11.2 acolyte: play tentacleguard sc=19.8
+R11.2 acolyte: play corruptstrike -> e77 sc=16.8
+R11.2 acolyte: play lucidterror -> e77 sc=22.5
+R11.2 acolyte: play steadfast sc=10.8
+R11.3 -: STATE rift 44/62 b6 inc11, acolyte 49/61 b0 inc29 | Dune Burrower 17/83 {burn:4} [Sand Fangs 9], Sun Cactus Mage 4/54 b12 {strength:1} [Solar Flare 10]
+R11.3 rift: play ra_waystone -> eldritch sc=24.5
+R11.3 rift: play ra_perpetual sc=12.5
+R11.3 rift: play ra_riftshot -> e78 sc=11.0
+R11.3 rift: play ra_displace -> e78 sc=6.3
+R11.3 acolyte: play ac2_drone -> e77 sc=70.4
+R11.3 acolyte: play corruptstrike -> e77 sc=211.5
+R11.3 acolyte: play eldritchbite -> e78 sc=292.9
+R11.3 rift: pick ra_relaybeacon
+R11.3 acolyte: pick abyssalbinding
+R12.3 -: event oasis n1 buttons 5 phase event
+R12.3 -: event oasis n2 buttons 5 phase event
+R12.3 -: event oasis n3 buttons 4 phase event
+R12.3 -: event oasis n4 buttons 2 phase event
+R12.1 -: STATE rift 62/62 b0 inc21, acolyte 61/61 b0 inc10 | Scarab 33/33 {} [Pinch 11], Sun Cactus Mage 50/50 {} [Solar Flare 10], Brood Worm 53/53 {} [Spawn Scarabs ]
+R12.1 rift: play ra_waystone -> eldritch sc=18.4
+R12.1 rift: play ar_crouch -> ranger sc=6.9
+R12.1 rift: play ra_prismscreen sc=5.2
+R12.1 rift: play ra_runeforge sc=4.2
+R12.1 acolyte: play corruptstrike -> e89 sc=21.7
+R12.1 acolyte: play abyssalbinding sc=7.9
+R12.1 acolyte: play steadfast sc=2.7
+R12.2 -: STATE rift 62/62 b0 inc38, acolyte 61/61 b0 inc32 | Scarab 22/33 {} [Frenzied Bite 6], Scarab 26/26 {c3summon:1} [Pinch 11], Sun Cactus Mage 50/50 {} [Sun Bolt 23], Brood Worm 53/53 b6 {} [Sand Spit 9]
+R12.2 rift: play ra_runeheart -> e89 sc=113.6
+R12.2 rift: play ra_displace -> e87 sc=7.5
+R12.2 rift: play ra_shardvolley sc=7.6
+R12.2 rift: play ra_riftlance -> e87 sc=11.8
+R12.2 acolyte: play ac2_festering -> e87 sc=27.1
+R12.2 acolyte: play ac2_recitation sc=38.8
+R12.2 acolyte: play ac2_recitation sc=18.9
+R12.2 acolyte: play corruptstrike -> e88 sc=24.1
+R12.3 -: STATE rift 61/62 b0 inc29, acolyte 56/61 b0 inc0 | Scarab 20/26 {c3summon:1} [Pinch 11], Brood Worm 53/53 {} [Bite 18]
+R12.3 rift: play ra_gatewayarrow sc=22.6
+R12.3 rift: play ra_riftshot -> e91 sc=5.6
+R12.3 rift: play ar_loosearrow -> e91 sc=18.8
+R12.3 rift: play ra_crystalward sc=1.9
+R12.3 acolyte: play ac2_drone -> e88 sc=12.0
+R12.3 acolyte: play ac2_mutterward -> ranger sc=7.3
+R12.3 acolyte: play eldritchbite -> e88 sc=3.1
+R12.3 acolyte: play clarity sc=2.2
+R12.4 -: STATE rift 55/62 b6 inc10, acolyte 56/61 b0 inc10 | Brood Worm 22/53 {} [Sand Spit 9]
+R12.4 rift: play ra_riftshot -> e88 sc=10.3
+R12.4 rift: play ra_perpetual sc=9.1
+R12.4 rift: play ra_runicresonance sc=0.5
+R12.4 acolyte: play tentacleguard sc=16.7
+R12.4 acolyte: play corruptstrike -> e88 sc=12.8
+R12.4 acolyte: play eldritchbite -> e88 sc=139.5
+R12.4 rift: pick ra_phasebarrier
+R12.4 acolyte: pick ac2_waits
+R13.4 rift: buy ra_eventhorizon
+R13.4 acolyte: buy ac2_silence

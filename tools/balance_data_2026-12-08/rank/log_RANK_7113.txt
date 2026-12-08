@@ -1,0 +1,114 @@
+R1.1 -: STATE deathbringer 60/60 b0 inc14, popidol 60/60 b0 inc10 | Steam Harpooner 30/30 {} [Chain Harpoon 8], Tesla Coil 25/25 {} [Arc Storm 4]
+R1.1 popidol: play sgpose -> singer sc=7.1
+R1.1 popidol: play sghighnote -> e22 sc=6.6
+R1.1 popidol: play sgglitter sc=5.4
+R1.1 popidol: play sgfanwall -> singer sc=3.4
+R1.1 popidol: play sgwarmup sc=2.2
+R1.1 deathbringer: play db2_plaguebite -> e22 sc=6.4
+R1.1 deathbringer: play toxicmist sc=5.6
+R1.1 deathbringer: play toxiccut -> e22 sc=7.1
+R1.2 -: STATE deathbringer 46/60 b0 inc0, popidol 59/60 b0 inc9 | Steam Harpooner 6/30 {dbVir:5 dbInfect:2 poison:3} [Chain Harpoon 8], Tesla Coil 20/25 {poison:1} [Capacitor ]
+R1.2 popidol: play sghighnote -> e22 sc=38.3
+R1.2 popidol: play sgglitter sc=4.5
+R1.2 deathbringer: play stab -> e21 sc=12.8
+R1.2 deathbringer: play stab -> e21 sc=264.5
+R1.2 deathbringer: pick blight
+R1.2 popidol: pick sgsro
+R2.2 -: event fortune n1 buttons 3 phase event
+R2.2 -: event fortune n2 buttons 3 phase event
+R2.2 -: event fortune n3 buttons 4 phase event
+R2.2 -: event fortune n4 buttons 3 phase event
+R2.2 -: event fortune n5 buttons 3 phase event
+R2.2 -: event fortune n6 buttons 3 phase event
+R2.2 -: event fortune n7 buttons 3 phase event
+R2.2 -: event fortune n8 buttons 2 phase event
+R2.2 -: event fortune n9 buttons 2 phase event
+R3.1 -: STATE deathbringer 46/60 b0 inc6, popidol 59/60 b0 inc3 | Brass Golem 71/71 {} [Brass Bulwark ], Steam Medic 34/34 {} [Bellows Puff 5]
+R3.1 popidol: play sghighnote -> e28 sc=8.1
+R3.1 popidol: play sgdancestep sc=5.7
+R3.1 popidol: play sgwarmup sc=3.3
+R3.1 deathbringer: play blight sc=9.6
+R3.1 deathbringer: play stab -> e28 sc=8.5
+R3.1 deathbringer: play taintneedle -> e28 sc=6.8
+R3.1 deathbringer: play taintneedle -> e28 sc=6.8
+R3.1 deathbringer: play evade -> assassin sc=5.7
+R3.2 -: STATE deathbringer 45/60 b0 inc0, popidol 59/60 b0 inc0 | Brass Golem 68/71 b11 {poison:2 bulwark:20} [Clang! ], Steam Medic 4/34 {poison:8} [Warm Steam ]
+R3.2 popidol: play sgglitter sc=28.2
+R3.2 popidol: play sghighnote -> e27 sc=3.9
+R3.2 popidol: play sgcatchyhook -> e27 sc=2.6
+R3.2 deathbringer: play stab -> e27 sc=5.5
+R3.2 deathbringer: play toxiccut -> e27 sc=2.3
+R3.2 deathbringer: play toxicmist sc=1.4
+R3.3 -: STATE deathbringer 45/60 b0 inc0, popidol 59/60 b0 inc0 | Brass Golem 41/71 b8 {poison:13 etaunt:1} [Brass Bulwark ]
+R3.3 popidol: play sghighnote -> e27 sc=4.6
+R3.3 popidol: play sgcatchyhook -> e27 sc=3.0
+R3.3 popidol: play sgdancestep sc=0.9
+R3.3 deathbringer: play stab -> e27 sc=8.2
+R3.3 deathbringer: play taintneedle -> e27 sc=4.7
+R3.3 deathbringer: play taintneedle -> e27 sc=4.7
+R3.3 deathbringer: play blight sc=3.9
+R3.4 -: STATE deathbringer 45/60 b0 inc14, popidol 59/60 b0 inc0 | Brass Golem 6/71 b11 {poison:21 bulwark:20} [Hammer Arm 11]
+R3.4 popidol: play sgpose -> assassin sc=7.4
+R3.4 popidol: play sgpose -> assassin sc=6.8
+R3.4 popidol: play sgwarmup sc=5.0
+R3.4 popidol: play sghighnote -> e27 sc=2.8
+R3.4 popidol: play sgglitter sc=0.6
+R3.4 deathbringer: play db2_poxcloak sc=6.1
+R3.4 deathbringer: play stab -> e27 sc=3.8
+R3.4 deathbringer: pick corrode
+R3.4 popidol: pick sgbackup
+R4.4 deathbringer: upgrade blight
+R4.4 popidol: upgrade sgsro
+R5.1 -: STATE deathbringer 45/60 b0 inc13, popidol 59/60 b0 inc13 | Brass Golem 74/74 {} [Clang! ], The Grand Marionettist 278/278 {puppetmaster:1} [Tangle 13]
+R5.1 popidol: play sgfanwall -> assassin sc=13.1
+R5.1 popidol: play sgpose -> assassin sc=8.0
+R5.1 popidol: play sgglitter sc=3.4
+R5.1 deathbringer: play stab -> e39 sc=9.6
+R5.1 deathbringer: play stab -> e39 sc=7.2
+R5.1 deathbringer: play taintneedle -> e39 sc=5.7
+R5.1 deathbringer: play toxicmist sc=4.4
+R5.2 -: STATE deathbringer 45/60 b0 inc25, popidol 46/60 b0 inc0 | Brass Golem 71/74 b6 {poison:1 etaunt:1} [Brass Bulwark ], The Grand Marionettist 249/278 {puppetmaster:1 poison:4} [Jig 25]
+R5.2 popidol: play sgbackup sc=15.5
+R5.2 popidol: play sgpose -> assassin sc=7.4
+R5.2 popidol: play sghighnote -> e40 sc=3.4
+R5.2 popidol: play sgcatchyhook -> e40 sc=0.6
+R5.2 deathbringer: play blight sc=18.6
+R5.2 deathbringer: play corrode -> e40 sc=6.7
+R5.2 deathbringer: play evade -> assassin sc=6.2
+R5.2 deathbringer: play taintneedle -> e40 sc=4.7
+R5.3 -: STATE deathbringer 40/60 b0 inc22, popidol 46/60 b0 inc22 | Brass Golem 51/74 b8 {poison:10 bulwark:20} [Clang! ], The Grand Marionettist 240/278 b14 {puppetmaster:1 poison:8} [Curtain Call ]
+R5.3 popidol: play sghighnote -> e39 sc=8.1
+R5.3 popidol: play sgwarmup sc=5.0
+R5.3 popidol: play sgdancestep sc=2.6
+R5.3 popidol: play sgpose -> singer sc=9.3
+R5.3 popidol: play sgbackup sc=3.7
+R5.3 deathbringer: play blight sc=19.6
+R5.3 deathbringer: play corrode -> e39 sc=8.1
+R5.3 deathbringer: play toxiccut -> e39 sc=8.6
+R5.3 deathbringer: play taintneedle -> e39 sc=7.8
+R5.4 -: STATE deathbringer 24/60 b0 inc14, popidol 33/60 b0 inc14 | Brass Golem 36/74 b6 {poison:14 etaunt:1} [Brass Bulwark ], The Grand Marionettist 209/278 {puppetmaster:1 poison:19} [Tangle 13]
+R5.4 popidol: play sgsro sc=25.5
+R5.4 popidol: play sgpose -> singer sc=4.8
+R5.4 popidol: play sghighnote -> e40 sc=2.9
+R5.4 popidol: play sgcatchyhook -> e40 sc=1.9
+R5.4 deathbringer: play toxicmist sc=5.6
+R5.4 deathbringer: play taintneedle -> e40 sc=4.7
+R5.4 deathbringer: play db2_plaguebite -> e40 sc=2.6
+R5.5 -: STATE deathbringer 10/60 b0 inc28, popidol 33/60 b0 inc0 | Brass Golem 1/74 b8 {poison:18 dbVir:4 dbInfect:2 bulwark:20} [Clang! ], The Grand Marionettist 188/278 {puppetmaster:1 poison:20} [Jig 25]
+R5.5 popidol: play sghighnote -> e39 sc=9.6
+R5.5 popidol: play sgwarmup sc=4.5
+R5.5 popidol: play sgglitter sc=5.3
+R5.5 deathbringer: play stab -> e39 sc=11.0
+R5.5 deathbringer: play blight sc=8.6
+R5.5 deathbringer: play toxiccut -> e39 sc=7.4
+R5.5 deathbringer: play taintneedle -> e39 sc=6.7
+R5.5 deathbringer: play toxicmist sc=1.4
+R5.6 -: STATE deathbringer DEAD, popidol 33/60 b0 inc33 | The Grand Marionettist 98/278 b14 {puppetmaster:1 poison:55} [Curtain Call ]
+R5.6 popidol: play sghighnote -> e39 sc=6.0
+R5.6 popidol: play sgcatchyhook -> e39 sc=5.2
+R5.6 popidol: play sgdancestep sc=3.0
+R5.7 -: STATE deathbringer DEAD, popidol 11/60 b0 inc16 | The Grand Marionettist 26/278 {puppetmaster:1 poison:54} [Tangle 13]
+R5.7 popidol: play sgwarmup sc=5.0
+R5.7 popidol: play sgdancestep sc=3.0
+R5.7 popidol: play sgsro sc=2.9
+R5.7 popidol: play sgpose -> singer sc=19.8

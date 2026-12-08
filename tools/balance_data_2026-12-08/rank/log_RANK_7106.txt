@@ -1,0 +1,246 @@
+R1.1 -: STATE stormweaver 62/62 b0 inc0, tidecaller 66/66 b0 inc9 | Thornhide Bush 47/47 {} [Spiked Shell ], Briar Brute 61/61 {} [Impaling Thorn 8]
+R1.1 stormweaver: play sw_sparkscreen -> eldritch sc=9.5
+R1.1 stormweaver: play sw_crackleshot -> e22 sc=7.1
+R1.1 stormweaver: play sw_gatheringclouds sc=8.4
+R1.1 stormweaver: play sw_crackleshot -> e22 sc=5.9
+R1.1 stormweaver: play ar_crouch -> eldritch sc=4.5
+R1.1 stormweaver: play sparkarrow sc=2.7
+R1.1 stormweaver: play sparkarrow sc=0.5
+R1.1 stormweaver: play sparkarrow sc=0.5
+R1.1 stormweaver: play sparkarrow sc=1.5
+R1.1 tidecaller: play undertow -> e22 sc=6.8
+R1.1 tidecaller: play summonspawn sc=4.0
+R1.2 -: STATE stormweaver 54/62 b0 inc22, tidecaller 66/66 b0 inc0 | Thornhide Bush 20/47 b11 {} [Thorn Ram 8], Briar Brute 44/61 {} [Cleave 11]
+R1.2 stormweaver: play sw_rainshield -> ranger sc=10.7
+R1.2 stormweaver: play ar_crouch -> ranger sc=8.7
+R1.2 stormweaver: play sw_galeshot -> e22 sc=9.4
+R1.2 stormweaver: play sw_chainvolley -> e22 sc=4.3
+R1.2 stormweaver: play sw_gust sc=3.1
+R1.2 stormweaver: play sparkarrow sc=1.9
+R1.2 tidecaller: play brineshield -> ranger sc=11.0
+R1.2 tidecaller: play eldritchbite -> e22 sc=10.0
+R1.2 tidecaller: play undertow -> e22 sc=8.8
+R1.2 tidecaller: play summonspawn sc=4.0
+R1.2 tidecaller: play fling -> e22 sc=1.3
+R1.3 -: STATE stormweaver 54/62 b0 inc0, tidecaller 66/66 b0 inc0 | Thornhide Bush 17/47 {} [Spiked Shell ]
+R1.3 stormweaver: play sw_crackleshot -> e21 sc=4.2
+R1.3 stormweaver: play sw_crackleshot -> e21 sc=3.6
+R1.3 stormweaver: play sw_galeshot -> e21 sc=7.0
+R1.3 stormweaver: play sw_sparkscreen -> ranger sc=2.0
+R1.3 stormweaver: play sparkarrow sc=3.6
+R1.3 stormweaver: play sparkarrow sc=270.5
+R1.3 stormweaver: pick sw_livecurrent
+R1.3 tidecaller: pick summonexploder
+R2.1 -: STATE stormweaver 48/62 b0 inc3, tidecaller 66/66 b0 inc3 | Oakshield Sapling 59/59 {} [Provoke ], Reed Archer 39/39 {} [Reed Volley 3]
+R2.1 stormweaver: play sw_rainshield -> ranger sc=7.1
+R2.1 stormweaver: play sw_crackleshot -> e41 sc=7.1
+R2.1 stormweaver: play sw_chainvolley -> e41 sc=7.9
+R2.1 stormweaver: play ar_crouch -> eldritch sc=3.5
+R2.1 stormweaver: play sw_galeshot -> e40 sc=5.7
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 tidecaller: play eldritchbite -> e41 sc=9.0
+R2.1 tidecaller: play summonspawn sc=2.8
+R2.1 tidecaller: play summonspawn sc=2.8
+R2.2 -: STATE stormweaver 48/62 b0 inc13, tidecaller 66/66 b0 inc7 | Oakshield Sapling 21/59 b7 {etaunt:1} [Bark Wall ], Reed Archer 20/39 {} [Piercing Reed 11]
+R2.2 stormweaver: play sw_sparkscreen -> ranger sc=11.2
+R2.2 stormweaver: play ar_crouch -> ranger sc=8.3
+R2.2 stormweaver: play sw_gatheringclouds sc=8.4
+R2.2 stormweaver: play sparkarrow sc=2.8
+R2.2 stormweaver: play sw_gust sc=3.1
+R2.2 stormweaver: play sw_crackleshot -> e41 sc=7.9
+R2.2 stormweaver: play sw_livecurrent sc=6.7
+R2.2 stormweaver: play sw_crackleshot -> e41 sc=5.9
+R2.2 stormweaver: play sparkarrow sc=2.6
+R2.2 stormweaver: play sparkarrow sc=2.6
+R2.2 stormweaver: play sparkarrow sc=2.6
+R2.2 stormweaver: play sparkarrow sc=2.6
+R2.2 tidecaller: play fling -> e40 sc=54.6
+R2.2 tidecaller: play undertow -> e41 sc=8.8
+R2.2 stormweaver: pick sw_weatheredstance
+R2.2 tidecaller: pick tentaclewall
+R3.1 -: STATE stormweaver 48/62 b0 inc24, tidecaller 66/66 b0 inc16 | Briarblade 102/102 {} [Thorn Lunge 16], Thornblade 102/102 {} [Whirling Thorns 8]
+R3.1 stormweaver: play sw_sparkscreen -> ranger sc=13.1
+R3.1 stormweaver: play sw_rainshield -> ranger sc=11.2
+R3.1 stormweaver: play sw_weatheredstance -> ranger sc=14.2
+R3.1 stormweaver: play sw_crackleshot -> e56 sc=8.0
+R3.1 stormweaver: play sw_chainvolley -> e56 sc=4.3
+R3.1 stormweaver: play sparkarrow sc=2.6
+R3.1 stormweaver: play sparkarrow sc=2.6
+R3.1 stormweaver: play sparkarrow sc=2.6
+R3.1 tidecaller: play undertow -> e57 sc=13.2
+R3.1 tidecaller: play brineshield -> eldritch sc=12.1
+R3.1 tidecaller: play brineshield -> ranger sc=9.2
+R3.1 tidecaller: play abyssalward -> eldritch sc=5.6
+R3.1 tidecaller: play abyssalward -> eldritch sc=1.4
+R3.2 -: STATE stormweaver 48/62 b0 inc21, tidecaller 66/66 b0 inc18 | Briarblade 84/102 {} [Cross Cut 21], Thornblade 81/102 {} [Backstab 18]
+R3.2 stormweaver: play ar_crouch -> ranger sc=10.4
+R3.2 stormweaver: play sw_crackleshot -> e56 sc=11.2
+R3.2 stormweaver: play ar_crouch -> ranger sc=12.7
+R3.2 stormweaver: play sw_galeshot -> e56 sc=5.7
+R3.2 stormweaver: play sw_livecurrent sc=3.1
+R3.2 stormweaver: play sw_gatheringclouds sc=7.3
+R3.2 stormweaver: play sparkarrow sc=3.7
+R3.2 stormweaver: play sparkarrow sc=2.6
+R3.2 stormweaver: play sparkarrow sc=2.6
+R3.2 stormweaver: play sparkarrow sc=2.6
+R3.2 tidecaller: play tentaclewall sc=9.5
+R3.2 tidecaller: play undertow -> e56 sc=5.5
+R3.2 tidecaller: play summonspawn sc=2.8
+R3.2 tidecaller: play summonspawn sc=2.8
+R3.3 -: STATE stormweaver 39/62 b0 inc0, tidecaller 56/66 b0 inc11 | Briarblade 41/102 {} [Vine Parry ], Thornblade 67/102 {} [Venom Thorn 11]
+R3.3 stormweaver: play sw_sparkscreen -> eldritch sc=10.4
+R3.3 stormweaver: play sw_crackleshot -> e56 sc=11.2
+R3.3 stormweaver: play ar_crouch -> eldritch sc=11.1
+R3.3 stormweaver: play sw_chainvolley -> e56 sc=5.4
+R3.3 stormweaver: play sw_gust sc=3.1
+R3.3 stormweaver: play sw_gatheringclouds sc=7.3
+R3.3 stormweaver: play sparkarrow sc=2.6
+R3.3 stormweaver: play sparkarrow sc=2.6
+R3.3 stormweaver: play sparkarrow sc=2.6
+R3.3 stormweaver: play sparkarrow sc=2.6
+R3.3 tidecaller: play eldritchbite -> e56 sc=9.0
+R3.3 tidecaller: play summonspawn sc=2.8
+R3.4 -: STATE stormweaver 39/62 b0 inc11, tidecaller 54/66 b0 inc13 | Thornblade 41/102 {strength:2} [Whirling Thorns 8]
+R3.4 stormweaver: play ar_crouch -> ranger sc=10.1
+R3.4 stormweaver: play sw_weatheredstance -> eldritch sc=8.5
+R3.4 stormweaver: play sw_crackleshot -> e57 sc=10.4
+R3.4 stormweaver: play sw_galeshot -> e57 sc=4.7
+R3.4 stormweaver: play sw_livecurrent sc=3.1
+R3.4 stormweaver: play sw_rainshield -> ranger sc=14.0
+R3.4 stormweaver: play sparkarrow sc=2.6
+R3.4 stormweaver: play sparkarrow sc=2.6
+R3.4 stormweaver: play sparkarrow sc=2.6
+R3.4 stormweaver: play sparkarrow sc=2.6
+R3.4 tidecaller: play undertow -> e57 sc=13.4
+R3.4 tidecaller: play fling -> e57 sc=303.4
+R3.4 stormweaver: pick sw_brewingtempest
+R3.4 tidecaller: pick maelstrom
+R4.4 -: event forge n1 buttons 1 phase event
+R4.4 -: event forge n2 buttons 27 phase event
+R4.4 -: event forge n3 buttons 27 phase event
+R4.4 -: event forge n4 buttons 26 phase event
+R4.4 -: event forge n5 buttons 26 phase event
+R4.4 -: event forge n6 buttons 25 phase event
+R4.4 -: event forge n7 buttons 25 phase event
+R4.4 -: event forge n8 buttons 24 phase event
+R4.4 -: event forge n9 buttons 24 phase event
+R4.4 -: event forge n10 buttons 24 phase event
+R4.4 -: event forge n11 buttons 24 phase event
+R4.4 -: event forge n12 buttons 24 phase event
+R4.4 -: event forge n13 buttons 24 phase event
+R4.4 -: event forge n14 buttons 24 phase event
+R4.4 -: event forge n15 buttons 22 phase event
+R4.4 -: event forge n16 buttons 20 phase event
+R4.4 -: event forge n17 buttons 18 phase event
+R4.4 -: event forge n18 buttons 17 phase event
+R4.4 -: event forge n19 buttons 17 phase event
+R4.4 -: event forge n20 buttons 17 phase event
+R4.4 -: event forge n21 buttons 17 phase event
+R4.4 -: event forge n22 buttons 16 phase event
+R4.4 -: event forge n23 buttons 16 phase event
+R4.4 -: event forge n24 buttons 15 phase event
+R4.4 -: event forge n25 buttons 14 phase event
+R4.4 -: event forge n26 buttons 13 phase event
+R4.4 -: event forge n27 buttons 12 phase event
+R4.4 -: event forge n28 buttons 11 phase event
+R4.4 -: event forge n29 buttons 11 phase event
+R4.4 -: event forge n30 buttons 10 phase event
+R4.4 -: event forge n31 buttons 10 phase event
+R4.4 -: event forge n32 buttons 9 phase event
+R4.4 -: event forge n33 buttons 9 phase event
+R4.4 -: event forge n34 buttons 9 phase event
+R4.4 -: event forge n35 buttons 9 phase event
+R4.4 -: event forge n36 buttons 9 phase event
+R4.4 -: event forge n37 buttons 9 phase event
+R4.4 -: event forge n38 buttons 7 phase event
+R4.4 -: event forge n39 buttons 6 phase event
+R4.4 -: event forge n40 buttons 5 phase event
+R5.4 stormweaver: upgrade sw_brewingtempest
+R5.4 tidecaller: upgrade maelstrom
+R7.4 stormweaver: upgrade sw_livecurrent
+R7.4 tidecaller: upgrade summonexploder
+R8.1 -: STATE stormweaver 39/62 b0 inc35, tidecaller 54/66 b0 inc0 | Elder Thornwood 261/261 {} [Root Smash 29]
+R8.1 stormweaver: play sw_sparkscreen -> ranger sc=30.1
+R8.1 stormweaver: play sw_livecurrent sc=4.7
+R8.1 stormweaver: play sw_rainshield -> ranger sc=27.7
+R8.1 stormweaver: play sw_gust sc=3.1
+R8.1 stormweaver: play sw_gatheringclouds sc=3.7
+R8.1 tidecaller: play brineshield -> ranger sc=19.6
+R8.1 tidecaller: play abyssalward -> ranger sc=12.9
+R8.1 tidecaller: play undertow -> e86 sc=7.2
+R8.2 -: STATE stormweaver 26/62 b0 inc10, tidecaller 50/66 b0 inc10 | Elder Thornwood 240/261 {} [Thorn Barrage 10]
+R8.2 stormweaver: play ar_crouch -> ranger sc=16.0
+R8.2 stormweaver: play sw_weatheredstance -> eldritch sc=9.1
+R8.2 stormweaver: play sw_brewingtempest sc=12.2
+R8.2 stormweaver: play sw_crackleshot -> e86 sc=1.7
+R8.2 tidecaller: play brineshield -> ranger sc=20.7
+R8.2 tidecaller: play maelstrom sc=6.5
+R8.2 tidecaller: play summonspawn sc=2.8
+R8.2 tidecaller: play undertow -> e86 sc=1.5
+R8.3 -: STATE stormweaver 26/62 b0 inc0, tidecaller 34/66 b0 inc0 | Elder Thornwood 199/261 {poison:3} [Barkskin ]
+R8.3 stormweaver: play sw_gatheringclouds sc=6.8
+R8.3 stormweaver: play sw_sparkscreen -> ranger sc=5.1
+R8.3 stormweaver: play sw_chainvolley -> e86 sc=14.0
+R8.3 stormweaver: play sw_livecurrent sc=6.1
+R8.3 stormweaver: play sw_gust sc=3.4
+R8.3 stormweaver: play sw_sparkscreen -> ranger sc=6.6
+R8.3 stormweaver: play sw_crackleshot -> e86 sc=6.6
+R8.3 stormweaver: play sw_rainshield -> ranger sc=1.6
+R8.3 stormweaver: play sparkarrow sc=2.4
+R8.3 tidecaller: play maelstrom sc=4.1
+R8.3 tidecaller: play summonspawn sc=2.8
+R8.4 -: STATE stormweaver 28/62 b0 inc45, tidecaller 26/66 b0 inc0 | Elder Thornwood 122/261 b37 {poison:6} [Root Smash 29]
+R8.4 stormweaver: play sw_weatheredstance -> ranger sc=6.6
+R8.4 stormweaver: play sw_gatheringclouds sc=5.2
+R8.4 stormweaver: play sw_livecurrent sc=8.6
+R8.4 stormweaver: play ar_crouch -> ranger sc=14.0
+R8.4 stormweaver: play sw_gust sc=3.4
+R8.4 tidecaller: play brineshield -> ranger sc=23.3
+R8.4 tidecaller: play abyssalward -> ranger sc=34.0
+R8.4 tidecaller: play summonspawn sc=2.8
+R8.5 -: STATE stormweaver 5/62 b0 inc11, tidecaller 26/66 b0 inc11 | Elder Thornwood 116/261 {poison:5} [Thorn Barrage 10]
+R8.5 stormweaver: play sw_sparkscreen -> ranger sc=23.6
+R8.5 stormweaver: play sw_weatheredstance -> ranger sc=35.9
+R8.5 stormweaver: play sw_rainshield -> eldritch sc=22.9
+R8.5 stormweaver: play sw_gatheringclouds sc=5.2
+R8.5 stormweaver: play sw_gust sc=3.4
+R8.5 tidecaller: play brineshield -> eldritch sc=16.3
+R8.5 tidecaller: play fling -> e86 sc=4.2
+R8.6 -: STATE stormweaver 5/62 b0 inc0, tidecaller 26/66 b0 inc0 | Elder Thornwood 63/261 {poison:4} [Barkskin ]
+R8.6 stormweaver: play sw_livecurrent sc=5.0
+R8.6 stormweaver: play sw_rainshield -> eldritch sc=3.3
+R8.6 stormweaver: play sw_weatheredstance -> ranger sc=4.2
+R8.6 stormweaver: play sw_crackleshot -> e86 sc=10.3
+R8.6 stormweaver: play ar_crouch -> eldritch sc=0.5
+R8.6 tidecaller: play undertow -> e86 sc=11.1
+R8.6 tidecaller: play eldritchbite -> e86 sc=9.7
+R8.6 tidecaller: play summonspawn sc=4.5
+R8.6 tidecaller: play summonspawn sc=4.0
+R8.6 stormweaver: pick sw_arcflood
+R8.6 tidecaller: pick deepcurrent
+R9.1 -: STATE stormweaver 5/62 b0 inc25, tidecaller 26/66 b0 inc16 | Bramblefist Vine 64/64 {} [Twin Lash 8], Pinecone Sniper 39/39 {} [Pinecone Shot 12], Thistle Sorcerer 32/32 {} [Thistle Storm 5], Spore Shaman 36/36 {} [Fungal Bolt 10], Dewdrop Lily 36/36 {} [Dew Splash 5]
+R9.1 stormweaver: play sw_sparkscreen -> eldritch sc=23.0
+R9.1 stormweaver: play sw_rainshield -> eldritch sc=17.4
+R9.1 stormweaver: play sw_crackleshot -> e114 sc=13.6
+R9.1 stormweaver: play sw_livecurrent sc=4.7
+R9.1 stormweaver: play sw_galeshot -> e114 sc=5.7
+R9.1 stormweaver: play sw_gatheringclouds sc=8.4
+R9.1 stormweaver: play sparkarrow sc=3.7
+R9.1 stormweaver: play sw_gust sc=3.1
+R9.1 stormweaver: play sparkarrow sc=3.7
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.1 tidecaller: play maelstrom sc=101.1
+R9.1 tidecaller: play brineshield -> eldritch sc=14.6
+R9.2 -: STATE stormweaver DEAD, tidecaller 13/66 b0 inc31 | Bramblefist Vine 21/64 {poison:3} [Twin Lash 8], Pinecone Sniper 4/39 {poison:3} [Needle Pierce 11], Thistle Sorcerer 12/32 {poison:3} [Spine Nova 3], Spore Shaman 9/36 {poison:3} [Fungal Bolt 10], Dewdrop Lily 14/36 {poison:3} [Morning Dew ]
+R9.2 tidecaller: play undertow -> e111 sc=36.4
+R9.2 tidecaller: play eldritchbite -> e110 sc=45.5
+R9.2 tidecaller: play brineshield -> eldritch sc=41.6
+R9.3 -: STATE stormweaver DEAD, tidecaller 5/66 b0 inc17 | Bramblefist Vine 32/64 {poison:2} [Wild Swing 13], Thistle Sorcerer 23/32 {poison:2} [Barbed Bolt 12], Dewdrop Lily 19/36 {poison:2} [Dew Mend ]
+R9.3 tidecaller: play tentaclewall sc=20.5
+R9.3 tidecaller: play undertow -> e114 sc=6.7
+R9.3 tidecaller: play summonspawn sc=2.8
+R9.3 tidecaller: play summonspawn sc=2.8

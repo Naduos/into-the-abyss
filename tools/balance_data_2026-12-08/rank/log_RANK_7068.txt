@@ -1,0 +1,263 @@
+R1.1 -: STATE druid 68/68 b0 inc0, popidol 60/60 b0 inc15 | Dune Stalker 37/37 {} [Find the Gap 4], Scorpion Stinger 27/27 {} [Tail Strike 9]
+R1.1 popidol: play sgdancestep sc=7.4
+R1.1 popidol: play sghighnote -> e22 sc=6.6
+R1.1 popidol: play sgglitter sc=5.4
+R1.1 popidol: play sgcatchyhook -> e22 sc=3.2
+R1.1 druid: play dbarkskin -> singer sc=7.2
+R1.1 druid: play c3_ursswipe -> e22 sc=6.5
+R1.1 druid: play arcanepulse -> e22 sc=1.8
+R1.1 druid: play sp_deer -> mage sc=0.4
+R1.2 -: STATE druid 68/68 b0 inc9, popidol 52/60 b0 inc22 | Dune Stalker 3/37 {} [Sand Slash 4], Scorpion Stinger 24/27 {} [Impaling Sting 8]
+R1.2 popidol: play sghighnote -> e22 sc=47.2
+R1.2 popidol: play sgfanwall -> mage sc=10.1
+R1.2 popidol: play sgpose -> singer sc=7.6
+R1.2 popidol: play sgpose -> singer sc=2.8
+R1.2 popidol: play sgwarmup sc=2.2
+R1.2 druid: play c3_illomen -> e21 sc=6.1
+R1.2 druid: play callbear sc=6.0
+R1.2 druid: play sp_deer -> singer sc=3.8
+R1.2 druid: play callraven sc=1.1
+R1.2 druid: play sp_bear -> mage sc=3.5
+R1.2 druid: play sp_raven sc=2.0
+R1.2 druid: play arcanepulse -> e21 sc=10.0
+R1.2 druid: play c3_illomen -> e21 sc=4.2
+R1.3 -: STATE druid 68/68 b0 inc9, popidol 54/60 b0 inc0 | Scorpion Stinger 24/27 {vulnerable:3} [Tail Strike 9]
+R1.3 popidol: play sghighnote -> e21 sc=10.1
+R1.3 popidol: play sgcatchyhook -> e21 sc=7.5
+R1.3 druid: pick c3_attune
+R1.3 popidol: pick sgblowkiss
+R2.1 -: STATE druid 68/68 b0 inc6, popidol 54/60 b0 inc3 | Scarab Shieldback 65/65 {} [Carapace ], Aloe Healer 35/35 {} [Sap Splash 5]
+R2.1 popidol: play sgblowkiss -> e36 sc=11.8
+R2.1 popidol: play sghighnote -> e37 sc=6.6
+R2.1 popidol: play sghighnote -> e37 sc=6.6
+R2.1 popidol: play sgdancestep sc=2.6
+R2.1 druid: play callbear sc=7.4
+R2.1 druid: play arcanepulse -> e36 sc=7.1
+R2.1 druid: play naturestouch -> singer sc=3.7
+R2.1 druid: play sp_bear -> mage sc=3.5
+R2.1 druid: play sp_deer -> singer sc=1.4
+R2.2 -: STATE druid 68/68 b0 inc11, popidol 60/60 b0 inc0 | Scarab Shieldback 53/65 b11 {bulwark:25} [Pinch 7], Aloe Healer 35/35 {} [Sap Splash 5]
+R2.2 popidol: play sgwarmup sc=5.0
+R2.2 popidol: play sgglitter sc=5.0
+R2.2 popidol: play sgcatchyhook -> e36 sc=6.5
+R2.2 popidol: play sgfanwall -> mage sc=3.6
+R2.2 druid: play sp_bear -> mage sc=0.4
+R2.3 -: STATE druid 68/68 b0 inc0, popidol 60/60 b0 inc0 | Scarab Shieldback 53/65 {} [Click Taunt ]
+R2.3 popidol: play sghighnote -> e37 sc=7.1
+R2.3 popidol: play sgcatchyhook -> e37 sc=5.0
+R2.3 popidol: play sgdancestep sc=1.2
+R2.3 druid: play c3_ursswipe -> e37 sc=6.7
+R2.3 druid: play c3_illomen -> e37 sc=6.1
+R2.3 druid: play sp_bear -> mage sc=0.4
+R2.4 -: STATE druid 68/68 b0 inc11, popidol 60/60 b0 inc0 | Scarab Shieldback 33/65 b7 {vulnerable:1 etaunt:1} [Horn Charge 12]
+R2.4 popidol: play sgwarmup sc=5.0
+R2.4 popidol: play sghighnote -> e37 sc=8.0
+R2.4 popidol: play sgglitter sc=4.5
+R2.4 druid: play sp_bear -> singer sc=2.5
+R2.4 druid: play dbarkskin -> singer sc=1.5
+R2.4 druid: play c3_shroudfeath -> singer sc=1.2
+R2.5 -: STATE druid 57/68 b0 inc0, popidol 60/60 b0 inc0 | Scarab Shieldback 33/65 {} [Carapace ]
+R2.5 popidol: play sghighnote -> e37 sc=5.1
+R2.5 popidol: play sgcatchyhook -> e37 sc=7.0
+R2.5 druid: pick healingrain
+R2.5 popidol: pick sgshowgoeson
+R3.5 druid: upgrade c3_attune
+R3.5 popidol: upgrade sgshowgoeson
+R4.1 -: STATE druid 57/68 b0 inc51, popidol 60/60 b0 inc27 | Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17], Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17], Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17]
+R4.1 popidol: play sghighnote -> e60 sc=283.9
+R4.1 popidol: play sgblowkiss -> e59 sc=33.2
+R4.1 popidol: play sgpose -> mage sc=11.6
+R4.1 popidol: play sgdancestep sc=5.4
+R4.1 popidol: play sgwarmup sc=2.2
+R4.1 popidol: play sgcatchyhook -> e59 sc=245.7
+R4.1 druid: play c3_shroudfeath -> mage sc=8.2
+R4.1 druid: play naturestouch -> mage sc=5.7
+R4.1 druid: play c3_illomen -> e58 sc=4.4
+R4.1 druid: play callraven sc=4.2
+R4.1 druid: play sp_deer -> mage sc=4.7
+R4.1 druid: play c3_ursswipe -> e58 sc=6.7
+R4.1 druid: play sp_raven sc=2.0
+R4.2 -: STATE druid 59/68 b0 inc0, popidol 55/60 b0 inc93 | Mirage Djinn 144/161 b10 {vulnerable:1 intangible:1} [Mirage Strike 31], Mirage Djinn 144/161 b10 {vulnerable:1 intangible:1} [Mirage Strike 31], Mirage Djinn 144/161 b10 {vulnerable:1 intangible:1} [Mirage Strike 31]
+R4.2 popidol: play sghighnote -> e67 sc=215.5
+R4.2 popidol: play sgpose -> singer sc=14.5
+R4.2 popidol: play sgfanwall -> singer sc=12.2
+R4.2 popidol: play sgshowgoeson sc=6.3
+R4.2 druid: play arcanepulse -> e66 sc=301.1
+R4.2 druid: play callbear sc=25.0
+R4.2 druid: play dbarkskin -> singer sc=8.1
+R4.2 druid: play healingrain sc=6.1
+R4.2 druid: play sp_bear -> mage sc=2.4
+R4.2 druid: play sp_raven sc=2.0
+R4.3 -: STATE druid 63/68 b0 inc17, popidol 47/60 b0 inc17 | Mirage Djinn 144/161 {} [Sand Blast 10]
+R4.3 popidol: play sgblowkiss -> e58 sc=29.5
+R4.3 popidol: play sghighnote -> e58 sc=10.1
+R4.3 popidol: play sgfanwall -> mage sc=6.2
+R4.3 popidol: play sgglitter sc=3.4
+R4.3 druid: play c3_ursswipe -> e58 sc=9.1
+R4.3 druid: play arcanepulse -> e58 sc=6.9
+R4.3 druid: play sp_bear -> singer sc=3.4
+R4.3 druid: play c3_shroudfeath -> mage sc=0.7
+R4.4 -: STATE druid 63/68 b0 inc16, popidol 37/60 b0 inc7 | Mirage Djinn 117/161 {} [Sandstorm Curse 17]
+R4.4 popidol: play sghighnote -> e58 sc=9.1
+R4.4 popidol: play sgpose -> singer sc=6.6
+R4.4 popidol: play sgdancestep sc=6.2
+R4.4 popidol: play sgwarmup sc=3.4
+R4.4 popidol: play sgcatchyhook -> e58 sc=7.4
+R4.4 popidol: play sgpose -> mage sc=0.6
+R4.4 druid: play healingrain sc=10.4
+R4.4 druid: play naturestouch -> singer sc=6.0
+R4.4 druid: play c3_illomen -> e58 sc=5.6
+R4.4 druid: play sp_bear -> mage sc=4.0
+R4.5 -: STATE druid 57/68 b0 inc0, popidol 46/60 b0 inc99 | Mirage Djinn 63/161 b10 {vulnerable:1 intangible:1} [Mirage Strike 31], Mirage Djinn 63/161 b10 {vulnerable:1 intangible:1} [Mirage Strike 31], Mirage Djinn 63/161 b10 {vulnerable:1 intangible:1} [Mirage Strike 31]
+R4.5 popidol: play sghighnote -> e81 sc=121.0
+R4.5 popidol: play sgcatchyhook -> e80 sc=227.7
+R4.5 popidol: play sgdancestep sc=7.6
+R4.5 popidol: play sgfanwall -> singer sc=4.7
+R4.5 popidol: play sgwarmup sc=2.2
+R4.5 popidol: play sgpose -> singer sc=4.7
+R4.5 druid: play dbarkskin -> singer sc=12.3
+R4.5 druid: play c3_ursswipe -> e58 sc=6.9
+R4.5 druid: play sp_bear -> singer sc=5.9
+R4.5 druid: play arcanepulse -> e58 sc=3.7
+R4.5 druid: play c3_shroudfeath -> mage sc=0.6
+R4.6 -: STATE druid 57/68 b0 inc19, popidol 33/60 b0 inc19 | Mirage Djinn 51/161 {} [Sand Blast 10]
+R4.6 popidol: play sgblowkiss -> e58 sc=47.7
+R4.6 popidol: play sghighnote -> e58 sc=8.1
+R4.6 popidol: play sgpose -> singer sc=6.2
+R4.6 popidol: play sgglitter sc=4.4
+R4.6 druid: play naturestouch -> singer sc=8.8
+R4.6 druid: play arcanepulse -> e58 sc=8.4
+R4.6 druid: play manabarrier -> singer sc=5.5
+R4.6 druid: play c3_shroudfeath -> singer sc=5.0
+R4.6 druid: play sp_bear -> mage sc=2.4
+R4.7 -: STATE druid 46/68 b0 inc17, popidol 38/60 b0 inc7 | Mirage Djinn 36/161 {} [Sandstorm Curse 17]
+R4.7 popidol: play sgblowkiss -> e58 sc=31.9
+R4.7 popidol: play sghighnote -> e58 sc=12.1
+R4.7 popidol: play sghighnote -> e58 sc=10.1
+R4.7 popidol: play sgglitter sc=6.9
+R4.7 druid: play c3_ursswipe -> e58 sc=12.8
+R4.7 druid: play naturestouch -> mage sc=7.4
+R4.7 druid: play c3_illomen -> e58 sc=6.1
+R4.7 druid: play sp_bear -> mage sc=3.4
+R4.8 -: STATE druid 51/68 b0 inc0, popidol 34/60 b0 inc108 | Mirage Djinn 10/161 b10 {vulnerable:1 intangible:1} [Mirage Strike 31], Mirage Djinn 10/161 b10 {vulnerable:1 intangible:1} [Mirage Strike 31], Mirage Djinn 10/161 b10 {vulnerable:1 intangible:1} [Mirage Strike 31]
+R4.8 popidol: play sgcatchyhook -> e87 sc=67.9
+R4.8 popidol: play sgwarmup sc=5.0
+R4.8 popidol: play sgdancestep sc=3.1
+R4.8 popidol: play sgfanwall -> mage sc=1.1
+R4.8 popidol: play sgpose -> mage sc=1.0
+R4.8 popidol: play sgpose -> mage sc=0.5
+R4.8 druid: play healingrain sc=5.1
+R4.8 druid: play sp_bear -> singer sc=2.7
+R4.8 druid: play c3_shroudfeath -> singer sc=1.3
+R4.9 -: STATE druid 55/68 b0 inc45, popidol 38/60 b0 inc45 | Mirage Djinn 10/161 {intangible:1} [Sand Blast 10], Mirage Djinn 10/161 {intangible:1} [Sand Blast 10]
+R4.9 popidol: play sgcatchyhook -> e88 sc=240.1
+R4.9 druid: pick spiritselect
+R4.9 popidol: pick sgstadium
+R5.9 -: event forge n1 buttons 1 phase event
+R5.9 -: event forge n2 buttons 25 phase event
+R5.9 -: event forge n3 buttons 25 phase event
+R5.9 -: event forge n4 buttons 25 phase event
+R5.9 -: event forge n5 buttons 25 phase event
+R5.9 -: event forge n6 buttons 24 phase event
+R5.9 -: event forge n7 buttons 23 phase event
+R5.9 -: event forge n8 buttons 22 phase event
+R5.9 -: event forge n9 buttons 22 phase event
+R5.9 -: event forge n10 buttons 21 phase event
+R5.9 -: event forge n11 buttons 21 phase event
+R5.9 -: event forge n12 buttons 20 phase event
+R5.9 -: event forge n13 buttons 20 phase event
+R5.9 -: event forge n14 buttons 18 phase event
+R5.9 -: event forge n15 buttons 18 phase event
+R5.9 -: event forge n16 buttons 18 phase event
+R5.9 -: event forge n17 buttons 18 phase event
+R5.9 -: event forge n18 buttons 18 phase event
+R5.9 -: event forge n19 buttons 18 phase event
+R5.9 -: event forge n20 buttons 17 phase event
+R5.9 -: event forge n21 buttons 16 phase event
+R5.9 -: event forge n22 buttons 16 phase event
+R5.9 -: event forge n23 buttons 16 phase event
+R5.9 -: event forge n24 buttons 16 phase event
+R5.9 -: event forge n25 buttons 14 phase event
+R5.9 -: event forge n26 buttons 13 phase event
+R5.9 -: event forge n27 buttons 12 phase event
+R5.9 -: event forge n28 buttons 11 phase event
+R5.9 -: event forge n29 buttons 11 phase event
+R5.9 -: event forge n30 buttons 10 phase event
+R5.9 -: event forge n31 buttons 10 phase event
+R5.9 -: event forge n32 buttons 9 phase event
+R5.9 -: event forge n33 buttons 8 phase event
+R5.9 -: event forge n34 buttons 8 phase event
+R5.9 -: event forge n35 buttons 7 phase event
+R5.9 -: event forge n36 buttons 6 phase event
+R5.9 -: event forge n37 buttons 6 phase event
+R5.9 -: event forge n38 buttons 6 phase event
+R5.9 -: event forge n39 buttons 6 phase event
+R5.9 -: event forge n40 buttons 6 phase event
+R6.9 -: event arena n1 buttons 3 phase event
+R6.1 -: STATE druid 55/68 b0 inc6, popidol 38/60 b0 inc6 | Cactus Warlord 237/237 {} [Whirling Scimitars 8], Scarab Queen 214/214 {} [Lay Eggs ]
+R6.1 popidol: play sghighnote -> e107 sc=8.6
+R6.1 popidol: play sgshowgoeson sc=8.6
+R6.1 popidol: play sgblowkiss -> e107 sc=4.1
+R6.1 popidol: play sgwarmup sc=2.2
+R6.1 druid: play healingrain sc=10.0
+R6.1 druid: play c3_ursswipe -> e106 sc=7.2
+R6.1 druid: play c3_illomen -> e106 sc=4.4
+R6.2 -: STATE druid 55/68 b0 inc10, popidol 36/60 b0 inc23 | Cactus Warlord 230/237 {vulnerable:1} [Spine Lance 19], Scarab Queen 206/214 b19 {} [Acid Spray 13], Scarab Egg 14/14 {c3summon:1} [Incubating ], Scarab Egg 14/14 {c3summon:1} [Incubating ]
+R6.2 popidol: play sgpose -> singer sc=15.0
+R6.2 popidol: play sgglitter sc=12.8
+R6.2 popidol: play sgpose -> singer sc=12.0
+R6.2 druid: play manabarrier -> singer sc=10.2
+R6.2 druid: play naturestouch -> singer sc=7.9
+R6.2 druid: play sp_bear -> singer sc=5.7
+R6.2 druid: play spiritselect sc=2.8
+R6.2 druid: m2pick bear
+R6.2 druid: play naturestouch -> singer sc=5.5
+R6.2 druid: play dbarkskin -> singer sc=4.8
+R6.3 -: STATE druid 45/68 b0 inc24, popidol 46/60 b0 inc12 | Cactus Warlord 230/237 {} [Desert Fury 11], Scarab Queen 206/214 {} [Royal Mandible 15], Scarab Egg 9/14 {c3summon:1} [Incubating ], Scarab Egg 9/14 {c3summon:1} [Incubating ]
+R6.3 popidol: play sghighnote -> e110 sc=45.7
+R6.3 popidol: play sgglitter sc=14.6
+R6.3 popidol: play sgcatchyhook -> e110 sc=39.6
+R6.3 popidol: play sgdancestep sc=20.7
+R6.3 popidol: play sgwarmup sc=3.4
+R6.3 popidol: play sghighnote -> e109 sc=38.1
+R6.3 druid: play c3_shroudfeath -> singer sc=32.0
+R6.3 druid: play healingrain sc=25.2
+R6.3 druid: play sp_bear -> singer sc=8.7
+R6.3 druid: play manabarrier -> mage sc=8.0
+R6.3 druid: play arcanepulse -> e107 sc=4.5
+R6.3 druid: play c3_attune sc=1.0
+R6.4 -: STATE druid 44/68 b0 inc18, popidol 14/60 b0 inc13 | Cactus Warlord 180/237 {strength:1} [Whirling Scimitars 8], Scarab Queen 194/214 b26 {} [Lay Eggs ]
+R6.4 popidol: play sgpose -> singer sc=57.8
+R6.4 popidol: play sgblowkiss -> e106 sc=29.1
+R6.4 popidol: play sgstadium sc=1.1
+R6.4 druid: play naturestouch -> singer sc=28.4
+R6.4 druid: play naturestouch -> singer sc=8.1
+R6.4 druid: play c3_ursswipe -> e106 sc=4.9
+R6.4 druid: play sp_bear -> mage sc=5.0
+R6.4 druid: play c3_illomen -> e106 sc=4.4
+R6.5 -: STATE druid 33/68 b0 inc36, popidol 31/60 b0 inc15 | Cactus Warlord 172/237 {vulnerable:1 strength:1} [Spine Lance 19], Scarab Queen 194/214 b19 {} [Acid Spray 13], Scarab Egg 14/14 {c3summon:1} [Incubating ], Scarab Egg 14/14 {c3summon:1} [Incubating ]
+R6.5 popidol: play sgblowkiss -> e106 sc=59.9
+R6.5 popidol: play sgfanwall -> mage sc=37.3
+R6.5 popidol: play sghighnote -> e123 sc=12.1
+R6.5 popidol: play sgcatchyhook -> e123 sc=38.5
+R6.5 druid: play dbarkskin -> singer sc=50.8
+R6.5 druid: play healingrain sc=30.4
+R6.5 druid: play c3_shroudfeath -> mage sc=12.9
+R6.5 druid: play sp_bear -> singer sc=8.7
+R6.6 -: STATE druid 22/68 b0 inc47, popidol 14/60 b0 inc5 | Cactus Warlord 130/237 {strength:1} [Desert Fury 11], Scarab Queen 194/214 {} [Royal Mandible 15], Scarab Egg 14/14 {c3summon:1} [Incubating ]
+R6.6 popidol: play sgpose -> singer sc=21.6
+R6.6 popidol: play sghighnote -> e107 sc=5.6
+R6.6 popidol: play sgdancestep sc=1.2
+R6.6 popidol: play sgglitter sc=12.3
+R6.6 druid: play naturestouch -> singer sc=14.3
+R6.6 druid: play c3_ursswipe -> e107 sc=9.2
+R6.6 druid: play arcanepulse -> e107 sc=7.8
+R6.6 druid: play c3_illomen -> e106 sc=5.6
+R6.6 druid: play sp_bear -> mage sc=3.2
+R6.6 druid: play manabarrier -> mage sc=4.1
+R6.7 -: STATE druid DEAD, popidol 14/60 b0 inc29 | Royal Scarab 18/18 {c3summon:1 strength:1} [Pinch 6], Cactus Warlord 125/237 {vulnerable:1 strength:2} [Whirling Scimitars 8], Scarab Queen 174/214 b26 {ice:2} [Lay Eggs ]
+R6.7 popidol: play sgblowkiss -> e106 sc=20.1
+R6.7 popidol: play sgpose -> singer sc=16.4
+R6.7 popidol: play sgfanwall -> singer sc=17.5
+R6.7 popidol: play sgwarmup sc=3.9
+R6.7 popidol: play sgcatchyhook -> e133 sc=3.9

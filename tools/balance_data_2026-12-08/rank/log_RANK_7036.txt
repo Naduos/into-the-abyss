@@ -1,0 +1,203 @@
+R1.1 -: STATE deadeye 62/62 b0 inc19, celestial 68/68 b0 inc3 | Piston Brute 63/63 {} [Double Stroke 6], Steam Medic 30/30 {} [Bellows Puff 4]
+R1.1 deadeye: play de_overwatch -> ranger sc=13.2
+R1.1 deadeye: play ar_crouch -> ranger sc=9.9
+R1.1 deadeye: play ar_crouch -> ranger sc=6.1
+R1.1 deadeye: play de_steadyshot -> e22 sc=4.4
+R1.1 deadeye: play de_finishing -> e22 sc=1.2
+R1.1 celestial: play manabarrier -> ranger sc=6.7
+R1.1 celestial: play holyspark -> e22 sc=5.5
+R1.2 -: STATE deadeye 61/62 b0 inc13, celestial 65/68 b0 inc0 | Piston Brute 35/63 {} [Piston Slam 11], Steam Medic 21/30 {} [Warm Steam ]
+R1.2 deadeye: play de_tagshot -> e22 sc=10.8
+R1.2 deadeye: play de_lightfeet -> ranger sc=11.2
+R1.2 deadeye: play de_spotglass -> e22 sc=7.5
+R1.2 deadeye: play ar_loosearrow -> e22 sc=7.2
+R1.2 deadeye: play ar_loosearrow -> e22 sc=5.3
+R1.2 deadeye: play de_steadyshot -> e22 sc=3.5
+R1.2 celestial: play starlit -> mage sc=9.2
+R1.2 celestial: play manabarrier -> ranger sc=7.3
+R1.2 celestial: play holyspark -> e22 sc=7.0
+R1.2 celestial: play sacredflame -> e22 sc=22.2
+R1.2 celestial: play celmend -> ranger sc=2.1
+R1.2 celestial: play celmend -> ranger sc=5.9
+R1.3 -: STATE deadeye 62/62 b0 inc5, celestial 68/68 b0 inc3 | Steam Medic 26/30 {} [Bellows Puff 4]
+R1.3 deadeye: play de_tagshot -> e21 sc=10.8
+R1.3 deadeye: play de_overwatch -> mage sc=9.7
+R1.3 deadeye: play de_lightfeet -> ranger sc=3.0
+R1.3 deadeye: play ar_crouch -> ranger sc=4.4
+R1.3 celestial: play holyspark -> e21 sc=7.0
+R1.3 celestial: play sacredflame -> e21 sc=6.0
+R1.3 celestial: play guidinglight sc=2.8
+R1.3 celestial: play celmend -> ranger sc=1.1
+R1.3 deadeye: pick de_lowprofile
+R1.3 celestial: pick constellation
+R2.3 -: event arena n1 buttons 3 phase event
+R2.1 -: STATE deadeye 62/62 b0 inc6, celestial 68/68 b0 inc19 | Spring-Heel Stalker 50/50 {} [Spring Leap 14], Steam Medic 35/35 {} [Bellows Puff 5]
+R2.1 deadeye: play de_overwatch -> mage sc=13.2
+R2.1 deadeye: play de_lowprofile -> mage sc=13.3
+R2.1 deadeye: play de_spotglass -> e27 sc=9.5
+R2.1 deadeye: play ar_crouch -> mage sc=8.0
+R2.1 deadeye: play de_steadyshot -> e27 sc=5.4
+R2.1 deadeye: play de_finishing -> e27 sc=2.9
+R2.1 celestial: play manabarrier -> mage sc=6.7
+R2.1 celestial: play holyspark -> e27 sc=6.5
+R2.1 celestial: play constellation -> mage sc=4.3
+R2.2 -: STATE deadeye 56/62 b0 inc3, celestial 68/68 b0 inc6 | Spring-Heel Stalker 14/50 {mark:10} [Smoke Puff ], Steam Medic 26/35 {} [Bellows Puff 5]
+R2.2 deadeye: play de_tagshot -> e27 sc=11.8
+R2.2 deadeye: play de_lightfeet -> mage sc=10.4
+R2.2 deadeye: play ar_loosearrow -> e27 sc=7.2
+R2.2 deadeye: play ar_loosearrow -> e27 sc=4.4
+R2.2 deadeye: play ar_crouch -> mage sc=1.4
+R2.2 celestial: play starlit -> ranger sc=9.5
+R2.2 celestial: play holyspark -> e28 sc=6.0
+R2.2 celestial: play sacredflame -> e28 sc=4.5
+R2.2 celestial: play celmend -> ranger sc=4.3
+R2.2 celestial: play celmend -> ranger sc=5.9
+R2.2 celestial: play guidinglight sc=1.6
+R2.3 -: STATE deadeye 62/62 b0 inc0, celestial 68/68 b0 inc0 | Steam Medic 15/35 {} [Warm Steam ]
+R2.3 deadeye: play de_tagshot -> e28 sc=12.8
+R2.3 deadeye: play de_finishing -> e28 sc=261.6
+R2.3 deadeye: pick de_headshot
+R2.3 celestial: pick eternalstar
+R4.3 -: event pawn n1 buttons 4 phase event
+R4.3 -: event pawn n2 buttons 16 phase event
+R4.3 -: event pawn n3 buttons 14 phase event
+R4.3 -: event pawn n4 buttons 14 phase event
+R4.3 -: event pawn n5 buttons 13 phase event
+R4.3 -: event pawn n6 buttons 12 phase event
+R5.1 -: STATE deadeye 62/62 b0 inc14, celestial 68/68 b0 inc13 | Clockwork Spider 48/48 {} [Needle Bite 13], The Steam Dreadnought 271/271 {} [Grind 13]
+R5.1 deadeye: play de_lowprofile -> ranger sc=11.0
+R5.1 deadeye: play ar_loosearrow -> e36 sc=7.4
+R5.1 deadeye: play ar_crouch -> ranger sc=7.5
+R5.1 deadeye: play ar_loosearrow -> e36 sc=6.2
+R5.1 deadeye: play de_finishing -> e35 sc=2.3
+R5.1 celestial: play eternalstar -> ranger sc=10.7
+R5.1 celestial: play constellation -> ranger sc=5.2
+R5.1 celestial: play sacredflame -> e36 sc=3.2
+R5.2 -: STATE deadeye 62/62 b0 inc18, celestial 55/68 b0 inc22 | Clockwork Spider 31/48 {} [Needle Bite 13], The Steam Dreadnought 260/271 b25 {mark:5} [Piston Punch 14]
+R5.2 deadeye: play de_tagshot -> e36 sc=15.4
+R5.2 deadeye: play de_overwatch -> mage sc=15.1
+R5.2 deadeye: play de_lightfeet -> ranger sc=10.3
+R5.2 deadeye: play ar_crouch -> ranger sc=5.8
+R5.2 deadeye: play de_steadyshot -> e36 sc=5.4
+R5.2 celestial: play celmend -> mage sc=10.5
+R5.2 celestial: play starlit -> mage sc=16.0
+R5.2 celestial: play celmend -> e36 sc=9.4
+R5.2 celestial: play holyspark -> e36 sc=39.6
+R5.2 celestial: play holyspark -> e35 sc=4.6
+R5.3 -: STATE deadeye 62/62 b0 inc32, celestial 58/68 b0 inc0 | The Steam Dreadnought 251/271 {mark:5} [Steamroll 25]
+R5.3 deadeye: play de_headshot -> e35 sc=23.2
+R5.3 deadeye: play de_tagshot -> e35 sc=9.6
+R5.3 celestial: play starlit -> mage sc=15.0
+R5.3 celestial: play sacredflame -> e35 sc=17.5
+R5.3 celestial: play holyspark -> e35 sc=9.3
+R5.3 celestial: play manabarrier -> ranger sc=7.0
+R5.3 celestial: play astralremedy -> ranger sc=0.4
+R5.4 -: STATE deadeye 51/62 b0 inc36, celestial 67/68 b0 inc36 | The Steam Dreadnought 189/271 {mark:15} [Full Steam! 22]
+R5.4 deadeye: play de_steadyshot -> e35 sc=4.7
+R5.4 deadeye: play de_lowprofile -> ranger sc=5.8
+R5.4 deadeye: play de_lightfeet -> ranger sc=17.0
+R5.4 deadeye: play ar_crouch -> ranger sc=11.2
+R5.4 deadeye: play ar_crouch -> ranger sc=9.2
+R5.4 celestial: play celmend -> ranger sc=16.0
+R5.4 celestial: play celmend -> e35 sc=10.6
+R5.4 celestial: play holyspark -> e35 sc=9.3
+R5.4 celestial: play holyspark -> e35 sc=9.3
+R5.4 celestial: play manabarrier -> ranger sc=7.2
+R5.5 -: STATE deadeye 53/62 b0 inc0, celestial 34/68 b0 inc0 | The Steam Dreadnought 150/271 {mark:20 vulnerable:2} [Venting ]
+R5.5 deadeye: play de_headshot -> e35 sc=84.1
+R5.5 deadeye: play de_finishing -> e35 sc=39.0
+R5.5 celestial: play starlit -> mage sc=16.3
+R5.5 celestial: play celmend -> e35 sc=261.8
+R5.5 deadeye: pick de_brothers
+R5.5 celestial: pick greatermend
+R6.5 deadeye: upgrade de_headshot
+R7.5 -: event tram n1 buttons 3 phase event
+R8.5 -: event replicator n1 buttons 5 phase event
+R8.5 -: event replicator n2 buttons 17 phase event
+R8.5 -: event replicator n3 buttons 16 phase event
+R8.5 -: event replicator n4 buttons 16 phase event
+R8.5 -: event replicator n5 buttons 15 phase event
+R8.5 -: event replicator n6 buttons 15 phase event
+R8.5 -: event replicator n7 buttons 14 phase event
+R8.5 -: event replicator n8 buttons 13 phase event
+R10.1 -: STATE deadeye 62/62 b0 inc30, celestial 67/68 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 deadeye: play de_tagshot -> e46 sc=15.9
+R10.1 deadeye: play de_overwatch -> ranger sc=15.1
+R10.1 deadeye: play ar_crouch -> ranger sc=9.8
+R10.1 deadeye: play de_brothers sc=7.1
+R10.1 celestial: play eternalstar -> mage sc=12.0
+R10.1 celestial: play manabarrier -> ranger sc=7.1
+R10.1 celestial: play holyspark -> e46 sc=5.3
+R10.2 -: STATE deadeye 46/62 b0 inc0, celestial 59/68 b0 inc31 | Saw Arm 35/57 {mark:10} [Buzzsaw 21], Grabber Arm 52/52 {} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 43/52 {} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.2 deadeye: play de_headshot -> e46 sc=86.0
+R10.2 deadeye: play de_lowprofile -> ranger sc=5.0
+R10.2 celestial: play greatermend -> ranger sc=16.6
+R10.2 celestial: play celmend -> mage sc=13.4
+R10.2 celestial: play celmend -> e47 sc=7.4
+R10.2 celestial: play holyspark -> e47 sc=7.3
+R10.3 -: STATE deadeye 60/62 b0 inc17, celestial 63/68 b0 inc9 | Grabber Arm 34/52 {} [Standby ], Archimedes Gearheart 357/357 {rebuildsaw:2 mark:5} [Directing ], Cannon Arm 43/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Patch Up ]
+R10.3 deadeye: play de_headshot -> e45 sc=27.2
+R10.3 deadeye: play buddy33 sc=6.5
+R10.3 deadeye: play de_finishing -> e45 sc=4.9
+R10.3 deadeye: play de_lightfeet -> ranger sc=2.9
+R10.3 celestial: play starlit -> mage sc=9.2
+R10.3 celestial: play holyspark -> e47 sc=7.8
+R10.3 celestial: play manabarrier -> ranger sc=6.6
+R10.3 celestial: play holyspark -> e47 sc=4.3
+R10.4 -: STATE deadeye 51/62 b0 inc21, celestial 68/68 b0 inc19 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 52/52 b12 {} [Haul In 10], Archimedes Gearheart 310/357 {mark:5} [Directing ], Cannon Arm 43/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.4 deadeye: play de_overwatch -> ranger sc=13.2
+R10.4 deadeye: play de_tagshot -> e46 sc=14.7
+R10.4 deadeye: play de_lowprofile -> ranger sc=14.0
+R10.4 deadeye: play ar_crouch -> ranger sc=7.6
+R10.4 deadeye: play de_steadyshot -> e46 sc=5.4
+R10.4 celestial: play greatermend -> ranger sc=14.7
+R10.4 celestial: play celmend -> ranger sc=7.1
+R10.4 celestial: play sacredflame -> e46 sc=16.3
+R10.4 celestial: play celmend -> e46 sc=9.4
+R10.4 celestial: play manabarrier -> ranger sc=5.7
+R10.5 -: STATE deadeye 59/62 b0 inc40, celestial 60/68 b0 inc19 | Saw Arm 34/74 {mk2:1 mark:15} [Buzzsaw 27], Grabber Arm 43/52 {} [Standby ], Archimedes Gearheart 310/357 {mark:5} [Directing ], Cannon Arm 34/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.5 deadeye: play de_headshot -> e48 sc=121.7
+R10.5 deadeye: play ar_loosearrow -> e46 sc=5.3
+R10.5 celestial: play starlit -> ranger sc=10.5
+R10.5 celestial: play greatermend -> mage sc=13.8
+R10.5 celestial: play celmend -> e46 sc=9.4
+R10.6 -: STATE deadeye 35/62 b0 inc0, celestial 68/68 b0 inc41 | Saw Arm 16/74 {mk2:1 mark:15} [Buzzsaw 27], Grabber Arm 43/52 {} [Haul In 10], Archimedes Gearheart 310/357 {mark:5 rebuildcannon:2} [Directing ], Repair Arm 43/43 {} [Standby ]
+R10.6 deadeye: play de_headshot -> e45 sc=27.2
+R10.6 deadeye: play de_tagshot -> e46 sc=10.6
+R10.6 celestial: play celmend -> ranger sc=10.2
+R10.6 celestial: play holyspark -> e46 sc=7.5
+R10.6 celestial: play holyspark -> e46 sc=80.4
+R10.6 celestial: play sacredflame -> e47 sc=3.2
+R10.7 -: STATE deadeye 44/62 b0 inc0, celestial 57/68 b0 inc17 | Grabber Arm 38/52 {} [Standby ], Archimedes Gearheart 278/357 {mark:5 rebuildcannon:1 rebuildsaw:2} [Steam Jet 14], Repair Arm 43/43 {} [Patch Up ]
+R10.7 deadeye: play de_overwatch -> mage sc=7.8
+R10.7 deadeye: play ar_loosearrow -> e49 sc=7.4
+R10.7 deadeye: play de_finishing -> e45 sc=3.2
+R10.7 deadeye: play de_lightfeet -> ranger sc=3.0
+R10.7 celestial: play greatermend -> ranger sc=18.1
+R10.7 celestial: play starlit -> mage sc=15.9
+R10.7 celestial: play sacredflame -> e45 sc=16.4
+R10.7 celestial: play holyspark -> e47 sc=10.0
+R10.8 -: STATE deadeye 58/62 b0 inc26, celestial 48/68 b0 inc28 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 52/52 b12 {} [Haul In 10], Archimedes Gearheart 238/357 b71 {mark:5} [Directing ], Cannon Arm 68/68 {mk2:1} [Back-Row Shell 23], Repair Arm 37/43 {} [Standby ]
+R10.8 deadeye: play de_headshot -> e48 sc=27.0
+R10.8 deadeye: play de_tagshot -> e46 sc=9.6
+R10.8 deadeye: play ar_loosearrow -> e46 sc=5.3
+R10.8 celestial: play celmend -> mage sc=27.7
+R10.8 celestial: play celmend -> mage sc=40.0
+R10.8 celestial: play holyspark -> e46 sc=17.5
+R10.9 -: STATE deadeye 26/62 b0 inc52, celestial 11/68 b0 inc0 | Saw Arm 39/74 {mk2:1 overclocked:1 mark:10} [Buzzsaw 27], Grabber Arm 52/52 {overclocked:1} [Haul In 10], Archimedes Gearheart 238/357 {mark:5 dome:63} [Directing ], Cannon Arm 38/68 {mk2:1 overclocked:1} [Standby ], Repair Arm 37/43 {overclocked:1} [Standby ]
+R10.9 deadeye: play de_headshot -> e46 sc=184.3
+R10.9 deadeye: play de_lightfeet -> ranger sc=2.9
+R10.9 celestial: play greatermend -> ranger sc=42.4
+R10.9 celestial: play celmend -> mage sc=28.8
+R10.9 celestial: play holyspark -> e47 sc=14.6
+R10.9 celestial: play holyspark -> e47 sc=8.5
+R10.10 -: STATE deadeye 24/62 b0 inc31, celestial 19/68 b0 inc48 | Grabber Arm 34/52 {overclocked:1} [Standby ], Archimedes Gearheart 238/357 {mark:5 dome:41} [Dome Pulse 11], Cannon Arm 38/68 {mk2:1 overclocked:1} [Back-Row Shell 23], Repair Arm 37/43 {overclocked:1} [Patch Up ]
+R10.10 deadeye: play de_headshot -> e47 sc=25.2
+R10.10 deadeye: play ar_loosearrow -> e47 sc=25.4
+R10.10 celestial: play celmend -> ranger sc=22.2
+R10.10 celestial: play starlit -> ranger sc=22.2
+R10.10 celestial: play sacredflame -> e48 sc=5.0
+R10.10 celestial: play manabarrier -> ranger sc=0.8
+R10.11 -: STATE deadeye 5/62 b0 inc34, celestial DEAD | Archimedes Gearheart 238/357 {mark:5 dome:40} [Directing ], Cannon Arm 68/68 b12 {mk2:1 overclocked:1} [Back-Row Shell 23], Repair Arm 37/43 {overclocked:1} [Patch Up ]
+R10.11 deadeye: play de_headshot -> e49 sc=31.4
+R10.11 deadeye: play de_tagshot -> e49 sc=23.2

@@ -1,0 +1,6 @@
+HARD	hard	-	assassin,ranger	0,2	6012
+HARDM	hard	tightPockets,inflation,shortFuse	assassin,ranger	0,2	6012
+HARD	hard	-	singer,mage,brawler	2,2,1	6013
+HARDM	hard	tightPockets,inflation,shortFuse	singer,mage,brawler	2,2,1	6013
+HARD	hard	-	brawler,mage,singer,assassin	2,0,2,1	6014
+HARDM	hard	tightPockets,inflation,shortFuse	brawler,mage,singer,assassin	2,0,2,1	6014

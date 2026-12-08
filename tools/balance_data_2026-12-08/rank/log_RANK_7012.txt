@@ -1,0 +1,239 @@
+R1.1 -: STATE thief 60/60 b0 inc17, rift 62/62 b0 inc5 | Saguaro Brute 54/54 {} [Flurry 5], Dust Devil 25/25 {} [Sandblast 4]
+R1.1 thief: play precision -> e22 sc=10.9
+R1.1 thief: play evade -> assassin sc=5.4
+R1.1 thief: play duckroll -> assassin sc=5.0
+R1.1 thief: play th2_knucklebones -> e22 sc=1.2
+R1.1 rift: play ar_loosearrow -> e22 sc=38.1
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 rift: play ra_shardfall -> e21 sc=3.1
+R1.1 rift: play ar_crouch -> assassin sc=1.2
+R1.2 -: STATE thief 60/60 b0 inc13, rift 61/62 b0 inc0 | Saguaro Brute 47/54 {} [Scimitar Cleave 11]
+R1.2 thief: play th2_luckydodge -> assassin sc=9.3
+R1.2 thief: play cointoss sc=2.4
+R1.2 thief: play precision -> e21 sc=8.6
+R1.2 thief: play tcheapshot -> e21 sc=0.6
+R1.2 thief: play stab -> e21 sc=5.4
+R1.2 rift: play ra_waystone -> assassin sc=18.9
+R1.2 rift: play ra_riftshot -> e21 sc=11.7
+R1.2 rift: play ra_riftshot -> e21 sc=9.3
+R1.2 rift: play ra_shardvolley sc=4.3
+R1.2 rift: play ra_measure sc=0.7
+R1.2 rift: play ar_loosearrow -> e21 sc=3.2
+R1.3 -: STATE thief 60/60 b0 inc13, rift 57/62 b0 inc0 | Saguaro Brute 9/54 {} [Scimitar Cleave 11]
+R1.3 thief: play th2_luckydodge -> assassin sc=10.4
+R1.3 thief: play evade -> assassin sc=5.8
+R1.3 thief: play th2_knucklebones -> e21 sc=3.9
+R1.3 thief: play cointoss sc=2.4
+R1.3 thief: play stab -> e21 sc=286.5
+R1.3 thief: pick fence
+R1.3 rift: pick ra_kineticinsight
+R2.3 thief: upgrade fence
+R2.3 rift: upgrade ra_kineticinsight
+R3.3 -: event forge n1 buttons 1 phase event
+R3.3 -: event forge n2 buttons 21 phase event
+R3.3 -: event forge n3 buttons 21 phase event
+R3.3 -: event forge n4 buttons 21 phase event
+R3.3 -: event forge n5 buttons 20 phase event
+R3.3 -: event forge n6 buttons 20 phase event
+R3.3 -: event forge n7 buttons 19 phase event
+R3.3 -: event forge n8 buttons 18 phase event
+R3.3 -: event forge n9 buttons 18 phase event
+R3.3 -: event forge n10 buttons 18 phase event
+R3.3 -: event forge n11 buttons 18 phase event
+R3.3 -: event forge n12 buttons 17 phase event
+R3.3 -: event forge n13 buttons 16 phase event
+R3.3 -: event forge n14 buttons 15 phase event
+R3.3 -: event forge n15 buttons 15 phase event
+R3.3 -: event forge n16 buttons 14 phase event
+R3.3 -: event forge n17 buttons 14 phase event
+R3.3 -: event forge n18 buttons 13 phase event
+R3.3 -: event forge n19 buttons 13 phase event
+R3.3 -: event forge n20 buttons 13 phase event
+R3.3 -: event forge n21 buttons 12 phase event
+R3.3 -: event forge n22 buttons 12 phase event
+R3.3 -: event forge n23 buttons 12 phase event
+R3.3 -: event forge n24 buttons 11 phase event
+R3.3 -: event forge n25 buttons 11 phase event
+R3.3 -: event forge n26 buttons 11 phase event
+R3.3 -: event forge n27 buttons 10 phase event
+R3.3 -: event forge n28 buttons 8 phase event
+R3.3 -: event forge n29 buttons 7 phase event
+R3.3 -: event forge n30 buttons 6 phase event
+R3.3 -: event forge n31 buttons 6 phase event
+R3.3 -: event forge n32 buttons 6 phase event
+R3.3 -: event forge n33 buttons 6 phase event
+R3.3 -: event forge n34 buttons 6 phase event
+R3.3 -: event forge n35 buttons 6 phase event
+R3.3 -: event forge n36 buttons 6 phase event
+R3.3 -: event forge n37 buttons 5 phase event
+R3.3 -: event forge n38 buttons 4 phase event
+R3.3 -: event forge n39 buttons 3 phase event
+R3.3 -: event forge n40 buttons 2 phase event
+R4.3 -: event arena n1 buttons 3 phase event
+R4.1 -: STATE thief 60/60 b0 inc4, rift 57/62 b0 inc23 | Needle Cactus 36/36 {} [Long Needle 13], Dust Djinn 39/39 {} [Sand Splash 7]
+R4.1 thief: play precision -> e29 sc=10.9
+R4.1 thief: play fence sc=6.7
+R4.1 thief: play evade -> ranger sc=6.5
+R4.1 thief: play th2_knucklebones -> e28 sc=3.2
+R4.1 thief: play cointoss sc=2.4
+R4.1 thief: play duckroll -> ranger sc=5.9
+R4.1 rift: play ra_waystone -> assassin sc=13.9
+R4.1 rift: play ar_crouch -> ranger sc=7.9
+R4.1 rift: play ra_runeforge sc=4.2
+R4.1 rift: play ra_crystalward sc=3.0
+R4.1 rift: play ra_measure sc=0.7
+R4.1 rift: play ra_kineticinsight sc=9.5
+R4.2 -: STATE thief 60/60 b0 inc0, rift 57/62 b0 inc15 | Needle Cactus 28/36 {} [Long Needle 13], Dust Djinn 39/39 {} [Dust Curse ]
+R4.2 thief: play stab -> e28 sc=10.0
+R4.2 thief: play th2_luckydodge -> ranger sc=6.9
+R4.2 thief: play th2_knucklebones -> e28 sc=3.2
+R4.2 thief: play tcheapshot -> e28 sc=4.2
+R4.2 thief: play pickpocket -> e28 sc=0.7
+R4.2 rift: play ra_shardvolley sc=43.8
+R4.2 rift: play ra_riftshot -> e29 sc=23.2
+R4.2 rift: play ra_riftshot -> e29 sc=10.3
+R4.2 rift: play ar_loosearrow -> e29 sc=270.1
+R4.2 thief: pick th2_rabbitsfoot
+R4.2 rift: pick ra_runeheart
+R5.1 -: STATE thief 60/60 b0 inc0, rift 57/62 b0 inc0 | Scarab Queen 204/204 {} [Lay Eggs ]
+R5.1 thief: play stab -> e35 sc=10.0
+R5.1 thief: play fence sc=4.8
+R5.1 thief: play cointoss sc=2.4
+R5.1 rift: play ra_runeheart -> e35 sc=18.1
+R5.1 rift: play ra_waystone -> assassin sc=12.7
+R5.1 rift: play ra_kineticinsight sc=8.4
+R5.1 rift: play ra_runeforge sc=4.2
+R5.2 -: STATE thief 60/60 b0 inc13, rift 57/62 b0 inc7 | Scarab Queen 165/204 b18 {} [Acid Spray 13], Scarab Egg 13/13 {c3summon:1} [Incubating ], Scarab Egg 13/13 {c3summon:1} [Incubating ]
+R5.2 thief: play precision -> e37 sc=48.2
+R5.2 thief: play duckroll -> assassin sc=9.0
+R5.2 thief: play th2_knucklebones -> e38 sc=4.7
+R5.2 thief: play pickpocket -> e38 sc=6.9
+R5.2 rift: play ra_shardvolley sc=40.5
+R5.2 rift: play ra_crystalward sc=10.1
+R5.2 rift: play ra_riftshot -> e35 sc=8.3
+R5.2 rift: play ar_loosearrow -> e35 sc=4.3
+R5.2 rift: play ar_crouch -> assassin sc=1.4
+R5.2 rift: play ra_measure sc=0.7
+R5.3 -: STATE thief 60/60 b0 inc5, rift 56/62 b0 inc20 | Scarab Queen 152/204 {} [Royal Mandible 14]
+R5.3 thief: play th2_luckydodge -> ranger sc=14.8
+R5.3 thief: play duckroll -> ranger sc=9.8
+R5.3 thief: play tcheapshot -> e35 sc=8.2
+R5.3 thief: play th2_knucklebones -> e35 sc=7.9
+R5.3 thief: play evade -> ranger sc=6.2
+R5.3 rift: play ra_waystone -> assassin sc=16.9
+R5.3 rift: play ra_shardvolley sc=5.2
+R5.3 rift: play ra_shardfall -> e35 sc=4.6
+R5.3 rift: play ra_riftshot -> e35 sc=19.9
+R5.3 rift: play ar_loosearrow -> e35 sc=4.3
+R5.3 rift: play ra_measure sc=0.7
+R5.4 -: STATE thief 55/60 b0 inc4, rift 51/62 b0 inc4 | Scarab Queen 104/204 b25 {strength:1} [Lay Eggs ]
+R5.4 thief: play precision -> e35 sc=10.4
+R5.4 thief: play stab -> e35 sc=4.5
+R5.4 thief: play cointoss sc=2.4
+R5.4 thief: play th2_luckydodge -> ranger sc=6.2
+R5.4 thief: play th2_rabbitsfoot sc=1.2
+R5.4 thief: play th2_knucklebones -> e35 sc=7.0
+R5.4 rift: play ra_runeheart -> e35 sc=18.1
+R5.4 rift: play ra_waystone -> assassin sc=16.9
+R5.4 rift: play ra_riftshot -> e35 sc=11.0
+R5.5 -: STATE thief 51/60 b0 inc11, rift 47/62 b0 inc18 | Scarab Queen 64/204 b18 {strength:1} [Acid Spray 13], Scarab Egg 13/13 {c3summon:1} [Incubating ], Scarab Egg 13/13 {c3summon:1} [Incubating ]
+R5.5 thief: play duckroll -> ranger sc=11.9
+R5.5 thief: play evade -> ranger sc=7.9
+R5.5 thief: play stab -> e40 sc=5.0
+R5.5 thief: play tcheapshot -> e40 sc=18.3
+R5.5 thief: play pickpocket -> e39 sc=5.7
+R5.5 rift: play ra_shardfall -> e39 sc=48.0
+R5.5 rift: play ra_riftshot -> e35 sc=15.7
+R5.5 rift: play ra_riftshot -> e35 sc=9.1
+R5.5 rift: play ra_crystalward sc=5.8
+R5.5 rift: play ar_loosearrow -> e35 sc=6.2
+R5.5 rift: play ra_measure sc=0.7
+R5.6 -: STATE thief 48/60 b0 inc25, rift 44/62 b0 inc7 | Scarab Queen 46/204 {strength:1} [Royal Mandible 14]
+R5.6 thief: play th2_knucklebones -> e35 sc=7.9
+R5.6 thief: play stab -> e35 sc=5.5
+R5.6 thief: play tcheapshot -> e35 sc=4.2
+R5.6 thief: play pickpocket -> e35 sc=6.9
+R5.6 rift: play ra_runeheart -> e35 sc=346.6
+R5.6 rift: play ra_riftshot -> e35 sc=337.6
+R5.6 thief: pick th2_letitride
+R5.6 rift: pick ra_glyphbarrage
+R7.1 -: STATE thief 48/60 b0 inc36, rift 44/62 b0 inc0 | Barrel Cactus Guard 92/92 {} [Needle Ram 16], Dust Djinn 46/46 {} [Whirl 16]
+R7.1 thief: play duckroll -> assassin sc=21.6
+R7.1 thief: play fence sc=9.3
+R7.1 thief: play tcheapshot -> e51 sc=9.2
+R7.1 thief: play th2_knucklebones -> e51 sc=8.2
+R7.1 rift: play ra_riftshot -> e51 sc=6.4
+R7.1 rift: play ra_runeforge sc=4.2
+R7.1 rift: play ra_glyphbarrage -> e51 sc=4.7
+R7.1 rift: play ra_shardvolley sc=3.6
+R7.1 rift: play ra_measure sc=2.5
+R7.1 rift: play ra_kineticinsight sc=8.4
+R7.2 -: STATE thief 21/60 b0 inc0, rift 42/62 b0 inc0 | Barrel Cactus Guard 88/92 {} [Spiny Wall ], Dust Djinn 8/46 {} [Dust Curse ]
+R7.2 thief: play pickpocket -> e51 sc=26.4
+R7.2 thief: play precision -> e52 sc=12.3
+R7.2 thief: play cointoss sc=2.4
+R7.2 thief: play th2_rabbitsfoot sc=1.2
+R7.2 thief: play th2_letitride -> e52 sc=16.1
+R7.2 rift: play ra_waystone -> assassin sc=12.0
+R7.2 rift: play ra_riftshot -> e52 sc=9.5
+R7.3 -: STATE thief 15/60 b0 inc15, rift 40/62 b0 inc0 | Barrel Cactus Guard 36/92 b16 {poison:7} [Spine Swipe 13]
+R7.3 thief: play cointoss sc=2.4
+R7.3 thief: play duckroll -> assassin sc=41.7
+R7.3 thief: play th2_rabbitsfoot sc=1.7
+R7.3 thief: play evade -> assassin sc=22.7
+R7.3 rift: play ra_runeheart -> e52 sc=39.6
+R7.3 rift: play ra_glyphbarrage -> e52 sc=256.4
+R7.3 thief: pick tcheapshot
+R7.3 rift: pick ra_crystalward
+R8.3 -: event caravan n1 buttons 3 phase event
+R9.1 -: STATE thief 15/60 b0 inc28, rift 36/62 b0 inc8 | Scorpion Stinger 39/39 {} [Impaling Sting 11], Needle Cactus 41/41 {} [Long Needle 12], Scorpion Hexer 34/34 {} [Venom Hex ], Scarab Caller 39/39 {} [Mandible 10], Oasis Bloom 34/34 {} [Thorn 7]
+R9.1 thief: play th2_letitride -> e59 sc=27.7
+R9.1 thief: play th2_knucklebones -> e58 sc=4.2
+R9.1 thief: play pickpocket -> e58 sc=2.7
+R9.1 thief: play cointoss sc=2.4
+R9.1 rift: play ra_kineticinsight sc=14.2
+R9.1 rift: play ar_crouch -> assassin sc=14.3
+R9.1 rift: play ra_runeforge sc=4.2
+R9.1 rift: play ra_crystalward sc=5.3
+R9.1 rift: play ra_shardfall -> e58 sc=12.1
+R9.2 -: STATE thief DEAD, rift 36/62 b0 inc17 | Scorpion Stinger 17/39 {} [Tail Strike 12], Needle Cactus 41/41 {} [Needle Spray 3], Scorpion Hexer 34/34 {} [Sting Splash 6], Scarab Caller 39/39 {} [Dung Bomb 4], Oasis Bloom 6/34 {poison:7} [Clear Spring ]
+R9.2 rift: play ra_runeheart -> e62 sc=122.8
+R9.2 rift: play ra_riftshot -> e59 sc=11.2
+R9.2 rift: play ra_riftshot -> e62 sc=17.7
+R9.2 rift: play ra_waystone -> ranger sc=11.1
+R9.2 rift: play ra_measure sc=0.7
+R9.3 -: STATE thief DEAD, rift 36/62 b0 inc8 | Scorpion Hexer 34/34 {} [Venom Hex ], Scarab Caller 39/39 {} [Mandible 10]
+R9.3 rift: play ra_runeheart -> e61 sc=65.9
+R9.3 rift: play ra_riftshot -> e60 sc=273.3
+R9.3 thief: skip reward 
+R9.3 rift: pick ra_glintarrow
+R10.1 -: STATE thief 15/60 b0 inc0, rift 36/62 b0 inc0 | Khepri, the Sun Devourer 357/357 {sundial:1} [Rising Sun ]
+R10.1 thief: play th2_letitride -> e66 sc=13.3
+R10.1 thief: play tcheapshot -> e66 sc=9.2
+R10.1 thief: play fence sc=4.9
+R10.1 thief: play th2_knucklebones -> e66 sc=5.7
+R10.1 rift: play ra_runeheart -> e66 sc=49.1
+R10.1 rift: play ra_runeforge sc=4.2
+R10.1 rift: play ra_measure sc=0.6
+R10.1 rift: play ra_kineticinsight sc=8.4
+R10.2 -: STATE thief 15/60 b0 inc0, rift 36/62 b0 inc37 | Khepri, the Sun Devourer 270/357 b39 {sundial:1 poison:3 sunRad:2} [Solar Beam 37]
+R10.2 thief: play duckroll -> ranger sc=40.0
+R10.2 thief: play precision -> e66 sc=5.7
+R10.2 thief: play pickpocket -> e66 sc=3.1
+R10.2 thief: play cointoss sc=2.4
+R10.2 thief: play th2_luckydodge -> ranger sc=30.5
+R10.2 rift: play ra_waystone -> ranger sc=25.2
+R10.2 rift: play ra_riftshot -> e66 sc=14.0
+R10.2 rift: play ar_crouch -> ranger sc=14.1
+R10.2 rift: play ra_shardfall -> e66 sc=11.6
+R10.2 rift: play ra_glyphbarrage -> e66 sc=8.8
+R10.3 -: STATE thief 15/60 b0 inc24, rift 27/62 b6 inc24 | Khepri, the Sun Devourer 249/357 {sundial:1 poison:2 sunRad:3} [Sun Flare 24]
+R10.3 thief: play tcheapshot -> e66 sc=10.2
+R10.3 thief: play tcheapshot -> e66 sc=10.2
+R10.3 thief: play cointoss sc=2.4
+R10.3 thief: play th2_rabbitsfoot sc=1.7
+R10.3 thief: play th2_rabbitsfoot sc=1.7
+R10.3 thief: play th2_luckydodge -> ranger sc=26.9
+R10.4 -: STATE thief DEAD, rift 16/62 b0 inc70 | Sun-Roller 19/19 {c3summon:1} [Pinch 6], Sun-Roller 26/26 {c3summon:1} [Frenzied Bite 2], Khepri, the Sun Devourer 238/357 b71 {sundial:1 sunRad:3} [Emerge 49]
+R10.4 rift: play ra_glyphbarrage -> e68 sc=14.7
+R10.4 rift: play ra_waystone -> ranger sc=8.1

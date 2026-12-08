@@ -1,0 +1,453 @@
+R1.1 -: STATE elemental 68/68 b0 inc12, melody 60/60 b0 inc0 | Tesla Coil 22/22 {} [Lightning Arc 10], Assembly Line 32/32 {} [Print Drone ]
+R1.1 elemental: play estaticarmor -> singer sc=13.2
+R1.1 elemental: play frostneedle -> e21 sc=13.0
+R1.1 elemental: play efirearmor -> singer sc=23.2
+R1.1 melody: play sgwarmsound sc=5.6
+R1.1 melody: play sgcue -> mage sc=4.7
+R1.1 melody: play sgsoftchord -> mage sc=3.5
+R1.1 melody: play sgcleansing -> mage sc=1.2
+R1.2 -: STATE elemental 67/68 b0 inc13, melody 60/60 b0 inc8 | Tesla Coil 18/22 {ice:2} [Arc Storm 4], Assembly Line 32/32 {} [Spark Shower 3], Drone 17/17 {c3summon:1} [Zap 4]
+R1.2 elemental: play embershot -> e21 sc=12.9
+R1.2 elemental: play frostneedle -> e21 sc=10.1
+R1.2 elemental: play embershot -> e22 sc=8.9
+R1.2 elemental: play manabarrier -> mage sc=7.4
+R1.2 elemental: play arcanepulse -> e21 sc=5.5
+R1.2 melody: play sgsoftchord -> singer sc=6.3
+R1.2 melody: play sgprelude -> mage sc=5.7
+R1.2 melody: play sgcue -> mage sc=3.5
+R1.2 melody: play sgpeptalk -> mage sc=2.5
+R1.2 melody: play sghum -> mage sc=1.2
+R1.3 -: STATE elemental 68/68 b0 inc9, melody 60/60 b0 inc5 | Assembly Line 24/32 {burn:1} [Conveyor Slam 8], Drone 17/17 {c3summon:1} [Zap 4]
+R1.3 elemental: play efrostarmor -> mage sc=12.9
+R1.3 elemental: play arcanepulse -> e22 sc=7.6
+R1.3 elemental: play frostneedle -> e22 sc=6.0
+R1.3 elemental: play frostneedle -> e22 sc=6.0
+R1.3 elemental: play manabarrier -> mage sc=3.6
+R1.3 melody: play sgwarmsound sc=6.2
+R1.3 melody: play sgcue -> mage sc=3.5
+R1.3 melody: play sgcleansing -> mage sc=1.7
+R1.3 melody: play sgpeptalk -> mage sc=1.5
+R1.4 -: STATE elemental 68/68 b0 inc8, melody 60/60 b0 inc6 | Assembly Line 5/32 {ice:6} [Spark Shower 3], Drone 17/17 {c3summon:1} [Needle Drop 3]
+R1.4 elemental: play sparkinit -> e22 sc=322.2
+R1.4 elemental: pick lightbarrage
+R1.4 melody: pick sglullaby
+R2.4 -: event fortune n1 buttons 4 phase event
+R2.4 -: event fortune n2 buttons 3 phase event
+R2.4 -: event fortune n3 buttons 4 phase event
+R2.4 -: event fortune n4 buttons 3 phase event
+R2.4 -: event fortune n5 buttons 3 phase event
+R2.4 -: event fortune n6 buttons 3 phase event
+R2.4 -: event fortune n7 buttons 3 phase event
+R2.4 -: event fortune n8 buttons 2 phase event
+R2.4 -: event fortune n9 buttons 2 phase event
+R3.1 -: STATE elemental 68/68 b0 inc18, melody 60/60 b0 inc0 | Piston Brute 74/74 {} [Double Stroke 8], Workmaster 39/39 {} [Assemble Drone ]
+R3.1 elemental: play embershot -> e33 sc=15.8
+R3.1 elemental: play sparkinit -> e33 sc=13.3
+R3.1 elemental: play frostneedle -> e33 sc=27.0
+R3.1 elemental: play manabarrier -> mage sc=6.6
+R3.1 elemental: play arcanepulse -> e33 sc=4.4
+R3.1 melody: play sgcue -> mage sc=4.7
+R3.1 melody: play sgsoftchord -> mage sc=4.5
+R3.1 melody: play sglullaby -> mage sc=4.0
+R3.1 melody: play sgpeptalk -> mage sc=2.5
+R3.1 melody: play sgprelude -> mage sc=1.9
+R3.1 melody: play sgcleansing -> mage sc=1.2
+R3.2 -: STATE elemental 68/68 b0 inc23, melody 60/60 b0 inc3 | Piston Brute 50/74 {burn:1 ice:2} [Piston Slam 16], Workmaster 39/39 b5 {} [Tune-Up ], Drone 25/25 {c3summon:1} [Needle Drop 4]
+R3.2 elemental: play lightbarrage sc=34.0
+R3.2 elemental: play efrostarmor -> mage sc=16.8
+R3.2 elemental: play embershot -> e35 sc=28.6
+R3.2 elemental: play estaticarmor -> mage sc=12.5
+R3.2 elemental: play frostneedle -> e33 sc=4.2
+R3.2 melody: play sgwarmsound sc=5.1
+R3.2 melody: play sgcue -> mage sc=4.7
+R3.3 -: STATE elemental 68/68 b0 inc26, melody 60/60 b0 inc3 | Piston Brute 33/74 {ice:6 strength:1} [Double Stroke 8], Workmaster 24/39 b5 {} [Tune-Up ], Drone 8/25 {c3summon:1 burn:1 strength:1} [Needle Drop 4]
+R3.3 elemental: play efirearmor -> mage sc=15.3
+R3.3 elemental: play efrostarmor -> mage sc=13.5
+R3.3 elemental: play embershot -> e33 sc=8.4
+R3.3 elemental: play arcanepulse -> e33 sc=4.4
+R3.3 elemental: play frostneedle -> e33 sc=4.2
+R3.3 melody: play sgsoftchord -> mage sc=6.7
+R3.3 melody: play sglullaby -> mage sc=6.2
+R3.3 melody: play sgprelude -> mage sc=5.6
+R3.3 melody: play sgcue -> mage sc=4.7
+R3.3 melody: play sgpeptalk -> mage sc=2.0
+R3.3 melody: play sgcleansing -> mage sc=1.2
+R3.3 melody: play sgsoftchord -> singer sc=2.3
+R3.4 -: STATE elemental 66/68 b0 inc8, melody 60/60 b0 inc4 | Piston Brute 15/74 {burn:4 strength:2} [Piston Slam 16], Workmaster 24/39 b5 {} [Assemble Drone ], Drone 7/25 {c3summon:1 strength:2} [Needle Drop 4]
+R3.4 elemental: play sparkinit -> e35 sc=62.3
+R3.4 elemental: play embershot -> e33 sc=16.3
+R3.4 elemental: play frostneedle -> e32 sc=26.3
+R3.4 melody: play sgcue -> mage sc=3.0
+R3.4 melody: play sgpeptalk -> mage sc=2.5
+R3.4 melody: play sghum -> mage sc=2.1
+R3.5 -: STATE elemental 68/68 b0 inc44, melody 60/60 b0 inc0 | Piston Brute 3/74 {burn:5 strength:2} [Piston Slam 16], Workmaster 24/39 b5 {ice:2} [Wrench Throw 10], Drone 23/23 {c3summon:1} [Zap 6]
+R3.5 elemental: play sparkinit -> e33 sc=86.2
+R3.5 elemental: play embershot -> e39 sc=16.3
+R3.5 elemental: play frostneedle -> e39 sc=27.5
+R3.5 elemental: play embershot -> e32 sc=6.6
+R3.5 elemental: play arcanepulse -> e32 sc=6.1
+R3.5 melody: play sgsoftchord -> mage sc=5.2
+R3.5 melody: play sgsoftchord -> mage sc=4.8
+R3.5 melody: play sglullaby -> mage sc=4.3
+R3.5 melody: play sgprelude -> mage sc=3.6
+R3.5 melody: play sgcue -> mage sc=3.0
+R3.6 -: STATE elemental 65/68 b0 inc0, melody 60/60 b0 inc0 | Workmaster 7/39 {ice:2 burn:3} [Tune-Up ], Drone 11/23 {c3summon:1 burn:1 ice:2} [Hover ]
+R3.6 elemental: play frostneedle -> e32 sc=13.5
+R3.6 elemental: play estaticarmor -> mage sc=11.6
+R3.6 elemental: play efirearmor -> mage sc=22.8
+R3.6 melody: play sghum -> mage sc=3.2
+R3.6 melody: play sgcue -> mage sc=3.0
+R3.6 melody: play sgpeptalk -> mage sc=2.5
+R3.6 melody: play sgcleansing -> mage sc=1.7
+R3.6 elemental: pick glacialbastion
+R3.6 melody: pick sgpeptalk
+R4.6 elemental: upgrade lightbarrage
+R4.6 melody: upgrade sghum
+R5.1 -: STATE elemental 68/68 b0 inc25, melody 60/60 b0 inc16 | Gatehouse Automaton 65/65 {} [Portcullis Slam 9], Tick 122/122 {inSync:1} [Pincer 16], Tock 122/122 {inSync:1} [Pincer 16]
+R5.1 elemental: play estaticarmor -> singer sc=20.1
+R5.1 elemental: play efirearmor -> singer sc=16.7
+R5.1 elemental: play efrostarmor -> singer sc=26.4
+R5.1 elemental: play embershot -> e48 sc=6.4
+R5.1 elemental: play sparkinit -> e48 sc=5.8
+R5.1 melody: play sgwarmsound sc=6.9
+R5.1 melody: play sgcue -> mage sc=4.7
+R5.1 melody: play sglullaby -> mage sc=4.4
+R5.2 -: STATE elemental 54/68 b0 inc26, melody 60/60 b0 inc14 | Gatehouse Automaton 45/65 {burn:3} [Halt! ], Tick 122/122 {inSync:1} [Crossfire 13], Tock 116/122 {inSync:1 ice:2 burn:3} [Crossfire 13]
+R5.2 elemental: play glacialbastion -> singer sc=20.8
+R5.2 elemental: play embershot -> e48 sc=12.4
+R5.2 elemental: play frostneedle -> e48 sc=5.5
+R5.2 elemental: play frostneedle -> e48 sc=4.3
+R5.2 melody: play sghum -> mage sc=12.1
+R5.2 melody: play sghum -> mage sc=6.2
+R5.2 melody: play sgcue -> mage sc=4.7
+R5.2 melody: play sgsoftchord -> mage sc=4.5
+R5.2 melody: play sgcleansing -> mage sc=3.7
+R5.2 melody: play sgsoftchord -> mage sc=5.5
+R5.2 melody: play sgprelude -> mage sc=3.7
+R5.2 melody: play sgsoftchord -> mage sc=4.4
+R5.3 -: STATE elemental 56/68 b0 inc9, melody 60/60 b0 inc0 | Gatehouse Automaton 26/65 b5 {burn:4 ice:4 etaunt:1} [Portcullis Slam 9], Tick 122/122 {inSync:1} [Mainspring ], Tock 113/122 {inSync:1 ice:2 burn:2} [Mainspring ]
+R5.3 elemental: play lightbarrage sc=40.0
+R5.3 elemental: play efirearmor -> mage sc=16.2
+R5.3 elemental: play frostneedle -> e48 sc=29.0
+R5.3 elemental: play arcanepulse -> e48 sc=4.4
+R5.3 elemental: play sparkinit -> e48 sc=7.1
+R5.3 melody: play sghum -> mage sc=4.7
+R5.3 melody: play sgcue -> mage sc=4.7
+R5.3 melody: play sgpeptalk -> mage sc=2.5
+R5.4 -: STATE elemental 60/68 b0 inc22, melody 60/60 b0 inc22 | Tick 116/122 b14 {inSync:1 tempo:1} [Pincer 16], Tock 99/122 b14 {inSync:1 ice:2 burn:1 tempo:1} [Pincer 16]
+R5.4 elemental: play glacialbastion -> singer sc=29.8
+R5.4 elemental: play estaticarmor -> singer sc=17.6
+R5.4 elemental: play embershot -> e46 sc=28.3
+R5.4 elemental: play frostneedle -> e47 sc=1.4
+R5.4 melody: play sghum -> mage sc=10.1
+R5.4 melody: play sglullaby -> mage sc=5.2
+R5.4 melody: play sgprelude -> mage sc=4.1
+R5.4 melody: play sgcue -> mage sc=3.5
+R5.4 melody: play sgpeptalk -> mage sc=2.0
+R5.4 melody: play sgcleansing -> mage sc=1.2
+R5.4 melody: play sgsoftchord -> mage sc=3.0
+R5.5 -: STATE elemental 58/68 b0 inc36, melody 60/60 b0 inc18 | Tick 114/122 {inSync:1 tempo:1 burn:1} [Crossfire 13], Tock 94/122 {inSync:1 ice:6 tempo:1} [Crossfire 13]
+R5.5 elemental: play glacialbastion -> singer sc=25.7
+R5.5 elemental: play embershot -> e46 sc=14.4
+R5.5 elemental: play arcanepulse -> e46 sc=6.1
+R5.5 elemental: play frostneedle -> e46 sc=5.5
+R5.5 elemental: play efrostarmor -> singer sc=2.1
+R5.5 melody: play sgwarmsound sc=11.2
+R5.5 melody: play sghum -> mage sc=7.2
+R5.5 melody: play sghum -> mage sc=6.1
+R5.5 melody: play sgprelude -> mage sc=4.4
+R5.5 melody: play sgcue -> mage sc=3.5
+R5.6 -: STATE elemental 39/68 b0 inc0, melody 60/60 b0 inc0 | Tick 91/122 {inSync:1 tempo:1 burn:2 ice:4} [Mainspring ], Tock 94/122 {inSync:1 ice:6 tempo:1} [Mainspring ]
+R5.6 elemental: play frostneedle -> e46 sc=15.5
+R5.6 elemental: play sparkinit -> e46 sc=12.8
+R5.6 elemental: play efirearmor -> mage sc=22.8
+R5.6 melody: play sgcue -> mage sc=3.0
+R5.6 melody: play sgcleansing -> mage sc=1.6
+R5.6 melody: play sghum -> mage sc=10.0
+R5.7 -: STATE elemental 46/68 b0 inc26, melody 60/60 b0 inc26 | Tick 81/122 b14 {inSync:1 tempo:2 burn:1 ice:6} [Pincer 16], Tock 94/122 b14 {inSync:1 ice:6 tempo:2} [Pincer 16]
+R5.7 elemental: play efirearmor -> mage sc=20.5
+R5.7 elemental: play manabarrier -> mage sc=11.9
+R5.7 elemental: play frostneedle -> e46 sc=8.9
+R5.7 elemental: play frostneedle -> e46 sc=43.8
+R5.7 elemental: play embershot -> e47 sc=7.0
+R5.7 melody: play sghum -> mage sc=9.1
+R5.7 melody: play sgsoftchord -> singer sc=8.0
+R5.7 melody: play sglullaby -> singer sc=7.4
+R5.7 melody: play sghum -> mage sc=4.9
+R5.7 melody: play sgcue -> mage sc=3.0
+R5.7 melody: play sgpeptalk -> mage sc=1.5
+R5.8 -: STATE elemental 57/68 b0 inc19, melody 60/60 b0 inc19 | Tick 80/122 {inSync:1 outOfSync:1} [Pincer 16], Tock 92/122 {inSync:1 ice:6 burn:1 outOfSync:1} [Pincer 16]
+R5.8 elemental: play glacialbastion -> mage sc=31.7
+R5.8 elemental: play embershot -> e46 sc=19.8
+R5.8 elemental: play estaticarmor -> mage sc=28.8
+R5.8 elemental: play arcanepulse -> e46 sc=7.1
+R5.8 melody: play sgwarmsound sc=8.6
+R5.8 melody: play sgsoftchord -> singer sc=6.8
+R5.8 melody: play sgsoftchord -> singer sc=5.8
+R5.8 melody: play sghum -> mage sc=4.1
+R5.8 melody: play sgcue -> mage sc=3.0
+R5.9 -: STATE elemental 61/68 b0 inc0, melody 57/60 b0 inc32 | Tick 54/122 {inSync:1 burn:1} [Crossfire 13], Tock 91/122 {inSync:1 ice:6} [Crossfire 13]
+R5.9 elemental: play glacialbastion -> singer sc=35.2
+R5.9 elemental: play embershot -> e46 sc=16.3
+R5.9 elemental: play sparkinit -> e46 sc=26.8
+R5.9 elemental: play manabarrier -> singer sc=8.4
+R5.9 elemental: play arcanepulse -> e46 sc=6.1
+R5.9 melody: play sghum -> mage sc=7.5
+R5.9 melody: play sgsoftchord -> singer sc=6.6
+R5.9 melody: play sgprelude -> singer sc=5.7
+R5.9 melody: play sghum -> singer sc=3.2
+R5.9 melody: play sgcue -> mage sc=3.0
+R5.9 melody: play sgpeptalk -> mage sc=2.0
+R5.9 melody: play sgcleansing -> mage sc=1.2
+R5.10 -: STATE elemental 68/68 b0 inc0, melody 60/60 b0 inc0 | Tick 35/122 {inSync:1 burn:2} [Mainspring ], Tock 91/122 {inSync:1 ice:6} [Mainspring ]
+R5.10 elemental: play embershot -> e46 sc=17.8
+R5.10 elemental: play frostneedle -> e46 sc=13.5
+R5.10 elemental: play estaticarmor -> mage sc=25.6
+R5.10 elemental: play frostneedle -> e46 sc=4.3
+R5.10 elemental: play efrostarmor -> mage sc=0.5
+R5.10 melody: play sgcue -> mage sc=3.0
+R5.10 melody: play sgpeptalk -> singer sc=2.5
+R5.11 -: STATE elemental 68/68 b0 inc25, melody 60/60 b0 inc25 | Tick 9/122 b14 {inSync:1 burn:3 ice:6 tempo:1} [Pincer 16], Tock 91/122 b14 {inSync:1 ice:6 tempo:1} [Pincer 16]
+R5.11 elemental: play estaticarmor -> mage sc=18.0
+R5.11 elemental: play efirearmor -> mage sc=14.6
+R5.11 elemental: play manabarrier -> mage sc=7.9
+R5.11 elemental: play embershot -> e47 sc=7.1
+R5.11 elemental: play sparkinit -> e46 sc=3.1
+R5.11 melody: play sgwarmsound sc=15.3
+R5.11 melody: play sgsoftchord -> singer sc=7.3
+R5.11 melody: play sgprelude -> singer sc=5.6
+R5.11 melody: play sgsoftchord -> singer sc=6.1
+R5.11 melody: play sgcue -> mage sc=3.0
+R5.12 -: STATE elemental 67/68 b0 inc20, melody 56/60 b0 inc10 | Tock 89/122 {ice:6 burn:1 offBeat:1 strength:2} [Crossfire 13]
+R5.12 elemental: play glacialbastion -> singer sc=16.9
+R5.12 elemental: play embershot -> e47 sc=12.9
+R5.12 elemental: play arcanepulse -> e47 sc=6.1
+R5.12 elemental: play frostneedle -> e47 sc=6.0
+R5.12 elemental: play frostneedle -> e47 sc=59.4
+R5.12 melody: play sghum -> singer sc=4.2
+R5.12 melody: play sgcue -> mage sc=3.5
+R5.12 melody: play sghum -> mage sc=1.1
+R5.13 -: STATE elemental 68/68 b0 inc21, melody 60/60 b0 inc11 | Tock 66/122 {burn:2 offBeat:1 strength:2} [Crossfire 13]
+R5.13 elemental: play estaticarmor -> singer sc=20.1
+R5.13 elemental: play embershot -> e47 sc=16.3
+R5.13 elemental: play efrostarmor -> singer sc=29.1
+R5.13 elemental: play manabarrier -> singer sc=1.3
+R5.13 melody: play sgwarmsound sc=6.5
+R5.13 melody: play sgsoftchord -> mage sc=4.7
+R5.13 melody: play sgprelude -> mage sc=3.2
+R5.13 melody: play sgsoftchord -> mage sc=3.6
+R5.13 melody: play sgcue -> mage sc=3.0
+R5.14 -: STATE elemental 66/68 b0 inc0, melody 60/60 b0 inc0 | Tock 49/122 {ice:2 burn:3 offBeat:1 strength:2} [Mainspring ]
+R5.14 elemental: play embershot -> e47 sc=16.3
+R5.14 elemental: play frostneedle -> e47 sc=13.5
+R5.14 elemental: play sparkinit -> e47 sc=27.3
+R5.14 melody: play sgcue -> mage sc=3.0
+R5.14 melody: play sghum -> mage sc=2.1
+R5.14 melody: play sgcleansing -> mage sc=1.7
+R5.14 melody: play sgpeptalk -> mage sc=2.0
+R5.15 -: STATE elemental 68/68 b0 inc0, melody 60/60 b0 inc25 | Tock 28/122 b14 {ice:4 burn:4 offBeat:1 strength:2} [Pincer 16]
+R5.15 elemental: play embershot -> e47 sc=14.8
+R5.15 elemental: play frostneedle -> e47 sc=14.3
+R5.15 elemental: play estaticarmor -> mage sc=27.7
+R5.15 elemental: play arcanepulse -> e47 sc=6.1
+R5.15 melody: play sgsoftchord -> singer sc=7.9
+R5.15 melody: play sglullaby -> singer sc=7.3
+R5.15 melody: play sgprelude -> singer sc=6.2
+R5.15 melody: play sgcue -> mage sc=3.0
+R5.15 melody: play sgpeptalk -> mage sc=2.0
+R5.15 melody: play sgcleansing -> mage sc=1.2
+R5.16 -: STATE elemental 68/68 b0 inc0, melody 48/60 b0 inc23 | Tock 16/122 {ice:6 burn:5 offBeat:1 strength:2} [Crossfire 13]
+R5.16 elemental: play frostneedle -> e47 sc=11.6
+R5.16 elemental: play efirearmor -> mage sc=7.5
+R5.16 elemental: play efrostarmor -> mage sc=2.7
+R5.16 elemental: play glacialbastion -> mage sc=1.9
+R5.16 elemental: play manabarrier -> mage sc=0.7
+R5.16 melody: play sgwarmsound sc=11.2
+R5.16 melody: play sgsoftchord -> singer sc=8.4
+R5.16 melody: play sgsoftchord -> singer sc=7.3
+R5.16 melody: play sghum -> singer sc=4.8
+R5.16 melody: play sgcue -> mage sc=3.5
+R5.17 -: STATE elemental 68/68 b0 inc0, melody 45/60 b0 inc0 | Tock 3/122 {ice:8 burn:4 offBeat:1 strength:2} [Mainspring ]
+R5.17 elemental: play embershot -> e47 sc=267.2
+R5.17 elemental: pick glacialbastion
+R5.17 melody: pick sganthem
+R7.17 -: event pawn n1 buttons 4 phase event
+R7.17 -: event pawn n2 buttons 16 phase event
+R7.17 -: event pawn n3 buttons 14 phase event
+R7.17 -: event pawn n4 buttons 14 phase event
+R7.17 -: event pawn n5 buttons 13 phase event
+R7.17 -: event pawn n6 buttons 13 phase event
+R8.17 -: event tram n1 buttons 3 phase event
+R10.1 -: STATE elemental 68/68 b0 inc30, melody 54/60 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 elemental: play efirearmor -> mage sc=18.6
+R10.1 elemental: play buddy75 -> e79 sc=13.6
+R10.1 elemental: play sparkinit -> e79 sc=12.8
+R10.1 elemental: play frostneedle -> e79 sc=25.8
+R10.1 elemental: play manabarrier -> mage sc=7.2
+R10.1 melody: play sghum -> singer sc=8.3
+R10.1 melody: play sgsoftchord -> singer sc=7.1
+R10.1 melody: play sgprelude -> mage sc=6.2
+R10.1 melody: play sgcue -> mage sc=4.7
+R10.1 melody: play sgpeptalk -> mage sc=2.5
+R10.1 melody: play sgpeptalk -> mage sc=1.5
+R10.2 -: STATE elemental 53/68 b0 inc0, melody 48/60 b0 inc31 | Saw Arm 41/57 {ice:8 burn:3} [Buzzsaw 21], Grabber Arm 52/52 {} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.2 elemental: play frostneedle -> e79 sc=68.0
+R10.2 elemental: play lightbarrage sc=48.1
+R10.2 elemental: play embershot -> e79 sc=28.6
+R10.2 elemental: play estaticarmor -> singer sc=12.4
+R10.2 melody: play sghum -> mage sc=8.3
+R10.2 melody: play sgcue -> mage sc=4.7
+R10.2 melody: play sgcleansing -> mage sc=1.6
+R10.3 -: STATE elemental 60/68 b0 inc17, melody 48/60 b0 inc9 | Saw Arm 18/57 {burn:4} [Standby ], Grabber Arm 43/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 33/52 {} [Back-Row Shell 17], Repair Arm 26/43 {} [Patch Up ]
+R10.3 elemental: play glacialbastion -> mage sc=26.3
+R10.3 elemental: play embershot -> e79 sc=13.9
+R10.3 elemental: play embershot -> e80 sc=8.4
+R10.3 elemental: play arcanepulse -> e80 sc=4.4
+R10.3 elemental: play frostneedle -> e80 sc=4.2
+R10.3 melody: play sghum -> singer sc=9.3
+R10.3 melody: play sgcue -> mage sc=4.7
+R10.3 melody: play sgpeptalk -> mage sc=2.5
+R10.3 melody: play sgpeptalk -> mage sc=2.5
+R10.3 melody: play sgsoftchord -> mage sc=0.7
+R10.3 melody: play sgsoftchord -> mage sc=0.6
+R10.4 -: STATE elemental 60/68 b0 inc21, melody 46/60 b0 inc19 | Saw Arm 41/57 b12 {burn:5} [Standby ], Grabber Arm 25/52 {burn:1 ice:2} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 33/52 {} [Back-Row Shell 17], Repair Arm 26/43 {} [Standby ]
+R10.4 elemental: play estaticarmor -> mage sc=21.8
+R10.4 elemental: play efirearmor -> mage sc=18.4
+R10.4 elemental: play efrostarmor -> mage sc=30.6
+R10.4 elemental: play frostneedle -> e80 sc=6.8
+R10.4 elemental: play manabarrier -> mage sc=2.8
+R10.4 melody: play sghum -> singer sc=9.9
+R10.4 melody: play sghum -> singer sc=6.0
+R10.4 melody: play sgcue -> mage sc=4.7
+R10.4 melody: play sglullaby -> singer sc=2.7
+R10.4 melody: play sgsoftchord -> singer sc=7.7
+R10.4 melody: play sgwarmsound sc=4.1
+R10.5 -: STATE elemental 60/68 b0 inc33, melody 48/60 b0 inc19 | Saw Arm 36/57 {burn:4} [Buzzsaw 21], Grabber Arm 1/52 {burn:3 ice:8} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 33/52 {} [Back-Row Shell 17], Repair Arm 26/43 {} [Standby ]
+R10.5 elemental: play sparkinit -> e80 sc=21.1
+R10.5 elemental: play efrostarmor -> singer sc=19.2
+R10.5 elemental: play embershot -> e79 sc=30.3
+R10.5 elemental: play embershot -> e82 sc=8.1
+R10.5 elemental: play frostneedle -> e79 sc=5.5
+R10.5 melody: play sghum -> mage sc=12.4
+R10.5 melody: play sgsoftchord -> singer sc=7.9
+R10.5 melody: play sglullaby -> singer sc=7.3
+R10.5 melody: play sgprelude -> singer sc=6.2
+R10.5 melody: play sghum -> singer sc=6.5
+R10.5 melody: play sgcue -> mage sc=3.5
+R10.5 melody: play sgcleansing -> mage sc=3.2
+R10.5 melody: play sghum -> singer sc=2.7
+R10.6 -: STATE elemental 34/68 b0 inc23, melody 58/60 b0 inc15 | Saw Arm 20/57 {ice:2 burn:5} [Buzzsaw 21], Archimedes Gearheart 357/357 {rebuildgrabber:2} [Steam Jet 14], Cannon Arm 33/52 {ice:2} [Standby ], Repair Arm 10/43 {burn:3} [Standby ]
+R10.6 elemental: play glacialbastion -> singer sc=25.3
+R10.6 elemental: play estaticarmor -> singer sc=13.7
+R10.6 elemental: play efirearmor -> singer sc=24.9
+R10.6 elemental: play arcanepulse -> e79 sc=6.1
+R10.6 elemental: play manabarrier -> singer sc=0.7
+R10.6 melody: play sgwarmsound sc=20.1
+R10.6 melody: play sgsoftchord -> mage sc=11.8
+R10.6 melody: play sgsoftchord -> mage sc=9.3
+R10.6 melody: play sgcue -> mage sc=3.5
+R10.6 melody: play sgpeptalk -> mage sc=1.5
+R10.7 -: STATE elemental 27/68 b0 inc10, melody 58/60 b0 inc20 | Saw Arm 9/57 {ice:2 burn:4} [Standby ], Archimedes Gearheart 350/357 {rebuildgrabber:1 burn:3} [Directing ], Cannon Arm 33/52 {ice:2} [Back-Row Shell 17], Repair Arm 7/43 {burn:2} [Patch Up ]
+R10.7 elemental: play embershot -> e82 sc=29.0
+R10.7 elemental: play glacialbastion -> mage sc=29.0
+R10.7 elemental: play arcanepulse -> e78 sc=6.1
+R10.7 elemental: play frostneedle -> e79 sc=6.0
+R10.7 elemental: play manabarrier -> mage sc=0.7
+R10.7 melody: play sgsoftchord -> singer sc=7.6
+R10.7 melody: play sghum -> mage sc=7.4
+R10.7 melody: play sglullaby -> singer sc=7.1
+R10.7 melody: play sgsoftchord -> singer sc=6.7
+R10.7 melody: play sgcue -> mage sc=3.5
+R10.7 melody: play sgpeptalk -> mage sc=2.0
+R10.8 -: STATE elemental 31/68 b0 inc20, melody 53/60 b0 inc22 | Saw Arm 1/57 {ice:4 burn:3} [Standby ], Grabber Arm 68/68 {mk2:1} [Haul In 10], Archimedes Gearheart 341/357 {burn:2 rebuildrepair:2} [Directing ], Cannon Arm 33/52 {ice:2} [Back-Row Shell 17]
+R10.8 elemental: play embershot -> e79 sc=23.8
+R10.8 elemental: play estaticarmor -> singer sc=22.3
+R10.8 elemental: play efrostarmor -> singer sc=32.0
+R10.8 elemental: play efirearmor -> singer sc=7.5
+R10.8 elemental: play frostneedle -> e80 sc=5.9
+R10.8 melody: play sghum -> mage sc=24.2
+R10.8 melody: play sghum -> mage sc=14.7
+R10.8 melody: play sgwarmsound sc=10.5
+R10.8 melody: play sgsoftchord -> mage sc=6.6
+R10.8 melody: play sgcue -> mage sc=3.0
+R10.9 -: STATE elemental 35/68 b0 inc37, melody 53/60 b0 inc10 | Grabber Arm 60/68 {mk2:1 ice:4 burn:6} [Standby ], Archimedes Gearheart 339/357 {burn:1 rebuildrepair:1 rebuildsaw:2} [Steam Jet 14], Cannon Arm 33/52 {ice:2} [Back-Row Shell 17]
+R10.9 elemental: play embershot -> e80 sc=16.3
+R10.9 elemental: play frostneedle -> e80 sc=15.5
+R10.9 elemental: play sparkinit -> e80 sc=26.3
+R10.9 elemental: play frostneedle -> e81 sc=4.3
+R10.9 elemental: play glacialbastion -> mage sc=0.9
+R10.9 melody: play sgwarmsound sc=40.5
+R10.9 melody: play sgsoftchord -> mage sc=22.2
+R10.9 melody: play sghum -> mage sc=13.4
+R10.9 melody: play sgprelude -> mage sc=10.2
+R10.9 melody: play sgsoftchord -> mage sc=11.7
+R10.9 melody: play sgcue -> mage sc=3.0
+R10.10 -: STATE elemental 25/68 b0 inc13, melody 49/60 b0 inc18 | Grabber Arm 37/68 {mk2:1 ice:6 burn:7} [Haul In 10], Archimedes Gearheart 338/357 {rebuildsaw:1} [Steam Jet 14], Cannon Arm 25/52 {ice:6} [Standby ], Repair Arm 56/56 {mk2:1} [Standby ]
+R10.10 elemental: play estaticarmor -> mage sc=33.3
+R10.10 elemental: play efirearmor -> mage sc=25.1
+R10.10 elemental: play efrostarmor -> mage sc=26.2
+R10.10 elemental: play embershot -> e80 sc=8.1
+R10.10 elemental: play manabarrier -> mage sc=1.2
+R10.10 melody: play sghum -> mage sc=13.1
+R10.10 melody: play sgsoftchord -> singer sc=8.4
+R10.10 melody: play sglullaby -> singer sc=7.8
+R10.10 melody: play sgcue -> mage sc=3.0
+R10.10 melody: play sgpeptalk -> mage sc=2.5
+R10.10 melody: play sgcleansing -> mage sc=0.6
+R10.10 melody: play sghum -> mage sc=7.9
+R10.11 -: STATE elemental 38/68 b0 inc11, melody 41/60 b0 inc22 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 10/68 {mk2:1 ice:8 burn:13} [Standby ], Archimedes Gearheart 338/357 {} [Directing ], Cannon Arm 25/52 {ice:6} [Back-Row Shell 17], Repair Arm 56/56 {mk2:1} [Patch Up ]
+R10.11 elemental: play glacialbastion -> singer sc=39.8
+R10.11 elemental: play estaticarmor -> singer sc=18.9
+R10.11 elemental: play embershot -> e79 sc=28.8
+R10.11 elemental: play arcanepulse -> e79 sc=4.1
+R10.11 elemental: play manabarrier -> singer sc=0.7
+R10.11 melody: play sghum -> mage sc=12.4
+R10.11 melody: play sgcleansing -> mage sc=3.6
+R10.11 melody: play sgcue -> mage sc=3.5
+R10.11 melody: play sgpeptalk -> mage sc=2.5
+R10.12 -: STATE elemental 34/68 b0 inc29, melody 41/60 b0 inc22 | Saw Arm 61/74 {mk2:1 burn:1} [Standby ], Archimedes Gearheart 338/357 {rebuildgrabber:1} [Steam Jet 14], Cannon Arm 52/52 b12 {ice:6} [Back-Row Shell 17], Repair Arm 56/56 {mk2:1} [Standby ]
+R10.12 elemental: play sparkinit -> e79 sc=15.8
+R10.12 elemental: play frostneedle -> e79 sc=13.5
+R10.12 elemental: play efirearmor -> mage sc=24.5
+R10.12 elemental: play frostneedle -> e81 sc=118.3
+R10.12 elemental: play efrostarmor -> mage sc=18.5
+R10.12 melody: play sghum -> mage sc=11.0
+R10.12 melody: play sgwarmsound sc=8.5
+R10.12 melody: play sghum -> mage sc=5.9
+R10.12 melody: play sgcue -> mage sc=3.0
+R10.12 melody: play sgpeptalk -> mage sc=1.5
+R10.13 -: STATE elemental 42/68 b0 inc50, melody 41/60 b0 inc24 | Saw Arm 47/74 {mk2:1 ice:2} [Buzzsaw 27], Grabber Arm 68/68 {mk2:1} [Standby ], Archimedes Gearheart 338/357 {burn:3 ice:2} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 56/56 {mk2:1} [Standby ]
+R10.13 elemental: play estaticarmor -> singer sc=27.3
+R10.13 elemental: play embershot -> e81 sc=17.8
+R10.13 elemental: play frostneedle -> e79 sc=27.5
+R10.13 elemental: play embershot -> e79 sc=8.1
+R10.13 elemental: play arcanepulse -> e79 sc=6.0
+R10.13 melody: play sgwarmsound sc=30.4
+R10.13 melody: play sghum -> mage sc=36.1
+R10.13 melody: play sgsoftchord -> mage sc=25.1
+R10.13 melody: play sghum -> mage sc=15.4
+R10.13 melody: play sgprelude -> mage sc=10.4
+R10.13 melody: play sgsoftchord -> mage sc=12.2
+R10.13 melody: play sgcue -> mage sc=3.0
+R10.14 -: STATE elemental 22/68 b0 inc0, melody 29/60 b0 inc52 | Saw Arm 21/74 {mk2:1 burn:3 ice:4} [Buzzsaw 27], Grabber Arm 68/68 {mk2:1} [Haul In 10], Archimedes Gearheart 335/357 {burn:2 ice:2} [Directing ], Cannon Arm 33/52 {burn:1} [Standby ], Repair Arm 56/56 {mk2:1} [Standby ]
+R10.14 elemental: play frostneedle -> e79 sc=12.1
+R10.14 elemental: play sparkinit -> e79 sc=9.3
+R10.14 elemental: play efrostarmor -> mage sc=2.7
+R10.14 elemental: play glacialbastion -> mage sc=1.9
+R10.14 elemental: play manabarrier -> mage sc=1.3
+R10.14 melody: play sghum -> mage sc=12.5
+R10.14 melody: play sgsoftchord -> singer sc=3.1
+R10.14 melody: play sgcue -> mage sc=3.0
+R10.14 melody: play sgpeptalk -> mage sc=2.5
+R10.14 melody: play sgpeptalk -> mage sc=2.0
+R10.15 -: STATE elemental 28/68 b0 inc24, melody DEAD | Saw Arm 9/74 {mk2:1 burn:2 ice:6} [Standby ], Grabber Arm 68/68 {mk2:1} [Standby ], Archimedes Gearheart 333/357 {burn:1 ice:2} [Directing ], Cannon Arm 32/52 {} [Back-Row Shell 17], Repair Arm 56/56 {mk2:1} [Patch Up ]
+R10.15 elemental: play arcanepulse -> e79 sc=16.3
+R10.15 elemental: play estaticarmor -> mage sc=13.2
+R10.15 elemental: play glacialbastion -> mage sc=76.3
+R10.15 elemental: play efirearmor -> mage sc=36.8
+R10.16 -: STATE elemental 28/68 b0 inc41, melody DEAD | Grabber Arm 68/68 {mk2:1} [Haul In 10], Archimedes Gearheart 332/357 {ice:2 rebuildsaw:1} [Directing ], Cannon Arm 52/52 b12 {burn:3} [Back-Row Shell 17], Repair Arm 56/56 {mk2:1} [Standby ]
+R10.16 elemental: play embershot -> e80 sc=16.2
+R10.16 elemental: play frostneedle -> e80 sc=13.4
+R10.16 elemental: play sparkinit -> e80 sc=27.3
+R10.16 elemental: play embershot -> e80 sc=8.0
+R10.16 elemental: play efrostarmor -> mage sc=2.3

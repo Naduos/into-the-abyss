@@ -1,0 +1,183 @@
+R1.1 -: STATE deathbringer 60/60 b0 inc10, acolyte 61/61 b0 inc0 | Oakshield Sapling 47/47 {overgrown:1} [Bark Wall ], Venus Snapjaw 39/39 {} [Thrashing Jaws 4]
+R1.1 deathbringer: play stab -> e21 sc=9.0
+R1.1 deathbringer: play stab -> e21 sc=6.6
+R1.1 deathbringer: play taintneedle -> e21 sc=5.7
+R1.1 deathbringer: play taintneedle -> e21 sc=5.7
+R1.1 deathbringer: play db2_plaguebite -> e21 sc=3.2
+R1.1 acolyte: play corruptstrike -> e21 sc=7.4
+R1.1 acolyte: play ac2_mutterward -> assassin sc=5.9
+R1.1 acolyte: play ac2_festering -> e21 sc=3.2
+R1.2 -: STATE deathbringer 56/60 b0 inc19, acolyte 61/61 b0 inc0 | Oakshield Sapling 1/47 b15 {overgrown:1 poison:5 dbVir:6 dbInfect:2} [Branch Bash 7], Venus Snapjaw 39/39 {} [Devour 8]
+R1.2 deathbringer: play db2_poxcloak sc=7.2
+R1.2 deathbringer: play evade -> assassin sc=6.7
+R1.2 deathbringer: play toxiccut -> e22 sc=2.2
+R1.2 deathbringer: play toxicmist sc=1.4
+R1.2 acolyte: play eldritchbite -> e22 sc=12.5
+R1.2 acolyte: play abyssalward -> assassin sc=7.4
+R1.2 acolyte: play corruptstrike -> e22 sc=5.0
+R1.2 acolyte: play ac2_drone -> e22 sc=4.8
+R1.3 -: STATE deathbringer 53/60 b0 inc10, acolyte 61/61 b0 inc0 | Venus Snapjaw 3/39 {dbVir:13 dbInfect:2 poison:7} [Thrashing Jaws 4]
+R1.3 deathbringer: play db2_plaguebite -> e22 sc=283.5
+R1.3 deathbringer: pick corrode
+R1.3 acolyte: pick deepmark
+R2.3 -: event stag n1 buttons 3 phase event
+R3.1 -: STATE deathbringer 53/60 b0 inc9, acolyte 61/61 b0 inc5 | Oakshield Sapling 71/71 {strength:2 overgrown:1} [Bark Wall ], Hexroot 44/44 {strength:2} [Hex Splash 6]
+R3.1 deathbringer: play corrode -> e30 sc=10.9
+R3.1 deathbringer: play stab -> e30 sc=9.6
+R3.1 deathbringer: play taintneedle -> e30 sc=5.7
+R3.1 deathbringer: play taintneedle -> e30 sc=5.7
+R3.1 acolyte: play eldritchbite -> e30 sc=16.0
+R3.1 acolyte: play corruptstrike -> e30 sc=9.6
+R3.1 acolyte: play ac2_festering -> e30 sc=5.2
+R3.2 -: STATE deathbringer 44/60 b0 inc0, acolyte 56/61 b0 inc15 | Oakshield Sapling 7/71 b16 {strength:2 overgrown:1 poison:7} [Heartwood ], Hexroot 44/44 {strength:2} [Strangle 11]
+R3.2 deathbringer: play evade -> eldritch sc=8.6
+R3.2 deathbringer: play toxicmist sc=2.6
+R3.2 deathbringer: play toxiccut -> e29 sc=5.4
+R3.2 acolyte: play tentacleguard sc=10.2
+R3.2 acolyte: play deepmark sc=7.5
+R3.2 acolyte: play ac2_drone -> e29 sc=3.8
+R3.3 -: STATE deathbringer 44/60 b0 inc0, acolyte 56/61 b0 inc12 | Hexroot 25/44 {strength:2 poison:11} [Sap Drain 8]
+R3.3 deathbringer: play corrode -> e29 sc=11.9
+R3.3 deathbringer: play db2_plaguebite -> e29 sc=5.5
+R3.3 deathbringer: play stab -> e29 sc=286.4
+R3.3 deathbringer: pick rotward
+R3.3 acolyte: pick thousandeyes
+R4.1 -: STATE deathbringer 44/60 b0 inc40, acolyte 56/61 b0 inc28 | Hexroot 39/39 {strength:2} [Hex Splash 5], Briarblade 107/107 {strength:2} [Thorn Lunge 17], Thornblade 107/107 {strength:2 overgrown:1} [Whirling Thorns 9]
+R4.1 deathbringer: play rotward -> assassin sc=77.1
+R4.1 deathbringer: play evade -> assassin sc=9.5
+R4.1 deathbringer: play toxicmist sc=7.4
+R4.1 deathbringer: play taintneedle -> e37 sc=5.7
+R4.1 acolyte: play thousandeyes -> e35 sc=33.9
+R4.1 acolyte: play abyssalward -> assassin sc=9.9
+R4.1 acolyte: play corruptstrike -> e35 sc=6.6
+R4.2 -: STATE deathbringer 45/60 b0 inc24, acolyte 33/61 b0 inc35 | Hexroot 28/39 {strength:2 poison:5} [Sap Drain 7], Briarblade 96/107 {strength:2 poison:2} [Cross Cut 22], Thornblade 104/107 {strength:2 overgrown:1 poison:2} [Backstab 19]
+R4.2 deathbringer: play corrode -> e37 sc=10.4
+R4.2 deathbringer: play stab -> e37 sc=9.8
+R4.2 deathbringer: play stab -> e37 sc=82.1
+R4.2 acolyte: play tentacleguard sc=28.5
+R4.2 acolyte: play tentacleguard sc=23.3
+R4.2 acolyte: play ac2_mutterward -> assassin sc=14.3
+R4.2 acolyte: play clarity sc=8.1
+R4.2 acolyte: play ac2_festering -> e35 sc=5.4
+R4.3 -: STATE deathbringer 29/60 b0 inc0, acolyte 25/61 b0 inc18 | Briarblade 80/107 {strength:2 poison:8} [Vine Parry ], Thornblade 98/107 {strength:2 overgrown:1 poison:1} [Venom Thorn 12]
+R4.3 deathbringer: play evade -> eldritch sc=22.7
+R4.3 deathbringer: play corrode -> e35 sc=11.7
+R4.3 deathbringer: play stab -> e35 sc=13.6
+R4.3 deathbringer: play taintneedle -> e36 sc=5.7
+R4.3 acolyte: play abyssalward -> eldritch sc=19.3
+R4.3 acolyte: play corruptstrike -> e35 sc=12.1
+R4.3 acolyte: play corruptstrike -> e35 sc=7.6
+R4.4 -: STATE deathbringer 29/60 b0 inc37, acolyte 20/61 b0 inc28 | Briarblade 22/107 b17 {strength:3 poison:9} [Thorn Lunge 17], Thornblade 93/107 {strength:2 overgrown:1 poison:3} [Whirling Thorns 9]
+R4.4 deathbringer: play rotward -> assassin sc=97.2
+R4.4 deathbringer: play taintneedle -> e36 sc=5.7
+R4.4 deathbringer: play toxicmist sc=4.4
+R4.4 deathbringer: play db2_plaguebite -> e36 sc=4.3
+R4.4 acolyte: play thousandeyes -> e35 sc=54.5
+R4.4 acolyte: play tentacleguard sc=41.3
+R4.4 acolyte: play tentacleguard sc=36.5
+R4.4 acolyte: play ac2_mutterward -> eldritch sc=16.9
+R4.5 -: STATE deathbringer 20/60 b0 inc28, acolyte 18/61 b0 inc30 | Briarblade 10/107 {strength:3 poison:11} [Cross Cut 22], Thornblade 77/107 {strength:2 overgrown:1 poison:8 dbVir:4 dbInfect:2} [Backstab 19]
+R4.5 deathbringer: play stab -> e35 sc=166.7
+R4.5 deathbringer: play rotward -> eldritch sc=62.4
+R4.5 deathbringer: play evade -> eldritch sc=25.4
+R4.5 deathbringer: play toxiccut -> e36 sc=6.2
+R4.5 acolyte: play tentacleguard sc=29.7
+R4.5 acolyte: play ac2_festering -> e36 sc=15.8
+R4.5 acolyte: play ac2_mutterward -> eldritch sc=13.3
+R4.5 acolyte: play corruptstrike -> e36 sc=8.0
+R4.6 -: STATE deathbringer 20/60 b0 inc0, acolyte 25/61 b0 inc23 | Thornblade 23/107 {strength:4 overgrown:1 poison:21 dbVir:7 dbInfect:1} [Venom Thorn 12]
+R4.6 deathbringer: play corrode -> e36 sc=0.9
+R4.6 deathbringer: play stab -> e36 sc=367.0
+R4.6 deathbringer: pick db2_feverbreak
+R4.6 acolyte: pick steadfast
+R6.1 -: STATE deathbringer 38/60 b0 inc8, acolyte 43/61 b0 inc8 | Reed Archer 39/39 {strength:2} [Steady Aim ], Thistle Sorcerer 44/44 {strength:2} [Thistle Storm 6], Spore Shaman 41/41 {strength:2 overgrown:1} [Grow Sporelings ]
+R6.1 deathbringer: play stab -> e44 sc=9.0
+R6.1 deathbringer: play db2_poxcloak sc=6.9
+R6.1 deathbringer: play taintneedle -> e44 sc=5.7
+R6.1 deathbringer: play db2_plaguebite -> e44 sc=3.3
+R6.1 acolyte: play eldritchbite -> e44 sc=12.0
+R6.1 acolyte: play ac2_mutterward -> eldritch sc=10.3
+R6.1 acolyte: play corruptstrike -> e43 sc=8.6
+R6.2 -: STATE deathbringer 35/60 b0 inc39, acolyte 45/61 b0 inc25 | Reed Archer 7/39 b5 {strength:4 poison:2 dbVir:5 dbInfect:2} [Piercing Reed 13], Thistle Sorcerer 35/44 {strength:2 dbVir:4 dbInfect:2} [Spine Nova 3], Spore Shaman 41/41 {strength:2 overgrown:1} [Spore Cloud 3], Sprout 29/29 {c3summon:1} [Nibble 6]
+R6.2 deathbringer: play rotward -> assassin sc=92.0
+R6.2 deathbringer: play corrode -> e43 sc=15.9
+R6.2 deathbringer: play toxicmist sc=10.4
+R6.2 deathbringer: play toxiccut -> e43 sc=6.2
+R6.2 deathbringer: play taintneedle -> e42 sc=5.7
+R6.2 acolyte: play tentacleguard sc=20.2
+R6.2 acolyte: play tentacleguard sc=15.8
+R6.2 acolyte: play abyssalward -> assassin sc=13.9
+R6.2 acolyte: play ac2_drone -> e43 sc=9.7
+R6.2 acolyte: play deepmark sc=6.3
+R6.3 -: STATE deathbringer 22/60 b0 inc42, acolyte 40/61 b0 inc18 | Reed Archer 2/39 {strength:4 poison:4 dbVir:5 dbInfect:1} [Piercing Reed 13], Thistle Sorcerer 6/44 {strength:2 dbVir:7 dbInfect:1 poison:6} [Thistle Storm 6], Spore Shaman 34/41 {strength:2 overgrown:1 poison:5} [Fungal Bolt 11], Sprout 26/29 {c3summon:1 poison:2} [Leafguard ]
+R6.3 deathbringer: play db2_feverbreak -> e44 sc=109.5
+R6.3 deathbringer: play stab -> e43 sc=100.3
+R6.3 deathbringer: play evade -> assassin sc=24.2
+R6.3 deathbringer: play toxiccut -> e42 sc=5.2
+R6.3 acolyte: play thousandeyes -> e42 sc=29.4
+R6.3 acolyte: play corruptstrike -> e45 sc=18.9
+R6.3 acolyte: play ac2_festering -> e45 sc=21.8
+R6.4 -: STATE deathbringer 19/60 b0 inc0, acolyte 39/61 b0 inc0 | Spore Shaman 3/41 {strength:2 overgrown:1 poison:18} [Grow Sporelings ]
+R6.4 deathbringer: play stab -> e42 sc=272.1
+R6.4 deathbringer: pick causticblade
+R6.4 acolyte: pick blacktide
+R8.1 -: STATE deathbringer 19/60 b0 inc6, acolyte 39/61 b0 inc13 | Oakshield Sapling 106/106 {} [Provoke ], Hexroot 55/55 {overgrown:1} [Hex Splash 9]
+R8.1 deathbringer: play evade -> assassin sc=17.9
+R8.1 deathbringer: play db2_plaguebite -> e59 sc=5.5
+R8.1 deathbringer: play toxiccut -> e59 sc=3.2
+R8.1 acolyte: play blacktide sc=17.3
+R8.1 acolyte: play corruptstrike -> e59 sc=14.8
+R8.1 acolyte: play ac2_festering -> e59 sc=3.2
+R8.2 -: STATE deathbringer 19/60 b0 inc17, acolyte 39/61 b0 inc0 | Oakshield Sapling 74/106 b10 {dbVir:7 dbInfect:2 etaunt:1} [Branch Bash 15], Hexroot 55/55 {overgrown:1} [Root Hex ]
+R8.2 deathbringer: play rotward -> assassin sc=84.7
+R8.2 deathbringer: play db2_feverbreak -> e59 sc=18.6
+R8.2 deathbringer: play corrode -> e59 sc=7.2
+R8.2 deathbringer: play taintneedle -> e59 sc=5.4
+R8.2 deathbringer: play toxicmist sc=4.4
+R8.2 acolyte: play deepmark sc=7.5
+R8.2 acolyte: play ac2_mutterward -> assassin sc=4.6
+R8.2 acolyte: play steadfast sc=3.3
+R8.2 acolyte: play corruptstrike -> e59 sc=12.8
+R8.3 -: STATE deathbringer 25/60 b0 inc18, acolyte 41/61 b0 inc0 | Oakshield Sapling 40/106 {poison:7 ice:6} [Bark Wall ], Hexroot 52/55 {overgrown:1 poison:2} [Sap Drain 12]
+R8.3 deathbringer: play corrode -> e59 sc=20.1
+R8.3 deathbringer: play stab -> e59 sc=9.8
+R8.3 deathbringer: play causticblade -> e59 sc=6.0
+R8.3 deathbringer: play taintneedle -> e59 sc=5.7
+R8.3 acolyte: play thousandeyes -> e58 sc=35.0
+R8.3 acolyte: play corruptstrike -> e59 sc=23.3
+R8.3 acolyte: play abyssalward -> assassin sc=13.9
+R8.4 -: STATE deathbringer 22/60 b0 inc14, acolyte 41/61 b0 inc8 | Hexroot 30/55 {overgrown:1 poison:16} [Hex Splash 9]
+R8.4 deathbringer: play db2_poxcloak sc=21.3
+R8.4 deathbringer: play db2_feverbreak -> e58 sc=11.4
+R8.4 deathbringer: play toxiccut -> e58 sc=6.2
+R8.4 deathbringer: play taintneedle -> e58 sc=2.7
+R8.4 acolyte: play blacktide sc=29.1
+R8.4 acolyte: play steadfast sc=11.4
+R8.4 deathbringer: pick fester
+R8.4 acolyte: pick thousandeyes
+R9.1 -: STATE deathbringer 22/60 b0 inc45, acolyte 41/61 b0 inc0 | Bramble Golem 290/290 {} [Thorn Hug 26], Venus Snapjaw 57/57 {overgrown:1} [Snap 15]
+R9.1 deathbringer: play rotward -> assassin sc=46.8
+R9.1 deathbringer: play corrode -> e65 sc=22.8
+R9.1 deathbringer: play toxiccut -> e65 sc=8.2
+R9.1 deathbringer: play taintneedle -> e65 sc=5.7
+R9.1 acolyte: play blacktide sc=61.5
+R9.1 acolyte: play thousandeyes -> e64 sc=31.8
+R9.2 -: STATE deathbringer 25/60 b0 inc34, acolyte 41/61 b0 inc27 | Bramble Golem 289/290 {etaunt:1} [Bramble Burst 21], Venus Snapjaw 33/57 {overgrown:1 poison:7} [Devour 13]
+R9.2 deathbringer: play evade -> assassin sc=18.4
+R9.2 deathbringer: play causticblade -> e64 sc=8.2
+R9.2 deathbringer: play toxicmist sc=4.4
+R9.2 deathbringer: play db2_plaguebite -> e64 sc=4.3
+R9.2 acolyte: play ac2_mutterward -> assassin sc=42.8
+R9.2 acolyte: play tentacleguard sc=26.1
+R9.2 acolyte: play clarity sc=16.6
+R9.2 acolyte: play deepmark sc=6.3
+R9.2 acolyte: play ac2_drone -> e64 sc=6.5
+R9.3 -: STATE deathbringer 5/60 b0 inc75, acolyte 29/61 b0 inc0 | Bramble Golem 266/290 {poison:4 dbVir:5 dbInfect:2} [Crush 43], Venus Snapjaw 36/57 {overgrown:1 poison:8} [Snap 15]
+R9.3 deathbringer: play fester -> e64 sc=14.4
+R9.3 deathbringer: play corrode -> e64 sc=10.5
+R9.3 deathbringer: play taintneedle -> e65 sc=5.7
+R9.3 deathbringer: play taintneedle -> e65 sc=5.7
+R9.3 acolyte: play corruptstrike -> e64 sc=25.8
+R9.3 acolyte: play steadfast sc=12.7
+R9.3 acolyte: play thousandeyes -> e64 sc=16.6
+R9.3 acolyte: play ac2_festering -> e64 sc=6.2

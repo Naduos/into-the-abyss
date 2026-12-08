@@ -1,0 +1,451 @@
+R1.1 -: STATE templar 70/70 b0 inc12, celestial 68/68 b0 inc0 | Dwarf Crossbowman 29/29 {} [Quarrel 10], Obsidian Hexstone 27/27 {} [Cursed Shard ]
+R1.1 templar: play pholystrike -> e22 sc=6.5
+R1.1 templar: play pholystrike -> e22 sc=6.5
+R1.1 templar: play smite -> e22 sc=4.3
+R1.1 templar: play playonhands -> knight sc=3.0
+R1.1 celestial: play manabarrier -> knight sc=9.2
+R1.1 celestial: play holyspark -> e22 sc=5.5
+R1.1 celestial: play holyspark -> e22 sc=30.1
+R1.2 -: STATE templar 70/70 b0 inc6, celestial 68/68 b0 inc3 | Obsidian Hexstone 27/27 {} [Shadow Quake 5]
+R1.2 templar: play blessedarmor sc=15.7
+R1.2 templar: play retribution sc=11.6
+R1.2 templar: play protectweak -> mage sc=7.2
+R1.2 templar: play shieldfaith sc=1.0
+R1.2 templar: play shieldfaith sc=1.0
+R1.2 celestial: play starlit -> knight sc=6.1
+R1.2 celestial: play sacredflame -> e21 sc=5.0
+R1.2 celestial: play guidinglight sc=2.8
+R1.2 celestial: play starlit -> knight sc=3.8
+R1.2 celestial: play celmend -> knight sc=5.9
+R1.2 celestial: play celmend -> e21 sc=7.4
+R1.2 templar: pick enduringthorns
+R1.2 celestial: pick cleansingray
+R2.2 -: event arena n1 buttons 3 phase event
+R2.1 -: STATE templar 70/70 b0 inc0, celestial 68/68 b0 inc8 | Deep Delver Hexer 30/30 {} [Mine Gas ], Runesmith Cleric 35/35 {} [Hammer Tap 7]
+R2.1 templar: play retribution sc=11.6
+R2.1 templar: play pholystrike -> e28 sc=6.5
+R2.1 templar: play tauntpresence sc=2.8
+R2.1 templar: play shieldfaith sc=10.1
+R2.1 celestial: play starlit -> knight sc=5.6
+R2.1 celestial: play holyspark -> e28 sc=5.5
+R2.2 -: STATE templar 70/70 b0 inc5, celestial 68/68 b0 inc8 | Deep Delver Hexer 6/30 {} [Blasting Splash 6], Runesmith Cleric 24/35 {} [Hearth Blessing ]
+R2.2 templar: play pholystrike -> e28 sc=44.6
+R2.2 templar: play blessedarmor sc=10.3
+R2.2 templar: play enduringthorns sc=8.1
+R2.2 templar: play smite -> e27 sc=4.3
+R2.2 celestial: play holyspark -> e27 sc=6.0
+R2.2 celestial: play sacredflame -> e27 sc=4.9
+R2.2 celestial: play guidinglight sc=3.3
+R2.2 celestial: play sacredflame -> e27 sc=3.9
+R2.2 celestial: play manabarrier -> mage sc=0.6
+R2.3 -: STATE templar 70/70 b0 inc0, celestial 67/68 b0 inc0 | Runesmith Cleric 8/35 {} [Rune of Mending ]
+R2.3 templar: play retribution sc=11.6
+R2.3 templar: play pholystrike -> e27 sc=6.5
+R2.3 templar: play playonhands -> mage sc=2.9
+R2.3 templar: play shieldfaith sc=1.1
+R2.3 templar: play protectweak -> knight sc=1.1
+R2.3 celestial: play holyspark -> e27 sc=267.1
+R2.3 templar: pick wexecute
+R2.3 celestial: pick c3_slowsunrise
+R3.1 -: STATE templar 70/70 b0 inc10, celestial 68/68 b0 inc25 | Grimhorn 165/165 {mounted:1} [Trample 19], Brann Frostbeard 71/71 {} [Spot Prey 10]
+R3.1 templar: play blessedarmor sc=18.6
+R3.1 templar: play protectweak -> mage sc=16.6
+R3.1 templar: play pholystrike -> e33 sc=5.3
+R3.1 templar: play playonhands -> knight sc=1.9
+R3.1 templar: play shieldfaith sc=1.1
+R3.1 celestial: play holyspark -> e33 sc=5.5
+R3.1 celestial: play holyspark -> e33 sc=5.5
+R3.1 celestial: play sacredflame -> e33 sc=3.2
+R3.1 celestial: play cleansingray -> mage sc=2.6
+R3.2 -: STATE templar 70/70 b0 inc26, celestial 57/68 b0 inc14 | Grimhorn 141/165 {mounted:1} [Tusk Sweep 13], Brann Frostbeard 60/71 {} [Spear Toss 13]
+R3.2 templar: play wexecute -> e33 sc=21.6
+R3.2 templar: play shieldfaith sc=16.4
+R3.2 templar: play retribution sc=11.5
+R3.2 celestial: play manabarrier -> mage sc=11.0
+R3.2 celestial: play starlit -> mage sc=9.3
+R3.2 celestial: play celmend -> mage sc=6.9
+R3.2 celestial: play celmend -> mage sc=8.1
+R3.3 -: STATE templar 59/70 b0 inc0, celestial 65/68 b0 inc0 | Grimhorn 112/165 {mounted:1} [Bellow ], Brann Frostbeard 51/71 {} [War Horn ]
+R3.3 templar: play blessedarmor sc=7.3
+R3.3 templar: play pholystrike -> e34 sc=6.5
+R3.3 templar: play enduringthorns sc=4.1
+R3.3 templar: play shieldfaith sc=1.1
+R3.3 celestial: play starlit -> knight sc=9.5
+R3.3 celestial: play c3_slowsunrise -> knight sc=9.7
+R3.3 celestial: play sacredflame -> e34 sc=13.2
+R3.3 celestial: play guidinglight sc=1.6
+R3.3 celestial: play holyspark -> e34 sc=7.3
+R3.4 -: STATE templar 67/70 b0 inc40, celestial 68/68 b0 inc0 | Grimhorn 112/165 b24 {mounted:1 strength:1} [Trample 19], Brann Frostbeard 20/71 b11 {strength:1} [Spot Prey 10]
+R3.4 templar: play wexecute -> e34 sc=29.8
+R3.4 templar: play pholystrike -> e34 sc=47.2
+R3.4 templar: play shieldfaith sc=16.8
+R3.4 celestial: play celmend -> knight sc=10.6
+R3.4 celestial: play manabarrier -> knight sc=9.2
+R3.4 celestial: play celmend -> e33 sc=6.8
+R3.4 celestial: play holyspark -> e33 sc=6.7
+R3.5 -: STATE templar 70/70 b0 inc30, celestial 68/68 b0 inc0 | Grimhorn 103/165 {strength:4 stampede:1} [Gore 10]
+R3.5 templar: play shieldfaith sc=18.9
+R3.5 templar: play protectweak -> knight sc=15.8
+R3.5 templar: play tauntpresence sc=11.6
+R3.5 templar: play smite -> e33 sc=11.3
+R3.5 celestial: play holyspark -> e33 sc=8.0
+R3.5 celestial: play sacredflame -> e33 sc=6.4
+R3.5 celestial: play starlit -> knight sc=5.6
+R3.5 celestial: play guidinglight sc=1.6
+R3.5 celestial: play c3_slowsunrise -> knight sc=9.2
+R3.6 -: STATE templar 70/70 b0 inc25, celestial 68/68 b0 inc0 | Grimhorn 49/165 {strength:4 stampede:1} [Trample 19]
+R3.6 templar: play wexecute -> e33 sc=39.6
+R3.6 templar: play shieldfaith sc=16.2
+R3.6 templar: play retribution sc=11.5
+R3.6 celestial: play manabarrier -> knight sc=9.1
+R3.6 celestial: play holyspark -> e33 sc=7.5
+R3.6 celestial: play holyspark -> e33 sc=308.2
+R3.6 templar: pick retribaura
+R3.6 celestial: pick dawnembrace
+R4.1 -: STATE templar 70/70 b0 inc6, celestial 68/68 b0 inc6 | Granite Sentinel 91/91 {} [Bedrock ], Earthcaller 54/54 {} [Tremor 5]
+R4.1 templar: play wexecute -> e39 sc=24.1
+R4.1 templar: play retribaura sc=11.0
+R4.1 celestial: play starlit -> knight sc=5.6
+R4.1 celestial: play holyspark -> e39 sc=5.5
+R4.1 celestial: play guidinglight sc=1.6
+R4.1 celestial: play cleansingray -> mage sc=1.9
+R4.2 -: STATE templar 70/70 b0 inc19, celestial 67/68 b0 inc6 | Granite Sentinel 65/91 b9 {bulwark:30} [Stone Fist 11], Earthcaller 48/54 {} [Tremor 5]
+R4.2 templar: play blessedarmor sc=19.8
+R4.2 templar: play shieldfaith sc=14.5
+R4.2 templar: play retribution sc=10.4
+R4.2 templar: play enduringthorns sc=8.1
+R4.2 celestial: play manabarrier -> mage sc=6.8
+R4.2 celestial: play holyspark -> e40 sc=5.5
+R4.2 celestial: play sacredflame -> e40 sc=3.2
+R4.2 celestial: play celmend -> mage sc=0.9
+R4.2 celestial: play celmend -> knight sc=5.9
+R4.3 -: STATE templar 70/70 b0 inc32, celestial 68/68 b0 inc0 | Granite Sentinel 41/91 {} [Slab Smash 14], Earthcaller 13/54 {} [Stone Spike 14]
+R4.3 templar: play shieldfaith sc=19.3
+R4.3 templar: play shieldfaith sc=17.3
+R4.3 templar: play tauntpresence sc=11.7
+R4.3 templar: play smite -> e39 sc=8.3
+R4.3 celestial: play c3_slowsunrise -> knight sc=12.6
+R4.3 celestial: play celmend -> knight sc=5.9
+R4.3 celestial: play celmend -> e39 sc=7.4
+R4.3 celestial: play holyspark -> e39 sc=7.3
+R4.3 templar: pick playonhands
+R4.3 celestial: pick astralconv
+R5.3 templar: upgrade enduringthorns
+R5.3 celestial: upgrade c3_slowsunrise
+R6.1 -: STATE templar 70/70 b0 inc30, celestial 68/68 b0 inc13 | Avalanche Golem 77/77 {} [Avalanche 17], Granite Titan 268/268 {} [Earthquake 13]
+R6.1 templar: play shieldfaith sc=18.9
+R6.1 templar: play shieldfaith sc=16.9
+R6.1 templar: play enduringthorns sc=13.0
+R6.1 templar: play pholystrike -> e46 sc=5.3
+R6.1 celestial: play holyspark -> e46 sc=5.5
+R6.1 celestial: play guidinglight sc=1.2
+R6.1 celestial: play manabarrier -> mage sc=8.2
+R6.2 -: STATE templar 66/70 b0 inc57, celestial 63/68 b0 inc0 | Avalanche Golem 58/77 {} [Pummel 8], Granite Titan 265/268 {} [Titan Fist 30]
+R6.2 templar: play wexecute -> e45 sc=49.2
+R6.2 templar: play protectweak -> knight sc=28.9
+R6.2 templar: play retribution sc=12.4
+R6.2 celestial: play c3_slowsunrise -> knight sc=17.8
+R6.2 celestial: play manabarrier -> knight sc=13.9
+R6.2 celestial: play celmend -> knight sc=7.1
+R6.2 celestial: play celmend -> mage sc=11.1
+R6.2 celestial: play cleansingray -> knight sc=3.7
+R6.3 -: STATE templar 53/70 b0 inc12, celestial 68/68 b0 inc6 | Avalanche Golem 26/77 {} [Rockslide 12], Granite Titan 230/268 {} [Stone Skin ]
+R6.3 templar: play blessedarmor sc=21.2
+R6.3 templar: play retribaura sc=8.5
+R6.3 templar: play pholystrike -> e46 sc=5.3
+R6.3 templar: play smite -> e46 sc=4.3
+R6.3 celestial: play starlit -> knight sc=9.4
+R6.3 celestial: play manabarrier -> mage sc=6.7
+R6.3 celestial: play holyspark -> e46 sc=4.3
+R6.3 celestial: play sacredflame -> e46 sc=3.2
+R6.4 -: STATE templar 66/70 b0 inc14, celestial 68/68 b0 inc14 | Granite Titan 230/268 b38 {} [Earthquake 13]
+R6.4 templar: play protectweak -> knight sc=15.7
+R6.4 templar: play retribution sc=12.6
+R6.4 templar: play playonhands -> knight sc=7.1
+R6.4 templar: play playonhands -> knight sc=2.8
+R6.4 templar: play pholystrike -> e45 sc=1.1
+R6.4 celestial: play guidinglight sc=3.3
+R6.4 celestial: play manabarrier -> mage sc=9.6
+R6.4 celestial: play holyspark -> e45 sc=1.6
+R6.5 -: STATE templar 70/70 b0 inc45, celestial 62/68 b0 inc0 | Granite Titan 191/268 {} [Titan Fist 30]
+R6.5 templar: play shieldfaith sc=23.6
+R6.5 templar: play shieldfaith sc=19.8
+R6.5 templar: play pholystrike -> e45 sc=2.3
+R6.5 templar: play pholystrike -> e45 sc=2.3
+R6.5 templar: play smite -> e45 sc=1.3
+R6.5 celestial: play manabarrier -> knight sc=11.1
+R6.5 celestial: play starlit -> mage sc=9.3
+R6.5 celestial: play celmend -> mage sc=10.7
+R6.5 celestial: play sacredflame -> e45 sc=11.5
+R6.5 celestial: play celmend -> e45 sc=5.6
+R6.5 celestial: play holyspark -> e45 sc=4.3
+R6.6 -: STATE templar 68/70 b0 inc0, celestial 68/68 b0 inc0 | Granite Titan 121/268 {} [Stone Skin ]
+R6.6 templar: play retribution sc=11.6
+R6.6 templar: play blessedarmor sc=6.7
+R6.6 templar: play playonhands -> knight sc=2.7
+R6.6 templar: play tauntpresence sc=2.6
+R6.6 celestial: play dawnembrace -> knight sc=7.6
+R6.6 celestial: play astralconv -> e45 sc=12.1
+R6.6 celestial: play celmend -> e45 sc=5.6
+R6.6 celestial: play guidinglight sc=2.8
+R6.6 celestial: play sacredflame -> e45 sc=10.2
+R6.7 -: STATE templar 70/70 b0 inc16, celestial 68/68 b0 inc16 | Granite Titan 91/268 b6 {} [Earthquake 13]
+R6.7 templar: play protectweak -> mage sc=15.5
+R6.7 templar: play tauntpresence sc=12.8
+R6.7 templar: play smite -> e45 sc=3.5
+R6.7 templar: play pholystrike -> e45 sc=2.3
+R6.7 celestial: play starlit -> knight sc=6.1
+R6.7 celestial: play celmend -> knight sc=7.6
+R6.7 celestial: play celmend -> e45 sc=5.6
+R6.7 celestial: play holyspark -> e45 sc=5.5
+R6.8 -: STATE templar 65/70 b0 inc49, celestial 61/68 b0 inc0 | Granite Titan 30/268 {} [Titan Fist 30]
+R6.8 templar: play blessedarmor sc=31.9
+R6.8 templar: play shieldfaith sc=23.0
+R6.8 templar: play shieldfaith sc=17.4
+R6.8 templar: play playonhands -> knight sc=8.4
+R6.8 templar: play retribution sc=5.1
+R6.8 celestial: play manabarrier -> knight sc=10.3
+R6.8 celestial: play manabarrier -> knight sc=9.3
+R6.8 celestial: play astralconv -> mage sc=9.0
+R6.8 celestial: play dawnembrace -> knight sc=7.1
+R6.8 celestial: play guidinglight sc=2.8
+R6.8 celestial: play sacredflame -> e45 sc=10.2
+R6.8 celestial: play celmend -> e45 sc=4.4
+R6.8 templar: pick holychains
+R6.8 celestial: pick seraphicprot
+R7.1 -: STATE templar 70/70 b0 inc8, celestial 68/68 b0 inc4 | Dwarf Shieldwall 85/85 {} [Over Here! ], Runesmith Cleric 53/53 {} [Rune Burst 7]
+R7.1 templar: play retribution sc=12.6
+R7.1 templar: play holychains sc=6.3
+R7.1 templar: play tauntpresence sc=6.3
+R7.1 celestial: play c3_slowsunrise -> mage sc=15.7
+R7.1 celestial: play seraphicprot -> knight sc=3.0
+R7.2 -: STATE templar 70/70 b0 inc24, celestial 68/68 b0 inc0 | Dwarf Shieldwall 84/85 {taunted:1 etaunt:1} [Hammer 13], Runesmith Cleric 42/53 {taunted:1} [Purging Rune ]
+R7.2 templar: play blessedarmor sc=20.5
+R7.2 templar: play shieldfaith sc=16.3
+R7.2 templar: play pholystrike -> e51 sc=11.9
+R7.2 templar: play smite -> e51 sc=8.3
+R7.2 templar: play pholystrike -> e51 sc=5.3
+R7.2 celestial: play starlit -> knight sc=6.1
+R7.2 celestial: play celmend -> knight sc=7.1
+R7.2 celestial: play astralconv -> e51 sc=14.6
+R7.2 celestial: play sacredflame -> e51 sc=13.3
+R7.2 celestial: play celmend -> e51 sc=7.4
+R7.2 celestial: play dawnembrace -> e51 sc=3.4
+R7.3 -: STATE templar 69/70 b0 inc4, celestial 68/68 b0 inc8 | Dwarf Shieldwall 3/85 {} [Over Here! ], Runesmith Cleric 42/53 b1 {} [Rune Burst 7]
+R7.3 templar: play wexecute -> e52 sc=27.9
+R7.3 templar: play protectweak -> mage sc=12.1
+R7.3 templar: play shieldfaith sc=1.1
+R7.3 celestial: play holyspark -> e51 sc=20.5
+R7.3 celestial: play holyspark -> e52 sc=5.5
+R7.3 celestial: play guidinglight sc=1.6
+R7.3 celestial: play starlit -> knight sc=11.4
+R7.4 -: STATE templar 70/70 b0 inc9, celestial 68/68 b0 inc5 | Runesmith Cleric 7/53 {} [Rune Burst 7]
+R7.4 templar: play blessedarmor sc=18.4
+R7.4 templar: play enduringthorns sc=6.0
+R7.4 templar: play tauntpresence sc=4.4
+R7.4 celestial: play celmend -> knight sc=7.6
+R7.4 celestial: play holyspark -> e52 sc=292.5
+R7.4 templar: pick holyreversal
+R7.4 celestial: pick divineinterv
+R8.4 -: event anomaly n1 buttons 1 phase event
+R8.4 -: event anomaly n2 buttons 64 phase event
+R8.4 -: event anomaly n3 buttons 64 phase event
+R8.4 -: event anomaly n4 buttons 63 phase event
+R8.4 -: event anomaly n5 buttons 63 phase event
+R8.4 -: event anomaly n6 buttons 63 phase event
+R8.4 -: event anomaly n7 buttons 63 phase event
+R8.4 -: event anomaly n8 buttons 63 phase event
+R8.4 -: event anomaly n9 buttons 62 phase event
+R8.4 -: event anomaly n10 buttons 61 phase event
+R8.4 -: event anomaly n11 buttons 60 phase event
+R8.4 -: event anomaly n12 buttons 60 phase event
+R8.4 -: event anomaly n13 buttons 61 phase event
+R8.4 -: event anomaly n14 buttons 61 phase event
+R8.4 -: event anomaly n15 buttons 61 phase event
+R8.4 -: event anomaly n16 buttons 45 phase event
+R8.4 -: event anomaly n17 buttons 45 phase event
+R8.4 -: event anomaly n18 buttons 45 phase event
+R8.4 -: event anomaly n19 buttons 45 phase event
+R8.4 -: event anomaly n20 buttons 29 phase event
+R8.4 -: event anomaly n21 buttons 29 phase event
+R8.4 -: event anomaly n22 buttons 29 phase event
+R8.4 -: event anomaly n23 buttons 29 phase event
+R8.4 -: event anomaly n24 buttons 29 phase event
+R8.4 -: event anomaly n25 buttons 29 phase event
+R8.4 -: event anomaly n26 buttons 28 phase event
+R8.4 -: event anomaly n27 buttons 28 phase event
+R8.4 -: event anomaly n28 buttons 28 phase event
+R8.4 -: event anomaly n29 buttons 28 phase event
+R8.4 -: event anomaly n30 buttons 27 phase event
+R8.4 -: event anomaly n31 buttons 26 phase event
+R8.4 -: event anomaly n32 buttons 26 phase event
+R8.4 -: event anomaly n33 buttons 24 phase event
+R8.4 -: event anomaly n34 buttons 24 phase event
+R8.4 -: event anomaly n35 buttons 24 phase event
+R8.4 -: event anomaly n36 buttons 23 phase event
+R8.4 -: event anomaly n37 buttons 23 phase event
+R8.4 -: event anomaly n38 buttons 22 phase event
+R8.4 -: event anomaly n39 buttons 22 phase event
+R8.4 -: event anomaly n40 buttons 22 phase event
+R9.1 -: STATE templar 70/70 b0 inc9, celestial 68/68 b0 inc9 | Dwarf Shieldwall 93/93 {} [Over Here! ], Magma Golem 68/68 {} [Eruption 8]
+R9.1 templar: play enduringthorns sc=15.4
+R9.1 templar: play retribution sc=11.4
+R9.1 templar: play shieldfaith sc=7.1
+R9.1 templar: play pholystrike -> e58 sc=5.3
+R9.1 celestial: play c3_slowsunrise -> mage sc=20.9
+R9.1 celestial: play holyspark -> e58 sc=4.3
+R9.1 celestial: play eternalradiance -> knight sc=4.1
+R9.2 -: STATE templar 70/70 b0 inc22, celestial 68/68 b0 inc16 | Dwarf Shieldwall 80/93 b11 {etaunt:1} [Hammer 14], Magma Golem 57/68 {} [Magma Bolt 19]
+R9.2 templar: play unyielding sc=30.1
+R9.2 templar: play protectweak -> mage sc=14.1
+R9.2 templar: play pholystrike -> e58 sc=10.2
+R9.2 templar: play shieldfaith sc=1.1
+R9.2 celestial: play seraphicprot -> mage sc=10.3
+R9.2 celestial: play celmend -> knight sc=5.9
+R9.2 celestial: play sacredflame -> e58 sc=13.3
+R9.2 celestial: play celmend -> e58 sc=7.4
+R9.3 -: STATE templar 70/70 b0 inc0, celestial 68/68 b0 inc0 | Dwarf Shieldwall 50/93 {poison:5} [Shield Wall ], Magma Golem 42/68 {} [Cool Down ]
+R9.3 templar: play smite -> e58 sc=9.5
+R9.3 templar: play holyreversal -> e58 sc=3.5
+R9.3 templar: play playonhands -> knight sc=1.9
+R9.3 templar: play vowprotect -> knight sc=1.9
+R9.3 celestial: play starlit -> knight sc=11.6
+R9.3 celestial: play divineinterv -> e58 sc=23.4
+R9.3 celestial: play holyspark -> e57 sc=7.3
+R9.4 -: STATE templar 70/70 b0 inc24, celestial 68/68 b0 inc0 | Magma Golem 33/68 b18 {} [Magma Bolt 19]
+R9.4 templar: play shieldfaith sc=21.3
+R9.4 templar: play blessedarmor sc=18.6
+R9.4 templar: play protectweak -> knight sc=4.1
+R9.4 templar: play vowprotect -> knight sc=2.2
+R9.4 celestial: play astralconv -> knight sc=7.1
+R9.4 celestial: play arcaneoverload sc=3.3
+R9.4 celestial: play guidinglight sc=2.8
+R9.4 celestial: play divineinterv -> e57 sc=327.3
+R9.4 templar: skip reward protectweak,pholystrike,shieldbash
+R9.4 celestial: pick lightconviction
+R10.1 -: STATE templar 70/70 b0 inc24, celestial 68/68 b0 inc4 | Obsidian Hexstone 51/51 {} [Shadow Quake 8], Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 templar: play holyreversal -> e63 sc=20.6
+R10.1 templar: play protectweak -> knight sc=15.4
+R10.1 templar: play retribution sc=11.5
+R10.1 templar: play vowprotect -> knight sc=9.8
+R10.1 celestial: play c3_slowsunrise -> knight sc=17.7
+R10.1 celestial: play starlit -> knight sc=4.4
+R10.1 celestial: play celmend -> knight sc=5.9
+R10.1 celestial: play manabarrier -> mage sc=3.5
+R10.2 -: STATE templar 70/70 b0 inc13, celestial 68/68 b0 inc0 | Obsidian Hexstone 20/51 {} [Obsidian Bolt 13], Vaelor, the Aegis Colossus 333/333 aegis[25,25,25] {aegis:12} [Charging (1/2) ]
+R10.2 templar: play shieldfaith sc=18.0
+R10.2 templar: play pholystrike -> e63 sc=13.1
+R10.2 templar: play retribaura sc=10.1
+R10.2 templar: play pholystrike -> e63 sc=5.3
+R10.2 celestial: play holyspark -> e63 sc=26.0
+R10.2 celestial: play eternalradiance -> knight sc=5.3
+R10.3 -: STATE templar 70/70 b0 inc0, celestial 68/68 b0 inc79 | Vaelor, the Aegis Colossus 333/333 aegis[25,25,25] {aegis:12 charging:1} [Annihilation Beam 79]
+R10.3 templar: play blessedarmor sc=7.3
+R10.3 templar: play unyielding sc=4.2
+R10.3 templar: play shieldfaith sc=1.1
+R10.3 templar: play shieldfaith sc=1.1
+R10.3 celestial: play manabarrier -> mage sc=22.8
+R10.3 celestial: play arcaneoverload sc=25.7
+R10.3 celestial: play guidinglight sc=3.3
+R10.3 celestial: play dawnembrace -> knight sc=1.1
+R10.3 celestial: play astralconv -> knight sc=7.1
+R10.4 -: STATE templar 70/70 b0 inc44, celestial 2/68 b0 inc0 | Vaelor, the Aegis Colossus 333/333 aegis[25,25,25] {aegis:12} [Shield Bash 20]
+R10.4 templar: play playonhands -> mage sc=37.4
+R10.4 templar: play shieldfaith sc=27.1
+R10.4 templar: play shieldfaith sc=17.5
+R10.4 templar: play enduringthorns sc=9.5
+R10.4 celestial: play astralconv -> mage sc=39.2
+R10.4 celestial: play eternalradiance -> mage sc=23.7
+R10.4 celestial: play manabarrier -> knight sc=9.5
+R10.5 -: STATE templar 70/70 b0 inc18, celestial 26/68 b0 inc0 | Vaelor, the Aegis Colossus 333/333 aegis[1,25,25] {aegis:1} [Raise Aegis 16]
+R10.5 templar: play unyielding sc=26.7
+R10.5 templar: play blessedarmor sc=6.0
+R10.5 templar: play protectweak -> mage sc=1.0
+R10.5 celestial: play divineinterv -> mage sc=47.2
+R10.5 celestial: play seraphicprot -> knight sc=5.8
+R10.5 celestial: play guidinglight sc=2.8
+R10.6 -: STATE templar 70/70 b0 inc0, celestial 56/68 b0 inc0 | Vaelor, the Aegis Colossus 333/333 aegis[25,25,25] {aegis:25} [Charging (1/2) ]
+R10.6 templar: play retribution sc=12.1
+R10.6 templar: play blessedarmor sc=7.2
+R10.6 templar: play smite -> e62 sc=4.3
+R10.6 templar: play vowprotect -> knight sc=1.9
+R10.6 templar: play shieldfaith sc=1.0
+R10.6 celestial: play divineinterv -> mage sc=14.7
+R10.6 celestial: play starlit -> knight sc=11.6
+R10.6 celestial: play celmend -> e62 sc=8.0
+R10.6 celestial: play seraphicprot -> knight sc=2.6
+R10.6 celestial: play guidinglight sc=1.6
+R10.7 -: STATE templar 70/70 b0 inc95, celestial 68/68 b0 inc48 | Vaelor, the Aegis Colossus 333/333 aegis[5,25,25] {aegis:5 charging:1} [Annihilation Beam 79]
+R10.7 templar: play pholystrike -> e62 sc=40.6
+R10.7 templar: play unyielding sc=78.7
+R10.7 templar: play shieldfaith sc=50.5
+R10.7 templar: play shieldfaith sc=25.6
+R10.7 templar: play pholystrike -> e62 sc=4.9
+R10.7 celestial: play manabarrier -> mage sc=15.0
+R10.7 celestial: play lightconviction -> e62 sc=11.0
+R10.7 celestial: play holyspark -> e62 sc=38.9
+R10.7 celestial: play celmend -> knight sc=5.9
+R10.8 -: STATE templar 40/70 b0 inc48, celestial 38/68 b0 inc0 | Vaelor, the Aegis Colossus 312/333 {poison:3 vulnerable:1} [Shield Bash 20]
+R10.8 templar: play shieldfaith sc=52.5
+R10.8 templar: play shieldfaith sc=49.7
+R10.8 templar: play protectweak -> knight sc=28.0
+R10.8 templar: play playonhands -> knight sc=15.9
+R10.8 templar: play pholystrike -> e62 sc=13.9
+R10.8 celestial: play eternalradiance -> knight sc=13.4
+R10.8 celestial: play celmend -> knight sc=15.3
+R10.8 celestial: play manabarrier -> knight sc=7.7
+R10.8 celestial: play dawnembrace -> e62 sc=5.4
+R10.9 -: STATE templar 50/70 b0 inc19, celestial 38/68 b0 inc0 | Vaelor, the Aegis Colossus 169/333 {poison:8} [Raise Aegis 16]
+R10.9 templar: play unyielding sc=34.5
+R10.9 templar: play retribution sc=9.8
+R10.9 templar: play blessedarmor sc=2.9
+R10.9 templar: play vowprotect -> knight sc=1.0
+R10.9 celestial: play eternalradiance -> mage sc=12.3
+R10.9 celestial: play starlit -> mage sc=14.6
+R10.9 celestial: play seraphicprot -> knight sc=2.9
+R10.10 -: STATE templar 54/70 b0 inc0, celestial 52/68 b0 inc0 | Vaelor, the Aegis Colossus 162/333 b67 aegis[25,25,25] {poison:3} [Charging (1/2) ]
+R10.10 templar: play smite -> e62 sc=6.5
+R10.10 templar: play blessedarmor sc=4.7
+R10.10 templar: play pholystrike -> e62 sc=3.2
+R10.10 templar: play vowprotect -> knight sc=0.7
+R10.10 celestial: play divineinterv -> mage sc=22.8
+R10.10 celestial: play astralconv -> e62 sc=8.9
+R10.10 celestial: play celmend -> e62 sc=4.7
+R10.11 -: STATE templar 58/70 b0 inc0, celestial 68/68 b0 inc0 | Vaelor, the Aegis Colossus 159/333 aegis[25,25,25] {poison:2 charging:1} [Annihilation Beam 91]
+R10.11 templar: play pholystrike -> e62 sc=13.6
+R10.11 templar: play playonhands -> knight sc=9.8
+R10.11 templar: play retribution sc=8.0
+R10.11 templar: play unyielding sc=1.7
+R10.11 celestial: play lightconviction -> e62 sc=14.4
+R10.11 celestial: play dawnembrace -> knight sc=13.1
+R10.11 celestial: play celmend -> e62 sc=7.4
+R10.11 celestial: play holyspark -> e62 sc=7.3
+R10.12 -: STATE templar 67/70 b0 inc52, celestial 68/68 b0 inc0 | Vaelor, the Aegis Colossus 107/333 aegis[25,25,25] {poison:11 vulnerable:1} [Shield Bash 20]
+R10.12 templar: play shieldfaith sc=37.9
+R10.12 templar: play protectweak -> knight sc=19.1
+R10.12 templar: play pholystrike -> e62 sc=15.1
+R10.12 templar: play smite -> e62 sc=11.3
+R10.12 templar: play pholystrike -> e62 sc=7.3
+R10.12 celestial: play seraphicprot -> knight sc=26.7
+R10.12 celestial: play starlit -> knight sc=8.0
+R10.12 celestial: play celmend -> knight sc=5.9
+R10.12 celestial: play sacredflame -> e62 sc=18.2
+R10.12 templar: pick divinereckon
+R10.12 celestial: pick starfall
+R11.12 templar: upgrade divinereckon
+R11.12 celestial: upgrade starfall
+R12.1 -: STATE templar 70/70 b0 inc42, celestial 68/68 b0 inc38 | Ghoul Ravager 84/84 {} [Frenzy 11], Crypt Stalker 55/55 {} [Grave Daggers 8], Skeleton Archer 41/41 {} [Piercing Shot 17], Banshee 35/35 {} [Keening 6]
+R12.1 templar: play shieldfaith sc=22.2
+R12.1 templar: play blessedarmor sc=18.9
+R12.1 templar: play protectweak -> mage sc=15.4
+R12.1 templar: play retribution sc=11.6
+R12.1 templar: play playonhands -> knight sc=3.1
+R12.1 celestial: play starfall -> e70 sc=69.2
+R12.1 celestial: play manabarrier -> mage sc=7.1
+R12.2 -: STATE templar 63/70 b0 inc31, celestial 50/68 b0 inc13 | Ghoul Ravager 48/84 {} [Rend 21], Crypt Stalker 55/55 {} [Expose Weakness 7], Skeleton Archer 18/41 {} [Piercing Shot 17]
+R12.2 templar: play divinereckon sc=241.0
+R12.2 templar: play pholystrike -> e71 sc=280.2
+R12.2 templar: pick thornedhalo
+R12.2 celestial: pick wrathjudg
+R13.2 -: event embrace n1 buttons 5 phase event
+R13.2 -: event embrace n2 buttons 4 phase event

@@ -1,0 +1,564 @@
+R1.1 -: STATE templar 70/70 b3 inc13, deathbringer 60/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc0 | Granite Sentinel 135/135 b3 {} [Rumble ], Dwarf Slayer 119/119 b3 {} [Axe Cleave 13], Golem Shaper 67/67 b3 {} [Shape Pebble ]
+R1.1 templar: play blessedarmor sc=17.1
+R1.1 templar: play retribution sc=13.1
+R1.1 templar: play pholystrike -> e42 sc=7.4
+R1.1 templar: play shieldfaith sc=6.8
+R1.1 templar: play playonhands -> knight sc=3.7
+R1.1 popidol: play sgglitter sc=7.8
+R1.1 popidol: play sghighnote -> e42 sc=7.2
+R1.1 popidol: play sgcatchyhook -> e42 sc=5.1
+R1.1 deathbringer: play stab -> e42 sc=10.2
+R1.1 deathbringer: play toxicmist sc=9.2
+R1.1 acolyte: play corruptstrike -> e42 sc=6.6
+R1.1 acolyte: play ac2_drone -> e42 sc=5.6
+R1.1 acolyte: play clarity sc=0.4
+R1.2 -: STATE templar 70/70 b3 inc32, deathbringer 60/60 b3 inc3, acolyte 61/61 b3 inc3, popidol 60/60 b3 inc3 | Granite Sentinel 133/135 b9 {poison:1 etaunt:1} [Slab Smash 10], Pebble Golem 44/44 b3 {c3summon:1 strength:1} [Pebble Toss 6], Dwarf Slayer 59/119 b3 {poison:1} [Twin Axes 6], Golem Shaper 65/67 b3 {poison:1} [Stone Shower 3]
+R1.2 templar: play shieldfaith sc=16.7
+R1.2 templar: play tauntpresence sc=15.1
+R1.2 templar: play protectweak -> knight sc=13.5
+R1.2 templar: play smite -> e41 sc=7.9
+R1.2 popidol: play sghighnote -> e41 sc=6.2
+R1.2 popidol: play sgpose -> knight sc=5.2
+R1.2 popidol: play sgwarmup sc=5.1
+R1.2 popidol: play sghighnote -> e41 sc=6.1
+R1.2 popidol: play sgguestspot -> assassin sc=2.3
+R1.2 deathbringer: play stab -> e41 sc=11.2
+R1.2 deathbringer: play toxiccut -> e41 sc=8.0
+R1.2 deathbringer: play taintneedle -> e41 sc=6.7
+R1.2 deathbringer: play taintneedle -> e41 sc=6.7
+R1.2 deathbringer: play db2_plaguebite -> e41 sc=6.1
+R1.2 acolyte: play eldritchbite -> e41 sc=9.2
+R1.2 acolyte: play corruptstrike -> e41 sc=5.6
+R1.2 acolyte: play ac2_festering -> e41 sc=3.0
+R1.3 -: STATE templar 69/70 b3 inc25, deathbringer 60/60 b3 inc3, acolyte 61/61 b3 inc3, popidol 60/60 b3 inc3 | Granite Sentinel 65/135 b3 {poison:8 dbVir:7 dbInfect:2} [Slab Smash 10], Pebble Golem 38/44 b3 {c3summon:1 strength:1} [Rock Guard ], Dwarf Slayer 46/119 b3 {} [Twin Axes 6], Golem Shaper 58/67 b3 {} [Stone Shower 3]
+R1.3 templar: play blessedarmor sc=18.5
+R1.3 templar: play shieldfaith sc=14.9
+R1.3 templar: play protectweak -> knight sc=10.8
+R1.3 templar: play tauntpresence sc=7.6
+R1.3 popidol: play sgglitter sc=20.8
+R1.3 popidol: play sgcatchyhook -> e42 sc=8.1
+R1.3 popidol: play sgfanwall -> knight sc=0.4
+R1.3 deathbringer: play stab -> e45 sc=10.2
+R1.3 deathbringer: play toxicmist sc=9.2
+R1.3 deathbringer: play taintneedle -> e45 sc=5.7
+R1.3 deathbringer: play taintneedle -> e45 sc=5.7
+R1.3 acolyte: play eldritchbite -> e45 sc=10.2
+R1.3 acolyte: play corruptstrike -> e43 sc=6.6
+R1.3 acolyte: play clarity sc=0.7
+R1.4 -: STATE templar 69/70 b3 inc4, deathbringer 60/60 b3 inc4, acolyte 61/61 b3 inc4, popidol 60/60 b3 inc14 | Granite Sentinel 37/135 b8 {poison:16 dbVir:10 dbInfect:1} [Stone Fist 9], Golem Shaper 36/67 b3 {poison:1} [Stone Shower 3]
+R1.4 templar: play retribution sc=13.1
+R1.4 templar: play smite -> e43 sc=10.2
+R1.4 templar: play pholystrike -> e43 sc=8.1
+R1.4 templar: play pholystrike -> e43 sc=8.1
+R1.4 templar: play shieldfaith sc=2.8
+R1.4 popidol: play sghighnote -> e43 sc=8.2
+R1.4 popidol: play sgdancestep sc=7.8
+R1.4 popidol: play sgglitter sc=7.3
+R1.4 popidol: play sgfanwall -> singer sc=5.3
+R1.4 popidol: play sgguestspot -> assassin sc=2.3
+R1.4 deathbringer: play stab -> e43 sc=36.6
+R1.4 deathbringer: play toxiccut -> e41 sc=6.5
+R1.4 deathbringer: play db2_plaguebite -> e41 sc=6.0
+R1.4 acolyte: play corruptstrike -> e41 sc=5.6
+R1.4 acolyte: play corruptstrike -> e41 sc=5.6
+R1.4 acolyte: play ac2_drone -> e41 sc=1.6
+R1.4 templar: pick smite
+R1.4 deathbringer: pick db2_feverbreak
+R1.4 acolyte: pick ac2_ceaseless
+R1.4 popidol: pick sgpassmic
+R2.4 templar: upgrade pholystrike
+R2.4 deathbringer: upgrade db2_feverbreak
+R2.4 acolyte: upgrade ac2_ceaseless
+R2.4 popidol: upgrade sgpassmic
+R5.1 -: STATE templar 69/70 b3 inc0, deathbringer 60/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc0 | Dwarf Thane 387/387 b3 {} [War Horn ]
+R5.1 templar: play retribution sc=12.2
+R5.1 templar: play pholystrike -> e62 sc=10.3
+R5.1 templar: play blessedarmor sc=7.8
+R5.1 templar: play tauntpresence sc=7.7
+R5.1 popidol: play sghighnote -> e62 sc=11.3
+R5.1 popidol: play sgcatchyhook -> e62 sc=5.1
+R5.1 popidol: play sgwarmup sc=5.1
+R5.1 popidol: play sgguestspot -> assassin sc=2.3
+R5.1 deathbringer: play stab -> e62 sc=11.2
+R5.1 deathbringer: play stab -> e62 sc=11.2
+R5.1 deathbringer: play taintneedle -> e62 sc=6.7
+R5.1 acolyte: play ac2_ceaseless sc=9.1
+R5.1 acolyte: play corruptstrike -> e62 sc=8.2
+R5.1 acolyte: play corruptstrike -> e62 sc=7.6
+R5.2 -: STATE templar 69/70 b3 inc0, deathbringer 60/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc26 | Pebble Golem 47/47 b3 {c3summon:1 strength:1} [Pebble Taunt ], Dwarf Thane 304/387 b3 {poison:2} [Shield Throw 26]
+R5.2 templar: play pholystrike -> e64 sc=7.2
+R5.2 templar: play smite -> e64 sc=7.1
+R5.2 templar: play playonhands -> knight sc=4.7
+R5.2 templar: play shieldfaith sc=2.8
+R5.2 templar: play shieldfaith sc=2.8
+R5.2 popidol: play sgpose -> singer sc=8.9
+R5.2 popidol: play sgglitter sc=8.3
+R5.2 popidol: play sgdancestep sc=8.3
+R5.2 popidol: play sghighnote -> e64 sc=8.1
+R5.2 popidol: play sgpassmic -> singer sc=1.4
+R5.2 deathbringer: play taintneedle -> e64 sc=7.7
+R5.2 deathbringer: play evade -> singer sc=6.9
+R5.2 deathbringer: play toxicmist sc=6.2
+R5.2 deathbringer: play db2_plaguebite -> e64 sc=5.0
+R5.2 acolyte: play eldritchbite -> e64 sc=10.2
+R5.2 acolyte: play ac2_drone -> e64 sc=14.7
+R5.2 acolyte: play ac2_mutterward -> singer sc=7.8
+R5.2 acolyte: play abyssalward -> singer sc=6.2
+R5.3 -: STATE templar 70/70 b3 inc36, deathbringer 60/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc0 | Dwarf Thane 294/387 b14 {poison:8 strength:2 dbVir:5 dbInfect:2} [Hammerfall 34]
+R5.3 templar: play shieldfaith sc=17.5
+R5.3 templar: play shieldfaith sc=16.0
+R5.3 templar: play tauntpresence sc=14.7
+R5.3 templar: play protectweak -> knight sc=12.9
+R5.3 popidol: play sghighnote -> e62 sc=6.8
+R5.3 popidol: play sgglitter sc=4.6
+R5.3 popidol: play sgguestspot -> assassin sc=3.4
+R5.3 popidol: play sgpassmic -> singer sc=0.4
+R5.3 deathbringer: play stab -> e62 sc=12.9
+R5.3 deathbringer: play toxiccut -> e62 sc=10.0
+R5.3 deathbringer: play db2_plaguebite -> e62 sc=8.1
+R5.3 acolyte: play ac2_festering -> e62 sc=10.2
+R5.3 acolyte: play eldritchbite -> e62 sc=10.2
+R5.3 acolyte: play corruptstrike -> e62 sc=7.6
+R5.4 -: STATE templar 69/70 b3 inc0, deathbringer 60/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc0 | Dwarf Thane 218/387 b3 {poison:9 strength:2 dbVir:17 dbInfect:1} [War Horn ]
+R5.4 templar: play retribution sc=12.2
+R5.4 templar: play smite -> e62 sc=9.2
+R5.4 templar: play blessedarmor sc=7.8
+R5.4 templar: play pholystrike -> e62 sc=7.1
+R5.4 templar: play playonhands -> knight sc=4.7
+R5.4 popidol: play sgcatchyhook -> e62 sc=8.1
+R5.4 popidol: play sgwarmup sc=5.1
+R5.4 popidol: play sgcatchyhook -> e62 sc=5.1
+R5.4 deathbringer: play db2_feverbreak -> e62 sc=54.2
+R5.4 deathbringer: play stab -> e62 sc=10.2
+R5.4 deathbringer: play taintneedle -> e62 sc=7.7
+R5.4 deathbringer: play taintneedle -> e62 sc=5.7
+R5.4 acolyte: play corruptstrike -> e62 sc=7.6
+R5.4 acolyte: play ac2_drone -> e62 sc=5.5
+R5.4 acolyte: play ac2_festering -> e62 sc=4.0
+R5.4 acolyte: play clarity sc=1.9
+R5.5 -: STATE templar 70/70 b3 inc40, deathbringer 60/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc0 | Dwarf Shield-Bearer 63/63 b3 {c3summon:1 strength:1} [Shield Wall ], Dwarf Thane 42/387 b3 {poison:14 strength:2} [Hammerfall 34]
+R5.5 templar: play shieldfaith sc=18.3
+R5.5 templar: play retribution sc=13.5
+R5.5 templar: play pholystrike -> e75 sc=12.1
+R5.5 templar: play smite -> e75 sc=6.1
+R5.5 templar: play smite -> e75 sc=6.1
+R5.5 popidol: play sghighnote -> e75 sc=7.2
+R5.5 popidol: play sgglitter sc=6.3
+R5.5 popidol: play sgfanwall -> knight sc=5.3
+R5.5 popidol: play sgguestspot -> knight sc=2.3
+R5.5 popidol: play sgpassmic -> assassin sc=0.4
+R5.5 deathbringer: play stab -> e75 sc=11.2
+R5.5 deathbringer: play taintneedle -> e75 sc=8.7
+R5.5 deathbringer: play evade -> knight sc=7.3
+R5.5 deathbringer: play toxicmist sc=6.2
+R5.5 acolyte: play eldritchbite -> e75 sc=10.2
+R5.5 acolyte: play ac2_mutterward -> knight sc=8.1
+R5.5 acolyte: play ac2_drone -> e75 sc=5.5
+R5.5 acolyte: play ac2_festering -> e62 sc=2.0
+R5.6 -: STATE templar 60/70 b3 inc0, deathbringer 60/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc31 | Dwarf Thane 11/387 b3 {poison:19 strength:2} [Shield Throw 26]
+R5.6 templar: play protectweak -> singer sc=14.7
+R5.6 templar: play playonhands -> knight sc=10.3
+R5.6 templar: play shieldfaith sc=2.8
+R5.6 popidol: play sgpose -> singer sc=8.7
+R5.6 popidol: play sgfanwall -> singer sc=7.0
+R5.6 popidol: play sgpassmic -> knight sc=2.5
+R5.6 popidol: play sgcatchyhook -> e62 sc=0.6
+R5.6 templar: pick judgmentdivine
+R5.6 deathbringer: pick prepare
+R5.6 acolyte: pick unbrokenfaith
+R5.6 popidol: pick sglightshow
+R6.1 -: STATE templar 66/70 b3 inc9, deathbringer 60/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc11 | Granite Sentinel 170/170 b3 {} [Stone Wall ], Dwarf Shieldwall 153/153 b3 {} [Shield Wall ], Dwarf Crossbowman 102/102 b3 {} [Armor-Piercing Bolt 16], Obsidian Hexstone 96/96 b3 {} [Cursed Shard ], Golem Shaper 102/102 b3 {} [Chisel 13]
+R6.1 templar: play blessedarmor sc=16.1
+R6.1 templar: play retribution sc=12.2
+R6.1 templar: play protectweak -> singer sc=11.9
+R6.1 templar: play playonhands -> knight sc=7.8
+R6.1 templar: play pholystrike -> e90 sc=6.2
+R6.1 popidol: play sglightshow sc=46.1
+R6.1 popidol: play sghighnote -> e90 sc=7.2
+R6.1 popidol: play sgwarmup sc=5.1
+R6.1 popidol: play sgcatchyhook -> e90 sc=5.0
+R6.1 deathbringer: play stab -> e90 sc=10.2
+R6.1 deathbringer: play taintneedle -> e90 sc=7.7
+R6.1 deathbringer: play taintneedle -> e90 sc=5.7
+R6.1 deathbringer: play db2_plaguebite -> e90 sc=5.1
+R6.1 deathbringer: play prepare sc=3.6
+R6.1 deathbringer: play db2_feverbreak -> e90 sc=13.2
+R6.1 acolyte: play unbrokenfaith sc=10.6
+R6.1 acolyte: play eldritchbite -> e90 sc=10.2
+R6.1 acolyte: play ac2_festering -> e90 sc=4.0
+R6.1 acolyte: play clarity sc=1.9
+R6.2 -: STATE templar 70/70 b3 inc26, deathbringer 60/60 b3 inc17, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc0 | Granite Sentinel 155/170 b14 {} [Bedrock ], Dwarf Shieldwall 74/153 b12 {poison:9 bulwark:20} [Hammer 11], Dwarf Crossbowman 99/102 b3 {} [Armor-Piercing Bolt 16], Obsidian Hexstone 94/96 b3 {} [Shadow Quake 9], Golem Shaper 79/102 b3 {} [Chisel 13]
+R6.2 templar: play shieldfaith sc=15.8
+R6.2 templar: play shieldfaith sc=14.6
+R6.2 templar: play pholystrike -> e87 sc=11.4
+R6.2 templar: play smite -> e87 sc=6.1
+R6.2 templar: play smite -> e87 sc=6.1
+R6.2 popidol: play sgglitter sc=11.5
+R6.2 popidol: play sghighnote -> e87 sc=11.3
+R6.2 popidol: play sgpose -> assassin sc=5.9
+R6.2 popidol: play sgguestspot -> assassin sc=2.3
+R6.2 popidol: play sgpassmic -> singer sc=1.4
+R6.2 deathbringer: play toxicmist sc=15.2
+R6.2 deathbringer: play toxiccut -> e87 sc=8.0
+R6.2 deathbringer: play db2_poxcloak sc=6.5
+R6.2 deathbringer: play evade -> assassin sc=5.1
+R6.2 acolyte: play ac2_ceaseless sc=9.1
+R6.2 acolyte: play corruptstrike -> e87 sc=5.6
+R6.2 acolyte: play corruptstrike -> e87 sc=5.6
+R6.3 -: STATE templar 67/70 b3 inc25, deathbringer 60/60 b3 inc9, acolyte 61/61 b3 inc6, popidol 60/60 b3 inc15 | Granite Sentinel 153/170 b8 {poison:1 bulwark:30} [Slab Smash 14], Dwarf Shieldwall 63/153 b3 {poison:10 dbVir:3 dbInfect:2} [Shield Bash 13], Dwarf Crossbowman 44/102 b3 {poison:3} [Quarrel 17], Obsidian Hexstone 88/96 b3 {poison:1} [Shadow Quake 9], Golem Shaper 73/102 b3 {poison:1} [Stone Shower 4]
+R6.3 templar: play judgmentdivine -> e87 sc=33.9
+R6.3 templar: play tauntpresence sc=18.8
+R6.3 popidol: play sghighnote -> e87 sc=10.2
+R6.3 popidol: play sgpose -> knight sc=6.2
+R6.3 popidol: play sgpose -> knight sc=5.8
+R6.3 popidol: play sgpassmic -> assassin sc=0.4
+R6.3 deathbringer: play stab -> e87 sc=48.7
+R6.3 deathbringer: play stab -> e90 sc=12.3
+R6.3 deathbringer: play db2_feverbreak -> e90 sc=13.2
+R6.3 acolyte: play corruptstrike -> e90 sc=8.6
+R6.3 acolyte: play ac2_mutterward -> knight sc=6.9
+R6.3 acolyte: play ac2_drone -> e90 sc=6.6
+R6.3 acolyte: play abyssalward -> knight sc=6.5
+R6.4 -: STATE templar 62/70 b3 inc20, deathbringer 57/60 b3 inc4, acolyte 61/61 b3 inc4, popidol 60/60 b3 inc4 | Granite Sentinel 148/170 b3 {} [Stone Wall ], Dwarf Shieldwall 10/153 b3 {poison:16} [Shield Wall ], Obsidian Hexstone 82/96 b3 {} [Obsidian Bolt 14], Golem Shaper 67/102 b3 {} [Stone Shower 4]
+R6.4 templar: play shieldfaith sc=13.6
+R6.4 templar: play shieldfaith sc=12.8
+R6.4 templar: play pholystrike -> e89 sc=9.3
+R6.4 templar: play pholystrike -> e89 sc=7.1
+R6.4 templar: play smite -> e89 sc=6.1
+R6.4 popidol: play sglightshow sc=94.1
+R6.4 popidol: play sgglitter sc=61.8
+R6.4 popidol: play sgcatchyhook -> e89 sc=9.0
+R6.4 popidol: play sgwarmup sc=4.0
+R6.4 deathbringer: play taintneedle -> e86 sc=7.7
+R6.4 deathbringer: play toxiccut -> e86 sc=7.0
+R6.4 deathbringer: play db2_plaguebite -> e86 sc=5.1
+R6.4 deathbringer: play prepare sc=3.6
+R6.4 deathbringer: play toxicmist sc=6.2
+R6.4 deathbringer: play taintneedle -> e86 sc=5.7
+R6.4 acolyte: play ac2_festering -> e86 sc=11.2
+R6.4 acolyte: play eldritchbite -> e86 sc=11.2
+R6.4 acolyte: play corruptstrike -> e88 sc=7.6
+R6.4 acolyte: play unbrokenfaith sc=5.6
+R6.5 -: STATE templar 62/70 b3 inc0, deathbringer 57/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc0 | Granite Sentinel 73/170 b14 {poison:26 dbVir:7 dbInfect:2} [Stone Wall ]
+R6.5 templar: play judgmentdivine -> e88 sc=26.6
+R6.5 templar: play playonhands -> knight sc=10.1
+R6.5 templar: play smite -> e88 sc=9.1
+R6.5 popidol: play sglightshow sc=12.7
+R6.5 popidol: play sgcatchyhook -> e88 sc=5.1
+R6.5 popidol: play sgwarmup sc=5.1
+R6.5 deathbringer: play db2_feverbreak -> e88 sc=8.2
+R6.5 acolyte: play clarity sc=23.0
+R6.5 templar: pick holyrecovery
+R6.5 deathbringer: pick db2_septic
+R6.5 acolyte: pick madoffering
+R6.5 popidol: pick sgstepinto
+R7.1 -: STATE templar 68/70 b3 inc30, deathbringer 57/60 b3 inc0, acolyte 61/61 b3 inc0, popidol 60/60 b3 inc0 | Crystal Giant 526/526 b3 {} [Crystal Fist 30]
+R7.1 templar: play shieldfaith sc=16.7
+R7.1 templar: play tauntpresence sc=15.1
+R7.1 templar: play retribution sc=13.3
+R7.1 templar: play pholystrike -> e113 sc=8.7
+R7.1 popidol: play sgfanwall -> knight sc=8.8
+R7.1 popidol: play sgguestspot -> assassin sc=3.4
+R7.1 popidol: play sgdancestep sc=1.3
+R7.1 popidol: play sgglitter sc=1.0
+R7.1 deathbringer: play stab -> e113 sc=8.2
+R7.1 deathbringer: play stab -> e113 sc=8.2
+R7.1 deathbringer: play db2_feverbreak -> e113 sc=6.2
+R7.1 deathbringer: play taintneedle -> e113 sc=5.7
+R7.1 acolyte: play ac2_ceaseless sc=10.7
+R7.1 acolyte: play unbrokenfaith sc=10.6
+R7.1 acolyte: play abyssalward -> knight sc=2.3
+R7.1 acolyte: play ac2_festering -> e113 sc=2.0
+R7.2 -: STATE templar 68/70 b3 inc0, deathbringer 57/60 b3 inc10, acolyte 61/61 b3 inc20, popidol 60/60 b3 inc10 | Crystal Giant 474/526 b3 {poison:6} [Refract 17]
+R7.2 templar: play judgmentdivine -> e113 sc=29.0
+R7.2 templar: play smite -> e113 sc=8.1
+R7.2 templar: play blessedarmor sc=7.8
+R7.2 popidol: play sghighnote -> e113 sc=9.3
+R7.2 popidol: play sgpose -> eldritch sc=8.3
+R7.2 popidol: play sgpassmic -> assassin sc=7.1
+R7.2 popidol: play sgwarmup sc=4.0
+R7.2 popidol: play sglightshow sc=35.3
+R7.2 deathbringer: play taintneedle -> e113 sc=6.7
+R7.2 deathbringer: play evade -> eldritch sc=6.3
+R7.2 deathbringer: play db2_plaguebite -> e113 sc=4.0
+R7.2 deathbringer: play db2_poxcloak sc=2.2
+R7.2 acolyte: play corruptstrike -> e113 sc=10.8
+R7.2 acolyte: play corruptstrike -> e113 sc=10.8
+R7.2 acolyte: play ac2_mutterward -> singer sc=6.2
+R7.3 -: STATE templar 68/70 b3 inc30, deathbringer 57/60 b3 inc0, acolyte 59/61 b3 inc0, popidol 60/60 b3 inc0 | Crystal Giant 398/526 b3 {poison:8 dbVir:9 dbInfect:2} [Crystal Fist 30]
+R7.3 templar: play tauntpresence sc=16.0
+R7.3 templar: play protectweak -> knight sc=14.6
+R7.3 templar: play smite -> e113 sc=9.2
+R7.3 templar: play playonhands -> assassin sc=7.9
+R7.3 popidol: play sgfanwall -> knight sc=9.1
+R7.3 popidol: play sghighnote -> e113 sc=7.2
+R7.3 popidol: play sgpose -> knight sc=4.2
+R7.3 popidol: play sgglitter sc=3.0
+R7.3 popidol: play sgstepinto -> assassin sc=1.8
+R7.3 deathbringer: play db2_plaguebite -> e113 sc=5.1
+R7.3 deathbringer: play prepare sc=3.6
+R7.3 deathbringer: play stab -> e113 sc=10.2
+R7.3 deathbringer: play toxiccut -> e113 sc=7.0
+R7.3 deathbringer: play toxicmist sc=3.2
+R7.3 acolyte: play eldritchbite -> e113 sc=8.2
+R7.3 acolyte: play clarity sc=4.0
+R7.3 acolyte: play ac2_drone -> e113 sc=3.5
+R7.3 acolyte: play ac2_festering -> e113 sc=2.0
+R7.4 -: STATE templar 68/70 b3 inc0, deathbringer 60/60 b3 inc11, acolyte 59/61 b3 inc22, popidol 60/60 b3 inc11 | Crystal Giant 335/526 b3 {poison:11 dbVir:22 dbInfect:1} [Refract 17]
+R7.4 templar: play judgmentdivine -> e113 sc=28.0
+R7.4 templar: play blessedarmor sc=7.8
+R7.4 templar: play pholystrike -> e113 sc=7.3
+R7.4 popidol: play sgpose -> eldritch sc=8.7
+R7.4 popidol: play sgdancestep sc=7.6
+R7.4 popidol: play sgcatchyhook -> e113 sc=6.1
+R7.4 popidol: play sgwarmup sc=4.0
+R7.4 popidol: play sgguestspot -> knight sc=2.3
+R7.4 deathbringer: play db2_feverbreak -> e113 sc=67.2
+R7.4 deathbringer: play stab -> e113 sc=7.2
+R7.4 deathbringer: play evade -> eldritch sc=7.1
+R7.4 deathbringer: play taintneedle -> e113 sc=4.7
+R7.4 deathbringer: play taintneedle -> e113 sc=4.7
+R7.4 acolyte: play tentacleguard sc=11.5
+R7.4 acolyte: play corruptstrike -> e113 sc=10.8
+R7.4 acolyte: play corruptstrike -> e113 sc=10.8
+R7.5 -: STATE templar 68/70 b3 inc33, deathbringer 56/60 b3 inc0, acolyte 59/61 b3 inc0, popidol 56/60 b3 inc0 | Crystal Giant 164/526 b3 {poison:20} [Crystal Fist 30]
+R7.5 templar: play shieldfaith sc=17.3
+R7.5 templar: play tauntpresence sc=15.4
+R7.5 templar: play retribution sc=13.3
+R7.5 templar: play smite -> e113 sc=6.2
+R7.5 popidol: play sgpose -> knight sc=5.9
+R7.5 popidol: play sgpose -> knight sc=5.6
+R7.5 popidol: play sgfanwall -> knight sc=4.2
+R7.5 popidol: play sgcatchyhook -> e113 sc=1.0
+R7.5 deathbringer: play stab -> e113 sc=7.2
+R7.5 deathbringer: play toxiccut -> e113 sc=4.0
+R7.5 deathbringer: play db2_plaguebite -> e113 sc=2.0
+R7.5 acolyte: play corruptstrike -> e113 sc=10.8
+R7.5 acolyte: play corruptstrike -> e113 sc=10.8
+R7.5 acolyte: play clarity sc=10.0
+R7.6 -: STATE templar 68/70 b3 inc0, deathbringer 56/60 b3 inc10, acolyte 59/61 b3 inc19, popidol 56/60 b3 inc10 | Crystal Giant 98/526 b3 {poison:21 dbVir:6 dbInfect:2} [Refract 17]
+R7.6 templar: play judgmentdivine -> e113 sc=28.0
+R7.6 templar: play holyrecovery -> singer sc=8.3
+R7.6 popidol: play sgpose -> eldritch sc=8.4
+R7.6 popidol: play sgdancestep sc=7.5
+R7.6 popidol: play sghighnote -> e113 sc=5.2
+R7.6 popidol: play sgcatchyhook -> e113 sc=2.0
+R7.6 popidol: play sgstepinto -> knight sc=1.8
+R7.6 deathbringer: play db2_feverbreak -> e113 sc=25.2
+R7.6 deathbringer: play stab -> e113 sc=7.2
+R7.6 deathbringer: play evade -> eldritch sc=6.8
+R7.6 deathbringer: play taintneedle -> e113 sc=4.7
+R7.6 deathbringer: play prepare sc=3.6
+R7.6 deathbringer: play taintneedle -> e113 sc=4.7
+R7.6 acolyte: play ac2_festering -> e113 sc=8.2
+R7.6 acolyte: play tentacleguard sc=8.2
+R7.6 acolyte: play ac2_mutterward -> assassin sc=7.8
+R7.6 acolyte: play abyssalward -> singer sc=4.2
+R7.6 acolyte: play ac2_drone -> e113 sc=3.6
+R7.7 -: STATE templar 68/70 b3 inc36, deathbringer 55/60 b3 inc0, acolyte 59/61 b3 inc0, popidol 60/60 b3 inc0 | Crystal Giant 2/526 b3 {poison:30} [Crystal Fist 30]
+R7.7 templar: play pholystrike -> e113 sc=345.7
+R7.7 templar: pick holyreversal
+R7.7 deathbringer: pick toxicamp
+R7.7 acolyte: pick piercingtentacle
+R7.7 popidol: pick sgpassmic
+R8.1 -: STATE templar 68/70 b3 inc18, deathbringer 55/60 b3 inc55, acolyte 59/61 b3 inc0, popidol 60/60 b3 inc0 | Deep Delver Hexer 106/106 b3 {} [Lantern Curse ], Grimhorn 592/592 b3 {mounted:1} [Trample 37], Brann Frostbeard 254/254 b3 {} [Spot Prey 18]
+R8.1 templar: play protectweak -> assassin sc=42.3
+R8.1 templar: play blessedarmor sc=17.7
+R8.1 templar: play retribution sc=13.2
+R8.1 templar: play pholystrike -> e141 sc=11.5
+R8.1 templar: play pholystrike -> e141 sc=7.1
+R8.1 popidol: play sgpose -> assassin sc=18.3
+R8.1 popidol: play sgfanwall -> assassin sc=10.9
+R8.1 popidol: play sgglitter sc=8.5
+R8.1 popidol: play sghighnote -> e141 sc=6.1
+R8.1 popidol: play sgpassmic -> assassin sc=2.8
+R8.1 deathbringer: play db2_poxcloak sc=11.8
+R8.1 deathbringer: play evade -> assassin sc=9.9
+R8.1 deathbringer: play db2_septic -> e141 sc=5.8
+R8.1 deathbringer: play prepare sc=3.6
+R8.1 deathbringer: play taintneedle -> e141 sc=7.7
+R8.1 deathbringer: play db2_plaguebite -> e141 sc=5.1
+R8.1 acolyte: play eldritchbite -> e141 sc=11.2
+R8.1 acolyte: play ac2_mutterward -> assassin sc=10.3
+R8.1 acolyte: play ac2_ceaseless sc=9.1
+R8.1 acolyte: play ac2_festering -> e141 sc=5.0
+R8.2 -: STATE templar 64/70 b3 inc24, deathbringer 35/60 b3 inc12, acolyte 59/61 b3 inc40, popidol 60/60 b3 inc12 | Deep Delver Hexer 52/106 b3 {dbVir:11 dbInfect:2 burn:3 poison:2} [Pickaxe 16], Grimhorn 592/592 b3 {mounted:1} [Tusk Sweep 24], Brann Frostbeard 240/254 b3 {} [Spear Toss 24]
+R8.2 templar: play holyrecovery -> assassin sc=25.9
+R8.2 templar: play shieldfaith sc=16.3
+R8.2 templar: play playonhands -> assassin sc=12.9
+R8.2 templar: play smite -> e141 sc=6.2
+R8.2 popidol: play sghighnote -> e141 sc=12.3
+R8.2 popidol: play sgpassmic -> eldritch sc=10.4
+R8.2 popidol: play sgdancestep sc=7.6
+R8.2 popidol: play sgcatchyhook -> e141 sc=6.0
+R8.2 popidol: play sgguestspot -> knight sc=1.3
+R8.2 deathbringer: play db2_feverbreak -> e141 sc=43.6
+R8.2 deathbringer: play stab -> e139 sc=9.3
+R8.2 deathbringer: play stab -> e139 sc=10.2
+R8.2 deathbringer: play taintneedle -> e139 sc=7.7
+R8.2 acolyte: play piercingtentacle -> e139 sc=60.5
+R8.2 acolyte: play corruptstrike -> e139 sc=16.8
+R8.2 acolyte: play unbrokenfaith sc=13.6
+R8.3 -: STATE templar 49/70 b3 inc0, deathbringer 39/60 b3 inc0, acolyte 37/61 b3 inc0, popidol 50/60 b3 inc0 | Grimhorn 489/592 b3 {mounted:1 poison:8 burn:5} [Bellow ], Brann Frostbeard 221/254 b3 {burn:5} [War Horn ]
+R8.3 templar: play judgmentdivine -> e139 sc=31.0
+R8.3 templar: play smite -> e139 sc=10.1
+R8.3 templar: play pholystrike -> e139 sc=7.1
+R8.3 popidol: play sglightshow sc=14.5
+R8.3 popidol: play sghighnote -> e139 sc=7.2
+R8.3 popidol: play sgwarmup sc=5.1
+R8.3 popidol: play sgcatchyhook -> e139 sc=5.0
+R8.3 deathbringer: play toxiccut -> e139 sc=12.4
+R8.3 deathbringer: play stab -> e139 sc=10.2
+R8.3 deathbringer: play toxicmist sc=6.2
+R8.3 deathbringer: play db2_feverbreak -> e139 sc=6.2
+R8.3 acolyte: play corruptstrike -> e139 sc=16.8
+R8.3 acolyte: play ac2_drone -> e139 sc=7.5
+R8.3 acolyte: play ac2_festering -> e139 sc=6.0
+R8.4 -: STATE templar 49/70 b3 inc0, deathbringer 43/60 b3 inc0, acolyte 37/61 b3 inc60, popidol 50/60 b3 inc21 | Grimhorn 357/592 b28 {mounted:1 poison:15 burn:4 strength:1} [Trample 37], Brann Frostbeard 208/254 b14 {burn:4 poison:1 strength:1} [Spot Prey 18]
+R8.4 templar: play holyrecovery -> eldritch sc=21.3
+R8.4 templar: play holyreversal -> e139 sc=11.9
+R8.4 templar: play protectweak -> eldritch sc=27.8
+R8.4 popidol: play sgfanwall -> eldritch sc=46.7
+R8.4 popidol: play sgpose -> eldritch sc=24.4
+R8.4 popidol: play sgdancestep sc=9.2
+R8.4 popidol: play sgglitter sc=5.7
+R8.4 popidol: play sgguestspot -> knight sc=2.3
+R8.4 deathbringer: play evade -> eldritch sc=17.2
+R8.4 deathbringer: play db2_septic -> e139 sc=5.8
+R8.4 deathbringer: play prepare sc=3.6
+R8.4 deathbringer: play taintneedle -> e139 sc=6.8
+R8.4 deathbringer: play db2_plaguebite -> e139 sc=3.5
+R8.4 deathbringer: play toxicamp -> e140 sc=3.2
+R8.4 acolyte: play piercingtentacle -> e139 sc=63.8
+R8.4 acolyte: play corruptstrike -> e139 sc=20.8
+R8.5 -: STATE templar 49/70 b3 inc28, deathbringer DEAD, acolyte 49/61 b3 inc28, popidol 36/60 b3 inc28 | Grimhorn 279/592 b3 {mounted:1 poison:17 burn:13 strength:1 ice:2 dbVir:23 dbInfect:2} [Tusk Sweep 24], Brann Frostbeard 187/254 b3 {burn:9 poison:2 strength:1} [Spear Toss 24]
+R8.5 templar: play playonhands -> singer sc=25.7
+R8.5 templar: play blessedarmor sc=22.7
+R8.5 templar: play shieldfaith sc=18.5
+R8.5 templar: play retribution sc=13.6
+R8.5 templar: play smite -> e139 sc=9.2
+R8.5 popidol: play sglightshow sc=104.1
+R8.5 popidol: play sgpose -> singer sc=10.5
+R8.5 popidol: play sgglitter sc=7.2
+R8.5 popidol: play sgpassmic -> knight sc=2.8
+R8.6 -: STATE templar 49/70 b3 inc0, deathbringer DEAD, acolyte 36/61 b3 inc0, popidol 31/60 b3 inc0 | Grimhorn 234/592 b3 {mounted:1 poison:16 burn:12 strength:1 ice:2 dbVir:26 dbInfect:1} [Bellow ], Brann Frostbeard 153/254 b3 {burn:8 poison:1 strength:1} [War Horn ]
+R8.6 templar: play holyrecovery -> singer sc=20.8
+R8.6 templar: play holyreversal -> e140 sc=15.2
+R8.6 templar: play pholystrike -> e140 sc=10.3
+R8.6 popidol: play sghighnote -> e140 sc=7.2
+R8.6 popidol: play sgwarmup sc=5.1
+R8.6 popidol: play sgcatchyhook -> e140 sc=6.1
+R8.6 popidol: play sgguestspot -> eldritch sc=1.3
+R8.6 acolyte: play corruptstrike -> e140 sc=18.8
+R8.6 acolyte: play ac2_drone -> e140 sc=7.5
+R8.6 acolyte: play ac2_festering -> e140 sc=6.0
+R8.6 acolyte: play clarity sc=1.9
+R8.7 -: STATE templar 49/70 b3 inc0, deathbringer DEAD, acolyte 36/61 b3 inc89, popidol 43/60 b3 inc0 | Grimhorn 180/592 b28 {mounted:1 poison:15 burn:11 strength:2 ice:2} [Trample 37], Brann Frostbeard 63/254 b14 {burn:7 strength:2 ice:2} [Spot Prey 18]
+R8.7 templar: play playonhands -> knight sc=11.3
+R8.7 templar: play pholystrike -> e139 sc=5.0
+R8.7 templar: play protectweak -> knight sc=4.8
+R8.7 templar: play shieldfaith sc=2.8
+R8.7 popidol: play sglightshow sc=51.3
+R8.7 popidol: play sgfanwall -> eldritch sc=7.5
+R8.7 popidol: play sgpose -> eldritch sc=10.6
+R8.7 popidol: play sgstepinto -> knight sc=1.8
+R8.7 acolyte: play piercingtentacle -> e139 sc=56.3
+R8.7 acolyte: play ac2_mutterward -> eldritch sc=21.7
+R8.7 acolyte: play abyssalward -> eldritch sc=34.8
+R8.7 acolyte: play unbrokenfaith sc=15.6
+R8.8 -: STATE templar 55/70 b3 inc16, deathbringer DEAD, acolyte 5/61 b3 inc31, popidol 43/60 b3 inc47 | Grimhorn 113/592 b3 {mounted:1 poison:14 burn:16 strength:2 ice:2} [Tusk Sweep 24], Brann Frostbeard 45/254 b3 {burn:12 strength:2 ice:2} [Spear Toss 24]
+R8.8 templar: play judgmentdivine -> e140 sc=34.7
+R8.8 templar: play blessedarmor sc=18.8
+R8.8 templar: play pholystrike -> e139 sc=12.8
+R8.8 popidol: play sgpose -> singer sc=30.4
+R8.8 popidol: play sgglitter sc=9.2
+R8.8 popidol: play sghighnote -> e139 sc=9.2
+R8.8 popidol: play sgcatchyhook -> e139 sc=6.0
+R8.8 popidol: play sgguestspot -> eldritch sc=2.3
+R8.8 acolyte: play corruptstrike -> e140 sc=141.5
+R8.8 acolyte: play ac2_mutterward -> knight sc=20.1
+R8.8 acolyte: play ac2_drone -> e139 sc=9.6
+R8.8 acolyte: play ac2_festering -> e139 sc=8.0
+R8.9 -: STATE templar 19/70 b3 inc56, deathbringer DEAD, acolyte 5/61 b3 inc0, popidol 43/60 b3 inc0 | Grimhorn 2/592 b3 {poison:13 burn:15 strength:5 ice:2 stampede:1} [Gore 18]
+R8.9 templar: play holyreversal -> e139 sc=474.1
+R8.9 templar: pick spikedfortress
+R8.9 deathbringer: skip reward 
+R8.9 acolyte: pick evilthoughts
+R8.9 popidol: pick sgcostume
+R10.1 -: STATE templar 19/70 b3 inc6, deathbringer 15/60 b3 inc30, acolyte 5/61 b3 inc6, popidol 43/60 b3 inc6 | Deep Delver Hexer 130/130 b3 {} [Lantern Curse ], Magma Golem 138/138 b3 {} [Eruption 6], Vaelor, the Aegis Colossus 945/945 b3 {} [Raise Aegis 24]
+R10.1 templar: play spikedfortress sc=29.2
+R10.1 templar: play tauntpresence sc=40.1
+R10.1 templar: play pholystrike -> e164 sc=20.3
+R10.1 popidol: play sglightshow sc=114.1
+R10.1 popidol: play sgfanwall -> knight sc=14.4
+R10.1 popidol: play sgpassmic -> eldritch sc=8.4
+R10.1 popidol: play sgcostume sc=5.8
+R10.1 popidol: play sgcatchyhook -> e164 sc=4.0
+R10.1 deathbringer: play toxiccut -> e164 sc=15.7
+R10.1 deathbringer: play stab -> e164 sc=10.2
+R10.1 deathbringer: play db2_septic -> e164 sc=5.8
+R10.1 acolyte: play unbrokenfaith sc=14.6
+R10.1 acolyte: play eldritchbite -> e164 sc=12.2
+R10.1 acolyte: play abyssalward -> assassin sc=3.8
+R10.1 acolyte: play clarity sc=1.9
+R10.2 -: STATE templar 14/70 b3 inc0, deathbringer 18/60 b3 inc0, acolyte 4/61 b3 inc17, popidol 42/60 b3 inc0 | Deep Delver Hexer 51/130 b3 {burn:3} [Pickaxe 17], Magma Golem 124/138 b3 {} [Cool Down ], Vaelor, the Aegis Colossus 942/945 b3 aegis[67,67,67] {aegis:55} [Charging (1/2) ]
+R10.2 templar: play judgmentdivine -> e164 sc=29.0
+R10.2 templar: play protectweak -> eldritch sc=24.5
+R10.2 templar: play playonhands -> eldritch sc=33.7
+R10.2 popidol: play sgpose -> eldritch sc=27.4
+R10.2 popidol: play sghighnote -> e164 sc=12.3
+R10.2 popidol: play sgpassmic -> assassin sc=3.9
+R10.2 popidol: play sghighnote -> e164 sc=8.1
+R10.2 popidol: play sgglitter sc=1.9
+R10.2 deathbringer: play evade -> eldritch sc=10.3
+R10.2 deathbringer: play toxicmist sc=9.2
+R10.2 deathbringer: play db2_feverbreak -> e164 sc=6.2
+R10.2 acolyte: play piercingtentacle -> e165 sc=60.2
+R10.2 acolyte: play corruptstrike -> e164 sc=31.7
+R10.3 -: STATE templar 14/70 b3 inc0, deathbringer 16/60 b3 inc0, acolyte 10/61 b3 inc21, popidol 40/60 b3 inc118 | Magma Golem 69/138 b13 {poison:11 burn:5} [Magma Bolt 21], Vaelor, the Aegis Colossus 942/945 b3 aegis[43,67,67] {aegis:43 poison:1 burn:5 charging:1} [Annihilation Beam 118]
+R10.3 templar: play holyrecovery -> eldritch sc=55.2
+R10.3 templar: play smite -> e163 sc=13.9
+R10.3 templar: play retribution sc=12.2
+R10.3 templar: play blessedarmor sc=7.8
+R10.3 popidol: play sglightshow sc=106.8
+R10.3 popidol: play sghighnote -> e163 sc=11.4
+R10.3 popidol: play sgpassmic -> knight sc=3.9
+R10.3 popidol: play sgdancestep sc=2.2
+R10.3 deathbringer: play stab -> e163 sc=13.8
+R10.3 deathbringer: play taintneedle -> e163 sc=12.7
+R10.3 deathbringer: play taintneedle -> e163 sc=12.7
+R10.3 deathbringer: play db2_feverbreak -> e165 sc=6.2
+R10.3 deathbringer: play prepare sc=3.6
+R10.3 deathbringer: play db2_septic -> e165 sc=5.8
+R10.3 acolyte: play tentacleguard sc=39.7
+R10.3 acolyte: play corruptstrike -> e165 sc=20.8
+R10.3 acolyte: play ac2_festering -> e165 sc=13.2
+R10.3 acolyte: play tentacleguard sc=10.8
+R10.4 -: STATE templar 14/70 b3 inc73, deathbringer 16/60 b3 inc7, acolyte 29/61 b3 inc7, popidol DEAD | Magma Golem 14/138 b3 {poison:14 burn:8 dbVir:17 dbInfect:2} [Eruption 6], Vaelor, the Aegis Colossus 942/945 b3 aegis[61,67] {aegis:61 poison:6 burn:4} [Shield Bash 30]
+R10.4 templar: play playonhands -> assassin sc=22.3
+R10.4 templar: play protectweak -> assassin sc=13.8
+R10.4 templar: play retribution sc=12.1
+R10.4 templar: play pholystrike -> e163 sc=7.4
+R10.4 templar: play shieldfaith sc=4.5
+R10.4 deathbringer: play evade -> eldritch sc=8.2
+R10.4 deathbringer: play stab -> e163 sc=7.4
+R10.4 deathbringer: play toxiccut -> e163 sc=5.4
+R10.4 deathbringer: play toxicamp -> e163 sc=3.2
+R10.4 acolyte: play piercingtentacle -> e165 sc=65.3
+R10.4 acolyte: play corruptstrike -> e163 sc=15.3
+R10.5 -: STATE templar DEAD, deathbringer DEAD, acolyte 29/61 b3 inc26, popidol DEAD | Vaelor, the Aegis Colossus 942/945 b3 aegis[20] {aegis:20 poison:23 burn:9 dbVir:19 dbInfect:1} [Raise Aegis 24]
+R10.5 acolyte: play ac2_mutterward -> eldritch sc=28.6
+R10.5 acolyte: play abyssalward -> eldritch sc=19.9
+R10.5 acolyte: play madoffering sc=10.2
+R10.5 acolyte: play clarity sc=9.6
+R10.5 acolyte: play eldritchbite -> e163 sc=9.0
+R10.5 acolyte: play ac2_drone -> e163 sc=5.4
+R10.6 -: STATE templar DEAD, deathbringer DEAD, acolyte 29/61 b3 inc0, popidol DEAD | Vaelor, the Aegis Colossus 878/945 b3 {poison:22 burn:8 vulnerable:1} [Charging (1/2) ]
+R10.6 acolyte: play corruptstrike -> e163 sc=26.0
+R10.6 acolyte: play unbrokenfaith sc=12.6
+R10.6 acolyte: play ac2_festering -> e163 sc=8.0
+R10.6 acolyte: play tentacleguard sc=6.4
+R10.6 acolyte: play tentacleguard sc=5.9
+R10.7 -: STATE templar DEAD, deathbringer DEAD, acolyte 37/61 b3 inc0, popidol DEAD | Vaelor, the Aegis Colossus 793/945 b3 {poison:21 burn:7 charging:1} [Annihilation Beam 82]
+R10.7 acolyte: play piercingtentacle -> e163 sc=44.8
+R10.7 acolyte: play corruptstrike -> e163 sc=22.9

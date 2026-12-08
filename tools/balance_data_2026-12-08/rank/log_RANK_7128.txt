@@ -1,0 +1,375 @@
+R1.1 -: STATE rift 62/62 b0 inc13, popidol 60/60 b0 inc0 | Scarab Shieldback 49/49 {} [Carapace ], Sandworm Ravager 52/52 {} [Engulf 11]
+R1.1 popidol: play sgglitter sc=5.1
+R1.1 popidol: play sghighnote -> e22 sc=6.6
+R1.1 popidol: play sgcatchyhook -> e22 sc=3.3
+R1.1 popidol: play sgwarmup sc=2.2
+R1.1 popidol: play sghighnote -> e22 sc=4.3
+R1.1 rift: play ra_waystone -> ranger sc=12.6
+R1.1 rift: play ra_riftshot -> e22 sc=13.4
+R1.1 rift: play ar_crouch -> ranger sc=7.4
+R1.1 rift: play ar_loosearrow -> e22 sc=7.2
+R1.1 rift: play ra_runeforge sc=4.2
+R1.2 -: STATE rift 62/62 b0 inc13, popidol 60/60 b0 inc0 | Scarab Shieldback 17/49 b11 {bulwark:25} [Click Taunt ], Sandworm Ravager 52/52 {} [Engulf 11]
+R1.2 popidol: play sgfanwall -> ranger sc=8.5
+R1.2 popidol: play sgcatchyhook -> e21 sc=5.5
+R1.2 popidol: play sgpose -> ranger sc=3.4
+R1.2 rift: play ra_riftshot -> e21 sc=7.9
+R1.2 rift: play ra_shardvolley sc=8.7
+R1.2 rift: play ra_measure sc=0.7
+R1.2 rift: play ra_shardfall -> e21 sc=5.1
+R1.3 -: STATE rift 62/62 b0 inc13, popidol 60/60 b0 inc0 | Scarab Shieldback 17/49 b7 {etaunt:1} [Carapace ], Sandworm Ravager 20/52 {} [Engulf 11]
+R1.3 popidol: play sgglitter sc=6.2
+R1.3 popidol: play sghighnote -> e22 sc=5.9
+R1.3 popidol: play sgwarmup sc=4.5
+R1.3 popidol: play sghighnote -> e22 sc=3.0
+R1.3 popidol: play sghighnote -> e22 sc=3.5
+R1.3 rift: play ra_shardvolley sc=24.6
+R1.3 rift: play ra_waystone -> ranger sc=15.0
+R1.3 rift: play ra_riftshot -> e21 sc=9.3
+R1.3 rift: play ra_riftshot -> e21 sc=143.9
+R1.3 rift: pick ra_prismscreen
+R1.3 popidol: pick sgpopbeat
+R2.1 -: STATE rift 62/62 b0 inc12, popidol 60/60 b0 inc0 | Dune Burrower 50/50 {} [Burrow ], Scarab Caller 37/37 {} [Mandible 10]
+R2.1 popidol: play sgglitter sc=6.6
+R2.1 popidol: play sgpose -> ranger sc=5.1
+R2.1 popidol: play sgpose -> ranger sc=3.5
+R2.1 popidol: play sgcatchyhook -> e33 sc=2.2
+R2.1 popidol: play sgwarmup sc=2.2
+R2.1 rift: play ra_riftshot -> e33 sc=8.2
+R2.1 rift: play ra_shardvolley sc=7.9
+R2.1 rift: play ra_riftshot -> e33 sc=9.7
+R2.1 rift: play ra_runeforge sc=4.2
+R2.1 rift: play ra_crystalward sc=1.4
+R2.2 -: STATE rift 62/62 b0 inc5, popidol 60/60 b0 inc21 | Dune Burrower 19/50 b7 {intangible:1} [Ambush 14], Scarab Caller 30/37 {} [Dung Bomb 4]
+R2.2 popidol: play sgpopbeat -> e32 sc=9.7
+R2.2 popidol: play sgdancestep sc=7.9
+R2.2 popidol: play sghighnote -> e32 sc=6.4
+R2.2 popidol: play sgfanwall -> ranger sc=4.5
+R2.2 rift: play ra_shardfall -> e32 sc=10.1
+R2.2 rift: play ar_loosearrow -> e32 sc=30.8
+R2.2 rift: play ar_crouch sc=4.8
+R2.2 rift: play ra_measure sc=2.5
+R2.2 rift: play ra_waystone -> singer sc=16.6
+R2.3 -: STATE rift 62/62 b0 inc0, popidol 60/60 b0 inc12 | Dune Burrower 19/50 {} [Sand Fangs 5]
+R2.3 popidol: play sghighnote -> e33 sc=9.1
+R2.3 popidol: play sgpose -> singer sc=7.3
+R2.3 popidol: play sgdancestep sc=6.9
+R2.3 popidol: play sgcatchyhook -> e33 sc=5.2
+R2.3 rift: pick ra_shardvolley
+R2.3 popidol: pick sgextset
+R3.1 -: STATE rift 62/62 b0 inc9, popidol 60/60 b0 inc5 | Scarab Shieldback 76/76 {} [Carapace ], Dust Djinn 38/38 {} [Sand Splash 8]
+R3.1 popidol: play sgpose -> ranger sc=7.0
+R3.1 popidol: play sgdancestep sc=6.8
+R3.1 popidol: play sgglitter sc=3.9
+R3.1 popidol: play sghighnote -> e45 sc=7.3
+R3.1 rift: play ra_riftshot -> e45 sc=13.9
+R3.1 rift: play ra_shardvolley sc=9.4
+R3.1 rift: play ra_runeforge sc=4.2
+R3.1 rift: play ra_shardfall -> e45 sc=4.8
+R3.1 rift: play ra_measure sc=2.5
+R3.1 rift: play ar_loosearrow -> e45 sc=7.6
+R3.2 -: STATE rift 62/62 b0 inc10, popidol 60/60 b0 inc0 | Scarab Shieldback 43/76 b12 {bulwark:25} [Pinch 9], Dust Djinn 33/38 {} [Dust Curse ]
+R3.2 popidol: play sgpopbeat -> e44 sc=13.2
+R3.2 popidol: play sgpose -> ranger sc=5.0
+R3.2 popidol: play sghighnote -> e44 sc=4.1
+R3.2 popidol: play sgcatchyhook -> e44 sc=4.2
+R3.2 rift: play ra_shardvolley sc=25.2
+R3.2 rift: play ra_waystone sc=15.0
+R3.2 rift: play ra_riftshot -> e45 sc=10.6
+R3.2 rift: play ra_prismscreen sc=2.0
+R3.3 -: STATE rift 62/62 b0 inc0, popidol 60/60 b0 inc0 | Scarab Shieldback 43/76 {} [Carapace ]
+R3.3 popidol: play sghighnote -> e45 sc=7.1
+R3.3 popidol: play sgcatchyhook -> e45 sc=5.0
+R3.3 popidol: play sgwarmup sc=4.5
+R3.3 popidol: play sgglitter sc=3.4
+R3.3 rift: play ra_riftshot -> e45 sc=10.6
+R3.3 rift: play ra_waystone sc=9.6
+R3.4 -: STATE rift 62/62 b0 inc0, popidol 60/60 b0 inc0 | Scarab Shieldback 15/76 b12 {bulwark:25} [Click Taunt ]
+R3.4 popidol: play sgpopbeat -> e45 sc=6.5
+R3.4 popidol: play sghighnote -> e45 sc=7.5
+R3.4 popidol: play sgextset sc=0.9
+R3.4 rift: play ra_riftshot -> e45 sc=4.3
+R3.4 rift: play ar_loosearrow -> e45 sc=268.5
+R3.4 rift: pick ra_crystalmend
+R3.4 popidol: pick sgchorus
+R4.1 -: STATE rift 62/62 b0 inc51, popidol 60/60 b0 inc27 | Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17], Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17], Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17]
+R4.1 popidol: play sgglitter sc=515.2
+R4.1 popidol: play sgpopbeat -> e56 sc=8.2
+R4.1 popidol: play sgpose -> ranger sc=6.5
+R4.1 popidol: play sghighnote -> e56 sc=2.3
+R4.1 rift: play ra_shardvolley sc=9.5
+R4.1 rift: play ar_crouch sc=11.4
+R4.1 rift: play ra_shardvolley sc=6.2
+R4.1 rift: play ra_runeforge sc=4.2
+R4.1 rift: play ra_shardfall -> e56 sc=2.6
+R4.2 -: STATE rift 54/62 b0 inc0, popidol 55/60 b0 inc93 | Mirage Djinn 138/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 138/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 138/161 b10 {intangible:1} [Mirage Strike 31]
+R4.2 popidol: play sghighnote -> e61 sc=212.9
+R4.2 popidol: play sgcatchyhook -> e60 sc=311.8
+R4.2 popidol: play sgpose -> singer sc=8.7
+R4.2 popidol: play sgfanwall -> singer sc=4.1
+R4.2 popidol: play sgwarmup sc=2.2
+R4.2 rift: play ra_waystone sc=14.0
+R4.2 rift: play ra_crystalmend -> ranger sc=10.8
+R4.2 rift: play ra_riftshot -> e56 sc=9.7
+R4.2 rift: play ra_measure sc=2.5
+R4.2 rift: play ra_riftshot -> e56 sc=6.2
+R4.2 rift: play ar_loosearrow -> e56 sc=2.4
+R4.3 -: STATE rift 62/62 b0 inc20, popidol 39/60 b0 inc20 | Mirage Djinn 129/161 {} [Sand Blast 10]
+R4.3 popidol: play sgpose -> singer sc=10.8
+R4.3 popidol: play sgdancestep sc=8.3
+R4.3 popidol: play sgwarmup sc=4.5
+R4.3 rift: play ra_prismscreen sc=7.7
+R4.3 rift: play ar_crouch sc=9.3
+R4.3 rift: play ra_riftshot -> e56 sc=4.8
+R4.3 rift: play ra_shardvolley sc=3.4
+R4.3 rift: play ra_crystalward sc=3.1
+R4.3 rift: play ra_measure sc=0.6
+R4.3 rift: play ra_riftshot -> e56 sc=8.8
+R4.4 -: STATE rift 62/62 b0 inc19, popidol 29/60 b0 inc10 | Mirage Djinn 124/161 {} [Sandstorm Curse 17]
+R4.4 popidol: play sgpose -> singer sc=10.8
+R4.4 popidol: play sgpopbeat -> e56 sc=10.2
+R4.4 popidol: play sgfanwall -> ranger sc=9.6
+R4.4 popidol: play sghighnote -> e56 sc=4.0
+R4.4 popidol: play sghighnote -> e56 sc=3.0
+R4.4 rift: play ra_waystone sc=18.0
+R4.4 rift: play ra_shardfall -> e56 sc=10.0
+R4.4 rift: play ra_riftshot -> e56 sc=12.6
+R4.4 rift: play ra_shardvolley sc=5.6
+R4.4 rift: play ar_loosearrow -> e56 sc=5.6
+R4.5 -: STATE rift 52/62 b0 inc0, popidol 29/60 b0 inc102 | Mirage Djinn 64/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 64/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 64/161 b10 {intangible:1} [Mirage Strike 31]
+R4.5 popidol: play sgglitter sc=269.6
+R4.5 popidol: play sgwarmup sc=5.0
+R4.5 popidol: play sgchorus -> e56 sc=3.8
+R4.5 popidol: play sghighnote -> e56 sc=4.5
+R4.5 rift: play ra_crystalward sc=8.3
+R4.5 rift: play ar_crouch sc=8.6
+R4.5 rift: play ra_measure sc=0.6
+R4.5 rift: play ra_riftshot -> e56 sc=1.5
+R4.5 rift: play ra_shardvolley sc=1.3
+R4.6 -: STATE rift 52/62 b4 inc22, popidol 1/60 b0 inc22 | Mirage Djinn 33/161 {} [Sand Blast 10]
+R4.6 popidol: play sgfanwall -> ranger sc=7.9
+R4.6 popidol: play sgpopbeat -> e56 sc=6.2
+R4.6 popidol: play sgpose -> ranger sc=6.1
+R4.6 popidol: play sgdancestep sc=2.4
+R4.6 rift: play ar_loosearrow -> e56 sc=7.3
+R4.6 rift: play ra_shardvolley sc=6.8
+R4.6 rift: play ra_prismscreen sc=6.0
+R4.6 rift: play ra_shardvolley sc=3.4
+R4.6 rift: play ar_crouch sc=3.0
+R4.6 rift: play ra_measure sc=0.6
+R4.6 rift: play ra_shardfall -> e56 sc=6.0
+R4.7 -: STATE rift 49/62 b0 inc20, popidol DEAD | Mirage Djinn 8/161 {} [Sandstorm Curse 17]
+R4.7 rift: play ra_riftshot -> e56 sc=323.8
+R4.7 rift: pick ra_shatterline
+R4.7 popidol: skip reward 
+R5.7 rift: upgrade ra_crystalmend
+R6.1 -: STATE rift 49/62 b0 inc23, popidol 33/60 b0 inc19 | Sandworm Ravager 68/68 {} [Engulf 14], Dune Stalker 40/40 {} [Back Sting 11], Needle Cactus 32/32 {} [Long Needle 11], Scorpion Hexer 32/32 {} [Sting Splash 5], Scarab Caller 30/30 {} [Dung Bomb 4]
+R6.1 popidol: play sgpose -> singer sc=15.6
+R6.1 popidol: play sgfanwall -> ranger sc=14.8
+R6.1 popidol: play sgglitter sc=11.6
+R6.1 popidol: play sgdancestep sc=9.1
+R6.1 rift: play ra_shatterline sc=42.3
+R6.1 rift: play ra_shardvolley sc=31.7
+R6.1 rift: play ra_crystalward sc=7.8
+R6.1 rift: play ra_runeforge sc=4.2
+R6.1 rift: play ra_measure sc=0.6
+R6.1 rift: play ra_shardfall -> e75 sc=9.2
+R6.2 -: STATE rift 48/62 b0 inc15, popidol 36/60 b0 inc12 | Sandworm Ravager 45/68 {} [Thrash 5], Dune Stalker 40/40 {} [Heat Shimmer ], Needle Cactus 21/32 {} [Needle Shot 11], Scorpion Hexer 14/32 {} [Venom Hex ], Scarab Caller 12/30 {} [Dung Bomb 4]
+R6.2 popidol: play sgchorus -> e74 sc=21.0
+R6.2 popidol: play sgpose -> singer sc=9.7
+R6.2 popidol: play sgwarmup sc=3.3
+R6.2 popidol: play sghighnote -> e73 sc=2.8
+R6.2 popidol: play sghighnote -> e73 sc=5.3
+R6.2 rift: play ra_waystone sc=14.9
+R6.2 rift: play ra_shardvolley sc=16.4
+R6.2 rift: play ra_prismscreen -> singer sc=6.1
+R6.2 rift: play ra_riftshot -> e73 sc=3.5
+R6.2 rift: play ar_loosearrow -> e73 sc=5.5
+R6.3 -: STATE rift 48/62 b0 inc5, popidol 38/60 b0 inc20 | Dune Stalker 2/40 b4 {intangible:1} [Sand Slash 5], Needle Cactus 16/32 {} [Long Needle 11], Scorpion Hexer 14/32 {} [Sting Splash 5]
+R6.3 popidol: play sgpose -> singer sc=12.8
+R6.3 popidol: play sgpopbeat -> e71 sc=9.7
+R6.3 popidol: play sgcatchyhook -> e71 sc=38.3
+R6.3 popidol: play sgchorus -> e72 sc=7.6
+R6.3 rift: play ra_shatterline sc=32.3
+R6.3 rift: play ra_crystalmend -> ranger sc=20.0
+R6.3 rift: play ra_prismscreen -> singer sc=3.6
+R6.3 rift: play ra_waystone sc=14.3
+R6.4 -: STATE rift 62/62 b0 inc2, popidol 52/60 b0 inc5 | Dune Stalker 2/40 {} [Find the Gap 5]
+R6.4 popidol: play sghighnote -> e73 sc=278.2
+R6.4 rift: pick ra_vectorshift
+R6.4 popidol: pick sgextset
+R7.1 -: STATE rift 62/62 b0 inc14, popidol 52/60 b0 inc4 | Scarab Shieldback 76/76 {} [Carapace ], Needle Cactus 43/43 {} [Needle Spray 4], Brood Worm 52/52 {} [Bite 12]
+R7.1 popidol: play sgpopbeat -> e89 sc=10.7
+R7.1 popidol: play sgglitter sc=9.7
+R7.1 popidol: play sghighnote -> e89 sc=7.4
+R7.1 popidol: play sgpose -> ranger sc=5.1
+R7.1 popidol: play sghighnote -> e89 sc=4.3
+R7.1 rift: play ra_shardvolley sc=19.1
+R7.1 rift: play ra_riftshot -> e89 sc=12.6
+R7.1 rift: play ra_shardvolley sc=10.6
+R7.1 rift: play ra_crystalward sc=5.7
+R7.1 rift: play ra_runeforge sc=4.2
+R7.2 -: STATE rift 61/62 b0 inc14, popidol 48/60 b0 inc19 | Scarab Shieldback 30/76 b12 {bulwark:25} [Pinch 9], Needle Cactus 30/43 {} [Long Needle 14], Brood Worm 39/52 {} [Sand Spit 5]
+R7.2 popidol: play sgchorus -> e90 sc=17.5
+R7.2 popidol: play sgfanwall -> ranger sc=9.7
+R7.2 popidol: play sgwarmup sc=3.3
+R7.2 rift: play ra_riftshot -> e90 sc=29.0
+R7.2 rift: play ra_shardfall -> e90 sc=24.6
+R7.2 rift: play ra_vectorshift -> singer sc=10.9
+R7.2 rift: play ar_crouch sc=5.6
+R7.2 rift: play ra_crystalmend -> singer sc=1.3
+R7.3 -: STATE rift 60/62 b0 inc14, popidol 60/60 b0 inc0 | Scarab Shieldback 30/76 {} [Horn Charge 14], Brood Worm 39/52 {} [Spawn Scarabs ]
+R7.3 popidol: play sgpopbeat -> e89 sc=10.2
+R7.3 popidol: play sghighnote -> e89 sc=5.6
+R7.3 popidol: play sgcatchyhook -> e89 sc=6.5
+R7.3 rift: play ra_waystone sc=9.6
+R7.3 rift: play ra_shatterline sc=7.7
+R7.3 rift: play ar_loosearrow -> e91 sc=4.4
+R7.3 rift: play ra_prismscreen -> ranger sc=2.0
+R7.4 -: STATE rift 62/62 b0 inc21, popidol 60/60 b0 inc0 | Scarab 27/27 {c3summon:1} [Pinch 7], Brood Worm 26/52 {} [Bite 12]
+R7.4 popidol: play sgchorus -> e99 sc=12.4
+R7.4 popidol: play sgglitter sc=7.1
+R7.4 popidol: play sgpose -> ranger sc=5.9
+R7.4 rift: play ra_waystone sc=14.3
+R7.4 rift: play ra_shardvolley sc=5.7
+R7.4 rift: play ra_riftshot -> e99 sc=38.7
+R7.4 rift: play ar_crouch sc=3.5
+R7.5 -: STATE rift 62/62 b0 inc6, popidol 60/60 b0 inc6 | Brood Worm 19/52 {} [Sand Spit 5]
+R7.5 popidol: play sgpopbeat -> e91 sc=13.2
+R7.5 popidol: play sghighnote -> e91 sc=295.9
+R7.5 rift: pick ra_shatterline
+R7.5 popidol: pick sgextset
+R8.5 -: event djinn n1 buttons 6 phase event
+R8.5 -: event djinn n2 buttons 6 phase event
+R8.5 -: event djinn n3 buttons 5 phase event
+R9.1 -: STATE rift 70/70 b0 inc0, popidol 68/68 b0 inc0 | Colossal Sandworm 290/290 {} [Burrow ]
+R9.1 popidol: play sgchorus -> e104 sc=17.0
+R9.1 popidol: play sgdancestep sc=0.7
+R9.1 popidol: play sgextset sc=0.9
+R9.1 rift: play ra_shatterline sc=14.3
+R9.1 rift: play ra_runeforge sc=4.2
+R9.1 rift: play ra_shardvolley sc=5.3
+R9.1 rift: play ar_loosearrow -> e104 sc=4.4
+R9.2 -: STATE rift 70/70 b0 inc45, popidol 68/68 b0 inc0 | Colossal Sandworm 253/290 b21 {intangible:1} [Emerge & Devour 34]
+R9.2 popidol: play sgwarmup sc=5.0
+R9.2 popidol: play sgpopbeat -> e104 sc=2.6
+R9.2 popidol: play sghighnote -> e104 sc=1.5
+R9.2 rift: play ar_crouch sc=9.0
+R9.2 rift: play ra_riftshot -> e104 sc=6.5
+R9.2 rift: play ra_prismscreen -> ranger sc=3.1
+R9.2 rift: play ra_shardvolley sc=4.0
+R9.2 rift: play ra_measure sc=0.6
+R9.3 -: STATE rift 29/70 b0 inc19, popidol 68/68 b0 inc19 | Colossal Sandworm 290/290 {} [Sand Quake 19]
+R9.3 popidol: play sgfanwall -> ranger sc=30.6
+R9.3 popidol: play sgpose -> ranger sc=14.6
+R9.3 popidol: play sgpose -> ranger sc=12.3
+R9.3 popidol: play sghighnote -> e104 sc=10.5
+R9.3 rift: play ra_waystone sc=16.1
+R9.3 rift: play ra_shardfall -> e104 sc=11.5
+R9.3 rift: play ra_vectorshift -> ranger sc=12.1
+R9.3 rift: play ra_prismscreen -> ranger sc=5.8
+R9.3 rift: play ra_shardvolley sc=7.7
+R9.3 rift: play ra_shardvolley sc=4.4
+R9.4 -: STATE rift 40/70 b0 inc0, popidol 55/68 b0 inc0 | Colossal Sandworm 267/290 {} [Burrow ]
+R9.4 popidol: play sgpopbeat -> e104 sc=11.7
+R9.4 popidol: play sgwarmup sc=5.0
+R9.4 popidol: play sghighnote -> e104 sc=12.1
+R9.4 rift: play ra_crystalmend -> ranger sc=21.1
+R9.4 rift: play ra_riftshot -> e104 sc=6.2
+R9.4 rift: play ra_riftshot -> e104 sc=11.9
+R9.4 rift: play ra_shatterline sc=2.8
+R9.5 -: STATE rift 62/70 b0 inc37, popidol 66/68 b0 inc0 | Colossal Sandworm 208/290 b21 {intangible:1} [Emerge & Devour 34]
+R9.5 popidol: play sghighnote -> e104 sc=1.8
+R9.5 popidol: play sgcatchyhook -> e104 sc=1.4
+R9.5 popidol: play sgglitter sc=1.3
+R9.5 rift: play ar_crouch sc=9.0
+R9.5 rift: play ra_riftshot -> e104 sc=0.8
+R9.5 rift: play ra_measure sc=0.6
+R9.5 rift: play ra_crystalward sc=8.7
+R9.6 -: STATE rift 35/70 b0 inc21, popidol 66/68 b0 inc21 | Colossal Sandworm 235/290 {} [Sand Quake 19]
+R9.6 popidol: play sgpose -> ranger sc=17.5
+R9.6 popidol: play sgpopbeat -> e104 sc=13.2
+R9.6 popidol: play sghighnote -> e104 sc=10.8
+R9.6 popidol: play sgwarmup sc=3.9
+R9.6 popidol: play sgfanwall -> ranger sc=19.2
+R9.6 rift: play ra_vectorshift -> ranger sc=9.3
+R9.6 rift: play ra_prismscreen -> ranger sc=6.7
+R9.6 rift: play ra_waystone sc=20.6
+R9.6 rift: play ra_riftshot -> e104 sc=5.7
+R9.6 rift: play ra_shardvolley sc=3.5
+R9.6 rift: play ra_shardvolley sc=2.4
+R9.7 -: STATE rift 39/70 b0 inc0, popidol 51/68 b0 inc0 | Colossal Sandworm 197/290 {} [Burrow ]
+R9.7 popidol: play sghighnote -> e104 sc=8.2
+R9.7 popidol: play sgdancestep sc=1.2
+R9.7 popidol: play sgextset sc=0.9
+R9.7 popidol: play sgpopbeat -> e104 sc=12.1
+R9.7 rift: play ra_vectorshift -> ranger sc=7.4
+R9.7 rift: play ra_shardfall -> e104 sc=8.8
+R9.7 rift: play ra_riftshot -> e104 sc=8.9
+R9.7 rift: play ra_shatterline sc=6.9
+R9.7 rift: play ar_loosearrow -> e104 sc=1.8
+R9.8 -: STATE rift 47/70 b0 inc0, popidol 54/68 b0 inc41 | Colossal Sandworm 157/290 b21 {intangible:1} [Emerge & Devour 34]
+R9.8 popidol: play sgwarmup sc=5.0
+R9.8 popidol: play sgcatchyhook -> e104 sc=1.7
+R9.8 popidol: play sgglitter sc=1.3
+R9.8 rift: play ra_waystone sc=22.7
+R9.8 rift: play ra_crystalward sc=12.9
+R9.8 rift: play ar_crouch sc=6.5
+R9.9 -: STATE rift 48/70 b6 inc23, popidol 28/68 b0 inc23 | Colossal Sandworm 184/290 {} [Sand Quake 19]
+R9.9 popidol: play sgpose -> singer sc=26.7
+R9.9 popidol: play sgfanwall -> singer sc=17.7
+R9.9 popidol: play sghighnote -> e104 sc=9.1
+R9.9 rift: play ra_vectorshift -> singer sc=15.4
+R9.9 rift: play ra_prismscreen -> singer sc=9.1
+R9.9 rift: play ar_crouch sc=16.1
+R9.9 rift: play ra_riftshot -> e104 sc=4.6
+R9.9 rift: play ra_shatterline sc=5.9
+R9.9 rift: play ra_shardvolley sc=4.3
+R9.10 -: STATE rift 48/70 b0 inc0, popidol 26/68 b0 inc0 | Colossal Sandworm 154/290 {} [Burrow ]
+R9.10 popidol: play sghighnote -> e104 sc=7.2
+R9.10 popidol: play sgglitter sc=2.5
+R9.10 popidol: play sgdancestep sc=1.2
+R9.10 rift: play ra_waystone sc=9.6
+R9.11 -: STATE rift 48/70 b0 inc0, popidol 26/68 b0 inc44 | Colossal Sandworm 148/290 b21 {intangible:1} [Emerge & Devour 34]
+R9.11 popidol: play sgwarmup sc=5.0
+R9.11 popidol: play sghighnote -> e104 sc=3.3
+R9.11 popidol: play sgpopbeat -> e104 sc=2.6
+R9.11 popidol: play sgcatchyhook -> e104 sc=0.6
+R9.11 rift: play ra_shardfall -> e104 sc=3.2
+R9.11 rift: play ra_shardvolley sc=4.1
+R9.11 rift: play ra_shardvolley sc=2.5
+R9.11 rift: play ar_loosearrow -> e104 sc=0.7
+R9.12 -: STATE rift 51/70 b0 inc25, popidol DEAD | Colossal Sandworm 190/290 {} [Sand Quake 19]
+R9.12 rift: play ra_crystalward sc=9.9
+R9.12 rift: play ra_riftshot -> e104 sc=9.1
+R9.12 rift: play ar_crouch sc=7.3
+R9.12 rift: play ra_prismscreen -> ranger sc=6.3
+R9.12 rift: play ra_vectorshift -> ranger sc=7.3
+R9.13 -: STATE rift 45/70 b6 inc0, popidol DEAD | Colossal Sandworm 181/290 {} [Burrow ]
+R9.13 rift: play ra_riftshot -> e104 sc=9.1
+R9.13 rift: play ar_loosearrow -> e104 sc=6.0
+R9.13 rift: play ra_shardvolley sc=3.9
+R9.13 rift: play ra_waystone sc=3.9
+R9.14 -: STATE rift 45/70 b0 inc48, popidol DEAD | Colossal Sandworm 166/290 b21 {intangible:1} [Emerge & Devour 34]
+R9.14 rift: play ra_crystalward sc=30.7
+R9.14 rift: play ra_vectorshift -> ranger sc=25.7
+R9.14 rift: play ar_crouch sc=17.6
+R9.14 rift: play ra_prismscreen -> ranger sc=12.1
+R9.14 rift: play ra_shardfall -> e104 sc=6.1
+R9.14 rift: play ra_riftshot -> e104 sc=4.1
+R9.15 -: STATE rift 19/70 b6 inc27, popidol DEAD | Colossal Sandworm 204/290 {} [Sand Quake 19]
+R9.15 rift: play ra_crystalward sc=27.1
+R9.15 rift: play ra_shatterline sc=6.9
+R9.15 rift: play ra_shardvolley sc=6.0
+R9.15 rift: play ra_shardvolley sc=3.4
+R9.15 rift: play ra_measure sc=0.6
+R9.15 rift: play ra_riftshot -> e104 sc=8.6
+R9.16 -: STATE rift 4/70 b6 inc0, popidol DEAD | Colossal Sandworm 178/290 {} [Burrow ]
+R9.16 rift: play ra_vectorshift -> ranger sc=25.7
+R9.16 rift: play ra_shardfall -> e104 sc=16.8
+R9.16 rift: play ra_riftshot -> e104 sc=12.9
+R9.16 rift: play ra_waystone sc=3.4
+R9.17 -: STATE rift 12/70 b0 inc51, popidol DEAD | Colossal Sandworm 162/290 b21 {intangible:1} [Emerge & Devour 34]
+R9.17 rift: play ra_prismscreen -> ranger sc=1.9
+R9.17 rift: play ra_riftshot -> e104 sc=0.4
+R9.17 rift: play ar_loosearrow -> e104 sc=0.7

@@ -1,0 +1,444 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc18, elemental 68/68 b0 inc3, tidecaller 66/66 b0 inc3 | Sandworm Ravager 82/82 {} [Thrash 5], Scorpion Hexer 42/42 {} [Venom Hex ], Dust Devil 34/34 {} [Sandblast 3]
+R1.1 nightfighter: play sturdybody sc=11.3
+R1.1 nightfighter: play brassknucks -> e33 sc=2.8
+R1.1 nightfighter: play suckerpunch -> e33 sc=3.4
+R1.1 nightfighter: play sfg_shakedown -> e33 sc=3.2
+R1.1 elemental: play estaticarmor -> brawler sc=15.6
+R1.1 elemental: play embershot -> e33 sc=14.3
+R1.1 elemental: play arcanepulse -> e33 sc=4.3
+R1.1 elemental: play sparkinit -> e33 sc=5.3
+R1.1 elemental: play manabarrier -> eldritch sc=1.4
+R1.1 tidecaller: play brineshield -> mage sc=4.9
+R1.1 tidecaller: play summonspawn sc=4.0
+R1.1 tidecaller: play brineshield -> brawler sc=2.8
+R1.1 tidecaller: play fling -> e33 sc=1.3
+R1.2 -: STATE nightfighter 84/84 b0 inc33, elemental 68/68 b0 inc0, tidecaller 66/66 b0 inc0 | Sandworm Ravager 28/82 {burn:1} [Engulf 12], Scorpion Hexer 42/42 {} [Paralyzing Sting 7], Dust Devil 34/34 {} [Gale Bolt 11]
+R1.2 nightfighter: play slipaway -> brawler sc=8.6
+R1.2 nightfighter: play brassknucks -> e33 sc=5.5
+R1.2 nightfighter: play brassknucks -> e33 sc=6.3
+R1.2 nightfighter: play loosentie sc=2.0
+R1.2 nightfighter: play provoke sc=1.6
+R1.2 elemental: play embershot -> e33 sc=17.3
+R1.2 elemental: play efrostarmor -> brawler sc=13.4
+R1.2 elemental: play efirearmor -> brawler sc=9.5
+R1.2 elemental: play frostneedle -> e33 sc=3.2
+R1.2 elemental: play frostneedle -> e33 sc=3.2
+R1.2 tidecaller: play eldritchbite -> e33 sc=16.3
+R1.2 tidecaller: play undertow -> e32 sc=3.6
+R1.2 tidecaller: play undertow -> e32 sc=3.6
+R1.2 tidecaller: play summonspawn sc=2.8
+R1.3 -: STATE nightfighter 81/84 b0 inc10, elemental 68/68 b0 inc6, tidecaller 66/66 b0 inc3 | Scorpion Hexer 39/42 {ice:2 burn:3} [Sting Splash 5], Dust Devil 27/34 {} [Sandblast 3]
+R1.3 nightfighter: play sturdybody sc=9.5
+R1.3 nightfighter: play slipaway -> mage sc=5.4
+R1.3 nightfighter: play brassknucks -> e32 sc=4.3
+R1.3 elemental: play embershot -> e32 sc=21.4
+R1.3 elemental: play estaticarmor -> eldritch sc=15.0
+R1.3 elemental: play frostneedle -> e32 sc=26.9
+R1.3 tidecaller: play undertow -> e32 sc=8.8
+R1.3 tidecaller: play undertow -> e32 sc=5.3
+R1.3 tidecaller: play summonspawn sc=2.8
+R1.4 -: STATE nightfighter 79/84 b0 inc22, elemental 68/68 b0 inc0, tidecaller 66/66 b0 inc0 | Scorpion Hexer 3/42 {ice:4 burn:2} [Paralyzing Sting 7], Dust Devil 13/34 {} [Gale Bolt 11]
+R1.4 nightfighter: play brassknucks -> e32 sc=30.6
+R1.4 nightfighter: play suckerpunch -> e31 sc=6.5
+R1.4 nightfighter: play sfg_shakedown -> e31 sc=295.8
+R1.4 nightfighter: pick elbowflurry
+R1.4 elemental: pick lightrepeater
+R1.4 tidecaller: pick tentaclewall
+R2.1 -: STATE nightfighter 79/84 b0 inc0, elemental 68/68 b0 inc0, tidecaller 66/66 b0 inc15 | Barrel Cactus Guard 111/111 {} [Spiny Wall ], Scorpion Stinger 74/74 {} [Impaling Sting 13]
+R2.1 nightfighter: play suckerpunch -> e43 sc=9.6
+R2.1 nightfighter: play slipaway -> eldritch sc=7.5
+R2.1 nightfighter: play brassknucks -> e43 sc=4.3
+R2.1 nightfighter: play brassknucks -> e43 sc=4.3
+R2.1 nightfighter: play loosentie sc=2.0
+R2.1 elemental: play lightrepeater sc=26.8
+R2.1 elemental: play embershot -> e43 sc=21.8
+R2.1 elemental: play efrostarmor -> eldritch sc=28.5
+R2.1 elemental: play estaticarmor -> eldritch sc=1.8
+R2.1 elemental: play sparkinit -> e43 sc=5.3
+R2.1 tidecaller: play undertow -> e43 sc=15.5
+R2.1 tidecaller: play undertow -> e43 sc=6.8
+R2.1 tidecaller: play summonspawn sc=2.8
+R2.1 tidecaller: play fling -> e44 sc=1.3
+R2.2 -: STATE nightfighter 79/84 b0 inc0, elemental 62/68 b0 inc16, tidecaller 66/66 b0 inc2 | Barrel Cactus Guard 86/111 b12 {} [Taunting Spines ], Scorpion Stinger 11/74 {burn:1 poison:7 ice:2} [Tail Strike 14]
+R2.2 nightfighter: play brassknucks -> e43 sc=51.2
+R2.2 nightfighter: play elbowflurry sc=47.5
+R2.2 nightfighter: play sfg_shakedown -> e43 sc=22.2
+R2.2 elemental: play efirearmor -> eldritch sc=8.8
+R2.2 elemental: play frostneedle -> e44 sc=5.0
+R2.2 tidecaller: play summonspawn sc=4.0
+R2.2 tidecaller: play eldritchbite -> e44 sc=1.5
+R2.3 -: STATE nightfighter 75/84 b0 inc0, elemental 60/68 b0 inc0, tidecaller 64/66 b0 inc1 | Barrel Cactus Guard 86/111 b6 {etaunt:1} [Spiny Wall ]
+R2.3 elemental: play efirearmor -> eldritch sc=8.3
+R2.3 elemental: play frostneedle -> e44 sc=4.2
+R2.3 elemental: play embershot -> e44 sc=3.3
+R2.3 tidecaller: play summonspawn sc=4.5
+R2.3 tidecaller: play summonspawn sc=4.5
+R2.4 -: STATE nightfighter 75/84 b0 inc0, elemental 52/68 b0 inc0, tidecaller 63/66 b0 inc0 | Barrel Cactus Guard 67/111 b12 {ice:2} [Taunting Spines ]
+R2.4 nightfighter: play loosentie sc=2.0
+R2.4 elemental: play embershot -> e44 sc=11.9
+R2.4 elemental: play lightrepeater sc=11.5
+R2.4 elemental: play frostneedle -> e44 sc=24.6
+R2.4 tidecaller: play undertow -> e44 sc=11.3
+R2.4 tidecaller: play eldritchbite -> e44 sc=7.8
+R2.4 tidecaller: play fling -> e44 sc=4.7
+R2.4 tidecaller: play brineshield -> brawler sc=0.9
+R2.4 tidecaller: play brineshield -> mage sc=0.9
+R2.5 -: STATE nightfighter 75/84 b0 inc0, elemental 42/68 b0 inc0, tidecaller 59/66 b0 inc0 | Barrel Cactus Guard 23/111 b6 {ice:4 etaunt:1} [Spiny Wall ]
+R2.5 nightfighter: play loosentie sc=2.0
+R2.5 elemental: play efrostarmor -> brawler sc=4.6
+R2.5 elemental: play embershot -> e44 sc=1.7
+R2.5 elemental: play frostneedle -> e44 sc=1.7
+R2.5 tidecaller: play fling -> e44 sc=4.7
+R2.5 tidecaller: play summonspawn sc=4.5
+R2.5 tidecaller: play summonspawn sc=4.0
+R2.5 tidecaller: play brineshield -> brawler sc=0.9
+R2.5 nightfighter: pick nicesuit
+R2.5 elemental: pick arcanecircuit
+R2.5 tidecaller: pick feedbeast
+R4.1 -: STATE nightfighter 75/84 b0 inc0, elemental 34/68 b0 inc44, tidecaller 59/66 b0 inc84 | Mirage Djinn 280/280 b42 {intangible:1} [Sandstorm Curse 21], Mirage Djinn 280/280 b42 {intangible:1} [Sandstorm Curse 21], Mirage Djinn 280/280 b42 {intangible:1} [Sandstorm Curse 21], Mirage Djinn 280/280 b42 {intangible:1} [Sandstorm Curse 21]
+R4.1 nightfighter: play elbowflurry sc=957.0
+R4.1 nightfighter: play brassknucks -> e58 sc=961.1
+R4.1 nightfighter: play suckerpunch -> e57 sc=14.2
+R4.1 nightfighter: play loosentie sc=2.0
+R4.1 nightfighter: play brassknucks -> e57 sc=1.4
+R4.1 elemental: play lightrepeater sc=18.3
+R4.1 elemental: play efrostarmor -> mage sc=16.2
+R4.1 elemental: play manabarrier -> eldritch sc=7.5
+R4.1 elemental: play sparkinit -> e57 sc=4.1
+R4.1 elemental: play frostneedle -> e57 sc=3.0
+R4.1 tidecaller: play abyssalward -> eldritch sc=8.1
+R4.1 tidecaller: play eldritchbite -> e57 sc=5.7
+R4.1 tidecaller: play summonspawn sc=2.8
+R4.1 tidecaller: play summonspawn sc=2.8
+R4.2 -: STATE nightfighter 75/84 b0 inc0, elemental 30/68 b0 inc0, tidecaller 51/66 b0 inc152 | Mirage Djinn 272/280 b10 {ice:2 intangible:1} [Mirage Strike 38], Mirage Djinn 272/280 b10 {ice:2 intangible:1} [Mirage Strike 38], Mirage Djinn 272/280 b10 {ice:2 intangible:1} [Mirage Strike 38], Mirage Djinn 272/280 b10 {ice:2 intangible:1} [Mirage Strike 38]
+R4.2 nightfighter: play sfg_shakedown -> e63 sc=332.6
+R4.2 nightfighter: play nicesuit sc=7.4
+R4.2 elemental: play embershot -> e65 sc=338.6
+R4.2 elemental: play arcanepulse -> e64 sc=443.9
+R4.2 elemental: play estaticarmor -> eldritch sc=24.0
+R4.2 elemental: play efirearmor -> eldritch sc=13.4
+R4.2 elemental: play embershot -> e57 sc=3.9
+R4.2 tidecaller: play tentaclewall sc=23.0
+R4.2 tidecaller: play undertow -> e57 sc=13.7
+R4.2 tidecaller: play undertow -> e57 sc=6.7
+R4.2 tidecaller: play abyssalward -> eldritch sc=6.5
+R4.3 -: STATE nightfighter 75/84 b7 inc22, elemental 30/68 b0 inc22, tidecaller 41/66 b0 inc22 | Mirage Djinn 238/280 {burn:4 ice:2 poison:7} [Sand Blast 11]
+R4.3 nightfighter: play sturdybody sc=12.6
+R4.3 nightfighter: play sfg_shakedown -> e57 sc=4.5
+R4.3 nightfighter: play brassknucks -> e57 sc=2.8
+R4.3 nightfighter: play brassknucks -> e57 sc=2.8
+R4.3 elemental: play frostneedle -> e57 sc=39.4
+R4.3 elemental: play efirearmor -> mage sc=29.1
+R4.3 elemental: play arcanecircuit sc=21.6
+R4.3 elemental: play arcanepulse -> e57 sc=4.3
+R4.3 tidecaller: play brineshield -> mage sc=19.6
+R4.3 tidecaller: play brineshield -> mage sc=13.6
+R4.3 tidecaller: play abyssalward -> eldritch sc=9.8
+R4.3 tidecaller: play abyssalward -> eldritch sc=8.2
+R4.3 tidecaller: play summonspawn sc=2.8
+R4.4 -: STATE nightfighter 72/84 b7 inc23, elemental 30/68 b0 inc12, tidecaller 31/66 b0 inc0 | Mirage Djinn 174/280 {burn:6 ice:4 poison:6} [Sandstorm Curse 21]
+R4.4 nightfighter: play elbowflurry sc=17.3
+R4.4 nightfighter: play slipaway -> mage sc=12.8
+R4.4 nightfighter: play brassknucks -> e57 sc=6.3
+R4.4 nightfighter: play provoke sc=4.3
+R4.4 nightfighter: play loosentie sc=2.0
+R4.4 elemental: play lightrepeater sc=41.9
+R4.4 elemental: play efrostarmor -> mage sc=18.7
+R4.4 elemental: play embershot -> e57 sc=25.3
+R4.4 elemental: play estaticarmor -> brawler sc=11.3
+R4.4 elemental: play sparkinit -> e57 sc=5.3
+R4.4 tidecaller: play undertow -> e57 sc=12.9
+R4.4 tidecaller: play eldritchbite -> e57 sc=7.8
+R4.4 tidecaller: play summonspawn sc=2.8
+R4.4 tidecaller: play feedbeast sc=0.7
+R4.5 -: STATE nightfighter 72/84 b7 inc0, elemental 30/68 b0 inc0, tidecaller 31/66 b0 inc176 | Mirage Djinn 51/280 b1 {burn:8 ice:6 poison:5 strength:2 intangible:1} [Mirage Strike 38], Mirage Djinn 51/280 b1 {burn:8 ice:6 poison:5 strength:2 intangible:1} [Mirage Strike 38], Mirage Djinn 51/280 b1 {burn:8 ice:6 poison:5 strength:2 intangible:1} [Mirage Strike 38], Mirage Djinn 51/280 b1 {burn:8 ice:6 poison:5 strength:2 intangible:1} [Mirage Strike 38]
+R4.5 nightfighter: play elbowflurry sc=193.4
+R4.5 nightfighter: play brassknucks -> e68 sc=105.3
+R4.5 nightfighter: play provoke sc=112.9
+R4.5 elemental: play embershot -> e57 sc=20.4
+R4.5 elemental: play efrostarmor -> brawler sc=13.4
+R4.5 elemental: play efirearmor -> brawler sc=9.2
+R4.5 elemental: play manabarrier -> brawler sc=6.7
+R4.5 elemental: play embershot -> e57 sc=2.7
+R4.5 tidecaller: play brineshield -> brawler sc=8.7
+R4.5 tidecaller: play summonspawn sc=4.0
+R4.5 tidecaller: play abyssalward -> brawler sc=2.8
+R4.5 tidecaller: play feedbeast sc=0.7
+R4.5 nightfighter: pick briefcasebonk
+R4.5 elemental: pick stormengine
+R4.5 tidecaller: pick abyssinstinct
+R6.1 -: STATE nightfighter 72/84 b0 inc22, elemental 30/68 b0 inc8, tidecaller 31/66 b0 inc4 | Saguaro Brute 157/157 {} [Flurry 9], Scorpion Hexer 88/88 {} [Sting Splash 8], Scarab Caller 83/83 {} [Call Scarab ]
+R6.1 nightfighter: play suckerpunch -> e80 sc=9.6
+R6.1 nightfighter: play brassknucks -> e80 sc=4.0
+R6.1 nightfighter: play brassknucks -> e80 sc=4.3
+R6.1 nightfighter: play loosentie sc=2.0
+R6.1 nightfighter: play briefcasebonk sc=6.5
+R6.1 elemental: play magmaeruption sc=64.1
+R6.1 elemental: play lightrepeater sc=12.8
+R6.1 elemental: play sparkinit -> e80 sc=4.8
+R6.1 tidecaller: play brineshield -> mage sc=18.0
+R6.1 tidecaller: play undertow -> e80 sc=12.4
+R6.1 tidecaller: play abyssalward -> brawler sc=7.4
+R6.1 tidecaller: play feedbeast sc=0.7
+R6.1 tidecaller: play summonhealer sc=0.5
+R6.2 -: STATE nightfighter 57/84 b0 inc17, elemental 29/68 b0 inc25, tidecaller 29/66 b0 inc22 | Saguaro Brute 105/157 {burn:4} [Spine Impale 15], Scarab 49/49 {c3summon:1 strength:1} [Pinch 8], Scorpion Hexer 39/88 {burn:7} [Sting Splash 8], Scarab Caller 70/83 {burn:4} [Dung Bomb 5]
+R6.2 nightfighter: play provoke sc=47.9
+R6.2 nightfighter: play slipaway -> mage sc=20.3
+R6.2 nightfighter: play elbowflurry sc=11.4
+R6.2 elemental: play efrostarmor -> brawler sc=26.7
+R6.2 elemental: play embershot -> e80 sc=21.8
+R6.2 elemental: play arcanecircuit sc=21.6
+R6.2 elemental: play flamedet -> e80 sc=51.2
+R6.2 elemental: play manabarrier -> mage sc=13.8
+R6.2 tidecaller: play undertow -> e80 sc=55.5
+R6.2 tidecaller: play brineshield -> brawler sc=13.3
+R6.2 tidecaller: play abyssalward -> eldritch sc=8.8
+R6.2 tidecaller: play fling -> e78 sc=7.7
+R6.3 -: STATE nightfighter 56/84 b0 inc30, elemental 32/68 b0 inc0, tidecaller 32/66 b0 inc14 | Saguaro Brute 89/157 {burn:3 owed:2 ice:3} [Flurry 9], Scarab 49/49 {c3summon:1 strength:1} [Pinch 8], Scarab Caller 66/83 {burn:3} [Mandible 14]
+R6.3 nightfighter: play sturdybody sc=19.8
+R6.3 nightfighter: play slipaway -> eldritch sc=13.5
+R6.3 nightfighter: play brassknucks -> e82 sc=3.3
+R6.3 nightfighter: play sfg_shakedown -> e82 sc=1.7
+R6.3 elemental: play sparkinit -> e82 sc=19.7
+R6.3 elemental: play frostneedle -> e78 sc=17.2
+R6.3 elemental: play efrostarmor -> eldritch sc=12.5
+R6.3 elemental: play arcanepulse -> e82 sc=1.3
+R6.3 tidecaller: play inkcloud sc=39.7
+R6.3 tidecaller: play brineshield -> brawler sc=11.3
+R6.3 tidecaller: play brineshield -> brawler sc=5.8
+R6.3 tidecaller: play summonspawn sc=2.8
+R6.4 -: STATE nightfighter 53/84 b0 inc54, elemental 32/68 b0 inc0, tidecaller 32/66 b0 inc0 | Saguaro Brute 80/157 {burn:2 ice:5} [Scimitar Cleave 22], Scarab 19/49 {c3summon:1 strength:1} [Pinch 8], Scarab Caller 63/83 {burn:2 ice:2} [Mandible 14]
+R6.4 nightfighter: play provoke sc=25.8
+R6.4 nightfighter: play brassknucks -> e82 sc=14.3
+R6.4 nightfighter: play elbowflurry sc=86.2
+R6.4 elemental: play magmaeruption sc=141.1
+R6.4 elemental: play efusion -> e78 sc=135.0
+R6.4 elemental: play lightrepeater sc=12.1
+R6.4 tidecaller: play brineshield -> brawler sc=15.0
+R6.4 tidecaller: play abyssalward -> brawler sc=9.6
+R6.4 tidecaller: play feedbeast sc=1.9
+R6.4 tidecaller: play summonhealer sc=0.5
+R6.5 -: STATE nightfighter 45/84 b0 inc4, elemental 34/68 b0 inc0, tidecaller 32/66 b0 inc0 | Scarab Caller 9/83 {burn:6 ice:2} [Call Scarab ]
+R6.5 nightfighter: play brassknucks -> e79 sc=274.3
+R6.5 nightfighter: pick nicesuit
+R6.5 elemental: pick blazingheart
+R6.5 tidecaller: pick madnessveil
+R9.1 -: STATE nightfighter 70/84 b0 inc10, elemental 54/68 b0 inc10, tidecaller 52/66 b0 inc10 | Cactus Warlord 509/509 {} [Whirling Scimitars 9]
+R9.1 nightfighter: play sturdybody sc=12.1
+R9.1 elemental: play efrostarmor -> eldritch sc=13.8
+R9.1 elemental: play manabarrier -> mage sc=8.3
+R9.1 elemental: play sparkinit -> e91 sc=4.9
+R9.1 tidecaller: play inkcloud sc=22.3
+R9.1 tidecaller: play undertow -> e91 sc=11.8
+R9.1 tidecaller: play feedbeast sc=0.7
+R9.1 tidecaller: play undertow -> e91 sc=0.6
+R9.2 -: STATE nightfighter 70/84 b0 inc0, elemental 50/68 b0 inc27, tidecaller 44/66 b0 inc14 | Cactus Warlord 483/509 {poison:7 burn:3 ice:2} [Spine Lance 27]
+R9.2 nightfighter: play slipaway -> mage sc=12.8
+R9.2 nightfighter: play suckerpunch -> e91 sc=1.5
+R9.2 elemental: play magmaeruption sc=13.9
+R9.2 elemental: play arcanecircuit sc=7.7
+R9.2 elemental: play frostneedle -> e91 sc=13.7
+R9.2 tidecaller: play brineshield -> mage sc=19.9
+R9.2 tidecaller: play brineshield -> mage sc=13.9
+R9.2 tidecaller: play tentaclewall sc=11.3
+R9.2 tidecaller: play abyssalward -> mage sc=8.9
+R9.2 tidecaller: play summonspawn sc=2.8
+R9.3 -: STATE nightfighter 67/84 b0 inc34, elemental 37/68 b0 inc0, tidecaller 38/66 b0 inc0 | Cactus Warlord 432/509 {poison:6 burn:10 ice:2} [Desert Fury 17]
+R9.3 nightfighter: play provoke sc=9.6
+R9.3 nightfighter: play nicesuit sc=7.3
+R9.3 nightfighter: play nicesuit sc=4.0
+R9.3 nightfighter: play loosentie sc=2.0
+R9.3 nightfighter: play briefcasebonk sc=0.7
+R9.3 elemental: play efusion -> e91 sc=44.0
+R9.3 elemental: play efrostarmor -> brawler sc=21.1
+R9.3 elemental: play flamedet -> e91 sc=7.2
+R9.3 tidecaller: play brineshield -> brawler sc=12.3
+R9.3 tidecaller: play abyssalward -> brawler sc=9.2
+R9.3 tidecaller: play madnessveil sc=5.1
+R9.3 tidecaller: play feedbeast sc=0.7
+R9.4 -: STATE nightfighter 56/84 b13 inc17, elemental 32/68 b0 inc17, tidecaller 38/66 b0 inc17 | Cactus Warlord 324/509 {poison:5 ice:3} [Whirling Scimitars 9]
+R9.4 nightfighter: play slipaway -> mage sc=17.3
+R9.4 elemental: play manabarrier -> mage sc=13.7
+R9.4 elemental: play arcanecircuit sc=7.7
+R9.4 tidecaller: play inkcloud sc=51.6
+R9.4 tidecaller: play tentaclewall sc=16.7
+R9.5 -: STATE nightfighter 56/84 b13 inc0, elemental 32/68 b0 inc30, tidecaller 38/66 b0 inc15 | Cactus Warlord 307/509 {poison:4 ice:3} [Spine Lance 27]
+R9.5 nightfighter: play provoke sc=79.1
+R9.5 nightfighter: play slipaway -> mage sc=16.2
+R9.5 nightfighter: play sturdybody sc=14.7
+R9.5 elemental: play efrostarmor -> mage sc=21.7
+R9.5 elemental: play magmaeruption sc=19.3
+R9.5 elemental: play sparkinit -> e91 sc=17.2
+R9.5 tidecaller: play brineshield -> mage sc=19.9
+R9.5 tidecaller: play brineshield -> mage sc=14.4
+R9.5 tidecaller: play undertow -> e91 sc=8.3
+R9.5 tidecaller: play summonspawn sc=4.0
+R9.5 tidecaller: play abyssalward -> mage sc=1.2
+R9.6 -: STATE nightfighter 55/84 b13 inc37, elemental 32/68 b0 inc0, tidecaller 34/66 b0 inc0 | Cactus Warlord 245/509 {poison:3 ice:5 burn:11} [Desert Fury 17]
+R9.6 nightfighter: play loosentie sc=2.0
+R9.6 nightfighter: play slipaway -> brawler sc=12.0
+R9.6 elemental: play efrostarmor -> brawler sc=20.3
+R9.6 elemental: play manabarrier -> brawler sc=9.9
+R9.6 elemental: play arcanecircuit sc=7.7
+R9.6 elemental: play blazingheart sc=20.4
+R9.6 tidecaller: play inkcloud sc=27.0
+R9.6 tidecaller: play summonhealer sc=2.2
+R9.6 tidecaller: play madnessveil sc=0.8
+R9.7 -: STATE nightfighter 55/84 b13 inc18, elemental 34/68 b0 inc18, tidecaller 34/66 b0 inc18 | Cactus Warlord 224/509 {poison:2 ice:8 burn:10} [Whirling Scimitars 9]
+R9.7 nightfighter: play sturdybody sc=8.1
+R9.7 nightfighter: play provoke sc=2.6
+R9.7 nightfighter: play brassknucks -> e91 sc=2.7
+R9.7 elemental: play frostneedle -> e91 sc=63.9
+R9.7 elemental: play efusion -> e91 sc=36.0
+R9.7 elemental: play embershot -> e91 sc=4.3
+R9.7 tidecaller: play fling -> e91 sc=14.7
+R9.7 tidecaller: play inkcloud sc=8.6
+R9.7 tidecaller: play feedbeast sc=1.9
+R9.7 tidecaller: play brineshield -> brawler sc=0.9
+R9.8 -: STATE nightfighter 55/84 b13 inc0, elemental 25/68 b0 inc0, tidecaller 34/66 b0 inc21 | Cactus Warlord 116/509 {weak:1 poison:1 burn:1} [Spine Lance 27]
+R9.8 nightfighter: play slipaway -> eldritch sc=19.5
+R9.8 nightfighter: play brassknucks -> e91 sc=6.9
+R9.8 nightfighter: play sfg_shakedown -> e91 sc=4.0
+R9.8 nightfighter: play loosentie sc=2.0
+R9.8 elemental: play efrostarmor -> eldritch sc=23.4
+R9.8 elemental: play manabarrier -> eldritch sc=11.9
+R9.8 elemental: play sparkinit -> e91 sc=10.2
+R9.8 elemental: play blazingheart sc=20.4
+R9.8 tidecaller: play madnessveil sc=7.1
+R9.8 tidecaller: play undertow -> e91 sc=11.9
+R9.8 tidecaller: play abyssalward -> eldritch sc=5.4
+R9.8 tidecaller: play summonhealer sc=1.7
+R9.9 -: STATE nightfighter 53/84 b13 inc34, elemental 24/68 b0 inc0, tidecaller 34/66 b0 inc0 | Cactus Warlord 76/509 {burn:4 ice:2} [Desert Fury 17]
+R9.9 nightfighter: play sturdybody sc=18.2
+R9.9 nightfighter: play provoke sc=14.5
+R9.9 nightfighter: play slipaway -> brawler sc=5.3
+R9.9 nightfighter: play brassknucks -> e91 sc=1.1
+R9.9 elemental: play efrostarmor -> brawler sc=17.6
+R9.9 elemental: play flamedet -> e91 sc=8.0
+R9.9 elemental: play arcanecircuit sc=21.7
+R9.9 tidecaller: play inkcloud sc=20.9
+R9.9 tidecaller: play fling -> e91 sc=14.7
+R9.9 tidecaller: play summonspawn sc=4.0
+R9.9 tidecaller: play brineshield -> brawler sc=1.0
+R9.10 -: STATE nightfighter 53/84 b13 inc16, elemental 23/68 b0 inc20, tidecaller 34/66 b0 inc20 | Cactus Warlord 18/509 {burn:3 ice:5} [Whirling Scimitars 9]
+R9.10 elemental: play efusion -> e91 sc=465.4
+R9.10 elemental: play lightrepeater sc=186.3
+R9.10 elemental: play lightbarrage sc=129.4
+R9.10 tidecaller: play undertow -> e91 sc=163.7
+R9.10 nightfighter: pick provision
+R9.10 elemental: skip reward 
+R9.10 tidecaller: pick abyssacrifice
+R10.1 -: STATE nightfighter 53/84 b0 inc0, elemental 17/68 b0 inc0, tidecaller 28/66 b0 inc0 | Khepri, the Sun Devourer 675/675 {sundial:1} [Rising Sun ]
+R10.1 nightfighter: play suckerpunch -> e101 sc=15.8
+R10.1 nightfighter: play nicesuit sc=7.4
+R10.1 nightfighter: play brassknucks -> e101 sc=1.3
+R10.1 elemental: play lightbarrage sc=30.6
+R10.1 elemental: play efrostarmor -> eldritch sc=6.3
+R10.1 elemental: play blazingheart sc=18.5
+R10.1 tidecaller: play undertow -> e101 sc=8.6
+R10.1 tidecaller: play summonspawn sc=4.0
+R10.1 tidecaller: play feedbeast sc=0.7
+R10.2 -: STATE nightfighter 53/84 b7 inc0, elemental 17/68 b0 inc46, tidecaller 28/66 b0 inc23 | Khepri, the Sun Devourer 601/675 b39 {sundial:1 poison:7 sunRad:2} [Solar Beam 46]
+R10.2 nightfighter: play provoke sc=48.2
+R10.2 nightfighter: play elbowflurry sc=3.8
+R10.2 nightfighter: play brassknucks -> e101 sc=5.3
+R10.2 elemental: play magmaeruption sc=35.0
+R10.2 elemental: play efrostarmor -> mage sc=31.4
+R10.2 elemental: play manabarrier -> mage sc=31.5
+R10.2 tidecaller: play inkcloud sc=90.6
+R10.2 tidecaller: play brineshield -> brawler sc=14.6
+R10.2 tidecaller: play summonhealer sc=1.7
+R10.3 -: STATE nightfighter 42/84 b7 inc23, elemental 15/68 b0 inc25, tidecaller 28/66 b0 inc25 | Khepri, the Sun Devourer 579/675 {sundial:1 poison:6 sunRad:3 burn:7 ice:3} [Sun Flare 25]
+R10.3 nightfighter: play slipaway -> eldritch sc=31.9
+R10.3 nightfighter: play briefcasebonk sc=24.2
+R10.3 nightfighter: play sturdybody sc=17.4
+R10.3 nightfighter: play loosentie sc=2.0
+R10.3 elemental: play flamedet -> e101 sc=13.0
+R10.3 elemental: play sparkinit -> e101 sc=7.3
+R10.3 elemental: play embershot -> e101 sc=7.1
+R10.3 elemental: play arcanepulse -> e101 sc=1.3
+R10.3 tidecaller: play brineshield -> eldritch sc=26.7
+R10.3 tidecaller: play abyssalward -> eldritch sc=17.5
+R10.3 tidecaller: play abyssalward -> mage sc=17.3
+R10.3 tidecaller: play undertow -> e101 sc=17.0
+R10.3 tidecaller: play fling -> e101 sc=13.7
+R10.4 -: STATE nightfighter 33/84 b7 inc33, elemental DEAD, tidecaller 19/66 b0 inc0 | Khepri, the Sun Devourer 544/675 {sundial:1 poison:5 sunRad:3 burn:6 ice:3} [Sunset 30]
+R10.4 nightfighter: play provoke sc=27.8
+R10.4 nightfighter: play brassknucks -> e101 sc=4.3
+R10.4 nightfighter: play brassknucks -> e101 sc=2.8
+R10.4 tidecaller: play brineshield -> brawler sc=26.9
+R10.4 tidecaller: play abyssalward -> brawler sc=16.3
+R10.4 tidecaller: play abyssalward -> brawler sc=13.5
+R10.4 tidecaller: play summonspawn sc=4.0
+R10.4 tidecaller: play summonhealer sc=1.7
+R10.5 -: STATE nightfighter 30/84 b7 inc0, elemental DEAD, tidecaller 22/66 b0 inc0 | Khepri, the Sun Devourer 515/675 {sundial:1 poison:4 burn:5 ice:3 owed:3 sunless:1} [Rising Sun ]
+R10.5 nightfighter: play brassknucks -> e101 sc=6.0
+R10.5 nightfighter: play brassknucks -> e101 sc=7.5
+R10.5 nightfighter: play elbowflurry sc=1.1
+R10.5 tidecaller: play undertow -> e101 sc=48.6
+R10.5 tidecaller: play inkcloud sc=5.0
+R10.5 tidecaller: play feedbeast sc=2.4
+R10.6 -: STATE nightfighter 29/84 b7 inc91, elemental DEAD, tidecaller 26/66 b0 inc0 | Sun-Roller 36/36 {c3summon:1} [Pinch 7], Sun-Roller 49/49 {c3summon:1} [Frenzied Bite 2], Sun-Roller 45/45 {c3summon:1} [Frenzied Bite 2], Khepri, the Sun Devourer 450/675 b39 {sundial:1 sunRad:2} [Emerge 59]
+R10.6 nightfighter: play brassknucks -> e106 sc=28.0
+R10.6 nightfighter: play nicesuit sc=5.7
+R10.6 nightfighter: play loosentie sc=2.0
+R10.6 tidecaller: play brineshield -> eldritch sc=3.6
+R10.6 tidecaller: play brineshield -> eldritch sc=3.5
+R10.6 tidecaller: play brineshield -> eldritch sc=3.5
+R10.6 tidecaller: play madnessveil sc=1.4
+R10.7 -: STATE nightfighter 23/84 b13 inc89, elemental DEAD, tidecaller 30/66 b0 inc33 | Sun-Roller 22/36 {c3summon:1 owed:1} [Pinch 7], Sun-Roller 37/49 {c3summon:1} [Pinch 7], Sun-Roller 45/45 {c3summon:1} [Pinch 7], Khepri, the Sun Devourer 450/675 {sundial:1 sunRad:5} [Solar Beam 54]
+R10.7 nightfighter: play provision -> e101 sc=175.6
+R10.7 nightfighter: play sfg_shakedown -> e106 sc=4.9
+R10.7 nightfighter: play brassknucks -> e106 sc=2.5
+R10.7 nightfighter: play slipaway -> eldritch sc=0.7
+R10.7 tidecaller: play inkcloud sc=48.7
+R10.7 tidecaller: play undertow -> e106 sc=5.8
+R10.7 tidecaller: play summonspawn sc=4.5
+R10.7 tidecaller: play feedbeast sc=2.4
+R10.7 tidecaller: play summonhealer sc=2.2
+R10.8 -: STATE nightfighter 29/84 b13 inc55, elemental DEAD, tidecaller 30/66 b0 inc37 | Sun-Roller 37/49 {c3summon:1} [Frenzied Bite 2], Sun-Roller 21/45 {c3summon:1} [Pinch 7], Khepri, the Sun Devourer 450/675 {sundial:1 sunRad:6} [Sun Flare 31]
+R10.8 nightfighter: play sturdybody sc=25.9
+R10.8 nightfighter: play brassknucks -> e107 sc=6.0
+R10.8 nightfighter: play brassknucks -> e107 sc=8.5
+R10.8 nightfighter: play loosentie sc=2.0
+R10.8 nightfighter: play elbowflurry sc=13.6
+R10.8 tidecaller: play inkcloud sc=173.8
+R10.8 tidecaller: play tentaclewall sc=75.7
+R10.8 tidecaller: play fling -> e108 sc=42.7
+R10.8 tidecaller: play abyssalward -> brawler sc=15.8
+R10.8 tidecaller: play abyssalward -> brawler sc=7.1
+R10.9 -: STATE nightfighter 32/84 b13 inc8, elemental DEAD, tidecaller 27/66 b0 inc0 | Sun-Roller 11/49 {c3summon:1 owed:5} [Pinch 7], Khepri, the Sun Devourer 439/675 {sundial:1 sunRad:6 owed:1} [Sand Tomb ]
+R10.9 nightfighter: play sfg_shakedown -> e107 sc=2.4
+R10.9 nightfighter: play loosentie sc=2.0
+R10.9 tidecaller: play summonspawn sc=4.5
+R10.9 tidecaller: play feedbeast sc=2.4
+R10.9 tidecaller: play brineshield -> brawler sc=1.4
+R10.9 tidecaller: play madnessveil sc=0.5
+R10.10 -: STATE nightfighter 32/84 b13 inc82, elemental DEAD, tidecaller 31/66 b0 inc2 | Sun-Roller 6/49 {c3summon:1 owed:6 sunless:1} [Frenzied Bite 2], Khepri, the Sun Devourer 420/675 {sundial:1 owed:1 intangible:1} [Emerge 54]
+R10.10 nightfighter: play brassknucks -> e107 sc=16.2
+R10.10 nightfighter: play elbowflurry sc=3.3
+R10.10 nightfighter: play brassknucks -> e101 sc=1.5
+R10.10 nightfighter: play brassknucks -> e101 sc=2.0
+R10.10 tidecaller: play undertow -> e101 sc=23.7
+R10.10 tidecaller: play brineshield -> brawler sc=9.5
+R10.10 tidecaller: play brineshield -> brawler sc=13.0
+R10.10 tidecaller: play abyssalward -> brawler sc=15.5
+R10.11 -: STATE nightfighter DEAD, elemental DEAD, tidecaller 32/66 b0 inc54 | Khepri, the Sun Devourer 409/675 {sundial:1 burn:3} [Solar Beam 41]
+R10.11 tidecaller: play inkcloud sc=54.6
+R10.11 tidecaller: play madnessveil sc=23.7
+R10.11 tidecaller: play fling -> e101 sc=14.2
+R10.11 tidecaller: play summonspawn sc=4.0
+R10.12 -: STATE nightfighter DEAD, elemental DEAD, tidecaller 6/66 b0 inc27 | Khepri, the Sun Devourer 375/675 {sundial:1 burn:2 sunRad:1} [Sun Flare 21]
+R10.12 tidecaller: play tentaclewall sc=56.6
+R10.12 tidecaller: play brineshield -> eldritch sc=25.8
+R10.12 tidecaller: play fling -> e101 sc=3.7
+R10.12 tidecaller: play feedbeast sc=0.7
+R10.13 -: STATE nightfighter DEAD, elemental DEAD, tidecaller 12/66 b0 inc0 | Khepri, the Sun Devourer 347/675 {sundial:1 burn:1 sunRad:1} [Sand Tomb ]
+R10.13 tidecaller: play inkcloud sc=5.0
+R10.13 tidecaller: play summonspawn sc=4.5
+R10.13 tidecaller: play brineshield -> eldritch sc=0.9
+R10.14 -: STATE nightfighter DEAD, elemental DEAD, tidecaller 18/66 b0 inc78 | Khepri, the Sun Devourer 346/675 {sundial:1 intangible:1} [Emerge 54]
+R10.14 tidecaller: play undertow -> e101 sc=5.8
+R10.14 tidecaller: play brineshield -> eldritch sc=3.2
+R10.14 tidecaller: play madnessveil sc=3.1
+R10.14 tidecaller: play tentaclewall sc=1.7

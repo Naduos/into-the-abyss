@@ -1,0 +1,395 @@
+R1.1 -: STATE gladiator 70/70 b0 inc0, druid 68/68 b0 inc0 | Moaning Wraith 24/24 {} [Wail ], Bat Matriarch 30/30 {} [Call the Swarm ]
+R1.1 gladiator: play gcounterattack -> e21 sc=9.0
+R1.1 gladiator: play gcrowdfav sc=6.4
+R1.1 gladiator: play gdefstance sc=0.9
+R1.1 druid: play sp_wolf -> e21 sc=15.0
+R1.1 druid: play c3_snapjaws -> e21 sc=14.4
+R1.1 druid: play arcanepulse -> e22 sc=5.5
+R1.2 -: STATE gladiator 70/70 b0 inc3, druid 68/68 b0 inc9 | Bat Matriarch 24/30 {} [Screech 3], Vampire Bat 17/17 {c3summon:1} [Swoop 5]
+R1.2 gladiator: play gshieldbash -> e24 sc=27.8
+R1.2 gladiator: play gcounterattack -> e22 sc=9.0
+R1.2 gladiator: play gcounterattack -> e22 sc=6.6
+R1.2 gladiator: play gquickjab -> e22 sc=279.0
+R1.2 gladiator: pick griposte
+R1.2 druid: pick spiritconduit
+R2.2 -: event anomaly n1 buttons 1 phase event
+R2.2 -: event anomaly n2 buttons 44 phase event
+R2.2 -: event anomaly n3 buttons 44 phase event
+R2.2 -: event anomaly n4 buttons 43 phase event
+R2.2 -: event anomaly n5 buttons 43 phase event
+R2.2 -: event anomaly n6 buttons 42 phase event
+R2.2 -: event anomaly n7 buttons 42 phase event
+R2.2 -: event anomaly n8 buttons 31 phase event
+R2.2 -: event anomaly n9 buttons 31 phase event
+R2.2 -: event anomaly n10 buttons 21 phase event
+R2.2 -: event anomaly n11 buttons 21 phase event
+R2.2 -: event anomaly n12 buttons 20 phase event
+R2.2 -: event anomaly n13 buttons 20 phase event
+R2.2 -: event anomaly n14 buttons 20 phase event
+R2.2 -: event anomaly n15 buttons 20 phase event
+R2.2 -: event anomaly n16 buttons 20 phase event
+R2.2 -: event anomaly n17 buttons 20 phase event
+R2.2 -: event anomaly n18 buttons 20 phase event
+R2.2 -: event anomaly n19 buttons 18 phase event
+R2.2 -: event anomaly n20 buttons 18 phase event
+R2.2 -: event anomaly n21 buttons 16 phase event
+R2.2 -: event anomaly n22 buttons 16 phase event
+R2.2 -: event anomaly n23 buttons 16 phase event
+R2.2 -: event anomaly n24 buttons 16 phase event
+R2.2 -: event anomaly n25 buttons 15 phase event
+R2.2 -: event anomaly n26 buttons 14 phase event
+R2.2 -: event anomaly n27 buttons 12 phase event
+R2.2 -: event anomaly n28 buttons 11 phase event
+R2.2 -: event anomaly n29 buttons 10 phase event
+R2.2 -: event anomaly n30 buttons 9 phase event
+R2.2 -: event anomaly n31 buttons 9 phase event
+R2.2 -: event anomaly n32 buttons 8 phase event
+R2.2 -: event anomaly n33 buttons 7 phase event
+R2.2 -: event anomaly n34 buttons 6 phase event
+R2.2 -: event anomaly n35 buttons 6 phase event
+R2.2 -: event anomaly n36 buttons 3 phase event
+R2.2 -: event anomaly n37 buttons 3 phase event
+R2.2 -: event anomaly n38 buttons 3 phase event
+R2.2 -: event anomaly n39 buttons 3 phase event
+R2.2 -: event anomaly n40 buttons 2 phase event
+R3.1 -: STATE gladiator 70/70 b0 inc10, druid 68/68 b0 inc0 | Skeleton Archer 23/23 {} [Bone Arrow 10], Lich King 133/133 {} [Curse of Ages ], Phylactery 33/33 {} [Holding the soul ]
+R3.1 gladiator: play griposte -> e30 sc=24.2
+R3.1 gladiator: play gshieldbash -> e31 sc=11.9
+R3.1 gladiator: play gquickjab -> e31 sc=7.3
+R3.1 gladiator: play gdefstance sc=1.0
+R3.1 druid: play c3_snapjaws -> e31 sc=27.1
+R3.1 druid: play arcanepulse -> e30 sc=6.6
+R3.1 druid: play sp_spider -> e30 sc=3.7
+R3.2 -: STATE gladiator 70/70 b0 inc15, druid 68/68 b0 inc8 | Lich King 109/133 b15 {poison:3} [Soul Burst 15], Phylactery 33/33 {} [Holding the soul ]
+R3.2 gladiator: play gshieldup sc=12.6
+R3.2 gladiator: play gcounterattack -> e32 sc=17.3
+R3.2 gladiator: play gcounterattack -> e32 sc=52.1
+R3.2 gladiator: play gcrowdfav sc=6.4
+R3.2 druid: play c3_shroudfeath -> mage sc=9.3
+R3.2 druid: play manabarrier -> knight sc=8.0
+R3.2 druid: play thornwhip -> e30 sc=6.7
+R3.2 druid: play sp_spider -> e30 sc=3.7
+R3.3 -: STATE gladiator 70/70 b0 inc10, druid 68/68 b0 inc10 | Lich King 100/133 {poison:6 vulnerable:1} [Frost Nova 10]
+R3.3 gladiator: play griposte -> e30 sc=26.2
+R3.3 gladiator: play gcounterattack -> e30 sc=20.6
+R3.3 gladiator: play gquickjab -> e30 sc=9.3
+R3.3 gladiator: play gshieldup sc=2.0
+R3.3 druid: play arcanepulse -> e30 sc=9.1
+R3.3 druid: play arcanepulse -> e30 sc=9.1
+R3.3 druid: play sp_spider -> e30 sc=3.7
+R3.4 -: STATE gladiator 70/70 b0 inc0, druid 58/68 b0 inc0 | Lich King 17/133 {poison:10} [Curse of Ages ]
+R3.4 gladiator: play gshieldbash -> e30 sc=2.9
+R3.4 gladiator: play gdefstance sc=2.1
+R3.4 gladiator: play gcounterattack -> e30 sc=260.3
+R3.4 gladiator: pick gadapt
+R3.4 druid: pick spiritmomentum
+R4.1 -: STATE gladiator 70/70 b0 inc30, druid 58/68 b0 inc14 | Skeleton Archer 46/46 {} [Piercing Shot 14], Rotting Crossbowman 54/54 {} [Heavy Bolt 15]
+R4.1 gladiator: play gcounterattack -> e45 sc=9.0
+R4.1 gladiator: play gcrowdfav sc=6.4
+R4.1 druid: play manabarrier -> knight sc=7.4
+R4.1 druid: play sp_bear -> knight sc=5.5
+R4.1 druid: play arcanepulse -> e45 sc=5.5
+R4.1 druid: play thornwhip -> e45 sc=4.3
+R4.1 druid: play spiritmomentum sc=2.2
+R4.2 -: STATE gladiator 49/70 b0 inc14, druid 48/68 b0 inc26 | Skeleton Archer 24/46 {} [Bone Arrow 17], Rotting Crossbowman 54/54 {} [Heavy Bolt 15]
+R4.2 gladiator: play griposte -> e45 sc=23.4
+R4.2 gladiator: play gdefstance sc=8.7
+R4.2 druid: play c3_snapjaws -> e45 sc=50.5
+R4.2 druid: play arcanepulse -> e46 sc=5.5
+R4.2 druid: play sp_bear -> mage sc=5.2
+R4.2 druid: play c3_fawnbless -> mage sc=5.0
+R4.2 druid: play c3_fawnbless -> knight sc=3.5
+R4.3 -: STATE gladiator 53/70 b0 inc9, druid 48/68 b0 inc0 | Rotting Crossbowman 48/54 {} [Plague Bolt 10]
+R4.3 gladiator: play griposte -> e46 sc=31.8
+R4.3 gladiator: play gcounterattack -> e46 sc=18.0
+R4.3 gladiator: play gshieldbash -> e46 sc=281.9
+R4.3 gladiator: pick c3_todeath
+R4.3 druid: pick spiritconduit
+R5.3 -: event forge n1 buttons 1 phase event
+R5.3 -: event forge n2 buttons 27 phase event
+R5.3 -: event forge n3 buttons 27 phase event
+R5.3 -: event forge n4 buttons 27 phase event
+R5.3 -: event forge n5 buttons 26 phase event
+R5.3 -: event forge n6 buttons 25 phase event
+R5.3 -: event forge n7 buttons 25 phase event
+R5.3 -: event forge n8 buttons 23 phase event
+R5.3 -: event forge n9 buttons 23 phase event
+R5.3 -: event forge n10 buttons 22 phase event
+R5.3 -: event forge n11 buttons 22 phase event
+R5.3 -: event forge n12 buttons 22 phase event
+R5.3 -: event forge n13 buttons 19 phase event
+R5.3 -: event forge n14 buttons 18 phase event
+R5.3 -: event forge n15 buttons 18 phase event
+R5.3 -: event forge n16 buttons 17 phase event
+R5.3 -: event forge n17 buttons 17 phase event
+R5.3 -: event forge n18 buttons 16 phase event
+R5.3 -: event forge n19 buttons 16 phase event
+R5.3 -: event forge n20 buttons 15 phase event
+R5.3 -: event forge n21 buttons 15 phase event
+R5.3 -: event forge n22 buttons 15 phase event
+R5.3 -: event forge n23 buttons 14 phase event
+R5.3 -: event forge n24 buttons 14 phase event
+R5.3 -: event forge n25 buttons 13 phase event
+R5.3 -: event forge n26 buttons 12 phase event
+R5.3 -: event forge n27 buttons 12 phase event
+R5.3 -: event forge n28 buttons 12 phase event
+R5.3 -: event forge n29 buttons 12 phase event
+R5.3 -: event forge n30 buttons 12 phase event
+R5.3 -: event forge n31 buttons 12 phase event
+R5.3 -: event forge n32 buttons 12 phase event
+R5.3 -: event forge n33 buttons 12 phase event
+R5.3 -: event forge n34 buttons 10 phase event
+R5.3 -: event forge n35 buttons 8 phase event
+R5.3 -: event forge n36 buttons 7 phase event
+R5.3 -: event forge n37 buttons 7 phase event
+R5.3 -: event forge n38 buttons 6 phase event
+R5.3 -: event forge n39 buttons 5 phase event
+R5.3 -: event forge n40 buttons 4 phase event
+R6.3 gladiator: upgrade gunbchamp
+R6.3 druid: upgrade spiritconduit
+R7.1 -: STATE gladiator 53/70 b0 inc15, druid 48/68 b0 inc17 | Grave Warden 61/61 {} [Tombstone Guard ], Blood Bat 52/52 {} [Impale 9], Rotting Crossbowman 40/40 {} [Heavy Bolt 11], Bone Mage 31/31 {} [Bone Storm 5], Bat Matriarch 38/38 {} [Screech 4]
+R7.1 gladiator: play griposte -> e58 sc=29.9
+R7.1 gladiator: play gcounterattack -> e58 sc=14.6
+R7.1 gladiator: play gshieldup sc=8.5
+R7.1 druid: play thornwhip -> e57 sc=26.8
+R7.1 druid: play c3_shroudfeath -> mage sc=12.9
+R7.1 druid: play sp_wolf -> e55 sc=11.5
+R7.1 druid: play arcanepulse -> e57 sc=9.3
+R7.1 druid: play c3_fawnbless -> mage sc=4.0
+R7.2 -: STATE gladiator 53/70 b0 inc13, druid 45/68 b0 inc7 | Grave Warden 29/61 b9 {bulwark:20} [Tombstone Guard ], Blood Bat 52/52 {} [Dive 11], Rotting Crossbowman 23/40 {} [Plague Bolt 7], Bone Mage 29/31 {} [Dark Ward ], Bat Matriarch 38/38 {} [Swoop 10]
+R7.2 gladiator: play gdefstance sc=17.5
+R7.2 gladiator: play gshieldbash -> e54 sc=12.3
+R7.2 gladiator: play gcrowdfav sc=6.4
+R7.2 druid: play sp_wolf -> e56 sc=18.7
+R7.2 druid: play c3_snapjaws -> e56 sc=12.0
+R7.2 druid: play manabarrier -> mage sc=7.5
+R7.3 -: STATE gladiator 53/70 b0 inc21, druid 45/68 b0 inc16 | Grave Warden 29/61 b9 {bulwark:20} [Groan ], Blood Bat 39/52 {} [Dive 11], Rotting Crossbowman 23/40 {} [Heavy Bolt 11], Bone Mage 29/31 b6 {strength:1} [Death Bolt 12], Bat Matriarch 25/38 {} [Screech 4]
+R7.3 gladiator: play gshieldup sc=16.4
+R7.3 gladiator: play gshieldup sc=14.6
+R7.3 gladiator: play gcounterattack -> e54 sc=13.0
+R7.3 gladiator: play c3_todeath sc=0.5
+R7.3 druid: play sp_wolf -> e57 sc=27.2
+R7.3 druid: play c3_snapjaws -> e57 sc=18.0
+R7.3 druid: play arcanepulse -> e57 sc=18.6
+R7.3 druid: play naturestouch -> mage sc=8.0
+R7.3 druid: play c3_fawnbless -> mage sc=5.9
+R7.3 druid: play spiritmomentum sc=5.1
+R7.4 -: STATE gladiator 51/70 b0 inc24, druid 46/68 b0 inc0 | Grave Warden 29/61 b5 {etaunt:1} [Rotten Claw 7], Blood Bat 17/52 {} [Blood Frenzy 3], Bone Mage 29/31 {strength:1} [Dark Ward ], Bat Matriarch 25/38 {} [Swoop 10]
+R7.4 gladiator: play gadapt [gDef] sc=34.3
+R7.4 gladiator: play griposte -> e58 sc=18.6
+R7.4 gladiator: play gcounterattack -> e58 sc=8.6
+R7.4 druid: play thornwhip -> e58 sc=17.5
+R7.4 druid: play sp_wolf -> e58 sc=6.6
+R7.4 druid: play arcanepulse -> e54 sc=4.0
+R7.5 -: STATE gladiator 50/70 b0 inc13, druid 46/68 b0 inc15 | Blood Bat 13/52 {} [Dive 11], Bone Mage 29/31 b6 {strength:2} [Death Bolt 12], Bat Matriarch 25/38 {} [Screech 4]
+R7.5 gladiator: play gshieldbash -> e54 sc=42.1
+R7.5 gladiator: play gdefstance sc=9.3
+R7.5 gladiator: play gcounterattack -> e56 sc=15.8
+R7.5 gladiator: play gquickjab -> e56 sc=31.9
+R7.5 druid: play sp_wolf -> e55 sc=24.9
+R7.5 druid: play manabarrier -> mage sc=9.4
+R7.5 druid: play naturestouch -> mage sc=6.7
+R7.5 druid: play c3_fawnbless -> knight sc=5.2
+R7.5 druid: play spiritconduit sc=1.3
+R7.6 -: STATE gladiator 54/70 b0 inc6, druid 51/68 b0 inc6 | Bone Mage 29/31 {strength:2} [Bone Storm 5]
+R7.6 gladiator: play griposte -> e55 sc=27.9
+R7.6 gladiator: play gcrowdfav sc=7.6
+R7.6 druid: play thornwhip -> e55 sc=26.0
+R7.6 druid: play sp_wolf -> e55 sc=274.6
+R7.6 gladiator: pick gmombreaker
+R7.6 druid: pick spiritshift
+R8.1 -: STATE gladiator 54/70 b0 inc10, druid 51/68 b0 inc0 | Blood Bat 62/62 {} [Dive 13], Raised Bones 32/32 {c3summon:1} [Bone Claw 7], Necromancer 159/159 {} [Raise Dead ]
+R8.1 gladiator: play gmombreaker -> e70 sc=13.1
+R8.1 gladiator: play gcounterattack -> e70 sc=6.6
+R8.1 gladiator: play gquickjab -> e70 sc=4.3
+R8.1 druid: play naturestouch -> knight sc=6.4
+R8.1 druid: play c3_fawnbless -> knight sc=4.7
+R8.1 druid: play c3_fawnbless -> mage sc=3.3
+R8.1 druid: play sp_bear -> mage sc=2.5
+R8.2 -: STATE gladiator 53/70 b0 inc30, druid 55/68 b0 inc10 | Blood Bat 35/62 {} [Blood Frenzy 4], Raised Bones 32/32 {c3summon:1} [Bone Claw 7], Raised Bones 35/35 {c3summon:1} [Bone Claw 7], Necromancer 159/159 b16 {} [Soul Drain 14]
+R8.2 gladiator: play griposte -> e70 sc=32.4
+R8.2 gladiator: play gcounterattack -> e70 sc=15.8
+R8.2 gladiator: play gdefstance sc=14.1
+R8.2 gladiator: play gshieldup sc=9.1
+R8.2 druid: play arcanepulse -> e70 sc=30.5
+R8.2 druid: play thornwhip -> e71 sc=6.0
+R8.2 druid: play sp_bear -> knight sc=2.8
+R8.2 druid: play c3_shroudfeath -> knight sc=2.0
+R8.2 druid: play manabarrier -> knight sc=1.6
+R8.3 -: STATE gladiator 53/70 b0 inc25, druid 45/68 b0 inc0 | Raised Bones 26/32 {c3summon:1} [Bone Claw 7], Raised Bones 35/35 {c3summon:1} [Bone Claw 7], Necromancer 159/159 {} [Dark Mending 14]
+R8.3 gladiator: play gshieldup sc=13.5
+R8.3 gladiator: play gshieldbash -> e71 sc=9.9
+R8.3 gladiator: play gcounterattack -> e71 sc=15.0
+R8.3 gladiator: play gshieldup sc=8.5
+R8.3 druid: play naturestouch -> mage sc=6.7
+R8.3 druid: play c3_snapjaws -> e73 sc=5.0
+R8.3 druid: play arcanepulse -> e73 sc=4.0
+R8.3 druid: play sp_bear -> knight sc=0.7
+R8.4 -: STATE gladiator 53/70 b0 inc20, druid 50/68 b0 inc5 | Raised Bones 35/35 {c3summon:1} [Bone Claw 7], Necromancer 159/159 {} [Soul Drain 14]
+R8.4 gladiator: play gdefstance sc=15.0
+R8.4 gladiator: play gmombreaker -> e73 sc=19.2
+R8.4 gladiator: play gcounterattack -> e69 sc=40.8
+R8.4 gladiator: play gquickjab -> e69 sc=7.3
+R8.4 druid: play c3_fawnbless -> knight sc=5.4
+R8.4 druid: play c3_fawnbless -> mage sc=5.4
+R8.4 druid: play sp_bear -> mage sc=4.1
+R8.5 -: STATE gladiator 50/70 b0 inc0, druid 51/68 b0 inc0 | Necromancer 142/159 {} [Raise Dead ]
+R8.5 gladiator: play griposte -> e69 sc=13.5
+R8.5 gladiator: play gcrowdfav sc=6.4
+R8.5 gladiator: play c3_todeath sc=0.5
+R8.5 druid: play c3_fawnbless -> knight sc=5.2
+R8.5 druid: play thornwhip -> e69 sc=4.0
+R8.5 druid: play arcanepulse -> e69 sc=4.0
+R8.5 druid: play sp_bear -> knight sc=0.7
+R8.5 druid: play callwolf sc=0.5
+R8.5 druid: play sp_wolf -> e69 sc=14.0
+R8.5 druid: play spiritmomentum sc=2.0
+R8.6 -: STATE gladiator 54/70 b0 inc14, druid 51/68 b0 inc18 | Raised Bones 35/35 {c3summon:1} [Rattle Rush 4], Necromancer 124/159 b16 {} [Soul Drain 14]
+R8.6 gladiator: play gadapt [gDef] sc=21.3
+R8.6 gladiator: play gcounterattack -> e79 sc=11.1
+R8.6 gladiator: play gshieldbash -> e79 sc=45.1
+R8.6 druid: play sp_wolf -> e69 sc=29.8
+R8.6 druid: play arcanepulse -> e69 sc=7.7
+R8.6 druid: play manabarrier -> mage sc=7.4
+R8.6 druid: play naturestouch -> mage sc=6.2
+R8.6 druid: play c3_fawnbless -> knight sc=4.9
+R8.7 -: STATE gladiator 58/70 b0 inc0, druid 56/68 b0 inc0 | Necromancer 124/159 {} [Raise Dead ]
+R8.7 gladiator: play gcrowdfav sc=7.6
+R8.7 gladiator: play gdefstance sc=2.2
+R8.7 gladiator: play gmombreaker -> e69 sc=6.6
+R8.7 gladiator: play gquickjab -> e69 sc=5.3
+R8.7 druid: play sp_wolf -> e69 sc=14.0
+R8.7 druid: play c3_snapjaws -> e69 sc=12.0
+R8.8 -: STATE gladiator 58/70 b0 inc25, druid 56/68 b0 inc9 | Raised Bones 32/32 {c3summon:1} [Bone Claw 7], Necromancer 79/159 b16 {} [Soul Drain 14]
+R8.8 gladiator: play gadapt [gDef] sc=31.2
+R8.8 gladiator: play gshieldbash -> e82 sc=17.9
+R8.8 gladiator: play gcounterattack -> e82 sc=36.1
+R8.8 druid: play thornwhip -> e69 sc=34.4
+R8.8 druid: play manabarrier -> mage sc=8.2
+R8.8 druid: play arcanepulse -> e69 sc=8.0
+R8.8 druid: play sp_wolf -> e69 sc=9.8
+R8.8 druid: play naturestouch -> mage sc=5.8
+R8.8 druid: play c3_fawnbless -> knight sc=4.7
+R8.9 -: STATE gladiator 62/70 b0 inc0, druid 61/68 b0 inc0 | Necromancer 71/159 {weak:1} [Raise Dead ]
+R8.9 gladiator: play griposte -> e69 sc=11.1
+R8.9 gladiator: play gcounterattack -> e69 sc=9.8
+R8.9 gladiator: play gshieldbash -> e69 sc=8.0
+R8.9 druid: play sp_wolf -> e69 sc=7.8
+R8.9 druid: play arcanepulse -> e69 sc=7.0
+R8.9 druid: play arcanepulse -> e69 sc=7.0
+R8.9 druid: play c3_fawnbless -> knight sc=4.5
+R8.10 -: STATE gladiator 66/70 b0 inc21, druid 61/68 b0 inc6 | Raised Bones 35/35 {c3summon:1} [Bone Claw 7], Necromancer 17/159 b16 {weak:1} [Soul Drain 14]
+R8.10 gladiator: play gadapt [gDef] sc=27.0
+R8.10 gladiator: play gmombreaker -> e85 sc=18.2
+R8.10 gladiator: play gquickjab -> e85 sc=32.0
+R8.10 gladiator: play gcrowdfav sc=6.4
+R8.10 druid: play thornwhip -> e69 sc=10.3
+R8.10 druid: play sp_wolf -> e69 sc=8.3
+R8.10 druid: play manabarrier -> mage sc=7.8
+R8.10 druid: play naturestouch -> mage sc=5.4
+R8.10 druid: play c3_fawnbless -> knight sc=4.2
+R8.11 -: STATE gladiator 70/70 b0 inc0, druid 66/68 b0 inc0 | Necromancer 15/159 {weak:2} [Raise Dead ]
+R8.11 gladiator: play gadapt [gDef] sc=3.7
+R8.11 gladiator: play gcounterattack -> e69 sc=256.9
+R8.11 gladiator: pick c3_sponsor
+R8.11 druid: pick spiderswarm
+R9.1 -: STATE gladiator 70/70 b0 inc17, druid 66/68 b0 inc5 | Bone Bulwark 67/67 {} [Brace ], Ghoul Ravager 83/83 {} [Frenzy 8], Necrophyte 39/39 {} [Raise Bats ], Blood Acolyte 34/34 {} [Blood Splash 6]
+R9.1 gladiator: play gshieldup sc=12.4
+R9.1 gladiator: play gcounterattack -> e94 sc=15.8
+R9.1 gladiator: play gshieldup sc=9.0
+R9.1 gladiator: play gquickjab -> e94 sc=7.3
+R9.1 druid: play spiderswarm sc=36.7
+R9.1 druid: play thornwhip -> e94 sc=5.4
+R9.1 druid: play c3_shroudfeath -> mage sc=4.7
+R9.1 druid: play sp_spider -> e95 sc=3.7
+R9.1 druid: play naturestouch -> mage sc=0.4
+R9.2 -: STATE gladiator 70/70 b0 inc17, druid 68/68 b0 inc9 | Bone Bulwark 35/67 b6 {bulwark:25} [Rattle ], Ghoul Ravager 75/83 {poison:1 burn:2} [Rend 16], Necrophyte 20/39 {poison:6 burn:5} [Grave Bolt 11], Vampire Bat 18/18 {c3summon:1} [Blood Bite 5], Blood Acolyte 26/34 {poison:1 burn:2} [Unholy Cleanse ]
+R9.2 gladiator: play griposte -> e93 sc=27.1
+R9.2 gladiator: play gmombreaker -> e95 sc=70.7
+R9.2 gladiator: play gcounterattack -> e93 sc=14.6
+R9.2 druid: play c3_snapjaws -> e93 sc=7.6
+R9.2 druid: play arcanepulse -> e93 sc=6.6
+R9.2 druid: play sp_spider -> e94 sc=3.7
+R9.3 -: STATE gladiator 61/70 b0 inc14, druid 68/68 b0 inc0 | Bone Bulwark 32/67 b8 {poison:2 etaunt:1} [Brace ], Ghoul Ravager 20/83 {burn:1} [Frenzy 8], Blood Acolyte 23/34 b5 {burn:1} [Dark Communion ]
+R9.3 gladiator: play c3_sponsor sc=21.2
+R9.3 gladiator: play gshieldbash -> e94 sc=22.7
+R9.3 gladiator: play gcrowdfav sc=6.4
+R9.3 gladiator: play gdefstance sc=0.9
+R9.3 druid: play arcanepulse -> e94 sc=7.1
+R9.3 druid: play c3_fawnbless -> knight sc=4.5
+R9.3 druid: play sp_spider -> e94 sc=3.7
+R9.4 -: STATE gladiator 65/70 b0 inc24, druid 68/68 b0 inc0 | Bone Bulwark 15/67 b6 {poison:5 burn:3 bulwark:25} [Bone Bash 11], Ghoul Ravager 32/83 {} [Rend 16], Blood Acolyte 29/34 {} [Blood Rite ]
+R9.4 gladiator: play c3_sponsor sc=22.9
+R9.4 gladiator: play gmombreaker -> e93 sc=49.3
+R9.4 gladiator: play gshieldup sc=4.1
+R9.4 gladiator: play c3_todeath sc=0.5
+R9.4 druid: play c3_snapjaws -> e92 sc=8.1
+R9.4 druid: play arcanepulse -> e92 sc=7.1
+R9.4 druid: play naturestouch -> knight sc=5.3
+R9.4 druid: play sp_spider -> e94 sc=3.7
+R9.5 -: STATE gladiator 70/70 b0 inc0, druid 68/68 b0 inc9 | Bone Bulwark 29/67 {poison:7 burn:2} [Rusty Slash 10], Blood Acolyte 14/34 {poison:1} [Unholy Cleanse ]
+R9.5 gladiator: play gcounterattack -> e94 sc=9.3
+R9.5 gladiator: play gcounterattack -> e92 sc=6.6
+R9.5 gladiator: play gdefstance sc=0.9
+R9.5 druid: play thornwhip -> e92 sc=21.6
+R9.5 druid: play spiderswarm sc=11.6
+R9.5 druid: play manabarrier -> mage sc=7.4
+R9.5 druid: play spiritconduit sc=2.6
+R9.5 druid: play sp_spider -> e94 sc=0.4
+R9.5 gladiator: pick gshieldexpl
+R9.5 druid: pick spiritmomentum
+R10.1 -: STATE gladiator 70/70 b0 inc28, druid 68/68 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 gladiator: play c3_sponsor sc=22.2
+R10.1 gladiator: play gmombreaker -> e106 sc=25.6
+R10.1 gladiator: play gcounterattack -> e106 sc=14.6
+R10.1 druid: play spiderswarm sc=36.4
+R10.1 druid: play thornwhip -> e106 sc=4.3
+R10.1 druid: play sp_raven sc=2.0
+R10.1 druid: play spiritshift sc=5.4
+R10.1 druid: play callwolf sc=1.8
+R10.1 druid: play sp_wolf -> e106 sc=36.1
+R10.1 druid: play sp_deer -> knight sc=0.4
+R10.2 -: STATE gladiator 58/70 b0 inc20, druid 68/68 b0 inc0 | Malgrath, the Hollow King 214/309 {decree:1 burn:15 poison:3} [Dread Command 20]
+R10.2 gladiator: play gadapt [gDef] sc=28.8
+R10.2 druid: play sp_wolf -> e106 sc=23.1
+R10.2 druid: play c3_fawnbless -> knight sc=4.7
+R10.3 -: STATE gladiator 59/70 b0 inc35, druid 68/68 b0 inc42 | Malgrath, the Hollow King 206/309 b62 {decree:1 strength:3 decree2:1} [Hellfire 13], Herald of the Crown 36/36 {c3summon:1} [Hellsparks 3], Herald of the Crown 36/36 {c3summon:1} [Fire Bolt 7]
+R10.3 gladiator: play griposte -> e112 sc=34.2
+R10.3 gladiator: play gdefstance sc=18.2
+R10.3 gladiator: play gshieldup sc=12.6
+R10.3 gladiator: play gquickjab -> e112 sc=8.5
+R10.3 gladiator: play gunbchamp sc=2.1
+R10.3 druid: play sp_wolf -> e106 sc=64.9
+R10.3 druid: play c3_shroudfeath -> mage sc=12.6
+R10.3 druid: play manabarrier -> mage sc=8.8
+R10.3 druid: play arcanepulse -> e106 sc=7.7
+R10.3 druid: play spiritmomentum sc=5.1
+R10.4 -: STATE gladiator 54/70 b0 inc8, druid 48/68 b0 inc40 | Malgrath, the Hollow King 206/309 {decree:1 strength:3 decree2:1} [Molten Cleave 33], Herald of the Crown 9/36 {c3summon:1} [Dark Ward ], Herald of the Crown 36/36 {c3summon:1} [Fire Bolt 7]
+R10.4 gladiator: play griposte -> e112 sc=39.4
+R10.4 gladiator: play gcounterattack -> e106 sc=15.8
+R10.4 gladiator: play gshieldbash -> e106 sc=12.8
+R10.4 druid: play sp_wolf -> e106 sc=74.7
+R10.4 druid: play c3_fawnbless -> mage sc=9.0
+R10.4 druid: play c3_fawnbless -> mage sc=7.8
+R10.4 druid: play spiritconduit sc=6.9
+R10.5 -: STATE gladiator 49/70 b0 inc44, druid 28/68 b0 inc36 | Malgrath, the Hollow King 175/309 {decree:1 strength:3 decree2:1} [Royal Execution 13], Herald of the Crown 36/36 {c3summon:1} [Fire Bolt 7]
+R10.5 gladiator: play c3_sponsor sc=53.8
+R10.5 gladiator: play gshieldup sc=42.4
+R10.5 gladiator: play gcounterattack -> e106 sc=24.7
+R10.5 gladiator: play gquickjab -> e106 sc=7.3
+R10.5 gladiator: play gcrowdfav sc=6.4
+R10.5 druid: play sp_wolf -> e106 sc=140.4
+R10.5 druid: play manabarrier -> mage sc=31.1
+R10.5 druid: play spiderswarm sc=30.7
+R10.5 druid: play arcanepulse -> e106 sc=11.0
+R10.5 druid: play arcanepulse -> e106 sc=11.0
+R10.6 -: STATE gladiator 27/70 b0 inc8, druid DEAD | Malgrath, the Hollow King 155/309 b103 {strength:3} [Gathering Doom (Cataclysm next!) ], Herald of the Crown 12/36 {c3summon:1 poison:2 burn:8} [Fire Bolt 7]
+R10.6 gladiator: play gmombreaker -> e111 sc=28.0
+R10.6 gladiator: play c3_todeath sc=3.4
+R10.6 gladiator: play gdefstance sc=1.9
+R10.7 -: STATE gladiator 23/70 b0 inc43, druid DEAD | Malgrath, the Hollow King 155/309 b54 {strength:6} [Cataclysm 30]
+R10.7 gladiator: play griposte -> e106 sc=21.9
+R10.7 gladiator: play gcounterattack -> e106 sc=12.1
+R10.7 gladiator: play gmombreaker -> e106 sc=11.9
+R10.7 gladiator: play gquickjab -> e106 sc=7.3
+R10.7 gladiator: play gcrowdfav sc=6.4

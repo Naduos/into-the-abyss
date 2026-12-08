@@ -1,0 +1,338 @@
+R1.1 -: STATE knockout 60/60 b3 inc8, barbarian 70/70 b3 inc8 | Crystal Golem 44/44 b3 {} [Refract 4], Lichen Golem 32/32 b3 {} [Pebble Splash 4]
+R1.1 knockout: play ko_again sc=13.8
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 knockout: play mouthguard sc=1.1
+R1.1 barbarian: play deepwound sc=7.4
+R1.1 barbarian: play axecleave sc=5.6
+R1.1 barbarian: play axecleave sc=4.4
+R1.1 barbarian: play braceyourself sc=2.8
+R1.2 -: STATE knockout 56/60 b3 inc0, barbarian 70/70 b3 inc0 | Crystal Golem 27/44 b3 {bleed:3} [Prism Guard ], Lichen Golem 32/32 b3 {} [Lichen Salve ]
+R1.2 knockout: play mouthguard sc=6.5
+R1.2 knockout: play handwraps sc=2.5
+R1.2 knockout: play grit sc=2.1
+R1.2 knockout: play ironjaw sc=1.8
+R1.2 barbarian: play recklessswing sc=5.7
+R1.2 barbarian: play axecleave sc=5.6
+R1.3 -: STATE knockout 60/60 b3 inc2, barbarian 66/70 b3 inc5 | Crystal Golem 34/44 b9 {} [Harden ], Lichen Golem 32/32 b9 {} [Pebble Splash 4]
+R1.3 knockout: play ko_again sc=16.8
+R1.3 barbarian: play savageroar sc=10.8
+R1.3 barbarian: play deepwound sc=7.9
+R1.3 barbarian: play axecleave sc=5.5
+R1.3 barbarian: play axecleave sc=5.6
+R1.4 -: STATE knockout 61/61 b3 inc5, barbarian 66/70 b3 inc0 | Crystal Golem 20/44 b12 {shaken:2 bleed:3} [Crystal Shard 9]
+R1.4 knockout: play handwraps sc=4.2
+R1.4 knockout: play ironjaw sc=3.5
+R1.4 knockout: play mouthguard sc=2.9
+R1.4 knockout: play mouthguard sc=1.2
+R1.4 barbarian: play bloodfeast sc=4.2
+R1.4 barbarian: play axecleave sc=3.6
+R1.4 barbarian: play recklessswing sc=4.0
+R1.5 -: STATE knockout 59/61 b3 inc0, barbarian 66/70 b3 inc0 | Crystal Golem 14/44 b3 {bleed:2} [Prism Guard ]
+R1.5 knockout: play ko_again sc=18.9
+R1.5 knockout: play ko_gloves [kF] sc=7.6
+R1.5 knockout: play grit sc=2.1
+R1.5 barbarian: play recklessswing sc=5.0
+R1.5 barbarian: play bloodfeast sc=5.5
+R1.5 barbarian: play axecleave sc=5.1
+R1.5 barbarian: play savageroar sc=1.9
+R1.5 knockout: pick ko_bigtalk
+R1.5 barbarian: pick unrelenting
+R2.5 -: event armory n1 buttons 3 phase event
+R2.5 -: event armory n2 buttons 3 phase event
+R3.1 -: STATE knockout 60/62 b3 inc0, barbarian 67/70 b3 inc0 | Dwarf Thane 123/123 b3 {} [War Horn ]
+R3.1 knockout: play ko_again sc=16.7
+R3.1 knockout: play ko_bigtalk sc=7.1
+R3.1 knockout: play handwraps sc=2.5
+R3.1 barbarian: play recklessswing sc=8.5
+R3.1 barbarian: play unrelenting sc=7.1
+R3.1 barbarian: play bloodfeast sc=3.7
+R3.2 -: STATE knockout 60/62 b3 inc15, barbarian 68/70 b3 inc8 | Pebble Golem 18/18 b3 {c3summon:1 strength:1} [Huddle ], Dwarf Thane 112/123 b3 {} [Shield Throw 15]
+R3.2 knockout: play mouthguard sc=8.4
+R3.2 knockout: play ironjaw sc=5.2
+R3.2 knockout: play grit sc=3.2
+R3.2 barbarian: play deepwound sc=10.9
+R3.2 barbarian: play axecleave sc=8.6
+R3.2 barbarian: play axecleave sc=6.1
+R3.2 barbarian: play braceyourself sc=4.0
+R3.3 -: STATE knockout 56/62 b3 inc14, barbarian 68/70 b3 inc0 | Dwarf Thane 112/123 b13 {strength:2} [Hammerfall 21]
+R3.3 knockout: play ironjaw sc=6.0
+R3.3 knockout: play ko_bigtalk sc=5.7
+R3.3 knockout: play handwraps sc=4.2
+R3.3 knockout: play ko_again sc=8.7
+R3.3 barbarian: play recklessswing sc=7.9
+R3.3 barbarian: play axecleave sc=9.8
+R3.3 barbarian: play axecleave sc=8.6
+R3.3 barbarian: play bloodfeast sc=3.7
+R3.3 knockout: pick ko_jab
+R3.3 barbarian: pick bloodrage
+R4.3 -: event arena n1 buttons 3 phase event
+R4.1 -: STATE knockout 63/63 b3 inc11, barbarian 69/70 b3 inc15 | Deep Delver Hexer 43/43 b3 {} [Blasting Splash 7], Thunder Rune-Priest 46/46 b3 {} [Thunderclap 6]
+R4.1 knockout: play ko_gloves [kF] sc=8.8
+R4.1 knockout: play ko_bigtalk sc=7.1
+R4.1 barbarian: play braceyourself sc=10.9
+R4.1 barbarian: play recklessswing sc=7.3
+R4.1 barbarian: play axecleave sc=7.4
+R4.1 barbarian: play axecleave sc=7.4
+R4.2 -: STATE knockout 57/64 b3 inc14, barbarian 62/70 b3 inc21 | Deep Delver Hexer 14/43 b3 {} [Pickaxe 12], Thunder Rune-Priest 26/46 {ice:2} [Lightning Bolt 18]
+R4.2 knockout: play ko_again sc=18.4
+R4.2 knockout: play ko_jab sc=10.7
+R4.2 knockout: play handwraps sc=2.5
+R4.2 knockout: play grit sc=3.4
+R4.2 barbarian: play savageroar sc=13.5
+R4.2 barbarian: play deepwound sc=11.6
+R4.2 barbarian: play braceyourself sc=10.0
+R4.3 knockout: pick ko_lastresort
+R4.3 barbarian: pick brutaldrag
+R5.3 -: event forge n1 buttons 1 phase event
+R5.3 -: event forge n2 buttons 28 phase event
+R5.3 -: event forge n3 buttons 28 phase event
+R5.3 -: event forge n4 buttons 27 phase event
+R5.3 -: event forge n5 buttons 27 phase event
+R5.3 -: event forge n6 buttons 27 phase event
+R5.3 -: event forge n7 buttons 27 phase event
+R5.3 -: event forge n8 buttons 27 phase event
+R5.3 -: event forge n9 buttons 25 phase event
+R5.3 -: event forge n10 buttons 24 phase event
+R5.3 -: event forge n11 buttons 23 phase event
+R5.3 -: event forge n12 buttons 23 phase event
+R5.3 -: event forge n13 buttons 23 phase event
+R5.3 -: event forge n14 buttons 23 phase event
+R5.3 -: event forge n15 buttons 22 phase event
+R5.3 -: event forge n16 buttons 21 phase event
+R5.3 -: event forge n17 buttons 18 phase event
+R5.3 -: event forge n18 buttons 17 phase event
+R5.3 -: event forge n19 buttons 17 phase event
+R5.3 -: event forge n20 buttons 17 phase event
+R5.3 -: event forge n21 buttons 16 phase event
+R5.3 -: event forge n22 buttons 15 phase event
+R5.3 -: event forge n23 buttons 15 phase event
+R5.3 -: event forge n24 buttons 15 phase event
+R5.3 -: event forge n25 buttons 14 phase event
+R5.3 -: event forge n26 buttons 13 phase event
+R5.3 -: event forge n27 buttons 13 phase event
+R5.3 -: event forge n28 buttons 13 phase event
+R5.3 -: event forge n29 buttons 13 phase event
+R5.3 -: event forge n30 buttons 12 phase event
+R5.3 -: event forge n31 buttons 12 phase event
+R5.3 -: event forge n32 buttons 12 phase event
+R5.3 -: event forge n33 buttons 12 phase event
+R5.3 -: event forge n34 buttons 12 phase event
+R5.3 -: event forge n35 buttons 11 phase event
+R5.3 -: event forge n36 buttons 11 phase event
+R5.3 -: event forge n37 buttons 10 phase event
+R5.3 -: event forge n38 buttons 9 phase event
+R5.3 -: event forge n39 buttons 8 phase event
+R5.3 -: event forge n40 buttons 6 phase event
+R6.1 -: STATE knockout 52/65 b3 inc13, barbarian 57/70 b3 inc13 | Granite Titan 268/268 b3 {} [Earthquake 13]
+R6.1 knockout: play mouthguard sc=11.6
+R6.1 knockout: play ko_bigtalk sc=7.1
+R6.1 knockout: play ironjaw sc=5.5
+R6.1 knockout: play handwraps sc=2.5
+R6.1 barbarian: play bloodrage sc=13.2
+R6.1 barbarian: play braceyourself sc=10.0
+R6.1 barbarian: play deepwound sc=6.2
+R6.2 -: STATE knockout 52/65 b3 inc29, barbarian 57/70 b3 inc0 | Granite Titan 263/268 b3 {bleed:3} [Titan Fist 30]
+R6.2 knockout: play ko_lastresort sc=37.5
+R6.2 knockout: play grit sc=10.4
+R6.2 barbarian: play unrelenting sc=8.3
+R6.2 barbarian: play recklessswing sc=7.4
+R6.2 barbarian: play axecleave sc=6.6
+R6.2 barbarian: play bloodfeast sc=4.5
+R6.3 -: STATE knockout 24/58 b3 inc0, barbarian 58/70 b3 inc0 | Granite Titan 166/268 b3 {bleed:2 ice:2} [Stone Skin ]
+R6.3 knockout: play ko_lastresort sc=131.8
+R6.3 barbarian: play recklessswing sc=9.7
+R6.3 barbarian: play axecleave sc=8.8
+R6.3 barbarian: play axecleave sc=6.4
+R6.4 -: STATE knockout 22/51 b3 inc10, barbarian 54/70 b3 inc14 | Granite Titan 4/268 b33 {bleed:1 ice:4} [Earthquake 13]
+R6.4 knockout: play provoke sc=9.9
+R6.4 knockout: play handwraps sc=2.5
+R6.4 knockout: play grit sc=2.1
+R6.4 knockout: play ironjaw sc=1.8
+R6.4 barbarian: play braceyourself sc=14.1
+R6.4 barbarian: play brutaldrag -> e41 sc=9.8
+R6.4 barbarian: play axecleave sc=4.7
+R6.4 barbarian: play bloodfeast sc=4.5
+R6.5 -: STATE knockout 18/51 b3 inc21, barbarian 58/70 b3 inc0 | Granite Titan 3/268 b3 {ice:4} [Titan Fist 30]
+R6.5 knockout: play ko_lastresort sc=342.6
+R6.5 knockout: pick ko_skin
+R6.5 barbarian: pick brutaldrag
+R7.1 -: STATE knockout 6/44 b3 inc21, barbarian 58/70 b3 inc0 | Granite Sentinel 83/83 b3 {} [Bedrock ], Avalanche Golem 81/81 b3 {} [Pummel 8], Golem Shaper 38/38 b3 {} [Shape Pebble ], Runesmith Cleric 40/40 b3 {} [Hammer Tap 8]
+R7.1 knockout: play ko_lastresort sc=126.1
+R7.1 barbarian: play brutaldrag -> e46 sc=64.4
+R7.1 barbarian: play savageroar sc=34.1
+R7.1 barbarian: play deepwound sc=11.3
+R7.2 -: STATE knockout 5/37 b3 inc29, barbarian 58/70 b3 inc2 | Granite Sentinel 46/83 b9 {ice:2 shaken:2 bleed:3 bulwark:30} [Slab Smash 12], Pebble Golem 29/29 b3 {c3summon:1} [Pebble Toss 6], Avalanche Golem 49/81 b3 {ice:2} [Avalanche 17], Golem Shaper 15/38 b3 {ice:2 shaken:2} [Stone Shower 4]
+R7.2 knockout: play ko_again sc=16.7
+R7.2 knockout: play ko_jab sc=9.1
+R7.2 barbarian: play bloodfeast sc=5.8
+R7.2 barbarian: play axecleave sc=3.8
+R7.2 barbarian: play recklessswing sc=4.3
+R7.3 -: STATE knockout DEAD, barbarian 59/70 b3 inc15 | Granite Sentinel 36/83 b3 {ice:2 bleed:2} [Stone Fist 9], Pebble Golem 29/29 b3 {c3summon:1} [Rock Guard ], Golem Shaper 15/38 b3 {ice:2} [Chisel 10]
+R7.3 barbarian: play brutaldrag -> e48 sc=15.2
+R7.3 barbarian: play axecleave sc=12.1
+R7.3 barbarian: play axecleave sc=11.6
+R7.3 barbarian: play axecleave sc=22.9
+R7.3 barbarian: play bloodrage sc=6.5
+R7.3 barbarian: play bloodfeast sc=4.4
+R7.4 -: STATE knockout DEAD, barbarian 59/70 b3 inc9 | Pebble Golem 29/29 b3 {c3summon:1} [Huddle ], Golem Shaper 15/38 b9 {ice:2} [Chisel 10]
+R7.4 barbarian: play brutaldrag -> e50 sc=14.2
+R7.4 barbarian: play deepwound sc=12.1
+R7.4 barbarian: play braceyourself sc=4.8
+R7.5 -: STATE knockout DEAD, barbarian 59/70 b3 inc4 | Pebble Golem 6/29 b9 {c3summon:1 bleed:3} [Pebble Taunt ], Golem Shaper 15/38 b3 {ice:2} [Stone Shower 4]
+R7.5 barbarian: play brutaldrag -> e49 sc=14.2
+R7.5 barbarian: play recklessswing sc=289.8
+R7.5 knockout: skip reward 
+R7.5 barbarian: pick bloodletting
+R8.5 -: event anomaly n1 buttons 1 phase event
+R8.5 -: event anomaly n2 buttons 60 phase event
+R8.5 -: event anomaly n3 buttons 60 phase event
+R8.5 -: event anomaly n4 buttons 60 phase event
+R8.5 -: event anomaly n5 buttons 59 phase event
+R8.5 -: event anomaly n6 buttons 57 phase event
+R8.5 -: event anomaly n7 buttons 58 phase event
+R8.5 -: event anomaly n8 buttons 58 phase event
+R8.5 -: event anomaly n9 buttons 58 phase event
+R8.5 -: event anomaly n10 buttons 58 phase event
+R8.5 -: event anomaly n11 buttons 57 phase event
+R8.5 -: event anomaly n12 buttons 57 phase event
+R8.5 -: event anomaly n13 buttons 57 phase event
+R8.5 -: event anomaly n14 buttons 57 phase event
+R8.5 -: event anomaly n15 buttons 57 phase event
+R8.5 -: event anomaly n16 buttons 42 phase event
+R8.5 -: event anomaly n17 buttons 42 phase event
+R8.5 -: event anomaly n18 buttons 42 phase event
+R8.5 -: event anomaly n19 buttons 27 phase event
+R8.5 -: event anomaly n20 buttons 27 phase event
+R8.5 -: event anomaly n21 buttons 27 phase event
+R8.5 -: event anomaly n22 buttons 26 phase event
+R8.5 -: event anomaly n23 buttons 25 phase event
+R8.5 -: event anomaly n24 buttons 25 phase event
+R8.5 -: event anomaly n25 buttons 25 phase event
+R8.5 -: event anomaly n26 buttons 25 phase event
+R8.5 -: event anomaly n27 buttons 24 phase event
+R8.5 -: event anomaly n28 buttons 24 phase event
+R8.5 -: event anomaly n29 buttons 23 phase event
+R8.5 -: event anomaly n30 buttons 22 phase event
+R8.5 -: event anomaly n31 buttons 22 phase event
+R8.5 -: event anomaly n32 buttons 22 phase event
+R8.5 -: event anomaly n33 buttons 21 phase event
+R8.5 -: event anomaly n34 buttons 21 phase event
+R8.5 -: event anomaly n35 buttons 20 phase event
+R8.5 -: event anomaly n36 buttons 20 phase event
+R8.5 -: event anomaly n37 buttons 19 phase event
+R8.5 -: event anomaly n38 buttons 18 phase event
+R8.5 -: event anomaly n39 buttons 16 phase event
+R8.5 -: event anomaly n40 buttons 16 phase event
+R10.1 -: STATE knockout 21/38 b3 inc0, barbarian 70/70 b3 inc16 | Vaelor, the Aegis Colossus 333/333 b3 {} [Raise Aegis 16]
+R10.1 knockout: play ko_jab sc=13.1
+R10.1 knockout: play ko_gloves [kF] sc=6.4
+R10.1 knockout: play grit sc=2.1
+R10.1 barbarian: play brutaldrag -> e53 sc=15.8
+R10.1 barbarian: play deepwound sc=12.1
+R10.1 barbarian: play axecleave sc=10.4
+R10.2 -: STATE knockout 21/38 b3 inc0, barbarian 57/70 b3 inc0 | Vaelor, the Aegis Colossus 302/333 b3 aegis[23,25,25] {bleed:1 aegis:23} [Charging (1/2) ]
+R10.2 knockout: play mouthguard sc=9.6
+R10.2 knockout: play mouthguard sc=6.3
+R10.2 barbarian: play ruinouscleave sc=18.4
+R10.2 barbarian: play brutaldrag -> e53 sc=10.1
+R10.2 barbarian: play deepwound sc=10.3
+R10.3 -: STATE knockout 31/38 b3 inc36, barbarian 57/70 b3 inc36 | Vaelor, the Aegis Colossus 302/333 b3 aegis[25,25] {bleed:4 aegis:25 charging:1} [Annihilation Beam 71]
+R10.3 knockout: play ko_round1 -> e53 sc=66.3
+R10.3 knockout: play ko_bigtalk sc=7.3
+R10.3 knockout: play handwraps sc=2.5
+R10.3 knockout: play grit sc=2.1
+R10.3 barbarian: play braceyourself sc=16.7
+R10.3 barbarian: play brutaldrag -> e53 sc=10.1
+R10.3 barbarian: play recklessswing sc=272.0
+R10.4 -: STATE knockout 31/36 b3 inc22, barbarian 53/70 b3 inc0 | Vaelor, the Aegis Colossus 293/333 b3 {bleed:3 vulnerable:2 ice:2} [Shield Bash 20]
+R10.4 knockout: play sturdybody sc=18.7
+R10.4 knockout: play ko_turtle sc=13.0
+R10.4 knockout: play ko_bigtalk sc=7.1
+R10.4 barbarian: play recklessswing sc=21.7
+R10.4 barbarian: play brutaldrag -> e53 sc=22.5
+R10.4 barbarian: play axecleave sc=13.4
+R10.4 barbarian: play axecleave sc=13.4
+R10.5 -: STATE knockout 22/36 b3 inc0, barbarian 49/70 b3 inc18 | Vaelor, the Aegis Colossus 221/333 b3 {bleed:2 vulnerable:2 ice:2} [Raise Aegis 16]
+R10.5 knockout: play ko_jab sc=13.1
+R10.5 barbarian: play deepwound sc=15.4
+R10.5 barbarian: play deepwound sc=16.3
+R10.5 barbarian: play wildcharge sc=13.4
+R10.5 barbarian: play braceyourself sc=12.5
+R10.6 -: STATE knockout 22/36 b3 inc0, barbarian 44/70 b3 inc0 | Vaelor, the Aegis Colossus 185/333 b3 aegis[20,25,25] {bleed:4 ice:1 aegis:20} [Charging (1/2) ]
+R10.6 knockout: play mouthguard sc=10.2
+R10.6 knockout: play mouthguard sc=8.9
+R10.6 knockout: play ko_bigtalk sc=8.3
+R10.6 knockout: play ironjaw sc=1.8
+R10.6 barbarian: play brutaldrag -> e53 sc=14.1
+R10.7 -: STATE knockout 32/36 b3 inc48, barbarian 44/70 b3 inc48 | Vaelor, the Aegis Colossus 185/333 b3 aegis[1,25,25] {bleed:3 ice:1 aegis:1 charging:1} [Annihilation Beam 79]
+R10.7 knockout: play ko_turtle sc=14.4
+R10.7 knockout: play mouthguard sc=4.8
+R10.7 knockout: play handwraps sc=2.5
+R10.7 knockout: play grit sc=1.6
+R10.7 barbarian: play brutaldrag -> e53 sc=62.3
+R10.7 barbarian: play brutaldrag -> e53 sc=18.6
+R10.7 barbarian: play axecleave sc=73.4
+R10.7 barbarian: play axecleave sc=10.4
+R10.7 barbarian: play recklessswing sc=371.2
+R10.8 -: STATE knockout 36/36 b3 inc24, barbarian 40/70 b3 inc0 | Vaelor, the Aegis Colossus 173/333 b3 {bleed:2 vulnerable:3 ice:1} [Shield Bash 20]
+R10.8 knockout: play sturdybody sc=15.5
+R10.8 knockout: play ko_jab sc=13.1
+R10.8 knockout: play ko_bigtalk sc=7.3
+R10.8 knockout: play ironjaw sc=0.8
+R10.9 -: STATE knockout 24/36 b3 inc10, barbarian 40/70 b3 inc0 | Vaelor, the Aegis Colossus 170/333 b3 {bleed:1 vulnerable:2 ice:1} [Raise Aegis 16]
+R10.9 knockout: play ko_jab sc=14.1
+R10.9 knockout: play ko_gloves [kF] sc=8.8
+R10.9 barbarian: play unrelenting sc=5.3
+R10.10 -: STATE knockout 17/36 b3 inc0, barbarian 40/70 b3 inc0 | Vaelor, the Aegis Colossus 170/333 b3 aegis[25,25,25] {aegis:25} [Charging (1/2) ]
+R10.10 knockout: play ko_turtle sc=12.9
+R10.10 knockout: play mouthguard sc=9.5
+R10.10 knockout: play ko_bigtalk sc=7.1
+R10.10 knockout: play grit sc=1.6
+R10.10 knockout: play ironjaw sc=0.8
+R10.10 barbarian: play brutaldrag -> e53 sc=16.7
+R10.10 barbarian: play brutaldrag -> e53 sc=7.1
+R10.10 barbarian: play recklessswing sc=12.7
+R10.11 -: STATE knockout 22/36 b3 inc52, barbarian 36/70 b3 inc52 | Vaelor, the Aegis Colossus 170/333 b3 aegis[4,25,25] {vulnerable:1 aegis:4 charging:1} [Annihilation Beam 79]
+R10.11 knockout: play ko_turtle sc=6.4
+R10.11 knockout: play handwraps sc=3.7
+R10.11 knockout: play ko_bigtalk sc=7.1
+R10.11 barbarian: play deepwound sc=39.4
+R10.11 barbarian: play recklessswing sc=50.5
+R10.11 barbarian: play bloodiedadv -> e53 sc=472.4
+R10.12 -: STATE knockout 22/36 b3 inc26, barbarian 32/70 b3 inc0 | Vaelor, the Aegis Colossus 166/333 b70 {vulnerable:2 bleed:3} [Shield Bash 20]
+R10.12 knockout: play mouthguard sc=37.0
+R10.12 knockout: play ko_gloves [kF] sc=4.0
+R10.12 knockout: play grit sc=0.4
+R10.12 barbarian: play wildcharge sc=20.4
+R10.12 barbarian: play axecleave sc=14.1
+R10.12 barbarian: play recklessswing sc=15.5
+R10.13 -: STATE knockout 4/36 b3 inc11, barbarian 28/70 b3 inc0 | Vaelor, the Aegis Colossus 156/333 b3 {vulnerable:1 bleed:2} [Raise Aegis 16]
+R10.13 knockout: play sturdybody sc=45.0
+R10.13 knockout: play mouthguard sc=29.3
+R10.13 knockout: play ko_jab sc=10.7
+R10.13 barbarian: play brutaldrag -> e53 sc=31.0
+R10.13 barbarian: play wildcharge sc=29.1
+R10.13 barbarian: play brutaldrag -> e53 sc=28.1
+R10.13 barbarian: play bloodiedadv -> e53 sc=23.5
+R10.13 barbarian: play deepwound sc=21.3
+R10.13 barbarian: play deepwound sc=20.1
+R10.14 -: STATE knockout 8/36 b3 inc0, barbarian 28/70 b3 inc0 | Vaelor, the Aegis Colossus 18/333 b3 aegis[20,25,25,25] {bleed:4 aegis:20} [Charging (1/2) ]
+R10.14 knockout: play ko_bigtalk sc=8.9
+R10.14 knockout: play handwraps sc=4.2
+R10.14 knockout: play mouthguard sc=15.5
+R10.14 knockout: play grit sc=0.4
+R10.14 barbarian: play axecleave sc=12.1
+R10.15 -: STATE knockout 13/36 b3 inc0, barbarian 28/70 b3 inc139 | Vaelor, the Aegis Colossus 18/333 b3 aegis[1,25,25,25] {bleed:3 aegis:1 charging:1} [Annihilation Beam 99]
+R10.15 knockout: play handwraps sc=4.2
+R10.15 knockout: play ko_bigtalk sc=8.8
+R10.15 knockout: play ko_down sc=2.8
+R10.15 barbarian: play deepwound sc=14.8
+R10.15 barbarian: play brutaldrag -> e53 sc=18.3
+R10.15 barbarian: play recklessswing sc=14.9
+R10.15 barbarian: play bloodrush sc=2.0
+R10.16 -: STATE knockout 13/36 b3 inc30, barbarian DEAD | Vaelor, the Aegis Colossus 18/333 b3 aegis[18,25] {bleed:6 aegis:18} [Shield Bash 20]
+R10.16 knockout: play ko_jab sc=14.1
+R10.16 knockout: play sturdybody sc=7.5
+R10.16 knockout: play mouthguard sc=15.9
+R10.16 knockout: play ko_turtle sc=1.1
+R10.16 knockout: play grit sc=0.4

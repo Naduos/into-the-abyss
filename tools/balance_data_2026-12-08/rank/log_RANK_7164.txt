@@ -1,0 +1,201 @@
+R1.1 -: STATE deathbringer 60/60 b0 inc19, dissrapper 60/60 b0 inc3 | Avalanche Golem 63/63 {} [Avalanche 12], Runesmith Cleric 25/25 {} [Rune Burst 4]
+R1.1 dissrapper: play sgopeningbars -> assassin sc=5.4
+R1.1 dissrapper: play sgmiccheck -> e22 sc=4.4
+R1.1 dissrapper: play sgduck sc=2.3
+R1.1 dissrapper: play sghook -> assassin sc=1.7
+R1.1 dissrapper: play sghook -> assassin sc=1.7
+R1.1 deathbringer: play taintneedle -> e22 sc=8.7
+R1.1 deathbringer: play db2_poxcloak sc=6.6
+R1.1 deathbringer: play taintneedle -> e22 sc=5.7
+R1.1 deathbringer: play toxicmist sc=5.6
+R1.1 deathbringer: play db2_plaguebite -> e22 sc=3.2
+R1.2 -: STATE deathbringer 48/60 b0 inc14, dissrapper 60/60 b0 inc0 | Avalanche Golem 35/63 {poison:7 dbVir:4 dbInfect:2} [Pummel 6], Runesmith Cleric 23/25 {dbVir:3 dbInfect:2 poison:1} [Hearth Blessing ]
+R1.2 dissrapper: play sgpunchline -> e22 sc=10.2
+R1.2 dissrapper: play sgmiccheck -> e22 sc=5.2
+R1.2 dissrapper: play sgmiccheck -> e22 sc=4.0
+R1.2 deathbringer: play stab -> e21 sc=10.0
+R1.2 deathbringer: play stab -> e21 sc=9.0
+R1.2 deathbringer: play toxiccut -> e21 sc=16.9
+R1.2 deathbringer: play evade -> assassin sc=6.3
+R1.3 -: STATE deathbringer 34/60 b0 inc14, dissrapper 55/60 b0 inc0 | Avalanche Golem 2/63 {poison:7 dbVir:12 dbInfect:1} [Avalanche 12]
+R1.3 dissrapper: play sgmiccheck -> e22 sc=301.7
+R1.3 deathbringer: pick fester
+R1.3 dissrapper: pick sgbeef
+R2.3 dissrapper: upgrade sgbeef
+R3.1 -: STATE deathbringer 52/60 b0 inc35, dissrapper 55/60 b0 inc4 | Magma Golem 32/32 {} [Eruption 4], Grimhorn 140/140 {mounted:1} [Trample 17], Brann Frostbeard 60/60 {} [Spot Prey 8]
+R3.1 dissrapper: play sgbeef -> e29 sc=11.1
+R3.1 dissrapper: play sgpunchline -> e29 sc=10.4
+R3.1 dissrapper: play sgopeningbars -> assassin sc=6.8
+R3.1 dissrapper: play sgmiccheck -> e29 sc=5.3
+R3.1 dissrapper: play sgmiccheck -> e29 sc=5.2
+R3.1 deathbringer: play db2_plaguebite -> e29 sc=37.0
+R3.1 deathbringer: play evade -> assassin sc=9.1
+R3.1 deathbringer: play db2_poxcloak sc=6.9
+R3.1 deathbringer: play stab -> e27 sc=6.6
+R3.1 deathbringer: play taintneedle -> e27 sc=5.7
+R3.2 -: STATE deathbringer 35/60 b0 inc22, dissrapper 55/60 b0 inc12 | Grimhorn 126/140 {mounted:1 poison:2} [Tusk Sweep 11], Brann Frostbeard 60/60 {dbVir:3 dbInfect:2} [Spear Toss 11]
+R3.2 dissrapper: play sgduck sc=6.6
+R3.2 dissrapper: play sgduck sc=6.2
+R3.2 dissrapper: play sgmiccheck -> e28 sc=4.0
+R3.2 dissrapper: play sghook -> assassin sc=1.7
+R3.2 dissrapper: play sghook -> assassin sc=1.7
+R3.2 deathbringer: play fester -> e27 sc=21.1
+R3.2 deathbringer: play stab -> e27 sc=6.6
+R3.2 deathbringer: play taintneedle -> e27 sc=5.7
+R3.2 deathbringer: play toxiccut -> e27 sc=5.2
+R3.3 -: STATE deathbringer 10/60 b0 inc0, dissrapper 48/60 b0 inc0 | Grimhorn 80/140 {mounted:1 poison:6} [Bellow ], Brann Frostbeard 50/60 {dbVir:4 dbInfect:1} [War Horn ]
+R3.3 dissrapper: play sgpunchline -> e28 sc=8.2
+R3.3 dissrapper: play sgmiccheck -> e28 sc=5.3
+R3.3 dissrapper: play sgmiccheck -> e28 sc=4.0
+R3.3 dissrapper: play sgopeningbars -> assassin sc=1.6
+R3.3 deathbringer: play stab -> e27 sc=9.0
+R3.3 deathbringer: play stab -> e27 sc=6.6
+R3.3 deathbringer: play taintneedle -> e27 sc=5.7
+R3.3 deathbringer: play taintneedle -> e27 sc=5.7
+R3.4 -: STATE deathbringer 10/60 b0 inc21, dissrapper 48/60 b0 inc10 | Grimhorn 46/140 b19 {mounted:1 poison:11 strength:1} [Trample 17], Brann Frostbeard 25/60 b9 {strength:1} [Spot Prey 8]
+R3.4 dissrapper: play sgopeningbars -> assassin sc=38.7
+R3.4 dissrapper: play sgduck sc=7.1
+R3.4 dissrapper: play sgpunchline -> e27 sc=4.5
+R3.4 dissrapper: play sgmiccheck -> e27 sc=3.2
+R3.4 dissrapper: play sgmiccheck -> e27 sc=3.3
+R3.4 deathbringer: play evade -> assassin sc=18.8
+R3.4 deathbringer: play fester -> e27 sc=21.7
+R3.4 deathbringer: play toxiccut -> e27 sc=5.2
+R3.4 deathbringer: play toxicmist sc=4.4
+R3.4 deathbringer: play db2_plaguebite -> e28 sc=3.2
+R3.5 -: STATE deathbringer 1/60 b0 inc21, dissrapper 43/60 b0 inc14 | Grimhorn 3/140 {mounted:1 poison:14 strength:1} [Tusk Sweep 11], Brann Frostbeard 3/60 {strength:1 poison:1 dbVir:4 dbInfect:2} [Spear Toss 11]
+R3.5 dissrapper: play sgmiccheck -> e27 sc=70.2
+R3.5 dissrapper: play sghook -> assassin sc=2.9
+R3.5 dissrapper: play sghook -> assassin sc=2.9
+R3.5 deathbringer: play fester -> e28 sc=265.0
+R3.5 deathbringer: pick db2_septic
+R3.5 dissrapper: pick sgadlib
+R4.1 -: STATE deathbringer 1/60 b0 inc0, dissrapper 43/60 b0 inc0 | Crystal Golem 71/71 {} [Prism Guard ], Golem Shaper 48/48 {} [Shape Pebble ]
+R4.1 dissrapper: play sgbeef -> e34 sc=11.1
+R4.1 dissrapper: play sgadlib -> e35 sc=9.6
+R4.1 dissrapper: play sgmiccheck -> e35 sc=3.2
+R4.1 dissrapper: play sgmiccheck -> e35 sc=3.2
+R4.1 dissrapper: play sgmiccheck -> e35 sc=3.3
+R4.1 deathbringer: play stab -> e34 sc=9.0
+R4.1 deathbringer: play taintneedle -> e35 sc=5.7
+R4.1 deathbringer: play toxiccut -> e35 sc=5.2
+R4.2 -: STATE deathbringer 1/60 b0 inc14, dissrapper 43/60 b0 inc0 | Crystal Golem 61/71 b7 {vulnerable:1} [Harden ], Pebble Golem 28/28 {c3summon:1} [Rock Guard ], Golem Shaper 13/48 b7 {poison:4} [Chisel 12]
+R4.2 dissrapper: play sgpunchline -> e35 sc=3.6
+R4.2 dissrapper: play sghook -> assassin sc=2.9
+R4.2 dissrapper: play sghook -> assassin sc=1.7
+R4.2 deathbringer: play stab -> e35 sc=124.1
+R4.2 deathbringer: play db2_septic -> e34 sc=8.0
+R4.2 deathbringer: play taintneedle -> e34 sc=4.7
+R4.2 deathbringer: play db2_plaguebite -> e34 sc=1.0
+R4.3 -: STATE deathbringer DEAD, dissrapper 38/60 b0 inc0 | Crystal Golem 48/71 b10 {poison:12 dbVir:16 dbInfect:2} [Harden ]
+R4.3 dissrapper: play sgadlib -> e34 sc=3.9
+R4.3 dissrapper: play sgopeningbars -> singer sc=3.3
+R4.3 dissrapper: play sgmiccheck -> e34 sc=0.9
+R4.3 dissrapper: play sgmiccheck -> e34 sc=1.0
+R4.4 -: STATE deathbringer DEAD, dissrapper 38/60 b0 inc16 | Crystal Golem 36/71 b11 {poison:11 dbVir:19 dbInfect:1} [Crystal Shard 15]
+R4.4 dissrapper: play sgduck sc=10.4
+R4.4 dissrapper: play sgduck sc=9.1
+R4.4 dissrapper: play sgpunchline -> e34 sc=4.2
+R4.4 dissrapper: play sghook -> singer sc=2.9
+R4.4 dissrapper: play sgmiccheck -> e34 sc=0.6
+R4.5 -: STATE deathbringer DEAD, dissrapper 32/60 b0 inc9 | Crystal Golem 4/71 {poison:10} [Refract 7]
+R4.5 dissrapper: play sgadlib -> e34 sc=10.5
+R4.5 dissrapper: play sgmiccheck -> e34 sc=270.4
+R4.5 deathbringer: skip reward 
+R4.5 dissrapper: pick sgbeef
+R5.1 -: STATE deathbringer 15/60 b0 inc22, dissrapper 32/60 b0 inc0 | Dwarf Shieldwall 87/87 {} [Shield Wall ], Thunder Rune-Priest 45/45 {} [Lightning Bolt 19]
+R5.1 dissrapper: play sgopeningbars -> assassin sc=15.9
+R5.1 dissrapper: play sgmiccheck -> e39 sc=4.5
+R5.1 dissrapper: play sgpunchline -> e39 sc=2.2
+R5.1 dissrapper: play sghook -> assassin sc=1.7
+R5.1 deathbringer: play evade -> assassin sc=24.5
+R5.1 deathbringer: play stab -> e39 sc=9.3
+R5.1 deathbringer: play taintneedle -> e39 sc=5.7
+R5.1 deathbringer: play db2_septic -> e39 sc=5.6
+R5.2 -: STATE deathbringer 2/60 b0 inc0, dissrapper 32/60 b0 inc0 | Dwarf Shieldwall 54/87 b13 {poison:8 dbVir:9 dbInfect:2 bulwark:20} [Over Here! ], Thunder Rune-Priest 45/45 {} [Rune Ward ]
+R5.2 dissrapper: play sgbeef -> e39 sc=11.6
+R5.2 dissrapper: play sgbeef -> e40 sc=4.9
+R5.2 dissrapper: play sgmiccheck -> e40 sc=6.5
+R5.2 dissrapper: play sgmiccheck -> e40 sc=5.2
+R5.2 dissrapper: play sghook -> assassin sc=1.7
+R5.2 deathbringer: play stab -> e40 sc=15.5
+R5.2 deathbringer: play fester -> e39 sc=6.6
+R5.2 deathbringer: play taintneedle -> e40 sc=5.7
+R5.2 deathbringer: play toxiccut -> e40 sc=6.2
+R5.3 -: STATE deathbringer DEAD, dissrapper 27/60 b0 inc23 | Dwarf Shieldwall 43/87 {poison:7 dbVir:10 dbInfect:1 vulnerable:1 etaunt:1} [Hammer 12], Thunder Rune-Priest 1/45 b4 {poison:4 strength:1} [Thunderclap 7]
+R5.3 dissrapper: play sgadlib -> e39 sc=27.8
+R5.3 dissrapper: play sgopeningbars -> singer sc=13.1
+R5.3 dissrapper: play sghook -> singer sc=377.0
+R5.3 deathbringer: skip reward 
+R5.3 dissrapper: pick sgdisstrack
+R6.1 -: STATE deathbringer 15/60 b0 inc17, dissrapper 29/60 b0 inc5 | Dwarf Shieldwall 68/68 {} [Shield Wall ], Dwarf Crossbowman 41/41 {} [Armor-Piercing Bolt 12], Golem Shaper 39/39 {} [Shape Pebble ], Runesmith Cleric 36/36 {} [Hammer Tap 8]
+R6.1 dissrapper: play sgbeef -> e45 sc=11.1
+R6.1 dissrapper: play sgadlib -> e45 sc=19.0
+R6.1 dissrapper: play sgopeningbars -> assassin sc=9.7
+R6.1 dissrapper: play sgduck sc=7.6
+R6.1 dissrapper: play sgmiccheck -> e45 sc=5.2
+R6.1 deathbringer: play db2_poxcloak sc=30.4
+R6.1 deathbringer: play stab -> e45 sc=10.8
+R6.1 deathbringer: play taintneedle -> e45 sc=5.7
+R6.1 deathbringer: play taintneedle -> e45 sc=5.7
+R6.1 deathbringer: play db2_plaguebite -> e45 sc=5.3
+R6.2 -: STATE deathbringer 5/60 b0 inc0, dissrapper 31/60 b0 inc18 | Dwarf Shieldwall 17/68 b10 {vulnerable:1 poison:5 dbVir:4 dbInfect:2 bulwark:20} [Over Here! ], Pebble Golem 23/23 {c3summon:1} [Rock Guard ], Dwarf Crossbowman 41/41 {} [Armor-Piercing Bolt 12], Golem Shaper 39/39 {dbVir:3 dbInfect:2} [Chisel 10], Runesmith Cleric 36/36 {} [Rune of Mending ]
+R6.2 dissrapper: play sgduck sc=15.4
+R6.2 dissrapper: play sgmiccheck -> e44 sc=5.3
+R6.2 dissrapper: play sgdisstrack -> e45 sc=3.8
+R6.2 dissrapper: play sgduck sc=10.5
+R6.2 dissrapper: play sghook -> assassin sc=1.7
+R6.2 deathbringer: play toxicmist sc=15.1
+R6.2 deathbringer: play evade -> singer sc=9.6
+R6.2 deathbringer: play toxiccut -> e47 sc=7.9
+R6.2 deathbringer: play db2_septic -> e45 sc=5.6
+R6.3 -: STATE deathbringer DEAD, dissrapper 23/60 b0 inc12 | Dwarf Crossbowman 36/41 {} [Bolt Spray 3], Golem Shaper 32/39 b1 {dbVir:4 dbInfect:1 poison:1} [Stone Shower 4], Runesmith Cleric 29/36 {poison:1} [Hammer Tap 8]
+R6.3 dissrapper: play sgduck sc=17.5
+R6.3 dissrapper: play sgpunchline -> e44 sc=9.9
+R6.3 dissrapper: play sgmiccheck -> e44 sc=4.1
+R6.3 dissrapper: play sgmiccheck -> e44 sc=4.1
+R6.4 -: STATE deathbringer DEAD, dissrapper 16/60 b0 inc20 | Dwarf Crossbowman 36/41 {} [Armor-Piercing Bolt 12], Golem Shaper 5/39 {} [Chisel 10], Runesmith Cleric 28/36 {} [Rune of Mending ]
+R6.4 dissrapper: play sgmiccheck -> e44 sc=72.4
+R6.4 dissrapper: play sgduck sc=25.4
+R6.4 dissrapper: play sgopeningbars -> singer sc=10.9
+R6.4 dissrapper: play sghook -> singer sc=1.7
+R6.4 dissrapper: play sghook -> singer sc=43.3
+R6.5 -: STATE deathbringer DEAD, dissrapper 12/60 b0 inc10 | Dwarf Crossbowman 12/41 {} [Armor-Piercing Bolt 12]
+R6.5 dissrapper: play sgadlib -> e46 sc=335.7
+R6.5 deathbringer: skip reward 
+R6.5 dissrapper: pick sgroast
+R8.1 -: STATE deathbringer 33/60 b0 inc14, dissrapper 31/60 b0 inc30 | Dwarf Cutthroat 50/50 {} [Ambush 16], Granite Titan 293/293 {} [Earthquake 14]
+R8.1 dissrapper: play sgduck sc=29.8
+R8.1 dissrapper: play sgmiccheck -> e51 sc=14.8
+R8.1 dissrapper: play sgbeef -> e50 sc=3.7
+R8.1 dissrapper: play sgpunchline -> e50 sc=5.2
+R8.1 dissrapper: play sghook -> assassin sc=1.7
+R8.1 deathbringer: play evade -> singer sc=21.3
+R8.1 deathbringer: play stab -> e50 sc=10.3
+R8.1 deathbringer: play taintneedle -> e51 sc=5.7
+R8.1 deathbringer: play taintneedle -> e51 sc=5.7
+R8.1 deathbringer: play toxicmist sc=4.4
+R8.2 -: STATE deathbringer 19/60 b0 inc57, dissrapper 13/60 b0 inc6 | Dwarf Cutthroat 35/50 {poison:7} [Throat Cut 12], Granite Titan 269/293 {poison:1} [Titan Fist 33]
+R8.2 dissrapper: play sgroast -> assassin sc=17.4
+R8.2 dissrapper: play sgmiccheck -> e51 sc=3.3
+R8.2 dissrapper: play sgmiccheck -> e51 sc=3.2
+R8.2 dissrapper: play sghook -> assassin sc=1.7
+R8.2 deathbringer: play fester -> e51 sc=13.6
+R8.2 deathbringer: play stab -> e51 sc=62.5
+R8.2 deathbringer: play db2_septic -> e50 sc=5.6
+R8.3 -: STATE deathbringer DEAD, dissrapper 8/60 b0 inc0 | Granite Titan 253/293 {poison:13 dbVir:14 dbInfect:2} [Stone Skin ]
+R8.3 dissrapper: play sgadlib -> e50 sc=15.2
+R8.3 dissrapper: play sgbeef -> e50 sc=11.1
+R8.3 dissrapper: play sgopeningbars -> singer sc=3.6
+R8.3 dissrapper: play sgbeef -> e50 sc=2.2
+R8.3 dissrapper: play sgmiccheck -> e50 sc=2.0
+R8.4 -: STATE deathbringer DEAD, dissrapper 10/60 b0 inc12 | Granite Titan 219/293 b33 {vulnerable:2 poison:12 dbVir:16 dbInfect:1} [Earthquake 14]
+R8.4 dissrapper: play sgduck sc=26.8
+R8.4 dissrapper: play sgroast -> singer sc=22.3
+R8.4 dissrapper: play sgpunchline -> e50 sc=7.4
+R8.4 dissrapper: play sgadlib -> e50 sc=5.0
+R8.5 -: STATE deathbringer DEAD, dissrapper 7/60 b0 inc40 | Granite Titan 179/293 {vulnerable:1 poison:11} [Titan Fist 33]
+R8.5 dissrapper: play sgdisstrack -> e50 sc=5.0
+R8.5 dissrapper: play sghook -> singer sc=2.9
+R8.5 dissrapper: play sgmiccheck -> e50 sc=3.9
+R8.5 dissrapper: play sgmiccheck -> e50 sc=1.2

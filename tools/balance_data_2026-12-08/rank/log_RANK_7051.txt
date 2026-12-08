@@ -1,0 +1,303 @@
+R1.1 -: STATE rift 62/62 b0 inc15, popidol 60/60 b0 inc0 | Oakshield Sapling 47/47 {} [Bark Wall ], Bramblefist Vine 51/51 {overgrown:1} [Wild Swing 10]
+R1.1 popidol: play sgglitter sc=8.6
+R1.1 popidol: play sgpose -> ranger sc=5.4
+R1.1 popidol: play sgpose -> ranger sc=3.8
+R1.1 popidol: play sgwarmup sc=2.2
+R1.1 popidol: play sgfanwall -> ranger sc=2.4
+R1.1 rift: play ra_riftshot -> e22 sc=12.6
+R1.1 rift: play ar_loosearrow -> e22 sc=7.6
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 rift: play ra_measure sc=0.6
+R1.1 rift: play ra_waystone -> singer sc=12.8
+R1.2 -: STATE rift 62/62 b0 inc18, popidol 60/60 b0 inc8 | Oakshield Sapling 28/47 b12 {} [Swipe 7], Bramblefist Vine 47/51 {overgrown:1} [Twin Lash 6]
+R1.2 popidol: play sghighnote -> e21 sc=9.6
+R1.2 popidol: play sghighnote -> e21 sc=9.6
+R1.2 popidol: play sgcatchyhook -> e21 sc=7.3
+R1.2 popidol: play sgdancestep sc=5.7
+R1.2 popidol: play sgwarmup sc=2.2
+R1.2 rift: play ra_riftshot -> e22 sc=10.7
+R1.2 rift: play ra_riftshot -> e22 sc=11.9
+R1.2 rift: play ra_shardfall -> e22 sc=7.3
+R1.2 rift: play ra_shardvolley sc=7.2
+R1.3 -: STATE rift 62/62 b0 inc0, popidol 60/60 b0 inc0 | Oakshield Sapling 11/47 {} [Bark Wall ]
+R1.3 popidol: play sghighnote -> e22 sc=9.6
+R1.3 popidol: play sgglitter sc=268.2
+R1.3 rift: pick ra_vectorshift
+R1.3 popidol: pick sgglowup
+R2.3 -: event spring n1 buttons 5 phase event
+R2.3 -: event spring n2 buttons 4 phase event
+R3.3 rift: upgrade ra_vectorshift
+R3.3 popidol: upgrade sgglowup
+R4.1 -: STATE rift 62/62 b0 inc18, popidol 60/60 b0 inc0 | Thornhide Bush 70/70 {} [Bramble Taunt ], Venus Snapjaw 53/53 {overgrown:1} [Thrashing Jaws 6]
+R4.1 popidol: play sgglowup sc=14.0
+R4.1 popidol: play sghighnote -> e33 sc=8.6
+R4.1 popidol: play sgfanwall -> ranger sc=5.6
+R4.1 popidol: play sgcatchyhook -> e33 sc=3.2
+R4.1 rift: play ra_riftshot -> e33 sc=10.9
+R4.1 rift: play ra_shardfall -> e33 sc=6.3
+R4.1 rift: play ra_runeforge sc=4.2
+R4.1 rift: play ra_vectorshift sc=5.2
+R4.2 -: STATE rift 62/62 b0 inc14, popidol 60/60 b0 inc0 | Thornhide Bush 70/70 b8 {etaunt:1} [Thorn Ram 12], Venus Snapjaw 21/53 {overgrown:1} [Digest ]
+R4.2 popidol: play sgglitter sc=9.4
+R4.2 popidol: play sghighnote -> e32 sc=6.9
+R4.2 popidol: play sgpose -> ranger sc=5.3
+R4.2 popidol: play sgwarmup sc=2.2
+R4.2 popidol: play sgpose -> ranger sc=2.6
+R4.2 rift: play ra_shardvolley sc=12.8
+R4.2 rift: play ra_riftshot -> e32 sc=11.3
+R4.2 rift: play ar_loosearrow -> e32 sc=5.8
+R4.2 rift: play ra_crystalward sc=5.1
+R4.2 rift: play ra_measure sc=0.6
+R4.2 rift: play ra_waystone -> singer sc=10.9
+R4.3 -: STATE rift 58/62 b0 inc0, popidol 56/60 b0 inc0 | Thornhide Bush 40/70 {} [Spiked Shell ], Venus Snapjaw 9/53 b14 {overgrown:1 strength:1} [Digest ]
+R4.3 popidol: play sgglitter sc=14.3
+R4.3 popidol: play sghighnote -> e33 sc=9.1
+R4.3 popidol: play sgwarmup sc=4.5
+R4.3 rift: play ra_shardfall -> e33 sc=26.1
+R4.3 rift: play ra_waystone -> singer sc=11.5
+R4.3 rift: play ar_loosearrow -> e32 sc=9.1
+R4.3 rift: play ra_measure sc=3.7
+R4.4 -: STATE rift 59/62 b0 inc0, popidol 57/60 b0 inc0 | Thornhide Bush 22/70 b12 {} [Bramble Taunt ]
+R4.4 popidol: play sghighnote -> e32 sc=6.6
+R4.4 popidol: play sgcatchyhook -> e32 sc=7.5
+R4.4 rift: pick ra_scaffold
+R4.4 popidol: pick sgpassmic
+R5.1 -: STATE rift 59/62 b0 inc0, popidol 49/60 b0 inc0 | Bloodbloom Queen 200/200 {overgrown:1} [Bloodroot ]
+R5.1 popidol: play sgpassmic -> singer sc=5.7
+R5.1 popidol: play sgglitter sc=5.8
+R5.1 popidol: play sgglowup sc=1.0
+R5.1 rift: play ra_riftshot -> e42 sc=16.7
+R5.1 rift: play ra_shardfall -> e42 sc=7.7
+R5.1 rift: play ra_shardvolley sc=5.1
+R5.1 rift: play ra_runeforge sc=4.2
+R5.2 -: STATE rift 59/62 b0 inc31, popidol 49/60 b0 inc0 | Bloodbloom Queen 168/200 b18 {overgrown:1 poison:3} [Blood Harvest 25]
+R5.2 popidol: play sgpose -> ranger sc=9.6
+R5.2 popidol: play sghighnote -> e42 sc=6.4
+R5.2 popidol: play sghighnote -> e42 sc=5.9
+R5.2 popidol: play sgcatchyhook -> e42 sc=3.5
+R5.2 rift: play ar_crouch -> ranger sc=16.2
+R5.2 rift: play ra_riftshot -> e42 sc=14.7
+R5.2 rift: play ar_loosearrow -> e42 sc=7.5
+R5.2 rift: play ra_crystalward -> singer sc=4.9
+R5.2 rift: play ra_measure sc=0.6
+R5.2 rift: play ra_vectorshift sc=16.1
+R5.3 -: STATE rift 56/62 b0 inc0, popidol 53/60 b0 inc0 | Bloodbloom Queen 136/200 {overgrown:1 poison:2} [Royal Seedling ]
+R5.3 popidol: play sghighnote -> e42 sc=7.4
+R5.3 popidol: play sgglowup sc=6.7
+R5.3 popidol: play sgwarmup sc=5.0
+R5.3 popidol: play sgguestspot -> ranger sc=0.7
+R5.3 rift: play ra_riftshot -> e42 sc=14.4
+R5.3 rift: play ra_waystone -> singer sc=12.5
+R5.3 rift: play ar_loosearrow -> e42 sc=8.5
+R5.3 rift: play ra_crystalward -> singer sc=4.8
+R5.4 -: STATE rift 56/62 b0 inc18, popidol 57/60 b0 inc9 | Bloodbloom Queen 105/200 b18 {overgrown:1 poison:5} [Pollen Burst 13], Sprout 24/24 {c3summon:1} [Leafguard ]
+R5.4 popidol: play sgglitter sc=11.7
+R5.4 popidol: play sgpose -> ranger sc=10.1
+R5.4 popidol: play sghighnote -> e47 sc=9.1
+R5.4 popidol: play sgdancestep sc=6.6
+R5.4 popidol: play sgcatchyhook -> e47 sc=5.4
+R5.4 rift: play ra_scaffold -> ranger sc=15.3
+R5.4 rift: play ra_shardfall -> e42 sc=12.5
+R5.4 rift: play ra_riftshot -> e42 sc=12.3
+R5.4 rift: play ar_crouch -> singer sc=3.7
+R5.5 -: STATE rift 59/62 b0 inc2, popidol 60/60 b0 inc2 | Bloodbloom Queen 76/200 {overgrown:1 poison:4} [Bloodroot ]
+R5.5 popidol: play sghighnote -> e42 sc=7.1
+R5.5 popidol: play sghighnote -> e42 sc=8.1
+R5.5 popidol: play sgwarmup sc=5.0
+R5.5 popidol: play sgcatchyhook -> e42 sc=5.9
+R5.5 popidol: play sgpose -> ranger sc=2.7
+R5.5 popidol: play sgpose -> singer sc=2.6
+R5.5 rift: play ra_waystone -> singer sc=9.5
+R5.5 rift: play ra_shardvolley sc=4.9
+R5.5 rift: play ra_measure sc=1.8
+R5.5 rift: play ar_loosearrow -> e42 sc=8.0
+R5.6 -: STATE rift 57/62 b0 inc1, popidol 58/60 b0 inc36 | Bloodbloom Queen 22/200 b18 {overgrown:1 poison:3} [Blood Harvest 25]
+R5.6 popidol: play sgglowup sc=22.7
+R5.6 popidol: play sgfanwall -> singer sc=13.2
+R5.6 popidol: play sgdancestep sc=8.2
+R5.6 popidol: play sgcatchyhook -> e42 sc=2.9
+R5.6 popidol: play sgguestspot -> ranger sc=1.7
+R5.6 rift: play ra_riftshot -> e42 sc=11.9
+R5.6 rift: play ra_shardfall -> e42 sc=9.7
+R5.6 rift: play ra_riftshot -> e42 sc=319.6
+R5.6 rift: pick ra_crystalbastion
+R5.6 popidol: pick sgearworm
+R6.6 -: event altar n1 buttons 6 phase event
+R6.6 -: event altar n2 buttons 5 phase event
+R7.6 -: event anomaly n1 buttons 1 phase event
+R7.6 -: event anomaly n2 buttons 51 phase event
+R7.6 -: event anomaly n3 buttons 51 phase event
+R7.6 -: event anomaly n4 buttons 50 phase event
+R7.6 -: event anomaly n5 buttons 50 phase event
+R7.6 -: event anomaly n6 buttons 49 phase event
+R7.6 -: event anomaly n7 buttons 49 phase event
+R7.6 -: event anomaly n8 buttons 49 phase event
+R7.6 -: event anomaly n9 buttons 49 phase event
+R7.6 -: event anomaly n10 buttons 48 phase event
+R7.6 -: event anomaly n11 buttons 48 phase event
+R7.6 -: event anomaly n12 buttons 48 phase event
+R7.6 -: event anomaly n13 buttons 35 phase event
+R7.6 -: event anomaly n14 buttons 35 phase event
+R7.6 -: event anomaly n15 buttons 35 phase event
+R7.6 -: event anomaly n16 buttons 22 phase event
+R7.6 -: event anomaly n17 buttons 21 phase event
+R7.6 -: event anomaly n18 buttons 20 phase event
+R7.6 -: event anomaly n19 buttons 20 phase event
+R7.6 -: event anomaly n20 buttons 19 phase event
+R7.6 -: event anomaly n21 buttons 19 phase event
+R7.6 -: event anomaly n22 buttons 18 phase event
+R7.6 -: event anomaly n23 buttons 18 phase event
+R7.6 -: event anomaly n24 buttons 18 phase event
+R7.6 -: event anomaly n25 buttons 18 phase event
+R7.6 -: event anomaly n26 buttons 18 phase event
+R7.6 -: event anomaly n27 buttons 18 phase event
+R7.6 -: event anomaly n28 buttons 17 phase event
+R7.6 -: event anomaly n29 buttons 17 phase event
+R7.6 -: event anomaly n30 buttons 16 phase event
+R7.6 -: event anomaly n31 buttons 16 phase event
+R7.6 -: event anomaly n32 buttons 15 phase event
+R7.6 -: event anomaly n33 buttons 14 phase event
+R7.6 -: event anomaly n34 buttons 13 phase event
+R7.6 -: event anomaly n35 buttons 13 phase event
+R7.6 -: event anomaly n36 buttons 12 phase event
+R7.6 -: event anomaly n37 buttons 10 phase event
+R7.6 -: event anomaly n38 buttons 9 phase event
+R7.6 -: event anomaly n39 buttons 9 phase event
+R7.6 -: event anomaly n40 buttons 9 phase event
+R8.6 -: event forge n1 buttons 1 phase event
+R8.6 -: event forge n2 buttons 23 phase event
+R8.6 -: event forge n3 buttons 23 phase event
+R8.6 -: event forge n4 buttons 22 phase event
+R8.6 -: event forge n5 buttons 22 phase event
+R8.6 -: event forge n6 buttons 21 phase event
+R8.6 -: event forge n7 buttons 21 phase event
+R8.6 -: event forge n8 buttons 19 phase event
+R8.6 -: event forge n9 buttons 19 phase event
+R8.6 -: event forge n10 buttons 19 phase event
+R8.6 -: event forge n11 buttons 19 phase event
+R8.6 -: event forge n12 buttons 18 phase event
+R8.6 -: event forge n13 buttons 17 phase event
+R8.6 -: event forge n14 buttons 16 phase event
+R8.6 -: event forge n15 buttons 16 phase event
+R8.6 -: event forge n16 buttons 16 phase event
+R8.6 -: event forge n17 buttons 16 phase event
+R8.6 -: event forge n18 buttons 15 phase event
+R8.6 -: event forge n19 buttons 15 phase event
+R8.6 -: event forge n20 buttons 15 phase event
+R8.6 -: event forge n21 buttons 14 phase event
+R8.6 -: event forge n22 buttons 14 phase event
+R8.6 -: event forge n23 buttons 12 phase event
+R8.6 -: event forge n24 buttons 11 phase event
+R8.6 -: event forge n25 buttons 10 phase event
+R8.6 -: event forge n26 buttons 9 phase event
+R8.6 -: event forge n27 buttons 9 phase event
+R8.6 -: event forge n28 buttons 9 phase event
+R8.6 -: event forge n29 buttons 9 phase event
+R8.6 -: event forge n30 buttons 9 phase event
+R8.6 -: event forge n31 buttons 9 phase event
+R8.6 -: event forge n32 buttons 9 phase event
+R8.6 -: event forge n33 buttons 9 phase event
+R8.6 -: event forge n34 buttons 9 phase event
+R8.6 -: event forge n35 buttons 9 phase event
+R8.6 -: event forge n36 buttons 8 phase event
+R8.6 -: event forge n37 buttons 7 phase event
+R8.6 -: event forge n38 buttons 6 phase event
+R8.6 -: event forge n39 buttons 5 phase event
+R8.6 -: event forge n40 buttons 4 phase event
+R9.1 -: STATE rift 51/62 b0 inc18, popidol 51/60 b0 inc14 | Briar Brute 71/71 {} [Cleave 14], Thorn Stalker 46/46 {} [Backstab 13], Reed Archer 39/39 {} [Steady Aim ], Hexroot 41/41 {} [Hex Splash 6], Moss Mender 32/32 {overgrown:1} [Spore Splash 4]
+R9.1 popidol: play sgglowup sc=20.2
+R9.1 popidol: play sgcostume sc=9.6
+R9.1 popidol: play sgdancestep sc=6.4
+R9.1 popidol: play sghighnote -> e65 sc=5.3
+R9.1 popidol: play sgwarmup sc=2.2
+R9.1 rift: play ar_loosearrow -> e65 sc=8.9
+R9.1 rift: play ra_vectorshift sc=9.4
+R9.1 rift: play ra_runeforge sc=4.2
+R9.1 rift: play ar_leatherguard -> singer sc=5.5
+R9.1 rift: play ra_waystone -> singer sc=10.8
+R9.2 -: STATE rift 51/62 b0 inc19, popidol 51/60 b0 inc20 | Briar Brute 55/71 {} [Cleave 14], Thorn Stalker 46/46 {} [Poison Barb 8], Reed Archer 39/39 b4 {strength:2} [Piercing Reed 11], Hexroot 41/41 {} [Hex Splash 6], Moss Mender 32/32 {overgrown:1} [Cap Bonk 7]
+R9.2 popidol: play sgglitter sc=25.0
+R9.2 popidol: play sgfanwall -> ranger sc=16.0
+R9.2 popidol: play sgpose -> ranger sc=8.0
+R9.2 popidol: play sgchorus -> e69 sc=4.6
+R9.2 rift: play ra_scaffold -> singer sc=14.0
+R9.2 rift: play ra_shardfall -> e65 sc=9.7
+R9.2 rift: play ra_crystalward -> singer sc=5.5
+R9.2 rift: play ra_shardfall -> e65 sc=5.3
+R9.2 rift: play ra_measure sc=0.7
+R9.2 rift: play ra_riftshot -> e65 sc=14.7
+R9.3 -: STATE rift 53/62 b0 inc9, popidol 57/60 b0 inc13 | Briar Brute 22/71 {poison:3} [Roar 7], Thorn Stalker 41/46 {} [Backstab 13], Hexroot 36/41 {} [Hex Splash 6], Moss Mender 27/32 {overgrown:1} [Moss Poultice ]
+R9.3 popidol: play sgglowup sc=13.4
+R9.3 popidol: play sgcostume sc=10.8
+R9.3 popidol: play sgearworm -> e65 sc=13.1
+R9.3 popidol: play sghighnote -> e68 sc=4.3
+R9.3 rift: play ar_leatherguard -> singer sc=7.3
+R9.3 rift: play ra_shardfall -> e68 sc=3.2
+R9.3 rift: play ra_chalkrune [rn_still] sc=1.8
+R9.4 -: STATE rift 53/62 b0 inc0, popidol 60/60 b0 inc10 | Thorn Stalker 33/46 {} [Backstab 13], Hexroot 36/41 {} [Root Hex ], Moss Mender 27/32 {overgrown:1} [Soothing Spores ]
+R9.4 popidol: play sgglitter sc=9.8
+R9.4 popidol: play sgpose -> singer sc=7.1
+R9.4 popidol: play sgpassmic -> singer sc=5.2
+R9.4 popidol: play sgwarmup sc=2.2
+R9.4 popidol: play sgfanwall -> singer sc=0.6
+R9.4 rift: play ra_riftshot -> e68 sc=14.2
+R9.4 rift: play ar_loosearrow -> e68 sc=6.0
+R9.4 rift: play ra_shardfall -> e68 sc=3.9
+R9.4 rift: play ra_crystalward -> singer sc=2.4
+R9.4 rift: play ra_vectorshift sc=2.6
+R9.5 -: STATE rift 56/62 b0 inc0, popidol 60/60 b0 inc17 | Thorn Stalker 17/46 {poison:3} [Backstab 13], Hexroot 41/41 {} [Sap Drain 8], Moss Mender 29/32 {overgrown:1} [Moss Poultice ]
+R9.5 popidol: play sgearworm -> e68 sc=48.9
+R9.5 popidol: play sgchorus -> e67 sc=6.7
+R9.5 rift: play ra_waystone -> singer sc=12.5
+R9.5 rift: play ra_riftshot -> e67 sc=12.3
+R9.5 rift: play ra_shardfall -> e67 sc=267.1
+R9.5 rift: pick ra_riftwalk
+R9.5 popidol: pick sglaser
+R10.1 -: STATE rift 59/62 b0 inc0, popidol 60/60 b0 inc30 | Morrgan the Shapeshifter 338/338 {overgrown:1} [Flanking Pounce 8]
+R10.1 popidol: play sgearworm -> e87 sc=16.4
+R10.1 popidol: play sgcostume sc=6.8
+R10.1 popidol: play sgpose -> singer sc=4.8
+R10.1 rift: play ra_scaffold -> singer sc=8.4
+R10.1 rift: play ar_loosearrow -> e87 sc=6.4
+R10.1 rift: play ra_runeforge sc=2.2
+R10.1 rift: play ar_crouch -> singer sc=1.4
+R10.2 -: STATE rift 59/62 b0 inc0, popidol 60/60 b0 inc30 | Morrgan the Shapeshifter 318/338 {overgrown:1} [Flanking Pounce 8]
+R10.2 popidol: play sgpassmic -> singer sc=7.8
+R10.2 popidol: play sgdancestep sc=6.3
+R10.2 popidol: play sghighnote -> e87 sc=5.6
+R10.2 rift: play ra_waystone -> singer sc=10.2
+R10.3 -: STATE rift 59/62 b0 inc11, popidol 44/60 b0 inc18 | Morrgan (Serpent) 311/338 {overgrown:1 shifting:1} [Venom Fang 10]
+R10.3 popidol: play sgglowup sc=42.6
+R10.3 popidol: play sghighnote -> e87 sc=9.1
+R10.3 popidol: play sgglitter sc=9.0
+R10.3 popidol: play sgwarmup sc=1.4
+R10.3 popidol: play sgfanwall -> singer sc=1.3
+R10.3 rift: play ra_riftshot -> e87 sc=21.2
+R10.3 rift: play ar_loosearrow -> e87 sc=15.0
+R10.3 rift: play ra_riftwalk -> ranger sc=3.2
+R10.4 -: STATE rift 59/62 b0 inc17, popidol 44/60 b0 inc11 | Morrgan (Serpent) 258/338 {overgrown:1 poison:3} [Venom Fang 10]
+R10.4 popidol: play sglaser sc=25.9
+R10.4 popidol: play sgpose -> ranger sc=7.2
+R10.4 rift: play ra_vectorshift sc=12.7
+R10.5 -: STATE rift 56/62 b0 inc5, popidol 41/60 b0 inc51 | Morrgan (Hawk) 232/338 {overgrown:1 poison:2 shifting:1 strength:4} [Diving Talons 12]
+R10.5 popidol: play sgfanwall -> singer sc=22.8
+R10.5 popidol: play sgchorus -> e87 sc=9.0
+R10.6 -: STATE rift 51/62 b0 inc43, popidol DEAD | Morrgan (Bear) 189/338 b35 {overgrown:1 poison:1 strength:4 shifting:1} [Maul 24]
+R10.6 rift: play ra_vectorshift sc=37.8
+R10.6 rift: play ar_loosearrow -> e87 sc=40.9
+R10.6 rift: play ra_waystone -> ranger sc=17.9
+R10.6 rift: play ra_shardfall -> e87 sc=6.8
+R10.6 rift: play ra_riftwalk -> ranger sc=3.2
+R10.7 -: STATE rift 27/62 b0 inc46, popidol DEAD | Morrgan (Bear) 188/338 b35 {overgrown:1 strength:4} [Maul 24]
+R10.7 rift: play ar_loosearrow -> e87 sc=36.2
+R10.7 rift: play ra_scaffold -> ranger sc=69.4
+R10.7 rift: play ra_waystone -> ranger sc=25.2
+R10.8 -: STATE rift 17/62 b0 inc34, popidol DEAD | Morrgan (Serpent) 188/338 b35 {overgrown:1 strength:4 shifting:1} [Venom Fang 10]
+R10.8 rift: play ar_crouch -> ranger sc=18.3
+R10.8 rift: play ra_vectorshift sc=48.4
+R10.8 rift: play ar_leatherguard -> ranger sc=44.0
+R10.8 rift: play ra_riftshot -> e87 sc=15.1
+R10.8 rift: play ra_chalkrune [rn_hinder] sc=7.5
+R10.8 rift: play ra_shardfall -> e87 sc=15.0
+R10.9 -: STATE rift 4/62 b11 inc29, popidol DEAD | Morrgan (Serpent) 183/338 {overgrown:1 poison:3 strength:4 weak:1 vulnerable:1} [Venom Fang 10]
+R10.9 rift: play ra_shardfall -> e87 sc=8.0

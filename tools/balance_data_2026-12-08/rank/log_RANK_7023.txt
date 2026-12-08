@@ -1,0 +1,291 @@
+R1.1 -: STATE gladiator 70/70 b0 inc0, acolyte 61/61 b0 inc6 | Nightshade 27/27 {} [Toxic Bloom ], Dewdrop Lily 24/24 {} [Petal Slap 5]
+R1.1 gladiator: play gcounterattack -> e21 sc=9.0
+R1.1 gladiator: play gcounterattack -> e21 sc=6.6
+R1.1 gladiator: play gshieldbash -> e21 sc=4.3
+R1.1 gladiator: play gquickjab -> e21 sc=16.9
+R1.1 acolyte: play tentacleguard sc=7.2
+R1.1 acolyte: play corruptstrike -> e22 sc=4.2
+R1.1 acolyte: play corruptstrike -> e22 sc=3.0
+R1.2 -: STATE gladiator 70/70 b0 inc0, acolyte 61/61 b0 inc0 | Dewdrop Lily 12/24 {} [Dew Mend ]
+R1.2 gladiator: play gcounterattack -> e22 sc=9.0
+R1.2 gladiator: play gcrowdfav sc=6.4
+R1.2 gladiator: play gdefstance sc=0.9
+R1.2 acolyte: play ac2_drone -> e22 sc=267.6
+R1.2 gladiator: pick gveteran
+R1.2 acolyte: pick ac2_chorus
+R2.2 -: event anomaly n1 buttons 1 phase event
+R2.2 -: event anomaly n2 buttons 44 phase event
+R2.2 -: event anomaly n3 buttons 44 phase event
+R2.2 -: event anomaly n4 buttons 44 phase event
+R2.2 -: event anomaly n5 buttons 43 phase event
+R2.2 -: event anomaly n6 buttons 42 phase event
+R2.2 -: event anomaly n7 buttons 42 phase event
+R2.2 -: event anomaly n8 buttons 41 phase event
+R2.2 -: event anomaly n9 buttons 41 phase event
+R2.2 -: event anomaly n10 buttons 39 phase event
+R2.2 -: event anomaly n11 buttons 39 phase event
+R2.2 -: event anomaly n12 buttons 39 phase event
+R2.2 -: event anomaly n13 buttons 39 phase event
+R2.2 -: event anomaly n14 buttons 38 phase event
+R2.2 -: event anomaly n15 buttons 27 phase event
+R2.2 -: event anomaly n16 buttons 17 phase event
+R2.2 -: event anomaly n17 buttons 17 phase event
+R2.2 -: event anomaly n18 buttons 17 phase event
+R2.2 -: event anomaly n19 buttons 17 phase event
+R2.2 -: event anomaly n20 buttons 17 phase event
+R2.2 -: event anomaly n21 buttons 16 phase event
+R2.2 -: event anomaly n22 buttons 16 phase event
+R2.2 -: event anomaly n23 buttons 16 phase event
+R2.2 -: event anomaly n24 buttons 16 phase event
+R2.2 -: event anomaly n25 buttons 15 phase event
+R2.2 -: event anomaly n26 buttons 15 phase event
+R2.2 -: event anomaly n27 buttons 15 phase event
+R2.2 -: event anomaly n28 buttons 14 phase event
+R2.2 -: event anomaly n29 buttons 12 phase event
+R2.2 -: event anomaly n30 buttons 11 phase event
+R2.2 -: event anomaly n31 buttons 11 phase event
+R2.2 -: event anomaly n32 buttons 10 phase event
+R2.2 -: event anomaly n33 buttons 9 phase event
+R2.2 -: event anomaly n34 buttons 8 phase event
+R2.2 -: event anomaly n35 buttons 7 phase event
+R2.2 -: event anomaly n36 buttons 6 phase event
+R2.2 -: event anomaly n37 buttons 6 phase event
+R2.2 -: event anomaly n38 buttons 5 phase event
+R2.2 -: event anomaly n39 buttons 5 phase event
+R2.2 -: event anomaly n40 buttons 5 phase event
+R3.1 -: STATE gladiator 70/70 b0 inc23, acolyte 61/61 b0 inc0 | Bramblefist Vine 62/62 {} [Wild Swing 13], Dewdrop Lily 34/34 {} [Petal Slap 7]
+R3.1 gladiator: play gdefstance sc=16.3
+R3.1 gladiator: play gcounterattack -> e28 sc=17.0
+R3.1 gladiator: play gquickjab -> e28 sc=7.3
+R3.1 gladiator: play gcrowdfav sc=6.4
+R3.1 acolyte: play abyssalward -> knight sc=8.1
+R3.1 acolyte: play ac2_drone -> e28 sc=4.9
+R3.1 acolyte: play corruptstrike -> e28 sc=3.0
+R3.1 acolyte: play ac2_festering -> e28 sc=2.2
+R3.2 -: STATE gladiator 63/70 b0 inc18, acolyte 61/61 b0 inc0 | Bramblefist Vine 19/62 {} [Twin Lash 8], Dewdrop Lily 34/34 {} [Morning Dew ]
+R3.2 gladiator: play gshieldup sc=14.0
+R3.2 gladiator: play gcounterattack -> e28 sc=52.9
+R3.2 gladiator: play gshieldbash -> e27 sc=10.9
+R3.2 gladiator: play gveteran sc=7.7
+R3.2 acolyte: play harbinger -> e27 sc=289.6
+R3.2 gladiator: pick gunshaken
+R3.2 acolyte: pick thousandeyes
+R4.1 -: STATE gladiator 63/70 b0 inc21, acolyte 61/61 b0 inc26 | Sunpetal Sage 31/31 {} [Sunbeam 12], Briarblade 107/107 {} [Thorn Lunge 17], Thornblade 107/107 {} [Whirling Thorns 9]
+R4.1 gladiator: play gshieldup sc=13.9
+R4.1 gladiator: play gcounterattack -> e35 sc=15.8
+R4.1 gladiator: play gcounterattack -> e35 sc=49.1
+R4.1 acolyte: play thousandeyes -> e33 sc=18.6
+R4.1 acolyte: play eldritchbite -> e33 sc=9.6
+R4.1 acolyte: play tentacleguard sc=9.0
+R4.2 -: STATE gladiator 63/70 b0 inc22, acolyte 47/61 b0 inc19 | Briarblade 94/107 {} [Cross Cut 22], Thornblade 107/107 {} [Backstab 19]
+R4.2 gladiator: play gdefstance sc=17.3
+R4.2 gladiator: play gshieldup sc=12.6
+R4.2 gladiator: play gquickjab -> e33 sc=8.5
+R4.2 gladiator: play gveteran sc=7.7
+R4.2 gladiator: play gshieldup sc=4.2
+R4.2 acolyte: play harbinger -> e33 sc=32.7
+R4.2 acolyte: play voidgaze -> e34 sc=20.8
+R4.2 acolyte: play abyssalward -> eldritch sc=7.3
+R4.2 acolyte: play clarity sc=3.8
+R4.2 acolyte: play ac2_drone -> e33 sc=3.8
+R4.3 -: STATE gladiator 63/70 b0 inc0, acolyte 47/61 b0 inc8 | Briarblade 52/107 {} [Vine Parry ], Thornblade 107/107 {weak:1} [Venom Thorn 12]
+R4.3 gladiator: play gcounterattack -> e33 sc=12.8
+R4.3 gladiator: play gcrowdfav sc=7.6
+R4.3 acolyte: play harbinger -> e33 sc=31.5
+R4.3 acolyte: play eldritchbite -> e33 sc=14.2
+R4.3 acolyte: play tentacleguard sc=6.3
+R4.3 acolyte: play ac2_drone -> e34 sc=3.8
+R4.4 -: STATE gladiator 63/70 b0 inc12, acolyte 47/61 b0 inc14 | Thornblade 102/107 {strength:2} [Whirling Thorns 9]
+R4.4 gladiator: play gdefstance sc=16.2
+R4.4 gladiator: play gcounterattack -> e34 sc=18.2
+R4.4 gladiator: play gshieldbash -> e34 sc=14.2
+R4.4 acolyte: play voidgaze -> e34 sc=20.3
+R4.4 acolyte: play tentacleguard sc=11.7
+R4.4 acolyte: play ac2_festering -> e34 sc=8.4
+R4.4 acolyte: play ac2_chorus -> e34 sc=4.7
+R4.5 -: STATE gladiator 63/70 b0 inc0, acolyte 45/61 b0 inc34 | Briarblade 54/107 {} [Thorn Lunge 17], Thornblade 48/107 {weak:1} [Backstab 19]
+R4.5 gladiator: play gquickjab -> e33 sc=7.5
+R4.5 gladiator: play gdefstance sc=2.7
+R4.5 gladiator: play gshieldup sc=0.6
+R4.5 gladiator: play gshieldup sc=0.6
+R4.5 gladiator: play gshieldup sc=0.6
+R4.5 acolyte: play tentacleguard sc=26.7
+R4.5 acolyte: play abyssalward -> eldritch sc=13.3
+R4.5 acolyte: play ac2_chorus -> e33 sc=10.2
+R4.5 acolyte: play corruptstrike -> e33 sc=4.0
+R4.5 acolyte: play ac2_festering -> e33 sc=3.2
+R4.6 -: STATE gladiator 63/70 b0 inc37, acolyte 27/61 b0 inc0 | Briarblade 26/107 {} [Cross Cut 22], Thornblade 48/107 {} [Venom Thorn 12]
+R4.6 gladiator: play gcounterattack -> e33 sc=72.3
+R4.6 gladiator: play gcounterattack -> e34 sc=10.0
+R4.6 gladiator: play gcrowdfav sc=8.1
+R4.6 gladiator: play gshieldbash -> e34 sc=1.5
+R4.6 acolyte: play harbinger -> e34 sc=333.2
+R4.6 gladiator: pick c3_single
+R4.6 acolyte: pick ac2_hollowhymn
+R5.6 gladiator: upgrade c3_single
+R6.6 -: event hunt n1 buttons 4 phase event
+R6.1 -: STATE gladiator 63/70 b0 inc17, acolyte 50/61 b0 inc0 | Spirit of the Bear 189/189 {} [Crushing Paw 13]
+R6.1 gladiator: play gunshaken sc=23.6
+R6.1 gladiator: play gcounterattack -> e40 sc=14.6
+R6.1 gladiator: play gveteran sc=7.7
+R6.1 gladiator: play gquickjab -> e40 sc=10.3
+R6.1 acolyte: play ac2_chorus -> e40 sc=7.6
+R6.1 acolyte: play corruptstrike -> e40 sc=6.2
+R6.2 -: STATE gladiator 63/70 b0 inc0, acolyte 50/61 b0 inc0 | Spirit of the Bear 145/189 {} [Stand Your Ground ]
+R6.2 gladiator: play gcounterattack -> e40 sc=12.2
+R6.2 gladiator: play gdefstance sc=0.9
+R6.2 acolyte: play ac2_drone -> e40 sc=6.5
+R6.2 acolyte: play voidgaze -> e40 sc=5.8
+R6.2 acolyte: play ac2_festering -> e40 sc=4.4
+R6.2 acolyte: play clarity sc=1.3
+R6.3 -: STATE gladiator 63/70 b0 inc14, acolyte 50/61 b0 inc0 | Spirit of the Bear 119/189 b15 {weak:1 etaunt:1} [Maul 11]
+R6.3 gladiator: play gcounterattack -> e40 sc=22.2
+R6.3 gladiator: play gdefstance sc=14.2
+R6.3 gladiator: play gshieldbash -> e40 sc=13.3
+R6.3 gladiator: play gshieldstrike -> e40 sc=8.6
+R6.3 acolyte: play harbinger -> e40 sc=31.0
+R6.3 acolyte: play ac2_chorus -> e40 sc=11.2
+R6.3 acolyte: play eldritchbite -> e40 sc=10.5
+R6.3 acolyte: play abyssalward -> knight sc=4.8
+R6.3 acolyte: play ac2_festering -> e40 sc=3.2
+R6.3 acolyte: play thousandeyes -> e40 sc=1.1
+R6.4 -: STATE gladiator 63/70 b0 inc13, acolyte 50/61 b0 inc0 | Spirit of the Bear 25/189 {weak:1} [Crushing Paw 13]
+R6.4 gladiator: play gunshaken sc=19.0
+R6.4 gladiator: play gcounterattack -> e40 sc=19.0
+R6.4 gladiator: play gquickjab -> e40 sc=276.7
+R6.4 gladiator: pick gendurance
+R6.4 acolyte: pick eldritchrestraint
+R6.4 -: event hunt n2 buttons 4 phase event
+R6.1 -: STATE gladiator 63/70 b0 inc0, acolyte 50/61 b0 inc44 | Thorn Stalker 42/42 {} [Twin Thorns 6], Thorn Stalker 40/40 {} [Backstab 13], Thorn Stalker 40/40 {} [Backstab 13]
+R6.1 gladiator: play gshieldbash -> e45 sc=5.5
+R6.1 gladiator: play gquickjab -> e47 sc=4.3
+R6.1 gladiator: play gdefstance sc=2.2
+R6.1 acolyte: play tentacleguard sc=41.9
+R6.1 acolyte: play thousandeyes -> e47 sc=23.8
+R6.1 acolyte: play abyssalward -> eldritch sc=10.6
+R6.1 acolyte: play ac2_festering -> e47 sc=5.2
+R6.2 -: STATE gladiator 63/70 b0 inc0, acolyte 28/61 b0 inc27 | Thorn Stalker 36/42 {} [Fade into Leaves ], Thorn Stalker 40/40 {} [Twin Thorns 6], Thorn Stalker 29/40 {} [Backstab 13]
+R6.2 gladiator: play gcounterattack -> e45 sc=11.7
+R6.2 gladiator: play gveteran sc=9.4
+R6.2 acolyte: play harbinger -> e47 sc=141.1
+R6.2 acolyte: play tentacleguard sc=16.9
+R6.2 acolyte: play corruptstrike -> e45 sc=14.4
+R6.2 acolyte: play ac2_chorus -> e45 sc=17.9
+R6.3 -: STATE gladiator 63/70 b0 inc0, acolyte 28/61 b0 inc13 | Thorn Stalker 40/40 {} [Backstab 13]
+R6.3 gladiator: play gcounterattack -> e46 sc=13.0
+R6.3 gladiator: play gcrowdfav sc=8.1
+R6.3 gladiator: play gendurance sc=5.3
+R6.3 gladiator: play gunshaken sc=1.9
+R6.3 acolyte: play voidgaze -> e46 sc=21.3
+R6.3 acolyte: play eldritchbite -> e46 sc=10.0
+R6.3 acolyte: play ac2_hollowhymn sc=7.2
+R6.3 acolyte: play ac2_drone -> e46 sc=4.7
+R6.4 -: STATE gladiator 63/70 b0 inc0, acolyte 23/61 b0 inc9 | Thorn Stalker 10/40 {weak:1} [Backstab 13]
+R6.4 gladiator: play gcounterattack -> e46 sc=285.8
+R7.4 gladiator: upgrade gendurance
+R9.1 -: STATE gladiator 63/70 b0 inc0, acolyte 46/61 b0 inc0 | Thornhide Bush 67/67 {} [Bramble Taunt ], Bloodbloom Queen 238/238 {} [Bloodroot ]
+R9.1 gladiator: play gshieldbash -> e54 sc=5.5
+R9.1 gladiator: play gquickjab -> e54 sc=4.3
+R9.1 gladiator: play gdefstance sc=2.1
+R9.1 acolyte: play harbinger -> e54 sc=33.1
+R9.1 acolyte: play ac2_festering -> e54 sc=4.4
+R9.2 -: STATE gladiator 63/70 b0 inc30, acolyte 46/61 b0 inc0 | Thornhide Bush 67/67 b8 {etaunt:1} [Spiked Shell ], Bloodbloom Queen 191/238 b17 {} [Blood Harvest 30]
+R9.2 gladiator: play gshieldup sc=16.2
+R9.2 gladiator: play gshieldup sc=14.4
+R9.2 gladiator: play gendurance sc=10.2
+R9.2 gladiator: play gveteran sc=8.9
+R9.2 gladiator: play gcrowdfav sc=6.4
+R9.2 acolyte: play voidgaze -> e54 sc=28.9
+R9.2 acolyte: play corruptstrike -> e55 sc=9.0
+R9.2 acolyte: play ac2_chorus -> e55 sc=7.5
+R9.3 -: STATE gladiator 63/70 b5 inc9, acolyte 42/61 b0 inc0 | Thornhide Bush 51/67 b11 {} [Prickle 9], Bloodbloom Queen 191/238 {weak:1} [Royal Seedling ]
+R9.3 gladiator: play gcounterattack -> e54 sc=22.3
+R9.3 gladiator: play gunshaken sc=8.2
+R9.3 gladiator: play gshieldstrike -> e54 sc=22.6
+R9.3 acolyte: play harbinger -> e54 sc=27.6
+R9.3 acolyte: play corruptstrike -> e54 sc=16.6
+R9.3 acolyte: play ac2_chorus -> e54 sc=12.2
+R9.3 acolyte: play ac2_drone -> e54 sc=6.9
+R9.4 -: STATE gladiator 63/70 b5 inc31, acolyte 42/61 b0 inc9 | Thornhide Bush 51/67 {} [Thorn Ram 13], Bloodbloom Queen 63/238 b17 {} [Pollen Burst 15], Sprout 26/26 {c3summon:1} [Sap Mend ]
+R9.4 gladiator: play gshieldup sc=13.8
+R9.4 gladiator: play gshieldbash -> e56 sc=17.7
+R9.4 gladiator: play gshieldup sc=11.8
+R9.4 gladiator: play gquickjab -> e56 sc=7.3
+R9.4 gladiator: play gcrowdfav sc=6.4
+R9.4 acolyte: play voidgaze -> e54 sc=30.6
+R9.4 acolyte: play ac2_festering -> e56 sc=20.7
+R9.4 acolyte: play tentacleguard sc=10.0
+R9.4 acolyte: play eldritchrestraint sc=3.7
+R9.5 -: STATE gladiator 62/70 b10 inc16, acolyte 42/61 b0 inc2 | Thornhide Bush 51/67 {} [Thorn Ram 13], Bloodbloom Queen 64/238 {weak:1} [Bloodroot ]
+R9.5 gladiator: play gshieldbash -> e54 sc=13.7
+R9.5 gladiator: play gdefstance sc=8.9
+R9.5 gladiator: play gquickjab -> e54 sc=8.5
+R9.5 acolyte: play corruptstrike -> e54 sc=17.6
+R9.5 acolyte: play voidgaze -> e55 sc=9.9
+R9.5 acolyte: play ac2_drone -> e54 sc=5.7
+R9.5 acolyte: play tentacleguard sc=2.8
+R9.6 -: STATE gladiator 60/70 b5 inc34, acolyte 40/61 b0 inc1 | Thornhide Bush 51/67 {weak:1} [Bramble Taunt ], Bloodbloom Queen 10/238 b17 {} [Blood Harvest 30]
+R9.6 gladiator: play gunshaken sc=31.9
+R9.6 gladiator: play c3_single -> e55 sc=12.3
+R9.6 gladiator: play gcrowdfav sc=8.1
+R9.6 acolyte: play harbinger -> e54 sc=76.0
+R9.6 acolyte: play ac2_chorus -> e55 sc=11.6
+R9.6 acolyte: play ac2_festering -> e55 sc=5.3
+R9.7 -: STATE gladiator 59/70 b0 inc11, acolyte 39/61 b0 inc0 | Thornhide Bush 33/67 b8 {c3duel:6 etaunt:1} [Prickle 9]
+R9.7 gladiator: play gdefstance sc=15.3
+R9.7 gladiator: play gshieldbash -> e55 sc=17.0
+R9.7 gladiator: play gquickjab -> e55 sc=281.8
+R9.7 gladiator: pick gperfectdef
+R9.7 acolyte: pick voidgaze
+R10.1 -: STATE gladiator 59/70 b0 inc6, acolyte 39/61 b0 inc22 | Sunpetal Sage 46/46 {} [Solar Flare 6], Morrgan the Shapeshifter 338/338 {} [Flanking Pounce (weakened) 8]
+R10.1 gladiator: play gdefstance sc=9.1
+R10.1 gladiator: play gendurance sc=6.5
+R10.1 gladiator: play gcrowdfav sc=4.4
+R10.1 acolyte: play harbinger -> e62 sc=41.7
+R10.1 acolyte: play voidgaze -> e61 sc=23.4
+R10.1 acolyte: play ac2_chorus -> e62 sc=8.8
+R10.1 acolyte: play ac2_festering -> e62 sc=35.3
+R10.1 acolyte: play clarity sc=3.7
+R10.2 -: STATE gladiator 59/70 b0 inc0, acolyte 39/61 b0 inc10 | Morrgan the Shapeshifter 338/338 {weak:1} [Flanking Pounce (weakened) 8]
+R10.2 gladiator: play gcounterattack -> e61 sc=9.3
+R10.2 gladiator: play gveteran sc=6.9
+R10.2 acolyte: play tentacleguard sc=12.8
+R10.3 -: STATE gladiator 59/70 b0 inc10, acolyte 44/61 b0 inc15 | Morrgan (Serpent) 308/338 {shifting:1} [Venom Fang 10]
+R10.3 gladiator: play gperfectdef sc=21.8
+R10.3 acolyte: play corruptstrike -> e61 sc=22.7
+R10.3 acolyte: play tentacleguard sc=21.3
+R10.3 acolyte: play voidgaze -> e61 sc=14.3
+R10.3 acolyte: play ac2_drone -> e61 sc=5.9
+R10.3 acolyte: play abyssalward -> eldritch sc=1.0
+R10.4 -: STATE gladiator 54/70 b5 inc14, acolyte 44/61 b0 inc11 | Morrgan (Serpent) 276/338 {weak:1} [Venom Fang 10]
+R10.4 gladiator: play gunshaken sc=14.2
+R10.4 gladiator: play gshieldbash -> e61 sc=6.7
+R10.4 gladiator: play gcrowdfav sc=6.1
+R10.4 acolyte: play tentacleguard sc=19.9
+R10.5 -: STATE gladiator 47/70 b5 inc15, acolyte 42/61 b0 inc20 | Morrgan (Serpent) 252/338 {} [Venom Fang 10]
+R10.5 gladiator: play gperfectdef sc=15.9
+R10.6 -: STATE gladiator 38/70 b5 inc11, acolyte 24/61 b0 inc47 | Morrgan (Hawk) 248/338 {shifting:1 strength:4} [Diving Talons 12]
+R10.6 gladiator: play gunshaken sc=12.3
+R10.6 gladiator: play c3_single -> e61 sc=62.0
+R10.6 gladiator: play gshieldup sc=23.3
+R10.6 gladiator: play gquickjab -> e61 sc=13.6
+R10.6 gladiator: play gcrowdfav sc=5.6
+R10.6 acolyte: play tentacleguard sc=35.0
+R10.6 acolyte: play thousandeyes -> e61 sc=33.4
+R10.6 acolyte: play ac2_festering -> e61 sc=15.6
+R10.6 acolyte: play tentacleguard sc=7.9
+R10.7 -: STATE gladiator 30/70 b10 inc48, acolyte 23/61 b0 inc10 | Morrgan (Hawk) 187/338 {strength:4 c3duel:6} [Diving Talons 12]
+R10.7 gladiator: play gdefstance sc=33.8
+R10.7 gladiator: play gshieldup sc=34.6
+R10.8 -: STATE gladiator 10/70 b10 inc43, acolyte 13/61 b0 inc9 | Morrgan (Bear) 247/338 b28 {strength:4 c3duel:6 shifting:1} [Maul (weakened) 24]
+R10.8 gladiator: play gunshaken sc=65.2
+R10.8 gladiator: play gperfectdef sc=44.8
+R10.8 acolyte: play tentacleguard sc=57.2
+R10.8 acolyte: play voidgaze -> e61 sc=16.6
+R10.8 acolyte: play tentacleguard sc=9.3
+R10.8 acolyte: play ac2_drone -> e61 sc=4.1
+R10.8 acolyte: play voidgaze -> e61 sc=3.8
+R10.9 -: STATE gladiator 1/70 b5 inc42, acolyte 14/61 b0 inc8 | Morrgan (Bear) 247/338 b14 {strength:4 c3duel:6} [Maul (weakened) 24]
+R10.9 gladiator: play gshieldstrike -> e61 sc=11.3
+R10.9 gladiator: play gquickjab -> e61 sc=9.4
+R10.9 gladiator: play gshieldbash -> e61 sc=8.0

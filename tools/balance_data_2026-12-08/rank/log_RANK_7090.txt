@@ -1,0 +1,641 @@
+R1.1 -: STATE elemental 68/68 b3 inc14, melody 60/60 b3 inc0 | Avalanche Golem 66/66 b3 {} [Pummel 6], Golem Shaper 27/27 b3 {} [Shape Pebble ]
+R1.1 elemental: play efrostarmor -> mage sc=16.0
+R1.1 elemental: play embershot -> e22 sc=14.9
+R1.1 elemental: play sparkinit -> e22 sc=27.8
+R1.1 elemental: play manabarrier -> mage sc=4.5
+R1.1 elemental: play frostneedle -> e22 sc=0.6
+R1.1 melody: play sgpeptalk -> mage sc=5.1
+R1.1 melody: play sgcue -> mage sc=4.7
+R1.2 -: STATE elemental 68/68 b3 inc17, melody 60/60 b3 inc3 | Pebble Golem 20/20 b3 {c3summon:1} [Huddle ], Avalanche Golem 66/66 b3 {ice:2} [Avalanche 12], Golem Shaper 9/27 b3 {burn:1 ice:4} [Stone Shower 3]
+R1.2 elemental: play embershot -> e22 sc=65.9
+R1.2 elemental: play estaticarmor -> mage sc=20.0
+R1.2 elemental: play frostneedle -> e21 sc=26.1
+R1.2 elemental: play arcanepulse -> e21 sc=5.6
+R1.2 melody: play sgwarmsound sc=4.1
+R1.2 melody: play sgcue -> mage sc=3.5
+R1.2 melody: play sgcleansing -> mage sc=1.1
+R1.3 -: STATE elemental 68/68 b3 inc0, melody 60/60 b3 inc10 | Avalanche Golem 52/66 b3 {ice:4} [Rockslide 9]
+R1.3 elemental: play embershot -> e21 sc=13.5
+R1.3 elemental: play efirearmor -> singer sc=8.9
+R1.3 elemental: play sparkinit -> e21 sc=8.3
+R1.3 elemental: play arcanepulse -> e21 sc=6.1
+R1.3 elemental: play manabarrier -> singer sc=2.3
+R1.3 melody: play sgpeptalk -> mage sc=5.1
+R1.3 melody: play sgcue -> mage sc=3.0
+R1.4 -: STATE elemental 68/68 b3 inc15, melody 60/60 b3 inc0 | Avalanche Golem 33/66 b3 {ice:4 burn:4} [Avalanche 12]
+R1.4 elemental: play estaticarmor -> mage sc=20.1
+R1.4 elemental: play embershot -> e21 sc=19.9
+R1.4 elemental: play efrostarmor -> mage sc=30.1
+R1.4 elemental: play frostneedle -> e21 sc=4.3
+R1.4 elemental: play frostneedle -> e21 sc=14.3
+R1.4 melody: play sgpeptalk -> mage sc=5.1
+R1.4 melody: play sgcue -> mage sc=3.0
+R1.4 melody: play sgprelude -> singer sc=0.5
+R1.4 elemental: pick blazingheart
+R1.4 melody: pick sgsmallnote
+R2.4 -: event mine n1 buttons 1 phase event
+R2.4 -: event mine n2 buttons 2 phase event
+R2.4 -: event mine n3 buttons 2 phase event
+R3.4 -: event arena n1 buttons 3 phase event
+R3.1 -: STATE elemental 68/68 b3 inc0, melody 60/60 b3 inc9 | Boulder Hurler 35/35 b3 {} [Rolling Boulder 9], Dwarf Thane 123/123 b3 {} [War Horn ]
+R3.1 elemental: play efirearmor -> singer sc=16.3
+R3.1 elemental: play sparkinit -> e34 sc=13.4
+R3.1 elemental: play frostneedle -> e34 sc=27.0
+R3.1 melody: play sgpeptalk -> mage sc=5.1
+R3.1 melody: play sgcue -> mage sc=3.5
+R3.1 melody: play sgcleansing -> mage sc=1.6
+R3.2 -: STATE elemental 68/68 b3 inc15, melody 60/60 b3 inc20 | Boulder Hurler 35/35 b3 {burn:3 strength:1} [Boulder 11], Pebble Golem 20/20 b3 {c3summon:1 strength:1} [Huddle ], Dwarf Thane 117/123 b3 {ice:2} [Shield Throw 15]
+R3.2 elemental: play estaticarmor -> singer sc=20.8
+R3.2 elemental: play embershot -> e35 sc=19.9
+R3.2 elemental: play frostneedle -> e35 sc=27.5
+R3.2 elemental: play blazingheart sc=14.0
+R3.2 elemental: play arcanepulse -> e35 sc=5.5
+R3.2 melody: play sgwarmsound sc=13.6
+R3.2 melody: play sgsoftchord -> singer sc=6.1
+R3.2 melody: play sgcue -> mage sc=3.5
+R3.3 -: STATE elemental 68/68 b3 inc25, melody 60/60 b3 inc2 | Boulder Hurler 1/35 b13 {burn:4 strength:1 ice:6} [Gravel Spray 3], Pebble Golem 20/20 b18 {c3summon:1 strength:1 ice:4} [Rock Guard ], Dwarf Thane 117/123 b13 {ice:6} [Hammerfall 21]
+R3.3 elemental: play estaticarmor -> mage sc=17.7
+R3.3 elemental: play efirearmor -> mage sc=14.3
+R3.3 elemental: play embershot -> e37 sc=7.4
+R3.3 elemental: play embershot -> e37 sc=7.1
+R3.3 elemental: play arcanepulse -> e37 sc=5.4
+R3.3 melody: play sgsoftchord -> mage sc=4.3
+R3.3 melody: play sgcue -> mage sc=3.0
+R3.4 -: STATE elemental 67/68 b3 inc17, melody 60/60 b3 inc9 | Pebble Golem 12/20 b3 {c3summon:1 strength:1 ice:4 burn:3} [Pebble Taunt ], Dwarf Thane 117/123 b4 {ice:6 burn:3} [Shield Throw 15]
+R3.4 elemental: play efrostarmor -> mage sc=13.5
+R3.4 elemental: play sparkinit -> e37 sc=10.9
+R3.4 elemental: play frostneedle -> e37 sc=8.0
+R3.4 elemental: play manabarrier -> mage sc=7.5
+R3.4 elemental: play frostneedle -> e34 sc=3.4
+R3.4 melody: play sgsoftchord -> singer sc=6.1
+R3.4 melody: play sgpeptalk -> mage sc=5.1
+R3.4 melody: play sgprelude -> mage sc=4.6
+R3.4 melody: play sgcue -> mage sc=3.0
+R3.4 melody: play sgsoftchord -> singer sc=2.1
+R3.4 melody: play sgcleansing -> mage sc=1.1
+R3.4 melody: play sghum -> mage sc=0.6
+R3.5 -: STATE elemental 67/68 b3 inc0, melody 60/60 b3 inc0 | Dwarf Thane 114/123 b13 {burn:2 strength:2} [Hammerfall 21]
+R3.5 elemental: play frostneedle -> e34 sc=14.1
+R3.5 elemental: play estaticarmor -> mage sc=11.6
+R3.5 elemental: play efirearmor -> mage sc=22.8
+R3.5 elemental: play arcanepulse -> e34 sc=6.1
+R3.5 melody: play sgpeptalk -> mage sc=5.1
+R3.5 melody: play sgcue -> mage sc=3.0
+R3.5 melody: play sghum -> mage sc=1.1
+R3.6 -: STATE elemental 68/68 b3 inc0, melody 60/60 b3 inc0 | Dwarf Thane 103/123 b3 {ice:2 burn:1 strength:2} [War Horn ]
+R3.6 elemental: play embershot -> e34 sc=19.9
+R3.6 elemental: play sparkinit -> e34 sc=12.8
+R3.6 elemental: play frostneedle -> e34 sc=26.0
+R3.6 elemental: play embershot -> e34 sc=8.1
+R3.6 melody: play sgcue -> mage sc=3.0
+R3.6 melody: play sgprelude -> mage sc=0.5
+R3.6 melody: play sgcleansing -> mage sc=1.6
+R3.7 -: STATE elemental 68/68 b3 inc28, melody 60/60 b3 inc0 | Dwarf Shield-Bearer 25/25 b3 {c3summon:1 strength:1} [Shield Wall ], Dwarf Thane 61/123 b3 {ice:4 burn:6 strength:2} [Hammerfall 21]
+R3.7 elemental: play efrostarmor -> mage sc=17.9
+R3.7 elemental: play embershot -> e43 sc=16.9
+R3.7 elemental: play sparkinit -> e43 sc=28.3
+R3.7 elemental: play manabarrier -> mage sc=8.4
+R3.7 elemental: play frostneedle -> e43 sc=2.3
+R3.7 melody: play sgwarmsound sc=5.7
+R3.7 melody: play sgpeptalk -> mage sc=5.1
+R3.7 melody: play sgcue -> mage sc=3.0
+R3.7 melody: play sgcleansing -> mage sc=0.6
+R3.7 melody: play sgsoftchord -> mage sc=2.4
+R3.8 -: STATE elemental 66/68 b3 inc20, melody 60/60 b3 inc10 | Dwarf Shield-Bearer 2/25 b10 {c3summon:1 strength:1 burn:1 ice:4 bulwark:20} [Over Here! ], Dwarf Thane 55/123 b3 {ice:6 burn:5 strength:2} [Shield Throw 15]
+R3.8 elemental: play embershot -> e43 sc=23.6
+R3.8 elemental: play estaticarmor -> mage sc=20.8
+R3.8 elemental: play frostneedle -> e34 sc=26.6
+R3.8 elemental: play efirearmor -> mage sc=7.7
+R3.8 elemental: play arcanepulse -> e34 sc=6.0
+R3.8 melody: play sgsoftchord -> singer sc=6.2
+R3.8 melody: play sgprelude -> singer sc=4.5
+R3.8 melody: play sgcue -> mage sc=3.0
+R3.8 melody: play sghum -> mage sc=2.1
+R3.9 -: STATE elemental 68/68 b3 inc28, melody 60/60 b3 inc0 | Dwarf Thane 43/123 b9 {ice:8 burn:10 strength:2} [Hammerfall 21]
+R3.9 elemental: play frostneedle -> e34 sc=61.8
+R3.9 elemental: play embershot -> e34 sc=16.0
+R3.9 elemental: play sparkinit -> e34 sc=27.8
+R3.9 elemental: play arcanepulse -> e34 sc=6.1
+R3.9 melody: play sgpeptalk -> mage sc=5.1
+R3.9 melody: play sgcue -> mage sc=3.0
+R3.9 melody: play sgcleansing -> mage sc=1.6
+R3.10 -: STATE elemental 68/68 b3 inc0, melody 60/60 b3 inc0 | Dwarf Thane 14/123 b3 {burn:11 strength:2} [War Horn ]
+R3.10 elemental: play embershot -> e34 sc=270.8
+R3.10 elemental: pick infernospiral
+R3.10 melody: pick sgpolyphony
+R4.10 -: event anomaly n1 buttons 1 phase event
+R4.10 -: event anomaly n2 buttons 48 phase event
+R4.10 -: event anomaly n3 buttons 48 phase event
+R4.10 -: event anomaly n4 buttons 47 phase event
+R4.10 -: event anomaly n5 buttons 47 phase event
+R4.10 -: event anomaly n6 buttons 46 phase event
+R4.10 -: event anomaly n7 buttons 47 phase event
+R4.10 -: event anomaly n8 buttons 47 phase event
+R4.10 -: event anomaly n9 buttons 46 phase event
+R4.10 -: event anomaly n10 buttons 46 phase event
+R4.10 -: event anomaly n11 buttons 46 phase event
+R4.10 -: event anomaly n12 buttons 46 phase event
+R4.10 -: event anomaly n13 buttons 33 phase event
+R4.10 -: event anomaly n14 buttons 22 phase event
+R4.10 -: event anomaly n15 buttons 22 phase event
+R4.10 -: event anomaly n16 buttons 22 phase event
+R4.10 -: event anomaly n17 buttons 22 phase event
+R4.10 -: event anomaly n18 buttons 20 phase event
+R4.10 -: event anomaly n19 buttons 20 phase event
+R4.10 -: event anomaly n20 buttons 20 phase event
+R4.10 -: event anomaly n21 buttons 20 phase event
+R4.10 -: event anomaly n22 buttons 19 phase event
+R4.10 -: event anomaly n23 buttons 17 phase event
+R4.10 -: event anomaly n24 buttons 15 phase event
+R4.10 -: event anomaly n25 buttons 15 phase event
+R4.10 -: event anomaly n26 buttons 14 phase event
+R4.10 -: event anomaly n27 buttons 14 phase event
+R4.10 -: event anomaly n28 buttons 14 phase event
+R4.10 -: event anomaly n29 buttons 13 phase event
+R4.10 -: event anomaly n30 buttons 12 phase event
+R4.10 -: event anomaly n31 buttons 10 phase event
+R4.10 -: event anomaly n32 buttons 9 phase event
+R4.10 -: event anomaly n33 buttons 9 phase event
+R4.10 -: event anomaly n34 buttons 9 phase event
+R4.10 -: event anomaly n35 buttons 9 phase event
+R4.10 -: event anomaly n36 buttons 9 phase event
+R4.10 -: event anomaly n37 buttons 9 phase event
+R4.10 -: event anomaly n38 buttons 9 phase event
+R4.10 -: event anomaly n39 buttons 9 phase event
+R4.10 -: event anomaly n40 buttons 6 phase event
+R5.1 -: STATE elemental 68/68 b3 inc11, melody 60/60 b3 inc29 | Grimhorn 182/182 b3 {mounted:1} [Trample 22], Brann Frostbeard 78/78 b3 {} [Spot Prey 11]
+R5.1 elemental: play efirearmor -> singer sc=18.6
+R5.1 elemental: play shatterpoint -> e54 sc=14.2
+R5.1 elemental: play sparkinit -> e54 sc=27.3
+R5.1 elemental: play manabarrier -> singer sc=7.0
+R5.1 elemental: play embershot -> e54 sc=6.4
+R5.1 melody: play sgmetronome sc=7.9
+R5.1 melody: play sgsoftchord -> singer sc=6.8
+R5.1 melody: play sgcue -> mage sc=4.7
+R5.1 melody: play sgcleansing -> mage sc=1.7
+R5.1 melody: play sgpolyphony sc=7.3
+R5.2 -: STATE elemental 38/68 b3 inc21, melody 60/60 b3 inc21 | Grimhorn 157/182 b3 {mounted:1 burn:3} [Tusk Sweep 14], Brann Frostbeard 78/78 b3 {} [Spear Toss 14]
+R5.2 elemental: play efrostarmor -> mage sc=19.8
+R5.2 elemental: play ekindle -> e54 sc=16.0
+R5.2 elemental: play blazingheart sc=10.1
+R5.2 elemental: play embershot -> e54 sc=8.9
+R5.2 elemental: play frostneedle -> e54 sc=5.4
+R5.2 melody: play sgmetronome sc=8.7
+R5.2 melody: play sgsoftchord -> singer sc=6.8
+R5.2 melody: play sgsoftchord -> singer sc=6.4
+R5.2 melody: play sghum -> mage sc=6.0
+R5.2 melody: play sghum -> mage sc=5.7
+R5.2 melody: play sgcue -> mage sc=3.5
+R5.3 -: STATE elemental 45/68 b3 inc0, melody 56/60 b3 inc0 | Grimhorn 138/182 b3 {mounted:1 burn:7 ice:6} [Bellow ], Brann Frostbeard 78/78 b3 {ice:2} [War Horn ]
+R5.3 elemental: play embershot -> e54 sc=16.9
+R5.3 elemental: play frostneedle -> e54 sc=13.4
+R5.3 elemental: play sparkinit -> e54 sc=26.3
+R5.3 elemental: play arcanepulse -> e54 sc=6.0
+R5.3 melody: play sgsmallnote -> mage sc=10.3
+R5.3 melody: play sgpeptalk -> mage sc=5.1
+R5.3 melody: play sgcue -> mage sc=3.0
+R5.3 melody: play sgcleansing -> mage sc=1.7
+R5.3 melody: play sghum -> mage sc=4.9
+R5.3 melody: play sgcleansing -> mage sc=1.2
+R5.4 -: STATE elemental 57/68 b3 inc13, melody 56/60 b3 inc32 | Grimhorn 106/182 b25 {mounted:1 burn:8 ice:8 strength:1} [Trample 22], Brann Frostbeard 78/78 b13 {ice:2 strength:1} [Spot Prey 11]
+R5.4 elemental: play frostneedle -> e54 sc=72.0
+R5.4 elemental: play efirearmor -> mage sc=14.7
+R5.4 elemental: play shatterpoint -> e54 sc=13.3
+R5.4 elemental: play ekindle -> e54 sc=9.2
+R5.4 elemental: play embershot -> e54 sc=8.8
+R5.4 melody: play sgsmallnote -> mage sc=8.8
+R5.4 melody: play sgpeptalk -> singer sc=5.1
+R5.4 melody: play sghum -> singer sc=4.2
+R5.4 melody: play sgcue -> mage sc=3.0
+R5.5 -: STATE elemental 65/68 b3 inc17, melody 60/60 b3 inc26 | Grimhorn 80/182 b3 {mounted:1 burn:12 strength:1} [Tusk Sweep 14], Brann Frostbeard 78/78 b3 {ice:2 strength:1 burn:3} [Spear Toss 14]
+R5.5 elemental: play efirearmor -> singer sc=18.7
+R5.5 elemental: play efrostarmor -> singer sc=17.2
+R5.5 elemental: play sparkinit -> e54 sc=28.4
+R5.5 elemental: play manabarrier -> mage sc=8.1
+R5.5 elemental: play embershot -> e54 sc=8.0
+R5.5 melody: play sgsoftchord -> singer sc=6.6
+R5.5 melody: play sgsoftchord -> mage sc=6.5
+R5.5 melody: play sghum -> mage sc=3.3
+R5.5 melody: play sgcue -> mage sc=3.0
+R5.5 melody: play sgcleansing -> mage sc=1.7
+R5.5 melody: play sgcleansing -> mage sc=1.7
+R5.5 melody: play sgsoftchord -> singer sc=5.6
+R5.6 -: STATE elemental 65/68 b3 inc0, melody 59/60 b3 inc0 | Grimhorn 46/182 b3 {mounted:1 burn:18 ice:2 strength:1} [Bellow ], Brann Frostbeard 75/78 b3 {ice:2 strength:1 burn:2} [War Horn ]
+R5.6 elemental: play embershot -> e54 sc=13.5
+R5.6 elemental: play shatterpoint -> e54 sc=12.1
+R5.6 elemental: play arcanepulse -> e54 sc=6.0
+R5.6 elemental: play frostneedle -> e54 sc=5.9
+R5.6 elemental: play frostneedle -> e55 sc=5.0
+R5.6 melody: play sgpeptalk -> mage sc=5.1
+R5.6 melody: play sghum -> mage sc=3.2
+R5.6 melody: play sgcue -> mage sc=3.0
+R5.6 melody: play sgcleansing -> mage sc=1.7
+R5.6 melody: play sgcleansing -> mage sc=1.7
+R5.6 melody: play sghum -> singer sc=1.1
+R5.7 -: STATE elemental 68/68 b3 inc16, melody 60/60 b3 inc36 | Grimhorn 1/182 b25 {mounted:1 burn:19 ice:4 strength:2} [Trample 22], Brann Frostbeard 72/78 b13 {ice:4 strength:2 burn:1} [Spot Prey 11]
+R5.7 elemental: play efirearmor -> singer sc=20.3
+R5.7 elemental: play shatterpoint -> e55 sc=16.1
+R5.7 elemental: play sparkinit -> e55 sc=27.3
+R5.7 elemental: play ekindle -> e55 sc=8.0
+R5.7 elemental: play arcanepulse -> e55 sc=6.0
+R5.7 melody: play sgsoftchord -> singer sc=8.2
+R5.7 melody: play sgsoftchord -> singer sc=7.6
+R5.7 melody: play sgpeptalk -> mage sc=5.1
+R5.7 melody: play sgcue -> mage sc=3.0
+R5.8 -: STATE elemental 68/68 b3 inc22, melody 60/60 b3 inc11 | Brann Frostbeard 46/78 b3 {ice:4 strength:4 burn:6 vulnerable:1} [Spear Toss 14]
+R5.8 elemental: play embershot -> e55 sc=22.5
+R5.8 elemental: play efrostarmor -> mage sc=13.8
+R5.8 elemental: play frostneedle -> e55 sc=8.9
+R5.8 elemental: play manabarrier -> mage sc=7.8
+R5.8 elemental: play frostneedle -> e55 sc=6.9
+R5.8 melody: play sgsoftchord -> singer sc=6.3
+R5.8 melody: play sgcue -> mage sc=3.0
+R5.8 melody: play sgcleansing -> mage sc=1.7
+R5.8 melody: play sgpeptalk -> mage sc=5.1
+R5.8 melody: play sgcleansing -> mage sc=1.7
+R5.8 melody: play sgsoftchord -> mage sc=6.2
+R5.9 -: STATE elemental 66/68 b3 inc0, melody 57/60 b3 inc0 | Brann Frostbeard 4/78 b3 {strength:4 burn:7} [Axe Chop 18]
+R5.9 elemental: play shatterpoint -> e55 sc=272.4
+R5.9 elemental: pick infernalmark
+R5.9 melody: pick sgcounterpoint
+R6.9 -: event guild n1 buttons 6 phase event
+R6.9 -: event guild n2 buttons 5 phase event
+R6.9 -: event guild n3 buttons 4 phase event
+R6.9 -: event guild n4 buttons 2 phase event
+R6.9 -: event guild n5 buttons 2 phase event
+R6.9 -: event guild n6 buttons 5 phase event
+R6.9 -: event guild n7 buttons 4 phase event
+R6.9 -: event guild n8 buttons 2 phase event
+R6.9 -: event guild n9 buttons 1 phase event
+R6.9 -: event guild n10 buttons 1 phase event
+R6.9 -: event guild n11 buttons 0 phase event
+R6.9 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R7.1 -: STATE elemental 68/68 b3 inc18, melody 60/60 b3 inc15 | Crystal Golem 57/57 b3 {} [Harden ], Dwarf Cutthroat 50/50 b3 {} [Ambush 13], Boulder Hurler 46/46 b3 {} [Rolling Boulder 11], Golem Shaper 31/31 b3 {} [Chisel 9], Runesmith Cleric 36/36 b3 {} [Rune Burst 5]
+R7.1 elemental: play blazingheart sc=17.9
+R7.1 elemental: play efrostarmor -> mage sc=16.4
+R7.1 elemental: play sparkinit -> e72 sc=26.9
+R7.1 elemental: play infernalmark -> e74 sc=18.7
+R7.1 elemental: play shatterpoint -> e72 sc=8.5
+R7.1 melody: play sgpolyphony sc=10.9
+R7.1 melody: play sgsoftchord -> singer sc=6.5
+R7.1 melody: play sgcue -> mage sc=4.7
+R7.1 melody: play sgcleansing -> mage sc=1.7
+R7.1 melody: play sgsoftchord -> mage sc=5.8
+R7.2 -: STATE elemental 64/68 b3 inc17, melody 55/60 b3 inc19 | Crystal Golem 57/57 b11 {ice:6 scorch:50} [Crystal Shard 11], Dwarf Cutthroat 39/50 b3 {ice:6} [Twin Axes 6], Boulder Hurler 46/46 b3 {ice:8} [Boulder 13], Golem Shaper 31/31 b3 {ice:6} [Stone Shower 4], Runesmith Cleric 36/36 b3 {ice:6} [Hammer Tap 7]
+R7.2 elemental: play efirearmor -> singer sc=15.0
+R7.2 elemental: play embershot -> e72 sc=9.5
+R7.2 elemental: play manabarrier -> mage sc=7.8
+R7.2 elemental: play thermalshock sc=5.8
+R7.2 elemental: play arcanepulse -> e72 sc=4.3
+R7.2 melody: play sgcounterpoint -> e70 sc=24.3
+R7.2 melody: play sgmetronome sc=8.7
+R7.2 melody: play sgsoftchord -> singer sc=6.9
+R7.2 melody: play sgpeptalk -> mage sc=5.1
+R7.2 melody: play sgcue -> mage sc=4.7
+R7.2 melody: play sgcleansing -> mage sc=1.7
+R7.2 melody: play sgmetronome sc=8.2
+R7.3 -: STATE elemental 59/68 b3 inc11, melody 50/60 b3 inc19 | Crystal Golem 57/57 b3 {ice:6 burn:3} [Crystal Shard 11], Dwarf Cutthroat 24/50 b3 {ice:6 burn:1} [Twin Axes 6], Boulder Hurler 35/46 b3 {ice:8 poison:7 vulnerable:1} [Rolling Boulder 11], Golem Shaper 31/31 b3 {ice:6} [Stone Shower 4], Runesmith Cleric 36/36 b3 {ice:6} [Rune of Mending ]
+R7.3 elemental: play frostneedle -> e70 sc=33.8
+R7.3 elemental: play embershot -> e70 sc=14.8
+R7.3 elemental: play efirearmor -> singer sc=10.0
+R7.3 elemental: play ekindle -> e74 sc=9.3
+R7.3 elemental: play frostneedle -> e73 sc=7.3
+R7.3 melody: play sgsoftchord -> mage sc=5.6
+R7.3 melody: play sgpeptalk -> mage sc=5.1
+R7.3 melody: play sghum -> singer sc=4.8
+R7.3 melody: play sghum -> mage sc=4.5
+R7.3 melody: play sgcue -> mage sc=3.5
+R7.3 melody: play sgsoftchord -> singer sc=3.3
+R7.4 -: STATE elemental 63/68 b3 inc3, melody 54/60 b3 inc5 | Crystal Golem 51/57 b3 {ice:6} [Harden ], Dwarf Cutthroat 43/50 b3 {ice:6 burn:3} [Smoke Bomb ], Golem Shaper 31/31 b3 {ice:6} [Shape Pebble ], Runesmith Cleric 33/36 b3 {ice:8 burn:1} [Rune Burst 5]
+R7.4 elemental: play shatterpoint -> e73 sc=25.3
+R7.4 elemental: play embershot -> e73 sc=16.2
+R7.4 elemental: play sparkinit -> e73 sc=26.6
+R7.4 elemental: play arcanepulse -> e73 sc=14.8
+R7.4 melody: play sgsmallnote -> singer sc=6.3
+R7.4 melody: play sgcue -> mage sc=3.0
+R7.4 melody: play sgcleansing -> mage sc=1.7
+R7.4 melody: play sgpeptalk -> singer sc=5.1
+R7.4 melody: play sgcleansing -> mage sc=1.7
+R7.4 melody: play sghum -> mage sc=0.6
+R7.5 -: STATE elemental 68/68 b3 inc18, melody 60/60 b3 inc14 | Crystal Golem 51/57 b11 {ice:6} [Crystal Shard 11], Pebble Golem 21/21 b3 {c3summon:1} [Pebble Toss 5], Dwarf Cutthroat 40/50 b7 {ice:6 burn:2 intangible:1} [Twin Axes 6], Golem Shaper 31/31 b3 {ice:6} [Stone Shower 4]
+R7.5 elemental: play shatterpoint -> e79 sc=14.8
+R7.5 elemental: play ekindle -> e72 sc=13.2
+R7.5 elemental: play embershot -> e79 sc=8.8
+R7.5 elemental: play embershot -> e79 sc=24.8
+R7.5 elemental: play manabarrier -> singer sc=7.7
+R7.5 melody: play sgsoftchord -> mage sc=6.1
+R7.5 melody: play sgsoftchord -> singer sc=6.1
+R7.5 melody: play sgcue -> mage sc=3.0
+R7.6 -: STATE elemental 67/68 b3 inc10, melody 60/60 b3 inc15 | Crystal Golem 51/57 b3 {ice:6} [Refract 5], Dwarf Cutthroat 39/50 b3 {ice:6 burn:4} [Ambush 13], Golem Shaper 31/31 b3 {ice:6} [Chisel 9]
+R7.6 elemental: play efirearmor -> singer sc=17.3
+R7.6 elemental: play frostneedle -> e72 sc=16.8
+R7.6 elemental: play sparkinit -> e72 sc=26.8
+R7.6 elemental: play arcanepulse -> e72 sc=6.0
+R7.6 elemental: play efrostarmor -> mage sc=1.6
+R7.6 melody: play sgsoftchord -> singer sc=6.1
+R7.6 melody: play sgpeptalk -> mage sc=5.1
+R7.6 melody: play sgcue -> mage sc=3.0
+R7.6 melody: play sgcleansing -> mage sc=1.7
+R7.6 melody: play sgsoftchord -> singer sc=2.1
+R7.6 melody: play sgcleansing -> mage sc=1.7
+R7.7 -: STATE elemental 67/68 b3 inc0, melody 60/60 b3 inc10 | Crystal Golem 51/57 b3 {burn:3} [Crystal Shard 11], Dwarf Cutthroat 17/50 b3 {ice:8 burn:5} [Twin Axes 6], Golem Shaper 31/31 b3 {ice:6} [Shape Pebble ]
+R7.7 elemental: play frostneedle -> e72 sc=22.8
+R7.7 elemental: play embershot -> e71 sc=11.9
+R7.7 elemental: play frostneedle -> e71 sc=8.7
+R7.7 elemental: play efrostarmor -> mage sc=0.5
+R7.7 melody: play sgpeptalk -> mage sc=5.1
+R7.7 melody: play sgcue -> mage sc=3.0
+R7.7 melody: play sgcleansing -> mage sc=1.7
+R7.7 melody: play sghum -> mage sc=1.1
+R7.8 -: STATE elemental 68/68 b3 inc12, melody 60/60 b3 inc9 | Crystal Golem 48/57 b3 {burn:2} [Refract 5], Pebble Golem 21/21 b3 {c3summon:1} [Pebble Toss 5], Golem Shaper 20/31 b3 {ice:8 burn:3} [Stone Shower 4]
+R7.8 elemental: play shatterpoint -> e83 sc=21.2
+R7.8 elemental: play sparkinit -> e83 sc=33.8
+R7.8 elemental: play efirearmor -> singer sc=30.7
+R7.8 elemental: play embershot -> e71 sc=7.1
+R7.8 elemental: play ekindle -> e74 sc=8.5
+R7.8 melody: play sgcue -> mage sc=3.0
+R7.8 melody: play sgcleansing -> mage sc=1.7
+R7.8 melody: play sgcleansing -> mage sc=1.7
+R7.9 -: STATE elemental 68/68 b3 inc4, melody 60/60 b3 inc4 | Crystal Golem 43/57 b3 {burn:7} [Prism Guard ], Golem Shaper 4/31 b3 {ice:8 burn:6} [Stone Shower 4]
+R7.9 elemental: play embershot -> e71 sc=15.2
+R7.9 elemental: play frostneedle -> e74 sc=8.8
+R7.9 elemental: play efirearmor -> mage sc=1.2
+R7.9 elemental: play arcanepulse -> e74 sc=0.7
+R7.9 melody: play sgpeptalk -> mage sc=5.1
+R7.9 melody: play sgcue -> mage sc=3.0
+R7.9 melody: play sgcleansing -> mage sc=1.7
+R7.9 melody: play sgcleansing -> mage sc=1.7
+R7.10 -: STATE elemental 68/68 b3 inc0, melody 60/60 b3 inc10 | Crystal Golem 34/57 b8 {ice:2 burn:8} [Crystal Shard 11]
+R7.10 elemental: play efrostarmor -> singer sc=16.1
+R7.10 elemental: play embershot -> e74 sc=13.3
+R7.10 elemental: play sparkinit -> e74 sc=22.8
+R7.10 elemental: play frostneedle -> e74 sc=1.8
+R7.10 elemental: play ekindle -> e74 sc=4.6
+R7.10 melody: play sgpeptalk -> mage sc=5.1
+R7.10 melody: play sgcue -> mage sc=3.0
+R7.10 melody: play sgsoftchord -> singer sc=2.1
+R7.10 melody: play sgcleansing -> mage sc=1.7
+R7.11 -: STATE elemental 68/68 b3 inc10, melody 60/60 b3 inc0 | Crystal Golem 11/57 b3 {ice:8 burn:16} [Crystal Shard 11]
+R7.11 elemental: play shatterpoint -> e74 sc=264.9
+R7.11 elemental: pick chainflicker
+R7.11 melody: pick sgrefrain
+R8.1 -: STATE elemental 68/68 b3 inc17, melody 60/60 b3 inc7 | Granite Sentinel 66/66 b3 {} [Rumble ], Dwarf Slayer 59/59 b3 {} [Axe Cleave 14], Deep Delver Hexer 33/33 b3 {} [Lantern Curse ], Magma Golem 37/37 b3 {} [Eruption 5], Earthcaller 37/37 b3 {} [Tremor 4]
+R8.1 elemental: play efirearmor -> mage sc=17.0
+R8.1 elemental: play sparkinit -> e93 sc=12.4
+R8.1 elemental: play frostneedle -> e93 sc=27.0
+R8.1 elemental: play embershot -> e93 sc=6.4
+R8.1 elemental: play arcanepulse -> e93 sc=4.4
+R8.1 melody: play sgmetronome sc=8.7
+R8.1 melody: play sgsoftchord -> mage sc=6.3
+R8.1 melody: play sgsoftchord -> singer sc=5.0
+R8.1 melody: play sgcue -> mage sc=4.7
+R8.1 melody: play sgcleansing -> mage sc=1.6
+R8.1 melody: play sgcounterpoint -> e93 sc=13.8
+R8.2 -: STATE elemental 64/68 b3 inc26, melody 59/60 b3 inc4 | Granite Sentinel 27/66 b9 {ice:2 burn:3 poison:7 vulnerable:1 etaunt:1} [Slab Smash 11], Dwarf Slayer 59/59 b3 {burn:3} [Twin Axes 6], Deep Delver Hexer 33/33 b3 {} [Blasting Splash 6], Magma Golem 37/37 b3 {} [Cool Down ], Earthcaller 37/37 b3 {} [Stone Spike 11]
+R8.2 elemental: play blazingheart sc=26.7
+R8.2 elemental: play chainflicker sc=22.9
+R8.2 elemental: play efrostarmor -> mage sc=30.9
+R8.2 elemental: play manabarrier -> mage sc=6.2
+R8.2 elemental: play embershot -> e93 sc=5.3
+R8.2 melody: play sgpolyphony sc=8.8
+R8.2 melody: play sgmetronome sc=8.7
+R8.2 melody: play sgcue -> mage sc=4.7
+R8.2 melody: play sgpeptalk -> mage sc=4.6
+R8.2 melody: play sgsoftchord -> mage sc=3.7
+R8.2 melody: play sgsmallnote -> mage sc=0.7
+R8.3 -: STATE elemental 67/68 b3 inc11, melody 58/60 b3 inc18 | Dwarf Slayer 54/59 b3 {burn:2 ice:4} [Twin Axes 6], Deep Delver Hexer 31/33 b3 {ice:2} [Pickaxe 10], Magma Golem 37/37 b11 {ice:2} [Magma Bolt 12], Earthcaller 37/37 b3 {ice:2} [Tremor 4]
+R8.3 elemental: play shatterpoint -> e95 sc=18.9
+R8.3 elemental: play infernalmark -> e95 sc=14.1
+R8.3 elemental: play ekindle -> e95 sc=8.8
+R8.3 elemental: play thermalshock sc=7.0
+R8.3 elemental: play frostneedle -> e94 sc=8.1
+R8.3 melody: play sgpeptalk -> singer sc=5.1
+R8.3 melody: play sgcue -> mage sc=4.7
+R8.3 melody: play sghum -> singer sc=2.7
+R8.3 melody: play sgcleansing -> mage sc=1.7
+R8.3 melody: play sgcleansing -> mage sc=1.7
+R8.3 melody: play sgsoftchord -> singer sc=6.9
+R8.4 -: STATE elemental 68/68 b3 inc33, melody 49/60 b3 inc5 | Dwarf Slayer 27/59 b3 {burn:4 ice:6 scorch:50} [Axe Cleave 14], Deep Delver Hexer 28/33 b3 {ice:6 burn:1} [Pickaxe 10], Magma Golem 37/37 b3 {ice:4} [Eruption 5], Earthcaller 37/37 b3 {ice:4} [Stone Spike 11]
+R8.4 elemental: play chainflicker sc=22.3
+R8.4 elemental: play embershot -> e95 sc=19.2
+R8.4 elemental: play frostneedle -> e92 sc=30.8
+R8.4 elemental: play sparkinit -> e95 sc=20.3
+R8.4 elemental: play efirearmor -> mage sc=9.9
+R8.4 melody: play sgsoftchord -> mage sc=6.6
+R8.4 melody: play sgsoftchord -> mage sc=6.3
+R8.4 melody: play sghum -> singer sc=4.9
+R8.4 melody: play sghum -> singer sc=4.6
+R8.4 melody: play sgcue -> mage sc=3.5
+R8.4 melody: play sgcleansing -> mage sc=1.7
+R8.4 melody: play sgsoftchord -> mage sc=3.5
+R8.5 -: STATE elemental 67/68 b3 inc13, melody 54/60 b3 inc5 | Deep Delver Hexer 24/33 b3 {ice:6 burn:3} [Pickaxe 10], Magma Golem 34/37 b3 {ice:6 burn:1} [Eruption 5], Earthcaller 37/37 b3 {ice:4} [Call Pebbles ]
+R8.5 elemental: play shatterpoint -> e94 sc=15.9
+R8.5 elemental: play embershot -> e94 sc=12.8
+R8.5 elemental: play frostneedle -> e96 sc=9.8
+R8.5 elemental: play manabarrier -> mage sc=7.5
+R8.5 elemental: play arcanepulse -> e96 sc=5.5
+R8.5 melody: play sgsmallnote -> singer sc=6.5
+R8.5 melody: play sgpeptalk -> mage sc=5.1
+R8.5 melody: play sgcue -> mage sc=3.5
+R8.5 melody: play sgcleansing -> mage sc=1.7
+R8.5 melody: play sgcleansing -> mage sc=1.7
+R8.5 melody: play sgsoftchord -> mage sc=4.5
+R8.6 -: STATE elemental 67/68 b3 inc4, melody 57/60 b3 inc4 | Pebble Golem 24/24 b3 {c3summon:1} [Huddle ], Deep Delver Hexer 2/33 b3 {ice:6 burn:4} [Mine Gas ], Magma Golem 33/37 b3 {ice:6} [Cool Down ], Earthcaller 28/37 b3 {ice:6 burn:1} [Tremor 4]
+R8.6 elemental: play chainflicker sc=30.1
+R8.6 elemental: play ekindle -> e96 sc=13.1
+R8.6 elemental: play efrostarmor -> singer sc=25.1
+R8.6 elemental: play arcanepulse -> e92 sc=6.0
+R8.6 melody: play sghum -> singer sc=3.2
+R8.6 melody: play sgcue -> mage sc=3.0
+R8.6 melody: play sgcleansing -> mage sc=1.7
+R8.6 melody: play sgpeptalk -> mage sc=5.1
+R8.6 melody: play sgsmallnote -> mage sc=1.0
+R8.7 -: STATE elemental 68/68 b3 inc15, melody 60/60 b3 inc10 | Pebble Golem 24/24 b8 {c3summon:1} [Pebble Toss 5], Magma Golem 17/37 b11 {ice:6} [Magma Bolt 12], Earthcaller 24/37 b3 {ice:8 burn:3} [Stone Spike 11]
+R8.7 elemental: play frostneedle -> e96 sc=27.0
+R8.7 elemental: play shatterpoint -> e96 sc=65.2
+R8.7 elemental: play efirearmor -> mage sc=13.4
+R8.7 elemental: play embershot -> e92 sc=7.0
+R8.7 elemental: play manabarrier -> mage sc=2.2
+R8.7 melody: play sgpeptalk -> mage sc=5.1
+R8.7 melody: play sgcue -> mage sc=3.0
+R8.7 melody: play sgcleansing -> mage sc=1.7
+R8.7 melody: play sgrefrain sc=0.7
+R8.8 -: STATE elemental 67/68 b3 inc10, melody 60/60 b3 inc0 | Magma Golem 15/37 b3 {ice:6 burn:4} [Magma Bolt 12]
+R8.8 elemental: play embershot -> e92 sc=280.7
+R8.8 elemental: pick lightrepeater
+R8.8 melody: pick sglullaby
+R9.1 -: STATE elemental 67/68 b3 inc30, melody 60/60 b3 inc24 | Dwarf Crossbowman 47/47 b3 {} [Armor-Piercing Bolt 16], Boulder Hurler 56/56 b3 {} [Rolling Boulder 16], Earthcaller 56/56 b3 {} [Stone Spike 14]
+R9.1 elemental: play lightrepeater sc=18.5
+R9.1 elemental: play embershot -> e110 sc=11.2
+R9.1 elemental: play blazingheart sc=9.5
+R9.1 elemental: play embershot -> e110 sc=7.2
+R9.1 elemental: play sparkinit -> e110 sc=5.3
+R9.1 melody: play sgmetronome sc=8.7
+R9.1 melody: play sgmetronome sc=8.7
+R9.1 melody: play sgpeptalk -> mage sc=5.1
+R9.1 melody: play sgcue -> mage sc=4.7
+R9.1 melody: play sghum -> mage sc=1.5
+R9.2 -: STATE elemental 44/68 b3 inc9, melody 39/60 b3 inc19 | Dwarf Crossbowman 24/47 b3 {burn:3 ice:2} [Bolt Spray 4], Boulder Hurler 54/56 b3 {ice:2} [Gravel Spray 5], Earthcaller 53/56 b3 {ice:2} [Stone Spike 14]
+R9.2 elemental: play efirearmor -> singer sc=18.0
+R9.2 elemental: play frostneedle -> e110 sc=13.1
+R9.2 elemental: play ekindle -> e110 sc=10.2
+R9.2 elemental: play infernalmark -> e110 sc=7.6
+R9.2 elemental: play arcanepulse -> e111 sc=3.4
+R9.2 melody: play sgpolyphony sc=17.9
+R9.2 melody: play sgcounterpoint -> e112 sc=28.8
+R9.2 melody: play sgcue -> mage sc=4.7
+R9.2 melody: play sgsoftchord -> mage sc=1.7
+R9.2 melody: play sgcleansing -> mage sc=1.2
+R9.2 melody: play sghum -> mage sc=5.0
+R9.3 -: STATE elemental 48/68 b3 inc0, melody 39/60 b3 inc33 | Dwarf Crossbowman 2/47 b3 {burn:8 ice:6 scorch:50} [Quarrel 17], Boulder Hurler 51/56 b3 {ice:4} [Rolling Boulder 16], Earthcaller 42/56 b3 {ice:4 poison:7 vulnerable:1} [Call Pebbles ]
+R9.3 elemental: play chainflicker sc=91.3
+R9.3 elemental: play shatterpoint -> e112 sc=22.3
+R9.3 elemental: play efrostarmor -> singer sc=11.8
+R9.3 elemental: play manabarrier -> singer sc=9.2
+R9.3 elemental: play frostneedle -> e112 sc=7.2
+R9.3 melody: play sgsmallnote -> singer sc=10.6
+R9.3 melody: play sgcue -> mage sc=4.7
+R9.3 melody: play sgsoftchord -> singer sc=2.3
+R9.3 melody: play sgcleansing -> mage sc=1.7
+R9.3 melody: play sghum -> mage sc=4.9
+R9.4 -: STATE elemental 56/68 b3 inc21, melody 47/60 b3 inc0 | Boulder Hurler 51/56 b3 {ice:6} [Boulder 19]
+R9.4 elemental: play shatterpoint -> e111 sc=24.0
+R9.4 elemental: play lightrepeater sc=23.0
+R9.4 elemental: play efirearmor -> mage sc=32.1
+R9.4 elemental: play embershot -> e111 sc=7.5
+R9.4 elemental: play thermalshock sc=7.0
+R9.4 melody: play sgpeptalk -> mage sc=5.1
+R9.4 melody: play sghum -> mage sc=4.9
+R9.4 melody: play sgcue -> mage sc=4.7
+R9.4 melody: play sgsoftchord -> mage sc=4.5
+R9.4 melody: play sgsoftchord -> mage sc=2.1
+R9.4 melody: play sgcleansing -> mage sc=1.7
+R9.5 -: STATE elemental 64/68 b3 inc18, melody 47/60 b3 inc9 | Boulder Hurler 10/56 b3 {ice:6 burn:7} [Rolling Boulder 16]
+R9.5 elemental: play sparkinit -> e111 sc=322.4
+R9.5 elemental: pick frozenecho
+R9.5 melody: skip reward sgloudnoise,sggracenote,sgwarmsound
+R10.1 -: STATE elemental 64/68 b3 inc16, melody 47/60 b3 inc0 | Vaelor, the Aegis Colossus 333/333 b3 {} [Raise Aegis 16]
+R10.1 elemental: play lightrepeater sc=19.5
+R10.1 elemental: play embershot -> e122 sc=11.2
+R10.1 elemental: play sparkinit -> e122 sc=6.3
+R10.1 elemental: play blazingheart sc=5.0
+R10.1 elemental: play infernalmark -> e122 sc=0.5
+R10.1 melody: play sgpolyphony sc=8.9
+R10.1 melody: play sghum -> singer sc=4.9
+R10.1 melody: play sghum -> mage sc=4.8
+R10.1 melody: play sgcue -> mage sc=4.7
+R10.1 melody: play sgsoftchord -> mage sc=3.8
+R10.1 melody: play sglullaby -> mage sc=1.6
+R10.2 -: STATE elemental 68/68 b3 inc0, melody 51/60 b3 inc0 | Vaelor, the Aegis Colossus 305/333 b3 aegis[25,25,25] {ice:2 scorch:50 aegis:25} [Charging (1/2) ]
+R10.2 elemental: play chainflicker sc=21.4
+R10.2 elemental: play thermalshock sc=14.3
+R10.2 elemental: play frozenecho sc=19.9
+R10.2 elemental: play embershot -> e122 sc=0.8
+R10.2 melody: play sgsmallnote -> singer sc=9.7
+R10.2 melody: play sgmetronome sc=8.7
+R10.2 melody: play sgpeptalk -> mage sc=5.1
+R10.2 melody: play sgcue -> mage sc=4.7
+R10.2 melody: play sgcleansing -> mage sc=1.7
+R10.3 -: STATE elemental 68/68 b3 inc79, melody 60/60 b3 inc40 | Vaelor, the Aegis Colossus 305/333 b3 aegis[8,25,25] {ice:2 aegis:8 burn:4 charging:1} [Annihilation Beam 79]
+R10.3 elemental: play frostneedle -> e122 sc=55.2
+R10.3 elemental: play efirearmor -> mage sc=40.5
+R10.3 elemental: play efrostarmor -> mage sc=29.4
+R10.3 elemental: play manabarrier -> mage sc=19.2
+R10.3 elemental: play frostneedle -> e122 sc=6.2
+R10.3 melody: play sgcounterpoint -> e122 sc=133.9
+R10.3 melody: play sgsoftchord -> mage sc=7.7
+R10.3 melody: play sgcue -> mage sc=4.7
+R10.3 melody: play sgmetronome sc=4.7
+R10.3 melody: play sgcleansing -> mage sc=1.7
+R10.4 -: STATE elemental 47/68 b3 inc44, melody 39/60 b3 inc0 | Vaelor, the Aegis Colossus 305/333 b3 aegis[25] {ice:8 aegis:25 burn:10 poison:7 vulnerable:1} [Shield Bash 20]
+R10.4 elemental: play lightrepeater sc=190.2
+R10.4 elemental: play shatterpoint -> e122 sc=25.2
+R10.4 elemental: play ekindle -> e122 sc=26.1
+R10.4 elemental: play chainflicker sc=34.2
+R10.4 elemental: play frostneedle -> e122 sc=8.0
+R10.4 melody: play sgsmallnote -> singer sc=11.6
+R10.4 melody: play sgpeptalk -> singer sc=5.1
+R10.4 melody: play sgcue -> mage sc=4.7
+R10.4 melody: play sgcleansing -> mage sc=1.7
+R10.5 -: STATE elemental 51/68 b3 inc0, melody 48/60 b3 inc18 | Vaelor, the Aegis Colossus 219/333 b3 {ice:10 burn:14 poison:6 vulnerable:2} [Raise Aegis 16]
+R10.5 elemental: play efrostarmor -> singer sc=15.0
+R10.5 elemental: play sparkinit -> e122 sc=12.9
+R10.5 elemental: play manabarrier -> singer sc=8.8
+R10.5 elemental: play arcanepulse -> e122 sc=7.5
+R10.5 melody: play sghum -> mage sc=5.0
+R10.5 melody: play sghum -> singer sc=5.0
+R10.5 melody: play sgsoftchord -> singer sc=4.5
+R10.5 melody: play sgcue -> mage sc=3.5
+R10.6 -: STATE elemental 55/68 b3 inc0, melody 52/60 b3 inc0 | Vaelor, the Aegis Colossus 184/333 b3 aegis[22,25,25] {ice:7 burn:6 poison:2 aegis:22} [Charging (1/2) ]
+R10.6 elemental: play frostneedle -> e122 sc=12.7
+R10.6 elemental: play embershot -> e122 sc=11.6
+R10.6 elemental: play embershot -> e122 sc=7.6
+R10.6 elemental: play ekindle -> e122 sc=4.6
+R10.6 elemental: play efirearmor -> mage sc=1.2
+R10.6 melody: play sgsmallnote -> mage sc=10.2
+R10.6 melody: play sgcue -> mage sc=3.0
+R10.6 melody: play sgcleansing -> mage sc=1.7
+R10.6 melody: play sgpeptalk -> mage sc=5.1
+R10.6 melody: play sgcleansing -> mage sc=1.7
+R10.6 melody: play sgsmallnote -> singer sc=5.7
+R10.7 -: STATE elemental 64/68 b3 inc95, melody 60/60 b3 inc48 | Vaelor, the Aegis Colossus 184/333 b3 aegis[23,25,25] {ice:9 burn:14 poison:1 aegis:23 charging:1} [Annihilation Beam 79]
+R10.7 elemental: play lightrepeater sc=56.3
+R10.7 elemental: play efrostarmor -> singer sc=18.5
+R10.7 elemental: play chainflicker sc=13.4
+R10.7 elemental: play sparkinit -> e122 sc=4.3
+R10.7 melody: play sgsoftchord -> singer sc=9.3
+R10.7 melody: play sgsoftchord -> singer sc=8.4
+R10.7 melody: play sgpeptalk -> mage sc=5.1
+R10.7 melody: play sghum -> mage sc=4.4
+R10.7 melody: play sgcue -> mage sc=3.0
+R10.7 melody: play sgcleansing -> mage sc=1.7
+R10.8 -: STATE elemental DEAD, melody 41/60 b3 inc48 | Vaelor, the Aegis Colossus 184/333 b3 aegis[24] {ice:11 burn:13 aegis:24} [Shield Bash 20]
+R10.8 melody: play sgsoftchord -> singer sc=22.5
+R10.8 melody: play sgsoftchord -> singer sc=30.3
+R10.8 melody: play sglullaby -> singer sc=24.4
+R10.8 melody: play sghum -> singer sc=14.3
+R10.8 melody: play sgpeptalk -> singer sc=4.6
+R10.8 melody: play sgcue -> singer sc=2.9
+R10.9 -: STATE elemental DEAD, melody 15/60 b3 inc19 | Vaelor, the Aegis Colossus 184/333 b3 aegis[11] {ice:11 burn:12 aegis:11} [Raise Aegis 16]
+R10.9 melody: play sgsmallnote -> singer sc=47.1
+R10.9 melody: play sgsoftchord -> singer sc=18.0
+R10.9 melody: play sgcue -> singer sc=2.9
+R10.9 melody: play sgcleansing -> singer sc=1.7
+R10.9 melody: play sghum -> singer sc=10.4
+R10.9 melody: play sgcleansing -> singer sc=1.7
+R10.9 melody: play sgsoftchord -> singer sc=10.7
+R10.10 -: STATE elemental DEAD, melody 28/60 b3 inc0 | Vaelor, the Aegis Colossus 183/333 b3 {ice:11 burn:11 vulnerable:1} [Charging (1/2) ]
+R10.10 melody: play sgsmallnote -> singer sc=14.1
+R10.10 melody: play sgpeptalk -> singer sc=5.1
+R10.10 melody: play sgcue -> singer sc=2.9
+R10.10 melody: play sgcleansing -> singer sc=1.6
+R10.10 melody: play sghum -> singer sc=5.6
+R10.11 -: STATE elemental DEAD, melody 41/60 b3 inc0 | Vaelor, the Aegis Colossus 168/333 b3 {ice:11 burn:10 charging:1} [Annihilation Beam 55]
+R10.11 melody: play sghum -> singer sc=5.3
+R10.11 melody: play sgcue -> singer sc=2.9
+R10.11 melody: play sgcleansing -> singer sc=1.7
+R10.11 melody: play sgsmallnote -> singer sc=10.6
+R10.12 -: STATE elemental DEAD, melody 54/60 b3 inc52 | Vaelor, the Aegis Colossus 166/333 b70 {ice:11 burn:9 vulnerable:1} [Shield Bash 20]
+R10.12 melody: play sgsoftchord -> singer sc=25.9
+R10.12 melody: play sglullaby -> singer sc=19.1
+R10.12 melody: play sghum -> singer sc=11.1
+R10.12 melody: play sgpeptalk -> singer sc=5.1
+R10.12 melody: play sgcue -> singer sc=2.9
+R10.12 melody: play sgcleansing -> singer sc=1.2
+R10.12 melody: play sghum -> singer sc=4.2
+R10.13 -: STATE elemental DEAD, melody 21/60 b3 inc22 | Vaelor, the Aegis Colossus 154/333 b3 {ice:11 burn:8} [Raise Aegis 16]
+R10.13 melody: play sgsoftchord -> singer sc=25.9
+R10.13 melody: play sglullaby -> singer sc=19.2
+R10.13 melody: play sghum -> singer sc=11.1
+R10.13 melody: play sgcue -> singer sc=2.9
+R10.13 melody: play sgpeptalk -> singer sc=2.5
+R10.14 -: STATE elemental DEAD, melody 19/60 b3 inc0 | Vaelor, the Aegis Colossus 146/333 b3 aegis[25,25,25,25] {ice:5 burn:3 aegis:25} [Charging (1/2) ]
+R10.14 melody: play sgsmallnote -> singer sc=18.2
+R10.14 melody: play sgcue -> singer sc=2.9
+R10.14 melody: play sgcleansing -> singer sc=1.6
+R10.14 melody: play sgrefrain sc=0.7
+R10.15 -: STATE elemental DEAD, melody 28/60 b3 inc139 | Vaelor, the Aegis Colossus 146/333 b3 aegis[22,25,25,25] {ice:5 burn:2 aegis:22 charging:1} [Annihilation Beam 99]
+R10.15 melody: play sgpeptalk -> singer sc=9.4
+R10.15 melody: play sgcue -> singer sc=2.9
+R10.15 melody: play sgcleansing -> singer sc=1.6
+R10.15 melody: play sgsoftchord -> singer sc=0.9

@@ -1,0 +1,277 @@
+R1.1 -: STATE assassin 60/60 b0 inc3, elemental 68/68 b0 inc3 | Brass Golem 56/56 {} [Brass Bulwark ], Assembly Line 32/32 {} [Spark Shower 3]
+R1.1 assassin: play nightblade -> e21 sc=10.5
+R1.1 assassin: play stab -> e21 sc=7.8
+R1.1 assassin: play stab -> e21 sc=6.6
+R1.1 elemental: play sparkinit -> e21 sc=30.1
+R1.1 elemental: play embershot -> e22 sc=10.3
+R1.1 elemental: play embershot -> e22 sc=6.3
+R1.1 elemental: play arcanepulse -> e22 sc=2.3
+R1.2 -: STATE assassin 60/60 b0 inc0, elemental 68/68 b0 inc0 | Brass Golem 40/56 b9 {burn:3 bulwark:20} [Clang! ]
+R1.2 assassin: play shadowstep sc=7.2
+R1.2 assassin: play throatslit -> e22 sc=5.4
+R1.2 assassin: play quickexec sc=2.3
+R1.2 assassin: play sq_main sc=1.3
+R1.2 elemental: play estaticarmor -> assassin sc=8.1
+R1.2 elemental: play frostneedle -> e22 sc=7.0
+R1.2 elemental: play frostneedle -> e22 sc=2.4
+R1.3 -: STATE assassin 60/60 b0 inc9, elemental 68/68 b0 inc0 | Brass Golem 21/56 b7 {burn:2 bleed:1 ice:4 etaunt:1} [Hammer Arm 8]
+R1.3 assassin: play fade sc=16.0
+R1.3 assassin: play throatslit -> e22 sc=1.4
+R1.3 assassin: play nightblade -> e22 sc=3.5
+R1.3 assassin: play stab -> e22 sc=278.6
+R1.3 assassin: pick sq_feint
+R1.3 elemental: pick lightrepeater
+R2.3 -: event replicator n1 buttons 5 phase event
+R2.3 -: event replicator n2 buttons 15 phase event
+R2.3 -: event replicator n3 buttons 14 phase event
+R2.3 -: event replicator n4 buttons 14 phase event
+R2.3 -: event replicator n5 buttons 14 phase event
+R2.3 -: event replicator n6 buttons 13 phase event
+R2.3 -: event replicator n7 buttons 13 phase event
+R2.3 -: event replicator n8 buttons 12 phase event
+R3.1 -: STATE assassin 60/60 b0 inc21, elemental 68/68 b0 inc0 | The Great Clock 193/193 {hours:2} [Pendulum Swing 21]
+R3.1 assassin: play shadowstep sc=32.0
+R3.1 elemental: play lightrepeater sc=22.3
+R3.1 elemental: play lightrepeater sc=13.2
+R3.1 elemental: play embershot -> e29 sc=11.1
+R3.1 elemental: play sparkinit -> e29 sc=5.8
+R3.2 -: STATE assassin 60/60 b0 inc6, elemental 68/68 b0 inc12 | The Great Clock 145/193 {hours:1 burn:1} [Cog Spit 12]
+R3.2 assassin: play stab -> e29 sc=10.0
+R3.2 assassin: play stab -> e29 sc=10.0
+R3.2 assassin: play throatslit -> e29 sc=8.3
+R3.2 assassin: play fade sc=5.1
+R3.2 assassin: play sq_main sc=4.2
+R3.2 assassin: play quickexec sc=5.3
+R3.2 elemental: play frostneedle -> e29 sc=9.5
+R3.2 elemental: play estaticarmor -> assassin sc=9.3
+R3.2 elemental: play efrostarmor -> assassin sc=6.9
+R3.2 elemental: play frostneedle -> e29 sc=4.2
+R3.3 -: STATE assassin 60/60 b0 inc0, elemental 56/68 b0 inc0 | The Great Clock 87/193 {hours:1 bleed:1 ice:6} [Chime ]
+R3.3 assassin: play shadowstep sc=7.7
+R3.3 assassin: play quickexec sc=4.5
+R3.3 assassin: play fade sc=6.3
+R3.3 assassin: play sq_main sc=4.2
+R3.3 assassin: play nightblade -> e29 sc=9.4
+R3.3 elemental: play lightrepeater sc=18.2
+R3.3 elemental: play embershot -> e29 sc=12.3
+R3.3 elemental: play arcanepulse -> e29 sc=4.3
+R3.3 elemental: play estaticarmor -> assassin sc=2.3
+R3.4 -: STATE assassin 60/60 b0 inc23, elemental 56/68 b0 inc0 | The Great Clock 25/193 b19 {hours:1 burn:1 ice:6} [Pendulum Swing 21]
+R3.4 assassin: play throatslit -> e29 sc=7.2
+R3.4 assassin: play stab -> e29 sc=6.0
+R3.4 assassin: play stab -> e29 sc=6.0
+R3.4 assassin: play sq_main sc=4.3
+R3.4 elemental: play lightrepeater sc=320.7
+R3.4 assassin: pick veilnight
+R3.4 elemental: pick spellmastery
+R4.4 -: event anomaly n1 buttons 1 phase event
+R4.4 -: event anomaly n2 buttons 52 phase event
+R4.4 -: event anomaly n3 buttons 52 phase event
+R4.4 -: event anomaly n4 buttons 50 phase event
+R4.4 -: event anomaly n5 buttons 50 phase event
+R4.4 -: event anomaly n6 buttons 50 phase event
+R4.4 -: event anomaly n7 buttons 37 phase event
+R4.4 -: event anomaly n8 buttons 37 phase event
+R4.4 -: event anomaly n9 buttons 37 phase event
+R4.4 -: event anomaly n10 buttons 37 phase event
+R4.4 -: event anomaly n11 buttons 36 phase event
+R4.4 -: event anomaly n12 buttons 23 phase event
+R4.4 -: event anomaly n13 buttons 23 phase event
+R4.4 -: event anomaly n14 buttons 23 phase event
+R4.4 -: event anomaly n15 buttons 22 phase event
+R4.4 -: event anomaly n16 buttons 21 phase event
+R4.4 -: event anomaly n17 buttons 21 phase event
+R4.4 -: event anomaly n18 buttons 21 phase event
+R4.4 -: event anomaly n19 buttons 21 phase event
+R4.4 -: event anomaly n20 buttons 19 phase event
+R4.4 -: event anomaly n21 buttons 19 phase event
+R4.4 -: event anomaly n22 buttons 18 phase event
+R4.4 -: event anomaly n23 buttons 18 phase event
+R4.4 -: event anomaly n24 buttons 16 phase event
+R4.4 -: event anomaly n25 buttons 15 phase event
+R4.4 -: event anomaly n26 buttons 15 phase event
+R4.4 -: event anomaly n27 buttons 15 phase event
+R4.4 -: event anomaly n28 buttons 14 phase event
+R4.4 -: event anomaly n29 buttons 14 phase event
+R4.4 -: event anomaly n30 buttons 14 phase event
+R4.4 -: event anomaly n31 buttons 13 phase event
+R4.4 -: event anomaly n32 buttons 12 phase event
+R4.4 -: event anomaly n33 buttons 12 phase event
+R4.4 -: event anomaly n34 buttons 12 phase event
+R4.4 -: event anomaly n35 buttons 12 phase event
+R4.4 -: event anomaly n36 buttons 11 phase event
+R4.4 -: event anomaly n37 buttons 9 phase event
+R4.4 -: event anomaly n38 buttons 8 phase event
+R4.4 -: event anomaly n39 buttons 7 phase event
+R4.4 -: event anomaly n40 buttons 5 phase event
+R6.1 -: STATE assassin 60/60 b0 inc47, elemental 56/68 b0 inc0 | Piston Brute 116/116 {} [Double Stroke 11], Steam Harpooner 53/53 {} [Harpoon 18]
+R6.1 assassin: play stab -> e37 sc=9.0
+R6.1 assassin: play buddy34 -> e36 sc=8.7
+R6.1 assassin: play sq_main sc=5.5
+R6.1 assassin: play sq_main sc=4.3
+R6.1 assassin: play sq_feint sc=0.8
+R6.1 assassin: play sq_t_stab sc=4.3
+R6.1 elemental: play efirearmor -> assassin sc=27.5
+R6.1 elemental: play lightrepeater sc=24.9
+R6.1 elemental: play frostneedle -> e37 sc=25.7
+R6.2 -: STATE assassin 19/60 b0 inc41, elemental 56/68 b0 inc9 | Piston Brute 98/116 {ice:2 burn:3} [Piston Slam 21], Steam Harpooner 18/53 {} [Chain Harpoon 15]
+R6.2 assassin: play fade sc=62.8
+R6.2 assassin: play throatslit -> e36 sc=149.6
+R6.2 assassin: play sq_cadence sc=9.2
+R6.2 elemental: play embershot -> e37 sc=12.8
+R6.2 elemental: play frostneedle -> e37 sc=9.5
+R6.2 elemental: play arcanepulse -> e37 sc=5.5
+R6.3 -: STATE assassin 19/60 b0 inc26, elemental 56/68 b0 inc0 | Piston Brute 77/116 {ice:4 burn:4} [Double Stroke 11]
+R6.3 assassin: play veilnight sc=118.1
+R6.3 assassin: play fade sc=3.3
+R6.3 elemental: play embershot -> e37 sc=12.8
+R6.3 elemental: play estaticarmor -> mage sc=8.1
+R6.3 elemental: play arcanepulse -> e37 sc=6.0
+R6.3 elemental: play efirearmor -> mage sc=0.7
+R6.4 -: STATE assassin 19/60 b0 inc28, elemental 56/68 b0 inc0 | Piston Brute 59/116 {ice:4 burn:5} [Double Stroke 11]
+R6.4 assassin: play throatslit -> e37 sc=8.7
+R6.4 assassin: play c3_twistknife sc=8.0
+R6.4 assassin: play sq_main sc=6.0
+R6.4 assassin: play sq_feint sc=2.5
+R6.4 assassin: play sq_cross sc=18.4
+R6.4 assassin: play sq_t_stab sc=7.3
+R6.4 elemental: play efrostarmor -> assassin sc=36.6
+R6.4 elemental: play lightrepeater sc=22.3
+R6.4 elemental: play lightrepeater sc=182.8
+R6.4 elemental: play frostneedle -> e37 sc=353.4
+R6.4 assassin: pick umbralcloak
+R6.4 elemental: pick infernospiral
+R7.4 -: event forge n1 buttons 1 phase event
+R7.4 -: event forge n2 buttons 30 phase event
+R7.4 -: event forge n3 buttons 30 phase event
+R7.4 -: event forge n4 buttons 29 phase event
+R7.4 -: event forge n5 buttons 29 phase event
+R7.4 -: event forge n6 buttons 28 phase event
+R7.4 -: event forge n7 buttons 28 phase event
+R7.4 -: event forge n8 buttons 28 phase event
+R7.4 -: event forge n9 buttons 28 phase event
+R7.4 -: event forge n10 buttons 27 phase event
+R7.4 -: event forge n11 buttons 27 phase event
+R7.4 -: event forge n12 buttons 26 phase event
+R7.4 -: event forge n13 buttons 25 phase event
+R7.4 -: event forge n14 buttons 25 phase event
+R7.4 -: event forge n15 buttons 24 phase event
+R7.4 -: event forge n16 buttons 24 phase event
+R7.4 -: event forge n17 buttons 23 phase event
+R7.4 -: event forge n18 buttons 22 phase event
+R7.4 -: event forge n19 buttons 22 phase event
+R7.4 -: event forge n20 buttons 21 phase event
+R7.4 -: event forge n21 buttons 21 phase event
+R7.4 -: event forge n22 buttons 20 phase event
+R7.4 -: event forge n23 buttons 20 phase event
+R7.4 -: event forge n24 buttons 18 phase event
+R7.4 -: event forge n25 buttons 18 phase event
+R7.4 -: event forge n26 buttons 18 phase event
+R7.4 -: event forge n27 buttons 18 phase event
+R7.4 -: event forge n28 buttons 18 phase event
+R7.4 -: event forge n29 buttons 18 phase event
+R7.4 -: event forge n30 buttons 16 phase event
+R7.4 -: event forge n31 buttons 15 phase event
+R7.4 -: event forge n32 buttons 13 phase event
+R7.4 -: event forge n33 buttons 13 phase event
+R7.4 -: event forge n34 buttons 11 phase event
+R7.4 -: event forge n35 buttons 11 phase event
+R7.4 -: event forge n36 buttons 11 phase event
+R7.4 -: event forge n37 buttons 11 phase event
+R7.4 -: event forge n38 buttons 10 phase event
+R7.4 -: event forge n39 buttons 10 phase event
+R7.4 -: event forge n40 buttons 10 phase event
+R8.1 -: STATE assassin 19/60 b0 inc15, elemental 56/68 b0 inc0 | The Steam Dreadnought 311/311 {} [Grind 14]
+R8.1 assassin: play umbralcloak sc=66.4
+R8.1 elemental: play lightrepeater sc=24.6
+R8.1 elemental: play frostneedle -> e44 sc=11.7
+R8.1 elemental: play efirearmor -> assassin sc=21.0
+R8.2 -: STATE assassin 19/60 b0 inc0, elemental 56/68 b0 inc17 | The Steam Dreadnought 290/311 b29 {ice:2} [Piston Punch 16]
+R8.2 assassin: play throatslit -> e44 sc=7.2
+R8.2 assassin: play buddy34 -> e44 sc=5.8
+R8.2 assassin: play c3_twistknife sc=5.6
+R8.2 assassin: play sq_main sc=4.2
+R8.2 elemental: play infernospiral -> e44 sc=23.4
+R8.2 elemental: play embershot -> e44 sc=6.5
+R8.2 elemental: play efrostarmor -> assassin sc=5.0
+R8.2 elemental: play arcanepulse -> e44 sc=4.3
+R8.3 -: STATE assassin 19/60 b0 inc30, elemental 39/68 b0 inc0 | The Steam Dreadnought 256/311 {ice:2 bleed:1 burn:7} [Steamroll 29]
+R8.3 assassin: play veilnight sc=126.6
+R8.3 assassin: play sq_cadence sc=5.7
+R8.3 assassin: play fade sc=3.8
+R8.3 elemental: play embershot -> e44 sc=15.7
+R8.3 elemental: play frostneedle -> e44 sc=12.9
+R8.3 elemental: play estaticarmor -> assassin sc=23.8
+R8.3 elemental: play arcanepulse -> e44 sc=4.3
+R8.4 -: STATE assassin 19/60 b0 inc29, elemental 39/68 b0 inc29 | The Steam Dreadnought 230/311 {ice:4 burn:8} [Full Steam! 25]
+R8.4 assassin: play umbralcloak sc=30.7
+R8.4 assassin: play nightblade -> e44 sc=18.7
+R8.4 assassin: play quickexec sc=13.6
+R8.4 assassin: play c3_twistknife sc=8.0
+R8.4 assassin: play sq_main sc=6.0
+R8.4 elemental: play manabarrier -> assassin sc=36.4
+R8.4 elemental: play lightrepeater sc=21.0
+R8.4 elemental: play embershot -> e44 sc=14.5
+R8.4 elemental: play frostneedle -> e44 sc=27.7
+R8.5 -: STATE assassin 6/60 b0 inc0, elemental 10/68 b0 inc0 | The Steam Dreadnought 150/311 {ice:6 burn:9 poison:5 vulnerable:2} [Venting ]
+R8.5 assassin: play stab -> e44 sc=13.0
+R8.5 assassin: play throatslit -> e44 sc=11.3
+R8.5 assassin: play throatslit -> e44 sc=10.8
+R8.5 assassin: play sq_main sc=7.5
+R8.5 assassin: play sq_main sc=6.3
+R8.5 elemental: play infernospiral -> e44 sc=42.6
+R8.5 elemental: play lightrepeater sc=29.7
+R8.5 elemental: play efrostarmor -> assassin sc=19.9
+R8.6 -: STATE assassin 6/60 b0 inc17, elemental 10/68 b0 inc0 | The Steam Dreadnought 21/311 {ice:6 burn:14 poison:4 vulnerable:1 bleed:3} [Grind 14]
+R8.6 assassin: play fade sc=76.3
+R8.6 assassin: play nightblade -> e44 sc=262.8
+R8.6 assassin: pick sq_cadence
+R8.6 elemental: pick thermalshock
+R10.1 -: STATE assassin 24/60 b0 inc30, elemental 30/68 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 assassin: play fade sc=123.6
+R10.1 assassin: play sq_cadence sc=9.2
+R10.1 elemental: play estaticarmor -> mage sc=28.2
+R10.1 elemental: play lightrepeater sc=14.5
+R10.1 elemental: play manabarrier -> mage sc=13.1
+R10.1 elemental: play arcanepulse -> e53 sc=4.3
+R10.2 -: STATE assassin 24/60 b0 inc0, elemental 25/68 b0 inc31 | Saw Arm 39/57 {} [Buzzsaw 21], Grabber Arm 44/52 {} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 45/52 {} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.2 assassin: play veilnight sc=60.8
+R10.2 assassin: play sq_cadence sc=9.2
+R10.2 assassin: play c3_twistknife sc=5.7
+R10.2 assassin: play sq_main sc=5.5
+R10.2 assassin: play umbralcloak sc=1.2
+R10.2 elemental: play efirearmor -> mage sc=34.2
+R10.2 elemental: play frostneedle -> e53 sc=9.5
+R10.2 elemental: play thermalshock sc=4.5
+R10.2 elemental: play arcanepulse -> e53 sc=4.3
+R10.3 -: STATE assassin 24/60 b0 inc17, elemental 12/68 b0 inc9 | Saw Arm 29/57 {ice:2} [Standby ], Grabber Arm 44/52 {burn:3} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 45/52 {} [Back-Row Shell 17], Repair Arm 25/43 {} [Patch Up ]
+R10.3 assassin: play buddy34 -> e56 sc=26.6
+R10.3 assassin: play stab -> e53 sc=10.0
+R10.3 assassin: play throatslit -> e53 sc=8.3
+R10.3 assassin: play sq_main sc=4.3
+R10.3 assassin: play sq_feint sc=0.7
+R10.3 assassin: play sq_t_stab sc=10.3
+R10.3 elemental: play infernospiral -> e53 sc=46.5
+R10.3 elemental: play frostneedle -> e56 sc=26.4
+R10.3 elemental: play efrostarmor -> assassin sc=20.5
+R10.4 -: STATE assassin 17/60 b0 inc21, elemental 3/68 b0 inc19 | Grabber Arm 29/52 {burn:8} [Haul In 10], Archimedes Gearheart 357/357 {rebuildsaw:2 rebuildrepair:2} [Directing ], Cannon Arm 45/52 {ice:2} [Back-Row Shell 17]
+R10.4 assassin: play nightblade -> e55 sc=11.0
+R10.4 assassin: play sq_cross sc=28.2
+R10.4 assassin: play c3_twistknife sc=7.5
+R10.4 assassin: play sq_main sc=4.3
+R10.4 assassin: play sq_main sc=4.3
+R10.4 elemental: play efrostarmor -> assassin sc=39.4
+R10.4 elemental: play manabarrier -> assassin sc=24.7
+R10.4 elemental: play embershot -> e55 sc=11.1
+R10.4 elemental: play embershot -> e54 sc=7.1
+R10.4 elemental: play frostneedle -> e54 sc=7.0
+R10.5 -: STATE assassin 14/60 b0 inc34, elemental DEAD | Grabber Arm 7/52 {burn:11 ice:4} [Standby ], Archimedes Gearheart 357/357 {rebuildsaw:1 rebuildrepair:1} [Steam Jet 14], Cannon Arm 6/52 {ice:2 burn:1} [Back-Row Shell 17]
+R10.5 assassin: play quickexec sc=129.3
+R10.5 assassin: play stab -> e54 sc=15.3
+R10.5 assassin: play fade sc=2.1
+R10.5 assassin: play sq_feint sc=0.8
+R10.6 -: STATE assassin 7/60 b0 inc45, elemental DEAD | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Archimedes Gearheart 357/357 {rebuildcannon:2 rebuildgrabber:2} [Steam Jet 14], Repair Arm 56/56 {mk2:1} [Standby ]
+R10.6 assassin: play umbralcloak sc=12.6
+R10.6 assassin: play throatslit -> e53 sc=8.9
+R10.6 assassin: play stab -> e53 sc=6.6
+R10.6 assassin: play sq_main sc=4.3

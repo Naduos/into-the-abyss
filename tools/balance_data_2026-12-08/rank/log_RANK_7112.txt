@@ -1,0 +1,197 @@
+R1.1 -: STATE elemental 68/68 b0 inc14, tidecaller 66/66 b0 inc0 | Dwarf Shieldwall 51/51 {} [Shield Wall ], Avalanche Golem 56/56 {} [Avalanche 12]
+R1.1 elemental: play estaticarmor -> mage sc=19.7
+R1.1 elemental: play embershot -> e22 sc=15.7
+R1.1 elemental: play frostneedle -> e22 sc=25.7
+R1.1 elemental: play arcanepulse -> e22 sc=4.3
+R1.1 elemental: play sparkinit -> e22 sc=1.2
+R1.1 tidecaller: play eldritchbite -> e22 sc=9.0
+R1.1 tidecaller: play abyssalward -> mage sc=5.6
+R1.1 tidecaller: play undertow -> e22 sc=5.6
+R1.1 tidecaller: play abyssalward -> mage sc=1.4
+R1.2 -: STATE elemental 68/68 b0 inc8, tidecaller 66/66 b0 inc10 | Dwarf Shieldwall 9/51 b11 {burn:1 ice:2 bulwark:20} [Shield Bash 7], Avalanche Golem 49/56 {} [Rockslide 9]
+R1.2 elemental: play efirearmor -> eldritch sc=13.7
+R1.2 elemental: play efrostarmor -> mage sc=12.3
+R1.2 elemental: play embershot -> e21 sc=8.3
+R1.2 elemental: play frostneedle -> e21 sc=4.2
+R1.2 elemental: play manabarrier -> eldritch sc=3.4
+R1.2 tidecaller: play undertow -> e21 sc=6.8
+R1.2 tidecaller: play brineshield -> mage sc=4.9
+R1.2 tidecaller: play summonspawn sc=2.8
+R1.2 tidecaller: play summonspawn sc=2.8
+R1.3 -: STATE elemental 63/68 b0 inc14, tidecaller 61/66 b0 inc8 | Dwarf Shieldwall 3/51 {ice:4} [Hammer 7], Avalanche Golem 20/56 {burn:4 ice:2} [Avalanche 12]
+R1.3 elemental: play sparkinit -> e22 sc=39.6
+R1.3 elemental: play embershot -> e21 sc=16.2
+R1.3 elemental: play efrostarmor -> mage sc=29.5
+R1.3 elemental: play estaticarmor -> mage sc=10.7
+R1.3 tidecaller: play undertow -> e21 sc=10.0
+R1.3 tidecaller: play undertow -> e21 sc=278.4
+R1.3 elemental: pick ethunderstep
+R1.3 tidecaller: pick brineshield
+R2.3 -: event arena n1 buttons 3 phase event
+R2.1 -: STATE elemental 63/68 b0 inc6, tidecaller 61/66 b0 inc6 | Deep Delver Hexer 33/33 {} [Mine Gas ], Thunder Rune-Priest 35/35 {} [Thunderclap 5]
+R2.1 elemental: play estaticarmor -> eldritch sc=19.4
+R2.1 elemental: play efirearmor -> mage sc=16.6
+R2.1 elemental: play frostneedle -> e29 sc=25.7
+R2.1 elemental: play embershot -> e29 sc=6.3
+R2.1 elemental: play sparkinit -> e29 sc=5.8
+R2.1 tidecaller: play undertow -> e29 sc=6.8
+R2.1 tidecaller: play summonspawn sc=4.0
+R2.1 tidecaller: play fling -> e29 sc=4.1
+R2.1 tidecaller: play summonspawn sc=2.8
+R2.2 -: STATE elemental 63/68 b0 inc6, tidecaller 61/66 b0 inc6 | Thunder Rune-Priest 24/35 {burn:3} [Thunderclap 5]
+R2.2 elemental: play efrostarmor -> eldritch sc=16.4
+R2.2 elemental: play embershot -> e30 sc=15.7
+R2.2 elemental: play ethunderstep sc=24.0
+R2.2 elemental: play arcanepulse -> e30 sc=5.5
+R2.2 elemental: play manabarrier -> mage sc=3.7
+R2.2 tidecaller: play undertow -> e30 sc=8.8
+R2.2 tidecaller: play eldritchbite -> e30 sc=274.0
+R2.2 elemental: pick efusion
+R2.2 tidecaller: pick abyssmutation
+R3.1 -: STATE elemental 63/68 b0 inc18, tidecaller 61/66 b0 inc14 | Dwarf Cutthroat 54/54 {} [Throat Cut 13], Boulder Hurler 51/51 {} [Gravel Spray 5]
+R3.1 elemental: play estaticarmor -> mage sc=17.2
+R3.1 elemental: play frostneedle -> e37 sc=9.5
+R3.1 elemental: play manabarrier -> eldritch sc=6.7
+R3.1 elemental: play sparkinit -> e37 sc=5.3
+R3.1 elemental: play ethunderstep sc=2.7
+R3.1 tidecaller: play brineshield -> mage sc=9.7
+R3.1 tidecaller: play abyssalward -> eldritch sc=7.3
+R3.1 tidecaller: play undertow -> e37 sc=5.6
+R3.2 -: STATE elemental 59/68 b0 inc16, tidecaller 59/66 b0 inc26 | Dwarf Cutthroat 34/54 {ice:2} [Twin Axes 8], Boulder Hurler 51/51 {} [Rolling Boulder 14]
+R3.2 elemental: play efirearmor -> eldritch sc=16.2
+R3.2 elemental: play frostneedle -> e37 sc=10.0
+R3.2 elemental: play embershot -> e37 sc=8.3
+R3.2 elemental: play embershot -> e37 sc=8.3
+R3.2 elemental: play arcanepulse -> e37 sc=4.3
+R3.2 tidecaller: play brineshield -> eldritch sc=12.9
+R3.2 tidecaller: play brineshield -> mage sc=12.5
+R3.2 tidecaller: play eldritchbite -> e38 sc=9.0
+R3.2 tidecaller: play abyssalward -> eldritch sc=6.8
+R3.2 tidecaller: play summonspawn sc=2.8
+R3.3 -: STATE elemental 45/68 b0 inc16, tidecaller 47/66 b0 inc8 | Boulder Hurler 36/51 {} [Rolling Boulder 14]
+R3.3 elemental: play efirearmor -> mage sc=17.1
+R3.3 elemental: play efrostarmor -> mage sc=15.4
+R3.3 elemental: play embershot -> e38 sc=8.3
+R3.3 elemental: play efusion -> e38 sc=6.6
+R3.3 elemental: play frostneedle -> e38 sc=4.2
+R3.3 elemental: play frostneedle -> e38 sc=4.2
+R3.3 tidecaller: play brineshield -> eldritch sc=12.9
+R3.3 tidecaller: play undertow -> e38 sc=8.8
+R3.3 tidecaller: play brineshield -> mage sc=8.4
+R3.3 tidecaller: play brineshield -> eldritch sc=3.1
+R3.3 tidecaller: play summonspawn sc=2.8
+R3.3 elemental: pick shatterpoint
+R3.3 tidecaller: pick lastoffering
+R4.3 elemental: upgrade efusion
+R4.3 tidecaller: upgrade abyssmutation
+R5.1 -: STATE elemental 45/68 b0 inc0, tidecaller 47/66 b0 inc0 | Dwarf Thane 161/161 {} [War Horn ]
+R5.1 elemental: play embershot -> e45 sc=15.7
+R5.1 elemental: play shatterpoint -> e45 sc=15.0
+R5.1 elemental: play sparkinit -> e45 sc=27.8
+R5.1 tidecaller: play summonspawn sc=4.0
+R5.1 tidecaller: play summonspawn sc=4.0
+R5.2 -: STATE elemental 45/68 b0 inc0, tidecaller 47/66 b0 inc20 | Pebble Golem 24/24 {c3summon:1 strength:1} [Pebble Taunt ], Dwarf Thane 125/161 {burn:1} [Shield Throw 20]
+R5.2 elemental: play efrostarmor -> eldritch sc=16.7
+R5.2 elemental: play embershot -> e48 sc=12.8
+R5.2 elemental: play efusion -> e48 sc=13.3
+R5.2 elemental: play ethunderstep sc=21.8
+R5.2 elemental: play arcanepulse -> e48 sc=13.0
+R5.2 elemental: play frostneedle -> e45 sc=0.5
+R5.2 tidecaller: play undertow -> e45 sc=11.4
+R5.2 tidecaller: play undertow -> e45 sc=11.4
+R5.2 tidecaller: play abyssalward -> eldritch sc=10.4
+R5.2 tidecaller: play eldritchbite -> e45 sc=9.0
+R5.3 -: STATE elemental 40/68 b0 inc29, tidecaller 32/66 b0 inc0 | Dwarf Thane 74/161 b6 {strength:2 ice:6} [Hammerfall 27]
+R5.3 elemental: play efusion -> e45 sc=34.8
+R5.3 elemental: play manabarrier -> mage sc=21.5
+R5.3 elemental: play ethunderstep sc=9.9
+R5.3 elemental: play frostneedle -> e45 sc=9.5
+R5.3 elemental: play sparkinit -> e45 sc=9.3
+R5.3 elemental: play arcanepulse -> e45 sc=4.3
+R5.3 tidecaller: play brineshield -> mage sc=19.1
+R5.3 tidecaller: play undertow -> e45 sc=11.4
+R5.3 tidecaller: play eldritchbite -> e45 sc=333.0
+R5.3 elemental: pick voltagesurge
+R5.3 tidecaller: pick abyssacrifice
+R7.3 -: event avalanche n1 buttons 3 phase event
+R8.1 -: STATE elemental 60/68 b0 inc16, tidecaller 52/66 b0 inc15 | Dwarf Slayer 63/63 {} [Twin Axes 6], Deep Delver Hexer 37/37 {} [Mine Gas ], Magma Golem 39/39 {} [Eruption 5], Thunder Rune-Priest 28/28 {} [Thunderclap 5], Golem Shaper 39/39 {} [Chisel 10]
+R8.1 elemental: play estaticarmor -> eldritch sc=21.3
+R8.1 elemental: play embershot -> e57 sc=15.7
+R8.1 elemental: play frostneedle -> e57 sc=25.7
+R8.1 elemental: play efusion -> e57 sc=23.4
+R8.1 elemental: play sparkinit -> e54 sc=0.7
+R8.1 tidecaller: play abyssmutation sc=11.9
+R8.1 tidecaller: play abyssalward -> mage sc=7.1
+R8.1 tidecaller: play undertow -> e54 sc=5.6
+R8.2 -: STATE elemental 49/68 b0 inc32, tidecaller 46/66 b0 inc12 | Dwarf Slayer 24/63 {} [Axe Cleave 14], Deep Delver Hexer 21/37 {} [Pickaxe 10], Magma Golem 34/39 {} [Eruption 5], Thunder Rune-Priest 28/28 {} [Lightning Bolt 14], Golem Shaper 39/39 {} [Chisel 10]
+R8.2 elemental: play efrostarmor -> mage sc=24.5
+R8.2 elemental: play embershot -> e57 sc=15.7
+R8.2 elemental: play ethunderstep sc=25.9
+R8.2 elemental: play frostneedle -> e57 sc=0.5
+R8.2 tidecaller: play brineshield -> mage sc=13.9
+R8.2 tidecaller: play abyssalward -> mage sc=10.1
+R8.2 tidecaller: play undertow -> e57 sc=5.5
+R8.3 -: STATE elemental 31/68 b0 inc7, tidecaller 28/66 b0 inc7 | Deep Delver Hexer 16/37 {} [Lantern Curse ], Magma Golem 29/39 {} [Eruption 5], Thunder Rune-Priest 23/28 {} [Rune Ward ], Golem Shaper 34/39 {} [Stone Shower 4]
+R8.3 elemental: play efirearmor -> eldritch sc=23.0
+R8.3 elemental: play shatterpoint -> e54 sc=15.5
+R8.3 elemental: play ethunderstep sc=25.8
+R8.3 elemental: play embershot -> e54 sc=18.5
+R8.3 elemental: play arcanepulse -> e55 sc=5.5
+R8.3 tidecaller: play brineshield -> mage sc=12.5
+R8.3 tidecaller: play eldritchbite -> e55 sc=9.5
+R8.3 tidecaller: play undertow -> e55 sc=6.7
+R8.3 tidecaller: play brineshield -> eldritch sc=3.7
+R8.3 tidecaller: play summonspawn sc=2.8
+R8.4 -: STATE elemental 30/68 b0 inc16, tidecaller 27/66 b0 inc4 | Magma Golem 8/39 {burn:3} [Cool Down ], Thunder Rune-Priest 16/28 b6 {strength:1} [Lightning Bolt 14], Golem Shaper 34/39 {} [Stone Shower 4]
+R8.4 elemental: play efrostarmor -> mage sc=27.6
+R8.4 elemental: play embershot -> e53 sc=16.2
+R8.4 elemental: play voltagesurge sc=21.6
+R8.4 elemental: play frostneedle -> e55 sc=14.2
+R8.4 elemental: play manabarrier -> mage sc=13.7
+R8.4 tidecaller: play brineshield -> eldritch sc=11.3
+R8.4 tidecaller: play abyssacrifice sc=9.7
+R8.4 tidecaller: play abyssalward -> mage sc=6.7
+R8.4 tidecaller: play undertow -> e53 sc=5.5
+R8.4 tidecaller: play summonspawn sc=2.8
+R8.5 -: STATE elemental 30/68 b0 inc4, tidecaller 27/66 b0 inc4 | Thunder Rune-Priest 12/28 {strength:1 burn:3 ice:2} [Rune Ward ], Golem Shaper 5/39 {burn:5} [Stone Shower 4]
+R8.5 elemental: play efusion -> e56 sc=318.2
+R8.5 elemental: pick frostneedle
+R8.5 tidecaller: pick riptide
+R9.1 -: STATE elemental 30/68 b0 inc21, tidecaller 27/66 b0 inc16 | Granite Sentinel 80/80 {} [Stone Wall ], Avalanche Golem 96/96 {} [Avalanche 19], Dwarf Cutthroat 60/60 {} [Ambush 16], Runesmith Cleric 39/39 {} [Rune Burst 6]
+R9.1 elemental: play manabarrier -> mage sc=24.0
+R9.1 elemental: play ethunderstep sc=10.5
+R9.1 elemental: play sparkinit -> e65 sc=11.3
+R9.1 elemental: play efusion -> e65 sc=3.4
+R9.1 elemental: play arcanepulse -> e65 sc=4.3
+R9.1 tidecaller: play brineshield -> eldritch sc=26.4
+R9.1 tidecaller: play brineshield -> mage sc=20.2
+R9.1 tidecaller: play eldritchbite -> e65 sc=6.6
+R9.1 tidecaller: play summonspawn sc=2.8
+R9.2 -: STATE elemental 24/68 b0 inc21, tidecaller 18/66 b0 inc16 | Granite Sentinel 47/80 b14 {} [Rumble ], Avalanche Golem 94/96 {} [Avalanche 19], Dwarf Cutthroat 60/60 {} [Ambush 16], Runesmith Cleric 39/39 {} [Rune Burst 6]
+R9.2 elemental: play estaticarmor -> eldritch sc=45.9
+R9.2 elemental: play efirearmor -> mage sc=41.3
+R9.2 elemental: play shatterpoint -> e64 sc=29.0
+R9.2 elemental: play embershot -> e67 sc=6.3
+R9.2 elemental: play frostneedle -> e64 sc=4.2
+R9.2 tidecaller: play abyssalward -> eldritch sc=25.2
+R9.2 tidecaller: play riptide sc=16.6
+R9.2 tidecaller: play lastoffering sc=10.0
+R9.3 -: STATE elemental 7/68 b0 inc38, tidecaller 12/66 b0 inc11 | Granite Sentinel 47/80 b3 {etaunt:1} [Stone Fist 10], Avalanche Golem 72/96 {ice:2 burn:3} [Avalanche 19], Dwarf Cutthroat 44/60 {} [Throat Cut 13], Runesmith Cleric 13/39 {burn:3} [Rune Burst 6]
+R9.3 elemental: play efrostarmor -> eldritch sc=43.3
+R9.3 elemental: play embershot -> e65 sc=14.8
+R9.3 elemental: play voltagesurge sc=21.0
+R9.3 elemental: play frostneedle -> e65 sc=0.5
+R9.3 elemental: play frostneedle -> e65 sc=6.2
+R9.3 tidecaller: play brineshield -> eldritch sc=25.2
+R9.3 tidecaller: play summonspawn sc=4.0
+R9.3 tidecaller: play abyssacrifice sc=34.0
+R9.3 tidecaller: play abyssalward -> mage sc=0.4
+R9.4 -: STATE elemental DEAD, tidecaller 12/66 b0 inc26 | Granite Sentinel 20/80 {burn:5 ice:6} [Rumble ], Avalanche Golem 59/96 {ice:2 burn:6} [Rockslide 14], Dwarf Cutthroat 34/60 {burn:3 ice:2} [Ambush 16]
+R9.4 tidecaller: play brineshield -> eldritch sc=16.6
+R9.4 tidecaller: play brineshield -> eldritch sc=22.8
+R9.4 tidecaller: play abyssmutation sc=21.5
+R9.5 -: STATE elemental DEAD, tidecaller 3/66 b0 inc30 | Granite Sentinel 15/80 b8 {burn:4 ice:6 etaunt:1} [Slab Smash 13], Avalanche Golem 53/96 {ice:2 burn:5} [Avalanche 19], Dwarf Cutthroat 31/60 {burn:2 ice:2} [Smoke Bomb ]
+R9.5 tidecaller: play brineshield -> eldritch sc=5.3
+R9.5 tidecaller: play abyssalward -> eldritch sc=5.9
+R9.5 tidecaller: play undertow -> e65 sc=4.1
+R9.5 tidecaller: play summonspawn sc=2.8

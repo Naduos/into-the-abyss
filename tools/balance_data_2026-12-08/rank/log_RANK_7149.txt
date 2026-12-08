@@ -1,0 +1,154 @@
+R1.1 -: STATE acolyte 60/61 b0 inc3, dissrapper 59/60 b0 inc5 | Dune Burrower 41/41 {burn:1} [Burrow ], Aloe Healer 25/25 {burn:1} [Sap Splash 4]
+R1.1 dissrapper: play sgduck sc=5.6
+R1.1 dissrapper: play sgpunchline -> e21 sc=5.4
+R1.1 dissrapper: play sgmiccheck -> e21 sc=3.2
+R1.1 dissrapper: play sgmiccheck -> e21 sc=3.2
+R1.1 dissrapper: play sgopeningbars -> singer sc=1.7
+R1.1 acolyte: play tentacleguard sc=4.2
+R1.1 acolyte: play ac2_festering -> e21 sc=3.4
+R1.2 -: STATE acolyte 59/61 b0 inc0, dissrapper 58/60 b0 inc12 | Dune Burrower 20/41 b7 {burn:1 intangible:1} [Ambush 11], Aloe Healer 24/25 {burn:1} [Aloe Balm ]
+R1.2 dissrapper: play sgduck sc=6.3
+R1.2 dissrapper: play sgduck sc=5.9
+R1.2 dissrapper: play sghook -> eldritch sc=1.7
+R1.2 dissrapper: play sghook -> eldritch sc=1.7
+R1.2 dissrapper: play sgmiccheck -> e22 sc=1.3
+R1.2 acolyte: play eldritchbite -> e22 sc=7.0
+R1.2 acolyte: play corruptstrike -> e22 sc=3.9
+R1.2 acolyte: play ac2_drone -> e22 sc=3.0
+R1.2 acolyte: play corruptstrike -> e22 sc=13.3
+R1.2 acolyte: play ac2_mutterward -> singer sc=1.5
+R1.3 -: STATE acolyte 58/61 b0 inc0, dissrapper 57/60 b0 inc10 | Dune Burrower 19/41 {burn:1} [Sand Fangs 4]
+R1.3 dissrapper: play sgduck sc=6.3
+R1.3 dissrapper: play sgmiccheck -> e21 sc=4.5
+R1.3 dissrapper: play sgopeningbars -> singer sc=2.7
+R1.3 dissrapper: play sghook -> eldritch sc=1.7
+R1.3 dissrapper: play sghook -> eldritch sc=1.7
+R1.3 acolyte: play corruptstrike -> e21 sc=284.6
+R1.3 acolyte: pick ac2_chorus
+R1.3 dissrapper: pick sgfreestyle
+R2.1 -: STATE acolyte 57/61 b0 inc17, dissrapper 56/60 b0 inc0 | Saguaro Brute 74/74 {burn:1} [Scimitar Cleave 15], Dust Djinn 33/33 {burn:1} [Dust Curse ]
+R2.1 dissrapper: play sgmiccheck -> e27 sc=6.5
+R2.1 dissrapper: play sgmiccheck -> e27 sc=4.4
+R2.1 dissrapper: play sghook -> eldritch sc=1.7
+R2.1 acolyte: play ac2_chorus -> e27 sc=10.7
+R2.1 acolyte: play tentacleguard sc=8.5
+R2.1 acolyte: play abyssalward -> eldritch sc=6.2
+R2.1 acolyte: play corruptstrike -> e27 sc=3.0
+R2.2 -: STATE acolyte 53/61 b0 inc17, dissrapper 55/60 b0 inc0 | Saguaro Brute 73/74 {burn:1} [Scimitar Cleave 15], Dust Djinn 3/33 {burn:1} [Dust Curse ]
+R2.2 dissrapper: play sgpunchline -> e27 sc=17.6
+R2.2 dissrapper: play sgopeningbars -> eldritch sc=7.6
+R2.2 dissrapper: play sghook -> eldritch sc=2.9
+R2.2 dissrapper: play sgfreestyle sc=2.8
+R2.2 dissrapper: play sgmiccheck -> e28 sc=2.2
+R2.2 dissrapper: play sgpunchline -> e28 sc=1.3
+R2.2 acolyte: play tentacleguard sc=7.6
+R2.2 acolyte: play ac2_mutterward -> eldritch sc=6.6
+R2.2 acolyte: play ac2_festering -> e28 sc=3.7
+R2.2 acolyte: play eldritchbite -> e28 sc=2.4
+R2.3 -: STATE acolyte 46/61 b0 inc14, dissrapper 52/60 b0 inc0 | Saguaro Brute 45/74 {burn:1} [Flurry 6]
+R2.3 dissrapper: play sgopeningbars -> eldritch sc=7.4
+R2.3 dissrapper: play sgmiccheck -> e28 sc=5.4
+R2.3 dissrapper: play sgmiccheck -> e28 sc=2.1
+R2.3 dissrapper: play sghook -> eldritch sc=1.7
+R2.3 acolyte: play tentacleguard sc=8.0
+R2.3 acolyte: play tentacleguard sc=9.1
+R2.3 acolyte: play ac2_chorus -> e28 sc=9.9
+R2.3 acolyte: play corruptstrike -> e28 sc=2.7
+R2.4 -: STATE acolyte 43/61 b0 inc18, dissrapper 49/60 b0 inc0 | Saguaro Brute 7/74 {burn:1} [Scimitar Cleave 15]
+R2.4 dissrapper: play sgopeningbars -> eldritch sc=10.4
+R2.4 dissrapper: play sgpunchline -> e28 sc=4.2
+R2.4 dissrapper: play sghook -> eldritch sc=2.9
+R2.4 dissrapper: play sgfreestyle sc=1.6
+R2.4 dissrapper: play sgmiccheck -> e28 sc=300.2
+R2.4 acolyte: pick ac2_chorus
+R2.4 dissrapper: pick sgdisstrack
+R3.4 -: event oasis n1 buttons 6 phase event
+R3.4 -: event oasis n2 buttons 6 phase event
+R3.4 -: event oasis n3 buttons 5 phase event
+R3.4 -: event oasis n4 buttons 2 phase event
+R3.1 -: STATE acolyte 60/61 b0 inc11, dissrapper 59/60 b0 inc5 | Scarab Shieldback 74/74 {burn:1} [Click Taunt ], Scarab 22/22 {burn:1} [Frenzied Bite 2], Sun Cactus Mage 31/31 {burn:1} [Solar Flare 5]
+R3.1 dissrapper: play sgmiccheck -> e35 sc=8.6
+R3.1 dissrapper: play sgduck sc=5.6
+R3.1 dissrapper: play sgpunchline -> e35 sc=4.2
+R3.1 dissrapper: play sghook -> eldritch sc=1.7
+R3.1 acolyte: play eldritchbite -> e35 sc=10.5
+R3.1 acolyte: play ac2_chorus -> e35 sc=6.5
+R3.1 acolyte: play ac2_mutterward -> eldritch sc=6.0
+R3.1 acolyte: play abyssalward -> eldritch sc=4.4
+R3.2 -: STATE acolyte 59/61 b0 inc6, dissrapper 57/60 b0 inc8 | Scarab Shieldback 37/74 b7 {burn:1 etaunt:1} [Pinch 8], Scarab 21/22 {burn:1} [Frenzied Bite 2], Sun Cactus Mage 30/31 {burn:1} [Bask ]
+R3.2 dissrapper: play sgduck sc=6.6
+R3.2 dissrapper: play sgmiccheck -> e35 sc=4.4
+R3.2 dissrapper: play sgduck sc=3.7
+R3.2 dissrapper: play sghook -> eldritch sc=1.7
+R3.2 dissrapper: play sgfreestyle sc=1.6
+R3.2 dissrapper: play sgmiccheck -> e35 sc=3.3
+R3.2 acolyte: play corruptstrike -> e35 sc=7.9
+R3.2 acolyte: play tentacleguard sc=6.3
+R3.2 acolyte: play ac2_festering -> e35 sc=2.2
+R3.3 -: STATE acolyte 57/61 b0 inc19, dissrapper 55/60 b0 inc0 | Scarab Shieldback 16/74 {burn:1} [Carapace ], Scarab 20/22 {burn:1} [Pinch 5], Sun Cactus Mage 29/31 b5 {burn:1 strength:1} [Sun Bolt 13]
+R3.3 dissrapper: play sgopeningbars -> eldritch sc=5.6
+R3.3 dissrapper: play sgmiccheck -> e35 sc=4.4
+R3.3 dissrapper: play sghook -> eldritch sc=1.7
+R3.3 acolyte: play ac2_chorus -> e35 sc=26.4
+R3.3 acolyte: play eldritchbite -> e37 sc=9.0
+R3.3 acolyte: play ac2_mutterward -> eldritch sc=6.8
+R3.3 acolyte: play clarity sc=4.0
+R3.3 acolyte: play ac2_drone -> e37 sc=3.8
+R3.4 -: STATE acolyte 50/61 b0 inc16, dissrapper 53/60 b0 inc7 | Scarab 4/22 {burn:1} [Frenzied Bite 2], Sun Cactus Mage 28/31 {burn:1 strength:1} [Solar Flare 5]
+R3.4 dissrapper: play sgmiccheck -> e37 sc=37.2
+R3.4 dissrapper: play sgmiccheck -> e36 sc=7.0
+R3.4 dissrapper: play sgduck sc=6.3
+R3.4 dissrapper: play sghook -> eldritch sc=2.9
+R3.4 dissrapper: play sgfreestyle sc=1.6
+R3.4 dissrapper: play sgpunchline -> e36 sc=4.2
+R3.4 dissrapper: play sgduck sc=1.6
+R3.4 acolyte: play tentacleguard sc=9.6
+R3.4 acolyte: play corruptstrike -> e36 sc=6.7
+R3.4 acolyte: play ac2_festering -> e36 sc=282.6
+R3.4 acolyte: pick ac2_shriek
+R3.4 dissrapper: pick sgdoubletime
+R4.4 -: event djinn n1 buttons 6 phase event
+R4.4 -: event djinn n2 buttons 6 phase event
+R4.4 -: event djinn n3 buttons 5 phase event
+R5.1 -: STATE acolyte 44/61 b0 inc0, dissrapper 47/60 b0 inc6 | Dune Stalker 43/43 {burn:1} [Sand in the Eyes 6], Scarab Queen 204/204 {burn:1} [Lay Eggs ]
+R5.1 dissrapper: play sgcareerender -> e49 sc=11.3
+R5.1 dissrapper: play sgmiccheck -> e49 sc=7.4
+R5.1 dissrapper: play sgpunchline -> e49 sc=4.2
+R5.1 acolyte: play ac2_shriek sc=15.8
+R5.1 acolyte: play abyssalward -> singer sc=6.8
+R5.1 acolyte: play ac2_festering -> e49 sc=2.2
+R5.2 -: STATE acolyte 38/61 b0 inc7, dissrapper 41/60 b0 inc25 | Dune Stalker 1/43 {burn:1} [Back Sting 12], Scarab Queen 195/204 b18 {burn:1} [Acid Spray 13], Scarab Egg 13/13 {c3summon:1 burn:1} [Incubating ], Scarab Egg 13/13 {c3summon:1 burn:1} [Incubating ]
+R5.2 dissrapper: play sgmiccheck -> e49 sc=50.4
+R5.2 dissrapper: play sgopeningbars -> singer sc=6.1
+R5.2 dissrapper: play sgfreestyle sc=3.2
+R5.2 dissrapper: play sgduck sc=6.9
+R5.2 dissrapper: play sgduck sc=6.2
+R5.2 acolyte: play ac2_chorus -> e51 sc=15.3
+R5.2 acolyte: play ac2_drone -> e51 sc=34.8
+R5.2 acolyte: play ac2_mutterward -> eldritch sc=7.8
+R5.2 acolyte: play corruptstrike -> e50 sc=4.0
+R5.3 -: STATE acolyte 30/61 b0 inc5, dissrapper 30/60 b0 inc19 | Scarab Queen 194/204 {burn:1} [Royal Mandible 14], Scarab Egg 5/13 {c3summon:1 burn:1} [Incubating ]
+R5.3 dissrapper: play sgmiccheck -> e50 sc=34.2
+R5.3 dissrapper: play sgduck sc=18.7
+R5.3 dissrapper: play sgopeningbars -> singer sc=10.1
+R5.3 dissrapper: play sgmiccheck -> e48 sc=3.3
+R5.3 acolyte: play ac2_chorus -> e48 sc=11.1
+R5.3 acolyte: play tentacleguard sc=9.0
+R5.3 acolyte: play eldritchbite -> e48 sc=8.8
+R5.3 acolyte: play corruptstrike -> e48 sc=5.0
+R5.4 -: STATE acolyte 23/61 b0 inc4, dissrapper 12/60 b0 inc4 | Scarab Queen 165/204 b25 {burn:1 strength:1} [Lay Eggs ]
+R5.4 dissrapper: play sgcareerender -> e48 sc=8.8
+R5.4 dissrapper: play sgmiccheck -> e48 sc=4.7
+R5.4 dissrapper: play sgfreestyle sc=3.2
+R5.4 dissrapper: play sgduck sc=16.5
+R5.4 acolyte: play ac2_shriek sc=13.5
+R5.4 acolyte: play corruptstrike -> e48 sc=5.0
+R5.4 acolyte: play clarity sc=4.3
+R5.5 -: STATE acolyte 13/61 b0 inc11, dissrapper 2/60 b0 inc18 | Scarab Queen 148/204 b18 {burn:1 strength:1} [Acid Spray 13], Scarab Egg 13/13 {c3summon:1 burn:1} [Incubating ], Scarab Egg 13/13 {c3summon:1 burn:1} [Incubating ]
+R5.5 dissrapper: play sgcareerender -> e53 sc=48.1
+R5.5 dissrapper: play sgduck sc=5.5
+R5.5 dissrapper: play sgpunchline -> e52 sc=4.2
+R5.5 acolyte: play tentacleguard sc=43.5
+R5.5 acolyte: play ac2_festering -> e52 sc=40.4
+R5.5 acolyte: play abyssalward -> singer sc=14.1
+R5.5 acolyte: play ac2_drone -> e48 sc=4.6

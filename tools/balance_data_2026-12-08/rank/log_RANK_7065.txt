@@ -1,0 +1,257 @@
+R1.1 -: STATE knockout 59/60 b0 inc9, acolyte 60/61 b0 inc0 | Barrel Cactus Guard 47/47 {burn:1} [Needle Ram 8], Dune Burrower 44/44 {burn:1} [Burrow ]
+R1.1 knockout: play mouthguard sc=4.7
+R1.1 knockout: play grit sc=3.3
+R1.1 knockout: play mouthguard sc=2.2
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 knockout: play handwraps sc=2.5
+R1.1 acolyte: play corruptstrike -> e24 sc=5.4
+R1.1 acolyte: play corruptstrike -> e24 sc=3.0
+R1.1 acolyte: play ac2_mutterward -> brawler sc=2.3
+R1.2 -: STATE knockout 57/60 b0 inc0, acolyte 59/61 b0 inc21 | Barrel Cactus Guard 46/47 {burn:1} [Spine Swipe 7], Dune Burrower 31/44 b7 {burn:1 intangible:1} [Ambush 11]
+R1.2 knockout: play ko_again sc=16.7
+R1.2 knockout: play provoke sc=12.9
+R1.2 acolyte: play ac2_festering -> e23 sc=7.5
+R1.2 acolyte: play eldritchbite -> e23 sc=5.6
+R1.2 acolyte: play abyssalward -> brawler sc=2.8
+R1.2 acolyte: play ac2_drone -> e23 sc=1.5
+R1.3 -: STATE knockout 52/61 b0 inc6, acolyte 52/61 b0 inc0 | Barrel Cactus Guard 20/47 {burn:1} [Needle Ram 8]
+R1.3 knockout: play mouthguard sc=9.6
+R1.3 knockout: play ko_gloves [kF] sc=6.4
+R1.3 knockout: play grit sc=2.1
+R1.3 acolyte: play abyssalward -> brawler sc=3.7
+R1.3 acolyte: play ac2_drone -> e23 sc=2.6
+R1.3 acolyte: play corruptstrike -> e23 sc=0.6
+R1.4 -: STATE knockout 54/61 b0 inc5, acolyte 47/61 b0 inc0 | Barrel Cactus Guard 8/47 {burn:1} [Needle Ram 8]
+R1.4 knockout: play ko_again sc=15.1
+R1.4 knockout: play mouthguard sc=5.8
+R1.4 acolyte: play eldritchbite -> e23 sc=282.0
+R1.4 knockout: pick ko_feint
+R1.4 acolyte: pick eldritchroar
+R2.4 -: event anomaly n1 buttons 1 phase event
+R2.4 -: event anomaly n2 buttons 46 phase event
+R2.4 -: event anomaly n3 buttons 46 phase event
+R2.4 -: event anomaly n4 buttons 45 phase event
+R2.4 -: event anomaly n5 buttons 45 phase event
+R2.4 -: event anomaly n6 buttons 44 phase event
+R2.4 -: event anomaly n7 buttons 44 phase event
+R2.4 -: event anomaly n8 buttons 42 phase event
+R2.4 -: event anomaly n9 buttons 42 phase event
+R2.4 -: event anomaly n10 buttons 30 phase event
+R2.4 -: event anomaly n11 buttons 31 phase event
+R2.4 -: event anomaly n12 buttons 31 phase event
+R2.4 -: event anomaly n13 buttons 30 phase event
+R2.4 -: event anomaly n14 buttons 30 phase event
+R2.4 -: event anomaly n15 buttons 20 phase event
+R2.4 -: event anomaly n16 buttons 20 phase event
+R2.4 -: event anomaly n17 buttons 19 phase event
+R2.4 -: event anomaly n18 buttons 18 phase event
+R2.4 -: event anomaly n19 buttons 18 phase event
+R2.4 -: event anomaly n20 buttons 18 phase event
+R2.4 -: event anomaly n21 buttons 18 phase event
+R2.4 -: event anomaly n22 buttons 17 phase event
+R2.4 -: event anomaly n23 buttons 15 phase event
+R2.4 -: event anomaly n24 buttons 14 phase event
+R2.4 -: event anomaly n25 buttons 14 phase event
+R2.4 -: event anomaly n26 buttons 13 phase event
+R2.4 -: event anomaly n27 buttons 13 phase event
+R2.4 -: event anomaly n28 buttons 12 phase event
+R2.4 -: event anomaly n29 buttons 12 phase event
+R2.4 -: event anomaly n30 buttons 11 phase event
+R2.4 -: event anomaly n31 buttons 11 phase event
+R2.4 -: event anomaly n32 buttons 11 phase event
+R2.4 -: event anomaly n33 buttons 11 phase event
+R2.4 -: event anomaly n34 buttons 11 phase event
+R2.4 -: event anomaly n35 buttons 11 phase event
+R2.4 -: event anomaly n36 buttons 11 phase event
+R2.4 -: event anomaly n37 buttons 9 phase event
+R2.4 -: event anomaly n38 buttons 9 phase event
+R2.4 -: event anomaly n39 buttons 8 phase event
+R2.4 -: event anomaly n40 buttons 7 phase event
+R3.4 -: event forge n1 buttons 1 phase event
+R3.4 -: event forge n2 buttons 24 phase event
+R3.4 -: event forge n3 buttons 24 phase event
+R3.4 -: event forge n4 buttons 23 phase event
+R3.4 -: event forge n5 buttons 23 phase event
+R3.4 -: event forge n6 buttons 22 phase event
+R3.4 -: event forge n7 buttons 22 phase event
+R3.4 -: event forge n8 buttons 20 phase event
+R3.4 -: event forge n9 buttons 20 phase event
+R3.4 -: event forge n10 buttons 19 phase event
+R3.4 -: event forge n11 buttons 19 phase event
+R3.4 -: event forge n12 buttons 19 phase event
+R3.4 -: event forge n13 buttons 19 phase event
+R3.4 -: event forge n14 buttons 18 phase event
+R3.4 -: event forge n15 buttons 16 phase event
+R3.4 -: event forge n16 buttons 16 phase event
+R3.4 -: event forge n17 buttons 15 phase event
+R3.4 -: event forge n18 buttons 14 phase event
+R3.4 -: event forge n19 buttons 14 phase event
+R3.4 -: event forge n20 buttons 13 phase event
+R3.4 -: event forge n21 buttons 13 phase event
+R3.4 -: event forge n22 buttons 12 phase event
+R3.4 -: event forge n23 buttons 12 phase event
+R3.4 -: event forge n24 buttons 12 phase event
+R3.4 -: event forge n25 buttons 12 phase event
+R3.4 -: event forge n26 buttons 12 phase event
+R3.4 -: event forge n27 buttons 12 phase event
+R3.4 -: event forge n28 buttons 12 phase event
+R3.4 -: event forge n29 buttons 12 phase event
+R3.4 -: event forge n30 buttons 10 phase event
+R3.4 -: event forge n31 buttons 9 phase event
+R3.4 -: event forge n32 buttons 8 phase event
+R3.4 -: event forge n33 buttons 8 phase event
+R3.4 -: event forge n34 buttons 7 phase event
+R3.4 -: event forge n35 buttons 6 phase event
+R3.4 -: event forge n36 buttons 6 phase event
+R3.4 -: event forge n37 buttons 5 phase event
+R3.4 -: event forge n38 buttons 4 phase event
+R3.4 -: event forge n39 buttons 3 phase event
+R3.4 -: event forge n40 buttons 2 phase event
+R4.4 -: event djinn n1 buttons 6 phase event
+R4.4 -: event djinn n2 buttons 6 phase event
+R4.4 -: event djinn n3 buttons 5 phase event
+R5.1 -: STATE knockout 68/69 b0 inc0, acolyte 68/69 b0 inc0 | Colossal Sandworm 207/207 {burn:1} [Burrow ]
+R5.1 knockout: play ko_again sc=16.7
+R5.1 knockout: play grit sc=2.1
+R5.1 acolyte: play corruptstrike -> e31 sc=5.4
+R5.1 acolyte: play ac2_drone -> e31 sc=3.7
+R5.2 -: STATE knockout 67/69 b0 inc22, acolyte 67/69 b0 inc0 | Colossal Sandworm 195/207 b18 {burn:1 intangible:1} [Emerge & Devour 24]
+R5.2 knockout: play ko_again sc=15.7
+R5.2 knockout: play ironjaw sc=9.6
+R5.2 knockout: play ko_cover sc=12.2
+R5.2 knockout: play ko_unleash -> e31 sc=1.8
+R5.2 acolyte: play ac2_mutterward -> brawler sc=4.2
+R5.2 acolyte: play abyssalward -> brawler sc=4.1
+R5.3 -: STATE knockout 66/70 b0 inc10, acolyte 66/69 b0 inc14 | Colossal Sandworm 195/207 {burn:1} [Sand Quake 14]
+R5.3 knockout: play ko_again sc=16.7
+R5.3 knockout: play ko_cover sc=10.4
+R5.3 knockout: play handwraps sc=2.5
+R5.3 acolyte: play ac2_festering -> e31 sc=10.1
+R5.3 acolyte: play eldritchbite -> e31 sc=10.0
+R5.3 acolyte: play tentacleguard sc=8.6
+R5.3 acolyte: play ac2_mutterward -> eldritch sc=7.6
+R5.3 acolyte: play clarity sc=4.0
+R5.3 acolyte: play corruptstrike -> e31 sc=7.3
+R5.4 -: STATE knockout 64/70 b0 inc0, acolyte 65/69 b0 inc0 | Colossal Sandworm 165/207 {burn:1} [Burrow ]
+R5.4 knockout: play ko_again sc=10.3
+R5.4 knockout: play ironjaw sc=1.8
+R5.4 acolyte: play corruptstrike -> e31 sc=8.0
+R5.4 acolyte: play ac2_drone -> e31 sc=5.0
+R5.4 acolyte: play sanityhold sc=2.3
+R5.5 -: STATE knockout 70/71 b0 inc13, acolyte 68/69 b0 inc0 | Colossal Sandworm 61/207 b18 {burn:1 intangible:1} [Emerge & Devour 24]
+R5.5 knockout: play ko_again sc=18.4
+R5.5 knockout: play ko_feint sc=5.3
+R5.5 knockout: play grit sc=2.1
+R5.5 acolyte: play ac2_mutterward -> brawler sc=4.4
+R5.5 acolyte: play clarity sc=2.2
+R5.5 acolyte: play ac2_festering -> e31 sc=0.6
+R5.6 -: STATE knockout 66/72 b0 inc8, acolyte 67/69 b0 inc15 | Colossal Sandworm 2/207 {burn:1} [Sand Quake 14]
+R5.6 knockout: play ko_again sc=18.4
+R5.6 knockout: play ko_cover sc=9.5
+R5.6 knockout: play ko_unleash sc=8.2
+R5.6 acolyte: play ac2_drone -> e31 sc=313.7
+R5.6 knockout: pick ko_hitme
+R5.6 acolyte: pick ac2_shriek
+R6.1 -: STATE knockout 65/72 b0 inc24, acolyte 66/69 b0 inc0 | Saguaro Brute 116/116 {burn:1} [Scimitar Cleave 21], Dust Djinn 47/47 {burn:1} [Dust Curse ]
+R6.1 knockout: play ko_hitme sc=16.6
+R6.1 knockout: play ko_cover sc=16.0
+R6.1 acolyte: play corruptstrike -> e36 sc=5.4
+R6.1 acolyte: play ac2_festering -> e36 sc=2.2
+R6.1 acolyte: play ac2_mutterward -> brawler sc=1.4
+R6.2 -: STATE knockout 64/72 b0 inc13, acolyte 65/69 b0 inc17 | Saguaro Brute 115/116 {burn:1} [Flurry 9], Dust Djinn 36/47 {burn:1} [Whirl 15]
+R6.2 knockout: play ko_again sc=18.4
+R6.2 knockout: play ironjaw sc=5.6
+R6.2 knockout: play ko_unleash sc=5.0
+R6.2 knockout: play grit sc=2.1
+R6.2 acolyte: play eldritchbite -> e36 sc=9.5
+R6.2 acolyte: play tentacleguard sc=8.5
+R6.2 acolyte: play ac2_drone -> e36 sc=3.7
+R6.2 acolyte: play clarity sc=3.2
+R6.3 -: STATE knockout 60/73 b0 inc23, acolyte 57/69 b0 inc0 | Saguaro Brute 30/116 {burn:17} [Scimitar Cleave 21], Dust Djinn 20/47 {burn:1} [Whirl 15]
+R6.3 knockout: play ko_again sc=16.7
+R6.3 knockout: play handwraps sc=2.5
+R6.3 acolyte: play ac2_shriek sc=16.0
+R6.3 acolyte: play corruptstrike -> e36 sc=8.3
+R6.3 acolyte: play abyssalward -> brawler sc=2.3
+R6.3 acolyte: play ac2_mutterward -> brawler sc=2.2
+R6.4 knockout: pick ko_transfer
+R6.4 acolyte: pick ac2_recitation
+R7.4 -: event quicksand n1 buttons 5 phase event
+R8.4 acolyte: upgrade sanityhold
+R9.4 -: event arena n1 buttons 3 phase event
+R9.1 -: STATE knockout 63/74 b0 inc63, acolyte 57/69 b0 inc33 | Mirage Djinn 202/202 {intangible:1} [Sandstorm Curse 21], Mirage Djinn 202/202 {intangible:1 burn:1} [Sandstorm Curse 21], Mirage Djinn 202/202 {intangible:1 burn:1} [Sandstorm Curse 21]
+R9.1 knockout: play ko_hitme sc=85.1
+R9.1 knockout: play ko_cover sc=35.0
+R9.1 knockout: play grit sc=8.7
+R9.1 acolyte: play ac2_shriek sc=594.2
+R9.1 acolyte: play tentacleguard sc=9.7
+R9.1 acolyte: play sanityhold sc=6.4
+R9.1 acolyte: play clarity sc=3.2
+R9.2 -: STATE knockout 61/74 b0 inc0, acolyte 67/69 b0 inc117 | Mirage Djinn 193/202 b13 {intangible:1} [Mirage Strike 39], Mirage Djinn 193/202 b13 {intangible:1} [Mirage Strike 39], Mirage Djinn 193/202 b13 {burn:1 intangible:1} [Mirage Strike 39]
+R9.2 knockout: play ko_transfer [kTG] sc=27.1
+R9.2 knockout: play mouthguard sc=5.7
+R9.2 knockout: play handwraps sc=2.5
+R9.2 acolyte: play ac2_drone -> e45 sc=272.5
+R9.2 acolyte: play ac2_festering -> e46 sc=392.4
+R9.2 acolyte: play tentacleguard sc=8.5
+R9.2 acolyte: play abyssalward -> eldritch sc=7.1
+R9.2 acolyte: play ac2_mutterward -> eldritch sc=6.5
+R9.3 -: STATE knockout 69/75 b0 inc23, acolyte 42/69 b0 inc26 | Mirage Djinn 147/202 {burn:9} [Sand Blast 13]
+R9.3 knockout: play ko_again sc=16.7
+R9.3 knockout: play ko_unleash sc=10.8
+R9.3 acolyte: play ac2_mutterward -> eldritch sc=14.2
+R9.3 acolyte: play clarity sc=8.7
+R9.3 acolyte: play tentacleguard sc=9.6
+R9.3 acolyte: play corruptstrike -> e42 sc=6.1
+R9.4 -: STATE knockout 52/76 b0 inc12, acolyte 28/69 b0 inc23 | Mirage Djinn 43/202 {burn:25} [Sandstorm Curse 21]
+R9.4 knockout: play ko_gloves [kF] sc=8.8
+R9.4 knockout: play ko_feint sc=5.3
+R9.4 knockout: play grit sc=3.7
+R9.4 acolyte: play sanityhold sc=36.1
+R9.4 acolyte: play tentacleguard sc=16.3
+R9.4 acolyte: play abyssalward -> eldritch sc=11.2
+R9.4 acolyte: play eldritchbite -> e42 sc=6.6
+R9.4 knockout: pick ko_round1
+R9.4 acolyte: pick whisperingvoid
+R10.1 -: STATE knockout 54/77 b0 inc0, acolyte 36/69 b0 inc0 | Khepri, the Sun Devourer 393/393 {sundial:1 burn:1} [Rising Sun ]
+R10.1 knockout: play ko_again sc=16.7
+R10.1 knockout: play ko_feint sc=5.3
+R10.1 acolyte: play eldritchbite -> e53 sc=9.0
+R10.1 acolyte: play ac2_shriek sc=6.1
+R10.2 -: STATE knockout 69/78 b0 inc37, acolyte 37/69 b0 inc19 | Khepri, the Sun Devourer 306/393 b39 {sundial:1 burn:17 sunRad:2} [Solar Beam 37]
+R10.2 knockout: play ko_round1 -> e53 sc=27.2
+R10.2 acolyte: play sanityhold sc=19.8
+R10.2 acolyte: play ac2_mutterward -> eldritch sc=11.1
+R10.2 acolyte: play clarity sc=7.6
+R10.2 acolyte: play clarity sc=4.4
+R10.2 acolyte: play corruptstrike -> e54 sc=3.0
+R10.3 -: STATE knockout 37/76 b0 inc61, acolyte 39/69 b0 inc0 | Sun-Roller 20/26 {c3summon:1 burn:1} [Frenzied Bite 2], Sun-Roller 26/26 {c3summon:1 burn:1} [Frenzied Bite 2], Khepri, the Sun Devourer 262/393 {sundial:1 sunRad:3 burn:1} [Emerge 49]
+R10.3 knockout: play ko_again sc=16.7
+R10.3 knockout: play ko_unleash -> e54 sc=6.0
+R10.3 knockout: play grit sc=2.1
+R10.3 acolyte: play ac2_festering -> e54 sc=9.6
+R10.3 acolyte: play ac2_drone -> e54 sc=4.9
+R10.3 acolyte: play whisperingvoid sc=2.0
+R10.3 acolyte: play corruptstrike -> e54 sc=24.1
+R10.3 acolyte: play abyssalward -> brawler sc=2.7
+R10.4 -: STATE knockout 2/77 b0 inc62, acolyte 37/69 b0 inc0 | Sun-Roller 25/26 {c3summon:1 burn:1} [Pinch 6], Khepri, the Sun Devourer 183/393 b79 {sundial:1 eclipse:3 corona:3 burn:1} [Umbral Bite 47]
+R10.4 knockout: play ko_again sc=16.7
+R10.4 knockout: play handwraps sc=2.5
+R10.4 acolyte: play sanityhold sc=12.9
+R10.4 acolyte: play ac2_shriek sc=11.2
+R10.5 -: STATE knockout DEAD, acolyte 46/69 b0 inc32 | Sun-Roller 18/26 {c3summon:1 burn:1} [Frenzied Bite 2], Khepri, the Sun Devourer 216/393 {sundial:1 eclipse:3 corona:2 burn:17} [Black Corona 18]
+R10.5 acolyte: play tentacleguard sc=19.4
+R10.5 acolyte: play ac2_mutterward -> eldritch sc=14.4
+R10.5 acolyte: play abyssalward -> eldritch sc=11.4
+R10.5 acolyte: play clarity sc=8.0
+R10.5 acolyte: play clarity sc=4.5
+R10.5 acolyte: play corruptstrike -> e55 sc=3.0
+R10.6 -: STATE knockout DEAD, acolyte 38/69 b0 inc58 | Sun-Roller 11/26 {c3summon:1 burn:1} [Pinch 6], Khepri, the Sun Devourer 205/393 {sundial:1 eclipse:3 corona:1 burn:17} [Devour the Sun 43]
+R10.6 acolyte: play ac2_shriek sc=15.0
+R10.6 acolyte: play ac2_festering -> e55 sc=33.4
+R10.6 acolyte: play sanityhold sc=25.3
+R10.6 acolyte: play tentacleguard sc=33.3
+R10.7 -: STATE knockout DEAD, acolyte 4/69 b0 inc60 | Khepri, the Sun Devourer 227/393 {sundial:1 eclipse:3 corona:3 burn:17} [Umbral Bite 47]
+R10.7 acolyte: play eldritchbite -> e53 sc=9.0
+R10.7 acolyte: play ac2_shriek sc=6.1
+R10.7 acolyte: play ac2_drone -> e53 sc=3.8

@@ -1,0 +1,295 @@
+R1.1 -: STATE knockout 59/60 b0 inc18, celestial 67/68 b0 inc5 | Sandworm Ravager 56/56 {burn:1} [Engulf 11], Sun Cactus Mage 25/25 {burn:1} [Solar Flare 4]
+R1.1 knockout: play ko_gloves [kG] sc=7.5
+R1.1 knockout: play mouthguard sc=6.1
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 knockout: play grit sc=2.1
+R1.1 celestial: play holyspark -> e23 sc=5.5
+R1.1 celestial: play holyspark -> e23 sc=5.5
+R1.1 celestial: play sacredflame -> e23 sc=3.2
+R1.2 -: STATE knockout 48/60 b0 inc11, celestial 60/68 b0 inc12 | Sandworm Ravager 38/56 {burn:1} [Thrash 4], Sun Cactus Mage 24/25 {burn:1} [Sun Bolt 10]
+R1.2 knockout: play ko_again sc=16.7
+R1.2 knockout: play ironjaw sc=4.6
+R1.2 knockout: play handwraps sc=2.5
+R1.2 celestial: play starlit -> brawler sc=10.1
+R1.2 celestial: play celmend -> brawler sc=9.2
+R1.2 celestial: play celmend -> mage sc=14.7
+R1.2 celestial: play manabarrier -> mage sc=7.3
+R1.2 celestial: play manabarrier -> mage sc=5.6
+R1.3 -: STATE knockout 53/61 b0 inc0, celestial 64/68 b0 inc0 | Sun Cactus Mage 23/25 {burn:1} [Bask ]
+R1.3 knockout: play ko_again sc=16.7
+R1.3 knockout: play mouthguard sc=5.5
+R1.3 knockout: play grit sc=2.1
+R1.3 celestial: play holyspark -> e24 sc=6.0
+R1.3 celestial: play celmend -> mage sc=5.7
+R1.3 celestial: play celmend -> brawler sc=10.2
+R1.3 celestial: play sacredflame -> e24 sc=14.5
+R1.4 -: STATE knockout 61/61 b0 inc4, celestial 66/68 b0 inc7 | Sun Cactus Mage 1/25 b6 {burn:1 strength:1} [Solar Flare 4]
+R1.4 knockout: play ko_gloves [kF] sc=8.8
+R1.4 knockout: play handwraps sc=2.5
+R1.4 knockout: play grit sc=2.1
+R1.4 knockout: play ironjaw sc=1.8
+R1.4 celestial: play starlit -> mage sc=8.3
+R1.4 celestial: play manabarrier -> mage sc=7.2
+R1.4 celestial: play holyspark -> e24 sc=4.2
+R1.4 celestial: play guidinglight sc=2.8
+R1.4 celestial: play celmend -> brawler sc=7.1
+R1.4 celestial: play manabarrier -> brawler sc=2.3
+R1.4 celestial: play astralremedy -> brawler sc=0.4
+R1.4 knockout: pick ko_tactics
+R1.4 celestial: pick astralconv
+R2.4 -: event anomaly n1 buttons 1 phase event
+R2.4 -: event anomaly n2 buttons 46 phase event
+R2.4 -: event anomaly n3 buttons 46 phase event
+R2.4 -: event anomaly n4 buttons 45 phase event
+R2.4 -: event anomaly n5 buttons 45 phase event
+R2.4 -: event anomaly n6 buttons 44 phase event
+R2.4 -: event anomaly n7 buttons 44 phase event
+R2.4 -: event anomaly n8 buttons 32 phase event
+R2.4 -: event anomaly n9 buttons 32 phase event
+R2.4 -: event anomaly n10 buttons 32 phase event
+R2.4 -: event anomaly n11 buttons 21 phase event
+R2.4 -: event anomaly n12 buttons 20 phase event
+R2.4 -: event anomaly n13 buttons 20 phase event
+R2.4 -: event anomaly n14 buttons 20 phase event
+R2.4 -: event anomaly n15 buttons 18 phase event
+R2.4 -: event anomaly n16 buttons 18 phase event
+R2.4 -: event anomaly n17 buttons 18 phase event
+R2.4 -: event anomaly n18 buttons 18 phase event
+R2.4 -: event anomaly n19 buttons 15 phase event
+R2.4 -: event anomaly n20 buttons 14 phase event
+R2.4 -: event anomaly n21 buttons 13 phase event
+R2.4 -: event anomaly n22 buttons 13 phase event
+R2.4 -: event anomaly n23 buttons 12 phase event
+R2.4 -: event anomaly n24 buttons 12 phase event
+R2.4 -: event anomaly n25 buttons 11 phase event
+R2.4 -: event anomaly n26 buttons 10 phase event
+R2.4 -: event anomaly n27 buttons 10 phase event
+R2.4 -: event anomaly n28 buttons 9 phase event
+R2.4 -: event anomaly n29 buttons 9 phase event
+R2.4 -: event anomaly n30 buttons 9 phase event
+R2.4 -: event anomaly n31 buttons 9 phase event
+R2.4 -: event anomaly n32 buttons 9 phase event
+R2.4 -: event anomaly n33 buttons 9 phase event
+R2.4 -: event anomaly n34 buttons 7 phase event
+R2.4 -: event anomaly n35 buttons 6 phase event
+R2.4 -: event anomaly n36 buttons 5 phase event
+R2.4 -: event anomaly n37 buttons 3 phase event
+R2.4 -: event anomaly n38 buttons 2 phase event
+R2.4 -: event anomaly n39 buttons 2 phase event
+R2.4 -: event anomaly n40 buttons 1 phase event
+R3.1 -: STATE knockout 61/62 b0 inc7, celestial 67/68 b0 inc7 | Cactus Warlord 173/173 {burn:1} [Whirling Scimitars 6]
+R3.1 knockout: play ko_again sc=16.7
+R3.1 knockout: play mouthguard sc=2.2
+R3.1 celestial: play manabarrier -> mage sc=6.8
+R3.1 celestial: play sacredflame -> e29 sc=2.4
+R3.1 celestial: play celmend -> mage sc=1.0
+R3.1 celestial: play guidinglight sc=1.6
+R3.1 celestial: play manabarrier -> mage sc=2.4
+R3.2 -: STATE knockout 55/62 b0 inc13, celestial 67/68 b0 inc7 | Cactus Warlord 167/173 {burn:1} [Spine Lance 14]
+R3.2 knockout: play mouthguard sc=12.6
+R3.2 knockout: play ironjaw sc=5.3
+R3.2 knockout: play handwraps sc=2.5
+R3.2 celestial: play starlit -> brawler sc=7.9
+R3.2 celestial: play holyspark -> e29 sc=3.2
+R3.2 celestial: play holyspark -> e29 sc=0.8
+R3.2 celestial: play holyspark -> e29 sc=0.6
+R3.3 -: STATE knockout 57/62 b0 inc11, celestial 51/68 b0 inc0 | Cactus Warlord 148/173 {burn:1} [Desert Fury 8]
+R3.3 knockout: play mouthguard sc=12.5
+R3.3 knockout: play handwraps sc=3.7
+R3.3 knockout: play ko_transfer [kTG] sc=21.6
+R3.3 celestial: play celmend -> mage sc=8.9
+R3.3 celestial: play manabarrier -> brawler sc=4.1
+R3.3 celestial: play manabarrier -> brawler sc=3.9
+R3.4 -: STATE knockout 54/62 b0 inc9, celestial 56/68 b0 inc9 | Cactus Warlord 147/173 {burn:1} [Whirling Scimitars 6]
+R3.4 knockout: play ko_again sc=16.7
+R3.4 knockout: play mouthguard sc=7.4
+R3.4 celestial: play manabarrier -> mage sc=8.5
+R3.4 celestial: play guidinglight sc=3.3
+R3.4 celestial: play starlit -> mage sc=9.7
+R3.4 celestial: play manabarrier -> mage sc=4.0
+R3.4 celestial: play holyspark -> e29 sc=5.3
+R3.5 -: STATE knockout 50/62 b0 inc0, celestial 61/68 b0 inc15 | Cactus Warlord 140/173 {burn:1} [Spine Lance 14]
+R3.5 knockout: play ko_again sc=16.7
+R3.5 knockout: play mouthguard sc=5.8
+R3.5 celestial: play celmend -> mage sc=9.4
+R3.5 celestial: play guidinglight sc=3.3
+R3.5 celestial: play holyspark -> e29 sc=2.2
+R3.5 celestial: play holyspark -> e29 sc=1.5
+R3.6 -: STATE knockout 54/62 b0 inc15, celestial 48/68 b0 inc0 | Cactus Warlord 127/173 {burn:1} [Desert Fury 8]
+R3.6 knockout: play mouthguard sc=14.3
+R3.6 knockout: play handwraps sc=2.5
+R3.6 knockout: play ko_showboat sc=1.9
+R3.6 celestial: play starlit -> mage sc=10.0
+R3.6 celestial: play celmend -> mage sc=14.9
+R3.6 celestial: play holyspark -> e29 sc=5.4
+R3.6 celestial: play manabarrier -> brawler sc=4.4
+R3.6 celestial: play manabarrier -> brawler sc=3.8
+R3.7 -: STATE knockout 54/62 b0 inc5, celestial 56/68 b0 inc10 | Cactus Warlord 117/173 {burn:1} [Whirling Scimitars 6]
+R3.7 knockout: play ko_again sc=10.3
+R3.7 knockout: play ironjaw sc=1.8
+R3.7 celestial: play guidinglight sc=3.3
+R3.7 celestial: play celmend -> mage sc=9.4
+R3.8 -: STATE knockout 48/62 b0 inc0, celestial 54/68 b0 inc17 | Cactus Warlord 116/173 {burn:1} [Spine Lance 14]
+R3.8 knockout: play mouthguard sc=8.9
+R3.8 knockout: play mouthguard sc=6.7
+R3.8 knockout: play handwraps sc=2.5
+R3.8 celestial: play starlit -> mage sc=10.6
+R3.8 celestial: play manabarrier -> mage sc=9.3
+R3.8 celestial: play manabarrier -> mage sc=8.6
+R3.8 celestial: play holyspark -> e29 sc=2.2
+R3.8 celestial: play sacredflame -> e29 sc=1.0
+R3.9 -: STATE knockout 57/62 b0 inc10, celestial 48/68 b0 inc0 | Cactus Warlord 104/173 {burn:1} [Desert Fury 8]
+R3.9 knockout: play ko_again sc=18.4
+R3.9 knockout: play ironjaw sc=1.8
+R3.9 knockout: play ko_showboat sc=0.7
+R3.9 celestial: play celmend -> mage sc=9.2
+R3.9 celestial: play holyspark -> e29 sc=2.3
+R3.9 celestial: play holyspark -> e29 sc=0.8
+R3.10 -: STATE knockout 46/62 b0 inc6, celestial 49/68 b0 inc12 | Cactus Warlord 91/173 {burn:1} [Whirling Scimitars 6]
+R3.10 knockout: play ko_transfer [kTG] sc=45.3
+R3.10 knockout: play mouthguard sc=10.1
+R3.10 celestial: play manabarrier -> mage sc=9.6
+R3.10 celestial: play guidinglight sc=3.3
+R3.11 -: STATE knockout 40/62 b0 inc0, celestial 42/68 b0 inc18 | Cactus Warlord 90/173 {burn:1} [Spine Lance 14]
+R3.11 knockout: play mouthguard sc=9.1
+R3.11 knockout: play ko_transfer [kTG] sc=14.6
+R3.11 celestial: play celmend -> mage sc=13.2
+R3.11 celestial: play starlit -> mage sc=11.2
+R3.11 celestial: play manabarrier -> mage sc=10.2
+R3.11 celestial: play sacredflame -> e29 sc=1.9
+R3.12 -: STATE knockout 44/62 b0 inc20, celestial 39/68 b0 inc0 | Cactus Warlord 84/173 {burn:1} [Desert Fury 8]
+R3.12 knockout: play ko_gloves [kG] sc=11.5
+R3.12 knockout: play ko_showboat sc=7.2
+R3.12 celestial: play manabarrier -> brawler sc=5.4
+R3.12 celestial: play guidinglight sc=3.3
+R3.12 celestial: play manabarrier -> brawler sc=5.1
+R3.12 celestial: play holyspark -> e29 sc=3.0
+R3.12 celestial: play holyspark -> e29 sc=0.8
+R3.12 celestial: play holyspark -> e29 sc=0.5
+R3.13 -: STATE knockout 38/62 b0 inc8, celestial 33/68 b0 inc11 | Cactus Warlord 65/173 {burn:1} [Whirling Scimitars 6]
+R3.13 knockout: play mouthguard sc=13.2
+R3.13 knockout: play ironjaw sc=1.8
+R3.13 knockout: play ko_showboat sc=0.7
+R3.13 celestial: play celmend -> mage sc=14.0
+R3.13 celestial: play starlit -> mage sc=17.5
+R3.13 celestial: play manabarrier -> mage sc=10.6
+R3.13 celestial: play sacredflame -> e29 sc=9.7
+R3.14 -: STATE knockout 36/62 b0 inc10, celestial 36/68 b0 inc10 | Cactus Warlord 49/173 {burn:1} [Spine Lance 14]
+R3.14 knockout: play mouthguard sc=11.1
+R3.14 knockout: play ko_gloves [kF] sc=6.4
+R3.14 celestial: play celmend -> mage sc=12.5
+R3.14 celestial: play manabarrier -> mage sc=10.4
+R3.14 celestial: play manabarrier -> mage sc=6.8
+R3.14 celestial: play guidinglight sc=3.3
+R3.14 celestial: play holyspark -> e29 sc=3.9
+R3.14 celestial: play holyspark -> e29 sc=1.1
+R3.15 -: STATE knockout 30/62 b0 inc12, celestial 40/68 b0 inc0 | Cactus Warlord 36/173 {burn:1} [Desert Fury 8]
+R3.15 knockout: play ko_again sc=11.9
+R3.15 knockout: play ko_tactics sc=1.6
+R3.15 celestial: play starlit -> brawler sc=12.7
+R3.15 celestial: play manabarrier -> brawler sc=6.7
+R3.15 celestial: play holyspark -> e29 sc=1.5
+R3.16 -: STATE knockout 28/62 b0 inc6, celestial 36/68 b0 inc12 | Cactus Warlord 29/173 {burn:1} [Whirling Scimitars 6]
+R3.16 knockout: play mouthguard sc=12.2
+R3.16 knockout: play handwraps sc=2.5
+R3.16 knockout: play ironjaw sc=1.8
+R3.16 celestial: play celmend -> mage sc=13.2
+R3.16 celestial: play manabarrier -> mage sc=10.8
+R3.17 -: STATE knockout 29/62 b0 inc11, celestial 35/68 b0 inc11 | Cactus Warlord 28/173 {burn:1} [Spine Lance 14]
+R3.17 knockout: play ko_again sc=18.4
+R3.17 knockout: play mouthguard sc=11.6
+R3.17 celestial: play manabarrier -> mage sc=12.4
+R3.17 celestial: play starlit -> brawler sc=12.0
+R3.17 celestial: play guidinglight sc=3.3
+R3.17 celestial: play holyspark -> e29 sc=0.5
+R3.18 -: STATE knockout 28/62 b0 inc12, celestial 26/68 b0 inc0 | Cactus Warlord 21/173 {burn:1} [Desert Fury 8]
+R3.18 knockout: play ko_gloves [kF] sc=11.1
+R3.18 knockout: play ko_tactics sc=3.4
+R3.18 knockout: play ironjaw sc=3.8
+R3.18 knockout: play handwraps sc=2.0
+R3.18 knockout: play provoke sc=1.8
+R3.18 celestial: play celmend -> brawler sc=15.3
+R3.18 celestial: play manabarrier -> brawler sc=6.5
+R3.19 -: STATE knockout 29/62 b0 inc7, celestial 25/68 b0 inc13 | Cactus Warlord 20/173 {burn:1} [Whirling Scimitars 6]
+R3.19 knockout: play mouthguard sc=12.7
+R3.19 knockout: play provoke sc=3.0
+R3.19 knockout: play handwraps sc=2.0
+R3.19 knockout: play ko_again sc=2.9
+R3.19 celestial: play starlit -> mage sc=17.0
+R3.19 celestial: play guidinglight sc=3.3
+R3.19 celestial: play manabarrier -> mage sc=17.8
+R3.19 celestial: play manabarrier -> mage sc=13.7
+R3.20 -: STATE knockout 26/62 b0 inc11, celestial 29/68 b0 inc11 | Cactus Warlord 19/173 {burn:1} [Spine Lance 14]
+R3.20 knockout: play ko_gloves [kF] sc=10.6
+R3.20 knockout: play ironjaw sc=3.8
+R3.20 knockout: play ko_showboat sc=0.7
+R3.20 celestial: play celmend -> brawler sc=17.6
+R3.20 celestial: play starlit -> mage sc=19.9
+R3.20 celestial: play holyspark -> e29 sc=3.9
+R3.21 -: STATE knockout 20/62 b0 inc14, celestial 24/68 b0 inc0 | Cactus Warlord 9/173 {burn:1} [Desert Fury 8]
+R3.21 knockout: play mouthguard sc=26.1
+R3.21 knockout: play mouthguard sc=17.6
+R3.21 knockout: play handwraps sc=2.0
+R3.21 celestial: play manabarrier -> brawler sc=9.0
+R3.21 celestial: play manabarrier -> brawler sc=7.8
+R3.21 celestial: play guidinglight sc=3.3
+R3.21 celestial: play celmend -> brawler sc=13.2
+R3.21 celestial: play starlit -> mage sc=18.2
+R3.21 celestial: play holyspark -> e29 sc=306.9
+R3.21 knockout: pick ko_nails
+R3.21 celestial: pick twinstars
+R4.21 -: event arena n1 buttons 3 phase event
+R4.1 -: STATE knockout 35/62 b0 inc51, celestial 24/68 b0 inc27 | Colossal Sandworm 231/231 {burn:1} [Burrow ], Mirage Djinn 161/161 {intangible:1} [Sandstorm Curse 17], Mirage Djinn 161/161 {intangible:1 burn:1} [Sandstorm Curse 17], Mirage Djinn 161/161 {intangible:1 burn:1} [Sandstorm Curse 17]
+R4.1 knockout: play mouthguard sc=18.1
+R4.1 knockout: play ko_gloves [kG] sc=69.9
+R4.1 celestial: play holyspark -> e37 sc=296.2
+R4.1 celestial: play sacredflame -> e36 sc=268.2
+R4.1 celestial: play twinstars -> mage sc=25.8
+R4.1 celestial: play manabarrier -> mage sc=10.4
+R4.1 celestial: play starlit -> mage sc=9.4
+R4.2 -: STATE knockout 30/62 b0 inc0, celestial 36/68 b0 inc120 | Colossal Sandworm 230/231 b17 {burn:1 intangible:1} [Emerge & Devour 27], Mirage Djinn 160/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 160/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 160/161 b10 {burn:1 intangible:1} [Mirage Strike 31]
+R4.2 knockout: play provoke sc=15.6
+R4.2 knockout: play ko_nails sc=5.9
+R4.2 knockout: play handwraps sc=2.5
+R4.2 celestial: play holyspark -> e38 sc=213.4
+R4.2 celestial: play holyspark -> e39 sc=252.3
+R4.2 celestial: play celmend -> brawler sc=35.0
+R4.2 celestial: play manabarrier -> brawler sc=9.4
+R4.3 -: STATE knockout 13/62 b0 inc24, celestial 38/68 b0 inc35 | Colossal Sandworm 231/231 {burn:1} [Sand Quake 15], Mirage Djinn 159/161 {burn:1} [Sand Blast 10]
+R4.3 knockout: play ko_gloves [kG] sc=17.4
+R4.3 knockout: play ironjaw sc=1.8
+R4.3 celestial: play manabarrier -> mage sc=27.5
+R4.3 celestial: play holyspark -> e34 sc=5.5
+R4.3 celestial: play holyspark -> e34 sc=5.5
+R4.3 celestial: play guidinglight sc=1.6
+R4.3 celestial: play manabarrier -> mage sc=20.5
+R4.3 celestial: play holyspark -> e34 sc=11.3
+R4.4 -: STATE knockout 3/62 b0 inc5, celestial 14/68 b0 inc19 | Colossal Sandworm 212/231 {burn:1} [Burrow ], Mirage Djinn 158/161 {burn:1} [Sandstorm Curse 17]
+R4.4 knockout: play mouthguard sc=28.9
+R4.4 knockout: play handwraps sc=3.7
+R4.4 knockout: play mouthguard sc=27.3
+R4.4 celestial: play twinstars -> mage sc=47.3
+R4.4 celestial: play celmend -> mage sc=30.1
+R4.4 celestial: play starlit -> brawler sc=23.8
+R4.4 celestial: play sacredflame -> e34 sc=13.3
+R4.5 -: STATE knockout 16/62 b0 inc0, celestial 10/68 b0 inc132 | Colossal Sandworm 196/231 b17 {burn:1 intangible:1} [Emerge & Devour 27], Mirage Djinn 157/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 157/161 b10 {burn:1 intangible:1} [Mirage Strike 31], Mirage Djinn 157/161 b10 {burn:1 intangible:1} [Mirage Strike 31]
+R4.5 knockout: play ko_transfer [kTG] sc=43.6
+R4.5 knockout: play handwraps sc=2.5
+R4.5 knockout: play ko_showboat sc=0.7
+R4.5 celestial: play holyspark -> e40 sc=213.4
+R4.5 celestial: play holyspark -> e41 sc=211.5
+R4.5 celestial: play starlit -> brawler sc=13.8
+R4.5 celestial: play astralremedy -> brawler sc=0.4
+R4.6 -: STATE knockout 8/62 b0 inc38, celestial DEAD | Colossal Sandworm 225/231 {burn:1} [Sand Quake 15], Mirage Djinn 156/161 {burn:1} [Sand Blast 10]
+R4.6 knockout: play ko_gloves [kF] sc=8.8
+R4.6 knockout: play mouthguard sc=3.8
+R4.7 -: STATE knockout 5/62 b0 inc20, celestial DEAD | Colossal Sandworm 224/231 {burn:1} [Burrow ], Mirage Djinn 155/161 {burn:1} [Sandstorm Curse 17]
+R4.7 knockout: play mouthguard sc=20.0
+R4.7 knockout: play ko_gloves [kG] sc=21.7
+R4.8 -: STATE knockout 2/62 b0 inc110, celestial DEAD | Colossal Sandworm 223/231 b17 {burn:1 intangible:1} [Emerge & Devour 27], Mirage Djinn 154/161 b10 {intangible:1} [Mirage Strike 31], Mirage Djinn 154/161 b10 {burn:1 intangible:1} [Mirage Strike 31], Mirage Djinn 154/161 b10 {burn:1 intangible:1} [Mirage Strike 31]
+R4.8 knockout: play ko_again sc=16.7
+R4.8 knockout: play handwraps sc=2.5
+R4.8 knockout: play ironjaw sc=1.8
+R4.9 -: STATE knockout 2/62 b0 inc77, celestial DEAD | Colossal Sandworm 231/231 {burn:1} [Sand Quake 15], Mirage Djinn 153/161 {intangible:1} [Sand Blast 10], Mirage Djinn 153/161 {burn:1 intangible:1} [Sand Blast 10], Mirage Djinn 153/161 {burn:1 intangible:1} [Sand Blast 10]
+R4.9 knockout: play ko_transfer [kTG] sc=26.5
+R4.9 knockout: play ironjaw sc=1.8

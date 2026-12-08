@@ -1,0 +1,425 @@
+R1.1 -: STATE assassin 60/60 b3 inc0, melody 60/60 b3 inc0 | Obsidian Hexstone 32/32 b3 {} [Cursed Shard ], Golem Shaper 27/27 b3 {} [Shape Pebble ]
+R1.1 assassin: play stab -> e21 sc=8.2
+R1.1 assassin: play shadowstep sc=6.1
+R1.1 assassin: play nightblade -> e22 sc=8.5
+R1.1 assassin: play fade sc=5.2
+R1.1 assassin: play sq_main sc=4.2
+R1.1 melody: play sgpeptalk -> assassin sc=5.1
+R1.1 melody: play sgcue -> assassin sc=4.7
+R1.2 -: STATE assassin 60/60 b3 inc8, melody 60/60 b3 inc14 | Pebble Golem 17/17 b3 {c3summon:1} [Pebble Toss 4], Obsidian Hexstone 25/32 b3 {} [Shadow Quake 5], Golem Shaper 4/27 b3 {} [Chisel 7]
+R1.2 assassin: play quickexec sc=76.3
+R1.2 assassin: play nightblade -> e21 sc=3.7
+R1.2 assassin: play stab -> e21 sc=4.9
+R1.2 assassin: play sq_main sc=2.4
+R1.2 melody: play sgprelude -> singer sc=5.5
+R1.2 melody: play sgcue -> assassin sc=4.7
+R1.2 melody: play sgcleansing -> assassin sc=3.7
+R1.2 melody: play sgpeptalk -> assassin sc=2.5
+R1.3 -: STATE assassin 60/60 b3 inc0, melody 60/60 b3 inc0 | Obsidian Hexstone 6/32 b3 {} [Cursed Shard ]
+R1.3 assassin: play stab -> e21 sc=277.4
+R1.3 assassin: pick markweak
+R1.3 melody: pick sgbacking
+R2.1 -: STATE assassin 60/60 b3 inc19, melody 60/60 b3 inc4 | Dwarf Shieldwall 63/63 b3 {} [Shield Bash 10], Deep Delver Hexer 30/30 b3 {} [Blasting Splash 6]
+R2.1 assassin: play fade sc=20.5
+R2.1 assassin: play sq_feint sc=6.2
+R2.1 assassin: play markweak sc=3.4
+R2.1 melody: play sgpeptalk -> assassin sc=5.1
+R2.1 melody: play sgprelude -> singer sc=3.6
+R2.1 melody: play sgcue -> assassin sc=3.5
+R2.1 melody: play sgcleansing -> assassin sc=1.1
+R2.2 -: STATE assassin 59/60 b3 inc4, melody 59/60 b3 inc7 | Dwarf Shieldwall 63/63 b3 {} [Over Here! ], Deep Delver Hexer 30/30 b3 {} [Blasting Splash 6]
+R2.2 assassin: play nightblade -> e32 sc=21.5
+R2.2 assassin: play sq_main sc=42.1
+R2.2 assassin: play throatslit -> e31 sc=15.5
+R2.2 assassin: play shadowstep sc=7.8
+R2.2 assassin: play quickexec sc=4.6
+R2.2 melody: play sgcue -> assassin sc=3.5
+R2.2 melody: play sghum -> assassin sc=1.1
+R2.2 melody: play sghum -> singer sc=1.1
+R2.3 -: STATE assassin 60/60 b3 inc0, melody 60/60 b3 inc9 | Dwarf Shieldwall 33/63 b9 {bleed:1 etaunt:1} [Hammer 8]
+R2.3 assassin: play shadowstep sc=7.8
+R2.3 assassin: play stab -> e31 sc=9.9
+R2.3 assassin: play quickexec sc=7.1
+R2.3 assassin: play sq_main sc=6.1
+R2.3 assassin: play markweak sc=3.4
+R2.3 melody: play sgsoftchord -> singer sc=6.1
+R2.3 melody: play sgpeptalk -> assassin sc=5.1
+R2.3 melody: play sgcue -> assassin sc=3.0
+R2.3 melody: play sgcleansing -> assassin sc=1.6
+R2.3 melody: play sgprelude -> singer sc=3.6
+R2.4 -: STATE assassin 60/60 b3 inc0, melody 60/60 b3 inc0 | Dwarf Shieldwall 7/63 b3 {} [Over Here! ]
+R2.4 assassin: play nightblade -> e31 sc=274.0
+R2.4 assassin: pick fade
+R2.4 melody: pick sgcounterpoint
+R3.1 -: STATE assassin 60/60 b3 inc0, melody 60/60 b3 inc0 | Granite Sentinel 63/63 b3 {} [Rumble ], Dwarf Thane 145/145 b3 {} [War Horn ]
+R3.1 assassin: play nightblade -> e42 sc=10.0
+R3.1 assassin: play quickexec sc=10.7
+R3.1 assassin: play shadowstep sc=6.1
+R3.1 assassin: play stab -> e42 sc=5.7
+R3.1 melody: play sgcue -> assassin sc=4.7
+R3.1 melody: play sgcleansing -> assassin sc=1.6
+R3.2 -: STATE assassin 60/60 b3 inc18, melody 60/60 b3 inc9 | Granite Sentinel 63/63 b9 {etaunt:1 strength:1} [Bedrock ], Pebble Golem 24/24 b3 {c3summon:1 strength:1} [Rock Guard ], Dwarf Thane 111/145 b3 {} [Shield Throw 18]
+R3.2 assassin: play stab -> e43 sc=8.4
+R3.2 assassin: play sq_cross sc=7.7
+R3.2 assassin: play throatslit -> e43 sc=6.0
+R3.2 assassin: play fade sc=5.2
+R3.2 melody: play sgwarmsound sc=13.5
+R3.2 melody: play sgcounterpoint -> e43 sc=7.1
+R3.2 melody: play sgcue -> assassin sc=4.7
+R3.2 melody: play sgpeptalk -> assassin sc=4.6
+R3.2 melody: play sgprelude -> assassin sc=1.7
+R3.2 melody: play sgpeptalk -> assassin sc=1.6
+R3.3 -: STATE assassin 60/60 b3 inc24, melody 60/60 b3 inc9 | Granite Sentinel 48/63 b18 {strength:1 bleed:1 vulnerable:1 bulwark:30} [Stone Fist 8], Pebble Golem 24/24 b13 {c3summon:1 strength:1} [Rock Guard ], Dwarf Thane 111/145 b18 {} [Hammerfall 24]
+R3.3 assassin: play shadowstep sc=32.8
+R3.3 assassin: play stab -> e45 sc=30.4
+R3.3 assassin: play markweak sc=3.4
+R3.3 melody: play sgcounterpoint -> e43 sc=7.6
+R3.3 melody: play sgsoftchord -> singer sc=6.1
+R3.3 melody: play sgcue -> assassin sc=3.5
+R3.3 melody: play sgcleansing -> assassin sc=0.6
+R3.4 -: STATE assassin 60/60 b3 inc0, melody 59/60 b3 inc22 | Granite Sentinel 47/63 b3 {strength:1 vulnerable:2} [Stone Wall ], Dwarf Thane 111/145 b3 {strength:2} [Shield Throw 18]
+R3.4 assassin: play stab -> e43 sc=15.7
+R3.4 assassin: play nightblade -> e42 sc=10.4
+R3.4 assassin: play fade sc=6.9
+R3.4 assassin: play sq_main sc=4.2
+R3.4 assassin: play fade sc=6.9
+R3.4 assassin: play fade sc=2.0
+R3.4 melody: play sgwarmsound sc=8.7
+R3.4 melody: play sgsoftchord -> singer sc=6.8
+R3.4 melody: play sgprelude -> singer sc=5.3
+R3.4 melody: play sgsoftchord -> singer sc=5.6
+R3.4 melody: play sgcue -> assassin sc=3.5
+R3.5 -: STATE assassin 60/60 b3 inc41, melody 59/60 b3 inc0 | Granite Sentinel 31/63 b23 {strength:1 vulnerable:1} [Slab Smash 10], Dwarf Thane 94/145 b13 {strength:2} [Hammerfall 24]
+R3.5 assassin: play shadowstep sc=60.9
+R3.5 assassin: play markweak sc=3.4
+R3.5 assassin: play sq_feint sc=0.7
+R3.5 melody: play sgcounterpoint -> e43 sc=7.6
+R3.5 melody: play sgpeptalk -> assassin sc=5.1
+R3.5 melody: play sgcue -> assassin sc=3.0
+R3.5 melody: play sghum -> singer sc=0.6
+R3.6 -: STATE assassin 60/60 b3 inc12, melody 60/60 b3 inc0 | Granite Sentinel 31/63 b3 {strength:1 vulnerable:2} [Slab Smash 10], Dwarf Thane 94/145 b3 {strength:2} [War Horn ]
+R3.6 assassin: play stab -> e43 sc=61.2
+R3.6 assassin: play throatslit -> e42 sc=15.5
+R3.6 assassin: play nightblade -> e42 sc=11.3
+R3.6 assassin: play sq_t_stab sc=4.3
+R3.6 assassin: play sq_cross sc=0.8
+R3.6 assassin: play sq_t_stab sc=4.3
+R3.6 melody: play sgcounterpoint -> e42 sc=7.6
+R3.6 melody: play sgcue -> assassin sc=3.0
+R3.6 melody: play sgcleansing -> assassin sc=1.6
+R3.6 melody: play sgpeptalk -> assassin sc=5.1
+R3.7 -: STATE assassin 60/60 b3 inc31, melody 60/60 b3 inc0 | Dwarf Shield-Bearer 29/29 b3 {c3summon:1 strength:1} [Shield Wall ], Dwarf Thane 55/145 b3 {strength:2 vulnerable:1 bleed:1} [Hammerfall 24]
+R3.7 assassin: play shadowstep sc=43.1
+R3.7 assassin: play stab -> e53 sc=43.7
+R3.7 assassin: play fade sc=3.9
+R3.7 assassin: play markweak sc=3.4
+R3.7 assassin: play fade sc=3.2
+R3.7 melody: play sgcue -> assassin sc=3.0
+R3.7 melody: play sgprelude -> assassin sc=0.5
+R3.7 melody: play sgcleansing -> assassin sc=1.6
+R3.8 -: STATE assassin 60/60 b3 inc0, melody 60/60 b3 inc24 | Dwarf Thane 54/145 b3 {strength:2 vulnerable:1} [Shield Throw 18]
+R3.8 assassin: play sq_main sc=9.2
+R3.8 assassin: play fade sc=6.9
+R3.8 assassin: play markweak sc=3.4
+R3.8 assassin: play sq_feint sc=0.7
+R3.8 assassin: play sq_t_stab sc=1.6
+R3.8 assassin: play sq_cross sc=0.8
+R3.8 assassin: play sq_t_stab sc=5.3
+R3.8 melody: play sgcounterpoint -> e42 sc=7.6
+R3.8 melody: play sgsoftchord -> singer sc=7.5
+R3.8 melody: play sgsoftchord -> singer sc=7.0
+R3.8 melody: play sgpeptalk -> assassin sc=4.6
+R3.8 melody: play sgcue -> assassin sc=3.0
+R3.9 -: STATE assassin 60/60 b3 inc31, melody 49/60 b3 inc0 | Dwarf Thane 31/145 b13 {strength:2 vulnerable:3} [Hammerfall 24]
+R3.9 assassin: play fade sc=42.2
+R3.9 assassin: play nightblade -> e42 sc=326.6
+R3.9 assassin: pick serrated
+R3.9 melody: pick sgoctave
+R4.1 -: STATE assassin 60/60 b3 inc25, melody 49/60 b3 inc13 | Boulder Hurler 57/57 b3 {} [Rolling Boulder 15], Lichen Golem 51/51 b3 {} [Pebble Splash 7]
+R4.1 assassin: play sq_cross sc=8.5
+R4.1 assassin: play stab -> e64 sc=7.0
+R4.1 assassin: play fade sc=5.2
+R4.1 assassin: play sq_main sc=4.2
+R4.1 assassin: play markweak sc=3.4
+R4.1 melody: play sgcounterpoint -> e63 sc=7.6
+R4.1 melody: play sgsoftchord -> singer sc=7.5
+R4.1 melody: play sgprelude -> assassin sc=6.2
+R4.1 melody: play sgcue -> assassin sc=4.7
+R4.1 melody: play sghum -> singer sc=4.6
+R4.1 melody: play sghum -> singer sc=4.3
+R4.1 melody: play sghum -> singer sc=1.7
+R4.2 -: STATE assassin 47/60 b3 inc3, melody 55/60 b3 inc6 | Boulder Hurler 57/57 b3 {vulnerable:1} [Gravel Spray 5], Lichen Golem 35/51 b3 {} [Spring Water ]
+R4.2 assassin: play serrated sc=25.1
+R4.2 assassin: play nightblade -> e64 sc=14.9
+R4.2 assassin: play quickexec sc=20.4
+R4.2 assassin: play stab -> e63 sc=9.8
+R4.2 assassin: play shadowstep sc=6.0
+R4.2 melody: play sgcue -> assassin sc=4.7
+R4.2 melody: play sgwarmsound sc=4.4
+R4.2 melody: play sgcleansing -> assassin sc=1.1
+R4.2 melody: play sgpeptalk -> assassin sc=4.6
+R4.3 -: STATE assassin 47/60 b3 inc0, melody 55/60 b3 inc17 | Boulder Hurler 40/57 b3 {} [Rolling Boulder 15]
+R4.3 assassin: play serrated sc=27.6
+R4.3 assassin: play nightblade -> e63 sc=14.9
+R4.3 assassin: play sq_main sc=297.0
+R4.3 assassin: pick markweak
+R4.3 melody: pick sglisten
+R5.3 -: event mine n1 buttons 1 phase event
+R5.3 -: event mine n2 buttons 2 phase event
+R6.1 -: STATE assassin 47/60 b3 inc11, melody 55/60 b3 inc0 | Storm Rune-Shaman 196/196 b3 {} [Gather Storm (1/2) 11]
+R6.1 assassin: play serrated sc=27.9
+R6.1 assassin: play quickexec sc=13.5
+R6.1 assassin: play shadowstep sc=11.6
+R6.1 assassin: play markweak sc=3.4
+R6.1 assassin: play markweak sc=3.4
+R6.1 assassin: play fade sc=2.2
+R6.1 melody: play sgcounterpoint -> e72 sc=7.6
+R6.1 melody: play sghum -> assassin sc=4.9
+R6.1 melody: play sgcue -> assassin sc=4.7
+R6.1 melody: play sgcleansing -> assassin sc=1.6
+R6.1 melody: play sghum -> assassin sc=4.1
+R6.2 -: STATE assassin 55/60 b3 inc0, melody 55/60 b3 inc16 | Storm Rune-Shaman 172/196 b22 {vulnerable:6 strength:1} [Static Charge (2/2) 15]
+R6.2 assassin: play nightblade -> e72 sc=13.8
+R6.2 assassin: play stab -> e72 sc=12.6
+R6.2 assassin: play throatslit -> e72 sc=9.2
+R6.2 assassin: play sq_main sc=6.4
+R6.2 melody: play sglisten -> e72 sc=21.6
+R6.2 melody: play sgbacking sc=5.8
+R6.2 melody: play sgcue -> assassin sc=4.7
+R6.2 melody: play sgpeptalk -> assassin sc=3.4
+R6.3 -: STATE assassin 60/60 b3 inc42, melody 60/60 b3 inc42 | Storm Rune-Shaman 138/196 b3 {vulnerable:6 strength:1 bleed:1} [Lightning Storm! 13]
+R6.3 assassin: play stab -> e72 sc=20.7
+R6.3 assassin: play sq_feint sc=12.0
+R6.3 assassin: play sq_main sc=7.6
+R6.3 assassin: play sq_t_stab sc=5.3
+R6.3 assassin: play fade sc=5.2
+R6.3 assassin: play fade sc=1.4
+R6.3 melody: play sgsoftchord -> singer sc=10.8
+R6.3 melody: play sgsoftchord -> assassin sc=9.3
+R6.3 melody: play sgprelude -> singer sc=7.7
+R6.3 melody: play sgcue -> assassin sc=4.7
+R6.3 melody: play sgcleansing -> assassin sc=1.6
+R6.4 -: STATE assassin 31/60 b3 inc0, melody 29/60 b3 inc13 | Storm Rune-Shaman 98/196 b3 {vulnerable:5 strength:1} [Gather Storm (1/2) 11]
+R6.4 assassin: play stab -> e72 sc=15.1
+R6.4 assassin: play throatslit -> e72 sc=10.9
+R6.4 assassin: play markweak sc=3.4
+R6.4 assassin: play markweak sc=3.4
+R6.4 melody: play sgwarmsound sc=12.0
+R6.4 melody: play sgcounterpoint -> e72 sc=6.6
+R6.4 melody: play sghum -> singer sc=4.8
+R6.4 melody: play sgcue -> assassin sc=3.5
+R6.5 -: STATE assassin 31/60 b3 inc19, melody 33/60 b3 inc10 | Storm Rune-Shaman 70/196 b22 {vulnerable:8 strength:2 bleed:1} [Static Charge (2/2) 15]
+R6.5 assassin: play serrated sc=32.8
+R6.5 assassin: play nightblade -> e72 sc=21.0
+R6.5 assassin: play sq_cross sc=11.9
+R6.5 assassin: play sq_main sc=8.1
+R6.5 assassin: play shadowstep sc=7.2
+R6.5 assassin: play stab -> e72 sc=11.8
+R6.5 assassin: play markweak sc=3.4
+R6.5 assassin: play markweak sc=3.4
+R6.5 melody: play sgbacking sc=15.2
+R6.5 melody: play sgprelude -> singer sc=6.8
+R6.5 melody: play sghum -> assassin sc=5.7
+R6.5 melody: play sgcue -> assassin sc=4.7
+R6.6 -: STATE assassin 40/60 b3 inc68, melody 38/60 b3 inc68 | Storm Rune-Shaman 34/196 b11 {vulnerable:12 strength:2 bleed:1} [Lightning Storm! 13]
+R6.6 assassin: play stab -> e72 sc=9.8
+R6.6 assassin: play throatslit -> e72 sc=10.9
+R6.6 assassin: play fade sc=6.4
+R6.6 assassin: play sq_feint sc=2.0
+R6.6 assassin: play sq_t_stab sc=1.6
+R6.6 assassin: play fade sc=5.1
+R6.6 melody: play sgcounterpoint -> e72 sc=157.8
+R6.6 melody: play sgsoftchord -> assassin sc=28.4
+R6.6 melody: play sghum -> singer sc=18.2
+R6.6 melody: play sghum -> singer sc=24.0
+R6.6 melody: play sgcue -> assassin sc=4.7
+R6.6 melody: play sgpeptalk -> assassin sc=2.0
+R6.6 melody: play sgcleansing -> assassin sc=1.2
+R6.6 melody: play sgsoftchord -> singer sc=24.2
+R6.7 -: STATE assassin 8/60 b3 inc0, melody 10/60 b3 inc16 | Storm Rune-Shaman 11/196 b3 {vulnerable:13 strength:2 bleed:2} [Gather Storm (1/2) 11]
+R6.7 assassin: play serrated sc=331.9
+R6.7 assassin: pick serrated
+R6.7 melody: pick sgduett
+R8.7 -: event guild n1 buttons 6 phase event
+R8.7 -: event guild n2 buttons 6 phase event
+R8.7 -: event guild n3 buttons 4 phase event
+R8.7 -: event guild n4 buttons 4 phase event
+R8.7 -: event guild n5 buttons 3 phase event
+R8.7 -: event guild n6 buttons 2 phase event
+R8.7 -: event guild n7 buttons 2 phase event
+R8.7 -: event guild n8 buttons 6 phase event
+R8.7 -: event guild n9 buttons 6 phase event
+R8.7 -: event guild n10 buttons 2 phase event
+R8.7 -: event guild n11 buttons 1 phase event
+R8.7 -: event guild n12 buttons 1 phase event
+R8.7 -: event guild n13 buttons 0 phase event
+R8.7 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R9.1 -: STATE assassin 44/60 b3 inc40, melody 46/60 b3 inc16 | Dwarf Slayer 75/75 b3 {} [Twin Axes 8], Boulder Hurler 49/49 b3 {} [Rolling Boulder 14], Dwarf Crossbowman 39/39 b3 {} [Armor-Piercing Bolt 14], Golem Shaper 44/44 b3 {} [Stone Shower 5]
+R9.1 assassin: play fade sc=54.6
+R9.1 assassin: play markweak sc=3.4
+R9.1 melody: play sglisten -> e91 sc=33.5
+R9.1 melody: play sghum -> assassin sc=4.4
+R9.1 melody: play sgcue -> assassin sc=3.5
+R9.1 melody: play sgpeptalk -> assassin sc=3.4
+R9.2 -: STATE assassin 36/60 b3 inc16, melody 39/60 b3 inc24 | Dwarf Slayer 75/75 b3 {} [Twin Axes 8], Boulder Hurler 49/49 b3 {} [Gravel Spray 5], Dwarf Crossbowman 39/39 b3 {} [Armor-Piercing Bolt 14], Golem Shaper 44/44 b3 {} [Chisel 11]
+R9.2 assassin: play serrated sc=35.0
+R9.2 assassin: play assnwindow sc=23.5
+R9.2 assassin: play sq_main sc=53.5
+R9.2 assassin: play shadowstep sc=4.8
+R9.2 assassin: play markweak sc=3.4
+R9.2 assassin: play fade sc=3.3
+R9.2 melody: play sganthem sc=23.1
+R9.2 melody: play sgsoftchord -> singer sc=9.1
+R9.2 melody: play sgcounterpoint -> e92 sc=7.1
+R9.2 melody: play sgprelude -> singer sc=6.5
+R9.2 melody: play sghum -> singer sc=4.1
+R9.2 melody: play sghum -> assassin sc=4.0
+R9.2 melody: play sgcue -> assassin sc=3.5
+R9.3 -: STATE assassin 40/60 b3 inc14, melody 39/60 b3 inc24 | Dwarf Slayer 75/75 b3 {vulnerable:1} [Twin Axes 8], Boulder Hurler 49/49 b3 {} [Boulder 16], Dwarf Crossbowman 39/39 b3 {} [Armor-Piercing Bolt 14]
+R9.3 assassin: play serrated sc=34.1
+R9.3 assassin: play shadowstep sc=23.6
+R9.3 assassin: play quickexec sc=55.4
+R9.3 assassin: play throatslit -> e92 sc=10.7
+R9.3 assassin: play sq_cross sc=9.2
+R9.3 assassin: play sq_main sc=6.6
+R9.3 melody: play sganthem sc=19.1
+R9.3 melody: play sgbacking sc=13.4
+R9.3 melody: play sgsoftchord -> singer sc=6.3
+R9.3 melody: play sgsoftchord -> singer sc=5.8
+R9.3 melody: play sgcue -> assassin sc=3.5
+R9.4 -: STATE assassin 43/60 b3 inc30, melody 44/60 b3 inc0 | Dwarf Slayer 45/75 b3 {bleed:1} [Twin Axes 8], Boulder Hurler 44/49 b3 {} [Boulder 16]
+R9.4 assassin: play assnwindow sc=57.3
+R9.4 assassin: play serrated sc=97.0
+R9.4 assassin: play stab -> e92 sc=299.3
+R9.4 assassin: pick sq_false
+R9.4 melody: pick sgsustain
+R10.1 -: STATE assassin 43/60 b3 inc16, melody 44/60 b3 inc0 | Dwarf Shieldwall 78/78 b3 {} [Shield Wall ], Vaelor, the Aegis Colossus 333/333 b3 {} [Raise Aegis 16]
+R10.1 assassin: play serrated sc=31.8
+R10.1 assassin: play fade sc=18.2
+R10.1 assassin: play quickexec sc=3.8
+R10.1 assassin: play stab -> e103 sc=9.7
+R10.1 assassin: play markweak sc=3.4
+R10.1 melody: play sglisten -> e103 sc=16.5
+R10.1 melody: play sgsustain sc=8.3
+R10.1 melody: play sgcue -> assassin sc=4.7
+R10.1 melody: play sghum -> assassin sc=3.4
+R10.2 -: STATE assassin 47/60 b3 inc0, melody 44/60 b3 inc0 | Dwarf Shieldwall 78/78 b15 {bulwark:20} [Over Here! ], Vaelor, the Aegis Colossus 288/333 b3 {ice:3 vulnerable:4} [Charging (1/2) ]
+R10.2 assassin: play nightblade -> e103 sc=20.0
+R10.2 assassin: play throatslit -> e103 sc=10.4
+R10.2 assassin: play sq_main sc=6.4
+R10.2 assassin: play fade sc=5.2
+R10.2 melody: play sganthem sc=23.2
+R10.2 melody: play sgcounterpoint -> e104 sc=7.6
+R10.2 melody: play sgbacking sc=7.5
+R10.2 melody: play sgcue -> assassin sc=4.7
+R10.3 -: STATE assassin 52/60 b3 inc0, melody 49/60 b3 inc0 | Dwarf Shieldwall 78/78 b10 {vulnerable:1 etaunt:1} [Shield Wall ], Vaelor, the Aegis Colossus 248/333 b3 {ice:3 vulnerable:3 bleed:1 charging:1} [Annihilation Beam 55]
+R10.3 assassin: play serrated sc=52.4
+R10.3 assassin: play assnwindow sc=8.4
+R10.3 assassin: play shadowstep sc=4.3
+R10.3 assassin: play markweak sc=3.4
+R10.3 assassin: play fade sc=2.2
+R10.3 assassin: play sq_false sc=2.0
+R10.3 melody: play sganthem sc=23.9
+R10.3 melody: play sgpeptalk -> assassin sc=5.1
+R10.3 melody: play sghum -> singer sc=4.7
+R10.3 melody: play sgcue -> assassin sc=4.7
+R10.3 melody: play sghum -> singer sc=3.9
+R10.4 -: STATE assassin 55/60 b3 inc57, melody 57/60 b3 inc0 | Dwarf Shieldwall 78/78 b15 {bulwark:20} [Shield Bash 12], Vaelor, the Aegis Colossus 206/333 b3 {ice:3 vulnerable:8 bleed:1 burn:11} [Shield Bash 20]
+R10.4 assassin: play sq_cross sc=35.7
+R10.4 assassin: play sq_feint sc=24.9
+R10.4 assassin: play nightblade -> e104 sc=18.9
+R10.4 assassin: play sq_main sc=23.4
+R10.4 assassin: play sq_t_stab sc=11.3
+R10.4 melody: play sgbacking sc=15.6
+R10.4 melody: play sgsoftchord -> assassin sc=8.2
+R10.4 melody: play sgsoftchord -> assassin sc=6.7
+R10.4 melody: play sgcue -> assassin sc=3.0
+R10.5 -: STATE assassin 31/60 b3 inc29, melody 60/60 b3 inc0 | Dwarf Shieldwall 75/78 b3 {} [Hammer 10], Vaelor, the Aegis Colossus 165/333 b70 {ice:3 vulnerable:7 burn:10} [Raise Aegis 16]
+R10.5 assassin: play fade sc=84.5
+R10.5 assassin: play markweak sc=3.4
+R10.5 melody: play sgcounterpoint -> e104 sc=7.6
+R10.5 melody: play sgoctave -> e104 sc=9.8
+R10.5 melody: play sghum -> assassin sc=4.5
+R10.5 melody: play sgcue -> assassin sc=3.0
+R10.6 -: STATE assassin 35/60 b3 inc13, melody 60/60 b3 inc0 | Dwarf Shieldwall 70/78 b3 {vulnerable:3 poison:3} [Shield Bash 12], Vaelor, the Aegis Colossus 152/333 b3 aegis[25,25,25,25] {ice:1 vulnerable:3 burn:4 aegis:25} [Charging (1/2) ]
+R10.6 assassin: play serrated sc=40.0
+R10.6 assassin: play serrated sc=39.5
+R10.6 assassin: play nightblade -> e103 sc=24.9
+R10.6 assassin: play throatslit -> e104 sc=16.0
+R10.6 assassin: play fade sc=10.0
+R10.6 assassin: play markweak sc=3.4
+R10.6 melody: play sghum -> assassin sc=5.8
+R10.6 melody: play sgcue -> assassin sc=3.5
+R10.6 melody: play sgpeptalk -> assassin sc=2.5
+R10.6 melody: play sgcleansing -> assassin sc=1.6
+R10.6 melody: play sghum -> assassin sc=5.0
+R10.7 -: STATE assassin 43/60 b3 inc14, melody 60/60 b3 inc100 | Dwarf Shieldwall 51/78 b3 {vulnerable:2 poison:2 bleed:1} [Shield Bash 12], Vaelor, the Aegis Colossus 152/333 b3 aegis[22,25] {ice:4 vulnerable:9 burn:15 aegis:22 bleed:1 charging:1} [Annihilation Beam 83]
+R10.7 assassin: play assnwindow sc=24.7
+R10.7 assassin: play stab -> e104 sc=10.3
+R10.7 assassin: play sq_feint sc=10.0
+R10.7 assassin: play sq_t_stab sc=14.3
+R10.7 assassin: play sq_false sc=16.7
+R10.7 assassin: play shadowstep sc=4.3
+R10.7 assassin: play markweak sc=3.4
+R10.7 melody: play sgbacking sc=6.3
+R10.7 melody: play sghum -> assassin sc=4.8
+R10.7 melody: play sgcue -> assassin sc=3.5
+R10.7 melody: play sgprelude -> singer sc=2.2
+R10.7 melody: play sgcounterpoint -> e104 sc=5.4
+R10.7 melody: play sghum -> assassin sc=2.8
+R10.8 -: STATE assassin 56/60 b3 inc48, melody DEAD | Dwarf Shieldwall 14/78 b3 {vulnerable:3 poison:1} [Over Here! ], Vaelor, the Aegis Colossus 152/333 b3 aegis[24] {ice:4 vulnerable:9 burn:14 aegis:24} [Shield Bash 20]
+R10.8 assassin: play stab -> e103 sc=165.3
+R10.8 assassin: play throatslit -> e104 sc=16.4
+R10.8 assassin: play shadowstep sc=7.7
+R10.8 assassin: play stab -> e103 sc=20.1
+R10.8 assassin: play fade sc=5.1
+R10.9 -: STATE assassin 56/60 b3 inc19, melody DEAD | Vaelor, the Aegis Colossus 108/333 b3 {ice:4 vulnerable:10 burn:13} [Raise Aegis 16]
+R10.9 assassin: play serrated sc=47.1
+R10.9 assassin: play nightblade -> e103 sc=28.0
+R10.9 assassin: play assnwindow sc=17.0
+R10.9 assassin: play sq_main sc=21.9
+R10.9 assassin: play serrated sc=254.0
+R10.9 assassin: pick danceofdeath
+R10.9 melody: skip reward 
+R12.9 -: event altar n1 buttons 6 phase event
+R12.9 -: event altar n2 buttons 5 phase event
+R13.9 -: event anomaly n1 buttons 1 phase event
+R13.9 -: event anomaly n2 buttons 70 phase event
+R13.9 -: event anomaly n3 buttons 70 phase event
+R13.9 -: event anomaly n4 buttons 69 phase event
+R13.9 -: event anomaly n5 buttons 69 phase event
+R13.9 -: event anomaly n6 buttons 68 phase event
+R13.9 -: event anomaly n7 buttons 68 phase event
+R13.9 -: event anomaly n8 buttons 67 phase event
+R13.9 -: event anomaly n9 buttons 67 phase event
+R13.9 -: event anomaly n10 buttons 67 phase event
+R13.9 -: event anomaly n11 buttons 66 phase event
+R13.9 -: event anomaly n12 buttons 65 phase event
+R13.9 -: event anomaly n13 buttons 65 phase event
+R13.9 -: event anomaly n14 buttons 65 phase event
+R13.9 -: event anomaly n15 buttons 64 phase event
+R13.9 -: event anomaly n16 buttons 63 phase event
+R13.9 -: event anomaly n17 buttons 63 phase event
+R13.9 -: event anomaly n18 buttons 63 phase event
+R13.9 -: event anomaly n19 buttons 62 phase event
+R13.9 -: event anomaly n20 buttons 45 phase event
+R13.9 -: event anomaly n21 buttons 45 phase event
+R13.9 -: event anomaly n22 buttons 27 phase event
+R13.9 -: event anomaly n23 buttons 27 phase event
+R13.9 -: event anomaly n24 buttons 26 phase event
+R13.9 -: event anomaly n25 buttons 26 phase event
+R13.9 -: event anomaly n26 buttons 26 phase event
+R13.9 -: event anomaly n27 buttons 25 phase event
+R13.9 -: event anomaly n28 buttons 24 phase event
+R13.9 -: event anomaly n29 buttons 23 phase event
+R13.9 -: event anomaly n30 buttons 23 phase event
+R13.9 -: event anomaly n31 buttons 22 phase event
+R13.9 -: event anomaly n32 buttons 22 phase event
+R13.9 -: event anomaly n33 buttons 22 phase event
+R13.9 -: event anomaly n34 buttons 22 phase event
+R13.9 -: event anomaly n35 buttons 21 phase event
+R13.9 -: event anomaly n36 buttons 21 phase event
+R13.9 -: event anomaly n37 buttons 18 phase event
+R13.9 -: event anomaly n38 buttons 17 phase event
+R13.9 -: event anomaly n39 buttons 17 phase event
+R13.9 -: event anomaly n40 buttons 17 phase event

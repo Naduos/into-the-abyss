@@ -1,0 +1,290 @@
+R1.1 -: STATE stormweaver 62/62 b0 inc13, dreamweaver 66/66 b0 inc0 | Bone Bulwark 47/47 {} [Shield Wall ], Ghoul Ravager 52/52 {} [Rend 11]
+R1.1 stormweaver: play sw_rainshield -> ranger sc=9.0
+R1.1 stormweaver: play ar_crouch -> ranger sc=6.8
+R1.1 stormweaver: play sw_chainvolley -> e21 sc=9.0
+R1.1 stormweaver: play sw_gatheringclouds sc=4.8
+R1.1 stormweaver: play sparkarrow sc=3.7
+R1.1 stormweaver: play ar_crouch -> ranger sc=2.5
+R1.1 dreamweaver: play dreamseed sc=5.4
+R1.1 dreamweaver: play dw2_afterimage -> e22 sc=3.8
+R1.2 -: STATE stormweaver 62/62 b0 inc13, dreamweaver 66/66 b0 inc8 | Bone Bulwark 34/47 b12 {dream:2} [Rusty Slash 7], Ghoul Ravager 41/52 {dream:3} [Rend 11]
+R1.2 stormweaver: play sw_crackleshot -> e22 sc=16.6
+R1.2 stormweaver: play sw_sparkscreen -> ranger sc=10.6
+R1.2 stormweaver: play sw_crackleshot -> e22 sc=10.9
+R1.2 stormweaver: play sw_galeshot -> e22 sc=6.1
+R1.2 stormweaver: play sparkarrow sc=4.1
+R1.2 stormweaver: play sparkarrow sc=7.6
+R1.2 stormweaver: play sparkarrow sc=3.2
+R1.2 stormweaver: play sparkarrow sc=4.1
+R1.2 stormweaver: play sparkarrow sc=4.1
+R1.2 stormweaver: play sw_gust sc=3.1
+R1.2 dreamweaver: play realitybleeds -> e22 sc=22.4
+R1.2 dreamweaver: play pillowfort -> eldritch sc=24.3
+R1.2 dreamweaver: play eldritchbite -> e21 sc=8.4
+R1.2 dreamweaver: play whispers -> e21 sc=5.3
+R1.3 -: STATE stormweaver 62/62 b0 inc0, dreamweaver 66/66 b0 inc0 | Bone Bulwark 9/47 {dream:9} [Shield Wall ]
+R1.3 stormweaver: play sw_galeshot -> e21 sc=263.0
+R1.3 stormweaver: pick sw_cracklingaura
+R1.3 dreamweaver: pick dw2_afterimage
+R2.1 -: STATE stormweaver 62/62 b0 inc19, dreamweaver 66/66 b0 inc12 | Rotting Crossbowman 41/41 {} [Heavy Bolt 12], Bat Matriarch 37/37 {} [Screech 4]
+R2.1 stormweaver: play sw_sparkscreen -> ranger sc=10.3
+R2.1 stormweaver: play sw_crackleshot -> e36 sc=9.2
+R2.1 stormweaver: play sw_rainshield -> ranger sc=12.6
+R2.1 stormweaver: play sw_galeshot -> e36 sc=5.7
+R2.1 stormweaver: play sw_gust sc=3.1
+R2.1 stormweaver: play ar_crouch -> eldritch sc=10.7
+R2.1 stormweaver: play sparkarrow sc=3.7
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 dreamweaver: play pillowfort -> ranger sc=9.2
+R2.1 dreamweaver: play eldritchbite -> e36 sc=8.1
+R2.1 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.4
+R2.2 -: STATE stormweaver 59/62 b0 inc13, dreamweaver 64/66 b0 inc14 | Rotting Crossbowman 10/41 {dream:2} [Bolt 12], Bat Matriarch 19/37 {dream:1} [Swoop 11]
+R2.2 stormweaver: play sw_cracklingaura sc=8.2
+R2.2 stormweaver: play ar_crouch -> ranger sc=8.8
+R2.2 stormweaver: play sw_crackleshot -> e36 sc=9.9
+R2.2 stormweaver: play sw_chainvolley -> e36 sc=12.0
+R2.2 stormweaver: play sparkarrow sc=5.4
+R2.2 stormweaver: play sparkarrow sc=5.3
+R2.2 stormweaver: play sw_gatheringclouds sc=4.8
+R2.2 dreamweaver: play whispers -> e36 sc=41.3
+R2.2 dreamweaver: play realitybleeds -> e35 sc=7.2
+R2.2 dreamweaver: play dw2_afterimage -> e35 sc=1.6
+R2.2 stormweaver: pick sw_iontips
+R2.2 dreamweaver: pick dw2_lucidstrike
+R3.2 -: event ferry n1 buttons 2 phase event
+R3.2 -: event ferry n2 buttons 2 phase event
+R3.2 -: event ferry n3 buttons 2 phase event
+R3.2 -: event ferry n4 buttons 2 phase event
+R3.2 -: event ferry n5 buttons 2 phase event
+R3.2 -: event ferry n6 buttons 1 phase event
+R3.2 -: event ferry n7 buttons 0 phase event
+R3.2 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R4.1 -: STATE stormweaver 59/62 b0 inc17, dreamweaver 64/66 b0 inc0 | Blood Bat 68/68 {} [Dive 15], Moaning Wraith 40/40 {} [Wail ]
+R4.1 stormweaver: play sw_crackleshot -> e49 sc=10.1
+R4.1 stormweaver: play sw_rainshield -> ranger sc=10.7
+R4.1 stormweaver: play sw_crackleshot -> e49 sc=11.5
+R4.1 stormweaver: play sw_gatheringclouds sc=4.8
+R4.1 stormweaver: play sw_chainvolley -> e49 sc=5.4
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.1 dreamweaver: play whispers -> e49 sc=12.7
+R4.1 dreamweaver: play eldritchbite -> e49 sc=8.0
+R4.1 dreamweaver: play dw2_afterimage -> e49 sc=14.2
+R4.2 -: STATE stormweaver 52/62 b0 inc25, dreamweaver 64/66 b0 inc0 | Blood Bat 18/68 {dream:4} [Blood Frenzy 4], Moaning Wraith 26/40 {dream:2} [Soul Touch 14]
+R4.2 stormweaver: play sw_sparkscreen -> ranger sc=12.4
+R4.2 stormweaver: play ar_crouch -> ranger sc=8.2
+R4.2 stormweaver: play sw_cracklingaura sc=11.7
+R4.2 stormweaver: play sparkarrow sc=7.0
+R4.2 stormweaver: play sparkarrow sc=5.8
+R4.2 stormweaver: play sw_galeshot -> e50 sc=13.7
+R4.2 stormweaver: play sparkarrow sc=5.6
+R4.2 stormweaver: play sw_gust sc=3.1
+R4.2 dreamweaver: play dw2_lucidstrike -> e49 sc=9.0
+R4.2 dreamweaver: play pillowfort -> ranger sc=6.4
+R4.2 dreamweaver: play dreamseed sc=18.1
+R4.2 dreamweaver: play dw2_afterimage -> e50 sc=4.7
+R4.2 dreamweaver: play dw2_afterimage -> e50 sc=2.6
+R4.3 -: STATE stormweaver 52/62 b0 inc0, dreamweaver 64/66 b0 inc0 | Moaning Wraith 12/40 {dream:9} [Wail ]
+R4.3 stormweaver: play sw_crackleshot -> e50 sc=268.8
+R4.3 stormweaver: pick sw_quickening
+R4.3 dreamweaver: pick bleeddream
+R5.1 -: STATE stormweaver 52/62 b0 inc0, dreamweaver 64/66 b0 inc8 | Raised Bones 26/26 {c3summon:1} [Bone Claw 6], Phantom Shade 46/46 {} [Soul Rend 4], Necromancer 139/139 {} [Raise Dead ]
+R5.1 stormweaver: play sw_iontips sc=8.4
+R5.1 stormweaver: play sw_crackleshot -> e66 sc=7.9
+R5.1 stormweaver: play sw_cracklingaura sc=11.7
+R5.1 stormweaver: play ar_crouch -> eldritch sc=6.9
+R5.1 stormweaver: play sparkarrow sc=5.8
+R5.1 stormweaver: play sparkarrow sc=4.7
+R5.1 dreamweaver: play whispers -> e66 sc=12.7
+R5.1 dreamweaver: play dw2_lucidstrike -> e66 sc=7.8
+R5.1 dreamweaver: play dw2_afterimage -> e64 sc=15.4
+R5.2 -: STATE stormweaver 52/62 b0 inc13, dreamweaver 62/66 b0 inc22 | Raised Bones 26/26 {c3summon:1} [Bone Claw 6], Phantom Shade 39/46 {dream:2 intangible:1} [Haunt 9], Necromancer 134/139 b14 {} [Soul Drain 13]
+R5.2 stormweaver: play sw_rainshield -> eldritch sc=10.1
+R5.2 stormweaver: play sw_quickening sc=9.1
+R5.2 stormweaver: play sw_sparkscreen -> ranger sc=14.2
+R5.2 stormweaver: play sw_crackleshot -> e69 sc=10.0
+R5.2 stormweaver: play ar_crouch -> eldritch sc=8.0
+R5.2 stormweaver: play sparkarrow sc=7.9
+R5.2 stormweaver: play sparkarrow sc=7.1
+R5.2 stormweaver: play sw_gust sc=6.7
+R5.2 stormweaver: play sparkarrow sc=6.6
+R5.2 stormweaver: play sparkarrow sc=5.3
+R5.2 stormweaver: play sparkarrow sc=3.9
+R5.2 dreamweaver: play bleeddream -> e69 sc=12.9
+R5.2 dreamweaver: play realitybleeds -> e69 sc=23.2
+R5.2 dreamweaver: play dreamseed sc=4.2
+R5.2 dreamweaver: play dw2_afterimage -> e64 sc=3.8
+R5.3 -: STATE stormweaver 52/62 b0 inc0, dreamweaver 58/66 b0 inc6 | Phantom Shade 34/46 {dream:8} [Soul Rend 4], Necromancer 134/139 {dream:3} [Raise Dead ]
+R5.3 stormweaver: play sw_quickening sc=8.0
+R5.3 stormweaver: play sw_crackleshot -> e65 sc=10.6
+R5.3 stormweaver: play sw_rainshield -> eldritch sc=11.4
+R5.3 stormweaver: play sw_crackleshot -> e64 sc=6.3
+R5.3 stormweaver: play sw_gatheringclouds sc=2.6
+R5.3 stormweaver: play sw_gust sc=5.6
+R5.3 dreamweaver: play dw2_afterimage -> e64 sc=2.8
+R5.3 dreamweaver: play abyssalward -> eldritch sc=1.8
+R5.4 -: STATE stormweaver 52/62 b0 inc30, dreamweaver 58/66 b0 inc7 | Raised Bones 33/33 {c3summon:1 witching:1} [Bone Claw 6], Phantom Shade 26/46 {dream:9 intangible:1 witching:1} [Haunt 9], Necromancer 126/139 b14 {dream:5 witching:1} [Soul Drain 13]
+R5.4 stormweaver: play sw_rainshield -> ranger sc=13.0
+R5.4 stormweaver: play sw_crackleshot -> e64 sc=12.0
+R5.4 stormweaver: play sw_chainvolley -> e64 sc=14.6
+R5.4 stormweaver: play sw_galeshot -> e64 sc=11.1
+R5.4 stormweaver: play ar_crouch -> ranger sc=10.3
+R5.4 dreamweaver: play realitybleeds -> e64 sc=23.2
+R5.4 dreamweaver: play eldritchbite -> e64 sc=8.3
+R5.4 dreamweaver: play whispers -> e64 sc=6.3
+R5.4 dreamweaver: play dw2_afterimage -> e64 sc=5.7
+R5.4 dreamweaver: play dw2_afterimage -> e64 sc=21.3
+R5.5 -: STATE stormweaver 33/62 b0 inc0, dreamweaver 55/66 b0 inc12 | Raised Bones 8/33 {c3summon:1 witching:1} [Bone Guard ], Phantom Shade 26/46 {dream:9 witching:1} [Shadow Strike 12], Necromancer 52/139 {witching:1 dream:4} [Raise Dead ]
+R5.5 stormweaver: play sw_crackleshot -> e64 sc=13.6
+R5.5 stormweaver: play sw_sparkscreen -> eldritch sc=11.7
+R5.5 stormweaver: play ar_crouch -> eldritch sc=10.2
+R5.5 stormweaver: play sparkarrow sc=8.2
+R5.5 stormweaver: play sw_quickening sc=6.8
+R5.5 stormweaver: play sw_chainvolley -> e64 sc=11.7
+R5.5 stormweaver: play sw_gust sc=5.6
+R5.5 stormweaver: play sparkarrow sc=0.5
+R5.5 stormweaver: play sparkarrow sc=6.2
+R5.5 stormweaver: play sparkarrow sc=7.2
+R5.5 stormweaver: play sparkarrow sc=4.7
+R5.5 dreamweaver: play eldritchbite -> e65 sc=36.8
+R5.5 dreamweaver: play dreamseed sc=278.0
+R5.5 stormweaver: pick sw_stormrhythm
+R5.5 dreamweaver: pick c3_sharedvision
+R6.1 -: STATE stormweaver 33/62 b0 inc41, dreamweaver 55/66 b0 inc14 | Blood Bat 62/62 {} [Dive 14], Rotting Crossbowman 39/39 {} [Heavy Bolt 14], Skeleton Archer 41/41 {} [Piercing Shot 13]
+R6.1 stormweaver: play sw_iontips sc=20.2
+R6.1 stormweaver: play ar_crouch -> ranger sc=27.6
+R6.1 stormweaver: play sw_rainshield -> ranger sc=33.8
+R6.1 stormweaver: play sw_cracklingaura sc=8.1
+R6.1 stormweaver: play sparkarrow sc=15.5
+R6.1 stormweaver: play sw_gust sc=3.1
+R6.1 dreamweaver: play pillowfort -> ranger sc=27.2
+R6.1 dreamweaver: play realitybleeds -> e97 sc=11.5
+R6.1 dreamweaver: play dw2_afterimage -> e97 sc=2.6
+R6.2 -: STATE stormweaver 15/62 b0 inc36, dreamweaver 45/66 b0 inc7 | Blood Bat 49/62 {dream:3} [Dive 14], Rotting Crossbowman 30/39 {dream:1} [Plague Bolt 9], Skeleton Archer 41/41 {dream:1} [Piercing Shot 13]
+R6.2 stormweaver: play sw_galeshot -> e97 sc=14.1
+R6.2 stormweaver: play ar_crouch -> eldritch sc=9.9
+R6.2 stormweaver: play sw_stormrhythm sc=12.2
+R6.2 stormweaver: play sw_crackleshot -> e97 sc=12.9
+R6.2 stormweaver: play sparkarrow sc=7.9
+R6.2 stormweaver: play sparkarrow sc=8.5
+R6.2 stormweaver: play sparkarrow sc=9.8
+R6.2 dreamweaver: play abyssalward -> ranger sc=15.4
+R6.2 dreamweaver: play dw2_hazyshelter -> ranger sc=15.0
+R6.2 dreamweaver: play whispers -> e96 sc=10.2
+R6.2 dreamweaver: play dw2_afterimage -> e98 sc=37.0
+R6.3 -: STATE stormweaver 3/62 b0 inc25, dreamweaver 45/66 b0 inc18 | Blood Bat 19/62 {dream:8} [Blood Frenzy 4], Rotting Crossbowman 23/39 {dream:3} [Heavy Bolt 14], Skeleton Archer 29/41 {dream:4} [Bone Arrow 15]
+R6.3 stormweaver: play sw_crackleshot -> e96 sc=26.1
+R6.3 stormweaver: play sw_sparkscreen -> eldritch sc=14.8
+R6.3 stormweaver: play sw_galeshot -> e97 sc=13.2
+R6.3 stormweaver: play ar_crouch -> eldritch sc=10.7
+R6.3 stormweaver: play sparkarrow sc=10.2
+R6.3 stormweaver: play sparkarrow sc=43.2
+R6.3 stormweaver: play sparkarrow sc=13.0
+R6.3 stormweaver: play sparkarrow sc=13.8
+R6.3 stormweaver: play sw_gatheringclouds sc=7.6
+R6.3 dreamweaver: play dw2_lucidstrike -> e96 sc=60.7
+R6.3 dreamweaver: play dw2_afterimage -> e98 sc=3.8
+R6.3 dreamweaver: play c3_sharedvision sc=1.0
+R6.3 stormweaver: pick sw_stormcoat
+R6.3 dreamweaver: pick dw2_hazyshelter
+R9.1 -: STATE stormweaver 22/62 b0 inc24, dreamweaver 65/66 b0 inc0 | Ghoul Ravager 111/111 {} [Frenzy 10], Grave Hexer 50/50 {} [Curse of Frailty ]
+R9.1 stormweaver: play sw_stormcoat -> ranger sc=57.8
+R9.1 stormweaver: play ar_crouch -> ranger sc=22.2
+R9.1 stormweaver: play sw_stormrhythm sc=12.2
+R9.1 stormweaver: play sparkarrow sc=5.1
+R9.1 stormweaver: play sw_gust sc=4.5
+R9.1 dreamweaver: play dw2_lucidstrike -> e123 sc=35.9
+R9.1 dreamweaver: play dreamseed sc=5.4
+R9.1 dreamweaver: play dw2_afterimage -> e123 sc=2.6
+R9.1 dreamweaver: play abyssalward -> ranger sc=1.7
+R9.2 -: STATE stormweaver 22/62 b0 inc19, dreamweaver 65/66 b0 inc0 | Ghoul Ravager 92/111 {dream:7} [Rend 23], Grave Hexer 46/50 {dream:2} [Bone Curse ]
+R9.2 stormweaver: play sw_iontips sc=30.5
+R9.2 stormweaver: play sw_crackleshot -> e123 sc=11.9
+R9.2 stormweaver: play sw_quickening sc=12.9
+R9.2 stormweaver: play sw_rainshield -> ranger sc=26.8
+R9.2 stormweaver: play sparkarrow sc=6.6
+R9.2 dreamweaver: play dw2_hazyshelter -> ranger sc=14.3
+R9.2 dreamweaver: play bleeddream -> e122 sc=11.8
+R9.2 dreamweaver: play realitybleeds -> e122 sc=9.2
+R9.2 dreamweaver: play dw2_afterimage -> e122 sc=3.7
+R9.3 -: STATE stormweaver 16/62 b0 inc25, dreamweaver 65/66 b0 inc4 | Ghoul Ravager 80/111 {dream:9} [Frenzy 10], Grave Hexer 21/50 {dream:8} [Necrotic Splash 9]
+R9.3 stormweaver: play sw_stormcoat -> ranger sc=35.5
+R9.3 stormweaver: play sw_sparkscreen -> ranger sc=26.3
+R9.3 stormweaver: play sw_crackleshot -> e122 sc=17.5
+R9.3 stormweaver: play sparkarrow sc=64.3
+R9.3 stormweaver: play sw_gatheringclouds sc=7.6
+R9.3 stormweaver: play sw_gust sc=2.0
+R9.3 dreamweaver: play dw2_hazyshelter -> ranger sc=11.6
+R9.3 dreamweaver: play c3_sharedvision sc=5.1
+R9.3 dreamweaver: play dw2_hazyshelter -> ranger sc=3.5
+R9.3 dreamweaver: play dw2_dejavu sc=1.2
+R9.4 -: STATE stormweaver 16/62 b0 inc19, dreamweaver 65/66 b0 inc11 | Ghoul Ravager 63/111 {dream:9 witching:1} [Gore 17]
+R9.4 stormweaver: play sw_stormcoat -> ranger sc=52.3
+R9.4 stormweaver: play sw_rainshield -> ranger sc=21.6
+R9.4 dreamweaver: play abyssalward -> ranger sc=18.3
+R9.4 dreamweaver: play realitybleeds -> e123 sc=20.8
+R9.4 dreamweaver: play dw2_afterimage -> e123 sc=341.4
+R9.4 stormweaver: pick sw_iontips
+R9.4 dreamweaver: pick dreamward
+R10.1 -: STATE stormweaver 16/62 b0 inc28, dreamweaver 65/66 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 stormweaver: play sw_iontips sc=16.3
+R10.1 stormweaver: play sw_crackleshot -> e139 sc=10.0
+R10.1 stormweaver: play sw_stormrhythm sc=12.2
+R10.1 stormweaver: play sparkarrow sc=7.1
+R10.1 stormweaver: play sparkarrow sc=4.6
+R10.1 dreamweaver: play pillowfort -> ranger sc=20.6
+R10.1 dreamweaver: play dw2_hazyshelter -> ranger sc=19.2
+R10.1 dreamweaver: play whispers -> e139 sc=4.3
+R10.2 -: STATE stormweaver 2/62 b0 inc20, dreamweaver 65/66 b0 inc0 | Malgrath, the Hollow King 279/309 {decree:1 dream:3} [Dread Command 20]
+R10.2 stormweaver: play sw_galeshot -> e139 sc=17.9
+R10.2 stormweaver: play sw_stormcoat -> ranger sc=39.0
+R10.2 stormweaver: play sw_sparkscreen -> ranger sc=18.6
+R10.2 stormweaver: play sw_cracklingaura sc=9.5
+R10.2 stormweaver: play sparkarrow sc=8.7
+R10.2 stormweaver: play sparkarrow sc=6.2
+R10.2 stormweaver: play sparkarrow sc=6.2
+R10.2 dreamweaver: play bleeddream -> e139 sc=27.1
+R10.2 dreamweaver: play dw2_lucidstrike -> e139 sc=17.9
+R10.3 -: STATE stormweaver 2/62 b0 inc9, dreamweaver 65/66 b0 inc0 | Malgrath, the Hollow King 206/309 {decree:1 dream:4} [Royal Execution 13]
+R10.3 stormweaver: play ar_crouch -> ranger sc=17.1
+R10.3 stormweaver: play sw_crackleshot -> e139 sc=14.1
+R10.3 stormweaver: play sw_quickening sc=12.9
+R10.3 stormweaver: play sw_stormcoat -> ranger sc=38.1
+R10.3 stormweaver: play sparkarrow sc=11.9
+R10.3 stormweaver: play sparkarrow sc=10.7
+R10.3 stormweaver: play sparkarrow sc=10.7
+R10.3 stormweaver: play sw_gust sc=4.5
+R10.3 dreamweaver: play realitybleeds -> e139 sc=15.6
+R10.4 -: STATE stormweaver 2/62 b0 inc40, dreamweaver 65/66 b0 inc30 | Malgrath, the Hollow King 173/309 {decree:1 dream:6 strength:3 decree2:1 witching:1} [Hellfire 13], Herald of the Crown 23/33 {c3summon:1 witching:1} [Fire Bolt 7], Herald of the Crown 24/33 {c3summon:1 witching:1} [Dark Ward ]
+R10.4 stormweaver: play sw_stormcoat -> eldritch sc=15.5
+R10.4 stormweaver: play sw_galeshot -> e139 sc=10.6
+R10.4 stormweaver: play sw_rainshield -> eldritch sc=14.4
+R10.4 stormweaver: play sparkarrow sc=9.2
+R10.4 stormweaver: play sparkarrow sc=7.9
+R10.4 stormweaver: play ar_crouch -> eldritch sc=6.3
+R10.4 dreamweaver: play abyssalward -> eldritch sc=7.4
+R10.4 dreamweaver: play c3_sharedvision sc=5.1
+R10.4 dreamweaver: play whispers -> e147 sc=17.6
+R10.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.0
+R10.4 dreamweaver: play dw2_dejavu sc=1.2
+R10.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=0.6
+R10.5 -: STATE stormweaver DEAD, dreamweaver 55/66 b0 inc49 | Malgrath, the Hollow King 148/309 {decree:1 dream:8 strength:3 decree2:1 witching:1} [Molten Cleave 33], Herald of the Crown 5/33 {c3summon:1 witching:1 dream:2} [Hellsparks 3], Herald of the Crown 11/33 b6 {c3summon:1 witching:1 dream:2 strength:1} [Fire Bolt 7]
+R10.5 dreamweaver: play realitybleeds -> e147 sc=62.8
+R10.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=12.2
+R10.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=10.3
+R10.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=8.6
+R10.5 dreamweaver: play dw2_afterimage -> e139 sc=6.8
+R10.5 dreamweaver: play dw2_afterimage -> e146 sc=4.3
+R10.5 dreamweaver: play dw2_dejavu sc=2.0
+R10.5 dreamweaver: play pillowfort -> eldritch sc=4.2
+R10.5 dreamweaver: play dreamseed sc=4.2
+R10.6 -: STATE stormweaver DEAD, dreamweaver 20/66 b0 inc49 | Malgrath, the Hollow King 111/309 {decree:1 strength:3 decree2:1 witching:1 dream:2} [Royal Execution 13], Herald of the Crown 11/33 {c3summon:1 witching:1 dream:6 strength:1} [Fire Bolt 7]
+R10.6 dreamweaver: play realitybleeds -> e146 sc=30.6
+R10.6 dreamweaver: play dreamseed sc=10.0
+R10.6 dreamweaver: play dw2_afterimage -> e139 sc=6.7
+R10.6 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.0
+R10.6 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.9

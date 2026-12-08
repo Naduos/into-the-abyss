@@ -1,0 +1,243 @@
+R1.1 -: STATE barbarian 70/70 b0 inc13, celestial 68/68 b0 inc13 | Sawrunner 52/52 {} [Buzzsaw 11], Spring-Heel Stalker 36/36 {} [Spring Leap 11]
+R1.1 barbarian: play savageroar sc=15.0
+R1.1 barbarian: play deepwound sc=12.5
+R1.1 barbarian: play recklessswing sc=7.8
+R1.1 barbarian: play axecleave sc=7.4
+R1.1 celestial: play starlit -> knight sc=9.1
+R1.1 celestial: play manabarrier -> mage sc=7.0
+R1.1 celestial: play holyspark -> e21 sc=4.3
+R1.1 celestial: play celmend -> knight sc=1.1
+R1.2 -: STATE barbarian 63/70 b0 inc20, celestial 64/68 b0 inc0 | Sawrunner 9/52 {bleed:3} [Buzzsaw 11], Spring-Heel Stalker 36/36 {} [Rusty Shiv 6]
+R1.2 barbarian: play axecleave sc=48.8
+R1.2 barbarian: play axecleave sc=8.6
+R1.2 barbarian: play bloodfeast sc=5.4
+R1.2 celestial: play holyspark -> e22 sc=6.0
+R1.2 celestial: play celmend -> mage sc=5.2
+R1.2 celestial: play sacredflame -> e22 sc=4.4
+R1.2 celestial: play guidinglight sc=1.6
+R1.2 celestial: play celmend -> knight sc=8.1
+R1.3 -: STATE barbarian 66/70 b0 inc0, celestial 68/68 b0 inc13 | Spring-Heel Stalker 16/36 {} [Spring Leap 11]
+R1.3 barbarian: play deepwound sc=11.8
+R1.3 barbarian: play axecleave sc=294.8
+R1.3 barbarian: pick ruinouscleave
+R1.3 celestial: pick dawnembrace
+R2.3 -: event tram n1 buttons 3 phase event
+R4.1 -: STATE barbarian 70/70 b0 inc22, celestial 68/68 b0 inc0 | The Great Clock 204/204 {hours:2} [Pendulum Swing 22]
+R4.1 barbarian: play axecleave sc=8.6
+R4.1 barbarian: play axecleave sc=8.6
+R4.1 celestial: play starlit -> knight sc=5.6
+R4.1 celestial: play holyspark -> e27 sc=5.5
+R4.1 celestial: play sacredflame -> e27 sc=3.3
+R4.2 -: STATE barbarian 51/70 b0 inc7, celestial 68/68 b0 inc13 | The Great Clock 175/204 {hours:1} [Cog Spit 13]
+R4.2 barbarian: play ruinouscleave sc=36.1
+R4.2 barbarian: play deepwound sc=11.3
+R4.2 barbarian: play recklessswing sc=8.8
+R4.2 barbarian: play axecleave sc=7.4
+R4.2 celestial: play celmend -> knight sc=8.8
+R4.2 celestial: play celmend -> knight sc=12.1
+R4.2 celestial: play holyspark -> e27 sc=8.5
+R4.2 celestial: play manabarrier -> mage sc=7.3
+R4.2 celestial: play guidinglight sc=1.6
+R4.2 celestial: play dawnembrace -> e27 sc=5.6
+R4.2 celestial: play starlit -> e27 sc=3.4
+R4.3 -: STATE barbarian 66/70 b0 inc0, celestial 63/68 b0 inc0 | The Great Clock 91/204 {hours:1 bleed:3 radiance:5} [Chime ]
+R4.3 barbarian: play deepwound sc=11.8
+R4.3 barbarian: play savageroar sc=1.9
+R4.3 celestial: play celmend -> mage sc=6.3
+R4.3 celestial: play holyspark -> e27 sc=5.5
+R4.3 celestial: play sacredflame -> e27 sc=3.2
+R4.4 -: STATE barbarian 66/70 b0 inc33, celestial 68/68 b0 inc33 | The Great Clock 61/204 b21 {hours:0 bleed:6 shaken:2} [Midnight Toll 32]
+R4.4 barbarian: play axecleave sc=6.7
+R4.4 barbarian: play bloodfeast sc=6.6
+R4.4 barbarian: play axecleave sc=6.4
+R4.4 barbarian: play axecleave sc=9.1
+R4.4 barbarian: play recklessswing sc=7.8
+R4.4 celestial: play celmend -> knight sc=8.1
+R4.4 celestial: play holyspark -> e27 sc=6.0
+R4.4 celestial: play guidinglight sc=2.8
+R4.4 celestial: play starlit -> knight sc=5.6
+R4.4 celestial: play dawnembrace -> knight sc=5.9
+R4.4 celestial: play celmend -> e27 sc=7.4
+R4.5 -: STATE barbarian 51/70 b0 inc35, celestial 68/68 b0 inc35 | The Great Clock 17/204 {hours:0 bleed:5} [Midnight Toll 32]
+R4.5 barbarian: play savageroar sc=15.6
+R4.5 barbarian: play deepwound sc=10.2
+R4.5 barbarian: play axecleave sc=433.5
+R4.5 barbarian: pick ruinouscleave
+R4.5 celestial: pick seraphblessing
+R6.1 -: STATE barbarian 51/70 b0 inc15, celestial 68/68 b0 inc4 | Brass Golem 68/68 {} [Clang! ], Sawrunner 73/73 {} [Buzzsaw 14], Spring-Heel Stalker 50/50 {} [Smoke Puff ], Tesla Coil 36/36 {} [Arc Storm 5]
+R6.1 barbarian: play ruinouscleave sc=32.0
+R6.1 barbarian: play axecleave sc=5.4
+R6.1 barbarian: play axecleave sc=5.4
+R6.1 celestial: play seraphblessing -> knight sc=12.4
+R6.1 celestial: play starlit -> knight sc=4.4
+R6.1 celestial: play celmend -> knight sc=5.9
+R6.1 celestial: play holyspark -> e37 sc=7.3
+R6.2 -: STATE barbarian 60/70 b0 inc29, celestial 64/68 b0 inc0 | Brass Golem 30/68 b7 {etaunt:1} [Brass Bulwark ], Sawrunner 64/73 {} [Buzzsaw 14], Spring-Heel Stalker 50/50 b4 {intangible:1} [Rusty Shiv 8], Tesla Coil 36/36 {} [Lightning Arc 13]
+R6.2 barbarian: play savageroar sc=15.1
+R6.2 barbarian: play buddy32 -> e36 sc=7.0
+R6.2 barbarian: play ruinouscleave sc=38.4
+R6.2 barbarian: play axecleave sc=20.0
+R6.2 celestial: play celmend -> mage sc=5.2
+R6.2 celestial: play dawnembrace -> knight sc=7.1
+R6.2 celestial: play sacredflame -> e37 sc=13.2
+R6.2 celestial: play manabarrier -> knight sc=7.0
+R6.2 celestial: play manabarrier -> knight sc=6.5
+R6.3 -: STATE barbarian 63/70 b0 inc9, celestial 68/68 b0 inc22 | Sawrunner 49/73 {} [Saw Frenzy 4], Spring-Heel Stalker 50/50 {} [Spring Leap 14], Tesla Coil 36/36 {} [Lightning Arc 13]
+R6.3 barbarian: play deepwound sc=11.8
+R6.3 barbarian: play axecleave sc=8.6
+R6.3 barbarian: play axecleave sc=8.6
+R6.3 celestial: play celmend -> knight sc=8.2
+R6.3 celestial: play holyspark -> e37 sc=5.5
+R6.3 celestial: play sacredflame -> e37 sc=3.2
+R6.4 -: STATE barbarian 60/70 b0 inc17, celestial 46/68 b0 inc13 | Sawrunner 9/73 {bleed:3} [Buzzsaw 14], Spring-Heel Stalker 50/50 {} [Rusty Shiv 8], Tesla Coil 36/36 {} [Arc Storm 5]
+R6.4 barbarian: play axecleave sc=46.5
+R6.4 barbarian: play savageroar sc=17.3
+R6.4 barbarian: play recklessswing sc=10.5
+R6.4 barbarian: play bloodfeast sc=5.7
+R6.4 celestial: play seraphblessing -> mage sc=16.0
+R6.4 celestial: play starlit -> mage sc=9.6
+R6.4 celestial: play celmend -> mage sc=14.7
+R6.4 celestial: play dawnembrace -> e34 sc=3.4
+R6.5 -: STATE barbarian 58/70 b0 inc0, celestial 59/68 b0 inc24 | Spring-Heel Stalker 28/50 {} [Spring Leap 14], Tesla Coil 36/36 {} [Lightning Arc 13]
+R6.5 barbarian: play deepwound sc=11.8
+R6.5 barbarian: play recklessswing sc=9.4
+R6.5 barbarian: play axecleave sc=44.8
+R6.5 barbarian: play bloodfeast sc=6.1
+R6.5 celestial: play seraphblessing -> mage sc=14.6
+R6.5 celestial: play celmend -> knight sc=13.8
+R6.5 celestial: play holyspark -> e35 sc=8.5
+R6.5 celestial: play holyspark -> e35 sc=7.3
+R6.5 celestial: play guidinglight sc=1.6
+R6.5 celestial: play celmend -> e35 sc=7.4
+R6.6 -: STATE barbarian 65/70 b0 inc0, celestial 62/68 b0 inc0 | Tesla Coil 9/36 {} [Capacitor ]
+R6.6 barbarian: play axecleave sc=276.7
+R6.6 barbarian: pick bloodiedadv
+R6.6 celestial: pick lightconviction
+R7.6 -: event pawn n1 buttons 4 phase event
+R7.6 -: event pawn n2 buttons 17 phase event
+R7.6 -: event pawn n3 buttons 15 phase event
+R7.6 -: event pawn n4 buttons 15 phase event
+R7.6 -: event pawn n5 buttons 14 phase event
+R7.6 -: event pawn n6 buttons 15 phase event
+R7.6 -: event pawn n7 buttons 15 phase event
+R7.6 -: event pawn n8 buttons 14 phase event
+R8.6 celestial: buy wrathjudg
+R9.1 -: STATE barbarian 65/70 b0 inc0, celestial 62/68 b0 inc16 | The Steam Dreadnought 324/324 {} [Grind 15]
+R9.1 barbarian: play ruinouscleave sc=30.9
+R9.1 barbarian: play axecleave sc=7.4
+R9.1 barbarian: play bloodiedadv -> e50 sc=5.3
+R9.1 celestial: play wrathjudg -> e50 sc=13.1
+R9.1 celestial: play celmend -> mage sc=7.7
+R9.1 celestial: play lightconviction -> e50 sc=7.6
+R9.2 -: STATE barbarian 70/70 b0 inc0, celestial 52/68 b0 inc21 | The Steam Dreadnought 255/324 b30 {} [Piston Punch 17]
+R9.2 barbarian: play ruinouscleave sc=18.8
+R9.2 barbarian: play recklessswing sc=6.6
+R9.2 barbarian: play axecleave sc=7.4
+R9.2 celestial: play seraphblessing -> mage sc=17.7
+R9.2 celestial: play starlit -> mage sc=8.7
+R9.2 celestial: play dawnembrace -> mage sc=12.7
+R9.2 celestial: play celmend -> e50 sc=7.4
+R9.3 -: STATE barbarian 66/70 b0 inc39, celestial 53/68 b0 inc0 | The Steam Dreadnought 225/324 {poison:3} [Steamroll 30]
+R9.3 barbarian: play deepwound sc=11.3
+R9.3 barbarian: play savageroar sc=7.4
+R9.3 barbarian: play bloodiedadv -> e50 sc=6.5
+R9.3 barbarian: play bloodfeast sc=5.4
+R9.3 celestial: play lightconviction -> e50 sc=10.0
+R9.3 celestial: play holyspark -> e50 sc=4.3
+R9.3 celestial: play sacredflame -> e50 sc=3.3
+R9.4 -: STATE barbarian 33/70 b0 inc43, celestial 58/68 b0 inc43 | The Steam Dreadnought 179/324 {poison:2 bleed:3} [Full Steam! 26]
+R9.4 barbarian: play axecleave sc=15.1
+R9.4 barbarian: play axecleave sc=14.6
+R9.4 barbarian: play axecleave sc=14.6
+R9.4 barbarian: play recklessswing sc=11.5
+R9.4 celestial: play seraphblessing -> mage sc=27.8
+R9.4 celestial: play starlit -> knight sc=16.6
+R9.4 celestial: play wrathjudg -> e50 sc=38.7
+R9.4 celestial: play celmend -> e50 sc=7.4
+R9.5 -: STATE barbarian DEAD, celestial 26/68 b0 inc0 | The Steam Dreadnought 57/324 {poison:1 bleed:2 vulnerable:2} [Venting ]
+R9.5 celestial: play seraphblessing -> mage sc=19.3
+R9.5 celestial: play wrathjudg -> e50 sc=15.7
+R9.5 celestial: play celmend -> mage sc=15.0
+R9.6 -: STATE barbarian DEAD, celestial 45/68 b0 inc18 | The Steam Dreadnought 34/324 {bleed:1 vulnerable:1} [Grind 15]
+R9.6 celestial: play lightconviction -> e50 sc=14.0
+R9.6 celestial: play celmend -> mage sc=10.5
+R9.6 celestial: play holyspark -> e50 sc=6.3
+R9.6 celestial: play sacredflame -> e50 sc=5.2
+R9.7 -: STATE barbarian DEAD, celestial 35/68 b0 inc25 | The Steam Dreadnought 3/324 b30 {} [Piston Punch 17]
+R9.7 celestial: play seraphblessing -> mage sc=34.6
+R9.7 celestial: play celmend -> mage sc=19.9
+R9.7 celestial: play holyspark -> e50 sc=4.6
+R9.7 celestial: play starlit -> e50 sc=1.9
+R9.7 barbarian: skip reward 
+R9.7 celestial: pick cleansingray
+R10.1 -: STATE barbarian 18/70 b0 inc30, celestial 50/68 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 barbarian: play ruinouscleave sc=83.7
+R10.1 barbarian: play savageroar sc=26.4
+R10.1 barbarian: play deepwound sc=17.3
+R10.1 celestial: play wrathjudg -> e55 sc=105.9
+R10.1 celestial: play starlit -> mage sc=8.9
+R10.1 celestial: play celmend -> mage sc=8.3
+R10.1 celestial: play manabarrier -> mage sc=6.9
+R10.2 -: STATE barbarian 25/70 b0 inc12, celestial 55/68 b0 inc8 | Grabber Arm 52/52 {shaken:2} [Haul In 10], Archimedes Gearheart 357/357 {shaken:2 rebuildsaw:2} [Steam Jet 14], Cannon Arm 52/52 {} [Standby ], Repair Arm 43/43 {shaken:2} [Standby ]
+R10.2 barbarian: play ruinouscleave sc=67.9
+R10.2 barbarian: play axecleave sc=9.4
+R10.2 barbarian: play axecleave sc=40.3
+R10.2 celestial: play celmend -> knight sc=11.2
+R10.2 celestial: play lightconviction -> e54 sc=8.8
+R10.2 celestial: play holyspark -> e54 sc=4.3
+R10.3 -: STATE barbarian 36/70 b0 inc9, celestial 58/68 b0 inc17 | Archimedes Gearheart 340/357 {rebuildsaw:1 rebuildgrabber:2} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {shaken:2} [Patch Up ]
+R10.3 barbarian: play axecleave sc=10.6
+R10.3 barbarian: play axecleave sc=10.6
+R10.3 barbarian: play bloodfeast sc=7.6
+R10.3 celestial: play seraphblessing -> knight sc=18.2
+R10.3 celestial: play dawnembrace -> mage sc=11.3
+R10.3 celestial: play sacredflame -> e54 sc=13.3
+R10.3 celestial: play manabarrier -> mage sc=7.1
+R10.4 -: STATE barbarian 43/70 b0 inc19, celestial 50/68 b0 inc21 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 68/68 {mk2:1} [Haul In 10], Archimedes Gearheart 303/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {shaken:2} [Standby ]
+R10.4 barbarian: play savageroar sc=17.9
+R10.4 barbarian: play deepwound sc=15.0
+R10.4 barbarian: play axecleave sc=10.6
+R10.4 barbarian: play bloodiedadv -> e55 sc=8.5
+R10.4 barbarian: play recklessswing sc=5.8
+R10.4 celestial: play wrathjudg -> e55 sc=16.9
+R10.4 celestial: play celmend -> knight sc=13.8
+R10.4 celestial: play celmend -> knight sc=16.5
+R10.4 celestial: play lightconviction -> e56 sc=29.6
+R10.5 -: STATE barbarian 36/70 b0 inc19, celestial 34/68 b0 inc38 | Saw Arm 8/74 {mk2:1 shaken:2 bleed:3} [Buzzsaw 27], Grabber Arm 35/68 {mk2:1} [Standby ], Archimedes Gearheart 303/357 {shaken:2} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {shaken:4} [Standby ]
+R10.5 barbarian: play axecleave sc=161.9
+R10.5 barbarian: play savageroar sc=14.1
+R10.5 barbarian: play axecleave sc=11.8
+R10.5 celestial: play starlit -> knight sc=13.2
+R10.5 celestial: play wrathjudg -> e56 sc=10.9
+R10.5 celestial: play holyspark -> e56 sc=2.3
+R10.6 -: STATE barbarian 25/70 b0 inc9, celestial 27/68 b0 inc11 | Grabber Arm 8/68 {mk2:1 shaken:2} [Haul In 10], Archimedes Gearheart 303/357 {shaken:4 rebuildsaw:2} [Steam Jet 14], Cannon Arm 52/52 {} [Standby ], Repair Arm 43/43 {shaken:6} [Standby ]
+R10.6 barbarian: play axecleave sc=57.1
+R10.6 barbarian: play bloodiedadv -> e54 sc=18.0
+R10.6 barbarian: play deepwound sc=17.8
+R10.6 barbarian: play bloodfeast sc=15.0
+R10.6 barbarian: play recklessswing sc=12.7
+R10.6 celestial: play seraphblessing -> mage sc=26.6
+R10.6 celestial: play celmend -> mage sc=18.3
+R10.6 celestial: play celmend -> e54 sc=7.4
+R10.6 celestial: play dawnembrace -> e57 sc=3.4
+R10.7 -: STATE barbarian 32/70 b0 inc20, celestial 33/68 b0 inc10 | Archimedes Gearheart 239/357 {rebuildsaw:1 rebuildgrabber:2 bleed:3} [Directing ], Cannon Arm 47/52 {} [Back-Row Shell 17], Repair Arm 43/43 {shaken:6} [Patch Up ]
+R10.7 barbarian: play bloodfeast sc=18.8
+R10.7 barbarian: play savageroar sc=13.4
+R10.7 barbarian: play braceyourself sc=0.7
+R10.7 celestial: play wrathjudg -> e57 sc=17.7
+R10.7 celestial: play lightconviction -> e57 sc=8.8
+R10.7 celestial: play holyspark -> e57 sc=4.3
+R10.7 celestial: play sacredflame -> e57 sc=3.3
+R10.8 -: STATE barbarian 22/70 b0 inc28, celestial 28/68 b0 inc24 | Saw Arm 74/74 {mk2:1 overclocked:1} [Standby ], Grabber Arm 68/68 {mk2:1 overclocked:1} [Haul In 10], Archimedes Gearheart 238/357 b71 {bleed:2 shaken:2 dome:89} [Directing ], Cannon Arm 50/52 b12 {overclocked:1} [Back-Row Shell 17], Repair Arm 43/43 {shaken:8 overclocked:1} [Standby ]
+R10.8 barbarian: play bloodiedadv -> e55 sc=19.2
+R10.8 barbarian: play deepwound sc=17.8
+R10.8 barbarian: play axecleave sc=15.1
+R10.8 barbarian: play axecleave sc=15.1
+R10.8 celestial: play seraphblessing -> mage sc=45.9
+R10.8 celestial: play celmend -> knight sc=26.4
+R10.8 celestial: play holyspark -> e56 sc=7.3
+R10.8 celestial: play starlit -> e55 sc=3.4
+R10.9 -: STATE barbarian DEAD, celestial 15/68 b0 inc40 | Grabber Arm 59/68 {mk2:1 overclocked:1} [Haul In 10], Archimedes Gearheart 236/357 {bleed:1 shaken:2 dome:58} [Directing ], Cannon Arm 50/52 {overclocked:1} [Back-Row Shell 17], Repair Arm 43/43 {shaken:8 overclocked:1} [Standby ]
+R10.9 celestial: play wrathjudg -> e56 sc=13.9
+R10.9 celestial: play celmend -> mage sc=3.8
+R10.9 celestial: play dawnembrace -> mage sc=9.3

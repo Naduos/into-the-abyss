@@ -1,0 +1,974 @@
+R1.1 -: STATE celestial 68/68 b0 inc0, melody 60/60 b0 inc8 | Rust Alchemist 25/25 {} [Vial Toss 7], Smog Weaver 25/25 {} [Choking Smog ]
+R1.1 celestial: play guidinglight sc=1.3
+R1.1 celestial: play starlit -> mage sc=5.7
+R1.1 melody: play sgsoftchord -> singer sc=6.3
+R1.1 melody: play sgsoftchord -> singer sc=4.0
+R1.1 melody: play sgcue -> mage sc=3.5
+R1.1 melody: play sgpeptalk -> mage sc=2.0
+R1.2 -: STATE celestial 68/68 b0 inc4, melody 60/60 b0 inc6 | Rust Alchemist 25/25 {} [Acid Flask 4], Smog Weaver 25/25 {} [Choking Smog ]
+R1.2 celestial: play holyspark -> e21 sc=7.6
+R1.2 celestial: play starlit -> mage sc=6.2
+R1.2 celestial: play celmend -> mage sc=7.7
+R1.2 celestial: play sacredflame -> e21 sc=46.5
+R1.2 celestial: play celmend -> e22 sc=8.6
+R1.2 celestial: play holyspark -> e22 sc=8.5
+R1.2 celestial: play manabarrier -> mage sc=0.5
+R1.2 melody: play sgcue -> mage sc=4.7
+R1.2 melody: play sgcleansing -> singer sc=3.7
+R1.2 melody: play sgprelude -> mage sc=0.5
+R1.3 -: STATE celestial 68/68 b0 inc9, melody 60/60 b0 inc1 | Smog Weaver 7/25 {} [Gas Jet 7]
+R1.3 celestial: play guidinglight sc=3.4
+R1.3 celestial: play starlit -> mage sc=6.2
+R1.3 celestial: play celmend -> mage sc=7.7
+R1.3 celestial: play celmend -> e22 sc=288.1
+R1.3 celestial: pick divineinterv
+R1.3 melody: pick sgcounterpoint
+R2.3 -: event anomaly n1 buttons 1 phase event
+R2.3 -: event anomaly n2 buttons 44 phase event
+R2.3 -: event anomaly n3 buttons 44 phase event
+R2.3 -: event anomaly n4 buttons 44 phase event
+R2.3 -: event anomaly n5 buttons 43 phase event
+R2.3 -: event anomaly n6 buttons 42 phase event
+R2.3 -: event anomaly n7 buttons 42 phase event
+R2.3 -: event anomaly n8 buttons 31 phase event
+R2.3 -: event anomaly n9 buttons 31 phase event
+R2.3 -: event anomaly n10 buttons 30 phase event
+R2.3 -: event anomaly n11 buttons 30 phase event
+R2.3 -: event anomaly n12 buttons 20 phase event
+R2.3 -: event anomaly n13 buttons 20 phase event
+R2.3 -: event anomaly n14 buttons 19 phase event
+R2.3 -: event anomaly n15 buttons 19 phase event
+R2.3 -: event anomaly n16 buttons 19 phase event
+R2.3 -: event anomaly n17 buttons 19 phase event
+R2.3 -: event anomaly n18 buttons 19 phase event
+R2.3 -: event anomaly n19 buttons 18 phase event
+R2.3 -: event anomaly n20 buttons 18 phase event
+R2.3 -: event anomaly n21 buttons 17 phase event
+R2.3 -: event anomaly n22 buttons 15 phase event
+R2.3 -: event anomaly n23 buttons 13 phase event
+R2.3 -: event anomaly n24 buttons 13 phase event
+R2.3 -: event anomaly n25 buttons 13 phase event
+R2.3 -: event anomaly n26 buttons 12 phase event
+R2.3 -: event anomaly n27 buttons 12 phase event
+R2.3 -: event anomaly n28 buttons 11 phase event
+R2.3 -: event anomaly n29 buttons 11 phase event
+R2.3 -: event anomaly n30 buttons 10 phase event
+R2.3 -: event anomaly n31 buttons 9 phase event
+R2.3 -: event anomaly n32 buttons 8 phase event
+R2.3 -: event anomaly n33 buttons 8 phase event
+R2.3 -: event anomaly n34 buttons 8 phase event
+R2.3 -: event anomaly n35 buttons 8 phase event
+R2.3 -: event anomaly n36 buttons 8 phase event
+R2.3 -: event anomaly n37 buttons 8 phase event
+R2.3 -: event anomaly n38 buttons 8 phase event
+R2.3 -: event anomaly n39 buttons 5 phase event
+R2.3 -: event anomaly n40 buttons 4 phase event
+R3.1 -: STATE celestial 68/68 b0 inc0, melody 60/60 b0 inc15 | Sawrunner 74/74 {} [Rev Up ], Clockwork Spider 46/46 {} [Needle Bite 13]
+R3.1 celestial: play wrathjudg -> e31 sc=13.2
+R3.1 celestial: play starlit -> mage sc=4.5
+R3.1 celestial: play holyspark -> e31 sc=4.4
+R3.1 celestial: play guidinglight sc=1.7
+R3.1 melody: play sgcounterpoint -> e30 sc=20.3
+R3.1 melody: play sgsoftchord -> singer sc=6.5
+R3.1 melody: play sgsoftchord -> singer sc=6.1
+R3.1 melody: play sgcue -> mage sc=4.7
+R3.1 melody: play sgpeptalk -> mage sc=2.5
+R3.2 -: STATE celestial 68/68 b0 inc18, melody 60/60 b0 inc7 | Sawrunner 54/74 b5 {strength:1} [Buzzsaw 15], Clockwork Spider 46/46 {vulnerable:1} [Wire Snare 6]
+R3.2 celestial: play sacredflame -> e30 sc=9.5
+R3.2 celestial: play manabarrier -> singer sc=6.9
+R3.2 celestial: play celmend -> mage sc=1.2
+R3.2 celestial: play celmend -> mage sc=6.0
+R3.2 melody: play sgloudnoise sc=22.3
+R3.2 melody: play sgcue -> mage sc=4.7
+R3.2 melody: play sgwarmsound sc=4.6
+R3.2 melody: play sgsoftchord -> mage sc=2.3
+R3.3 -: STATE celestial 68/68 b0 inc18, melody 60/60 b0 inc0 | Sawrunner 54/74 {strength:1} [Saw Frenzy 4], Clockwork Spider 34/46 {} [Skitter into the Gears ]
+R3.3 celestial: play wrathjudg -> e31 sc=14.2
+R3.3 celestial: play starlit -> mage sc=6.2
+R3.3 celestial: play holyspark -> e31 sc=5.6
+R3.3 celestial: play guidinglight sc=2.9
+R3.3 celestial: play celmend -> mage sc=5.9
+R3.3 melody: play sgloudnoise sc=19.1
+R3.3 melody: play sgcue -> mage sc=4.7
+R3.3 melody: play sgsoftchord -> mage sc=4.5
+R3.4 -: STATE celestial 64/68 b0 inc21, melody 60/60 b0 inc17 | Sawrunner 34/74 {strength:1} [Saw Frenzy 4], Clockwork Spider 34/46 b5 {intangible:1} [Needle Bite 13]
+R3.4 celestial: play wrathjudg -> e31 sc=14.2
+R3.4 celestial: play starlit -> mage sc=10.3
+R3.4 celestial: play celmend -> mage sc=8.5
+R3.4 celestial: play sacredflame -> e31 sc=14.6
+R3.4 celestial: play manabarrier -> mage sc=6.8
+R3.4 melody: play sgcounterpoint -> e30 sc=22.8
+R3.4 melody: play sgwarmsound sc=14.5
+R3.4 melody: play sgsoftchord -> mage sc=5.8
+R3.4 melody: play sgsoftchord -> singer sc=5.6
+R3.4 melody: play sgcue -> mage sc=4.7
+R3.5 -: STATE celestial 68/68 b0 inc20, melody 60/60 b0 inc17 | Sawrunner 5/74 {strength:1} [Buzzsaw 15], Clockwork Spider 34/46 {vulnerable:1} [Needle Bite 13]
+R3.5 celestial: play holyspark -> e31 sc=65.6
+R3.5 celestial: play starlit -> singer sc=6.2
+R3.5 celestial: play celmend -> mage sc=7.7
+R3.5 celestial: play celmend -> e30 sc=11.7
+R3.5 melody: play sgcounterpoint -> e30 sc=22.8
+R3.5 melody: play sgwarmsound sc=7.7
+R3.5 melody: play sgcue -> mage sc=3.5
+R3.5 melody: play sgpeptalk -> mage sc=1.5
+R3.6 -: STATE celestial 68/68 b0 inc0, melody 58/60 b0 inc8 | Clockwork Spider 22/46 {vulnerable:2} [Wire Snare 6]
+R3.6 celestial: play wrathjudg -> e30 sc=293.3
+R3.6 celestial: pick sacredflame
+R3.6 melody: pick sgcounterpoint
+R4.1 -: STATE celestial 68/68 b0 inc26, melody 58/60 b0 inc0 | Brass Golem 72/72 {} [Clang! ], The Great Clock 240/240 {hours:2} [Pendulum Swing 26]
+R4.1 celestial: play wrathjudg -> e42 sc=13.2
+R4.1 celestial: play manabarrier -> mage sc=7.4
+R4.1 celestial: play starlit -> singer sc=6.5
+R4.1 melody: play sgwarmsound sc=6.4
+R4.1 melody: play sgcue -> mage sc=4.7
+R4.1 melody: play sgsoftchord -> mage sc=4.1
+R4.1 melody: play sgtempo -> singer sc=1.0
+R4.2 -: STATE celestial 59/68 b0 inc18, melody 60/60 b0 inc15 | Brass Golem 72/72 b6 {etaunt:1} [Hammer Arm 10], The Great Clock 226/240 {hours:1} [Cog Spit 15]
+R4.2 celestial: play divineinterv -> mage sc=13.2
+R4.2 celestial: play celmend -> mage sc=7.2
+R4.2 celestial: play celmend -> e43 sc=7.2
+R4.2 celestial: play holyspark -> e43 sc=5.4
+R4.2 celestial: play guidinglight sc=1.6
+R4.2 melody: play sgloudnoise sc=32.8
+R4.2 melody: play sgcounterpoint -> e43 sc=8.7
+R4.2 melody: play sgcounterpoint -> e43 sc=8.7
+R4.2 melody: play sgsoftchord -> mage sc=6.1
+R4.2 melody: play sgsoftchord -> singer sc=6.0
+R4.2 melody: play sgcue -> mage sc=4.7
+R4.3 -: STATE celestial 61/68 b0 inc38, melody 58/60 b0 inc38 | Brass Golem 58/72 {weak:2 vulnerable:3} [Clang! ], The Great Clock 226/240 {hours:0} [Midnight Toll 38]
+R4.3 celestial: play wrathjudg -> e43 sc=21.0
+R4.3 celestial: play celmend -> mage sc=12.4
+R4.3 celestial: play starlit -> singer sc=14.9
+R4.3 celestial: play sacredflame -> e43 sc=16.4
+R4.3 melody: play sgcounterpoint -> e42 sc=79.6
+R4.3 melody: play sgwarmsound sc=16.9
+R4.3 melody: play sgsoftchord -> singer sc=6.8
+R4.3 melody: play sgsoftchord -> mage sc=6.5
+R4.3 melody: play sgcue -> mage sc=4.7
+R4.4 -: STATE celestial 55/68 b0 inc7, melody 49/60 b0 inc0 | Brass Golem 23/72 b6 {weak:1 vulnerable:2 etaunt:1} [Hammer Arm 10], The Great Clock 226/240 {hours:2 vulnerable:1} [Chime ]
+R4.4 celestial: play celmend -> mage sc=9.3
+R4.4 celestial: play manabarrier -> mage sc=7.9
+R4.4 celestial: play holyspark -> e43 sc=3.8
+R4.4 celestial: play sacredflame -> e43 sc=4.6
+R4.4 celestial: play guidinglight sc=1.6
+R4.4 celestial: play sacredflame -> e43 sc=3.3
+R4.4 melody: play sgcounterpoint -> e43 sc=8.7
+R4.4 melody: play sghum -> singer sc=5.8
+R4.4 melody: play sghum -> mage sc=5.5
+R4.4 melody: play sgcue -> mage sc=4.7
+R4.4 melody: play sghum -> singer sc=4.4
+R4.5 -: STATE celestial 65/68 b0 inc29, melody 60/60 b0 inc0 | Brass Golem 13/72 {weak:1 vulnerable:3} [Clang! ], The Great Clock 226/240 b21 {hours:1} [Pendulum Swing 26]
+R4.5 celestial: play wrathjudg -> e43 sc=21.5
+R4.5 celestial: play starlit -> mage sc=10.1
+R4.5 celestial: play holyspark -> e42 sc=3.8
+R4.5 celestial: play sacredflame -> e42 sc=1.8
+R4.5 melody: play sgloudnoise sc=27.0
+R4.5 melody: play sgwarmsound sc=5.1
+R4.5 melody: play sgcue -> mage sc=4.7
+R4.6 -: STATE celestial 60/68 b0 inc42, melody 60/60 b0 inc42 | The Great Clock 226/240 {hours:0} [Midnight Toll 38]
+R4.6 celestial: play celmend -> mage sc=16.3
+R4.6 celestial: play manabarrier -> singer sc=14.3
+R4.6 celestial: play celmend -> mage sc=11.8
+R4.6 celestial: play holyspark -> e42 sc=8.6
+R4.6 melody: play sgcounterpoint -> e42 sc=85.6
+R4.6 melody: play sgsoftchord -> mage sc=7.9
+R4.6 melody: play sgsoftchord -> singer sc=7.6
+R4.6 melody: play sgsoftchord -> mage sc=7.4
+R4.6 melody: play sgcue -> mage sc=3.5
+R4.7 -: STATE celestial 53/68 b0 inc18, melody 43/60 b0 inc9 | The Great Clock 217/240 {hours:2 vulnerable:1} [Cog Spit 15]
+R4.7 celestial: play wrathjudg -> e42 sc=19.2
+R4.7 celestial: play sacredflame -> e42 sc=7.1
+R4.7 celestial: play sacredflame -> e42 sc=7.0
+R4.7 celestial: play guidinglight sc=3.4
+R4.7 celestial: play starlit -> mage sc=10.2
+R4.7 celestial: play celmend -> mage sc=15.7
+R4.7 melody: play sgsoftchord -> singer sc=8.0
+R4.7 melody: play sghum -> mage sc=6.8
+R4.7 melody: play sgcounterpoint -> e42 sc=6.0
+R4.7 melody: play sghum -> singer sc=5.5
+R4.7 melody: play sgcue -> mage sc=3.5
+R4.7 melody: play sgtempo -> mage sc=1.0
+R4.8 -: STATE celestial 52/68 b0 inc0, melody 43/60 b0 inc0 | The Great Clock 184/240 {hours:1 vulnerable:2} [Chime ]
+R4.8 celestial: play wrathjudg -> e42 sc=21.8
+R4.8 celestial: play celmend -> singer sc=9.2
+R4.8 celestial: play holyspark -> e42 sc=8.1
+R4.8 celestial: play sacredflame -> e42 sc=6.5
+R4.8 celestial: play sacredflame -> e42 sc=6.5
+R4.8 melody: play sgcounterpoint -> e42 sc=8.7
+R4.8 melody: play sghum -> mage sc=6.1
+R4.8 melody: play sgcue -> mage sc=3.5
+R4.9 -: STATE celestial 60/68 b0 inc46, melody 49/60 b0 inc46 | The Great Clock 138/240 b21 {hours:0 vulnerable:3} [Midnight Toll 38]
+R4.9 celestial: play starlit -> singer sc=23.4
+R4.9 celestial: play wrathjudg -> e42 sc=13.5
+R4.9 celestial: play sacredflame -> e42 sc=6.5
+R4.9 celestial: play sacredflame -> e42 sc=6.6
+R4.9 celestial: play guidinglight sc=2.8
+R4.9 celestial: play celmend -> singer sc=33.5
+R4.9 melody: play sgloudnoise sc=110.0
+R4.9 melody: play sgsoftchord -> mage sc=9.4
+R4.9 melody: play sghum -> mage sc=7.3
+R4.9 melody: play sgcue -> mage sc=4.7
+R4.9 melody: play sgpeptalk -> mage sc=4.6
+R4.9 melody: play sgcounterpoint -> e42 sc=2.6
+R4.10 -: STATE celestial 39/68 b0 inc34, melody 30/60 b0 inc0 | The Great Clock 126/240 {hours:2 vulnerable:4} [Pendulum Swing 26]
+R4.10 celestial: play celmend -> mage sc=30.7
+R4.10 celestial: play manabarrier -> mage sc=22.1
+R4.10 celestial: play holyspark -> e42 sc=16.6
+R4.10 celestial: play sacredflame -> e42 sc=6.5
+R4.10 melody: play sgwarmsound sc=11.8
+R4.10 melody: play sgsoftchord -> mage sc=7.7
+R4.10 melody: play sgsoftchord -> mage sc=6.8
+R4.10 melody: play sgcounterpoint -> e42 sc=5.0
+R4.10 melody: play sgcue -> mage sc=3.5
+R4.11 -: STATE celestial 37/68 b0 inc20, melody 33/60 b0 inc10 | The Great Clock 95/240 {hours:1 vulnerable:5} [Cog Spit 15]
+R4.11 celestial: play wrathjudg -> e42 sc=19.2
+R4.11 celestial: play celmend -> mage sc=17.0
+R4.11 celestial: play sacredflame -> e42 sc=7.1
+R4.11 celestial: play guidinglight sc=3.4
+R4.11 celestial: play celmend -> mage sc=18.5
+R4.11 celestial: play starlit -> e42 sc=5.4
+R4.11 melody: play sgloudnoise sc=33.7
+R4.11 melody: play sgsoftchord -> mage sc=7.9
+R4.11 melody: play sghum -> singer sc=7.3
+R4.11 melody: play sghum -> singer sc=6.7
+R4.11 melody: play sgcue -> mage sc=4.7
+R4.11 melody: play sghum -> mage sc=3.7
+R4.12 -: STATE celestial 49/68 b0 inc49, melody 40/60 b0 inc49 | The Great Clock 55/240 {hours:0 vulnerable:4 radiance:5} [Midnight Toll 38]
+R4.12 celestial: play wrathjudg -> e42 sc=19.2
+R4.12 celestial: play manabarrier -> mage sc=34.8
+R4.12 celestial: play sacredflame -> e42 sc=6.5
+R4.12 celestial: play sacredflame -> e42 sc=6.6
+R4.12 melody: play sgwarmsound sc=46.3
+R4.12 melody: play sgsoftchord -> singer sc=25.0
+R4.12 melody: play sgcounterpoint -> e42 sc=5.0
+R4.12 melody: play sgcue -> mage sc=3.5
+R4.12 melody: play sgpeptalk -> mage sc=3.4
+R4.13 -: STATE celestial 12/68 b0 inc0, melody 2/60 b0 inc0 | The Great Clock 15/240 {hours:2 vulnerable:5} [Chime ]
+R4.13 celestial: play wrathjudg -> e42 sc=259.7
+R4.13 celestial: pick c3_patientlight
+R4.13 melody: pick sgsustain
+R5.1 -: STATE celestial 12/68 b0 inc22, melody 2/60 b0 inc0 | Sawrunner 99/99 {} [Buzzsaw 19], Smog Weaver 45/45 {} [Choking Smog ]
+R5.1 celestial: play divineinterv -> mage sc=111.3
+R5.1 celestial: play celmend -> singer sc=33.6
+R5.1 celestial: play guidinglight sc=1.7
+R5.1 melody: play sgloudnoise sc=29.4
+R5.1 melody: play sghum -> singer sc=20.6
+R5.1 melody: play sghum -> singer sc=12.0
+R5.1 melody: play sgsoftchord -> mage sc=6.5
+R5.1 melody: play sgcue -> mage sc=4.7
+R5.2 -: STATE celestial 30/68 b0 inc31, melody 17/60 b0 inc6 | Sawrunner 99/99 {} [Saw Frenzy 6], Smog Weaver 45/45 {} [Soot Splash 8]
+R5.2 celestial: play wrathjudg -> e62 sc=56.5
+R5.2 celestial: play celmend -> mage sc=27.6
+R5.2 celestial: play c3_patientlight -> singer sc=17.2
+R5.2 celestial: play starlit -> mage sc=20.7
+R5.2 celestial: play sacredflame -> e62 sc=13.2
+R5.2 melody: play sgwarmsound sc=28.8
+R5.2 melody: play sghum -> singer sc=9.7
+R5.2 melody: play sgsoftchord -> mage sc=8.0
+R5.2 melody: play sgcounterpoint -> e62 sc=7.0
+R5.2 melody: play sgsoftchord -> mage sc=5.2
+R5.2 melody: play sgcue -> mage sc=4.7
+R5.3 -: STATE celestial 39/68 b0 inc27, melody 26/60 b0 inc9 | Sawrunner 70/99 {ice:2 vulnerable:1} [Buzzsaw 19], Smog Weaver 45/45 {} [Soot Splash 8]
+R5.3 celestial: play celmend -> mage sc=21.7
+R5.3 celestial: play c3_patientlight -> mage sc=19.6
+R5.3 celestial: play sacredflame -> e62 sc=14.6
+R5.3 celestial: play manabarrier -> mage sc=11.2
+R5.3 melody: play sgloudnoise sc=40.5
+R5.3 melody: play sghum -> singer sc=10.5
+R5.3 melody: play sgcounterpoint -> e62 sc=5.0
+R5.3 melody: play sgcue -> mage sc=4.7
+R5.4 -: STATE celestial 45/68 b0 inc41, melody 25/60 b0 inc0 | Sawrunner 55/99 {ice:2 vulnerable:2} [Saw Frenzy 6], Smog Weaver 45/45 {} [Gas Jet 13]
+R5.4 celestial: play wrathjudg -> e62 sc=50.8
+R5.4 celestial: play celmend -> mage sc=21.7
+R5.4 celestial: play starlit -> mage sc=19.5
+R5.4 celestial: play holyspark -> e62 sc=7.6
+R5.4 melody: play sgwarmsound sc=10.2
+R5.4 melody: play sghum -> singer sc=8.8
+R5.4 melody: play sgcounterpoint -> e62 sc=7.5
+R5.4 melody: play sgsoftchord -> mage sc=6.4
+R5.4 melody: play sghum -> singer sc=4.6
+R5.4 melody: play sgcue -> mage sc=3.5
+R5.5 -: STATE celestial 39/68 b0 inc34, melody 34/60 b0 inc5 | Sawrunner 35/99 {ice:4 vulnerable:3} [Buzzsaw 19], Smog Weaver 45/45 {} [Soot Splash 8]
+R5.5 celestial: play celmend -> mage sc=30.7
+R5.5 celestial: play holyspark -> e62 sc=8.1
+R5.5 celestial: play sacredflame -> e62 sc=7.0
+R5.5 celestial: play guidinglight sc=3.4
+R5.5 celestial: play manabarrier -> mage sc=21.5
+R5.5 celestial: play sacredflame -> e62 sc=6.4
+R5.5 melody: play sgsoftchord -> mage sc=11.8
+R5.5 melody: play sgsoftchord -> mage sc=10.1
+R5.5 melody: play sgsoftchord -> mage sc=9.0
+R5.5 melody: play sghum -> singer sc=8.0
+R5.5 melody: play sgcue -> mage sc=3.5
+R5.6 -: STATE celestial 39/68 b0 inc24, melody 34/60 b0 inc0 | Sawrunner 13/99 {ice:4 vulnerable:2} [Saw Frenzy 6], Smog Weaver 45/45 {} [Choking Smog ]
+R5.6 celestial: play celmend -> mage sc=18.7
+R5.6 celestial: play starlit -> mage sc=19.0
+R5.6 celestial: play wrathjudg -> e62 sc=80.2
+R5.6 celestial: play c3_patientlight -> e61 sc=4.7
+R5.6 melody: play sghum -> singer sc=7.3
+R5.6 melody: play sgcounterpoint -> e61 sc=6.0
+R5.6 melody: play sgcue -> mage sc=3.5
+R5.6 melody: play sgpeptalk -> mage sc=2.5
+R5.7 -: STATE celestial 51/68 b0 inc12, melody 39/60 b0 inc7 | Smog Weaver 40/45 {vulnerable:1} [Soot Splash 8]
+R5.7 celestial: play starlit -> singer sc=10.7
+R5.7 celestial: play celmend -> mage sc=16.2
+R5.7 celestial: play holyspark -> e61 sc=17.6
+R5.7 celestial: play manabarrier -> singer sc=9.4
+R5.7 celestial: play guidinglight sc=3.3
+R5.7 celestial: play wrathjudg -> e61 sc=319.1
+R5.7 celestial: pick fracturedhalo
+R5.7 melody: pick sgrefrain
+R6.1 -: STATE celestial 57/68 b0 inc11, melody 42/60 b0 inc10 | Sawrunner 77/77 {} [Buzzsaw 14], Spring-Heel Stalker 50/50 {} [Smoke Puff ], Rivet Gunner 39/39 {} [Through-Rivet 12], Workmaster 36/36 {} [Assemble Drone ]
+R6.1 celestial: play divineinterv -> singer sc=24.6
+R6.1 celestial: play starlit -> mage sc=8.5
+R6.1 celestial: play celmend -> mage sc=13.5
+R6.1 melody: play sgloudnoise sc=26.1
+R6.1 melody: play sgsoftchord -> mage sc=6.3
+R6.1 melody: play sgsoftchord -> singer sc=5.7
+R6.1 melody: play sgcue -> mage sc=4.7
+R6.1 melody: play sghum -> mage sc=1.7
+R6.2 -: STATE celestial 68/68 b0 inc27, melody 58/60 b0 inc21 | Sawrunner 77/77 {} [Saw Frenzy 4], Spring-Heel Stalker 50/50 b4 {intangible:1} [Spring Leap 14], Rivet Gunner 39/39 {} [Through-Rivet 12], Workmaster 36/36 b4 {} [Wrench Throw 10], Drone 23/23 {c3summon:1} [Zap 6]
+R6.2 celestial: play wrathjudg -> e74 sc=24.6
+R6.2 celestial: play holyspark -> e74 sc=5.6
+R6.2 celestial: play celmend -> singer sc=2.8
+R6.2 celestial: play c3_patientlight -> mage sc=6.0
+R6.2 melody: play sgcounterpoint -> e76 sc=22.5
+R6.2 melody: play sgwarmsound sc=15.5
+R6.2 melody: play sgcue -> mage sc=4.7
+R6.3 -: STATE celestial 61/68 b0 inc26, melody 46/60 b0 inc11 | Sawrunner 57/77 {} [Buzzsaw 14], Spring-Heel Stalker 50/50 {} [Rusty Shiv 8], Rivet Gunner 39/39 {ice:2 vulnerable:1} [Rivet Shot 13], Workmaster 36/36 {} [Wrench Throw 10], Drone 23/23 {c3summon:1} [Hover ]
+R6.3 celestial: play starlit -> mage sc=10.8
+R6.3 celestial: play c3_patientlight -> singer sc=14.8
+R6.3 celestial: play manabarrier -> singer sc=8.2
+R6.3 melody: play sgcounterpoint -> e74 sc=20.9
+R6.3 melody: play sgcounterpoint -> e76 sc=17.9
+R6.3 melody: play sgsoftchord -> mage sc=7.7
+R6.3 melody: play sghum -> singer sc=5.7
+R6.3 melody: play sgcue -> mage sc=3.5
+R6.3 melody: play sgsustain sc=3.3
+R6.4 -: STATE celestial 50/68 b0 inc24, melody 56/60 b0 inc25 | Sawrunner 57/77 {ice:2 vulnerable:1} [Buzzsaw 14], Spring-Heel Stalker 50/50 {} [Spring Leap 14], Rivet Gunner 39/39 {ice:2 vulnerable:2} [Rivet Shot 13], Workmaster 36/36 {} [Wrench Throw 10], Drone 23/23 b4 {c3summon:1} [Needle Drop 4]
+R6.4 celestial: play wrathjudg -> e74 sc=19.2
+R6.4 celestial: play celmend -> mage sc=12.6
+R6.4 celestial: play celmend -> mage sc=17.2
+R6.4 celestial: play holyspark -> e74 sc=12.1
+R6.4 melody: play sgloudnoise sc=52.6
+R6.4 melody: play sgsoftchord -> singer sc=7.5
+R6.4 melody: play sgcue -> mage sc=3.0
+R6.4 melody: play sgpeptalk -> mage sc=2.0
+R6.5 -: STATE celestial 49/68 b0 inc36, melody 44/60 b0 inc8 | Sawrunner 26/77 {ice:2} [Buzzsaw 14], Spring-Heel Stalker 50/50 {} [Smoke Puff ], Rivet Gunner 39/39 {ice:2 vulnerable:1} [Through-Rivet 12], Workmaster 36/36 {} [Wrench Throw 10], Drone 23/23 {c3summon:1} [Needle Drop 4]
+R6.5 celestial: play celmend -> mage sc=20.6
+R6.5 celestial: play sacredflame -> e76 sc=9.6
+R6.5 celestial: play manabarrier -> singer sc=9.2
+R6.5 celestial: play sacredflame -> e76 sc=7.0
+R6.5 celestial: play guidinglight sc=3.3
+R6.5 celestial: play holyspark -> e76 sc=7.5
+R6.5 melody: play sgwarmsound sc=17.4
+R6.5 melody: play sghum -> mage sc=9.6
+R6.5 melody: play sgsoftchord -> mage sc=6.6
+R6.5 melody: play sgsoftchord -> mage sc=5.9
+R6.5 melody: play sghum -> mage sc=4.1
+R6.5 melody: play sgcue -> mage sc=3.5
+R6.6 -: STATE celestial 44/68 b0 inc12, melody 44/60 b0 inc28 | Sawrunner 26/77 {ice:2} [Saw Frenzy 4], Spring-Heel Stalker 50/50 b4 {intangible:1} [Spring Leap 14], Rivet Gunner 12/39 {ice:2} [Rivet Shot 13], Workmaster 36/36 {} [Tune-Up ], Drone 23/23 {c3summon:1} [Needle Drop 4]
+R6.6 celestial: play wrathjudg -> e76 sc=61.5
+R6.6 celestial: play celmend -> singer sc=11.3
+R6.6 celestial: play starlit -> mage sc=11.1
+R6.6 celestial: play c3_patientlight -> mage sc=15.3
+R6.6 melody: play sgloudnoise sc=29.4
+R6.6 melody: play sgcounterpoint -> e74 sc=7.5
+R6.6 melody: play sgpeptalk -> singer sc=4.6
+R6.6 melody: play sgcue -> mage sc=3.0
+R6.6 melody: play sgcounterpoint -> e74 sc=2.6
+R6.7 -: STATE celestial 46/68 b0 inc15, melody 39/60 b0 inc10 | Sawrunner 26/77 {ice:4 vulnerable:3 strength:1} [Rev Up ], Spring-Heel Stalker 50/50 {strength:1} [Rusty Shiv 8], Workmaster 36/36 b4 {} [Wrench Throw 10], Drone 23/23 {c3summon:1 strength:1} [Zap 6]
+R6.7 celestial: play manabarrier -> mage sc=10.7
+R6.7 celestial: play holyspark -> e74 sc=10.6
+R6.7 celestial: play c3_patientlight -> singer sc=9.6
+R6.7 melody: play sgwarmsound sc=17.9
+R6.7 melody: play sghum -> mage sc=6.4
+R6.7 melody: play sgsoftchord -> singer sc=5.7
+R6.7 melody: play sghum -> mage sc=3.5
+R6.7 melody: play sgcue -> mage sc=3.0
+R6.8 -: STATE celestial 55/68 b0 inc23, melody 44/60 b0 inc14 | Sawrunner 13/77 b4 {ice:4 vulnerable:2 strength:2} [Buzzsaw 14], Spring-Heel Stalker 50/50 {strength:1} [Spring Leap 14], Workmaster 36/36 {} [Tune-Up ], Drone 23/23 {c3summon:1 strength:1} [Zap 6]
+R6.8 celestial: play wrathjudg -> e74 sc=66.2
+R6.8 celestial: play starlit -> singer sc=10.9
+R6.8 celestial: play sacredflame -> e77 sc=5.1
+R6.8 celestial: play sacredflame -> e79 sc=5.0
+R6.8 celestial: play guidinglight sc=2.8
+R6.8 celestial: play celmend -> singer sc=15.8
+R6.8 melody: play sgloudnoise sc=24.5
+R6.8 melody: play sgcounterpoint -> e77 sc=10.7
+R6.8 melody: play sgcounterpoint -> e77 sc=8.7
+R6.8 melody: play sghum -> mage sc=5.8
+R6.8 melody: play sgcue -> mage sc=3.5
+R6.9 -: STATE celestial 55/68 b0 inc6, melody 47/60 b0 inc14 | Spring-Heel Stalker 45/50 {weak:2 strength:2 ice:2 vulnerable:3} [Spring Leap 14], Workmaster 36/36 b4 {} [Assemble Drone ], Drone 18/23 {c3summon:1 strength:2} [Needle Drop 4]
+R6.9 celestial: play wrathjudg -> e77 sc=26.8
+R6.9 celestial: play celmend -> singer sc=10.4
+R6.9 celestial: play celmend -> singer sc=15.6
+R6.9 celestial: play sacredflame -> e77 sc=19.5
+R6.9 celestial: play c3_patientlight -> e77 sc=33.3
+R6.9 melody: play sgcounterpoint -> e79 sc=16.3
+R6.9 melody: play sgcue -> mage sc=3.5
+R6.9 melody: play sgwarmsound sc=3.2
+R6.10 -: STATE celestial 55/68 b0 inc10, melody 60/60 b0 inc14 | Workmaster 36/36 b4 {} [Wrench Throw 10], Drone 23/23 {c3summon:1} [Zap 6], Drone 18/23 {c3summon:1 strength:2 ice:2 vulnerable:1} [Needle Drop 4]
+R6.10 celestial: play manabarrier -> mage sc=8.8
+R6.10 celestial: play sacredflame -> e79 sc=7.1
+R6.10 celestial: play guidinglight sc=3.4
+R6.10 celestial: play starlit -> mage sc=9.9
+R6.10 melody: play sgsoftchord -> singer sc=6.8
+R6.10 melody: play sghum -> mage sc=6.0
+R6.10 melody: play sghum -> singer sc=4.6
+R6.10 melody: play sgcue -> mage sc=3.0
+R6.10 melody: play sgpeptalk -> singer sc=2.5
+R6.11 -: STATE celestial 62/68 b0 inc17, melody 55/60 b0 inc7 | Workmaster 36/36 {} [Wrench Throw 10], Drone 23/23 {c3summon:1} [Zap 6], Drone 11/23 {c3summon:1 strength:2 ice:2} [Needle Drop 4]
+R6.11 celestial: play c3_patientlight -> mage sc=8.3
+R6.11 celestial: play holyspark -> e75 sc=6.1
+R6.11 celestial: play sacredflame -> e75 sc=5.1
+R6.11 celestial: play guidinglight sc=3.4
+R6.11 celestial: play manabarrier -> mage sc=8.2
+R6.11 celestial: play sacredflame -> e75 sc=4.5
+R6.11 melody: play sgloudnoise sc=23.3
+R6.11 melody: play sgcounterpoint -> e75 sc=8.7
+R6.11 melody: play sgsoftchord -> singer sc=6.5
+R6.11 melody: play sghum -> mage sc=4.9
+R6.11 melody: play sghum -> singer sc=3.8
+R6.11 melody: play sgcue -> mage sc=3.5
+R6.12 -: STATE celestial 68/68 b0 inc4, melody 59/60 b0 inc11 | Workmaster 20/36 {weak:1 vulnerable:1} [Tune-Up ], Drone 23/23 {c3summon:1} [Needle Drop 4], Drone 11/23 {c3summon:1 strength:2 ice:2} [Zap 6]
+R6.12 celestial: play wrathjudg -> e79 sc=52.6
+R6.12 celestial: play celmend -> singer sc=2.7
+R6.12 celestial: play celmend -> mage sc=7.7
+R6.12 melody: play sgcounterpoint -> e88 sc=13.0
+R6.12 melody: play sgsoftchord -> singer sc=3.1
+R6.12 melody: play sgcue -> mage sc=3.0
+R6.12 melody: play sgtempo -> mage sc=0.7
+R6.13 -: STATE celestial 68/68 b0 inc0, melody 60/60 b0 inc17 | Workmaster 20/36 b4 {} [Wrench Throw 10], Drone 23/23 {c3summon:1 ice:2 vulnerable:1 strength:1} [Needle Drop 4]
+R6.13 celestial: play wrathjudg -> e88 sc=19.2
+R6.13 celestial: play sacredflame -> e88 sc=28.6
+R6.13 celestial: play manabarrier -> singer sc=7.8
+R6.13 celestial: play starlit -> mage sc=6.2
+R6.13 celestial: play guidinglight sc=2.8
+R6.13 celestial: play sacredflame -> e75 sc=3.3
+R6.13 melody: play sgsoftchord -> singer sc=6.1
+R6.13 melody: play sgpeptalk -> mage sc=5.1
+R6.13 melody: play sgcue -> mage sc=3.5
+R6.13 melody: play sgtempo -> mage sc=1.5
+R6.13 melody: play sgrefrain sc=0.7
+R6.14 -: STATE celestial 68/68 b0 inc11, melody 60/60 b0 inc0 | Workmaster 19/36 {} [Wrench Throw 10]
+R6.14 celestial: play holyspark -> e75 sc=10.6
+R6.14 celestial: play sacredflame -> e75 sc=287.1
+R6.14 celestial: pick astralconv
+R6.14 melody: pick sgrefrain
+R7.14 -: event replicator n1 buttons 6 phase event
+R7.14 -: event replicator n2 buttons 20 phase event
+R7.14 -: event replicator n3 buttons 18 phase event
+R7.14 -: event replicator n4 buttons 18 phase event
+R7.14 -: event replicator n5 buttons 18 phase event
+R7.14 -: event replicator n6 buttons 17 phase event
+R8.14 -: event arena n1 buttons 3 phase event
+R8.1 -: STATE celestial 68/68 b0 inc17, melody 60/60 b0 inc16 | Brass Golem 77/77 {} [Clang! ], Rivet Gunner 33/33 {} [Through-Rivet 12], Smog Weaver 35/35 {} [Gas Jet 10], Boiler Imp 37/37 {} [Steam Bolt 12], Steam Medic 39/39 {} [Bellows Puff 5]
+R8.1 celestial: play wrathjudg -> e104 sc=27.2
+R8.1 celestial: play starlit -> mage sc=4.5
+R8.1 celestial: play sacredflame -> e104 sc=3.4
+R8.1 melody: play sgloudnoise sc=36.8
+R8.1 melody: play sgcounterpoint -> e103 sc=10.7
+R8.1 melody: play sgsoftchord -> singer sc=6.1
+R8.1 melody: play sgcue -> mage sc=4.7
+R8.2 -: STATE celestial 68/68 b0 inc15, melody 54/60 b0 inc16 | Brass Golem 77/77 b6 {weak:1 ice:2 vulnerable:1 etaunt:1} [Hammer Arm 11], Rivet Gunner 14/33 {} [Through-Rivet 12], Smog Weaver 35/35 {} [Choking Smog ], Boiler Imp 37/37 {} [Steam Bolt 12], Steam Medic 39/39 {} [Bellows Puff 5]
+R8.2 celestial: play divineinterv -> singer sc=10.6
+R8.2 celestial: play celmend -> mage sc=7.2
+R8.2 celestial: play c3_patientlight -> e103 sc=9.7
+R8.2 celestial: play holyspark -> e103 sc=8.4
+R8.2 celestial: play guidinglight sc=1.6
+R8.2 melody: play sgsustain sc=8.9
+R8.2 melody: play sgsoftchord -> singer sc=7.0
+R8.2 melody: play sgsoftchord -> mage sc=6.8
+R8.2 melody: play sgcue -> mage sc=4.7
+R8.2 melody: play sgpeptalk -> mage sc=1.5
+R8.3 -: STATE celestial 61/68 b0 inc19, melody 49/60 b0 inc6 | Brass Golem 60/77 {ice:2} [Clang! ], Rivet Gunner 14/33 {} [Rivet Spray 3], Smog Weaver 35/35 {} [Soot Splash 6], Boiler Imp 37/37 {} [Steam Bolt 12], Steam Medic 39/39 {} [Bellows Puff 5]
+R8.3 celestial: play astralconv -> singer sc=13.8
+R8.3 celestial: play starlit -> mage sc=15.9
+R8.3 celestial: play celmend -> e104 sc=33.4
+R8.3 celestial: play sacredflame -> e102 sc=13.4
+R8.3 celestial: play manabarrier -> mage sc=6.8
+R8.3 melody: play sgcounterpoint -> e100 sc=14.7
+R8.3 melody: play sgwarmsound sc=7.3
+R8.3 melody: play sghum -> singer sc=4.8
+R8.3 melody: play sghum -> mage sc=4.8
+R8.3 melody: play sgcue -> mage sc=4.7
+R8.4 -: STATE celestial 68/68 b0 inc12, melody 60/60 b0 inc14 | Brass Golem 60/77 b6 {ice:2 etaunt:1} [Hammer Arm 11], Smog Weaver 20/35 {} [Choking Smog ], Boiler Imp 37/37 {vulnerable:1} [Steam Bolt 12], Steam Medic 39/39 {} [Bellows Puff 5]
+R8.4 celestial: play guidinglight sc=3.4
+R8.4 celestial: play guidinglight sc=3.4
+R8.4 celestial: play astralremedy -> mage sc=1.7
+R8.4 celestial: play holyspark -> e103 sc=2.4
+R8.4 celestial: play sacredflame -> e103 sc=0.6
+R8.4 melody: play sgloudnoise sc=31.9
+R8.4 melody: play sghum -> singer sc=6.7
+R8.4 melody: play sghum -> mage sc=5.5
+R8.4 melody: play sgcue -> mage sc=4.7
+R8.4 melody: play sghum -> singer sc=2.8
+R8.5 -: STATE celestial 68/68 b0 inc15, melody 60/60 b0 inc6 | Brass Golem 59/77 {ice:2} [Hammer Arm 11], Smog Weaver 20/35 {} [Choking Smog ], Boiler Imp 37/37 {} [Scald 5], Steam Medic 39/39 {} [Warm Steam ]
+R8.5 celestial: play manabarrier -> singer sc=7.3
+R8.5 celestial: play sacredflame -> e102 sc=5.0
+R8.5 celestial: play guidinglight sc=3.4
+R8.5 celestial: play starlit -> mage sc=5.7
+R8.5 celestial: play celmend -> mage sc=7.1
+R8.5 celestial: play astralconv -> e102 sc=31.8
+R8.5 celestial: play c3_patientlight -> e100 sc=9.4
+R8.5 celestial: play celmend -> e100 sc=7.4
+R8.5 melody: play sgcounterpoint -> e100 sc=17.6
+R8.5 melody: play sgcounterpoint -> e103 sc=15.5
+R8.5 melody: play sgcue -> mage sc=4.7
+R8.5 melody: play sgrefrain sc=0.7
+R8.6 -: STATE celestial 61/68 b0 inc5, melody 59/60 b0 inc3 | Brass Golem 67/77 {ice:2 vulnerable:1} [Brass Bulwark ], Boiler Imp 25/37 {vulnerable:1 ice:2} [Pressure Valve ], Steam Medic 39/39 {} [Bellows Puff 5]
+R8.6 celestial: play holyspark -> e100 sc=8.1
+R8.6 celestial: play sacredflame -> e100 sc=6.5
+R8.6 celestial: play guidinglight sc=2.9
+R8.6 celestial: play astralconv -> mage sc=7.9
+R8.6 celestial: play sacredflame -> e100 sc=5.3
+R8.6 melody: play sgsustain sc=8.9
+R8.6 melody: play sgcue -> mage sc=4.7
+R8.6 melody: play sgsoftchord -> mage sc=3.9
+R8.6 melody: play sgtempo -> mage sc=1.5
+R8.7 -: STATE celestial 68/68 b0 inc5, melody 59/60 b0 inc5 | Brass Golem 67/77 b8 {ice:2 bulwark:20} [Clang! ], Boiler Imp 3/37 b7 {ice:2} [Scald 5], Steam Medic 39/39 {} [Warm Steam ]
+R8.7 celestial: play holyspark -> e100 sc=37.0
+R8.7 celestial: play sacredflame -> e101 sc=5.1
+R8.7 celestial: play guidinglight sc=2.9
+R8.7 celestial: play starlit -> singer sc=6.7
+R8.7 celestial: play celmend -> mage sc=5.9
+R8.7 celestial: play celmend -> e101 sc=7.4
+R8.7 celestial: play c3_patientlight -> e101 sc=6.4
+R8.7 melody: play sgcue -> mage sc=4.7
+R8.7 melody: play sgtempo -> mage sc=0.7
+R8.7 melody: play sgrefrain sc=0.7
+R8.8 -: STATE celestial 68/68 b0 inc3, melody 60/60 b0 inc5 | Brass Golem 75/77 b6 {ice:2 etaunt:1} [Brass Bulwark ], Steam Medic 21/39 {} [Bellows Puff 5]
+R8.8 celestial: play starlit -> mage sc=6.2
+R8.8 celestial: play celmend -> mage sc=7.2
+R8.8 celestial: play astralconv -> e103 sc=10.9
+R8.8 celestial: play holyspark -> e103 sc=5.4
+R8.8 melody: play sgcounterpoint -> e101 sc=24.2
+R8.8 melody: play sgcounterpoint -> e101 sc=8.7
+R8.8 melody: play sgcue -> mage sc=4.7
+R8.8 melody: play sghum -> singer sc=3.3
+R8.8 melody: play sgpeptalk -> mage sc=2.5
+R8.9 -: STATE celestial 68/68 b0 inc0, melody 60/60 b0 inc0 | Brass Golem 61/77 b8 {ice:2 bulwark:20} [Clang! ], Steam Medic 21/39 {weak:2 ice:3 vulnerable:4} [Warm Steam ]
+R8.9 celestial: play sacredflame -> e101 sc=9.6
+R8.9 celestial: play c3_patientlight -> mage sc=7.7
+R8.9 celestial: play sacredflame -> e103 sc=7.7
+R8.9 melody: play sgloudnoise sc=5.1
+R8.9 melody: play sgcue -> mage sc=3.0
+R8.10 -: STATE celestial 68/68 b0 inc10, melody 60/60 b0 inc0 | Brass Golem 67/77 b6 {ice:2 etaunt:1} [Hammer Arm 11], Steam Medic 13/39 {weak:2 ice:3 vulnerable:3} [Warm Steam ]
+R8.10 celestial: play guidinglight sc=3.4
+R8.10 celestial: play starlit -> mage sc=6.2
+R8.10 celestial: play celmend -> mage sc=7.7
+R8.10 celestial: play sacredflame -> e103 sc=11.2
+R8.10 celestial: play celmend -> e103 sc=7.1
+R8.10 celestial: play guidinglight sc=2.8
+R8.10 celestial: play sacredflame -> e103 sc=12.4
+R8.10 celestial: play holyspark -> e103 sc=5.3
+R8.10 melody: play sgcounterpoint -> e103 sc=17.4
+R8.10 melody: play sghum -> mage sc=5.4
+R8.10 melody: play sgcue -> mage sc=4.7
+R8.10 melody: play sgpeptalk -> mage sc=2.5
+R8.10 melody: play sghum -> mage sc=2.3
+R8.11 -: STATE celestial 68/68 b0 inc2, melody 60/60 b0 inc3 | Brass Golem 41/77 {ice:4 vulnerable:1} [Brass Bulwark ], Steam Medic 17/39 {weak:1 ice:3 vulnerable:2} [Bellows Puff 5]
+R8.11 celestial: play manabarrier -> mage sc=3.2
+R8.11 celestial: play astralconv -> mage sc=1.7
+R8.11 celestial: play c3_patientlight -> mage sc=7.7
+R8.11 melody: play sgcounterpoint -> e103 sc=8.7
+R8.11 melody: play sgsoftchord -> singer sc=4.0
+R8.11 melody: play sgcue -> mage sc=3.0
+R8.11 melody: play sgpeptalk -> mage sc=2.5
+R8.12 -: STATE celestial 68/68 b0 inc15, melody 60/60 b0 inc3 | Brass Golem 41/77 b8 {ice:4 vulnerable:2 bulwark:20} [Hammer Arm 11], Steam Medic 17/39 {ice:3 vulnerable:1} [Bellows Puff 5]
+R8.12 celestial: play holyspark -> e101 sc=38.1
+R8.12 celestial: play guidinglight sc=3.4
+R8.12 celestial: play starlit -> mage sc=6.2
+R8.12 celestial: play astralconv -> mage sc=7.7
+R8.12 celestial: play sacredflame -> e103 sc=11.6
+R8.12 celestial: play guidinglight sc=2.8
+R8.12 celestial: play sacredflame -> e103 sc=13.4
+R8.12 melody: play sgcounterpoint -> e103 sc=19.4
+R8.12 melody: play sghum -> mage sc=5.4
+R8.12 melody: play sgcue -> mage sc=3.5
+R8.12 melody: play sgsoftchord -> mage sc=1.0
+R8.12 melody: play sgrefrain sc=0.7
+R8.13 -: STATE celestial 68/68 b0 inc0, melody 60/60 b0 inc0 | Brass Golem 21/77 {ice:6 vulnerable:3} [Clang! ]
+R8.13 celestial: play c3_patientlight -> mage sc=1.7
+R8.13 celestial: play celmend -> mage sc=7.7
+R8.13 celestial: play celmend -> e103 sc=10.2
+R8.13 melody: play sgloudnoise sc=4.4
+R8.13 melody: play sgcue -> mage sc=3.0
+R8.13 melody: play sghum -> singer sc=0.4
+R8.14 -: STATE celestial 68/68 b0 inc7, melody 60/60 b0 inc0 | Brass Golem 11/77 b6 {weak:1 ice:6 vulnerable:2 etaunt:1} [Hammer Arm 11]
+R8.14 celestial: play sacredflame -> e103 sc=3.6
+R8.14 celestial: play guidinglight sc=3.4
+R8.14 celestial: play guidinglight sc=3.4
+R8.14 celestial: play starlit -> mage sc=6.2
+R8.14 celestial: play celmend -> mage sc=7.6
+R8.14 celestial: play astralconv -> e103 sc=271.8
+R8.14 celestial: pick sacredflame
+R8.14 melody: pick sgoctave
+R9.1 -: STATE celestial 68/68 b0 inc0, melody 60/60 b0 inc22 | Clockwork Spider 57/57 {} [Wire Snare 6], The Steam Dreadnought 324/324 {} [Grind 15]
+R9.1 celestial: play manabarrier -> singer sc=8.5
+R9.1 celestial: play astralconv -> mage sc=1.2
+R9.1 melody: play sgcounterpoint -> e126 sc=20.4
+R9.1 melody: play sgsoftchord -> singer sc=6.6
+R9.1 melody: play sgsoftchord -> singer sc=6.1
+R9.1 melody: play sgcue -> mage sc=3.5
+R9.1 melody: play sgpeptalk -> mage sc=1.5
+R9.2 -: STATE celestial 68/68 b0 inc21, melody 59/60 b0 inc26 | Clockwork Spider 57/57 {} [Needle Bite 15], The Steam Dreadnought 324/324 b30 {vulnerable:1} [Piston Punch 17]
+R9.2 celestial: play starlit -> singer sc=7.7
+R9.2 celestial: play sacredflame -> e127 sc=6.6
+R9.2 celestial: play sacredflame -> e127 sc=5.0
+R9.2 celestial: play guidinglight sc=3.4
+R9.2 celestial: play wrathjudg -> e127 sc=27.9
+R9.2 celestial: play guidinglight sc=1.6
+R9.2 melody: play sgoctave -> e126 sc=43.1
+R9.2 melody: play sgsustain sc=11.1
+R9.2 melody: play sgsustain sc=5.0
+R9.2 melody: play sgcue -> mage sc=4.7
+R9.3 -: STATE celestial 68/68 b0 inc31, melody 44/60 b0 inc0 | Clockwork Spider 29/57 {} [Skitter into the Gears ], The Steam Dreadnought 324/324 {ice:2} [Steamroll 30]
+R9.3 celestial: play divineinterv -> singer sc=21.3
+R9.3 celestial: play celmend -> mage sc=7.2
+R9.3 celestial: play astralconv -> e127 sc=14.7
+R9.3 celestial: play sacredflame -> e127 sc=31.1
+R9.3 celestial: play sacredflame -> e126 sc=13.2
+R9.3 celestial: play c3_patientlight -> e126 sc=9.4
+R9.3 melody: play sgcounterpoint -> e126 sc=35.9
+R9.3 melody: play sghum -> mage sc=7.8
+R9.3 melody: play sghum -> mage sc=6.0
+R9.3 melody: play sgcue -> mage sc=4.7
+R9.3 melody: play sgwarmsound sc=4.4
+R9.4 -: STATE celestial 64/68 b0 inc30, melody 60/60 b0 inc30 | The Steam Dreadnought 298/324 {vulnerable:1 ice:4} [Full Steam! 26]
+R9.4 celestial: play starlit -> mage sc=10.9
+R9.4 celestial: play celmend -> mage sc=8.7
+R9.4 celestial: play sacredflame -> e126 sc=19.6
+R9.4 celestial: play guidinglight sc=1.7
+R9.4 celestial: play manabarrier -> singer sc=6.9
+R9.4 melody: play sgcounterpoint -> e126 sc=62.3
+R9.4 melody: play sgcounterpoint -> e126 sc=8.7
+R9.4 melody: play sgsoftchord -> mage sc=7.2
+R9.4 melody: play sgsoftchord -> singer sc=6.9
+R9.4 melody: play sghum -> mage sc=6.0
+R9.4 melody: play sgcue -> mage sc=4.7
+R9.5 -: STATE celestial 61/68 b0 inc0, melody 50/60 b0 inc0 | The Steam Dreadnought 278/324 {vulnerable:4 weak:1 ice:6} [Venting ]
+R9.5 celestial: play astralconv -> singer sc=12.6
+R9.5 celestial: play sacredflame -> e126 sc=7.1
+R9.5 celestial: play sacredflame -> e126 sc=6.5
+R9.5 celestial: play guidinglight sc=2.9
+R9.5 celestial: play guidinglight sc=1.6
+R9.5 celestial: play celmend -> mage sc=12.3
+R9.5 celestial: play holyspark -> e126 sc=10.3
+R9.5 melody: play sgcue -> mage sc=4.7
+R9.5 melody: play sghum -> mage sc=1.3
+R9.5 melody: play sgrefrain sc=0.7
+R9.5 melody: play sgtempo -> mage sc=0.7
+R9.6 -: STATE celestial 68/68 b0 inc18, melody 60/60 b0 inc0 | The Steam Dreadnought 252/324 {vulnerable:3 ice:6} [Grind 15]
+R9.6 celestial: play sacredflame -> e126 sc=7.1
+R9.6 celestial: play starlit -> mage sc=5.7
+R9.6 celestial: play celmend -> mage sc=7.2
+R9.6 celestial: play c3_patientlight -> e126 sc=9.5
+R9.6 celestial: play guidinglight sc=1.6
+R9.6 melody: play sgloudnoise sc=16.5
+R9.6 melody: play sgcue -> mage sc=4.7
+R9.6 melody: play sgsoftchord -> mage sc=4.5
+R9.6 melody: play sgpeptalk -> mage sc=2.0
+R9.7 -: STATE celestial 64/68 b0 inc0, melody 60/60 b0 inc22 | The Steam Dreadnought 234/324 b30 {vulnerable:2 ice:6} [Piston Punch 17]
+R9.7 celestial: play holyspark -> e126 sc=6.7
+R9.7 celestial: play celmend -> mage sc=5.8
+R9.7 celestial: play sacredflame -> e126 sc=4.5
+R9.7 celestial: play sacredflame -> e126 sc=4.4
+R9.7 celestial: play guidinglight sc=1.6
+R9.7 celestial: play astralconv -> mage sc=5.9
+R9.7 melody: play sgcounterpoint -> e126 sc=25.7
+R9.7 melody: play sghum -> singer sc=6.2
+R9.7 melody: play sghum -> singer sc=5.7
+R9.7 melody: play sgcue -> mage sc=4.7
+R9.7 melody: play sgrefrain sc=0.7
+R9.8 -: STATE celestial 68/68 b0 inc37, melody 55/60 b0 inc0 | The Steam Dreadnought 234/324 {vulnerable:3 ice:6} [Steamroll 30]
+R9.8 celestial: play manabarrier -> mage sc=10.7
+R9.8 celestial: play starlit -> singer sc=9.4
+R9.8 celestial: play sacredflame -> e126 sc=6.5
+R9.8 celestial: play sacredflame -> e126 sc=6.6
+R9.8 celestial: play guidinglight sc=1.6
+R9.8 celestial: play celmend -> singer sc=7.9
+R9.8 celestial: play c3_patientlight -> e126 sc=9.4
+R9.8 melody: play sgcounterpoint -> e126 sc=46.6
+R9.8 melody: play sgwarmsound sc=5.9
+R9.8 melody: play sgcue -> mage sc=4.7
+R9.8 melody: play sgsoftchord -> mage sc=4.0
+R9.8 melody: play sgsoftchord -> mage sc=3.7
+R9.9 -: STATE celestial 65/68 b0 inc21, melody 60/60 b0 inc21 | The Steam Dreadnought 209/324 {vulnerable:5 weak:1 ice:9} [Full Steam! 26]
+R9.9 celestial: play holyspark -> e126 sc=8.1
+R9.9 celestial: play celmend -> mage sc=5.3
+R9.9 melody: play sgoctave -> e126 sc=80.1
+R9.9 melody: play sgcounterpoint -> e126 sc=8.2
+R9.9 melody: play sgcue -> mage sc=3.5
+R9.10 -: STATE celestial 68/68 b0 inc31, melody 60/60 b0 inc31 | The Steam Dreadnought 201/324 {vulnerable:7 weak:2 ice:1} [Full Steam! 26]
+R9.10 celestial: play manabarrier -> mage sc=9.7
+R9.10 celestial: play sacredflame -> e126 sc=7.1
+R9.10 celestial: play guidinglight sc=3.4
+R9.10 celestial: play sacredflame -> e126 sc=7.0
+R9.10 celestial: play celmend -> mage sc=1.6
+R9.10 celestial: play c3_patientlight -> mage sc=7.1
+R9.10 melody: play sgsoftchord -> singer sc=8.7
+R9.10 melody: play sgcounterpoint -> e126 sc=8.7
+R9.10 melody: play sghum -> singer sc=7.3
+R9.10 melody: play sgcue -> mage sc=3.5
+R9.10 melody: play sgrefrain sc=0.7
+R9.11 -: STATE celestial 43/68 b0 inc0, melody 39/60 b0 inc0 | The Steam Dreadnought 187/324 {vulnerable:8 weak:2 ice:1} [Venting ]
+R9.11 celestial: play celmend -> mage sc=9.8
+R9.11 celestial: play holyspark -> e126 sc=8.1
+R9.11 celestial: play sacredflame -> e126 sc=7.0
+R9.11 celestial: play guidinglight sc=3.4
+R9.11 celestial: play starlit -> singer sc=10.1
+R9.11 melody: play sgcounterpoint -> e126 sc=16.6
+R9.11 melody: play sghum -> singer sc=6.5
+R9.11 melody: play sgcue -> mage sc=3.0
+R9.11 melody: play sgpeptalk -> mage sc=2.5
+R9.11 melody: play sgloudnoise sc=1.5
+R9.12 -: STATE celestial 49/68 b0 inc0, melody 50/60 b0 inc14 | The Steam Dreadnought 172/324 {vulnerable:10 weak:4 ice:4} [Grind 15]
+R9.12 celestial: play astralconv -> singer sc=15.1
+R9.12 celestial: play celmend -> mage sc=15.2
+R9.12 celestial: play celmend -> e126 sc=17.7
+R9.12 melody: play sgsoftchord -> singer sc=6.8
+R9.12 melody: play sgsoftchord -> singer sc=6.4
+R9.12 melody: play sgsoftchord -> singer sc=5.0
+R9.12 melody: play sgcue -> mage sc=3.0
+R9.12 melody: play sgoctave -> e126 sc=2.9
+R9.13 -: STATE celestial 55/68 b0 inc17, melody 60/60 b0 inc9 | The Steam Dreadnought 152/324 b30 {vulnerable:9 weak:3 ice:6} [Piston Punch 17]
+R9.13 celestial: play c3_patientlight -> mage sc=9.0
+R9.13 celestial: play holyspark -> e126 sc=5.7
+R9.13 celestial: play sacredflame -> e126 sc=5.0
+R9.13 celestial: play sacredflame -> e126 sc=5.0
+R9.13 melody: play sgwarmsound sc=15.2
+R9.13 melody: play sghum -> mage sc=6.4
+R9.13 melody: play sgcue -> mage sc=3.0
+R9.13 melody: play sgpeptalk -> mage sc=1.5
+R9.14 -: STATE celestial 54/68 b0 inc29, melody 57/60 b0 inc0 | The Steam Dreadnought 152/324 {vulnerable:8 weak:2 ice:6} [Steamroll 30]
+R9.14 celestial: play starlit -> mage sc=12.1
+R9.14 celestial: play sacredflame -> e126 sc=9.5
+R9.14 celestial: play guidinglight sc=3.4
+R9.14 celestial: play c3_patientlight -> mage sc=10.5
+R9.14 celestial: play sacredflame -> e126 sc=6.4
+R9.14 celestial: play guidinglight sc=2.8
+R9.14 celestial: play celmend -> mage sc=15.3
+R9.14 celestial: play sacredflame -> e126 sc=18.3
+R9.14 melody: play sgcounterpoint -> e126 sc=10.7
+R9.14 melody: play sgcounterpoint -> e126 sc=8.7
+R9.14 melody: play sghum -> mage sc=5.9
+R9.14 melody: play sgcue -> mage sc=4.7
+R9.14 melody: play sgwarmsound sc=4.6
+R9.15 -: STATE celestial 51/68 b0 inc25, melody 57/60 b0 inc25 | The Steam Dreadnought 113/324 {vulnerable:11 weak:3 ice:8} [Full Steam! 26]
+R9.15 celestial: play celmend -> mage sc=12.6
+R9.15 celestial: play starlit -> mage sc=17.1
+R9.15 celestial: play holyspark -> e126 sc=11.6
+R9.15 celestial: play astralremedy -> mage sc=1.7
+R9.15 melody: play sgoctave -> e126 sc=101.3
+R9.15 melody: play sghum -> mage sc=5.5
+R9.15 melody: play sgcue -> mage sc=3.5
+R9.15 melody: play sgpeptalk -> mage sc=2.0
+R9.16 -: STATE celestial 68/68 b0 inc39, melody 57/60 b0 inc39 | The Steam Dreadnought 101/324 {vulnerable:11 weak:3} [Full Steam! 26]
+R9.16 celestial: play manabarrier -> singer sc=14.3
+R9.16 celestial: play sacredflame -> e126 sc=9.5
+R9.16 celestial: play astralconv -> singer sc=7.2
+R9.16 celestial: play guidinglight sc=3.4
+R9.16 celestial: play starlit -> mage sc=11.6
+R9.16 celestial: play c3_patientlight -> e126 sc=10.6
+R9.16 melody: play sgwarmsound sc=20.5
+R9.16 melody: play sgsoftchord -> mage sc=8.5
+R9.16 melody: play sgsoftchord -> singer sc=7.7
+R9.16 melody: play sgcue -> mage sc=3.5
+R9.17 -: STATE celestial 46/68 b0 inc0, melody 38/60 b0 inc0 | The Steam Dreadnought 78/324 {vulnerable:10 weak:2} [Venting ]
+R9.17 celestial: play celmend -> singer sc=9.7
+R9.17 celestial: play sacredflame -> e126 sc=7.1
+R9.17 celestial: play sacredflame -> e126 sc=7.1
+R9.17 melody: play sgcounterpoint -> e126 sc=8.7
+R9.17 melody: play sgcue -> mage sc=3.0
+R9.17 melody: play sgpeptalk -> mage sc=2.5
+R9.17 melody: play sgloudnoise sc=1.5
+R9.18 -: STATE celestial 49/68 b0 inc16, melody 44/60 b0 inc0 | The Steam Dreadnought 64/324 {vulnerable:11 weak:3} [Grind 15]
+R9.18 celestial: play celmend -> mage sc=11.1
+R9.18 celestial: play c3_patientlight -> mage sc=14.9
+R9.18 celestial: play sacredflame -> e126 sc=25.6
+R9.18 celestial: play holyspark -> e126 sc=12.1
+R9.18 celestial: play guidinglight sc=3.3
+R9.18 celestial: play sacredflame -> e126 sc=19.4
+R9.18 celestial: play starlit -> e126 sc=262.3
+R9.18 celestial: pick c3_patientlight
+R9.18 melody: pick sgfavourite
+R10.1 -: STATE celestial 60/68 b0 inc30, melody 44/60 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 celestial: play c3_patientlight -> mage sc=12.7
+R10.1 celestial: play celmend -> singer sc=11.0
+R10.1 celestial: play manabarrier -> singer sc=8.0
+R10.1 celestial: play guidinglight sc=1.7
+R10.1 celestial: play c3_patientlight -> singer sc=12.5
+R10.1 melody: play sgsoftchord -> mage sc=8.2
+R10.1 melody: play sgsoftchord -> mage sc=7.7
+R10.1 melody: play sgfavourite sc=7.1
+R10.1 melody: play sghum -> singer sc=5.8
+R10.1 melody: play sgcue -> mage sc=4.7
+R10.1 melody: play sgoctave -> e155 sc=2.4
+R10.2 -: STATE celestial 47/68 b0 inc0, melody 49/60 b0 inc31 | Saw Arm 53/57 {poison:3 ice:2} [Buzzsaw 21], Grabber Arm 52/52 {} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.2 celestial: play wrathjudg -> e155 sc=14.4
+R10.2 celestial: play sacredflame -> e155 sc=4.5
+R10.2 celestial: play sacredflame -> e155 sc=3.4
+R10.2 melody: play sgcounterpoint -> e155 sc=36.2
+R10.2 melody: play sghum -> singer sc=10.4
+R10.2 melody: play sgcue -> mage sc=4.7
+R10.2 melody: play sgtempo -> mage sc=0.7
+R10.3 -: STATE celestial 47/68 b0 inc17, melody 31/60 b0 inc9 | Saw Arm 25/57 {poison:2 ice:4 vulnerable:1 weak:1} [Standby ], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Patch Up ]
+R10.3 celestial: play divineinterv -> singer sc=35.3
+R10.3 celestial: play astralconv -> mage sc=17.2
+R10.3 celestial: play starlit -> mage sc=16.0
+R10.3 celestial: play sacredflame -> e155 sc=18.4
+R10.3 celestial: play celmend -> e155 sc=14.8
+R10.3 celestial: play holyspark -> e156 sc=7.3
+R10.3 melody: play sgcounterpoint -> e157 sc=36.4
+R10.3 melody: play sgwarmsound sc=15.3
+R10.3 melody: play sgcue -> mage sc=4.7
+R10.3 melody: play sgsoftchord -> mage sc=4.0
+R10.3 melody: play sgsustain sc=1.1
+R10.4 -: STATE celestial 63/68 b0 inc18, melody 51/60 b0 inc13 | Grabber Arm 52/52 b12 {} [Haul In 10], Archimedes Gearheart 357/357 {rebuildsaw:1} [Directing ], Cannon Arm 52/52 {vulnerable:1 weak:1} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.4 celestial: play c3_patientlight -> singer sc=11.0
+R10.4 celestial: play c3_patientlight -> mage sc=13.8
+R10.4 celestial: play sacredflame -> e157 sc=19.6
+R10.4 celestial: play manabarrier -> mage sc=6.6
+R10.4 celestial: play guidinglight sc=1.6
+R10.4 celestial: play sacredflame -> e157 sc=18.2
+R10.4 melody: play sgloudnoise sc=19.3
+R10.4 melody: play sgsoftchord -> singer sc=6.9
+R10.4 melody: play sghum -> singer sc=5.7
+R10.4 melody: play sghum -> mage sc=5.0
+R10.4 melody: play sgcue -> mage sc=4.7
+R10.5 -: STATE celestial 68/68 b0 inc37, melody 55/60 b0 inc13 | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 12/52 {weak:1} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.5 celestial: play celmend -> singer sc=8.1
+R10.5 celestial: play guidinglight sc=2.9
+R10.5 celestial: play manabarrier -> mage sc=10.2
+R10.5 celestial: play holyspark -> e155 sc=4.4
+R10.5 celestial: play guidinglight sc=1.6
+R10.5 celestial: play celmend -> mage sc=5.9
+R10.5 melody: play sgcounterpoint -> e155 sc=36.5
+R10.5 melody: play sgsoftchord -> mage sc=7.3
+R10.5 melody: play sgoctave -> e157 sc=6.3
+R10.5 melody: play sgcue -> mage sc=4.7
+R10.6 -: STATE celestial 52/68 b0 inc0, melody 47/60 b0 inc31 | Saw Arm 68/74 {mk2:1 vulnerable:1 weak:1} [Buzzsaw 27], Grabber Arm 52/52 {} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 8/52 {poison:3 ice:2} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.6 celestial: play c3_patientlight -> singer sc=22.4
+R10.6 celestial: play astralconv -> mage sc=12.9
+R10.6 celestial: play c3_patientlight -> singer sc=14.3
+R10.6 celestial: play sacredflame -> e157 sc=24.2
+R10.6 celestial: play sacredflame -> e155 sc=18.2
+R10.6 melody: play sgcounterpoint -> e156 sc=24.1
+R10.6 melody: play sgwarmsound sc=9.6
+R10.6 melody: play sgsoftchord -> singer sc=7.0
+R10.6 melody: play sgcue -> mage sc=4.7
+R10.6 melody: play sgsustain sc=1.0
+R10.7 -: STATE celestial 62/68 b0 inc0, melody 44/60 b0 inc17 | Saw Arm 48/74 {mk2:1} [Standby ], Grabber Arm 52/52 {weak:1 ice:2 vulnerable:1} [Standby ], Archimedes Gearheart 357/357 {rebuildcannon:2} [Steam Jet 14], Repair Arm 43/43 {} [Patch Up ]
+R10.7 celestial: play starlit -> singer sc=11.3
+R10.7 celestial: play sacredflame -> e156 sc=7.1
+R10.7 celestial: play guidinglight sc=2.9
+R10.7 celestial: play sacredflame -> e156 sc=6.6
+R10.7 celestial: play sacredflame -> e156 sc=5.3
+R10.7 melody: play sgwarmsound sc=10.1
+R10.7 melody: play sghum -> singer sc=7.1
+R10.7 melody: play sgcue -> mage sc=4.7
+R10.7 melody: play sgpeptalk -> mage sc=1.5
+R10.8 -: STATE celestial 62/68 b0 inc26, melody 44/60 b0 inc28 | Saw Arm 48/74 {mk2:1} [Standby ], Grabber Arm 52/52 b12 {ice:2} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 68/68 {mk2:1} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.8 celestial: play celmend -> singer sc=16.5
+R10.8 celestial: play manabarrier -> singer sc=12.3
+R10.8 celestial: play holyspark -> e155 sc=7.6
+R10.8 celestial: play guidinglight sc=2.9
+R10.8 celestial: play c3_patientlight -> singer sc=18.2
+R10.8 celestial: play c3_patientlight -> e155 sc=6.4
+R10.8 melody: play sgloudnoise sc=61.2
+R10.8 melody: play sgcounterpoint -> e155 sc=13.3
+R10.8 melody: play sgsoftchord -> mage sc=7.5
+R10.8 melody: play sgcue -> mage sc=4.7
+R10.8 melody: play sgoctave -> e155 sc=3.6
+R10.9 -: STATE celestial 49/68 b0 inc35, melody 47/60 b0 inc28 | Saw Arm 25/74 {mk2:1 vulnerable:1 weak:2 ice:4 poison:3} [Buzzsaw 27], Grabber Arm 52/52 {ice:2} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 68/68 {mk2:1} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.9 celestial: play astralconv -> mage sc=28.9
+R10.9 celestial: play celmend -> singer sc=20.4
+R10.9 celestial: play manabarrier -> mage sc=12.5
+R10.9 celestial: play holyspark -> e155 sc=11.6
+R10.9 celestial: play guidinglight sc=2.8
+R10.9 celestial: play sacredflame -> e155 sc=65.7
+R10.9 melody: play sgcounterpoint -> e157 sc=51.0
+R10.9 melody: play sgsoftchord -> singer sc=8.0
+R10.9 melody: play sgsoftchord -> singer sc=7.5
+R10.9 melody: play sghum -> singer sc=6.3
+R10.9 melody: play sgcue -> mage sc=4.7
+R10.10 -: STATE celestial 55/68 b0 inc18, melody 49/60 b0 inc13 | Grabber Arm 52/52 {ice:2} [Haul In 10], Archimedes Gearheart 357/357 {rebuildsaw:2} [Steam Jet 14], Cannon Arm 68/68 {mk2:1 weak:1 vulnerable:1} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.10 celestial: play starlit -> mage sc=10.7
+R10.10 celestial: play c3_patientlight -> mage sc=8.7
+R10.10 celestial: play sacredflame -> e157 sc=7.1
+R10.10 celestial: play sacredflame -> e157 sc=6.5
+R10.10 melody: play sgwarmsound sc=16.7
+R10.10 melody: play sghum -> singer sc=6.5
+R10.10 melody: play sgoctave -> e156 sc=3.6
+R10.10 melody: play sgcue -> mage sc=3.5
+R10.11 -: STATE celestial 54/68 b0 inc30, melody 47/60 b0 inc15 | Grabber Arm 48/52 {ice:4 poison:3} [Standby ], Archimedes Gearheart 357/357 {rebuildsaw:1} [Directing ], Cannon Arm 54/68 {mk2:1} [Back-Row Shell 23], Repair Arm 43/43 {} [Patch Up ]
+R10.11 celestial: play astralconv -> mage sc=20.0
+R10.11 celestial: play c3_patientlight -> singer sc=17.9
+R10.11 celestial: play celmend -> e156 sc=9.2
+R10.11 celestial: play guidinglight sc=3.4
+R10.11 celestial: play sacredflame -> e156 sc=15.0
+R10.11 celestial: play guidinglight sc=2.8
+R10.11 celestial: play sacredflame -> e156 sc=14.5
+R10.11 celestial: play holyspark -> e156 sc=23.1
+R10.11 melody: play sgcounterpoint -> e157 sc=56.8
+R10.11 melody: play sgloudnoise sc=7.7
+R10.11 melody: play sgsoftchord -> mage sc=7.5
+R10.11 melody: play sgcue -> mage sc=4.7
+R10.11 melody: play sgpeptalk -> mage sc=1.5
+R10.12 -: STATE celestial 52/68 b0 inc20, melody 44/60 b0 inc28 | Saw Arm 74/74 {mk2:1} [Standby ], Archimedes Gearheart 357/357 {rebuildgrabber:1} [Steam Jet 14], Cannon Arm 68/68 b12 {mk2:1 weak:2 vulnerable:1 ice:2} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.12 celestial: play celmend -> singer sc=16.5
+R10.12 celestial: play starlit -> singer sc=18.2
+R10.12 celestial: play sacredflame -> e157 sc=22.0
+R10.12 celestial: play c3_patientlight -> e157 sc=10.7
+R10.12 melody: play sgwarmsound sc=20.4
+R10.12 melody: play sgsoftchord -> singer sc=8.4
+R10.12 melody: play sghum -> mage sc=6.9
+R10.12 melody: play sgcue -> mage sc=3.5
+R10.13 -: STATE celestial 43/68 b0 inc21, melody 39/60 b0 inc49 | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Grabber Arm 68/68 {mk2:1} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 41/68 {mk2:1 weak:1 ice:2} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.13 celestial: play astralconv -> singer sc=33.8
+R10.13 celestial: play celmend -> singer sc=43.3
+R10.13 celestial: play manabarrier -> singer sc=28.6
+R10.13 celestial: play starlit -> e155 sc=5.2
+R10.13 melody: play sgcounterpoint -> e155 sc=59.6
+R10.13 melody: play sgsoftchord -> mage sc=11.4
+R10.13 melody: play sghum -> mage sc=9.1
+R10.13 melody: play sgoctave -> e157 sc=5.8
+R10.13 melody: play sgcue -> mage sc=3.0
+R10.14 -: STATE celestial 32/68 b0 inc39, melody 28/60 b0 inc0 | Saw Arm 62/74 {mk2:1 radiance:5 vulnerable:1 weak:1} [Buzzsaw 27], Grabber Arm 68/68 {mk2:1} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 37/68 {mk2:1 ice:4 poison:3} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.14 celestial: play c3_patientlight -> mage sc=25.4
+R10.14 celestial: play holyspark -> e155 sc=8.1
+R10.14 celestial: play sacredflame -> e155 sc=7.1
+R10.14 celestial: play guidinglight sc=3.4
+R10.14 celestial: play celmend -> mage sc=41.5
+R10.14 melody: play sgcounterpoint -> e156 sc=42.4
+R10.14 melody: play sghum -> mage sc=18.2
+R10.14 melody: play sgloudnoise sc=12.9
+R10.14 melody: play sgcue -> mage sc=3.0
+R10.15 -: STATE celestial 16/68 b0 inc16, melody 28/60 b0 inc32 | Saw Arm 40/74 {mk2:1 weak:1} [Standby ], Grabber Arm 68/68 {mk2:1 ice:2 vulnerable:1 weak:2} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 34/68 {mk2:1 ice:4 poison:2} [Back-Row Shell 23], Repair Arm 43/43 {} [Patch Up ]
+R10.15 celestial: play celmend -> mage sc=35.6
+R10.15 celestial: play c3_patientlight -> mage sc=25.3
+R10.15 celestial: play sacredflame -> e156 sc=4.1
+R10.15 celestial: play sacredflame -> e156 sc=4.1
+R10.15 celestial: play guidinglight sc=3.3
+R10.15 celestial: play manabarrier -> singer sc=28.2
+R10.15 celestial: play starlit -> singer sc=29.3
+R10.15 melody: play sgwarmsound sc=51.0
+R10.15 melody: play sgsoftchord -> singer sc=18.0
+R10.15 melody: play sgsoftchord -> mage sc=13.4
+R10.15 melody: play sgcue -> mage sc=3.5
+R10.16 -: STATE celestial 22/68 b0 inc35, melody 19/60 b0 inc28 | Saw Arm 40/74 {mk2:1} [Standby ], Grabber Arm 60/68 {mk2:1 ice:2 weak:1} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 68/68 b12 {mk2:1 ice:4 poison:1} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.16 celestial: play c3_patientlight -> singer sc=23.6
+R10.16 celestial: play holyspark -> e155 sc=6.1
+R10.16 celestial: play guidinglight sc=3.4
+R10.16 celestial: play celmend -> singer sc=40.1
+R10.16 celestial: play sacredflame -> e155 sc=14.5
+R10.16 melody: play sgloudnoise sc=102.8
+R10.16 melody: play sgcounterpoint -> e155 sc=11.3
+R10.16 melody: play sgoctave -> e157 sc=7.3
+R10.16 melody: play sgcue -> mage sc=3.5
+R10.17 -: STATE celestial DEAD, melody 13/60 b0 inc62 | Saw Arm 19/74 {mk2:1 vulnerable:1 weak:2} [Buzzsaw 27], Grabber Arm 60/68 {mk2:1 ice:2 weak:1} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 63/68 {mk2:1 ice:6 poison:4} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.17 melody: play sgcounterpoint -> e157 sc=26.7
+R10.17 melody: play sgloudnoise sc=12.9
+R10.17 melody: play sgcue -> singer sc=2.9
+R10.17 melody: play sgsoftchord -> singer sc=0.6

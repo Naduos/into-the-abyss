@@ -1,0 +1,399 @@
+R1.1 -: STATE knockout 60/60 b3 inc8, melody 60/60 b3 inc10 | Magma Golem 29/29 b3 {} [Eruption 4], Lichen Golem 29/29 b3 {} [Pebble Splash 4]
+R1.1 knockout: play ko_again sc=13.9
+R1.1 knockout: play grit sc=2.1
+R1.1 knockout: play provoke sc=2.3
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 melody: play sgwarmsound sc=8.5
+R1.1 melody: play sgcue -> brawler sc=4.7
+R1.1 melody: play sgpeptalk -> brawler sc=4.6
+R1.2 -: STATE knockout 57/60 b3 inc0, melody 59/60 b3 inc0 | Magma Golem 29/29 b3 {} [Cool Down ], Lichen Golem 29/29 b3 {} [Moss Scrub ]
+R1.2 knockout: play mouthguard sc=6.1
+R1.2 knockout: play handwraps sc=3.8
+R1.2 knockout: play ironjaw sc=1.9
+R1.2 melody: play sgcue -> brawler sc=4.7
+R1.2 melody: play sgcleansing -> brawler sc=1.6
+R1.2 melody: play sghum -> singer sc=1.1
+R1.2 melody: play sgprelude -> singer sc=0.5
+R1.3 -: STATE knockout 60/60 b3 inc5, melody 60/60 b3 inc10 | Magma Golem 29/29 b12 {} [Eruption 4], Lichen Golem 29/29 b8 {} [Pebble Splash 4]
+R1.3 knockout: play ko_again sc=16.3
+R1.3 knockout: play provoke sc=3.7
+R1.3 knockout: play grit sc=2.1
+R1.3 melody: play sgsoftchord -> singer sc=6.1
+R1.3 melody: play sgpeptalk -> brawler sc=5.1
+R1.3 melody: play sgcue -> brawler sc=3.5
+R1.3 melody: play sgprelude -> brawler sc=1.4
+R1.3 knockout: pick ko_strong
+R1.3 melody: pick sgcleansing
+R2.3 knockout: upgrade knockout
+R2.3 melody: upgrade sghum
+R3.1 -: STATE knockout 61/61 b3 inc6, melody 60/60 b3 inc3 | Magma Golem 41/41 b3 {} [Cool Down ], Runesmith Cleric 37/37 b3 {} [Rune Burst 5]
+R3.1 knockout: play ko_again sc=16.8
+R3.1 knockout: play mouthguard sc=1.1
+R3.1 melody: play sgpeptalk -> brawler sc=5.1
+R3.1 melody: play sgcue -> brawler sc=4.7
+R3.1 melody: play sgcleansing -> brawler sc=1.6
+R3.1 melody: play sgprelude -> brawler sc=0.9
+R3.1 melody: play sghum -> brawler sc=0.6
+R3.2 -: STATE knockout 61/61 b3 inc22, melody 60/60 b3 inc0 | Magma Golem 41/41 b14 {} [Magma Bolt 12], Runesmith Cleric 37/37 b3 {} [Hammer Tap 8]
+R3.2 knockout: play ko_gloves [kG] sc=11.7
+R3.2 knockout: play ironjaw sc=6.6
+R3.2 knockout: play handwraps sc=2.6
+R3.2 knockout: play grit sc=2.1
+R3.2 melody: play sgcue -> brawler sc=4.7
+R3.2 melody: play sgwarmsound sc=2.2
+R3.2 melody: play sgcleansing -> brawler sc=0.6
+R3.3 -: STATE knockout 54/61 b3 inc3, melody 60/60 b3 inc15 | Magma Golem 41/41 b3 {} [Eruption 5], Runesmith Cleric 37/37 b3 {} [Hammer Tap 8]
+R3.3 knockout: play ko_again sc=12.6
+R3.3 knockout: play mouthguard sc=6.7
+R3.3 knockout: play grit sc=2.1
+R3.3 melody: play sgsoftchord -> singer sc=6.7
+R3.3 melody: play sgprelude -> singer sc=5.7
+R3.3 melody: play sgpeptalk -> brawler sc=5.1
+R3.3 melody: play sgcue -> brawler sc=4.7
+R3.3 melody: play sghum -> singer sc=1.7
+R3.3 melody: play sghum -> brawler sc=1.6
+R3.3 knockout: pick ko_showboat
+R3.3 melody: pick sgreverb
+R5.1 -: STATE knockout 62/62 b3 inc17, melody 60/60 b3 inc29 | Dwarf Slayer 65/65 b3 {} [Battle Rage 6], Grimhorn 182/182 b3 {mounted:1} [Trample 22], Brann Frostbeard 78/78 b3 {} [Spot Prey 11]
+R5.1 knockout: play ko_again sc=16.8
+R5.1 knockout: play handwraps sc=2.6
+R5.1 knockout: play grit sc=2.1
+R5.1 melody: play sgwarmsound sc=12.2
+R5.1 melody: play sgsoftchord -> singer sc=6.9
+R5.1 melody: play sgcue -> brawler sc=4.7
+R5.1 melody: play sghum -> singer sc=0.9
+R5.2 -: STATE knockout 29/62 b3 inc44, melody 60/60 b3 inc14 | Dwarf Slayer 65/65 b3 {strength:2} [Axe Cleave 14], Grimhorn 182/182 b3 {mounted:1} [Tusk Sweep 14], Brann Frostbeard 78/78 b3 {} [Spear Toss 14]
+R5.2 knockout: play mouthguard sc=27.2
+R5.2 knockout: play ko_gloves [kG] sc=68.7
+R5.2 knockout: play ko_standing sc=22.9
+R5.2 melody: play sghum -> brawler sc=8.4
+R5.2 melody: play sghum -> brawler sc=7.3
+R5.2 melody: play sgsoftchord -> singer sc=6.2
+R5.2 melody: play sgcue -> brawler sc=4.7
+R5.2 melody: play sgprelude -> singer sc=4.5
+R5.2 melody: play sgreverb sc=13.7
+R5.3 -: STATE knockout 50/63 b3 inc8, melody 60/60 b3 inc0 | Dwarf Slayer 65/65 b3 {strength:2} [Axe Cleave 14], Grimhorn 101/182 {mounted:1} [Bellow ], Brann Frostbeard 78/78 b3 {} [War Horn ]
+R5.3 knockout: play ko_strong sc=18.4
+R5.3 knockout: play mouthguard sc=6.4
+R5.3 melody: play sghum -> brawler sc=8.2
+R5.3 melody: play sgpeptalk -> brawler sc=5.1
+R5.3 melody: play sgcue -> brawler sc=4.7
+R5.3 melody: play sgcleansing -> brawler sc=1.1
+R5.3 melody: play sgsoftchord -> brawler sc=0.4
+R5.4 -: STATE knockout 59/63 b3 inc23, melody 60/60 b3 inc9 | Dwarf Slayer 65/65 b3 {strength:2} [Battle Rage 6], Grimhorn 101/182 b25 {mounted:1 strength:1} [Trample 22], Brann Frostbeard 78/78 b13 {strength:1} [Spot Prey 11]
+R5.4 knockout: play mouthguard sc=8.5
+R5.4 knockout: play handwraps sc=3.8
+R5.4 knockout: play grit sc=2.1
+R5.4 knockout: play ironjaw sc=1.9
+R5.4 knockout: play ko_standing sc=1.0
+R5.4 melody: play sgcleansing -> brawler sc=15.2
+R5.4 melody: play sgsoftchord -> singer sc=6.1
+R5.4 melody: play sgcue -> brawler sc=4.7
+R5.4 melody: play sgprelude -> brawler sc=3.7
+R5.4 melody: play sgsoftchord -> brawler sc=3.3
+R5.4 melody: play sgpeptalk -> brawler sc=2.0
+R5.5 -: STATE knockout 51/63 b3 inc23, melody 59/60 b3 inc35 | Dwarf Slayer 65/65 b3 {strength:4} [Hurl Axe 11], Grimhorn 101/182 b3 {mounted:1 strength:1} [Tusk Sweep 14], Brann Frostbeard 78/78 b3 {strength:1} [Spear Toss 14]
+R5.5 knockout: play ko_again sc=16.9
+R5.5 knockout: play mouthguard sc=7.9
+R5.5 knockout: play grit sc=2.1
+R5.5 melody: play sgwarmsound sc=14.2
+R5.5 melody: play sghum -> brawler sc=9.0
+R5.5 melody: play sgsoftchord -> singer sc=6.5
+R5.5 melody: play sgcue -> brawler sc=4.7
+R5.5 melody: play sgpeptalk -> brawler sc=3.4
+R5.6 -: STATE knockout 62/64 b3 inc12, melody 59/60 b3 inc19 | Dwarf Slayer 65/65 b3 {strength:4} [Twin Axes 6], Brann Frostbeard 78/78 b3 {strength:3 vulnerable:1} [Spear Toss 14]
+R5.6 knockout: play ko_strong sc=20.1
+R5.6 knockout: play handwraps sc=2.6
+R5.6 knockout: play ironjaw sc=1.9
+R5.6 melody: play sgsoftchord -> singer sc=7.1
+R5.6 melody: play sgsoftchord -> singer sc=6.7
+R5.6 melody: play sgprelude -> singer sc=5.7
+R5.6 melody: play sgcue -> brawler sc=4.7
+R5.6 melody: play sghum -> brawler sc=2.4
+R5.6 melody: play sghum -> singer sc=0.7
+R5.7 -: STATE knockout 55/64 b3 inc24, melody 57/60 b3 inc0 | Dwarf Slayer 65/65 b3 {strength:4} [Axe Cleave 14], Brann Frostbeard 78/78 b3 {strength:3} [Axe Chop 18]
+R5.7 knockout: play ko_strong sc=20.1
+R5.7 knockout: play handwraps sc=2.6
+R5.7 knockout: play grit sc=2.1
+R5.7 knockout: play ironjaw sc=1.9
+R5.7 melody: play sghum -> brawler sc=10.4
+R5.7 melody: play sgpeptalk -> brawler sc=5.1
+R5.7 melody: play sgcue -> brawler sc=4.7
+R5.7 melody: play sghum -> brawler sc=4.2
+R5.7 melody: play sgprelude -> brawler sc=1.7
+R5.7 melody: play sghum -> singer sc=2.7
+R5.7 melody: play sgsoftchord -> brawler sc=0.8
+R5.8 -: STATE knockout 55/65 b3 inc12, melody 60/60 b3 inc0 | Dwarf Slayer 65/65 b3 {strength:4} [Twin Axes 6]
+R5.8 knockout: play mouthguard sc=9.8
+R5.8 knockout: play mouthguard sc=7.4
+R5.8 melody: play sgcue -> brawler sc=3.5
+R5.8 melody: play sgwarmsound sc=1.7
+R5.8 melody: play sgsoftchord -> brawler sc=0.4
+R5.9 -: STATE knockout 61/65 b3 inc11, melody 60/60 b3 inc0 | Dwarf Slayer 65/65 b3 {strength:4} [Axe Cleave 14]
+R5.9 knockout: play ko_strong sc=21.1
+R5.9 knockout: play ko_again sc=16.8
+R5.9 melody: play sgpeptalk -> brawler sc=5.1
+R5.9 melody: play sgcue -> brawler sc=4.7
+R5.9 melody: play sgcleansing -> brawler sc=1.6
+R5.9 melody: play sghum -> brawler sc=4.2
+R5.9 melody: play sgprelude -> brawler sc=1.0
+R5.9 knockout: pick ko_mate
+R5.9 melody: pick sgrefrain
+R6.9 knockout: buy ko_jab
+R7.1 -: STATE knockout 65/65 b3 inc12, melody 60/60 b3 inc25 | Dwarf Cutthroat 54/54 b3 {} [Twin Axes 8], Deep Delver Hexer 41/41 b3 {} [Blasting Splash 7], Golem Shaper 46/46 b3 {} [Stone Shower 5]
+R7.1 knockout: play ko_again sc=19.7
+R7.1 knockout: play ironjaw sc=3.0
+R7.1 knockout: play grit sc=4.4
+R7.1 melody: play sgwarmsound sc=11.3
+R7.1 melody: play sgprelude -> singer sc=5.7
+R7.1 melody: play sgcue -> brawler sc=4.7
+R7.1 melody: play sghum -> singer sc=0.8
+R7.2 -: STATE knockout 61/65 b3 inc16, melody 48/60 b3 inc21 | Dwarf Cutthroat 54/54 b3 {} [Twin Axes 8], Deep Delver Hexer 41/41 b3 {} [Pickaxe 12], Golem Shaper 46/46 b3 {} [Stone Shower 5]
+R7.2 knockout: play mouthguard sc=12.0
+R7.2 knockout: play provoke sc=14.0
+R7.2 knockout: play ko_standing sc=7.1
+R7.2 knockout: play handwraps sc=2.6
+R7.2 melody: play sgreverb sc=15.4
+R7.2 melody: play sgcue -> brawler sc=4.7
+R7.2 melody: play sgpeptalk -> brawler sc=4.6
+R7.2 melody: play sgsoftchord -> brawler sc=0.6
+R7.3 -: STATE knockout 61/66 b3 inc0, melody 60/60 b3 inc12 | Deep Delver Hexer 41/41 b3 {} [Pickaxe 12], Golem Shaper 46/46 b3 {} [Shape Pebble ]
+R7.3 knockout: play ko_again sc=21.4
+R7.3 knockout: play ko_jab sc=10.8
+R7.3 knockout: play handwraps sc=2.6
+R7.3 melody: play sgsoftchord -> singer sc=6.4
+R7.3 melody: play sgpeptalk -> brawler sc=5.1
+R7.3 melody: play sgsoftchord -> singer sc=5.0
+R7.3 melody: play sgcue -> brawler sc=4.7
+R7.3 melody: play sgcleansing -> brawler sc=1.1
+R7.3 melody: play sghum -> brawler sc=4.9
+R7.3 knockout: pick ko_focus
+R7.3 melody: pick sgtempo
+R8.1 -: STATE knockout 67/67 b3 inc14, melody 60/60 b3 inc14 | Granite Titan 293/293 b3 {} [Earthquake 14]
+R8.1 knockout: play ko_strong sc=16.7
+R8.1 knockout: play ironjaw sc=4.2
+R8.1 melody: play sgsoftchord -> singer sc=6.6
+R8.1 melody: play sgsoftchord -> singer sc=6.1
+R8.1 melody: play sgcue -> brawler sc=4.7
+R8.1 melody: play sgprelude -> brawler sc=3.6
+R8.1 melody: play sgsoftchord -> brawler sc=2.6
+R8.1 melody: play sgtempo -> singer sc=1.0
+R8.2 -: STATE knockout 61/67 b3 inc41, melody 59/60 b3 inc0 | Granite Titan 293/293 b3 {} [Titan Fist 33]
+R8.2 knockout: play mouthguard sc=28.0
+R8.2 knockout: play provoke sc=14.1
+R8.2 knockout: play handwraps sc=2.6
+R8.2 knockout: play grit sc=2.1
+R8.2 melody: play sgpeptalk -> brawler sc=5.1
+R8.2 melody: play sgcue -> brawler sc=4.7
+R8.2 melody: play sghum -> brawler sc=2.7
+R8.2 melody: play sgwarmsound sc=1.6
+R8.3 -: STATE knockout 51/67 b3 inc0, melody 59/60 b3 inc0 | Granite Titan 293/293 b3 {} [Stone Skin ]
+R8.3 knockout: play ko_again sc=20.3
+R8.3 knockout: play mouthguard sc=7.3
+R8.3 knockout: play ko_jab sc=4.4
+R8.3 knockout: play grit sc=2.1
+R8.3 melody: play sgcue -> brawler sc=4.7
+R8.3 melody: play sghum -> brawler sc=4.6
+R8.3 melody: play sgcleansing -> brawler sc=1.6
+R8.3 melody: play sgtempo -> brawler sc=1.5
+R8.4 -: STATE knockout 68/68 b3 inc8, melody 59/60 b3 inc15 | Granite Titan 4/293 b36 {} [Earthquake 14]
+R8.4 knockout: play ko_mate sc=11.6
+R8.4 knockout: play ko_focus -> e73 sc=7.9
+R8.4 knockout: play ironjaw sc=1.9
+R8.4 melody: play sgwarmsound sc=10.7
+R8.4 melody: play sgsoftchord -> singer sc=5.7
+R8.4 melody: play sgcue -> brawler sc=4.7
+R8.4 melody: play sgpeptalk -> brawler sc=4.6
+R8.5 -: STATE knockout 66/68 b3 inc25, melody 58/60 b3 inc0 | Granite Titan 4/293 b3 {koFocused:1} [Titan Fist 33]
+R8.5 knockout: play ko_strong sc=18.4
+R8.5 knockout: play ko_focus -> e73 sc=3.1
+R8.5 melody: play sgpeptalk -> brawler sc=5.1
+R8.5 melody: play sgcue -> brawler sc=4.7
+R8.5 melody: play sghum -> brawler sc=4.2
+R8.5 melody: play sgtempo -> brawler sc=1.5
+R8.5 melody: play sgsoftchord -> brawler sc=0.9
+R8.5 knockout: pick ko_mate
+R8.5 melody: pick sgpolyphony
+R9.1 -: STATE knockout 69/69 b3 inc20, melody 58/60 b3 inc6 | Crystal Golem 71/71 b3 {} [Prism Guard ], Granite Sentinel 100/100 b3 {} [Slab Smash 14], Magma Golem 50/50 b3 {} [Eruption 6]
+R9.1 knockout: play ko_mate sc=13.9
+R9.1 knockout: play ko_jab sc=10.8
+R9.1 melody: play sgcue -> brawler sc=4.7
+R9.1 melody: play sghum -> singer sc=4.3
+R9.1 melody: play sgsoftchord -> brawler sc=3.3
+R9.1 melody: play sgsoftchord -> brawler sc=3.3
+R9.2 -: STATE knockout 65/70 b3 inc0, melody 58/60 b3 inc0 | Crystal Golem 59/71 {burn:12} [Prism Guard ], Granite Sentinel 36/100 {burn:12} [Stone Wall ], Magma Golem 32/50 {burn:12} [Cool Down ]
+R9.2 knockout: play ko_mate sc=14.9
+R9.2 knockout: play mouthguard sc=5.3
+R9.2 knockout: play handwraps sc=2.6
+R9.2 melody: play sgpolyphony sc=8.7
+R9.2 melody: play sgcue -> brawler sc=4.7
+R9.2 melody: play sgcleansing -> brawler sc=1.7
+R9.2 melody: play sgcleansing -> brawler sc=1.2
+R9.2 melody: play sgtempo -> brawler sc=1.0
+R9.3 -: STATE knockout 70/70 b3 inc18, melody 58/60 b3 inc22 | Crystal Golem 47/71 b10 {burn:11} [Crystal Shard 16], Granite Sentinel 24/100 b26 {burn:11} [Slab Smash 14], Magma Golem 20/50 b21 {burn:11} [Eruption 6]
+R9.3 knockout: play ko_again sc=21.4
+R9.3 knockout: play provoke sc=10.8
+R9.3 knockout: play grit sc=6.1
+R9.3 melody: play sgwarmsound sc=7.2
+R9.3 melody: play sgcue -> brawler sc=4.7
+R9.3 melody: play sgpeptalk -> brawler sc=4.6
+R9.4 knockout: skip reward planahead,deepbreath,flexcard
+R9.4 melody: pick sgheadphones
+R10.1 -: STATE knockout 59/71 b3 inc0, melody 57/60 b3 inc16 | Vaelor, the Aegis Colossus 333/333 b3 {} [Raise Aegis 16]
+R10.1 knockout: play ko_again sc=19.7
+R10.1 knockout: play ko_jab sc=10.8
+R10.1 melody: play sgpolyphony sc=13.5
+R10.1 melody: play sgcue -> brawler sc=4.7
+R10.1 melody: play sgwarmsound sc=3.3
+R10.2 -: STATE knockout 71/72 b3 inc0, melody 54/60 b3 inc0 | Vaelor, the Aegis Colossus 206/333 b3 aegis[25,25,25] {burn:5 aegis:25} [Charging (1/2) ]
+R10.2 knockout: play ko_focus -> e93 sc=10.8
+R10.2 knockout: play handwraps sc=3.8
+R10.2 knockout: play ko_gloves [kF] sc=6.5
+R10.2 knockout: play grit sc=2.1
+R10.2 melody: play sgheadphones sc=7.2
+R10.2 melody: play sgreverb -> e93 sc=11.5
+R10.2 melody: play sgcue -> brawler sc=4.7
+R10.3 -: STATE knockout 71/72 b3 inc72, melody 54/60 b3 inc40 | Vaelor, the Aegis Colossus 206/333 b3 aegis[2,25,25] {burn:4 aegis:2 koFocused:1 charging:1} [Annihilation Beam 79]
+R10.3 knockout: play mouthguard sc=75.8
+R10.3 knockout: play provoke sc=34.4
+R10.3 knockout: play ko_standing sc=1.6
+R10.3 melody: play sghum -> e93 sc=35.4
+R10.3 melody: play sgsoftchord -> singer sc=10.1
+R10.3 melody: play sgsoftchord -> singer sc=8.9
+R10.3 melody: play sghum -> singer sc=7.4
+R10.3 melody: play sgcue -> brawler sc=4.7
+R10.3 melody: play sgpeptalk -> brawler sc=1.5
+R10.4 -: STATE knockout 41/72 b3 inc22, melody 38/60 b3 inc0 | Vaelor, the Aegis Colossus 206/333 b3 aegis[21,25] {burn:3 aegis:21 koFocused:1} [Shield Bash 20]
+R10.4 knockout: play mouthguard sc=14.0
+R10.4 knockout: play ko_gloves [kF] sc=4.5
+R10.4 knockout: play grit sc=2.1
+R10.4 knockout: play ironjaw sc=1.9
+R10.4 melody: play sgcue -> brawler sc=4.7
+R10.4 melody: play sgwarmsound sc=4.6
+R10.4 melody: play sgsoftchord -> brawler sc=1.8
+R10.4 melody: play sgsoftchord -> brawler sc=1.7
+R10.5 -: STATE knockout 35/73 b3 inc0, melody 38/60 b3 inc18 | Vaelor, the Aegis Colossus 206/333 b3 aegis[16] {burn:8 aegis:16} [Raise Aegis 16]
+R10.5 knockout: play ko_strong sc=18.4
+R10.5 knockout: play mouthguard sc=8.0
+R10.5 melody: play sghum -> e93 sc=11.2
+R10.5 melody: play sgsoftchord -> singer sc=9.6
+R10.5 melody: play sgcue -> brawler sc=4.7
+R10.5 melody: play sgpeptalk -> brawler sc=2.0
+R10.6 -: STATE knockout 40/73 b3 inc0, melody 38/60 b3 inc0 | Vaelor, the Aegis Colossus 205/333 b3 {burn:7 vulnerable:1} [Charging (1/2) ]
+R10.6 knockout: play ko_again sc=19.8
+R10.6 knockout: play ko_jab sc=4.4
+R10.6 melody: play sghum -> e93 sc=10.2
+R10.6 melody: play sgcue -> brawler sc=4.7
+R10.6 melody: play sgcleansing -> brawler sc=3.6
+R10.6 melody: play sgpeptalk -> brawler sc=1.5
+R10.6 knockout: pick ko_mighty
+R10.6 melody: pick sgrising
+R13.6 knockout: upgrade ko_mighty
+R13.6 melody: upgrade sgrising
+R13.6 melody: upgrade sgreverb
+R14.1 -: STATE knockout 74/74 b0 inc22, melody 60/60 b0 inc36 | Oakshield Sapling 79/79 {strength:4} [Bark Wall ], Venus Snapjaw 69/69 {strength:4} [Thrashing Jaws 9], Pinecone Sniper 44/44 {strength:4} [Needle Pierce 16], Hexroot 49/49 {strength:4} [Strangle 16], Dewdrop Lily 44/44 {strength:4} [Dew Splash 8]
+R14.1 knockout: play ko_mate sc=13.9
+R14.1 knockout: play ko_showboat sc=2.1
+R14.1 melody: play sgsoftchord -> singer sc=9.8
+R14.1 melody: play sgsoftchord -> singer sc=8.7
+R14.1 melody: play sgprelude -> singer sc=6.8
+R14.1 melody: play sgrising -> brawler sc=6.0
+R14.1 melody: play sgsoftchord -> singer sc=7.2
+R14.1 melody: play sgcue -> brawler sc=4.7
+R14.2 -: STATE knockout 53/74 b0 inc53, melody 42/60 b0 inc23 | Oakshield Sapling 79/79 b17 {strength:4} [Branch Bash 15], Venus Snapjaw 69/69 {strength:4} [Snap 19], Pinecone Sniper 44/44 {strength:4} [Needle Pierce 16], Hexroot 49/49 {strength:4} [Hex Splash 10], Dewdrop Lily 44/44 {strength:4} [Petal Slap 11]
+R14.2 knockout: play mouthguard sc=45.7
+R14.2 knockout: play ko_gloves [kG] sc=52.8
+R14.2 melody: play sgpolyphony sc=16.7
+R14.2 melody: play sghum -> singer sc=13.8
+R14.2 melody: play sghum -> brawler sc=10.4
+R14.2 melody: play sgcue -> brawler sc=4.7
+R14.3 -: STATE knockout 35/75 b0 inc36, melody 31/60 b0 inc27 | Oakshield Sapling 39/79 {strength:4 burn:32} [Swipe 13], Venus Snapjaw 49/69 {strength:4 burn:32} [Devour 16], Pinecone Sniper 44/44 {strength:4} [Cone Burst 7], Hexroot 49/49 {strength:4} [Hex Splash 10], Dewdrop Lily 44/44 {strength:4} [Petal Slap 11]
+R14.3 knockout: play ko_standing sc=38.0
+R14.3 knockout: play grit sc=21.3
+R14.3 knockout: play ko_again sc=19.7
+R14.3 knockout: play ko_focus -> e109 sc=12.3
+R14.3 melody: play sgsoftchord -> singer sc=27.2
+R14.3 melody: play sgsoftchord -> singer sc=20.5
+R14.3 melody: play sgprelude -> singer sc=11.5
+R14.3 melody: play sgcue -> brawler sc=4.7
+R14.3 melody: play sgcleansing -> brawler sc=3.1
+R14.4 -: STATE knockout 23/76 b0 inc10, melody 17/60 b0 inc0 | Oakshield Sapling 7/79 {strength:4 burn:15} [Branch Bash 15], Dewdrop Lily 29/44 {strength:4 burn:16} [Dew Mend ]
+R14.4 knockout: play ko_focus -> e107 sc=15.2
+R14.4 knockout: play ironjaw sc=13.8
+R14.4 knockout: play handwraps sc=2.6
+R14.4 knockout: play grit sc=2.1
+R14.4 melody: play sgreverb -> e110 sc=72.2
+R14.4 melody: play sghum -> singer sc=11.5
+R14.4 melody: play sgcue -> brawler sc=4.7
+R14.4 knockout: pick ko_hard
+R14.4 melody: pick sgsmallnote
+R15.1 -: STATE knockout 23/76 b0 inc0, melody 22/60 b0 inc0 | Bloodbloom Queen 296/296 {strength:4} [Bloodroot ]
+R15.1 knockout: play mouthguard sc=13.5
+R15.1 knockout: play handwraps sc=2.6
+R15.1 knockout: play ko_showboat sc=0.8
+R15.1 melody: play sgsmallnote -> e119 sc=28.8
+R15.1 melody: play sgrising -> singer sc=6.7
+R15.1 melody: play sgreverb -> e119 sc=21.4
+R15.1 melody: play sghum -> singer sc=9.9
+R15.1 melody: play sgcue -> brawler sc=4.7
+R15.2 -: STATE knockout 28/76 b0 inc25, melody 28/60 b0 inc0 | Bloodbloom Queen 250/296 b21 {strength:4 burn:11 poison:3 ice:2} [Blood Harvest 37]
+R15.2 knockout: play grit sc=23.1
+R15.2 knockout: play ko_again sc=21.4
+R15.2 knockout: play ko_mate sc=11.5
+R15.2 melody: play sghum -> brawler sc=22.6
+R15.2 melody: play sgcleansing -> brawler sc=7.6
+R15.2 melody: play sgsoftchord -> brawler sc=5.9
+R15.2 melody: play sgcue -> brawler sc=4.7
+R15.2 melody: play sgpolyphony sc=4.1
+R15.2 melody: play sgprelude -> brawler sc=2.2
+R15.3 -: STATE knockout 35/77 b0 inc0, melody 28/60 b0 inc0 | Bloodbloom Queen 44/296 {strength:4 burn:74 poison:2 ice:2} [Royal Seedling ]
+R15.3 knockout: play ko_strong sc=18.4
+R15.3 knockout: play ko_mighty sc=12.8
+R15.3 melody: play sghum -> brawler sc=8.3
+R15.3 melody: play sgcue -> brawler sc=4.7
+R15.3 melody: play sgpeptalk -> brawler sc=2.5
+R15.3 knockout: pick comeatme
+R15.3 melody: pick sgrequiem
+R17.3 knockout: buy ko_round2
+R18.1 -: STATE knockout 63/77 b0 inc27, melody 46/60 b0 inc45 | Oakshield Sapling 95/95 {strength:4} [Bark Wall ], Pinecone Sniper 54/54 {strength:4} [Needle Pierce 20], Reed Archer 54/54 {strength:4} [Aimed Shot 23], Hexroot 57/57 {strength:4} [Hex Splash 12]
+R18.1 knockout: play mouthguard sc=16.5
+R18.1 knockout: play provoke sc=25.6
+R18.1 knockout: play provoke sc=37.1
+R18.1 knockout: play grit sc=12.8
+R18.1 melody: play sgsmallnote -> e137 sc=28.8
+R18.1 melody: play sgpolyphony sc=13.7
+R18.1 melody: play sgprelude -> singer sc=6.4
+R18.1 melody: play sghum -> e137 sc=6.4
+R18.1 melody: play sgcue -> brawler sc=4.7
+R18.2 -: STATE knockout 29/77 b0 inc52, melody 36/60 b0 inc17 | Oakshield Sapling 63/95 b21 {strength:4 taunted:1 burn:11} [Provoke ], Pinecone Sniper 54/54 {strength:4 taunted:1} [Needle Pierce 20], Reed Archer 54/54 {strength:4 taunted:1} [Steady Aim ], Hexroot 57/57 {strength:4 taunted:1} [Hex Splash 12]
+R18.2 knockout: play mouthguard sc=29.6
+R18.2 knockout: play ko_gloves [kG] sc=31.8
+R18.2 melody: play sgrising -> brawler sc=36.1
+R18.2 melody: play sgreverb -> e137 sc=55.6
+R18.2 melody: play sghum -> brawler sc=27.4
+R18.2 melody: play sgsoftchord -> singer sc=12.6
+R18.2 melody: play sgcue -> brawler sc=4.7
+R18.3 -: STATE knockout 15/77 b0 inc41, melody 28/60 b0 inc11 | Oakshield Sapling 48/95 b13 {strength:4 burn:10 poison:3 ice:2 etaunt:1} [Bark Wall ], Pinecone Sniper 42/54 {strength:4} [Pinecone Shot 21], Reed Archer 42/54 b11 {strength:6} [Piercing Reed 20], Hexroot 45/57 {strength:4} [Sap Drain 15]
+R18.3 knockout: play ko_focus -> e134 sc=16.1
+R18.3 knockout: play ko_standing sc=12.8
+R18.3 knockout: play ko_again sc=7.7
+R18.3 melody: play sgsoftchord -> singer sc=12.8
+R18.3 melody: play sgprelude -> singer sc=8.4
+R18.3 melody: play sgsmallnote -> e134 sc=24.8
+R18.3 melody: play sgcue -> brawler sc=4.7
+R18.4 -: STATE knockout 17/78 b0 inc11, melody 28/60 b0 inc11 | Oakshield Sapling 35/95 b21 {strength:4 burn:4 poison:1 ice:1} [Provoke ], Pinecone Sniper 1/54 {strength:4 burn:7} [Needle Pierce 20]
+R18.4 knockout: play ko_strong sc=18.4
+R18.4 knockout: play ko_hard [kP] sc=10.4
+R18.4 melody: play sghum -> e135 sc=143.1
+R18.4 melody: play sghum -> brawler sc=14.4
+R18.4 melody: play sgcue -> brawler sc=4.7
+R18.4 melody: play sgpeptalk -> brawler sc=2.0
+R18.5 -: STATE knockout 22/78 b0 inc10, melody 28/60 b0 inc0 | Oakshield Sapling 30/95 b13 {strength:4 burn:3 ice:1 etaunt:1} [Branch Bash 18]
+R18.5 knockout: play mouthguard sc=21.0
+R18.5 knockout: play ko_again sc=13.7
+R18.5 knockout: play grit sc=2.1
+R18.5 melody: play sghum -> brawler sc=14.4
+R18.5 melody: play sgwarmsound sc=5.0
+R18.5 melody: play sgcue -> brawler sc=4.7
+R18.5 knockout: pick ko_corner
+R18.5 melody: pick sgcrescendo

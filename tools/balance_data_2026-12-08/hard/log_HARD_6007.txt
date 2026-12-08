@@ -1,0 +1,236 @@
+R1.1 -: STATE knockout 60/60 b3 inc8, melody 60/60 b3 inc11 | Magma Golem 30/30 b3 {} [Eruption 4], Lichen Golem 30/30 b3 {} [Pebble Splash 5]
+R1.1 knockout: play ko_again sc=13.9
+R1.1 knockout: play grit sc=2.1
+R1.1 knockout: play provoke sc=2.3
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 melody: play sgwarmsound sc=8.6
+R1.1 melody: play sgcue -> brawler sc=4.7
+R1.1 melody: play sgpeptalk -> brawler sc=4.6
+R1.2 -: STATE knockout 56/60 b3 inc0, melody 59/60 b3 inc0 | Magma Golem 30/30 b3 {} [Cool Down ], Lichen Golem 30/30 b3 {} [Moss Scrub ]
+R1.2 knockout: play mouthguard sc=7.1
+R1.2 knockout: play handwraps sc=3.8
+R1.2 knockout: play ironjaw sc=1.9
+R1.2 melody: play sgcue -> brawler sc=4.7
+R1.2 melody: play sgcleansing -> brawler sc=1.6
+R1.2 melody: play sghum -> singer sc=1.1
+R1.2 melody: play sgprelude -> singer sc=0.5
+R1.3 -: STATE knockout 60/60 b3 inc5, melody 60/60 b3 inc11 | Magma Golem 30/30 b12 {} [Eruption 4], Lichen Golem 30/30 b8 {} [Pebble Splash 5]
+R1.3 knockout: play ko_again sc=16.3
+R1.3 knockout: play provoke sc=4.8
+R1.3 knockout: play grit sc=2.1
+R1.3 melody: play sgsoftchord -> singer sc=6.1
+R1.3 melody: play sgpeptalk -> brawler sc=5.1
+R1.3 melody: play sgcue -> brawler sc=3.5
+R1.3 melody: play sgprelude -> brawler sc=1.4
+R1.3 knockout: pick ko_strong
+R1.3 melody: pick sgcleansing
+R2.3 knockout: upgrade knockout
+R2.3 melody: upgrade sghum
+R3.1 -: STATE knockout 61/61 b3 inc12, melody 60/60 b3 inc9 | Magma Golem 43/43 b3 {} [Eruption 5], Runesmith Cleric 39/39 b3 {} [Rune Burst 5]
+R3.1 knockout: play ko_again sc=16.8
+R3.1 knockout: play mouthguard sc=1.2
+R3.1 melody: play sgsoftchord -> singer sc=6.1
+R3.1 melody: play sgpeptalk -> brawler sc=5.1
+R3.1 melody: play sgcue -> brawler sc=4.7
+R3.1 melody: play sghum -> brawler sc=1.2
+R3.1 melody: play sgcleansing -> brawler sc=0.6
+R3.1 melody: play sgprelude -> singer sc=1.9
+R3.2 -: STATE knockout 53/61 b3 inc24, melody 59/60 b3 inc0 | Magma Golem 43/43 b3 {} [Magma Bolt 13], Runesmith Cleric 39/39 b3 {} [Hammer Tap 8]
+R3.2 knockout: play mouthguard sc=14.7
+R3.2 knockout: play ko_gloves [kG] sc=10.3
+R3.2 knockout: play grit sc=3.4
+R3.2 knockout: play handwraps sc=2.6
+R3.2 melody: play sgpeptalk -> brawler sc=5.1
+R3.2 melody: play sgcue -> brawler sc=4.7
+R3.2 melody: play sgwarmsound sc=1.9
+R3.2 melody: play sgsoftchord -> brawler sc=0.6
+R3.3 knockout: pick ko_showboat
+R3.3 melody: pick sgoctave
+R4.1 -: STATE knockout 61/62 b3 inc0, melody 59/60 b3 inc11 | Storm Rune-Shaman 186/186 b3 {} [Gather Storm (1/2) 11]
+R4.1 knockout: play ko_again sc=16.8
+R4.1 knockout: play mouthguard sc=1.1
+R4.1 melody: play sgwarmsound sc=6.8
+R4.1 melody: play sgcue -> brawler sc=4.7
+R4.1 melody: play sgsoftchord -> singer sc=2.6
+R4.2 -: STATE knockout 62/62 b3 inc12, melody 59/60 b3 inc8 | Storm Rune-Shaman 186/186 b20 {strength:1} [Static Charge (2/2) 14]
+R4.2 knockout: play ko_showboat sc=7.1
+R4.2 knockout: play ironjaw sc=4.2
+R4.2 knockout: play handwraps sc=2.6
+R4.2 knockout: play grit sc=2.1
+R4.2 melody: play sgsoftchord -> singer sc=6.1
+R4.2 melody: play sgcue -> brawler sc=4.7
+R4.2 melody: play sgcleansing -> brawler sc=1.6
+R4.2 melody: play sgprelude -> brawler sc=1.4
+R4.2 melody: play sgpeptalk -> brawler sc=4.6
+R4.2 melody: play sghum -> singer sc=0.7
+R4.3 -: STATE knockout 58/62 b3 inc45, melody 60/60 b3 inc70 | Storm Rune-Shaman 186/186 b10 {strength:1} [Lightning Storm! 13]
+R4.3 knockout: play mouthguard sc=30.2
+R4.3 knockout: play ko_strong sc=18.4
+R4.3 knockout: play provoke sc=3.5
+R4.3 melody: play sgsoftchord -> singer sc=17.7
+R4.3 melody: play sgsoftchord -> singer sc=27.3
+R4.3 melody: play sgcue -> brawler sc=4.7
+R4.3 melody: play sgcleansing -> brawler sc=1.7
+R4.3 melody: play sgcleansing -> brawler sc=1.7
+R4.4 knockout: pick ko_standing
+R4.4 melody: pick sgheadphones
+R5.1 -: STATE knockout 49/63 b3 inc25, melody 3/60 b3 inc19 | Dwarf Crossbowman 53/53 b3 {} [Armor-Piercing Bolt 17], Lichen Golem 60/60 b3 {} [Pebble Splash 8]
+R5.1 knockout: play mouthguard sc=17.2
+R5.1 knockout: play ko_gloves [kG] sc=11.2
+R5.1 melody: play sgsoftchord -> singer sc=15.3
+R5.1 melody: play sgheadphones sc=6.6
+R5.1 melody: play sgcue -> brawler sc=4.7
+R5.2 -: STATE knockout 48/63 b3 inc23, melody DEAD | Dwarf Crossbowman 53/53 b3 {} [Quarrel 18], Lichen Golem 60/60 b3 {} [Pebble Splash 8]
+R5.2 knockout: play ko_again sc=21.6
+R5.2 knockout: play mouthguard sc=17.3
+R5.2 knockout: play grit sc=3.5
+R5.2 knockout: play handwraps sc=2.5
+R5.3 -: STATE knockout 40/63 b3 inc19, melody DEAD | Dwarf Crossbowman 53/53 b3 {} [Armor-Piercing Bolt 17], Lichen Golem 60/60 b3 {} [Pebble Splash 8]
+R5.3 knockout: play mouthguard sc=18.3
+R5.3 knockout: play ko_again sc=11.1
+R5.4 -: STATE knockout 45/64 b3 inc11, melody DEAD | Dwarf Crossbowman 53/53 b3 {} [Armor-Piercing Bolt 17]
+R5.4 knockout: play ko_strong sc=16.6
+R5.4 knockout: play grit sc=2.1
+R5.5 -: STATE knockout 37/64 b3 inc12, melody DEAD | Dwarf Crossbowman 53/53 b3 {} [Quarrel 18]
+R5.5 knockout: play mouthguard sc=11.3
+R5.5 knockout: play ko_gloves [kF] sc=7.6
+R5.5 knockout: play handwraps sc=2.5
+R5.6 -: STATE knockout 38/65 b3 inc12, melody DEAD | Dwarf Crossbowman 10/53 {ice:2} [Quarrel 18]
+R5.6 knockout: play ko_again sc=19.9
+R5.6 knockout: play grit sc=2.1
+R5.6 knockout: play ironjaw sc=1.8
+R5.7 -: STATE knockout 29/65 b3 inc3, melody DEAD | Dwarf Crossbowman 10/53 b3 {ice:2} [Bolt Spray 4]
+R5.7 knockout: play ko_again sc=20.0
+R5.7 knockout: play mouthguard sc=8.3
+R5.7 knockout: play handwraps sc=2.5
+R5.7 knockout: play grit sc=2.1
+R5.7 knockout: pick ko_bigtalk
+R5.7 melody: skip reward 
+R9.1 -: STATE knockout 56/66 b3 inc0, melody 33/60 b3 inc54 | Grimhorn 228/228 b3 {mounted:1} [Trample 27], Brann Frostbeard 98/98 b3 {} [Spot Prey 14]
+R9.1 knockout: play mouthguard sc=8.1
+R9.1 knockout: play mouthguard sc=5.3
+R9.1 knockout: play ironjaw sc=1.9
+R9.1 melody: play sgcleansing -> singer sc=140.8
+R9.1 melody: play sgloudnoise sc=34.7
+R9.1 melody: play sghum -> singer sc=11.2
+R9.1 melody: play sgsoftchord -> singer sc=4.9
+R9.1 melody: play sgcue -> brawler sc=4.7
+R9.2 -: STATE knockout 60/66 b3 inc16, melody 39/60 b3 inc27 | Grimhorn 228/228 b3 {mounted:1} [Tusk Sweep 18], Brann Frostbeard 98/98 b3 {} [Spear Toss 18]
+R9.2 knockout: play provoke sc=22.2
+R9.2 knockout: play ko_strong sc=18.1
+R9.2 melody: play sghum -> singer sc=13.9
+R9.2 melody: play sgsoftchord -> singer sc=8.3
+R9.2 melody: play sgprelude -> singer sc=6.6
+R9.2 melody: play sgcue -> brawler sc=4.7
+R9.2 melody: play sgpeptalk -> brawler sc=1.5
+R9.3 -: STATE knockout 47/66 b3 inc0, melody 40/60 b3 inc0 | Grimhorn 228/228 b3 {mounted:1} [Bellow ], Brann Frostbeard 98/98 b3 {} [War Horn ]
+R9.3 knockout: play ko_bigtalk sc=8.9
+R9.3 knockout: play grit sc=2.1
+R9.3 knockout: play grit sc=2.1
+R9.3 knockout: play ko_standing sc=0.8
+R9.3 melody: play sgcue -> brawler sc=3.5
+R9.3 melody: play sgpeptalk -> brawler sc=2.5
+R9.3 melody: play sgprelude -> singer sc=0.5
+R9.3 melody: play sgcleansing -> brawler sc=0.6
+R9.4 -: STATE knockout 47/66 b3 inc9, melody 40/60 b3 inc44 | Grimhorn 228/228 b29 {mounted:1 strength:1} [Trample 27], Brann Frostbeard 98/98 b15 {strength:1} [Spot Prey 14]
+R9.4 knockout: play ko_cover sc=10.4
+R9.4 knockout: play ironjaw sc=3.6
+R9.4 knockout: play ko_standing sc=1.9
+R9.4 knockout: play ko_standing sc=0.8
+R9.4 melody: play sgloudnoise sc=102.6
+R9.4 melody: play sghum -> singer sc=21.0
+R9.4 melody: play sgsoftchord -> singer sc=9.9
+R9.4 melody: play sgwarmsound sc=4.9
+R9.4 melody: play sgcue -> brawler sc=3.5
+R9.5 -: STATE knockout 47/66 b3 inc11, melody 33/60 b3 inc32 | Grimhorn 228/228 b3 {mounted:1 strength:1} [Tusk Sweep 18], Brann Frostbeard 98/98 b3 {strength:1} [Spear Toss 18]
+R9.5 knockout: play ko_strong sc=24.0
+R9.5 knockout: play mouthguard sc=9.3
+R9.5 knockout: play provoke sc=7.2
+R9.5 melody: play sgsoftchord -> singer sc=15.0
+R9.5 melody: play sgprelude -> singer sc=9.2
+R9.5 melody: play sgcue -> brawler sc=4.7
+R9.5 melody: play sgcleansing -> singer sc=3.6
+R9.5 melody: play sgprelude -> singer sc=7.3
+R9.5 melody: play sghum -> singer sc=11.9
+R9.6 -: STATE knockout 35/66 b3 inc0, melody 33/60 b3 inc0 | Grimhorn 228/228 b3 {mounted:1 strength:1} [Bellow ], Brann Frostbeard 98/98 b3 {strength:1} [War Horn ]
+R9.6 knockout: play mouthguard sc=11.0
+R9.6 knockout: play ko_bigtalk sc=8.4
+R9.6 knockout: play handwraps sc=3.8
+R9.6 knockout: play grit sc=2.1
+R9.6 knockout: play grit sc=1.6
+R9.6 melody: play sgloudnoise sc=5.0
+R9.6 melody: play sgcue -> brawler sc=3.5
+R9.7 -: STATE knockout 40/66 b3 inc10, melody 33/60 b3 inc48 | Grimhorn 228/228 b29 {mounted:1 strength:2} [Trample 27], Brann Frostbeard 98/98 b15 {strength:2} [Spot Prey 14]
+R9.7 knockout: play provoke sc=85.7
+R9.7 knockout: play mouthguard sc=22.6
+R9.7 knockout: play ko_bigtalk sc=7.4
+R9.7 knockout: play ironjaw sc=2.1
+R9.7 melody: play sgloudnoise sc=57.9
+R9.7 melody: play sgcleansing -> singer sc=22.5
+R9.7 melody: play sghum -> singer sc=8.4
+R9.7 melody: play sgcue -> brawler sc=3.5
+R9.7 melody: play sgsoftchord -> brawler sc=0.5
+R9.8 -: STATE knockout 31/66 b3 inc18, melody 39/60 b3 inc36 | Grimhorn 228/228 b3 {mounted:1 strength:2} [Tusk Sweep 18], Brann Frostbeard 98/98 b3 {strength:2} [Spear Toss 18]
+R9.8 knockout: play ko_cover sc=29.3
+R9.8 knockout: play ko_strong sc=24.7
+R9.8 knockout: play mouthguard sc=9.7
+R9.8 knockout: play ko_muscle sc=2.0
+R9.8 melody: play sgwarmsound sc=29.8
+R9.8 melody: play sgsoftchord -> singer sc=16.9
+R9.8 melody: play sgprelude -> singer sc=9.5
+R9.8 melody: play sgcue -> brawler sc=4.7
+R9.8 melody: play sgpeptalk -> brawler sc=2.8
+R9.9 -: STATE knockout 36/66 b3 inc0, melody 20/60 b3 inc0 | Grimhorn 228/228 b3 {mounted:1 strength:2} [Bellow ], Brann Frostbeard 98/98 b3 {strength:2} [War Horn ]
+R9.9 knockout: play ironjaw sc=2.6
+R9.9 knockout: play grit sc=1.6
+R9.9 knockout: play grit sc=1.6
+R9.9 melody: play sghum -> singer sc=12.4
+R9.9 melody: play sgcue -> brawler sc=3.0
+R9.10 -: STATE knockout 36/66 b3 inc11, melody 26/60 b3 inc52 | Grimhorn 228/228 b29 {mounted:1 strength:3} [Trample 27], Brann Frostbeard 98/98 b15 {strength:3} [Spot Prey 14]
+R9.10 knockout: play provoke sc=53.7
+R9.10 knockout: play ko_cover sc=58.9
+R9.10 knockout: play ko_strong sc=29.1
+R9.10 knockout: play mouthguard sc=12.6
+R9.10 knockout: play handwraps sc=5.0
+R9.10 melody: play sgloudnoise sc=52.8
+R9.10 melody: play sgcleansing -> singer sc=22.9
+R9.10 melody: play sghum -> singer sc=9.8
+R9.10 melody: play sgcue -> brawler sc=4.7
+R9.11 -: STATE knockout 37/66 b3 inc28, melody 32/60 b3 inc28 | Grimhorn 228/228 b3 {mounted:1 strength:3} [Tusk Sweep 18], Brann Frostbeard 98/98 b3 {strength:3} [Spear Toss 18]
+R9.11 knockout: play mouthguard sc=18.9
+R9.11 knockout: play ko_bigtalk sc=8.4
+R9.11 knockout: play grit sc=1.6
+R9.11 knockout: play ironjaw sc=0.9
+R9.11 melody: play sgwarmsound sc=34.6
+R9.11 melody: play sgprelude -> singer sc=11.6
+R9.11 melody: play sgcue -> brawler sc=4.7
+R9.11 melody: play sgpeptalk -> brawler sc=2.8
+R9.12 -: STATE knockout 20/66 b3 inc0, melody 16/60 b3 inc0 | Grimhorn 228/228 b3 {mounted:1 strength:3} [Bellow ], Brann Frostbeard 98/98 b3 {strength:3} [War Horn ]
+R9.12 knockout: play ko_strong sc=23.2
+R9.12 knockout: play mouthguard sc=11.4
+R9.12 knockout: play handwraps sc=5.1
+R9.12 knockout: play ko_cover sc=0.4
+R9.12 melody: play sghum -> singer sc=15.0
+R9.12 melody: play sgloudnoise sc=5.0
+R9.12 melody: play sgcue -> brawler sc=4.7
+R9.12 melody: play sgcleansing -> brawler sc=0.6
+R9.13 -: STATE knockout 25/66 b3 inc13, melody 22/60 b3 inc56 | Grimhorn 228/228 b29 {mounted:1 strength:4} [Trample 27], Brann Frostbeard 98/98 b15 {strength:4} [Spot Prey 14]
+R9.13 knockout: play ko_cover sc=26.9
+R9.13 knockout: play ko_bigtalk sc=8.4
+R9.13 knockout: play grit sc=0.4
+R9.13 melody: play sgcue -> brawler sc=3.5
+R9.13 melody: play sgprelude -> singer sc=2.8
+R9.13 melody: play sgpeptalk -> brawler sc=5.0
+R9.13 melody: play sgsoftchord -> singer sc=1.4
+R9.14 -: STATE knockout 25/66 b3 inc32, melody DEAD | Grimhorn 228/228 b3 {mounted:1 strength:4} [Tusk Sweep 18], Brann Frostbeard 98/98 b3 {strength:4} [Spear Toss 18]
+R9.14 knockout: play mouthguard sc=20.6
+R9.14 knockout: play ko_corner sc=0.6
+R9.14 knockout: play grit sc=0.4
+R9.15 -: STATE knockout 11/66 b3 inc0, melody DEAD | Grimhorn 228/228 b3 {mounted:1 strength:4} [Bellow ], Brann Frostbeard 98/98 b3 {strength:4} [War Horn ]
+R9.15 knockout: play mouthguard sc=17.9
+R9.15 knockout: play ko_strong sc=8.1
+R9.15 knockout: play handwraps sc=1.2
+R9.15 knockout: play mouthguard sc=10.1
+R9.15 knockout: play grit sc=0.4
+R9.16 -: STATE knockout 21/66 b3 inc46, melody DEAD | Grimhorn 228/228 b29 {mounted:1 strength:5} [Trample 27], Brann Frostbeard 98/98 b15 {strength:5} [Spot Prey 14]
+R9.16 knockout: play grit sc=0.4

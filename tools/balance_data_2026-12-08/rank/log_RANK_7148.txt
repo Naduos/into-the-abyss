@@ -1,0 +1,240 @@
+R1.1 -: STATE barbarian 70/70 b0 inc0, melody 60/60 b0 inc0 | Boiler Imp 25/25 {} [Pressure Valve ], Workmaster 34/34 {} [Assemble Drone ]
+R1.1 barbarian: play axecleave sc=8.7
+R1.1 barbarian: play savageroar sc=1.5
+R1.1 melody: play sgcue -> knight sc=3.5
+R1.2 -: STATE barbarian 66/70 b0 inc8, melody 60/60 b0 inc2 | Boiler Imp 15/25 b8 {shaken:2} [Scald 4], Workmaster 34/34 b5 {shaken:2} [Wrench Throw 7], Drone 17/17 {c3summon:1} [Hover ]
+R1.2 barbarian: play deepwound sc=12.2
+R1.2 barbarian: play axecleave sc=25.1
+R1.2 barbarian: play recklessswing sc=8.1
+R1.2 barbarian: play axecleave sc=9.2
+R1.2 melody: play sgpeptalk -> knight sc=5.1
+R1.2 melody: play sghum -> knight sc=4.8
+R1.2 melody: play sgsoftchord -> knight sc=4.3
+R1.2 melody: play sgcue -> knight sc=3.0
+R1.2 melody: play sgcleansing -> knight sc=1.6
+R1.2 melody: play sgprelude -> knight sc=1.0
+R1.2 melody: play sghum -> knight sc=1.9
+R1.3 -: STATE barbarian 70/70 b0 inc11, melody 60/60 b0 inc2 | Workmaster 16/34 {} [Wrench Throw 7], Drone 17/17 b5 {c3summon:1} [Needle Drop 3]
+R1.3 barbarian: play axecleave sc=332.5
+R1.3 barbarian: pick unrelenting
+R1.3 melody: pick sgcounterpoint
+R2.1 -: STATE barbarian 70/70 b0 inc3, melody 60/60 b0 inc22 | Spring-Heel Stalker 48/48 {} [Spring Leap 14], Steam Medic 33/33 {} [Bellows Puff 5]
+R2.1 barbarian: play savageroar sc=18.1
+R2.1 barbarian: play deepwound sc=12.6
+R2.1 barbarian: play recklessswing sc=8.4
+R2.1 barbarian: play axecleave sc=7.5
+R2.1 melody: play sgwarmsound sc=10.4
+R2.1 melody: play sgsoftchord -> singer sc=6.6
+R2.1 melody: play sgcue -> knight sc=4.7
+R2.1 melody: play sgpeptalk -> knight sc=4.6
+R2.1 melody: play sghum -> knight sc=3.7
+R2.2 -: STATE barbarian 66/70 b0 inc6, melody 54/60 b0 inc19 | Spring-Heel Stalker 9/48 {bleed:3} [Spring Leap 14], Steam Medic 33/33 {} [Bellows Puff 5]
+R2.2 barbarian: play axecleave sc=48.5
+R2.2 barbarian: play unrelenting sc=12.7
+R2.2 barbarian: play axecleave sc=8.7
+R2.2 barbarian: play bloodfeast sc=2.7
+R2.2 melody: play sgcounterpoint -> e32 sc=6.0
+R2.2 melody: play sgprelude -> singer sc=5.8
+R2.2 melody: play sgcue -> knight sc=4.7
+R2.2 melody: play sghum -> singer sc=4.4
+R2.2 melody: play sgcleansing -> knight sc=1.1
+R2.2 melody: play sghum -> singer sc=1.6
+R2.3 -: STATE barbarian 68/70 b0 inc0, melody 60/60 b0 inc0 | Steam Medic 24/33 {vulnerable:1} [Warm Steam ]
+R2.3 barbarian: play recklessswing sc=280.7
+R2.3 barbarian: pick wexecute
+R2.3 melody: pick sgmetronome
+R3.3 -: event pawn n1 buttons 4 phase event
+R3.3 -: event pawn n2 buttons 15 phase event
+R3.3 -: event pawn n3 buttons 13 phase event
+R3.3 -: event pawn n4 buttons 13 phase event
+R3.3 -: event pawn n5 buttons 12 phase event
+R3.3 -: event pawn n6 buttons 12 phase event
+R4.1 -: STATE barbarian 64/70 b0 inc14, melody 60/60 b0 inc13 | Piston Brute 76/76 {} [Piston Slam 14], The Steam Dreadnought 258/258 {} [Grind 12]
+R4.1 barbarian: play wexecute -> e41 sc=20.2
+R4.1 barbarian: play deepwound sc=10.2
+R4.1 barbarian: play savageroar sc=9.6
+R4.1 melody: play sgwarmsound sc=14.5
+R4.1 melody: play sgmetronome sc=8.2
+R4.1 melody: play sgsoftchord -> singer sc=5.6
+R4.1 melody: play sgcue -> knight sc=4.7
+R4.1 melody: play sgpeptalk -> knight sc=3.4
+R4.1 melody: play sghum -> knight sc=2.9
+R4.2 -: STATE barbarian 60/70 b0 inc14, melody 60/60 b0 inc15 | Piston Brute 41/76 {bleed:3} [Piston Slam 14], The Steam Dreadnought 258/258 b24 {} [Piston Punch 14]
+R4.2 barbarian: play recklessswing sc=14.4
+R4.2 barbarian: play braceyourself sc=13.4
+R4.2 barbarian: play unrelenting sc=10.1
+R4.2 barbarian: play bloodfeast sc=4.2
+R4.2 melody: play sgcounterpoint -> e41 sc=10.4
+R4.2 melody: play sgsoftchord -> singer sc=6.9
+R4.2 melody: play sgsoftchord -> singer sc=6.5
+R4.2 melody: play sgprelude -> singer sc=5.6
+R4.2 melody: play sgcue -> knight sc=4.7
+R4.2 melody: play sghum -> knight sc=4.0
+R4.2 melody: play sghum -> knight sc=3.8
+R4.3 -: STATE barbarian 69/70 b0 inc41, melody 58/60 b0 inc0 | Piston Brute 3/76 {bleed:2 poison:3 vulnerable:1} [Double Stroke 7], The Steam Dreadnought 258/258 {} [Steamroll 24]
+R4.3 barbarian: play wexecute -> e41 sc=44.2
+R4.3 barbarian: play braceyourself sc=10.6
+R4.3 barbarian: play axecleave sc=7.4
+R4.3 melody: play sgwarmsound sc=6.0
+R4.3 melody: play sgcue -> knight sc=4.7
+R4.3 melody: play sgsoftchord -> knight sc=4.3
+R4.3 melody: play sgprelude -> knight sc=3.0
+R4.3 melody: play sghum -> singer sc=1.6
+R4.4 -: STATE barbarian 64/70 b0 inc26, melody 60/60 b0 inc26 | The Steam Dreadnought 236/258 {} [Full Steam! 21]
+R4.4 barbarian: play braceyourself sc=14.6
+R4.4 barbarian: play deepwound sc=13.0
+R4.4 barbarian: play recklessswing sc=8.3
+R4.4 barbarian: play bloodfeast sc=5.2
+R4.4 melody: play sgcounterpoint -> e40 sc=10.4
+R4.4 melody: play sgsoftchord -> singer sc=8.0
+R4.4 melody: play sgsoftchord -> singer sc=7.5
+R4.4 melody: play sghum -> knight sc=5.2
+R4.4 melody: play sgcue -> knight sc=4.7
+R4.4 melody: play sghum -> knight sc=0.8
+R4.5 -: STATE barbarian 54/70 b0 inc0, melody 44/60 b0 inc0 | The Steam Dreadnought 201/258 {bleed:3 poison:3 vulnerable:2} [Venting ]
+R4.5 barbarian: play wexecute -> e40 sc=32.0
+R4.5 barbarian: play recklessswing sc=23.9
+R4.5 barbarian: play deepwound sc=16.9
+R4.5 barbarian: play axecleave sc=13.4
+R4.5 melody: play sgpeptalk -> knight sc=5.1
+R4.5 melody: play sghum -> singer sc=5.1
+R4.5 melody: play sgcue -> knight sc=4.7
+R4.5 melody: play sgprelude -> knight sc=0.5
+R4.5 melody: play sghum -> singer sc=4.8
+R4.6 -: STATE barbarian 46/70 b0 inc14, melody 52/60 b0 inc0 | The Steam Dreadnought 83/258 {bleed:6 poison:2 vulnerable:1} [Grind 12]
+R4.6 barbarian: play axecleave sc=24.5
+R4.6 barbarian: play braceyourself sc=16.0
+R4.6 barbarian: play savageroar sc=6.4
+R4.6 barbarian: play braceyourself sc=0.6
+R4.6 melody: play sgcounterpoint -> e40 sc=10.4
+R4.6 melody: play sghum -> knight sc=5.4
+R4.6 melody: play sgpeptalk -> knight sc=5.1
+R4.6 melody: play sgcue -> knight sc=4.7
+R4.6 melody: play sghum -> singer sc=4.5
+R4.7 -: STATE barbarian 50/70 b0 inc18, melody 56/60 b0 inc9 | The Steam Dreadnought 34/258 b24 {bleed:5 poison:5 vulnerable:2} [Piston Punch 14]
+R4.7 barbarian: play deepwound sc=20.4
+R4.7 barbarian: play axecleave sc=15.2
+R4.7 barbarian: play recklessswing sc=322.8
+R4.7 barbarian: pick carnage
+R4.7 melody: pick sgheadphones
+R5.1 -: STATE barbarian 46/70 b0 inc36, melody 56/60 b0 inc0 | Piston Brute 96/96 {} [Double Stroke 10], Oilcan Mechanic 45/45 {} [Spanner Tap 10]
+R5.1 barbarian: play braceyourself sc=33.9
+R5.1 barbarian: play unrelenting sc=14.8
+R5.1 barbarian: play deepwound sc=12.2
+R5.1 melody: play sgcounterpoint -> e53 sc=10.4
+R5.1 melody: play sgsoftchord -> knight sc=8.8
+R5.1 melody: play sgmetronome sc=8.7
+R5.1 melody: play sghum -> knight sc=6.6
+R5.1 melody: play sgheadphones sc=5.2
+R5.1 melody: play sgcue -> knight sc=4.7
+R5.2 -: STATE barbarian 29/70 b0 inc35, melody 56/60 b0 inc0 | Piston Brute 70/96 {bleed:3 poison:3 vulnerable:1} [Piston Slam 20], Oilcan Mechanic 45/45 {} [Spanner Tap 10]
+R5.2 barbarian: play wexecute -> e53 sc=47.5
+R5.2 barbarian: play recklessswing sc=135.6
+R5.2 barbarian: play braceyourself sc=23.7
+R5.2 melody: play sghum -> knight sc=8.0
+R5.2 melody: play sgcue -> knight sc=4.7
+R5.2 melody: play sgpeptalk -> knight sc=2.5
+R5.2 melody: play sgprelude -> singer sc=0.5
+R5.3 -: STATE barbarian 29/70 b0 inc12, melody 56/60 b0 inc0 | Oilcan Mechanic 45/45 {} [Spanner Tap 10]
+R5.3 barbarian: play carnage sc=33.3
+R5.3 barbarian: play axecleave sc=310.5
+R5.3 barbarian: pick berserkcharge
+R5.3 melody: pick sgmetronome
+R6.3 -: event replicator n1 buttons 6 phase event
+R6.3 -: event replicator n2 buttons 18 phase event
+R6.3 -: event replicator n3 buttons 5 phase event
+R6.3 -: event replicator n4 buttons 15 phase event
+R6.3 -: event replicator n5 buttons 15 phase event
+R6.3 -: event replicator n6 buttons 14 phase event
+R6.3 -: event replicator n7 buttons 14 phase event
+R6.3 -: event replicator n8 buttons 13 phase event
+R7.1 -: STATE barbarian 29/70 b0 inc23, melody 56/60 b0 inc7 | Rust Alchemist 53/53 {} [Vial Toss 14], Assembly Line 56/56 {} [Spark Shower 6]
+R7.1 barbarian: play braceyourself sc=41.8
+R7.1 barbarian: play carnage sc=29.0
+R7.1 melody: play sgsoftchord -> knight sc=14.9
+R7.1 melody: play sgsoftchord -> knight sc=12.0
+R7.1 melody: play sghum -> e63 sc=9.1
+R7.1 melody: play sghum -> knight sc=7.2
+R7.1 melody: play sgsoftchord -> singer sc=6.1
+R7.1 melody: play sgcue -> knight sc=4.7
+R7.2 -: STATE barbarian 26/70 b0 inc0, melody 54/60 b0 inc0 | Rust Alchemist 9/53 {} [Corroding Mist ], Assembly Line 56/56 {} [Print Drone ]
+R7.2 barbarian: play deepwound sc=27.1
+R7.2 barbarian: play wexecute -> e62 sc=23.7
+R7.2 barbarian: play unrelenting sc=5.5
+R7.2 melody: play sgcounterpoint -> e62 sc=10.4
+R7.2 melody: play sgmetronome sc=7.9
+R7.2 melody: play sgmetronome sc=6.9
+R7.2 melody: play sgcue -> knight sc=4.7
+R7.3 -: STATE barbarian 26/70 b0 inc7, melody 54/60 b0 inc16 | Assembly Line 25/56 {poison:3 vulnerable:1} [Spark Shower 6], Drone 26/26 {c3summon:1} [Zap 8]
+R7.3 barbarian: play carnage sc=381.3
+R7.3 barbarian: pick bunstoppable
+R7.3 melody: pick sganthem
+R8.3 -: event tram n1 buttons 3 phase event
+R9.1 -: STATE barbarian 37/70 b0 inc32, melody 60/60 b0 inc0 | The Great Clock 300/300 {hours:2} [Pendulum Swing 32]
+R9.1 barbarian: play braceyourself sc=43.8
+R9.1 barbarian: play wexecute -> e72 sc=23.6
+R9.1 melody: play sganthem sc=14.5
+R9.1 melody: play sgsoftchord -> knight sc=11.6
+R9.1 melody: play sgsoftchord -> knight sc=7.8
+R9.1 melody: play sgsoftchord -> knight sc=6.2
+R9.1 melody: play sgcue -> knight sc=4.7
+R9.2 -: STATE barbarian 28/70 b0 inc19, melody 60/60 b0 inc10 | The Great Clock 263/300 {hours:1} [Cog Spit 19]
+R9.2 barbarian: play carnage sc=51.1
+R9.2 barbarian: play unrelenting sc=22.0
+R9.2 barbarian: play deepwound sc=17.2
+R9.2 melody: play sghum -> knight sc=16.5
+R9.2 melody: play sgcounterpoint -> e72 sc=10.4
+R9.2 melody: play sghum -> e72 sc=8.1
+R9.2 melody: play sgmetronome sc=6.9
+R9.2 melody: play sgcue -> knight sc=4.7
+R9.3 -: STATE barbarian 18/70 b0 inc47, melody 50/60 b0 inc47 | The Great Clock 181/300 {hours:0 bleed:3 poison:3 vulnerable:1} [Midnight Toll 47]
+R9.3 barbarian: play recklessswing sc=67.7
+R9.3 barbarian: play carnage sc=705.2
+R9.3 barbarian: pick transfusion
+R9.3 melody: pick sgduett
+R10.1 -: STATE barbarian 14/70 b0 inc30, melody 50/60 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 barbarian: play deepwound sc=30.4
+R10.1 barbarian: play axecleave sc=26.1
+R10.1 barbarian: play unrelenting sc=11.0
+R10.1 melody: play sghum -> e83 sc=121.9
+R10.1 melody: play sgwarmsound sc=29.2
+R10.1 melody: play sghum -> knight sc=8.1
+R10.1 melody: play sgsoftchord -> singer sc=5.8
+R10.1 melody: play sgcue -> knight sc=4.7
+R10.1 melody: play sgmetronome sc=4.5
+R10.2 -: STATE barbarian 15/70 b0 inc0, melody 44/60 b0 inc24 | Grabber Arm 49/52 {} [Haul In 10], Archimedes Gearheart 357/357 {rebuildsaw:2} [Steam Jet 14], Cannon Arm 52/52 {} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.2 barbarian: play berserkcharge sc=71.7
+R10.2 barbarian: play transfusion sc=58.9
+R10.2 barbarian: play axecleave sc=18.4
+R10.2 barbarian: play axecleave sc=13.4
+R10.2 melody: play sganthem sc=15.0
+R10.2 melody: play sgsoftchord -> singer sc=8.6
+R10.2 melody: play sgmetronome sc=6.9
+R10.2 melody: play sgcue -> knight sc=4.7
+R10.3 -: STATE barbarian 34/70 b0 inc9, melody 35/60 b0 inc17 | Archimedes Gearheart 321/357 {rebuildsaw:1 rebuildgrabber:2} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Patch Up ]
+R10.3 barbarian: play carnage sc=37.6
+R10.3 barbarian: play wexecute -> e82 sc=27.5
+R10.3 barbarian: play savageroar sc=11.4
+R10.3 melody: play sgcounterpoint -> e82 sc=14.8
+R10.3 melody: play sghum -> e82 sc=12.1
+R10.3 melody: play sgsoftchord -> singer sc=11.2
+R10.3 melody: play sgsoftchord -> knight sc=9.8
+R10.3 melody: play sgcue -> knight sc=4.7
+R10.3 melody: play sgcleansing -> knight sc=0.6
+R10.3 melody: play sghum -> e86 sc=6.4
+R10.4 -: STATE barbarian 27/70 b0 inc46, melody 21/60 b0 inc23 | Saw Arm 70/74 {mk2:1 overclocked:1} [Buzzsaw 27], Archimedes Gearheart 238/357 b71 {shaken:2 dome:67} [Directing ], Cannon Arm 52/52 {overclocked:1} [Back-Row Shell 17], Repair Arm 43/43 b12 {shaken:2 overclocked:1} [Standby ]
+R10.4 barbarian: play deepwound sc=21.7
+R10.4 barbarian: play axecleave sc=15.7
+R10.4 barbarian: play axecleave sc=15.6
+R10.4 barbarian: play braceyourself sc=11.9
+R10.4 melody: play sgwarmsound sc=50.5
+R10.4 melody: play sgsoftchord -> singer sc=27.2
+R10.4 melody: play sghum -> singer sc=15.8
+R10.4 melody: play sgcue -> knight sc=4.7
+R10.5 -: STATE barbarian DEAD, melody 13/60 b0 inc57 | Saw Arm 13/74 {mk2:1 overclocked:1 bleed:3} [Buzzsaw 27], Archimedes Gearheart 238/357 {shaken:2 dome:44} [Directing ], Cannon Arm 52/52 {overclocked:1} [Back-Row Shell 17], Repair Arm 43/43 {shaken:2 overclocked:1} [Standby ]
+R10.5 melody: play sgcounterpoint -> e83 sc=14.8
+R10.5 melody: play sghum -> e86 sc=9.1
+R10.5 melody: play sghum -> e85 sc=8.1
+R10.5 melody: play sgcue -> singer sc=2.9
+R10.5 melody: play sgpeptalk -> singer sc=2.0
+R10.5 melody: play sgsoftchord -> singer sc=0.4

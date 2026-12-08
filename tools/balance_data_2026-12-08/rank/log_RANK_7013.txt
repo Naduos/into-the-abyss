@@ -1,0 +1,311 @@
+R1.1 -: STATE celestial 68/68 b0 inc23, acolyte 61/61 b0 inc0 | Ghoul Ravager 52/52 {} [Rend 11], Blood Bat 47/47 {} [Dive 9]
+R1.1 acolyte: play corruptstrike -> e21 sc=5.4
+R1.1 acolyte: play ac2_drone -> e21 sc=3.8
+R1.1 celestial: play manabarrier -> mage sc=8.2
+R1.1 celestial: play starlit -> mage sc=5.6
+R1.1 celestial: play holyspark -> e21 sc=4.3
+R1.1 celestial: play sacredflame -> e21 sc=3.3
+R1.2 -: STATE celestial 54/68 b0 inc19, acolyte 61/61 b0 inc0 | Ghoul Ravager 30/52 {} [Rend 11], Blood Bat 47/47 {} [Blood Frenzy 2]
+R1.2 acolyte: play eldritchbite -> e21 sc=10.0
+R1.2 acolyte: play ac2_mutterward -> mage sc=9.4
+R1.2 acolyte: play abyssalward -> mage sc=8.6
+R1.2 acolyte: play corruptstrike -> e21 sc=3.0
+R1.2 acolyte: play ac2_festering -> e21 sc=2.2
+R1.2 celestial: play celmend -> mage sc=9.3
+R1.2 celestial: play celmend -> mage sc=14.2
+R1.2 celestial: play holyspark -> e21 sc=8.5
+R1.2 celestial: play manabarrier -> mage sc=5.7
+R1.2 celestial: play guidinglight sc=1.6
+R1.2 celestial: play manabarrier -> mage sc=0.5
+R1.3 -: STATE celestial 68/68 b0 inc19, acolyte 61/61 b0 inc5 | Ghoul Ravager 1/52 {} [Gore 8], Blood Bat 47/47 {} [Dive 9]
+R1.3 acolyte: play ac2_festering -> e21 sc=48.4
+R1.3 acolyte: play eldritchbite -> e22 sc=7.8
+R1.3 acolyte: play corruptstrike -> e22 sc=3.0
+R1.3 celestial: play manabarrier -> mage sc=7.0
+R1.3 celestial: play starlit -> mage sc=5.6
+R1.3 celestial: play celmend -> mage sc=5.9
+R1.3 celestial: play celmend -> e22 sc=7.4
+R1.3 celestial: play holyspark -> e22 sc=7.3
+R1.4 -: STATE celestial 67/68 b0 inc15, acolyte 61/61 b0 inc0 | Blood Bat 13/47 {witching:1} [Blood Frenzy 2]
+R1.4 acolyte: play ac2_mutterward -> mage sc=7.5
+R1.4 acolyte: play abyssalward -> mage sc=7.0
+R1.4 acolyte: play ac2_drone -> e22 sc=5.7
+R1.4 celestial: play holyspark -> e22 sc=281.2
+R1.4 celestial: pick seraphicprot
+R1.4 acolyte: pick thousandeyes
+R2.4 -: event embrace n1 buttons 5 phase event
+R2.4 -: event embrace n2 buttons 4 phase event
+R3.1 -: STATE celestial 61/61 b0 inc0, acolyte 55/55 b0 inc0 | Raised Bones 22/22 {c3summon:1} [Bone Guard ], Necromancer 107/107 {} [Raise Dead ]
+R3.1 acolyte: play corruptstrike -> e28 sc=5.4
+R3.1 acolyte: play corruptstrike -> e28 sc=3.0
+R3.1 celestial: play starlit -> mage sc=5.6
+R3.1 celestial: play holyspark -> e28 sc=5.5
+R3.1 celestial: play seraphicprot -> mage sc=2.6
+R3.1 celestial: play guidinglight sc=1.6
+R3.2 -: STATE celestial 61/61 b0 inc20, acolyte 55/55 b0 inc5 | Raised Bones 4/22 {c3summon:1} [Bone Claw 5], Raised Bones 23/23 {c3summon:1} [Bone Claw 5], Necromancer 107/107 b13 {} [Soul Drain 10]
+R3.2 acolyte: play ac2_drone -> e28 sc=28.5
+R3.2 acolyte: play thousandeyes -> e27 sc=18.6
+R3.2 acolyte: play eldritchbite -> e29 sc=6.6
+R3.2 acolyte: play ac2_mutterward -> mage sc=6.1
+R3.2 celestial: play seraphicprot -> mage sc=8.2
+R3.2 celestial: play manabarrier -> mage sc=2.4
+R3.2 celestial: play manabarrier -> eldritch sc=1.4
+R3.3 -: STATE celestial 61/61 b0 inc5, acolyte 55/55 b0 inc0 | Raised Bones 13/23 {c3summon:1} [Bone Claw 5], Necromancer 107/107 {} [Raise Dead ]
+R3.3 acolyte: play ac2_festering -> e29 sc=6.6
+R3.3 acolyte: play eldritchbite -> e29 sc=26.5
+R3.3 acolyte: play corruptstrike -> e27 sc=2.0
+R3.3 celestial: play holyspark -> e27 sc=7.1
+R3.3 celestial: play starlit -> mage sc=5.6
+R3.3 celestial: play celmend -> mage sc=7.1
+R3.3 celestial: play sacredflame -> e27 sc=9.3
+R3.3 celestial: play celmend -> e27 sc=4.4
+R3.3 celestial: play holyspark -> e27 sc=4.3
+R3.4 -: STATE celestial 61/61 b0 inc23, acolyte 55/55 b0 inc8 | Raised Bones 20/20 {c3summon:1 witching:1} [Rattle Rush 2], Necromancer 72/107 b13 {witching:1} [Soul Drain 10]
+R3.4 acolyte: play thousandeyes -> e27 sc=22.2
+R3.4 acolyte: play ac2_drone -> e27 sc=7.6
+R3.4 acolyte: play ac2_mutterward -> mage sc=6.8
+R3.4 acolyte: play clarity sc=4.1
+R3.4 celestial: play holyspark -> e27 sc=14.8
+R3.4 celestial: play seraphicprot -> mage sc=9.7
+R3.4 celestial: play starlit -> mage sc=4.4
+R3.4 celestial: play guidinglight sc=1.6
+R3.5 -: STATE celestial 59/61 b0 inc0, acolyte 55/55 b0 inc10 | Raised Bones 10/20 {c3summon:1 witching:1} [Rattle Rush 2], Necromancer 67/107 {witching:1} [Raise Dead ]
+R3.5 acolyte: play eldritchbite -> e27 sc=10.0
+R3.5 acolyte: play tentacleguard sc=8.5
+R3.5 acolyte: play ac2_festering -> e27 sc=5.2
+R3.5 acolyte: play clarity sc=2.1
+R3.5 celestial: play holyspark -> e27 sc=26.7
+R3.5 celestial: play starlit -> mage sc=6.6
+R3.5 celestial: play celmend -> mage sc=5.9
+R3.5 celestial: play sacredflame -> e27 sc=11.2
+R3.5 celestial: play celmend -> e27 sc=6.4
+R3.6 -: STATE celestial 61/61 b0 inc19, acolyte 55/55 b0 inc8 | Raised Bones 23/23 {c3summon:1} [Bone Claw 5], Necromancer 30/107 b13 {witching:1} [Soul Drain 10]
+R3.6 acolyte: play tentacleguard sc=9.4
+R3.6 acolyte: play ac2_mutterward -> mage sc=8.0
+R3.6 acolyte: play ac2_drone -> e27 sc=6.2
+R3.6 acolyte: play abyssalward -> mage sc=6.2
+R3.6 celestial: play holyspark -> e31 sc=11.6
+R3.6 celestial: play seraphicprot -> mage sc=10.2
+R3.6 celestial: play guidinglight sc=1.6
+R3.6 celestial: play starlit -> mage sc=4.4
+R3.7 -: STATE celestial 61/61 b0 inc0, acolyte 55/55 b0 inc0 | Raised Bones 7/23 {c3summon:1} [Bone Guard ], Necromancer 30/107 {witching:1} [Raise Dead ]
+R3.7 acolyte: play corruptstrike -> e31 sc=23.4
+R3.7 acolyte: play corruptstrike -> e27 sc=5.2
+R3.7 acolyte: play ac2_drone -> e27 sc=3.7
+R3.7 celestial: play holyspark -> e27 sc=8.6
+R3.7 celestial: play holyspark -> e27 sc=5.5
+R3.7 celestial: play seraphicprot -> mage sc=2.6
+R3.8 -: STATE celestial 61/61 b0 inc24, acolyte 55/55 b0 inc10 | Raised Bones 22/22 {c3summon:1 witching:1} [Bone Claw 5], Necromancer 3/107 b13 {witching:2} [Soul Drain 10]
+R3.8 acolyte: play eldritchbite -> e27 sc=15.2
+R3.8 acolyte: play ac2_festering -> e27 sc=364.7
+R3.8 celestial: pick divineinterv
+R3.8 acolyte: pick ac2_silence
+R4.1 -: STATE celestial 61/61 b0 inc21, acolyte 55/55 b0 inc8 | Blood Bat 68/68 {} [Dive 15], Moaning Wraith 43/43 {} [Chilling Splash 7]
+R4.1 acolyte: play thousandeyes -> e37 sc=25.8
+R4.1 acolyte: play eldritchbite -> e37 sc=11.6
+R4.1 acolyte: play clarity sc=4.2
+R4.1 celestial: play holyspark -> e37 sc=12.6
+R4.1 celestial: play seraphicprot -> mage sc=8.7
+R4.1 celestial: play sacredflame -> e37 sc=5.2
+R4.2 -: STATE celestial 50/61 b0 inc18, acolyte 53/55 b0 inc15 | Blood Bat 28/68 {burn:3} [Impale 12], Moaning Wraith 43/43 {} [Chilling Splash 7]
+R4.2 acolyte: play tentacleguard sc=10.8
+R4.2 acolyte: play abyssalward -> mage sc=9.3
+R4.2 acolyte: play tentacleguard sc=7.4
+R4.2 acolyte: play ac2_mutterward -> mage sc=7.3
+R4.2 acolyte: play ac2_drone -> e37 sc=4.4
+R4.2 celestial: play starlit -> mage sc=9.9
+R4.2 celestial: play celmend -> mage sc=8.2
+R4.2 celestial: play celmend -> mage sc=9.3
+R4.2 celestial: play manabarrier -> mage sc=5.5
+R4.3 -: STATE celestial 61/61 b0 inc33, acolyte 54/55 b0 inc0 | Blood Bat 21/68 {burn:2} [Dive 15], Moaning Wraith 43/43 {} [Soul Touch 14]
+R4.3 acolyte: play thousandeyes -> e37 sc=25.5
+R4.3 acolyte: play corruptstrike -> e37 sc=11.2
+R4.3 acolyte: play ac2_festering -> e37 sc=30.8
+R4.3 celestial: play holyspark -> e38 sc=9.6
+R4.3 celestial: play manabarrier -> mage sc=8.2
+R4.3 celestial: play manabarrier -> mage sc=7.1
+R4.3 celestial: play starlit -> mage sc=5.6
+R4.3 celestial: play guidinglight sc=1.6
+R4.3 celestial: play celmend -> mage sc=5.9
+R4.4 -: STATE celestial 61/61 b0 inc0, acolyte 55/55 b0 inc0 | Moaning Wraith 35/43 {burn:3 witching:1} [Wail ]
+R4.4 acolyte: play eldritchbite -> e38 sc=12.0
+R4.4 acolyte: play clarity sc=2.2
+R4.4 celestial: play holyspark -> e38 sc=12.1
+R4.4 celestial: play sacredflame -> e38 sc=6.5
+R4.4 celestial: play seraphicprot -> mage sc=3.8
+R4.4 celestial: pick astralpurif
+R4.4 acolyte: pick lucidterror
+R5.4 celestial: upgrade divineinterv
+R5.4 acolyte: upgrade ac2_silence
+R6.1 -: STATE celestial 61/61 b0 inc0, acolyte 55/55 b0 inc26 | Vampire Lord 205/205 {} [Drain Bite 26]
+R6.1 acolyte: play corruptstrike -> e43 sc=15.6
+R6.1 acolyte: play tentacleguard sc=14.0
+R6.1 acolyte: play abyssalward -> eldritch sc=6.6
+R6.1 acolyte: play clarity sc=3.6
+R6.1 celestial: play holyspark -> e43 sc=9.6
+R6.1 celestial: play manabarrier -> eldritch sc=6.7
+R6.2 -: STATE celestial 61/61 b0 inc27, acolyte 55/55 b0 inc27 | Vampire Lord 179/205 {} [Blood Feast 9]
+R6.2 acolyte: play ac2_silence sc=18.7
+R6.2 acolyte: play corruptstrike -> e43 sc=13.2
+R6.2 acolyte: play tentacleguard sc=12.3
+R6.2 celestial: play seraphicprot -> mage sc=18.7
+R6.2 celestial: play holyspark -> e43 sc=11.6
+R6.2 celestial: play manabarrier -> mage sc=7.9
+R6.2 celestial: play sacredflame -> e43 sc=4.4
+R6.3 -: STATE celestial 49/61 b0 inc0, acolyte 46/55 b0 inc0 | Vampire Lord 137/205 {burn:3} [Bat Swarm ]
+R6.3 acolyte: play eldritchbite -> e43 sc=10.0
+R6.3 acolyte: play thousandeyes -> e43 sc=6.8
+R6.3 acolyte: play ac2_drone -> e43 sc=6.7
+R6.3 celestial: play starlit -> mage sc=9.6
+R6.3 celestial: play celmend -> mage sc=8.2
+R6.3 celestial: play celmend -> eldritch sc=13.9
+R6.3 celestial: play sacredflame -> e43 sc=19.5
+R6.3 celestial: play guidinglight sc=2.8
+R6.3 celestial: play divineinterv -> e43 sc=66.9
+R6.4 -: STATE celestial 61/61 b0 inc27, acolyte 55/55 b0 inc0 | Vampire Lord 17/205 b19 {burn:6 witching:1} [Drink Deep 23], Vampire Bat 16/16 {c3summon:1 witching:1} [Flutter ]
+R6.4 acolyte: play corruptstrike -> e44 sc=33.2
+R6.4 acolyte: play clarity sc=8.2
+R6.4 acolyte: play ac2_mutterward -> mage sc=7.8
+R6.4 acolyte: play ac2_festering -> e43 sc=3.1
+R6.4 celestial: play seraphicprot -> mage sc=15.4
+R6.4 celestial: play holyspark -> e43 sc=9.5
+R6.4 celestial: play holyspark -> e43 sc=7.8
+R6.4 celestial: play manabarrier -> mage sc=6.2
+R6.4 celestial: pick litanylight
+R6.4 acolyte: pick anchorwill
+R7.4 -: event forge n1 buttons 1 phase event
+R7.4 -: event forge n2 buttons 26 phase event
+R7.4 -: event forge n3 buttons 26 phase event
+R7.4 -: event forge n4 buttons 25 phase event
+R7.4 -: event forge n5 buttons 25 phase event
+R7.4 -: event forge n6 buttons 24 phase event
+R7.4 -: event forge n7 buttons 24 phase event
+R7.4 -: event forge n8 buttons 24 phase event
+R7.4 -: event forge n9 buttons 22 phase event
+R7.4 -: event forge n10 buttons 21 phase event
+R7.4 -: event forge n11 buttons 21 phase event
+R7.4 -: event forge n12 buttons 21 phase event
+R7.4 -: event forge n13 buttons 21 phase event
+R7.4 -: event forge n14 buttons 20 phase event
+R7.4 -: event forge n15 buttons 20 phase event
+R7.4 -: event forge n16 buttons 20 phase event
+R7.4 -: event forge n17 buttons 20 phase event
+R7.4 -: event forge n18 buttons 19 phase event
+R7.4 -: event forge n19 buttons 18 phase event
+R7.4 -: event forge n20 buttons 18 phase event
+R7.4 -: event forge n21 buttons 18 phase event
+R7.4 -: event forge n22 buttons 17 phase event
+R7.4 -: event forge n23 buttons 17 phase event
+R7.4 -: event forge n24 buttons 16 phase event
+R7.4 -: event forge n25 buttons 16 phase event
+R7.4 -: event forge n26 buttons 14 phase event
+R7.4 -: event forge n27 buttons 14 phase event
+R7.4 -: event forge n28 buttons 13 phase event
+R7.4 -: event forge n29 buttons 13 phase event
+R7.4 -: event forge n30 buttons 12 phase event
+R7.4 -: event forge n31 buttons 11 phase event
+R7.4 -: event forge n32 buttons 10 phase event
+R7.4 -: event forge n33 buttons 9 phase event
+R7.4 -: event forge n34 buttons 9 phase event
+R7.4 -: event forge n35 buttons 8 phase event
+R7.4 -: event forge n36 buttons 7 phase event
+R7.4 -: event forge n37 buttons 7 phase event
+R7.4 -: event forge n38 buttons 6 phase event
+R7.4 -: event forge n39 buttons 6 phase event
+R7.4 -: event forge n40 buttons 6 phase event
+R8.4 -: event bargain n1 buttons 6 phase event
+R8.4 -: event bargain n2 buttons 5 phase event
+R9.4 -: event anomaly n1 buttons 1 phase event
+R9.4 -: event anomaly n2 buttons 72 phase event
+R9.4 -: event anomaly n3 buttons 72 phase event
+R9.4 -: event anomaly n4 buttons 71 phase event
+R9.4 -: event anomaly n5 buttons 71 phase event
+R9.4 -: event anomaly n6 buttons 70 phase event
+R9.4 -: event anomaly n7 buttons 70 phase event
+R9.4 -: event anomaly n8 buttons 68 phase event
+R9.4 -: event anomaly n9 buttons 68 phase event
+R9.4 -: event anomaly n10 buttons 68 phase event
+R9.4 -: event anomaly n11 buttons 68 phase event
+R9.4 -: event anomaly n12 buttons 68 phase event
+R9.4 -: event anomaly n13 buttons 67 phase event
+R9.4 -: event anomaly n14 buttons 49 phase event
+R9.4 -: event anomaly n15 buttons 49 phase event
+R9.4 -: event anomaly n16 buttons 49 phase event
+R9.4 -: event anomaly n17 buttons 48 phase event
+R9.4 -: event anomaly n18 buttons 48 phase event
+R9.4 -: event anomaly n19 buttons 49 phase event
+R9.4 -: event anomaly n20 buttons 31 phase event
+R9.4 -: event anomaly n21 buttons 31 phase event
+R9.4 -: event anomaly n22 buttons 30 phase event
+R9.4 -: event anomaly n23 buttons 30 phase event
+R9.4 -: event anomaly n24 buttons 30 phase event
+R9.4 -: event anomaly n25 buttons 29 phase event
+R9.4 -: event anomaly n26 buttons 28 phase event
+R9.4 -: event anomaly n27 buttons 28 phase event
+R9.4 -: event anomaly n28 buttons 27 phase event
+R9.4 -: event anomaly n29 buttons 27 phase event
+R9.4 -: event anomaly n30 buttons 27 phase event
+R9.4 -: event anomaly n31 buttons 27 phase event
+R9.4 -: event anomaly n32 buttons 27 phase event
+R9.4 -: event anomaly n33 buttons 26 phase event
+R9.4 -: event anomaly n34 buttons 24 phase event
+R9.4 -: event anomaly n35 buttons 24 phase event
+R9.4 -: event anomaly n36 buttons 24 phase event
+R9.4 -: event anomaly n37 buttons 23 phase event
+R9.4 -: event anomaly n38 buttons 22 phase event
+R9.4 -: event anomaly n39 buttons 22 phase event
+R9.4 -: event anomaly n40 buttons 22 phase event
+R10.1 -: STATE celestial 61/61 b0 inc28, acolyte 55/55 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 acolyte: play eldritchbite -> e57 sc=10.0
+R10.1 acolyte: play ac2_drone -> e57 sc=4.7
+R10.1 acolyte: play ac2_festering -> e57 sc=3.2
+R10.1 celestial: play seraphicprot -> mage sc=16.5
+R10.2 -: STATE celestial 39/61 b0 inc0, acolyte 55/55 b0 inc20 | Malgrath, the Hollow King 287/309 {decree:1} [Dread Command 20]
+R10.2 acolyte: play corruptstrike -> e57 sc=16.1
+R10.2 acolyte: play forbiddenone sc=7.5
+R10.2 acolyte: play ac2_ceaseless sc=4.5
+R10.2 celestial: play seraphgrace -> mage sc=27.6
+R10.2 celestial: play holyspark -> e57 sc=11.1
+R10.2 celestial: play sacredflame -> e57 sc=8.8
+R10.3 -: STATE celestial 61/61 b0 inc13, acolyte 32/55 b0 inc0 | Malgrath, the Hollow King 252/309 {decree:1 burn:3 poison:3} [Royal Execution 13]
+R10.3 acolyte: play corruptstrike -> e57 sc=20.2
+R10.3 acolyte: play thousandeyes -> e57 sc=17.1
+R10.3 acolyte: play ac2_mutterward -> eldritch sc=7.2
+R10.3 acolyte: play ac2_mutterward -> mage sc=5.8
+R10.3 celestial: play seraphicprot -> eldritch sc=12.5
+R10.3 celestial: play celmend -> eldritch sc=9.7
+R10.3 celestial: play celmend -> eldritch sc=8.5
+R10.3 celestial: play thousandyears -> mage sc=10.7
+R10.4 -: STATE celestial 55/61 b0 inc33, acolyte 46/55 b0 inc0 | Malgrath, the Hollow King 222/309 {decree:1 burn:6 poison:2 ice:2 witching:1} [Sovereign's Edge 28]
+R10.4 acolyte: play clarity sc=9.4
+R10.4 acolyte: play ac2_festering -> e57 sc=8.5
+R10.4 celestial: play astralpurif -> mage sc=12.0
+R10.4 celestial: play guidinglight sc=1.6
+R10.4 celestial: play litanylight -> eldritch sc=12.7
+R10.5 -: STATE celestial 31/61 b0 inc44, acolyte 55/55 b0 inc52 | Malgrath, the Hollow King 206/309 b62 {decree:1 witching:1 strength:3 decree2:1} [Hellfire 13], Herald of the Crown 36/36 {c3summon:1} [Fire Bolt 7], Herald of the Crown 38/38 {c3summon:1} [Hellsparks 3]
+R10.5 acolyte: play corruptstrike -> e59 sc=24.7
+R10.5 acolyte: play ac2_drone -> e59 sc=10.5
+R10.5 celestial: play seraphgrace -> mage sc=114.8
+R10.5 celestial: play seraphicprot -> eldritch sc=86.8
+R10.6 -: STATE celestial 18/61 b0 inc8, acolyte 20/55 b0 inc42 | Malgrath, the Hollow King 206/309 {decree:1 witching:1 strength:3 decree2:1} [Molten Cleave 33], Herald of the Crown 2/36 {c3summon:1} [Dark Ward ], Herald of the Crown 38/38 {c3summon:1} [Fire Bolt 7]
+R10.6 acolyte: play eldritchbite -> e59 sc=21.2
+R10.6 celestial: play celmend -> mage sc=22.6
+R10.6 celestial: play celmend -> mage sc=22.0
+R10.6 celestial: play sacredflame -> e57 sc=30.1
+R10.6 celestial: play seraphicprot -> eldritch sc=19.0
+R10.7 -: STATE celestial 28/61 b0 inc29, acolyte DEAD | Malgrath, the Hollow King 171/309 {decree:1 witching:1 strength:3 decree2:1 poison:3} [Royal Execution 13], Herald of the Crown 38/38 {c3summon:1} [Fire Bolt 7]
+R10.7 celestial: play seraphicprot -> mage sc=81.1
+R10.7 celestial: play celmend -> mage sc=33.3
+R10.7 celestial: play sacredflame -> e57 sc=11.4
+R10.8 -: STATE celestial 7/61 b0 inc6, acolyte DEAD | Malgrath, the Hollow King 154/309 {decree:1 witching:2 strength:3 decree2:1 poison:6} [Call the Shadows ], Herald of the Crown 38/38 {c3summon:1 witching:1} [Hellsparks 3]
+R10.8 celestial: play seraphgrace -> mage sc=102.1
+R10.8 celestial: play celmend -> mage sc=15.0
+R10.8 celestial: play astralremedy -> mage sc=6.4
+R10.9 -: STATE celestial 37/61 b0 inc57, acolyte DEAD | Malgrath, the Hollow King 148/309 b26 {decree:1 witching:2 strength:3 decree2:1 poison:5} [Molten Cleave 33], Herald of the Crown 36/36 {c3summon:1} [Dark Ward ], Herald of the Crown 38/38 {c3summon:1 witching:1} [Fire Bolt 7]
+R10.9 celestial: play seraphicprot -> mage sc=36.7
+R10.9 celestial: play astralpurif -> mage sc=51.7
+R10.9 celestial: play holyspark -> e58 sc=15.7
+R10.9 celestial: play guidinglight sc=1.6
+R10.10 -: STATE celestial 8/61 b0 inc46, acolyte DEAD | Malgrath, the Hollow King 143/309 {decree:1 witching:2 strength:3 decree2:1 poison:4} [Royal Execution 13], Herald of the Crown 36/36 b6 {c3summon:1 strength:1} [Fire Bolt 7], Herald of the Crown 21/38 {c3summon:1 witching:1 burn:3} [Fire Bolt 7]
+R10.10 celestial: play celmend -> mage sc=1.4
+R10.10 celestial: play manabarrier -> mage sc=1.1

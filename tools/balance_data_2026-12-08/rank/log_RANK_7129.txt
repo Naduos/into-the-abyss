@@ -1,0 +1,311 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc24, acolyte 61/61 b0 inc5 | Avalanche Golem 61/61 {} [Avalanche 12], Dwarf Crossbowman 30/30 {} [Armor-Piercing Bolt 9]
+R1.1 drunkmaster: play hiccupburst [solo] sc=6.8
+R1.1 drunkmaster: play dmx_rinse sc=5.4
+R1.1 drunkmaster: play ironjaw sc=5.2
+R1.1 acolyte: play eldritchbite -> e21 sc=9.0
+R1.1 acolyte: play abyssalward -> brawler sc=6.5
+R1.1 acolyte: play ac2_mutterward -> brawler sc=6.0
+R1.1 acolyte: play ac2_drone -> e21 sc=3.7
+R1.2 -: STATE drunkmaster 75/84 b0 inc14, acolyte 56/61 b0 inc12 | Avalanche Golem 34/61 {burn:2} [Pummel 6], Dwarf Crossbowman 28/30 {} [Quarrel 10]
+R1.2 drunkmaster: play drunkenfist [steal] sc=12.9
+R1.2 drunkmaster: play dmoopsie [steal] sc=10.7
+R1.2 drunkmaster: play dmx_sober sc=6.7
+R1.2 drunkmaster: play grit sc=1.9
+R1.2 acolyte: play tentacleguard sc=8.3
+R1.2 acolyte: play tentacleguard sc=7.7
+R1.2 acolyte: play corruptstrike -> e21 sc=3.0
+R1.2 acolyte: play ac2_festering -> e21 sc=2.2
+R1.3 -: STATE drunkmaster 70/84 b0 inc24, acolyte 51/61 b0 inc5 | Avalanche Golem 13/61 {burn:1} [Pummel 6], Dwarf Crossbowman 9/30 {poison:1} [Armor-Piercing Bolt 9]
+R1.3 drunkmaster: play dmx_sober sc=9.2
+R1.3 drunkmaster: play dmx_rinse sc=6.6
+R1.3 drunkmaster: play ironjaw sc=4.1
+R1.3 drunkmaster: play provoke sc=6.7
+R1.3 drunkmaster: play grit sc=4.7
+R1.3 acolyte: play ac2_drone -> e22 sc=46.8
+R1.3 acolyte: play corruptstrike -> e21 sc=4.2
+R1.3 acolyte: play corruptstrike -> e21 sc=284.5
+R1.3 drunkmaster: pick dmx_fever
+R1.3 acolyte: pick abyssalbinding
+R2.3 -: event arena n1 buttons 3 phase event
+R2.1 -: STATE drunkmaster 72/84 b0 inc20, acolyte 51/61 b0 inc6 | Dwarf Slayer 63/63 {} [Twin Axes 6], Thunder Rune-Priest 35/35 {} [Thunderclap 5]
+R2.1 drunkmaster: play dmoopsie [steal] sc=13.1
+R2.1 drunkmaster: play dmx_sober sc=5.8
+R2.1 drunkmaster: play chaser sc=5.1
+R2.1 drunkmaster: play ironjaw sc=2.7
+R2.1 drunkmaster: play grit sc=4.4
+R2.1 acolyte: play eldritchbite -> e27 sc=9.0
+R2.1 acolyte: play tentacleguard sc=7.0
+R2.1 acolyte: play ac2_mutterward -> brawler sc=6.2
+R2.1 acolyte: play ac2_drone -> e27 sc=3.7
+R2.2 -: STATE drunkmaster 72/84 b0 inc0, acolyte 51/61 b0 inc16 | Dwarf Slayer 42/63 {poison:2} [Battle Shout ], Thunder Rune-Priest 29/35 {} [Lightning Bolt 14]
+R2.2 drunkmaster: play dmx_fever sc=11.7
+R2.2 drunkmaster: play drunkenfist [heal] sc=7.1
+R2.2 drunkmaster: play dmx_rinse sc=5.4
+R2.2 acolyte: play abyssalbinding sc=11.1
+R2.2 acolyte: play tentacleguard sc=9.5
+R2.2 acolyte: play abyssalward -> eldritch sc=6.7
+R2.2 acolyte: play clarity sc=2.4
+R2.3 -: STATE drunkmaster 68/84 b0 inc18, acolyte 41/61 b0 inc0 | Dwarf Slayer 30/63 {poison:1} [Twin Axes 6], Thunder Rune-Priest 10/35 {burn:1} [Rune Ward ]
+R2.3 drunkmaster: play dmoopsie [transfer] sc=16.0
+R2.3 drunkmaster: play hiccupburst [solo] sc=7.6
+R2.3 drunkmaster: play chaser sc=5.4
+R2.3 drunkmaster: play dmx_rinse sc=4.7
+R2.3 acolyte: play ac2_festering -> e28 sc=15.9
+R2.3 acolyte: play abyssalward -> brawler sc=8.1
+R2.3 acolyte: play corruptstrike -> e27 sc=6.0
+R2.4 -: STATE drunkmaster 64/84 b0 inc18, acolyte 41/61 b0 inc0 | Dwarf Slayer 6/63 {burn:1} [Axe Cleave 14]
+R2.4 drunkmaster: play hiccupburst [solo] sc=309.8
+R2.4 drunkmaster: pick hiccup
+R2.4 acolyte: pick unbrokenfaith
+R3.4 -: event guild n1 buttons 5 phase event
+R3.4 -: event guild n2 buttons 4 phase event
+R3.4 -: event guild n3 buttons 3 phase event
+R3.4 -: event guild n4 buttons 2 phase event
+R3.4 -: event guild n5 buttons 5 phase event
+R3.4 -: event guild n6 buttons 3 phase event
+R3.4 -: event guild n7 buttons 2 phase event
+R3.4 -: event guild n8 buttons 2 phase event
+R3.4 -: event guild n9 buttons 2 phase event
+R3.4 -: event guild n10 buttons 1 phase event
+R3.4 -: event guild n11 buttons 0 phase event
+R3.4 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R4.1 -: STATE drunkmaster 84/84 b0 inc31, acolyte 59/61 b0 inc7 | Avalanche Golem 100/100 {} [Avalanche 21], Thunder Rune-Priest 40/40 {} [Thunderclap 6]
+R4.1 drunkmaster: play hiccup [solo] sc=17.8
+R4.1 drunkmaster: play sturdybody sc=10.1
+R4.1 acolyte: play eldritchbite -> e34 sc=13.5
+R4.1 acolyte: play tentacleguard sc=11.9
+R4.1 acolyte: play abyssalward -> brawler sc=10.7
+R4.1 acolyte: play clarity sc=3.4
+R4.2 -: STATE drunkmaster 73/84 b0 inc45, acolyte 59/61 b0 inc0 | Avalanche Golem 72/100 {} [Avalanche 21], Thunder Rune-Priest 28/40 {} [Lightning Bolt 18]
+R4.2 drunkmaster: play drunkenfist [steal] sc=17.3
+R4.2 drunkmaster: play ironjaw sc=13.0
+R4.2 drunkmaster: play grit sc=9.9
+R4.2 drunkmaster: play hiccupburst [solo] sc=6.4
+R4.2 drunkmaster: play dmx_sober sc=6.0
+R4.2 acolyte: play ac2_mutterward -> brawler sc=9.1
+R4.2 acolyte: play abyssalbinding sc=7.8
+R4.2 acolyte: play corruptstrike -> e34 sc=4.0
+R4.3 -: STATE drunkmaster 47/84 b0 inc24, acolyte 54/61 b0 inc0 | Avalanche Golem 46/100 {poison:1} [Pummel 10], Thunder Rune-Priest 17/40 {} [Rune Ward ]
+R4.3 drunkmaster: play dmoopsie [steal] sc=18.8
+R4.3 drunkmaster: play drunkenfist [steal] sc=14.1
+R4.3 drunkmaster: play ironjaw sc=6.7
+R4.3 acolyte: play ac2_festering -> e33 sc=25.4
+R4.3 acolyte: play unbrokenfaith sc=12.5
+R4.3 acolyte: play corruptstrike -> e34 sc=5.2
+R4.3 acolyte: play ac2_drone -> e34 sc=3.7
+R4.3 acolyte: play clarity sc=2.2
+R4.4 -: STATE drunkmaster 38/84 b0 inc26, acolyte 54/61 b0 inc0 | Avalanche Golem 15/100 {} [Avalanche 21]
+R4.4 drunkmaster: play sturdybody sc=33.0
+R4.4 drunkmaster: play chaser sc=9.9
+R4.4 drunkmaster: play provoke sc=10.3
+R4.4 drunkmaster: play grit sc=5.8
+R4.4 acolyte: play ac2_mutterward -> brawler sc=11.0
+R4.4 acolyte: play eldritchbite -> e34 sc=7.8
+R4.4 acolyte: play corruptstrike -> e34 sc=297.0
+R4.4 drunkmaster: pick dmoopsie
+R4.4 acolyte: pick evilthoughts
+R5.1 -: STATE drunkmaster 42/84 b0 inc40, acolyte 54/61 b0 inc0 | Grimhorn 182/182 {mounted:1} [Trample 22], Brann Frostbeard 78/78 {} [Spot Prey 11]
+R5.1 drunkmaster: play sturdybody sc=47.8
+R5.1 drunkmaster: play dmoopsie [steal] sc=24.1
+R5.1 drunkmaster: play chaser sc=11.6
+R5.1 acolyte: play unbrokenfaith sc=16.7
+R5.1 acolyte: play corruptstrike -> e39 sc=6.4
+R5.1 acolyte: play ac2_drone -> e39 sc=3.7
+R5.2 -: STATE drunkmaster 22/84 b0 inc14, acolyte 54/61 b0 inc21 | Grimhorn 152/182 {mounted:1} [Tusk Sweep 14], Brann Frostbeard 72/78 {} [Spear Toss 14]
+R5.2 drunkmaster: play hiccup [solo] sc=34.0
+R5.2 drunkmaster: play drunkenfist [steal] sc=24.1
+R5.2 drunkmaster: play ironjaw sc=7.5
+R5.2 acolyte: play tentacleguard sc=21.4
+R5.2 acolyte: play eldritchbite -> e39 sc=19.0
+R5.2 acolyte: play ac2_mutterward -> eldritch sc=16.6
+R5.2 acolyte: play corruptstrike -> e39 sc=13.5
+R5.2 acolyte: play ac2_festering -> e39 sc=11.7
+R5.3 -: STATE drunkmaster 15/84 b0 inc0, acolyte 42/61 b0 inc0 | Grimhorn 93/182 {mounted:1} [Bellow ], Brann Frostbeard 31/78 {} [War Horn ]
+R5.3 drunkmaster: play drunkenfist [heal] sc=15.0
+R5.3 drunkmaster: play dmoopsie [heal] sc=5.6
+R5.3 drunkmaster: play dmx_rinse sc=5.4
+R5.3 drunkmaster: play grit sc=1.9
+R5.3 acolyte: play corruptstrike -> e39 sc=7.4
+R5.3 acolyte: play ac2_festering -> e39 sc=3.2
+R5.3 acolyte: play evilthoughts sc=0.5
+R5.4 -: STATE drunkmaster 19/84 b0 inc29, acolyte 42/61 b0 inc13 | Grimhorn 72/182 b22 {mounted:1 strength:1} [Trample 22], Brann Frostbeard 21/78 b10 {burn:1 strength:1} [Spot Prey 11]
+R5.4 drunkmaster: play sturdybody sc=28.6
+R5.4 drunkmaster: play dmoopsie [steal] sc=32.0
+R5.4 drunkmaster: play chaser sc=18.9
+R5.4 acolyte: play ac2_mutterward -> brawler sc=24.4
+R5.4 acolyte: play tentacleguard sc=14.9
+R5.4 acolyte: play corruptstrike -> e40 sc=11.4
+R5.4 acolyte: play eldritchbite -> e40 sc=7.6
+R5.5 -: STATE drunkmaster 16/84 b0 inc26, acolyte 37/61 b0 inc26 | Grimhorn 72/182 {mounted:1 strength:1} [Tusk Sweep 14], Brann Frostbeard 3/78 {strength:1} [Spear Toss 14]
+R5.5 drunkmaster: play hiccupburst [plunder] sc=177.7
+R5.5 drunkmaster: play drunkenfist [steal] sc=53.4
+R5.5 drunkmaster: play dmx_rinse sc=14.4
+R5.5 acolyte: play abyssalward -> brawler sc=31.3
+R5.5 acolyte: play clarity sc=9.4
+R5.5 acolyte: play ac2_drone -> e39 sc=6.8
+R5.5 acolyte: play ac2_festering -> e39 sc=5.2
+R5.6 -: STATE drunkmaster 2/84 b0 inc28, acolyte 32/61 b0 inc0 | Grimhorn 16/182 {burn:2 strength:3 stampede:1} [Trample 22]
+R5.6 drunkmaster: play dmx_fever sc=375.1
+R5.6 drunkmaster: pick dmthief
+R5.6 acolyte: pick madoffering
+R7.6 -: event anomaly n1 buttons 1 phase event
+R7.6 -: event anomaly n2 buttons 56 phase event
+R7.6 -: event anomaly n3 buttons 56 phase event
+R7.6 -: event anomaly n4 buttons 55 phase event
+R7.6 -: event anomaly n5 buttons 55 phase event
+R7.6 -: event anomaly n6 buttons 54 phase event
+R7.6 -: event anomaly n7 buttons 54 phase event
+R7.6 -: event anomaly n8 buttons 54 phase event
+R7.6 -: event anomaly n9 buttons 53 phase event
+R7.6 -: event anomaly n10 buttons 53 phase event
+R7.6 -: event anomaly n11 buttons 52 phase event
+R7.6 -: event anomaly n12 buttons 50 phase event
+R7.6 -: event anomaly n13 buttons 50 phase event
+R7.6 -: event anomaly n14 buttons 51 phase event
+R7.6 -: event anomaly n15 buttons 51 phase event
+R7.6 -: event anomaly n16 buttons 51 phase event
+R7.6 -: event anomaly n17 buttons 37 phase event
+R7.6 -: event anomaly n18 buttons 37 phase event
+R7.6 -: event anomaly n19 buttons 22 phase event
+R7.6 -: event anomaly n20 buttons 22 phase event
+R7.6 -: event anomaly n21 buttons 21 phase event
+R7.6 -: event anomaly n22 buttons 20 phase event
+R7.6 -: event anomaly n23 buttons 20 phase event
+R7.6 -: event anomaly n24 buttons 20 phase event
+R7.6 -: event anomaly n25 buttons 20 phase event
+R7.6 -: event anomaly n26 buttons 20 phase event
+R7.6 -: event anomaly n27 buttons 20 phase event
+R7.6 -: event anomaly n28 buttons 19 phase event
+R7.6 -: event anomaly n29 buttons 19 phase event
+R7.6 -: event anomaly n30 buttons 18 phase event
+R7.6 -: event anomaly n31 buttons 17 phase event
+R7.6 -: event anomaly n32 buttons 16 phase event
+R7.6 -: event anomaly n33 buttons 16 phase event
+R7.6 -: event anomaly n34 buttons 15 phase event
+R7.6 -: event anomaly n35 buttons 14 phase event
+R7.6 -: event anomaly n36 buttons 13 phase event
+R7.6 -: event anomaly n37 buttons 13 phase event
+R7.6 -: event anomaly n38 buttons 12 phase event
+R7.6 -: event anomaly n39 buttons 12 phase event
+R7.6 -: event anomaly n40 buttons 11 phase event
+R8.6 acolyte: upgrade abyssalbinding
+R9.1 -: STATE drunkmaster 52/84 b0 inc7, acolyte 50/61 b0 inc17 | Crystal Golem 59/59 {} [Prism Guard ], Dwarf Cutthroat 48/48 {} [Ambush 14], Deep Delver Hexer 39/39 {} [Mine Gas ], Thunder Rune-Priest 32/32 {} [Thunderclap 5], Earthcaller 41/41 {} [Tremor 4]
+R9.1 drunkmaster: play hiccup [solo] sc=27.3
+R9.1 drunkmaster: play chokeslam -> e45 sc=16.4
+R9.1 drunkmaster: play dmoopsie [steal] sc=7.0
+R9.1 acolyte: play unbrokenfaith sc=41.8
+R9.1 acolyte: play corruptstrike -> e47 sc=30.1
+R9.1 acolyte: play abyssalbinding sc=18.3
+R9.1 acolyte: play ac2_drone -> e47 sc=15.3
+R9.2 -: STATE drunkmaster 52/84 b0 inc11, acolyte 49/61 b0 inc26 | Crystal Golem 18/59 b6 {vulnerable:1} [Harden ], Dwarf Cutthroat 8/48 b6 {vulnerable:1} [Twin Axes 7], Deep Delver Hexer 31/39 b6 {vulnerable:1} [Pickaxe 10], Thunder Rune-Priest 22/32 b6 {} [Lightning Bolt 14], Earthcaller 31/41 b6 {} [Stone Spike 11]
+R9.2 drunkmaster: play curfew sc=20.2
+R9.2 drunkmaster: play chaser sc=5.8
+R9.2 drunkmaster: play ironjaw sc=4.2
+R9.2 drunkmaster: play dmx_sober sc=3.9
+R9.2 drunkmaster: play grit sc=3.3
+R9.2 acolyte: play tentacleguard sc=16.1
+R9.2 acolyte: play clarity sc=14.6
+R9.2 acolyte: play tentacleguard sc=7.4
+R9.2 acolyte: play ac2_mutterward -> brawler sc=2.1
+R9.3 -: STATE drunkmaster 52/84 b0 inc9, acolyte 43/61 b0 inc21 | Crystal Golem 17/59 b8 {} [Refract 6], Dwarf Cutthroat 3/48 {} [Ambush 14], Deep Delver Hexer 24/39 {poison:1} [Mine Gas ], Thunder Rune-Priest 17/32 {} [Thunderclap 5], Earthcaller 26/41 {} [Tremor 4]
+R9.3 drunkmaster: play dmoopsie [steal] sc=30.8
+R9.3 drunkmaster: play chokeslam -> e45 sc=16.4
+R9.3 drunkmaster: play dmx_rinse sc=4.9
+R9.3 drunkmaster: play deepbreath sc=1.6
+R9.3 acolyte: play corruptstrike -> e47 sc=49.2
+R9.3 acolyte: play eldritchbite -> e49 sc=35.2
+R9.3 acolyte: play tentacleguard sc=9.5
+R9.4 -: STATE drunkmaster 52/84 b0 inc1, acolyte 43/61 b0 inc19 | Crystal Golem 17/59 {vulnerable:1} [Crystal Shard 12], Deep Delver Hexer 12/39 {vulnerable:1} [Lantern Curse ], Earthcaller 24/41 {} [Stone Spike 11]
+R9.4 drunkmaster: play dmx_fever sc=17.4
+R9.4 drunkmaster: play curfew sc=9.8
+R9.4 drunkmaster: play dmx_sober sc=3.9
+R9.4 drunkmaster: play grit sc=1.9
+R9.4 acolyte: play corruptstrike -> e48 sc=29.6
+R9.4 acolyte: play tentacleguard sc=15.8
+R9.4 acolyte: play clarity sc=12.1
+R9.5 -: STATE drunkmaster 52/84 b0 inc13, acolyte 42/61 b0 inc4 | Crystal Golem 15/59 {} [Crystal Shard 12], Earthcaller 12/41 {} [Tremor 4]
+R9.5 drunkmaster: play drunkenfist [heal] sc=6.8
+R9.5 drunkmaster: play dmx_sober sc=5.6
+R9.5 drunkmaster: play ironjaw sc=4.5
+R9.5 drunkmaster: play deepbreath sc=1.6
+R9.5 acolyte: play ac2_mutterward -> brawler sc=9.7
+R9.5 acolyte: play abyssalward -> brawler sc=7.9
+R9.5 acolyte: play ac2_drone -> e46 sc=6.0
+R9.5 acolyte: play tentaclepull -> e46 sc=28.5
+R9.5 acolyte: play tentaclesmash sc=12.6
+R9.5 drunkmaster: pick winespray
+R9.5 acolyte: pick tentaclesorder
+R10.1 -: STATE drunkmaster 56/84 b0 inc16, acolyte 42/61 b0 inc0 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 drunkmaster: play drunkenfist [steal] sc=14.4
+R10.1 drunkmaster: play dmx_fever sc=8.7
+R10.1 drunkmaster: play ironjaw sc=5.9
+R10.1 acolyte: play unbrokenfaith sc=19.3
+R10.1 acolyte: play abyssalward -> brawler sc=8.8
+R10.1 acolyte: play abyssalbinding sc=2.5
+R10.2 -: STATE drunkmaster 55/84 b0 inc0, acolyte 44/61 b0 inc0 | Vaelor, the Aegis Colossus 297/333 aegis[25,25,25] {aegis:25} [Charging (1/2) ]
+R10.2 drunkmaster: play winespray [heal] sc=18.4
+R10.2 drunkmaster: play dmx_rinse sc=4.8
+R10.2 drunkmaster: play chokeslam -> e55 sc=4.4
+R10.2 acolyte: play corruptstrike -> e55 sc=13.4
+R10.2 acolyte: play clarity sc=9.4
+R10.2 acolyte: play ac2_drone -> e55 sc=7.1
+R10.3 -: STATE drunkmaster 54/84 b0 inc71, acolyte 39/61 b0 inc36 | Vaelor, the Aegis Colossus 297/333 aegis[18,25] {aegis:18 poison:3 burn:2 vulnerable:1 charging:1} [Annihilation Beam 71]
+R10.3 drunkmaster: play hiccup [solo] sc=82.3
+R10.3 drunkmaster: play grit sc=23.1
+R10.3 drunkmaster: play dmx_sober sc=26.0
+R10.3 drunkmaster: play chaser sc=19.4
+R10.3 drunkmaster: play dmx_sober sc=22.9
+R10.3 acolyte: play corruptstrike -> e55 sc=365.2
+R10.3 acolyte: play eldritchbite -> e55 sc=27.0
+R10.3 acolyte: play tentaclepull -> e55 sc=21.2
+R10.3 acolyte: play tentaclesmash sc=37.8
+R10.3 acolyte: play ac2_mutterward -> brawler sc=8.9
+R10.4 -: STATE drunkmaster 67/84 b0 inc42, acolyte 43/61 b0 inc0 | Vaelor, the Aegis Colossus 166/333 b67 {poison:8 burn:1 vulnerable:2} [Shield Bash 20]
+R10.4 drunkmaster: play winespray [steal] sc=45.5
+R10.4 drunkmaster: play provoke sc=11.9
+R10.4 drunkmaster: play grit sc=7.7
+R10.4 drunkmaster: play dmx_rinse sc=4.5
+R10.4 acolyte: play corruptstrike -> e55 sc=16.4
+R10.4 acolyte: play ac2_mutterward -> brawler sc=7.3
+R10.5 -: STATE drunkmaster 59/84 b0 inc15, acolyte 43/61 b0 inc0 | Vaelor, the Aegis Colossus 145/333 {poison:11 burn:3 vulnerable:1} [Raise Aegis 16]
+R10.5 drunkmaster: play drunkenfist [steal] sc=21.1
+R10.5 drunkmaster: play dmoopsie [steal] sc=12.7
+R10.5 drunkmaster: play chokeslam -> e55 sc=4.4
+R10.5 acolyte: play clarity sc=22.9
+R10.5 acolyte: play eldritchbite -> e55 sc=15.5
+R10.5 acolyte: play tentaclepull -> e55 sc=9.5
+R10.5 acolyte: play tentaclesmash sc=26.1
+R10.5 acolyte: play ac2_drone -> e55 sc=7.7
+R10.6 -: STATE drunkmaster 54/84 b0 inc0, acolyte 42/61 b0 inc0 | Vaelor, the Aegis Colossus 67/333 aegis[15,25,25,25] {poison:4 burn:1 aegis:15} [Charging (1/2) ]
+R10.6 drunkmaster: play winespray [heal] sc=18.5
+R10.6 drunkmaster: play chaser sc=5.2
+R10.6 drunkmaster: play chokeslam -> e55 sc=4.4
+R10.6 drunkmaster: play dmx_rinse sc=2.8
+R10.6 acolyte: play corruptstrike -> e55 sc=18.8
+R10.6 acolyte: play corruptstrike -> e55 sc=3.6
+R10.7 -: STATE drunkmaster 62/84 b0 inc0, acolyte 42/61 b7 inc100 | Vaelor, the Aegis Colossus 67/333 aegis[25,25] {poison:7 burn:3 vulnerable:1 aegis:25 charging:1} [Annihilation Beam 83]
+R10.7 drunkmaster: play dmx_sober sc=12.5
+R10.7 drunkmaster: play dmoopsie [heal] sc=5.3
+R10.7 drunkmaster: play deepbreath sc=1.6
+R10.7 drunkmaster: play grit sc=1.9
+R10.7 drunkmaster: play ironjaw sc=1.4
+R10.8 -: STATE drunkmaster 69/84 b0 inc37, acolyte DEAD | Vaelor, the Aegis Colossus 67/333 aegis[25] {poison:9 burn:2 aegis:25} [Shield Bash 20]
+R10.8 drunkmaster: play provoke sc=19.5
+R10.8 drunkmaster: play dmx_sober sc=13.1
+R10.8 drunkmaster: play dmx_rinse sc=4.8
+R10.8 drunkmaster: play chokeslam -> e55 sc=4.4
+R10.9 -: STATE drunkmaster 44/84 b0 inc16, acolyte DEAD | Vaelor, the Aegis Colossus 56/333 {poison:11 burn:4 vulnerable:3} [Raise Aegis 16]
+R10.9 drunkmaster: play winespray [steal] sc=48.3
+R10.9 drunkmaster: play drunkenfist [transfer] sc=10.5
+R10.9 drunkmaster: play grit sc=2.1
+R10.9 drunkmaster: play ironjaw sc=1.6
+R10.10 -: STATE drunkmaster 44/84 b0 inc0, acolyte DEAD | Vaelor, the Aegis Colossus 26/333 aegis[16,25,25,25] {poison:6 burn:1 vulnerable:1 aegis:16} [Charging (1/2) ]
+R10.10 drunkmaster: play dmx_sober sc=12.6
+R10.10 drunkmaster: play chaser sc=6.9
+R10.10 drunkmaster: play dmoopsie [heal] sc=4.3
+R10.10 drunkmaster: play deepbreath sc=1.6
+R10.10 drunkmaster: play grit sc=1.9
+R10.11 -: STATE drunkmaster 54/84 b0 inc59, acolyte DEAD | Vaelor, the Aegis Colossus 26/333 aegis[25,25,25] {poison:8 aegis:25 charging:1} [Annihilation Beam 91]
+R10.11 drunkmaster: play winespray [heal] sc=25.6
+R10.11 drunkmaster: play drunkenfist [heal] sc=15.2
+R10.11 drunkmaster: play dmx_rinse sc=4.8

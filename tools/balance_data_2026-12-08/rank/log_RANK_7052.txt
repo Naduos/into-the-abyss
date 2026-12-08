@@ -1,0 +1,167 @@
+R1.1 -: STATE barbarian 70/70 b0 inc0, deadeye 62/62 b0 inc10 | Grave Warden 51/51 {} [Groan ], Phantom Shade 34/34 {} [Shadow Strike 9]
+R1.1 barbarian: play deepwound sc=11.3
+R1.1 barbarian: play axecleave sc=8.6
+R1.1 barbarian: play savageroar sc=4.7
+R1.1 deadeye: play de_spotglass -> e22 sc=7.6
+R1.1 deadeye: play de_tagshot -> e22 sc=14.7
+R1.1 deadeye: play ar_crouch -> ranger sc=8.7
+R1.1 deadeye: play ar_loosearrow -> e22 sc=7.2
+R1.1 deadeye: play ar_loosearrow -> e22 sc=5.3
+R1.1 deadeye: play de_finishing -> e22 sc=3.3
+R1.2 -: STATE barbarian 70/70 b0 inc0, deadeye 60/62 b0 inc10 | Grave Warden 15/51 b6 {bleed:3 shaken:2 mark:15 etaunt:1} [Rising from the dead ], Phantom Shade 34/34 {intangible:1} [Shadow Strike 9]
+R1.2 barbarian: play axecleave sc=10.5
+R1.2 barbarian: play axecleave sc=10.9
+R1.2 deadeye: play de_lightfeet -> ranger sc=9.1
+R1.2 deadeye: play de_overwatch -> ranger sc=9.7
+R1.2 deadeye: play de_spotglass -> e21 sc=7.6
+R1.2 deadeye: play ar_crouch -> ranger sc=5.4
+R1.2 deadeye: play de_steadyshot -> e21 sc=0.4
+R1.3 -: STATE barbarian 70/70 b0 inc0, deadeye 60/62 b0 inc10 | Phantom Shade 32/34 {mark:5} [Shadow Strike 9]
+R1.3 barbarian: play deepwound sc=11.8
+R1.3 barbarian: play recklessswing sc=11.1
+R1.3 barbarian: play savageroar sc=6.5
+R1.3 barbarian: play axecleave sc=280.3
+R1.3 barbarian: pick bloodrecovery
+R1.3 deadeye: pick de_signal
+R2.1 -: STATE barbarian 66/70 b0 inc30, deadeye 60/62 b0 inc7 | Ghoul Ravager 63/63 {} [Rend 14], Rotting Crossbowman 37/37 {} [Heavy Bolt 12]
+R2.1 barbarian: play braceyourself sc=14.4
+R2.1 barbarian: play braceyourself sc=10.2
+R2.1 barbarian: play axecleave sc=7.4
+R2.1 deadeye: play de_lightfeet -> knight sc=9.2
+R2.1 deadeye: play de_spotglass -> e28 sc=9.5
+R2.1 deadeye: play ar_crouch -> ranger sc=8.8
+R2.1 deadeye: play ar_loosearrow -> e28 sc=6.2
+R2.1 deadeye: play ar_crouch -> knight sc=5.5
+R2.1 deadeye: play de_steadyshot -> e28 sc=4.4
+R2.2 -: STATE barbarian 66/70 b0 inc14, deadeye 59/62 b0 inc13 | Ghoul Ravager 43/63 {mark:5} [Gore 11], Rotting Crossbowman 37/37 {} [Bolt 12]
+R2.2 barbarian: play savageroar sc=13.1
+R2.2 barbarian: play deepwound sc=13.5
+R2.2 barbarian: play recklessswing sc=8.4
+R2.2 barbarian: play axecleave sc=7.4
+R2.2 barbarian: play axecleave sc=5.6
+R2.2 deadeye: play de_tagshot -> e28 sc=12.8
+R2.2 deadeye: play de_signal -> knight sc=12.1
+R2.2 deadeye: play ar_loosearrow -> e28 sc=7.2
+R2.2 deadeye: play de_overwatch -> knight sc=8.5
+R2.2 deadeye: play de_steadyshot -> e27 sc=4.4
+R2.3 -: STATE barbarian 56/70 b0 inc28, deadeye 59/62 b0 inc0 | Ghoul Ravager 3/63 {mark:15 shaken:2 bleed:3} [Rend 14], Rotting Crossbowman 18/37 {} [Bolt 12]
+R2.3 barbarian: play axecleave sc=41.0
+R2.3 barbarian: play braceyourself sc=12.1
+R2.3 barbarian: play savageroar sc=4.9
+R2.3 barbarian: play bloodfeast sc=4.4
+R2.3 deadeye: play de_tagshot -> e27 sc=10.8
+R2.3 deadeye: play ar_loosearrow -> e27 sc=6.5
+R2.3 deadeye: play de_lightfeet -> knight sc=1.7
+R2.4 -: STATE barbarian 61/70 b0 inc15, deadeye 59/62 b0 inc8 | Rotting Crossbowman 6/37 {mark:10} [Heavy Bolt 12]
+R2.4 barbarian: play axecleave sc=320.9
+R2.4 barbarian: pick bloodrage
+R2.4 deadeye: pick de_huntrhythm
+R3.1 -: STATE barbarian 61/70 b0 inc0, deadeye 59/62 b0 inc0 | Lich King 157/157 {} [Curse of Ages ], Phylactery 39/39 {} [Holding the soul ]
+R3.1 barbarian: play deepwound sc=11.3
+R3.1 barbarian: play bloodrage sc=9.9
+R3.1 barbarian: play bloodrecovery sc=6.2
+R3.1 deadeye: play de_tagshot -> e33 sc=10.8
+R3.1 deadeye: play de_huntrhythm sc=7.7
+R3.1 deadeye: play de_spotglass -> e33 sc=7.5
+R3.1 deadeye: play de_lightfeet -> knight sc=1.2
+R3.1 deadeye: play de_overwatch -> knight sc=1.5
+R3.2 -: STATE barbarian 70/70 b0 inc9, deadeye 59/62 b0 inc18 | Lich King 141/157 b15 {bleed:3 mark:15} [Soul Burst 18], Phylactery 39/39 {} [Holding the soul ]
+R3.2 barbarian: play braceyourself sc=9.4
+R3.2 barbarian: play recklessswing sc=5.9
+R3.2 barbarian: play axecleave sc=8.4
+R3.2 barbarian: play axecleave sc=8.4
+R3.2 deadeye: play de_signal -> ranger sc=10.2
+R3.2 deadeye: play ar_crouch -> ranger sc=10.1
+R3.2 deadeye: play ar_loosearrow -> e33 sc=7.2
+R3.2 deadeye: play ar_loosearrow -> e33 sc=5.3
+R3.2 deadeye: play de_finishing -> e33 sc=5.2
+R3.3 -: STATE barbarian 66/70 b0 inc11, deadeye 53/62 b0 inc11 | Lich King 76/157 {bleed:2 mark:15} [Frost Nova 11], Phylactery 39/39 {} [Holding the soul ]
+R3.3 barbarian: play savageroar sc=10.9
+R3.3 barbarian: play recklessswing sc=13.0
+R3.3 barbarian: play axecleave sc=8.4
+R3.3 barbarian: play bloodfeast sc=4.5
+R3.3 deadeye: play de_lightfeet -> ranger sc=9.8
+R3.3 deadeye: play ar_loosearrow -> e33 sc=8.4
+R3.3 deadeye: play ar_crouch -> knight sc=7.8
+R3.3 deadeye: play de_finishing -> e33 sc=5.2
+R3.4 -: STATE barbarian 61/70 b0 inc0, deadeye 47/62 b0 inc0 | Lich King 25/157 {bleed:1 mark:15} [Curse of Ages ], Phylactery 39/39 {shaken:2} [Holding the soul ]
+R3.4 barbarian: play bloodrecovery sc=9.1
+R3.4 barbarian: play axecleave sc=6.6
+R3.4 barbarian: play axecleave sc=5.4
+R3.4 deadeye: play de_tagshot -> e33 sc=16.3
+R3.4 deadeye: play de_spotglass -> e34 sc=9.5
+R3.4 deadeye: play ar_loosearrow -> e33 sc=6.4
+R3.4 deadeye: play de_signal -> knight sc=7.5
+R3.4 deadeye: play de_steadyshot -> e34 sc=2.4
+R3.4 deadeye: play de_overwatch -> knight sc=1.5
+R3.5 -: STATE barbarian 70/70 b0 inc20, deadeye 44/62 b0 inc10 | Lich King 1/157 b15 {mark:25} [Soul Burst 18], Phylactery 38/39 {shaken:2 mark:5} [Holding the soul ]
+R3.5 barbarian: play braceyourself sc=13.0
+R3.5 barbarian: play axecleave sc=7.3
+R3.5 barbarian: play deepwound sc=53.5
+R3.5 deadeye: play ar_loosearrow -> e34 sc=4.0
+R3.5 deadeye: play de_lightfeet -> knight sc=2.4
+R3.6 -: STATE barbarian 70/70 b0 inc12, deadeye 38/62 b0 inc12 | Lich King 48/157 {} [Frost Nova 11], Phylactery 34/39 {shaken:2 mark:5} [Holding the soul ]
+R3.6 barbarian: play braceyourself sc=11.8
+R3.6 barbarian: play axecleave sc=9.1
+R3.6 deadeye: play de_signal -> knight sc=10.7
+R3.6 deadeye: play de_spotglass -> e33 sc=7.6
+R3.6 deadeye: play ar_loosearrow -> e33 sc=7.9
+R3.6 deadeye: play de_finishing -> e33 sc=5.1
+R3.6 deadeye: play de_steadyshot -> e33 sc=4.2
+R3.7 -: STATE barbarian 70/70 b0 inc0, deadeye 20/62 b0 inc0 | Lich King 1/157 {intangible:1} [Rising from death ], Phylactery 34/39 {shaken:2 mark:5} [Holding the soul ]
+R3.7 barbarian: play savageroar sc=1.9
+R3.7 deadeye: play de_tagshot -> e34 sc=9.3
+R3.7 deadeye: play de_overwatch -> knight sc=3.2
+R3.7 deadeye: play de_finishing -> e34 sc=1.7
+R3.7 deadeye: play ar_crouch -> ranger sc=1.0
+R3.8 -: STATE barbarian 67/70 b0 inc10, deadeye 20/62 b0 inc19 | Lich King 48/157 {shaken:2} [Soul Burst 18], Phylactery 30/39 {shaken:4 mark:15} [Holding the soul ]
+R3.8 barbarian: play braceyourself sc=11.9
+R3.8 barbarian: play axecleave sc=10.3
+R3.8 barbarian: play axecleave sc=9.1
+R3.8 deadeye: play de_lightfeet -> ranger sc=37.1
+R3.8 deadeye: play ar_crouch -> ranger sc=27.0
+R3.8 deadeye: play de_spotglass -> e33 sc=7.5
+R3.8 deadeye: play de_steadyshot -> e33 sc=6.1
+R3.9 -: STATE barbarian 61/70 b0 inc13, deadeye 7/62 b0 inc13 | Lich King 22/157 {mark:5} [Frost Nova 11], Phylactery 30/39 {shaken:4 mark:15} [Holding the soul ]
+R3.9 barbarian: play savageroar sc=15.4
+R3.9 barbarian: play deepwound sc=14.0
+R3.9 barbarian: play axecleave sc=6.7
+R3.9 barbarian: play bloodfeast sc=6.4
+R3.9 deadeye: play ar_loosearrow -> e33 sc=83.7
+R3.9 deadeye: play de_signal -> knight sc=8.0
+R3.9 deadeye: play ar_loosearrow -> e34 sc=6.9
+R3.9 deadeye: play de_spotglass -> e33 sc=7.5
+R3.9 deadeye: play de_tagshot -> e34 sc=12.2
+R3.9 deadeye: play de_overwatch -> knight sc=3.2
+R3.10 -: STATE barbarian 66/70 b0 inc0, deadeye 4/62 b0 inc0 | Lich King 48/157 {mark:5} [Curse of Ages ], Phylactery 21/39 {shaken:6 mark:25} [Holding the soul ]
+R3.10 barbarian: play recklessswing sc=10.9
+R3.10 barbarian: play bloodrecovery sc=8.5
+R3.10 deadeye: play de_steadyshot -> e34 sc=12.3
+R3.10 deadeye: play de_finishing -> e33 sc=7.1
+R3.10 deadeye: play ar_crouch -> knight sc=1.0
+R3.11 -: STATE barbarian 70/70 b0 inc23, deadeye 1/62 b0 inc12 | Lich King 8/157 b15 {mark:5} [Soul Burst 18], Phylactery 10/39 {shaken:6 mark:25} [Holding the soul ]
+R3.11 barbarian: play braceyourself sc=13.4
+R3.11 barbarian: play braceyourself sc=11.9
+R3.11 barbarian: play axecleave sc=6.4
+R3.11 deadeye: play de_lightfeet -> ranger sc=17.8
+R3.11 deadeye: play ar_crouch -> ranger sc=25.5
+R3.11 deadeye: play de_finishing -> e33 sc=3.1
+R3.12 -: STATE barbarian 61/70 b0 inc14, deadeye DEAD | Lich King 6/157 {mark:5} [Frost Nova 11], Phylactery 10/39 {shaken:6 mark:25} [Holding the soul ]
+R3.12 barbarian: play axecleave sc=31.8
+R3.12 barbarian: play deepwound sc=1.2
+R3.13 -: STATE barbarian 55/70 b0 inc0, deadeye DEAD | Lich King 44/157 {bleed:3} [Curse of Ages ], Phylactery 10/39 {shaken:6 mark:25} [Holding the soul ]
+R3.13 barbarian: play bloodrecovery sc=14.6
+R3.13 barbarian: play axecleave sc=9.1
+R3.13 barbarian: play savageroar sc=1.9
+R3.14 -: STATE barbarian 62/70 b0 inc22, deadeye DEAD | Lich King 32/157 b15 {bleed:2 shaken:2} [Soul Burst 18], Phylactery 10/39 {shaken:8 mark:25} [Holding the soul ]
+R3.14 barbarian: play deepwound sc=10.0
+R3.14 barbarian: play axecleave sc=7.6
+R3.14 barbarian: play recklessswing sc=8.1
+R3.14 barbarian: play bloodfeast sc=7.7
+R3.15 -: STATE barbarian 38/70 b0 inc15, deadeye DEAD | Lich King 8/157 {bleed:5} [Frost Nova 11], Phylactery 10/39 {shaken:8 mark:25} [Holding the soul ]
+R3.15 barbarian: play bloodrecovery sc=24.2
+R3.15 barbarian: play savageroar sc=7.2
+R3.16 -: STATE barbarian 29/70 b0 inc0, deadeye DEAD | Lich King 3/157 {bleed:4} [Curse of Ages ], Phylactery 10/39 {shaken:10 mark:25} [Holding the soul ]
+R3.17 -: STATE barbarian 26/70 b0 inc0, deadeye DEAD | Lich King 1/157 {intangible:1} [Rising from death ], Phylactery 10/39 {shaken:10 mark:25} [Holding the soul ]
+R3.18 -: STATE barbarian 14/70 b0 inc17, deadeye DEAD | Lich King 48/157 {} [Frost Nova 11], Phylactery 10/39 {shaken:10 mark:25} [Holding the soul ]
+R3.18 barbarian: play deepwound sc=46.6

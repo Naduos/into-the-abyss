@@ -1,0 +1,18 @@
+elemental 18 {'tripleCombo': 14.5}
+deadeye 15 {'coverMax': 13.8, 'markMax': 38.1}
+rift 15 {'portalsMax': 5.7}
+dissrapper 18 {'cheerMax': 7.9, 'booMax': 3.9}
+popidol 15 {'spotlightAlly': 1.9, 'cheerMax': 15.2}
+melody 15 {'melodies': 1.1}
+gladiator 16 {'taunt': 1.6}
+tidecaller 15 {'servantsMax': 3.7, 'depthMax': 19.7}
+acolyte 15 {'corruptionMax': 56.3}
+celestial 16 {'wrathEnter': 24}
+stormweaver 15 {'cloudMax': 12.9}
+deathbringer 15 {'poisonMax': 34.2}
+rift {'block': 576, 'allyTarget': 177, 'attack': 996, 'skill': 366, 'pick': 75, 'gem': 172, 'buff': 38, 'upgrade': 10, 'rest': 5, 'skip': 3, 'remove': 2, 'reroll': 1, 'buyCard': 1, 'buyGem': 1}
+dissrapper {'block': 276, 'attack': 731, 'skill': 791, 'allyTarget': 496, 'pick': 75, 'gem': 82, 'buff': 27, 'remove': 4, 'upgrade': 12, 'rest': 6, 'buyCard': 1, 'skip': 2}
+popidol {'attack': 636, 'encore': 520, 'skill': 279, 'block': 412, 'allyTarget': 195, 'pick': 67, 'gem': 77, 'skip': 6, 'rest': 4, 'buff': 21, 'remove': 3, 'buyCard': 1, 'buyGem': 3, 'upgrade': 8}
+deadeye {'skill': 334, 'block': 356, 'attack': 658, 'allyTarget': 228, 'pick': 69, 'gem': 85, 'upgrade': 14, 'buff': 28, 'rest': 5, 'remove': 3, 'buyCard': 2, 'buyGem': 5}
+elemental {'attack': 1245, 'block': 599, 'pick': 100, 'gem': 119, 'upgrade': 15, 'allyTarget': 252, 'skill': 114, 'buff': 30, 'skip': 2, 'remove': 8, 'buyGem': 6, 'rest': 8, 'buyCard': 4}
+team {'room:camp': 152, 'room:elite': 251, 'room:event': 517, 'evClick': 6061, 'room:normal': 367, 'room:boss': 121, 'room:shop': 63, 'evClaim:cards': 69, 'evClaim:foil': 12, 'evClaim:upgrade': 22, 'evClaim:forage': 40}

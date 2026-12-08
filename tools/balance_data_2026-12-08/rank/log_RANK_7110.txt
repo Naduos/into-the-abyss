@@ -1,0 +1,1376 @@
+R1.1 -: STATE celestial 68/68 b0 inc8, melody 60/60 b0 inc6 | Dust Devil 25/25 {weak:1} [Sandblast 4], Oasis Bloom 24/24 {} [Pollen Splash 4]
+R1.1 celestial: play manabarrier -> mage sc=6.9
+R1.1 celestial: play manabarrier -> singer sc=6.8
+R1.1 celestial: play starlit -> mage sc=4.5
+R1.1 celestial: play astralremedy -> mage sc=0.5
+R1.1 melody: play sgcue -> mage sc=4.7
+R1.1 melody: play sgcleansing -> mage sc=1.6
+R1.1 melody: play sgsoftchord -> mage sc=1.0
+R1.2 -: STATE celestial 68/68 b0 inc13, melody 60/60 b0 inc3 | Dust Devil 25/25 {weak:1} [Gale Bolt 10], Oasis Bloom 24/24 {} [Pollen Splash 4]
+R1.2 celestial: play holyspark -> e21 sc=7.6
+R1.2 celestial: play holyspark -> e21 sc=6.1
+R1.2 celestial: play sacredflame -> e21 sc=4.5
+R1.2 celestial: play guidinglight sc=2.9
+R1.2 celestial: play sacredflame -> e21 sc=27.7
+R1.2 celestial: play manabarrier -> mage sc=4.4
+R1.2 melody: play sgprelude -> singer sc=5.5
+R1.2 melody: play sgcue -> mage sc=4.7
+R1.2 melody: play sgpeptalk -> mage sc=2.5
+R1.3 -: STATE celestial 68/68 b0 inc2, melody 60/60 b0 inc3 | Oasis Bloom 24/24 {weak:1} [Pollen Splash 4]
+R1.3 celestial: play holyspark -> e22 sc=7.6
+R1.3 celestial: play starlit -> mage sc=5.7
+R1.3 celestial: play celmend -> mage sc=7.2
+R1.3 celestial: play celmend -> e22 sc=7.5
+R1.3 celestial: play holyspark -> e22 sc=274.4
+R1.3 celestial: pick guidinglight
+R1.3 melody: pick sgreverb
+R2.1 -: STATE celestial 68/68 b0 inc10, melody 60/60 b0 inc14 | Saguaro Brute 74/74 {weak:1} [Flurry 6], Needle Cactus 39/39 {} [Long Needle 12]
+R2.1 celestial: play manabarrier -> singer sc=7.6
+R2.1 celestial: play manabarrier -> mage sc=7.1
+R2.1 celestial: play astralremedy -> singer sc=0.5
+R2.1 melody: play sgwarmsound sc=11.3
+R2.1 melody: play sgcue -> mage sc=4.7
+R2.1 melody: play sgprelude -> singer sc=4.0
+R2.2 -: STATE celestial 68/68 b0 inc22, melody 60/60 b0 inc12 | Saguaro Brute 74/74 {} [Spine Impale 11], Needle Cactus 39/39 {weak:1} [Long Needle 12]
+R2.2 celestial: play holyspark -> e31 sc=6.6
+R2.2 celestial: play starlit -> mage sc=6.2
+R2.2 celestial: play holyspark -> e31 sc=4.1
+R2.2 celestial: play guidinglight sc=2.9
+R2.2 celestial: play manabarrier -> mage sc=8.1
+R2.2 celestial: play guidinglight sc=1.6
+R2.2 celestial: play holyspark -> e31 sc=2.5
+R2.2 melody: play sgcue -> mage sc=4.7
+R2.2 melody: play sgpeptalk -> mage sc=2.5
+R2.2 melody: play sgcleansing -> mage sc=1.7
+R2.3 -: STATE celestial 55/68 b0 inc26, melody 48/60 b0 inc5 | Saguaro Brute 74/74 {} [Scimitar Cleave 15], Needle Cactus 24/39 {weak:1 ice:4} [Long Needle 12]
+R2.3 celestial: play celmend -> mage sc=11.8
+R2.3 celestial: play starlit -> mage sc=16.3
+R2.3 celestial: play celmend -> e31 sc=12.2
+R2.3 celestial: play manabarrier -> mage sc=7.9
+R2.3 celestial: play manabarrier -> mage sc=7.1
+R2.3 celestial: play guidinglight sc=1.6
+R2.3 melody: play sgwarmsound sc=14.2
+R2.3 melody: play sgcue -> mage sc=4.7
+R2.3 melody: play sgsoftchord -> mage sc=4.5
+R2.3 melody: play sgprelude -> mage sc=3.1
+R2.4 -: STATE celestial 68/68 b0 inc3, melody 48/60 b0 inc16 | Saguaro Brute 74/74 {} [Spine Impale 11], Needle Cactus 9/39 {weak:1 ice:4} [Needle Spray 3]
+R2.4 celestial: play starlit -> singer sc=10.7
+R2.4 celestial: play celmend -> singer sc=15.6
+R2.4 celestial: play sacredflame -> e31 sc=26.3
+R2.4 celestial: play manabarrier -> singer sc=6.7
+R2.4 celestial: play guidinglight sc=1.6
+R2.4 celestial: play holyspark -> e30 sc=6.3
+R2.4 melody: play sgsoftchord -> singer sc=6.6
+R2.4 melody: play sgreverb sc=5.5
+R2.4 melody: play sgcue -> mage sc=4.7
+R2.4 melody: play sgsoftchord -> singer sc=1.6
+R2.5 -: STATE celestial 68/68 b0 inc13, melody 60/60 b0 inc0 | Saguaro Brute 65/74 {weak:1} [Scimitar Cleave 15]
+R2.5 celestial: play celmend -> mage sc=7.7
+R2.5 celestial: play sacredflame -> e30 sc=13.3
+R2.5 celestial: play holyspark -> e30 sc=9.4
+R2.5 celestial: play guidinglight sc=1.7
+R2.5 celestial: play starlit -> e30 sc=2.2
+R2.5 celestial: play guidinglight sc=1.6
+R2.5 melody: play sgwarmsound sc=6.0
+R2.5 melody: play sgcue -> mage sc=4.7
+R2.5 melody: play sgsoftchord -> mage sc=4.3
+R2.5 melody: play sghum -> mage sc=2.8
+R2.5 melody: play sgprelude -> mage sc=1.9
+R2.6 -: STATE celestial 68/68 b0 inc13, melody 60/60 b0 inc0 | Saguaro Brute 31/74 {weak:1 ice:2 radiance:5} [Scimitar Cleave 15]
+R2.6 celestial: play manabarrier -> mage sc=7.9
+R2.6 celestial: play manabarrier -> mage sc=6.8
+R2.6 celestial: play holyspark -> e30 sc=6.6
+R2.6 celestial: play holyspark -> e30 sc=3.3
+R2.6 celestial: play guidinglight sc=1.6
+R2.6 celestial: play guidinglight sc=1.6
+R2.6 melody: play sgcue -> mage sc=4.7
+R2.6 melody: play sgprelude -> mage sc=3.4
+R2.6 melody: play sgcleansing -> mage sc=1.7
+R2.7 -: STATE celestial 68/68 b0 inc0, melody 60/60 b0 inc11 | Saguaro Brute 14/74 {weak:1 ice:4} [Spine Impale 11]
+R2.7 celestial: play manabarrier -> singer sc=7.8
+R2.7 celestial: play holyspark -> e30 sc=6.6
+R2.7 celestial: play starlit -> mage sc=6.7
+R2.7 celestial: play guidinglight sc=1.7
+R2.7 celestial: play manabarrier -> singer sc=4.4
+R2.7 melody: play sgcue -> mage sc=4.7
+R2.7 melody: play sgpeptalk -> mage sc=2.5
+R2.7 melody: play sgprelude -> mage sc=0.5
+R2.8 -: STATE celestial 68/68 b0 inc13, melody 60/60 b0 inc0 | Saguaro Brute 10/74 {weak:1 ice:6} [Scimitar Cleave 15]
+R2.8 celestial: play holyspark -> e30 sc=286.5
+R2.8 celestial: pick seraphicprot
+R2.8 melody: pick sgsmallnote
+R3.1 -: STATE celestial 67/68 b0 inc24, melody 60/60 b0 inc48 | Mirage Djinn 153/153 {intangible:1} [Sandstorm Curse 16], Mirage Djinn 153/153 {intangible:1} [Sandstorm Curse 16], Mirage Djinn 153/153 {intangible:1} [Sandstorm Curse 16]
+R3.1 celestial: play sacredflame -> e45 sc=249.7
+R3.1 celestial: play celmend -> mage sc=2.5
+R3.1 celestial: play guidinglight sc=1.7
+R3.1 celestial: play holyspark -> e46 sc=231.5
+R3.1 celestial: play manabarrier -> singer sc=6.5
+R3.1 melody: play sgwarmsound sc=13.7
+R3.1 melody: play sgprelude -> singer sc=5.6
+R3.1 melody: play sgcue -> mage sc=4.7
+R3.1 melody: play sgsoftchord -> mage sc=2.6
+R3.1 melody: play sgsoftchord -> singer sc=1.6
+R3.2 -: STATE celestial 68/68 b0 inc0, melody 60/60 b0 inc87 | Mirage Djinn 153/153 b10 {intangible:1} [Mirage Strike 29], Mirage Djinn 153/153 b10 {intangible:1} [Mirage Strike 29], Mirage Djinn 153/153 b10 {intangible:1} [Mirage Strike 29]
+R3.2 celestial: play holyspark -> e48 sc=261.2
+R3.2 celestial: play seraphicprot -> singer sc=79.6
+R3.2 celestial: play manabarrier -> singer sc=9.6
+R3.2 celestial: play starlit -> mage sc=4.5
+R3.2 celestial: play guidinglight sc=1.6
+R3.2 melody: play sgsoftchord -> singer sc=9.6
+R3.2 melody: play sgcue -> mage sc=4.7
+R3.2 melody: play sgpeptalk -> mage sc=2.5
+R3.3 -: STATE celestial 68/68 b0 inc40, melody 50/60 b0 inc40 | Mirage Djinn 153/153 {intangible:1} [Sand Blast 10], Mirage Djinn 153/153 {intangible:1} [Sand Blast 10]
+R3.3 celestial: play sacredflame -> e49 sc=288.0
+R3.3 celestial: play celmend -> singer sc=10.4
+R3.3 celestial: play celmend -> singer sc=12.8
+R3.3 celestial: play manabarrier -> singer sc=7.0
+R3.3 celestial: play guidinglight sc=1.6
+R3.3 celestial: play manabarrier -> mage sc=6.7
+R3.3 melody: play sgsoftchord -> singer sc=6.8
+R3.3 melody: play sgsoftchord -> mage sc=6.7
+R3.3 melody: play sgprelude -> singer sc=5.8
+R3.3 melody: play sgsoftchord -> mage sc=6.3
+R3.3 melody: play sgcue -> mage sc=4.7
+R3.3 melody: play sgpeptalk -> mage sc=2.0
+R3.4 -: STATE celestial 67/68 b0 inc12, melody 54/60 b0 inc6 | Mirage Djinn 153/153 {weak:1} [Sandstorm Curse 16]
+R3.4 celestial: play seraphicprot -> mage sc=10.3
+R3.4 celestial: play starlit -> singer sc=9.2
+R3.4 celestial: play manabarrier -> singer sc=5.9
+R3.4 celestial: play sacredflame -> e44 sc=1.9
+R3.4 celestial: play guidinglight sc=1.6
+R3.4 melody: play sgwarmsound sc=5.4
+R3.4 melody: play sgcue -> mage sc=4.7
+R3.4 melody: play sghum -> singer sc=3.2
+R3.4 melody: play sgcleansing -> mage sc=1.2
+R3.4 melody: play sghum -> mage sc=0.6
+R3.5 -: STATE celestial 66/68 b0 inc0, melody 60/60 b0 inc85 | Mirage Djinn 147/153 b10 {intangible:1} [Mirage Strike 29], Mirage Djinn 147/153 b10 {intangible:1} [Mirage Strike 29], Mirage Djinn 147/153 b10 {weak:1 intangible:1} [Mirage Strike 29]
+R3.5 celestial: play celmend -> mage sc=3.7
+R3.5 celestial: play celmend -> mage sc=7.2
+R3.5 celestial: play guidinglight sc=2.9
+R3.5 celestial: play starlit -> e53 sc=285.1
+R3.5 celestial: play holyspark -> e54 sc=222.2
+R3.5 celestial: play manabarrier -> singer sc=5.8
+R3.5 melody: play sgsoftchord -> singer sc=5.8
+R3.5 melody: play sgcue -> mage sc=4.7
+R3.5 melody: play sgcleansing -> mage sc=3.7
+R3.5 melody: play sgpeptalk -> mage sc=2.5
+R3.6 -: STATE celestial 68/68 b0 inc14, melody 51/60 b0 inc14 | Mirage Djinn 147/153 {weak:1} [Sand Blast 10]
+R3.6 celestial: play seraphicprot -> singer sc=11.1
+R3.6 celestial: play manabarrier -> singer sc=6.9
+R3.6 celestial: play holyspark -> e44 sc=4.9
+R3.6 celestial: play sacredflame -> e44 sc=1.3
+R3.6 celestial: play astralremedy -> mage sc=0.4
+R3.6 melody: play sgwarmsound sc=13.6
+R3.6 melody: play sgcue -> mage sc=4.7
+R3.6 melody: play sghum -> singer sc=4.6
+R3.6 melody: play sgsoftchord -> mage sc=3.7
+R3.6 melody: play sgprelude -> mage sc=2.9
+R3.7 -: STATE celestial 68/68 b0 inc13, melody 55/60 b0 inc7 | Mirage Djinn 137/153 {weak:1 ice:2} [Sandstorm Curse 16]
+R3.7 celestial: play seraphicprot -> mage sc=10.3
+R3.7 celestial: play celmend -> singer sc=7.0
+R3.7 celestial: play guidinglight sc=1.7
+R3.7 celestial: play manabarrier -> mage sc=5.8
+R3.7 celestial: play sacredflame -> e44 sc=1.3
+R3.7 melody: play sgwarmsound sc=10.2
+R3.7 melody: play sgcue -> mage sc=4.7
+R3.7 melody: play sgsoftchord -> singer sc=2.1
+R3.7 melody: play sgpeptalk -> mage sc=1.5
+R3.8 -: STATE celestial 68/68 b0 inc0, melody 60/60 b0 inc105 | Mirage Djinn 134/153 b10 {ice:2 intangible:1} [Mirage Strike 29], Mirage Djinn 134/153 b10 {ice:2 intangible:1} [Mirage Strike 29], Mirage Djinn 134/153 b10 {ice:2 intangible:1} [Mirage Strike 29]
+R3.8 celestial: play holyspark -> e58 sc=200.9
+R3.8 celestial: play holyspark -> e59 sc=318.3
+R3.8 celestial: play manabarrier -> singer sc=9.2
+R3.8 celestial: play starlit -> mage sc=4.5
+R3.8 celestial: play guidinglight sc=1.6
+R3.8 melody: play sgprelude -> singer sc=7.2
+R3.8 melody: play sgsoftchord -> singer sc=8.2
+R3.8 melody: play sgcleansing -> singer sc=5.7
+R3.8 melody: play sgsoftchord -> singer sc=7.6
+R3.8 melody: play sgcue -> mage sc=4.7
+R3.9 -: STATE celestial 68/68 b0 inc16, melody 43/60 b0 inc16 | Mirage Djinn 134/153 {weak:1 ice:2} [Sand Blast 10]
+R3.9 celestial: play seraphicprot -> singer sc=12.8
+R3.9 celestial: play starlit -> singer sc=10.3
+R3.9 celestial: play celmend -> singer sc=15.8
+R3.9 celestial: play sacredflame -> e44 sc=9.3
+R3.9 celestial: play manabarrier -> singer sc=6.9
+R3.9 celestial: play holyspark -> e44 sc=6.3
+R3.9 melody: play sgsmallnote -> singer sc=9.4
+R3.9 melody: play sgsoftchord -> singer sc=6.1
+R3.9 melody: play sgprelude -> mage sc=4.9
+R3.9 melody: play sgsoftchord -> mage sc=5.6
+R3.9 melody: play sgcue -> mage sc=4.7
+R3.9 melody: play sgpeptalk -> mage sc=1.5
+R3.10 -: STATE celestial 61/68 b0 inc7, melody 60/60 b0 inc14 | Mirage Djinn 115/153 {weak:1 ice:2} [Sandstorm Curse 16]
+R3.10 celestial: play celmend -> mage sc=14.7
+R3.10 celestial: play holyspark -> e44 sc=10.1
+R3.10 celestial: play manabarrier -> singer sc=7.6
+R3.10 celestial: play manabarrier -> singer sc=5.8
+R3.10 celestial: play guidinglight sc=1.6
+R3.10 celestial: play holyspark -> e44 sc=6.3
+R3.10 melody: play sgwarmsound sc=9.3
+R3.10 melody: play sgcue -> mage sc=4.7
+R3.10 melody: play sgcleansing -> mage sc=3.7
+R3.10 melody: play sghum -> mage sc=0.6
+R3.11 -: STATE celestial 67/68 b0 inc0, melody 60/60 b0 inc101 | Mirage Djinn 96/153 b10 {ice:4 intangible:1} [Mirage Strike 29], Mirage Djinn 96/153 b10 {weak:1 ice:4 intangible:1} [Mirage Strike 29], Mirage Djinn 96/153 b10 {ice:4 intangible:1} [Mirage Strike 29]
+R3.11 celestial: play sacredflame -> e64 sc=186.7
+R3.11 celestial: play seraphicprot -> singer sc=45.3
+R3.11 celestial: play starlit -> mage sc=5.5
+R3.11 celestial: play celmend -> mage sc=6.0
+R3.11 celestial: play guidinglight sc=1.6
+R3.11 melody: play sgsoftchord -> singer sc=9.8
+R3.11 melody: play sgsoftchord -> singer sc=8.7
+R3.11 melody: play sgcleansing -> mage sc=5.7
+R3.11 melody: play sgsoftchord -> singer sc=8.0
+R3.11 melody: play sgcue -> mage sc=4.7
+R3.12 -: STATE celestial 68/68 b0 inc52, melody 57/60 b0 inc52 | Mirage Djinn 96/153 {ice:4 intangible:1} [Sand Blast 10], Mirage Djinn 96/153 {ice:4 intangible:1} [Sand Blast 10]
+R3.12 celestial: play holyspark -> e63 sc=289.8
+R3.12 celestial: play manabarrier -> singer sc=9.5
+R3.12 celestial: play manabarrier -> mage sc=8.6
+R3.12 celestial: play celmend -> singer sc=4.2
+R3.12 celestial: play guidinglight sc=1.6
+R3.12 celestial: play celmend -> mage sc=5.9
+R3.12 melody: play sgwarmsound sc=15.9
+R3.12 melody: play sgcue -> mage sc=4.7
+R3.12 melody: play sgpeptalk -> mage sc=2.0
+R3.13 -: STATE celestial 57/68 b0 inc15, melody 46/60 b0 inc8 | Mirage Djinn 96/153 {weak:1 ice:4} [Sandstorm Curse 16]
+R3.13 celestial: play starlit -> mage sc=10.4
+R3.13 celestial: play celmend -> singer sc=15.2
+R3.13 celestial: play sacredflame -> e44 sc=11.0
+R3.13 celestial: play manabarrier -> mage sc=7.1
+R3.13 celestial: play astralremedy -> mage sc=0.4
+R3.13 melody: play sgsmallnote -> singer sc=9.7
+R3.13 melody: play sgsoftchord -> mage sc=7.0
+R3.13 melody: play sgsoftchord -> singer sc=6.3
+R3.13 melody: play sgprelude -> mage sc=5.9
+R3.13 melody: play sgcue -> mage sc=4.7
+R3.13 melody: play sghum -> mage sc=4.0
+R3.14 -: STATE celestial 66/68 b0 inc0, melody 57/60 b0 inc123 | Mirage Djinn 82/153 b10 {ice:4 intangible:1} [Mirage Strike 29], Mirage Djinn 82/153 b10 {ice:4 intangible:1} [Mirage Strike 29], Mirage Djinn 82/153 b10 {ice:4 intangible:1} [Mirage Strike 29]
+R3.14 celestial: play holyspark -> e68 sc=141.0
+R3.14 celestial: play holyspark -> e69 sc=263.2
+R3.14 celestial: play seraphicprot -> singer sc=31.2
+R3.14 celestial: play manabarrier -> singer sc=7.3
+R3.14 celestial: play manabarrier -> singer sc=6.5
+R3.14 melody: play sgreverb sc=8.5
+R3.14 melody: play sgsoftchord -> singer sc=6.6
+R3.14 melody: play sgcleansing -> singer sc=5.2
+R3.14 melody: play sgcue -> mage sc=4.7
+R3.15 -: STATE celestial 68/68 b0 inc18, melody 48/60 b0 inc18 | Mirage Djinn 82/153 {weak:1 ice:4} [Sand Blast 10]
+R3.15 celestial: play celmend -> singer sc=10.9
+R3.15 celestial: play celmend -> singer sc=16.0
+R3.15 celestial: play guidinglight sc=2.9
+R3.15 celestial: play sacredflame -> e44 sc=14.6
+R3.15 celestial: play starlit -> e44 sc=3.4
+R3.15 celestial: play guidinglight sc=1.6
+R3.15 celestial: play manabarrier -> singer sc=6.7
+R3.15 melody: play sgsoftchord -> mage sc=7.0
+R3.15 melody: play sgsoftchord -> singer sc=6.7
+R3.15 melody: play sgcue -> mage sc=4.7
+R3.16 -: STATE celestial 55/68 b0 inc8, melody 53/60 b0 inc16 | Mirage Djinn 57/153 {weak:1 ice:4 radiance:5} [Sandstorm Curse 16]
+R3.16 celestial: play celmend -> singer sc=9.9
+R3.16 celestial: play celmend -> mage sc=8.9
+R3.16 celestial: play manabarrier -> singer sc=7.9
+R3.16 celestial: play holyspark -> e44 sc=3.4
+R3.16 celestial: play sacredflame -> e44 sc=1.2
+R3.16 melody: play sgwarmsound sc=14.5
+R3.16 melody: play sgprelude -> singer sc=5.6
+R3.16 melody: play sgcue -> mage sc=4.7
+R3.16 melody: play sghum -> mage sc=4.0
+R3.16 melody: play sgsoftchord -> mage sc=2.7
+R3.17 -: STATE celestial 65/68 b0 inc0, melody 58/60 b0 inc117 | Mirage Djinn 44/153 b10 {ice:4 intangible:1} [Mirage Strike 29], Mirage Djinn 44/153 b10 {ice:4 intangible:1} [Mirage Strike 29], Mirage Djinn 44/153 b10 {weak:1 ice:4 intangible:1} [Mirage Strike 29]
+R3.17 celestial: play holyspark -> e73 sc=114.0
+R3.17 celestial: play sacredflame -> e74 sc=192.6
+R3.17 celestial: play starlit -> singer sc=9.0
+R3.17 celestial: play manabarrier -> singer sc=8.0
+R3.17 celestial: play guidinglight sc=1.6
+R3.17 celestial: play celmend -> mage sc=3.0
+R3.17 celestial: play guidinglight sc=1.6
+R3.17 melody: play sgwarmsound sc=9.1
+R3.17 melody: play sgsoftchord -> singer sc=7.2
+R3.17 melody: play sgcleansing -> singer sc=5.2
+R3.17 melody: play sgcue -> mage sc=4.7
+R3.18 -: STATE celestial 68/68 b0 inc20, melody 50/60 b0 inc20 | Mirage Djinn 44/153 {weak:1 ice:4} [Sand Blast 10]
+R3.18 celestial: play seraphicprot -> singer sc=14.8
+R3.18 celestial: play starlit -> singer sc=9.9
+R3.18 celestial: play celmend -> singer sc=13.9
+R3.18 celestial: play manabarrier -> singer sc=6.5
+R3.18 celestial: play manabarrier -> singer sc=5.8
+R3.18 melody: play sgsoftchord -> mage sc=7.2
+R3.18 melody: play sgsoftchord -> mage sc=6.8
+R3.18 melody: play sgprelude -> mage sc=5.8
+R3.18 melody: play sgsoftchord -> mage sc=6.1
+R3.18 melody: play sgcue -> mage sc=4.7
+R3.18 melody: play sghum -> singer sc=0.6
+R3.19 -: STATE celestial 66/68 b0 inc9, melody 60/60 b0 inc17 | Mirage Djinn 44/153 {weak:1 ice:4} [Sandstorm Curse 16]
+R3.19 celestial: play holyspark -> e44 sc=8.1
+R3.19 celestial: play sacredflame -> e44 sc=4.6
+R3.19 celestial: play celmend -> mage sc=3.5
+R3.19 celestial: play guidinglight sc=1.7
+R3.19 celestial: play holyspark -> e44 sc=8.3
+R3.19 celestial: play guidinglight sc=1.6
+R3.19 melody: play sgwarmsound sc=14.5
+R3.19 melody: play sgsoftchord -> singer sc=6.6
+R3.19 melody: play sgsoftchord -> singer sc=5.6
+R3.19 melody: play sgcue -> mage sc=4.7
+R3.20 -: STATE celestial 65/68 b0 inc0, melody 60/60 b0 inc138 | Mirage Djinn 25/153 b10 {ice:6 intangible:1} [Mirage Strike 29], Mirage Djinn 25/153 b10 {ice:6 intangible:1} [Mirage Strike 29], Mirage Djinn 25/153 b10 {ice:6 intangible:1} [Mirage Strike 29]
+R3.20 celestial: play starlit -> mage sc=9.3
+R3.20 celestial: play celmend -> mage sc=7.2
+R3.20 celestial: play celmend -> e79 sc=86.7
+R3.20 celestial: play seraphicprot -> singer sc=32.6
+R3.20 celestial: play manabarrier -> singer sc=20.8
+R3.20 melody: play sgsoftchord -> singer sc=24.7
+R3.20 melody: play sgsoftchord -> singer sc=21.4
+R3.20 melody: play sgprelude -> singer sc=11.1
+R3.20 melody: play sgcue -> mage sc=4.7
+R3.20 melody: play sgcleansing -> mage sc=3.7
+R3.21 -: STATE celestial 68/68 b0 inc64, melody 43/60 b0 inc64 | Mirage Djinn 25/153 {ice:6 intangible:1} [Sand Blast 10], Mirage Djinn 25/153 {ice:6 intangible:1} [Sand Blast 10]
+R3.21 celestial: play holyspark -> e78 sc=296.8
+R3.21 celestial: play celmend -> singer sc=21.2
+R3.21 celestial: play manabarrier -> singer sc=12.4
+R3.21 celestial: play manabarrier -> singer sc=8.8
+R3.21 celestial: play sacredflame -> e44 sc=1.2
+R3.21 melody: play sgwarmsound sc=19.3
+R3.21 melody: play sgsoftchord -> singer sc=8.2
+R3.21 melody: play sghum -> singer sc=5.0
+R3.21 melody: play sgcue -> mage sc=4.7
+R3.21 melody: play sgcleansing -> mage sc=1.2
+R3.21 melody: play sgsoftchord -> mage sc=6.0
+R3.22 -: STATE celestial 50/68 b0 inc9, melody 42/60 b0 inc18 | Mirage Djinn 22/153 {weak:1 ice:6} [Sandstorm Curse 16]
+R3.22 celestial: play seraphicprot -> singer sc=15.1
+R3.22 celestial: play starlit -> singer sc=10.5
+R3.22 celestial: play holyspark -> e44 sc=7.6
+R3.22 celestial: play guidinglight sc=1.7
+R3.22 celestial: play celmend -> singer sc=14.8
+R3.22 celestial: play guidinglight sc=1.6
+R3.22 melody: play sgsmallnote -> mage sc=12.2
+R3.22 melody: play sgsoftchord -> singer sc=7.6
+R3.22 melody: play sgprelude -> singer sc=6.3
+R3.22 melody: play sgsoftchord -> mage sc=7.0
+R3.22 melody: play sgcue -> mage sc=4.7
+R3.22 melody: play sghum -> singer sc=4.4
+R3.22 melody: play sghum -> mage sc=4.3
+R3.23 -: STATE celestial 59/68 b0 inc0, melody 53/60 b0 inc147 | Mirage Djinn 14/153 b10 {ice:6 intangible:1} [Mirage Strike 29], Mirage Djinn 14/153 b10 {ice:6 intangible:1} [Mirage Strike 29], Mirage Djinn 14/153 b10 {ice:6 intangible:1} [Mirage Strike 29]
+R3.23 celestial: play celmend -> mage sc=8.2
+R3.23 celestial: play celmend -> mage sc=10.3
+R3.23 celestial: play seraphicprot -> singer sc=3.9
+R3.23 celestial: play guidinglight sc=1.7
+R3.23 celestial: play starlit -> e84 sc=83.8
+R3.23 melody: play sgsoftchord -> singer sc=6.3
+R3.23 melody: play sgsoftchord -> singer sc=9.8
+R3.23 melody: play sghum -> singer sc=13.2
+R3.23 melody: play sgcleansing -> mage sc=5.7
+R3.23 melody: play sgsmallnote -> singer sc=11.4
+R3.23 melody: play sgcue -> mage sc=4.7
+R3.24 -: STATE celestial 68/68 b0 inc56, melody 37/60 b0 inc56 | Mirage Djinn 14/153 {ice:6 intangible:1} [Sand Blast 10], Mirage Djinn 14/153 {weak:1 ice:6 intangible:1} [Sand Blast 10]
+R3.24 celestial: play holyspark -> e83 sc=279.4
+R3.24 celestial: play seraphicprot -> singer sc=20.7
+R3.24 celestial: play celmend -> singer sc=11.7
+R3.24 celestial: play holyspark -> e44 sc=4.4
+R3.24 celestial: play guidinglight sc=1.6
+R3.24 melody: play sgwarmsound sc=18.1
+R3.24 melody: play sgsoftchord -> singer sc=8.2
+R3.24 melody: play sghum -> singer sc=5.0
+R3.24 melody: play sghum -> singer sc=4.7
+R3.24 melody: play sgcue -> mage sc=4.7
+R3.25 -: STATE celestial 52/68 b0 inc10, melody 46/60 b0 inc19 | Mirage Djinn 10/153 {weak:1 ice:8} [Sandstorm Curse 16]
+R3.25 celestial: play celmend -> singer sc=11.5
+R3.25 celestial: play starlit -> singer sc=10.2
+R3.25 celestial: play manabarrier -> singer sc=8.7
+R3.25 celestial: play sacredflame -> e44 sc=1.3
+R3.25 celestial: play astralremedy -> mage sc=0.4
+R3.25 melody: play sgsmallnote -> mage sc=12.0
+R3.25 melody: play sgsoftchord -> singer sc=7.2
+R3.25 melody: play sgsoftchord -> mage sc=7.0
+R3.25 melody: play sgprelude -> singer sc=6.0
+R3.25 melody: play sgcue -> mage sc=4.7
+R3.25 melody: play sgpeptalk -> mage sc=4.6
+R3.25 melody: play sghum -> mage sc=4.2
+R3.26 -: STATE celestial 60/68 b0 inc0, melody 53/60 b0 inc156 | Mirage Djinn 7/153 b10 {ice:8 intangible:1} [Mirage Strike 29], Mirage Djinn 7/153 b10 {ice:8 intangible:1} [Mirage Strike 29], Mirage Djinn 7/153 b10 {ice:8 intangible:1} [Mirage Strike 29]
+R3.26 celestial: play holyspark -> e89 sc=65.8
+R3.26 celestial: play seraphicprot -> singer sc=9.0
+R3.26 celestial: play celmend -> mage sc=7.7
+R3.26 celestial: play manabarrier -> singer sc=3.4
+R3.26 celestial: play guidinglight sc=1.6
+R3.26 celestial: play holyspark -> e88 sc=201.0
+R3.26 melody: play sgsmallnote -> singer sc=13.0
+R3.26 melody: play sgsoftchord -> singer sc=8.7
+R3.26 melody: play sgsoftchord -> singer sc=8.0
+R3.26 melody: play sgcue -> mage sc=4.7
+R3.26 melody: play sgcleansing -> mage sc=3.7
+R3.26 melody: play sgwarmsound sc=4.4
+R3.26 melody: play sghum -> mage sc=0.4
+R3.27 -: STATE celestial 68/68 b0 inc24, melody 48/60 b0 inc24 | Mirage Djinn 7/153 {weak:1 ice:8} [Sand Blast 10]
+R3.27 celestial: play celmend -> singer sc=12.3
+R3.27 celestial: play starlit -> singer sc=16.4
+R3.27 celestial: play sacredflame -> e44 sc=367.6
+R3.27 celestial: pick wrathjudg
+R3.27 melody: pick sganthem
+R4.27 -: event quicksand n1 buttons 5 phase event
+R5.27 -: event djinn n1 buttons 6 phase event
+R5.27 -: event djinn n2 buttons 6 phase event
+R5.27 -: event djinn n3 buttons 5 phase event
+R6.27 -: event anomaly n1 buttons 1 phase event
+R6.27 -: event anomaly n2 buttons 56 phase event
+R6.27 -: event anomaly n3 buttons 56 phase event
+R6.27 -: event anomaly n4 buttons 56 phase event
+R6.27 -: event anomaly n5 buttons 55 phase event
+R6.27 -: event anomaly n6 buttons 53 phase event
+R6.27 -: event anomaly n7 buttons 39 phase event
+R6.27 -: event anomaly n8 buttons 25 phase event
+R6.27 -: event anomaly n9 buttons 25 phase event
+R6.27 -: event anomaly n10 buttons 24 phase event
+R6.27 -: event anomaly n11 buttons 24 phase event
+R6.27 -: event anomaly n12 buttons 23 phase event
+R6.27 -: event anomaly n13 buttons 23 phase event
+R6.27 -: event anomaly n14 buttons 23 phase event
+R6.27 -: event anomaly n15 buttons 23 phase event
+R6.27 -: event anomaly n16 buttons 23 phase event
+R6.27 -: event anomaly n17 buttons 23 phase event
+R6.27 -: event anomaly n18 buttons 23 phase event
+R6.27 -: event anomaly n19 buttons 21 phase event
+R6.27 -: event anomaly n20 buttons 20 phase event
+R6.27 -: event anomaly n21 buttons 18 phase event
+R6.27 -: event anomaly n22 buttons 18 phase event
+R6.27 -: event anomaly n23 buttons 17 phase event
+R6.27 -: event anomaly n24 buttons 17 phase event
+R6.27 -: event anomaly n25 buttons 16 phase event
+R6.27 -: event anomaly n26 buttons 15 phase event
+R6.27 -: event anomaly n27 buttons 14 phase event
+R6.27 -: event anomaly n28 buttons 13 phase event
+R6.27 -: event anomaly n29 buttons 13 phase event
+R6.27 -: event anomaly n30 buttons 12 phase event
+R6.27 -: event anomaly n31 buttons 12 phase event
+R6.27 -: event anomaly n32 buttons 11 phase event
+R6.27 -: event anomaly n33 buttons 11 phase event
+R6.27 -: event anomaly n34 buttons 11 phase event
+R6.27 -: event anomaly n35 buttons 11 phase event
+R6.27 -: event anomaly n36 buttons 11 phase event
+R6.27 -: event anomaly n37 buttons 8 phase event
+R6.27 -: event anomaly n38 buttons 6 phase event
+R6.27 -: event anomaly n39 buttons 6 phase event
+R6.27 -: event anomaly n40 buttons 5 phase event
+R7.1 -: STATE celestial 71/76 b0 inc22, melody 63/68 b0 inc12 | Saguaro Brute 100/100 {weak:1} [Flurry 8], Dust Devil 38/38 {} [Sandblast 6], Sun Cactus Mage 41/41 {} [Solar Flare 6]
+R7.1 celestial: play starlit -> mage sc=9.8
+R7.1 celestial: play manabarrier -> mage sc=8.2
+R7.1 celestial: play manabarrier -> singer sc=6.5
+R7.1 celestial: play holyspark -> e101 sc=6.4
+R7.1 celestial: play holyspark -> e101 sc=6.3
+R7.1 melody: play sgcleansing -> mage sc=7.7
+R7.1 melody: play sgsoftchord -> mage sc=6.9
+R7.1 melody: play sgprelude -> mage sc=5.9
+R7.1 melody: play sgloudnoise sc=25.0
+R7.1 melody: play sgcue -> mage sc=4.7
+R7.1 melody: play sghum -> singer sc=3.9
+R7.1 melody: play sghum -> mage sc=0.5
+R7.2 -: STATE celestial 74/76 b0 inc24, melody 58/68 b0 inc12 | Saguaro Brute 100/100 {weak:2} [Scimitar Cleave 18], Dust Devil 24/38 {ice:2} [Sandblast 6], Sun Cactus Mage 41/41 {} [Solar Flare 6]
+R7.2 celestial: play celmend -> singer sc=9.5
+R7.2 celestial: play guidinglight sc=2.9
+R7.2 celestial: play seraphicprot -> mage sc=20.0
+R7.2 celestial: play guidinglight sc=1.7
+R7.2 celestial: play celmend -> singer sc=10.7
+R7.2 melody: play sganthem sc=15.1
+R7.2 melody: play sgwarmsound sc=13.3
+R7.2 melody: play sgcue -> mage sc=4.7
+R7.2 melody: play sgsoftchord -> mage sc=4.6
+R7.3 -: STATE celestial 72/76 b0 inc12, melody 59/68 b0 inc0 | Saguaro Brute 100/100 {weak:1} [Scimitar Cleave 18], Dust Devil 24/38 {ice:2 weak:1} [Swirl ], Sun Cactus Mage 41/41 {} [Bask ]
+R7.3 celestial: play wrathjudg -> e101 sc=14.4
+R7.3 celestial: play seraphicprot -> mage sc=11.8
+R7.3 celestial: play manabarrier -> mage sc=5.9
+R7.3 celestial: play manabarrier -> mage sc=0.6
+R7.3 melody: play sgreverb sc=15.1
+R7.3 melody: play sgcue -> mage sc=4.7
+R7.4 -: STATE celestial 76/76 b0 inc27, melody 66/68 b0 inc17 | Saguaro Brute 100/100 {weak:1} [Spine Impale 13], Dust Devil 7/38 b8 {ice:2 strength:1} [Sandblast 6], Sun Cactus Mage 41/41 b7 {strength:1} [Sun Bolt 16]
+R7.4 celestial: play starlit -> singer sc=8.8
+R7.4 celestial: play holyspark -> e100 sc=7.3
+R7.4 celestial: play sacredflame -> e100 sc=4.1
+R7.4 celestial: play guidinglight sc=1.7
+R7.4 celestial: play holyspark -> e100 sc=5.9
+R7.4 celestial: play celmend -> mage sc=4.1
+R7.4 melody: play sgwarmsound sc=15.8
+R7.4 melody: play sgsoftchord -> mage sc=7.1
+R7.4 melody: play sgcue -> mage sc=4.7
+R7.4 melody: play sgpeptalk -> mage sc=1.5
+R7.5 -: STATE celestial 60/76 b0 inc31, melody 60/68 b0 inc0 | Saguaro Brute 78/100 {weak:1 ice:2} [Flurry 8], Dust Devil 7/38 {ice:2 strength:1} [Swirl ], Sun Cactus Mage 41/41 {strength:1} [Sun Bolt 16]
+R7.5 celestial: play seraphicprot -> mage sc=32.7
+R7.5 celestial: play starlit -> mage sc=10.0
+R7.5 celestial: play celmend -> mage sc=14.2
+R7.5 celestial: play manabarrier -> mage sc=6.9
+R7.5 melody: play sgloudnoise sc=17.9
+R7.5 melody: play sgsmallnote -> singer sc=8.5
+R7.5 melody: play sgcue -> mage sc=4.7
+R7.5 melody: play sghum -> mage sc=4.2
+R7.5 melody: play sgsoftchord -> mage sc=3.8
+R7.5 melody: play sgprelude -> mage sc=0.8
+R7.6 -: STATE celestial 76/76 b0 inc26, melody 68/68 b0 inc0 | Saguaro Brute 78/100 {weak:1 ice:2} [Scimitar Cleave 18], Dust Devil 7/38 b8 {ice:2 weak:1 strength:2} [Gale Bolt 16], Sun Cactus Mage 41/41 {strength:1} [Bask ]
+R7.6 celestial: play wrathjudg -> e101 sc=55.6
+R7.6 celestial: play manabarrier -> mage sc=7.3
+R7.6 celestial: play celmend -> mage sc=7.2
+R7.6 celestial: play holyspark -> e102 sc=8.4
+R7.6 celestial: play guidinglight sc=1.6
+R7.6 celestial: play holyspark -> e102 sc=7.3
+R7.6 melody: play sgcue -> mage sc=4.7
+R7.6 melody: play sgsoftchord -> mage sc=4.1
+R7.6 melody: play sgcleansing -> mage sc=1.7
+R7.6 melody: play sgpeptalk -> mage sc=2.5
+R7.6 melody: play sgsoftchord -> mage sc=1.0
+R7.7 -: STATE celestial 76/76 b0 inc33, melody 65/68 b0 inc6 | Saguaro Brute 78/100 {weak:1 ice:2} [Spine Impale 13], Sun Cactus Mage 24/41 b7 {strength:2 ice:2} [Sun Bolt 16]
+R7.7 celestial: play wrathjudg -> e100 sc=22.9
+R7.7 celestial: play holyspark -> e100 sc=7.1
+R7.7 celestial: play sacredflame -> e100 sc=2.8
+R7.7 celestial: play guidinglight sc=1.7
+R7.7 celestial: play manabarrier -> mage sc=8.1
+R7.7 melody: play sgsoftchord -> mage sc=7.8
+R7.7 melody: play sgsoftchord -> mage sc=7.4
+R7.7 melody: play sgprelude -> mage sc=6.2
+R7.7 melody: play sgloudnoise sc=20.6
+R7.7 melody: play sgcue -> mage sc=4.7
+R7.7 melody: play sghum -> mage sc=2.9
+R7.8 -: STATE celestial 66/76 b0 inc37, melody 59/68 b0 inc0 | Saguaro Brute 36/100 {weak:2 ice:4} [Scimitar Cleave 18], Sun Cactus Mage 24/41 {strength:2 ice:2} [Sun Bolt 16]
+R7.8 celestial: play seraphicprot -> mage sc=35.6
+R7.8 celestial: play starlit -> mage sc=9.9
+R7.8 celestial: play celmend -> mage sc=8.0
+R7.8 celestial: play manabarrier -> mage sc=6.7
+R7.8 celestial: play guidinglight sc=1.6
+R7.8 melody: play sgsmallnote -> singer sc=9.6
+R7.8 melody: play sgwarmsound sc=5.3
+R7.8 melody: play sgcue -> mage sc=4.7
+R7.8 melody: play sgcleansing -> mage sc=1.2
+R7.8 melody: play sgsoftchord -> mage sc=2.5
+R7.9 -: STATE celestial 75/76 b0 inc36, melody 68/68 b0 inc0 | Saguaro Brute 36/100 {weak:2 ice:4} [Flurry 8], Sun Cactus Mage 24/41 {strength:2 ice:2} [Sun Bolt 16]
+R7.9 celestial: play wrathjudg -> e102 sc=58.1
+R7.9 celestial: play holyspark -> e102 sc=74.0
+R7.9 celestial: play guidinglight sc=1.7
+R7.9 celestial: play holyspark -> e100 sc=8.2
+R7.9 celestial: play manabarrier -> mage sc=6.2
+R7.9 melody: play sgcue -> mage sc=4.7
+R7.9 melody: play sgsoftchord -> mage sc=4.3
+R7.9 melody: play sgloudnoise sc=2.5
+R7.9 melody: play sghum -> mage sc=2.2
+R7.10 -: STATE celestial 73/76 b0 inc11, melody 65/68 b0 inc6 | Saguaro Brute 29/100 {weak:3 ice:6} [Spine Impale 13]
+R7.10 celestial: play seraphicprot -> mage sc=13.4
+R7.10 celestial: play starlit -> singer sc=9.0
+R7.10 celestial: play celmend -> mage sc=9.3
+R7.10 celestial: play celmend -> e100 sc=8.4
+R7.10 celestial: play manabarrier -> mage sc=5.5
+R7.10 melody: play sgwarmsound sc=7.2
+R7.10 melody: play sgcue -> mage sc=4.7
+R7.10 melody: play sgcleansing -> mage sc=1.7
+R7.10 melody: play sgpeptalk -> mage sc=1.5
+R7.11 -: STATE celestial 75/76 b0 inc15, melody 68/68 b0 inc0 | Saguaro Brute 18/100 {weak:3 ice:6} [Scimitar Cleave 18]
+R7.11 celestial: play manabarrier -> mage sc=8.0
+R7.11 celestial: play holyspark -> e100 sc=5.0
+R7.11 celestial: play sacredflame -> e100 sc=2.4
+R7.11 celestial: play celmend -> mage sc=1.2
+R7.11 melody: play sgcue -> mage sc=4.7
+R7.11 melody: play sgsoftchord -> mage sc=4.3
+R7.11 melody: play sgsoftchord -> mage sc=4.0
+R7.11 melody: play sgloudnoise sc=2.5
+R7.11 melody: play sgpeptalk -> mage sc=1.5
+R7.12 -: STATE celestial 72/76 b0 inc15, melody 68/68 b0 inc0 | Saguaro Brute 5/100 {weak:4 ice:6} [Scimitar Cleave 18]
+R7.12 celestial: play wrathjudg -> e100 sc=279.2
+R7.12 celestial: pick eternalradiance
+R7.12 melody: pick sgsmallnote
+R8.1 -: STATE celestial 66/76 b0 inc0, melody 63/68 b0 inc0 | Scarab Queen 234/234 {weak:1} [Lay Eggs ]
+R8.1 celestial: play seraphicprot -> mage sc=7.1
+R8.1 celestial: play sacredflame -> e119 sc=3.3
+R8.1 melody: play sgreverb sc=16.3
+R8.1 melody: play sgcue -> mage sc=4.7
+R8.2 -: STATE celestial 73/76 b0 inc7, melody 64/68 b0 inc14 | Scarab Queen 229/234 b21 {} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1} [Incubating ], Scarab Egg 15/15 {c3summon:1 weak:1} [Incubating ]
+R8.2 celestial: play manabarrier -> singer sc=8.3
+R8.2 celestial: play celmend -> singer sc=6.3
+R8.2 celestial: play holyspark -> e122 sc=6.1
+R8.2 celestial: play holyspark -> e122 sc=4.6
+R8.2 melody: play sgloudnoise sc=26.4
+R8.2 melody: play sgprelude -> mage sc=5.7
+R8.2 melody: play sgcleansing -> singer sc=5.7
+R8.2 melody: play sganthem sc=15.6
+R8.2 melody: play sgcue -> mage sc=3.5
+R8.2 melody: play sgsoftchord -> singer sc=2.3
+R8.2 melody: play sghum -> mage sc=1.5
+R8.3 -: STATE celestial 70/76 b0 inc5, melody 67/68 b0 inc16 | Scarab Queen 229/234 {weak:1} [Royal Mandible 16], Scarab Egg 6/15 {c3summon:1 ice:2} [Incubating ], Scarab Egg 15/15 {c3summon:1 weak:1} [Incubating ]
+R8.3 celestial: play seraphicprot -> singer sc=14.2
+R8.3 celestial: play eternalradiance -> mage sc=12.1
+R8.3 celestial: play starlit -> mage sc=8.4
+R8.3 celestial: play celmend -> singer sc=8.4
+R8.3 celestial: play guidinglight sc=2.8
+R8.3 celestial: play sacredflame -> e122 sc=38.6
+R8.3 melody: play sgwarmsound sc=12.4
+R8.3 melody: play sgprelude -> singer sc=5.6
+R8.3 melody: play sgcue -> mage sc=4.7
+R8.3 melody: play sgloudnoise sc=2.4
+R8.4 -: STATE celestial 76/76 b0 inc9, melody 64/68 b0 inc3 | Royal Scarab 27/27 {c3summon:1 strength:1 weak:1} [Pinch 6], Scarab Queen 229/234 b29 {weak:1} [Lay Eggs ]
+R8.4 celestial: play wrathjudg -> e125 sc=21.9
+R8.4 celestial: play manabarrier -> mage sc=7.4
+R8.4 celestial: play manabarrier -> singer sc=3.9
+R8.4 celestial: play guidinglight sc=2.9
+R8.4 celestial: play holyspark -> e125 sc=25.7
+R8.4 celestial: play celmend -> singer sc=4.0
+R8.4 melody: play sgcue -> mage sc=4.7
+R8.4 melody: play sgcleansing -> mage sc=3.7
+R8.4 melody: play sgpeptalk -> mage sc=2.5
+R8.5 -: STATE celestial 76/76 b0 inc8, melody 66/68 b0 inc16 | Scarab Queen 229/234 b21 {} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1} [Incubating ], Scarab Egg 15/15 {c3summon:1 weak:1} [Incubating ]
+R8.5 celestial: play wrathjudg -> e128 sc=49.3
+R8.5 celestial: play manabarrier -> singer sc=7.8
+R8.5 celestial: play holyspark -> e127 sc=5.6
+R8.5 celestial: play celmend -> singer sc=2.3
+R8.5 melody: play sgsoftchord -> singer sc=6.3
+R8.5 melody: play sgprelude -> mage sc=5.7
+R8.5 melody: play sgcue -> mage sc=4.7
+R8.6 -: STATE celestial 72/76 b0 inc23, melody 61/68 b0 inc5 | Scarab Queen 229/234 {} [Royal Mandible 16], Scarab Egg 9/15 {c3summon:1 weak:1} [Incubating ]
+R8.6 celestial: play eternalradiance -> mage sc=13.0
+R8.6 celestial: play celmend -> singer sc=14.5
+R8.6 celestial: play holyspark -> e127 sc=41.0
+R8.6 celestial: play sacredflame -> e119 sc=16.6
+R8.6 celestial: play guidinglight sc=1.6
+R8.6 celestial: play starlit -> e119 sc=4.4
+R8.6 melody: play sgloudnoise sc=16.7
+R8.6 melody: play sgcleansing -> mage sc=8.9
+R8.6 melody: play sgsoftchord -> mage sc=6.6
+R8.6 melody: play sgsoftchord -> mage sc=5.7
+R8.6 melody: play sgcue -> mage sc=4.7
+R8.7 -: STATE celestial 76/76 b0 inc0, melody 63/68 b0 inc3 | Scarab Queen 201/234 b29 {weak:1 radiance:5 strength:1} [Lay Eggs ]
+R8.7 celestial: play seraphicprot -> mage sc=8.1
+R8.7 celestial: play holyspark -> e119 sc=6.5
+R8.7 celestial: play manabarrier -> singer sc=3.9
+R8.7 celestial: play guidinglight sc=1.7
+R8.7 celestial: play celmend -> singer sc=5.1
+R8.7 celestial: play holyspark -> e119 sc=4.6
+R8.7 melody: play sgcue -> mage sc=4.7
+R8.7 melody: play sgcleansing -> singer sc=3.7
+R8.7 melody: play sgloudnoise sc=2.5
+R8.8 -: STATE celestial 76/76 b0 inc12, melody 68/68 b0 inc6 | Scarab Queen 196/234 b21 {weak:1 strength:1 ice:2} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1} [Incubating ], Scarab Egg 15/15 {c3summon:1 weak:1} [Incubating ]
+R8.8 celestial: play wrathjudg -> e133 sc=51.3
+R8.8 celestial: play manabarrier -> mage sc=7.2
+R8.8 celestial: play starlit -> mage sc=4.5
+R8.8 celestial: play celmend -> mage sc=6.0
+R8.8 celestial: play guidinglight sc=1.6
+R8.8 melody: play sgsoftchord -> singer sc=6.1
+R8.8 melody: play sgcue -> mage sc=4.7
+R8.8 melody: play sgpeptalk -> mage sc=2.5
+R8.9 -: STATE celestial 74/76 b0 inc18, melody 64/68 b0 inc5 | Scarab Queen 196/234 {weak:1 strength:1 ice:2} [Royal Mandible 16], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.9 celestial: play eternalradiance -> singer sc=11.5
+R8.9 celestial: play holyspark -> e119 sc=10.1
+R8.9 celestial: play holyspark -> e119 sc=7.4
+R8.9 celestial: play sacredflame -> e119 sc=4.4
+R8.9 celestial: play guidinglight sc=1.6
+R8.9 melody: play sgsoftchord -> mage sc=7.0
+R8.9 melody: play sgprelude -> mage sc=6.0
+R8.9 melody: play sgsoftchord -> mage sc=6.4
+R8.9 melody: play sgcue -> mage sc=4.7
+R8.9 melody: play sgpeptalk -> singer sc=2.5
+R8.9 melody: play sghum -> mage sc=1.7
+R8.10 -: STATE celestial 75/76 b0 inc12, melody 67/68 b0 inc4 | Royal Scarab 20/20 {c3summon:1 strength:1} [Pinch 6], Scarab Queen 170/234 b29 {weak:1 strength:1 ice:4} [Lay Eggs ]
+R8.10 celestial: play wrathjudg -> e136 sc=55.3
+R8.10 celestial: play starlit -> singer sc=12.8
+R8.10 celestial: play manabarrier -> singer sc=3.5
+R8.10 melody: play sgcleansing -> mage sc=5.0
+R8.10 melody: play sgcue -> mage sc=4.7
+R8.10 melody: play sghum -> mage sc=1.1
+R8.11 -: STATE celestial 73/76 b0 inc20, melody 68/68 b0 inc12 | Scarab Queen 170/234 b21 {strength:1 ice:4} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1 weak:1} [Incubating ], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.11 celestial: play seraphicprot -> mage sc=19.4
+R8.11 celestial: play manabarrier -> mage sc=7.8
+R8.11 celestial: play celmend -> mage sc=4.5
+R8.11 celestial: play celmend -> mage sc=7.2
+R8.11 celestial: play guidinglight sc=1.6
+R8.11 celestial: play wrathjudg -> e138 sc=48.3
+R8.11 melody: play sgloudnoise sc=28.1
+R8.11 melody: play sgwarmsound sc=7.3
+R8.11 melody: play sgcue -> mage sc=4.7
+R8.11 melody: play sgsoftchord -> singer sc=1.4
+R8.12 -: STATE celestial 76/76 b0 inc5, melody 68/68 b0 inc27 | Scarab Queen 170/234 {strength:1 ice:4} [Royal Mandible 16], Scarab Egg 15/15 {c3summon:1 weak:2} [Incubating ]
+R8.12 celestial: play manabarrier -> singer sc=9.2
+R8.12 celestial: play eternalradiance -> singer sc=6.6
+R8.12 celestial: play starlit -> mage sc=10.5
+R8.12 celestial: play holyspark -> e119 sc=7.4
+R8.12 melody: play sgcleansing -> mage sc=9.9
+R8.12 melody: play sgsoftchord -> singer sc=7.2
+R8.12 melody: play sgprelude -> singer sc=6.1
+R8.12 melody: play sgsoftchord -> singer sc=6.6
+R8.12 melody: play sgcue -> mage sc=4.7
+R8.13 -: STATE celestial 76/76 b0 inc9, melody 62/68 b0 inc3 | Royal Scarab 20/20 {c3summon:1 strength:1 weak:1} [Frenzied Bite 2], Scarab Queen 161/234 b29 {strength:1 ice:4} [Lay Eggs ]
+R8.13 celestial: play celmend -> singer sc=14.2
+R8.13 celestial: play holyspark -> e142 sc=13.1
+R8.13 celestial: play manabarrier -> mage sc=6.9
+R8.13 celestial: play guidinglight sc=2.9
+R8.13 celestial: play wrathjudg -> e119 sc=51.2
+R8.13 celestial: play manabarrier -> singer sc=2.4
+R8.13 melody: play sgcue -> mage sc=4.7
+R8.13 melody: play sgcleansing -> singer sc=3.0
+R8.13 melody: play sgwarmsound sc=2.1
+R8.14 -: STATE celestial 76/76 b0 inc31, melody 68/68 b0 inc11 | Royal Scarab 9/20 {c3summon:1 strength:1 ice:2} [Pinch 6], Scarab Queen 118/234 b21 {strength:1 ice:4} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1 weak:1} [Incubating ], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.14 celestial: play seraphicprot -> mage sc=25.1
+R8.14 celestial: play starlit -> mage sc=11.7
+R8.14 celestial: play sacredflame -> e142 sc=39.1
+R8.14 celestial: play guidinglight sc=1.7
+R8.14 celestial: play celmend -> e145 sc=6.4
+R8.14 melody: play sgloudnoise sc=32.2
+R8.14 melody: play sgsoftchord -> mage sc=6.2
+R8.14 melody: play sgsoftchord -> singer sc=6.2
+R8.14 melody: play sgcue -> mage sc=4.7
+R8.14 melody: play sgpeptalk -> singer sc=1.5
+R8.15 -: STATE celestial 76/76 b0 inc5, melody 68/68 b0 inc21 | Scarab Queen 118/234 {weak:1 strength:1 ice:4} [Royal Mandible 16], Scarab Egg 7/15 {c3summon:1 weak:1} [Incubating ], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.15 celestial: play wrathjudg -> e144 sc=51.2
+R8.15 celestial: play holyspark -> e145 sc=39.1
+R8.15 celestial: play holyspark -> e119 sc=9.4
+R8.15 celestial: play manabarrier -> singer sc=7.0
+R8.15 melody: play sgprelude -> singer sc=6.1
+R8.15 melody: play sgsoftchord -> singer sc=6.6
+R8.15 melody: play sgcue -> mage sc=4.7
+R8.15 melody: play sgpeptalk -> mage sc=2.5
+R8.16 -: STATE celestial 75/76 b0 inc3, melody 60/68 b0 inc4 | Scarab Queen 111/234 b29 {weak:1 strength:2 ice:6} [Lay Eggs ]
+R8.16 celestial: play starlit -> singer sc=9.7
+R8.16 celestial: play celmend -> singer sc=13.2
+R8.16 celestial: play sacredflame -> e119 sc=13.2
+R8.16 celestial: play manabarrier -> singer sc=4.7
+R8.16 celestial: play guidinglight sc=1.6
+R8.16 celestial: play seraphicprot -> mage sc=4.6
+R8.16 melody: play sgcue -> mage sc=4.7
+R8.16 melody: play sgloudnoise sc=2.5
+R8.16 melody: play sgsmallnote -> mage sc=1.0
+R8.16 melody: play sgsoftchord -> mage sc=0.5
+R8.17 -: STATE celestial 74/76 b0 inc17, melody 67/68 b0 inc11 | Scarab Queen 111/234 b21 {weak:1 strength:2 ice:6} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1 weak:1} [Incubating ], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.17 celestial: play wrathjudg -> e149 sc=51.3
+R8.17 celestial: play eternalradiance -> mage sc=7.9
+R8.17 celestial: play celmend -> singer sc=7.2
+R8.17 celestial: play celmend -> e150 sc=9.5
+R8.17 melody: play sgcleansing -> singer sc=6.9
+R8.17 melody: play sgsoftchord -> mage sc=6.8
+R8.17 melody: play sgsoftchord -> mage sc=6.4
+R8.17 melody: play sgprelude -> singer sc=5.7
+R8.17 melody: play sgcue -> mage sc=4.7
+R8.18 -: STATE celestial 74/76 b0 inc23, melody 63/68 b0 inc5 | Scarab Queen 111/234 {weak:1 strength:2 ice:6} [Royal Mandible 16], Scarab Egg 4/15 {c3summon:1} [Incubating ]
+R8.18 celestial: play holyspark -> e150 sc=39.2
+R8.18 celestial: play sacredflame -> e119 sc=5.6
+R8.18 celestial: play guidinglight sc=2.9
+R8.18 celestial: play manabarrier -> mage sc=7.2
+R8.18 celestial: play manabarrier -> mage sc=6.5
+R8.18 melody: play sgwarmsound sc=11.9
+R8.18 melody: play sgcue -> mage sc=4.7
+R8.18 melody: play sghum -> singer sc=4.3
+R8.18 melody: play sgsoftchord -> mage sc=3.6
+R8.19 -: STATE celestial 74/76 b0 inc3, melody 63/68 b0 inc3 | Scarab Queen 105/234 b29 {weak:1 strength:3 ice:6} [Lay Eggs ]
+R8.19 celestial: play starlit -> singer sc=9.5
+R8.19 celestial: play seraphicprot -> mage sc=7.6
+R8.19 celestial: play holyspark -> e119 sc=6.5
+R8.19 celestial: play holyspark -> e119 sc=4.7
+R8.19 celestial: play manabarrier -> singer sc=2.5
+R8.19 melody: play sgcue -> mage sc=4.7
+R8.19 melody: play sgloudnoise sc=2.5
+R8.19 melody: play sghum -> mage sc=2.2
+R8.19 melody: play sgsmallnote -> singer sc=1.5
+R8.19 melody: play sgsoftchord -> mage sc=0.5
+R8.20 -: STATE celestial 76/76 b0 inc19, melody 68/68 b0 inc10 | Scarab Queen 105/234 b21 {weak:2 strength:3 ice:8} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1} [Incubating ], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.20 celestial: play wrathjudg -> e155 sc=51.7
+R8.20 celestial: play celmend -> mage sc=7.2
+R8.20 celestial: play sacredflame -> e154 sc=50.9
+R8.20 celestial: play guidinglight sc=1.7
+R8.20 celestial: play guidinglight sc=1.6
+R8.20 celestial: play manabarrier -> mage sc=6.5
+R8.20 melody: play sgwarmsound sc=13.9
+R8.20 melody: play sgsoftchord -> mage sc=6.1
+R8.20 melody: play sgcue -> mage sc=4.7
+R8.20 melody: play sgcleansing -> singer sc=2.9
+R8.21 -: STATE celestial 72/76 b0 inc5, melody 65/68 b0 inc26 | Scarab Queen 105/234 {weak:2 strength:3 ice:8} [Royal Mandible 16]
+R8.21 celestial: play holyspark -> e119 sc=48.2
+R8.21 celestial: play wrathjudg -> e119 sc=24.4
+R8.21 celestial: play eternalradiance -> mage sc=8.6
+R8.21 celestial: play celmend -> singer sc=9.3
+R8.21 melody: play sgcleansing -> singer sc=9.9
+R8.21 melody: play sgcue -> mage sc=4.7
+R8.21 melody: play sgprelude -> mage sc=3.5
+R8.21 melody: play sgpeptalk -> mage sc=2.5
+R8.22 -: STATE celestial 76/76 b0 inc3, melody 68/68 b0 inc0 | Scarab Queen 78/234 {weak:3 strength:3} [Lay Eggs ]
+R8.22 celestial: play sacredflame -> e119 sc=7.6
+R8.22 celestial: play manabarrier -> mage sc=3.7
+R8.22 celestial: play guidinglight sc=2.9
+R8.22 celestial: play guidinglight sc=1.7
+R8.22 celestial: play starlit -> mage sc=4.4
+R8.22 celestial: play celmend -> mage sc=5.9
+R8.22 melody: play sgcue -> mage sc=4.7
+R8.22 melody: play sgloudnoise sc=2.5
+R8.23 -: STATE celestial 76/76 b0 inc11, melody 65/68 b0 inc19 | Scarab Queen 68/234 b21 {weak:4 strength:3} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1} [Incubating ], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.23 celestial: play eternalradiance -> singer sc=11.1
+R8.23 celestial: play holyspark -> e160 sc=8.6
+R8.23 celestial: play sacredflame -> e160 sc=40.7
+R8.23 celestial: play manabarrier -> singer sc=6.7
+R8.23 celestial: play guidinglight sc=1.6
+R8.23 melody: play sgsoftchord -> singer sc=6.6
+R8.23 melody: play sgsoftchord -> mage sc=6.4
+R8.23 melody: play sgloudnoise sc=5.1
+R8.23 melody: play sgcue -> mage sc=4.7
+R8.23 melody: play sgpeptalk -> mage sc=1.5
+R8.24 -: STATE celestial 75/76 b0 inc5, melody 64/68 b0 inc26 | Scarab Queen 68/234 {weak:5 strength:3} [Royal Mandible 16], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.24 celestial: play wrathjudg -> e159 sc=45.7
+R8.24 celestial: play seraphicprot -> singer sc=20.3
+R8.24 celestial: play celmend -> singer sc=11.2
+R8.24 celestial: play manabarrier -> singer sc=6.6
+R8.24 melody: play sgwarmsound sc=11.6
+R8.24 melody: play sgsoftchord -> singer sc=6.0
+R8.24 melody: play sgcue -> mage sc=4.7
+R8.24 melody: play sghum -> mage sc=0.6
+R8.25 -: STATE celestial 72/76 b0 inc3, melody 68/68 b0 inc3 | Scarab Queen 68/234 b29 {weak:5 strength:4} [Lay Eggs ]
+R8.25 celestial: play wrathjudg -> e119 sc=15.6
+R8.25 celestial: play starlit -> mage sc=8.9
+R8.25 celestial: play celmend -> mage sc=7.0
+R8.25 celestial: play holyspark -> e119 sc=10.5
+R8.25 celestial: play guidinglight sc=1.6
+R8.25 melody: play sgcleansing -> singer sc=6.6
+R8.25 melody: play sgcue -> mage sc=4.7
+R8.25 melody: play sgpeptalk -> mage sc=2.5
+R8.25 melody: play sgprelude -> mage sc=2.4
+R8.26 -: STATE celestial 76/76 b0 inc22, melody 68/68 b0 inc11 | Scarab Queen 60/234 b21 {weak:4 strength:4 ice:2} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1 weak:1} [Incubating ], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.26 celestial: play manabarrier -> mage sc=8.5
+R8.26 celestial: play celmend -> mage sc=7.2
+R8.26 celestial: play guidinglight sc=2.9
+R8.26 celestial: play sacredflame -> e164 sc=47.2
+R8.26 celestial: play holyspark -> e165 sc=7.3
+R8.26 melody: play sgwarmsound sc=14.3
+R8.26 melody: play sgsoftchord -> mage sc=6.4
+R8.26 melody: play sgcue -> mage sc=4.7
+R8.26 melody: play sgloudnoise sc=2.4
+R8.27 -: STATE celestial 71/76 b0 inc29, melody 60/68 b0 inc5 | Scarab Queen 60/234 {weak:5 strength:4 ice:2} [Royal Mandible 16], Scarab Egg 6/15 {c3summon:1 weak:1} [Incubating ]
+R8.27 celestial: play wrathjudg -> e165 sc=38.6
+R8.27 celestial: play seraphicprot -> mage sc=22.8
+R8.27 celestial: play starlit -> mage sc=8.4
+R8.27 celestial: play holyspark -> e119 sc=4.4
+R8.27 melody: play sgsmallnote -> singer sc=9.0
+R8.27 melody: play sgsoftchord -> mage sc=7.0
+R8.27 melody: play sgsoftchord -> mage sc=6.7
+R8.27 melody: play sgprelude -> mage sc=5.8
+R8.27 melody: play sgcue -> mage sc=4.7
+R8.27 melody: play sghum -> mage sc=1.8
+R8.28 -: STATE celestial 72/76 b0 inc3, melody 64/68 b0 inc3 | Scarab Queen 54/234 b29 {weak:5 strength:5 ice:2} [Lay Eggs ]
+R8.28 celestial: play eternalradiance -> singer sc=11.9
+R8.28 celestial: play celmend -> mage sc=11.5
+R8.28 celestial: play manabarrier -> singer sc=3.7
+R8.28 celestial: play manabarrier -> mage sc=2.5
+R8.28 celestial: play guidinglight sc=1.6
+R8.28 celestial: play sacredflame -> e119 sc=6.0
+R8.28 melody: play sgcue -> mage sc=4.7
+R8.28 melody: play sgcleansing -> mage sc=3.0
+R8.28 melody: play sgpeptalk -> mage sc=2.5
+R8.29 -: STATE celestial 76/76 b0 inc24, melody 68/68 b0 inc13 | Scarab Queen 54/234 b21 {weak:4 strength:5 ice:2} [Acid Spray 14], Scarab Egg 15/15 {c3summon:1 weak:1} [Incubating ], Scarab Egg 15/15 {c3summon:1} [Incubating ]
+R8.29 celestial: play eternalradiance -> mage sc=13.1
+R8.29 celestial: play celmend -> e169 sc=48.6
+R8.29 celestial: play sacredflame -> e170 sc=47.1
+R8.29 celestial: play holyspark -> e119 sc=8.1
+R8.29 melody: play sgsoftchord -> mage sc=7.3
+R8.29 melody: play sgsoftchord -> mage sc=7.0
+R8.29 melody: play sgprelude -> mage sc=6.0
+R8.29 melody: play sgcue -> mage sc=4.7
+R8.29 melody: play sgcleansing -> singer sc=3.7
+R8.29 melody: play sgpeptalk -> mage sc=2.0
+R8.30 -: STATE celestial 69/76 b0 inc33, melody 60/68 b0 inc5 | Scarab Queen 54/234 {weak:4 strength:5 ice:4} [Royal Mandible 16]
+R8.30 celestial: play celmend -> mage sc=17.2
+R8.30 celestial: play starlit -> e119 sc=9.7
+R8.30 celestial: play manabarrier -> mage sc=9.2
+R8.30 celestial: play guidinglight sc=2.9
+R8.30 celestial: play wrathjudg -> e119 sc=372.2
+R8.30 celestial: pick c3_slowsunrise
+R8.30 melody: pick sgsmallnote
+R9.1 -: STATE celestial 75/76 b0 inc6, melody 60/68 b0 inc19 | Scarab Shieldback 86/86 {weak:1} [Click Taunt ], Needle Cactus 50/50 {} [Needle Shot 16], Aloe Healer 44/44 {} [Sap Splash 6]
+R9.1 celestial: play eternalradiance -> singer sc=12.2
+R9.1 celestial: play starlit -> singer sc=8.5
+R9.1 celestial: play celmend -> singer sc=7.3
+R9.1 celestial: play manabarrier -> singer sc=6.7
+R9.1 melody: play sgloudnoise sc=26.7
+R9.1 melody: play sgsoftchord -> singer sc=6.2
+R9.1 melody: play sgcue -> mage sc=4.7
+R9.1 melody: play sghum -> mage sc=1.2
+R9.2 -: STATE celestial 72/76 b0 inc25, melody 68/68 b0 inc6 | Scarab Shieldback 86/86 b9 {weak:1 etaunt:1} [Horn Charge 16], Needle Cactus 50/50 {weak:1} [Needle Shot 16], Aloe Healer 44/44 {} [Sap Splash 6]
+R9.2 celestial: play seraphicprot -> mage sc=22.2
+R9.2 celestial: play wrathjudg -> e177 sc=10.0
+R9.2 celestial: play holyspark -> e177 sc=4.4
+R9.2 celestial: play holyspark -> e177 sc=3.4
+R9.2 melody: play sganthem sc=18.3
+R9.2 melody: play sgwarmsound sc=13.0
+R9.2 melody: play sgcue -> mage sc=4.7
+R9.2 melody: play sgsoftchord -> mage sc=2.7
+R9.2 melody: play sgcleansing -> singer sc=2.0
+R9.2 melody: play sgprelude -> mage sc=1.9
+R9.3 -: STATE celestial 72/76 b0 inc18, melody 68/68 b0 inc12 | Scarab Shieldback 70/86 {ice:2} [Click Taunt ], Needle Cactus 50/50 {} [Long Needle 16], Aloe Healer 44/44 {weak:1} [Sap Splash 6]
+R9.3 celestial: play manabarrier -> mage sc=8.5
+R9.3 celestial: play celmend -> mage sc=6.0
+R9.3 celestial: play c3_slowsunrise -> mage sc=8.4
+R9.3 celestial: play celestialbond -> mage sc=1.8
+R9.3 melody: play sgsoftchord -> singer sc=6.6
+R9.3 melody: play sgprelude -> mage sc=5.9
+R9.3 melody: play sgcue -> mage sc=4.7
+R9.4 -: STATE celestial 66/76 b0 inc7, melody 62/68 b0 inc16 | Scarab Shieldback 70/86 b9 {ice:2 etaunt:1} [Carapace ], Needle Cactus 50/50 {weak:1} [Long Needle 16], Aloe Healer 44/44 {} [Sap Splash 6]
+R9.4 celestial: play starlit -> mage sc=17.8
+R9.4 celestial: play holyspark -> e177 sc=21.3
+R9.4 celestial: play seraphicprot -> singer sc=14.9
+R9.4 celestial: play celmend -> e177 sc=6.5
+R9.4 melody: play sgreverb sc=18.6
+R9.4 melody: play sgsoftchord -> singer sc=5.7
+R9.4 melody: play sgsoftchord -> mage sc=5.7
+R9.4 melody: play sgcue -> mage sc=4.7
+R9.5 -: STATE celestial 76/76 b0 inc18, melody 66/68 b0 inc0 | Scarab Shieldback 45/86 b13 {weak:1 ice:2 burn:5 bulwark:25} [Click Taunt ], Needle Cactus 50/50 {} [Needle Shot 16], Aloe Healer 44/44 {} [Cool Gel ]
+R9.5 celestial: play eternalradiance -> singer sc=9.6
+R9.5 celestial: play celmend -> mage sc=9.2
+R9.5 celestial: play holyspark -> e178 sc=18.6
+R9.5 celestial: play guidinglight sc=1.7
+R9.5 celestial: play manabarrier -> mage sc=6.4
+R9.5 celestial: play guidinglight sc=1.6
+R9.5 melody: play sgloudnoise sc=21.0
+R9.5 melody: play sgcue -> mage sc=4.7
+R9.5 melody: play sgwarmsound sc=4.1
+R9.5 melody: play sgcleansing -> singer sc=2.0
+R9.6 -: STATE celestial 76/76 b0 inc21, melody 68/68 b0 inc14 | Scarab Shieldback 40/86 b9 {ice:2 burn:4 etaunt:1} [Carapace ], Needle Cactus 50/50 {} [Long Needle 16], Aloe Healer 21/44 b6 {weak:1 ice:2} [Sap Splash 6]
+R9.6 celestial: play holyspark -> e177 sc=12.4
+R9.6 celestial: play c3_slowsunrise -> mage sc=9.6
+R9.6 celestial: play sacredflame -> e177 sc=15.4
+R9.6 celestial: play celmend -> e177 sc=9.5
+R9.6 celestial: play manabarrier -> mage sc=6.6
+R9.6 melody: play sgsoftchord -> singer sc=6.7
+R9.6 melody: play sgsoftchord -> mage sc=6.7
+R9.6 melody: play sgprelude -> mage sc=5.8
+R9.6 melody: play sgcue -> mage sc=4.7
+R9.6 melody: play sgpeptalk -> mage sc=2.5
+R9.7 -: STATE celestial 76/76 b0 inc13, melody 60/68 b0 inc7 | Needle Cactus 50/50 {weak:1} [Long Needle 16], Aloe Healer 21/44 {ice:2} [Soothing Sap ]
+R9.7 celestial: play wrathjudg -> e178 sc=31.1
+R9.7 celestial: play eternalradiance -> singer sc=16.2
+R9.7 celestial: play holyspark -> e179 sc=7.4
+R9.7 celestial: play guidinglight sc=1.7
+R9.7 melody: play sgsoftchord -> mage sc=6.6
+R9.7 melody: play sgcue -> mage sc=4.7
+R9.7 melody: play sghum -> singer sc=4.6
+R9.8 -: STATE celestial 69/76 b0 inc13, melody 68/68 b0 inc7 | Needle Cactus 41/50 {weak:1} [Long Needle 16]
+R9.8 celestial: play starlit -> mage sc=18.0
+R9.8 celestial: play seraphicprot -> mage sc=14.2
+R9.8 celestial: play celmend -> e179 sc=11.5
+R9.8 celestial: play celmend -> e179 sc=6.5
+R9.8 celestial: play manabarrier -> mage sc=5.8
+R9.8 melody: play sgprelude -> singer sc=5.7
+R9.8 melody: play sgsoftchord -> singer sc=5.0
+R9.8 melody: play sgcue -> mage sc=4.7
+R9.8 melody: play sgsmallnote -> mage sc=4.2
+R9.8 melody: play sgpeptalk -> mage sc=2.0
+R9.9 -: STATE celestial 76/76 b0 inc13, melody 68/68 b0 inc7 | Needle Cactus 16/50 {weak:1} [Long Needle 16]
+R9.9 celestial: play holyspark -> e179 sc=319.1
+R9.9 celestial: pick litanylight
+R9.9 melody: pick sgbacking
+R10.1 -: STATE celestial 76/76 b0 inc0, melody 68/68 b0 inc0 | Khepri, the Sun Devourer 357/357 {sundial:1 weak:1} [Rising Sun ]
+R10.1 celestial: play wrathjudg -> e193 sc=12.4
+R10.1 celestial: play holyspark -> e193 sc=4.4
+R10.1 melody: play sgcue -> mage sc=4.7
+R10.1 melody: play sgpeptalk -> mage sc=2.5
+R10.1 melody: play sgprelude -> mage sc=0.5
+R10.2 -: STATE celestial 76/76 b0 inc25, melody 65/68 b0 inc13 | Khepri, the Sun Devourer 340/357 b39 {sundial:1 weak:1 ice:2 sunRad:2} [Solar Beam 37]
+R10.2 celestial: play seraphicprot -> mage sc=22.0
+R10.2 celestial: play eternalradiance -> singer sc=10.8
+R10.2 celestial: play manabarrier -> singer sc=7.4
+R10.2 celestial: play celestialbond -> mage sc=1.8
+R10.2 celestial: play celmend -> mage sc=1.9
+R10.2 melody: play sganthem sc=18.3
+R10.2 melody: play sgsoftchord -> mage sc=6.6
+R10.2 melody: play sgsoftchord -> mage sc=6.3
+R10.2 melody: play sgcue -> mage sc=4.7
+R10.2 melody: play sgcleansing -> mage sc=1.2
+R10.3 -: STATE celestial 71/76 b0 inc16, melody 64/68 b0 inc16 | Khepri, the Sun Devourer 340/357 {sundial:1 weak:1 ice:2 sunRad:3} [Sun Flare 24]
+R10.3 celestial: play holyspark -> e193 sc=22.0
+R10.3 celestial: play litanylight -> mage sc=14.9
+R10.3 celestial: play starlit -> singer sc=14.4
+R10.3 celestial: play celmend -> e193 sc=31.5
+R10.3 celestial: play guidinglight sc=1.6
+R10.3 melody: play sgsoftchord -> singer sc=7.0
+R10.3 melody: play sgcue -> mage sc=4.7
+R10.3 melody: play sgpeptalk -> mage sc=2.5
+R10.3 melody: play sghum -> singer sc=1.3
+R10.4 -: STATE celestial 58/76 b0 inc17, melody 62/68 b0 inc0 | Khepri, the Sun Devourer 275/357 {sundial:1 weak:1 ice:2 sunRad:3 burn:5} [Sunset 24]
+R10.4 celestial: play litanylight -> mage sc=33.8
+R10.4 celestial: play wrathjudg -> e193 sc=20.2
+R10.4 celestial: play celmend -> singer sc=12.3
+R10.4 celestial: play manabarrier -> mage sc=6.4
+R10.4 melody: play sgcue -> mage sc=4.7
+R10.4 melody: play sgsoftchord -> mage sc=4.3
+R10.4 melody: play sgreverb sc=0.9
+R10.5 -: STATE celestial 57/76 b0 inc60, melody 68/68 b0 inc0 | Sun-Roller 19/19 {c3summon:1 sunless:1} [Pinch 6], Sun-Roller 19/19 {c3summon:1 sunless:1 weak:1} [Frenzied Bite 2], Khepri, the Sun Devourer 238/357 b71 {sundial:1} [Emerge 43]
+R10.5 celestial: play seraphicprot -> mage sc=114.7
+R10.5 celestial: play celmend -> mage sc=15.7
+R10.5 celestial: play starlit -> mage sc=18.0
+R10.5 celestial: play holyspark -> e198 sc=39.9
+R10.5 celestial: play manabarrier -> mage sc=8.5
+R10.5 melody: play sgloudnoise sc=35.4
+R10.5 melody: play sgwarmsound sc=5.5
+R10.5 melody: play sgcue -> mage sc=4.7
+R10.5 melody: play sgsoftchord -> mage sc=3.1
+R10.5 melody: play sgprelude -> mage sc=2.1
+R10.6 -: STATE celestial 69/76 b0 inc5, melody 68/68 b0 inc26 | Sun-Roller 19/19 {c3summon:1 weak:1} [Pinch 6], Khepri, the Sun Devourer 238/357 {sundial:1 weak:1 sunRad:1} [Solar Beam 35]
+R10.6 celestial: play seraphicprot -> singer sc=23.3
+R10.6 celestial: play eternalradiance -> mage sc=11.9
+R10.6 celestial: play celmend -> mage sc=11.3
+R10.6 celestial: play holyspark -> e199 sc=33.2
+R10.6 melody: play sgsoftchord -> singer sc=6.7
+R10.6 melody: play sgprelude -> singer sc=5.8
+R10.6 melody: play sgsoftchord -> singer sc=6.1
+R10.6 melody: play sgcue -> mage sc=4.7
+R10.6 melody: play sgpeptalk -> mage sc=2.5
+R10.7 -: STATE celestial 76/76 b0 inc17, melody 66/68 b0 inc17 | Khepri, the Sun Devourer 238/357 {sundial:1 weak:1 sunRad:2} [Sun Flare 22]
+R10.7 celestial: play holyspark -> e193 sc=9.6
+R10.7 celestial: play litanylight -> mage sc=8.6
+R10.7 celestial: play starlit -> singer sc=13.1
+R10.7 celestial: play guidinglight sc=1.7
+R10.7 celestial: play sacredflame -> e193 sc=22.2
+R10.7 melody: play sgwarmsound sc=15.0
+R10.7 melody: play sgsoftchord -> singer sc=6.5
+R10.7 melody: play sgcue -> mage sc=4.7
+R10.7 melody: play sgcleansing -> mage sc=1.2
+R10.8 -: STATE celestial 68/76 b0 inc0, melody 61/68 b0 inc0 | Khepri, the Sun Devourer 192/357 {sundial:1 weak:1 sunRad:2 ice:2} [Sand Tomb ]
+R10.8 celestial: play wrathjudg -> e193 sc=28.9
+R10.8 celestial: play starlit -> mage sc=17.0
+R10.8 celestial: play holyspark -> e193 sc=16.4
+R10.8 celestial: play celmend -> e193 sc=9.5
+R10.8 melody: play sgsmallnote -> singer sc=7.4
+R10.8 melody: play sgsmallnote -> mage sc=5.2
+R10.8 melody: play sgcue -> mage sc=4.7
+R10.8 melody: play sgpeptalk -> mage sc=2.0
+R10.9 -: STATE celestial 76/76 b0 inc35, melody 68/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:1 ice:4 intangible:1} [Emerge 43]
+R10.9 celestial: play eternalradiance -> mage sc=15.6
+R10.9 celestial: play manabarrier -> mage sc=9.3
+R10.9 celestial: play guidinglight sc=2.9
+R10.9 celestial: play guidinglight sc=1.7
+R10.9 celestial: play seraphicprot -> mage sc=25.2
+R10.9 melody: play sgcue -> mage sc=4.7
+R10.9 melody: play sgsoftchord -> mage sc=4.5
+R10.9 melody: play sgcleansing -> mage sc=1.7
+R10.10 -: STATE celestial 75/76 b0 inc29, melody 65/68 b0 inc15 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:1 ice:4} [Solar Beam 34]
+R10.10 celestial: play manabarrier -> mage sc=9.2
+R10.10 celestial: play litanylight -> mage sc=7.9
+R10.10 celestial: play celmend -> singer sc=9.8
+R10.10 melody: play sgwarmsound sc=15.3
+R10.10 melody: play sgsoftchord -> mage sc=6.3
+R10.10 melody: play sgsoftchord -> mage sc=6.0
+R10.10 melody: play sgcue -> mage sc=4.7
+R10.10 melody: play sgprelude -> singer sc=4.1
+R10.11 -: STATE celestial 72/76 b0 inc17, melody 61/68 b0 inc17 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:1 ice:4 sunRad:1} [Sun Flare 20]
+R10.11 celestial: play eternalradiance -> singer sc=13.0
+R10.11 celestial: play c3_slowsunrise -> mage sc=11.6
+R10.11 celestial: play manabarrier -> singer sc=8.0
+R10.11 celestial: play guidinglight sc=1.7
+R10.11 celestial: play guidinglight sc=1.6
+R10.11 melody: play sgbacking sc=8.4
+R10.11 melody: play sgcue -> mage sc=4.7
+R10.11 melody: play sgpeptalk -> mage sc=2.0
+R10.11 melody: play sgcleansing -> mage sc=1.2
+R10.12 -: STATE celestial 62/76 b0 inc0, melody 57/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:1 ice:4 sunRad:1} [Sand Tomb ]
+R10.12 celestial: play starlit -> mage sc=15.7
+R10.12 celestial: play guidinglight sc=3.4
+R10.12 melody: play sgsmallnote -> singer sc=9.9
+R10.12 melody: play sghum -> mage sc=4.6
+R10.12 melody: play sgcue -> mage sc=3.0
+R10.13 -: STATE celestial 74/76 b0 inc40, melody 67/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:1 ice:4 intangible:1} [Emerge 43]
+R10.13 celestial: play eternalradiance -> mage sc=17.0
+R10.13 celestial: play guidinglight sc=3.4
+R10.13 celestial: play seraphicprot -> mage sc=34.4
+R10.13 melody: play sgsoftchord -> mage sc=5.1
+R10.13 melody: play sgcue -> mage sc=3.0
+R10.13 melody: play sgpeptalk -> mage sc=2.5
+R10.13 melody: play sgloudnoise sc=1.5
+R10.14 -: STATE celestial 73/76 b0 inc32, melody 68/68 b0 inc16 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:2 ice:4} [Solar Beam 34]
+R10.14 celestial: play celmend -> mage sc=12.2
+R10.14 celestial: play manabarrier -> mage sc=9.4
+R10.14 celestial: play guidinglight sc=3.4
+R10.14 melody: play sgwarmsound sc=15.6
+R10.14 melody: play sgprelude -> mage sc=5.7
+R10.14 melody: play sgcue -> mage sc=3.0
+R10.14 melody: play sgcleansing -> mage sc=1.2
+R10.15 -: STATE celestial 68/76 b0 inc19, melody 57/68 b0 inc19 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:2 ice:4 sunRad:1} [Sun Flare 20]
+R10.15 celestial: play seraphicprot -> singer sc=20.8
+R10.15 celestial: play eternalradiance -> mage sc=13.0
+R10.15 celestial: play starlit -> singer sc=16.1
+R10.15 celestial: play guidinglight sc=2.9
+R10.15 celestial: play manabarrier -> mage sc=8.0
+R10.15 melody: play sgwarmsound sc=15.1
+R10.15 melody: play sgsmallnote -> singer sc=8.5
+R10.15 melody: play sgsoftchord -> mage sc=5.9
+R10.15 melody: play sgcue -> mage sc=3.5
+R10.15 melody: play sgsoftchord -> singer sc=3.3
+R10.15 melody: play sghum -> mage sc=2.6
+R10.16 -: STATE celestial 76/76 b0 inc0, melody 68/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:2 ice:4 sunRad:1} [Sand Tomb ]
+R10.16 celestial: play eternalradiance -> mage sc=13.6
+R10.16 melody: play sgcue -> mage sc=3.0
+R10.16 melody: play sgpeptalk -> mage sc=2.5
+R10.17 -: STATE celestial 76/76 b0 inc43, melody 68/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:2 ice:4 intangible:1} [Emerge 43]
+R10.17 celestial: play seraphicprot -> mage sc=36.9
+R10.17 celestial: play starlit -> mage sc=12.2
+R10.17 celestial: play guidinglight sc=3.4
+R10.17 celestial: play manabarrier -> mage sc=8.7
+R10.17 celestial: play manabarrier -> mage sc=7.6
+R10.17 melody: play sgsoftchord -> mage sc=4.4
+R10.17 melody: play sgprelude -> mage sc=3.6
+R10.17 melody: play sgcue -> mage sc=3.5
+R10.18 -: STATE celestial 76/76 b0 inc34, melody 68/68 b0 inc17 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:2 ice:4} [Solar Beam 34]
+R10.18 celestial: play starlit -> mage sc=6.2
+R10.18 celestial: play c3_slowsunrise -> mage sc=12.1
+R10.18 melody: play sgwarmsound sc=16.0
+R10.18 melody: play sgcue -> mage sc=3.0
+R10.18 melody: play sgcleansing -> mage sc=1.2
+R10.19 -: STATE celestial 57/76 b0 inc21, melody 56/68 b0 inc21 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:2 ice:4 sunRad:1} [Sun Flare 20]
+R10.19 celestial: play litanylight -> mage sc=29.2
+R10.19 celestial: play seraphicprot -> singer sc=21.4
+R10.19 celestial: play eternalradiance -> singer sc=18.5
+R10.19 celestial: play guidinglight sc=2.9
+R10.19 celestial: play guidinglight sc=1.6
+R10.19 celestial: play manabarrier -> singer sc=6.7
+R10.19 melody: play sgsmallnote -> singer sc=9.2
+R10.19 melody: play sgsoftchord -> mage sc=7.1
+R10.19 melody: play sgsoftchord -> mage sc=6.8
+R10.19 melody: play sgcue -> mage sc=4.7
+R10.20 -: STATE celestial 72/76 b0 inc0, melody 65/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:2 ice:4 sunRad:1} [Sand Tomb ]
+R10.20 celestial: play starlit -> mage sc=15.3
+R10.20 melody: play sgsmallnote -> singer sc=3.1
+R10.20 melody: play sgcue -> mage sc=3.0
+R10.21 -: STATE celestial 76/76 b0 inc46, melody 68/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:2 ice:4 intangible:1} [Emerge 43]
+R10.21 celestial: play starlit -> mage sc=12.2
+R10.21 celestial: play manabarrier -> mage sc=11.6
+R10.21 melody: play sgsoftchord -> mage sc=6.7
+R10.21 melody: play sgcue -> mage sc=3.0
+R10.21 melody: play sgloudnoise sc=2.0
+R10.21 melody: play sgcleansing -> mage sc=1.2
+R10.22 -: STATE celestial 53/76 b0 inc39, melody 68/68 b0 inc20 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:3 ice:4} [Solar Beam 34]
+R10.22 celestial: play litanylight -> mage sc=56.4
+R10.22 celestial: play manabarrier -> mage sc=10.8
+R10.22 celestial: play guidinglight sc=3.4
+R10.22 celestial: play seraphicprot -> mage sc=32.6
+R10.22 celestial: play guidinglight sc=2.8
+R10.22 melody: play sgsoftchord -> singer sc=7.2
+R10.22 melody: play sgsoftchord -> mage sc=6.9
+R10.22 melody: play sghum -> mage sc=3.6
+R10.22 melody: play sgcue -> mage sc=3.5
+R10.22 melody: play sgpeptalk -> mage sc=2.5
+R10.23 -: STATE celestial 68/76 b0 inc23, melody 52/68 b0 inc23 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:3 ice:4 sunRad:1} [Sun Flare 20]
+R10.23 celestial: play litanylight -> singer sc=26.4
+R10.23 celestial: play starlit -> mage sc=16.5
+R10.23 celestial: play manabarrier -> mage sc=9.0
+R10.23 melody: play sgsmallnote -> mage sc=6.3
+R10.23 melody: play sgcue -> mage sc=3.0
+R10.23 melody: play sgloudnoise sc=2.0
+R10.23 melody: play sgcleansing -> mage sc=1.2
+R10.24 -: STATE celestial 58/76 b0 inc0, melody 41/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:4 ice:4 sunRad:1} [Sand Tomb ]
+R10.24 celestial: play litanylight -> singer sc=26.9
+R10.24 celestial: play celmend -> mage sc=14.9
+R10.24 celestial: play seraphicprot -> mage sc=8.1
+R10.24 celestial: play guidinglight sc=2.9
+R10.24 melody: play sgsmallnote -> mage sc=9.9
+R10.24 melody: play sgsmallnote -> singer sc=7.4
+R10.24 melody: play sgcue -> mage sc=3.5
+R10.24 melody: play sgprelude -> singer sc=0.5
+R10.24 melody: play sgsmallnote -> mage sc=2.1
+R10.25 -: STATE celestial 76/76 b0 inc51, melody 68/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:4 ice:4 intangible:1} [Emerge 43]
+R10.25 celestial: play manabarrier -> mage sc=13.1
+R10.25 celestial: play starlit -> mage sc=6.2
+R10.25 celestial: play c3_slowsunrise -> mage sc=12.1
+R10.25 celestial: play guidinglight sc=3.4
+R10.25 celestial: play seraphicprot -> mage sc=42.1
+R10.25 melody: play sgsoftchord -> mage sc=5.1
+R10.25 melody: play sgsoftchord -> mage sc=4.7
+R10.25 melody: play sgcue -> mage sc=3.5
+R10.25 melody: play sgpeptalk -> mage sc=2.5
+R10.26 -: STATE celestial 68/76 b0 inc0, melody 65/68 b0 inc41 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:4 ice:4} [Solar Beam 34]
+R10.26 celestial: play manabarrier -> singer sc=12.5
+R10.26 celestial: play starlit -> singer sc=11.3
+R10.26 celestial: play litanylight -> mage sc=16.0
+R10.26 celestial: play guidinglight sc=2.9
+R10.26 celestial: play manabarrier -> singer sc=9.7
+R10.26 melody: play sgsoftchord -> singer sc=8.0
+R10.26 melody: play sgcue -> mage sc=3.5
+R10.26 melody: play sgloudnoise sc=2.5
+R10.26 melody: play sgcleansing -> mage sc=1.7
+R10.26 melody: play sgsoftchord -> singer sc=7.0
+R10.27 -: STATE celestial 76/76 b0 inc24, melody 51/68 b0 inc24 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:5 ice:4 sunRad:1} [Sun Flare 20]
+R10.27 celestial: play eternalradiance -> singer sc=20.9
+R10.27 celestial: play guidinglight sc=3.4
+R10.27 celestial: play seraphicprot -> singer sc=24.7
+R10.27 celestial: play guidinglight sc=2.9
+R10.27 celestial: play manabarrier -> singer sc=7.3
+R10.27 melody: play sgsmallnote -> singer sc=12.3
+R10.27 melody: play sgsoftchord -> mage sc=7.3
+R10.27 melody: play sgprelude -> mage sc=6.2
+R10.27 melody: play sgcue -> mage sc=4.7
+R10.27 melody: play sgsmallnote -> singer sc=2.9
+R10.28 -: STATE celestial 66/76 b0 inc0, melody 67/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:5 ice:4 sunRad:1} [Sand Tomb ]
+R10.28 celestial: play litanylight -> mage sc=18.3
+R10.28 melody: play sgcue -> mage sc=3.0
+R10.28 melody: play sgcleansing -> mage sc=1.7
+R10.28 melody: play sghum -> singer sc=1.1
+R10.29 -: STATE celestial 76/76 b0 inc55, melody 68/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:5 ice:4 intangible:1} [Emerge 43]
+R10.29 celestial: play manabarrier -> mage sc=16.5
+R10.29 celestial: play starlit -> mage sc=12.2
+R10.29 celestial: play guidinglight sc=3.4
+R10.29 celestial: play manabarrier -> mage sc=12.4
+R10.29 melody: play sgsoftchord -> mage sc=7.2
+R10.29 melody: play sgcue -> mage sc=3.0
+R10.29 melody: play sgloudnoise sc=2.5
+R10.30 -: STATE celestial 38/76 b0 inc0, melody 68/68 b0 inc43 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:6 ice:4} [Solar Beam 34]
+R10.30 celestial: play seraphicprot -> singer sc=39.2
+R10.30 celestial: play eternalradiance -> mage sc=19.8
+R10.30 celestial: play guidinglight sc=3.4
+R10.30 celestial: play seraphicprot -> mage sc=5.3
+R10.30 melody: play sgsmallnote -> mage sc=12.9
+R10.30 melody: play sgwarmsound sc=8.6
+R10.30 melody: play sgsoftchord -> singer sc=6.7
+R10.30 melody: play sgprelude -> singer sc=5.3
+R10.30 melody: play sgcue -> mage sc=4.7
+R10.31 -: STATE celestial 58/76 b0 inc27, melody 61/68 b0 inc27 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:6 ice:4 sunRad:1} [Sun Flare 20]
+R10.31 celestial: play celmend -> mage sc=12.1
+R10.31 celestial: play celmend -> mage sc=17.1
+R10.31 celestial: play manabarrier -> singer sc=10.2
+R10.31 celestial: play guidinglight sc=2.9
+R10.31 celestial: play manabarrier -> mage sc=9.0
+R10.31 melody: play sgsmallnote -> singer sc=9.7
+R10.31 melody: play sgsoftchord -> mage sc=7.6
+R10.31 melody: play sghum -> mage sc=5.2
+R10.31 melody: play sgcue -> mage sc=3.5
+R10.31 melody: play sghum -> mage sc=2.6
+R10.32 -: STATE celestial 60/76 b0 inc0, melody 43/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:6 ice:4 sunRad:1} [Sand Tomb ]
+R10.32 celestial: play starlit -> singer sc=10.3
+R10.32 celestial: play c3_slowsunrise -> mage sc=12.1
+R10.32 celestial: play guidinglight sc=3.4
+R10.32 celestial: play seraphicprot -> mage sc=7.1
+R10.32 celestial: play guidinglight sc=1.6
+R10.32 melody: play sgsmallnote -> singer sc=11.4
+R10.32 melody: play sgbacking sc=8.7
+R10.32 melody: play sgcue -> mage sc=4.7
+R10.32 melody: play sgcleansing -> mage sc=1.2
+R10.32 melody: play sghum -> mage sc=2.9
+R10.33 -: STATE celestial 73/76 b0 inc57, melody 62/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:6 ice:4 intangible:1} [Emerge 43]
+R10.33 celestial: play eternalradiance -> mage sc=22.8
+R10.33 melody: play sgwarmsound sc=12.9
+R10.33 melody: play sgsoftchord -> mage sc=7.3
+R10.33 melody: play sgcue -> mage sc=3.0
+R10.33 melody: play sghum -> singer sc=2.6
+R10.34 -: STATE celestial 39/76 b0 inc0, melody 68/68 b0 inc47 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:6 ice:4} [Solar Beam 34]
+R10.34 celestial: play litanylight -> mage sc=35.4
+R10.34 celestial: play manabarrier -> singer sc=13.8
+R10.34 celestial: play guidinglight sc=3.4
+R10.34 celestial: play manabarrier -> singer sc=11.6
+R10.34 melody: play sgsmallnote -> mage sc=11.6
+R10.34 melody: play sgsoftchord -> singer sc=8.7
+R10.34 melody: play sgsmallnote -> mage sc=7.3
+R10.34 melody: play sgcue -> mage sc=3.0
+R10.34 melody: play sgpeptalk -> mage sc=1.5
+R10.35 -: STATE celestial 76/76 b0 inc28, melody 34/68 b0 inc28 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:6 ice:4 sunRad:1} [Sun Flare 20]
+R10.35 celestial: play celmend -> singer sc=29.4
+R10.35 celestial: play celmend -> singer sc=27.7
+R10.35 celestial: play guidinglight sc=3.4
+R10.35 celestial: play seraphicprot -> singer sc=36.1
+R10.35 melody: play sgsmallnote -> singer sc=14.2
+R10.35 melody: play sgsoftchord -> singer sc=7.9
+R10.35 melody: play sghum -> singer sc=5.4
+R10.35 melody: play sgcue -> mage sc=3.0
+R10.35 melody: play sgbacking sc=2.1
+R10.36 -: STATE celestial 57/76 b0 inc0, melody 52/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:6 ice:4 sunRad:1} [Sand Tomb ]
+R10.36 celestial: play litanylight -> mage sc=23.0
+R10.36 celestial: play starlit -> singer sc=15.9
+R10.36 melody: play sghum -> singer sc=4.8
+R10.36 melody: play sgcue -> mage sc=3.0
+R10.36 melody: play sgloudnoise sc=2.0
+R10.37 -: STATE celestial 76/76 b0 inc63, melody 62/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 intangible:1} [Emerge 43]
+R10.37 celestial: play manabarrier -> mage sc=20.9
+R10.37 celestial: play manabarrier -> mage sc=16.1
+R10.37 celestial: play celmend -> singer sc=8.0
+R10.37 celestial: play c3_slowsunrise -> mage sc=12.1
+R10.37 celestial: play guidinglight sc=2.8
+R10.37 celestial: play guidinglight sc=2.8
+R10.37 celestial: play seraphicprot -> mage sc=50.5
+R10.37 melody: play sgwarmsound sc=6.5
+R10.37 melody: play sgcue -> mage sc=4.7
+R10.37 melody: play sgpeptalk -> mage sc=2.0
+R10.38 -: STATE celestial 60/76 b0 inc50, melody 68/68 b0 inc25 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4} [Solar Beam 34]
+R10.38 celestial: play celmend -> mage sc=30.8
+R10.38 celestial: play manabarrier -> mage sc=18.2
+R10.38 celestial: play guidinglight sc=2.9
+R10.38 celestial: play seraphicprot -> mage sc=46.4
+R10.38 melody: play sgsmallnote -> mage sc=12.5
+R10.38 melody: play sgprelude -> singer sc=6.6
+R10.38 melody: play sgsoftchord -> singer sc=7.4
+R10.38 melody: play sgcue -> mage sc=4.7
+R10.38 melody: play sgcleansing -> mage sc=1.7
+R10.38 melody: play sgsoftchord -> mage sc=6.8
+R10.39 -: STATE celestial 62/76 b0 inc29, melody 47/68 b0 inc29 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 sunRad:1} [Sun Flare 20]
+R10.39 celestial: play litanylight -> singer sc=40.8
+R10.39 celestial: play starlit -> mage sc=17.3
+R10.39 celestial: play manabarrier -> mage sc=10.0
+R10.39 melody: play sgsmallnote -> mage sc=12.8
+R10.39 melody: play sgsoftchord -> singer sc=8.1
+R10.39 melody: play sgcue -> mage sc=3.5
+R10.39 melody: play sghum -> mage sc=2.8
+R10.39 melody: play sgcleansing -> mage sc=1.2
+R10.39 melody: play sgsoftchord -> singer sc=7.1
+R10.40 -: STATE celestial 59/76 b0 inc0, melody 47/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 sunRad:1} [Sand Tomb ]
+R10.40 celestial: play celmend -> singer sc=9.4
+R10.40 celestial: play c3_slowsunrise -> mage sc=12.1
+R10.40 celestial: play guidinglight sc=3.4
+R10.40 celestial: play seraphicprot -> mage sc=7.6
+R10.40 celestial: play guidinglight sc=2.8
+R10.40 melody: play sgsmallnote -> mage sc=11.6
+R10.40 melody: play sgsmallnote -> singer sc=10.4
+R10.40 melody: play sgbacking sc=5.6
+R10.40 melody: play sgcue -> mage sc=3.5
+R10.41 -: STATE celestial 76/76 b0 inc66, melody 66/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 intangible:1} [Emerge 43]
+R10.41 celestial: play manabarrier -> mage sc=24.1
+R10.41 celestial: play eternalradiance -> singer sc=9.6
+R10.41 celestial: play starlit -> mage sc=12.2
+R10.41 melody: play sgsoftchord -> mage sc=13.5
+R10.41 melody: play sgsoftchord -> mage sc=10.6
+R10.41 melody: play sgcue -> mage sc=3.0
+R10.41 melody: play sgpeptalk -> mage sc=2.5
+R10.42 -: STATE celestial 34/76 b0 inc52, melody 68/68 b0 inc26 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4} [Solar Beam 34]
+R10.42 celestial: play litanylight -> mage sc=60.9
+R10.42 celestial: play guidinglight sc=3.4
+R10.42 celestial: play guidinglight sc=3.4
+R10.42 celestial: play manabarrier -> mage sc=32.3
+R10.42 melody: play sgsmallnote -> mage sc=35.5
+R10.42 melody: play sgwarmsound sc=24.7
+R10.42 melody: play sgsoftchord -> mage sc=11.3
+R10.42 melody: play sghum -> mage sc=6.0
+R10.42 melody: play sgcue -> mage sc=3.0
+R10.43 -: STATE celestial 38/76 b0 inc32, melody 51/68 b0 inc32 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 sunRad:1} [Sun Flare 20]
+R10.43 celestial: play celmend -> mage sc=35.3
+R10.43 celestial: play manabarrier -> mage sc=21.9
+R10.43 melody: play sgsmallnote -> mage sc=21.2
+R10.43 melody: play sgsmallnote -> singer sc=17.3
+R10.43 melody: play sgbacking sc=12.3
+R10.43 melody: play sgprelude -> mage sc=5.6
+R10.43 melody: play sgsmallnote -> mage sc=11.3
+R10.43 melody: play sgcue -> mage sc=3.0
+R10.44 -: STATE celestial 57/76 b0 inc0, melody 39/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 sunRad:1} [Sand Tomb ]
+R10.44 celestial: play eternalradiance -> singer sc=19.4
+R10.44 celestial: play seraphicprot -> mage sc=8.1
+R10.44 melody: play sgbacking sc=9.7
+R10.44 melody: play sgcue -> mage sc=3.0
+R10.45 -: STATE celestial 61/76 b0 inc69, melody 48/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 intangible:1} [Emerge 43]
+R10.45 celestial: play celmend -> mage sc=19.9
+R10.45 celestial: play celmend -> mage sc=36.6
+R10.45 celestial: play guidinglight sc=3.4
+R10.45 celestial: play guidinglight sc=3.4
+R10.45 celestial: play manabarrier -> mage sc=30.5
+R10.45 melody: play sgwarmsound sc=21.9
+R10.45 melody: play sgsmallnote -> singer sc=10.6
+R10.45 melody: play sgsmallnote -> singer sc=7.7
+R10.45 melody: play sgcue -> mage sc=3.0
+R10.46 -: STATE celestial 13/76 b0 inc57, melody 68/68 b0 inc29 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4} [Solar Beam 34]
+R10.46 celestial: play seraphicprot -> singer sc=25.7
+R10.46 celestial: play manabarrier -> singer sc=8.1
+R10.46 celestial: play starlit -> mage sc=6.3
+R10.46 celestial: play c3_slowsunrise -> mage sc=11.6
+R10.46 celestial: play guidinglight sc=2.8
+R10.46 melody: play sgsoftchord -> singer sc=6.1
+R10.46 melody: play sgcue -> mage sc=3.5
+R10.46 melody: play sgpeptalk -> mage sc=2.5
+R10.46 melody: play sgsoftchord -> singer sc=2.1
+R10.46 melody: play sghum -> mage sc=0.6
+R10.47 -: STATE celestial DEAD, melody 68/68 b0 inc33 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 sunRad:1} [Sun Flare 20]
+R10.47 melody: play sgsoftchord -> singer sc=8.5
+R10.47 melody: play sgprelude -> singer sc=6.7
+R10.47 melody: play sgcue -> singer sc=2.9
+R10.47 melody: play sgcleansing -> singer sc=1.7
+R10.48 -: STATE celestial DEAD, melody 42/68 b0 inc0 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 sunRad:1} [Sand Tomb ]
+R10.48 melody: play sgsmallnote -> singer sc=13.3
+R10.48 melody: play sgsmallnote -> singer sc=10.6
+R10.48 melody: play sgcue -> singer sc=2.9
+R10.49 -: STATE celestial DEAD, melody 58/68 b0 inc75 | Khepri, the Sun Devourer 138/357 {sundial:1 weak:7 ice:4 intangible:1} [Emerge 43]
+R10.49 melody: play sgsmallnote -> singer sc=15.0
+R10.49 melody: play sgprelude -> singer sc=11.0
+R10.49 melody: play sghum -> singer sc=3.4
+R10.49 melody: play sgcue -> singer sc=2.9
+R10.49 melody: play sgpeptalk -> singer sc=1.5

@@ -1,0 +1,255 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc0, deadeye 62/62 b0 inc10 | Scorpion Stinger 29/29 {} [Tail Strike 9], Dust Djinn 24/24 {} [Dust Curse ]
+R1.1 drunkmaster: play dmoopsie [steal] sc=5.2
+R1.1 drunkmaster: play hiccupburst [solo] sc=4.4
+R1.1 drunkmaster: play grit sc=1.9
+R1.1 deadeye: play de_lightfeet -> ranger sc=8.9
+R1.1 deadeye: play de_overwatch -> ranger sc=9.7
+R1.1 deadeye: play de_spotglass -> e21 sc=7.6
+R1.1 deadeye: play de_tagshot -> e21 sc=8.2
+R1.1 deadeye: play ar_crouch -> ranger sc=5.3
+R1.1 deadeye: play de_steadyshot -> e21 sc=5.4
+R1.2 -: STATE drunkmaster 84/84 b0 inc18, deadeye 62/62 b0 inc6 | Scorpion Stinger 6/29 {mark:15} [Impaling Sting 8], Dust Djinn 16/24 {} [Whirl 8]
+R1.2 drunkmaster: play sturdybody sc=11.8
+R1.2 drunkmaster: play drunkenfist [steal] sc=8.0
+R1.2 drunkmaster: play dmx_rinse sc=20.6
+R1.2 drunkmaster: play dmx_sober sc=19.9
+R1.2 deadeye: play ar_loosearrow -> e22 sc=3.5
+R1.2 deadeye: play de_finishing -> e22 sc=268.0
+R1.2 drunkmaster: pick dmx_stale
+R1.2 deadeye: pick de_rooftop
+R2.2 -: event anomaly n1 buttons 1 phase event
+R2.2 -: event anomaly n2 buttons 44 phase event
+R2.2 -: event anomaly n3 buttons 44 phase event
+R2.2 -: event anomaly n4 buttons 43 phase event
+R2.2 -: event anomaly n5 buttons 43 phase event
+R2.2 -: event anomaly n6 buttons 42 phase event
+R2.2 -: event anomaly n7 buttons 42 phase event
+R2.2 -: event anomaly n8 buttons 41 phase event
+R2.2 -: event anomaly n9 buttons 40 phase event
+R2.2 -: event anomaly n10 buttons 40 phase event
+R2.2 -: event anomaly n11 buttons 29 phase event
+R2.2 -: event anomaly n12 buttons 29 phase event
+R2.2 -: event anomaly n13 buttons 28 phase event
+R2.2 -: event anomaly n14 buttons 17 phase event
+R2.2 -: event anomaly n15 buttons 17 phase event
+R2.2 -: event anomaly n16 buttons 16 phase event
+R2.2 -: event anomaly n17 buttons 16 phase event
+R2.2 -: event anomaly n18 buttons 16 phase event
+R2.2 -: event anomaly n19 buttons 16 phase event
+R2.2 -: event anomaly n20 buttons 16 phase event
+R2.2 -: event anomaly n21 buttons 15 phase event
+R2.2 -: event anomaly n22 buttons 15 phase event
+R2.2 -: event anomaly n23 buttons 14 phase event
+R2.2 -: event anomaly n24 buttons 14 phase event
+R2.2 -: event anomaly n25 buttons 14 phase event
+R2.2 -: event anomaly n26 buttons 13 phase event
+R2.2 -: event anomaly n27 buttons 12 phase event
+R2.2 -: event anomaly n28 buttons 11 phase event
+R2.2 -: event anomaly n29 buttons 10 phase event
+R2.2 -: event anomaly n30 buttons 10 phase event
+R2.2 -: event anomaly n31 buttons 9 phase event
+R2.2 -: event anomaly n32 buttons 8 phase event
+R2.2 -: event anomaly n33 buttons 8 phase event
+R2.2 -: event anomaly n34 buttons 7 phase event
+R2.2 -: event anomaly n35 buttons 7 phase event
+R2.2 -: event anomaly n36 buttons 6 phase event
+R2.2 -: event anomaly n37 buttons 6 phase event
+R2.2 -: event anomaly n38 buttons 6 phase event
+R2.2 -: event anomaly n39 buttons 6 phase event
+R2.2 -: event anomaly n40 buttons 6 phase event
+R3.2 drunkmaster: upgrade dmtouched
+R3.2 deadeye: upgrade de_rooftop
+R4.1 -: STATE drunkmaster 84/84 b0 inc45, deadeye 62/62 b0 inc24 | Mirage Djinn 137/137 {intangible:1} [Sandstorm Curse 15], Mirage Djinn 137/137 {intangible:1} [Sandstorm Curse 15], Mirage Djinn 137/137 {intangible:1} [Sandstorm Curse 15]
+R4.1 drunkmaster: play hiccupburst [plunder] sc=447.4
+R4.1 drunkmaster: play dmx_sober sc=99.2
+R4.1 drunkmaster: play dmx_stale sc=3.2
+R4.1 deadeye: play de_sentry -> e27 sc=11.1
+R4.1 deadeye: play de_rooftop sc=10.0
+R4.1 deadeye: play de_steadyshot -> e27 sc=4.4
+R4.1 deadeye: play de_finishing -> e27 sc=1.2
+R4.2 -: STATE drunkmaster 83/84 b0 inc0, deadeye 62/62 b0 inc78 | Mirage Djinn 123/137 b2 {poison:7 mark:5 intangible:1} [Mirage Strike 26], Mirage Djinn 123/137 b2 {poison:7 mark:5 intangible:1} [Mirage Strike 26], Mirage Djinn 123/137 b2 {poison:7 mark:5 intangible:1} [Mirage Strike 26]
+R4.2 drunkmaster: play drunkenfist [transfer] sc=297.4
+R4.2 drunkmaster: play dmx_rinse sc=165.8
+R4.2 drunkmaster: play dmx_rinse sc=3.0
+R4.2 drunkmaster: play grit sc=1.9
+R4.2 drunkmaster: play chaser sc=1.0
+R4.2 deadeye: play de_tagshot -> e27 sc=9.8
+R4.2 deadeye: play de_lightfeet -> ranger sc=10.4
+R4.2 deadeye: play de_overwatch -> ranger sc=8.5
+R4.2 deadeye: play ar_crouch -> ranger sc=6.8
+R4.2 deadeye: play de_spotglass -> e27 sc=7.5
+R4.2 deadeye: play ar_loosearrow -> e27 sc=3.7
+R4.3 -: STATE drunkmaster 84/84 b0 inc18, deadeye 55/62 b0 inc18 | Mirage Djinn 64/137 {poison:6 mark:20 burn:4} [Sand Blast 9]
+R4.3 drunkmaster: play hiccupburst [solo] sc=11.3
+R4.3 drunkmaster: play ironjaw sc=5.0
+R4.3 drunkmaster: play dmx_sober sc=3.4
+R4.3 deadeye: play de_finishing -> e27 sc=26.1
+R4.3 deadeye: play ar_fielddressing -> ranger sc=15.2
+R4.3 deadeye: play de_overwatch -> ranger sc=8.5
+R4.3 deadeye: play de_tagshot -> e27 sc=2.2
+R4.3 drunkmaster: pick jugtoss
+R4.3 deadeye: pick de_readfield
+R5.3 -: event arena n1 buttons 3 phase event
+R5.1 -: STATE drunkmaster 84/84 b0 inc32, deadeye 58/62 b0 inc9 | Scorpion Stinger 54/54 {} [Impaling Sting 15], Scarab Caller 45/45 {} [Mandible 13]
+R5.1 drunkmaster: play dmx_stale sc=25.4
+R5.1 drunkmaster: play dmx_rinse sc=4.2
+R5.1 drunkmaster: play grit sc=3.3
+R5.1 drunkmaster: play dmx_sober sc=2.4
+R5.1 deadeye: play de_tagshot -> e36 sc=18.4
+R5.1 deadeye: play ar_crouch -> brawler sc=10.4
+R5.1 deadeye: play de_spotglass -> e37 sc=9.5
+R5.1 deadeye: play ar_loosearrow -> e36 sc=7.2
+R5.1 deadeye: play de_steadyshot -> e36 sc=3.5
+R5.1 deadeye: play de_finishing -> e37 sc=2.4
+R5.2 -: STATE drunkmaster 59/84 b0 inc18, deadeye 49/62 b0 inc0 | Scorpion Stinger 29/54 {poison:12 mark:5} [Tail Strike 16], Scarab Caller 5/45 {poison:12 burn:5 mark:10} [Call Scarab ]
+R5.2 drunkmaster: play jugtoss [solo] sc=15.2
+R5.2 drunkmaster: play drunkenfist [steal] sc=27.4
+R5.2 drunkmaster: play hiccupburst [solo] sc=284.8
+R5.2 deadeye: play ar_fielddressing -> brawler sc=14.6
+R5.2 deadeye: play de_overwatch -> brawler sc=8.5
+R5.2 deadeye: play de_lightfeet -> ranger sc=1.2
+R5.2 deadeye: play de_readfield sc=2.3
+R5.2 drunkmaster: pick bringit
+R5.2 deadeye: pick de_huntrhythm
+R6.2 drunkmaster: upgrade dmx_stale
+R6.2 deadeye: upgrade de_huntrhythm
+R8.2 -: event forge n1 buttons 1 phase event
+R8.2 -: event forge n2 buttons 23 phase event
+R8.2 -: event forge n3 buttons 23 phase event
+R8.2 -: event forge n4 buttons 22 phase event
+R8.2 -: event forge n5 buttons 22 phase event
+R8.2 -: event forge n6 buttons 20 phase event
+R8.2 -: event forge n7 buttons 20 phase event
+R8.2 -: event forge n8 buttons 19 phase event
+R8.2 -: event forge n9 buttons 19 phase event
+R8.2 -: event forge n10 buttons 18 phase event
+R8.2 -: event forge n11 buttons 18 phase event
+R8.2 -: event forge n12 buttons 17 phase event
+R8.2 -: event forge n13 buttons 17 phase event
+R8.2 -: event forge n14 buttons 17 phase event
+R8.2 -: event forge n15 buttons 16 phase event
+R8.2 -: event forge n16 buttons 15 phase event
+R8.2 -: event forge n17 buttons 15 phase event
+R8.2 -: event forge n18 buttons 15 phase event
+R8.2 -: event forge n19 buttons 14 phase event
+R8.2 -: event forge n20 buttons 14 phase event
+R8.2 -: event forge n21 buttons 14 phase event
+R8.2 -: event forge n22 buttons 13 phase event
+R8.2 -: event forge n23 buttons 13 phase event
+R8.2 -: event forge n24 buttons 12 phase event
+R8.2 -: event forge n25 buttons 12 phase event
+R8.2 -: event forge n26 buttons 11 phase event
+R8.2 -: event forge n27 buttons 10 phase event
+R8.2 -: event forge n28 buttons 10 phase event
+R8.2 -: event forge n29 buttons 9 phase event
+R8.2 -: event forge n30 buttons 8 phase event
+R8.2 -: event forge n31 buttons 8 phase event
+R8.2 -: event forge n32 buttons 8 phase event
+R8.2 -: event forge n33 buttons 8 phase event
+R8.2 -: event forge n34 buttons 8 phase event
+R8.2 -: event forge n35 buttons 8 phase event
+R8.2 -: event forge n36 buttons 8 phase event
+R8.2 -: event forge n37 buttons 8 phase event
+R8.2 -: event forge n38 buttons 8 phase event
+R8.2 -: event forge n39 buttons 7 phase event
+R8.2 -: event forge n40 buttons 6 phase event
+R9.1 -: STATE drunkmaster 62/84 b0 inc23, deadeye 49/62 b0 inc17 | Scorpion Stinger 41/41 {} [Impaling Sting 13], Cactus Warlord 269/269 {} [Whirling Scimitars 9]
+R9.1 drunkmaster: play dmx_stale sc=34.2
+R9.1 drunkmaster: play bringit sc=9.0
+R9.1 deadeye: play de_huntrhythm sc=22.1
+R9.1 deadeye: play de_tagshot -> e50 sc=18.3
+R9.1 deadeye: play de_sentry -> e50 sc=15.8
+R9.1 deadeye: play ar_crouch -> brawler sc=10.0
+R9.1 deadeye: play ar_loosearrow -> e50 sc=3.7
+R9.2 -: STATE drunkmaster 50/84 b0 inc19, deadeye 42/62 b0 inc11 | Cactus Warlord 248/269 {poison:15} [Spine Lance 21]
+R9.2 drunkmaster: play jugtoss [solo] sc=25.4
+R9.2 drunkmaster: play sturdybody sc=16.9
+R9.2 drunkmaster: play ironjaw sc=8.1
+R9.2 deadeye: play ar_fielddressing -> ranger sc=17.3
+R9.2 deadeye: play de_lightfeet -> brawler sc=8.9
+R9.2 deadeye: play de_spotglass -> e49 sc=7.5
+R9.2 deadeye: play de_steadyshot -> e49 sc=7.9
+R9.2 deadeye: play de_readfield sc=2.3
+R9.3 -: STATE drunkmaster 46/84 b0 inc23, deadeye 40/62 b0 inc0 | Cactus Warlord 190/269 {poison:22 mark:5 burn:3} [Desert Fury 13]
+R9.3 drunkmaster: play bringit sc=21.3
+R9.3 drunkmaster: play jugtoss [solo] sc=14.8
+R9.3 drunkmaster: play grit sc=4.1
+R9.3 deadeye: play de_lightfeet -> brawler sc=14.7
+R9.3 deadeye: play de_overwatch -> brawler sc=9.7
+R9.3 deadeye: play de_finishing -> e49 sc=8.8
+R9.3 deadeye: play de_readfield sc=2.3
+R9.4 -: STATE drunkmaster 34/84 b0 inc9, deadeye 36/62 b0 inc14 | Cactus Warlord 87/269 {poison:29 mark:5 burn:2} [Whirling Scimitars 9]
+R9.4 drunkmaster: play sturdybody sc=18.6
+R9.4 drunkmaster: play dmx_stale sc=14.2
+R9.4 drunkmaster: play ironjaw sc=1.5
+R9.4 deadeye: play de_rooftop sc=25.8
+R9.4 deadeye: play de_sentry -> e49 sc=9.3
+R9.4 deadeye: play ar_crouch -> ranger sc=8.5
+R9.4 deadeye: play de_spotglass -> e49 sc=7.5
+R9.4 deadeye: play ar_loosearrow -> e49 sc=5.3
+R9.4 deadeye: play ar_fielddressing -> ranger sc=7.0
+R9.5 -: STATE drunkmaster 34/84 b0 inc12, deadeye 39/62 b0 inc12 | Cactus Warlord 19/269 {poison:44 mark:15 burn:1} [Spine Lance 21]
+R9.5 drunkmaster: play sturdybody sc=22.3
+R9.5 deadeye: play ar_fielddressing -> ranger sc=19.1
+R9.5 deadeye: play de_overwatch -> brawler sc=9.7
+R9.5 deadeye: play ar_crouch -> ranger sc=5.4
+R9.5 deadeye: play de_tagshot -> e49 sc=6.1
+R9.5 drunkmaster: pick swig
+R9.5 deadeye: pick de_firingline
+R10.1 -: STATE drunkmaster 34/84 b0 inc0, deadeye 42/62 b0 inc0 | Khepri, the Sun Devourer 357/357 {sundial:1} [Rising Sun ]
+R10.1 drunkmaster: play jugtoss [solo] sc=33.8
+R10.1 drunkmaster: play dmx_stale sc=15.8
+R10.1 drunkmaster: play dmx_rinse sc=4.2
+R10.1 drunkmaster: play grit sc=1.9
+R10.1 deadeye: play de_tagshot -> e55 sc=10.3
+R10.1 deadeye: play de_firingline sc=7.9
+R10.1 deadeye: play de_sentry -> e55 sc=5.7
+R10.2 -: STATE drunkmaster 34/84 b0 inc34, deadeye 42/62 b0 inc19 | Khepri, the Sun Devourer 306/357 b39 {sundial:1 poison:19 burn:6 mark:15 sunRad:2} [Solar Beam 37]
+R10.2 drunkmaster: play sturdybody sc=49.9
+R10.2 drunkmaster: play ironjaw sc=31.6
+R10.2 drunkmaster: play dmx_sober sc=18.6
+R10.2 drunkmaster: play swig sc=13.4
+R10.2 drunkmaster: play chaser sc=8.0
+R10.2 deadeye: play de_huntrhythm sc=25.2
+R10.2 deadeye: play de_lightfeet -> brawler sc=14.8
+R10.2 deadeye: play ar_loosearrow -> e55 sc=2.6
+R10.2 deadeye: play de_readfield sc=2.3
+R10.2 deadeye: play de_finishing -> e55 sc=0.6
+R10.3 -: STATE drunkmaster 38/84 b0 inc20, deadeye 32/62 b0 inc24 | Khepri, the Sun Devourer 268/357 {sundial:1 poison:21 burn:5 mark:15 sunRad:3} [Sun Flare 24]
+R10.3 drunkmaster: play dmx_stale sc=18.2
+R10.3 drunkmaster: play jugtoss [solo] sc=36.4
+R10.3 drunkmaster: play grit sc=10.8
+R10.3 deadeye: play de_rooftop sc=51.1
+R10.3 deadeye: play ar_crouch -> brawler sc=15.3
+R10.3 deadeye: play de_overwatch -> brawler sc=8.5
+R10.3 deadeye: play de_spotglass -> e55 sc=5.6
+R10.3 deadeye: play de_readfield sc=2.2
+R10.4 -: STATE drunkmaster 25/84 b0 inc67, deadeye 22/62 b0 inc0 | Sun-Roller 19/19 {c3summon:1} [Pinch 6], Sun-Roller 19/19 {c3summon:1} [Pinch 6], Khepri, the Sun Devourer 238/357 b9 {sundial:1 mark:20 sunRad:3} [Emerge 49]
+R10.4 drunkmaster: play drunkenfist [transfer] sc=14.6
+R10.4 drunkmaster: play bringit sc=8.2
+R10.4 drunkmaster: play ironjaw sc=18.4
+R10.4 deadeye: play ar_fielddressing -> brawler sc=40.2
+R10.4 deadeye: play de_steadyshot -> e55 sc=10.6
+R10.4 deadeye: play de_finishing -> e55 sc=17.1
+R10.4 deadeye: play de_sentry -> e55 sc=11.0
+R10.4 deadeye: play ar_loosearrow -> e55 sc=7.5
+R10.5 -: STATE drunkmaster 2/84 b0 inc15, deadeye 21/62 b0 inc47 | Sun-Roller 11/19 {c3summon:1} [Frenzied Bite 2], Sun-Roller 15/19 {c3summon:1} [Pinch 6], Khepri, the Sun Devourer 183/357 {sundial:1 mark:25 sunRad:5 burn:3} [Solar Beam 43]
+R10.5 drunkmaster: play sturdybody sc=24.9
+R10.5 drunkmaster: play chaser sc=15.1
+R10.5 drunkmaster: play ironjaw sc=22.3
+R10.5 drunkmaster: play dmx_rinse sc=1.8
+R10.5 deadeye: play ar_fielddressing -> brawler sc=20.6
+R10.5 deadeye: play de_overwatch -> brawler sc=15.6
+R10.5 deadeye: play de_lightfeet -> ranger sc=6.2
+R10.5 deadeye: play ar_crouch -> ranger sc=5.3
+R10.5 deadeye: play de_readfield sc=2.9
+R10.6 -: STATE drunkmaster 9/84 b0 inc17, deadeye 21/62 b0 inc33 | Khepri, the Sun Devourer 166/357 {sundial:1 mark:25 sunRad:6 burn:4} [Sun Flare 30]
+R10.6 drunkmaster: play jugtoss [solo] sc=30.1
+R10.6 drunkmaster: play dmx_sober sc=18.8
+R10.6 drunkmaster: play dmx_stale sc=15.8
+R10.6 drunkmaster: play grit sc=1.9
+R10.6 deadeye: play de_finishing -> e55 sc=23.6
+R10.6 deadeye: play de_steadyshot -> e55 sc=10.5
+R10.6 deadeye: play de_sentry -> e55 sc=9.3
+R10.6 deadeye: play de_tagshot -> e55 sc=15.1
+R10.6 deadeye: play de_spotglass -> e55 sc=3.9

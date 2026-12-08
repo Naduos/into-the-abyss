@@ -1,0 +1,265 @@
+R1.1 -: STATE assassin 60/60 b0 inc18, stormweaver 62/62 b0 inc3 | Banshee 22/22 {} [Spectral Lance 11], Plague Nurse 25/25 {} [Bile Splash 4]
+R1.1 assassin: play fade sc=21.9
+R1.1 assassin: play sq_cross sc=5.6
+R1.1 assassin: play throatslit -> e22 sc=0.7
+R1.1 assassin: play stab -> e22 sc=41.8
+R1.1 stormweaver: play sw_crackleshot -> e21 sc=6.0
+R1.1 stormweaver: play sw_crackleshot -> e21 sc=6.0
+R1.1 stormweaver: play sw_chainvolley -> e21 sc=7.9
+R1.1 stormweaver: play sw_galeshot -> e21 sc=3.3
+R1.1 stormweaver: play sw_gust sc=3.1
+R1.1 stormweaver: play ar_crouch -> ranger sc=7.1
+R1.1 stormweaver: play sparkarrow sc=3.7
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=275.1
+R1.1 assassin: pick markdeath
+R1.1 stormweaver: pick sw_splittingarrow
+R2.1 -: STATE assassin 60/60 b0 inc3, stormweaver 62/62 b0 inc6 | Moaning Wraith 33/33 {} [Wail ], Blood Acolyte 30/30 {} [Blood Splash 5]
+R2.1 assassin: play nightblade -> e32 sc=14.9
+R2.1 assassin: play stab -> e31 sc=7.8
+R2.1 assassin: play shadowstep sc=6.0
+R2.1 assassin: play markdeath sc=6.0
+R2.1 stormweaver: play sw_chainvolley -> e32 sc=8.5
+R2.1 stormweaver: play sw_rainshield -> ranger sc=9.5
+R2.1 stormweaver: play sw_crackleshot -> e32 sc=10.5
+R2.1 stormweaver: play sw_galeshot -> e32 sc=24.8
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.2 -: STATE assassin 60/60 b0 inc4, stormweaver 62/62 b0 inc7 | Moaning Wraith 4/33 {} [Chilling Splash 6]
+R2.2 assassin: play quickexec sc=298.5
+R2.2 assassin: pick fade
+R2.2 stormweaver: pick sw_gatheringclouds
+R3.1 -: STATE assassin 60/60 b0 inc0, stormweaver 62/62 b0 inc11 | Phantom Duelist 176/176 {exposed:1} [Riposte 11]
+R3.1 assassin: play throatslit -> e40 sc=10.3
+R3.1 assassin: play shadowstep sc=18.0
+R3.1 assassin: play markdeath sc=6.0
+R3.1 assassin: play nightblade -> e40 sc=12.7
+R3.1 stormweaver: play sw_rainshield -> assassin sc=8.9
+R3.1 stormweaver: play sw_crackleshot -> e40 sc=9.1
+R3.1 stormweaver: play sw_gatheringclouds sc=11.2
+R3.1 stormweaver: play sw_crackleshot -> e40 sc=7.9
+R3.1 stormweaver: play ar_crouch -> assassin sc=6.6
+R3.1 stormweaver: play sparkarrow sc=5.7
+R3.1 stormweaver: play sparkarrow sc=4.6
+R3.1 stormweaver: play sparkarrow sc=4.6
+R3.2 -: STATE assassin 60/60 b0 inc24, stormweaver 51/62 b0 inc0 | Phantom Duelist 73/176 b19 {bleed:1 vulnerable:1 poison:3 intangible:1 enGarde:1} [Flurry 8]
+R3.2 assassin: play fade sc=35.4
+R3.2 assassin: play fade sc=2.6
+R3.2 stormweaver: play sw_gatheringclouds sc=4.9
+R3.2 stormweaver: play sw_sparkscreen -> assassin sc=3.3
+R3.2 stormweaver: play sw_gust sc=6.7
+R3.3 -: STATE assassin 60/60 b0 inc0, stormweaver 48/62 b0 inc11 | Phantom Duelist 71/176 {poison:2 exposed:1} [Riposte 11]
+R3.3 assassin: play stab -> e40 sc=15.1
+R3.3 assassin: play throatslit -> e40 sc=11.3
+R3.3 assassin: play quickexec sc=10.6
+R3.3 assassin: play sq_cross sc=8.8
+R3.3 assassin: play markdeath sc=6.0
+R3.3 assassin: play fade sc=10.7
+R3.3 stormweaver: play sw_splittingarrow -> e40 sc=19.7
+R3.3 stormweaver: play sw_crackleshot -> e40 sc=8.5
+R3.3 stormweaver: play sw_gatheringclouds sc=11.3
+R3.3 stormweaver: play sparkarrow sc=4.6
+R3.3 stormweaver: play sparkarrow sc=4.6
+R3.3 stormweaver: play sw_gatheringclouds sc=3.8
+R3.3 assassin: pick sq_endless
+R3.3 stormweaver: pick sw_lightningspeed
+R4.3 -: event bargain n1 buttons 6 phase event
+R4.3 -: event bargain n2 buttons 5 phase event
+R5.3 -: event embrace n1 buttons 5 phase event
+R5.3 -: event embrace n2 buttons 4 phase event
+R6.1 -: STATE assassin 54/54 b0 inc0, stormweaver 48/56 b0 inc0 | Bone Bulwark 66/66 {} [Shield Wall ], Raised Bones 30/30 {c3summon:1} [Bone Claw 7], Necromancer 146/146 {} [Raise Dead ]
+R6.1 assassin: play nightblade -> e62 sc=14.9
+R6.1 assassin: play throatslit -> e63 sc=11.2
+R6.1 assassin: play stab -> e63 sc=6.6
+R6.1 stormweaver: play sw_crackleshot -> e63 sc=6.0
+R6.1 stormweaver: play sw_lightningspeed sc=5.8
+R6.1 stormweaver: play sw_gust sc=5.6
+R6.1 stormweaver: play sw_livinglightning sc=7.9
+R6.1 stormweaver: play sparkarrow sc=5.1
+R6.1 stormweaver: play sparkarrow sc=5.6
+R6.1 stormweaver: play sparkarrow sc=4.0
+R6.1 stormweaver: play sw_sparkscreen -> assassin sc=2.0
+R6.1 stormweaver: play sparkarrow sc=6.7
+R6.2 -: STATE assassin 54/54 b0 inc36, stormweaver 42/56 b0 inc7 | Bone Bulwark 33/66 b11 {bleed:1} [Rusty Slash 9], Raised Bones 12/30 {c3summon:1} [Bone Claw 7], Raised Bones 27/27 {c3summon:1} [Bone Claw 7], Necromancer 128/146 b15 {poison:3} [Soul Drain 13]
+R6.2 assassin: play veilnight sc=61.7
+R6.2 assassin: play sq_cross sc=4.4
+R6.2 assassin: play shadowstep sc=3.0
+R6.2 stormweaver: play sw_galeshot -> e64 sc=6.3
+R6.2 stormweaver: play sw_chainvolley -> e64 sc=6.0
+R6.2 stormweaver: play sparkarrow sc=22.4
+R6.2 stormweaver: play ar_crouch -> ranger sc=3.3
+R6.2 stormweaver: play sparkarrow sc=5.8
+R6.2 stormweaver: play sw_crackleshot -> e69 sc=8.0
+R6.2 stormweaver: play sparkarrow sc=3.6
+R6.3 -: STATE assassin 54/54 b0 inc0, stormweaver 44/56 b0 inc6 | Bone Bulwark 32/66 {} [Rattle ], Raised Bones 13/27 {c3summon:1 ice:2} [Rattle Rush 3], Necromancer 125/146 {poison:2} [Raise Dead ]
+R6.3 assassin: play nightblade -> e62 sc=10.9
+R6.3 assassin: play markdeath sc=7.2
+R6.3 assassin: play stab -> e62 sc=5.6
+R6.3 assassin: play fade sc=5.1
+R6.3 assassin: play sq_main sc=2.2
+R6.3 stormweaver: play sw_splittingarrow -> e62 sc=16.2
+R6.3 stormweaver: play sw_rainshield -> ranger sc=9.9
+R6.3 stormweaver: play sw_gatheringclouds sc=12.4
+R6.3 stormweaver: play sparkarrow sc=6.2
+R6.3 stormweaver: play sw_gatheringclouds sc=4.9
+R6.3 stormweaver: play sparkarrow sc=3.0
+R6.4 -: STATE assassin 54/54 b0 inc21, stormweaver 46/56 b0 inc28 | Bone Bulwark 26/66 b7 {etaunt:1 witching:1} [Rusty Slash 9], Raised Bones 27/27 {c3summon:1 witching:1} [Rattle Rush 3], Necromancer 84/146 b15 {poison:5 vulnerable:1 ice:2 witching:1} [Soul Drain 13]
+R6.4 assassin: play shadowstep sc=22.8
+R6.4 assassin: play veilnight sc=26.3
+R6.4 assassin: play fade sc=2.1
+R6.4 stormweaver: play sw_splittingarrow -> e63 sc=18.8
+R6.4 stormweaver: play ar_crouch -> ranger sc=9.9
+R6.4 stormweaver: play sw_crackleshot -> e63 sc=11.6
+R6.4 stormweaver: play sparkarrow sc=8.4
+R6.4 stormweaver: play sw_sparkscreen -> ranger sc=10.5
+R6.4 stormweaver: play sparkarrow sc=6.8
+R6.4 stormweaver: play sparkarrow sc=7.6
+R6.4 stormweaver: play sparkarrow sc=6.0
+R6.5 -: STATE assassin 50/54 b0 inc0, stormweaver 38/56 b0 inc0 | Bone Bulwark 12/66 {witching:1 ice:2} [Rattle ], Necromancer 79/146 {poison:4 ice:2 witching:1} [Raise Dead ]
+R6.5 assassin: play quickexec sc=7.7
+R6.5 assassin: play markdeath sc=7.2
+R6.5 assassin: play sq_main sc=9.1
+R6.5 assassin: play throatslit -> e62 sc=11.0
+R6.5 assassin: play fade sc=5.1
+R6.5 stormweaver: play sw_chainvolley -> e62 sc=12.0
+R6.5 stormweaver: play sw_crackleshot -> e62 sc=10.5
+R6.5 stormweaver: play sw_galeshot -> e62 sc=11.9
+R6.5 stormweaver: play sw_gatheringclouds sc=8.8
+R6.5 stormweaver: play sparkarrow sc=6.6
+R6.5 stormweaver: play sparkarrow sc=6.0
+R6.5 stormweaver: play sparkarrow sc=7.6
+R6.5 stormweaver: play sw_gust sc=2.0
+R6.5 stormweaver: play ar_crouch -> assassin sc=2.2
+R6.5 stormweaver: play sparkarrow sc=6.0
+R6.5 assassin: pick umbralcloak
+R6.5 stormweaver: pick sw_stormcoat
+R7.1 -: STATE assassin 54/54 b0 inc10, stormweaver 44/56 b0 inc4 | Moaning Wraith 38/38 {} [Wail ], Bone Mage 31/31 {} [Bone Storm 5], Necrophyte 43/43 {} [Raise Bats ], Blood Acolyte 29/29 {} [Bleed 7]
+R7.1 assassin: play veilnight sc=22.0
+R7.1 assassin: play throatslit -> e90 sc=16.8
+R7.1 stormweaver: play sw_sparkscreen -> assassin sc=6.2
+R7.1 stormweaver: play sw_galeshot -> e90 sc=5.6
+R7.1 stormweaver: play sw_gust sc=6.7
+R7.1 stormweaver: play sparkarrow sc=3.7
+R7.1 stormweaver: play sparkarrow sc=2.6
+R7.2 -: STATE assassin 54/54 b0 inc16, stormweaver 45/56 b0 inc13 | Bone Mage 29/31 {} [Death Bolt 14], Necrophyte 41/43 {} [Shadow Burst 4], Vampire Bat 19/19 {c3summon:1} [Swoop 7], Blood Acolyte 29/29 {} [Blood Splash 5]
+R7.2 assassin: play fade sc=19.5
+R7.2 assassin: play sq_endless sc=9.1
+R7.2 assassin: play sq_cross sc=4.4
+R7.2 stormweaver: play ar_crouch -> ranger sc=9.4
+R7.2 stormweaver: play sw_crackleshot -> e92 sc=7.6
+R7.2 stormweaver: play sw_lightningspeed sc=8.9
+R7.2 stormweaver: play sparkarrow sc=3.7
+R7.2 stormweaver: play sparkarrow sc=2.6
+R7.2 stormweaver: play sparkarrow sc=2.6
+R7.3 -: STATE assassin 54/54 b0 inc6, stormweaver 32/56 b0 inc20 | Bone Mage 20/31 {} [Bone Storm 5], Necrophyte 36/43 {} [Grave Bolt 10], Vampire Bat 17/19 {c3summon:1} [Blood Bite 5], Blood Acolyte 27/29 {} [Blood Splash 5]
+R7.3 assassin: play stab -> e92 sc=8.9
+R7.3 assassin: play shadowstep sc=7.2
+R7.3 assassin: play sq_feint sc=6.1
+R7.3 assassin: play sq_t_stab sc=5.3
+R7.3 assassin: play fade sc=5.1
+R7.3 assassin: play sq_main sc=4.2
+R7.3 assassin: play fade sc=5.1
+R7.3 stormweaver: play sw_rainshield -> ranger sc=19.1
+R7.3 stormweaver: play sw_gatheringclouds sc=9.3
+R7.3 stormweaver: play sw_livinglightning sc=10.1
+R7.3 stormweaver: play sw_chainvolley -> e92 sc=6.6
+R7.3 stormweaver: play sparkarrow sc=4.0
+R7.3 stormweaver: play sw_gatheringclouds sc=3.8
+R7.4 -: STATE assassin 54/54 b0 inc0, stormweaver 22/56 b0 inc32 | Bone Mage 2/31 {witching:1} [Death Bolt 14], Necrophyte 27/43 {witching:1} [Grave Bolt 10], Vampire Bat 15/19 {c3summon:1 witching:1} [Blood Bite 5]
+R7.4 assassin: play nightblade -> e92 sc=90.5
+R7.4 assassin: play throatslit -> e89 sc=396.7
+R7.4 assassin: pick markweak
+R7.4 stormweaver: skip reward ar_volley,ar_fielddressing,ar_twinarrows
+R8.4 assassin: upgrade sq_endless
+R9.1 -: STATE assassin 54/54 b0 inc22, stormweaver 39/56 b0 inc6 | Blood Bat 74/74 {} [Dive 16], Bone Mage 41/41 {} [Bone Storm 6], Bat Matriarch 47/47 {} [Call the Swarm ]
+R9.1 assassin: play umbralcloak sc=32.7
+R9.1 stormweaver: play sw_sparkscreen -> ranger sc=11.0
+R9.1 stormweaver: play sw_crackleshot -> e105 sc=9.1
+R9.1 stormweaver: play sw_lightningspeed sc=9.9
+R9.1 stormweaver: play sw_galeshot -> e105 sc=6.9
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.2 -: STATE assassin 53/54 b0 inc16, stormweaver 38/56 b0 inc40 | Blood Bat 55/74 {ice:2} [Dive 16], Bone Mage 37/41 {} [Death Bolt 17], Bat Matriarch 37/47 {} [Swoop 14], Vampire Bat 24/24 {c3summon:1} [Swoop 9]
+R9.2 assassin: play veilnight sc=83.1
+R9.2 assassin: play sq_endless sc=12.1
+R9.2 assassin: play markdeath sc=7.2
+R9.2 assassin: play throatslit -> e112 sc=69.0
+R9.2 assassin: play markweak sc=3.4
+R9.2 assassin: play shadowstep sc=3.0
+R9.2 stormweaver: play ar_crouch -> ranger sc=14.1
+R9.2 stormweaver: play sw_chainvolley -> e104 sc=10.1
+R9.2 stormweaver: play sw_crackleshot -> e104 sc=11.1
+R9.2 stormweaver: play sw_gust sc=3.1
+R9.2 stormweaver: play sparkarrow sc=3.7
+R9.2 stormweaver: play sparkarrow sc=2.6
+R9.3 -: STATE assassin 54/54 b0 inc17, stormweaver 20/56 b0 inc22 | Blood Bat 52/74 {ice:2} [Blood Frenzy 4], Bone Mage 37/41 {} [Death Bolt 17], Bat Matriarch 15/47 {} [Screech 5]
+R9.3 assassin: play veilnight sc=81.1
+R9.3 assassin: play stab -> e104 sc=55.5
+R9.3 assassin: play markweak sc=3.4
+R9.3 stormweaver: play sw_stormcoat -> ranger sc=20.0
+R9.3 stormweaver: play sw_gatheringclouds sc=6.5
+R9.3 stormweaver: play sw_rainshield -> ranger sc=6.6
+R9.3 stormweaver: play sparkarrow sc=3.7
+R9.4 -: STATE assassin 54/54 b0 inc21, stormweaver 22/56 b0 inc21 | Blood Bat 41/74 {ice:2 witching:1} [Blood Frenzy 4], Bone Mage 32/41 {witching:1} [Death Bolt 17]
+R9.4 assassin: play shadowstep sc=32.5
+R9.4 assassin: play fade sc=3.3
+R9.4 stormweaver: play sw_rainshield -> ranger sc=33.9
+R9.4 stormweaver: play sw_splittingarrow -> e105 sc=29.0
+R9.4 stormweaver: play sw_gatheringclouds sc=11.8
+R9.4 stormweaver: play sparkarrow sc=4.6
+R9.4 stormweaver: play sparkarrow sc=4.6
+R9.4 stormweaver: play sw_livinglightning sc=4.4
+R9.5 -: STATE assassin 54/54 b0 inc9, stormweaver 10/56 b0 inc25 | Blood Bat 17/74 {ice:4 witching:1} [Impale 13], Bone Mage 12/41 {witching:1} [Bone Storm 6]
+R9.5 assassin: play throatslit -> e106 sc=71.1
+R9.5 assassin: play stab -> e105 sc=369.3
+R9.5 assassin: pick markweak
+R9.5 stormweaver: pick sw_galeforce
+R10.1 -: STATE assassin 54/54 b0 inc28, stormweaver 10/56 b0 inc10 | Grave Hexer 46/46 {} [Hex Bolt 10], Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 assassin: play veilnight sc=98.7
+R10.1 assassin: play markdeath sc=6.0
+R10.1 assassin: play markweak sc=3.4
+R10.1 assassin: play shadowstep sc=3.0
+R10.1 stormweaver: play sw_splittingarrow -> e122 sc=14.7
+R10.1 stormweaver: play sw_galeforce sc=5.5
+R10.1 stormweaver: play sparkarrow sc=3.6
+R10.2 -: STATE assassin 54/54 b0 inc0, stormweaver 14/56 b0 inc20 | Grave Hexer 37/46 {} [Curse of Frailty ], Malgrath, the Hollow King 294/309 {decree:1 vulnerable:2 ice:2} [Dread Command 20]
+R10.2 assassin: play sq_endless sc=12.1
+R10.2 assassin: play stab -> e122 sc=10.8
+R10.2 assassin: play sq_main sc=6.3
+R10.2 assassin: play fade sc=5.1
+R10.2 assassin: play markweak sc=3.4
+R10.2 stormweaver: play sw_stormcoat -> ranger sc=48.1
+R10.2 stormweaver: play ar_crouch -> ranger sc=31.4
+R10.2 stormweaver: play sw_rainshield -> ranger sc=20.4
+R10.2 stormweaver: play sw_crackleshot -> e122 sc=8.9
+R10.2 stormweaver: play sparkarrow sc=3.1
+R10.2 stormweaver: play sparkarrow sc=3.1
+R10.3 -: STATE assassin 54/54 b0 inc13, stormweaver 16/56 b0 inc13 | Grave Hexer 30/46 {} [Bone Curse ], Malgrath, the Hollow King 260/309 {decree:1 vulnerable:2 ice:4} [Royal Execution 13]
+R10.3 assassin: play nightblade -> e122 sc=13.0
+R10.3 assassin: play throatslit -> e122 sc=10.4
+R10.3 assassin: play sq_feint sc=6.8
+R10.3 assassin: play sq_t_stab sc=7.3
+R10.3 assassin: play markdeath sc=6.0
+R10.3 assassin: play markweak sc=3.4
+R10.3 stormweaver: play sw_sparkscreen -> ranger sc=27.4
+R10.3 stormweaver: play sw_gatheringclouds sc=8.8
+R10.3 stormweaver: play sw_chainvolley -> e123 sc=7.2
+R10.3 stormweaver: play sw_gust sc=3.1
+R10.3 stormweaver: play sparkarrow sc=3.2
+R10.3 stormweaver: play sparkarrow sc=2.6
+R10.4 -: STATE assassin 33/54 b0 inc43, stormweaver DEAD | Grave Hexer 23/46 {witching:1} [Necrotic Splash 7], Malgrath, the Hollow King 217/309 {decree:1 vulnerable:4 ice:4 poison:3 bleed:1 witching:1} [Sovereign's Edge 28]
+R10.4 assassin: play umbralcloak sc=113.2
+R10.4 assassin: play sq_cross sc=14.8
+R10.4 assassin: play fade sc=2.1
+R10.5 -: STATE assassin 20/54 b0 inc24, stormweaver DEAD | Grave Hexer 23/46 {witching:1} [Curse of Frailty ], Malgrath, the Hollow King 212/309 {decree:1 vulnerable:3 ice:4 poison:2 witching:1} [Dread Command 20]
+R10.5 assassin: play shadowstep sc=71.7
+R10.5 assassin: play markweak sc=3.4
+R10.5 assassin: play fade sc=3.1
+R10.6 -: STATE assassin 1/54 b0 inc42, stormweaver DEAD | Grave Hexer 23/46 {witching:1} [Necrotic Splash 7], Malgrath, the Hollow King 209/309 {decree:1 vulnerable:3 ice:4 poison:1 witching:1} [Royal Execution 13]
+R10.6 assassin: play nightblade -> e123 sc=11.1
+R10.6 assassin: play stab -> e123 sc=9.0
+R10.6 assassin: play fade sc=6.8

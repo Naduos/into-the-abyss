@@ -1,0 +1,361 @@
+R1.1 -: STATE druid 67/68 b0 inc8, dissrapper 59/60 b0 inc8 | Dust Devil 22/22 {burn:1} [Sandblast 4], Brood Worm 30/30 {burn:1} [Sand Spit 3]
+R1.1 dissrapper: play sgduck sc=5.9
+R1.1 dissrapper: play sgmiccheck -> e22 sc=4.4
+R1.1 dissrapper: play sgduck sc=2.4
+R1.1 dissrapper: play sghook -> mage sc=1.7
+R1.1 dissrapper: play sghook -> mage sc=1.7
+R1.1 druid: play thornwhip -> e22 sc=28.0
+R1.1 druid: play c3_snapjaws -> e22 sc=14.4
+R1.1 druid: play sp_wolf -> e21 sc=18.3
+R1.1 druid: play c3_illomen -> e21 sc=4.4
+R1.1 druid: play c3_shroudfeath -> mage sc=1.5
+R1.2 -: STATE druid 66/68 b0 inc3, dissrapper 58/60 b0 inc3 | Brood Worm 23/30 {burn:1 vulnerable:1} [Sand Spit 3]
+R1.2 dissrapper: play sgpunchline -> e21 sc=10.4
+R1.2 dissrapper: play sgmiccheck -> e21 sc=6.5
+R1.2 dissrapper: play sgmiccheck -> e21 sc=273.8
+R1.2 druid: pick dbarkskin
+R1.2 dissrapper: pick sgfreestyle
+R2.1 -: STATE druid 65/68 b0 inc0, dissrapper 57/60 b0 inc0 | Scarab Shieldback 72/72 {burn:1} [Click Taunt ], Scarab Caller 35/35 {burn:1} [Call Scarab ]
+R2.1 dissrapper: play sgpunchline -> e29 sc=5.4
+R2.1 dissrapper: play sgmiccheck -> e29 sc=4.4
+R2.1 dissrapper: play sgfreestyle sc=3.6
+R2.1 dissrapper: play sgmiccheck -> e29 sc=3.2
+R2.1 druid: play c3_illomen -> e29 sc=5.6
+R2.1 druid: play arcanepulse -> e29 sc=7.5
+R2.1 druid: play thornwhip -> e29 sc=6.3
+R2.1 druid: play callraven sc=1.2
+R2.1 druid: play sp_raven sc=2.0
+R2.1 druid: play sp_bear -> singer sc=0.4
+R2.2 -: STATE druid 64/68 b0 inc6, dissrapper 56/60 b0 inc20 | Scarab Shieldback 39/72 b7 {burn:1 vulnerable:1 etaunt:1} [Pinch 7], Scarab 22/22 {c3summon:1 burn:1} [Pinch 5], Scarab Caller 34/35 {burn:1} [Mandible 10]
+R2.2 dissrapper: play sgopeningbars -> singer sc=8.9
+R2.2 dissrapper: play sgduck sc=7.4
+R2.2 dissrapper: play sgmiccheck -> e29 sc=4.4
+R2.2 dissrapper: play sghook -> mage sc=2.9
+R2.2 dissrapper: play sghook -> mage sc=1.7
+R2.2 druid: play c3_snapjaws -> e29 sc=15.0
+R2.2 druid: play naturestouch -> singer sc=8.4
+R2.2 druid: play manabarrier -> mage sc=7.0
+R2.2 druid: play dbarkskin -> singer sc=5.8
+R2.2 druid: play naturestouch -> mage sc=2.5
+R2.2 druid: play sp_raven sc=2.0
+R2.2 druid: play arcanepulse -> e29 sc=6.3
+R2.3 -: STATE druid 67/68 b0 inc20, dissrapper 56/60 b0 inc11 | Scarab Shieldback 10/72 {burn:1} [Horn Charge 12], Scarab 21/22 {c3summon:1 burn:1} [Frenzied Bite 2], Scarab Caller 33/35 {burn:1} [Mandible 10]
+R2.3 dissrapper: play sgfreestyle sc=8.2
+R2.3 dissrapper: play sgduck sc=6.6
+R2.3 dissrapper: play sgpunchline -> e29 sc=5.4
+R2.3 dissrapper: play sgmiccheck -> e29 sc=46.4
+R2.3 dissrapper: play sgmiccheck -> e33 sc=3.2
+R2.3 dissrapper: play sgmiccheck -> e33 sc=3.2
+R2.3 dissrapper: play sgduck sc=1.5
+R2.3 druid: play c3_illomen -> e33 sc=8.8
+R2.3 druid: play c3_snapjaws -> e33 sc=8.5
+R2.3 druid: play thornwhip -> e33 sc=17.8
+R2.3 druid: play arcanepulse -> e30 sc=4.3
+R2.3 druid: play sp_raven sc=2.0
+R2.4 -: STATE druid 66/68 b0 inc0, dissrapper 55/60 b0 inc0 | Scarab Caller 26/35 {burn:1} [Call Scarab ]
+R2.4 dissrapper: play sgfreestyle sc=3.0
+R2.4 dissrapper: play sgmiccheck -> e30 sc=4.5
+R2.4 dissrapper: play sghook -> mage sc=1.7
+R2.4 dissrapper: play sghook -> mage sc=1.7
+R2.4 dissrapper: play sgopeningbars -> mage sc=1.6
+R2.4 druid: play naturestouch -> singer sc=7.0
+R2.4 druid: play sp_raven sc=3.6
+R2.4 druid: play naturestouch -> mage sc=1.6
+R2.5 -: STATE druid 67/68 b0 inc18, dissrapper 59/60 b0 inc0 | Scarab 17/17 {c3summon:1 burn:1} [Pinch 5], Scarab Caller 20/35 {burn:1} [Mandible 10]
+R2.5 dissrapper: play sgpunchline -> e37 sc=5.4
+R2.5 dissrapper: play sgmiccheck -> e37 sc=4.5
+R2.5 dissrapper: play sgmiccheck -> e37 sc=3.2
+R2.5 druid: play c3_snapjaws -> e37 sc=23.0
+R2.5 druid: play c3_illomen -> e30 sc=7.7
+R2.5 druid: play c3_snapjaws -> e30 sc=8.9
+R2.5 druid: play thornwhip -> e30 sc=7.5
+R2.5 druid: play arcanepulse -> e30 sc=283.5
+R2.5 druid: pick naturesbalance
+R2.5 dissrapper: pick sgadlib
+R3.1 -: STATE druid 66/68 b0 inc22, dissrapper 58/60 b0 inc12 | Scorpion Stinger 49/49 {burn:1} [Impaling Sting 13], Oasis Bloom 35/35 {burn:1} [Pollen Splash 6]
+R3.1 dissrapper: play sgadlib -> e44 sc=9.5
+R3.1 dissrapper: play sgopeningbars -> mage sc=6.9
+R3.1 dissrapper: play sgmiccheck -> e44 sc=3.3
+R3.1 dissrapper: play sgmiccheck -> e44 sc=3.2
+R3.1 dissrapper: play sghook -> mage sc=1.7
+R3.1 druid: play thornwhip -> e44 sc=39.5
+R3.1 druid: play sp_wolf -> e43 sc=15.8
+R3.1 druid: play dbarkskin -> mage sc=7.4
+R3.1 druid: play c3_illomen -> e44 sc=4.4
+R3.1 druid: play naturesbalance -> mage sc=0.6
+R3.2 -: STATE druid 60/68 b0 inc16, dissrapper 51/60 b0 inc0 | Scorpion Stinger 22/49 {burn:1 vulnerable:1} [Tail Strike 14], Oasis Bloom 32/35 {burn:1} [Bloom ]
+R3.2 dissrapper: play sgmiccheck -> e44 sc=6.5
+R3.2 dissrapper: play sgfreestyle sc=3.6
+R3.2 dissrapper: play sgpunchline -> e44 sc=10.4
+R3.2 dissrapper: play sghook -> mage sc=1.7
+R3.2 druid: play c3_snapjaws -> e44 sc=50.7
+R3.2 druid: play sp_wolf -> e43 sc=15.0
+R3.2 druid: play arcanepulse -> e43 sc=10.5
+R3.2 druid: play naturestouch -> singer sc=5.3
+R3.2 druid: play naturestouch -> mage sc=3.8
+R3.3 -: STATE druid 64/68 b0 inc0, dissrapper 55/60 b0 inc0 | Oasis Bloom 21/35 {burn:1} [Oasis Water ]
+R3.3 dissrapper: play sgpunchline -> e43 sc=5.9
+R3.3 dissrapper: play sgmiccheck -> e43 sc=5.0
+R3.3 dissrapper: play sgfreestyle sc=3.0
+R3.3 dissrapper: play sghook -> mage sc=2.9
+R3.3 dissrapper: play sghook -> mage sc=1.7
+R3.3 druid: play sp_wolf -> e43 sc=270.3
+R3.3 druid: pick spiritshift
+R3.3 dissrapper: pick sgadlib
+R4.1 -: STATE druid 63/68 b0 inc8, dissrapper 54/60 b0 inc19 | Dune Stalker 45/45 {burn:1} [Back Sting 11], Cactus Warlord 215/215 {burn:1} [Whirling Scimitars 7]
+R4.1 dissrapper: play sgadlib -> e53 sc=10.0
+R4.1 dissrapper: play sgduck sc=7.2
+R4.1 dissrapper: play sgduck sc=5.5
+R4.1 dissrapper: play sgduck sc=5.1
+R4.1 dissrapper: play sghook -> mage sc=1.7
+R4.1 druid: play thornwhip -> e52 sc=29.9
+R4.1 druid: play sp_wolf -> e53 sc=12.4
+R4.1 druid: play dbarkskin -> mage sc=6.1
+R4.1 druid: play naturesbalance -> mage sc=3.7
+R4.1 druid: play naturestouch -> singer sc=3.7
+R4.2 -: STATE druid 65/68 b0 inc17, dissrapper 58/60 b0 inc21 | Dune Stalker 36/45 {burn:1} [Back Sting 11], Cactus Warlord 204/215 {burn:1} [Spine Lance 17]
+R4.2 dissrapper: play sgopeningbars -> mage sc=6.7
+R4.2 dissrapper: play sgpunchline -> e53 sc=5.4
+R4.2 dissrapper: play sgmiccheck -> e53 sc=3.2
+R4.2 dissrapper: play sgmiccheck -> e53 sc=3.2
+R4.2 dissrapper: play sgmiccheck -> e53 sc=3.3
+R4.2 druid: play sp_wolf -> e52 sc=36.1
+R4.2 druid: play spiritshift sc=20.2
+R4.2 druid: play c3_snapjaws -> e53 sc=9.3
+R4.2 druid: play manabarrier -> singer sc=5.4
+R4.2 druid: play sp_bear -> mage sc=4.6
+R4.2 druid: play naturestouch -> mage sc=4.1
+R4.3 -: STATE druid 65/68 b0 inc15, dissrapper 48/60 b0 inc3 | Dune Stalker 7/45 {burn:1} [Find the Gap 5], Cactus Warlord 201/215 {burn:1} [Desert Fury 10]
+R4.3 dissrapper: play sgadlib -> e53 sc=8.8
+R4.3 dissrapper: play sgfreestyle sc=3.8
+R4.3 dissrapper: play sgadlib -> e53 sc=20.0
+R4.3 dissrapper: play sgmiccheck -> e52 sc=3.1
+R4.3 dissrapper: play sghook -> mage sc=1.7
+R4.3 druid: play c3_illomen -> e52 sc=6.1
+R4.3 druid: play arcanepulse -> e52 sc=6.6
+R4.3 druid: play sp_bear -> mage sc=6.0
+R4.4 -: STATE druid 50/68 b0 inc7, dissrapper 46/60 b0 inc7 | Cactus Warlord 179/215 {burn:1 vulnerable:1} [Whirling Scimitars 7]
+R4.4 dissrapper: play sgopeningbars -> mage sc=4.8
+R4.4 druid: play sp_bear -> singer sc=4.3
+R4.5 -: STATE druid 44/68 b0 inc13, dissrapper 40/60 b0 inc7 | Cactus Warlord 178/215 {burn:1} [Spine Lance 17]
+R4.5 dissrapper: play sgopeningbars -> mage sc=42.3
+R4.5 dissrapper: play sgduck sc=6.2
+R4.5 dissrapper: play sgpunchline -> e52 sc=0.6
+R4.5 druid: play naturestouch -> mage sc=10.0
+R4.5 druid: play naturestouch -> singer sc=7.4
+R4.5 druid: play sp_bear -> mage sc=6.4
+R4.5 druid: play c3_snapjaws -> e52 sc=6.8
+R4.5 druid: play c3_illomen -> e52 sc=6.1
+R4.6 -: STATE druid 43/68 b0 inc13, dissrapper 37/60 b0 inc0 | Cactus Warlord 120/215 {burn:1 vulnerable:1} [Desert Fury 10]
+R4.6 dissrapper: play sgfreestyle sc=3.6
+R4.6 dissrapper: play sgmiccheck -> e52 sc=5.3
+R4.6 dissrapper: play sghook -> mage sc=3.4
+R4.6 dissrapper: play sghook -> mage sc=3.4
+R4.6 druid: play thornwhip -> e52 sc=8.5
+R4.6 druid: play naturesbalance -> singer sc=7.5
+R4.6 druid: play sp_bear -> singer sc=2.5
+R4.6 druid: play arcanepulse -> e52 sc=1.9
+R4.6 druid: play dbarkskin -> mage sc=2.0
+R4.6 druid: play spiritshift sc=1.7
+R4.6 druid: play sp_deer -> mage sc=5.3
+R4.7 -: STATE druid 34/68 b0 inc12, dissrapper 40/60 b0 inc13 | Cactus Warlord 85/215 {burn:1} [Whirling Scimitars 7]
+R4.7 dissrapper: play sgduck sc=9.1
+R4.7 dissrapper: play sgduck sc=8.3
+R4.7 druid: play naturesbalance -> mage sc=19.6
+R4.7 druid: play c3_shroudfeath -> mage sc=10.4
+R4.7 druid: play manabarrier -> mage sc=9.5
+R4.7 druid: play callraven sc=5.9
+R4.7 druid: play sp_deer -> singer sc=4.6
+R4.7 druid: play sp_raven sc=2.0
+R4.7 druid: play dbarkskin -> singer sc=5.0
+R4.8 -: STATE druid 43/68 b0 inc0, dissrapper 42/60 b0 inc20 | Cactus Warlord 84/215 {burn:1} [Spine Lance 17]
+R4.8 dissrapper: play sgopeningbars -> singer sc=11.1
+R4.8 dissrapper: play sgduck sc=9.3
+R4.8 dissrapper: play sgadlib -> e52 sc=4.3
+R4.8 dissrapper: play sghook -> mage sc=3.4
+R4.8 druid: play naturestouch -> singer sc=10.9
+R4.8 druid: play c3_illomen -> e52 sc=9.3
+R4.8 druid: play c3_snapjaws -> e52 sc=11.1
+R4.8 druid: play naturestouch -> singer sc=7.1
+R4.8 druid: play sp_raven sc=3.6
+R4.8 druid: play naturestouch -> singer sc=8.4
+R4.9 -: STATE druid 41/68 b0 inc23, dissrapper 47/60 b0 inc0 | Cactus Warlord 62/215 {burn:1 vulnerable:1} [Desert Fury 10]
+R4.9 dissrapper: play sgadlib -> e52 sc=4.5
+R4.9 dissrapper: play sgfreestyle sc=3.6
+R4.9 dissrapper: play sgpunchline -> e52 sc=10.7
+R4.9 dissrapper: play sghook -> mage sc=3.4
+R4.9 dissrapper: play sgmiccheck -> e52 sc=1.6
+R4.9 dissrapper: play sgmiccheck -> e52 sc=1.2
+R4.9 druid: play c3_shroudfeath -> mage sc=17.1
+R4.9 druid: play dbarkskin -> mage sc=12.4
+R4.9 druid: play naturesbalance -> mage sc=8.5
+R4.9 druid: play manabarrier -> mage sc=9.9
+R4.9 druid: play c3_illomen -> e52 sc=7.2
+R4.9 druid: play arcanepulse -> e52 sc=2.5
+R4.9 druid: play sp_raven sc=2.0
+R4.9 druid: play c3_snapjaws -> e52 sc=2.5
+R4.9 druid: play thornwhip -> e52 sc=305.4
+R4.9 druid: pick c3_bloodfangs
+R4.9 dissrapper: pick sgremix
+R5.1 -: STATE druid 47/68 b0 inc32, dissrapper 34/60 b0 inc8 | Sandworm Ravager 93/93 {burn:1} [Thrash 7], Dust Devil 45/45 {burn:1} [Sandblast 7]
+R5.1 dissrapper: play sgduck sc=8.8
+R5.1 dissrapper: play sgopeningbars -> mage sc=6.0
+R5.1 dissrapper: play sgpunchline -> e70 sc=4.2
+R5.1 dissrapper: play sgmiccheck -> e70 sc=3.2
+R5.1 dissrapper: play sghook -> mage sc=1.7
+R5.1 druid: play sp_wolf -> e70 sc=49.0
+R5.1 druid: play c3_bloodfangs -> e70 sc=55.1
+R5.1 druid: play manabarrier -> mage sc=10.4
+R5.1 druid: play dbarkskin -> mage sc=8.9
+R5.2 -: STATE druid 36/68 b0 inc23, dissrapper 30/60 b0 inc20 | Sandworm Ravager 19/93 {burn:1} [Engulf 20], Dust Devil 44/45 {burn:1} [Gale Bolt 17]
+R5.2 dissrapper: play sgadlib -> e70 sc=21.6
+R5.2 dissrapper: play sgduck sc=16.4
+R5.2 dissrapper: play sgfreestyle sc=11.4
+R5.2 dissrapper: play sgadlib -> e70 sc=10.1
+R5.2 dissrapper: play sgmiccheck -> e71 sc=3.3
+R5.2 druid: play c3_snapjaws -> e70 sc=92.2
+R5.2 druid: play thornwhip -> e71 sc=38.6
+R5.2 druid: play sp_wolf -> e71 sc=9.8
+R5.2 druid: play naturesbalance -> singer sc=6.1
+R5.2 druid: play naturestouch -> mage sc=5.7
+R5.3 -: STATE druid 42/68 b0 inc5, dissrapper 34/60 b0 inc5 | Dust Devil 25/45 {burn:1 weak:1} [Sandblast 7]
+R5.3 dissrapper: play sgduck sc=8.2
+R5.3 dissrapper: play sgmiccheck -> e71 sc=4.5
+R5.3 dissrapper: play sgmiccheck -> e71 sc=3.2
+R5.3 dissrapper: play sgopeningbars -> mage sc=3.1
+R5.3 druid: play arcanepulse -> e71 sc=11.0
+R5.3 druid: play sp_wolf -> e71 sc=269.1
+R5.3 druid: pick calldeer
+R5.3 dissrapper: pick sgcallresp
+R6.1 -: STATE druid 41/68 b0 inc13, dissrapper 33/60 b0 inc9 | Barrel Cactus Guard 58/58 {burn:1} [Spiny Wall ], Scarab Shieldback 58/58 {burn:1} [Carapace ], Scorpion Stinger 36/36 {burn:1} [Impaling Sting 10], Scorpion Hexer 36/36 {burn:1} [Sting Splash 5], Aloe Healer 28/28 {burn:1} [Sap Splash 4]
+R6.1 dissrapper: play sgadlib -> e82 sc=17.2
+R6.1 dissrapper: play sgcallresp sc=15.9
+R6.1 dissrapper: play sgpunchline -> e80 sc=8.7
+R6.1 dissrapper: play sgfreestyle sc=8.5
+R6.1 druid: play c3_bloodfangs -> e80 sc=22.6
+R6.1 druid: play naturestouch -> mage sc=10.4
+R6.1 druid: play c3_snapjaws -> e80 sc=8.4
+R6.1 druid: play spiritshift sc=6.2
+R6.1 druid: play sp_deer -> singer sc=5.2
+R6.1 druid: play sp_raven sc=2.0
+R6.2 -: STATE druid 36/68 b0 inc15, dissrapper 32/60 b0 inc10 | Barrel Cactus Guard 57/58 b10 {burn:1 mark:5} [Needle Ram 10], Scarab Shieldback 11/58 b9 {burn:1 mark:5 bulwark:25} [Pinch 7], Scorpion Stinger 35/36 {burn:1 mark:5} [Impaling Sting 10], Scorpion Hexer 25/36 {burn:5 mark:5} [Venom Hex ], Aloe Healer 27/28 {burn:1 mark:5} [Aloe Balm ]
+R6.2 dissrapper: play sgadlib -> e83 sc=63.1
+R6.2 dissrapper: play sghook -> mage sc=2.9
+R6.2 dissrapper: play sgmiccheck -> e81 sc=1.2
+R6.2 dissrapper: play sgmiccheck -> e81 sc=1.2
+R6.2 druid: play callwolf sc=21.0
+R6.2 druid: play c3_shroudfeath -> mage sc=11.6
+R6.2 druid: play thornwhip -> e81 sc=9.4
+R6.2 druid: play sp_wolf -> e81 sc=7.8
+R6.2 druid: play naturesbalance -> singer sc=6.7
+R6.2 druid: play naturestouch -> mage sc=6.6
+R6.2 druid: play sp_raven sc=2.0
+R6.3 -: STATE druid 35/68 b0 inc4, dissrapper 31/60 b0 inc5 | Aloe Healer 22/28 b3 {burn:1 mark:5 weak:4} [Soothing Sap ], Scorpion Stinger 28/36 {burn:1 mark:5 weak:2} [Barb Rain 3], Barrel Cactus Guard 56/58 {burn:1 mark:5 weak:2} [Spiny Wall ], Scarab Shieldback 10/58 {burn:1 mark:5 weak:2 bulwark:25} [Carapace ], Scorpion Hexer 20/36 {burn:5 mark:5 weak:2} [Paralyzing Sting 9]
+R6.3 dissrapper: play sgduck sc=9.3
+R6.3 dissrapper: play sgmiccheck -> e83 sc=4.4
+R6.3 dissrapper: play sgmiccheck -> e83 sc=4.4
+R6.3 dissrapper: play sgopeningbars -> mage sc=1.6
+R6.3 druid: play thornwhip -> e83 sc=14.1
+R6.3 druid: play sp_wolf -> e83 sc=11.9
+R6.3 druid: play c3_illomen -> e81 sc=5.6
+R6.3 druid: play manabarrier -> mage sc=4.2
+R6.4 -: STATE druid 31/68 b0 inc17, dissrapper 29/60 b0 inc0 | Aloe Healer 25/28 {burn:1 mark:5 weak:3 vulnerable:1} [Aloe Balm ], Barrel Cactus Guard 57/58 b10 {burn:1 mark:5 weak:1} [Spine Swipe 8], Scarab Shieldback 17/58 b9 {burn:1 mark:5 weak:1 bulwark:25} [Pinch 7], Scorpion Hexer 23/36 {burn:5 mark:5} [Paralyzing Sting 9]
+R6.4 dissrapper: play sgpunchline -> e81 sc=11.9
+R6.4 dissrapper: play sgadlib -> e81 sc=9.8
+R6.4 dissrapper: play sghook -> mage sc=2.9
+R6.4 dissrapper: play sgremix -> mage sc=1.2
+R6.4 dissrapper: play sgcallresp sc=12.4
+R6.4 druid: play c3_bloodfangs -> e82 sc=70.9
+R6.4 druid: play sp_wolf -> e80 sc=18.7
+R6.4 druid: play naturestouch -> mage sc=12.6
+R6.4 druid: play naturesbalance -> mage sc=6.4
+R6.4 druid: play arcanepulse -> e79 sc=4.2
+R6.5 -: STATE druid 34/68 b0 inc12, dissrapper 28/60 b0 inc2 | Aloe Healer 22/28 b3 {burn:1 mark:10 weak:2} [Sap Splash 4], Barrel Cactus Guard 54/58 {burn:1 mark:10} [Needle Ram 10]
+R6.5 dissrapper: play sgadlib -> e79 sc=69.1
+R6.5 dissrapper: play sgfreestyle sc=3.6
+R6.5 dissrapper: play sgadlib -> e79 sc=285.1
+R6.5 druid: pick spiderbite
+R6.5 dissrapper: pick sgbeef
+R8.5 -: event arena n1 buttons 3 phase event
+R8.1 -: STATE druid 53/68 b0 inc18, dissrapper 43/60 b0 inc4 | Sandworm Ravager 87/87 {burn:1} [Engulf 17], Dune Burrower 57/57 {burn:1} [Burrow ], Dust Devil 35/35 {burn:1} [Sandblast 5], Scarab Caller 40/40 {burn:1} [Call Scarab ]
+R8.1 dissrapper: play sgcallresp sc=14.8
+R8.1 dissrapper: play sgpunchline -> e98 sc=8.7
+R8.1 dissrapper: play sgopeningbars -> mage sc=4.7
+R8.1 dissrapper: play sgduck sc=4.6
+R8.1 druid: play c3_snapjaws -> e98 sc=13.1
+R8.1 druid: play manabarrier -> mage sc=8.9
+R8.1 druid: play naturestouch -> mage sc=5.0
+R8.1 druid: play naturesbalance -> singer sc=4.7
+R8.1 druid: play sp_spider -> e98 sc=3.7
+R8.2 -: STATE druid 49/68 b0 inc27, dissrapper 47/60 b0 inc20 | Sandworm Ravager 57/87 {burn:1 mark:5 poison:3} [Thrash 6], Scarab 22/22 {c3summon:1 burn:1} [Pinch 6], Dune Burrower 56/57 b7 {burn:1 mark:5 intangible:1} [Ambush 16], Dust Devil 34/35 {burn:1 mark:5} [Sandblast 5], Scarab Caller 39/40 {burn:1 mark:5} [Dung Bomb 4]
+R8.2 dissrapper: play sgfreestyle sc=9.5
+R8.2 dissrapper: play sgadlib -> e100 sc=16.6
+R8.2 dissrapper: play sgadlib -> e98 sc=10.9
+R8.2 dissrapper: play sgremix -> mage sc=28.5
+R8.2 dissrapper: play sgduck sc=6.2
+R8.2 druid: play c3_bloodfangs -> e98 sc=30.7
+R8.2 druid: play spiderbite -> e97 sc=6.6
+R8.2 druid: play thornwhip -> e96 sc=5.4
+R8.2 druid: play c3_illomen -> e98 sc=4.4
+R8.2 druid: play sp_spider -> e98 sc=3.7
+R8.3 -: STATE druid 29/68 b0 inc29, dissrapper 39/60 b0 inc13 | Sandworm Ravager 7/87 {burn:1 mark:5 poison:8 vulnerable:1} [Thrash 6], Dune Burrower 55/57 {burn:1 mark:5} [Sand Fangs 6], Dust Devil 21/35 {burn:1 mark:5 poison:3} [Gale Bolt 14], Scarab Caller 19/40 {burn:1 mark:5} [Dung Bomb 4]
+R8.3 dissrapper: play sgmiccheck -> e98 sc=93.8
+R8.3 dissrapper: play sgopeningbars -> mage sc=9.1
+R8.3 dissrapper: play sgduck sc=7.6
+R8.3 dissrapper: play sgbeef -> e97 sc=3.7
+R8.3 dissrapper: play sghook -> mage sc=1.7
+R8.3 druid: play naturestouch -> mage sc=17.1
+R8.3 druid: play arcanepulse -> e97 sc=13.1
+R8.3 druid: play dbarkskin -> mage sc=10.7
+R8.3 druid: play c3_shroudfeath -> singer sc=8.2
+R8.3 druid: play sp_spider -> e95 sc=3.7
+R8.4 -: STATE druid 29/68 b0 inc15, dissrapper 36/60 b0 inc6 | Dune Burrower 51/57 {burn:1 mark:5 poison:2} [Burrow ], Dust Devil 1/35 {burn:1 mark:5 poison:3} [Sandblast 5], Scarab Caller 18/40 {burn:1 mark:5} [Mandible 11]
+R8.4 dissrapper: play sgpunchline -> e97 sc=42.5
+R8.4 dissrapper: play sgcallresp sc=9.0
+R8.4 dissrapper: play sgduck sc=0.9
+R8.4 druid: play c3_bloodfangs -> e96 sc=71.0
+R8.4 druid: play c3_snapjaws -> e95 sc=10.7
+R8.4 druid: play naturestouch -> mage sc=6.1
+R8.4 druid: play sp_spider -> e95 sc=3.7
+R8.5 -: STATE druid 38/68 b0 inc0, dissrapper 34/60 b0 inc14 | Dune Burrower 33/57 b7 {burn:1 mark:10 poison:6 intangible:1} [Ambush 16]
+R8.5 dissrapper: play sgfreestyle sc=11.8
+R8.5 dissrapper: play sgadlib -> e95 sc=10.1
+R8.5 dissrapper: play sgopeningbars -> singer sc=7.0
+R8.5 dissrapper: play sgadlib -> e95 sc=5.3
+R8.5 dissrapper: play sghook -> mage sc=1.7
+R8.5 druid: play c3_illomen -> e95 sc=6.1
+R8.5 druid: play sp_spider -> e95 sc=3.7
+R8.5 druid: play spiderbite -> e95 sc=2.3
+R8.5 druid: play arcanepulse -> e95 sc=1.6
+R8.6 -: STATE druid 37/68 b0 inc0, dissrapper 29/60 b0 inc12 | Dune Burrower 3/57 {burn:5 mark:10 poison:13 vulnerable:1} [Sand Fangs 6]
+R8.6 dissrapper: play sgpunchline -> e95 sc=289.6
+R8.6 druid: pick avatarwild
+R8.6 dissrapper: pick sgbounce
+R9.1 -: STATE druid 36/68 b0 inc51, dissrapper 28/60 b0 inc63 | Sandworm Ravager 85/85 {burn:1} [Thrash 6], Mirage Djinn 202/202 {intangible:1} [Sandstorm Curse 21], Mirage Djinn 202/202 {intangible:1 burn:1} [Sandstorm Curse 21], Mirage Djinn 202/202 {intangible:1 burn:1} [Sandstorm Curse 21]
+R9.1 dissrapper: play sgmiccheck -> e113 sc=291.8
+R9.1 dissrapper: play sgmiccheck -> e112 sc=390.9
+R9.1 dissrapper: play sgopeningbars -> singer sc=20.0
+R9.1 dissrapper: play sgbounce sc=10.1
+R9.1 dissrapper: play sghook -> mage sc=1.7
+R9.1 druid: play naturestouch -> mage sc=29.6
+R9.1 druid: play manabarrier -> mage sc=18.2
+R9.1 druid: play c3_illomen -> e111 sc=7.6
+R9.1 druid: play thornwhip -> e111 sc=8.8
+R9.1 druid: play sp_raven sc=3.6
+R9.1 druid: play c3_snapjaws -> e111 sc=12.2
+R9.2 -: STATE druid 21/68 b0 inc18, dissrapper 13/60 b0 inc114 | Sandworm Ravager 62/85 {burn:1 vulnerable:1} [Engulf 18], Mirage Djinn 201/202 b13 {burn:1 intangible:1} [Mirage Strike 39], Mirage Djinn 201/202 b13 {burn:1 intangible:1} [Mirage Strike 39], Mirage Djinn 201/202 b13 {burn:1 intangible:1} [Mirage Strike 39]
+R9.2 dissrapper: play sgmiccheck -> e115 sc=263.1
+R9.2 dissrapper: play sghook -> mage sc=2.9
+R9.2 druid: play c3_bloodfangs -> e116 sc=269.4
+R9.2 druid: play c3_shroudfeath -> mage sc=27.4
+R9.2 druid: play naturesbalance -> mage sc=19.8
+R9.2 druid: play spiritshift sc=3.8
+R9.2 druid: play sp_spider -> e111 sc=3.7
+R9.2 druid: play sp_raven sc=2.0
+R9.3 -: STATE druid 12/68 b0 inc40, dissrapper DEAD | Sandworm Ravager 58/85 {burn:1 poison:2} [Burrow Strike 14], Mirage Djinn 200/202 {burn:1} [Sand Blast 13]
+R9.3 druid: play c3_snapjaws -> e111 sc=8.1
+R9.3 druid: play spiderbite -> e111 sc=7.8
+R9.3 druid: play sp_spider -> e111 sc=3.7
+R9.3 druid: play dbarkskin -> mage sc=1.2
+R9.3 druid: play manabarrier -> mage sc=3.1
+R9.3 druid: play naturesbalance -> mage sc=5.7

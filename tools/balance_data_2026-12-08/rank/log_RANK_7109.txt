@@ -1,0 +1,259 @@
+R1.1 -: STATE elemental 68/68 b0 inc10, dissrapper 60/60 b0 inc8 | Thunder Rune-Priest 25/25 {} [Thunderclap 4], Runesmith Cleric 24/24 {} [Rune Burst 4]
+R1.1 dissrapper: play sgduck sc=6.9
+R1.1 dissrapper: play sgmiccheck -> e22 sc=4.4
+R1.1 dissrapper: play sgmiccheck -> e22 sc=3.2
+R1.1 dissrapper: play sgpunchline -> e22 sc=2.2
+R1.1 dissrapper: play sghook -> mage sc=1.7
+R1.1 elemental: play efirearmor -> mage sc=18.6
+R1.1 elemental: play frostneedle -> e22 sc=14.4
+R1.1 elemental: play sparkinit -> e22 sc=50.8
+R1.1 elemental: play embershot -> e21 sc=6.3
+R1.1 elemental: play embershot -> e21 sc=7.1
+R1.1 elemental: pick voltagesurge
+R1.1 dissrapper: pick sgcrowdwork
+R2.1 -: STATE elemental 68/68 b0 inc0, dissrapper 60/60 b0 inc0 | Thunder Rune-Priest 28/28 {} [Rune Ward ], Earthcaller 37/37 {} [Call Pebbles ]
+R2.1 dissrapper: play sgmiccheck -> e28 sc=4.6
+R2.1 dissrapper: play sgmiccheck -> e28 sc=4.4
+R2.1 dissrapper: play sgpunchline -> e28 sc=2.2
+R2.1 dissrapper: play sghook -> mage sc=1.7
+R2.1 dissrapper: play sgopeningbars -> mage sc=1.6
+R2.1 elemental: play embershot -> e28 sc=13.8
+R2.1 elemental: play sparkinit -> e28 sc=21.6
+R2.1 elemental: play efirearmor -> mage sc=0.8
+R2.2 -: STATE elemental 68/68 b0 inc4, dissrapper 60/60 b0 inc5 | Pebble Golem 20/20 {c3summon:1} [Huddle ], Earthcaller 37/37 {} [Tremor 4]
+R2.2 dissrapper: play sgduck sc=5.6
+R2.2 dissrapper: play sgmiccheck -> e29 sc=4.4
+R2.2 dissrapper: play sgcrowdwork -> mage sc=2.8
+R2.2 dissrapper: play sghook -> mage sc=1.7
+R2.2 elemental: play embershot -> e29 sc=17.7
+R2.2 elemental: play arcanepulse -> e29 sc=18.2
+R2.2 elemental: play estaticarmor -> mage sc=17.6
+R2.2 elemental: play frostneedle -> e27 sc=26.9
+R2.2 elemental: play frostneedle -> e27 sc=3.7
+R2.3 -: STATE elemental 68/68 b0 inc5, dissrapper 60/60 b0 inc5 | Earthcaller 20/37 {ice:6} [Tremor 4]
+R2.3 dissrapper: play sgduck sc=6.1
+R2.3 dissrapper: play sgpunchline -> e27 sc=5.9
+R2.3 dissrapper: play sgmiccheck -> e27 sc=4.4
+R2.3 dissrapper: play sgmiccheck -> e27 sc=4.5
+R2.3 elemental: play sparkinit -> e27 sc=282.8
+R2.3 elemental: pick frostneedle
+R2.3 dissrapper: pick sgcrowdsurf
+R3.1 -: STATE elemental 68/68 b0 inc0, dissrapper 60/60 b0 inc35 | Obsidian Hexstone 37/37 {} [Cursed Shard ], Grimhorn 165/165 {mounted:1} [Trample 19], Brann Frostbeard 71/71 {} [Spot Prey 10]
+R3.1 dissrapper: play sgduck sc=10.7
+R3.1 dissrapper: play sgmiccheck -> e36 sc=9.1
+R3.1 dissrapper: play sgmiccheck -> e36 sc=3.2
+R3.1 dissrapper: play sgcrowdwork -> mage sc=2.8
+R3.1 dissrapper: play sgpunchline -> e36 sc=2.2
+R3.1 elemental: play estaticarmor -> singer sc=23.9
+R3.1 elemental: play efirearmor -> singer sc=19.8
+R3.1 elemental: play frostneedle -> e36 sc=25.7
+R3.1 elemental: play embershot -> e36 sc=6.3
+R3.1 elemental: play sparkinit -> e34 sc=5.8
+R3.2 -: STATE elemental 68/68 b0 inc32, dissrapper 50/60 b0 inc17 | Obsidian Hexstone 3/37 {ice:2 burn:3} [Shadow Quake 6], Grimhorn 152/165 {mounted:1 burn:3} [Tusk Sweep 13], Brann Frostbeard 71/71 {} [Spear Toss 13]
+R3.2 dissrapper: play sgmiccheck -> e36 sc=35.4
+R3.2 dissrapper: play sgduck sc=8.6
+R3.2 dissrapper: play sgduck sc=7.9
+R3.2 dissrapper: play sghook -> mage sc=1.7
+R3.2 dissrapper: play sghook -> mage sc=1.7
+R3.2 elemental: play efrostarmor -> mage sc=15.2
+R3.2 elemental: play embershot -> e34 sc=10.3
+R3.2 elemental: play frostneedle -> e34 sc=4.4
+R3.2 elemental: play frostneedle -> e34 sc=3.2
+R3.2 elemental: play arcanepulse -> e34 sc=2.3
+R3.3 -: STATE elemental 48/68 b0 inc0, dissrapper 48/60 b0 inc0 | Grimhorn 128/165 {mounted:1 burn:4 ice:7} [Bellow ], Brann Frostbeard 71/71 {} [War Horn ]
+R3.3 dissrapper: play sgmiccheck -> e34 sc=5.1
+R3.3 dissrapper: play sghook -> mage sc=2.9
+R3.3 dissrapper: play sgcrowdwork -> mage sc=2.8
+R3.3 dissrapper: play sghook -> mage sc=2.9
+R3.3 dissrapper: play sgopeningbars -> mage sc=1.6
+R3.3 elemental: play embershot -> e34 sc=19.2
+R3.3 elemental: play frostneedle -> e34 sc=12.9
+R3.3 elemental: play voltagesurge sc=21.1
+R3.3 elemental: play arcanepulse -> e34 sc=4.3
+R3.4 -: STATE elemental 48/68 b0 inc23, dissrapper 48/60 b0 inc12 | Grimhorn 93/165 b24 {mounted:1 burn:5 ice:9 strength:1} [Trample 19], Brann Frostbeard 71/71 b11 {strength:1} [Spot Prey 10]
+R3.4 dissrapper: play sgduck sc=9.1
+R3.4 dissrapper: play sgduck sc=8.4
+R3.4 dissrapper: play sgpunchline -> e34 sc=5.0
+R3.4 dissrapper: play sgmiccheck -> e34 sc=2.9
+R3.4 elemental: play frostneedle -> e34 sc=67.9
+R3.4 elemental: play embershot -> e34 sc=14.4
+R3.4 elemental: play sparkinit -> e34 sc=27.0
+R3.5 -: STATE elemental 48/68 b0 inc26, dissrapper 48/60 b0 inc16 | Grimhorn 81/165 {mounted:1 burn:6 ice:1 strength:1} [Tusk Sweep 13], Brann Frostbeard 71/71 {strength:1} [Spear Toss 13]
+R3.5 dissrapper: play sgcrowdsurf sc=46.2
+R3.5 dissrapper: play sgmiccheck -> e34 sc=4.9
+R3.5 dissrapper: play sghook -> mage sc=2.9
+R3.5 elemental: play estaticarmor -> mage sc=21.8
+R3.5 elemental: play embershot -> e34 sc=17.7
+R3.5 elemental: play frostneedle -> e35 sc=27.4
+R3.5 elemental: play sparkinit -> e34 sc=1.2
+R3.5 elemental: play voltagesurge sc=1.5
+R3.6 -: STATE elemental 45/68 b0 inc0, dissrapper 48/60 b0 inc0 | Grimhorn 40/165 {mounted:1 burn:7 ice:1 strength:1} [Bellow ], Brann Frostbeard 67/71 {strength:1 ice:2} [War Horn ]
+R3.6 dissrapper: play sgpunchline -> e34 sc=7.9
+R3.6 dissrapper: play sgmiccheck -> e34 sc=5.1
+R3.6 dissrapper: play sgopeningbars -> mage sc=3.3
+R3.6 dissrapper: play sgcrowdwork -> mage sc=2.8
+R3.6 dissrapper: play sghook -> mage sc=3.4
+R3.6 elemental: play embershot -> e34 sc=14.3
+R3.6 elemental: play arcanepulse -> e34 sc=6.0
+R3.6 elemental: play efrostarmor -> singer sc=5.4
+R3.6 elemental: play efirearmor -> singer sc=1.3
+R3.7 -: STATE elemental 45/68 b0 inc25, dissrapper 48/60 b0 inc14 | Grimhorn 2/165 b24 {mounted:1 burn:8 ice:1 strength:2} [Trample 19], Brann Frostbeard 67/71 b11 {strength:2 ice:2} [Spot Prey 10]
+R3.7 dissrapper: play sgopeningbars -> mage sc=16.7
+R3.7 dissrapper: play sgduck sc=9.4
+R3.7 dissrapper: play sgmiccheck -> e34 sc=7.4
+R3.7 dissrapper: play sgpunchline -> e34 sc=5.5
+R3.7 dissrapper: play sghook -> mage sc=3.4
+R3.7 elemental: play frostneedle -> e34 sc=9.1
+R3.7 elemental: play sparkinit -> e34 sc=46.1
+R3.7 elemental: play frostneedle -> e35 sc=5.4
+R3.7 elemental: play frostneedle -> e35 sc=7.4
+R3.8 -: STATE elemental 45/68 b0 inc12, dissrapper 48/60 b0 inc10 | Brann Frostbeard 67/71 {strength:4 ice:6 vulnerable:1} [Spear Toss 13]
+R3.8 dissrapper: play sgcrowdsurf sc=27.3
+R3.8 dissrapper: play sgmiccheck -> e35 sc=6.9
+R3.8 dissrapper: play sghook -> mage sc=3.4
+R3.8 dissrapper: play sgcrowdwork -> mage sc=2.8
+R3.8 elemental: play embershot -> e35 sc=17.3
+R3.8 elemental: play estaticarmor -> singer sc=8.2
+R3.8 elemental: play arcanepulse -> e35 sc=8.0
+R3.8 elemental: play efirearmor -> singer sc=1.3
+R3.9 -: STATE elemental 45/68 b0 inc17, dissrapper 48/60 b0 inc0 | Brann Frostbeard 29/71 {strength:4 ice:6 burn:4} [Axe Chop 16]
+R3.9 dissrapper: play sgopeningbars -> mage sc=12.1
+R3.9 dissrapper: play sgpunchline -> e35 sc=7.9
+R3.9 dissrapper: play sgmiccheck -> e35 sc=4.9
+R3.9 dissrapper: play sghook -> mage sc=3.4
+R3.9 elemental: play estaticarmor -> mage sc=22.6
+R3.9 elemental: play efrostarmor -> mage sc=18.9
+R3.9 elemental: play embershot -> e35 sc=31.7
+R3.9 elemental: play frostneedle -> e35 sc=283.0
+R3.9 elemental: pick thermalshock
+R3.9 dissrapper: pick sgmicdrop
+R4.1 -: STATE elemental 45/68 b0 inc0, dissrapper 48/60 b0 inc0 | Crystal Golem 74/74 {} [Prism Guard ], Deep Delver Hexer 40/40 {} [Lantern Curse ]
+R4.1 dissrapper: play sgmiccheck -> e41 sc=8.6
+R4.1 dissrapper: play sgpunchline -> e41 sc=3.4
+R4.1 dissrapper: play sgopeningbars -> singer sc=1.6
+R4.1 elemental: play sparkinit -> e41 sc=13.3
+R4.1 elemental: play frostneedle -> e41 sc=12.9
+R4.1 elemental: play efirearmor -> mage sc=22.3
+R4.1 elemental: play arcanepulse -> e41 sc=4.3
+R4.2 -: STATE elemental 45/68 b0 inc0, dissrapper 48/60 b0 inc0 | Crystal Golem 74/74 b9 {} [Prism Guard ], Deep Delver Hexer 13/40 b9 {ice:2} [Mine Gas ]
+R4.2 dissrapper: play sgmiccheck -> e41 sc=3.4
+R4.2 dissrapper: play sghook -> mage sc=3.4
+R4.2 dissrapper: play sgcrowdwork -> mage sc=2.8
+R4.2 dissrapper: play sghook -> mage sc=2.9
+R4.2 elemental: play embershot -> e41 sc=13.0
+R4.2 elemental: play frostneedle -> e41 sc=12.4
+R4.2 elemental: play estaticarmor -> mage sc=25.1
+R4.2 elemental: play embershot -> e41 sc=4.9
+R4.3 -: STATE elemental 45/68 b0 inc0, dissrapper 48/60 b0 inc0 | Crystal Golem 74/74 b9 {} [Harden ]
+R4.3 dissrapper: play sgcrowdwork -> mage sc=2.8
+R4.3 dissrapper: play sgmiccheck -> e42 sc=1.5
+R4.3 dissrapper: play sgpunchline -> e42 sc=0.6
+R4.3 elemental: play thermalshock sc=10.7
+R4.3 elemental: play frostneedle -> e42 sc=12.9
+R4.3 elemental: play voltagesurge sc=21.2
+R4.3 elemental: play arcanepulse -> e42 sc=1.6
+R4.4 -: STATE elemental 45/68 b0 inc19, dissrapper 48/60 b0 inc0 | Crystal Golem 72/74 b14 {ice:2 burn:1} [Crystal Shard 15]
+R4.4 dissrapper: play sghook -> mage sc=3.4
+R4.4 dissrapper: play sghook -> mage sc=3.4
+R4.4 dissrapper: play sgmiccheck -> e42 sc=0.7
+R4.4 elemental: play efirearmor -> mage sc=24.6
+R4.4 elemental: play manabarrier -> mage sc=12.9
+R4.4 elemental: play frostneedle -> e42 sc=12.8
+R4.4 elemental: play sparkinit -> e42 sc=23.0
+R4.5 -: STATE elemental 42/68 b0 inc0, dissrapper 48/60 b0 inc0 | Crystal Golem 69/74 {ice:4 burn:5} [Harden ]
+R4.5 dissrapper: play sgopeningbars -> mage sc=3.3
+R4.5 dissrapper: play sgcrowdwork -> mage sc=2.8
+R4.5 dissrapper: play sgpunchline -> e42 sc=3.9
+R4.5 dissrapper: play sgmiccheck -> e42 sc=1.1
+R4.5 dissrapper: play sgmiccheck -> e42 sc=0.9
+R4.5 elemental: play frostneedle -> e42 sc=14.2
+R4.5 elemental: play embershot -> e42 sc=12.2
+R4.5 elemental: play estaticarmor -> mage sc=25.6
+R4.6 -: STATE elemental 42/68 b0 inc0, dissrapper 48/60 b0 inc0 | Crystal Golem 52/74 b14 {ice:6 burn:8} [Harden ]
+R4.6 elemental: play frostneedle -> e42 sc=12.2
+R4.6 elemental: play efirearmor -> mage sc=8.8
+R4.6 elemental: play sparkinit -> e42 sc=22.7
+R4.6 elemental: play arcanepulse -> e42 sc=0.7
+R4.7 -: STATE elemental 42/68 b0 inc0, dissrapper 48/60 b0 inc0 | Crystal Golem 42/74 b14 {ice:8 burn:9} [Prism Guard ]
+R4.7 dissrapper: play sgpunchline -> e42 sc=1.3
+R4.7 elemental: play estaticarmor -> singer sc=11.6
+R4.7 elemental: play embershot -> e42 sc=10.2
+R4.7 elemental: play frostneedle -> e42 sc=24.1
+R4.8 -: STATE elemental 42/68 b0 inc0, dissrapper 48/60 b0 inc0 | Crystal Golem 29/74 {burn:12} [Harden ]
+R4.8 elemental: play frostneedle -> e42 sc=10.7
+R4.8 elemental: play efirearmor -> mage sc=8.8
+R4.8 elemental: play sparkinit -> e42 sc=22.3
+R4.9 -: STATE elemental 42/68 b0 inc4, dissrapper 48/60 b0 inc8 | Crystal Golem 15/74 b14 {ice:2 burn:13} [Refract 7]
+R4.9 dissrapper: play sgcrowdwork -> mage sc=9.0
+R4.9 dissrapper: play sgopeningbars -> singer sc=5.8
+R4.9 dissrapper: play sgpunchline -> e42 sc=2.0
+R4.9 dissrapper: play sgmiccheck -> e42 sc=2.0
+R4.9 dissrapper: play sgmiccheck -> e42 sc=0.6
+R4.9 elemental: play frostneedle -> e42 sc=12.2
+R4.9 elemental: play estaticarmor -> mage sc=11.6
+R4.9 elemental: play embershot -> e42 sc=22.8
+R4.9 elemental: pick embershot
+R4.9 dissrapper: pick sgmicdrop
+R5.1 -: STATE elemental 42/68 b0 inc0, dissrapper 48/60 b0 inc0 | Dwarf Shieldwall 81/81 {} [Shield Wall ], Golem Shaper 45/45 {} [Shape Pebble ]
+R5.1 dissrapper: play sgcrowdwork -> mage sc=2.8
+R5.1 elemental: play embershot -> e48 sc=20.2
+R5.1 elemental: play sparkinit -> e48 sc=16.8
+R5.1 elemental: play frostneedle -> e48 sc=26.9
+R5.1 elemental: play embershot -> e47 sc=6.3
+R5.2 -: STATE elemental 42/68 b0 inc37, dissrapper 48/60 b0 inc0 | Dwarf Shieldwall 61/81 b16 {burn:2 ice:2 bulwark:20} [Hammer 12], Pebble Golem 33/33 {c3summon:1} [Pebble Toss 7], Golem Shaper 26/45 {burn:3} [Chisel 13]
+R5.2 dissrapper: play sgmiccheck -> e49 sc=9.1
+R5.2 dissrapper: play sgpunchline -> e47 sc=5.9
+R5.2 dissrapper: play sgmiccheck -> e49 sc=4.9
+R5.2 dissrapper: play sghook -> mage sc=3.4
+R5.2 elemental: play estaticarmor -> mage sc=50.1
+R5.2 elemental: play efirearmor -> mage sc=34.4
+R5.2 elemental: play frostneedle -> e49 sc=28.4
+R5.2 elemental: play arcanepulse -> e49 sc=5.5
+R5.2 elemental: play voltagesurge sc=1.5
+R5.3 -: STATE elemental 27/68 b0 inc21, dissrapper 48/60 b0 inc6 | Dwarf Shieldwall 55/81 {burn:4 ice:2} [Shield Bash 13], Pebble Golem 5/33 {c3summon:1 ice:2} [Rock Guard ], Golem Shaper 17/45 {burn:2} [Stone Shower 5]
+R5.3 dissrapper: play sgmiccheck -> e49 sc=24.0
+R5.3 dissrapper: play sgopeningbars -> mage sc=18.2
+R5.3 dissrapper: play sgpunchline -> e48 sc=7.9
+R5.3 dissrapper: play sghook -> mage sc=3.4
+R5.3 elemental: play manabarrier -> mage sc=30.8
+R5.3 elemental: play embershot -> e48 sc=19.9
+R5.3 elemental: play embershot -> e48 sc=12.2
+R5.3 elemental: play frostneedle -> e48 sc=9.5
+R5.3 elemental: play thermalshock sc=0.5
+R5.4 -: STATE elemental 17/68 b0 inc0, dissrapper 45/60 b0 inc15 | Dwarf Shieldwall 11/81 {burn:12 ice:4} [Hammer 12], Golem Shaper 15/45 {burn:1} [Shape Pebble ]
+R5.4 dissrapper: play sgduck sc=10.0
+R5.4 dissrapper: play sgduck sc=9.1
+R5.4 dissrapper: play sgmiccheck -> e47 sc=5.0
+R5.4 dissrapper: play sgduck sc=4.9
+R5.4 elemental: play frostneedle -> e47 sc=16.2
+R5.4 elemental: play arcanepulse -> e47 sc=16.5
+R5.4 elemental: play estaticarmor -> singer sc=11.1
+R5.4 elemental: play efirearmor -> singer sc=21.1
+R5.4 elemental: pick lightrepeater
+R5.4 dissrapper: pick sghypetrain
+R6.1 -: STATE elemental 17/68 b0 inc24, dissrapper 45/60 b0 inc9 | Dwarf Slayer 66/66 {} [Twin Axes 7], Boulder Hurler 50/50 {} [Rolling Boulder 12], Obsidian Hexstone 43/43 {} [Cursed Shard ], Runesmith Cleric 39/39 {} [Rune Burst 5]
+R6.1 dissrapper: play sgduck sc=8.6
+R6.1 dissrapper: play sgmiccheck -> e54 sc=4.5
+R6.1 dissrapper: play sgduck sc=3.2
+R6.1 elemental: play lightrepeater sc=22.5
+R6.1 elemental: play embershot -> e56 sc=19.0
+R6.1 elemental: play frostneedle -> e54 sc=25.7
+R6.1 elemental: play embershot -> e54 sc=6.3
+R6.1 elemental: play sparkinit -> e54 sc=8.3
+R6.2 -: STATE elemental DEAD, dissrapper 45/60 b0 inc20 | Dwarf Slayer 35/66 {ice:2 burn:3} [Axe Cleave 14], Boulder Hurler 43/50 {ice:1} [Gravel Spray 4], Obsidian Hexstone 31/43 {burn:2} [Shadow Quake 7], Runesmith Cleric 31/39 {ice:2} [Rune of Mending ]
+R6.2 dissrapper: play sgopeningbars -> singer sc=6.9
+R6.2 dissrapper: play sgmiccheck -> e54 sc=6.1
+R6.2 dissrapper: play sgmiccheck -> e54 sc=4.2
+R6.2 dissrapper: play sghook -> singer sc=2.9
+R6.2 dissrapper: play sgcrowdwork -> singer sc=2.8
+R6.2 dissrapper: play sgpunchline -> e54 sc=3.7
+R6.3 -: STATE elemental DEAD, dissrapper 28/60 b0 inc27 | Dwarf Slayer 37/66 {ice:2} [Axe Cleave 14], Boulder Hurler 43/50 {ice:1} [Rolling Boulder 12], Obsidian Hexstone 29/43 {burn:1} [Shadow Quake 7], Runesmith Cleric 31/39 {ice:2} [Hearth Blessing ]
+R6.3 dissrapper: play sgcrowdsurf sc=38.1
+R6.3 dissrapper: play sghypetrain sc=3.6
+R6.3 dissrapper: play sghook -> singer sc=6.4
+R6.4 -: STATE elemental DEAD, dissrapper 9/60 b0 inc38 | Dwarf Slayer 48/66 {ice:2} [Axe Cleave 14], Boulder Hurler 50/50 {ice:1} [Rolling Boulder 12], Obsidian Hexstone 39/43 {} [Shadow Quake 7], Runesmith Cleric 37/39 {ice:2} [Hammer Tap 8]
+R6.4 dissrapper: play sgmiccheck -> e54 sc=6.6
+R6.4 dissrapper: play sgmiccheck -> e54 sc=5.0
+R6.4 dissrapper: play sghook -> singer sc=3.0
+R6.4 dissrapper: play sgduck sc=1.5
+R6.4 dissrapper: play sgduck sc=1.8

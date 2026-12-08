@@ -1,0 +1,307 @@
+R1.1 -: STATE thief 60/60 b3 inc22, tidecaller 66/66 b3 inc5 | Dwarf Slayer 48/48 b3 {} [Twin Axes 5], Boulder Hurler 32/32 b3 {} [Rolling Boulder 9]
+R1.1 thief: play precision -> e21 sc=11.2
+R1.1 thief: play th2_luckydodge -> assassin sc=10.4
+R1.1 thief: play stab -> e21 sc=10.2
+R1.1 tidecaller: play eldritchbite -> e21 sc=10.2
+R1.1 tidecaller: play abyssalward -> assassin sc=8.2
+R1.1 tidecaller: play abyssalward -> assassin sc=7.6
+R1.1 tidecaller: play summonspawn sc=4.6
+R1.2 -: STATE thief 60/60 b3 inc12, tidecaller 66/66 b3 inc0 | Dwarf Slayer 48/48 b3 {} [Twin Axes 5]
+R1.2 thief: play duckroll -> assassin sc=6.5
+R1.2 thief: play pickpocket -> e22 sc=2.6
+R1.2 thief: play tcheapshot -> e22 sc=3.2
+R1.2 thief: play cointoss sc=2.4
+R1.2 thief: play th2_luckydodge -> assassin sc=6.2
+R1.2 thief: play precision -> e22 sc=12.1
+R1.2 tidecaller: play undertow -> e22 sc=9.4
+R1.2 tidecaller: play undertow -> e22 sc=9.4
+R1.2 tidecaller: play summonspawn sc=4.6
+R1.2 tidecaller: play brineshield -> assassin sc=1.5
+R1.2 tidecaller: play brineshield -> assassin sc=1.5
+R1.3 -: STATE thief 60/60 b3 inc6, tidecaller 66/66 b3 inc0 | Dwarf Slayer 5/48 b3 {} [Battle Rage 5]
+R1.3 thief: play stab -> e22 sc=281.5
+R1.3 thief: pick c3_snarepurse
+R1.3 tidecaller: pick summonguardian
+R3.1 -: STATE thief 60/60 b3 inc0, tidecaller 66/66 b3 inc0 | Obsidian Hexstone 41/41 b3 {} [Cursed Shard ], Golem Shaper 41/41 b3 {} [Shape Pebble ]
+R3.1 thief: play th2_knucklebones -> e32 sc=4.1
+R3.1 thief: play tcheapshot -> e32 sc=3.2
+R3.1 thief: play cointoss sc=2.4
+R3.1 thief: play c3_snarepurse -> e32 sc=4.2
+R3.1 tidecaller: play eldritchbite -> e32 sc=10.2
+R3.1 tidecaller: play summonspawn sc=4.6
+R3.1 tidecaller: play brineshield -> assassin sc=1.5
+R3.2 -: STATE thief 60/60 b3 inc7, tidecaller 66/66 b3 inc5 | Pebble Golem 29/29 b3 {c3summon:1 strength:1} [Rock Guard ], Obsidian Hexstone 26/41 b3 {c3trapped:1} [Cursed Shard ], Golem Shaper 37/41 b3 {} [Stone Shower 4]
+R3.2 thief: play precision -> e31 sc=7.2
+R3.2 thief: play stab -> e31 sc=7.2
+R3.2 thief: play duckroll -> assassin sc=5.1
+R3.2 tidecaller: play undertow -> e31 sc=9.4
+R3.2 tidecaller: play undertow -> e31 sc=9.4
+R3.2 tidecaller: play fling -> e31 sc=80.9
+R3.2 tidecaller: play brineshield -> eldritch sc=1.5
+R3.3 -: STATE thief 60/60 b3 inc7, tidecaller 66/66 b3 inc3 | Obsidian Hexstone 26/41 b3 {c3trapped:1} [Shadow Quake 7]
+R3.3 thief: play precision -> e32 sc=7.2
+R3.3 thief: play stab -> e32 sc=7.2
+R3.3 thief: play duckroll -> assassin sc=4.1
+R3.3 thief: play cointoss sc=2.4
+R3.3 tidecaller: play undertow -> e32 sc=7.3
+R3.3 tidecaller: play summonspawn sc=4.6
+R3.3 tidecaller: play summonspawn sc=4.6
+R3.3 tidecaller: play brineshield -> assassin sc=4.4
+R3.3 thief: pick smokeescape
+R3.3 tidecaller: pick summonassassin
+R4.1 -: STATE thief 60/60 b3 inc13, tidecaller 66/66 b3 inc25 | Dwarf Crossbowman 33/33 b3 {} [Armor-Piercing Bolt 12], Granite Titan 256/256 b3 {} [Earthquake 13]
+R4.1 thief: play c3_snarepurse -> e41 sc=31.1
+R4.1 thief: play smokeescape -> e42 sc=15.2
+R4.1 thief: play duckroll -> eldritch sc=6.8
+R4.1 thief: play th2_knucklebones -> e42 sc=6.1
+R4.1 thief: play pickpocket -> e42 sc=6.5
+R4.1 tidecaller: play abyssalward -> eldritch sc=7.5
+R4.1 tidecaller: play undertow -> e42 sc=7.3
+R4.1 tidecaller: play summonspawn sc=4.6
+R4.1 tidecaller: play fling -> e42 sc=28.8
+R4.2 -: STATE thief 58/60 b3 inc43, tidecaller 66/66 b3 inc0 | Granite Titan 256/256 b3 {} [Titan Fist 29]
+R4.2 thief: play precision -> e41 sc=22.9
+R4.2 thief: play evade -> assassin sc=10.5
+R4.2 thief: play tcheapshot -> e41 sc=4.7
+R4.2 thief: play cointoss sc=2.4
+R4.2 thief: play stab -> e41 sc=8.2
+R4.2 tidecaller: play brineshield -> assassin sc=15.5
+R4.2 tidecaller: play brineshield -> assassin sc=11.4
+R4.2 tidecaller: play abyssalward -> assassin sc=8.4
+R4.2 tidecaller: play eldritchbite -> e41 sc=7.2
+R4.3 -: STATE thief 49/60 b3 inc0, tidecaller 66/66 b3 inc0 | Granite Titan 233/256 b3 {} [Stone Skin ]
+R4.3 thief: play smokeescape -> e41 sc=5.8
+R4.3 thief: play c3_snarepurse -> e41 sc=4.4
+R4.3 thief: play cointoss sc=2.4
+R4.3 tidecaller: play eldritchbite -> e41 sc=6.3
+R4.3 tidecaller: play summonspawn sc=4.6
+R4.3 tidecaller: play undertow -> e41 sc=6.4
+R4.4 -: STATE thief 49/60 b3 inc10, tidecaller 66/66 b3 inc10 | Granite Titan 221/256 b30 {c3trapped:1} [Earthquake 13]
+R4.4 thief: play precision -> e41 sc=7.8
+R4.4 thief: play evade -> assassin sc=7.3
+R4.4 thief: play stab -> e41 sc=6.5
+R4.4 tidecaller: play brineshield -> eldritch sc=9.6
+R4.4 tidecaller: play undertow -> e41 sc=5.9
+R4.4 tidecaller: play summonspawn sc=4.6
+R4.4 tidecaller: play abyssalward -> assassin sc=3.6
+R4.5 -: STATE thief 49/60 b3 inc40, tidecaller 66/66 b3 inc0 | Granite Titan 216/256 b3 {} [Titan Fist 29]
+R4.5 thief: play smokeescape -> e41 sc=89.2
+R4.5 tidecaller: play undertow -> e41 sc=8.6
+R4.5 tidecaller: play eldritchbite -> e41 sc=8.2
+R4.5 tidecaller: play summonspawn sc=4.6
+R4.5 tidecaller: play brineshield -> eldritch sc=1.6
+R4.6 -: STATE thief 49/60 b3 inc0, tidecaller 66/66 b3 inc0 | Granite Titan 189/256 b3 {} [Stone Skin ]
+R4.6 thief: play stab -> e41 sc=8.3
+R4.6 thief: play th2_knucklebones -> e41 sc=5.0
+R4.6 thief: play c3_snarepurse -> e41 sc=4.4
+R4.6 thief: play cointoss sc=2.4
+R4.6 thief: play th2_rabbitsfoot sc=1.8
+R4.6 tidecaller: play summonspawn sc=4.6
+R4.6 tidecaller: play fling -> e41 sc=2.9
+R4.6 tidecaller: play brineshield -> assassin sc=1.5
+R4.7 -: STATE thief 49/60 b3 inc11, tidecaller 66/66 b3 inc11 | Granite Titan 147/256 b30 {c3trapped:1} [Earthquake 13]
+R4.7 thief: play th2_luckydodge -> assassin sc=10.1
+R4.7 thief: play duckroll -> eldritch sc=6.4
+R4.7 thief: play th2_knucklebones -> e41 sc=4.1
+R4.7 thief: play pickpocket -> e41 sc=3.3
+R4.7 thief: play tcheapshot -> e41 sc=1.6
+R4.7 thief: play c3_snarepurse -> e41 sc=0.4
+R4.7 tidecaller: play undertow -> e41 sc=8.8
+R4.7 tidecaller: play undertow -> e41 sc=8.8
+R4.7 tidecaller: play brineshield -> eldritch sc=6.6
+R4.8 -: STATE thief 49/60 b3 inc43, tidecaller 66/66 b3 inc0 | Granite Titan 134/256 b3 {} [Titan Fist 29]
+R4.8 thief: play smokeescape -> e41 sc=102.9
+R4.8 thief: play cointoss sc=2.4
+R4.8 thief: play th2_rabbitsfoot sc=1.8
+R4.8 tidecaller: play eldritchbite -> e41 sc=7.3
+R4.8 tidecaller: play fling -> e41 sc=7.3
+R4.8 tidecaller: play summonspawn sc=4.6
+R4.9 -: STATE thief 49/60 b3 inc0, tidecaller 66/66 b3 inc0 | Granite Titan 99/256 b3 {} [Stone Skin ]
+R4.9 thief: play tcheapshot -> e41 sc=8.7
+R4.9 thief: play pickpocket -> e41 sc=6.5
+R4.9 thief: play th2_knucklebones -> e41 sc=5.5
+R4.9 thief: play cointoss sc=2.4
+R4.9 thief: play c3_snarepurse -> e41 sc=4.4
+R4.9 tidecaller: play undertow -> e41 sc=12.5
+R4.9 tidecaller: play undertow -> e41 sc=12.5
+R4.9 tidecaller: play brineshield -> assassin sc=1.5
+R4.10 -: STATE thief 51/60 b3 inc12, tidecaller 66/66 b3 inc12 | Granite Titan 42/256 b30 {c3trapped:1} [Earthquake 13]
+R4.10 thief: play smokeescape -> e41 sc=10.4
+R4.10 thief: play evade -> assassin sc=7.2
+R4.10 thief: play pickpocket -> e41 sc=3.8
+R4.10 thief: play cointoss sc=2.4
+R4.10 thief: play c3_snarepurse -> e41 sc=3.8
+R4.10 thief: play th2_rabbitsfoot sc=1.8
+R4.10 tidecaller: play brineshield -> eldritch sc=11.7
+R4.10 tidecaller: play summonspawn sc=4.6
+R4.11 -: STATE thief 51/60 b3 inc31, tidecaller 66/66 b3 inc0 | Granite Titan 42/256 b3 {weak:1} [Titan Fist 29]
+R4.11 thief: play precision -> e41 sc=23.3
+R4.11 thief: play stab -> e41 sc=12.2
+R4.11 thief: play tcheapshot -> e41 sc=11.8
+R4.11 thief: play th2_luckydodge -> assassin sc=10.5
+R4.11 tidecaller: play abyssalward -> assassin sc=9.7
+R4.11 tidecaller: play eldritchbite -> e41 sc=9.2
+R4.11 tidecaller: play abyssalward -> assassin sc=8.9
+R4.11 tidecaller: play summonspawn sc=4.6
+R4.11 thief: pick vault
+R4.11 tidecaller: pick c3_apex
+R5.1 -: STATE thief 53/60 b3 inc33, tidecaller 66/66 b3 inc10 | Boulder Hurler 69/69 b3 {} [Rolling Boulder 17], Runesmith Cleric 44/44 b3 {} [Hammer Tap 11]
+R5.1 thief: play vault -> assassin sc=27.0
+R5.1 thief: play precision -> e55 sc=16.2
+R5.1 tidecaller: play brineshield -> assassin sc=11.2
+R5.1 tidecaller: play abyssalward -> assassin sc=8.2
+R5.1 tidecaller: play undertow -> e55 sc=7.3
+R5.1 tidecaller: play abyssalward -> eldritch sc=7.3
+R5.1 tidecaller: play summonspawn sc=4.6
+R5.2 -: STATE thief 51/60 b3 inc0, tidecaller 65/66 b3 inc20 | Boulder Hurler 69/69 b3 {} [Rolling Boulder 17], Runesmith Cleric 18/44 b3 {} [Hearth Blessing ]
+R5.2 thief: play c3_snarepurse -> e56 sc=24.7
+R5.2 thief: play duckroll -> eldritch sc=8.8
+R5.2 thief: play th2_knucklebones -> e56 sc=8.1
+R5.2 thief: play cointoss sc=2.4
+R5.2 thief: play smokeescape -> e56 sc=5.8
+R5.2 thief: play th2_rabbitsfoot sc=1.8
+R5.2 tidecaller: play eldritchbite -> e56 sc=10.2
+R5.2 tidecaller: play undertow -> e56 sc=9.4
+R5.2 tidecaller: play brineshield -> eldritch sc=6.7
+R5.3 -: STATE thief 51/60 b3 inc0, tidecaller 65/66 b3 inc13 | Boulder Hurler 52/69 b3 {weak:1} [Rolling Boulder 17], Runesmith Cleric 26/44 b3 {} [Rune of Mending ]
+R5.3 thief: play precision -> e55 sc=17.2
+R5.3 thief: play tcheapshot -> e55 sc=12.5
+R5.3 thief: play vault -> eldritch sc=12.2
+R5.3 thief: play cointoss sc=2.4
+R5.3 tidecaller: play c3_apex sc=6.4
+R5.3 tidecaller: play summonspawn sc=4.6
+R5.3 tidecaller: play brineshield -> assassin sc=1.6
+R5.4 -: STATE thief 53/60 b3 inc25, tidecaller 65/66 b3 inc0 | Boulder Hurler 48/69 b3 {} [Boulder 20]
+R5.4 thief: play th2_luckydodge -> assassin sc=12.1
+R5.4 thief: play th2_knucklebones -> e56 sc=10.4
+R5.4 thief: play pickpocket -> e56 sc=9.5
+R5.4 thief: play evade -> assassin sc=7.6
+R5.4 thief: play th2_rabbitsfoot sc=1.8
+R5.4 tidecaller: play undertow -> e56 sc=11.5
+R5.4 tidecaller: play undertow -> e56 sc=11.5
+R5.4 tidecaller: play fling -> e56 sc=307.4
+R5.4 thief: pick th2_sidebet
+R5.4 tidecaller: pick abyssfusion
+R7.1 -: STATE thief 53/60 b3 inc21, tidecaller 65/66 b3 inc0 | Crystal Golem 68/68 b3 {} [Harden ], Dwarf Shieldwall 85/85 b3 {} [Shield Wall ], Avalanche Golem 103/103 b3 {} [Avalanche 21]
+R7.1 thief: play precision -> e69 sc=15.2
+R7.1 thief: play tcheapshot -> e71 sc=11.2
+R7.1 thief: play evade -> assassin sc=7.8
+R7.1 thief: play cointoss sc=2.4
+R7.1 thief: play smokeescape -> e69 sc=29.6
+R7.1 thief: play th2_rabbitsfoot sc=1.8
+R7.1 tidecaller: play undertow -> e71 sc=7.4
+R7.1 tidecaller: play undertow -> e71 sc=7.3
+R7.1 tidecaller: play brineshield -> assassin sc=1.6
+R7.1 tidecaller: play brineshield -> assassin sc=1.6
+R7.2 -: STATE thief 55/60 b3 inc33, tidecaller 65/66 b3 inc15 | Crystal Golem 68/68 b14 {} [Crystal Shard 15], Dwarf Shieldwall 69/85 b15 {bulwark:20} [Shield Bash 12], Avalanche Golem 90/103 b3 {} [Avalanche 21]
+R7.2 thief: play c3_snarepurse -> e69 sc=33.8
+R7.2 thief: play vault -> assassin sc=23.7
+R7.2 thief: play duckroll -> eldritch sc=9.0
+R7.2 tidecaller: play eldritchbite -> e69 sc=8.3
+R7.2 tidecaller: play abyssalward -> eldritch sc=6.3
+R7.2 tidecaller: play summonspawn sc=4.6
+R7.3 -: STATE thief 49/60 b3 inc25, tidecaller 65/66 b3 inc19 | Crystal Golem 68/68 b3 {} [Refract 7], Dwarf Shieldwall 69/85 b3 {} [Shield Bash 12], Avalanche Golem 84/103 b3 {} [Rockslide 15]
+R7.3 thief: play smokeescape -> e69 sc=41.3
+R7.3 thief: play c3_snarepurse -> e70 sc=20.0
+R7.3 thief: play th2_luckydodge -> eldritch sc=11.1
+R7.3 tidecaller: play brineshield -> eldritch sc=9.7
+R7.3 tidecaller: play c3_apex sc=6.4
+R7.3 tidecaller: play summonspawn sc=4.6
+R7.4 -: STATE thief 48/60 b3 inc22, tidecaller 65/66 b3 inc0 | Crystal Golem 68/68 b3 {} [Harden ], Dwarf Shieldwall 65/85 b3 {} [Shield Wall ], Avalanche Golem 81/103 b3 {} [Pummel 10]
+R7.4 thief: play vault -> assassin sc=25.2
+R7.4 thief: play duckroll -> assassin sc=3.6
+R7.4 thief: play cointoss sc=2.4
+R7.4 thief: play th2_knucklebones -> e71 sc=9.4
+R7.4 tidecaller: play undertow -> e71 sc=11.5
+R7.4 tidecaller: play undertow -> e71 sc=11.5
+R7.4 tidecaller: play summonspawn sc=4.6
+R7.4 tidecaller: play brineshield -> eldritch sc=1.6
+R7.5 -: STATE thief 48/60 b3 inc43, tidecaller 65/66 b3 inc4 | Crystal Golem 68/68 b14 {} [Refract 7], Dwarf Shieldwall 32/85 b15 {bulwark:20} [Hammer 11], Avalanche Golem 72/103 b3 {} [Avalanche 21]
+R7.5 thief: play evade -> assassin sc=18.2
+R7.5 thief: play precision -> e69 sc=16.2
+R7.5 thief: play tcheapshot -> e69 sc=16.3
+R7.5 thief: play th2_knucklebones -> e69 sc=9.0
+R7.5 thief: play th2_rabbitsfoot sc=1.8
+R7.5 tidecaller: play abyssalward -> assassin sc=15.1
+R7.5 tidecaller: play eldritchbite -> e69 sc=9.2
+R7.5 tidecaller: play summonspawn sc=4.6
+R7.6 -: STATE thief 19/60 b3 inc40, tidecaller 64/66 b3 inc0 | Crystal Golem 68/68 b3 {} [Crystal Shard 15], Dwarf Shieldwall 32/85 b3 {} [Shield Wall ], Avalanche Golem 28/103 b3 {} [Avalanche 21]
+R7.6 thief: play c3_snarepurse -> e69 sc=33.8
+R7.6 thief: play duckroll -> assassin sc=21.8
+R7.6 thief: play pickpocket -> e71 sc=8.6
+R7.6 thief: play cointoss sc=2.4
+R7.6 thief: play th2_luckydodge -> assassin sc=32.0
+R7.6 thief: play th2_sidebet -> assassin sc=1.8
+R7.6 tidecaller: play brineshield -> assassin sc=36.4
+R7.6 tidecaller: play brineshield -> assassin sc=22.0
+R7.6 tidecaller: play undertow -> e71 sc=15.6
+R7.6 tidecaller: play summonspawn sc=4.6
+R7.7 -: STATE thief 18/60 b3 inc25, tidecaller 64/66 b3 inc0 | Crystal Golem 68/68 b3 {} [Prism Guard ], Avalanche Golem 13/103 b3 {} [Avalanche 21]
+R7.7 thief: play precision -> e69 sc=154.7
+R7.7 thief: play th2_knucklebones -> e70 sc=6.7
+R7.7 thief: play smokeescape -> e70 sc=5.8
+R7.7 thief: play pickpocket -> e70 sc=6.5
+R7.7 tidecaller: play undertow -> e70 sc=12.7
+R7.7 tidecaller: play undertow -> e70 sc=12.7
+R7.8 -: STATE thief 18/60 b3 inc0, tidecaller 64/66 b3 inc0 | Crystal Golem 25/68 b10 {} [Harden ]
+R7.8 thief: play tcheapshot -> e70 sc=3.0
+R7.8 thief: play cointoss sc=2.4
+R7.8 thief: play c3_snarepurse -> e70 sc=4.4
+R7.8 thief: play th2_sidebet -> assassin sc=1.8
+R7.8 thief: play th2_rabbitsfoot sc=1.8
+R7.8 thief: play th2_sidebet -> assassin sc=1.8
+R7.8 tidecaller: play eldritchbite -> e70 sc=3.0
+R7.8 tidecaller: play brineshield -> eldritch sc=1.6
+R7.9 -: STATE thief 18/60 b3 inc12, tidecaller 64/66 b3 inc0 | Crystal Golem 22/68 b14 {c3trapped:1} [Crystal Shard 15]
+R7.9 thief: play smokeescape -> e70 sc=37.3
+R7.9 thief: play cointoss sc=2.4
+R7.9 tidecaller: play brineshield -> eldritch sc=1.6
+R7.9 tidecaller: play brineshield -> eldritch sc=1.6
+R7.10 -: STATE thief 18/60 b3 inc3, tidecaller 64/66 b3 inc6 | Crystal Golem 22/68 b3 {weak:1} [Refract 7]
+R7.10 thief: play precision -> e70 sc=11.2
+R7.10 thief: play tcheapshot -> e70 sc=9.1
+R7.10 thief: play th2_knucklebones -> e70 sc=5.8
+R7.10 thief: play th2_luckydodge -> eldritch sc=4.3
+R7.10 thief: play smokeescape -> e70 sc=5.8
+R7.10 thief: play cointoss sc=2.4
+R7.10 tidecaller: play undertow -> e70 sc=278.5
+R7.10 thief: pick vault
+R7.10 tidecaller: pick callabyss
+R9.1 -: STATE thief 20/60 b3 inc14, tidecaller 64/66 b3 inc0 | Dwarf Shieldwall 76/76 b3 {} [Over Here! ], Storm Rune-Shaman 234/234 b3 {} [Gather Storm (1/2) 14]
+R9.1 thief: play vault -> assassin sc=37.4
+R9.1 thief: play precision -> e81 sc=19.2
+R9.1 thief: play tcheapshot -> e81 sc=15.6
+R9.1 tidecaller: play undertow -> e81 sc=7.3
+R9.1 tidecaller: play undertow -> e81 sc=7.3
+R9.1 tidecaller: play brineshield -> eldritch sc=1.6
+R9.1 tidecaller: play brineshield -> assassin sc=1.6
+R9.2 -: STATE thief 22/60 b3 inc31, tidecaller 64/66 b3 inc10 | Dwarf Shieldwall 76/76 b9 {etaunt:1} [Shield Bash 12], Storm Rune-Shaman 196/234 b24 {strength:1} [Static Charge (2/2) 18]
+R9.2 thief: play vault -> assassin sc=86.2
+R9.2 thief: play c3_snarepurse -> e81 sc=52.8
+R9.2 thief: play th2_knucklebones -> e82 sc=9.6
+R9.2 thief: play cointoss sc=2.4
+R9.2 tidecaller: play c3_apex sc=12.6
+R9.2 tidecaller: play summonspawn sc=4.6
+R9.2 tidecaller: play fling -> e82 sc=4.9
+R9.3 -: STATE thief 18/60 b3 inc130, tidecaller 62/66 b3 inc85 | Dwarf Shieldwall 61/76 b12 {} [Hammer 11], Storm Rune-Shaman 196/234 b12 {strength:1} [Lightning Storm! 16]
+R9.3 thief: play smokeescape -> e81 sc=173.0
+R9.3 thief: play vault -> eldritch sc=49.2
+R9.3 thief: play th2_luckydodge -> eldritch sc=10.6
+R9.3 tidecaller: play eldritchbite -> e82 sc=7.2
+R9.3 tidecaller: play undertow -> e82 sc=6.8
+R9.3 tidecaller: play abyssfusion sc=1.8
+R9.3 tidecaller: play brineshield -> eldritch sc=14.1
+R9.4 -: STATE thief DEAD, tidecaller 39/66 b3 inc17 | Dwarf Shieldwall 58/76 b3 {} [Over Here! ], Storm Rune-Shaman 196/234 b3 {strength:1 ice:4} [Gather Storm (1/2) 14]
+R9.4 tidecaller: play brineshield -> eldritch sc=14.3
+R9.4 tidecaller: play undertow -> e82 sc=6.5
+R9.4 tidecaller: play summonspawn sc=4.6
+R9.4 tidecaller: play summonspawn sc=4.6
+R9.5 -: STATE thief DEAD, tidecaller 31/66 b3 inc34 | Dwarf Shieldwall 56/76 b9 {etaunt:1} [Hammer 11], Storm Rune-Shaman 185/234 b24 {strength:2 ice:4} [Static Charge (2/2) 18]
+R9.5 tidecaller: play abyssalward -> eldritch sc=29.8
+R9.5 tidecaller: play undertow -> e82 sc=8.8
+R9.5 tidecaller: play summonassassin sc=5.4
+R9.5 tidecaller: play summonspawn sc=4.6
+R9.6 -: STATE thief DEAD, tidecaller 6/66 b3 inc100 | Dwarf Shieldwall 49/76 b12 {} [Over Here! ], Storm Rune-Shaman 185/234 b12 {strength:2 ice:4} [Lightning Storm! 16]
+R9.6 tidecaller: play eldritchbite -> e82 sc=7.2
+R9.6 tidecaller: play brineshield -> eldritch sc=3.3
+R9.6 tidecaller: play brineshield -> eldritch sc=3.3

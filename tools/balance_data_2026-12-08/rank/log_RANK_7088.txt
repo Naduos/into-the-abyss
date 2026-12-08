@@ -1,0 +1,553 @@
+R1.1 -: STATE knockout 60/60 b0 inc15, rift 62/62 b0 inc0 | Sawrunner 49/49 {windUp:4} [Saw Frenzy 3], Smog Weaver 29/29 {windUp:4} [Choking Smog ]
+R1.1 knockout: play ko_again sc=13.8
+R1.1 knockout: play ironjaw sc=3.1
+R1.1 knockout: play handwraps sc=2.5
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 rift: play ra_waystone -> brawler sc=15.3
+R1.1 rift: play ra_riftshot -> e24 sc=12.2
+R1.1 rift: play ra_shardvolley sc=8.2
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 rift: play ra_shardfall -> e24 sc=4.8
+R1.2 -: STATE knockout 51/60 b0 inc19, rift 62/62 b0 inc11 | Sawrunner 31/49 {windUp:3 strength:1} [Saw Frenzy 3], Smog Weaver 25/29 {windUp:3 strength:1} [Gas Jet 7]
+R1.2 knockout: play mouthguard sc=11.3
+R1.2 knockout: play mouthguard sc=9.3
+R1.2 knockout: play grit sc=4.6
+R1.2 rift: play ra_riftshot -> e24 sc=10.8
+R1.2 rift: play ar_crouch -> ranger sc=9.0
+R1.2 rift: play ar_loosearrow -> e24 sc=7.4
+R1.2 rift: play ra_crystalward sc=4.6
+R1.2 rift: play ra_measure sc=0.7
+R1.2 rift: play ar_crouch -> brawler sc=0.6
+R1.3 knockout: pick flexcard
+R1.3 rift: pick ra_prismscreen
+R2.3 -: event anomaly n1 buttons 1 phase event
+R2.3 -: event anomaly n2 buttons 45 phase event
+R2.3 -: event anomaly n3 buttons 45 phase event
+R2.3 -: event anomaly n4 buttons 33 phase event
+R2.3 -: event anomaly n5 buttons 33 phase event
+R2.3 -: event anomaly n6 buttons 33 phase event
+R2.3 -: event anomaly n7 buttons 33 phase event
+R2.3 -: event anomaly n8 buttons 23 phase event
+R2.3 -: event anomaly n9 buttons 23 phase event
+R2.3 -: event anomaly n10 buttons 22 phase event
+R2.3 -: event anomaly n11 buttons 21 phase event
+R2.3 -: event anomaly n12 buttons 21 phase event
+R2.3 -: event anomaly n13 buttons 21 phase event
+R2.3 -: event anomaly n14 buttons 20 phase event
+R2.3 -: event anomaly n15 buttons 19 phase event
+R2.3 -: event anomaly n16 buttons 19 phase event
+R2.3 -: event anomaly n17 buttons 18 phase event
+R2.3 -: event anomaly n18 buttons 17 phase event
+R2.3 -: event anomaly n19 buttons 17 phase event
+R2.3 -: event anomaly n20 buttons 17 phase event
+R2.3 -: event anomaly n21 buttons 16 phase event
+R2.3 -: event anomaly n22 buttons 15 phase event
+R2.3 -: event anomaly n23 buttons 15 phase event
+R2.3 -: event anomaly n24 buttons 14 phase event
+R2.3 -: event anomaly n25 buttons 14 phase event
+R2.3 -: event anomaly n26 buttons 13 phase event
+R2.3 -: event anomaly n27 buttons 13 phase event
+R2.3 -: event anomaly n28 buttons 12 phase event
+R2.3 -: event anomaly n29 buttons 12 phase event
+R2.3 -: event anomaly n30 buttons 12 phase event
+R2.3 -: event anomaly n31 buttons 12 phase event
+R2.3 -: event anomaly n32 buttons 12 phase event
+R2.3 -: event anomaly n33 buttons 12 phase event
+R2.3 -: event anomaly n34 buttons 12 phase event
+R2.3 -: event anomaly n35 buttons 12 phase event
+R2.3 -: event anomaly n36 buttons 12 phase event
+R2.3 -: event anomaly n37 buttons 11 phase event
+R2.3 -: event anomaly n38 buttons 11 phase event
+R2.3 -: event anomaly n39 buttons 10 phase event
+R2.3 -: event anomaly n40 buttons 9 phase event
+R3.1 -: STATE knockout 58/61 b0 inc4, rift 61/62 b0 inc22 | Steam Harpooner 41/41 {windUp:4} [Chain Harpoon 11], Rust Alchemist 34/34 {windUp:4} [Acid Flask 6]
+R3.1 knockout: play ko_again sc=16.7
+R3.1 knockout: play flexcard sc=2.6
+R3.1 knockout: play ironjaw sc=2.9
+R3.1 knockout: play grit sc=2.1
+R3.1 rift: play ra_waystone -> brawler sc=14.9
+R3.1 rift: play ra_shardvolley sc=11.3
+R3.1 rift: play ar_leatherguard -> ranger sc=8.1
+R3.1 rift: play ra_runeforge sc=4.2
+R3.1 rift: play ra_crystalward sc=3.5
+R3.1 rift: play ra_measure sc=0.7
+R3.1 rift: play ra_riftshot -> e30 sc=11.0
+R3.2 -: STATE knockout 58/61 b0 inc7, rift 49/62 b0 inc22 | Steam Harpooner 30/41 {windUp:3 strength:1} [Harpoon 13], Rust Alchemist 30/34 {windUp:3 strength:1} [Acid Flask 6]
+R3.2 knockout: play provoke sc=18.2
+R3.2 knockout: play ko_jumprope sc=8.7
+R3.2 knockout: play ko_focus -> e30 sc=4.6
+R3.2 rift: play ra_inscribedbolt -> e30 sc=13.0
+R3.2 rift: play ra_riftshot -> e30 sc=7.2
+R3.2 rift: play ra_prismscreen sc=7.1
+R3.2 rift: play ra_riftshot -> e30 sc=5.3
+R3.2 rift: play ra_measure sc=0.6
+R3.2 knockout: pick ko_prep
+R3.2 rift: pick ra_shardvolley
+R4.1 -: STATE knockout 62/62 b0 inc8, rift 49/62 b0 inc4 | Brass Golem 85/85 {windUp:4} [Brass Bulwark ], Steam Medic 48/48 {windUp:4} [Bellows Puff 6]
+R4.1 knockout: play ko_again sc=16.7
+R4.1 knockout: play ko_focus -> e38 sc=7.8
+R4.1 knockout: play grit sc=2.1
+R4.1 rift: play ra_waystone -> brawler sc=15.0
+R4.1 rift: play ra_shardvolley sc=9.3
+R4.1 rift: play ar_leatherguard -> ranger sc=7.7
+R4.1 rift: play ra_runeforge sc=4.2
+R4.2 -: STATE knockout 57/62 b0 inc5, rift 49/62 b0 inc9 | Brass Golem 83/85 b11 {windUp:3 koFocused:1 strength:1 bulwark:20} [Clang! ], Steam Medic 44/48 {windUp:3 strength:1} [Bellows Puff 6]
+R4.2 knockout: play mouthguard sc=9.1
+R4.2 knockout: play ko_jumprope sc=5.5
+R4.2 knockout: play flexcard sc=2.6
+R4.2 knockout: play handwraps sc=2.5
+R4.2 rift: play ra_inscribedbolt -> e37 sc=32.1
+R4.2 rift: play ra_riftshot -> e37 sc=12.3
+R4.2 rift: play ar_crouch sc=9.5
+R4.2 rift: play ra_shardvolley sc=7.8
+R4.2 rift: play ra_prismscreen sc=5.3
+R4.2 rift: play ra_riftshot -> e37 sc=13.1
+R4.3 -: STATE knockout 62/63 b0 inc0, rift 49/62 b0 inc0 | Brass Golem 29/85 b8 {windUp:2 strength:2 burn:7 etaunt:1} [Brass Bulwark ], Steam Medic 5/48 {windUp:2 strength:2 weak:1 vulnerable:1} [Warm Steam ]
+R4.3 knockout: play ko_jumprope sc=9.9
+R4.3 knockout: play ko_gloves [kF] sc=7.6
+R4.3 knockout: play flexcard sc=2.6
+R4.3 knockout: play grit sc=2.1
+R4.3 rift: play ra_inscribedbolt -> e38 sc=16.7
+R4.3 rift: play ra_waystone -> brawler sc=9.5
+R4.3 rift: play ra_riftshot -> e38 sc=11.1
+R4.3 rift: play ra_prismscreen sc=0.8
+R4.4 -: STATE knockout 62/63 b0 inc8, rift 49/62 b0 inc7 | Brass Golem 18/85 b11 {windUp:1 strength:3 burn:6 weak:3 vulnerable:3 bulwark:20} [Clang! ], Steam Medic 11/48 {windUp:1 strength:3} [Bellows Puff 6]
+R4.4 knockout: play ko_focus -> e38 sc=8.6
+R4.4 knockout: play ironjaw sc=2.9
+R4.4 knockout: play handwraps sc=2.5
+R4.4 rift: play ra_crystalward sc=9.0
+R4.4 rift: play ra_shardvolley sc=8.7
+R4.4 rift: play ra_shardvolley sc=5.6
+R4.4 rift: play ar_leatherguard -> brawler sc=4.8
+R4.4 rift: play ra_waystone -> brawler sc=6.6
+R4.4 rift: play ra_measure sc=3.7
+R4.5 -: STATE knockout 64/64 b0 inc0, rift 48/62 b0 inc0 | Steam Medic 3/48 {strength:4} [Warm Steam ]
+R4.5 knockout: play ko_gloves [kF] sc=10.5
+R4.5 knockout: play handwraps sc=2.5
+R4.5 knockout: play ko_focus -> e37 sc=7.8
+R4.5 knockout: play grit sc=2.1
+R4.5 rift: play ra_riftshot -> e37 sc=283.3
+R4.5 knockout: pick ko_standing
+R4.5 rift: pick ra_kinetictransfer
+R5.1 -: STATE knockout 64/64 b0 inc17, rift 48/62 b0 inc17 | Gatehouse Automaton 67/67 {windUp:4} [Halt! ], Tick 122/122 {inSync:1 windUp:4} [Pincer 16], Tock 122/122 {inSync:1 windUp:4} [Pincer 16]
+R5.1 knockout: play ko_jumprope sc=9.9
+R5.1 knockout: play ko_gloves [kF] sc=7.6
+R5.1 knockout: play ironjaw sc=5.6
+R5.1 rift: play ra_waystone -> brawler sc=15.3
+R5.1 rift: play ra_shardvolley sc=15.5
+R5.1 rift: play ra_inscribedbolt -> e45 sc=28.7
+R5.1 rift: play ra_crystalward sc=7.2
+R5.1 rift: play ra_runeforge sc=4.2
+R5.2 -: STATE knockout 56/64 b0 inc10, rift 45/62 b0 inc30 | Gatehouse Automaton 63/67 b5 {windUp:3 strength:1 etaunt:1} [Portcullis Slam 9], Tick 118/122 {inSync:1 windUp:3 strength:1} [Crossfire 13], Tock 106/122 {inSync:1 windUp:3 strength:1} [Crossfire 13]
+R5.2 knockout: play ko_again sc=11.9
+R5.2 knockout: play mouthguard sc=8.6
+R5.2 knockout: play grit sc=3.3
+R5.2 rift: play ra_riftshot -> e46 sc=14.3
+R5.2 rift: play ra_shardvolley sc=13.6
+R5.2 rift: play ra_riftshot -> e46 sc=9.1
+R5.2 rift: play ra_measure sc=0.7
+R5.2 rift: play ar_leatherguard -> ranger sc=12.7
+R5.2 rift: play ra_prismscreen sc=11.0
+R5.2 rift: play ra_kinetictransfer -> brawler sc=0.7
+R5.3 -: STATE knockout 65/65 b0 inc0, rift 26/62 b0 inc0 | Tick 114/122 {inSync:1 windUp:2 strength:2} [Mainspring ], Tock 102/122 {inSync:1 windUp:2 strength:2} [Mainspring ]
+R5.3 knockout: play ko_gloves [kF] sc=11.0
+R5.3 knockout: play handwraps sc=3.7
+R5.3 knockout: play grit sc=2.1
+R5.3 rift: play ra_waystone -> brawler sc=11.8
+R5.3 rift: play ra_shardvolley sc=11.3
+R5.3 rift: play ra_prismscreen sc=0.9
+R5.3 rift: play ra_inscribedbolt -> e44 sc=16.7
+R5.4 -: STATE knockout 65/65 b0 inc9, rift 26/62 b0 inc26 | Tick 98/122 b14 {inSync:1 windUp:1 strength:3 weak:3 vulnerable:3 tempo:1} [Pincer 16], Tock 98/122 b14 {inSync:1 windUp:1 strength:3 tempo:1} [Pincer 16]
+R5.4 knockout: play ko_again sc=19.4
+R5.4 knockout: play ko_focus -> e44 sc=7.0
+R5.4 knockout: play flexcard sc=2.6
+R5.4 knockout: play ironjaw sc=1.8
+R5.4 rift: play ar_leatherguard -> ranger sc=25.9
+R5.4 rift: play ra_crystalward sc=29.0
+R5.4 rift: play ra_riftshot -> e44 sc=18.0
+R5.4 rift: play ra_riftshot -> e44 sc=9.6
+R5.4 rift: play ra_shardvolley sc=8.0
+R5.4 rift: play ra_measure sc=0.7
+R5.5 -: STATE knockout 66/66 b0 inc0, rift 14/62 b0 inc21 | Tock 98/122 {strength:6 offBeat:1} [Crossfire 13]
+R5.5 knockout: play provoke sc=10.6
+R5.5 knockout: play flexcard sc=3.8
+R5.5 knockout: play handwraps sc=2.5
+R5.5 knockout: play grit sc=2.1
+R5.5 rift: play ra_inscribedbolt -> e45 sc=75.0
+R5.5 rift: play ra_waystone -> ranger sc=26.2
+R5.5 rift: play ra_shardvolley sc=7.0
+R5.5 rift: play ar_crouch sc=1.4
+R5.6 -: STATE knockout 61/66 b0 inc0, rift 14/62 b0 inc0 | Tock 77/122 {weak:3 vulnerable:3 strength:6 offBeat:1} [Mainspring ]
+R5.6 knockout: play ko_again sc=18.9
+R5.6 knockout: play ko_focus -> e45 sc=9.0
+R5.6 rift: play ra_inscribedbolt -> e45 sc=19.5
+R5.6 rift: play ra_shardvolley sc=5.1
+R5.6 rift: play ra_kinetictransfer -> brawler sc=2.8
+R5.7 -: STATE knockout 61/66 b0 inc0, rift 14/62 b0 inc17 | Tock 56/122 b14 {weak:4 vulnerable:4 strength:6 offBeat:1 koFocused:1} [Pincer 16]
+R5.7 knockout: play mouthguard sc=8.6
+R5.7 knockout: play ko_jumprope sc=6.7
+R5.7 knockout: play handwraps sc=3.7
+R5.7 knockout: play grit sc=2.1
+R5.7 knockout: play ironjaw sc=1.8
+R5.7 rift: play ra_waystone -> ranger sc=35.9
+R5.7 rift: play ar_crouch sc=23.3
+R5.7 rift: play ra_riftshot -> e45 sc=20.8
+R5.7 rift: play ra_riftshot -> e45 sc=10.8
+R5.7 rift: play ra_shardvolley sc=5.1
+R5.7 knockout: pick ko_overcharge
+R5.7 rift: pick ra_chalkrune
+R6.1 -: STATE knockout 67/67 b0 inc17, rift 14/62 b0 inc17 | Gatehouse Automaton 73/73 {windUp:4} [Halt! ], Sawrunner 75/75 {windUp:4} [Buzzsaw 14], Spring-Heel Stalker 52/52 {windUp:4} [Spring Leap 14], Boiler Imp 32/32 {windUp:4} [Scald 5]
+R6.1 knockout: play provoke sc=33.1
+R6.1 knockout: play mouthguard sc=10.1
+R6.1 knockout: play grit sc=9.7
+R6.1 rift: play ra_riftshot -> e53 sc=18.5
+R6.1 rift: play ra_shardvolley sc=17.7
+R6.1 rift: play ra_riftshot -> e54 sc=23.3
+R6.1 rift: play ra_runeforge sc=4.2
+R6.1 rift: play ra_measure sc=0.6
+R6.1 rift: play ra_waystone -> brawler sc=16.5
+R6.2 -: STATE knockout 43/67 b0 inc35, rift 12/62 b0 inc13 | Gatehouse Automaton 62/73 b6 {windUp:3 strength:1 etaunt:1} [Portcullis Slam 10], Sawrunner 71/75 {windUp:3 strength:1} [Saw Frenzy 4], Spring-Heel Stalker 48/52 {windUp:3 strength:1} [Spring Leap 14], Boiler Imp 21/32 {windUp:3 strength:1} [Steam Bolt 12]
+R6.2 knockout: play ko_standing sc=26.1
+R6.2 knockout: play flexcard sc=10.4
+R6.2 knockout: play ko_jumprope sc=8.7
+R6.2 knockout: play ironjaw sc=20.0
+R6.2 knockout: play handwraps sc=2.5
+R6.2 rift: play ra_inscribedbolt -> e53 sc=42.0
+R6.2 rift: play ra_crystalward sc=37.2
+R6.2 rift: play ra_prismscreen sc=21.5
+R6.2 rift: play ra_kinetictransfer -> brawler sc=2.8
+R6.2 rift: play ra_shardvolley sc=19.4
+R6.2 rift: play ar_crouch sc=2.9
+R6.3 -: STATE knockout 32/68 b0 inc7, rift 12/62 b0 inc14 | Gatehouse Automaton 39/73 {windUp:2 strength:2 burn:5 weak:1 vulnerable:1} [Halt! ], Sawrunner 40/75 {windUp:2 strength:2 burn:8} [Buzzsaw 14], Spring-Heel Stalker 44/52 {windUp:2 strength:2} [Spring Leap 14], Boiler Imp 17/32 {windUp:2 strength:2} [Pressure Valve ]
+R6.3 knockout: play ko_again sc=16.7
+R6.3 knockout: play mouthguard sc=9.5
+R6.3 knockout: play grit sc=2.1
+R6.3 rift: play ra_prismscreen sc=27.9
+R6.3 rift: play ra_crystalward sc=30.5
+R6.3 rift: play ra_shardvolley sc=19.4
+R6.3 rift: play ar_leatherguard -> ranger sc=15.4
+R6.3 rift: play ra_riftshot -> e55 sc=16.6
+R6.3 rift: play ra_kinetictransfer -> brawler sc=2.8
+R6.4 -: STATE knockout 34/68 b0 inc13, rift 12/62 b0 inc8 | Gatehouse Automaton 27/73 b6 {windUp:1 strength:3 burn:4 etaunt:1} [Shutters Down ], Sawrunner 18/75 {windUp:1 strength:3 burn:7 weak:1 vulnerable:1} [Saw Frenzy 4], Spring-Heel Stalker 40/52 {windUp:1 strength:3} [Smoke Puff ], Boiler Imp 13/32 b8 {windUp:1 strength:3} [Scald 5]
+R6.4 knockout: play ko_gloves [kF] sc=8.8
+R6.4 knockout: play flexcard sc=2.6
+R6.4 knockout: play handwraps sc=2.5
+R6.4 rift: play ra_inscribedbolt -> e53 sc=37.2
+R6.4 rift: play ra_waystone -> ranger sc=34.0
+R6.4 rift: play ra_shardvolley sc=19.2
+R6.4 rift: play ar_crouch sc=1.6
+R6.4 rift: play ra_measure sc=0.7
+R6.5 -: STATE knockout 33/69 b0 inc0, rift 11/62 b0 inc17 | Spring-Heel Stalker 36/52 b4 {strength:4 intangible:1} [Spring Leap 14], Boiler Imp 13/32 {strength:4} [Pressure Valve ]
+R6.5 knockout: play provoke sc=56.7
+R6.5 knockout: play ko_jumprope sc=8.7
+R6.5 knockout: play ko_focus -> e52 sc=7.8
+R6.5 knockout: play grit sc=2.1
+R6.5 rift: play ra_inscribedbolt -> e54 sc=66.9
+R6.5 rift: play ra_waystone -> brawler sc=16.1
+R6.5 rift: play ra_riftshot -> e52 sc=4.4
+R6.5 rift: play ar_crouch sc=1.0
+R6.5 rift: play ra_kinetictransfer -> ranger sc=0.7
+R6.5 rift: play ra_shardvolley sc=2.7
+R6.5 rift: play ra_prismscreen sc=0.9
+R6.6 -: STATE knockout 30/69 b0 inc4, rift 11/62 b0 inc0 | Spring-Heel Stalker 36/52 {strength:4 koFocused:1 weak:1 vulnerable:1} [Rusty Shiv 8]
+R6.6 knockout: play mouthguard sc=11.7
+R6.6 knockout: play ko_again sc=7.9
+R6.6 rift: play ra_inscribedbolt -> e52 sc=31.0
+R6.6 rift: play ra_riftshot -> e52 sc=10.7
+R6.6 rift: play ar_leatherguard -> brawler sc=2.3
+R6.6 rift: play ra_chalkrune [rn_still] sc=1.8
+R6.6 knockout: pick ko_focus
+R6.6 rift: pick ra_crystalmend
+R7.1 -: STATE knockout 36/70 b0 inc18, rift 11/62 b0 inc0 | Brass Golem 81/81 {windUp:4} [Brass Bulwark ], Sawrunner 92/92 {windUp:4} [Buzzsaw 17], Workmaster 54/54 {windUp:4} [Tune-Up ]
+R7.1 knockout: play ko_gloves [kG] sc=15.0
+R7.1 knockout: play ko_focus -> e62 sc=7.8
+R7.1 rift: play ra_riftshot -> e63 sc=10.0
+R7.1 rift: play ar_crouch sc=4.8
+R7.1 rift: play ra_runeforge sc=4.2
+R7.2 -: STATE knockout 25/70 b0 inc16, rift 11/62 b0 inc0 | Brass Golem 81/81 b11 {windUp:3 koFocused:1 strength:2 bulwark:20} [Clang! ], Sawrunner 85/92 {windUp:3 strength:2} [Buzzsaw 17], Workmaster 54/54 b5 {windUp:3 strength:1} [Assemble Drone ]
+R7.2 knockout: play ironjaw sc=19.7
+R7.2 knockout: play ko_jumprope sc=9.9
+R7.2 knockout: play mouthguard sc=21.8
+R7.2 knockout: play handwraps sc=2.5
+R7.2 rift: play ra_shardvolley sc=34.5
+R7.2 rift: play ra_crystalmend -> ranger sc=18.2
+R7.2 rift: play ra_shardvolley sc=15.1
+R7.2 rift: play ra_prismscreen sc=2.1
+R7.2 rift: play ra_measure sc=2.5
+R7.2 rift: play ar_leatherguard -> brawler sc=6.1
+R7.2 rift: play ra_riftshot -> e64 sc=11.7
+R7.3 -: STATE knockout 25/70 b0 inc30, rift 16/62 b0 inc0 | Brass Golem 81/81 b8 {windUp:2 koFocused:1 strength:3 etaunt:1} [Hammer Arm 13], Sawrunner 76/92 {windUp:2 strength:3} [Saw Frenzy 5], Workmaster 41/54 b5 {windUp:2 strength:2 weak:2 vulnerable:2} [Tune-Up ], Drone 27/27 {c3summon:1 windUp:2} [Hover ]
+R7.3 knockout: play ko_standing sc=23.9
+R7.3 knockout: play ko_again sc=9.5
+R7.3 knockout: play grit sc=2.1
+R7.3 rift: play ra_shardvolley sc=96.1
+R7.3 rift: play ra_waystone -> brawler sc=26.3
+R7.3 rift: play ra_inscribedbolt -> e62 sc=23.0
+R7.3 rift: play ra_kinetictransfer -> brawler sc=2.8
+R7.3 rift: play ar_crouch sc=6.3
+R7.3 rift: play ra_measure sc=0.7
+R7.3 rift: play ra_crystalmend -> ranger sc=21.4
+R7.4 -: STATE knockout 38/71 b0 inc13, rift 21/62 b0 inc9 | Sawrunner 72/92 {windUp:1 strength:5} [Buzzsaw 17], Workmaster 41/54 b5 {windUp:1 strength:3 weak:2 vulnerable:2} [Tune-Up ], Drone 23/27 b5 {c3summon:1 windUp:1 strength:2} [Needle Drop 5]
+R7.4 knockout: play mouthguard sc=12.2
+R7.4 knockout: play ko_focus -> e63 sc=7.8
+R7.4 knockout: play flexcard sc=2.6
+R7.4 rift: play ra_riftshot -> e63 sc=32.5
+R7.4 rift: play ra_crystalward sc=17.2
+R7.4 rift: play ra_shardvolley sc=14.8
+R7.4 rift: play ar_leatherguard -> brawler sc=5.9
+R7.4 rift: play ra_riftshot -> e66 sc=17.0
+R7.4 rift: play ra_prismscreen sc=0.9
+R7.5 -: STATE knockout 36/71 b0 inc17, rift 21/62 b0 inc0 | Sawrunner 60/92 {strength:7 koFocused:1} [Buzzsaw 17], Workmaster 41/54 b5 {strength:4 weak:1 vulnerable:1} [Assemble Drone ], Drone 17/27 {c3summon:1 weak:1 vulnerable:1 strength:4} [Zap 7]
+R7.5 knockout: play ko_gloves [kF] sc=7.2
+R7.5 knockout: play ko_overcharge sc=2.9
+R7.5 rift: play ra_inscribedbolt -> e66 sc=78.1
+R7.5 rift: play ra_riftshot -> e63 sc=10.7
+R7.5 rift: play ra_shardvolley sc=8.7
+R7.5 rift: play ar_leatherguard -> brawler sc=4.4
+R7.5 rift: play ra_kinetictransfer -> ranger sc=0.7
+R7.5 rift: play ar_crouch sc=2.8
+R7.6 -: STATE knockout 31/71 b0 inc4, rift 21/62 b0 inc4 | Sawrunner 46/92 {strength:7 weak:1 vulnerable:1 koFocused:1} [Rev Up ], Workmaster 41/54 b5 {strength:4} [Tune-Up ], Drone 27/27 {c3summon:1 windUp:2} [Needle Drop 5]
+R7.6 knockout: play mouthguard sc=11.6
+R7.6 knockout: play ko_focus -> e63 sc=3.0
+R7.6 knockout: play grit sc=2.1
+R7.6 rift: play ra_waystone -> brawler sc=17.2
+R7.6 rift: play ra_crystalmend -> ranger sc=16.9
+R7.6 rift: play ra_shardvolley sc=35.1
+R7.6 rift: play ra_chalkrune [rn_hinder] sc=1.8
+R7.6 knockout: pick ko_jab
+R7.6 rift: pick ra_riftwalk
+R9.6 -: event forge n1 buttons 1 phase event
+R9.6 -: event forge n2 buttons 34 phase event
+R9.6 -: event forge n3 buttons 34 phase event
+R9.6 -: event forge n4 buttons 33 phase event
+R9.6 -: event forge n5 buttons 33 phase event
+R9.6 -: event forge n6 buttons 32 phase event
+R9.6 -: event forge n7 buttons 32 phase event
+R9.6 -: event forge n8 buttons 32 phase event
+R9.6 -: event forge n9 buttons 32 phase event
+R9.6 -: event forge n10 buttons 32 phase event
+R9.6 -: event forge n11 buttons 31 phase event
+R9.6 -: event forge n12 buttons 30 phase event
+R9.6 -: event forge n13 buttons 30 phase event
+R9.6 -: event forge n14 buttons 29 phase event
+R9.6 -: event forge n15 buttons 29 phase event
+R9.6 -: event forge n16 buttons 29 phase event
+R9.6 -: event forge n17 buttons 28 phase event
+R9.6 -: event forge n18 buttons 28 phase event
+R9.6 -: event forge n19 buttons 27 phase event
+R9.6 -: event forge n20 buttons 27 phase event
+R9.6 -: event forge n21 buttons 26 phase event
+R9.6 -: event forge n22 buttons 25 phase event
+R9.6 -: event forge n23 buttons 24 phase event
+R9.6 -: event forge n24 buttons 23 phase event
+R9.6 -: event forge n25 buttons 23 phase event
+R9.6 -: event forge n26 buttons 23 phase event
+R9.6 -: event forge n27 buttons 22 phase event
+R9.6 -: event forge n28 buttons 22 phase event
+R9.6 -: event forge n29 buttons 21 phase event
+R9.6 -: event forge n30 buttons 21 phase event
+R9.6 -: event forge n31 buttons 20 phase event
+R9.6 -: event forge n32 buttons 19 phase event
+R9.6 -: event forge n33 buttons 19 phase event
+R9.6 -: event forge n34 buttons 17 phase event
+R9.6 -: event forge n35 buttons 17 phase event
+R9.6 -: event forge n36 buttons 17 phase event
+R9.6 -: event forge n37 buttons 17 phase event
+R9.6 -: event forge n38 buttons 17 phase event
+R9.6 -: event forge n39 buttons 17 phase event
+R9.6 -: event forge n40 buttons 17 phase event
+R10.1 -: STATE knockout 72/72 b0 inc31, rift 45/62 b0 inc18 | Saw Arm 57/57 {windUp:4} [Buzzsaw 21], Grabber Arm 52/52 {windUp:4} [Standby ], Archimedes Gearheart 357/357 {windUp:4} [Directing ], Cannon Arm 52/52 {windUp:4} [Back-Row Shell 17], Repair Arm 43/43 {windUp:4} [Standby ]
+R10.1 knockout: play ko_focus -> e75 sc=10.2
+R10.1 knockout: play ko_jumprope sc=8.7
+R10.1 knockout: play ironjaw sc=7.6
+R10.1 knockout: play grit sc=6.3
+R10.1 rift: play ra_inscribedbolt -> e76 sc=22.5
+R10.1 rift: play ra_prismscreen sc=9.1
+R10.1 rift: play ra_crystalward sc=5.9
+R10.1 rift: play ra_runeforge sc=4.2
+R10.1 rift: play ra_measure sc=0.6
+R10.1 rift: play ra_kinetictransfer -> ranger sc=3.6
+R10.1 rift: play ra_riftshot -> e75 sc=13.2
+R10.2 -: STATE knockout 48/72 b0 inc0, rift 44/62 b0 inc35 | Saw Arm 50/57 {windUp:3 koFocused:1 strength:1} [Buzzsaw 21], Grabber Arm 34/52 {windUp:3 burn:5 strength:1} [Haul In 10], Archimedes Gearheart 357/357 {windUp:3 strength:1} [Directing ], Cannon Arm 52/52 {windUp:3 strength:1} [Standby ], Repair Arm 43/43 {windUp:3 strength:1} [Standby ]
+R10.2 knockout: play ko_jab sc=10.4
+R10.2 knockout: play mouthguard sc=7.8
+R10.2 knockout: play handwraps sc=2.5
+R10.2 rift: play ra_shardvolley sc=93.3
+R10.2 rift: play ar_leatherguard -> ranger sc=12.2
+R10.2 rift: play ra_riftshot -> e77 sc=12.6
+R10.2 rift: play ar_crouch sc=8.4
+R10.2 rift: play ra_riftwalk -> ranger sc=3.5
+R10.3 -: STATE knockout 62/73 b0 inc14, rift 44/62 b0 inc10 | Grabber Arm 23/52 {windUp:2 burn:4 strength:2} [Standby ], Archimedes Gearheart 353/357 {windUp:2 strength:2 rebuildsaw:2} [Directing ], Cannon Arm 39/52 {windUp:2 strength:2} [Back-Row Shell 17], Repair Arm 39/43 {windUp:2 strength:2} [Patch Up ]
+R10.3 knockout: play ko_overcharge sc=12.7
+R10.3 knockout: play ko_focus -> e76 sc=9.0
+R10.3 knockout: play flexcard sc=5.2
+R10.3 rift: play ra_shardvolley sc=17.7
+R10.3 rift: play ra_waystone sc=13.1
+R10.3 rift: play ar_crouch sc=7.5
+R10.3 rift: play ra_crystalmend -> ranger sc=6.7
+R10.3 rift: play ar_leatherguard -> ranger sc=5.9
+R10.4 -: STATE knockout 63/73 b0 inc21, rift 52/62 b0 inc23 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 52/52 b12 {windUp:1 burn:3 strength:3 koFocused:1} [Haul In 10], Archimedes Gearheart 349/357 {windUp:1 strength:3} [Directing ], Cannon Arm 35/52 {windUp:1 strength:3} [Back-Row Shell 17], Repair Arm 35/43 {windUp:1 strength:3} [Standby ]
+R10.4 knockout: play ko_focus -> e75 sc=10.7
+R10.4 knockout: play ironjaw sc=10.1
+R10.4 knockout: play provoke sc=2.7
+R10.4 rift: play ra_riftshot -> e77 sc=44.5
+R10.4 rift: play ra_riftshot -> e77 sc=11.9
+R10.4 rift: play ra_measure sc=2.5
+R10.4 rift: play ra_crystalward sc=7.2
+R10.4 rift: play ra_kinetictransfer -> ranger sc=2.0
+R10.4 rift: play ra_inscribedbolt -> e76 sc=29.1
+R10.5 -: STATE knockout 60/74 b0 inc20, rift 49/62 b0 inc15 | Saw Arm 35/74 {mk2:1 burn:8} [Buzzsaw 27], Grabber Arm 40/52 {burn:8 strength:4} [Standby ], Archimedes Gearheart 349/357 {strength:4} [Directing ], Cannon Arm 19/52 {strength:4 weak:2 vulnerable:2} [Back-Row Shell 17], Repair Arm 35/43 {strength:4} [Standby ]
+R10.5 knockout: play ko_again sc=18.4
+R10.5 knockout: play ko_jab sc=10.7
+R10.5 knockout: play ko_jumprope sc=5.5
+R10.5 knockout: play grit sc=3.7
+R10.5 rift: play ra_inscribedbolt -> e75 sc=23.0
+R10.5 rift: play ra_prismscreen sc=9.3
+R10.5 rift: play ra_crystalmend -> brawler sc=7.6
+R10.5 rift: play ra_crystalward sc=6.9
+R10.5 rift: play ra_riftwalk -> ranger sc=3.5
+R10.5 rift: play ra_shardvolley sc=60.6
+R10.6 -: STATE knockout 71/75 b0 inc0, rift 47/62 b0 inc35 | Grabber Arm 25/52 {burn:7 strength:4} [Haul In 10], Archimedes Gearheart 242/357 {strength:4 burn:15 rebuildsaw:2} [Steam Jet 14], Cannon Arm 14/52 {strength:4 weak:2 vulnerable:2} [Standby ], Repair Arm 31/43 {strength:4} [Standby ]
+R10.6 knockout: play provoke sc=41.0
+R10.6 knockout: play ko_again sc=14.3
+R10.6 rift: play ra_riftshot -> e77 sc=12.0
+R10.6 rift: play ra_waystone sc=10.8
+R10.6 rift: play ra_chalkrune [rn_mend] sc=1.8
+R10.6 rift: play ar_leatherguard -> brawler sc=4.1
+R10.6 rift: play ar_crouch sc=1.9
+R10.7 -: STATE knockout 53/75 b0 inc14, rift 47/62 b0 inc31 | Grabber Arm 18/52 {burn:6 strength:4 overclocked:1} [Haul In 10], Archimedes Gearheart 238/357 b27 {strength:4 dome:22 burn:16} [Directing ], Cannon Arm 5/52 {strength:4 weak:1 vulnerable:1 overclocked:1} [Back-Row Shell 17], Repair Arm 31/43 {strength:4 overclocked:1} [Standby ]
+R10.7 knockout: play mouthguard sc=15.6
+R10.7 knockout: play ko_jab sc=10.7
+R10.7 knockout: play grit sc=2.1
+R10.7 rift: play ra_riftshot -> e77 sc=109.3
+R10.7 rift: play ra_prismscreen sc=9.7
+R10.7 rift: play ar_leatherguard -> ranger sc=6.1
+R10.7 rift: play ar_crouch sc=6.4
+R10.7 rift: play ra_crystalmend -> ranger sc=6.1
+R10.7 rift: play ra_kinetictransfer -> ranger sc=1.2
+R10.7 rift: play ra_riftwalk -> brawler sc=1.6
+R10.8 -: STATE knockout 63/75 b0 inc7, rift 57/62 b0 inc0 | Grabber Arm 10/52 {burn:5 strength:4 weak:1 vulnerable:1 overclocked:1} [Haul In 10], Archimedes Gearheart 222/357 {strength:4 dome:17 burn:15} [Directing ], Repair Arm 31/43 {strength:4 overclocked:1} [Patch Up ]
+R10.8 knockout: play handwraps sc=4.2
+R10.8 knockout: play ironjaw sc=3.0
+R10.8 knockout: play provoke sc=1.2
+R10.8 rift: play ra_inscribedbolt -> e76 sc=52.2
+R10.8 rift: play ra_riftshot -> e74 sc=11.0
+R10.8 rift: play ra_waystone sc=9.7
+R10.8 rift: play ra_shardvolley sc=10.1
+R10.9 -: STATE knockout 63/75 b0 inc9, rift 57/62 b0 inc18 | Archimedes Gearheart 190/357 {strength:4 dome:18 burn:14} [Dome Pulse 11], Repair Arm 43/43 b12 {strength:4 overclocked:1} [Patch Up ]
+R10.9 knockout: play ko_focus -> e74 sc=11.2
+R10.9 knockout: play ko_focus -> e74 sc=10.2
+R10.9 knockout: play ko_jumprope sc=3.9
+R10.9 knockout: play ko_jab sc=4.3
+R10.9 rift: play ra_shardvolley sc=35.3
+R10.9 rift: play ra_shardvolley sc=8.9
+R10.9 rift: play ra_crystalmend -> ranger sc=7.4
+R10.9 rift: play ra_measure sc=0.6
+R10.9 rift: play ra_riftwalk -> brawler sc=1.6
+R10.10 -: STATE knockout 66/75 b0 inc0, rift 49/62 b0 inc38 | Archimedes Gearheart 119/357 {strength:4 meltdown:4} [Flail 25], Reactor Core 143/143 {coolant:0 windUp:1} [Reactor ]
+R10.10 knockout: play ko_again sc=16.7
+R10.10 knockout: play mouthguard sc=5.4
+R10.10 knockout: play grit sc=2.1
+R10.10 rift: play ra_riftshot -> e74 sc=66.3
+R10.10 rift: play ra_prismscreen sc=11.4
+R10.10 rift: play ar_leatherguard -> ranger sc=7.8
+R10.10 rift: play ra_waystone sc=16.6
+R10.10 rift: play ar_crouch sc=4.8
+R10.10 rift: play ra_kinetictransfer -> ranger sc=2.1
+R10.10 rift: play ra_crystalward sc=2.8
+R10.11 -: STATE knockout 71/75 b0 inc10, rift 50/62 b6 inc20 | Archimedes Gearheart 112/357 {strength:4 meltdown:3} [Spark Spray 11], Reactor Core 143/143 {coolant:0} [Reactor ]
+R10.11 knockout: play ko_focus -> e74 sc=10.2
+R10.11 knockout: play flexcard sc=2.6
+R10.11 knockout: play handwraps sc=2.5
+R10.11 knockout: play ko_jumprope sc=5.5
+R10.11 rift: play ra_inscribedbolt -> e74 sc=60.4
+R10.11 rift: play ra_riftshot -> e74 sc=12.4
+R10.11 rift: play ar_leatherguard -> ranger sc=6.9
+R10.11 rift: play ra_shardvolley sc=8.3
+R10.11 rift: play ra_crystalward sc=5.1
+R10.11 rift: play ra_riftwalk -> ranger sc=3.5
+R10.11 rift: play ra_waystone sc=11.9
+R10.11 knockout: pick ko_comeget
+R10.11 rift: pick ra_prismcitadel
+R11.11 knockout: upgrade knockout
+R11.11 rift: upgrade ra_prismcitadel
+R12.1 -: STATE knockout 75/75 b0 inc36, rift 62/62 b0 inc36 | Briar Brute 103/103 {} [Frenzy 13], Pinecone Sniper 56/56 {overgrown:1} [Needle Pierce 19], Thistle Sorcerer 53/53 {} [Thistle Storm 10]
+R12.1 knockout: play ko_gloves [kG] sc=11.3
+R12.1 knockout: play mouthguard sc=11.0
+R12.1 rift: play ra_waystone sc=18.3
+R12.1 rift: play ra_shardvolley sc=15.0
+R12.1 rift: play ra_kinetictransfer -> ranger sc=6.1
+R12.1 rift: play ar_leatherguard -> ranger sc=8.8
+R12.1 rift: play ra_crystalward sc=5.4
+R12.1 rift: play ra_runeforge sc=4.2
+R12.2 -: STATE knockout 59/75 b0 inc37, rift 42/62 b6 inc22 | Briar Brute 99/103 {} [Cleave 24], Pinecone Sniper 52/56 {overgrown:1} [Cone Burst 9], Thistle Sorcerer 49/53 {} [Thistle Storm 10]
+R12.2 knockout: play ko_comeget sc=45.2
+R12.2 knockout: play handwraps sc=2.5
+R12.2 knockout: play grit sc=2.1
+R12.2 rift: play ra_prismcitadel sc=54.3
+R12.2 rift: play ra_riftshot -> e86 sc=22.1
+R12.2 rift: play ra_riftwalk -> brawler sc=3.5
+R12.3 -: STATE knockout 52/75 b0 inc38, rift 45/62 b0 inc14 | Briar Brute 92/103 {} [Frenzy 13], Pinecone Sniper 52/56 {overgrown:1} [Needle Pierce 19], Thistle Sorcerer 49/53 {} [Barbed Bolt 21]
+R12.3 knockout: play ko_overcharge sc=23.0
+R12.3 knockout: play ko_again sc=11.1
+R12.3 rift: play ra_shardvolley sc=88.5
+R12.3 rift: play ra_inscribedbolt -> e87 sc=36.9
+R12.3 rift: play ra_riftshot -> e86 sc=13.5
+R12.3 rift: play ar_crouch sc=10.0
+R12.3 rift: play ra_prismscreen sc=2.3
+R12.4 -: STATE knockout 33/75 b0 inc22, rift 45/62 b0 inc47 | Briar Brute 79/103 {} [Frenzy 13], Pinecone Sniper 48/56 {overgrown:1} [Pinecone Shot 21], Thistle Sorcerer 10/53 {burn:5} [Spine Nova 7]
+R12.4 knockout: play mouthguard sc=21.1
+R12.4 knockout: play ko_focus -> e86 sc=3.0
+R12.4 knockout: play flexcard sc=2.6
+R12.4 knockout: play grit sc=2.1
+R12.4 rift: play ra_inscribedbolt -> e87 sc=193.4
+R12.4 rift: play ra_riftshot -> e86 sc=16.2
+R12.4 rift: play ar_crouch sc=14.5
+R12.4 rift: play ar_leatherguard -> ranger sc=8.7
+R12.4 knockout: pick ko_jab
+R12.4 rift: pick ra_shardvolley
+R13.1 -: STATE knockout 54/76 b0 inc44, rift 45/62 b0 inc17 | Reed Archer 45/45 {} [Piercing Reed 15], Pinecone Sniper 40/40 {} [Pinecone Shot 17], Hexroot 40/40 {} [Hex Splash 9], Sunpetal Sage 37/37 {overgrown:1} [Solar Flare 8], Moss Mender 37/37 {} [Cap Bonk 10]
+R13.1 knockout: play ironjaw sc=15.4
+R13.1 knockout: play ko_standing sc=24.9
+R13.1 knockout: play grit sc=11.8
+R13.1 knockout: play ko_standing sc=10.4
+R13.1 rift: play ra_prismcitadel sc=57.9
+R13.1 rift: play ra_inscribedbolt -> e95 sc=21.1
+R13.1 rift: play ra_runeforge sc=4.2
+R13.2 -: STATE knockout 43/76 b0 inc14, rift 46/62 b0 inc22 | Reed Archer 27/45 {burn:5} [Aimed Shot 18], Pinecone Sniper 40/40 {} [Needle Pierce 15], Hexroot 40/40 {} [Hex Splash 9], Sunpetal Sage 37/37 {overgrown:1} [Solar Flare 8], Moss Mender 37/37 {} [Moss Poultice ]
+R13.2 knockout: play ko_again sc=16.7
+R13.2 knockout: play ko_jab sc=4.3
+R13.2 rift: play ra_riftshot -> e95 sc=11.7
+R13.2 rift: play ar_crouch sc=13.1
+R13.2 rift: play ra_prismscreen sc=8.6
+R13.2 rift: play ra_crystalmend -> ranger sc=9.9
+R13.3 -: STATE knockout 52/77 b0 inc12, rift 56/62 b0 inc14 | Reed Archer 45/45 {burn:4} [Piercing Reed 15], Sunpetal Sage 37/37 {overgrown:1} [Sunbeam 18], Moss Mender 37/37 {} [Spore Splash 7]
+R13.3 knockout: play ko_gloves [kF] sc=8.8
+R13.3 knockout: play flexcard sc=2.6
+R13.3 rift: play ra_shardvolley sc=60.5
+R13.3 rift: play ra_riftshot -> e95 sc=16.9
+R13.3 rift: play ra_shardvolley sc=16.6
+R13.3 rift: play ar_leatherguard -> brawler sc=6.3
+R13.3 rift: play ra_waystone sc=17.0
+R13.3 rift: play ra_kinetictransfer -> ranger sc=3.0
+R13.3 rift: play ra_shardvolley sc=29.1
+R13.4 -: STATE knockout 49/77 b0 inc10, rift 53/62 b0 inc2 | Reed Archer 9/45 {burn:3 weak:2 vulnerable:2} [Steady Aim ], Sunpetal Sage 23/37 {overgrown:1 weak:2 vulnerable:2} [Sunbeam 18], Moss Mender 23/37 {weak:2 vulnerable:2} [Moss Poultice ]
+R13.4 knockout: play ko_overcharge sc=15.1
+R13.4 knockout: play mouthguard sc=11.1
+R13.4 knockout: play ko_focus -> e95 sc=4.6
+R13.4 rift: play ra_shardvolley sc=17.1
+R13.4 rift: play ar_leatherguard -> brawler sc=7.6
+R13.4 rift: play ra_prismscreen sc=6.4
+R13.4 rift: play ra_inscribedbolt -> e94 sc=21.1
+R13.4 rift: play ra_kinetictransfer -> brawler sc=4.1
+R13.4 rift: play ra_shardvolley sc=17.2
+R13.4 rift: play ra_riftwalk -> ranger sc=3.5
+R13.5 -: STATE knockout 55/77 b0 inc1, rift 51/62 b0 inc1 | Moss Mender 37/37 {weak:1 vulnerable:1} [Spore Wash ]
+R13.5 knockout: play ko_jab sc=6.7
+R13.5 knockout: play flexcard sc=2.6
+R13.5 rift: play ra_riftshot -> e97 sc=17.2
+R13.5 rift: play ra_waystone sc=13.3
+R13.5 rift: play ra_riftshot -> e97 sc=13.8
+R13.5 rift: play ra_crystalmend -> ranger sc=5.9
+R13.5 knockout: pick ko_round2
+R13.5 rift: skip reward ra_shardfall,ra_glintarrow,ra_openportal

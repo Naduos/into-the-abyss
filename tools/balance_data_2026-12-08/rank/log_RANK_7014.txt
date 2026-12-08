@@ -1,0 +1,751 @@
+R1.1 -: STATE dreamweaver 66/66 b0 inc22, melody 60/60 b0 inc5 | Saguaro Brute 59/59 {} [Scimitar Cleave 11], Scorpion Stinger 27/27 {} [Impaling Sting 8]
+R1.1 dreamweaver: play abyssalward -> eldritch sc=8.3
+R1.1 dreamweaver: play dreamseed sc=5.5
+R1.1 dreamweaver: play realitybleeds -> e21 sc=1.4
+R1.1 dreamweaver: play dw2_afterimage -> e21 sc=15.2
+R1.1 melody: play sgwarmsound sc=10.7
+R1.1 melody: play sgcue -> eldritch sc=4.7
+R1.1 melody: play sgsoftchord -> eldritch sc=4.1
+R1.1 melody: play sgsoftchord -> eldritch sc=0.5
+R1.2 -: STATE dreamweaver 66/66 b0 inc19, melody 60/60 b0 inc0 | Saguaro Brute 59/59 {dream:2} [Flurry 5], Scorpion Stinger 16/27 {dream:4} [Tail Strike 9]
+R1.2 dreamweaver: play whispers -> e22 sc=12.3
+R1.2 dreamweaver: play eldritchbite -> e21 sc=9.4
+R1.2 dreamweaver: play pillowfort -> eldritch sc=7.6
+R1.2 dreamweaver: play dw2_afterimage -> e21 sc=4.7
+R1.2 melody: play sgpeptalk -> eldritch sc=5.1
+R1.2 melody: play sgcue -> eldritch sc=4.7
+R1.2 melody: play sgsoftchord -> eldritch sc=4.3
+R1.2 melody: play sgprelude -> eldritch sc=3.5
+R1.2 melody: play sgpeptalk -> eldritch sc=4.5
+R1.2 melody: play sghum -> eldritch sc=0.6
+R1.3 -: STATE dreamweaver 65/66 b0 inc7, melody 60/60 b0 inc9 | Saguaro Brute 50/59 {dream:5} [Spine Impale 8], Scorpion Stinger 10/27 {dream:8} [Impaling Sting 8]
+R1.3 dreamweaver: play abyssalward -> singer sc=7.6
+R1.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.8
+R1.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.6
+R1.3 melody: play sgwarmsound sc=4.2
+R1.3 melody: play sgcue -> eldritch sc=3.5
+R1.3 melody: play sghum -> eldritch sc=0.6
+R1.4 -: STATE dreamweaver 66/66 b0 inc17, melody 60/60 b0 inc4 | Saguaro Brute 50/59 {dream:5} [Scimitar Cleave 11], Scorpion Stinger 10/27 {dream:8} [Impaling Sting 8]
+R1.4 dreamweaver: play pillowfort -> eldritch sc=11.1
+R1.4 dreamweaver: play eldritchbite -> e21 sc=5.8
+R1.4 dreamweaver: play realitybleeds -> e22 sc=7.2
+R1.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.4
+R1.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=2.4
+R1.4 dreamweaver: play dw2_afterimage -> e22 sc=2.7
+R1.4 melody: play sgpeptalk -> eldritch sc=5.1
+R1.4 melody: play sgcue -> eldritch sc=4.7
+R1.4 melody: play sgcleansing -> eldritch sc=1.6
+R1.5 -: STATE dreamweaver 66/66 b0 inc10, melody 60/60 b0 inc0 | Saguaro Brute 30/59 {dream:8} [Flurry 5]
+R1.5 dreamweaver: play pillowfort -> eldritch sc=9.0
+R1.5 dreamweaver: play dw2_afterimage -> e22 sc=139.4
+R1.5 dreamweaver: pick dw2_lucidstrike
+R1.5 melody: pick sganthem
+R2.5 -: event oasis n1 buttons 5 phase event
+R2.5 -: event oasis n2 buttons 5 phase event
+R2.5 -: event oasis n3 buttons 4 phase event
+R2.5 -: event oasis n4 buttons 2 phase event
+R2.1 -: STATE dreamweaver 66/66 b0 inc22, melody 60/60 b0 inc5 | Saguaro Brute 61/61 {} [Scimitar Cleave 12], Scarab 14/14 {} [Shell ], Needle Cactus 27/27 {} [Long Needle 10]
+R2.1 dreamweaver: play whispers -> e40 sc=8.8
+R2.1 dreamweaver: play dreamseed sc=18.9
+R2.1 dreamweaver: play eldritchbite -> e40 sc=8.1
+R2.1 melody: play sganthem sc=25.2
+R2.1 melody: play sgprelude -> eldritch sc=6.3
+R2.1 melody: play sgcue -> eldritch sc=4.7
+R2.1 melody: play sgpeptalk -> eldritch sc=4.6
+R2.2 -: STATE dreamweaver 50/66 b0 inc22, melody 60/60 b0 inc9 | Saguaro Brute 61/61 {dream:2} [Spine Impale 9], Scarab 4/14 b4 {dream:3} [Frenzied Bite 2], Needle Cactus 24/27 {dream:4} [Long Needle 10]
+R2.2 dreamweaver: play realitybleeds -> e39 sc=53.9
+R2.2 dreamweaver: play dw2_lucidstrike -> e40 sc=12.1
+R2.2 dreamweaver: play abyssalward -> eldritch sc=7.3
+R2.2 dreamweaver: play dw2_hazyshelter -> singer sc=3.5
+R2.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=1.8
+R2.2 melody: play sghum -> eldritch sc=5.0
+R2.2 melody: play sgcue -> eldritch sc=4.7
+R2.2 melody: play sgwarmsound sc=2.2
+R2.3 -: STATE dreamweaver 54/66 b0 inc15, melody 60/60 b0 inc0 | Saguaro Brute 61/61 {dream:2} [Scimitar Cleave 12], Scarab 2/14 {dream:4} [Pinch 4]
+R2.3 dreamweaver: play whispers -> e38 sc=25.2
+R2.3 dreamweaver: play dw2_afterimage -> e40 sc=16.1
+R2.3 dreamweaver: play dreamseed sc=8.9
+R2.3 dreamweaver: play pillowfort -> eldritch sc=6.7
+R2.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.9
+R2.3 melody: play sgpeptalk -> eldritch sc=5.1
+R2.3 melody: play sghum -> eldritch sc=4.8
+R2.3 melody: play sgcue -> eldritch sc=4.7
+R2.3 melody: play sghum -> eldritch sc=4.5
+R2.3 melody: play sghum -> eldritch sc=4.3
+R2.3 melody: play sgcleansing -> eldritch sc=1.1
+R2.4 -: STATE dreamweaver 65/66 b0 inc8, melody 60/60 b0 inc0 | Saguaro Brute 61/61 {dream:5} [Flurry 5]
+R2.4 dreamweaver: play realitybleeds -> e38 sc=20.3
+R2.4 dreamweaver: play eldritchbite -> e38 sc=10.2
+R2.4 dreamweaver: play dw2_afterimage -> e38 sc=6.5
+R2.4 dreamweaver: play abyssalward -> eldritch sc=6.1
+R2.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=1.5
+R2.4 melody: play sgcue -> eldritch sc=4.7
+R2.4 melody: play sghum -> eldritch sc=4.2
+R2.4 melody: play sgprelude -> singer sc=0.5
+R2.4 melody: play sgcleansing -> eldritch sc=1.6
+R2.5 -: STATE dreamweaver 66/66 b0 inc8, melody 60/60 b0 inc0 | Saguaro Brute 15/61 {dream:8} [Flurry 5]
+R2.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.6
+R2.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.1
+R2.5 dreamweaver: play dw2_dejavu sc=1.3
+R2.5 melody: play sgpeptalk -> eldritch sc=5.1
+R2.5 melody: play sgcue -> eldritch sc=3.5
+R2.6 -: STATE dreamweaver 66/66 b0 inc8, melody 60/60 b0 inc0 | Saguaro Brute 15/61 {dream:8} [Flurry 5]
+R2.6 dreamweaver: play realitybleeds -> e38 sc=271.7
+R2.6 dreamweaver: pick c3_daydream
+R2.6 melody: pick sganthem
+R3.6 -: event arena n1 buttons 3 phase event
+R3.1 -: STATE dreamweaver 65/66 b0 inc32, melody 60/60 b0 inc48 | Barrel Cactus Guard 59/59 {} [Spine Swipe 8], Mirage Djinn 153/153 {intangible:1} [Sandstorm Curse 16], Mirage Djinn 153/153 {intangible:1} [Sandstorm Curse 16], Mirage Djinn 153/153 {intangible:1} [Sandstorm Curse 16]
+R3.1 dreamweaver: play dw2_lucidstrike -> e59 sc=256.7
+R3.1 dreamweaver: play whispers -> e57 sc=235.4
+R3.1 dreamweaver: play eldritchbite -> e57 sc=8.1
+R3.1 melody: play sganthem sc=25.6
+R3.1 melody: play sgwarmsound sc=11.9
+R3.1 melody: play sgcue -> eldritch sc=4.7
+R3.1 melody: play sgsoftchord -> singer sc=4.6
+R3.1 melody: play sgpeptalk -> eldritch sc=3.4
+R3.2 -: STATE dreamweaver 59/66 b0 inc10, melody 57/60 b0 inc87 | Barrel Cactus Guard 59/59 {} [Needle Ram 10], Mirage Djinn 142/153 b10 {dream:3 intangible:1} [Mirage Strike 29], Mirage Djinn 142/153 b10 {dream:3 intangible:1} [Mirage Strike 29], Mirage Djinn 142/153 b10 {dream:3 intangible:1} [Mirage Strike 29]
+R3.2 dreamweaver: play pillowfort -> singer sc=73.7
+R3.2 dreamweaver: play dreamseed sc=65.9
+R3.2 dreamweaver: play abyssalward -> singer sc=27.6
+R3.2 melody: play sgsoftchord -> singer sc=27.2
+R3.2 melody: play sganthem sc=23.1
+R3.2 melody: play sgsoftchord -> singer sc=17.5
+R3.2 melody: play sgprelude -> singer sc=8.7
+R3.2 melody: play sghum -> singer sc=5.2
+R3.2 melody: play sgcue -> eldritch sc=4.7
+R3.2 melody: play sgcleansing -> eldritch sc=2.0
+R3.3 -: STATE dreamweaver 49/66 b0 inc52, melody 60/60 b0 inc42 | Barrel Cactus Guard 59/59 {dream:3} [Needle Ram 10], Mirage Djinn 142/153 {dream:6 intangible:1} [Sand Blast 10], Mirage Djinn 142/153 {dream:6 intangible:1} [Sand Blast 10], Mirage Djinn 142/153 {dream:6 intangible:1} [Sand Blast 10]
+R3.3 dreamweaver: play eldritchbite -> e63 sc=265.0
+R3.3 dreamweaver: play dw2_afterimage -> e62 sc=235.6
+R3.3 dreamweaver: play dreamseed sc=14.5
+R3.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.4
+R3.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.5
+R3.3 melody: play sgsoftchord -> eldritch sc=8.2
+R3.3 melody: play sgsoftchord -> eldritch sc=7.7
+R3.3 melody: play sghum -> eldritch sc=5.2
+R3.3 melody: play sgpeptalk -> singer sc=5.1
+R3.3 melody: play sgcue -> eldritch sc=4.7
+R3.3 melody: play sgcleansing -> eldritch sc=1.1
+R3.3 melody: play sghum -> eldritch sc=4.5
+R3.4 -: STATE dreamweaver 54/66 b0 inc15, melody 53/60 b0 inc13 | Barrel Cactus Guard 59/59 {dream:5} [Needle Ram 10], Mirage Djinn 142/153 {dream:8} [Sandstorm Curse 16]
+R3.4 dreamweaver: play pillowfort -> eldritch sc=12.1
+R3.4 dreamweaver: play whispers -> e58 sc=10.2
+R3.4 dreamweaver: play abyssalward -> singer sc=8.9
+R3.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.7
+R3.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.4
+R3.4 dreamweaver: play dw2_afterimage -> e57 sc=6.2
+R3.4 melody: play sgwarmsound sc=14.4
+R3.4 melody: play sgsoftchord -> singer sc=6.3
+R3.4 melody: play sghum -> eldritch sc=4.2
+R3.4 melody: play sgcue -> eldritch sc=3.5
+R3.4 melody: play sghum -> singer sc=2.8
+R3.4 melody: play sgprelude -> singer sc=1.9
+R3.4 melody: play sghum -> eldritch sc=2.8
+R3.5 -: STATE dreamweaver 62/66 b0 inc0, melody 57/60 b0 inc96 | Barrel Cactus Guard 47/59 {dream:8} [Taunting Spines ], Mirage Djinn 100/153 b10 {intangible:1} [Mirage Strike 29], Mirage Djinn 100/153 b10 {intangible:1} [Mirage Strike 29], Mirage Djinn 100/153 b10 {intangible:1} [Mirage Strike 29]
+R3.5 dreamweaver: play whispers -> e70 sc=448.7
+R3.5 dreamweaver: play realitybleeds -> e58 sc=15.3
+R3.5 dreamweaver: play dreamseed sc=3.0
+R3.5 dreamweaver: play dw2_dejavu sc=1.3
+R3.5 dreamweaver: play abyssalward -> singer sc=7.9
+R3.5 melody: play sgsoftchord -> singer sc=8.6
+R3.5 melody: play sgsoftchord -> singer sc=7.9
+R3.5 melody: play sgcue -> eldritch sc=4.7
+R3.5 melody: play sghum -> eldritch sc=4.3
+R3.5 melody: play sgcleansing -> eldritch sc=3.7
+R3.5 melody: play sghum -> singer sc=4.1
+R3.5 melody: play sgpeptalk -> eldritch sc=1.5
+R3.6 -: STATE dreamweaver 64/66 b0 inc22, melody 43/60 b0 inc22 | Barrel Cactus Guard 35/59 b5 {etaunt:1} [Spiny Wall ], Mirage Djinn 100/153 {dream:2} [Sand Blast 10]
+R3.6 dreamweaver: play pillowfort -> singer sc=15.5
+R3.6 dreamweaver: play eldritchbite -> e58 sc=11.2
+R3.6 dreamweaver: play dw2_hazyshelter -> singer sc=7.1
+R3.6 dreamweaver: play dw2_hazyshelter -> singer sc=5.4
+R3.6 dreamweaver: play dw2_afterimage -> e58 sc=2.7
+R3.6 dreamweaver: play dw2_dejavu sc=2.0
+R3.6 melody: play sgwarmsound sc=17.5
+R3.6 melody: play sgsoftchord -> eldritch sc=7.4
+R3.6 melody: play sgsoftchord -> eldritch sc=6.5
+R3.6 melody: play sgprelude -> eldritch sc=5.4
+R3.6 melody: play sgcue -> eldritch sc=4.7
+R3.6 melody: play sghum -> singer sc=3.6
+R3.7 -: STATE dreamweaver 57/66 b0 inc22, melody 45/60 b0 inc19 | Barrel Cactus Guard 17/59 b10 {dream:3} [Needle Ram 10], Mirage Djinn 100/153 {dream:3} [Sandstorm Curse 16]
+R3.7 dreamweaver: play pillowfort -> singer sc=47.0
+R3.7 dreamweaver: play abyssalward -> singer sc=8.6
+R3.7 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.6
+R3.7 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.3
+R3.7 dreamweaver: play dreamseed sc=5.5
+R3.7 dreamweaver: play dw2_afterimage -> e57 sc=3.5
+R3.7 dreamweaver: play eldritchbite -> e57 sc=5.4
+R3.7 melody: play sgwarmsound sc=10.6
+R3.7 melody: play sgpeptalk -> eldritch sc=5.1
+R3.7 melody: play sgcue -> eldritch sc=4.7
+R3.7 melody: play sghum -> singer sc=4.5
+R3.7 melody: play sghum -> singer sc=4.2
+R3.8 -: STATE dreamweaver 56/66 b0 inc0, melody 53/60 b0 inc75 | Barrel Cactus Guard 17/59 {dream:6} [Spiny Wall ], Mirage Djinn 90/153 b10 {dream:7 intangible:1} [Mirage Strike 29], Mirage Djinn 90/153 b10 {dream:7 intangible:1} [Mirage Strike 29], Mirage Djinn 90/153 b10 {dream:7 intangible:1} [Mirage Strike 29]
+R3.8 dreamweaver: play whispers -> e80 sc=391.4
+R3.8 dreamweaver: play realitybleeds -> e57 sc=13.5
+R3.8 dreamweaver: play dw2_afterimage -> e57 sc=4.7
+R3.8 dreamweaver: play dw2_hazyshelter -> singer sc=4.2
+R3.8 dreamweaver: play dw2_hazyshelter -> singer sc=3.8
+R3.8 melody: play sgsoftchord -> singer sc=8.0
+R3.8 melody: play sgsoftchord -> singer sc=7.5
+R3.8 melody: play sgprelude -> singer sc=6.2
+R3.8 melody: play sgsoftchord -> singer sc=6.7
+R3.8 melody: play sgcue -> eldritch sc=4.7
+R3.8 melody: play sghum -> eldritch sc=4.1
+R3.8 melody: play sgcleansing -> eldritch sc=3.2
+R3.8 melody: play sgsoftchord -> singer sc=0.5
+R3.9 -: STATE dreamweaver 60/66 b0 inc24, melody 53/60 b0 inc16 | Barrel Cactus Guard 17/59 b10 {dream:6} [Needle Ram 10], Mirage Djinn 79/153 {dream:9} [Sand Blast 10]
+R3.9 dreamweaver: play abyssalward -> eldritch sc=9.7
+R3.9 dreamweaver: play dw2_hazyshelter -> singer sc=6.7
+R3.9 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.6
+R3.9 dreamweaver: play dw2_afterimage -> e58 sc=3.2
+R3.9 dreamweaver: play dw2_dejavu sc=1.3
+R3.9 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.7
+R3.9 melody: play sgwarmsound sc=15.6
+R3.9 melody: play sgsoftchord -> singer sc=6.3
+R3.9 melody: play sgpeptalk -> eldritch sc=4.6
+R3.9 melody: play sgcue -> eldritch sc=3.5
+R3.9 melody: play sghum -> eldritch sc=3.0
+R3.9 melody: play sghum -> singer sc=2.8
+R3.10 -: STATE dreamweaver 64/66 b0 inc16, melody 57/60 b0 inc8 | Barrel Cactus Guard 17/59 {dream:7} [Taunting Spines ], Mirage Djinn 79/153 {dream:9} [Sandstorm Curse 16]
+R3.10 dreamweaver: play realitybleeds -> e57 sc=68.7
+R3.10 dreamweaver: play eldritchbite -> e58 sc=15.5
+R3.10 dreamweaver: play dw2_dejavu sc=2.0
+R3.10 dreamweaver: play dreamseed sc=2.6
+R3.10 melody: play sghum -> eldritch sc=4.2
+R3.10 melody: play sgcue -> eldritch sc=3.5
+R3.10 melody: play sgcleansing -> eldritch sc=1.6
+R3.10 melody: play sghum -> singer sc=3.2
+R3.11 -: STATE dreamweaver 66/66 b0 inc0, melody 60/60 b0 inc0 | Barrel Cactus Guard 17/59 b5 {dream:9 etaunt:1} [Spiny Wall ]
+R3.11 dreamweaver: play realitybleeds -> e58 sc=269.4
+R3.11 dreamweaver: pick lucidgift
+R3.11 melody: pick sgpolyphony
+R4.11 -: event forge n1 buttons 1 phase event
+R4.11 -: event forge n2 buttons 27 phase event
+R4.11 -: event forge n3 buttons 27 phase event
+R4.11 -: event forge n4 buttons 26 phase event
+R4.11 -: event forge n5 buttons 26 phase event
+R4.11 -: event forge n6 buttons 25 phase event
+R4.11 -: event forge n7 buttons 25 phase event
+R4.11 -: event forge n8 buttons 24 phase event
+R4.11 -: event forge n9 buttons 24 phase event
+R4.11 -: event forge n10 buttons 24 phase event
+R4.11 -: event forge n11 buttons 23 phase event
+R4.11 -: event forge n12 buttons 22 phase event
+R4.11 -: event forge n13 buttons 22 phase event
+R4.11 -: event forge n14 buttons 22 phase event
+R4.11 -: event forge n15 buttons 22 phase event
+R4.11 -: event forge n16 buttons 21 phase event
+R4.11 -: event forge n17 buttons 21 phase event
+R4.11 -: event forge n18 buttons 21 phase event
+R4.11 -: event forge n19 buttons 21 phase event
+R4.11 -: event forge n20 buttons 19 phase event
+R4.11 -: event forge n21 buttons 18 phase event
+R4.11 -: event forge n22 buttons 17 phase event
+R4.11 -: event forge n23 buttons 15 phase event
+R4.11 -: event forge n24 buttons 15 phase event
+R4.11 -: event forge n25 buttons 14 phase event
+R4.11 -: event forge n26 buttons 14 phase event
+R4.11 -: event forge n27 buttons 13 phase event
+R4.11 -: event forge n28 buttons 13 phase event
+R4.11 -: event forge n29 buttons 12 phase event
+R4.11 -: event forge n30 buttons 11 phase event
+R4.11 -: event forge n31 buttons 11 phase event
+R4.11 -: event forge n32 buttons 11 phase event
+R4.11 -: event forge n33 buttons 11 phase event
+R4.11 -: event forge n34 buttons 11 phase event
+R4.11 -: event forge n35 buttons 11 phase event
+R4.11 -: event forge n36 buttons 8 phase event
+R4.11 -: event forge n37 buttons 7 phase event
+R4.11 -: event forge n38 buttons 6 phase event
+R4.11 -: event forge n39 buttons 5 phase event
+R4.11 -: event forge n40 buttons 4 phase event
+R5.1 -: STATE dreamweaver 64/66 b0 inc0, melody 60/60 b0 inc10 | Dune Stalker 46/46 {} [Sand Slash 5], Colossal Sandworm 243/243 {} [Burrow ]
+R5.1 dreamweaver: play pillowfort -> singer sc=9.5
+R5.1 dreamweaver: play abyssalward -> singer sc=3.5
+R5.1 melody: play sganthem sc=23.2
+R5.1 melody: play sgcue -> eldritch sc=4.7
+R5.1 melody: play sgpeptalk -> eldritch sc=4.6
+R5.1 melody: play sghum -> eldritch sc=1.6
+R5.2 -: STATE dreamweaver 66/66 b0 inc0, melody 60/60 b0 inc41 | Dune Stalker 46/46 {dream:1} [Back Sting 12], Colossal Sandworm 243/243 b18 {dream:1 intangible:1} [Emerge & Devour 29]
+R5.2 dreamweaver: play whispers -> e97 sc=10.2
+R5.2 dreamweaver: play realitybleeds -> e97 sc=29.1
+R5.2 dreamweaver: play dw2_afterimage -> e97 sc=34.9
+R5.2 dreamweaver: play dw2_hazyshelter -> singer sc=5.4
+R5.2 dreamweaver: play dreamseed sc=1.3
+R5.2 melody: play sgsoftchord -> singer sc=7.9
+R5.2 melody: play sgsoftchord -> singer sc=7.4
+R5.2 melody: play sgcue -> eldritch sc=4.7
+R5.2 melody: play sgcleansing -> eldritch sc=1.6
+R5.2 melody: play sgsoftchord -> singer sc=6.9
+R5.3 -: STATE dreamweaver 66/66 b0 inc16, melody 50/60 b0 inc16 | Colossal Sandworm 243/243 {dream:3} [Sand Quake 16]
+R5.3 dreamweaver: play dw2_lucidstrike -> e96 sc=35.1
+R5.3 dreamweaver: play dw2_hazyshelter -> singer sc=6.6
+R5.3 dreamweaver: play eldritchbite -> e96 sc=6.3
+R5.3 dreamweaver: play dw2_afterimage -> e96 sc=6.7
+R5.3 dreamweaver: play dw2_hazyshelter -> singer sc=5.6
+R5.3 dreamweaver: play dw2_hazyshelter -> singer sc=4.1
+R5.3 melody: play sganthem sc=19.2
+R5.3 melody: play sghum -> singer sc=5.7
+R5.3 melody: play sgpeptalk -> eldritch sc=5.1
+R5.3 melody: play sgcue -> eldritch sc=4.7
+R5.3 melody: play sghum -> singer sc=3.8
+R5.3 melody: play sgpolyphony sc=0.6
+R5.4 -: STATE dreamweaver 58/66 b0 inc0, melody 59/60 b0 inc0 | Colossal Sandworm 214/243 {dream:6} [Burrow ]
+R5.4 dreamweaver: play realitybleeds -> e96 sc=29.0
+R5.4 dreamweaver: play whispers -> e96 sc=20.5
+R5.4 dreamweaver: play dw2_afterimage -> e96 sc=43.4
+R5.4 dreamweaver: play dreamseed sc=1.4
+R5.4 melody: play sgcue -> eldritch sc=4.7
+R5.4 melody: play sghum -> eldritch sc=4.5
+R5.4 melody: play sgcleansing -> eldritch sc=1.7
+R5.5 -: STATE dreamweaver 62/66 b0 inc32, melody 59/60 b0 inc0 | Colossal Sandworm 104/243 b18 {dream:2 intangible:1} [Emerge & Devour 29]
+R5.5 dreamweaver: play pillowfort -> eldritch sc=12.0
+R5.5 dreamweaver: play dw2_afterimage -> e96 sc=22.6
+R5.5 dreamweaver: play dw2_afterimage -> e96 sc=2.1
+R5.5 dreamweaver: play dw2_dejavu sc=1.3
+R5.5 melody: play sghum -> eldritch sc=5.3
+R5.5 melody: play sgsoftchord -> eldritch sc=4.9
+R5.5 melody: play sgsoftchord -> eldritch sc=4.5
+R5.5 melody: play sgprelude -> eldritch sc=3.6
+R5.5 melody: play sgcue -> eldritch sc=3.5
+R5.5 melody: play sgcleansing -> eldritch sc=1.2
+R5.5 melody: play sgsoftchord -> eldritch sc=2.4
+R5.6 -: STATE dreamweaver 66/66 b0 inc0, melody 59/60 b0 inc0 | Colossal Sandworm 104/243 {dream:5 choking:1 vulnerable:2} [Choking ]
+R5.6 dreamweaver: play realitybleeds -> e96 sc=31.1
+R5.6 dreamweaver: play eldritchbite -> e96 sc=10.3
+R5.6 dreamweaver: play dw2_afterimage -> e96 sc=10.7
+R5.6 dreamweaver: play dreamseed sc=3.1
+R5.6 dreamweaver: play dw2_dejavu sc=2.0
+R5.6 melody: play sgpeptalk -> eldritch sc=5.1
+R5.6 melody: play sgcue -> eldritch sc=3.0
+R5.6 melody: play sghum -> singer sc=1.1
+R5.7 -: STATE dreamweaver 66/66 b0 inc14, melody 60/60 b0 inc14 | Colossal Sandworm 63/243 {dream:9 vulnerable:1} [Sand Quake 16]
+R5.7 dreamweaver: play dreamseed sc=371.2
+R5.7 dreamweaver: pick thousandecho
+R5.7 melody: pick sgrefrain
+R7.7 -: event djinn n1 buttons 6 phase event
+R7.7 -: event djinn n2 buttons 6 phase event
+R7.7 -: event djinn n3 buttons 5 phase event
+R8.1 -: STATE dreamweaver 59/66 b0 inc39, melody 53/60 b0 inc20 | Scorpion Stinger 48/48 {} [Impaling Sting 14], Needle Cactus 42/42 {} [Long Needle 15], Dust Djinn 42/42 {} [Dust Curse ]
+R8.1 dreamweaver: play thousandecho -> e124 sc=20.7
+R8.1 dreamweaver: play echoingassault sc=33.6
+R8.1 dreamweaver: play echoingassault sc=55.6
+R8.1 dreamweaver: play whispers -> e126 sc=13.8
+R8.1 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.0
+R8.1 melody: play sganthem sc=17.9
+R8.1 melody: play sgwarmsound sc=15.4
+R8.1 melody: play sgpolyphony sc=7.5
+R8.1 melody: play sgcue -> eldritch sc=4.7
+R8.2 -: STATE dreamweaver 53/66 b0 inc15, melody 49/60 b0 inc16 | Scorpion Stinger 28/48 {dream:5} [Impaling Sting 14], Needle Cactus 19/42 {dream:6} [Long Needle 15], Dust Djinn 24/42 {dream:6} [Dust Curse ]
+R8.2 dreamweaver: play realitybleeds -> e126 sc=15.1
+R8.2 dreamweaver: play dw2_lucidstrike -> e126 sc=30.7
+R8.2 dreamweaver: play pillowfort -> singer sc=9.5
+R8.2 dreamweaver: play dw2_hazyshelter -> singer sc=6.1
+R8.2 dreamweaver: play dreamseed sc=4.3
+R8.2 melody: play sghum -> eldritch sc=5.9
+R8.2 melody: play sgcleansing -> eldritch sc=5.7
+R8.2 melody: play sgcue -> eldritch sc=4.7
+R8.3 -: STATE dreamweaver 58/66 b0 inc17, melody 44/60 b0 inc3 | Scorpion Stinger 28/48 {dream:8} [Tail Strike 15], Dust Djinn 24/42 {dream:9} [Sand Splash 9]
+R8.3 dreamweaver: play abyssalward -> eldritch sc=9.1
+R8.3 dreamweaver: play dw2_afterimage -> e124 sc=8.9
+R8.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.5
+R8.3 melody: play sganthem sc=20.4
+R8.3 melody: play sgsoftchord -> eldritch sc=6.8
+R8.3 melody: play sghum -> singer sc=4.7
+R8.3 melody: play sgprelude -> singer sc=4.4
+R8.3 melody: play sgcue -> eldritch sc=3.5
+R8.3 melody: play sgcleansing -> singer sc=2.0
+R8.4 -: STATE dreamweaver 58/66 b0 inc4, melody 48/60 b0 inc2 | Scorpion Stinger 28/48 {dream:8} [Barb Rain 4], Dust Djinn 24/42 {dream:9} [Dust Curse ]
+R8.4 dreamweaver: play whispers -> e124 sc=43.4
+R8.4 dreamweaver: play realitybleeds -> e124 sc=28.5
+R8.4 dreamweaver: play dreamseed sc=18.9
+R8.4 dreamweaver: play dw2_afterimage -> e125 sc=7.7
+R8.4 dreamweaver: play lucidgift sc=5.9
+R8.4 dreamweaver: play thousandecho -> e125 sc=274.9
+R8.4 dreamweaver: pick dw2_lucidstrike
+R8.4 melody: pick sgmetronome
+R9.1 -: STATE dreamweaver 56/66 b0 inc24, melody 41/60 b0 inc0 | Sandworm Ravager 91/91 {} [Engulf 18], Scarab Queen 243/243 {} [Lay Eggs ]
+R9.1 dreamweaver: play dw2_lucidstrike -> e143 sc=12.4
+R9.1 dreamweaver: play abyssalward -> eldritch sc=9.2
+R9.1 dreamweaver: play dreamseed sc=5.5
+R9.1 dreamweaver: play dw2_afterimage -> e143 sc=2.6
+R9.1 melody: play sgmetronome sc=7.9
+R9.1 melody: play sgsoftchord -> eldritch sc=5.5
+R9.1 melody: play sgsoftchord -> eldritch sc=5.1
+R9.1 melody: play sgcue -> eldritch sc=4.7
+R9.1 melody: play sgsoftchord -> eldritch sc=3.6
+R9.2 -: STATE dreamweaver 52/66 b0 inc26, melody 33/60 b0 inc15 | Sandworm Ravager 82/91 {dream:3} [Engulf 18], Scarab Queen 243/243 b21 {dream:2} [Acid Spray 15], Scarab Egg 16/16 {c3summon:1} [Incubating ], Scarab Egg 16/16 {c3summon:1} [Incubating ]
+R9.2 dreamweaver: play thousandecho -> e143 sc=40.8
+R9.2 dreamweaver: play echoingassault sc=76.5
+R9.2 dreamweaver: play echoingassault sc=86.7
+R9.2 dreamweaver: play pillowfort -> singer sc=16.0
+R9.2 dreamweaver: play dw2_lucidstrike -> e143 sc=8.5
+R9.2 dreamweaver: play dw2_afterimage -> e146 sc=2.5
+R9.2 melody: play sganthem sc=16.8
+R9.2 melody: play sgpolyphony sc=8.3
+R9.2 melody: play sghum -> singer sc=6.0
+R9.2 melody: play sgcue -> eldritch sc=3.5
+R9.2 melody: play sgpeptalk -> eldritch sc=1.5
+R9.3 -: STATE dreamweaver 59/66 b0 inc17, melody 35/60 b0 inc19 | Sandworm Ravager 29/91 {} [Burrow Strike 14], Scarab Queen 243/243 {dream:7 ice:8} [Royal Mandible 17], Scarab Egg 3/16 {c3summon:1 ice:4 dream:4} [Incubating ]
+R9.3 dreamweaver: play whispers -> e142 sc=39.0
+R9.3 dreamweaver: play realitybleeds -> e142 sc=61.3
+R9.3 dreamweaver: play dw2_hazyshelter -> singer sc=10.8
+R9.3 dreamweaver: play dw2_hazyshelter -> singer sc=8.8
+R9.3 melody: play sgwarmsound sc=18.1
+R9.3 melody: play sganthem sc=10.7
+R9.3 melody: play sgcleansing -> eldritch sc=8.6
+R9.3 melody: play sghum -> singer sc=5.5
+R9.3 melody: play sgcue -> eldritch sc=3.5
+R9.3 melody: play sgprelude -> eldritch sc=2.2
+R9.3 melody: play sghum -> singer sc=3.7
+R9.4 -: STATE dreamweaver 51/66 b0 inc24, melody 39/60 b0 inc3 | Sandworm Ravager 29/91 {strength:1} [Thrash 6], Scarab Queen 122/243 b30 {ice:8} [Lay Eggs ]
+R9.4 dreamweaver: play whispers -> e143 sc=23.8
+R9.4 dreamweaver: play dreamseed sc=23.0
+R9.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.4
+R9.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.0
+R9.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.5
+R9.4 dreamweaver: play dw2_afterimage -> e143 sc=5.8
+R9.4 melody: play sgwarmsound sc=11.3
+R9.4 melody: play sgcue -> eldritch sc=3.5
+R9.5 -: STATE dreamweaver 51/66 b0 inc27, melody 37/60 b0 inc7 | Sandworm Ravager 11/91 {strength:1 dream:5} [Engulf 18], Scarab Queen 122/243 b21 {ice:8 dream:4} [Acid Spray 15], Scarab Egg 16/16 {c3summon:1} [Incubating ], Scarab Egg 16/16 {c3summon:1} [Incubating ]
+R9.5 dreamweaver: play dw2_lucidstrike -> e143 sc=58.9
+R9.5 dreamweaver: play abyssalward -> singer sc=10.1
+R9.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.9
+R9.5 dreamweaver: play dw2_afterimage -> e156 sc=2.7
+R9.5 dreamweaver: play dw2_dejavu sc=1.8
+R9.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.2
+R9.5 melody: play sghum -> singer sc=6.9
+R9.5 melody: play sgprelude -> eldritch sc=4.2
+R9.5 melody: play sgcue -> eldritch sc=3.0
+R9.5 melody: play sgcleansing -> eldritch sc=1.7
+R9.5 melody: play sghum -> singer sc=5.2
+R9.6 -: STATE dreamweaver 47/66 b0 inc5, melody 46/60 b0 inc13 | Scarab Queen 122/243 {ice:8 dream:4} [Royal Mandible 17], Scarab Egg 16/16 {c3summon:1} [Incubating ], Scarab Egg 16/16 {c3summon:1} [Incubating ]
+R9.6 dreamweaver: play whispers -> e156 sc=60.3
+R9.6 dreamweaver: play realitybleeds -> e155 sc=41.4
+R9.6 dreamweaver: play pillowfort -> singer sc=10.7
+R9.6 dreamweaver: play dw2_hazyshelter -> singer sc=6.6
+R9.6 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.8
+R9.6 dreamweaver: play dw2_dejavu sc=2.0
+R9.6 melody: play sgprelude -> singer sc=6.3
+R9.6 melody: play sgpeptalk -> eldritch sc=5.1
+R9.6 melody: play sgcue -> eldritch sc=3.5
+R9.6 melody: play sgsoftchord -> singer sc=2.3
+R9.7 -: STATE dreamweaver 43/66 b0 inc3, melody 46/60 b0 inc0 | Scarab Queen 122/243 b30 {ice:8 dream:5 strength:1} [Lay Eggs ]
+R9.7 dreamweaver: play dw2_lucidstrike -> e142 sc=11.7
+R9.7 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.5
+R9.7 dreamweaver: play dreamseed sc=3.1
+R9.7 melody: play sghum -> eldritch sc=6.7
+R9.7 melody: play sghum -> eldritch sc=5.1
+R9.7 melody: play sgcleansing -> eldritch sc=3.0
+R9.7 melody: play sgcue -> eldritch sc=3.0
+R9.8 -: STATE dreamweaver 52/66 b0 inc14, melody 46/60 b0 inc7 | Scarab Queen 122/243 b21 {ice:8 dream:8 strength:1} [Acid Spray 15], Scarab Egg 16/16 {c3summon:1} [Incubating ], Scarab Egg 16/16 {c3summon:1} [Incubating ]
+R9.8 dreamweaver: play abyssalward -> eldritch sc=9.4
+R9.8 dreamweaver: play dw2_afterimage -> e142 sc=6.6
+R9.8 dreamweaver: play dw2_hazyshelter -> singer sc=6.3
+R9.8 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.1
+R9.8 melody: play sgwarmsound sc=9.7
+R9.8 melody: play sghum -> singer sc=6.1
+R9.8 melody: play sgpeptalk -> singer sc=4.6
+R9.8 melody: play sghum -> eldritch sc=4.3
+R9.8 melody: play sgcue -> eldritch sc=3.0
+R9.9 -: STATE dreamweaver 56/66 b0 inc21, melody 51/60 b0 inc5 | Scarab Queen 122/243 {ice:8 dream:9 strength:1} [Royal Mandible 17], Scarab Egg 16/16 {c3summon:1} [Incubating ], Scarab Egg 16/16 {c3summon:1} [Incubating ]
+R9.9 dreamweaver: play whispers -> e166 sc=55.3
+R9.9 dreamweaver: play pillowfort -> eldritch sc=31.7
+R9.9 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.2
+R9.9 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.9
+R9.9 dreamweaver: play dreamseed sc=6.0
+R9.9 melody: play sgwarmsound sc=13.2
+R9.9 melody: play sgsoftchord -> eldritch sc=4.8
+R9.9 melody: play sgcue -> eldritch sc=3.0
+R9.9 melody: play sgprelude -> eldritch sc=1.1
+R9.9 melody: play sgcleansing -> eldritch sc=3.8
+R9.9 melody: play sghum -> eldritch sc=4.0
+R9.10 -: STATE dreamweaver 61/66 b0 inc15, melody 47/60 b0 inc3 | Royal Scarab 28/28 {c3summon:1 strength:1} [Frenzied Bite 3], Scarab Queen 73/243 b30 {ice:8 strength:1 dream:2} [Lay Eggs ]
+R9.10 dreamweaver: play lucidgift sc=22.4
+R9.10 dreamweaver: play whispers -> e172 sc=25.3
+R9.10 dreamweaver: play dw2_lucidstrike -> e172 sc=16.3
+R9.10 dreamweaver: play realitybleeds -> e172 sc=47.9
+R9.10 dreamweaver: play pillowfort -> singer sc=5.1
+R9.10 dreamweaver: play dw2_afterimage -> e142 sc=3.1
+R9.10 melody: play sgpeptalk -> eldritch sc=5.1
+R9.10 melody: play sghum -> singer sc=4.9
+R9.10 melody: play sgcue -> eldritch sc=4.7
+R9.10 melody: play sgrefrain sc=0.7
+R9.11 -: STATE dreamweaver 66/66 b0 inc8, melody 49/60 b0 inc17 | Scarab Queen 73/243 b21 {ice:8 strength:1 dream:4} [Acid Spray 15], Scarab Egg 16/16 {c3summon:1} [Incubating ], Scarab Egg 16/16 {c3summon:1} [Incubating ]
+R9.11 dreamweaver: play dw2_afterimage -> e175 sc=45.5
+R9.11 dreamweaver: play abyssalward -> singer sc=9.8
+R9.11 dreamweaver: play dw2_hazyshelter -> singer sc=6.4
+R9.11 dreamweaver: play dreamseed sc=6.0
+R9.11 melody: play sgwarmsound sc=16.0
+R9.11 melody: play sghum -> singer sc=5.8
+R9.11 melody: play sgcue -> eldritch sc=3.0
+R9.11 melody: play sgcleansing -> eldritch sc=1.2
+R9.12 -: STATE dreamweaver 66/66 b0 inc17, melody 54/60 b0 inc5 | Scarab Queen 73/243 {ice:8 strength:1 dream:6} [Royal Mandible 17], Scarab Egg 16/16 {c3summon:1 dream:2} [Incubating ]
+R9.12 dreamweaver: play abyssalward -> eldritch sc=8.3
+R9.12 dreamweaver: play dreamseed sc=6.0
+R9.12 dreamweaver: play dw2_hazyshelter -> singer sc=5.8
+R9.12 dreamweaver: play dw2_afterimage -> e142 sc=3.7
+R9.12 dreamweaver: play dw2_dejavu sc=1.7
+R9.12 dreamweaver: play pillowfort -> eldritch sc=31.1
+R9.12 melody: play sgwarmsound sc=5.6
+R9.12 melody: play sghum -> singer sc=5.4
+R9.12 melody: play sgcue -> eldritch sc=3.5
+R9.12 melody: play sgsoftchord -> eldritch sc=3.4
+R9.13 -: STATE dreamweaver 63/66 b0 inc10, melody 55/60 b0 inc3 | Royal Scarab 28/28 {c3summon:1 strength:1} [Pinch 6], Scarab Queen 13/243 b30 {ice:8 strength:1} [Lay Eggs ]
+R9.13 dreamweaver: play whispers -> e181 sc=25.3
+R9.13 dreamweaver: play dw2_lucidstrike -> e181 sc=46.2
+R9.13 dreamweaver: play dw2_afterimage -> e142 sc=5.2
+R9.13 dreamweaver: play dw2_hazyshelter -> singer sc=4.3
+R9.13 dreamweaver: play dw2_dejavu sc=2.0
+R9.13 dreamweaver: play realitybleeds -> e142 sc=6.5
+R9.13 melody: play sgpeptalk -> eldritch sc=5.1
+R9.13 melody: play sghum -> singer sc=4.3
+R9.13 melody: play sgcue -> eldritch sc=3.5
+R9.14 -: STATE dreamweaver 63/66 b0 inc22, melody 57/60 b0 inc12 | Scarab Queen 13/243 b21 {ice:8 strength:1 dream:3} [Acid Spray 15], Scarab Egg 16/16 {c3summon:1} [Incubating ], Scarab Egg 16/16 {c3summon:1} [Incubating ]
+R9.14 dreamweaver: play whispers -> e186 sc=55.3
+R9.14 dreamweaver: play dw2_lucidstrike -> e185 sc=53.1
+R9.14 dreamweaver: play pillowfort -> eldritch sc=30.2
+R9.14 dreamweaver: play dw2_hazyshelter -> singer sc=5.9
+R9.14 dreamweaver: play dw2_afterimage -> e142 sc=4.3
+R9.14 melody: play sgsoftchord -> eldritch sc=6.7
+R9.14 melody: play sgsoftchord -> eldritch sc=6.4
+R9.14 melody: play sgcue -> eldritch sc=3.5
+R9.14 melody: play sghum -> singer sc=3.4
+R9.14 melody: play sgcleansing -> eldritch sc=1.7
+R9.14 melody: play sgsoftchord -> singer sc=6.1
+R9.15 -: STATE dreamweaver 63/66 b0 inc0, melody 60/60 b0 inc25 | Scarab Queen 13/243 {ice:8 strength:1 dream:5} [Royal Mandible 17]
+R9.15 dreamweaver: play realitybleeds -> e142 sc=309.2
+R9.15 dreamweaver: pick dw2_relive
+R9.15 melody: pick sgfortissimo
+R10.1 -: STATE dreamweaver 63/66 b0 inc0, melody 60/60 b0 inc19 | Needle Cactus 43/43 {} [Long Needle 14], Khepri, the Sun Devourer 357/357 {sundial:1} [Rising Sun ]
+R10.1 dreamweaver: play pillowfort -> singer sc=10.9
+R10.1 dreamweaver: play realitybleeds -> e196 sc=3.6
+R10.1 dreamweaver: play lucidgift sc=3.3
+R10.1 dreamweaver: play abyssalward -> singer sc=7.5
+R10.1 dreamweaver: play dreamseed sc=4.2
+R10.1 melody: play sgpolyphony sc=14.2
+R10.1 melody: play sgpeptalk -> eldritch sc=5.1
+R10.1 melody: play sgcue -> eldritch sc=4.7
+R10.1 melody: play sgsoftchord -> singer sc=2.1
+R10.2 -: STATE dreamweaver 63/66 b0 inc37, melody 60/60 b0 inc33 | Needle Cactus 33/43 {dream:2} [Long Needle 14], Khepri, the Sun Devourer 357/357 b39 {sundial:1 dream:2 sunRad:2} [Solar Beam 37]
+R10.2 dreamweaver: play whispers -> e196 sc=83.4
+R10.2 dreamweaver: play thousandecho -> e196 sc=50.4
+R10.2 dreamweaver: play echoingassault sc=14.3
+R10.2 dreamweaver: play echoingassault sc=15.7
+R10.2 melody: play sganthem sc=25.6
+R10.2 melody: play sgsoftchord -> eldritch sc=8.1
+R10.2 melody: play sgprelude -> eldritch sc=6.0
+R10.2 melody: play sgwarmsound sc=9.6
+R10.2 melody: play sgcue -> eldritch sc=3.5
+R10.3 -: STATE dreamweaver 47/66 b0 inc18, melody 50/60 b0 inc18 | Khepri, the Sun Devourer 357/357 {sundial:1 dream:9 sunRad:3 ice:10} [Sun Flare 24]
+R10.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.7
+R10.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.2
+R10.3 dreamweaver: play dw2_dejavu sc=1.8
+R10.3 dreamweaver: play dw2_lucidstrike -> e195 sc=9.2
+R10.3 dreamweaver: play dw2_afterimage -> e195 sc=4.9
+R10.3 dreamweaver: play dw2_relive sc=0.6
+R10.3 dreamweaver: play dw2_afterimage -> e195 sc=5.2
+R10.3 melody: play sganthem sc=22.6
+R10.3 melody: play sgfortissimo sc=11.1
+R10.3 melody: play sghum -> eldritch sc=5.6
+R10.3 melody: play sgmetronome sc=4.9
+R10.3 melody: play sgcue -> eldritch sc=3.5
+R10.4 -: STATE dreamweaver 37/66 b0 inc26, melody 30/60 b0 inc0 | Khepri, the Sun Devourer 296/357 {sundial:1 sunRad:3 ice:10} [Sunset 24]
+R10.4 dreamweaver: play pillowfort -> eldritch sc=24.8
+R10.4 dreamweaver: play whispers -> e195 sc=19.4
+R10.4 dreamweaver: play dreamseed sc=24.1
+R10.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=9.3
+R10.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=8.3
+R10.4 dreamweaver: play dw2_afterimage -> e195 sc=4.5
+R10.4 dreamweaver: play dw2_dejavu sc=2.0
+R10.4 dreamweaver: play abyssalward -> eldritch sc=9.9
+R10.4 melody: play sgcue -> eldritch sc=3.5
+R10.4 melody: play sgpeptalk -> eldritch sc=2.5
+R10.4 melody: play sgcleansing -> eldritch sc=1.7
+R10.4 melody: play sgrefrain sc=0.7
+R10.5 -: STATE dreamweaver 37/66 b0 inc0, melody 30/60 b0 inc0 | Khepri, the Sun Devourer 270/357 {sundial:1 ice:10 dream:6 sunless:1} [Rising Sun ]
+R10.5 dreamweaver: play dw2_lucidstrike -> e195 sc=15.1
+R10.5 dreamweaver: play dw2_dejavu sc=1.7
+R10.5 melody: play sghum -> singer sc=11.4
+R10.5 melody: play sghum -> singer sc=5.5
+R10.5 melody: play sgcue -> eldritch sc=3.0
+R10.6 -: STATE dreamweaver 45/66 b0 inc0, melody 42/60 b0 inc30 | Khepri, the Sun Devourer 248/357 b39 {sundial:1 ice:10 dream:7 sunRad:2} [Solar Beam 37]
+R10.6 dreamweaver: play pillowfort -> singer sc=21.0
+R10.6 dreamweaver: play abyssalward -> singer sc=14.2
+R10.6 dreamweaver: play dw2_hazyshelter -> singer sc=8.1
+R10.6 dreamweaver: play dw2_hazyshelter -> singer sc=7.4
+R10.6 dreamweaver: play dw2_dejavu sc=2.0
+R10.6 melody: play sgwarmsound sc=9.8
+R10.6 melody: play sghum -> singer sc=6.8
+R10.6 melody: play sgprelude -> singer sc=5.8
+R10.6 melody: play sghum -> eldritch sc=4.8
+R10.6 melody: play sgcue -> eldritch sc=3.0
+R10.6 melody: play sgsoftchord -> singer sc=0.6
+R10.7 -: STATE dreamweaver 49/66 b0 inc22, melody 47/60 b0 inc22 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:8 sunRad:3} [Sun Flare 24]
+R10.7 dreamweaver: play abyssalward -> eldritch sc=11.4
+R10.7 dreamweaver: play dw2_hazyshelter -> singer sc=8.3
+R10.7 dreamweaver: play dw2_hazyshelter -> singer sc=7.6
+R10.7 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.1
+R10.7 melody: play sgsoftchord -> singer sc=8.2
+R10.7 melody: play sgsoftchord -> eldritch sc=8.1
+R10.7 melody: play sgpeptalk -> eldritch sc=7.6
+R10.7 melody: play sgcue -> eldritch sc=3.0
+R10.7 melody: play sgcleansing -> eldritch sc=1.7
+R10.7 melody: play sgwarmsound sc=13.9
+R10.8 -: STATE dreamweaver 46/66 b0 inc22, melody 39/60 b0 inc0 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:8 sunRad:3} [Sunset 24]
+R10.8 dreamweaver: play pillowfort -> eldritch sc=13.7
+R10.8 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.8
+R10.8 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.0
+R10.8 dreamweaver: play dw2_dejavu sc=1.7
+R10.8 melody: play sgpeptalk -> eldritch sc=7.6
+R10.8 melody: play sghum -> eldritch sc=7.2
+R10.8 melody: play sghum -> eldritch sc=5.5
+R10.8 melody: play sgsoftchord -> eldritch sc=5.1
+R10.8 melody: play sgcue -> eldritch sc=3.0
+R10.9 -: STATE dreamweaver 49/66 b0 inc0, melody 39/60 b0 inc0 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunless:1} [Rising Sun ]
+R10.9 dreamweaver: play dw2_dejavu sc=2.0
+R10.9 melody: play sgcue -> eldritch sc=2.9
+R10.9 melody: play sgrefrain sc=0.7
+R10.10 -: STATE dreamweaver 49/66 b0 inc35, melody 36/60 b0 inc18 | Khepri, the Sun Devourer 248/357 b39 {sundial:1 ice:10 dream:9 sunRad:2} [Solar Beam 37]
+R10.10 dreamweaver: play dw2_hazyshelter -> eldritch sc=13.3
+R10.10 dreamweaver: play dw2_dejavu sc=1.7
+R10.10 melody: play sgwarmsound sc=39.0
+R10.10 melody: play sgsoftchord -> eldritch sc=9.7
+R10.10 melody: play sghum -> singer sc=7.9
+R10.10 melody: play sgpeptalk -> eldritch sc=7.1
+R10.10 melody: play sgcue -> eldritch sc=3.0
+R10.11 -: STATE dreamweaver 28/66 b0 inc23, melody 31/60 b0 inc23 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunRad:3} [Sun Flare 24]
+R10.11 dreamweaver: play abyssalward -> eldritch sc=30.0
+R10.11 dreamweaver: play dw2_hazyshelter -> singer sc=18.5
+R10.11 dreamweaver: play dw2_hazyshelter -> eldritch sc=15.6
+R10.11 dreamweaver: play dw2_hazyshelter -> singer sc=14.1
+R10.11 dreamweaver: play dw2_dejavu sc=2.0
+R10.11 melody: play sgwarmsound sc=21.3
+R10.11 melody: play sghum -> eldritch sc=7.0
+R10.11 melody: play sgcue -> eldritch sc=3.0
+R10.11 melody: play sgsoftchord -> singer sc=2.7
+R10.11 melody: play sgcleansing -> eldritch sc=0.6
+R10.12 -: STATE dreamweaver 32/66 b0 inc23, melody 31/60 b0 inc0 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunRad:3} [Sunset 24]
+R10.12 dreamweaver: play dw2_hazyshelter -> eldritch sc=17.8
+R10.12 dreamweaver: play dw2_hazyshelter -> eldritch sc=14.3
+R10.12 dreamweaver: play dw2_hazyshelter -> eldritch sc=11.4
+R10.12 dreamweaver: play dw2_dejavu sc=1.7
+R10.12 dreamweaver: play dw2_hazyshelter -> eldritch sc=9.6
+R10.12 melody: play sghum -> eldritch sc=8.0
+R10.12 melody: play sgpeptalk -> eldritch sc=7.6
+R10.12 melody: play sgcue -> eldritch sc=3.0
+R10.12 melody: play sgrefrain sc=0.7
+R10.13 -: STATE dreamweaver 37/66 b0 inc0, melody 31/60 b0 inc0 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunless:1} [Rising Sun ]
+R10.13 dreamweaver: play dw2_dejavu sc=2.0
+R10.13 dreamweaver: play dw2_dejavu sc=1.8
+R10.13 melody: play sgcue -> eldritch sc=3.0
+R10.13 melody: play sgcleansing -> eldritch sc=0.9
+R10.13 melody: play sgpeptalk -> eldritch sc=7.6
+R10.13 melody: play sgprelude -> eldritch sc=0.5
+R10.13 melody: play sghum -> singer sc=7.7
+R10.14 -: STATE dreamweaver 37/66 b0 inc38, melody 36/60 b0 inc19 | Khepri, the Sun Devourer 248/357 b39 {sundial:1 ice:10 dream:9 sunRad:2} [Solar Beam 37]
+R10.14 dreamweaver: play dw2_hazyshelter -> eldritch sc=22.4
+R10.14 dreamweaver: play dw2_hazyshelter -> eldritch sc=22.7
+R10.14 dreamweaver: play dw2_dejavu sc=2.0
+R10.14 melody: play sgwarmsound sc=27.6
+R10.14 melody: play sgsoftchord -> eldritch sc=11.5
+R10.14 melody: play sgprelude -> eldritch sc=8.0
+R10.14 melody: play sgsoftchord -> eldritch sc=8.7
+R10.14 melody: play sghum -> eldritch sc=5.7
+R10.14 melody: play sgcue -> eldritch sc=3.0
+R10.15 -: STATE dreamweaver 34/66 b0 inc25, melody 30/60 b0 inc25 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunRad:3} [Sun Flare 24]
+R10.15 dreamweaver: play abyssalward -> singer sc=30.2
+R10.15 dreamweaver: play dw2_hazyshelter -> eldritch sc=17.8
+R10.15 dreamweaver: play dw2_hazyshelter -> singer sc=15.4
+R10.15 dreamweaver: play dw2_dejavu sc=1.7
+R10.15 dreamweaver: play dw2_hazyshelter -> eldritch sc=13.9
+R10.15 melody: play sgsoftchord -> eldritch sc=10.2
+R10.15 melody: play sghum -> singer sc=9.4
+R10.15 melody: play sgpeptalk -> eldritch sc=7.6
+R10.15 melody: play sgcue -> eldritch sc=3.0
+R10.15 melody: play sgcleansing -> eldritch sc=1.6
+R10.15 melody: play sgprelude -> eldritch sc=7.0
+R10.15 melody: play sgsoftchord -> singer sc=8.4
+R10.16 -: STATE dreamweaver 31/66 b0 inc27, melody 28/60 b0 inc0 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunRad:3} [Sunset 24]
+R10.16 dreamweaver: play abyssalward -> eldritch sc=31.3
+R10.16 dreamweaver: play dw2_hazyshelter -> eldritch sc=16.8
+R10.16 dreamweaver: play dw2_hazyshelter -> eldritch sc=13.2
+R10.16 dreamweaver: play dw2_dejavu sc=2.0
+R10.16 melody: play sgwarmsound sc=8.0
+R10.16 melody: play sghum -> singer sc=6.6
+R10.16 melody: play sgcue -> eldritch sc=3.0
+R10.16 melody: play sgpeptalk -> singer sc=2.0
+R10.17 -: STATE dreamweaver 29/66 b0 inc0, melody 32/60 b0 inc0 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunless:1} [Rising Sun ]
+R10.17 melody: play sghum -> eldritch sc=8.5
+R10.17 melody: play sgpeptalk -> singer sc=7.6
+R10.17 melody: play sgcue -> eldritch sc=2.9
+R10.17 melody: play sgrefrain sc=0.7
+R10.18 -: STATE dreamweaver 34/66 b0 inc41, melody 32/60 b0 inc21 | Khepri, the Sun Devourer 248/357 b39 {sundial:1 ice:10 dream:9 sunRad:2} [Solar Beam 37]
+R10.18 dreamweaver: play dw2_hazyshelter -> singer sc=15.1
+R10.18 dreamweaver: play dw2_dejavu sc=1.7
+R10.18 melody: play sgsoftchord -> eldritch sc=43.4
+R10.18 melody: play sghum -> eldritch sc=16.7
+R10.18 melody: play sgprelude -> eldritch sc=12.6
+R10.18 melody: play sgsoftchord -> eldritch sc=14.3
+R10.18 melody: play sgcue -> eldritch sc=3.0
+R10.18 melody: play sgcleansing -> eldritch sc=1.1
+R10.19 -: STATE dreamweaver 17/66 b0 inc29, melody 19/60 b0 inc29 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunRad:3} [Sun Flare 24]
+R10.19 dreamweaver: play dw2_hazyshelter -> singer sc=11.2
+R10.19 dreamweaver: play dw2_dejavu sc=2.0
+R10.19 dreamweaver: play dw2_dejavu sc=1.8
+R10.19 dreamweaver: play abyssalward -> singer sc=22.9
+R10.19 melody: play sgwarmsound sc=51.5
+R10.19 melody: play sgsoftchord -> eldritch sc=28.5
+R10.19 melody: play sgsoftchord -> eldritch sc=23.3
+R10.19 melody: play sgprelude -> eldritch sc=12.7
+R10.19 melody: play sgsoftchord -> singer sc=14.5
+R10.19 melody: play sgpeptalk -> singer sc=5.9
+R10.19 melody: play sgcue -> eldritch sc=3.0
+R10.20 -: STATE dreamweaver 13/66 b0 inc29, melody 19/60 b0 inc0 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunRad:3} [Sunset 24]
+R10.20 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.3
+R10.20 dreamweaver: play dw2_hazyshelter -> eldritch sc=9.2
+R10.20 dreamweaver: play dw2_dejavu sc=2.0
+R10.20 dreamweaver: play dw2_dejavu sc=1.7
+R10.20 melody: play sgwarmsound sc=33.2
+R10.20 melody: play sghum -> eldritch sc=23.8
+R10.20 melody: play sgsoftchord -> eldritch sc=16.7
+R10.20 melody: play sghum -> eldritch sc=10.6
+R10.20 melody: play sgcue -> eldritch sc=3.0
+R10.21 -: STATE dreamweaver 17/66 b0 inc0, melody 19/60 b0 inc0 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunless:1} [Rising Sun ]
+R10.21 dreamweaver: play dw2_dejavu sc=2.0
+R10.21 melody: play sgcue -> eldritch sc=2.9
+R10.21 melody: play sgcleansing -> eldritch sc=1.6
+R10.21 melody: play sgrefrain sc=0.7
+R10.22 -: STATE dreamweaver 17/66 b0 inc46, melody 19/60 b0 inc23 | Khepri, the Sun Devourer 248/357 b39 {sundial:1 ice:10 dream:9 sunRad:2} [Solar Beam 37]
+R10.22 dreamweaver: play dw2_hazyshelter -> singer sc=16.5
+R10.22 dreamweaver: play dw2_dejavu sc=1.7
+R10.22 melody: play sgsoftchord -> singer sc=30.7
+R10.22 melody: play sghum -> singer sc=12.7
+R10.22 melody: play sghum -> singer sc=8.2
+R10.22 melody: play sgsoftchord -> singer sc=6.3
+R10.22 melody: play sgcue -> eldritch sc=3.0
+R10.23 -: STATE dreamweaver DEAD, melody 28/60 b0 inc31 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunRad:3} [Sun Flare 24]
+R10.23 melody: play sgwarmsound sc=29.9
+R10.23 melody: play sgsoftchord -> singer sc=18.0
+R10.23 melody: play sgprelude -> singer sc=10.4
+R10.23 melody: play sgcue -> singer sc=2.9
+R10.23 melody: play sgcleansing -> singer sc=0.6
+R10.23 melody: play sghum -> singer sc=9.2
+R10.24 -: STATE dreamweaver DEAD, melody 19/60 b0 inc31 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunRad:3} [Sunset 24]
+R10.24 melody: play sgwarmsound sc=28.5
+R10.24 melody: play sgsoftchord -> singer sc=29.4
+R10.24 melody: play sgsoftchord -> singer sc=23.2
+R10.24 melody: play sgsoftchord -> singer sc=16.4
+R10.24 melody: play sgcue -> singer sc=2.9
+R10.25 -: STATE dreamweaver DEAD, melody 17/60 b0 inc0 | Khepri, the Sun Devourer 248/357 {sundial:1 ice:10 dream:9 sunless:1} [Rising Sun ]
+R10.25 melody: play sghum -> singer sc=9.9
+R10.25 melody: play sgcue -> singer sc=2.9
+R10.25 melody: play sgcleansing -> singer sc=1.6
+R10.25 melody: play sgrefrain sc=0.7
+R10.26 -: STATE dreamweaver DEAD, melody 21/60 b0 inc49 | Khepri, the Sun Devourer 248/357 b39 {sundial:1 ice:10 dream:9 sunRad:2} [Solar Beam 37]
+R10.26 melody: play sgsoftchord -> singer sc=7.5
+R10.26 melody: play sgsoftchord -> singer sc=11.4
+R10.26 melody: play sgsoftchord -> singer sc=17.7
+R10.26 melody: play sghum -> singer sc=26.5
+R10.26 melody: play sgcue -> singer sc=2.9

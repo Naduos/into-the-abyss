@@ -1,0 +1,425 @@
+R1.1 -: STATE rift 62/62 b0 inc10, acolyte 61/61 b0 inc5 | Rotting Crossbowman 32/32 {} [Heavy Bolt 9], Bone Mage 22/22 {} [Dark Ward ]
+R1.1 rift: play ra_riftshot -> e22 sc=10.3
+R1.1 rift: play ra_shardvolley sc=9.4
+R1.1 rift: play ra_crystalward sc=5.8
+R1.1 rift: play ar_loosearrow -> e22 sc=6.2
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 acolyte: play tentacleguard sc=6.1
+R1.1 acolyte: play abyssalward -> ranger sc=4.6
+R1.1 acolyte: play corruptstrike -> e22 sc=3.0
+R1.2 -: STATE rift 62/62 b0 inc16, acolyte 61/61 b0 inc6 | Rotting Crossbowman 9/32 {} [Bolt 9], Bone Mage 18/22 b7 {strength:1} [Bone Storm 4]
+R1.2 rift: play ra_waystone -> eldritch sc=18.5
+R1.2 rift: play ra_riftshot -> e22 sc=12.2
+R1.2 rift: play ra_shardfall -> e22 sc=10.2
+R1.2 rift: play ar_crouch -> ranger sc=3.3
+R1.2 rift: play ra_measure sc=0.7
+R1.2 rift: play ra_riftshot -> e22 sc=9.1
+R1.2 acolyte: play ac2_drone -> e22 sc=19.1
+R1.2 acolyte: play eldritchbite -> e21 sc=6.9
+R1.2 acolyte: play corruptstrike -> e21 sc=3.0
+R1.2 acolyte: play ac2_festering -> e21 sc=2.2
+R1.3 -: STATE rift 62/62 b0 inc0, acolyte 61/61 b0 inc13 | Bone Mage 5/22 {strength:1} [Death Bolt 10]
+R1.3 rift: play ar_loosearrow -> e21 sc=299.2
+R1.3 rift: pick ra_measure
+R1.3 acolyte: pick steadfast
+R2.3 -: event ferry n1 buttons 2 phase event
+R2.3 -: event ferry n2 buttons 2 phase event
+R2.3 -: event ferry n3 buttons 2 phase event
+R2.3 -: event ferry n4 buttons 2 phase event
+R2.3 -: event ferry n5 buttons 1 phase event
+R2.3 -: event ferry n6 buttons 1 phase event
+R2.3 -: event ferry n7 buttons 0 phase event
+R2.3 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R3.3 -: event arena n1 buttons 3 phase event
+R3.1 -: STATE rift 62/62 b0 inc10, acolyte 61/61 b0 inc0 | Ghoul Ravager 57/57 {} [Frenzy 5], Raised Bones 25/25 {c3summon:1} [Bone Claw 5], Necromancer 107/107 {} [Raise Dead ]
+R3.1 rift: play ra_riftshot -> e29 sc=12.6
+R3.1 rift: play ra_waystone -> ranger sc=14.0
+R3.1 rift: play ra_runeforge sc=4.2
+R3.1 rift: play ar_crouch sc=3.4
+R3.1 acolyte: play eldritchbite -> e29 sc=9.0
+R3.1 acolyte: play ac2_drone -> e29 sc=3.8
+R3.1 acolyte: play ac2_festering -> e29 sc=2.2
+R3.2 -: STATE rift 62/62 b0 inc19, acolyte 61/61 b0 inc13 | Ghoul Ravager 31/57 {} [Gore 8], Raised Bones 25/25 {c3summon:1} [Rattle Rush 2], Raised Bones 22/22 {c3summon:1} [Bone Claw 5], Necromancer 107/107 b13 {} [Soul Drain 10]
+R3.2 rift: play ra_shardfall -> e29 sc=12.0
+R3.2 rift: play ra_riftshot -> e29 sc=10.8
+R3.2 rift: play ar_loosearrow -> e29 sc=5.5
+R3.2 rift: play ra_measure sc=0.7
+R3.2 rift: play ra_shardvolley sc=18.7
+R3.2 rift: play ra_measure sc=0.7
+R3.2 rift: play ra_riftshot -> e30 sc=11.6
+R3.2 acolyte: play tentacleguard sc=8.0
+R3.2 acolyte: play ac2_mutterward -> ranger sc=7.3
+R3.2 acolyte: play corruptstrike -> e29 sc=4.2
+R3.2 acolyte: play corruptstrike -> e30 sc=3.0
+R3.3 -: STATE rift 55/62 b0 inc20, acolyte 58/61 b0 inc10 | Ghoul Ravager 1/57 {} [Rend 11], Raised Bones 7/25 {c3summon:1} [Rattle Rush 2], Raised Bones 18/22 {c3summon:1} [Bone Claw 5], Necromancer 107/107 {} [Dark Mending 10]
+R3.3 rift: play ra_waystone -> eldritch sc=19.2
+R3.3 rift: play ra_shardvolley sc=16.1
+R3.3 rift: play ra_shardfall -> e30 sc=28.0
+R3.3 rift: play ra_riftshot -> e29 sc=8.3
+R3.3 rift: play ar_loosearrow -> e29 sc=2.3
+R3.3 rift: play ra_measure sc=0.7
+R3.3 rift: play ar_crouch sc=0.7
+R3.3 acolyte: play corruptstrike -> e29 sc=3.4
+R3.3 acolyte: play ac2_drone -> e29 sc=3.4
+R3.4 -: STATE rift 55/62 b0 inc12, acolyte 58/61 b0 inc20 | Ghoul Ravager 20/57 {} [Gore 8], Raised Bones 22/22 {c3summon:1} [Bone Claw 5], Necromancer 107/107 {} [Soul Drain 10]
+R3.4 rift: play ra_waystone -> eldritch sc=20.3
+R3.4 rift: play ra_shardfall -> e29 sc=13.6
+R3.4 rift: play ra_riftshot -> e29 sc=12.8
+R3.4 rift: play ra_riftshot -> e29 sc=36.5
+R3.4 rift: play ar_crouch sc=5.1
+R3.4 acolyte: play eldritchbite -> e32 sc=10.0
+R3.4 acolyte: play corruptstrike -> e32 sc=6.4
+R3.4 acolyte: play ac2_festering -> e32 sc=2.2
+R3.4 acolyte: play ac2_mutterward -> ranger sc=1.7
+R3.4 acolyte: play steadfast sc=0.7
+R3.5 -: STATE rift 55/62 b0 inc0, acolyte 58/61 b0 inc6 | Raised Bones 1/22 {c3summon:1} [Rattle Rush 2], Necromancer 107/107 {} [Raise Dead ]
+R3.5 rift: play ra_shardvolley sc=29.2
+R3.5 rift: play ar_loosearrow -> e28 sc=3.5
+R3.5 acolyte: play corruptstrike -> e28 sc=4.4
+R3.5 acolyte: play ac2_drone -> e28 sc=1.7
+R3.5 acolyte: play steadfast sc=0.4
+R3.6 -: STATE rift 55/62 b0 inc12, acolyte 58/61 b0 inc11 | Raised Bones 25/25 {c3summon:1} [Rattle Rush 2], Necromancer 92/107 b13 {} [Soul Drain 10]
+R3.6 rift: play ra_shardvolley sc=7.1
+R3.6 rift: play ra_riftshot -> e33 sc=7.0
+R3.6 rift: play ar_loosearrow -> e33 sc=6.0
+R3.6 acolyte: play corruptstrike -> e33 sc=33.1
+R3.6 acolyte: play ac2_mutterward -> eldritch sc=7.5
+R3.6 acolyte: play eldritchbite -> e28 sc=3.6
+R3.6 acolyte: play clarity sc=3.1
+R3.7 -: STATE rift 49/62 b0 inc0, acolyte 57/61 b0 inc0 | Necromancer 92/107 {} [Raise Dead ]
+R3.7 rift: play ra_waystone -> ranger sc=6.5
+R3.7 rift: play ra_riftshot -> e28 sc=5.1
+R3.7 rift: play ra_shardfall -> e28 sc=0.5
+R3.7 rift: play ar_crouch sc=1.1
+R3.7 acolyte: play ac2_festering -> e28 sc=6.6
+R3.7 acolyte: play eldritchbite -> e28 sc=4.8
+R3.7 acolyte: play corruptstrike -> e28 sc=2.0
+R3.8 -: STATE rift 49/62 b0 inc18, acolyte 57/61 b0 inc6 | Raised Bones 22/22 {c3summon:1} [Bone Claw 5], Necromancer 63/107 b13 {} [Soul Drain 10]
+R3.8 rift: play ra_riftshot -> e34 sc=10.8
+R3.8 rift: play ra_crystalward sc=9.6
+R3.8 rift: play ra_shardvolley sc=7.1
+R3.8 rift: play ar_loosearrow -> e34 sc=6.0
+R3.8 acolyte: play ac2_drone -> e34 sc=30.9
+R3.8 acolyte: play ac2_mutterward -> ranger sc=8.0
+R3.8 acolyte: play corruptstrike -> e28 sc=1.9
+R3.8 acolyte: play steadfast sc=1.0
+R3.9 -: STATE rift 49/62 b6 inc0, acolyte 57/61 b0 inc0 | Necromancer 63/107 {} [Raise Dead ]
+R3.9 rift: play ra_waystone -> eldritch sc=9.5
+R3.9 rift: play ra_riftshot -> e28 sc=5.1
+R3.9 rift: play ra_shardfall -> e28 sc=0.5
+R3.9 rift: play ra_measure sc=1.9
+R3.9 rift: play ar_crouch sc=1.1
+R3.9 rift: play ra_measure sc=0.7
+R3.9 acolyte: play eldritchbite -> e28 sc=6.0
+R3.9 acolyte: play ac2_drone -> e28 sc=1.7
+R3.9 acolyte: play ac2_festering -> e28 sc=1.2
+R3.10 -: STATE rift 49/62 b0 inc20, acolyte 57/61 b0 inc7 | Raised Bones 23/23 {c3summon:1} [Bone Claw 5], Necromancer 40/107 b13 {} [Soul Drain 10]
+R3.10 rift: play ra_waystone -> eldritch sc=16.0
+R3.10 rift: play ra_shardfall -> e35 sc=11.7
+R3.10 rift: play ra_riftshot -> e35 sc=13.9
+R3.10 rift: play ra_shardvolley sc=7.1
+R3.10 rift: play ra_riftshot -> e35 sc=33.6
+R3.10 rift: play ar_loosearrow -> e28 sc=3.7
+R3.10 acolyte: play ac2_mutterward -> ranger sc=8.6
+R3.10 acolyte: play corruptstrike -> e28 sc=5.2
+R3.10 acolyte: play steadfast sc=1.0
+R3.10 acolyte: play ac2_festering -> e28 sc=2.2
+R3.10 acolyte: play abyssalward -> ranger sc=0.7
+R3.11 -: STATE rift 49/62 b0 inc0, acolyte 57/61 b0 inc0 | Necromancer 33/107 {} [Raise Dead ]
+R3.11 rift: play ra_waystone -> eldritch sc=6.5
+R3.11 rift: play ra_riftshot -> e28 sc=5.1
+R3.11 rift: play ra_riftshot -> e28 sc=5.0
+R3.11 rift: play ra_measure sc=1.8
+R3.11 rift: play ra_shardvolley sc=2.9
+R3.11 acolyte: play eldritchbite -> e28 sc=6.0
+R3.11 acolyte: play corruptstrike -> e28 sc=2.0
+R3.11 acolyte: play ac2_drone -> e28 sc=2.7
+R3.12 -: STATE rift 49/62 b0 inc19, acolyte 57/61 b0 inc7 | Raised Bones 23/23 {c3summon:1} [Rattle Rush 2], Necromancer 4/107 b13 {} [Soul Drain 10]
+R3.12 rift: play ra_shardfall -> e36 sc=13.0
+R3.12 rift: play ar_crouch sc=12.0
+R3.12 rift: play ar_loosearrow -> e36 sc=7.9
+R3.12 rift: play ra_measure sc=3.7
+R3.12 rift: play ra_crystalward sc=7.1
+R3.12 acolyte: play ac2_festering -> e36 sc=34.6
+R3.12 acolyte: play corruptstrike -> e28 sc=3.8
+R3.12 acolyte: play corruptstrike -> e28 sc=3.5
+R3.13 -: STATE rift 49/62 b0 inc0, acolyte 57/61 b0 inc0 | Necromancer 1/107 {} [Raise Dead ]
+R3.13 rift: play ra_riftshot -> e28 sc=267.6
+R3.13 rift: pick ra_relaybeacon
+R3.13 acolyte: pick whisperingvoid
+R4.13 rift: upgrade ra_relaybeacon
+R4.13 acolyte: upgrade whisperingvoid
+R5.1 -: STATE rift 49/62 b0 inc6, acolyte 57/61 b0 inc19 | Banshee 28/28 {} [Keening 3], Phantom Duelist 195/195 {exposed:1} [Riposte 13]
+R5.1 rift: play ra_waystone sc=19.3
+R5.1 rift: play ar_crouch sc=8.1
+R5.1 rift: play ar_loosearrow -> e43 sc=6.4
+R5.1 rift: play ra_runeforge sc=4.2
+R5.1 acolyte: play corruptstrike -> e43 sc=11.1
+R5.1 acolyte: play whisperingvoid sc=13.6
+R5.1 acolyte: play corruptstrike -> e43 sc=9.8
+R5.1 acolyte: play eldritchbite -> e43 sc=10.6
+R5.2 -: STATE rift 49/62 b0 inc41, acolyte 54/61 b0 inc0 | Banshee 24/28 {} [Spectral Lance 14], Phantom Duelist 153/195 b22 {intangible:1 enGarde:1} [Flurry 9]
+R5.2 rift: play ra_riftshot -> e44 sc=20.0
+R5.2 rift: play ra_shardfall -> e44 sc=17.6
+R5.2 rift: play ra_shardvolley sc=16.8
+R5.2 acolyte: play ac2_festering -> e44 sc=24.8
+R5.2 acolyte: play ac2_mutterward -> ranger sc=11.2
+R5.2 acolyte: play steadfast sc=2.8
+R5.3 -: STATE rift 30/62 b0 inc0, acolyte 54/61 b0 inc13 | Phantom Duelist 153/195 {exposed:1} [Riposte 13]
+R5.3 rift: play ra_riftshot -> e43 sc=7.2
+R5.3 rift: play ra_shardfall -> e43 sc=14.3
+R5.3 rift: play ar_crouch sc=11.3
+R5.3 rift: play ra_crystalward sc=3.0
+R5.3 rift: play ra_measure sc=2.5
+R5.3 rift: play ra_riftshot -> e43 sc=14.3
+R5.3 acolyte: play corruptstrike -> e43 sc=20.6
+R5.3 acolyte: play eldritchbite -> e43 sc=13.0
+R5.3 acolyte: play ac2_drone -> e43 sc=6.8
+R5.3 acolyte: play whisperingvoid sc=5.8
+R5.3 acolyte: play corruptstrike -> e43 sc=17.2
+R5.3 acolyte: play ac2_festering -> e43 sc=4.2
+R5.4 -: STATE rift 30/62 b6 inc0, acolyte 54/61 b0 inc30 | Phantom Duelist 53/195 b22 {burn:3 intangible:1 enGarde:1} [Lunge 27]
+R5.4 rift: play ra_waystone sc=16.8
+R5.4 rift: play ra_shardvolley sc=4.2
+R5.4 rift: play ra_relaybeacon sc=3.8
+R5.4 rift: play ar_loosearrow -> e43 sc=2.6
+R5.4 acolyte: play tentacleguard sc=16.4
+R5.4 acolyte: play ac2_mutterward -> eldritch sc=8.5
+R5.4 acolyte: play steadfast sc=5.2
+R5.4 acolyte: play clarity sc=4.5
+R5.5 -: STATE rift 30/62 b0 inc0, acolyte 50/61 b0 inc14 | Phantom Duelist 52/195 {burn:2 exposed:1} [Riposte 13]
+R5.5 rift: play ar_crouch sc=4.7
+R5.5 rift: play ra_riftshot -> e43 sc=7.8
+R5.5 rift: play ra_crystalward sc=6.6
+R5.5 rift: play ra_relaybeacon sc=1.9
+R5.5 rift: play ra_measure sc=0.6
+R5.5 rift: play ra_riftshot -> e43 sc=11.5
+R5.5 acolyte: play corruptstrike -> e43 sc=18.8
+R5.5 acolyte: play ac2_festering -> e43 sc=288.1
+R5.5 rift: pick ra_refraction
+R5.5 acolyte: pick thousandeyes
+R6.5 -: event forge n1 buttons 1 phase event
+R6.5 -: event forge n2 buttons 25 phase event
+R6.5 -: event forge n3 buttons 25 phase event
+R6.5 -: event forge n4 buttons 24 phase event
+R6.5 -: event forge n5 buttons 24 phase event
+R6.5 -: event forge n6 buttons 23 phase event
+R6.5 -: event forge n7 buttons 23 phase event
+R6.5 -: event forge n8 buttons 22 phase event
+R6.5 -: event forge n9 buttons 22 phase event
+R6.5 -: event forge n10 buttons 20 phase event
+R6.5 -: event forge n11 buttons 20 phase event
+R6.5 -: event forge n12 buttons 18 phase event
+R6.5 -: event forge n13 buttons 18 phase event
+R6.5 -: event forge n14 buttons 18 phase event
+R6.5 -: event forge n15 buttons 18 phase event
+R6.5 -: event forge n16 buttons 17 phase event
+R6.5 -: event forge n17 buttons 17 phase event
+R6.5 -: event forge n18 buttons 17 phase event
+R6.5 -: event forge n19 buttons 16 phase event
+R6.5 -: event forge n20 buttons 15 phase event
+R6.5 -: event forge n21 buttons 14 phase event
+R6.5 -: event forge n22 buttons 13 phase event
+R6.5 -: event forge n23 buttons 13 phase event
+R6.5 -: event forge n24 buttons 12 phase event
+R6.5 -: event forge n25 buttons 12 phase event
+R6.5 -: event forge n26 buttons 11 phase event
+R6.5 -: event forge n27 buttons 11 phase event
+R6.5 -: event forge n28 buttons 10 phase event
+R6.5 -: event forge n29 buttons 10 phase event
+R6.5 -: event forge n30 buttons 9 phase event
+R6.5 -: event forge n31 buttons 9 phase event
+R6.5 -: event forge n32 buttons 9 phase event
+R6.5 -: event forge n33 buttons 9 phase event
+R6.5 -: event forge n34 buttons 9 phase event
+R6.5 -: event forge n35 buttons 9 phase event
+R6.5 -: event forge n36 buttons 9 phase event
+R6.5 -: event forge n37 buttons 9 phase event
+R6.5 -: event forge n38 buttons 9 phase event
+R6.5 -: event forge n39 buttons 9 phase event
+R6.5 -: event forge n40 buttons 8 phase event
+R7.5 acolyte: upgrade steadfast
+R8.1 -: STATE rift 49/62 b6 inc24, acolyte 50/61 b0 inc16 | Blood Bat 55/55 {} [Dive 12], Phantom Shade 46/46 {} [Shadow Strike 12], Skeleton Archer 33/33 {} [Piercing Shot 11], Grave Hexer 35/35 {} [Hex Bolt 8], Blood Acolyte 31/31 {} [Blood Splash 5]
+R8.1 rift: play ra_waystone sc=20.8
+R8.1 rift: play ra_shardfall -> e53 sc=7.6
+R8.1 rift: play ra_runeforge sc=4.2
+R8.1 acolyte: play thousandeyes -> e50 sc=15.9
+R8.1 acolyte: play whisperingvoid sc=14.6
+R8.1 acolyte: play corruptstrike -> e50 sc=25.2
+R8.1 acolyte: play ac2_drone -> e50 sc=6.8
+R8.1 acolyte: play steadfast sc=6.2
+R8.2 -: STATE rift 42/62 b0 inc8, acolyte 53/61 b0 inc6 | Blood Bat 48/55 {} [Impale 10], Phantom Shade 46/46 {intangible:1} [Fade ], Skeleton Archer 3/33 {} [Arrow Rain 3], Grave Hexer 35/35 {} [Bone Curse ], Blood Acolyte 31/31 {} [Dark Communion ]
+R8.2 rift: play ra_shardvolley sc=28.8
+R8.2 rift: play ra_riftshot -> e53 sc=16.4
+R8.2 rift: play ra_riftshot -> e53 sc=13.8
+R8.2 rift: play ar_crouch sc=12.6
+R8.2 rift: play ar_loosearrow -> e53 sc=7.4
+R8.2 acolyte: play corruptstrike -> e50 sc=32.4
+R8.2 acolyte: play corruptstrike -> e53 sc=13.2
+R8.2 acolyte: play ac2_festering -> e53 sc=27.0
+R8.3 -: STATE rift 42/62 b0 inc0, acolyte 57/61 b0 inc12 | Phantom Shade 46/46 b6 {} [Shadow Strike 12], Grave Hexer 35/35 {} [Curse of Frailty ], Blood Acolyte 31/31 {} [Bleed 6]
+R8.3 rift: play ra_refraction sc=40.9
+R8.3 rift: play ra_shardvolley sc=25.1
+R8.3 rift: play ra_riftshot -> e52 sc=12.1
+R8.3 rift: play ra_crystalward sc=0.4
+R8.3 rift: play ra_measure sc=0.6
+R8.3 acolyte: play whisperingvoid sc=6.1
+R8.3 acolyte: play ac2_drone -> e52 sc=6.5
+R8.3 acolyte: play steadfast sc=5.2
+R8.3 acolyte: play eldritchbite -> e52 sc=8.8
+R8.3 acolyte: play thousandeyes -> e52 sc=1.1
+R8.4 -: STATE rift 42/62 b5 inc10, acolyte 57/61 b0 inc3 | Phantom Shade 4/46 {weak:1 burn:3 intangible:1} [Haunt 10], Grave Hexer 16/35 {} [Bone Curse ], Blood Acolyte 12/31 {} [Blood Splash 5]
+R8.4 rift: play ra_waystone sc=16.7
+R8.4 rift: play ra_riftshot -> e54 sc=6.4
+R8.4 rift: play ar_loosearrow -> e54 sc=4.0
+R8.4 rift: play ra_relaybeacon sc=1.4
+R8.4 acolyte: play corruptstrike -> e54 sc=25.0
+R8.4 acolyte: play ac2_drone -> e51 sc=3.7
+R8.4 acolyte: play ac2_festering -> e51 sc=2.2
+R8.4 acolyte: play ac2_mutterward -> ranger sc=0.7
+R8.5 -: STATE rift 42/62 b0 inc0, acolyte 57/61 b0 inc8 | Phantom Shade 3/46 {burn:2} [Soul Rend 4], Blood Acolyte 3/31 {} [Blood Rite ]
+R8.5 rift: play ra_riftshot -> e52 sc=30.1
+R8.5 rift: play ar_loosearrow -> e51 sc=271.4
+R8.5 rift: pick ra_mirrorshard
+R8.5 acolyte: pick ac2_ceaseless
+R9.5 -: event manor n1 buttons 3 phase event
+R9.5 -: event manor n2 buttons 2 phase event
+R9.5 -: event manor n3 buttons 1 phase event
+R9.1 -: STATE rift 62/62 b0 inc11, acolyte 61/61 b0 inc18 | The Master of the House 256/256 {exposed:1} [Riposte 15], Candle Imp 39/39 {} [Fire Bolt 8], Candle Imp 39/39 {} [Hellsparks 3]
+R9.1 rift: play ra_refraction sc=55.2
+R9.1 rift: play ra_riftshot -> e62 sc=16.7
+R9.1 rift: play ra_waystone sc=16.5
+R9.1 rift: play ra_runeforge sc=4.2
+R9.1 rift: play ra_crystalward sc=1.3
+R9.1 acolyte: play corruptstrike -> e62 sc=32.8
+R9.1 acolyte: play whisperingvoid sc=6.5
+R9.1 acolyte: play corruptstrike -> e62 sc=20.4
+R9.1 acolyte: play eldritchbite -> e62 sc=11.6
+R9.2 -: STATE rift 61/62 b6 inc8, acolyte 61/61 b0 inc41 | The Master of the House 166/256 b26 {burn:3 intangible:1 enGarde:1} [Flurry 11], Candle Imp 30/39 {} [Fire Bolt 8], Candle Imp 30/39 {} [Fire Bolt 8]
+R9.2 rift: play ra_mirrorshard -> eldritch sc=17.9
+R9.2 rift: play ra_riftshot sc=14.3
+R9.2 rift: play ar_crouch sc=5.5
+R9.2 rift: play ar_loosearrow -> e63 sc=6.2
+R9.2 rift: play ra_measure sc=0.6
+R9.2 acolyte: play thousandeyes -> e62 sc=27.2
+R9.2 acolyte: play clarity sc=12.9
+R9.2 acolyte: play tentacleguard sc=10.7
+R9.2 acolyte: play ac2_drone -> e63 sc=5.8
+R9.3 -: STATE rift 60/62 b0 inc16, acolyte 59/61 b0 inc32 | The Master of the House 165/256 {burn:2 intangible:1 enGarde:1} [Lunge 32], Candle Imp 13/39 {} [Fire Bolt 8], Candle Imp 26/39 {} [Fire Bolt 8]
+R9.3 rift: play ra_waystone sc=20.5
+R9.3 rift: play ra_shardvolley sc=14.5
+R9.3 rift: play ra_shardfall -> e64 sc=11.6
+R9.3 rift: play ra_relaybeacon sc=2.1
+R9.3 acolyte: play steadfast sc=16.1
+R9.3 acolyte: play thousandeyes -> e62 sc=29.0
+R9.3 acolyte: play ac2_festering -> e64 sc=10.4
+R9.3 acolyte: play tentacleguard sc=6.6
+R9.4 -: STATE rift 59/62 b0 inc4, acolyte 58/61 b0 inc21 | The Master of the House 163/256 {burn:1 exposed:1} [Riposte 15], Candle Imp 4/39 {} [Hellsparks 3], Candle Imp 12/39 {} [Dark Ward ]
+R9.4 rift: play ar_loosearrow -> e63 sc=34.7
+R9.4 rift: play ra_mirrorshard -> eldritch sc=11.9
+R9.4 rift: play ar_crouch sc=1.9
+R9.4 rift: play ra_measure sc=0.7
+R9.4 rift: play ra_riftshot -> e62 sc=12.9
+R9.4 rift: play ra_crystalward sc=1.7
+R9.4 acolyte: play corruptstrike -> e64 sc=33.5
+R9.4 acolyte: play steadfast sc=31.1
+R9.4 acolyte: play eldritchbite -> e62 sc=9.7
+R9.5 -: STATE rift 59/62 b9 inc36, acolyte 61/61 b0 inc0 | The Master of the House 128/256 b26 {burn:4 intangible:1 enGarde:1} [Flurry 11]
+R9.5 rift: play ra_refraction sc=27.3
+R9.5 rift: play ra_mirrorshard -> eldritch sc=7.6
+R9.5 acolyte: play ac2_mutterward -> ranger sc=7.3
+R9.5 acolyte: play whisperingvoid sc=4.6
+R9.5 acolyte: play steadfast sc=13.3
+R9.5 acolyte: play ac2_ceaseless sc=1.7
+R9.6 -: STATE rift 55/62 b0 inc0, acolyte 61/61 b0 inc17 | The Master of the House 127/256 {burn:3 exposed:1} [Riposte 15]
+R9.6 rift: play ra_waystone sc=14.4
+R9.6 rift: play ra_riftshot -> e62 sc=12.6
+R9.6 rift: play ar_crouch sc=5.8
+R9.6 acolyte: play corruptstrike -> e62 sc=27.7
+R9.6 acolyte: play steadfast sc=15.5
+R9.6 acolyte: play ac2_festering -> e62 sc=14.6
+R9.6 acolyte: play ac2_drone -> e62 sc=7.7
+R9.6 acolyte: play tentacleguard sc=7.2
+R9.7 -: STATE rift 55/62 b0 inc38, acolyte 61/61 b0 inc19 | The Master of the House 59/256 b26 {burn:6 intangible:1 enGarde:1} [Lunge 32]
+R9.7 rift: play ar_crouch sc=16.0
+R9.7 rift: play ra_shardfall -> e62 sc=2.5
+R9.7 rift: play ra_shardvolley sc=2.5
+R9.7 acolyte: play thousandeyes -> e62 sc=57.0
+R9.7 acolyte: play clarity sc=13.4
+R9.7 acolyte: play ac2_mutterward -> ranger sc=7.9
+R9.7 acolyte: play abyssalward -> ranger sc=7.1
+R9.8 -: STATE rift 46/62 b0 inc0, acolyte 60/61 b0 inc18 | The Master of the House 58/256 {burn:5 exposed:1} [Riposte 15]
+R9.8 rift: play ra_riftshot -> e62 sc=11.1
+R9.8 rift: play ra_mirrorshard -> eldritch sc=13.9
+R9.8 rift: play ra_riftshot sc=6.4
+R9.8 rift: play ra_crystalward sc=4.1
+R9.8 rift: play ra_relaybeacon sc=1.3
+R9.8 acolyte: play corruptstrike -> e62 sc=27.7
+R9.8 acolyte: play steadfast sc=15.2
+R9.8 acolyte: play ac2_drone -> e62 sc=7.7
+R9.8 acolyte: play ac2_festering -> e62 sc=277.7
+R9.8 rift: pick ra_openrift
+R9.8 acolyte: pick abyssaldevastation
+R10.1 -: STATE rift 46/62 b9 inc44, acolyte 61/61 b0 inc0 | Bone Bulwark 75/75 {} [Shield Wall ], Ghoul Ravager 92/92 {} [Frenzy 8], Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 rift: play ra_mirrorshard -> eldritch sc=26.4
+R10.1 rift: play ra_shardvolley sc=22.8
+R10.1 rift: play ra_riftshot -> e73 sc=14.7
+R10.1 rift: play ra_shardfall -> e73 sc=9.3
+R10.1 acolyte: play corruptstrike -> e73 sc=19.7
+R10.1 acolyte: play ac2_mutterward -> ranger sc=10.0
+R10.1 acolyte: play ac2_festering -> e73 sc=4.2
+R10.2 -: STATE rift 30/62 b0 inc47, acolyte 61/61 b0 inc0 | Bone Bulwark 19/75 b13 {burn:3} [Rusty Slash 10], Ghoul Ravager 83/92 {} [Rend 17], Malgrath, the Hollow King 298/309 {decree:1} [Dread Command 20]
+R10.2 rift: play ra_refraction sc=129.7
+R10.2 rift: play ra_riftshot sc=18.3
+R10.2 rift: play ar_loosearrow -> e74 sc=4.3
+R10.2 rift: play ra_relaybeacon sc=2.1
+R10.2 acolyte: play corruptstrike -> e73 sc=38.7
+R10.2 acolyte: play abyssalward -> ranger sc=26.5
+R10.2 acolyte: play thousandeyes -> e73 sc=6.3
+R10.2 acolyte: play clarity sc=8.2
+R10.3 -: STATE rift 13/62 b0 inc11, acolyte 61/61 b0 inc9 | Bone Bulwark 1/75 {burn:2 poison:5 weak:1} [Shield Wall ], Ghoul Ravager 50/92 {poison:5 weak:1} [Rend 17], Malgrath, the Hollow King 271/309 {decree:1 poison:5 weak:1} [Royal Execution 13]
+R10.3 rift: play ra_crystalward sc=26.7
+R10.3 rift: play ar_crouch sc=19.1
+R10.3 rift: play ra_openrift sc=3.1
+R10.3 rift: play ra_measure sc=2.5
+R10.3 rift: play ra_shardfall -> e73 sc=28.3
+R10.3 rift: play ra_measure sc=2.5
+R10.3 acolyte: play eldritchbite -> e74 sc=12.0
+R10.3 acolyte: play ac2_drone -> e74 sc=6.8
+R10.3 acolyte: play ac2_ceaseless sc=0.5
+R10.4 -: STATE rift 4/62 b0 inc31, acolyte 60/61 b0 inc14 | Ghoul Ravager 24/92 {poison:4} [Gore 13], Malgrath, the Hollow King 266/309 {decree:1 poison:4} [Sovereign's Edge 28]
+R10.4 rift: play ra_shardvolley sc=13.9
+R10.4 rift: play ra_riftshot sc=12.6
+R10.4 rift: play ra_runeforge sc=4.2
+R10.4 acolyte: play corruptstrike -> e74 sc=56.4
+R10.4 acolyte: play eldritchbite -> e72 sc=9.6
+R10.4 acolyte: play ac2_drone -> e72 sc=6.7
+R10.6 -: STATE rift DEAD, acolyte 43/61 b0 inc0 | Malgrath, the Hollow King 211/309 {decree:1 poison:2} [Royal Execution 13]
+R10.6 acolyte: play tentacleguard sc=4.4
+R10.6 acolyte: play tentacleguard sc=12.3
+R10.6 acolyte: play thousandeyes -> e72 sc=0.9
+R10.6 acolyte: play clarity sc=8.2
+R10.7 -: STATE rift DEAD, acolyte 51/61 b0 inc34 | Malgrath, the Hollow King 209/309 {decree:1 poison:1} [Sovereign's Edge 28]
+R10.7 acolyte: play tentacleguard sc=27.8
+R10.7 acolyte: play steadfast sc=14.8
+R10.7 acolyte: play tentacleguard sc=18.3
+R10.7 acolyte: play whisperingvoid sc=13.9
+R10.7 acolyte: play thousandeyes -> e72 sc=16.2
+R10.8 -: STATE rift DEAD, acolyte 59/61 b0 inc50 | Malgrath, the Hollow King 205/309 {decree:1 strength:3 decree2:1} [Hellfire 13], Herald of the Crown 40/40 {c3summon:1} [Hellsparks 3], Herald of the Crown 40/40 {c3summon:1} [Fire Bolt 7]
+R10.8 acolyte: play ac2_festering -> e72 sc=33.2
+R10.8 acolyte: play steadfast sc=30.7
+R10.8 acolyte: play corruptstrike -> e72 sc=28.6
+R10.8 acolyte: play whisperingvoid sc=25.1
+R10.8 acolyte: play tentacleguard sc=19.6
+R10.8 acolyte: play tentacleguard sc=13.8
+R10.8 acolyte: play ac2_drone -> e72 sc=6.8
+R10.9 -: STATE rift DEAD, acolyte 34/61 b0 inc47 | Malgrath, the Hollow King 144/309 {decree:1 strength:3 decree2:1} [Molten Cleave 33], Herald of the Crown 40/40 {c3summon:1} [Dark Ward ], Herald of the Crown 40/40 {c3summon:1} [Hellsparks 3]
+R10.9 acolyte: play tentacleguard sc=37.8
+R10.9 acolyte: play tentacleguard sc=67.5
+R10.9 acolyte: play ac2_mutterward -> eldritch sc=14.4
+R10.9 acolyte: play clarity sc=9.2
+R10.9 acolyte: play ac2_festering -> e72 sc=5.2
+R10.10 -: STATE rift DEAD, acolyte 16/61 b0 inc73 | Malgrath, the Hollow King 137/309 {decree:1 strength:3 decree2:1} [Royal Execution 13], Herald of the Crown 40/40 b6 {c3summon:1 strength:1} [Fire Bolt 7], Herald of the Crown 40/40 {c3summon:1} [Dark Ward ]
+R10.10 acolyte: play steadfast sc=26.2
+R10.10 acolyte: play corruptstrike -> e72 sc=20.5
+R10.10 acolyte: play eldritchbite -> e76 sc=10.6

@@ -1,0 +1,701 @@
+R1.1 -: STATE knockout 60/60 b0 inc10, rift 62/62 b0 inc5, elemental 68/68 b0 inc13 | Skeleton Archer 52/52 {} [Piercing Shot 9], Rotting Crossbowman 49/49 {} [Heavy Bolt 11]
+R1.1 knockout: play mouthguard sc=4.7
+R1.1 knockout: play handwraps sc=2.5
+R1.1 knockout: play mouthguard sc=2.2
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 rift: play ra_riftshot -> e33 sc=10.3
+R1.1 rift: play ar_crouch -> mage sc=9.2
+R1.1 rift: play ar_loosearrow -> e33 sc=6.2
+R1.1 rift: play ra_crystalward sc=4.4
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 elemental: play embershot -> e33 sc=15.7
+R1.1 elemental: play sparkinit -> e33 sc=13.3
+R1.1 elemental: play frostneedle -> e33 sc=26.9
+R1.1 elemental: play embershot -> e33 sc=6.3
+R1.1 elemental: play arcanepulse -> e34 sc=4.3
+R1.2 -: STATE knockout 54/60 b0 inc18, rift 62/62 b0 inc5, elemental 61/68 b0 inc0 | Skeleton Archer 5/52 {burn:5 ice:2} [Piercing Shot 9], Rotting Crossbowman 43/49 {} [Bolt 11]
+R1.2 knockout: play mouthguard sc=15.8
+R1.2 knockout: play grit sc=3.4
+R1.2 knockout: play ironjaw sc=1.8
+R1.2 rift: play ra_riftshot -> e33 sc=44.9
+R1.2 rift: play ra_waystone -> brawler sc=16.9
+R1.2 rift: play ra_shardfall -> e34 sc=6.1
+R1.2 rift: play ra_shardvolley sc=4.1
+R1.2 rift: play ra_measure sc=0.7
+R1.2 rift: play ra_waystone -> brawler sc=12.7
+R1.2 elemental: play frostneedle -> e34 sc=13.4
+R1.2 elemental: play estaticarmor -> ranger sc=11.0
+R1.2 elemental: play efirearmor -> mage sc=22.2
+R1.3 -: STATE knockout 59/60 b0 inc4, rift 62/62 b0 inc0, elemental 61/68 b0 inc0 | Rotting Crossbowman 28/49 {ice:2} [Plague Bolt 7]
+R1.3 knockout: play ko_again sc=18.9
+R1.3 knockout: play ko_gloves [kF] sc=6.0
+R1.3 knockout: play handwraps sc=2.5
+R1.3 knockout: play grit sc=2.1
+R1.3 rift: play ra_riftshot -> e34 sc=6.5
+R1.3 rift: play ar_loosearrow -> e34 sc=5.5
+R1.3 rift: play ra_shardfall -> e34 sc=3.0
+R1.3 rift: play ra_shardvolley sc=4.1
+R1.3 elemental: play sparkinit -> e34 sc=283.3
+R1.3 knockout: pick ko_bigtalk
+R1.3 rift: pick ra_kineticinsight
+R1.3 elemental: pick eoverclock
+R2.3 -: event anomaly n1 buttons 1 phase event
+R2.3 -: event anomaly n2 buttons 67 phase event
+R2.3 -: event anomaly n3 buttons 67 phase event
+R2.3 -: event anomaly n4 buttons 66 phase event
+R2.3 -: event anomaly n5 buttons 66 phase event
+R2.3 -: event anomaly n6 buttons 66 phase event
+R2.3 -: event anomaly n7 buttons 66 phase event
+R2.3 -: event anomaly n8 buttons 64 phase event
+R2.3 -: event anomaly n9 buttons 52 phase event
+R2.3 -: event anomaly n10 buttons 52 phase event
+R2.3 -: event anomaly n11 buttons 51 phase event
+R2.3 -: event anomaly n12 buttons 41 phase event
+R2.3 -: event anomaly n13 buttons 41 phase event
+R2.3 -: event anomaly n14 buttons 31 phase event
+R2.3 -: event anomaly n15 buttons 30 phase event
+R2.3 -: event anomaly n16 buttons 30 phase event
+R2.3 -: event anomaly n17 buttons 29 phase event
+R2.3 -: event anomaly n18 buttons 28 phase event
+R2.3 -: event anomaly n19 buttons 28 phase event
+R2.3 -: event anomaly n20 buttons 28 phase event
+R2.3 -: event anomaly n21 buttons 28 phase event
+R2.3 -: event anomaly n22 buttons 28 phase event
+R2.3 -: event anomaly n23 buttons 27 phase event
+R2.3 -: event anomaly n24 buttons 25 phase event
+R2.3 -: event anomaly n25 buttons 23 phase event
+R2.3 -: event anomaly n26 buttons 23 phase event
+R2.3 -: event anomaly n27 buttons 22 phase event
+R2.3 -: event anomaly n28 buttons 20 phase event
+R2.3 -: event anomaly n29 buttons 20 phase event
+R2.3 -: event anomaly n30 buttons 18 phase event
+R2.3 -: event anomaly n31 buttons 18 phase event
+R2.3 -: event anomaly n32 buttons 18 phase event
+R2.3 -: event anomaly n33 buttons 16 phase event
+R2.3 -: event anomaly n34 buttons 15 phase event
+R2.3 -: event anomaly n35 buttons 15 phase event
+R2.3 -: event anomaly n36 buttons 15 phase event
+R2.3 -: event anomaly n37 buttons 15 phase event
+R2.3 -: event anomaly n38 buttons 13 phase event
+R2.3 -: event anomaly n39 buttons 13 phase event
+R2.3 -: event anomaly n40 buttons 13 phase event
+R3.1 -: STATE knockout 59/60 b0 inc22, rift 62/62 b0 inc0, elemental 61/68 b0 inc0 | Vampire Lord 270/270 {} [Drain Bite 22]
+R3.1 knockout: play mouthguard sc=9.2
+R3.1 knockout: play ko_bigtalk sc=7.1
+R3.1 knockout: play ironjaw sc=6.9
+R3.1 rift: play ra_waystone -> brawler sc=15.3
+R3.1 rift: play ra_riftshot -> e42 sc=12.2
+R3.1 rift: play ra_runeforge sc=4.2
+R3.1 rift: play ra_shardfall -> e42 sc=5.5
+R3.1 elemental: play embershot -> e42 sc=15.7
+R3.1 elemental: play sparkinit -> e42 sc=13.8
+R3.1 elemental: play frostneedle -> e42 sc=26.9
+R3.1 elemental: play embershot -> e42 sc=6.3
+R3.1 elemental: play sparkinit -> e42 sc=5.3
+R3.2 -: STATE knockout 49/60 b0 inc18, rift 62/62 b0 inc21, elemental 64/68 b0 inc21 | Vampire Lord 220/270 {burn:5 ice:2} [Blood Feast 7]
+R3.2 knockout: play ko_again sc=18.4
+R3.2 knockout: play mouthguard sc=13.2
+R3.2 knockout: play grit sc=3.5
+R3.2 knockout: play handwraps sc=2.5
+R3.2 rift: play ra_riftshot -> e42 sc=10.8
+R3.2 rift: play ra_shardfall -> e42 sc=15.4
+R3.2 rift: play ra_crystalward sc=8.1
+R3.2 rift: play ar_loosearrow -> e42 sc=7.4
+R3.2 rift: play ra_shardvolley sc=4.1
+R3.2 elemental: play estaticarmor -> mage sc=20.9
+R3.2 elemental: play efirearmor -> mage sc=17.5
+R3.2 elemental: play frostneedle -> e42 sc=26.9
+R3.2 elemental: play manabarrier -> ranger sc=7.1
+R3.3 -: STATE knockout 56/61 b0 inc0, rift 57/62 b0 inc0, elemental 59/68 b0 inc0 | Vampire Lord 126/270 {burn:7 ice:4} [Bat Swarm ]
+R3.3 knockout: play ko_again sc=16.7
+R3.3 knockout: play ironjaw sc=1.8
+R3.3 rift: play ra_riftshot -> e42 sc=10.8
+R3.3 rift: play ra_riftshot -> e42 sc=10.8
+R3.3 rift: play ra_kineticinsight sc=4.9
+R3.3 elemental: play frostneedle -> e42 sc=12.0
+R3.3 elemental: play sparkinit -> e42 sc=9.8
+R3.3 elemental: play arcanepulse -> e42 sc=6.0
+R3.3 elemental: play estaticarmor -> mage sc=4.0
+R3.4 -: STATE knockout 56/61 b0 inc0, rift 57/62 b0 inc0, elemental 59/68 b0 inc33 | Vampire Lord 90/270 b16 {burn:6 ice:6 witching:1} [Drink Deep 20], Vampire Bat 21/21 {c3summon:1 witching:1} [Swoop 6]
+R3.4 knockout: play ko_gloves [kF] sc=10.5
+R3.4 knockout: play ko_bigtalk sc=5.7
+R3.4 knockout: play mouthguard sc=5.2
+R3.4 knockout: play handwraps sc=2.5
+R3.4 knockout: play grit sc=2.1
+R3.4 rift: play ra_waystone -> mage sc=23.1
+R3.4 rift: play ra_shardfall -> e44 sc=15.6
+R3.4 rift: play ra_shardfall -> e44 sc=12.2
+R3.4 rift: play ra_shardvolley sc=40.9
+R3.4 rift: play ar_loosearrow -> e42 sc=5.1
+R3.4 rift: play ra_anchorpoint sc=2.9
+R3.4 elemental: play embershot -> e42 sc=17.6
+R3.4 elemental: play frostneedle -> e42 sc=15.4
+R3.4 elemental: play sparkinit -> e42 sc=29.3
+R3.4 elemental: play manabarrier -> mage sc=8.0
+R3.5 -: STATE knockout 62/62 b0 inc0, rift 60/62 b0 inc0, elemental 58/68 b0 inc27 | Vampire Lord 36/270 {burn:7 ice:8 witching:1 strength:1} [Drain Bite 22]
+R3.5 knockout: play provoke sc=24.3
+R3.5 knockout: play ko_bigtalk sc=7.1
+R3.5 knockout: play grit sc=2.1
+R3.5 rift: play ra_waystone -> brawler sc=15.8
+R3.5 rift: play ra_riftshot -> e42 sc=14.2
+R3.5 rift: play ra_riftshot -> e42 sc=10.4
+R3.5 rift: play ar_loosearrow -> e42 sc=6.3
+R3.5 elemental: play estaticarmor -> brawler sc=13.3
+R3.5 elemental: play efirearmor -> brawler sc=10.3
+R3.5 elemental: play manabarrier -> brawler sc=4.0
+R3.5 elemental: play embershot -> e42 sc=1.0
+R3.5 elemental: play arcanepulse -> e42 sc=283.4
+R3.5 knockout: pick getup
+R3.5 rift: pick ra_perpetual
+R3.5 elemental: pick eresonance
+R4.1 -: STATE knockout 62/62 b0 inc0, rift 60/62 b0 inc15, elemental 58/68 b0 inc26 | Crypt Stalker 93/93 {} [Grave Daggers 6], Rotting Crossbowman 81/81 {} [Heavy Bolt 15], Moaning Wraith 68/68 {} [Wail ]
+R4.1 knockout: play ko_again sc=16.7
+R4.1 knockout: play ironjaw sc=1.8
+R4.1 rift: play ra_waystone -> mage sc=21.2
+R4.1 rift: play ra_perpetual sc=8.3
+R4.1 rift: play ra_shardfall -> e53 sc=6.4
+R4.1 rift: play ra_shardfall -> e53 sc=4.5
+R4.1 rift: play ra_runeforge sc=4.2
+R4.1 elemental: play sparkinit -> e53 sc=15.9
+R4.1 elemental: play frostneedle -> e53 sc=9.5
+R4.1 elemental: play arcanepulse -> e53 sc=5.5
+R4.1 elemental: play sparkinit -> e53 sc=5.3
+R4.2 -: STATE knockout 62/62 b0 inc12, rift 45/62 b0 inc8, elemental 38/68 b0 inc13 | Crypt Stalker 55/93 {burn:3 ice:2} [Shadow Step ], Rotting Crossbowman 81/81 {} [Heavy Bolt 15], Moaning Wraith 68/68 {} [Soul Touch 13]
+R4.2 knockout: play ko_bigtalk sc=8.8
+R4.2 knockout: play provoke sc=7.7
+R4.2 knockout: play mouthguard sc=8.3
+R4.2 knockout: play handwraps sc=2.5
+R4.2 rift: play ar_loosearrow -> e52 sc=26.3
+R4.2 rift: play ra_riftshot -> e52 sc=17.8
+R4.2 rift: play ra_riftshot -> e52 sc=11.1
+R4.2 rift: play ra_kineticinsight sc=9.1
+R4.2 elemental: play estaticarmor -> ranger sc=13.9
+R4.2 elemental: play embershot -> e52 sc=11.8
+R4.2 elemental: play efirearmor -> brawler sc=6.2
+R4.2 elemental: play manabarrier -> brawler sc=3.9
+R4.3 -: STATE knockout 63/63 b0 inc5, rift 45/62 b0 inc0, elemental 38/68 b0 inc17 | Crypt Stalker 52/93 b5 {burn:5 ice:2 intangible:1} [Backstab 17], Rotting Crossbowman 37/81 {weak:1 vulnerable:1 burn:1} [Plague Bolt 9], Moaning Wraith 12/68 {} [Wail ]
+R4.3 knockout: play provoke sc=17.0
+R4.3 knockout: play ko_bigtalk sc=7.1
+R4.3 knockout: play ironjaw sc=5.7
+R4.3 knockout: play grit sc=2.1
+R4.3 rift: play ra_waystone -> brawler sc=15.4
+R4.3 rift: play ra_riftshot -> e52 sc=14.2
+R4.3 rift: play ra_shardvolley sc=8.2
+R4.3 rift: play ra_shardfall -> e52 sc=6.8
+R4.3 rift: play ra_riftshot -> e51 sc=30.0
+R4.3 elemental: play embershot -> e52 sc=18.2
+R4.3 elemental: play estaticarmor -> brawler sc=16.5
+R4.3 elemental: play frostneedle -> e52 sc=25.6
+R4.3 elemental: play embershot -> e52 sc=5.6
+R4.3 elemental: play manabarrier -> brawler sc=1.5
+R4.4 -: STATE knockout 63/63 b0 inc0, rift 45/62 b0 inc0, elemental 38/68 b0 inc27 | Crypt Stalker 44/93 {burn:6 ice:2 witching:1} [Grave Daggers 6]
+R4.4 knockout: play provoke sc=49.3
+R4.4 knockout: play ko_again sc=15.5
+R4.4 knockout: play handwraps sc=2.5
+R4.4 rift: play ar_loosearrow -> e53 sc=28.3
+R4.4 rift: play ra_riftshot -> e53 sc=19.8
+R4.4 rift: play ra_shardfall -> e53 sc=9.5
+R4.4 rift: play ra_shardfall -> e53 sc=258.3
+R4.4 knockout: pick ko_hitme
+R4.4 rift: pick ra_riftwalk
+R4.4 elemental: pick flamedet
+R5.4 knockout: upgrade knockout
+R5.4 rift: upgrade ra_kineticinsight
+R6.1 -: STATE knockout 63/63 b0 inc15, rift 45/62 b0 inc4, elemental 58/68 b0 inc16 | Blood Bat 102/102 {} [Dive 14], Crypt Stalker 86/86 {} [Grave Daggers 5], Grave Hexer 61/61 {} [Curse of Frailty ], Banshee 61/61 {} [Shriek 5]
+R6.1 knockout: play ko_again sc=16.7
+R6.1 knockout: play ko_bigtalk sc=7.1
+R6.1 knockout: play grit sc=3.4
+R6.1 rift: play ra_shardvolley sc=17.7
+R6.1 rift: play ra_riftshot -> e64 sc=14.3
+R6.1 rift: play ra_perpetual sc=9.8
+R6.1 rift: play ra_shardfall -> e64 sc=10.3
+R6.1 rift: play ra_runeforge sc=4.2
+R6.1 elemental: play sparkinit -> e64 sc=18.9
+R6.1 elemental: play embershot -> e64 sc=15.7
+R6.1 elemental: play frostneedle -> e64 sc=26.9
+R6.2 -: STATE knockout 62/64 b0 inc15, rift 46/62 b0 inc4, elemental 45/68 b0 inc16 | Blood Bat 64/102 {burn:5 ice:2} [Dive 14], Crypt Stalker 36/86 {} [Backstab 15], Grave Hexer 57/61 {} [Bone Curse ], Banshee 57/61 {} [Shriek 5]
+R6.2 knockout: play mouthguard sc=7.9
+R6.2 knockout: play ironjaw sc=6.6
+R6.2 knockout: play provoke sc=6.8
+R6.2 rift: play ra_waystone -> mage sc=15.1
+R6.2 rift: play ra_kineticinsight sc=12.1
+R6.2 rift: play ra_riftshot -> e64 sc=9.0
+R6.2 rift: play ra_shardfall -> e64 sc=5.5
+R6.2 elemental: play embershot -> e64 sc=10.8
+R6.2 elemental: play frostneedle -> e64 sc=9.0
+R6.2 elemental: play efirearmor -> brawler sc=6.8
+R6.2 elemental: play manabarrier -> brawler sc=4.0
+R6.2 elemental: play arcanepulse -> e64 sc=3.5
+R6.3 -: STATE knockout 52/64 b0 inc19, rift 46/62 b0 inc7, elemental 45/68 b0 inc16 | Blood Bat 36/102 {burn:9 ice:4} [Blood Frenzy 4], Crypt Stalker 36/86 {} [Grave Daggers 5], Grave Hexer 57/61 {} [Necrotic Splash 7], Banshee 57/61 {} [Shriek 5]
+R6.3 knockout: play mouthguard sc=11.9
+R6.3 knockout: play ko_standing sc=9.0
+R6.3 knockout: play provoke sc=11.1
+R6.3 rift: play ar_loosearrow -> e64 sc=20.2
+R6.3 rift: play ra_anchorpoint sc=16.7
+R6.3 rift: play ra_shardvolley sc=15.4
+R6.3 rift: play ra_riftwalk -> brawler sc=3.5
+R6.3 rift: play ra_shardfall -> e64 sc=5.7
+R6.3 elemental: play flamedet -> e64 sc=18.8
+R6.3 elemental: play estaticarmor -> brawler sc=15.8
+R6.3 elemental: play frostneedle -> e61 sc=25.9
+R6.3 elemental: play embershot -> e61 sc=3.5
+R6.4 -: STATE knockout 49/64 b0 inc6, rift 46/62 b0 inc10, elemental 45/68 b0 inc10 | Crypt Stalker 13/86 {ice:2 burn:3 witching:1} [Shadow Step ], Grave Hexer 54/61 {witching:1} [Curse of Frailty ], Banshee 54/61 {witching:1} [Keening 3]
+R6.4 knockout: play getup sc=13.9
+R6.4 knockout: play ko_again sc=7.9
+R6.4 knockout: play grit sc=2.1
+R6.4 rift: play ra_waystone -> mage sc=17.7
+R6.4 rift: play ra_shardfall -> e61 sc=17.0
+R6.4 rift: play ra_riftshot -> e61 sc=19.5
+R6.4 rift: play ra_anchorpoint sc=15.2
+R6.4 elemental: play sparkinit -> e62 sc=15.4
+R6.4 elemental: play embershot -> e62 sc=12.8
+R6.4 elemental: play arcanepulse -> e62 sc=6.0
+R6.4 elemental: play efirearmor -> ranger sc=5.7
+R6.5 -: STATE knockout 59/65 b0 inc4, rift 49/62 b0 inc7, elemental 48/68 b0 inc7 | Grave Hexer 30/61 {witching:1 burn:5} [Curse of Frailty ], Banshee 4/61 {witching:1 burn:3} [Shriek 5]
+R6.5 knockout: play mouthguard sc=8.0
+R6.5 knockout: play ironjaw sc=1.8
+R6.5 rift: play ra_shardvolley sc=57.5
+R6.5 rift: play ar_loosearrow -> e62 sc=14.3
+R6.5 rift: play ra_riftshot -> e62 sc=13.4
+R6.5 rift: play ra_riftshot -> e62 sc=248.3
+R6.5 knockout: pick ko_strong
+R6.5 rift: pick ra_chalkrune
+R6.5 elemental: pick estaticarmor
+R7.1 -: STATE knockout 64/65 b0 inc0, rift 49/62 b0 inc0, elemental 48/68 b0 inc17 | Phantom Duelist 386/386 {exposed:1} [Riposte 17]
+R7.1 knockout: play ko_strong sc=16.6
+R7.1 knockout: play handwraps sc=2.5
+R7.1 rift: play ra_waystone -> mage sc=19.1
+R7.1 rift: play ra_anchorpoint sc=9.8
+R7.1 rift: play ra_kineticinsight sc=8.3
+R7.1 rift: play ra_runeforge sc=4.2
+R7.1 elemental: play sparkinit -> e72 sc=19.4
+R7.1 elemental: play flamedet -> e72 sc=17.8
+R7.1 elemental: play frostneedle -> e72 sc=26.7
+R7.1 elemental: play embershot -> e72 sc=10.3
+R7.1 elemental: play sparkinit -> e72 sc=7.3
+R7.2 -: STATE knockout 64/65 b0 inc36, rift 49/62 b0 inc0, elemental 46/68 b0 inc0 | Phantom Duelist 329/386 b24 {burn:7 ice:2 intangible:1 enGarde:1} [Flurry 12]
+R7.2 knockout: play ko_hitme sc=18.7
+R7.2 knockout: play mouthguard sc=11.2
+R7.2 elemental: play manabarrier -> brawler sc=4.7
+R7.3 -: STATE knockout 48/65 b0 inc0, rift 49/62 b0 inc0, elemental 46/68 b0 inc17 | Phantom Duelist 328/386 {burn:6 ice:2 exposed:1} [Riposte 17]
+R7.3 knockout: play ko_gloves [kF] sc=8.8
+R7.3 knockout: play ko_bigtalk sc=4.1
+R7.3 knockout: play grit sc=2.1
+R7.3 knockout: play ironjaw sc=1.8
+R7.3 rift: play ar_loosearrow -> e72 sc=29.6
+R7.3 rift: play ra_riftshot -> e72 sc=18.9
+R7.3 rift: play ra_shardfall -> e72 sc=11.2
+R7.3 rift: play ra_shardfall -> e72 sc=11.2
+R7.3 rift: play ra_perpetual sc=8.8
+R7.3 rift: play ra_riftwalk -> brawler sc=4.7
+R7.3 elemental: play estaticarmor -> ranger sc=21.2
+R7.3 elemental: play frostneedle -> e72 sc=16.4
+R7.3 elemental: play efirearmor -> ranger sc=28.3
+R7.4 -: STATE knockout 58/66 b0 inc21, rift 49/62 b0 inc22, elemental 46/68 b0 inc0 | Phantom Duelist 151/386 b24 {burn:5 ice:4 intangible:1 witching:1 enGarde:1} [Lunge 35]
+R7.4 knockout: play ko_strong sc=18.3
+R7.4 knockout: play mouthguard sc=7.2
+R7.4 rift: play ra_anchorpoint sc=12.5
+R7.4 rift: play ra_waystone -> brawler sc=11.0
+R7.4 rift: play ra_crystalward sc=2.7
+R7.4 elemental: play sparkinit -> e72 sc=10.2
+R7.4 elemental: play flamedet -> e72 sc=5.7
+R7.4 elemental: play sparkinit -> e72 sc=1.0
+R7.4 elemental: play arcanepulse -> e72 sc=0.7
+R7.5 -: STATE knockout 50/66 b0 inc0, rift 38/62 b0 inc0, elemental 46/68 b0 inc21 | Phantom Duelist 149/386 {burn:8 ice:4 witching:1 exposed:1} [Riposte 17]
+R7.5 knockout: play provoke sc=21.4
+R7.5 knockout: play getup sc=15.1
+R7.5 knockout: play ko_bigtalk sc=7.1
+R7.5 rift: play ra_riftshot -> e72 sc=15.8
+R7.5 rift: play ra_shardfall -> e72 sc=10.5
+R7.5 rift: play ra_shardvolley sc=8.8
+R7.5 rift: play ra_anchorpoint sc=5.2
+R7.5 rift: play ra_riftwalk -> brawler sc=4.7
+R7.5 elemental: play embershot -> e72 sc=16.8
+R7.5 elemental: play frostneedle -> e72 sc=15.0
+R7.5 elemental: play embershot -> e72 sc=12.8
+R7.5 elemental: play frostneedle -> e72 sc=8.9
+R7.5 elemental: play manabarrier -> brawler sc=4.1
+R7.6 -: STATE knockout 62/66 b0 inc0, rift 38/62 b0 inc0, elemental 46/68 b0 inc45 | Phantom Duelist 66/386 b24 {burn:11 ice:8 witching:1 intangible:1 enGarde:1} [Flurry 12]
+R7.6 knockout: play ko_strong sc=13.4
+R7.6 knockout: play grit sc=2.1
+R7.6 rift: play ar_loosearrow -> e72 sc=73.4
+R7.6 rift: play ra_waystone -> mage sc=27.6
+R7.6 rift: play ra_anchorpoint sc=18.4
+R7.6 rift: play ra_riftshot -> e72 sc=6.0
+R7.6 rift: play ra_shardfall -> e72 sc=8.9
+R7.6 rift: play ra_crystalward sc=5.8
+R7.6 rift: play ra_shardvolley sc=2.7
+R7.6 elemental: play estaticarmor -> mage sc=18.6
+R7.6 elemental: play efirearmor -> mage sc=15.1
+R7.7 -: STATE knockout 66/67 b0 inc0, rift 34/62 b0 inc0, elemental 49/68 b0 inc15 | Phantom Duelist 64/386 {burn:13 ice:8 weak:4 vulnerable:4 witching:1 exposed:1} [Riposte 17]
+R7.7 knockout: play ko_gloves [kF] sc=10.5
+R7.7 knockout: play handwraps sc=2.5
+R7.7 knockout: play ironjaw sc=1.8
+R7.7 rift: play ra_shardfall -> e72 sc=16.1
+R7.7 rift: play ra_riftshot -> e72 sc=20.8
+R7.7 rift: play ra_shardfall -> e72 sc=18.3
+R7.7 rift: play ar_loosearrow -> e72 sc=252.9
+R7.7 knockout: pick ko_turtle
+R7.7 rift: pick ra_anchorpoint
+R7.7 elemental: pick lightbarrage
+R8.7 knockout: upgrade getup
+R10.1 -: STATE knockout 67/67 b0 inc33, rift 56/62 b0 inc0, elemental 68/68 b0 inc0 | Malgrath, the Hollow King 557/557 {decree:1} [Sovereign's Edge 33]
+R10.1 knockout: play ko_again sc=16.7
+R10.1 knockout: play ko_turtle sc=9.1
+R10.1 knockout: play grit sc=6.4
+R10.1 rift: play ra_riftshot -> e91 sc=12.4
+R10.1 rift: play ra_shardfall -> e91 sc=9.2
+R10.1 rift: play ra_perpetual sc=7.2
+R10.1 rift: play ra_runeforge sc=4.2
+R10.1 rift: play ra_riftwalk -> ranger sc=1.6
+R10.1 elemental: play sparkinit -> e91 sc=14.4
+R10.1 elemental: play frostneedle -> e91 sc=9.5
+R10.1 elemental: play estaticarmor -> brawler sc=9.3
+R10.1 elemental: play sparkinit -> e91 sc=5.3
+R10.2 -: STATE knockout 46/67 b0 inc0, rift 56/62 b0 inc24, elemental 68/68 b0 inc0 | Malgrath, the Hollow King 515/557 {decree:1 burn:3 ice:2} [Dread Command 24]
+R10.2 knockout: play provoke sc=11.6
+R10.2 knockout: play mouthguard sc=12.6
+R10.2 knockout: play ko_bigtalk sc=7.1
+R10.2 rift: play ar_loosearrow -> e91 sc=25.4
+R10.2 rift: play ra_riftshot -> e91 sc=19.3
+R10.2 rift: play ra_waystone -> brawler sc=14.2
+R10.2 rift: play ra_shardvolley sc=9.2
+R10.2 elemental: play lightbarrage sc=41.4
+R10.2 elemental: play embershot -> e91 sc=14.3
+R10.2 elemental: play flamedet -> e91 sc=9.7
+R10.2 elemental: play efirearmor -> brawler sc=5.2
+R10.2 elemental: play manabarrier -> brawler sc=1.7
+R10.3 -: STATE knockout 64/68 b0 inc9, rift 58/62 b0 inc36, elemental 68/68 b0 inc18 | Malgrath, the Hollow King 371/557 b31 {decree:1 strength:3} [Royal Execution 15], Herald of the Crown 77/77 {c3summon:1} [Fire Bolt 8], Herald of the Crown 60/60 {c3summon:1} [Fire Bolt 8]
+R10.3 knockout: play ko_strong sc=16.6
+R10.3 rift: play ra_anchorpoint sc=20.3
+R10.3 rift: play ra_waystone -> mage sc=15.7
+R10.3 rift: play ra_kineticinsight sc=7.7
+R10.3 rift: play ra_crystalward sc=8.7
+R10.3 elemental: play estaticarmor -> ranger sc=21.3
+R10.3 elemental: play embershot -> e94 sc=15.7
+R10.3 elemental: play frostneedle -> e94 sc=25.7
+R10.3 elemental: play manabarrier -> ranger sc=7.0
+R10.4 -: STATE knockout 51/68 b0 inc40, rift 47/62 b0 inc40, elemental 67/68 b0 inc51 | Malgrath, the Hollow King 364/557 {decree:1 strength:3 decree2:1 witching:1} [Hellfire 13], Herald of the Crown 65/77 {c3summon:1 burn:1 ice:2 witching:1} [Fire Bolt 8], Herald of the Crown 60/60 {c3summon:1 witching:1} [Fire Bolt 8]
+R10.4 knockout: play ko_turtle sc=48.8
+R10.4 knockout: play ko_bigtalk sc=8.3
+R10.4 knockout: play ko_gloves [kF] sc=3.2
+R10.4 knockout: play grit sc=2.1
+R10.4 rift: play ar_loosearrow -> e91 sc=142.0
+R10.4 rift: play ra_shardvolley sc=34.6
+R10.4 rift: play ra_anchorpoint sc=27.8
+R10.4 rift: play ra_riftshot -> e91 sc=19.1
+R10.4 rift: play ra_riftshot -> e91 sc=16.6
+R10.4 elemental: play lightbarrage sc=47.9
+R10.4 elemental: play sparkinit -> e91 sc=16.3
+R10.4 elemental: play estaticarmor -> ranger sc=12.8
+R10.4 elemental: play frostneedle -> e91 sc=12.3
+R10.5 -: STATE knockout 41/69 b0 inc0, rift 31/62 b0 inc0, elemental 31/68 b0 inc11 | Malgrath, the Hollow King 233/557 b144 {strength:3 witching:1 weak:4 vulnerable:4 ice:3 burn:3} [Gathering Doom (Cataclysm next!) ], Herald of the Crown 36/77 {c3summon:1 ice:3 witching:1} [Dark Ward ], Herald of the Crown 54/60 {c3summon:1 witching:1 ice:1} [Fire Bolt 8]
+R10.5 knockout: play ko_again sc=16.7
+R10.5 knockout: play mouthguard sc=7.0
+R10.5 rift: play ra_shardvolley sc=25.4
+R10.5 rift: play ra_shardfall -> e94 sc=22.2
+R10.5 rift: play ra_riftshot -> e94 sc=22.7
+R10.5 rift: play ra_riftshot -> e94 sc=21.4
+R10.5 rift: play ra_riftwalk -> brawler sc=1.6
+R10.5 elemental: play efirearmor -> mage sc=19.0
+R10.5 elemental: play sparkinit -> e93 sc=11.8
+R10.5 elemental: play embershot -> e93 sc=10.3
+R10.5 elemental: play manabarrier -> mage sc=9.0
+R10.5 elemental: play flamedet -> e93 sc=6.5
+R10.6 -: STATE knockout 64/70 b0 inc22, rift 34/62 b0 inc44, elemental 28/68 b0 inc44 | Malgrath, the Hollow King 117/557 {strength:6 witching:1 weak:3 vulnerable:3 ice:3 burn:2} [Cataclysm 43], Herald of the Crown 22/60 {c3summon:1 witching:1 ice:1 burn:4} [Hellsparks 3]
+R10.6 knockout: play ko_strong sc=16.6
+R10.6 knockout: play ko_bigtalk sc=7.1
+R10.6 rift: play ra_anchorpoint sc=32.4
+R10.6 rift: play ra_anchorpoint sc=54.0
+R10.6 rift: play ra_waystone -> ranger sc=64.6
+R10.6 elemental: play lightbarrage sc=52.1
+R10.6 elemental: play embershot -> e93 sc=85.2
+R10.6 elemental: play frostneedle -> e91 sc=29.7
+R10.6 elemental: play sparkinit -> e91 sc=18.4
+R10.7 -: STATE knockout 45/70 b0 inc0, rift 9/62 b6 inc0, elemental 9/68 b0 inc0 | Malgrath, the Hollow King 105/557 {strength:6 witching:1 weak:2 vulnerable:2 ice:6 burn:9} [Gathering Doom (Cataclysm next!) ]
+R10.7 knockout: play ko_turtle sc=10.9
+R10.7 knockout: play mouthguard sc=6.7
+R10.7 rift: play ra_riftshot -> e91 sc=14.0
+R10.7 rift: play ra_waystone -> mage sc=8.0
+R10.7 rift: play ra_riftwalk -> brawler sc=1.6
+R10.7 elemental: play flamedet -> e91 sc=23.3
+R10.7 elemental: play frostneedle -> e91 sc=16.9
+R10.7 elemental: play estaticarmor -> ranger sc=23.8
+R10.8 -: STATE knockout 47/70 b0 inc23, rift 7/62 b6 inc45, elemental 5/68 b0 inc45 | Malgrath, the Hollow King 56/557 b54 {strength:9 witching:2 weak:1 vulnerable:1 ice:8 burn:8} [Cataclysm 43]
+R10.8 knockout: play mouthguard sc=12.9
+R10.8 knockout: play ko_again sc=9.1
+R10.8 knockout: play ko_bigtalk sc=4.1
+R10.8 knockout: play handwraps sc=2.5
+R10.8 rift: play ar_loosearrow -> e91 sc=19.7
+R10.8 rift: play ra_riftshot -> e91 sc=15.8
+R10.8 rift: play ra_shardfall -> e91 sc=9.9
+R10.8 rift: play ra_shardvolley sc=11.6
+R10.8 rift: play ra_anchorpoint sc=4.4
+R10.8 elemental: play sparkinit -> e91 sc=26.4
+R10.8 elemental: play embershot -> e91 sc=23.2
+R10.8 elemental: play frostneedle -> e91 sc=30.2
+R10.8 elemental: play manabarrier -> brawler sc=3.8
+R10.8 elemental: play efirearmor -> ranger sc=2.8
+R10.8 knockout: pick ko_megaton
+R10.8 rift: pick ra_infinitecorridor
+R10.8 elemental: pick sunfall
+R11.8 -: event guild n1 buttons 7 phase event
+R11.8 -: event guild n2 buttons 7 phase event
+R11.8 -: event guild n3 buttons 6 phase event
+R11.8 -: event guild n4 buttons 5 phase event
+R11.8 -: event guild n5 buttons 3 phase event
+R11.8 -: event guild n6 buttons 7 phase event
+R11.8 -: event guild n7 buttons 7 phase event
+R11.8 -: event guild n8 buttons 5 phase event
+R11.8 -: event guild n9 buttons 5 phase event
+R11.8 -: event guild n10 buttons 3 phase event
+R11.8 -: event guild n11 buttons 3 phase event
+R11.8 -: event guild n12 buttons 3 phase event
+R11.8 -: event guild n13 buttons 7 phase event
+R11.8 -: event guild n14 buttons 7 phase event
+R11.8 -: event guild n15 buttons 5 phase event
+R11.8 -: event guild n16 buttons 5 phase event
+R11.8 -: event guild n17 buttons 4 phase event
+R11.8 -: event guild n18 buttons 3 phase event
+R11.8 -: event guild n19 buttons 3 phase event
+R11.8 -: event guild n20 buttons 2 phase event
+R11.8 -: event guild n21 buttons 1 phase event
+R11.8 -: event guild n22 buttons 0 phase event
+R11.8 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R12.1 -: STATE knockout 70/70 b0 inc0, rift 62/62 b0 inc32, elemental 68/68 b0 inc15 | Dwarf Shieldwall 124/124 {} [Shield Wall ], Crystal Golem 124/124 {} [Prism Guard ], Dwarf Crossbowman 83/83 {} [Armor-Piercing Bolt 19], Deep Delver Hexer 69/69 {} [Blasting Splash 11], Thunder Rune-Priest 64/64 {} [Lightning Bolt 22]
+R12.1 knockout: play ko_megaton sc=17.6
+R12.1 rift: play ra_riftshot -> e107 sc=16.3
+R12.1 rift: play ra_riftshot -> e108 sc=16.1
+R12.1 rift: play ra_perpetual sc=11.9
+R12.1 rift: play ra_runeforge sc=4.2
+R12.1 elemental: play estaticarmor -> ranger sc=20.9
+R12.1 elemental: play estaticarmor -> ranger sc=15.6
+R12.1 elemental: play sparkinit -> e107 sc=11.4
+R12.1 elemental: play sparkinit -> e108 sc=5.3
+R12.1 elemental: play eresonance sc=2.0
+R12.2 -: STATE knockout 70/70 b0 inc27, rift 47/62 b0 inc13, elemental 54/68 b0 inc19 | Dwarf Shieldwall 101/124 b28 {bulwark:20} [Shield Bash 17], Crystal Golem 124/124 b8 {} [Harden ], Dwarf Crossbowman 56/83 {burn:3} [Armor-Piercing Bolt 19], Deep Delver Hexer 69/69 b8 {} [Pickaxe 17], Thunder Rune-Priest 64/64 b8 {} [Lightning Bolt 22]
+R12.2 knockout: play ko_hitme sc=16.5
+R12.2 knockout: play ko_again sc=11.1
+R12.2 rift: play ra_anchorpoint sc=23.0
+R12.2 rift: play ra_anchorpoint sc=17.9
+R12.2 rift: play ra_inscribedbolt -> e107 sc=8.5
+R12.2 elemental: play lightbarrage sc=20.6
+R12.2 elemental: play embershot -> e107 sc=12.3
+R12.2 elemental: play embershot -> e107 sc=7.1
+R12.2 elemental: play flamedet -> e107 sc=6.5
+R12.3 -: STATE knockout 58/71 b0 inc5, rift 46/62 b0 inc6, elemental 53/68 b0 inc6 | Dwarf Shieldwall 101/124 {ice:1} [Over Here! ], Deep Delver Hexer 69/69 {ice:1} [Lantern Curse ], Thunder Rune-Priest 64/64 {ice:1} [Thunderclap 8]
+R12.3 knockout: play ko_strong sc=16.6
+R12.3 knockout: play handwraps sc=2.5
+R12.3 rift: play ar_loosearrow -> e106 sc=31.7
+R12.3 rift: play ra_shardvolley sc=21.7
+R12.3 rift: play ra_waystone -> mage sc=15.4
+R12.3 rift: play ra_shardfall -> e106 sc=11.9
+R12.3 rift: play ra_kineticinsight sc=7.5
+R12.3 elemental: play frostneedle -> e106 sc=13.9
+R12.3 elemental: play efirearmor -> brawler sc=13.6
+R12.3 elemental: play eoverclock sc=17.8
+R12.3 elemental: play frostneedle -> e106 sc=4.5
+R12.4 -: STATE knockout 57/71 b0 inc5, rift 57/62 b0 inc5, elemental 53/68 b0 inc5 | Dwarf Shieldwall 97/124 b12 {ice:1 etaunt:1} [Shield Wall ], Deep Delver Hexer 65/69 b5 {ice:1} [Mine Gas ], Thunder Rune-Priest 21/64 {ice:7 weak:3 vulnerable:3 burn:3} [Thunderclap 8]
+R12.4 knockout: play mouthguard sc=9.8
+R12.4 knockout: play ko_transfer [kTG] sc=10.2
+R12.4 knockout: play grit sc=2.1
+R12.4 rift: play ra_anchorpoint sc=14.6
+R12.4 rift: play ar_loosearrow -> e108 sc=11.4
+R12.4 rift: play ra_waystone -> brawler sc=10.8
+R12.4 rift: play ra_riftwalk -> brawler sc=3.5
+R12.4 elemental: play sunfall sc=100.5
+R12.4 elemental: play sparkinit -> e108 sc=34.6
+R12.5 -: STATE knockout 72/72 b0 inc2, rift 57/62 b0 inc2, elemental 53/68 b0 inc2 | Deep Delver Hexer 37/69 b5 {ice:1 burn:11} [Lantern Curse ]
+R12.5 knockout: play ko_bigtalk sc=8.3
+R12.5 knockout: play handwraps sc=3.7
+R12.5 knockout: play ko_turtle sc=1.7
+R12.5 rift: play ra_riftshot -> e105 sc=23.7
+R12.5 rift: play ra_inscribedbolt -> e105 sc=271.0
+R12.5 knockout: pick ko_triple
+R12.5 rift: pick ra_kineticinsight
+R12.5 elemental: pick ethunderstep
+R13.5 -: event mine n1 buttons 1 phase event
+R13.5 -: event mine n2 buttons 2 phase event
+R14.1 -: STATE knockout 72/72 b0 inc0, rift 57/62 b0 inc17, elemental 53/68 b0 inc32 | Boulder Hurler 162/162 {} [Gravel Spray 13], Runesmith Cleric 108/108 {} [Rune Burst 15]
+R14.1 knockout: play provoke sc=20.4
+R14.1 knockout: play ko_hitme sc=16.2
+R14.1 rift: play ra_infinitecorridor sc=19.2
+R14.1 rift: play ra_waystone -> brawler sc=15.0
+R14.1 rift: play ra_shardvolley sc=14.7
+R14.1 rift: play ra_runeforge sc=4.2
+R14.1 elemental: play sparkinit -> e117 sc=13.9
+R14.1 elemental: play efirearmor -> ranger sc=13.0
+R14.1 elemental: play sparkinit -> e117 sc=5.3
+R14.2 -: STATE knockout 59/72 b0 inc35, rift 61/62 b0 inc28, elemental 53/68 b0 inc0 | Boulder Hurler 145/162 {burn:6} [Rolling Boulder 32], Runesmith Cleric 104/108 {} [Rune Burst 15]
+R14.2 knockout: play ko_turtle sc=23.1
+R14.2 knockout: play ko_gloves [kF] sc=6.4
+R14.2 knockout: play grit sc=2.1
+R14.2 rift: play ar_loosearrow -> e117 sc=55.8
+R14.2 rift: play ra_crystalward sc=19.0
+R14.2 rift: play ra_anchorpoint sc=13.2
+R14.2 rift: play ra_riftwalk -> brawler sc=3.5
+R14.2 elemental: play embershot -> e117 sc=18.2
+R14.2 elemental: play frostneedle -> e117 sc=14.4
+R14.2 elemental: play ethunderstep sc=21.6
+R14.2 elemental: play embershot -> e117 sc=12.0
+R14.2 elemental: play manabarrier -> ranger sc=8.3
+R14.3 -: STATE knockout 46/72 b0 inc0, rift 62/62 b0 inc0, elemental 53/68 b0 inc54 | Boulder Hurler 94/162 {burn:11 weak:1 vulnerable:1 ice:2} [Boulder 37], Runesmith Cleric 104/108 {} [Hammer Tap 22]
+R14.3 knockout: play getup sc=17.6
+R14.3 knockout: play ko_bigtalk sc=5.7
+R14.3 knockout: play handwraps sc=2.5
+R14.3 knockout: play provoke sc=109.3
+R14.3 rift: play ra_inscribedbolt -> e117 sc=22.5
+R14.3 rift: play ra_riftshot -> e117 sc=12.1
+R14.3 rift: play ra_shardfall -> e117 sc=17.5
+R14.3 rift: play ra_kineticinsight sc=4.4
+R14.3 elemental: play sunfall sc=143.7
+R14.3 elemental: play estaticarmor -> brawler sc=17.8
+R14.3 elemental: play frostneedle -> e118 sc=26.9
+R14.3 elemental: play flamedet -> e118 sc=13.3
+R14.3 elemental: play estaticarmor -> brawler sc=8.9
+R14.3 knockout: pick ko_hard
+R14.3 rift: pick ra_gatewayarrow
+R14.3 elemental: pick lightbarrage
+R15.1 -: STATE knockout 69/73 b0 inc0, rift 62/62 b0 inc19, elemental 56/68 b0 inc0 | Storm Rune-Shaman 498/498 {} [Gather Storm (1/2) 19]
+R15.1 knockout: play ko_strong sc=16.6
+R15.1 knockout: play ko_bigtalk sc=7.1
+R15.1 knockout: play grit sc=2.1
+R15.1 rift: play ra_gatewayarrow -> e126 sc=23.0
+R15.1 rift: play ra_anchorpoint sc=8.8
+R15.1 rift: play ar_loosearrow -> e126 sc=6.2
+R15.1 rift: play ra_runeforge sc=4.2
+R15.1 elemental: play estaticarmor -> ranger sc=18.4
+R15.1 elemental: play embershot -> e126 sc=12.3
+R15.1 elemental: play sparkinit -> e126 sc=9.9
+R15.1 elemental: play estaticarmor -> ranger sc=8.4
+R15.1 elemental: play sparkinit -> e126 sc=4.8
+R15.2 -: STATE knockout 69/73 b0 inc24, rift 62/62 b0 inc13, elemental 56/68 b0 inc0 | Storm Rune-Shaman 459/498 b28 {burn:5 strength:1} [Static Charge (2/2) 25]
+R15.2 knockout: play ko_hitme sc=18.6
+R15.2 knockout: play mouthguard sc=4.8
+R15.2 rift: play ra_waystone -> brawler sc=13.3
+R15.2 rift: play ra_riftshot -> e126 sc=15.0
+R15.2 rift: play ra_perpetual sc=10.7
+R15.2 rift: play ra_riftshot -> e126 sc=9.4
+R15.2 elemental: play frostneedle -> e126 sc=10.0
+R15.2 elemental: play manabarrier -> ranger sc=9.6
+R15.2 elemental: play eoverclock sc=3.4
+R15.3 -: STATE knockout 64/73 b0 inc62, rift 60/62 b0 inc100, elemental 56/68 b0 inc100 | Storm Rune-Shaman 445/498 b15 {burn:4 strength:1 ice:2} [Lightning Storm! 19]
+R15.3 knockout: play ko_turtle sc=67.8
+R15.3 knockout: play ko_hard [kP] sc=10.3
+R15.3 knockout: play handwraps sc=2.5
+R15.3 rift: play ra_inscribedbolt -> e126 sc=214.8
+R15.3 rift: play ra_anchorpoint sc=46.4
+R15.3 rift: play ra_crystalward sc=42.2
+R15.3 elemental: play lightbarrage sc=218.9
+R15.3 elemental: play sunfall sc=94.1
+R15.4 -: STATE knockout 53/74 b0 inc0, rift 20/62 b0 inc15, elemental 19/68 b0 inc0 | Storm Rune-Shaman 193/498 {burn:23 strength:1 ice:3 poison:3 weak:2 vulnerable:2} [Gather Storm (1/2) 19]
+R15.4 knockout: play provoke sc=48.7
+R15.4 knockout: play getup sc=16.7
+R15.4 knockout: play handwraps sc=2.5
+R15.4 knockout: play grit sc=2.1
+R15.4 rift: play ar_loosearrow -> e126 sc=19.9
+R15.4 rift: play ra_riftshot -> e126 sc=18.3
+R15.4 rift: play ra_shardvolley sc=8.7
+R15.4 rift: play ra_riftwalk -> brawler sc=4.4
+R15.4 elemental: play flamedet -> e126 sc=27.0
+R15.4 elemental: play estaticarmor -> brawler sc=11.7
+R15.4 elemental: play embershot -> e126 sc=9.1
+R15.5 -: STATE knockout 61/74 b0 inc0, rift 28/62 b0 inc0, elemental 19/68 b0 inc20 | Storm Rune-Shaman 100/498 b27 {burn:24 strength:2 ice:3 poison:2 weak:2 vulnerable:2} [Static Charge (2/2) 25]
+R15.5 knockout: play provoke sc=34.8
+R15.5 knockout: play ko_turtle sc=8.5
+R15.5 knockout: play ko_bigtalk sc=7.1
+R15.5 rift: play ra_riftshot -> e126 sc=29.1
+R15.5 rift: play ra_infinitecorridor sc=22.3
+R15.5 rift: play ra_gatewayarrow -> e126 sc=20.5
+R15.5 elemental: play lightbarrage sc=41.2
+R15.5 elemental: play efirearmor -> brawler sc=9.2
+R15.5 elemental: play manabarrier -> brawler sc=2.9
+R15.5 knockout: pick ko_overcharge
+R15.5 rift: pick ra_kineticbulwark
+R15.5 elemental: pick icebreaker
+R16.5 knockout: upgrade ko_megaton
+R17.1 -: STATE knockout 61/74 b0 inc25, rift 47/62 b0 inc22, elemental 39/68 b0 inc10 | Granite Sentinel 158/158 {} [Stone Wall ], Dwarf Crossbowman 95/95 {} [Armor-Piercing Bolt 21], Obsidian Hexstone 100/100 {} [Cursed Shard ], Magma Golem 95/95 {} [Eruption 9], Lichen Golem 90/90 {} [Pebble Splash 12]
+R17.1 knockout: play ko_hard [kG] sc=15.9
+R17.1 knockout: play ko_bigtalk sc=7.1
+R17.1 knockout: play grit sc=5.2
+R17.1 rift: play ra_shardvolley sc=38.6
+R17.1 rift: play ra_riftshot -> e138 sc=14.0
+R17.1 rift: play ra_kineticinsight sc=12.6
+R17.1 rift: play ra_kineticinsight sc=4.5
+R17.1 rift: play ra_runeforge sc=4.2
+R17.1 elemental: play estaticarmor -> mage sc=22.6
+R17.1 elemental: play embershot -> e138 sc=12.3
+R17.1 elemental: play sparkinit -> e138 sc=10.9
+R17.1 elemental: play sparkinit -> e138 sc=4.8
+R17.2 -: STATE knockout 44/75 b0 inc15, rift 36/62 b0 inc8, elemental 35/68 b0 inc14 | Granite Sentinel 113/158 {burn:13} [Rumble ], Dwarf Crossbowman 91/95 {} [Armor-Piercing Bolt 21], Obsidian Hexstone 96/100 b5 {} [Obsidian Bolt 20], Magma Golem 86/95 {} [Cool Down ], Lichen Golem 86/90 {} [Moss Scrub ]
+R17.2 knockout: play ko_megaton sc=44.6
+R17.2 knockout: play mouthguard sc=8.7
+R17.2 knockout: play handwraps sc=2.5
+R17.2 rift: play ra_shardfall -> e138 sc=20.7
+R17.2 rift: play ra_waystone -> mage sc=26.3
+R17.2 rift: play ra_inscribedbolt -> e136 sc=23.5
+R17.2 rift: play ra_riftwalk -> mage sc=4.4
+R17.2 elemental: play sunfall sc=353.6
+R17.2 elemental: play lightbarrage sc=25.3
+R17.3 -: STATE knockout 51/75 b0 inc6, rift 30/62 b0 inc21, elemental 37/68 b0 inc26 | Granite Sentinel 3/158 b15 {etaunt:1} [Stone Fist 17], Dwarf Crossbowman 32/95 {burn:15} [Armor-Piercing Bolt 21], Obsidian Hexstone 42/100 {burn:15} [Cursed Shard ], Magma Golem 3/95 b22 {poison:3 burn:15} [Eruption 9], Lichen Golem 20/90 b9 {burn:15} [Lichen Salve ]
+R17.3 knockout: play getup sc=21.7
+R17.3 knockout: play ko_hitme sc=5.2
+R17.3 rift: play ra_anchorpoint sc=56.2
+R17.3 rift: play ra_crystalward sc=28.5
+R17.3 rift: play ar_loosearrow -> e138 sc=21.1
+R17.3 rift: play ra_riftshot -> e138 sc=18.0
+R17.3 elemental: play flamedet -> e136 sc=61.0
+R17.3 elemental: play lightbarrage sc=24.1
+R17.4 -: STATE knockout 75/76 b0 inc2, rift 27/62 b0 inc6, elemental 37/68 b0 inc3 | Dwarf Crossbowman 8/95 {burn:14 ice:1} [Bolt Spray 7], Lichen Golem 37/90 {burn:14 ice:1} [Spring Water ]
+R17.4 knockout: play ko_transfer [kTG] sc=29.2
+R17.4 knockout: play mouthguard sc=1.0
+R17.4 rift: play ar_loosearrow -> e137 sc=25.0
+R17.4 rift: play ra_gatewayarrow sc=46.3
+R17.4 rift: play ra_riftshot -> e134 sc=12.1
+R17.4 rift: play ra_waystone -> mage sc=7.6
+R17.4 elemental: play sparkinit -> e134 sc=12.8
+R17.4 elemental: play flamedet -> e134 sc=271.4
+R17.4 knockout: pick ko_standing
+R17.4 rift: pick ra_wormhole
+R17.4 elemental: pick glacialbastion
+R18.4 knockout: upgrade ko_triple
+R19.4 -: event forge n1 buttons 1 phase event
+R19.4 -: event forge n2 buttons 58 phase event
+R19.4 -: event forge n3 buttons 58 phase event
+R19.4 -: event forge n4 buttons 57 phase event
+R19.4 -: event forge n5 buttons 57 phase event
+R19.4 -: event forge n6 buttons 56 phase event
+R19.4 -: event forge n7 buttons 56 phase event
+R19.4 -: event forge n8 buttons 55 phase event
+R19.4 -: event forge n9 buttons 55 phase event
+R19.4 -: event forge n10 buttons 54 phase event
+R19.4 -: event forge n11 buttons 54 phase event
+R19.4 -: event forge n12 buttons 53 phase event
+R19.4 -: event forge n13 buttons 53 phase event
+R19.4 -: event forge n14 buttons 52 phase event
+R19.4 -: event forge n15 buttons 52 phase event
+R19.4 -: event forge n16 buttons 52 phase event
+R19.4 -: event forge n17 buttons 52 phase event
+R19.4 -: event forge n18 buttons 51 phase event
+R19.4 -: event forge n19 buttons 50 phase event
+R19.4 -: event forge n20 buttons 49 phase event
+R19.4 -: event forge n21 buttons 49 phase event
+R19.4 -: event forge n22 buttons 48 phase event
+R19.4 -: event forge n23 buttons 48 phase event
+R19.4 -: event forge n24 buttons 48 phase event
+R19.4 -: event forge n25 buttons 47 phase event
+R19.4 -: event forge n26 buttons 47 phase event
+R19.4 -: event forge n27 buttons 46 phase event
+R19.4 -: event forge n28 buttons 45 phase event
+R19.4 -: event forge n29 buttons 45 phase event
+R19.4 -: event forge n30 buttons 45 phase event
+R19.4 -: event forge n31 buttons 43 phase event
+R19.4 -: event forge n32 buttons 43 phase event
+R19.4 -: event forge n33 buttons 43 phase event
+R19.4 -: event forge n34 buttons 43 phase event
+R19.4 -: event forge n35 buttons 43 phase event
+R19.4 -: event forge n36 buttons 42 phase event
+R19.4 -: event forge n37 buttons 41 phase event
+R19.4 -: event forge n38 buttons 39 phase event
+R19.4 -: event forge n39 buttons 39 phase event
+R19.4 -: event forge n40 buttons 39 phase event

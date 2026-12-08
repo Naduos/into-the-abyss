@@ -1,0 +1,183 @@
+R1.1 -: STATE rift 62/62 b0 inc8, dissrapper 60/60 b0 inc0 | Grave Warden 54/54 {} [Groan ], Grave Hexer 27/27 {} [Hex Bolt 7]
+R1.1 dissrapper: play sgmiccheck -> e21 sc=4.5
+R1.1 dissrapper: play sgmiccheck -> e21 sc=4.4
+R1.1 dissrapper: play sgpunchline -> e21 sc=2.2
+R1.1 dissrapper: play sghook -> ranger sc=1.7
+R1.1 dissrapper: play sghook -> ranger sc=1.7
+R1.1 rift: play ra_riftshot -> e21 sc=13.3
+R1.1 rift: play ra_waystone -> ranger sc=14.0
+R1.1 rift: play ar_loosearrow -> e21 sc=6.2
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 rift: play ar_crouch -> ranger sc=3.3
+R1.2 -: STATE rift 62/62 b0 inc0, dissrapper 60/60 b0 inc0 | Grave Warden 19/54 b6 {etaunt:1} [Tombstone Guard ], Grave Hexer 27/27 {} [Bone Curse ]
+R1.2 dissrapper: play sgmiccheck -> e21 sc=3.0
+R1.2 dissrapper: play sgopeningbars -> ranger sc=2.8
+R1.2 rift: play ra_riftshot -> e21 sc=10.5
+R1.2 rift: play ra_shardvolley sc=9.4
+R1.2 rift: play ra_shardfall -> e21 sc=2.0
+R1.2 rift: play ra_measure sc=0.7
+R1.3 -: STATE rift 62/62 b0 inc16, dissrapper 60/60 b0 inc0 | Grave Warden 2/54 b11 {bulwark:20} [Grave Slam 8], Grave Hexer 23/27 {} [Hex Bolt 7]
+R1.3 dissrapper: play sgmiccheck -> e22 sc=5.0
+R1.3 dissrapper: play sgpunchline -> e22 sc=3.9
+R1.3 dissrapper: play sghook -> ranger sc=3.4
+R1.3 dissrapper: play sghook -> ranger sc=2.9
+R1.3 rift: play ra_riftshot -> e22 sc=43.2
+R1.3 rift: play ra_waystone -> singer sc=14.4
+R1.3 rift: play ra_shardfall -> e21 sc=4.7
+R1.3 rift: play ra_riftshot -> e21 sc=7.8
+R1.3 rift: play ar_loosearrow -> e21 sc=277.8
+R1.3 rift: pick ra_crystalmend
+R1.3 dissrapper: pick sgbeef
+R2.3 -: event forge n1 buttons 1 phase event
+R2.3 -: event forge n2 buttons 23 phase event
+R2.3 -: event forge n3 buttons 23 phase event
+R2.3 -: event forge n4 buttons 22 phase event
+R2.3 -: event forge n5 buttons 22 phase event
+R2.3 -: event forge n6 buttons 22 phase event
+R2.3 -: event forge n7 buttons 22 phase event
+R2.3 -: event forge n8 buttons 21 phase event
+R2.3 -: event forge n9 buttons 20 phase event
+R2.3 -: event forge n10 buttons 20 phase event
+R2.3 -: event forge n11 buttons 20 phase event
+R2.3 -: event forge n12 buttons 20 phase event
+R2.3 -: event forge n13 buttons 17 phase event
+R2.3 -: event forge n14 buttons 16 phase event
+R2.3 -: event forge n15 buttons 16 phase event
+R2.3 -: event forge n16 buttons 15 phase event
+R2.3 -: event forge n17 buttons 15 phase event
+R2.3 -: event forge n18 buttons 13 phase event
+R2.3 -: event forge n19 buttons 12 phase event
+R2.3 -: event forge n20 buttons 11 phase event
+R2.3 -: event forge n21 buttons 11 phase event
+R2.3 -: event forge n22 buttons 11 phase event
+R2.3 -: event forge n23 buttons 11 phase event
+R2.3 -: event forge n24 buttons 11 phase event
+R2.3 -: event forge n25 buttons 8 phase event
+R2.3 -: event forge n26 buttons 8 phase event
+R2.3 -: event forge n27 buttons 8 phase event
+R2.3 -: event forge n28 buttons 7 phase event
+R2.3 -: event forge n29 buttons 6 phase event
+R2.3 -: event forge n30 buttons 5 phase event
+R2.3 -: event forge n31 buttons 5 phase event
+R2.3 -: event forge n32 buttons 3 phase event
+R2.3 -: event forge n33 buttons 3 phase event
+R2.3 -: event forge n34 buttons 2 phase event
+R2.3 -: event forge n35 buttons 1 phase event
+R2.3 -: event forge n36 buttons 0 phase event
+R2.3 -: event fallback {"t":"evclick","k":"leave"} pend null
+R3.1 -: STATE rift 62/62 b0 inc0, dissrapper 60/60 b0 inc23 | Crypt Stalker 35/35 {} [Expose Weakness 4], Vampire Lord 150/150 {} [Drain Bite 19]
+R3.1 dissrapper: play sgbeef -> e31 sc=8.9
+R3.1 dissrapper: play sgduck sc=6.6
+R3.1 dissrapper: play sgmiccheck -> e31 sc=5.3
+R3.1 dissrapper: play sgmiccheck -> e31 sc=5.2
+R3.1 dissrapper: play sghook -> ranger sc=1.7
+R3.1 rift: play ra_riftshot -> e31 sc=15.8
+R3.1 rift: play ra_shardvolley sc=10.4
+R3.1 rift: play ar_crouch -> singer sc=8.0
+R3.1 rift: play ra_runeforge sc=4.2
+R3.2 -: STATE rift 58/62 b0 inc27, dissrapper 54/60 b0 inc31 | Crypt Stalker 1/35 {} [Backstab 10], Vampire Lord 146/150 {} [Blood Feast 7]
+R3.2 dissrapper: play sgpunchline -> e31 sc=40.8
+R3.2 dissrapper: play sgduck sc=7.7
+R3.2 dissrapper: play sgduck sc=5.9
+R3.2 dissrapper: play sgopeningbars -> ranger sc=3.2
+R3.2 dissrapper: play sghook -> ranger sc=1.7
+R3.2 rift: play ra_waystone -> singer sc=19.6
+R3.2 rift: play ra_shardfall -> e30 sc=16.2
+R3.2 rift: play ra_crystalward sc=6.8
+R3.2 rift: play ar_loosearrow -> e30 sc=7.4
+R3.2 rift: play ra_measure sc=0.7
+R3.2 rift: play ra_riftshot -> e30 sc=11.0
+R3.3 -: STATE rift 42/62 b0 inc0, dissrapper 54/60 b0 inc0 | Vampire Lord 122/150 {} [Bat Swarm ]
+R3.3 dissrapper: play sgmiccheck -> e30 sc=4.4
+R3.3 dissrapper: play sgpunchline -> e30 sc=3.4
+R3.3 dissrapper: play sghook -> ranger sc=1.7
+R3.3 rift: play ra_riftshot -> e30 sc=10.4
+R3.3 rift: play ar_loosearrow -> e30 sc=6.0
+R3.3 rift: play ra_measure sc=0.6
+R3.3 rift: play ra_shardfall -> e30 sc=3.9
+R3.3 rift: play ra_crystalward sc=0.5
+R3.4 -: STATE rift 42/62 b0 inc21, dissrapper 54/60 b0 inc8 | Vampire Lord 89/150 b16 {witching:1} [Drink Deep 17], Vampire Bat 13/13 {c3summon:1 witching:1} [Swoop 5]
+R3.4 dissrapper: play sgopeningbars -> ranger sc=11.6
+R3.4 dissrapper: play sgbeef -> e30 sc=7.8
+R3.4 dissrapper: play sgmiccheck -> e33 sc=6.4
+R3.4 dissrapper: play sgduck sc=6.2
+R3.4 dissrapper: play sghook -> ranger sc=1.7
+R3.4 rift: play ra_shardvolley sc=34.7
+R3.4 rift: play ra_waystone -> ranger sc=16.7
+R3.4 rift: play ra_riftshot -> e30 sc=11.1
+R3.4 rift: play ra_riftshot -> e30 sc=11.5
+R3.4 rift: play ra_crystalmend -> ranger sc=4.5
+R3.5 -: STATE rift 41/62 b2 inc0, dissrapper 54/60 b0 inc24 | Vampire Lord 99/150 {witching:1 strength:1} [Drain Bite 19]
+R3.5 dissrapper: play sgmiccheck -> e30 sc=11.4
+R3.5 dissrapper: play sgopeningbars -> singer sc=9.5
+R3.5 dissrapper: play sgduck sc=7.5
+R3.5 dissrapper: play sgmiccheck -> e30 sc=6.4
+R3.5 dissrapper: play sghook -> ranger sc=1.7
+R3.5 rift: play ra_shardfall -> e30 sc=14.2
+R3.5 rift: play ar_crouch -> singer sc=8.6
+R3.5 rift: play ar_loosearrow -> e30 sc=9.9
+R3.5 rift: play ra_measure sc=0.7
+R3.5 rift: play ra_waystone -> singer sc=20.8
+R3.6 -: STATE rift 41/62 b0 inc32, dissrapper 51/60 b0 inc32 | Vampire Lord 40/150 {witching:1 strength:1} [Blood Feast 7]
+R3.6 dissrapper: play sgduck sc=11.7
+R3.6 dissrapper: play sgduck sc=9.8
+R3.6 dissrapper: play sgbeef -> e30 sc=8.2
+R3.6 dissrapper: play sgpunchline -> e30 sc=12.4
+R3.6 dissrapper: play sgmiccheck -> e30 sc=7.3
+R3.6 rift: play ar_crouch -> ranger sc=23.9
+R3.6 rift: play ra_crystalmend -> ranger sc=18.6
+R3.6 rift: play ra_riftshot -> e30 sc=20.2
+R3.6 rift: play ra_riftshot -> e30 sc=388.0
+R3.6 rift: pick ra_anchorpoint
+R3.6 dissrapper: pick sgadlib
+R4.6 rift: upgrade ra_crystalmend
+R4.6 dissrapper: upgrade sgbeef
+R5.6 -: event manor n1 buttons 3 phase event
+R5.6 -: event manor n2 buttons 2 phase event
+R5.6 -: event manor n3 buttons 1 phase event
+R5.1 -: STATE rift 36/62 b0 inc6, dissrapper 46/60 b0 inc19 | The Master of the House 215/215 {exposed:1} [Riposte 13], Candle Imp 37/37 {} [Hellsparks 3], Candle Imp 37/37 {} [Hellsparks 3]
+R5.1 dissrapper: play sgduck sc=8.6
+R5.1 dissrapper: play sgopeningbars -> singer sc=5.9
+R5.1 dissrapper: play sgmiccheck -> e40 sc=4.2
+R5.1 dissrapper: play sgmiccheck -> e40 sc=4.3
+R5.1 dissrapper: play sgpunchline -> e40 sc=3.2
+R5.1 rift: play ar_crouch -> ranger sc=9.7
+R5.1 rift: play ra_shardfall -> e40 sc=9.6
+R5.1 rift: play ra_runeforge sc=4.2
+R5.1 rift: play ra_measure sc=0.6
+R5.2 -: STATE rift 36/62 b0 inc33, dissrapper 34/60 b0 inc0 | The Master of the House 189/215 b22 {intangible:1 enGarde:1} [Flurry 9], Candle Imp 37/37 {} [Fire Bolt 6], Candle Imp 37/37 {} [Dark Ward ]
+R5.2 dissrapper: play sgadlib -> e41 sc=11.1
+R5.2 dissrapper: play sgbeef -> e40 sc=8.0
+R5.2 dissrapper: play sgmiccheck -> e41 sc=3.3
+R5.2 dissrapper: play sghook -> ranger sc=1.7
+R5.2 rift: play ra_crystalmend -> ranger sc=39.2
+R5.2 rift: play ra_waystone -> ranger sc=28.4
+R5.2 rift: play ra_riftshot -> e41 sc=14.2
+R5.2 rift: play ar_loosearrow -> e41 sc=5.5
+R5.3 -: STATE rift 16/62 b0 inc31, dissrapper 34/60 b0 inc24 | The Master of the House 189/215 {intangible:1 vulnerable:1 enGarde:1} [Lunge 27], Candle Imp 9/37 {ice:4} [Fire Bolt 6], Candle Imp 37/37 b5 {strength:1} [Hellsparks 3]
+R5.3 dissrapper: play sgduck sc=19.2
+R5.3 dissrapper: play sgadlib -> e41 sc=13.9
+R5.3 dissrapper: play sgmiccheck -> e41 sc=26.6
+R5.3 dissrapper: play sghook -> ranger sc=1.7
+R5.3 dissrapper: play sghook -> ranger sc=1.7
+R5.3 rift: play ra_riftshot -> e42 sc=14.3
+R5.3 rift: play ra_riftshot -> e42 sc=10.8
+R5.3 rift: play ra_crystalmend -> singer sc=10.9
+R5.3 rift: play ra_crystalward sc=8.7
+R5.4 -: STATE rift DEAD, dissrapper 29/60 b0 inc23 | The Master of the House 189/215 {witching:1 exposed:1} [Riposte 13], Candle Imp 20/37 {strength:1 ice:2 witching:1} [Hellsparks 3]
+R5.4 dissrapper: play sgopeningbars -> singer sc=123.4
+R5.4 dissrapper: play sgmiccheck -> e42 sc=38.8
+R5.4 dissrapper: play sgbeef -> e40 sc=13.4
+R5.4 dissrapper: play sgpunchline -> e40 sc=14.2
+R5.4 dissrapper: play sgduck sc=10.5
+R5.5 -: STATE rift DEAD, dissrapper 23/60 b0 inc35 | The Master of the House 117/215 b22 {vulnerable:1 witching:1 intangible:1 enGarde:1} [Flurry 9]
+R5.5 dissrapper: play sgopeningbars -> singer sc=13.9
+R5.5 dissrapper: play sgduck sc=17.2
+R5.5 dissrapper: play sgduck sc=26.8
+R5.5 dissrapper: play sgduck sc=26.7
+R5.6 -: STATE rift DEAD, dissrapper 8/60 b0 inc16 | The Master of the House 117/215 {witching:1 exposed:1} [Riposte 13]
+R5.6 dissrapper: play sgadlib -> e40 sc=17.6
+R5.6 dissrapper: play sgbeef -> e40 sc=13.9
+R5.6 dissrapper: play sgpunchline -> e40 sc=19.4
+R5.6 dissrapper: play sgmiccheck -> e40 sc=10.5
+R5.6 dissrapper: play sgmiccheck -> e40 sc=9.3

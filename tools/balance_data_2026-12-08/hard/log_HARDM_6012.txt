@@ -1,0 +1,129 @@
+R1.1 -: STATE thief 59/60 b0 inc6, rift 61/62 b0 inc0 | Scarab Shieldback 57/57 {burn:1} [Carapace ], Oasis Bloom 21/21 {burn:1} [Thorn 5]
+R1.1 thief: play precision -> e22 sc=12.1
+R1.1 thief: play stab -> e22 sc=32.8
+R1.1 thief: play th2_knucklebones -> e21 sc=4.5
+R1.1 thief: play cointoss sc=2.4
+R1.1 rift: play ra_waystone -> assassin sc=12.6
+R1.1 rift: play ar_loosearrow -> e21 sc=8.0
+R1.1 rift: play ra_shardvolley sc=5.9
+R1.1 rift: play ra_runeforge sc=4.2
+R1.2 -: STATE thief 58/60 b0 inc0, rift 60/62 b0 inc0 | Scarab Shieldback 40/57 b11 {burn:1 bulwark:25} [Click Taunt ]
+R1.2 thief: play th2_knucklebones -> e21 sc=2.4
+R1.2 thief: play th2_rabbitsfoot sc=1.8
+R1.2 thief: play cointoss sc=2.4
+R1.2 thief: play th2_luckydodge -> assassin sc=1.0
+R1.2 rift: play ra_riftshot -> e21 sc=6.0
+R1.2 rift: play ra_riftshot -> e21 sc=6.0
+R1.2 rift: play ar_crouch -> ranger sc=1.1
+R1.2 rift: play ra_measure sc=0.7
+R1.3 -: STATE thief 57/60 b0 inc7, rift 59/62 b0 inc0 | Scarab Shieldback 39/57 b7 {burn:1 etaunt:1} [Pinch 6]
+R1.3 thief: play stab -> e21 sc=8.1
+R1.3 thief: play th2_knucklebones -> e21 sc=8.6
+R1.3 thief: play pickpocket -> e21 sc=3.5
+R1.3 thief: play tcheapshot -> e21 sc=3.2
+R1.3 thief: play cointoss sc=2.4
+R1.3 thief: play th2_rabbitsfoot sc=1.8
+R1.3 rift: play ra_waystone -> assassin sc=19.0
+R1.3 rift: play ra_riftshot -> e21 sc=9.0
+R1.3 rift: play ar_loosearrow -> e21 sc=6.1
+R1.3 rift: play ra_shardvolley sc=4.0
+R1.4 -: STATE thief 55/60 b0 inc0, rift 58/62 b0 inc0 | Scarab Shieldback 5/57 {burn:1} [Carapace ]
+R1.4 thief: play stab -> e21 sc=269.5
+R1.4 thief: pick quicktrade
+R1.4 rift: pick ra_runicresonance
+R2.4 -: event oasis n1 buttons 6 phase event
+R2.4 -: event oasis n2 buttons 6 phase event
+R2.4 -: event oasis n3 buttons 5 phase event
+R2.4 -: event oasis n4 buttons 2 phase event
+R2.1 -: STATE thief 59/60 b0 inc18, rift 61/62 b0 inc9 | Scarab 15/15 {burn:1} [Pinch 5], Scorpion Stinger 36/36 {burn:1} [Impaling Sting 9], Dust Devil 25/25 {burn:1} [Sandblast 4]
+R2.1 thief: play precision -> e31 sc=14.1
+R2.1 thief: play pickpocket -> e31 sc=40.8
+R2.1 thief: play stab -> e32 sc=11.2
+R2.1 rift: play ra_shardvolley sc=32.2
+R2.1 rift: play ra_riftshot -> e30 sc=11.6
+R2.1 rift: play ra_riftshot -> e30 sc=10.9
+R2.1 rift: play ra_runicresonance sc=10.0
+R2.1 rift: play ra_runeforge sc=4.2
+R2.2 -: STATE thief 49/60 b0 inc12, rift 56/62 b0 inc2 | Scorpion Stinger 17/36 {burn:1} [Tail Strike 10]
+R2.2 thief: play evade -> assassin sc=7.8
+R2.2 thief: play th2_luckydodge -> assassin sc=6.1
+R2.2 thief: play tcheapshot -> e30 sc=4.2
+R2.2 thief: play cointoss sc=2.4
+R2.2 thief: play th2_rabbitsfoot sc=1.8
+R2.2 thief: play cointoss sc=2.2
+R2.2 thief: play quicktrade sc=1.2
+R2.2 rift: play ra_waystone -> assassin sc=16.1
+R2.2 rift: play ar_loosearrow -> e30 sc=8.0
+R2.2 rift: play ra_shardfall -> e30 sc=277.2
+R2.2 thief: pick th2_luckydodge
+R2.2 rift: pick ra_anchorpoint
+R3.2 thief: upgrade pickpocket
+R3.2 rift: upgrade ra_runicresonance
+R4.1 -: STATE thief 48/60 b0 inc41, rift 55/62 b0 inc9 | Saguaro Brute 93/93 {burn:1} [Scimitar Cleave 20], Needle Cactus 45/45 {burn:1} [Long Needle 16]
+R4.1 thief: play duckroll -> assassin sc=23.3
+R4.1 thief: play tcheapshot -> e38 sc=14.5
+R4.1 thief: play precision -> e39 sc=10.9
+R4.1 thief: play cointoss sc=2.4
+R4.1 thief: play stab -> e38 sc=7.8
+R4.1 rift: play ra_riftshot -> e38 sc=11.7
+R4.1 rift: play ra_riftshot -> e38 sc=9.6
+R4.1 rift: play ra_shardfall -> e38 sc=14.3
+R4.1 rift: play ra_shardvolley sc=7.5
+R4.1 rift: play ra_runeforge sc=4.2
+R4.2 -: STATE thief 15/60 b0 inc38, rift 45/62 b0 inc0 | Saguaro Brute 52/93 {burn:1} [Flurry 9], Needle Cactus 26/45 {burn:1} [Needle Shot 16]
+R4.2 thief: play pickpocket -> e38 sc=14.6
+R4.2 thief: play th2_knucklebones -> e38 sc=7.2
+R4.2 thief: play th2_luckydodge -> assassin sc=4.5
+R4.2 thief: play th2_luckydodge -> assassin sc=7.3
+R4.2 thief: play evade -> assassin sc=14.1
+R4.2 rift: play ra_waystone -> assassin sc=37.3
+R4.2 rift: play ar_crouch -> assassin sc=33.6
+R4.2 rift: play ra_crystalward sc=21.9
+R4.2 rift: play ra_measure sc=0.7
+R4.2 rift: play ra_runicresonance sc=10.0
+R4.3 -: STATE thief 12/60 b0 inc25, rift 44/62 b0 inc18 | Saguaro Brute 31/93 {burn:1} [Scimitar Cleave 20], Needle Cactus 25/45 {burn:1} [Long Needle 16]
+R4.3 thief: play th2_luckydodge -> assassin sc=17.4
+R4.3 thief: play precision -> e39 sc=11.0
+R4.3 thief: play cointoss sc=2.4
+R4.3 thief: play evade -> assassin sc=18.9
+R4.3 thief: play th2_rabbitsfoot sc=1.8
+R4.3 rift: play ra_waystone -> assassin sc=46.4
+R4.3 rift: play ra_anchorpoint sc=36.5
+R4.3 rift: play ar_crouch -> assassin sc=13.7
+R4.3 rift: play ar_loosearrow -> e39 sc=6.5
+R4.3 rift: play ra_measure sc=0.7
+R4.4 -: STATE thief 9/60 b0 inc46, rift 33/62 b0 inc0 | Saguaro Brute 30/93 {burn:1} [Scimitar Cleave 20], Needle Cactus 4/45 {burn:1} [Needle Shot 16]
+R4.4 thief: play stab -> e39 sc=40.7
+R4.4 thief: play th2_luckydodge -> assassin sc=7.3
+R4.4 thief: play th2_luckydodge -> assassin sc=25.7
+R4.4 thief: play duckroll -> assassin sc=31.0
+R4.4 rift: play ra_shardfall -> e38 sc=23.0
+R4.4 rift: play ra_crystalward sc=11.4
+R4.4 rift: play ra_riftshot -> e38 sc=17.0
+R4.4 rift: play ra_riftshot -> e38 sc=13.9
+R4.4 rift: play ra_shardvolley sc=292.5
+R4.4 thief: pick mug
+R4.4 rift: pick ra_measure
+R5.1 -: STATE thief 10/60 b0 inc76, rift 36/62 b0 inc40 | Mirage Djinn 178/178 {intangible:1 burn:1} [Sandstorm Curse 19], Mirage Djinn 178/178 {intangible:1 burn:1} [Sandstorm Curse 19], Mirage Djinn 178/178 {intangible:1 burn:1} [Sandstorm Curse 19], Mirage Djinn 178/178 {intangible:1 burn:1} [Sandstorm Curse 19]
+R5.1 thief: play mug -> e48 sc=283.1
+R5.1 thief: play precision -> e47 sc=272.4
+R5.1 thief: play duckroll -> ranger sc=18.2
+R5.1 rift: play ra_riftshot -> e46 sc=267.1
+R5.1 rift: play ar_loosearrow -> e45 sc=6.1
+R5.1 rift: play ra_crystalward sc=5.6
+R5.1 rift: play ra_runeforge sc=4.2
+R5.1 rift: play ra_measure sc=0.6
+R5.2 -: STATE thief DEAD, rift 35/62 b0 inc136 | Mirage Djinn 171/178 b11 {intangible:1} [Mirage Strike 34], Mirage Djinn 171/178 b11 {burn:1 intangible:1} [Mirage Strike 34], Mirage Djinn 171/178 b11 {burn:1 intangible:1} [Mirage Strike 34], Mirage Djinn 171/178 b11 {burn:1 intangible:1} [Mirage Strike 34]
+R5.2 rift: play ra_riftshot -> e52 sc=227.7
+R5.2 rift: play ra_shardfall -> e51 sc=223.9
+R5.2 rift: play ra_runicresonance sc=11.6
+R5.2 rift: play ra_waystone -> ranger sc=8.7
+R5.2 rift: play ar_crouch -> ranger sc=2.1
+R5.2 rift: play ra_measure sc=0.7
+R5.3 -: STATE thief DEAD, rift 10/62 b0 inc44 | Mirage Djinn 170/178 {burn:1 intangible:1} [Sand Blast 11], Mirage Djinn 170/178 {burn:1 intangible:1} [Sand Blast 11]
+R5.3 rift: play ra_shardvolley sc=218.5
+R5.3 rift: play ar_crouch -> ranger sc=13.6
+R5.3 rift: play ra_shardfall -> e45 sc=15.3
+R5.3 rift: play ra_riftshot -> e45 sc=14.5
+R5.3 rift: play ar_loosearrow -> e45 sc=9.1
+R5.3 rift: play ra_measure sc=0.7

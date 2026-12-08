@@ -1,0 +1,126 @@
+R1.1 -: STATE druid 68/68 b0 inc3, dreamweaver 66/66 b0 inc16 | Steam Harpooner 29/29 {windUp:4} [Harpoon 10], Tesla Coil 22/22 {windUp:4} [Arc Storm 4]
+R1.1 dreamweaver: play whispers -> e21 sc=12.7
+R1.1 dreamweaver: play dreamseed sc=19.1
+R1.1 druid: play c3_snapjaws -> e21 sc=8.0
+R1.1 druid: play thornwhip -> e21 sc=6.9
+R1.1 druid: play sp_bear -> mage sc=3.1
+R1.2 -: STATE druid 68/68 b0 inc6, dreamweaver 56/66 b0 inc4 | Steam Harpooner 11/29 {windUp:3 dream:6 strength:1} [Scattershot 3], Tesla Coil 19/22 {windUp:3 dream:4 strength:1} [Arc Storm 4]
+R1.2 dreamweaver: play realitybleeds -> e21 sc=17.2
+R1.2 dreamweaver: play eldritchbite -> e22 sc=10.5
+R1.2 dreamweaver: play dw2_afterimage -> e22 sc=2.6
+R1.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=1.6
+R1.2 druid: play arcanepulse -> e22 sc=275.9
+R1.2 druid: pick bloomrenew
+R1.2 dreamweaver: pick bleeddream
+R2.2 druid: upgrade bloomrenew
+R2.2 dreamweaver: upgrade bleeddream
+R3.2 -: event pawn n1 buttons 4 phase event
+R3.2 -: event pawn n2 buttons 14 phase event
+R3.2 -: event pawn n3 buttons 12 phase event
+R3.2 -: event pawn n4 buttons 12 phase event
+R3.2 -: event pawn n5 buttons 11 phase event
+R3.2 -: event pawn n6 buttons 11 phase event
+R3.2 -: event pawn n7 buttons 10 phase event
+R3.2 -: event pawn n8 buttons 11 phase event
+R4.2 -: event tram n1 buttons 3 phase event
+R5.1 -: STATE druid 68/68 b0 inc34, dreamweaver 66/66 b0 inc0 | Brass Golem 59/59 {windUp:4} [Hammer Arm 9], The Great Clock 214/214 {hours:2 windUp:4} [Pendulum Swing 23]
+R5.1 dreamweaver: play pillowfort -> mage sc=11.9
+R5.1 dreamweaver: play abyssalward -> mage sc=7.6
+R5.1 dreamweaver: play realitybleeds -> e29 sc=6.0
+R5.1 druid: play manabarrier -> mage sc=8.1
+R5.1 druid: play arcanepulse -> e29 sc=8.0
+R5.1 druid: play sp_spider -> e30 sc=3.7
+R5.2 -: STATE druid 52/68 b0 inc27, dreamweaver 66/66 b0 inc8 | Brass Golem 56/59 {windUp:3 dream:1 poison:2 strength:1} [Hammer Arm 9], The Great Clock 199/214 {hours:1 windUp:3 dream:3 strength:1} [Cog Spit 14]
+R5.2 dreamweaver: play bleeddream -> e29 sc=33.7
+R5.2 dreamweaver: play whispers -> e30 sc=8.2
+R5.2 dreamweaver: play dw2_afterimage -> e30 sc=9.2
+R5.2 druid: play bloomrenew -> mage sc=19.6
+R5.2 druid: play thornwhip -> e29 sc=9.5
+R5.2 druid: play sp_spider -> e30 sc=3.7
+R5.2 druid: play naturestouch -> mage sc=3.6
+R5.3 -: STATE druid 48/68 b0 inc27, dreamweaver 60/66 b0 inc27 | Brass Golem 47/59 {windUp:2 dream:4 poison:4 strength:2} [Clang! ], The Great Clock 175/214 {hours:0 windUp:2 dream:8 strength:2} [Midnight Toll 34]
+R5.3 dreamweaver: play realitybleeds -> e29 sc=21.4
+R5.3 dreamweaver: play dw2_hazyshelter -> mage sc=8.1
+R5.3 dreamweaver: play dw2_hazyshelter -> mage sc=6.9
+R5.3 dreamweaver: play dw2_afterimage -> e30 sc=2.7
+R5.3 dreamweaver: play dw2_afterimage -> e30 sc=0.6
+R5.3 druid: play bloomrenew -> mage sc=20.6
+R5.3 druid: play manabarrier -> eldritch sc=10.1
+R5.3 druid: play naturestouch -> eldritch sc=7.1
+R5.3 druid: play thornwhip -> e30 sc=6.0
+R5.3 druid: play sp_spider -> e29 sc=3.7
+R5.4 -: STATE druid 42/68 b0 inc0, dreamweaver 44/66 b0 inc0 | Brass Golem 36/59 b6 {windUp:1 dream:7 poison:4 strength:3 etaunt:1} [Brass Bulwark ], The Great Clock 151/214 {hours:2 windUp:1 dream:9 poison:2 strength:3} [Chime ]
+R5.4 dreamweaver: play whispers -> e30 sc=37.5
+R5.4 dreamweaver: play eldritchbite -> e30 sc=5.0
+R5.4 dreamweaver: play dw2_afterimage -> e30 sc=1.2
+R5.4 druid: play naturestouch -> mage sc=7.0
+R5.4 druid: play c3_fawnbless -> eldritch sc=5.4
+R5.4 druid: play c3_fawnbless -> mage sc=5.3
+R5.4 druid: play arcanepulse -> e30 sc=5.1
+R5.4 druid: play sp_spider -> e30 sc=3.7
+R5.5 -: STATE druid 51/68 b0 inc30, dreamweaver 48/66 b0 inc0 | Brass Golem 3/59 b8 {poison:7 strength:4 bulwark:20} [Clang! ], The Great Clock 103/214 b22 {hours:1 poison:1 strength:4} [Pendulum Swing 23]
+R5.5 dreamweaver: play dw2_hazyshelter -> mage sc=9.8
+R5.5 dreamweaver: play dw2_hazyshelter -> mage sc=8.1
+R5.5 dreamweaver: play dreamseed sc=5.4
+R5.5 dreamweaver: play realitybleeds -> e29 sc=3.6
+R5.5 dreamweaver: play dw2_afterimage -> e29 sc=23.8
+R5.5 druid: play naturestouch -> mage sc=7.5
+R5.5 druid: play arcanepulse -> e29 sc=6.7
+R5.5 druid: play c3_fawnbless -> mage sc=5.6
+R5.5 druid: play c3_fawnbless -> mage sc=5.3
+R5.5 druid: play sp_spider -> e29 sc=3.7
+R5.6 -: STATE druid 50/68 b0 inc31, dreamweaver 48/66 b0 inc31 | The Great Clock 98/214 {hours:0 poison:4 strength:4 dream:5} [Midnight Toll 34]
+R5.6 dreamweaver: play pillowfort -> eldritch sc=16.2
+R5.6 dreamweaver: play abyssalward -> mage sc=13.1
+R5.6 dreamweaver: play dw2_hazyshelter -> eldritch sc=9.3
+R5.6 dreamweaver: play dw2_hazyshelter -> mage sc=8.9
+R5.6 dreamweaver: play eldritchbite -> e29 sc=8.0
+R5.6 dreamweaver: play dw2_afterimage -> e29 sc=4.7
+R5.6 druid: play bloomrenew -> eldritch sc=21.1
+R5.6 druid: play manabarrier -> mage sc=11.0
+R5.6 druid: play thornwhip -> e29 sc=9.5
+R5.6 druid: play naturestouch -> mage sc=7.7
+R5.6 druid: play sp_spider -> e29 sc=3.7
+R5.7 -: STATE druid 40/68 b0 inc16, dreamweaver 40/66 b0 inc8 | The Great Clock 70/214 {hours:2 poison:7 strength:4 dream:9} [Cog Spit 14]
+R5.7 dreamweaver: play realitybleeds -> e29 sc=399.2
+R5.7 druid: pick c3_twinfangs
+R5.7 dreamweaver: pick nightterror
+R6.7 -: event arena n1 buttons 3 phase event
+R6.1 -: STATE druid 40/68 b0 inc29, dreamweaver 40/66 b0 inc14 | The Steam Dreadnought 284/284 {windUp:4} [Grind 13], The Grand Marionettist 291/291 {puppetmaster:1 windUp:4} [Tangle 13]
+R6.1 dreamweaver: play pillowfort -> mage sc=23.8
+R6.1 dreamweaver: play nightterror -> e50 sc=46.5
+R6.1 dreamweaver: play dw2_hazyshelter -> mage sc=8.1
+R6.1 druid: play bloomrenew -> mage sc=27.3
+R6.1 druid: play manabarrier -> eldritch sc=8.2
+R6.1 druid: play thornwhip -> e49 sc=6.8
+R6.1 druid: play arcanepulse -> e50 sc=6.8
+R6.1 druid: play sp_spider -> e49 sc=3.7
+R6.2 -: STATE druid 42/68 b0 inc42, dreamweaver 40/66 b0 inc11 | The Steam Dreadnought 274/284 b26 {windUp:3 dream:2 poison:3 strength:1} [Piston Punch 15], The Grand Marionettist 272/291 {puppetmaster:1 windUp:3 dream:5 strength:1} [Jig 26]
+R6.2 dreamweaver: play whispers -> e49 sc=55.8
+R6.2 dreamweaver: play abyssalward -> mage sc=28.1
+R6.2 dreamweaver: play realitybleeds -> e50 sc=19.0
+R6.2 dreamweaver: play dw2_hazyshelter -> mage sc=16.1
+R6.2 druid: play c3_twinfangs -> e50 sc=17.6
+R6.2 druid: play naturestouch -> mage sc=14.1
+R6.2 druid: play c3_fawnbless -> mage sc=7.7
+R6.2 druid: play sp_spider -> e49 sc=3.7
+R6.3 -: STATE druid 24/68 b0 inc51, dreamweaver 32/66 b0 inc22 | The Steam Dreadnought 268/284 {windUp:2 dream:4 poison:5 strength:2} [Steamroll 26], The Grand Marionettist 232/291 b15 {puppetmaster:1 windUp:2 dream:9 poison:5 strength:2} [Curtain Call ]
+R6.3 dreamweaver: play pillowfort -> eldritch sc=65.2
+R6.3 dreamweaver: play bleeddream -> e49 sc=18.6
+R6.3 dreamweaver: play abyssalward -> eldritch sc=8.2
+R6.3 druid: play c3_twinfangs -> e49 sc=20.1
+R6.3 druid: play calldeer sc=16.7
+R6.3 druid: play naturestouch -> mage sc=16.2
+R6.3 druid: play c3_fawnbless -> mage sc=23.1
+R6.3 druid: play manabarrier -> mage sc=27.2
+R6.3 druid: play sp_deer -> mage sc=15.3
+R6.3 druid: play sp_spider -> e49 sc=3.7
+R6.4 -: STATE druid 9/68 b0 inc53, dreamweaver 31/66 b0 inc53 | The Steam Dreadnought 224/284 {windUp:1 dream:8 poison:13 strength:3 vulnerable:1} [Full Steam! 23], The Grand Marionettist 169/291 {puppetmaster:1 windUp:1 poison:4 strength:3} [Tangle 13]
+R6.4 dreamweaver: play nightterror -> e49 sc=62.6
+R6.4 dreamweaver: play realitybleeds -> e49 sc=9.0
+R6.4 dreamweaver: play dreamseed sc=25.2
+R6.4 druid: play arcanepulse -> e49 sc=9.4
+R6.4 druid: play thornwhip -> e49 sc=9.4
+R6.4 druid: play naturestouch -> eldritch sc=5.2
+R6.4 druid: play c3_fawnbless -> eldritch sc=9.7
+R6.4 druid: play sp_deer -> eldritch sc=10.3

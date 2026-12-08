@@ -1,0 +1,252 @@
+R1.1 -: STATE knockout 60/60 b0 inc14, assassin 60/60 b0 inc5 | Magma Golem 30/30 {} [Eruption 4], Earthcaller 34/34 {} [Stone Spike 8]
+R1.1 knockout: play ironjaw sc=4.2
+R1.1 knockout: play mouthguard sc=4.8
+R1.1 knockout: play provoke sc=2.3
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 assassin: play stab -> e24 sc=9.0
+R1.1 assassin: play shadowstep sc=6.0
+R1.1 assassin: play throatslit -> e24 sc=46.6
+R1.2 -: STATE knockout 55/60 b0 inc0, assassin 60/60 b0 inc0 | Earthcaller 34/34 {} [Call Pebbles ]
+R1.2 knockout: play ko_again sc=16.7
+R1.2 knockout: play mouthguard sc=5.2
+R1.2 knockout: play grit sc=2.1
+R1.2 assassin: play nightblade -> e23 sc=10.5
+R1.2 assassin: play stab -> e23 sc=7.8
+R1.2 assassin: play quickexec sc=5.3
+R1.2 assassin: play fade sc=5.1
+R1.3 -: STATE knockout 57/60 b0 inc5, assassin 55/60 b0 inc0 | Pebble Golem 12/17 {c3summon:1} [Pebble Taunt ], Earthcaller 1/34 {} [Stone Spike 8]
+R1.3 knockout: play ko_gloves [kF] sc=8.8
+R1.3 knockout: play handwraps sc=2.5
+R1.3 knockout: play ironjaw sc=1.8
+R1.3 assassin: play sq_main sc=311.7
+R1.3 knockout: pick dropguard
+R1.3 assassin: pick umbralcloak
+R2.3 -: event armory n1 buttons 3 phase event
+R2.3 -: event armory n2 buttons 3 phase event
+R3.1 -: STATE knockout 57/60 b0 inc31, assassin 55/60 b0 inc7 | Dwarf Slayer 64/64 {} [Axe Cleave 15], Dwarf Crossbowman 34/34 {} [Armor-Piercing Bolt 12]
+R3.1 knockout: play mouthguard sc=14.0
+R3.1 knockout: play ko_gloves [kG] sc=12.6
+R3.1 knockout: play grit sc=4.7
+R3.1 assassin: play nightblade -> e32 sc=10.5
+R3.1 assassin: play sq_feint sc=7.8
+R3.1 assassin: play shadowstep sc=6.0
+R3.1 assassin: play throatslit -> e33 sc=12.9
+R3.1 assassin: play sq_t_stab sc=4.3
+R3.2 -: STATE knockout 44/60 b0 inc0, assassin 53/60 b0 inc15 | Dwarf Slayer 42/64 {bleed:1} [Battle Shout ], Dwarf Crossbowman 19/34 {} [Quarrel 13]
+R3.2 knockout: play ko_again sc=16.7
+R3.2 knockout: play mouthguard sc=6.2
+R3.2 assassin: play umbralcloak sc=26.6
+R3.3 -: STATE knockout 45/60 b0 inc24, assassin 46/60 b0 inc9 | Dwarf Slayer 41/64 {} [Axe Cleave 15], Dwarf Crossbowman 14/34 {} [Armor-Piercing Bolt 12]
+R3.3 knockout: play mouthguard sc=15.9
+R3.3 knockout: play mouthguard sc=8.1
+R3.3 knockout: play ironjaw sc=1.8
+R3.3 assassin: play nightblade -> e32 sc=11.0
+R3.3 assassin: play throatslit -> e32 sc=77.7
+R3.3 assassin: play shadowstep sc=4.2
+R3.3 assassin: play throatslit -> e33 sc=9.3
+R3.3 assassin: play fade sc=5.1
+R3.4 -: STATE knockout 43/60 b0 inc10, assassin 46/60 b0 inc0 | Dwarf Slayer 19/64 {bleed:1} [Axe Cleave 15]
+R3.4 knockout: play ko_gloves [kF] sc=5.6
+R3.4 knockout: play handwraps sc=2.5
+R3.4 knockout: play grit sc=2.1
+R3.4 assassin: play nightblade -> e33 sc=10.7
+R3.4 assassin: play stab -> e33 sc=308.8
+R3.4 knockout: pick ko_bigtalk
+R3.4 assassin: pick serrated
+R4.4 knockout: upgrade knockout
+R4.4 assassin: upgrade serrated
+R5.1 -: STATE knockout 43/60 b0 inc13, assassin 46/60 b0 inc13 | Obsidian Hexstone 37/37 {} [Cursed Shard ], Granite Titan 256/256 {} [Earthquake 13]
+R5.1 knockout: play mouthguard sc=13.0
+R5.1 knockout: play ko_bigtalk sc=7.1
+R5.1 knockout: play ironjaw sc=6.0
+R5.1 knockout: play grit sc=3.5
+R5.1 assassin: play sq_feint sc=9.3
+R5.1 assassin: play stab -> e40 sc=7.8
+R5.1 assassin: play shadowstep sc=6.0
+R5.2 -: STATE knockout 41/60 b0 inc33, assassin 38/60 b0 inc4 | Obsidian Hexstone 27/37 {} [Shadow Quake 7], Granite Titan 256/256 {} [Titan Fist 29]
+R5.2 knockout: play mouthguard sc=48.2
+R5.2 knockout: play ko_gloves [kF] sc=7.6
+R5.2 knockout: play handwraps sc=2.5
+R5.2 assassin: play serrated sc=11.4
+R5.2 assassin: play sq_cross sc=7.8
+R5.2 assassin: play fade sc=5.1
+R5.2 assassin: play nightblade -> e39 sc=4.7
+R5.2 assassin: play stab -> e40 sc=3.6
+R5.2 assassin: play sq_t_stab sc=1.3
+R5.3 -: STATE knockout 25/61 b0 inc0, assassin 33/60 b0 inc0 | Obsidian Hexstone 15/37 {} [Cursed Shard ], Granite Titan 183/256 {vulnerable:2} [Stone Skin ]
+R5.3 knockout: play ko_again sc=16.7
+R5.3 knockout: play mouthguard sc=8.8
+R5.3 assassin: play stab -> e40 sc=9.0
+R5.3 assassin: play shadowstep sc=6.0
+R5.3 assassin: play quickexec sc=3.3
+R5.4 -: STATE knockout 30/61 b0 inc11, assassin 33/60 b0 inc22 | Obsidian Hexstone 5/37 {} [Shadow Quake 7], Granite Titan 172/256 b29 {vulnerable:1} [Earthquake 13]
+R5.4 knockout: play ko_standing sc=9.7
+R5.4 knockout: play ko_gloves [kF] sc=6.4
+R5.4 knockout: play grit sc=2.1
+R5.4 assassin: play nightblade -> e40 sc=69.7
+R5.4 assassin: play serrated sc=11.3
+R5.4 assassin: play fade sc=5.1
+R5.4 assassin: play throatslit -> e39 sc=3.1
+R5.4 assassin: play sq_t_stab sc=1.0
+R5.5 -: STATE knockout 38/62 b0 inc22, assassin 19/60 b0 inc0 | Granite Titan 42/256 {vulnerable:3 bleed:2} [Titan Fist 29]
+R5.5 knockout: play mouthguard sc=15.3
+R5.5 knockout: play mouthguard sc=10.2
+R5.5 knockout: play handwraps sc=2.5
+R5.5 assassin: play stab -> e39 sc=8.5
+R5.5 assassin: play stab -> e39 sc=6.8
+R5.5 assassin: play sq_main sc=2.3
+R5.5 assassin: play sq_t_stab sc=1.3
+R5.6 -: STATE knockout 23/62 b0 inc0, assassin 14/60 b0 inc0 | Granite Titan 13/256 {vulnerable:2 bleed:1} [Stone Skin ]
+R5.6 knockout: play ko_gloves [kF] sc=8.8
+R5.6 knockout: play ko_bigtalk sc=7.1
+R5.6 knockout: play grit sc=2.1
+R5.6 knockout: play ironjaw sc=1.8
+R5.6 assassin: play serrated sc=20.4
+R5.6 assassin: play sq_t_stab sc=260.1
+R5.6 knockout: pick ko_nails
+R5.6 assassin: pick serrated
+R6.1 -: STATE knockout 23/62 b0 inc0, assassin 14/60 b0 inc10 | Granite Sentinel 73/73 {} [Stone Wall ], Boulder Hurler 46/46 {} [Rolling Boulder 12], Obsidian Hexstone 43/43 {} [Cursed Shard ], Earthcaller 39/39 {} [Call Pebbles ]
+R6.1 knockout: play mouthguard sc=11.9
+R6.1 knockout: play ko_bigtalk sc=7.1
+R6.1 knockout: play ko_nails sc=5.9
+R6.1 assassin: play nightblade -> e51 sc=10.5
+R6.1 assassin: play stab -> e53 sc=7.8
+R6.1 assassin: play throatslit -> e53 sc=5.9
+R6.2 -: STATE knockout 28/62 b0 inc8, assassin 4/60 b0 inc19 | Granite Sentinel 54/73 b12 {bleed:1} [Rumble ], Pebble Golem 25/25 {c3summon:1} [Huddle ], Boulder Hurler 46/46 {} [Rolling Boulder 12], Obsidian Hexstone 43/43 {} [Obsidian Bolt 11], Earthcaller 28/39 {} [Stone Spike 11]
+R6.2 knockout: play mouthguard sc=16.7
+R6.2 knockout: play ko_again sc=14.3
+R6.2 knockout: play grit sc=3.9
+R6.2 assassin: play umbralcloak sc=59.0
+R6.2 assassin: play serrated sc=99.1
+R6.2 assassin: play sq_feint sc=12.9
+R6.3 -: STATE knockout 30/62 b0 inc9, assassin DEAD | Granite Sentinel 53/73 b2 {etaunt:1} [Slab Smash 11], Boulder Hurler 41/46 {} [Gravel Spray 4], Obsidian Hexstone 38/43 {} [Cursed Shard ]
+R6.3 knockout: play ko_again sc=11.9
+R6.3 knockout: play ironjaw sc=6.1
+R6.4 -: STATE knockout 37/63 b0 inc11, assassin DEAD | Boulder Hurler 41/46 {} [Boulder 14], Obsidian Hexstone 38/43 {} [Shadow Quake 7]
+R6.4 knockout: play mouthguard sc=13.3
+R6.4 knockout: play mouthguard sc=8.9
+R6.4 knockout: play handwraps sc=2.5
+R6.4 knockout: play grit sc=2.1
+R6.5 -: STATE knockout 43/63 b0 inc11, assassin DEAD | Boulder Hurler 41/46 {} [Rolling Boulder 12], Obsidian Hexstone 38/43 {} [Obsidian Bolt 11]
+R6.5 knockout: play mouthguard sc=10.6
+R6.5 knockout: play ko_bigtalk sc=8.3
+R6.5 knockout: play ko_gloves [kF] sc=6.4
+R6.6 -: STATE knockout 44/64 b0 inc4, assassin DEAD | Obsidian Hexstone 33/43 {} [Shadow Quake 7]
+R6.6 knockout: play mouthguard sc=9.2
+R6.6 knockout: play grit sc=2.1
+R6.6 knockout: play ironjaw sc=1.8
+R6.7 -: STATE knockout 48/64 b0 inc6, assassin DEAD | Obsidian Hexstone 33/43 {} [Obsidian Bolt 11]
+R6.7 knockout: play ko_again sc=18.9
+R6.7 knockout: play mouthguard sc=7.8
+R6.7 knockout: play ironjaw sc=1.8
+R6.8 -: STATE knockout 50/64 b0 inc4, assassin DEAD | Obsidian Hexstone 33/43 {} [Shadow Quake 7]
+R6.8 knockout: play mouthguard sc=9.2
+R6.8 knockout: play handwraps sc=3.7
+R6.8 knockout: play ko_bigtalk sc=5.7
+R6.8 knockout: pick ko_focus
+R6.8 assassin: skip reward 
+R7.8 knockout: upgrade ko_nails
+R8.8 -: event mine n1 buttons 1 phase event
+R8.8 -: event mine n2 buttons 2 phase event
+R8.8 -: event mine n3 buttons 2 phase event
+R9.1 -: STATE knockout 59/65 b0 inc16, assassin 33/60 b0 inc22 | Granite Sentinel 77/77 {} [Stone Fist 9], Avalanche Golem 77/77 {} [Rockslide 12], Dwarf Slayer 68/68 {} [Axe Cleave 14], Boulder Hurler 43/43 {} [Rolling Boulder 12], Runesmith Cleric 36/36 {} [Hammer Tap 8]
+R9.1 knockout: play ko_again sc=16.7
+R9.1 knockout: play mouthguard sc=9.1
+R9.1 knockout: play grit sc=3.4
+R9.1 assassin: play serrated sc=38.4
+R9.1 assassin: play serrated sc=29.5
+R9.1 assassin: play sq_t_stab sc=28.7
+R9.1 assassin: play nightblade -> e63 sc=15.3
+R9.2 -: STATE knockout 51/65 b0 inc40, assassin 17/60 b0 inc0 | Granite Sentinel 77/77 {} [Slab Smash 11], Avalanche Golem 77/77 {} [Avalanche 17], Dwarf Slayer 68/68 {} [Axe Cleave 14], Boulder Hurler 11/43 {vulnerable:2} [Boulder 14]
+R9.2 knockout: play ironjaw sc=20.8
+R9.2 knockout: play ko_focus -> e64 sc=9.0
+R9.2 knockout: play ko_nails sc=6.6
+R9.2 assassin: play stab -> e63 sc=56.9
+R9.2 assassin: play shadowstep sc=3.0
+R9.2 assassin: play stab -> e64 sc=2.6
+R9.3 -: STATE knockout 44/66 b0 inc22, assassin 12/60 b0 inc0 | Avalanche Golem 72/77 {} [Avalanche 17], Dwarf Slayer 63/68 {} [Axe Cleave 14]
+R9.3 knockout: play mouthguard sc=18.1
+R9.3 knockout: play ko_gloves [kG] sc=11.2
+R9.3 assassin: play serrated sc=29.9
+R9.3 assassin: play sq_t_stab sc=8.3
+R9.3 assassin: play throatslit -> e62 sc=7.9
+R9.3 assassin: play quickexec sc=7.3
+R9.4 -: STATE knockout 45/66 b0 inc11, assassin 12/60 b0 inc9 | Avalanche Golem 72/77 {} [Pummel 8], Dwarf Slayer 14/68 {bleed:2 vulnerable:2} [Hurl Axe 11]
+R9.4 knockout: play ko_again sc=16.7
+R9.4 knockout: play mouthguard sc=10.5
+R9.4 knockout: play grit sc=3.5
+R9.4 assassin: play nightblade -> e62 sc=77.8
+R9.4 assassin: play serrated sc=21.0
+R9.4 assassin: play stab -> e61 sc=9.6
+R9.5 knockout: pick ko_jab
+R9.5 assassin: pick fanblades
+R10.1 -: STATE knockout 54/67 b0 inc0, assassin 12/60 b0 inc16 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 knockout: play dropguard sc=53.8
+R10.1 knockout: play mouthguard sc=15.0
+R10.1 knockout: play ko_focus -> e72 sc=7.8
+R10.1 knockout: play ko_bigtalk sc=7.1
+R10.1 assassin: play serrated sc=33.0
+R10.1 assassin: play serrated sc=20.4
+R10.1 assassin: play nightblade -> e72 sc=13.3
+R10.1 assassin: play sq_t_stab sc=8.3
+R10.2 -: STATE knockout 47/67 b0 inc0, assassin 12/60 b0 inc0 | Vaelor, the Aegis Colossus 276/333 aegis[24,25,25] {koFocused:1 vulnerable:2 aegis:24} [Charging (1/2) ]
+R10.2 knockout: play ko_again sc=13.5
+R10.2 knockout: play ko_nails sc=6.6
+R10.2 knockout: play grit sc=2.1
+R10.2 assassin: play fanblades sc=14.3
+R10.2 assassin: play stab -> e72 sc=7.0
+R10.2 assassin: play sq_main sc=4.7
+R10.3 -: STATE knockout 51/68 b0 inc0, assassin 7/60 b0 inc0 | Vaelor, the Aegis Colossus 202/333 {vulnerable:3 burn:7} [Annihilation Beam 55]
+R10.3 knockout: play ko_jab sc=13.1
+R10.3 knockout: play mouthguard sc=6.1
+R10.3 knockout: play handwraps sc=2.5
+R10.3 assassin: play stab -> e72 sc=12.0
+R10.3 assassin: play stab -> e72 sc=9.6
+R10.3 assassin: play quickexec sc=7.3
+R10.4 -: STATE knockout 56/68 b0 inc34, assassin 7/60 b0 inc0 | Vaelor, the Aegis Colossus 166/333 b67 {vulnerable:4 burn:6} [Shield Bash 20]
+R10.4 knockout: play mouthguard sc=29.9
+R10.4 knockout: play mouthguard sc=11.5
+R10.4 knockout: play ironjaw sc=1.8
+R10.4 assassin: play fanblades sc=15.9
+R10.4 assassin: play throatslit -> e72 sc=5.2
+R10.4 assassin: play fade sc=5.1
+R10.4 assassin: play sq_main sc=3.6
+R10.5 -: STATE knockout 53/68 b0 inc0, assassin 7/60 b0 inc18 | Vaelor, the Aegis Colossus 155/333 {vulnerable:3 burn:5 bleed:1} [Raise Aegis 16]
+R10.5 knockout: play ko_again sc=15.1
+R10.5 knockout: play ko_jab sc=4.3
+R10.5 knockout: play grit sc=2.1
+R10.5 assassin: play umbralcloak sc=82.6
+R10.5 assassin: play fade sc=2.1
+R10.5 knockout: pick ko_megaton
+R10.5 assassin: pick thousandcuts
+R11.5 -: event arena n1 buttons 3 phase event
+R11.1 -: STATE knockout 69/69 b0 inc42, assassin 60/60 b0 inc3 | Piston Brute 98/98 {} [Double Stroke 12], Steam Harpooner 50/50 {} [Scattershot 7], Rivet Gunner 48/48 {} [Rivet Shot 19], Workmaster 56/56 {} [Assemble Drone ]
+R11.1 knockout: play ko_megaton sc=20.0
+R11.1 knockout: play grit sc=4.1
+R11.1 assassin: play serrated sc=40.0
+R11.1 assassin: play serrated sc=32.6
+R11.1 assassin: play sq_t_stab sc=8.3
+R11.1 assassin: play sq_main sc=6.3
+R11.2 -: STATE knockout 44/70 b0 inc28, assassin 57/60 b0 inc22 | Steam Harpooner 50/50 {} [Chain Harpoon 16], Rivet Gunner 39/48 {vulnerable:2} [Through-Rivet 18], Workmaster 2/56 b11 {bleed:1 vulnerable:5} [Tune-Up ], Drone 31/31 {c3summon:1} [Needle Drop 8]
+R11.2 knockout: play ko_nails sc=9.5
+R11.2 knockout: play ko_bigtalk sc=8.3
+R11.2 knockout: play handwraps sc=2.5
+R11.2 knockout: play ko_jab sc=10.7
+R11.2 assassin: play thousandcuts sc=152.4
+R11.3 -: STATE knockout 31/70 b0 inc13, assassin 50/60 b0 inc7 | Steam Harpooner 50/50 {} [Chain Harpoon 16]
+R11.3 knockout: play mouthguard sc=21.5
+R11.3 knockout: play ko_again sc=9.5
+R11.3 assassin: play fanblades sc=17.1
+R11.3 assassin: play stab -> e80 sc=6.6
+R11.3 assassin: play quickexec sc=5.3
+R11.3 knockout: pick ko_overcharge
+R11.3 assassin: pick execfinale
+R12.3 knockout: buy ko_mate
+R12.3 assassin: buy sq_second
+R13.3 -: event fortune n1 buttons 4 phase event
+R13.3 -: event fortune n2 buttons 3 phase event
+R13.3 -: event fortune n3 buttons 3 phase event
+R13.3 -: event fortune n4 buttons 4 phase event
+R13.3 -: event fortune n5 buttons 3 phase event
+R13.3 -: event fortune n6 buttons 2 phase event
+R13.3 -: event fortune n7 buttons 3 phase event

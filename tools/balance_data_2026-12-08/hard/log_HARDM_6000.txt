@@ -1,0 +1,75 @@
+R1.1 -: STATE assassin 59/60 b0 inc0 | Barrel Cactus Guard 23/23 {burn:1} [Spiny Wall ]
+R1.1 assassin: play stab -> e11 sc=8.1
+R1.1 assassin: play stab -> e11 sc=8.1
+R1.1 assassin: play sq_main sc=271.2
+R1.1 assassin: pick phantomform
+R2.1 -: STATE assassin 52/60 b0 inc18 | Saguaro Brute 36/36 {burn:1} [Scimitar Cleave 14]
+R2.1 assassin: play phantomform sc=18.7
+R2.1 assassin: play sq_cross sc=8.4
+R2.1 assassin: play nightblade -> e14 sc=7.4
+R2.1 assassin: play stab -> e14 sc=313.1
+R2.1 assassin: pick sq_cross
+R3.1 -: STATE assassin 51/60 b0 inc8 | Dune Stalker 15/15 {burn:1} [Back Sting 8], Scarab Queen 74/74 {burn:1} [Lay Eggs ]
+R3.1 assassin: play fade sc=11.9
+R3.1 assassin: play stab -> e18 sc=38.7
+R3.1 assassin: play stab -> e17 sc=9.2
+R3.1 assassin: play quickexec sc=9.2
+R3.2 -: STATE assassin 50/60 b0 inc9 | Scarab Queen 49/74 b16 {burn:1} [Acid Spray 9], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ]
+R3.2 assassin: play nightblade -> e21 sc=44.3
+R3.2 assassin: play throatslit -> e20 sc=38.2
+R3.2 assassin: play sq_main sc=38.1
+R3.2 assassin: play sq_cross sc=10.2
+R3.3 -: STATE assassin 46/60 b0 inc16 | Scarab Queen 48/74 {burn:1} [Royal Mandible 10]
+R3.3 assassin: play nightblade -> e17 sc=17.2
+R3.3 assassin: play shadowstep sc=17.0
+R3.3 assassin: play sq_cross sc=9.2
+R3.3 assassin: play sq_cross sc=6.2
+R3.3 assassin: play fade sc=3.9
+R3.4 -: STATE assassin 40/60 b0 inc4 | Scarab Queen 30/74 b23 {burn:1 strength:1} [Lay Eggs ]
+R3.4 assassin: play sq_feint sc=8.2
+R3.4 assassin: play throatslit -> e17 sc=6.7
+R3.4 assassin: play quickexec sc=6.5
+R3.4 assassin: play phantomform sc=6.2
+R3.5 -: STATE assassin 35/60 b0 inc14 | Scarab Queen 27/74 b16 {burn:1 strength:1 bleed:1} [Acid Spray 9], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ]
+R3.5 assassin: play stab -> e26 sc=44.3
+R3.5 assassin: play sq_main sc=38.1
+R3.5 assassin: play sq_cross sc=14.3
+R3.5 assassin: play sq_t_stab sc=38.3
+R3.5 assassin: play sq_cross sc=12.4
+R3.6 -: STATE assassin 31/60 b0 inc20 | Scarab Queen 25/74 {burn:1 strength:1} [Royal Mandible 10]
+R3.6 assassin: play fade sc=29.5
+R3.6 assassin: play sq_feint sc=13.9
+R3.6 assassin: play phantomform sc=3.2
+R3.7 -: STATE assassin 22/60 b0 inc6 | Scarab Queen 24/74 b23 {burn:1 strength:2} [Lay Eggs ]
+R3.7 assassin: play nightblade -> e17 sc=11.7
+R3.7 assassin: play stab -> e17 sc=8.4
+R3.7 assassin: play throatslit -> e17 sc=9.5
+R3.7 assassin: play sq_t_stab sc=4.3
+R3.7 assassin: play sq_t_stab sc=4.3
+R3.8 -: STATE assassin 15/60 b0 inc18 | Scarab Queen 2/74 b16 {burn:1 strength:2 bleed:1} [Acid Spray 9], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ]
+R3.8 assassin: play sq_main sc=44.1
+R3.8 assassin: play sq_t_stab sc=38.3
+R3.8 assassin: play sq_t_stab sc=38.3
+R3.8 assassin: play sq_cross sc=32.8
+R3.8 assassin: play sq_feint sc=30.1
+R3.9 assassin: pick deathblossom
+R5.1 -: STATE assassin 25/60 b0 inc20 | Needle Cactus 25/25 {burn:1} [Long Needle 15]
+R5.1 assassin: play sq_feint sc=27.6
+R5.1 assassin: play throatslit -> e37 sc=9.1
+R5.1 assassin: play stab -> e37 sc=5.5
+R5.1 assassin: play sq_t_stab sc=341.9
+R5.1 assassin: pick sq_main
+R7.1 -: STATE assassin 42/60 b0 inc45 | Mirage Djinn 74/74 {intangible:1} [Sandstorm Curse 15], Colossal Sandworm 106/106 {burn:1} [Burrow ], Mirage Djinn 74/74 {intangible:1 burn:1} [Sandstorm Curse 15], Mirage Djinn 74/74 {intangible:1 burn:1} [Sandstorm Curse 15]
+R7.1 assassin: play nightblade -> e43 sc=183.8
+R7.1 assassin: play sq_cross sc=19.7
+R7.1 assassin: play shadowstep sc=4.8
+R7.1 assassin: play sq_cross sc=14.3
+R7.1 assassin: play fade sc=3.9
+R7.2 -: STATE assassin 33/60 b0 inc140 | Colossal Sandworm 105/106 b20 {burn:1 intangible:1} [Emerge & Devour 24], Mirage Djinn 73/74 b12 {burn:1 intangible:1} [Mirage Strike 27], Mirage Djinn 73/74 b12 {burn:1 intangible:1} [Mirage Strike 27], Mirage Djinn 73/74 b12 {burn:1 intangible:1} [Mirage Strike 27]
+R7.2 assassin: play deathblossom sc=309.0
+R7.2 assassin: play sq_feint sc=26.8
+R7.3 -: STATE assassin 3/60 b0 inc43 | Colossal Sandworm 106/106 {burn:1} [Sand Quake 19], Mirage Djinn 72/74 {burn:1} [Sand Blast 12]
+R7.3 assassin: play throatslit -> e41 sc=13.5
+R7.3 assassin: play stab -> e42 sc=10.2
+R7.3 assassin: play sq_main sc=6.1
+R7.3 assassin: play sq_t_stab sc=4.3

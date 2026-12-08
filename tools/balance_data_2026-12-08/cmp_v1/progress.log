@@ -1,0 +1,151 @@
+06:14:32 seed6000 step100 room9 7.7s/100 total 8s
+06:14:33 seed6000 fertig: 115 Schritte, Raum 10, lost, 9s
+06:14:46 seed6001 step100 room3 7.4s/100 total 7s
+06:14:54 seed6001 step200 room6 8.3s/100 total 16s
+06:15:02 seed6001 step300 room8 8.4s/100 total 24s
+06:15:10 seed6001 step400 room10 7.6s/100 total 32s
+06:15:11 seed6001 fertig: 405 Schritte, Raum 10, lost, 33s
+06:15:24 seed6002 step100 room4 7.7s/100 total 8s
+06:15:31 seed6002 step200 room6 7.2s/100 total 15s
+06:15:39 seed6002 step300 room8 7.1s/100 total 22s
+06:15:49 seed6002 step400 room9 10.7s/100 total 33s
+06:15:58 seed6002 step500 room10 8.6s/100 total 41s
+06:15:59 seed6002 fertig: 518 Schritte, Raum 10, lost, 42s
+06:16:12 seed6003 step100 room3 8.3s/100 total 8s
+06:16:16 seed6003 step200 room4 4.5s/100 total 13s
+06:16:21 seed6003 step300 room6 4.9s/100 total 18s
+06:16:26 seed6003 step400 room8 4.7s/100 total 22s
+06:16:30 seed6003 step500 room10 4.0s/100 total 26s
+06:16:31 seed6003 fertig: 523 Schritte, Raum 10, lost, 28s
+06:16:40 seed6004 step100 room2 5.6s/100 total 6s
+06:16:48 seed6004 step200 room4 8.2s/100 total 14s
+06:16:57 seed6004 step300 room5 8.7s/100 total 22s
+06:17:02 seed6004 step400 room10 4.8s/100 total 27s
+06:17:09 seed6004 step500 room10 7.6s/100 total 35s
+06:17:17 seed6004 step600 room10 8.0s/100 total 43s
+06:17:19 seed6004 fertig: 622 Schritte, Raum 10, lost, 44s
+06:17:27 seed6005 step100 room6 4.9s/100 total 5s
+06:17:31 seed6005 step200 room14 4.4s/100 total 9s
+06:17:34 seed6005 fertig: 259 Schritte, Raum 17, lost, 12s
+06:17:40 seed6006 step100 room3 2.3s/100 total 2s
+06:17:42 seed6006 step200 room8 1.9s/100 total 4s
+06:17:45 seed6006 fertig: 287 Schritte, Raum 10, lost, 8s
+06:17:52 seed6007 step100 room4 3.8s/100 total 4s
+06:17:59 seed6007 step200 room5 6.7s/100 total 11s
+06:18:05 seed6007 step300 room8 5.8s/100 total 16s
+06:18:09 seed6007 step400 room10 3.9s/100 total 20s
+06:18:15 seed6007 step500 room14 5.9s/100 total 26s
+06:18:20 seed6007 step600 room18 5.5s/100 total 32s
+06:18:27 seed6007 step700 room21 6.5s/100 total 38s
+06:18:32 seed6007 fertig: 780 Schritte, Raum 24, lost, 44s
+06:18:43 seed6008 step100 room2 7.6s/100 total 8s
+06:18:49 seed6008 step200 room3 5.3s/100 total 13s
+06:18:54 seed6008 step300 room4 5.2s/100 total 18s
+06:19:05 seed6008 step400 room7 11.1s/100 total 29s
+06:19:11 seed6008 step500 room8 6.3s/100 total 35s
+06:19:16 seed6008 step600 room8 5.2s/100 total 41s
+06:19:20 seed6008 step700 room9 3.9s/100 total 45s
+06:19:24 seed6008 fertig: 778 Schritte, Raum 10, lost, 48s
+06:19:36 seed6009 step100 room1 8.2s/100 total 8s
+06:19:41 seed6009 step200 room2 4.8s/100 total 13s
+06:19:45 seed6009 step300 room3 4.5s/100 total 17s
+06:19:50 seed6009 step400 room4 4.5s/100 total 22s
+06:19:54 seed6009 step500 room4 4.3s/100 total 26s
+06:19:58 seed6009 step600 room6 3.7s/100 total 30s
+06:20:02 seed6009 step700 room7 4.4s/100 total 34s
+06:20:07 seed6009 step800 room7 5.3s/100 total 40s
+06:20:12 seed6009 step900 room9 4.1s/100 total 44s
+06:20:17 seed6009 step1000 room10 5.3s/100 total 49s
+06:20:22 seed6009 step1100 room10 5.4s/100 total 55s
+06:20:28 seed6009 step1200 room10 5.3s/100 total 60s
+06:20:46 seed6009 step1300 room13 18.8s/100 total 79s
+06:20:53 seed6009 step1400 room13 7.1s/100 total 86s
+06:21:01 seed6009 step1500 room14 7.6s/100 total 93s
+06:21:09 seed6009 step1600 room15 7.8s/100 total 101s
+06:21:38 seed6009 step1700 room18 29.5s/100 total 131s
+06:21:47 seed6009 step1800 room20 8.6s/100 total 139s
+06:21:59 seed6009 step1900 room20 11.8s/100 total 151s
+06:22:18 seed6009 step2000 room22 19.3s/100 total 170s
+06:22:29 seed6009 step2100 room24 11.1s/100 total 181s
+06:22:41 seed6009 step2200 room25 11.6s/100 total 193s
+06:22:55 seed6009 step2300 room27 14.2s/100 total 207s
+06:23:13 seed6009 step2400 room28 18.5s/100 total 226s
+06:23:27 seed6009 step2500 room28 13.5s/100 total 239s
+06:23:27 seed6009 fertig: 2509 Schritte, Raum 28, event, 240s
+06:23:37 seed6010 fertig: 81 Schritte, Raum 5, lost, 5s
+06:23:49 seed6011 step100 room4 7.2s/100 total 7s
+06:24:03 seed6011 step200 room8 13.8s/100 total 21s
+06:24:14 seed6011 step300 room10 11.2s/100 total 32s
+06:24:16 seed6011 fertig: 317 Schritte, Raum 10, lost, 34s
+06:24:33 seed6012 step100 room4 10.2s/100 total 10s
+06:24:39 seed6012 step200 room5 5.2s/100 total 15s
+06:24:45 seed6012 step300 room7 6.0s/100 total 21s
+06:24:54 seed6012 step400 room10 8.9s/100 total 30s
+06:24:56 seed6012 fertig: 426 Schritte, Raum 10, lost, 33s
+06:25:32 seed6013 step100 room3 29.8s/100 total 30s
+06:25:46 seed6013 step200 room5 13.6s/100 total 43s
+06:25:59 seed6013 step300 room6 12.7s/100 total 56s
+06:26:10 seed6013 step400 room8 11.3s/100 total 68s
+06:26:24 seed6013 step500 room9 13.7s/100 total 81s
+06:26:38 seed6013 step600 room10 14.4s/100 total 96s
+06:26:50 seed6013 step700 room12 11.7s/100 total 107s
+06:27:03 seed6013 step800 room15 13.5s/100 total 121s
+06:27:12 seed6013 step900 room16 9.1s/100 total 130s
+06:27:24 seed6013 step1000 room18 12.1s/100 total 142s
+06:27:32 seed6013 step1100 room20 7.8s/100 total 150s
+06:27:40 seed6013 step1200 room20 7.9s/100 total 158s
+06:27:41 seed6013 fertig: 1216 Schritte, Raum 20, lost, 159s
+06:27:51 seed6014 step100 room2 6.0s/100 total 6s
+06:28:08 seed6014 step200 room4 16.7s/100 total 23s
+06:28:14 seed6014 step300 room4 6.2s/100 total 29s
+06:28:25 seed6014 step400 room5 10.6s/100 total 39s
+06:28:38 seed6014 step500 room5 13.0s/100 total 52s
+06:29:00 seed6014 step600 room6 22.9s/100 total 75s
+06:29:12 seed6014 step700 room6 11.9s/100 total 87s
+06:29:26 seed6014 step800 room7 13.4s/100 total 101s
+06:29:42 seed6014 step900 room9 16.2s/100 total 117s
+06:30:01 seed6014 step1000 room10 19.2s/100 total 136s
+06:30:15 seed6014 step1100 room10 13.6s/100 total 150s
+06:30:28 seed6014 step1200 room12 13.1s/100 total 163s
+06:30:41 seed6014 step1300 room12 13.0s/100 total 176s
+06:30:54 seed6014 step1400 room15 13.4s/100 total 189s
+06:31:05 seed6014 step1500 room17 10.4s/100 total 200s
+06:31:13 seed6014 step1600 room20 8.1s/100 total 208s
+06:31:20 seed6014 fertig: 1658 Schritte, Raum 20, lost, 215s
+06:31:31 seed6015 step100 room7 6.0s/100 total 6s
+06:31:32 seed6015 fertig: 123 Schritte, Raum 8, lost, 8s
+06:31:43 seed6016 step100 room3 6.7s/100 total 7s
+06:31:56 seed6016 step200 room5 12.9s/100 total 20s
+06:32:13 seed6016 step300 room8 17.4s/100 total 37s
+06:32:32 seed6016 step400 room10 19.1s/100 total 56s
+06:32:39 seed6016 step500 room11 6.9s/100 total 63s
+06:32:54 seed6016 step600 room13 14.3s/100 total 77s
+06:33:09 seed6016 step700 room16 15.3s/100 total 93s
+06:33:28 seed6016 step800 room18 19.2s/100 total 112s
+06:33:49 seed6016 step900 room20 20.5s/100 total 132s
+06:34:29 seed6016 step1000 room24 39.7s/100 total 172s
+06:34:57 seed6016 step1100 room27 28.3s/100 total 200s
+06:35:18 seed6016 step1200 room29 20.8s/100 total 221s
+06:35:50 seed6016 step1300 room30 32.8s/100 total 254s
+06:36:36 seed6016 step1400 room34 45.9s/100 total 300s
+06:37:08 seed6016 step1500 room37 31.6s/100 total 332s
+06:37:28 seed6016 fertig: 1576 Schritte, Raum 38, lost, 352s
+06:37:45 seed6017 step100 room4 8.9s/100 total 9s
+06:37:56 seed6017 step200 room6 10.6s/100 total 19s
+06:38:05 seed6017 step300 room10 9.3s/100 total 29s
+06:38:05 seed6017 fertig: 301 Schritte, Raum 10, lost, 29s
+06:38:28 seed6018 step100 room2 16.2s/100 total 16s
+06:38:40 seed6018 step200 room4 11.6s/100 total 28s
+06:38:50 seed6018 step300 room5 10.6s/100 total 38s
+06:39:03 seed6018 step400 room6 12.9s/100 total 51s
+06:39:16 seed6018 step500 room9 12.2s/100 total 63s
+06:39:25 seed6018 step600 room10 9.2s/100 total 73s
+06:39:35 seed6018 step700 room10 9.8s/100 total 82s
+06:39:35 seed6018 fertig: 703 Schritte, Raum 10, lost, 83s
+06:39:56 seed6019 step100 room2 15.4s/100 total 15s
+06:40:20 seed6019 step200 room3 24.2s/100 total 40s
+06:40:41 seed6019 step300 room4 20.1s/100 total 60s
+06:41:48 seed6019 step400 room8 67.0s/100 total 127s
+06:41:59 seed6019 step500 room9 11.3s/100 total 138s
+06:42:10 seed6019 step600 room10 11.4s/100 total 150s
+06:42:18 seed6019 fertig: 642 Schritte, Raum 10, lost, 157s

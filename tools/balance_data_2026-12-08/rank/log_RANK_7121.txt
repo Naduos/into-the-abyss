@@ -1,0 +1,394 @@
+R1.1 -: STATE deathbringer 60/60 b0 inc8, druid 68/68 b0 inc4 | Bone Bulwark 49/49 {} [Shield Wall ], Blood Bat 44/44 {} [Impale 7]
+R1.1 deathbringer: play stab -> e21 sc=9.0
+R1.1 deathbringer: play taintneedle -> e21 sc=5.7
+R1.1 deathbringer: play evade -> assassin sc=4.6
+R1.1 deathbringer: play toxicmist sc=4.4
+R1.1 deathbringer: play db2_poxcloak sc=2.3
+R1.1 druid: play c3_ursswipe -> e21 sc=7.0
+R1.1 druid: play arcanepulse -> e21 sc=7.0
+R1.1 druid: play sp_spider -> e21 sc=4.9
+R1.1 druid: play c3_illomen -> e21 sc=4.4
+R1.2 -: STATE deathbringer 60/60 b0 inc10, druid 64/68 b0 inc0 | Bone Bulwark 13/49 b12 {poison:9 dbVir:5 dbInfect:2 vulnerable:1} [Rattle ], Blood Bat 42/44 {poison:1} [Dive 9]
+R1.2 deathbringer: play stab -> e22 sc=9.0
+R1.2 deathbringer: play taintneedle -> e22 sc=5.7
+R1.2 deathbringer: play toxiccut -> e22 sc=5.2
+R1.2 deathbringer: play db2_plaguebite -> e22 sc=3.3
+R1.2 druid: play manabarrier -> assassin sc=7.6
+R1.2 druid: play dbarkskin -> assassin sc=5.1
+R1.2 druid: play sp_spider -> e21 sc=4.9
+R1.2 druid: play naturestouch -> mage sc=3.7
+R1.3 -: STATE deathbringer 60/60 b0 inc14, druid 68/68 b0 inc0 | Bone Bulwark 1/49 b7 {poison:11 dbVir:5 dbInfect:1 etaunt:1} [Bone Bash 7], Blood Bat 16/44 {poison:5 dbVir:4 dbInfect:2} [Blood Frenzy 2]
+R1.3 deathbringer: play stab -> e21 sc=19.9
+R1.3 deathbringer: play taintneedle -> e21 sc=5.7
+R1.3 deathbringer: play db2_poxcloak sc=5.6
+R1.3 druid: play sp_spider -> e22 sc=4.9
+R1.3 druid: play dbarkskin -> assassin sc=2.2
+R1.3 deathbringer: pick db2_patientzero
+R1.3 druid: pick toxicweb
+R2.3 -: event manor n1 buttons 3 phase event
+R2.1 -: STATE deathbringer 60/60 b0 inc10, druid 68/68 b0 inc9 | Phantom Shade 32/32 {} [Haunt 7], Moaning Wraith 24/24 {} [Wail ], Banshee 20/20 {} [Keening 2], Grave Hexer 25/25 {} [Hex Bolt 6]
+R2.1 deathbringer: play toxicmist sc=11.6
+R2.1 deathbringer: play stab -> e30 sc=7.8
+R2.1 deathbringer: play taintneedle -> e30 sc=5.7
+R2.1 deathbringer: play taintneedle -> e30 sc=5.7
+R2.1 deathbringer: play db2_patientzero -> e30 sc=1.1
+R2.1 druid: play callbear sc=10.8
+R2.1 druid: play c3_shroudfeath -> mage sc=6.6
+R2.1 druid: play sp_bear -> assassin sc=4.5
+R2.1 druid: play manabarrier -> assassin sc=0.5
+R2.1 druid: play sp_deer -> assassin sc=0.4
+R2.2 -: STATE deathbringer 60/60 b0 inc6, druid 68/68 b0 inc2 | Phantom Shade 12/32 {poison:7 dbVir:10 dbInfect:2 dbZero:1 intangible:1} [Fade ], Moaning Wraith 22/24 {poison:1} [Chilling Splash 4], Banshee 18/20 {poison:1} [Shriek 3], Grave Hexer 23/25 {poison:1} [Hex Bolt 6]
+R2.2 deathbringer: play db2_poxcloak sc=5.6
+R2.2 deathbringer: play toxiccut -> e31 sc=4.2
+R2.2 deathbringer: play stab -> e31 sc=3.6
+R2.2 druid: play toxicweb sc=35.6
+R2.2 druid: play c3_illomen -> e30 sc=5.6
+R2.2 druid: play arcanepulse -> e31 sc=5.5
+R2.2 druid: play sp_bear -> assassin sc=0.4
+R2.3 -: STATE deathbringer 60/60 b0 inc8, druid 68/68 b0 inc6 | Phantom Shade 11/32 b5 {poison:9 dbVir:13 dbInfect:1 dbZero:1 vulnerable:1} [Shadow Strike 8], Moaning Wraith 7/24 {poison:5} [Wail ], Banshee 14/20 {poison:3} [Spectral Lance 10], Grave Hexer 19/25 {poison:3} [Necrotic Splash 4]
+R2.3 deathbringer: play stab -> e31 sc=17.6
+R2.3 deathbringer: play toxicmist sc=4.4
+R2.3 deathbringer: play db2_plaguebite -> e32 sc=1.2
+R2.3 druid: play toxicweb sc=14.5
+R2.3 druid: play c3_ursswipe -> e33 sc=7.1
+R2.3 druid: play c3_illomen -> e30 sc=5.6
+R2.3 druid: play dbarkskin -> assassin sc=4.8
+R2.3 druid: play sp_bear -> assassin sc=0.4
+R2.3 deathbringer: pick toxicamp
+R2.3 druid: pick circleoflife
+R2.3 -: event manor n2 buttons 2 phase event
+R2.1 -: STATE deathbringer 60/60 b0 inc7, druid 68/68 b0 inc13 | Phantom Shade 39/39 {} [Shadow Strike 10], Moaning Wraith 30/30 {} [Wail ], Banshee 26/26 {} [Shriek 4], Grave Hexer 32/32 {} [Necrotic Splash 5]
+R2.1 deathbringer: play stab -> e48 sc=9.0
+R2.1 deathbringer: play stab -> e48 sc=6.6
+R2.1 deathbringer: play evade -> mage sc=4.9
+R2.1 druid: play toxicweb sc=41.7
+R2.1 druid: play sp_spider -> e51 sc=4.9
+R2.1 druid: play manabarrier -> assassin sc=4.4
+R2.2 -: STATE deathbringer 60/60 b0 inc4, druid 64/68 b0 inc17 | Phantom Shade 16/39 {poison:2 intangible:1} [Soul Rend 4], Moaning Wraith 27/30 {poison:2} [Soul Touch 9], Banshee 23/26 {poison:2} [Keening 2], Grave Hexer 26/32 {poison:5} [Curse of Frailty ]
+R2.2 deathbringer: play toxicmist sc=11.6
+R2.2 deathbringer: play db2_patientzero -> e48 sc=5.9
+R2.2 deathbringer: play taintneedle -> e48 sc=5.7
+R2.2 deathbringer: play toxiccut -> e51 sc=4.2
+R2.2 druid: play callbear sc=20.4
+R2.2 druid: play c3_illomen -> e48 sc=5.6
+R2.2 druid: play sp_spider -> e49 sc=4.9
+R2.2 druid: play sp_bear -> mage sc=4.1
+R2.2 druid: play dbarkskin -> assassin sc=1.0
+R2.3 -: STATE deathbringer 60/60 b0 inc10, druid 52/68 b0 inc9 | Phantom Shade 14/39 {poison:6 ice:4 dbVir:11 dbInfect:2 dbZero:1 vulnerable:1} [Haunt 8], Moaning Wraith 20/30 {poison:6} [Chilling Splash 5], Banshee 19/26 {poison:3} [Shriek 4], Grave Hexer 14/32 {poison:8} [Hex Bolt 7]
+R2.3 deathbringer: play taintneedle -> e48 sc=5.7
+R2.3 deathbringer: play taintneedle -> e48 sc=5.7
+R2.3 deathbringer: play evade -> mage sc=5.6
+R2.3 deathbringer: play toxicamp -> e49 sc=2.6
+R2.3 druid: play circleoflife sc=9.8
+R2.3 druid: play c3_ursswipe -> e50 sc=8.5
+R2.3 druid: play naturestouch -> mage sc=6.0
+R2.3 druid: play sp_bear -> mage sc=2.5
+R2.3 druid: play arcanepulse -> e49 sc=2.3
+R2.3 druid: play naturestouch -> mage sc=0.4
+R2.4 -: STATE deathbringer 50/60 b0 inc0, druid 68/68 b0 inc16 | Phantom Shade 12/39 {poison:11 ice:4 dbVir:13 dbInfect:1 dbZero:1 intangible:1} [Soul Rend 4], Moaning Wraith 4/30 {poison:7} [Wail ], Banshee 11/26 {poison:2} [Spectral Lance 12], Grave Hexer 6/32 {poison:7} [Bone Curse ]
+R2.4 deathbringer: play stab -> e51 sc=23.6
+R2.4 deathbringer: play toxicmist sc=4.6
+R2.4 druid: play toxicweb sc=18.2
+R2.4 druid: play c3_illomen -> e48 sc=4.4
+R2.4 druid: play sp_bear -> assassin sc=2.5
+R2.5 -: STATE deathbringer 50/60 b0 inc0, druid 65/68 b0 inc6 | Phantom Shade 10/39 {poison:41 ice:4 vulnerable:1} [Shadow Strike 10]
+R2.5 druid: play c3_shroudfeath -> mage sc=7.4
+R2.5 druid: play c3_illomen -> e48 sc=5.6
+R2.5 druid: play sp_bear -> assassin sc=0.4
+R2.5 deathbringer: pick pestilence
+R2.5 druid: pick callbear
+R2.5 -: event manor n3 buttons 1 phase event
+R2.1 -: STATE deathbringer 49/60 b0 inc4, druid 65/68 b0 inc15 | The Master of the House 184/184 {exposed:1} [Riposte 11], Candle Imp 26/26 {} [Hellsparks 2], Candle Imp 33/33 {} [Hellsparks 2]
+R2.1 deathbringer: play stab -> e66 sc=10.0
+R2.1 deathbringer: play db2_patientzero -> e66 sc=6.4
+R2.1 deathbringer: play db2_poxcloak sc=5.9
+R2.1 druid: play arcanepulse -> e66 sc=9.0
+R2.1 druid: play naturestouch -> assassin sc=8.2
+R2.1 druid: play c3_shroudfeath -> assassin sc=5.9
+R2.1 druid: play sp_spider -> e66 sc=4.9
+R2.1 druid: play callbear sc=0.4
+R2.1 druid: play sp_bear -> mage sc=3.5
+R2.2 -: STATE deathbringer 56/60 b0 inc26, druid 65/68 b0 inc2 | The Master of the House 158/184 b18 {ice:4 dbVir:11 dbInfect:2 dbZero:1 poison:3 intangible:1 enGarde:1} [Flurry 8], Candle Imp 26/26 {} [Fire Bolt 5], Candle Imp 33/33 {dbVir:3 dbInfect:2} [Fire Bolt 5]
+R2.2 deathbringer: play pestilence sc=34.7
+R2.2 deathbringer: play stab -> e67 sc=6.6
+R2.2 deathbringer: play taintneedle -> e68 sc=5.7
+R2.2 druid: play c3_ursswipe -> e68 sc=14.9
+R2.2 druid: play dbarkskin -> assassin sc=12.1
+R2.2 druid: play circleoflife sc=6.2
+R2.2 druid: play manabarrier -> assassin sc=4.4
+R2.2 druid: play sp_bear -> assassin sc=4.0
+R2.3 -: STATE deathbringer 48/60 b0 inc24, druid 67/68 b0 inc13 | The Master of the House 157/184 {ice:4 dbVir:12 dbInfect:1 dbZero:1 poison:6 intangible:1 enGarde:1} [Lunge 23], Candle Imp 1/26 {poison:3} [Hellsparks 2], Candle Imp 2/33 {dbVir:6 dbInfect:1 poison:6} [Hellsparks 2]
+R2.3 deathbringer: play pestilence sc=28.8
+R2.3 deathbringer: play taintneedle -> e66 sc=9.3
+R2.3 deathbringer: play toxiccut -> e66 sc=2.2
+R2.3 deathbringer: play toxicmist sc=1.4
+R2.3 druid: play toxicweb sc=47.2
+R2.3 druid: play circleoflife sc=8.5
+R2.3 druid: play sp_bear -> assassin sc=5.0
+R2.4 -: STATE deathbringer 46/60 b0 inc0, druid 63/68 b0 inc9 | The Master of the House 151/184 {ice:4 poison:37 burn:2 dbVir:6 dbInfect:1 exposed:1} [Riposte 11]
+R2.4 deathbringer: play stab -> e66 sc=10.3
+R2.4 deathbringer: play evade -> assassin sc=6.0
+R2.4 deathbringer: play db2_poxcloak sc=4.3
+R2.4 deathbringer: play db2_plaguebite -> e66 sc=4.2
+R2.4 druid: play c3_ursswipe -> e66 sc=11.2
+R2.4 druid: play naturestouch -> assassin sc=5.6
+R2.4 druid: play arcanepulse -> e66 sc=1.0
+R2.4 druid: play dbarkskin -> mage sc=5.0
+R2.4 druid: play sp_bear -> mage sc=0.4
+R2.5 -: STATE deathbringer 51/60 b0 inc24, druid 63/68 b0 inc0 | The Master of the House 39/184 b18 {ice:4 poison:36 burn:1 intangible:1 enGarde:1} [Flurry 8]
+R2.5 deathbringer: play toxicmist sc=2.6
+R2.5 druid: play dbarkskin -> assassin sc=12.6
+R2.5 druid: play naturestouch -> assassin sc=9.0
+R2.5 druid: play c3_illomen -> e66 sc=5.6
+R2.5 druid: play sp_bear -> assassin sc=4.1
+R2.6 -: STATE deathbringer 46/60 b0 inc0, druid 63/68 b0 inc9 | The Master of the House 37/184 {ice:4 poison:37 vulnerable:1 exposed:1} [Riposte 11]
+R2.6 deathbringer: play evade -> mage sc=6.7
+R2.6 druid: play circleoflife sc=16.4
+R2.6 druid: play toxicweb sc=14.3
+R2.6 druid: play sp_bear -> assassin sc=0.4
+R2.6 deathbringer: pick pandemic
+R2.6 druid: pick weboflife
+R3.1 -: STATE deathbringer 54/60 b0 inc0, druid 68/68 b0 inc0 | Lich King 157/157 {} [Curse of Ages ], Phylactery 39/39 {} [Holding the soul ]
+R3.1 deathbringer: play stab -> e82 sc=9.0
+R3.1 deathbringer: play taintneedle -> e82 sc=5.7
+R3.1 deathbringer: play toxiccut -> e82 sc=5.2
+R3.1 deathbringer: play toxicmist sc=4.4
+R3.1 deathbringer: play toxicamp -> e82 sc=1.4
+R3.1 druid: play arcanepulse -> e82 sc=10.0
+R3.1 druid: play c3_illomen -> e82 sc=8.8
+R3.1 druid: play circleoflife sc=4.3
+R3.1 druid: play sp_raven sc=2.0
+R3.2 -: STATE deathbringer 60/60 b0 inc18, druid 68/68 b0 inc9 | Lich King 112/157 b15 {poison:8 vulnerable:1} [Soul Burst 18], Phylactery 37/39 {poison:1} [Holding the soul ]
+R3.2 deathbringer: play pestilence sc=29.1
+R3.2 deathbringer: play db2_patientzero -> e82 sc=5.7
+R3.2 deathbringer: play taintneedle -> e82 sc=5.7
+R3.2 druid: play toxicweb sc=45.3
+R3.2 druid: play c3_shroudfeath -> assassin sc=7.3
+R3.2 druid: play callbear sc=4.1
+R3.2 druid: play sp_bear -> mage sc=4.5
+R3.2 druid: play sp_raven sc=2.0
+R3.2 druid: play c3_illomen -> e82 sc=4.4
+R3.3 -: STATE deathbringer 60/60 b0 inc8, druid 67/68 b0 inc8 | Lich King 83/157 {poison:17 vulnerable:2 ice:4 dbVir:11 dbInfect:2 dbZero:1 burn:2} [Frost Nova 11], Phylactery 17/39 {poison:7 burn:2} [Holding the soul ]
+R3.3 deathbringer: play pandemic -> e82 sc=65.9
+R3.3 deathbringer: play db2_plaguebite -> e82 sc=4.9
+R3.3 druid: play weboflife sc=3.2
+R3.3 druid: play callraven sc=1.2
+R3.3 druid: play sp_raven sc=2.0
+R3.3 druid: play sp_bear -> assassin sc=0.4
+R3.4 -: STATE deathbringer 60/60 b0 inc0, druid 68/68 b0 inc0 | Lich King 48/157 {dbVir:4 dbInfect:2 vulnerable:2} [Curse of Ages ], Phylactery 12/39 {poison:19 burn:1} [Holding the soul ]
+R3.4 deathbringer: play taintneedle -> e82 sc=5.7
+R3.4 deathbringer: play toxiccut -> e82 sc=7.4
+R3.4 deathbringer: play taintneedle -> e82 sc=5.7
+R3.4 deathbringer: play toxicamp -> e82 sc=2.6
+R3.4 deathbringer: play toxicmist sc=1.4
+R3.4 druid: play toxicweb sc=17.6
+R3.4 druid: play c3_ursswipe -> e82 sc=12.5
+R3.4 druid: play sp_raven sc=2.0
+R3.4 druid: play arcanepulse -> e82 sc=1.8
+R3.4 deathbringer: pick necrotouch
+R3.4 druid: pick c3_attune
+R4.4 -: event forge n1 buttons 1 phase event
+R4.4 -: event forge n2 buttons 31 phase event
+R4.4 -: event forge n3 buttons 31 phase event
+R4.4 -: event forge n4 buttons 30 phase event
+R4.4 -: event forge n5 buttons 30 phase event
+R4.4 -: event forge n6 buttons 29 phase event
+R4.4 -: event forge n7 buttons 29 phase event
+R4.4 -: event forge n8 buttons 28 phase event
+R4.4 -: event forge n9 buttons 28 phase event
+R4.4 -: event forge n10 buttons 27 phase event
+R4.4 -: event forge n11 buttons 27 phase event
+R4.4 -: event forge n12 buttons 26 phase event
+R4.4 -: event forge n13 buttons 26 phase event
+R4.4 -: event forge n14 buttons 25 phase event
+R4.4 -: event forge n15 buttons 25 phase event
+R4.4 -: event forge n16 buttons 25 phase event
+R4.4 -: event forge n17 buttons 25 phase event
+R4.4 -: event forge n18 buttons 25 phase event
+R4.4 -: event forge n19 buttons 25 phase event
+R4.4 -: event forge n20 buttons 24 phase event
+R4.4 -: event forge n21 buttons 24 phase event
+R4.4 -: event forge n22 buttons 24 phase event
+R4.4 -: event forge n23 buttons 24 phase event
+R4.4 -: event forge n24 buttons 23 phase event
+R4.4 -: event forge n25 buttons 22 phase event
+R4.4 -: event forge n26 buttons 22 phase event
+R4.4 -: event forge n27 buttons 22 phase event
+R4.4 -: event forge n28 buttons 22 phase event
+R4.4 -: event forge n29 buttons 21 phase event
+R4.4 -: event forge n30 buttons 20 phase event
+R4.4 -: event forge n31 buttons 19 phase event
+R4.4 -: event forge n32 buttons 18 phase event
+R4.4 -: event forge n33 buttons 17 phase event
+R4.4 -: event forge n34 buttons 15 phase event
+R4.4 -: event forge n35 buttons 14 phase event
+R4.4 -: event forge n36 buttons 13 phase event
+R4.4 -: event forge n37 buttons 13 phase event
+R4.4 -: event forge n38 buttons 13 phase event
+R4.4 -: event forge n39 buttons 13 phase event
+R4.4 -: event forge n40 buttons 13 phase event
+R5.4 deathbringer: upgrade pandemic
+R5.4 druid: upgrade weboflife
+R6.1 -: STATE deathbringer 60/60 b0 inc19, druid 68/68 b0 inc14 | Ghoul Ravager 83/83 {} [Rend 16], Phantom Shade 54/54 {} [Shadow Strike 14], Blood Acolyte 34/34 {} [Blood Splash 6]
+R6.1 deathbringer: play pestilence sc=48.9
+R6.1 deathbringer: play necrotouch -> e102 sc=11.5
+R6.1 druid: play toxicweb sc=59.0
+R6.1 druid: play arcanepulse -> e103 sc=7.3
+R6.1 druid: play dbarkskin -> assassin sc=6.3
+R6.2 -: STATE deathbringer 58/60 b0 inc21, druid 60/68 b0 inc11 | Ghoul Ravager 52/83 {poison:6 burn:2} [Frenzy 8], Phantom Shade 33/54 {poison:6 burn:2 intangible:1} [Shadow Strike 14], Blood Acolyte 1/34 {poison:12 burn:2} [Bleed 8]
+R6.2 deathbringer: play pandemic -> e103 sc=54.0
+R6.2 deathbringer: play toxiccut -> e102 sc=14.8
+R6.2 druid: play naturestouch -> mage sc=8.8
+R6.2 druid: play c3_illomen -> e103 sc=5.6
+R6.2 druid: play manabarrier -> assassin sc=5.2
+R6.2 druid: play sp_bear -> mage sc=4.7
+R6.3 -: STATE deathbringer 58/60 b0 inc0, druid 59/68 b0 inc11 | Phantom Shade 31/54 {poison:42 burn:1} [Shadow Strike 14]
+R6.3 deathbringer: play taintneedle -> e104 sc=1.7
+R6.3 druid: play circleoflife sc=11.5
+R6.3 druid: play weboflife sc=3.2
+R6.3 druid: play sp_bear -> assassin sc=2.5
+R6.3 deathbringer: pick db2_fleaswarm
+R6.3 druid: pick c3_augury
+R7.1 -: STATE deathbringer 60/60 b0 inc0, druid 57/68 b0 inc0 | Grave Warden 76/76 {} [Tombstone Guard ], Bone Bulwark 64/64 {} [Shield Wall ], Grave Hexer 36/36 {} [Bone Curse ], Bat Matriarch 40/40 {} [Call the Swarm ]
+R7.1 deathbringer: play stab -> e113 sc=9.0
+R7.1 deathbringer: play stab -> e113 sc=6.6
+R7.1 deathbringer: play toxiccut -> e113 sc=2.2
+R7.1 druid: play toxicweb sc=44.2
+R7.1 druid: play naturestouch -> mage sc=6.2
+R7.1 druid: play c3_augury sc=3.4
+R7.1 druid: play c3_ursswipe -> e113 sc=11.8
+R7.1 druid: play sp_raven sc=2.0
+R7.2 -: STATE deathbringer 60/60 b0 inc18, druid 64/68 b0 inc13 | Grave Warden 35/76 b10 {poison:2 burn:2 bulwark:20} [Tombstone Guard ], Bone Bulwark 58/64 b12 {poison:2 burn:2} [Bone Bash 10], Grave Hexer 30/36 {poison:2 burn:2} [Hex Bolt 9], Bat Matriarch 34/40 {poison:2 burn:2} [Swoop 12], Vampire Bat 21/21 {c3summon:1} [Swoop 7]
+R7.2 deathbringer: play pestilence sc=75.6
+R7.2 deathbringer: play toxicmist sc=13.4
+R7.2 deathbringer: play taintneedle -> e112 sc=5.7
+R7.2 deathbringer: play db2_poxcloak sc=4.3
+R7.2 druid: play weboflife sc=11.4
+R7.2 druid: play c3_illomen -> e113 sc=7.6
+R7.2 druid: play callbear sc=25.7
+R7.2 druid: play dbarkskin -> assassin sc=5.6
+R7.2 druid: play sp_raven sc=2.0
+R7.3 -: STATE deathbringer 58/60 b0 inc17, druid 60/68 b0 inc3 | Grave Warden 21/76 b10 {poison:7 burn:1 dbVir:3 dbInfect:2 vulnerable:1 bulwark:20} [Grave Slam 12], Bone Bulwark 48/64 {poison:7 burn:1} [Shield Wall ], Grave Hexer 9/36 {poison:7 burn:1} [Bone Curse ], Bat Matriarch 9/40 {poison:10 burn:1} [Swoop 12], Vampire Bat 4/21 {c3summon:1 poison:5} [Swoop 7]
+R7.3 deathbringer: play pandemic -> e112 sc=44.4
+R7.3 deathbringer: play db2_plaguebite -> e117 sc=20.3
+R7.3 druid: play c3_ursswipe -> e115 sc=44.8
+R7.3 druid: play dbarkskin -> assassin sc=8.1
+R7.3 druid: play sp_bear -> mage sc=0.4
+R7.3 deathbringer: pick corrode
+R7.3 druid: pick c3_twinfangs
+R8.1 -: STATE deathbringer 60/60 b0 inc0, druid 68/68 b0 inc13 | Raised Bones 30/30 {c3summon:1} [Bone Claw 7], Rotting Crossbowman 37/37 {} [Heavy Bolt 13], Necromancer 159/159 {} [Raise Dead ]
+R8.1 deathbringer: play necrotouch -> e129 sc=13.9
+R8.1 deathbringer: play stab -> e129 sc=6.6
+R8.1 deathbringer: play taintneedle -> e129 sc=5.7
+R8.1 deathbringer: play db2_plaguebite -> e128 sc=3.2
+R8.1 druid: play sp_wolf -> e128 sc=24.1
+R8.1 druid: play dbarkskin -> mage sc=6.9
+R8.1 druid: play c3_illomen -> e129 sc=5.6
+R8.2 -: STATE deathbringer 60/60 b0 inc43, druid 65/68 b0 inc7 | Raised Bones 1/30 {c3summon:1 poison:8 vulnerable:1} [Rattle Rush 4], Raised Bones 30/30 {c3summon:1} [Rattle Rush 4], Rotting Crossbowman 30/37 {dbVir:5 dbInfect:2} [Bolt 13], Necromancer 159/159 b16 {} [Soul Drain 14]
+R8.2 deathbringer: play corrode -> e127 sc=29.7
+R8.2 deathbringer: play toxicmist sc=8.9
+R8.2 deathbringer: play evade -> assassin sc=7.9
+R8.2 deathbringer: play taintneedle -> e131 sc=5.7
+R8.2 deathbringer: play toxiccut -> e131 sc=5.2
+R8.2 druid: play sp_wolf -> e127 sc=36.1
+R8.2 druid: play callbear sc=21.9
+R8.2 druid: play arcanepulse -> e129 sc=10.9
+R8.2 druid: play weboflife sc=10.2
+R8.2 druid: play sp_bear -> assassin sc=4.3
+R8.2 druid: play naturestouch -> mage sc=1.5
+R8.3 -: STATE deathbringer 40/60 b0 inc0, druid 68/68 b0 inc10 | Raised Bones 8/30 {c3summon:1 poison:16} [Bone Guard ], Rotting Crossbowman 28/37 {dbVir:5 dbInfect:1 poison:1} [Bolt 13], Necromancer 155/159 {poison:3} [Raise Dead ]
+R8.3 deathbringer: play pandemic -> e127 sc=74.5
+R8.3 deathbringer: play toxicamp -> e127 sc=1.4
+R8.3 druid: play toxicweb sc=11.0
+R8.3 druid: play c3_ursswipe -> e127 sc=9.2
+R8.3 druid: play c3_twinfangs -> e127 sc=5.5
+R8.3 druid: play sp_bear -> mage sc=4.4
+R8.4 -: STATE deathbringer 57/60 b0 inc20, druid 68/68 b0 inc5 | Raised Bones 30/30 {c3summon:1} [Bone Claw 7], Necromancer 49/159 b16 {burn:6 poison:41} [Soul Drain 14]
+R8.4 deathbringer: play stab -> e135 sc=9.0
+R8.4 deathbringer: play db2_patientzero -> e135 sc=4.5
+R8.4 deathbringer: play db2_poxcloak sc=3.6
+R8.4 druid: play c3_illomen -> e135 sc=6.1
+R8.4 druid: play manabarrier -> assassin sc=5.6
+R8.4 druid: play c3_augury sc=1.7
+R8.4 druid: play arcanepulse -> e135 sc=15.5
+R8.5 -: STATE deathbringer 55/60 b0 inc7, druid 63/68 b0 inc0 | Raised Bones 5/30 {c3summon:1 ice:4 dbVir:14 dbInfect:2 dbZero:1 vulnerable:1} [Rattle Rush 4], Necromancer 2/159 {burn:5 poison:40} [Raise Dead ]
+R8.5 deathbringer: play db2_plaguebite -> e127 sc=293.0
+R8.5 deathbringer: pick smokebomb
+R8.5 druid: pick ancientforest
+R9.5 deathbringer: buy necrotouch
+R9.5 druid: buy c3_grz_shelter
+R10.1 -: STATE deathbringer 55/60 b0 inc28, druid 63/68 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 deathbringer: play necrotouch -> e151 sc=20.6
+R10.1 deathbringer: play corrode -> e151 sc=6.4
+R10.1 deathbringer: play taintneedle -> e151 sc=5.7
+R10.1 deathbringer: play db2_plaguebite -> e151 sc=5.3
+R10.1 druid: play dbarkskin -> assassin sc=9.4
+R10.1 druid: play c3_grz_shelter sc=6.3
+R10.1 druid: play sp_spider -> e151 sc=4.9
+R10.1 druid: play naturestouch -> mage sc=3.6
+R10.2 -: STATE deathbringer 44/60 b0 inc20, druid 68/68 b0 inc0 | Malgrath, the Hollow King 277/309 {decree:1 poison:13 dbVir:4 dbInfect:2} [Dread Command 20]
+R10.2 deathbringer: play necrotouch -> e151 sc=17.6
+R10.2 deathbringer: play pestilence sc=11.8
+R10.2 deathbringer: play taintneedle -> e151 sc=9.2
+R10.2 druid: play circleoflife sc=13.0
+R10.2 druid: play c3_ursswipe -> e151 sc=9.8
+R10.2 druid: play arcanepulse -> e151 sc=10.8
+R10.2 druid: play sp_spider -> e151 sc=4.9
+R10.2 druid: play c3_illomen -> e151 sc=4.4
+R10.3 -: STATE deathbringer 36/60 b0 inc38, druid 68/68 b0 inc38 | Malgrath, the Hollow King 206/309 b62 {decree:1 dbVir:9 dbInfect:1 strength:3 decree2:1} [Hellfire 13], Herald of the Crown 40/40 {c3summon:1} [Hellsparks 3], Herald of the Crown 36/36 {c3summon:1} [Hellsparks 3]
+R10.3 deathbringer: play pandemic -> e155 sc=55.0
+R10.3 deathbringer: play db2_poxcloak sc=21.6
+R10.3 druid: play toxicweb sc=128.8
+R10.3 druid: play ancientforest sc=42.8
+R10.3 druid: play sp_spider -> e151 sc=4.9
+R10.4 -: STATE deathbringer 23/60 b0 inc44, druid 51/68 b0 inc24 | Malgrath, the Hollow King 181/309 {decree:1 strength:3 decree2:1 poison:12 burn:2} [Molten Cleave 33], Herald of the Crown 1/40 {c3summon:1 burn:6 dbVir:3 dbInfect:2 poison:2} [Dark Ward ], Herald of the Crown 23/36 {c3summon:1 poison:9 burn:2} [Hellsparks 3]
+R10.4 deathbringer: play toxicmist sc=5.6
+R10.4 deathbringer: play toxicamp -> e151 sc=2.6
+R10.4 druid: play callbear sc=35.3
+R10.4 druid: play c3_ursswipe -> e151 sc=13.7
+R10.4 druid: play c3_shroudfeath -> mage sc=8.4
+R10.4 druid: play sp_bear -> mage sc=6.7
+R10.4 druid: play naturestouch -> mage sc=5.2
+R10.4 druid: play sp_spider -> e154 sc=4.9
+R10.5 -: STATE deathbringer DEAD, druid 44/68 b0 inc59 | Malgrath, the Hollow King 139/309 {decree:1 strength:3 decree2:1 poison:15 burn:1} [Royal Execution 13], Herald of the Crown 12/40 {c3summon:1 burn:5 dbVir:3 dbInfect:2 poison:4} [Hellsparks 3], Herald of the Crown 7/36 {c3summon:1 poison:13 burn:1} [Hellsparks 3]
+R10.5 druid: play ancientforest sc=59.8
+R10.5 druid: play c3_grz_shelter sc=52.6
+R10.5 druid: play arcanepulse -> e154 sc=23.4
+R10.5 druid: play sp_bear -> mage sc=16.7
+R10.6 -: STATE deathbringer DEAD, druid 5/68 b0 inc1 | Malgrath, the Hollow King 123/309 {decree:1 strength:3 decree2:1 poison:14} [Call the Shadows ], Herald of the Crown 3/40 {c3summon:1 burn:4 dbVir:3 dbInfect:1 poison:3} [Hellsparks 3]
+R10.6 druid: play circleoflife sc=54.5
+R10.6 druid: play c3_twinfangs -> e155 sc=19.9
+R10.6 druid: play naturestouch -> mage sc=15.1
+R10.6 druid: play sp_bear -> mage sc=0.4
+R10.7 -: STATE deathbringer DEAD, druid 23/68 b0 inc0 | Malgrath, the Hollow King 103/309 b129 {strength:3} [Gathering Doom (Cataclysm next!) ], Herald of the Crown 40/40 {c3summon:1} [Dark Ward ]
+R10.7 druid: play toxicweb sc=19.2
+R10.7 druid: play c3_ursswipe -> e161 sc=7.0
+R10.7 druid: play sp_bear -> mage sc=0.4
+R10.8 -: STATE deathbringer DEAD, druid 22/68 b0 inc41 | Malgrath, the Hollow King 97/309 b54 {strength:6 poison:2 burn:2} [Cataclysm 30], Herald of the Crown 21/40 b6 {c3summon:1 poison:2 burn:2 strength:1} [Fire Bolt 7]
+R10.8 druid: play c3_grz_shelter sc=23.2
+R10.8 druid: play naturestouch -> mage sc=31.4
+R10.8 druid: play sp_bear -> mage sc=35.5
+R10.8 druid: play naturestouch -> mage sc=18.8
+R10.8 druid: play arcanepulse -> e161 sc=7.0
+R10.8 druid: play c3_illomen -> e151 sc=4.4
+R10.9 -: STATE deathbringer DEAD, druid 14/68 b0 inc2 | Malgrath, the Hollow King 102/309 {strength:6 poison:1 burn:1 vulnerable:1} [Gathering Doom (Cataclysm next!) ], Herald of the Crown 13/40 {c3summon:1 poison:1 burn:1 strength:1} [Hellsparks 3]
+R10.9 druid: play circleoflife sc=37.2
+R10.9 druid: play c3_twinfangs -> e151 sc=8.3
+R10.9 druid: play sp_bear -> mage sc=6.4
+R10.10 -: STATE deathbringer DEAD, druid 27/68 b0 inc54 | Malgrath, the Hollow King 90/309 b54 {strength:9} [Cataclysm 30], Herald of the Crown 11/40 {c3summon:1 strength:1} [Fire Bolt 7]
+R10.10 druid: play c3_grz_shelter sc=10.1
+R10.10 druid: play circleoflife sc=39.4
+R10.10 druid: play dbarkskin -> mage sc=46.8
+R10.10 druid: play sp_bear -> mage sc=26.0
+R10.10 druid: play naturestouch -> mage sc=10.3
+R10.11 -: STATE deathbringer DEAD, druid 23/68 b0 inc0 | Malgrath, the Hollow King 102/309 {strength:9} [Gathering Doom (Cataclysm next!) ], Herald of the Crown 11/40 {c3summon:1 strength:1} [Dark Ward ]
+R10.11 druid: play toxicweb sc=19.2
+R10.11 druid: play naturestouch -> mage sc=12.2
+R10.11 druid: play arcanepulse -> e151 sc=6.3
+R10.11 druid: play c3_illomen -> e151 sc=4.4
+R10.11 druid: play sp_bear -> mage sc=0.4
+R10.12 -: STATE deathbringer DEAD, druid 30/68 b0 inc59 | Malgrath, the Hollow King 84/309 b54 {strength:12 poison:2 burn:2 vulnerable:1} [Cataclysm 30], Herald of the Crown 5/40 b6 {c3summon:1 poison:2 burn:2 strength:2} [Fire Bolt 7]
+R10.12 druid: play c3_ursswipe -> e161 sc=45.6
+R10.12 druid: play c3_twinfangs -> e161 sc=42.0
+R10.12 druid: play sp_bear -> mage sc=15.2
+R10.12 druid: play weboflife sc=6.3

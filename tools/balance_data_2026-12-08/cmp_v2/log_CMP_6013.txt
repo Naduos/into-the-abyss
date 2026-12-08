@@ -1,0 +1,800 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc15, celestial 68/68 b0 inc0, popidol 60/60 b0 inc0 | Sawrunner 88/88 {} [Buzzsaw 13], Assembly Line 55/55 {} [Print Drone ]
+R1.1 drunkmaster: play dmx_sober sc=6.2
+R1.1 drunkmaster: play ironjaw sc=6.1
+R1.1 drunkmaster: play hiccupburst [plunder] sc=3.4
+R1.1 popidol: play sgfanwall -> brawler sc=8.1
+R1.1 popidol: play sghighnote -> e32 sc=6.6
+R1.1 popidol: play sgcatchyhook -> e32 sc=3.3
+R1.1 popidol: play sgwarmup sc=2.2
+R1.1 popidol: play sgpose -> brawler sc=1.2
+R1.1 celestial: play holyspark -> e32 sc=5.5
+R1.1 celestial: play holyspark -> e32 sc=5.5
+R1.2 -: STATE drunkmaster 80/84 b0 inc24, celestial 68/68 b0 inc3, popidol 60/60 b0 inc3 | Sawrunner 52/88 {poison:1} [Saw Frenzy 4], Assembly Line 51/55 {} [Spark Shower 3], Drone 33/33 {c3summon:1} [Zap 5]
+R1.2 drunkmaster: play drunkenfist [steal] sc=21.5
+R1.2 drunkmaster: play dmoopsie [steal] sc=14.2
+R1.2 drunkmaster: play dmx_rinse sc=9.4
+R1.2 drunkmaster: play grit sc=3.1
+R1.2 popidol: play sgglitter sc=12.7
+R1.2 popidol: play sghighnote -> e31 sc=7.6
+R1.2 popidol: play sgpose -> brawler sc=5.8
+R1.2 popidol: play sgdancestep sc=3.4
+R1.2 popidol: play sgguestspot -> mage sc=0.5
+R1.2 celestial: play starlit -> brawler sc=9.3
+R1.2 celestial: play sacredflame -> e32 sc=6.9
+R1.2 celestial: play manabarrier -> mage sc=4.1
+R1.2 celestial: play guidinglight sc=2.8
+R1.2 celestial: play starlit -> brawler sc=4.8
+R1.2 celestial: play celmend -> brawler sc=5.9
+R1.2 celestial: play celmend -> e32 sc=7.4
+R1.3 -: STATE drunkmaster 84/84 b0 inc25, celestial 68/68 b0 inc5, popidol 60/60 b0 inc3 | Sawrunner 22/88 {} [Saw Frenzy 4], Assembly Line 34/55 {burn:1} [Conveyor Slam 9], Drone 19/33 {c3summon:1} [Needle Drop 4]
+R1.3 drunkmaster: play drunkenfist [steal] sc=35.1
+R1.3 drunkmaster: play dmx_sober sc=16.7
+R1.3 drunkmaster: play sturdybody sc=8.0
+R1.3 drunkmaster: play ironjaw sc=1.5
+R1.3 popidol: play sghighnote -> e34 sc=31.7
+R1.3 popidol: play sgcatchyhook -> e32 sc=8.5
+R1.3 drunkmaster: pick dmwannafight
+R1.3 celestial: pick greatermend
+R1.3 popidol: pick sgafterglow
+R2.3 -: event replicator n1 buttons 6 phase event
+R2.3 -: event replicator n2 buttons 16 phase event
+R2.3 -: event replicator n3 buttons 14 phase event
+R2.3 -: event replicator n4 buttons 14 phase event
+R2.3 -: event replicator n5 buttons 3 phase event
+R2.3 -: event replicator n6 buttons 14 phase event
+R3.3 -: event anomaly n1 buttons 1 phase event
+R3.3 -: event anomaly n2 buttons 68 phase event
+R3.3 -: event anomaly n3 buttons 68 phase event
+R3.3 -: event anomaly n4 buttons 66 phase event
+R3.3 -: event anomaly n5 buttons 66 phase event
+R3.3 -: event anomaly n6 buttons 64 phase event
+R3.3 -: event anomaly n7 buttons 64 phase event
+R3.3 -: event anomaly n8 buttons 63 phase event
+R3.3 -: event anomaly n9 buttons 63 phase event
+R3.3 -: event anomaly n10 buttons 62 phase event
+R3.3 -: event anomaly n11 buttons 62 phase event
+R3.3 -: event anomaly n12 buttons 50 phase event
+R3.3 -: event anomaly n13 buttons 38 phase event
+R3.3 -: event anomaly n14 buttons 38 phase event
+R3.3 -: event anomaly n15 buttons 28 phase event
+R3.3 -: event anomaly n16 buttons 28 phase event
+R3.3 -: event anomaly n17 buttons 27 phase event
+R3.3 -: event anomaly n18 buttons 27 phase event
+R3.3 -: event anomaly n19 buttons 26 phase event
+R3.3 -: event anomaly n20 buttons 26 phase event
+R3.3 -: event anomaly n21 buttons 26 phase event
+R3.3 -: event anomaly n22 buttons 26 phase event
+R3.3 -: event anomaly n23 buttons 26 phase event
+R3.3 -: event anomaly n24 buttons 25 phase event
+R3.3 -: event anomaly n25 buttons 25 phase event
+R3.3 -: event anomaly n26 buttons 25 phase event
+R3.3 -: event anomaly n27 buttons 25 phase event
+R3.3 -: event anomaly n28 buttons 25 phase event
+R3.3 -: event anomaly n29 buttons 24 phase event
+R3.3 -: event anomaly n30 buttons 24 phase event
+R3.3 -: event anomaly n31 buttons 23 phase event
+R3.3 -: event anomaly n32 buttons 21 phase event
+R3.3 -: event anomaly n33 buttons 21 phase event
+R3.3 -: event anomaly n34 buttons 21 phase event
+R3.3 -: event anomaly n35 buttons 20 phase event
+R3.3 -: event anomaly n36 buttons 19 phase event
+R3.3 -: event anomaly n37 buttons 19 phase event
+R3.3 -: event anomaly n38 buttons 18 phase event
+R3.3 -: event anomaly n39 buttons 17 phase event
+R3.3 -: event anomaly n40 buttons 17 phase event
+R5.1 -: STATE drunkmaster 84/84 b0 inc17, celestial 68/68 b0 inc0, popidol 60/60 b0 inc31 | Spring-Heel Stalker 70/70 {} [Spring Leap 14], Tick 186/186 {inSync:1} [Pincer 17], Tock 186/186 {inSync:1} [Pincer 17]
+R5.1 drunkmaster: play dmx_sober sc=5.9
+R5.1 drunkmaster: play dmx_jab sc=29.5
+R5.1 drunkmaster: play grit sc=3.1
+R5.1 drunkmaster: play buddy51 sc=1.5
+R5.1 drunkmaster: play chaser sc=1.7
+R5.1 drunkmaster: play hiccupburst [solo] sc=7.4
+R5.1 popidol: play sgfanwall -> brawler sc=10.6
+R5.1 popidol: play sghighnote -> e55 sc=8.6
+R5.1 popidol: play sgpose -> singer sc=7.4
+R5.1 popidol: play sgstagepres sc=4.5
+R5.1 celestial: play manabarrier -> singer sc=8.3
+R5.1 celestial: play starlit -> brawler sc=5.6
+R5.1 celestial: play holyspark -> e55 sc=4.3
+R5.1 celestial: play guidinglight sc=1.6
+R5.1 celestial: play manabarrier -> singer sc=6.4
+R5.2 -: STATE drunkmaster 75/84 b0 inc0, celestial 68/68 b0 inc0, popidol 51/60 b0 inc35 | Spring-Heel Stalker 48/70 {weak:1} [Spring Leap 14], Tick 180/186 {inSync:1 poison:1} [Crossfire 13], Tock 181/186 {inSync:1} [Crossfire 13]
+R5.2 drunkmaster: play firebreath [solo] sc=8.9
+R5.2 drunkmaster: play dmx_rinse sc=7.3
+R5.2 drunkmaster: play dmoopsie [heal] sc=6.5
+R5.2 drunkmaster: play ironjaw sc=1.4
+R5.2 popidol: play sgpose -> singer sc=14.0
+R5.2 popidol: play sgglitter sc=9.7
+R5.2 popidol: play sgchorus -> e55 sc=6.7
+R5.2 popidol: play sgstepinto -> singer sc=2.2
+R5.2 celestial: play greatermend -> singer sc=17.3
+R5.2 celestial: play celmend -> brawler sc=12.3
+R5.2 celestial: play sacredflame -> e55 sc=13.3
+R5.2 celestial: play celmend -> e55 sc=7.4
+R5.3 -: STATE drunkmaster 84/84 b0 inc0, celestial 68/68 b0 inc0, popidol 30/60 b0 inc7 | Spring-Heel Stalker 1/70 {} [Rusty Shiv 7], Tick 162/186 {inSync:1 burn:3} [Mainspring ], Tock 176/186 {inSync:1} [Mainspring ]
+R5.3 drunkmaster: play hiccupburst [plunder] sc=38.1
+R5.3 drunkmaster: play dmx_sober sc=36.9
+R5.3 drunkmaster: play drunkenfist [steal] sc=19.7
+R5.3 drunkmaster: play dmoopsie [steal] sc=16.3
+R5.3 popidol: play sgchorus -> e53 sc=10.9
+R5.3 popidol: play sghighnote -> e53 sc=7.4
+R5.3 popidol: play sgwarmup sc=3.3
+R5.3 celestial: play greatermend -> singer sc=21.8
+R5.3 celestial: play celmend -> singer sc=13.1
+R5.3 celestial: play sacredflame -> e53 sc=13.3
+R5.4 -: STATE drunkmaster 80/84 b0 inc19, celestial 68/68 b0 inc0, popidol 51/60 b0 inc23 | Tick 86/186 b14 {inSync:1 poison:1 burn:2 tempo:1} [Pincer 17], Tock 170/186 b14 {inSync:1 tempo:1} [Pincer 17]
+R5.4 drunkmaster: play dmwannafight [steal] sc=13.0
+R5.4 drunkmaster: play ironjaw sc=14.0
+R5.4 drunkmaster: play grit sc=8.5
+R5.4 drunkmaster: play chaser sc=5.0
+R5.4 drunkmaster: play dmx_jab sc=16.5
+R5.4 popidol: play sgchorus -> e53 sc=7.6
+R5.4 popidol: play sgglitter sc=5.7
+R5.4 popidol: play sgpose -> brawler sc=3.8
+R5.4 popidol: play sgfanwall -> brawler sc=1.4
+R5.4 popidol: play sgguestspot -> brawler sc=0.5
+R5.4 celestial: play starlit -> singer sc=9.5
+R5.4 celestial: play celmend -> singer sc=7.4
+R5.4 celestial: play manabarrier -> brawler sc=5.6
+R5.4 celestial: play holyspark -> e53 sc=4.3
+R5.4 celestial: play guidinglight sc=1.6
+R5.4 celestial: play holyspark -> e53 sc=4.3
+R5.5 -: STATE drunkmaster 84/84 b0 inc0, celestial 68/68 b0 inc0, popidol 60/60 b0 inc30 | Tick 40/186 {inSync:1 burn:1 tempo:1 weak:1} [Crossfire 13], Tock 170/186 {inSync:1 tempo:1} [Crossfire 13]
+R5.5 drunkmaster: play hiccupburst [solo] sc=10.8
+R5.5 drunkmaster: play firebreath [solo] sc=6.6
+R5.5 drunkmaster: play grit sc=1.9
+R5.5 popidol: play sghighnote -> e53 sc=9.6
+R5.5 popidol: play sgpose -> singer sc=9.2
+R5.5 popidol: play sgpose -> singer sc=7.3
+R5.5 popidol: play sgwarmup sc=2.2
+R5.5 popidol: play sgglitter sc=10.3
+R5.5 celestial: play manabarrier -> singer sc=8.1
+R5.5 celestial: play starlit -> brawler sc=5.6
+R5.5 celestial: play holyspark -> e53 sc=4.3
+R5.5 celestial: play greatermend -> brawler sc=4.1
+R5.6 -: STATE drunkmaster 83/84 b0 inc0, celestial 68/68 b0 inc0, popidol 49/60 b0 inc0 | Tick 3/186 {inSync:1 burn:1 tempo:1} [Mainspring ], Tock 156/186 {inSync:1 burn:1 tempo:1} [Mainspring ]
+R5.6 drunkmaster: play dmx_jab sc=10.7
+R5.6 drunkmaster: play dmx_sober sc=16.2
+R5.6 drunkmaster: play dmx_rinse sc=6.6
+R5.6 drunkmaster: play ironjaw sc=1.4
+R5.6 popidol: play sgchorus -> e54 sc=13.1
+R5.6 popidol: play sgguestspot -> brawler sc=1.6
+R5.6 celestial: play celmend -> singer sc=13.9
+R5.6 celestial: play holyspark -> e54 sc=8.5
+R5.6 celestial: play guidinglight sc=1.6
+R5.6 celestial: play celmend -> e54 sc=7.4
+R5.6 celestial: play guidinglight sc=1.6
+R5.7 -: STATE drunkmaster 84/84 b0 inc0, celestial 68/68 b0 inc0, popidol 55/60 b0 inc23 | Tock 49/186 b14 {burn:3 poison:1 offBeat:1 strength:2} [Pincer 17]
+R5.7 drunkmaster: play hiccupburst [plunder] sc=14.5
+R5.7 drunkmaster: play dmx_sober sc=6.9
+R5.7 drunkmaster: play drunkenfist [steal] sc=6.3
+R5.7 drunkmaster: play grit sc=1.9
+R5.7 popidol: play sgfanwall -> singer sc=13.4
+R5.7 popidol: play sghighnote -> e54 sc=10.1
+R5.7 popidol: play sgwarmup sc=4.5
+R5.7 popidol: play sgchorus -> e54 sc=8.8
+R5.7 drunkmaster: pick dmtouched
+R5.7 celestial: pick litanylight
+R5.7 popidol: pick sgshowgoeson
+R6.1 -: STATE drunkmaster 84/84 b0 inc18, celestial 68/68 b0 inc4, popidol 55/60 b0 inc14 | Piston Brute 135/135 {} [Double Stroke 9], Rust Alchemist 57/57 {} [Vial Toss 12], Tesla Coil 61/61 {} [Arc Storm 5], Workmaster 78/78 {} [Assemble Drone ]
+R6.1 drunkmaster: play hiccupburst [plunder] sc=7.2
+R6.1 drunkmaster: play dmx_rinse sc=5.6
+R6.1 drunkmaster: play ironjaw sc=2.6
+R6.1 drunkmaster: play grit sc=4.3
+R6.1 popidol: play sgglitter sc=12.8
+R6.1 popidol: play sghighnote -> e79 sc=8.6
+R6.1 popidol: play sgpose -> singer sc=6.7
+R6.1 popidol: play sgstagepres sc=4.5
+R6.1 celestial: play starlit -> singer sc=9.2
+R6.1 celestial: play sacredflame -> e79 sc=4.5
+R6.1 celestial: play celmend -> singer sc=2.2
+R6.1 celestial: play greatermend -> brawler sc=4.1
+R6.2 -: STATE drunkmaster 65/84 b0 inc14, celestial 64/68 b0 inc18, popidol 54/60 b0 inc10 | Piston Brute 112/135 {} [Double Stroke 9], Rust Alchemist 54/57 {} [Vial Toss 12], Tesla Coil 50/61 {burn:2} [Lightning Arc 15], Workmaster 73/78 b4 {} [Tune-Up ], Drone 37/37 {c3summon:1} [Zap 7]
+R6.2 drunkmaster: play dmoopsie [steal] sc=12.8
+R6.2 drunkmaster: play firebreath [steal|plunder] sc=9.5
+R6.2 drunkmaster: play dmx_sober sc=9.4
+R6.2 drunkmaster: play buddy51 sc=9.3
+R6.2 drunkmaster: play chaser sc=5.9
+R6.2 drunkmaster: play dmx_jab sc=8.6
+R6.2 popidol: play sgchorus -> e79 sc=15.3
+R6.2 popidol: play sgpose -> mage sc=6.6
+R6.2 popidol: play sgfanwall -> brawler sc=6.0
+R6.2 popidol: play sgwarmup sc=2.2
+R6.2 celestial: play celmend -> singer sc=8.4
+R6.2 celestial: play manabarrier -> mage sc=7.4
+R6.2 celestial: play manabarrier -> singer sc=5.9
+R6.2 celestial: play holyspark -> e79 sc=4.3
+R6.2 celestial: play guidinglight sc=1.6
+R6.3 -: STATE drunkmaster 77/84 b0 inc31, celestial 58/68 b0 inc4, popidol 59/60 b0 inc20 | Piston Brute 91/135 {strength:1} [Piston Slam 18], Rust Alchemist 48/57 {strength:1} [Acid Flask 7], Tesla Coil 42/61 {burn:2 poison:1 strength:1} [Lightning Arc 15], Workmaster 72/78 b4 {} [Wrench Throw 12], Drone 31/37 {c3summon:1 weak:1 strength:1} [Zap 7]
+R6.3 drunkmaster: play firebreath [steal|plunder] sc=31.4
+R6.3 drunkmaster: play drunkenfist [steal] sc=38.5
+R6.3 drunkmaster: play dmwannafight [steal] sc=29.5
+R6.3 drunkmaster: play dmx_sober sc=20.7
+R6.3 popidol: play sghighnote -> e79 sc=9.6
+R6.3 popidol: play sgpose -> singer sc=7.9
+R6.3 popidol: play sgfanwall -> singer sc=5.1
+R6.3 popidol: play sgwarmup sc=2.2
+R6.3 celestial: play litanylight -> mage sc=11.7
+R6.3 celestial: play celmend -> brawler sc=9.0
+R6.3 celestial: play sacredflame -> e81 sc=21.0
+R6.3 celestial: play manabarrier -> singer sc=5.9
+R6.4 -: STATE drunkmaster 80/84 b0 inc18, celestial 65/68 b0 inc13, popidol 56/60 b0 inc0 | Piston Brute 69/135 {strength:1} [Double Stroke 9], Rust Alchemist 32/57 {poison:1} [Corroding Mist ], Tesla Coil 36/61 {burn:2} [Lightning Arc 15], Workmaster 64/78 {} [Tune-Up ]
+R6.4 drunkmaster: play hiccupburst [plunder] sc=32.5
+R6.4 drunkmaster: play dmx_jab sc=27.7
+R6.4 drunkmaster: play dmx_rinse sc=23.4
+R6.4 drunkmaster: play chaser sc=4.9
+R6.4 popidol: play sgglitter sc=21.3
+R6.4 popidol: play sgchorus -> e77 sc=24.6
+R6.4 popidol: play sgguestspot -> mage sc=1.6
+R6.4 celestial: play holyspark -> e80 sc=5.5
+R6.4 celestial: play celmend -> singer sc=5.2
+R6.4 celestial: play greatermend -> mage sc=1.8
+R6.4 celestial: play guidinglight sc=1.6
+R6.5 -: STATE drunkmaster 84/84 b0 inc6, celestial 55/68 b0 inc6, popidol 60/60 b0 inc6 | Tesla Coil 1/61 {burn:1 strength:1} [Arc Storm 5], Workmaster 51/78 b4 {} [Assemble Drone ]
+R6.5 drunkmaster: play firebreath [steal|plunder] sc=50.5
+R6.5 drunkmaster: play dmoopsie [steal] sc=9.2
+R6.5 drunkmaster: play grit sc=1.9
+R6.5 popidol: play sghighnote -> e78 sc=10.1
+R6.5 popidol: play sgwarmup sc=5.0
+R6.5 popidol: play sgshowgoeson sc=4.0
+R6.5 popidol: play sgguestspot -> mage sc=0.5
+R6.5 celestial: play starlit -> mage sc=9.1
+R6.5 celestial: play holyspark -> e78 sc=8.5
+R6.5 celestial: play celmend -> mage sc=6.5
+R6.5 celestial: play celmend -> mage sc=10.0
+R6.6 -: STATE drunkmaster 80/84 b0 inc0, celestial 68/68 b0 inc7, popidol 60/60 b0 inc0 | Workmaster 5/78 b4 {burn:1} [Tune-Up ], Drone 45/45 {c3summon:1} [Zap 7]
+R6.6 drunkmaster: play hiccupburst [plunder] sc=346.0
+R6.6 drunkmaster: pick hiccupburst
+R6.6 celestial: pick holyspark
+R6.6 popidol: pick sglightshow
+R7.6 drunkmaster: upgrade dmtouched
+R7.6 celestial: upgrade litanylight
+R7.6 popidol: upgrade sgstagepres
+R8.1 -: STATE drunkmaster 80/84 b0 inc18, celestial 68/68 b0 inc0, popidol 60/60 b0 inc0 | The Steam Dreadnought 559/559 {} [Grind 17]
+R8.1 drunkmaster: play drunkenfist [steal] sc=12.3
+R8.1 drunkmaster: play buddy51 sc=10.7
+R8.1 drunkmaster: play ironjaw sc=6.3
+R8.1 drunkmaster: play grit sc=4.0
+R8.1 drunkmaster: play chaser sc=1.2
+R8.1 drunkmaster: play dmwannafight [steal] sc=6.5
+R8.1 popidol: play sgchorus -> e93 sc=15.3
+R8.1 popidol: play sgwarmup sc=3.3
+R8.1 popidol: play sgglitter sc=3.3
+R8.1 popidol: play sgguestspot -> mage sc=0.5
+R8.1 celestial: play holyspark -> e93 sc=6.5
+R8.1 celestial: play guidinglight sc=1.2
+R8.2 -: STATE drunkmaster 80/84 b0 inc0, celestial 68/68 b0 inc20, popidol 60/60 b0 inc10 | The Steam Dreadnought 495/559 b29 {} [Piston Punch 19]
+R8.2 drunkmaster: play firebreath [heal|pierce] sc=13.1
+R8.2 drunkmaster: play dmx_jab sc=39.0
+R8.2 drunkmaster: play dmx_rinse sc=7.8
+R8.2 drunkmaster: play dmtouched sc=2.7
+R8.2 popidol: play sglightshow sc=11.6
+R8.2 popidol: play sgstagepres sc=7.4
+R8.2 popidol: play sghighnote -> e93 sc=7.1
+R8.2 popidol: play sgfanwall -> mage sc=3.8
+R8.2 celestial: play holyspark -> e93 sc=8.8
+R8.2 celestial: play manabarrier -> mage sc=7.4
+R8.2 celestial: play starlit -> brawler sc=7.1
+R8.2 celestial: play holyspark -> e93 sc=5.5
+R8.2 celestial: play guidinglight sc=2.8
+R8.3 -: STATE drunkmaster 84/84 b0 inc21, celestial 65/68 b0 inc0, popidol 53/60 b0 inc0 | The Steam Dreadnought 465/559 {burn:9 weak:3} [Steamroll 34]
+R8.3 drunkmaster: play firebreath [steal|plunder] sc=22.8
+R8.3 drunkmaster: play dmx_sober sc=10.5
+R8.3 drunkmaster: play hiccupburst [solo] sc=11.4
+R8.3 popidol: play sgchorus -> e93 sc=17.3
+R8.3 popidol: play sglightshow sc=9.7
+R8.3 popidol: play sgpose -> brawler sc=3.7
+R8.3 celestial: play starlit -> singer sc=9.4
+R8.3 celestial: play celmend -> singer sc=11.7
+R8.3 celestial: play greatermend -> e93 sc=22.5
+R8.3 celestial: play sacredflame -> e93 sc=14.5
+R8.3 celestial: play holyspark -> e93 sc=12.4
+R8.3 celestial: play celmend -> e93 sc=7.4
+R8.3 celestial: play holyspark -> e93 sc=7.3
+R8.4 -: STATE drunkmaster 76/84 b0 inc24, celestial 65/68 b0 inc26, popidol 60/60 b0 inc0 | The Steam Dreadnought 230/559 {burn:15 weak:3 poison:16} [Full Steam! 30]
+R8.4 drunkmaster: play drunkenfist [steal] sc=20.0
+R8.4 drunkmaster: play dmx_jab sc=12.0
+R8.4 drunkmaster: play dmx_rinse sc=8.4
+R8.4 drunkmaster: play grit sc=5.7
+R8.4 drunkmaster: play chaser sc=4.9
+R8.4 popidol: play sghighnote -> e93 sc=9.6
+R8.4 popidol: play sgfanwall -> brawler sc=8.5
+R8.4 popidol: play sgglitter sc=4.3
+R8.4 popidol: play sgpose -> mage sc=2.8
+R8.4 celestial: play litanylight -> brawler sc=10.8
+R8.4 celestial: play manabarrier -> mage sc=5.9
+R8.4 celestial: play guidinglight sc=1.6
+R8.4 celestial: play manabarrier -> mage sc=5.5
+R8.5 -: STATE drunkmaster 80/84 b0 inc0, celestial 53/68 b0 inc0, popidol 60/60 b0 inc0 | The Steam Dreadnought 144/559 {burn:17 weak:5 poison:32 vulnerable:2} [Venting ]
+R8.5 drunkmaster: play drunkenfist [heal] sc=17.0
+R8.5 drunkmaster: play hiccupburst [solo] sc=16.4
+R8.5 drunkmaster: play grit sc=1.9
+R8.5 drunkmaster: play chaser sc=1.0
+R8.5 popidol: play sgchorus -> e93 sc=23.7
+R8.5 popidol: play sghighnote -> e93 sc=242.5
+R8.5 drunkmaster: pick dmx_insight
+R8.5 celestial: pick divineinterv
+R8.5 popidol: pick sgpassmic
+R9.5 -: event arena n1 buttons 3 phase event
+R9.1 -: STATE drunkmaster 84/84 b0 inc18, celestial 53/68 b0 inc18, popidol 60/60 b0 inc18 | Rust Alchemist 79/79 {} [Corroding Mist ], The Grand Marionettist 597/597 {puppetmaster:1} [Tangle 18]
+R9.1 drunkmaster: play drunkenfist [steal] sc=12.0
+R9.1 drunkmaster: play buddy51 sc=6.0
+R9.1 drunkmaster: play dmtouched sc=6.8
+R9.1 drunkmaster: play hiccupburst [plunder] sc=2.4
+R9.1 popidol: play sgpose -> mage sc=9.1
+R9.1 popidol: play sgstagepres sc=8.6
+R9.1 popidol: play sgwarmup sc=3.3
+R9.1 popidol: play sgfanwall -> brawler sc=7.5
+R9.1 popidol: play sgguestspot -> mage sc=0.5
+R9.1 celestial: play greatermend -> mage sc=20.3
+R9.1 celestial: play holyspark -> e108 sc=9.4
+R9.1 celestial: play manabarrier -> singer sc=6.7
+R9.1 celestial: play holyspark -> e108 sc=6.3
+R9.2 -: STATE drunkmaster 80/84 b0 inc35, celestial 55/68 b0 inc4, popidol 48/60 b0 inc8 | Rust Alchemist 50/79 {poison:9} [Acid Flask 8], The Grand Marionettist 580/597 {puppetmaster:1 poison:8} [Jig 35]
+R9.2 drunkmaster: play dmwannafight [heal] sc=8.2
+R9.2 drunkmaster: play dmoopsie [steal] sc=15.8
+R9.2 drunkmaster: play dmx_insight sc=4.5
+R9.2 drunkmaster: play grit sc=1.9
+R9.2 popidol: play sgchorus -> e108 sc=20.6
+R9.2 popidol: play sghighnote -> e107 sc=7.4
+R9.2 popidol: play sgshowgoeson sc=5.6
+R9.2 celestial: play divineinterv -> mage sc=13.0
+R9.2 celestial: play manabarrier -> brawler sc=6.9
+R9.2 celestial: play celmend -> singer sc=6.8
+R9.3 -: STATE drunkmaster 63/84 b0 inc30, celestial 68/68 b0 inc60, popidol 54/60 b0 inc0 | The Grand Marionettist 541/597 b17 {puppetmaster:1 poison:20} [Curtain Call ]
+R9.3 drunkmaster: play dmx_rinse sc=88.6
+R9.3 drunkmaster: play firebreath [steal|pierce] sc=25.2
+R9.3 drunkmaster: play dmx_sober sc=15.0
+R9.3 drunkmaster: play dmx_jab sc=10.5
+R9.3 popidol: play sglightshow sc=13.1
+R9.3 popidol: play sgfanwall -> brawler sc=9.6
+R9.3 popidol: play sgpose -> brawler sc=4.8
+R9.3 popidol: play sgpose -> brawler sc=3.4
+R9.3 celestial: play litanylight -> brawler sc=17.6
+R9.3 celestial: play starlit -> singer sc=7.6
+R9.3 celestial: play celmend -> singer sc=9.0
+R9.3 celestial: play guidinglight sc=1.6
+R9.4 -: STATE drunkmaster 76/84 b0 inc13, celestial 38/68 b0 inc13, popidol 60/60 b0 inc13 | The Grand Marionettist 463/597 {puppetmaster:1 poison:22 burn:10 weak:3} [Tangle 18]
+R9.4 drunkmaster: play drunkenfist [steal] sc=25.1
+R9.4 drunkmaster: play hiccupburst [solo] sc=20.4
+R9.4 drunkmaster: play dmx_rinse sc=11.4
+R9.4 popidol: play sgchorus -> e107 sc=21.6
+R9.4 popidol: play sghighnote -> e107 sc=7.4
+R9.4 popidol: play sgglitter sc=2.3
+R9.4 popidol: play sgguestspot -> mage sc=0.5
+R9.4 celestial: play greatermend -> mage sc=26.0
+R9.4 celestial: play starlit -> mage sc=14.7
+R9.4 celestial: play holyspark -> e107 sc=13.4
+R9.4 celestial: play celmend -> e107 sc=7.4
+R9.5 -: STATE drunkmaster 75/84 b0 inc26, celestial 46/68 b0 inc0, popidol 50/60 b0 inc0 | The Grand Marionettist 247/597 {puppetmaster:1 poison:53 burn:12 weak:2} [Jig 35]
+R9.5 drunkmaster: play firebreath [steal|plunder] sc=32.8
+R9.5 drunkmaster: play dmx_sober sc=18.0
+R9.5 drunkmaster: play hiccupburst [solo] sc=17.4
+R9.5 drunkmaster: play grit sc=4.3
+R9.5 popidol: play sgchorus -> e107 sc=21.7
+R9.5 popidol: play sglightshow sc=9.7
+R9.5 popidol: play sghighnote -> e107 sc=7.4
+R9.5 celestial: play litanylight -> mage sc=32.2
+R9.5 celestial: play divineinterv -> e107 sc=33.8
+R9.5 drunkmaster: pick hiccup
+R9.5 celestial: pick astralconv
+R9.5 popidol: pick sgafterglow
+R10.1 -: STATE drunkmaster 69/84 b0 inc25, celestial 68/68 b0 inc20, popidol 50/60 b0 inc20 | Saw Arm 103/103 {} [Buzzsaw 25], Grabber Arm 94/94 {} [Standby ], Archimedes Gearheart 643/643 {} [Directing ], Cannon Arm 94/94 {} [Back-Row Shell 20], Repair Arm 77/77 {} [Standby ]
+R10.1 drunkmaster: play dmoopsie [steal] sc=13.9
+R10.1 drunkmaster: play buddy51 sc=12.6
+R10.1 drunkmaster: play drunkenfist [steal] sc=13.1
+R10.1 drunkmaster: play ironjaw sc=8.7
+R10.1 drunkmaster: play chaser sc=4.6
+R10.1 drunkmaster: play hiccupburst [solo] sc=4.4
+R10.1 popidol: play sglightshow sc=119.9
+R10.1 popidol: play sgglitter sc=56.7
+R10.1 popidol: play sgstagepres sc=7.4
+R10.1 popidol: play sgpose -> singer sc=6.0
+R10.1 celestial: play starlit -> singer sc=9.5
+R10.1 celestial: play astralconv -> singer sc=9.5
+R10.1 celestial: play manabarrier -> mage sc=6.1
+R10.1 celestial: play manabarrier -> singer sc=5.7
+R10.1 celestial: play sacredflame -> e130 sc=3.3
+R10.2 -: STATE drunkmaster 73/84 b0 inc0, celestial 61/68 b0 inc0, popidol 60/60 b0 inc37 | Saw Arm 75/103 {burn:9} [Buzzsaw 25], Grabber Arm 68/94 {burn:9} [Haul In 12], Archimedes Gearheart 624/643 {burn:9} [Directing ], Cannon Arm 71/94 {burn:9} [Standby ], Repair Arm 52/77 {burn:9} [Standby ]
+R10.2 drunkmaster: play dmwannafight [steal] sc=24.3
+R10.2 drunkmaster: play hiccup [solo] sc=18.3
+R10.2 drunkmaster: play dmx_rinse sc=5.4
+R10.2 popidol: play sgpose -> singer sc=23.6
+R10.2 popidol: play sgafterglow sc=19.7
+R10.2 popidol: play sgshowgoeson sc=18.5
+R10.2 celestial: play litanylight -> brawler sc=28.3
+R10.2 celestial: play celmend -> mage sc=25.2
+R10.2 celestial: play greatermend -> e130 sc=19.6
+R10.3 -: STATE drunkmaster 84/84 b0 inc18, celestial 67/68 b0 inc20, popidol 31/60 b0 inc0 | Saw Arm 19/103 {burn:20} [Standby ], Grabber Arm 35/94 {burn:20} [Standby ], Archimedes Gearheart 587/643 {burn:21} [Directing ], Cannon Arm 58/94 {burn:10} [Back-Row Shell 20], Repair Arm 41/77 {burn:8} [Patch Up ]
+R10.3 drunkmaster: play dmx_jab sc=28.9
+R10.3 drunkmaster: play firebreath [steal|plunder] sc=20.6
+R10.3 drunkmaster: play grit sc=4.2
+R10.3 drunkmaster: play dmx_insight sc=2.7
+R10.3 popidol: play sgchorus -> e129 sc=20.7
+R10.3 popidol: play sghighnote -> e131 sc=7.4
+R10.3 popidol: play sgfanwall -> brawler sc=4.5
+R10.3 popidol: play sgwarmup sc=2.2
+R10.3 celestial: play divineinterv -> singer sc=23.3
+R10.3 celestial: play starlit -> singer sc=13.9
+R10.3 celestial: play holyspark -> e129 sc=8.6
+R10.4 -: STATE drunkmaster 84/84 b0 inc20, celestial 48/68 b0 inc13, popidol 52/60 b0 inc22 | Grabber Arm 36/94 b12 {burn:20} [Haul In 12], Archimedes Gearheart 479/643 {burn:20 poison:15 rebuildsaw:1} [Directing ], Cannon Arm 45/94 {burn:10} [Back-Row Shell 20], Repair Arm 25/77 {burn:9} [Standby ]
+R10.4 drunkmaster: play firebreath [steal|plunder] sc=22.0
+R10.4 drunkmaster: play dmx_rinse sc=8.1
+R10.4 drunkmaster: play dmx_sober sc=6.9
+R10.4 drunkmaster: play ironjaw sc=5.9
+R10.4 popidol: play sgglitter sc=49.2
+R10.4 popidol: play sgpose -> singer sc=9.2
+R10.4 popidol: play sgpose -> mage sc=7.9
+R10.4 popidol: play sgguestspot -> mage sc=0.5
+R10.4 celestial: play litanylight -> mage sc=29.3
+R10.4 celestial: play astralconv -> singer sc=17.0
+R10.4 celestial: play greatermend -> e129 sc=19.6
+R10.5 -: STATE drunkmaster 73/84 b0 inc14, celestial 60/68 b0 inc26, popidol 42/60 b0 inc26 | Grabber Arm 9/94 {burn:26 overclocked:1} [Haul In 12], Archimedes Gearheart 428/643 b129 {dome:7} [Directing ], Cannon Arm 16/94 {burn:16 poison:1 overclocked:1} [Back-Row Shell 20], Repair Arm 3/77 {burn:15 overclocked:1} [Standby ]
+R10.5 drunkmaster: play dmoopsie [steal] sc=41.9
+R10.5 drunkmaster: play drunkenfist [steal] sc=39.6
+R10.5 drunkmaster: play chaser sc=4.4
+R10.5 drunkmaster: play grit sc=2.1
+R10.5 popidol: play sgglitter sc=163.9
+R10.5 popidol: play sgstepinto -> brawler sc=2.3
+R10.5 popidol: play sgguestspot -> mage sc=2.8
+R10.5 celestial: play holyspark -> e131 sc=34.1
+R10.5 celestial: play divineinterv -> singer sc=18.5
+R10.5 celestial: play astralconv -> mage sc=14.4
+R10.6 -: STATE drunkmaster 77/84 b0 inc0, celestial 65/68 b0 inc0, popidol 60/60 b0 inc19 | Archimedes Gearheart 390/643 {burn:5} [Steam Jet 17]
+R10.6 drunkmaster: play dmx_jab sc=39.5
+R10.6 drunkmaster: play firebreath [heal|plunder] sc=31.5
+R10.6 drunkmaster: play drunkenfist [heal] sc=20.5
+R10.6 popidol: play sgchorus -> e129 sc=25.6
+R10.6 popidol: play sglightshow sc=13.1
+R10.6 popidol: play sgpose -> singer sc=6.9
+R10.6 popidol: play sghighnote -> e129 sc=4.6
+R10.6 popidol: play sgwarmup sc=2.2
+R10.6 celestial: play starlit -> mage sc=9.0
+R10.6 celestial: play manabarrier -> brawler sc=6.6
+R10.6 celestial: play holyspark -> e129 sc=4.7
+R10.6 celestial: play manabarrier -> singer sc=2.4
+R10.7 -: STATE drunkmaster 84/84 b0 inc0, celestial 63/68 b0 inc24, popidol 60/60 b0 inc0 | Archimedes Gearheart 165/643 {burn:12 weak:3 poison:35 meltdown:4} [Flail 30], Reactor Core 257/257 {coolant:0} [Reactor ]
+R10.7 drunkmaster: play dmx_sober sc=3.5
+R10.7 drunkmaster: play hiccupburst [plunder] sc=3.6
+R10.7 drunkmaster: play grit sc=1.9
+R10.7 drunkmaster: play ironjaw sc=1.4
+R10.7 popidol: play sglightshow sc=16.9
+R10.7 popidol: play sgstepinto -> brawler sc=2.3
+R10.7 popidol: play sgglitter sc=13.8
+R10.7 celestial: play litanylight -> mage sc=9.8
+R10.7 celestial: play starlit -> brawler sc=13.2
+R10.7 celestial: play divineinterv -> e129 sc=33.8
+R10.8 -: STATE drunkmaster 84/84 b0 inc5, celestial 44/68 b0 inc9, popidol 60/60 b0 inc9 | Archimedes Gearheart 11/643 {burn:21 weak:3 poison:36 meltdown:3} [Spark Spray 11], Reactor Core 257/257 {coolant:0} [Reactor ]
+R10.8 drunkmaster: play hiccupburst [plunder] sc=18.3
+R10.8 drunkmaster: play dmx_rinse sc=59.9
+R10.8 drunkmaster: pick dmfallback
+R10.8 celestial: pick divinerebirth
+R10.8 popidol: pick sgstarmaker
+R11.8 drunkmaster: buy dmdual
+R11.8 popidol: buy sgchorus
+R12.8 -: event forge n1 buttons 1 phase event
+R12.8 -: event forge n2 buttons 47 phase event
+R12.8 -: event forge n3 buttons 47 phase event
+R12.8 -: event forge n4 buttons 47 phase event
+R12.8 -: event forge n5 buttons 47 phase event
+R12.8 -: event forge n6 buttons 46 phase event
+R12.8 -: event forge n7 buttons 46 phase event
+R12.8 -: event forge n8 buttons 44 phase event
+R12.8 -: event forge n9 buttons 42 phase event
+R12.8 -: event forge n10 buttons 42 phase event
+R12.8 -: event forge n11 buttons 41 phase event
+R12.8 -: event forge n12 buttons 40 phase event
+R12.8 -: event forge n13 buttons 40 phase event
+R12.8 -: event forge n14 buttons 39 phase event
+R12.8 -: event forge n15 buttons 39 phase event
+R12.8 -: event forge n16 buttons 38 phase event
+R12.8 -: event forge n17 buttons 38 phase event
+R12.8 -: event forge n18 buttons 38 phase event
+R12.8 -: event forge n19 buttons 38 phase event
+R12.8 -: event forge n20 buttons 38 phase event
+R12.8 -: event forge n21 buttons 37 phase event
+R12.8 -: event forge n22 buttons 37 phase event
+R12.8 -: event forge n23 buttons 35 phase event
+R12.8 -: event forge n24 buttons 34 phase event
+R12.8 -: event forge n25 buttons 33 phase event
+R12.8 -: event forge n26 buttons 32 phase event
+R12.8 -: event forge n27 buttons 32 phase event
+R12.8 -: event forge n28 buttons 31 phase event
+R12.8 -: event forge n29 buttons 31 phase event
+R12.8 -: event forge n30 buttons 30 phase event
+R12.8 -: event forge n31 buttons 30 phase event
+R12.8 -: event forge n32 buttons 29 phase event
+R12.8 -: event forge n33 buttons 29 phase event
+R12.8 -: event forge n34 buttons 29 phase event
+R12.8 -: event forge n35 buttons 29 phase event
+R12.8 -: event forge n36 buttons 29 phase event
+R12.8 -: event forge n37 buttons 29 phase event
+R12.8 -: event forge n38 buttons 28 phase event
+R12.8 -: event forge n39 buttons 28 phase event
+R12.8 -: event forge n40 buttons 28 phase event
+R13.8 -: event caravan n1 buttons 3 phase event
+R14.1 -: STATE drunkmaster 84/84 b0 inc15, celestial 68/68 b0 inc0, popidol 60/60 b0 inc0 | Scarab Shieldback 192/192 {} [Click Taunt ], Scarab 51/51 {weak:2} [Frenzied Bite 8], Brood Worm 102/102 {} [Spawn Scarabs ]
+R14.1 drunkmaster: play dmdual [steal|plunder] sc=16.3
+R14.1 drunkmaster: play drunkenfist [steal] sc=8.7
+R14.1 popidol: play sglightshow sc=42.9
+R14.1 popidol: play sgchorus -> e163 sc=17.3
+R14.1 popidol: play sghighnote -> e163 sc=7.4
+R14.1 celestial: play holyspark -> e163 sc=5.6
+R14.1 celestial: play holyspark -> e163 sc=5.5
+R14.1 celestial: play litanylight -> brawler sc=1.3
+R14.1 celestial: play holyspark -> e163 sc=2.3
+R14.2 -: STATE drunkmaster 84/84 b0 inc32, celestial 68/68 b0 inc9, popidol 60/60 b0 inc9 | Scarab Shieldback 117/192 b14 {burn:3 poison:7 ice:2 etaunt:1} [Carapace ], Scarab 33/51 {weak:4 burn:3} [Pinch 14], Scarab 58/58 {c3summon:1} [Pinch 14], Brood Worm 90/102 b7 {burn:3} [Sand Spit 9]
+R14.2 drunkmaster: play dmx_jab sc=22.7
+R14.2 drunkmaster: play dmwannafight [steal] sc=18.4
+R14.2 drunkmaster: play dmx_sober sc=6.9
+R14.2 drunkmaster: play grit sc=1.9
+R14.2 popidol: play sgglitter sc=48.0
+R14.2 popidol: play sgpose -> brawler sc=7.5
+R14.2 popidol: play sgshowgoeson sc=5.6
+R14.2 popidol: play sgwarmup sc=2.2
+R14.2 celestial: play astralremedy -> mage sc=5.6
+R14.2 celestial: play divineinterv -> brawler sc=2.1
+R14.3 -: STATE drunkmaster 74/84 b0 inc49, celestial 62/68 b0 inc15, popidol 54/60 b0 inc0 | Scarab Shieldback 101/192 b21 {burn:8 poison:6 ice:2 bulwark:25} [Horn Charge 26], Scarab 20/51 {weak:3 burn:8} [Pinch 14], Scarab 29/58 {c3summon:1 poison:2 burn:5} [Pinch 14], Brood Worm 81/102 {weak:2 burn:8} [Bite 22]
+R14.3 drunkmaster: play hiccup [solo] sc=29.6
+R14.3 drunkmaster: play dmoopsie [transfer] sc=24.8
+R14.3 drunkmaster: play chaser sc=7.8
+R14.3 drunkmaster: play dmx_rinse sc=9.8
+R14.3 popidol: play sgchorus -> e164 sc=32.0
+R14.3 celestial: play starlit -> brawler sc=6.8
+R14.3 celestial: play manabarrier -> brawler sc=27.9
+R14.3 celestial: play celmend -> mage sc=26.2
+R14.3 celestial: play sacredflame -> e165 sc=42.5
+R14.3 celestial: play celmend -> brawler sc=9.7
+R14.3 celestial: play guidinglight sc=1.6
+R14.4 -: STATE drunkmaster 67/84 b0 inc19, celestial 68/68 b0 inc0, popidol 60/60 b0 inc0 | Scarab Shieldback 61/192 {weak:2 burn:33 poison:5 ice:2} [Horn Charge 26]
+R14.4 drunkmaster: play firebreath [steal|plunder] sc=14.2
+R14.4 drunkmaster: play drunkenfist [steal] sc=10.7
+R14.4 drunkmaster: play dmx_jab sc=9.0
+R14.4 popidol: play sglightshow sc=13.2
+R14.4 popidol: play sgfanwall -> brawler sc=10.0
+R14.4 popidol: play sgwarmup sc=4.5
+R14.4 popidol: play sgstepinto -> brawler sc=1.2
+R14.4 celestial: play litanylight -> brawler sc=22.7
+R14.4 celestial: play astralconv -> brawler sc=5.9
+R14.4 celestial: play astralremedy -> singer sc=2.4
+R14.4 celestial: play holyspark -> e163 sc=0.9
+R14.4 drunkmaster: pick dmnextmorning
+R14.4 celestial: pick thousandyears
+R14.4 popidol: pick sgencenc
+R15.1 -: STATE drunkmaster 84/84 b0 inc18, celestial 68/68 b0 inc7, popidol 60/60 b0 inc7 | Scarab Shieldback 191/191 {} [Carapace ], Scarab 64/64 {} [Pinch 13], Brood Worm 116/116 {} [Sand Spit 8], Scarab Caller 99/99 {weak:2} [Call Scarab ]
+R15.1 drunkmaster: play drunkenfist [steal] sc=12.0
+R15.1 drunkmaster: play buddy51 sc=6.0
+R15.1 drunkmaster: play hiccupburst [plunder] sc=6.3
+R15.1 drunkmaster: play dmx_sober sc=5.7
+R15.1 drunkmaster: play dmx_jab sc=21.9
+R15.1 popidol: play sglightshow sc=56.5
+R15.1 popidol: play sgchorus -> e181 sc=12.3
+R15.1 popidol: play sgpose -> singer sc=5.5
+R15.1 celestial: play holyspark -> e181 sc=8.6
+R15.1 celestial: play starlit -> brawler sc=5.6
+R15.1 celestial: play manabarrier -> mage sc=4.4
+R15.1 celestial: play astralremedy -> singer sc=2.4
+R15.1 celestial: play guidinglight sc=1.6
+R15.2 -: STATE drunkmaster 84/84 b0 inc45, celestial 68/68 b0 inc0, popidol 60/60 b0 inc0 | Scarab Shieldback 143/191 b19 {burn:3 poison:7 bulwark:25} [Click Taunt ], Scarab 52/64 {burn:3} [Pinch 13], Scarab 46/46 {c3summon:1 weak:2} [Frenzied Bite 7], Brood Worm 101/116 {weak:1 burn:3} [Bite 20], Scarab Caller 86/99 b6 {weak:3 burn:3} [Mandible 20]
+R15.2 drunkmaster: play hiccup [plunder] sc=38.0
+R15.2 drunkmaster: play dmx_insight sc=10.2
+R15.2 drunkmaster: play dmfallback sc=5.9
+R15.2 popidol: play sgglitter sc=70.6
+R15.2 popidol: play sgfanwall -> brawler sc=27.5
+R15.2 popidol: play sgchorus -> e186 sc=18.4
+R15.2 popidol: play sgwarmup sc=19.6
+R15.2 celestial: play divinerebirth -> brawler sc=26.0
+R15.2 celestial: play holyspark -> e186 sc=6.3
+R15.3 -: STATE drunkmaster 72/84 b0 inc17, celestial 68/68 b0 inc19, popidol 60/60 b0 inc16 | Scarab Shieldback 115/191 b13 {burn:20 poison:6 etaunt:1} [Pinch 17], Scarab 2/46 {c3summon:1 weak:1 burn:5 ice:2} [Frenzied Bite 7], Brood Worm 75/116 {weak:2 burn:20} [Bite 20], Scarab Caller 62/99 {weak:2 burn:20} [Dung Bomb 8]
+R15.3 drunkmaster: play firebreath [steal|plunder] sc=103.4
+R15.3 drunkmaster: play dmdual [steal|pierce] sc=49.3
+R15.3 drunkmaster: play grit sc=2.0
+R15.3 popidol: play sghighnote -> e182 sc=6.6
+R15.3 popidol: play sgstagepres sc=4.6
+R15.3 popidol: play sgafterglow sc=1.6
+R15.3 celestial: play litanylight -> brawler sc=16.6
+R15.3 celestial: play celmend -> brawler sc=5.9
+R15.3 celestial: play greatermend -> e182 sc=11.6
+R15.4 -: STATE drunkmaster 84/84 b0 inc0, celestial 68/68 b0 inc0, popidol 60/60 b0 inc12 | Scarab Shieldback 80/191 {burn:20 poison:7 ice:4} [Click Taunt ], Brood Worm 21/116 {poison:1 weak:1 burn:20 ice:4} [Bite 20], Scarab Caller 19/99 {weak:4 poison:1 burn:22 ice:2} [Call Scarab ]
+R15.4 drunkmaster: play dmwannafight [steal] sc=20.5
+R15.4 drunkmaster: play dmx_rinse sc=18.5
+R15.4 drunkmaster: play drunkenfist [steal] sc=24.8
+R15.4 popidol: play sglightshow sc=18.7
+R15.4 popidol: play sgglitter sc=6.1
+R15.4 popidol: play sgstarmaker -> brawler sc=1.7
+R15.4 celestial: play guidinglight sc=1.2
+R15.4 celestial: play starlit -> brawler sc=5.6
+R15.4 celestial: play guidinglight sc=1.6
+R15.4 celestial: play holyspark -> e181 sc=0.7
+R15.4 drunkmaster: pick firebreath
+R15.4 celestial: pick wrathheaven
+R15.4 popidol: pick sgstadium
+R15.4 celestial: buy eternalstar
+R15.4 popidol: buy sggrandfinale
+R16.1 -: STATE drunkmaster 84/84 b0 inc0, celestial 68/68 b0 inc0, popidol 60/60 b0 inc0 | Scarab Queen 554/554 {weak:2} [Lay Eggs ]
+R16.1 drunkmaster: play hiccup [solo] sc=29.1
+R16.1 drunkmaster: play firebreath [steal|plunder] sc=6.3
+R16.1 popidol: play sgstagepres sc=29.9
+R16.1 popidol: play sgshowgoeson sc=28.1
+R16.1 popidol: play sgwarmup sc=24.6
+R16.1 popidol: play sgpose -> brawler sc=18.7
+R16.1 celestial: play wrathheaven -> e211 sc=40.9
+R16.1 celestial: play sacredflame -> e211 sc=3.3
+R16.2 -: STATE drunkmaster 84/84 b0 inc15, celestial 68/68 b0 inc8, popidol 60/60 b0 inc0 | Scarab Queen 411/554 b27 {weak:1 burn:75} [Acid Spray 22], Scarab Egg 35/35 {c3summon:1 weak:2} [Incubating ], Scarab Egg 35/35 {c3summon:1} [Incubating ]
+R16.2 drunkmaster: play dmfallback sc=13.2
+R16.2 drunkmaster: play dmdual [steal|pierce] sc=53.5
+R16.2 popidol: play sgglitter sc=34.0
+R16.2 popidol: play sgchorus -> e213 sc=14.4
+R16.2 popidol: play sgafterglow sc=5.6
+R16.2 celestial: play starlit -> brawler sc=6.1
+R16.2 celestial: play holyspark -> e212 sc=5.6
+R16.2 celestial: play astralremedy -> mage sc=3.6
+R16.2 celestial: play guidinglight sc=1.6
+R16.2 celestial: play holyspark -> e211 sc=4.5
+R16.2 celestial: play guidinglight sc=1.6
+R16.3 -: STATE drunkmaster 84/84 b0 inc24, celestial 60/68 b0 inc6, popidol 60/60 b0 inc0 | Scarab Queen 318/554 {weak:2 burn:80 poison:7 ice:2} [Royal Mandible 26]
+R16.3 drunkmaster: play dmnextmorning [steal] sc=32.3
+R16.3 drunkmaster: play dmwannafight [transfer] sc=19.4
+R16.3 popidol: play sglightshow sc=15.2
+R16.3 popidol: play sgchorus -> e211 sc=9.7
+R16.3 popidol: play sgfanwall -> mage sc=4.0
+R16.3 celestial: play litanylight -> mage sc=12.3
+R16.3 celestial: play celmend -> brawler sc=5.9
+R16.3 celestial: play greatermend -> e211 sc=11.6
+R16.4 -: STATE drunkmaster 84/84 b0 inc2, celestial 62/68 b0 inc5, popidol 60/60 b0 inc0 | Scarab Queen 142/554 b38 {weak:4 burn:83 poison:9 ice:2 strength:1} [Lay Eggs ]
+R16.4 drunkmaster: play dmnextmorning [transfer] sc=20.2
+R16.4 drunkmaster: play hiccupburst [plunder] sc=14.4
+R16.4 popidol: play sglightshow sc=13.1
+R16.4 popidol: play sgpose -> mage sc=3.8
+R16.4 popidol: play sgwarmup sc=3.3
+R16.4 celestial: play wrathheaven -> e211 sc=12.6
+R16.4 celestial: play celmend -> mage sc=6.2
+R16.4 celestial: play astralconv -> brawler sc=5.9
+R16.5 -: STATE drunkmaster 84/84 b0 inc16, celestial 63/68 b0 inc12, popidol 60/60 b0 inc0 | Scarab Queen 29/554 b27 {weak:6 burn:86 poison:10 ice:2} [Acid Spray 22], Scarab Egg 35/35 {c3summon:1 weak:2} [Incubating ], Scarab Egg 35/35 {c3summon:1} [Incubating ]
+R16.5 drunkmaster: play dmdual [steal|plunder] sc=67.3
+R16.5 drunkmaster: play firebreath [steal|plunder] sc=19.2
+R16.5 popidol: play sgglitter sc=29.3
+R16.5 popidol: play sgchorus -> e219 sc=40.5
+R16.5 drunkmaster: pick leanback
+R16.5 celestial: pick thousandyears
+R16.5 popidol: pick sgafterglow
+R17.1 -: STATE drunkmaster 84/84 b0 inc0, celestial 63/68 b0 inc0, popidol 60/60 b0 inc26 | Dune Stalker 182/182 {weak:2} [Back Sting 34], Brood Worm 157/157 {} [Spawn Scarabs ]
+R17.1 drunkmaster: play dmx_rinse sc=6.6
+R17.1 drunkmaster: play dmx_sober sc=5.7
+R17.1 drunkmaster: play hiccupburst [solo] sc=5.4
+R17.1 drunkmaster: play buddy51 sc=4.6
+R17.1 drunkmaster: play drunkenfist [steal] sc=4.0
+R17.1 popidol: play sgglitter sc=21.4
+R17.1 popidol: play sgstagepres sc=8.6
+R17.1 popidol: play sgshowgoeson sc=5.6
+R17.1 popidol: play sgwarmup sc=2.2
+R17.1 celestial: play wrathheaven -> e230 sc=19.6
+R17.1 celestial: play starlit -> mage sc=7.6
+R17.1 celestial: play sacredflame -> e230 sc=5.3
+R17.2 -: STATE drunkmaster 84/84 b0 inc62, celestial 68/68 b0 inc0, popidol 34/60 b0 inc28 | Scarab 66/66 {c3summon:1 weak:2} [Frenzied Bite 11], Dune Stalker 137/182 {weak:1 burn:7} [Back Sting 34], Brood Worm 137/157 b9 {burn:6 poison:1} [Bite 30]
+R17.2 drunkmaster: play dmdual [steal|pierce] sc=77.1
+R17.2 drunkmaster: play hiccup [solo] sc=27.5
+R17.2 drunkmaster: play hiccupburst [plunder] sc=10.5
+R17.2 popidol: play sgchorus -> e231 sc=49.9
+R17.2 popidol: play sgpose -> singer sc=14.7
+R17.2 popidol: play sgpose -> singer sc=29.8
+R17.2 celestial: play holyspark -> e231 sc=70.4
+R17.2 celestial: play holyspark -> e231 sc=91.8
+R17.2 celestial: play eternalstar -> singer sc=14.2
+R17.3 -: STATE drunkmaster 69/84 b0 inc33, celestial 68/68 b0 inc9, popidol 44/60 b0 inc12 | Dune Stalker 25/182 {burn:66 poison:3} [Sand in the Eyes 21], Brood Worm 117/157 {burn:17 weak:2} [Sand Spit 12]
+R17.3 drunkmaster: play dmwannafight [steal] sc=19.9
+R17.3 drunkmaster: play dmoopsie [steal] sc=13.7
+R17.3 drunkmaster: play chaser sc=5.5
+R17.3 popidol: play sgchorus -> e229 sc=16.2
+R17.3 popidol: play sgfanwall -> brawler sc=13.0
+R17.3 popidol: play sghighnote -> e229 sc=4.4
+R17.3 celestial: play divinerebirth -> singer sc=32.8
+R17.3 celestial: play astralconv -> e229 sc=9.4
+R17.4 -: STATE drunkmaster 73/84 b0 inc0, celestial 59/68 b0 inc0, popidol 54/60 b0 inc2 | Brood Worm 16/157 {burn:16 poison:15 weak:3} [Spawn Scarabs ]
+R17.4 drunkmaster: play dmfallback sc=7.5
+R17.4 drunkmaster: play hiccupburst [solo] sc=107.4
+R17.4 drunkmaster: skip reward dmtouched,chokehold,dmtoxic
+R17.4 celestial: pick atonement
+R17.4 popidol: pick sgbackup
+R18.4 -: event oasis n1 buttons 5 phase event
+R18.4 -: event oasis n2 buttons 5 phase event
+R18.4 -: event oasis n3 buttons 4 phase event
+R18.4 -: event oasis n4 buttons 2 phase event
+R18.1 -: STATE drunkmaster 84/84 b0 inc68, celestial 68/68 b0 inc12, popidol 60/60 b0 inc0 | Saguaro Brute 219/219 {} [Flurry 15], Scarab 55/55 {} [Frenzied Bite 8], Scorpion Stinger 109/109 {weak:2} [Impaling Sting 24], Aloe Healer 85/85 {} [Sap Splash 12]
+R18.1 drunkmaster: play firebreath [steal|plunder] sc=18.1
+R18.1 drunkmaster: play buddy51 sc=13.1
+R18.1 drunkmaster: play firebreath [solo] sc=8.0
+R18.1 drunkmaster: play dmx_sober sc=2.8
+R18.1 popidol: play sgchorus -> e249 sc=11.1
+R18.1 popidol: play sgstagepres sc=7.4
+R18.1 popidol: play sgwarmup sc=3.3
+R18.1 celestial: play eternalstar -> brawler sc=7.7
+R18.1 celestial: play starlit -> brawler sc=4.4
+R18.1 celestial: play celmend -> brawler sc=5.9
+R18.2 -: STATE drunkmaster 29/84 b0 inc21, celestial 56/68 b0 inc23, popidol 60/60 b0 inc15 | Saguaro Brute 211/219 {burn:2} [Spine Impale 24], Scarab 40/55 {poison:1} [Frenzied Bite 8], Scorpion Stinger 105/109 {weak:1 burn:1} [Barb Rain 8], Aloe Healer 81/85 {burn:1 weak:2} [Aloe Balm ]
+R18.2 drunkmaster: play dmdual [steal|plunder] sc=99.5
+R18.2 drunkmaster: play dmx_rinse sc=14.6
+R18.2 drunkmaster: play dmfallback sc=14.6
+R18.2 drunkmaster: play leanback sc=6.0
+R18.2 popidol: play sgchorus -> e248 sc=24.2
+R18.2 popidol: play sgbackup sc=11.5
+R18.2 popidol: play sgpose -> mage sc=7.6
+R18.2 celestial: play divineinterv -> brawler sc=39.6
+R18.2 celestial: play greatermend -> brawler sc=22.5
+R18.3 -: STATE drunkmaster 82/84 b0 inc28, celestial 42/68 b0 inc20, popidol 47/60 b0 inc10 | Saguaro Brute 166/219 {burn:2 poison:7 weak:2} [Scimitar Cleave 31], Scarab 17/55 {poison:8} [Pinch 13], Scorpion Stinger 86/109 {poison:7} [Impaling Sting 24]
+R18.3 drunkmaster: play dmwannafight [transfer] sc=58.1
+R18.3 drunkmaster: play dmnextmorning [steal|plunder] sc=21.2
+R18.3 popidol: play sglightshow sc=41.1
+R18.3 popidol: play sghighnote -> e249 sc=18.7
+R18.3 popidol: play sgpose -> mage sc=5.8
+R18.3 popidol: play sgafterglow sc=0.5
+R18.3 celestial: play divinerebirth -> mage sc=60.6
+R18.3 celestial: play celmend -> brawler sc=8.3
+R18.4 -: STATE drunkmaster 74/84 b0 inc15, celestial 66/68 b0 inc23, popidol 60/60 b0 inc0 | Saguaro Brute 141/219 {burn:5 poison:6 weak:2} [Spine Impale 24], Scorpion Stinger 63/109 {weak:3 burn:3 poison:6} [Tail Strike 25]
+R18.4 drunkmaster: play firebreath [steal|plunder] sc=44.2
+R18.4 drunkmaster: play dmx_sober sc=25.0
+R18.4 drunkmaster: play firebreath [plunder] sc=16.9
+R18.4 popidol: play sgglitter sc=22.4
+R18.4 popidol: play sghighnote -> e247 sc=7.6
+R18.4 popidol: play sgfanwall -> mage sc=4.9
+R18.4 popidol: play sgpose -> mage sc=3.4
+R18.4 celestial: play holyspark -> e246 sc=52.9
+R18.4 celestial: play thousandyears -> brawler sc=10.7
+R18.5 -: STATE drunkmaster 84/84 b0 inc18, celestial 62/68 b0 inc2, popidol 59/60 b0 inc15 | Saguaro Brute 79/219 {burn:15 poison:7 weak:2} [Flurry 15], Scorpion Stinger 8/109 {weak:4 burn:12 poison:7} [Tail Strike 25]
+R18.5 drunkmaster: play hiccup [solo] sc=80.2
+R18.5 drunkmaster: play dmx_jab sc=21.3
+R18.5 drunkmaster: play chaser sc=5.0
+R18.5 drunkmaster: play dmx_rinse sc=16.6
+R18.5 popidol: play sglightshow sc=305.1
+R18.5 popidol: play sgwarmup sc=4.5
+R18.5 drunkmaster: skip reward deepbreath,drunkenfist,planahead
+R18.5 celestial: pick atonement
+R18.5 popidol: pick sgshowstop
+R19.1 -: STATE drunkmaster 79/84 b0 inc8, celestial 62/68 b0 inc8, popidol 58/60 b0 inc8 | Cactus Warlord 642/642 {weak:2} [Whirling Scimitars 11]
+R19.1 drunkmaster: play dmfallback sc=13.8
+R19.1 drunkmaster: play dmoopsie [steal] sc=15.2
+R19.1 popidol: play sgbackup sc=10.6
+R19.1 popidol: play sgafterglow sc=5.6
+R19.1 popidol: play sgpose -> mage sc=4.8
+R19.1 celestial: play divineinterv -> mage sc=5.2
+R19.1 celestial: play astralremedy -> mage sc=2.4
+R19.1 celestial: play guidinglight sc=1.6
+R19.2 -: STATE drunkmaster 79/84 b0 inc0, celestial 68/68 b0 inc0, popidol 54/60 b0 inc22 | Cactus Warlord 630/642 {weak:3} [Spine Lance 33]
+R19.2 drunkmaster: play dmdual [transfer|plunder] sc=43.7
+R19.2 drunkmaster: play leanback sc=3.8
+R19.2 popidol: play sgchorus -> e261 sc=13.1
+R19.2 popidol: play sgstagepres sc=7.4
+R19.2 popidol: play sgafterglow sc=5.6
+R19.2 celestial: play divinerebirth -> brawler sc=49.5
+R19.2 celestial: play starlit -> brawler sc=4.4
+R19.3 -: STATE drunkmaster 84/84 b0 inc26, celestial 68/68 b0 inc0, popidol 38/60 b0 inc0 | Cactus Warlord 558/642 {weak:6 poison:43} [Desert Fury 20]
+R19.3 drunkmaster: play hiccup [solo] sc=113.3
+R19.3 drunkmaster: play dmx_insight sc=1.8
+R19.3 drunkmaster: play drunkenfist [steal] sc=1.4
+R19.3 popidol: play sglightshow sc=34.2
+R19.3 popidol: play sgstarmaker -> brawler sc=27.0
+R19.3 celestial: play thousandyears -> brawler sc=37.2
+R19.3 celestial: play celmend -> singer sc=39.9
+R19.4 -: STATE drunkmaster 81/84 b0 inc15, celestial 68/68 b0 inc15, popidol 39/60 b0 inc15 | Cactus Warlord 365/642 {weak:9 poison:42 ice:10 burn:75} [Whirling Scimitars 11]
+R19.4 drunkmaster: play firebreath [steal|plunder] sc=41.6
+R19.4 drunkmaster: play buddy51 sc=12.2
+R19.4 drunkmaster: play chaser sc=6.7
+R19.4 drunkmaster: play drunkenfist [steal] sc=0.6
+R19.4 popidol: play sgpose -> singer sc=10.4
+R19.4 popidol: play sgchorus -> e261 sc=6.5
+R19.4 popidol: play sgwarmup sc=3.3
+R19.4 popidol: play sgpose -> singer sc=13.3
+R19.4 celestial: play greatermend -> singer sc=28.2
+R19.4 celestial: play eternalstar -> singer sc=19.9
+R19.5 -: STATE drunkmaster 67/84 b0 inc0, celestial 53/68 b0 inc0, popidol 46/60 b0 inc0 | Cactus Warlord 143/642 {weak:10 poison:53 burn:109} [Spine Lance 33]
+R19.5 drunkmaster: play dmnextmorning [steal|plunder] sc=22.4
+R19.5 drunkmaster: play dmx_sober sc=14.9
+R19.5 popidol: play sgencenc sc=1.7
+R19.5 celestial: play atonement sc=22.7
+R19.5 celestial: play atonement sc=29.3
+R19.5 celestial: play guidinglight sc=1.6
+R19.5 celestial: play starlit -> brawler sc=5.4
+R19.5 celestial: play celmend -> brawler sc=5.9
+R19.5 drunkmaster: pick dmx_liver
+R19.5 celestial: pick spellmastery
+R19.5 popidol: pick sgprismatic

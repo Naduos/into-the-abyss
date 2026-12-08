@@ -1,0 +1,100 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc15 | Sandworm Ravager 26/26 {} [Thrash 4]
+R1.1 nightfighter: play brassknucks -> e11 sc=6.1
+R1.1 nightfighter: play suckerpunch -> e11 sc=7.3
+R1.1 nightfighter: play brassknucks -> e11 sc=4.6
+R1.1 nightfighter: play provoke sc=3.8
+R1.1 nightfighter: play loosentie sc=2.0
+R1.2 -: STATE nightfighter 81/84 b0 inc13 | Sandworm Ravager 14/26 {owed:2} [Engulf 11]
+R1.2 nightfighter: play sturdybody sc=12.3
+R1.2 nightfighter: play brassknucks -> e11 sc=7.6
+R1.2 nightfighter: play sfg_shakedown -> e11 sc=285.2
+R1.2 nightfighter: pick nexttime
+R2.1 -: STATE nightfighter 81/84 b0 inc8 | Dust Devil 16/16 {} [Sandblast 6]
+R2.1 nightfighter: play brassknucks -> e14 sc=4.6
+R2.1 nightfighter: play brassknucks -> e14 sc=6.1
+R2.1 nightfighter: play sfg_shakedown -> e14 sc=141.8
+R2.1 nightfighter: play provoke sc=3.7
+R2.1 nightfighter: play loosentie sc=2.0
+R2.2 -: STATE nightfighter 74/84 b0 inc15 | Dust Devil 4/16 {owed:4} [Gale Bolt 12]
+R2.2 nightfighter: play brassknucks -> e14 sc=301.9
+R2.2 nightfighter: pick nicesuit
+R3.1 -: STATE nightfighter 74/84 b0 inc0 | Barrel Cactus Guard 36/36 {} [Spiny Wall ]
+R3.1 nightfighter: play suckerpunch -> e17 sc=3.8
+R3.1 nightfighter: play sfg_shakedown -> e17 sc=2.7
+R3.1 nightfighter: play loosentie sc=2.0
+R3.1 nightfighter: play brassknucks -> e17 sc=1.3
+R3.2 -: STATE nightfighter 66/84 b0 inc16 | Barrel Cactus Guard 22/36 b16 {owed:2} [Needle Ram 12]
+R3.2 nightfighter: play sturdybody sc=14.6
+R3.2 nightfighter: play nicesuit sc=10.4
+R3.3 -: STATE nightfighter 60/84 b5 inc0 | Barrel Cactus Guard 22/36 {owed:2} [Spiny Wall ]
+R3.3 nightfighter: play loosentie sc=2.0
+R3.3 nightfighter: play suckerpunch -> e17 sc=2.0
+R3.3 nightfighter: play brassknucks -> e17 sc=4.3
+R3.3 nightfighter: play nexttime sc=0.4
+R3.4 -: STATE nightfighter 60/84 b5 inc18 | Barrel Cactus Guard 11/36 b16 {owed:1} [Needle Ram 12]
+R3.4 nightfighter: play sturdybody sc=15.1
+R3.5 -: STATE nightfighter 57/84 b5 inc18 | Barrel Cactus Guard 11/36 {owed:1} [Needle Ram 12]
+R3.5 nightfighter: play sturdybody sc=15.6
+R3.5 nightfighter: play provoke sc=6.7
+R3.5 nightfighter: play suckerpunch -> e17 sc=5.4
+R3.6 -: STATE nightfighter 55/84 b5 inc13 | Barrel Cactus Guard 4/36 {} [Spine Swipe 10]
+R3.6 nightfighter: play brassknucks -> e17 sc=293.0
+R3.6 nightfighter: pick loosentie
+R5.1 -: STATE nightfighter 55/84 b0 inc5 | Sun Cactus Mage 12/12 {} [Solar Flare 5], Colossal Sandworm 97/97 {} [Burrow ]
+R5.1 nightfighter: play brassknucks -> e21 sc=6.1
+R5.1 nightfighter: play brassknucks -> e21 sc=6.1
+R5.1 nightfighter: play nexttime sc=5.8
+R5.1 nightfighter: play loosentie sc=2.0
+R5.1 nightfighter: play slipaway -> brawler sc=2.6
+R5.2 -: STATE nightfighter 55/84 b0 inc36 | Sun Cactus Mage 3/12 {owed:3} [Solar Flare 5], Colossal Sandworm 97/97 b18 {intangible:1} [Emerge & Devour 22]
+R5.2 nightfighter: play brassknucks -> e21 sc=39.7
+R5.2 nightfighter: play sturdybody sc=21.0
+R5.2 nightfighter: play provoke sc=11.1
+R5.2 nightfighter: play loosentie sc=2.0
+R5.3 -: STATE nightfighter 41/84 b0 inc16 | Colossal Sandworm 97/97 {} [Sand Quake 17]
+R5.3 nightfighter: play provoke sc=11.5
+R5.3 nightfighter: play nicesuit sc=6.4
+R5.3 nightfighter: play loosentie sc=2.0
+R5.4 -: STATE nightfighter 29/84 b5 inc0 | Colossal Sandworm 97/97 {} [Burrow ]
+R5.4 nightfighter: play suckerpunch -> e20 sc=8.1
+R5.4 nightfighter: play brassknucks -> e20 sc=6.1
+R5.4 nightfighter: play sfg_shakedown -> e20 sc=5.0
+R5.4 nightfighter: play loosentie sc=2.0
+R5.4 nightfighter: play brassknucks -> e20 sc=6.1
+R5.5 -: STATE nightfighter 29/84 b5 inc26 | Colossal Sandworm 75/97 b18 {owed:4 intangible:1} [Emerge & Devour 22]
+R5.5 nightfighter: play loosentie sc=2.0
+R5.5 nightfighter: play provoke sc=28.1
+R5.5 nightfighter: play brassknucks -> e20 sc=1.5
+R5.5 nightfighter: play brassknucks -> e20 sc=1.5
+R5.5 nightfighter: play sfg_shakedown -> e20 sc=0.7
+R5.6 -: STATE nightfighter 29/84 b5 inc0 | Colossal Sandworm 75/97 {owed:7 choking:1 vulnerable:2} [Choking ]
+R5.6 nightfighter: play suckerpunch -> e20 sc=27.3
+R5.6 nightfighter: play brassknucks -> e20 sc=8.1
+R5.6 nightfighter: play loosentie sc=2.0
+R5.6 nightfighter: play loosentie sc=2.0
+R5.6 nightfighter: play brassknucks -> e20 sc=6.1
+R5.7 -: STATE nightfighter 29/84 b5 inc12 | Colossal Sandworm 47/97 {vulnerable:1 owed:2} [Sand Quake 17]
+R5.7 nightfighter: play suckerpunch -> e20 sc=27.8
+R5.7 nightfighter: play brassknucks -> e20 sc=166.2
+R5.7 nightfighter: pick provision
+R6.1 -: STATE nightfighter 29/84 b0 inc22 | Scorpion Stinger 23/23 {} [Impaling Sting 12], Sun Cactus Mage 21/21 {} [Solar Flare 7]
+R6.1 nightfighter: play slipaway -> brawler sc=27.4
+R6.1 nightfighter: play brassknucks -> e25 sc=6.1
+R6.1 nightfighter: play sfg_shakedown -> e25 sc=2.6
+R6.1 nightfighter: play loosentie sc=2.0
+R6.1 nightfighter: play suckerpunch -> e25 sc=18.0
+R6.2 -: STATE nightfighter 13/84 b0 inc33 | Scorpion Stinger 12/23 {} [Tail Strike 13], Sun Cactus Mage 21/21 {} [Sun Bolt 14]
+R6.2 nightfighter: play brassknucks -> e25 sc=68.9
+R6.2 nightfighter: play provoke sc=11.9
+R6.2 nightfighter: play loosentie sc=2.0
+R6.2 nightfighter: play sturdybody sc=48.5
+R6.3 -: STATE nightfighter 11/84 b0 inc14 | Sun Cactus Mage 21/21 {} [Sun Bolt 14]
+R6.3 nightfighter: play slipaway -> brawler sc=26.6
+R6.3 nightfighter: play nexttime sc=20.5
+R6.3 nightfighter: play brassknucks -> e24 sc=4.6
+R6.4 -: STATE nightfighter 5/84 b0 inc9 | Sun Cactus Mage 18/21 {owed:1} [Solar Flare 7]
+R6.4 nightfighter: play suckerpunch -> e24 sc=10.1
+R6.4 nightfighter: play brassknucks -> e24 sc=4.6
+R6.4 nightfighter: play loosentie sc=2.0
+R6.4 nightfighter: play provoke sc=8.9
+R6.4 nightfighter: play loosentie sc=2.0

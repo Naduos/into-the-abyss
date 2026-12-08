@@ -1,0 +1,200 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc7, melody 60/60 b0 inc8 | Grave Warden 51/51 {} [Rotten Claw 6], Blood Bat 46/46 {} [Impale 7]
+R1.1 drunkmaster: play dmoopsie [steal] sc=11.3
+R1.1 drunkmaster: play drunkenfist [steal] sc=3.9
+R1.1 melody: play sgwarmsound sc=6.9
+R1.1 melody: play sgcue -> brawler sc=4.7
+R1.1 melody: play sgpeptalk -> brawler sc=4.6
+R1.1 melody: play sgsoftchord -> singer sc=1.4
+R1.2 -: STATE drunkmaster 84/84 b0 inc11, melody 60/60 b0 inc0 | Grave Warden 41/51 {} [Groan ], Blood Bat 44/46 {} [Dive 9]
+R1.2 drunkmaster: play dmx_rinse sc=13.4
+R1.2 drunkmaster: play dmx_sober sc=6.3
+R1.2 drunkmaster: play ironjaw sc=4.9
+R1.2 drunkmaster: play grit sc=3.0
+R1.2 melody: play sgsoftchord -> brawler sc=4.0
+R1.2 melody: play sgcue -> brawler sc=3.5
+R1.2 melody: play sgprelude -> brawler sc=2.4
+R1.2 melody: play sgcleansing -> brawler sc=1.6
+R1.3 -: STATE drunkmaster 84/84 b0 inc8, melody 60/60 b0 inc0 | Grave Warden 25/51 b6 {burn:1 etaunt:1} [Tombstone Guard ], Blood Bat 36/46 {poison:2} [Dive 9]
+R1.3 drunkmaster: play drunkenfist [steal] sc=14.8
+R1.3 drunkmaster: play dmx_sober sc=6.3
+R1.3 drunkmaster: play ironjaw sc=3.3
+R1.3 drunkmaster: play grit sc=2.0
+R1.3 melody: play sgpeptalk -> brawler sc=5.1
+R1.3 melody: play sgcue -> brawler sc=3.0
+R1.3 melody: play sgcleansing -> brawler sc=1.6
+R1.3 melody: play sgprelude -> brawler sc=0.5
+R1.4 -: STATE drunkmaster 84/84 b0 inc14, melody 60/60 b0 inc0 | Grave Warden 20/51 b11 {bulwark:20} [Grave Slam 8], Blood Bat 28/46 {poison:3} [Dive 9]
+R1.4 drunkmaster: play dmoopsie [steal] sc=18.4
+R1.4 drunkmaster: play hiccupburst [plunder] sc=7.3
+R1.4 drunkmaster: play dmx_rinse sc=6.6
+R1.4 drunkmaster: play provoke sc=2.3
+R1.4 melody: play sgcue -> brawler sc=3.5
+R1.4 melody: play sgcleansing -> brawler sc=1.6
+R1.4 melody: play sgpeptalk -> brawler sc=5.1
+R1.5 -: STATE drunkmaster 84/84 b0 inc7, melody 60/60 b0 inc0 | Grave Warden 18/51 {burn:1} [Groan ], Blood Bat 3/46 {poison:2} [Dive 9]
+R1.5 drunkmaster: play drunkenfist [steal] sc=9.5
+R1.5 drunkmaster: play dmx_sober sc=5.2
+R1.5 drunkmaster: play provoke sc=2.3
+R1.5 drunkmaster: play grit sc=1.9
+R1.5 melody: play sgpeptalk -> brawler sc=5.1
+R1.5 melody: play sgcue -> brawler sc=3.5
+R1.5 melody: play sgprelude -> singer sc=0.5
+R1.6 -: STATE drunkmaster 84/84 b0 inc0, melody 60/60 b0 inc8 | Grave Warden 12/51 {} [Rotten Claw 6]
+R1.6 drunkmaster: play dmoopsie [steal] sc=284.5
+R1.6 drunkmaster: pick firebreath
+R1.6 melody: pick sgrefrain
+R2.1 -: STATE drunkmaster 84/84 b0 inc20, melody 60/60 b0 inc6 | Blood Bat 52/52 {} [Dive 12], Bone Mage 35/35 {} [Bone Storm 5]
+R2.1 drunkmaster: play sturdybody sc=11.7
+R2.1 drunkmaster: play dmx_sober sc=4.6
+R2.1 drunkmaster: play ironjaw sc=3.7
+R2.1 melody: play sgwarmsound sc=13.2
+R2.1 melody: play sgcue -> brawler sc=4.7
+R2.1 melody: play sgpeptalk -> brawler sc=4.6
+R2.1 melody: play sgsoftchord -> brawler sc=0.5
+R2.2 -: STATE drunkmaster 84/84 b0 inc29, melody 60/60 b0 inc0 | Blood Bat 52/52 {} [Dive 12], Bone Mage 29/35 {poison:2} [Death Bolt 13]
+R2.2 drunkmaster: play dmoopsie [steal] sc=32.9
+R2.2 drunkmaster: play drunkenfist [steal] sc=11.6
+R2.2 drunkmaster: play dmx_rinse sc=5.5
+R2.2 drunkmaster: play hiccupburst [plunder] sc=3.5
+R2.2 drunkmaster: play grit sc=3.0
+R2.2 melody: play sgcue -> brawler sc=4.7
+R2.2 melody: play sgprelude -> brawler sc=3.4
+R2.2 melody: play sgcleansing -> brawler sc=1.6
+R2.2 melody: play sgrefrain sc=0.7
+R2.3 -: STATE drunkmaster 83/84 b0 inc14, melody 60/60 b0 inc0 | Blood Bat 18/52 {burn:1} [Dive 12], Bone Mage 23/35 {poison:1} [Dark Ward ]
+R2.3 drunkmaster: play firebreath [plunder] sc=14.3
+R2.3 drunkmaster: play ironjaw sc=5.0
+R2.3 drunkmaster: play grit sc=4.2
+R2.3 drunkmaster: play dmx_sober sc=3.8
+R2.3 melody: play sgpeptalk -> brawler sc=9.4
+R2.3 melody: play sgwarmsound sc=4.8
+R2.3 melody: play sgcue -> brawler sc=4.7
+R2.3 melody: play sgprelude -> brawler sc=2.9
+R2.4 -: STATE drunkmaster 84/84 b0 inc19, melody 60/60 b0 inc8 | Blood Bat 16/52 {burn:3 poison:2} [Blood Frenzy 3], Bone Mage 20/35 b7 {poison:1 strength:1} [Bone Storm 5]
+R2.4 drunkmaster: play hiccupburst [plunder] sc=52.5
+R2.4 drunkmaster: play drunkenfist [steal] sc=13.9
+R2.4 drunkmaster: play dmoopsie [steal] sc=5.2
+R2.4 melody: play sgwarmsound sc=7.3
+R2.4 melody: play sgcue -> brawler sc=4.7
+R2.4 melody: play sgpeptalk -> brawler sc=4.6
+R2.4 melody: play sgsoftchord -> singer sc=1.6
+R2.5 -: STATE drunkmaster 84/84 b0 inc14, melody 60/60 b0 inc0 | Bone Mage 2/35 {} [Death Bolt 13]
+R2.5 drunkmaster: play dmx_rinse sc=290.4
+R2.5 drunkmaster: pick dmhitback
+R2.5 melody: pick sgcleansing
+R3.5 -: event bargain n1 buttons 6 phase event
+R3.5 -: event bargain n2 buttons 5 phase event
+R4.5 -: event embrace n1 buttons 5 phase event
+R4.5 -: event embrace n2 buttons 4 phase event
+R5.1 -: STATE drunkmaster 67/67 b0 inc0, melody 54/54 b0 inc8 | Raised Bones 26/26 {c3summon:1} [Rattle Rush 3], Phantom Shade 50/50 {} [Soul Rend 4], Necromancer 139/139 {} [Raise Dead ]
+R5.1 drunkmaster: play firebreath [plunder] sc=22.1
+R5.1 drunkmaster: play dmx_rinse sc=8.5
+R5.1 drunkmaster: play drunkenfist [steal] sc=6.1
+R5.1 melody: play sgsoftchord -> singer sc=6.4
+R5.1 melody: play sgprelude -> singer sc=5.5
+R5.1 melody: play sgcue -> brawler sc=4.7
+R5.1 melody: play sgcleansing -> brawler sc=1.6
+R5.1 melody: play sgpeptalk -> brawler sc=4.6
+R5.2 -: STATE drunkmaster 67/67 b0 inc25, melody 48/54 b0 inc19 | Raised Bones 12/26 {c3summon:1} [Bone Claw 6], Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Phantom Shade 30/50 {burn:3 intangible:1} [Shadow Strike 12], Necromancer 134/139 b14 {} [Soul Drain 13]
+R5.2 drunkmaster: play dmfallback sc=7.5
+R5.2 drunkmaster: play grit sc=1.9
+R5.2 melody: play sgwarmsound sc=16.5
+R5.2 melody: play sgsoftchord -> singer sc=5.8
+R5.2 melody: play sgcue -> brawler sc=3.5
+R5.3 -: STATE drunkmaster 42/67 b0 inc25, melody 37/54 b0 inc8 | Raised Bones 12/26 {c3summon:1} [Bone Claw 6], Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Phantom Shade 29/50 {burn:2} [Soul Rend 4], Necromancer 134/139 {} [Dark Mending 13]
+R5.3 drunkmaster: play dmoopsie [steal] sc=45.0
+R5.3 drunkmaster: play dmx_sober sc=12.7
+R5.3 drunkmaster: play hiccupburst [plunder] sc=7.9
+R5.3 drunkmaster: play provoke sc=4.2
+R5.3 melody: play sghum -> brawler sc=8.2
+R5.3 melody: play sghum -> singer sc=6.5
+R5.3 melody: play sghum -> brawler sc=5.2
+R5.3 melody: play sgsoftchord -> brawler sc=4.7
+R5.3 melody: play sgcue -> brawler sc=3.5
+R5.3 melody: play sgcleansing -> brawler sc=1.7
+R5.4 -: STATE drunkmaster 53/67 b0 inc29, melody 39/54 b0 inc20 | Raised Bones 25/26 {c3summon:1 poison:1} [Rattle Rush 3], Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Phantom Shade 45/50 {burn:1 intangible:1} [Shadow Strike 12], Necromancer 139/139 {} [Soul Drain 13]
+R5.4 drunkmaster: play sturdybody sc=19.0
+R5.4 drunkmaster: play ironjaw sc=3.2
+R5.4 drunkmaster: play provoke sc=8.9
+R5.4 melody: play sgwarmsound sc=20.0
+R5.4 melody: play sgsoftchord -> brawler sc=8.5
+R5.4 melody: play sgsoftchord -> brawler sc=7.8
+R5.4 melody: play sgcue -> brawler sc=3.5
+R5.5 -: STATE drunkmaster 32/67 b0 inc14, melody 38/54 b0 inc14 | Raised Bones 24/26 {c3summon:1} [Bone Claw 6], Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Phantom Shade 44/50 {} [Fade ], Necromancer 139/139 {} [Dark Mending 13]
+R5.5 drunkmaster: play dmx_sober sc=14.2
+R5.5 drunkmaster: play hiccupburst [plunder] sc=10.3
+R5.5 drunkmaster: play grit sc=1.9
+R5.5 melody: play sgprelude -> brawler sc=7.6
+R5.5 melody: play sgcue -> brawler sc=3.0
+R5.5 melody: play sgpeptalk -> brawler sc=2.5
+R5.5 melody: play sgcleansing -> brawler sc=1.2
+R5.5 melody: play sgwarmsound sc=14.3
+R5.6 -: STATE drunkmaster 35/67 b0 inc22, melody 24/54 b0 inc24 | Raised Bones 26/26 {poison:1 c3summon:1} [Rattle Rush 3], Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Phantom Shade 50/50 b6 {poison:1 intangible:1} [Soul Rend 4], Necromancer 139/139 {} [Soul Drain 13]
+R5.6 drunkmaster: play dmoopsie [steal] sc=50.5
+R5.6 drunkmaster: play dmx_rinse sc=12.9
+R5.6 drunkmaster: play chaser sc=7.7
+R5.6 drunkmaster: play drunkenfist [heal] sc=17.8
+R5.6 melody: play sgsoftchord -> singer sc=27.6
+R5.6 melody: play sgsoftchord -> singer sc=19.7
+R5.6 melody: play sghum -> singer sc=13.2
+R5.6 melody: play sgcue -> brawler sc=3.5
+R5.6 melody: play sgrefrain sc=0.7
+R5.7 -: STATE drunkmaster 47/67 b0 inc30, melody 16/54 b0 inc0 | Raised Bones 3/26 {burn:2 c3summon:1} [Bone Claw 6], Raised Bones 18/28 {c3summon:1} [Bone Claw 6], Phantom Shade 49/50 {} [Fade ], Necromancer 132/139 {} [Dark Mending 13]
+R5.7 drunkmaster: play chaser sc=12.4
+R5.7 drunkmaster: play ironjaw sc=5.5
+R5.7 drunkmaster: play grit sc=8.4
+R5.7 melody: play sghum -> singer sc=13.0
+R5.7 melody: play sgsoftchord -> brawler sc=7.2
+R5.7 melody: play sgsoftchord -> brawler sc=6.4
+R5.7 melody: play sgcue -> brawler sc=3.0
+R5.8 -: STATE drunkmaster 26/67 b0 inc31, melody 22/54 b0 inc18 | Raised Bones 23/26 {burn:1 c3summon:1} [Rattle Rush 3], Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Phantom Shade 50/50 b6 {intangible:1} [Soul Rend 4], Necromancer 139/139 {} [Soul Drain 13]
+R5.8 drunkmaster: play hiccupburst [plunder] sc=127.7
+R5.8 drunkmaster: play dmx_sober sc=15.6
+R5.8 drunkmaster: play sturdybody sc=8.2
+R5.8 melody: play sgwarmsound sc=24.6
+R5.8 melody: play sghum -> singer sc=13.2
+R5.8 melody: play sgcue -> brawler sc=3.0
+R5.8 melody: play sgcleansing -> brawler sc=0.6
+R5.8 melody: play sgprelude -> singer sc=7.0
+R5.9 -: STATE drunkmaster 32/67 b0 inc26, melody 16/54 b0 inc16 | Raised Bones 19/26 {c3summon:1} [Bone Claw 6], Raised Bones 19/28 {poison:1 c3summon:1} [Rattle Rush 3], Phantom Shade 48/50 {poison:1} [Haunt 9], Necromancer 139/139 {} [Dark Mending 13]
+R5.9 drunkmaster: play dmoopsie [steal] sc=48.4
+R5.9 drunkmaster: play drunkenfist [transfer] sc=37.8
+R5.9 drunkmaster: play provoke sc=37.1
+R5.9 drunkmaster: play dmx_rinse sc=13.1
+R5.9 melody: play sgsoftchord -> brawler sc=10.5
+R5.9 melody: play sgcleansing -> singer sc=3.6
+R5.9 melody: play sghum -> singer sc=11.7
+R5.9 melody: play sgcue -> brawler sc=3.5
+R5.9 melody: play sgpeptalk -> brawler sc=2.0
+R5.10 -: STATE drunkmaster 20/67 b0 inc25, melody 21/54 b0 inc33 | Raised Bones 26/26 {c3summon:1} [Rattle Rush 3], Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Phantom Shade 50/50 {burn:1 intangible:1} [Shadow Strike 12], Necromancer 139/139 {} [Soul Drain 13]
+R5.10 drunkmaster: play chaser sc=15.9
+R5.10 drunkmaster: play sturdybody sc=53.6
+R5.10 drunkmaster: play dmx_sober sc=17.7
+R5.10 drunkmaster: play ironjaw sc=2.7
+R5.10 melody: play sgwarmsound sc=34.4
+R5.10 melody: play sgsoftchord -> singer sc=28.8
+R5.10 melody: play sgprelude -> singer sc=20.3
+R5.10 melody: play sghum -> singer sc=19.1
+R5.10 melody: play sgcue -> brawler sc=3.5
+R5.10 melody: play sgcleansing -> brawler sc=1.4
+R5.11 -: STATE drunkmaster 22/67 b0 inc16, melody 7/54 b0 inc27 | Raised Bones 26/26 {c3summon:1} [Rattle Rush 3], Raised Bones 19/28 {poison:2 c3summon:1} [Bone Claw 6], Phantom Shade 49/50 {} [Soul Rend 4], Necromancer 137/139 {} [Dark Mending 13]
+R5.11 drunkmaster: play dmoopsie [steal] sc=48.4
+R5.11 drunkmaster: play drunkenfist [transfer] sc=25.7
+R5.11 drunkmaster: play hiccupburst [plunder] sc=10.9
+R5.11 melody: play sgwarmsound sc=17.3
+R5.11 melody: play sgsoftchord -> singer sc=23.8
+R5.11 melody: play sghum -> singer sc=24.6
+R5.11 melody: play sgcue -> brawler sc=3.5
+R5.11 melody: play sgcleansing -> singer sc=1.4
+R5.11 melody: play sgsoftchord -> singer sc=24.4
+R5.12 -: STATE drunkmaster 33/67 b0 inc17, melody 7/54 b0 inc33 | Raised Bones 26/26 {c3summon:1} [Bone Guard ], Raised Bones 28/28 {poison:1 c3summon:1} [Bone Claw 6], Phantom Shade 50/50 {intangible:1} [Shadow Strike 12], Necromancer 139/139 {} [Soul Drain 13]
+R5.12 drunkmaster: play dmx_rinse sc=11.6
+R5.12 drunkmaster: play grit sc=1.9
+R5.12 melody: play sgsoftchord -> brawler sc=10.5
+R5.12 melody: play sghum -> brawler sc=8.6
+R5.12 melody: play sgprelude -> brawler sc=6.6
+R5.12 melody: play sgcue -> brawler sc=3.0
+R5.13 -: STATE drunkmaster 23/67 b0 inc47, melody DEAD | Raised Bones 23/26 b5 {c3summon:1} [Bone Claw 6], Raised Bones 27/28 {c3summon:1} [Rattle Rush 3], Phantom Shade 46/50 {burn:2} [Haunt 9], Necromancer 139/139 {} [Dark Mending 13]
+R5.13 drunkmaster: play drunkenfist [transfer] sc=21.2
+R5.13 drunkmaster: play ironjaw sc=4.4
+R5.13 drunkmaster: play grit sc=3.4

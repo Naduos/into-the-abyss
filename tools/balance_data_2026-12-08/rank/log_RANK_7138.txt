@@ -1,0 +1,297 @@
+R1.1 -: STATE gladiator 70/70 b0 inc20, druid 68/68 b0 inc0 | Boulder Hurler 36/36 {} [Boulder 11], Runesmith Cleric 24/24 {} [Hammer Tap 6]
+R1.1 gladiator: play gdefstance sc=19.7
+R1.1 gladiator: play gcounterattack -> e22 sc=17.0
+R1.1 gladiator: play gcounterattack -> e22 sc=45.6
+R1.1 druid: play thornwhip -> e21 sc=5.5
+R1.1 druid: play callbear sc=4.4
+R1.1 druid: play sp_bear -> knight sc=0.9
+R1.1 druid: play sp_deer -> knight sc=0.4
+R1.2 -: STATE gladiator 70/70 b0 inc0, druid 68/68 b0 inc2 | Runesmith Cleric 18/24 {} [Rune Burst 4]
+R1.2 gladiator: play gcounterattack -> e21 sc=9.6
+R1.2 gladiator: play gquickjab -> e21 sc=277.3
+R1.2 gladiator: pick gironglad
+R1.2 druid: pick ancientforest
+R2.2 -: event golem n1 buttons 1 phase event
+R2.1 -: STATE gladiator 70/70 b0 inc13, druid 68/68 b0 inc0 | Crystal Giant 142/142 {} [Crystal Fist 13]
+R2.1 gladiator: play gironglad sc=11.5
+R2.1 gladiator: play gshieldup sc=14.8
+R2.1 gladiator: play gshieldbash -> e30 sc=13.0
+R2.1 gladiator: play gcrowdfav sc=6.4
+R2.1 druid: play thornwhip -> e30 sc=19.9
+R2.1 druid: play c3_snapjaws -> e30 sc=11.5
+R2.1 druid: play sp_wolf -> e30 sc=6.8
+R2.1 druid: play arcanepulse -> e30 sc=6.3
+R2.2 -: STATE gladiator 70/70 b0 inc5, druid 68/68 b0 inc3 | Crystal Giant 103/142 {weak:1} [Refract 8]
+R2.2 gladiator: play gdefstance sc=11.6
+R2.2 gladiator: play gshieldbash -> e30 sc=11.0
+R2.2 gladiator: play gquickjab -> e30 sc=5.5
+R2.2 gladiator: play gshieldup sc=1.2
+R2.2 gladiator: play gshieldup sc=1.2
+R2.2 druid: play ancientforest sc=9.2
+R2.2 druid: play sp_wolf -> e30 sc=6.8
+R2.2 druid: play manabarrier -> knight sc=1.7
+R2.2 druid: play dbarkskin -> knight sc=0.5
+R2.3 -: STATE gladiator 70/70 b0 inc9, druid 68/68 b0 inc0 | Crystal Giant 67/142 {weak:1} [Crystal Fist 13]
+R2.3 gladiator: play gcounterattack -> e30 sc=17.0
+R2.3 gladiator: play gshieldup sc=13.5
+R2.3 gladiator: play gcounterattack -> e30 sc=266.4
+R2.3 gladiator: pick gcolosseum
+R2.3 druid: pick spiritawaken
+R3.1 -: STATE gladiator 70/70 b0 inc20, druid 68/68 b0 inc15 | Boulder Hurler 54/54 {} [Rolling Boulder 14], Runesmith Cleric 38/38 {} [Rune Burst 6]
+R3.1 gladiator: play gshieldup sc=15.4
+R3.1 gladiator: play gcounterattack -> e41 sc=15.8
+R3.1 gladiator: play gcounterattack -> e41 sc=14.6
+R3.1 druid: play thornwhip -> e41 sc=10.0
+R3.1 druid: play c3_ursswipe -> e41 sc=5.5
+R3.1 druid: play arcanepulse -> e41 sc=65.8
+R3.1 druid: play callwolf sc=1.8
+R3.1 druid: play sp_wolf -> e40 sc=21.6
+R3.1 druid: play sp_deer -> knight sc=0.4
+R3.2 -: STATE gladiator 70/70 b0 inc4, druid 63/68 b0 inc7 | Runesmith Cleric 36/38 {} [Rune Burst 6]
+R3.2 gladiator: play gironglad sc=11.5
+R3.2 gladiator: play gdefstance sc=9.4
+R3.2 gladiator: play gcounterattack -> e40 sc=19.4
+R3.2 gladiator: play gquickjab -> e40 sc=9.3
+R3.2 druid: play sp_wolf -> e40 sc=282.7
+R3.2 gladiator: pick c3_feint
+R3.2 druid: pick bloomrenew
+R4.2 -: event armory n1 buttons 3 phase event
+R4.2 -: event armory n2 buttons 3 phase event
+R5.1 -: STATE gladiator 70/70 b0 inc0, druid 63/68 b0 inc0 | Dwarf Thane 161/161 {} [War Horn ]
+R5.1 gladiator: play gcounterattack -> e50 sc=9.0
+R5.1 gladiator: play gcrowdfav sc=6.4
+R5.1 gladiator: play gdefstance sc=1.6
+R5.1 gladiator: play gshieldbash -> e50 sc=8.3
+R5.1 druid: play c3_snapjaws -> e50 sc=10.9
+R5.1 druid: play naturestouch -> mage sc=4.8
+R5.1 druid: play callwolf sc=1.8
+R5.1 druid: play sp_wolf -> e50 sc=15.0
+R5.1 druid: play sp_deer -> knight sc=0.4
+R5.2 -: STATE gladiator 70/70 b0 inc20, druid 68/68 b0 inc16 | Pebble Golem 26/26 {c3summon:1 strength:1} [Pebble Toss 5], Dwarf Thane 119/161 {poison:3} [Shield Throw 20]
+R5.2 gladiator: play gshieldup sc=15.4
+R5.2 gladiator: play gcounterattack -> e53 sc=31.0
+R5.2 gladiator: play gshieldup sc=12.7
+R5.2 gladiator: play gquickjab -> e50 sc=7.3
+R5.2 druid: play sp_wolf -> e50 sc=34.2
+R5.2 druid: play ancientforest sc=12.5
+R5.2 druid: play c3_ursswipe -> e50 sc=10.5
+R5.3 -: STATE gladiator 70/70 b0 inc29, druid 68/68 b0 inc0 | Dwarf Thane 96/161 b14 {poison:2 strength:2} [Hammerfall 27]
+R5.3 gladiator: play gshieldup sc=17.5
+R5.3 gladiator: play gshieldbash -> e50 sc=13.9
+R5.3 gladiator: play gcounterattack -> e50 sc=15.8
+R5.3 gladiator: play gironglad sc=7.9
+R5.3 druid: play thornwhip -> e50 sc=48.1
+R5.3 druid: play c3_snapjaws -> e50 sc=22.4
+R5.3 druid: play arcanepulse -> e50 sc=11.0
+R5.3 druid: play dbarkskin -> knight sc=10.1
+R5.3 druid: play sp_wolf -> e50 sc=9.8
+R5.3 druid: play ancientforest sc=3.2
+R5.4 -: STATE gladiator 70/70 b0 inc0, druid 68/68 b0 inc0 | Dwarf Thane 18/161 {poison:5 weak:1 strength:2} [War Horn ]
+R5.4 gladiator: play gquickjab -> e50 sc=256.8
+R5.4 gladiator: pick c3_todeath
+R5.4 druid: pick c3_cocoon
+R6.4 gladiator: upgrade c3_todeath
+R6.4 druid: upgrade ancientforest
+R7.1 -: STATE gladiator 70/70 b0 inc11, druid 68/68 b0 inc17 | Deep Delver Hexer 41/41 {} [Blasting Splash 7], Thunder Rune-Priest 38/38 {} [Thunderclap 6], Lichen Golem 43/43 {} [Pebble Splash 7]
+R7.1 gladiator: play gcounterattack -> e62 sc=14.6
+R7.1 gladiator: play gironglad sc=11.9
+R7.1 gladiator: play gshieldup sc=12.5
+R7.1 druid: play thornwhip -> e62 sc=12.0
+R7.1 druid: play c3_snapjaws -> e62 sc=10.9
+R7.1 druid: play sp_bear -> knight sc=7.2
+R7.1 druid: play ancientforest sc=7.2
+R7.2 -: STATE gladiator 69/70 b0 inc0, druid 67/68 b0 inc0 | Deep Delver Hexer 7/41 {burn:3 poison:3} [Lantern Curse ], Thunder Rune-Priest 38/38 {} [Rune Ward ], Lichen Golem 43/43 {} [Lichen Salve ]
+R7.2 gladiator: play gcounterattack -> e63 sc=33.0
+R7.2 gladiator: play gquickjab -> e62 sc=6.3
+R7.2 gladiator: play gdefstance sc=5.8
+R7.2 gladiator: play c3_feint sc=3.4
+R7.2 druid: play c3_ursswipe -> e62 sc=11.3
+R7.2 druid: play arcanepulse -> e61 sc=5.5
+R7.2 druid: play sp_bear -> knight sc=5.1
+R7.2 druid: play c3_cocoon -> knight sc=2.6
+R7.3 -: STATE gladiator 69/70 b0 inc0, druid 67/68 b0 inc15 | Thunder Rune-Priest 32/38 b10 {strength:1} [Lightning Bolt 17]
+R7.3 gladiator: play gquickjab -> e61 sc=286.9
+R7.3 gladiator: pick griposte
+R7.3 druid: pick c3_twinfangs
+R8.3 -: event arena n1 buttons 3 phase event
+R8.1 -: STATE gladiator 69/70 b0 inc8, druid 67/68 b0 inc8 | Dwarf Shieldwall 106/106 {} [Shield Wall ], Thunder Rune-Priest 45/45 {} [Thunderclap 7]
+R8.1 gladiator: play gcounterattack -> e71 sc=14.6
+R8.1 gladiator: play c3_feint sc=9.4
+R8.1 gladiator: play gcounterattack -> e71 sc=14.6
+R8.1 gladiator: play gquickjab -> e71 sc=7.3
+R8.1 druid: play sp_wolf -> e72 sc=25.1
+R8.1 druid: play c3_snapjaws -> e72 sc=21.9
+R8.1 druid: play ancientforest sc=7.4
+R8.2 -: STATE gladiator 69/70 b0 inc42, druid 67/68 b0 inc0 | Dwarf Shieldwall 67/106 b19 {burn:3 bulwark:20} [Shield Bash 15], Thunder Rune-Priest 21/45 {poison:3} [Lightning Bolt 22]
+R8.2 gladiator: play griposte -> e72 sc=96.3
+R8.2 gladiator: play gironglad sc=11.9
+R8.2 gladiator: play gdefstance sc=14.9
+R8.2 druid: play sp_wolf -> e71 sc=21.4
+R8.2 druid: play c3_ursswipe -> e71 sc=9.1
+R8.2 druid: play arcanepulse -> e71 sc=7.6
+R8.2 druid: play dbarkskin -> knight sc=4.1
+R8.3 -: STATE gladiator 69/70 b0 inc0, druid 67/68 b0 inc15 | Dwarf Shieldwall 58/106 {burn:2} [Hammer 13]
+R8.3 gladiator: play gcounterattack -> e71 sc=18.8
+R8.3 gladiator: play gcounterattack -> e71 sc=8.6
+R8.3 gladiator: play gshieldbash -> e71 sc=8.3
+R8.3 druid: play c3_twinfangs -> e71 sc=289.7
+R8.3 gladiator: pick gendlessduel
+R8.3 druid: pick spiritbond
+R9.1 -: STATE gladiator 69/70 b0 inc35, druid 67/68 b0 inc3 | Avalanche Golem 98/98 {} [Avalanche 19], Dwarf Slayer 73/73 {} [Axe Cleave 16], Deep Delver Hexer 39/39 {} [Lantern Curse ], Lichen Golem 47/47 {} [Pebble Splash 7]
+R9.1 gladiator: play gdefstance sc=23.4
+R9.1 gladiator: play gshieldbash -> e80 sc=18.5
+R9.1 gladiator: play gshieldup sc=14.0
+R9.1 gladiator: play gironglad sc=11.9
+R9.1 druid: play dbarkskin -> knight sc=13.3
+R9.1 druid: play c3_snapjaws -> e80 sc=10.9
+R9.1 druid: play callbear sc=6.3
+R9.1 druid: play c3_ursswipe -> e80 sc=5.6
+R9.1 druid: play sp_bear -> knight sc=5.2
+R9.1 druid: play sp_deer -> mage sc=1.4
+R9.2 -: STATE gladiator 69/70 b0 inc19, druid 68/68 b0 inc9 | Avalanche Golem 61/98 {poison:3} [Rockslide 14], Dwarf Slayer 73/73 {} [Hurl Axe 13], Deep Delver Hexer 39/39 {} [Mine Gas ], Lichen Golem 47/47 {} [Lichen Salve ]
+R9.2 gladiator: play gendlessduel -> e82 sc=108.3
+R9.2 gladiator: play gcounterattack -> e80 sc=14.2
+R9.2 druid: play thornwhip -> e81 sc=6.5
+R9.2 druid: play c3_twinfangs -> e80 sc=5.5
+R9.2 druid: play arcanepulse -> e81 sc=3.5
+R9.3 -: STATE gladiator 61/70 b0 inc18, druid 65/68 b0 inc1 | Avalanche Golem 61/98 {poison:2 ice:2 burn:3} [Pummel 9], Deep Delver Hexer 39/39 {} [Lantern Curse ], Lichen Golem 34/47 {} [Pebble Splash 7]
+R9.3 gladiator: play gcounterattack -> e81 sc=17.1
+R9.3 gladiator: play gcounterattack -> e81 sc=8.6
+R9.3 gladiator: play gquickjab -> e81 sc=8.3
+R9.3 druid: play bloomrenew -> knight sc=16.7
+R9.3 druid: play manabarrier -> knight sc=12.6
+R9.3 druid: play ancientforest sc=4.3
+R9.3 druid: play sp_bear -> knight sc=5.1
+R9.4 -: STATE gladiator 70/70 b0 inc7, druid 67/68 b0 inc9 | Avalanche Golem 56/98 {poison:1 ice:2 burn:2} [Rockslide 14], Deep Delver Hexer 39/39 {} [Pickaxe 11], Lichen Golem 1/47 {ice:6 burn:3} [Moss Scrub ]
+R9.4 gladiator: play griposte -> e83 sc=33.4
+R9.4 gladiator: play gshieldbash -> e80 sc=21.3
+R9.4 gladiator: play gshieldup sc=3.6
+R9.4 gladiator: play gshieldup sc=3.6
+R9.4 gladiator: play gshieldup sc=3.6
+R9.4 druid: play c3_ursswipe -> e81 sc=15.9
+R9.4 druid: play sp_bear -> knight sc=7.2
+R9.4 druid: play bloomrenew -> mage sc=2.6
+R9.5 -: STATE gladiator 70/70 b0 inc14, druid 64/68 b0 inc0 | Avalanche Golem 34/98 {ice:4 burn:1} [Avalanche 19]
+R9.5 gladiator: play gcounterattack -> e80 sc=263.7
+R9.5 gladiator: pick gchampstrike
+R9.5 druid: pick bloomrenew
+R10.1 -: STATE gladiator 70/70 b0 inc13, druid 64/68 b0 inc0 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 gladiator: play gendlessduel -> e94 sc=45.7
+R10.1 gladiator: play gcounterattack -> e94 sc=14.6
+R10.1 druid: play thornwhip -> e94 sc=11.0
+R10.1 druid: play c3_ursswipe -> e94 sc=8.8
+R10.1 druid: play arcanepulse -> e94 sc=4.3
+R10.1 druid: play sp_bear -> mage sc=2.6
+R10.1 druid: play bloomrenew -> mage sc=0.7
+R10.2 -: STATE gladiator 60/70 b0 inc0, druid 68/68 b0 inc0 | Vaelor, the Aegis Colossus 250/333 aegis[25,25,25] {aegis:25} [Charging (1/2) ]
+R10.2 gladiator: play c3_todeath sc=7.6
+R10.2 gladiator: play gquickjab -> e94 sc=3.0
+R10.2 gladiator: play gdefstance sc=1.6
+R10.2 druid: play bloomrenew -> knight sc=9.7
+R10.2 druid: play c3_twinfangs -> e94 sc=4.7
+R10.2 druid: play sp_bear -> knight sc=0.9
+R10.3 -: STATE gladiator 70/70 b0 inc69, druid 68/68 b0 inc34 | Vaelor, the Aegis Colossus 250/333 aegis[8,25,25] {aegis:8 charging:1} [Annihilation Beam 79]
+R10.3 gladiator: play gcounterattack -> e94 sc=60.7
+R10.3 gladiator: play gshieldup sc=42.7
+R10.3 gladiator: play gchampstrike -> e94 sc=15.6
+R10.3 gladiator: play gcrowdfav sc=6.4
+R10.3 druid: play c3_snapjaws -> e94 sc=41.6
+R10.3 druid: play dbarkskin -> knight sc=24.7
+R10.3 druid: play sp_bear -> knight sc=15.4
+R10.3 druid: play manabarrier -> knight sc=9.6
+R10.3 druid: play spiritawaken sc=0.8
+R10.4 -: STATE gladiator 57/70 b0 inc40, druid 44/68 b0 inc0 | Vaelor, the Aegis Colossus 250/333 aegis[17] {aegis:17 burn:3 poison:3} [Shield Bash 20]
+R10.4 gladiator: play gchampstrike -> e94 sc=118.0
+R10.4 gladiator: play gcounterattack -> e94 sc=15.2
+R10.4 druid: play thornwhip -> e94 sc=18.0
+R10.4 druid: play bloomrenew -> mage sc=17.1
+R10.4 druid: play arcanepulse -> e94 sc=7.5
+R10.4 druid: play sp_bear -> knight sc=0.9
+R10.5 -: STATE gladiator 60/70 b0 inc12, druid 55/68 b0 inc0 | Vaelor, the Aegis Colossus 186/333 {burn:6 poison:2 vulnerable:1} [Raise Aegis 16]
+R10.5 gladiator: play gcounterattack -> e94 sc=13.1
+R10.5 gladiator: play gcrowdfav sc=6.4
+R10.5 druid: play naturestouch -> knight sc=6.6
+R10.5 druid: play sp_bear -> mage sc=2.6
+R10.5 druid: play ancientforest sc=2.6
+R10.5 druid: play dbarkskin -> knight sc=1.0
+R10.6 -: STATE gladiator 65/70 b0 inc0, druid 55/68 b0 inc0 | Vaelor, the Aegis Colossus 166/333 b67 aegis[25,25,25] {burn:2 aegis:25} [Charging (1/2) ]
+R10.6 gladiator: play gdefstance sc=3.3
+R10.6 gladiator: play gshieldup sc=1.1
+R10.6 druid: play c3_twinfangs -> e94 sc=6.4
+R10.6 druid: play naturestouch -> mage sc=5.9
+R10.6 druid: play c3_cocoon -> knight sc=1.9
+R10.6 druid: play sp_bear -> knight sc=0.9
+R10.7 -: STATE gladiator 65/70 b0 inc85, druid 60/68 b0 inc47 | Vaelor, the Aegis Colossus 166/333 aegis[15,25,25] {burn:1 aegis:15 charging:1} [Annihilation Beam 91]
+R10.7 gladiator: play gendlessduel -> e94 sc=100.1
+R10.7 gladiator: play gdefstance sc=69.0
+R10.7 gladiator: play gshieldup sc=37.2
+R10.7 gladiator: play gshieldup sc=23.6
+R10.7 gladiator: play gironglad sc=9.1
+R10.7 gladiator: play gshieldup sc=21.8
+R10.7 gladiator: play gquickjab -> e94 sc=9.9
+R10.7 druid: play thornwhip -> e94 sc=280.1
+R10.7 druid: play bloomrenew -> mage sc=8.5
+R10.7 druid: play arcanepulse -> e94 sc=8.0
+R10.7 druid: play c3_cocoon -> knight sc=5.6
+R10.7 druid: play sp_bear -> knight sc=5.1
+R10.7 druid: play manabarrier -> knight sc=2.9
+R10.8 -: STATE gladiator 65/70 b0 inc35, druid 68/68 b0 inc0 | Vaelor, the Aegis Colossus 152/333 {ice:2 vulnerable:1} [Shield Bash 20]
+R10.8 gladiator: play griposte -> e94 sc=77.9
+R10.8 gladiator: play gchampstrike -> e94 sc=35.2
+R10.8 gladiator: play gshieldbash -> e94 sc=327.4
+R10.8 gladiator: pick gking
+R10.8 druid: pick c3_primalcall
+R11.8 druid: buy spiritwolf
+R12.8 -: event fortune n1 buttons 4 phase event
+R12.8 -: event fortune n2 buttons 4 phase event
+R12.8 -: event fortune n3 buttons 3 phase event
+R12.8 -: event fortune n4 buttons 3 phase event
+R12.8 -: event fortune n5 buttons 4 phase event
+R12.8 -: event fortune n6 buttons 4 phase event
+R12.8 -: event fortune n7 buttons 3 phase event
+R12.8 -: event fortune n8 buttons 3 phase event
+R12.8 -: event fortune n9 buttons 3 phase event
+R12.8 -: event fortune n10 buttons 2 phase event
+R12.8 -: event fortune n11 buttons 2 phase event
+R13.1 -: STATE gladiator 70/70 b0 inc37, druid 68/68 b0 inc0 | The Great Clock 349/349 {hours:2} [Pendulum Swing 37]
+R13.1 gladiator: play gendlessduel -> e116 sc=53.2
+R13.1 gladiator: play griposte -> e116 sc=28.0
+R13.1 druid: play c3_twinfangs -> e116 sc=21.5
+R13.1 druid: play c3_snapjaws -> e116 sc=10.9
+R13.1 druid: play sp_raven sc=2.0
+R13.1 druid: play ancientforest sc=17.7
+R13.2 -: STATE gladiator 60/70 b0 inc11, druid 68/68 b0 inc22 | The Great Clock 251/349 {hours:2 poison:9 burn:9} [Cog Spit 22]
+R13.2 gladiator: play gchampstrike -> e116 sc=22.1
+R13.2 gladiator: play gcounterattack -> e116 sc=12.2
+R13.2 druid: play thornwhip -> e116 sc=10.5
+R13.2 druid: play manabarrier -> knight sc=8.9
+R13.2 druid: play c3_primalcall sc=2.0
+R13.2 druid: play c3_spr_council sc=8.0
+R13.2 druid: play dbarkskin -> knight sc=6.0
+R13.2 druid: play sp_raven sc=2.0
+R13.3 -: STATE gladiator 60/70 b0 inc0, druid 46/68 b0 inc0 | The Great Clock 178/349 {hours:1 poison:8 burn:12} [Chime ]
+R13.3 gladiator: play gironglad sc=10.8
+R13.3 gladiator: play gendlessduel -> e116 sc=61.0
+R13.3 gladiator: play gshieldup sc=3.1
+R13.3 druid: play c3_ursswipe -> e116 sc=10.0
+R13.3 druid: play naturestouch -> mage sc=6.1
+R13.3 druid: play dbarkskin -> knight sc=2.5
+R13.3 druid: play sp_raven sc=2.0
+R13.3 druid: play c3_primalcall sc=2.0
+R13.4 -: STATE gladiator 60/70 b0 inc61, druid 51/68 b0 inc61 | The Great Clock 100/349 b30 {hours:0 poison:13 burn:11 ice:6} [Midnight Toll 55]
+R13.4 gladiator: play gchampstrike -> e116 sc=24.3
+R13.4 gladiator: play gcounterattack -> e116 sc=436.2
+R13.4 druid: play bloomrenew -> mage sc=16.3
+R13.4 druid: play thornwhip -> e116 sc=12.0
+R13.4 druid: play bloomrenew -> knight sc=5.2
+R13.4 druid: play sp_raven sc=2.0
+R13.4 druid: play naturestouch -> mage sc=3.7
+R13.5 -: STATE gladiator 70/70 b0 inc61, druid 67/68 b0 inc61 | The Great Clock 28/349 {hours:0 poison:12 burn:10} [Midnight Toll 55]
+R13.5 gladiator: play gcounterattack -> e116 sc=15.1
+R13.5 gladiator: play gcrowdfav sc=6.4
+R13.5 gladiator: play gdefstance sc=0.9
+R13.5 druid: play c3_twinfangs -> e116 sc=5.4
+R13.5 druid: play thornwhip -> e116 sc=611.9
+R13.5 druid: play c3_snapjaws -> e116 sc=621.0
+R13.5 gladiator: pick gcolosseum
+R13.5 druid: pick neurotoxin

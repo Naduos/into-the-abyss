@@ -1,0 +1,516 @@
+R1.1 -: STATE gladiator 70/70 b3 inc0, celestial 68/68 b3 inc0 | Granite Sentinel 57/57 b3 {} [Stone Wall ], Crystal Golem 42/42 b3 {} [Prism Guard ]
+R1.1 gladiator: play gcounterattack -> e21 sc=16.1
+R1.1 gladiator: play gshieldbash -> e21 sc=4.3
+R1.1 gladiator: play gdefstance sc=0.9
+R1.1 celestial: play starlit -> knight sc=5.6
+R1.1 celestial: play holyspark -> e21 sc=5.5
+R1.1 celestial: play holyspark -> e21 sc=4.3
+R1.1 celestial: play guidinglight sc=1.6
+R1.2 -: STATE gladiator 70/70 b3 inc3, celestial 68/68 b3 inc5 | Granite Sentinel 24/57 b22 {} [Bedrock ], Crystal Golem 42/42 b9 {} [Refract 4]
+R1.2 gladiator: play gcounterattack -> e22 sc=13.6
+R1.2 gladiator: play gcounterattack -> e22 sc=12.8
+R1.2 gladiator: play gcrowdfav sc=6.4
+R1.2 celestial: play starlit -> knight sc=6.1
+R1.2 celestial: play celmend -> knight sc=7.1
+R1.2 celestial: play sacredflame -> e22 sc=36.8
+R1.2 celestial: play celmend -> e21 sc=4.7
+R1.2 celestial: play holyspark -> e21 sc=4.6
+R1.3 -: STATE gladiator 70/70 b3 inc9, celestial 68/68 b3 inc0 | Granite Sentinel 24/57 b9 {bulwark:30} [Slab Smash 8]
+R1.3 gladiator: play gshieldup sc=8.6
+R1.3 gladiator: play gcounterattack -> e21 sc=3.4
+R1.3 gladiator: play gcrowdfav sc=6.4
+R1.3 celestial: play starlit -> knight sc=6.1
+R1.3 celestial: play holyspark -> e21 sc=3.5
+R1.3 celestial: play guidinglight sc=2.8
+R1.3 celestial: play celmend -> knight sc=5.9
+R1.4 -: STATE gladiator 70/70 b3 inc10, celestial 68/68 b3 inc0 | Granite Sentinel 13/57 b3 {} [Slab Smash 8]
+R1.4 gladiator: play gcounterattack -> e21 sc=286.7
+R1.4 gladiator: pick c3_press
+R1.4 celestial: pick celoverg
+R2.4 -: event forge n1 buttons 1 phase event
+R2.4 -: event forge n2 buttons 23 phase event
+R2.4 -: event forge n3 buttons 23 phase event
+R2.4 -: event forge n4 buttons 23 phase event
+R2.4 -: event forge n5 buttons 22 phase event
+R2.4 -: event forge n6 buttons 21 phase event
+R2.4 -: event forge n7 buttons 21 phase event
+R2.4 -: event forge n8 buttons 21 phase event
+R2.4 -: event forge n9 buttons 21 phase event
+R2.4 -: event forge n10 buttons 18 phase event
+R2.4 -: event forge n11 buttons 18 phase event
+R2.4 -: event forge n12 buttons 17 phase event
+R2.4 -: event forge n13 buttons 16 phase event
+R2.4 -: event forge n14 buttons 16 phase event
+R2.4 -: event forge n15 buttons 16 phase event
+R2.4 -: event forge n16 buttons 15 phase event
+R2.4 -: event forge n17 buttons 15 phase event
+R2.4 -: event forge n18 buttons 15 phase event
+R2.4 -: event forge n19 buttons 13 phase event
+R2.4 -: event forge n20 buttons 12 phase event
+R2.4 -: event forge n21 buttons 10 phase event
+R2.4 -: event forge n22 buttons 10 phase event
+R2.4 -: event forge n23 buttons 9 phase event
+R2.4 -: event forge n24 buttons 8 phase event
+R2.4 -: event forge n25 buttons 8 phase event
+R2.4 -: event forge n26 buttons 8 phase event
+R2.4 -: event forge n27 buttons 7 phase event
+R2.4 -: event forge n28 buttons 6 phase event
+R2.4 -: event forge n29 buttons 6 phase event
+R2.4 -: event forge n30 buttons 6 phase event
+R2.4 -: event forge n31 buttons 3 phase event
+R2.4 -: event forge n32 buttons 2 phase event
+R2.4 -: event forge n33 buttons 2 phase event
+R2.4 -: event forge n34 buttons 0 phase event
+R2.4 -: event fallback {"t":"evclick","k":"leave"} pend null
+R3.1 -: STATE gladiator 70/70 b3 inc0, celestial 68/68 b3 inc0 | Dwarf Thane 123/123 b3 {} [War Horn ]
+R3.1 gladiator: play gcounterattack -> e27 sc=16.1
+R3.1 gladiator: play gcounterattack -> e27 sc=14.6
+R3.1 celestial: play starlit -> knight sc=5.6
+R3.1 celestial: play holyspark -> e27 sc=5.5
+R3.1 celestial: play sacredflame -> e27 sc=3.2
+R3.2 -: STATE gladiator 70/70 b3 inc0, celestial 68/68 b3 inc15 | Pebble Golem 17/17 b3 {c3summon:1 strength:1} [Rock Guard ], Dwarf Thane 79/123 b3 {} [Shield Throw 15]
+R3.2 gladiator: play c3_press -> e28 sc=11.6
+R3.2 gladiator: play gquickjab -> e28 sc=15.6
+R3.2 gladiator: play gshieldbash -> e27 sc=4.6
+R3.2 gladiator: play gdefstance sc=0.9
+R3.2 celestial: play celoverg -> knight sc=10.5
+R3.2 celestial: play manabarrier -> mage sc=7.3
+R3.2 celestial: play celmend -> knight sc=7.1
+R3.2 celestial: play holyspark -> e27 sc=7.3
+R3.2 celestial: play guidinglight sc=1.6
+R3.2 celestial: play celmend -> e27 sc=7.4
+R3.3 -: STATE gladiator 70/70 b3 inc23, celestial 60/68 b3 inc0 | Dwarf Thane 58/123 b13 {strength:2} [Hammerfall 21]
+R3.3 gladiator: play gcounterattack -> e27 sc=16.1
+R3.3 gladiator: play gcounterattack -> e27 sc=17.0
+R3.3 gladiator: play gshieldup sc=11.6
+R3.3 gladiator: play gshieldbash -> e27 sc=14.1
+R3.3 gladiator: play gcrowdfav sc=6.4
+R3.3 celestial: play starlit -> mage sc=8.9
+R3.3 celestial: play celmend -> mage sc=12.3
+R3.3 celestial: play sacredflame -> e27 sc=313.9
+R3.3 gladiator: pick gsandstorm
+R3.3 celestial: pick atonement
+R4.3 -: event arena n1 buttons 3 phase event
+R4.1 -: STATE gladiator 70/70 b3 inc12, celestial 68/68 b3 inc11 | Deep Delver Hexer 46/46 b3 {} [Blasting Splash 7], Runesmith Cleric 40/40 b3 {} [Rune Burst 6]
+R4.1 gladiator: play c3_press -> e34 sc=20.8
+R4.1 gladiator: play gcounterattack -> e34 sc=14.6
+R4.1 gladiator: play gdefstance sc=7.9
+R4.1 celestial: play celoverg -> knight sc=12.5
+R4.1 celestial: play holyspark -> e34 sc=4.3
+R4.2 -: STATE gladiator 70/70 b3 inc0, celestial 59/68 b3 inc0 | Deep Delver Hexer 9/46 b3 {burn:3} [Lantern Curse ], Runesmith Cleric 40/40 b3 {} [Purging Rune ]
+R4.2 gladiator: play gquickjab -> e34 sc=20.4
+R4.2 gladiator: play gcounterattack -> e33 sc=16.1
+R4.2 gladiator: play gcrowdfav sc=6.4
+R4.2 celestial: play celmend -> mage sc=8.1
+R4.2 celestial: play celmend -> mage sc=10.7
+R4.2 celestial: play holyspark -> e33 sc=8.5
+R4.2 celestial: play guidinglight sc=2.8
+R4.2 celestial: play sacredflame -> e33 sc=13.2
+R4.2 celestial: play starlit -> e33 sc=266.2
+R4.2 gladiator: pick garenadom
+R4.2 celestial: pick starfall
+R5.2 -: event golem n1 buttons 1 phase event
+R5.1 -: STATE gladiator 70/70 b3 inc18, celestial 68/68 b3 inc0 | Crystal Giant 189/189 b3 {} [Crystal Fist 18]
+R5.1 gladiator: play garenadom sc=20.3
+R5.1 gladiator: play gshieldbash -> e39 sc=7.0
+R5.1 gladiator: play gquickjab -> e39 sc=4.3
+R5.1 gladiator: play gdefstance sc=0.9
+R5.1 celestial: play starlit -> knight sc=5.6
+R5.1 celestial: play guidinglight sc=2.8
+R5.1 celestial: play holyspark -> e39 sc=1.3
+R5.2 -: STATE gladiator 70/70 b3 inc11, celestial 68/68 b3 inc6 | Crystal Giant 176/189 b3 {taunted:1} [Refract 11]
+R5.2 gladiator: play c3_press -> e39 sc=20.9
+R5.2 gladiator: play gcounterattack -> e39 sc=14.0
+R5.2 gladiator: play gcrowdfav sc=6.4
+R5.2 gladiator: play gshieldup sc=4.9
+R5.2 celestial: play starfall -> e39 sc=31.4
+R5.2 celestial: play celoverg -> knight sc=10.1
+R5.2 celestial: play celmend -> knight sc=5.9
+R5.3 -: STATE gladiator 70/70 b3 inc18, celestial 65/68 b3 inc0 | Crystal Giant 106/189 b3 {burn:3} [Crystal Fist 18]
+R5.3 gladiator: play gdefstance sc=15.6
+R5.3 gladiator: play gcounterattack -> e39 sc=10.5
+R5.3 gladiator: play gcounterattack -> e39 sc=11.6
+R5.3 gladiator: play gshieldup sc=5.9
+R5.3 celestial: play celoverg -> mage sc=15.6
+R5.3 celestial: play starlit -> mage sc=10.4
+R5.3 celestial: play celmend -> e39 sc=4.4
+R5.3 celestial: play holyspark -> e39 sc=4.3
+R5.4 -: STATE gladiator 70/70 b3 inc12, celestial 68/68 b3 inc6 | Crystal Giant 55/189 b3 {burn:2} [Refract 11]
+R5.4 gladiator: play garenadom sc=13.6
+R5.4 gladiator: play gcounterattack -> e39 sc=10.9
+R5.4 gladiator: play gshieldbash -> e39 sc=7.9
+R5.4 gladiator: play gquickjab -> e39 sc=4.3
+R5.4 celestial: play celmend -> knight sc=7.1
+R5.4 celestial: play sacredflame -> e39 sc=11.4
+R5.4 celestial: play holyspark -> e39 sc=4.3
+R5.4 celestial: play manabarrier -> mage sc=2.4
+R5.5 -: STATE gladiator 70/70 b3 inc20, celestial 68/68 b3 inc0 | Crystal Giant 8/189 b3 {burn:1 taunted:1} [Crystal Fist 18]
+R5.5 gladiator: play gcounterattack -> e39 sc=302.8
+R5.5 gladiator: pick garenadom
+R5.5 celestial: pick greatermend
+R6.5 -: event armory n1 buttons 3 phase event
+R6.5 -: event armory n2 buttons 3 phase event
+R7.5 -: event anomaly n1 buttons 1 phase event
+R7.5 -: event anomaly n2 buttons 56 phase event
+R7.5 -: event anomaly n3 buttons 56 phase event
+R7.5 -: event anomaly n4 buttons 56 phase event
+R7.5 -: event anomaly n5 buttons 55 phase event
+R7.5 -: event anomaly n6 buttons 54 phase event
+R7.5 -: event anomaly n7 buttons 54 phase event
+R7.5 -: event anomaly n8 buttons 53 phase event
+R7.5 -: event anomaly n9 buttons 53 phase event
+R7.5 -: event anomaly n10 buttons 53 phase event
+R7.5 -: event anomaly n11 buttons 53 phase event
+R7.5 -: event anomaly n12 buttons 53 phase event
+R7.5 -: event anomaly n13 buttons 53 phase event
+R7.5 -: event anomaly n14 buttons 53 phase event
+R7.5 -: event anomaly n15 buttons 53 phase event
+R7.5 -: event anomaly n16 buttons 52 phase event
+R7.5 -: event anomaly n17 buttons 38 phase event
+R7.5 -: event anomaly n18 buttons 25 phase event
+R7.5 -: event anomaly n19 buttons 25 phase event
+R7.5 -: event anomaly n20 buttons 25 phase event
+R7.5 -: event anomaly n21 buttons 25 phase event
+R7.5 -: event anomaly n22 buttons 25 phase event
+R7.5 -: event anomaly n23 buttons 25 phase event
+R7.5 -: event anomaly n24 buttons 25 phase event
+R7.5 -: event anomaly n25 buttons 25 phase event
+R7.5 -: event anomaly n26 buttons 25 phase event
+R7.5 -: event anomaly n27 buttons 25 phase event
+R7.5 -: event anomaly n28 buttons 23 phase event
+R7.5 -: event anomaly n29 buttons 21 phase event
+R7.5 -: event anomaly n30 buttons 20 phase event
+R7.5 -: event anomaly n31 buttons 20 phase event
+R7.5 -: event anomaly n32 buttons 20 phase event
+R7.5 -: event anomaly n33 buttons 19 phase event
+R7.5 -: event anomaly n34 buttons 18 phase event
+R7.5 -: event anomaly n35 buttons 17 phase event
+R7.5 -: event anomaly n36 buttons 16 phase event
+R7.5 -: event anomaly n37 buttons 15 phase event
+R7.5 -: event anomaly n38 buttons 15 phase event
+R7.5 -: event anomaly n39 buttons 14 phase event
+R7.5 -: event anomaly n40 buttons 14 phase event
+R8.1 -: STATE gladiator 80/80 b3 inc0, celestial 68/68 b3 inc45 | Grimhorn 209/209 b3 {mounted:1} [Trample 25], Brann Frostbeard 89/89 b3 {} [Spot Prey 12]
+R8.1 gladiator: play cleavingblow -> e47 sc=18.2
+R8.1 gladiator: play c3_press -> e47 sc=15.1
+R8.1 gladiator: play gdefstance sc=0.9
+R8.1 celestial: play seraphicprot -> mage sc=28.4
+R8.1 celestial: play holyspark -> e47 sc=6.3
+R8.2 -: STATE gladiator 80/80 b3 inc32, celestial 40/68 b3 inc16 | Grimhorn 209/209 b3 {mounted:1} [Tusk Sweep 16], Brann Frostbeard 48/89 b3 {burn:3} [Spear Toss 16]
+R8.2 gladiator: play garenadom sc=31.4
+R8.2 gladiator: play gfinishing -> e46 sc=17.0
+R8.2 gladiator: play gcounterattack -> e46 sc=14.6
+R8.2 celestial: play greatermend -> knight sc=27.3
+R8.2 celestial: play greatermend -> mage sc=16.0
+R8.2 celestial: play starlit -> knight sc=10.4
+R8.2 celestial: play celmend -> e46 sc=7.4
+R8.2 celestial: play celmend -> e46 sc=7.4
+R8.3 -: STATE gladiator 77/80 b3 inc20, celestial 55/68 b3 inc0 | Grimhorn 149/209 b3 {mounted:1 taunted:1} [Bellow ], Brann Frostbeard 45/89 b3 {burn:2 taunted:1} [War Horn ]
+R8.3 gladiator: play garenadom sc=23.7
+R8.3 gladiator: play gshieldbash -> e46 sc=11.2
+R8.3 gladiator: play garenadom sc=1.4
+R8.3 celestial: play starlit -> mage sc=9.1
+R8.3 celestial: play hymndawn -> mage sc=2.0
+R8.4 -: STATE gladiator 80/80 b3 inc51, celestial 65/68 b3 inc0 | Grimhorn 140/209 b28 {mounted:1 taunted:1 strength:1} [Trample 25], Brann Frostbeard 43/89 b14 {burn:1 taunted:1 strength:1} [Spot Prey 12]
+R8.4 gladiator: play gshieldup sc=17.6
+R8.4 gladiator: play cleavingblow -> e47 sc=16.5
+R8.4 gladiator: play gfinishing -> e47 sc=15.9
+R8.4 gladiator: play gshieldup sc=11.3
+R8.4 gladiator: play gsandstorm sc=9.1
+R8.4 celestial: play celmend -> mage sc=10.7
+R8.4 celestial: play greatermend -> e46 sc=18.9
+R8.4 celestial: play holyspark -> e46 sc=14.2
+R8.4 celestial: play holyspark -> e46 sc=11.5
+R8.4 celestial: play guidinglight sc=1.6
+R8.4 celestial: play greatermend -> e46 sc=26.6
+R8.5 -: STATE gladiator 77/80 b3 inc32, celestial 68/68 b3 inc0 | Grimhorn 84/209 b3 {strength:4 stampede:1} [Trample 25]
+R8.5 gladiator: play garenadom sc=33.6
+R8.5 gladiator: play cleavingblow -> e46 sc=20.8
+R8.5 gladiator: play gdefstance sc=8.1
+R8.5 celestial: play starlit -> knight sc=8.7
+R8.5 celestial: play celmend -> knight sc=7.1
+R8.5 celestial: play celmend -> e46 sc=10.4
+R8.5 celestial: play seraphicprot -> knight sc=3.2
+R8.6 -: STATE gladiator 80/80 b3 inc36, celestial 68/68 b3 inc0 | Grimhorn 50/209 b3 {strength:4 stampede:1 taunted:1} [Gore 12]
+R8.6 gladiator: play gfinishing -> e46 sc=30.1
+R8.6 gladiator: play gglchallenge sc=17.1
+R8.6 gladiator: play gshieldup sc=11.4
+R8.6 gladiator: play c3_feint sc=9.2
+R8.6 gladiator: play gsandstorm sc=4.7
+R8.6 celestial: play holyspark -> e46 sc=9.5
+R8.6 celestial: play hymndawn -> knight sc=2.0
+R8.7 -: STATE gladiator 80/80 b3 inc38, celestial 68/68 b3 inc0 | Grimhorn 1/209 b3 {strength:4 stampede:1 taunted:1} [Gore 12]
+R8.7 gladiator: play gshieldbash -> e46 sc=358.8
+R8.7 gladiator: pick garenaexec
+R8.7 celestial: pick eternalradiance
+R9.1 -: STATE gladiator 80/80 b3 inc20, celestial 68/68 b3 inc0 | Granite Sentinel 114/114 b3 {} [Slab Smash 17], Deep Delver Hexer 54/54 b3 {} [Mine Gas ]
+R9.1 gladiator: play c3_press -> e53 sc=21.1
+R9.1 gladiator: play cleavingblow -> e52 sc=15.8
+R9.1 gladiator: play gdefstance sc=13.5
+R9.1 celestial: play starlit -> knight sc=5.6
+R9.1 celestial: play holyspark -> e52 sc=5.5
+R9.1 celestial: play manabarrier -> knight sc=3.3
+R9.2 -: STATE gladiator 80/80 b3 inc22, celestial 68/68 b3 inc11 | Granite Sentinel 91/114 b3 {} [Stone Fist 14], Deep Delver Hexer 41/54 b3 {burn:3} [Blasting Splash 9]
+R9.2 gladiator: play garenadom sc=28.9
+R9.2 gladiator: play gshieldbash -> e52 sc=12.3
+R9.2 celestial: play holyspark -> e52 sc=8.0
+R9.2 celestial: play eternalradiance -> knight sc=7.0
+R9.2 celestial: play celmend -> knight sc=7.1
+R9.2 celestial: play celmend -> e52 sc=7.4
+R9.2 celestial: play seraphicprot -> mage sc=3.6
+R9.3 -: STATE gladiator 80/80 b3 inc38, celestial 65/68 b3 inc0 | Granite Sentinel 61/114 b3 {taunted:1} [Slab Smash 17], Deep Delver Hexer 38/54 b3 {burn:2 taunted:1} [Pickaxe 16]
+R9.3 gladiator: play garenadom sc=35.6
+R9.3 gladiator: play garenaexec -> e52 sc=105.3
+R9.3 gladiator: play gfinishing -> e53 sc=10.5
+R9.3 gladiator: play gcrowdfav sc=6.4
+R9.3 celestial: play holyspark -> e53 sc=9.5
+R9.3 celestial: play greatermend -> knight sc=2.4
+R9.3 celestial: play greatermend -> knight sc=4.1
+R9.4 -: STATE gladiator 80/80 b3 inc11, celestial 68/68 b3 inc6 | Deep Delver Hexer 22/54 b3 {burn:1 taunted:1 ice:4} [Blasting Splash 9]
+R9.4 gladiator: play garenaexec -> e53 sc=303.0
+R9.4 gladiator: pick gbloodshed
+R9.4 celestial: skip reward celmend,arcanefocus,manabarrier
+R10.1 -: STATE gladiator 80/80 b3 inc30, celestial 68/68 b3 inc7 | Crystal Golem 67/67 b3 {} [Prism Guard ], Boulder Hurler 51/51 b3 {} [Rolling Boulder 14], Vaelor, the Aegis Colossus 333/333 b3 {} [Raise Aegis 16]
+R10.1 gladiator: play c3_press -> e57 sc=21.7
+R10.1 gladiator: play cleavingblow -> e59 sc=15.8
+R10.1 gladiator: play gdefstance sc=14.8
+R10.1 celestial: play manabarrier -> knight sc=8.0
+R10.1 celestial: play manabarrier -> knight sc=7.6
+R10.1 celestial: play starlit -> knight sc=4.4
+R10.1 celestial: play eternalradiance -> knight sc=4.1
+R10.2 -: STATE gladiator 80/80 b3 inc14, celestial 64/68 b3 inc21 | Crystal Golem 67/67 b10 {} [Crystal Shard 14], Boulder Hurler 34/51 b10 {} [Rolling Boulder 14], Vaelor, the Aegis Colossus 320/333 b10 aegis[25,25,25] {burn:1 aegis:25} [Charging (1/2) ]
+R10.2 gladiator: play garenadom sc=19.4
+R10.2 gladiator: play gcounterattack -> e59 sc=12.8
+R10.2 gladiator: play gshieldup sc=10.4
+R10.2 celestial: play holyspark -> e59 sc=9.5
+R10.2 celestial: play seraphicprot -> knight sc=7.3
+R10.2 celestial: play celmend -> mage sc=4.3
+R10.2 celestial: play hymndawn -> knight sc=0.8
+R10.3 -: STATE gladiator 80/80 b3 inc105, celestial 64/68 b3 inc40 | Crystal Golem 67/67 b3 {taunted:1} [Prism Guard ], Boulder Hurler 17/51 b3 {taunted:1 ice:4} [Boulder 17], Vaelor, the Aegis Colossus 320/333 b3 aegis[24,25,25] {aegis:24 taunted:1 charging:1} [Annihilation Beam 79]
+R10.3 gladiator: play garenaexec -> e59 sc=78.2
+R10.3 gladiator: play garenadom sc=96.8
+R10.3 gladiator: play gsandstorm sc=19.0
+R10.3 celestial: play celmend -> mage sc=8.4
+R10.3 celestial: play holyspark -> e57 sc=5.9
+R10.3 celestial: play greatermend -> knight sc=4.1
+R10.3 celestial: play holyspark -> e57 sc=5.5
+R10.4 -: STATE gladiator 33/80 b3 inc52, celestial 31/68 b3 inc4 | Crystal Golem 67/67 b10 {taunted:1} [Refract 7], Vaelor, the Aegis Colossus 320/333 b10 aegis[7,25,25] {aegis:7 taunted:1} [Shield Bash 20]
+R10.4 gladiator: play garenadom sc=85.3
+R10.4 gladiator: play gshieldup sc=37.5
+R10.4 gladiator: play c3_feint sc=22.1
+R10.4 gladiator: play gshieldbash -> e58 sc=11.6
+R10.4 celestial: play greatermend -> knight sc=52.8
+R10.4 celestial: play greatermend -> knight sc=26.1
+R10.4 celestial: play atonement sc=18.0
+R10.5 -: STATE gladiator 69/80 b3 inc28, celestial 56/68 b3 inc0 | Crystal Golem 67/67 b3 {taunted:1} [Prism Guard ], Vaelor, the Aegis Colossus 320/333 b3 aegis[7,25,25] {aegis:7 taunted:1} [Raise Aegis 16]
+R10.5 gladiator: play garenadom sc=33.3
+R10.5 gladiator: play gbloodshed -> e58 sc=17.2
+R10.5 gladiator: play gdefstance sc=5.9
+R10.5 celestial: play celmend -> mage sc=7.9
+R10.5 celestial: play seraphicprot -> knight sc=4.3
+R10.5 celestial: play guidinglight sc=1.6
+R10.5 celestial: play starlit -> mage sc=7.6
+R10.6 -: STATE gladiator 76/80 b3 inc20, celestial 68/68 b3 inc4 | Crystal Golem 59/67 b10 {taunted:1} [Refract 7], Vaelor, the Aegis Colossus 320/333 b10 aegis[25,25,25] {aegis:25 taunted:1} [Charging (1/2) ]
+R10.6 gladiator: play gdefstance sc=14.9
+R10.6 gladiator: play gcounterattack -> e58 sc=15.1
+R10.6 gladiator: play gfinishing -> e57 sc=10.4
+R10.6 gladiator: play gglchallenge sc=8.4
+R10.6 gladiator: play gcrowdfav sc=6.4
+R10.6 celestial: play starlit -> knight sc=8.7
+R10.6 celestial: play holyspark -> e57 sc=8.3
+R10.6 celestial: play celmend -> knight sc=6.9
+R10.6 celestial: play holyspark -> e58 sc=7.3
+R10.6 celestial: play manabarrier -> mage sc=0.5
+R10.7 -: STATE gladiator 80/80 b3 inc106, celestial 68/68 b3 inc48 | Crystal Golem 32/67 b3 {taunted:1} [Harden ], Vaelor, the Aegis Colossus 320/333 b3 aegis[6,25,25] {aegis:6 taunted:1 ice:4 charging:1} [Annihilation Beam 79]
+R10.7 gladiator: play garenadom sc=50.0
+R10.7 gladiator: play garenadom sc=93.1
+R10.7 gladiator: play gshieldbash -> e57 sc=47.2
+R10.7 gladiator: play gshieldup sc=13.6
+R10.7 celestial: play eternalradiance -> knight sc=12.5
+R10.7 celestial: play greatermend -> e58 sc=16.7
+R10.7 celestial: play manabarrier -> mage sc=9.5
+R10.8 -: STATE gladiator 51/80 b3 inc59, celestial 34/68 b3 inc0 | Crystal Golem 14/67 b13 {taunted:1} [Prism Guard ], Vaelor, the Aegis Colossus 320/333 b3 aegis[25,25] {aegis:25 taunted:1 ice:4} [Shield Bash 20]
+R10.8 gladiator: play gbloodshed -> e57 sc=37.9
+R10.8 gladiator: play gshieldup sc=41.6
+R10.8 gladiator: play c3_feint sc=26.9
+R10.8 gladiator: play gsandstorm sc=19.6
+R10.8 gladiator: play gcrowdfav sc=6.4
+R10.8 celestial: play greatermend -> knight sc=54.0
+R10.8 celestial: play seraphicprot -> knight sc=27.0
+R10.8 celestial: play celmend -> knight sc=13.5
+R10.9 -: STATE gladiator 69/80 b3 inc19, celestial 50/68 b3 inc0 | Crystal Golem 14/67 b10 {} [Harden ], Vaelor, the Aegis Colossus 320/333 b10 aegis[11,25] {aegis:11 ice:4} [Raise Aegis 16]
+R10.9 gladiator: play gfinishing -> e58 sc=18.7
+R10.9 gladiator: play garenadom sc=21.9
+R10.9 gladiator: play gshieldbash -> e57 sc=3.3
+R10.9 celestial: play eternalradiance -> mage sc=11.5
+R10.9 celestial: play celmend -> mage sc=12.9
+R10.9 celestial: play atonement sc=12.9
+R10.9 celestial: play holyspark -> e57 sc=4.7
+R10.10 -: STATE gladiator 80/80 b3 inc14, celestial 68/68 b3 inc0 | Vaelor, the Aegis Colossus 320/333 b3 aegis[25,25,25] {aegis:25 ice:2 taunted:1} [Charging (1/2) ]
+R10.10 gladiator: play garenadom sc=16.4
+R10.10 gladiator: play gdefstance sc=1.7
+R10.10 celestial: play starlit -> knight sc=11.6
+R10.10 celestial: play holyspark -> e57 sc=10.7
+R10.10 celestial: play celmend -> e57 sc=5.6
+R10.11 -: STATE gladiator 80/80 b3 inc103, celestial 68/68 b3 inc52 | Vaelor, the Aegis Colossus 320/333 b3 aegis[7,25,25] {aegis:7 ice:6 taunted:1 charging:1} [Annihilation Beam 79]
+R10.11 gladiator: play garenadom sc=53.4
+R10.11 gladiator: play gfinishing -> e57 sc=82.1
+R10.11 gladiator: play gshieldup sc=26.3
+R10.11 gladiator: play c3_feint sc=16.9
+R10.11 gladiator: play gcrowdfav sc=7.6
+R10.11 celestial: play seraphicprot -> knight sc=53.4
+R10.11 celestial: play greatermend -> knight sc=6.5
+R10.11 celestial: play greatermend -> e57 sc=15.8
+R10.11 celestial: play hymndawn -> knight sc=0.8
+R10.12 -: STATE gladiator 60/80 b3 inc52, celestial 29/68 b3 inc0 | Vaelor, the Aegis Colossus 320/333 b3 aegis[1,25] {aegis:1 ice:6 taunted:1} [Shield Bash 20]
+R10.12 gladiator: play garenadom sc=64.5
+R10.12 gladiator: play gbloodshed -> e57 sc=0.9
+R10.12 gladiator: play cleavingblow -> e57 sc=15.1
+R10.12 gladiator: play gcounterattack -> e57 sc=122.2
+R10.12 gladiator: play gshieldbash -> e57 sc=14.5
+R10.12 celestial: play celmend -> mage sc=17.2
+R10.12 celestial: play atonement sc=19.2
+R10.12 celestial: play holyspark -> e57 sc=10.3
+R10.12 celestial: play starlit -> mage sc=8.5
+R10.13 -: STATE gladiator 76/80 b3 inc22, celestial 50/68 b3 inc0 | Vaelor, the Aegis Colossus 286/333 b3 {ice:10 taunted:1 vulnerable:1} [Raise Aegis 16]
+R10.13 gladiator: play garenadom sc=25.3
+R10.13 celestial: play eternalradiance -> mage sc=12.0
+R10.13 celestial: play celmend -> mage sc=14.1
+R10.13 celestial: play holyspark -> e57 sc=13.4
+R10.13 celestial: play holyspark -> e57 sc=10.3
+R10.13 celestial: play guidinglight sc=1.6
+R10.14 -: STATE gladiator 76/80 b3 inc15, celestial 67/68 b3 inc0 | Vaelor, the Aegis Colossus 261/333 b3 aegis[25,25,25] {ice:5 taunted:1 aegis:25} [Charging (1/2) ]
+R10.14 gladiator: play gcounterattack -> e57 sc=14.3
+R10.14 gladiator: play gdefstance sc=13.1
+R10.14 gladiator: play gcrowdfav sc=8.1
+R10.14 gladiator: play c3_feint sc=5.7
+R10.14 celestial: play greatermend -> knight sc=5.6
+R10.14 celestial: play celmend -> knight sc=5.9
+R10.14 celestial: play holyspark -> e57 sc=3.1
+R10.14 celestial: play holyspark -> e57 sc=7.9
+R10.15 -: STATE gladiator 80/80 b3 inc111, celestial 68/68 b3 inc56 | Vaelor, the Aegis Colossus 261/333 b3 aegis[13,25,25] {ice:9 aegis:13 charging:1} [Annihilation Beam 79]
+R10.15 gladiator: play gbloodshed -> e57 sc=46.3
+R10.15 gladiator: play gglchallenge sc=22.1
+R10.15 gladiator: play gsandstorm sc=20.5
+R10.15 gladiator: play gshieldbash -> e57 sc=14.7
+R10.15 gladiator: play cleavingblow -> e57 sc=94.0
+R10.15 celestial: play manabarrier -> knight sc=15.8
+R10.15 celestial: play manabarrier -> knight sc=13.3
+R10.15 celestial: play starlit -> knight sc=4.4
+R10.15 celestial: play greatermend -> knight sc=4.1
+R10.16 -: STATE gladiator 23/80 b3 inc60, celestial 31/68 b3 inc0 | Vaelor, the Aegis Colossus 261/333 b3 aegis[25] {ice:9 aegis:25 taunted:1} [Shield Bash 20]
+R10.16 gladiator: play garenadom sc=20.2
+R10.16 gladiator: play garenadom sc=80.8
+R10.16 gladiator: play gshieldup sc=28.1
+R10.16 gladiator: play gshieldup sc=20.5
+R10.16 celestial: play celmend -> knight sc=20.5
+R10.16 celestial: play atonement sc=26.5
+R10.16 celestial: play holyspark -> e57 sc=3.1
+R10.16 celestial: play hymndawn -> knight sc=0.8
+R10.17 -: STATE gladiator 45/80 b3 inc24, celestial 40/68 b3 inc0 | Vaelor, the Aegis Colossus 261/333 b3 aegis[19] {ice:9 aegis:19 taunted:1} [Raise Aegis 16]
+R10.17 gladiator: play gbloodshed -> e57 sc=25.8
+R10.17 gladiator: play gcounterattack -> e57 sc=67.6
+R10.17 gladiator: play gdefstance sc=13.0
+R10.17 gladiator: play gshieldbash -> e57 sc=16.5
+R10.17 celestial: play eternalradiance -> knight sc=12.8
+R10.17 celestial: play seraphicprot -> knight sc=10.7
+R10.17 celestial: play holyspark -> e57 sc=9.3
+R10.17 celestial: play manabarrier -> knight sc=2.3
+R10.18 -: STATE gladiator 60/80 b3 inc0, celestial 40/68 b3 inc0 | Vaelor, the Aegis Colossus 220/333 b3 {ice:9 vulnerable:1} [Charging (1/2) ]
+R10.18 gladiator: play cleavingblow -> e57 sc=25.4
+R10.18 gladiator: play gfinishing -> e57 sc=14.9
+R10.18 gladiator: play gcrowdfav sc=6.4
+R10.18 celestial: play greatermend -> knight sc=40.0
+R10.18 celestial: play greatermend -> mage sc=17.2
+R10.19 -: STATE gladiator 80/80 b3 inc0, celestial 68/68 b3 inc0 | Vaelor, the Aegis Colossus 171/333 b3 {ice:9 charging:1} [Annihilation Beam 55]
+R10.19 gladiator: play gdefstance sc=2.0
+R10.19 celestial: play eternalradiance -> mage sc=7.0
+R10.19 celestial: play starlit -> knight sc=11.6
+R10.19 celestial: play seraphicprot -> mage sc=2.6
+R10.19 celestial: play guidinglight sc=1.6
+R10.20 -: STATE gladiator 80/80 b3 inc64, celestial 68/68 b3 inc0 | Vaelor, the Aegis Colossus 171/333 b3 {ice:9 vulnerable:1} [Shield Bash 20]
+R10.20 gladiator: play garenadom sc=47.8
+R10.20 gladiator: play gdefstance sc=14.4
+R10.20 gladiator: play gshieldup sc=10.2
+R10.20 gladiator: play gsandstorm sc=8.2
+R10.20 gladiator: play c3_feint sc=7.4
+R10.20 celestial: play celmend -> knight sc=8.7
+R10.20 celestial: play manabarrier -> knight sc=4.4
+R10.20 celestial: play manabarrier -> knight sc=3.1
+R10.21 -: STATE gladiator 72/80 b3 inc26, celestial 68/68 b3 inc0 | Vaelor, the Aegis Colossus 171/333 b3 {ice:9 taunted:1} [Raise Aegis 16]
+R10.21 gladiator: play garenadom sc=27.9
+R10.21 gladiator: play gglchallenge sc=5.9
+R10.21 celestial: play greatermend -> knight sc=17.5
+R10.21 celestial: play hymndawn -> knight sc=2.0
+R10.21 celestial: play guidinglight sc=2.8
+R10.21 celestial: play starlit -> e57 sc=2.5
+R10.22 -: STATE gladiator 80/80 b3 inc19, celestial 68/68 b3 inc0 | Vaelor, the Aegis Colossus 166/333 b70 aegis[25,25,25] {ice:4 taunted:1 radiance:5 aegis:25} [Charging (1/2) ]
+R10.22 gladiator: play gdefstance sc=10.5
+R10.22 gladiator: play gshieldup sc=7.1
+R10.22 gladiator: play gbloodshed -> e57 sc=0.9
+R10.22 gladiator: play gfinishing -> e57 sc=11.7
+R10.22 gladiator: play gcrowdfav sc=7.6
+R10.22 celestial: play seraphicprot -> knight sc=12.8
+R10.22 celestial: play holyspark -> e57 sc=8.3
+R10.22 celestial: play hymndawn -> knight sc=2.0
+R10.22 celestial: play holyspark -> e57 sc=0.7
+R10.23 -: STATE gladiator 80/80 b3 inc141, celestial 68/68 b3 inc71 | Vaelor, the Aegis Colossus 166/333 b3 aegis[20,25] {ice:8 aegis:20 charging:1} [Annihilation Beam 83]
+R10.23 gladiator: play gcounterattack -> e57 sc=69.2
+R10.23 gladiator: play garenadom sc=7.5
+R10.23 gladiator: play garenadom sc=30.1
+R10.23 gladiator: play c3_feint sc=12.2
+R10.23 gladiator: play gsandstorm sc=17.4
+R10.23 celestial: play manabarrier -> mage sc=28.8
+R10.23 celestial: play eternalradiance -> knight sc=7.0
+R10.23 celestial: play starlit -> knight sc=5.6
+R10.23 celestial: play celmend -> knight sc=5.9
+R10.23 celestial: play greatermend -> e57 sc=15.8
+R10.24 -: STATE gladiator 17/80 b3 inc68, celestial 13/68 b3 inc0 | Vaelor, the Aegis Colossus 166/333 b3 aegis[1] {ice:8 aegis:1 taunted:1} [Shield Bash 20]
+R10.24 gladiator: play cleavingblow -> e57 sc=165.4
+R10.24 gladiator: play garenadom sc=75.0
+R10.24 gladiator: play gshieldbash -> e57 sc=14.3
+R10.24 celestial: play greatermend -> knight sc=79.2
+R10.24 celestial: play eternalradiance -> knight sc=17.1
+R10.24 celestial: play atonement sc=23.6
+R10.25 -: STATE gladiator 57/80 b3 inc29, celestial 38/68 b3 inc0 | Vaelor, the Aegis Colossus 134/333 b3 {ice:8 vulnerable:1 taunted:1} [Raise Aegis 16]
+R10.25 gladiator: play garenadom sc=34.2
+R10.25 gladiator: play gbloodshed -> e57 sc=29.3
+R10.25 gladiator: play gdefstance sc=9.4
+R10.25 gladiator: play gcrowdfav sc=6.4
+R10.25 gladiator: play gsandstorm sc=1.1
+R10.25 celestial: play greatermend -> mage sc=22.1
+R10.25 celestial: play starlit -> mage sc=14.0
+R10.25 celestial: play holyspark -> e57 sc=16.3
+R10.25 celestial: play holyspark -> e57 sc=14.3
+R10.26 -: STATE gladiator 72/80 b3 inc20, celestial 60/68 b3 inc0 | Vaelor, the Aegis Colossus 82/333 b3 aegis[25,25,25,25] {ice:6 taunted:1 aegis:25} [Charging (1/2) ]
+R10.26 gladiator: play gbloodshed -> e57 sc=15.5
+R10.26 gladiator: play gshieldup sc=7.1
+R10.26 gladiator: play c3_feint sc=4.3
+R10.26 celestial: play greatermend -> knight sc=16.1
+R10.26 celestial: play seraphicprot -> knight sc=9.0
+R10.26 celestial: play guidinglight sc=1.6
+R10.27 -: STATE gladiator 80/80 b3 inc0, celestial 68/68 b3 inc178 | Vaelor, the Aegis Colossus 82/333 b3 aegis[3,25,25,25] {ice:6 aegis:3 charging:1} [Annihilation Beam 99]
+R10.27 gladiator: play gshieldbash -> e57 sc=12.0
+R10.27 gladiator: play gdefstance sc=1.8
+R10.27 celestial: play eternalradiance -> knight sc=12.5
+R10.27 celestial: play greatermend -> e57 sc=15.8
+R10.27 celestial: play holyspark -> e57 sc=15.6
+R10.28 -: STATE gladiator 80/80 b3 inc76, celestial DEAD | Vaelor, the Aegis Colossus 82/333 b3 aegis[25,25] {ice:10 aegis:25} [Shield Bash 20]
+R10.28 gladiator: play garenadom sc=70.6
+R10.28 gladiator: play gglchallenge sc=16.7
+R10.28 gladiator: play gbloodshed -> e57 sc=11.0
+R10.28 gladiator: play gcrowdfav sc=7.6
+R10.29 -: STATE gladiator 39/80 b3 inc30, celestial DEAD | Vaelor, the Aegis Colossus 82/333 b3 aegis[4,25] {ice:10 aegis:4 taunted:1} [Raise Aegis 16]
+R10.29 gladiator: play gdefstance sc=21.6
+R10.29 gladiator: play gsandstorm sc=10.4
+R10.29 gladiator: play c3_feint sc=9.2
+R10.30 -: STATE gladiator 27/80 b3 inc0, celestial DEAD | Vaelor, the Aegis Colossus 82/333 b3 aegis[25,25,25,25] {ice:5 aegis:25} [Charging (1/2) ]
+R10.30 gladiator: play cleavingblow -> e57 sc=6.3
+R10.30 gladiator: play gcounterattack -> e57 sc=14.4
+R10.30 gladiator: play garenadom sc=2.7
+R10.31 -: STATE gladiator 27/80 b3 inc198, celestial DEAD | Vaelor, the Aegis Colossus 82/333 b3 aegis[7,25,25,25] {ice:5 aegis:7 taunted:1 charging:1} [Annihilation Beam 99]
+R10.31 gladiator: play gbloodshed -> e57 sc=14.8
+R10.31 gladiator: play gfinishing -> e57 sc=24.1
+R10.31 gladiator: play gcrowdfav sc=8.1
+R10.31 gladiator: play gshieldbash -> e57 sc=13.1
+R10.31 gladiator: play c3_feint sc=0.8

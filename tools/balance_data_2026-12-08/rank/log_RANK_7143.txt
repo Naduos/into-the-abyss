@@ -1,0 +1,518 @@
+R1.1 -: STATE rift 62/62 b0 inc13, celestial 68/68 b0 inc9 | Briar Brute 56/56 {} [Cleave 11], Reed Archer 25/25 {} [Piercing Reed 8]
+R1.1 rift: play ra_riftshot -> e21 sc=10.3
+R1.1 rift: play ra_shardvolley sc=9.4
+R1.1 rift: play ar_crouch -> ranger sc=8.0
+R1.1 rift: play ra_shardfall -> e21 sc=11.0
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 celestial: play manabarrier -> mage sc=5.6
+R1.1 celestial: play holyspark -> e21 sc=5.5
+R1.1 celestial: play holyspark -> e21 sc=4.3
+R1.1 celestial: play manabarrier -> ranger sc=2.4
+R1.2 -: STATE rift 62/62 b0 inc25, celestial 68/68 b0 inc0 | Briar Brute 26/56 {} [Cleave 11], Reed Archer 21/25 {} [Aimed Shot 10]
+R1.2 rift: play ra_waystone -> ranger sc=14.5
+R1.2 rift: play ra_riftshot -> e21 sc=12.2
+R1.2 rift: play ra_crystalward sc=6.1
+R1.2 rift: play ar_loosearrow -> e21 sc=6.2
+R1.2 rift: play ra_measure sc=0.7
+R1.2 rift: play ra_riftshot -> e21 sc=7.2
+R1.2 celestial: play starlit -> ranger sc=6.1
+R1.2 celestial: play sacredflame -> e21 sc=4.5
+R1.2 celestial: play guidinglight sc=2.8
+R1.2 celestial: play sacredflame -> e21 sc=38.2
+R1.3 -: STATE rift 62/62 b6 inc9, celestial 68/68 b0 inc5 | Reed Archer 21/25 {} [Piercing Reed 8]
+R1.3 rift: play ra_waystone -> mage sc=17.4
+R1.3 rift: play ra_shardfall -> e22 sc=6.8
+R1.3 rift: play ra_riftshot -> e22 sc=10.3
+R1.3 rift: play ar_loosearrow -> e22 sc=4.3
+R1.3 celestial: play holyspark -> e22 sc=283.6
+R1.3 rift: pick ra_perpetual
+R1.3 celestial: pick cleansingray
+R2.3 rift: upgrade ra_perpetual
+R2.3 celestial: upgrade cleansingray
+R3.3 -: event anomaly n1 buttons 1 phase event
+R3.3 -: event anomaly n2 buttons 43 phase event
+R3.3 -: event anomaly n3 buttons 43 phase event
+R3.3 -: event anomaly n4 buttons 42 phase event
+R3.3 -: event anomaly n5 buttons 42 phase event
+R3.3 -: event anomaly n6 buttons 41 phase event
+R3.3 -: event anomaly n7 buttons 41 phase event
+R3.3 -: event anomaly n8 buttons 41 phase event
+R3.3 -: event anomaly n9 buttons 40 phase event
+R3.3 -: event anomaly n10 buttons 40 phase event
+R3.3 -: event anomaly n11 buttons 29 phase event
+R3.3 -: event anomaly n12 buttons 19 phase event
+R3.3 -: event anomaly n13 buttons 19 phase event
+R3.3 -: event anomaly n14 buttons 18 phase event
+R3.3 -: event anomaly n15 buttons 18 phase event
+R3.3 -: event anomaly n16 buttons 17 phase event
+R3.3 -: event anomaly n17 buttons 17 phase event
+R3.3 -: event anomaly n18 buttons 17 phase event
+R3.3 -: event anomaly n19 buttons 17 phase event
+R3.3 -: event anomaly n20 buttons 17 phase event
+R3.3 -: event anomaly n21 buttons 17 phase event
+R3.3 -: event anomaly n22 buttons 16 phase event
+R3.3 -: event anomaly n23 buttons 16 phase event
+R3.3 -: event anomaly n24 buttons 15 phase event
+R3.3 -: event anomaly n25 buttons 14 phase event
+R3.3 -: event anomaly n26 buttons 13 phase event
+R3.3 -: event anomaly n27 buttons 12 phase event
+R3.3 -: event anomaly n28 buttons 11 phase event
+R3.3 -: event anomaly n29 buttons 11 phase event
+R3.3 -: event anomaly n30 buttons 11 phase event
+R3.3 -: event anomaly n31 buttons 11 phase event
+R3.3 -: event anomaly n32 buttons 11 phase event
+R3.3 -: event anomaly n33 buttons 10 phase event
+R3.3 -: event anomaly n34 buttons 9 phase event
+R3.3 -: event anomaly n35 buttons 8 phase event
+R3.3 -: event anomaly n36 buttons 7 phase event
+R3.3 -: event anomaly n37 buttons 7 phase event
+R3.3 -: event anomaly n38 buttons 6 phase event
+R3.3 -: event anomaly n39 buttons 6 phase event
+R3.3 -: event anomaly n40 buttons 6 phase event
+R4.1 -: STATE rift 62/62 b0 inc12, celestial 68/68 b0 inc12 | Sunpetal Sage 36/36 {} [Solar Flare 5], Thistle Sorcerer 36/36 {} [Thistle Storm 5]
+R4.1 rift: play ra_shardvolley sc=9.4
+R4.1 rift: play ra_crystalward sc=7.2
+R4.1 rift: play ra_runeforge sc=4.2
+R4.1 rift: play ra_measure sc=0.6
+R4.1 rift: play ra_waystone -> mage sc=19.2
+R4.1 celestial: play holyspark -> e28 sc=7.5
+R4.1 celestial: play manabarrier -> ranger sc=6.6
+R4.1 celestial: play starlit -> ranger sc=4.4
+R4.2 -: STATE rift 62/62 b0 inc21, celestial 62/68 b0 inc6 | Sunpetal Sage 24/36 {} [Solar Flare 5], Thistle Sorcerer 32/36 {} [Barbed Bolt 13]
+R4.2 rift: play ar_loosearrow -> e29 sc=21.7
+R4.2 rift: play ra_riftshot -> e29 sc=12.8
+R4.2 rift: play ar_crouch -> ranger sc=9.6
+R4.2 rift: play ra_shardfall -> e29 sc=13.0
+R4.2 rift: play ra_blueprint sc=4.2
+R4.2 celestial: play holyspark -> e29 sc=26.3
+R4.2 celestial: play cleansingray -> mage sc=6.0
+R4.2 celestial: play sacredflame -> e28 sc=4.4
+R4.2 celestial: play guidinglight sc=1.6
+R4.2 celestial: play starlit -> mage sc=4.4
+R4.2 celestial: play celmend -> ranger sc=5.9
+R4.3 -: STATE rift 62/62 b0 inc6, celestial 68/68 b0 inc6 | Sunpetal Sage 19/36 {} [Solar Flare 5]
+R4.3 rift: play ar_loosearrow -> e28 sc=16.5
+R4.3 rift: play ra_shardfall -> e28 sc=8.2
+R4.3 rift: play ra_shardvolley sc=278.8
+R4.3 rift: pick ra_sanctuary
+R4.3 celestial: pick angelicveil
+R5.1 -: STATE rift 62/62 b0 inc30, celestial 68/68 b0 inc0 | Thornhide Bush 56/56 {} [Bramble Taunt ], Elder Thornwood 228/228 {} [Root Smash 25]
+R5.1 rift: play ra_waystone -> ranger sc=14.7
+R5.1 rift: play ra_crystalward sc=4.8
+R5.1 rift: play ra_runeforge sc=4.2
+R5.1 rift: play ra_shardvolley sc=1.9
+R5.1 rift: play ra_measure sc=0.7
+R5.1 rift: play ra_shardfall -> e36 sc=5.3
+R5.1 celestial: play angelicveil -> ranger sc=13.8
+R5.1 celestial: play manabarrier -> ranger sc=7.5
+R5.2 -: STATE rift 53/62 b6 inc9, celestial 68/68 b0 inc9 | Thornhide Bush 45/56 b6 {etaunt:1} [Spiked Shell ], Elder Thornwood 224/228 {} [Thorn Barrage 9]
+R5.2 rift: play ar_crouch sc=8.9
+R5.2 rift: play ra_riftshot -> e36 sc=9.2
+R5.2 rift: play ra_sanctuary sc=7.5
+R5.2 rift: play ar_loosearrow -> e36 sc=9.4
+R5.2 rift: play ra_blueprint sc=4.2
+R5.2 celestial: play holyspark -> e36 sc=8.9
+R5.2 celestial: play starlit -> ranger sc=8.2
+R5.2 celestial: play manabarrier -> mage sc=7.2
+R5.2 celestial: play guidinglight sc=2.8
+R5.2 celestial: play holyspark -> e36 sc=5.4
+R5.2 celestial: play sacredflame -> e36 sc=3.1
+R5.3 -: STATE rift 62/62 b0 inc0, celestial 63/68 b0 inc5 | Thornhide Bush 12/56 b9 {weak:2 vulnerable:2} [Prickle 7], Elder Thornwood 224/228 {} [Barkskin ]
+R5.3 rift: play ra_waystone -> mage sc=17.3
+R5.3 rift: play ra_sanctuary sc=4.9
+R5.3 rift: play ra_shardvolley sc=3.3
+R5.3 rift: play ra_measure sc=0.7
+R5.3 rift: play ra_shardfall -> e36 sc=1.3
+R5.3 celestial: play holyspark -> e36 sc=13.5
+R5.3 celestial: play starlit -> ranger sc=9.4
+R5.3 celestial: play celmend -> ranger sc=12.3
+R5.3 celestial: play sacredflame -> e35 sc=14.2
+R5.3 celestial: play holyspark -> e35 sc=7.0
+R5.3 celestial: play guidinglight sc=1.6
+R5.4 -: STATE rift 62/62 b0 inc40, celestial 68/68 b0 inc0 | Elder Thornwood 196/228 b32 {} [Root Smash 25]
+R5.4 rift: play ar_loosearrow -> e35 sc=36.6
+R5.4 rift: play ar_crouch sc=8.9
+R5.4 rift: play ra_chalkrune [rn_impact] sc=1.8
+R5.4 rift: play ra_shardfall -> e35 sc=1.5
+R5.4 rift: play ra_measure sc=0.7
+R5.4 rift: play ra_riftshot -> e35 sc=2.0
+R5.4 celestial: play angelicveil -> ranger sc=17.6
+R5.4 celestial: play cleansingray -> ranger sc=9.6
+R5.4 celestial: play manabarrier -> ranger sc=7.3
+R5.4 celestial: play holyspark -> e35 sc=5.0
+R5.5 -: STATE rift 47/62 b0 inc10, celestial 67/68 b0 inc10 | Elder Thornwood 185/228 {} [Thorn Barrage 9]
+R5.5 rift: play ra_waystone -> mage sc=18.4
+R5.5 rift: play ra_sanctuary sc=10.4
+R5.5 rift: play ra_crystalward sc=7.5
+R5.5 rift: play ra_blueprint sc=4.2
+R5.5 celestial: play celmend -> ranger sc=8.5
+R5.5 celestial: play manabarrier -> ranger sc=4.7
+R5.5 celestial: play holyspark -> e35 sc=4.4
+R5.5 celestial: play guidinglight sc=1.6
+R5.5 celestial: play starlit -> ranger sc=12.4
+R5.5 celestial: play holyspark -> e35 sc=1.9
+R5.6 -: STATE rift 62/62 b0 inc0, celestial 60/68 b0 inc0 | Elder Thornwood 168/228 {} [Barkskin ]
+R5.6 rift: play ra_waystone -> mage sc=12.0
+R5.6 rift: play ar_loosearrow -> e35 sc=9.4
+R5.6 rift: play ra_sanctuary sc=11.2
+R5.6 celestial: play holyspark -> e35 sc=10.2
+R5.6 celestial: play angelicveil -> ranger sc=4.6
+R5.7 -: STATE rift 62/62 b0 inc33, celestial 67/68 b0 inc0 | Elder Thornwood 151/228 b32 {weak:3 vulnerable:3} [Root Smash 25]
+R5.7 rift: play ra_chalkrune [rn_impact] sc=1.6
+R5.7 celestial: play manabarrier -> ranger sc=10.4
+R5.7 celestial: play celmend -> mage sc=2.6
+R5.8 -: STATE rift 35/62 b0 inc7, celestial 68/68 b0 inc7 | Elder Thornwood 151/228 {weak:2 vulnerable:2} [Thorn Barrage 9]
+R5.8 rift: play ra_waystone -> ranger sc=15.9
+R5.8 rift: play ar_crouch sc=6.8
+R5.8 rift: play ra_blueprint sc=5.9
+R5.8 rift: play ra_sanctuary sc=9.9
+R5.8 rift: play ar_crouch sc=2.8
+R5.8 celestial: play starlit -> ranger sc=10.0
+R5.8 celestial: play angelicveil -> mage sc=5.2
+R5.8 celestial: play guidinglight sc=3.3
+R5.8 celestial: play holyspark -> e35 sc=8.8
+R5.8 celestial: play manabarrier -> mage sc=3.1
+R5.8 celestial: play holyspark -> e35 sc=6.2
+R5.9 -: STATE rift 48/62 b0 inc0, celestial 67/68 b0 inc0 | Elder Thornwood 132/228 {weak:1 vulnerable:1} [Barkskin ]
+R5.9 rift: play ra_shardfall -> e35 sc=19.0
+R5.9 rift: play ra_waystone -> ranger sc=8.4
+R5.9 rift: play ra_shardvolley sc=12.1
+R5.9 rift: play ar_loosearrow -> e35 sc=9.5
+R5.9 celestial: play starlit -> ranger sc=10.0
+R5.9 celestial: play sacredflame -> e35 sc=5.7
+R5.9 celestial: play guidinglight sc=3.3
+R5.9 celestial: play holyspark -> e35 sc=2.6
+R5.10 -: STATE rift 52/62 b0 inc53, celestial 61/68 b0 inc0 | Elder Thornwood 67/228 b32 {} [Root Smash 25]
+R5.10 rift: play ra_sanctuary sc=46.5
+R5.10 rift: play ra_waystone -> ranger sc=35.7
+R5.10 rift: play ar_crouch sc=14.6
+R5.10 celestial: play angelicveil -> ranger sc=33.5
+R5.10 celestial: play celmend -> ranger sc=6.5
+R5.10 celestial: play holyspark -> e35 sc=3.4
+R5.10 celestial: play cleansingray -> mage sc=2.0
+R5.11 -: STATE rift 35/62 b0 inc12, celestial 68/68 b0 inc12 | Elder Thornwood 67/228 {} [Thorn Barrage 9]
+R5.11 rift: play ra_crystalward sc=11.7
+R5.11 rift: play ra_chalkrune [rn_valor] sc=3.5
+R5.11 rift: play ar_loosearrow -> e35 sc=19.2
+R5.11 celestial: play celmend -> ranger sc=11.6
+R5.11 celestial: play holyspark -> e35 sc=4.6
+R5.11 celestial: play guidinglight sc=3.3
+R5.11 celestial: play starlit -> ranger sc=16.7
+R5.11 celestial: play sacredflame -> e35 sc=13.0
+R5.11 celestial: play manabarrier -> ranger sc=8.8
+R5.12 -: STATE rift 45/62 b6 inc0, celestial 54/68 b0 inc0 | Elder Thornwood 30/228 {} [Barkskin ]
+R5.12 rift: play ra_shardfall -> e35 sc=7.9
+R5.12 rift: play ra_blueprint sc=5.9
+R5.12 rift: play ra_riftshot -> e35 sc=4.6
+R5.12 rift: play ra_chalkrune [rn_mend] sc=3.5
+R5.12 rift: play ra_crystalward -> mage sc=3.3
+R5.12 rift: play ar_loosearrow -> e35 sc=0.7
+R5.12 celestial: play holyspark -> e35 sc=254.8
+R5.12 rift: pick ra_rifthook
+R5.12 celestial: pick aegisseraph
+R6.1 -: STATE rift 37/62 b0 inc44, celestial 52/68 b0 inc0 | Venus Snapjaw 75/75 {} [Thrashing Jaws 8], Bramblefist Vine 85/85 {} [Twin Lash 11]
+R6.1 rift: play ra_rifthook -> e46 sc=8.6
+R6.1 rift: play ra_shardfall -> e46 sc=5.7
+R6.1 rift: play ra_blueprint sc=4.2
+R6.1 rift: play ra_crystalward sc=19.7
+R6.1 rift: play ra_riftshot -> e46 sc=11.0
+R6.1 rift: play ra_runeforge sc=4.2
+R6.1 celestial: play angelicveil -> ranger sc=58.7
+R6.1 celestial: play manabarrier -> ranger sc=23.4
+R6.1 celestial: play starlit -> ranger sc=13.0
+R6.1 celestial: play holyspark -> e46 sc=4.3
+R6.2 -: STATE rift 21/62 b0 inc42, celestial 52/68 b0 inc0 | Venus Snapjaw 46/75 {} [Snap 18], Bramblefist Vine 85/85 {} [Wild Swing 18]
+R6.2 rift: play ar_loosearrow -> e46 sc=24.0
+R6.2 rift: play ra_sanctuary sc=29.8
+R6.2 rift: play ar_crouch sc=15.9
+R6.2 rift: play ra_shardvolley sc=11.1
+R6.2 rift: play ra_measure sc=2.5
+R6.2 celestial: play cleansingray -> ranger sc=48.9
+R6.2 celestial: play holyspark -> e46 sc=10.5
+R6.2 celestial: play sacredflame -> e46 sc=5.3
+R6.2 celestial: play guidinglight sc=1.6
+R6.2 celestial: play manabarrier -> ranger sc=23.7
+R6.3 -: STATE rift 17/62 b0 inc38, celestial 61/68 b0 inc0 | Venus Snapjaw 17/75 {weak:2 vulnerable:2} [Thrashing Jaws 8], Bramblefist Vine 81/85 {} [Twin Lash 11]
+R6.3 rift: play ra_sanctuary sc=14.6
+R6.3 rift: play ra_shardfall -> e46 sc=12.6
+R6.3 rift: play ra_rifthook -> e46 sc=71.6
+R6.3 rift: play ra_shardvolley sc=4.1
+R6.3 celestial: play celmend -> ranger sc=31.8
+R6.3 celestial: play starlit -> ranger sc=23.5
+R6.3 celestial: play manabarrier -> ranger sc=17.1
+R6.3 celestial: play guidinglight sc=1.6
+R6.3 celestial: play holyspark -> e47 sc=10.3
+R6.4 -: STATE rift 22/62 b0 inc22, celestial 68/68 b0 inc11 | Bramblefist Vine 65/85 {} [Skewer 17]
+R6.4 rift: play ra_waystone sc=37.1
+R6.4 rift: play ra_crystalward sc=30.2
+R6.4 rift: play ar_crouch sc=15.7
+R6.4 rift: play ra_blueprint sc=4.2
+R6.4 rift: play ar_loosearrow -> e47 sc=44.0
+R6.4 rift: play ra_riftshot -> e47 sc=11.1
+R6.4 rift: play ra_measure sc=2.5
+R6.4 celestial: play cleansingray -> ranger sc=16.2
+R6.4 celestial: play holyspark -> e47 sc=6.3
+R6.4 celestial: play sacredflame -> e47 sc=5.3
+R6.4 celestial: play angelicveil -> ranger sc=5.2
+R6.5 -: STATE rift 34/62 b6 inc28, celestial 68/68 b0 inc0 | Bramblefist Vine 35/85 {} [Twin Lash 11]
+R6.5 rift: play ar_loosearrow -> e47 sc=48.7
+R6.5 rift: play ra_rifthook -> e47 sc=11.6
+R6.5 rift: play ar_crouch sc=9.3
+R6.5 rift: play ra_shardvolley sc=7.0
+R6.5 rift: play ra_blueprint sc=4.2
+R6.5 celestial: play holyspark -> e47 sc=10.5
+R6.5 celestial: play holyspark -> e47 sc=285.1
+R6.5 rift: pick ra_vectorshift
+R6.5 celestial: pick seraphicprot
+R7.5 -: event altar n1 buttons 6 phase event
+R7.5 -: event altar n2 buttons 5 phase event
+R8.1 -: STATE rift 25/62 b0 inc24, celestial 68/68 b0 inc7 | Bramblefist Vine 72/72 {} [Twin Lash 8], Nightshade 42/42 {} [Venom Splash 7], Thistle Sorcerer 35/35 {} [Thistle Storm 5], Spore Shaman 45/45 {} [Grow Sporelings ]
+R8.1 rift: play ra_waystone sc=36.5
+R8.1 rift: play ra_rifthook -> e57 sc=12.5
+R8.1 rift: play ra_riftshot -> e57 sc=9.1
+R8.1 rift: play ra_runeforge sc=4.2
+R8.1 celestial: play angelicveil -> ranger sc=33.8
+R8.1 celestial: play manabarrier -> ranger sc=20.7
+R8.1 celestial: play holyspark -> e55 sc=6.3
+R8.1 celestial: play sacredflame -> e56 sc=3.2
+R8.2 -: STATE rift 17/62 b0 inc12, celestial 65/68 b0 inc21 | Thistle Sorcerer 19/35 {ice:2} [Barbed Bolt 13], Bramblefist Vine 64/72 {} [Skewer 13], Nightshade 37/42 {} [Wilting Curse ], Spore Shaman 45/45 {} [Fungal Bolt 11], Sprout 25/25 {c3summon:1} [Sap Mend ]
+R8.2 rift: play ra_vectorshift sc=31.9
+R8.2 rift: play ra_shardvolley sc=24.2
+R8.2 rift: play ar_crouch sc=22.0
+R8.2 rift: play ra_shardfall -> e57 sc=16.0
+R8.2 rift: play ra_blueprint sc=4.2
+R8.2 rift: play ra_crystalward sc=6.4
+R8.2 celestial: play holyspark -> e57 sc=18.9
+R8.2 celestial: play celmend -> ranger sc=13.6
+R8.2 celestial: play starlit -> ranger sc=10.9
+R8.2 celestial: play seraphicprot -> mage sc=9.3
+R8.3 -: STATE rift 31/62 b6 inc25, celestial 63/68 b0 inc15 | Bramblefist Vine 60/72 {} [Skewer 13], Nightshade 42/42 {} [Thorn Bolt 11], Spore Shaman 41/45 {} [Fungal Bolt 11], Sprout 21/25 {c3summon:1} [Nibble 6]
+R8.3 rift: play ar_loosearrow -> e55 sc=36.1
+R8.3 rift: play ra_sanctuary sc=30.3
+R8.3 rift: play ra_waystone sc=21.2
+R8.3 rift: play ra_shardfall -> e55 sc=8.4
+R8.3 rift: play ra_crystalward sc=10.0
+R8.3 celestial: play cleansingray -> ranger sc=12.1
+R8.3 celestial: play manabarrier -> ranger sc=6.7
+R8.3 celestial: play manabarrier -> mage sc=2.4
+R8.4 -: STATE rift 52/62 b6 inc20, celestial 68/68 b0 inc8 | Bramblefist Vine 47/72 {weak:3 vulnerable:3} [Wild Swing 14], Nightshade 42/42 {} [Thorn Bolt 11], Spore Shaman 41/45 {} [Fungal Bolt 11], Sprout 21/25 {c3summon:1} [Sap Mend ]
+R8.4 rift: play ra_shardvolley sc=18.7
+R8.4 rift: play ra_vectorshift sc=14.2
+R8.4 rift: play ra_riftshot -> e55 sc=11.1
+R8.4 rift: play ar_crouch sc=8.6
+R8.4 rift: play ra_blueprint sc=2.3
+R8.4 rift: play ra_measure sc=0.6
+R8.4 celestial: play holyspark -> e55 sc=15.5
+R8.4 celestial: play seraphicprot -> ranger sc=10.4
+R8.4 celestial: play celmend -> ranger sc=7.8
+R8.4 celestial: play angelicveil -> mage sc=5.5
+R8.5 -: STATE rift 58/62 b0 inc18, celestial 66/68 b0 inc11 | Bramblefist Vine 34/72 {weak:1 vulnerable:1} [Skewer 13], Nightshade 38/42 {} [Venom Splash 7], Spore Shaman 37/45 {} [Spore Cloud 3], Sprout 17/25 {c3summon:1} [Sap Mend ]
+R8.5 rift: play ar_loosearrow -> e56 sc=22.8
+R8.5 rift: play ra_shardvolley sc=19.7
+R8.5 rift: play ra_vectorshift sc=12.6
+R8.5 rift: play ra_rifthook -> e55 sc=14.3
+R8.5 rift: play ra_shardfall -> e55 sc=8.3
+R8.5 celestial: play holyspark -> e55 sc=43.4
+R8.5 celestial: play starlit -> ranger sc=7.1
+R8.5 celestial: play manabarrier -> mage sc=6.6
+R8.5 celestial: play sacredflame -> e56 sc=6.4
+R8.5 celestial: play guidinglight sc=1.6
+R8.5 celestial: play seraphicprot -> ranger sc=4.6
+R8.6 -: STATE rift 62/62 b0 inc15, celestial 68/68 b0 inc2 | Nightshade 32/42 {weak:4 vulnerable:4} [Thorn Bolt 11], Spore Shaman 33/45 {} [Grow Sporelings ], Sprout 13/25 {c3summon:1} [Nibble 6]
+R8.6 rift: play ra_waystone sc=15.7
+R8.6 rift: play ar_crouch sc=5.2
+R8.6 rift: play ra_sanctuary sc=3.2
+R8.6 celestial: play holyspark -> e56 sc=13.5
+R8.6 celestial: play angelicveil -> ranger sc=7.8
+R8.7 -: STATE rift 62/62 b0 inc9, celestial 68/68 b0 inc3 | Nightshade 23/42 {weak:3 vulnerable:3} [Toxic Bloom ], Spore Shaman 33/45 {} [Spore Cloud 3], Sprout 27/27 {c3summon:1} [Nibble 6], Sprout 13/25 {c3summon:1} [Sap Mend ]
+R8.7 rift: play ra_shardvolley sc=19.2
+R8.7 rift: play ra_riftshot -> e56 sc=12.3
+R8.7 rift: play ar_crouch sc=9.8
+R8.7 rift: play ra_blueprint sc=4.2
+R8.7 rift: play ra_waystone sc=14.9
+R8.7 rift: play ra_chalkrune [rn_still] sc=1.8
+R8.7 celestial: play holyspark -> e56 sc=10.6
+R8.7 celestial: play manabarrier -> ranger sc=2.2
+R8.7 celestial: play celmend -> ranger sc=1.6
+R8.8 -: STATE rift 62/62 b0 inc10, celestial 68/68 b0 inc4 | Spore Shaman 29/45 {} [Spore Cloud 3], Sprout 23/27 {c3summon:1} [Sap Mend ], Sprout 21/25 {c3summon:1} [Nibble 6]
+R8.8 rift: play ar_loosearrow -> e59 sc=17.5
+R8.8 rift: play ra_rifthook -> e59 sc=13.6
+R8.8 rift: play ra_vectorshift sc=12.5
+R8.8 rift: play ra_sanctuary sc=1.8
+R8.8 rift: play ra_shardfall -> e54 sc=2.3
+R8.8 celestial: play holyspark -> e54 sc=8.0
+R8.8 celestial: play angelicveil -> ranger sc=6.2
+R8.8 celestial: play starlit -> ranger sc=6.1
+R8.8 celestial: play sacredflame -> e54 sc=4.9
+R8.9 -: STATE rift 62/62 b0 inc7, celestial 65/68 b0 inc12 | Sprout 15/25 {c3summon:1 weak:4 vulnerable:4 ice:2} [Sap Mend ], Spore Shaman 9/45 {} [Fungal Bolt 11], Sprout 23/27 {c3summon:1} [Nibble 6]
+R8.9 rift: play ra_riftshot -> e59 sc=12.3
+R8.9 rift: play ra_crystalward sc=8.6
+R8.9 rift: play ra_shardfall -> e54 sc=5.6
+R8.9 rift: play ra_blueprint sc=4.2
+R8.9 rift: play ar_loosearrow -> e54 sc=319.6
+R8.9 rift: pick ra_shardfall
+R8.9 celestial: pick holyspark
+R9.9 -: event forge n1 buttons 1 phase event
+R9.9 -: event forge n2 buttons 29 phase event
+R9.9 -: event forge n3 buttons 29 phase event
+R9.9 -: event forge n4 buttons 29 phase event
+R9.9 -: event forge n5 buttons 28 phase event
+R9.9 -: event forge n6 buttons 27 phase event
+R9.9 -: event forge n7 buttons 27 phase event
+R9.9 -: event forge n8 buttons 25 phase event
+R9.9 -: event forge n9 buttons 25 phase event
+R9.9 -: event forge n10 buttons 24 phase event
+R9.9 -: event forge n11 buttons 24 phase event
+R9.9 -: event forge n12 buttons 23 phase event
+R9.9 -: event forge n13 buttons 23 phase event
+R9.9 -: event forge n14 buttons 23 phase event
+R9.9 -: event forge n15 buttons 23 phase event
+R9.9 -: event forge n16 buttons 23 phase event
+R9.9 -: event forge n17 buttons 22 phase event
+R9.9 -: event forge n18 buttons 22 phase event
+R9.9 -: event forge n19 buttons 22 phase event
+R9.9 -: event forge n20 buttons 22 phase event
+R9.9 -: event forge n21 buttons 21 phase event
+R9.9 -: event forge n22 buttons 20 phase event
+R9.9 -: event forge n23 buttons 19 phase event
+R9.9 -: event forge n24 buttons 18 phase event
+R9.9 -: event forge n25 buttons 18 phase event
+R9.9 -: event forge n26 buttons 18 phase event
+R9.9 -: event forge n27 buttons 17 phase event
+R9.9 -: event forge n28 buttons 17 phase event
+R9.9 -: event forge n29 buttons 16 phase event
+R9.9 -: event forge n30 buttons 15 phase event
+R9.9 -: event forge n31 buttons 14 phase event
+R9.9 -: event forge n32 buttons 14 phase event
+R9.9 -: event forge n33 buttons 14 phase event
+R9.9 -: event forge n34 buttons 13 phase event
+R9.9 -: event forge n35 buttons 12 phase event
+R9.9 -: event forge n36 buttons 11 phase event
+R9.9 -: event forge n37 buttons 11 phase event
+R9.9 -: event forge n38 buttons 11 phase event
+R9.9 -: event forge n39 buttons 11 phase event
+R9.9 -: event forge n40 buttons 11 phase event
+R10.1 -: STATE rift 62/62 b6 inc7, celestial 68/68 b0 inc28 | Nightshade 46/46 {} [Venom Splash 7], Morrgan the Shapeshifter 338/338 {} [Flanking Pounce 8]
+R10.1 rift: play ra_riftshot -> e67 sc=8.3
+R10.1 rift: play ar_loosearrow -> e66 sc=27.5
+R10.1 rift: play ra_runeforge sc=2.2
+R10.1 celestial: play seraphicprot -> mage sc=8.0
+R10.1 celestial: play manabarrier -> mage sc=4.2
+R10.1 celestial: play starlit -> ranger sc=2.4
+R10.2 -: STATE rift 62/62 b0 inc13, celestial 59/68 b0 inc25 | Nightshade 39/46 {} [Thorn Bolt 12], Morrgan the Shapeshifter 332/338 {} [Flanking Pounce 8]
+R10.2 rift: play ar_crouch sc=9.8
+R10.2 rift: play ra_shardvolley sc=9.8
+R10.2 rift: play ra_shardfall -> e67 sc=8.8
+R10.2 rift: play ra_shardfall -> e67 sc=3.7
+R10.3 -: STATE rift 60/62 b0 inc12, celestial 42/68 b0 inc24 | Nightshade 21/46 {} [Thorn Bolt 12], Morrgan the Shapeshifter 328/338 {} [Flanking Pounce 8]
+R10.3 rift: play ra_waystone sc=14.1
+R10.4 -: STATE rift 52/62 b0 inc26, celestial 22/68 b0 inc0 | Nightshade 21/46 {} [Toxic Bloom ], Morrgan (Bear) 338/338 b16 {shifting:1} [Maul 24]
+R10.4 rift: play ra_sanctuary sc=30.7
+R10.4 rift: play ra_waystone sc=15.1
+R10.4 rift: play ra_shardfall -> e67 sc=6.1
+R10.4 rift: play ra_chalkrune [rn_mend] sc=4.3
+R10.4 rift: play ra_crystalward -> mage sc=3.3
+R10.4 celestial: play seraphicprot -> ranger sc=14.3
+R10.4 celestial: play starlit -> mage sc=8.7
+R10.4 celestial: play celmend -> mage sc=8.2
+R10.4 celestial: play manabarrier -> ranger sc=5.8
+R10.5 -: STATE rift 59/62 b0 inc35, celestial 47/68 b0 inc5 | Nightshade 14/46 {} [Venom Splash 7], Morrgan (Bear) 338/338 b28 {} [Maul 24]
+R10.5 rift: play ra_shardfall -> e67 sc=11.5
+R10.5 rift: play ra_riftshot -> e67 sc=44.7
+R10.6 -: STATE rift 36/62 b0 inc13, celestial 49/68 b0 inc18 | Morrgan (Serpent) 338/338 b28 {shifting:1} [Venom Fang 10]
+R10.6 rift: play ar_loosearrow -> e66 sc=24.1
+R10.6 rift: play ra_vectorshift sc=21.1
+R10.6 rift: play ra_rifthook -> e66 sc=12.5
+R10.6 rift: play ar_crouch sc=12.8
+R10.6 rift: play ra_blueprint sc=3.9
+R10.6 rift: play ra_chalkrune [rn_hinder] sc=2.1
+R10.6 celestial: play starlit -> ranger sc=8.4
+R10.6 celestial: play angelicveil -> mage sc=5.8
+R10.6 celestial: play sacredflame -> e66 sc=4.1
+R10.6 celestial: play manabarrier -> mage sc=3.0
+R10.7 -: STATE rift 35/62 b0 inc15, celestial 42/68 b0 inc21 | Morrgan (Serpent) 336/338 {ice:2} [Venom Fang 10]
+R10.7 rift: play ra_sanctuary sc=65.5
+R10.8 -: STATE rift 41/62 b0 inc32, celestial 39/68 b0 inc3 | Morrgan (Bear) 338/338 b28 {ice:2 shifting:1} [Maul 24]
+R10.8 rift: play ra_sanctuary sc=57.7
+R10.8 rift: play ra_shardfall -> e66 sc=8.0
+R10.8 rift: play ra_crystalward -> ranger sc=6.0
+R10.8 rift: play ra_riftshot -> e66 sc=6.5
+R10.8 rift: play ra_shardfall -> e66 sc=2.3
+R10.8 celestial: play manabarrier -> ranger sc=7.9
+R10.8 celestial: play celmend -> mage sc=6.5
+R10.8 celestial: play holyspark -> e66 sc=2.9
+R10.8 celestial: play holyspark -> e66 sc=0.8
+R10.9 -: STATE rift 42/62 b0 inc29, celestial 61/68 b0 inc0 | Morrgan (Bear) 338/338 b28 {} [Maul 24]
+R10.9 rift: play ar_loosearrow -> e66 sc=40.5
+R10.9 rift: play ra_vectorshift sc=6.3
+R10.10 -: STATE rift 28/62 b0 inc18, celestial 61/68 b0 inc12 | Morrgan (Serpent) 338/338 b28 {shifting:1} [Venom Fang 10]
+R10.10 rift: play ra_sanctuary sc=59.3
+R10.10 rift: play ra_waystone sc=20.8
+R10.10 rift: play ra_measure sc=13.2
+R10.10 rift: play ra_rifthook -> e66 sc=12.5
+R10.10 rift: play ra_shardvolley sc=4.7
+R10.10 rift: play ra_blueprint sc=3.4
+R10.10 rift: play ra_riftshot -> e66 sc=12.4
+R10.10 rift: play ra_shardfall -> e66 sc=8.3
+R10.10 celestial: play holyspark -> e66 sc=14.0
+R10.10 celestial: play cleansingray -> ranger sc=10.6
+R10.11 -: STATE rift 44/62 b0 inc10, celestial 67/68 b0 inc16 | Morrgan (Serpent) 303/338 {ice:2} [Venom Fang 10]
+R10.11 rift: play ar_loosearrow -> e66 sc=14.3
+R10.12 -: STATE rift 36/62 b0 inc26, celestial 55/68 b0 inc5 | Morrgan (Bear) 338/338 b34 {weak:1 vulnerable:1 ice:2 shifting:1} [Maul 24]
+R10.12 rift: play ra_sanctuary sc=61.2
+R10.12 rift: play ar_crouch sc=8.4
+R10.12 rift: play ra_crystalward -> ranger sc=6.2
+R10.12 rift: play ar_loosearrow -> e66 sc=5.2
+R10.12 rift: play ra_shardfall -> e66 sc=0.9
+R10.12 celestial: play angelicveil -> ranger sc=10.7
+R10.12 celestial: play starlit -> ranger sc=8.4
+R10.12 celestial: play celmend -> ranger sc=7.6
+R10.12 celestial: play holyspark -> e66 sc=3.2
+R10.13 -: STATE rift 42/62 b0 inc34, celestial 68/68 b0 inc0 | Morrgan (Bear) 338/338 b28 {ice:2} [Maul 24]
+R10.13 rift: play ra_riftshot -> e66 sc=5.3
+R10.13 rift: play ra_measure sc=44.3
+R10.14 -: STATE rift 22/62 b0 inc18, celestial 68/68 b0 inc25 | Morrgan (Serpent) 338/338 b28 {ice:2 shifting:1} [Venom Fang 10]
+R10.14 rift: play ra_waystone sc=34.0
+R10.14 rift: play ra_vectorshift sc=28.3
+R10.14 rift: play ra_shardvolley sc=5.2
+R10.14 rift: play ra_shardfall -> e66 sc=16.2
+R10.14 rift: play ra_blueprint sc=3.9
+R10.14 rift: play ra_riftshot -> e66 sc=8.8
+R10.14 rift: play ra_shardfall -> e66 sc=6.3
+R10.14 celestial: play celmend -> ranger sc=12.1
+R10.14 celestial: play starlit -> ranger sc=15.4
+R10.14 celestial: play holyspark -> e66 sc=12.5
+R10.14 celestial: play holyspark -> e66 sc=4.0
+R10.15 -: STATE rift 26/62 b0 inc40, celestial 56/68 b0 inc6 | Morrgan (Bear) 338/338 b34 {ice:1 shifting:1} [Maul 24]
+R10.15 rift: play ra_sanctuary sc=66.8
+R10.15 rift: play ar_loosearrow -> e66 sc=74.0
+R10.15 rift: play ar_crouch sc=14.5
+R10.15 rift: play ra_rifthook -> e66 sc=10.6
+R10.15 celestial: play seraphicprot -> ranger sc=21.2
+R10.15 celestial: play angelicveil -> mage sc=3.1
+R10.15 celestial: play sacredflame -> e66 sc=2.1
+R10.15 celestial: play guidinglight sc=1.3
+R10.15 celestial: play holyspark -> e66 sc=6.9
+R10.16 -: STATE rift 26/62 b0 inc36, celestial 65/68 b0 inc0 | Morrgan (Bear) 335/338 b28 {} [Maul 24]
+R10.16 rift: play ra_vectorshift sc=14.2
+R10.16 rift: play ar_crouch sc=5.7
+R10.17 -: STATE rift DEAD, celestial 65/68 b0 inc26 | Morrgan (Serpent) 335/338 b28 {shifting:1} [Venom Fang 10]
+R10.17 celestial: play angelicveil -> mage sc=8.9
+R10.17 celestial: play starlit -> mage sc=8.2
+R10.17 celestial: play holyspark -> e66 sc=2.9
+R10.17 celestial: play sacredflame -> e66 sc=2.2
+R10.18 -: STATE rift DEAD, celestial 49/68 b0 inc28 | Morrgan (Serpent) 335/338 {} [Venom Fang 10]
+R10.18 celestial: play celmend -> mage sc=12.5
+R10.18 celestial: play starlit -> mage sc=15.6
+R10.18 celestial: play angelicveil -> mage sc=9.9
+R10.19 -: STATE rift DEAD, celestial 40/68 b0 inc31 | Morrgan (Serpent) 335/338 {} [Venom Fang 10]
+R10.19 celestial: play cleansingray -> mage sc=65.2
+R10.20 -: STATE rift DEAD, celestial 36/68 b0 inc39 | Morrgan (Bear) 338/338 b34 {shifting:1} [Maul 24]
+R10.20 celestial: play seraphicprot -> mage sc=59.0
+R10.20 celestial: play holyspark -> e66 sc=1.5
+R10.20 celestial: play guidinglight sc=1.3
+R10.20 celestial: play celmend -> mage sc=24.6
+R10.20 celestial: play manabarrier -> mage sc=16.2
+R10.21 -: STATE rift DEAD, celestial 20/68 b0 inc38 | Morrgan (Bear) 338/338 b28 {} [Maul 24]
+R10.21 celestial: play angelicveil -> mage sc=16.5
+R10.21 celestial: play manabarrier -> mage sc=16.5

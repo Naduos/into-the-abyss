@@ -1,0 +1,54 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc15 | Sandworm Ravager 26/26 {} [Thrash 4]
+R1.1 nightfighter: play brassknucks -> e11 sc=5.5
+R1.1 nightfighter: play suckerpunch -> e11 sc=6.7
+R1.1 nightfighter: play brassknucks -> e11 sc=2.8
+R1.1 nightfighter: play loosentie sc=2.0
+R1.1 nightfighter: play brassknucks -> e11 sc=2.8
+R1.2 -: STATE nightfighter 70/84 b0 inc12 | Sandworm Ravager 14/26 {owed:2} [Burrow Strike 9]
+R1.2 nightfighter: play sturdybody sc=12.8
+R1.2 nightfighter: play sfg_shakedown -> e11 sc=6.4
+R1.2 nightfighter: play loosentie sc=2.0
+R1.2 nightfighter: play brassknucks -> e11 sc=5.8
+R1.2 nightfighter: play slipaway -> brawler sc=1.8
+R1.3 -: STATE nightfighter 70/84 b0 inc15 | Sandworm Ravager 4/26 {owed:4} [Thrash 4]
+R1.3 nightfighter: play suckerpunch -> e11 sc=305.6
+R1.3 nightfighter: pick alleyambush
+R2.1 -: STATE nightfighter 70/84 b0 inc8 | Dust Devil 16/16 {} [Sandblast 6]
+R2.1 nightfighter: play alleyambush -> e14 sc=153.3
+R2.1 nightfighter: pick sfg_collection
+R3.1 -: STATE nightfighter 70/84 b0 inc36 | Mirage Djinn 61/61 {intangible:1} [Sandstorm Curse 12], Mirage Djinn 61/61 {intangible:1} [Sandstorm Curse 12], Mirage Djinn 61/61 {intangible:1} [Sandstorm Curse 12]
+R3.1 nightfighter: play suckerpunch -> e18 sc=105.6
+R3.1 nightfighter: play sfg_shakedown -> e19 sc=102.6
+R3.1 nightfighter: play sturdybody sc=9.9
+R3.2 -: STATE nightfighter 68/84 b0 inc66 | Mirage Djinn 61/61 b10 {intangible:1} [Mirage Strike 22], Mirage Djinn 61/61 b10 {intangible:1} [Mirage Strike 22], Mirage Djinn 61/61 b10 {intangible:1} [Mirage Strike 22]
+R3.2 nightfighter: play alleyambush -> e20 sc=340.9
+R3.2 nightfighter: play slipaway -> brawler sc=6.4
+R3.2 nightfighter: play loosentie sc=2.0
+R3.2 nightfighter: play brassknucks -> e17 sc=1.1
+R3.3 -: STATE nightfighter 52/84 b0 inc20 | Mirage Djinn 61/61 {owed:4} [Sand Blast 10]
+R3.3 nightfighter: play suckerpunch -> e17 sc=17.8
+R3.3 nightfighter: play sfg_collection -> e17 sc=8.0
+R3.3 nightfighter: play provoke sc=4.4
+R3.3 nightfighter: play sfg_shakedown -> e17 sc=0.7
+R3.4 -: STATE nightfighter 37/84 b0 inc13 | Mirage Djinn 40/61 {owed:3} [Sandstorm Curse 12]
+R3.4 nightfighter: play sturdybody sc=19.1
+R3.4 nightfighter: play slipaway -> brawler sc=6.5
+R3.4 nightfighter: play brassknucks -> e17 sc=5.3
+R3.4 nightfighter: play brassknucks -> e17 sc=5.3
+R3.4 nightfighter: play loosentie sc=2.0
+R3.5 -: STATE nightfighter 37/84 b0 inc72 | Mirage Djinn 19/61 b10 {owed:6 intangible:1} [Mirage Strike 22], Mirage Djinn 19/61 b10 {owed:6 intangible:1} [Mirage Strike 22], Mirage Djinn 19/61 b10 {owed:6 intangible:1} [Mirage Strike 22]
+R3.5 nightfighter: play sfg_collection -> e22 sc=243.7
+R3.5 nightfighter: play suckerpunch -> e17 sc=27.2
+R3.5 nightfighter: play brassknucks -> e17 sc=4.3
+R3.5 nightfighter: play brassknucks -> e17 sc=4.3
+R3.6 -: STATE nightfighter 16/84 b0 inc22 | Mirage Djinn 1/61 {owed:4} [Sand Blast 10]
+R3.6 nightfighter: play brassknucks -> e17 sc=379.1
+R3.6 nightfighter: pick callout
+R4.1 -: STATE nightfighter 16/84 b0 inc20 | Saguaro Brute 52/52 {} [Flurry 8]
+R4.1 nightfighter: play sturdybody sc=43.9
+R4.1 nightfighter: play loosentie sc=2.0
+R4.2 -: STATE nightfighter 6/84 b0 inc25 | Saguaro Brute 52/52 {} [Scimitar Cleave 18]
+R4.2 nightfighter: play alleyambush -> e26 sc=26.6
+R4.2 nightfighter: play suckerpunch -> e26 sc=13.4
+R4.2 nightfighter: play provoke sc=5.2
+R4.2 nightfighter: play brassknucks -> e26 sc=1.5

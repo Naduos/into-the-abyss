@@ -1,0 +1,209 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc0, deathbringer 60/60 b0 inc0 | Dune Burrower 42/42 {weak:1} [Burrow ], Dust Djinn 25/25 {} [Dust Curse ]
+R1.1 drunkmaster: play dmx_rinse sc=6.6
+R1.1 drunkmaster: play hiccupburst [solo] sc=4.6
+R1.1 drunkmaster: play dmoopsie [steal] sc=2.8
+R1.1 deathbringer: play taintneedle -> e21 sc=5.7
+R1.1 deathbringer: play toxicmist sc=5.6
+R1.1 deathbringer: play db2_plaguebite -> e21 sc=2.4
+R1.2 -: STATE drunkmaster 84/84 b0 inc2, deathbringer 60/60 b0 inc17 | Dune Burrower 31/42 b7 {burn:2 poison:4 dbVir:4 dbInfect:2 intangible:1} [Ambush 11], Dust Djinn 5/25 {poison:1 weak:1} [Sand Splash 5]
+R1.2 drunkmaster: play dmx_sober sc=6.3
+R1.2 drunkmaster: play drunkenfist [steal] sc=29.6
+R1.2 drunkmaster: play grit sc=1.9
+R1.2 drunkmaster: play ironjaw sc=1.4
+R1.2 deathbringer: play taintneedle -> e21 sc=5.4
+R1.2 deathbringer: play toxiccut -> e21 sc=3.6
+R1.2 deathbringer: play stab -> e21 sc=0.7
+R1.3 -: STATE drunkmaster 84/84 b0 inc0, deathbringer 47/60 b0 inc6 | Dune Burrower 17/42 {weak:1 burn:1 poison:12 dbVir:8 dbInfect:1} [Sand Fangs 4]
+R1.3 drunkmaster: play dmx_rinse sc=7.1
+R1.3 drunkmaster: play provoke sc=5.6
+R1.3 drunkmaster: play sturdybody sc=1.8
+R1.3 deathbringer: play toxicmist sc=3.1
+R1.3 drunkmaster: pick dmtouched
+R1.3 deathbringer: pick poisonextract
+R2.3 -: event djinn n1 buttons 6 phase event
+R2.3 -: event djinn n2 buttons 6 phase event
+R2.3 -: event djinn n3 buttons 5 phase event
+R3.1 -: STATE drunkmaster 92/92 b0 inc8, deathbringer 68/68 b0 inc16 | Scorpion Stinger 39/39 {weak:1} [Impaling Sting 11], Oasis Bloom 32/32 {} [Pollen Splash 5]
+R3.1 drunkmaster: play dmoopsie [transfer] sc=12.4
+R3.1 drunkmaster: play sturdybody sc=7.0
+R3.1 drunkmaster: play hiccupburst [solo] sc=4.4
+R3.1 drunkmaster: play grit sc=1.9
+R3.1 deathbringer: play stab -> e28 sc=9.5
+R3.1 deathbringer: play taintneedle -> e28 sc=5.7
+R3.1 deathbringer: play toxiccut -> e28 sc=6.4
+R3.1 deathbringer: play db2_plaguebite -> e28 sc=3.2
+R3.2 -: STATE drunkmaster 92/92 b0 inc12, deathbringer 52/68 b0 inc14 | Scorpion Stinger 10/39 {weak:1 poison:4 dbVir:4 dbInfect:2} [Impaling Sting 11], Oasis Bloom 24/32 {weak:1} [Thorn 7]
+R3.2 drunkmaster: play drunkenfist [transfer] sc=21.3
+R3.2 drunkmaster: play provoke sc=5.1
+R3.2 drunkmaster: play dmx_rinse sc=2.4
+R3.2 deathbringer: play stab -> e28 sc=47.7
+R3.2 deathbringer: play taintneedle -> e27 sc=5.7
+R3.2 deathbringer: play poisonextract -> e27 sc=267.8
+R3.2 drunkmaster: pick jugtoss
+R3.2 deathbringer: pick toxicamp
+R4.2 -: event arena n1 buttons 3 phase event
+R4.1 -: STATE drunkmaster 92/92 b0 inc0, deathbringer 52/68 b0 inc15 | Dune Stalker 66/66 {weak:1} [Back Sting 15], Dust Djinn 37/37 {} [Dust Curse ]
+R4.1 drunkmaster: play dmoopsie [transfer] sc=10.4
+R4.1 drunkmaster: play dmx_rinse sc=8.6
+R4.1 drunkmaster: play grit sc=1.9
+R4.1 drunkmaster: play ironjaw sc=1.4
+R4.1 deathbringer: play evade -> assassin sc=8.2
+R4.1 deathbringer: play db2_poxcloak sc=7.2
+R4.1 deathbringer: play taintneedle -> e34 sc=5.7
+R4.1 deathbringer: play toxiccut -> e34 sc=6.4
+R4.1 deathbringer: play db2_plaguebite -> e34 sc=2.2
+R4.2 -: STATE drunkmaster 92/92 b0 inc0, deathbringer 47/68 b0 inc12 | Dune Stalker 41/66 {burn:1 poison:4 dbVir:4 dbInfect:2} [Find the Gap 7], Dust Djinn 35/37 {dbVir:3 dbInfect:2 weak:1} [Dust Curse ]
+R4.2 drunkmaster: play jugtoss [solo] sc=22.8
+R4.2 drunkmaster: play dmx_sober sc=6.9
+R4.2 drunkmaster: play provoke sc=5.1
+R4.2 drunkmaster: play hiccupburst [solo] sc=2.4
+R4.2 deathbringer: play stab -> e33 sc=9.0
+R4.2 deathbringer: play stab -> e33 sc=8.0
+R4.2 deathbringer: play taintneedle -> e34 sc=5.7
+R4.2 deathbringer: play toxicamp -> e33 sc=1.4
+R4.3 -: STATE drunkmaster 79/92 b0 inc10, deathbringer 46/68 b0 inc16 | Dune Stalker 23/66 {weak:1 poison:7 dbVir:8 dbInfect:1} [Back Sting 15], Dust Djinn 2/37 {dbVir:8 dbInfect:1 poison:3} [Sand Splash 9]
+R4.3 drunkmaster: play drunkenfist [transfer] sc=73.5
+R4.3 drunkmaster: play hiccupburst [solo] sc=138.6
+R4.3 drunkmaster: play ironjaw sc=1.4
+R4.3 deathbringer: play poisonextract -> e34 sc=279.0
+R4.3 drunkmaster: pick firebreath
+R4.3 deathbringer: pick db2_patientzero
+R5.1 -: STATE drunkmaster 79/92 b0 inc0, deathbringer 46/68 b0 inc0 | Colossal Sandworm 243/243 {weak:1} [Burrow ]
+R5.1 drunkmaster: play dmx_rinse sc=11.1
+R5.1 drunkmaster: play dmx_sober sc=10.3
+R5.1 drunkmaster: play chaser sc=5.6
+R5.1 drunkmaster: play grit sc=1.9
+R5.1 deathbringer: play stab -> e39 sc=6.5
+R5.1 deathbringer: play taintneedle -> e39 sc=5.7
+R5.1 deathbringer: play toxicmist sc=2.6
+R5.1 deathbringer: play db2_plaguebite -> e39 sc=1.2
+R5.2 -: STATE drunkmaster 86/92 b0 inc18, deathbringer 46/68 b0 inc0 | Colossal Sandworm 222/243 b18 {weak:1 burn:2 poison:7 dbVir:4 dbInfect:2 intangible:1} [Emerge & Devour 29]
+R5.2 drunkmaster: play jugtoss [pierce] sc=12.4
+R5.2 drunkmaster: play ironjaw sc=8.1
+R5.2 drunkmaster: play firebreath [pierce] sc=6.0
+R5.2 drunkmaster: play drunkenfist [steal] sc=2.4
+R5.2 deathbringer: play taintneedle -> e39 sc=5.4
+R5.2 deathbringer: play toxicamp -> e39 sc=3.1
+R5.3 -: STATE drunkmaster 75/92 b0 inc9, deathbringer 46/68 b0 inc11 | Colossal Sandworm 209/243 {weak:1 burn:8 poison:11 dbVir:8 dbInfect:1} [Sand Quake 16]
+R5.3 drunkmaster: play drunkenfist [steal] sc=22.9
+R5.3 drunkmaster: play chaser sc=5.9
+R5.3 drunkmaster: play firebreath [solo] sc=6.6
+R5.3 drunkmaster: play ironjaw sc=1.5
+R5.3 deathbringer: play evade -> assassin sc=8.5
+R5.3 deathbringer: play stab -> e39 sc=7.0
+R5.3 deathbringer: play toxiccut -> e39 sc=5.9
+R5.3 deathbringer: play taintneedle -> e39 sc=5.7
+R5.4 -: STATE drunkmaster 79/92 b0 inc0, deathbringer 40/68 b0 inc0 | Colossal Sandworm 140/243 {weak:1 burn:10 poison:15} [Burrow ]
+R5.4 drunkmaster: play jugtoss [solo] sc=35.4
+R5.4 drunkmaster: play dmx_sober sc=12.4
+R5.4 drunkmaster: play dmx_rinse sc=7.4
+R5.4 drunkmaster: play grit sc=1.9
+R5.4 deathbringer: play poisonextract -> e39 sc=26.1
+R5.4 deathbringer: play stab -> e39 sc=13.0
+R5.4 deathbringer: play toxicmist sc=3.1
+R5.5 -: STATE drunkmaster 85/92 b0 inc13, deathbringer 40/68 b0 inc0 | Colossal Sandworm 18/243 b18 {weak:1 burn:16 poison:1 intangible:1} [Emerge & Devour 29]
+R5.5 drunkmaster: play sturdybody sc=11.9
+R5.5 drunkmaster: play dmx_rinse sc=4.3
+R5.5 drunkmaster: play provoke sc=1.8
+R5.5 deathbringer: play taintneedle -> e39 sc=5.4
+R5.5 deathbringer: play toxicamp -> e39 sc=3.1
+R5.5 deathbringer: play evade -> brawler sc=2.2
+R5.5 deathbringer: play db2_plaguebite -> e39 sc=0.6
+R5.6 -: STATE drunkmaster 85/92 b0 inc0, deathbringer 40/68 b0 inc0 | Colossal Sandworm 5/243 {weak:1 burn:18 vulnerable:2 poison:5 dbVir:4 dbInfect:2 choking:1} [Choking ]
+R5.6 drunkmaster: play drunkenfist [heal] sc=250.8
+R5.6 drunkmaster: pick dmx_pour
+R5.6 deathbringer: pick pestilence
+R6.6 -: event oasis n1 buttons 5 phase event
+R6.6 -: event oasis n2 buttons 5 phase event
+R6.6 -: event oasis n3 buttons 4 phase event
+R6.6 -: event oasis n4 buttons 2 phase event
+R6.1 -: STATE drunkmaster 92/92 b0 inc20, deathbringer 68/68 b0 inc7 | Scarab 23/23 {} [Pinch 6], Scorpion Stinger 47/47 {weak:1} [Impaling Sting 13], Dust Djinn 39/39 {} [Dust Curse ]
+R6.1 drunkmaster: play drunkenfist [transfer] sc=28.5
+R6.1 drunkmaster: play jugtoss [solo] sc=34.8
+R6.1 drunkmaster: play dmoopsie [steal] sc=12.8
+R6.1 deathbringer: play toxiccut -> e48 sc=16.1
+R6.1 deathbringer: play stab -> e46 sc=6.0
+R6.1 deathbringer: play taintneedle -> e46 sc=5.7
+R6.1 deathbringer: play toxicmist sc=4.4
+R6.1 deathbringer: play toxicamp -> e46 sc=1.4
+R6.2 -: STATE drunkmaster 89/92 b0 inc8, deathbringer 61/68 b0 inc17 | Scorpion Stinger 8/47 {weak:1 burn:1 poison:6} [Tail Strike 14], Dust Djinn 37/39 {poison:1} [Sand Splash 8]
+R6.2 drunkmaster: play hiccupburst [solo] sc=21.4
+R6.2 drunkmaster: play firebreath [plunder] sc=3.6
+R6.2 drunkmaster: play chaser sc=3.3
+R6.2 drunkmaster: play grit sc=1.9
+R6.2 deathbringer: play stab -> e46 sc=38.3
+R6.2 deathbringer: play poisonextract -> e47 sc=9.1
+R6.2 deathbringer: play db2_poxcloak sc=4.9
+R6.3 -: STATE drunkmaster 84/92 b0 inc9, deathbringer 61/68 b0 inc0 | Dust Djinn 7/39 {burn:1 dbVir:3 dbInfect:2 weak:1} [Whirl 13]
+R6.3 drunkmaster: play sturdybody sc=10.0
+R6.3 drunkmaster: play dmx_rinse sc=7.4
+R6.3 drunkmaster: play chaser sc=4.3
+R6.3 deathbringer: play taintneedle -> e47 sc=4.3
+R6.3 deathbringer: play db2_plaguebite -> e47 sc=264.1
+R6.3 drunkmaster: pick chokeslam
+R6.3 deathbringer: pick toxiccut
+R7.3 drunkmaster: buy hiccup
+R8.3 -: event caravan n1 buttons 3 phase event
+R9.1 -: STATE drunkmaster 88/92 b0 inc24, deathbringer 61/68 b0 inc0 | Scarab Shieldback 83/83 {} [Carapace ], Scarab 24/24 {weak:1} [Pinch 7], Brood Worm 59/59 {} [Bite 13]
+R9.1 drunkmaster: play jugtoss [solo] sc=27.9
+R9.1 drunkmaster: play chokeslam -> e60 sc=17.6
+R9.1 drunkmaster: play dmoopsie [transfer] sc=16.9
+R9.1 drunkmaster: play grit sc=1.9
+R9.1 deathbringer: play pestilence sc=29.0
+R9.1 deathbringer: play evade -> brawler sc=5.6
+R9.1 deathbringer: play toxicamp -> e60 sc=1.4
+R9.2 -: STATE drunkmaster 69/92 b0 inc25, deathbringer 61/68 b0 inc0 | Scarab Shieldback 54/83 b13 {vulnerable:2 burn:1 poison:5 bulwark:25} [Pinch 10], Scarab 7/24 {burn:1 vulnerable:1 poison:3} [Frenzied Bite 3], Brood Worm 50/59 {vulnerable:1 poison:3 weak:1} [Spawn Scarabs ]
+R9.2 drunkmaster: play hiccup [plunder] sc=23.3
+R9.2 drunkmaster: play dmx_rinse sc=18.4
+R9.2 drunkmaster: play firebreath [plunder] sc=14.1
+R9.2 drunkmaster: play dmx_sober sc=13.3
+R9.2 deathbringer: play stab -> e61 sc=41.9
+R9.2 deathbringer: play taintneedle -> e62 sc=33.6
+R9.2 deathbringer: play toxiccut -> e61 sc=9.9
+R9.2 deathbringer: play db2_plaguebite -> e60 sc=6.6
+R9.2 deathbringer: play toxicmist sc=6.9
+R9.3 -: STATE drunkmaster 67/92 b0 inc11, deathbringer 61/68 b0 inc5 | Scarab Shieldback 20/83 {vulnerable:1 burn:4 poison:11 dbVir:4 dbInfect:2} [Carapace ], Scarab 27/27 {c3summon:1 weak:1} [Frenzied Bite 3], Brood Worm 15/59 {poison:7} [Sand Spit 5]
+R9.3 drunkmaster: play drunkenfist [steal] sc=20.9
+R9.3 drunkmaster: play chaser sc=5.1
+R9.3 drunkmaster: play chokeslam -> e60 sc=16.4
+R9.3 drunkmaster: play ironjaw sc=1.4
+R9.3 deathbringer: play poisonextract -> e61 sc=60.3
+R9.3 deathbringer: play taintneedle -> e60 sc=5.7
+R9.3 deathbringer: play toxicmist sc=1.1
+R9.3 drunkmaster: pick firebreath
+R9.3 deathbringer: pick db2_feverbreak
+R10.1 -: STATE drunkmaster 71/92 b0 inc0, deathbringer 61/68 b0 inc0 | Khepri, the Sun Devourer 357/357 {sundial:1 weak:1} [Rising Sun ]
+R10.1 drunkmaster: play jugtoss [solo] sc=46.9
+R10.1 drunkmaster: play hiccup [solo] sc=18.1
+R10.1 drunkmaster: play firebreath [solo] sc=9.6
+R10.1 drunkmaster: play grit sc=1.9
+R10.1 deathbringer: play poisonextract -> e68 sc=22.6
+R10.1 deathbringer: play taintneedle -> e68 sc=17.2
+R10.1 deathbringer: play toxiccut -> e68 sc=17.9
+R10.2 -: STATE drunkmaster 71/92 b0 inc76, deathbringer 61/68 b0 inc0 | Sun-Roller 24/24 {c3summon:1 weak:1} [Pinch 6], Sun-Roller 19/19 {c3summon:1} [Pinch 6], Khepri, the Sun Devourer 238/357 b110 {sundial:1 sunRad:2} [Emerge 47]
+R10.2 drunkmaster: play provoke sc=32.5
+R10.2 drunkmaster: play dmoopsie [steal] sc=20.3
+R10.2 drunkmaster: play chokeslam -> e69 sc=16.4
+R10.2 deathbringer: play pestilence sc=28.8
+R10.2 deathbringer: play toxicmist sc=9.1
+R10.2 deathbringer: play taintneedle -> e69 sc=5.7
+R10.3 -: STATE drunkmaster 7/92 b0 inc51, deathbringer 61/68 b0 inc21 | Sun-Roller 7/24 {c3summon:1 vulnerable:1 poison:8} [Frenzied Bite 2], Sun-Roller 7/19 {c3summon:1 vulnerable:1 poison:5 weak:1} [Pinch 6], Khepri, the Sun Devourer 230/357 {sundial:1 sunRad:4 vulnerable:1 poison:5} [Solar Beam 41]
+R10.3 drunkmaster: play drunkenfist [transfer] sc=30.6
+R10.3 drunkmaster: play hiccupburst [solo] sc=23.8
+R10.3 drunkmaster: play ironjaw sc=4.7
+R10.3 deathbringer: play stab -> e68 sc=13.0
+R10.3 deathbringer: play toxiccut -> e68 sc=7.9
+R10.3 deathbringer: play db2_plaguebite -> e68 sc=6.9
+R10.3 deathbringer: play toxicamp -> e68 sc=3.1
+R10.3 deathbringer: play db2_patientzero -> e68 sc=2.2
+R10.3 deathbringer: play stab -> e68 sc=7.8
+R10.3 deathbringer: play taintneedle -> e68 sc=5.7
+R10.4 -: STATE drunkmaster DEAD, deathbringer 38/68 b0 inc21 | Khepri, the Sun Devourer 147/357 {sundial:1 sunRad:5 poison:24 dbVir:16 dbInfect:2 dbZero:1 weak:1} [Sun Flare 28]
+R10.4 deathbringer: play db2_feverbreak -> e68 sc=29.6
+R10.4 deathbringer: play evade -> assassin sc=13.4
+R10.4 deathbringer: play pestilence sc=7.0
+R10.5 -: STATE drunkmaster DEAD, deathbringer 20/68 b0 inc38 | Khepri, the Sun Devourer 119/357 b71 {sundial:1 eclipse:5 corona:3 weak:1} [Umbral Bite 47]
+R10.5 deathbringer: play db2_poxcloak sc=6.1
+R10.5 deathbringer: play taintneedle -> e68 sc=5.4
+R10.5 deathbringer: play toxiccut -> e68 sc=4.5
+R10.5 deathbringer: play toxicmist sc=1.4

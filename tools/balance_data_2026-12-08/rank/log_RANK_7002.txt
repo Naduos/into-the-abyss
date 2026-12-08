@@ -1,0 +1,321 @@
+R1.1 -: STATE thief 60/60 b0 inc8, popidol 60/60 b0 inc12 | Rivet Gunner 27/27 {windUp:4} [Through-Rivet 9], Oilcan Mechanic 29/29 {windUp:4} [Spanner Tap 6]
+R1.1 popidol: play sgfanwall -> assassin sc=10.0
+R1.1 popidol: play sgpose -> singer sc=7.3
+R1.1 popidol: play sgdancestep sc=5.7
+R1.1 popidol: play sghighnote -> e22 sc=5.3
+R1.1 popidol: play sgcatchyhook -> e22 sc=3.2
+R1.1 thief: play evade -> singer sc=3.5
+R1.1 thief: play pickpocket -> e22 sc=3.4
+R1.1 thief: play cointoss sc=2.4
+R1.1 thief: play precision -> e22 sc=27.1
+R1.2 -: STATE thief 60/60 b0 inc9, popidol 60/60 b0 inc0 | Oilcan Mechanic 29/29 {windUp:3 strength:1} [Spanner Tap 6]
+R1.2 popidol: play sghighnote -> e21 sc=6.6
+R1.2 popidol: play sgpose -> assassin sc=4.9
+R1.2 popidol: play sgwarmup sc=3.3
+R1.2 popidol: play sgglitter sc=2.2
+R1.2 popidol: play sgpose -> assassin sc=1.2
+R1.2 thief: play stab -> e21 sc=12.3
+R1.2 thief: play th2_knucklebones -> e21 sc=144.3
+R1.2 thief: play tcheapshot -> e21 sc=280.8
+R1.2 thief: pick th2_snakeeyes
+R1.2 popidol: pick sglaser
+R2.2 -: event anomaly n1 buttons 1 phase event
+R2.2 -: event anomaly n2 buttons 44 phase event
+R2.2 -: event anomaly n3 buttons 44 phase event
+R2.2 -: event anomaly n4 buttons 43 phase event
+R2.2 -: event anomaly n5 buttons 43 phase event
+R2.2 -: event anomaly n6 buttons 42 phase event
+R2.2 -: event anomaly n7 buttons 42 phase event
+R2.2 -: event anomaly n8 buttons 41 phase event
+R2.2 -: event anomaly n9 buttons 41 phase event
+R2.2 -: event anomaly n10 buttons 41 phase event
+R2.2 -: event anomaly n11 buttons 30 phase event
+R2.2 -: event anomaly n12 buttons 30 phase event
+R2.2 -: event anomaly n13 buttons 29 phase event
+R2.2 -: event anomaly n14 buttons 29 phase event
+R2.2 -: event anomaly n15 buttons 29 phase event
+R2.2 -: event anomaly n16 buttons 18 phase event
+R2.2 -: event anomaly n17 buttons 17 phase event
+R2.2 -: event anomaly n18 buttons 15 phase event
+R2.2 -: event anomaly n19 buttons 15 phase event
+R2.2 -: event anomaly n20 buttons 14 phase event
+R2.2 -: event anomaly n21 buttons 14 phase event
+R2.2 -: event anomaly n22 buttons 13 phase event
+R2.2 -: event anomaly n23 buttons 13 phase event
+R2.2 -: event anomaly n24 buttons 13 phase event
+R2.2 -: event anomaly n25 buttons 13 phase event
+R2.2 -: event anomaly n26 buttons 13 phase event
+R2.2 -: event anomaly n27 buttons 12 phase event
+R2.2 -: event anomaly n28 buttons 11 phase event
+R2.2 -: event anomaly n29 buttons 11 phase event
+R2.2 -: event anomaly n30 buttons 10 phase event
+R2.2 -: event anomaly n31 buttons 10 phase event
+R2.2 -: event anomaly n32 buttons 8 phase event
+R2.2 -: event anomaly n33 buttons 6 phase event
+R2.2 -: event anomaly n34 buttons 5 phase event
+R2.2 -: event anomaly n35 buttons 5 phase event
+R2.2 -: event anomaly n36 buttons 5 phase event
+R2.2 -: event anomaly n37 buttons 5 phase event
+R2.2 -: event anomaly n38 buttons 5 phase event
+R2.2 -: event anomaly n39 buttons 3 phase event
+R2.2 -: event anomaly n40 buttons 2 phase event
+R3.1 -: STATE thief 60/60 b0 inc12, popidol 60/60 b0 inc12 | Smog Weaver 34/34 {windUp:4} [Soot Splash 6], Rust Alchemist 32/32 {windUp:4} [Acid Flask 6]
+R3.1 popidol: play sgdancestep sc=7.2
+R3.1 popidol: play sghighnote -> e29 sc=6.6
+R3.1 popidol: play sgpopbeat -> e29 sc=5.4
+R3.1 popidol: play sgcatchyhook -> e29 sc=3.2
+R3.1 popidol: play sgwarmup sc=2.2
+R3.1 thief: play stab -> e29 sc=51.9
+R3.1 thief: play duckroll -> assassin sc=3.3
+R3.1 thief: play evade -> singer sc=3.3
+R3.1 thief: play cointoss sc=2.4
+R3.1 thief: play c3_tripwire -> e30 sc=11.1
+R3.2 -: STATE thief 60/60 b0 inc14, popidol 60/60 b0 inc0 | Rust Alchemist 24/32 {windUp:3 strength:1} [Vial Toss 10]
+R3.2 popidol: play sghighnote -> e30 sc=6.6
+R3.2 popidol: play sglaser sc=5.0
+R3.2 thief: play th2_knucklebones -> e30 sc=8.3
+R3.2 thief: play tcheapshot -> e30 sc=4.6
+R3.2 thief: play th2_rabbitsfoot sc=1.2
+R3.2 thief: play stab -> e30 sc=295.5
+R3.2 thief: pick th2_hothand
+R3.2 popidol: pick sgdivamoment
+R4.2 -: event forge n1 buttons 1 phase event
+R4.2 -: event forge n2 buttons 25 phase event
+R4.2 -: event forge n3 buttons 25 phase event
+R4.2 -: event forge n4 buttons 24 phase event
+R4.2 -: event forge n5 buttons 24 phase event
+R4.2 -: event forge n6 buttons 23 phase event
+R4.2 -: event forge n7 buttons 23 phase event
+R4.2 -: event forge n8 buttons 22 phase event
+R4.2 -: event forge n9 buttons 22 phase event
+R4.2 -: event forge n10 buttons 21 phase event
+R4.2 -: event forge n11 buttons 21 phase event
+R4.2 -: event forge n12 buttons 20 phase event
+R4.2 -: event forge n13 buttons 20 phase event
+R4.2 -: event forge n14 buttons 20 phase event
+R4.2 -: event forge n15 buttons 19 phase event
+R4.2 -: event forge n16 buttons 19 phase event
+R4.2 -: event forge n17 buttons 17 phase event
+R4.2 -: event forge n18 buttons 17 phase event
+R4.2 -: event forge n19 buttons 16 phase event
+R4.2 -: event forge n20 buttons 15 phase event
+R4.2 -: event forge n21 buttons 15 phase event
+R4.2 -: event forge n22 buttons 15 phase event
+R4.2 -: event forge n23 buttons 13 phase event
+R4.2 -: event forge n24 buttons 12 phase event
+R4.2 -: event forge n25 buttons 12 phase event
+R4.2 -: event forge n26 buttons 12 phase event
+R4.2 -: event forge n27 buttons 10 phase event
+R4.2 -: event forge n28 buttons 10 phase event
+R4.2 -: event forge n29 buttons 9 phase event
+R4.2 -: event forge n30 buttons 8 phase event
+R4.2 -: event forge n31 buttons 8 phase event
+R4.2 -: event forge n32 buttons 7 phase event
+R4.2 -: event forge n33 buttons 7 phase event
+R4.2 -: event forge n34 buttons 5 phase event
+R4.2 -: event forge n35 buttons 5 phase event
+R4.2 -: event forge n36 buttons 5 phase event
+R4.2 -: event forge n37 buttons 5 phase event
+R4.2 -: event forge n38 buttons 5 phase event
+R4.2 -: event forge n39 buttons 5 phase event
+R4.2 -: event forge n40 buttons 4 phase event
+R5.1 -: STATE thief 60/60 b0 inc17, popidol 60/60 b0 inc17 | Tick 122/122 {inSync:1 windUp:4} [Pincer 16], Tock 122/122 {inSync:1 windUp:4} [Pincer 16]
+R5.1 popidol: play sglaser sc=12.3
+R5.1 popidol: play sgdivamoment sc=6.9
+R5.1 popidol: play sgpopbeat -> e37 sc=5.7
+R5.1 thief: play c3_tripwire -> e37 sc=19.5
+R5.1 thief: play th2_luckydodge -> singer sc=8.0
+R5.1 thief: play evade -> assassin sc=4.9
+R5.1 thief: play th2_knucklebones -> e37 sc=3.2
+R5.1 thief: play cointoss sc=2.4
+R5.1 thief: play th2_luckydodge -> singer sc=7.7
+R5.2 -: STATE thief 54/60 b0 inc30, popidol 58/60 b0 inc16 | Tick 95/122 {inSync:1 windUp:3 ice:2 strength:1} [Crossfire 13], Tock 117/122 {inSync:1 windUp:3 ice:2 strength:1} [Crossfire 13]
+R5.2 popidol: play sgpose -> assassin sc=10.4
+R5.2 popidol: play sghighnote -> e37 sc=8.0
+R5.2 popidol: play sgdancestep sc=6.5
+R5.2 popidol: play sgcatchyhook -> e37 sc=4.6
+R5.2 popidol: play sgcatchyhook -> e37 sc=2.4
+R5.2 thief: play stab -> e37 sc=9.0
+R5.2 thief: play th2_hothand -> e37 sc=7.4
+R5.2 thief: play duckroll -> assassin sc=7.0
+R5.2 thief: play tcheapshot -> e37 sc=3.2
+R5.2 thief: play pickpocket -> e37 sc=1.7
+R5.3 -: STATE thief 34/60 b0 inc0, popidol 46/60 b0 inc0 | Tick 35/122 {inSync:1 windUp:2 ice:2 strength:2} [Mainspring ], Tock 117/122 {inSync:1 windUp:2 ice:2 strength:2} [Mainspring ]
+R5.3 popidol: play sghighnote -> e37 sc=6.9
+R5.3 popidol: play sghighnote -> e37 sc=6.9
+R5.3 popidol: play sgpopbeat -> e37 sc=7.8
+R5.3 popidol: play sgcatchyhook -> e37 sc=3.5
+R5.3 thief: play pickpocket -> e37 sc=24.1
+R5.3 thief: play stab -> e38 sc=7.8
+R5.3 thief: play c3_tripwire -> e38 sc=2.5
+R5.4 -: STATE thief 34/60 b0 inc0, popidol 46/60 b0 inc19 | Tock 107/122 b14 {windUp:1 ice:2 strength:5 offBeat:1 c3trapped:1} [Pincer 16]
+R5.4 popidol: play sgpose -> singer sc=10.2
+R5.4 popidol: play sgdivamoment sc=7.6
+R5.4 popidol: play sgcatchyhook -> e38 sc=3.5
+R5.4 popidol: play sglaser sc=4.2
+R5.4 thief: play th2_luckydodge -> singer sc=10.3
+R5.4 thief: play th2_hothand -> e38 sc=8.6
+R5.4 thief: play duckroll -> singer sc=6.7
+R5.4 thief: play th2_knucklebones -> e38 sc=4.2
+R5.4 thief: play cointoss sc=2.4
+R5.4 thief: play tcheapshot -> e38 sc=3.2
+R5.5 -: STATE thief 34/60 b0 inc21, popidol 47/60 b0 inc10 | Tock 81/122 {ice:4 strength:6 offBeat:1} [Crossfire 13]
+R5.5 popidol: play sgdancestep sc=8.1
+R5.5 popidol: play sghighnote -> e38 sc=6.9
+R5.5 popidol: play sgdivamoment sc=4.5
+R5.5 popidol: play sgwarmup sc=2.2
+R5.5 popidol: play sgpopbeat -> e38 sc=6.7
+R5.5 thief: play th2_luckydodge -> assassin sc=22.6
+R5.5 thief: play th2_hothand -> e38 sc=9.1
+R5.5 thief: play tcheapshot -> e38 sc=3.2
+R5.5 thief: play pickpocket -> e38 sc=2.9
+R5.5 thief: play cointoss sc=2.4
+R5.5 thief: play duckroll -> assassin sc=10.3
+R5.6 -: STATE thief 26/60 b0 inc0, popidol 43/60 b0 inc0 | Tock 52/122 {ice:4 strength:6 offBeat:1} [Mainspring ]
+R5.6 popidol: play sglaser sc=12.1
+R5.6 popidol: play sghighnote -> e38 sc=7.8
+R5.6 popidol: play sgcatchyhook -> e38 sc=5.7
+R5.6 thief: play stab -> e38 sc=287.2
+R5.6 thief: pick th2_soreloser
+R5.6 popidol: pick sgpassmic
+R6.6 -: event fortune n1 buttons 4 phase event
+R6.6 -: event fortune n2 buttons 4 phase event
+R6.6 -: event fortune n3 buttons 4 phase event
+R6.6 -: event fortune n4 buttons 4 phase event
+R6.6 -: event fortune n5 buttons 4 phase event
+R6.6 -: event fortune n6 buttons 3 phase event
+R6.6 -: event fortune n7 buttons 3 phase event
+R6.6 -: event fortune n8 buttons 4 phase event
+R6.6 -: event fortune n9 buttons 4 phase event
+R6.6 -: event fortune n10 buttons 3 phase event
+R6.6 -: event fortune n11 buttons 3 phase event
+R6.6 -: event fortune n12 buttons 3 phase event
+R6.6 -: event fortune n13 buttons 2 phase event
+R7.6 popidol: upgrade sglaser
+R8.1 -: STATE thief 44/60 b0 inc16, popidol 45/60 b0 inc12 | Gatehouse Automaton 75/75 {windUp:4} [Halt! ], Rust Alchemist 35/35 {windUp:4} [Acid Flask 7], Boiler Imp 37/37 {windUp:4} [Scald 5], Oilcan Mechanic 40/40 {windUp:4} [Spanner Tap 8]
+R8.1 popidol: play sgpose -> assassin sc=9.5
+R8.1 popidol: play sgdancestep sc=8.4
+R8.1 popidol: play sgpassmic -> singer sc=3.6
+R8.1 popidol: play sgcatchyhook -> e57 sc=3.4
+R8.1 popidol: play sgcatchyhook -> e57 sc=2.4
+R8.1 thief: play th2_luckydodge -> assassin sc=10.4
+R8.1 thief: play th2_hothand -> e57 sc=9.2
+R8.1 thief: play duckroll -> singer sc=6.0
+R8.1 thief: play evade -> assassin sc=5.6
+R8.1 thief: play th2_knucklebones -> e57 sc=4.2
+R8.2 -: STATE thief 45/60 b0 inc0, popidol 41/60 b0 inc12 | Gatehouse Automaton 48/75 b6 {windUp:3 strength:1 etaunt:1} [Shutters Down ], Rust Alchemist 35/35 {windUp:3 strength:1} [Corroding Mist ], Boiler Imp 37/37 {windUp:3 strength:1} [Steam Bolt 13], Oilcan Mechanic 40/40 {windUp:3 strength:1} [Oil Up ]
+R8.2 popidol: play sglaser sc=61.4
+R8.2 popidol: play sghighnote -> e57 sc=6.7
+R8.2 popidol: play sgdivamoment sc=4.4
+R8.2 thief: play c3_tripwire -> e59 sc=13.4
+R8.2 thief: play th2_soreloser sc=10.3
+R8.2 thief: play th2_luckydodge -> singer sc=9.4
+R8.2 thief: play stab -> e57 sc=8.6
+R8.3 -: STATE thief 45/60 b0 inc20, popidol 57/60 b0 inc0 | Gatehouse Automaton 49/75 b12 {windUp:2 strength:2} [Halt! ], Rust Alchemist 27/35 {windUp:2 strength:2 ice:2} [Vial Toss 11], Boiler Imp 21/37 {windUp:2 strength:2 ice:2} [Pressure Valve ], Oilcan Mechanic 32/40 {windUp:2 strength:2 ice:2} [Spanner Tap 8]
+R8.3 popidol: play sglaser sc=43.4
+R8.3 popidol: play sgpopbeat -> e60 sc=9.4
+R8.3 popidol: play sghighnote -> e60 sc=52.4
+R8.3 thief: play tcheapshot -> e59 sc=3.2
+R8.3 thief: play loadeddice sc=2.8
+R8.3 thief: play stab -> e59 sc=28.2
+R8.3 thief: play c3_tripwire -> e58 sc=11.4
+R8.3 thief: play duckroll -> assassin sc=5.9
+R8.3 thief: play cointoss sc=2.4
+R8.4 -: STATE thief 43/60 b0 inc13, popidol 60/60 b0 inc0 | Gatehouse Automaton 49/75 b6 {windUp:1 strength:3 ice:2 etaunt:1} [Portcullis Slam 11], Oilcan Mechanic 15/40 {windUp:1 strength:3 ice:4} [Oil Up ]
+R8.4 popidol: play sghighnote -> e57 sc=7.8
+R8.4 popidol: play sgpose -> assassin sc=7.1
+R8.4 popidol: play sgwarmup sc=3.3
+R8.4 popidol: play sgcatchyhook -> e57 sc=6.2
+R8.4 thief: play th2_hothand -> e58 sc=9.1
+R8.4 thief: play th2_knucklebones -> e58 sc=278.5
+R8.4 thief: pick th2_weighteddie
+R8.4 popidol: pick sglightshow
+R9.1 -: STATE thief 45/60 b0 inc32, popidol 60/60 b0 inc17 | Rivet Gunner 47/47 {windUp:4} [Through-Rivet 14], Steam Harpooner 47/47 {windUp:4} [Chain Harpoon 13], Rust Alchemist 36/36 {windUp:4} [Vial Toss 11], Workmaster 41/41 {windUp:4} [Wrench Throw 11]
+R9.1 popidol: play sglightshow sc=80.4
+R9.1 popidol: play sglaser sc=32.4
+R9.1 thief: play th2_luckydodge -> assassin sc=9.6
+R9.1 thief: play stab -> e76 sc=8.1
+R9.1 thief: play loadeddice sc=1.6
+R9.1 thief: play evade -> assassin sc=7.2
+R9.2 -: STATE thief 33/60 b0 inc14, popidol 49/60 b0 inc12 | Rivet Gunner 26/47 {windUp:3 ice:2 strength:1} [Rivet Shot 15], Steam Harpooner 36/47 {windUp:3 ice:2 strength:1} [Chain Harpoon 13], Rust Alchemist 25/36 {windUp:3 ice:2 strength:1} [Corroding Mist ], Workmaster 30/41 {windUp:3 ice:2 strength:1} [Tune-Up ]
+R9.2 popidol: play sgdivamoment sc=15.8
+R9.2 popidol: play sgdancestep sc=7.6
+R9.2 popidol: play sghighnote -> e76 sc=6.4
+R9.2 popidol: play sgwarmup sc=2.2
+R9.2 popidol: play sgguestspot -> assassin sc=0.5
+R9.2 thief: play c3_tripwire -> e76 sc=21.7
+R9.2 thief: play th2_soreloser sc=17.6
+R9.2 thief: play th2_hothand -> e76 sc=10.7
+R9.2 thief: play th2_knucklebones -> e78 sc=7.2
+R9.2 thief: play duckroll -> assassin sc=6.9
+R9.3 -: STATE thief 35/60 b0 inc23, popidol 47/60 b0 inc16 | Rivet Gunner 2/47 {windUp:2 ice:2 strength:3} [Rivet Shot 15], Steam Harpooner 36/47 {windUp:2 ice:2 strength:3} [Scattershot 5], Rust Alchemist 25/36 {windUp:2 ice:2 strength:3} [Vial Toss 11], Workmaster 22/41 b5 {windUp:2 ice:2 strength:2} [Assemble Drone ]
+R9.3 popidol: play sglaser sc=167.3
+R9.3 popidol: play sghighnote -> e75 sc=48.1
+R9.3 popidol: play sgcatchyhook -> e77 sc=6.3
+R9.3 thief: pick c3_snarepurse
+R9.3 popidol: pick sgviral
+R10.1 -: STATE thief 35/60 b0 inc31, popidol 60/60 b0 inc18 | Saw Arm 57/57 {windUp:4} [Buzzsaw 21], Grabber Arm 52/52 {windUp:4} [Standby ], Archimedes Gearheart 357/357 {windUp:4} [Directing ], Cannon Arm 52/52 {windUp:4} [Back-Row Shell 17], Repair Arm 43/43 {windUp:4} [Standby ]
+R10.1 popidol: play sgpose -> assassin sc=27.8
+R10.1 popidol: play sgpopbeat -> e89 sc=6.6
+R10.1 popidol: play sgcatchyhook -> e89 sc=3.3
+R10.1 popidol: play sgcatchyhook -> e89 sc=2.2
+R10.1 thief: play c3_snarepurse -> e89 sc=41.1
+R10.1 thief: play c3_tripwire -> e91 sc=31.9
+R10.1 thief: play th2_knucklebones -> e89 sc=3.8
+R10.1 thief: play tcheapshot -> e89 sc=3.3
+R10.1 thief: play cointoss sc=2.4
+R10.1 thief: play loadeddice sc=1.6
+R10.1 thief: play th2_luckydodge -> assassin sc=12.9
+R10.2 -: STATE thief 25/60 b0 inc0, popidol 46/60 b0 inc35 | Saw Arm 28/57 {windUp:3 strength:1} [Buzzsaw 21], Grabber Arm 52/52 {windUp:3 strength:1} [Haul In 10], Archimedes Gearheart 357/357 {windUp:3 strength:1} [Directing ], Cannon Arm 43/52 {windUp:3 strength:1} [Standby ], Repair Arm 43/43 {windUp:3 strength:1} [Standby ]
+R10.2 popidol: play sglaser sc=83.6
+R10.2 popidol: play sglightshow sc=63.6
+R10.2 popidol: play sgpassmic -> singer sc=7.8
+R10.2 thief: play th2_soreloser sc=10.5
+R10.2 thief: play pickpocket -> e89 sc=8.5
+R10.2 thief: play duckroll -> singer sc=5.8
+R10.2 thief: play evade -> singer sc=5.3
+R10.3 -: STATE thief 27/60 b0 inc20, popidol 49/60 b0 inc10 | Saw Arm 12/57 {windUp:2 strength:2 ice:2} [Standby ], Grabber Arm 41/52 {windUp:2 strength:2 ice:2} [Standby ], Archimedes Gearheart 346/357 {windUp:2 strength:2 ice:2} [Directing ], Cannon Arm 32/52 {windUp:2 strength:2 ice:2} [Back-Row Shell 17], Repair Arm 32/43 {windUp:2 strength:2 ice:2} [Patch Up ]
+R10.3 popidol: play sghighnote -> e89 sc=7.6
+R10.3 popidol: play sghighnote -> e89 sc=33.7
+R10.3 popidol: play sgdivamoment sc=4.6
+R10.3 popidol: play sgdancestep sc=5.4
+R10.3 thief: play th2_luckydodge -> assassin sc=33.4
+R10.3 thief: play th2_knucklebones -> e90 sc=23.7
+R10.3 thief: play th2_hothand -> e90 sc=17.4
+R10.3 thief: play evade -> assassin sc=11.1
+R10.3 thief: play stab -> e90 sc=9.6
+R10.4 -: STATE thief 22/60 b0 inc27, popidol 45/60 b0 inc21 | Grabber Arm 45/52 b12 {windUp:1 strength:3 ice:2} [Haul In 10], Archimedes Gearheart 346/357 {windUp:1 strength:3 ice:2 rebuildsaw:1} [Directing ], Cannon Arm 32/52 {windUp:1 strength:3 ice:2} [Back-Row Shell 17], Repair Arm 32/43 {windUp:1 strength:3 ice:2} [Standby ]
+R10.4 popidol: play sglightshow sc=115.6
+R10.4 popidol: play sgpose -> assassin sc=27.8
+R10.4 popidol: play sgdancestep sc=7.5
+R10.4 popidol: play sgpassmic -> assassin sc=3.7
+R10.4 thief: play th2_luckydodge -> assassin sc=21.7
+R10.4 thief: play tcheapshot -> e88 sc=8.5
+R10.4 thief: play c3_snarepurse -> e90 sc=7.6
+R10.4 thief: play loadeddice sc=1.6
+R10.4 thief: play c3_tripwire -> e91 sc=21.8
+R10.4 thief: play duckroll -> singer sc=5.9
+R10.5 -: STATE thief 22/60 b0 inc42, popidol 43/60 b0 inc23 | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Grabber Arm 45/52 {strength:4 ice:2 weak:1} [Standby ], Archimedes Gearheart 331/357 {strength:4 ice:2} [Directing ], Cannon Arm 16/52 {strength:4 ice:2} [Back-Row Shell 17], Repair Arm 20/43 {strength:4 ice:2} [Standby ]
+R10.5 popidol: play sgpose -> singer sc=12.3
+R10.5 popidol: play sghighnote -> e89 sc=9.6
+R10.5 popidol: play sgcatchyhook -> e89 sc=8.5
+R10.5 popidol: play sgwarmup sc=2.2
+R10.5 popidol: play sghighnote -> e89 sc=4.3
+R10.5 thief: play c3_tripwire -> e91 sc=29.1
+R10.5 thief: play duckroll -> singer sc=8.1
+R10.5 thief: play pickpocket -> e89 sc=4.5
+R10.5 thief: play cointoss sc=2.4
+R10.5 thief: play th2_luckydodge -> assassin sc=15.8
+R10.6 -: STATE thief DEAD, popidol 35/60 b0 inc45 | Saw Arm 3/74 {mk2:1} [Buzzsaw 27], Grabber Arm 45/52 {strength:4 ice:2} [Haul In 10], Archimedes Gearheart 331/357 {strength:4 ice:2} [Directing ], Cannon Arm 7/52 {strength:4 ice:2} [Standby ], Repair Arm 20/43 {strength:4 ice:2} [Standby ]
+R10.6 popidol: play sglaser sc=274.6
+R10.6 popidol: play sgpose -> singer sc=6.8
+R10.6 popidol: play sgpopbeat -> e90 sc=5.4
+R10.6 popidol: play sgcatchyhook -> e90 sc=3.2
+R10.7 -: STATE thief DEAD, popidol 45/60 b0 inc22 | Grabber Arm 19/52 {strength:4 ice:4} [Standby ], Archimedes Gearheart 324/357 {strength:4 ice:4 rebuildsaw:2 rebuildcannon:2} [Steam Jet 14], Repair Arm 13/43 {strength:4 ice:4} [Patch Up ]
+R10.7 popidol: play sglightshow sc=40.3
+R10.7 popidol: play sghighnote -> e90 sc=5.4
+R10.7 popidol: play sgcatchyhook -> e90 sc=3.3
+R10.8 -: STATE thief DEAD, popidol 30/60 b0 inc39 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 40/52 b12 {strength:4 ice:4} [Haul In 10], Archimedes Gearheart 320/357 {strength:4 ice:4 rebuildcannon:1} [Steam Jet 14], Repair Arm 9/43 {strength:4 ice:4} [Standby ]
+R10.8 popidol: play sghighnote -> e89 sc=7.1
+R10.8 popidol: play sgwarmup sc=4.5
+R10.8 popidol: play sgcatchyhook -> e89 sc=5.5

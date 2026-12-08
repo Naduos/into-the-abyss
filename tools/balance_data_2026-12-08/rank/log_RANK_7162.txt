@@ -1,0 +1,369 @@
+R1.1 -: STATE knockout 60/60 b0 inc9, stormweaver 62/62 b0 inc5 | Skeleton Archer 24/24 {} [Piercing Shot 8], Bat Matriarch 34/34 {} [Call the Swarm ]
+R1.1 knockout: play ko_gloves [kF] sc=5.9
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 stormweaver: play sw_rainshield -> ranger sc=8.4
+R1.1 stormweaver: play sw_chainvolley -> e23 sc=6.6
+R1.1 stormweaver: play ar_crouch -> brawler sc=7.2
+R1.1 stormweaver: play sw_galeshot -> e23 sc=5.8
+R1.1 stormweaver: play sw_gust sc=3.1
+R1.1 stormweaver: play sw_crackleshot -> e23 sc=9.5
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.2 -: STATE knockout 54/60 b0 inc0, stormweaver 62/62 b0 inc18 | Skeleton Archer 2/24 {} [Piercing Shot 8], Bat Matriarch 18/34 {} [Swoop 8], Vampire Bat 15/15 {c3summon:1} [Flutter ]
+R1.2 knockout: play mouthguard sc=8.7
+R1.2 knockout: play handwraps sc=3.7
+R1.2 knockout: play ironjaw sc=3.0
+R1.2 knockout: play grit sc=2.1
+R1.2 knockout: play mouthguard sc=1.0
+R1.2 stormweaver: play sw_crackleshot -> e23 sc=15.2
+R1.2 stormweaver: play sw_sparkscreen -> ranger sc=10.6
+R1.2 stormweaver: play sw_rainshield -> ranger sc=9.7
+R1.2 stormweaver: play sw_gatheringclouds sc=4.8
+R1.2 stormweaver: play sparkarrow sc=3.7
+R1.2 stormweaver: play sparkarrow sc=2.6
+R1.2 stormweaver: play sparkarrow sc=2.6
+R1.3 -: STATE knockout 60/60 b0 inc2, stormweaver 62/62 b0 inc9 | Bat Matriarch 12/34 {} [Screech 3], Vampire Bat 3/15 {c3summon:1 intangible:1} [Swoop 5]
+R1.3 knockout: play ko_again sc=18.4
+R1.3 knockout: play provoke sc=3.4
+R1.3 stormweaver: play sw_chainvolley -> e29 sc=23.3
+R1.3 stormweaver: play sw_crackleshot -> e24 sc=6.0
+R1.3 stormweaver: play sw_galeshot -> e24 sc=9.5
+R1.3 stormweaver: play ar_crouch -> ranger sc=3.5
+R1.3 stormweaver: play sparkarrow sc=3.7
+R1.3 stormweaver: play sparkarrow sc=269.9
+R1.3 knockout: pick ko_turtle
+R1.3 stormweaver: pick sw_pressuredrop
+R2.3 knockout: upgrade knockout
+R2.3 stormweaver: upgrade sw_pressuredrop
+R3.3 -: event forge n1 buttons 1 phase event
+R3.3 -: event forge n2 buttons 22 phase event
+R3.3 -: event forge n3 buttons 22 phase event
+R3.3 -: event forge n4 buttons 22 phase event
+R3.3 -: event forge n5 buttons 21 phase event
+R3.3 -: event forge n6 buttons 20 phase event
+R3.3 -: event forge n7 buttons 20 phase event
+R3.3 -: event forge n8 buttons 20 phase event
+R3.3 -: event forge n9 buttons 18 phase event
+R3.3 -: event forge n10 buttons 18 phase event
+R3.3 -: event forge n11 buttons 18 phase event
+R3.3 -: event forge n12 buttons 17 phase event
+R3.3 -: event forge n13 buttons 16 phase event
+R3.3 -: event forge n14 buttons 16 phase event
+R3.3 -: event forge n15 buttons 15 phase event
+R3.3 -: event forge n16 buttons 14 phase event
+R3.3 -: event forge n17 buttons 14 phase event
+R3.3 -: event forge n18 buttons 14 phase event
+R3.3 -: event forge n19 buttons 13 phase event
+R3.3 -: event forge n20 buttons 13 phase event
+R3.3 -: event forge n21 buttons 13 phase event
+R3.3 -: event forge n22 buttons 11 phase event
+R3.3 -: event forge n23 buttons 11 phase event
+R3.3 -: event forge n24 buttons 11 phase event
+R3.3 -: event forge n25 buttons 9 phase event
+R3.3 -: event forge n26 buttons 9 phase event
+R3.3 -: event forge n27 buttons 9 phase event
+R3.3 -: event forge n28 buttons 8 phase event
+R3.3 -: event forge n29 buttons 7 phase event
+R3.3 -: event forge n30 buttons 6 phase event
+R3.3 -: event forge n31 buttons 6 phase event
+R3.3 -: event forge n32 buttons 5 phase event
+R3.3 -: event forge n33 buttons 5 phase event
+R3.3 -: event forge n34 buttons 4 phase event
+R3.3 -: event forge n35 buttons 4 phase event
+R3.3 -: event forge n36 buttons 3 phase event
+R3.3 -: event forge n37 buttons 2 phase event
+R3.3 -: event forge n38 buttons 1 phase event
+R3.3 -: event forge n39 buttons 1 phase event
+R3.3 -: event forge n40 buttons 0 phase event
+R3.3 -: event fallback {"t":"evclick","k":"leave"} pend null
+R4.3 -: event ferry n1 buttons 2 phase event
+R4.3 -: event ferry n2 buttons 2 phase event
+R4.3 -: event ferry n3 buttons 2 phase event
+R4.3 -: event ferry n4 buttons 2 phase event
+R4.3 -: event ferry n5 buttons 1 phase event
+R4.3 -: event ferry n6 buttons 1 phase event
+R4.3 -: event ferry n7 buttons 0 phase event
+R4.3 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R5.1 -: STATE knockout 60/60 b0 inc0, stormweaver 62/62 b0 inc0 | Raised Bones 26/26 {c3summon:1} [Bone Claw 5], Necromancer 118/118 {} [Raise Dead ]
+R5.1 knockout: play ko_again sc=16.7
+R5.1 knockout: play grit sc=2.1
+R5.1 knockout: play ironjaw sc=1.8
+R5.1 stormweaver: play sw_crackleshot -> e41 sc=6.0
+R5.1 stormweaver: play sw_chainvolley -> e41 sc=5.5
+R5.1 stormweaver: play sw_sparkscreen -> ranger sc=5.7
+R5.1 stormweaver: play sparkarrow sc=3.7
+R5.1 stormweaver: play sparkarrow sc=2.6
+R5.1 stormweaver: play sparkarrow sc=2.6
+R5.2 -: STATE knockout 60/60 b0 inc13, stormweaver 62/62 b0 inc6 | Raised Bones 6/26 {c3summon:1} [Bone Guard ], Raised Bones 26/26 {c3summon:1} [Bone Claw 5], Necromancer 114/118 b14 {} [Soul Drain 11]
+R5.2 knockout: play ko_turtle sc=15.0
+R5.2 knockout: play ko_gloves [kF] sc=7.6
+R5.2 stormweaver: play sw_rainshield -> ranger sc=8.9
+R5.2 stormweaver: play sw_crackleshot -> e41 sc=9.7
+R5.2 stormweaver: play sw_pressuredrop sc=11.3
+R5.2 stormweaver: play sw_galeshot -> e45 sc=6.9
+R5.2 stormweaver: play sw_gatheringclouds sc=4.8
+R5.3 -: STATE knockout 56/61 b0 inc0, stormweaver 61/62 b0 inc0 | Necromancer 86/118 {} [Raise Dead ]
+R5.3 knockout: play ko_again sc=18.4
+R5.3 knockout: play ko_turtle sc=10.3
+R5.3 knockout: play handwraps sc=2.5
+R5.3 stormweaver: play sw_crackleshot -> e40 sc=6.5
+R5.3 stormweaver: play sw_gatheringclouds sc=6.5
+R5.3 stormweaver: play sw_galeshot -> e40 sc=8.5
+R5.3 stormweaver: play sw_gust sc=3.1
+R5.3 stormweaver: play sw_chainvolley -> e40 sc=3.6
+R5.3 stormweaver: play ar_crouch -> ranger sc=2.1
+R5.3 stormweaver: play sparkarrow sc=2.7
+R5.3 stormweaver: play sparkarrow sc=1.6
+R5.3 stormweaver: play sparkarrow sc=1.6
+R5.3 stormweaver: play sparkarrow sc=1.6
+R5.4 -: STATE knockout 56/61 b0 inc9, stormweaver 61/62 b0 inc6 | Raised Bones 28/28 {c3summon:1} [Bone Claw 5], Necromancer 62/118 b14 {} [Soul Drain 11]
+R5.4 knockout: play ko_gloves [kF] sc=8.8
+R5.4 knockout: play mouthguard sc=6.0
+R5.4 knockout: play grit sc=2.1
+R5.4 stormweaver: play sw_sparkscreen -> ranger sc=9.8
+R5.4 stormweaver: play sw_pressuredrop sc=7.1
+R5.4 stormweaver: play sw_crackleshot -> e53 sc=9.6
+R5.4 stormweaver: play sw_rainshield -> brawler sc=5.4
+R5.4 stormweaver: play sparkarrow sc=2.6
+R5.4 stormweaver: play ar_crouch -> brawler sc=2.4
+R5.4 stormweaver: play sparkarrow sc=2.3
+R5.4 stormweaver: play sparkarrow sc=2.3
+R5.5 -: STATE knockout 62/62 b0 inc0, stormweaver 60/62 b0 inc0 | Necromancer 22/118 {} [Raise Dead ]
+R5.5 knockout: play mouthguard sc=2.4
+R5.5 knockout: play grit sc=2.1
+R5.5 stormweaver: play sw_pressuredrop sc=5.7
+R5.5 stormweaver: play sw_galeshot -> e40 sc=5.4
+R5.5 stormweaver: play sw_chainvolley -> e40 sc=6.1
+R5.5 stormweaver: play sparkarrow sc=1.6
+R5.5 stormweaver: play sparkarrow sc=1.6
+R5.6 -: STATE knockout 62/62 b0 inc9, stormweaver 60/62 b0 inc6 | Raised Bones 24/24 {c3summon:1} [Bone Claw 5], Necromancer 6/118 b14 {} [Soul Drain 11]
+R5.6 knockout: play ko_again sc=19.4
+R5.6 knockout: play ko_gloves [kF] sc=8.8
+R5.6 knockout: play handwraps sc=2.5
+R5.6 knockout: play ironjaw sc=1.8
+R5.6 stormweaver: play sw_sparkscreen -> ranger sc=9.9
+R5.6 stormweaver: play sw_crackleshot -> e59 sc=9.7
+R5.6 stormweaver: play sw_rainshield -> brawler sc=9.5
+R5.6 stormweaver: play sw_gatheringclouds sc=4.3
+R5.6 stormweaver: play sparkarrow sc=2.3
+R5.6 stormweaver: play sparkarrow sc=2.3
+R5.6 stormweaver: play sparkarrow sc=2.3
+R5.6 stormweaver: play sw_gust sc=2.0
+R5.6 stormweaver: play sw_crackleshot -> e59 sc=9.6
+R5.6 stormweaver: play sparkarrow sc=2.3
+R5.6 stormweaver: play sparkarrow sc=2.6
+R5.7 knockout: pick ko_turtle
+R5.7 stormweaver: pick sw_echobolt
+R6.7 knockout: upgrade ko_turtle
+R6.7 stormweaver: upgrade sw_echobolt
+R7.1 -: STATE knockout 59/63 b0 inc6, stormweaver 59/62 b0 inc3 | Bone Bulwark 81/81 {} [Brace ], Moaning Wraith 35/35 {} [Wail ], Plague Nurse 43/43 {} [Bile Splash 6]
+R7.1 knockout: play ko_turtle sc=6.4
+R7.1 knockout: play ironjaw sc=4.1
+R7.1 knockout: play grit sc=3.2
+R7.1 knockout: play handwraps sc=2.5
+R7.1 knockout: play ko_turtle sc=8.5
+R7.1 stormweaver: play sw_crackleshot -> e71 sc=8.0
+R7.1 stormweaver: play sw_crackleshot -> e71 sc=6.0
+R7.1 stormweaver: play sw_chainvolley -> e71 sc=7.9
+R7.1 stormweaver: play ar_crouch -> ranger sc=3.7
+R7.1 stormweaver: play sw_galeshot -> e71 sc=4.3
+R7.1 stormweaver: play sparkarrow sc=2.6
+R7.1 stormweaver: play sparkarrow sc=2.6
+R7.1 stormweaver: play sparkarrow sc=2.6
+R7.2 -: STATE knockout 58/63 b0 inc1, stormweaver 59/62 b0 inc25 | Bone Bulwark 57/81 b7 {bulwark:25} [Rusty Slash 11], Moaning Wraith 35/35 {} [Soul Touch 13], Plague Nurse 33/43 {} [Stitch Up ]
+R7.2 knockout: play ko_again sc=16.7
+R7.2 knockout: play provoke sc=9.6
+R7.2 stormweaver: play sw_sparkscreen -> brawler sc=6.7
+R7.2 stormweaver: play sw_pressuredrop sc=7.7
+R7.2 stormweaver: play sw_rainshield -> brawler sc=9.3
+R7.2 stormweaver: play sw_gust sc=3.1
+R7.2 stormweaver: play ar_crouch -> brawler sc=4.1
+R7.2 stormweaver: play sparkarrow sc=2.7
+R7.2 stormweaver: play sparkarrow sc=1.6
+R7.3 -: STATE knockout 53/64 b0 inc7, stormweaver 58/62 b0 inc7 | Bone Bulwark 24/81 {} [Rising from the dead ], Moaning Wraith 30/35 {} [Chilling Splash 7], Plague Nurse 43/43 {} [Bile Splash 6]
+R7.3 knockout: play ko_turtle sc=19.2
+R7.3 knockout: play ko_gloves [kF] sc=7.6
+R7.3 knockout: play handwraps sc=2.5
+R7.3 knockout: play grit sc=1.6
+R7.3 stormweaver: play sw_sparkscreen -> ranger sc=9.7
+R7.3 stormweaver: play sw_gatheringclouds sc=6.0
+R7.3 stormweaver: play ar_crouch -> brawler sc=7.6
+R7.3 stormweaver: play sparkarrow sc=2.6
+R7.3 stormweaver: play sw_echobolt -> e71 sc=4.2
+R7.3 stormweaver: play sparkarrow sc=2.6
+R7.3 stormweaver: play sw_gust sc=2.0
+R7.3 stormweaver: play ar_crouch -> brawler sc=5.2
+R7.3 stormweaver: play sparkarrow sc=2.6
+R7.4 -: STATE knockout 53/64 b0 inc8, stormweaver 56/62 b0 inc1 | Bone Bulwark 11/81 {} [Bone Bash 12], Moaning Wraith 28/35 {} [Wail ], Plague Nurse 31/43 {} [Stitch Up ]
+R7.4 knockout: play ko_turtle sc=7.9
+R7.4 knockout: play ironjaw sc=0.8
+R7.4 stormweaver: play sw_pressuredrop sc=6.5
+R7.4 stormweaver: play sw_crackleshot -> e71 sc=6.1
+R7.4 stormweaver: play sw_rainshield -> brawler sc=8.1
+R7.4 stormweaver: play sw_crackleshot -> e71 sc=3.8
+R7.4 stormweaver: play sw_galeshot -> e71 sc=2.7
+R7.4 stormweaver: play sparkarrow sc=1.6
+R7.4 stormweaver: play sparkarrow sc=1.6
+R7.4 stormweaver: play sparkarrow sc=1.6
+R7.4 stormweaver: play sparkarrow sc=1.6
+R7.5 -: STATE knockout 52/64 b0 inc7, stormweaver 55/62 b0 inc0 | Moaning Wraith 22/35 {} [Soul Touch 13], Plague Nurse 43/43 {} [Stitch Up ]
+R7.5 knockout: play ko_again sc=15.7
+R7.5 knockout: play ko_turtle sc=14.2
+R7.5 knockout: play mouthguard sc=5.2
+R7.5 stormweaver: play sw_pressuredrop sc=5.4
+R7.5 stormweaver: play sw_crackleshot -> e69 sc=4.9
+R7.5 stormweaver: play ar_crouch -> brawler sc=7.4
+R7.5 stormweaver: play sw_gust sc=2.0
+R7.5 stormweaver: play sw_galeshot -> e69 sc=3.7
+R7.5 stormweaver: play sparkarrow sc=1.6
+R7.5 stormweaver: play sparkarrow sc=1.6
+R7.5 stormweaver: play sparkarrow sc=1.6
+R7.5 knockout: pick ko_skin
+R7.5 stormweaver: pick sw_calllightning
+R8.5 -: event anomaly n1 buttons 1 phase event
+R8.5 -: event anomaly n2 buttons 54 phase event
+R8.5 -: event anomaly n3 buttons 54 phase event
+R8.5 -: event anomaly n4 buttons 54 phase event
+R8.5 -: event anomaly n5 buttons 54 phase event
+R8.5 -: event anomaly n6 buttons 41 phase event
+R8.5 -: event anomaly n7 buttons 41 phase event
+R8.5 -: event anomaly n8 buttons 41 phase event
+R8.5 -: event anomaly n9 buttons 27 phase event
+R8.5 -: event anomaly n10 buttons 27 phase event
+R8.5 -: event anomaly n11 buttons 25 phase event
+R8.5 -: event anomaly n12 buttons 25 phase event
+R8.5 -: event anomaly n13 buttons 24 phase event
+R8.5 -: event anomaly n14 buttons 23 phase event
+R8.5 -: event anomaly n15 buttons 23 phase event
+R8.5 -: event anomaly n16 buttons 23 phase event
+R8.5 -: event anomaly n17 buttons 22 phase event
+R8.5 -: event anomaly n18 buttons 22 phase event
+R8.5 -: event anomaly n19 buttons 22 phase event
+R8.5 -: event anomaly n20 buttons 21 phase event
+R8.5 -: event anomaly n21 buttons 21 phase event
+R8.5 -: event anomaly n22 buttons 20 phase event
+R8.5 -: event anomaly n23 buttons 19 phase event
+R8.5 -: event anomaly n24 buttons 19 phase event
+R8.5 -: event anomaly n25 buttons 18 phase event
+R8.5 -: event anomaly n26 buttons 18 phase event
+R8.5 -: event anomaly n27 buttons 17 phase event
+R8.5 -: event anomaly n28 buttons 16 phase event
+R8.5 -: event anomaly n29 buttons 16 phase event
+R8.5 -: event anomaly n30 buttons 15 phase event
+R8.5 -: event anomaly n31 buttons 15 phase event
+R8.5 -: event anomaly n32 buttons 15 phase event
+R8.5 -: event anomaly n33 buttons 15 phase event
+R8.5 -: event anomaly n34 buttons 15 phase event
+R8.5 -: event anomaly n35 buttons 15 phase event
+R8.5 -: event anomaly n36 buttons 15 phase event
+R8.5 -: event anomaly n37 buttons 13 phase event
+R8.5 -: event anomaly n38 buttons 11 phase event
+R8.5 -: event anomaly n39 buttons 10 phase event
+R8.5 -: event anomaly n40 buttons 10 phase event
+R9.1 -: STATE knockout 62/65 b0 inc0, stormweaver 55/62 b0 inc30 | Vampire Lord 233/233 {} [Drain Bite 30]
+R9.1 knockout: play ko_again sc=16.7
+R9.1 knockout: play provoke sc=12.8
+R9.1 stormweaver: play sw_stormrhythm sc=6.9
+R9.1 stormweaver: play sw_sparkscreen -> brawler sc=8.1
+R9.1 stormweaver: play sw_pressuredrop sc=11.7
+R9.1 stormweaver: play sw_rainshield -> brawler sc=7.3
+R9.1 stormweaver: play sparkarrow sc=5.1
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.2 -: STATE knockout 42/65 b0 inc32, stormweaver 55/62 b0 inc33 | Vampire Lord 201/233 {} [Blood Feast 11]
+R9.2 knockout: play mouthguard sc=35.4
+R9.2 knockout: play provoke sc=13.0
+R9.2 knockout: play grit sc=5.9
+R9.2 knockout: play handwraps sc=2.5
+R9.2 stormweaver: play sw_crackleshot -> e91 sc=8.1
+R9.2 stormweaver: play sw_gatheringclouds sc=8.8
+R9.2 stormweaver: play sw_galeshot -> e91 sc=10.7
+R9.2 stormweaver: play sw_chainvolley -> e91 sc=4.3
+R9.2 stormweaver: play ar_scoutahead sc=4.1
+R9.2 stormweaver: play sw_gust sc=5.6
+R9.2 stormweaver: play sparkarrow sc=5.1
+R9.2 stormweaver: play sw_gust sc=4.5
+R9.2 stormweaver: play sparkarrow sc=5.1
+R9.2 stormweaver: play sparkarrow sc=2.6
+R9.2 stormweaver: play sparkarrow sc=2.6
+R9.3 -: STATE knockout 28/65 b0 inc0, stormweaver 22/62 b0 inc0 | Vampire Lord 145/233 {} [Bat Swarm ]
+R9.3 knockout: play ko_again sc=10.3
+R9.3 knockout: play ko_turtle sc=7.0
+R9.3 knockout: play grit sc=2.1
+R9.3 stormweaver: play sw_galeshot -> e91 sc=5.8
+R9.3 stormweaver: play sw_pressuredrop sc=7.9
+R9.3 stormweaver: play sw_rainshield -> ranger sc=6.3
+R9.3 stormweaver: play sparkarrow sc=5.1
+R9.3 stormweaver: play sparkarrow sc=2.6
+R9.3 stormweaver: play sw_gust sc=2.0
+R9.3 stormweaver: play sw_crackleshot -> e91 sc=6.8
+R9.3 stormweaver: play sparkarrow sc=2.6
+R9.3 stormweaver: play ar_crouch -> ranger sc=1.0
+R9.3 stormweaver: play sparkarrow sc=2.6
+R9.4 -: STATE knockout 38/66 b0 inc15, stormweaver 22/62 b0 inc0 | Vampire Lord 66/233 {poison:3} [Drink Deep 26]
+R9.4 knockout: play ko_hitme sc=5.7
+R9.4 knockout: play handwraps sc=2.5
+R9.4 knockout: play mouthguard sc=9.9
+R9.4 knockout: play grit sc=2.1
+R9.4 stormweaver: play sw_sparkscreen -> brawler sc=7.5
+R9.4 stormweaver: play sw_echobolt -> e91 sc=5.4
+R9.4 stormweaver: play sw_gatheringclouds sc=6.2
+R9.4 stormweaver: play sparkarrow sc=2.6
+R9.4 stormweaver: play sparkarrow sc=2.6
+R9.4 stormweaver: play sw_gust sc=2.0
+R9.4 stormweaver: play sw_rainshield -> brawler sc=5.3
+R9.4 stormweaver: play ar_scoutahead sc=5.2
+R9.4 stormweaver: play sparkarrow sc=2.6
+R9.5 -: STATE knockout 32/66 b0 inc17, stormweaver 22/62 b0 inc0 | Vampire Lord 111/233 {poison:2 strength:1} [Drain Bite 30]
+R9.5 knockout: play ko_turtle sc=20.3
+R9.5 knockout: play ko_turtle sc=6.2
+R9.5 knockout: play handwraps sc=2.5
+R9.5 knockout: play ironjaw sc=0.8
+R9.5 stormweaver: play sw_crackleshot -> e91 sc=8.0
+R9.5 stormweaver: play sw_galeshot -> e91 sc=5.9
+R9.5 stormweaver: play sw_gatheringclouds sc=11.2
+R9.5 stormweaver: play sw_pressuredrop sc=5.6
+R9.5 stormweaver: play sparkarrow sc=2.6
+R9.5 stormweaver: play sparkarrow sc=2.6
+R9.5 stormweaver: play sparkarrow sc=2.6
+R9.5 stormweaver: play sw_gust sc=2.0
+R9.5 stormweaver: play sw_chainvolley -> e91 sc=9.9
+R9.5 stormweaver: play sparkarrow sc=2.6
+R9.6 -: STATE knockout 17/66 b0 inc21, stormweaver 22/62 b0 inc39 | Vampire Lord 51/233 {poison:1 strength:1} [Blood Feast 11]
+R9.6 knockout: play ko_again sc=16.7
+R9.6 knockout: play grit sc=1.6
+R9.6 knockout: play grit sc=1.6
+R9.6 stormweaver: play ar_crouch -> brawler sc=11.2
+R9.6 stormweaver: play sw_sparkscreen -> brawler sc=13.7
+R9.6 stormweaver: play sw_rainshield -> brawler sc=17.2
+R9.6 stormweaver: play sw_echobolt -> e91 sc=4.2
+R9.6 stormweaver: play sparkarrow sc=2.6
+R9.6 stormweaver: play sparkarrow sc=2.6
+R9.6 stormweaver: play sw_gust sc=2.0
+R9.6 stormweaver: play ar_scoutahead sc=5.2
+R9.6 stormweaver: play sparkarrow sc=2.6
+R9.6 stormweaver: play sw_gust sc=2.0
+R9.7 knockout: pick ko_nails
+R9.7 stormweaver: skip reward 
+R10.1 -: STATE knockout 6/67 b0 inc28, stormweaver 16/62 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 knockout: play ko_again sc=16.7
+R10.1 knockout: play provoke sc=3.4
+R10.1 stormweaver: play sw_sparkscreen -> brawler sc=6.1
+R10.1 stormweaver: play sw_chainvolley -> e114 sc=6.6
+R10.1 stormweaver: play sw_rainshield -> brawler sc=9.3
+R10.1 stormweaver: play sw_echobolt -> e114 sc=5.3
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.2 -: STATE knockout DEAD, stormweaver 16/62 b0 inc20 | Malgrath, the Hollow King 283/309 {decree:1} [Dread Command 20]
+R10.2 stormweaver: play sw_stormrhythm sc=7.4
+R10.2 stormweaver: play sw_galeshot -> e114 sc=8.4
+R10.2 stormweaver: play sw_gust sc=8.1
+R10.2 stormweaver: play sparkarrow sc=5.1
+R10.2 stormweaver: play sw_gatheringclouds sc=7.6
+R10.2 stormweaver: play sparkarrow sc=5.1
+R10.2 stormweaver: play sw_gust sc=4.5
+R10.2 stormweaver: play sw_crackleshot -> e114 sc=13.0
+R10.2 stormweaver: play ar_scoutahead sc=4.1
+R10.2 stormweaver: play sparkarrow sc=2.6
+R10.2 stormweaver: play sparkarrow sc=2.6

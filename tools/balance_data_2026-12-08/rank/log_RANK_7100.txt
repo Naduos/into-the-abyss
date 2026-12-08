@@ -1,0 +1,148 @@
+R1.1 -: STATE barbarian 70/70 b0 inc0, deadeye 62/62 b0 inc0 | Deep Delver Hexer 29/29 {} [Mine Gas ], Golem Shaper 25/25 {} [Shape Pebble ]
+R1.1 barbarian: play recklessswing sc=9.6
+R1.1 barbarian: play axecleave sc=8.6
+R1.1 barbarian: play axecleave sc=20.1
+R1.1 barbarian: play axecleave sc=7.4
+R1.1 barbarian: play bloodfeast sc=2.5
+R1.1 deadeye: play de_tagshot -> e22 sc=12.8
+R1.1 deadeye: play ar_loosearrow -> e22 sc=6.5
+R1.1 deadeye: play de_steadyshot -> e22 sc=261.7
+R1.1 barbarian: pick recklessswing
+R1.1 deadeye: pick de_ghillie
+R2.1 -: event armory n1 buttons 3 phase event
+R2.1 -: event armory n2 buttons 3 phase event
+R3.1 -: STATE barbarian 70/70 b0 inc10, deadeye 62/62 b0 inc10 | Granite Titan 197/197 {} [Earthquake 10]
+R3.1 barbarian: play braceyourself sc=10.5
+R3.1 barbarian: play deepwound sc=7.1
+R3.1 barbarian: play axecleave sc=4.5
+R3.1 barbarian: play axecleave sc=4.4
+R3.1 deadeye: play de_huntfocus sc=11.8
+R3.1 deadeye: play de_ghillie -> ranger sc=10.1
+R3.1 deadeye: play ar_loosearrow -> e28 sc=3.2
+R3.2 -: STATE barbarian 70/70 b0 inc32, deadeye 62/62 b0 inc0 | Granite Titan 174/197 {bleed:3 mark:8} [Titan Fist 22]
+R3.2 barbarian: play recklessswing sc=16.1
+R3.2 barbarian: play braceyourself sc=12.8
+R3.2 barbarian: play axecleave sc=6.4
+R3.2 barbarian: play savageroar sc=5.0
+R3.2 deadeye: play de_tagshot -> e28 sc=9.3
+R3.2 deadeye: play ar_crouch -> knight sc=9.8
+R3.2 deadeye: play de_overwatch -> knight sc=9.7
+R3.2 deadeye: play ar_crouch -> knight sc=8.0
+R3.2 deadeye: play de_spotglass -> e28 sc=7.5
+R3.2 deadeye: play de_steadyshot -> e28 sc=11.4
+R3.3 -: STATE barbarian 57/70 b0 inc0, deadeye 57/62 b0 inc0 | Granite Titan 115/197 {bleed:2 mark:31} [Stone Skin ]
+R3.3 barbarian: play recklessswing sc=13.0
+R3.3 barbarian: play recklessswing sc=21.6
+R3.3 barbarian: play axecleave sc=16.5
+R3.3 deadeye: play de_tagshot -> e28 sc=11.2
+R3.3 deadeye: play ar_loosearrow -> e28 sc=9.5
+R3.3 deadeye: play de_overwatch -> knight sc=2.7
+R3.3 deadeye: play de_lightfeet -> knight sc=1.2
+R3.4 -: STATE barbarian 49/70 b0 inc11, deadeye 57/62 b0 inc11 | Granite Titan 36/197 b26 {bleed:1 mark:49} [Earthquake 10]
+R3.4 barbarian: play braceyourself sc=15.0
+R3.4 barbarian: play deepwound sc=12.0
+R3.4 barbarian: play axecleave sc=8.7
+R3.4 deadeye: play de_finishing -> e28 sc=295.6
+R3.4 barbarian: pick brutaldrag
+R3.4 deadeye: pick de_piercinground
+R4.4 -: event mine n1 buttons 1 phase event
+R4.4 -: event mine n2 buttons 0 phase event
+R4.4 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R5.4 -: event guild n1 buttons 5 phase event
+R5.4 -: event guild n2 buttons 5 phase event
+R5.4 -: event guild n3 buttons 2 phase event
+R5.4 -: event guild n4 buttons 2 phase event
+R5.4 -: event guild n5 buttons 5 phase event
+R5.4 -: event guild n6 buttons 4 phase event
+R5.4 -: event guild n7 buttons 2 phase event
+R5.4 -: event guild n8 buttons 1 phase event
+R5.4 -: event guild n9 buttons 1 phase event
+R5.4 -: event guild n10 buttons 0 phase event
+R5.4 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R6.1 -: STATE barbarian 56/70 b0 inc32, deadeye 62/62 b0 inc5 | Dwarf Slayer 94/94 {} [Axe Cleave 20], Lichen Golem 50/50 {} [Pebble Splash 8]
+R6.1 barbarian: play savageroar sc=17.2
+R6.1 barbarian: play recklessswing sc=15.8
+R6.1 barbarian: play deepwound sc=12.1
+R6.1 barbarian: play axecleave sc=9.4
+R6.1 barbarian: play recklessswing sc=5.0
+R6.1 deadeye: play ar_crouch -> knight sc=14.0
+R6.1 deadeye: play de_spotglass -> e33 sc=9.5
+R6.1 deadeye: play de_piercinground -> e33 sc=8.7
+R6.1 deadeye: play ar_loosearrow -> e33 sc=4.3
+R6.1 deadeye: play ar_loosearrow -> e33 sc=4.3
+R6.2 -: STATE barbarian 26/70 b0 inc23, deadeye 58/62 b0 inc0 | Dwarf Slayer 10/94 {bleed:3} [Axe Cleave 20], Lichen Golem 50/50 {} [Lichen Salve ]
+R6.2 barbarian: play axecleave sc=126.8
+R6.2 barbarian: play axecleave sc=14.6
+R6.2 barbarian: play bloodfeast sc=12.9
+R6.2 deadeye: play de_huntfocus sc=11.8
+R6.2 deadeye: play de_steadyshot -> e34 sc=4.4
+R6.2 deadeye: play de_overwatch -> knight sc=1.5
+R6.3 -: STATE barbarian 29/70 b0 inc5, deadeye 53/62 b0 inc9 | Lichen Golem 45/50 {mark:8} [Pebble Splash 8]
+R6.3 barbarian: play brutaldrag -> e34 sc=29.7
+R6.3 barbarian: play deepwound sc=23.3
+R6.3 barbarian: play axecleave sc=289.6
+R6.3 barbarian: pick carnage
+R6.3 deadeye: pick de_spotglass
+R7.1 -: STATE barbarian 29/70 b0 inc25, deadeye 53/62 b0 inc0 | Granite Sentinel 73/73 {} [Bedrock ], Avalanche Golem 71/71 {} [Avalanche 15], Dwarf Slayer 65/65 {} [Axe Cleave 13], Obsidian Hexstone 40/40 {} [Cursed Shard ], Runesmith Cleric 29/29 {} [Hammer Tap 7]
+R7.1 barbarian: play braceyourself sc=45.7
+R7.1 barbarian: play deepwound sc=16.1
+R7.1 barbarian: play axecleave sc=13.4
+R7.1 barbarian: play recklessswing sc=2.6
+R7.1 deadeye: play de_ghillie -> knight sc=43.3
+R7.1 deadeye: play de_tagshot -> e42 sc=13.5
+R7.1 deadeye: play de_huntfocus sc=11.3
+R7.2 -: STATE barbarian 24/70 b0 inc23, deadeye 53/62 b0 inc10 | Granite Sentinel 16/73 b5 {bleed:3 mark:18 bulwark:30} [Stone Wall ], Avalanche Golem 71/71 {} [Pummel 7], Dwarf Slayer 65/65 {} [Hurl Axe 10], Obsidian Hexstone 40/40 {} [Shadow Quake 6], Runesmith Cleric 29/29 {} [Rune Burst 5]
+R7.2 barbarian: play bloodfeast sc=42.1
+R7.2 barbarian: play carnage sc=29.2
+R7.2 barbarian: play axecleave sc=21.3
+R7.2 deadeye: play de_lightfeet -> knight sc=21.9
+R7.2 deadeye: play de_overwatch -> knight sc=20.5
+R7.2 deadeye: play de_spotglass -> e41 sc=5.6
+R7.2 deadeye: play ar_crouch -> knight sc=16.5
+R7.2 deadeye: play de_piercinground -> e41 sc=4.5
+R7.2 deadeye: play ar_loosearrow -> e41 sc=2.3
+R7.3 -: STATE barbarian 20/70 b0 inc27, deadeye 38/62 b0 inc0 | Avalanche Golem 28/71 {mark:8} [Avalanche 15], Dwarf Slayer 51/65 {} [Axe Cleave 13], Obsidian Hexstone 26/40 {} [Obsidian Bolt 10], Runesmith Cleric 15/29 {} [Hearth Blessing ]
+R7.3 barbarian: play carnage sc=102.2
+R7.3 barbarian: play braceyourself sc=39.3
+R7.3 deadeye: play de_finishing -> e40 sc=20.3
+R7.3 deadeye: play de_overwatch -> knight sc=15.1
+R7.3 deadeye: play de_tagshot -> e43 sc=11.5
+R7.3 deadeye: play de_spotglass -> e43 sc=7.5
+R7.3 deadeye: play de_lightfeet -> knight sc=14.5
+R7.3 deadeye: play ar_loosearrow -> e43 sc=7.2
+R7.4 -: STATE barbarian 20/70 b0 inc11, deadeye 38/62 b0 inc9 | Dwarf Slayer 29/65 {mark:23} [Hurl Axe 10], Obsidian Hexstone 17/40 {} [Shadow Quake 6]
+R7.4 barbarian: play recklessswing sc=75.9
+R7.4 barbarian: play axecleave sc=307.5
+R7.4 barbarian: pick bloodletter
+R7.4 deadeye: pick de_deadlyprec
+R8.1 -: STATE barbarian 16/70 b0 inc33, deadeye 38/62 b0 inc12 | Deep Delver Hexer 37/37 {} [Mine Gas ], Grimhorn 209/209 {mounted:1} [Trample 25], Brann Frostbeard 89/89 {} [Spot Prey 12]
+R8.1 barbarian: play brutaldrag -> e50 sc=54.5
+R8.1 barbarian: play recklessswing sc=35.4
+R8.1 barbarian: play axecleave sc=29.7
+R8.1 barbarian: play axecleave sc=28.4
+R8.1 deadeye: play de_deadlyprec -> e48 sc=13.4
+R8.1 deadeye: play de_huntfocus sc=11.3
+R8.1 deadeye: play de_tagshot -> e48 sc=11.5
+R8.2 -: STATE barbarian DEAD, deadeye 26/62 b0 inc32 | Grimhorn 89/209 {mounted:1 mark:18} [Tusk Sweep 16], Brann Frostbeard 89/89 {} [Spear Toss 16]
+R8.2 deadeye: play ar_crouch -> ranger sc=22.1
+R8.2 deadeye: play ar_crouch -> ranger sc=35.5
+R8.2 deadeye: play de_piercinground -> e48 sc=19.4
+R8.2 deadeye: play de_spotglass -> e48 sc=7.5
+R8.2 deadeye: play ar_loosearrow -> e48 sc=6.2
+R8.3 -: STATE barbarian DEAD, deadeye 1/62 b0 inc0 | Grimhorn 48/209 {mounted:1 mark:13} [Bellow ], Brann Frostbeard 84/89 {} [War Horn ]
+R8.3 deadeye: play de_spotglass -> e48 sc=7.6
+R8.3 deadeye: play de_tagshot -> e48 sc=19.7
+R8.3 deadeye: play de_finishing -> e48 sc=30.2
+R8.3 deadeye: play ar_loosearrow -> e49 sc=4.3
+R8.3 deadeye: play de_lightfeet -> ranger sc=1.2
+R8.4 -: STATE barbarian DEAD, deadeye 1/62 b0 inc51 | Grimhorn 1/209 b25 {mounted:1 mark:36 strength:1} [Trample 25], Brann Frostbeard 78/89 b11 {strength:1} [Spot Prey 12]
+R8.4 deadeye: play de_piercinground -> e48 sc=66.6
+R8.4 deadeye: play de_spotglass -> e49 sc=7.5
+R8.4 deadeye: play ar_loosearrow -> e49 sc=7.0
+R8.4 deadeye: play de_overwatch -> ranger sc=2.0
+R8.5 -: STATE barbarian DEAD, deadeye 1/62 b0 inc21 | Brann Frostbeard 78/89 {strength:3 vulnerable:1 mark:13} [Spear Toss 16]
+R8.5 deadeye: play de_deadlyprec -> e49 sc=22.4
+R8.5 deadeye: play de_finishing -> e49 sc=10.2
+R8.5 deadeye: play de_lightfeet -> ranger sc=9.1
+R8.5 deadeye: play ar_crouch -> ranger sc=10.1
+R8.5 deadeye: play de_steadyshot -> e49 sc=7.4

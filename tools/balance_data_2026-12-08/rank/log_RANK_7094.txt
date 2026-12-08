@@ -1,0 +1,324 @@
+R1.1 -: STATE celestial 68/68 b0 inc10, popidol 60/60 b0 inc0 | Rotting Crossbowman 32/32 {} [Bolt 9], Bat Matriarch 27/27 {} [Call the Swarm ]
+R1.1 popidol: play sghighnote -> e22 sc=6.6
+R1.1 popidol: play sgpose -> mage sc=4.9
+R1.1 popidol: play sgcatchyhook -> e22 sc=3.3
+R1.1 popidol: play sgwarmup sc=2.2
+R1.1 popidol: play sgglitter sc=4.3
+R1.1 celestial: play holyspark -> e22 sc=6.5
+R1.1 celestial: play holyspark -> e22 sc=6.5
+R1.1 celestial: play manabarrier -> mage sc=4.4
+R1.2 -: STATE celestial 68/68 b0 inc13, popidol 60/60 b0 inc14 | Rotting Crossbowman 3/32 {} [Heavy Bolt 9], Bat Matriarch 24/27 {} [Screech 3], Vampire Bat 12/12 {c3summon:1} [Swoop 5]
+R1.2 popidol: play sghighnote -> e22 sc=54.8
+R1.2 popidol: play sgpose -> singer sc=7.0
+R1.2 popidol: play sgfanwall -> singer sc=4.4
+R1.2 popidol: play sgwarmup sc=2.2
+R1.2 popidol: play sghighnote -> e21 sc=6.3
+R1.2 celestial: play sacredflame -> e21 sc=8.1
+R1.2 celestial: play starlit -> mage sc=6.1
+R1.2 celestial: play manabarrier -> mage sc=3.6
+R1.2 celestial: play guidinglight sc=2.8
+R1.2 celestial: play sacredflame -> e21 sc=4.6
+R1.3 -: STATE celestial 68/68 b0 inc3, popidol 60/60 b0 inc6 | Bat Matriarch 2/27 {} [Screech 3], Vampire Bat 12/12 {c3summon:1} [Blood Bite 3]
+R1.3 popidol: play sgglitter sc=308.2
+R1.3 celestial: pick shatteredgrace
+R1.3 popidol: pick sgbigreveal
+R2.3 -: event arena n1 buttons 3 phase event
+R2.1 -: STATE celestial 68/68 b0 inc18, popidol 60/60 b0 inc3 | Phantom Shade 44/44 {} [Haunt 10], Plague Nurse 35/35 {} [Bile Splash 5]
+R2.1 popidol: play sghighnote -> e29 sc=10.7
+R2.1 popidol: play sgpose -> mage sc=7.6
+R2.1 popidol: play sgpose -> mage sc=6.0
+R2.1 popidol: play sgglitter sc=4.3
+R2.1 popidol: play sgdancestep sc=3.4
+R2.1 celestial: play holyspark -> e29 sc=7.1
+R2.1 celestial: play sacredflame -> e29 sc=5.9
+R2.1 celestial: play starlit -> mage sc=4.4
+R2.1 celestial: play guidinglight sc=1.6
+R2.1 celestial: play shatteredgrace sc=6.6
+R2.2 -: STATE celestial 65/68 b0 inc7, popidol 60/60 b0 inc14 | Phantom Shade 18/44 {intangible:1} [Soul Rend 4], Plague Nurse 32/35 {} [Bile Splash 5]
+R2.2 popidol: play sgfanwall -> mage sc=9.2
+R2.2 popidol: play sgcatchyhook -> e30 sc=5.5
+R2.2 popidol: play sgwarmup sc=3.3
+R2.2 popidol: play sghighnote -> e30 sc=4.3
+R2.2 celestial: play holyspark -> e30 sc=31.9
+R2.2 celestial: play manabarrier -> singer sc=7.2
+R2.2 celestial: play manabarrier -> singer sc=4.4
+R2.2 celestial: play celmend -> mage sc=3.0
+R2.2 celestial: play celmend -> mage sc=5.9
+R2.3 -: STATE celestial 68/68 b0 inc12, popidol 59/60 b0 inc0 | Phantom Shade 18/44 {} [Haunt 10]
+R2.3 popidol: play sghighnote -> e29 sc=6.6
+R2.3 popidol: play sgpose -> mage sc=5.1
+R2.3 popidol: play sgpose -> mage sc=3.5
+R2.3 popidol: play sgwarmup sc=2.2
+R2.3 celestial: play holyspark -> e29 sc=8.1
+R2.3 celestial: play sacredflame -> e29 sc=281.6
+R2.3 celestial: pick c3_slowsunrise
+R2.3 popidol: pick sgmeetsplit
+R3.1 -: STATE celestial 68/68 b0 inc0, popidol 59/60 b0 inc0 | Lich King 157/157 {} [Curse of Ages ], Phylactery 39/39 {} [Holding the soul ]
+R3.1 popidol: play sghighnote -> e39 sc=10.7
+R3.1 celestial: play c3_slowsunrise -> mage sc=15.5
+R3.1 celestial: play holyspark -> e39 sc=4.6
+R3.1 celestial: play holyspark -> e39 sc=4.6
+R3.1 celestial: play shatteredgrace sc=4.5
+R3.2 -: STATE celestial 68/68 b0 inc9, popidol 59/60 b0 inc18 | Lich King 135/157 b15 {} [Soul Burst 18], Phylactery 39/39 {} [Holding the soul ]
+R3.2 popidol: play sgfanwall -> mage sc=10.6
+R3.2 popidol: play sgdancestep sc=8.2
+R3.2 popidol: play sgglitter sc=5.9
+R3.2 popidol: play sgwarmup sc=3.9
+R3.2 popidol: play sghighnote -> e40 sc=5.7
+R3.2 popidol: play sgcatchyhook -> e39 sc=2.9
+R3.2 celestial: play manabarrier -> singer sc=7.5
+R3.2 celestial: play guidinglight sc=2.8
+R3.2 celestial: play manabarrier -> singer sc=5.7
+R3.2 celestial: play starlit -> singer sc=4.4
+R3.2 celestial: play celmend -> mage sc=5.9
+R3.3 -: STATE celestial 68/68 b0 inc11, popidol 60/60 b0 inc11 | Lich King 128/157 {} [Frost Nova 11], Phylactery 32/39 {} [Holding the soul ]
+R3.3 popidol: play sgdancestep sc=7.7
+R3.3 celestial: play shatteredgrace sc=7.9
+R3.3 celestial: play sacredflame -> e39 sc=15.3
+R3.3 celestial: play celmend -> e39 sc=7.9
+R3.3 celestial: play celmend -> e39 sc=7.9
+R3.3 celestial: play manabarrier -> mage sc=5.7
+R3.4 -: STATE celestial 68/68 b0 inc0, popidol 50/60 b0 inc0 | Lich King 95/157 {witching:1} [Curse of Ages ], Phylactery 32/39 {witching:1} [Holding the soul ]
+R3.4 popidol: play sghighnote -> e39 sc=11.6
+R3.4 popidol: play sghighnote -> e39 sc=10.2
+R3.4 popidol: play sgwarmup sc=5.0
+R3.4 celestial: play starlit -> singer sc=14.8
+R3.4 celestial: play guidinglight sc=2.8
+R3.4 celestial: play holyspark -> e39 sc=8.8
+R3.4 celestial: play holyspark -> e39 sc=8.8
+R3.5 -: STATE celestial 68/68 b0 inc22, popidol 60/60 b0 inc12 | Lich King 60/157 b15 {witching:1} [Soul Burst 18], Phylactery 32/39 {witching:1} [Holding the soul ]
+R3.5 popidol: play sgglitter sc=9.3
+R3.5 popidol: play sgcatchyhook -> e40 sc=6.0
+R3.5 popidol: play sgmeetsplit sc=3.8
+R3.5 celestial: play starlit -> mage sc=12.1
+R3.5 celestial: play celmend -> e40 sc=9.1
+R3.5 celestial: play holyspark -> e40 sc=51.4
+R3.5 celestial: play holyspark -> e39 sc=11.4
+R3.5 celestial: play manabarrier -> mage sc=6.9
+R3.6 -: STATE celestial 59/68 b0 inc14, popidol 51/60 b0 inc14 | Lich King 54/157 {witching:1 vulnerable:1} [Frost Nova 11]
+R3.6 popidol: play sghighnote -> e39 sc=17.2
+R3.6 popidol: play sgpose -> singer sc=8.8
+R3.6 popidol: play sgpose -> mage sc=8.5
+R3.6 popidol: play sgdancestep sc=7.1
+R3.6 popidol: play sgwarmup sc=3.9
+R3.6 popidol: play sghighnote -> e39 sc=16.3
+R3.6 celestial: play celmend -> mage sc=15.0
+R3.6 celestial: play sacredflame -> e39 sc=25.8
+R3.6 celestial: play manabarrier -> mage sc=7.2
+R3.6 celestial: play guidinglight sc=1.6
+R3.6 celestial: play sacredflame -> e39 sc=292.9
+R3.6 celestial: pick dawnembrace
+R3.6 popidol: pick sglaser
+R4.1 -: STATE celestial 65/68 b0 inc25, popidol 55/60 b0 inc7 | Ghoul Ravager 88/88 {} [Frenzy 8], Banshee 40/40 {} [Shriek 6]
+R4.1 popidol: play sghighnote -> e60 sc=11.3
+R4.1 popidol: play sghighnote -> e60 sc=10.7
+R4.1 popidol: play sgpose -> mage sc=7.3
+R4.1 popidol: play sgglitter sc=4.3
+R4.1 popidol: play sgcatchyhook -> e60 sc=2.2
+R4.1 celestial: play starlit -> mage sc=9.6
+R4.1 celestial: play manabarrier -> mage sc=7.9
+R4.1 celestial: play holyspark -> e60 sc=4.5
+R4.1 celestial: play dawnembrace -> singer sc=1.0
+R4.2 -: STATE celestial 57/68 b0 inc25, popidol 53/60 b0 inc7 | Ghoul Ravager 55/88 {} [Frenzy 8], Banshee 37/40 {} [Shriek 6]
+R4.2 popidol: play sglaser sc=10.5
+R4.2 popidol: play sgpose -> mage sc=8.3
+R4.2 popidol: play sgwarmup sc=3.3
+R4.2 celestial: play celmend -> mage sc=10.4
+R4.2 celestial: play celmend -> singer sc=14.2
+R4.2 celestial: play sacredflame -> e60 sc=10.9
+R4.2 celestial: play manabarrier -> mage sc=7.2
+R4.2 celestial: play holyspark -> e60 sc=6.6
+R4.3 -: STATE celestial 52/68 b0 inc23, popidol 52/60 b0 inc15 | Ghoul Ravager 30/88 {} [Gore 14], Banshee 31/40 {} [Shriek 6]
+R4.3 popidol: play sgfanwall -> mage sc=14.7
+R4.3 popidol: play sghighnote -> e60 sc=11.1
+R4.3 popidol: play sghighnote -> e60 sc=6.5
+R4.3 popidol: play sgglitter sc=4.3
+R4.3 celestial: play c3_slowsunrise -> mage sc=16.0
+R4.3 celestial: play celmend -> mage sc=15.9
+R4.3 celestial: play manabarrier -> mage sc=7.2
+R4.3 celestial: play guidinglight sc=1.6
+R4.3 celestial: play holyspark -> e60 sc=9.2
+R4.4 -: STATE celestial 61/68 b0 inc50, popidol 41/60 b0 inc0 | Ghoul Ravager 7/88 {witching:1} [Rend 18], Banshee 28/40 {witching:1} [Spectral Lance 18]
+R4.4 popidol: play sglaser sc=112.7
+R4.4 popidol: play sgpose -> mage sc=5.6
+R4.4 popidol: play sgpose -> mage sc=5.1
+R4.4 popidol: play sgcatchyhook -> e59 sc=3.2
+R4.4 celestial: play sacredflame -> e59 sc=310.9
+R4.4 celestial: pick sacredflame
+R4.4 popidol: pick sglightshow
+R5.4 celestial: upgrade shatteredgrace
+R5.4 popidol: upgrade sgbigreveal
+R6.1 -: STATE celestial 61/68 b0 inc20, popidol 41/60 b0 inc0 | Grave Warden 100/100 {} [Tombstone Guard ], Blood Bat 75/75 {} [Dive 17]
+R6.1 popidol: play sglaser sc=24.8
+R6.1 popidol: play sghighnote -> e69 sc=10.6
+R6.1 popidol: play sghighnote -> e69 sc=9.5
+R6.1 celestial: play starlit -> mage sc=9.8
+R6.1 celestial: play holyspark -> e69 sc=8.4
+R6.1 celestial: play celmend -> singer sc=7.1
+R6.1 celestial: play dawnembrace -> singer sc=9.3
+R6.1 celestial: play holyspark -> e69 sc=7.6
+R6.2 -: STATE celestial 49/68 b0 inc18, popidol 54/60 b0 inc0 | Grave Warden 56/100 b14 {bulwark:20} [Groan ], Blood Bat 62/75 {} [Blood Frenzy 5]
+R6.2 popidol: play sgfanwall -> mage sc=12.1
+R6.2 popidol: play sgpose -> mage sc=6.5
+R6.2 popidol: play sgpose -> mage sc=4.8
+R6.2 celestial: play shatteredgrace sc=5.7
+R6.2 celestial: play sacredflame -> e68 sc=17.0
+R6.2 celestial: play sacredflame -> e68 sc=15.8
+R6.2 celestial: play guidinglight sc=1.6
+R6.3 -: STATE celestial 52/68 b0 inc18, popidol 54/60 b0 inc13 | Grave Warden 56/100 b8 {etaunt:1} [Rotten Claw 11], Blood Bat 28/75 {} [Blood Frenzy 5]
+R6.3 popidol: play sglightshow sc=41.8
+R6.3 popidol: play sgglitter sc=10.0
+R6.3 popidol: play sgpose -> mage sc=8.5
+R6.3 popidol: play sgcatchyhook -> e69 sc=5.2
+R6.3 celestial: play c3_slowsunrise -> mage sc=17.5
+R6.3 celestial: play celmend -> mage sc=15.0
+R6.3 celestial: play sacredflame -> e69 sc=13.7
+R6.3 celestial: play holyspark -> e69 sc=31.7
+R6.3 celestial: play manabarrier -> mage sc=6.2
+R6.4 -: STATE celestial 68/68 b0 inc24, popidol 54/60 b0 inc0 | Blood Bat 17/75 {witching:1} [Dive 17]
+R6.4 popidol: play sghighnote -> e68 sc=14.4
+R6.4 popidol: play sghighnote -> e68 sc=323.8
+R6.4 celestial: pick astralinfusion
+R6.4 popidol: pick sgblowkiss
+R7.1 -: STATE celestial 68/68 b0 inc14, popidol 58/60 b0 inc29 | Blood Bat 71/71 {} [Dive 14], Crypt Stalker 52/52 {} [Backstab 16], Moaning Wraith 43/43 {} [Soul Touch 13]
+R7.1 popidol: play sglaser sc=38.2
+R7.1 popidol: play sghighnote -> e81 sc=9.5
+R7.1 popidol: play sgfanwall -> mage sc=9.5
+R7.1 celestial: play c3_slowsunrise -> mage sc=17.0
+R7.1 celestial: play shatteredgrace sc=8.6
+R7.1 celestial: play sacredflame -> e81 sc=13.7
+R7.1 celestial: play holyspark -> e81 sc=7.5
+R7.2 -: STATE celestial 68/68 b0 inc12, popidol 29/60 b0 inc16 | Blood Bat 24/71 {} [Blood Frenzy 4], Crypt Stalker 39/52 {} [Backstab 16], Moaning Wraith 30/43 {} [Wail ]
+R7.2 popidol: play sgblowkiss -> e80 sc=24.7
+R7.2 popidol: play sgpose -> singer sc=12.8
+R7.2 popidol: play sgpose -> singer sc=10.7
+R7.2 celestial: play celmend -> singer sc=10.7
+R7.2 celestial: play starlit -> singer sc=16.0
+R7.2 celestial: play holyspark -> e81 sc=7.5
+R7.2 celestial: play manabarrier -> mage sc=6.0
+R7.3 -: STATE celestial 68/68 b0 inc12, popidol 40/60 b0 inc21 | Blood Bat 15/71 {} [Impale 12], Crypt Stalker 39/52 {} [Grave Daggers 5], Moaning Wraith 30/43 {} [Wail ]
+R7.3 popidol: play sglightshow sc=57.3
+R7.3 popidol: play sghighnote -> e81 sc=13.8
+R7.3 popidol: play sgcatchyhook -> e81 sc=47.1
+R7.3 popidol: play sgglitter sc=5.5
+R7.3 celestial: play celmend -> singer sc=15.5
+R7.3 celestial: play sacredflame -> e80 sc=10.8
+R7.3 celestial: play manabarrier -> singer sc=6.8
+R7.3 celestial: play dawnembrace -> e80 sc=3.5
+R7.3 celestial: play guidinglight sc=1.6
+R7.4 -: STATE celestial 68/68 b0 inc10, popidol 50/60 b0 inc26 | Crypt Stalker 10/52 {witching:1} [Backstab 16], Moaning Wraith 23/43 {witching:1} [Chilling Splash 7]
+R7.4 popidol: play sgblowkiss -> e80 sc=21.4
+R7.4 popidol: play sgglitter sc=11.1
+R7.4 popidol: play sgpose -> singer sc=9.7
+R7.4 popidol: play sgdancestep sc=7.7
+R7.4 celestial: play starlit -> singer sc=15.6
+R7.4 celestial: play dawnembrace -> e80 sc=41.7
+R7.4 celestial: play celmend -> e82 sc=9.7
+R7.4 celestial: play manabarrier -> mage sc=5.8
+R7.5 -: STATE celestial 68/68 b0 inc16, popidol 56/60 b0 inc0 | Moaning Wraith 7/43 {witching:1} [Soul Touch 13]
+R7.5 popidol: play sglaser sc=303.4
+R7.5 celestial: pick wrathjudg
+R7.5 popidol: pick sgextset
+R8.1 -: STATE celestial 68/68 b0 inc0, popidol 56/60 b0 inc14 | Phantom Duelist 224/224 {exposed:1} [Riposte 14]
+R8.1 popidol: play sglightshow sc=19.4
+R8.1 popidol: play sgpose -> singer sc=6.2
+R8.1 popidol: play sgblowkiss -> e89 sc=4.1
+R8.1 popidol: play sgwarmup sc=2.2
+R8.1 celestial: play shatteredgrace sc=5.8
+R8.1 celestial: play celmend -> e89 sc=10.1
+R8.2 -: STATE celestial 63/68 b0 inc21, popidol 56/60 b0 inc0 | Phantom Duelist 208/224 b25 {weak:1 intangible:1 enGarde:1} [Flurry 10]
+R8.2 popidol: play sgfanwall -> mage sc=10.6
+R8.2 popidol: play sgdancestep sc=0.7
+R8.2 popidol: play sghighnote -> e89 sc=1.0
+R8.2 celestial: play c3_slowsunrise -> singer sc=18.0
+R8.2 celestial: play starlit -> mage sc=9.9
+R8.2 celestial: play dawnembrace -> singer sc=10.2
+R8.3 -: STATE celestial 56/68 b0 inc0, popidol 60/60 b0 inc14 | Phantom Duelist 208/224 {exposed:1} [Riposte 14]
+R8.3 popidol: play sglaser sc=51.2
+R8.3 popidol: play sghighnote -> e89 sc=16.7
+R8.3 popidol: play sgcatchyhook -> e89 sc=9.5
+R8.3 popidol: play sgpose -> singer sc=5.1
+R8.3 celestial: play holyspark -> e89 sc=10.5
+R8.3 celestial: play manabarrier -> singer sc=7.5
+R8.3 celestial: play sacredflame -> e89 sc=6.1
+R8.3 celestial: play sacredflame -> e89 sc=6.1
+R8.3 celestial: play manabarrier -> singer sc=3.6
+R8.4 -: STATE celestial 61/68 b0 inc36, popidol 60/60 b0 inc19 | Phantom Duelist 57/224 b25 {intangible:1 witching:1 enGarde:1} [Lunge 31]
+R8.4 popidol: play sgfanwall -> mage sc=16.6
+R8.4 popidol: play sgpose -> mage sc=9.8
+R8.4 popidol: play sgwarmup sc=4.5
+R8.4 celestial: play starlit -> mage sc=16.5
+R8.4 celestial: play shatteredgrace sc=5.7
+R8.4 celestial: play guidinglight sc=3.3
+R8.5 -: STATE celestial 48/68 b0 inc0, popidol 48/60 b0 inc17 | Phantom Duelist 57/224 {witching:1 exposed:1} [Riposte 14]
+R8.5 popidol: play sglightshow sc=23.6
+R8.5 popidol: play sghighnote -> e89 sc=16.7
+R8.5 popidol: play sgpose -> singer sc=8.5
+R8.5 celestial: play wrathjudg -> e89 sc=18.5
+R8.5 celestial: play celmend -> mage sc=16.5
+R8.5 celestial: play holyspark -> e89 sc=300.4
+R8.5 celestial: pick celestialbond
+R8.5 popidol: pick sgsolo
+R9.5 popidol: upgrade sgmeetsplit
+R10.1 -: STATE celestial 68/68 b0 inc28, popidol 52/60 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 popidol: play sglaser sc=15.5
+R10.1 popidol: play sgfanwall -> mage sc=9.2
+R10.1 popidol: play sgsolo sc=4.5
+R10.1 celestial: play starlit -> singer sc=8.9
+R10.1 celestial: play holyspark -> e102 sc=8.8
+R10.1 celestial: play manabarrier -> mage sc=6.7
+R10.1 celestial: play celmend -> singer sc=5.1
+R10.1 celestial: play dawnembrace -> mage sc=5.9
+R10.2 -: STATE celestial 54/68 b0 inc20, popidol 60/60 b0 inc0 | Malgrath, the Hollow King 278/309 {decree:1} [Dread Command 20]
+R10.2 popidol: play sglightshow sc=30.0
+R10.2 popidol: play sghighnote -> e102 sc=10.5
+R10.2 popidol: play sgglitter sc=3.3
+R10.2 celestial: play wrathjudg -> e102 sc=18.6
+R10.2 celestial: play c3_slowsunrise -> mage sc=14.6
+R10.2 celestial: play shatteredgrace sc=10.0
+R10.3 -: STATE celestial 56/68 b0 inc13, popidol 60/60 b0 inc13 | Malgrath, the Hollow King 235/309 {decree:1} [Royal Execution 13]
+R10.3 popidol: play sghighnote -> e102 sc=9.1
+R10.3 popidol: play sgpose -> singer sc=7.4
+R10.3 popidol: play sgdancestep sc=7.0
+R10.3 popidol: play sgcatchyhook -> e102 sc=5.2
+R10.3 celestial: play celmend -> mage sc=15.5
+R10.3 celestial: play sacredflame -> e107 sc=14.8
+R10.3 celestial: play manabarrier -> mage sc=7.5
+R10.3 celestial: play guidinglight sc=1.6
+R10.4 -: STATE celestial 48/68 b0 inc40, popidol 53/60 b0 inc40 | Malgrath, the Hollow King 206/309 {decree:1 strength:3 decree2:1 witching:1} [Hellfire 13], Herald of the Crown 23/38 {c3summon:1 witching:1} [Dark Ward ], Herald of the Crown 33/33 {c3summon:1 witching:1} [Dark Ward ]
+R10.4 popidol: play sgblowkiss -> e102 sc=103.8
+R10.4 popidol: play sgfanwall -> mage sc=15.3
+R10.4 popidol: play sgdancestep sc=10.1
+R10.4 popidol: play sgwarmup sc=3.4
+R10.4 popidol: play sgglitter sc=17.6
+R10.4 celestial: play starlit -> mage sc=11.8
+R10.4 celestial: play holyspark -> e102 sc=8.7
+R10.4 celestial: play sacredflame -> e107 sc=7.6
+R10.5 -: STATE celestial 34/68 b0 inc49, popidol 24/60 b0 inc40 | Malgrath, the Hollow King 191/309 {decree:1 strength:3 decree2:1 witching:1} [Molten Cleave 33], Herald of the Crown 9/38 b6 {c3summon:1 witching:1 strength:1} [Hellsparks 3], Herald of the Crown 27/33 b6 {c3summon:1 witching:1 strength:1} [Fire Bolt 7]
+R10.5 popidol: play sglightshow sc=131.4
+R10.5 popidol: play sglaser sc=111.7
+R10.5 popidol: play sghighnote -> e106 sc=86.6
+R10.5 popidol: play sghighnote -> e102 sc=10.4
+R10.5 celestial: play celmend -> mage sc=30.6
+R10.5 celestial: play shatteredgrace sc=17.6
+R10.5 celestial: play holyspark -> e102 sc=17.8
+R10.5 celestial: play astralremedy -> mage sc=7.6
+R10.5 celestial: play guidinglight sc=2.8
+R10.5 celestial: play dawnembrace -> e102 sc=7.5
+R10.6 -: STATE celestial 28/68 b0 inc20, popidol 8/60 b0 inc20 | Malgrath, the Hollow King 132/309 {decree:1 strength:3 witching:1} [Royal Execution 13]
+R10.6 popidol: play sgpose -> mage sc=23.3
+R10.6 popidol: play sgpose -> mage sc=17.6
+R10.6 popidol: play sgcatchyhook -> e102 sc=6.5
+R10.6 popidol: play sgsolo sc=3.4
+R10.6 celestial: play celmend -> mage sc=16.2
+R10.6 celestial: play manabarrier -> singer sc=14.3
+R10.6 celestial: play sacredflame -> e102 sc=9.8
+R10.6 celestial: play guidinglight sc=2.8
+R10.6 celestial: play dawnembrace -> singer sc=22.1
+R10.7 -: STATE celestial 24/68 b0 inc0, popidol DEAD | Malgrath, the Hollow King 105/309 {decree:1 strength:3 witching:1} [Call the Shadows ]
+R10.7 celestial: play starlit -> mage sc=12.2
+R10.7 celestial: play celestialbond -> mage sc=3.0
+R10.8 -: STATE celestial 30/68 b0 inc53, popidol DEAD | Malgrath, the Hollow King 105/309 b26 {decree:1 strength:3 witching:2 decree2:1} [Molten Cleave 33], Herald of the Crown 33/33 {c3summon:1 witching:1} [Hellsparks 3]
+R10.8 celestial: play starlit -> mage sc=9.7
+R10.8 celestial: play celmend -> mage sc=15.4
+R10.8 celestial: play shatteredgrace sc=7.0

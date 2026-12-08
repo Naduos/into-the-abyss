@@ -1,0 +1,253 @@
+R1.1 -: STATE gladiator 70/70 b0 inc15, stormweaver 62/62 b0 inc8 | Boulder Hurler 34/34 {} [Rolling Boulder 9], Runesmith Cleric 27/27 {} [Rune Burst 4]
+R1.1 gladiator: play gshieldup sc=12.1
+R1.1 gladiator: play gcounterattack -> e21 sc=15.8
+R1.1 gladiator: play gshieldbash -> e21 sc=13.9
+R1.1 gladiator: play gcrowdfav sc=6.4
+R1.1 stormweaver: play sw_chainvolley -> e21 sc=48.4
+R1.1 stormweaver: play sw_gatheringclouds sc=6.0
+R1.1 stormweaver: play sw_crackleshot -> e22 sc=9.5
+R1.1 stormweaver: play sw_galeshot -> e22 sc=4.7
+R1.1 stormweaver: play sw_gust sc=3.1
+R1.1 stormweaver: play sw_rainshield -> ranger sc=9.8
+R1.1 stormweaver: play sparkarrow sc=3.7
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 gladiator: pick c3_press
+R1.1 stormweaver: pick sw_groundingspike
+R2.1 -: event avalanche n1 buttons 3 phase event
+R2.1 -: STATE gladiator 70/70 b0 inc13, stormweaver 62/62 b0 inc0 | Dwarf Shieldwall 47/47 {} [Shield Wall ], Avalanche Golem 68/68 {} [Avalanche 13], Earthcaller 34/34 {} [Call Pebbles ]
+R2.1 gladiator: play gdefstance sc=14.8
+R2.1 gladiator: play gcounterattack -> e35 sc=17.0
+R2.1 gladiator: play c3_press -> e35 sc=11.0
+R2.1 gladiator: play gquickjab -> e35 sc=7.3
+R2.1 stormweaver: play sw_crackleshot -> e35 sc=6.0
+R2.1 stormweaver: play sw_rainshield -> knight sc=6.2
+R2.1 stormweaver: play sw_gust sc=6.7
+R2.1 stormweaver: play sparkarrow sc=3.7
+R2.1 stormweaver: play sw_groundingspike -> e35 sc=2.7
+R2.1 stormweaver: play sw_chainvolley -> e35 sc=23.4
+R2.1 stormweaver: play sw_sparkscreen -> knight sc=6.4
+R2.1 stormweaver: play sparkarrow sc=3.7
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.2 -: STATE gladiator 70/70 b0 inc12, stormweaver 62/62 b0 inc9 | Pebble Golem 16/16 {c3summon:1} [Pebble Taunt ], Avalanche Golem 52/68 {} [Pummel 6], Earthcaller 22/34 {} [Stone Spike 9]
+R2.2 gladiator: play gshieldup sc=11.7
+R2.2 gladiator: play gcounterattack -> e34 sc=79.8
+R2.2 gladiator: play gcounterattack -> e33 sc=14.6
+R2.2 stormweaver: play sw_rainshield -> knight sc=7.1
+R2.2 stormweaver: play sw_crackleshot -> e33 sc=7.1
+R2.2 stormweaver: play sw_gatheringclouds sc=8.4
+R2.2 stormweaver: play sw_galeshot -> e33 sc=5.8
+R2.2 stormweaver: play sw_chainvolley -> e33 sc=4.3
+R2.2 stormweaver: play sparkarrow sc=2.6
+R2.2 stormweaver: play sparkarrow sc=2.6
+R2.2 stormweaver: play sparkarrow sc=2.6
+R2.2 gladiator: pick griposte
+R2.2 stormweaver: pick sw_chainvolley
+R3.2 -: event golem n1 buttons 1 phase event
+R3.1 -: STATE gladiator 70/70 b0 inc16, stormweaver 62/62 b0 inc0 | Crystal Giant 159/159 {} [Crystal Fist 16]
+R3.1 gladiator: play gshieldup sc=12.2
+R3.1 gladiator: play gcounterattack -> e48 sc=12.8
+R3.1 gladiator: play gcrowdfav sc=6.4
+R3.1 stormweaver: play ar_crouch -> knight sc=7.6
+R3.1 stormweaver: play sw_gatheringclouds sc=6.0
+R3.1 stormweaver: play sw_crackleshot -> e48 sc=6.5
+R3.2 -: STATE gladiator 69/70 b0 inc5, stormweaver 62/62 b0 inc10 | Crystal Giant 141/159 {} [Refract 10]
+R3.2 gladiator: play griposte -> e48 sc=11.6
+R3.2 gladiator: play gcounterattack -> e48 sc=12.8
+R3.2 gladiator: play gshieldbash -> e48 sc=7.9
+R3.2 gladiator: play gdefstance sc=0.9
+R3.2 stormweaver: play sw_sparkscreen -> ranger sc=10.1
+R3.2 stormweaver: play sw_rainshield -> ranger sc=8.9
+R3.2 stormweaver: play sw_crackleshot -> e48 sc=11.8
+R3.2 stormweaver: play sw_galeshot -> e48 sc=2.9
+R3.3 -: STATE gladiator 64/70 b0 inc16, stormweaver 57/62 b0 inc0 | Crystal Giant 95/159 {} [Crystal Fist 16]
+R3.3 gladiator: play griposte -> e48 sc=24.2
+R3.3 gladiator: play gcounterattack -> e48 sc=11.6
+R3.3 gladiator: play gdefstance sc=9.5
+R3.3 stormweaver: play sw_crackleshot -> e48 sc=3.5
+R3.3 stormweaver: play sw_groundingspike -> e48 sc=4.4
+R3.3 stormweaver: play sw_crackleshot -> e48 sc=12.3
+R3.3 stormweaver: play sw_sparkscreen -> knight sc=4.0
+R3.3 stormweaver: play sw_gust sc=3.1
+R3.3 stormweaver: play sw_gatheringclouds sc=8.5
+R3.3 stormweaver: play sparkarrow sc=0.7
+R3.4 -: STATE gladiator 64/70 b0 inc11, stormweaver 57/62 b0 inc6 | Crystal Giant 50/159 {swRod:1} [Refract 10]
+R3.4 gladiator: play gshieldup sc=12.4
+R3.4 gladiator: play gshieldbash -> e48 sc=12.8
+R3.4 gladiator: play gcrowdfav sc=6.4
+R3.4 stormweaver: play sw_sparkscreen -> ranger sc=10.2
+R3.4 stormweaver: play sw_rainshield -> ranger sc=5.0
+R3.4 stormweaver: play sw_galeshot -> e48 sc=8.1
+R3.4 stormweaver: play ar_crouch -> knight sc=0.6
+R3.4 stormweaver: play sparkarrow sc=0.7
+R3.5 -: STATE gladiator 64/70 b0 inc18, stormweaver 57/62 b0 inc0 | Crystal Giant 29/159 {} [Crystal Fist 16]
+R3.5 gladiator: play c3_press -> e48 sc=9.4
+R3.5 gladiator: play gcounterattack -> e48 sc=312.2
+R3.5 gladiator: pick c3_todeath
+R3.5 stormweaver: pick sw_stormrhythm
+R4.5 -: event arena n1 buttons 3 phase event
+R4.1 -: STATE gladiator 64/70 b0 inc0, stormweaver 57/62 b0 inc18 | Dwarf Cutthroat 66/66 {} [Twin Axes 8], Deep Delver Hexer 46/46 {} [Lantern Curse ]
+R4.1 gladiator: play gcounterattack -> e69 sc=9.0
+R4.1 gladiator: play gcounterattack -> e69 sc=6.6
+R4.1 gladiator: play gcrowdfav sc=6.4
+R4.1 stormweaver: play sw_stormrhythm sc=9.7
+R4.1 stormweaver: play sw_gatheringclouds sc=7.6
+R4.1 stormweaver: play sw_galeshot -> e69 sc=10.7
+R4.1 stormweaver: play sw_gust sc=4.5
+R4.1 stormweaver: play sw_crackleshot -> e69 sc=11.4
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.2 -: STATE gladiator 64/70 b0 inc0, stormweaver 39/62 b0 inc30 | Dwarf Cutthroat 19/66 {} [Throat Cut 14], Deep Delver Hexer 26/46 {} [Pickaxe 12]
+R4.2 gladiator: play c3_press -> e69 sc=87.4
+R4.2 gladiator: play griposte -> e70 sc=16.8
+R4.2 gladiator: play gquickjab -> e70 sc=7.3
+R4.2 stormweaver: play sw_crackleshot -> e70 sc=304.0
+R4.2 gladiator: pick gking
+R4.2 stormweaver: pick sw_stormwall
+R5.1 -: STATE gladiator 64/70 b0 inc0, stormweaver 39/62 b0 inc40 | Grimhorn 182/182 {mounted:1} [Trample 22], Brann Frostbeard 78/78 {} [Spot Prey 11]
+R5.1 gladiator: play griposte -> e79 sc=15.4
+R5.1 gladiator: play gcounterattack -> e79 sc=14.6
+R5.1 stormweaver: play ar_crouch -> ranger sc=34.0
+R5.1 stormweaver: play sw_chainvolley -> e79 sc=6.6
+R5.1 stormweaver: play sw_gatheringclouds sc=8.4
+R5.1 stormweaver: play sw_galeshot -> e79 sc=5.8
+R5.1 stormweaver: play sw_groundingspike -> e79 sc=2.7
+R5.1 stormweaver: play sparkarrow sc=3.7
+R5.1 stormweaver: play sparkarrow sc=2.6
+R5.2 -: STATE gladiator 64/70 b0 inc7, stormweaver 5/62 b0 inc28 | Grimhorn 123/182 {mounted:1 swRod:1} [Tusk Sweep 14], Brann Frostbeard 78/78 {} [Spear Toss 14]
+R5.2 gladiator: play c3_press -> e79 sc=18.7
+R5.2 gladiator: play gcounterattack -> e79 sc=15.8
+R5.2 gladiator: play gcrowdfav sc=6.4
+R5.2 gladiator: play gshieldup sc=6.4
+R5.2 stormweaver: play sw_stormwall sc=6.0
+R5.2 stormweaver: play sw_rainshield -> ranger sc=7.0
+R5.2 stormweaver: play ar_crouch -> ranger sc=15.0
+R5.2 stormweaver: play sw_crackleshot -> e79 sc=5.9
+R5.2 stormweaver: play sw_gust sc=3.1
+R5.2 stormweaver: play sparkarrow sc=3.7
+R5.2 stormweaver: play sparkarrow sc=2.6
+R5.3 -: STATE gladiator 59/70 b0 inc0, stormweaver DEAD | Grimhorn 62/182 {mounted:1 ice:4} [Bellow ], Brann Frostbeard 73/78 {} [War Horn ]
+R5.3 gladiator: play c3_todeath sc=3.1
+R5.3 gladiator: play gquickjab -> e79 sc=3.7
+R5.3 gladiator: play gcrowdfav sc=6.4
+R5.3 gladiator: play gdefstance sc=0.9
+R5.4 -: STATE gladiator 59/70 b0 inc45, stormweaver DEAD | Grimhorn 47/182 b22 {mounted:1 ice:4 strength:1} [Trample 22], Brann Frostbeard 73/78 b10 {strength:1} [Spot Prey 11]
+R5.4 gladiator: play gshieldup sc=27.7
+R5.4 gladiator: play c3_press -> e80 sc=21.4
+R5.4 gladiator: play gshieldbash -> e80 sc=16.7
+R5.4 gladiator: play gcounterattack -> e80 sc=14.6
+R5.5 -: STATE gladiator 28/70 b0 inc34, stormweaver DEAD | Grimhorn 47/182 {mounted:1 ice:4 strength:1} [Tusk Sweep 14], Brann Frostbeard 22/78 {strength:1 ice:4} [Spear Toss 14]
+R5.5 gladiator: play griposte -> e79 sc=63.5
+R5.5 gladiator: play gshieldup sc=41.0
+R5.5 gladiator: play gshieldup sc=26.0
+R5.5 gladiator: play gshieldup sc=11.1
+R5.6 -: STATE gladiator 23/70 b0 inc0, stormweaver DEAD | Grimhorn 28/182 {mounted:1 ice:4 strength:1} [Bellow ], Brann Frostbeard 17/78 {strength:1 ice:4} [War Horn ]
+R5.6 gladiator: play gcounterattack -> e79 sc=9.2
+R5.6 gladiator: play gcrowdfav sc=6.4
+R5.6 gladiator: play gdefstance sc=0.9
+R5.6 gladiator: play gshieldbash -> e80 sc=22.8
+R5.7 -: STATE gladiator 2/70 b0 inc31, stormweaver DEAD | Grimhorn 16/182 {ice:4 strength:4 stampede:1} [Trample 22]
+R5.7 gladiator: play griposte -> e79 sc=382.3
+R5.7 gladiator: pick gendurance
+R5.7 stormweaver: skip reward 
+R7.1 -: STATE gladiator 23/70 b0 inc24, stormweaver 35/62 b0 inc8 | Dwarf Shieldwall 85/85 {} [Shield Bash 14], Thunder Rune-Priest 53/53 {} [Thunderclap 7]
+R7.1 gladiator: play c3_press -> e88 sc=24.8
+R7.1 gladiator: play gcounterattack -> e88 sc=18.7
+R7.1 gladiator: play gcrowdfav sc=6.4
+R7.1 stormweaver: play sw_stormwall sc=39.5
+R7.1 stormweaver: play ar_crouch -> knight sc=27.7
+R7.1 stormweaver: play sw_sparkscreen -> knight sc=24.4
+R7.1 stormweaver: play sw_rainshield -> knight sc=16.0
+R7.1 stormweaver: play sparkarrow sc=3.7
+R7.1 stormweaver: play sparkarrow sc=2.6
+R7.2 -: STATE gladiator 22/70 b0 inc16, stormweaver 32/62 b0 inc0 | Dwarf Shieldwall 40/85 {ice:4} [Shield Bash 14], Thunder Rune-Priest 46/53 {} [Rune Ward ]
+R7.2 gladiator: play gdefstance sc=42.1
+R7.2 gladiator: play gshieldup sc=21.3
+R7.2 gladiator: play gcounterattack -> e88 sc=11.8
+R7.2 gladiator: play gquickjab -> e88 sc=7.3
+R7.2 stormweaver: play sw_stormrhythm sc=11.3
+R7.2 stormweaver: play sw_crackleshot -> e88 sc=11.4
+R7.2 stormweaver: play sw_chainvolley -> e88 sc=33.4
+R7.2 stormweaver: play sw_gatheringclouds sc=7.6
+R7.2 stormweaver: play sparkarrow sc=5.1
+R7.2 stormweaver: play sw_gust sc=4.5
+R7.2 stormweaver: play sparkarrow sc=5.1
+R7.3 -: STATE gladiator 17/70 b0 inc0, stormweaver 27/62 b0 inc25 | Thunder Rune-Priest 10/53 b5 {strength:1} [Lightning Bolt 21]
+R7.3 gladiator: play griposte -> e87 sc=390.1
+R7.3 gladiator: pick gironglad
+R7.3 stormweaver: pick sw_crackthunder
+R8.3 gladiator: buy gbarrage
+R10.1 -: STATE gladiator 38/70 b0 inc16, stormweaver 46/62 b0 inc0 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 gladiator: play gdefstance sc=23.5
+R10.1 gladiator: play gcounterattack -> e106 sc=21.1
+R10.1 gladiator: play gshieldup sc=10.4
+R10.1 gladiator: play gcrowdfav sc=6.4
+R10.1 stormweaver: play sw_gatheringclouds sc=4.9
+R10.1 stormweaver: play sw_crackthunder sc=5.6
+R10.1 stormweaver: play sw_galeshot -> e106 sc=8.2
+R10.1 stormweaver: play sw_groundingspike -> e106 sc=2.7
+R10.1 stormweaver: play sw_crackleshot -> e106 sc=8.4
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.2 -: STATE gladiator 38/70 b0 inc0, stormweaver 48/62 b0 inc0 | Vaelor, the Aegis Colossus 274/333 aegis[25,25,25] {aegis:25} [Charging (1/2) ]
+R10.2 gladiator: play c3_press -> e106 sc=11.4
+R10.2 gladiator: play c3_todeath sc=4.7
+R10.2 stormweaver: play sw_stormrhythm sc=11.3
+R10.2 stormweaver: play sw_gust sc=4.5
+R10.2 stormweaver: play sw_sparkscreen -> knight sc=7.8
+R10.2 stormweaver: play sparkarrow sc=4.5
+R10.2 stormweaver: play sw_rainshield -> knight sc=3.4
+R10.2 stormweaver: play sw_chainvolley -> e106 sc=2.4
+R10.2 stormweaver: play sparkarrow sc=2.0
+R10.3 -: STATE gladiator 33/70 b0 inc71, stormweaver 43/62 b0 inc36 | Vaelor, the Aegis Colossus 274/333 aegis[20,25] {aegis:20 ice:4 charging:1} [Annihilation Beam 71]
+R10.3 gladiator: play gendurance sc=4.8
+R10.3 gladiator: play gshieldbash -> e106 sc=3.7
+R10.3 gladiator: play gquickjab -> e106 sc=3.5
+R10.3 gladiator: play gshieldup sc=1.5
+R10.3 gladiator: play gironglad sc=1.2
+R10.3 stormweaver: play sw_chainvolley -> e106 sc=39.2
+R10.3 stormweaver: play sw_sparkscreen -> ranger sc=23.9
+R10.3 stormweaver: play ar_crouch -> ranger sc=17.9
+R10.3 stormweaver: play sw_crackthunder sc=4.8
+R10.3 stormweaver: play sw_gust sc=4.5
+R10.3 stormweaver: play sparkarrow sc=2.0
+R10.3 stormweaver: play sparkarrow sc=2.0
+R10.4 -: STATE gladiator DEAD, stormweaver 22/62 b0 inc44 | Vaelor, the Aegis Colossus 274/333 aegis[2] {aegis:2 ice:4} [Shield Bash 20]
+R10.4 stormweaver: play sw_crackleshot -> e106 sc=208.9
+R10.4 stormweaver: play sw_chainvolley -> e106 sc=8.5
+R10.4 stormweaver: play sw_galeshot -> e106 sc=11.5
+R10.4 stormweaver: play sw_gatheringclouds sc=7.6
+R10.4 stormweaver: play sparkarrow sc=3.6
+R10.4 stormweaver: play sparkarrow sc=3.6
+R10.4 stormweaver: play sparkarrow sc=3.6
+R10.5 -: STATE gladiator DEAD, stormweaver 24/62 b0 inc18 | Vaelor, the Aegis Colossus 224/333 {ice:4 vulnerable:1} [Raise Aegis 16]
+R10.5 stormweaver: play sw_crackleshot -> e106 sc=12.6
+R10.5 stormweaver: play sw_chainvolley -> e106 sc=9.0
+R10.5 stormweaver: play sw_crackthunder sc=10.0
+R10.5 stormweaver: play sparkarrow sc=3.6
+R10.5 stormweaver: play sparkarrow sc=3.6
+R10.5 stormweaver: play sw_groundingspike -> e106 sc=2.8
+R10.5 stormweaver: play sw_sparkscreen -> ranger sc=26.5
+R10.5 stormweaver: play sw_gatheringclouds sc=6.2
+R10.5 stormweaver: play sparkarrow sc=3.6
+R10.5 stormweaver: play sparkarrow sc=3.6
+R10.5 stormweaver: play sw_gust sc=2.0
+R10.5 stormweaver: play sw_galeshot -> e106 sc=9.2
+R10.5 stormweaver: play sparkarrow sc=3.6
+R10.6 -: STATE gladiator DEAD, stormweaver 6/62 b0 inc0 | Vaelor, the Aegis Colossus 166/333 aegis[20,25,25] {ice:2 aegis:20} [Charging (1/2) ]
+R10.6 stormweaver: play sw_crackleshot -> e106 sc=5.4
+R10.6 stormweaver: play sw_chainvolley -> e106 sc=4.3
+R10.6 stormweaver: play sw_rainshield -> ranger sc=6.3
+R10.6 stormweaver: play sparkarrow sc=2.0
+R10.6 stormweaver: play sparkarrow sc=2.0
+R10.7 -: STATE gladiator DEAD, stormweaver 6/62 b0 inc109 | Vaelor, the Aegis Colossus 166/333 aegis[25,25,25] {ice:2 aegis:25 charging:1} [Annihilation Beam 91]
+R10.7 stormweaver: play sw_galeshot -> e106 sc=5.4
+R10.7 stormweaver: play sw_gatheringclouds sc=9.3
+R10.7 stormweaver: play sw_chainvolley -> e106 sc=7.9
+R10.7 stormweaver: play sw_rainshield -> ranger sc=3.2
+R10.7 stormweaver: play sparkarrow sc=2.0
+R10.7 stormweaver: play sparkarrow sc=2.0

@@ -1,0 +1,530 @@
+R1.1 -: STATE thief 60/60 b0 inc10, druid 68/68 b0 inc10 | Dune Stalker 36/36 {} [Sand Slash 4], Scorpion Stinger 27/27 {} [Tail Strike 9]
+R1.1 thief: play th2_luckydodge -> assassin sc=10.5
+R1.1 thief: play stab -> e21 sc=7.8
+R1.1 thief: play duckroll -> mage sc=4.7
+R1.1 thief: play th2_knucklebones -> e21 sc=4.7
+R1.1 thief: play tcheapshot -> e21 sc=3.2
+R1.1 druid: play dbarkskin -> assassin sc=5.6
+R1.1 druid: play c3_illomen -> e21 sc=5.6
+R1.1 druid: play manabarrier -> mage sc=4.4
+R1.1 druid: play sp_spider -> e21 sc=3.7
+R1.2 -: STATE thief 60/60 b0 inc10, druid 68/68 b0 inc10 | Dune Stalker 13/36 {vulnerable:1 poison:2} [Find the Gap 4], Scorpion Stinger 27/27 {} [Impaling Sting 8]
+R1.2 thief: play precision -> e22 sc=10.9
+R1.2 thief: play evade -> assassin sc=4.8
+R1.2 thief: play pickpocket -> e21 sc=2.7
+R1.2 thief: play cointoss sc=2.4
+R1.2 druid: play c3_shroudfeath -> mage sc=7.5
+R1.2 druid: play c3_ursswipe -> e22 sc=7.1
+R1.2 druid: play arcanepulse -> e22 sc=6.6
+R1.2 druid: play sp_spider -> e21 sc=3.7
+R1.3 -: STATE thief 55/60 b0 inc10, druid 62/68 b0 inc13 | Dune Stalker 4/36 {poison:4} [Back Sting 9], Scorpion Stinger 1/27 {poison:1} [Tail Strike 9]
+R1.3 thief: play precision -> e21 sc=37.5
+R1.3 thief: play th2_knucklebones -> e22 sc=34.0
+R1.3 thief: play th2_luckydodge -> mage sc=6.0
+R1.3 druid: play c3_ursswipe -> e21 sc=141.6
+R1.3 thief: pick cutpurse
+R1.3 druid: pick purgingvenom
+R2.3 -: event caravan n1 buttons 3 phase event
+R3.1 -: STATE thief 55/60 b0 inc5, druid 62/68 b0 inc0 | Scarab Shieldback 55/55 {} [Click Taunt ], Scarab 19/19 {} [Pinch 5], Brood Worm 30/30 {} [Spawn Scarabs ]
+R3.1 thief: play precision -> e31 sc=10.9
+R3.1 thief: play stab -> e30 sc=6.6
+R3.1 thief: play tcheapshot -> e30 sc=3.2
+R3.1 thief: play th2_knucklebones -> e30 sc=2.2
+R3.1 druid: play manabarrier -> assassin sc=6.1
+R3.1 druid: play c3_illomen -> e30 sc=5.6
+R3.1 druid: play c3_ursswipe -> e30 sc=3.8
+R3.1 druid: play naturestouch -> mage sc=3.7
+R3.1 druid: play sp_deer -> assassin sc=3.6
+R3.2 -: STATE thief 58/60 b0 inc23, druid 67/68 b0 inc3 | Scarab Shieldback 27/55 b7 {vulnerable:1 etaunt:1} [Horn Charge 10], Scarab 19/19 {} [Pinch 5], Scarab 21/21 {c3summon:1} [Pinch 5], Brood Worm 18/30 {} [Sand Spit 3]
+R3.2 thief: play th2_luckydodge -> assassin sc=9.4
+R3.2 thief: play evade -> assassin sc=7.0
+R3.2 thief: play cutpurse -> e30 sc=5.6
+R3.2 thief: play pickpocket -> e30 sc=2.7
+R3.2 thief: play cointoss sc=2.4
+R3.2 druid: play callbear sc=28.0
+R3.2 druid: play arcanepulse -> e30 sc=7.5
+R3.2 druid: play sp_deer -> assassin sc=2.9
+R3.2 druid: play sp_bear -> mage sc=2.5
+R3.2 druid: play naturestouch -> mage sc=0.6
+R3.3 -: STATE thief 59/60 b0 inc16, druid 68/68 b0 inc0 | Scarab Shieldback 10/55 {} [Click Taunt ], Scarab 19/19 {} [Frenzied Bite 2], Scarab 21/21 {c3summon:1} [Pinch 5], Brood Worm 18/30 {} [Bite 8]
+R3.3 thief: play duckroll -> assassin sc=4.6
+R3.3 thief: play tcheapshot -> e30 sc=3.2
+R3.3 thief: play pickpocket -> e30 sc=2.9
+R3.3 druid: play c3_illomen -> e30 sc=6.1
+R3.3 druid: play sp_bear -> mage sc=2.5
+R3.3 druid: play c3_shroudfeath -> mage sc=1.2
+R3.3 druid: play manabarrier -> mage sc=1.2
+R3.4 -: STATE thief 50/60 b0 inc12, druid 68/68 b0 inc6 | Scarab Shieldback 4/55 b7 {vulnerable:1 etaunt:1} [Carapace ], Scarab 19/19 {} [Pinch 5], Scarab 21/21 {c3summon:1} [Frenzied Bite 2], Brood Worm 18/30 {} [Bite 8]
+R3.4 thief: play cutpurse -> e30 sc=23.4
+R3.4 thief: play th2_knucklebones -> e30 sc=16.3
+R3.4 thief: play precision -> e31 sc=12.9
+R3.4 thief: play cointoss sc=2.4
+R3.4 thief: play stab -> e31 sc=64.3
+R3.4 druid: play c3_ursswipe -> e32 sc=9.2
+R3.4 druid: play naturestouch -> assassin sc=6.0
+R3.4 druid: play arcanepulse -> e32 sc=6.0
+R3.4 druid: play naturestouch -> assassin sc=5.6
+R3.4 druid: play sp_bear -> assassin sc=4.5
+R3.4 druid: play dbarkskin -> assassin sc=2.4
+R3.5 -: STATE thief 60/60 b0 inc3, druid 68/68 b0 inc0 | Scarab 13/19 {} [Pinch 5]
+R3.5 thief: play stab -> e32 sc=10.5
+R3.5 thief: play pickpocket -> e32 sc=273.5
+R3.5 thief: pick cutpurse
+R3.5 druid: pick healingrain
+R4.1 -: STATE thief 60/60 b0 inc16, druid 68/68 b0 inc3 | Scarab Shieldback 66/66 {} [Horn Charge 11], Scarab 21/21 {} [Pinch 5], Brood Worm 33/33 {} [Spawn Scarabs ], Scarab Caller 35/35 {} [Dung Bomb 4]
+R4.1 thief: play th2_luckydodge -> assassin sc=10.8
+R4.1 thief: play pickpocket -> e44 sc=4.9
+R4.1 thief: play cointoss sc=2.4
+R4.1 thief: play tcheapshot -> e44 sc=4.2
+R4.1 thief: play th2_knucklebones -> e44 sc=5.7
+R4.1 druid: play callbear sc=10.8
+R4.1 druid: play c3_shroudfeath -> assassin sc=7.0
+R4.1 druid: play sp_bear -> assassin sc=4.5
+R4.1 druid: play sp_deer -> assassin sc=0.4
+R4.2 -: STATE thief 59/60 b0 inc12, druid 68/68 b0 inc4 | Scarab Shieldback 53/66 {} [Carapace ], Scarab 21/21 {} [Pinch 5], Scarab 17/17 {c3summon:1} [Pinch 5], Brood Worm 33/33 {} [Bite 9], Scarab Caller 35/35 {} [Mandible 9]
+R4.2 thief: play precision -> e47 sc=14.9
+R4.2 thief: play cutpurse -> e44 sc=12.6
+R4.2 thief: play cutpurse -> e44 sc=9.2
+R4.2 thief: play duckroll -> mage sc=1.9
+R4.2 druid: play c3_ursswipe -> e44 sc=8.7
+R4.2 druid: play c3_illomen -> e44 sc=8.1
+R4.2 druid: play sp_bear -> mage sc=2.5
+R4.2 druid: play naturestouch -> assassin sc=1.3
+R4.2 druid: play manabarrier -> mage sc=0.7
+R4.3 -: STATE thief 57/60 b0 inc20, druid 68/68 b0 inc3 | Scarab Shieldback 14/66 b9 {vulnerable:1 ice:2 bulwark:25} [Horn Charge 11], Scarab 21/21 {} [Pinch 5], Scarab 17/17 {c3summon:1} [Pinch 5], Brood Worm 33/33 {} [Sand Spit 4], Scarab Caller 20/35 {} [Dung Bomb 4]
+R4.3 thief: play precision -> e47 sc=6.4
+R4.3 thief: play tcheapshot -> e47 sc=28.7
+R4.3 thief: play cutpurse -> e47 sc=31.1
+R4.3 thief: play pickpocket -> e46 sc=3.7
+R4.3 druid: play c3_illomen -> e44 sc=8.1
+R4.3 druid: play arcanepulse -> e46 sc=6.0
+R4.3 druid: play sp_bear -> assassin sc=4.3
+R4.3 druid: play dbarkskin -> mage sc=1.5
+R4.4 -: STATE thief 46/60 b0 inc19, druid 68/68 b0 inc0 | Scarab Shieldback 14/66 {vulnerable:2 ice:4} [Carapace ], Scarab 10/21 {} [Frenzied Bite 2], Scarab 17/17 {c3summon:1} [Pinch 5], Brood Worm 23/33 {} [Bite 9]
+R4.4 thief: play cutpurse -> e44 sc=12.6
+R4.4 thief: play duckroll -> assassin sc=7.2
+R4.4 thief: play cointoss sc=2.4
+R4.4 druid: play c3_ursswipe -> e46 sc=7.7
+R4.4 druid: play naturestouch -> assassin sc=7.1
+R4.4 druid: play healingrain sc=5.2
+R4.4 druid: play sp_bear -> mage sc=2.5
+R4.4 druid: play c3_shroudfeath -> mage sc=1.2
+R4.4 druid: play manabarrier -> mage sc=0.7
+R4.5 -: STATE thief 45/60 b0 inc11, druid 68/68 b0 inc1 | Scarab 2/21 {} [Pinch 5], Scarab 17/17 {c3summon:1} [Pinch 5], Brood Worm 23/33 {} [Sand Spit 4]
+R4.5 thief: play cutpurse -> e50 sc=25.9
+R4.5 thief: play cutpurse -> e46 sc=45.3
+R4.5 thief: play th2_knucklebones -> e45 sc=7.2
+R4.5 thief: play cointoss sc=2.4
+R4.5 thief: play tcheapshot -> e45 sc=280.1
+R4.5 thief: play duckroll -> mage sc=0.5
+R4.5 druid: play naturestouch -> assassin sc=6.2
+R4.5 druid: play healingrain sc=4.5
+R4.5 druid: play purgingvenom sc=2.7
+R4.5 druid: play sp_bear -> assassin sc=0.4
+R4.6 -: STATE thief 57/60 b0 inc0, druid 68/68 b0 inc0 | Brood Worm 8/33 {} [Spawn Scarabs ]
+R4.6 thief: play stab -> e45 sc=136.9
+R4.6 thief: play precision -> e45 sc=135.2
+R4.6 thief: play pickpocket -> e45 sc=4.7
+R4.6 druid: play c3_ursswipe -> e45 sc=269.1
+R4.6 thief: pick shadowinvest
+R4.6 druid: pick purgingvenom
+R4.6 thief: buy thiefpayday
+R5.1 -: STATE thief 57/60 b0 inc5, druid 68/68 b0 inc5 | Cactus Warlord 226/226 {} [Whirling Scimitars 7]
+R5.1 thief: play precision -> e69 sc=11.6
+R5.1 thief: play th2_knucklebones -> e69 sc=5.6
+R5.1 druid: play naturestouch -> assassin sc=5.4
+R5.1 druid: play c3_ursswipe -> e69 sc=4.1
+R5.2 -: STATE thief 52/60 b0 inc0, druid 63/68 b0 inc15 | Cactus Warlord 199/226 {} [Spine Lance 18]
+R5.2 thief: play tcheapshot -> e69 sc=5.9
+R5.2 thief: play evade -> mage sc=5.2
+R5.2 thief: play thiefpayday sc=2.9
+R5.2 thief: play cointoss sc=2.4
+R5.2 thief: play th2_rabbitsfoot sc=1.2
+R5.2 thief: play cutpurse -> e69 sc=5.7
+R5.2 druid: play purgingvenom sc=9.1
+R5.2 druid: play c3_illomen -> e69 sc=8.1
+R5.2 druid: play naturestouch -> assassin sc=5.7
+R5.2 druid: play sp_bear -> assassin sc=2.5
+R5.2 druid: play dbarkskin -> assassin sc=0.9
+R5.3 -: STATE thief 50/60 b0 inc19, druid 56/68 b0 inc0 | Cactus Warlord 173/226 {vulnerable:1 ice:2} [Desert Fury 11]
+R5.3 thief: play pickpocket -> e69 sc=3.4
+R5.3 thief: play th2_rabbitsfoot sc=1.2
+R5.3 thief: play th2_luckydodge -> assassin sc=12.3
+R5.3 thief: play th2_knucklebones -> e69 sc=7.7
+R5.3 druid: play c3_illomen -> e69 sc=8.1
+R5.3 druid: play naturestouch -> assassin sc=7.4
+R5.3 druid: play naturestouch -> assassin sc=6.8
+R5.3 druid: play sp_bear -> assassin sc=5.8
+R5.3 druid: play c3_shroudfeath -> mage sc=0.7
+R5.4 -: STATE thief 47/60 b0 inc9, druid 56/68 b0 inc9 | Cactus Warlord 165/226 {vulnerable:2 ice:4} [Whirling Scimitars 7]
+R5.4 thief: play precision -> e69 sc=17.1
+R5.4 thief: play tcheapshot -> e69 sc=6.0
+R5.4 thief: play evade -> assassin sc=6.1
+R5.4 thief: play cointoss sc=2.4
+R5.4 druid: play purgingvenom sc=9.9
+R5.4 druid: play purgingvenom sc=9.4
+R5.4 druid: play c3_ursswipe -> e69 sc=7.7
+R5.4 druid: play sp_bear -> assassin sc=5.2
+R5.5 -: STATE thief 43/60 b0 inc17, druid 53/68 b0 inc7 | Cactus Warlord 130/226 {vulnerable:1 ice:4} [Spine Lance 18]
+R5.5 thief: play duckroll -> assassin sc=9.7
+R5.5 thief: play cutpurse -> e69 sc=12.2
+R5.5 thief: play th2_luckydodge -> assassin sc=11.6
+R5.5 thief: play evade -> assassin sc=5.8
+R5.5 thief: play th2_knucklebones -> e69 sc=1.7
+R5.5 druid: play c3_ursswipe -> e69 sc=12.9
+R5.5 druid: play purgingvenom sc=10.0
+R5.5 druid: play naturestouch -> assassin sc=6.9
+R5.5 druid: play sp_bear -> assassin sc=5.1
+R5.6 -: STATE thief 45/60 b0 inc21, druid 56/68 b0 inc0 | Cactus Warlord 90/226 {ice:4} [Desert Fury 11]
+R5.6 thief: play cointoss sc=2.4
+R5.6 druid: play healingrain sc=12.2
+R5.6 druid: play purgingvenom sc=9.8
+R5.6 druid: play naturestouch -> assassin sc=7.7
+R5.6 druid: play manabarrier -> assassin sc=6.2
+R5.6 druid: play sp_bear -> assassin sc=4.2
+R5.6 druid: play c3_shroudfeath -> mage sc=0.7
+R5.7 -: STATE thief 44/60 b0 inc8, druid 63/68 b0 inc8 | Cactus Warlord 90/226 {ice:4} [Whirling Scimitars 7]
+R5.7 thief: play evade -> assassin sc=5.8
+R5.7 thief: play cointoss sc=2.4
+R5.7 thief: play th2_rabbitsfoot sc=1.7
+R5.7 druid: play c3_illomen -> e69 sc=10.1
+R5.8 -: STATE thief 41/60 b0 inc19, druid 55/68 b0 inc8 | Cactus Warlord 90/226 {vulnerable:1 ice:6} [Spine Lance 18]
+R5.8 thief: play th2_knucklebones -> e69 sc=8.7
+R5.8 thief: play thiefpayday sc=5.0
+R5.8 thief: play precision -> e69 sc=16.0
+R5.8 thief: play th2_knucklebones -> e69 sc=5.0
+R5.8 druid: play c3_shroudfeath -> assassin sc=16.0
+R5.8 druid: play purgingvenom sc=12.4
+R5.8 druid: play purgingvenom sc=11.2
+R5.8 druid: play naturestouch -> assassin sc=8.3
+R5.8 druid: play manabarrier -> assassin sc=7.1
+R5.8 druid: play sp_bear -> assassin sc=5.4
+R5.9 -: STATE thief 39/60 b0 inc23, druid 55/68 b0 inc0 | Cactus Warlord 74/226 {ice:6} [Desert Fury 11]
+R5.9 thief: play th2_luckydodge -> assassin sc=14.0
+R5.9 thief: play evade -> assassin sc=9.2
+R5.9 thief: play cointoss sc=2.4
+R5.9 thief: play th2_rabbitsfoot sc=1.7
+R5.9 thief: play precision -> e69 sc=1.4
+R5.9 thief: play duckroll -> assassin sc=9.8
+R5.9 druid: play purgingvenom sc=10.1
+R5.9 druid: play naturestouch -> assassin sc=7.7
+R5.9 druid: play purgingvenom sc=6.7
+R5.9 druid: play c3_ursswipe -> e69 sc=3.8
+R5.9 druid: play sp_bear -> mage sc=2.5
+R5.10 -: STATE thief 39/60 b0 inc11, druid 61/68 b0 inc10 | Cactus Warlord 49/226 {ice:6} [Whirling Scimitars 7]
+R5.10 thief: play th2_luckydodge -> assassin sc=9.1
+R5.10 thief: play th2_knucklebones -> e69 sc=7.0
+R5.10 thief: play evade -> assassin sc=6.1
+R5.10 thief: play thiefpayday sc=2.8
+R5.10 thief: play cointoss sc=2.4
+R5.10 druid: play c3_illomen -> e69 sc=8.1
+R5.10 druid: play naturestouch -> assassin sc=7.2
+R5.10 druid: play sp_bear -> assassin sc=5.2
+R5.10 druid: play manabarrier -> assassin sc=1.5
+R5.10 druid: play c3_shroudfeath -> assassin sc=0.7
+R5.11 -: STATE thief 44/60 b0 inc20, druid 51/68 b0 inc9 | Cactus Warlord 39/226 {vulnerable:1 ice:8} [Spine Lance 18]
+R5.11 thief: play precision -> e69 sc=17.7
+R5.11 thief: play cutpurse -> e69 sc=327.3
+R5.11 thief: pick prepare
+R5.11 druid: pick purgingvenom
+R7.1 -: STATE thief 31/60 b0 inc6, druid 51/68 b0 inc16 | Scarab Shieldback 79/79 {} [Click Taunt ], Scorpion Stinger 46/46 {} [Impaling Sting 13], Aloe Healer 38/38 {} [Sap Splash 6]
+R7.1 thief: play duckroll -> mage sc=10.8
+R7.1 thief: play th2_luckydodge -> assassin sc=10.7
+R7.1 thief: play tcheapshot -> e94 sc=9.2
+R7.1 thief: play thiefpayday sc=1.8
+R7.1 druid: play healingrain sc=18.4
+R7.1 druid: play purgingvenom sc=6.2
+R7.1 druid: play naturestouch -> assassin sc=5.1
+R7.1 druid: play sp_raven sc=2.0
+R7.2 -: STATE thief 43/60 b0 inc7, druid 55/68 b0 inc8 | Scarab Shieldback 70/79 b8 {etaunt:1} [Carapace ], Scorpion Stinger 46/46 {} [Barb Rain 4], Aloe Healer 38/38 {} [Sap Splash 6]
+R7.2 thief: play cutpurse -> e94 sc=8.1
+R7.2 thief: play evade -> assassin sc=7.3
+R7.2 thief: play prepare sc=3.6
+R7.2 thief: play cutpurse -> e94 sc=9.0
+R7.2 thief: play th2_knucklebones -> e94 sc=5.2
+R7.2 thief: play cointoss sc=0.8
+R7.2 druid: play c3_illomen -> e94 sc=9.2
+R7.2 druid: play purgingvenom sc=8.0
+R7.2 druid: play manabarrier -> mage sc=6.3
+R7.2 druid: play sp_raven sc=2.0
+R7.2 druid: play c3_ursswipe -> e94 sc=0.8
+R7.3 -: STATE thief 46/60 b0 inc27, druid 58/68 b0 inc7 | Scarab Shieldback 54/79 b12 {ice:4 vulnerable:1 bulwark:25} [Horn Charge 14], Scorpion Stinger 46/46 {} [Impaling Sting 13], Aloe Healer 38/38 {} [Aloe Balm ]
+R7.3 thief: play cutpurse -> e96 sc=19.6
+R7.3 thief: play th2_knucklebones -> e96 sc=7.7
+R7.3 thief: play pickpocket -> e95 sc=5.7
+R7.3 thief: play prepare sc=3.6
+R7.3 thief: play cointoss sc=0.8
+R7.3 druid: play healingrain sc=19.7
+R7.3 druid: play c3_shroudfeath -> assassin sc=9.5
+R7.3 druid: play naturestouch -> assassin sc=6.0
+R7.3 druid: play callbear sc=22.7
+R7.3 druid: play sp_bear -> assassin sc=5.2
+R7.3 druid: play sp_raven sc=2.0
+R7.4 -: STATE thief 42/60 b0 inc19, druid 62/68 b0 inc15 | Scarab Shieldback 54/79 {ice:4} [Horn Charge 14], Scorpion Stinger 46/46 {ice:2} [Impaling Sting 13], Aloe Healer 31/38 b4 {} [Sap Splash 6]
+R7.4 thief: play cutpurse -> e94 sc=21.6
+R7.4 thief: play duckroll -> assassin sc=10.2
+R7.4 thief: play thiefpayday sc=6.2
+R7.4 thief: play th2_luckydodge -> assassin sc=5.3
+R7.4 thief: play tcheapshot -> e94 sc=5.2
+R7.4 thief: play cointoss sc=2.4
+R7.4 druid: play healingrain sc=14.2
+R7.4 druid: play c3_illomen -> e94 sc=8.4
+R7.5 -: STATE thief 45/60 b0 inc17, druid 66/68 b0 inc0 | Scarab Shieldback 23/79 {ice:6 vulnerable:1} [Horn Charge 14], Scorpion Stinger 46/46 {ice:2} [Barb Rain 4], Aloe Healer 31/38 {} [Cool Gel ]
+R7.5 thief: play cutpurse -> e94 sc=21.1
+R7.5 thief: play cutpurse -> e94 sc=12.1
+R7.5 thief: play pickpocket -> e94 sc=5.7
+R7.5 druid: play purgingvenom sc=8.4
+R7.5 druid: play c3_ursswipe -> e94 sc=11.6
+R7.5 druid: play naturestouch -> assassin sc=5.4
+R7.5 druid: play sp_bear -> assassin sc=0.4
+R7.6 -: STATE thief 53/60 b0 inc4, druid 68/68 b0 inc15 | Scorpion Stinger 46/46 {} [Impaling Sting 13], Aloe Healer 31/38 b5 {} [Sap Splash 6]
+R7.6 thief: play th2_knucklebones -> e96 sc=12.2
+R7.6 thief: play evade -> mage sc=4.3
+R7.6 thief: play prepare sc=3.6
+R7.6 thief: play pickpocket -> e96 sc=6.7
+R7.6 thief: play duckroll -> assassin sc=2.3
+R7.6 thief: play cointoss sc=0.8
+R7.6 druid: play c3_illomen -> e96 sc=8.1
+R7.6 druid: play naturestouch -> assassin sc=5.5
+R7.6 druid: play sp_bear -> assassin sc=2.5
+R7.6 druid: play dbarkskin -> assassin sc=1.5
+R7.6 druid: play manabarrier -> assassin sc=0.7
+R7.7 -: STATE thief 58/60 b0 inc13, druid 58/68 b0 inc5 | Scorpion Stinger 29/46 {vulnerable:1 ice:2} [Impaling Sting 13], Aloe Healer 31/38 {} [Aloe Balm ]
+R7.7 thief: play cutpurse -> e96 sc=26.1
+R7.7 thief: play cutpurse -> e96 sc=54.1
+R7.7 thief: play tcheapshot -> e95 sc=3.7
+R7.7 druid: play purgingvenom sc=7.0
+R7.7 druid: play purgingvenom sc=3.4
+R7.7 druid: play purgingvenom sc=2.1
+R7.7 druid: play sp_bear -> assassin sc=0.4
+R7.8 -: STATE thief 60/60 b0 inc4, druid 67/68 b0 inc1 | Aloe Healer 38/38 b4 {} [Sap Splash 6]
+R7.8 thief: play cutpurse -> e95 sc=21.9
+R7.8 thief: play tcheapshot -> e95 sc=11.2
+R7.8 thief: play thiefpayday sc=6.7
+R7.8 thief: play prepare sc=3.6
+R7.8 thief: play th2_knucklebones -> e95 sc=4.7
+R7.8 thief: play duckroll -> mage sc=0.7
+R7.8 thief: play cointoss sc=0.4
+R7.8 druid: play c3_ursswipe -> e95 sc=9.2
+R7.8 druid: play healingrain sc=1.4
+R7.8 druid: play sp_bear -> assassin sc=0.4
+R7.9 -: STATE thief 60/60 b0 inc0, druid 68/68 b0 inc0 | Aloe Healer 8/38 {ice:2} [Soothing Sap ]
+R7.9 thief: play cutpurse -> e95 sc=273.5
+R7.9 thief: pick greedystrike
+R7.9 druid: pick spiderbite
+R8.9 thief: upgrade thiefpayday
+R8.9 druid: upgrade purgingvenom
+R9.1 -: STATE thief 60/60 b0 inc15, druid 68/68 b0 inc6 | Dune Burrower 77/77 {} [Burrow ], Dust Devil 35/35 {} [Sandblast 6], Oasis Bloom 44/44 {} [Thorn 9]
+R9.1 thief: play cutpurse -> e113 sc=21.5
+R9.1 thief: play tcheapshot -> e113 sc=7.7
+R9.1 thief: play th2_knucklebones -> e113 sc=7.7
+R9.1 thief: play prepare sc=3.6
+R9.1 thief: play cutpurse -> e113 sc=26.0
+R9.1 druid: play callbear sc=26.4
+R9.1 druid: play sp_wolf -> e111 sc=10.2
+R9.2 -: STATE thief 53/60 b0 inc3, druid 65/68 b0 inc22 | Dune Burrower 11/77 b9 {ice:3 intangible:1} [Ambush 19], Dust Devil 35/35 {} [Sandblast 6], Oasis Bloom 42/44 {} [Bloom ]
+R9.2 thief: play greedystrike -> e112 sc=8.4
+R9.2 thief: play evade -> mage sc=3.9
+R9.2 thief: play thiefpayday sc=3.8
+R9.2 thief: play cointoss sc=2.0
+R9.2 druid: play c3_ursswipe -> e112 sc=10.5
+R9.2 druid: play purgingvenom sc=8.6
+R9.2 druid: play c3_illomen -> e113 sc=8.1
+R9.2 druid: play sp_bear -> assassin sc=2.5
+R9.2 druid: play dbarkskin -> assassin sc=1.5
+R9.3 -: STATE thief 56/60 b0 inc17, druid 57/68 b0 inc17 | Dune Burrower 25/77 {ice:5 vulnerable:1} [Sand Fangs 7], Dust Devil 23/35 {} [Gale Bolt 17], Oasis Bloom 44/44 {} [Pollen Splash 6]
+R9.3 thief: play cutpurse -> e112 sc=66.6
+R9.3 thief: play greedystrike -> e113 sc=18.6
+R9.3 thief: play tcheapshot -> e111 sc=8.7
+R9.3 thief: play pickpocket -> e111 sc=9.2
+R9.3 thief: play prepare sc=3.6
+R9.3 druid: play spiderbite -> e111 sc=12.7
+R9.3 druid: play purgingvenom sc=8.3
+R9.3 druid: play c3_ursswipe -> e111 sc=9.0
+R9.3 druid: play naturestouch -> mage sc=5.5
+R9.3 druid: play naturestouch -> mage sc=2.7
+R9.3 druid: play sp_bear -> assassin sc=0.4
+R9.4 -: STATE thief 59/60 b0 inc0, druid 68/68 b0 inc0 | Oasis Bloom 10/44 {} [Oasis Water ]
+R9.4 thief: play thiefpayday sc=5.8
+R9.4 thief: play pickpocket -> e111 sc=277.0
+R9.4 thief: pick goldsack
+R9.4 druid: pick spiritmomentum
+R10.1 -: STATE thief 59/60 b0 inc21, druid 68/68 b0 inc0 | Sandworm Ravager 97/97 {} [Thrash 7], Khepri, the Sun Devourer 357/357 {sundial:1} [Rising Sun ]
+R10.1 thief: play goldsack -> e124 sc=22.9
+R10.1 thief: play thiefpayday sc=13.6
+R10.1 thief: play pickpocket -> e124 sc=10.2
+R10.1 thief: play cointoss sc=2.0
+R10.1 thief: play tcheapshot -> e124 sc=9.2
+R10.1 druid: play sp_wolf -> e124 sc=28.7
+R10.1 druid: play spiderbite -> e124 sc=15.7
+R10.1 druid: play c3_illomen -> e124 sc=7.6
+R10.1 druid: play dbarkskin -> assassin sc=5.7
+R10.2 -: STATE thief 59/60 b0 inc55, druid 68/68 b0 inc19 | Sandworm Ravager 24/97 {poison:2 vulnerable:1 ice:2} [Engulf 18], Khepri, the Sun Devourer 357/357 b39 {sundial:1 sunRad:2} [Solar Beam 37]
+R10.2 thief: play cutpurse -> e124 sc=122.9
+R10.2 thief: play duckroll -> assassin sc=15.4
+R10.2 thief: play th2_knucklebones -> e123 sc=7.3
+R10.2 thief: play evade -> assassin sc=6.7
+R10.2 thief: play prepare sc=3.6
+R10.2 druid: play sp_wolf -> e123 sc=64.1
+R10.2 druid: play c3_ursswipe -> e123 sc=10.4
+R10.2 druid: play healingrain sc=7.6
+R10.3 -: STATE thief 48/60 b0 inc24, druid 60/68 b0 inc24 | Khepri, the Sun Devourer 357/357 {sundial:1 sunRad:3} [Sun Flare 24]
+R10.3 thief: play cutpurse -> e123 sc=32.6
+R10.3 thief: play cutpurse -> e123 sc=20.6
+R10.3 thief: play tcheapshot -> e123 sc=18.2
+R10.3 thief: play th2_luckydodge -> assassin sc=12.3
+R10.3 druid: play sp_wolf -> e123 sc=55.5
+R10.3 druid: play callbear sc=19.0
+R10.3 druid: play purgingvenom sc=9.3
+R10.3 druid: play sp_bear -> mage sc=4.9
+R10.4 -: STATE thief 51/60 b0 inc23, druid 53/68 b0 inc0 | Khepri, the Sun Devourer 268/357 {sundial:1 sunRad:3 ice:3} [Sunset 24]
+R10.4 thief: play th2_knucklebones -> e123 sc=14.9
+R10.4 thief: play pickpocket -> e123 sc=11.4
+R10.4 thief: play duckroll -> assassin sc=9.5
+R10.4 thief: play cointoss sc=2.0
+R10.4 druid: play healingrain sc=13.2
+R10.4 druid: play purgingvenom sc=10.6
+R10.4 druid: play spiderbite -> e123 sc=10.2
+R10.4 druid: play c3_illomen -> e123 sc=8.1
+R10.4 druid: play sp_bear -> assassin sc=5.7
+R10.4 druid: play manabarrier -> mage sc=0.7
+R10.5 -: STATE thief 49/60 b0 inc60, druid 62/68 b0 inc0 | Sun-Roller 24/24 {c3summon:1} [Pinch 6], Sun-Roller 24/24 {c3summon:1} [Frenzied Bite 2], Khepri, the Sun Devourer 238/357 b71 {sundial:1 sunless:1} [Emerge 43]
+R10.5 thief: play thiefpayday sc=28.4
+R10.5 thief: play cutpurse -> e131 sc=97.5
+R10.5 thief: play goldsack -> e130 sc=32.6
+R10.5 thief: play th2_knucklebones -> e123 sc=10.4
+R10.5 thief: play tcheapshot -> e123 sc=9.0
+R10.5 thief: play cointoss sc=2.0
+R10.5 thief: play prepare sc=3.6
+R10.5 druid: play sp_bear -> assassin sc=17.6
+R10.5 druid: play naturestouch -> assassin sc=10.9
+R10.5 druid: play c3_ursswipe -> e123 sc=9.4
+R10.5 druid: play naturestouch -> assassin sc=9.1
+R10.5 druid: play purgingvenom sc=4.5
+R10.6 -: STATE thief 30/60 b0 inc0, druid 65/68 b0 inc34 | Khepri, the Sun Devourer 235/357 {sundial:1} [Solar Beam 34]
+R10.6 thief: play cutpurse -> e123 sc=31.5
+R10.6 thief: play duckroll -> mage sc=9.8
+R10.6 thief: play pickpocket -> e123 sc=4.7
+R10.6 thief: play prepare sc=3.6
+R10.6 thief: play th2_luckydodge -> mage sc=5.6
+R10.6 druid: play purgingvenom sc=10.4
+R10.6 druid: play dbarkskin -> mage sc=9.3
+R10.6 druid: play spiderbite -> e123 sc=7.7
+R10.6 druid: play sp_bear -> assassin sc=2.5
+R10.6 druid: play c3_shroudfeath -> assassin sc=0.7
+R10.7 -: STATE thief 33/60 b0 inc19, druid 56/68 b0 inc21 | Khepri, the Sun Devourer 187/357 {sundial:1 ice:2 poison:2 sunRad:1} [Sun Flare 20]
+R10.7 thief: play goldsack -> e123 sc=24.9
+R10.7 thief: play tcheapshot -> e123 sc=19.2
+R10.7 thief: play evade -> assassin sc=11.3
+R10.7 thief: play cointoss sc=2.0
+R10.7 thief: play greedystrike -> e123 sc=19.5
+R10.7 druid: play purgingvenom sc=13.6
+R10.7 druid: play c3_ursswipe -> e123 sc=11.6
+R10.7 druid: play manabarrier -> assassin sc=9.8
+R10.7 druid: play naturestouch -> assassin sc=7.7
+R10.7 druid: play sp_bear -> assassin sc=6.7
+R10.8 -: STATE thief 36/60 b0 inc0, druid 43/68 b0 inc0 | Khepri, the Sun Devourer 130/357 {sundial:1 ice:2 poison:1 sunRad:1} [Sand Tomb ]
+R10.8 thief: play th2_rabbitsfoot sc=1.2
+R10.8 thief: play thiefpayday sc=4.7
+R10.8 thief: play prepare sc=2.0
+R10.8 thief: play shadowinvest sc=2.1
+R10.8 thief: play cointoss sc=0.4
+R10.8 druid: play healingrain sc=14.1
+R10.8 druid: play spiderbite -> e123 sc=8.2
+R10.8 druid: play c3_illomen -> e123 sc=8.1
+R10.8 druid: play purgingvenom sc=7.5
+R10.8 druid: play naturestouch -> assassin sc=5.8
+R10.8 druid: play sp_bear -> assassin sc=0.4
+R10.9 -: STATE thief 49/60 b0 inc40, druid 51/68 b0 inc0 | Khepri, the Sun Devourer 129/357 {sundial:1 ice:4 vulnerable:1 intangible:1} [Emerge 43]
+R10.9 thief: play cutpurse -> e123 sc=11.5
+R10.9 thief: play prepare sc=3.6
+R10.9 thief: play thiefpayday sc=19.7
+R10.9 thief: play cointoss sc=0.4
+R10.9 druid: play sp_bear -> assassin sc=14.2
+R10.9 druid: play purgingvenom sc=9.0
+R10.9 druid: play naturestouch -> assassin sc=8.0
+R10.9 druid: play c3_shroudfeath -> assassin sc=6.5
+R10.10 -: STATE thief 40/60 b0 inc0, druid 54/68 b0 inc41 | Khepri, the Sun Devourer 127/357 {sundial:1 ice:6} [Solar Beam 34]
+R10.10 thief: play duckroll -> mage sc=23.6
+R10.10 thief: play th2_luckydodge -> mage sc=14.5
+R10.10 thief: play evade -> mage sc=6.7
+R10.10 thief: play th2_rabbitsfoot sc=1.2
+R10.10 druid: play purgingvenom sc=10.2
+R10.10 druid: play sp_bear -> mage sc=8.6
+R10.10 druid: play naturestouch -> mage sc=6.8
+R10.10 druid: play dbarkskin -> assassin sc=1.5
+R10.10 druid: play manabarrier -> assassin sc=0.7
+R10.11 -: STATE thief 43/60 b0 inc19, druid 48/68 b0 inc23 | Khepri, the Sun Devourer 127/357 {sundial:1 ice:6 sunRad:1} [Sun Flare 20]
+R10.11 thief: play thiefpayday sc=15.4
+R10.11 thief: play duckroll -> mage sc=15.1
+R10.11 thief: play th2_luckydodge -> mage sc=10.5
+R10.11 thief: play th2_rabbitsfoot sc=1.2
+R10.11 thief: play evade -> assassin sc=4.6
+R10.11 druid: play purgingvenom sc=10.2
+R10.11 druid: play c3_illomen -> e123 sc=8.1
+R10.11 druid: play naturestouch -> assassin sc=6.6
+R10.11 druid: play healingrain sc=0.5
+R10.11 druid: play sp_bear -> assassin sc=6.9
+R10.12 -: STATE thief 53/60 b0 inc0, druid 56/68 b0 inc0 | Khepri, the Sun Devourer 127/357 {sundial:1 ice:8 vulnerable:1 sunRad:1} [Sand Tomb ]
+R10.12 thief: play thiefpayday sc=5.3
+R10.12 thief: play prepare sc=2.0
+R10.12 thief: play cointoss sc=2.0
+R10.12 thief: play shadowinvest sc=1.9
+R10.12 druid: play purgingvenom sc=7.0
+R10.12 druid: play callraven sc=2.9
+R10.12 druid: play sp_raven sc=2.8
+R10.12 druid: play spiritmomentum sc=1.8
+R10.12 druid: play purgingvenom sc=8.4
+R10.12 druid: play naturestouch -> mage sc=5.7
+R10.12 druid: play sp_bear -> assassin sc=0.4
+R10.13 -: STATE thief 59/60 b0 inc42, druid 67/68 b0 inc0 | Khepri, the Sun Devourer 127/357 {sundial:1 ice:8 intangible:1} [Emerge 43]
+R10.13 thief: play duckroll -> assassin sc=20.6
+R10.13 thief: play evade -> assassin sc=9.3
+R10.13 thief: play cutpurse -> e123 sc=2.3
+R10.13 thief: play th2_rabbitsfoot sc=1.2
+R10.13 thief: play cutpurse -> e123 sc=6.1
+R10.13 druid: play c3_illomen -> e123 sc=12.5
+R10.13 druid: play manabarrier -> assassin sc=9.6
+R10.13 druid: play spiderbite -> e123 sc=4.2
+R10.13 druid: play sp_raven sc=2.0
+R10.13 druid: play healingrain sc=1.7
+R10.14 -: STATE thief 40/60 b0 inc56, druid 68/68 b0 inc0 | Khepri, the Sun Devourer 119/357 b71 {sundial:1 eclipse:2 corona:3} [Umbral Bite 47]
+R10.14 thief: play goldsack -> e123 sc=20.9
+R10.14 thief: play thiefpayday sc=18.1
+R10.14 thief: play th2_luckydodge -> assassin sc=24.7
+R10.14 thief: play tcheapshot -> e123 sc=13.5
+R10.14 thief: play th2_knucklebones -> e123 sc=9.0
+R10.14 thief: play pickpocket -> e123 sc=9.4
+R10.14 thief: play prepare sc=3.6
+R10.14 thief: play cointoss sc=0.4
+R10.14 druid: play c3_shroudfeath -> assassin sc=36.4
+R10.14 druid: play dbarkskin -> assassin sc=28.5
+R10.14 druid: play naturestouch -> assassin sc=17.0
+R10.14 druid: play c3_ursswipe -> e123 sc=8.0
+R10.14 druid: play purgingvenom sc=5.4
+R10.14 druid: play sp_raven sc=2.0
+R10.14 druid: play purgingvenom sc=5.0
+R10.15 -: STATE thief 23/60 b0 inc26, druid 68/68 b0 inc28 | Khepri, the Sun Devourer 130/357 {sundial:1 eclipse:2 corona:2} [Black Corona 18]
+R10.15 thief: play duckroll -> assassin sc=47.8
+R10.15 thief: play cutpurse -> e123 sc=40.5
+R10.15 thief: play cutpurse -> e123 sc=29.1
+R10.15 druid: play naturestouch -> assassin sc=21.9
+R10.15 druid: play healingrain sc=22.5
+R10.15 druid: play c3_illomen -> e123 sc=8.0
+R10.15 druid: play callbear sc=34.3
+R10.15 druid: play sp_bear -> assassin sc=10.3
+R10.15 druid: play spiderbite -> e123 sc=3.4
+R10.15 druid: play sp_raven sc=2.0
+R10.16 -: STATE thief 26/60 b0 inc59, druid 49/68 b0 inc65 | Khepri, the Sun Devourer 77/357 {sundial:1 eclipse:2 corona:1 ice:4 vulnerable:1 poison:2} [Devour the Sun 43]
+R10.16 thief: play cutpurse -> e123 sc=33.0
+R10.16 thief: play th2_knucklebones -> e123 sc=19.2
+R10.16 thief: play th2_luckydodge -> mage sc=8.5
+R10.16 thief: play tcheapshot -> e123 sc=25.2
+R10.16 druid: play dbarkskin -> mage sc=34.9
+R10.16 druid: play sp_bear -> mage sc=45.3
+R10.16 druid: play naturestouch -> mage sc=19.9
+R10.16 druid: play spiderbite -> e123 sc=14.0
+R10.17 -: STATE thief DEAD, druid 14/68 b0 inc71 | Khepri, the Sun Devourer 101/357 {sundial:1 eclipse:2 corona:3 ice:4 poison:4} [Umbral Bite 47]
+R10.17 druid: play c3_illomen -> e123 sc=8.1
+R10.17 druid: play sp_bear -> mage sc=2.4
+R10.17 druid: play c3_shroudfeath -> mage sc=1.0

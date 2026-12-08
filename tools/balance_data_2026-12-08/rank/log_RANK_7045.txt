@@ -1,0 +1,227 @@
+R1.1 -: STATE druid 68/68 b0 inc22, tidecaller 66/66 b0 inc0 | Bramblefist Vine 51/51 {} [Wild Swing 10], Venus Snapjaw 42/42 {} [Thrashing Jaws 4]
+R1.1 tidecaller: play brineshield -> mage sc=10.4
+R1.1 tidecaller: play abyssalward -> mage sc=7.5
+R1.1 tidecaller: play undertow -> e21 sc=5.5
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.1 druid: play c3_silksnare -> e21 sc=7.3
+R1.1 druid: play manabarrier -> mage sc=7.0
+R1.1 druid: play c3_illomen -> e21 sc=4.4
+R1.1 druid: play sp_spider -> e21 sc=3.7
+R1.1 druid: play c3_shroudfeath -> mage sc=3.4
+R1.2 -: STATE druid 68/68 b0 inc23, tidecaller 66/66 b0 inc0 | Bramblefist Vine 33/51 {poison:9 vulnerable:1} [Twin Lash 6], Venus Snapjaw 35/42 {} [Devour 8]
+R1.2 tidecaller: play eldritchbite -> e21 sc=12.5
+R1.2 tidecaller: play undertow -> e21 sc=10.8
+R1.2 tidecaller: play brineshield -> mage sc=9.3
+R1.2 tidecaller: play abyssalward -> mage sc=6.4
+R1.2 tidecaller: play summonspawn sc=2.8
+R1.2 druid: play spiderbite -> e22 sc=8.3
+R1.2 druid: play arcanepulse -> e22 sc=6.6
+R1.2 druid: play sp_spider -> e22 sc=3.7
+R1.3 -: STATE druid 68/68 b0 inc10, tidecaller 66/66 b0 inc0 | Venus Snapjaw 17/42 {poison:7} [Thrashing Jaws 4]
+R1.3 tidecaller: play brineshield -> mage sc=9.3
+R1.3 tidecaller: play abyssalward -> mage sc=4.6
+R1.3 tidecaller: play summonspawn sc=2.8
+R1.3 druid: play spiderbite -> e22 sc=8.3
+R1.3 druid: play sp_spider -> e22 sc=2.6
+R1.3 druid: pick c3_grove
+R1.3 tidecaller: pick abyssfusion
+R2.3 druid: upgrade c3_grove
+R2.3 tidecaller: upgrade abyssfusion
+R3.3 -: event stag n1 buttons 3 phase event
+R4.3 -: event hunt n1 buttons 4 phase event
+R4.1 -: STATE druid 68/68 b0 inc0, tidecaller 66/66 b0 inc21 | Reed Archer 30/30 {strength:2} [Aimed Shot 10], Reed Archer 34/34 {strength:2} [Steady Aim ], Pinecone Sniper 34/34 {strength:2} [Needle Pierce 10]
+R4.1 tidecaller: play eldritchbite -> e35 sc=9.0
+R4.1 tidecaller: play brineshield -> eldritch sc=7.6
+R4.1 tidecaller: play brineshield -> mage sc=1.8
+R4.1 druid: play spiderbite -> e35 sc=6.7
+R4.1 druid: play arcanepulse -> e35 sc=5.5
+R4.1 druid: play sp_bear -> eldritch sc=4.0
+R4.2 -: STATE druid 68/68 b0 inc23, tidecaller 54/66 b0 inc22 | Reed Archer 7/30 {strength:2 poison:2} [Piercing Reed 10], Reed Archer 34/34 b5 {strength:4} [Piercing Reed 10], Pinecone Sniper 34/34 {strength:2} [Pinecone Shot 10]
+R4.2 tidecaller: play undertow -> e35 sc=7.3
+R4.2 tidecaller: play summonspawn sc=4.0
+R4.2 tidecaller: play fling -> e35 sc=53.3
+R4.2 tidecaller: play summonspawn sc=2.8
+R4.2 druid: play c3_illomen -> e36 sc=10.1
+R4.2 druid: play naturestouch -> eldritch sc=8.6
+R4.2 druid: play c3_shroudfeath -> eldritch sc=6.3
+R4.2 druid: play sp_bear -> mage sc=4.6
+R4.2 druid: play c3_silksnare -> e36 sc=2.9
+R4.3 -: STATE druid 60/68 b0 inc23, tidecaller 50/66 b0 inc0 | Reed Archer 30/34 {strength:4 vulnerable:1 ice:4 poison:2} [Aimed Shot 10], Pinecone Sniper 27/34 {strength:2} [Pinecone Shot 10]
+R4.3 tidecaller: play brineshield -> mage sc=10.5
+R4.3 tidecaller: play abyssalward -> mage sc=5.9
+R4.3 tidecaller: play undertow -> e36 sc=1.8
+R4.3 tidecaller: play undertow -> e36 sc=9.6
+R4.3 druid: play spiderbite -> e36 sc=8.2
+R4.3 druid: play naturestouch -> mage sc=7.5
+R4.3 druid: play sp_bear -> eldritch sc=2.5
+R4.3 druid: play manabarrier -> eldritch sc=1.2
+R4.3 druid: play c3_shroudfeath -> eldritch sc=1.2
+R4.4 -: STATE druid 56/68 b0 inc5, tidecaller 50/66 b0 inc18 | Reed Archer 11/34 {strength:4 ice:4 poison:4} [Reed Volley 3], Pinecone Sniper 27/34 {strength:2} [Needle Pierce 10]
+R4.4 tidecaller: play fling -> e36 sc=37.8
+R4.4 tidecaller: play brineshield -> eldritch sc=10.8
+R4.4 tidecaller: play abyssalward -> eldritch sc=4.4
+R4.4 tidecaller: play summonspawn sc=2.8
+R4.4 tidecaller: play summonspawn sc=2.8
+R4.4 druid: play naturestouch -> eldritch sc=7.3
+R4.4 druid: play arcanepulse -> e37 sc=6.0
+R4.4 druid: play callspider sc=4.5
+R4.4 druid: play c3_silksnare -> e37 sc=7.8
+R4.4 druid: play sp_spider -> e37 sc=3.7
+R4.4 druid: play sp_bear -> eldritch sc=0.5
+R4.4 druid: pick c3_widowkiss
+R4.4 tidecaller: pick heartabyss
+R4.4 -: event hunt n2 buttons 4 phase event
+R4.1 -: STATE druid 56/68 b0 inc0, tidecaller 56/66 b0 inc9 | Nightshade 35/35 {strength:2} [Wilting Curse ], Nightshade 38/38 {strength:2} [Thorn Bolt 10], Spore Shaman 42/42 {strength:2} [Grow Sporelings ]
+R4.1 tidecaller: play abyssalward -> eldritch sc=7.9
+R4.1 tidecaller: play summonspawn sc=4.0
+R4.1 tidecaller: play summonspawn sc=2.8
+R4.1 tidecaller: play fling -> e51 sc=1.3
+R4.1 druid: play spiderbite -> e51 sc=6.7
+R4.1 druid: play naturestouch -> eldritch sc=6.5
+R4.1 druid: play sp_bear -> eldritch sc=4.6
+R4.1 druid: play manabarrier -> eldritch sc=0.5
+R4.1 druid: play callraven sc=1.1
+R4.1 druid: play sp_raven sc=3.6
+R4.2 -: STATE druid 56/68 b0 inc28, tidecaller 62/66 b0 inc14 | Nightshade 7/35 {strength:2 poison:2} [Venom Splash 6], Nightshade 38/38 {strength:2} [Venom Splash 6], Spore Shaman 42/42 {strength:2} [Fungal Bolt 10], Sprout 19/19 {c3summon:1} [Nibble 6]
+R4.2 tidecaller: play undertow -> e51 sc=64.1
+R4.2 tidecaller: play undertow -> e52 sc=14.4
+R4.2 tidecaller: play brineshield -> mage sc=11.8
+R4.2 tidecaller: play abyssalward -> mage sc=7.2
+R4.2 druid: play c3_illomen -> e52 sc=11.7
+R4.2 druid: play naturestouch -> mage sc=8.7
+R4.2 druid: play arcanepulse -> e52 sc=4.5
+R4.2 druid: play sp_raven sc=2.0
+R4.2 druid: play callspider sc=3.4
+R4.2 druid: play c3_silksnare -> e52 sc=6.1
+R4.2 druid: play sp_spider -> e52 sc=3.7
+R4.3 -: STATE druid 55/68 b0 inc6, tidecaller 52/66 b0 inc6 | Nightshade 8/38 {strength:2 burn:3 vulnerable:1 ice:4 poison:9} [Toxic Bloom ], Spore Shaman 42/42 {strength:2} [Spore Cloud 3], Sprout 12/19 {c3summon:1} [Sap Mend ]
+R4.3 tidecaller: play fling -> e58 sc=21.3
+R4.3 tidecaller: play eldritchbite -> e52 sc=11.9
+R4.3 tidecaller: play brineshield -> eldritch sc=9.1
+R4.3 tidecaller: play abyssalward -> mage sc=6.6
+R4.3 druid: play c3_widowkiss -> e53 sc=14.7
+R4.3 druid: play spiderbite -> e53 sc=7.8
+R4.3 druid: play naturestouch -> eldritch sc=5.4
+R4.3 druid: play sp_spider -> e53 sc=3.7
+R4.4 -: STATE druid 54/68 b0 inc2, tidecaller 57/66 b0 inc2 | Spore Shaman 16/42 {strength:2 poison:7} [Grow Sporelings ]
+R4.4 tidecaller: play undertow -> e53 sc=12.3
+R4.4 tidecaller: play brineshield -> mage sc=5.4
+R4.4 tidecaller: play summonspawn sc=2.8
+R4.4 tidecaller: play summonspawn sc=2.8
+R4.4 tidecaller: play abyssalward -> eldritch sc=1.7
+R4.4 druid: play c3_widowkiss -> e53 sc=274.2
+R5.1 -: STATE druid 54/68 b0 inc28, tidecaller 57/66 b0 inc4 | Bramble Golem 243/243 {strength:2} [Thorn Hug 22], Sunpetal Sage 30/30 {strength:2} [Solar Flare 5]
+R5.1 tidecaller: play brineshield -> mage sc=12.4
+R5.1 tidecaller: play undertow -> e69 sc=12.4
+R5.1 tidecaller: play brineshield -> mage sc=9.5
+R5.1 tidecaller: play summonspawn sc=2.8
+R5.1 druid: play naturestouch -> mage sc=8.0
+R5.1 druid: play naturestouch -> mage sc=7.4
+R5.1 druid: play sp_bear -> mage sc=5.6
+R5.1 druid: play c3_shroudfeath -> eldritch sc=2.4
+R5.1 druid: play c3_silksnare -> e69 sc=1.7
+R5.2 -: STATE druid 56/68 b0 inc43, tidecaller 57/66 b0 inc7 | Bramble Golem 224/243 {strength:2 burn:3 poison:2 etaunt:1} [Bramble Burst 18], Sunpetal Sage 30/30 {strength:2} [Sunbeam 13]
+R5.2 tidecaller: play abyssalward -> mage sc=19.4
+R5.2 tidecaller: play abyssalward -> mage sc=11.9
+R5.2 tidecaller: play eldritchbite -> e69 sc=7.8
+R5.2 tidecaller: play summonspawn sc=2.8
+R5.2 druid: play c3_illomen -> e69 sc=10.1
+R5.2 druid: play manabarrier -> mage sc=9.2
+R5.2 druid: play spiderbite -> e69 sc=7.7
+R5.2 druid: play arcanepulse -> e69 sc=6.3
+R5.2 druid: play sp_bear -> mage sc=6.2
+R5.3 -: STATE druid 33/68 b0 inc53, tidecaller 50/66 b0 inc4 | Bramble Golem 181/243 {strength:2 burn:2 poison:4 vulnerable:1 ice:4} [Crush 36], Sunpetal Sage 23/30 {strength:2} [Solar Flare 5]
+R5.3 tidecaller: play undertow -> e69 sc=22.8
+R5.3 tidecaller: play fling -> e69 sc=25.9
+R5.3 tidecaller: play brineshield -> mage sc=20.3
+R5.3 tidecaller: play summonspawn sc=2.8
+R5.3 druid: play naturestouch -> mage sc=30.6
+R5.3 druid: play manabarrier -> mage sc=28.7
+R5.3 druid: play c3_shroudfeath -> mage sc=20.3
+R5.3 druid: play c3_widowkiss -> e69 sc=19.0
+R5.3 druid: play sp_bear -> mage sc=14.1
+R5.4 -: STATE druid 21/68 b0 inc23, tidecaller 46/66 b0 inc14 | Bramble Golem 104/243 {strength:2 burn:7 poison:3 vulnerable:1 ice:4} [Thorn Hug 22], Sunpetal Sage 16/30 {strength:2} [Sunbeam 13]
+R5.4 tidecaller: play brineshield -> mage sc=36.3
+R5.4 tidecaller: play abyssalward -> mage sc=26.9
+R5.4 tidecaller: play eldritchbite -> e69 sc=10.8
+R5.4 tidecaller: play summonspawn sc=2.8
+R5.4 druid: play c3_grove sc=19.7
+R5.4 druid: play naturestouch -> mage sc=24.0
+R5.4 druid: play c3_shroudfeath -> eldritch sc=10.3
+R5.4 druid: play sp_bear -> mage sc=7.6
+R5.4 druid: play spiderbite -> e69 sc=6.5
+R5.4 druid: play sp_deer -> eldritch sc=6.5
+R5.4 druid: play arcanepulse -> e69 sc=6.3
+R5.4 druid: play c3_silksnare -> e69 sc=1.7
+R5.5 -: STATE druid 32/68 b0 inc33, tidecaller 39/66 b0 inc11 | Bramble Golem 42/243 {strength:2 burn:6 poison:8 ice:4 etaunt:1} [Bramble Burst 18], Sunpetal Sage 9/30 {strength:2} [Photosynthesis ]
+R5.5 tidecaller: play abyssalward -> mage sc=33.1
+R5.5 tidecaller: play abyssalward -> mage sc=29.3
+R5.5 tidecaller: play undertow -> e69 sc=18.5
+R5.5 tidecaller: play summonspawn sc=2.8
+R5.5 tidecaller: play summonspawn sc=2.8
+R5.5 druid: play manabarrier -> mage sc=21.5
+R5.5 druid: play c3_widowkiss -> e69 sc=14.0
+R5.5 druid: play naturestouch -> mage sc=8.9
+R5.5 druid: play naturestouch -> mage sc=8.8
+R5.5 druid: play sp_deer -> eldritch sc=7.4
+R5.5 druid: pick c3_grove
+R5.5 tidecaller: pick summonexploder
+R6.5 druid: upgrade c3_widowkiss
+R6.5 tidecaller: upgrade heartabyss
+R7.5 druid: buy c3_grove
+R7.5 tidecaller: buy abyssinstinct
+R8.5 -: event altar n1 buttons 6 phase event
+R8.5 -: event altar n2 buttons 5 phase event
+R10.1 -: STATE druid 68/68 b0 inc0, tidecaller 66/66 b0 inc24 | Morrgan the Shapeshifter 338/338 {} [Flanking Pounce 8]
+R10.1 tidecaller: play undertow -> e95 sc=10.4
+R10.1 tidecaller: play brineshield -> eldritch sc=10.0
+R10.1 tidecaller: play eldritchbite -> e95 sc=4.6
+R10.1 tidecaller: play abyssalward -> eldritch sc=4.5
+R10.1 druid: play c3_widowkiss -> e95 sc=20.4
+R10.1 druid: play c3_illomen -> e95 sc=8.0
+R10.1 druid: play spiderbite -> e95 sc=8.9
+R10.1 druid: play manabarrier -> eldritch sc=3.9
+R10.2 -: STATE druid 68/68 b0 inc0, tidecaller 61/66 b0 inc24 | Morrgan the Shapeshifter 281/338 {burn:3 vulnerable:1 ice:4 poison:6} [Flanking Pounce 8]
+R10.2 tidecaller: play heartabyss sc=11.7
+R10.2 tidecaller: play brineshield -> eldritch sc=8.6
+R10.3 -: STATE druid 68/68 b0 inc0, tidecaller 50/66 b0 inc24 | Morrgan the Shapeshifter 271/338 {burn:2 ice:4 poison:5} [Flanking Pounce 8]
+R10.3 tidecaller: play undertow -> e95 sc=5.6
+R10.4 -: STATE druid 68/68 b0 inc0, tidecaller 26/66 b0 inc28 | Morrgan (Hawk) 252/338 {burn:7 ice:4 poison:4 shifting:1 strength:3} [Diving Talons (weakened) 10]
+R10.4 tidecaller: play brineshield -> eldritch sc=37.6
+R10.4 tidecaller: play abyssalward -> eldritch sc=27.9
+R10.4 tidecaller: play abyssinstinct sc=2.7
+R10.4 druid: play c3_grove sc=55.1
+R10.4 druid: play c3_widowkiss -> e95 sc=26.4
+R10.4 druid: play c3_silksnare -> e95 sc=1.4
+R10.5 -: STATE druid 68/68 b0 inc0, tidecaller 23/66 b0 inc28 | Morrgan (Hawk) 209/338 {burn:6 ice:4 poison:6 strength:3} [Diving Talons (weakened) 10]
+R10.5 tidecaller: play brineshield -> eldritch sc=30.9
+R10.5 tidecaller: play undertow -> e95 sc=13.7
+R10.5 tidecaller: play eldritchbite -> e95 sc=8.0
+R10.5 tidecaller: play summonspawn sc=2.5
+R10.5 druid: play c3_grove sc=37.5
+R10.6 -: STATE druid 68/68 b0 inc14, tidecaller 10/66 b0 inc21 | Morrgan (Serpent) 162/338 {burn:11 ice:4 poison:5 strength:3 shifting:1} [Venom Fang (weakened) 10]
+R10.6 tidecaller: play brineshield -> eldritch sc=19.6
+R10.6 tidecaller: play undertow -> e95 sc=13.9
+R10.6 tidecaller: play fling -> e95 sc=11.7
+R10.6 tidecaller: play summonspawn sc=2.5
+R10.6 druid: play sp_deer -> eldritch sc=42.0
+R10.6 druid: play c3_grove sc=35.9
+R10.6 druid: play manabarrier -> eldritch sc=19.8
+R10.6 druid: play spiderbite -> e95 sc=10.6
+R10.6 druid: play c3_shroudfeath -> mage sc=5.8
+R10.6 druid: play c3_silksnare -> e95 sc=0.9
+R10.7 -: STATE druid 60/68 b0 inc23, tidecaller 12/66 b0 inc15 | Morrgan (Serpent) 78/338 {burn:14 ice:5 poison:14 strength:3} [Venom Fang (weakened) 10]
+R10.7 tidecaller: play abyssalward -> eldritch sc=19.7
+R10.8 -: STATE druid 37/68 b0 inc39, tidecaller 3/66 b0 inc7 | Morrgan (Bear) 98/338 b28 {burn:13 ice:5 poison:13 strength:3 shifting:1} [Maul 24]
+R10.8 tidecaller: play brineshield -> mage sc=37.1
+R10.8 tidecaller: play undertow -> e95 sc=12.9
+R10.8 tidecaller: play fling -> e95 sc=3.7
+R10.8 tidecaller: play summonspawn sc=2.5
+R10.8 druid: play sp_deer -> eldritch sc=42.0
+R10.8 druid: play manabarrier -> eldritch sc=27.9
+R10.8 druid: play spiderbite -> e95 sc=8.0
+R10.8 druid: play c3_silksnare -> e95 sc=1.4
+R10.9 -: STATE druid 5/68 b0 inc38, tidecaller 5/66 b0 inc6 | Morrgan (Bear) 62/338 b28 {burn:18 strength:3} [Maul 24]
+R10.9 tidecaller: play brineshield -> eldritch sc=33.9
+R10.9 tidecaller: play undertow -> e95 sc=9.4
+R10.9 druid: play naturestouch -> eldritch sc=37.1

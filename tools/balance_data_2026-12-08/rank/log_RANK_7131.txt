@@ -1,0 +1,158 @@
+R1.1 -: STATE elemental 68/68 b0 inc13, tidecaller 66/66 b0 inc12 | Ghoul Ravager 57/57 {} [Rend 11], Crypt Stalker 36/36 {} [Backstab 10]
+R1.1 elemental: play efrostarmor -> mage sc=12.7
+R1.1 elemental: play sparkinit -> e21 sc=9.8
+R1.1 elemental: play arcanepulse -> e21 sc=5.5
+R1.1 elemental: play frostneedle -> e21 sc=4.2
+R1.1 elemental: play frostneedle -> e21 sc=4.2
+R1.1 tidecaller: play brineshield -> eldritch sc=9.5
+R1.1 tidecaller: play undertow -> e21 sc=6.7
+R1.1 tidecaller: play undertow -> e21 sc=5.6
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.2 -: STATE elemental 61/68 b0 inc13, tidecaller 60/66 b0 inc12 | Ghoul Ravager 22/57 {ice:6} [Rend 11], Crypt Stalker 36/36 {} [Backstab 10]
+R1.2 elemental: play estaticarmor -> mage sc=17.4
+R1.2 elemental: play efirearmor -> eldritch sc=13.9
+R1.2 elemental: play embershot -> e21 sc=8.3
+R1.2 elemental: play embershot -> e21 sc=7.1
+R1.2 elemental: play manabarrier -> mage sc=6.1
+R1.2 tidecaller: play eldritchbite -> e21 sc=26.3
+R1.2 tidecaller: play brineshield -> eldritch sc=9.5
+R1.2 tidecaller: play summonspawn sc=2.8
+R1.3 -: STATE elemental 61/68 b0 inc0, tidecaller 60/66 b0 inc5 | Crypt Stalker 22/36 {burn:3} [Expose Weakness 4]
+R1.3 elemental: play estaticarmor -> eldritch sc=15.5
+R1.3 elemental: play embershot -> e22 sc=12.3
+R1.3 elemental: play sparkinit -> e22 sc=5.8
+R1.3 elemental: play arcanepulse -> e22 sc=5.5
+R1.3 tidecaller: play undertow -> e22 sc=271.5
+R1.3 elemental: pick sparkinit
+R1.3 tidecaller: pick summonassassin
+R2.1 -: STATE elemental 61/68 b0 inc8, tidecaller 60/66 b0 inc13 | Grave Warden 72/72 {} [Rotten Claw 7], Bat Matriarch 35/35 {} [Swoop 11]
+R2.1 elemental: play efirearmor -> eldritch sc=17.4
+R2.1 elemental: play frostneedle -> e29 sc=12.9
+R2.1 elemental: play sparkinit -> e29 sc=26.8
+R2.1 elemental: play embershot -> e29 sc=6.3
+R2.1 elemental: play sparkinit -> e29 sc=4.8
+R2.1 tidecaller: play abyssalward -> mage sc=7.4
+R2.1 tidecaller: play undertow -> e29 sc=6.7
+R2.1 tidecaller: play summonspawn sc=2.8
+R2.1 tidecaller: play fling -> e29 sc=1.3
+R2.2 -: STATE elemental 59/68 b0 inc6, tidecaller 53/66 b0 inc5 | Grave Warden 22/72 {ice:2 burn:3} [Groan ], Bat Matriarch 35/35 {burn:3} [Screech 4]
+R2.2 elemental: play estaticarmor -> mage sc=20.3
+R2.2 elemental: play efrostarmor -> eldritch sc=16.7
+R2.2 elemental: play embershot -> e29 sc=29.7
+R2.2 elemental: play frostneedle -> e29 sc=3.7
+R2.2 tidecaller: play eldritchbite -> e29 sc=10.4
+R2.2 tidecaller: play undertow -> e30 sc=5.5
+R2.2 tidecaller: play summonspawn sc=2.8
+R2.3 -: STATE elemental 58/68 b0 inc13, tidecaller 53/66 b0 inc0 | Bat Matriarch 14/35 {burn:2 ice:3} [Swoop 11]
+R2.3 elemental: play efirearmor -> mage sc=14.9
+R2.3 elemental: play efrostarmor -> mage sc=14.3
+R2.3 elemental: play embershot -> e30 sc=6.8
+R2.3 elemental: play frostneedle -> e30 sc=4.4
+R2.3 elemental: play arcanepulse -> e30 sc=2.1
+R2.3 tidecaller: play eldritchbite -> e30 sc=273.8
+R2.3 elemental: pick ethunderstep
+R2.3 tidecaller: pick callabyss
+R3.1 -: STATE elemental 58/68 b0 inc0, tidecaller 53/66 b0 inc23 | Grave Hexer 27/27 {} [Bone Curse ], Vampire Lord 176/176 {} [Drain Bite 23]
+R3.1 elemental: play efrostarmor -> eldritch sc=16.2
+R3.1 elemental: play sparkinit -> e38 sc=11.4
+R3.1 elemental: play sparkinit -> e38 sc=5.8
+R3.1 elemental: play arcanepulse -> e38 sc=5.5
+R3.1 tidecaller: play brineshield -> eldritch sc=11.4
+R3.1 tidecaller: play abyssalward -> eldritch sc=8.4
+R3.1 tidecaller: play undertow -> e38 sc=5.6
+R3.1 tidecaller: play summonspawn sc=2.8
+R3.2 -: STATE elemental 58/68 b0 inc32, tidecaller 48/66 b0 inc24 | Grave Hexer 4/27 {} [Hex Bolt 8], Vampire Lord 169/176 {ice:3} [Blood Feast 8]
+R3.2 elemental: play embershot -> e38 sc=48.8
+R3.2 elemental: play estaticarmor -> eldritch sc=22.8
+R3.2 elemental: play frostneedle -> e37 sc=27.4
+R3.2 elemental: play efirearmor -> mage sc=12.4
+R3.2 elemental: play embershot -> e37 sc=8.3
+R3.2 tidecaller: play brineshield -> eldritch sc=11.5
+R3.2 tidecaller: play eldritchbite -> e37 sc=9.0
+R3.2 tidecaller: play undertow -> e37 sc=7.6
+R3.2 tidecaller: play abyssalward -> mage sc=6.9
+R3.2 tidecaller: play summonspawn sc=2.8
+R3.3 -: STATE elemental 52/68 b0 inc0, tidecaller 34/66 b0 inc0 | Vampire Lord 120/176 {ice:5 burn:7} [Bat Swarm ]
+R3.3 elemental: play embershot -> e37 sc=16.2
+R3.3 elemental: play frostneedle -> e37 sc=15.4
+R3.3 elemental: play sparkinit -> e37 sc=27.4
+R3.3 tidecaller: play eldritchbite -> e37 sc=9.0
+R3.3 tidecaller: play fling -> e37 sc=1.3
+R3.3 tidecaller: play callabyss sc=0.7
+R3.4 -: STATE elemental 52/68 b0 inc0, tidecaller 34/66 b0 inc21 | Vampire Lord 62/176 b16 {ice:7 burn:8} [Drink Deep 19], Vampire Bat 16/16 {c3summon:1} [Screech ]
+R3.4 elemental: play estaticarmor -> eldritch sc=29.1
+R3.4 elemental: play efirearmor -> eldritch sc=22.6
+R3.4 elemental: play efrostarmor -> eldritch sc=34.3
+R3.4 elemental: play frostneedle -> e37 sc=23.8
+R3.4 elemental: play sparkinit -> e41 sc=5.8
+R3.4 tidecaller: play undertow -> e41 sc=10.9
+R3.4 tidecaller: play summonspawn sc=4.0
+R3.5 -: STATE elemental 52/68 b0 inc25, tidecaller 34/66 b0 inc0 | Vampire Lord 48/176 {ice:1 burn:7} [Drain Bite 23]
+R3.5 elemental: play efirearmor -> mage sc=17.6
+R3.5 elemental: play sparkinit -> e37 sc=8.8
+R3.5 elemental: play embershot -> e37 sc=8.8
+R3.5 elemental: play embershot -> e37 sc=8.8
+R3.5 elemental: play arcanepulse -> e37 sc=6.0
+R3.5 tidecaller: play undertow -> e37 sc=13.4
+R3.5 tidecaller: play brineshield -> mage sc=12.5
+R3.5 tidecaller: play summonspawn sc=4.5
+R3.5 tidecaller: play callabyss sc=1.9
+R3.5 elemental: pick lightbarrage
+R3.5 tidecaller: pick maelstrom
+R4.5 -: event arena n1 buttons 3 phase event
+R4.1 -: STATE elemental 52/68 b0 inc0, tidecaller 34/66 b0 inc12 | Raised Bones 25/25 {c3summon:1} [Bone Claw 6], Phantom Duelist 186/186 {exposed:1} [Riposte 12], Necromancer 132/132 {} [Raise Dead ]
+R4.1 elemental: play embershot -> e49 sc=23.9
+R4.1 elemental: play sparkinit -> e49 sc=16.4
+R4.1 elemental: play frostneedle -> e49 sc=27.9
+R4.1 elemental: play sparkinit -> e49 sc=2.7
+R4.1 tidecaller: play abyssalward -> mage sc=8.8
+R4.1 tidecaller: play abyssalward -> mage sc=8.1
+R4.1 tidecaller: play undertow -> e49 sc=6.5
+R4.1 tidecaller: play undertow -> e49 sc=6.6
+R4.2 -: STATE elemental 52/68 b0 inc39, tidecaller 34/66 b0 inc18 | Raised Bones 25/25 {c3summon:1} [Rattle Rush 3], Raised Bones 25/25 {c3summon:1} [Bone Claw 6], Phantom Duelist 137/186 b21 {burn:1 ice:2 intangible:1 enGarde:1} [Flurry 9], Necromancer 132/132 b14 {} [Soul Drain 12]
+R4.2 elemental: play estaticarmor -> mage sc=32.1
+R4.2 elemental: play efirearmor -> eldritch sc=26.2
+R4.2 elemental: play frostneedle -> e51 sc=27.4
+R4.2 elemental: play embershot -> e51 sc=7.5
+R4.2 elemental: play arcanepulse -> e52 sc=5.5
+R4.2 tidecaller: play maelstrom sc=54.9
+R4.2 tidecaller: play eldritchbite -> e50 sc=37.7
+R4.3 -: STATE elemental 25/68 b0 inc0, tidecaller 25/66 b0 inc12 | Phantom Duelist 137/186 {ice:4 exposed:1} [Riposte 12], Necromancer 132/132 {ice:2 burn:3} [Raise Dead ]
+R4.3 elemental: play lightbarrage sc=40.0
+R4.3 elemental: play efrostarmor -> mage sc=21.1
+R4.3 elemental: play manabarrier -> mage sc=11.9
+R4.3 elemental: play sparkinit -> e49 sc=6.3
+R4.3 elemental: play sparkinit -> e49 sc=4.8
+R4.3 tidecaller: play summonspawn sc=4.0
+R4.3 tidecaller: play callabyss sc=1.9
+R4.4 -: STATE elemental 30/68 b0 inc20, tidecaller 25/66 b0 inc36 | Raised Bones 27/27 {c3summon:1} [Bone Claw 6], Phantom Duelist 108/186 b21 {ice:7 intangible:1 enGarde:1} [Lunge 26], Necromancer 118/132 b14 {ice:2 burn:2} [Soul Drain 12]
+R4.4 elemental: play estaticarmor -> mage sc=35.6
+R4.4 elemental: play efirearmor -> mage sc=26.5
+R4.4 elemental: play frostneedle -> e54 sc=27.4
+R4.4 elemental: play embershot -> e54 sc=7.5
+R4.4 tidecaller: play fling -> e54 sc=30.3
+R4.4 tidecaller: play abyssalward -> eldritch sc=16.0
+R4.4 tidecaller: play abyssalward -> eldritch sc=24.3
+R4.4 tidecaller: play undertow -> e50 sc=6.7
+R4.4 tidecaller: play eldritchbite -> e50 sc=4.5
+R4.5 -: STATE elemental 29/68 b0 inc13, tidecaller DEAD | Phantom Duelist 111/186 {ice:7 exposed:1} [Riposte 12], Necromancer 110/132 {ice:2 burn:4} [Raise Dead ]
+R4.5 elemental: play lightbarrage sc=39.3
+R4.5 elemental: play embershot -> e49 sc=15.2
+R4.5 elemental: play frostneedle -> e49 sc=26.9
+R4.5 elemental: play arcanepulse -> e49 sc=4.5
+R4.6 -: STATE elemental 21/68 b0 inc51, tidecaller DEAD | Raised Bones 29/29 {c3summon:1} [Rattle Rush 3], Phantom Duelist 73/186 b21 {burn:1 ice:9 intangible:1 enGarde:1} [Flurry 9], Necromancer 106/132 b14 {ice:2 burn:3} [Soul Drain 12]
+R4.6 elemental: play frostneedle -> e49 sc=63.7
+R4.6 elemental: play estaticarmor -> mage sc=38.2
+R4.6 elemental: play efrostarmor -> mage sc=34.3
+R4.6 elemental: play sparkinit -> e56 sc=7.4
+R4.7 -: STATE elemental 9/68 b0 inc22, tidecaller DEAD | Raised Bones 13/29 {c3summon:1 ice:3} [Rattle Rush 3], Phantom Duelist 72/186 {ice:1 exposed:1} [Riposte 12], Necromancer 104/132 {ice:2 burn:2} [Raise Dead ]
+R4.7 elemental: play efirearmor -> mage sc=23.1
+R4.7 elemental: play efrostarmor -> mage sc=30.3
+R4.7 elemental: play manabarrier -> mage sc=33.1
+R4.7 elemental: play sparkinit -> e49 sc=28.4
+R4.7 elemental: play embershot -> e49 sc=6.0
+R4.8 -: STATE elemental 5/68 b0 inc59, tidecaller DEAD | Raised Bones 13/29 {c3summon:1 ice:6 burn:3} [Bone Claw 6], Raised Bones 29/29 {c3summon:1} [Bone Claw 6], Phantom Duelist 49/186 b21 {burn:3 ice:1 intangible:1 enGarde:1} [Lunge 26], Necromancer 102/132 b14 {ice:2 burn:1} [Soul Drain 12]
+R4.8 elemental: play frostneedle -> e56 sc=10.0
+R4.8 elemental: play sparkinit -> e56 sc=9.8
+R4.8 elemental: play arcanepulse -> e56 sc=9.5
+R4.8 elemental: play frostneedle -> e57 sc=5.9

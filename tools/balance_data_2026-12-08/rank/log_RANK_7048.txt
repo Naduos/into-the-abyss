@@ -1,0 +1,227 @@
+R1.1 -: STATE thief 60/60 b0 inc10, celestial 68/68 b0 inc15 | Boulder Hurler 34/34 {} [Rolling Boulder 9], Magma Golem 34/34 {} [Magma Bolt 9]
+R1.1 thief: play precision -> e21 sc=10.9
+R1.1 thief: play evade -> mage sc=5.1
+R1.1 thief: play tcheapshot -> e22 sc=3.2
+R1.1 thief: play cointoss sc=2.4
+R1.1 thief: play th2_knucklebones -> e22 sc=2.7
+R1.1 celestial: play manabarrier -> assassin sc=7.1
+R1.1 celestial: play starlit -> assassin sc=5.6
+R1.1 celestial: play holyspark -> e22 sc=4.3
+R1.1 celestial: play guidinglight sc=1.6
+R1.1 celestial: play manabarrier -> mage sc=5.8
+R1.2 -: STATE thief 59/60 b0 inc2, celestial 63/68 b0 inc13 | Boulder Hurler 19/34 {} [Gravel Spray 3], Magma Golem 22/34 {} [Magma Bolt 9]
+R1.2 thief: play precision -> e21 sc=11.4
+R1.2 thief: play stab -> e21 sc=42.8
+R1.2 thief: play duckroll -> mage sc=2.6
+R1.2 thief: play pickpocket -> e22 sc=1.7
+R1.2 celestial: play starlit -> mage sc=8.8
+R1.2 celestial: play celmend -> mage sc=9.1
+R1.2 celestial: play celmend -> e22 sc=7.4
+R1.2 celestial: play holyspark -> e22 sc=276.1
+R1.2 thief: pick th2_letitride
+R1.2 celestial: pick divineinterv
+R2.2 -: event golem n1 buttons 1 phase event
+R2.1 -: STATE thief 59/60 b0 inc13, celestial 68/68 b0 inc0 | Crystal Giant 126/126 {} [Crystal Fist 13]
+R2.1 thief: play th2_letitride -> e27 sc=7.4
+R2.1 thief: play duckroll -> assassin sc=5.0
+R2.1 thief: play cointoss sc=2.4
+R2.1 celestial: play manabarrier -> assassin sc=6.8
+R2.1 celestial: play starlit -> assassin sc=6.6
+R2.1 celestial: play holyspark -> e27 sc=1.3
+R2.2 -: STATE thief 60/60 b0 inc8, celestial 68/68 b0 inc4 | Crystal Giant 119/126 {} [Refract 8]
+R2.2 thief: play precision -> e27 sc=8.9
+R2.2 thief: play th2_luckydodge -> assassin sc=6.9
+R2.2 thief: play th2_letitride -> e27 sc=5.8
+R2.2 thief: play stab -> e27 sc=3.6
+R2.2 celestial: play manabarrier -> mage sc=5.1
+R2.2 celestial: play guidinglight sc=3.3
+R2.2 celestial: play holyspark -> e27 sc=2.5
+R2.2 celestial: play celmend -> assassin sc=1.1
+R2.2 celestial: play celmend -> assassin sc=5.9
+R2.3 -: STATE thief 58/60 b0 inc13, celestial 63/68 b0 inc0 | Crystal Giant 86/126 {} [Crystal Fist 13]
+R2.3 thief: play duckroll -> assassin sc=6.4
+R2.3 thief: play cointoss sc=2.4
+R2.3 thief: play precision -> e27 sc=6.7
+R2.3 celestial: play starlit -> mage sc=9.3
+R2.3 celestial: play manabarrier -> assassin sc=7.6
+R2.3 celestial: play manabarrier -> assassin sc=2.7
+R2.3 celestial: play holyspark -> e27 sc=2.5
+R2.4 -: STATE thief 58/60 b0 inc5, celestial 68/68 b0 inc9 | Crystal Giant 74/126 {} [Refract 8]
+R2.4 thief: play evade -> mage sc=6.3
+R2.4 thief: play duckroll -> assassin sc=6.2
+R2.4 thief: play th2_rabbitsfoot sc=1.2
+R2.4 thief: play th2_luckydodge -> mage sc=5.4
+R2.4 celestial: play starlit -> assassin sc=8.1
+R2.4 celestial: play celmend -> assassin sc=7.6
+R2.4 celestial: play holyspark -> e27 sc=6.0
+R2.4 celestial: play guidinglight sc=2.8
+R2.4 celestial: play sacredflame -> e27 sc=11.4
+R2.4 celestial: play celmend -> e27 sc=4.4
+R2.5 -: STATE thief 60/60 b0 inc14, celestial 68/68 b0 inc0 | Crystal Giant 50/126 {} [Crystal Fist 13]
+R2.5 thief: play precision -> e27 sc=8.9
+R2.5 thief: play th2_letitride -> e27 sc=7.9
+R2.5 thief: play stab -> e27 sc=4.8
+R2.5 thief: play cointoss sc=2.4
+R2.5 thief: play th2_knucklebones -> e27 sc=2.0
+R2.5 celestial: play divineinterv -> assassin sc=9.3
+R2.5 celestial: play sacredflame -> e27 sc=11.5
+R2.5 celestial: play manabarrier -> assassin sc=5.9
+R2.5 celestial: play holyspark -> e27 sc=4.3
+R2.6 -: STATE thief 54/60 b0 inc9, celestial 63/68 b0 inc5 | Crystal Giant 8/126 {} [Refract 8]
+R2.6 thief: play precision -> e27 sc=305.4
+R2.6 thief: pick shadowinvest
+R2.6 celestial: pick shatteredgrace
+R3.6 -: event anomaly n1 buttons 1 phase event
+R3.6 -: event anomaly n2 buttons 48 phase event
+R3.6 -: event anomaly n3 buttons 48 phase event
+R3.6 -: event anomaly n4 buttons 47 phase event
+R3.6 -: event anomaly n5 buttons 47 phase event
+R3.6 -: event anomaly n6 buttons 46 phase event
+R3.6 -: event anomaly n7 buttons 46 phase event
+R3.6 -: event anomaly n8 buttons 46 phase event
+R3.6 -: event anomaly n9 buttons 45 phase event
+R3.6 -: event anomaly n10 buttons 45 phase event
+R3.6 -: event anomaly n11 buttons 44 phase event
+R3.6 -: event anomaly n12 buttons 43 phase event
+R3.6 -: event anomaly n13 buttons 43 phase event
+R3.6 -: event anomaly n14 buttons 43 phase event
+R3.6 -: event anomaly n15 buttons 42 phase event
+R3.6 -: event anomaly n16 buttons 42 phase event
+R3.6 -: event anomaly n17 buttons 42 phase event
+R3.6 -: event anomaly n18 buttons 41 phase event
+R3.6 -: event anomaly n19 buttons 41 phase event
+R3.6 -: event anomaly n20 buttons 41 phase event
+R3.6 -: event anomaly n21 buttons 41 phase event
+R3.6 -: event anomaly n22 buttons 41 phase event
+R3.6 -: event anomaly n23 buttons 40 phase event
+R3.6 -: event anomaly n24 buttons 29 phase event
+R3.6 -: event anomaly n25 buttons 18 phase event
+R3.6 -: event anomaly n26 buttons 18 phase event
+R3.6 -: event anomaly n27 buttons 17 phase event
+R3.6 -: event anomaly n28 buttons 17 phase event
+R3.6 -: event anomaly n29 buttons 16 phase event
+R3.6 -: event anomaly n30 buttons 16 phase event
+R3.6 -: event anomaly n31 buttons 16 phase event
+R3.6 -: event anomaly n32 buttons 15 phase event
+R3.6 -: event anomaly n33 buttons 14 phase event
+R3.6 -: event anomaly n34 buttons 13 phase event
+R3.6 -: event anomaly n35 buttons 13 phase event
+R3.6 -: event anomaly n36 buttons 13 phase event
+R3.6 -: event anomaly n37 buttons 12 phase event
+R3.6 -: event anomaly n38 buttons 12 phase event
+R3.6 -: event anomaly n39 buttons 12 phase event
+R3.6 -: event anomaly n40 buttons 12 phase event
+R4.1 -: STATE thief 54/60 b0 inc17, celestial 63/68 b0 inc9 | Granite Sentinel 97/97 {} [Rumble ], Boulder Hurler 51/51 {} [Rolling Boulder 15]
+R4.1 thief: play evade -> assassin sc=7.2
+R4.1 thief: play th2_ladyluck sc=3.9
+R4.1 thief: play pickpocket -> e34 sc=1.7
+R4.1 celestial: play celmend -> assassin sc=8.7
+R4.1 celestial: play manabarrier -> mage sc=7.3
+R4.1 celestial: play celmend -> mage sc=5.3
+R4.1 celestial: play shatteredgrace sc=4.4
+R4.2 -: STATE thief 48/60 b0 inc0, celestial 65/68 b0 inc21 | Granite Sentinel 94/97 b8 {etaunt:1} [Stone Wall ], Boulder Hurler 51/51 {} [Boulder 18]
+R4.2 thief: play goldencontract sc=10.9
+R4.2 thief: play th2_knucklebones -> e34 sc=13.7
+R4.2 thief: play duckroll -> mage sc=5.8
+R4.2 thief: play cointoss sc=2.4
+R4.2 thief: play th2_luckydodge -> mage sc=7.8
+R4.2 celestial: play holyspark -> e34 sc=12.5
+R4.2 celestial: play sacredflame -> e34 sc=4.5
+R4.2 celestial: play constellation -> assassin sc=4.4
+R4.2 celestial: play arcanefocus sc=0.7
+R4.3 -: STATE thief 43/60 b0 inc17, celestial 53/68 b0 inc9 | Granite Sentinel 64/97 b10 {burn:5} [Rumble ], Boulder Hurler 46/51 {} [Rolling Boulder 15]
+R4.3 thief: play stab -> e35 sc=10.0
+R4.3 thief: play duckroll -> assassin sc=7.6
+R4.3 thief: play evade -> assassin sc=6.7
+R4.3 thief: play th2_knucklebones -> e35 sc=5.5
+R4.3 celestial: play starlit -> assassin sc=15.7
+R4.3 celestial: play celmend -> mage sc=9.6
+R4.3 celestial: play manabarrier -> assassin sc=7.8
+R4.3 celestial: play sacredflame -> e35 sc=4.5
+R4.3 celestial: play arcanefocus sc=0.9
+R4.4 -: STATE thief 52/60 b0 inc25, celestial 52/68 b0 inc4 | Granite Sentinel 59/97 b8 {burn:4 etaunt:1} [Slab Smash 14], Boulder Hurler 21/51 {} [Gravel Spray 5]
+R4.4 thief: play th2_luckydodge -> assassin sc=10.2
+R4.4 thief: play cointoss sc=2.4
+R4.4 thief: play th2_knucklebones -> e34 sc=4.7
+R4.4 celestial: play manabarrier -> assassin sc=15.1
+R4.4 celestial: play celmend -> assassin sc=9.2
+R4.4 celestial: play holyspark -> e34 sc=8.2
+R4.4 celestial: play shatteredgrace sc=5.6
+R4.5 -: STATE thief 51/60 b0 inc23, celestial 48/68 b0 inc0 | Granite Sentinel 41/97 {burn:3} [Stone Wall ], Boulder Hurler 21/51 {} [Boulder 18]
+R4.5 thief: play stab -> e34 sc=11.0
+R4.5 thief: play th2_luckydodge -> assassin sc=9.7
+R4.5 thief: play evade -> assassin sc=7.4
+R4.5 thief: play duckroll -> assassin sc=6.9
+R4.5 thief: play pickpocket -> e34 sc=2.7
+R4.5 celestial: play holyspark -> e34 sc=12.5
+R4.5 celestial: play starlit -> mage sc=10.0
+R4.5 celestial: play manabarrier -> assassin sc=8.1
+R4.6 -: STATE thief 46/60 b0 inc19, celestial 49/68 b0 inc10 | Granite Sentinel 9/97 b10 {burn:2} [Bedrock ], Boulder Hurler 16/51 {} [Rolling Boulder 15]
+R4.6 thief: play th2_luckydodge -> assassin sc=13.7
+R4.6 thief: play evade -> mage sc=8.0
+R4.6 thief: play duckroll -> assassin sc=7.3
+R4.6 thief: play pickpocket -> e35 sc=3.9
+R4.6 celestial: play celmend -> mage sc=9.6
+R4.6 celestial: play celmend -> assassin sc=15.3
+R4.6 celestial: play sacredflame -> e35 sc=79.0
+R4.7 -: STATE thief 52/60 b0 inc0, celestial 58/68 b0 inc0 | Granite Sentinel 7/97 b7 {burn:1 bulwark:30} [Rumble ]
+R4.7 thief: play stab -> e34 sc=5.9
+R4.7 thief: play th2_knucklebones -> e34 sc=4.4
+R4.7 thief: pick cheapshot
+R4.7 celestial: pick divineinterv
+R5.1 -: STATE thief 52/60 b0 inc0, celestial 58/68 b0 inc11 | Storm Rune-Shaman 187/187 {} [Gather Storm (1/2) 11]
+R5.1 thief: play cheapshot -> e40 sc=9.1
+R5.1 thief: play th2_luckydodge -> mage sc=8.0
+R5.1 thief: play duckroll -> mage sc=2.8
+R5.1 celestial: play divineinterv -> mage sc=9.5
+R5.1 celestial: play starlit -> assassin sc=7.7
+R5.1 celestial: play celmend -> assassin sc=11.1
+R5.2 -: STATE thief 60/60 b0 inc15, celestial 68/68 b0 inc8 | Storm Rune-Shaman 179/187 b18 {strength:1} [Static Charge (2/2) 14]
+R5.2 thief: play goldencontract sc=14.3
+R5.2 thief: play th2_knucklebones -> e40 sc=12.7
+R5.2 thief: play evade -> assassin sc=6.3
+R5.2 thief: play th2_ladyluck sc=2.7
+R5.2 thief: play cointoss sc=2.4
+R5.2 celestial: play manabarrier -> assassin sc=6.9
+R5.2 celestial: play shatteredgrace sc=5.6
+R5.2 celestial: play constellation -> mage sc=3.2
+R5.2 celestial: play arcanefocus sc=0.6
+R5.3 -: STATE thief 56/60 b0 inc70, celestial 57/68 b0 inc70 | Storm Rune-Shaman 173/187 b2 {strength:1 burn:5} [Lightning Storm! 13]
+R5.3 thief: play kingsvault sc=42.0
+R5.3 thief: play th2_luckydodge -> assassin sc=38.1
+R5.3 thief: play duckroll -> assassin sc=16.6
+R5.3 thief: play evade -> assassin sc=11.6
+R5.3 thief: play stab -> e40 sc=7.0
+R5.3 thief: play cointoss sc=2.4
+R5.3 celestial: play divineinterv -> mage sc=29.3
+R5.3 celestial: play manabarrier -> mage sc=24.0
+R5.3 celestial: play celmend -> assassin sc=15.7
+R5.3 celestial: play sacredflame -> e40 sc=21.6
+R5.4 -: STATE thief 21/60 b0 inc0, celestial 3/68 b0 inc13 | Storm Rune-Shaman 138/187 {strength:1 burn:10} [Gather Storm (1/2) 11]
+R5.4 thief: play th2_luckydodge -> mage sc=20.3
+R5.4 thief: play evade -> mage sc=19.4
+R5.4 thief: play stab -> e40 sc=7.6
+R5.4 thief: play duckroll -> mage sc=5.1
+R5.4 thief: play cointoss sc=2.4
+R5.4 celestial: play celmend -> mage sc=32.5
+R5.4 celestial: play starlit -> mage sc=18.4
+R5.5 -: STATE thief 21/60 b0 inc18, celestial 15/68 b0 inc9 | Storm Rune-Shaman 117/187 b18 {strength:2 burn:9} [Static Charge (2/2) 14]
+R5.5 thief: play evade -> assassin sc=22.9
+R5.5 thief: play cheapshot -> e40 sc=6.7
+R5.5 thief: play th2_luckydodge -> mage sc=29.3
+R5.5 thief: play duckroll -> assassin sc=17.6
+R5.5 thief: play pickpocket -> e40 sc=1.5
+R5.5 celestial: play celmend -> assassin sc=21.6
+R5.5 celestial: play manabarrier -> assassin sc=12.8
+R5.5 celestial: play holyspark -> e40 sc=12.2
+R5.5 celestial: play manabarrier -> assassin sc=9.9
+R5.5 celestial: play shatteredgrace sc=5.6
+R5.6 -: STATE thief 22/60 b0 inc85, celestial 12/68 b0 inc85 | Storm Rune-Shaman 101/187 b2 {strength:2 burn:8} [Lightning Storm! 13]
+R5.6 thief: play stab -> e40 sc=9.4
+R5.6 thief: play th2_knucklebones -> e40 sc=4.7
+R5.6 thief: play cointoss sc=2.4
+R5.6 thief: play cheapshot -> e40 sc=7.9
+R5.6 celestial: play sacredflame -> e40 sc=13.4
+R5.6 celestial: play starlit -> assassin sc=6.1
+R5.6 celestial: play divineinterv -> assassin sc=6.7
+R5.6 celestial: play astralremedy -> assassin sc=2.4

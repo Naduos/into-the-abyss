@@ -1,0 +1,361 @@
+R1.1 -: STATE barbarian 70/70 b0 inc5, popidol 60/60 b0 inc5 | Brass Golem 56/56 {} [Brass Bulwark ], Tesla Coil 22/22 {} [Arc Storm 4]
+R1.1 popidol: play sgdancestep sc=6.8
+R1.1 popidol: play sghighnote -> e22 sc=6.6
+R1.1 popidol: play sgglitter sc=3.4
+R1.1 popidol: play sgcatchyhook -> e22 sc=3.2
+R1.1 barbarian: play deepwound sc=10.1
+R1.1 barbarian: play axecleave sc=7.7
+R1.1 barbarian: play axecleave sc=6.5
+R1.1 barbarian: play axecleave sc=6.5
+R1.2 -: STATE barbarian 66/70 b0 inc0, popidol 60/60 b0 inc0 | Brass Golem 22/56 b9 {bleed:3 bulwark:20} [Clang! ]
+R1.2 popidol: play sgwarmup sc=5.0
+R1.2 popidol: play sghighnote -> e21 sc=2.7
+R1.2 popidol: play sgcatchyhook -> e21 sc=1.9
+R1.2 barbarian: play recklessswing sc=5.8
+R1.2 barbarian: play bloodfeast sc=5.0
+R1.3 -: STATE barbarian 67/70 b0 inc9, popidol 60/60 b0 inc0 | Brass Golem 12/56 b7 {bleed:2 etaunt:1} [Hammer Arm 8]
+R1.3 popidol: play sgwarmup sc=5.0
+R1.3 popidol: play sgpose -> knight sc=5.5
+R1.3 popidol: play sghighnote -> e21 sc=4.6
+R1.3 popidol: play sgglitter sc=0.8
+R1.3 barbarian: play axecleave sc=9.4
+R1.3 barbarian: play axecleave sc=278.8
+R1.3 barbarian: pick bloodrage
+R1.3 popidol: pick sgafterglow
+R2.1 -: STATE barbarian 67/70 b0 inc0, popidol 60/60 b0 inc15 | Gatehouse Automaton 67/67 {} [Shutters Down ], Steam Harpooner 41/41 {} [Harpoon 13]
+R2.1 popidol: play sgpose -> singer sc=7.5
+R2.1 popidol: play sgglitter sc=6.6
+R2.1 popidol: play sghighnote -> e31 sc=5.4
+R2.1 popidol: play sghighnote -> e31 sc=4.3
+R2.1 popidol: play sgcatchyhook -> e31 sc=2.2
+R2.1 barbarian: play deepwound sc=11.9
+R2.1 barbarian: play axecleave sc=9.3
+R2.1 barbarian: play axecleave sc=8.1
+R2.1 barbarian: play savageroar sc=4.7
+R2.2 -: STATE barbarian 63/70 b0 inc9, popidol 52/60 b0 inc13 | Gatehouse Automaton 12/67 b12 {bleed:3 shaken:2} [Portcullis Slam 10], Steam Harpooner 38/41 {} [Chain Harpoon 11]
+R2.2 popidol: play sgfanwall -> knight sc=10.9
+R2.2 popidol: play sgafterglow sc=9.5
+R2.2 popidol: play sgpose -> singer sc=6.7
+R2.2 popidol: play sgdancestep sc=5.1
+R2.2 barbarian: play recklessswing sc=9.7
+R2.2 barbarian: play axecleave sc=26.0
+R2.2 barbarian: play bloodfeast sc=5.2
+R2.3 -: STATE barbarian 64/70 b0 inc0, popidol 50/60 b0 inc15 | Steam Harpooner 38/41 {} [Harpoon 13]
+R2.3 popidol: play sgpose -> singer sc=8.5
+R2.3 popidol: play sgdancestep sc=7.8
+R2.3 popidol: play sghighnote -> e32 sc=5.4
+R2.3 popidol: play sgcatchyhook -> e32 sc=3.2
+R2.3 barbarian: play deepwound sc=12.4
+R2.3 barbarian: play bloodrage sc=8.9
+R2.3 barbarian: play axecleave sc=8.1
+R2.3 barbarian: play bloodfeast sc=4.9
+R2.4 barbarian: pick bloodrecovery
+R2.4 popidol: pick sgchorus
+R3.4 -: event replicator n1 buttons 5 phase event
+R3.4 -: event replicator n2 buttons 16 phase event
+R3.4 -: event replicator n3 buttons 15 phase event
+R3.4 -: event replicator n4 buttons 15 phase event
+R3.4 -: event replicator n5 buttons 14 phase event
+R3.4 -: event replicator n6 buttons 14 phase event
+R3.4 -: event replicator n7 buttons 13 phase event
+R3.4 -: event replicator n8 buttons 13 phase event
+R4.1 -: STATE barbarian 69/70 b0 inc15, popidol 44/60 b0 inc15 | Tick 116/116 {inSync:1} [Pincer 15], Tock 116/116 {inSync:1} [Pincer 15]
+R4.1 popidol: play sgafterglow sc=12.9
+R4.1 popidol: play sgpose -> singer sc=7.8
+R4.1 popidol: play sgchorus -> e41 sc=6.7
+R4.1 barbarian: play braceyourself sc=11.4
+R4.1 barbarian: play savageroar sc=9.6
+R4.1 barbarian: play axecleave sc=9.2
+R4.2 -: STATE barbarian 62/70 b0 inc0, popidol 38/60 b0 inc24 | Tick 80/116 {inSync:1} [Crossfire 12], Tock 116/116 {inSync:1} [Crossfire 12]
+R4.2 popidol: play sgfanwall -> singer sc=13.1
+R4.2 popidol: play sghighnote -> e41 sc=6.6
+R4.2 popidol: play sgglitter sc=5.4
+R4.2 popidol: play sgwarmup sc=2.2
+R4.2 popidol: play sgdancestep sc=9.5
+R4.2 barbarian: play deepwound sc=13.3
+R4.2 barbarian: play recklessswing sc=11.0
+R4.2 barbarian: play bloodrecovery sc=10.9
+R4.2 barbarian: play axecleave sc=8.9
+R4.2 barbarian: play axecleave sc=8.9
+R4.3 -: STATE barbarian 70/70 b0 inc0, popidol 22/60 b0 inc0 | Tick 24/116 {inSync:1 bleed:3} [Mainspring ], Tock 113/116 {inSync:1} [Mainspring ]
+R4.3 popidol: play sgchorus -> e41 sc=9.1
+R4.3 popidol: play sgglitter sc=5.4
+R4.3 popidol: play sgwarmup sc=3.3
+R4.3 popidol: play sghighnote -> e41 sc=5.3
+R4.3 barbarian: play recklessswing sc=14.1
+R4.3 barbarian: play bloodfeast sc=3.7
+R4.4 -: STATE barbarian 66/70 b0 inc0, popidol 22/60 b0 inc19 | Tock 104/116 b14 {offBeat:1 strength:2} [Pincer 15]
+R4.4 popidol: play sgpose -> singer sc=29.0
+R4.4 popidol: play sgfanwall -> singer sc=18.7
+R4.4 popidol: play sghighnote -> e42 sc=4.3
+R4.4 popidol: play sgcatchyhook -> e42 sc=2.4
+R4.4 barbarian: play deepwound sc=12.2
+R4.4 barbarian: play axecleave sc=9.6
+R4.4 barbarian: play axecleave sc=9.6
+R4.4 barbarian: play axecleave sc=8.6
+R4.5 -: STATE barbarian 66/70 b0 inc15, popidol 12/60 b0 inc8 | Tock 49/116 {offBeat:1 strength:2 bleed:3} [Crossfire 12]
+R4.5 popidol: play sgdancestep sc=24.7
+R4.5 popidol: play sgchorus -> e42 sc=9.1
+R4.5 popidol: play sgcatchyhook -> e42 sc=3.3
+R4.5 popidol: play sgglitter sc=1.2
+R4.5 barbarian: play savageroar sc=13.6
+R4.5 barbarian: play deepwound sc=13.0
+R4.5 barbarian: play recklessswing sc=322.9
+R4.5 barbarian: pick c3_scentblood
+R4.5 popidol: pick sglaser
+R5.5 -: event forge n1 buttons 1 phase event
+R5.5 -: event forge n2 buttons 27 phase event
+R5.5 -: event forge n3 buttons 27 phase event
+R5.5 -: event forge n4 buttons 26 phase event
+R5.5 -: event forge n5 buttons 26 phase event
+R5.5 -: event forge n6 buttons 25 phase event
+R5.5 -: event forge n7 buttons 25 phase event
+R5.5 -: event forge n8 buttons 24 phase event
+R5.5 -: event forge n9 buttons 24 phase event
+R5.5 -: event forge n10 buttons 23 phase event
+R5.5 -: event forge n11 buttons 23 phase event
+R5.5 -: event forge n12 buttons 23 phase event
+R5.5 -: event forge n13 buttons 23 phase event
+R5.5 -: event forge n14 buttons 21 phase event
+R5.5 -: event forge n15 buttons 19 phase event
+R5.5 -: event forge n16 buttons 18 phase event
+R5.5 -: event forge n17 buttons 18 phase event
+R5.5 -: event forge n18 buttons 17 phase event
+R5.5 -: event forge n19 buttons 17 phase event
+R5.5 -: event forge n20 buttons 16 phase event
+R5.5 -: event forge n21 buttons 16 phase event
+R5.5 -: event forge n22 buttons 15 phase event
+R5.5 -: event forge n23 buttons 15 phase event
+R5.5 -: event forge n24 buttons 15 phase event
+R5.5 -: event forge n25 buttons 14 phase event
+R5.5 -: event forge n26 buttons 13 phase event
+R5.5 -: event forge n27 buttons 13 phase event
+R5.5 -: event forge n28 buttons 12 phase event
+R5.5 -: event forge n29 buttons 12 phase event
+R5.5 -: event forge n30 buttons 12 phase event
+R5.5 -: event forge n31 buttons 12 phase event
+R5.5 -: event forge n32 buttons 11 phase event
+R5.5 -: event forge n33 buttons 9 phase event
+R5.5 -: event forge n34 buttons 9 phase event
+R5.5 -: event forge n35 buttons 9 phase event
+R5.5 -: event forge n36 buttons 9 phase event
+R5.5 -: event forge n37 buttons 9 phase event
+R5.5 -: event forge n38 buttons 6 phase event
+R5.5 -: event forge n39 buttons 5 phase event
+R5.5 -: event forge n40 buttons 4 phase event
+R6.5 -: event anomaly n1 buttons 1 phase event
+R6.5 -: event anomaly n2 buttons 52 phase event
+R6.5 -: event anomaly n3 buttons 52 phase event
+R6.5 -: event anomaly n4 buttons 51 phase event
+R6.5 -: event anomaly n5 buttons 51 phase event
+R6.5 -: event anomaly n6 buttons 50 phase event
+R6.5 -: event anomaly n7 buttons 50 phase event
+R6.5 -: event anomaly n8 buttons 49 phase event
+R6.5 -: event anomaly n9 buttons 48 phase event
+R6.5 -: event anomaly n10 buttons 49 phase event
+R6.5 -: event anomaly n11 buttons 49 phase event
+R6.5 -: event anomaly n12 buttons 35 phase event
+R6.5 -: event anomaly n13 buttons 35 phase event
+R6.5 -: event anomaly n14 buttons 35 phase event
+R6.5 -: event anomaly n15 buttons 34 phase event
+R6.5 -: event anomaly n16 buttons 34 phase event
+R6.5 -: event anomaly n17 buttons 34 phase event
+R6.5 -: event anomaly n18 buttons 33 phase event
+R6.5 -: event anomaly n19 buttons 21 phase event
+R6.5 -: event anomaly n20 buttons 21 phase event
+R6.5 -: event anomaly n21 buttons 19 phase event
+R6.5 -: event anomaly n22 buttons 19 phase event
+R6.5 -: event anomaly n23 buttons 19 phase event
+R6.5 -: event anomaly n24 buttons 19 phase event
+R6.5 -: event anomaly n25 buttons 17 phase event
+R6.5 -: event anomaly n26 buttons 16 phase event
+R6.5 -: event anomaly n27 buttons 15 phase event
+R6.5 -: event anomaly n28 buttons 15 phase event
+R6.5 -: event anomaly n29 buttons 13 phase event
+R6.5 -: event anomaly n30 buttons 13 phase event
+R6.5 -: event anomaly n31 buttons 12 phase event
+R6.5 -: event anomaly n32 buttons 12 phase event
+R6.5 -: event anomaly n33 buttons 12 phase event
+R6.5 -: event anomaly n34 buttons 11 phase event
+R6.5 -: event anomaly n35 buttons 10 phase event
+R6.5 -: event anomaly n36 buttons 10 phase event
+R6.5 -: event anomaly n37 buttons 9 phase event
+R6.5 -: event anomaly n38 buttons 9 phase event
+R6.5 -: event anomaly n39 buttons 8 phase event
+R6.5 -: event anomaly n40 buttons 8 phase event
+R7.1 -: STATE barbarian 62/70 b0 inc28, popidol 12/60 b0 inc10 | Piston Brute 83/83 {} [Piston Slam 16], Rivet Gunner 36/36 {} [Through-Rivet 13], Tesla Coil 38/38 {} [Arc Storm 5], Workmaster 43/43 {} [Assemble Drone ]
+R7.1 popidol: play sgafterglow sc=21.6
+R7.1 popidol: play sgfanwall -> singer sc=21.9
+R7.1 popidol: play sgglitter sc=11.6
+R7.1 popidol: play sghighnote -> e54 sc=4.3
+R7.1 barbarian: play bloodfeast sc=7.5
+R7.1 barbarian: play recklessswing sc=8.1
+R7.1 barbarian: play bloodfeast sc=6.1
+R7.2 -: STATE barbarian 36/70 b0 inc25, popidol 8/60 b0 inc11 | Piston Brute 56/83 {} [Double Stroke 8], Rivet Gunner 33/36 {} [Rivet Shot 14], Tesla Coil 35/38 {} [Lightning Arc 14], Workmaster 40/43 b5 {} [Tune-Up ], Drone 24/24 {c3summon:1} [Hover ]
+R7.2 popidol: play sgpose -> singer sc=25.6
+R7.2 popidol: play sgdancestep sc=25.8
+R7.2 popidol: play sgcatchyhook -> e54 sc=4.3
+R7.2 barbarian: play bloodrecovery sc=43.0
+R7.2 barbarian: play braceyourself sc=18.0
+R7.2 barbarian: play braceyourself sc=12.3
+R7.2 barbarian: play axecleave sc=9.8
+R7.3 -: STATE barbarian 45/70 b0 inc34, popidol 6/60 b0 inc17 | Piston Brute 27/83 {strength:1} [Double Stroke 8], Rivet Gunner 33/36 {strength:1} [Through-Rivet 13], Tesla Coil 35/38 {strength:1} [Lightning Arc 14], Workmaster 40/43 b5 {} [Wrench Throw 10], Drone 24/24 b5 {c3summon:1 strength:1} [Zap 6]
+R7.3 popidol: play sgpose -> knight sc=20.3
+R7.3 popidol: play sgearworm -> e54 sc=8.5
+R7.3 popidol: play sgcatchyhook -> e54 sc=4.5
+R7.3 popidol: play sgafterglow sc=0.5
+R7.3 barbarian: play axecleave sc=66.4
+R7.3 barbarian: play bloodrecovery sc=14.4
+R7.3 barbarian: play axecleave sc=7.7
+R7.3 barbarian: play wsecondwind sc=5.2
+R7.4 -: STATE barbarian 39/70 b0 inc18, popidol DEAD | Rivet Gunner 22/36 {strength:1} [Through-Rivet 13], Tesla Coil 35/38 {strength:1} [Capacitor ], Workmaster 40/43 {} [Assemble Drone ], Drone 24/24 {c3summon:1 strength:1} [Needle Drop 5]
+R7.4 barbarian: play braceyourself sc=20.3
+R7.4 barbarian: play braceyourself sc=10.4
+R7.4 barbarian: play axecleave sc=9.4
+R7.5 -: STATE barbarian 39/70 b0 inc39, popidol DEAD | Rivet Gunner 11/36 {strength:1} [Through-Rivet 13], Tesla Coil 35/38 b7 {strength:2} [Arc Storm 5], Workmaster 40/43 b5 {} [Wrench Throw 10], Drone 19/19 {c3summon:1} [Needle Drop 5], Drone 24/24 {c3summon:1 strength:1} [Needle Drop 5]
+R7.5 barbarian: play axecleave sc=100.4
+R7.5 barbarian: play bloodrecovery sc=38.8
+R7.5 barbarian: play braceyourself sc=15.1
+R7.6 -: STATE barbarian 32/70 b0 inc29, popidol DEAD | Tesla Coil 33/38 {strength:2} [Arc Storm 5], Workmaster 40/43 {} [Wrench Throw 10], Drone 19/19 {c3summon:1} [Zap 6], Drone 24/24 {c3summon:1 strength:1} [Zap 6]
+R7.6 barbarian: play braceyourself sc=47.6
+R7.6 barbarian: play bloodfeast sc=15.8
+R7.6 barbarian: play wsecondwind sc=9.6
+R7.6 barbarian: play recklessswing sc=5.8
+R7.7 -: STATE barbarian 22/70 b0 inc11, popidol DEAD | Tesla Coil 17/38 {strength:2} [Capacitor ], Workmaster 40/43 {} [Tune-Up ], Drone 19/19 {c3summon:1} [Needle Drop 5], Drone 24/24 {c3summon:1 strength:1} [Needle Drop 5]
+R7.7 barbarian: play bloodrecovery sc=42.0
+R7.7 barbarian: play braceyourself sc=14.0
+R7.7 barbarian: play axecleave sc=13.4
+R7.8 -: STATE barbarian 29/70 b0 inc18, popidol DEAD | Workmaster 40/43 b5 {} [Wrench Throw 10], Drone 19/19 {c3summon:1 strength:1} [Hover ], Drone 24/24 {c3summon:1 strength:2} [Zap 6]
+R7.8 barbarian: play bloodfeast sc=19.7
+R7.8 barbarian: play recklessswing sc=13.1
+R7.8 barbarian: play axecleave sc=13.4
+R7.8 barbarian: play wsecondwind sc=6.1
+R7.9 -: STATE barbarian 20/70 b0 inc24, popidol DEAD | Workmaster 10/43 {} [Wrench Throw 10], Drone 19/19 b5 {c3summon:1 strength:1} [Needle Drop 5], Drone 24/24 {c3summon:1 strength:2} [Zap 6]
+R7.9 barbarian: play axecleave sc=480.6
+R7.9 barbarian: pick deepwound
+R7.9 popidol: skip reward 
+R8.1 -: STATE barbarian 20/70 b0 inc21, popidol 15/60 b0 inc13 | Sawrunner 74/74 {} [Saw Frenzy 4], Clockwork Spider 46/46 {} [Needle Bite 13], Tesla Coil 31/31 {} [Arc Storm 5], Boiler Imp 33/33 {} [Pressure Valve ], Assembly Line 37/37 {} [Conveyor Slam 11]
+R8.1 popidol: play sgpose -> singer sc=30.0
+R8.1 popidol: play sgdancestep sc=21.0
+R8.1 popidol: play sghighnote -> e66 sc=5.4
+R8.1 popidol: play sgcatchyhook -> e66 sc=3.2
+R8.1 popidol: play sgwarmup sc=2.2
+R8.1 barbarian: play braceyourself sc=51.7
+R8.1 barbarian: play braceyourself sc=33.3
+R8.1 barbarian: play deepwound sc=16.1
+R8.2 -: STATE barbarian 15/70 b0 inc17, popidol 11/60 b0 inc20 | Sawrunner 34/74 {bleed:3} [Saw Frenzy 4], Clockwork Spider 46/46 {} [Wire Snare 5], Tesla Coil 31/31 {} [Arc Storm 5], Boiler Imp 33/33 b7 {} [Scald 5], Assembly Line 37/37 {} [Conveyor Slam 11]
+R8.2 popidol: play sgglitter sc=14.9
+R8.2 popidol: play sgearworm -> e66 sc=12.8
+R8.2 barbarian: play bloodrecovery sc=82.4
+R8.2 barbarian: play axecleave sc=47.9
+R8.2 barbarian: play axecleave sc=13.4
+R8.2 barbarian: play recklessswing sc=10.1
+R8.3 -: STATE barbarian 22/70 b0 inc16, popidol DEAD | Clockwork Spider 8/46 {} [Skitter into the Gears ], Tesla Coil 28/31 {} [Lightning Arc 13], Boiler Imp 33/33 {} [Scald 5], Assembly Line 34/37 {} [Spark Shower 4]
+R8.3 barbarian: play braceyourself sc=41.7
+R8.3 barbarian: play axecleave sc=30.8
+R8.3 barbarian: play bloodfeast sc=17.5
+R8.3 barbarian: play recklessswing sc=9.8
+R8.4 -: STATE barbarian 17/70 b0 inc10, popidol DEAD | Tesla Coil 6/31 {} [Lightning Arc 13], Boiler Imp 33/33 {} [Pressure Valve ], Assembly Line 34/37 {} [Print Drone ]
+R8.4 barbarian: play axecleave sc=68.4
+R8.4 barbarian: play bloodrecovery sc=23.7
+R8.4 barbarian: play deepwound sc=12.1
+R8.5 -: STATE barbarian 35/70 b0 inc14, popidol DEAD | Boiler Imp 20/33 b7 {bleed:3} [Scald 5], Assembly Line 34/37 {} [Conveyor Slam 11], Drone 20/20 {c3summon:1} [Hover ]
+R8.5 barbarian: play bloodrecovery sc=28.4
+R8.5 barbarian: play deepwound sc=11.2
+R8.5 barbarian: play axecleave sc=9.4
+R8.5 barbarian: play recklessswing sc=17.1
+R8.5 barbarian: play wsecondwind sc=6.0
+R8.6 -: STATE barbarian 37/70 b0 inc9, popidol DEAD | Assembly Line 32/37 {} [Spark Shower 4], Drone 20/20 b4 {c3summon:1} [Zap 5]
+R8.6 barbarian: play braceyourself sc=15.2
+R8.6 barbarian: play bloodfeast sc=5.9
+R8.7 -: STATE barbarian 42/70 b0 inc0, popidol DEAD | Assembly Line 32/37 {} [Print Drone ], Drone 20/20 {c3summon:1} [Hover ]
+R8.7 barbarian: play axecleave sc=11.2
+R8.7 barbarian: play wsecondwind sc=7.1
+R8.7 barbarian: play bloodfeast sc=6.1
+R8.8 -: STATE barbarian 48/70 b0 inc12, popidol DEAD | Assembly Line 19/37 {} [Spark Shower 4], Drone 20/20 {c3summon:1} [Needle Drop 4], Drone 20/20 b4 {c3summon:1} [Needle Drop 4]
+R8.8 barbarian: play braceyourself sc=15.4
+R8.8 barbarian: play deepwound sc=13.8
+R8.8 barbarian: play axecleave sc=356.5
+R8.8 barbarian: pick unyielding
+R8.8 popidol: skip reward 
+R9.1 -: STATE barbarian 48/70 b0 inc15, popidol 15/60 b0 inc15 | The Grand Marionettist 332/332 {puppetmaster:1} [Tangle 15]
+R9.1 popidol: play sgdancestep sc=26.8
+R9.1 popidol: play sgfanwall -> singer sc=23.1
+R9.1 popidol: play sgwarmup sc=3.3
+R9.1 popidol: play sgearworm -> e78 sc=14.7
+R9.1 barbarian: play braceyourself sc=15.1
+R9.1 barbarian: play axecleave sc=9.4
+R9.2 -: STATE barbarian 39/70 b0 inc30, popidol 14/60 b0 inc0 | The Grand Marionettist 267/332 {puppetmaster:1} [Jig 30]
+R9.2 popidol: play sgpose -> knight sc=19.7
+R9.2 popidol: play sgafterglow sc=8.5
+R9.2 popidol: play sgpose -> knight sc=13.7
+R9.2 popidol: play sghighnote -> e78 sc=5.3
+R9.2 barbarian: play bloodrecovery sc=30.8
+R9.2 barbarian: play axecleave sc=15.7
+R9.2 barbarian: play axecleave sc=14.9
+R9.2 barbarian: play deepwound sc=13.1
+R9.2 barbarian: play recklessswing sc=8.8
+R9.3 -: STATE barbarian 31/70 b0 inc13, popidol 14/60 b0 inc13 | The Grand Marionettist 201/332 b17 {puppetmaster:1 bleed:3} [Curtain Call ]
+R9.3 popidol: play sgpose -> singer sc=30.9
+R9.3 popidol: play sgdancestep sc=22.1
+R9.3 popidol: play sghighnote -> e78 sc=5.0
+R9.3 popidol: play sgcatchyhook -> e78 sc=2.4
+R9.3 barbarian: play unyielding sc=32.0
+R9.3 barbarian: play bloodfeast sc=5.6
+R9.3 barbarian: play bloodfeast sc=5.7
+R9.4 -: STATE barbarian 40/70 b0 inc17, popidol 10/60 b0 inc17 | The Grand Marionettist 166/332 {puppetmaster:1 bleed:2} [Tangle 15]
+R9.4 popidol: play sgearworm -> e78 sc=26.6
+R9.4 popidol: play sgpose -> singer sc=20.4
+R9.4 popidol: play sgafterglow sc=1.6
+R9.4 barbarian: play axecleave sc=16.4
+R9.4 barbarian: play deepwound sc=14.8
+R9.4 barbarian: play axecleave sc=11.6
+R9.4 barbarian: play recklessswing sc=7.6
+R9.5 -: STATE barbarian 21/70 b0 inc33, popidol DEAD | The Grand Marionettist 89/332 {puppetmaster:1 bleed:5} [Jig 30]
+R9.5 barbarian: play bloodrecovery sc=47.6
+R9.5 barbarian: play bloodfeast sc=34.4
+R9.5 barbarian: play wsecondwind sc=18.9
+R9.5 barbarian: play deepwound sc=13.3
+R9.6 -: STATE barbarian 11/70 b0 inc26, popidol DEAD | The Grand Marionettist 54/332 b17 {puppetmaster:1 bleed:8} [Curtain Call ]
+R9.6 barbarian: play unyielding sc=54.3
+R9.6 barbarian: play braceyourself sc=45.9
+R9.6 barbarian: play axecleave sc=31.6
+R9.6 barbarian: play axecleave sc=20.0
+R9.6 barbarian: play bloodfeast sc=18.5
+R9.7 barbarian: pick bloodreaper
+R9.7 popidol: skip reward 
+R10.1 -: STATE barbarian 19/70 b0 inc30, popidol 15/60 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 popidol: play sgpose -> singer sc=27.9
+R10.1 popidol: play sgdancestep sc=25.1
+R10.1 popidol: play sgearworm -> e91 sc=15.4
+R10.1 popidol: play sgglitter sc=13.6
+R10.1 barbarian: play recklessswing sc=146.0
+R10.1 barbarian: play unyielding sc=40.7
+R10.1 barbarian: play axecleave sc=35.4
+R10.1 barbarian: play bloodfeast sc=13.4
+R10.2 -: STATE barbarian 19/70 b0 inc0, popidol 11/60 b0 inc24 | Grabber Arm 6/52 {} [Haul In 10], Archimedes Gearheart 354/357 {rebuildsaw:2} [Steam Jet 14], Cannon Arm 49/52 {} [Standby ], Repair Arm 40/43 {} [Standby ]
+R10.2 popidol: play sghighnote -> e92 sc=58.7
+R10.2 popidol: play sgpose -> singer sc=25.6
+R10.2 popidol: play sgafterglow sc=19.2
+R10.2 popidol: play sgfanwall -> singer sc=20.8
+R10.2 barbarian: play bloodrecovery sc=26.5
+R10.2 barbarian: play deepwound sc=17.1
+R10.2 barbarian: play axecleave sc=14.5
+R10.3 -: STATE barbarian 31/70 b0 inc9, popidol 8/60 b0 inc17 | Archimedes Gearheart 320/357 {rebuildsaw:1 rebuildgrabber:2 bleed:3} [Directing ], Cannon Arm 49/52 {} [Back-Row Shell 17], Repair Arm 40/43 {} [Patch Up ]
+R10.3 popidol: play sgearworm -> e90 sc=21.0
+R10.3 popidol: play sgcatchyhook -> e90 sc=3.3
+R10.3 popidol: play sgwarmup sc=3.3
+R10.3 popidol: play sgpose -> singer sc=16.0
+R10.3 barbarian: play bloodreaper sc=54.8
+R10.3 barbarian: play unyielding sc=15.0
+R10.3 barbarian: play bloodfeast sc=5.5
+R10.4 -: STATE barbarian 42/70 b0 inc30, popidol DEAD | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 65/68 {mk2:1} [Haul In 10], Archimedes Gearheart 251/357 {bleed:2 poison:3} [Directing ], Cannon Arm 49/52 {} [Back-Row Shell 17], Repair Arm 43/43 b12 {} [Standby ]
+R10.4 barbarian: play braceyourself sc=30.4
+R10.4 barbarian: play deepwound sc=12.1
+R10.4 barbarian: play wsecondwind sc=9.1
+R10.4 barbarian: play bloodfeast sc=7.6
+R10.5 -: STATE barbarian 32/70 b0 inc49, popidol DEAD | Saw Arm 61/74 {mk2:1 bleed:3} [Buzzsaw 27], Grabber Arm 65/68 {mk2:1} [Standby ], Archimedes Gearheart 246/357 {bleed:1 poison:2} [Directing ], Cannon Arm 49/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.5 barbarian: play bloodrecovery sc=17.4
+R10.5 barbarian: play wsecondwind sc=15.9
+R10.5 barbarian: play axecleave sc=16.8
+R10.5 barbarian: play axecleave sc=5.4

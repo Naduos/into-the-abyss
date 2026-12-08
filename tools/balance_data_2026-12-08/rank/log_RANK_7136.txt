@@ -1,0 +1,397 @@
+R1.1 -: STATE templar 70/70 b0 inc13, stormweaver 62/62 b0 inc13 | Dwarf Cutthroat 34/34 {} [Ambush 11], Boulder Hurler 34/34 {} [Boulder 11]
+R1.1 templar: play shieldfaith sc=13.9
+R1.1 templar: play protectweak -> ranger sc=12.9
+R1.1 templar: play shieldfaith sc=6.0
+R1.1 templar: play tauntpresence sc=9.4
+R1.1 stormweaver: play sw_crackleshot -> e21 sc=6.0
+R1.1 stormweaver: play sw_sparkscreen -> knight sc=6.3
+R1.1 stormweaver: play sw_crackleshot -> e21 sc=9.5
+R1.1 stormweaver: play sw_gatheringclouds sc=4.8
+R1.1 stormweaver: play sparkarrow sc=3.7
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.2 -: STATE templar 70/70 b0 inc10, stormweaver 62/62 b0 inc5 | Dwarf Cutthroat 11/34 {} [Smoke Bomb ], Boulder Hurler 9/34 {} [Rolling Boulder 9]
+R1.2 templar: play blessedarmor sc=16.5
+R1.2 templar: play retribution sc=12.5
+R1.2 templar: play pholystrike -> e21 sc=5.3
+R1.2 templar: play pholystrike -> e21 sc=18.0
+R1.2 templar: play smite -> e22 sc=4.3
+R1.2 stormweaver: play sw_galeshot -> e22 sc=296.1
+R1.2 templar: pick enduringthorns
+R1.2 stormweaver: pick sw_cracklingaura
+R2.1 -: STATE templar 70/70 b0 inc4, stormweaver 62/62 b0 inc7 | Crystal Golem 57/57 {} [Refract 6], Golem Shaper 37/37 {} [Shape Pebble ]
+R2.1 templar: play enduringthorns sc=14.5
+R2.1 templar: play retribution sc=10.4
+R2.1 templar: play protectweak -> ranger sc=10.0
+R2.1 templar: play playonhands -> knight sc=1.9
+R2.1 stormweaver: play sw_cracklingaura sc=8.2
+R2.1 stormweaver: play sw_gatheringclouds sc=6.0
+R2.1 stormweaver: play sw_sparkscreen -> knight sc=5.6
+R2.1 stormweaver: play sw_gust sc=3.1
+R2.1 stormweaver: play sw_galeshot -> e33 sc=5.7
+R2.1 stormweaver: play sw_rainshield -> knight sc=4.9
+R2.1 stormweaver: play sparkarrow sc=2.3
+R2.1 stormweaver: play sparkarrow sc=2.7
+R2.1 stormweaver: play sparkarrow sc=2.8
+R2.1 stormweaver: play sparkarrow sc=1.3
+R2.2 -: STATE templar 70/70 b0 inc5, stormweaver 62/62 b0 inc11 | Crystal Golem 40/57 {} [Harden ], Pebble Golem 22/22 {c3summon:1} [Pebble Toss 5], Golem Shaper 21/37 {} [Stone Shower 4]
+R2.2 templar: play blessedarmor sc=14.2
+R2.2 templar: play pholystrike -> e38 sc=6.5
+R2.2 templar: play pholystrike -> e38 sc=5.3
+R2.2 templar: play tauntpresence sc=3.3
+R2.2 stormweaver: play sw_crackleshot -> e38 sc=8.1
+R2.2 stormweaver: play sw_crackleshot -> e38 sc=27.3
+R2.2 stormweaver: play ar_crouch -> ranger sc=9.1
+R2.2 stormweaver: play sw_chainvolley -> e33 sc=5.4
+R2.2 stormweaver: play sparkarrow sc=1.3
+R2.2 stormweaver: play sparkarrow sc=1.2
+R2.2 stormweaver: play sparkarrow sc=1.2
+R2.3 -: STATE templar 65/70 b0 inc14, stormweaver 57/62 b0 inc0 | Crystal Golem 38/57 {} [Crystal Shard 12]
+R2.3 templar: play shieldfaith sc=14.7
+R2.3 templar: play retribution sc=12.6
+R2.3 templar: play protectweak -> knight sc=7.2
+R2.3 templar: play pholystrike -> e32 sc=1.3
+R2.3 stormweaver: play sw_crackleshot -> e32 sc=3.5
+R2.3 stormweaver: play sw_gust sc=3.1
+R2.3 stormweaver: play sw_rainshield -> knight sc=6.1
+R2.3 stormweaver: play sparkarrow sc=0.9
+R2.4 -: STATE templar 65/70 b0 inc0, stormweaver 57/62 b0 inc0 | Crystal Golem 19/57 {} [Prism Guard ]
+R2.4 templar: play playonhands -> ranger sc=8.8
+R2.4 templar: play blessedarmor sc=7.2
+R2.4 templar: play tauntpresence sc=5.0
+R2.4 templar: play pholystrike -> e32 sc=1.3
+R2.4 templar: play shieldfaith sc=1.0
+R2.4 stormweaver: play sw_crackleshot -> e32 sc=4.6
+R2.4 stormweaver: play sw_gatheringclouds sc=4.3
+R2.4 stormweaver: play sw_galeshot -> e32 sc=7.0
+R2.4 stormweaver: play sw_sparkscreen -> knight sc=3.8
+R2.5 -: STATE templar 65/70 b0 inc0, stormweaver 62/62 b0 inc0 | Crystal Golem 2/57 {} [Harden ]
+R2.5 templar: play pholystrike -> e32 sc=267.6
+R2.5 templar: pick fortressfaith
+R2.5 stormweaver: pick sw_cracklingaura
+R3.1 -: STATE templar 65/70 b0 inc20, stormweaver 62/62 b0 inc0 | Avalanche Golem 105/105 {} [Pummel 9], Obsidian Hexstone 43/43 {} [Cursed Shard ]
+R3.1 templar: play blessedarmor sc=18.1
+R3.1 templar: play protectweak -> knight sc=13.4
+R3.1 templar: play retribution sc=11.4
+R3.1 templar: play pholystrike -> e52 sc=5.3
+R3.1 stormweaver: play sw_cracklingaura sc=9.3
+R3.1 stormweaver: play sw_crackleshot -> e52 sc=9.1
+R3.1 stormweaver: play sw_cracklingaura sc=11.7
+R3.1 stormweaver: play sw_gatheringclouds sc=4.8
+R3.1 stormweaver: play sparkarrow sc=4.0
+R3.1 stormweaver: play sw_gust sc=3.1
+R3.1 stormweaver: play ar_crouch -> knight sc=8.4
+R3.1 stormweaver: play sparkarrow sc=4.0
+R3.1 stormweaver: play sparkarrow sc=2.9
+R3.2 -: STATE templar 65/70 b0 inc32, stormweaver 62/62 b0 inc5 | Avalanche Golem 58/105 {} [Avalanche 20], Obsidian Hexstone 29/43 {} [Shadow Quake 8]
+R3.2 templar: play fortressfaith sc=71.2
+R3.2 templar: play playonhands -> knight sc=7.0
+R3.2 templar: play pholystrike -> e52 sc=3.3
+R3.2 templar: play smite -> e52 sc=2.3
+R3.2 stormweaver: play sw_sparkscreen -> ranger sc=9.2
+R3.2 stormweaver: play sw_galeshot -> e52 sc=6.9
+R3.2 stormweaver: play sw_chainvolley -> e52 sc=7.9
+R3.2 stormweaver: play sparkarrow sc=2.9
+R3.2 stormweaver: play sparkarrow sc=2.9
+R3.2 stormweaver: play sparkarrow sc=2.9
+R3.2 stormweaver: play sw_rainshield -> ranger sc=1.2
+R3.3 -: STATE templar 65/70 b0 inc23, stormweaver 57/62 b0 inc0 | Avalanche Golem 3/105 {} [Avalanche 20]
+R3.3 templar: play shieldfaith sc=14.7
+R3.3 templar: play shieldfaith sc=13.6
+R3.3 templar: play retribution sc=11.5
+R3.3 templar: play tauntpresence sc=9.6
+R3.3 stormweaver: play sw_crackleshot -> e52 sc=294.7
+R3.3 templar: pick exorcism
+R3.3 stormweaver: pick sw_gust
+R4.1 -: STATE templar 65/70 b0 inc12, stormweaver 57/62 b0 inc12 | Granite Titan 244/244 {} [Earthquake 12]
+R4.1 templar: play fortressfaith sc=42.1
+R4.1 templar: play playonhands -> ranger sc=8.1
+R4.1 templar: play pholystrike -> e65 sc=2.3
+R4.1 stormweaver: play sw_cracklingaura sc=8.2
+R4.1 stormweaver: play ar_crouch -> ranger sc=8.3
+R4.1 stormweaver: play sw_crackleshot -> e65 sc=10.6
+R4.1 stormweaver: play sw_crackleshot -> e65 sc=3.8
+R4.1 stormweaver: play sparkarrow sc=1.8
+R4.1 stormweaver: play sparkarrow sc=1.7
+R4.1 stormweaver: play sparkarrow sc=1.7
+R4.1 stormweaver: play sw_galeshot -> e65 sc=1.6
+R4.2 -: STATE templar 65/70 b0 inc37, stormweaver 62/62 b0 inc0 | Granite Titan 213/244 {} [Titan Fist 27]
+R4.2 templar: play blessedarmor sc=21.1
+R4.2 templar: play enduringthorns sc=16.8
+R4.2 templar: play protectweak -> knight sc=13.8
+R4.2 templar: play pholystrike -> e65 sc=2.3
+R4.2 stormweaver: play sw_sparkscreen -> knight sc=10.4
+R4.2 stormweaver: play sw_cracklingaura sc=10.4
+R4.2 stormweaver: play sw_rainshield -> knight sc=12.7
+R4.2 stormweaver: play sw_gust sc=3.1
+R4.2 stormweaver: play ar_crouch -> knight sc=7.0
+R4.2 stormweaver: play sw_chainvolley -> e65 sc=3.0
+R4.3 -: STATE templar 59/70 b0 inc0, stormweaver 57/62 b0 inc0 | Granite Titan 200/244 {} [Stone Skin ]
+R4.3 templar: play retribution sc=11.6
+R4.3 templar: play pholystrike -> e65 sc=3.5
+R4.3 templar: play smite -> e65 sc=1.3
+R4.3 templar: play shieldfaith sc=1.0
+R4.3 templar: play shieldfaith sc=1.0
+R4.3 stormweaver: play sw_gatheringclouds sc=4.9
+R4.3 stormweaver: play sw_galeshot -> e65 sc=4.0
+R4.3 stormweaver: play sw_gust sc=6.7
+R4.3 stormweaver: play sw_sparkscreen -> knight sc=2.1
+R4.3 stormweaver: play sparkarrow sc=1.0
+R4.4 -: STATE templar 59/70 b0 inc13, stormweaver 57/62 b0 inc13 | Granite Titan 186/244 b27 {} [Earthquake 12]
+R4.4 templar: play blessedarmor sc=18.0
+R4.4 templar: play protectweak -> ranger sc=13.7
+R4.4 templar: play playonhands -> knight sc=10.1
+R4.4 templar: play tauntpresence sc=8.5
+R4.4 stormweaver: play sw_rainshield -> ranger sc=9.4
+R4.4 stormweaver: play sw_crackleshot -> e65 sc=6.1
+R4.4 stormweaver: play sw_galeshot -> e65 sc=5.8
+R4.4 stormweaver: play sw_gust sc=3.1
+R4.4 stormweaver: play ar_crouch -> ranger sc=2.8
+R4.4 stormweaver: play sw_chainvolley -> e65 sc=1.9
+R4.5 -: STATE templar 65/70 b0 inc41, stormweaver 57/62 b0 inc0 | Granite Titan 170/244 {} [Titan Fist 27]
+R4.5 templar: play fortressfaith sc=78.7
+R4.5 templar: play blessedarmor sc=14.3
+R4.5 templar: play pholystrike -> e65 sc=2.3
+R4.5 stormweaver: play sw_gatheringclouds sc=4.3
+R4.5 stormweaver: play sw_sparkscreen -> ranger sc=2.7
+R4.5 stormweaver: play sw_gust sc=5.6
+R4.5 stormweaver: play sw_gust sc=2.0
+R4.5 stormweaver: play sw_galeshot -> e65 sc=3.9
+R4.5 stormweaver: play ar_crouch -> knight sc=3.3
+R4.6 -: STATE templar 60/70 b0 inc0, stormweaver 52/62 b0 inc0 | Granite Titan 130/244 {} [Stone Skin ]
+R4.6 templar: play exorcism -> e65 sc=10.1
+R4.6 templar: play playonhands -> ranger sc=8.6
+R4.6 templar: play tauntpresence sc=1.6
+R4.6 stormweaver: play sw_crackleshot -> e65 sc=6.5
+R4.6 stormweaver: play sw_rainshield -> knight sc=6.2
+R4.6 stormweaver: play sw_galeshot -> e65 sc=9.0
+R4.6 stormweaver: play sw_gatheringclouds sc=4.9
+R4.6 stormweaver: play sparkarrow sc=0.9
+R4.6 stormweaver: play sparkarrow sc=0.9
+R4.6 stormweaver: play sparkarrow sc=0.9
+R4.7 -: STATE templar 60/70 b0 inc14, stormweaver 58/62 b0 inc14 | Granite Titan 96/244 b10 {} [Earthquake 12]
+R4.7 templar: play shieldfaith sc=15.4
+R4.7 templar: play retribution sc=12.7
+R4.7 templar: play tauntpresence sc=8.8
+R4.7 templar: play smite -> e65 sc=3.2
+R4.7 stormweaver: play sw_sparkscreen -> ranger sc=10.8
+R4.7 stormweaver: play ar_crouch -> ranger sc=7.8
+R4.7 stormweaver: play ar_crouch -> ranger sc=7.9
+R4.7 stormweaver: play sw_gust sc=2.0
+R4.7 stormweaver: play sw_gust sc=2.0
+R4.7 stormweaver: play sw_rainshield -> knight sc=5.5
+R4.8 -: STATE templar 60/70 b0 inc44, stormweaver 58/62 b0 inc0 | Granite Titan 78/244 {} [Titan Fist 27]
+R4.8 templar: play fortressfaith sc=89.8
+R4.8 templar: play blessedarmor sc=14.6
+R4.8 templar: play playonhands -> knight sc=8.6
+R4.8 stormweaver: play sw_sparkscreen -> knight sc=6.8
+R4.8 stormweaver: play sw_galeshot -> e65 sc=4.4
+R4.8 stormweaver: play sw_gatheringclouds sc=9.0
+R4.9 -: STATE templar 61/70 b0 inc0, stormweaver 53/62 b0 inc0 | Granite Titan 39/244 {} [Stone Skin ]
+R4.9 templar: play blessedarmor sc=7.2
+R4.9 templar: play pholystrike -> e65 sc=3.5
+R4.9 templar: play pholystrike -> e65 sc=2.3
+R4.9 templar: play shieldfaith sc=1.0
+R4.9 templar: play protectweak -> knight sc=0.9
+R4.9 stormweaver: play sw_crackleshot -> e65 sc=5.6
+R4.9 stormweaver: play sw_gust sc=2.0
+R4.9 stormweaver: play sw_gust sc=5.6
+R4.9 stormweaver: play sw_rainshield -> knight sc=1.9
+R4.10 -: STATE templar 61/70 b0 inc16, stormweaver 53/62 b0 inc16 | Granite Titan 28/244 b27 {} [Earthquake 12]
+R4.10 templar: play fortressfaith sc=47.4
+R4.10 templar: play playonhands -> ranger sc=9.0
+R4.10 templar: play retribution sc=6.2
+R4.10 stormweaver: play sw_sparkscreen -> ranger sc=10.8
+R4.10 stormweaver: play sw_rainshield -> ranger sc=9.6
+R4.10 stormweaver: play sw_gatheringclouds sc=7.9
+R4.10 stormweaver: play sparkarrow sc=4.1
+R4.10 stormweaver: play sw_galeshot -> e65 sc=2.8
+R4.10 stormweaver: play sw_gust sc=3.1
+R4.10 stormweaver: play ar_crouch -> ranger sc=7.9
+R4.10 templar: pick retribaura
+R4.10 stormweaver: pick sw_lingeringclouds
+R5.10 -: event guild n1 buttons 6 phase event
+R5.10 -: event guild n2 buttons 6 phase event
+R5.10 -: event guild n3 buttons 5 phase event
+R5.10 -: event guild n4 buttons 4 phase event
+R5.10 -: event guild n5 buttons 3 phase event
+R5.10 -: event guild n6 buttons 2 phase event
+R5.10 -: event guild n7 buttons 6 phase event
+R5.10 -: event guild n8 buttons 6 phase event
+R5.10 -: event guild n9 buttons 4 phase event
+R5.10 -: event guild n10 buttons 3 phase event
+R5.10 -: event guild n11 buttons 2 phase event
+R5.10 -: event guild n12 buttons 2 phase event
+R5.10 -: event guild n13 buttons 2 phase event
+R5.10 -: event guild n14 buttons 1 phase event
+R5.10 -: event guild n15 buttons 0 phase event
+R5.10 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R6.1 -: STATE templar 70/70 b0 inc8, stormweaver 62/62 b0 inc4 | Deep Delver Hexer 50/50 {} [Lantern Curse ], Runesmith Cleric 44/44 {} [Rune Burst 7]
+R6.1 templar: play radiantexorc -> e107 sc=17.2
+R6.1 templar: play retribaura sc=11.1
+R6.1 templar: play shieldfaith sc=10.0
+R6.1 stormweaver: play sw_sparkscreen -> ranger sc=8.1
+R6.1 stormweaver: play sw_gatheringclouds sc=6.0
+R6.1 stormweaver: play sw_gust sc=5.6
+R6.1 stormweaver: play sw_cracklingaura sc=8.1
+R6.1 stormweaver: play sparkarrow sc=3.8
+R6.1 stormweaver: play sparkarrow sc=2.8
+R6.2 -: STATE templar 70/70 b0 inc22, stormweaver 62/62 b0 inc5 | Deep Delver Hexer 20/50 {} [Blasting Splash 8], Runesmith Cleric 34/44 {} [Hammer Tap 11]
+R6.2 templar: play fortressfaith sc=76.5
+R6.2 templar: play blessedarmor sc=6.0
+R6.2 templar: play pholystrike -> e107 sc=3.3
+R6.2 stormweaver: play sw_cracklingaura sc=9.8
+R6.2 stormweaver: play sw_crackleshot -> e107 sc=9.7
+R6.2 stormweaver: play sw_iontips sc=12.9
+R6.2 stormweaver: play sparkarrow sc=6.0
+R6.2 stormweaver: play sparkarrow sc=37.5
+R6.2 stormweaver: play sw_rainshield -> ranger sc=1.3
+R6.2 templar: pick enduringthorns
+R6.2 stormweaver: pick sw_chainvolley
+R7.1 -: STATE templar 70/70 b0 inc12, stormweaver 62/62 b0 inc47 | Dwarf Cutthroat 52/52 {} [Ambush 15], Grimhorn 200/200 {mounted:1} [Trample 24], Brann Frostbeard 86/86 {} [Spot Prey 12]
+R7.1 templar: play protectweak -> ranger sc=23.1
+R7.1 templar: play blessedarmor sc=16.6
+R7.1 templar: play shieldfaith sc=7.0
+R7.1 templar: play smite -> e118 sc=4.3
+R7.1 templar: play playonhands -> knight sc=1.9
+R7.1 stormweaver: play sw_lingeringclouds sc=21.3
+R7.1 stormweaver: play sw_rainshield -> ranger sc=9.7
+R7.1 stormweaver: play ar_crouch -> ranger sc=11.2
+R7.1 stormweaver: play sw_galeshot -> e118 sc=4.3
+R7.1 stormweaver: play sparkarrow sc=2.6
+R7.2 -: STATE templar 70/70 b0 inc24, stormweaver 42/62 b0 inc38 | Dwarf Cutthroat 41/52 {} [Twin Axes 7], Grimhorn 194/200 {mounted:1} [Tusk Sweep 16], Brann Frostbeard 66/86 {} [Spear Toss 16]
+R7.2 templar: play enduringthorns sc=16.9
+R7.2 templar: play exorcism -> e118 sc=10.7
+R7.2 templar: play pholystrike -> e118 sc=5.3
+R7.2 stormweaver: play ar_crouch -> ranger sc=31.0
+R7.2 stormweaver: play sw_sparkscreen -> ranger sc=22.5
+R7.2 stormweaver: play sw_crackleshot -> e118 sc=13.6
+R7.2 stormweaver: play sw_cracklingaura sc=9.2
+R7.2 stormweaver: play sparkarrow sc=9.7
+R7.2 stormweaver: play sw_cracklingaura sc=8.1
+R7.2 stormweaver: play sparkarrow sc=13.8
+R7.2 stormweaver: play sparkarrow sc=10.9
+R7.3 -: STATE templar 46/70 b0 inc0, stormweaver 20/62 b0 inc0 | Grimhorn 173/200 {mounted:1} [Bellow ], Brann Frostbeard 54/86 {} [War Horn ]
+R7.3 templar: play fortressfaith sc=45.3
+R7.3 templar: play radiantexorc -> e116 sc=14.8
+R7.3 stormweaver: play sw_crackleshot -> e116 sc=8.0
+R7.3 stormweaver: play sw_gatheringclouds sc=6.0
+R7.3 stormweaver: play sw_chainvolley -> e116 sc=9.0
+R7.3 stormweaver: play sparkarrow sc=2.9
+R7.3 stormweaver: play sparkarrow sc=2.9
+R7.3 stormweaver: play sw_gust sc=2.0
+R7.3 stormweaver: play sw_chainvolley -> e116 sc=23.1
+R7.3 stormweaver: play sw_gust sc=5.6
+R7.3 stormweaver: play sparkarrow sc=2.9
+R7.4 -: STATE templar 46/70 b0 inc14, stormweaver 20/62 b0 inc36 | Grimhorn 105/200 b24 {mounted:1 burn:11 strength:1} [Trample 24], Brann Frostbeard 52/86 b11 {strength:1} [Spot Prey 12]
+R7.4 templar: play tauntpresence sc=33.3
+R7.4 templar: play shieldfaith sc=48.2
+R7.4 templar: play retribution sc=14.4
+R7.4 templar: play smite -> e116 sc=5.3
+R7.4 stormweaver: play sw_rainshield -> knight sc=21.0
+R7.4 stormweaver: play sw_chainvolley -> e116 sc=16.3
+R7.4 stormweaver: play sw_galeshot -> e116 sc=8.0
+R7.4 stormweaver: play sw_gatheringclouds sc=4.8
+R7.4 stormweaver: play sw_gust sc=2.0
+R7.4 stormweaver: play sw_iontips sc=5.4
+R7.4 stormweaver: play sparkarrow sc=4.0
+R7.4 stormweaver: play sparkarrow sc=3.7
+R7.4 stormweaver: play sparkarrow sc=4.1
+R7.5 -: STATE templar 17/70 b0 inc38, stormweaver 20/62 b0 inc20 | Grimhorn 51/200 {mounted:1 burn:19 strength:1} [Tusk Sweep 16], Brann Frostbeard 29/86 {strength:1} [Spear Toss 16]
+R7.5 templar: play radiantexorc -> e117 sc=177.2
+R7.5 templar: play blessedarmor sc=22.0
+R7.5 templar: play retribaura sc=8.9
+R7.5 stormweaver: play ar_crouch -> knight sc=20.9
+R7.5 stormweaver: play ar_crouch -> knight sc=33.8
+R7.5 stormweaver: play sw_sparkscreen -> knight sc=30.0
+R7.5 stormweaver: play sw_crackleshot -> e116 sc=8.8
+R7.5 stormweaver: play sw_chainvolley -> e116 sc=7.3
+R7.5 stormweaver: play sparkarrow sc=6.9
+R7.5 stormweaver: play sparkarrow sc=6.9
+R7.5 templar: pick radiantexorc
+R7.5 stormweaver: pick sw_stormcoat
+R9.5 -: event anomaly n1 buttons 1 phase event
+R9.5 -: event anomaly n2 buttons 70 phase event
+R9.5 -: event anomaly n3 buttons 70 phase event
+R9.5 -: event anomaly n4 buttons 69 phase event
+R9.5 -: event anomaly n5 buttons 69 phase event
+R9.5 -: event anomaly n6 buttons 68 phase event
+R9.5 -: event anomaly n7 buttons 68 phase event
+R9.5 -: event anomaly n8 buttons 68 phase event
+R9.5 -: event anomaly n9 buttons 51 phase event
+R9.5 -: event anomaly n10 buttons 51 phase event
+R9.5 -: event anomaly n11 buttons 51 phase event
+R9.5 -: event anomaly n12 buttons 51 phase event
+R9.5 -: event anomaly n13 buttons 50 phase event
+R9.5 -: event anomaly n14 buttons 32 phase event
+R9.5 -: event anomaly n15 buttons 32 phase event
+R9.5 -: event anomaly n16 buttons 32 phase event
+R9.5 -: event anomaly n17 buttons 32 phase event
+R9.5 -: event anomaly n18 buttons 32 phase event
+R9.5 -: event anomaly n19 buttons 31 phase event
+R9.5 -: event anomaly n20 buttons 31 phase event
+R9.5 -: event anomaly n21 buttons 29 phase event
+R9.5 -: event anomaly n22 buttons 29 phase event
+R9.5 -: event anomaly n23 buttons 28 phase event
+R9.5 -: event anomaly n24 buttons 28 phase event
+R9.5 -: event anomaly n25 buttons 27 phase event
+R9.5 -: event anomaly n26 buttons 27 phase event
+R9.5 -: event anomaly n27 buttons 26 phase event
+R9.5 -: event anomaly n28 buttons 25 phase event
+R9.5 -: event anomaly n29 buttons 25 phase event
+R9.5 -: event anomaly n30 buttons 25 phase event
+R9.5 -: event anomaly n31 buttons 25 phase event
+R9.5 -: event anomaly n32 buttons 24 phase event
+R9.5 -: event anomaly n33 buttons 23 phase event
+R9.5 -: event anomaly n34 buttons 22 phase event
+R9.5 -: event anomaly n35 buttons 22 phase event
+R9.5 -: event anomaly n36 buttons 21 phase event
+R9.5 -: event anomaly n37 buttons 20 phase event
+R9.5 -: event anomaly n38 buttons 20 phase event
+R9.5 -: event anomaly n39 buttons 19 phase event
+R9.5 -: event anomaly n40 buttons 18 phase event
+R10.1 -: STATE templar 38/70 b0 inc16, stormweaver 39/62 b0 inc0 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 templar: play enduringthorns sc=21.0
+R10.1 templar: play protectweak -> knight sc=16.7
+R10.1 templar: play retribaura sc=11.6
+R10.1 stormweaver: play sw_rainshield -> knight sc=6.4
+R10.1 stormweaver: play sw_chainvolley -> e136 sc=6.6
+R10.1 stormweaver: play sw_rapidfire -> e136 sc=6.8
+R10.1 stormweaver: play sw_gust sc=3.1
+R10.1 stormweaver: play sw_chainvolley -> e136 sc=18.0
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.2 -: STATE templar 38/70 b0 inc0, stormweaver 39/62 b0 inc0 | Vaelor, the Aegis Colossus 298/333 aegis[25,25,25] {burn:4 aegis:16} [Charging (1/2) ]
+R10.2 templar: play fortressfaith sc=45.3
+R10.2 templar: play playonhands -> knight sc=10.6
+R10.2 templar: play blessedarmor sc=6.0
+R10.2 stormweaver: play sw_nocksparks sc=7.3
+R10.2 stormweaver: play sw_gatheringclouds sc=4.9
+R10.2 stormweaver: play ar_crouch -> knight sc=3.3
+R10.3 -: STATE templar 39/70 b0 inc0, stormweaver 34/62 b0 inc79 | Vaelor, the Aegis Colossus 298/333 aegis[10,25,25] {burn:3 aegis:10 charging:1} [Annihilation Beam 79]
+R10.3 templar: play retribution sc=11.6
+R10.3 templar: play pholystrike -> e136 sc=5.1
+R10.3 templar: play guardianoath -> knight sc=3.3
+R10.3 templar: play shieldfaith sc=1.0
+R10.3 stormweaver: play sw_rollingthunder -> e136 sc=15.7
+R10.3 stormweaver: play sw_crackleshot -> e136 sc=7.6
+R10.3 stormweaver: play sw_cracklingaura sc=10.0
+R10.3 stormweaver: play sw_cracklingaura sc=4.2
+R10.3 stormweaver: play sparkarrow sc=3.3
+R10.3 stormweaver: play sw_iontips sc=2.9
+R10.3 stormweaver: play sparkarrow sc=5.1
+R10.4 -: STATE templar 39/70 b0 inc44, stormweaver DEAD | Vaelor, the Aegis Colossus 298/333 aegis[22] {burn:2 aegis:22} [Shield Bash 20]
+R10.4 templar: play shieldfaith sc=43.9
+R10.4 templar: play protectweak -> knight sc=42.2
+R10.4 templar: play radiantexorc -> e136 sc=16.8
+R10.5 -: STATE templar 39/70 b0 inc18, stormweaver DEAD | Vaelor, the Aegis Colossus 296/333 {burn:5 vulnerable:1} [Raise Aegis 16]
+R10.5 templar: play sacredsanct sc=21.1
+R10.5 templar: play exorcism -> e136 sc=15.7
+R10.6 -: STATE templar 26/70 b0 inc0, stormweaver DEAD | Vaelor, the Aegis Colossus 270/333 aegis[20,25,25] {burn:2 aegis:20} [Charging (1/2) ]
+R10.6 templar: play fortressfaith sc=26.8
+R10.6 templar: play playonhands -> knight sc=13.0
+R10.6 templar: play blessedarmor sc=6.0
+R10.7 -: STATE templar 32/70 b0 inc95, stormweaver DEAD | Vaelor, the Aegis Colossus 270/333 aegis[18,25,25] {burn:1 aegis:18 charging:1} [Annihilation Beam 79]
+R10.7 templar: play radiantexorc -> e136 sc=20.7
+R10.7 templar: play exorcism -> e136 sc=7.9
+R10.7 templar: play shieldfaith sc=2.7

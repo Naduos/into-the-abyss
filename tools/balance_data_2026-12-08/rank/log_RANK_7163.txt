@@ -1,0 +1,311 @@
+R1.1 -: STATE thief 60/60 b0 inc0, melody 60/60 b0 inc6 | Grave Warden 52/52 {} [Groan ], Phantom Shade 41/41 {} [Soul Rend 3]
+R1.1 thief: play stab -> e21 sc=9.1
+R1.1 thief: play th2_knucklebones -> e21 sc=6.1
+R1.1 thief: play duckroll -> singer sc=4.5
+R1.1 thief: play tcheapshot -> e21 sc=3.2
+R1.1 thief: play cointoss sc=2.4
+R1.1 thief: play evade -> singer sc=0.5
+R1.1 melody: play sgpeptalk -> assassin sc=5.1
+R1.1 melody: play sgcue -> assassin sc=4.7
+R1.1 melody: play sgcleansing -> assassin sc=1.6
+R1.2 -: STATE thief 60/60 b0 inc9, melody 60/60 b0 inc10 | Grave Warden 36/52 b6 {etaunt:1} [Grave Slam 8], Phantom Shade 41/41 {intangible:1} [Shadow Strike 9]
+R1.2 thief: play th2_luckydodge -> singer sc=11.1
+R1.2 thief: play precision -> e21 sc=9.7
+R1.2 thief: play pickpocket -> e21 sc=1.8
+R1.2 thief: play th2_knucklebones -> e21 sc=1.3
+R1.2 melody: play sgwarmsound sc=11.4
+R1.2 melody: play sgcue -> assassin sc=4.7
+R1.2 melody: play sgprelude -> assassin sc=3.4
+R1.3 -: STATE thief 60/60 b0 inc0, melody 60/60 b0 inc6 | Grave Warden 11/52 {} [Groan ], Phantom Shade 41/41 {} [Soul Rend 3]
+R1.3 thief: play stab -> e21 sc=24.3
+R1.3 thief: play duckroll -> singer sc=5.7
+R1.3 thief: play tcheapshot -> e22 sc=3.2
+R1.3 thief: play cointoss sc=2.4
+R1.3 thief: play th2_knucklebones -> e22 sc=4.5
+R1.3 thief: play evade -> singer sc=0.5
+R1.3 melody: play sgpeptalk -> assassin sc=5.1
+R1.3 melody: play sgcue -> assassin sc=4.7
+R1.3 melody: play sgcleansing -> assassin sc=1.6
+R1.3 melody: play sgprelude -> assassin sc=0.5
+R1.4 -: STATE thief 60/60 b0 inc0, melody 60/60 b0 inc13 | Phantom Shade 31/41 {intangible:1 witching:1} [Shadow Strike 9]
+R1.4 thief: play th2_luckydodge -> singer sc=8.5
+R1.4 thief: play duckroll -> singer sc=6.2
+R1.4 thief: play th2_rabbitsfoot sc=1.8
+R1.4 melody: play sgpeptalk -> assassin sc=5.1
+R1.4 melody: play sgcue -> assassin sc=3.0
+R1.5 -: STATE thief 60/60 b0 inc0, melody 60/60 b0 inc11 | Phantom Shade 31/41 {witching:1} [Haunt 7]
+R1.5 thief: play stab -> e22 sc=300.0
+R1.5 thief: pick th2_soreloser
+R1.5 melody: pick sglisten
+R2.1 -: STATE thief 60/60 b0 inc30, melody 60/60 b0 inc0 | Ghoul Ravager 67/67 {} [Rend 14], Blood Bat 61/61 {} [Dive 12]
+R2.1 thief: play precision -> e33 sc=11.0
+R2.1 thief: play evade -> assassin sc=7.0
+R2.1 thief: play stab -> e32 sc=6.7
+R2.1 melody: play sgwarmsound sc=7.2
+R2.1 melody: play sgcue -> assassin sc=4.7
+R2.1 melody: play sgsoftchord -> assassin sc=4.7
+R2.2 -: STATE thief 46/60 b0 inc14, melody 60/60 b0 inc13 | Ghoul Ravager 57/67 {} [Gore 11], Blood Bat 49/61 {} [Dive 12]
+R2.2 thief: play th2_soreloser sc=14.0
+R2.2 thief: play th2_luckydodge -> assassin sc=15.5
+R2.2 thief: play duckroll -> singer sc=6.4
+R2.2 thief: play tcheapshot -> e32 sc=4.7
+R2.2 thief: play cointoss sc=2.4
+R2.2 thief: play pickpocket -> e32 sc=1.8
+R2.2 melody: play sglisten -> e32 sc=14.8
+R2.2 melody: play sghum -> assassin sc=5.1
+R2.2 melody: play sgcue -> assassin sc=4.7
+R2.2 melody: play sgpeptalk -> assassin sc=4.6
+R2.2 melody: play sgprelude -> assassin sc=3.4
+R2.3 -: STATE thief 50/60 b0 inc28, melody 60/60 b0 inc0 | Ghoul Ravager 42/67 {} [Frenzy 6], Blood Bat 49/61 {} [Dive 12]
+R2.3 thief: play th2_knucklebones -> e32 sc=16.8
+R2.3 thief: play stab -> e32 sc=10.1
+R2.3 thief: play tcheapshot -> e32 sc=3.2
+R2.3 thief: play pickpocket -> e32 sc=3.0
+R2.3 thief: play th2_rabbitsfoot sc=1.3
+R2.3 thief: play cointoss sc=2.4
+R2.3 thief: play precision -> e32 sc=53.8
+R2.3 melody: play sgwarmsound sc=7.1
+R2.3 melody: play sghum -> assassin sc=5.2
+R2.3 melody: play sgcue -> assassin sc=4.7
+R2.3 melody: play sgsoftchord -> assassin sc=4.2
+R2.3 melody: play sgsoftchord -> assassin sc=1.8
+R2.4 -: STATE thief 54/60 b0 inc17, melody 60/60 b0 inc0 | Blood Bat 49/61 {witching:1} [Dive 12]
+R2.4 thief: play th2_luckydodge -> assassin sc=11.7
+R2.4 thief: play th2_knucklebones -> e33 sc=10.8
+R2.4 thief: play evade -> assassin sc=5.1
+R2.4 thief: play cointoss sc=2.4
+R2.4 thief: play pickpocket -> e33 sc=5.0
+R2.4 melody: play sgpeptalk -> assassin sc=5.1
+R2.4 melody: play sghum -> assassin sc=4.4
+R2.4 melody: play sgcue -> assassin sc=3.5
+R2.4 melody: play sghum -> assassin sc=2.1
+R2.4 melody: play sgcleansing -> assassin sc=1.6
+R2.5 -: STATE thief 60/60 b0 inc17, melody 60/60 b0 inc0 | Blood Bat 27/61 {witching:1} [Dive 12]
+R2.5 thief: play precision -> e33 sc=317.5
+R2.5 thief: pick goldendagger
+R2.5 melody: pick sgsmallnote
+R3.5 -: event forge n1 buttons 1 phase event
+R3.5 -: event forge n2 buttons 25 phase event
+R3.5 -: event forge n3 buttons 25 phase event
+R3.5 -: event forge n4 buttons 25 phase event
+R3.5 -: event forge n5 buttons 24 phase event
+R3.5 -: event forge n6 buttons 23 phase event
+R3.5 -: event forge n7 buttons 23 phase event
+R3.5 -: event forge n8 buttons 22 phase event
+R3.5 -: event forge n9 buttons 22 phase event
+R3.5 -: event forge n10 buttons 21 phase event
+R3.5 -: event forge n11 buttons 21 phase event
+R3.5 -: event forge n12 buttons 20 phase event
+R3.5 -: event forge n13 buttons 20 phase event
+R3.5 -: event forge n14 buttons 20 phase event
+R3.5 -: event forge n15 buttons 19 phase event
+R3.5 -: event forge n16 buttons 19 phase event
+R3.5 -: event forge n17 buttons 18 phase event
+R3.5 -: event forge n18 buttons 17 phase event
+R3.5 -: event forge n19 buttons 17 phase event
+R3.5 -: event forge n20 buttons 16 phase event
+R3.5 -: event forge n21 buttons 16 phase event
+R3.5 -: event forge n22 buttons 15 phase event
+R3.5 -: event forge n23 buttons 15 phase event
+R3.5 -: event forge n24 buttons 15 phase event
+R3.5 -: event forge n25 buttons 15 phase event
+R3.5 -: event forge n26 buttons 12 phase event
+R3.5 -: event forge n27 buttons 11 phase event
+R3.5 -: event forge n28 buttons 10 phase event
+R3.5 -: event forge n29 buttons 10 phase event
+R3.5 -: event forge n30 buttons 9 phase event
+R3.5 -: event forge n31 buttons 9 phase event
+R3.5 -: event forge n32 buttons 8 phase event
+R3.5 -: event forge n33 buttons 8 phase event
+R3.5 -: event forge n34 buttons 8 phase event
+R3.5 -: event forge n35 buttons 8 phase event
+R3.5 -: event forge n36 buttons 8 phase event
+R3.5 -: event forge n37 buttons 8 phase event
+R3.5 -: event forge n38 buttons 8 phase event
+R3.5 -: event forge n39 buttons 5 phase event
+R3.5 -: event forge n40 buttons 4 phase event
+R4.5 thief: upgrade th2_soreloser
+R4.5 melody: upgrade sglisten
+R5.1 -: STATE thief 60/60 b0 inc0, melody 60/60 b0 inc13 | Phantom Duelist 195/195 {exposed:1} [Riposte 13]
+R5.1 thief: play precision -> e43 sc=17.0
+R5.1 thief: play stab -> e43 sc=10.7
+R5.1 thief: play th2_luckydodge -> assassin sc=7.4
+R5.1 thief: play cointoss sc=2.4
+R5.1 melody: play sgpeptalk -> assassin sc=5.1
+R5.1 melody: play sgcue -> assassin sc=4.7
+R5.1 melody: play sgsoftchord -> assassin sc=4.0
+R5.1 melody: play sgcleansing -> assassin sc=1.6
+R5.2 -: STATE thief 60/60 b0 inc27, melody 60/60 b0 inc0 | Phantom Duelist 163/195 b22 {intangible:1 enGarde:1} [Flurry 9]
+R5.2 thief: play th2_soreloser sc=15.3
+R5.2 melody: play sglisten -> e43 sc=36.2
+R5.2 melody: play sgcue -> assassin sc=3.0
+R5.3 -: STATE thief 60/60 b0 inc0, melody 60/60 b0 inc13 | Phantom Duelist 163/195 {exposed:1} [Riposte 13]
+R5.3 thief: play precision -> e43 sc=38.0
+R5.3 thief: play stab -> e43 sc=14.1
+R5.3 thief: play th2_knucklebones -> e43 sc=9.8
+R5.3 thief: play evade -> assassin sc=6.4
+R5.3 thief: play tcheapshot -> e43 sc=5.2
+R5.3 melody: play sgwarmsound sc=5.3
+R5.3 melody: play sgcue -> assassin sc=3.5
+R5.3 melody: play sgprelude -> assassin sc=2.4
+R5.3 melody: play sgcleansing -> assassin sc=0.6
+R5.4 -: STATE thief 60/60 b0 inc32, melody 60/60 b0 inc17 | Phantom Duelist 85/195 b22 {intangible:1 witching:1 enGarde:1} [Lunge 27]
+R5.4 thief: play th2_luckydodge -> assassin sc=10.9
+R5.4 thief: play duckroll -> assassin sc=8.1
+R5.4 thief: play cointoss sc=2.4
+R5.4 thief: play th2_rabbitsfoot sc=1.8
+R5.4 melody: play sgsoftchord -> assassin sc=7.5
+R5.4 melody: play sgpeptalk -> assassin sc=5.1
+R5.4 melody: play sgcue -> assassin sc=3.0
+R5.4 melody: play sgcleansing -> assassin sc=1.6
+R5.4 melody: play sgsoftchord -> singer sc=6.6
+R5.5 -: STATE thief 44/60 b0 inc0, melody 48/60 b0 inc16 | Phantom Duelist 85/195 {witching:1 exposed:1} [Riposte 13]
+R5.5 thief: play stab -> e43 sc=24.5
+R5.5 thief: play th2_luckydodge -> assassin sc=21.8
+R5.5 thief: play precision -> e43 sc=20.0
+R5.5 thief: play evade -> assassin sc=7.3
+R5.5 thief: play duckroll -> assassin sc=3.1
+R5.5 thief: play cointoss sc=2.4
+R5.5 thief: play th2_knucklebones -> e43 sc=10.5
+R5.5 melody: play sghum -> assassin sc=5.1
+R5.5 melody: play sghum -> assassin sc=4.8
+R5.5 melody: play sgcue -> assassin sc=4.7
+R5.5 melody: play sgprelude -> singer sc=0.5
+R5.5 melody: play sghum -> singer sc=4.8
+R5.6 -: STATE thief 52/60 b0 inc0, melody 52/60 b0 inc36 | Phantom Duelist 16/195 b22 {witching:1 intangible:1 enGarde:1} [Flurry 9]
+R5.6 thief: play cointoss sc=2.4
+R5.6 thief: play duckroll -> singer sc=13.5
+R5.6 melody: play sgsmallnote -> singer sc=15.2
+R5.6 melody: play sgsoftchord -> singer sc=8.2
+R5.6 melody: play sgsoftchord -> singer sc=7.5
+R5.6 melody: play sgpeptalk -> assassin sc=3.4
+R5.6 melody: play sgcue -> assassin sc=3.0
+R5.6 melody: play sghum -> assassin sc=2.8
+R5.7 -: STATE thief 56/60 b0 inc0, melody 39/60 b0 inc18 | Phantom Duelist 16/195 {witching:1 exposed:1} [Riposte 13]
+R5.7 thief: play th2_knucklebones -> e43 sc=316.0
+R5.7 thief: pick c3_springblade
+R5.7 melody: pick sgfortissimo
+R6.7 -: event ferry n1 buttons 4 phase event
+R6.7 -: event ferry n2 buttons 2 phase event
+R6.7 -: event ferry n3 buttons 0 phase event
+R6.7 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R7.7 -: event anomaly n1 buttons 1 phase event
+R7.7 -: event anomaly n2 buttons 52 phase event
+R7.7 -: event anomaly n3 buttons 52 phase event
+R7.7 -: event anomaly n4 buttons 51 phase event
+R7.7 -: event anomaly n5 buttons 51 phase event
+R7.7 -: event anomaly n6 buttons 50 phase event
+R7.7 -: event anomaly n7 buttons 50 phase event
+R7.7 -: event anomaly n8 buttons 50 phase event
+R7.7 -: event anomaly n9 buttons 49 phase event
+R7.7 -: event anomaly n10 buttons 48 phase event
+R7.7 -: event anomaly n11 buttons 48 phase event
+R7.7 -: event anomaly n12 buttons 47 phase event
+R7.7 -: event anomaly n13 buttons 47 phase event
+R7.7 -: event anomaly n14 buttons 47 phase event
+R7.7 -: event anomaly n15 buttons 47 phase event
+R7.7 -: event anomaly n16 buttons 47 phase event
+R7.7 -: event anomaly n17 buttons 34 phase event
+R7.7 -: event anomaly n18 buttons 34 phase event
+R7.7 -: event anomaly n19 buttons 35 phase event
+R7.7 -: event anomaly n20 buttons 22 phase event
+R7.7 -: event anomaly n21 buttons 22 phase event
+R7.7 -: event anomaly n22 buttons 21 phase event
+R7.7 -: event anomaly n23 buttons 21 phase event
+R7.7 -: event anomaly n24 buttons 20 phase event
+R7.7 -: event anomaly n25 buttons 20 phase event
+R7.7 -: event anomaly n26 buttons 19 phase event
+R7.7 -: event anomaly n27 buttons 18 phase event
+R7.7 -: event anomaly n28 buttons 18 phase event
+R7.7 -: event anomaly n29 buttons 17 phase event
+R7.7 -: event anomaly n30 buttons 16 phase event
+R7.7 -: event anomaly n31 buttons 16 phase event
+R7.7 -: event anomaly n32 buttons 16 phase event
+R7.7 -: event anomaly n33 buttons 16 phase event
+R7.7 -: event anomaly n34 buttons 14 phase event
+R7.7 -: event anomaly n35 buttons 13 phase event
+R7.7 -: event anomaly n36 buttons 13 phase event
+R7.7 -: event anomaly n37 buttons 12 phase event
+R7.7 -: event anomaly n38 buttons 11 phase event
+R7.7 -: event anomaly n39 buttons 11 phase event
+R7.7 -: event anomaly n40 buttons 10 phase event
+R8.7 -: event bargain n1 buttons 6 phase event
+R8.7 -: event bargain n2 buttons 5 phase event
+R9.7 -: event embrace n1 buttons 5 phase event
+R9.7 -: event embrace n2 buttons 4 phase event
+R10.1 -: STATE thief 54/54 b0 inc28, melody 39/54 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 thief: play c3_snarepurse -> e63 sc=34.0
+R10.1 thief: play th2_soreloser sc=14.4
+R10.1 thief: play c3_springblade -> e63 sc=4.7
+R10.1 melody: play sghum -> singer sc=5.1
+R10.1 melody: play sgpeptalk -> assassin sc=5.1
+R10.1 melody: play sgsoftchord -> assassin sc=5.0
+R10.1 melody: play sgcue -> assassin sc=4.7
+R10.1 melody: play sgsoftchord -> assassin sc=4.5
+R10.2 -: STATE thief 46/54 b0 inc0, melody 40/54 b0 inc20 | Malgrath, the Hollow King 293/309 {decree:1} [Dread Command 20]
+R10.2 thief: play stab -> e63 sc=14.6
+R10.2 thief: play th2_ladyluck sc=5.2
+R10.2 thief: play tcheapshot -> e63 sc=3.2
+R10.2 thief: play pickpocket -> e63 sc=1.8
+R10.2 melody: play sgwarmsound sc=12.2
+R10.2 melody: play sgfortissimo sc=8.2
+R10.2 melody: play sgwarmsound sc=4.7
+R10.2 melody: play sgcue -> assassin sc=4.7
+R10.3 -: STATE thief 49/54 b0 inc13, melody 29/54 b0 inc26 | Malgrath, the Hollow King 265/309 {decree:1} [Royal Execution 13]
+R10.3 thief: play th2_luckydodge -> singer sc=42.1
+R10.3 thief: play th2_knucklebones -> e63 sc=10.1
+R10.3 melody: play sgsmallnote -> singer sc=26.3
+R10.3 melody: play sgsoftchord -> singer sc=9.4
+R10.3 melody: play sghum -> singer sc=7.3
+R10.3 melody: play sgprelude -> assassin sc=5.3
+R10.3 melody: play sglisten -> e63 sc=36.5
+R10.3 melody: play sgcue -> assassin sc=3.0
+R10.4 -: STATE thief 51/54 b0 inc33, melody 47/54 b0 inc0 | Malgrath, the Hollow King 253/309 {decree:1 witching:1} [Sovereign's Edge 28]
+R10.4 thief: play th2_luckydodge -> assassin sc=24.5
+R10.4 thief: play precision -> e63 sc=14.0
+R10.4 thief: play stab -> e63 sc=12.1
+R10.4 thief: play evade -> assassin sc=7.7
+R10.4 thief: play pickpocket -> e63 sc=4.9
+R10.4 melody: play sgwarmsound sc=6.7
+R10.4 melody: play sgsoftchord -> assassin sc=4.8
+R10.4 melody: play sghum -> singer sc=4.0
+R10.4 melody: play sgcue -> assassin sc=3.5
+R10.4 melody: play sgprelude -> assassin sc=3.2
+R10.5 -: STATE thief 46/54 b0 inc0, melody 51/54 b0 inc24 | Malgrath, the Hollow King 222/309 {decree:1 witching:1} [Dread Command 20]
+R10.5 thief: play evade -> singer sc=8.7
+R10.5 thief: play c3_springblade -> e63 sc=8.1
+R10.5 thief: play th2_knucklebones -> e63 sc=7.0
+R10.5 thief: play cointoss sc=2.4
+R10.5 thief: play tcheapshot -> e63 sc=5.2
+R10.5 thief: play th2_rabbitsfoot sc=1.3
+R10.5 melody: play sgwarmsound sc=9.2
+R10.5 melody: play sgsmallnote -> assassin sc=4.7
+R10.5 melody: play sgcue -> assassin sc=3.5
+R10.5 melody: play sghum -> singer sc=3.4
+R10.6 -: STATE thief 54/54 b0 inc48, melody 35/54 b0 inc80 | Malgrath, the Hollow King 206/309 b62 {decree:1 witching:1} [Royal Execution 13]
+R10.6 thief: play c3_snarepurse -> e63 sc=67.1
+R10.6 thief: play c3_springblade -> e63 sc=8.1
+R10.6 melody: play sgsoftchord -> assassin sc=14.0
+R10.6 melody: play sgsoftchord -> assassin sc=10.8
+R10.6 melody: play sgsoftchord -> assassin sc=9.2
+R10.6 melody: play sgcue -> assassin sc=3.0
+R10.6 melody: play sgpeptalk -> assassin sc=1.5
+R10.7 -: STATE thief 20/54 b0 inc42, melody DEAD | Malgrath, the Hollow King 206/309 {decree:1 witching:1 c3trapped:2 strength:3 decree2:1} [Hellfire 13], Herald of the Crown 40/40 {c3summon:1} [Fire Bolt 7], Herald of the Crown 38/38 {c3summon:1} [Hellsparks 3]
+R10.7 thief: play precision -> e70 sc=24.4
+R10.7 thief: play th2_luckydodge -> assassin sc=7.8
+R10.7 thief: play evade -> assassin sc=16.8
+R10.7 thief: play tcheapshot -> e63 sc=5.2
+R10.7 thief: play cointoss sc=2.4
+R10.7 thief: play th2_knucklebones -> e70 sc=70.8
+R10.7 thief: play th2_rabbitsfoot sc=1.2
+R10.7 thief: play evade -> assassin sc=27.1
+R10.8 -: STATE thief 6/54 b0 inc53, melody DEAD | Malgrath, the Hollow King 182/309 {decree:1 witching:2 strength:3 decree2:1} [Molten Cleave 33], Herald of the Crown 40/40 {c3summon:1 witching:1} [Hellsparks 3]
+R10.8 thief: play c3_snarepurse -> e63 sc=23.7
+R10.8 thief: play stab -> e63 sc=15.0
+R10.8 thief: play pickpocket -> e63 sc=7.9
+R10.9 -: STATE thief 5/54 b0 inc33, melody DEAD | Malgrath, the Hollow King 159/309 {decree:1 witching:2 strength:3 decree2:1} [Royal Execution 13], Herald of the Crown 40/40 {c3summon:1 witching:1} [Fire Bolt 7]
+R10.9 thief: play precision -> e71 sc=17.9
+R10.9 thief: play th2_knucklebones -> e63 sc=11.9
+R10.9 thief: play tcheapshot -> e63 sc=8.2
+R10.9 thief: play th2_rabbitsfoot sc=1.7
+R10.9 thief: play c3_springblade -> e63 sc=7.0

@@ -1,0 +1,199 @@
+R1.1 -: STATE deathbringer 60/60 b0 inc4, deadeye 62/62 b0 inc10 | Banshee 22/22 {} [Keening 2], Blood Acolyte 20/20 {} [Bleed 5]
+R1.1 deathbringer: play stab -> e21 sc=9.0
+R1.1 deathbringer: play taintneedle -> e21 sc=5.7
+R1.1 deathbringer: play toxiccut -> e21 sc=5.2
+R1.1 deathbringer: play db2_plaguebite -> e22 sc=3.2
+R1.1 deadeye: play de_lightfeet -> ranger sc=8.9
+R1.1 deadeye: play ar_loosearrow -> e22 sc=7.4
+R1.1 deadeye: play ar_crouch -> assassin sc=5.3
+R1.1 deadeye: play ar_loosearrow -> e22 sc=6.2
+R1.1 deadeye: play de_steadyshot -> e22 sc=23.4
+R1.2 -: STATE deathbringer 60/60 b0 inc5, deadeye 62/62 b0 inc5 | Banshee 2/22 {poison:4 dbVir:6 dbInfect:2} [Shriek 4]
+R1.2 deathbringer: play stab -> e21 sc=281.9
+R1.2 deathbringer: pick venomcarapace
+R1.2 deadeye: pick de_lowprofile
+R2.2 -: event manor n1 buttons 3 phase event
+R2.2 -: event manor n2 buttons 2 phase event
+R2.2 -: event manor n3 buttons 1 phase event
+R2.1 -: STATE deathbringer 42/60 b0 inc4, deadeye 44/62 b0 inc13 | The Master of the House 156/156 {exposed:1} [Riposte 9], Candle Imp 27/27 {} [Hellsparks 2], Candle Imp 27/27 {} [Hellsparks 2]
+R2.1 deathbringer: play stab -> e27 sc=11.8
+R2.1 deathbringer: play toxicmist sc=7.4
+R2.1 deathbringer: play db2_poxcloak sc=7.0
+R2.1 deathbringer: play db2_plaguebite -> e27 sc=4.2
+R2.1 deadeye: play de_overwatch -> assassin sc=18.6
+R2.1 deadeye: play ar_crouch -> assassin sc=10.8
+R2.1 deadeye: play de_spotglass -> e27 sc=9.5
+R2.1 deadeye: play ar_loosearrow -> e27 sc=8.2
+R2.1 deadeye: play ar_crouch -> ranger sc=6.5
+R2.1 deadeye: play de_finishing -> e28 sc=3.8
+R2.2 -: STATE deathbringer 40/60 b0 inc23, deadeye 44/62 b0 inc2 | The Master of the House 126/156 b7 {poison:1 dbVir:5 dbInfect:2 mark:5 intangible:1 enGarde:1} [Flurry 7], Candle Imp 4/27 {poison:1 dbVir:4 dbInfect:2} [Hellsparks 2], Candle Imp 16/27 {poison:1} [Dark Ward ]
+R2.2 deathbringer: play toxiccut -> e28 sc=27.6
+R2.2 deathbringer: play evade -> assassin sc=11.2
+R2.2 deathbringer: play stab -> e29 sc=6.6
+R2.2 deathbringer: play taintneedle -> e29 sc=5.7
+R2.2 deadeye: play de_tagshot -> e29 sc=23.4
+R2.2 deadeye: play de_lowprofile -> assassin sc=16.5
+R2.2 deadeye: play de_lightfeet -> assassin sc=10.2
+R2.3 -: STATE deathbringer 36/60 b0 inc0, deadeye 44/62 b0 inc9 | The Master of the House 125/156 {poison:5 dbVir:9 dbInfect:1 mark:10 exposed:1} [Riposte 9]
+R2.3 deathbringer: play stab -> e27 sc=11.8
+R2.3 deathbringer: play stab -> e27 sc=11.8
+R2.3 deathbringer: play toxiccut -> e27 sc=6.2
+R2.3 deathbringer: play taintneedle -> e27 sc=5.7
+R2.3 deadeye: play de_lightfeet -> assassin sc=12.6
+R2.3 deadeye: play de_overwatch -> assassin sc=10.2
+R2.3 deadeye: play de_finishing -> e27 sc=10.1
+R2.3 deadeye: play ar_crouch -> assassin sc=6.9
+R2.4 -: STATE deathbringer 36/60 b0 inc24, deadeye 44/62 b0 inc13 | The Master of the House 41/156 b5 {poison:9 mark:10 intangible:1 witching:1 enGarde:1} [Lunge 20]
+R2.4 deathbringer: play venomcarapace -> e27 sc=30.3
+R2.4 deathbringer: play db2_poxcloak sc=9.6
+R2.4 deathbringer: play evade -> assassin sc=7.2
+R2.4 deadeye: play de_spotglass -> e27 sc=7.6
+R2.4 deadeye: play de_lowprofile -> ranger sc=15.5
+R2.4 deadeye: play de_tagshot -> e27 sc=0.5
+R2.4 deadeye: play de_steadyshot -> e27 sc=1.9
+R2.5 -: STATE deathbringer 33/60 b0 inc0, deadeye 32/62 b0 inc12 | The Master of the House 40/156 {poison:8 mark:30 witching:1 dbVir:5 dbInfect:2 exposed:1} [Riposte 9]
+R2.5 deathbringer: play stab -> e27 sc=19.2
+R2.5 deathbringer: play stab -> e27 sc=11.0
+R2.5 deathbringer: play db2_plaguebite -> e27 sc=274.3
+R2.5 deathbringer: pick db2_plaguebell
+R2.5 deadeye: pick de_eternalvigil
+R3.5 -: event embrace n1 buttons 5 phase event
+R3.5 -: event embrace n2 buttons 4 phase event
+R5.1 -: STATE deathbringer 49/54 b0 inc0, deadeye 49/56 b0 inc0 | Lich King 174/174 {} [Curse of Ages ], Phylactery 43/43 {} [Holding the soul ]
+R5.1 deathbringer: play taintneedle -> e36 sc=9.7
+R5.1 deathbringer: play stab -> e36 sc=9.0
+R5.1 deathbringer: play taintneedle -> e36 sc=5.7
+R5.1 deathbringer: play toxicmist sc=4.4
+R5.1 deadeye: play de_spotglass -> e36 sc=5.6
+R5.1 deadeye: play de_steadyshot -> e36 sc=11.9
+R5.1 deadeye: play de_lowprofile -> assassin sc=4.1
+R5.1 deadeye: play de_overwatch -> assassin sc=1.5
+R5.1 deadeye: play de_lightfeet -> ranger sc=1.2
+R5.2 -: STATE deathbringer 51/54 b0 inc10, deadeye 50/56 b0 inc20 | Lich King 149/174 b16 {poison:7 ice:4 mark:20} [Soul Burst 20], Phylactery 41/43 {poison:1} [Holding the soul ]
+R5.2 deathbringer: play venomcarapace -> e36 sc=30.9
+R5.2 deathbringer: play stab -> e36 sc=7.4
+R5.2 deathbringer: play db2_plaguebite -> e36 sc=3.0
+R5.2 deathbringer: play db2_plaguebell sc=2.4
+R5.2 deadeye: play de_tagshot -> e36 sc=14.3
+R5.2 deadeye: play ar_crouch -> ranger sc=10.9
+R5.2 deadeye: play ar_loosearrow -> e36 sc=9.4
+R5.2 deadeye: play ar_loosearrow -> e36 sc=6.3
+R5.3 -: STATE deathbringer 51/54 b0 inc13, deadeye 39/56 b0 inc13 | Lich King 100/174 {poison:18 ice:4 mark:30} [Frost Nova 13], Phylactery 40/43 {} [Holding the soul ]
+R5.3 deathbringer: play taintneedle -> e36 sc=11.7
+R5.3 deathbringer: play toxiccut -> e36 sc=7.9
+R5.3 deathbringer: play db2_poxcloak sc=6.6
+R5.3 deathbringer: play toxicmist sc=5.6
+R5.3 deadeye: play de_finishing -> e36 sc=50.0
+R5.3 deadeye: play de_lowprofile -> ranger sc=14.4
+R5.3 deadeye: play de_tagshot -> e37 sc=12.8
+R5.3 deadeye: play de_eternalvigil sc=2.5
+R5.4 -: STATE deathbringer 41/54 b0 inc0, deadeye 39/56 b0 inc0 | Lich King 7/174 {poison:24 ice:8 mark:30 dbVir:4 dbInfect:2 witching:1} [Curse of Ages ], Phylactery 33/43 {poison:1 mark:15 witching:1} [Holding the soul ]
+R5.4 deathbringer: play stab -> e37 sc=8.0
+R5.4 deathbringer: play stab -> e37 sc=7.5
+R5.4 deathbringer: play db2_plaguebite -> e37 sc=3.5
+R5.4 deadeye: play de_steadyshot -> e37 sc=11.5
+R5.4 deadeye: play ar_loosearrow -> e37 sc=4.5
+R5.4 deadeye: play de_overwatch -> assassin sc=2.7
+R5.5 -: STATE deathbringer 41/54 b0 inc0, deadeye 41/56 b0 inc0 | Lich King 1/174 {intangible:1} [Rising from death ], Phylactery 3/43 {mark:25 witching:1 dbVir:6 dbInfect:2} [Holding the soul ]
+R5.5 deathbringer: play stab -> e37 sc=299.9
+R5.5 deathbringer: pick db2_patientzero
+R5.5 deadeye: pick de_signal
+R6.1 -: STATE deathbringer 43/54 b0 inc23, deadeye 41/56 b0 inc0 | Bone Bulwark 85/85 {} [Shield Wall ], Ghoul Ravager 100/100 {} [Rend 20]
+R6.1 deathbringer: play taintneedle -> e50 sc=9.7
+R6.1 deathbringer: play stab -> e50 sc=9.0
+R6.1 deathbringer: play toxiccut -> e50 sc=5.2
+R6.1 deathbringer: play toxicmist sc=4.4
+R6.1 deadeye: play de_tagshot -> e50 sc=14.9
+R6.1 deadeye: play de_lightfeet -> assassin sc=14.3
+R6.1 deadeye: play de_steadyshot -> e50 sc=11.7
+R6.1 deadeye: play de_finishing -> e50 sc=29.3
+R6.1 deadeye: play de_signal -> assassin sc=9.3
+R6.2 -: STATE deathbringer 34/54 b0 inc20, deadeye 49/56 b0 inc0 | Bone Bulwark 12/85 b15 {poison:6 ice:4 mark:20} [Rattle ], Ghoul Ravager 94/100 {poison:1} [Frenzy 9]
+R6.2 deathbringer: play evade -> assassin sc=14.0
+R6.2 deathbringer: play db2_poxcloak sc=10.3
+R6.2 deathbringer: play taintneedle -> e51 sc=5.7
+R6.2 deathbringer: play db2_plaguebite -> e51 sc=4.4
+R6.2 deadeye: play de_lowprofile -> assassin sc=13.6
+R6.2 deadeye: play ar_loosearrow -> e51 sc=9.6
+R6.2 deadeye: play de_spotglass -> e50 sc=7.5
+R6.2 deadeye: play ar_crouch -> assassin sc=6.9
+R6.2 deadeye: play ar_loosearrow -> e51 sc=6.2
+R6.3 -: STATE deathbringer 35/54 b0 inc39, deadeye 53/56 b0 inc0 | Bone Bulwark 6/85 b9 {poison:5 ice:4 mark:25 etaunt:1} [Bone Bash 14], Ghoul Ravager 72/100 {poison:3 dbVir:11 dbInfect:2 mark:5} [Rend 20]
+R6.3 deathbringer: play venomcarapace -> e51 sc=103.2
+R6.3 deathbringer: play db2_patientzero -> e51 sc=8.5
+R6.3 deathbringer: play taintneedle -> e50 sc=8.4
+R6.3 deathbringer: play toxiccut -> e50 sc=2.9
+R6.3 deathbringer: play stab -> e50 sc=51.3
+R6.3 deadeye: play de_finishing -> e51 sc=10.8
+R6.3 deadeye: play ar_crouch -> assassin sc=10.7
+R6.3 deadeye: play de_signal -> assassin sc=10.5
+R6.3 deadeye: play de_overwatch -> assassin sc=6.6
+R6.3 deadeye: play ar_loosearrow -> e51 sc=6.2
+R6.3 deadeye: play de_spotglass -> e51 sc=7.5
+R6.3 deadeye: play de_steadyshot -> e51 sc=11.7
+R6.3 deathbringer: pick causticblade
+R6.3 deadeye: pick de_brothers
+R7.3 -: event bargain n1 buttons 6 phase event
+R7.3 -: event bargain n2 buttons 5 phase event
+R8.1 -: STATE deathbringer 37/54 b0 inc15, deadeye 56/56 b0 inc33 | Skeleton Archer 42/42 {} [Bone Arrow 17], Rotting Crossbowman 42/42 {} [Heavy Bolt 15], Blood Acolyte 37/37 {} [Bleed 8]
+R8.1 deathbringer: play venomcarapace -> e62 sc=40.0
+R8.1 deathbringer: play stab -> e60 sc=6.6
+R8.1 deathbringer: play taintneedle -> e60 sc=5.7
+R8.1 deathbringer: play toxiccut -> e60 sc=5.2
+R8.1 deadeye: play de_signal -> ranger sc=13.4
+R8.1 deadeye: play de_tagshot -> e60 sc=14.7
+R8.1 deadeye: play de_lightfeet -> ranger sc=13.4
+R8.1 deadeye: play ar_loosearrow -> e60 sc=7.2
+R8.1 deadeye: play ar_loosearrow -> e60 sc=5.3
+R8.2 -: STATE deathbringer 39/54 b0 inc15, deadeye 41/56 b0 inc0 | Rotting Crossbowman 34/42 {poison:3} [Bolt 15], Blood Acolyte 21/37 {poison:11} [Dark Communion ]
+R8.2 deathbringer: play stab -> e61 sc=9.0
+R8.2 deathbringer: play db2_patientzero -> e61 sc=5.6
+R8.2 deathbringer: play toxicmist sc=4.4
+R8.2 deadeye: play de_lowprofile -> assassin sc=13.3
+R8.2 deadeye: play de_steadyshot -> e61 sc=11.9
+R8.2 deadeye: play de_spotglass -> e61 sc=13.5
+R8.2 deadeye: play de_finishing -> e61 sc=34.6
+R8.2 deadeye: play de_brothers sc=7.1
+R8.3 -: STATE deathbringer 41/54 b0 inc8, deadeye 50/56 b0 inc0 | Blood Acolyte 4/37 {poison:23 dbVir:11 dbInfect:2 dbZero:1} [Bleed 8]
+R8.3 deathbringer: play db2_plaguebell sc=279.1
+R8.3 deathbringer: pick taintneedle
+R8.3 deadeye: pick de_readfield
+R9.3 deadeye: upgrade de_eternalvigil
+R10.1 -: STATE deathbringer 54/54 b0 inc28, deadeye 50/56 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 deathbringer: play venomcarapace -> e67 sc=38.1
+R10.1 deathbringer: play taintneedle -> e67 sc=9.7
+R10.1 deathbringer: play toxiccut -> e67 sc=5.2
+R10.1 deathbringer: play db2_plaguebite -> e67 sc=3.3
+R10.1 deadeye: play de_steadyshot -> e67 sc=10.0
+R10.1 deadeye: play de_eternalvigil sc=9.9
+R10.1 deadeye: play de_signal -> assassin sc=10.9
+R10.1 deadeye: play de_lowprofile -> assassin sc=11.9
+R10.1 deadeye: play de_spotglass -> e67 sc=7.5
+R10.2 -: STATE deathbringer 52/54 b0 inc20, deadeye 48/56 b0 inc0 | Malgrath, the Hollow King 253/309 {decree:1 poison:16 ice:4 dbVir:5 dbInfect:2 mark:20} [Dread Command 20]
+R10.2 deathbringer: play db2_lancetheboil -> e67 sc=15.4
+R10.2 deathbringer: play stab -> e67 sc=9.8
+R10.2 deathbringer: play taintneedle -> e67 sc=5.7
+R10.2 deathbringer: play db2_patientzero -> e67 sc=5.6
+R10.2 deadeye: play ar_loosearrow -> e67 sc=8.7
+R10.2 deadeye: play ar_loosearrow -> e67 sc=6.5
+R10.2 deadeye: play de_readfield sc=2.9
+R10.3 -: STATE deathbringer 34/54 b0 inc35, deadeye 52/56 b0 inc42 | Malgrath, the Hollow King 206/309 b62 {decree:1 dbVir:20 dbInfect:1 mark:20 dbZero:1 strength:3 decree2:1} [Hellfire 13], Herald of the Crown 40/40 {c3summon:1} [Hellsparks 3], Herald of the Crown 36/36 {c3summon:1} [Fire Bolt 7]
+R10.3 deathbringer: play evade -> assassin sc=24.0
+R10.3 deathbringer: play causticblade -> e69 sc=9.2
+R10.3 deathbringer: play stab -> e69 sc=6.6
+R10.3 deathbringer: play taintneedle -> e69 sc=5.7
+R10.3 deadeye: play de_lightfeet -> assassin sc=26.3
+R10.3 deadeye: play de_overwatch -> ranger sc=21.0
+R10.3 deadeye: play de_tagshot -> e69 sc=15.2
+R10.3 deadeye: play de_brothers sc=6.0
+R10.4 -: STATE deathbringer 6/54 b0 inc42, deadeye 16/56 b0 inc22 | Malgrath, the Hollow King 136/309 {decree:1 mark:20 strength:3 poison:5 witching:1} [Molten Cleave 33]
+R10.4 deathbringer: play causticblade -> e67 sc=13.4
+R10.4 deathbringer: play taintneedle -> e67 sc=7.7
+R10.4 deathbringer: play toxicmist sc=1.4
+R10.4 deadeye: play de_signal -> assassin sc=10.7
+R10.4 deadeye: play de_lowprofile -> ranger sc=28.3
+R10.4 deadeye: play ar_crouch -> ranger sc=37.4
+R10.5 -: STATE deathbringer DEAD, deadeye 2/56 b0 inc0 | Malgrath, the Hollow King 90/309 b103 {mark:25 strength:3 witching:1} [Gathering Doom (Cataclysm next!) ]
+R10.5 deadeye: play ar_loosearrow -> e67 sc=15.0
+R10.5 deadeye: play de_spotglass -> e67 sc=4.8
+R10.5 deadeye: play de_readfield sc=0.5

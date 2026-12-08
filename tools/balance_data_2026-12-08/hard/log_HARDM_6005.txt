@@ -1,0 +1,49 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc0 | Bone Bulwark 22/22 {} [Shield Wall ]
+R1.1 drunkmaster: play dmx_rinse sc=7.2
+R1.1 drunkmaster: play dmoopsie [steal] sc=6.4
+R1.1 drunkmaster: play dmx_sober sc=6.3
+R1.1 drunkmaster: play ironjaw sc=3.2
+R1.2 -: STATE drunkmaster 84/84 b0 inc0 | Bone Bulwark 4/22 b14 {burn:2 poison:2} [Rattle ]
+R1.2 drunkmaster: play hiccupburst [pierce] sc=9.8
+R1.2 drunkmaster: play grit sc=1.9
+R1.2 drunkmaster: play chaser sc=1.8
+R1.3 -: STATE drunkmaster 84/84 b0 inc0 | Bone Bulwark 7/22 b9 {burn:1 poison:1 etaunt:1} [Shield Wall ]
+R1.3 drunkmaster: play hiccupburst [solo] sc=141.0
+R1.3 drunkmaster: play dmoopsie [steal] sc=267.5
+R1.3 drunkmaster: pick dmtoxic
+R3.1 -: STATE drunkmaster 84/84 b0 inc12 | Grave Hexer 18/18 {} [Hex Bolt 9]
+R3.1 drunkmaster: play dmoopsie [steal] sc=12.7
+R3.1 drunkmaster: play dmx_rinse sc=7.2
+R3.1 drunkmaster: play dmx_sober sc=6.3
+R3.2 -: STATE drunkmaster 75/84 b0 inc0 | Grave Hexer 5/18 {burn:2 poison:2} [Bone Curse ]
+R3.2 drunkmaster: play drunkenfist [heal] sc=269.9
+R3.2 drunkmaster: pick dmtouched
+R4.1 -: STATE drunkmaster 78/84 b0 inc0 | Raised Bones 12/12 {c3summon:1} [Bone Claw 4], Grave Hexer 12/12 {} [Bone Curse ], Necromancer 53/53 {} [Raise Dead ]
+R4.1 drunkmaster: play drunkenfist [heal] sc=12.3
+R4.1 drunkmaster: play dmx_rinse sc=7.2
+R4.1 drunkmaster: play dmoopsie [heal] sc=7.1
+R4.2 -: STATE drunkmaster 83/84 b0 inc17 | Raised Bones 4/12 {c3summon:1} [Bone Claw 4], Raised Bones 11/11 {c3summon:1} [Rattle Rush 2], Grave Hexer 8/12 {} [Curse of Frailty ], Necromancer 49/53 b14 {burn:1} [Soul Drain 9]
+R4.2 drunkmaster: play dmtouched sc=8.1
+R4.2 drunkmaster: play dmx_sober sc=7.4
+R4.3 -: STATE drunkmaster 67/84 b0 inc10 | Raised Bones 11/11 {c3summon:1} [Bone Claw 4], Grave Hexer 8/12 {} [Hex Bolt 6], Necromancer 48/53 {} [Raise Dead ]
+R4.3 drunkmaster: play dmx_distill -> e23 sc=18.2
+R4.3 drunkmaster: play hiccupburst [plunder] sc=3.3
+R4.3 drunkmaster: play ironjaw sc=3.2
+R4.3 drunkmaster: play grit sc=4.5
+R4.4 -: STATE drunkmaster 62/92 b0 inc26 | Raised Bones 10/11 {c3summon:1} [Rattle Rush 2], Raised Bones 12/12 {c3summon:1} [Bone Claw 4], Grave Hexer 7/12 {} [Necrotic Splash 4], Necromancer 46/53 b14 {} [Soul Drain 9]
+R4.4 drunkmaster: play chaser sc=9.0
+R4.4 drunkmaster: play dmx_sober sc=7.9
+R4.4 drunkmaster: play dmx_rinse sc=10.0
+R4.4 drunkmaster: play provoke sc=3.2
+R4.5 -: STATE drunkmaster 38/92 b0 inc25 | Raised Bones 10/11 {c3summon:1} [Bone Claw 4], Raised Bones 8/12 {c3summon:1} [Bone Claw 4], Grave Hexer 1/12 {poison:1} [Necrotic Splash 4], Necromancer 45/53 {} [Dark Mending 9]
+R4.5 drunkmaster: play drunkenfist [transfer] sc=51.9
+R4.5 drunkmaster: play hiccupburst [solo] sc=41.2
+R4.6 -: STATE drunkmaster 17/92 b0 inc20 | Raised Bones 11/11 {c3summon:1 weak:1} [Rattle Rush 2], Raised Bones 12/12 {c3summon:1} [Rattle Rush 2], Necromancer 53/53 {} [Soul Drain 9]
+R4.6 drunkmaster: play chaser sc=16.2
+R4.6 drunkmaster: play dmx_sober sc=11.4
+R4.6 drunkmaster: play dmx_rinse sc=11.2
+R4.6 drunkmaster: play provoke sc=3.2
+R4.6 drunkmaster: play grit sc=1.9
+R4.7 -: STATE drunkmaster 2/92 b0 inc21 | Raised Bones 7/11 {c3summon:1 burn:1} [Bone Claw 4], Raised Bones 8/12 {c3summon:1 poison:1} [Bone Claw 4], Necromancer 49/53 {} [Dark Mending 9]
+R4.7 drunkmaster: play ironjaw sc=4.4
+R4.7 drunkmaster: play provoke sc=9.1

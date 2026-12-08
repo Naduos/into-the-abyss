@@ -1,0 +1,241 @@
+R1.1 -: STATE barbarian 70/70 b0 inc12, deathbringer 60/60 b0 inc8 | Scorpion Stinger 32/32 {} [Impaling Sting 8], Dust Devil 20/20 {weak:1} [Sandblast 4]
+R1.1 barbarian: play braceyourself sc=10.8
+R1.1 barbarian: play axecleave sc=4.4
+R1.1 barbarian: play axecleave sc=4.4
+R1.1 barbarian: play recklessswing sc=3.3
+R1.1 deathbringer: play stab -> e21 sc=9.0
+R1.1 deathbringer: play taintneedle -> e21 sc=41.0
+R1.1 deathbringer: play db2_plaguebite -> e22 sc=3.2
+R1.1 deathbringer: play evade -> assassin sc=2.3
+R1.1 deathbringer: play toxicmist sc=1.4
+R1.2 -: STATE barbarian 66/70 b0 inc0, deathbringer 60/60 b0 inc0 | Dust Devil 13/20 {weak:1 dbVir:4 dbInfect:2 poison:1} [Swirl ]
+R1.2 barbarian: play deepwound sc=11.3
+R1.2 barbarian: play axecleave sc=262.4
+R1.2 barbarian: pick berserkcharge
+R1.2 deathbringer: pick corrode
+R2.1 -: STATE barbarian 66/70 b0 inc8, deathbringer 60/60 b0 inc0 | Scarab Shieldback 63/63 {} [Pinch 7], Dust Djinn 33/33 {weak:1} [Dust Curse ]
+R2.1 barbarian: play braceyourself sc=8.8
+R2.1 barbarian: play recklessswing sc=3.2
+R2.1 barbarian: play bloodfeast sc=3.8
+R2.1 barbarian: play savageroar sc=2.5
+R2.1 deathbringer: play stab -> e27 sc=9.0
+R2.1 deathbringer: play stab -> e27 sc=6.6
+R2.1 deathbringer: play taintneedle -> e27 sc=5.7
+R2.1 deathbringer: play db2_plaguebite -> e27 sc=3.2
+R2.2 -: STATE barbarian 67/70 b0 inc0, deathbringer 60/60 b0 inc10 | Scarab Shieldback 25/63 {poison:2 dbVir:4 dbInfect:2 weak:1} [Carapace ], Dust Djinn 33/33 {shaken:2} [Whirl 11]
+R2.2 barbarian: play deepwound sc=9.5
+R2.2 barbarian: play axecleave sc=5.6
+R2.2 barbarian: play berserkcharge sc=11.2
+R2.2 barbarian: play axecleave sc=4.4
+R2.2 deathbringer: play corrode -> e28 sc=11.1
+R2.2 deathbringer: play toxiccut -> e28 sc=6.2
+R2.2 deathbringer: play taintneedle -> e28 sc=5.7
+R2.2 deathbringer: play evade -> assassin sc=4.6
+R2.2 deathbringer: play toxicmist sc=1.4
+R2.3 -: STATE barbarian 61/70 b0 inc0, deathbringer 57/60 b0 inc0 | Dust Djinn 6/33 {weak:1 poison:10 dbVir:10 dbInfect:1} [Dust Curse ]
+R2.3 barbarian: play axecleave sc=260.0
+R2.3 barbarian: pick bloodrecovery
+R2.3 deathbringer: pick spreadinfect
+R3.3 -: event oasis n1 buttons 5 phase event
+R3.3 -: event oasis n2 buttons 5 phase event
+R3.3 -: event oasis n3 buttons 4 phase event
+R3.3 -: event oasis n4 buttons 2 phase event
+R3.1 -: STATE barbarian 70/70 b0 inc10, deathbringer 60/60 b0 inc0 | Scarab Shieldback 67/67 {} [Carapace ], Scarab 20/20 {weak:1} [Pinch 5], Oasis Bloom 27/27 {} [Thorn 7]
+R3.1 barbarian: play braceyourself sc=10.5
+R3.1 barbarian: play axecleave sc=4.4
+R3.1 barbarian: play recklessswing sc=3.4
+R3.1 deathbringer: play corrode -> e35 sc=11.0
+R3.1 deathbringer: play stab -> e35 sc=9.6
+R3.1 deathbringer: play taintneedle -> e37 sc=5.7
+R3.2 -: STATE barbarian 66/70 b0 inc11, deathbringer 60/60 b0 inc0 | Scarab Shieldback 31/67 b10 {poison:1 bulwark:25 weak:1} [Pinch 8], Scarab 16/20 {poison:2} [Frenzied Bite 2], Oasis Bloom 27/27 {} [Clear Spring ]
+R3.2 barbarian: play savageroar sc=13.3
+R3.2 barbarian: play deepwound sc=8.1
+R3.2 barbarian: play berserkcharge sc=8.7
+R3.2 barbarian: play bloodfeast sc=4.2
+R3.2 deathbringer: play stab -> e37 sc=6.5
+R3.2 deathbringer: play taintneedle -> e35 sc=5.7
+R3.2 deathbringer: play spreadinfect -> e35 sc=5.6
+R3.2 deathbringer: play evade -> knight sc=3.6
+R3.2 deathbringer: play db2_plaguebite -> e37 sc=1.3
+R3.3 -: STATE barbarian 65/70 b0 inc18, deathbringer 60/60 b0 inc0 | Scarab Shieldback 4/67 {bleed:3} [Horn Charge 12], Scarab 2/20 {poison:3 dbVir:4 dbInfect:2} [Frenzied Bite 2], Oasis Bloom 27/27 b4 {shaken:2 weak:1} [Bloom ]
+R3.3 barbarian: play axecleave sc=40.7
+R3.3 barbarian: play axecleave sc=28.4
+R3.3 barbarian: play recklessswing sc=3.1
+R3.3 deathbringer: play corrode -> e36 sc=11.5
+R3.3 deathbringer: play toxiccut -> e36 sc=7.4
+R3.3 deathbringer: play taintneedle -> e36 sc=5.7
+R3.4 -: STATE barbarian 61/70 b0 inc0, deathbringer 60/60 b0 inc0 | Oasis Bloom 6/27 {shaken:2 weak:1 poison:9 dbVir:8 dbInfect:1} [Oasis Water ]
+R3.4 barbarian: play axecleave sc=260.9
+R3.4 barbarian: pick bbloodpact
+R3.4 deathbringer: pick plaguerat
+R4.4 -: event quicksand n1 buttons 5 phase event
+R5.1 -: STATE barbarian 61/70 b0 inc6, deathbringer 60/60 b0 inc0 | Scorpion Hexer 37/37 {weak:1} [Paralyzing Sting 9], Colossal Sandworm 243/243 {} [Burrow ]
+R5.1 barbarian: play deepwound sc=11.3
+R5.1 barbarian: play recklessswing sc=8.7
+R5.1 barbarian: play axecleave sc=7.4
+R5.1 barbarian: play braceyourself sc=5.0
+R5.1 deathbringer: play plaguerat -> e43 sc=9.3
+R5.1 deathbringer: play taintneedle -> e42 sc=5.7
+R5.1 deathbringer: play taintneedle -> e42 sc=5.7
+R5.1 deathbringer: play spreadinfect -> e43 sc=4.4
+R5.1 deathbringer: play toxiccut -> e42 sc=4.2
+R5.2 -: STATE barbarian 57/70 b0 inc19, deathbringer 60/60 b0 inc0 | Colossal Sandworm 237/243 b18 {poison:15 intangible:1 weak:1} [Emerge & Devour 29]
+R5.2 barbarian: play bloodfeast sc=7.0
+R5.2 barbarian: play savageroar sc=3.9
+R5.2 deathbringer: play evade -> knight sc=7.6
+R5.2 deathbringer: play corrode -> e42 sc=5.7
+R5.3 -: STATE barbarian 49/70 b0 inc11, deathbringer 60/60 b0 inc11 | Colossal Sandworm 226/243 {poison:16 weak:1} [Sand Quake 16]
+R5.3 barbarian: play braceyourself sc=15.0
+R5.3 barbarian: play deepwound sc=11.0
+R5.3 barbarian: play bloodrecovery sc=8.0
+R5.3 barbarian: play axecleave sc=4.4
+R5.3 barbarian: play axecleave sc=4.4
+R5.3 deathbringer: play corrode -> e42 sc=14.2
+R5.3 deathbringer: play db2_plaguebite -> e42 sc=6.9
+R5.3 deathbringer: play db2_poxcloak sc=5.9
+R5.3 deathbringer: play toxicmist sc=2.6
+R5.4 -: STATE barbarian 61/70 b0 inc0, deathbringer 56/60 b0 inc0 | Colossal Sandworm 169/243 {poison:19 weak:1 bleed:3 dbVir:7 dbInfect:2} [Burrow ]
+R5.4 barbarian: play berserkcharge sc=9.9
+R5.4 barbarian: play recklessswing sc=12.7
+R5.4 barbarian: play axecleave sc=5.4
+R5.4 deathbringer: play stab -> e42 sc=7.0
+R5.4 deathbringer: play stab -> e42 sc=6.5
+R5.4 deathbringer: play taintneedle -> e42 sc=5.7
+R5.4 deathbringer: play toxiccut -> e42 sc=5.4
+R5.5 -: STATE barbarian 51/70 b0 inc21, deathbringer 56/60 b0 inc0 | Colossal Sandworm 114/243 b18 {poison:23 weak:1 bleed:2 dbVir:14 dbInfect:1 intangible:1} [Emerge & Devour 29]
+R5.5 barbarian: play braceyourself sc=17.0
+R5.5 barbarian: play savageroar sc=4.0
+R5.5 deathbringer: play evade -> knight sc=7.9
+R5.5 deathbringer: play taintneedle -> e42 sc=5.4
+R5.5 deathbringer: play taintneedle -> e42 sc=5.4
+R5.5 deathbringer: play toxiccut -> e42 sc=3.6
+R5.5 deathbringer: play spreadinfect -> e42 sc=3.1
+R5.6 -: STATE barbarian 46/70 b0 inc12, deathbringer 56/60 b0 inc12 | Colossal Sandworm 69/243 {poison:32 weak:1} [Sand Quake 16]
+R5.6 barbarian: play berserkcharge sc=19.1
+R5.6 barbarian: play deepwound sc=9.3
+R5.6 barbarian: play bloodfeast sc=9.0
+R5.6 deathbringer: play db2_poxcloak sc=7.0
+R5.6 deathbringer: play corrode -> e42 sc=3.2
+R5.6 barbarian: pick berserkcharge
+R5.6 deathbringer: pick rotward
+R6.6 -: event caravan n1 buttons 3 phase event
+R7.6 -: event anomaly n1 buttons 1 phase event
+R7.6 -: event anomaly n2 buttons 56 phase event
+R7.6 -: event anomaly n3 buttons 56 phase event
+R7.6 -: event anomaly n4 buttons 56 phase event
+R7.6 -: event anomaly n5 buttons 56 phase event
+R7.6 -: event anomaly n6 buttons 55 phase event
+R7.6 -: event anomaly n7 buttons 55 phase event
+R7.6 -: event anomaly n8 buttons 54 phase event
+R7.6 -: event anomaly n9 buttons 53 phase event
+R7.6 -: event anomaly n10 buttons 52 phase event
+R7.6 -: event anomaly n11 buttons 52 phase event
+R7.6 -: event anomaly n12 buttons 51 phase event
+R7.6 -: event anomaly n13 buttons 51 phase event
+R7.6 -: event anomaly n14 buttons 51 phase event
+R7.6 -: event anomaly n15 buttons 51 phase event
+R7.6 -: event anomaly n16 buttons 51 phase event
+R7.6 -: event anomaly n17 buttons 51 phase event
+R7.6 -: event anomaly n18 buttons 51 phase event
+R7.6 -: event anomaly n19 buttons 51 phase event
+R7.6 -: event anomaly n20 buttons 37 phase event
+R7.6 -: event anomaly n21 buttons 23 phase event
+R7.6 -: event anomaly n22 buttons 23 phase event
+R7.6 -: event anomaly n23 buttons 23 phase event
+R7.6 -: event anomaly n24 buttons 22 phase event
+R7.6 -: event anomaly n25 buttons 22 phase event
+R7.6 -: event anomaly n26 buttons 22 phase event
+R7.6 -: event anomaly n27 buttons 21 phase event
+R7.6 -: event anomaly n28 buttons 20 phase event
+R7.6 -: event anomaly n29 buttons 20 phase event
+R7.6 -: event anomaly n30 buttons 19 phase event
+R7.6 -: event anomaly n31 buttons 19 phase event
+R7.6 -: event anomaly n32 buttons 18 phase event
+R7.6 -: event anomaly n33 buttons 17 phase event
+R7.6 -: event anomaly n34 buttons 17 phase event
+R7.6 -: event anomaly n35 buttons 16 phase event
+R7.6 -: event anomaly n36 buttons 16 phase event
+R7.6 -: event anomaly n37 buttons 15 phase event
+R7.6 -: event anomaly n38 buttons 15 phase event
+R7.6 -: event anomaly n39 buttons 14 phase event
+R7.6 -: event anomaly n40 buttons 14 phase event
+R8.1 -: STATE barbarian 33/70 b0 inc20, deathbringer 51/60 b0 inc10 | Scorpion Stinger 48/48 {} [Impaling Sting 14], Scarab Caller 48/48 {weak:1} [Call Scarab ], Aloe Healer 42/42 {} [Sap Splash 6]
+R8.1 barbarian: play braceyourself sc=28.9
+R8.1 barbarian: play deepwound sc=16.1
+R8.1 barbarian: play bloodrecovery sc=13.8
+R8.1 deathbringer: play taintneedle -> e49 sc=8.3
+R8.1 deathbringer: play evade -> knight sc=8.0
+R8.1 deathbringer: play taintneedle -> e49 sc=5.7
+R8.1 deathbringer: play stab -> e49 sc=4.8
+R8.1 deathbringer: play db2_plaguebite -> e49 sc=1.2
+R8.2 -: STATE barbarian 41/70 b0 inc35, deathbringer 43/60 b0 inc7 | Scarab 23/23 {c3summon:1} [Frenzied Bite 3], Scorpion Stinger 13/48 {bleed:3 poison:5 dbVir:4 dbInfect:2} [Impaling Sting 14], Scarab Caller 48/48 {} [Mandible 12], Aloe Healer 42/42 {weak:1} [Aloe Balm ]
+R8.2 barbarian: play deepwound sc=10.3
+R8.2 barbarian: play berserkcharge sc=47.2
+R8.2 barbarian: play battlerhythm sc=1.4
+R8.2 deathbringer: play rotward -> knight sc=40.7
+R8.2 deathbringer: play toxicmist sc=8.6
+R8.2 deathbringer: play db2_poxcloak sc=6.1
+R8.2 deathbringer: play db2_lancet -> e49 sc=1.5
+R8.3 -: STATE barbarian 19/70 b0 inc9, deathbringer 41/60 b0 inc7 | Scarab Caller 48/48 {poison:9 dbVir:13 dbInfect:2} [Dung Bomb 5], Aloe Healer 39/42 b4 {weak:1 poison:2} [Sap Splash 6]
+R8.3 barbarian: play bloodrecovery sc=40.8
+R8.3 barbarian: play bloodiedadv -> e50 sc=17.5
+R8.3 barbarian: play axecleave sc=13.4
+R8.3 barbarian: play axecleave sc=53.9
+R8.3 barbarian: play bloodfeast sc=5.2
+R8.3 deathbringer: play plaguerat -> e48 sc=11.9
+R8.3 deathbringer: play corrode -> e48 sc=5.4
+R8.3 deathbringer: play taintneedle -> e48 sc=5.7
+R8.3 deathbringer: play spreadinfect -> e48 sc=1.4
+R8.4 -: STATE barbarian 36/70 b0 inc0, deathbringer 41/60 b0 inc0 | Aloe Healer 15/42 {weak:2 poison:22 dbVir:17 dbInfect:1} [Cool Gel ]
+R8.4 barbarian: play battlerhythm sc=2.6
+R8.4 barbarian: play recklessswing sc=252.8
+R8.4 barbarian: pick intimidating
+R8.4 deathbringer: pick db2_poxcloak
+R10.1 -: STATE barbarian 53/70 b0 inc0, deathbringer 59/60 b0 inc0 | Khepri, the Sun Devourer 357/357 {sundial:1 weak:1} [Rising Sun ]
+R10.1 barbarian: play recklessswing sc=12.6
+R10.1 barbarian: play deepwound sc=10.3
+R10.1 barbarian: play axecleave sc=5.4
+R10.1 barbarian: play bloodiedadv -> e56 sc=4.3
+R10.1 barbarian: play battlerhythm sc=1.4
+R10.1 deathbringer: play plaguerat -> e56 sc=9.3
+R10.1 deathbringer: play taintneedle -> e56 sc=6.7
+R10.1 deathbringer: play db2_lancet -> e56 sc=3.5
+R10.2 -: STATE barbarian 49/70 b0 inc25, deathbringer 60/60 b0 inc13 | Khepri, the Sun Devourer 307/357 b39 {sundial:1 weak:2 bleed:3 poison:7 dbVir:7 dbInfect:2 sunRad:2} [Solar Beam 37]
+R10.2 barbarian: play braceyourself sc=18.5
+R10.2 barbarian: play deepwound sc=9.4
+R10.2 barbarian: play intimidating sc=4.8
+R10.2 deathbringer: play corrode -> e56 sc=10.6
+R10.2 deathbringer: play evade -> knight sc=8.2
+R10.2 deathbringer: play db2_poxcloak sc=4.9
+R10.2 deathbringer: play spreadinfect -> e56 sc=1.4
+R10.2 deathbringer: play db2_plaguebite -> e56 sc=1.1
+R10.3 -: STATE barbarian 38/70 b0 inc16, deathbringer 53/60 b0 inc16 | Khepri, the Sun Devourer 287/357 {sundial:1 weak:4 bleed:6 poison:12 dbVir:17 dbInfect:1 sunRad:3} [Sun Flare 24]
+R10.3 barbarian: play bloodrecovery sc=23.9
+R10.3 barbarian: play berserkcharge sc=14.7
+R10.3 barbarian: play axecleave sc=9.4
+R10.3 deathbringer: play stab -> e56 sc=6.0
+R10.3 deathbringer: play taintneedle -> e56 sc=5.7
+R10.3 deathbringer: play toxicmist sc=1.4
+R10.4 -: STATE barbarian 27/70 b0 inc66, deathbringer 35/60 b0 inc0 | Sun-Roller 24/24 {c3summon:1} [Pinch 6], Sun-Roller 21/21 {c3summon:1 weak:1} [Pinch 6], Khepri, the Sun Devourer 232/357 b71 {sundial:1 bleed:5 sunRad:3} [Emerge 49]
+R10.4 barbarian: play intimidating sc=57.1
+R10.4 barbarian: play berserkcharge sc=31.7
+R10.4 barbarian: play recklessswing sc=36.0
+R10.4 deathbringer: play corrode -> e56 sc=8.8
+R10.4 deathbringer: play evade -> knight sc=5.7
+R10.4 deathbringer: play db2_plaguebite -> e56 sc=2.2
+R10.4 deathbringer: play db2_plaguebite -> e56 sc=1.1
+R10.5 -: STATE barbarian DEAD, deathbringer 34/60 b0 inc29 | Khepri, the Sun Devourer 219/357 {sundial:1 bleed:4 sunRad:3 weak:3 poison:7 dbVir:9 dbInfect:2} [Solar Beam 39]
+R10.5 deathbringer: play rotward -> assassin sc=51.5
+R10.5 deathbringer: play taintneedle -> e56 sc=10.8
+R10.5 deathbringer: play db2_lancet -> e56 sc=3.9
+R10.5 deathbringer: play spreadinfect -> e56 sc=1.4
+R10.5 deathbringer: play toxicmist sc=1.4
+R10.6 -: STATE barbarian DEAD, deathbringer 17/60 b0 inc19 | Khepri, the Sun Devourer 194/357 {sundial:1 bleed:3 sunRad:4 weak:3 poison:14 dbVir:16 dbInfect:1} [Sun Flare 26]
+R10.6 deathbringer: play db2_poxcloak sc=27.3
+R10.6 deathbringer: play corrode -> e56 sc=20.6
+R10.6 deathbringer: play taintneedle -> e56 sc=5.7
+R10.6 deathbringer: play stab -> e56 sc=5.6
+R10.7 -: STATE barbarian DEAD, deathbringer 2/60 b0 inc0 | Khepri, the Sun Devourer 136/357 {sundial:1 bleed:2 sunRad:4 weak:3 poison:18} [Sand Tomb ]
+R10.7 deathbringer: play toxicmist sc=3.1
+R10.7 deathbringer: play spreadinfect -> e56 sc=2.6
+R10.7 deathbringer: play db2_plaguebite -> e56 sc=2.4

@@ -1,0 +1,185 @@
+R1.1 -: STATE barbarian 69/70 b0 inc5, stormweaver 61/62 b0 inc3 | Dune Burrower 44/44 {burn:1} [Burrow ], Oasis Bloom 24/24 {burn:1} [Pollen Splash 4]
+R1.1 barbarian: play recklessswing sc=9.3
+R1.1 barbarian: play axecleave sc=8.6
+R1.1 barbarian: play axecleave sc=7.4
+R1.1 barbarian: play braceyourself sc=3.2
+R1.1 stormweaver: play sw_sparkscreen -> ranger sc=7.2
+R1.1 stormweaver: play sw_gatheringclouds sc=6.0
+R1.1 stormweaver: play sw_gust sc=5.6
+R1.1 stormweaver: play sw_crackleshot -> e21 sc=5.9
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sw_rainshield -> knight sc=1.3
+R1.1 stormweaver: play ar_crouch -> knight sc=1.0
+R1.1 stormweaver: play sparkarrow sc=10.9
+R1.2 -: STATE barbarian 64/70 b0 inc0, stormweaver 60/62 b0 inc0 | Oasis Bloom 9/24 {burn:1} [Oasis Water ]
+R1.2 barbarian: play axecleave sc=272.9
+R1.2 barbarian: pick berserkcharge
+R1.2 stormweaver: pick sw_quickening
+R2.1 -: STATE barbarian 63/70 b0 inc3, stormweaver 59/62 b0 inc6 | Scarab Shieldback 70/70 {burn:1} [Click Taunt ], Oasis Bloom 33/33 {burn:1} [Pollen Splash 5]
+R2.1 barbarian: play berserkcharge sc=16.7
+R2.1 barbarian: play savageroar sc=11.4
+R2.1 barbarian: play deepwound sc=11.3
+R2.1 barbarian: play axecleave sc=7.4
+R2.1 stormweaver: play sw_sparkscreen -> ranger sc=7.3
+R2.1 stormweaver: play sw_quickening sc=7.5
+R2.1 stormweaver: play sw_crackleshot -> e32 sc=9.5
+R2.1 stormweaver: play sw_gatheringclouds sc=4.8
+R2.1 stormweaver: play sw_chainvolley -> e32 sc=5.4
+R2.1 stormweaver: play sw_gust sc=6.7
+R2.1 stormweaver: play sparkarrow sc=3.7
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.2 -: STATE barbarian 56/70 b0 inc18, stormweaver 58/62 b0 inc3 | Scarab Shieldback 4/70 b7 {burn:1 shaken:2 bleed:3 etaunt:1} [Horn Charge 12], Oasis Bloom 12/33 {burn:1} [Pollen Splash 5]
+R2.2 barbarian: play recklessswing sc=47.4
+R2.2 barbarian: play braceyourself sc=6.7
+R2.2 stormweaver: play sw_rainshield -> ranger sc=6.5
+R2.2 stormweaver: play sw_crackleshot -> e31 sc=7.1
+R2.2 stormweaver: play sw_gatheringclouds sc=8.4
+R2.2 stormweaver: play sw_galeshot -> e31 sc=5.8
+R2.2 stormweaver: play sparkarrow sc=2.6
+R2.2 stormweaver: play sparkarrow sc=275.0
+R2.2 barbarian: pick brutaldrag
+R2.2 stormweaver: pick sw_cracklingaura
+R3.2 -: event quicksand n1 buttons 4 phase event
+R4.1 -: STATE barbarian 51/70 b0 inc8, stormweaver 57/62 b0 inc8 | Cactus Warlord 215/215 {burn:1} [Whirling Scimitars 7]
+R4.1 barbarian: play braceyourself sc=10.7
+R4.1 barbarian: play axecleave sc=9.2
+R4.1 barbarian: play recklessswing sc=6.5
+R4.1 stormweaver: play sw_quickening sc=8.0
+R4.1 stormweaver: play sw_sparkscreen -> ranger sc=10.9
+R4.1 stormweaver: play sw_cracklingaura sc=11.7
+R4.1 stormweaver: play sw_gatheringclouds sc=6.4
+R4.1 stormweaver: play ar_crouch -> ranger sc=3.8
+R4.1 stormweaver: play sw_gust sc=6.7
+R4.2 -: STATE barbarian 43/70 b0 inc17, stormweaver 56/62 b0 inc9 | Cactus Warlord 181/215 {burn:1} [Spine Lance 17]
+R4.2 barbarian: play savageroar sc=11.5
+R4.2 barbarian: play berserkcharge sc=11.9
+R4.2 barbarian: play bloodfeast sc=9.1
+R4.2 barbarian: play deepwound sc=8.1
+R4.2 barbarian: play axecleave sc=2.7
+R4.2 stormweaver: play sw_sparkscreen -> knight sc=14.7
+R4.2 stormweaver: play ar_crouch -> knight sc=11.2
+R4.2 stormweaver: play sw_gatheringclouds sc=8.4
+R4.2 stormweaver: play sparkarrow sc=2.5
+R4.2 stormweaver: play sparkarrow sc=1.4
+R4.3 -: STATE barbarian 32/70 b0 inc20, stormweaver 45/62 b0 inc0 | Cactus Warlord 113/215 {burn:1 bleed:3} [Desert Fury 10]
+R4.3 barbarian: play brutaldrag -> e45 sc=21.1
+R4.3 barbarian: play savageroar sc=18.8
+R4.3 barbarian: play deepwound sc=8.1
+R4.3 stormweaver: play ar_crouch -> knight sc=21.1
+R4.3 stormweaver: play ar_crouch -> knight sc=15.8
+R4.3 stormweaver: play sw_crackleshot -> e45 sc=9.4
+R4.3 stormweaver: play sw_gust sc=2.0
+R4.3 stormweaver: play sw_galeshot -> e45 sc=1.7
+R4.4 -: STATE barbarian 23/70 b0 inc13, stormweaver 34/62 b0 inc13 | Cactus Warlord 50/215 {burn:1 bleed:6 poison:3} [Whirling Scimitars 7]
+R4.4 barbarian: play berserkcharge sc=375.0
+R4.4 barbarian: pick mountainsplit
+R4.4 stormweaver: pick sw_iontips
+R7.4 -: event djinn n1 buttons 6 phase event
+R7.4 -: event djinn n2 buttons 6 phase event
+R7.4 -: event djinn n3 buttons 5 phase event
+R8.4 stormweaver: upgrade sw_cloudfortress
+R9.1 -: STATE barbarian 55/70 b0 inc0, stormweaver 52/62 b0 inc0 | Colossal Sandworm 290/290 {burn:1} [Burrow ]
+R9.1 barbarian: play deepwound sc=11.8
+R9.1 barbarian: play axecleave sc=8.6
+R9.1 barbarian: play axecleave sc=8.6
+R9.1 barbarian: play berserkheart sc=2.7
+R9.1 stormweaver: play sw_crackleshot -> e68 sc=10.9
+R9.1 stormweaver: play sw_chainvolley -> e68 sc=5.5
+R9.1 stormweaver: play sw_gust sc=6.7
+R9.1 stormweaver: play sparkarrow sc=3.7
+R9.1 stormweaver: play sparkarrow sc=2.6
+R9.2 -: STATE barbarian 54/70 b0 inc0, stormweaver 47/62 b0 inc45 | Colossal Sandworm 243/290 b21 {burn:1 bleed:3 poison:3 intangible:1} [Emerge & Devour 34]
+R9.2 barbarian: play brutaldrag -> e68 sc=3.0
+R9.2 stormweaver: play ar_crouch -> ranger sc=34.1
+R9.2 stormweaver: play sw_iontips sc=11.8
+R9.2 stormweaver: play sw_quickening sc=14.8
+R9.2 stormweaver: play sw_cloudfortress -> ranger sc=41.2
+R9.2 stormweaver: play sw_sparkscreen -> ranger sc=14.6
+R9.2 stormweaver: play sw_cracklingaura sc=12.4
+R9.2 stormweaver: play sparkarrow sc=6.9
+R9.2 stormweaver: play sparkarrow sc=5.4
+R9.2 stormweaver: play sparkarrow sc=5.1
+R9.2 stormweaver: play sw_gatheringclouds sc=4.8
+R9.2 stormweaver: play sparkarrow sc=5.9
+R9.2 stormweaver: play sw_crackleshot -> e68 sc=2.5
+R9.2 stormweaver: play sparkarrow sc=4.6
+R9.3 -: STATE barbarian 53/70 b0 inc19, stormweaver 39/62 b0 inc19 | Colossal Sandworm 246/290 {burn:1 poison:2} [Sand Quake 19]
+R9.3 barbarian: play mountainsplit sc=51.7
+R9.3 barbarian: play savageroar sc=13.4
+R9.3 barbarian: play braceyourself sc=11.6
+R9.3 barbarian: play bloodfeast sc=4.9
+R9.3 stormweaver: play ar_crouch -> ranger sc=12.0
+R9.3 stormweaver: play sw_crackleshot -> e68 sc=10.4
+R9.3 stormweaver: play ar_crouch -> ranger sc=12.5
+R9.3 stormweaver: play sparkarrow sc=9.1
+R9.3 stormweaver: play sparkarrow sc=7.5
+R9.3 stormweaver: play sw_chainvolley -> e68 sc=6.3
+R9.3 stormweaver: play sw_gust sc=2.0
+R9.4 -: STATE barbarian 49/70 b0 inc0, stormweaver 36/62 b0 inc0 | Colossal Sandworm 166/290 {burn:1 poison:5} [Burrow ]
+R9.4 barbarian: play deepwound sc=14.5
+R9.4 barbarian: play axecleave sc=10.6
+R9.4 barbarian: play axecleave sc=9.4
+R9.4 barbarian: play recklessswing sc=9.1
+R9.4 stormweaver: play sw_galeshot -> e68 sc=6.4
+R9.4 stormweaver: play sw_gatheringclouds sc=6.0
+R9.4 stormweaver: play sw_gust sc=5.6
+R9.4 stormweaver: play sparkarrow sc=4.8
+R9.4 stormweaver: play sparkarrow sc=4.8
+R9.5 -: STATE barbarian 44/70 b0 inc0, stormweaver 35/62 b0 inc37 | Colossal Sandworm 88/290 b21 {burn:1 poison:4 bleed:3 intangible:1} [Emerge & Devour 34]
+R9.5 barbarian: play axecleave sc=0.8
+R9.5 stormweaver: play sw_sparkscreen -> ranger sc=30.4
+R9.5 stormweaver: play sparkarrow sc=17.4
+R9.5 stormweaver: play sw_crackleshot -> e68 sc=8.6
+R9.5 stormweaver: play sparkarrow sc=15.3
+R9.5 stormweaver: play sw_crackleshot -> e68 sc=7.8
+R9.5 stormweaver: play sparkarrow sc=13.0
+R9.5 stormweaver: play sparkarrow sc=10.8
+R9.5 stormweaver: play sw_chainvolley -> e68 sc=2.8
+R9.6 -: STATE barbarian 43/70 b0 inc21, stormweaver 11/62 b0 inc21 | Colossal Sandworm 102/290 {burn:1 poison:7} [Sand Quake 19]
+R9.6 barbarian: play braceyourself sc=20.6
+R9.6 barbarian: play axecleave sc=11.1
+R9.6 barbarian: play recklessswing sc=9.0
+R9.6 barbarian: play bloodfeast sc=9.0
+R9.6 stormweaver: play sw_cloudfortress -> ranger sc=43.0
+R9.6 stormweaver: play ar_crouch -> ranger sc=34.1
+R9.6 stormweaver: play sw_sparkscreen -> ranger sc=21.6
+R9.6 stormweaver: play ar_crouch -> knight sc=10.4
+R9.6 stormweaver: play sw_chainvolley -> e68 sc=5.5
+R9.6 stormweaver: play sparkarrow sc=4.8
+R9.6 stormweaver: play sparkarrow sc=4.8
+R9.7 -: STATE barbarian 35/70 b0 inc0, stormweaver 10/62 b0 inc0 | Colossal Sandworm 47/290 {burn:1 poison:6} [Burrow ]
+R9.7 barbarian: play mountainsplit sc=311.9
+R9.7 barbarian: pick transfusion
+R9.7 stormweaver: pick sw_lightningspear
+R10.1 -: STATE barbarian 36/70 b0 inc0, stormweaver 9/62 b0 inc9 | Dune Stalker 68/68 {burn:1} [Find the Gap 7], Khepri, the Sun Devourer 393/393 {sundial:1 burn:1} [Rising Sun ]
+R10.1 barbarian: play berserkcharge sc=33.9
+R10.1 barbarian: play brutaldrag -> e91 sc=20.1
+R10.1 barbarian: play axecleave sc=77.8
+R10.1 barbarian: play axecleave sc=13.4
+R10.1 stormweaver: play sw_crackleshot -> e90 sc=10.9
+R10.1 stormweaver: play sw_chainvolley -> e90 sc=5.5
+R10.1 stormweaver: play sw_galeshot -> e90 sc=8.0
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.1 stormweaver: play sw_sparkscreen -> knight sc=2.1
+R10.1 stormweaver: play sparkarrow sc=3.7
+R10.2 -: STATE barbarian 30/70 b0 inc0, stormweaver 8/62 b0 inc49 | Khepri, the Sun Devourer 344/393 b39 {sundial:1 burn:1 poison:3 sunRad:2} [Solar Beam 37]
+R10.2 barbarian: play mountainsplit sc=85.4
+R10.2 barbarian: play savageroar sc=2.4
+R10.2 stormweaver: play sw_lightningspear -> e90 sc=12.1
+R10.2 stormweaver: play sw_cracklingaura sc=10.0
+R10.2 stormweaver: play sw_crackleshot -> e90 sc=10.7
+R10.2 stormweaver: play sw_gatheringclouds sc=4.8
+R10.2 stormweaver: play sparkarrow sc=3.9
+R10.2 stormweaver: play sparkarrow sc=2.9
+R10.2 stormweaver: play sw_cloudfortress -> ranger sc=1.7
+R10.3 -: STATE barbarian 31/70 b0 inc61, stormweaver DEAD | Sun-Roller 24/24 {c3summon:1 burn:1} [Frenzied Bite 2], Sun-Roller 26/26 {c3summon:1 burn:1} [Pinch 6], Khepri, the Sun Devourer 261/393 {sundial:1 sunRad:3 swRod:2 burn:1} [Emerge 49]
+R10.3 barbarian: play recklessswing sc=20.4
+R10.3 barbarian: play axecleave sc=19.3
+R10.3 barbarian: play deepwound sc=16.1
+R10.3 barbarian: play transfusion sc=2.1

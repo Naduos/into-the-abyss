@@ -1,0 +1,207 @@
+R1.1 -: STATE knockout 60/60 b0 inc15, dreamweaver 66/66 b0 inc9 | Pinecone Sniper 27/27 {} [Needle Pierce 8], Sunpetal Sage 22/22 {overgrown:1} [Sunbeam 10]
+R1.1 knockout: play ko_gloves [kG] sc=7.2
+R1.1 knockout: play ironjaw sc=5.3
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 dreamweaver: play pillowfort -> eldritch sc=9.2
+R1.1 dreamweaver: play realitybleeds -> e23 sc=6.0
+R1.1 dreamweaver: play abyssalward -> brawler sc=3.6
+R1.2 -: STATE knockout 56/60 b0 inc11, dreamweaver 63/66 b0 inc11 | Pinecone Sniper 19/27 {dream:2} [Needle Pierce 8], Sunpetal Sage 22/22 {overgrown:1 dream:1} [Solar Flare 4]
+R1.2 knockout: play ko_again sc=18.4
+R1.2 knockout: play grit sc=4.6
+R1.2 knockout: play handwraps sc=2.5
+R1.2 knockout: play provoke sc=1.2
+R1.2 dreamweaver: play whispers -> e23 sc=24.0
+R1.2 dreamweaver: play eldritchbite -> e24 sc=16.0
+R1.2 dreamweaver: play dreamseed sc=4.2
+R1.3 -: STATE knockout 51/60 b0 inc7, dreamweaver 56/66 b0 inc4 | Pinecone Sniper 14/27 {dream:6} [Pinecone Shot 9], Sunpetal Sage 9/22 {overgrown:1 dream:6} [Solar Flare 4]
+R1.3 knockout: play ko_again sc=11.9
+R1.3 knockout: play mouthguard sc=7.3
+R1.3 knockout: play grit sc=2.1
+R1.3 dreamweaver: play realitybleeds -> e23 sc=28.5
+R1.3 dreamweaver: play eldritchbite -> e24 sc=272.4
+R1.3 knockout: pick dropguard
+R1.3 dreamweaver: pick premonition
+R2.3 knockout: upgrade knockout
+R2.3 dreamweaver: upgrade premonition
+R3.3 -: event altar n1 buttons 6 phase event
+R3.3 -: event altar n2 buttons 5 phase event
+R4.3 -: event stag n1 buttons 3 phase event
+R5.1 -: STATE knockout 26/60 b0 inc23, dreamweaver 56/66 b0 inc30 | Oakshield Sapling 53/53 {strength:2} [Branch Bash 8], Briarblade 96/96 {strength:2} [Thorn Lunge 15], Thornblade 96/96 {strength:2 overgrown:1} [Whirling Thorns 8]
+R5.1 knockout: play ko_gloves [kG] sc=29.8
+R5.1 knockout: play ironjaw sc=22.8
+R5.1 knockout: play handwraps sc=2.5
+R5.1 dreamweaver: play abyssalward -> eldritch sc=14.3
+R5.1 dreamweaver: play eldritchbite -> e34 sc=10.8
+R5.1 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.7
+R5.1 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.2
+R5.2 -: STATE knockout 13/60 b0 inc16, dreamweaver 44/66 b0 inc33 | Oakshield Sapling 40/53 {strength:2} [Swipe 7], Briarblade 96/96 {strength:2} [Cross Cut 20], Thornblade 96/96 {strength:2 overgrown:1} [Backstab 17]
+R5.2 knockout: play mouthguard sc=55.2
+R5.2 knockout: play ko_again sc=14.3
+R5.2 knockout: play grit sc=2.1
+R5.2 dreamweaver: play pillowfort -> eldritch sc=30.5
+R5.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=12.8
+R5.2 dreamweaver: play whispers -> e34 sc=12.3
+R5.2 dreamweaver: play dreamseed sc=37.2
+R5.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=10.0
+R5.3 -: STATE knockout 10/60 b0 inc8, dreamweaver 32/66 b0 inc0 | Oakshield Sapling 34/53 {strength:2 dream:5} [Bark Wall ], Briarblade 92/96 {strength:2 dream:5} [Vine Parry ], Thornblade 96/96 {strength:2 overgrown:1 dream:3} [Venom Thorn 11]
+R5.3 knockout: play mouthguard sc=31.0
+R5.3 knockout: play handwraps sc=2.5
+R5.3 knockout: play ironjaw sc=1.8
+R5.3 dreamweaver: play pillowfort -> brawler sc=30.8
+R5.3 dreamweaver: play eldritchbite -> e34 sc=11.1
+R5.3 dreamweaver: play dreamseed sc=7.1
+R5.4 -: STATE knockout 12/60 b0 inc14, dreamweaver 32/66 b0 inc17 | Oakshield Sapling 21/53 b11 {strength:2 dream:9} [Provoke ], Briarblade 92/96 b18 {strength:3 dream:8} [Thorn Lunge 15], Thornblade 96/96 {strength:2 overgrown:1 dream:6} [Whirling Thorns 8]
+R5.4 knockout: play mouthguard sc=29.3
+R5.4 knockout: play ko_again sc=9.1
+R5.4 knockout: play grit sc=2.1
+R5.4 dreamweaver: play realitybleeds -> e34 sc=38.8
+R5.4 dreamweaver: play abyssalward -> eldritch sc=20.3
+R5.4 dreamweaver: play dw2_hazyshelter -> brawler sc=10.8
+R5.4 dreamweaver: play dw2_hazyshelter -> brawler sc=10.0
+R5.5 -: STATE knockout 20/61 b0 inc11, dreamweaver 31/66 b0 inc0 | Briarblade 92/96 {strength:5 dream:8} [Cross Cut 20]
+R5.5 knockout: play mouthguard sc=22.6
+R5.5 knockout: play ko_again sc=15.5
+R5.5 knockout: play handwraps sc=2.5
+R5.5 knockout: play grit sc=2.1
+R5.5 dreamweaver: play eldritchbite -> e32 sc=16.4
+R5.5 dreamweaver: play dw2_hazyshelter -> brawler sc=7.4
+R5.5 dreamweaver: play dw2_hazyshelter -> brawler sc=6.7
+R5.6 -: STATE knockout 18/61 b0 inc0, dreamweaver 31/66 b0 inc19 | Briarblade 76/96 {strength:3 dream:9} [Vine Parry ], Thornblade 48/96 {} [Backstab 17]
+R5.6 knockout: play ko_gloves [kF] sc=4.0
+R5.6 knockout: play ironjaw sc=1.8
+R5.6 dreamweaver: play pillowfort -> eldritch sc=33.1
+R5.6 dreamweaver: play abyssalward -> eldritch sc=17.7
+R5.6 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.7
+R5.7 -: STATE knockout 24/62 b0 inc8, dreamweaver 31/66 b0 inc0 | Thornblade 48/96 {dream:1 strength:2} [Venom Thorn 11]
+R5.7 knockout: play mouthguard sc=15.8
+R5.7 knockout: play handwraps sc=3.7
+R5.7 knockout: play grit sc=2.1
+R5.7 dreamweaver: play realitybleeds -> e33 sc=11.4
+R5.7 dreamweaver: play whispers -> e33 sc=18.6
+R5.7 dreamweaver: play dw2_hazyshelter -> brawler sc=5.2
+R5.7 dreamweaver: play dw2_hazyshelter -> brawler sc=4.1
+R5.7 dreamweaver: play dw2_hazyshelter -> brawler sc=3.9
+R5.8 -: STATE knockout 29/62 b0 inc15, dreamweaver 31/66 b0 inc16 | Briarblade 48/96 {} [Thorn Lunge 15], Thornblade 32/96 {dream:4} [Whirling Thorns 8]
+R5.8 knockout: play ko_again sc=19.4
+R5.8 knockout: play mouthguard sc=16.9
+R5.8 knockout: play ko_gloves [kF] sc=6.4
+R5.8 dreamweaver: play pillowfort -> eldritch sc=24.8
+R5.8 dreamweaver: play abyssalward -> eldritch sc=16.0
+R5.8 dreamweaver: play eldritchbite -> e33 sc=13.4
+R5.8 dreamweaver: play dw2_hazyshelter -> brawler sc=5.9
+R5.8 dreamweaver: play dw2_hazyshelter -> brawler sc=5.5
+R5.8 dreamweaver: play dw2_afterimage -> e33 sc=3.6
+R5.9 -: STATE knockout 37/63 b0 inc1, dreamweaver 31/66 b0 inc17 | Thornblade 15/96 {dream:7 strength:2} [Backstab 17]
+R5.9 knockout: play provoke sc=27.4
+R5.9 knockout: play ko_gloves [kF] sc=6.4
+R5.9 dreamweaver: play realitybleeds -> e33 sc=307.2
+R5.9 knockout: pick ko_bigtalk
+R5.9 dreamweaver: pick c3_sharedvision
+R7.9 -: event arena n1 buttons 3 phase event
+R7.1 -: STATE knockout 56/63 b0 inc20, dreamweaver 51/66 b0 inc18 | Thornhide Bush 57/57 {strength:2} [Bramble Taunt ], Hexroot 40/40 {strength:2 overgrown:1} [Hex Splash 6], Thistle Sorcerer 38/38 {strength:2} [Spine Nova 3], Moss Mender 36/36 {strength:2} [Spore Splash 4]
+R7.1 knockout: play mouthguard sc=10.9
+R7.1 knockout: play ko_bigtalk sc=7.1
+R7.1 knockout: play handwraps sc=2.5
+R7.1 dreamweaver: play pillowfort -> eldritch sc=14.8
+R7.1 dreamweaver: play c3_sharedvision sc=10.8
+R7.1 dreamweaver: play dreamseed sc=10.0
+R7.2 -: STATE knockout 42/63 b0 inc7, dreamweaver 47/66 b0 inc7 | Thornhide Bush 57/57 b7 {strength:2 dream:3 etaunt:1} [Spiked Shell ], Hexroot 40/40 {strength:2 overgrown:1 dream:3} [Root Hex ], Thistle Sorcerer 38/38 {strength:2 dream:3} [Thistle Storm 5], Moss Mender 36/36 {strength:2 dream:3} [Fresh Growth ]
+R7.2 knockout: play ko_again sc=15.2
+R7.2 knockout: play mouthguard sc=8.7
+R7.2 knockout: play grit sc=2.1
+R7.2 dreamweaver: play abyssalward -> eldritch sc=8.6
+R7.2 dreamweaver: play realitybleeds -> e48 sc=3.4
+R7.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.2
+R7.3 -: STATE knockout 51/64 b0 inc10, dreamweaver 46/66 b0 inc9 | Thistle Sorcerer 38/38 {strength:2} [Thistle Storm 5], Moss Mender 36/36 b5 {strength:2 dream:3} [Spore Splash 4]
+R7.3 knockout: play ko_again sc=18.4
+R7.3 knockout: play mouthguard sc=9.3
+R7.3 knockout: play ko_bigtalk sc=8.9
+R7.3 dreamweaver: play realitybleeds -> e49 sc=20.5
+R7.3 dreamweaver: play whispers -> e47 sc=11.4
+R7.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.9
+R7.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.6
+R7.3 dreamweaver: play premonition -> e47 sc=0.5
+R7.3 knockout: pick ko_jumprope
+R7.3 dreamweaver: pick dw2_awakenedmind
+R8.3 knockout: upgrade ko_standing
+R9.3 -: event forge n1 buttons 1 phase event
+R9.3 -: event forge n2 buttons 24 phase event
+R9.3 -: event forge n3 buttons 24 phase event
+R9.3 -: event forge n4 buttons 24 phase event
+R9.3 -: event forge n5 buttons 24 phase event
+R9.3 -: event forge n6 buttons 24 phase event
+R9.3 -: event forge n7 buttons 23 phase event
+R9.3 -: event forge n8 buttons 22 phase event
+R9.3 -: event forge n9 buttons 21 phase event
+R9.3 -: event forge n10 buttons 21 phase event
+R9.3 -: event forge n11 buttons 20 phase event
+R9.3 -: event forge n12 buttons 19 phase event
+R9.3 -: event forge n13 buttons 19 phase event
+R9.3 -: event forge n14 buttons 17 phase event
+R9.3 -: event forge n15 buttons 17 phase event
+R9.3 -: event forge n16 buttons 16 phase event
+R9.3 -: event forge n17 buttons 16 phase event
+R9.3 -: event forge n18 buttons 16 phase event
+R9.3 -: event forge n19 buttons 15 phase event
+R9.3 -: event forge n20 buttons 14 phase event
+R9.3 -: event forge n21 buttons 14 phase event
+R9.3 -: event forge n22 buttons 13 phase event
+R9.3 -: event forge n23 buttons 13 phase event
+R9.3 -: event forge n24 buttons 13 phase event
+R9.3 -: event forge n25 buttons 13 phase event
+R9.3 -: event forge n26 buttons 13 phase event
+R9.3 -: event forge n27 buttons 13 phase event
+R9.3 -: event forge n28 buttons 13 phase event
+R9.3 -: event forge n29 buttons 11 phase event
+R9.3 -: event forge n30 buttons 10 phase event
+R9.3 -: event forge n31 buttons 10 phase event
+R9.3 -: event forge n32 buttons 8 phase event
+R9.3 -: event forge n33 buttons 7 phase event
+R9.3 -: event forge n34 buttons 7 phase event
+R9.3 -: event forge n35 buttons 6 phase event
+R9.3 -: event forge n36 buttons 6 phase event
+R9.3 -: event forge n37 buttons 5 phase event
+R9.3 -: event forge n38 buttons 5 phase event
+R9.3 -: event forge n39 buttons 5 phase event
+R9.3 -: event forge n40 buttons 4 phase event
+R10.1 -: STATE knockout 62/65 b0 inc0, dreamweaver 66/66 b0 inc39 | Morrgan the Shapeshifter 338/338 {strength:2 overgrown:1} [Flanking Pounce 8]
+R10.1 knockout: play ko_jumprope sc=7.9
+R10.1 knockout: play ko_gloves [kF] sc=5.6
+R10.1 dreamweaver: play eldritchbite -> e56 sc=7.0
+R10.1 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.3
+R10.1 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.6
+R10.2 -: STATE knockout 62/65 b0 inc0, dreamweaver 35/66 b0 inc39 | Morrgan the Shapeshifter 328/338 {strength:2 overgrown:1} [Flanking Pounce 8]
+R10.2 knockout: play ko_again sc=13.8
+R10.2 knockout: play ko_bigtalk sc=2.1
+R10.2 knockout: play mouthguard sc=1.1
+R10.2 knockout: play handwraps sc=0.5
+R10.2 dreamweaver: play pillowfort -> eldritch sc=26.2
+R10.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=13.7
+R10.3 -: STATE knockout 66/66 b0 inc27, dreamweaver 6/66 b0 inc0 | Morrgan (Bear) 123/338 b20 {strength:2 overgrown:1 dream:1 shifting:1} [Maul 24]
+R10.3 knockout: play ko_standing sc=21.8
+R10.3 knockout: play ko_gloves [kF] sc=4.4
+R10.3 dreamweaver: play whispers -> e56 sc=3.6
+R10.3 dreamweaver: play dw2_afterimage -> e56 sc=14.2
+R10.3 dreamweaver: play abyssalward -> brawler sc=3.2
+R10.3 dreamweaver: play c3_sharedvision sc=0.7
+R10.4 -: STATE knockout 58/66 b0 inc18, dreamweaver 6/66 b0 inc0 | Morrgan (Bear) 123/338 b35 {strength:2 overgrown:1} [Maul 24]
+R10.4 knockout: play ko_again sc=28.1
+R10.4 knockout: play mouthguard sc=4.1
+R10.4 dreamweaver: play realitybleeds -> e56 sc=2.1
+R10.4 dreamweaver: play dw2_hazyshelter -> brawler sc=1.2
+R10.5 -: STATE knockout 61/67 b0 inc18, dreamweaver 6/66 b0 inc0 | Morrgan (Bear) 16/338 b35 {strength:2 overgrown:1} [Maul 24]
+R10.5 knockout: play ko_standing sc=0.8
+R10.6 -: STATE knockout 48/67 b0 inc12, dreamweaver 6/66 b0 inc23 | Morrgan (Serpent) 16/338 b35 {strength:2 overgrown:1 shifting:1} [Venom Fang 10]
+R10.6 knockout: play ko_again sc=31.7
+R10.6 knockout: play ko_jumprope sc=7.9
+R10.6 knockout: play mouthguard sc=5.6
+R10.6 knockout: play mouthguard sc=4.0
+R10.6 dreamweaver: play abyssalward -> eldritch sc=6.9
+R10.6 dreamweaver: play dw2_hazyshelter -> eldritch sc=8.1
+R10.6 dreamweaver: play premonition -> e56 sc=6.1
+R10.6 dreamweaver: play realitybleeds -> e56 sc=4.9
+R10.6 knockout: pick ko_knockyou
+R10.6 dreamweaver: pick dreamermustdie
+R11.6 dreamweaver: buy thousandecho
+R13.6 knockout: upgrade ko_knockyou
+R13.6 dreamweaver: upgrade dw2_awakenedmind

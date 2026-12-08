@@ -1,0 +1,208 @@
+R1.1 -: STATE templar 70/70 b0 inc12, popidol 60/60 b0 inc0 | Briar Brute 56/56 {} [Frenzy 5], Hexroot 29/29 {} [Root Hex ]
+R1.1 templar: play shieldfaith sc=13.7
+R1.1 templar: play retribution sc=12.5
+R1.1 templar: play pholystrike -> e22 sc=6.5
+R1.1 templar: play protectweak -> knight sc=4.9
+R1.1 templar: play playonhands -> knight sc=1.9
+R1.1 popidol: play sghighnote -> e22 sc=6.6
+R1.1 popidol: play sgcatchyhook -> e22 sc=4.5
+R1.2 -: STATE templar 70/70 b0 inc16, popidol 60/60 b0 inc5 | Briar Brute 9/56 {} [Impaling Thorn 8], Hexroot 29/29 {} [Sap Drain 6]
+R1.2 templar: play blessedarmor sc=16.0
+R1.2 templar: play shieldfaith sc=12.5
+R1.2 templar: play tauntpresence sc=6.2
+R1.2 templar: play smite -> e22 sc=6.4
+R1.2 popidol: play sgglitter sc=42.1
+R1.2 popidol: play sghighnote -> e21 sc=7.1
+R1.2 popidol: play sgwarmup sc=5.0
+R1.2 popidol: play sghighnote -> e21 sc=6.5
+R1.3 -: STATE templar 70/70 b0 inc7, popidol 60/60 b0 inc0 | Hexroot 4/29 {} [Sap Drain 6]
+R1.3 templar: play pholystrike -> e21 sc=281.2
+R1.3 templar: pick consecground
+R1.3 popidol: pick sgviral
+R2.3 -: event altar n1 buttons 6 phase event
+R2.3 -: event altar n2 buttons 5 phase event
+R3.1 -: STATE templar 49/70 b0 inc8, popidol 51/60 b0 inc14 | Thistle Sorcerer 39/39 {} [Barbed Bolt 12], Dewdrop Lily 32/32 {} [Petal Slap 7]
+R3.1 templar: play consecground sc=25.1
+R3.1 templar: play playonhands -> singer sc=12.6
+R3.1 templar: play protectweak -> singer sc=11.0
+R3.1 templar: play pholystrike -> e31 sc=5.9
+R3.1 popidol: play sghighnote -> e31 sc=8.6
+R3.1 popidol: play sgdancestep sc=7.0
+R3.1 popidol: play sgglitter sc=5.4
+R3.1 popidol: play sgpose -> singer sc=2.4
+R3.2 -: STATE templar 49/70 b0 inc12, popidol 59/60 b0 inc9 | Thistle Sorcerer 21/39 {} [Spine Nova 3], Dewdrop Lily 17/32 {} [Dew Splash 5]
+R3.2 templar: play blessedarmor sc=19.2
+R3.2 templar: play tauntpresence sc=12.1
+R3.2 templar: play smite -> e31 sc=10.2
+R3.2 templar: play pholystrike -> e31 sc=7.0
+R3.2 popidol: play sghighnote -> e31 sc=33.9
+R3.2 popidol: play sgfanwall -> singer sc=4.6
+R3.2 popidol: play sgwarmup sc=4.5
+R3.2 popidol: play sgcatchyhook -> e30 sc=4.2
+R3.2 templar: pick pdivineshield
+R3.2 popidol: pick sgbackup
+R4.2 -: event spring n1 buttons 5 phase event
+R4.2 -: event spring n2 buttons 4 phase event
+R5.1 -: STATE templar 70/70 b0 inc0, popidol 60/60 b0 inc0 | Bloodbloom Queen 200/200 {} [Bloodroot ]
+R5.1 templar: play pholystrike -> e38 sc=6.9
+R5.1 templar: play shieldfaith sc=2.2
+R5.1 templar: play tauntpresence sc=3.8
+R5.1 templar: play protectweak -> knight sc=0.9
+R5.1 popidol: play sgdancestep sc=0.7
+R5.2 -: STATE templar 70/70 b0 inc25, popidol 60/60 b0 inc0 | Bloodbloom Queen 193/200 b8 {} [Blood Harvest 25]
+R5.2 templar: play consecground sc=36.7
+R5.2 templar: play retribution sc=16.5
+R5.2 templar: play pholystrike -> e38 sc=12.0
+R5.2 templar: play smite -> e38 sc=8.5
+R5.2 popidol: play sghighnote -> e38 sc=7.1
+R5.2 popidol: play sgcatchyhook -> e38 sc=6.0
+R5.2 popidol: play sgglitter sc=4.0
+R5.3 -: STATE templar 65/70 b0 inc0, popidol 60/60 b0 inc0 | Bloodbloom Queen 142/200 {burn:5} [Royal Seedling ]
+R5.3 templar: play retribution sc=16.7
+R5.3 templar: play playonhands -> knight sc=8.2
+R5.3 templar: play blessedarmor sc=6.0
+R5.3 templar: play pholystrike -> e38 sc=5.7
+R5.3 popidol: play sghighnote -> e38 sc=9.1
+R5.3 popidol: play sghighnote -> e38 sc=8.1
+R5.3 popidol: play sgwarmup sc=5.0
+R5.3 popidol: play sgglitter sc=4.9
+R5.4 -: STATE templar 70/70 b0 inc14, popidol 60/60 b0 inc7 | Bloodbloom Queen 110/200 b14 {burn:4} [Pollen Burst 13], Sprout 20/20 {c3summon:1} [Leafguard ]
+R5.4 templar: play pholystrike -> e41 sc=17.9
+R5.4 templar: play smite -> e41 sc=19.9
+R5.4 templar: play shieldfaith sc=14.0
+R5.4 templar: play protectweak -> singer sc=11.0
+R5.4 templar: play shieldfaith sc=7.0
+R5.4 popidol: play sgcatchyhook -> e38 sc=5.2
+R5.4 popidol: play sgfanwall -> knight sc=0.5
+R5.4 popidol: play sgbackup sc=0.5
+R5.5 -: STATE templar 70/70 b0 inc2, popidol 60/60 b0 inc2 | Bloodbloom Queen 90/200 {burn:3} [Bloodroot ]
+R5.5 templar: play retribution sc=18.1
+R5.5 templar: play smite -> e38 sc=11.1
+R5.5 templar: play shieldfaith sc=5.2
+R5.5 templar: play tauntpresence sc=3.8
+R5.5 templar: play playonhands -> knight sc=1.9
+R5.5 popidol: play sghighnote -> e38 sc=10.1
+R5.5 popidol: play sgglitter sc=5.0
+R5.5 popidol: play sgpose -> singer sc=4.2
+R5.6 -: STATE templar 68/70 b0 inc29, popidol 58/60 b0 inc1 | Bloodbloom Queen 61/200 {burn:2} [Blood Harvest 25]
+R5.6 templar: play blessedarmor sc=18.9
+R5.6 templar: play pholystrike -> e38 sc=16.9
+R5.6 templar: play shieldfaith sc=14.2
+R5.6 templar: play protectweak -> knight sc=11.8
+R5.6 templar: play pholystrike -> e38 sc=7.3
+R5.6 popidol: play sghighnote -> e38 sc=11.1
+R5.6 popidol: play sgbackup sc=8.5
+R5.6 popidol: play sgcatchyhook -> e38 sc=7.0
+R5.6 templar: pick unbreakfaith
+R5.6 popidol: pick sgbigreveal
+R6.6 -: event anomaly n1 buttons 1 phase event
+R6.6 -: event anomaly n2 buttons 52 phase event
+R6.6 -: event anomaly n3 buttons 52 phase event
+R6.6 -: event anomaly n4 buttons 51 phase event
+R6.6 -: event anomaly n5 buttons 51 phase event
+R6.6 -: event anomaly n6 buttons 51 phase event
+R6.6 -: event anomaly n7 buttons 51 phase event
+R6.6 -: event anomaly n8 buttons 51 phase event
+R6.6 -: event anomaly n9 buttons 51 phase event
+R6.6 -: event anomaly n10 buttons 38 phase event
+R6.6 -: event anomaly n11 buttons 25 phase event
+R6.6 -: event anomaly n12 buttons 25 phase event
+R6.6 -: event anomaly n13 buttons 24 phase event
+R6.6 -: event anomaly n14 buttons 24 phase event
+R6.6 -: event anomaly n15 buttons 23 phase event
+R6.6 -: event anomaly n16 buttons 23 phase event
+R6.6 -: event anomaly n17 buttons 23 phase event
+R6.6 -: event anomaly n18 buttons 23 phase event
+R6.6 -: event anomaly n19 buttons 23 phase event
+R6.6 -: event anomaly n20 buttons 23 phase event
+R6.6 -: event anomaly n21 buttons 23 phase event
+R6.6 -: event anomaly n22 buttons 22 phase event
+R6.6 -: event anomaly n23 buttons 21 phase event
+R6.6 -: event anomaly n24 buttons 21 phase event
+R6.6 -: event anomaly n25 buttons 20 phase event
+R6.6 -: event anomaly n26 buttons 19 phase event
+R6.6 -: event anomaly n27 buttons 18 phase event
+R6.6 -: event anomaly n28 buttons 17 phase event
+R6.6 -: event anomaly n29 buttons 17 phase event
+R6.6 -: event anomaly n30 buttons 17 phase event
+R6.6 -: event anomaly n31 buttons 16 phase event
+R6.6 -: event anomaly n32 buttons 15 phase event
+R6.6 -: event anomaly n33 buttons 14 phase event
+R6.6 -: event anomaly n34 buttons 14 phase event
+R6.6 -: event anomaly n35 buttons 14 phase event
+R6.6 -: event anomaly n36 buttons 13 phase event
+R6.6 -: event anomaly n37 buttons 13 phase event
+R6.6 -: event anomaly n38 buttons 13 phase event
+R6.6 -: event anomaly n39 buttons 13 phase event
+R6.6 -: event anomaly n40 buttons 11 phase event
+R7.6 -: event stag n1 buttons 3 phase event
+R8.1 -: STATE templar 67/70 b0 inc12, popidol 59/60 b0 inc35 | Briarblade 129/129 {strength:2} [Thorn Lunge 21], Thornblade 129/129 {strength:2} [Whirling Thorns 10]
+R8.1 templar: play retribution sc=17.8
+R8.1 templar: play protectweak -> singer sc=17.2
+R8.1 templar: play shieldfaith sc=12.7
+R8.1 templar: play pholystrike -> e57 sc=10.0
+R8.1 popidol: play sgfanwall -> singer sc=10.5
+R8.1 popidol: play sghighnote -> e57 sc=8.6
+R8.1 popidol: play sgpose -> singer sc=7.1
+R8.1 popidol: play sghighnote -> e57 sc=5.6
+R8.2 -: STATE templar 66/70 b0 inc29, popidol 43/60 b0 inc25 | Briarblade 104/129 {strength:2 poison:3} [Cross Cut 27], Thornblade 115/129 {strength:2} [Backstab 23]
+R8.2 templar: play consecground sc=39.8
+R8.2 templar: play tauntpresence sc=22.0
+R8.2 templar: play shieldfaith sc=18.4
+R8.2 templar: play shieldfaith sc=13.9
+R8.2 popidol: play sgbackup sc=8.5
+R8.2 popidol: play sgglitter sc=6.6
+R8.2 popidol: play sgsolo sc=4.5
+R8.2 popidol: play sgcatchyhook -> e57 sc=2.2
+R8.3 -: STATE templar 65/70 b0 inc16, popidol 43/60 b0 inc0 | Briarblade 76/129 {strength:2 poison:2} [Vine Parry ], Thornblade 98/129 {strength:2} [Venom Thorn 14]
+R8.3 templar: play pholystrike -> e57 sc=17.9
+R8.3 templar: play protectweak -> knight sc=13.8
+R8.3 templar: play smite -> e57 sc=8.3
+R8.3 popidol: play sghighnote -> e57 sc=10.9
+R8.3 popidol: play sgglitter sc=8.8
+R8.3 popidol: play sgbackup sc=6.8
+R8.3 popidol: play sgwarmup sc=2.2
+R8.4 -: STATE templar 65/70 b0 inc41, popidol 46/60 b0 inc26 | Briarblade 33/129 b21 {strength:3 poison:1 burn:5} [Thorn Lunge 21], Thornblade 92/129 {strength:2} [Whirling Thorns 10]
+R8.4 templar: play shieldfaith sc=24.6
+R8.4 templar: play shieldfaith sc=17.8
+R8.4 templar: play tauntpresence sc=14.5
+R8.4 templar: play pholystrike -> e58 sc=11.7
+R8.4 templar: play battlerhythm sc=6.1
+R8.4 popidol: play sgpose -> singer sc=12.3
+R8.4 popidol: play sghighnote -> e58 sc=10.6
+R8.4 popidol: play sgcatchyhook -> e58 sc=6.5
+R8.4 popidol: play sgsolo sc=3.4
+R8.5 -: STATE templar 51/70 b0 inc34, popidol 25/60 b0 inc28 | Briarblade 19/129 {strength:3 burn:4} [Cross Cut 27], Thornblade 25/129 {strength:2 poison:3} [Backstab 23]
+R8.5 templar: play shieldfaith sc=26.3
+R8.5 templar: play tauntpresence sc=37.6
+R8.5 templar: play tauntpresence sc=30.1
+R8.5 templar: play retribution sc=19.7
+R8.5 popidol: play sgfanwall -> knight sc=34.6
+R8.5 popidol: play sgbackup sc=15.9
+R8.5 popidol: play sgpose -> knight sc=7.9
+R8.5 popidol: play sgglitter sc=4.3
+R8.6 -: STATE templar 33/70 b0 inc0, popidol 25/60 b0 inc20 | Thornblade 3/129 {strength:4 poison:2} [Venom Thorn 14]
+R8.6 templar: play pholystrike -> e58 sc=360.4
+R8.6 templar: pick retribaura
+R8.6 popidol: pick sgsro
+R9.6 templar: buy retribaura
+R10.1 -: STATE templar 33/70 b0 inc0, popidol 25/60 b0 inc45 | Reed Archer 38/38 {strength:2} [Piercing Reed 13], Morrgan the Shapeshifter 338/338 {strength:2} [Flanking Pounce 8]
+R10.1 templar: play pholystrike -> e78 sc=12.9
+R10.1 templar: play smite -> e78 sc=11.5
+R10.1 templar: play retribaura sc=8.1
+R10.1 popidol: play sgglitter sc=27.0
+R10.1 popidol: play sghighnote -> e77 sc=6.4
+R10.1 popidol: play sgfanwall -> singer sc=5.4
+R10.1 popidol: play sgsolo sc=1.4
+R10.2 -: STATE templar 24/70 b0 inc45, popidol DEAD | Reed Archer 4/38 {strength:2 burn:13 ice:4} [Piercing Reed 13], Morrgan the Shapeshifter 318/338 {strength:2 burn:7} [Flanking Pounce 8]
+R10.2 templar: play consecground sc=40.9
+R10.3 -: STATE templar 13/70 b0 inc34, popidol DEAD | Morrgan (Hawk) 275/338 {strength:5 burn:6 shifting:1} [Diving Talons 12]
+R10.3 templar: play shieldfaith sc=16.0
+R10.3 templar: play shieldfaith sc=29.2
+R10.3 templar: play protectweak -> knight sc=44.6
+R10.3 templar: play tauntpresence sc=27.3
+R10.3 templar: play retribaura sc=2.5
+R10.4 -: STATE templar 13/70 b0 inc38, popidol DEAD | Morrgan (Hawk) 228/338 {strength:5 burn:5} [Diving Talons 12]
+R10.4 templar: play pholystrike -> e77 sc=16.4
+R10.4 templar: play retribution sc=15.5
+R10.4 templar: play pholystrike -> e77 sc=0.9

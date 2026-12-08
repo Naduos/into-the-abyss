@@ -1,0 +1,276 @@
+R1.1 -: STATE celestial 68/68 b0 inc5, dissrapper 60/60 b0 inc13 | Rust Alchemist 30/30 {} [Vial Toss 7], Boiler Imp 29/29 {} [Scald 4]
+R1.1 dissrapper: play sgduck sc=6.3
+R1.1 dissrapper: play sgduck sc=5.8
+R1.1 dissrapper: play sgmiccheck -> e21 sc=3.2
+R1.1 dissrapper: play sgmiccheck -> e21 sc=3.2
+R1.1 dissrapper: play sgopeningbars -> mage sc=2.7
+R1.1 celestial: play starlit -> mage sc=5.6
+R1.1 celestial: play holyspark -> e21 sc=5.5
+R1.1 celestial: play manabarrier -> mage sc=3.4
+R1.2 -: STATE celestial 67/68 b0 inc0, dissrapper 56/60 b0 inc8 | Rust Alchemist 12/30 {} [Vial Toss 7], Boiler Imp 29/29 {} [Pressure Valve ]
+R1.2 dissrapper: play sgduck sc=6.2
+R1.2 dissrapper: play sgmiccheck -> e21 sc=4.5
+R1.2 dissrapper: play sgpunchline -> e21 sc=2.2
+R1.2 dissrapper: play sghook -> mage sc=1.7
+R1.2 dissrapper: play sghook -> mage sc=1.7
+R1.2 celestial: play holyspark -> e21 sc=22.4
+R1.2 celestial: play celmend -> singer sc=5.7
+R1.2 celestial: play celmend -> mage sc=8.1
+R1.2 celestial: play sacredflame -> e22 sc=14.5
+R1.2 celestial: play guidinglight sc=1.6
+R1.2 celestial: play celmend -> e22 sc=5.6
+R1.3 -: STATE celestial 68/68 b0 inc9, dissrapper 60/60 b0 inc0 | Boiler Imp 5/29 b8 {} [Steam Bolt 9]
+R1.3 dissrapper: play sgmiccheck -> e22 sc=3.0
+R1.3 dissrapper: play sgmiccheck -> e22 sc=3.5
+R1.3 dissrapper: play sgpunchline -> e22 sc=283.8
+R1.3 celestial: pick fracturedhalo
+R1.3 dissrapper: pick sgdoubletime
+R2.3 -: event fortune n1 buttons 3 phase event
+R2.3 -: event fortune n2 buttons 3 phase event
+R2.3 -: event fortune n3 buttons 3 phase event
+R2.3 -: event fortune n4 buttons 3 phase event
+R2.3 -: event fortune n5 buttons 2 phase event
+R4.1 -: STATE celestial 68/68 b0 inc14, dissrapper 60/60 b0 inc17 | Brass Golem 80/80 {} [Hammer Arm 12], Spring-Heel Stalker 56/56 {} [Spring Leap 15]
+R4.1 dissrapper: play sgduck sc=6.6
+R4.1 dissrapper: play sgduck sc=6.2
+R4.1 dissrapper: play sghook -> mage sc=1.7
+R4.1 dissrapper: play sghook -> mage sc=1.7
+R4.1 dissrapper: play sgdoubletime sc=0.6
+R4.1 celestial: play holyspark -> e29 sc=12.9
+R4.1 celestial: play manabarrier -> mage sc=7.3
+R4.1 celestial: play holyspark -> e29 sc=4.3
+R4.1 celestial: play buddy27 sc=3.5
+R4.2 -: STATE celestial 57/68 b0 inc0, dissrapper 55/60 b0 inc0 | Brass Golem 76/80 {} [Clang! ], Spring-Heel Stalker 32/56 {poison:3} [Smoke Puff ]
+R4.2 dissrapper: play sgpunchline -> e29 sc=5.4
+R4.2 dissrapper: play sgmiccheck -> e29 sc=4.4
+R4.2 dissrapper: play sgmiccheck -> e29 sc=3.2
+R4.2 dissrapper: play sgmiccheck -> e29 sc=3.3
+R4.2 dissrapper: play sgopeningbars -> mage sc=1.6
+R4.2 celestial: play starlit -> mage sc=9.5
+R4.2 celestial: play sacredflame -> e29 sc=4.9
+R4.2 celestial: play guidinglight sc=3.3
+R4.2 celestial: play celmend -> mage sc=7.6
+R4.2 celestial: play celmend -> singer sc=12.3
+R4.3 -: STATE celestial 68/68 b0 inc0, dissrapper 60/60 b0 inc17 | Brass Golem 76/80 b8 {etaunt:1} [Brass Bulwark ], Spring-Heel Stalker 5/56 b6 {poison:2 intangible:1} [Spring Leap 15]
+R4.3 dissrapper: play sgopeningbars -> singer sc=6.6
+R4.3 dissrapper: play sgduck sc=6.3
+R4.3 dissrapper: play sghook -> mage sc=1.7
+R4.3 dissrapper: play sgdoubletime sc=0.7
+R4.3 celestial: play holyspark -> e30 sc=7.5
+R4.3 celestial: play holyspark -> e30 sc=4.0
+R4.3 celestial: play guidinglight sc=3.3
+R4.3 celestial: play sacredflame -> e30 sc=2.4
+R4.3 celestial: play celmend -> mage sc=1.1
+R4.4 -: STATE celestial 68/68 b0 inc12, dissrapper 53/60 b0 inc18 | Brass Golem 61/80 b11 {poison:3 bulwark:20} [Hammer Arm 12], Spring-Heel Stalker 3/56 {poison:1} [Spring Leap 15]
+R4.4 dissrapper: play sgmiccheck -> e29 sc=57.9
+R4.4 dissrapper: play sghook -> mage sc=2.9
+R4.4 dissrapper: play sgmiccheck -> e30 sc=0.9
+R4.4 celestial: play starlit -> singer sc=9.4
+R4.4 celestial: play celmend -> singer sc=11.7
+R4.4 celestial: play manabarrier -> mage sc=7.7
+R4.4 celestial: play manabarrier -> mage sc=6.6
+R4.5 -: STATE celestial 68/68 b0 inc0, dissrapper 60/60 b0 inc0 | Brass Golem 58/80 {poison:2} [Brass Bulwark ]
+R4.5 dissrapper: play sgpunchline -> e30 sc=3.9
+R4.5 dissrapper: play sghook -> mage sc=3.4
+R4.5 dissrapper: play sgmiccheck -> e30 sc=2.9
+R4.5 celestial: play holyspark -> e30 sc=11.4
+R4.5 celestial: play holyspark -> e30 sc=4.0
+R4.5 celestial: play sacredflame -> e30 sc=3.0
+R4.5 celestial: play celmend -> mage sc=1.6
+R4.6 -: STATE celestial 65/68 b0 inc0, dissrapper 60/60 b0 inc0 | Brass Golem 22/80 b11 {poison:5 bulwark:20} [Clang! ]
+R4.6 dissrapper: play sgmiccheck -> e30 sc=1.4
+R4.6 dissrapper: play sgmiccheck -> e30 sc=1.4
+R4.6 celestial: play guidinglight sc=3.3
+R4.6 celestial: play holyspark -> e30 sc=6.5
+R4.6 celestial: play celmend -> mage sc=4.7
+R4.7 -: STATE celestial 68/68 b0 inc16, dissrapper 60/60 b0 inc0 | Brass Golem 13/80 b8 {poison:8 etaunt:1} [Hammer Arm 12]
+R4.7 dissrapper: play sgmiccheck -> e30 sc=2.1
+R4.7 dissrapper: play sgopeningbars -> mage sc=1.6
+R4.7 dissrapper: play sghook -> mage sc=3.4
+R4.7 celestial: play starlit -> mage sc=6.1
+R4.7 celestial: play sacredflame -> e30 sc=5.8
+R4.7 celestial: play holyspark -> e30 sc=293.2
+R4.7 celestial: pick holyspark
+R4.7 dissrapper: pick sgadlib
+R5.1 -: STATE celestial 68/68 b0 inc13, dissrapper 60/60 b0 inc13 | The Grand Marionettist 278/278 {puppetmaster:1} [Tangle 13]
+R5.1 dissrapper: play sgduck sc=6.3
+R5.1 dissrapper: play sgmiccheck -> e35 sc=4.4
+R5.1 dissrapper: play sghook -> mage sc=1.7
+R5.1 dissrapper: play sghook -> mage sc=1.7
+R5.1 dissrapper: play sgdoubletime sc=0.6
+R5.1 celestial: play holyspark -> e35 sc=8.5
+R5.1 celestial: play manabarrier -> mage sc=7.3
+R5.1 celestial: play sacredflame -> e35 sc=3.2
+R5.2 -: STATE celestial 58/68 b0 inc25, dissrapper 54/60 b0 inc0 | The Grand Marionettist 240/278 {puppetmaster:1} [Jig 25]
+R5.2 dissrapper: play sgadlib -> e35 sc=11.7
+R5.2 dissrapper: play sgmiccheck -> e35 sc=4.4
+R5.2 dissrapper: play sgmiccheck -> e35 sc=3.2
+R5.2 dissrapper: play sgpunchline -> e35 sc=2.2
+R5.2 celestial: play buddy27 sc=18.7
+R5.2 celestial: play holyspark -> e35 sc=10.4
+R5.2 celestial: play manabarrier -> mage sc=9.0
+R5.2 celestial: play holyspark -> e35 sc=6.0
+R5.2 celestial: play celmend -> singer sc=4.2
+R5.3 -: STATE celestial 48/68 b0 inc22, dissrapper 60/60 b0 inc22 | The Grand Marionettist 198/278 b14 {puppetmaster:1 poison:3} [Curtain Call ]
+R5.3 dissrapper: play sgopeningbars -> mage sc=10.8
+R5.3 dissrapper: play sgduck sc=7.1
+R5.3 dissrapper: play sgduck sc=6.6
+R5.3 dissrapper: play sgmiccheck -> e35 sc=1.7
+R5.3 dissrapper: play sgdoubletime sc=0.8
+R5.3 celestial: play celmend -> mage sc=11.5
+R5.3 celestial: play starlit -> mage sc=10.7
+R5.3 celestial: play holyspark -> e35 sc=4.2
+R5.4 -: STATE celestial 39/68 b0 inc13, dissrapper 50/60 b0 inc14 | The Grand Marionettist 181/278 {puppetmaster:1 poison:2} [Tangle 13]
+R5.4 dissrapper: play sgadlib -> e35 sc=13.8
+R5.4 dissrapper: play sgpunchline -> e35 sc=5.4
+R5.4 dissrapper: play sgmiccheck -> e35 sc=4.5
+R5.4 dissrapper: play sgmiccheck -> e35 sc=3.2
+R5.4 dissrapper: play sghook -> mage sc=1.7
+R5.4 celestial: play holyspark -> e35 sc=11.9
+R5.4 celestial: play manabarrier -> mage sc=11.8
+R5.4 celestial: play holyspark -> e35 sc=6.0
+R5.4 celestial: play sacredflame -> e35 sc=4.9
+R5.4 celestial: play guidinglight sc=3.3
+R5.4 celestial: play celmend -> mage sc=10.6
+R5.4 celestial: play manabarrier -> mage sc=9.0
+R5.5 -: STATE celestial 47/68 b0 inc28, dissrapper 36/60 b0 inc0 | The Grand Marionettist 126/278 {puppetmaster:1 poison:5} [Jig 25]
+R5.5 dissrapper: play sgopeningbars -> mage sc=15.2
+R5.5 dissrapper: play sgmiccheck -> e35 sc=4.5
+R5.5 dissrapper: play sghook -> mage sc=2.9
+R5.5 celestial: play celmend -> mage sc=13.2
+R5.5 celestial: play holyspark -> e35 sc=11.9
+R5.5 celestial: play holyspark -> e35 sc=6.0
+R5.5 celestial: play holyspark -> e35 sc=5.5
+R5.6 -: STATE celestial 27/68 b0 inc20, dissrapper 36/60 b0 inc22 | The Grand Marionettist 76/278 b14 {puppetmaster:1 poison:8} [Curtain Call ]
+R5.6 dissrapper: play sgadlib -> e35 sc=10.2
+R5.6 dissrapper: play sgdoubletime sc=6.3
+R5.6 dissrapper: play sghook -> mage sc=54.2
+R5.6 dissrapper: play sgpunchline -> e35 sc=7.4
+R5.6 dissrapper: play sgmiccheck -> e35 sc=1.1
+R5.6 celestial: play sacredflame -> e35 sc=363.5
+R5.6 celestial: pick wrathheaven
+R5.6 dissrapper: pick sgremix
+R7.6 -: event replicator n1 buttons 5 phase event
+R7.6 -: event replicator n2 buttons 18 phase event
+R7.6 -: event replicator n3 buttons 17 phase event
+R7.6 -: event replicator n4 buttons 16 phase event
+R7.6 -: event replicator n5 buttons 16 phase event
+R7.6 -: event replicator n6 buttons 15 phase event
+R8.6 -: event tram n1 buttons 3 phase event
+R9.6 celestial: upgrade wrathheaven
+R9.6 dissrapper: upgrade sgremix
+R10.1 -: STATE celestial 57/68 b0 inc30, dissrapper 60/60 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 dissrapper: play sgremix -> mage sc=11.8
+R10.1 dissrapper: play sgopeningbars -> mage sc=9.2
+R10.1 dissrapper: play sgduck sc=5.4
+R10.1 dissrapper: play sgmiccheck -> e43 sc=3.3
+R10.1 dissrapper: play sgpunchline -> e43 sc=2.2
+R10.1 celestial: play celmend -> mage sc=9.9
+R10.1 celestial: play manabarrier -> mage sc=8.4
+R10.1 celestial: play manabarrier -> mage sc=6.6
+R10.1 celestial: play holyspark -> e43 sc=4.3
+R10.1 celestial: play holyspark -> e43 sc=4.3
+R10.2 -: STATE celestial 52/68 b0 inc0, dissrapper 48/60 b0 inc31 | Saw Arm 36/57 {} [Buzzsaw 21], Grabber Arm 49/52 {} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.2 dissrapper: play sgduck sc=12.3
+R10.2 dissrapper: play sgadlib -> e43 sc=11.7
+R10.2 dissrapper: play sgduck sc=8.7
+R10.2 dissrapper: play sgmiccheck -> e43 sc=3.3
+R10.2 dissrapper: play sghook -> mage sc=1.7
+R10.2 celestial: play wrathheaven -> e43 sc=83.5
+R10.2 celestial: play celmend -> mage sc=7.1
+R10.2 celestial: play guidinglight sc=1.6
+R10.3 -: STATE celestial 58/68 b0 inc17, dissrapper 48/60 b0 inc9 | Grabber Arm 49/52 {} [Standby ], Archimedes Gearheart 357/357 {rebuildsaw:2} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Patch Up ]
+R10.3 dissrapper: play sgadlib -> e44 sc=11.7
+R10.3 dissrapper: play sgremix -> mage sc=9.5
+R10.3 dissrapper: play sgmiccheck -> e44 sc=3.3
+R10.3 dissrapper: play sghook -> mage sc=1.7
+R10.3 celestial: play buddy27 sc=17.1
+R10.3 celestial: play holyspark -> e44 sc=11.9
+R10.3 celestial: play starlit -> singer sc=9.5
+R10.3 celestial: play holyspark -> e44 sc=5.5
+R10.3 celestial: play guidinglight sc=1.6
+R10.3 celestial: play manabarrier -> mage sc=6.0
+R10.3 celestial: play sacredflame -> e44 sc=3.2
+R10.4 -: STATE celestial 62/68 b0 inc21, dissrapper 45/60 b0 inc19 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 43/52 b12 {poison:3} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.4 dissrapper: play sgopeningbars -> singer sc=8.5
+R10.4 dissrapper: play sgmiccheck -> e43 sc=4.4
+R10.4 dissrapper: play sgmiccheck -> e43 sc=4.5
+R10.4 dissrapper: play sghook -> mage sc=1.7
+R10.4 celestial: play wrathheaven -> e43 sc=31.6
+R10.4 celestial: play manabarrier -> mage sc=7.4
+R10.4 celestial: play holyspark -> e43 sc=4.3
+R10.5 -: STATE celestial 47/68 b0 inc40, dissrapper 32/60 b0 inc18 | Saw Arm 22/74 {mk2:1 poison:3} [Buzzsaw 27], Grabber Arm 40/52 {poison:2} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.5 dissrapper: play sgopeningbars -> mage sc=33.3
+R10.5 dissrapper: play sgadlib -> e43 sc=13.8
+R10.5 dissrapper: play sgpunchline -> e43 sc=5.4
+R10.5 dissrapper: play sgmiccheck -> e43 sc=102.4
+R10.5 celestial: play wrathheaven -> e44 sc=30.1
+R10.5 celestial: play celmend -> singer sc=16.4
+R10.5 celestial: play celmend -> singer sc=18.1
+R10.6 -: STATE celestial 36/68 b0 inc0, dissrapper 26/60 b0 inc26 | Grabber Arm 3/52 {poison:5} [Haul In 10], Archimedes Gearheart 357/357 {rebuildsaw:2} [Steam Jet 14], Cannon Arm 52/52 {} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.6 dissrapper: play sgmiccheck -> e44 sc=87.0
+R10.6 dissrapper: play sgmiccheck -> e42 sc=5.0
+R10.6 dissrapper: play sghook -> mage sc=3.4
+R10.6 dissrapper: play sghook -> mage sc=2.9
+R10.6 celestial: play starlit -> singer sc=16.6
+R10.6 celestial: play holyspark -> e42 sc=8.5
+R10.6 celestial: play holyspark -> e42 sc=4.3
+R10.6 celestial: play guidinglight sc=1.6
+R10.6 celestial: play holyspark -> e42 sc=8.7
+R10.7 -: STATE celestial 36/68 b0 inc9, dissrapper 17/60 b0 inc20 | Archimedes Gearheart 322/357 {rebuildsaw:1 rebuildgrabber:2 poison:3} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Patch Up ]
+R10.7 dissrapper: play sgopeningbars -> singer sc=21.4
+R10.7 dissrapper: play sgpunchline -> e42 sc=5.9
+R10.7 dissrapper: play sgduck sc=0.8
+R10.7 dissrapper: play sgduck sc=30.3
+R10.7 dissrapper: play sgduck sc=24.0
+R10.7 celestial: play celmend -> singer sc=21.1
+R10.7 celestial: play manabarrier -> singer sc=14.4
+R10.7 celestial: play sacredflame -> e46 sc=3.3
+R10.8 -: STATE celestial 24/68 b0 inc20, dissrapper 26/60 b0 inc21 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 65/68 {mk2:1} [Haul In 10], Archimedes Gearheart 313/357 {poison:2} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 b12 {} [Standby ]
+R10.8 dissrapper: play sghook -> mage sc=40.4
+R10.8 dissrapper: play sgmiccheck -> e43 sc=7.9
+R10.8 dissrapper: play sgmiccheck -> e43 sc=8.0
+R10.8 dissrapper: play sgmiccheck -> e43 sc=8.0
+R10.8 dissrapper: play sghook -> mage sc=3.4
+R10.8 celestial: play wrathheaven -> e45 sc=204.3
+R10.8 celestial: play holyspark -> e43 sc=12.9
+R10.8 celestial: play celmend -> mage sc=12.7
+R10.8 celestial: play guidinglight sc=1.6
+R10.8 celestial: play holyspark -> e43 sc=7.3
+R10.8 celestial: play guidinglight sc=1.6
+R10.9 -: STATE celestial 30/68 b0 inc0, dissrapper 25/60 b0 inc49 | Saw Arm 28/74 {mk2:1 poison:3} [Buzzsaw 27], Grabber Arm 65/68 {mk2:1} [Standby ], Archimedes Gearheart 311/357 {poison:1 rebuildcannon:2} [Steam Jet 14], Repair Arm 43/43 {} [Standby ]
+R10.9 dissrapper: play sgadlib -> e43 sc=9.8
+R10.9 dissrapper: play sgopeningbars -> singer sc=6.5
+R10.9 dissrapper: play sgmiccheck -> e43 sc=3.0
+R10.9 dissrapper: play sgmiccheck -> e43 sc=3.0
+R10.9 dissrapper: play sgremix -> mage sc=2.1
+R10.9 dissrapper: play sghook -> mage sc=2.9
+R10.9 celestial: play starlit -> mage sc=10.7
+R10.9 celestial: play holyspark -> e43 sc=7.0
+R10.9 celestial: play holyspark -> e43 sc=150.5
+R10.9 celestial: play sacredflame -> e44 sc=3.2
+R10.9 celestial: play guidinglight sc=1.6
+R10.10 -: STATE celestial 36/68 b0 inc13, dissrapper 8/60 b0 inc17 | Grabber Arm 57/68 {mk2:1} [Haul In 10], Archimedes Gearheart 310/357 {rebuildcannon:1 rebuildsaw:2} [Steam Jet 14], Repair Arm 43/43 {} [Standby ]
+R10.10 dissrapper: play sgmiccheck -> e44 sc=4.9
+R10.10 dissrapper: play sgpunchline -> e44 sc=3.9
+R10.10 dissrapper: play sghook -> mage sc=3.4
+R10.10 dissrapper: play sgduck sc=0.9
+R10.10 dissrapper: play sgduck sc=14.8
+R10.10 celestial: play wrathheaven -> e44 sc=31.6
+R10.10 celestial: play celmend -> singer sc=27.7
+R10.10 celestial: play manabarrier -> singer sc=32.7
+R10.11 -: STATE celestial 26/68 b0 inc15, dissrapper 8/60 b0 inc30 | Grabber Arm 12/68 {mk2:1 poison:3} [Standby ], Archimedes Gearheart 310/357 {rebuildsaw:1} [Directing ], Cannon Arm 68/68 {mk2:1} [Back-Row Shell 23], Repair Arm 43/43 {} [Patch Up ]
+R10.11 dissrapper: play sgadlib -> e44 sc=33.6
+R10.11 dissrapper: play sgopeningbars -> mage sc=14.8
+R10.11 dissrapper: play sgmiccheck -> e42 sc=5.0
+R10.11 dissrapper: play sgmiccheck -> e42 sc=4.9
+R10.11 dissrapper: play sgduck sc=3.0
+R10.11 celestial: play celmend -> mage sc=19.0
+R10.11 celestial: play manabarrier -> singer sc=7.5
+R10.11 celestial: play manabarrier -> singer sc=14.1
+R10.11 celestial: play holyspark -> e42 sc=2.3
+R10.12 -: STATE celestial 17/68 b0 inc47, dissrapper DEAD | Saw Arm 70/74 {mk2:1} [Standby ], Archimedes Gearheart 296/357 {rebuildgrabber:1} [Steam Jet 14], Cannon Arm 68/68 {mk2:1} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.12 celestial: play wrathheaven -> e43 sc=31.8
+R10.12 celestial: play starlit -> mage sc=5.0
+R10.12 celestial: play sacredflame -> e43 sc=3.3
+R10.12 celestial: play celmend -> mage sc=2.2

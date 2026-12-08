@@ -1,0 +1,210 @@
+R1.1 -: STATE deathbringer 60/60 b3 inc5, acolyte 61/61 b3 inc15 | Crystal Golem 44/44 b3 {} [Crystal Shard 9], Magma Golem 30/30 b3 {} [Eruption 4]
+R1.1 deathbringer: play stab -> e22 sc=8.1
+R1.1 deathbringer: play stab -> e22 sc=6.6
+R1.1 deathbringer: play toxicmist sc=4.4
+R1.1 acolyte: play tentacleguard sc=7.8
+R1.1 acolyte: play ac2_mutterward -> eldritch sc=6.7
+R1.1 acolyte: play ac2_drone -> e22 sc=3.7
+R1.1 acolyte: play abyssalward -> assassin sc=1.4
+R1.2 -: STATE deathbringer 59/60 b3 inc0, acolyte 60/61 b3 inc0 | Crystal Golem 42/44 b3 {poison:1} [Harden ], Magma Golem 6/30 b3 {poison:1} [Cool Down ]
+R1.2 deathbringer: play toxiccut -> e22 sc=5.5
+R1.2 deathbringer: play taintneedle -> e21 sc=4.7
+R1.2 deathbringer: play taintneedle -> e21 sc=4.7
+R1.2 acolyte: play corruptstrike -> e22 sc=20.6
+R1.2 acolyte: play eldritchbite -> e21 sc=3.9
+R1.3 -: STATE deathbringer 59/60 b3 inc0, acolyte 60/61 b3 inc0 | Crystal Golem 28/44 b12 {poison:9} [Prism Guard ]
+R1.3 deathbringer: play taintneedle -> e21 sc=4.7
+R1.3 deathbringer: play taintneedle -> e21 sc=4.7
+R1.3 deathbringer: play db2_plaguebite -> e21 sc=0.6
+R1.3 acolyte: play ac2_festering -> e21 sc=4.3
+R1.3 acolyte: play eldritchbite -> e21 sc=4.0
+R1.4 -: STATE deathbringer 59/60 b3 inc0, acolyte 60/61 b3 inc0 | Crystal Golem 12/44 b9 {poison:14 dbVir:6 dbInfect:2} [Prism Guard ]
+R1.4 deathbringer: play stab -> e21 sc=4.2
+R1.4 deathbringer: play stab -> e21 sc=0.6
+R1.4 acolyte: play clarity sc=0.9
+R1.4 deathbringer: pick db2_lancet
+R1.4 acolyte: pick blacktide
+R2.4 -: event mine n1 buttons 1 phase event
+R2.4 -: event mine n2 buttons 2 phase event
+R2.4 -: event mine n3 buttons 2 phase event
+R3.1 -: STATE deathbringer 59/60 b3 inc8, acolyte 60/61 b3 inc0 | Storm Rune-Shaman 143/143 b3 {} [Gather Storm (1/2) 8]
+R3.1 deathbringer: play stab -> e29 sc=8.1
+R3.1 deathbringer: play taintneedle -> e29 sc=5.7
+R3.1 deathbringer: play evade -> assassin sc=4.4
+R3.1 deathbringer: play db2_plaguebite -> e29 sc=3.2
+R3.1 acolyte: play eldritchbite -> e29 sc=9.0
+R3.1 acolyte: play corruptstrike -> e29 sc=3.0
+R3.2 -: STATE deathbringer 59/60 b3 inc12, acolyte 60/61 b3 inc6 | Storm Rune-Shaman 111/143 b19 {poison:2 dbVir:6 dbInfect:2 strength:1} [Static Charge (2/2) 11]
+R3.2 deathbringer: play db2_lancet -> e29 sc=6.6
+R3.2 deathbringer: play taintneedle -> e29 sc=5.4
+R3.2 deathbringer: play toxiccut -> e29 sc=5.2
+R3.2 deathbringer: play toxicmist sc=1.4
+R3.2 acolyte: play blacktide sc=10.2
+R3.2 acolyte: play corruptstrike -> e29 sc=2.4
+R3.2 acolyte: play ac2_festering -> e29 sc=1.9
+R3.3 -: STATE deathbringer 59/60 b3 inc55, acolyte 60/61 b3 inc55 | Storm Rune-Shaman 99/143 b9 {poison:8 dbVir:11 dbInfect:1 strength:1} [Lightning Storm! 10]
+R3.3 deathbringer: play evade -> assassin sc=19.3
+R3.3 deathbringer: play db2_lancet -> e29 sc=8.2
+R3.3 deathbringer: play stab -> e29 sc=7.2
+R3.3 deathbringer: play taintneedle -> e29 sc=5.7
+R3.3 deathbringer: play db2_plaguebite -> e29 sc=3.3
+R3.3 acolyte: play blacktide sc=42.4
+R3.3 acolyte: play tentacleguard sc=15.2
+R3.3 acolyte: play ac2_mutterward -> assassin sc=10.5
+R3.3 acolyte: play ac2_drone -> e29 sc=3.7
+R3.4 -: STATE deathbringer 23/60 b3 inc10, acolyte 19/61 b3 inc0 | Storm Rune-Shaman 49/143 b3 {poison:10 strength:1} [Gather Storm (1/2) 8]
+R3.4 deathbringer: play db2_poxcloak sc=11.2
+R3.4 deathbringer: play stab -> e29 sc=8.1
+R3.4 deathbringer: play toxiccut -> e29 sc=5.2
+R3.4 deathbringer: play toxicmist sc=1.4
+R3.4 acolyte: play eldritchbite -> e29 sc=9.5
+R3.4 acolyte: play abyssalward -> assassin sc=6.9
+R3.4 acolyte: play ac2_festering -> e29 sc=2.2
+R3.5 -: STATE deathbringer 23/60 b3 inc14, acolyte 19/61 b3 inc7 | Storm Rune-Shaman 10/143 b19 {poison:13 strength:2 dbVir:7 dbInfect:2} [Static Charge (2/2) 11]
+R3.5 deathbringer: play evade -> assassin sc=14.1
+R3.5 deathbringer: play db2_lancet -> e29 sc=6.6
+R3.5 deathbringer: play stab -> e29 sc=3.6
+R3.5 deathbringer: play taintneedle -> e29 sc=0.9
+R3.5 acolyte: play tentacleguard sc=14.1
+R3.5 acolyte: play ac2_mutterward -> assassin sc=12.8
+R3.5 acolyte: play clarity sc=1.3
+R3.5 deathbringer: pick rotward
+R3.5 acolyte: pick piercingtentacle
+R5.1 -: STATE deathbringer 40/60 b3 inc22, acolyte 37/61 b3 inc0 | Granite Sentinel 105/105 b3 {} [Rumble ], Dwarf Slayer 84/84 b3 {} [Axe Cleave 19]
+R5.1 deathbringer: play db2_poxcloak sc=10.3
+R5.1 deathbringer: play evade -> assassin sc=8.8
+R5.1 deathbringer: play stab -> e34 sc=5.7
+R5.1 deathbringer: play taintneedle -> e34 sc=5.7
+R5.1 deathbringer: play taintneedle -> e34 sc=5.7
+R5.1 acolyte: play blacktide sc=10.4
+R5.1 acolyte: play corruptstrike -> e34 sc=4.0
+R5.2 -: STATE deathbringer 40/60 b3 inc22, acolyte 37/61 b3 inc0 | Granite Sentinel 83/105 b12 {dbVir:7 dbInfect:2 poison:5 etaunt:1} [Bedrock ], Dwarf Slayer 84/84 b3 {} [Axe Cleave 19]
+R5.2 deathbringer: play db2_lancet -> e34 sc=8.5
+R5.2 deathbringer: play stab -> e34 sc=6.3
+R5.2 deathbringer: play toxiccut -> e34 sc=5.2
+R5.2 deathbringer: play toxicmist sc=4.4
+R5.2 acolyte: play ac2_mutterward -> assassin sc=11.8
+R5.2 acolyte: play eldritchbite -> e34 sc=9.0
+R5.2 acolyte: play ac2_drone -> e34 sc=3.8
+R5.2 acolyte: play ac2_festering -> e34 sc=2.2
+R5.3 -: STATE deathbringer 29/60 b3 inc22, acolyte 37/61 b3 inc0 | Granite Sentinel 46/105 b10 {dbVir:13 dbInfect:1 poison:8 bulwark:30} [Rumble ], Dwarf Slayer 82/84 b3 {poison:1} [Axe Cleave 19]
+R5.3 deathbringer: play rotward -> assassin sc=43.4
+R5.3 deathbringer: play stab -> e35 sc=5.7
+R5.3 deathbringer: play taintneedle -> e35 sc=5.7
+R5.3 deathbringer: play toxicmist sc=4.4
+R5.3 acolyte: play piercingtentacle -> e34 sc=24.9
+R5.3 acolyte: play blacktide sc=12.2
+R5.3 acolyte: play ac2_drone -> e35 sc=3.8
+R5.4 -: STATE deathbringer 29/60 b3 inc19, acolyte 37/61 b3 inc10 | Granite Sentinel 14/105 b12 {poison:13 ice:2 etaunt:1} [Bedrock ], Dwarf Slayer 49/84 b3 {poison:9 ice:2} [Hurl Axe 15]
+R5.4 deathbringer: play db2_poxcloak sc=15.4
+R5.4 deathbringer: play evade -> assassin sc=11.7
+R5.4 deathbringer: play db2_lancet -> e34 sc=5.3
+R5.4 deathbringer: play taintneedle -> e34 sc=2.4
+R5.4 acolyte: play abyssalward -> eldritch sc=9.6
+R5.4 acolyte: play clarity sc=2.7
+R5.4 acolyte: play ac2_festering -> e34 sc=1.0
+R5.5 -: STATE deathbringer 25/60 b3 inc24, acolyte 37/61 b3 inc0 | Dwarf Slayer 25/84 b3 {poison:23 ice:2 dbVir:6 dbInfect:1} [Axe Cleave 19]
+R5.5 deathbringer: play rotward -> assassin sc=49.2
+R5.5 deathbringer: play db2_lancet -> e35 sc=9.5
+R5.5 acolyte: play ac2_mutterward -> assassin sc=14.2
+R5.5 acolyte: play abyssalward -> assassin sc=9.9
+R5.5 deathbringer: pick taintneedle
+R5.5 acolyte: pick madoffering
+R7.1 -: STATE deathbringer 47/60 b3 inc44, acolyte 55/61 b3 inc0 | Grimhorn 200/200 b3 {mounted:1} [Trample 24], Brann Frostbeard 86/86 b3 {} [Spot Prey 12]
+R7.1 deathbringer: play rotward -> assassin sc=71.4
+R7.1 deathbringer: play evade -> assassin sc=8.1
+R7.1 deathbringer: play taintneedle -> e40 sc=5.4
+R7.1 deathbringer: play db2_plaguebite -> e40 sc=2.7
+R7.1 acolyte: play piercingtentacle -> e40 sc=34.4
+R7.1 acolyte: play abyssalward -> assassin sc=8.5
+R7.1 acolyte: play ac2_mutterward -> assassin sc=7.6
+R7.2 -: STATE deathbringer 41/60 b3 inc16, acolyte 55/61 b3 inc24 | Grimhorn 168/200 b3 {mounted:1 poison:6 dbVir:5 dbInfect:2 ice:2} [Tusk Sweep 16], Brann Frostbeard 74/86 b3 {poison:3 ice:2} [Spear Toss 16]
+R7.2 deathbringer: play db2_lancet -> e40 sc=12.0
+R7.2 deathbringer: play db2_poxcloak sc=7.8
+R7.2 deathbringer: play taintneedle -> e40 sc=5.7
+R7.2 deathbringer: play taintneedle -> e40 sc=5.7
+R7.2 deathbringer: play toxiccut -> e40 sc=5.2
+R7.2 acolyte: play blacktide sc=19.8
+R7.2 acolyte: play tentacleguard sc=9.6
+R7.2 acolyte: play eldritchbite -> e40 sc=6.6
+R7.3 -: STATE deathbringer 43/60 b3 inc0, acolyte 51/61 b3 inc0 | Grimhorn 134/200 b3 {mounted:1 poison:13 dbVir:14 dbInfect:1 ice:2} [Bellow ], Brann Frostbeard 71/86 b3 {poison:2 ice:2 dbVir:3 dbInfect:2} [War Horn ]
+R7.3 deathbringer: play stab -> e40 sc=9.1
+R7.3 deathbringer: play stab -> e40 sc=9.0
+R7.3 deathbringer: play toxiccut -> e40 sc=5.2
+R7.3 deathbringer: play toxicmist sc=4.4
+R7.3 acolyte: play eldritchbite -> e40 sc=9.0
+R7.3 acolyte: play ac2_drone -> e40 sc=3.7
+R7.3 acolyte: play ac2_festering -> e40 sc=3.2
+R7.4 -: STATE deathbringer 43/60 b3 inc36, acolyte 51/61 b3 inc14 | Grimhorn 56/200 b27 {mounted:1 poison:16 ice:2 strength:1} [Trample 24], Brann Frostbeard 67/86 b14 {poison:3 ice:2 dbVir:3 dbInfect:1 strength:1} [Spot Prey 12]
+R7.4 deathbringer: play db2_poxcloak sc=19.2
+R7.4 deathbringer: play db2_lancet -> e40 sc=9.6
+R7.4 deathbringer: play taintneedle -> e40 sc=5.4
+R7.4 deathbringer: play db2_plaguebite -> e40 sc=1.7
+R7.4 acolyte: play blacktide sc=30.6
+R7.4 acolyte: play ac2_mutterward -> assassin sc=10.4
+R7.4 acolyte: play corruptstrike -> e40 sc=2.6
+R7.4 acolyte: play clarity sc=2.4
+R7.5 -: STATE deathbringer 32/60 b3 inc38, acolyte 51/61 b3 inc20 | Grimhorn 37/200 b3 {mounted:1 poison:18 ice:2 strength:1 dbVir:11 dbInfect:2} [Tusk Sweep 16], Brann Frostbeard 61/86 b3 {poison:2 ice:2 strength:1} [Spear Toss 16]
+R7.5 deathbringer: play evade -> assassin sc=25.0
+R7.5 deathbringer: play toxiccut -> e40 sc=6.0
+R7.5 deathbringer: play taintneedle -> e40 sc=5.7
+R7.5 deathbringer: play taintneedle -> e40 sc=5.7
+R7.5 acolyte: play piercingtentacle -> e41 sc=28.0
+R7.5 acolyte: play corruptstrike -> e40 sc=5.0
+R7.5 deathbringer: pick poisonextract
+R7.5 acolyte: pick abyssalbinding
+R10.1 -: STATE deathbringer 39/60 b3 inc16, acolyte 61/61 b3 inc0 | Vaelor, the Aegis Colossus 333/333 b3 {} [Raise Aegis 16]
+R10.1 deathbringer: play rotward -> assassin sc=32.7
+R10.1 deathbringer: play stab -> e51 sc=5.7
+R10.1 deathbringer: play taintneedle -> e51 sc=5.7
+R10.1 deathbringer: play toxiccut -> e51 sc=5.2
+R10.1 acolyte: play corruptstrike -> e51 sc=9.0
+R10.1 acolyte: play piercingtentacle -> e51 sc=26.0
+R10.2 -: STATE deathbringer 44/60 b3 inc0, acolyte 61/61 b3 inc0 | Vaelor, the Aegis Colossus 285/333 b3 aegis[21,25,25] {poison:3 ice:1 aegis:21} [Charging (1/2) ]
+R10.2 deathbringer: play db2_lancet -> e51 sc=4.6
+R10.2 deathbringer: play db2_plaguebite -> e51 sc=2.3
+R10.2 deathbringer: play toxicmist sc=1.4
+R10.2 acolyte: play ac2_festering -> e51 sc=3.4
+R10.2 acolyte: play clarity sc=1.0
+R10.3 -: STATE deathbringer 44/60 b3 inc71, acolyte 61/61 b3 inc36 | Vaelor, the Aegis Colossus 285/333 b3 aegis[25,25] {poison:4 ice:1 aegis:25 dbVir:5 dbInfect:2 charging:1} [Annihilation Beam 71]
+R10.3 deathbringer: play toxiccut -> e51 sc=6.1
+R10.3 deathbringer: play taintneedle -> e51 sc=5.5
+R10.3 deathbringer: play taintneedle -> e51 sc=5.5
+R10.3 deathbringer: play toxicmist sc=2.6
+R10.3 deathbringer: play db2_poxcloak sc=2.3
+R10.3 acolyte: play piercingtentacle -> e51 sc=52.9
+R10.3 acolyte: play blacktide sc=69.4
+R10.3 acolyte: play ac2_mutterward -> assassin sc=31.4
+R10.3 acolyte: play corruptstrike -> e51 sc=10.0
+R10.4 -: STATE deathbringer 9/60 b3 inc44, acolyte 50/61 b3 inc0 | Vaelor, the Aegis Colossus 276/333 b3 {poison:13 ice:3 dbVir:13 dbInfect:1 vulnerable:2} [Shield Bash 20]
+R10.4 deathbringer: play poisonextract -> e51 sc=11.1
+R10.4 deathbringer: play db2_lancet -> e51 sc=9.3
+R10.4 deathbringer: play taintneedle -> e51 sc=5.7
+R10.4 deathbringer: play evade -> assassin sc=2.6
+R10.4 acolyte: play corruptstrike -> e51 sc=21.6
+R10.4 acolyte: play ac2_drone -> e51 sc=6.8
+R10.4 acolyte: play abyssalward -> assassin sc=5.4
+R10.5 -: STATE deathbringer DEAD, acolyte 50/61 b3 inc18 | Vaelor, the Aegis Colossus 169/333 b3 {ice:3 vulnerable:1 poison:2} [Raise Aegis 16]
+R10.5 acolyte: play tentacleguard sc=15.1
+R10.5 acolyte: play clarity sc=6.1
+R10.6 -: STATE deathbringer DEAD, acolyte 49/61 b3 inc0 | Vaelor, the Aegis Colossus 169/333 b3 aegis[24,25,25] {ice:1 aegis:24} [Charging (1/2) ]
+R10.6 acolyte: play piercingtentacle -> e51 sc=18.3
+R10.6 acolyte: play corruptstrike -> e51 sc=12.9
+R10.6 acolyte: play ac2_drone -> e51 sc=4.7
+R10.7 -: STATE deathbringer DEAD, acolyte 49/61 b3 inc95 | Vaelor, the Aegis Colossus 169/333 b3 aegis[3,25,25] {ice:3 aegis:3 charging:1} [Annihilation Beam 79]
+R10.7 acolyte: play corruptstrike -> e51 sc=16.7
+R10.7 acolyte: play piercingtentacle -> e51 sc=24.1
+R10.7 acolyte: play ac2_festering -> e51 sc=12.2
+R10.7 acolyte: play corruptstrike -> e51 sc=236.4
+R10.8 -: STATE deathbringer DEAD, acolyte 49/61 b3 inc48 | Vaelor, the Aegis Colossus 166/333 b3 {ice:5 vulnerable:1} [Shield Bash 20]
+R10.8 acolyte: play tentacleguard sc=46.8
+R10.8 acolyte: play tentacleguard sc=26.1
+R10.8 acolyte: play ac2_mutterward -> eldritch sc=9.9
+R10.8 acolyte: play ac2_drone -> e51 sc=6.8
+R10.9 -: STATE deathbringer DEAD, acolyte 30/61 b3 inc19 | Vaelor, the Aegis Colossus 160/333 b3 {ice:5} [Raise Aegis 16]
+R10.9 acolyte: play clarity sc=31.8
+R10.9 acolyte: play tentacleguard sc=20.8
+R10.9 acolyte: play tentacleguard sc=8.1
+R10.10 -: STATE deathbringer DEAD, acolyte 30/61 b3 inc0 | Vaelor, the Aegis Colossus 160/333 b3 aegis[25,25,25,25] {ice:2 aegis:25} [Charging (1/2) ]
+R10.10 acolyte: play piercingtentacle -> e51 sc=19.1
+R10.10 acolyte: play corruptstrike -> e51 sc=14.0

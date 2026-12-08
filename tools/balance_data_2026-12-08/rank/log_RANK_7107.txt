@@ -1,0 +1,314 @@
+R1.1 -: STATE rift 62/62 b0 inc10, acolyte 61/61 b0 inc9 | Reed Archer 30/30 {} [Piercing Reed 8], Thistle Sorcerer 27/27 {} [Barbed Bolt 9]
+R1.1 rift: play ra_waystone -> eldritch sc=18.3
+R1.1 rift: play ra_riftshot -> e21 sc=12.2
+R1.1 rift: play ar_crouch -> ranger sc=7.7
+R1.1 rift: play ar_loosearrow -> e21 sc=6.2
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 acolyte: play eldritchbite -> e21 sc=9.0
+R1.1 acolyte: play ac2_drone -> e21 sc=3.7
+R1.1 acolyte: play ac2_festering -> e21 sc=25.6
+R1.2 -: STATE rift 58/62 b0 inc4, acolyte 61/61 b0 inc4 | Thistle Sorcerer 27/27 {} [Spine Nova 2]
+R1.2 rift: play ra_riftshot -> e22 sc=10.8
+R1.2 rift: play ra_shardfall -> e22 sc=9.0
+R1.2 rift: play ra_shardvolley sc=5.3
+R1.2 rift: play ra_measure sc=0.7
+R1.2 rift: play ar_crouch -> ranger sc=2.4
+R1.2 acolyte: play corruptstrike -> e22 sc=5.9
+R1.2 acolyte: play corruptstrike -> e22 sc=272.5
+R1.2 rift: pick ra_tracelines
+R1.2 acolyte: pick fleshforgotten
+R2.1 -: STATE rift 58/62 b0 inc10, acolyte 61/61 b0 inc13 | Nightshade 33/33 {} [Venom Splash 6], Sunpetal Sage 37/37 {} [Solar Flare 5]
+R2.1 rift: play ra_riftshot -> e28 sc=10.3
+R2.1 rift: play ra_shardvolley sc=9.4
+R2.1 rift: play ar_crouch -> ranger sc=8.1
+R2.1 rift: play ra_runeforge sc=4.2
+R2.1 rift: play ra_crystalward sc=3.6
+R2.1 acolyte: play tentacleguard sc=7.9
+R2.1 acolyte: play abyssalward -> eldritch sc=6.8
+R2.1 acolyte: play ac2_festering -> e28 sc=2.2
+R2.2 -: STATE rift 58/62 b0 inc14, acolyte 60/61 b0 inc11 | Nightshade 18/33 {} [Venom Splash 6], Sunpetal Sage 33/37 {} [Solar Flare 5]
+R2.2 rift: play ra_riftshot -> e28 sc=54.3
+R2.2 rift: play ra_tracelines -> e29 sc=19.8
+R2.2 rift: play ra_shardfall -> e29 sc=12.1
+R2.2 rift: play ar_loosearrow -> e29 sc=5.3
+R2.2 rift: play ra_measure sc=2.5
+R2.2 rift: play ra_waystone -> eldritch sc=13.7
+R2.2 acolyte: play eldritchbite -> e29 sc=11.0
+R2.2 acolyte: play corruptstrike -> e29 sc=273.2
+R2.2 rift: pick ra_glyphbarrage
+R2.2 acolyte: pick clarity
+R3.2 -: event hunt n1 buttons 4 phase event
+R3.1 -: STATE rift 58/62 b0 inc10, acolyte 61/61 b0 inc0 | Nightshade 38/38 {} [Wilting Curse ], Nightshade 36/36 {} [Thorn Bolt 10], Spore Shaman 40/40 {} [Grow Sporelings ]
+R3.1 rift: play ra_waystone -> ranger sc=12.7
+R3.1 rift: play ra_glyphbarrage -> e35 sc=11.9
+R3.1 rift: play ra_runeforge sc=4.2
+R3.1 acolyte: play eldritchbite -> e35 sc=9.0
+R3.2 -: STATE rift 56/62 b0 inc19, acolyte 61/61 b0 inc9 | Nightshade 18/38 {} [Venom Splash 6], Nightshade 36/36 {} [Venom Splash 6], Spore Shaman 40/40 {} [Fungal Bolt 10], Sprout 22/22 {c3summon:1} [Sap Mend ]
+R3.2 rift: play ra_tracelines -> e35 sc=17.9
+R3.2 rift: play ra_shardvolley sc=16.1
+R3.2 rift: play ar_crouch sc=12.1
+R3.2 rift: play ra_riftshot -> e35 sc=10.2
+R3.2 rift: play ar_loosearrow -> e35 sc=3.3
+R3.2 acolyte: play ac2_drone -> e35 sc=27.9
+R3.2 acolyte: play ac2_mutterward -> ranger sc=8.0
+R3.2 acolyte: play corruptstrike -> e36 sc=5.9
+R3.2 acolyte: play corruptstrike -> e36 sc=4.2
+R3.2 acolyte: play tentacleguard sc=1.9
+R3.3 -: STATE rift 53/62 b0 inc4, acolyte 61/61 b0 inc9 | Nightshade 35/36 {} [Wilting Curse ], Spore Shaman 37/40 {} [Spore Cloud 3], Sprout 19/22 {c3summon:1} [Nibble 5]
+R3.3 rift: play ra_riftshot -> e37 sc=91.1
+R3.3 rift: play ra_waystone -> eldritch sc=15.4
+R3.3 rift: play ra_riftshot -> e36 sc=12.2
+R3.3 rift: play ar_loosearrow -> e36 sc=5.5
+R3.3 rift: play ra_shardfall -> e36 sc=0.8
+R3.3 acolyte: play ac2_drone -> e36 sc=7.1
+R3.3 acolyte: play eldritchbite -> e36 sc=275.6
+R3.3 -: event hunt n2 buttons 4 phase event
+R3.1 -: STATE rift 53/62 b0 inc14, acolyte 61/61 b0 inc0 | Spirit of the Bear 165/165 {} [Crushing Paw 11]
+R3.1 rift: play ra_waystone sc=14.3
+R3.1 rift: play ra_riftshot -> e44 sc=14.4
+R3.1 rift: play ar_crouch sc=6.3
+R3.1 rift: play ra_runeforge sc=4.2
+R3.1 acolyte: play corruptstrike -> e44 sc=6.4
+R3.1 acolyte: play ac2_mutterward -> ranger sc=4.0
+R3.1 acolyte: play ac2_drone -> e44 sc=3.8
+R3.2 -: STATE rift 53/62 b0 inc0, acolyte 61/61 b0 inc0 | Spirit of the Bear 146/165 {} [Stand Your Ground ]
+R3.2 rift: play ra_riftshot -> e44 sc=14.8
+R3.2 rift: play ra_glyphbarrage -> e44 sc=13.7
+R3.2 rift: play ra_tracelines -> e44 sc=10.9
+R3.2 rift: play ar_loosearrow -> e44 sc=5.3
+R3.2 acolyte: play corruptstrike -> e44 sc=14.5
+R3.2 acolyte: play eldritchbite -> e44 sc=8.8
+R3.3 -: STATE rift 53/62 b0 inc19, acolyte 61/61 b0 inc0 | Spirit of the Bear 93/165 b13 {ice:4 mark:10 poison:5 etaunt:1} [Maul 10]
+R3.3 rift: play ra_riftshot -> e44 sc=51.7
+R3.3 rift: play ra_waystone sc=16.5
+R3.3 rift: play ra_shardfall -> e44 sc=8.1
+R3.3 rift: play ra_shardvolley sc=5.3
+R3.3 acolyte: play eldritchbite -> e44 sc=11.0
+R3.3 acolyte: play ac2_festering -> e44 sc=3.4
+R3.3 acolyte: play clarity sc=0.7
+R3.4 -: STATE rift 50/62 b0 inc15, acolyte 61/61 b0 inc0 | Spirit of the Bear 22/165 {ice:4 mark:10 poison:4} [Crushing Paw 11]
+R3.4 rift: play ra_tracelines -> e44 sc=22.2
+R3.4 rift: play ra_riftshot -> e44 sc=19.7
+R3.4 rift: play ar_crouch sc=8.4
+R3.4 rift: play ar_loosearrow -> e44 sc=8.4
+R3.4 acolyte: play corruptstrike -> e44 sc=265.2
+R3.4 rift: pick ra_harmonic
+R3.4 acolyte: pick ac2_choir
+R4.4 -: event anomaly n1 buttons 1 phase event
+R4.4 -: event anomaly n2 buttons 51 phase event
+R4.4 -: event anomaly n3 buttons 51 phase event
+R4.4 -: event anomaly n4 buttons 50 phase event
+R4.4 -: event anomaly n5 buttons 50 phase event
+R4.4 -: event anomaly n6 buttons 49 phase event
+R4.4 -: event anomaly n7 buttons 49 phase event
+R4.4 -: event anomaly n8 buttons 48 phase event
+R4.4 -: event anomaly n9 buttons 48 phase event
+R4.4 -: event anomaly n10 buttons 46 phase event
+R4.4 -: event anomaly n11 buttons 47 phase event
+R4.4 -: event anomaly n12 buttons 47 phase event
+R4.4 -: event anomaly n13 buttons 46 phase event
+R4.4 -: event anomaly n14 buttons 46 phase event
+R4.4 -: event anomaly n15 buttons 46 phase event
+R4.4 -: event anomaly n16 buttons 46 phase event
+R4.4 -: event anomaly n17 buttons 46 phase event
+R4.4 -: event anomaly n18 buttons 45 phase event
+R4.4 -: event anomaly n19 buttons 46 phase event
+R4.4 -: event anomaly n20 buttons 46 phase event
+R4.4 -: event anomaly n21 buttons 34 phase event
+R4.4 -: event anomaly n22 buttons 21 phase event
+R4.4 -: event anomaly n23 buttons 21 phase event
+R4.4 -: event anomaly n24 buttons 20 phase event
+R4.4 -: event anomaly n25 buttons 20 phase event
+R4.4 -: event anomaly n26 buttons 19 phase event
+R4.4 -: event anomaly n27 buttons 19 phase event
+R4.4 -: event anomaly n28 buttons 18 phase event
+R4.4 -: event anomaly n29 buttons 18 phase event
+R4.4 -: event anomaly n30 buttons 17 phase event
+R4.4 -: event anomaly n31 buttons 17 phase event
+R4.4 -: event anomaly n32 buttons 17 phase event
+R4.4 -: event anomaly n33 buttons 17 phase event
+R4.4 -: event anomaly n34 buttons 17 phase event
+R4.4 -: event anomaly n35 buttons 17 phase event
+R4.4 -: event anomaly n36 buttons 16 phase event
+R4.4 -: event anomaly n37 buttons 15 phase event
+R4.4 -: event anomaly n38 buttons 14 phase event
+R4.4 -: event anomaly n39 buttons 14 phase event
+R4.4 -: event anomaly n40 buttons 13 phase event
+R5.1 -: STATE rift 50/62 b0 inc0, acolyte 61/61 b0 inc0 | Bloodbloom Queen 200/200 {} [Bloodroot ]
+R5.1 rift: play ra_riftshot -> e50 sc=10.3
+R5.1 rift: play ra_runeforge sc=4.2
+R5.1 rift: play ra_crystalward sc=0.5
+R5.1 acolyte: play ac2_drone -> e50 sc=7.0
+R5.2 -: STATE rift 50/62 b0 inc0, acolyte 61/61 b0 inc25 | Bloodbloom Queen 186/200 b14 {} [Blood Harvest 25]
+R5.2 rift: play ra_riftshot -> e50 sc=12.7
+R5.2 rift: play ra_glyphbarrage -> e50 sc=12.1
+R5.2 rift: play ra_shardfall -> e50 sc=7.5
+R5.2 rift: play ra_kineticbulwark sc=5.8
+R5.2 acolyte: play voidgaze -> e50 sc=25.0
+R5.2 acolyte: play corruptstrike -> e50 sc=14.0
+R5.2 acolyte: play forbiddenone sc=12.7
+R5.2 acolyte: play eldritchbite -> e50 sc=10.0
+R5.2 acolyte: play ac2_choir sc=6.3
+R5.2 acolyte: play ac2_mutterward -> eldritch sc=5.8
+R5.3 -: STATE rift 50/62 b0 inc0, acolyte 61/61 b0 inc0 | Bloodbloom Queen 148/200 {ice:4 weak:1 poison:5} [Royal Seedling ]
+R5.3 rift: play ra_tracelines -> e50 sc=9.5
+R5.3 rift: play ra_shardfall -> e50 sc=4.9
+R5.3 rift: play ra_measure sc=2.5
+R5.3 rift: play ar_crouch sc=0.6
+R5.3 acolyte: play corruptstrike -> e50 sc=15.5
+R5.3 acolyte: play ac2_festering -> e50 sc=3.4
+R5.3 acolyte: play madwhisper -> e50 sc=1.6
+R5.3 acolyte: play ac2_ceaseless sc=0.5
+R5.4 -: STATE rift 50/62 b0 inc9, acolyte 61/61 b0 inc5 | Bloodbloom Queen 116/200 b14 {ice:4 weak:2 poison:10 mark:10} [Pollen Burst 13], Sprout 20/20 {c3summon:1} [Sap Mend ]
+R5.4 rift: play ra_inscribedbolt sc=17.8
+R5.4 rift: play ra_riftshot -> e50 sc=16.9
+R5.4 rift: play ra_riftshot -> e50 sc=11.3
+R5.4 rift: play ra_crystalward sc=6.2
+R5.4 acolyte: play ac2_drone -> e50 sc=9.0
+R5.4 acolyte: play tentacleguard sc=6.2
+R5.4 acolyte: play voidgaze -> e50 sc=4.1
+R5.4 acolyte: play abyssalward -> ranger sc=3.0
+R5.5 -: STATE rift 50/62 b0 inc2, acolyte 61/61 b0 inc2 | Bloodbloom Queen 98/200 {ice:8 weak:3 poison:9 mark:10} [Bloodroot ], Sprout 10/20 {c3summon:1} [Leafguard ]
+R5.5 rift: play ra_shardfall -> e50 sc=7.8
+R5.5 rift: play ra_tracelines -> e50 sc=11.4
+R5.5 rift: play ra_measure sc=0.6
+R5.5 acolyte: play clarity sc=1.8
+R5.6 -: STATE rift 48/62 b0 inc1, acolyte 59/61 b0 inc26 | Bloodbloom Queen 81/200 b19 {ice:8 weak:3 poison:8 mark:20} [Blood Harvest 25], Sprout 10/20 {c3summon:1} [Nibble 5]
+R5.6 rift: play ra_inscribedbolt sc=45.8
+R5.6 rift: play ra_shardfall -> e50 sc=7.8
+R5.6 rift: play ra_riftshot -> e50 sc=11.8
+R5.6 rift: play ra_tracelines -> e50 sc=7.6
+R5.7 -: STATE rift 47/62 b0 inc0, acolyte 53/61 b0 inc0 | Bloodbloom Queen 69/200 {ice:8 weak:3 poison:7 mark:30} [Royal Seedling ]
+R5.7 rift: play ra_riftshot -> e50 sc=11.3
+R5.7 rift: play ra_shardfall -> e50 sc=4.5
+R5.7 rift: play ra_tracelines -> e50 sc=8.4
+R5.7 rift: play ra_measure sc=0.6
+R5.8 -: STATE rift 47/62 b0 inc11, acolyte 53/61 b0 inc6 | Bloodbloom Queen 44/200 {ice:2 weak:4 poison:6 mark:40} [Pollen Burst 13]
+R5.8 rift: play ra_inscribedbolt sc=17.9
+R5.8 rift: play ar_crouch sc=11.4
+R5.8 rift: play ra_riftshot -> e50 sc=9.0
+R5.8 rift: play ra_tracelines -> e50 sc=2.7
+R5.9 -: STATE rift 47/62 b0 inc2, acolyte 53/61 b0 inc2 | Bloodbloom Queen 11/200 {ice:2 weak:4 poison:5 mark:50} [Bloodroot ]
+R5.9 rift: play ra_riftshot -> e50 sc=11.7
+R5.9 rift: play ra_shardfall -> e50 sc=240.0
+R5.9 rift: pick ra_mirrorshard
+R5.9 acolyte: pick madoffering
+R6.9 rift: upgrade ra_kineticbulwark
+R6.9 acolyte: upgrade forbiddenone
+R7.9 -: event arena n1 buttons 3 phase event
+R7.1 -: STATE rift 47/62 b0 inc19, acolyte 53/61 b0 inc10 | Pinecone Sniper 43/43 {} [Needle Pierce 13], Spore Shaman 46/46 {} [Grow Sporelings ], Dewdrop Lily 43/43 {} [Dew Splash 6]
+R7.1 rift: play ra_glyphbarrage -> e57 sc=16.5
+R7.1 rift: play ra_riftshot -> e57 sc=13.1
+R7.1 rift: play ra_kineticbulwark sc=9.7
+R7.1 rift: play ra_runeforge sc=4.2
+R7.1 acolyte: play eldritchbite -> e57 sc=13.9
+R7.1 acolyte: play forbiddenone sc=11.2
+R7.1 acolyte: play ac2_festering -> e57 sc=8.9
+R7.1 acolyte: play ac2_drone -> e57 sc=66.3
+R7.2 -: STATE rift 47/62 b0 inc6, acolyte 61/61 b0 inc15 | Spore Shaman 46/46 {} [Fungal Bolt 12], Sprout 30/30 {c3summon:1} [Leafguard ], Dewdrop Lily 43/43 {} [Dew Splash 6]
+R7.2 rift: play ra_tracelines -> e58 sc=18.3
+R7.2 rift: play ar_crouch sc=12.2
+R7.2 rift: play ra_shardfall -> e58 sc=8.3
+R7.2 rift: play ra_measure sc=2.5
+R7.2 rift: play ra_riftshot -> e58 sc=12.0
+R7.2 acolyte: play corruptstrike -> e58 sc=16.0
+R7.2 acolyte: play voidgaze -> e59 sc=13.6
+R7.2 acolyte: play tentacleguard sc=6.2
+R7.2 acolyte: play madwhisper -> e58 sc=1.6
+R7.3 -: STATE rift 51/62 b0 inc8, acolyte 61/61 b0 inc3 | Spore Shaman 14/46 b7 {weak:1 mark:10 poison:5} [Spore Cloud 4], Sprout 30/30 {c3summon:1} [Sap Mend ], Dewdrop Lily 43/43 {weak:1} [Petal Slap 8]
+R7.3 rift: play ra_inscribedbolt sc=34.0
+R7.3 rift: play ra_mirrorshard -> eldritch sc=11.9
+R7.3 rift: play ra_tracelines -> e58 sc=4.0
+R7.3 acolyte: play ac2_choir sc=3.5
+R7.3 acolyte: play ac2_ceaseless sc=1.7
+R7.3 acolyte: play madoffering sc=1.0
+R7.3 acolyte: play clarity sc=2.2
+R7.4 -: STATE rift 51/62 b0 inc10, acolyte 61/61 b0 inc1 | Spore Shaman 19/46 {weak:1 mark:20 poison:4} [Fungal Bolt 12], Sprout 19/30 {c3summon:1} [Leafguard ], Dewdrop Lily 32/43 {} [Dew Mend ]
+R7.4 rift: play ra_riftshot -> e58 sc=12.0
+R7.4 rift: play ra_shardfall -> e61 sc=6.9
+R7.4 rift: play ra_riftshot -> e61 sc=10.3
+R7.4 rift: play ar_crouch sc=7.2
+R7.4 rift: play ra_measure sc=0.6
+R7.4 acolyte: play eldritchbite -> e58 sc=46.1
+R7.5 -: STATE rift 54/62 b0 inc9, acolyte 60/61 b0 inc0 | Dewdrop Lily 43/43 {} [Petal Slap 8]
+R7.5 rift: play ra_riftshot -> e59 sc=11.0
+R7.5 rift: play ra_shardfall -> e59 sc=8.1
+R7.5 rift: play ra_riftshot -> e59 sc=10.3
+R7.5 rift: play ra_measure sc=2.5
+R7.5 rift: play ra_mirrorshard -> eldritch sc=6.3
+R7.5 acolyte: play ac2_mutterward -> ranger sc=2.2
+R7.6 -: STATE rift 58/62 b0 inc9, acolyte 61/61 b0 inc0 | Dewdrop Lily 22/43 {ice:4} [Petal Slap 8]
+R7.6 rift: play ra_inscribedbolt sc=13.4
+R7.6 rift: play ra_tracelines -> e59 sc=12.1
+R7.6 rift: play ar_crouch sc=5.1
+R7.6 acolyte: play abyssalward -> ranger sc=3.3
+R7.7 -: STATE rift 58/62 b0 inc7, acolyte 61/61 b0 inc4 | Dewdrop Lily 12/43 {ice:4 mark:10} [Dew Splash 6]
+R7.7 rift: play ra_inscribedbolt sc=294.3
+R7.7 rift: pick ra_crystalmend
+R7.7 acolyte: pick fleshforgotten
+R8.1 -: STATE rift 58/62 b0 inc35, acolyte 61/61 b0 inc0 | Oakshield Sapling 77/77 {} [Bark Wall ], Elder Thornwood 261/261 {} [Root Smash 29]
+R8.1 rift: play ra_kineticbulwark sc=10.9
+R8.1 rift: play ra_crystalward -> ranger sc=6.3
+R8.1 rift: play ra_runeforge sc=2.3
+R8.1 acolyte: play abyssalward -> ranger sc=9.9
+R8.1 acolyte: play ac2_mutterward -> ranger sc=8.9
+R8.1 acolyte: play ac2_drone -> e67 sc=6.8
+R8.1 acolyte: play forbiddenone sc=6.5
+R8.1 acolyte: play madoffering sc=1.0
+R8.2 -: STATE rift 42/62 b0 inc21, acolyte 61/61 b0 inc10 | Oakshield Sapling 69/77 b12 {} [Branch Bash 11], Elder Thornwood 261/261 {} [Thorn Barrage 10]
+R8.2 rift: play ra_mirrorshard -> eldritch sc=35.7
+R8.2 rift: play ra_riftshot -> e67 sc=14.1
+R8.2 rift: play ra_riftshot -> e67 sc=8.8
+R8.2 rift: play ra_shardfall -> e67 sc=6.0
+R8.2 acolyte: play ac2_choir sc=8.5
+R8.2 acolyte: play ac2_festering -> e67 sc=6.0
+R8.2 acolyte: play tentacleguard sc=3.4
+R8.2 acolyte: play clarity sc=1.3
+R8.3 -: STATE rift 44/62 b0 inc11, acolyte 61/61 b0 inc0 | Oakshield Sapling 54/77 {ice:4} [Branch Bash 11], Elder Thornwood 261/261 {} [Barkskin ]
+R8.3 rift: play ra_tracelines -> e67 sc=19.9
+R8.3 rift: play ra_inscribedbolt sc=21.9
+R8.3 rift: play ra_glyphbarrage -> e67 sc=17.0
+R8.3 rift: play ar_crouch sc=7.1
+R8.3 rift: play ra_measure sc=2.5
+R8.3 rift: play ra_riftshot -> e67 sc=16.1
+R8.3 acolyte: play corruptstrike -> e67 sc=23.5
+R8.3 acolyte: play eldritchbite -> e66 sc=12.3
+R8.3 acolyte: play voidgaze -> e66 sc=5.3
+R8.3 acolyte: play madwhisper -> e66 sc=1.6
+R8.3 acolyte: play ac2_ceaseless sc=0.5
+R8.4 -: STATE rift 40/62 b0 inc30, acolyte 61/61 b0 inc0 | Elder Thornwood 232/261 b37 {weak:2} [Root Smash 29]
+R8.4 rift: play ra_crystalward -> ranger sc=17.0
+R8.4 rift: play ar_crouch sc=11.8
+R8.4 rift: play ra_harmonic sc=1.0
+R8.4 acolyte: play ac2_mutterward -> ranger sc=12.4
+R8.4 acolyte: play abyssalward -> ranger sc=10.4
+R8.4 acolyte: play ac2_drone -> e66 sc=5.3
+R8.5 -: STATE rift 34/62 b0 inc7, acolyte 60/61 b0 inc7 | Elder Thornwood 232/261 {weak:1} [Thorn Barrage 10]
+R8.5 rift: play ra_mirrorshard -> eldritch sc=18.0
+R8.5 rift: play ra_inscribedbolt sc=14.3
+R8.5 rift: play ra_tracelines -> e66 sc=9.7
+R8.5 rift: play ra_crystalmend -> ranger sc=4.5
+R8.6 -: STATE rift 39/62 b0 inc0, acolyte 60/61 b0 inc0 | Elder Thornwood 220/261 {weak:1 mark:10} [Barkskin ]
+R8.6 rift: play ra_inscribedbolt sc=12.6
+R8.6 rift: play ra_tracelines -> e66 sc=9.7
+R8.6 rift: play ra_riftshot -> e66 sc=5.0
+R8.7 -: STATE rift 29/62 b0 inc39, acolyte 60/61 b0 inc0 | Elder Thornwood 187/261 b37 {weak:1 mark:20} [Root Smash 29]
+R8.7 rift: play ra_crystalmend -> ranger sc=12.1
+R8.7 rift: play ra_crystalward -> ranger sc=17.0
+R8.7 rift: play ar_crouch sc=24.5
+R8.7 rift: play ra_measure sc=0.6
+R8.8 -: STATE rift 14/62 b0 inc12, acolyte 60/61 b0 inc12 | Elder Thornwood 187/261 {mark:20} [Thorn Barrage 10]
+R8.8 rift: play ra_crystalward -> ranger sc=27.2
+R8.9 -: STATE rift 17/62 b0 inc0, acolyte 58/61 b0 inc0 | Elder Thornwood 187/261 {mark:20} [Barkskin ]
+R8.9 rift: play ra_crystalmend -> ranger sc=11.1
+R8.9 rift: play ra_tracelines -> e66 sc=5.7
+R8.10 -: STATE rift 22/62 b0 inc62, acolyte 58/61 b0 inc0 | Elder Thornwood 187/261 b37 {mark:30} [Root Smash 29]
+R8.10 rift: play ra_tracelines -> e66 sc=29.5
+R8.10 rift: play ra_inscribedbolt sc=12.9
+R8.10 rift: play ra_riftshot -> e66 sc=7.5
+R8.10 rift: play ar_crouch sc=1.6
+R8.10 rift: play ra_measure sc=0.6
+R8.10 rift: play ra_crystalward -> eldritch sc=1.5
+R8.11 -: STATE rift DEAD, acolyte 61/61 b0 inc13 | Elder Thornwood 187/261 {mark:40} [Thorn Barrage 10]
+R8.12 -: STATE rift DEAD, acolyte 48/61 b0 inc0 | Elder Thornwood 187/261 {mark:40} [Barkskin ]
+R8.13 -: STATE rift DEAD, acolyte 48/61 b0 inc67 | Elder Thornwood 187/261 b37 {mark:40} [Root Smash 29]

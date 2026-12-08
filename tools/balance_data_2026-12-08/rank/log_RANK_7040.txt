@@ -1,0 +1,466 @@
+R1.1 -: STATE knockout 60/60 b0 inc2, druid 68/68 b0 inc12 | Sun Cactus Mage 25/25 {} [Sun Bolt 10], Oasis Bloom 25/25 {} [Pollen Splash 4]
+R1.1 knockout: play ko_again sc=13.8
+R1.1 knockout: play handwraps sc=2.5
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 knockout: play grit sc=2.1
+R1.1 knockout: play ironjaw sc=1.8
+R1.1 druid: play thornwhip -> e23 sc=5.5
+R1.1 druid: play arcanepulse -> e23 sc=5.5
+R1.1 druid: play sp_bear -> mage sc=3.9
+R1.2 -: STATE knockout 58/60 b0 inc8, druid 58/68 b0 inc2 | Sun Cactus Mage 19/25 {} [Solar Flare 4], Oasis Bloom 25/25 {} [Thorn 5]
+R1.2 knockout: play ko_gloves [kF] sc=8.8
+R1.2 druid: play c3_snapjaws -> e23 sc=7.0
+R1.2 druid: play naturestouch -> mage sc=5.8
+R1.2 druid: play naturestouch -> mage sc=5.4
+R1.2 druid: play c3_fawnbless -> brawler sc=1.9
+R1.3 -: STATE knockout 54/61 b0 inc2, druid 65/68 b0 inc2 | Sun Cactus Mage 12/25 {} [Solar Flare 4]
+R1.3 knockout: play ko_again sc=18.9
+R1.3 knockout: play mouthguard sc=6.7
+R1.3 knockout: play handwraps sc=2.5
+R1.3 knockout: play ironjaw sc=1.8
+R1.3 druid: play arcanepulse -> e23 sc=6.0
+R1.3 druid: play sp_bear -> brawler sc=5.0
+R1.3 druid: play naturestouch -> mage sc=3.3
+R1.3 druid: play manabarrier -> mage sc=3.1
+R1.3 druid: play c3_fawnbless -> brawler sc=2.1
+R1.4 -: STATE knockout 61/61 b0 inc0, druid 67/68 b0 inc10 | Sun Cactus Mage 6/25 {} [Sun Bolt 10]
+R1.4 knockout: play ko_gloves [kF] sc=8.8
+R1.4 knockout: play grit sc=2.1
+R1.4 druid: play c3_snapjaws -> e23 sc=277.2
+R1.4 knockout: pick ko_skin
+R1.4 druid: pick spiritconduit
+R2.4 -: event arena n1 buttons 3 phase event
+R2.1 -: STATE knockout 61/61 b0 inc25, druid 67/68 b0 inc4 | Saguaro Brute 76/76 {} [Flurry 6], Needle Cactus 33/33 {} [Long Needle 12]
+R2.1 knockout: play ko_again sc=16.7
+R2.1 knockout: play grit sc=2.1
+R2.1 knockout: play mouthguard sc=3.1
+R2.1 druid: play c3_snapjaws -> e34 sc=6.5
+R2.1 druid: play sp_bear -> brawler sc=5.8
+R2.1 druid: play manabarrier -> brawler sc=3.1
+R2.2 -: STATE knockout 45/61 b0 inc25, druid 63/68 b0 inc0 | Saguaro Brute 76/76 {} [Flurry 6], Needle Cactus 26/33 {} [Needle Shot 12]
+R2.2 knockout: play mouthguard sc=17.1
+R2.2 knockout: play ironjaw sc=8.0
+R2.2 knockout: play ko_skin sc=5.8
+R2.2 druid: play naturestouch -> brawler sc=7.5
+R2.2 druid: play sp_bear -> brawler sc=5.8
+R2.2 druid: play c3_fawnbless -> brawler sc=5.3
+R2.2 druid: play c3_fawnbless -> mage sc=4.3
+R2.3 -: STATE knockout 52/62 b0 inc16, druid 67/68 b0 inc4 | Saguaro Brute 76/76 {} [Scimitar Cleave 15], Needle Cactus 26/33 {} [Long Needle 12]
+R2.3 knockout: play mouthguard sc=11.4
+R2.3 knockout: play ironjaw sc=1.8
+R2.3 druid: play c3_snapjaws -> e34 sc=7.0
+R2.3 druid: play naturestouch -> brawler sc=6.5
+R2.3 druid: play thornwhip -> e34 sc=6.0
+R2.3 druid: play arcanepulse -> e34 sc=6.0
+R2.3 druid: play sp_bear -> brawler sc=3.7
+R2.3 druid: play c3_fawnbless -> mage sc=1.2
+R2.4 -: STATE knockout 62/62 b0 inc15, druid 64/68 b0 inc0 | Saguaro Brute 76/76 {} [Flurry 6], Needle Cactus 7/33 {} [Needle Shot 12]
+R2.4 knockout: play ko_again sc=18.9
+R2.4 knockout: play ko_gloves [kF] sc=6.0
+R2.4 knockout: play handwraps sc=2.5
+R2.4 knockout: play grit sc=2.1
+R2.4 druid: play c3_fawnbless -> mage sc=4.2
+R2.4 druid: play sp_bear -> brawler sc=3.7
+R2.4 druid: play manabarrier -> brawler sc=3.3
+R2.5 -: STATE knockout 52/63 b0 inc16, druid 68/68 b0 inc0 | Saguaro Brute 46/76 {} [Scimitar Cleave 15], Needle Cactus 7/33 {} [Needle Shot 12]
+R2.5 knockout: play ko_gloves [kF] sc=8.8
+R2.5 knockout: play ironjaw sc=1.8
+R2.5 druid: play c3_fawnbless -> brawler sc=5.9
+R2.5 druid: play c3_fawnbless -> brawler sc=5.5
+R2.5 druid: play sp_bear -> brawler sc=3.8
+R2.5 druid: play manabarrier -> brawler sc=3.5
+R2.6 -: STATE knockout 48/63 b0 inc8, druid 68/68 b0 inc12 | Saguaro Brute 46/76 {} [Scimitar Cleave 15], Needle Cactus 7/33 {} [Long Needle 12]
+R2.6 knockout: play mouthguard sc=9.6
+R2.6 knockout: play handwraps sc=3.7
+R2.6 knockout: play grit sc=2.1
+R2.6 knockout: play ironjaw sc=1.8
+R2.6 druid: play c3_snapjaws -> e34 sc=14.3
+R2.6 druid: play naturestouch -> brawler sc=6.4
+R2.6 druid: play arcanepulse -> e33 sc=5.0
+R2.6 druid: play thornwhip -> e33 sc=5.0
+R2.6 druid: play sp_bear -> brawler sc=4.1
+R2.7 -: STATE knockout 54/64 b0 inc9, druid 66/68 b0 inc0 | Saguaro Brute 12/76 {} [Scimitar Cleave 15]
+R2.7 knockout: play ko_again sc=18.9
+R2.7 knockout: play ko_gloves [kF] sc=7.6
+R2.7 knockout: play ironjaw sc=1.3
+R2.7 druid: play naturestouch -> brawler sc=6.4
+R2.7 druid: play naturestouch -> brawler sc=6.0
+R2.7 druid: play sp_bear -> brawler sc=3.5
+R2.7 druid: play c3_fawnbless -> mage sc=2.1
+R2.8 knockout: pick ko_round2
+R2.8 druid: pick c3_grove
+R3.8 -: event oasis n1 buttons 5 phase event
+R3.8 -: event oasis n2 buttons 5 phase event
+R3.8 -: event oasis n3 buttons 4 phase event
+R3.8 -: event oasis n4 buttons 2 phase event
+R3.1 -: STATE knockout 64/64 b0 inc16, druid 68/68 b0 inc0 | Scarab Shieldback 74/74 {} [Click Taunt ], Scarab 18/18 {} [Pinch 5], Dust Djinn 29/29 {} [Whirl 11]
+R3.1 knockout: play ko_round2 sc=17.0
+R3.1 knockout: play ko_skin sc=5.8
+R3.1 knockout: play grit sc=2.1
+R3.1 druid: play c3_grove sc=4.7
+R3.1 druid: play sp_deer -> brawler sc=0.4
+R3.2 -: STATE knockout 56/64 b0 inc24, druid 68/68 b0 inc0 | Scarab Shieldback 74/74 b7 {etaunt:1} [Pinch 8], Scarab 18/18 {} [Pinch 5], Dust Djinn 29/29 {} [Whirl 11]
+R3.2 knockout: play mouthguard sc=15.9
+R3.2 knockout: play ko_again sc=11.1
+R3.2 druid: play c3_snapjaws -> e49 sc=4.9
+R3.2 druid: play arcanepulse -> e49 sc=6.0
+R3.2 druid: play sp_deer -> brawler sc=4.5
+R3.2 druid: play callwolf sc=3.5
+R3.2 druid: play sp_wolf -> e49 sc=20.9
+R3.3 -: STATE knockout 52/65 b0 inc17, druid 68/68 b0 inc0 | Scarab Shieldback 14/74 {} [Carapace ], Scarab 18/18 {} [Frenzied Bite 2], Dust Djinn 29/29 {} [Whirl 11]
+R3.3 knockout: play mouthguard sc=11.2
+R3.3 knockout: play ironjaw sc=7.3
+R3.3 knockout: play grit sc=4.8
+R3.3 knockout: play handwraps sc=2.5
+R3.3 druid: play thornwhip -> e50 sc=12.9
+R3.3 druid: play sp_wolf -> e50 sc=21.9
+R3.3 druid: play naturestouch -> brawler sc=6.2
+R3.3 druid: play manabarrier -> brawler sc=4.3
+R3.4 -: STATE knockout 63/66 b0 inc15, druid 68/68 b0 inc4 | Scarab Shieldback 14/74 b10 {bulwark:25} [Horn Charge 12], Scarab 18/18 {} [Pinch 5], Dust Djinn 4/29 {} [Sand Splash 7]
+R3.4 knockout: play ko_round2 sc=18.7
+R3.4 knockout: play ko_again sc=14.3
+R3.4 druid: play c3_snapjaws -> e50 sc=47.8
+R3.4 druid: play sp_wolf -> e49 sc=10.7
+R3.4 druid: play naturestouch -> brawler sc=3.4
+R3.5 -: STATE knockout 64/67 b0 inc0, druid 68/68 b0 inc9 | Scarab Shieldback 2/74 {} [Pinch 8]
+R3.5 knockout: play provoke sc=6.6
+R3.5 knockout: play mouthguard sc=3.3
+R3.5 knockout: play grit sc=2.1
+R3.5 druid: play sp_wolf -> e49 sc=139.0
+R3.5 knockout: pick ko_focus
+R3.5 druid: pick c3_grove
+R4.1 -: STATE knockout 67/67 b0 inc0, druid 68/68 b0 inc16 | Scorpion Stinger 46/46 {} [Impaling Sting 14], Scarab Caller 43/43 {} [Call Scarab ]
+R4.1 knockout: play ko_round2 sc=14.6
+R4.1 knockout: play handwraps sc=2.5
+R4.1 druid: play sp_wolf -> e63 sc=26.5
+R4.1 druid: play manabarrier -> mage sc=7.1
+R4.2 -: STATE knockout 67/67 b0 inc31, druid 63/68 b0 inc6 | Scarab 31/31 {c3summon:1} [Pinch 7], Scorpion Stinger 44/46 {} [Tail Strike 15], Scarab Caller 43/43 {} [Dung Bomb 5]
+R4.2 knockout: play ko_gloves [kG] sc=11.4
+R4.2 knockout: play ironjaw sc=10.0
+R4.2 knockout: play ko_focus -> e65 sc=7.8
+R4.2 knockout: play grit sc=6.0
+R4.2 druid: play thornwhip -> e63 sc=14.5
+R4.2 druid: play sp_wolf -> e62 sc=15.7
+R4.2 druid: play c3_fawnbless -> mage sc=4.5
+R4.2 druid: play spiritconduit sc=4.2
+R4.3 -: STATE knockout 61/68 b0 inc14, druid 67/68 b0 inc3 | Scorpion Stinger 38/46 {} [Barb Rain 4], Scarab Caller 41/43 {} [Mandible 12]
+R4.3 knockout: play ko_again sc=16.7
+R4.3 knockout: play mouthguard sc=10.1
+R4.3 druid: play thornwhip -> e62 sc=13.3
+R4.3 druid: play c3_snapjaws -> e62 sc=18.0
+R4.3 druid: play sp_wolf -> e63 sc=14.4
+R4.3 druid: play arcanepulse -> e62 sc=11.0
+R4.3 druid: play manabarrier -> brawler sc=4.3
+R4.3 druid: play c3_fawnbless -> brawler sc=2.3
+R4.4 -: STATE knockout 66/69 b0 inc2, druid 64/68 b0 inc6 | Scorpion Stinger 7/46 {} [Barb Rain 4], Scarab Caller 6/43 {} [Call Scarab ]
+R4.4 knockout: play ko_round2 sc=16.6
+R4.4 knockout: play mouthguard sc=3.1
+R4.4 knockout: play grit sc=2.1
+R4.4 druid: play sp_wolf -> e63 sc=21.7
+R4.4 druid: play naturestouch -> mage sc=4.5
+R4.5 -: STATE knockout 69/69 b0 inc18, druid 64/68 b0 inc18 | Scarab 31/31 {c3summon:1} [Frenzied Bite 3], Scorpion Stinger 5/46 {} [Impaling Sting 14], Scarab Caller 6/43 {} [Mandible 12]
+R4.5 knockout: play ko_gloves [kF] sc=8.8
+R4.5 knockout: play ironjaw sc=6.8
+R4.5 knockout: play grit sc=2.1
+R4.5 druid: play arcanepulse -> e62 sc=53.1
+R4.5 druid: play sp_wolf -> e63 sc=29.4
+R4.5 druid: play c3_fawnbless -> mage sc=4.9
+R4.6 -: STATE knockout 70/70 b0 inc9, druid 56/68 b0 inc9 | Scorpion Stinger 3/46 {} [Impaling Sting 14]
+R4.6 knockout: play ko_again sc=18.4
+R4.6 knockout: play ko_focus -> e63 sc=4.6
+R4.6 knockout: play handwraps sc=2.5
+R4.6 druid: play c3_snapjaws -> e63 sc=325.5
+R4.6 knockout: pick ko_again
+R4.6 druid: pick spiderswarm
+R5.1 -: STATE knockout 70/70 b0 inc54, druid 56/68 b0 inc27 | Mirage Djinn 169/169 {intangible:1} [Sandstorm Curse 18], Mirage Djinn 169/169 {intangible:1} [Sandstorm Curse 18], Mirage Djinn 169/169 {intangible:1} [Sandstorm Curse 18]
+R5.1 knockout: play ko_round2 sc=20.5
+R5.1 knockout: play provoke sc=10.4
+R5.1 druid: play c3_snapjaws -> e78 sc=266.0
+R5.1 druid: play thornwhip -> e77 sc=253.9
+R5.1 druid: play manabarrier -> mage sc=6.8
+R5.1 druid: play c3_grove sc=4.6
+R5.1 druid: play sp_deer -> mage sc=4.0
+R5.2 -: STATE knockout 57/70 b0 inc0, druid 58/68 b0 inc96 | Mirage Djinn 169/169 b11 {intangible:1} [Mirage Strike 32], Mirage Djinn 169/169 b11 {intangible:1} [Mirage Strike 32], Mirage Djinn 169/169 b11 {intangible:1} [Mirage Strike 32]
+R5.2 knockout: play ko_again sc=15.1
+R5.2 knockout: play mouthguard sc=5.8
+R5.2 knockout: play grit sc=2.1
+R5.2 druid: play c3_grove sc=5.2
+R5.2 druid: play naturestouch -> brawler sc=5.0
+R5.2 druid: play sp_deer -> brawler sc=3.5
+R5.2 druid: play callwolf sc=1.8
+R5.2 druid: play sp_wolf -> e81 sc=251.1
+R5.2 druid: play c3_fawnbless -> mage sc=11.7
+R5.3 -: STATE knockout 71/71 b0 inc34, druid 30/68 b0 inc44 | Mirage Djinn 169/169 {intangible:1} [Sand Blast 11], Mirage Djinn 169/169 {intangible:1} [Sand Blast 11]
+R5.3 knockout: play ko_again sc=16.7
+R5.3 knockout: play ironjaw sc=12.2
+R5.3 druid: play spiderswarm sc=341.6
+R5.3 druid: play sp_wolf -> e80 sc=330.8
+R5.3 druid: play c3_grove sc=46.6
+R5.3 druid: play spiritconduit sc=5.8
+R5.3 druid: play sp_deer -> brawler sc=0.4
+R5.4 -: STATE knockout 67/72 b0 inc6, druid 18/68 b0 inc20 | Mirage Djinn 134/169 {poison:1} [Sandstorm Curse 18]
+R5.4 knockout: play ko_again sc=18.4
+R5.4 knockout: play ko_round2 sc=13.2
+R5.4 druid: play naturestouch -> mage sc=46.1
+R5.4 druid: play manabarrier -> mage sc=22.9
+R5.4 druid: play sp_deer -> mage sc=8.2
+R5.4 druid: play c3_snapjaws -> e76 sc=5.3
+R5.4 druid: play arcanepulse -> e76 sc=4.3
+R5.4 druid: play callwolf sc=3.4
+R5.4 druid: play sp_wolf -> e76 sc=23.9
+R5.4 druid: play sp_wolf -> e76 sc=9.8
+R5.5 -: STATE knockout 69/73 b0 inc0, druid 26/68 b0 inc69 | Mirage Djinn 49/169 b11 {weak:1 intangible:1} [Mirage Strike 32], Mirage Djinn 49/169 b11 {weak:1 intangible:1} [Mirage Strike 32], Mirage Djinn 49/169 b11 {weak:1 intangible:1} [Mirage Strike 32]
+R5.5 knockout: play provoke sc=89.3
+R5.5 knockout: play ko_round2 sc=12.1
+R5.5 knockout: play grit sc=11.8
+R5.5 druid: play sp_wolf -> e90 sc=109.3
+R5.5 druid: play thornwhip -> e89 sc=102.2
+R5.5 druid: play c3_grove sc=9.8
+R5.5 druid: play sp_deer -> mage sc=13.0
+R5.5 druid: play c3_fawnbless -> brawler sc=3.2
+R5.6 -: STATE knockout 61/73 b0 inc14, druid 33/68 b0 inc24 | Mirage Djinn 37/169 {} [Sand Blast 11]
+R5.6 knockout: play ko_again sc=16.7
+R5.6 knockout: play mouthguard sc=9.3
+R5.6 druid: play naturestouch -> mage sc=20.7
+R5.6 druid: play manabarrier -> mage sc=10.6
+R5.6 druid: play c3_fawnbless -> mage sc=7.8
+R5.6 druid: play sp_deer -> mage sc=6.0
+R5.6 druid: play c3_snapjaws -> e76 sc=3.0
+R5.6 druid: play callwolf sc=1.8
+R5.6 druid: play sp_wolf -> e76 sc=25.4
+R5.7 -: STATE knockout 65/73 b0 inc11, druid 46/68 b0 inc11 | Mirage Djinn 4/169 {} [Sandstorm Curse 18]
+R5.7 knockout: play ko_again sc=16.7
+R5.7 knockout: play mouthguard sc=6.2
+R5.7 druid: play spiderswarm sc=343.0
+R5.7 knockout: pick ko_feint
+R5.7 druid: pick c3_cocoon
+R6.7 druid: buy c3_howlrush
+R7.7 -: event anomaly n1 buttons 1 phase event
+R7.7 -: event anomaly n2 buttons 60 phase event
+R7.7 -: event anomaly n3 buttons 60 phase event
+R7.7 -: event anomaly n4 buttons 59 phase event
+R7.7 -: event anomaly n5 buttons 44 phase event
+R7.7 -: event anomaly n6 buttons 44 phase event
+R7.7 -: event anomaly n7 buttons 44 phase event
+R7.7 -: event anomaly n8 buttons 44 phase event
+R7.7 -: event anomaly n9 buttons 29 phase event
+R7.7 -: event anomaly n10 buttons 29 phase event
+R7.7 -: event anomaly n11 buttons 28 phase event
+R7.7 -: event anomaly n12 buttons 27 phase event
+R7.7 -: event anomaly n13 buttons 27 phase event
+R7.7 -: event anomaly n14 buttons 27 phase event
+R7.7 -: event anomaly n15 buttons 27 phase event
+R7.7 -: event anomaly n16 buttons 25 phase event
+R7.7 -: event anomaly n17 buttons 23 phase event
+R7.7 -: event anomaly n18 buttons 23 phase event
+R7.7 -: event anomaly n19 buttons 23 phase event
+R7.7 -: event anomaly n20 buttons 23 phase event
+R7.7 -: event anomaly n21 buttons 22 phase event
+R7.7 -: event anomaly n22 buttons 22 phase event
+R7.7 -: event anomaly n23 buttons 22 phase event
+R7.7 -: event anomaly n24 buttons 21 phase event
+R7.7 -: event anomaly n25 buttons 20 phase event
+R7.7 -: event anomaly n26 buttons 19 phase event
+R7.7 -: event anomaly n27 buttons 19 phase event
+R7.7 -: event anomaly n28 buttons 19 phase event
+R7.7 -: event anomaly n29 buttons 18 phase event
+R7.7 -: event anomaly n30 buttons 17 phase event
+R7.7 -: event anomaly n31 buttons 16 phase event
+R7.7 -: event anomaly n32 buttons 15 phase event
+R7.7 -: event anomaly n33 buttons 15 phase event
+R7.7 -: event anomaly n34 buttons 14 phase event
+R7.7 -: event anomaly n35 buttons 14 phase event
+R7.7 -: event anomaly n36 buttons 14 phase event
+R7.7 -: event anomaly n37 buttons 12 phase event
+R7.7 -: event anomaly n38 buttons 12 phase event
+R7.7 -: event anomaly n39 buttons 12 phase event
+R7.7 -: event anomaly n40 buttons 12 phase event
+R8.7 knockout: upgrade ko_granite
+R9.7 -: event forge n1 buttons 1 phase event
+R9.7 -: event forge n2 buttons 30 phase event
+R9.7 -: event forge n3 buttons 30 phase event
+R9.7 -: event forge n4 buttons 29 phase event
+R9.7 -: event forge n5 buttons 29 phase event
+R9.7 -: event forge n6 buttons 28 phase event
+R9.7 -: event forge n7 buttons 28 phase event
+R9.7 -: event forge n8 buttons 27 phase event
+R9.7 -: event forge n9 buttons 27 phase event
+R9.7 -: event forge n10 buttons 27 phase event
+R9.7 -: event forge n11 buttons 27 phase event
+R9.7 -: event forge n12 buttons 27 phase event
+R9.7 -: event forge n13 buttons 26 phase event
+R9.7 -: event forge n14 buttons 26 phase event
+R9.7 -: event forge n15 buttons 26 phase event
+R9.7 -: event forge n16 buttons 24 phase event
+R9.7 -: event forge n17 buttons 24 phase event
+R9.7 -: event forge n18 buttons 24 phase event
+R9.7 -: event forge n19 buttons 23 phase event
+R9.7 -: event forge n20 buttons 22 phase event
+R9.7 -: event forge n21 buttons 20 phase event
+R9.7 -: event forge n22 buttons 19 phase event
+R9.7 -: event forge n23 buttons 19 phase event
+R9.7 -: event forge n24 buttons 19 phase event
+R9.7 -: event forge n25 buttons 18 phase event
+R9.7 -: event forge n26 buttons 17 phase event
+R9.7 -: event forge n27 buttons 16 phase event
+R9.7 -: event forge n28 buttons 15 phase event
+R9.7 -: event forge n29 buttons 15 phase event
+R9.7 -: event forge n30 buttons 15 phase event
+R9.7 -: event forge n31 buttons 15 phase event
+R9.7 -: event forge n32 buttons 15 phase event
+R9.7 -: event forge n33 buttons 13 phase event
+R9.7 -: event forge n34 buttons 13 phase event
+R9.7 -: event forge n35 buttons 13 phase event
+R9.7 -: event forge n36 buttons 13 phase event
+R9.7 -: event forge n37 buttons 12 phase event
+R9.7 -: event forge n38 buttons 12 phase event
+R9.7 -: event forge n39 buttons 12 phase event
+R9.7 -: event forge n40 buttons 11 phase event
+R10.1 -: STATE knockout 70/73 b0 inc4, druid 66/68 b0 inc2 | Needle Cactus 40/40 {} [Needle Spray 4], Khepri, the Sun Devourer 357/357 {sundial:1} [Rising Sun ]
+R10.1 knockout: play ko_again sc=16.7
+R10.1 knockout: play ko_granite sc=5.2
+R10.1 druid: play sp_wolf -> e110 sc=9.0
+R10.1 druid: play c3_snapjaws -> e110 sc=13.0
+R10.1 druid: play manabarrier -> brawler sc=3.5
+R10.1 druid: play c3_fawnbless -> brawler sc=1.5
+R10.1 druid: play naturestouch -> mage sc=0.5
+R10.2 -: STATE knockout 73/73 b0 inc39, druid 66/68 b0 inc23 | Needle Cactus 29/40 {} [Needle Spray 4], Khepri, the Sun Devourer 357/357 b39 {sundial:1 sunRad:2} [Solar Beam 37]
+R10.2 knockout: play ko_gloves [kG] sc=28.2
+R10.2 knockout: play provoke sc=10.1
+R10.2 druid: play sp_wolf -> e109 sc=56.2
+R10.2 druid: play spiderswarm sc=24.2
+R10.2 druid: play c3_fawnbless -> mage sc=2.1
+R10.3 -: STATE knockout 57/73 b0 inc19, druid 66/68 b0 inc31 | Needle Cactus 17/40 {poison:1} [Long Needle 14], Khepri, the Sun Devourer 355/357 {sundial:1 sunRad:3 poison:1} [Sun Flare 24]
+R10.3 knockout: play mouthguard sc=13.4
+R10.3 knockout: play ko_round2 sc=8.6
+R10.3 knockout: play grit sc=5.5
+R10.3 druid: play thornwhip -> e109 sc=26.9
+R10.3 druid: play c3_howlrush sc=30.3
+R10.3 druid: play sp_wolf -> e110 sc=24.2
+R10.3 druid: play naturestouch -> brawler sc=7.2
+R10.4 -: STATE knockout 61/74 b0 inc21, druid 48/68 b0 inc8 | Needle Cactus 4/40 {} [Long Needle 14], Khepri, the Sun Devourer 291/357 {sundial:1 sunRad:3 poison:4} [Sunset 24]
+R10.4 knockout: play sturdybody sc=14.1
+R10.4 knockout: play ko_again sc=11.1
+R10.4 druid: play spiderswarm sc=88.9
+R10.4 druid: play c3_howlrush sc=80.6
+R10.4 druid: play sp_wolf -> e109 sc=28.6
+R10.4 druid: play naturestouch -> mage sc=7.2
+R10.4 druid: play c3_omen sc=1.2
+R10.5 -: STATE knockout 65/75 b0 inc30, druid 53/68 b0 inc0 | Sun-Roller 21/21 {c3summon:1 sunless:1} [Frenzied Bite 2], Sun-Roller 19/19 {c3summon:1 sunless:1} [Shell ], Khepri, the Sun Devourer 238/357 {sundial:1} [Emerge 43]
+R10.5 knockout: play ko_again sc=16.7
+R10.5 knockout: play sturdybody sc=12.9
+R10.5 druid: play thornwhip -> e109 sc=47.4
+R10.5 druid: play c3_snapjaws -> e109 sc=18.0
+R10.5 druid: play sp_wolf -> e115 sc=15.4
+R10.5 druid: play c3_fawnbless -> brawler sc=5.0
+R10.5 druid: play manabarrier -> brawler sc=3.9
+R10.6 -: STATE knockout 72/76 b0 inc29, druid 53/68 b0 inc21 | Sun-Roller 18/21 {c3summon:1} [Pinch 6], Sun-Roller 19/19 b5 {c3summon:1} [Pinch 6], Khepri, the Sun Devourer 191/357 {sundial:1 sunRad:2 poison:4} [Solar Beam 37]
+R10.6 knockout: play ko_again sc=16.7
+R10.6 knockout: play mouthguard sc=9.2
+R10.6 druid: play sp_wolf -> e109 sc=66.3
+R10.6 druid: play naturestouch -> mage sc=7.3
+R10.6 druid: play c3_fawnbless -> mage sc=5.5
+R10.6 druid: play c3_fawnbless -> mage sc=5.2
+R10.6 druid: play spiritconduit sc=4.3
+R10.7 -: STATE knockout 61/76 b0 inc25, druid 66/68 b0 inc29 | Sun-Roller 18/21 {c3summon:1} [Pinch 6], Sun-Roller 19/19 {c3summon:1} [Frenzied Bite 2], Khepri, the Sun Devourer 185/357 {sundial:1 sunRad:3 poison:3} [Sun Flare 24]
+R10.7 knockout: play ko_round2 sc=11.4
+R10.7 knockout: play grit sc=5.5
+R10.7 knockout: play ko_skin sc=1.8
+R10.7 druid: play thornwhip -> e109 sc=62.7
+R10.7 druid: play c3_howlrush sc=33.1
+R10.7 druid: play c3_snapjaws -> e109 sc=18.0
+R10.7 druid: play sp_wolf -> e116 sc=14.9
+R10.7 druid: play naturestouch -> brawler sc=7.9
+R10.7 druid: play c3_omen sc=1.2
+R10.8 -: STATE knockout 58/76 b0 inc40, druid 32/68 b0 inc0 | Sun-Roller 13/21 {c3summon:1} [Frenzied Bite 2], Sun-Roller 7/19 {c3summon:1} [Pinch 6], Khepri, the Sun Devourer 134/357 {sundial:1 eclipse:3 corona:3 poison:4} [Umbral Bite 47]
+R10.8 knockout: play sturdybody sc=24.1
+R10.8 knockout: play ko_again sc=14.3
+R10.8 druid: play sp_wolf -> e109 sc=54.8
+R10.8 druid: play spiderswarm sc=39.7
+R10.8 druid: play calldeer sc=6.3
+R10.8 druid: play sp_deer -> brawler sc=4.8
+R10.8 druid: play sp_deer -> brawler sc=4.6
+R10.8 druid: play manabarrier -> brawler sc=4.4
+R10.8 druid: play c3_omen sc=1.2
+R10.8 druid: play c3_grove sc=4.0
+R10.9 -: STATE knockout 63/76 b0 inc19, druid 31/68 b0 inc25 | Sun-Roller 7/19 {c3summon:1} [Frenzied Bite 2], Khepri, the Sun Devourer 128/357 {sundial:1 eclipse:3 corona:2 poison:3} [Black Corona 18]
+R10.9 knockout: play sturdybody sc=13.6
+R10.9 knockout: play mouthguard sc=9.7
+R10.9 druid: play c3_grove sc=44.1
+R10.9 druid: play c3_snapjaws -> e116 sc=17.5
+R10.9 druid: play naturestouch -> brawler sc=6.2
+R10.9 druid: play sp_deer -> brawler sc=2.5
+R10.10 -: STATE knockout 76/76 b0 inc30, druid 15/68 b0 inc60 | Khepri, the Sun Devourer 141/357 {sundial:1 eclipse:3 corona:1 poison:2} [Devour the Sun 43]
+R10.10 knockout: play ko_round2 sc=12.6
+R10.10 knockout: play ko_again sc=6.3
+R10.10 druid: play c3_howlrush sc=9.0
+R10.10 druid: play c3_grove sc=7.2
+R10.10 druid: play c3_snapjaws -> e109 sc=6.5
+R10.10 druid: play thornwhip -> e109 sc=4.3
+R10.10 druid: play sp_deer -> mage sc=4.2
+R10.10 druid: play naturestouch -> mage sc=11.8
+R10.11 -: STATE knockout 76/76 b0 inc33, druid 31/68 b0 inc0 | Khepri, the Sun Devourer 29/357 {sundial:1 eclipse:3 corona:3 poison:9} [Umbral Bite 47]
+R10.11 knockout: play ko_again sc=16.7
+R10.11 knockout: play sturdybody sc=11.3
+R10.11 knockout: play grit sc=4.0
+R10.11 druid: play spiderswarm sc=19.8
+R10.11 druid: play manabarrier -> brawler sc=4.2
+R10.11 druid: play sp_deer -> brawler sc=0.4
+R10.11 knockout: pick ko_megaton
+R10.11 druid: pick weboflife
+R11.1 -: STATE knockout 76/76 b0 inc35, druid 68/68 b0 inc20 | Bramblefist Vine 78/78 {} [Twin Lash 12], Pinecone Sniper 42/42 {} [Pinecone Shot 18], Thistle Sorcerer 48/48 {overgrown:1} [Barbed Bolt 18], Mother Fern 56/56 {} [Sprout Call ]
+R11.1 knockout: play ko_megaton sc=17.1
+R11.1 druid: play c3_howlrush sc=39.9
+R11.1 druid: play sp_wolf -> e132 sc=30.4
+R11.1 druid: play spiritconduit sc=1.7
+R11.2 -: STATE knockout 62/77 b0 inc36, druid 52/68 b0 inc22 | Pinecone Sniper 32/42 {} [Needle Pierce 16], Thistle Sorcerer 38/48 {overgrown:1} [Thistle Storm 9], Mother Fern 46/56 b11 {} [Frond Lash 7], Sprout 25/25 {c3summon:1} [Nibble 10]
+R11.2 knockout: play sturdybody sc=25.6
+R11.2 knockout: play ko_round2 sc=17.9
+R11.2 knockout: play grit sc=3.6
+R11.2 druid: play sp_wolf -> e133 sc=31.6
+R11.2 druid: play c3_snapjaws -> e133 sc=18.0
+R11.2 druid: play naturestouch -> mage sc=7.6
+R11.2 druid: play c3_fawnbless -> mage sc=5.5
+R11.3 -: STATE knockout 47/77 b0 inc27, druid 41/68 b0 inc20 | Pinecone Sniper 12/42 {} [Pinecone Shot 18], Thistle Sorcerer 38/48 {overgrown:1} [Barbed Bolt 18], Mother Fern 46/56 {} [Spore Bolt 15], Sprout 25/25 {c3summon:1} [Leafguard ]
+R11.3 knockout: play mouthguard sc=23.7
+R11.3 knockout: play ko_focus -> e133 sc=5.8
+R11.3 knockout: play ko_granite sc=1.2
+R11.3 druid: play spiderswarm sc=46.9
+R11.3 druid: play thornwhip -> e131 sc=37.2
+R11.3 druid: play sp_wolf -> e133 sc=20.8
+R11.3 druid: play naturestouch -> mage sc=10.2
+R11.3 druid: play weboflife sc=2.0
+R11.4 -: STATE knockout 49/78 b0 inc17, druid 34/68 b0 inc18 | Thistle Sorcerer 20/48 b9 {overgrown:1 poison:1} [Thistle Storm 9], Mother Fern 46/56 {} [Frond Lash 7], Sprout 13/25 {c3summon:1 poison:1} [Sap Mend ]
+R11.4 knockout: play sturdybody sc=22.4
+R11.4 knockout: play ko_again sc=14.3
+R11.4 druid: play thornwhip -> e131 sc=39.1
+R11.4 druid: play c3_howlrush sc=38.7
+R11.4 druid: play c3_snapjaws -> e131 sc=30.2
+R11.4 druid: play sp_wolf -> e130 sc=23.3
+R11.4 druid: play manabarrier -> mage sc=6.1
+R11.4 knockout: pick curfew
+R11.4 druid: skip reward c3_illomen,arcanefocus,calldeer
+R12.4 -: event altar n1 buttons 6 phase event
+R12.4 -: event altar n2 buttons 5 phase event
+R12.4 -: event altar n3 buttons 5 phase event
+R12.4 -: event altar n4 buttons 5 phase event
+R12.4 -: event altar n5 buttons 5 phase event
+R13.4 -: event hunt n1 buttons 4 phase event
+R13.1 -: STATE knockout 57/79 b0 inc0, druid 34/68 b0 inc74 | Thorn Stalker 50/50 {} [Backstab 20], Thorn Stalker 53/53 {overgrown:1} [Backstab 20], Thorn Stalker 50/50 {} [Backstab 20]
+R13.1 knockout: play mouthguard sc=8.7
+R13.1 knockout: play mouthguard sc=5.9
+R13.1 druid: play spiderswarm sc=35.8
+R13.1 druid: play thornwhip -> e144 sc=28.4
+R13.1 druid: play c3_snapjaws -> e144 sc=22.3
+R13.1 druid: play sp_wolf -> e143 sc=19.1
+R13.1 druid: play c3_fawnbless -> brawler sc=2.9
+R13.2 -: STATE knockout 63/79 b0 inc65, druid DEAD | Thorn Stalker 32/50 {poison:1} [Poison Barb 13], Thorn Stalker 41/53 {overgrown:1} [Backstab 20], Thorn Stalker 9/50 {} [Twin Thorns 12]
+R13.2 knockout: play ko_gloves [kG] sc=94.6
+R13.2 knockout: play ko_round2 sc=17.7
+R13.3 -: STATE knockout 28/80 b0 inc46, druid DEAD | Thorn Stalker 31/50 {} [Twin Thorns 12], Thorn Stalker 15/53 {overgrown:1 poison:4} [Fade into Leaves ], Thorn Stalker 9/50 {} [Backstab 20]
+R13.3 knockout: play ko_megaton sc=17.9
+R13.3 knockout: play grit sc=8.5
+R13.4 -: STATE knockout 25/81 b0 inc48, druid DEAD | Thorn Stalker 14/53 b9 {overgrown:1 poison:3 intangible:1} [Backstab 20], Thorn Stalker 9/50 {} [Backstab 20]
+R13.4 knockout: play ko_again sc=18.4
+R13.4 knockout: play provoke sc=13.1
+R13.4 knockout: play grit sc=13.6

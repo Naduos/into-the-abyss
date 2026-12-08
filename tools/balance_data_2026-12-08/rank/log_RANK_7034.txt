@@ -1,0 +1,394 @@
+R1.1 -: STATE gladiator 70/70 b0 inc3, melody 60/60 b0 inc14 | Steam Harpooner 32/32 {} [Chain Harpoon 8], Smog Weaver 30/30 {} [Soot Splash 4]
+R1.1 gladiator: play gcounterattack -> e21 sc=9.1
+R1.1 gladiator: play gdefstance sc=6.0
+R1.1 gladiator: play gshieldbash -> e21 sc=12.2
+R1.1 gladiator: play gquickjab -> e21 sc=39.6
+R1.1 melody: play sgwarmsound sc=7.1
+R1.1 melody: play sgcue -> knight sc=4.7
+R1.1 melody: play sgpeptalk -> singer sc=4.6
+R1.2 -: STATE gladiator 66/70 b0 inc0, melody 60/60 b0 inc8 | Smog Weaver 28/30 {} [Gas Jet 7]
+R1.2 gladiator: play gcrowdfav sc=8.2
+R1.2 gladiator: play gshieldup sc=0.7
+R1.2 gladiator: play gcounterattack -> e22 sc=4.4
+R1.2 gladiator: play gcounterattack -> e22 sc=281.0
+R1.2 gladiator: pick gshieldstrike
+R1.2 melody: pick sgbacking
+R2.1 -: STATE gladiator 66/70 b0 inc12, melody 60/60 b0 inc0 | Gatehouse Automaton 72/72 {} [Portcullis Slam 10], Rust Alchemist 30/30 {} [Corroding Mist ]
+R2.1 gladiator: play gshieldup sc=12.3
+R2.1 gladiator: play gcounterattack -> e30 sc=15.9
+R2.1 gladiator: play gcrowdfav sc=6.5
+R2.1 gladiator: play gshieldup sc=4.2
+R2.1 melody: play sgcue -> knight sc=4.7
+R2.1 melody: play sghum -> knight sc=4.2
+R2.1 melody: play sgcleansing -> knight sc=1.6
+R2.1 melody: play sgpeptalk -> knight sc=5.1
+R2.1 melody: play sgprelude -> knight sc=1.0
+R2.2 -: STATE gladiator 66/70 b0 inc0, melody 60/60 b0 inc0 | Gatehouse Automaton 50/72 {} [Shutters Down ], Rust Alchemist 30/30 {} [Corroding Mist ]
+R2.2 gladiator: play gcounterattack -> e29 sc=26.6
+R2.2 gladiator: play gcounterattack -> e30 sc=7.9
+R2.2 gladiator: play gshieldbash -> e30 sc=4.4
+R2.2 melody: play sgcue -> knight sc=4.7
+R2.2 melody: play sgbacking sc=3.9
+R2.3 -: STATE gladiator 70/70 b0 inc0, melody 60/60 b0 inc0 | Gatehouse Automaton 34/72 b12 {} [Shutters Down ]
+R2.3 gladiator: play gshieldbash -> e30 sc=4.3
+R2.3 gladiator: play gquickjab -> e30 sc=3.1
+R2.3 melody: play sgcue -> knight sc=3.0
+R2.3 melody: play sgcleansing -> knight sc=1.7
+R2.3 melody: play sgpeptalk -> knight sc=2.0
+R2.3 melody: play sgprelude -> knight sc=0.5
+R2.4 -: STATE gladiator 66/70 b0 inc13, melody 60/60 b0 inc0 | Gatehouse Automaton 30/72 b12 {} [Portcullis Slam 10]
+R2.4 gladiator: play gcrowdfav sc=8.2
+R2.4 gladiator: play gcounterattack -> e30 sc=4.1
+R2.4 gladiator: play gcounterattack -> e30 sc=10.1
+R2.4 gladiator: play gcounterattack -> e30 sc=9.1
+R2.4 melody: play sgwarmsound sc=6.9
+R2.4 melody: play sgsoftchord -> knight sc=5.1
+R2.4 melody: play sgpeptalk -> knight sc=4.6
+R2.4 melody: play sgcue -> knight sc=3.5
+R2.4 melody: play sgsoftchord -> knight sc=1.3
+R2.5 -: STATE gladiator 66/70 b0 inc0, melody 60/60 b0 inc0 | Gatehouse Automaton 3/72 {} [Shutters Down ]
+R2.5 gladiator: play gcounterattack -> e30 sc=260.8
+R2.5 gladiator: pick garenadom
+R2.5 melody: pick sgsmallnote
+R3.5 -: event pawn n1 buttons 4 phase event
+R3.5 -: event pawn n2 buttons 15 phase event
+R3.5 -: event pawn n3 buttons 13 phase event
+R3.5 -: event pawn n4 buttons 13 phase event
+R4.5 -: event arena n1 buttons 3 phase event
+R4.1 -: STATE gladiator 66/70 b0 inc7, melody 60/60 b0 inc4 | Boiler Imp 43/43 {} [Pressure Valve ], Steam Medic 51/51 {} [Bellows Puff 6]
+R4.1 gladiator: play gdefstance sc=11.7
+R4.1 gladiator: play gcounterattack -> e41 sc=17.1
+R4.1 gladiator: play gshieldbash -> e41 sc=11.0
+R4.1 gladiator: play gcrowdfav sc=6.5
+R4.1 melody: play sgprelude -> singer sc=5.6
+R4.1 melody: play sgcue -> knight sc=4.7
+R4.1 melody: play sghum -> knight sc=4.2
+R4.1 melody: play sgsoftchord -> singer sc=2.1
+R4.2 -: STATE gladiator 66/70 b0 inc7, melody 60/60 b0 inc7 | Boiler Imp 8/43 b10 {} [Scald 6], Steam Medic 51/51 {} [Warm Steam ]
+R4.2 gladiator: play gcounterattack -> e41 sc=44.0
+R4.2 gladiator: play gcounterattack -> e40 sc=7.9
+R4.2 gladiator: play gquickjab -> e40 sc=4.3
+R4.2 gladiator: play garenadom sc=1.1
+R4.2 melody: play sgpeptalk -> knight sc=5.1
+R4.2 melody: play sgcue -> knight sc=4.7
+R4.2 melody: play sgsmallnote -> knight sc=4.5
+R4.3 -: STATE gladiator 70/70 b0 inc7, melody 60/60 b0 inc4 | Steam Medic 43/51 {taunted:1} [Bellows Puff 6]
+R4.3 gladiator: play gcounterattack -> e40 sc=14.8
+R4.3 gladiator: play gdefstance sc=11.3
+R4.3 gladiator: play gshieldbash -> e40 sc=291.7
+R4.3 gladiator: pick gpeople
+R4.3 melody: pick sglullaby
+R5.1 -: STATE gladiator 70/70 b0 inc16, melody 60/60 b0 inc16 | Tick 122/122 {inSync:1} [Pincer 16], Tock 122/122 {inSync:1} [Pincer 16]
+R5.1 gladiator: play gdefstance sc=15.4
+R5.1 gladiator: play gcounterattack -> e49 sc=17.1
+R5.1 gladiator: play gcounterattack -> e49 sc=14.7
+R5.1 melody: play sgwarmsound sc=15.1
+R5.1 melody: play sgsoftchord -> singer sc=6.0
+R5.1 melody: play sgcue -> knight sc=4.7
+R5.1 melody: play sgpeptalk -> knight sc=4.6
+R5.2 -: STATE gladiator 66/70 b0 inc0, melody 55/60 b0 inc26 | Tick 77/122 {inSync:1} [Crossfire 13], Tock 122/122 {inSync:1} [Crossfire 13]
+R5.2 gladiator: play gcounterattack -> e50 sc=16.2
+R5.2 gladiator: play gpeople sc=13.1
+R5.2 gladiator: play gquickjab -> e49 sc=26.3
+R5.2 melody: play sgbacking sc=12.2
+R5.2 melody: play sgsoftchord -> singer sc=7.3
+R5.2 melody: play sgsoftchord -> singer sc=5.6
+R5.2 melody: play sgcue -> knight sc=4.7
+R5.3 -: STATE gladiator 70/70 b0 inc0, melody 46/60 b0 inc0 | Tick 51/122 {inSync:1} [Mainspring ], Tock 100/122 {inSync:1} [Mainspring ]
+R5.3 gladiator: play gshieldbash -> e49 sc=45.6
+R5.3 gladiator: play gcounterattack -> e50 sc=15.1
+R5.3 gladiator: play gcrowdfav sc=6.5
+R5.3 gladiator: play garenadom sc=1.4
+R5.3 gladiator: play gquickjab -> e50 sc=3.3
+R5.3 melody: play sgsmallnote -> singer sc=9.5
+R5.3 melody: play sgcue -> knight sc=4.7
+R5.3 melody: play sghum -> singer sc=4.4
+R5.3 melody: play sghum -> singer sc=2.1
+R5.3 melody: play sgprelude -> knight sc=1.0
+R5.4 -: STATE gladiator 66/70 b0 inc20, melody 60/60 b0 inc0 | Tock 58/122 b14 {offBeat:1 strength:2 taunted:1} [Pincer 16]
+R5.4 gladiator: play gdefstance sc=17.1
+R5.4 gladiator: play gcounterattack -> e50 sc=18.9
+R5.4 gladiator: play gcounterattack -> e50 sc=14.7
+R5.4 gladiator: play gshieldup sc=10.6
+R5.4 gladiator: play gquickjab -> e50 sc=7.3
+R5.4 melody: play sgpeptalk -> knight sc=5.1
+R5.4 melody: play sgcue -> knight sc=4.7
+R5.4 melody: play sghum -> knight sc=2.2
+R5.4 melody: play sgsoftchord -> knight sc=0.7
+R5.5 -: STATE gladiator 70/70 b0 inc17, melody 60/60 b0 inc9 | Tock 13/122 {offBeat:1 strength:2} [Crossfire 13]
+R5.5 gladiator: play gshieldbash -> e50 sc=339.0
+R5.5 gladiator: pick c3_single
+R5.5 melody: pick sgcounterpoint
+R7.1 -: STATE gladiator 70/70 b0 inc6, melody 60/60 b0 inc20 | Brass Golem 90/90 {} [Brass Bulwark ], Spring-Heel Stalker 62/62 {} [Spring Leap 17], Steam Medic 41/41 {} [Bellows Puff 6]
+R7.1 gladiator: play gcounterattack -> e67 sc=9.1
+R7.1 gladiator: play garenadom sc=5.4
+R7.1 gladiator: play gshieldbash -> e67 sc=14.6
+R7.1 gladiator: play gquickjab -> e67 sc=7.3
+R7.1 melody: play sgwarmsound sc=11.9
+R7.1 melody: play sgcounterpoint -> e69 sc=5.2
+R7.1 melody: play sgcue -> knight sc=4.7
+R7.1 melody: play sgsoftchord -> knight sc=3.3
+R7.1 melody: play sgprelude -> knight sc=2.3
+R7.2 -: STATE gladiator 64/70 b0 inc38, melody 60/60 b0 inc0 | Brass Golem 83/90 b11 {taunted:1 vulnerable:1 bulwark:20} [Hammer Arm 13], Spring-Heel Stalker 33/62 {taunted:1} [Spring Leap 17], Steam Medic 41/41 {taunted:1} [Warm Steam ]
+R7.2 gladiator: play gpeople sc=71.9
+R7.2 gladiator: play gcrowdfav sc=6.5
+R7.2 melody: play sgsmallnote -> knight sc=6.7
+R7.2 melody: play sgpeptalk -> knight sc=5.1
+R7.2 melody: play sgcue -> knight sc=4.7
+R7.3 -: STATE gladiator 70/70 b0 inc6, melody 60/60 b0 inc20 | Brass Golem 90/90 {} [Brass Bulwark ], Spring-Heel Stalker 44/62 {} [Spring Leap 17], Steam Medic 41/41 {} [Bellows Puff 6]
+R7.3 gladiator: play gcounterattack -> e67 sc=73.2
+R7.3 gladiator: play gshieldbash -> e68 sc=21.1
+R7.3 gladiator: play gdefstance sc=10.3
+R7.3 melody: play sgpeptalk -> knight sc=5.1
+R7.3 melody: play sgsoftchord -> singer sc=4.0
+R7.3 melody: play sgcue -> knight sc=3.5
+R7.3 melody: play sgsmallnote -> knight sc=0.4
+R7.4 -: STATE gladiator 66/70 b0 inc21, melody 60/60 b0 inc4 | Brass Golem 85/90 b11 {bulwark:20} [Hammer Arm 13], Steam Medic 20/41 {} [Bellows Puff 6]
+R7.4 gladiator: play gcounterattack -> e68 sc=42.4
+R7.4 gladiator: play garenadom sc=20.0
+R7.4 gladiator: play gcrowdfav sc=8.2
+R7.4 melody: play sgcounterpoint -> e69 sc=6.2
+R7.4 melody: play sgcue -> knight sc=3.0
+R7.4 melody: play sghum -> knight sc=2.1
+R7.4 melody: play sgprelude -> knight sc=1.0
+R7.5 -: STATE gladiator 70/70 b0 inc14, melody 60/60 b0 inc0 | Brass Golem 85/90 {vulnerable:1 taunted:1} [Hammer Arm 13]
+R7.5 gladiator: play gdefstance sc=15.6
+R7.5 gladiator: play gcounterattack -> e69 sc=26.2
+R7.5 gladiator: play gshieldbash -> e69 sc=17.6
+R7.5 gladiator: play gshieldup sc=3.8
+R7.5 melody: play sgpeptalk -> knight sc=5.1
+R7.5 melody: play sgcue -> knight sc=3.0
+R7.6 -: STATE gladiator 66/70 b0 inc14, melody 60/60 b0 inc0 | Brass Golem 24/90 {} [Hammer Arm 13]
+R7.6 gladiator: play garenadom sc=20.4
+R7.6 gladiator: play gcrowdfav sc=8.2
+R7.6 gladiator: play gshieldup sc=0.7
+R7.6 gladiator: play gshieldup sc=0.7
+R7.6 melody: play sgsmallnote -> knight sc=4.5
+R7.6 melody: play sgcue -> knight sc=3.0
+R7.6 melody: play sgprelude -> knight sc=1.0
+R7.7 -: STATE gladiator 70/70 b0 inc19, melody 60/60 b0 inc0 | Brass Golem 24/90 {taunted:1} [Brass Bulwark ]
+R7.7 gladiator: play gcounterattack -> e69 sc=281.7
+R7.7 gladiator: pick c3_crowdpleaser
+R7.7 melody: pick sgduett
+R8.1 -: STATE gladiator 70/70 b0 inc24, melody 60/60 b0 inc8 | Brass Golem 110/110 {} [Hammer Arm 17], Steam Medic 62/62 {} [Bellows Puff 7]
+R8.1 gladiator: play gpeople sc=43.6
+R8.1 gladiator: play gcrowdfav sc=6.5
+R8.1 melody: play sgsoftchord -> singer sc=6.3
+R8.1 melody: play sgcue -> knight sc=4.7
+R8.1 melody: play sglullaby -> singer sc=3.9
+R8.2 -: STATE gladiator 66/70 b0 inc8, melody 60/60 b0 inc4 | Brass Golem 104/110 {} [Brass Bulwark ], Steam Medic 62/62 {} [Bellows Puff 7]
+R8.2 gladiator: play gcounterattack -> e82 sc=28.9
+R8.2 gladiator: play gquickjab -> e82 sc=58.9
+R8.2 gladiator: play c3_crowdpleaser -> e81 sc=10.6
+R8.2 gladiator: play gshieldbash -> e81 sc=2.4
+R8.2 melody: play sgcounterpoint -> e81 sc=6.2
+R8.2 melody: play sgpeptalk -> knight sc=5.1
+R8.2 melody: play sgcue -> knight sc=4.7
+R8.3 -: STATE gladiator 68/70 b0 inc0, melody 60/60 b0 inc0 | Brass Golem 80/110 b13 {vulnerable:1 bulwark:20} [Clang! ]
+R8.3 gladiator: play gcounterattack -> e81 sc=12.7
+R8.3 gladiator: play gshieldbash -> e81 sc=5.1
+R8.3 gladiator: play gquickjab -> e81 sc=2.3
+R8.3 gladiator: play gdefstance sc=2.2
+R8.3 melody: play sgcue -> knight sc=3.5
+R8.3 melody: play sgprelude -> knight sc=1.0
+R8.3 melody: play sgsmallnote -> knight sc=0.4
+R8.4 -: STATE gladiator 66/70 b0 inc22, melody 60/60 b0 inc0 | Brass Golem 58/110 b10 {etaunt:1} [Hammer Arm 17]
+R8.4 gladiator: play gshieldup sc=14.2
+R8.4 gladiator: play gshieldup sc=13.0
+R8.4 gladiator: play gcrowdfav sc=8.2
+R8.4 gladiator: play gshieldup sc=7.0
+R8.4 gladiator: play c3_crowdpleaser -> e81 sc=1.4
+R8.4 melody: play sgcounterpoint -> e81 sc=6.2
+R8.4 melody: play sgpeptalk -> knight sc=5.1
+R8.4 melody: play sghum -> knight sc=4.2
+R8.4 melody: play sgcue -> knight sc=3.0
+R8.5 -: STATE gladiator 70/70 b0 inc0, melody 60/60 b0 inc0 | Brass Golem 45/110 {vulnerable:1} [Clang! ]
+R8.5 gladiator: play gcounterattack -> e81 sc=20.8
+R8.5 gladiator: play gquickjab -> e81 sc=3.3
+R8.5 gladiator: play garenadom sc=1.8
+R8.5 gladiator: play gshieldup sc=4.8
+R8.5 melody: play sgcue -> knight sc=3.0
+R8.5 melody: play sgprelude -> knight sc=1.0
+R8.5 melody: play sgsmallnote -> knight sc=0.4
+R8.6 -: STATE gladiator 66/70 b0 inc22, melody 60/60 b0 inc0 | Brass Golem 6/110 b10 {taunted:1 etaunt:1} [Hammer Arm 17]
+R8.6 gladiator: play gcounterattack -> e81 sc=318.0
+R8.6 gladiator: pick gbloodshed
+R8.6 melody: pick sgbacking
+R9.1 -: STATE gladiator 68/70 b0 inc20, melody 60/60 b0 inc13 | Steam Harpooner 47/47 {} [Chain Harpoon 14], Tesla Coil 38/38 {} [Arc Storm 6], Workmaster 53/53 {} [Tune-Up ]
+R9.1 gladiator: play gdefstance sc=16.3
+R9.1 gladiator: play gcounterattack -> e93 sc=19.4
+R9.1 gladiator: play gbloodshed -> e93 sc=10.8
+R9.1 melody: play sgpeptalk -> knight sc=5.1
+R9.1 melody: play sgcue -> knight sc=4.7
+R9.1 melody: play sgsmallnote -> knight sc=2.6
+R9.2 -: STATE gladiator 58/70 b0 inc18, melody 47/60 b0 inc0 | Steam Harpooner 10/47 {strength:1} [Harpoon 17], Tesla Coil 38/38 {strength:1} [Capacitor ], Workmaster 53/53 b6 {} [Assemble Drone ]
+R9.2 gladiator: play gcounterattack -> e93 sc=63.5
+R9.2 gladiator: play gshieldbash -> e95 sc=5.6
+R9.2 gladiator: play gquickjab -> e95 sc=4.3
+R9.2 melody: play sgbacking sc=10.9
+R9.2 melody: play sgbacking sc=4.9
+R9.2 melody: play sgcue -> knight sc=3.5
+R9.3 -: STATE gladiator 70/70 b0 inc6, melody 57/60 b0 inc22 | Tesla Coil 28/38 b9 {strength:2} [Lightning Arc 17], Workmaster 53/53 b6 {} [Tune-Up ], Drone 24/24 {c3summon:1} [Needle Drop 6]
+R9.3 gladiator: play gpeople sc=27.9
+R9.3 gladiator: play gshieldstrike -> e94 sc=123.5
+R9.3 gladiator: play gcounterattack -> e95 sc=28.0
+R9.3 gladiator: play gcrowdfav sc=6.5
+R9.3 melody: play sgcounterpoint -> e95 sc=11.4
+R9.3 melody: play sgsoftchord -> singer sc=7.2
+R9.3 melody: play sgsoftchord -> singer sc=6.8
+R9.3 melody: play sgprelude -> singer sc=5.8
+R9.3 melody: play sgcue -> knight sc=4.7
+R9.3 melody: play sgsoftchord -> singer sc=2.1
+R9.4 gladiator: pick c3_single
+R9.4 melody: pick sglisten
+R10.1 -: STATE gladiator 66/70 b0 inc30, melody 57/60 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 gladiator: play gbloodshed -> e109 sc=19.4
+R10.1 gladiator: play gdefstance sc=16.4
+R10.1 gladiator: play gcounterattack -> e109 sc=15.9
+R10.1 melody: play sgsoftchord -> knight sc=7.9
+R10.1 melody: play sgsmallnote -> singer sc=6.5
+R10.1 melody: play sgcue -> knight sc=4.7
+R10.2 -: STATE gladiator 51/70 b0 inc0, melody 45/60 b0 inc31 | Saw Arm 22/57 {} [Buzzsaw 21], Grabber Arm 49/52 {} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.2 gladiator: play gpeople sc=18.0
+R10.2 gladiator: play c3_crowdpleaser -> e109 sc=103.6
+R10.2 gladiator: play gshieldbash -> e110 sc=27.0
+R10.2 melody: play sglisten -> e110 sc=19.4
+R10.2 melody: play sgcue -> knight sc=4.7
+R10.2 melody: play sghum -> knight sc=4.6
+R10.2 melody: play sgprelude -> knight sc=0.5
+R10.3 -: STATE gladiator 55/70 b0 inc9, melody 45/60 b0 inc17 | Grabber Arm 21/52 {} [Standby ], Archimedes Gearheart 357/357 {rebuildsaw:2} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Patch Up ]
+R10.3 gladiator: play gcounterattack -> e111 sc=103.1
+R10.3 gladiator: play gquickjab -> e110 sc=4.3
+R10.3 melody: play sgcounterpoint -> e110 sc=6.2
+R10.3 melody: play sgpeptalk -> knight sc=4.6
+R10.3 melody: play sgcue -> knight sc=3.5
+R10.4 -: STATE gladiator 53/70 b0 inc15, melody 45/60 b0 inc11 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 48/52 b12 {vulnerable:1} [Haul In 10], Archimedes Gearheart 357/357 {rebuildcannon:2} [Steam Jet 14], Repair Arm 43/43 {} [Standby ]
+R10.4 gladiator: play gshieldup sc=15.2
+R10.4 gladiator: play c3_crowdpleaser -> e110 sc=14.0
+R10.4 gladiator: play gshieldup sc=10.3
+R10.4 gladiator: play c3_single -> e110 sc=9.9
+R10.4 gladiator: play gcrowdfav sc=7.6
+R10.4 melody: play sghum -> knight sc=5.2
+R10.4 melody: play sgpeptalk -> knight sc=5.1
+R10.4 melody: play sgsoftchord -> knight sc=4.4
+R10.4 melody: play sgcue -> knight sc=3.5
+R10.5 -: STATE gladiator 57/70 b0 inc34, melody 45/60 b0 inc0 | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Grabber Arm 35/52 {c3duel:4} [Standby ], Archimedes Gearheart 357/357 {rebuildcannon:1} [Steam Jet 14], Repair Arm 43/43 {} [Standby ]
+R10.5 gladiator: play gbloodshed -> e110 sc=27.1
+R10.5 gladiator: play gcounterattack -> e109 sc=13.9
+R10.5 gladiator: play gshieldbash -> e109 sc=6.1
+R10.5 gladiator: play gdefstance sc=2.2
+R10.5 gladiator: play garenadom sc=18.1
+R10.5 melody: play sgbacking sc=13.1
+R10.5 melody: play sgsmallnote -> singer sc=9.5
+R10.5 melody: play sgsoftchord -> knight sc=5.8
+R10.5 melody: play sgcue -> knight sc=4.7
+R10.5 melody: play sghum -> knight sc=1.0
+R10.6 -: STATE gladiator 49/70 b0 inc51, melody 59/60 b0 inc0 | Saw Arm 58/74 {mk2:1 taunted:1} [Buzzsaw 27], Archimedes Gearheart 357/357 {taunted:1 rebuildgrabber:3} [Directing ], Cannon Arm 68/68 {mk2:1 taunted:1} [Standby ], Repair Arm 43/43 {taunted:1} [Standby ]
+R10.6 gladiator: play gdefstance sc=55.1
+R10.6 gladiator: play gbloodshed -> e109 sc=46.7
+R10.6 gladiator: play gshieldbash -> e109 sc=21.8
+R10.6 gladiator: play gcrowdfav sc=7.7
+R10.6 gladiator: play c3_crowdpleaser -> e109 sc=2.5
+R10.6 melody: play sgbacking sc=13.6
+R10.6 melody: play sglullaby -> knight sc=9.3
+R10.6 melody: play sgprelude -> knight sc=5.8
+R10.6 melody: play sghum -> knight sc=5.1
+R10.6 melody: play sgcue -> knight sc=3.5
+R10.6 melody: play sgcounterpoint -> e109 sc=2.8
+R10.7 -: STATE gladiator 38/70 b0 inc14, melody 60/60 b0 inc28 | Saw Arm 11/74 {mk2:1 vulnerable:1} [Standby ], Archimedes Gearheart 357/357 {rebuildgrabber:2} [Directing ], Cannon Arm 68/68 {mk2:1} [Back-Row Shell 23], Repair Arm 43/43 {} [Patch Up ]
+R10.7 gladiator: play gshieldup sc=19.3
+R10.7 gladiator: play gshieldstrike -> e109 sc=18.8
+R10.7 gladiator: play gshieldup sc=17.7
+R10.7 gladiator: play garenadom sc=15.7
+R10.7 melody: play sgsmallnote -> knight sc=14.9
+R10.7 melody: play sgwarmsound sc=8.6
+R10.7 melody: play sgbacking sc=5.4
+R10.7 melody: play sgcue -> knight sc=3.5
+R10.7 melody: play sglullaby -> singer sc=3.3
+R10.7 melody: play sghum -> knight sc=3.3
+R10.8 -: STATE gladiator 52/70 b0 inc50, melody 60/60 b0 inc14 | Archimedes Gearheart 339/357 {rebuildgrabber:1 rebuildsaw:1 taunted:1} [Steam Jet 14], Cannon Arm 68/68 {mk2:1 taunted:1} [Back-Row Shell 23], Repair Arm 43/43 {taunted:1} [Standby ]
+R10.8 gladiator: play gshieldup sc=47.9
+R10.8 gladiator: play gcounterattack -> e108 sc=26.4
+R10.8 gladiator: play gcounterattack -> e108 sc=25.2
+R10.8 gladiator: play c3_single -> e111 sc=11.2
+R10.8 gladiator: play gquickjab -> e111 sc=11.3
+R10.8 melody: play sgbacking sc=14.4
+R10.8 melody: play sgsoftchord -> knight sc=11.6
+R10.8 melody: play sgsoftchord -> knight sc=9.8
+R10.8 melody: play sgpeptalk -> knight sc=4.6
+R10.8 melody: play sgcue -> knight sc=3.5
+R10.9 -: STATE gladiator 35/70 b0 inc52, melody 48/60 b0 inc14 | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Grabber Arm 68/68 {mk2:1} [Standby ], Archimedes Gearheart 299/357 {} [Directing ], Cannon Arm 57/68 {mk2:1 c3duel:4} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.9 gladiator: play gshieldup sc=17.6
+R10.9 gladiator: play c3_single -> e110 sc=34.3
+R10.9 gladiator: play gshieldbash -> e110 sc=35.8
+R10.9 gladiator: play gcrowdfav sc=7.7
+R10.9 melody: play sgsoftchord -> knight sc=18.0
+R10.9 melody: play sghum -> knight sc=10.5
+R10.9 melody: play sghum -> knight sc=8.8
+R10.9 melody: play sgduett -> knight sc=4.3
+R10.9 melody: play sgcue -> knight sc=3.5
+R10.9 melody: play sgcleansing -> knight sc=1.1
+R10.9 melody: play sgbacking sc=17.2
+R10.10 -: STATE gladiator 29/70 b0 inc39, melody 31/60 b0 inc0 | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Grabber Arm 37/68 {mk2:1 c3duel:4} [Haul In 10], Archimedes Gearheart 299/357 {} [Directing ], Cannon Arm 57/68 {mk2:1} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.10 gladiator: play gshieldup sc=29.3
+R10.10 gladiator: play garenadom sc=30.2
+R10.10 gladiator: play gcounterattack -> e110 sc=28.9
+R10.10 gladiator: play gcounterattack -> e110 sc=29.6
+R10.10 gladiator: play c3_crowdpleaser -> e109 sc=5.3
+R10.10 melody: play sgbacking sc=29.0
+R10.10 melody: play sgwarmsound sc=18.5
+R10.10 melody: play sgsoftchord -> knight sc=11.1
+R10.10 melody: play sgprelude -> knight sc=5.3
+R10.10 melody: play sglullaby -> knight sc=7.0
+R10.10 melody: play sgcue -> knight sc=4.7
+R10.10 melody: play sgcounterpoint -> e109 sc=4.6
+R10.11 -: STATE gladiator 37/70 b0 inc53, melody 36/60 b0 inc15 | Saw Arm 67/74 {mk2:1 taunted:1 vulnerable:1} [Standby ], Archimedes Gearheart 299/357 {taunted:1 rebuildgrabber:2} [Directing ], Cannon Arm 57/68 {mk2:1 taunted:1} [Back-Row Shell 23], Repair Arm 43/43 {taunted:1} [Patch Up ]
+R10.11 gladiator: play gbloodshed -> e109 sc=24.9
+R10.11 gladiator: play gdefstance sc=31.5
+R10.11 gladiator: play gshieldup sc=48.2
+R10.11 gladiator: play gquickjab -> e109 sc=11.5
+R10.11 melody: play sgsmallnote -> knight sc=35.1
+R10.11 melody: play sgsoftchord -> knight sc=12.3
+R10.11 melody: play sgsoftchord -> knight sc=10.8
+R10.11 melody: play sghum -> singer sc=7.2
+R10.11 melody: play sgcue -> knight sc=3.0
+R10.11 melody: play sgpeptalk -> knight sc=1.5
+R10.12 -: STATE gladiator 33/70 b0 inc30, melody 29/60 b0 inc28 | Saw Arm 74/74 b12 {mk2:1} [Standby ], Grabber Arm 65/68 {mk2:1} [Haul In 10], Archimedes Gearheart 299/357 {} [Directing ], Cannon Arm 57/68 {mk2:1} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.12 gladiator: play gdefstance sc=52.1
+R10.12 gladiator: play gshieldup sc=29.1
+R10.12 gladiator: play gcounterattack -> e110 sc=25.3
+R10.12 gladiator: play gquickjab -> e110 sc=7.3
+R10.12 gladiator: play c3_crowdpleaser -> e110 sc=7.1
+R10.12 melody: play sgbacking sc=42.0
+R10.12 melody: play sglullaby -> singer sc=16.9
+R10.12 melody: play sgsoftchord -> singer sc=12.8
+R10.12 melody: play sghum -> singer sc=7.4
+R10.12 melody: play sgcue -> knight sc=3.0
+R10.13 -: STATE gladiator 33/70 b0 inc32, melody 26/60 b0 inc54 | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Grabber Arm 26/68 {mk2:1} [Standby ], Archimedes Gearheart 299/357 {} [Directing ], Cannon Arm 57/68 {mk2:1} [Back-Row Shell 23], Repair Arm 43/43 {} [Standby ]
+R10.13 gladiator: play garenadom sc=87.5
+R10.13 gladiator: play gcounterattack -> e109 sc=22.8
+R10.13 gladiator: play gcrowdfav sc=8.2
+R10.13 gladiator: play gshieldstrike -> e110 sc=9.3
+R10.13 melody: play sgwarmsound sc=18.5
+R10.13 melody: play sgbacking sc=12.4
+R10.13 melody: play sgcounterpoint -> e109 sc=9.7
+R10.13 melody: play sgprelude -> knight sc=6.7
+R10.13 melody: play sgcue -> knight sc=3.5
+R10.13 melody: play sgduett -> knight sc=2.1
+R10.14 -: STATE gladiator 29/70 b0 inc58, melody DEAD | Saw Arm 51/74 {mk2:1 vulnerable:1} [Buzzsaw 27], Archimedes Gearheart 299/357 {rebuildgrabber:2} [Steam Jet 14], Cannon Arm 57/68 {mk2:1} [Standby ], Repair Arm 43/43 {} [Standby ]
+R10.14 gladiator: play gbloodshed -> e109 sc=20.2
+R10.14 gladiator: play c3_single -> e111 sc=13.5
+R10.14 gladiator: play gshieldup sc=27.6
+R10.14 gladiator: play gshieldup sc=47.6
+R10.14 gladiator: play gshieldbash -> e109 sc=30.1
+R10.15 -: STATE gladiator 10/70 b0 inc32, melody DEAD | Saw Arm 16/74 {mk2:1} [Standby ], Archimedes Gearheart 299/357 {rebuildgrabber:1} [Directing ], Cannon Arm 57/68 {mk2:1 c3duel:4} [Back-Row Shell 23], Repair Arm 43/43 {} [Patch Up ]
+R10.15 gladiator: play gbloodshed -> e111 sc=20.9
+R10.15 gladiator: play gshieldup sc=16.0
+R10.15 gladiator: play gshieldup sc=30.2
+R10.15 gladiator: play gshieldbash -> e111 sc=33.1
+R10.15 gladiator: play gshieldstrike -> e111 sc=121.0
+R10.16 -: STATE gladiator 10/70 b0 inc36, melody DEAD | Saw Arm 55/74 b12 {mk2:1} [Standby ], Grabber Arm 65/68 {mk2:1} [Haul In 10], Archimedes Gearheart 299/357 {rebuildcannon:1} [Steam Jet 14], Repair Arm 43/43 {} [Standby ]
+R10.16 gladiator: play gcounterattack -> e110 sc=10.7
+R10.16 gladiator: play gcrowdfav sc=7.6
+R10.16 gladiator: play c3_single -> e109 sc=3.4
+R10.16 gladiator: play gquickjab -> e109 sc=0.7

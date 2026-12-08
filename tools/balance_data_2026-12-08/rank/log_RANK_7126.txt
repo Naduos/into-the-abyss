@@ -1,0 +1,254 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc10, elemental 68/68 b0 inc5 | Boulder Hurler 32/32 {} [Rolling Boulder 9], Earthcaller 29/29 {} [Call Pebbles ]
+R1.1 nightfighter: play slipaway -> brawler sc=8.9
+R1.1 nightfighter: play brassknucks -> e22 sc=5.5
+R1.1 nightfighter: play sfg_shakedown -> e22 sc=3.2
+R1.1 elemental: play embershot -> e22 sc=20.4
+R1.1 elemental: play estaticarmor -> mage sc=13.7
+R1.1 elemental: play embershot -> e22 sc=7.1
+R1.1 elemental: play sparkinit -> e22 sc=18.8
+R1.2 -: STATE nightfighter 84/84 b0 inc8, elemental 68/68 b0 inc3 | Pebble Golem 19/19 {c3summon:1} [Pebble Toss 4], Earthcaller 29/29 {} [Tremor 3]
+R1.2 nightfighter: play brassknucks -> e23 sc=12.0
+R1.2 nightfighter: play suckerpunch -> e23 sc=33.9
+R1.2 nightfighter: play brassknucks -> e21 sc=11.5
+R1.2 nightfighter: play loosentie sc=2.0
+R1.2 nightfighter: play brassknucks -> e21 sc=9.7
+R1.2 elemental: play frostneedle -> e21 sc=286.1
+R1.2 nightfighter: pick chokeslam
+R1.2 elemental: pick chainflicker
+R2.1 -: STATE nightfighter 84/84 b0 inc0, elemental 68/68 b0 inc16 | Dwarf Cutthroat 46/46 {} [Ambush 14], Earthcaller 44/44 {} [Call Pebbles ]
+R2.1 nightfighter: play slipaway -> mage sc=9.8
+R2.1 nightfighter: play brassknucks -> e29 sc=5.5
+R2.1 nightfighter: play suckerpunch -> e29 sc=9.5
+R2.1 elemental: play chainflicker sc=30.9
+R2.1 elemental: play efirearmor -> mage sc=16.1
+R2.1 elemental: play frostneedle -> e29 sc=25.7
+R2.1 elemental: play sparkinit -> e29 sc=27.8
+R2.1 elemental: play embershot -> e28 sc=7.1
+R2.2 -: STATE nightfighter 84/84 b0 inc0, elemental 68/68 b0 inc13 | Pebble Golem 24/24 {c3summon:1} [Pebble Taunt ], Earthcaller 18/44 {burn:1} [Stone Spike 11]
+R2.2 nightfighter: play chokeslam -> e30 sc=20.9
+R2.2 nightfighter: play brassknucks -> e30 sc=14.0
+R2.2 nightfighter: play brassknucks -> e30 sc=15.1
+R2.2 nightfighter: play sfg_shakedown -> e28 sc=8.5
+R2.2 nightfighter: play loosentie sc=2.0
+R2.2 elemental: play embershot -> e28 sc=295.7
+R2.2 nightfighter: pick sfg_hush
+R2.2 elemental: pick lightrepeater
+R3.1 -: STATE nightfighter 84/84 b0 inc14, elemental 68/68 b0 inc10 | Avalanche Golem 65/65 {} [Avalanche 14], Storm Rune-Shaman 169/169 {} [Gather Storm (1/2) 10]
+R3.1 nightfighter: play sturdybody sc=13.9
+R3.1 nightfighter: play slipaway -> mage sc=7.9
+R3.1 nightfighter: play sfg_shakedown -> e36 sc=3.2
+R3.1 elemental: play lightrepeater sc=27.6
+R3.1 elemental: play embershot -> e35 sc=14.5
+R3.1 elemental: play efrostarmor -> mage sc=24.4
+R3.1 elemental: play sparkinit -> e36 sc=5.2
+R3.1 elemental: play arcanepulse -> e36 sc=4.3
+R3.2 -: STATE nightfighter 83/84 b0 inc14, elemental 68/68 b0 inc17 | Avalanche Golem 26/65 {} [Rockslide 10], Storm Rune-Shaman 157/169 b20 {burn:1 ice:2 strength:1} [Static Charge (2/2) 13]
+R3.2 nightfighter: play sfg_hush -> mage sc=34.2
+R3.2 nightfighter: play brassknucks -> e36 sc=7.5
+R3.2 nightfighter: play brassknucks -> e36 sc=6.3
+R3.2 nightfighter: play brassknucks -> e36 sc=6.3
+R3.2 nightfighter: play loosentie sc=2.0
+R3.2 nightfighter: play suckerpunch -> e36 sc=36.4
+R3.2 elemental: play chainflicker sc=25.4
+R3.2 elemental: play embershot -> e35 sc=14.5
+R3.2 elemental: play frostneedle -> e35 sc=25.7
+R3.2 elemental: play manabarrier -> brawler sc=4.5
+R3.3 -: STATE nightfighter 83/84 b0 inc60, elemental 68/68 b0 inc60 | Storm Rune-Shaman 139/169 b8 {burn:2 ice:4 strength:1} [Lightning Storm! 11]
+R3.3 nightfighter: play brassknucks -> e35 sc=15.1
+R3.3 nightfighter: play suckerpunch -> e35 sc=22.7
+R3.3 nightfighter: play chokeslam -> e35 sc=11.2
+R3.3 nightfighter: play sfg_shakedown -> e35 sc=13.3
+R3.3 elemental: play estaticarmor -> mage sc=36.4
+R3.3 elemental: play efrostarmor -> mage sc=26.2
+R3.3 elemental: play embershot -> e35 sc=32.5
+R3.3 elemental: play frostneedle -> e35 sc=78.6
+R3.3 elemental: play frostneedle -> e35 sc=192.1
+R3.4 -: STATE nightfighter 83/84 b0 inc12, elemental 68/68 b0 inc0 | Storm Rune-Shaman 66/169 {burn:3 strength:1 poison:3 vulnerable:2} [Gather Storm (1/2) 10]
+R3.4 nightfighter: play sfg_hush -> brawler sc=17.9
+R3.4 nightfighter: play loosentie sc=2.0
+R3.4 nightfighter: play brassknucks -> e35 sc=15.5
+R3.4 elemental: play chainflicker sc=49.2
+R3.4 elemental: play sparkinit -> e35 sc=268.6
+R3.4 nightfighter: pick briefcasebonk
+R3.4 elemental: pick infcircuit
+R4.4 -: event guild n1 buttons 5 phase event
+R4.4 -: event guild n2 buttons 5 phase event
+R4.4 -: event guild n3 buttons 3 phase event
+R4.4 -: event guild n4 buttons 2 phase event
+R4.4 -: event guild n5 buttons 2 phase event
+R4.4 -: event guild n6 buttons 1 phase event
+R4.4 -: event guild n7 buttons 5 phase event
+R4.4 -: event guild n8 buttons 3 phase event
+R4.4 -: event guild n9 buttons 1 phase event
+R4.4 -: event guild n10 buttons 1 phase event
+R4.4 -: event guild n11 buttons 0 phase event
+R4.4 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R5.1 -: STATE nightfighter 84/84 b0 inc9, elemental 68/68 b0 inc5 | Dwarf Shieldwall 78/78 {} [Shield Wall ], Deep Delver Hexer 45/45 {} [Blasting Splash 8]
+R5.1 nightfighter: play chokeslam -> e42 sc=23.7
+R5.1 nightfighter: play briefcasebonk sc=22.0
+R5.1 nightfighter: play suckerpunch -> e42 sc=13.9
+R5.1 nightfighter: play brassknucks -> e42 sc=6.3
+R5.1 elemental: play lightrepeater sc=49.4
+R5.1 elemental: play frostneedle -> e42 sc=9.3
+R5.1 elemental: play estaticarmor -> brawler sc=9.4
+R5.1 elemental: play sparkinit -> e43 sc=6.3
+R5.2 -: STATE nightfighter 83/84 b0 inc0, elemental 63/68 b0 inc0 | Deep Delver Hexer 7/45 {poison:3 vulnerable:1} [Mine Gas ]
+R5.2 nightfighter: play brassknucks -> e43 sc=267.4
+R5.2 nightfighter: pick iseeyou
+R5.2 elemental: pick infernospiral
+R6.2 -: event armory n1 buttons 3 phase event
+R6.2 -: event armory n2 buttons 3 phase event
+R7.1 -: STATE nightfighter 83/84 b0 inc0, elemental 63/68 b0 inc44 | Grimhorn 200/200 {mounted:1} [Trample 24], Brann Frostbeard 86/86 {} [Spot Prey 12]
+R7.1 nightfighter: play brassknucks -> e49 sc=5.5
+R7.1 nightfighter: play brassknucks -> e49 sc=5.5
+R7.1 nightfighter: play brassknucks -> e49 sc=4.3
+R7.1 elemental: play lightrepeater sc=48.2
+R7.1 elemental: play sparkinit -> e49 sc=8.7
+R7.1 elemental: play frostneedle -> e49 sc=8.3
+R7.1 elemental: play stormengine sc=5.9
+R7.2 -: STATE nightfighter 83/84 b0 inc8, elemental 23/68 b0 inc32 | Grimhorn 144/200 {mounted:1 ice:2} [Tusk Sweep 16], Brann Frostbeard 74/86 {} [Spear Toss 16]
+R7.2 nightfighter: play sfg_hush -> mage sc=91.4
+R7.2 nightfighter: play briefcasebonk sc=23.2
+R7.2 nightfighter: play chokeslam sc=18.0
+R7.2 nightfighter: play provoke sc=3.6
+R7.2 elemental: play infernospiral -> e49 sc=25.7
+R7.2 elemental: play efirearmor -> brawler sc=11.0
+R7.2 elemental: play embershot -> e49 sc=9.1
+R7.3 -: STATE nightfighter 70/84 b0 inc0, elemental 22/68 b0 inc0 | Grimhorn 83/200 {mounted:1 ice:2 vulnerable:1 poison:1 burn:10} [Bellow ], Brann Frostbeard 71/86 {vulnerable:1 poison:1} [War Horn ]
+R7.3 nightfighter: play suckerpunch -> e49 sc=14.1
+R7.3 nightfighter: play sfg_shakedown -> e49 sc=7.5
+R7.3 nightfighter: play loosentie sc=2.0
+R7.3 nightfighter: play brassknucks -> e49 sc=8.3
+R7.3 elemental: play chainflicker sc=67.2
+R7.3 elemental: play arcanepulse -> e50 sc=6.3
+R7.3 elemental: play efrostarmor -> mage sc=3.0
+R7.4 -: STATE nightfighter 70/84 b0 inc20, elemental 22/68 b0 inc10 | Brann Frostbeard 46/86 {vulnerable:1 strength:2} [Spear Toss 16]
+R7.4 nightfighter: play sfg_hush -> mage sc=56.4
+R7.4 nightfighter: play sturdybody sc=16.0
+R7.4 nightfighter: play chokeslam sc=6.8
+R7.4 elemental: play lightrepeater sc=28.3
+R7.4 elemental: play embershot -> e50 sc=14.3
+R7.4 elemental: play arcanepulse -> e50 sc=6.3
+R7.4 elemental: play estaticarmor -> mage sc=2.4
+R7.4 nightfighter: pick briefcasebonk
+R7.4 elemental: pick zeroabsolute
+R8.4 nightfighter: upgrade suckerpunch
+R9.1 -: STATE nightfighter 70/84 b0 inc27, elemental 42/68 b0 inc5 | Dwarf Shieldwall 75/75 {} [Shield Bash 11], Dwarf Slayer 73/73 {} [Axe Cleave 16], Deep Delver Hexer 44/44 {} [Mine Gas ], Magma Golem 47/47 {} [Eruption 6]
+R9.1 nightfighter: play sfg_hush -> brawler sc=25.8
+R9.1 nightfighter: play briefcasebonk sc=14.8
+R9.1 nightfighter: play brassknucks -> e57 sc=4.3
+R9.1 elemental: play lightrepeater sc=40.1
+R9.1 elemental: play chainflicker sc=24.5
+R9.1 elemental: play frostneedle -> e57 sc=8.3
+R9.1 elemental: play sparkinit -> e57 sc=8.3
+R9.2 -: STATE nightfighter 58/84 b0 inc25, elemental 39/68 b0 inc1 | Dwarf Shieldwall 28/75 {ice:2} [Shield Wall ], Dwarf Slayer 62/73 {} [Axe Cleave 16], Deep Delver Hexer 22/44 {} [Lantern Curse ], Magma Golem 35/47 {} [Magma Bolt 14]
+R9.2 nightfighter: play suckerpunch -> e58 sc=17.2
+R9.2 nightfighter: play slipaway -> brawler sc=11.0
+R9.2 nightfighter: play sfg_shakedown -> e57 sc=6.2
+R9.2 nightfighter: play loosentie sc=2.0
+R9.2 nightfighter: play brassknucks -> e58 sc=21.4
+R9.2 elemental: play zeroabsolute -> e56 sc=43.7
+R9.2 elemental: play estaticarmor -> brawler sc=20.6
+R9.2 elemental: play efirearmor -> brawler sc=31.2
+R9.3 -: STATE nightfighter 54/84 b0 inc14, elemental 38/68 b0 inc5 | Dwarf Shieldwall 20/75 b14 {ice:2 owed:1 bulwark:20} [Over Here! ], Dwarf Slayer 40/73 {weak:1 ice:7 burn:3} [Axe Cleave 16], Magma Golem 35/47 {} [Eruption 6]
+R9.3 nightfighter: play chokeslam sc=26.3
+R9.3 nightfighter: play sturdybody sc=16.4
+R9.3 nightfighter: play briefcasebonk sc=11.6
+R9.3 nightfighter: play brassknucks -> e56 sc=6.3
+R9.3 elemental: play infernospiral -> e56 sc=35.3
+R9.3 elemental: play frostneedle -> e57 sc=16.3
+R9.3 elemental: play efrostarmor -> mage sc=5.5
+R9.4 -: STATE nightfighter 53/84 b0 inc0, elemental 37/68 b0 inc12 | Dwarf Shieldwall 5/75 b8 {ice:4 vulnerable:1 poison:1 etaunt:1} [Shield Wall ], Magma Golem 32/47 {vulnerable:1 poison:1 ice:2} [Magma Bolt 14]
+R9.4 nightfighter: play suckerpunch -> e57 sc=20.8
+R9.4 nightfighter: play brassknucks -> e55 sc=17.5
+R9.4 nightfighter: play brassknucks -> e55 sc=302.4
+R9.4 nightfighter: skip reward ironjaw,elbowflurry,icebath
+R9.4 elemental: pick estaticarmor
+R10.1 -: STATE nightfighter 53/84 b0 inc0, elemental 37/68 b0 inc16 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 nightfighter: play brassknucks -> e62 sc=5.5
+R10.1 nightfighter: play loosentie sc=2.0
+R10.1 nightfighter: play briefcasebonk sc=16.0
+R10.1 elemental: play lightrepeater sc=33.5
+R10.1 elemental: play embershot -> e62 sc=14.5
+R10.1 elemental: play frostneedle -> e62 sc=25.7
+R10.1 elemental: play arcanepulse -> e62 sc=4.3
+R10.1 elemental: play sparkinit -> e62 sc=4.2
+R10.2 -: STATE nightfighter 53/84 b0 inc0, elemental 22/68 b0 inc0 | Vaelor, the Aegis Colossus 251/333 aegis[25,25,25] {ice:1 aegis:25} [Charging (1/2) ]
+R10.2 nightfighter: play suckerpunch -> e62 sc=15.3
+R10.2 nightfighter: play brassknucks -> e62 sc=9.6
+R10.2 nightfighter: play chokeslam sc=8.0
+R10.2 nightfighter: play brassknucks -> e62 sc=2.7
+R10.2 nightfighter: play sfg_shakedown -> e62 sc=7.1
+R10.2 elemental: play infernospiral -> e62 sc=18.0
+R10.2 elemental: play frostneedle -> e62 sc=11.7
+R10.2 elemental: play estaticarmor -> brawler sc=23.9
+R10.3 -: STATE nightfighter 53/84 b0 inc0, elemental 22/68 b0 inc71 | Vaelor, the Aegis Colossus 251/333 aegis[4,25] {ice:3 aegis:4 burn:9 vulnerable:1 poison:1 charging:1} [Annihilation Beam 71]
+R10.3 nightfighter: play sfg_hush -> mage sc=37.8
+R10.3 nightfighter: play brassknucks -> e62 sc=26.8
+R10.3 nightfighter: play briefcasebonk sc=203.5
+R10.3 elemental: play chainflicker sc=46.2
+R10.3 elemental: play embershot -> e62 sc=13.1
+R10.3 elemental: play infcircuit sc=2.8
+R10.4 -: STATE nightfighter 53/84 b0 inc44, elemental 22/68 b0 inc0 | Vaelor, the Aegis Colossus 174/333 {ice:3 burn:10 vulnerable:2} [Shield Bash 20]
+R10.4 nightfighter: play sturdybody sc=47.0
+R10.4 nightfighter: play chokeslam sc=15.4
+R10.4 elemental: play efirearmor -> brawler sc=26.8
+R10.4 elemental: play zeroabsolute -> e62 sc=14.5
+R10.4 elemental: play embershot -> e62 sc=6.7
+R10.5 -: STATE nightfighter 47/84 b0 inc12, elemental 22/68 b0 inc0 | Vaelor, the Aegis Colossus 147/333 {ice:10 burn:14 vulnerable:3 poison:1 weak:1} [Raise Aegis 16]
+R10.5 nightfighter: play iseeyou sc=19.7
+R10.5 nightfighter: play suckerpunch -> e62 sc=30.0
+R10.5 nightfighter: play brassknucks -> e62 sc=8.0
+R10.5 nightfighter: play loosentie sc=2.0
+R10.5 nightfighter: play provoke sc=1.5
+R10.5 elemental: play infernospiral -> e62 sc=43.0
+R10.5 elemental: play frostneedle -> e62 sc=14.7
+R10.5 elemental: play estaticarmor -> mage sc=23.9
+R10.6 -: STATE nightfighter 47/84 b0 inc0, elemental 22/68 b0 inc0 | Vaelor, the Aegis Colossus 54/333 aegis[25,25,25,25] {ice:6 burn:11 aegis:25} [Charging (1/2) ]
+R10.6 nightfighter: play brassknucks -> e62 sc=16.0
+R10.6 nightfighter: play chokeslam sc=8.4
+R10.6 elemental: play chainflicker sc=22.9
+R10.6 elemental: play sparkinit -> e62 sc=12.1
+R10.6 elemental: play arcanepulse -> e62 sc=4.7
+R10.6 elemental: play efrostarmor -> mage sc=3.0
+R10.7 -: STATE nightfighter 47/84 b0 inc0, elemental 22/68 b0 inc100 | Vaelor, the Aegis Colossus 54/333 aegis[22,25] {ice:6 burn:10 vulnerable:1 aegis:22 poison:1 charging:1} [Annihilation Beam 83]
+R10.7 nightfighter: play brassknucks -> e62 sc=11.2
+R10.7 nightfighter: play brassknucks -> e62 sc=13.4
+R10.7 nightfighter: play sfg_shakedown -> e62 sc=7.2
+R10.7 nightfighter: play loosentie sc=2.0
+R10.7 elemental: play lightrepeater sc=303.2
+R10.7 elemental: play sparkinit -> e62 sc=260.3
+R10.7 nightfighter: pick sfg_kingpin
+R10.7 elemental: pick avatarel
+R11.7 nightfighter: buy overtime
+R11.7 elemental: buy icebreaker
+R13.1 -: STATE nightfighter 84/84 b0 inc34, elemental 68/68 b0 inc27 | Sawrunner 90/90 {} [Saw Frenzy 9], Clockwork Spider 63/63 {} [Needle Bite 20], Smog Weaver 48/48 {} [Gas Jet 16], Oilcan Mechanic 45/45 {} [Spanner Tap 13]
+R13.1 nightfighter: play chokeslam sc=32.4
+R13.1 nightfighter: play suckerpunch -> e78 sc=17.2
+R13.1 nightfighter: play slipaway -> brawler sc=7.5
+R13.1 nightfighter: play buddy76 -> e78 sc=7.0
+R13.1 elemental: play chainflicker sc=45.7
+R13.1 elemental: play icebreaker -> e78 sc=29.2
+R13.1 elemental: play efirearmor -> mage sc=30.9
+R13.1 elemental: play sparkinit -> e78 sc=9.7
+R13.2 -: STATE nightfighter 63/84 b0 inc23, elemental 48/68 b0 inc17 | Sawrunner 35/90 {vulnerable:1 poison:1 burn:3} [Buzzsaw 22], Clockwork Spider 51/63 {vulnerable:1 poison:1 burn:3} [Wire Snare 10], Smog Weaver 37/48 {vulnerable:1 poison:1} [Soot Splash 11], Oilcan Mechanic 33/45 {vulnerable:1 poison:1} [Grease the Gears ]
+R13.2 nightfighter: play sfg_hush -> mage sc=34.0
+R13.2 nightfighter: play briefcasebonk sc=26.0
+R13.2 nightfighter: play brassknucks -> e78 sc=63.2
+R13.2 elemental: play zeroabsolute -> e79 sc=62.7
+R13.2 elemental: play embershot -> e81 sc=15.1
+R13.2 elemental: play frostneedle -> e81 sc=5.2
+R13.3 -: STATE nightfighter 60/84 b0 inc0, elemental 48/68 b0 inc16 | Clockwork Spider 21/63 {burn:4 ice:2} [Needle Bite 20], Smog Weaver 2/48 {weak:1 burn:7} [Choking Smog ], Oilcan Mechanic 32/45 b7 {} [Oil Up ]
+R13.3 nightfighter: play overtime -> e79 sc=25.8
+R13.3 nightfighter: play brassknucks -> e81 sc=4.3
+R13.3 nightfighter: play brassknucks -> e81 sc=4.3
+R13.3 nightfighter: play sfg_shakedown -> e81 sc=2.3
+R13.3 nightfighter: play loosentie sc=2.0
+R13.3 elemental: play embershot -> e81 sc=62.6
+R13.3 elemental: play estaticarmor -> mage sc=11.0
+R13.3 elemental: play efrostarmor -> mage sc=20.3
+R13.4 -: STATE nightfighter 60/84 b0 inc0, elemental 48/68 b0 inc0 | Oilcan Mechanic 45/45 {owed:12} [Grease the Gears ]
+R13.4 nightfighter: play suckerpunch -> e80 sc=43.5
+R13.4 nightfighter: play briefcasebonk sc=281.7
+R13.4 nightfighter: pick toohard
+R13.4 elemental: pick avatarel

@@ -1,0 +1,247 @@
+R1.1 -: STATE thief 60/60 b0 inc19, dissrapper 60/60 b0 inc3 | Avalanche Golem 66/66 {} [Avalanche 12], Lichen Golem 29/29 {} [Pebble Splash 4]
+R1.1 dissrapper: play sgopeningbars -> assassin sc=5.4
+R1.1 dissrapper: play sgmiccheck -> e22 sc=4.5
+R1.1 dissrapper: play sgduck sc=2.3
+R1.1 dissrapper: play sgpunchline -> e22 sc=2.2
+R1.1 thief: play duckroll -> assassin sc=6.6
+R1.1 thief: play evade -> assassin sc=6.2
+R1.1 thief: play cointoss sc=2.4
+R1.1 thief: play tcheapshot -> e22 sc=3.2
+R1.1 thief: play pickpocket -> e22 sc=1.7
+R1.2 -: STATE thief 53/60 b0 inc19, dissrapper 60/60 b0 inc3 | Avalanche Golem 51/66 {} [Pummel 6], Lichen Golem 29/29 {} [Pebble Splash 4]
+R1.2 dissrapper: play sgmiccheck -> e22 sc=4.9
+R1.2 dissrapper: play sgmiccheck -> e22 sc=4.5
+R1.2 dissrapper: play sgduck sc=3.5
+R1.2 dissrapper: play sghook -> assassin sc=1.7
+R1.2 dissrapper: play sghook -> assassin sc=1.7
+R1.2 thief: play precision -> e21 sc=18.9
+R1.2 thief: play th2_knucklebones -> e21 sc=34.7
+R1.2 thief: play stab -> e21 sc=30.2
+R1.2 thief: play th2_luckydodge -> assassin sc=8.4
+R1.2 thief: play evade -> assassin sc=5.1
+R1.3 -: STATE thief 46/60 b0 inc14, dissrapper 55/60 b0 inc0 | Avalanche Golem 36/66 {} [Avalanche 12]
+R1.3 dissrapper: play sgmiccheck -> e22 sc=4.9
+R1.3 dissrapper: play sghook -> assassin sc=2.9
+R1.3 dissrapper: play sghook -> assassin sc=2.9
+R1.3 thief: play duckroll -> assassin sc=7.8
+R1.3 thief: play tcheapshot -> e22 sc=6.2
+R1.3 thief: play pickpocket -> e22 sc=2.9
+R1.3 thief: play cointoss sc=2.4
+R1.3 thief: play th2_knucklebones -> e22 sc=4.7
+R1.4 -: STATE thief 37/60 b0 inc11, dissrapper 55/60 b0 inc6 | Avalanche Golem 9/66 {} [Rockslide 9]
+R1.4 dissrapper: play sgopeningbars -> assassin sc=6.8
+R1.4 dissrapper: play sgduck sc=6.6
+R1.4 dissrapper: play sgmiccheck -> e22 sc=4.9
+R1.4 dissrapper: play sgmiccheck -> e22 sc=305.0
+R1.4 thief: pick pickpocket
+R1.4 dissrapper: pick sgroast
+R2.1 -: STATE thief 37/60 b0 inc22, dissrapper 55/60 b0 inc6 | Dwarf Slayer 65/65 {} [Axe Cleave 14], Thunder Rune-Priest 30/30 {} [Thunderclap 5]
+R2.1 dissrapper: play sgopeningbars -> assassin sc=11.3
+R2.1 dissrapper: play sgduck sc=6.1
+R2.1 dissrapper: play sgmiccheck -> e28 sc=3.2
+R2.1 dissrapper: play sghook -> assassin sc=1.7
+R2.1 dissrapper: play sghook -> singer sc=1.7
+R2.1 thief: play precision -> e27 sc=14.4
+R2.1 thief: play th2_luckydodge -> assassin sc=11.4
+R2.1 thief: play stab -> e28 sc=6.6
+R2.2 -: STATE thief 23/60 b0 inc14, dissrapper 54/60 b0 inc0 | Dwarf Slayer 50/65 {} [Twin Axes 6], Thunder Rune-Priest 12/30 {} [Rune Ward ]
+R2.2 dissrapper: play sgroast -> assassin sc=22.8
+R2.2 dissrapper: play sgmiccheck -> e28 sc=4.7
+R2.2 dissrapper: play sgmiccheck -> e28 sc=3.3
+R2.2 dissrapper: play sgpunchline -> e28 sc=2.2
+R2.2 thief: play duckroll -> assassin sc=14.5
+R2.2 thief: play evade -> assassin sc=9.3
+R2.2 thief: play cointoss sc=2.4
+R2.2 thief: play tcheapshot -> e28 sc=3.2
+R2.2 thief: play pickpocket -> e28 sc=1.8
+R2.3 -: STATE thief 18/60 b0 inc23, dissrapper 49/60 b0 inc7 | Dwarf Slayer 21/65 {} [Axe Cleave 14], Thunder Rune-Priest 12/30 b2 {strength:1} [Thunderclap 5]
+R2.3 dissrapper: play sgduck sc=6.7
+R2.3 dissrapper: play sgmiccheck -> e28 sc=4.5
+R2.3 dissrapper: play sgmiccheck -> e28 sc=3.3
+R2.3 dissrapper: play sgmiccheck -> e28 sc=3.2
+R2.3 dissrapper: play sgduck sc=1.7
+R2.3 thief: play th2_knucklebones -> e28 sc=113.7
+R2.3 thief: play pickpocket -> e28 sc=117.7
+R2.3 thief: play th2_luckydodge -> assassin sc=16.4
+R2.3 thief: play th2_rabbitsfoot sc=1.2
+R2.3 thief: play tcheapshot -> e27 sc=3.6
+R2.4 -: STATE thief 18/60 b0 inc19, dissrapper 49/60 b0 inc0 | Thunder Rune-Priest 10/30 {strength:1} [Lightning Bolt 14]
+R2.4 dissrapper: play sgopeningbars -> assassin sc=19.2
+R2.4 dissrapper: play sgpunchline -> e27 sc=3.4
+R2.4 dissrapper: play sghook -> assassin sc=1.7
+R2.4 dissrapper: play sghook -> assassin sc=1.7
+R2.4 thief: play pickpocket -> e27 sc=357.4
+R2.4 thief: pick th2_hothand
+R2.4 dissrapper: pick sgfreestyle
+R3.1 -: STATE thief 18/60 b0 inc4, dissrapper 49/60 b0 inc8 | Granite Sentinel 95/95 {} [Rumble ], Deep Delver Hexer 41/41 {} [Blasting Splash 7]
+R3.1 dissrapper: play sgroast -> assassin sc=18.6
+R3.1 dissrapper: play sgduck sc=5.3
+R3.1 dissrapper: play sgmiccheck -> e34 sc=3.2
+R3.1 dissrapper: play sghook -> assassin sc=1.7
+R3.1 thief: play precision -> e33 sc=16.4
+R3.1 thief: play th2_hothand -> e34 sc=5.9
+R3.1 thief: play stab -> e34 sc=7.6
+R3.1 thief: play tcheapshot -> e34 sc=4.2
+R3.2 -: STATE thief 17/60 b0 inc8, dissrapper 48/60 b0 inc4 | Granite Sentinel 69/95 b8 {etaunt:1} [Stone Wall ], Deep Delver Hexer 21/41 {} [Blasting Splash 7]
+R3.2 dissrapper: play sgmiccheck -> e34 sc=10.3
+R3.2 dissrapper: play sgopeningbars -> assassin sc=7.3
+R3.2 dissrapper: play sgduck sc=4.2
+R3.2 dissrapper: play sgmiccheck -> e34 sc=3.3
+R3.2 dissrapper: play sgpunchline -> e34 sc=2.2
+R3.2 thief: play th2_luckydodge -> assassin sc=21.7
+R3.2 thief: play th2_knucklebones -> e34 sc=6.4
+R3.2 thief: play pickpocket -> e34 sc=2.8
+R3.2 thief: play cointoss sc=2.4
+R3.3 -: STATE thief 11/60 b0 inc0, dissrapper 42/60 b0 inc13 | Granite Sentinel 43/95 b9 {} [Stone Fist 11], Deep Delver Hexer 16/41 {} [Mine Gas ]
+R3.3 dissrapper: play sgduck sc=8.2
+R3.3 dissrapper: play sgduck sc=7.5
+R3.3 dissrapper: play sgopeningbars -> singer sc=4.3
+R3.3 dissrapper: play sghook -> assassin sc=1.7
+R3.3 dissrapper: play sgfreestyle sc=1.6
+R3.3 thief: play th2_hothand -> e33 sc=9.1
+R3.3 thief: play th2_knucklebones -> e33 sc=13.1
+R3.3 thief: play pickpocket -> e34 sc=2.8
+R3.3 thief: play duckroll -> singer sc=1.9
+R3.4 -: STATE thief 11/60 b0 inc0, dissrapper 42/60 b0 inc0 | Granite Sentinel 43/95 {} [Rumble ]
+R3.4 dissrapper: play sgmiccheck -> e34 sc=4.4
+R3.4 dissrapper: play sgmiccheck -> e34 sc=4.4
+R3.4 dissrapper: play sgpunchline -> e34 sc=2.2
+R3.4 dissrapper: play sgfreestyle sc=1.6
+R3.4 dissrapper: play sghook -> assassin sc=1.7
+R3.4 thief: play precision -> e34 sc=17.4
+R3.4 thief: play stab -> e34 sc=275.0
+R3.4 thief: pick th2_sidebet
+R3.4 dissrapper: pick sgadlib
+R4.1 -: STATE thief 11/60 b0 inc0, dissrapper 42/60 b0 inc0 | Crystal Golem 77/77 {} [Harden ], Golem Shaper 43/43 {} [Shape Pebble ]
+R4.1 dissrapper: play sgmiccheck -> e39 sc=12.7
+R4.1 dissrapper: play sgpunchline -> e39 sc=3.4
+R4.1 dissrapper: play sghook -> assassin sc=1.7
+R4.1 thief: play precision -> e39 sc=16.4
+R4.1 thief: play stab -> e39 sc=19.4
+R4.1 thief: play cointoss sc=2.4
+R4.1 thief: play tcheapshot -> e40 sc=1.2
+R4.2 -: STATE thief 11/60 b0 inc0, dissrapper 42/60 b0 inc0 | Crystal Golem 76/77 b11 {} [Harden ]
+R4.2 dissrapper: play sgfreestyle sc=3.4
+R4.2 dissrapper: play sghook -> assassin sc=3.4
+R4.2 dissrapper: play sgopeningbars -> assassin sc=2.8
+R4.2 thief: play th2_hothand -> e40 sc=3.3
+R4.2 thief: play th2_sidebet -> assassin sc=1.6
+R4.2 thief: play th2_knucklebones -> e40 sc=2.1
+R4.3 -: STATE thief 7/60 b0 inc16, dissrapper 37/60 b0 inc0 | Crystal Golem 76/77 b11 {} [Crystal Shard 15]
+R4.3 dissrapper: play sgroast -> assassin sc=26.0
+R4.3 thief: play pickpocket -> e40 sc=8.5
+R4.3 thief: play cointoss sc=2.4
+R4.3 thief: play th2_hothand -> e40 sc=2.2
+R4.3 thief: play stab -> e40 sc=3.7
+R4.3 thief: play th2_rabbitsfoot sc=1.2
+R4.3 thief: play evade -> assassin sc=29.2
+R4.4 -: STATE thief 5/60 b0 inc5, dissrapper 37/60 b0 inc9 | Crystal Golem 76/77 {} [Refract 7]
+R4.4 dissrapper: play sgopeningbars -> assassin sc=9.4
+R4.4 dissrapper: play sgduck sc=8.9
+R4.4 dissrapper: play sgfreestyle sc=6.3
+R4.4 dissrapper: play sgduck sc=3.9
+R4.4 dissrapper: play sghook -> assassin sc=3.4
+R4.4 dissrapper: play sghook -> assassin sc=2.9
+R4.4 thief: play th2_luckydodge -> assassin sc=25.8
+R4.4 thief: play precision -> e40 sc=15.4
+R4.4 thief: play th2_knucklebones -> e40 sc=1.9
+R4.5 -: STATE thief 5/60 b0 inc0, dissrapper 37/60 b0 inc0 | Crystal Golem 52/77 {} [Harden ]
+R4.5 dissrapper: play sgopeningbars -> singer sc=3.3
+R4.5 thief: play th2_hothand -> e40 sc=13.4
+R4.5 thief: play stab -> e40 sc=6.0
+R4.5 thief: play cointoss sc=2.4
+R4.5 thief: play th2_knucklebones -> e40 sc=2.4
+R4.6 -: STATE thief 3/60 b0 inc9, dissrapper 33/60 b0 inc5 | Crystal Golem 42/77 b11 {} [Refract 7]
+R4.6 dissrapper: play sgroast -> assassin sc=47.4
+R4.6 dissrapper: play sgfreestyle sc=3.4
+R4.6 dissrapper: play sghook -> assassin sc=3.4
+R4.6 dissrapper: play sghook -> assassin sc=3.4
+R4.6 dissrapper: play sgmiccheck -> e40 sc=1.4
+R4.6 thief: play precision -> e40 sc=27.2
+R4.6 thief: play tcheapshot -> e40 sc=6.2
+R4.6 thief: play th2_sidebet -> singer sc=1.7
+R4.6 thief: play th2_rabbitsfoot sc=1.7
+R4.7 -: STATE thief 3/60 b0 inc0, dissrapper 33/60 b0 inc0 | Crystal Golem 10/77 {} [Prism Guard ]
+R4.7 dissrapper: play sgfreestyle sc=3.4
+R4.7 dissrapper: play sgroast -> singer sc=4.5
+R4.7 dissrapper: play sghook -> assassin sc=3.4
+R4.7 dissrapper: play sgopeningbars -> assassin sc=3.3
+R4.7 thief: play cointoss sc=2.4
+R4.7 thief: play precision -> e40 sc=274.3
+R4.7 thief: pick goldenopp
+R4.7 dissrapper: pick sgfreestyle
+R5.1 -: STATE thief 3/60 b0 inc13, dissrapper 33/60 b0 inc13 | Granite Titan 256/256 {} [Earthquake 13]
+R5.1 dissrapper: play sgduck sc=10.7
+R5.1 dissrapper: play sgmiccheck -> e45 sc=9.7
+R5.1 dissrapper: play sgfreestyle sc=7.0
+R5.1 dissrapper: play sgduck sc=7.4
+R5.1 dissrapper: play sgopeningbars -> assassin sc=6.1
+R5.1 dissrapper: play sghook -> assassin sc=1.7
+R5.1 thief: play th2_luckydodge -> assassin sc=35.7
+R5.1 thief: play duckroll -> assassin sc=18.9
+R5.1 thief: play cointoss sc=2.4
+R5.1 thief: play tcheapshot -> e45 sc=8.8
+R5.2 -: STATE thief 3/60 b0 inc36, dissrapper 32/60 b0 inc0 | Granite Titan 235/256 {} [Titan Fist 29]
+R5.2 dissrapper: play sgroast -> assassin sc=4.4
+R5.2 dissrapper: play sghook -> assassin sc=1.7
+R5.2 dissrapper: play sgfreestyle sc=1.6
+R5.2 thief: play precision -> e45 sc=20.8
+R5.2 thief: play stab -> e45 sc=9.5
+R5.2 thief: play th2_knucklebones -> e45 sc=4.4
+R5.2 thief: play pickpocket -> e45 sc=2.6
+R5.2 thief: play evade -> assassin sc=3.3
+R5.3 -: STATE thief DEAD, dissrapper 27/60 b0 inc0 | Granite Titan 197/256 {} [Stone Skin ]
+R5.3 dissrapper: play sgfreestyle sc=3.4
+R5.3 dissrapper: play sgopeningbars -> singer sc=2.8
+R5.3 dissrapper: play sgmiccheck -> e45 sc=2.4
+R5.3 dissrapper: play sgmiccheck -> e45 sc=1.3
+R5.4 -: STATE thief DEAD, dissrapper 27/60 b0 inc12 | Granite Titan 191/256 b29 {} [Earthquake 13]
+R5.4 dissrapper: play sgduck sc=14.2
+R5.4 dissrapper: play sgduck sc=11.2
+R5.4 dissrapper: play sghook -> singer sc=2.9
+R5.4 dissrapper: play sghook -> singer sc=2.9
+R5.5 -: STATE thief DEAD, dissrapper 25/60 b0 inc40 | Granite Titan 191/256 {} [Titan Fist 29]
+R5.5 dissrapper: play sgroast -> singer sc=19.2
+R5.5 dissrapper: play sghook -> singer sc=48.3
+R5.5 dissrapper: play sgadlib -> e45 sc=42.5
+R5.5 dissrapper: play sgduck sc=20.0
+R5.5 dissrapper: play sgfreestyle sc=3.4
+R5.5 dissrapper: play sgfreestyle sc=9.6
+R5.5 dissrapper: play sgduck sc=12.9
+R5.5 dissrapper: play sgpunchline -> e45 sc=2.2
+R5.5 dissrapper: play sghook -> singer sc=1.7
+R5.6 -: STATE thief DEAD, dissrapper 16/60 b0 inc0 | Granite Titan 159/256 {} [Stone Skin ]
+R5.6 dissrapper: play sgmiccheck -> e45 sc=4.5
+R5.6 dissrapper: play sgopeningbars -> singer sc=2.8
+R5.6 dissrapper: play sgmiccheck -> e45 sc=2.4
+R5.7 -: STATE thief DEAD, dissrapper 16/60 b0 inc13 | Granite Titan 149/256 b29 {} [Earthquake 13]
+R5.7 dissrapper: play sgduck sc=28.4
+R5.7 dissrapper: play sgfreestyle sc=12.5
+R5.7 dissrapper: play sgduck sc=19.2
+R5.7 dissrapper: play sghook -> singer sc=2.9
+R5.7 dissrapper: play sghook -> singer sc=2.9
+R5.7 dissrapper: play sgfreestyle sc=1.6
+R5.8 -: STATE thief DEAD, dissrapper 15/60 b0 inc44 | Granite Titan 149/256 {} [Titan Fist 29]
+R5.8 dissrapper: play sgopeningbars -> singer sc=6.1
+R5.8 dissrapper: play sgduck sc=5.0
+R5.8 dissrapper: play sgduck sc=8.7
+R5.8 dissrapper: play sgfreestyle sc=7.8
+R5.8 dissrapper: play sgroast -> singer sc=41.9
+R5.8 dissrapper: play sgduck sc=26.7
+R5.9 -: STATE thief DEAD, dissrapper 4/60 b0 inc0 | Granite Titan 147/256 {} [Stone Skin ]
+R5.9 dissrapper: play sgmiccheck -> e45 sc=4.4
+R5.9 dissrapper: play sghook -> singer sc=2.9
+R5.9 dissrapper: play sghook -> singer sc=1.7
+R5.10 -: STATE thief DEAD, dissrapper 4/60 b0 inc14 | Granite Titan 137/256 b29 {} [Earthquake 13]
+R5.10 dissrapper: play sgduck sc=14.0
+R5.10 dissrapper: play sgfreestyle sc=3.3
+R5.10 dissrapper: play sgroast -> singer sc=32.2
+R5.10 dissrapper: play sgopeningbars -> singer sc=9.2
+R5.10 dissrapper: play sgadlib -> e45 sc=6.6
+R5.10 dissrapper: play sgmiccheck -> e45 sc=2.5
+R5.10 dissrapper: play sgpunchline -> e45 sc=1.0
+R5.11 -: STATE thief DEAD, dissrapper 4/60 b0 inc29 | Granite Titan 137/256 {} [Titan Fist 29]
+R5.11 dissrapper: play sgopeningbars -> singer sc=4.4
+R5.11 dissrapper: play sgduck sc=3.9
+R5.11 dissrapper: play sgfreestyle sc=3.9
+R5.11 dissrapper: play sgroast -> singer sc=8.0

@@ -1,0 +1,207 @@
+R1.1 -: STATE thief 60/60 b0 inc6, tidecaller 66/66 b0 inc9 | Reed Archer 27/27 {} [Piercing Reed 8], Dewdrop Lily 27/27 {} [Petal Slap 5]
+R1.1 thief: play precision -> e21 sc=10.9
+R1.1 thief: play stab -> e22 sc=6.6
+R1.1 thief: play th2_knucklebones -> e22 sc=4.7
+R1.1 thief: play cointoss sc=2.4
+R1.1 tidecaller: play brineshield -> eldritch sc=9.2
+R1.1 tidecaller: play undertow -> e22 sc=6.7
+R1.1 tidecaller: play abyssalward -> assassin sc=5.5
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.2 -: STATE thief 60/60 b0 inc0, tidecaller 66/66 b0 inc0 | Dewdrop Lily 8/27 {} [Dew Mend ]
+R1.2 thief: play stab -> e21 sc=275.0
+R1.2 thief: pick c3_tripwire
+R1.2 tidecaller: pick callspecialists
+R2.2 -: event hunt n1 buttons 4 phase event
+R2.1 -: STATE thief 60/60 b0 inc12, tidecaller 66/66 b0 inc0 | Spirit of the Bear 129/129 {} [Crushing Paw 9]
+R2.1 thief: play precision -> e29 sc=10.9
+R2.1 thief: play stab -> e29 sc=6.6
+R2.1 thief: play th2_luckydodge -> assassin sc=6.1
+R2.1 thief: play tcheapshot -> e29 sc=3.2
+R2.1 tidecaller: play brineshield -> assassin sc=9.2
+R2.1 tidecaller: play eldritchbite -> e29 sc=7.8
+R2.1 tidecaller: play undertow -> e29 sc=5.6
+R2.1 tidecaller: play summonspawn sc=2.8
+R2.2 -: STATE thief 58/60 b0 inc0, tidecaller 66/66 b0 inc0 | Spirit of the Bear 82/129 {} [Stand Your Ground ]
+R2.2 thief: play pickpocket -> e29 sc=3.7
+R2.2 thief: play c3_tripwire -> e29 sc=3.6
+R2.2 thief: play cointoss sc=2.4
+R2.2 thief: play th2_knucklebones -> e29 sc=5.5
+R2.2 tidecaller: play undertow -> e29 sc=8.8
+R2.2 tidecaller: play summonspawn sc=4.0
+R2.2 tidecaller: play fling -> e29 sc=1.3
+R2.3 -: STATE thief 58/60 b0 inc14, tidecaller 66/66 b0 inc0 | Spirit of the Bear 45/129 b13 {c3trapped:1 etaunt:1} [Maul 8]
+R2.3 thief: play precision -> e29 sc=22.3
+R2.3 thief: play th2_luckydodge -> assassin sc=8.9
+R2.3 thief: play th2_knucklebones -> e29 sc=4.1
+R2.3 thief: play tcheapshot -> e29 sc=3.2
+R2.3 thief: play duckroll -> assassin sc=1.4
+R2.3 tidecaller: play undertow -> e29 sc=9.3
+R2.3 tidecaller: play summonspawn sc=4.0
+R2.4 -: STATE thief 58/60 b0 inc13, tidecaller 66/66 b0 inc0 | Spirit of the Bear 10/129 {} [Crushing Paw 9]
+R2.4 thief: play stab -> e29 sc=303.5
+R2.4 thief: pick blackmarket
+R2.4 tidecaller: pick summonleviathan
+R2.4 -: event hunt n2 buttons 4 phase event
+R2.1 -: STATE thief 58/60 b0 inc36, tidecaller 66/66 b0 inc0 | Thorn Stalker 28/28 {} [Twin Thorns 5], Thorn Stalker 31/31 {} [Poison Barb 6], Thorn Stalker 31/31 {} [Twin Thorns 5]
+R2.1 thief: play c3_tripwire -> e37 sc=13.8
+R2.1 thief: play evade -> assassin sc=9.3
+R2.1 thief: play duckroll -> assassin sc=7.0
+R2.1 thief: play th2_knucklebones -> e37 sc=4.7
+R2.1 tidecaller: play brineshield -> assassin sc=13.9
+R2.1 tidecaller: play brineshield -> assassin sc=10.2
+R2.1 tidecaller: play abyssalward -> assassin sc=6.1
+R2.1 tidecaller: play undertow -> e37 sc=5.6
+R2.2 -: STATE thief 54/60 b0 inc34, tidecaller 66/66 b0 inc0 | Thorn Stalker 9/28 {} [Backstab 10], Thorn Stalker 31/31 {} [Backstab 10], Thorn Stalker 31/31 {} [Poison Barb 6]
+R2.2 thief: play stab -> e37 sc=63.5
+R2.2 thief: play precision -> e39 sc=9.7
+R2.2 thief: play tcheapshot -> e38 sc=3.2
+R2.2 thief: play pickpocket -> e38 sc=2.4
+R2.2 tidecaller: play eldritchbite -> e38 sc=9.5
+R2.2 tidecaller: play abyssalward -> assassin sc=8.9
+R2.2 tidecaller: play summonspawn sc=2.8
+R2.2 tidecaller: play fling -> e38 sc=1.3
+R2.3 -: STATE thief 40/60 b0 inc27, tidecaller 66/66 b0 inc0 | Thorn Stalker 1/31 {} [Backstab 10], Thorn Stalker 19/31 {} [Twin Thorns 5]
+R2.3 thief: play pickpocket -> e38 sc=65.9
+R2.3 thief: play stab -> e39 sc=10.0
+R2.3 thief: play th2_luckydodge -> assassin sc=7.4
+R2.3 thief: play cointoss sc=2.4
+R2.3 thief: play c3_tripwire -> e39 sc=11.7
+R2.3 tidecaller: play brineshield -> assassin sc=9.3
+R2.3 tidecaller: play undertow -> e39 sc=6.7
+R2.3 tidecaller: play summonspawn sc=2.8
+R3.1 -: STATE thief 40/60 b0 inc33, tidecaller 66/66 b0 inc3 | Hexroot 37/37 {} [Hex Splash 5], Elder Thornwood 206/206 {} [Root Smash 23]
+R3.1 thief: play c3_tripwire -> e44 sc=40.2
+R3.1 thief: play th2_luckydodge -> assassin sc=21.4
+R3.1 thief: play evade -> assassin sc=8.7
+R3.1 thief: play tcheapshot -> e45 sc=8.2
+R3.1 thief: play pickpocket -> e45 sc=4.4
+R3.1 tidecaller: play abyssalward -> assassin sc=10.2
+R3.1 tidecaller: play undertow -> e45 sc=6.7
+R3.1 tidecaller: play summonspawn sc=2.8
+R3.1 tidecaller: play fling -> e45 sc=1.3
+R3.2 -: STATE thief 33/60 b0 inc8, tidecaller 63/66 b0 inc8 | Hexroot 5/37 {} [Root Hex ], Elder Thornwood 199/206 {} [Thorn Barrage 8]
+R3.2 thief: play stab -> e45 sc=23.3
+R3.2 thief: play cointoss sc=2.4
+R3.2 thief: play duckroll -> assassin sc=12.3
+R3.2 tidecaller: play brineshield -> eldritch sc=9.4
+R3.2 tidecaller: play summonspawn sc=4.0
+R3.2 tidecaller: play undertow -> e44 sc=1.2
+R3.3 -: STATE thief 32/60 b0 inc0, tidecaller 57/66 b0 inc0 | Elder Thornwood 187/206 {} [Barkskin ]
+R3.3 thief: play th2_rabbitsfoot sc=1.7
+R3.3 thief: play tcheapshot -> e44 sc=1.7
+R3.3 tidecaller: play eldritchbite -> e44 sc=5.3
+R3.3 tidecaller: play summonspawn sc=4.0
+R3.3 tidecaller: play brineshield -> eldritch sc=1.0
+R3.4 -: STATE thief 28/60 b0 inc36, tidecaller 53/66 b0 inc0 | Elder Thornwood 155/206 b29 {} [Root Smash 23]
+R3.4 thief: play c3_tripwire -> e44 sc=34.2
+R3.4 thief: play cointoss sc=2.4
+R3.4 thief: play evade -> assassin sc=27.3
+R3.4 tidecaller: play brineshield -> assassin sc=35.4
+R3.4 tidecaller: play abyssalward -> assassin sc=23.7
+R3.4 tidecaller: play summonspawn sc=4.5
+R3.5 -: STATE thief 15/60 b0 inc9, tidecaller 53/66 b0 inc9 | Elder Thornwood 145/206 {} [Thorn Barrage 8]
+R3.5 thief: play th2_luckydodge -> assassin sc=40.3
+R3.5 thief: play duckroll -> eldritch sc=9.9
+R3.5 thief: play evade -> eldritch sc=3.5
+R3.5 thief: play th2_rabbitsfoot sc=1.7
+R3.5 thief: play c3_tripwire -> e44 sc=12.7
+R3.5 thief: play precision -> e44 sc=3.6
+R3.5 thief: play blackmarket sc=2.1
+R3.5 tidecaller: play undertow -> e44 sc=13.1
+R3.5 tidecaller: play fling -> e44 sc=4.7
+R3.5 tidecaller: play summonspawn sc=4.5
+R3.5 tidecaller: play eldritchbite -> e44 sc=3.3
+R3.5 tidecaller: play abyssalward -> eldritch sc=6.6
+R3.6 -: STATE thief 15/60 b0 inc0, tidecaller 53/66 b0 inc0 | Elder Thornwood 65/206 {} [Barkskin ]
+R3.6 thief: play cointoss sc=2.4
+R3.6 tidecaller: play summonspawn sc=4.5
+R3.6 tidecaller: play brineshield -> assassin sc=1.4
+R3.7 -: STATE thief 15/60 b0 inc46, tidecaller 53/66 b0 inc0 | Elder Thornwood 37/206 b29 {} [Root Smash 23]
+R3.7 thief: play c3_tripwire -> e44 sc=18.2
+R3.7 thief: play precision -> e44 sc=8.6
+R3.7 thief: play th2_luckydodge -> assassin sc=1.8
+R3.7 thief: play th2_rabbitsfoot sc=1.7
+R3.7 thief: play duckroll -> assassin sc=3.0
+R3.7 tidecaller: play brineshield -> assassin sc=10.3
+R3.7 tidecaller: play abyssalward -> assassin sc=15.8
+R3.7 tidecaller: play summonspawn sc=4.5
+R3.8 -: STATE thief DEAD, tidecaller 53/66 b0 inc10 | Elder Thornwood 8/206 {} [Thorn Barrage 8]
+R3.8 tidecaller: play undertow -> e44 sc=291.2
+R3.8 thief: skip reward 
+R3.8 tidecaller: pick cmdcrush
+R4.1 -: STATE thief 15/60 b0 inc0, tidecaller 47/66 b0 inc0 | Nightshade 43/43 {} [Wilting Curse ], Spore Shaman 46/46 {} [Grow Sporelings ]
+R4.1 thief: play precision -> e56 sc=12.9
+R4.1 thief: play tcheapshot -> e55 sc=4.2
+R4.1 tidecaller: play cmdcrush sc=5.0
+R4.1 tidecaller: play summonspawn sc=2.8
+R4.2 -: STATE thief 15/60 b0 inc19, tidecaller 47/66 b0 inc5 | Nightshade 30/43 {} [Thorn Bolt 12], Spore Shaman 32/46 {} [Spore Cloud 4], Sprout 26/26 {c3summon:1} [Sap Mend ]
+R4.2 thief: play th2_luckydodge -> assassin sc=44.3
+R4.2 thief: play evade -> assassin sc=29.4
+R4.2 thief: play th2_knucklebones -> e55 sc=4.4
+R4.2 thief: play pickpocket -> e55 sc=3.8
+R4.2 thief: play cointoss sc=2.4
+R4.2 thief: play c3_tripwire -> e55 sc=25.1
+R4.2 tidecaller: play abyssalward -> assassin sc=19.3
+R4.2 tidecaller: play eldritchbite -> e55 sc=9.5
+R4.2 tidecaller: play fling -> e55 sc=21.6
+R4.2 tidecaller: play undertow -> e56 sc=5.6
+R4.2 tidecaller: play summonspawn sc=2.8
+R4.3 -: STATE thief 15/60 b0 inc6, tidecaller 42/66 b0 inc6 | Spore Shaman 41/46 {} [Spore Cloud 4], Sprout 19/26 {c3summon:1} [Sap Mend ]
+R4.3 thief: play precision -> e58 sc=13.9
+R4.3 thief: play th2_knucklebones -> e58 sc=24.0
+R4.3 thief: play stab -> e56 sc=11.0
+R4.3 thief: play cointoss sc=2.4
+R4.3 thief: play c3_tripwire -> e56 sc=14.6
+R4.3 tidecaller: play brineshield -> assassin sc=21.2
+R4.3 tidecaller: play undertow -> e56 sc=14.6
+R4.3 tidecaller: play abyssalward -> eldritch sc=6.0
+R4.3 tidecaller: play summonspawn sc=2.8
+R4.3 thief: pick th2_hothand
+R4.3 tidecaller: pick bloodwater
+R5.1 -: STATE thief 14/60 b0 inc12, tidecaller 45/66 b0 inc17 | Pinecone Sniper 48/48 {} [Needle Pierce 15], Hexroot 54/54 {} [Sap Drain 10]
+R5.1 thief: play th2_luckydodge -> assassin sc=26.3
+R5.1 thief: play blackmarket sc=10.3
+R5.1 thief: play stab -> e65 sc=7.6
+R5.1 thief: play tcheapshot -> e65 sc=4.2
+R5.1 tidecaller: play undertow -> e65 sc=13.7
+R5.1 tidecaller: play eldritchbite -> e65 sc=7.8
+R5.1 tidecaller: play summonspawn sc=2.8
+R5.2 -: STATE thief 12/60 b0 inc18, tidecaller 32/66 b0 inc0 | Pinecone Sniper 18/48 {} [Pinecone Shot 16], Hexroot 47/54 {} [Root Hex ]
+R5.2 thief: play c3_tripwire -> e65 sc=26.0
+R5.2 thief: play evade -> assassin sc=25.6
+R5.2 thief: play precision -> e66 sc=10.5
+R5.2 thief: play cointoss sc=2.4
+R5.2 tidecaller: play brineshield -> assassin sc=44.1
+R5.2 tidecaller: play undertow -> e65 sc=8.8
+R5.2 tidecaller: play brineshield -> assassin sc=6.9
+R5.2 tidecaller: play summonspawn sc=2.8
+R5.2 tidecaller: play cmdcrush sc=2.6
+R5.3 -: STATE thief 12/60 b0 inc0, tidecaller 32/66 b0 inc17 | Hexroot 18/54 {} [Strangle 15]
+R5.3 thief: play stab -> e66 sc=10.0
+R5.3 thief: play th2_knucklebones -> e66 sc=165.5
+R5.3 thief: play tcheapshot -> e66 sc=323.3
+R5.3 thief: pick th2_sidebet
+R5.3 tidecaller: pick riptide
+R6.1 -: STATE thief 12/60 b0 inc16, tidecaller 32/66 b0 inc8 | Briar Brute 86/86 {} [Cleave 16], Spore Shaman 47/47 {} [Grow Sporelings ], Moss Mender 36/36 {} [Cap Bonk 8]
+R6.1 thief: play precision -> e74 sc=12.9
+R6.1 thief: play th2_hothand -> e75 sc=8.4
+R6.1 thief: play stab -> e75 sc=7.6
+R6.1 thief: play tcheapshot -> e75 sc=4.2
+R6.1 tidecaller: play bloodwater sc=6.8
+R6.1 tidecaller: play undertow -> e75 sc=5.5
+R6.1 tidecaller: play summonspawn sc=2.8
+R6.1 tidecaller: play summonspawn sc=2.8
+R6.2 -: STATE thief DEAD, tidecaller 28/66 b0 inc19 | Briar Brute 49/86 {} [Cleave 16], Spore Shaman 47/47 {} [Spore Cloud 3], Sprout 26/26 {c3summon:1} [Sap Mend ], Moss Mender 15/36 {} [Moss Poultice ]
+R6.2 tidecaller: play brineshield -> eldritch sc=32.3
+R6.2 tidecaller: play riptide sc=26.3
+R6.2 tidecaller: play eldritchbite -> e74 sc=24.5
+R6.3 -: STATE thief DEAD, tidecaller 17/66 b0 inc31 | Briar Brute 55/86 {} [Impaling Thorn 13], Spore Shaman 26/47 {} [Fungal Bolt 11], Sprout 19/26 {c3summon:1} [Nibble 6]
+R6.3 tidecaller: play undertow -> e75 sc=17.6
+R6.3 tidecaller: play brineshield -> eldritch sc=22.6
+R6.3 tidecaller: play abyssalward -> eldritch sc=28.0
+R6.3 tidecaller: play cmdcrush sc=5.6
+R6.4 -: STATE thief DEAD, tidecaller 3/66 b0 inc30 | Briar Brute 16/86 {} [Frenzy 8], Spore Shaman 26/47 {} [Fungal Bolt 11], Sprout 19/26 {c3summon:1} [Leafguard ]
+R6.4 tidecaller: play undertow -> e75 sc=10.9
+R6.4 tidecaller: play eldritchbite -> e75 sc=56.0
+R6.4 tidecaller: play summonspawn sc=2.8

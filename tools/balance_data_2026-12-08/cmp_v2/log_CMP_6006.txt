@@ -1,0 +1,202 @@
+R1.1 -: STATE knockout 60/60 b0 inc22, tidecaller 66/66 b0 inc0 | Blood Bat 44/44 {} [Dive 9], Ghoul Ravager 49/49 {} [Frenzy 5]
+R1.1 knockout: play ironjaw sc=5.8
+R1.1 knockout: play mouthguard sc=6.5
+R1.1 knockout: play provoke sc=5.0
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 tidecaller: play eldritchbite -> e23 sc=9.0
+R1.1 tidecaller: play undertow -> e23 sc=5.5
+R1.1 tidecaller: play brineshield -> brawler sc=5.0
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.2 -: STATE knockout 51/60 b0 inc18, tidecaller 66/66 b0 inc0 | Blood Bat 29/44 {} [Dive 9], Ghoul Ravager 42/49 {} [Frenzy 5]
+R1.2 knockout: play ko_again sc=16.7
+R1.2 knockout: play provoke sc=5.9
+R1.2 knockout: play grit sc=4.9
+R1.2 tidecaller: play undertow -> e23 sc=8.8
+R1.2 tidecaller: play brineshield -> brawler sc=6.7
+R1.2 tidecaller: play abyssalward -> brawler sc=3.0
+R1.2 tidecaller: play abyssalward -> brawler sc=2.9
+R1.2 tidecaller: play summonspawn sc=2.8
+R1.3 -: STATE knockout 52/61 b0 inc7, tidecaller 66/66 b0 inc0 | Blood Bat 15/44 {} [Dive 9]
+R1.3 knockout: play ko_again sc=16.7
+R1.3 knockout: play mouthguard sc=8.5
+R1.3 tidecaller: play summonspawn sc=4.0
+R1.3 tidecaller: play summonspawn sc=4.0
+R1.3 tidecaller: play abyssalward -> brawler sc=2.5
+R1.3 tidecaller: play abyssalward -> brawler sc=1.4
+R1.3 knockout: pick ko_corner
+R1.3 tidecaller: pick summonassassin
+R2.1 -: STATE knockout 57/61 b0 inc0, tidecaller 66/66 b0 inc9 | Moaning Wraith 33/33 {} [Wail ], Grave Hexer 33/33 {} [Hex Bolt 8]
+R2.1 knockout: play ko_gloves [kF] sc=8.8
+R2.1 knockout: play mouthguard sc=4.1
+R2.1 tidecaller: play brineshield -> eldritch sc=9.2
+R2.1 tidecaller: play eldritchbite -> e33 sc=7.8
+R2.1 tidecaller: play undertow -> e33 sc=5.5
+R2.1 tidecaller: play brineshield -> eldritch sc=4.7
+R2.2 -: STATE knockout 61/61 b0 inc11, tidecaller 66/66 b0 inc9 | Moaning Wraith 18/33 {} [Soul Touch 11], Grave Hexer 33/33 {} [Hex Bolt 8]
+R2.2 knockout: play ko_again sc=15.5
+R2.2 knockout: play grit sc=3.3
+R2.2 tidecaller: play undertow -> e33 sc=11.3
+R2.2 tidecaller: play summonspawn sc=4.0
+R2.2 tidecaller: play fling -> e33 sc=34.7
+R2.2 tidecaller: play summonspawn sc=2.8
+R2.3 -: STATE knockout 61/61 b0 inc0, tidecaller 57/66 b0 inc9 | Grave Hexer 26/33 {} [Hex Bolt 8]
+R2.3 knockout: play provoke sc=8.6
+R2.3 knockout: play ironjaw sc=3.0
+R2.3 tidecaller: play eldritchbite -> e34 sc=9.0
+R2.3 tidecaller: play undertow -> e34 sc=7.6
+R2.3 tidecaller: play brineshield -> brawler sc=4.6
+R2.3 tidecaller: play summonspawn sc=2.8
+R2.3 knockout: pick bringit
+R2.3 tidecaller: pick feedfrenzy
+R3.1 -: STATE knockout 61/61 b0 inc0, tidecaller 57/66 b0 inc11 | Phantom Duelist 176/176 {exposed:1} [Riposte 11]
+R3.1 knockout: play provoke sc=6.2
+R3.1 knockout: play ironjaw sc=4.1
+R3.1 knockout: play grit sc=3.2
+R3.1 knockout: play handwraps sc=2.5
+R3.1 tidecaller: play undertow -> e46 sc=11.2
+R3.1 tidecaller: play brineshield -> brawler sc=5.9
+R3.1 tidecaller: play abyssalward -> brawler sc=2.2
+R3.1 tidecaller: play feedfrenzy sc=0.7
+R3.2 -: STATE knockout 61/61 b0 inc18, tidecaller 57/66 b0 inc0 | Phantom Duelist 166/176 b19 {intangible:1 enGarde:1} [Flurry 8]
+R3.2 knockout: play ko_again sc=18.4
+R3.2 knockout: play ko_gloves [kG] sc=7.4
+R3.2 tidecaller: play summonspawn sc=4.5
+R3.2 tidecaller: play summonspawn sc=4.0
+R3.3 -: STATE knockout 49/61 b0 inc0, tidecaller 54/66 b0 inc11 | Phantom Duelist 166/176 {exposed:1} [Riposte 11]
+R3.3 knockout: play provoke sc=8.9
+R3.3 knockout: play mouthguard sc=6.3
+R3.3 knockout: play grit sc=2.1
+R3.3 knockout: play ironjaw sc=1.8
+R3.3 tidecaller: play undertow -> e46 sc=19.4
+R3.3 tidecaller: play undertow -> e46 sc=13.4
+R3.3 tidecaller: play brineshield -> brawler sc=6.7
+R3.3 tidecaller: play summonspawn sc=4.5
+R3.3 tidecaller: play summonassassin sc=1.1
+R3.4 -: STATE knockout 49/62 b0 inc14, tidecaller 54/66 b0 inc15 | Phantom Duelist 104/176 b17 {intangible:1 witching:1 enGarde:1} [Lunge 24]
+R3.4 knockout: play ko_again sc=16.7
+R3.4 knockout: play mouthguard sc=7.2
+R3.4 tidecaller: play abyssalward -> eldritch sc=9.2
+R3.4 tidecaller: play abyssalward -> eldritch sc=8.6
+R3.4 tidecaller: play summonspawn sc=4.5
+R3.5 -: STATE knockout 40/62 b0 inc0, tidecaller 46/66 b0 inc14 | Phantom Duelist 104/176 {witching:1 exposed:1} [Riposte 11]
+R3.5 knockout: play bringit sc=14.2
+R3.5 knockout: play mouthguard sc=7.5
+R3.5 tidecaller: play brineshield -> brawler sc=7.3
+R3.5 tidecaller: play abyssalward -> brawler sc=4.9
+R3.5 tidecaller: play feedfrenzy sc=2.4
+R3.5 tidecaller: play abyssalward -> brawler sc=2.3
+R3.6 -: STATE knockout 45/62 b0 inc18, tidecaller 46/66 b0 inc0 | Phantom Duelist 11/176 b19 {witching:1 intangible:1 enGarde:1} [Flurry 8]
+R3.6 knockout: play ko_again sc=13.5
+R3.6 knockout: play mouthguard sc=8.4
+R3.6 knockout: play grit sc=2.1
+R3.6 tidecaller: play brineshield -> brawler sc=7.8
+R3.7 -: STATE knockout 33/63 b0 inc0, tidecaller 41/66 b0 inc15 | Phantom Duelist 11/176 {witching:1 exposed:1} [Riposte 11]
+R3.7 knockout: play ko_again sc=16.7
+R3.7 knockout: play provoke sc=10.5
+R3.7 tidecaller: play undertow -> e46 sc=304.5
+R3.7 knockout: pick ko_transfer
+R3.7 tidecaller: pick summonexploder
+R4.7 tidecaller: upgrade summonexploder
+R5.1 -: STATE knockout 52/63 b0 inc3, tidecaller 41/66 b0 inc22 | The Master of the House 215/215 {exposed:1} [Riposte 13], Candle Imp 35/35 {} [Fire Bolt 6], Candle Imp 35/35 {} [Hellsparks 3]
+R5.1 knockout: play bringit sc=19.0
+R5.1 knockout: play provoke sc=6.0
+R5.1 knockout: play grit sc=5.0
+R5.1 tidecaller: play undertow -> e60 sc=13.7
+R5.1 tidecaller: play eldritchbite -> e60 sc=10.8
+R5.1 tidecaller: play summonspawn sc=2.8
+R5.2 -: STATE knockout 39/63 b0 inc34, tidecaller 38/66 b0 inc0 | The Master of the House 193/215 b22 {taunted:1 intangible:1 enGarde:1} [Flurry 9], Candle Imp 28/35 {taunted:1} [Dark Ward ], Candle Imp 35/35 {taunted:1} [Fire Bolt 6]
+R5.2 knockout: play mouthguard sc=49.1
+R5.2 knockout: play mouthguard sc=23.4
+R5.2 knockout: play ironjaw sc=7.2
+R5.2 tidecaller: play brineshield -> brawler sc=8.1
+R5.2 tidecaller: play brineshield -> brawler sc=7.3
+R5.2 tidecaller: play abyssalward -> brawler sc=4.8
+R5.2 tidecaller: play fling -> e61 sc=1.3
+R5.2 tidecaller: play feedfrenzy sc=0.7
+R5.3 -: STATE knockout 40/64 b0 inc20, tidecaller 38/66 b0 inc17 | The Master of the House 193/215 {intangible:1 enGarde:1} [Lunge 27], Candle Imp 14/35 b5 {strength:1} [Dark Ward ], Candle Imp 15/35 {} [Hellsparks 3]
+R5.3 knockout: play ko_again sc=16.7
+R5.3 knockout: play ko_standing sc=7.2
+R5.3 tidecaller: play undertow -> e62 sc=23.0
+R5.3 tidecaller: play brineshield -> eldritch sc=12.6
+R5.3 tidecaller: play abyssalward -> eldritch sc=8.0
+R5.3 tidecaller: play summonspawn sc=2.8
+R5.4 -: STATE knockout 24/64 b0 inc6, tidecaller 37/66 b0 inc16 | The Master of the House 192/215 {witching:1 exposed:1} [Riposte 13], Candle Imp 14/35 b5 {strength:2 witching:1} [Fire Bolt 6], Candle Imp 10/35 {witching:1} [Dark Ward ]
+R5.4 knockout: play mouthguard sc=14.3
+R5.4 knockout: play ko_transfer [kTG] sc=13.1
+R5.4 tidecaller: play fling -> e62 sc=19.7
+R5.4 tidecaller: play brineshield -> eldritch sc=15.2
+R5.4 tidecaller: play abyssalward -> eldritch sc=9.6
+R5.4 tidecaller: play summonspawn sc=2.8
+R5.4 knockout: pick ko_knockyou
+R5.4 tidecaller: pick tsunami
+R6.4 knockout: upgrade knockout
+R7.4 tidecaller: buy bloodwater
+R8.1 -: STATE knockout 49/65 b0 inc0, tidecaller 57/66 b0 inc6 | Crypt Stalker 57/57 {} [Expose Weakness 6], Lich King 199/199 {} [Curse of Ages ], Phylactery 50/50 {} [Holding the soul ]
+R8.1 knockout: play mouthguard sc=8.5
+R8.1 knockout: play ko_transfer [kTG] sc=9.6
+R8.1 tidecaller: play undertow -> e80 sc=16.1
+R8.1 tidecaller: play summonspawn sc=4.0
+R8.1 tidecaller: play summonspawn sc=2.8
+R8.2 -: STATE knockout 54/65 b0 inc23, tidecaller 59/66 b0 inc37 | Crypt Stalker 52/57 {} [Grave Daggers 5], Lich King 185/199 b19 {} [Soul Burst 23], Phylactery 50/50 {} [Holding the soul ]
+R8.2 knockout: play ko_again sc=16.7
+R8.2 knockout: play mouthguard sc=13.8
+R8.2 knockout: play grit sc=4.9
+R8.2 tidecaller: play brineshield -> eldritch sc=15.3
+R8.2 tidecaller: play brineshield -> eldritch sc=13.3
+R8.2 tidecaller: play undertow -> e80 sc=11.9
+R8.2 tidecaller: play eldritchbite -> e80 sc=7.8
+R8.2 tidecaller: play fling -> e80 sc=1.3
+R8.3 -: STATE knockout 57/66 b0 inc12, tidecaller 34/66 b0 inc28 | Crypt Stalker 17/57 {} [Backstab 14], Lich King 77/199 {poison:8} [Frost Nova 14], Phylactery 50/50 {} [Holding the soul ]
+R8.3 knockout: play provoke sc=39.1
+R8.3 knockout: play mouthguard sc=16.0
+R8.3 knockout: play grit sc=3.5
+R8.3 tidecaller: play tsunami sc=125.7
+R8.4 -: STATE knockout 53/66 b0 inc0, tidecaller 26/66 b0 inc0 | Lich King 38/199 {poison:7 witching:1} [Curse of Ages ], Phylactery 17/50 {witching:1} [Holding the soul ]
+R8.4 knockout: play ko_transfer [kTG] sc=30.3
+R8.4 knockout: play ko_knockyou sc=7.3
+R8.4 tidecaller: play eldritchbite -> e79 sc=8.0
+R8.4 tidecaller: play fling -> e79 sc=3.3
+R8.4 tidecaller: play summonspawn sc=2.8
+R8.4 knockout: pick ko_muscle
+R8.4 tidecaller: pick madnessveil
+R10.1 -: STATE knockout 67/67 b0 inc28, tidecaller 46/66 b0 inc14 | Rotting Crossbowman 46/46 {} [Heavy Bolt 14], Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 knockout: play ko_again sc=16.7
+R10.1 knockout: play handwraps sc=2.5
+R10.1 tidecaller: play brineshield -> eldritch sc=12.0
+R10.1 tidecaller: play undertow -> e98 sc=8.8
+R10.1 tidecaller: play feedfrenzy sc=0.7
+R10.2 -: STATE knockout 39/67 b0 inc29, tidecaller 38/66 b0 inc0 | Rotting Crossbowman 37/46 {} [Plague Bolt 9], Malgrath, the Hollow King 309/309 {decree:1} [Dread Command 20]
+R10.2 knockout: play mouthguard sc=31.1
+R10.2 knockout: play mouthguard sc=25.4
+R10.2 knockout: play provoke sc=8.5
+R10.2 knockout: play grit sc=2.1
+R10.2 tidecaller: play tsunami sc=90.0
+R10.2 tidecaller: play undertow -> e97 sc=16.7
+R10.2 tidecaller: play abyssalward -> brawler sc=3.5
+R10.3 -: STATE knockout 42/67 b0 inc7, tidecaller 46/66 b0 inc26 | Malgrath, the Hollow King 266/309 {decree:1} [Royal Execution 13]
+R10.3 knockout: play ko_transfer [kTG] sc=13.9
+R10.3 knockout: play mouthguard sc=20.3
+R10.3 tidecaller: play brineshield -> eldritch sc=15.8
+R10.3 tidecaller: play brineshield -> eldritch sc=13.4
+R10.3 tidecaller: play abyssalward -> eldritch sc=8.5
+R10.3 tidecaller: play eldritchbite -> e97 sc=6.6
+R10.4 -: STATE knockout 40/68 b0 inc16, tidecaller 32/66 b0 inc6 | Malgrath, the Hollow King 145/309 {strength:3 witching:1} [Gathering Doom (Cataclysm next!) ], Herald of the Crown 43/43 {c3summon:1 witching:1} [Hellsparks 3], Herald of the Crown 43/43 {c3summon:1 witching:1} [Fire Bolt 7]
+R10.4 knockout: play ko_again sc=16.7
+R10.4 knockout: play mouthguard sc=13.3
+R10.4 knockout: play grit sc=3.8
+R10.4 tidecaller: play madnessveil sc=12.1
+R10.4 tidecaller: play feedfrenzy sc=0.7
+R10.5 -: STATE knockout 41/69 b0 inc54, tidecaller 31/66 b0 inc48 | Malgrath, the Hollow King 103/309 b62 {strength:6 witching:1 poison:8} [Cataclysm 30], Herald of the Crown 43/43 {c3summon:1 witching:1} [Fire Bolt 7], Herald of the Crown 43/43 {c3summon:1 witching:1} [Hellsparks 3]
+R10.5 knockout: play bringit sc=57.5
+R10.5 knockout: play ko_standing sc=42.4
+R10.5 tidecaller: play undertow -> e100 sc=14.7
+R10.5 tidecaller: play eldritchbite -> e100 sc=11.5
+R10.5 tidecaller: play summonspawn sc=4.0
+R10.5 tidecaller: play fling -> e100 sc=3.3
+R10.6 -: STATE knockout 11/69 b0 inc5, tidecaller DEAD | Malgrath, the Hollow King 158/309 {strength:6 witching:1 poison:7} [Gathering Doom (Cataclysm next!) ], Herald of the Crown 2/43 {c3summon:1 witching:1} [Fire Bolt 7], Herald of the Crown 43/43 {c3summon:1 witching:1} [Dark Ward ]
+R10.6 knockout: play mouthguard sc=26.0
+R10.6 knockout: play ko_again sc=14.3
+R10.6 knockout: play grit sc=2.1
+R10.7 -: STATE knockout 18/70 b0 inc34, tidecaller DEAD | Malgrath, the Hollow King 103/309 b62 {strength:9 witching:1 poison:14} [Cataclysm 30], Herald of the Crown 2/43 {c3summon:1 witching:1} [Hellsparks 3], Herald of the Crown 43/43 b6 {c3summon:1 witching:1 strength:1} [Fire Bolt 7]
+R10.7 knockout: play ko_transfer [kTG] sc=33.6
+R10.7 knockout: play handwraps sc=2.5

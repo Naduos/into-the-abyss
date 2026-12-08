@@ -1,0 +1,359 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc0, templar 70/70 b0 inc0 | Obsidian Hexstone 27/27 {} [Cursed Shard ], Golem Shaper 30/30 {} [Shape Pebble ]
+R1.1 drunkmaster: play dmx_rinse sc=6.6
+R1.1 drunkmaster: play ironjaw sc=2.6
+R1.1 templar: play pholystrike -> e21 sc=6.5
+R1.1 templar: play playonhands -> brawler sc=3.1
+R1.1 templar: play shieldfaith sc=1.1
+R1.1 templar: play protectweak -> brawler sc=1.0
+R1.2 -: STATE drunkmaster 84/84 b0 inc8, templar 70/70 b0 inc6 | Pebble Golem 17/17 {c3summon:1} [Rock Guard ], Obsidian Hexstone 18/27 {} [Shadow Quake 5], Golem Shaper 26/30 {burn:1} [Stone Shower 3]
+R1.2 drunkmaster: play drunkenfist [transfer] sc=20.0
+R1.2 drunkmaster: play dmoopsie [steal] sc=14.8
+R1.2 drunkmaster: play hiccupburst [plunder] sc=6.8
+R1.2 drunkmaster: play dmx_sober sc=4.5
+R1.2 drunkmaster: play grit sc=1.9
+R1.2 templar: play smite -> e22 sc=54.5
+R1.2 templar: play retribution sc=12.5
+R1.2 templar: play blessedarmor sc=11.3
+R1.2 templar: play pholystrike -> e21 sc=5.3
+R1.2 templar: play shieldfaith sc=1.1
+R1.2 drunkmaster: pick dmnextmorning
+R1.2 templar: pick spikedfortress
+R2.2 drunkmaster: upgrade dmnextmorning
+R2.2 templar: upgrade spikedfortress
+R3.1 -: STATE drunkmaster 84/84 b0 inc0, templar 70/70 b0 inc31 | Grimhorn 140/140 {mounted:1} [Trample 17], Brann Frostbeard 60/60 {} [Spot Prey 8]
+R3.1 drunkmaster: play dmnextmorning [steal] sc=8.9
+R3.1 drunkmaster: play provoke sc=24.1
+R3.1 drunkmaster: play ironjaw sc=9.1
+R3.1 drunkmaster: play grit sc=5.1
+R3.1 templar: play blessedarmor sc=7.3
+R3.1 templar: play pholystrike -> e28 sc=6.5
+R3.1 templar: play playonhands -> brawler sc=1.9
+R3.1 templar: play shieldfaith sc=1.1
+R3.2 -: STATE drunkmaster 82/84 b0 inc5, templar 70/70 b0 inc22 | Grimhorn 127/140 {mounted:1} [Tusk Sweep 11], Brann Frostbeard 57/60 {} [Spear Toss 11]
+R3.2 drunkmaster: play drunkenfist [steal] sc=10.4
+R3.2 drunkmaster: play dmx_rinse sc=5.4
+R3.2 drunkmaster: play dmoopsie [heal] sc=3.5
+R3.2 templar: play spikedfortress sc=51.6
+R3.2 templar: play retribution sc=11.6
+R3.2 templar: play smite -> e28 sc=8.3
+R3.2 templar: play pholystrike -> e28 sc=5.3
+R3.2 templar: play shieldfaith sc=1.1
+R3.3 -: STATE drunkmaster 83/84 b0 inc0, templar 70/70 b0 inc0 | Grimhorn 78/140 {mounted:1} [Bellow ], Brann Frostbeard 23/60 {burn:1} [War Horn ]
+R3.3 drunkmaster: play dmnextmorning [heal] sc=9.2
+R3.3 drunkmaster: play dmx_sober sc=4.5
+R3.3 drunkmaster: play dmoopsie [steal] sc=3.0
+R3.3 drunkmaster: play grit sc=1.9
+R3.3 templar: play spikedfortress sc=24.8
+R3.3 templar: play pholystrike -> e29 sc=17.2
+R3.3 templar: play smite -> e28 sc=11.3
+R3.3 templar: play protectweak -> brawler sc=6.0
+R3.4 -: STATE drunkmaster 84/84 b0 inc18, templar 70/70 b0 inc0 | Grimhorn 63/140 {stampede:1 strength:3} [Trample 17]
+R3.4 drunkmaster: play drunkenfist [steal] sc=21.6
+R3.4 drunkmaster: play dmx_rinse sc=8.4
+R3.4 drunkmaster: play sturdybody sc=4.0
+R3.4 templar: play pholystrike -> e28 sc=8.5
+R3.4 templar: play blessedarmor sc=7.3
+R3.4 templar: play playonhands -> brawler sc=1.9
+R3.4 templar: play shieldfaith sc=1.1
+R3.5 -: STATE drunkmaster 84/84 b0 inc23, templar 70/70 b0 inc0 | Grimhorn 36/140 {burn:2 stampede:1 strength:3} [Gore 8]
+R3.5 drunkmaster: play hiccupburst [plunder] sc=22.0
+R3.5 drunkmaster: play dmx_sober sc=10.5
+R3.5 drunkmaster: play ironjaw sc=6.3
+R3.5 drunkmaster: play grit sc=4.3
+R3.5 templar: play protectweak -> brawler sc=14.5
+R3.5 templar: play smite -> e28 sc=12.5
+R3.5 templar: play pholystrike -> e28 sc=296.4
+R3.5 drunkmaster: pick dmthief
+R3.5 templar: pick holyreversal
+R4.5 -: event forge n1 buttons 1 phase event
+R4.5 -: event forge n2 buttons 23 phase event
+R4.5 -: event forge n3 buttons 23 phase event
+R4.5 -: event forge n4 buttons 22 phase event
+R4.5 -: event forge n5 buttons 22 phase event
+R4.5 -: event forge n6 buttons 21 phase event
+R4.5 -: event forge n7 buttons 21 phase event
+R4.5 -: event forge n8 buttons 21 phase event
+R4.5 -: event forge n9 buttons 20 phase event
+R4.5 -: event forge n10 buttons 19 phase event
+R4.5 -: event forge n11 buttons 19 phase event
+R4.5 -: event forge n12 buttons 19 phase event
+R4.5 -: event forge n13 buttons 19 phase event
+R4.5 -: event forge n14 buttons 18 phase event
+R4.5 -: event forge n15 buttons 17 phase event
+R4.5 -: event forge n16 buttons 15 phase event
+R4.5 -: event forge n17 buttons 15 phase event
+R4.5 -: event forge n18 buttons 15 phase event
+R4.5 -: event forge n19 buttons 14 phase event
+R4.5 -: event forge n20 buttons 14 phase event
+R4.5 -: event forge n21 buttons 14 phase event
+R4.5 -: event forge n22 buttons 13 phase event
+R4.5 -: event forge n23 buttons 12 phase event
+R4.5 -: event forge n24 buttons 11 phase event
+R4.5 -: event forge n25 buttons 11 phase event
+R4.5 -: event forge n26 buttons 11 phase event
+R4.5 -: event forge n27 buttons 11 phase event
+R4.5 -: event forge n28 buttons 11 phase event
+R4.5 -: event forge n29 buttons 11 phase event
+R4.5 -: event forge n30 buttons 11 phase event
+R4.5 -: event forge n31 buttons 11 phase event
+R4.5 -: event forge n32 buttons 11 phase event
+R4.5 -: event forge n33 buttons 9 phase event
+R4.5 -: event forge n34 buttons 8 phase event
+R4.5 -: event forge n35 buttons 7 phase event
+R4.5 -: event forge n36 buttons 6 phase event
+R4.5 -: event forge n37 buttons 5 phase event
+R4.5 -: event forge n38 buttons 4 phase event
+R4.5 -: event forge n39 buttons 4 phase event
+R4.5 -: event forge n40 buttons 3 phase event
+R5.5 -: event golem n1 buttons 1 phase event
+R5.1 -: STATE drunkmaster 84/84 b0 inc18, templar 70/70 b0 inc0 | Crystal Giant 195/195 {} [Crystal Fist 18]
+R5.1 drunkmaster: play dmthief sc=6.9
+R5.1 drunkmaster: play ironjaw sc=5.0
+R5.1 drunkmaster: play grit sc=4.3
+R5.1 drunkmaster: play dmx_rinse sc=2.4
+R5.1 templar: play protectweak -> brawler sc=13.7
+R5.1 templar: play blessedarmor sc=7.3
+R5.1 templar: play smite -> e34 sc=5.3
+R5.1 templar: play pholystrike -> e34 sc=2.3
+R5.1 templar: play shieldfaith sc=1.1
+R5.2 -: STATE drunkmaster 80/84 b0 inc5, templar 70/70 b0 inc11 | Crystal Giant 181/195 {burn:2} [Refract 11]
+R5.2 drunkmaster: play dmnextmorning [heal] sc=14.3
+R5.2 drunkmaster: play provoke sc=4.3
+R5.2 drunkmaster: play dmx_sober sc=2.5
+R5.2 templar: play retribution sc=12.6
+R5.2 templar: play shieldfaith sc=9.3
+R5.2 templar: play pholystrike -> e34 sc=2.3
+R5.2 templar: play holyreversal -> e34 sc=1.0
+R5.3 -: STATE drunkmaster 80/84 b0 inc13, templar 70/70 b0 inc0 | Crystal Giant 148/195 {burn:7 poison:2} [Crystal Fist 18]
+R5.3 drunkmaster: play dmoopsie [steal] sc=9.4
+R5.3 drunkmaster: play ironjaw sc=7.0
+R5.3 drunkmaster: play chaser sc=4.2
+R5.3 drunkmaster: play dmnextmorning [steal] sc=8.0
+R5.3 drunkmaster: play grit sc=1.9
+R5.3 templar: play spikedfortress sc=24.8
+R5.3 templar: play retribution sc=10.4
+R5.3 templar: play pholystrike -> e34 sc=2.3
+R5.3 templar: play pholystrike -> e34 sc=2.3
+R5.4 -: STATE drunkmaster 84/84 b0 inc6, templar 70/70 b0 inc6 | Crystal Giant 122/195 {burn:12 poison:1} [Refract 11]
+R5.4 drunkmaster: play sturdybody sc=6.4
+R5.4 drunkmaster: play dmx_sober sc=1.5
+R5.4 templar: play blessedarmor sc=15.3
+R5.4 templar: play smite -> e34 sc=6.5
+R5.4 templar: play playonhands -> brawler sc=1.9
+R5.4 templar: play shieldfaith sc=1.1
+R5.4 templar: play shieldfaith sc=1.1
+R5.5 -: STATE drunkmaster 84/84 b0 inc12, templar 70/70 b0 inc0 | Crystal Giant 91/195 {burn:11 poison:3} [Crystal Fist 18]
+R5.5 drunkmaster: play sturdybody sc=13.7
+R5.5 drunkmaster: play ironjaw sc=2.7
+R5.5 drunkmaster: play chaser sc=1.2
+R5.5 drunkmaster: play grit sc=1.9
+R5.5 templar: play retribution sc=11.6
+R5.5 templar: play blessedarmor sc=7.3
+R5.5 templar: play smite -> e34 sc=5.3
+R5.5 templar: play tauntpresence sc=0.4
+R5.6 -: STATE drunkmaster 84/84 b0 inc6, templar 70/70 b0 inc6 | Crystal Giant 70/195 {burn:10 poison:2} [Refract 11]
+R5.6 drunkmaster: play dmnextmorning [steal] sc=11.5
+R5.6 drunkmaster: play dmoopsie [steal] sc=5.6
+R5.6 drunkmaster: play dmx_rinse sc=3.6
+R5.6 drunkmaster: play dmx_sober sc=1.5
+R5.6 templar: play shieldfaith sc=10.3
+R5.6 templar: play pholystrike -> e34 sc=3.5
+R5.6 templar: play pholystrike -> e34 sc=2.3
+R5.6 templar: play playonhands -> brawler sc=1.9
+R5.6 templar: play protectweak -> knight sc=1.0
+R5.7 -: STATE drunkmaster 84/84 b0 inc11, templar 70/70 b0 inc0 | Crystal Giant 32/195 {burn:18 poison:4} [Crystal Fist 18]
+R5.7 drunkmaster: play dmnextmorning [steal] sc=11.7
+R5.7 drunkmaster: play dmx_rinse sc=3.6
+R5.7 drunkmaster: play dmx_sober sc=2.7
+R5.7 drunkmaster: play ironjaw sc=1.4
+R5.7 templar: play spikedfortress sc=24.8
+R5.7 templar: play blessedarmor sc=6.1
+R5.7 templar: play smite -> e34 sc=2.5
+R5.7 templar: play shieldfaith sc=1.1
+R5.7 drunkmaster: pick dmthief
+R5.7 templar: pick guardianoath
+R6.7 drunkmaster: upgrade dmthief
+R6.7 templar: upgrade guardianoath
+R7.7 drunkmaster: upgrade dmthief
+R7.7 templar: upgrade holyreversal
+R8.1 -: STATE drunkmaster 84/84 b0 inc12, templar 70/70 b0 inc0 | Storm Rune-Shaman 214/214 {} [Gather Storm (1/2) 12]
+R8.1 drunkmaster: play drunkenfist [steal] sc=22.7
+R8.1 drunkmaster: play hiccupburst [solo] sc=8.4
+R8.1 drunkmaster: play grit sc=3.0
+R8.1 templar: play spikedfortress sc=24.8
+R8.1 templar: play guardianoath -> brawler sc=9.1
+R8.1 templar: play smite -> e41 sc=8.3
+R8.2 -: STATE drunkmaster 84/84 b0 inc0, templar 70/70 b0 inc17 | Storm Rune-Shaman 186/214 b9 {ice:6 strength:1} [Static Charge (2/2) 16]
+R8.2 drunkmaster: play dmnextmorning [steal] sc=18.1
+R8.2 drunkmaster: play dmx_rinse sc=6.6
+R8.2 drunkmaster: play dmx_sober sc=4.5
+R8.2 drunkmaster: play ironjaw sc=1.4
+R8.2 templar: play shieldfaith sc=16.6
+R8.2 templar: play retribution sc=12.6
+R8.2 templar: play shieldfaith sc=8.1
+R8.2 templar: play protectweak -> brawler sc=1.1
+R8.3 -: STATE drunkmaster 84/84 b0 inc31, templar 70/70 b0 inc88 | Storm Rune-Shaman 165/214 {ice:9 strength:1 burn:8 poison:2} [Lightning Storm! 14]
+R8.3 drunkmaster: play dmnextmorning [steal] sc=363.2
+R8.3 drunkmaster: play dmoopsie [steal] sc=4.2
+R8.3 drunkmaster: play dmthief sc=2.1
+R8.3 templar: play spikedfortress sc=25.2
+R8.3 templar: play smite -> e41 sc=9.5
+R8.3 templar: play pholystrike -> e41 sc=11.3
+R8.3 templar: play pholystrike -> e41 sc=5.3
+R8.3 templar: play playonhands -> brawler sc=1.9
+R8.4 -: STATE drunkmaster 84/84 b0 inc0, templar 70/70 b0 inc14 | Storm Rune-Shaman 110/214 {ice:2 strength:1 burn:13 poison:1} [Gather Storm (1/2) 12]
+R8.4 drunkmaster: play hiccupburst [plunder] sc=16.6
+R8.4 drunkmaster: play dmx_rinse sc=8.4
+R8.4 drunkmaster: play dmx_sober sc=7.5
+R8.4 drunkmaster: play grit sc=1.9
+R8.4 templar: play shieldfaith sc=14.9
+R8.4 templar: play retribution sc=12.5
+R8.4 templar: play shieldfaith sc=5.1
+R8.4 templar: play protectweak -> brawler sc=1.1
+R8.5 -: STATE drunkmaster 84/84 b0 inc0, templar 70/70 b0 inc19 | Storm Rune-Shaman 67/214 b13 {ice:2 burn:15 poison:3 strength:1} [Static Charge (2/2) 16]
+R8.5 drunkmaster: play hiccupburst [plunder] sc=16.8
+R8.5 drunkmaster: play drunkenfist [steal] sc=18.5
+R8.5 drunkmaster: play grit sc=1.9
+R8.5 templar: play blessedarmor sc=17.8
+R8.5 templar: play shieldfaith sc=14.6
+R8.5 templar: play holyreversal -> e41 sc=12.7
+R8.5 templar: play retribution sc=11.3
+R8.5 templar: play smite -> e41 sc=8.3
+R8.6 -: STATE drunkmaster 84/84 b0 inc34, templar 70/70 b0 inc110 | Storm Rune-Shaman 4/214 b3 {ice:8 burn:14 poison:2} [Lightning Storm! 14]
+R8.6 drunkmaster: play dmoopsie [steal] sc=666.9
+R8.6 drunkmaster: pick dmx_pour
+R8.6 templar: pick thornedhalo
+R9.6 -: event guild n1 buttons 6 phase event
+R9.6 -: event guild n2 buttons 5 phase event
+R9.6 -: event guild n3 buttons 4 phase event
+R9.6 -: event guild n4 buttons 4 phase event
+R9.6 -: event guild n5 buttons 3 phase event
+R9.6 -: event guild n6 buttons 2 phase event
+R9.6 -: event guild n7 buttons 6 phase event
+R9.6 -: event guild n8 buttons 5 phase event
+R9.6 -: event guild n9 buttons 4 phase event
+R9.6 -: event guild n10 buttons 3 phase event
+R9.6 -: event guild n11 buttons 2 phase event
+R9.6 -: event guild n12 buttons 2 phase event
+R9.6 -: event guild n13 buttons 2 phase event
+R9.6 -: event guild n14 buttons 1 phase event
+R9.6 -: event guild n15 buttons 0 phase event
+R9.6 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R10.1 -: STATE drunkmaster 84/84 b0 inc16, templar 70/70 b0 inc0 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 drunkmaster: play winespray [steal] sc=24.8
+R10.1 drunkmaster: play winespray [steal] sc=13.5
+R10.1 templar: play retribution sc=11.6
+R10.1 templar: play guardianoath -> knight sc=8.5
+R10.1 templar: play guardianoath -> knight sc=7.3
+R10.2 -: STATE drunkmaster 84/84 b0 inc0, templar 70/70 b0 inc0 | Vaelor, the Aegis Colossus 317/333 aegis[21,25,25] {poison:3 aegis:21} [Charging (1/2) ]
+R10.2 drunkmaster: play dmthief sc=9.0
+R10.2 drunkmaster: play dmx_sober sc=5.1
+R10.2 drunkmaster: play grit sc=1.9
+R10.2 drunkmaster: play ironjaw sc=1.4
+R10.2 templar: play spikedfortress sc=24.8
+R10.2 templar: play smite -> e49 sc=6.3
+R10.2 templar: play pholystrike -> e49 sc=3.9
+R10.2 templar: play playonhands -> brawler sc=1.9
+R10.3 -: STATE drunkmaster 84/84 b0 inc50, templar 70/70 b0 inc36 | Vaelor, the Aegis Colossus 317/333 aegis[25,25] {poison:5 aegis:25 charging:1} [Annihilation Beam 71]
+R10.3 drunkmaster: play dmnextmorning [steal] sc=23.9
+R10.3 drunkmaster: play hiccupburst [solo] sc=22.5
+R10.3 drunkmaster: play drunkenfist [steal] sc=7.3
+R10.3 drunkmaster: play dmx_rinse sc=33.1
+R10.3 templar: play shieldfaith sc=19.3
+R10.3 templar: play protectweak -> brawler sc=18.6
+R10.3 templar: play tauntpresence sc=8.7
+R10.3 templar: play pholystrike -> e49 sc=3.9
+R10.4 -: STATE drunkmaster 51/84 b0 inc38, templar 57/70 b0 inc0 | Vaelor, the Aegis Colossus 314/333 {poison:4 burn:8 ice:9 vulnerable:2} [Shield Bash 20]
+R10.4 drunkmaster: play dmnextmorning [steal] sc=90.4
+R10.4 drunkmaster: play drunkenfist [steal] sc=28.7
+R10.4 drunkmaster: play grit sc=2.2
+R10.4 templar: play holyreversal -> e49 sc=26.4
+R10.4 templar: play spikedfortress sc=22.4
+R10.4 templar: play smite -> e49 sc=11.3
+R10.5 -: STATE drunkmaster 51/84 b0 inc17, templar 61/70 b0 inc0 | Vaelor, the Aegis Colossus 235/333 {poison:3 burn:13 ice:18 vulnerable:1} [Raise Aegis 16]
+R10.5 drunkmaster: play winespray [steal] sc=43.5
+R10.5 drunkmaster: play dmx_rinse sc=8.6
+R10.5 drunkmaster: play hiccupburst [solo] sc=11.4
+R10.5 drunkmaster: play chaser sc=5.6
+R10.5 templar: play pholystrike -> e49 sc=8.5
+R10.5 templar: play blessedarmor sc=7.3
+R10.5 templar: play thornedhalo sc=2.7
+R10.6 -: STATE drunkmaster 55/84 b0 inc0, templar 61/70 b0 inc0 | Vaelor, the Aegis Colossus 180/333 aegis[22,25,25] {poison:2 burn:7 ice:9 aegis:22} [Charging (1/2) ]
+R10.6 drunkmaster: play winespray [heal] sc=15.1
+R10.6 drunkmaster: play dmx_sober sc=11.5
+R10.6 drunkmaster: play dmoopsie [heal] sc=2.5
+R10.6 templar: play blessedarmor sc=10.7
+R10.6 templar: play playonhands -> brawler sc=10.2
+R10.6 templar: play shieldfaith sc=6.2
+R10.6 templar: play shieldfaith sc=6.2
+R10.7 -: STATE drunkmaster 72/84 b0 inc0, templar 61/70 b0 inc95 | Vaelor, the Aegis Colossus 180/333 aegis[16,25,25] {poison:8 burn:6 ice:9 aegis:16 charging:1} [Annihilation Beam 79]
+R10.7 drunkmaster: play chaser sc=5.7
+R10.7 drunkmaster: play dmnextmorning [heal] sc=21.8
+R10.7 drunkmaster: play dmx_pour -> knight sc=5.3
+R10.7 drunkmaster: play grit sc=1.9
+R10.7 templar: play pholystrike -> e49 sc=24.3
+R10.7 templar: play protectweak -> knight sc=36.2
+R10.7 templar: play holyreversal -> e49 sc=60.8
+R10.7 templar: play tauntpresence sc=32.0
+R10.8 -: STATE drunkmaster 79/84 b0 inc46, templar 15/70 b0 inc0 | Vaelor, the Aegis Colossus 180/333 aegis[1] {poison:7 burn:11 ice:12 aegis:1} [Shield Bash 20]
+R10.8 drunkmaster: play winespray [heal] sc=149.7
+R10.8 drunkmaster: play dmx_rinse sc=5.4
+R10.8 drunkmaster: play dmx_pour -> knight sc=4.3
+R10.8 templar: play spikedfortress sc=36.7
+R10.8 templar: play tauntpresence sc=3.8
+R10.9 -: STATE drunkmaster 83/84 b0 inc0, templar 15/70 b0 inc19 | Vaelor, the Aegis Colossus 166/333 b67 {poison:10 burn:13 ice:12 vulnerable:1} [Raise Aegis 16]
+R10.9 drunkmaster: play provoke sc=73.0
+R10.9 drunkmaster: play dmnextmorning [steal] sc=32.5
+R10.9 drunkmaster: play chaser sc=1.0
+R10.9 templar: play playonhands -> knight sc=20.8
+R10.9 templar: play retribution sc=11.6
+R10.9 templar: play smite -> e49 sc=8.6
+R10.9 templar: play shieldfaith sc=6.2
+R10.9 templar: play protectweak -> knight sc=4.4
+R10.10 -: STATE drunkmaster 84/84 b0 inc0, templar 21/70 b0 inc0 | Vaelor, the Aegis Colossus 141/333 aegis[20,25,25,25] {poison:4 burn:9 ice:7 aegis:20} [Charging (1/2) ]
+R10.10 drunkmaster: play dmnextmorning [steal] sc=17.8
+R10.10 drunkmaster: play dmx_sober sc=3.9
+R10.10 drunkmaster: play grit sc=1.9
+R10.10 drunkmaster: play dmoopsie [steal] sc=1.3
+R10.10 templar: play blessedarmor sc=11.2
+R10.10 templar: play shieldfaith sc=7.4
+R10.10 templar: play shieldfaith sc=7.4
+R10.11 -: STATE drunkmaster 84/84 b0 inc91, templar 21/70 b0 inc65 | Vaelor, the Aegis Colossus 141/333 aegis[18,25,25,25] {poison:6 burn:14 ice:10 aegis:18 charging:1} [Annihilation Beam 99]
+R10.11 drunkmaster: play dmx_pour -> brawler sc=51.8
+R10.11 drunkmaster: play drunkenfist [steal] sc=9.3
+R10.11 templar: play protectweak -> brawler sc=43.2
+R10.11 templar: play retribution sc=12.0
+R10.11 templar: play pholystrike -> e49 sc=5.6
+R10.11 templar: play pholystrike -> e49 sc=48.4
+R10.11 templar: play playonhands -> knight sc=3.9
+R10.12 -: STATE drunkmaster 23/84 b0 inc45, templar DEAD | Vaelor, the Aegis Colossus 141/333 aegis[19,25] {poison:5 burn:13 ice:16 aegis:19} [Shield Bash 20]
+R10.12 drunkmaster: play ironjaw sc=15.9
+R10.12 drunkmaster: play provoke sc=25.3
+R10.12 drunkmaster: play winespray [heal] sc=22.4
+R10.12 drunkmaster: play dmx_rinse sc=4.8
+R10.13 -: STATE drunkmaster 1/84 b0 inc14, templar DEAD | Vaelor, the Aegis Colossus 141/333 aegis[16] {poison:8 burn:15 ice:16 aegis:16} [Raise Aegis 16]
+R10.13 drunkmaster: play dmx_pour -> brawler sc=33.9
+R10.13 drunkmaster: play dmnextmorning [heal] sc=36.3
+R10.13 drunkmaster: play grit sc=2.1
+R10.14 -: STATE drunkmaster 4/84 b0 inc0, templar DEAD | Vaelor, the Aegis Colossus 116/333 {poison:7 burn:20 ice:19 vulnerable:1} [Charging (1/2) ]
+R10.14 drunkmaster: play winespray [heal] sc=35.7
+R10.14 drunkmaster: play dmoopsie [transfer] sc=19.8
+R10.14 drunkmaster: play chaser sc=16.4
+R10.14 drunkmaster: play dmx_rinse sc=5.4
+R10.15 -: STATE drunkmaster 14/84 b0 inc0, templar DEAD | Vaelor, the Aegis Colossus 47/333 {poison:10 burn:22 ice:19 vulnerable:1 charging:1} [Annihilation Beam 67]
+R10.15 drunkmaster: play winespray [heal] sc=29.2
+R10.15 drunkmaster: play dmx_sober sc=21.3
+R10.15 drunkmaster: play hiccupburst [plunder] sc=5.6
+R10.15 drunkmaster: play grit sc=1.9
+R10.15 drunkmaster: pick dmfallback
+R10.15 templar: skip reward 
+R11.15 -: event tram n1 buttons 3 phase event
+R12.15 -: event pawn n1 buttons 4 phase event
+R12.15 -: event pawn n2 buttons 18 phase event
+R12.15 -: event pawn n3 buttons 18 phase event
+R12.15 -: event pawn n4 buttons 18 phase event
+R12.15 -: event pawn n5 buttons 18 phase event
+R12.15 -: event pawn n6 buttons 16 phase event
+R12.15 -: event pawn n7 buttons 16 phase event
+R12.15 -: event pawn n8 buttons 15 phase event
+R12.15 -: event pawn n9 buttons 14 phase event

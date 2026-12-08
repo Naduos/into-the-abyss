@@ -1,0 +1,260 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc9, dissrapper 60/60 b0 inc0 | Sawrunner 52/52 {} [Saw Frenzy 3], Tesla Coil 24/24 {} [Capacitor ]
+R1.1 nightfighter: play brassknucks -> e21 sc=5.5
+R1.1 nightfighter: play suckerpunch -> e21 sc=9.5
+R1.1 nightfighter: play sturdybody sc=6.9
+R1.1 nightfighter: play sfg_shakedown -> e21 sc=3.3
+R1.1 dissrapper: play sgmiccheck -> e21 sc=7.3
+R1.1 dissrapper: play sgpunchline -> e21 sc=3.4
+R1.1 dissrapper: play sghook -> brawler sc=1.7
+R1.2 -: STATE nightfighter 84/84 b0 inc13, dissrapper 60/60 b0 inc0 | Sawrunner 23/52 {} [Buzzsaw 11], Tesla Coil 24/24 b7 {strength:1} [Capacitor ]
+R1.2 nightfighter: play brassknucks -> e21 sc=13.0
+R1.2 nightfighter: play brassknucks -> e21 sc=46.8
+R1.2 nightfighter: play loosentie sc=2.0
+R1.2 nightfighter: play brassknucks -> e22 sc=8.2
+R1.2 dissrapper: play sgmiccheck -> e22 sc=9.8
+R1.2 dissrapper: play sgmiccheck -> e22 sc=5.0
+R1.2 dissrapper: play sghook -> brawler sc=2.9
+R1.2 dissrapper: play sgopeningbars -> brawler sc=2.8
+R1.3 -: STATE nightfighter 84/84 b0 inc0, dissrapper 60/60 b0 inc14 | Tesla Coil 7/24 b7 {strength:2} [Lightning Arc 10]
+R1.3 nightfighter: play brassknucks -> e22 sc=309.5
+R1.3 nightfighter: pick toohard
+R1.3 dissrapper: pick sgadlib
+R3.1 -: STATE nightfighter 84/84 b0 inc10, dissrapper 60/60 b0 inc10 | The Grand Marionettist 213/213 {puppetmaster:1} [Tangle 10]
+R3.1 nightfighter: play buddy27 -> e29 sc=16.8
+R3.1 nightfighter: play sturdybody sc=10.9
+R3.1 nightfighter: play brassknucks -> e29 sc=5.5
+R3.1 nightfighter: play loosentie sc=2.0
+R3.1 nightfighter: play provoke sc=2.6
+R3.1 nightfighter: play slipaway -> brawler sc=5.4
+R3.1 dissrapper: play sgadlib -> e29 sc=16.5
+R3.1 dissrapper: play sgmiccheck -> e29 sc=4.4
+R3.1 dissrapper: play sgmiccheck -> e29 sc=3.3
+R3.1 dissrapper: play sgmiccheck -> e29 sc=3.2
+R3.1 dissrapper: play sghook -> brawler sc=1.7
+R3.2 -: STATE nightfighter 84/84 b0 inc19, dissrapper 60/60 b0 inc0 | The Grand Marionettist 167/213 {puppetmaster:1 poison:3} [Jig 19]
+R3.2 nightfighter: play brassknucks -> e29 sc=13.0
+R3.2 nightfighter: play suckerpunch -> e29 sc=12.5
+R3.2 nightfighter: play brassknucks -> e29 sc=10.3
+R3.2 nightfighter: play sfg_shakedown -> e29 sc=6.2
+R3.2 dissrapper: play sgpunchline -> e29 sc=13.5
+R3.2 dissrapper: play sgopeningbars -> brawler sc=6.4
+R3.2 dissrapper: play sghook -> brawler sc=1.7
+R3.3 -: STATE nightfighter 70/84 b0 inc0, dissrapper 60/60 b0 inc30 | The Grand Marionettist 108/213 b13 {puppetmaster:1 poison:2} [Curtain Call ]
+R3.3 nightfighter: play brassknucks -> e29 sc=13.6
+R3.3 nightfighter: play slipaway -> singer sc=9.5
+R3.3 nightfighter: play sfg_shakedown -> e29 sc=9.4
+R3.3 nightfighter: play toohard sc=4.9
+R3.3 dissrapper: play sgmiccheck -> e29 sc=13.1
+R3.3 dissrapper: play sgopeningbars -> singer sc=10.8
+R3.3 dissrapper: play sgduck sc=6.1
+R3.3 dissrapper: play sgduck sc=5.6
+R3.3 dissrapper: play sgmiccheck -> e29 sc=3.2
+R3.4 -: STATE nightfighter 70/84 b0 inc10, dissrapper 59/60 b6 inc10 | The Grand Marionettist 76/213 {puppetmaster:1 poison:1} [Tangle 10]
+R3.4 nightfighter: play brassknucks -> e29 sc=12.0
+R3.4 nightfighter: play brassknucks -> e29 sc=11.5
+R3.4 nightfighter: play loosentie sc=2.0
+R3.4 nightfighter: play suckerpunch -> e29 sc=18.6
+R3.4 nightfighter: play sturdybody sc=7.2
+R3.4 dissrapper: play sgadlib -> e29 sc=9.2
+R3.4 dissrapper: play sgpunchline -> e29 sc=5.9
+R3.4 dissrapper: play sgmiccheck -> e29 sc=4.5
+R3.4 dissrapper: play sghook -> brawler sc=2.9
+R3.4 dissrapper: play sghook -> brawler sc=1.7
+R3.4 dissrapper: play sgduck sc=1.4
+R3.5 -: STATE nightfighter 70/84 b0 inc21, dissrapper 59/60 b0 inc0 | The Grand Marionettist 21/213 {puppetmaster:1} [Jig 19]
+R3.5 nightfighter: play brassknucks -> e29 sc=328.5
+R3.5 nightfighter: pick iseeyou
+R3.5 dissrapper: pick sgroast
+R4.5 -: event replicator n1 buttons 5 phase event
+R4.5 -: event replicator n2 buttons 17 phase event
+R4.5 -: event replicator n3 buttons 16 phase event
+R4.5 -: event replicator n4 buttons 16 phase event
+R4.5 -: event replicator n5 buttons 15 phase event
+R4.5 -: event replicator n6 buttons 14 phase event
+R5.5 nightfighter: upgrade buddy27
+R5.5 dissrapper: upgrade sgroast
+R6.5 -: event pawn n1 buttons 4 phase event
+R6.5 -: event pawn n2 buttons 17 phase event
+R6.5 -: event pawn n3 buttons 15 phase event
+R6.5 -: event pawn n4 buttons 15 phase event
+R6.5 -: event pawn n5 buttons 14 phase event
+R6.5 -: event pawn n6 buttons 11 phase event
+R6.5 -: event pawn n7 buttons 11 phase event
+R6.5 -: event pawn n8 buttons 10 phase event
+R7.5 nightfighter: upgrade iseeyou
+R7.5 dissrapper: upgrade sgmiccheck
+R8.1 -: STATE nightfighter 70/84 b0 inc19, dissrapper 59/60 b0 inc19 | Tick 139/139 {inSync:1} [Pincer 19], Tock 139/139 {inSync:1} [Pincer 19]
+R8.1 nightfighter: play buddy27 -> e35 sc=29.6
+R8.1 nightfighter: play sturdybody sc=14.3
+R8.1 nightfighter: play slipaway -> brawler sc=7.8
+R8.1 nightfighter: play sfg_shakedown -> e35 sc=4.5
+R8.1 nightfighter: play provoke sc=1.9
+R8.1 dissrapper: play sgmiccheck -> e35 sc=10.7
+R8.1 dissrapper: play sghook -> brawler sc=2.9
+R8.2 -: STATE nightfighter 53/84 b0 inc0, dissrapper 59/60 b0 inc28 | Tick 99/139 {inSync:1 poison:9} [Crossfire 14], Tock 139/139 {inSync:1} [Crossfire 14]
+R8.2 nightfighter: play brassknucks -> e35 sc=11.5
+R8.2 nightfighter: play brassknucks -> e35 sc=9.5
+R8.2 nightfighter: play loosentie sc=2.0
+R8.2 nightfighter: play brassknucks -> e35 sc=9.5
+R8.2 dissrapper: play sgmiccheck -> e35 sc=33.0
+R8.2 dissrapper: play sgroast -> brawler sc=14.9
+R8.2 dissrapper: play sgopeningbars -> singer sc=9.6
+R8.2 dissrapper: play sgpunchline -> e35 sc=7.4
+R8.2 dissrapper: play sgduck sc=5.5
+R8.2 dissrapper: play sghook -> brawler sc=1.7
+R8.3 -: STATE nightfighter 53/84 b0 inc0, dissrapper 47/60 b0 inc0 | Tick 26/139 {inSync:1 poison:8 burn:7} [Mainspring ], Tock 139/139 {inSync:1} [Mainspring ]
+R8.3 nightfighter: play suckerpunch -> e35 sc=13.5
+R8.3 dissrapper: play sgmiccheck -> e36 sc=4.9
+R8.3 dissrapper: play sghook -> brawler sc=2.9
+R8.3 dissrapper: play sgopeningbars -> brawler sc=2.8
+R8.4 -: STATE nightfighter 53/84 b0 inc13, dissrapper 47/60 b0 inc9 | Tock 134/139 b16 {offBeat:1 strength:2} [Crossfire 14]
+R8.4 nightfighter: play brassknucks -> e36 sc=4.5
+R8.4 nightfighter: play brassknucks -> e36 sc=4.2
+R8.4 nightfighter: play sfg_shakedown -> e36 sc=4.9
+R8.4 nightfighter: play loosentie sc=2.0
+R8.4 nightfighter: play provoke sc=8.8
+R8.4 dissrapper: play sgpunchline -> e36 sc=18.4
+R8.4 dissrapper: play sgroast -> brawler sc=9.8
+R8.4 dissrapper: play sgopeningbars -> singer sc=3.4
+R8.4 dissrapper: play sghook -> brawler sc=2.9
+R8.4 dissrapper: play sghook -> brawler sc=2.9
+R8.5 -: STATE nightfighter 53/84 b0 inc0, dissrapper 47/60 b0 inc0 | Tock 118/139 {offBeat:1 strength:2} [Mainspring ]
+R8.5 nightfighter: play brassknucks -> e36 sc=19.0
+R8.5 nightfighter: play brassknucks -> e36 sc=16.0
+R8.5 nightfighter: play sfg_shakedown -> e36 sc=10.0
+R8.5 dissrapper: play sgmiccheck -> e36 sc=15.9
+R8.5 dissrapper: play sghook -> brawler sc=3.4
+R8.5 dissrapper: play sgopeningbars -> brawler sc=3.3
+R8.6 -: STATE nightfighter 53/84 b0 inc0, dissrapper 47/60 b0 inc17 | Tock 58/139 b16 {offBeat:1 strength:2} [Pincer 19]
+R8.6 nightfighter: play slipaway -> singer sc=10.0
+R8.6 nightfighter: play toohard sc=8.3
+R8.6 nightfighter: play suckerpunch -> e36 sc=8.0
+R8.6 nightfighter: play loosentie sc=2.0
+R8.6 nightfighter: play brassknucks -> e36 sc=15.7
+R8.6 dissrapper: play sgmiccheck -> e36 sc=11.1
+R8.6 dissrapper: play sgduck sc=6.0
+R8.6 dissrapper: play sgpunchline -> e36 sc=3.9
+R8.6 dissrapper: play sgroast -> brawler sc=0.8
+R8.6 dissrapper: play sghook -> brawler sc=3.4
+R8.6 dissrapper: play sghook -> brawler sc=2.9
+R8.7 -: STATE nightfighter 53/84 b0 inc0, dissrapper 47/60 b6 inc14 | Tock 32/139 {offBeat:1 strength:2} [Crossfire 14]
+R8.7 nightfighter: play brassknucks -> e36 sc=13.0
+R8.7 nightfighter: play brassknucks -> e36 sc=10.0
+R8.7 nightfighter: play sfg_shakedown -> e36 sc=304.6
+R8.7 nightfighter: pick alleyambush
+R8.7 dissrapper: pick sghaters
+R9.1 -: STATE nightfighter 53/84 b0 inc37, dissrapper 47/60 b0 inc9 | Sawrunner 100/100 {} [Buzzsaw 19], Rivet Gunner 44/44 {} [Rivet Spray 4], Steam Harpooner 53/53 {} [Chain Harpoon 14]
+R9.1 nightfighter: play buddy27 -> e41 sc=42.3
+R9.1 nightfighter: play suckerpunch -> e41 sc=13.5
+R9.1 nightfighter: play alleyambush -> e41 sc=11.0
+R9.1 nightfighter: play provoke sc=6.6
+R9.1 dissrapper: play sgmiccheck -> e41 sc=30.2
+R9.1 dissrapper: play sgroast -> brawler sc=25.3
+R9.1 dissrapper: play sgopeningbars -> brawler sc=14.6
+R9.1 dissrapper: play sgduck sc=4.3
+R9.2 -: STATE nightfighter 45/84 b0 inc16, dissrapper 47/60 b0 inc31 | Sawrunner 40/100 {poison:9} [Buzzsaw 19], Rivet Gunner 44/44 {} [Rivet Shot 17], Steam Harpooner 53/53 {} [Chain Harpoon 14]
+R9.2 nightfighter: play brassknucks -> e41 sc=24.0
+R9.2 nightfighter: play brassknucks -> e41 sc=66.7
+R9.2 nightfighter: play sfg_shakedown -> e42 sc=13.4
+R9.2 nightfighter: play loosentie sc=2.0
+R9.2 nightfighter: play brassknucks -> e42 sc=22.3
+R9.2 dissrapper: play sgmiccheck -> e42 sc=74.3
+R9.2 dissrapper: play sghaters sc=6.4
+R9.2 dissrapper: play sgpunchline -> e43 sc=2.2
+R9.2 dissrapper: play sghook -> brawler sc=1.7
+R9.3 -: STATE nightfighter 45/84 b0 inc4, dissrapper 33/60 b0 inc3 | Steam Harpooner 49/53 {} [Scattershot 5]
+R9.3 nightfighter: play suckerpunch -> e43 sc=13.7
+R9.3 nightfighter: play brassknucks -> e43 sc=12.0
+R9.3 nightfighter: play slipaway -> brawler sc=3.7
+R9.3 dissrapper: play sgroast -> brawler sc=4.9
+R9.3 dissrapper: play sgmiccheck -> e43 sc=9.7
+R9.3 dissrapper: play sgduck sc=2.5
+R9.4 -: STATE nightfighter 45/84 b0 inc16, dissrapper 33/60 b0 inc0 | Steam Harpooner 17/53 {} [Harpoon 17]
+R9.4 nightfighter: play provoke sc=10.4
+R9.4 nightfighter: play brassknucks -> e43 sc=10.0
+R9.4 nightfighter: play sfg_shakedown -> e43 sc=308.6
+R9.4 nightfighter: pick elbowflurry
+R9.4 dissrapper: pick sgbounce
+R10.1 -: STATE nightfighter 45/84 b0 inc30, dissrapper 33/60 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 nightfighter: play buddy27 -> e50 sc=44.9
+R10.1 nightfighter: play slipaway -> singer sc=15.6
+R10.1 nightfighter: play brassknucks -> e50 sc=6.0
+R10.1 nightfighter: play elbowflurry sc=2.8
+R10.1 nightfighter: play loosentie sc=2.0
+R10.1 dissrapper: play sgroast -> brawler sc=21.7
+R10.1 dissrapper: play sgpunchline -> e50 sc=15.4
+R10.1 dissrapper: play sgopeningbars -> brawler sc=13.8
+R10.1 dissrapper: play sgmiccheck -> e51 sc=11.9
+R10.2 -: STATE nightfighter 28/84 b0 inc0, dissrapper 30/60 b0 inc31 | Saw Arm 12/57 {poison:9} [Buzzsaw 21], Grabber Arm 43/52 {} [Haul In 10], Archimedes Gearheart 356/357 {owed:1} [Directing ], Cannon Arm 52/52 {} [Standby ], Repair Arm 42/43 {owed:1} [Standby ]
+R10.2 nightfighter: play alleyambush -> e50 sc=148.0
+R10.2 nightfighter: play suckerpunch -> e51 sc=22.9
+R10.2 nightfighter: play brassknucks -> e51 sc=53.3
+R10.2 nightfighter: play sfg_shakedown -> e49 sc=8.3
+R10.2 dissrapper: play sgmiccheck -> e49 sc=24.5
+R10.2 dissrapper: play sghook -> brawler sc=2.9
+R10.3 -: STATE nightfighter 28/84 b0 inc9, dissrapper 30/60 b0 inc17 | Archimedes Gearheart 328/357 {rebuildsaw:2 rebuildgrabber:2 burn:7} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 42/43 {owed:1} [Patch Up ]
+R10.3 nightfighter: play brassknucks -> e49 sc=19.5
+R10.3 nightfighter: play brassknucks -> e49 sc=18.0
+R10.3 dissrapper: play sgmiccheck -> e49 sc=19.6
+R10.3 dissrapper: play sgduck sc=15.9
+R10.3 dissrapper: play sghaters sc=9.0
+R10.3 dissrapper: play sghook -> brawler sc=2.9
+R10.3 dissrapper: play sghook -> brawler sc=32.1
+R10.4 -: STATE nightfighter 28/84 b0 inc10, dissrapper 29/60 b0 inc34 | Saw Arm 74/74 {mk2:1} [Standby ], Archimedes Gearheart 272/357 {rebuildgrabber:1 burn:6} [Steam Jet 14], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 b12 {owed:1} [Standby ]
+R10.4 nightfighter: play alleyambush -> e50 sc=31.0
+R10.4 nightfighter: play suckerpunch -> e50 sc=42.7
+R10.4 nightfighter: play slipaway -> singer sc=25.9
+R10.4 nightfighter: play brassknucks -> e50 sc=13.5
+R10.4 dissrapper: play sgpunchline -> e50 sc=40.4
+R10.4 dissrapper: play sgduck sc=29.4
+R10.4 dissrapper: play sgduck sc=23.2
+R10.4 dissrapper: play sgopeningbars -> singer sc=16.1
+R10.4 dissrapper: play sgbounce sc=10.7
+R10.5 -: STATE nightfighter 25/84 b0 inc25, dissrapper 20/60 b0 inc19 | Grabber Arm 68/68 {mk2:1} [Standby ], Archimedes Gearheart 266/357 {burn:5 rebuildsaw:2} [Steam Jet 14], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {owed:1} [Standby ]
+R10.5 nightfighter: play sturdybody sc=50.9
+R10.5 nightfighter: play elbowflurry sc=43.8
+R10.5 nightfighter: play sfg_shakedown -> e51 sc=14.4
+R10.5 nightfighter: play loosentie sc=2.0
+R10.5 nightfighter: play toohard sc=34.0
+R10.5 dissrapper: play sgroast -> brawler sc=24.9
+R10.5 dissrapper: play sgduck sc=29.4
+R10.5 dissrapper: play sgopeningbars -> singer sc=21.2
+R10.5 dissrapper: play sgmiccheck -> e51 sc=13.2
+R10.5 dissrapper: play sgpunchline -> e53 sc=10.7
+R10.5 dissrapper: play sghook -> brawler sc=1.7
+R10.6 -: STATE nightfighter 25/84 b10 inc15, dissrapper 13/60 b0 inc9 | Grabber Arm 35/68 {mk2:1} [Haul In 10], Archimedes Gearheart 250/357 {burn:4 rebuildsaw:1 owed:1} [Steam Jet 14], Cannon Arm 41/52 {owed:1} [Standby ], Repair Arm 26/43 {} [Standby ]
+R10.6 nightfighter: play alleyambush -> e53 sc=46.1
+R10.6 nightfighter: play slipaway -> singer sc=31.2
+R10.6 nightfighter: play brassknucks -> e51 sc=12.3
+R10.6 dissrapper: play sgmiccheck -> e51 sc=13.9
+R10.6 dissrapper: play sghook -> brawler sc=20.9
+R10.7 -: STATE nightfighter 25/84 b0 inc20, dissrapper 13/60 b0 inc26 | Saw Arm 74/74 {mk2:1} [Standby ], Grabber Arm 14/68 {mk2:1} [Standby ], Archimedes Gearheart 246/357 {burn:3 owed:1 rebuildrepair:2} [Steam Jet 14], Cannon Arm 41/52 {owed:1} [Back-Row Shell 17]
+R10.7 nightfighter: play brassknucks -> e51 sc=34.6
+R10.7 nightfighter: play provoke sc=21.8
+R10.7 nightfighter: play suckerpunch -> e52 sc=18.3
+R10.7 nightfighter: play brassknucks -> e50 sc=9.5
+R10.7 nightfighter: play brassknucks -> e50 sc=8.3
+R10.7 dissrapper: play sgroast -> brawler sc=36.4
+R10.7 dissrapper: play sgopeningbars -> singer sc=16.4
+R10.7 dissrapper: play sgpunchline -> e50 sc=15.8
+R10.7 dissrapper: play sgduck sc=19.8
+R10.7 dissrapper: play sgbounce sc=30.4
+R10.7 dissrapper: play sghook -> brawler sc=2.9
+R10.8 -: STATE nightfighter 20/84 b0 inc16, dissrapper 5/60 b0 inc23 | Saw Arm 49/74 {mk2:1} [Standby ], Archimedes Gearheart 243/357 {burn:2 owed:1 rebuildrepair:1 rebuildgrabber:2} [Steam Jet 14], Cannon Arm 32/52 {} [Back-Row Shell 17]
+R10.8 nightfighter: play slipaway -> brawler sc=29.9
+R10.8 nightfighter: play loosentie sc=2.0
+R10.8 nightfighter: play alleyambush -> e52 sc=136.9
+R10.8 dissrapper: play sgopeningbars -> singer sc=11.2
+R10.8 dissrapper: play sgmiccheck -> e50 sc=5.0
+R10.8 dissrapper: play sghook -> brawler sc=3.4
+R10.9 -: STATE nightfighter 20/84 b0 inc42, dissrapper DEAD | Saw Arm 44/74 {mk2:1} [Buzzsaw 27], Archimedes Gearheart 241/357 {burn:1 owed:1 rebuildgrabber:1 rebuildcannon:2} [Steam Jet 14], Repair Arm 56/56 {mk2:1} [Standby ]
+R10.9 nightfighter: play suckerpunch -> e50 sc=7.5
+R10.9 nightfighter: play sturdybody sc=13.6
+R10.9 nightfighter: play toohard sc=25.5
+R10.9 nightfighter: play slipaway -> brawler sc=26.8
+R10.9 nightfighter: play sfg_shakedown -> e50 sc=3.2
+R10.10 -: STATE nightfighter 4/84 b10 inc48, dissrapper DEAD | Saw Arm 29/74 {mk2:1 owed:1} [Buzzsaw 27], Grabber Arm 68/68 {mk2:1} [Haul In 10], Archimedes Gearheart 240/357 {owed:1 rebuildcannon:1} [Directing ], Repair Arm 56/56 {mk2:1} [Standby ]
+R10.10 nightfighter: play brassknucks -> e50 sc=6.0
+R10.10 nightfighter: play brassknucks -> e50 sc=5.5
+R10.10 nightfighter: play loosentie sc=2.0
+R10.10 nightfighter: play brassknucks -> e50 sc=5.5

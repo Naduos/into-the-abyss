@@ -1,0 +1,519 @@
+R1.1 -: STATE druid 68/68 b0 inc10, dissrapper 60/60 b0 inc5 | Dwarf Crossbowman 27/27 {} [Armor-Piercing Bolt 9], Deep Delver Hexer 29/29 {} [Mine Gas ]
+R1.1 dissrapper: play sgduck sc=5.6
+R1.1 dissrapper: play sgmiccheck -> e21 sc=4.4
+R1.1 dissrapper: play sgmiccheck -> e21 sc=3.2
+R1.1 dissrapper: play sghook -> mage sc=1.7
+R1.1 dissrapper: play sghook -> mage sc=1.7
+R1.1 druid: play dbarkskin -> mage sc=7.0
+R1.1 druid: play sp_deer -> mage sc=0.4
+R1.2 -: STATE druid 64/68 b0 inc7, dissrapper 60/60 b0 inc6 | Dwarf Crossbowman 17/27 {} [Bolt Spray 2], Deep Delver Hexer 29/29 {} [Blasting Splash 4]
+R1.2 dissrapper: play sgduck sc=5.6
+R1.2 dissrapper: play sgmiccheck -> e21 sc=4.5
+R1.2 dissrapper: play sgpunchline -> e21 sc=2.2
+R1.2 dissrapper: play sgopeningbars -> mage sc=1.6
+R1.2 druid: play arcanepulse -> e21 sc=22.8
+R1.2 druid: play callbear sc=7.1
+R1.2 druid: play c3_ursswipe -> e22 sc=9.3
+R1.2 druid: play naturestouch -> mage sc=4.2
+R1.2 druid: play sp_deer -> mage sc=0.4
+R1.2 druid: play sp_bear -> mage sc=0.4
+R1.3 -: STATE druid 62/68 b0 inc5, dissrapper 53/60 b0 inc0 | Deep Delver Hexer 18/29 {} [Pickaxe 7]
+R1.3 dissrapper: play sgmiccheck -> e22 sc=5.0
+R1.3 dissrapper: play sgmiccheck -> e22 sc=4.5
+R1.3 dissrapper: play sghook -> mage sc=2.9
+R1.3 druid: play arcanepulse -> e22 sc=281.9
+R1.3 druid: pick naturesbalance
+R1.3 dissrapper: pick sgbeef
+R2.1 -: STATE druid 62/68 b0 inc3, dissrapper 53/60 b0 inc6 | Crystal Golem 57/57 {} [Harden ], Runesmith Cleric 30/30 {} [Rune Burst 5]
+R2.1 dissrapper: play sgduck sc=6.3
+R2.1 dissrapper: play sgmiccheck -> e31 sc=4.4
+R2.1 dissrapper: play sgmiccheck -> e31 sc=3.2
+R2.1 dissrapper: play sgpunchline -> e31 sc=2.2
+R2.1 dissrapper: play sghook -> mage sc=1.7
+R2.1 druid: play c3_ursswipe -> e31 sc=10.3
+R2.1 druid: play naturesbalance -> singer sc=7.1
+R2.1 druid: play sp_spider -> e32 sc=3.7
+R2.1 druid: play naturestouch -> mage sc=2.7
+R2.1 druid: play callbear sc=1.2
+R2.1 druid: play sp_bear -> mage sc=0.4
+R2.2 -: STATE druid 68/68 b0 inc19, dissrapper 60/60 b0 inc0 | Crystal Golem 54/57 b10 {poison:2} [Crystal Shard 12], Runesmith Cleric 5/30 {} [Hammer Tap 7]
+R2.2 dissrapper: play sgmiccheck -> e31 sc=31.9
+R2.2 dissrapper: play sgbeef -> e32 sc=9.3
+R2.2 dissrapper: play sghook -> mage sc=1.7
+R2.2 dissrapper: play sgopeningbars -> singer sc=1.6
+R2.2 druid: play arcanepulse -> e32 sc=3.8
+R2.2 druid: play sp_bear -> singer sc=2.5
+R2.2 druid: play dbarkskin -> singer sc=1.0
+R2.3 -: STATE druid 52/68 b0 inc0, dissrapper 56/60 b0 inc9 | Crystal Golem 47/57 {poison:5} [Crystal Shard 12]
+R2.3 dissrapper: play sgbeef -> e32 sc=21.8
+R2.3 dissrapper: play sgmiccheck -> e32 sc=2.4
+R2.3 druid: play naturestouch -> mage sc=7.1
+R2.3 druid: play naturesbalance -> singer sc=4.7
+R2.3 druid: play sp_bear -> singer sc=2.5
+R2.3 druid: play manabarrier -> singer sc=1.2
+R2.4 -: STATE druid 46/68 b0 inc0, dissrapper 60/60 b0 inc0 | Crystal Golem 35/57 {poison:8} [Prism Guard ]
+R2.4 dissrapper: play sghook -> mage sc=3.4
+R2.4 dissrapper: play sghook -> mage sc=3.4
+R2.4 dissrapper: play sgopeningbars -> mage sc=3.3
+R2.4 dissrapper: play sgpunchline -> e32 sc=1.9
+R2.4 dissrapper: play sgmiccheck -> e32 sc=0.5
+R2.4 druid: play naturestouch -> mage sc=6.6
+R2.4 druid: play c3_fawnbless -> mage sc=5.0
+R2.4 druid: play c3_fawnbless -> mage sc=4.8
+R2.4 druid: play sp_bear -> singer sc=0.4
+R2.5 -: STATE druid 59/68 b0 inc0, dissrapper 60/60 b0 inc8 | Crystal Golem 24/57 b6 {poison:7} [Crystal Shard 12]
+R2.5 dissrapper: play sgduck sc=6.3
+R2.5 dissrapper: play sgopeningbars -> singer sc=5.4
+R2.5 dissrapper: play sghook -> mage sc=3.4
+R2.5 dissrapper: play sgpunchline -> e32 sc=1.3
+R2.5 druid: play naturestouch -> mage sc=5.6
+R2.5 druid: play arcanepulse -> e32 sc=5.3
+R2.5 druid: play c3_fawnbless -> mage sc=4.2
+R2.5 druid: play sp_bear -> singer sc=3.5
+R2.6 -: STATE druid 64/68 b0 inc0, dissrapper 57/60 b0 inc0 | Crystal Golem 6/57 {poison:6} [Prism Guard ]
+R2.6 dissrapper: play sgbeef -> e32 sc=5.4
+R2.6 dissrapper: play sghook -> mage sc=3.4
+R2.6 druid: play c3_ursswipe -> e32 sc=260.8
+R2.6 druid: pick naturestouch
+R2.6 dissrapper: pick sgroast
+R3.6 -: event anomaly n1 buttons 1 phase event
+R3.6 -: event anomaly n2 buttons 48 phase event
+R3.6 -: event anomaly n3 buttons 48 phase event
+R3.6 -: event anomaly n4 buttons 47 phase event
+R3.6 -: event anomaly n5 buttons 47 phase event
+R3.6 -: event anomaly n6 buttons 35 phase event
+R3.6 -: event anomaly n7 buttons 35 phase event
+R3.6 -: event anomaly n8 buttons 35 phase event
+R3.6 -: event anomaly n9 buttons 34 phase event
+R3.6 -: event anomaly n10 buttons 35 phase event
+R3.6 -: event anomaly n11 buttons 35 phase event
+R3.6 -: event anomaly n12 buttons 34 phase event
+R3.6 -: event anomaly n13 buttons 22 phase event
+R3.6 -: event anomaly n14 buttons 22 phase event
+R3.6 -: event anomaly n15 buttons 21 phase event
+R3.6 -: event anomaly n16 buttons 21 phase event
+R3.6 -: event anomaly n17 buttons 21 phase event
+R3.6 -: event anomaly n18 buttons 21 phase event
+R3.6 -: event anomaly n19 buttons 18 phase event
+R3.6 -: event anomaly n20 buttons 18 phase event
+R3.6 -: event anomaly n21 buttons 17 phase event
+R3.6 -: event anomaly n22 buttons 17 phase event
+R3.6 -: event anomaly n23 buttons 17 phase event
+R3.6 -: event anomaly n24 buttons 17 phase event
+R3.6 -: event anomaly n25 buttons 15 phase event
+R3.6 -: event anomaly n26 buttons 14 phase event
+R3.6 -: event anomaly n27 buttons 13 phase event
+R3.6 -: event anomaly n28 buttons 13 phase event
+R3.6 -: event anomaly n29 buttons 12 phase event
+R3.6 -: event anomaly n30 buttons 11 phase event
+R3.6 -: event anomaly n31 buttons 11 phase event
+R3.6 -: event anomaly n32 buttons 10 phase event
+R3.6 -: event anomaly n33 buttons 9 phase event
+R3.6 -: event anomaly n34 buttons 9 phase event
+R3.6 -: event anomaly n35 buttons 9 phase event
+R3.6 -: event anomaly n36 buttons 9 phase event
+R3.6 -: event anomaly n37 buttons 9 phase event
+R3.6 -: event anomaly n38 buttons 9 phase event
+R3.6 -: event anomaly n39 buttons 9 phase event
+R3.6 -: event anomaly n40 buttons 7 phase event
+R4.1 -: STATE druid 66/68 b0 inc17, dissrapper 57/60 b0 inc9 | Crystal Golem 71/71 {} [Harden ], Boulder Hurler 63/63 {} [Rolling Boulder 15]
+R4.1 dissrapper: play sgbeef -> e44 sc=9.3
+R4.1 dissrapper: play sgopeningbars -> mage sc=6.6
+R4.1 dissrapper: play sgmiccheck -> e45 sc=3.2
+R4.1 dissrapper: play sghook -> mage sc=1.7
+R4.1 dissrapper: play sghook -> mage sc=1.7
+R4.1 druid: play c3_hoofstrike -> e44 sc=12.0
+R4.1 druid: play manabarrier -> mage sc=7.5
+R4.1 druid: play arcanepulse -> e45 sc=4.3
+R4.1 druid: play sp_deer -> mage sc=2.7
+R4.2 -: STATE druid 60/68 b0 inc16, dissrapper 51/60 b0 inc17 | Crystal Golem 53/71 b11 {poison:3} [Crystal Shard 15], Boulder Hurler 52/63 {} [Rolling Boulder 15]
+R4.2 dissrapper: play sghypetrain sc=7.6
+R4.2 dissrapper: play sgduck sc=6.3
+R4.2 dissrapper: play sgduck sc=5.8
+R4.2 dissrapper: play sgmiccheck -> e45 sc=5.3
+R4.2 druid: play dbarkskin -> mage sc=8.8
+R4.2 druid: play c3_ursswipe -> e45 sc=8.5
+R4.2 druid: play naturestouch -> singer sc=5.8
+R4.2 druid: play c3_fawnbless -> mage sc=4.4
+R4.2 druid: play sp_deer -> singer sc=3.9
+R4.3 -: STATE druid 51/68 b0 inc17, dissrapper 47/60 b0 inc9 | Crystal Golem 49/71 {poison:2} [Harden ], Boulder Hurler 34/63 {} [Rolling Boulder 15]
+R4.3 dissrapper: play sgroast -> mage sc=19.2
+R4.3 dissrapper: play sgbeef -> e45 sc=8.1
+R4.3 dissrapper: play sgpunchline -> e45 sc=11.2
+R4.3 dissrapper: play sgduck sc=4.3
+R4.3 druid: play naturesbalance -> mage sc=21.1
+R4.3 druid: play c3_hoofstrike -> e45 sc=10.5
+R4.3 druid: play naturestouch -> singer sc=5.7
+R4.3 druid: play naturestouch -> singer sc=4.8
+R4.3 druid: play sp_deer -> mage sc=1.6
+R4.4 -: STATE druid 57/68 b0 inc4, dissrapper 60/60 b0 inc7 | Crystal Golem 47/71 b11 {poison:1} [Prism Guard ], Boulder Hurler 10/63 {poison:3} [Gravel Spray 5]
+R4.4 dissrapper: play sgopeningbars -> singer sc=6.3
+R4.4 dissrapper: play sgduck sc=5.6
+R4.4 dissrapper: play sghook -> mage sc=4.1
+R4.4 dissrapper: play sgmiccheck -> e45 sc=3.2
+R4.4 dissrapper: play sghook -> mage sc=1.8
+R4.4 druid: play c3_ursswipe -> e45 sc=29.2
+R4.4 druid: play c3_fawnbless -> mage sc=4.5
+R4.4 druid: play c3_fawnbless -> mage sc=4.3
+R4.4 druid: play sp_deer -> mage sc=1.4
+R4.5 -: STATE druid 68/68 b0 inc19, dissrapper 60/60 b0 inc0 | Crystal Golem 46/71 b7 {} [Crystal Shard 15]
+R4.5 dissrapper: play sgroast -> mage sc=7.0
+R4.5 dissrapper: play sgmiccheck -> e44 sc=3.7
+R4.5 dissrapper: play sgmiccheck -> e44 sc=0.9
+R4.5 druid: play arcanepulse -> e44 sc=4.0
+R4.5 druid: play c3_ursswipe -> e44 sc=4.0
+R4.5 druid: play sp_deer -> mage sc=0.4
+R4.6 -: STATE druid 48/68 b0 inc0, dissrapper 56/60 b0 inc0 | Crystal Golem 36/71 {} [Harden ]
+R4.6 dissrapper: play sgbeef -> e44 sc=9.8
+R4.6 dissrapper: play sghook -> mage sc=3.5
+R4.6 dissrapper: play sghook -> mage sc=3.0
+R4.6 dissrapper: play sgopeningbars -> mage sc=2.9
+R4.6 druid: play naturesbalance -> mage sc=19.0
+R4.6 druid: play c3_hoofstrike -> e44 sc=10.1
+R4.6 druid: play naturestouch -> mage sc=4.2
+R4.6 druid: play sp_deer -> singer sc=1.4
+R4.7 -: STATE druid 68/68 b0 inc4, dissrapper 60/60 b0 inc8 | Crystal Golem 20/71 b11 {poison:3} [Refract 7]
+R4.7 dissrapper: play sgopeningbars -> singer sc=7.7
+R4.7 dissrapper: play sgduck sc=6.1
+R4.7 dissrapper: play sghook -> mage sc=4.5
+R4.7 druid: play dbarkskin -> mage sc=3.1
+R4.7 druid: play sp_deer -> mage sc=0.4
+R4.8 -: STATE druid 68/68 b0 inc18, dissrapper 60/60 b0 inc0 | Crystal Golem 17/71 {poison:2} [Crystal Shard 15]
+R4.8 dissrapper: play sgroast -> mage sc=15.0
+R4.8 dissrapper: play sgbeef -> e44 sc=9.8
+R4.8 dissrapper: play sgmiccheck -> e44 sc=3.0
+R4.8 dissrapper: play sgmiccheck -> e44 sc=1.0
+R4.8 druid: play manabarrier -> mage sc=7.6
+R4.8 druid: play arcanepulse -> e44 sc=4.5
+R4.8 druid: play sp_deer -> mage sc=0.4
+R4.8 druid: pick c3_attune
+R4.8 dissrapper: pick sgcallresp
+R5.1 -: STATE druid 63/68 b0 inc0, dissrapper 60/60 b0 inc0 | Dwarf Cutthroat 43/43 {} [Smoke Bomb ], Dwarf Thane 161/161 {} [War Horn ]
+R5.1 dissrapper: play sgbeef -> e58 sc=9.3
+R5.1 dissrapper: play sghypetrain sc=6.5
+R5.1 dissrapper: play sghook -> mage sc=1.8
+R5.1 dissrapper: play sghook -> mage sc=1.8
+R5.1 druid: play c3_ursswipe -> e58 sc=15.8
+R5.1 druid: play c3_hoofstrike -> e58 sc=6.5
+R5.1 druid: play naturesbalance -> mage sc=2.1
+R5.1 druid: play sp_bear -> mage sc=0.4
+R5.2 -: STATE druid 68/68 b0 inc16, dissrapper 60/60 b0 inc21 | Dwarf Cutthroat 43/43 b4 {intangible:1 strength:1} [Twin Axes 6], Pebble Golem 24/24 {c3summon:1 strength:1} [Huddle ], Dwarf Thane 131/161 {poison:3} [Shield Throw 20]
+R5.2 dissrapper: play sgcallresp sc=16.1
+R5.2 dissrapper: play sgroast -> mage sc=10.5
+R5.2 dissrapper: play sgpunchline -> e61 sc=6.7
+R5.2 druid: play arcanepulse -> e61 sc=8.5
+R5.2 druid: play dbarkskin -> singer sc=8.0
+R5.3 -: STATE druid 54/68 b0 inc30, dissrapper 53/60 b0 inc11 | Dwarf Cutthroat 43/43 b6 {strength:1 mark:5} [Twin Axes 6], Pebble Golem 2/24 b11 {c3summon:1 strength:1 mark:5} [Pebble Toss 5], Dwarf Thane 128/161 b6 {poison:2 mark:5} [Hammerfall 27]
+R5.3 dissrapper: play sgcallresp sc=67.5
+R5.3 dissrapper: play sgroast -> mage sc=14.0
+R5.3 dissrapper: play sgopeningbars -> mage sc=9.3
+R5.3 druid: play naturestouch -> mage sc=7.1
+R5.3 druid: play naturestouch -> mage sc=6.7
+R5.3 druid: play c3_fawnbless -> mage sc=5.1
+R5.3 druid: play c3_fawnbless -> singer sc=4.4
+R5.3 druid: play sp_bear -> singer sc=2.5
+R5.4 -: STATE druid 54/68 b0 inc17, dissrapper 57/60 b0 inc25 | Dwarf Cutthroat 17/43 {strength:1 mark:10} [Twin Axes 6], Dwarf Thane 126/161 {poison:1 mark:10 strength:2} [Shield Throw 20]
+R5.4 dissrapper: play sgpunchline -> e58 sc=9.9
+R5.4 dissrapper: play sgbeef -> e58 sc=9.3
+R5.4 dissrapper: play sgduck sc=4.6
+R5.4 dissrapper: play sghook -> mage sc=3.7
+R5.4 dissrapper: play sghook -> mage sc=3.8
+R5.4 druid: play arcanepulse -> e59 sc=52.8
+R5.4 druid: play manabarrier -> mage sc=7.0
+R5.4 druid: play c3_fawnbless -> mage sc=5.4
+R5.4 druid: play naturesbalance -> mage sc=3.5
+R5.4 druid: play sp_bear -> singer sc=4.5
+R5.5 -: STATE druid 66/68 b0 inc27, dissrapper 57/60 b0 inc0 | Dwarf Thane 108/161 b11 {poison:4 mark:10 strength:2} [Hammerfall 27]
+R5.5 dissrapper: play sgroast -> mage sc=9.5
+R5.5 dissrapper: play sghook -> mage sc=1.8
+R5.5 druid: play c3_ursswipe -> e58 sc=8.8
+R5.5 druid: play sp_bear -> mage sc=6.5
+R5.5 druid: play c3_hoofstrike -> e58 sc=5.9
+R5.5 druid: play c3_fawnbless -> singer sc=3.2
+R5.6 -: STATE druid 52/68 b0 inc0, dissrapper 55/60 b0 inc0 | Dwarf Thane 93/161 {poison:3 mark:10 strength:2} [War Horn ]
+R5.6 dissrapper: play sgpunchline -> e58 sc=8.9
+R5.6 dissrapper: play sgmiccheck -> e58 sc=8.0
+R5.6 dissrapper: play sghook -> mage sc=3.0
+R5.6 dissrapper: play sgcallresp sc=2.6
+R5.6 dissrapper: play sgopeningbars -> mage sc=1.7
+R5.6 druid: play arcanepulse -> e58 sc=19.0
+R5.6 druid: play naturesbalance -> mage sc=10.2
+R5.6 druid: play naturestouch -> mage sc=5.5
+R5.6 druid: play c3_fawnbless -> singer sc=4.3
+R5.6 druid: play sp_bear -> singer sc=0.4
+R5.7 -: STATE druid 65/68 b0 inc31, dissrapper 59/60 b0 inc0 | Dwarf Shield-Bearer 30/30 {c3summon:1 strength:1} [Shield Bash 5], Dwarf Thane 49/161 {poison:2 mark:15 strength:2} [Hammerfall 27]
+R5.7 dissrapper: play sgbeef -> e67 sc=9.8
+R5.7 dissrapper: play sgmiccheck -> e67 sc=9.4
+R5.7 dissrapper: play sghook -> mage sc=5.3
+R5.7 druid: play arcanepulse -> e67 sc=10.5
+R5.7 druid: play sp_bear -> mage sc=7.9
+R5.7 druid: play manabarrier -> mage sc=6.7
+R5.7 druid: play c3_fawnbless -> mage sc=4.0
+R5.7 druid: play c3_attune sc=1.8
+R5.7 druid: play naturestouch -> singer sc=1.1
+R5.8 -: STATE druid 52/68 b0 inc19, dissrapper 60/60 b0 inc9 | Dwarf Shield-Bearer 1/30 {c3summon:1 strength:1 poison:3} [Over Here! ], Dwarf Thane 47/161 {poison:1 mark:15 strength:2} [Shield Throw 20]
+R5.8 dissrapper: play sgmiccheck -> e67 sc=20.6
+R5.8 dissrapper: play sgroast -> mage sc=17.0
+R5.8 dissrapper: play sgpunchline -> e58 sc=8.9
+R5.8 dissrapper: play sghook -> mage sc=4.2
+R5.8 dissrapper: play sgduck sc=2.3
+R5.8 druid: play c3_hoofstrike -> e58 sc=7.4
+R5.8 druid: play naturestouch -> mage sc=7.0
+R5.8 druid: play c3_fawnbless -> mage sc=5.3
+R5.8 druid: play sp_bear -> singer sc=2.6
+R5.8 druid: play dbarkskin -> singer sc=1.5
+R5.9 -: STATE druid 47/68 b0 inc29, dissrapper 56/60 b0 inc0 | Dwarf Thane 27/161 b6 {mark:15 strength:2} [Hammerfall 27]
+R5.9 dissrapper: play sgopeningbars -> mage sc=15.6
+R5.9 dissrapper: play sgcallresp sc=12.1
+R5.9 dissrapper: play sgbeef -> e58 sc=334.8
+R5.9 druid: pick c3_twinfangs
+R5.9 dissrapper: pick sghaters
+R7.9 -: event avalanche n1 buttons 3 phase event
+R8.1 -: STATE druid 47/68 b0 inc33, dissrapper 56/60 b0 inc8 | Crystal Golem 71/71 {} [Prism Guard ], Boulder Hurler 54/54 {} [Rolling Boulder 15], Thunder Rune-Priest 45/45 {} [Lightning Bolt 18]
+R8.1 dissrapper: play sgcallresp sc=12.5
+R8.1 dissrapper: play sghypetrain sc=7.6
+R8.1 dissrapper: play sgduck sc=4.8
+R8.1 druid: play manabarrier -> mage sc=18.2
+R8.1 druid: play naturestouch -> mage sc=11.0
+R8.1 druid: play c3_fawnbless -> mage sc=6.1
+R8.1 druid: play c3_hoofstrike -> e83 sc=5.9
+R8.1 druid: play sp_spider -> e83 sc=3.7
+R8.1 druid: play c3_attune sc=1.9
+R8.2 -: STATE druid 31/68 b0 inc36, dissrapper 55/60 b0 inc14 | Crystal Golem 71/71 b7 {mark:5} [Crystal Shard 15], Boulder Hurler 41/54 b7 {mark:5 poison:3} [Rolling Boulder 15], Thunder Rune-Priest 45/45 b7 {mark:5} [Thunderclap 6]
+R8.2 dissrapper: play sgroast -> mage sc=42.0
+R8.2 dissrapper: play sgopeningbars -> mage sc=44.4
+R8.2 dissrapper: play sghook -> mage sc=12.2
+R8.2 dissrapper: play sghook -> mage sc=11.4
+R8.2 druid: play naturestouch -> mage sc=44.9
+R8.2 druid: play c3_twinfangs -> e83 sc=16.0
+R8.2 druid: play c3_fawnbless -> mage sc=8.1
+R8.2 druid: play arcanepulse -> e83 sc=5.4
+R8.2 druid: play sp_spider -> e84 sc=3.7
+R8.3 -: STATE druid 18/68 b0 inc33, dissrapper 47/60 b0 inc15 | Crystal Golem 69/71 {mark:5} [Crystal Shard 15], Boulder Hurler 10/54 {mark:5 poison:9} [Rolling Boulder 15], Thunder Rune-Priest 37/45 {mark:5 poison:2} [Lightning Bolt 18]
+R8.3 dissrapper: play sgmiccheck -> e83 sc=44.8
+R8.3 dissrapper: play sgbeef -> e85 sc=9.3
+R8.3 dissrapper: play sgpunchline -> e85 sc=12.2
+R8.3 druid: play naturesbalance -> mage sc=15.6
+R8.3 druid: play dbarkskin -> mage sc=20.2
+R8.3 druid: play c3_fawnbless -> mage sc=20.7
+R8.3 druid: play c3_ursswipe -> e84 sc=16.5
+R8.3 druid: play c3_attune sc=8.9
+R8.3 druid: play sp_spider -> e85 sc=3.7
+R8.4 -: STATE druid 7/68 b0 inc8, dissrapper 47/60 b0 inc24 | Crystal Golem 48/71 {mark:5 poison:6} [Refract 7], Thunder Rune-Priest 28/45 {mark:5 poison:2} [Lightning Bolt 18]
+R8.4 dissrapper: play sgcallresp sc=53.3
+R8.4 dissrapper: play sgroast -> mage sc=33.7
+R8.4 dissrapper: play sghaters sc=2.8
+R8.4 dissrapper: play sgopeningbars -> mage sc=1.8
+R8.4 druid: play naturestouch -> mage sc=45.4
+R8.4 druid: play c3_twinfangs -> e85 sc=10.6
+R8.4 druid: play calldeer sc=10.2
+R8.4 druid: play c3_hoofstrike -> e85 sc=17.2
+R8.4 druid: play sp_deer -> mage sc=13.0
+R8.4 druid: play sp_spider -> e85 sc=3.7
+R8.5 -: STATE druid 33/68 b0 inc14, dissrapper 47/60 b0 inc0 | Crystal Golem 15/71 {mark:10 poison:14} [Crystal Shard 15]
+R8.5 dissrapper: play sgpunchline -> e85 sc=302.8
+R8.5 druid: pick c3_wildleap
+R8.5 dissrapper: pick sgdoubletime
+R9.1 -: STATE druid 33/68 b0 inc16, dissrapper 47/60 b0 inc16 | Granite Sentinel 77/77 {} [Stone Wall ], Dwarf Shieldwall 68/68 {} [Hammer 9], Avalanche Golem 80/80 {} [Pummel 8], Dwarf Cutthroat 52/52 {} [Throat Cut 11], Lichen Golem 41/41 {} [Pebble Splash 6]
+R9.1 dissrapper: play sgroast -> mage sc=15.9
+R9.1 dissrapper: play sgduck sc=6.3
+R9.1 dissrapper: play sgmiccheck -> e98 sc=5.3
+R9.1 dissrapper: play sghook -> mage sc=1.7
+R9.1 druid: play c3_wildleap -> e99 sc=20.5
+R9.1 druid: play dbarkskin -> mage sc=12.5
+R9.1 druid: play naturestouch -> singer sc=5.0
+R9.1 druid: play sp_deer -> singer sc=4.2
+R9.2 -: STATE druid 26/68 b0 inc24, dissrapper 47/60 b0 inc18 | Granite Sentinel 65/77 b12 {} [Slab Smash 11], Dwarf Shieldwall 54/68 {} [Hammer 9], Avalanche Golem 75/80 {} [Avalanche 17], Dwarf Cutthroat 52/52 {} [Twin Axes 7], Lichen Golem 41/41 {} [Pebble Splash 6]
+R9.2 dissrapper: play sgopeningbars -> mage sc=14.2
+R9.2 dissrapper: play sghypetrain sc=12.8
+R9.2 dissrapper: play sgbeef -> e98 sc=8.1
+R9.2 dissrapper: play sgpunchline -> e98 sc=7.6
+R9.2 druid: play naturesbalance -> mage sc=58.3
+R9.2 druid: play manabarrier -> mage sc=11.9
+R9.2 druid: play arcanepulse -> e98 sc=7.5
+R9.2 druid: play sp_deer -> mage sc=5.6
+R9.2 druid: play c3_fawnbless -> mage sc=4.8
+R9.2 druid: play c3_attune sc=1.4
+R9.3 -: STATE druid 34/68 b0 inc6, dissrapper 28/60 b0 inc18 | Granite Sentinel 47/77 {poison:3} [Stone Fist 9], Dwarf Shieldwall 49/68 {} [Shield Wall ], Avalanche Golem 70/80 {} [Rockslide 12], Dwarf Cutthroat 47/52 {} [Ambush 14], Lichen Golem 36/41 {} [Lichen Salve ]
+R9.3 dissrapper: play sgcallresp sc=67.2
+R9.3 dissrapper: play sgduck sc=31.2
+R9.3 dissrapper: play sgopeningbars -> singer sc=8.8
+R9.3 dissrapper: play sghook -> mage sc=5.2
+R9.3 druid: play c3_twinfangs -> e97 sc=40.1
+R9.3 druid: play naturestouch -> mage sc=8.0
+R9.3 druid: play c3_fawnbless -> mage sc=5.7
+R9.3 druid: play sp_deer -> mage sc=4.8
+R9.3 druid: play c3_fawnbless -> mage sc=3.9
+R9.4 -: STATE druid 49/68 b0 inc21, dissrapper 28/60 b0 inc0 | Granite Sentinel 44/77 {poison:2 mark:5} [Rumble ], Dwarf Shieldwall 57/68 b10 {mark:5 bulwark:20} [Shield Bash 10], Avalanche Golem 70/80 {mark:5} [Avalanche 17], Lichen Golem 24/41 {mark:5} [Spring Water ]
+R9.4 dissrapper: play sgroast -> mage sc=12.1
+R9.4 dissrapper: play sgpunchline -> e98 sc=8.7
+R9.4 dissrapper: play sgbeef -> e98 sc=8.1
+R9.4 dissrapper: play sgmiccheck -> e98 sc=7.3
+R9.4 druid: play naturesbalance -> mage sc=22.6
+R9.4 druid: play c3_twinfangs -> e98 sc=14.1
+R9.4 druid: play arcanepulse -> e98 sc=13.6
+R9.4 druid: play sp_deer -> mage sc=4.1
+R9.4 druid: play c3_attune sc=2.0
+R9.4 druid: play c3_fawnbless -> singer sc=5.5
+R9.5 -: STATE druid 56/68 b0 inc14, dissrapper 43/60 b0 inc0 | Dwarf Shieldwall 68/68 {mark:5} [Shield Wall ], Avalanche Golem 80/80 {mark:5} [Pummel 8], Lichen Golem 30/41 {mark:5} [Spring Water ]
+R9.5 dissrapper: play sgpunchline -> e99 sc=19.8
+R9.5 dissrapper: play sgcallresp sc=48.0
+R9.5 druid: play c3_wildleap -> e100 sc=24.5
+R9.5 druid: play c3_ursswipe -> e99 sc=9.2
+R9.5 druid: play dbarkskin -> mage sc=6.9
+R9.5 druid: play manabarrier -> mage sc=5.3
+R9.5 druid: play sp_deer -> singer sc=4.3
+R9.6 -: STATE druid 51/68 b0 inc9, dissrapper 45/60 b0 inc5 | Dwarf Shieldwall 28/68 b6 {mark:10 burn:3 bulwark:20} [Over Here! ], Avalanche Golem 55/80 {mark:10} [Rockslide 12], Lichen Golem 17/41 {mark:10} [Lichen Salve ]
+R9.6 dissrapper: play sgbeef -> e99 sc=9.8
+R9.6 dissrapper: play sgopeningbars -> mage sc=6.1
+R9.6 dissrapper: play sghook -> mage sc=5.6
+R9.6 dissrapper: play sghook -> mage sc=5.5
+R9.6 dissrapper: play sghaters sc=2.8
+R9.6 dissrapper: play sgduck sc=0.7
+R9.6 druid: play c3_hoofstrike -> e100 sc=13.0
+R9.6 druid: play naturestouch -> mage sc=6.5
+R9.6 druid: play naturestouch -> singer sc=5.7
+R9.6 druid: play c3_fawnbless -> mage sc=4.4
+R9.6 druid: play sp_deer -> mage sc=3.9
+R9.6 druid: play c3_fawnbless -> singer sc=2.9
+R9.7 -: STATE druid 59/68 b0 inc18, dissrapper 54/60 b0 inc3 | Dwarf Shieldwall 40/68 b6 {mark:10 burn:2 poison:3 etaunt:1} [Shield Wall ], Avalanche Golem 41/80 {mark:10} [Avalanche 17], Lichen Golem 17/41 {mark:10} [Pebble Splash 6]
+R9.7 dissrapper: play sgbeef -> e100 sc=12.3
+R9.7 dissrapper: play sgroast -> mage sc=12.1
+R9.7 dissrapper: play sgmiccheck -> e99 sc=6.6
+R9.7 dissrapper: play sghook -> mage sc=3.1
+R9.7 druid: play c3_twinfangs -> e99 sc=13.6
+R9.7 druid: play arcanepulse -> e99 sc=7.0
+R9.7 druid: play naturestouch -> mage sc=6.2
+R9.7 druid: play c3_fawnbless -> mage sc=4.6
+R9.7 druid: play sp_deer -> singer sc=3.7
+R9.8 -: STATE druid 54/68 b0 inc22, dissrapper 60/60 b0 inc0 | Dwarf Shieldwall 4/68 b10 {mark:10 burn:1 poison:2 bulwark:20} [Shield Bash 10], Avalanche Golem 37/80 {mark:10 poison:3} [Pummel 8], Lichen Golem 17/41 {mark:10} [Lichen Salve ]
+R9.8 dissrapper: play sgcallresp sc=105.0
+R9.8 druid: pick c3_wildleap
+R9.8 dissrapper: pick sgdisstrack
+R10.1 -: STATE druid 54/68 b0 inc13, dissrapper 60/60 b0 inc0 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 dissrapper: play sgbeef -> e113 sc=9.3
+R10.1 dissrapper: play sgpunchline -> e113 sc=12.4
+R10.1 dissrapper: play sgmiccheck -> e113 sc=7.3
+R10.1 dissrapper: play sghypetrain sc=5.4
+R10.1 druid: play c3_wildleap -> e113 sc=18.1
+R10.1 druid: play c3_wildleap -> e113 sc=9.6
+R10.1 druid: play arcanepulse -> e113 sc=6.3
+R10.1 druid: play sp_bear -> mage sc=5.4
+R10.2 -: STATE druid 44/68 b0 inc0, dissrapper 60/60 b0 inc0 | Vaelor, the Aegis Colossus 271/333 aegis[23,25,25] {poison:1 aegis:23} [Charging (1/2) ]
+R10.2 dissrapper: play sghaters sc=9.2
+R10.2 dissrapper: play sgcallresp sc=7.3
+R10.2 dissrapper: play sghook -> mage sc=1.8
+R10.2 druid: play naturesbalance -> mage sc=10.7
+R10.2 druid: play c3_twinfangs -> e113 sc=9.8
+R10.2 druid: play c3_fawnbless -> mage sc=3.2
+R10.2 druid: play sp_bear -> mage sc=0.4
+R10.3 -: STATE druid 51/68 b0 inc0, dissrapper 55/60 b0 inc68 | Vaelor, the Aegis Colossus 271/333 aegis[25,25] {aegis:25 mark:5 charging:1} [Annihilation Beam 71]
+R10.3 dissrapper: play sgopeningbars -> singer sc=52.1
+R10.3 dissrapper: play sgroast -> mage sc=63.7
+R10.3 dissrapper: play sgduck sc=13.2
+R10.3 dissrapper: play sghook -> mage sc=1.8
+R10.3 druid: play sp_bear -> singer sc=16.9
+R10.3 druid: play dbarkskin -> singer sc=12.2
+R10.3 druid: play naturestouch -> singer sc=6.8
+R10.3 druid: play c3_ursswipe -> e113 sc=6.0
+R10.3 druid: play manabarrier -> singer sc=5.4
+R10.3 druid: play c3_fawnbless -> mage sc=3.3
+R10.4 -: STATE druid 55/68 b0 inc40, dissrapper 49/60 b0 inc0 | Vaelor, the Aegis Colossus 271/333 aegis[14,25] {aegis:14 mark:5} [Shield Bash 20]
+R10.4 dissrapper: play sgcallresp sc=15.1
+R10.4 dissrapper: play sgbeef -> e113 sc=10.5
+R10.4 druid: play dbarkskin -> mage sc=20.4
+R10.4 druid: play sp_bear -> mage sc=10.6
+R10.4 druid: play naturestouch -> mage sc=8.0
+R10.4 druid: play c3_fawnbless -> mage sc=5.4
+R10.4 druid: play c3_ursswipe -> e113 sc=4.1
+R10.5 -: STATE druid 46/68 b0 inc0, dissrapper 49/60 b0 inc11 | Vaelor, the Aegis Colossus 271/333 aegis[21] {poison:3 aegis:21 mark:10} [Raise Aegis 16]
+R10.5 dissrapper: play sgpunchline -> e113 sc=9.3
+R10.5 druid: play c3_twinfangs -> e113 sc=46.0
+R10.5 druid: play arcanepulse -> e113 sc=9.0
+R10.5 druid: play c3_hoofstrike -> e113 sc=8.0
+R10.5 druid: play c3_fawnbless -> mage sc=4.8
+R10.5 druid: play sp_bear -> singer sc=0.4
+R10.6 -: STATE druid 45/68 b0 inc0, dissrapper 46/60 b0 inc0 | Vaelor, the Aegis Colossus 232/333 {poison:2 mark:10 vulnerable:1} [Charging (1/2) ]
+R10.6 dissrapper: play sgmiccheck -> e113 sc=11.0
+R10.6 druid: play c3_wildleap -> e113 sc=15.0
+R10.6 druid: play naturesbalance -> mage sc=11.0
+R10.6 druid: play naturestouch -> singer sc=6.1
+R10.6 druid: play c3_fawnbless -> mage sc=4.4
+R10.6 druid: play sp_bear -> singer sc=0.4
+R10.7 -: STATE druid 57/68 b0 inc0, dissrapper 51/60 b0 inc0 | Vaelor, the Aegis Colossus 204/333 {poison:1 mark:10 charging:1} [Annihilation Beam 55]
+R10.7 druid: play c3_hoofstrike -> e113 sc=5.9
+R10.7 druid: play naturestouch -> mage sc=5.7
+R10.7 druid: play sp_bear -> singer sc=0.4
+R10.8 -: STATE druid 62/68 b0 inc45, dissrapper 51/60 b0 inc0 | Vaelor, the Aegis Colossus 197/333 {mark:10 vulnerable:1} [Shield Bash 20]
+R10.8 dissrapper: play sgroast -> mage sc=10.9
+R10.8 dissrapper: play sgdisstrack -> e113 sc=8.0
+R10.8 dissrapper: play sghook -> mage sc=3.5
+R10.8 dissrapper: play sghook -> mage sc=5.1
+R10.8 druid: play sp_bear -> mage sc=10.2
+R10.8 druid: play c3_fawnbless -> mage sc=7.0
+R10.8 druid: play c3_fawnbless -> singer sc=4.6
+R10.9 -: STATE druid 28/68 b0 inc16, dissrapper 52/60 b0 inc0 | Vaelor, the Aegis Colossus 186/333 {mark:10 vulnerable:1} [Raise Aegis 16]
+R10.9 dissrapper: play sgpunchline -> e113 sc=11.9
+R10.9 dissrapper: play sghook -> mage sc=3.4
+R10.9 druid: play naturesbalance -> mage sc=24.3
+R10.9 druid: play naturestouch -> mage sc=8.9
+R10.9 druid: play c3_fawnbless -> mage sc=6.5
+R10.9 druid: play sp_bear -> mage sc=3.9
+R10.10 -: STATE druid 38/68 b0 inc0, dissrapper 52/60 b0 inc0 | Vaelor, the Aegis Colossus 174/333 aegis[25,25,25] {mark:5 aegis:25} [Charging (1/2) ]
+R10.10 dissrapper: play sgroast -> mage sc=24.2
+R10.10 dissrapper: play sgopeningbars -> mage sc=3.3
+R10.10 druid: play naturesbalance -> mage sc=11.9
+R10.10 druid: play naturestouch -> mage sc=6.6
+R10.10 druid: play naturestouch -> mage sc=6.2
+R10.10 druid: play c3_fawnbless -> mage sc=4.7
+R10.10 druid: play sp_bear -> singer sc=0.4
+R10.11 -: STATE druid 60/68 b0 inc70, dissrapper 52/60 b0 inc25 | Vaelor, the Aegis Colossus 174/333 aegis[9,25,25] {mark:5 aegis:9 charging:1} [Annihilation Beam 79]
+R10.11 dissrapper: play sgopeningbars -> mage sc=87.5
+R10.11 dissrapper: play sgbeef -> e113 sc=12.2
+R10.11 dissrapper: play sgdisstrack -> e113 sc=12.9
+R10.11 dissrapper: play sgduck sc=8.4
+R10.11 dissrapper: play sghook -> mage sc=2.9
+R10.11 druid: play c3_wildleap -> e113 sc=36.0
+R10.11 druid: play c3_fawnbless -> mage sc=12.0
+R10.11 druid: play c3_fawnbless -> mage sc=9.8
+R10.11 druid: play arcanepulse -> e113 sc=6.4
+R10.11 druid: play sp_bear -> singer sc=5.1
+R10.12 -: STATE druid 20/68 b0 inc38, dissrapper 38/60 b0 inc0 | Vaelor, the Aegis Colossus 174/333 aegis[5,25] {poison:3 mark:5 aegis:5 vulnerable:1} [Shield Bash 20]
+R10.12 dissrapper: play sgcallresp sc=11.4
+R10.12 dissrapper: play sghook -> mage sc=3.4
+R10.12 druid: play dbarkskin -> mage sc=8.9
+R10.12 druid: play sp_bear -> mage sc=13.6
+R10.12 druid: play manabarrier -> mage sc=13.2
+R10.13 -: STATE druid DEAD, dissrapper 38/60 b0 inc11 | Vaelor, the Aegis Colossus 174/333 aegis[25] {poison:2 mark:10 aegis:25} [Raise Aegis 16]
+R10.13 dissrapper: play sgroast -> singer sc=10.3
+R10.13 dissrapper: play sgduck sc=8.3
+R10.13 dissrapper: play sgmiccheck -> e113 sc=7.1
+R10.13 dissrapper: play sgopeningbars -> singer sc=4.8
+R10.14 -: STATE druid DEAD, dissrapper 38/60 b0 inc0 | Vaelor, the Aegis Colossus 174/333 aegis[24,25,25] {mark:5 aegis:24} [Charging (1/2) ]
+R10.14 dissrapper: play sgbeef -> e113 sc=12.2
+R10.14 dissrapper: play sgcallresp sc=65.3
+R10.15 -: STATE druid DEAD, dissrapper 35/60 b0 inc0 | Vaelor, the Aegis Colossus 166/333 b67 {poison:3 mark:10 vulnerable:2} [Annihilation Beam 55]
+R10.15 dissrapper: play sgcallresp sc=7.8
+R10.15 dissrapper: play sghook -> singer sc=3.5
+R10.15 dissrapper: play sghook -> singer sc=3.5
+R10.16 -: STATE druid DEAD, dissrapper 35/60 b0 inc30 | Vaelor, the Aegis Colossus 162/333 {poison:2 mark:15 vulnerable:3} [Shield Bash 20]
+R10.16 dissrapper: play sgdisstrack -> e113 sc=33.4
+R10.16 dissrapper: play sgpunchline -> e113 sc=29.9
+R10.16 dissrapper: play sgroast -> singer sc=21.6
+R10.16 dissrapper: play sgduck sc=14.5
+R10.16 dissrapper: play sgopeningbars -> singer sc=7.4
+R10.17 -: STATE druid DEAD, dissrapper 21/60 b0 inc12 | Vaelor, the Aegis Colossus 116/333 {poison:1 mark:15 vulnerable:5} [Raise Aegis 16]
+R10.17 dissrapper: play sgduck sc=17.1
+R10.17 dissrapper: play sgduck sc=13.3
+R10.17 dissrapper: play sgbeef -> e113 sc=12.8
+R10.17 dissrapper: play sgmiccheck -> e113 sc=10.5
+R10.17 dissrapper: play sghook -> singer sc=5.6
+R10.18 -: STATE druid DEAD, dissrapper 15/60 b0 inc0 | Vaelor, the Aegis Colossus 102/333 aegis[15,25,25,25] {poison:1 mark:7 vulnerable:2 aegis:15} [Charging (1/2) ]
+R10.18 dissrapper: play sgpunchline -> e113 sc=5.4
+R10.18 dissrapper: play sghook -> singer sc=3.5
+R10.18 dissrapper: play sgopeningbars -> singer sc=3.4
+R10.18 dissrapper: play sgroast -> singer sc=1.2
+R10.19 -: STATE druid DEAD, dissrapper 15/60 b0 inc79 | Vaelor, the Aegis Colossus 102/333 aegis[24,25,25,25] {mark:7 vulnerable:1 aegis:24 charging:1} [Annihilation Beam 99]
+R10.19 dissrapper: play sgbeef -> e113 sc=12.2
+R10.19 dissrapper: play sgcallresp sc=84.3
+R10.19 dissrapper: play sgdisstrack -> e113 sc=8.2

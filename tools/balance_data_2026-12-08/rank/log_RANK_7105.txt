@@ -1,0 +1,548 @@
+R1.1 -: STATE assassin 60/60 b0 inc16, druid 68/68 b0 inc5 | Saguaro Brute 54/54 {} [Scimitar Cleave 11], Oasis Bloom 25/25 {} [Pollen Splash 4]
+R1.1 assassin: play fade sc=21.4
+R1.1 assassin: play sq_cross sc=3.6
+R1.1 druid: play c3_illomen -> e22 sc=7.2
+R1.1 druid: play c3_shroudfeath -> mage sc=7.2
+R1.1 druid: play arcanepulse -> e22 sc=6.2
+R1.1 druid: play sp_raven sc=2.0
+R1.2 -: STATE assassin 60/60 b0 inc13, druid 68/68 b0 inc0 | Saguaro Brute 46/54 {vulnerable:1} [Scimitar Cleave 11], Oasis Bloom 25/25 {} [Clear Spring ]
+R1.2 assassin: play shadowstep sc=22.1
+R1.2 assassin: play throatslit -> e22 sc=7.0
+R1.2 assassin: play fade sc=21.5
+R1.2 druid: play c3_illomen -> e22 sc=8.5
+R1.2 druid: play arcanepulse -> e22 sc=7.0
+R1.2 druid: play sp_raven sc=2.0
+R1.2 druid: play c3_fawnbless -> assassin sc=0.6
+R1.2 druid: play c3_fawnbless -> mage sc=0.6
+R1.3 -: STATE assassin 60/60 b0 inc13, druid 68/68 b0 inc0 | Saguaro Brute 17/54 {bleed:1} [Scimitar Cleave 11], Oasis Bloom 25/25 b5 {} [Bloom ]
+R1.3 assassin: play shadowstep sc=22.1
+R1.3 assassin: play fade sc=3.1
+R1.3 druid: play c3_illomen -> e22 sc=7.7
+R1.3 druid: play sp_raven sc=3.6
+R1.3 druid: play arcanepulse -> e22 sc=7.0
+R1.3 druid: play naturestouch -> mage sc=1.1
+R1.4 -: STATE assassin 60/60 b0 inc14, druid 68/68 b0 inc0 | Saguaro Brute 21/54 {vulnerable:1} [Flurry 5], Oasis Bloom 25/25 {} [Oasis Water ]
+R1.4 assassin: play nightblade -> e21 sc=10.6
+R1.4 assassin: play throatslit -> e22 sc=10.1
+R1.4 assassin: play sq_feint sc=8.5
+R1.4 assassin: play sq_cross sc=7.6
+R1.4 assassin: play quickexec sc=7.0
+R1.4 assassin: play sq_t_stab sc=4.3
+R1.4 druid: play arcanepulse -> e22 sc=7.0
+R1.4 druid: play c3_shroudfeath -> assassin sc=5.8
+R1.4 druid: play sp_raven sc=2.0
+R1.4 druid: play c3_fawnbless -> assassin sc=1.1
+R1.4 druid: play naturestouch -> mage sc=1.1
+R1.5 -: STATE assassin 60/60 b0 inc14, druid 68/68 b0 inc0 | Saguaro Brute 35/54 {} [Scimitar Cleave 11], Oasis Bloom 7/25 {} [Bloom ]
+R1.5 assassin: play stab -> e21 sc=44.4
+R1.5 assassin: play fade sc=3.8
+R1.5 assassin: play sq_feint sc=0.7
+R1.5 druid: play c3_illomen -> e22 sc=7.7
+R1.5 druid: play arcanepulse -> e22 sc=3.0
+R1.5 druid: play sp_raven sc=2.0
+R1.5 druid: play naturestouch -> mage sc=1.1
+R1.5 druid: play c3_shroudfeath -> assassin sc=0.7
+R1.6 -: STATE assassin 60/60 b0 inc14, druid 68/68 b0 inc0 | Saguaro Brute 27/54 {vulnerable:1} [Scimitar Cleave 11]
+R1.6 assassin: play shadowstep sc=23.4
+R1.6 assassin: play throatslit -> e22 sc=299.7
+R1.6 assassin: pick blinkstrike
+R1.6 druid: pick neurotoxin
+R2.6 assassin: upgrade blinkstrike
+R2.6 druid: upgrade neurotoxin
+R3.1 -: STATE assassin 59/60 b0 inc13, druid 68/68 b0 inc0 | Dust Djinn 32/32 {} [Whirl 11], Scarab Caller 34/34 {} [Call Scarab ]
+R3.1 assassin: play shadowstep sc=21.9
+R3.1 assassin: play fade sc=3.3
+R3.1 druid: play sp_wolf -> e35 sc=19.4
+R3.1 druid: play c3_illomen -> e35 sc=5.6
+R3.1 druid: play c3_fawnbless -> assassin sc=0.6
+R3.2 -: STATE assassin 60/60 b0 inc7, druid 68/68 b0 inc25 | Scarab 23/23 {c3summon:1} [Pinch 6], Dust Djinn 30/32 {vulnerable:1} [Whirl 11], Scarab Caller 34/34 {} [Mandible 10]
+R3.2 assassin: play stab -> e35 sc=12.4
+R3.2 assassin: play stab -> e35 sc=13.0
+R3.2 assassin: play throatslit -> e35 sc=10.3
+R3.2 assassin: play sq_cross sc=5.6
+R3.2 assassin: play quickexec sc=5.3
+R3.2 druid: play arcanepulse -> e35 sc=22.8
+R3.2 druid: play sp_wolf -> e36 sc=24.0
+R3.2 druid: play neurotoxin -> e38 sc=11.0
+R3.3 -: STATE assassin 59/60 b0 inc12, druid 64/68 b0 inc5 | Scarab 17/23 {c3summon:1 poison:5} [Pinch 6], Scarab Caller 25/34 {} [Dung Bomb 4]
+R3.3 assassin: play blinkstrike sc=13.6
+R3.3 assassin: play nightblade -> e36 sc=169.6
+R3.3 assassin: pick umbralcloak
+R3.3 druid: pick c3_twinfangs
+R4.1 -: STATE assassin 59/60 b0 inc0, druid 64/68 b0 inc0 | Scarab Queen 194/194 {} [Lay Eggs ]
+R4.1 assassin: play nightblade -> e45 sc=10.5
+R4.1 assassin: play stab -> e45 sc=7.8
+R4.1 assassin: play fade sc=5.1
+R4.1 druid: play c3_twinfangs -> e45 sc=5.6
+R4.1 druid: play arcanepulse -> e45 sc=5.5
+R4.1 druid: play sp_deer -> assassin sc=1.4
+R4.2 -: STATE assassin 60/60 b0 inc6, druid 68/68 b0 inc12 | Scarab Queen 159/194 b17 {} [Acid Spray 12], Scarab Egg 12/12 {c3summon:1} [Incubating ], Scarab Egg 12/12 {c3summon:1} [Incubating ]
+R4.2 assassin: play blinkstrike sc=54.0
+R4.2 assassin: play blinkstrike sc=20.3
+R4.2 assassin: play throatslit -> e45 sc=7.8
+R4.2 assassin: play shadowstep sc=6.0
+R4.2 druid: play neurotoxin -> e45 sc=11.2
+R4.2 druid: play manabarrier -> mage sc=7.3
+R4.2 druid: play callraven sc=5.4
+R4.2 druid: play sp_raven sc=2.0
+R4.2 druid: play c3_illomen -> e45 sc=7.2
+R4.2 druid: play neurotoxin -> e45 sc=16.6
+R4.2 druid: play sp_deer -> assassin sc=0.4
+R4.3 -: STATE assassin 60/60 b0 inc0, druid 68/68 b0 inc15 | Scarab Queen 137/194 {bleed:1 poison:11 vulnerable:2} [Royal Mandible 14]
+R4.3 assassin: play shadowstep sc=7.2
+R4.3 assassin: play throatslit -> e45 sc=6.4
+R4.3 assassin: play stab -> e45 sc=9.6
+R4.3 druid: play c3_shroudfeath -> mage sc=9.0
+R4.3 druid: play arcanepulse -> e45 sc=7.5
+R4.3 druid: play manabarrier -> mage sc=5.7
+R4.3 druid: play sp_raven sc=3.6
+R4.3 druid: play c3_shroudfeath -> mage sc=2.2
+R4.4 -: STATE assassin 60/60 b0 inc0, druid 68/68 b0 inc0 | Scarab Queen 70/194 b24 {bleed:2 poison:10 vulnerable:1 strength:1} [Lay Eggs ]
+R4.4 assassin: play fade sc=6.3
+R4.4 assassin: play nightblade -> e45 sc=1.7
+R4.4 assassin: play stab -> e45 sc=10.5
+R4.4 assassin: play quickexec sc=7.3
+R4.4 assassin: play sq_main sc=6.3
+R4.4 druid: play neurotoxin -> e45 sc=11.8
+R4.4 druid: play sp_raven sc=2.8
+R4.4 druid: play arcanepulse -> e45 sc=6.3
+R4.5 -: STATE assassin 60/60 b0 inc14, druid 68/68 b0 inc7 | Scarab Queen 9/194 {bleed:1 poison:15 vulnerable:1 strength:1} [Acid Spray 12]
+R4.5 assassin: play blinkstrike sc=321.0
+R4.5 assassin: pick prepare
+R4.5 druid: pick c3_attune
+R5.1 -: STATE assassin 60/60 b0 inc31, druid 68/68 b0 inc4 | Sandworm Ravager 105/105 {} [Engulf 20], Oasis Bloom 42/42 {} [Pollen Splash 7]
+R5.1 assassin: play shadowstep sc=38.6
+R5.1 assassin: play sq_feint sc=7.4
+R5.1 assassin: play fade sc=2.1
+R5.1 druid: play c3_twinfangs -> e59 sc=6.8
+R5.1 druid: play arcanepulse -> e59 sc=6.6
+R5.1 druid: play sp_spider -> e59 sc=3.7
+R5.1 druid: play c3_shroudfeath -> mage sc=3.4
+R5.2 -: STATE assassin 57/60 b0 inc27, druid 68/68 b0 inc8 | Sandworm Ravager 81/105 {poison:9} [Engulf 20], Oasis Bloom 42/42 {} [Pollen Splash 7]
+R5.2 assassin: play umbralcloak sc=42.3
+R5.2 assassin: play prepare sc=3.6
+R5.2 druid: play manabarrier -> mage sc=7.3
+R5.2 druid: play c3_illomen -> e59 sc=6.1
+R5.2 druid: play sp_spider -> e59 sc=3.7
+R5.2 druid: play c3_fawnbless -> assassin sc=2.7
+R5.3 -: STATE assassin 60/60 b0 inc28, druid 66/68 b0 inc8 | Sandworm Ravager 65/105 {poison:11 vulnerable:1} [Thrash 7], Oasis Bloom 42/42 {} [Pollen Splash 7]
+R5.3 assassin: play blinkstrike sc=13.5
+R5.3 assassin: play throatslit -> e59 sc=11.3
+R5.3 assassin: play sq_feint sc=9.9
+R5.3 assassin: play quickexec sc=7.0
+R5.3 assassin: play sq_t_stab sc=2.3
+R5.3 assassin: play sq_t_stab sc=4.3
+R5.3 druid: play neurotoxin -> e59 sc=44.8
+R5.3 druid: play c3_shroudfeath -> mage sc=5.2
+R5.3 druid: play sp_spider -> e59 sc=3.7
+R5.3 druid: play c3_fawnbless -> mage sc=2.1
+R5.4 -: STATE assassin 60/60 b0 inc27, druid 68/68 b0 inc0 | Sandworm Ravager 26/105 {poison:19 vulnerable:1 bleed:1} [Thrash 7], Oasis Bloom 13/42 {} [Oasis Water ]
+R5.4 assassin: play fade sc=40.4
+R5.4 assassin: play nightblade -> e58 sc=29.9
+R5.4 assassin: play stab -> e58 sc=10.0
+R5.4 assassin: play stab -> e58 sc=29.9
+R5.4 assassin: play prepare sc=3.6
+R5.4 assassin: play shadowstep sc=2.6
+R5.4 druid: play c3_illomen -> e59 sc=6.1
+R5.4 druid: play sp_spider -> e59 sc=3.7
+R5.4 assassin: pick sq_cross
+R5.4 druid: pick neurotoxin
+R6.4 assassin: upgrade prepare
+R6.4 druid: upgrade c3_attune
+R7.4 assassin: upgrade umbralcloak
+R7.4 druid: upgrade neurotoxin
+R8.1 -: STATE assassin 60/60 b0 inc31, druid 68/68 b0 inc16 | Saguaro Brute 79/79 {} [Scimitar Cleave 15], Sandworm Ravager 74/74 {} [Thrash 5], Needle Cactus 37/37 {} [Long Needle 12], Scorpion Stinger 35/35 {} [Impaling Sting 11], Oasis Bloom 33/33 {} [Thorn 6]
+R8.1 assassin: play umbralcloak sc=45.9
+R8.1 assassin: play fade sc=2.1
+R8.1 druid: play sp_wolf -> e70 sc=23.0
+R8.1 druid: play c3_twinfangs -> e70 sc=17.5
+R8.1 druid: play neurotoxin -> e72 sc=9.2
+R8.1 druid: play c3_illomen -> e72 sc=4.4
+R8.1 druid: play arcanepulse -> e70 sc=3.8
+R8.2 -: STATE assassin 60/60 b0 inc22, druid 57/68 b0 inc14 | Saguaro Brute 71/79 {poison:5 vulnerable:1} [Flurry 6], Sandworm Ravager 74/74 {} [Engulf 15], Needle Cactus 17/37 {} [Needle Shot 12], Scorpion Stinger 35/35 {} [Barb Rain 3], Oasis Bloom 33/33 {} [Pollen Splash 5]
+R8.2 assassin: play blinkstrike sc=13.5
+R8.2 assassin: play sq_cross sc=10.5
+R8.2 assassin: play sq_feint sc=8.1
+R8.2 assassin: play quickexec sc=3.0
+R8.2 assassin: play sq_main sc=4.3
+R8.2 assassin: play sq_t_stab sc=2.3
+R8.2 assassin: play sq_t_stab sc=23.7
+R8.2 druid: play sp_wolf -> e70 sc=21.3
+R8.2 druid: play manabarrier -> mage sc=7.7
+R8.2 druid: play c3_fawnbless -> mage sc=4.2
+R8.2 druid: play c3_fawnbless -> mage sc=2.8
+R8.3 -: STATE assassin 60/60 b0 inc23, druid 64/68 b0 inc16 | Saguaro Brute 66/79 {poison:4} [Scimitar Cleave 15], Sandworm Ravager 74/74 {} [Thrash 5], Needle Cactus 15/37 {} [Long Needle 12], Scorpion Stinger 35/35 {} [Impaling Sting 11]
+R8.3 assassin: play shadowstep sc=35.4
+R8.3 assassin: play stab -> e70 sc=45.3
+R8.3 assassin: play prepare sc=5.5
+R8.3 druid: play sp_wolf -> e71 sc=20.9
+R8.3 druid: play neurotoxin -> e72 sc=17.0
+R8.3 druid: play naturestouch -> mage sc=3.8
+R8.3 druid: play c3_shroudfeath -> mage sc=1.7
+R8.4 -: STATE assassin 60/60 b0 inc15, druid 68/68 b0 inc18 | Saguaro Brute 56/79 {poison:9} [Spine Impale 11], Sandworm Ravager 74/74 {} [Thrash 5], Scorpion Stinger 33/35 {} [Tail Strike 12]
+R8.4 assassin: play umbralcloak sc=24.4
+R8.4 assassin: play stab -> e73 sc=5.2
+R8.4 assassin: play fade sc=10.1
+R8.4 assassin: play quickexec sc=0.9
+R8.4 assassin: play sq_cross sc=5.2
+R8.4 assassin: play sq_t_stab sc=4.3
+R8.4 druid: play neurotoxin -> e72 sc=11.6
+R8.4 druid: play sp_wolf -> e73 sc=11.1
+R8.4 druid: play manabarrier -> mage sc=7.8
+R8.4 druid: play c3_illomen -> e72 sc=5.6
+R8.5 -: STATE assassin 60/60 b0 inc31, druid 60/68 b0 inc6 | Saguaro Brute 36/79 {poison:14 vulnerable:1} [Flurry 6], Sandworm Ravager 57/74 {} [Engulf 15], Scorpion Stinger 18/35 {} [Impaling Sting 11]
+R8.5 assassin: play shadowstep sc=37.9
+R8.5 assassin: play sq_cross sc=10.5
+R8.5 assassin: play sq_feint sc=0.6
+R8.5 druid: play neurotoxin -> e72 sc=17.3
+R8.5 druid: play sp_wolf -> e71 sc=12.1
+R8.5 druid: play arcanepulse -> e71 sc=11.0
+R8.5 druid: play naturestouch -> mage sc=5.5
+R8.6 -: STATE assassin 60/60 b0 inc25, druid 64/68 b0 inc9 | Saguaro Brute 9/79 {poison:19 vulnerable:1} [Flurry 6], Sandworm Ravager 57/74 {} [Thrash 5], Scorpion Stinger 5/35 {} [Impaling Sting 11]
+R8.6 assassin: play nightblade -> e71 sc=73.6
+R8.6 assassin: play throatslit -> e72 sc=18.0
+R8.6 assassin: play fade sc=3.8
+R8.6 druid: play sp_wolf -> e73 sc=21.6
+R8.6 druid: play neurotoxin -> e73 sc=6.8
+R8.6 druid: play c3_fawnbless -> mage sc=4.2
+R8.6 druid: play c3_fawnbless -> assassin sc=1.1
+R8.7 -: STATE assassin 60/60 b0 inc0, druid 68/68 b0 inc10 | Sandworm Ravager 49/74 {poison:5} [Burrow Strike 12]
+R8.7 assassin: play stab -> e73 sc=9.4
+R8.7 assassin: play shadowstep sc=7.7
+R8.7 assassin: play stab -> e73 sc=1.5
+R8.7 assassin: play sq_t_stab sc=4.3
+R8.7 assassin: play sq_cross sc=0.7
+R8.7 assassin: play sq_t_stab sc=2.3
+R8.7 druid: play sp_wolf -> e73 sc=21.7
+R8.7 druid: play arcanepulse -> e73 sc=8.8
+R8.7 druid: play c3_illomen -> e73 sc=6.1
+R8.7 assassin: pick sq_false
+R8.7 druid: pick c3_snapjaws
+R9.1 -: STATE assassin 60/60 b0 inc10, druid 68/68 b0 inc10 | Cactus Warlord 269/269 {} [Whirling Scimitars 9]
+R9.1 assassin: play umbralcloak sc=16.8
+R9.1 assassin: play quickexec sc=3.2
+R9.1 assassin: play sq_false sc=8.0
+R9.1 assassin: play sq_main sc=2.8
+R9.1 assassin: play prepare sc=5.5
+R9.1 assassin: play fade sc=5.1
+R9.1 druid: play sp_raven sc=2.8
+R9.1 druid: play c3_illomen -> e91 sc=7.2
+R9.1 druid: play callraven sc=0.4
+R9.2 -: STATE assassin 60/60 b0 inc0, druid 58/68 b0 inc21 | Cactus Warlord 260/269 {vulnerable:1} [Spine Lance 21]
+R9.2 assassin: play shadowstep sc=7.2
+R9.2 assassin: play throatslit -> e91 sc=19.1
+R9.2 assassin: play nightblade -> e91 sc=10.1
+R9.2 druid: play neurotoxin -> e91 sc=17.0
+R9.2 druid: play neurotoxin -> e91 sc=31.8
+R9.2 druid: play c3_twinfangs -> e91 sc=10.0
+R9.2 druid: play arcanepulse -> e91 sc=5.0
+R9.2 druid: play c3_fawnbless -> mage sc=2.7
+R9.2 druid: play sp_raven sc=2.0
+R9.3 -: STATE assassin 54/60 b0 inc26, druid 65/68 b0 inc0 | Cactus Warlord 219/269 {vulnerable:1 poison:11} [Desert Fury 13]
+R9.3 assassin: play umbralcloak sc=42.9
+R9.3 assassin: play blinkstrike sc=5.8
+R9.3 assassin: play fade sc=24.5
+R9.3 druid: play neurotoxin -> e91 sc=6.3
+R9.3 druid: play neurotoxin -> e91 sc=4.8
+R9.3 druid: play sp_raven sc=2.0
+R9.3 druid: play c3_fawnbless -> mage sc=1.5
+R9.3 druid: play c3_fawnbless -> assassin sc=0.4
+R9.4 -: STATE assassin 60/60 b0 inc14, druid 68/68 b0 inc14 | Cactus Warlord 168/269 {poison:22} [Whirling Scimitars 9]
+R9.4 assassin: play shadowstep sc=7.7
+R9.4 assassin: play sq_false sc=2.0
+R9.4 assassin: play sq_feint sc=8.4
+R9.4 druid: play sp_raven sc=2.8
+R9.5 -: STATE assassin 51/60 b0 inc0, druid 54/68 b0 inc23 | Cactus Warlord 146/269 {poison:21} [Spine Lance 21]
+R9.5 assassin: play nightblade -> e91 sc=7.1
+R9.5 assassin: play fade sc=6.8
+R9.5 assassin: play umbralcloak sc=2.5
+R9.5 druid: play neurotoxin -> e91 sc=45.7
+R9.5 druid: play c3_illomen -> e91 sc=8.5
+R9.5 druid: play c3_snapjaws -> e91 sc=8.8
+R9.5 druid: play arcanepulse -> e91 sc=5.5
+R9.5 druid: play c3_fawnbless -> mage sc=4.4
+R9.5 druid: play c3_fawnbless -> assassin sc=4.3
+R9.5 druid: play sp_raven sc=2.0
+R9.6 -: STATE assassin 52/60 b0 inc28, druid 56/68 b0 inc0 | Cactus Warlord 82/269 {vulnerable:2 poison:26} [Desert Fury 13]
+R9.6 assassin: play shadowstep sc=48.1
+R9.6 assassin: play sq_feint sc=0.7
+R9.6 druid: play neurotoxin -> e91 sc=7.8
+R9.6 druid: play naturestouch -> mage sc=6.6
+R9.6 druid: play naturestouch -> assassin sc=5.1
+R9.6 druid: play sp_raven sc=3.6
+R9.7 -: STATE assassin 57/60 b0 inc13, druid 61/68 b0 inc13 | Cactus Warlord 39/269 {vulnerable:1 poison:31} [Whirling Scimitars 9]
+R9.7 assassin: play umbralcloak sc=21.9
+R9.7 assassin: play sq_false sc=2.0
+R9.7 assassin: play fade sc=3.1
+R9.7 druid: play c3_shroudfeath -> mage sc=10.0
+R9.7 druid: play manabarrier -> mage sc=7.8
+R9.7 druid: play c3_fawnbless -> mage sc=5.3
+R9.7 druid: play sp_raven sc=2.8
+R9.7 druid: play naturestouch -> mage sc=4.0
+R9.8 -: STATE assassin 57/60 b0 inc0, druid 68/68 b0 inc25 | Cactus Warlord 8/269 {poison:30} [Spine Lance 21]
+R9.8 assassin: play nightblade -> e91 sc=158.7
+R9.8 assassin: pick assnwindow
+R9.8 druid: pick c3_cocoon
+R10.1 -: STATE assassin 54/60 b0 inc0, druid 68/68 b0 inc0 | Khepri, the Sun Devourer 357/357 {sundial:1} [Rising Sun ]
+R10.1 assassin: play throatslit -> e106 sc=8.3
+R10.1 assassin: play sq_false sc=2.0
+R10.1 assassin: play prepare sc=5.5
+R10.1 assassin: play umbralcloak sc=2.1
+R10.1 druid: play c3_illomen -> e106 sc=5.6
+R10.1 druid: play c3_twinfangs -> e106 sc=7.0
+R10.1 druid: play sp_deer -> assassin sc=3.7
+R10.2 -: STATE assassin 57/60 b0 inc0, druid 68/68 b0 inc37 | Khepri, the Sun Devourer 342/357 b39 {sundial:1 bleed:1 vulnerable:1 sunRad:2} [Solar Beam 37]
+R10.2 assassin: play nightblade -> e106 sc=16.2
+R10.2 assassin: play assnwindow sc=7.8
+R10.2 assassin: play shadowstep sc=3.0
+R10.2 assassin: play fade sc=2.1
+R10.2 druid: play neurotoxin -> e106 sc=16.3
+R10.2 druid: play c3_shroudfeath -> mage sc=9.6
+R10.2 druid: play sp_deer -> assassin sc=3.5
+R10.3 -: STATE assassin 60/60 b0 inc24, druid 42/68 b0 inc24 | Khepri, the Sun Devourer 335/357 {sundial:1 sunRad:3 poison:5} [Sun Flare 24]
+R10.3 assassin: play blinkstrike sc=24.7
+R10.3 assassin: play stab -> e106 sc=9.0
+R10.3 assassin: play shadowstep sc=6.0
+R10.3 assassin: play nightblade -> e106 sc=5.4
+R10.3 assassin: play quickexec sc=5.3
+R10.3 druid: play neurotoxin -> e106 sc=87.0
+R10.3 druid: play naturestouch -> mage sc=7.0
+R10.3 druid: play callraven sc=5.9
+R10.3 druid: play c3_fawnbless -> mage sc=6.1
+R10.3 druid: play sp_deer -> mage sc=4.1
+R10.3 druid: play sp_raven sc=2.8
+R10.4 -: STATE assassin 60/60 b0 inc26, druid 54/68 b0 inc0 | Khepri, the Sun Devourer 263/357 {sundial:1 sunRad:3 poison:10} [Sunset 24]
+R10.4 assassin: play fade sc=38.3
+R10.4 assassin: play sq_false sc=2.0
+R10.4 druid: play neurotoxin -> e106 sc=7.0
+R10.4 druid: play naturestouch -> mage sc=6.0
+R10.4 druid: play c3_fawnbless -> mage sc=4.5
+R10.4 druid: play arcanepulse -> e106 sc=3.0
+R10.4 druid: play sp_raven sc=2.0
+R10.4 druid: play c3_illomen -> e106 sc=7.2
+R10.5 -: STATE assassin 60/60 b0 inc65, druid 63/68 b0 inc0 | Sun-Roller 21/21 {c3summon:1} [Frenzied Bite 2], Sun-Roller 19/19 {c3summon:1} [Frenzied Bite 2], Khepri, the Sun Devourer 238/357 b71 {sundial:1 sunless:1} [Emerge 43]
+R10.5 assassin: play assnwindow sc=171.9
+R10.5 assassin: play umbralcloak sc=2.5
+R10.5 druid: play neurotoxin -> e112 sc=8.4
+R10.5 druid: play naturestouch -> mage sc=5.3
+R10.5 druid: play c3_snapjaws -> e112 sc=3.5
+R10.5 druid: play sp_raven sc=2.0
+R10.6 -: STATE assassin 60/60 b0 inc18, druid 68/68 b0 inc41 | Sun-Roller 8/21 {c3summon:1 poison:5} [Frenzied Bite 2], Sun-Roller 19/19 {c3summon:1} [Frenzied Bite 2], Khepri, the Sun Devourer 238/357 {sundial:1 sunRad:2} [Solar Beam 37]
+R10.6 assassin: play nightblade -> e112 sc=51.0
+R10.6 assassin: play stab -> e112 sc=51.2
+R10.6 assassin: play shadowstep sc=4.7
+R10.6 assassin: play fade sc=3.8
+R10.6 assassin: play sq_feint sc=0.7
+R10.6 druid: play neurotoxin -> e106 sc=17.2
+R10.6 druid: play c3_illomen -> e113 sc=8.5
+R10.6 druid: play manabarrier -> mage sc=10.2
+R10.6 druid: play sp_raven sc=2.0
+R10.6 druid: play c3_shroudfeath -> mage sc=11.0
+R10.6 druid: play c3_snapjaws -> e113 sc=4.0
+R10.6 druid: play arcanepulse -> e113 sc=7.5
+R10.7 -: STATE assassin 60/60 b0 inc36, druid 44/68 b0 inc29 | Sun-Roller 2/19 {c3summon:1 vulnerable:1} [Pinch 6], Khepri, the Sun Devourer 232/357 {sundial:1 sunRad:3 poison:5} [Sun Flare 24]
+R10.7 assassin: play umbralcloak sc=38.7
+R10.7 assassin: play stab -> e113 sc=18.1
+R10.7 assassin: play sq_main sc=9.2
+R10.7 assassin: play sq_feint sc=8.5
+R10.7 assassin: play sq_t_stab sc=2.3
+R10.7 assassin: play sq_false sc=8.0
+R10.7 assassin: play stab -> e106 sc=0.5
+R10.7 druid: play neurotoxin -> e106 sc=81.8
+R10.7 druid: play naturestouch -> mage sc=6.8
+R10.7 druid: play sp_raven sc=2.8
+R10.7 druid: play c3_illomen -> e106 sc=7.2
+R10.7 druid: play neurotoxin -> e106 sc=2.8
+R10.8 -: STATE assassin 60/60 b0 inc0, druid 49/68 b0 inc0 | Khepri, the Sun Devourer 172/357 {sundial:1 sunRad:3 poison:16 vulnerable:2} [Sand Tomb ]
+R10.8 assassin: play throatslit -> e106 sc=11.3
+R10.8 assassin: play quickexec sc=9.0
+R10.8 assassin: play shadowstep sc=7.2
+R10.8 assassin: play fade sc=3.3
+R10.8 druid: play neurotoxin -> e106 sc=7.3
+R10.8 druid: play c3_snapjaws -> e106 sc=8.5
+R10.8 druid: play c3_fawnbless -> mage sc=4.2
+R10.8 druid: play arcanepulse -> e106 sc=6.3
+R10.8 druid: play sp_raven sc=2.8
+R10.8 druid: play naturestouch -> mage sc=4.3
+R10.9 -: STATE assassin 60/60 b0 inc52, druid 58/68 b0 inc0 | Khepri, the Sun Devourer 152/357 {sundial:1 poison:21 vulnerable:1 bleed:1 intangible:1} [Emerge 43]
+R10.9 assassin: play assnwindow sc=107.1
+R10.9 assassin: play umbralcloak sc=2.0
+R10.9 druid: play c3_illomen -> e106 sc=7.2
+R10.9 druid: play neurotoxin -> e106 sc=10.8
+R10.9 druid: play naturestouch -> mage sc=4.0
+R10.9 druid: play c3_fawnbless -> mage sc=2.6
+R10.9 druid: play sp_raven sc=2.0
+R10.10 -: STATE assassin 60/60 b0 inc0, druid 67/68 b0 inc44 | Khepri, the Sun Devourer 150/357 {sundial:1 poison:26 vulnerable:3 intangible:1} [Solar Beam 34]
+R10.10 assassin: play shadowstep sc=7.7
+R10.10 assassin: play sq_false sc=2.0
+R10.10 druid: play c3_cocoon -> mage sc=21.9
+R10.10 druid: play neurotoxin -> e106 sc=9.3
+R10.10 druid: play manabarrier -> mage sc=7.7
+R10.10 druid: play sp_raven sc=2.8
+R10.11 -: STATE assassin 60/60 b0 inc64, druid 44/68 b0 inc0 | Khepri, the Sun Devourer 119/357 b71 {sundial:1 eclipse:2 corona:3} [Umbral Bite 47]
+R10.11 assassin: play fade sc=165.8
+R10.11 druid: play naturestouch -> mage sc=6.3
+R10.11 druid: play neurotoxin -> e106 sc=4.6
+R10.11 druid: play c3_fawnbless -> mage sc=3.4
+R10.11 druid: play sp_raven sc=2.0
+R10.11 druid: play c3_fawnbless -> mage sc=3.2
+R10.12 -: STATE assassin 60/60 b0 inc26, druid 57/68 b0 inc26 | Khepri, the Sun Devourer 113/357 {sundial:1 eclipse:2 corona:2 poison:5} [Black Corona 18]
+R10.12 assassin: play sq_cross sc=9.4
+R10.12 assassin: play assnwindow sc=6.0
+R10.12 assassin: play sq_false sc=2.0
+R10.12 assassin: play umbralcloak sc=20.9
+R10.12 druid: play neurotoxin -> e106 sc=56.7
+R10.12 druid: play c3_illomen -> e106 sc=6.0
+R10.12 druid: play naturestouch -> mage sc=4.0
+R10.12 druid: play sp_raven sc=2.0
+R10.12 druid: play c3_snapjaws -> e106 sc=2.8
+R10.13 -: STATE assassin 60/60 b0 inc63, druid 62/68 b0 inc63 | Khepri, the Sun Devourer 89/357 {sundial:1 eclipse:2 corona:1 poison:10 vulnerable:2} [Devour the Sun 43]
+R10.13 assassin: play sq_feint sc=26.6
+R10.13 assassin: play nightblade -> e106 sc=11.3
+R10.13 assassin: play quickexec sc=16.2
+R10.13 assassin: play stab -> e106 sc=13.0
+R10.13 assassin: play shadowstep sc=7.7
+R10.13 assassin: play assnwindow sc=4.8
+R10.13 assassin: play sq_t_stab sc=4.5
+R10.13 druid: play c3_cocoon -> mage sc=61.0
+R10.13 druid: play neurotoxin -> e106 sc=25.2
+R10.13 druid: play naturestouch -> mage sc=11.5
+R10.13 druid: play sp_raven sc=2.0
+R10.14 -: STATE assassin 2/60 b0 inc69, druid 22/68 b0 inc0 | Khepri, the Sun Devourer 100/357 {sundial:1 eclipse:2 corona:3 poison:15 vulnerable:1} [Umbral Bite 47]
+R10.14 assassin: play fade sc=64.9
+R10.14 assassin: play sq_false sc=2.0
+R10.14 druid: play c3_fawnbless -> assassin sc=22.9
+R10.14 druid: play arcanepulse -> e106 sc=7.5
+R10.14 druid: play sp_raven sc=2.0
+R10.14 druid: play c3_illomen -> e106 sc=6.0
+R10.14 druid: play naturestouch -> assassin sc=22.1
+R10.14 druid: play c3_fawnbless -> assassin sc=12.6
+R10.15 -: STATE assassin 15/60 b0 inc28, druid 22/68 b0 inc28 | Khepri, the Sun Devourer 72/357 {sundial:1 eclipse:2 corona:2 poison:14 vulnerable:2} [Black Corona 18]
+R10.15 assassin: play umbralcloak sc=49.9
+R10.15 assassin: play sq_cross sc=35.6
+R10.15 assassin: play sq_feint sc=24.8
+R10.15 assassin: play throatslit -> e106 sc=22.7
+R10.15 assassin: play stab -> e106 sc=12.0
+R10.15 assassin: play sq_t_stab sc=5.3
+R10.15 druid: play naturestouch -> mage sc=17.4
+R10.15 druid: play c3_fawnbless -> mage sc=20.7
+R10.15 druid: play c3_fawnbless -> mage sc=20.1
+R10.15 druid: play calldeer sc=10.8
+R10.15 druid: play sp_deer -> assassin sc=21.7
+R10.15 druid: play c3_snapjaws -> e106 sc=7.3
+R10.15 druid: play sp_raven sc=2.0
+R10.16 -: STATE assassin 19/60 b0 inc68, druid 7/68 b0 inc68 | Khepri, the Sun Devourer 57/357 {sundial:1 eclipse:2 corona:1 poison:13 vulnerable:1} [Devour the Sun 43]
+R10.16 assassin: play nightblade -> e106 sc=11.6
+R10.16 assassin: play assnwindow sc=8.8
+R10.16 assassin: play sq_main sc=2.6
+R10.16 assassin: play sq_false sc=8.0
+R10.16 assassin: play quickexec sc=309.0
+R10.16 assassin: pick c3_openseason
+R10.16 druid: pick avatarwild
+R11.1 -: STATE assassin 60/60 b0 inc44, druid 68/68 b0 inc15 | Briar Brute 95/95 {} [Frenzy 11], Pinecone Sniper 50/50 {} [Needle Pierce 16], Nightshade 48/48 {} [Venom Splash 10], Dewdrop Lily 36/36 {} [Petal Slap 11]
+R11.1 assassin: play fade sc=54.5
+R11.1 assassin: play prepare sc=10.3
+R11.1 assassin: play sq_feint sc=7.9
+R11.1 assassin: play sq_cross sc=5.7
+R11.1 assassin: play assnwindow sc=2.4
+R11.1 assassin: play sq_false sc=0.4
+R11.1 druid: play neurotoxin -> e138 sc=14.3
+R11.1 druid: play neurotoxin -> e138 sc=13.6
+R11.1 druid: play c3_shroudfeath -> mage sc=6.0
+R11.1 druid: play sp_raven sc=3.6
+R11.2 -: STATE assassin 58/60 b0 inc20, druid 68/68 b0 inc29 | Briar Brute 83/95 {poison:11} [Frenzy 11], Pinecone Sniper 50/50 {} [Pinecone Shot 18], Nightshade 48/48 {} [Thorn Bolt 15], Dewdrop Lily 36/36 {} [Purify ]
+R11.2 assassin: play shadowstep sc=29.3
+R11.2 assassin: play c3_openseason sc=10.6
+R11.2 assassin: play sq_cross sc=1.7
+R11.2 assassin: play throatslit -> e138 sc=1.2
+R11.2 druid: play c3_twinfangs -> e138 sc=7.5
+R11.2 druid: play c3_illomen -> e138 sc=7.2
+R11.2 druid: play arcanepulse -> e138 sc=6.3
+R11.2 druid: play sp_raven sc=3.6
+R11.2 druid: play c3_cocoon -> mage sc=13.7
+R11.3 -: STATE assassin 47/60 b0 inc31, druid 51/68 b0 inc19 | Briar Brute 30/95 {poison:10 bleed:1} [Cleave 20], Pinecone Sniper 50/50 {} [Cone Burst 7], Nightshade 48/48 {} [Venom Splash 10], Dewdrop Lily 36/36 b7 {} [Dew Splash 9]
+R11.3 assassin: play umbralcloak sc=57.8
+R11.3 assassin: play blinkstrike sc=11.5
+R11.3 assassin: play sq_false sc=29.2
+R11.3 assassin: play quickexec sc=39.1
+R11.3 druid: play neurotoxin -> e138 sc=20.1
+R11.3 druid: play manabarrier -> mage sc=7.0
+R11.3 druid: play naturestouch -> mage sc=6.1
+R11.3 druid: play c3_snapjaws -> e138 sc=5.3
+R11.3 druid: play sp_raven sc=3.6
+R11.4 -: STATE assassin 50/60 b0 inc19, druid 55/68 b0 inc28 | Briar Brute 6/95 {poison:7} [Cleave 20], Pinecone Sniper 50/50 {} [Needle Pierce 16], Nightshade 48/48 {} [Thorn Bolt 15]
+R11.4 assassin: play shadowstep sc=31.8
+R11.4 assassin: play assnwindow sc=3.6
+R11.4 assassin: play fade sc=2.1
+R11.4 assassin: play sq_cross sc=0.6
+R11.4 druid: play arcanepulse -> e138 sc=30.7
+R11.4 druid: play c3_shroudfeath -> mage sc=12.6
+R11.4 druid: play neurotoxin -> e135 sc=9.6
+R11.4 druid: play c3_illomen -> e135 sc=6.0
+R11.4 druid: play sp_raven sc=2.0
+R11.5 -: STATE assassin 49/60 b0 inc0, druid 37/68 b0 inc17 | Pinecone Sniper 42/50 {poison:5 vulnerable:1} [Pinecone Shot 18], Nightshade 48/48 {} [Wilting Curse ]
+R11.5 assassin: play nightblade -> e137 sc=16.8
+R11.5 assassin: play stab -> e135 sc=12.0
+R11.5 assassin: play throatslit -> e135 sc=7.9
+R11.5 druid: play c3_snapjaws -> e135 sc=8.5
+R11.5 druid: play arcanepulse -> e137 sc=5.5
+R11.5 druid: play sp_raven sc=2.0
+R11.5 druid: play c3_fawnbless -> mage sc=7.7
+R11.5 druid: play c3_illomen -> e135 sc=6.0
+R11.6 -: STATE assassin 49/60 b0 inc22, druid 24/68 b0 inc9 | Pinecone Sniper 1/50 {poison:4 vulnerable:2 bleed:1} [Pinecone Shot 18], Nightshade 25/48 b4 {} [Venom Splash 10]
+R11.6 assassin: play shadowstep sc=32.9
+R11.6 assassin: play sq_cross sc=6.8
+R11.6 assassin: play fade sc=3.3
+R11.6 assassin: play sq_false sc=2.0
+R11.6 druid: play neurotoxin -> e137 sc=24.7
+R11.6 druid: play naturestouch -> mage sc=10.5
+R11.6 druid: play c3_shroudfeath -> mage sc=6.6
+R11.6 druid: play naturestouch -> mage sc=6.9
+R11.6 druid: play c3_fawnbless -> mage sc=4.6
+R11.6 druid: play sp_raven sc=2.0
+R11.7 -: STATE assassin 49/60 b0 inc2, druid 38/68 b0 inc2 | Nightshade 19/48 {poison:5} [Toxic Bloom ]
+R11.7 assassin: play nightblade -> e137 sc=13.5
+R11.7 assassin: play stab -> e137 sc=280.8
+R11.7 assassin: pick silentkill
+R11.7 druid: pick spellmastery
+R12.7 assassin: upgrade c3_openseason
+R13.7 -: event anomaly n1 buttons 1 phase event
+R13.7 -: event anomaly n2 buttons 72 phase event
+R13.7 -: event anomaly n3 buttons 72 phase event
+R13.7 -: event anomaly n4 buttons 71 phase event
+R13.7 -: event anomaly n5 buttons 71 phase event
+R13.7 -: event anomaly n6 buttons 70 phase event
+R13.7 -: event anomaly n7 buttons 70 phase event
+R13.7 -: event anomaly n8 buttons 69 phase event
+R13.7 -: event anomaly n9 buttons 69 phase event
+R13.7 -: event anomaly n10 buttons 68 phase event
+R13.7 -: event anomaly n11 buttons 68 phase event
+R13.7 -: event anomaly n12 buttons 67 phase event
+R13.7 -: event anomaly n13 buttons 67 phase event
+R13.7 -: event anomaly n14 buttons 66 phase event
+R13.7 -: event anomaly n15 buttons 66 phase event
+R13.7 -: event anomaly n16 buttons 65 phase event
+R13.7 -: event anomaly n17 buttons 65 phase event
+R13.7 -: event anomaly n18 buttons 65 phase event
+R13.7 -: event anomaly n19 buttons 65 phase event
+R13.7 -: event anomaly n20 buttons 65 phase event
+R13.7 -: event anomaly n21 buttons 65 phase event
+R13.7 -: event anomaly n22 buttons 65 phase event
+R13.7 -: event anomaly n23 buttons 66 phase event
+R13.7 -: event anomaly n24 buttons 66 phase event
+R13.7 -: event anomaly n25 buttons 66 phase event
+R13.7 -: event anomaly n26 buttons 66 phase event
+R13.7 -: event anomaly n27 buttons 48 phase event
+R13.7 -: event anomaly n28 buttons 48 phase event
+R13.7 -: event anomaly n29 buttons 30 phase event
+R13.7 -: event anomaly n30 buttons 29 phase event
+R13.7 -: event anomaly n31 buttons 29 phase event
+R13.7 -: event anomaly n32 buttons 29 phase event
+R13.7 -: event anomaly n33 buttons 29 phase event
+R13.7 -: event anomaly n34 buttons 28 phase event
+R13.7 -: event anomaly n35 buttons 27 phase event
+R13.7 -: event anomaly n36 buttons 26 phase event
+R13.7 -: event anomaly n37 buttons 26 phase event
+R13.7 -: event anomaly n38 buttons 26 phase event
+R13.7 -: event anomaly n39 buttons 26 phase event
+R13.7 -: event anomaly n40 buttons 26 phase event

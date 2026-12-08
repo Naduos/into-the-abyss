@@ -1,0 +1,178 @@
+R1.1 -: STATE dreamweaver 66/66 b0 inc13, dissrapper 60/60 b0 inc10 | Ghoul Ravager 56/56 {} [Rend 11], Rotting Crossbowman 25/25 {} [Heavy Bolt 9]
+R1.1 dissrapper: play sgduck sc=6.0
+R1.1 dissrapper: play sgopeningbars -> eldritch sc=5.2
+R1.1 dissrapper: play sgmiccheck -> e21 sc=3.3
+R1.1 dissrapper: play sgmiccheck -> e21 sc=3.2
+R1.1 dissrapper: play sghook -> eldritch sc=1.7
+R1.1 dreamweaver: play pillowfort -> eldritch sc=9.4
+R1.1 dreamweaver: play realitybleeds -> e21 sc=7.5
+R1.1 dreamweaver: play dreamseed sc=11.8
+R1.2 -: STATE dreamweaver 64/66 b0 inc8, dissrapper 55/60 b0 inc7 | Ghoul Ravager 34/56 {dream:4} [Frenzy 5], Rotting Crossbowman 25/25 {dream:3} [Plague Bolt 6]
+R1.2 dissrapper: play sgpunchline -> e22 sc=12.2
+R1.2 dissrapper: play sgmiccheck -> e21 sc=6.7
+R1.2 dissrapper: play sgduck sc=4.8
+R1.2 dissrapper: play sghook -> eldritch sc=1.7
+R1.2 dreamweaver: play whispers -> e21 sc=14.2
+R1.2 dreamweaver: play eldritchbite -> e21 sc=10.1
+R1.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.6
+R1.3 -: STATE dreamweaver 60/66 b0 inc8, dissrapper 55/60 b0 inc9 | Ghoul Ravager 8/56 {dream:8} [Frenzy 5], Rotting Crossbowman 16/25 {dream:6} [Heavy Bolt 9]
+R1.3 dissrapper: play sgpunchline -> e21 sc=9.2
+R1.3 dissrapper: play sgmiccheck -> e22 sc=6.7
+R1.3 dissrapper: play sgmiccheck -> e22 sc=7.7
+R1.3 dissrapper: play sgduck sc=5.1
+R1.3 dissrapper: play sghook -> eldritch sc=1.7
+R1.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=5.9
+R1.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.8
+R1.3 dreamweaver: play dw2_afterimage -> e22 sc=2.6
+R1.3 dreamweaver: play eldritchbite -> e22 sc=8.7
+R1.3 dreamweaver: play dreamseed sc=257.8
+R1.3 dreamweaver: pick fadeout
+R1.3 dissrapper: pick sgcrowdwork
+R2.1 -: STATE dreamweaver 60/66 b0 inc3, dissrapper 55/60 b0 inc6 | Moaning Wraith 33/33 {} [Wail ], Plague Nurse 33/33 {} [Bile Splash 5]
+R2.1 dissrapper: play sgmiccheck -> e29 sc=6.5
+R2.1 dissrapper: play sgduck sc=6.1
+R2.1 dissrapper: play sgcrowdwork -> eldritch sc=4.4
+R2.1 dissrapper: play sgmiccheck -> e29 sc=3.2
+R2.1 dissrapper: play sgopeningbars -> singer sc=2.7
+R2.1 dissrapper: play sghook -> eldritch sc=1.7
+R2.1 dreamweaver: play eldritchbite -> e29 sc=10.5
+R2.1 dreamweaver: play realitybleeds -> e28 sc=4.5
+R2.1 dreamweaver: play dreamseed sc=4.2
+R2.2 -: STATE dreamweaver 57/66 b0 inc8, dissrapper 55/60 b0 inc5 | Moaning Wraith 7/33 {dream:2} [Chilling Splash 6], Plague Nurse 25/33 {dream:2} [Stitch Up ]
+R2.2 dissrapper: play sgpunchline -> e29 sc=7.7
+R2.2 dissrapper: play sgmiccheck -> e29 sc=14.8
+R2.2 dissrapper: play sghook -> eldritch sc=1.7
+R2.2 dissrapper: play sgduck sc=0.5
+R2.2 dreamweaver: play whispers -> e29 sc=9.0
+R2.2 dreamweaver: play pillowfort -> eldritch sc=1.7
+R2.3 -: STATE dreamweaver 56/66 b0 inc9, dissrapper 54/60 b0 inc5 | Moaning Wraith 26/33 {dream:6} [Chilling Splash 6], Plague Nurse 23/33 {dream:5} [Bile Splash 5]
+R2.3 dissrapper: play sgmiccheck -> e29 sc=9.3
+R2.3 dissrapper: play sgmiccheck -> e29 sc=7.7
+R2.3 dissrapper: play sgduck sc=6.1
+R2.3 dissrapper: play sgcrowdwork -> eldritch sc=4.4
+R2.3 dissrapper: play sgopeningbars -> eldritch sc=2.9
+R2.3 dissrapper: play sghook -> eldritch sc=1.7
+R2.3 dreamweaver: play eldritchbite -> e29 sc=26.1
+R2.3 dreamweaver: play realitybleeds -> e28 sc=12.0
+R2.3 dreamweaver: play abyssalward -> eldritch sc=4.0
+R2.4 -: STATE dreamweaver 56/66 b0 inc1, dissrapper 54/60 b0 inc1 | Plague Nurse 9/33 {dream:6} [Stitch Up ]
+R2.4 dissrapper: play sgpunchline -> e28 sc=8.2
+R2.4 dissrapper: play sgmiccheck -> e28 sc=260.6
+R2.4 dreamweaver: pick whispers
+R2.4 dissrapper: pick sgcallout
+R3.1 -: STATE dreamweaver 56/66 b0 inc5, dissrapper 54/60 b0 inc26 | Moaning Wraith 31/31 {} [Chilling Splash 5], Vampire Lord 176/176 {} [Drain Bite 23]
+R3.1 dissrapper: play sgduck sc=8.4
+R3.1 dissrapper: play sgcallout -> e35 sc=8.4
+R3.1 dissrapper: play sgmiccheck -> e35 sc=7.3
+R3.1 dissrapper: play sgduck sc=6.5
+R3.1 dissrapper: play sgmiccheck -> e35 sc=5.3
+R3.1 dreamweaver: play whispers -> e35 sc=14.7
+R3.1 dreamweaver: play dreamseed sc=26.9
+R3.1 dreamweaver: play realitybleeds -> e34 sc=12.0
+R3.2 -: STATE dreamweaver 53/66 b0 inc21, dissrapper 45/60 b0 inc20 | Moaning Wraith 8/31 {ice:2 vulnerable:1 dream:4} [Chilling Splash 5], Vampire Lord 159/176 {dream:5} [Blood Feast 8]
+R3.2 dissrapper: play sgduck sc=9.1
+R3.2 dissrapper: play sgpunchline -> e35 sc=8.6
+R3.2 dissrapper: play sgcrowdwork -> eldritch sc=4.4
+R3.2 dissrapper: play sgmiccheck -> e35 sc=4.5
+R3.2 dissrapper: play sgopeningbars -> eldritch sc=3.1
+R3.2 dissrapper: play sghook -> eldritch sc=1.7
+R3.2 dreamweaver: play fadeout -> e34 sc=30.2
+R3.2 dreamweaver: play whispers -> e35 sc=9.3
+R3.2 dreamweaver: play abyssalward -> singer sc=7.6
+R3.2 dreamweaver: play dw2_afterimage -> e34 sc=1.6
+R3.3 -: STATE dreamweaver 39/66 b0 inc0, dissrapper 41/60 b0 inc0 | Vampire Lord 138/176 {weak:1 dream:3} [Bat Swarm ]
+R3.3 dissrapper: play sgpunchline -> e34 sc=9.7
+R3.3 dissrapper: play sgmiccheck -> e34 sc=6.7
+R3.3 dissrapper: play sgmiccheck -> e34 sc=5.5
+R3.3 dissrapper: play sgcrowdwork -> eldritch sc=4.4
+R3.3 dissrapper: play sgopeningbars -> eldritch sc=33.6
+R3.3 dreamweaver: play realitybleeds -> e34 sc=17.4
+R3.3 dreamweaver: play eldritchbite -> e34 sc=10.1
+R3.3 dreamweaver: play dreamseed sc=21.8
+R3.3 dreamweaver: play dw2_afterimage -> e34 sc=3.2
+R3.4 -: STATE dreamweaver 39/66 b0 inc17, dissrapper 41/60 b0 inc0 | Vampire Lord 13/176 b16 {} [Drink Deep 19], Vampire Bat 18/18 {c3summon:1} [Screech ]
+R3.4 dissrapper: play sgcallout -> e34 sc=8.9
+R3.4 dissrapper: play sgmiccheck -> e37 sc=6.5
+R3.4 dissrapper: play sghook -> eldritch sc=2.9
+R3.4 dissrapper: play sghook -> eldritch sc=1.7
+R3.4 dreamweaver: play dw2_afterimage -> e37 sc=21.8
+R3.4 dreamweaver: play abyssalward -> eldritch sc=12.5
+R3.4 dreamweaver: play pillowfort -> eldritch sc=9.0
+R3.4 dreamweaver: play fadeout -> e34 sc=1.8
+R3.5 -: STATE dreamweaver 34/66 b0 inc24, dissrapper 41/60 b0 inc0 | Vampire Lord 45/176 {ice:2 vulnerable:1 strength:1} [Drain Bite 23]
+R3.5 dissrapper: play sgmiccheck -> e34 sc=9.0
+R3.5 dissrapper: play sgmiccheck -> e34 sc=7.0
+R3.5 dissrapper: play sghook -> eldritch sc=2.9
+R3.5 dreamweaver: play dw2_hazyshelter -> eldritch sc=16.0
+R3.5 dreamweaver: play eldritchbite -> e34 sc=14.3
+R3.5 dreamweaver: play realitybleeds -> e34 sc=340.5
+R3.5 dreamweaver: pick c3_sharedvision
+R3.5 dissrapper: pick sgremix
+R4.5 dissrapper: upgrade sgcallout
+R5.5 -: event anomaly n1 buttons 1 phase event
+R5.5 -: event anomaly n2 buttons 52 phase event
+R5.5 -: event anomaly n3 buttons 52 phase event
+R5.5 -: event anomaly n4 buttons 52 phase event
+R5.5 -: event anomaly n5 buttons 52 phase event
+R5.5 -: event anomaly n6 buttons 39 phase event
+R5.5 -: event anomaly n7 buttons 39 phase event
+R5.5 -: event anomaly n8 buttons 26 phase event
+R5.5 -: event anomaly n9 buttons 26 phase event
+R5.5 -: event anomaly n10 buttons 26 phase event
+R5.5 -: event anomaly n11 buttons 26 phase event
+R5.5 -: event anomaly n12 buttons 24 phase event
+R5.5 -: event anomaly n13 buttons 23 phase event
+R5.5 -: event anomaly n14 buttons 23 phase event
+R5.5 -: event anomaly n15 buttons 22 phase event
+R5.5 -: event anomaly n16 buttons 21 phase event
+R5.5 -: event anomaly n17 buttons 21 phase event
+R5.5 -: event anomaly n18 buttons 21 phase event
+R5.5 -: event anomaly n19 buttons 20 phase event
+R5.5 -: event anomaly n20 buttons 19 phase event
+R5.5 -: event anomaly n21 buttons 19 phase event
+R5.5 -: event anomaly n22 buttons 19 phase event
+R5.5 -: event anomaly n23 buttons 19 phase event
+R5.5 -: event anomaly n24 buttons 18 phase event
+R5.5 -: event anomaly n25 buttons 17 phase event
+R5.5 -: event anomaly n26 buttons 17 phase event
+R5.5 -: event anomaly n27 buttons 17 phase event
+R5.5 -: event anomaly n28 buttons 16 phase event
+R5.5 -: event anomaly n29 buttons 15 phase event
+R5.5 -: event anomaly n30 buttons 14 phase event
+R5.5 -: event anomaly n31 buttons 14 phase event
+R5.5 -: event anomaly n32 buttons 14 phase event
+R5.5 -: event anomaly n33 buttons 13 phase event
+R5.5 -: event anomaly n34 buttons 13 phase event
+R5.5 -: event anomaly n35 buttons 12 phase event
+R5.5 -: event anomaly n36 buttons 10 phase event
+R5.5 -: event anomaly n37 buttons 10 phase event
+R5.5 -: event anomaly n38 buttons 9 phase event
+R5.5 -: event anomaly n39 buttons 9 phase event
+R5.5 -: event anomaly n40 buttons 9 phase event
+R6.5 -: event manor n1 buttons 3 phase event
+R6.5 -: event manor n2 buttons 2 phase event
+R6.5 -: event manor n3 buttons 1 phase event
+R6.1 -: STATE dreamweaver 34/66 b0 inc6, dissrapper 23/60 b0 inc19 | The Master of the House 226/226 {exposed:1} [Riposte 13], Candle Imp 34/34 {} [Hellsparks 3], Candle Imp 39/39 {} [Hellsparks 3]
+R6.1 dissrapper: play sgcareerender -> e43 sc=15.3
+R6.1 dissrapper: play sgcrowdwork -> eldritch sc=4.4
+R6.1 dissrapper: play sgduck sc=25.5
+R6.1 dissrapper: play sgcrowdwork -> eldritch sc=3.6
+R6.1 dissrapper: play sgmiccheck -> e43 sc=7.3
+R6.1 dreamweaver: play pillowfort -> singer sc=26.9
+R6.1 dreamweaver: play eldritchbite -> e43 sc=11.1
+R6.1 dreamweaver: play fadeout -> e43 sc=23.5
+R6.2 -: STATE dreamweaver 28/66 b0 inc37, dissrapper 19/60 b0 inc3 | The Master of the House 176/226 b23 {intangible:1 enGarde:1} [Flurry 9], Candle Imp 34/34 {dream:1} [Hellsparks 3], Candle Imp 39/39 {dream:1} [Fire Bolt 7]
+R6.2 dissrapper: play sgduck sc=8.4
+R6.2 dissrapper: play sgmiccheck -> e44 sc=6.7
+R6.2 dissrapper: play sgopeningbars -> eldritch sc=4.0
+R6.2 dissrapper: play sgremix -> eldritch sc=1.6
+R6.2 dissrapper: play sghook -> eldritch sc=1.7
+R6.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=12.2
+R6.2 dreamweaver: play dreamseed sc=12.8
+R6.2 dreamweaver: play dw2_afterimage -> e45 sc=13.6
+R6.3 -: STATE dreamweaver DEAD, dissrapper 19/60 b0 inc35 | The Master of the House 176/226 {intangible:1 dream:2 enGarde:1} [Lunge 28], Candle Imp 29/34 {dream:4} [Fire Bolt 7], Candle Imp 32/39 {dream:4} [Hellsparks 3]
+R6.3 dissrapper: play sgopeningbars -> singer sc=9.2
+R6.3 dissrapper: play sgduck sc=12.2
+R6.3 dissrapper: play sgpunchline -> e44 sc=4.2
+R6.3 dissrapper: play sgmiccheck -> e44 sc=3.2
+R6.3 dissrapper: play sghook -> singer sc=1.7

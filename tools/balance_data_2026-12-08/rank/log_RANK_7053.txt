@@ -1,0 +1,364 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc17, dreamweaver 66/66 b0 inc5 | Ghoul Ravager 56/56 {} [Frenzy 5], Banshee 20/20 {} [Shriek 4]
+R1.1 drunkmaster: play dmx_rinse sc=6.6
+R1.1 drunkmaster: play dmx_sober sc=5.7
+R1.1 drunkmaster: play ironjaw sc=2.6
+R1.1 drunkmaster: play provoke sc=3.1
+R1.1 dreamweaver: play eldritchbite -> e21 sc=9.0
+R1.1 dreamweaver: play dreamseed sc=4.2
+R1.1 dreamweaver: play dw2_hazyshelter -> brawler sc=3.7
+R1.1 dreamweaver: play dw2_hazyshelter -> brawler sc=3.5
+R1.2 -: STATE drunkmaster 79/84 b0 inc25, dreamweaver 61/66 b0 inc0 | Ghoul Ravager 54/56 {dream:2} [Rend 11], Banshee 6/20 {burn:1 poison:2 dream:2} [Spectral Lance 11]
+R1.2 drunkmaster: play hiccupburst [solo] sc=27.2
+R1.2 drunkmaster: play drunkenfist [transfer] sc=21.7
+R1.2 drunkmaster: play grit sc=4.5
+R1.2 dreamweaver: play realitybleeds -> e21 sc=35.6
+R1.2 dreamweaver: play dw2_hazyshelter -> brawler sc=5.6
+R1.2 dreamweaver: play dw2_hazyshelter -> brawler sc=2.4
+R1.2 dreamweaver: play whispers -> e22 sc=2.4
+R1.2 dreamweaver: play dw2_afterimage -> e22 sc=1.6
+R1.3 -: STATE drunkmaster 79/84 b0 inc9, dreamweaver 61/66 b0 inc0 | Ghoul Ravager 37/56 {dream:7} [Rend 11]
+R1.3 drunkmaster: play hiccupburst [solo] sc=18.2
+R1.3 drunkmaster: play dmoopsie [steal] sc=14.0
+R1.3 drunkmaster: play chaser sc=4.2
+R1.3 drunkmaster: play ironjaw sc=3.4
+R1.3 dreamweaver: play realitybleeds -> e22 sc=278.2
+R1.3 drunkmaster: pick dmx_fever
+R1.3 dreamweaver: pick c3_sweetdreams
+R2.3 -: event ferry n1 buttons 2 phase event
+R2.3 -: event ferry n2 buttons 2 phase event
+R2.3 -: event ferry n3 buttons 2 phase event
+R2.3 -: event ferry n4 buttons 2 phase event
+R2.3 -: event ferry n5 buttons 1 phase event
+R2.3 -: event ferry n6 buttons 1 phase event
+R2.3 -: event ferry n7 buttons 0 phase event
+R2.3 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R3.1 -: STATE drunkmaster 83/84 b0 inc20, dreamweaver 61/66 b0 inc3 | Rotting Crossbowman 44/44 {} [Bolt 12], Blood Acolyte 32/32 {} [Blood Splash 5]
+R3.1 drunkmaster: play sturdybody sc=11.7
+R3.1 drunkmaster: play dmx_sober sc=5.6
+R3.1 drunkmaster: play hiccupburst [plunder] sc=4.4
+R3.1 dreamweaver: play pillowfort -> brawler sc=9.2
+R3.1 dreamweaver: play realitybleeds -> e31 sc=8.2
+R3.1 dreamweaver: play dreamseed sc=12.7
+R3.2 -: STATE drunkmaster 84/84 b0 inc6, dreamweaver 60/66 b0 inc0 | Rotting Crossbowman 26/44 {poison:1 dream:4} [Plague Bolt 8], Blood Acolyte 28/32 {dream:3} [Blood Rite ]
+R3.2 drunkmaster: play drunkenfist [steal] sc=13.3
+R3.2 drunkmaster: play dmx_rinse sc=7.6
+R3.2 drunkmaster: play dmx_fever sc=6.7
+R3.2 drunkmaster: play ironjaw sc=1.5
+R3.2 dreamweaver: play whispers -> e31 sc=13.7
+R3.2 dreamweaver: play eldritchbite -> e30 sc=10.1
+R3.3 -: STATE drunkmaster 84/84 b0 inc11, dreamweaver 60/66 b0 inc0 | Rotting Crossbowman 13/44 {dream:9} [Bolt 12], Blood Acolyte 27/32 {dream:9 burn:1} [Blood Rite ]
+R3.3 drunkmaster: play dmoopsie [transfer] sc=4.8
+R3.3 drunkmaster: play grit sc=3.1
+R3.3 drunkmaster: play dmx_rinse sc=0.6
+R3.3 drunkmaster: play hiccupburst [solo] sc=18.0
+R3.3 dreamweaver: play dw2_dejavu sc=1.7
+R3.3 dreamweaver: play dw2_afterimage -> e31 sc=2.4
+R3.3 dreamweaver: play c3_sweetdreams -> eldritch sc=0.6
+R3.4 -: STATE drunkmaster 84/84 b0 inc0, dreamweaver 60/66 b0 inc19 | Rotting Crossbowman 33/44 {burn:2} [Plague Bolt 8], Blood Acolyte 6/32 {} [Bleed 7]
+R3.4 drunkmaster: play provoke sc=11.7
+R3.4 drunkmaster: play drunkenfist [steal] sc=9.2
+R3.4 drunkmaster: play ironjaw sc=4.6
+R3.4 dreamweaver: play realitybleeds -> e30 sc=28.6
+R3.4 dreamweaver: play eldritchbite -> e31 sc=9.5
+R3.4 dreamweaver: play whispers -> e31 sc=5.6
+R3.4 dreamweaver: play dw2_afterimage -> e31 sc=4.7
+R3.4 dreamweaver: play dreamseed sc=4.7
+R3.4 dreamweaver: play dw2_dejavu sc=2.0
+R3.5 -: STATE drunkmaster 84/84 b0 inc8, dreamweaver 60/66 b0 inc6 | Rotting Crossbowman 9/44 {burn:1 dream:5} [Heavy Bolt 12]
+R3.5 drunkmaster: play hiccupburst [solo] sc=300.5
+R3.5 drunkmaster: pick dmx_sober
+R3.5 dreamweaver: pick c3_sharedvision
+R4.1 -: STATE drunkmaster 84/84 b0 inc8, dreamweaver 60/66 b0 inc12 | Grave Hexer 29/29 {} [Hex Bolt 8], Phantom Duelist 186/186 {exposed:1} [Riposte 12]
+R4.1 drunkmaster: play drunkenfist [steal] sc=15.6
+R4.1 drunkmaster: play hiccupburst [solo] sc=5.4
+R4.1 drunkmaster: play dmx_sober sc=4.5
+R4.1 dreamweaver: play abyssalward -> brawler sc=7.1
+R4.1 dreamweaver: play c3_sweetdreams -> brawler sc=5.6
+R4.1 dreamweaver: play dw2_afterimage -> e38 sc=2.2
+R4.1 dreamweaver: play dw2_hazyshelter -> brawler sc=1.3
+R4.2 -: STATE drunkmaster 84/84 b0 inc0, dreamweaver 60/66 b0 inc35 | Grave Hexer 17/29 {poison:1} [Hex Bolt 8], Phantom Duelist 174/186 b21 {intangible:1 enGarde:1} [Flurry 9]
+R4.2 drunkmaster: play provoke sc=10.9
+R4.2 drunkmaster: play sturdybody sc=11.0
+R4.2 drunkmaster: play grit sc=4.5
+R4.2 dreamweaver: play whispers -> e39 sc=11.5
+R4.2 dreamweaver: play dreamseed sc=29.6
+R4.2 dreamweaver: play eldritchbite -> e39 sc=8.1
+R4.2 dreamweaver: play dw2_hazyshelter -> brawler sc=5.7
+R4.2 dreamweaver: play dw2_hazyshelter -> brawler sc=3.4
+R4.2 dreamweaver: play dw2_afterimage -> e38 sc=2.4
+R4.3 -: STATE drunkmaster 80/84 b0 inc0, dreamweaver 57/66 b0 inc9 | Grave Hexer 1/29 {ice:2 dream:5} [Curse of Frailty ], Phantom Duelist 174/186 {ice:2 dream:5 exposed:1} [Riposte 12]
+R4.3 drunkmaster: play drunkenfist [steal] sc=7.3
+R4.3 drunkmaster: play dmx_fever sc=9.9
+R4.3 drunkmaster: play dmx_sober sc=7.7
+R4.3 drunkmaster: play chaser sc=3.1
+R4.3 dreamweaver: play dreamseed sc=33.4
+R4.3 dreamweaver: play realitybleeds -> e38 sc=7.9
+R4.3 dreamweaver: play c3_sharedvision sc=3.4
+R4.4 -: STATE drunkmaster 82/84 b0 inc29, dreamweaver 56/66 b0 inc15 | Grave Hexer 5/29 {ice:2 dream:9} [Bone Curse ], Phantom Duelist 101/186 b21 {poison:1 ice:2 intangible:1 enGarde:1} [Lunge 26]
+R4.4 drunkmaster: play hiccupburst [plunder] sc=45.6
+R4.4 drunkmaster: play dmx_sober sc=6.9
+R4.4 drunkmaster: play dmx_rinse sc=4.5
+R4.4 drunkmaster: play grit sc=1.9
+R4.4 dreamweaver: play pillowfort -> eldritch sc=9.8
+R4.4 dreamweaver: play eldritchbite -> e38 sc=8.3
+R4.4 dreamweaver: play whispers -> e38 sc=29.7
+R4.5 -: STATE drunkmaster 79/84 b0 inc0, dreamweaver 48/66 b0 inc10 | Phantom Duelist 87/186 {poison:3 ice:4 burn:2 dream:4 exposed:1} [Riposte 12]
+R4.5 drunkmaster: play dmx_sober sc=14.8
+R4.5 drunkmaster: play sturdybody sc=11.0
+R4.5 drunkmaster: play ironjaw sc=2.7
+R4.5 dreamweaver: play dreamseed sc=2.5
+R4.5 dreamweaver: play dw2_dejavu sc=1.2
+R4.6 -: STATE drunkmaster 81/84 b0 inc21, dreamweaver 45/66 b0 inc0 | Phantom Duelist 73/186 b21 {poison:5 ice:4 burn:1 dream:7 intangible:1 enGarde:1} [Flurry 9]
+R4.6 drunkmaster: play dmx_fever sc=7.4
+R4.6 drunkmaster: play dmx_rinse sc=7.6
+R4.6 dreamweaver: play c3_sweetdreams -> brawler sc=6.9
+R4.6 dreamweaver: play dw2_hazyshelter -> brawler sc=5.5
+R4.6 dreamweaver: play dw2_dejavu sc=2.0
+R4.7 -: STATE drunkmaster 69/84 b0 inc0, dreamweaver 42/66 b0 inc11 | Phantom Duelist 71/186 {poison:4 ice:4 burn:3 dream:9 exposed:1} [Riposte 12]
+R4.7 drunkmaster: play dmx_sober sc=41.5
+R4.7 drunkmaster: play hiccupburst [solo] sc=9.8
+R4.7 drunkmaster: play chaser sc=6.8
+R4.7 drunkmaster: play sturdybody sc=12.1
+R4.7 drunkmaster: play ironjaw sc=4.8
+R4.7 drunkmaster: play grit sc=4.1
+R4.7 dreamweaver: play whispers -> e38 sc=11.7
+R4.7 dreamweaver: play realitybleeds -> e38 sc=262.4
+R4.7 drunkmaster: pick dmx_insight
+R4.7 dreamweaver: pick dw2_recurring
+R5.7 -: event manor n1 buttons 3 phase event
+R5.7 -: event manor n2 buttons 2 phase event
+R5.7 -: event manor n3 buttons 1 phase event
+R5.1 -: STATE drunkmaster 84/84 b0 inc6, dreamweaver 66/66 b0 inc19 | The Master of the House 215/215 {exposed:1} [Riposte 13], Candle Imp 35/35 {} [Hellsparks 3], Candle Imp 30/30 {} [Hellsparks 3]
+R5.1 drunkmaster: play drunkenfist [steal|plunder] sc=14.0
+R5.1 drunkmaster: play dmx_fever sc=10.1
+R5.1 drunkmaster: play grit sc=3.0
+R5.1 dreamweaver: play pillowfort -> eldritch sc=10.4
+R5.1 dreamweaver: play dreamseed sc=7.1
+R5.1 dreamweaver: play realitybleeds -> e53 sc=17.6
+R5.2 -: STATE drunkmaster 84/84 b0 inc12, dreamweaver 59/66 b0 inc18 | The Master of the House 188/215 b22 {dream:4 intangible:1 enGarde:1} [Flurry 9], Candle Imp 33/35 {dream:3} [Fire Bolt 6], Candle Imp 26/30 {dream:3} [Fire Bolt 6]
+R5.2 drunkmaster: play sturdybody sc=11.1
+R5.2 drunkmaster: play dmx_rinse sc=5.7
+R5.2 drunkmaster: play dmx_insight sc=4.5
+R5.2 drunkmaster: play ironjaw sc=1.4
+R5.2 dreamweaver: play dw2_recurring -> e55 sc=16.1
+R5.2 dreamweaver: play c3_sweetdreams -> eldritch sc=5.9
+R5.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.3
+R5.2 dreamweaver: play dw2_afterimage -> e55 sc=2.6
+R5.3 -: STATE drunkmaster 80/84 b0 inc22, dreamweaver 50/66 b0 inc12 | The Master of the House 187/215 {dream:5 intangible:1 burn:1 enGarde:1} [Lunge 27], Candle Imp 28/35 {dream:6} [Dark Ward ], Candle Imp 18/30 {dream:6} [Hellsparks 3]
+R5.3 drunkmaster: play hiccupburst [plunder] sc=17.0
+R5.3 drunkmaster: play dmx_sober sc=10.3
+R5.3 drunkmaster: play dmoopsie [transfer] sc=11.3
+R5.3 drunkmaster: play grit sc=1.9
+R5.3 dreamweaver: play realitybleeds -> e53 sc=30.9
+R5.3 dreamweaver: play dw2_recurring -> e54 sc=27.8
+R5.3 dreamweaver: play pillowfort -> eldritch sc=10.5
+R5.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=6.6
+R5.3 dreamweaver: play dw2_afterimage -> e53 sc=5.7
+R5.3 dreamweaver: play dreamseed sc=16.5
+R5.4 -: STATE drunkmaster 76/84 b0 inc4, dreamweaver 49/66 b0 inc22 | The Master of the House 94/215 {dream:4 exposed:1} [Riposte 13], Candle Imp 1/35 b5 {dream:3 strength:1} [Fire Bolt 6], Candle Imp 8/30 {poison:1} [Hellsparks 3]
+R5.4 drunkmaster: play drunkenfist [steal|plunder] sc=29.6
+R5.4 drunkmaster: play dmx_fever sc=5.9
+R5.4 drunkmaster: play dmx_rinse sc=16.1
+R5.4 drunkmaster: play chaser sc=4.3
+R5.4 dreamweaver: play dw2_afterimage -> e53 sc=4.8
+R5.4 dreamweaver: play dw2_dejavu sc=1.2
+R5.5 -: STATE drunkmaster 80/84 b0 inc4, dreamweaver 49/66 b0 inc25 | The Master of the House 82/215 b22 {dream:7 intangible:1 enGarde:1} [Flurry 9], Candle Imp 5/30 {} [Hellsparks 3]
+R5.5 drunkmaster: play drunkenfist [heal|plunder] sc=30.0
+R5.5 drunkmaster: play dmx_sober sc=10.3
+R5.5 drunkmaster: play dmx_fever sc=70.3
+R5.5 drunkmaster: play dmx_sober sc=13.6
+R5.5 drunkmaster: play grit sc=1.9
+R5.5 dreamweaver: play whispers -> e53 sc=10.8
+R5.5 dreamweaver: play dw2_afterimage -> e53 sc=5.7
+R5.5 dreamweaver: play dw2_dejavu sc=2.0
+R5.5 dreamweaver: play realitybleeds -> e53 sc=289.8
+R5.5 drunkmaster: pick dmhangover
+R5.5 dreamweaver: pick betweenworlds
+R6.5 -: event anomaly n1 buttons 1 phase event
+R6.5 -: event anomaly n2 buttons 56 phase event
+R6.5 -: event anomaly n3 buttons 56 phase event
+R6.5 -: event anomaly n4 buttons 56 phase event
+R6.5 -: event anomaly n5 buttons 56 phase event
+R6.5 -: event anomaly n6 buttons 55 phase event
+R6.5 -: event anomaly n7 buttons 54 phase event
+R6.5 -: event anomaly n8 buttons 53 phase event
+R6.5 -: event anomaly n9 buttons 53 phase event
+R6.5 -: event anomaly n10 buttons 53 phase event
+R6.5 -: event anomaly n11 buttons 52 phase event
+R6.5 -: event anomaly n12 buttons 52 phase event
+R6.5 -: event anomaly n13 buttons 51 phase event
+R6.5 -: event anomaly n14 buttons 49 phase event
+R6.5 -: event anomaly n15 buttons 49 phase event
+R6.5 -: event anomaly n16 buttons 50 phase event
+R6.5 -: event anomaly n17 buttons 49 phase event
+R6.5 -: event anomaly n18 buttons 49 phase event
+R6.5 -: event anomaly n19 buttons 49 phase event
+R6.5 -: event anomaly n20 buttons 48 phase event
+R6.5 -: event anomaly n21 buttons 35 phase event
+R6.5 -: event anomaly n22 buttons 35 phase event
+R6.5 -: event anomaly n23 buttons 35 phase event
+R6.5 -: event anomaly n24 buttons 21 phase event
+R6.5 -: event anomaly n25 buttons 21 phase event
+R6.5 -: event anomaly n26 buttons 21 phase event
+R6.5 -: event anomaly n27 buttons 21 phase event
+R6.5 -: event anomaly n28 buttons 20 phase event
+R6.5 -: event anomaly n29 buttons 19 phase event
+R6.5 -: event anomaly n30 buttons 18 phase event
+R6.5 -: event anomaly n31 buttons 18 phase event
+R6.5 -: event anomaly n32 buttons 18 phase event
+R6.5 -: event anomaly n33 buttons 17 phase event
+R6.5 -: event anomaly n34 buttons 17 phase event
+R6.5 -: event anomaly n35 buttons 16 phase event
+R6.5 -: event anomaly n36 buttons 15 phase event
+R6.5 -: event anomaly n37 buttons 15 phase event
+R6.5 -: event anomaly n38 buttons 15 phase event
+R6.5 -: event anomaly n39 buttons 15 phase event
+R6.5 -: event anomaly n40 buttons 15 phase event
+R7.1 -: STATE drunkmaster 83/84 b0 inc8, dreamweaver 49/66 b0 inc6 | Grave Warden 79/79 {} [Groan ], Grave Hexer 33/33 {} [Bone Curse ], Banshee 36/36 {} [Shriek 5], Blood Acolyte 33/33 {} [Blood Splash 5]
+R7.1 drunkmaster: play dmhangover [solo] sc=211.1
+R7.1 drunkmaster: play dmx_rinse sc=5.4
+R7.1 drunkmaster: play chaser sc=1.0
+R7.1 dreamweaver: play eldritchbite -> e67 sc=10.2
+R7.1 dreamweaver: play betweenworlds -> e68 sc=7.5
+R7.1 dreamweaver: play restfulsleep -> eldritch sc=7.3
+R7.1 dreamweaver: play forbiddenlore sc=1.6
+R7.2 -: STATE drunkmaster 84/84 b0 inc10, dreamweaver 55/66 b0 inc0 | Grave Warden 31/79 b6 {burn:11 ice:6 etaunt:1} [Grave Slam 12]
+R7.2 drunkmaster: play dmoopsie [steal] sc=9.6
+R7.2 drunkmaster: play dmx_rinse sc=5.4
+R7.2 drunkmaster: play dmx_sober sc=4.5
+R7.2 drunkmaster: play ironjaw sc=3.5
+R7.2 drunkmaster: play grit sc=3.0
+R7.2 dreamweaver: play nightwhisper -> e68 sc=10.9
+R7.2 dreamweaver: play realitybleeds -> e68 sc=10.9
+R7.2 dreamweaver: play dreamseed sc=1.3
+R7.2 dreamweaver: play dw2_afterimage -> e68 sc=0.4
+R7.2 drunkmaster: pick bottlesmash
+R7.2 dreamweaver: pick fadeout
+R8.1 -: STATE drunkmaster 84/84 b0 inc14, dreamweaver 55/66 b0 inc13 | Crypt Stalker 46/46 {} [Grave Daggers 4], Grave Hexer 35/35 {} [Bone Curse ], Moaning Wraith 28/28 {} [Wail ], Banshee 31/31 {} [Spectral Lance 14], Bone Mage 28/28 {} [Bone Storm 5]
+R8.1 drunkmaster: play dmx_fever sc=11.7
+R8.1 drunkmaster: play dmoopsie [steal] sc=8.8
+R8.1 drunkmaster: play dmx_rinse sc=5.4
+R8.1 dreamweaver: play betweenworlds -> e77 sc=24.7
+R8.1 dreamweaver: play realitybleeds -> e77 sc=5.9
+R8.1 dreamweaver: play dw2_hazyshelter -> brawler sc=1.3
+R8.2 -: STATE drunkmaster 84/84 b0 inc29, dreamweaver 55/66 b0 inc6 | Crypt Stalker 28/46 {burn:7} [Cursed Blade 8], Grave Hexer 33/35 {} [Hex Bolt 8], Moaning Wraith 26/28 {} [Chilling Splash 6], Banshee 29/31 {} [Keening 3], Bone Mage 20/28 {} [Death Bolt 13]
+R8.2 drunkmaster: play dmhangover [transfer|plunder] sc=179.3
+R8.2 drunkmaster: play dmx_sober sc=9.5
+R8.2 drunkmaster: play grit sc=1.9
+R8.2 dreamweaver: play dw2_recurring -> e76 sc=24.7
+R8.2 dreamweaver: play nightwhisper -> e75 sc=13.7
+R8.2 dreamweaver: play restfulsleep -> eldritch sc=6.7
+R8.2 dreamweaver: play dw2_hazyshelter -> brawler sc=5.8
+R8.2 dreamweaver: play dw2_afterimage -> e78 sc=4.2
+R8.2 dreamweaver: play dw2_hazyshelter -> brawler sc=3.6
+R8.3 -: STATE drunkmaster 84/84 b0 inc17, dreamweaver 61/66 b0 inc0 | Moaning Wraith 2/28 {burn:5 ice:6} [Soul Touch 11], Bone Mage 2/28 {burn:5 ice:6} [Death Bolt 13]
+R8.3 drunkmaster: play dmx_rinse sc=23.4
+R8.3 drunkmaster: play sturdybody sc=7.1
+R8.3 drunkmaster: play ironjaw sc=1.5
+R8.3 dreamweaver: play dw2_recurring -> e79 sc=265.2
+R8.3 drunkmaster: pick dmtoxic
+R8.3 dreamweaver: pick luciddream
+R9.1 -: STATE drunkmaster 84/84 b0 inc0, dreamweaver 63/66 b0 inc0 | Lich King 207/207 {} [Curse of Ages ], Phylactery 52/52 {} [Holding the soul ]
+R9.1 drunkmaster: play dmhangover [steal|plunder] sc=70.1
+R9.1 dreamweaver: play betweenworlds -> e88 sc=9.1
+R9.1 dreamweaver: play eldritchbite -> e88 sc=7.8
+R9.1 dreamweaver: play dreamseed sc=4.2
+R9.2 -: STATE drunkmaster 84/84 b0 inc12, dreamweaver 63/66 b0 inc24 | Lich King 162/207 b19 {burn:11 ice:6 dream:2} [Soul Burst 24], Phylactery 28/52 {burn:5 ice:6 dream:2} [Holding the soul ]
+R9.2 drunkmaster: play hiccupburst [solo] sc=7.3
+R9.2 drunkmaster: play dmx_rinse sc=32.5
+R9.2 drunkmaster: play dmx_rinse sc=7.5
+R9.2 drunkmaster: play dmx_sober sc=4.4
+R9.2 drunkmaster: play grit sc=1.9
+R9.2 dreamweaver: play fadeout -> e88 sc=21.7
+R9.2 dreamweaver: play realitybleeds -> e89 sc=13.8
+R9.2 dreamweaver: play luciddream -> eldritch sc=5.3
+R9.2 dreamweaver: play c3_sweetdreams -> eldritch sc=5.0
+R9.3 -: STATE drunkmaster 76/84 b0 inc10, dreamweaver 57/66 b0 inc10 | Lich King 138/207 {burn:14 ice:6 weak:2} [Frost Nova 15], Phylactery 7/52 {burn:6 ice:6 dream:6 poison:1} [Holding the soul ]
+R9.3 drunkmaster: play sturdybody sc=12.3
+R9.3 drunkmaster: play dmx_fever sc=4.3
+R9.3 drunkmaster: play ironjaw sc=2.7
+R9.3 dreamweaver: play dw2_recurring -> e88 sc=15.7
+R9.3 dreamweaver: play nightwhisper -> e88 sc=15.7
+R9.3 dreamweaver: play restfulsleep -> brawler sc=6.4
+R9.3 dreamweaver: play dw2_afterimage -> e88 sc=4.6
+R9.4 -: STATE drunkmaster 82/84 b0 inc0, dreamweaver 51/66 b0 inc0 | Lich King 110/207 {burn:13 ice:8 weak:2 dream:6 vulnerable:2} [Curse of Ages ], Phylactery 16/52 {burn:5 ice:6 dream:8 poison:1} [Holding the soul ]
+R9.4 drunkmaster: play dmx_rinse sc=10.8
+R9.4 drunkmaster: play dmoopsie [heal] sc=3.4
+R9.4 drunkmaster: play grit sc=1.9
+R9.4 dreamweaver: play dw2_recurring -> e88 sc=46.7
+R9.4 dreamweaver: play luciddream -> eldritch sc=7.5
+R9.4 dreamweaver: play dreamseed sc=5.4
+R9.4 dreamweaver: play dw2_afterimage -> e88 sc=6.2
+R9.4 dreamweaver: play realitybleeds -> e88 sc=10.1
+R9.4 dreamweaver: play forbiddenlore sc=1.6
+R9.5 -: STATE drunkmaster 83/84 b0 inc6, dreamweaver 57/66 b0 inc13 | Lich King 5/207 {burn:13 weak:2 vulnerable:4 dream:4} [Soul Burst 24]
+R9.5 drunkmaster: play hiccupburst [plunder] sc=287.8
+R9.5 drunkmaster: pick swig
+R9.5 dreamweaver: pick madnessveil
+R10.1 -: STATE drunkmaster 83/84 b0 inc42, dreamweaver 57/66 b0 inc0 | Blood Bat 75/75 {} [Dive 14], Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 drunkmaster: play ironjaw sc=8.9
+R10.1 drunkmaster: play provoke sc=13.9
+R10.1 drunkmaster: play dmx_sober sc=5.9
+R10.1 drunkmaster: play swig sc=2.0
+R10.1 dreamweaver: play eldritchbite -> e101 sc=9.0
+R10.1 dreamweaver: play dw2_hazyshelter -> brawler sc=4.5
+R10.1 dreamweaver: play dreamseed sc=4.2
+R10.2 -: STATE drunkmaster 59/84 b0 inc12, dreamweaver 57/66 b0 inc20 | Blood Bat 63/75 {dream:2} [Dive 14], Malgrath, the Hollow King 305/309 {decree:1 poison:1 dream:2} [Dread Command 20]
+R10.2 drunkmaster: play dmhangover [steal|plunder] sc=97.3
+R10.2 drunkmaster: play dmx_rinse sc=22.6
+R10.2 drunkmaster: play hiccupburst [solo] sc=5.5
+R10.2 dreamweaver: play betweenworlds -> e101 sc=21.8
+R10.2 dreamweaver: play realitybleeds -> e100 sc=15.0
+R10.2 dreamweaver: play dw2_afterimage -> e100 sc=5.8
+R10.2 dreamweaver: play forbiddenlore sc=1.6
+R10.2 dreamweaver: play dw2_recurring -> e100 sc=17.3
+R10.2 dreamweaver: play dw2_recurring -> e100 sc=33.2
+R10.3 -: STATE drunkmaster 59/84 b0 inc12, dreamweaver 65/66 b0 inc22 | Blood Bat 15/75 {poison:3 burn:12 ice:6 dream:4} [Impale 12], Malgrath, the Hollow King 210/309 {decree:1 burn:7 ice:8} [Royal Execution 13]
+R10.3 drunkmaster: play sturdybody sc=13.9
+R10.3 drunkmaster: play dmx_rinse sc=4.0
+R10.3 drunkmaster: play grit sc=3.3
+R10.3 dreamweaver: play nightwhisper -> e100 sc=29.5
+R10.3 dreamweaver: play abyssalward -> brawler sc=8.6
+R10.3 dreamweaver: play luciddream -> brawler sc=6.8
+R10.3 dreamweaver: play dw2_afterimage -> e101 sc=3.9
+R10.3 dreamweaver: play dw2_hazyshelter -> eldritch sc=3.5
+R10.4 -: STATE drunkmaster 51/84 b0 inc55, dreamweaver 36/66 b0 inc36 | Blood Bat 23/75 {poison:3 burn:12 ice:8 dream:6} [Dive 14], Malgrath, the Hollow King 206/309 b62 {decree:1 dream:3 strength:3 decree2:1} [Hellfire 13], Herald of the Crown 33/33 {c3summon:1} [Dark Ward ], Herald of the Crown 33/33 {c3summon:1} [Fire Bolt 7]
+R10.4 drunkmaster: play dmhangover [steal|plunder] sc=387.2
+R10.4 drunkmaster: play hiccupburst [plunder] sc=15.8
+R10.4 drunkmaster: play dmx_fever sc=5.2
+R10.4 drunkmaster: play grit sc=2.0
+R10.4 dreamweaver: play restfulsleep -> eldritch sc=21.4
+R10.4 dreamweaver: play dw2_recurring -> e100 sc=13.8
+R10.4 dreamweaver: play dw2_recurring -> e100 sc=19.2
+R10.4 dreamweaver: play dw2_hazyshelter -> eldritch sc=7.6
+R10.4 dreamweaver: play c3_sweetdreams -> eldritch sc=6.6
+R10.4 dreamweaver: play realitybleeds -> e100 sc=6.6
+R10.5 -: STATE drunkmaster 46/84 b0 inc39, dreamweaver 15/66 b0 inc20 | Malgrath, the Hollow King 151/309 {decree:1 strength:2 burn:5 ice:6} [Molten Cleave 33]
+R10.5 drunkmaster: play ironjaw sc=33.4
+R10.5 drunkmaster: play dmx_sober sc=22.5
+R10.5 drunkmaster: play dmtoxic -> e100 sc=24.6
+R10.5 dreamweaver: play restfulsleep -> eldritch sc=25.1
+R10.5 dreamweaver: play dw2_recurring -> e100 sc=17.2
+R10.5 dreamweaver: play eldritchbite -> e100 sc=8.1
+R10.6 -: STATE drunkmaster 23/84 b0 inc16, dreamweaver DEAD | Malgrath, the Hollow King 116/309 {decree:1 strength:2 burn:4 ice:6 poison:8 dream:3} [Royal Execution 13]
+R10.6 drunkmaster: play dmhangover [steal|plunder] sc=51.5
+R10.6 drunkmaster: play dmx_rinse sc=12.7
+R10.6 drunkmaster: play chaser sc=9.6
+R10.7 -: STATE drunkmaster 26/84 b0 inc0, dreamweaver DEAD | Malgrath, the Hollow King 100/309 {strength:1 dream:3 burn:2} [Gathering Doom (Cataclysm next!) ]
+R10.7 drunkmaster: play hiccupburst [solo] sc=22.8
+R10.7 drunkmaster: play dmx_rinse sc=11.4
+R10.8 -: STATE drunkmaster 26/84 b0 inc41, dreamweaver DEAD | Malgrath, the Hollow King 54/309 b54 {strength:4 dream:3 burn:4} [Cataclysm 30]
+R10.8 drunkmaster: play dmoopsie [steal] sc=22.1
+R10.8 drunkmaster: play dmx_fever sc=26.1
+R10.8 drunkmaster: play dmx_sober sc=22.9
+R10.8 drunkmaster: play grit sc=22.6
+R10.8 drunkmaster: play bottlesmash [plunder] sc=15.3
+R10.9 -: STATE drunkmaster 7/84 b0 inc0, dreamweaver DEAD | Malgrath, the Hollow King 69/309 {strength:3 dream:3 burn:3 poison:2} [Gathering Doom (Cataclysm next!) ]
+R10.9 drunkmaster: play hiccupburst [solo] sc=28.8
+R10.9 drunkmaster: play chaser sc=18.3
+R10.9 drunkmaster: play dmx_rinse sc=14.4
+R10.9 drunkmaster: play grit sc=1.9
+R10.10 -: STATE drunkmaster 11/84 b0 inc43, dreamweaver DEAD | Malgrath, the Hollow King 9/309 b54 {strength:6 dream:3 burn:5 poison:1} [Cataclysm 30]
+R10.10 drunkmaster: play dmx_rinse sc=12.5
+R10.10 drunkmaster: play dmoopsie [steal] sc=9.1
+R10.10 drunkmaster: play ironjaw sc=13.1

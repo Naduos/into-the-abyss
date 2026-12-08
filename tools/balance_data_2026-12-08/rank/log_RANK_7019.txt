@@ -1,0 +1,320 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc13, deathbringer 60/60 b0 inc0 | Oakshield Sapling 49/49 {} [Provoke ], Thistle Sorcerer 27/27 {overgrown:1} [Barbed Bolt 9]
+R1.1 drunkmaster: play drunkenfist [steal] sc=11.6
+R1.1 drunkmaster: play dmx_sober sc=5.7
+R1.1 drunkmaster: play dmx_rinse sc=5.4
+R1.1 drunkmaster: play ironjaw sc=3.5
+R1.1 deathbringer: play taintneedle -> e22 sc=5.7
+R1.1 deathbringer: play taintneedle -> e22 sc=5.7
+R1.1 deathbringer: play toxicmist sc=5.6
+R1.1 deathbringer: play db2_plaguebite -> e22 sc=5.5
+R1.2 -: STATE drunkmaster 79/84 b0 inc14, deathbringer 60/60 b0 inc6 | Oakshield Sapling 21/49 b7 {poison:8 burn:1 dbVir:4 dbInfect:2 etaunt:1} [Swipe 7], Thistle Sorcerer 19/27 {overgrown:1 poison:3} [Thistle Storm 4]
+R1.2 drunkmaster: play sturdybody sc=10.3
+R1.2 drunkmaster: play dmoopsie [steal] sc=6.2
+R1.2 drunkmaster: play grit sc=2.0
+R1.2 deathbringer: play stab -> e22 sc=12.7
+R1.2 deathbringer: play stab -> e22 sc=28.4
+R1.2 deathbringer: play toxiccut -> e21 sc=7.4
+R1.2 deathbringer: play evade -> assassin sc=5.5
+R1.3 -: STATE drunkmaster 79/84 b0 inc6, deathbringer 60/60 b0 inc6 | Thistle Sorcerer 1/27 {overgrown:1 poison:12 dbVir:7 dbInfect:1} [Spine Nova 2]
+R1.3 drunkmaster: play dmx_rinse sc=285.1
+R1.3 drunkmaster: pick swig
+R1.3 deathbringer: pick gravegas
+R2.3 -: event stag n1 buttons 3 phase event
+R3.1 -: STATE drunkmaster 79/84 b0 inc45, deathbringer 60/60 b0 inc8 | Bramblefist Vine 74/74 {strength:2 overgrown:1} [Twin Lash 8], Reed Archer 34/34 {strength:2} [Piercing Reed 11]
+R3.1 drunkmaster: play drunkenfist [steal] sc=15.3
+R3.1 drunkmaster: play swig sc=13.0
+R3.1 drunkmaster: play hiccupburst [plunder] sc=35.4
+R3.1 drunkmaster: play dmx_sober sc=11.7
+R3.1 drunkmaster: play grit sc=3.3
+R3.1 deathbringer: play gravegas -> e29 sc=12.0
+R3.1 deathbringer: play taintneedle -> e29 sc=5.7
+R3.1 deathbringer: play db2_poxcloak sc=5.6
+R3.1 deathbringer: play toxicmist sc=4.4
+R3.2 -: STATE drunkmaster 53/84 b0 inc40, deathbringer 59/60 b0 inc7 | Bramblefist Vine 43/74 {strength:1 overgrown:1 poison:10} [Twin Lash 8], Reed Archer 15/34 {strength:1 poison:2 dbVir:3 dbInfect:2} [Piercing Reed 11]
+R3.2 drunkmaster: play dmoopsie [steal] sc=33.4
+R3.2 drunkmaster: play dmx_rinse sc=50.7
+R3.2 drunkmaster: play sturdybody sc=20.7
+R3.2 deathbringer: play db2_plaguebite -> e30 sc=80.5
+R3.2 deathbringer: play stab -> e29 sc=12.0
+R3.2 deathbringer: play stab -> e29 sc=8.1
+R3.2 deathbringer: play evade -> brawler sc=6.6
+R3.2 drunkmaster: pick dmwannafight
+R3.2 deathbringer: pick prepare
+R4.2 -: event hunt n1 buttons 4 phase event
+R4.1 -: STATE drunkmaster 50/84 b0 inc21, deathbringer 59/60 b0 inc5 | Reed Archer 42/42 {strength:2} [Steady Aim ], Reed Archer 33/33 {strength:2} [Reed Volley 3], Pinecone Sniper 40/40 {strength:2 overgrown:1} [Pinecone Shot 11]
+R4.1 drunkmaster: play hiccupburst [plunder] sc=29.0
+R4.1 drunkmaster: play dmwannafight [steal] sc=28.9
+R4.1 drunkmaster: play dmx_rinse sc=11.4
+R4.1 deathbringer: play stab -> e35 sc=12.0
+R4.1 deathbringer: play stab -> e35 sc=9.6
+R4.1 deathbringer: play toxicmist sc=7.4
+R4.1 deathbringer: play taintneedle -> e35 sc=5.7
+R4.2 -: STATE drunkmaster 42/84 b0 inc15, deathbringer 54/60 b0 inc21 | Reed Archer 23/33 {strength:2 poison:5} [Piercing Reed 11], Pinecone Sniper 27/40 {strength:1 overgrown:1 poison:1} [Needle Pierce 11]
+R4.2 drunkmaster: play drunkenfist [steal] sc=33.8
+R4.2 drunkmaster: play dmx_sober sc=16.7
+R4.2 drunkmaster: play swig sc=14.1
+R4.2 drunkmaster: play chaser sc=5.6
+R4.2 drunkmaster: play grit sc=2.0
+R4.2 deathbringer: play gravegas -> e36 sc=69.4
+R4.2 deathbringer: play evade -> assassin sc=6.2
+R4.2 deathbringer: play taintneedle -> e37 sc=5.7
+R4.2 drunkmaster: pick dmafterparty
+R4.2 deathbringer: pick selfmutation
+R4.2 -: event hunt n2 buttons 4 phase event
+R4.1 -: STATE drunkmaster 55/84 b0 inc18, deathbringer 53/60 b0 inc6 | Nightshade 33/33 {strength:2} [Toxic Bloom ], Nightshade 40/40 {strength:2} [Thorn Bolt 10], Spore Shaman 42/42 {strength:2 overgrown:1} [Spore Cloud 3]
+R4.1 drunkmaster: play swig sc=16.6
+R4.1 drunkmaster: play drunkenfist [steal] sc=13.6
+R4.1 drunkmaster: play dmx_sober sc=7.1
+R4.1 drunkmaster: play chaser sc=5.5
+R4.1 drunkmaster: play grit sc=3.3
+R4.1 deathbringer: play selfmutation sc=8.3
+R4.1 deathbringer: play toxiccut -> e43 sc=6.2
+R4.1 deathbringer: play db2_poxcloak sc=6.2
+R4.1 deathbringer: play db2_plaguebite -> e42 sc=4.3
+R4.2 -: STATE drunkmaster 58/84 b0 inc3, deathbringer 53/60 b0 inc3 | Nightshade 27/33 {strength:2 dbVir:4 dbInfect:2} [Wilting Curse ], Nightshade 29/40 {strength:2 poison:2} [Wilting Curse ], Spore Shaman 34/42 {strength:2 overgrown:1 poison:1 dbVir:3 dbInfect:2} [Grow Sporelings ]
+R4.2 drunkmaster: play hiccupburst [plunder] sc=31.0
+R4.2 drunkmaster: play dmwannafight [transfer] sc=18.3
+R4.2 drunkmaster: play dmoopsie [transfer] sc=7.6
+R4.2 deathbringer: play gravegas -> e43 sc=33.0
+R4.2 deathbringer: play stab -> e44 sc=16.6
+R4.2 deathbringer: play taintneedle -> e44 sc=24.0
+R4.2 deathbringer: play prepare sc=3.6
+R4.2 deathbringer: play taintneedle -> e42 sc=13.7
+R4.2 deathbringer: play evade -> assassin sc=2.7
+R4.3 -: STATE drunkmaster 58/84 b0 inc7, deathbringer 52/60 b0 inc6 | Nightshade 3/33 {strength:1 dbVir:12 dbInfect:1 poison:12} [Venom Splash 6]
+R4.3 drunkmaster: play dmwannafight [heal] sc=296.5
+R5.1 -: STATE drunkmaster 59/84 b0 inc28, deathbringer 52/60 b0 inc0 | Bramble Golem 243/243 {overgrown:1} [Thorn Hug 22]
+R5.1 drunkmaster: play dmwannafight [steal] sc=24.2
+R5.1 drunkmaster: play swig sc=15.8
+R5.1 drunkmaster: play drunkenfist [steal] sc=23.5
+R5.1 drunkmaster: play dmx_sober sc=13.6
+R5.1 deathbringer: play gravegas -> e49 sc=16.1
+R5.1 deathbringer: play selfmutation sc=7.3
+R5.1 deathbringer: play toxiccut -> e49 sc=6.2
+R5.1 deathbringer: play prepare sc=3.6
+R5.1 deathbringer: play taintneedle -> e49 sc=5.7
+R5.2 -: STATE drunkmaster 62/84 b0 inc22, deathbringer 53/60 b0 inc23 | Bramble Golem 191/243 {overgrown:1 burn:8 poison:11 etaunt:1} [Bramble Burst 18]
+R5.2 drunkmaster: play sturdybody sc=15.1
+R5.2 drunkmaster: play hiccupburst [solo] sc=8.4
+R5.2 drunkmaster: play ironjaw sc=5.7
+R5.2 deathbringer: play stab -> e49 sc=12.0
+R5.2 deathbringer: play stab -> e49 sc=9.6
+R5.2 deathbringer: play db2_poxcloak sc=8.3
+R5.2 deathbringer: play taintneedle -> e49 sc=5.7
+R5.3 -: STATE drunkmaster 50/84 b0 inc0, deathbringer 36/60 b0 inc0 | Bramble Golem 130/243 {overgrown:1 burn:7 poison:13 dbVir:4 dbInfect:2 vulnerable:1} [Regrowth ]
+R5.3 drunkmaster: play dmx_sober sc=15.3
+R5.3 drunkmaster: play chaser sc=6.5
+R5.3 drunkmaster: play grit sc=1.9
+R5.3 drunkmaster: play ironjaw sc=1.4
+R5.3 deathbringer: play toxiccut -> e49 sc=9.4
+R5.3 deathbringer: play db2_plaguebite -> e49 sc=7.4
+R5.3 deathbringer: play taintneedle -> e49 sc=5.7
+R5.3 deathbringer: play toxicmist sc=1.4
+R5.4 -: STATE drunkmaster 60/84 b0 inc21, deathbringer 36/60 b0 inc0 | Bramble Golem 145/243 b18 {overgrown:1 burn:6 dbVir:12 dbInfect:1} [Thorn Hug 22]
+R5.4 drunkmaster: play drunkenfist [steal] sc=26.3
+R5.4 drunkmaster: play dmwannafight [steal] sc=19.0
+R5.4 drunkmaster: play dmoopsie [steal] sc=7.4
+R5.4 drunkmaster: play dmx_rinse sc=5.4
+R5.4 deathbringer: play stab -> e49 sc=13.0
+R5.4 deathbringer: play stab -> e49 sc=12.0
+R5.4 deathbringer: play taintneedle -> e49 sc=5.7
+R5.4 deathbringer: play prepare sc=3.6
+R5.4 deathbringer: play toxicmist sc=1.4
+R5.5 -: STATE drunkmaster 60/84 b0 inc30, deathbringer 36/60 b0 inc13 | Bramble Golem 73/243 {overgrown:1 burn:17 poison:4 etaunt:1} [Bramble Burst 18]
+R5.5 drunkmaster: play dmwannafight [steal] sc=24.6
+R5.5 drunkmaster: play sturdybody sc=12.7
+R5.5 drunkmaster: play grit sc=6.2
+R5.5 deathbringer: play stab -> e49 sc=13.0
+R5.5 deathbringer: play evade -> assassin sc=11.3
+R5.5 deathbringer: play toxiccut -> e49 sc=7.4
+R5.5 deathbringer: play taintneedle -> e49 sc=5.7
+R5.5 deathbringer: play taintneedle -> e49 sc=5.7
+R5.6 -: STATE drunkmaster 50/84 b0 inc0, deathbringer 29/60 b0 inc0 | Bramble Golem 18/243 {overgrown:1 burn:16 vulnerable:1 poison:11} [Regrowth ]
+R5.6 drunkmaster: play dmx_sober sc=14.4
+R5.6 drunkmaster: play chaser sc=6.5
+R5.6 deathbringer: play stab -> e49 sc=237.2
+R5.6 drunkmaster: pick dmthief
+R5.6 deathbringer: pick miasmashroud
+R6.1 -: STATE drunkmaster 60/84 b0 inc31, deathbringer 29/60 b0 inc6 | Nightshade 47/47 {overgrown:1} [Venom Splash 8], Thistle Sorcerer 44/44 {} [Barbed Bolt 17]
+R6.1 drunkmaster: play drunkenfist [steal] sc=42.4
+R6.1 drunkmaster: play swig sc=17.2
+R6.1 drunkmaster: play ironjaw sc=7.0
+R6.1 drunkmaster: play grit sc=6.0
+R6.1 drunkmaster: play dmx_rinse sc=5.4
+R6.1 deathbringer: play gravegas -> e55 sc=14.0
+R6.1 deathbringer: play selfmutation sc=7.3
+R6.1 deathbringer: play taintneedle -> e55 sc=5.7
+R6.1 deathbringer: play toxicmist sc=4.4
+R6.2 -: STATE drunkmaster 58/84 b0 inc9, deathbringer 24/60 b0 inc9 | Nightshade 22/47 {overgrown:1 burn:3 poison:8} [Wilting Curse ], Thistle Sorcerer 26/44 {burn:7 poison:1} [Thistle Storm 7]
+R6.2 drunkmaster: play dmoopsie [steal] sc=25.4
+R6.2 drunkmaster: play dmwannafight [transfer] sc=10.1
+R6.2 deathbringer: play taintneedle -> e55 sc=30.7
+R6.2 deathbringer: play db2_poxcloak sc=12.3
+R6.2 deathbringer: play toxiccut -> e54 sc=11.4
+R6.2 deathbringer: play prepare sc=3.6
+R6.2 deathbringer: play miasmashroud sc=5.6
+R6.2 deathbringer: play db2_plaguebite -> e54 sc=0.7
+R6.2 drunkmaster: pick dmx_lure
+R6.2 deathbringer: pick prepare
+R7.2 drunkmaster: buy winespray
+R7.2 deathbringer: buy toxicburst
+R9.2 -: event altar n1 buttons 6 phase event
+R9.2 -: event altar n2 buttons 5 phase event
+R10.1 -: STATE drunkmaster 41/84 b0 inc0, deathbringer 43/60 b0 inc30 | Morrgan the Shapeshifter 338/338 {overgrown:1} [Flanking Pounce 8]
+R10.1 drunkmaster: play swig sc=8.2
+R10.1 drunkmaster: play winespray [heal] sc=24.9
+R10.1 drunkmaster: play dmx_sober sc=7.9
+R10.1 drunkmaster: play chaser sc=3.5
+R10.1 drunkmaster: play dmx_lure sc=24.7
+R10.1 drunkmaster: play grit sc=5.2
+R10.1 deathbringer: play db2_plaguebite -> e68 sc=2.5
+R10.1 deathbringer: play prepare sc=1.6
+R10.1 deathbringer: play stab -> e68 sc=5.8
+R10.2 -: STATE drunkmaster 38/84 b0 inc0, deathbringer 43/60 b0 inc30 | Morrgan the Shapeshifter 301/338 {overgrown:1 poison:6 ice:4 dbVir:5 dbInfect:2} [Flanking Pounce 8]
+R10.2 drunkmaster: play hiccupburst [plunder] sc=25.5
+R10.2 drunkmaster: play dmoopsie [heal] sc=1.3
+R10.3 -: STATE drunkmaster 39/84 b0 inc24, deathbringer 19/60 b0 inc0 | Morrgan (Bear) 326/338 b16 {poison:5 ice:4 dbVir:7 dbInfect:1 shifting:1} [Maul 24]
+R10.3 drunkmaster: play dmwannafight [steal] sc=39.2
+R10.3 drunkmaster: play drunkenfist [steal] sc=16.6
+R10.3 drunkmaster: play provoke sc=5.2
+R10.3 deathbringer: play gravegas -> e68 sc=20.4
+R10.3 deathbringer: play evade -> brawler sc=5.9
+R10.3 deathbringer: play selfmutation sc=5.4
+R10.3 deathbringer: play toxiccut -> e68 sc=2.5
+R10.3 deathbringer: play toxicmist sc=0.6
+R10.4 -: STATE drunkmaster 39/84 b0 inc24, deathbringer 20/60 b0 inc0 | Morrgan (Bear) 291/338 b28 {ice:4} [Maul 24]
+R10.4 drunkmaster: play chaser sc=12.4
+R10.4 drunkmaster: play grit sc=8.5
+R10.4 deathbringer: play toxicburst -> e68 sc=8.1
+R10.5 -: STATE drunkmaster 22/84 b0 inc0, deathbringer 20/60 b0 inc30 | Morrgan (Hawk) 277/338 b28 {ice:4 poison:11 shifting:1 strength:4} [Diving Talons (weakened) 10]
+R10.5 drunkmaster: play winespray [heal] sc=26.3
+R10.5 drunkmaster: play provoke sc=33.9
+R10.5 drunkmaster: play dmoopsie [steal] sc=83.5
+R10.5 drunkmaster: play hiccupburst [plunder] sc=19.4
+R10.5 drunkmaster: play ironjaw sc=6.9
+R10.5 deathbringer: play taintneedle -> e68 sc=8.1
+R10.5 deathbringer: play db2_plaguebite -> e68 sc=4.0
+R10.5 deathbringer: play prepare sc=1.6
+R10.5 deathbringer: play toxicmist sc=1.1
+R10.6 -: STATE drunkmaster 26/84 b0 inc22, deathbringer 22/60 b0 inc0 | Morrgan (Hawk) 243/338 {ice:8 poison:19 strength:3 dbVir:4 dbInfect:2} [Diving Talons (weakened) 10]
+R10.6 drunkmaster: play drunkenfist [steal] sc=83.8
+R10.6 drunkmaster: play dmx_lure sc=9.0
+R10.7 -: STATE drunkmaster 25/84 b0 inc21, deathbringer 22/60 b0 inc17 | Morrgan (Serpent) 199/338 {ice:8 poison:18 strength:3 dbVir:5 dbInfect:1 burn:8 shifting:1} [Venom Fang (weakened) 10]
+R10.7 drunkmaster: play dmwannafight [steal] sc=89.8
+R10.7 drunkmaster: play dmx_sober sc=23.9
+R10.7 deathbringer: play db2_poxcloak sc=23.9
+R10.7 deathbringer: play taintneedle -> e68 sc=18.8
+R10.7 deathbringer: play toxiccut -> e68 sc=12.9
+R10.7 deathbringer: play prepare sc=1.6
+R10.7 deathbringer: play miasmashroud sc=31.7
+R10.8 -: STATE drunkmaster 22/84 b0 inc22, deathbringer 19/60 b0 inc17 | Morrgan (Serpent) 110/338 {ice:8 poison:25 strength:3 burn:7} [Venom Fang (weakened) 10]
+R10.8 drunkmaster: play winespray [steal] sc=112.3
+R10.8 drunkmaster: play drunkenfist [transfer] sc=34.4
+R10.8 drunkmaster: play dmoopsie [heal] sc=13.6
+R10.8 deathbringer: play taintneedle -> e68 sc=19.7
+R10.9 -: STATE drunkmaster 17/84 b0 inc35, deathbringer 8/60 b0 inc9 | Morrgan (Bear) 48/338 b34 {ice:12 poison:34 strength:3 burn:15 shifting:1} [Maul 24]
+R10.9 drunkmaster: play hiccupburst [plunder] sc=13.9
+R10.9 drunkmaster: play dmx_rinse sc=14.5
+R10.9 drunkmaster: play provoke sc=12.5
+R10.9 drunkmaster: play chaser sc=9.2
+R10.9 drunkmaster: play ironjaw sc=22.9
+R10.9 deathbringer: play db2_poxcloak sc=27.2
+R10.9 deathbringer: play db2_plaguebite -> e68 sc=18.0
+R10.9 deathbringer: play stab -> e68 sc=344.9
+R10.9 drunkmaster: pick dmfallback
+R10.9 deathbringer: pick db2_endless
+R11.9 -: event anomaly n1 buttons 1 phase event
+R11.9 -: event anomaly n2 buttons 64 phase event
+R11.9 -: event anomaly n3 buttons 64 phase event
+R11.9 -: event anomaly n4 buttons 63 phase event
+R11.9 -: event anomaly n5 buttons 63 phase event
+R11.9 -: event anomaly n6 buttons 62 phase event
+R11.9 -: event anomaly n7 buttons 62 phase event
+R11.9 -: event anomaly n8 buttons 61 phase event
+R11.9 -: event anomaly n9 buttons 61 phase event
+R11.9 -: event anomaly n10 buttons 60 phase event
+R11.9 -: event anomaly n11 buttons 60 phase event
+R11.9 -: event anomaly n12 buttons 59 phase event
+R11.9 -: event anomaly n13 buttons 59 phase event
+R11.9 -: event anomaly n14 buttons 57 phase event
+R11.9 -: event anomaly n15 buttons 57 phase event
+R11.9 -: event anomaly n16 buttons 57 phase event
+R11.9 -: event anomaly n17 buttons 57 phase event
+R11.9 -: event anomaly n18 buttons 56 phase event
+R11.9 -: event anomaly n19 buttons 56 phase event
+R11.9 -: event anomaly n20 buttons 56 phase event
+R11.9 -: event anomaly n21 buttons 55 phase event
+R11.9 -: event anomaly n22 buttons 55 phase event
+R11.9 -: event anomaly n23 buttons 55 phase event
+R11.9 -: event anomaly n24 buttons 55 phase event
+R11.9 -: event anomaly n25 buttons 54 phase event
+R11.9 -: event anomaly n26 buttons 54 phase event
+R11.9 -: event anomaly n27 buttons 55 phase event
+R11.9 -: event anomaly n28 buttons 55 phase event
+R11.9 -: event anomaly n29 buttons 39 phase event
+R11.9 -: event anomaly n30 buttons 23 phase event
+R11.9 -: event anomaly n31 buttons 23 phase event
+R11.9 -: event anomaly n32 buttons 23 phase event
+R11.9 -: event anomaly n33 buttons 23 phase event
+R11.9 -: event anomaly n34 buttons 21 phase event
+R11.9 -: event anomaly n35 buttons 20 phase event
+R11.9 -: event anomaly n36 buttons 19 phase event
+R11.9 -: event anomaly n37 buttons 19 phase event
+R11.9 -: event anomaly n38 buttons 19 phase event
+R11.9 -: event anomaly n39 buttons 19 phase event
+R11.9 -: event anomaly n40 buttons 18 phase event
+R12.9 -: event arena n1 buttons 3 phase event
+R12.1 -: STATE drunkmaster 84/84 b0 inc0, deathbringer 60/60 b0 inc0 | Raised Bones 41/41 {c3summon:1} [Bone Claw 11], Necromancer 186/186 {} [Raise Dead ]
+R12.1 drunkmaster: play dmoopsie [steal] sc=9.6
+R12.1 drunkmaster: play dmx_rinse sc=5.4
+R12.1 drunkmaster: play hiccupburst [solo] sc=2.4
+R12.1 drunkmaster: play swig sc=2.3
+R12.1 deathbringer: play selfmutation sc=10.4
+R12.1 deathbringer: play taintneedle -> e74 sc=5.7
+R12.1 deathbringer: play db2_endless sc=2.7
+R12.2 -: STATE drunkmaster 84/84 b0 inc20, deathbringer 60/60 b0 inc31 | Raised Bones 17/41 {c3summon:1 poison:2} [Bone Claw 11], Raised Bones 41/41 {c3summon:1} [Rattle Rush 7], Necromancer 182/186 b19 {burn:1} [Soul Drain 17]
+R12.2 drunkmaster: play dmwannafight [steal] sc=20.5
+R12.2 drunkmaster: play dmx_sober sc=8.1
+R12.2 drunkmaster: play dmthief sc=4.5
+R12.2 deathbringer: play toxicburst -> e74 sc=17.6
+R12.2 deathbringer: play miasmashroud sc=8.7
+R12.2 deathbringer: play toxicmist sc=7.4
+R12.2 deathbringer: play evade -> brawler sc=5.9
+R12.3 -: STATE drunkmaster 58/84 b0 inc39, deathbringer 60/60 b0 inc0 | Raised Bones 18/41 {c3summon:1 poison:15} [Bone Claw 11], Raised Bones 36/41 {c3summon:1 poison:1} [Bone Claw 11], Necromancer 176/186 {poison:4} [Dark Mending 17]
+R12.3 drunkmaster: play winespray [steal] sc=145.4
+R12.3 drunkmaster: play drunkenfist [transfer] sc=20.8
+R12.3 drunkmaster: play dmx_lure sc=9.0
+R12.3 drunkmaster: play grit sc=2.1
+R12.3 deathbringer: play venomprep sc=4.6
+R12.3 deathbringer: play db2_plaguebite -> e74 sc=17.8
+R12.3 deathbringer: play prepare sc=3.6
+R12.3 deathbringer: play taintneedle -> e73 sc=6.7
+R12.3 deathbringer: play evade -> assassin sc=1.6
+R12.3 deathbringer: play prepare sc=0.4
+R12.4 -: STATE drunkmaster 58/84 b0 inc16, deathbringer 59/60 b0 inc10 | Necromancer 128/186 {poison:53 ice:2} [Soul Drain 17]
+R12.4 drunkmaster: play winespray [steal] sc=77.8
+R12.4 drunkmaster: play bottlesmash [solo] sc=10.7
+R12.4 deathbringer: play miasmashroud sc=15.3
+R12.4 deathbringer: play venomprep sc=5.6
+R12.4 deathbringer: play db2_plaguebite -> e73 sc=16.9
+R12.4 deathbringer: play toxicmist sc=2.6
+R12.4 drunkmaster: pick dmthief
+R12.4 deathbringer: pick rotward
+R13.1 -: STATE drunkmaster 58/84 b0 inc30, deathbringer 58/60 b0 inc31 | Rotting Crossbowman 40/40 {} [Heavy Bolt 17], Bone Mage 34/34 {} [Bone Storm 8], Banshee 32/32 {} [Shriek 8], Necrophyte 40/40 {} [Grave Bolt 14], Plague Nurse 42/42 {} [Bile Splash 8]
+R13.1 drunkmaster: play winespray [steal] sc=155.9
+R13.1 drunkmaster: play bottlesmash [solo] sc=19.1
+R13.1 drunkmaster: play grit sc=2.0
+R13.1 deathbringer: play toxicburst -> e84 sc=29.6
+R13.1 deathbringer: play evade -> assassin sc=8.6
+R13.1 deathbringer: play db2_septic -> e86 sc=5.6
+R13.1 deathbringer: play prepare sc=3.6
+R13.2 -: STATE drunkmaster 58/84 b0 inc31, deathbringer 32/60 b0 inc20 | Rotting Crossbowman 10/40 {poison:23 ice:1} [Heavy Bolt 17], Bone Mage 15/34 {poison:7 ice:2 burn:5} [Bone Storm 8], Banshee 9/32 {poison:13 ice:2 dbVir:14 dbInfect:2} [Spectral Lance 19], Necrophyte 16/40 {poison:11 ice:3} [Grave Bolt 14], Plague Nurse 25/42 {poison:7 ice:2} [Purge ]
+R13.2 drunkmaster: play drunkenfist [transfer] sc=38.1
+R13.2 drunkmaster: play dmoopsie [steal] sc=31.1
+R13.2 drunkmaster: play swig sc=16.6
+R13.2 drunkmaster: play chaser sc=5.9
+R13.2 deathbringer: play selfmutation sc=10.9
+R13.2 deathbringer: play db2_plaguebite -> e83 sc=6.2
+R13.2 deathbringer: play db2_endless sc=2.7
+R13.2 drunkmaster: pick dmtoxic
+R13.2 deathbringer: pick db2_septic

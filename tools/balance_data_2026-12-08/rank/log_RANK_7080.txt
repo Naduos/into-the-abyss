@@ -1,0 +1,311 @@
+R1.1 -: STATE deathbringer 60/60 b0 inc5, acolyte 61/61 b0 inc13 | Dune Stalker 37/37 {} [Sand Slash 4], Scorpion Hexer 30/30 {} [Sting Splash 4]
+R1.1 deathbringer: play evade -> eldritch sc=6.2
+R1.1 deathbringer: play taintneedle -> e22 sc=2.9
+R1.1 deathbringer: play stab -> e22 sc=2.8
+R1.1 deathbringer: play db2_plaguebite -> e22 sc=3.3
+R1.1 acolyte: play tentacleguard sc=7.4
+R1.1 acolyte: play ac2_mutterward -> assassin sc=5.6
+R1.1 acolyte: play ac2_drone -> e22 sc=3.7
+R1.1 acolyte: play corruptstrike -> e22 sc=3.0
+R1.2 -: STATE deathbringer 60/60 b0 inc9, acolyte 59/61 b0 inc11 | Dune Stalker 11/37 {dbVir:6 dbInfect:2} [Back Sting 9], Scorpion Hexer 30/30 {} [Paralyzing Sting 7]
+R1.2 deathbringer: play db2_poxcloak sc=6.4
+R1.2 deathbringer: play stab -> e22 sc=9.0
+R1.2 deathbringer: play taintneedle -> e22 sc=35.5
+R1.2 deathbringer: play toxiccut -> e21 sc=2.2
+R1.2 deathbringer: play toxicmist sc=1.4
+R1.2 acolyte: play ac2_festering -> e21 sc=9.6
+R1.2 acolyte: play eldritchbite -> e21 sc=7.8
+R1.2 acolyte: play corruptstrike -> e21 sc=276.3
+R1.2 deathbringer: pick c3_sealedveins
+R1.2 acolyte: pick ac2_drone
+R2.2 -: event anomaly n1 buttons 1 phase event
+R2.2 -: event anomaly n2 buttons 44 phase event
+R2.2 -: event anomaly n3 buttons 44 phase event
+R2.2 -: event anomaly n4 buttons 43 phase event
+R2.2 -: event anomaly n5 buttons 43 phase event
+R2.2 -: event anomaly n6 buttons 41 phase event
+R2.2 -: event anomaly n7 buttons 41 phase event
+R2.2 -: event anomaly n8 buttons 30 phase event
+R2.2 -: event anomaly n9 buttons 30 phase event
+R2.2 -: event anomaly n10 buttons 19 phase event
+R2.2 -: event anomaly n11 buttons 19 phase event
+R2.2 -: event anomaly n12 buttons 18 phase event
+R2.2 -: event anomaly n13 buttons 18 phase event
+R2.2 -: event anomaly n14 buttons 18 phase event
+R2.2 -: event anomaly n15 buttons 18 phase event
+R2.2 -: event anomaly n16 buttons 18 phase event
+R2.2 -: event anomaly n17 buttons 17 phase event
+R2.2 -: event anomaly n18 buttons 17 phase event
+R2.2 -: event anomaly n19 buttons 17 phase event
+R2.2 -: event anomaly n20 buttons 16 phase event
+R2.2 -: event anomaly n21 buttons 14 phase event
+R2.2 -: event anomaly n22 buttons 14 phase event
+R2.2 -: event anomaly n23 buttons 14 phase event
+R2.2 -: event anomaly n24 buttons 13 phase event
+R2.2 -: event anomaly n25 buttons 13 phase event
+R2.2 -: event anomaly n26 buttons 11 phase event
+R2.2 -: event anomaly n27 buttons 10 phase event
+R2.2 -: event anomaly n28 buttons 9 phase event
+R2.2 -: event anomaly n29 buttons 8 phase event
+R2.2 -: event anomaly n30 buttons 7 phase event
+R2.2 -: event anomaly n31 buttons 7 phase event
+R2.2 -: event anomaly n32 buttons 6 phase event
+R2.2 -: event anomaly n33 buttons 6 phase event
+R2.2 -: event anomaly n34 buttons 4 phase event
+R2.2 -: event anomaly n35 buttons 4 phase event
+R2.2 -: event anomaly n36 buttons 4 phase event
+R2.2 -: event anomaly n37 buttons 4 phase event
+R2.2 -: event anomaly n38 buttons 4 phase event
+R2.2 -: event anomaly n39 buttons 3 phase event
+R2.2 -: event anomaly n40 buttons 2 phase event
+R3.1 -: STATE deathbringer 60/60 b0 inc0, acolyte 59/61 b0 inc0 | Scarab Queen 157/157 {} [Lay Eggs ]
+R3.1 deathbringer: play stab -> e27 sc=9.0
+R3.1 deathbringer: play prepare sc=3.6
+R3.1 deathbringer: play toxiccut -> e27 sc=2.2
+R3.1 deathbringer: play toxicmist sc=1.4
+R3.1 acolyte: play eldritchbite -> e27 sc=9.0
+R3.1 acolyte: play ac2_drone -> e27 sc=3.7
+R3.1 acolyte: play corruptstrike -> e27 sc=3.0
+R3.2 -: STATE deathbringer 60/60 b0 inc5, acolyte 59/61 b0 inc10 | Scarab Queen 120/157 b16 {poison:1} [Acid Spray 10], Scarab Egg 10/10 {c3summon:1} [Incubating ], Scarab Egg 10/10 {c3summon:1} [Incubating ]
+R3.2 deathbringer: play stab -> e29 sc=44.0
+R3.2 deathbringer: play taintneedle -> e28 sc=9.8
+R3.2 deathbringer: play taintneedle -> e27 sc=5.4
+R3.2 deathbringer: play prepare sc=3.6
+R3.2 deathbringer: play db2_poxcloak sc=5.6
+R3.2 acolyte: play ac2_drone -> e28 sc=39.4
+R3.2 acolyte: play tentacleguard sc=7.8
+R3.2 acolyte: play ac2_festering -> e27 sc=5.4
+R3.2 acolyte: play tentacleguard sc=4.0
+R3.3 -: STATE deathbringer 60/60 b0 inc5, acolyte 59/61 b0 inc17 | Scarab Queen 113/157 {poison:6 dbVir:4 dbInfect:2} [Royal Mandible 11]
+R3.3 deathbringer: play stab -> e27 sc=10.0
+R3.3 deathbringer: play stab -> e27 sc=9.5
+R3.3 deathbringer: play evade -> eldritch sc=6.8
+R3.3 deathbringer: play toxiccut -> e27 sc=5.2
+R3.3 deathbringer: play toxicmist sc=1.4
+R3.3 acolyte: play lucidterror -> e27 sc=21.9
+R3.3 acolyte: play tentacleguard sc=9.9
+R3.3 acolyte: play eldritchbite -> e27 sc=7.8
+R3.3 acolyte: play ac2_mutterward -> assassin sc=4.4
+R3.3 acolyte: play ac2_drone -> e27 sc=3.8
+R3.4 -: STATE deathbringer 57/60 b0 inc4, acolyte 54/61 b0 inc4 | Scarab Queen 44/157 b23 {poison:9 dbVir:10 dbInfect:1 strength:1} [Lay Eggs ]
+R3.4 deathbringer: play taintneedle -> e27 sc=8.3
+R3.4 deathbringer: play taintneedle -> e27 sc=5.4
+R3.4 deathbringer: play prepare sc=3.6
+R3.4 deathbringer: play toxiccut -> e27 sc=5.7
+R3.4 deathbringer: play db2_poxcloak sc=4.8
+R3.4 acolyte: play ac2_festering -> e27 sc=6.6
+R3.4 acolyte: play tentacleguard sc=5.7
+R3.4 acolyte: play ac2_drone -> e27 sc=0.8
+R3.4 acolyte: play corruptstrike -> e27 sc=4.0
+R3.4 deathbringer: pick venomtol
+R3.4 acolyte: pick eldritchroar
+R4.4 deathbringer: upgrade venomtol
+R4.4 acolyte: upgrade eldritchroar
+R5.4 -: event caravan n1 buttons 3 phase event
+R6.1 -: STATE deathbringer 55/60 b0 inc6, acolyte 50/61 b0 inc0 | Scarab Shieldback 73/73 {} [Click Taunt ], Scarab 26/26 {} [Pinch 6], Brood Worm 52/52 {} [Spawn Scarabs ]
+R6.1 deathbringer: play stab -> e36 sc=9.0
+R6.1 deathbringer: play stab -> e36 sc=6.6
+R6.1 acolyte: play abyssalward -> assassin sc=7.2
+R6.1 acolyte: play eldritchbite -> e36 sc=2.8
+R6.1 acolyte: play corruptstrike -> e36 sc=0.5
+R6.2 -: STATE deathbringer 55/60 b0 inc37, acolyte 50/61 b0 inc0 | Scarab Shieldback 53/73 b8 {etaunt:1} [Horn Charge 14], Scarab 26/26 {} [Pinch 6], Scarab 23/23 {c3summon:1} [Pinch 6], Brood Worm 52/52 {} [Bite 11]
+R6.2 deathbringer: play evade -> assassin sc=12.2
+R6.2 deathbringer: play venomtol sc=8.9
+R6.2 deathbringer: play taintneedle -> e36 sc=4.3
+R6.2 deathbringer: play prepare sc=3.6
+R6.2 deathbringer: play toxicmist sc=11.6
+R6.2 deathbringer: play db2_poxcloak sc=8.4
+R6.2 deathbringer: play taintneedle -> e36 sc=5.4
+R6.2 acolyte: play ac2_mutterward -> assassin sc=9.9
+R6.2 acolyte: play ac2_mutterward -> assassin sc=8.9
+R6.2 acolyte: play lucidterror -> e36 sc=6.1
+R6.2 acolyte: play ac2_drone -> e36 sc=3.7
+R6.3 -: STATE deathbringer 46/60 b0 inc27, acolyte 50/61 b0 inc11 | Scarab Shieldback 34/73 {poison:4} [Pinch 9], Scarab 24/26 {poison:1} [Frenzied Bite 3], Scarab 21/23 {c3summon:1 poison:1 dbVir:3 dbInfect:2} [Frenzied Bite 3], Brood Worm 50/52 {poison:1} [Bite 11]
+R6.3 deathbringer: play db2_poxcloak sc=11.7
+R6.3 deathbringer: play taintneedle -> e37 sc=9.8
+R6.3 deathbringer: play stab -> e36 sc=4.5
+R6.3 deathbringer: play stab -> e36 sc=7.8
+R6.3 deathbringer: play taintneedle -> e36 sc=5.7
+R6.3 acolyte: play eldritchroar sc=41.6
+R6.3 acolyte: play ac2_festering -> e36 sc=48.4
+R6.3 acolyte: play tentacleguard sc=11.4
+R6.3 acolyte: play ac2_drone -> e39 sc=3.0
+R6.3 acolyte: play ac2_drone -> e39 sc=36.4
+R6.4 -: STATE deathbringer 45/60 b0 inc6, acolyte 47/61 b0 inc6 | Scarab 3/26 {poison:8 dbVir:5 dbInfect:1} [Shell ], Brood Worm 29/52 {poison:3 dbVir:5 dbInfect:2} [Sand Spit 5]
+R6.4 deathbringer: play evade -> assassin sc=7.5
+R6.4 deathbringer: play prepare sc=3.6
+R6.4 deathbringer: play taintneedle -> e38 sc=28.4
+R6.4 deathbringer: play toxiccut -> e37 sc=6.9
+R6.4 deathbringer: play toxicmist sc=2.6
+R6.4 acolyte: play eldritchbite -> e37 sc=9.5
+R6.4 acolyte: play tentacleguard sc=8.7
+R6.4 acolyte: play ac2_mutterward -> assassin sc=1.9
+R6.4 deathbringer: pick taintneedle
+R6.4 acolyte: pick deepmark
+R7.1 -: STATE deathbringer 45/60 b0 inc8, acolyte 47/61 b0 inc3 | Scarab Shieldback 69/69 {} [Click Taunt ], Scarab 19/19 {} [Pinch 6], Brood Worm 40/40 {} [Sand Spit 4], Scarab Caller 36/36 {} [Call Scarab ]
+R7.1 deathbringer: play toxicmist sc=11.6
+R7.1 deathbringer: play stab -> e44 sc=7.8
+R7.1 deathbringer: play db2_poxcloak sc=6.0
+R7.1 deathbringer: play toxiccut -> e44 sc=5.2
+R7.1 acolyte: play lucidterror -> e44 sc=19.4
+R7.1 acolyte: play eldritchroar sc=40.1
+R7.1 acolyte: play corruptstrike -> e46 sc=28.4
+R7.1 acolyte: play ac2_drone -> e44 sc=4.8
+R7.1 acolyte: play ac2_festering -> e44 sc=0.7
+R7.2 -: STATE deathbringer 45/60 b0 inc13, acolyte 47/61 b0 inc8 | Scarab Shieldback 5/69 b7 {poison:5 etaunt:1} [Pinch 8], Scarab 24/24 {c3summon:1} [Frenzied Bite 2], Brood Worm 23/40 {poison:1 dbVir:4 dbInfect:2} [Spawn Scarabs ], Scarab Caller 19/36 {poison:1} [Mandible 10]
+R7.2 deathbringer: play evade -> assassin sc=7.8
+R7.2 deathbringer: play taintneedle -> e44 sc=3.8
+R7.2 deathbringer: play prepare sc=3.6
+R7.2 deathbringer: play taintneedle -> e44 sc=0.9
+R7.2 deathbringer: play taintneedle -> e44 sc=0.9
+R7.2 acolyte: play eldritchbite -> e44 sc=46.6
+R7.2 acolyte: play tentacleguard sc=10.3
+R7.2 acolyte: play deepmark sc=6.3
+R7.2 acolyte: play abyssalward -> assassin sc=0.7
+R7.3 -: STATE deathbringer 45/60 b0 inc20, acolyte 47/61 b0 inc8 | Scarab 10/24 {c3summon:1 poison:13} [Frenzied Bite 2], Scarab 21/21 {c3summon:1} [Frenzied Bite 2], Brood Worm 22/40 {dbVir:4 dbInfect:1} [Bite 10], Scarab Caller 18/36 {} [Mandible 10]
+R7.3 deathbringer: play evade -> assassin sc=9.6
+R7.3 deathbringer: play venomtol sc=8.6
+R7.3 deathbringer: play prepare sc=3.6
+R7.3 deathbringer: play taintneedle -> e49 sc=5.0
+R7.3 deathbringer: play taintneedle -> e49 sc=5.7
+R7.3 acolyte: play tentacleguard sc=11.5
+R7.3 acolyte: play ac2_mutterward -> assassin sc=9.2
+R7.3 acolyte: play ac2_mutterward -> assassin sc=7.2
+R7.3 acolyte: play ac2_drone -> e49 sc=4.8
+R7.3 acolyte: play ac2_drone -> e45 sc=4.8
+R7.4 -: STATE deathbringer 45/60 b0 inc0, acolyte 47/61 b0 inc0 | Scarab Caller 2/36 {poison:15} [Call Scarab ]
+R7.4 deathbringer: play stab -> e47 sc=267.0
+R7.4 deathbringer: pick causticblade
+R7.4 acolyte: pick madnessveil
+R7.4 deathbringer: buy rotward
+R7.4 acolyte: buy unbrokenfaith
+R8.1 -: STATE deathbringer 45/60 b0 inc0, acolyte 47/61 b0 inc0 | Colossal Sandworm 278/278 {} [Burrow ]
+R8.1 deathbringer: play causticblade -> e66 sc=16.8
+R8.1 deathbringer: play stab -> e66 sc=6.6
+R8.1 deathbringer: play prepare sc=3.9
+R8.1 deathbringer: play toxicmist sc=1.4
+R8.1 acolyte: play ac2_drone -> e66 sc=3.0
+R8.2 -: STATE deathbringer 45/60 b0 inc0, acolyte 47/61 b0 inc33 | Colossal Sandworm 256/278 b21 {poison:4 burn:5 intangible:1} [Emerge & Devour 33]
+R8.2 deathbringer: play taintneedle -> e66 sc=5.5
+R8.2 deathbringer: play taintneedle -> e66 sc=5.4
+R8.2 deathbringer: play taintneedle -> e66 sc=5.4
+R8.2 deathbringer: play toxiccut -> e66 sc=3.1
+R8.2 acolyte: play tentacleguard sc=26.6
+R8.2 acolyte: play ac2_mutterward -> eldritch sc=11.6
+R8.2 acolyte: play deepmark sc=8.0
+R8.2 acolyte: play lucidterror -> e66 sc=3.8
+R8.2 acolyte: play ac2_drone -> e66 sc=1.8
+R8.3 -: STATE deathbringer 45/60 b0 inc19, acolyte 34/61 b0 inc19 | Colossal Sandworm 255/278 {poison:12 burn:4} [Sand Quake 19]
+R8.3 deathbringer: play evade -> eldritch sc=14.3
+R8.3 deathbringer: play db2_poxcloak sc=9.3
+R8.3 deathbringer: play venomtol sc=8.5
+R8.3 deathbringer: play taintneedle -> e66 sc=2.9
+R8.3 acolyte: play madnessveil sc=21.8
+R8.3 acolyte: play corruptstrike -> e66 sc=18.5
+R8.3 acolyte: play ac2_mutterward -> eldritch sc=10.5
+R8.3 acolyte: play ac2_festering -> e66 sc=5.1
+R8.3 acolyte: play ac2_drone -> e66 sc=6.3
+R8.4 -: STATE deathbringer 38/60 b0 inc0, acolyte 33/61 b0 inc0 | Colossal Sandworm 210/278 {poison:14 burn:3 dbVir:7 dbInfect:2} [Burrow ]
+R8.4 deathbringer: play causticblade -> e66 sc=8.8
+R8.4 deathbringer: play stab -> e66 sc=10.0
+R8.4 deathbringer: play rotward -> eldritch sc=3.2
+R8.4 deathbringer: play taintneedle -> e66 sc=2.9
+R8.4 deathbringer: play toxicmist sc=2.6
+R8.5 -: STATE deathbringer 38/60 b0 inc36, acolyte 35/61 b0 inc0 | Colossal Sandworm 191/278 b21 {poison:19 burn:2 dbVir:10 dbInfect:1 intangible:1} [Emerge & Devour 33]
+R8.5 deathbringer: play db2_poxcloak sc=29.4
+R8.5 deathbringer: play toxicmist sc=3.1
+R8.5 acolyte: play ac2_mutterward -> assassin sc=26.8
+R8.5 acolyte: play ac2_mutterward -> assassin sc=18.4
+R8.5 acolyte: play madnessveil sc=13.0
+R8.5 acolyte: play corruptstrike -> e66 sc=0.9
+R8.6 -: STATE deathbringer 24/60 b0 inc21, acolyte 35/61 b0 inc21 | Colossal Sandworm 169/278 {poison:20 burn:1} [Sand Quake 19]
+R8.6 deathbringer: play rotward -> assassin sc=50.7
+R8.6 deathbringer: play evade -> assassin sc=15.9
+R8.6 deathbringer: play stab -> e66 sc=5.0
+R8.6 deathbringer: play taintneedle -> e66 sc=2.9
+R8.6 deathbringer: play taintneedle -> e66 sc=5.7
+R8.6 acolyte: play tentacleguard sc=28.1
+R8.6 acolyte: play eldritchroar sc=22.1
+R8.6 acolyte: play corruptstrike -> e66 sc=18.1
+R8.6 acolyte: play abyssalward -> assassin sc=12.5
+R8.6 acolyte: play ac2_festering -> e66 sc=10.4
+R8.7 -: STATE deathbringer 24/60 b0 inc0, acolyte 29/61 b0 inc0 | Colossal Sandworm 83/278 {poison:26} [Burrow ]
+R8.7 deathbringer: play causticblade -> e66 sc=17.8
+R8.7 deathbringer: play taintneedle -> e66 sc=5.7
+R8.7 deathbringer: play toxicmist sc=3.1
+R8.7 acolyte: play ac2_drone -> e66 sc=7.0
+R8.7 acolyte: play ac2_drone -> e66 sc=3.5
+R8.8 -: STATE deathbringer 24/60 b0 inc40, acolyte 29/61 b0 inc0 | Colossal Sandworm 56/278 b21 {poison:33 burn:5 intangible:1} [Emerge & Devour 33]
+R8.8 deathbringer: play rotward -> assassin sc=20.4
+R8.8 deathbringer: play evade -> assassin sc=18.8
+R8.8 deathbringer: play taintneedle -> e66 sc=5.5
+R8.8 deathbringer: play taintneedle -> e66 sc=5.4
+R8.8 deathbringer: play toxiccut -> e66 sc=3.6
+R8.8 acolyte: play ac2_mutterward -> assassin sc=35.0
+R8.8 acolyte: play ac2_mutterward -> assassin sc=30.1
+R8.8 acolyte: play madnessveil sc=18.8
+R8.8 acolyte: play ac2_drone -> e66 sc=0.7
+R8.9 -: STATE deathbringer 16/60 b0 inc23, acolyte 29/61 b0 inc23 | Colossal Sandworm 25/278 {poison:39 burn:4} [Sand Quake 19]
+R8.9 deathbringer: play causticblade -> e66 sc=5.8
+R8.9 deathbringer: skip reward 
+R8.9 acolyte: pick gazeabyss
+R9.1 -: STATE deathbringer 15/60 b0 inc9, acolyte 6/61 b0 inc5 | Dust Devil 46/46 {} [Swirl ], Aloe Healer 57/57 {} [Sap Splash 8]
+R9.1 deathbringer: play evade -> eldritch sc=29.6
+R9.1 deathbringer: play db2_poxcloak sc=24.0
+R9.1 deathbringer: play taintneedle -> e70 sc=9.8
+R9.1 deathbringer: play taintneedle -> e70 sc=5.7
+R9.1 acolyte: play unbrokenfaith sc=24.6
+R9.1 acolyte: play ac2_mutterward -> assassin sc=14.7
+R9.1 acolyte: play deepmark sc=7.5
+R9.1 acolyte: play ac2_drone -> e70 sc=2.3
+R9.2 -: STATE deathbringer 15/60 b0 inc0, acolyte 6/61 b0 inc25 | Dust Devil 27/46 b10 {poison:5 strength:1} [Gale Bolt 21], Aloe Healer 57/57 {dbVir:3 dbInfect:2} [Aloe Balm ]
+R9.2 deathbringer: play rotward -> eldritch sc=16.4
+R9.2 deathbringer: play causticblade -> e69 sc=15.2
+R9.2 deathbringer: play venomtol sc=9.0
+R9.2 deathbringer: play toxiccut -> e69 sc=4.2
+R9.2 deathbringer: play prepare sc=3.9
+R9.2 deathbringer: play taintneedle -> e69 sc=5.7
+R9.2 deathbringer: play toxicmist sc=4.4
+R9.2 acolyte: play ac2_mutterward -> eldritch sc=18.9
+R9.2 acolyte: play gazeabyss sc=8.2
+R9.2 acolyte: play madnessveil sc=27.2
+R9.2 acolyte: play tentacleguard -> e69 sc=42.3
+R9.2 acolyte: play ac2_drone -> e69 sc=13.0
+R9.2 acolyte: play ac2_festering -> e69 sc=7.2
+R9.3 -: STATE deathbringer 15/60 b0 inc9, acolyte 12/61 b0 inc5 | Dust Devil 19/46 {poison:7 strength:1} [Swirl ], Aloe Healer 30/57 b5 {dbVir:8 dbInfect:1 poison:10 burn:5} [Sap Splash 8]
+R9.3 deathbringer: play db2_poxcloak sc=24.5
+R9.3 deathbringer: play stab -> e70 sc=9.0
+R9.3 deathbringer: play toxicmist sc=4.4
+R9.3 deathbringer: play toxiccut -> e69 sc=4.0
+R9.3 acolyte: play corruptstrike -> e70 sc=42.7
+R9.3 acolyte: play abyssalward -> eldritch sc=16.6
+R9.3 acolyte: play ac2_mutterward -> assassin sc=13.5
+R9.3 deathbringer: pick db2_feverbreak
+R9.3 acolyte: pick blacktide
+R10.1 -: STATE deathbringer 15/60 b0 inc0, acolyte 12/61 b0 inc0 | Khepri, the Sun Devourer 357/357 {sundial:1} [Rising Sun ]
+R10.1 deathbringer: play causticblade -> e75 sc=16.7
+R10.1 deathbringer: play taintneedle -> e75 sc=5.7
+R10.1 deathbringer: play prepare sc=3.9
+R10.1 deathbringer: play stab -> e75 sc=1.6
+R10.1 acolyte: play corruptstrike -> e75 sc=19.7
+R10.1 acolyte: play tentacleguard sc=11.5
+R10.1 acolyte: play ac2_drone -> e75 sc=5.7
+R10.1 acolyte: play ac2_festering -> e75 sc=4.2
+R10.2 -: STATE deathbringer 15/60 b0 inc0, acolyte 16/61 b0 inc37 | Khepri, the Sun Devourer 302/357 b39 {sundial:1 poison:5 burn:5 sunRad:2} [Solar Beam 37]
+R10.2 deathbringer: play rotward -> eldritch sc=15.9
+R10.2 deathbringer: play evade -> eldritch sc=12.2
+R10.2 deathbringer: play taintneedle -> e75 sc=5.4
+R10.2 deathbringer: play toxiccut -> e75 sc=4.0
+R10.2 acolyte: play ac2_mutterward -> eldritch sc=22.3
+R10.2 acolyte: play ac2_mutterward -> eldritch sc=35.7
+R10.2 acolyte: play madnessveil sc=24.6
+R10.2 acolyte: play tentacleguard sc=32.1
+R10.2 acolyte: play unbrokenfaith sc=14.9
+R10.3 -: STATE deathbringer 15/60 b0 inc24, acolyte 22/61 b0 inc24 | Khepri, the Sun Devourer 275/357 {sundial:1 poison:17 burn:8 sunRad:3} [Sun Flare 24]
+R10.3 deathbringer: play db2_poxcloak sc=15.3
+R10.3 deathbringer: play venomtol sc=12.9
+R10.3 deathbringer: play taintneedle -> e75 sc=5.0
+R10.3 deathbringer: play toxicmist sc=2.6
+R10.3 acolyte: play gazeabyss sc=22.7
+R10.3 acolyte: play tentacleguard -> e75 sc=27.7
+R10.3 acolyte: play ac2_drone -> e75 sc=3.0

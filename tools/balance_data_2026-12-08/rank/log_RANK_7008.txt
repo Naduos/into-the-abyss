@@ -1,0 +1,242 @@
+R1.1 -: STATE gladiator 70/70 b0 inc0, tidecaller 66/66 b0 inc0 | Brass Golem 59/59 {} [Brass Bulwark ], Boiler Imp 24/24 {} [Pressure Valve ]
+R1.1 gladiator: play gcounterattack -> e22 sc=9.0
+R1.1 gladiator: play gcrowdfav sc=6.4
+R1.1 tidecaller: play eldritchbite -> e22 sc=9.0
+R1.1 tidecaller: play undertow -> e22 sc=22.5
+R1.1 tidecaller: play undertow -> e21 sc=3.6
+R1.1 tidecaller: play brineshield -> knight sc=0.6
+R1.2 -: STATE gladiator 66/70 b0 inc9, tidecaller 66/66 b0 inc0 | Brass Golem 53/59 b9 {bulwark:20} [Hammer Arm 8]
+R1.2 gladiator: play gdefstance sc=14.3
+R1.2 gladiator: play gcounterattack -> e21 sc=4.3
+R1.2 gladiator: play gcounterattack -> e21 sc=9.8
+R1.2 gladiator: play gshieldbash -> e21 sc=6.9
+R1.2 tidecaller: play summonspawn sc=4.0
+R1.2 tidecaller: play summonspawn sc=4.0
+R1.2 tidecaller: play brineshield -> knight sc=0.6
+R1.3 -: STATE gladiator 66/70 b0 inc0, tidecaller 66/66 b0 inc0 | Brass Golem 14/59 {} [Brass Bulwark ]
+R1.3 gladiator: play gcrowdfav sc=8.1
+R1.3 gladiator: play gdefstance sc=2.1
+R1.3 gladiator: play gquickjab -> e21 sc=267.9
+R1.3 gladiator: pick c3_crowdpleaser
+R1.3 tidecaller: pick deepcurrent
+R2.3 -: event anomaly n1 buttons 1 phase event
+R2.3 -: event anomaly n2 buttons 44 phase event
+R2.3 -: event anomaly n3 buttons 44 phase event
+R2.3 -: event anomaly n4 buttons 44 phase event
+R2.3 -: event anomaly n5 buttons 43 phase event
+R2.3 -: event anomaly n6 buttons 42 phase event
+R2.3 -: event anomaly n7 buttons 42 phase event
+R2.3 -: event anomaly n8 buttons 31 phase event
+R2.3 -: event anomaly n9 buttons 31 phase event
+R2.3 -: event anomaly n10 buttons 20 phase event
+R2.3 -: event anomaly n11 buttons 20 phase event
+R2.3 -: event anomaly n12 buttons 20 phase event
+R2.3 -: event anomaly n13 buttons 20 phase event
+R2.3 -: event anomaly n14 buttons 18 phase event
+R2.3 -: event anomaly n15 buttons 18 phase event
+R2.3 -: event anomaly n16 buttons 17 phase event
+R2.3 -: event anomaly n17 buttons 17 phase event
+R2.3 -: event anomaly n18 buttons 17 phase event
+R2.3 -: event anomaly n19 buttons 16 phase event
+R2.3 -: event anomaly n20 buttons 15 phase event
+R2.3 -: event anomaly n21 buttons 14 phase event
+R2.3 -: event anomaly n22 buttons 14 phase event
+R2.3 -: event anomaly n23 buttons 13 phase event
+R2.3 -: event anomaly n24 buttons 12 phase event
+R2.3 -: event anomaly n25 buttons 12 phase event
+R2.3 -: event anomaly n26 buttons 11 phase event
+R2.3 -: event anomaly n27 buttons 11 phase event
+R2.3 -: event anomaly n28 buttons 10 phase event
+R2.3 -: event anomaly n29 buttons 10 phase event
+R2.3 -: event anomaly n30 buttons 9 phase event
+R2.3 -: event anomaly n31 buttons 9 phase event
+R2.3 -: event anomaly n32 buttons 8 phase event
+R2.3 -: event anomaly n33 buttons 8 phase event
+R2.3 -: event anomaly n34 buttons 5 phase event
+R2.3 -: event anomaly n35 buttons 5 phase event
+R2.3 -: event anomaly n36 buttons 5 phase event
+R2.3 -: event anomaly n37 buttons 5 phase event
+R2.3 -: event anomaly n38 buttons 3 phase event
+R2.3 -: event anomaly n39 buttons 1 phase event
+R2.3 -: event anomaly n40 buttons 0 phase event
+R2.3 -: event fallback {"t":"evclick","k":"leave"} pend null
+R3.1 -: STATE gladiator 66/70 b0 inc9, tidecaller 66/66 b0 inc17 | Spring-Heel Stalker 51/51 {} [Spring Leap 15], Oilcan Mechanic 32/32 {} [Spanner Tap 8]
+R3.1 gladiator: play gshieldup sc=11.8
+R3.1 gladiator: play gcounterattack -> e29 sc=15.8
+R3.1 gladiator: play gshieldbash -> e29 sc=10.9
+R3.1 gladiator: play gcrowdfav sc=6.4
+R3.1 tidecaller: play brineshield -> eldritch sc=10.0
+R3.1 tidecaller: play abyssalward -> eldritch sc=7.1
+R3.1 tidecaller: play summonspawn sc=2.8
+R3.1 tidecaller: play summonhealer sc=0.5
+R3.2 -: STATE gladiator 64/70 b0 inc0, tidecaller 61/66 b0 inc18 | Spring-Heel Stalker 11/51 {} [Rusty Shiv 8], Oilcan Mechanic 32/32 {} [Spanner Tap 8]
+R3.2 gladiator: play c3_crowdpleaser -> e29 sc=37.5
+R3.2 gladiator: play gcounterattack -> e30 sc=18.1
+R3.2 gladiator: play gmombreaker -> e30 sc=293.2
+R3.2 gladiator: pick gcombatmom
+R3.2 tidecaller: pick summonhealer
+R4.1 -: STATE gladiator 64/70 b0 inc7, tidecaller 61/66 b0 inc24 | Rivet Gunner 46/46 {} [Through-Rivet 15], Tesla Coil 43/43 {} [Arc Storm 6]
+R4.1 gladiator: play gcounterattack -> e37 sc=20.4
+R4.1 gladiator: play gcounterattack -> e37 sc=14.6
+R4.1 gladiator: play gshieldup sc=7.5
+R4.1 tidecaller: play brineshield -> eldritch sc=11.3
+R4.1 tidecaller: play undertow -> e37 sc=6.7
+R4.1 tidecaller: play undertow -> e37 sc=57.4
+R4.1 tidecaller: play summonhealer sc=0.5
+R4.2 -: STATE gladiator 60/70 b0 inc20, tidecaller 62/66 b0 inc0 | Tesla Coil 41/43 {} [Lightning Arc 17]
+R4.2 gladiator: play gmombreaker -> e38 sc=14.4
+R4.2 gladiator: play gshieldup sc=12.7
+R4.2 gladiator: play gveteran sc=7.7
+R4.2 gladiator: play c3_crowdpleaser -> e38 sc=8.3
+R4.2 tidecaller: play brineshield -> knight sc=11.5
+R4.2 tidecaller: play abyssalward -> knight sc=4.9
+R4.2 tidecaller: play summonhealer sc=1.7
+R4.3 -: STATE gladiator 64/70 b0 inc0, tidecaller 62/66 b0 inc0 | Tesla Coil 18/43 {} [Capacitor ]
+R4.3 gladiator: play gmombreaker -> e38 sc=14.6
+R4.3 gladiator: play gcrowdfav sc=6.4
+R4.3 gladiator: play gdefstance sc=0.9
+R4.3 gladiator: play gcombatmom sc=1.8
+R4.3 tidecaller: play undertow -> e38 sc=273.5
+R4.3 gladiator: skip reward battlerhythm,braceyourself,wsecondwind
+R4.3 tidecaller: pick tidaloffering
+R5.1 -: STATE gladiator 64/70 b0 inc40, tidecaller 62/66 b0 inc0 | Rivet Gunner 37/37 {} [Rivet Shot 13], The Great Clock 252/252 {hours:2} [Pendulum Swing 27]
+R5.1 gladiator: play gdefstance sc=22.4
+R5.1 gladiator: play gmombreaker -> e45 sc=21.5
+R5.1 gladiator: play gcounterattack -> e45 sc=53.0
+R5.1 tidecaller: play brineshield -> knight sc=11.5
+R5.1 tidecaller: play undertow -> e44 sc=6.8
+R5.1 tidecaller: play summonhealer sc=0.5
+R5.1 tidecaller: play tidaloffering sc=12.1
+R5.1 tidecaller: play abyssalward -> knight sc=7.0
+R5.2 -: STATE gladiator 58/70 b0 inc8, tidecaller 62/66 b0 inc16 | The Great Clock 234/252 {hours:1} [Cog Spit 16]
+R5.2 gladiator: play gshieldup sc=11.7
+R5.2 gladiator: play gshieldbash -> e44 sc=12.1
+R5.2 gladiator: play gveteran sc=7.7
+R5.2 gladiator: play c3_crowdpleaser -> e44 sc=8.3
+R5.2 tidecaller: play brineshield -> eldritch sc=10.3
+R5.2 tidecaller: play abyssalward -> eldritch sc=7.4
+R5.2 tidecaller: play undertow -> e44 sc=5.5
+R5.2 tidecaller: play summonspawn sc=2.8
+R5.3 -: STATE gladiator 58/70 b0 inc40, tidecaller 58/66 b0 inc40 | The Great Clock 200/252 {hours:0} [Midnight Toll 40]
+R5.3 gladiator: play gcounterattack -> e44 sc=25.7
+R5.3 gladiator: play gshieldup sc=22.0
+R5.3 gladiator: play gshieldbash -> e44 sc=16.2
+R5.3 gladiator: play gcounterattack -> e44 sc=14.6
+R5.3 tidecaller: play brineshield -> eldritch sc=17.5
+R5.3 tidecaller: play abyssalward -> eldritch sc=11.7
+R5.3 tidecaller: play undertow -> e44 sc=8.8
+R5.3 tidecaller: play eldritchbite -> e44 sc=6.6
+R5.3 tidecaller: play summonhealer sc=0.5
+R5.4 -: STATE gladiator 56/70 b0 inc44, tidecaller 58/66 b0 inc44 | The Great Clock 108/252 b22 {hours:0} [Midnight Toll 40]
+R5.4 gladiator: play gdefstance sc=34.3
+R5.4 gladiator: play gshieldup sc=19.8
+R5.4 gladiator: play gshieldup sc=15.0
+R5.4 gladiator: play gcrowdfav sc=6.4
+R5.4 tidecaller: play tidaloffering sc=29.0
+R5.4 tidecaller: play brineshield -> eldritch sc=16.3
+R5.4 tidecaller: play summonspawn sc=2.8
+R5.4 tidecaller: play summonhealer sc=0.5
+R5.5 -: STATE gladiator 47/70 b0 inc30, tidecaller 25/66 b0 inc0 | The Great Clock 108/252 {hours:2} [Pendulum Swing 27]
+R5.5 gladiator: play gshieldup sc=24.3
+R5.5 gladiator: play gcounterattack -> e44 sc=21.4
+R5.5 gladiator: play gshieldbash -> e44 sc=16.4
+R5.5 gladiator: play gcrowdfav sc=6.4
+R5.5 gladiator: play c3_crowdpleaser -> e44 sc=1.3
+R5.5 tidecaller: play brineshield -> knight sc=14.2
+R5.5 tidecaller: play undertow -> e44 sc=12.9
+R5.5 tidecaller: play abyssalward -> knight sc=10.3
+R5.5 tidecaller: play summonhealer sc=0.5
+R5.6 -: STATE gladiator 38/70 b0 inc18, tidecaller 29/66 b0 inc9 | The Great Clock 17/252 {hours:1} [Cog Spit 16]
+R5.6 gladiator: play gdefstance sc=25.0
+R5.6 gladiator: play gcounterattack -> e44 sc=349.4
+R5.6 gladiator: pick c3_prizefighter
+R5.6 tidecaller: pick tidaloffering
+R6.1 -: STATE gladiator 38/70 b0 inc31, tidecaller 29/66 b0 inc7 | Gatehouse Automaton 75/75 {} [Shutters Down ], Piston Brute 83/83 {} [Piston Slam 18], Steam Harpooner 47/47 {} [Chain Harpoon 13]
+R6.1 gladiator: play gdefstance sc=43.5
+R6.1 gladiator: play gmombreaker -> e58 sc=16.8
+R6.1 gladiator: play gveteran sc=7.7
+R6.1 gladiator: play c3_crowdpleaser -> e58 sc=8.3
+R6.1 tidecaller: play brineshield -> knight sc=21.7
+R6.1 tidecaller: play brineshield -> knight sc=17.2
+R6.1 tidecaller: play abyssalward -> eldritch sc=11.3
+R6.1 tidecaller: play abyssalward -> knight sc=11.2
+R6.1 tidecaller: play undertow -> e58 sc=5.5
+R6.2 -: STATE gladiator 28/70 b0 inc18, tidecaller 28/66 b0 inc13 | Gatehouse Automaton 29/75 b13 {ice:4} [Halt! ], Piston Brute 83/83 {} [Piston Slam 18], Steam Harpooner 47/47 {} [Chain Harpoon 13]
+R6.2 gladiator: play gshieldup sc=33.1
+R6.2 gladiator: play gshieldbash -> e56 sc=22.5
+R6.2 gladiator: play gshieldup sc=13.3
+R6.2 gladiator: play gcrowdfav sc=6.4
+R6.2 tidecaller: play eldritchbite -> e56 sc=9.0
+R6.2 tidecaller: play undertow -> e56 sc=5.5
+R6.2 tidecaller: play summonspawn sc=2.8
+R6.2 tidecaller: play summonhealer sc=0.5
+R6.3 -: STATE gladiator 30/70 b0 inc31, tidecaller 15/66 b0 inc7 | Gatehouse Automaton 29/75 b6 {ice:4 etaunt:1} [Shutters Down ], Piston Brute 53/83 {} [Double Stroke 9], Steam Harpooner 47/47 {} [Chain Harpoon 13]
+R6.3 gladiator: play gcounterattack -> e58 sc=20.7
+R6.3 gladiator: play gcounterattack -> e58 sc=20.7
+R6.3 gladiator: play c3_prizefighter sc=6.8
+R6.3 tidecaller: play tidaloffering sc=63.4
+R6.3 tidecaller: play tidaloffering sc=40.5
+R6.3 tidecaller: play brineshield -> knight sc=22.6
+R6.3 tidecaller: play abyssalward -> knight sc=15.0
+R6.3 tidecaller: play summonhealer sc=0.5
+R6.4 -: STATE gladiator 20/70 b0 inc23, tidecaller 17/66 b0 inc6 | Piston Brute 49/83 {} [Piston Slam 18], Steam Harpooner 47/47 {} [Scattershot 5]
+R6.4 gladiator: play gdefstance sc=53.1
+R6.4 gladiator: play gshieldup sc=38.5
+R6.4 gladiator: play gshieldup sc=12.3
+R6.4 gladiator: play gcrowdfav sc=6.4
+R6.4 tidecaller: play brineshield -> eldritch sc=23.6
+R6.4 tidecaller: play undertow -> e56 sc=8.8
+R6.4 tidecaller: play undertow -> e56 sc=7.6
+R6.4 tidecaller: play summonspawn sc=2.8
+R6.5 -: STATE gladiator 20/70 b0 inc34, tidecaller 19/66 b0 inc7 | Piston Brute 28/83 {} [Piston Slam 18], Steam Harpooner 47/47 {} [Chain Harpoon 13]
+R6.5 gladiator: play gcounterattack -> e56 sc=128.8
+R6.5 gladiator: play gdefstance sc=43.5
+R6.5 gladiator: play gshieldup sc=9.2
+R6.5 gladiator: play c3_crowdpleaser -> e57 sc=6.5
+R6.5 gladiator: play gcrowdfav sc=6.4
+R6.5 tidecaller: play tidaloffering sc=30.2
+R6.5 tidecaller: play eldritchbite -> e57 sc=9.0
+R6.5 tidecaller: play summonspawn sc=2.8
+R6.5 tidecaller: play brineshield -> knight sc=0.6
+R6.5 tidecaller: play brineshield -> knight sc=0.6
+R6.6 -: STATE gladiator 16/70 b0 inc14, tidecaller 19/66 b0 inc7 | Steam Harpooner 11/47 {} [Chain Harpoon 13]
+R6.6 gladiator: play gshieldbash -> e57 sc=374.0
+R6.6 gladiator: pick c3_gauntlet
+R6.6 tidecaller: pick c3_thickhide
+R7.1 -: STATE gladiator 16/70 b0 inc18, tidecaller 19/66 b0 inc4 | Brass Golem 65/65 {} [Clang! ], Piston Brute 71/71 {} [Double Stroke 7], Rivet Gunner 38/38 {} [Through-Rivet 11], Smog Weaver 38/38 {} [Choking Smog ], Workmaster 34/34 {} [Tune-Up ]
+R7.1 gladiator: play gdefstance sc=54.5
+R7.1 gladiator: play gshieldup sc=33.6
+R7.1 gladiator: play gcounterattack -> e71 sc=18.1
+R7.1 gladiator: play gshieldbash -> e71 sc=10.9
+R7.1 tidecaller: play abyssalward -> eldritch sc=12.1
+R7.1 tidecaller: play eldritchbite -> e71 sc=7.8
+R7.1 tidecaller: play summonhealer sc=0.5
+R7.1 tidecaller: play tidaloffering sc=6.5
+R7.2 -: STATE gladiator 12/70 b0 inc13, tidecaller 19/66 b0 inc15 | Brass Golem 62/65 b6 {etaunt:1 strength:1} [Brass Bulwark ], Piston Brute 26/71 {strength:1} [Ramrod 11], Rivet Gunner 38/38 {strength:1} [Through-Rivet 11], Smog Weaver 38/38 {strength:1} [Soot Splash 5], Workmaster 34/34 b4 {} [Tune-Up ]
+R7.2 gladiator: play gshieldup sc=49.0
+R7.2 gladiator: play gcounterattack -> e72 sc=12.5
+R7.2 gladiator: play gmombreaker -> e72 sc=6.8
+R7.2 tidecaller: play brineshield -> eldritch sc=33.0
+R7.2 tidecaller: play undertow -> e72 sc=4.7
+R7.2 tidecaller: play summonspawn sc=2.8
+R7.2 tidecaller: play abyssacrifice sc=47.6
+R7.3 -: STATE gladiator 5/70 b0 inc19, tidecaller 20/66 b0 inc16 | Brass Golem 18/65 b8 {strength:2 ice:4 bulwark:20} [Hammer Arm 10], Piston Brute 20/71 {strength:2} [Piston Slam 14], Rivet Gunner 32/38 {strength:2} [Rivet Shot 12], Smog Weaver 32/38 {strength:2} [Choking Smog ], Workmaster 32/34 b4 {} [Wrench Throw 9]
+R7.3 gladiator: play c3_gauntlet -> e69 sc=41.0
+R7.3 gladiator: play gshieldup sc=14.1
+R7.3 gladiator: play gcounterattack -> e69 sc=14.0
+R7.3 gladiator: play gveteran sc=3.7
+R7.3 tidecaller: play brineshield -> knight sc=24.8
+R7.3 tidecaller: play abyssalward -> knight sc=31.3
+R7.3 tidecaller: play undertow -> e71 sc=3.6
+R7.4 -: STATE gladiator DEAD, tidecaller 14/66 b0 inc26 | Brass Golem 15/65 {strength:2 ice:4} [Brass Bulwark ], Piston Brute 17/71 {strength:2} [Double Stroke 7], Rivet Gunner 17/38 {strength:2 c3duel:2} [Rivet Shot 12], Smog Weaver 32/38 {strength:2} [Choking Smog ], Workmaster 32/34 {} [Tune-Up ]
+R7.4 tidecaller: play tidaloffering sc=14.0
+R7.4 tidecaller: play undertow -> e71 sc=7.3
+R7.4 tidecaller: play summonspawn sc=4.0
+R7.4 tidecaller: play abyssacrifice sc=61.2
+R7.4 tidecaller: play summonhealer sc=0.5
+R7.5 -: STATE gladiator DEAD, tidecaller 6/66 b0 inc41 | Brass Golem 11/65 b8 {strength:3 ice:4 bulwark:20} [Hammer Arm 10], Piston Brute 6/71 {strength:3} [Ramrod 11], Rivet Gunner 11/38 {strength:3 c3duel:2} [Rivet Shot 12], Smog Weaver 26/38 {strength:3} [Soot Splash 5], Workmaster 26/34 b4 {} [Tune-Up ]
+R7.5 tidecaller: play eldritchbite -> e71 sc=44.2
+R7.5 tidecaller: play tidaloffering sc=8.5
+R7.5 tidecaller: play brineshield -> eldritch sc=7.7
+R7.5 tidecaller: play abyssalward -> eldritch sc=11.7
+R7.5 tidecaller: play summonhealer sc=0.5

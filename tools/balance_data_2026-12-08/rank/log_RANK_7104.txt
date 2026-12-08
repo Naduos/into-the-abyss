@@ -1,0 +1,132 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc7, popidol 60/60 b0 inc0 | Thornhide Bush 42/42 {} [Prickle 6], Spore Shaman 32/32 {} [Grow Sporelings ]
+R1.1 nightfighter: play sturdybody sc=7.2
+R1.1 nightfighter: play suckerpunch -> e21 sc=5.3
+R1.1 nightfighter: play brassknucks -> e21 sc=5.3
+R1.1 nightfighter: play sfg_shakedown -> e21 sc=4.1
+R1.1 popidol: play sghighnote -> e21 sc=12.7
+R1.1 popidol: play sgcatchyhook -> e21 sc=4.5
+R1.2 -: STATE nightfighter 84/84 b0 inc0, popidol 60/60 b0 inc0 | Thornhide Bush 42/42 {} [Bramble Taunt ]
+R1.2 nightfighter: play brassknucks -> e22 sc=9.4
+R1.2 nightfighter: play brassknucks -> e22 sc=9.2
+R1.2 nightfighter: play loosentie sc=2.0
+R1.2 nightfighter: play sfg_shakedown -> e22 sc=5.4
+R1.2 popidol: play sghighnote -> e22 sc=281.9
+R1.2 nightfighter: pick provision
+R1.2 popidol: pick sgbackup
+R2.1 -: STATE nightfighter 74/84 b0 inc17, popidol 60/60 b0 inc3 | Venus Snapjaw 50/50 {} [Thrashing Jaws 5], Moss Mender 33/33 {} [Spore Splash 4]
+R2.1 nightfighter: play sturdybody sc=12.5
+R2.1 nightfighter: play slipaway -> brawler sc=6.2
+R2.1 nightfighter: play brassknucks -> e29 sc=4.8
+R2.1 popidol: play sghighnote -> e29 sc=12.8
+R2.1 popidol: play sgwarmup sc=4.5
+R2.1 popidol: play sgglitter sc=7.4
+R2.1 popidol: play sgpose -> singer sc=1.4
+R2.2 -: STATE nightfighter 74/84 b0 inc17, popidol 60/60 b0 inc6 | Venus Snapjaw 32/50 {} [Devour 11], Moss Mender 29/33 {} [Spore Splash 4]
+R2.2 nightfighter: play brassknucks -> e29 sc=15.1
+R2.2 nightfighter: play suckerpunch -> e29 sc=19.1
+R2.2 nightfighter: play brassknucks -> e29 sc=53.8
+R2.2 nightfighter: play loosentie sc=2.0
+R2.2 nightfighter: play sfg_shakedown -> e28 sc=8.0
+R2.2 popidol: play sghighnote -> e28 sc=15.3
+R2.2 popidol: play sgcatchyhook -> e28 sc=283.2
+R2.2 nightfighter: pick toohard
+R2.2 popidol: pick sglightshow
+R3.2 -: event stag n1 buttons 3 phase event
+R4.2 -: event anomaly n1 buttons 1 phase event
+R4.2 -: event anomaly n2 buttons 48 phase event
+R4.2 -: event anomaly n3 buttons 48 phase event
+R4.2 -: event anomaly n4 buttons 48 phase event
+R4.2 -: event anomaly n5 buttons 48 phase event
+R4.2 -: event anomaly n6 buttons 48 phase event
+R4.2 -: event anomaly n7 buttons 48 phase event
+R4.2 -: event anomaly n8 buttons 48 phase event
+R4.2 -: event anomaly n9 buttons 48 phase event
+R4.2 -: event anomaly n10 buttons 48 phase event
+R4.2 -: event anomaly n11 buttons 48 phase event
+R4.2 -: event anomaly n12 buttons 47 phase event
+R4.2 -: event anomaly n13 buttons 47 phase event
+R4.2 -: event anomaly n14 buttons 47 phase event
+R4.2 -: event anomaly n15 buttons 35 phase event
+R4.2 -: event anomaly n16 buttons 35 phase event
+R4.2 -: event anomaly n17 buttons 23 phase event
+R4.2 -: event anomaly n18 buttons 22 phase event
+R4.2 -: event anomaly n19 buttons 21 phase event
+R4.2 -: event anomaly n20 buttons 21 phase event
+R4.2 -: event anomaly n21 buttons 21 phase event
+R4.2 -: event anomaly n22 buttons 21 phase event
+R4.2 -: event anomaly n23 buttons 19 phase event
+R4.2 -: event anomaly n24 buttons 19 phase event
+R4.2 -: event anomaly n25 buttons 19 phase event
+R4.2 -: event anomaly n26 buttons 19 phase event
+R4.2 -: event anomaly n27 buttons 18 phase event
+R4.2 -: event anomaly n28 buttons 17 phase event
+R4.2 -: event anomaly n29 buttons 17 phase event
+R4.2 -: event anomaly n30 buttons 15 phase event
+R4.2 -: event anomaly n31 buttons 14 phase event
+R4.2 -: event anomaly n32 buttons 13 phase event
+R4.2 -: event anomaly n33 buttons 12 phase event
+R4.2 -: event anomaly n34 buttons 12 phase event
+R4.2 -: event anomaly n35 buttons 11 phase event
+R4.2 -: event anomaly n36 buttons 11 phase event
+R4.2 -: event anomaly n37 buttons 10 phase event
+R4.2 -: event anomaly n38 buttons 10 phase event
+R4.2 -: event anomaly n39 buttons 10 phase event
+R4.2 -: event anomaly n40 buttons 10 phase event
+R5.1 -: STATE nightfighter 74/84 b0 inc40, popidol 60/60 b0 inc4 | Hexroot 39/39 {strength:2} [Hex Splash 6], Elder Thornwood 228/228 {strength:2} [Root Smash 25]
+R5.1 nightfighter: play sfg_velvet -> brawler sc=22.9
+R5.1 nightfighter: play alleyambush -> e37 sc=17.5
+R5.1 nightfighter: play suckerpunch -> e37 sc=29.5
+R5.1 popidol: play sgblowkiss -> e36 sc=31.5
+R5.1 popidol: play sgbackup sc=10.2
+R5.1 popidol: play sgpose -> brawler sc=3.9
+R5.1 popidol: play sgcatchyhook -> e36 sc=2.0
+R5.2 -: STATE nightfighter 74/84 b0 inc20, popidol 60/60 b0 inc11 | Hexroot 3/39 {strength:2 poison:7} [Sap Drain 7], Elder Thornwood 220/228 {strength:2} [Thorn Barrage 9]
+R5.2 nightfighter: play brassknucks -> e37 sc=42.4
+R5.2 nightfighter: play sturdybody sc=11.0
+R5.2 nightfighter: play slipaway -> singer sc=6.0
+R5.2 popidol: play sgdancestep sc=7.3
+R5.2 popidol: play sgwarmup sc=4.5
+R5.2 popidol: play sghighnote -> e36 sc=3.4
+R5.3 -: STATE nightfighter 69/84 b0 inc0, popidol 55/60 b0 inc0 | Elder Thornwood 207/228 {strength:2} [Barkskin ]
+R5.3 nightfighter: play icebath sc=6.4
+R5.3 popidol: play sgwarmup sc=5.0
+R5.3 popidol: play sgcatchyhook -> e36 sc=2.5
+R5.3 popidol: play sgdancestep sc=1.2
+R5.4 -: STATE nightfighter 75/84 b0 inc42, popidol 31/60 b0 inc0 | Elder Thornwood 177/228 b32 {strength:2} [Root Smash 25]
+R5.4 nightfighter: play slipaway -> brawler sc=11.5
+R5.4 nightfighter: play pyramid sc=2.6
+R5.4 popidol: play sgblowkiss -> e36 sc=41.0
+R5.4 popidol: play sgpose -> brawler sc=6.6
+R5.4 popidol: play sghighnote -> e36 sc=0.9
+R5.5 -: STATE nightfighter 58/84 b0 inc12, popidol 28/60 b0 inc12 | Elder Thornwood 177/228 {strength:2 owed:5} [Thorn Barrage 9]
+R5.5 nightfighter: play suckerpunch -> e36 sc=20.6
+R5.5 nightfighter: play sturdybody sc=15.6
+R5.5 popidol: play sgbackup sc=16.4
+R5.5 popidol: play sgpose -> singer sc=11.2
+R5.5 popidol: play sgdancestep sc=1.2
+R5.5 popidol: play sgglitter sc=2.9
+R5.5 popidol: play sgdancestep sc=3.4
+R5.6 -: STATE nightfighter 55/84 b0 inc0, popidol 28/60 b0 inc0 | Elder Thornwood 158/228 {strength:2 owed:5} [Barkskin ]
+R5.6 nightfighter: play alleyambush -> e36 sc=24.2
+R5.6 nightfighter: play icebath sc=10.3
+R5.6 popidol: play sgcatchyhook -> e36 sc=34.4
+R5.7 -: STATE nightfighter 41/84 b0 inc52, popidol DEAD | Elder Thornwood 56/228 b32 {strength:2 poison:7 owed:5} [Root Smash 25]
+R5.7 nightfighter: play alleyambush -> e36 sc=43.0
+R5.7 nightfighter: play brassknucks -> e36 sc=411.1
+R5.7 nightfighter: pick nicesuit
+R5.7 popidol: skip reward 
+R6.1 -: STATE nightfighter 5/84 b0 inc40, popidol 15/60 b0 inc10 | Bramblefist Vine 100/100 {strength:2} [Twin Lash 11], Sunpetal Sage 53/53 {strength:2} [Solar Flare 7]
+R6.1 nightfighter: play slipaway -> singer sc=29.6
+R6.1 nightfighter: play toohard sc=12.1
+R6.1 nightfighter: play brassknucks -> e52 sc=4.3
+R6.1 nightfighter: play brassknucks -> e52 sc=4.3
+R6.1 popidol: play sgpopbeat -> e52 sc=15.1
+R6.1 popidol: play sgwarmup sc=4.5
+R6.1 popidol: play sgblowkiss -> e52 sc=19.4
+R6.1 popidol: play sgbackup sc=7.1
+R6.1 popidol: play sgpose -> brawler sc=7.1
+R6.2 -: STATE nightfighter DEAD, popidol 15/60 b6 inc40 | Bramblefist Vine 78/100 {strength:2} [Twin Lash 11], Sunpetal Sage 53/53 {strength:2} [Solar Flare 7]
+R6.2 popidol: play sgglitter sc=10.6
+R6.2 popidol: play sgcatchyhook -> e52 sc=6.5
+R6.2 popidol: play sgdancestep sc=4.4
+R6.2 popidol: play sgcatchyhook -> e52 sc=2.2

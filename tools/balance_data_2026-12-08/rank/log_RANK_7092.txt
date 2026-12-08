@@ -1,0 +1,314 @@
+R1.1 -: STATE deadeye 62/62 b0 inc10, dreamweaver 66/66 b0 inc6 | Deep Delver Hexer 29/29 {} [Blasting Splash 4], Lichen Golem 29/29 {} [Pebble Splash 4]
+R1.1 deadeye: play de_lightfeet -> ranger sc=11.0
+R1.1 deadeye: play ar_loosearrow -> e21 sc=7.4
+R1.1 deadeye: play ar_crouch -> eldritch sc=7.5
+R1.1 deadeye: play de_steadyshot -> e21 sc=4.4
+R1.1 deadeye: play ar_crouch -> ranger sc=3.4
+R1.1 dreamweaver: play whispers -> e21 sc=12.7
+R1.1 dreamweaver: play dreamseed sc=13.4
+R1.1 dreamweaver: play realitybleeds -> e21 sc=22.6
+R1.2 -: STATE deadeye 62/62 b0 inc0, dreamweaver 66/66 b0 inc0 | Lichen Golem 26/29 {dream:4} [Moss Scrub ]
+R1.2 deadeye: play de_tagshot -> e22 sc=14.2
+R1.2 deadeye: play de_spotglass -> e22 sc=9.5
+R1.2 deadeye: play ar_loosearrow -> e22 sc=9.8
+R1.2 deadeye: play de_finishing -> e22 sc=246.9
+R1.2 deadeye: pick de_readfield
+R1.2 dreamweaver: pick c3_sweetdreams
+R2.1 -: STATE deadeye 62/62 b0 inc23, dreamweaver 66/66 b0 inc4 | Dwarf Slayer 65/65 {} [Axe Cleave 14], Deep Delver Hexer 37/37 {} [Blasting Splash 6]
+R2.1 deadeye: play de_lightfeet -> ranger sc=12.9
+R2.1 deadeye: play de_tagshot -> e28 sc=14.8
+R2.1 deadeye: play ar_crouch -> ranger sc=10.5
+R2.1 deadeye: play ar_loosearrow -> e28 sc=7.2
+R2.1 deadeye: play de_readfield sc=2.3
+R2.1 dreamweaver: play eldritchbite -> e28 sc=10.0
+R2.1 dreamweaver: play realitybleeds -> e28 sc=7.6
+R2.1 dreamweaver: play c3_sweetdreams -> ranger sc=5.5
+R2.2 -: STATE deadeye 60/62 b0 inc14, dreamweaver 61/66 b0 inc0 | Dwarf Slayer 29/65 {mark:10} [Twin Axes 6], Deep Delver Hexer 37/37 {} [Mine Gas ]
+R2.2 deadeye: play ar_crouch -> ranger sc=10.4
+R2.2 deadeye: play de_overwatch -> ranger sc=9.7
+R2.2 deadeye: play ar_loosearrow -> e28 sc=8.4
+R2.2 deadeye: play de_spotglass -> e28 sc=9.5
+R2.2 deadeye: play de_tagshot -> e28 sc=20.6
+R2.2 deadeye: play de_steadyshot -> e28 sc=12.4
+R2.2 deadeye: play de_finishing -> e27 sc=4.3
+R2.2 dreamweaver: play whispers -> e28 sc=21.0
+R2.2 dreamweaver: play dreamseed sc=1.3
+R2.3 -: STATE deadeye 60/62 b0 inc6, dreamweaver 61/66 b0 inc4 | Deep Delver Hexer 12/37 {dream:4} [Blasting Splash 6]
+R2.3 deadeye: play de_lightfeet -> ranger sc=8.9
+R2.3 deadeye: play de_overwatch -> ranger sc=9.7
+R2.3 deadeye: play ar_loosearrow -> e27 sc=7.6
+R2.3 deadeye: play ar_crouch -> eldritch sc=5.7
+R2.3 dreamweaver: play dw2_afterimage -> e27 sc=4.3
+R2.3 dreamweaver: play dw2_dejavu sc=1.7
+R2.3 deadeye: pick de_ghillie
+R2.3 dreamweaver: pick dreamsnare
+R3.3 -: event golem n1 buttons 1 phase event
+R3.1 -: STATE deadeye 59/62 b0 inc16, dreamweaver 60/66 b0 inc0 | Crystal Giant 172/172 {} [Crystal Fist 16]
+R3.1 deadeye: play de_ghillie -> ranger sc=17.6
+R3.1 deadeye: play de_readfield sc=2.3
+R3.1 deadeye: play ar_crouch -> ranger sc=2.5
+R3.1 deadeye: play de_steadyshot -> e33 sc=1.4
+R3.1 dreamweaver: play whispers -> e33 sc=4.2
+R3.1 dreamweaver: play dreamseed sc=5.9
+R3.2 -: STATE deadeye 59/62 b0 inc7, dreamweaver 60/66 b0 inc4 | Crystal Giant 168/172 {dream:4} [Refract 10]
+R3.2 deadeye: play de_tagshot -> e33 sc=11.8
+R3.2 deadeye: play de_lightfeet -> ranger sc=12.5
+R3.2 deadeye: play de_overwatch -> ranger sc=9.7
+R3.2 deadeye: play ar_loosearrow -> e33 sc=6.8
+R3.2 deadeye: play ar_loosearrow -> e33 sc=3.7
+R3.2 dreamweaver: play dreamsnare -> e33 sc=29.1
+R3.2 dreamweaver: play eldritchbite -> e33 sc=7.0
+R3.2 dreamweaver: play c3_sweetdreams -> eldritch sc=3.7
+R3.3 -: STATE deadeye 59/62 b0 inc11, dreamweaver 60/66 b0 inc0 | Crystal Giant 107/172 {mark:10 weak:1} [Crystal Fist 16]
+R3.3 deadeye: play de_tagshot -> e33 sc=17.4
+R3.3 deadeye: play de_finishing -> e33 sc=27.8
+R3.3 deadeye: play de_ghillie -> ranger sc=14.4
+R3.3 deadeye: play de_spotglass -> e33 sc=6.7
+R3.3 deadeye: play de_lightfeet -> ranger sc=1.3
+R3.3 dreamweaver: play realitybleeds -> e33 sc=10.0
+R3.3 dreamweaver: play whispers -> e33 sc=8.8
+R3.4 -: STATE deadeye 59/62 b0 inc11, dreamweaver 60/66 b0 inc6 | Crystal Giant 42/172 {mark:25 dream:2} [Refract 10]
+R3.4 deadeye: play de_steadyshot -> e33 sc=12.6
+R3.4 deadeye: play ar_loosearrow -> e33 sc=19.0
+R3.4 deadeye: play ar_crouch -> ranger sc=11.7
+R3.4 deadeye: play de_overwatch -> eldritch sc=9.7
+R3.4 deadeye: play de_readfield sc=1.0
+R3.4 dreamweaver: play dreamsnare -> e33 sc=23.5
+R3.4 dreamweaver: play eldritchbite -> e33 sc=19.0
+R3.4 dreamweaver: play dreamseed sc=243.3
+R3.4 deadeye: pick de_piercinground
+R3.4 dreamweaver: pick dw2_phantomblades
+R4.4 deadeye: upgrade de_ghillie
+R4.4 dreamweaver: upgrade dreamsnare
+R5.1 -: STATE deadeye 59/62 b0 inc0, dreamweaver 60/66 b0 inc14 | Dwarf Cutthroat 43/43 {} [Ambush 14], Dwarf Thane 161/161 {} [War Horn ]
+R5.1 deadeye: play de_tagshot -> e41 sc=12.9
+R5.1 deadeye: play de_lightfeet -> eldritch sc=14.2
+R5.1 deadeye: play de_overwatch -> eldritch sc=8.5
+R5.1 deadeye: play ar_crouch -> eldritch sc=8.0
+R5.1 deadeye: play ar_loosearrow -> e41 sc=7.2
+R5.1 dreamweaver: play dreamsnare -> e41 sc=24.7
+R5.2 -: STATE deadeye 59/62 b0 inc20, dreamweaver 60/66 b0 inc16 | Dwarf Cutthroat 19/43 {mark:10 weak:2 ice:4 dream:4 strength:1} [Throat Cut 11], Pebble Golem 22/22 {c3summon:1 strength:1} [Rock Guard ], Dwarf Thane 161/161 {} [Shield Throw 20]
+R5.2 deadeye: play de_ghillie -> ranger sc=23.1
+R5.2 deadeye: play ar_crouch -> eldritch sc=9.4
+R5.2 deadeye: play de_steadyshot -> e41 sc=6.9
+R5.2 deadeye: play de_finishing -> e41 sc=6.2
+R5.2 deadeye: play de_readfield sc=2.3
+R5.2 dreamweaver: play whispers -> e42 sc=16.7
+R5.2 dreamweaver: play dreamseed sc=20.4
+R5.2 dreamweaver: play realitybleeds -> e42 sc=19.7
+R5.3 -: STATE deadeye 59/62 b0 inc21, dreamweaver 60/66 b0 inc0 | Dwarf Thane 158/161 b14 {dream:4 strength:2} [Hammerfall 27]
+R5.3 deadeye: play de_ghillie -> ranger sc=23.9
+R5.3 deadeye: play de_piercinground -> e40 sc=11.2
+R5.3 deadeye: play de_spotglass -> e40 sc=7.5
+R5.3 deadeye: play ar_loosearrow -> e40 sc=5.8
+R5.3 deadeye: play de_finishing -> e40 sc=4.3
+R5.3 dreamweaver: play realitybleeds -> e40 sc=26.5
+R5.3 dreamweaver: play eldritchbite -> e40 sc=13.9
+R5.3 dreamweaver: play dw2_phantomblades -> e40 sc=9.9
+R5.3 dreamweaver: play dw2_afterimage -> e40 sc=1.2
+R5.4 -: STATE deadeye 49/62 b0 inc0, dreamweaver 62/66 b0 inc0 | Dwarf Thane 59/161 {strength:2 burn:3 mark:5} [War Horn ]
+R5.4 deadeye: play ar_loosearrow -> e40 sc=6.0
+R5.4 deadeye: play de_steadyshot -> e40 sc=3.7
+R5.4 deadeye: play de_overwatch -> ranger sc=2.7
+R5.4 deadeye: play de_readfield sc=0.4
+R5.4 dreamweaver: play dreamsnare -> e40 sc=17.1
+R5.4 dreamweaver: play dw2_phantomblades -> e40 sc=11.9
+R5.4 dreamweaver: play dw2_afterimage -> e40 sc=4.7
+R5.4 dreamweaver: play dreamseed sc=2.5
+R5.5 -: STATE deadeye 49/62 b0 inc15, dreamweaver 64/66 b0 inc0 | Dwarf Shield-Bearer 30/30 {c3summon:1 strength:1} [Over Here! ], Dwarf Thane 34/161 {strength:2 burn:2 mark:5 weak:2 ice:4 dream:8} [Hammerfall 27]
+R5.5 deadeye: play de_lightfeet -> ranger sc=14.2
+R5.5 deadeye: play de_tagshot -> e45 sc=15.3
+R5.5 deadeye: play de_piercinground -> e45 sc=19.0
+R5.5 deadeye: play de_spotglass -> e45 sc=7.5
+R5.5 deadeye: play ar_crouch -> ranger sc=11.3
+R5.5 deadeye: play de_readfield sc=2.3
+R5.5 dreamweaver: play whispers -> e45 sc=310.7
+R5.5 deadeye: pick de_signal
+R5.5 dreamweaver: pick betweenworlds
+R6.5 -: event guild n1 buttons 6 phase event
+R6.5 -: event guild n2 buttons 6 phase event
+R6.5 -: event guild n3 buttons 5 phase event
+R6.5 -: event guild n4 buttons 4 phase event
+R6.5 -: event guild n5 buttons 3 phase event
+R6.5 -: event guild n6 buttons 2 phase event
+R6.5 -: event guild n7 buttons 2 phase event
+R6.5 -: event guild n8 buttons 6 phase event
+R6.5 -: event guild n9 buttons 6 phase event
+R6.5 -: event guild n10 buttons 5 phase event
+R6.5 -: event guild n11 buttons 4 phase event
+R6.5 -: event guild n12 buttons 2 phase event
+R6.5 -: event guild n13 buttons 1 phase event
+R6.5 -: event guild n14 buttons 1 phase event
+R6.5 -: event guild n15 buttons 0 phase event
+R6.5 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R7.5 -: event forge n1 buttons 1 phase event
+R7.5 -: event forge n2 buttons 30 phase event
+R7.5 -: event forge n3 buttons 30 phase event
+R7.5 -: event forge n4 buttons 29 phase event
+R7.5 -: event forge n5 buttons 29 phase event
+R7.5 -: event forge n6 buttons 28 phase event
+R7.5 -: event forge n7 buttons 28 phase event
+R7.5 -: event forge n8 buttons 27 phase event
+R7.5 -: event forge n9 buttons 27 phase event
+R7.5 -: event forge n10 buttons 27 phase event
+R7.5 -: event forge n11 buttons 26 phase event
+R7.5 -: event forge n12 buttons 25 phase event
+R7.5 -: event forge n13 buttons 25 phase event
+R7.5 -: event forge n14 buttons 24 phase event
+R7.5 -: event forge n15 buttons 24 phase event
+R7.5 -: event forge n16 buttons 23 phase event
+R7.5 -: event forge n17 buttons 23 phase event
+R7.5 -: event forge n18 buttons 23 phase event
+R7.5 -: event forge n19 buttons 23 phase event
+R7.5 -: event forge n20 buttons 23 phase event
+R7.5 -: event forge n21 buttons 23 phase event
+R7.5 -: event forge n22 buttons 23 phase event
+R7.5 -: event forge n23 buttons 22 phase event
+R7.5 -: event forge n24 buttons 22 phase event
+R7.5 -: event forge n25 buttons 21 phase event
+R7.5 -: event forge n26 buttons 20 phase event
+R7.5 -: event forge n27 buttons 19 phase event
+R7.5 -: event forge n28 buttons 19 phase event
+R7.5 -: event forge n29 buttons 19 phase event
+R7.5 -: event forge n30 buttons 18 phase event
+R7.5 -: event forge n31 buttons 18 phase event
+R7.5 -: event forge n32 buttons 17 phase event
+R7.5 -: event forge n33 buttons 16 phase event
+R7.5 -: event forge n34 buttons 14 phase event
+R7.5 -: event forge n35 buttons 13 phase event
+R7.5 -: event forge n36 buttons 12 phase event
+R7.5 -: event forge n37 buttons 12 phase event
+R7.5 -: event forge n38 buttons 12 phase event
+R7.5 -: event forge n39 buttons 12 phase event
+R7.5 -: event forge n40 buttons 12 phase event
+R8.1 -: STATE deadeye 62/62 b0 inc12, dreamweaver 66/66 b0 inc16 | Dwarf Shieldwall 66/66 {} [Over Here! ], Avalanche Golem 74/74 {} [Rockslide 12], Dwarf Cutthroat 52/52 {} [Twin Axes 6], Deep Delver Hexer 37/37 {} [Mine Gas ], Magma Golem 42/42 {} [Eruption 5]
+R8.1 deadeye: play ar_crouch -> eldritch sc=9.8
+R8.1 deadeye: play de_spotglass -> e57 sc=9.5
+R8.1 deadeye: play de_signal -> eldritch sc=21.2
+R8.1 deadeye: play de_blastarrow -> e57 sc=11.0
+R8.1 deadeye: play ar_crouch -> ranger sc=10.1
+R8.1 deadeye: play de_readfield sc=2.3
+R8.1 dreamweaver: play whispers -> e57 sc=18.2
+R8.1 dreamweaver: play pillowfort -> eldritch sc=13.1
+R8.1 dreamweaver: play dw2_hazyshelter -> ranger sc=3.3
+R8.2 -: STATE deadeye 61/62 b0 inc12, dreamweaver 65/66 b0 inc16 | Dwarf Shieldwall 43/66 b6 {mark:10 dream:3 etaunt:1} [Shield Wall ], Avalanche Golem 64/74 {dream:3} [Avalanche 16], Dwarf Cutthroat 46/52 {dream:1} [Twin Axes 6], Deep Delver Hexer 37/37 {dream:1} [Pickaxe 10], Magma Golem 36/42 {dream:1} [Cool Down ]
+R8.2 deadeye: play de_ghillie -> eldritch sc=19.8
+R8.2 deadeye: play de_markeddeath sc=42.5
+R8.2 deadeye: play de_finishing -> e57 sc=29.6
+R8.2 dreamweaver: play dreamseed sc=21.0
+R8.2 dreamweaver: play abyssalward -> ranger sc=9.1
+R8.2 dreamweaver: play dw2_hazyshelter -> ranger sc=2.5
+R8.2 dreamweaver: play eldritchbite -> e57 sc=1.5
+R8.3 -: STATE deadeye 60/62 b0 inc14, dreamweaver 64/66 b0 inc0 | Avalanche Golem 64/74 {dream:5 mark:15} [Pummel 7], Dwarf Cutthroat 46/52 {dream:3 mark:15} [Smoke Bomb ], Deep Delver Hexer 37/37 {dream:3 mark:15} [Mine Gas ], Magma Golem 36/42 b10 {dream:3 mark:15} [Magma Bolt 12]
+R8.3 deadeye: play de_tagshot -> e56 sc=24.1
+R8.3 deadeye: play de_overwatch -> ranger sc=15.1
+R8.3 deadeye: play de_steadyshot -> e56 sc=16.4
+R8.3 deadeye: play de_lightfeet -> ranger sc=12.3
+R8.3 deadeye: play ar_loosearrow -> e56 sc=9.6
+R8.3 dreamweaver: play dreamsnare -> e55 sc=25.5
+R8.3 dreamweaver: play dw2_afterimage -> e55 sc=9.0
+R8.3 dreamweaver: play c3_sweetdreams -> ranger sc=3.5
+R8.3 dreamweaver: play c3_dreamcatcher sc=1.9
+R8.4 -: STATE deadeye 60/62 b0 inc12, dreamweaver 64/66 b0 inc15 | Avalanche Golem 26/74 {mark:15 weak:2 ice:4 vulnerable:1} [Pummel 7], Dwarf Cutthroat 46/52 b5 {dream:3 mark:15 intangible:1} [Throat Cut 11], Deep Delver Hexer 37/37 {dream:3 mark:15} [Blasting Splash 6]
+R8.4 deadeye: play de_piercinground -> e55 sc=36.0
+R8.4 deadeye: play de_ghillie -> eldritch sc=19.5
+R8.4 deadeye: play de_markeddeath sc=17.7
+R8.4 deadeye: play de_spotglass -> e54 sc=3.3
+R8.4 dreamweaver: play dreamsnare -> e53 sc=28.2
+R8.4 dreamweaver: play whispers -> e53 sc=14.9
+R8.4 dreamweaver: play dw2_afterimage -> e53 sc=6.3
+R8.4 dreamweaver: play abyssalward -> ranger sc=2.5
+R8.5 -: STATE deadeye 60/62 b0 inc3, dreamweaver 64/66 b0 inc12 | Dwarf Cutthroat 46/52 {dream:3 mark:35} [Twin Axes 6], Deep Delver Hexer 11/37 {mark:30 weak:2 ice:4 vulnerable:1} [Blasting Splash 6]
+R8.5 deadeye: play de_piercinground -> e54 sc=58.6
+R8.5 deadeye: play de_blastarrow -> e53 sc=254.7
+R8.5 deadeye: pick de_painttarget
+R8.5 dreamweaver: pick dw2_rudeawakening
+R9.5 -: event mine n1 buttons 1 phase event
+R9.5 -: event mine n2 buttons 0 phase event
+R9.5 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R10.1 -: STATE deadeye 48/62 b0 inc16, dreamweaver 51/66 b0 inc0 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 deadeye: play de_ghillie -> ranger sc=23.8
+R10.1 deadeye: play de_tagshot -> e64 sc=15.6
+R10.1 deadeye: play de_markeddeath sc=9.5
+R10.1 dreamweaver: play dw2_rudeawakening -> e64 sc=6.9
+R10.1 dreamweaver: play dw2_afterimage -> e64 sc=2.2
+R10.2 -: STATE deadeye 48/62 b0 inc0, dreamweaver 51/66 b0 inc0 | Vaelor, the Aegis Colossus 314/333 aegis[25,25,25] {mark:12 aegis:25} [Charging (1/2) ]
+R10.2 deadeye: play de_piercinground -> e64 sc=14.9
+R10.2 deadeye: play de_readfield sc=2.3
+R10.2 deadeye: play ar_crouch -> ranger sc=0.6
+R10.2 dreamweaver: play dreamseed sc=3.0
+R10.2 dreamweaver: play dw2_phantomblades -> e64 sc=2.5
+R10.2 dreamweaver: play realitybleeds -> e64 sc=12.1
+R10.2 dreamweaver: play dw2_afterimage -> e64 sc=4.1
+R10.3 -: STATE deadeye 48/62 b0 inc0, dreamweaver 51/66 b0 inc53 | Vaelor, the Aegis Colossus 314/333 aegis[25,25] {aegis:25 burn:3 dream:5 charging:1} [Annihilation Beam 71]
+R10.3 deadeye: play de_signal -> eldritch sc=14.5
+R10.3 deadeye: play de_painttarget -> e64 sc=17.9
+R10.3 deadeye: play de_blastarrow -> e64 sc=51.7
+R10.3 deadeye: play de_overwatch -> eldritch sc=9.7
+R10.3 deadeye: play de_spotglass -> e64 sc=7.6
+R10.3 deadeye: play ar_crouch -> eldritch sc=39.7
+R10.3 deadeye: play ar_loosearrow -> e64 sc=7.2
+R10.3 deadeye: play de_steadyshot -> e64 sc=4.5
+R10.3 dreamweaver: play whispers -> e64 sc=177.3
+R10.3 dreamweaver: play dw2_phantomblades -> e64 sc=19.2
+R10.3 dreamweaver: play dreamsnare -> e64 sc=16.6
+R10.3 dreamweaver: play c3_dreamcatcher sc=1.9
+R10.4 -: STATE deadeye 48/62 b0 inc22, dreamweaver 55/66 b0 inc0 | Vaelor, the Aegis Colossus 248/333 {mark:15 burn:2 vulnerable:1 weak:2 ice:4 dream:4} [Shield Bash 20]
+R10.4 deadeye: play de_piercinground -> e64 sc=33.6
+R10.4 deadeye: play de_tagshot -> e64 sc=17.1
+R10.4 deadeye: play ar_crouch -> ranger sc=14.4
+R10.4 deadeye: play de_finishing -> e64 sc=16.8
+R10.4 dreamweaver: play dw2_hazyshelter -> ranger sc=8.2
+R10.4 dreamweaver: play dw2_hazyshelter -> ranger sc=7.1
+R10.5 -: STATE deadeye 44/62 b0 inc9, dreamweaver 55/66 b0 inc0 | Vaelor, the Aegis Colossus 166/333 b67 {mark:10 burn:5 weak:1 ice:4 dream:7} [Raise Aegis 16]
+R10.5 deadeye: play de_ghillie -> ranger sc=14.5
+R10.5 deadeye: play de_signal -> ranger sc=14.7
+R10.5 deadeye: play de_piercinground -> e64 sc=15.7
+R10.5 deadeye: play de_readfield sc=2.3
+R10.5 dreamweaver: play whispers -> e64 sc=33.1
+R10.5 dreamweaver: play realitybleeds -> e64 sc=7.0
+R10.5 dreamweaver: play dw2_dejavu sc=1.2
+R10.5 dreamweaver: play dreamsnare -> e64 sc=18.9
+R10.6 -: STATE deadeye 47/62 b0 inc0, dreamweaver 58/66 b0 inc0 | Vaelor, the Aegis Colossus 124/333 aegis[25,25,25,25] {burn:4 weak:1 ice:4 dream:2 aegis:19} [Charging (1/2) ]
+R10.6 deadeye: play de_painttarget -> e64 sc=17.9
+R10.6 deadeye: play de_tagshot -> e64 sc=10.0
+R10.6 deadeye: play de_steadyshot -> e64 sc=12.5
+R10.6 dreamweaver: play dw2_phantomblades -> e64 sc=4.6
+R10.6 dreamweaver: play dreamseed sc=2.5
+R10.6 dreamweaver: play dw2_dejavu sc=2.0
+R10.6 dreamweaver: play c3_sweetdreams -> eldritch sc=0.7
+R10.7 -: STATE deadeye 47/62 b0 inc89, dreamweaver 58/66 b0 inc45 | Vaelor, the Aegis Colossus 124/333 aegis[16,25,25,25] {mark:30 burn:3 ice:4 dream:7 aegis:16 charging:1} [Annihilation Beam 99]
+R10.7 deadeye: play ar_crouch -> eldritch sc=24.4
+R10.7 deadeye: play de_tagshot -> e64 sc=14.7
+R10.7 deadeye: play ar_loosearrow -> e64 sc=25.7
+R10.7 deadeye: play de_overwatch -> ranger sc=9.7
+R10.7 deadeye: play de_spotglass -> e64 sc=2.0
+R10.7 deadeye: play de_signal -> eldritch sc=14.0
+R10.7 dreamweaver: play dreamsnare -> e64 sc=70.2
+R10.7 dreamweaver: play dw2_rudeawakening -> e64 sc=15.6
+R10.7 dreamweaver: play dw2_phantomblades -> e64 sc=35.2
+R10.7 dreamweaver: play abyssalward -> ranger sc=16.9
+R10.7 dreamweaver: play dw2_hazyshelter -> ranger sc=14.4
+R10.7 dreamweaver: play realitybleeds -> e64 sc=7.0
+R10.8 -: STATE deadeye DEAD, dreamweaver 49/66 b0 inc32 | Vaelor, the Aegis Colossus 84/333 {mark:45 burn:2 vulnerable:1 weak:2 ice:8} [Shield Bash 20]
+R10.8 dreamweaver: play dreamsnare -> e64 sc=46.6
+R10.8 dreamweaver: play eldritchbite -> e64 sc=15.0
+R10.8 dreamweaver: play dw2_hazyshelter -> eldritch sc=10.5
+R10.8 dreamweaver: play dw2_afterimage -> e64 sc=4.6
+R10.9 -: STATE deadeye DEAD, dreamweaver 30/66 b0 inc9 | Vaelor, the Aegis Colossus 59/333 {mark:45 burn:1 weak:4 ice:12 dream:6} [Raise Aegis 16]
+R10.9 dreamweaver: play realitybleeds -> e64 sc=25.5
+R10.9 dreamweaver: play abyssalward -> eldritch sc=11.7
+R10.9 dreamweaver: play dw2_afterimage -> e64 sc=6.7
+R10.9 dreamweaver: play c3_sweetdreams -> eldritch sc=4.6
+R10.10 -: STATE deadeye DEAD, dreamweaver 30/66 b0 inc0 | Vaelor, the Aegis Colossus 28/333 aegis[25,25,25,25] {mark:22 weak:1 ice:6 dream:4 aegis:25} [Charging (1/2) ]
+R10.10 dreamweaver: play dw2_rudeawakening -> e64 sc=15.5
+R10.10 dreamweaver: play dw2_dejavu sc=1.2
+R10.10 dreamweaver: play dw2_afterimage -> e64 sc=2.8
+R10.10 dreamweaver: play dw2_phantomblades -> e64 sc=1.2
+R10.11 -: STATE deadeye DEAD, dreamweaver 30/66 b0 inc96 | Vaelor, the Aegis Colossus 28/333 aegis[19,25,25,25] {mark:22 ice:6 dream:7 aegis:19 charging:1} [Annihilation Beam 99]
+R10.11 dreamweaver: play dreamsnare -> e64 sc=30.6
+R10.11 dreamweaver: play dw2_phantomblades -> e64 sc=8.4
+R10.11 dreamweaver: play realitybleeds -> e64 sc=6.2
+R10.11 dreamweaver: play dw2_afterimage -> e64 sc=6.5
+R10.11 dreamweaver: play dw2_dejavu sc=2.0
+R10.11 dreamweaver: play dreamseed sc=1.3

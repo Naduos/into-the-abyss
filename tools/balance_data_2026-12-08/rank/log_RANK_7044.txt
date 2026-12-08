@@ -1,0 +1,598 @@
+R1.1 -: STATE acolyte 61/61 b0 inc12, melody 60/60 b0 inc15 | Venus Snapjaw 42/42 {} [Snap 10], Sunpetal Sage 29/29 {overgrown:1} [Sunbeam 10]
+R1.1 acolyte: play eldritchbite -> e22 sc=12.1
+R1.1 acolyte: play tentacleguard sc=8.8
+R1.1 acolyte: play ac2_mutterward -> singer sc=6.5
+R1.1 acolyte: play ac2_festering -> e22 sc=3.3
+R1.1 melody: play sgprelude -> eldritch sc=6.6
+R1.1 melody: play sgsoftchord -> singer sc=6.4
+R1.1 melody: play sgpeptalk -> eldritch sc=5.1
+R1.1 melody: play sgsoftchord -> singer sc=5.0
+R1.1 melody: play sgcue -> eldritch sc=4.7
+R1.1 melody: play sgcleansing -> eldritch sc=1.1
+R1.2 -: STATE acolyte 61/61 b0 inc15, melody 60/60 b0 inc6 | Venus Snapjaw 24/42 {} [Devour 8], Sunpetal Sage 29/29 {overgrown:1} [Solar Flare 4]
+R1.2 acolyte: play corruptstrike -> e22 sc=15.5
+R1.2 acolyte: play ac2_drone -> e22 sc=33.5
+R1.2 acolyte: play tentacleguard sc=6.2
+R1.2 acolyte: play abyssalward -> singer sc=5.6
+R1.2 melody: play sgcue -> eldritch sc=4.7
+R1.3 -: STATE acolyte 61/61 b0 inc6, melody 60/60 b0 inc6 | Sunpetal Sage 29/29 {overgrown:1} [Solar Flare 4]
+R1.3 acolyte: play eldritchbite -> e21 sc=15.6
+R1.3 acolyte: play corruptstrike -> e21 sc=7.5
+R1.3 acolyte: play corruptstrike -> e21 sc=285.7
+R1.3 acolyte: pick ac2_ceaseless
+R1.3 melody: pick sgbacking
+R2.1 -: STATE acolyte 61/61 b0 inc5, melody 60/60 b0 inc3 | Hexroot 37/37 {overgrown:1} [Root Hex ], Moss Mender 33/33 {} [Spore Splash 4]
+R2.1 acolyte: play ac2_ceaseless sc=9.1
+R2.1 acolyte: play ac2_drone -> e30 sc=3.9
+R2.1 acolyte: play tentacleguard sc=3.0
+R2.1 acolyte: play ac2_mutterward -> singer sc=2.6
+R2.1 melody: play sgcue -> eldritch sc=4.7
+R2.1 melody: play sgprelude -> singer sc=0.6
+R2.2 -: STATE acolyte 61/61 b0 inc24, melody 60/60 b0 inc1 | Hexroot 32/37 {overgrown:1} [Strangle 11], Moss Mender 33/33 {} [Cap Bonk 6]
+R2.2 acolyte: play eldritchbite -> e30 sc=11.1
+R2.2 acolyte: play tentacleguard sc=9.2
+R2.2 acolyte: play corruptstrike -> e30 sc=4.7
+R2.2 acolyte: play clarity sc=3.6
+R2.2 melody: play sgwarmsound sc=8.9
+R2.2 melody: play sgcue -> eldritch sc=4.7
+R2.2 melody: play sgcleansing -> singer sc=2.4
+R2.2 melody: play sgpeptalk -> eldritch sc=1.5
+R2.3 -: STATE acolyte 54/61 b0 inc0, melody 60/60 b0 inc0 | Hexroot 12/37 {overgrown:1} [Root Hex ], Moss Mender 33/33 {} [Moss Poultice ]
+R2.3 acolyte: play ac2_festering -> e30 sc=25.8
+R2.3 acolyte: play eldritchbite -> e31 sc=9.1
+R2.3 acolyte: play corruptstrike -> e31 sc=4.1
+R2.3 acolyte: play ac2_drone -> e31 sc=3.8
+R2.3 melody: play sgcue -> eldritch sc=4.7
+R2.3 melody: play sgprelude -> singer sc=0.6
+R2.3 melody: play sghum -> eldritch sc=4.4
+R2.4 -: STATE acolyte 58/61 b0 inc6, melody 60/60 b0 inc3 | Moss Mender 33/33 {} [Spore Splash 4]
+R2.4 acolyte: play tentacleguard sc=8.2
+R2.4 acolyte: play corruptstrike -> e31 sc=6.5
+R2.4 acolyte: play corruptstrike -> e31 sc=4.1
+R2.4 acolyte: play ac2_mutterward -> singer sc=2.6
+R2.4 melody: play sgpeptalk -> eldritch sc=5.1
+R2.4 melody: play sgcue -> eldritch sc=4.7
+R2.4 melody: play sghum -> eldritch sc=3.2
+R2.5 -: STATE acolyte 61/61 b0 inc1, melody 60/60 b0 inc9 | Moss Mender 19/33 {} [Cap Bonk 6]
+R2.5 acolyte: play ac2_festering -> e31 sc=293.2
+R2.5 acolyte: pick thousandeyes
+R2.5 melody: pick sgmetronome
+R3.5 -: event altar n1 buttons 6 phase event
+R3.5 -: event altar n2 buttons 5 phase event
+R4.1 -: STATE acolyte 30/61 b0 inc29, melody 60/60 b0 inc4 | Briar Brute 100/100 {overgrown:1} [Frenzy 8], Dewdrop Lily 46/46 {} [Dew Splash 6]
+R4.1 acolyte: play abyssalward -> eldritch sc=44.7
+R4.1 acolyte: play thousandeyes -> e43 sc=32.0
+R4.1 acolyte: play clarity sc=13.5
+R4.1 acolyte: play ac2_festering -> e43 sc=5.3
+R4.1 melody: play sgwarmsound sc=7.9
+R4.1 melody: play sghum -> eldritch sc=6.4
+R4.1 melody: play sgcue -> eldritch sc=4.7
+R4.1 melody: play sgprelude -> eldritch sc=0.6
+R4.1 melody: play sgcleansing -> eldritch sc=0.6
+R4.2 -: STATE acolyte 34/61 b0 inc4, melody 60/60 b0 inc27 | Briar Brute 93/100 {overgrown:1} [Impaling Thorn 14], Dewdrop Lily 46/46 {} [Dew Splash 6]
+R4.2 acolyte: play ac2_mutterward -> singer sc=9.7
+R4.2 acolyte: play corruptstrike -> e43 sc=8.5
+R4.2 acolyte: play tentacleguard sc=6.4
+R4.2 acolyte: play ac2_drone -> e43 sc=4.8
+R4.2 melody: play sgbacking sc=9.7
+R4.2 melody: play sgmetronome sc=7.9
+R4.2 melody: play sgsoftchord -> singer sc=6.4
+R4.2 melody: play sghum -> eldritch sc=5.0
+R4.2 melody: play sgcue -> eldritch sc=4.7
+R4.2 melody: play sghum -> eldritch sc=3.5
+R4.3 -: STATE acolyte 47/61 b0 inc18, melody 50/60 b0 inc4 | Briar Brute 78/100 {overgrown:1} [Roar 8], Dewdrop Lily 46/46 {} [Dew Splash 6]
+R4.3 acolyte: play eldritchbite -> e43 sc=14.1
+R4.3 acolyte: play ac2_mutterward -> eldritch sc=12.9
+R4.3 acolyte: play corruptstrike -> e43 sc=11.4
+R4.3 acolyte: play thousandeyes -> e42 sc=9.6
+R4.3 melody: play sgwarmsound sc=14.8
+R4.3 melody: play sgpeptalk -> singer sc=5.1
+R4.3 melody: play sgcue -> eldritch sc=4.7
+R4.3 melody: play sghum -> eldritch sc=4.4
+R4.4 -: STATE acolyte 51/61 b0 inc31, melody 50/60 b0 inc0 | Briar Brute 51/100 {overgrown:1 strength:2} [Cleave 18], Dewdrop Lily 46/46 {} [Morning Dew ]
+R4.4 acolyte: play tentacleguard sc=20.8
+R4.4 acolyte: play tentacleguard sc=17.5
+R4.4 acolyte: play corruptstrike -> e43 sc=21.0
+R4.4 acolyte: play ac2_festering -> e43 sc=12.4
+R4.4 acolyte: play abyssalward -> eldritch sc=9.5
+R4.4 melody: play sgbacking sc=11.4
+R4.4 melody: play sgcue -> eldritch sc=4.7
+R4.4 melody: play sghum -> eldritch sc=4.5
+R4.4 melody: play sgprelude -> eldritch sc=3.0
+R4.4 melody: play sghum -> singer sc=3.8
+R4.5 -: STATE acolyte 60/61 b0 inc31, melody 59/60 b0 inc0 | Briar Brute 21/100 {overgrown:1 strength:2} [Cleave 18], Dewdrop Lily 46/46 {} [Dew Mend ]
+R4.5 acolyte: play corruptstrike -> e43 sc=105.7
+R4.5 acolyte: play eldritchbite -> e42 sc=11.9
+R4.5 acolyte: play clarity sc=8.4
+R4.5 acolyte: play ac2_drone -> e42 sc=6.8
+R4.5 melody: play sgpeptalk -> eldritch sc=5.1
+R4.5 melody: play sgcue -> eldritch sc=4.7
+R4.5 melody: play sgcleansing -> eldritch sc=1.6
+R4.5 melody: play sghum -> singer sc=1.1
+R4.6 -: STATE acolyte 60/61 b0 inc4, melody 60/60 b0 inc8 | Dewdrop Lily 46/46 {} [Dew Splash 6]
+R4.6 acolyte: play corruptstrike -> e42 sc=27.7
+R4.6 acolyte: play thousandeyes -> e42 sc=7.4
+R4.6 acolyte: play ac2_festering -> e42 sc=6.3
+R4.6 acolyte: play ac2_mutterward -> singer sc=4.4
+R4.6 melody: play sgcue -> eldritch sc=4.7
+R4.6 melody: play sgprelude -> eldritch sc=3.5
+R4.6 melody: play sghum -> eldritch sc=1.1
+R4.7 -: STATE acolyte 61/61 b0 inc0, melody 60/60 b0 inc0 | Dewdrop Lily 3/46 {} [Morning Dew ]
+R4.7 acolyte: play ac2_drone -> e42 sc=267.9
+R4.7 acolyte: pick lucidterror
+R4.7 melody: pick sgmetronome
+R5.1 -: STATE acolyte 61/61 b0 inc6, melody 60/60 b0 inc6 | Sunpetal Sage 37/37 {overgrown:1} [Solar Flare 5], Bloodbloom Queen 200/200 {} [Bloodroot ]
+R5.1 acolyte: play corruptstrike -> e56 sc=17.8
+R5.1 acolyte: play lucidterror -> e56 sc=10.1
+R5.1 acolyte: play eldritchbite -> e56 sc=37.3
+R5.1 melody: play sgmetronome sc=8.7
+R5.1 melody: play sgcue -> eldritch sc=4.7
+R5.1 melody: play sgprelude -> singer sc=0.6
+R5.1 melody: play sgmetronome sc=8.7
+R5.2 -: STATE acolyte 61/61 b0 inc25, melody 60/60 b0 inc0 | Bloodbloom Queen 200/200 b14 {} [Blood Harvest 25]
+R5.2 acolyte: play corruptstrike -> e55 sc=21.7
+R5.2 acolyte: play thousandeyes -> e55 sc=16.1
+R5.2 acolyte: play ac2_mutterward -> eldritch sc=6.6
+R5.2 acolyte: play abyssalward -> eldritch sc=6.0
+R5.2 melody: play sgcleansing -> eldritch sc=5.7
+R5.2 melody: play sgcue -> eldritch sc=4.7
+R5.2 melody: play sgwarmsound sc=4.2
+R5.2 melody: play sgpeptalk -> eldritch sc=1.5
+R5.3 -: STATE acolyte 61/61 b0 inc0, melody 60/60 b0 inc0 | Bloodbloom Queen 186/200 {} [Royal Seedling ]
+R5.3 acolyte: play clarity sc=22.9
+R5.3 acolyte: play ac2_festering -> e55 sc=12.1
+R5.3 acolyte: play ac2_drone -> e55 sc=8.0
+R5.3 acolyte: play ac2_ceaseless sc=0.6
+R5.3 melody: play sgpeptalk -> eldritch sc=5.1
+R5.3 melody: play sgcue -> eldritch sc=4.7
+R5.3 melody: play sgcleansing -> eldritch sc=1.6
+R5.4 -: STATE acolyte 61/61 b0 inc13, melody 60/60 b0 inc14 | Bloodbloom Queen 163/200 b14 {} [Pollen Burst 13], Sprout 20/20 {c3summon:1} [Nibble 5]
+R5.4 acolyte: play corruptstrike -> e60 sc=47.4
+R5.4 acolyte: play ac2_mutterward -> singer sc=9.7
+R5.4 acolyte: play tentacleguard sc=8.4
+R5.4 acolyte: play abyssalward -> singer sc=5.6
+R5.4 melody: play sgcue -> eldritch sc=4.7
+R5.4 melody: play sgprelude -> singer sc=0.6
+R5.5 -: STATE acolyte 61/61 b0 inc2, melody 60/60 b0 inc2 | Bloodbloom Queen 163/200 {} [Bloodroot ]
+R5.5 melody: play sgcue -> eldritch sc=4.7
+R5.5 melody: play sgcleansing -> singer sc=3.3
+R5.5 melody: play sgpeptalk -> eldritch sc=2.5
+R5.6 -: STATE acolyte 60/61 b0 inc28, melody 60/60 b0 inc0 | Bloodbloom Queen 163/200 b14 {} [Blood Harvest 25]
+R5.6 acolyte: play corruptstrike -> e55 sc=19.0
+R5.6 acolyte: play tentacleguard sc=15.3
+R5.6 acolyte: play eldritchbite -> e55 sc=8.6
+R5.6 acolyte: play ac2_drone -> e55 sc=7.8
+R5.6 melody: play sgsoftchord -> eldritch sc=5.2
+R5.6 melody: play sgcue -> eldritch sc=4.7
+R5.6 melody: play sgprelude -> eldritch sc=4.0
+R5.6 melody: play sghum -> eldritch sc=1.3
+R5.7 -: STATE acolyte 51/61 b0 inc0, melody 60/60 b0 inc0 | Bloodbloom Queen 133/200 {} [Royal Seedling ]
+R5.7 acolyte: play corruptstrike -> e55 sc=26.4
+R5.7 acolyte: play ac2_festering -> e55 sc=11.6
+R5.7 melody: play sgcue -> eldritch sc=3.5
+R5.7 melody: play sgcleansing -> eldritch sc=1.7
+R5.7 melody: play sgpeptalk -> eldritch sc=2.5
+R5.8 -: STATE acolyte 51/61 b0 inc16, melody 60/60 b0 inc8 | Bloodbloom Queen 95/200 b14 {} [Pollen Burst 13], Sprout 20/20 {c3summon:1} [Sap Mend ]
+R5.8 acolyte: play tentacleguard sc=15.1
+R5.8 acolyte: play ac2_drone -> e65 sc=11.0
+R5.8 acolyte: play ac2_mutterward -> singer sc=9.4
+R5.8 acolyte: play abyssalward -> eldritch sc=8.2
+R5.8 acolyte: play ac2_festering -> e65 sc=5.4
+R5.8 melody: play sgbacking sc=5.6
+R5.8 melody: play sgcue -> eldritch sc=3.5
+R5.8 melody: play sgcleansing -> eldritch sc=1.1
+R5.8 melody: play sghum -> eldritch sc=3.8
+R5.9 -: STATE acolyte 60/61 b0 inc2, melody 60/60 b0 inc2 | Bloodbloom Queen 95/200 {} [Bloodroot ], Sprout 12/20 {c3summon:1} [Sap Mend ]
+R5.9 acolyte: play corruptstrike -> e65 sc=40.6
+R5.9 acolyte: play eldritchbite -> e55 sc=12.0
+R5.9 acolyte: play clarity sc=11.9
+R5.9 melody: play sgcue -> eldritch sc=3.0
+R5.9 melody: play sgpeptalk -> eldritch sc=2.5
+R5.9 melody: play sgsoftchord -> singer sc=2.2
+R5.9 melody: play sghum -> eldritch sc=1.1
+R5.10 -: STATE acolyte 60/61 b0 inc33, melody 59/60 b0 inc0 | Bloodbloom Queen 70/200 b14 {} [Blood Harvest 25]
+R5.10 acolyte: play corruptstrike -> e55 sc=18.0
+R5.10 acolyte: play tentacleguard sc=17.2
+R5.10 acolyte: play eldritchbite -> e55 sc=12.0
+R5.10 acolyte: play ac2_mutterward -> eldritch sc=8.6
+R5.10 acolyte: play ac2_festering -> e55 sc=5.4
+R5.10 melody: play sgcleansing -> eldritch sc=5.7
+R5.10 melody: play sgsoftchord -> eldritch sc=5.1
+R5.10 melody: play sgsoftchord -> eldritch sc=4.6
+R5.10 melody: play sgcue -> eldritch sc=3.5
+R5.10 melody: play sgpeptalk -> eldritch sc=2.5
+R5.10 melody: play sghum -> eldritch sc=0.7
+R5.10 melody: play sghum -> singer sc=0.6
+R5.11 -: STATE acolyte 54/61 b0 inc0, melody 60/60 b0 inc0 | Bloodbloom Queen 42/200 {} [Royal Seedling ]
+R5.11 acolyte: play corruptstrike -> e55 sc=30.0
+R5.11 acolyte: play ac2_drone -> e55 sc=9.5
+R5.11 acolyte: play tentacleguard sc=4.2
+R5.11 acolyte: play clarity sc=3.4
+R5.11 melody: play sgcue -> eldritch sc=3.5
+R5.11 melody: play sghum -> eldritch sc=3.2
+R5.11 melody: play sgprelude -> singer sc=0.6
+R5.12 -: STATE acolyte 61/61 b0 inc17, melody 60/60 b0 inc9 | Bloodbloom Queen 3/200 b14 {} [Pollen Burst 13], Sprout 20/20 {c3summon:1} [Leafguard ]
+R5.12 acolyte: play corruptstrike -> e55 sc=376.8
+R5.12 acolyte: pick madoffering
+R5.12 melody: pick sgsmallnote
+R6.12 -: event arena n1 buttons 3 phase event
+R6.1 -: STATE acolyte 61/61 b0 inc46, melody 60/60 b0 inc22 | Venus Snapjaw 55/55 {} [Snap 13], Briarblade 118/118 {overgrown:1} [Thorn Lunge 19], Thornblade 118/118 {} [Whirling Thorns 9]
+R6.1 acolyte: play corruptstrike -> e78 sc=28.0
+R6.1 acolyte: play tentacleguard sc=23.7
+R6.1 acolyte: play madoffering sc=13.1
+R6.1 acolyte: play abyssalward -> singer sc=9.8
+R6.1 acolyte: play clarity sc=6.1
+R6.1 acolyte: play ac2_festering -> e78 sc=4.2
+R6.1 melody: play sgwarmsound sc=18.4
+R6.1 melody: play sgmetronome sc=10.3
+R6.1 melody: play sgsoftchord -> eldritch sc=6.9
+R6.1 melody: play sgcue -> eldritch sc=4.7
+R6.2 -: STATE acolyte 46/61 b0 inc43, melody 54/60 b0 inc21 | Venus Snapjaw 21/55 {} [Thrashing Jaws 6], Briarblade 118/118 {overgrown:1} [Cross Cut 25], Thornblade 118/118 {} [Backstab 21]
+R6.2 acolyte: play thousandeyes -> e78 sc=101.3
+R6.2 acolyte: play eldritchbite -> e78 sc=49.7
+R6.2 acolyte: play ac2_drone -> e76 sc=10.8
+R6.2 acolyte: play ac2_mutterward -> eldritch sc=9.6
+R6.2 melody: play sgbacking sc=17.7
+R6.2 melody: play sgsmallnote -> eldritch sc=10.5
+R6.2 melody: play sgsoftchord -> singer sc=7.3
+R6.2 melody: play sgprelude -> singer sc=5.0
+R6.2 melody: play sgsoftchord -> eldritch sc=5.4
+R6.2 melody: play sgcue -> eldritch sc=4.7
+R6.2 melody: play sgpeptalk -> eldritch sc=3.4
+R6.3 -: STATE acolyte 49/61 b0 inc0, melody 58/60 b0 inc13 | Briarblade 106/118 {overgrown:1} [Vine Parry ], Thornblade 118/118 {} [Venom Thorn 13]
+R6.3 acolyte: play corruptstrike -> e77 sc=7.8
+R6.3 acolyte: play clarity sc=22.5
+R6.3 acolyte: play tentacleguard sc=2.8
+R6.3 acolyte: play ac2_ceaseless sc=0.6
+R6.3 melody: play sgsoftchord -> singer sc=8.1
+R6.3 melody: play sgsoftchord -> singer sc=7.5
+R6.3 melody: play sgcue -> eldritch sc=4.7
+R6.3 melody: play sgmetronome sc=4.7
+R6.3 melody: play sghum -> eldritch sc=4.5
+R6.3 melody: play sghum -> eldritch sc=4.2
+R6.4 -: STATE acolyte 61/61 b0 inc10, melody 57/60 b0 inc40 | Briarblade 106/118 b24 {overgrown:1 strength:1} [Thorn Lunge 19], Thornblade 84/118 {} [Whirling Thorns 9]
+R6.4 acolyte: play ac2_mutterward -> singer sc=18.7
+R6.4 acolyte: play eldritchbite -> e77 sc=13.5
+R6.4 acolyte: play ac2_drone -> e77 sc=8.8
+R6.4 acolyte: play ac2_festering -> e77 sc=5.2
+R6.4 melody: play sgsoftchord -> singer sc=10.9
+R6.4 melody: play sgprelude -> singer sc=8.5
+R6.4 melody: play sgwarmsound sc=17.6
+R6.4 melody: play sgcue -> eldritch sc=4.7
+R6.4 melody: play sghum -> singer sc=3.4
+R6.5 -: STATE acolyte 57/61 b0 inc48, melody 47/60 b0 inc23 | Venus Snapjaw 28/55 {} [Devour 11], Briarblade 106/118 {overgrown:1 strength:1} [Cross Cut 25], Thornblade 50/118 {} [Backstab 21]
+R6.5 acolyte: play corruptstrike -> e78 sc=92.9
+R6.5 acolyte: play tentacleguard sc=25.7
+R6.5 acolyte: play tentacleguard sc=14.6
+R6.5 acolyte: play abyssalward -> singer sc=13.0
+R6.5 acolyte: play clarity sc=7.0
+R6.5 acolyte: play ac2_festering -> e76 sc=5.2
+R6.5 melody: play sgbacking sc=11.4
+R6.5 melody: play sgsoftchord -> singer sc=8.6
+R6.5 melody: play sgsoftchord -> singer sc=7.5
+R6.5 melody: play sgcue -> eldritch sc=4.7
+R6.5 melody: play sghum -> singer sc=4.0
+R6.6 -: STATE acolyte 49/61 b0 inc0, melody 56/60 b0 inc14 | Briarblade 99/118 {overgrown:1 strength:1} [Vine Parry ], Thornblade 50/118 {} [Venom Thorn 13]
+R6.6 melody: play sgsmallnote -> eldritch sc=9.1
+R6.6 melody: play sgsoftchord -> singer sc=8.4
+R6.6 melody: play sgprelude -> singer sc=7.1
+R6.6 melody: play sgpeptalk -> eldritch sc=5.1
+R6.6 melody: play sgcue -> eldritch sc=4.7
+R6.6 melody: play sghum -> singer sc=4.0
+R6.6 melody: play sghum -> eldritch sc=3.7
+R6.7 -: STATE acolyte 61/61 b0 inc11, melody 56/60 b0 inc44 | Briarblade 99/118 b24 {overgrown:1 strength:2} [Thorn Lunge 19], Thornblade 50/118 {} [Whirling Thorns 9]
+R6.7 acolyte: play corruptstrike -> e77 sc=30.2
+R6.7 acolyte: play ac2_drone -> e77 sc=69.2
+R6.7 acolyte: play ac2_mutterward -> singer sc=15.5
+R6.7 acolyte: play madoffering sc=3.0
+R6.7 acolyte: play thousandeyes -> e76 sc=22.1
+R6.7 melody: play sgwarmsound sc=11.3
+R6.7 melody: play sgsoftchord -> singer sc=7.9
+R6.7 melody: play sgcue -> eldritch sc=4.7
+R6.7 melody: play sghum -> singer sc=3.9
+R6.8 -: STATE acolyte 61/61 b0 inc58, melody 57/60 b0 inc0 | Venus Snapjaw 28/55 {} [Thrashing Jaws 6], Briarblade 99/118 {overgrown:1 strength:4} [Cross Cut 25]
+R6.8 acolyte: play abyssalward -> eldritch sc=33.0
+R6.8 acolyte: play corruptstrike -> e78 sc=24.2
+R6.8 acolyte: play ac2_drone -> e78 sc=74.4
+R6.8 acolyte: play ac2_mutterward -> eldritch sc=10.2
+R6.8 acolyte: play eldritchbite -> e76 sc=9.6
+R6.8 melody: play sgsoftchord -> eldritch sc=6.7
+R6.8 melody: play sgsoftchord -> eldritch sc=6.0
+R6.8 melody: play sgcue -> eldritch sc=4.7
+R6.8 melody: play sghum -> singer sc=3.2
+R6.8 melody: play sgcleansing -> eldritch sc=1.6
+R6.8 melody: play sgprelude -> eldritch sc=3.9
+R6.8 melody: play sgpeptalk -> eldritch sc=4.6
+R6.9 -: STATE acolyte 42/61 b0 inc0, melody 60/60 b0 inc25 | Briarblade 86/118 {overgrown:1 strength:2} [Vine Parry ], Thornblade 59/118 {} [Backstab 21]
+R6.9 melody: play sgprelude -> singer sc=8.2
+R6.9 melody: play sghum -> eldritch sc=5.3
+R6.9 melody: play sgpeptalk -> eldritch sc=5.1
+R6.9 melody: play sghum -> eldritch sc=5.0
+R6.9 melody: play sghum -> eldritch sc=4.7
+R6.9 melody: play sgcue -> eldritch sc=4.7
+R6.9 melody: play sgcleansing -> eldritch sc=0.6
+R6.10 -: STATE acolyte 54/61 b0 inc53, melody 39/60 b0 inc19 | Briarblade 86/118 b24 {overgrown:1 strength:3} [Thorn Lunge 19], Thornblade 59/118 {} [Venom Thorn 13]
+R6.10 acolyte: play thousandeyes -> e76 sc=122.7
+R6.10 acolyte: play ac2_festering -> e77 sc=41.8
+R6.10 acolyte: play tentacleguard sc=26.2
+R6.10 acolyte: play clarity sc=14.0
+R6.10 acolyte: play lucidterror -> e77 sc=15.5
+R6.10 melody: play sgwarmsound sc=21.2
+R6.10 melody: play sgsmallnote -> singer sc=10.9
+R6.10 melody: play sgsoftchord -> singer sc=8.0
+R6.10 melody: play sgcue -> eldritch sc=4.7
+R6.10 melody: play sgsoftchord -> eldritch sc=2.6
+R6.11 -: STATE acolyte 57/61 b0 inc66, melody 47/60 b0 inc0 | Venus Snapjaw 28/55 {} [Snap 13], Briarblade 86/118 {overgrown:1 strength:5} [Cross Cut 25]
+R6.11 acolyte: play corruptstrike -> e78 sc=132.0
+R6.11 acolyte: play tentacleguard sc=46.5
+R6.11 acolyte: play tentacleguard sc=17.7
+R6.11 acolyte: play ac2_drone -> e76 sc=8.8
+R6.11 acolyte: play ac2_mutterward -> eldritch sc=8.1
+R6.11 melody: play sgsoftchord -> eldritch sc=5.6
+R6.11 melody: play sgpeptalk -> eldritch sc=5.1
+R6.11 melody: play sgsoftchord -> eldritch sc=5.1
+R6.11 melody: play sghum -> singer sc=4.9
+R6.11 melody: play sgcue -> eldritch sc=4.7
+R6.11 melody: play sghum -> singer sc=4.6
+R6.12 -: STATE acolyte 48/61 b0 inc12, melody 55/60 b0 inc12 | Briarblade 76/118 {overgrown:1 strength:3} [Vine Parry ], Thornblade 59/118 {} [Whirling Thorns 9]
+R6.12 melody: play sgwarmsound sc=18.7
+R6.12 melody: play sgbacking sc=12.2
+R6.12 melody: play sgsoftchord -> eldritch sc=5.1
+R6.12 melody: play sgcue -> eldritch sc=4.7
+R6.12 melody: play sghum -> eldritch sc=2.9
+R6.13 -: STATE acolyte 56/61 b0 inc0, melody 59/60 b0 inc69 | Briarblade 76/118 b24 {overgrown:1 strength:4} [Thorn Lunge 19], Thornblade 59/118 {} [Backstab 21]
+R6.13 acolyte: play corruptstrike -> e77 sc=32.2
+R6.13 acolyte: play ac2_festering -> e77 sc=155.9
+R6.13 acolyte: play eldritchbite -> e76 sc=6.4
+R6.13 acolyte: play lucidterror -> e76 sc=2.8
+R6.13 melody: play sgwarmsound sc=20.7
+R6.13 melody: play sgpeptalk -> eldritch sc=5.1
+R6.13 melody: play sgcue -> eldritch sc=4.7
+R6.13 melody: play sgsmallnote -> eldritch sc=4.2
+R6.14 -: STATE acolyte 61/61 b0 inc69, melody 23/60 b0 inc0 | Venus Snapjaw 28/55 {} [Devour 11], Briarblade 70/118 {overgrown:1 strength:6} [Cross Cut 25]
+R6.14 acolyte: play corruptstrike -> e78 sc=133.5
+R6.14 acolyte: play abyssalward -> eldritch sc=26.4
+R6.14 acolyte: play ac2_mutterward -> eldritch sc=16.9
+R6.14 acolyte: play ac2_drone -> e76 sc=9.8
+R6.14 acolyte: play ac2_festering -> e76 sc=6.2
+R6.14 melody: play sgsoftchord -> eldritch sc=8.1
+R6.14 melody: play sghum -> singer sc=7.6
+R6.14 melody: play sgsoftchord -> eldritch sc=6.9
+R6.14 melody: play sghum -> singer sc=6.8
+R6.14 melody: play sgprelude -> eldritch sc=4.9
+R6.14 melody: play sgsoftchord -> eldritch sc=5.3
+R6.14 melody: play sgcue -> eldritch sc=4.7
+R6.15 -: STATE acolyte 41/61 b0 inc0, melody 31/60 b0 inc18 | Briarblade 35/118 {overgrown:1 strength:4} [Vine Parry ], Thornblade 59/118 {} [Venom Thorn 13]
+R6.15 melody: play sgbacking sc=23.5
+R6.15 melody: play sgsmallnote -> singer sc=13.2
+R6.15 melody: play sghum -> singer sc=5.9
+R6.15 melody: play sgcue -> eldritch sc=4.7
+R6.15 melody: play sgpeptalk -> eldritch sc=1.5
+R6.16 -: STATE acolyte 46/61 b0 inc14, melody 38/60 b0 inc61 | Briarblade 35/118 b24 {overgrown:1 strength:5} [Thorn Lunge 19], Thornblade 59/118 {} [Whirling Thorns 9]
+R6.16 acolyte: play tentacleguard sc=21.0
+R6.16 acolyte: play tentacleguard sc=10.7
+R6.16 acolyte: play lucidterror -> e77 sc=8.5
+R6.16 acolyte: play clarity sc=2.2
+R6.16 acolyte: play madoffering sc=3.0
+R6.16 acolyte: play eldritchbite -> e77 sc=10.6
+R6.16 melody: play sgwarmsound sc=6.4
+R6.16 melody: play sgsoftchord -> singer sc=11.5
+R6.16 melody: play sgsoftchord -> singer sc=19.9
+R6.16 melody: play sgsoftchord -> singer sc=32.7
+R6.16 melody: play sghum -> singer sc=20.0
+R6.16 melody: play sgcue -> eldritch sc=4.7
+R6.17 -: STATE acolyte 54/61 b0 inc76, melody 8/60 b0 inc32 | Venus Snapjaw 28/55 {} [Snap 13], Briarblade 35/118 {overgrown:1 strength:5} [Cross Cut 25], Thornblade 25/118 {} [Backstab 21]
+R6.17 acolyte: play corruptstrike -> e77 sc=151.8
+R6.17 acolyte: play eldritchbite -> e78 sc=13.0
+R6.17 acolyte: play tentacleguard sc=9.1
+R6.17 acolyte: play ac2_mutterward -> eldritch sc=12.7
+R6.17 acolyte: play ac2_festering -> e78 sc=6.2
+R6.17 melody: play sgbacking sc=35.1
+R6.17 melody: play sgwarmsound sc=33.0
+R6.17 melody: play sgprelude -> eldritch sc=14.1
+R6.17 melody: play sghum -> singer sc=10.8
+R6.17 melody: play sghum -> singer sc=8.2
+R6.17 melody: play sgcue -> eldritch sc=4.7
+R6.18 -: STATE acolyte 10/61 b0 inc20, melody 21/60 b0 inc0 | Venus Snapjaw 6/55 {} [Snap 13], Briarblade 35/118 {overgrown:1 strength:7} [Vine Parry ]
+R6.18 melody: play sgsmallnote -> eldritch sc=34.2
+R6.18 melody: play sgsoftchord -> eldritch sc=27.2
+R6.18 melody: play sgsoftchord -> eldritch sc=21.1
+R6.18 melody: play sghum -> eldritch sc=13.5
+R6.18 melody: play sgcue -> eldritch sc=4.7
+R6.18 melody: play sgcleansing -> eldritch sc=1.1
+R6.18 melody: play sgsoftchord -> eldritch sc=11.0
+R6.19 -: STATE acolyte 21/61 b0 inc70, melody 21/60 b0 inc46 | Venus Snapjaw 6/55 {} [Thrashing Jaws 6], Briarblade 35/118 b24 {overgrown:1 strength:6} [Thorn Lunge 19], Thornblade 59/118 {} [Venom Thorn 13]
+R6.19 acolyte: play thousandeyes -> e78 sc=63.7
+R6.19 acolyte: play corruptstrike -> e78 sc=49.4
+R6.19 acolyte: play abyssalward -> singer sc=21.2
+R6.19 acolyte: play clarity sc=15.1
+R6.19 melody: play sgwarmsound sc=68.3
+R6.19 melody: play sgsoftchord -> eldritch sc=30.1
+R6.19 melody: play sgsoftchord -> eldritch sc=24.6
+R6.19 melody: play sghum -> singer sc=14.8
+R6.19 melody: play sgcue -> eldritch sc=4.7
+R6.20 -: STATE acolyte 11/61 b0 inc77, melody 14/60 b0 inc16 | Briarblade 30/118 {overgrown:1 strength:6} [Cross Cut 25], Thornblade 59/118 {} [Whirling Thorns 9]
+R6.20 acolyte: play ac2_mutterward -> singer sc=44.5
+R6.20 acolyte: play corruptstrike -> e76 sc=25.7
+R6.20 acolyte: play ac2_drone -> e76 sc=73.1
+R6.20 acolyte: play tentacleguard sc=65.1
+R6.20 acolyte: play ac2_festering -> e77 sc=6.2
+R6.20 melody: play sgbacking sc=49.8
+R6.20 melody: play sgsmallnote -> singer sc=19.9
+R6.20 melody: play sgsoftchord -> eldritch sc=11.4
+R6.20 melody: play sgprelude -> singer sc=9.5
+R6.20 melody: play sghum -> eldritch sc=8.2
+R6.20 melody: play sghum -> eldritch sc=5.8
+R6.20 melody: play sgcue -> eldritch sc=4.7
+R6.21 -: STATE acolyte 28/61 b0 inc0, melody 25/60 b0 inc38 | Thornblade 51/118 {strength:2} [Backstab 21]
+R6.21 melody: play sgbacking sc=35.7
+R6.21 melody: play sgsoftchord -> singer sc=36.4
+R6.21 melody: play sgprelude -> singer sc=22.0
+R6.21 melody: play sgsoftchord -> singer sc=21.7
+R6.21 melody: play sghum -> singer sc=9.9
+R6.21 melody: play sgcue -> eldritch sc=4.7
+R6.21 melody: play sgcleansing -> singer sc=1.1
+R6.22 -: STATE acolyte 33/61 b0 inc22, melody 21/60 b0 inc22 | Venus Snapjaw 28/55 {} [Snap 13], Briarblade 59/118 {} [Vine Parry ], Thornblade 51/118 {} [Venom Thorn 13]
+R6.22 acolyte: play corruptstrike -> e78 sc=116.5
+R6.22 acolyte: play abyssalward -> singer sc=45.3
+R6.22 acolyte: play eldritchbite -> e76 sc=10.6
+R6.22 acolyte: play tentacleguard sc=4.1
+R6.22 melody: play sgsmallnote -> singer sc=23.7
+R6.22 melody: play sgsoftchord -> singer sc=13.1
+R6.22 melody: play sghum -> singer sc=7.0
+R6.22 melody: play sghum -> singer sc=6.3
+R6.22 melody: play sgcue -> eldritch sc=4.7
+R6.22 melody: play sgpeptalk -> eldritch sc=2.0
+R6.23 -: STATE acolyte 37/61 b0 inc49, melody 34/60 b0 inc34 | Briarblade 45/118 b19 {strength:1} [Thorn Lunge 19], Thornblade 51/118 {} [Whirling Thorns 9]
+R6.23 acolyte: play ac2_mutterward -> singer sc=46.7
+R6.23 acolyte: play corruptstrike -> e77 sc=27.2
+R6.23 acolyte: play clarity sc=10.0
+R6.23 acolyte: play ac2_drone -> e77 sc=11.4
+R6.23 acolyte: play abyssalward -> singer sc=29.7
+R6.23 melody: play sgwarmsound sc=43.4
+R6.23 melody: play sgsoftchord -> eldritch sc=29.3
+R6.23 melody: play sghum -> eldritch sc=18.5
+R6.23 melody: play sghum -> eldritch sc=13.9
+R6.23 melody: play sgcue -> eldritch sc=4.7
+R6.23 melody: play sgcleansing -> singer sc=3.9
+R6.23 melody: play sghum -> eldritch sc=9.5
+R6.24 -: STATE acolyte 19/61 b0 inc44, melody 31/60 b0 inc36 | Briarblade 45/118 {strength:1} [Cross Cut 25], Thornblade 10/118 {} [Backstab 21]
+R6.24 acolyte: play corruptstrike -> e77 sc=194.7
+R6.24 acolyte: play tentacleguard -> e76 sc=15.7
+R6.24 acolyte: play tentacleguard -> e76 sc=480.9
+R6.24 acolyte: pick ac2_choir
+R6.24 melody: pick sgcounterpoint
+R8.1 -: STATE acolyte 45/61 b0 inc28, melody 49/60 b0 inc14 | Thornhide Bush 68/68 {} [Prickle 10], Venus Snapjaw 65/65 {overgrown:1} [Snap 17], Hexroot 45/45 {} [Hex Splash 7]
+R8.1 acolyte: play tentacleguard -> e109 sc=19.1
+R8.1 acolyte: play ac2_mutterward -> eldritch sc=12.3
+R8.1 acolyte: play ac2_drone -> e109 sc=10.1
+R8.1 acolyte: play ac2_choir sc=9.9
+R8.1 melody: play sgbacking sc=18.8
+R8.1 melody: play sgsmallnote -> eldritch sc=9.5
+R8.1 melody: play sgsoftchord -> singer sc=7.8
+R8.1 melody: play sgsoftchord -> eldritch sc=5.7
+R8.1 melody: play sgcue -> eldritch sc=4.7
+R8.1 melody: play sghum -> singer sc=3.0
+R8.2 -: STATE acolyte 46/61 b0 inc0, melody 53/60 b0 inc18 | Thornhide Bush 68/68 {} [Spiked Shell ], Venus Snapjaw 38/65 {overgrown:1} [Devour 14], Hexroot 45/45 {} [Root Hex ]
+R8.2 acolyte: play corruptstrike -> e109 sc=25.8
+R8.2 acolyte: play corruptstrike -> e109 sc=70.7
+R8.2 acolyte: play tentacleguard -> e111 sc=11.7
+R8.2 melody: play sgcounterpoint -> e110 sc=17.1
+R8.2 melody: play sgmetronome sc=9.5
+R8.2 melody: play sghum -> eldritch sc=4.7
+R8.2 melody: play sgcue -> eldritch sc=4.7
+R8.2 melody: play sghum -> singer sc=3.9
+R8.3 -: STATE acolyte 54/61 b0 inc0, melody 57/60 b0 inc10 | Thornhide Bush 60/68 b12 {burn:5 vulnerable:1} [Spiked Shell ], Hexroot 24/45 {} [Sap Drain 10]
+R8.3 melody: play sgwarmsound sc=5.8
+R8.3 melody: play sgcue -> eldritch sc=4.7
+R8.3 melody: play sgcleansing -> singer sc=4.0
+R8.3 melody: play sgmetronome sc=3.8
+R8.4 -: STATE acolyte 54/61 b0 inc23, melody 55/60 b0 inc4 | Thornhide Bush 53/68 b12 {burn:4} [Thorn Ram 14], Hexroot 24/45 {} [Hex Splash 7]
+R8.4 acolyte: play eldritchbite -> e111 sc=14.6
+R8.4 acolyte: play ac2_festering -> e111 sc=54.5
+R8.4 acolyte: play clarity sc=7.4
+R8.4 acolyte: play thousandeyes -> e110 sc=9.3
+R8.4 melody: play sgcounterpoint -> e110 sc=14.4
+R8.4 melody: play sgsmallnote -> eldritch sc=8.1
+R8.4 melody: play sgcue -> eldritch sc=4.7
+R8.4 melody: play sghum -> singer sc=4.3
+R8.4 melody: play sgsoftchord -> eldritch sc=3.5
+R8.4 melody: play sgprelude -> eldritch sc=1.0
+R8.5 -: STATE acolyte 61/61 b0 inc16, melody 59/60 b0 inc0 | Thornhide Bush 40/68 {burn:9 vulnerable:2 ice:4} [Spiked Shell ], Venus Snapjaw 33/65 {} [Thrashing Jaws 7]
+R8.5 acolyte: play corruptstrike -> e109 sc=77.9
+R8.5 acolyte: play tentacleguard -> e110 sc=18.0
+R8.5 acolyte: play eldritchbite -> e110 sc=260.3
+R8.5 acolyte: pick ac2_hollowhymn
+R8.5 melody: skip reward sglullaby,sgtempo,sggracenote
+R9.5 -: event anomaly n1 buttons 1 phase event
+R9.5 -: event anomaly n2 buttons 62 phase event
+R9.5 -: event anomaly n3 buttons 62 phase event
+R9.5 -: event anomaly n4 buttons 61 phase event
+R9.5 -: event anomaly n5 buttons 61 phase event
+R9.5 -: event anomaly n6 buttons 60 phase event
+R9.5 -: event anomaly n7 buttons 60 phase event
+R9.5 -: event anomaly n8 buttons 59 phase event
+R9.5 -: event anomaly n9 buttons 59 phase event
+R9.5 -: event anomaly n10 buttons 58 phase event
+R9.5 -: event anomaly n11 buttons 58 phase event
+R9.5 -: event anomaly n12 buttons 58 phase event
+R9.5 -: event anomaly n13 buttons 56 phase event
+R9.5 -: event anomaly n14 buttons 56 phase event
+R9.5 -: event anomaly n15 buttons 56 phase event
+R9.5 -: event anomaly n16 buttons 57 phase event
+R9.5 -: event anomaly n17 buttons 57 phase event
+R9.5 -: event anomaly n18 buttons 57 phase event
+R9.5 -: event anomaly n19 buttons 57 phase event
+R9.5 -: event anomaly n20 buttons 56 phase event
+R9.5 -: event anomaly n21 buttons 55 phase event
+R9.5 -: event anomaly n22 buttons 55 phase event
+R9.5 -: event anomaly n23 buttons 40 phase event
+R9.5 -: event anomaly n24 buttons 24 phase event
+R9.5 -: event anomaly n25 buttons 24 phase event
+R9.5 -: event anomaly n26 buttons 24 phase event
+R9.5 -: event anomaly n27 buttons 24 phase event
+R9.5 -: event anomaly n28 buttons 23 phase event
+R9.5 -: event anomaly n29 buttons 22 phase event
+R9.5 -: event anomaly n30 buttons 21 phase event
+R9.5 -: event anomaly n31 buttons 21 phase event
+R9.5 -: event anomaly n32 buttons 20 phase event
+R9.5 -: event anomaly n33 buttons 20 phase event
+R9.5 -: event anomaly n34 buttons 20 phase event
+R9.5 -: event anomaly n35 buttons 20 phase event
+R9.5 -: event anomaly n36 buttons 18 phase event
+R9.5 -: event anomaly n37 buttons 18 phase event
+R9.5 -: event anomaly n38 buttons 18 phase event
+R9.5 -: event anomaly n39 buttons 18 phase event
+R9.5 -: event anomaly n40 buttons 18 phase event
+R10.1 -: STATE acolyte 59/61 b0 inc0, melody 59/60 b0 inc30 | Thornhide Bush 78/78 {} [Bramble Taunt ], Morrgan the Shapeshifter 338/338 {overgrown:1} [Flanking Pounce 8]
+R10.1 acolyte: play tentaclelash sc=18.0
+R10.1 acolyte: play tentacleguard -> e120 sc=15.3
+R10.1 acolyte: play eldritchbite -> e120 sc=9.7
+R10.1 acolyte: play abyssalward -> singer sc=9.5
+R10.1 melody: play sgsoftchord -> singer sc=7.0
+R10.1 melody: play sglullaby -> singer sc=6.2
+R10.1 melody: play sgcue -> eldritch sc=2.7
+R10.2 -: STATE acolyte 59/61 b0 inc13, melody 49/60 b0 inc30 | Thornhide Bush 46/78 b8 {etaunt:1} [Thorn Ram 13], Morrgan the Shapeshifter 308/338 {overgrown:1} [Flanking Pounce 8]
+R10.2 acolyte: play corruptstrike -> e121 sc=29.8
+R10.2 acolyte: play ac2_festering -> e121 sc=5.9
+R10.2 acolyte: play ac2_festering -> e121 sc=37.6
+R10.2 melody: play sgbacking sc=11.8
+R10.3 -: STATE acolyte 56/61 b0 inc0, melody 27/60 b0 inc38 | Morrgan (Hawk) 308/338 {overgrown:1 shifting:1 strength:3} [Diving Talons 12]
+R10.3 melody: play sglullaby -> singer sc=20.9
+R10.3 melody: play sgprelude -> singer sc=24.2
+R10.3 melody: play sgsoftchord -> singer sc=29.2
+R10.3 melody: play sghum -> singer sc=11.6
+R10.3 melody: play sgcue -> eldritch sc=2.7
+R10.4 -: STATE acolyte 56/61 b0 inc0, melody 14/60 b0 inc42 | Morrgan (Hawk) 308/338 {overgrown:1 strength:3} [Diving Talons 12]
+R10.4 acolyte: play madwhisper -> e120 sc=17.7
+R10.4 acolyte: play tentacleguard -> e120 sc=22.8
+R10.4 acolyte: play ac2_mutterward -> singer sc=9.1
+R10.4 acolyte: play ac2_choir sc=0.5
+R10.4 melody: play sgbacking sc=26.7
+R10.4 melody: play sglullaby -> singer sc=19.4
+R10.5 -: STATE acolyte 61/61 b0 inc38, melody 7/60 b0 inc0 | Morrgan (Bear) 334/338 b28 {overgrown:1 strength:3 shifting:1} [Maul 24]
+R10.5 acolyte: play eldritchbite -> e120 sc=9.3
+R10.5 acolyte: play ac2_festering -> e120 sc=3.8
+R10.5 melody: play sghum -> singer sc=16.5
+R10.5 melody: play sglullaby -> eldritch sc=5.1
+R10.5 melody: play sgsoftchord -> eldritch sc=4.3
+R10.5 melody: play sgcleansing -> singer sc=2.6
+R10.5 melody: play sgbacking sc=10.2
+R10.5 melody: play sgcue -> eldritch sc=1.5
+R10.6 -: STATE acolyte 37/61 b0 inc38, melody 16/60 b0 inc0 | Morrgan (Bear) 334/338 b35 {overgrown:1 strength:3} [Maul 24]
+R10.6 melody: play sgsoftchord -> eldritch sc=24.2
+R10.6 melody: play sglullaby -> eldritch sc=17.3
+R10.6 melody: play sghum -> eldritch sc=2.1
+R10.7 -: STATE acolyte 17/61 b0 inc29, melody 16/60 b0 inc19 | Morrgan (Serpent) 334/338 b35 {overgrown:1 strength:3 shifting:1} [Venom Fang 10]
+R10.7 acolyte: play ac2_mutterward -> singer sc=40.4
+R10.7 acolyte: play madwhisper -> e120 sc=39.0
+R10.7 acolyte: play tentacleguard -> e120 sc=29.2
+R10.7 acolyte: play tentacleguard -> e120 sc=22.7
+R10.7 acolyte: play ac2_festering -> e120 sc=13.3
+R10.7 melody: play sgsoftchord -> eldritch sc=19.9
+R10.7 melody: play sglullaby -> eldritch sc=14.1
+R10.7 melody: play sgcounterpoint -> e120 sc=12.4
+R10.7 melody: play sghum -> singer sc=11.4
+R10.7 melody: play sgcue -> eldritch sc=2.7
+R10.8 -: STATE acolyte 16/61 b0 inc31, melody 11/60 b0 inc21 | Morrgan (Serpent) 295/338 {overgrown:1 strength:3 vulnerable:2 burn:5} [Venom Fang 10]
+R10.8 acolyte: play corruptstrike -> e120 sc=23.8

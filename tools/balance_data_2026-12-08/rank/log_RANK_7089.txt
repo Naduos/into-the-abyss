@@ -1,0 +1,250 @@
+R1.1 -: STATE assassin 60/60 b0 inc26, tidecaller 66/66 b0 inc0 | Bramblefist Vine 52/52 {} [Twin Lash 6], Venus Snapjaw 41/41 {} [Snap 10]
+R1.1 assassin: play fade sc=38.3
+R1.1 tidecaller: play undertow -> e21 sc=6.8
+R1.1 tidecaller: play undertow -> e21 sc=6.7
+R1.2 -: STATE assassin 60/60 b0 inc26, tidecaller 66/66 b0 inc0 | Bramblefist Vine 42/52 {} [Twin Lash 6], Venus Snapjaw 41/41 {} [Snap 10]
+R1.2 assassin: play shadowstep sc=39.7
+R1.2 assassin: play sq_feint sc=0.7
+R1.2 tidecaller: play eldritchbite -> e21 sc=10.0
+R1.2 tidecaller: play summonspawn sc=4.5
+R1.2 tidecaller: play summonspawn sc=4.0
+R1.2 tidecaller: play brineshield -> eldritch sc=0.9
+R1.3 -: STATE assassin 60/60 b0 inc24, tidecaller 66/66 b0 inc0 | Bramblefist Vine 18/52 {} [Twin Lash 6], Venus Snapjaw 41/41 {} [Thrashing Jaws 4]
+R1.3 assassin: play fade sc=35.2
+R1.3 assassin: play throatslit -> e21 sc=47.0
+R1.3 tidecaller: play undertow -> e22 sc=11.4
+R1.3 tidecaller: play undertow -> e22 sc=11.4
+R1.3 tidecaller: play summonspawn sc=4.5
+R1.3 tidecaller: play brineshield -> assassin sc=0.9
+R1.4 -: STATE assassin 60/60 b0 inc13, tidecaller 66/66 b0 inc0 | Venus Snapjaw 2/41 {} [Snap 10]
+R1.4 assassin: play sq_t_stab sc=301.3
+R1.4 assassin: pick sq_cadence
+R1.4 tidecaller: pick deepcurrent
+R2.4 assassin: upgrade sq_cadence
+R2.4 tidecaller: upgrade deepcurrent
+R3.4 -: event forge n1 buttons 1 phase event
+R3.4 -: event forge n2 buttons 21 phase event
+R3.4 -: event forge n3 buttons 21 phase event
+R3.4 -: event forge n4 buttons 20 phase event
+R3.4 -: event forge n5 buttons 20 phase event
+R3.4 -: event forge n6 buttons 19 phase event
+R3.4 -: event forge n7 buttons 19 phase event
+R3.4 -: event forge n8 buttons 19 phase event
+R3.4 -: event forge n9 buttons 19 phase event
+R3.4 -: event forge n10 buttons 19 phase event
+R3.4 -: event forge n11 buttons 18 phase event
+R3.4 -: event forge n12 buttons 17 phase event
+R3.4 -: event forge n13 buttons 17 phase event
+R3.4 -: event forge n14 buttons 17 phase event
+R3.4 -: event forge n15 buttons 16 phase event
+R3.4 -: event forge n16 buttons 14 phase event
+R3.4 -: event forge n17 buttons 13 phase event
+R3.4 -: event forge n18 buttons 11 phase event
+R3.4 -: event forge n19 buttons 11 phase event
+R3.4 -: event forge n20 buttons 10 phase event
+R3.4 -: event forge n21 buttons 10 phase event
+R3.4 -: event forge n22 buttons 9 phase event
+R3.4 -: event forge n23 buttons 9 phase event
+R3.4 -: event forge n24 buttons 8 phase event
+R3.4 -: event forge n25 buttons 8 phase event
+R3.4 -: event forge n26 buttons 6 phase event
+R3.4 -: event forge n27 buttons 6 phase event
+R3.4 -: event forge n28 buttons 6 phase event
+R3.4 -: event forge n29 buttons 6 phase event
+R3.4 -: event forge n30 buttons 6 phase event
+R3.4 -: event forge n31 buttons 4 phase event
+R3.4 -: event forge n32 buttons 3 phase event
+R3.4 -: event forge n33 buttons 1 phase event
+R3.4 -: event forge n34 buttons 0 phase event
+R3.4 -: event fallback {"t":"evclick","k":"leave"} pend null
+R4.1 -: STATE assassin 60/60 b0 inc16, tidecaller 66/66 b0 inc14 | Venus Snapjaw 63/63 {} [Snap 14], Pinecone Sniper 44/44 {} [Needle Pierce 12]
+R4.1 assassin: play fade sc=24.5
+R4.1 tidecaller: play brineshield -> eldritch sc=9.7
+R4.1 tidecaller: play eldritchbite -> e32 sc=7.8
+R4.1 tidecaller: play undertow -> e32 sc=5.6
+R4.1 tidecaller: play undertow -> e32 sc=5.6
+R4.2 -: STATE assassin 60/60 b0 inc0, tidecaller 58/66 b0 inc15 | Venus Snapjaw 43/63 {} [Digest ], Pinecone Sniper 44/44 {} [Pinecone Shot 13]
+R4.2 assassin: play nightblade -> e31 sc=10.6
+R4.2 assassin: play sq_cadence sc=10.2
+R4.2 assassin: play throatslit -> e32 sc=9.3
+R4.2 assassin: play shadowstep sc=7.7
+R4.2 assassin: play quickexec sc=5.0
+R4.2 tidecaller: play brineshield -> eldritch sc=10.6
+R4.2 tidecaller: play abyssalward -> eldritch sc=7.7
+R4.2 tidecaller: play summonspawn sc=2.8
+R4.2 tidecaller: play summonspawn sc=2.8
+R4.2 tidecaller: play abyssalward -> eldritch sc=2.8
+R4.3 -: STATE assassin 60/60 b0 inc22, tidecaller 58/66 b0 inc3 | Venus Snapjaw 34/63 b11 {bleed:1 strength:1} [Snap 14], Pinecone Sniper 8/44 {} [Cone Burst 4]
+R4.3 assassin: play stab -> e31 sc=69.0
+R4.3 assassin: play shadowstep sc=4.7
+R4.3 tidecaller: play deepcurrent -> assassin sc=12.1
+R4.3 tidecaller: play summonspawn sc=2.8
+R4.4 -: STATE assassin 60/60 b0 inc18, tidecaller 58/66 b0 inc0 | Venus Snapjaw 23/63 {strength:1} [Thrashing Jaws 6]
+R4.4 assassin: play fade sc=27.6
+R4.4 assassin: play sq_feint sc=0.6
+R4.4 assassin: play throatslit -> e32 sc=1.0
+R4.4 assassin: play sq_t_stab sc=309.2
+R4.4 assassin: pick ghostchain
+R4.4 tidecaller: pick callspecialists
+R5.1 -: STATE assassin 60/60 b0 inc9, tidecaller 58/66 b0 inc27 | Briarblade 113/113 {} [Thorn Lunge 18], Thornblade 113/113 {} [Whirling Thorns 9]
+R5.1 assassin: play sq_cadence sc=12.3
+R5.1 assassin: play nightblade -> e42 sc=10.5
+R5.1 assassin: play ghostchain sc=10.4
+R5.1 assassin: play phantomstrike sc=20.0
+R5.1 assassin: play throatslit -> e41 sc=12.9
+R5.1 tidecaller: play deepcurrent -> eldritch sc=30.3
+R5.1 tidecaller: play brineshield -> eldritch sc=9.5
+R5.1 tidecaller: play undertow -> e41 sc=8.5
+R5.1 tidecaller: play undertow -> e41 sc=5.5
+R5.2 -: STATE assassin 53/60 b0 inc23, tidecaller 48/66 b0 inc20 | Briarblade 77/113 {bleed:1} [Cross Cut 23], Thornblade 82/113 {} [Backstab 20]
+R5.2 assassin: play shadowstep sc=38.1
+R5.2 assassin: play ghostchain sc=7.4
+R5.2 assassin: play phantomstrike sc=20.0
+R5.2 assassin: play fade sc=2.1
+R5.2 tidecaller: play brineshield -> eldritch sc=12.8
+R5.2 tidecaller: play abyssalward -> eldritch sc=9.4
+R5.2 tidecaller: play abyssalward -> eldritch sc=7.4
+R5.2 tidecaller: play summonspawn sc=2.8
+R5.2 tidecaller: play summonspawn sc=2.8
+R5.3 -: STATE assassin 53/60 b0 inc0, tidecaller 46/66 b0 inc13 | Briarblade 76/113 {} [Vine Parry ], Thornblade 48/113 {} [Venom Thorn 13]
+R5.3 assassin: play shadowstep sc=7.7
+R5.3 assassin: play ghostchain sc=7.4
+R5.3 assassin: play phantomstrike sc=21.4
+R5.3 assassin: play nightblade -> e42 sc=7.5
+R5.3 assassin: play stab -> e41 sc=6.6
+R5.3 assassin: play quickexec sc=5.3
+R5.3 tidecaller: play eldritchbite -> e42 sc=43.5
+R5.4 -: STATE assassin 53/60 b0 inc23, tidecaller 46/66 b0 inc12 | Briarblade 52/113 b18 {strength:3} [Thorn Lunge 18]
+R5.4 assassin: play ghostchain sc=10.4
+R5.4 assassin: play phantomstrike sc=15.8
+R5.4 assassin: play throatslit -> e41 sc=12.9
+R5.4 assassin: play nightblade -> e41 sc=9.3
+R5.4 tidecaller: play deepcurrent -> assassin sc=30.7
+R5.4 tidecaller: play undertow -> e41 sc=11.4
+R5.4 tidecaller: play fling -> e41 sc=355.4
+R5.4 assassin: pick shadowclone
+R5.4 tidecaller: pick abyssfusion
+R7.4 -: event arena n1 buttons 3 phase event
+R7.1 -: STATE assassin 53/60 b0 inc14, tidecaller 46/66 b0 inc6 | Briar Brute 84/84 {} [Roar 8], Nightshade 43/43 {} [Toxic Bloom ], Thistle Sorcerer 38/38 {} [Thistle Storm 6]
+R7.1 assassin: play shadowstep sc=17.6
+R7.1 assassin: play sq_cadence sc=12.5
+R7.1 assassin: play sq_feint sc=6.6
+R7.1 assassin: play throatslit -> e60 sc=4.6
+R7.1 assassin: play fade sc=13.4
+R7.1 tidecaller: play deepcurrent -> eldritch sc=22.1
+R7.1 tidecaller: play undertow -> e60 sc=9.6
+R7.1 tidecaller: play eldritchbite -> e60 sc=6.6
+R7.2 -: STATE assassin 53/60 b0 inc22, tidecaller 46/66 b0 inc16 | Briar Brute 47/84 {bleed:1 ice:4 strength:2} [Frenzy 8], Nightshade 43/43 {} [Wilting Curse ], Thistle Sorcerer 38/38 {} [Barbed Bolt 14]
+R7.2 assassin: play shadowclone sc=56.6
+R7.2 assassin: play ghostchain sc=6.2
+R7.2 assassin: play phantomstrike sc=20.0
+R7.2 assassin: play sq_cross sc=3.3
+R7.2 tidecaller: play brineshield -> eldritch sc=12.4
+R7.2 tidecaller: play undertow -> e60 sc=9.3
+R7.2 tidecaller: play summonspawn sc=2.8
+R7.2 tidecaller: play summonspawn sc=2.8
+R7.3 -: STATE assassin 51/60 b0 inc26, tidecaller 36/66 b0 inc19 | Briar Brute 13/84 {ice:4 strength:2} [Cleave 17], Nightshade 36/43 {} [Thorn Bolt 12], Thistle Sorcerer 18/38 {} [Thistle Storm 6]
+R7.3 assassin: play shadowclone sc=81.8
+R7.3 assassin: play sq_feint sc=6.9
+R7.3 assassin: play shadowstep sc=3.0
+R7.3 tidecaller: play brineshield -> eldritch sc=15.9
+R7.3 tidecaller: play brineshield -> eldritch sc=12.9
+R7.3 tidecaller: play abyssalward -> eldritch sc=9.2
+R7.3 tidecaller: play summonspawn sc=2.8
+R7.4 -: STATE assassin 49/60 b0 inc11, tidecaller 32/66 b0 inc15 | Nightshade 22/43 {} [Venom Splash 7], Thistle Sorcerer 4/38 {} [Thistle Storm 6]
+R7.4 assassin: play nightblade -> e62 sc=65.7
+R7.4 assassin: play throatslit -> e61 sc=14.1
+R7.4 assassin: play quickexec sc=305.4
+R7.4 assassin: pick assassinate
+R7.4 tidecaller: pick callfrombelow
+R8.4 assassin: upgrade assassinate
+R9.1 -: STATE assassin 49/60 b0 inc24, tidecaller 57/66 b0 inc20 | Venus Snapjaw 86/86 {} [Snap 21], Thorn Stalker 79/79 {} [Twin Thorns 9]
+R9.1 assassin: play ghostchain sc=45.4
+R9.1 assassin: play phantomstrike sc=18.2
+R9.1 assassin: play sq_cadence sc=10.2
+R9.1 assassin: play shadowstep sc=3.0
+R9.1 assassin: play fade sc=2.1
+R9.1 tidecaller: play deepcurrent -> eldritch sc=28.8
+R9.1 tidecaller: play undertow -> e75 sc=9.5
+R9.1 tidecaller: play brineshield -> eldritch sc=8.9
+R9.1 tidecaller: play brineshield -> eldritch sc=5.1
+R9.2 -: STATE assassin 49/60 b0 inc0, tidecaller 57/66 b0 inc34 | Venus Snapjaw 81/86 {ice:4} [Devour 17], Thorn Stalker 62/79 {} [Poison Barb 12]
+R9.2 assassin: play assassinate sc=28.6
+R9.2 assassin: play shadowclone sc=24.1
+R9.2 tidecaller: play abyssalward -> eldritch sc=12.1
+R9.2 tidecaller: play callfrombelow sc=8.8
+R9.2 tidecaller: play undertow -> e75 sc=7.6
+R9.3 -: STATE assassin 49/60 b0 inc20, tidecaller 29/66 b0 inc26 | Venus Snapjaw 71/86 {ice:4} [Thrashing Jaws 9], Thorn Stalker 32/79 {} [Backstab 21]
+R9.3 assassin: play ghostchain sc=38.3
+R9.3 assassin: play phantomstrike sc=21.2
+R9.3 assassin: play shadowclone sc=169.2
+R9.3 tidecaller: play deepcurrent -> eldritch sc=66.3
+R9.3 tidecaller: play abyssalward -> eldritch sc=17.9
+R9.3 tidecaller: play eldritchbite -> e75 sc=7.8
+R9.3 tidecaller: play summonspawn sc=2.8
+R9.4 -: STATE assassin 49/60 b0 inc26, tidecaller 20/66 b0 inc23 | Venus Snapjaw 28/86 {ice:4} [Snap 21], Thorn Stalker 5/79 {} [Twin Thorns 9]
+R9.4 assassin: play nightblade -> e74 sc=183.5
+R9.4 assassin: play assassinate sc=314.1
+R9.4 assassin: pick fanblades
+R9.4 tidecaller: pick summonguardian
+R10.1 -: STATE assassin 49/60 b0 inc0, tidecaller 20/66 b0 inc24 | Morrgan the Shapeshifter 338/338 {} [Flanking Pounce 8]
+R10.1 assassin: play shadowclone sc=34.5
+R10.1 assassin: play throatslit -> e83 sc=10.9
+R10.1 tidecaller: play deepcurrent -> eldritch sc=70.7
+R10.1 tidecaller: play abyssalward -> eldritch sc=22.0
+R10.1 tidecaller: play summonspawn sc=0.8
+R10.1 tidecaller: play summonspawn sc=0.8
+R10.2 -: STATE assassin 49/60 b0 inc0, tidecaller 14/66 b0 inc24 | Morrgan the Shapeshifter 269/338 {bleed:1} [Flanking Pounce 8]
+R10.2 assassin: play fanblades sc=15.1
+R10.2 assassin: play sq_cadence sc=8.2
+R10.2 assassin: play nightblade -> e83 sc=7.3
+R10.2 assassin: play sq_main sc=2.3
+R10.2 tidecaller: play undertow -> e83 sc=4.9
+R10.3 -: STATE assassin 43/60 b0 inc15, tidecaller DEAD | Morrgan (Serpent) 210/338 {ice:4 shifting:1} [Venom Fang 10]
+R10.3 assassin: play assassinate sc=156.8
+R10.3 assassin: play ghostchain sc=7.2
+R10.3 assassin: play phantomstrike sc=22.0
+R10.4 -: STATE assassin 30/60 b0 inc18, tidecaller DEAD | Morrgan (Serpent) 28/338 {ice:4} [Venom Fang 10]
+R10.4 assassin: play sq_feint sc=16.0
+R10.4 assassin: play fanblades sc=7.9
+R10.4 assassin: play nightblade -> e83 sc=3.3
+R10.4 assassin: play sq_t_stab sc=3.3
+R10.5 -: STATE assassin 17/60 b0 inc20, tidecaller DEAD | Morrgan (Serpent) 4/338 {ice:4} [Venom Fang 10]
+R10.5 assassin: play nightblade -> e83 sc=361.3
+R10.5 assassin: pick sq_endless
+R10.5 tidecaller: skip reward 
+R11.1 -: STATE assassin 60/60 b0 inc18, tidecaller 66/66 b0 inc21 | Gatehouse Automaton 87/87 {} [Halt! ], Tesla Coil 39/39 {} [Arc Storm 9], Boiler Imp 48/48 {} [Scald 9], Steam Medic 50/50 {} [Bellows Puff 9]
+R11.1 assassin: play shadowclone sc=32.5
+R11.1 assassin: play sq_cadence sc=12.6
+R11.1 assassin: play nightblade -> e90 sc=9.3
+R11.1 assassin: play sq_main sc=4.3
+R11.1 tidecaller: play deepcurrent -> assassin sc=27.6
+R11.1 tidecaller: play brineshield -> assassin sc=5.7
+R11.1 tidecaller: play summonspawn sc=2.8
+R11.2 -: STATE assassin 58/60 b0 inc7, tidecaller 43/66 b0 inc7 | Gatehouse Automaton 73/87 b10 {etaunt:1} [Shutters Down ], Tesla Coil 39/39 {} [Arc Storm 9], Boiler Imp 48/48 {} [Pressure Valve ], Steam Medic 5/50 {} [Warm Steam ]
+R11.2 assassin: play quickexec sc=32.3
+R11.2 assassin: play throatslit -> e92 sc=11.1
+R11.2 assassin: play sq_feint sc=6.3
+R11.2 assassin: play sq_t_stab sc=7.3
+R11.2 assassin: play fade sc=5.1
+R11.2 tidecaller: play brineshield -> eldritch sc=11.9
+R11.2 tidecaller: play eldritchbite -> e92 sc=9.0
+R11.2 tidecaller: play callfrombelow sc=7.6
+R11.2 tidecaller: play fling -> e92 sc=5.3
+R11.3 -: STATE assassin 55/60 b0 inc0, tidecaller 41/66 b0 inc16 | Gatehouse Automaton 37/87 b18 {bleed:1 ice:4} [Halt! ], Tesla Coil 39/39 {} [Lightning Arc 19], Boiler Imp 41/48 b14 {} [Pressure Valve ]
+R11.3 assassin: play assassinate sc=75.6
+R11.3 assassin: play ghostchain sc=9.2
+R11.3 assassin: play phantomstrike sc=38.9
+R11.3 tidecaller: play abyssalward -> eldritch sc=11.4
+R11.3 tidecaller: play undertow -> e92 sc=11.3
+R11.3 tidecaller: play undertow -> e91 sc=6.5
+R11.3 tidecaller: play summonspawn sc=2.8
+R11.4 -: STATE assassin 55/60 b0 inc21, tidecaller 31/66 b0 inc8 | Gatehouse Automaton 36/87 b10 {ice:8 etaunt:1} [Portcullis Slam 15], Tesla Coil 21/39 {} [Arc Storm 9]
+R11.4 assassin: play assassinate sc=96.7
+R11.4 tidecaller: play deepcurrent -> assassin sc=12.7
+R11.4 tidecaller: play summonspawn sc=4.0
+R11.5 -: STATE assassin 55/60 b0 inc0, tidecaller 31/66 b0 inc0 | Gatehouse Automaton 32/87 {ice:8} [Halt! ]
+R11.5 assassin: play shadowclone sc=302.1
+R11.5 assassin: pick serrated
+R11.5 tidecaller: pick callspecialists
+R13.5 assassin: upgrade sq_endless

@@ -1,0 +1,329 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc14, templar 70/70 b0 inc0 | Avalanche Golem 64/64 {} [Pummel 6], Deep Delver Hexer 27/27 {} [Mine Gas ]
+R1.1 nightfighter: play sturdybody sc=10.8
+R1.1 nightfighter: play brassknucks -> e21 sc=4.3
+R1.1 nightfighter: play suckerpunch -> e21 sc=9.4
+R1.1 nightfighter: play slipaway -> brawler sc=2.4
+R1.1 nightfighter: play loosentie sc=2.0
+R1.1 templar: play pholystrike -> e21 sc=6.5
+R1.1 templar: play pholystrike -> e21 sc=6.5
+R1.1 templar: play smite -> e21 sc=4.3
+R1.1 templar: play shieldfaith sc=1.0
+R1.1 templar: play protectweak -> knight sc=0.9
+R1.2 -: STATE nightfighter 84/84 b0 inc15, templar 70/70 b0 inc1 | Avalanche Golem 30/64 {} [Pummel 6], Deep Delver Hexer 27/27 {} [Lantern Curse ]
+R1.2 nightfighter: play brassknucks -> e21 sc=9.5
+R1.2 nightfighter: play suckerpunch -> e21 sc=13.7
+R1.2 nightfighter: play brassknucks -> e21 sc=50.9
+R1.2 nightfighter: play sfg_shakedown -> e22 sc=5.2
+R1.2 templar: play retribution sc=11.6
+R1.2 templar: play blessedarmor sc=7.2
+R1.2 templar: play playonhands -> brawler sc=1.9
+R1.2 templar: play shieldfaith sc=1.0
+R1.3 -: STATE nightfighter 78/84 b0 inc8, templar 64/70 b0 inc0 | Deep Delver Hexer 15/27 {owed:1} [Pickaxe 7]
+R1.3 nightfighter: play sturdybody sc=9.3
+R1.3 nightfighter: play brassknucks -> e22 sc=5.5
+R1.3 nightfighter: play loosentie sc=2.0
+R1.3 templar: play pholystrike -> e22 sc=283.4
+R1.3 nightfighter: pick sfg_hush
+R1.3 templar: pick exorcism
+R2.3 -: event anomaly n1 buttons 1 phase event
+R2.3 -: event anomaly n2 buttons 44 phase event
+R2.3 -: event anomaly n3 buttons 44 phase event
+R2.3 -: event anomaly n4 buttons 43 phase event
+R2.3 -: event anomaly n5 buttons 43 phase event
+R2.3 -: event anomaly n6 buttons 32 phase event
+R2.3 -: event anomaly n7 buttons 32 phase event
+R2.3 -: event anomaly n8 buttons 21 phase event
+R2.3 -: event anomaly n9 buttons 21 phase event
+R2.3 -: event anomaly n10 buttons 21 phase event
+R2.3 -: event anomaly n11 buttons 21 phase event
+R2.3 -: event anomaly n12 buttons 20 phase event
+R2.3 -: event anomaly n13 buttons 19 phase event
+R2.3 -: event anomaly n14 buttons 18 phase event
+R2.3 -: event anomaly n15 buttons 18 phase event
+R2.3 -: event anomaly n16 buttons 18 phase event
+R2.3 -: event anomaly n17 buttons 18 phase event
+R2.3 -: event anomaly n18 buttons 17 phase event
+R2.3 -: event anomaly n19 buttons 15 phase event
+R2.3 -: event anomaly n20 buttons 15 phase event
+R2.3 -: event anomaly n21 buttons 14 phase event
+R2.3 -: event anomaly n22 buttons 13 phase event
+R2.3 -: event anomaly n23 buttons 13 phase event
+R2.3 -: event anomaly n24 buttons 10 phase event
+R2.3 -: event anomaly n25 buttons 10 phase event
+R2.3 -: event anomaly n26 buttons 9 phase event
+R2.3 -: event anomaly n27 buttons 9 phase event
+R2.3 -: event anomaly n28 buttons 8 phase event
+R2.3 -: event anomaly n29 buttons 8 phase event
+R2.3 -: event anomaly n30 buttons 8 phase event
+R2.3 -: event anomaly n31 buttons 6 phase event
+R2.3 -: event anomaly n32 buttons 6 phase event
+R2.3 -: event anomaly n33 buttons 5 phase event
+R2.3 -: event anomaly n34 buttons 3 phase event
+R2.3 -: event anomaly n35 buttons 3 phase event
+R2.3 -: event anomaly n36 buttons 3 phase event
+R2.3 -: event anomaly n37 buttons 3 phase event
+R2.3 -: event anomaly n38 buttons 2 phase event
+R2.3 -: event anomaly n39 buttons 1 phase event
+R2.3 -: event anomaly n40 buttons 0 phase event
+R2.3 -: event fallback {"t":"evclick","k":"leave"} pend null
+R3.1 -: STATE nightfighter 78/84 b0 inc6, templar 64/70 b0 inc6 | Dwarf Shieldwall 69/69 {} [Over Here! ], Thunder Rune-Priest 34/34 {} [Thunderclap 5]
+R3.1 nightfighter: play suckerpunch -> e27 sc=7.5
+R3.1 nightfighter: play sfg_hush -> knight sc=5.6
+R3.1 nightfighter: play brassknucks -> e27 sc=4.3
+R3.1 nightfighter: play loosentie sc=2.0
+R3.1 templar: play smite -> e27 sc=14.7
+R3.1 templar: play retribution sc=11.6
+R3.1 templar: play protectweak -> brawler sc=8.2
+R3.1 templar: play shieldfaith sc=1.0
+R3.1 templar: play shieldfaith sc=1.0
+R3.2 -: STATE nightfighter 78/84 b0 inc18, templar 64/70 b0 inc6 | Dwarf Shieldwall 45/69 b7 {ice:2 etaunt:1} [Shield Bash 10], Thunder Rune-Priest 21/34 {} [Thunderclap 5]
+R3.2 nightfighter: play sturdybody sc=12.6
+R3.2 nightfighter: play brassknucks -> e27 sc=7.4
+R3.2 nightfighter: play brassknucks -> e27 sc=8.3
+R3.2 nightfighter: play sfg_shakedown -> e27 sc=5.3
+R3.2 nightfighter: play deepbreath sc=1.6
+R3.2 templar: play exorcism -> e27 sc=30.0
+R3.2 templar: play pholystrike -> e27 sc=34.5
+R3.2 templar: play cleavingblow -> e28 sc=8.7
+R3.3 -: STATE nightfighter 73/84 b0 inc6, templar 57/70 b0 inc6 | Thunder Rune-Priest 4/34 {} [Thunderclap 5]
+R3.3 nightfighter: play suckerpunch -> e28 sc=293.1
+R3.3 nightfighter: pick curfew
+R3.3 templar: pick retribaura
+R4.1 -: STATE nightfighter 73/84 b0 inc24, templar 57/70 b0 inc0 | Avalanche Golem 103/103 {} [Avalanche 21], Earthcaller 48/48 {} [Call Pebbles ]
+R4.1 nightfighter: play sturdybody sc=13.6
+R4.1 nightfighter: play suckerpunch -> e33 sc=6.3
+R4.1 nightfighter: play brassknucks -> e33 sc=4.3
+R4.1 nightfighter: play sfg_shakedown -> e33 sc=3.2
+R4.1 templar: play pholystrike -> e33 sc=13.9
+R4.1 templar: play protectweak -> brawler sc=12.6
+R4.1 templar: play retribaura sc=10.1
+R4.1 templar: play shieldfaith sc=1.0
+R4.2 -: STATE nightfighter 67/84 b0 inc24, templar 57/70 b0 inc16 | Pebble Golem 28/28 {c3summon:1} [Pebble Taunt ], Avalanche Golem 76/103 {ice:2} [Pummel 10], Earthcaller 48/48 {} [Stone Spike 14]
+R4.2 nightfighter: play curfew sc=25.6
+R4.2 nightfighter: play brassknucks -> e35 sc=10.3
+R4.2 nightfighter: play brassknucks -> e35 sc=10.3
+R4.2 nightfighter: play loosentie sc=2.0
+R4.2 nightfighter: play deepbreath sc=1.6
+R4.2 templar: play exorcism -> e35 sc=31.9
+R4.2 templar: play protectweak -> brawler sc=13.1
+R4.2 templar: play retribution sc=11.5
+R4.2 templar: play smite -> e33 sc=8.3
+R4.3 -: STATE nightfighter 56/84 b0 inc30, templar 51/70 b0 inc6 | Avalanche Golem 61/103 {ice:2} [Avalanche 21], Earthcaller 29/48 {} [Tremor 5]
+R4.3 nightfighter: play brassknucks -> e33 sc=13.5
+R4.3 nightfighter: play suckerpunch -> e33 sc=19.1
+R4.3 nightfighter: play provoke sc=7.4
+R4.3 nightfighter: play sfg_shakedown -> e33 sc=7.2
+R4.3 nightfighter: play loosentie sc=2.0
+R4.3 templar: play protectweak -> brawler sc=17.9
+R4.3 templar: play shieldfaith sc=9.3
+R4.3 templar: play pholystrike -> e33 sc=7.3
+R4.3 templar: play pholystrike -> e33 sc=5.3
+R4.3 templar: play shieldfaith sc=1.0
+R4.4 -: STATE nightfighter 38/84 b0 inc19, templar 51/70 b0 inc10 | Avalanche Golem 11/103 {ice:4} [Rockslide 15], Earthcaller 20/48 {} [Call Pebbles ]
+R4.4 nightfighter: play brassknucks -> e33 sc=115.9
+R4.4 nightfighter: play suckerpunch -> e34 sc=10.5
+R4.4 nightfighter: play deepbreath sc=1.6
+R4.4 nightfighter: play brassknucks -> e34 sc=274.1
+R4.4 nightfighter: pick sfg_hush
+R4.4 templar: pick guardianoath
+R5.1 -: STATE nightfighter 38/84 b0 inc0, templar 51/70 b0 inc0 | Dwarf Thane 161/161 {} [War Horn ]
+R5.1 nightfighter: play sfg_shakedown -> e40 sc=4.5
+R5.1 nightfighter: play deepbreath sc=2.8
+R5.1 nightfighter: play suckerpunch -> e40 sc=8.3
+R5.1 nightfighter: play brassknucks -> e40 sc=4.3
+R5.1 nightfighter: play loosentie sc=2.0
+R5.1 templar: play cleavingblow -> e40 sc=19.3
+R5.1 templar: play guardianoath -> brawler sc=7.3
+R5.1 templar: play shieldfaith sc=1.0
+R5.2 -: STATE nightfighter 38/84 b0 inc0, templar 51/70 b0 inc20 | Pebble Golem 22/22 {c3summon:1 strength:1} [Rock Guard ], Dwarf Thane 127/161 {ice:2} [Shield Throw 20]
+R5.2 nightfighter: play sfg_hush -> knight sc=16.2
+R5.2 nightfighter: play brassknucks -> e41 sc=15.5
+R5.2 nightfighter: play brassknucks -> e41 sc=20.8
+R5.2 nightfighter: play curfew sc=8.5
+R5.2 templar: play retribaura sc=13.7
+R5.2 templar: play retribution sc=11.6
+R5.2 templar: play smite -> e40 sc=10.3
+R5.2 templar: play pholystrike -> e40 sc=5.3
+R5.3 -: STATE nightfighter 33/84 b0 inc15, templar 45/70 b0 inc14 | Dwarf Thane 93/161 {ice:2 strength:2} [Hammerfall 27]
+R5.3 nightfighter: play sfg_hush -> brawler sc=55.2
+R5.3 nightfighter: play curfew sc=9.1
+R5.3 nightfighter: play brassknucks -> e40 sc=6.3
+R5.3 nightfighter: play loosentie sc=2.0
+R5.3 templar: play exorcism -> e40 sc=27.6
+R5.3 templar: play retribution sc=10.4
+R5.3 templar: play pholystrike -> e40 sc=5.3
+R5.3 templar: play shieldfaith sc=1.0
+R5.4 -: STATE nightfighter 33/84 b0 inc0, templar 45/70 b0 inc0 | Dwarf Thane 46/161 {ice:2} [War Horn ]
+R5.4 nightfighter: play suckerpunch -> e40 sc=9.5
+R5.4 nightfighter: play brassknucks -> e40 sc=9.5
+R5.4 nightfighter: play sfg_shakedown -> e40 sc=5.2
+R5.4 nightfighter: play deepbreath sc=1.6
+R5.4 templar: play cleavingblow -> e40 sc=21.3
+R5.4 templar: play pholystrike -> e40 sc=265.5
+R5.4 nightfighter: pick toohard
+R5.4 templar: pick c3_shieldmercy
+R6.4 templar: upgrade guardianoath
+R7.4 -: event golem n1 buttons 1 phase event
+R7.1 -: STATE nightfighter 58/84 b0 inc20, templar 45/70 b0 inc0 | Crystal Giant 190/190 {} [Crystal Fist 20]
+R7.1 nightfighter: play sturdybody sc=15.6
+R7.1 nightfighter: play provoke sc=4.8
+R7.1 nightfighter: play suckerpunch -> e46 sc=3.3
+R7.1 templar: play exorcism -> e46 sc=17.8
+R7.1 templar: play protectweak -> brawler sc=9.5
+R7.1 templar: play guardianoath -> knight sc=7.3
+R7.2 -: STATE nightfighter 58/84 b0 inc6, templar 45/70 b0 inc12 | Crystal Giant 172/190 {ice:2} [Refract 12]
+R7.2 nightfighter: play sfg_hush -> knight sc=29.8
+R7.2 nightfighter: play sfg_shakedown -> e46 sc=7.8
+R7.2 nightfighter: play curfew sc=3.6
+R7.2 templar: play c3_shieldmercy sc=20.8
+R7.2 templar: play smite -> e46 sc=7.3
+R7.2 templar: play pholystrike -> e46 sc=2.3
+R7.2 templar: play shieldfaith sc=1.0
+R7.3 -: STATE nightfighter 59/84 b0 inc20, templar 46/70 b0 inc0 | Crystal Giant 147/190 {ice:2 burn:3} [Crystal Fist 20]
+R7.3 nightfighter: play sfg_hush -> brawler sc=32.9
+R7.3 nightfighter: play boxingstrike -> e46 sc=5.7
+R7.3 nightfighter: play loosentie sc=2.0
+R7.3 templar: play retribution sc=11.6
+R7.3 templar: play retribaura sc=7.3
+R7.3 templar: play pholystrike -> e46 sc=4.3
+R7.3 templar: play shieldfaith sc=1.0
+R7.4 -: STATE nightfighter 59/84 b0 inc13, templar 46/70 b0 inc7 | Crystal Giant 134/190 {ice:2 burn:2} [Refract 12]
+R7.4 nightfighter: play sturdybody sc=14.5
+R7.4 nightfighter: play suckerpunch -> e46 sc=5.5
+R7.4 nightfighter: play provoke sc=1.7
+R7.4 templar: play exorcism -> e46 sc=21.9
+R7.4 templar: play tauntpresence sc=5.7
+R7.4 templar: play pholystrike -> e46 sc=2.3
+R7.5 -: STATE nightfighter 59/84 b0 inc20, templar 46/70 b0 inc0 | Crystal Giant 109/190 {ice:4 burn:1} [Crystal Fist 20]
+R7.5 nightfighter: play sfg_hush -> brawler sc=34.7
+R7.5 nightfighter: play sfg_shakedown -> e46 sc=9.0
+R7.5 nightfighter: play brassknucks -> e46 sc=2.3
+R7.5 nightfighter: play deepbreath sc=1.6
+R7.5 nightfighter: play brassknucks -> e46 sc=2.3
+R7.5 templar: play cleavingblow -> e46 sc=20.8
+R7.5 templar: play smite -> e46 sc=5.3
+R7.5 templar: play shieldfaith sc=1.0
+R7.5 templar: play shieldfaith sc=1.0
+R7.6 -: STATE nightfighter 54/84 b0 inc13, templar 41/70 b0 inc7 | Crystal Giant 69/190 {ice:4 burn:4} [Refract 12]
+R7.6 nightfighter: play sfg_hush -> brawler sc=31.2
+R7.6 nightfighter: play suckerpunch -> e46 sc=10.3
+R7.6 nightfighter: play brassknucks -> e46 sc=8.3
+R7.6 templar: play pholystrike -> e46 sc=14.7
+R7.6 templar: play protectweak -> knight sc=8.5
+R7.6 templar: play c3_shieldmercy sc=11.3
+R7.6 templar: play pholystrike -> e46 sc=2.3
+R7.7 -: STATE nightfighter 59/84 b0 inc24, templar 42/70 b0 inc0 | Crystal Giant 29/190 {ice:6 burn:3} [Crystal Fist 20]
+R7.7 nightfighter: play sfg_hush -> brawler sc=37.3
+R7.7 nightfighter: play brassknucks -> e46 sc=7.5
+R7.7 nightfighter: play toohard sc=5.0
+R7.7 nightfighter: play loosentie sc=2.0
+R7.7 nightfighter: play brassknucks -> e46 sc=6.3
+R7.7 templar: play exorcism -> e46 sc=284.9
+R7.7 nightfighter: pick lastcall
+R7.7 templar: pick spikedfortress
+R8.7 -: event armory n1 buttons 3 phase event
+R8.7 -: event armory n2 buttons 3 phase event
+R9.7 nightfighter: upgrade lastcall
+R10.1 -: STATE nightfighter 94/94 b0 inc0, templar 63/70 b0 inc16 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 nightfighter: play curfew sc=9.7
+R10.1 nightfighter: play suckerpunch -> e54 sc=6.3
+R10.1 nightfighter: play brassknucks -> e54 sc=4.3
+R10.1 nightfighter: play loosentie sc=2.0
+R10.1 nightfighter: play deepbreath sc=1.6
+R10.1 templar: play cleavingblow -> e54 sc=21.6
+R10.1 templar: play retribaura sc=11.2
+R10.1 templar: play shieldfaith sc=7.4
+R10.2 -: STATE nightfighter 94/94 b0 inc0, templar 63/70 b0 inc0 | Vaelor, the Aegis Colossus 305/333 aegis[25,25,25] {ice:1 aegis:19} [Charging (1/2) ]
+R10.2 nightfighter: play brassknucks -> e54 sc=5.9
+R10.2 nightfighter: play boxingstrike -> e54 sc=2.9
+R10.2 templar: play spikedfortress sc=17.3
+R10.2 templar: play smite -> e54 sc=11.8
+R10.2 templar: play retribution sc=10.4
+R10.2 templar: play pholystrike -> e54 sc=3.9
+R10.3 -: STATE nightfighter 89/94 b0 inc71, templar 58/70 b0 inc36 | Vaelor, the Aegis Colossus 305/333 aegis[25,25] {ice:1 aegis:25 charging:1} [Annihilation Beam 71]
+R10.3 nightfighter: play provoke sc=39.0
+R10.3 nightfighter: play boxingstrike -> e54 sc=20.4
+R10.3 nightfighter: play sfg_shakedown -> e54 sc=10.3
+R10.3 nightfighter: play brassknucks -> e54 sc=36.5
+R10.3 nightfighter: play brassknucks -> e54 sc=7.9
+R10.3 templar: play exorcism -> e54 sc=283.7
+R10.3 templar: play pholystrike -> e54 sc=7.3
+R10.3 templar: play shieldfaith sc=1.0
+R10.3 templar: play protectweak -> knight sc=0.9
+R10.4 -: STATE nightfighter 89/94 b0 inc42, templar 58/70 b0 inc0 | Vaelor, the Aegis Colossus 282/333 {ice:1 burn:3 vulnerable:1} [Shield Bash 20]
+R10.4 nightfighter: play sfg_hush -> brawler sc=50.1
+R10.4 nightfighter: play brassknucks -> e54 sc=22.3
+R10.4 nightfighter: play suckerpunch -> e54 sc=22.6
+R10.4 templar: play spikedfortress sc=17.2
+R10.4 templar: play guardianoath -> brawler sc=17.5
+R10.4 templar: play protectweak -> brawler sc=6.1
+R10.5 -: STATE nightfighter 89/94 b0 inc9, templar 58/70 b0 inc9 | Vaelor, the Aegis Colossus 173/333 {ice:3 burn:2 owed:2} [Raise Aegis 16]
+R10.5 nightfighter: play curfew sc=20.3
+R10.5 nightfighter: play deepbreath sc=2.8
+R10.5 nightfighter: play loosentie sc=2.0
+R10.5 templar: play protectweak -> brawler sc=5.2
+R10.5 templar: play tauntpresence sc=1.6
+R10.6 -: STATE nightfighter 84/94 b0 inc0, templar 53/70 b0 inc0 | Vaelor, the Aegis Colossus 171/333 aegis[20,25,25] {ice:1 owed:1 aegis:20} [Charging (1/2) ]
+R10.6 nightfighter: play sfg_shakedown -> e54 sc=9.5
+R10.6 nightfighter: play suckerpunch -> e54 sc=10.5
+R10.6 templar: play retribution sc=12.1
+R10.6 templar: play pholystrike -> e54 sc=3.7
+R10.6 templar: play cleavingblow -> e54 sc=8.7
+R10.6 templar: play shieldfaith sc=1.0
+R10.6 templar: play shieldfaith sc=1.0
+R10.7 -: STATE nightfighter 84/94 b0 inc0, templar 53/70 b0 inc95 | Vaelor, the Aegis Colossus 171/333 aegis[9,25,25] {ice:3 aegis:9 burn:3 charging:1} [Annihilation Beam 79]
+R10.7 nightfighter: play sfg_hush -> knight sc=89.1
+R10.7 nightfighter: play sfg_hush -> knight sc=52.1
+R10.7 nightfighter: play brassknucks -> e54 sc=35.2
+R10.7 nightfighter: play brassknucks -> e54 sc=10.7
+R10.7 templar: play spikedfortress sc=50.9
+R10.7 templar: play smite -> e54 sc=27.5
+R10.7 templar: play shieldfaith sc=14.9
+R10.7 templar: play cleavingblow -> e54 sc=6.3
+R10.8 -: STATE nightfighter 84/94 b0 inc16, templar 50/70 b0 inc16 | Vaelor, the Aegis Colossus 166/333 b67 {ice:3 vulnerable:1 burn:2 sfBribed:1} [Shield Bash 20]
+R10.8 nightfighter: play curfew sc=24.4
+R10.8 nightfighter: play boxingstrike -> e54 sc=17.4
+R10.8 nightfighter: play suckerpunch -> e54 sc=13.0
+R10.8 nightfighter: play brassknucks -> e54 sc=12.1
+R10.8 templar: play pholystrike -> e54 sc=19.1
+R10.8 templar: play protectweak -> knight sc=10.6
+R10.8 templar: play c3_shieldmercy sc=7.0
+R10.8 templar: play protectweak -> knight sc=12.7
+R10.9 -: STATE nightfighter 85/94 b0 inc0, templar 51/70 b0 inc19 | Vaelor, the Aegis Colossus 126/333 {ice:5 burn:1} [Raise Aegis 16]
+R10.9 nightfighter: play lastcall -> e54 sc=80.5
+R10.9 nightfighter: play suckerpunch -> e54 sc=46.5
+R10.9 nightfighter: play sfg_shakedown -> e54 sc=13.8
+R10.9 nightfighter: play toohard sc=5.6
+R10.9 nightfighter: play loosentie sc=2.0
+R10.9 templar: play exorcism -> e54 sc=21.2
+R10.9 templar: play retribution sc=11.6
+R10.9 templar: play shieldfaith sc=6.8
+R10.9 templar: play protectweak -> knight sc=0.9
+R10.9 nightfighter: pick gotyourback
+R10.9 templar: pick divinereckon
+R11.9 -: event stag n1 buttons 3 phase event
+R12.9 -: event spring n1 buttons 5 phase event
+R12.9 -: event spring n2 buttons 4 phase event
+R13.1 -: STATE nightfighter 94/94 b0 inc53, templar 70/70 b0 inc0 | Venus Snapjaw 64/64 {strength:4} [Snap 18], Nightshade 37/37 {strength:4} [Toxic Bloom ], Thistle Sorcerer 42/42 {strength:4} [Barbed Bolt 17], Spore Shaman 40/40 {strength:4} [Fungal Bolt 14], Dewdrop Lily 40/40 {strength:4} [Petal Slap 10]
+R13.1 nightfighter: play lastcall -> e65 sc=46.6
+R13.1 nightfighter: play suckerpunch -> e65 sc=40.6
+R13.1 nightfighter: play loosentie sc=2.0
+R13.1 templar: play guardianoath -> brawler sc=23.8
+R13.1 templar: play spikedfortress sc=33.4
+R13.1 templar: play protectweak -> brawler sc=12.0
+R13.2 -: STATE nightfighter 79/94 b0 inc15, templar 68/70 b0 inc33 | Nightshade 37/37 b4 {strength:4} [Wilting Curse ], Thistle Sorcerer 27/42 {strength:4} [Spine Nova 6], Spore Shaman 25/40 {strength:4} [Spore Cloud 6], Dewdrop Lily 25/40 {strength:4} [Dew Mend ]
+R13.2 nightfighter: play brassknucks -> e63 sc=121.5
+R13.2 nightfighter: play brassknucks -> e64 sc=82.2
+R13.2 nightfighter: play sfg_shakedown -> e61 sc=20.9
+R13.2 nightfighter: play deepbreath sc=1.6
+R13.2 templar: play pholystrike -> e61 sc=37.2
+R13.2 templar: play retribaura sc=12.3
+R13.2 templar: play protectweak -> brawler sc=7.3
+R13.3 -: STATE nightfighter 76/94 b0 inc7, templar 65/70 b0 inc11 | Nightshade 37/37 b4 {strength:4} [Venom Splash 9]
+R13.3 nightfighter: play sfg_hush -> knight sc=22.2
+R13.3 nightfighter: play boxingstrike -> e62 sc=10.7
+R13.3 nightfighter: play brassknucks -> e62 sc=6.3
+R13.3 nightfighter: play brassknucks -> e62 sc=6.3
+R13.3 templar: play divinereckon sc=310.4
+R13.3 nightfighter: pick nicesuit
+R13.3 templar: pick pheavenwrath

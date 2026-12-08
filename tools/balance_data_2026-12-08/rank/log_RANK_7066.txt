@@ -1,0 +1,169 @@
+R1.1 -: STATE deathbringer 60/60 b0 inc0, rift 62/62 b0 inc12 | Bone Bulwark 44/44 {} [Rattle ], Crypt Stalker 37/37 {} [Backstab 10]
+R1.1 deathbringer: play stab -> e21 sc=9.0
+R1.1 deathbringer: play taintneedle -> e21 sc=5.7
+R1.1 deathbringer: play toxicmist sc=4.4
+R1.1 rift: play ra_waystone -> ranger sc=12.5
+R1.1 rift: play ra_riftshot -> e21 sc=12.2
+R1.1 rift: play ar_loosearrow -> e21 sc=4.3
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 rift: play ra_crystalward sc=3.6
+R1.2 -: STATE deathbringer 60/60 b0 inc8, rift 62/62 b6 inc12 | Bone Bulwark 15/44 b7 {poison:4 etaunt:1} [Bone Bash 7], Crypt Stalker 35/37 {poison:1} [Backstab 10]
+R1.2 deathbringer: play stab -> e21 sc=7.9
+R1.2 deathbringer: play toxiccut -> e21 sc=6.4
+R1.2 deathbringer: play evade -> assassin sc=5.8
+R1.2 deathbringer: play taintneedle -> e21 sc=2.7
+R1.2 rift: play ra_riftshot -> e21 sc=9.3
+R1.2 rift: play ra_shardvolley sc=9.4
+R1.2 rift: play ar_crouch -> ranger sc=8.5
+R1.2 rift: play ra_measure sc=0.7
+R1.3 -: STATE deathbringer 60/60 b0 inc0, rift 62/62 b0 inc0 | Crypt Stalker 22/37 {poison:8} [Shadow Step ]
+R1.3 deathbringer: play taintneedle -> e22 sc=5.7
+R1.3 deathbringer: play taintneedle -> e22 sc=5.7
+R1.3 deathbringer: play db2_plaguebite -> e22 sc=5.0
+R1.3 rift: play ra_waystone -> assassin sc=12.5
+R1.4 -: STATE deathbringer 60/60 b0 inc0, rift 62/62 b0 inc12 | Crypt Stalker 14/37 b5 {poison:13 dbVir:4 dbInfect:2 intangible:1} [Grave Daggers 3]
+R1.4 deathbringer: play evade -> ranger sc=6.6
+R1.4 deathbringer: play toxiccut -> e22 sc=2.1
+R1.4 deathbringer: play stab -> e22 sc=0.7
+R1.4 rift: play ar_crouch -> ranger sc=7.2
+R1.4 rift: play ra_riftshot -> e22 sc=0.7
+R1.4 rift: play ra_shardvolley sc=0.6
+R1.4 deathbringer: pick db2_lancet
+R1.4 rift: pick ra_crystalward
+R2.4 -: event manor n1 buttons 3 phase event
+R2.4 -: event manor n2 buttons 2 phase event
+R2.4 -: event manor n3 buttons 1 phase event
+R2.1 -: STATE deathbringer 51/60 b0 inc4, rift 52/62 b0 inc13 | The Master of the House 156/156 {exposed:1} [Riposte 9], Candle Imp 27/27 {} [Hellsparks 2], Candle Imp 28/28 {} [Hellsparks 2]
+R2.1 deathbringer: play stab -> e30 sc=12.1
+R2.1 deathbringer: play stab -> e30 sc=9.6
+R2.1 deathbringer: play taintneedle -> e30 sc=5.7
+R2.1 deathbringer: play toxiccut -> e30 sc=6.2
+R2.1 rift: play ra_waystone -> assassin sc=19.7
+R2.1 rift: play ar_crouch -> assassin sc=7.7
+R2.1 rift: play ra_runeforge sc=4.2
+R2.1 rift: play ra_crystalward sc=2.1
+R2.1 rift: play ra_measure sc=0.7
+R2.2 -: STATE deathbringer 51/60 b0 inc31, rift 52/62 b0 inc0 | The Master of the House 118/156 b18 {poison:4 intangible:1 enGarde:1} [Flurry 7], Candle Imp 27/27 {} [Fire Bolt 5], Candle Imp 28/28 {} [Fire Bolt 5]
+R2.2 deathbringer: play evade -> assassin sc=10.7
+R2.2 deathbringer: play db2_poxcloak sc=9.1
+R2.2 deathbringer: play taintneedle -> e31 sc=5.7
+R2.2 deathbringer: play db2_plaguebite -> e31 sc=3.2
+R2.2 rift: play ra_riftshot -> e31 sc=10.9
+R2.2 rift: play ra_riftshot -> e31 sc=10.8
+R2.2 rift: play ra_shardfall -> e31 sc=10.5
+R2.2 rift: play ra_shardvolley sc=9.0
+R2.2 rift: play ar_loosearrow -> e31 sc=18.3
+R2.3 -: STATE deathbringer 37/60 b0 inc22, rift 54/62 b0 inc12 | The Master of the House 117/156 {poison:6 intangible:1 dbVir:7 dbInfect:2 enGarde:1} [Lunge 20], Candle Imp 24/28 {dbVir:4 dbInfect:2} [Hellsparks 2]
+R2.3 deathbringer: play stab -> e32 sc=10.0
+R2.3 deathbringer: play stab -> e32 sc=9.0
+R2.3 deathbringer: play toxiccut -> e32 sc=27.1
+R2.3 deathbringer: play toxicmist sc=1.4
+R2.3 rift: play ar_crouch -> assassin sc=14.9
+R2.3 rift: play ra_crystalward sc=6.4
+R2.3 rift: play ra_shardfall -> e30 sc=3.2
+R2.3 rift: play ra_crystalward sc=7.2
+R2.3 rift: play ar_loosearrow -> e30 sc=1.2
+R2.4 -: STATE deathbringer 26/60 b0 inc0, rift 56/62 b0 inc10 | The Master of the House 114/156 {poison:7 dbVir:15 dbInfect:1 exposed:1} [Riposte 9]
+R2.4 deathbringer: play evade -> ranger sc=7.0
+R2.4 rift: play ra_riftshot -> e30 sc=15.1
+R2.4 rift: play ra_waystone -> assassin sc=14.4
+R2.4 rift: play ra_riftshot -> e30 sc=12.3
+R2.4 rift: play ra_shardvolley sc=4.4
+R2.5 -: STATE deathbringer 26/60 b0 inc0, rift 53/62 b0 inc24 | The Master of the House 59/156 b18 {poison:6 intangible:1 enGarde:1} [Flurry 7]
+R2.5 deathbringer: play toxicmist sc=3.1
+R2.5 rift: play ra_waystone -> ranger sc=15.7
+R2.5 rift: play ar_crouch -> ranger sc=9.4
+R2.5 rift: play ra_crystalward sc=1.9
+R2.6 -: STATE deathbringer 26/60 b0 inc0, rift 47/62 b6 inc10 | The Master of the House 58/156 {poison:7 exposed:1} [Riposte 9]
+R2.6 deathbringer: play evade -> ranger sc=6.1
+R2.6 rift: play ra_shardfall -> e30 sc=13.0
+R2.6 rift: play ra_riftshot -> e30 sc=12.9
+R2.6 rift: play ra_shardvolley sc=6.8
+R2.7 -: STATE deathbringer 29/60 b0 inc24, rift 50/62 b0 inc12 | The Master of the House 26/156 b18 {poison:6 intangible:1 enGarde:1} [Lunge 20]
+R2.7 deathbringer: play evade -> assassin sc=25.9
+R2.7 deathbringer: play toxicmist sc=3.1
+R2.7 rift: play ra_crystalward sc=23.2
+R2.7 rift: play ra_measure sc=0.6
+R2.7 rift: play ra_waystone -> assassin sc=26.9
+R2.8 -: STATE deathbringer 22/60 b0 inc0, rift 44/62 b6 inc11 | The Master of the House 25/156 {poison:7 exposed:1} [Riposte 9]
+R2.8 rift: play ra_shardfall -> e30 sc=14.1
+R2.8 rift: play ra_riftshot -> e30 sc=12.8
+R2.8 rift: play ar_crouch -> ranger sc=9.3
+R2.8 deathbringer: pick heartvenom
+R2.8 rift: pick ra_openrift
+R3.8 rift: upgrade ra_openrift
+R4.8 -: event bargain n1 buttons 6 phase event
+R4.8 -: event bargain n2 buttons 5 phase event
+R5.1 -: STATE deathbringer 43/60 b0 inc0, rift 47/62 b0 inc0 | Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Necromancer 139/139 {} [Raise Dead ]
+R5.1 deathbringer: play stab -> e49 sc=9.0
+R5.1 deathbringer: play heartvenom sc=3.4
+R5.1 rift: play ra_riftshot -> e49 sc=10.4
+R5.1 rift: play ra_runeforge sc=4.2
+R5.1 rift: play ra_crystalward sc=0.5
+R5.2 -: STATE deathbringer 43/60 b0 inc25, rift 47/62 b0 inc7 | Raised Bones 11/28 {c3summon:1} [Bone Claw 6], Raised Bones 33/33 {c3summon:1} [Bone Claw 6], Necromancer 139/139 b14 {} [Soul Drain 13]
+R5.2 deathbringer: play db2_lancet -> e49 sc=12.8
+R5.2 deathbringer: play stab -> e48 sc=10.4
+R5.2 deathbringer: play evade -> assassin sc=7.6
+R5.2 rift: play ra_shardvolley sc=34.2
+R5.2 rift: play ra_waystone -> assassin sc=23.1
+R5.2 rift: play ra_shardfall -> e49 sc=21.2
+R5.3 -: STATE deathbringer 37/60 b0 inc0, rift 37/62 b0 inc6 | Raised Bones 21/33 {c3summon:1 burn:5 dbVir:10 dbInfect:2} [Rattle Rush 3], Necromancer 133/139 {burn:5} [Raise Dead ]
+R5.3 deathbringer: play taintneedle -> e48 sc=9.2
+R5.3 deathbringer: play db2_lancet -> e51 sc=7.6
+R5.3 deathbringer: play taintneedle -> e51 sc=5.9
+R5.3 deathbringer: play toxiccut -> e51 sc=2.3
+R5.3 deathbringer: play toxicmist sc=0.4
+R5.3 rift: play ra_crystalward sc=11.5
+R5.3 rift: play ra_riftshot -> e48 sc=12.8
+R5.3 rift: play ar_crouch -> assassin sc=1.0
+R5.4 -: STATE deathbringer 40/60 b0 inc18, rift 34/62 b0 inc14 | Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Necromancer 92/139 b14 {burn:4 poison:10} [Soul Drain 13]
+R5.4 deathbringer: play db2_poxcloak sc=10.4
+R5.4 deathbringer: play stab -> e52 sc=9.0
+R5.4 deathbringer: play db2_plaguebite -> e52 sc=3.2
+R5.4 rift: play ra_waystone -> assassin sc=22.0
+R5.4 rift: play ra_openrift sc=8.4
+R5.4 rift: play ra_infinitecorridor sc=3.9
+R5.4 rift: play ra_measure sc=6.9
+R5.5 -: STATE deathbringer 35/60 b0 inc11, rift 14/62 b0 inc0 | Raised Bones 13/28 {c3summon:1 dbVir:4 dbInfect:2} [Rattle Rush 3], Necromancer 78/139 {burn:3 poison:9 dbVir:3 dbInfect:2} [Raise Dead ]
+R5.5 deathbringer: play taintneedle -> e52 sc=10.6
+R5.5 deathbringer: play toxiceruption sc=37.4
+R5.5 deathbringer: play evade -> assassin sc=4.9
+R5.5 deathbringer: play toxicmist sc=0.7
+R5.5 rift: play ra_shardfall -> e48 sc=13.3
+R5.5 rift: play ra_riftshot -> e48 sc=10.9
+R5.5 rift: play ra_crystalward sc=4.3
+R5.5 rift: play ra_crystalward sc=2.4
+R5.6 -: STATE deathbringer 39/60 b0 inc25, rift 17/62 b12 inc7 | Raised Bones 28/28 {c3summon:1} [Bone Claw 6], Necromancer 50/139 b14 {burn:2 dbVir:10 dbInfect:1 poison:1} [Soul Drain 13]
+R5.6 deathbringer: play db2_lancet -> e53 sc=14.7
+R5.6 deathbringer: play stab -> e53 sc=7.8
+R5.6 deathbringer: play taintneedle -> e53 sc=6.2
+R5.6 deathbringer: play toxiccut -> e53 sc=36.9
+R5.6 rift: play ar_loosearrow -> e48 sc=23.1
+R5.6 rift: play ra_shardvolley sc=13.7
+R5.6 rift: play ra_riftshot -> e48 sc=12.0
+R5.6 deathbringer: pick bloodcatalyst
+R5.6 rift: pick ra_inscribedbolt
+R6.1 -: STATE deathbringer 29/60 b0 inc26, rift 17/62 b0 inc7 | Grave Warden 73/73 {} [Grave Slam 13], Skeleton Archer 39/39 {} [Piercing Shot 13], Necrophyte 47/47 {} [Raise Bats ]
+R6.1 deathbringer: play taintneedle -> e59 sc=9.8
+R6.1 deathbringer: play toxiceruption -> e59 sc=8.9
+R6.1 deathbringer: play toxicmist sc=7.4
+R6.1 rift: play ra_crystalward sc=20.1
+R6.1 rift: play ra_shardfall -> e59 sc=7.6
+R6.1 rift: play ra_runeforge sc=4.2
+R6.1 rift: play ra_crystalward sc=2.3
+R6.2 -: STATE deathbringer 3/60 b0 inc13, rift 17/62 b0 inc3 | Grave Warden 41/73 {poison:1} [Groan ], Skeleton Archer 37/39 {poison:1} [Arrow Rain 3], Necrophyte 45/47 {poison:1} [Grave Bolt 11], Vampire Bat 26/26 {c3summon:1} [Screech ]
+R6.2 deathbringer: play taintneedle -> e59 sc=15.6
+R6.2 deathbringer: play evade -> assassin sc=18.3
+R6.2 deathbringer: play db2_lancet -> e59 sc=17.0
+R6.2 rift: play ar_loosearrow -> e58 sc=34.2
+R6.2 rift: play ra_riftshot -> e58 sc=18.9
+R6.2 rift: play ra_measure sc=2.5
+R6.3 -: STATE deathbringer 2/60 b0 inc5, rift 5/62 b0 inc26 | Grave Warden 27/73 b6 {poison:3 dbVir:9 dbInfect:2 etaunt:1} [Tombstone Guard ], Skeleton Archer 36/39 {} [Piercing Shot 13], Necrophyte 23/47 {} [Shadow Burst 5], Vampire Bat 26/26 {c3summon:1} [Swoop 8]
+R6.3 deathbringer: play db2_poxcloak sc=25.0
+R6.3 deathbringer: play toxiccut -> e59 sc=5.0
+R6.3 deathbringer: play stab -> e59 sc=5.1
+R6.3 deathbringer: play stab -> e59 sc=3.6
+R6.3 rift: play ra_waystone -> assassin sc=12.5
+R6.3 rift: play ra_riftshot -> e59 sc=13.7
+R6.3 rift: play ra_openrift sc=8.4
+R6.3 rift: play ra_infinitecorridor sc=3.9

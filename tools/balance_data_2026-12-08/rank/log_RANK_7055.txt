@@ -1,0 +1,349 @@
+R1.1 -: STATE deathbringer 60/60 b3 inc8, melody 60/60 b3 inc10 | Deep Delver Hexer 25/25 b3 {} [Blasting Splash 4], Thunder Rune-Priest 27/27 b3 {} [Thunderclap 4]
+R1.1 deathbringer: play stab -> e22 sc=8.2
+R1.1 deathbringer: play taintneedle -> e22 sc=5.7
+R1.1 deathbringer: play evade -> singer sc=4.6
+R1.1 deathbringer: play db2_poxcloak sc=4.5
+R1.1 melody: play sgpeptalk -> assassin sc=5.1
+R1.1 melody: play sgcue -> assassin sc=4.7
+R1.1 melody: play sgsoftchord -> singer sc=3.1
+R1.1 melody: play sgcleansing -> assassin sc=1.6
+R1.2 -: STATE deathbringer 59/60 b3 inc0, melody 59/60 b3 inc13 | Deep Delver Hexer 14/25 b3 {poison:2 dbVir:3 dbInfect:2} [Lantern Curse ], Thunder Rune-Priest 27/27 b3 {} [Lightning Bolt 11]
+R1.2 deathbringer: play stab -> e22 sc=24.4
+R1.2 deathbringer: play toxiccut -> e21 sc=5.6
+R1.2 deathbringer: play taintneedle -> e21 sc=5.7
+R1.2 deathbringer: play db2_plaguebite -> e21 sc=4.6
+R1.2 deathbringer: play toxicmist sc=1.5
+R1.2 melody: play sgwarmsound sc=7.7
+R1.2 melody: play sgsoftchord -> singer sc=5.1
+R1.2 melody: play sgcue -> assassin sc=4.7
+R1.2 melody: play sghum -> assassin sc=0.6
+R1.2 melody: play sghum -> singer sc=0.6
+R1.3 -: STATE deathbringer 60/60 b3 inc0, melody 60/60 b3 inc0 | Thunder Rune-Priest 11/27 b3 {poison:8 dbVir:10 dbInfect:1} [Rune Ward ]
+R1.3 deathbringer: play stab -> e21 sc=264.4
+R1.3 deathbringer: pick c3_sealedveins
+R1.3 melody: pick sgoctave
+R2.3 deathbringer: upgrade c3_sealedveins
+R2.3 melody: upgrade sgoctave
+R3.3 -: event avalanche n1 buttons 3 phase event
+R3.1 -: STATE deathbringer 60/60 b3 inc4, melody 60/60 b3 inc14 | Dwarf Shieldwall 59/59 b3 {} [Over Here! ], Dwarf Crossbowman 32/32 b3 {} [Armor-Piercing Bolt 10], Thunder Rune-Priest 25/25 b3 {} [Thunderclap 4]
+R3.1 deathbringer: play toxicmist sc=8.7
+R3.1 deathbringer: play stab -> e33 sc=7.0
+R3.1 deathbringer: play taintneedle -> e33 sc=5.7
+R3.1 deathbringer: play evade -> singer sc=5.0
+R3.1 melody: play sgsoftchord -> singer sc=6.1
+R3.1 melody: play sgcue -> assassin sc=4.7
+R3.1 melody: play sgprelude -> assassin sc=3.6
+R3.1 melody: play sgcleansing -> assassin sc=1.6
+R3.1 melody: play sgsoftchord -> singer sc=1.6
+R3.2 -: STATE deathbringer 60/60 b3 inc20, melody 60/60 b3 inc11 | Dwarf Shieldwall 57/59 b8 {poison:1 etaunt:1} [Shield Bash 8], Dwarf Crossbowman 30/32 b3 {poison:1} [Quarrel 11], Thunder Rune-Priest 12/25 b3 {poison:4} [Lightning Bolt 12]
+R3.2 deathbringer: play stab -> e34 sc=9.2
+R3.2 deathbringer: play taintneedle -> e34 sc=9.8
+R3.2 deathbringer: play toxiccut -> e34 sc=6.5
+R3.2 deathbringer: play db2_plaguebite -> e34 sc=4.5
+R3.2 melody: play sgsoftchord -> assassin sc=7.1
+R3.2 melody: play sgsoftchord -> assassin sc=6.7
+R3.2 melody: play sgpeptalk -> assassin sc=5.1
+R3.2 melody: play sgcue -> assassin sc=3.5
+R3.3 -: STATE deathbringer 53/60 b3 inc12, melody 52/60 b3 inc14 | Dwarf Shieldwall 31/59 b3 {poison:5 dbVir:4 dbInfect:2} [Shield Bash 8], Dwarf Crossbowman 29/32 b3 {} [Armor-Piercing Bolt 10], Thunder Rune-Priest 8/25 b3 {poison:3} [Thunderclap 4]
+R3.3 deathbringer: play toxiccut -> e33 sc=33.6
+R3.3 deathbringer: play evade -> singer sc=7.0
+R3.3 deathbringer: play toxicmist sc=6.2
+R3.3 deathbringer: play db2_poxcloak sc=5.6
+R3.3 melody: play sghum -> singer sc=6.8
+R3.3 melody: play sgprelude -> singer sc=4.6
+R3.3 melody: play sgcue -> assassin sc=3.0
+R3.3 melody: play sgcleansing -> assassin sc=1.7
+R3.3 melody: play sgpeptalk -> assassin sc=2.5
+R3.4 -: STATE deathbringer 52/60 b3 inc12, melody 58/60 b3 inc0 | Dwarf Shieldwall 24/59 b3 {poison:6 dbVir:7 dbInfect:1} [Shield Wall ], Dwarf Crossbowman 24/32 b3 {poison:4} [Quarrel 11]
+R3.4 deathbringer: play stab -> e34 sc=10.7
+R3.4 deathbringer: play stab -> e32 sc=9.2
+R3.4 deathbringer: play taintneedle -> e34 sc=5.7
+R3.4 deathbringer: play db2_plaguebite -> e32 sc=5.1
+R3.4 melody: play sghum -> assassin sc=5.1
+R3.4 melody: play sghum -> assassin sc=4.9
+R3.4 melody: play sgsoftchord -> assassin sc=4.3
+R3.4 melody: play sgprelude -> assassin sc=3.5
+R3.4 melody: play sgcue -> assassin sc=3.0
+R3.4 melody: play sgpeptalk -> assassin sc=1.5
+R3.4 deathbringer: pick db2_patientzero
+R3.4 melody: pick sgcleansing
+R4.4 -: event anomaly n1 buttons 1 phase event
+R4.4 -: event anomaly n2 buttons 48 phase event
+R4.4 -: event anomaly n3 buttons 48 phase event
+R4.4 -: event anomaly n4 buttons 46 phase event
+R4.4 -: event anomaly n5 buttons 46 phase event
+R4.4 -: event anomaly n6 buttons 46 phase event
+R4.4 -: event anomaly n7 buttons 46 phase event
+R4.4 -: event anomaly n8 buttons 34 phase event
+R4.4 -: event anomaly n9 buttons 23 phase event
+R4.4 -: event anomaly n10 buttons 23 phase event
+R4.4 -: event anomaly n11 buttons 23 phase event
+R4.4 -: event anomaly n12 buttons 23 phase event
+R4.4 -: event anomaly n13 buttons 22 phase event
+R4.4 -: event anomaly n14 buttons 21 phase event
+R4.4 -: event anomaly n15 buttons 20 phase event
+R4.4 -: event anomaly n16 buttons 20 phase event
+R4.4 -: event anomaly n17 buttons 19 phase event
+R4.4 -: event anomaly n18 buttons 19 phase event
+R4.4 -: event anomaly n19 buttons 19 phase event
+R4.4 -: event anomaly n20 buttons 19 phase event
+R4.4 -: event anomaly n21 buttons 18 phase event
+R4.4 -: event anomaly n22 buttons 16 phase event
+R4.4 -: event anomaly n23 buttons 16 phase event
+R4.4 -: event anomaly n24 buttons 16 phase event
+R4.4 -: event anomaly n25 buttons 15 phase event
+R4.4 -: event anomaly n26 buttons 15 phase event
+R4.4 -: event anomaly n27 buttons 14 phase event
+R4.4 -: event anomaly n28 buttons 14 phase event
+R4.4 -: event anomaly n29 buttons 13 phase event
+R4.4 -: event anomaly n30 buttons 11 phase event
+R4.4 -: event anomaly n31 buttons 10 phase event
+R4.4 -: event anomaly n32 buttons 10 phase event
+R4.4 -: event anomaly n33 buttons 10 phase event
+R4.4 -: event anomaly n34 buttons 10 phase event
+R4.4 -: event anomaly n35 buttons 10 phase event
+R4.4 -: event anomaly n36 buttons 8 phase event
+R4.4 -: event anomaly n37 buttons 8 phase event
+R4.4 -: event anomaly n38 buttons 8 phase event
+R4.4 -: event anomaly n39 buttons 6 phase event
+R4.4 -: event anomaly n40 buttons 5 phase event
+R5.1 -: STATE deathbringer 59/60 b3 inc0, melody 58/60 b3 inc12 | Dwarf Crossbowman 35/35 b3 {} [Armor-Piercing Bolt 12], Dwarf Thane 161/161 b3 {} [War Horn ]
+R5.1 deathbringer: play stab -> e44 sc=8.2
+R5.1 deathbringer: play evade -> singer sc=5.0
+R5.1 deathbringer: play db2_plaguebite -> e44 sc=3.3
+R5.1 deathbringer: play venomprep sc=1.4
+R5.1 deathbringer: play dirtytrick -> e44 sc=13.3
+R5.1 deathbringer: play toxicmist sc=4.5
+R5.1 melody: play sgcue -> assassin sc=4.7
+R5.1 melody: play sgpeptalk -> assassin sc=2.5
+R5.1 melody: play sguptempo -> assassin sc=2.4
+R5.1 melody: play sghum -> singer sc=1.6
+R5.2 -: STATE deathbringer 59/60 b3 inc33, melody 60/60 b3 inc17 | Dwarf Crossbowman 21/35 b3 {dbVir:4 dbInfect:2 poison:1 strength:1} [Armor-Piercing Bolt 12], Pebble Golem 22/22 b3 {c3summon:1 strength:1} [Huddle ], Dwarf Thane 159/161 b3 {poison:1} [Shield Throw 20]
+R5.2 deathbringer: play stab -> e44 sc=10.7
+R5.2 deathbringer: play taintneedle -> e44 sc=9.8
+R5.2 deathbringer: play db2_poxcloak sc=8.3
+R5.2 deathbringer: play taintneedle -> e46 sc=6.8
+R5.2 deathbringer: play toxiccut -> e46 sc=6.5
+R5.2 melody: play sgwarmsound sc=16.2
+R5.2 melody: play sgsoftchord -> assassin sc=6.9
+R5.2 melody: play sgpeptalk -> assassin sc=4.6
+R5.2 melody: play sgcue -> assassin sc=3.5
+R5.3 -: STATE deathbringer 45/60 b3 inc33, melody 52/60 b3 inc14 | Dwarf Crossbowman 1/35 b14 {dbVir:6 dbInfect:1 poison:3 strength:1} [Quarrel 13], Pebble Golem 13/22 b19 {c3summon:1 strength:1 poison:4} [Pebble Toss 5], Dwarf Thane 158/161 b14 {dbVir:3 dbInfect:2} [Hammerfall 27]
+R5.3 deathbringer: play db2_plaguebite -> e44 sc=51.0
+R5.3 deathbringer: play dirtytrick -> e43 sc=36.3
+R5.3 deathbringer: play evade -> assassin sc=9.9
+R5.3 deathbringer: play toxicmist sc=6.2
+R5.3 melody: play sglullaby -> assassin sc=9.5
+R5.3 melody: play sgsoftchord -> assassin sc=5.7
+R5.3 melody: play sgpeptalk -> singer sc=5.1
+R5.3 melody: play sgprelude -> assassin sc=3.8
+R5.3 melody: play sgcue -> assassin sc=3.0
+R5.4 -: STATE deathbringer 43/60 b3 inc0, melody 52/60 b3 inc24 | Dwarf Thane 148/161 b3 {poison:9 dbVir:3 dbInfect:1 strength:2} [Shield Throw 20]
+R5.4 deathbringer: play dirtytrick -> e43 sc=25.3
+R5.4 deathbringer: play taintneedle -> e43 sc=8.3
+R5.4 deathbringer: play evade -> singer sc=7.6
+R5.4 deathbringer: play db2_plaguebite -> e43 sc=5.1
+R5.4 melody: play sghum -> assassin sc=5.1
+R5.4 melody: play sgpeptalk -> assassin sc=5.1
+R5.4 melody: play sghum -> singer sc=5.1
+R5.4 melody: play sgcue -> assassin sc=3.0
+R5.4 melody: play sgoctave -> e43 sc=1.9
+R5.5 -: STATE deathbringer 47/60 b3 inc32, melody 52/60 b3 inc0 | Dwarf Thane 118/161 b14 {poison:11 strength:2} [Hammerfall 27]
+R5.5 deathbringer: play stab -> e43 sc=10.4
+R5.5 deathbringer: play toxiccut -> e43 sc=7.0
+R5.5 deathbringer: play toxicmist sc=3.2
+R5.5 melody: play sgwarmsound sc=12.1
+R5.5 melody: play sgsoftchord -> assassin sc=7.2
+R5.5 melody: play sghum -> assassin sc=6.0
+R5.5 melody: play sgpeptalk -> assassin sc=3.4
+R5.5 melody: play sgcue -> assassin sc=3.0
+R5.6 -: STATE deathbringer 33/60 b3 inc0, melody 52/60 b3 inc0 | Dwarf Thane 91/161 b3 {poison:14 strength:2} [War Horn ]
+R5.6 deathbringer: play dirtytrick -> e43 sc=4.6
+R5.6 deathbringer: play db2_plaguebite -> e43 sc=8.6
+R5.6 deathbringer: play toxicmist sc=3.2
+R5.6 deathbringer: play venomprep sc=1.4
+R5.6 melody: play sghum -> assassin sc=6.0
+R5.6 melody: play sgcue -> assassin sc=3.0
+R5.6 melody: play sgpeptalk -> assassin sc=2.5
+R5.6 melody: play sgcleansing -> assassin sc=1.3
+R5.6 melody: play sghum -> assassin sc=3.9
+R5.7 -: STATE deathbringer 41/60 b3 inc35, melody 52/60 b3 inc0 | Dwarf Shield-Bearer 28/28 b3 {c3summon:1 strength:1} [Over Here! ], Dwarf Thane 61/161 b3 {poison:15 strength:2 dbVir:4 dbInfect:2} [Hammerfall 27]
+R5.7 deathbringer: play dirtytrick -> e43 sc=56.3
+R5.7 deathbringer: play stab -> e52 sc=10.7
+R5.7 deathbringer: play taintneedle -> e52 sc=7.7
+R5.7 deathbringer: play toxiccut -> e52 sc=7.0
+R5.7 deathbringer: play db2_plaguebite -> e52 sc=5.0
+R5.7 melody: play sgsoftchord -> assassin sc=8.7
+R5.7 melody: play sghum -> assassin sc=7.0
+R5.7 melody: play sgpeptalk -> assassin sc=5.1
+R5.7 melody: play sgpeptalk -> assassin sc=5.1
+R5.7 melody: play sgcue -> assassin sc=3.0
+R5.7 melody: play sguptempo -> assassin sc=0.5
+R5.8 -: STATE deathbringer 30/60 b3 inc0, melody 52/60 b3 inc26 | Dwarf Thane 42/161 b3 {poison:18 strength:2 dbVir:8 dbInfect:1} [Shield Throw 20]
+R5.8 deathbringer: play stab -> e43 sc=12.2
+R5.8 deathbringer: play evade -> singer sc=8.8
+R5.8 deathbringer: play venomprep sc=1.4
+R5.8 deathbringer: play dirtytrick -> e43 sc=27.1
+R5.8 melody: play sgwarmsound sc=7.0
+R5.8 melody: play sgcue -> assassin sc=3.0
+R5.8 melody: play sgpeptalk -> assassin sc=1.5
+R5.8 deathbringer: pick selfmutation
+R5.8 melody: pick sgreverb
+R7.1 -: STATE deathbringer 29/60 b3 inc14, melody 52/60 b3 inc24 | Granite Sentinel 92/92 b3 {} [Stone Wall ], Dwarf Cutthroat 60/60 b3 {} [Ambush 17], Boulder Hurler 54/54 b3 {} [Rolling Boulder 14]
+R7.1 deathbringer: play evade -> assassin sc=11.8
+R7.1 deathbringer: play taintneedle -> e66 sc=8.9
+R7.1 deathbringer: play selfmutation sc=8.1
+R7.1 deathbringer: play toxiccut -> e66 sc=12.9
+R7.1 deathbringer: play db2_plaguebite -> e66 sc=3.3
+R7.1 deathbringer: play venomprep sc=1.1
+R7.1 melody: play sgsoftchord -> singer sc=7.9
+R7.1 melody: play sgsoftchord -> singer sc=7.4
+R7.1 melody: play sgprelude -> assassin sc=7.2
+R7.1 melody: play sgreverb sc=24.9
+R7.1 melody: play sgcue -> assassin sc=4.7
+R7.1 melody: play sghum -> assassin sc=3.3
+R7.1 melody: play sghum -> assassin sc=3.0
+R7.2 -: STATE deathbringer 52/60 b3 inc30, melody 53/60 b3 inc16 | Granite Sentinel 76/92 b17 {poison:4 dbVir:4 dbInfect:2} [Slab Smash 13], Dwarf Cutthroat 60/60 b3 {} [Twin Axes 8], Boulder Hurler 54/54 b3 {} [Boulder 17]
+R7.2 deathbringer: play dirtytrick -> e68 sc=21.6
+R7.2 deathbringer: play toxicmist sc=9.2
+R7.2 deathbringer: play taintneedle -> e67 sc=8.8
+R7.2 deathbringer: play db2_poxcloak sc=8.0
+R7.2 melody: play sgoctave -> e66 sc=5.2
+R7.2 melody: play sgpeptalk -> assassin sc=4.6
+R7.2 melody: play sgpeptalk -> assassin sc=4.6
+R7.2 melody: play sgcue -> assassin sc=3.5
+R7.3 -: STATE deathbringer 36/60 b3 inc14, melody 44/60 b3 inc24 | Granite Sentinel 70/92 b3 {poison:5 dbVir:4 dbInfect:1} [Rumble ], Dwarf Cutthroat 53/60 b3 {poison:4} [Ambush 17], Boulder Hurler 52/54 b3 {poison:1 dbVir:3 dbInfect:2} [Rolling Boulder 14]
+R7.3 deathbringer: play db2_plaguebite -> e66 sc=13.6
+R7.3 deathbringer: play evade -> singer sc=10.2
+R7.3 deathbringer: play toxicmist sc=9.2
+R7.3 melody: play sgwarmsound sc=20.5
+R7.3 melody: play sglullaby -> singer sc=9.7
+R7.3 melody: play sgsoftchord -> assassin sc=6.7
+R7.3 melody: play sghum -> assassin sc=4.0
+R7.3 melody: play sgcue -> assassin sc=3.0
+R7.4 -: STATE deathbringer 40/60 b3 inc15, melody 41/60 b3 inc27 | Granite Sentinel 30/92 b11 {poison:6 etaunt:1} [Stone Wall ], Dwarf Cutthroat 47/60 b3 {poison:5} [Ambush 17], Boulder Hurler 49/54 b3 {poison:2 dbVir:3 dbInfect:1} [Rolling Boulder 14]
+R7.4 deathbringer: play dirtytrick -> e68 sc=31.2
+R7.4 deathbringer: play stab -> e66 sc=10.3
+R7.4 deathbringer: play taintneedle -> e66 sc=9.7
+R7.4 deathbringer: play db2_poxcloak sc=8.3
+R7.4 deathbringer: play venomprep sc=1.4
+R7.4 deathbringer: play toxicmist sc=9.2
+R7.4 melody: play sgsoftchord -> singer sc=11.2
+R7.4 melody: play sgprelude -> singer sc=7.8
+R7.4 melody: play sgwarmsound sc=12.1
+R7.4 melody: play sghum -> singer sc=4.2
+R7.4 melody: play sgcue -> assassin sc=3.0
+R7.5 -: STATE deathbringer 40/60 b3 inc0, melody 38/60 b3 inc38 | Granite Sentinel 9/92 b17 {poison:10 dbVir:3 dbInfect:2} [Rumble ], Dwarf Cutthroat 40/60 b3 {poison:6} [Ambush 17], Boulder Hurler 42/54 b3 {poison:3} [Boulder 17]
+R7.5 deathbringer: play evade -> singer sc=28.5
+R7.5 deathbringer: play taintneedle -> e67 sc=10.8
+R7.5 deathbringer: play db2_plaguebite -> e67 sc=9.0
+R7.5 deathbringer: play venomprep sc=2.8
+R7.5 deathbringer: play stab -> e67 sc=16.1
+R7.5 melody: play sgsoftchord -> singer sc=21.8
+R7.5 melody: play sgsoftchord -> singer sc=15.9
+R7.5 melody: play sghum -> singer sc=9.4
+R7.5 melody: play sghum -> singer sc=7.9
+R7.5 melody: play sgcue -> assassin sc=3.0
+R7.5 melody: play sgcleansing -> assassin sc=1.2
+R7.6 -: STATE deathbringer 40/60 b3 inc19, melody 26/60 b3 inc0 | Boulder Hurler 22/54 b3 {poison:19 dbVir:8 dbInfect:1} [Boulder 17]
+R7.6 deathbringer: play dirtytrick -> e68 sc=21.9
+R7.6 deathbringer: play db2_poxcloak sc=8.7
+R7.6 deathbringer: play toxicmist sc=3.2
+R7.6 melody: play sgcue -> assassin sc=3.0
+R7.6 melody: play sgpeptalk -> assassin sc=2.5
+R7.6 melody: play sgpeptalk -> assassin sc=2.0
+R7.6 melody: play sgprelude -> assassin sc=1.3
+R7.6 melody: play sghum -> singer sc=5.3
+R7.6 deathbringer: pick corrode
+R7.6 melody: pick sgheadphones
+R9.1 -: STATE deathbringer 58/60 b3 inc0, melody 48/60 b3 inc30 | Dwarf Shieldwall 80/80 b3 {} [Over Here! ], Boulder Hurler 62/62 b3 {} [Rolling Boulder 16], Obsidian Hexstone 59/59 b3 {} [Obsidian Bolt 14]
+R9.1 deathbringer: play selfmutation sc=10.9
+R9.1 deathbringer: play evade -> singer sc=9.2
+R9.1 deathbringer: play taintneedle -> e80 sc=8.9
+R9.1 deathbringer: play taintneedle -> e80 sc=7.7
+R9.1 deathbringer: play toxicmist sc=7.5
+R9.1 deathbringer: play db2_plaguebite -> e80 sc=3.3
+R9.1 melody: play sglullaby -> singer sc=12.4
+R9.1 melody: play sgwarmsound sc=9.1
+R9.1 melody: play sgsoftchord -> singer sc=7.0
+R9.1 melody: play sgcue -> assassin sc=4.7
+R9.1 melody: play sgprelude -> singer sc=4.5
+R9.1 melody: play sghum -> singer sc=3.2
+R9.2 -: STATE deathbringer 58/60 b3 inc16, melody 51/60 b3 inc8 | Dwarf Shieldwall 62/80 b10 {poison:7 dbVir:4 dbInfect:2 etaunt:1} [Shield Wall ], Boulder Hurler 60/62 b3 {poison:1} [Rolling Boulder 16], Obsidian Hexstone 57/59 b3 {poison:1} [Cursed Shard ]
+R9.2 deathbringer: play dirtytrick -> e81 sc=24.2
+R9.2 deathbringer: play corrode -> e80 sc=8.5
+R9.2 deathbringer: play stab -> e80 sc=10.3
+R9.2 deathbringer: play toxiccut -> e80 sc=8.6
+R9.2 melody: play sgheadphones sc=7.2
+R9.2 melody: play sghum -> e80 sc=8.1
+R9.2 melody: play sgcue -> assassin sc=4.7
+R9.2 melody: play sgoctave -> e80 sc=2.5
+R9.3 -: STATE deathbringer 52/60 b3 inc30, melody 51/60 b3 inc3 | Dwarf Shieldwall 27/80 b16 {poison:10 dbVir:7 dbInfect:1 bulwark:20} [Hammer 11], Boulder Hurler 59/62 b3 {} [Gravel Spray 5], Obsidian Hexstone 56/59 b3 {} [Obsidian Bolt 14]
+R9.3 deathbringer: play corrode -> e81 sc=10.5
+R9.3 deathbringer: play toxicmist sc=8.7
+R9.3 deathbringer: play db2_plaguebite -> e81 sc=6.5
+R9.3 deathbringer: play venomprep sc=0.9
+R9.3 melody: play sgreverb -> e80 sc=33.4
+R9.3 melody: play sgsoftchord -> assassin sc=7.2
+R9.3 melody: play sgcue -> assassin sc=3.5
+R9.3 melody: play sghum -> e81 sc=3.4
+R9.4 -: STATE deathbringer 29/60 b3 inc35, melody 51/60 b3 inc0 | Dwarf Shieldwall 8/80 b3 {poison:11} [Shield Bash 13], Boulder Hurler 22/62 b3 {poison:3 dbVir:4 dbInfect:2} [Boulder 19], Obsidian Hexstone 45/59 b3 {poison:1} [Cursed Shard ]
+R9.4 deathbringer: play stab -> e80 sc=113.3
+R9.4 deathbringer: play dirtytrick -> e81 sc=35.0
+R9.4 deathbringer: play db2_poxcloak sc=12.3
+R9.4 deathbringer: play evade -> assassin sc=10.2
+R9.4 deathbringer: play taintneedle -> e79 sc=8.8
+R9.4 deathbringer: play venomprep sc=1.1
+R9.4 deathbringer: play toxicmist sc=5.7
+R9.4 melody: play sghum -> assassin sc=6.8
+R9.4 melody: play sgcleansing -> assassin sc=3.8
+R9.4 melody: play sgcue -> assassin sc=3.5
+R9.4 melody: play sgpeptalk -> assassin sc=2.5
+R9.4 melody: play sgprelude -> assassin sc=1.5
+R9.5 -: STATE deathbringer 33/60 b3 inc5, melody 51/60 b3 inc28 | Boulder Hurler 6/62 b3 {poison:15 dbVir:4 dbInfect:1} [Rolling Boulder 16], Obsidian Hexstone 37/59 b3 {poison:5 dbVir:4 dbInfect:2} [Shadow Quake 9]
+R9.5 deathbringer: play stab -> e81 sc=77.9
+R9.5 deathbringer: play corrode -> e79 sc=10.0
+R9.5 deathbringer: play db2_plaguebite -> e79 sc=8.0
+R9.5 melody: play sghum -> assassin sc=6.2
+R9.5 melody: play sgsoftchord -> singer sc=5.8
+R9.5 melody: play sghum -> assassin sc=5.8
+R9.5 melody: play sgprelude -> assassin sc=5.2
+R9.5 melody: play sgcue -> assassin sc=3.0
+R9.5 melody: play sgpeptalk -> assassin sc=1.5
+R9.6 -: STATE deathbringer 41/60 b3 inc0, melody 48/60 b3 inc15 | Obsidian Hexstone 5/59 b3 {poison:21 dbVir:14 dbInfect:1} [Obsidian Bolt 14]
+R9.6 deathbringer: play stab -> e79 sc=291.7
+R9.6 deathbringer: pick venomfang
+R9.6 melody: pick sgcleansing
+R10.1 -: STATE deathbringer 41/60 b3 inc0, melody 48/60 b3 inc16 | Vaelor, the Aegis Colossus 333/333 b3 {} [Raise Aegis 16]
+R10.1 deathbringer: play stab -> e92 sc=8.2
+R10.1 deathbringer: play corrode -> e92 sc=6.5
+R10.1 deathbringer: play evade -> singer sc=6.3
+R10.1 melody: play sghum -> e92 sc=12.1
+R10.1 melody: play sgwarmsound sc=8.2
+R10.1 melody: play sgcue -> assassin sc=4.7
+R10.1 melody: play sgprelude -> singer sc=4.5
+R10.2 -: STATE deathbringer 41/60 b3 inc0, melody 48/60 b3 inc0 | Vaelor, the Aegis Colossus 310/333 b3 aegis[24,25,25] {aegis:24} [Charging (1/2) ]
+R10.2 deathbringer: play dirtytrick -> e92 sc=4.6
+R10.2 deathbringer: play venomfang -> e92 sc=6.3
+R10.2 deathbringer: play toxiccut -> e92 sc=5.7
+R10.2 deathbringer: play db2_plaguebite -> e92 sc=2.4
+R10.2 deathbringer: play venomprep sc=1.4
+R10.2 deathbringer: play selfmutation sc=9.2
+R10.2 deathbringer: play taintneedle -> e92 sc=8.8
+R10.2 melody: play sgcue -> assassin sc=4.7
+R10.2 melody: play sgpeptalk -> assassin sc=2.5
+R10.2 melody: play sgreverb -> e92 sc=0.4
+R10.3 -: STATE deathbringer 40/60 b3 inc79, melody 48/60 b3 inc40 | Vaelor, the Aegis Colossus 310/333 b3 aegis[17,25,25] {poison:7 aegis:17 dbVir:5 dbInfect:2 charging:1} [Annihilation Beam 79]
+R10.3 deathbringer: play venomfang -> e92 sc=9.4
+R10.3 deathbringer: play stab -> e92 sc=31.9
+R10.3 deathbringer: play taintneedle -> e92 sc=7.1
+R10.3 melody: play sglullaby -> singer sc=18.5
+R10.3 melody: play sghum -> e92 sc=7.3
+R10.3 melody: play sgcue -> assassin sc=4.7
+R10.3 melody: play sghum -> e92 sc=4.4
+R10.4 -: STATE deathbringer DEAD, melody 22/60 b3 inc44 | Vaelor, the Aegis Colossus 310/333 b3 aegis[25] {poison:12 aegis:25 dbVir:8 dbInfect:1} [Shield Bash 20]
+R10.4 melody: play sgsoftchord -> singer sc=5.0
+R10.4 melody: play sgprelude -> singer sc=6.8
+R10.4 melody: play sgwarmsound sc=14.5
+R10.4 melody: play sgoctave -> e92 sc=9.6
+R10.4 melody: play sgcue -> singer sc=2.9

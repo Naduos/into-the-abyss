@@ -1,0 +1,229 @@
+R1.1 -: STATE barbarian 70/70 b0 inc0, stormweaver 62/62 b0 inc0 | Oakshield Sapling 51/51 {} [Provoke ], Mother Fern 34/34 {} [Sprout Call ]
+R1.1 barbarian: play deepwound sc=11.3
+R1.1 barbarian: play axecleave sc=8.6
+R1.1 barbarian: play axecleave sc=7.4
+R1.1 stormweaver: play sw_chainvolley -> e21 sc=5.5
+R1.1 stormweaver: play sw_gatheringclouds sc=6.0
+R1.1 stormweaver: play sw_galeshot -> e21 sc=9.3
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sw_sparkscreen -> knight sc=2.1
+R1.1 stormweaver: play sparkarrow sc=3.7
+R1.1 stormweaver: play sw_rainshield -> ranger sc=1.3
+R1.2 -: STATE barbarian 70/70 b0 inc0, stormweaver 62/62 b0 inc0 | Mother Fern 24/34 b5 {} [Fern Blessing ], Sprout 17/17 {c3summon:1} [Sap Mend ]
+R1.2 barbarian: play recklessswing sc=8.6
+R1.2 barbarian: play axecleave sc=9.1
+R1.2 barbarian: play bloodfeast sc=3.7
+R1.2 stormweaver: play sw_crackleshot -> e22 sc=6.0
+R1.2 stormweaver: play sw_crackleshot -> e22 sc=304.4
+R1.2 barbarian: pick blaststand
+R1.2 stormweaver: pick sw_galeforce
+R2.1 -: STATE barbarian 70/70 b0 inc12, stormweaver 62/62 b0 inc0 | Oakshield Sapling 59/59 {} [Heartwood ], Venus Snapjaw 57/57 {} [Thrashing Jaws 5]
+R2.1 barbarian: play braceyourself sc=10.8
+R2.1 barbarian: play axecleave sc=9.4
+R2.1 barbarian: play recklessswing sc=8.3
+R2.1 barbarian: play bloodfeast sc=2.6
+R2.1 stormweaver: play sw_galeforce sc=8.3
+R2.1 stormweaver: play sw_gatheringclouds sc=4.8
+R2.1 stormweaver: play sw_crackleshot -> e34 sc=9.5
+R2.1 stormweaver: play sw_crackleshot -> e34 sc=4.8
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.2 -: STATE barbarian 68/70 b0 inc13, stormweaver 62/62 b0 inc0 | Oakshield Sapling 16/59 b6 {bulwark:25} [Bark Wall ], Venus Snapjaw 38/57 {} [Devour 11]
+R2.2 barbarian: play braceyourself sc=11.2
+R2.2 barbarian: play savageroar sc=6.7
+R2.2 barbarian: play deepwound sc=7.5
+R2.2 barbarian: play axecleave sc=5.4
+R2.2 stormweaver: play sw_galeshot -> e33 sc=5.9
+R2.2 stormweaver: play sw_chainvolley -> e33 sc=5.5
+R2.2 stormweaver: play sw_gust sc=6.7
+R2.2 stormweaver: play sparkarrow sc=3.2
+R2.2 stormweaver: play sparkarrow sc=2.1
+R2.2 stormweaver: play sw_sparkscreen -> ranger sc=2.1
+R2.2 stormweaver: play sparkarrow sc=3.7
+R2.2 stormweaver: play sw_rainshield -> knight sc=1.3
+R2.2 stormweaver: play ar_crouch -> knight sc=1.0
+R2.2 stormweaver: play sparkarrow sc=3.7
+R2.3 -: STATE barbarian 68/70 b0 inc15, stormweaver 62/62 b0 inc0 | Venus Snapjaw 16/57 {} [Snap 13]
+R2.3 barbarian: play braceyourself sc=11.5
+R2.3 barbarian: play axecleave sc=9.4
+R2.3 barbarian: play axecleave sc=287.8
+R2.3 barbarian: pick bonecrusher
+R2.3 stormweaver: pick sw_brewingtempest
+R3.1 -: STATE barbarian 68/70 b0 inc28, stormweaver 62/62 b0 inc0 | Elder Thornwood 206/206 {} [Root Smash 23]
+R3.1 barbarian: play braceyourself sc=13.6
+R3.1 barbarian: play braceyourself sc=9.6
+R3.1 barbarian: play axecleave sc=4.7
+R3.1 stormweaver: play sw_sparkscreen -> knight sc=9.8
+R3.1 stormweaver: play sw_rainshield -> knight sc=8.6
+R3.1 stormweaver: play sw_crackleshot -> e46 sc=5.4
+R3.1 stormweaver: play ar_crouch -> knight sc=2.6
+R3.1 stormweaver: play sw_galeshot -> e46 sc=1.4
+R3.2 -: STATE barbarian 68/70 b0 inc8, stormweaver 54/62 b0 inc8 | Elder Thornwood 183/206 {} [Thorn Barrage 8]
+R3.2 barbarian: play savageroar sc=10.6
+R3.2 barbarian: play deepwound sc=7.9
+R3.2 barbarian: play bloodfeast sc=5.2
+R3.2 barbarian: play recklessswing sc=3.3
+R3.2 stormweaver: play sw_brewingtempest sc=9.3
+R3.2 stormweaver: play ar_crouch -> knight sc=8.6
+R3.2 stormweaver: play sw_gatheringclouds sc=9.8
+R3.2 stormweaver: play sw_gust sc=3.4
+R3.2 stormweaver: play sw_crackleshot -> e46 sc=1.0
+R3.3 -: STATE barbarian 62/70 b0 inc0, stormweaver 46/62 b0 inc0 | Elder Thornwood 140/206 {bleed:3} [Barkskin ]
+R3.3 barbarian: play bonecrusher sc=24.4
+R3.3 barbarian: play deepwound sc=7.8
+R3.3 barbarian: play bloodfeast sc=5.4
+R3.3 barbarian: play axecleave sc=4.0
+R3.3 stormweaver: play sw_gatheringclouds sc=6.3
+R3.3 stormweaver: play sw_rainshield -> knight sc=3.9
+R3.3 stormweaver: play sw_galeforce sc=3.4
+R3.4 -: STATE barbarian 59/70 b0 inc31, stormweaver 43/62 b0 inc0 | Elder Thornwood 66/206 b29 {bleed:6} [Root Smash 23]
+R3.4 barbarian: play braceyourself sc=17.2
+R3.4 barbarian: play savageroar sc=6.6
+R3.4 stormweaver: play sw_sparkscreen -> knight sc=13.0
+R3.4 stormweaver: play ar_crouch -> knight sc=9.7
+R3.4 stormweaver: play sw_gust sc=8.1
+R3.4 stormweaver: play sw_crackleshot -> e46 sc=0.7
+R3.5 -: STATE barbarian 51/70 b0 inc9, stormweaver 39/62 b0 inc9 | Elder Thornwood 60/206 {bleed:5} [Thorn Barrage 8]
+R3.5 barbarian: play bonecrusher sc=27.1
+R3.5 barbarian: play braceyourself sc=13.0
+R3.5 barbarian: play recklessswing sc=7.3
+R3.5 stormweaver: play sw_rainshield -> ranger sc=12.9
+R3.5 stormweaver: play sw_gust sc=4.5
+R3.5 stormweaver: play sw_crackleshot -> e46 sc=6.6
+R3.5 barbarian: pick brutaldrag
+R3.5 stormweaver: pick sw_lingeringclouds
+R4.5 -: event hunt n1 buttons 4 phase event
+R4.1 -: STATE barbarian 44/70 b0 inc22, stormweaver 39/62 b0 inc17 | Reed Archer 40/40 {} [Piercing Reed 11], Reed Archer 38/38 {} [Aimed Shot 11], Pinecone Sniper 35/35 {} [Pinecone Shot 11]
+R4.1 barbarian: play brutaldrag -> e63 sc=17.1
+R4.1 barbarian: play deepwound sc=15.1
+R4.1 barbarian: play axecleave sc=73.0
+R4.1 barbarian: play axecleave sc=9.4
+R4.1 stormweaver: play sw_rainshield -> ranger sc=11.4
+R4.1 stormweaver: play ar_crouch -> knight sc=9.9
+R4.1 stormweaver: play sw_crackleshot -> e64 sc=9.5
+R4.1 stormweaver: play sw_crackleshot -> e64 sc=4.8
+R4.1 stormweaver: play sw_gust sc=3.1
+R4.1 stormweaver: play sparkarrow sc=3.7
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.2 -: STATE barbarian 39/70 b0 inc22, stormweaver 33/62 b0 inc6 | Reed Archer 9/38 {} [Aimed Shot 11], Pinecone Sniper 28/35 {} [Needle Pierce 11]
+R4.2 barbarian: play bonecrusher sc=72.2
+R4.2 barbarian: play axecleave sc=11.4
+R4.2 barbarian: play braceyourself sc=2.4
+R4.2 stormweaver: play sw_lingeringclouds sc=14.2
+R4.2 stormweaver: play sw_galeshot -> e65 sc=7.0
+R4.2 stormweaver: play sw_gatheringclouds sc=8.4
+R4.2 stormweaver: play sparkarrow sc=3.7
+R4.2 stormweaver: play sw_galeforce sc=289.8
+R4.2 barbarian: pick worldbreaker
+R4.2 stormweaver: pick sw_highvoltage
+R4.2 -: event hunt n2 buttons 4 phase event
+R4.1 -: STATE barbarian 39/70 b0 inc22, stormweaver 33/62 b0 inc6 | Nightshade 38/38 {} [Venom Splash 6], Nightshade 42/42 {} [Venom Splash 6], Spore Shaman 45/45 {} [Fungal Bolt 10]
+R4.1 barbarian: play savageroar sc=31.5
+R4.1 barbarian: play brutaldrag -> e75 sc=17.1
+R4.1 barbarian: play axecleave sc=13.4
+R4.1 barbarian: play axecleave sc=32.9
+R4.1 stormweaver: play sw_sparkscreen -> knight sc=13.1
+R4.1 stormweaver: play sw_rainshield -> knight sc=11.3
+R4.1 stormweaver: play sw_galeforce sc=10.6
+R4.1 stormweaver: play sw_crackleshot -> e76 sc=4.8
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.2 -: STATE barbarian 37/70 b0 inc11, stormweaver 31/62 b0 inc11 | Nightshade 23/42 {} [Thorn Bolt 10], Spore Shaman 32/45 {} [Fungal Bolt 10]
+R4.2 barbarian: play worldbreaker sc=58.8
+R4.2 stormweaver: play ar_crouch -> ranger sc=12.9
+R4.2 stormweaver: play sw_brewingtempest sc=10.4
+R4.2 stormweaver: play sw_galeshot -> e77 sc=9.4
+R4.2 stormweaver: play sw_gust sc=4.5
+R4.2 stormweaver: play sparkarrow sc=3.7
+R4.2 stormweaver: play sparkarrow sc=2.6
+R4.3 -: STATE barbarian 36/70 b0 inc1, stormweaver 28/62 b0 inc1 | Spore Shaman 15/45 {} [Grow Sporelings ]
+R4.3 barbarian: play recklessswing sc=285.3
+R5.1 -: STATE barbarian 32/70 b0 inc34, stormweaver 28/62 b0 inc0 | Bramblefist Vine 90/90 {} [Twin Lash 10], Dewdrop Lily 48/48 {} [Petal Slap 9]
+R5.1 barbarian: play worldbreaker sc=242.4
+R5.1 stormweaver: play sw_brewingtempest sc=7.0
+R5.1 stormweaver: play sw_gatheringclouds sc=6.2
+R5.1 stormweaver: play sw_chainvolley -> e87 sc=9.0
+R5.1 stormweaver: play sw_gust sc=4.5
+R5.1 stormweaver: play sparkarrow sc=3.7
+R5.1 stormweaver: play sw_rainshield -> knight sc=2.6
+R5.2 -: STATE barbarian 32/70 b0 inc8, stormweaver 28/62 b0 inc4 | Dewdrop Lily 21/48 {} [Dew Splash 7]
+R5.2 barbarian: play bonecrusher sc=323.2
+R5.2 barbarian: pick indomitable
+R5.2 stormweaver: pick sw_rollingthunder
+R6.2 -: event arena n1 buttons 3 phase event
+R6.1 -: STATE barbarian 32/70 b0 inc28, stormweaver 28/62 b0 inc19 | Briarblade 118/118 {} [Thorn Lunge 19], Thornblade 118/118 {} [Whirling Thorns 9], Bloodbloom Queen 209/209 {} [Bloodroot ]
+R6.1 barbarian: play indomitable sc=81.6
+R6.1 barbarian: play axecleave sc=15.4
+R6.1 barbarian: play axecleave sc=13.4
+R6.1 stormweaver: play ar_crouch -> ranger sc=23.4
+R6.1 stormweaver: play sw_rainshield -> ranger sc=16.8
+R6.1 stormweaver: play sw_brewingtempest sc=13.7
+R6.1 stormweaver: play sw_crackleshot -> e94 sc=5.9
+R6.1 stormweaver: play sparkarrow sc=2.6
+R6.1 stormweaver: play sparkarrow sc=2.6
+R6.2 -: STATE barbarian 29/70 b0 inc51, stormweaver 22/62 b0 inc21 | Briarblade 74/118 {} [Cross Cut 25], Thornblade 118/118 {} [Backstab 21], Bloodbloom Queen 204/209 b15 {} [Blood Harvest 26]
+R6.2 barbarian: play bonecrusher sc=32.5
+R6.2 barbarian: play brutaldrag -> e94 sc=18.7
+R6.2 barbarian: play axecleave sc=18.4
+R6.2 stormweaver: play sw_rollingthunder -> e94 sc=123.4
+R6.2 stormweaver: play ar_crouch -> ranger sc=35.3
+R6.2 stormweaver: play sw_gatheringclouds sc=9.8
+R6.2 stormweaver: play sw_chainvolley -> e95 sc=5.4
+R6.2 stormweaver: play sw_gust sc=4.5
+R6.2 stormweaver: play sparkarrow sc=3.7
+R6.3 -: STATE barbarian 11/70 b0 inc0, stormweaver 5/62 b0 inc15 | Thornblade 99/118 {strength:2} [Venom Thorn 13], Bloodbloom Queen 209/209 {} [Royal Seedling ]
+R6.3 barbarian: play worldbreaker sc=191.6
+R6.3 stormweaver: play sw_gatheringclouds sc=6.3
+R6.3 stormweaver: play sw_highvoltage sc=6.0
+R6.3 stormweaver: play sw_galeforce sc=7.3
+R6.3 stormweaver: play sparkarrow sc=2.6
+R6.4 -: STATE barbarian 11/70 b0 inc14, stormweaver 5/62 b0 inc14 | Bloodbloom Queen 181/209 b15 {} [Pollen Burst 13], Sprout 23/23 {c3summon:1} [Nibble 6]
+R6.4 barbarian: play axecleave sc=29.1
+R6.4 barbarian: play axecleave sc=29.6
+R6.4 barbarian: play axecleave sc=28.4
+R6.4 barbarian: play savageroar sc=22.6
+R6.4 stormweaver: play sw_rollingthunder -> e96 sc=18.8
+R6.4 stormweaver: play sw_crackleshot -> e96 sc=4.8
+R6.4 stormweaver: play sw_gust sc=8.1
+R6.4 stormweaver: play ar_crouch -> knight sc=35.1
+R6.4 stormweaver: play sw_galeshot -> e96 sc=5.7
+R6.4 stormweaver: play sparkarrow sc=2.6
+R6.4 stormweaver: play sparkarrow sc=2.6
+R6.4 stormweaver: play sparkarrow sc=2.6
+R6.5 -: STATE barbarian 6/70 b0 inc2, stormweaver DEAD | Bloodbloom Queen 45/209 {} [Bloodroot ], Sprout 2/23 {c3summon:1} [Leafguard ]
+R6.5 barbarian: play recklessswing sc=319.4
+R6.5 barbarian: pick unbound
+R6.5 stormweaver: skip reward 
+R7.1 -: STATE barbarian 2/70 b0 inc29, stormweaver 16/62 b0 inc12 | Briar Brute 71/71 {} [Cleave 13], Reed Archer 36/36 {} [Piercing Reed 10], Pinecone Sniper 38/38 {} [Needle Pierce 10], Spore Shaman 36/36 {} [Fungal Bolt 9], Dewdrop Lily 27/27 {} [Petal Slap 6]
+R7.1 barbarian: play worldbreaker sc=114.3
+R7.1 stormweaver: play ar_crouch -> ranger sc=31.0
+R7.1 stormweaver: play sw_sparkscreen -> ranger sc=22.5
+R7.1 stormweaver: play ar_crouch -> knight sc=23.3
+R7.1 stormweaver: play sw_rollingthunder -> e108 sc=5.6
+R7.1 stormweaver: play sw_gust sc=3.1
+R7.1 stormweaver: play sparkarrow sc=3.7
+R7.1 stormweaver: play sparkarrow sc=2.6
+R7.2 -: STATE barbarian DEAD, stormweaver 15/62 b0 inc18 | Reed Archer 28/36 {} [Piercing Reed 10], Pinecone Sniper 36/38 {} [Needle Pierce 10], Spore Shaman 31/36 {} [Grow Sporelings ], Dewdrop Lily 24/27 {} [Dew Splash 5]
+R7.2 stormweaver: play sw_rainshield -> ranger sc=26.9
+R7.2 stormweaver: play sw_brewingtempest sc=18.6
+R7.2 stormweaver: play sw_gatheringclouds sc=9.8
+R7.2 stormweaver: play sw_crackleshot -> e108 sc=5.9
+R7.2 stormweaver: play sparkarrow sc=2.6
+R7.2 stormweaver: play sparkarrow sc=2.6
+R7.3 -: STATE barbarian DEAD, stormweaver 4/62 b0 inc20 | Reed Archer 17/36 {} [Piercing Reed 10], Pinecone Sniper 32/38 {} [Needle Pierce 10], Spore Shaman 27/36 {} [Spore Cloud 3], Sprout 21/21 {c3summon:1} [Leafguard ], Dewdrop Lily 18/27 {} [Petal Slap 6]
+R7.3 stormweaver: play sw_lingeringclouds sc=41.0
+R7.3 stormweaver: play sw_rainshield -> ranger sc=31.3
+R7.3 stormweaver: play sw_galeshot -> e108 sc=9.3
+R7.3 stormweaver: play sw_chainvolley -> e108 sc=4.3
+R7.3 stormweaver: play sparkarrow sc=2.6
+R7.3 stormweaver: play sparkarrow sc=2.6
+R7.4 -: STATE barbarian DEAD, stormweaver 4/62 b0 inc25 | Reed Archer 4/36 b5 {} [Aimed Shot 12], Pinecone Sniper 25/38 {} [Needle Pierce 10], Spore Shaman 25/36 {} [Fungal Bolt 9], Sprout 14/21 {c3summon:1} [Sap Mend ], Dewdrop Lily 14/27 {} [Dew Mend ]
+R7.4 stormweaver: play sw_galeforce sc=32.0
+R7.4 stormweaver: play sw_rollingthunder -> e108 sc=35.5
+R7.4 stormweaver: play sw_sparkscreen -> ranger sc=19.6
+R7.4 stormweaver: play sparkarrow sc=3.7
+R7.4 stormweaver: play sparkarrow sc=2.6

@@ -1,0 +1,72 @@
+R1.1 -: STATE assassin 59/60 b0 inc0 | Barrel Cactus Guard 23/23 {burn:1} [Spiny Wall ]
+R1.1 assassin: play stab -> e11 sc=6.9
+R1.1 assassin: play fade sc=5.1
+R1.1 assassin: play stab -> e11 sc=272.8
+R1.1 assassin: pick phantomform
+R2.1 -: STATE assassin 54/60 b0 inc18 | Saguaro Brute 36/36 {burn:1} [Scimitar Cleave 14]
+R2.1 assassin: play phantomform sc=18.4
+R2.1 assassin: play sq_cross sc=7.6
+R2.1 assassin: play nightblade -> e14 sc=7.2
+R2.1 assassin: play stab -> e14 sc=309.1
+R2.1 assassin: pick sq_cross
+R3.1 -: STATE assassin 53/60 b0 inc8 | Dune Stalker 15/15 {burn:1} [Back Sting 8], Scarab Queen 74/74 {burn:1} [Lay Eggs ]
+R3.1 assassin: play fade sc=11.2
+R3.1 assassin: play stab -> e18 sc=37.9
+R3.1 assassin: play quickexec sc=6.4
+R3.1 assassin: play stab -> e17 sc=6.6
+R3.2 -: STATE assassin 52/60 b0 inc9 | Scarab Queen 49/74 b16 {burn:1} [Acid Spray 9], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ]
+R3.2 assassin: play nightblade -> e21 sc=43.7
+R3.2 assassin: play sq_main sc=37.5
+R3.2 assassin: play throatslit -> e20 sc=34.6
+R3.2 assassin: play sq_cross sc=6.6
+R3.3 -: STATE assassin 48/60 b0 inc16 | Scarab Queen 48/74 {burn:1} [Royal Mandible 10]
+R3.3 assassin: play nightblade -> e17 sc=16.6
+R3.3 assassin: play shadowstep sc=16.1
+R3.3 assassin: play sq_cross sc=7.2
+R3.3 assassin: play throatslit -> e17 sc=4.9
+R3.4 -: STATE assassin 37/60 b0 inc4 | Scarab Queen 8/74 b23 {burn:1 bleed:1 strength:1} [Lay Eggs ]
+R3.4 assassin: play sq_feint sc=7.9
+R3.4 assassin: play phantomform sc=6.2
+R3.4 assassin: play quickexec sc=3.4
+R3.4 assassin: play stab -> e17 sc=3.9
+R3.4 assassin: play sq_t_stab sc=4.3
+R3.5 -: STATE assassin 32/60 b0 inc14 | Scarab Queen 1/74 b16 {burn:1 strength:1} [Acid Spray 9], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ], Scarab Egg 5/5 {c3summon:1 burn:1} [Incubating ]
+R3.5 assassin: play quickexec sc=44.1
+R3.5 assassin: play sq_main sc=37.5
+R3.5 assassin: play sq_cross sc=15.3
+R3.5 assassin: play sq_t_stab sc=38.3
+R3.5 assassin: play sq_cross sc=11.4
+R3.5 assassin: play shadowstep sc=3.0
+R3.5 assassin: pick sq_second
+R5.1 -: STATE assassin 59/60 b0 inc15 | Scarab 12/12 {burn:1} [Pinch 6], Sun Cactus Mage 17/17 {burn:1} [Solar Flare 7]
+R5.1 assassin: play nightblade -> e32 sc=56.1
+R5.1 assassin: play quickexec sc=283.0
+R5.1 assassin: pick blinkstrike
+R7.1 -: STATE assassin 60/61 b0 inc45 | Mirage Djinn 74/74 {intangible:1} [Sandstorm Curse 15], Mirage Djinn 74/74 {intangible:1 burn:1} [Sandstorm Curse 15], Mirage Djinn 74/74 {intangible:1 burn:1} [Sandstorm Curse 15]
+R7.1 assassin: play blinkstrike sc=140.5
+R7.1 assassin: play phantomform sc=9.6
+R7.1 assassin: play stab -> e38 sc=116.3
+R7.1 assassin: play sq_feint sc=6.9
+R7.1 assassin: play sq_false sc=2.0
+R7.2 -: STATE assassin 46/61 b0 inc81 | Mirage Djinn 73/74 b12 {intangible:1} [Mirage Strike 27], Mirage Djinn 73/74 b12 {burn:1 intangible:1} [Mirage Strike 27], Mirage Djinn 73/74 b12 {burn:1 intangible:1} [Mirage Strike 27]
+R7.2 assassin: play nightblade -> e41 sc=261.4
+R7.2 assassin: play stab -> e42 sc=143.6
+R7.2 assassin: play sq_cross sc=6.5
+R7.2 assassin: play sq_cross sc=6.0
+R7.3 -: STATE assassin 42/61 b0 inc24 | Mirage Djinn 72/74 {burn:1} [Sand Blast 12]
+R7.3 assassin: play nightblade -> e37 sc=16.6
+R7.3 assassin: play sq_cross sc=11.8
+R7.3 assassin: play sq_feint sc=8.4
+R7.3 assassin: play sq_second sc=7.1
+R7.3 assassin: play sq_t_stab sc=4.3
+R7.3 assassin: play sq_t_stab sc=4.3
+R7.4 -: STATE assassin 27/61 b0 inc17 | Mirage Djinn 39/74 {burn:1} [Sandstorm Curse 15]
+R7.4 assassin: play stab -> e37 sc=9.5
+R7.4 assassin: play quickexec sc=8.6
+R7.4 assassin: play stab -> e37 sc=6.6
+R7.4 assassin: play shadowstep sc=6.0
+R7.5 -: STATE assassin 9/61 b0 inc90 | Mirage Djinn 9/74 b12 {intangible:1} [Mirage Strike 27], Mirage Djinn 9/74 b12 {intangible:1} [Mirage Strike 27], Mirage Djinn 9/74 b12 {burn:1 intangible:1} [Mirage Strike 27]
+R7.5 assassin: play throatslit -> e45 sc=70.0
+R7.5 assassin: play sq_false sc=2.0
+R7.5 assassin: play nightblade -> e44 sc=81.0
+R7.5 assassin: play sq_cross sc=13.1

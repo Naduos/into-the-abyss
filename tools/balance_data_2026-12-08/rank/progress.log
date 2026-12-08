@@ -1,0 +1,857 @@
+07:56:32 seed7000 step100 room5 20.4s/100 total 20s
+07:56:47 seed7000 step200 room6 15.6s/100 total 36s
+07:56:58 seed7000 step300 room10 10.9s/100 total 47s
+07:57:13 seed7000 step400 room10 14.3s/100 total 61s
+07:58:15 seed7000 step500 room11 62.3s/100 total 124s
+07:58:44 seed7000 fertig: 562 Schritte, Raum 14, event, 153s (Grenze room)
+07:58:54 seed7001 step100 room6 4.9s/100 total 5s
+07:59:13 seed7001 step200 room9 19.9s/100 total 25s
+07:59:20 seed7001 step300 room10 6.4s/100 total 31s
+07:59:20 seed7001 fertig: 302 Schritte, Raum 10, lost, 31s
+07:59:31 seed7002 step100 room3 7.2s/100 total 7s
+07:59:53 seed7002 step200 room5 22.3s/100 total 29s
+08:00:27 seed7002 step300 room8 33.5s/100 total 63s
+08:04:29 seed7002 fertig: 327 Schritte, Raum 9, hero, 305s STUCK
+08:04:48 seed7003 step100 room3 12.7s/100 total 13s
+08:04:59 seed7003 step200 room4 10.7s/100 total 23s
+08:05:12 seed7003 step300 room6 13.8s/100 total 37s
+08:05:24 seed7003 step400 room10 11.7s/100 total 49s
+08:05:36 seed7003 step500 room13 12.3s/100 total 61s
+08:05:55 seed7003 fertig: 541 Schritte, Raum 14, post, 79s (Grenze room)
+08:06:16 seed7004 step100 room3 13.8s/100 total 14s
+08:06:28 seed7004 step200 room6 11.4s/100 total 25s
+08:06:39 seed7004 step300 room10 10.8s/100 total 36s
+08:06:46 seed7004 fertig: 361 Schritte, Raum 14, post, 44s (Grenze room)
+08:07:03 seed7005 step100 room3 9.3s/100 total 9s
+08:07:25 seed7005 step200 room7 22.3s/100 total 32s
+08:07:35 seed7005 step300 room9 9.9s/100 total 41s
+08:07:38 seed7005 botStep=null in Phase lost Raum 10 Event anomaly/roll
+08:07:38 seed7005 fertig: 339 Schritte, Raum 10, lost, 44s
+08:07:50 seed7006 step100 room5 5.8s/100 total 6s
+08:07:54 seed7006 step200 room9 4.2s/100 total 10s
+08:08:00 seed7006 fertig: 294 Schritte, Raum 14, hero, 16s (Grenze room)
+08:08:08 seed7007 step100 room4 4.5s/100 total 4s
+08:08:12 seed7007 step200 room7 4.0s/100 total 8s
+08:08:16 seed7007 botStep=null in Phase lost Raum 10 Event mine/roll
+08:08:16 seed7007 fertig: 290 Schritte, Raum 10, lost, 12s
+08:08:33 seed7008 step100 room4 13.7s/100 total 14s
+08:08:38 seed7008 step200 room6 5.2s/100 total 19s
+08:08:44 seed7008 botStep=null in Phase lost Raum 7 Event anomaly/roll
+08:08:44 seed7008 fertig: 286 Schritte, Raum 7, lost, 25s
+08:08:54 seed7009 step100 room5 5.6s/100 total 6s
+08:08:59 seed7009 step200 room9 4.9s/100 total 11s
+08:09:04 seed7009 step300 room10 4.8s/100 total 15s
+08:09:04 seed7009 botStep=null in Phase lost Raum 10 Event arena/roll
+08:09:04 seed7009 fertig: 312 Schritte, Raum 10, lost, 16s
+08:09:17 seed7010 step100 room3 8.1s/100 total 8s
+08:09:28 seed7010 step200 room7 11.4s/100 total 20s
+08:09:36 seed7010 step300 room8 7.8s/100 total 27s
+08:09:44 seed7010 step400 room9 7.7s/100 total 35s
+08:09:50 seed7010 botStep=null in Phase lost Raum 10 Event forge/roll
+08:09:50 seed7010 fertig: 465 Schritte, Raum 10, lost, 41s
+08:10:05 seed7011 step100 room4 10.4s/100 total 10s
+08:10:16 seed7011 step200 room7 11.5s/100 total 22s
+08:10:46 seed7011 step300 room10 29.5s/100 total 51s
+08:10:53 seed7011 botStep=null in Phase lost Raum 10 Event anomaly/roll
+08:10:53 seed7011 fertig: 383 Schritte, Raum 10, lost, 58s
+08:11:03 seed7012 step100 room4 6.1s/100 total 6s
+08:11:09 seed7012 step200 room7 6.3s/100 total 12s
+08:11:16 seed7012 botStep=null in Phase lost Raum 10 Event caravan/roll
+08:11:16 seed7012 fertig: 297 Schritte, Raum 10, lost, 19s
+08:11:24 seed7013 step100 room3 3.7s/100 total 4s
+08:11:27 seed7013 step200 room6 3.1s/100 total 7s
+08:11:35 seed7013 step300 room9 8.5s/100 total 15s
+08:11:39 seed7013 botStep=null in Phase lost Raum 10 Event anomaly/roll
+08:11:39 seed7013 fertig: 371 Schritte, Raum 10, lost, 20s
+08:11:48 seed7014 step100 room2 5.1s/100 total 5s
+08:11:52 seed7014 step200 room3 4.6s/100 total 10s
+08:11:59 seed7014 step300 room4 6.9s/100 total 17s
+08:12:06 seed7014 step400 room5 7.2s/100 total 24s
+08:12:11 seed7014 step500 room9 4.8s/100 total 29s
+08:12:18 seed7014 step600 room9 6.9s/100 total 35s
+08:12:26 seed7014 step700 room10 7.6s/100 total 43s
+08:12:35 seed7014 step800 room10 9.0s/100 total 52s
+08:12:46 seed7014 step900 room10 11.2s/100 total 63s
+08:12:53 seed7014 botStep=null in Phase lost Raum 10 Event djinn/null
+08:12:53 seed7014 fertig: 977 Schritte, Raum 10, lost, 71s
+08:13:05 seed7015 step100 room4 6.6s/100 total 7s
+08:13:13 seed7015 step200 room9 7.8s/100 total 14s
+08:13:28 seed7015 step300 room10 15.5s/100 total 30s
+08:14:02 seed7015 step400 room13 34.2s/100 total 64s
+08:14:14 seed7015 fertig: 427 Schritte, Raum 14, hero, 75s (Grenze room)
+08:14:42 seed7016 step100 room4 16.9s/100 total 17s
+08:14:42 seed7016 botStep=null in Phase lost Raum 4 Event arena/roll
+08:14:42 seed7016 fertig: 100 Schritte, Raum 4, lost, 17s
+08:14:59 seed7017 step100 room5 11.1s/100 total 11s
+08:15:15 seed7017 step200 room8 15.7s/100 total 27s
+08:15:22 seed7017 botStep=null in Phase lost Raum 10 Event stag/roll
+08:15:22 seed7017 fertig: 280 Schritte, Raum 10, lost, 34s
+08:15:44 seed7018 step100 room5 13.1s/100 total 13s
+08:15:56 seed7018 step200 room9 12.2s/100 total 25s
+08:15:59 seed7018 botStep=null in Phase lost Raum 9 Event manor/roll
+08:15:59 seed7018 fertig: 222 Schritte, Raum 9, lost, 28s
+08:31:25 seed7019 fertig: 99 Schritte, Raum 4, hero, 917s STUCK
+08:31:43 seed7020 step100 room3 13.9s/100 total 14s
+08:32:00 seed7020 step200 room8 16.8s/100 total 31s
+08:32:15 seed7020 step300 room10 14.7s/100 total 45s
+08:32:16 seed7020 fertig: 340 Schritte, Raum 14, event, 47s (Grenze room)
+08:32:31 seed7021 step100 room3 8.5s/100 total 9s
+08:32:35 seed7021 step200 room5 3.7s/100 total 12s
+08:32:43 seed7021 step300 room9 8.7s/100 total 21s
+08:32:50 seed7021 step400 room11 7.2s/100 total 28s
+08:32:52 seed7021 fertig: 428 Schritte, Raum 14, hero, 30s (Grenze room)
+08:33:11 seed7022 step100 room5 13.3s/100 total 13s
+08:33:23 seed7022 step200 room8 12.1s/100 total 25s
+08:33:33 seed7022 botStep=null in Phase lost Raum 10 Event forge/roll
+08:33:33 seed7022 fertig: 283 Schritte, Raum 10, lost, 36s
+08:33:48 seed7023 step100 room4 9.6s/100 total 10s
+08:33:53 seed7023 step200 room6 5.2s/100 total 15s
+08:34:00 seed7023 step300 room9 6.3s/100 total 21s
+08:34:04 seed7023 botStep=null in Phase lost Raum 10 Event hunt/roll
+08:34:04 seed7023 fertig: 359 Schritte, Raum 10, lost, 25s
+08:34:27 seed7024 step100 room3 16.4s/100 total 16s
+08:34:40 seed7024 step200 room4 12.9s/100 total 29s
+08:34:54 seed7024 step300 room5 14.7s/100 total 44s
+08:34:59 seed7024 botStep=null in Phase lost Raum 8 Event bargain/roll
+08:34:59 seed7024 fertig: 353 Schritte, Raum 8, lost, 49s
+08:35:12 seed7025 step100 room2 8.4s/100 total 8s
+08:35:21 seed7025 step200 room5 8.9s/100 total 17s
+08:35:28 seed7025 botStep=null in Phase lost Raum 5 Event embrace/roll
+08:35:28 seed7025 fertig: 258 Schritte, Raum 5, lost, 24s
+08:35:43 seed7026 step100 room4 9.0s/100 total 9s
+08:35:51 seed7026 step200 room5 8.0s/100 total 17s
+08:35:56 seed7026 botStep=null in Phase lost Raum 5 Event ferry/roll
+08:35:56 seed7026 fertig: 261 Schritte, Raum 5, lost, 22s
+08:36:11 seed7027 step100 room4 8.7s/100 total 9s
+08:36:19 seed7027 step200 room7 8.2s/100 total 17s
+08:36:31 seed7027 step300 room8 12.1s/100 total 29s
+08:36:42 seed7027 step400 room10 10.8s/100 total 40s
+08:36:45 seed7027 botStep=null in Phase lost Raum 10 Event quicksand/roll
+08:36:45 seed7027 fertig: 432 Schritte, Raum 10, lost, 42s
+08:36:53 seed7028 step100 room3 4.8s/100 total 5s
+08:37:03 seed7028 step200 room4 9.6s/100 total 14s
+08:37:09 seed7028 step300 room5 6.6s/100 total 21s
+08:37:17 seed7028 step400 room9 7.4s/100 total 28s
+08:37:25 seed7028 step500 room10 8.2s/100 total 37s
+08:37:34 seed7028 step600 room10 8.5s/100 total 45s
+08:37:34 seed7028 botStep=null in Phase lost Raum 10 Event avalanche/roll
+08:37:34 seed7028 fertig: 605 Schritte, Raum 10, lost, 46s
+08:37:56 seed7029 step100 room5 17.5s/100 total 17s
+08:38:05 seed7029 step200 room10 8.5s/100 total 26s
+08:38:11 seed7029 step300 room13 6.7s/100 total 33s
+08:38:12 seed7029 fertig: 322 Schritte, Raum 14, event, 34s (Grenze room)
+08:38:22 seed7030 step100 room4 5.3s/100 total 5s
+08:38:25 seed7030 step200 room6 3.8s/100 total 9s
+08:38:32 seed7030 step300 room8 6.3s/100 total 15s
+08:38:38 seed7030 step400 room10 5.8s/100 total 21s
+08:38:43 seed7030 step500 room13 5.1s/100 total 26s
+08:38:45 seed7030 fertig: 532 Schritte, Raum 14, event, 28s (Grenze room)
+08:38:57 seed7031 step100 room4 6.9s/100 total 7s
+08:39:03 seed7031 step200 room6 6.1s/100 total 13s
+08:39:07 seed7031 step300 room7 4.2s/100 total 17s
+08:39:12 seed7031 step400 room10 4.4s/100 total 22s
+08:39:18 seed7031 botStep=null in Phase lost Raum 13 Event -
+08:39:18 seed7031 fertig: 497 Schritte, Raum 13, lost, 28s
+08:39:28 seed7032 step100 room5 5.2s/100 total 5s
+08:39:33 seed7032 step200 room10 4.8s/100 total 10s
+08:39:33 seed7032 botStep=null in Phase lost Raum 10 Event -
+08:39:33 seed7032 fertig: 213 Schritte, Raum 10, lost, 11s
+08:39:45 seed7033 step100 room3 6.8s/100 total 7s
+08:39:51 seed7033 step200 room5 5.6s/100 total 12s
+08:39:55 seed7033 step300 room10 4.1s/100 total 16s
+08:39:56 seed7033 botStep=null in Phase lost Raum 10 Event arena/roll
+08:39:56 seed7033 fertig: 331 Schritte, Raum 10, lost, 18s
+08:40:07 seed7034 step100 room4 6.5s/100 total 6s
+08:40:12 seed7034 step200 room7 5.0s/100 total 11s
+08:40:17 seed7034 step300 room9 5.9s/100 total 17s
+08:40:24 seed7034 step400 room10 6.9s/100 total 24s
+08:40:33 seed7034 step500 room10 8.5s/100 total 33s
+08:40:34 seed7034 botStep=null in Phase lost Raum 10 Event arena/roll
+08:40:34 seed7034 fertig: 511 Schritte, Raum 10, lost, 34s
+08:40:44 seed7035 step100 room4 5.9s/100 total 6s
+08:40:51 seed7035 step200 room5 7.0s/100 total 13s
+08:40:57 seed7035 step300 room9 5.8s/100 total 19s
+08:41:04 seed7035 step400 room10 7.5s/100 total 26s
+08:41:08 seed7035 fertig: 442 Schritte, Raum 14, hero, 30s (Grenze room)
+08:41:19 seed7036 step100 room5 6.5s/100 total 7s
+08:41:38 seed7036 step200 room10 19.4s/100 total 26s
+08:41:44 seed7036 botStep=null in Phase lost Raum 10 Event replicator/roll
+08:41:44 seed7036 fertig: 256 Schritte, Raum 10, lost, 32s
+08:41:53 seed7037 step100 room5 4.7s/100 total 5s
+08:42:00 seed7037 step200 room7 7.2s/100 total 12s
+08:42:06 seed7037 step300 room10 5.8s/100 total 18s
+08:42:06 seed7037 botStep=null in Phase lost Raum 10 Event -
+08:42:06 seed7037 fertig: 300 Schritte, Raum 10, lost, 18s
+08:42:30 seed7038 step100 room4 19.5s/100 total 20s
+08:42:35 seed7038 step200 room7 4.9s/100 total 24s
+08:42:36 seed7038 botStep=null in Phase lost Raum 7 Event replicator/roll
+08:42:36 seed7038 fertig: 224 Schritte, Raum 7, lost, 26s
+08:42:49 seed7039 step100 room4 8.5s/100 total 9s
+08:43:03 seed7039 step200 room8 14.2s/100 total 23s
+08:43:08 seed7039 botStep=null in Phase lost Raum 9 Event replicator/roll
+08:43:08 seed7039 fertig: 266 Schritte, Raum 9, lost, 28s
+08:43:18 seed7040 step100 room2 5.4s/100 total 5s
+08:43:23 seed7040 step200 room4 5.0s/100 total 10s
+08:43:27 seed7040 step300 room6 4.5s/100 total 15s
+08:43:37 seed7040 step400 room10 10.3s/100 total 25s
+08:43:46 seed7040 step500 room10 9.1s/100 total 34s
+08:43:52 seed7040 botStep=null in Phase lost Raum 13 Event hunt/roll
+08:43:53 seed7040 fertig: 570 Schritte, Raum 13, lost, 40s
+08:44:02 seed7041 step100 room3 5.8s/100 total 6s
+08:44:11 seed7041 step200 room6 8.8s/100 total 15s
+08:44:20 seed7041 step300 room10 9.1s/100 total 24s
+08:44:25 seed7041 botStep=null in Phase lost Raum 10 Event tram/roll
+08:44:25 seed7041 fertig: 344 Schritte, Raum 10, lost, 28s
+08:44:33 seed7042 step100 room3 4.5s/100 total 4s
+08:44:39 seed7042 step200 room6 5.7s/100 total 10s
+08:44:42 seed7042 step300 room8 3.0s/100 total 13s
+08:44:43 seed7042 botStep=null in Phase lost Raum 9 Event anomaly/roll
+08:44:43 seed7042 fertig: 358 Schritte, Raum 9, lost, 15s
+08:44:53 seed7043 step100 room3 6.9s/100 total 7s
+08:44:59 seed7043 step200 room4 6.2s/100 total 13s
+08:45:05 seed7043 step300 room6 5.4s/100 total 18s
+08:45:12 seed7043 step400 room7 7.3s/100 total 26s
+08:45:19 seed7043 step500 room8 6.8s/100 total 33s
+08:45:25 seed7043 step600 room9 6.1s/100 total 39s
+08:45:31 seed7043 step700 room10 6.3s/100 total 45s
+08:45:38 seed7043 step800 room10 6.2s/100 total 51s
+08:45:42 seed7043 botStep=null in Phase lost Raum 10 Event golem/roll
+08:45:42 seed7043 fertig: 854 Schritte, Raum 10, lost, 56s
+08:45:53 seed7044 step100 room4 6.8s/100 total 7s
+08:45:59 seed7044 step200 room5 6.8s/100 total 14s
+08:46:07 seed7044 step300 room6 7.7s/100 total 21s
+08:46:17 seed7044 step400 room6 9.9s/100 total 31s
+08:46:23 seed7044 step500 room6 5.7s/100 total 37s
+08:46:29 seed7044 step600 room8 6.7s/100 total 44s
+08:46:46 seed7044 step700 room10 17.0s/100 total 61s
+08:46:49 seed7044 botStep=null in Phase lost Raum 10 Event anomaly/roll
+08:46:49 seed7044 fertig: 738 Schritte, Raum 10, lost, 63s
+08:47:02 seed7045 step100 room4 7.0s/100 total 7s
+08:47:07 seed7045 step200 room5 5.1s/100 total 12s
+08:47:11 seed7045 step300 room10 4.1s/100 total 16s
+08:47:11 seed7045 botStep=null in Phase lost Raum 10 Event altar/roll
+08:47:11 seed7045 fertig: 300 Schritte, Raum 10, lost, 16s
+08:47:22 seed7046 step100 room4 6.3s/100 total 6s
+08:47:29 seed7046 step200 room6 6.7s/100 total 13s
+08:47:34 seed7046 step300 room8 5.0s/100 total 18s
+08:47:40 seed7046 step400 room11 6.1s/100 total 24s
+08:47:44 seed7046 fertig: 477 Schritte, Raum 14, post, 29s (Grenze room)
+08:47:53 seed7047 step100 room5 4.8s/100 total 5s
+08:47:57 seed7047 step200 room8 4.1s/100 total 9s
+08:48:08 seed7047 step300 room10 10.7s/100 total 20s
+08:48:20 seed7047 step400 room12 11.9s/100 total 31s
+08:48:28 seed7047 fertig: 443 Schritte, Raum 14, event, 39s (Grenze room)
+08:48:37 seed7048 step100 room3 5.7s/100 total 6s
+08:48:46 seed7048 step200 room4 8.9s/100 total 15s
+08:48:51 seed7048 botStep=null in Phase lost Raum 5 Event anomaly/roll
+08:48:51 seed7048 fertig: 267 Schritte, Raum 5, lost, 19s
+08:49:01 seed7049 step100 room4 5.1s/100 total 5s
+08:49:06 seed7049 step200 room8 5.2s/100 total 10s
+08:49:08 seed7049 botStep=null in Phase lost Raum 10 Event stag/roll
+08:49:08 seed7049 fertig: 240 Schritte, Raum 10, lost, 13s
+08:49:21 seed7050 step100 room3 8.0s/100 total 8s
+08:49:30 seed7050 step200 room8 8.7s/100 total 17s
+08:49:51 seed7050 botStep=null in Phase lost Raum 10 Event -
+08:49:51 seed7050 fertig: 288 Schritte, Raum 10, lost, 37s
+08:50:05 seed7051 step100 room5 7.3s/100 total 7s
+08:50:17 seed7051 step200 room7 12.1s/100 total 19s
+08:50:40 seed7051 step300 room9 22.6s/100 total 42s
+08:50:50 seed7051 botStep=null in Phase lost Raum 10 Event forge/roll
+08:50:50 seed7051 fertig: 397 Schritte, Raum 10, lost, 53s
+08:51:04 seed7052 step100 room3 8.5s/100 total 9s
+08:51:11 seed7052 botStep=null in Phase lost Raum 3 Event -
+08:51:11 seed7052 fertig: 195 Schritte, Raum 3, lost, 16s
+08:51:26 seed7053 step100 room4 7.8s/100 total 8s
+08:51:33 seed7053 step200 room5 7.4s/100 total 15s
+08:51:43 seed7053 step300 room8 9.9s/100 total 25s
+08:51:54 seed7053 step400 room10 10.8s/100 total 36s
+08:51:59 seed7053 botStep=null in Phase lost Raum 10 Event anomaly/roll
+08:51:59 seed7053 fertig: 435 Schritte, Raum 10, lost, 41s
+08:52:15 seed7054 step100 room3 8.3s/100 total 8s
+08:52:20 seed7054 step200 room4 5.1s/100 total 13s
+08:52:27 seed7054 step300 room6 7.7s/100 total 21s
+08:52:35 seed7054 step400 room8 7.6s/100 total 29s
+08:52:38 seed7054 botStep=null in Phase lost Raum 9 Event arena/roll
+08:52:38 seed7054 fertig: 432 Schritte, Raum 9, lost, 32s
+08:52:57 seed7055 step100 room4 11.1s/100 total 11s
+08:53:12 seed7055 step200 room5 15.1s/100 total 26s
+08:53:20 seed7055 step300 room7 8.8s/100 total 35s
+08:53:26 seed7055 step400 room9 5.4s/100 total 40s
+08:53:28 seed7055 botStep=null in Phase lost Raum 10 Event anomaly/roll
+08:53:28 seed7055 fertig: 445 Schritte, Raum 10, lost, 43s
+08:53:41 seed7056 step100 room3 7.4s/100 total 7s
+08:53:47 seed7056 step200 room8 6.4s/100 total 14s
+08:53:55 seed7056 step300 room10 8.1s/100 total 22s
+08:53:59 seed7056 botStep=null in Phase lost Raum 10 Event stag/roll
+08:53:59 seed7056 fertig: 346 Schritte, Raum 10, lost, 26s
+08:54:19 seed7057 step100 room3 12.1s/100 total 12s
+08:54:26 seed7057 step200 room7 6.8s/100 total 19s
+08:54:33 seed7057 step300 room10 7.0s/100 total 26s
+08:54:35 seed7057 botStep=null in Phase lost Raum 10 Event arena/roll
+08:54:35 seed7057 fertig: 321 Schritte, Raum 10, lost, 29s
+08:54:47 seed7058 step100 room3 6.7s/100 total 7s
+08:54:53 seed7058 step200 room6 5.3s/100 total 12s
+08:55:03 seed7058 step300 room10 10.0s/100 total 22s
+08:55:07 seed7058 botStep=null in Phase lost Raum 10 Event ferry/roll
+08:55:07 seed7058 fertig: 345 Schritte, Raum 10, lost, 27s
+08:55:20 seed7059 step100 room3 6.9s/100 total 7s
+08:55:26 seed7059 step200 room5 6.0s/100 total 13s
+08:55:32 seed7059 step300 room6 6.2s/100 total 19s
+08:55:48 seed7059 step400 room8 15.1s/100 total 34s
+08:56:01 seed7059 step500 room10 13.4s/100 total 48s
+08:56:07 seed7059 botStep=null in Phase lost Raum 10 Event buddy/done
+08:56:07 seed7059 fertig: 535 Schritte, Raum 10, lost, 54s
+08:56:23 seed7060 step100 room3 9.8s/100 total 10s
+08:56:33 seed7060 step200 room4 10.2s/100 total 20s
+08:56:40 seed7060 step300 room9 6.3s/100 total 26s
+08:56:48 seed7060 botStep=null in Phase lost Raum 10 Event -
+08:56:48 seed7060 fertig: 389 Schritte, Raum 10, lost, 34s
+08:57:04 seed7061 step100 room3 10.5s/100 total 11s
+08:57:18 seed7061 step200 room6 13.8s/100 total 24s
+08:57:27 seed7061 step300 room10 8.9s/100 total 33s
+08:57:35 seed7061 step400 room14 8.0s/100 total 41s
+08:57:35 seed7061 fertig: 400 Schritte, Raum 14, event, 41s (Grenze room)
+08:57:54 seed7062 step100 room5 10.9s/100 total 11s
+08:58:03 seed7062 step200 room9 9.3s/100 total 20s
+08:58:09 seed7062 step300 room10 5.9s/100 total 26s
+08:58:10 seed7062 botStep=null in Phase lost Raum 10 Event pawn/roll
+08:58:10 seed7062 fertig: 315 Schritte, Raum 10, lost, 27s
+08:58:20 seed7063 step100 room3 6.2s/100 total 6s
+08:58:24 seed7063 step200 room7 4.0s/100 total 10s
+08:58:27 seed7063 step300 room10 2.5s/100 total 13s
+08:58:28 seed7063 botStep=null in Phase lost Raum 10 Event bargain/roll
+08:58:28 seed7063 fertig: 324 Schritte, Raum 10, lost, 14s
+08:58:39 seed7064 step100 room3 7.9s/100 total 8s
+08:58:47 seed7064 step200 room5 8.6s/100 total 17s
+08:58:53 seed7064 step300 room7 5.2s/100 total 22s
+08:59:00 seed7064 step400 room10 7.4s/100 total 29s
+08:59:02 seed7064 botStep=null in Phase lost Raum 10 Event arena/roll
+08:59:02 seed7064 fertig: 420 Schritte, Raum 10, lost, 31s
+08:59:11 seed7065 step100 room3 5.9s/100 total 6s
+08:59:16 seed7065 step200 room6 4.8s/100 total 11s
+08:59:20 seed7065 step300 room10 4.4s/100 total 15s
+08:59:22 seed7065 botStep=null in Phase lost Raum 10 Event arena/roll
+08:59:22 seed7065 fertig: 318 Schritte, Raum 10, lost, 17s
+08:59:29 seed7066 step100 room2 4.2s/100 total 4s
+08:59:34 seed7066 step200 room6 4.3s/100 total 8s
+08:59:35 seed7066 botStep=null in Phase lost Raum 6 Event bargain/roll
+08:59:35 seed7066 fertig: 225 Schritte, Raum 6, lost, 10s
+08:59:44 seed7067 step100 room4 5.6s/100 total 6s
+08:59:50 seed7067 step200 room6 5.3s/100 total 11s
+08:59:54 seed7067 step300 room10 4.2s/100 total 15s
+08:59:57 seed7067 botStep=null in Phase lost Raum 10 Event ferry/roll
+08:59:57 seed7067 fertig: 354 Schritte, Raum 10, lost, 18s
+09:00:04 seed7068 step100 room3 3.6s/100 total 4s
+09:00:08 seed7068 step200 room4 4.0s/100 total 8s
+09:00:16 seed7068 step300 room6 7.6s/100 total 15s
+09:00:20 seed7068 botStep=null in Phase lost Raum 6 Event arena/roll
+09:00:20 seed7068 fertig: 365 Schritte, Raum 6, lost, 19s
+09:00:28 seed7069 step100 room3 4.5s/100 total 5s
+09:00:32 seed7069 step200 room4 4.0s/100 total 9s
+09:00:34 seed7069 botStep=null in Phase lost Raum 6 Event hunt/roll
+09:00:34 seed7069 fertig: 255 Schritte, Raum 6, lost, 11s
+09:00:45 seed7070 step100 room3 7.5s/100 total 7s
+09:00:49 seed7070 step200 room4 4.1s/100 total 12s
+09:00:53 seed7070 step300 room4 4.4s/100 total 16s
+09:00:57 seed7070 step400 room6 4.1s/100 total 20s
+09:01:02 seed7070 step500 room6 4.9s/100 total 25s
+09:01:18 seed7070 step600 room8 16.2s/100 total 41s
+09:01:23 seed7070 step700 room8 4.9s/100 total 46s
+09:01:27 seed7070 step800 room9 4.1s/100 total 50s
+09:01:32 seed7070 step900 room9 4.5s/100 total 55s
+09:01:38 seed7070 step1000 room10 5.8s/100 total 61s
+09:01:44 seed7070 step1100 room10 6.1s/100 total 67s
+09:01:48 seed7070 botStep=null in Phase lost Raum 10 Event arena/roll
+09:01:48 seed7070 fertig: 1162 Schritte, Raum 10, lost, 70s
+09:01:56 seed7071 step100 room3 5.1s/100 total 5s
+09:01:59 seed7071 step200 room7 2.5s/100 total 8s
+09:02:03 seed7071 step300 room10 3.9s/100 total 12s
+09:02:06 seed7071 step400 room13 3.5s/100 total 15s
+09:02:06 seed7071 fertig: 416 Schritte, Raum 14, hero, 15s (Grenze room)
+09:02:13 seed7072 step100 room4 3.3s/100 total 3s
+09:02:18 seed7072 step200 room7 4.8s/100 total 8s
+09:02:24 seed7072 step300 room10 5.6s/100 total 14s
+09:02:26 seed7072 botStep=null in Phase lost Raum 10 Event arena/roll
+09:02:26 seed7072 fertig: 333 Schritte, Raum 10, lost, 16s
+09:02:35 seed7073 step100 room3 6.3s/100 total 6s
+09:02:38 seed7073 step200 room4 3.3s/100 total 10s
+09:02:42 seed7073 step300 room7 4.1s/100 total 14s
+09:02:44 seed7073 botStep=null in Phase lost Raum 8 Event anomaly/roll
+09:02:44 seed7073 fertig: 352 Schritte, Raum 8, lost, 16s
+09:02:54 seed7074 step100 room3 6.1s/100 total 6s
+09:02:57 seed7074 step200 room5 2.8s/100 total 9s
+09:03:02 seed7074 step300 room8 5.3s/100 total 14s
+09:03:06 seed7074 step400 room10 3.6s/100 total 18s
+09:03:06 seed7074 fertig: 420 Schritte, Raum 14, hero, 19s (Grenze room)
+09:03:16 seed7075 step100 room4 6.0s/100 total 6s
+09:03:22 seed7075 step200 room7 5.7s/100 total 12s
+09:03:28 seed7075 step300 room9 5.8s/100 total 18s
+09:03:36 seed7075 step400 room10 8.6s/100 total 26s
+09:03:44 seed7075 step500 room13 7.3s/100 total 33s
+09:03:45 seed7075 fertig: 522 Schritte, Raum 14, hero, 35s (Grenze room)
+09:03:54 seed7076 step100 room4 5.0s/100 total 5s
+09:04:02 seed7076 step200 room7 8.4s/100 total 13s
+09:04:13 seed7076 step300 room10 10.7s/100 total 24s
+09:04:19 seed7076 step400 room10 6.1s/100 total 30s
+09:04:20 seed7076 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:04:20 seed7076 fertig: 410 Schritte, Raum 10, lost, 31s
+09:04:30 seed7077 step100 room3 7.0s/100 total 7s
+09:04:35 seed7077 step200 room5 4.9s/100 total 12s
+09:04:41 seed7077 step300 room8 5.5s/100 total 17s
+09:04:46 seed7077 botStep=null in Phase lost Raum 10 Event caravan/roll
+09:04:46 seed7077 fertig: 378 Schritte, Raum 10, lost, 23s
+09:04:54 seed7078 step100 room4 4.3s/100 total 4s
+09:05:00 seed7078 step200 room7 5.6s/100 total 10s
+09:05:10 seed7078 step300 room9 9.8s/100 total 20s
+09:05:14 seed7078 step400 room12 4.6s/100 total 24s
+09:05:16 seed7078 fertig: 443 Schritte, Raum 14, hero, 26s (Grenze room)
+09:05:27 seed7079 step100 room3 5.7s/100 total 6s
+09:05:30 seed7079 botStep=null in Phase lost Raum 7 Event quicksand/roll
+09:05:30 seed7079 fertig: 178 Schritte, Raum 7, lost, 9s
+09:05:47 seed7080 step100 room3 11.8s/100 total 12s
+09:05:53 seed7080 step200 room7 6.3s/100 total 18s
+09:05:58 seed7080 step300 room8 4.9s/100 total 23s
+09:06:02 seed7080 botStep=null in Phase lost Raum 10 Event caravan/roll
+09:06:02 seed7080 fertig: 385 Schritte, Raum 10, lost, 26s
+09:06:11 seed7081 step100 room3 6.3s/100 total 6s
+09:06:14 seed7081 step200 room3 3.2s/100 total 9s
+09:06:19 seed7081 step300 room4 4.5s/100 total 14s
+09:06:21 seed7081 botStep=null in Phase lost Raum 4 Event arena/roll
+09:06:21 seed7081 fertig: 341 Schritte, Raum 4, lost, 16s
+09:06:31 seed7082 step100 room3 6.1s/100 total 6s
+09:06:36 seed7082 step200 room6 5.0s/100 total 11s
+09:06:42 seed7082 botStep=null in Phase lost Raum 7 Event arena/roll
+09:06:42 seed7082 fertig: 282 Schritte, Raum 7, lost, 17s
+09:06:53 seed7083 step100 room4 6.6s/100 total 7s
+09:06:59 seed7083 step200 room5 6.1s/100 total 13s
+09:07:05 seed7083 step300 room7 6.4s/100 total 19s
+09:07:12 seed7083 step400 room9 6.5s/100 total 25s
+09:07:19 seed7083 step500 room10 6.9s/100 total 32s
+09:07:27 seed7083 step600 room10 8.3s/100 total 41s
+09:07:29 seed7083 botStep=null in Phase lost Raum 10 Event -
+09:07:29 seed7083 fertig: 628 Schritte, Raum 10, lost, 42s
+09:07:41 seed7084 step100 room3 8.7s/100 total 9s
+09:07:48 seed7084 step200 room5 6.5s/100 total 15s
+09:07:54 seed7084 step300 room5 6.4s/100 total 22s
+09:08:00 seed7084 step400 room10 5.6s/100 total 27s
+09:08:06 seed7084 step500 room10 5.8s/100 total 33s
+09:08:11 seed7084 botStep=null in Phase lost Raum 10 Event buddy/done
+09:08:11 seed7084 fertig: 568 Schritte, Raum 10, lost, 38s
+09:08:24 seed7085 step100 room3 8.9s/100 total 9s
+09:08:30 seed7085 step200 room5 6.2s/100 total 15s
+09:08:31 seed7085 botStep=null in Phase lost Raum 5 Event manor/roll
+09:08:31 seed7085 fertig: 214 Schritte, Raum 5, lost, 16s
+09:08:44 seed7086 step100 room4 8.3s/100 total 8s
+09:08:52 seed7086 step200 room9 8.6s/100 total 17s
+09:09:04 seed7086 step300 room10 12.0s/100 total 29s
+09:09:07 seed7086 botStep=null in Phase lost Raum 10 Event forge/roll
+09:09:07 seed7086 fertig: 315 Schritte, Raum 10, lost, 32s
+09:09:20 seed7087 step100 room3 8.5s/100 total 8s
+09:09:23 seed7087 step200 room4 3.6s/100 total 12s
+09:09:28 seed7087 step300 room5 4.4s/100 total 16s
+09:09:29 seed7087 botStep=null in Phase lost Raum 5 Event golem/roll
+09:09:29 seed7087 fertig: 328 Schritte, Raum 5, lost, 18s
+09:09:43 seed7088 step100 room3 9.7s/100 total 10s
+09:09:48 seed7088 step200 room5 4.6s/100 total 14s
+09:09:53 seed7088 step300 room6 4.8s/100 total 19s
+09:09:58 seed7088 step400 room9 5.9s/100 total 25s
+09:10:15 seed7088 step500 room10 16.5s/100 total 41s
+09:10:24 seed7088 step600 room12 9.0s/100 total 50s
+09:10:31 seed7088 fertig: 676 Schritte, Raum 14, post, 58s (Grenze room)
+09:10:43 seed7089 step100 room4 7.1s/100 total 7s
+09:10:48 seed7089 step200 room7 4.3s/100 total 11s
+09:10:52 seed7089 step300 room11 4.7s/100 total 16s
+09:10:53 seed7089 fertig: 332 Schritte, Raum 14, hero, 17s (Grenze room)
+09:11:03 seed7090 step100 room3 6.4s/100 total 6s
+09:11:12 seed7090 step200 room4 8.8s/100 total 15s
+09:11:18 seed7090 step300 room5 5.9s/100 total 21s
+09:11:24 seed7090 step400 room7 6.2s/100 total 27s
+09:11:30 seed7090 step500 room8 5.8s/100 total 33s
+09:11:35 seed7090 step600 room9 5.4s/100 total 38s
+09:11:40 seed7090 step700 room10 5.2s/100 total 44s
+09:11:45 seed7090 step800 room10 4.3s/100 total 48s
+09:11:46 seed7090 botStep=null in Phase lost Raum 10 Event guild/roll
+09:11:46 seed7090 fertig: 824 Schritte, Raum 10, lost, 49s
+09:11:58 seed7091 step100 room3 8.4s/100 total 8s
+09:12:09 seed7091 step200 room6 11.4s/100 total 20s
+09:12:20 seed7091 step300 room8 10.7s/100 total 31s
+09:12:25 seed7091 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:12:25 seed7091 fertig: 357 Schritte, Raum 10, lost, 35s
+09:12:34 seed7092 step100 room3 5.6s/100 total 6s
+09:12:41 seed7092 step200 room7 6.1s/100 total 12s
+09:12:49 seed7092 step300 room10 8.9s/100 total 21s
+09:12:55 seed7092 botStep=null in Phase lost Raum 10 Event mine/roll
+09:12:55 seed7092 fertig: 375 Schritte, Raum 10, lost, 26s
+09:13:04 seed7093 step100 room4 5.6s/100 total 6s
+09:13:09 seed7093 step200 room8 4.3s/100 total 10s
+09:13:11 seed7093 botStep=null in Phase lost Raum 9 Event stag/roll
+09:13:11 seed7093 fertig: 244 Schritte, Raum 9, lost, 12s
+09:13:19 seed7094 step100 room3 4.6s/100 total 5s
+09:13:23 seed7094 step200 room5 3.7s/100 total 8s
+09:13:28 seed7094 step300 room8 4.6s/100 total 13s
+09:13:31 seed7094 step400 room10 3.7s/100 total 17s
+09:13:33 seed7094 botStep=null in Phase lost Raum 10 Event -
+09:13:33 seed7094 fertig: 437 Schritte, Raum 10, lost, 18s
+09:13:47 seed7095 step100 room4 9.7s/100 total 10s
+09:13:53 seed7095 step200 room6 5.4s/100 total 15s
+09:14:02 seed7095 step300 room10 8.8s/100 total 24s
+09:14:07 seed7095 botStep=null in Phase lost Raum 10 Event forge/roll
+09:14:07 seed7095 fertig: 357 Schritte, Raum 10, lost, 29s
+09:14:19 seed7096 step100 room5 8.4s/100 total 8s
+09:14:28 seed7096 step200 room9 9.3s/100 total 18s
+09:14:34 seed7096 botStep=null in Phase lost Raum 10 Event buddy/done
+09:14:34 seed7096 fertig: 260 Schritte, Raum 10, lost, 23s
+09:14:45 seed7097 step100 room5 6.6s/100 total 7s
+09:14:51 seed7097 step200 room9 6.6s/100 total 13s
+09:14:58 seed7097 step300 room10 6.8s/100 total 20s
+09:15:02 seed7097 fertig: 367 Schritte, Raum 14, hero, 23s (Grenze room)
+09:15:12 seed7098 step100 room4 5.9s/100 total 6s
+09:15:16 seed7098 step200 room7 4.3s/100 total 10s
+09:15:36 seed7098 step300 room10 19.9s/100 total 30s
+09:15:39 seed7098 botStep=null in Phase lost Raum 10 Event tram/roll
+09:15:39 seed7098 fertig: 341 Schritte, Raum 10, lost, 33s
+09:15:52 seed7099 step100 room4 9.3s/100 total 9s
+09:16:01 seed7099 step200 room8 9.3s/100 total 19s
+09:16:10 seed7099 step300 room11 8.5s/100 total 27s
+09:16:11 seed7099 fertig: 338 Schritte, Raum 14, post, 28s (Grenze room)
+09:16:22 seed7100 step100 room6 6.9s/100 total 7s
+09:16:28 seed7100 botStep=null in Phase lost Raum 8 Event guild/roll
+09:16:28 seed7100 fertig: 181 Schritte, Raum 8, lost, 13s
+09:16:39 seed7101 step100 room3 6.2s/100 total 6s
+09:16:43 seed7101 step200 room6 4.6s/100 total 11s
+09:16:49 seed7101 step300 room7 5.5s/100 total 16s
+09:16:59 seed7101 step400 room10 10.5s/100 total 27s
+09:17:04 seed7101 step500 room10 4.1s/100 total 31s
+09:17:06 seed7101 fertig: 555 Schritte, Raum 14, post, 34s (Grenze room)
+09:17:16 seed7102 step100 room5 6.2s/100 total 6s
+09:17:21 seed7102 step200 room9 4.9s/100 total 11s
+09:17:26 seed7102 botStep=null in Phase lost Raum 10 Event caravan/roll
+09:17:26 seed7102 fertig: 274 Schritte, Raum 10, lost, 16s
+09:17:36 seed7103 step100 room2 5.7s/100 total 6s
+09:17:42 seed7103 step200 room5 6.2s/100 total 12s
+09:17:50 seed7103 step300 room7 8.4s/100 total 20s
+09:17:56 seed7103 step400 room10 5.9s/100 total 26s
+09:18:01 seed7103 botStep=null in Phase lost Raum 10 Event -
+09:18:01 seed7103 fertig: 458 Schritte, Raum 10, lost, 31s
+09:18:14 seed7104 step100 room5 8.3s/100 total 8s
+09:18:17 seed7104 botStep=null in Phase lost Raum 6 Event anomaly/roll
+09:18:17 seed7104 fertig: 181 Schritte, Raum 6, lost, 12s
+09:18:30 seed7105 step100 room4 8.6s/100 total 9s
+09:18:35 seed7105 step200 room7 5.5s/100 total 14s
+09:18:42 seed7105 step300 room9 6.6s/100 total 21s
+09:18:49 seed7105 step400 room10 6.5s/100 total 27s
+09:18:55 seed7105 step500 room10 6.1s/100 total 33s
+09:18:59 seed7105 step600 room11 3.9s/100 total 37s
+09:19:06 seed7105 fertig: 661 Schritte, Raum 14, hero, 44s (Grenze room)
+09:19:13 seed7106 step100 room3 4.3s/100 total 4s
+09:19:20 seed7106 step200 room7 6.7s/100 total 11s
+09:19:27 seed7106 step300 room9 6.7s/100 total 18s
+09:19:27 seed7106 botStep=null in Phase lost Raum 9 Event forge/roll
+09:19:27 seed7106 fertig: 300 Schritte, Raum 9, lost, 18s
+09:19:34 seed7107 step100 room3 3.2s/100 total 3s
+09:19:42 seed7107 step200 room5 7.9s/100 total 11s
+09:19:45 seed7107 step300 room7 3.3s/100 total 14s
+09:19:48 seed7107 botStep=null in Phase lost Raum 8 Event arena/roll
+09:19:48 seed7107 fertig: 392 Schritte, Raum 8, lost, 17s
+09:19:57 seed7108 step100 room4 4.5s/100 total 4s
+09:20:01 seed7108 step200 room9 4.3s/100 total 9s
+09:20:06 seed7108 step300 room10 5.3s/100 total 14s
+09:20:12 seed7108 botStep=null in Phase lost Raum 10 Event quicksand/roll
+09:20:12 seed7108 fertig: 398 Schritte, Raum 10, lost, 20s
+09:20:21 seed7109 step100 room3 5.9s/100 total 6s
+09:20:26 seed7109 step200 room4 4.1s/100 total 10s
+09:20:31 seed7109 step300 room6 5.2s/100 total 15s
+09:20:31 seed7109 botStep=null in Phase lost Raum 6 Event -
+09:20:31 seed7109 fertig: 313 Schritte, Raum 6, lost, 16s
+09:20:41 seed7110 step100 room2 6.1s/100 total 6s
+09:20:46 seed7110 step200 room3 4.6s/100 total 11s
+09:20:51 seed7110 step300 room3 5.4s/100 total 16s
+09:20:58 seed7110 step400 room3 7.3s/100 total 23s
+09:21:05 seed7110 step500 room6 6.5s/100 total 30s
+09:21:13 seed7110 step600 room7 8.3s/100 total 38s
+09:21:18 seed7110 step700 room8 5.0s/100 total 43s
+09:21:23 seed7110 step800 room8 4.7s/100 total 48s
+09:21:29 seed7110 step900 room8 5.9s/100 total 54s
+09:21:36 seed7110 step1000 room8 7.1s/100 total 61s
+09:21:41 seed7110 step1100 room9 5.7s/100 total 67s
+09:21:46 seed7110 step1200 room10 4.8s/100 total 71s
+09:21:52 seed7110 step1300 room10 6.1s/100 total 77s
+09:22:00 seed7110 step1400 room10 7.2s/100 total 85s
+09:22:06 seed7110 step1500 room10 6.5s/100 total 91s
+09:22:14 seed7110 step1600 room10 7.8s/100 total 99s
+09:22:20 seed7110 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:22:20 seed7110 fertig: 1673 Schritte, Raum 10, lost, 105s
+09:22:32 seed7111 step100 room3 8.8s/100 total 9s
+09:22:40 seed7111 step200 room6 7.5s/100 total 16s
+09:22:47 seed7111 step300 room10 7.4s/100 total 24s
+09:22:52 seed7111 botStep=null in Phase lost Raum 10 Event stag/roll
+09:22:52 seed7111 fertig: 347 Schritte, Raum 10, lost, 29s
+09:23:01 seed7112 step100 room3 5.4s/100 total 5s
+09:23:05 seed7112 step200 room8 4.4s/100 total 10s
+09:23:09 seed7112 botStep=null in Phase lost Raum 9 Event avalanche/roll
+09:23:09 seed7112 fertig: 253 Schritte, Raum 9, lost, 13s
+09:23:20 seed7113 step100 room5 7.2s/100 total 7s
+09:23:25 seed7113 botStep=null in Phase lost Raum 5 Event -
+09:23:25 seed7113 fertig: 160 Schritte, Raum 5, lost, 12s
+09:23:36 seed7114 step100 room5 8.0s/100 total 8s
+09:23:39 seed7114 botStep=null in Phase lost Raum 6 Event arena/roll
+09:23:39 seed7114 fertig: 149 Schritte, Raum 6, lost, 11s
+09:23:52 seed7115 step100 room3 8.7s/100 total 9s
+09:23:57 seed7115 step200 room5 5.9s/100 total 15s
+09:24:03 seed7115 step300 room7 5.4s/100 total 20s
+09:24:17 seed7115 step400 room10 14.4s/100 total 34s
+09:24:25 seed7115 step500 room11 8.0s/100 total 42s
+09:24:29 seed7115 fertig: 567 Schritte, Raum 14, hero, 46s (Grenze room)
+09:24:40 seed7116 step100 room3 6.3s/100 total 6s
+09:24:45 seed7116 step200 room7 6.0s/100 total 12s
+09:24:54 seed7116 step300 room10 9.0s/100 total 21s
+09:24:55 seed7116 botStep=null in Phase lost Raum 10 Event altar/roll
+09:24:55 seed7116 fertig: 315 Schritte, Raum 10, lost, 22s
+09:25:03 seed7117 step100 room5 3.6s/100 total 4s
+09:25:07 seed7117 step200 room8 4.4s/100 total 8s
+09:25:12 seed7117 step300 room10 5.0s/100 total 13s
+09:25:23 seed7117 step400 room12 11.2s/100 total 24s
+09:25:26 seed7117 fertig: 470 Schritte, Raum 14, hero, 27s (Grenze room)
+09:25:48 seed7118 step100 room5 17.7s/100 total 18s
+09:25:53 seed7118 step200 room9 5.2s/100 total 23s
+09:25:59 seed7118 step300 room10 6.2s/100 total 29s
+09:26:01 seed7118 botStep=null in Phase lost Raum 10 Event pawn/roll
+09:26:01 seed7118 fertig: 325 Schritte, Raum 10, lost, 31s
+09:26:10 seed7119 step100 room4 5.3s/100 total 5s
+09:26:17 seed7119 step200 room6 7.3s/100 total 13s
+09:26:25 seed7119 step300 room8 7.4s/100 total 20s
+09:26:29 seed7119 step400 room10 4.9s/100 total 25s
+09:26:34 seed7119 botStep=null in Phase lost Raum 10 Event altar/roll
+09:26:34 seed7119 fertig: 472 Schritte, Raum 10, lost, 30s
+09:26:58 seed7120 step100 room4 19.7s/100 total 20s
+09:27:07 seed7120 step200 room7 8.6s/100 total 28s
+09:27:16 seed7120 step300 room10 9.2s/100 total 38s
+09:27:19 seed7120 botStep=null in Phase lost Raum 10 Event forge/roll
+09:27:19 seed7120 fertig: 334 Schritte, Raum 10, lost, 40s
+09:27:31 seed7121 step100 room2 7.4s/100 total 7s
+09:27:35 seed7121 step200 room3 4.7s/100 total 12s
+09:27:44 seed7121 step300 room6 8.8s/100 total 21s
+09:27:53 seed7121 step400 room8 9.1s/100 total 30s
+09:28:01 seed7121 botStep=null in Phase lost Raum 10 Event -
+09:28:01 seed7121 fertig: 492 Schritte, Raum 10, lost, 38s
+09:28:10 seed7122 step100 room4 4.2s/100 total 4s
+09:28:17 seed7122 step200 room7 6.4s/100 total 11s
+09:28:23 seed7122 step300 room10 6.5s/100 total 17s
+09:28:28 seed7122 botStep=null in Phase lost Raum 10 Event djinn/null
+09:28:28 seed7122 fertig: 358 Schritte, Raum 10, lost, 22s
+09:28:37 seed7123 step100 room4 5.4s/100 total 5s
+09:28:42 seed7123 step200 room7 5.0s/100 total 10s
+09:28:48 seed7123 botStep=null in Phase lost Raum 10 Event quicksand/roll
+09:28:48 seed7123 fertig: 295 Schritte, Raum 10, lost, 17s
+09:28:59 seed7124 step100 room4 6.9s/100 total 7s
+09:29:04 seed7124 step200 room9 5.2s/100 total 12s
+09:29:07 seed7124 botStep=null in Phase lost Raum 10 Event djinn/null
+09:29:07 seed7124 fertig: 244 Schritte, Raum 10, lost, 15s
+09:29:15 seed7125 step100 room3 4.2s/100 total 4s
+09:29:20 seed7125 step200 room4 4.7s/100 total 9s
+09:29:23 seed7125 botStep=null in Phase lost Raum 5 Event -
+09:29:23 seed7125 fertig: 287 Schritte, Raum 5, lost, 12s
+09:29:31 seed7126 step100 room4 4.1s/100 total 4s
+09:29:34 seed7126 step200 room9 3.5s/100 total 8s
+09:29:38 seed7126 step300 room12 3.9s/100 total 11s
+09:29:39 seed7126 fertig: 341 Schritte, Raum 14, event, 13s (Grenze room)
+09:29:47 seed7127 step100 room5 3.7s/100 total 4s
+09:29:50 seed7127 step200 room8 3.4s/100 total 7s
+09:29:54 seed7127 step300 room11 3.6s/100 total 11s
+09:29:56 seed7127 fertig: 344 Schritte, Raum 14, event, 13s (Grenze room)
+09:30:03 seed7128 step100 room3 3.7s/100 total 4s
+09:30:07 seed7128 step200 room4 3.7s/100 total 7s
+09:30:11 seed7128 step300 room7 3.7s/100 total 11s
+09:30:14 seed7128 step400 room9 3.6s/100 total 15s
+09:30:20 seed7128 botStep=null in Phase lost Raum 9 Event djinn/null
+09:30:20 seed7128 fertig: 498 Schritte, Raum 9, lost, 20s
+09:30:27 seed7129 step100 room4 4.0s/100 total 4s
+09:30:31 seed7129 step200 room7 4.3s/100 total 8s
+09:30:38 seed7129 step300 room10 6.2s/100 total 14s
+09:30:42 seed7129 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:30:42 seed7129 fertig: 377 Schritte, Raum 10, lost, 18s
+09:30:50 seed7130 step100 room2 5.1s/100 total 5s
+09:30:54 seed7130 step200 room4 4.2s/100 total 9s
+09:31:02 seed7130 step300 room7 8.0s/100 total 17s
+09:31:11 seed7130 step400 room10 8.5s/100 total 26s
+09:31:18 seed7130 step500 room10 7.6s/100 total 33s
+09:31:20 seed7130 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:31:20 seed7130 fertig: 515 Schritte, Raum 10, lost, 35s
+09:31:27 seed7131 step100 room3 4.0s/100 total 4s
+09:31:32 seed7131 botStep=null in Phase lost Raum 4 Event arena/roll
+09:31:32 seed7131 fertig: 190 Schritte, Raum 4, lost, 9s
+09:31:39 seed7132 step100 room4 4.1s/100 total 4s
+09:31:46 seed7132 step200 room7 6.8s/100 total 11s
+09:31:50 seed7132 step300 room9 4.6s/100 total 16s
+09:31:52 seed7132 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:31:52 seed7132 fertig: 361 Schritte, Raum 10, lost, 18s
+09:32:01 seed7133 step100 room5 4.9s/100 total 5s
+09:32:06 seed7133 step200 room7 4.8s/100 total 10s
+09:32:16 seed7133 step300 room10 10.3s/100 total 20s
+09:32:21 seed7133 botStep=null in Phase lost Raum 10 Event forge/roll
+09:32:21 seed7133 fertig: 354 Schritte, Raum 10, lost, 25s
+09:32:29 seed7134 step100 room3 5.3s/100 total 5s
+09:32:34 seed7134 step200 room6 4.7s/100 total 10s
+09:32:38 seed7134 step300 room9 4.3s/100 total 14s
+09:32:43 seed7134 step400 room10 5.0s/100 total 19s
+09:32:44 seed7134 botStep=null in Phase lost Raum 10 Event mine/roll
+09:32:44 seed7134 fertig: 419 Schritte, Raum 10, lost, 20s
+09:32:51 seed7135 step100 room4 3.4s/100 total 3s
+09:32:55 seed7135 step200 room7 3.9s/100 total 7s
+09:33:01 seed7135 step300 room10 6.6s/100 total 14s
+09:33:03 seed7135 botStep=null in Phase lost Raum 10 Event forge/roll
+09:33:03 seed7135 fertig: 322 Schritte, Raum 10, lost, 15s
+09:33:11 seed7136 step100 room3 5.1s/100 total 5s
+09:33:17 seed7136 step200 room4 5.2s/100 total 10s
+09:33:22 seed7136 step300 room6 4.9s/100 total 15s
+09:33:28 seed7136 step400 room9 6.9s/100 total 22s
+09:33:35 seed7136 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:33:35 seed7136 fertig: 469 Schritte, Raum 10, lost, 28s
+09:33:55 seed7137 step100 room4 17.1s/100 total 17s
+09:34:02 seed7137 step200 room6 6.9s/100 total 24s
+09:34:11 seed7137 step300 room8 9.4s/100 total 33s
+09:34:17 seed7137 step400 room9 6.1s/100 total 39s
+09:34:21 seed7137 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:34:21 seed7137 fertig: 449 Schritte, Raum 10, lost, 43s
+09:34:28 seed7138 step100 room5 3.3s/100 total 3s
+09:34:31 seed7138 step200 room9 3.4s/100 total 7s
+09:34:35 seed7138 step300 room10 3.5s/100 total 10s
+09:34:40 seed7138 fertig: 390 Schritte, Raum 14, event, 16s (Grenze room)
+09:34:48 seed7139 step100 room3 3.5s/100 total 3s
+09:34:51 seed7139 step200 room5 3.1s/100 total 7s
+09:34:55 seed7139 step300 room7 4.1s/100 total 11s
+09:34:57 seed7139 botStep=null in Phase lost Raum 8 Event -
+09:34:57 seed7139 fertig: 357 Schritte, Raum 8, lost, 13s
+09:35:06 seed7140 step100 room4 4.9s/100 total 5s
+09:35:08 seed7140 botStep=null in Phase lost Raum 5 Event anomaly/roll
+09:35:08 seed7140 fertig: 181 Schritte, Raum 5, lost, 7s
+09:35:16 seed7141 step100 room3 4.1s/100 total 4s
+09:35:21 seed7141 step200 room7 5.1s/100 total 9s
+09:35:24 seed7141 botStep=null in Phase lost Raum 9 Event spring/roll
+09:35:24 seed7141 fertig: 273 Schritte, Raum 9, lost, 12s
+09:35:32 seed7142 step100 room5 4.7s/100 total 5s
+09:35:34 seed7142 botStep=null in Phase lost Raum 6 Event arena/roll
+09:35:34 seed7142 fertig: 157 Schritte, Raum 6, lost, 7s
+09:35:44 seed7143 step100 room4 6.5s/100 total 6s
+09:35:48 seed7143 step200 room5 4.2s/100 total 11s
+09:35:52 seed7143 step300 room6 3.1s/100 total 14s
+09:35:56 seed7143 step400 room8 4.6s/100 total 18s
+09:36:04 seed7143 step500 room10 8.3s/100 total 27s
+09:36:10 seed7143 botStep=null in Phase lost Raum 10 Event forge/roll
+09:36:10 seed7143 fertig: 589 Schritte, Raum 10, lost, 33s
+09:36:19 seed7144 step100 room3 5.2s/100 total 5s
+09:36:22 seed7144 step200 room6 3.6s/100 total 9s
+09:36:27 seed7144 botStep=null in Phase lost Raum 7 Event anomaly/roll
+09:36:27 seed7144 fertig: 292 Schritte, Raum 7, lost, 14s
+09:36:36 seed7145 step100 room3 5.3s/100 total 5s
+09:36:39 seed7145 step200 room6 2.9s/100 total 8s
+09:36:42 seed7145 step300 room10 2.9s/100 total 11s
+09:36:45 seed7145 step400 room13 3.5s/100 total 15s
+09:36:46 seed7145 fertig: 414 Schritte, Raum 14, hero, 15s (Grenze room)
+09:36:53 seed7146 step100 room6 4.4s/100 total 4s
+09:36:59 seed7146 step200 room7 5.7s/100 total 10s
+09:37:04 seed7146 step300 room10 4.7s/100 total 15s
+09:37:05 seed7146 botStep=null in Phase lost Raum 10 Event embrace/roll
+09:37:05 seed7146 fertig: 325 Schritte, Raum 10, lost, 16s
+09:37:14 seed7147 step100 room3 5.1s/100 total 5s
+09:37:19 seed7147 step200 room5 5.4s/100 total 11s
+09:37:27 seed7147 step300 room6 7.6s/100 total 18s
+09:37:32 seed7147 step400 room8 5.3s/100 total 23s
+09:37:37 seed7147 step500 room9 4.4s/100 total 28s
+09:37:41 seed7147 step600 room10 4.8s/100 total 33s
+09:37:42 seed7147 botStep=null in Phase lost Raum 10 Event arena/roll
+09:37:42 seed7147 fertig: 613 Schritte, Raum 10, lost, 33s
+09:37:50 seed7148 step100 room4 4.5s/100 total 4s
+09:38:01 seed7148 step200 room7 11.3s/100 total 16s
+09:38:05 seed7148 step300 room10 3.9s/100 total 20s
+09:38:05 seed7148 botStep=null in Phase lost Raum 10 Event tram/roll
+09:38:05 seed7148 fertig: 301 Schritte, Raum 10, lost, 20s
+09:38:13 seed7149 step100 room3 4.7s/100 total 5s
+09:38:17 seed7149 botStep=null in Phase lost Raum 5 Event djinn/null
+09:38:17 seed7149 fertig: 196 Schritte, Raum 5, lost, 8s
+09:38:24 seed7150 step100 room3 4.3s/100 total 4s
+09:38:29 seed7150 step200 room7 4.7s/100 total 9s
+09:38:37 seed7150 step300 room10 8.1s/100 total 17s
+09:38:45 seed7150 step400 room10 7.6s/100 total 25s
+09:38:46 seed7150 botStep=null in Phase lost Raum 10 Event forge/roll
+09:38:46 seed7150 fertig: 416 Schritte, Raum 10, lost, 26s
+09:38:53 seed7151 step100 room4 3.6s/100 total 4s
+09:38:57 seed7151 step200 room8 3.6s/100 total 7s
+09:39:02 seed7151 step300 room10 4.7s/100 total 12s
+09:39:02 seed7151 botStep=null in Phase lost Raum 10 Event arena/roll
+09:39:02 seed7151 fertig: 313 Schritte, Raum 10, lost, 12s
+09:39:10 seed7152 step100 room5 4.0s/100 total 4s
+09:39:14 seed7152 step200 room8 4.5s/100 total 9s
+09:39:17 seed7152 botStep=null in Phase lost Raum 10 Event bargain/roll
+09:39:17 seed7152 fertig: 261 Schritte, Raum 10, lost, 11s
+09:39:23 seed7153 step100 room4 2.9s/100 total 3s
+09:39:26 seed7153 step200 room8 2.7s/100 total 6s
+09:39:27 seed7153 botStep=null in Phase lost Raum 8 Event arena/roll
+09:39:27 seed7153 fertig: 217 Schritte, Raum 8, lost, 6s
+09:39:34 seed7154 step100 room4 3.9s/100 total 4s
+09:39:35 seed7154 botStep=null in Phase lost Raum 4 Event manor/roll
+09:39:35 seed7154 fertig: 133 Schritte, Raum 4, lost, 5s
+09:39:42 seed7155 step100 room3 3.1s/100 total 3s
+09:39:47 seed7155 step200 room6 5.6s/100 total 9s
+09:39:48 seed7155 botStep=null in Phase lost Raum 6 Event manor/roll
+09:39:48 seed7155 fertig: 215 Schritte, Raum 6, lost, 9s
+09:39:54 seed7156 step100 room5 3.3s/100 total 3s
+09:39:58 seed7156 step200 room6 4.0s/100 total 7s
+09:40:08 seed7156 step300 room10 9.5s/100 total 17s
+09:40:12 seed7156 botStep=null in Phase lost Raum 10 Event altar/roll
+09:40:12 seed7156 fertig: 358 Schritte, Raum 10, lost, 21s
+09:40:20 seed7157 step100 room3 4.1s/100 total 4s
+09:40:23 seed7157 step200 room5 3.4s/100 total 7s
+09:40:30 seed7157 step300 room8 6.5s/100 total 14s
+09:40:35 seed7157 step400 room9 5.8s/100 total 20s
+09:40:41 seed7157 step500 room10 5.2s/100 total 25s
+09:40:41 seed7157 botStep=null in Phase lost Raum 10 Event manor/roll
+09:40:41 seed7157 fertig: 506 Schritte, Raum 10, lost, 25s
+09:40:50 seed7158 step100 room6 5.3s/100 total 5s
+09:40:54 seed7158 step200 room8 4.4s/100 total 10s
+09:41:01 seed7158 step300 room10 6.7s/100 total 16s
+09:41:08 seed7158 step400 room11 6.8s/100 total 23s
+09:41:08 seed7158 fertig: 416 Schritte, Raum 14, hero, 23s (Grenze room)
+09:41:17 seed7159 step100 room5 6.0s/100 total 6s
+09:41:24 seed7159 step200 room9 6.5s/100 total 12s
+09:41:30 seed7159 step300 room10 5.7s/100 total 18s
+09:41:35 seed7159 step400 room11 5.4s/100 total 23s
+09:41:39 seed7159 fertig: 453 Schritte, Raum 14, post, 28s (Grenze room)
+09:41:46 seed7160 step100 room3 3.3s/100 total 3s
+09:41:50 seed7160 step200 room6 4.4s/100 total 8s
+09:41:53 seed7160 step300 room8 2.9s/100 total 11s
+09:41:53 seed7160 botStep=null in Phase lost Raum 8 Event caravan/roll
+09:41:53 seed7160 fertig: 301 Schritte, Raum 8, lost, 11s
+09:42:02 seed7161 step100 room3 5.4s/100 total 5s
+09:42:06 seed7161 step200 room7 4.1s/100 total 9s
+09:42:12 seed7161 step300 room9 6.1s/100 total 16s
+09:42:17 seed7161 step400 room10 5.0s/100 total 21s
+09:42:22 seed7161 step500 room10 5.3s/100 total 26s
+09:42:27 seed7161 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:42:27 seed7161 fertig: 599 Schritte, Raum 10, lost, 31s
+09:42:36 seed7162 step100 room4 5.6s/100 total 6s
+09:42:43 seed7162 step200 room7 6.7s/100 total 12s
+09:42:51 seed7162 step300 room8 7.8s/100 total 20s
+09:42:57 seed7162 step400 room9 6.0s/100 total 26s
+09:42:58 seed7162 botStep=null in Phase lost Raum 10 Event anomaly/roll
+09:42:58 seed7162 fertig: 424 Schritte, Raum 10, lost, 28s
+09:43:06 seed7163 step100 room2 4.5s/100 total 5s
+09:43:12 seed7163 step200 room5 5.9s/100 total 10s
+09:43:19 seed7163 step300 room10 6.9s/100 total 17s
+09:43:23 seed7163 botStep=null in Phase lost Raum 10 Event embrace/roll
+09:43:23 seed7163 fertig: 380 Schritte, Raum 10, lost, 22s
+09:43:30 seed7164 step100 room4 3.3s/100 total 3s
+09:43:33 seed7164 step200 room6 3.3s/100 total 7s
+09:43:35 seed7164 botStep=null in Phase lost Raum 8 Event -
+09:43:35 seed7164 fertig: 250 Schritte, Raum 8, lost, 8s
+09:44:40 seed7002 step100 room3 5.1s/100 total 5s
+09:44:47 seed7002 step200 room5 6.7s/100 total 12s
+09:44:54 seed7002 step300 room8 7.1s/100 total 19s
+09:45:00 seed7002 step400 room10 6.3s/100 total 25s
+09:45:01 seed7002 botStep=null in Phase lost Raum 10 Event fortune/roll
+09:45:01 seed7002 fertig: 423 Schritte, Raum 10, lost, 27s
+09:45:10 seed7019 step100 room4 4.3s/100 total 4s
+09:45:13 seed7019 step200 room6 3.7s/100 total 8s
+09:45:17 seed7019 step300 room10 3.5s/100 total 11s
+09:45:24 seed7019 step400 room13 7.2s/100 total 19s
+09:45:25 seed7019 fertig: 422 Schritte, Raum 14, event, 19s (Grenze room)

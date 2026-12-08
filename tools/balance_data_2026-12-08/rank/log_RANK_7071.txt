@@ -1,0 +1,329 @@
+R1.1 -: STATE knockout 60/60 b0 inc4, templar 70/70 b0 inc14 | Phantom Shade 37/37 {} [Shadow Strike 9], Banshee 20/20 {} [Keening 2]
+R1.1 knockout: play provoke sc=4.6
+R1.1 knockout: play ironjaw sc=4.2
+R1.1 knockout: play handwraps sc=2.5
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 templar: play retribution sc=12.6
+R1.1 templar: play protectweak -> brawler sc=8.2
+R1.1 templar: play pholystrike -> e24 sc=5.3
+R1.1 templar: play shieldfaith sc=5.0
+R1.1 templar: play playonhands -> brawler sc=1.9
+R1.2 -: STATE knockout 53/60 b0 inc0, templar 70/70 b0 inc10 | Phantom Shade 30/37 {intangible:1} [Shadow Strike 9]
+R1.2 knockout: play ko_again sc=18.4
+R1.2 knockout: play ko_gloves [kF] sc=3.2
+R1.2 knockout: play grit sc=2.1
+R1.2 templar: play blessedarmor sc=16.5
+R1.2 templar: play shieldfaith sc=7.2
+R1.3 -: STATE knockout 54/61 b0 inc0, templar 70/70 b0 inc0 | Phantom Shade 27/37 {} [Fade ]
+R1.3 knockout: play mouthguard sc=7.8
+R1.3 knockout: play handwraps sc=2.5
+R1.3 knockout: play mouthguard sc=2.0
+R1.3 templar: play pholystrike -> e24 sc=7.0
+R1.3 templar: play tauntpresence sc=3.8
+R1.3 templar: play playonhands -> brawler sc=3.1
+R1.3 templar: play shieldfaith sc=2.2
+R1.3 templar: play protectweak -> knight sc=0.9
+R1.4 -: STATE knockout 61/61 b0 inc0, templar 70/70 b0 inc11 | Phantom Shade 20/37 b7 {intangible:1} [Shadow Strike 9]
+R1.4 knockout: play ko_again sc=16.7
+R1.4 knockout: play provoke sc=5.6
+R1.4 knockout: play grit sc=2.1
+R1.4 templar: play retribution sc=12.1
+R1.4 templar: play blessedarmor sc=7.7
+R1.4 templar: play shieldfaith sc=2.2
+R1.5 -: STATE knockout 55/61 b0 inc0, templar 70/70 b0 inc8 | Phantom Shade 20/37 {} [Soul Rend 3]
+R1.5 knockout: play ko_again sc=15.1
+R1.5 knockout: play mouthguard sc=5.3
+R1.5 knockout: play grit sc=2.1
+R1.5 templar: play blessedarmor sc=16.8
+R1.5 templar: play pholystrike -> e24 sc=7.0
+R1.5 templar: play smite -> e24 sc=6.0
+R1.5 templar: play shieldfaith sc=5.7
+R1.5 templar: play playonhands -> brawler sc=4.1
+R1.5 knockout: pick ko_mate
+R1.5 templar: pick retribaura
+R2.5 -: event anomaly n1 buttons 1 phase event
+R2.5 -: event anomaly n2 buttons 46 phase event
+R2.5 -: event anomaly n3 buttons 46 phase event
+R2.5 -: event anomaly n4 buttons 34 phase event
+R2.5 -: event anomaly n5 buttons 34 phase event
+R2.5 -: event anomaly n6 buttons 34 phase event
+R2.5 -: event anomaly n7 buttons 23 phase event
+R2.5 -: event anomaly n8 buttons 22 phase event
+R2.5 -: event anomaly n9 buttons 22 phase event
+R2.5 -: event anomaly n10 buttons 22 phase event
+R2.5 -: event anomaly n11 buttons 22 phase event
+R2.5 -: event anomaly n12 buttons 22 phase event
+R2.5 -: event anomaly n13 buttons 21 phase event
+R2.5 -: event anomaly n14 buttons 21 phase event
+R2.5 -: event anomaly n15 buttons 20 phase event
+R2.5 -: event anomaly n16 buttons 19 phase event
+R2.5 -: event anomaly n17 buttons 18 phase event
+R2.5 -: event anomaly n18 buttons 18 phase event
+R2.5 -: event anomaly n19 buttons 17 phase event
+R2.5 -: event anomaly n20 buttons 16 phase event
+R2.5 -: event anomaly n21 buttons 16 phase event
+R2.5 -: event anomaly n22 buttons 15 phase event
+R2.5 -: event anomaly n23 buttons 15 phase event
+R2.5 -: event anomaly n24 buttons 15 phase event
+R2.5 -: event anomaly n25 buttons 15 phase event
+R2.5 -: event anomaly n26 buttons 13 phase event
+R2.5 -: event anomaly n27 buttons 13 phase event
+R2.5 -: event anomaly n28 buttons 13 phase event
+R2.5 -: event anomaly n29 buttons 12 phase event
+R2.5 -: event anomaly n30 buttons 12 phase event
+R2.5 -: event anomaly n31 buttons 10 phase event
+R2.5 -: event anomaly n32 buttons 10 phase event
+R2.5 -: event anomaly n33 buttons 10 phase event
+R2.5 -: event anomaly n34 buttons 10 phase event
+R2.5 -: event anomaly n35 buttons 10 phase event
+R2.5 -: event anomaly n36 buttons 10 phase event
+R2.5 -: event anomaly n37 buttons 9 phase event
+R2.5 -: event anomaly n38 buttons 8 phase event
+R2.5 -: event anomaly n39 buttons 7 phase event
+R2.5 -: event anomaly n40 buttons 6 phase event
+R3.5 -: event embrace n1 buttons 5 phase event
+R3.5 -: event embrace n2 buttons 4 phase event
+R4.1 -: STATE knockout 56/56 b0 inc15, templar 63/63 b0 inc24 | Crypt Stalker 53/53 {} [Backstab 14], Rotting Crossbowman 36/36 {} [Heavy Bolt 13]
+R4.1 knockout: play ko_again sc=16.7
+R4.1 knockout: play ironjaw sc=5.6
+R4.1 knockout: play chokehold -> e30 sc=4.4
+R4.1 templar: play braceyourself sc=17.6
+R4.1 templar: play shieldfaith sc=12.8
+R4.1 templar: play pholystrike -> e30 sc=10.4
+R4.1 templar: play protectweak -> brawler sc=7.2
+R4.2 -: STATE knockout 47/56 b0 inc14, templar 61/63 b0 inc24 | Crypt Stalker 33/53 {vulnerable:1} [Backstab 14], Rotting Crossbowman 30/36 {} [Heavy Bolt 13]
+R4.2 knockout: play ko_mate sc=13.8
+R4.2 knockout: play ko_turtle sc=8.7
+R4.2 knockout: play grit sc=3.5
+R4.2 templar: play blessedarmor sc=18.6
+R4.2 templar: play braceyourself sc=15.4
+R4.2 templar: play shieldfaith sc=9.2
+R4.2 templar: play pholystrike -> e30 sc=7.3
+R4.3 knockout: pick ko_skin
+R4.3 templar: pick c3_sanctshield
+R5.1 -: STATE knockout 53/57 b0 inc0, templar 63/63 b0 inc25 | Vampire Lord 195/195 {} [Drain Bite 25]
+R5.1 knockout: play ko_again sc=16.7
+R5.1 knockout: play chokehold -> e35 sc=4.4
+R5.1 knockout: play handwraps sc=2.5
+R5.1 templar: play braceyourself sc=17.8
+R5.1 templar: play shieldfaith sc=12.9
+R5.1 templar: play shieldfaith sc=8.0
+R5.1 templar: play playonhands -> brawler sc=6.0
+R5.2 -: STATE knockout 57/57 b0 inc27, templar 63/63 b0 inc27 | Vampire Lord 184/195 {vulnerable:1} [Blood Feast 9]
+R5.2 knockout: play ko_gloves [kF] sc=8.8
+R5.2 knockout: play ko_skin sc=5.8
+R5.2 knockout: play grit sc=2.1
+R5.2 templar: play c3_sanctshield -> knight sc=19.5
+R5.2 templar: play braceyourself sc=13.5
+R5.2 templar: play smite -> e35 sc=11.3
+R5.3 -: STATE knockout 48/58 b0 inc0, templar 60/63 b0 inc0 | Vampire Lord 84/195 {} [Bat Swarm ]
+R5.3 knockout: play mouthguard sc=8.1
+R5.3 knockout: play ko_turtle sc=5.1
+R5.3 knockout: play handwraps sc=2.5
+R5.3 knockout: play grit sc=2.1
+R5.3 templar: play playonhands -> brawler sc=8.3
+R5.3 templar: play blessedarmor sc=7.2
+R5.3 templar: play pholystrike -> e35 sc=5.3
+R5.3 templar: play shieldfaith sc=1.0
+R5.4 -: STATE knockout 58/58 b0 inc12, templar 61/63 b0 inc0 | Vampire Lord 77/195 b18 {} [Drink Deep 22], Vampire Bat 15/15 {c3summon:1} [Flutter ]
+R5.4 knockout: play ko_again sc=16.7
+R5.4 knockout: play chokehold -> e35 sc=4.4
+R5.4 templar: play smite -> e35 sc=9.1
+R5.4 templar: play pholystrike -> e35 sc=10.1
+R5.4 templar: play protectweak -> brawler sc=7.4
+R5.4 templar: play shieldfaith sc=1.0
+R5.5 -: STATE knockout 49/58 b0 inc15, templar 62/63 b0 inc7 | Vampire Lord 114/195 {vulnerable:1 strength:1} [Drain Bite 25], Vampire Bat 15/15 {c3summon:1 intangible:1} [Swoop 6]
+R5.5 knockout: play ko_again sc=16.8
+R5.5 knockout: play mouthguard sc=7.0
+R5.5 knockout: play chokehold -> e35 sc=4.4
+R5.5 templar: play smite -> e35 sc=13.0
+R5.5 templar: play pholystrike -> e35 sc=12.1
+R5.5 templar: play shieldfaith sc=11.3
+R5.5 templar: play protectweak -> brawler sc=7.8
+R5.5 knockout: pick ko_feint
+R5.5 templar: pick retribaura
+R6.5 knockout: upgrade knockout
+R6.5 templar: upgrade retribaura
+R7.1 -: STATE knockout 59/59 b0 inc15, templar 63/63 b0 inc10 | Bone Bulwark 69/69 {} [Bone Bash 10], Skeleton Archer 33/33 {} [Piercing Shot 12], Grave Hexer 38/38 {} [Hex Bolt 9], Necrophyte 43/43 {} [Raise Bats ]
+R7.1 knockout: play ko_mate sc=13.8
+R7.1 knockout: play chokehold -> e41 sc=4.4
+R7.1 knockout: play handwraps sc=2.5
+R7.1 knockout: play grit sc=2.1
+R7.1 templar: play blessedarmor sc=16.6
+R7.1 templar: play smite -> e41 sc=12.5
+R7.1 templar: play pholystrike -> e41 sc=10.4
+R7.1 templar: play c3_sanctshield -> brawler sc=7.9
+R7.2 -: STATE knockout 49/59 b0 inc21, templar 62/63 b0 inc16 | Bone Bulwark 44/69 {vulnerable:1} [Rattle ], Skeleton Archer 26/33 {} [Piercing Shot 12], Grave Hexer 38/38 {} [Necrotic Splash 6], Necrophyte 43/43 {} [Grave Bolt 10], Vampire Bat 21/21 {c3summon:1} [Swoop 7]
+R7.2 knockout: play ko_gloves [kF] sc=8.8
+R7.2 knockout: play ko_skin sc=5.8
+R7.2 templar: play retribaura sc=16.9
+R7.2 templar: play braceyourself sc=13.6
+R7.2 templar: play pholystrike -> e41 sc=7.3
+R7.3 -: STATE knockout 43/60 b0 inc38, templar 60/63 b0 inc0 | Bone Bulwark 8/69 {etaunt:1} [Bone Bash 10], Skeleton Archer 5/33 {} [Bone Arrow 14], Grave Hexer 31/38 {} [Hex Bolt 9], Necrophyte 43/43 {} [Grave Bolt 10], Vampire Bat 14/21 {c3summon:1} [Blood Bite 5]
+R7.3 knockout: play ko_turtle sc=37.2
+R7.3 knockout: play ironjaw sc=20.5
+R7.3 knockout: play provoke sc=9.3
+R7.3 templar: play pholystrike -> e41 sc=36.5
+R7.3 templar: play playonhands -> brawler sc=12.9
+R7.3 templar: play protectweak -> brawler sc=7.1
+R7.3 templar: play blessedarmor sc=6.0
+R7.3 templar: play shieldfaith sc=1.0
+R7.4 -: STATE knockout 33/60 b0 inc5, templar 61/63 b0 inc21 | Skeleton Archer 5/33 {} [Piercing Shot 12], Grave Hexer 31/38 {} [Necrotic Splash 6], Necrophyte 43/43 {} [Shadow Burst 4], Vampire Bat 17/21 {c3summon:1} [Screech ]
+R7.4 knockout: play ko_gloves [kF] sc=8.8
+R7.4 knockout: play ko_feint sc=3.7
+R7.4 knockout: play grit sc=2.1
+R7.4 templar: play pholystrike -> e42 sc=42.8
+R7.4 templar: play braceyourself sc=13.0
+R7.4 templar: play smite -> e44 sc=4.3
+R7.5 -: STATE knockout 48/61 b0 inc3, templar 62/63 b0 inc0 | Grave Hexer 6/38 {} [Bone Curse ], Necrophyte 10/43 {} [Raise Bats ], Vampire Bat 3/21 {c3summon:1} [Blood Bite 5]
+R7.5 knockout: play ko_again sc=16.7
+R7.5 knockout: play ko_turtle sc=6.8
+R7.5 templar: play blessedarmor sc=7.7
+R7.5 templar: play shieldfaith sc=2.2
+R7.5 templar: play shieldfaith sc=2.2
+R7.6 -: STATE knockout 45/61 b0 inc5, templar 62/63 b0 inc15 | Grave Hexer 6/38 {} [Hex Bolt 9], Necrophyte 10/43 {} [Grave Bolt 10], Vampire Bat 21/21 {c3summon:1} [Flutter ], Vampire Bat 6/21 {c3summon:1} [Swoop 7]
+R7.6 knockout: play ko_feint sc=6.1
+R7.6 knockout: play handwraps sc=2.5
+R7.6 knockout: play grit sc=2.1
+R7.6 knockout: play ironjaw sc=1.8
+R7.6 templar: play pholystrike -> e44 sc=36.4
+R7.6 templar: play braceyourself sc=11.7
+R7.6 templar: play protectweak -> brawler sc=7.8
+R7.6 templar: play tauntpresence sc=1.5
+R7.6 knockout: pick ko_nails
+R7.6 templar: pick enduringthorns
+R8.6 -: event ferry n1 buttons 3 phase event
+R8.6 -: event ferry n2 buttons 2 phase event
+R8.6 -: event ferry n3 buttons 0 phase event
+R8.6 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R9.1 -: STATE knockout 61/62 b0 inc27, templar 63/63 b0 inc10 | Ghoul Ravager 92/92 {} [Frenzy 9], Rotting Crossbowman 56/56 {} [Plague Bolt 10], Plague Nurse 47/47 {} [Scratch 9]
+R9.1 knockout: play ko_skin sc=8.2
+R9.1 knockout: play ko_feint sc=5.3
+R9.1 templar: play retribaura sc=16.8
+R9.1 templar: play blessedarmor sc=15.3
+R9.1 templar: play pholystrike -> e57 sc=5.3
+R9.1 templar: play shieldfaith sc=5.0
+R9.2 -: STATE knockout 34/62 b0 inc18, templar 63/63 b0 inc18 | Ghoul Ravager 92/92 {} [Rend 19], Rotting Crossbowman 40/56 {} [Heavy Bolt 16], Plague Nurse 41/47 {} [Foul Tonic ]
+R9.2 knockout: play ko_again sc=16.8
+R9.2 knockout: play ironjaw sc=12.4
+R9.2 knockout: play ko_nails sc=5.9
+R9.2 templar: play protectweak -> knight sc=13.6
+R9.2 templar: play enduringthorns sc=10.3
+R9.2 templar: play pholystrike -> e56 sc=7.4
+R9.2 templar: play smite -> e56 sc=4.3
+R9.3 -: STATE knockout 58/63 b0 inc15, templar 55/63 b0 inc4 | Rotting Crossbowman 45/56 {} [Bolt 16], Plague Nurse 47/47 {} [Bile Splash 6]
+R9.3 knockout: play ko_mate sc=9.8
+R9.3 knockout: play grit sc=6.1
+R9.3 knockout: play chokehold -> e55 sc=4.4
+R9.3 knockout: play handwraps sc=2.5
+R9.3 templar: play smite -> e55 sc=12.5
+R9.3 templar: play playonhands -> knight sc=10.7
+R9.3 templar: play c3_sanctshield -> brawler sc=9.2
+R9.3 templar: play shieldfaith sc=5.0
+R9.4 -: STATE knockout 58/63 b0 inc15, templar 63/63 b0 inc1 | Rotting Crossbowman 32/56 {vulnerable:1} [Plague Bolt 10], Plague Nurse 33/47 {} [Scratch 9]
+R9.4 knockout: play mouthguard sc=12.5
+R9.4 knockout: play ko_feint sc=5.3
+R9.4 knockout: play ironjaw sc=1.8
+R9.4 templar: play pholystrike -> e55 sc=11.6
+R9.4 templar: play blessedarmor sc=10.2
+R9.4 templar: play shieldfaith sc=1.0
+R9.5 -: STATE knockout 64/64 b0 inc2, templar 62/63 b0 inc18 | Rotting Crossbowman 5/56 {} [Bolt 16]
+R9.5 knockout: play ko_again sc=16.7
+R9.5 knockout: play provoke sc=11.0
+R9.5 knockout: play grit sc=2.1
+R9.5 templar: play pholystrike -> e55 sc=297.3
+R9.5 knockout: pick curfew
+R9.5 templar: skip reward heavystrike,braceyourself,wadrenaline
+R10.1 -: STATE knockout 64/64 b0 inc28, templar 63/63 b0 inc0 | Malgrath, the Hollow King 309/309 {decree:1} [Sovereign's Edge 28]
+R10.1 knockout: play ko_mate sc=13.8
+R10.1 knockout: play ko_turtle sc=10.0
+R10.1 templar: play protectweak -> brawler sc=7.8
+R10.1 templar: play blessedarmor sc=7.2
+R10.1 templar: play shieldfaith sc=1.0
+R10.2 -: STATE knockout 46/64 b0 inc0, templar 63/63 b0 inc20 | Malgrath, the Hollow King 309/309 {decree:1} [Dread Command 20]
+R10.2 knockout: play ko_again sc=16.7
+R10.2 knockout: play ko_nails sc=5.9
+R10.2 knockout: play grit sc=2.1
+R10.2 templar: play braceyourself sc=17.8
+R10.2 templar: play shieldfaith sc=13.4
+R10.2 templar: play playonhands -> brawler sc=10.5
+R10.2 templar: play enduringthorns sc=8.0
+R10.2 templar: play smite -> e61 sc=4.3
+R10.3 -: STATE knockout 52/64 b0 inc11, templar 63/63 b0 inc13 | Malgrath, the Hollow King 295/309 {decree:1} [Royal Execution 13]
+R10.3 knockout: play curfew sc=13.6
+R10.3 knockout: play chokehold -> e61 sc=4.4
+R10.3 knockout: play ko_standing sc=2.8
+R10.3 templar: play pholystrike -> e61 sc=14.6
+R10.3 templar: play smite -> e61 sc=12.5
+R10.3 templar: play pholystrike -> e61 sc=10.4
+R10.3 templar: play retribaura sc=10.3
+R10.4 -: STATE knockout 61/65 b0 inc24, templar 58/63 b0 inc0 | Malgrath, the Hollow King 199/309 {decree:1 strength:3} [Sovereign's Edge 28], Herald of the Crown 33/33 {c3summon:1} [Hellsparks 3], Herald of the Crown 38/38 {c3summon:1} [Hellsparks 3]
+R10.4 knockout: play mouthguard sc=17.5
+R10.4 knockout: play ko_again sc=14.3
+R10.4 templar: play playonhands -> knight sc=8.3
+R10.4 templar: play blessedarmor sc=7.1
+R10.4 templar: play shieldfaith sc=0.9
+R10.5 -: STATE knockout 48/65 b0 inc26, templar 63/63 b0 inc36 | Malgrath, the Hollow King 201/309 {decree:1 strength:3 decree2:1} [Hellfire 13], Herald of the Crown 33/33 {c3summon:1} [Dark Ward ], Herald of the Crown 38/38 {c3summon:1} [Fire Bolt 7]
+R10.5 knockout: play ko_turtle sc=22.9
+R10.5 knockout: play curfew sc=16.0
+R10.5 templar: play c3_sanctshield -> knight sc=22.8
+R10.5 templar: play blessedarmor sc=16.3
+R10.5 templar: play playonhands -> brawler sc=13.2
+R10.5 templar: play pholystrike -> e61 sc=7.4
+R10.5 templar: play tauntpresence sc=5.7
+R10.6 -: STATE knockout 66/66 b0 inc22, templar 57/63 b0 inc33 | Malgrath, the Hollow King 103/309 b50 {strength:3} [Molten Cleave 33], Herald of the Crown 7/33 {c3summon:1 strength:1} [Fire Bolt 7], Herald of the Crown 38/38 {c3summon:1} [Hellsparks 3]
+R10.6 knockout: play provoke sc=11.7
+R10.6 knockout: play chokehold -> e61 sc=5.6
+R10.6 knockout: play grit sc=2.1
+R10.6 knockout: play ironjaw sc=1.8
+R10.6 templar: play smite -> e63 sc=37.4
+R10.6 templar: play braceyourself sc=16.0
+R10.6 templar: play shieldfaith sc=12.4
+R10.6 templar: play shieldfaith sc=9.4
+R10.7 -: STATE knockout 45/66 b0 inc0, templar 59/63 b0 inc8 | Malgrath, the Hollow King 91/309 {strength:3 vulnerable:1} [Gathering Doom (Cataclysm next!) ], Herald of the Crown 12/38 {c3summon:1} [Fire Bolt 7]
+R10.7 knockout: play ko_again sc=18.9
+R10.7 knockout: play ko_turtle sc=9.8
+R10.7 knockout: play ko_feint sc=3.7
+R10.7 templar: play pholystrike -> e61 sc=14.6
+R10.7 templar: play shieldfaith sc=12.5
+R10.7 templar: play playonhands -> brawler sc=9.6
+R10.7 templar: play protectweak -> knight sc=0.9
+R10.7 knockout: pick ko_megaton
+R10.7 templar: pick divinereckon
+R11.7 -: event spring n1 buttons 5 phase event
+R11.7 -: event spring n2 buttons 4 phase event
+R12.7 -: event stag n1 buttons 3 phase event
+R13.1 -: STATE knockout 73/73 b0 inc34, templar 70/70 b0 inc0 | Bramble Golem 337/337 {strength:4} [Thorn Hug 30]
+R13.1 knockout: play mouthguard sc=18.5
+R13.1 knockout: play ironjaw sc=10.9
+R13.1 knockout: play ko_feint sc=5.3
+R13.1 templar: play divinereckon sc=32.4
+R13.1 templar: play protectweak -> brawler sc=6.2
+R13.2 -: STATE knockout 60/73 b0 inc29, templar 70/70 b0 inc15 | Bramble Golem 302/337 {strength:4 etaunt:1} [Bramble Burst 25]
+R13.2 knockout: play ko_again sc=16.7
+R13.2 knockout: play grit sc=10.7
+R13.2 knockout: play ko_nails sc=5.9
+R13.2 templar: play shieldfaith sc=14.1
+R13.2 templar: play pholystrike -> e70 sc=13.7
+R13.2 templar: play pholystrike -> e70 sc=7.4
+R13.2 templar: play tauntpresence sc=6.3
+R13.3 -: STATE knockout 56/74 b0 inc38, templar 70/70 b0 inc0 | Bramble Golem 165/337 {strength:4 ice:8 vulnerable:1} [Crush 50]
+R13.3 knockout: play ko_turtle sc=37.1
+R13.3 knockout: play curfew sc=8.0
+R13.3 templar: play c3_sanctshield -> brawler sc=12.4
+R13.3 templar: play playonhands -> brawler sc=10.3
+R13.3 templar: play enduringthorns sc=4.0
+R13.4 -: STATE knockout 52/74 b0 inc19, templar 70/70 b0 inc0 | Bramble Golem 165/337 {strength:4 ice:4} [Thorn Hug 30]
+R13.4 knockout: play ko_megaton sc=18.8
+R13.4 knockout: play curfew sc=7.6
+R13.4 templar: play playonhands -> brawler sc=12.0
+R13.4 templar: play retribaura sc=10.5
+R13.4 templar: play smite -> e70 sc=8.3
+R13.4 templar: play protectweak -> brawler sc=6.8
+R13.5 -: STATE knockout 51/74 b0 inc24, templar 70/70 b0 inc16 | Bramble Golem 155/337 {strength:4 ice:4 etaunt:1} [Bramble Burst 25]
+R13.5 knockout: play mouthguard sc=15.4
+R13.5 knockout: play ko_again sc=7.9
+R13.5 templar: play divinereckon sc=32.4
+R13.5 templar: play pholystrike -> e70 sc=12.5
+R13.5 knockout: pick ko_crowd
+R13.5 templar: pick guardianoath

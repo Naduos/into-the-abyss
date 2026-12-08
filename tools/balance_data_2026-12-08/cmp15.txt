@@ -1,0 +1,18 @@
+n 15 v1 Ø (12.8, 1.3027443560203427, 15) v2 Ø (13.2, 1.4415600015591574, 15) Diff (0.4, 1.369045548652679, 15)
+Raum>=11 (Boss 10 geschlagen) v1 5 v2 6 Siege 0 0
+Tode in Raum 10: v1 9 v2 7
+6000 ['assassin'] ['assassin'] v1 10 Khepri, the Sun Devo | v2 10 Khepri, the Sun Devo 17 s
+6001 ['eldritch', 'assassin'] ['thief', 'tidecaller'] v1 10 Vaelor, the Aegis Co | v2 10 Vaelor, the Aegis Co 101 s
+6002 ['ranger', 'mage'] ['stormweaver', 'druid'] v1 10 Malgrath, the Hollow | v2 10 Malgrath, the Hollow 120 s
+6003 ['ranger', 'mage', 'brawler'] ['knockout', 'rift', 'elemental'] v1 10 Malgrath, the Hollow | v2 20 Vaelor, the Aegis Co 162 s
+6004 ['assassin', 'knight', 'singer', 'eldritch'] ['templar', 'deathbringer', 'acolyte', 'popidol'] v1 10 Vaelor, the Aegis Co | v2 10 Vaelor, the Aegis Co 69 s
+6005 ['brawler'] ['drunkmaster'] v1 17 Cactus Warlord & Sca | v2 17 Cactus Warlord & Sca 22 s
+6006 ['brawler', 'eldritch'] ['knockout', 'tidecaller'] v1 10 Malgrath, the Hollow | v2 10 Malgrath, the Hollow 14 s
+6007 ['brawler', 'singer'] ['knockout', 'melody'] v1 24 Scarab Shieldback+Sc | v2 20 Morrgan the Shapeshi 74 s
+6008 ['brawler', 'eldritch', 'mage'] ['nightfighter', 'elemental', 'tidecaller'] v1 10 Khepri, the Sun Devo | v2 20 Morrgan the Shapeshi 128 s
+6009 ['brawler', 'singer', 'mage', 'ranger'] ['knockout', 'stormweaver', 'elemental', 'melody'] v1 28 Granite Titan | v2 20 Morrgan the Shapeshi 201 s
+6010 ['brawler'] ['nightfighter'] v1 5 Cactus Warlord | v2 5 Cactus Warlord 4 s
+6011 ['eldritch', 'knight'] ['gladiator', 'acolyte'] v1 10 Archimedes Gearheart | v2 10 Archimedes Gearheart 23 s
+6012 ['assassin', 'ranger'] ['thief', 'rift'] v1 10 Khepri, the Sun Devo | v2 10 Khepri, the Sun Devo 130 s
+6013 ['singer', 'mage', 'brawler'] ['drunkmaster', 'celestial', 'popidol'] v1 20 Khepri, the Sun Devo | v2 20 Khepri, the Sun Devo 184 s
+6014 ['brawler', 'mage', 'singer', 'assassin'] ['nightfighter', 'assassin', 'elemental', 'popidol'] v1 20 Morrgan the Shapeshi | v2 6 Dwarf Thane & Storm  61 s

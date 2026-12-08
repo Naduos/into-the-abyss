@@ -1,0 +1,209 @@
+R1.1 -: STATE gladiator 70/70 b0 inc10, thief 60/60 b0 inc8 | Smog Weaver 30/30 {} [Soot Splash 4], Tesla Coil 27/27 {} [Arc Storm 4]
+R1.1 gladiator: play gshieldup sc=11.4
+R1.1 gladiator: play gcounterattack -> e21 sc=15.8
+R1.1 gladiator: play gshieldbash -> e21 sc=38.5
+R1.1 gladiator: play gcrowdfav sc=6.4
+R1.1 thief: play precision -> e22 sc=10.9
+R1.1 thief: play th2_knucklebones -> e22 sc=4.7
+R1.1 thief: play evade -> assassin sc=4.4
+R1.2 -: STATE gladiator 66/70 b0 inc12, thief 60/60 b0 inc0 | Tesla Coil 8/27 {} [Lightning Arc 10]
+R1.2 gladiator: play gquickjab -> e22 sc=286.5
+R1.2 gladiator: pick gduelist
+R1.2 thief: pick cutpurse
+R2.2 -: event fortune n1 buttons 4 phase event
+R2.2 -: event fortune n2 buttons 3 phase event
+R2.2 -: event fortune n3 buttons 4 phase event
+R2.2 -: event fortune n4 buttons 3 phase event
+R2.2 -: event fortune n5 buttons 3 phase event
+R2.2 -: event fortune n6 buttons 3 phase event
+R2.2 -: event fortune n7 buttons 3 phase event
+R2.2 -: event fortune n8 buttons 2 phase event
+R2.2 -: event fortune n9 buttons 2 phase event
+R3.1 -: STATE gladiator 66/70 b0 inc11, thief 60/60 b0 inc7 | Smog Weaver 28/28 {} [Gas Jet 7], The Steam Dreadnought 208/208 {} [Grind 10]
+R3.1 gladiator: play gshieldup sc=12.1
+R3.1 gladiator: play gcounterattack -> e29 sc=15.8
+R3.1 gladiator: play gcounterattack -> e29 sc=33.7
+R3.1 gladiator: play gquickjab -> e28 sc=7.3
+R3.1 thief: play stab -> e28 sc=9.0
+R3.1 thief: play th2_luckydodge -> knight sc=3.8
+R3.1 thief: play pickpocket -> e28 sc=1.7
+R3.2 -: STATE gladiator 62/70 b0 inc12, thief 60/60 b0 inc6 | The Steam Dreadnought 178/208 b23 {} [Piston Punch 11]
+R3.2 gladiator: play gdefstance sc=15.9
+R3.2 gladiator: play gshieldbash -> e28 sc=10.6
+R3.2 gladiator: play gcounterattack -> e28 sc=12.8
+R3.2 gladiator: play gduelist sc=0.8
+R3.2 thief: play precision -> e28 sc=11.4
+R3.2 thief: play th2_knucklebones -> e28 sc=5.4
+R3.2 thief: play tcheapshot -> e28 sc=3.2
+R3.2 thief: play cointoss sc=2.4
+R3.2 thief: play cutpurse -> e28 sc=5.7
+R3.3 -: STATE gladiator 62/70 b0 inc22, thief 56/60 b0 inc0 | The Steam Dreadnought 137/208 {} [Steamroll 19]
+R3.3 gladiator: play gshieldup sc=12.8
+R3.3 gladiator: play gcounterattack -> e28 sc=15.8
+R3.3 gladiator: play gshieldbash -> e28 sc=13.2
+R3.3 gladiator: play gshieldup sc=10.2
+R3.3 thief: play th2_knucklebones -> e28 sc=4.9
+R3.3 thief: play tcheapshot -> e28 sc=3.2
+R3.3 thief: play pickpocket -> e28 sc=2.9
+R3.3 thief: play cointoss sc=2.4
+R3.3 thief: play cutpurse -> e28 sc=4.8
+R3.4 -: STATE gladiator 54/70 b0 inc22, thief 56/60 b0 inc22 | The Steam Dreadnought 82/208 {} [Full Steam! 17]
+R3.4 gladiator: play gdefstance sc=17.7
+R3.4 gladiator: play gcounterattack -> e28 sc=17.0
+R3.4 gladiator: play gcounterattack -> e28 sc=14.6
+R3.4 gladiator: play gquickjab -> e28 sc=7.3
+R3.4 thief: play precision -> e28 sc=11.9
+R3.4 thief: play th2_luckydodge -> knight sc=11.2
+R3.4 thief: play stab -> e28 sc=7.8
+R3.4 thief: play evade -> knight sc=5.1
+R3.4 thief: play duckroll -> assassin sc=4.9
+R3.5 -: STATE gladiator 49/70 b0 inc0, thief 38/60 b0 inc0 | The Steam Dreadnought 14/208 {vulnerable:2} [Venting ]
+R3.5 gladiator: play gcounterattack -> e28 sc=12.0
+R3.5 gladiator: play gquickjab -> e28 sc=261.7
+R3.5 gladiator: pick garenadom
+R3.5 thief: pick th2_letitride
+R4.5 gladiator: upgrade garenadom
+R4.5 thief: upgrade cutpurse
+R5.5 -: event forge n1 buttons 1 phase event
+R5.5 -: event forge n2 buttons 23 phase event
+R5.5 -: event forge n3 buttons 23 phase event
+R5.5 -: event forge n4 buttons 23 phase event
+R5.5 -: event forge n5 buttons 22 phase event
+R5.5 -: event forge n6 buttons 21 phase event
+R5.5 -: event forge n7 buttons 21 phase event
+R5.5 -: event forge n8 buttons 20 phase event
+R5.5 -: event forge n9 buttons 20 phase event
+R5.5 -: event forge n10 buttons 19 phase event
+R5.5 -: event forge n11 buttons 19 phase event
+R5.5 -: event forge n12 buttons 19 phase event
+R5.5 -: event forge n13 buttons 18 phase event
+R5.5 -: event forge n14 buttons 15 phase event
+R5.5 -: event forge n15 buttons 15 phase event
+R5.5 -: event forge n16 buttons 14 phase event
+R5.5 -: event forge n17 buttons 14 phase event
+R5.5 -: event forge n18 buttons 14 phase event
+R5.5 -: event forge n19 buttons 13 phase event
+R5.5 -: event forge n20 buttons 13 phase event
+R5.5 -: event forge n21 buttons 12 phase event
+R5.5 -: event forge n22 buttons 12 phase event
+R5.5 -: event forge n23 buttons 11 phase event
+R5.5 -: event forge n24 buttons 11 phase event
+R5.5 -: event forge n25 buttons 10 phase event
+R5.5 -: event forge n26 buttons 9 phase event
+R5.5 -: event forge n27 buttons 9 phase event
+R5.5 -: event forge n28 buttons 9 phase event
+R5.5 -: event forge n29 buttons 9 phase event
+R5.5 -: event forge n30 buttons 9 phase event
+R5.5 -: event forge n31 buttons 9 phase event
+R5.5 -: event forge n32 buttons 9 phase event
+R5.5 -: event forge n33 buttons 9 phase event
+R5.5 -: event forge n34 buttons 6 phase event
+R5.5 -: event forge n35 buttons 5 phase event
+R5.5 -: event forge n36 buttons 4 phase event
+R5.5 -: event forge n37 buttons 3 phase event
+R5.5 -: event forge n38 buttons 2 phase event
+R5.5 -: event forge n39 buttons 1 phase event
+R5.5 -: event forge n40 buttons 0 phase event
+R5.5 -: event fallback {"t":"evclick","k":"leave"} pend null
+R6.5 gladiator: upgrade gduelist
+R6.5 thief: upgrade th2_letitride
+R7.5 -: event pawn n1 buttons 4 phase event
+R7.5 -: event pawn n2 buttons 15 phase event
+R7.5 -: event pawn n3 buttons 13 phase event
+R7.5 -: event pawn n4 buttons 13 phase event
+R8.1 -: STATE gladiator 49/70 b0 inc31, thief 38/60 b0 inc0 | The Great Clock 288/288 {hours:2} [Pendulum Swing 31]
+R8.1 gladiator: play garenadom sc=54.6
+R8.1 gladiator: play gquickjab -> e34 sc=7.3
+R8.1 gladiator: play gcrowdfav sc=6.4
+R8.1 gladiator: play gshieldup sc=6.2
+R8.1 gladiator: play gduelist sc=2.0
+R8.1 thief: play th2_knucklebones -> e34 sc=6.4
+R8.1 thief: play tcheapshot -> e34 sc=4.2
+R8.1 thief: play pickpocket -> e34 sc=3.9
+R8.2 -: STATE gladiator 45/70 b0 inc19, thief 38/60 b0 inc10 | The Great Clock 250/288 {hours:1 taunted:1} [Cog Spit 19]
+R8.2 gladiator: play gdefstance sc=21.9
+R8.2 gladiator: play gshieldup sc=15.5
+R8.2 gladiator: play gcounterattack -> e34 sc=14.4
+R8.2 gladiator: play gcounterattack -> e34 sc=14.6
+R8.2 gladiator: play gshieldbash -> e34 sc=10.9
+R8.2 thief: play th2_letitride -> e34 sc=24.4
+R8.2 thief: play cutpurse -> e34 sc=17.1
+R8.2 thief: play precision -> e34 sc=11.7
+R8.2 thief: play stab -> e34 sc=7.6
+R8.3 -: STATE gladiator 45/70 b0 inc0, thief 30/60 b0 inc0 | The Great Clock 132/288 {hours:1 poison:3} [Chime ]
+R8.3 gladiator: play gcounterattack -> e34 sc=9.1
+R8.3 gladiator: play gshieldbash -> e34 sc=4.3
+R8.3 gladiator: play garenadom sc=3.4
+R8.3 thief: play precision -> e34 sc=12.9
+R8.3 thief: play th2_knucklebones -> e34 sc=5.5
+R8.3 thief: play tcheapshot -> e34 sc=4.2
+R8.3 thief: play cointoss sc=2.4
+R8.4 -: STATE gladiator 41/70 b0 inc34, thief 30/60 b0 inc0 | The Great Clock 73/288 b25 {hours:1 poison:2 taunted:1} [Pendulum Swing 31]
+R8.4 gladiator: play gshieldup sc=38.5
+R8.4 gladiator: play gcounterattack -> e34 sc=9.4
+R8.4 gladiator: play gquickjab -> e34 sc=7.3
+R8.4 gladiator: play gcrowdfav sc=6.4
+R8.4 gladiator: play gduelist sc=2.0
+R8.4 thief: play duckroll -> knight sc=15.6
+R8.4 thief: play cutpurse -> e34 sc=13.9
+R8.4 thief: play th2_letitride -> e34 sc=17.6
+R8.4 thief: play stab -> e34 sc=8.6
+R8.5 -: STATE gladiator 21/70 b0 inc21, thief 30/60 b0 inc11 | The Great Clock 23/288 {hours:1 poison:3} [Cog Spit 19]
+R8.5 gladiator: play gshieldup sc=50.0
+R8.5 gladiator: play gshieldbash -> e34 sc=20.8
+R8.5 gladiator: play gquickjab -> e34 sc=362.6
+R8.5 gladiator: pick gendlessduel
+R8.5 thief: pick goldendagger
+R10.1 -: STATE gladiator 21/70 b0 inc30, thief 30/60 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 gladiator: play gendlessduel -> e46 sc=66.8
+R10.1 gladiator: play gshieldup sc=32.3
+R10.1 gladiator: play gshieldbash -> e43 sc=27.7
+R10.1 thief: play duckroll -> knight sc=35.8
+R10.1 thief: play precision -> e45 sc=12.7
+R10.1 thief: play stab -> e43 sc=8.6
+R10.1 thief: play tcheapshot -> e43 sc=8.2
+R10.2 -: STATE gladiator 7/70 b0 inc0, thief 13/60 b0 inc31 | Saw Arm 25/57 {} [Buzzsaw 21], Grabber Arm 49/52 {} [Haul In 10], Archimedes Gearheart 357/357 {rebuildrepair:2} [Directing ], Cannon Arm 37/52 {} [Standby ]
+R10.2 gladiator: play garenadom sc=57.0
+R10.2 gladiator: play gcounterattack -> e43 sc=14.6
+R10.2 gladiator: play gquickjab -> e43 sc=99.6
+R10.2 gladiator: play gduelist sc=2.0
+R10.2 thief: play cutpurse -> e44 sc=16.4
+R10.2 thief: play th2_knucklebones -> e44 sc=7.5
+R10.2 thief: play pickpocket -> e44 sc=4.7
+R10.2 thief: play cointoss sc=2.4
+R10.3 -: STATE gladiator 7/70 b0 inc35, thief 13/60 b0 inc9 | Grabber Arm 22/52 {taunted:1} [Standby ], Archimedes Gearheart 357/357 {rebuildrepair:1 taunted:1 rebuildsaw:2} [Steam Jet 14], Cannon Arm 37/52 {taunted:1} [Back-Row Shell 17]
+R10.3 gladiator: play gcounterattack -> e44 sc=10.1
+R10.3 gladiator: play gcounterattack -> e44 sc=9.0
+R10.3 gladiator: play buddy39 -> e44 sc=25.2
+R10.3 gladiator: play gdefstance sc=12.3
+R10.3 gladiator: play gshieldup sc=22.0
+R10.3 thief: play goldendagger -> e45 sc=32.8
+R10.3 thief: play cutpurse -> e45 sc=164.1
+R10.3 thief: play precision -> e42 sc=13.5
+R10.3 thief: play tcheapshot -> e42 sc=9.2
+R10.3 thief: play cointoss sc=2.4
+R10.4 -: STATE gladiator 3/70 b0 inc0, thief 13/60 b0 inc15 | Archimedes Gearheart 307/357 {rebuildsaw:1 rebuildgrabber:2 rebuildcannon:2} [Steam Jet 14], Repair Arm 56/56 {mk2:1} [Standby ]
+R10.4 gladiator: play gcrowdfav sc=8.1
+R10.4 gladiator: play gduelist sc=3.7
+R10.4 gladiator: play gshieldbash -> e42 sc=11.0
+R10.4 gladiator: play gendlessduel -> e46 sc=75.5
+R10.4 gladiator: play gquickjab -> e42 sc=7.3
+R10.4 thief: play duckroll -> assassin sc=38.5
+R10.4 thief: play th2_letitride -> e42 sc=33.3
+R10.4 thief: play evade -> assassin sc=24.2
+R10.4 thief: play cointoss sc=2.4
+R10.4 thief: play pickpocket -> e42 sc=4.7
+R10.5 -: STATE gladiator 3/70 b0 inc30, thief 10/60 b0 inc15 | Saw Arm 74/74 {mk2:1} [Buzzsaw 27], Archimedes Gearheart 245/357 {rebuildgrabber:1 rebuildcannon:1 rebuildrepair:2 poison:3} [Steam Jet 14]
+R10.5 gladiator: play garenadom sc=87.3
+R10.5 gladiator: play gshieldup sc=20.7
+R10.5 gladiator: play gshieldbash -> e43 sc=21.6
+R10.5 gladiator: play gcounterattack -> e43 sc=15.8
+R10.5 gladiator: play gquickjab -> e43 sc=7.3
+R10.5 thief: play goldendagger -> e43 sc=22.3
+R10.5 thief: play cutpurse -> e43 sc=91.3
+R10.6 -: STATE gladiator DEAD, thief 10/60 b0 inc26 | Grabber Arm 65/68 {mk2:1} [Haul In 10], Archimedes Gearheart 242/357 {rebuildrepair:1 poison:2 rebuildsaw:2} [Steam Jet 14], Cannon Arm 68/68 {mk2:1} [Standby ]
+R10.6 thief: play duckroll -> assassin sc=11.2
+R10.6 thief: play evade -> assassin sc=14.8
+R10.6 thief: play pickpocket -> e44 sc=6.9
+R10.6 thief: play cointoss sc=2.4
+R10.6 thief: play th2_knucklebones -> e44 sc=10.0

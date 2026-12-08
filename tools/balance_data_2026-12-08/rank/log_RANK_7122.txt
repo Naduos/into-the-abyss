@@ -1,0 +1,288 @@
+R1.1 -: STATE gladiator 69/70 b0 inc3, celestial 67/68 b0 inc5 | Scorpion Hexer 25/25 {burn:1} [Sting Splash 4], Brood Worm 32/32 {burn:1} [Spawn Scarabs ]
+R1.1 gladiator: play gcounterattack -> e21 sc=9.0
+R1.1 gladiator: play gcounterattack -> e21 sc=6.6
+R1.1 gladiator: play gcrowdfav sc=6.4
+R1.1 celestial: play holyspark -> e21 sc=34.5
+R1.1 celestial: play starlit -> mage sc=6.6
+R1.1 celestial: play celmend -> knight sc=0.9
+R1.2 -: STATE gladiator 69/70 b0 inc6, celestial 68/68 b0 inc8 | Scarab 19/19 {c3summon:1 burn:1} [Frenzied Bite 2], Brood Worm 31/32 {burn:1} [Bite 7]
+R1.2 gladiator: play gshieldup sc=8.2
+R1.2 gladiator: play gshieldbash -> e23 sc=8.1
+R1.2 gladiator: play gquickjab -> e23 sc=20.8
+R1.2 celestial: play manabarrier -> mage sc=7.3
+R1.2 celestial: play holyspark -> e22 sc=6.0
+R1.2 celestial: play sacredflame -> e22 sc=4.4
+R1.2 celestial: play guidinglight sc=2.8
+R1.2 celestial: play holyspark -> e22 sc=2.5
+R1.2 celestial: play celmend -> knight sc=0.9
+R1.3 -: STATE gladiator 69/70 b0 inc8, celestial 68/68 b0 inc0 | Brood Worm 13/32 {burn:1} [Bite 7]
+R1.3 gladiator: play gcounterattack -> e22 sc=285.6
+R1.3 gladiator: pick c3_gauntlet
+R1.3 celestial: pick lightconviction
+R2.3 gladiator: upgrade gcounterattack
+R2.3 celestial: upgrade lightconviction
+R3.1 -: STATE gladiator 68/70 b0 inc5, celestial 67/68 b0 inc20 | Dust Devil 34/34 {burn:1} [Gale Bolt 13], Brood Worm 39/39 {burn:1} [Sand Spit 4]
+R3.1 gladiator: play gshieldup sc=7.3
+R3.1 gladiator: play c3_gauntlet -> e29 sc=11.8
+R3.1 gladiator: play gquickjab -> e29 sc=9.3
+R3.1 gladiator: play gshieldup sc=7.1
+R3.1 celestial: play lightconviction -> e29 sc=16.2
+R3.1 celestial: play manabarrier -> mage sc=4.5
+R3.1 celestial: play holyspark -> e29 sc=4.3
+R3.1 celestial: play holyspark -> e29 sc=28.3
+R3.2 -: STATE gladiator 67/70 b0 inc5, celestial 66/68 b0 inc5 | Brood Worm 38/39 {burn:1} [Sand Spit 4]
+R3.2 gladiator: play gcounterattack -> e28 sc=30.0
+R3.2 gladiator: play gshieldbash -> e28 sc=282.7
+R3.2 gladiator: pick c3_feint
+R3.2 celestial: pick fracturedhalo
+R4.2 -: event oasis n1 buttons 6 phase event
+R4.2 -: event oasis n2 buttons 6 phase event
+R4.2 -: event oasis n3 buttons 5 phase event
+R4.2 -: event oasis n4 buttons 2 phase event
+R4.1 -: STATE gladiator 69/70 b0 inc6, celestial 67/68 b0 inc0 | Scarab Shieldback 73/73 {burn:1} [Click Taunt ], Scarab 21/21 {burn:1} [Pinch 6], Brood Worm 45/45 {burn:1} [Spawn Scarabs ]
+R4.1 gladiator: play gcounterattack -> e38 sc=44.5
+R4.1 gladiator: play gquickjab -> e36 sc=7.3
+R4.1 celestial: play lightconviction -> e36 sc=16.2
+R4.1 celestial: play holyspark -> e37 sc=4.3
+R4.1 celestial: play celmend -> mage sc=0.9
+R4.2 -: STATE gladiator 68/70 b0 inc18, celestial 67/68 b0 inc4 | Scarab Shieldback 48/73 b7 {burn:1 etaunt:1} [Pinch 8], Scarab 21/21 {c3summon:1 burn:1} [Frenzied Bite 2], Brood Worm 38/45 {burn:1} [Sand Spit 4]
+R4.2 gladiator: play gdefstance sc=16.4
+R4.2 gladiator: play gcounterattack -> e36 sc=17.3
+R4.2 gladiator: play gshieldbash -> e36 sc=15.3
+R4.2 gladiator: play gcrowdfav sc=7.6
+R4.2 gladiator: play c3_feint sc=6.1
+R4.2 celestial: play holyspark -> e36 sc=6.0
+R4.2 celestial: play manabarrier -> mage sc=4.7
+R4.2 celestial: play sacredflame -> e36 sc=4.5
+R4.3 -: STATE gladiator 67/70 b0 inc6, celestial 66/68 b0 inc10 | Scarab Shieldback 8/73 {burn:1} [Click Taunt ], Scarab 20/21 {c3summon:1 burn:1} [Pinch 6], Brood Worm 37/45 {burn:1} [Bite 10]
+R4.3 gladiator: play gquickjab -> e36 sc=13.9
+R4.3 gladiator: play gcounterattack -> e39 sc=10.0
+R4.3 gladiator: play gshieldup sc=8.4
+R4.3 gladiator: play gcrowdfav sc=7.6
+R4.3 celestial: play lightconviction -> e39 sc=27.8
+R4.3 celestial: play starlit -> knight sc=9.2
+R4.3 celestial: play manabarrier -> mage sc=7.2
+R4.3 celestial: play manabarrier -> mage sc=4.7
+R4.3 celestial: play celmend -> mage sc=1.9
+R4.4 -: STATE gladiator 70/70 b0 inc0, celestial 67/68 b0 inc0 | Brood Worm 36/45 {burn:1} [Spawn Scarabs ]
+R4.4 gladiator: play gcounterattack -> e37 sc=21.4
+R4.4 gladiator: play gshieldbash -> e37 sc=269.4
+R4.4 gladiator: pick gduelist
+R4.4 celestial: pick starbound
+R5.1 -: STATE gladiator 69/70 b0 inc0, celestial 66/68 b0 inc12 | Needle Cactus 33/33 {burn:1} [Long Needle 12], Colossal Sandworm 243/243 {burn:1} [Burrow ]
+R5.1 gladiator: play gcounterattack -> e44 sc=24.0
+R5.1 gladiator: play gcounterattack -> e45 sc=14.6
+R5.1 gladiator: play gquickjab -> e45 sc=7.3
+R5.1 gladiator: play gshieldbash -> e45 sc=4.3
+R5.1 celestial: play sacredflame -> e45 sc=38.7
+R5.1 celestial: play starlit -> mage sc=7.6
+R5.2 -: STATE gladiator 68/70 b0 inc29, celestial 68/68 b0 inc0 | Colossal Sandworm 218/243 b18 {burn:1 intangible:1} [Emerge & Devour 29]
+R5.2 gladiator: play gshieldup sc=14.4
+R5.2 gladiator: play gshieldup sc=13.0
+R5.2 gladiator: play gshieldup sc=10.6
+R5.2 gladiator: play gcrowdfav sc=6.4
+R5.2 celestial: play celmend -> knight sc=3.7
+R5.2 celestial: play guidinglight sc=3.3
+R5.2 celestial: play celmend -> knight sc=7.6
+R5.2 celestial: play manabarrier -> knight sc=3.5
+R5.3 -: STATE gladiator 69/70 b0 inc0, celestial 68/68 b0 inc0 | Colossal Sandworm 217/243 {burn:1 choking:1 vulnerable:2} [Choking ]
+R5.3 gladiator: play gduelist sc=2.7
+R5.3 gladiator: play gdefstance sc=2.2
+R5.3 gladiator: play c3_gauntlet -> e44 sc=0.7
+R5.3 celestial: play lightconviction -> e44 sc=23.2
+R5.3 celestial: play starlit -> knight sc=7.1
+R5.3 celestial: play celmend -> knight sc=7.6
+R5.3 celestial: play sacredflame -> e44 sc=19.4
+R5.3 celestial: play starbound -> knight sc=0.6
+R5.4 -: STATE gladiator 70/70 b0 inc18, celestial 67/68 b0 inc18 | Colossal Sandworm 173/243 {burn:1 vulnerable:1 c3duel:2} [Sand Quake 16]
+R5.4 gladiator: play gcounterattack -> e44 sc=47.2
+R5.4 gladiator: play gcounterattack -> e44 sc=26.5
+R5.4 gladiator: play gcounterattack -> e44 sc=24.8
+R5.4 gladiator: play gshieldup sc=10.8
+R5.4 gladiator: play gshieldbash -> e44 sc=20.9
+R5.4 celestial: play manabarrier -> mage sc=8.3
+R5.4 celestial: play holyspark -> e44 sc=8.0
+R5.4 celestial: play guidinglight sc=2.8
+R5.4 celestial: play manabarrier -> mage sc=7.3
+R5.4 celestial: play celmend -> knight sc=1.5
+R5.4 celestial: play fracturedhalo sc=0.6
+R5.4 celestial: m2pick focused
+R5.5 -: STATE gladiator 70/70 b0 inc0, celestial 62/68 b0 inc0 | Colossal Sandworm 30/243 {burn:1 c3duel:2} [Burrow ]
+R5.5 gladiator: play gcounterattack -> e44 sc=292.6
+R5.5 gladiator: pick griposte
+R5.5 celestial: pick starbound
+R6.5 -: event forge n1 buttons 1 phase event
+R6.5 -: event forge n2 buttons 27 phase event
+R6.5 -: event forge n3 buttons 27 phase event
+R6.5 -: event forge n4 buttons 27 phase event
+R6.5 -: event forge n5 buttons 27 phase event
+R6.5 -: event forge n6 buttons 26 phase event
+R6.5 -: event forge n7 buttons 25 phase event
+R6.5 -: event forge n8 buttons 24 phase event
+R6.5 -: event forge n9 buttons 24 phase event
+R6.5 -: event forge n10 buttons 24 phase event
+R6.5 -: event forge n11 buttons 23 phase event
+R6.5 -: event forge n12 buttons 21 phase event
+R6.5 -: event forge n13 buttons 21 phase event
+R6.5 -: event forge n14 buttons 21 phase event
+R6.5 -: event forge n15 buttons 21 phase event
+R6.5 -: event forge n16 buttons 20 phase event
+R6.5 -: event forge n17 buttons 20 phase event
+R6.5 -: event forge n18 buttons 20 phase event
+R6.5 -: event forge n19 buttons 18 phase event
+R6.5 -: event forge n20 buttons 18 phase event
+R6.5 -: event forge n21 buttons 18 phase event
+R6.5 -: event forge n22 buttons 18 phase event
+R6.5 -: event forge n23 buttons 16 phase event
+R6.5 -: event forge n24 buttons 15 phase event
+R6.5 -: event forge n25 buttons 15 phase event
+R6.5 -: event forge n26 buttons 15 phase event
+R6.5 -: event forge n27 buttons 14 phase event
+R6.5 -: event forge n28 buttons 13 phase event
+R6.5 -: event forge n29 buttons 12 phase event
+R6.5 -: event forge n30 buttons 11 phase event
+R6.5 -: event forge n31 buttons 10 phase event
+R6.5 -: event forge n32 buttons 10 phase event
+R6.5 -: event forge n33 buttons 9 phase event
+R6.5 -: event forge n34 buttons 9 phase event
+R6.5 -: event forge n35 buttons 7 phase event
+R6.5 -: event forge n36 buttons 6 phase event
+R6.5 -: event forge n37 buttons 6 phase event
+R6.5 -: event forge n38 buttons 6 phase event
+R6.5 -: event forge n39 buttons 3 phase event
+R6.5 -: event forge n40 buttons 2 phase event
+R7.5 gladiator: buy gbloodchamp
+R8.5 -: event djinn n1 buttons 6 phase event
+R8.5 -: event djinn n2 buttons 6 phase event
+R8.5 -: event djinn n3 buttons 5 phase event
+R9.1 -: STATE gladiator 77/78 b0 inc26, celestial 75/76 b0 inc11 | Barrel Cactus Guard 70/70 {burn:1} [Taunting Spines ], Sun Cactus Mage 39/39 {burn:1} [Solar Flare 6], Brood Worm 47/47 {burn:1} [Bite 11], Aloe Healer 36/36 {burn:1} [Sap Splash 6]
+R9.1 gladiator: play gshieldup sc=13.9
+R9.1 gladiator: play gshieldbash -> e60 sc=15.6
+R9.1 gladiator: play c3_feint sc=11.9
+R9.1 gladiator: play gquickjab -> e60 sc=7.3
+R9.1 gladiator: play gduelist sc=5.0
+R9.1 celestial: play lightconviction -> e60 sc=18.7
+R9.1 celestial: play lightabsol -> mage sc=7.8
+R9.1 celestial: play starlit -> knight sc=5.4
+R9.1 celestial: play celmend -> knight sc=5.9
+R9.2 -: STATE gladiator 77/78 b0 inc31, celestial 66/76 b0 inc0 | Barrel Cactus Guard 69/70 b6 {burn:1 etaunt:1} [Needle Ram 13], Sun Cactus Mage 2/39 {burn:1 ice:2} [Sun Bolt 15], Brood Worm 46/47 {burn:1} [Spawn Scarabs ], Aloe Healer 35/36 {burn:1} [Aloe Balm ]
+R9.2 gladiator: play gshieldup sc=14.6
+R9.2 gladiator: play gshieldup sc=13.4
+R9.2 gladiator: play gcrowdfav sc=7.6
+R9.2 gladiator: play c3_gauntlet -> e61 sc=6.1
+R9.2 celestial: play celmend -> mage sc=7.7
+R9.2 celestial: play starbound -> mage sc=0.6
+R9.3 -: STATE gladiator 70/78 b0 inc17, celestial 70/76 b0 inc9 | Barrel Cactus Guard 68/70 {burn:1 c3duel:2} [Spine Swipe 10], Scarab 28/28 {c3summon:1 burn:1} [Shell ], Sun Cactus Mage 24/39 {burn:1 ice:2} [Solar Flare 6], Brood Worm 45/47 {burn:1} [Sand Spit 5], Aloe Healer 34/36 b4 {burn:1} [Aloe Balm ]
+R9.3 gladiator: play gcounterattack -> e60 sc=53.6
+R9.3 gladiator: play griposte -> e61 sc=30.8
+R9.3 gladiator: play gbloodchamp -> e63 sc=18.1
+R9.3 gladiator: play gdefstance sc=4.1
+R9.3 celestial: play celmend -> mage sc=9.8
+R9.3 celestial: play holyspark -> e63 sc=23.7
+R9.3 celestial: play manabarrier -> mage sc=4.6
+R9.3 celestial: play guidinglight sc=2.8
+R9.3 celestial: play celmend -> knight sc=12.3
+R9.4 -: STATE gladiator 74/78 b0 inc13, celestial 74/76 b0 inc6 | Barrel Cactus Guard 68/70 {burn:1 c3duel:2} [Spiny Wall ], Brood Worm 44/47 {burn:1} [Bite 11], Aloe Healer 33/36 b4 {burn:1} [Sap Splash 6]
+R9.4 gladiator: play griposte -> e62 sc=27.0
+R9.4 gladiator: play gshieldbash -> e62 sc=15.2
+R9.4 gladiator: play gdefstance sc=4.0
+R9.4 celestial: play lightconviction -> e62 sc=33.4
+R9.4 celestial: play starlit -> mage sc=9.4
+R9.4 celestial: play holyspark -> e59 sc=6.7
+R9.4 celestial: play sacredflame -> e59 sc=3.2
+R9.4 celestial: play astralremedy -> knight sc=0.4
+R9.5 -: STATE gladiator 73/78 b0 inc0, celestial 71/76 b0 inc0 | Barrel Cactus Guard 67/70 b13 {burn:1 c3duel:2} [Taunting Spines ], Aloe Healer 21/36 {burn:1} [Aloe Balm ]
+R9.5 gladiator: play gbloodchamp -> e59 sc=28.8
+R9.5 gladiator: play gcounterattack -> e61 sc=2.4
+R9.5 celestial: play lightabsol -> mage sc=13.4
+R9.5 celestial: play lightconviction -> e61 sc=18.3
+R9.5 celestial: play starlit -> mage sc=14.0
+R9.5 celestial: play celmend -> e61 sc=9.8
+R9.6 -: STATE gladiator 70/78 b0 inc0, celestial 76/76 b0 inc0 | Barrel Cactus Guard 31/70 b6 {burn:1 c3duel:2 ice:2 etaunt:1} [Spiny Wall ]
+R9.6 gladiator: play gcounterattack -> e61 sc=24.7
+R9.6 gladiator: play gquickjab -> e61 sc=8.8
+R9.6 gladiator: play gcrowdfav sc=8.1
+R9.6 gladiator: play gdefstance sc=2.1
+R9.6 celestial: play holyspark -> e61 sc=261.6
+R9.6 gladiator: pick gendurance
+R9.6 celestial: pick c3_patientlight
+R10.1 -: STATE gladiator 69/78 b0 inc0, celestial 73/76 b0 inc0 | Dust Djinn 42/42 {burn:1} [Dust Curse ], Khepri, the Sun Devourer 393/393 {sundial:1 burn:1} [Rising Sun ]
+R10.1 gladiator: play griposte -> e69 sc=15.5
+R10.1 gladiator: play gcounterattack -> e69 sc=15.8
+R10.1 gladiator: play gshieldbash -> e69 sc=26.7
+R10.1 celestial: play lightconviction -> e68 sc=18.7
+R10.1 celestial: play starlit -> knight sc=8.9
+R10.1 celestial: play celmend -> knight sc=6.1
+R10.1 celestial: play holyspark -> e68 sc=4.3
+R10.2 -: STATE gladiator 78/78 b0 inc0, celestial 72/76 b0 inc49 | Khepri, the Sun Devourer 369/393 b39 {sundial:1 burn:1 ice:2 sunRad:2} [Solar Beam 37]
+R10.2 gladiator: play gcounterattack -> e68 sc=16.1
+R10.2 gladiator: play gcolosseum sc=4.7
+R10.2 gladiator: play gduelist sc=1.0
+R10.2 celestial: play lightabsol -> mage sc=36.5
+R10.2 celestial: play celmend -> knight sc=7.1
+R10.2 celestial: play sacredflame -> e68 sc=10.5
+R10.2 celestial: play astralremedy -> knight sc=0.4
+R10.3 -: STATE gladiator 78/78 b0 inc24, celestial 39/76 b0 inc24 | Khepri, the Sun Devourer 362/393 {sundial:1 burn:1 ice:2 sunRad:3} [Sun Flare 24]
+R10.3 gladiator: play gbloodchamp -> e68 sc=19.9
+R10.3 gladiator: play gshieldup sc=11.8
+R10.3 gladiator: play gshieldup sc=10.7
+R10.3 gladiator: play gquickjab -> e68 sc=7.3
+R10.3 gladiator: play gcrowdfav sc=6.4
+R10.3 celestial: play c3_patientlight -> mage sc=17.0
+R10.3 celestial: play holyspark -> e68 sc=5.5
+R10.3 celestial: play fracturedhalo sc=4.8
+R10.3 celestial: m2pick focused
+R10.3 celestial: play guidinglight sc=1.6
+R10.3 celestial: play lightabsol -> e68 sc=26.4
+R10.4 -: STATE gladiator 69/78 b0 inc26, celestial 21/76 b0 inc0 | Khepri, the Sun Devourer 299/393 {sundial:1 burn:1 ice:2 sunRad:3} [Sunset 24]
+R10.4 gladiator: play gbloodchamp -> e68 sc=15.3
+R10.4 gladiator: play c3_feint sc=13.4
+R10.4 gladiator: play gshieldup sc=12.1
+R10.4 gladiator: play gshieldup sc=9.9
+R10.4 celestial: play celmend -> mage sc=21.0
+R10.4 celestial: play holyspark -> e68 sc=8.5
+R10.5 -: STATE gladiator 66/78 b0 inc0, celestial 24/76 b0 inc0 | Khepri, the Sun Devourer 265/393 {sundial:1 burn:1 ice:2 sunless:1} [Rising Sun ]
+R10.5 gladiator: play gdefstance sc=2.2
+R10.5 gladiator: play c3_gauntlet -> e68 sc=0.7
+R10.5 celestial: play c3_patientlight -> mage sc=22.0
+R10.5 celestial: play astralremedy -> knight sc=4.1
+R10.6 -: STATE gladiator 65/78 b0 inc41, celestial 28/76 b0 inc21 | Khepri, the Sun Devourer 264/393 b39 {sundial:1 burn:1 ice:2 c3duel:2 sunRad:2} [Solar Beam 37]
+R10.6 gladiator: play gshieldup sc=20.6
+R10.6 gladiator: play gshieldbash -> e68 sc=14.4
+R10.6 gladiator: play gquickjab -> e68 sc=6.6
+R10.6 gladiator: play gendurance sc=4.8
+R10.6 celestial: play celmend -> mage sc=34.1
+R10.6 celestial: play astralremedy -> mage sc=4.1
+R10.6 celestial: play starlit -> e68 sc=3.6
+R10.6 celestial: play starbound -> knight sc=2.8
+R10.6 celestial: play starbound -> mage sc=1.8
+R10.7 -: STATE gladiator 34/78 b3 inc29, celestial 11/76 b0 inc29 | Khepri, the Sun Devourer 262/393 b79 {sundial:1 burn:1 ice:2 c3duel:2 sunRad:3 radiance:5} [Sun Flare 24]
+R10.7 gladiator: play gdefstance sc=43.0
+R10.7 gladiator: play gcounterattack -> e70 sc=84.7
+R10.7 gladiator: play gcrowdfav sc=8.1
+R10.7 gladiator: play c3_feint sc=5.7
+R10.7 celestial: play lightabsol -> mage sc=49.8
+R10.7 celestial: play sacredflame -> e71 sc=19.4
+R10.7 celestial: play celmend -> e71 sc=24.3
+R10.7 celestial: play holyspark -> e68 sc=5.8
+R10.7 celestial: play guidinglight sc=1.6
+R10.7 celestial: play manabarrier -> mage sc=29.9
+R10.7 celestial: play c3_patientlight -> e68 sc=4.0
+R10.8 -: STATE gladiator 32/78 b3 inc59, celestial 2/76 b0 inc0 | Khepri, the Sun Devourer 257/393 {sundial:1 c3duel:2 sunRad:3 burn:1} [Emerge 49]
+R10.8 gladiator: play griposte -> e68 sc=70.9
+R10.8 gladiator: play gbloodchamp -> e68 sc=44.3
+R10.8 gladiator: play gshieldup sc=20.8
+R10.8 gladiator: play c3_gauntlet -> e68 sc=16.3
+R10.8 celestial: play lightabsol -> knight sc=88.3
+R10.8 celestial: play guidinglight sc=1.6
+R10.8 celestial: play astralremedy -> mage sc=2.4
+R10.9 -: STATE gladiator 15/78 b3 inc47, celestial 1/76 b0 inc24 | Khepri, the Sun Devourer 134/393 {sundial:1 c3duel:4 sunRad:3 burn:1} [Solar Beam 39]
+R10.9 gladiator: play gshieldup sc=6.8
+R10.9 gladiator: play c3_feint sc=14.6
+R10.9 gladiator: play gshieldup sc=27.1
+R10.9 celestial: play c3_patientlight -> knight sc=43.1
+R10.9 celestial: play manabarrier -> knight sc=29.8
+R10.10 -: STATE gladiator 8/78 b3 inc34, celestial DEAD | Khepri, the Sun Devourer 133/393 {sundial:1 c3duel:4 sunRad:4 burn:1} [Sun Flare 26]
+R10.10 gladiator: play gdefstance sc=14.9
+R10.10 gladiator: play c3_gauntlet -> e68 sc=11.5
+R10.10 gladiator: play gcrowdfav sc=8.1

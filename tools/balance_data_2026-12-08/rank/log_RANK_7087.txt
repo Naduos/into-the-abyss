@@ -1,0 +1,284 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc15, dissrapper 60/60 b0 inc10 | Dwarf Crossbowman 29/29 {} [Armor-Piercing Bolt 9], Magma Golem 34/34 {} [Eruption 4]
+R1.1 nightfighter: play sturdybody sc=11.0
+R1.1 nightfighter: play brassknucks -> e21 sc=4.3
+R1.1 nightfighter: play suckerpunch -> e21 sc=10.5
+R1.1 nightfighter: play brassknucks -> e21 sc=4.3
+R1.1 nightfighter: play loosentie sc=2.0
+R1.1 dissrapper: play sgmiccheck -> e21 sc=11.4
+R1.1 dissrapper: play sgduck sc=5.8
+R1.1 dissrapper: play sgduck sc=2.3
+R1.1 dissrapper: play sghook -> brawler sc=1.7
+R1.2 -: STATE nightfighter 80/84 b0 inc0, dissrapper 59/60 b0 inc22 | Dwarf Crossbowman 2/29 {} [Quarrel 10], Magma Golem 34/34 {} [Magma Bolt 9]
+R1.2 nightfighter: play brassknucks -> e21 sc=46.8
+R1.2 nightfighter: play sfg_shakedown -> e22 sc=8.4
+R1.2 nightfighter: play slipaway -> singer sc=6.0
+R1.2 nightfighter: play loosentie sc=2.0
+R1.2 dissrapper: play sgmiccheck -> e22 sc=10.9
+R1.2 dissrapper: play sgopeningbars -> singer sc=4.9
+R1.2 dissrapper: play sgmiccheck -> e22 sc=4.4
+R1.2 dissrapper: play sgpunchline -> e22 sc=2.2
+R1.2 dissrapper: play sghook -> brawler sc=1.7
+R1.3 nightfighter: pick nexttime
+R1.3 dissrapper: pick sgpunchline
+R2.3 -: event anomaly n1 buttons 1 phase event
+R2.3 -: event anomaly n2 buttons 44 phase event
+R2.3 -: event anomaly n3 buttons 44 phase event
+R2.3 -: event anomaly n4 buttons 44 phase event
+R2.3 -: event anomaly n5 buttons 33 phase event
+R2.3 -: event anomaly n6 buttons 33 phase event
+R2.3 -: event anomaly n7 buttons 22 phase event
+R2.3 -: event anomaly n8 buttons 21 phase event
+R2.3 -: event anomaly n9 buttons 21 phase event
+R2.3 -: event anomaly n10 buttons 21 phase event
+R2.3 -: event anomaly n11 buttons 21 phase event
+R2.3 -: event anomaly n12 buttons 20 phase event
+R2.3 -: event anomaly n13 buttons 20 phase event
+R2.3 -: event anomaly n14 buttons 19 phase event
+R2.3 -: event anomaly n15 buttons 18 phase event
+R2.3 -: event anomaly n16 buttons 18 phase event
+R2.3 -: event anomaly n17 buttons 16 phase event
+R2.3 -: event anomaly n18 buttons 14 phase event
+R2.3 -: event anomaly n19 buttons 14 phase event
+R2.3 -: event anomaly n20 buttons 14 phase event
+R2.3 -: event anomaly n21 buttons 12 phase event
+R2.3 -: event anomaly n22 buttons 11 phase event
+R2.3 -: event anomaly n23 buttons 11 phase event
+R2.3 -: event anomaly n24 buttons 11 phase event
+R2.3 -: event anomaly n25 buttons 11 phase event
+R2.3 -: event anomaly n26 buttons 11 phase event
+R2.3 -: event anomaly n27 buttons 8 phase event
+R2.3 -: event anomaly n28 buttons 8 phase event
+R2.3 -: event anomaly n29 buttons 6 phase event
+R2.3 -: event anomaly n30 buttons 5 phase event
+R2.3 -: event anomaly n31 buttons 5 phase event
+R2.3 -: event anomaly n32 buttons 3 phase event
+R2.3 -: event anomaly n33 buttons 2 phase event
+R2.3 -: event anomaly n34 buttons 1 phase event
+R2.3 -: event anomaly n35 buttons 1 phase event
+R2.3 -: event anomaly n36 buttons 0 phase event
+R2.3 -: event fallback {"t":"evclick","k":"leave"} pend null
+R3.1 -: STATE nightfighter 75/84 b0 inc24, dissrapper 53/60 b0 inc6 | Avalanche Golem 80/80 {} [Pummel 8], Magma Golem 39/39 {} [Eruption 5]
+R3.1 nightfighter: play ironjaw sc=3.4
+R3.1 nightfighter: play provoke sc=7.1
+R3.1 nightfighter: play loosentie sc=2.0
+R3.1 nightfighter: play sfg_shakedown -> e27 sc=3.3
+R3.1 dissrapper: play sgpunchline -> e27 sc=8.2
+R3.1 dissrapper: play sgopeningbars -> brawler sc=8.0
+R3.1 dissrapper: play sgduck sc=5.1
+R3.1 dissrapper: play sghook -> brawler sc=1.7
+R3.1 dissrapper: play sgduck sc=0.5
+R3.2 -: STATE nightfighter 60/84 b0 inc19, dissrapper 52/60 b0 inc6 | Avalanche Golem 68/80 {} [Avalanche 17], Magma Golem 39/39 {} [Eruption 5]
+R3.2 nightfighter: play sturdybody sc=15.4
+R3.2 nightfighter: play suckerpunch -> e27 sc=10.0
+R3.2 nightfighter: play brassknucks -> e27 sc=6.3
+R3.2 nightfighter: play brassknucks -> e27 sc=6.3
+R3.2 dissrapper: play sgmiccheck -> e27 sc=18.5
+R3.2 dissrapper: play sgopeningbars -> brawler sc=9.6
+R3.2 dissrapper: play sgmiccheck -> e27 sc=3.2
+R3.2 dissrapper: play sgpunchline -> e27 sc=2.2
+R3.2 dissrapper: play sghook -> brawler sc=1.7
+R3.3 -: STATE nightfighter 53/84 b0 inc17, dissrapper 42/60 b0 inc0 | Avalanche Golem 16/80 {} [Pummel 8], Magma Golem 34/39 {} [Cool Down ]
+R3.3 nightfighter: play suckerpunch -> e27 sc=71.8
+R3.3 nightfighter: play brassknucks -> e28 sc=13.5
+R3.3 nightfighter: play loosentie sc=2.0
+R3.3 nightfighter: play ironjaw sc=2.0
+R3.3 dissrapper: play sgmiccheck -> e28 sc=9.4
+R3.3 dissrapper: play sgmiccheck -> e28 sc=4.4
+R3.3 dissrapper: play sgpunchline -> e28 sc=2.2
+R3.3 dissrapper: play sgpunchline -> e28 sc=268.7
+R3.3 nightfighter: pick sfg_tip
+R3.3 dissrapper: pick sgroast
+R4.3 -: event golem n1 buttons 1 phase event
+R4.1 -: STATE nightfighter 53/84 b0 inc17, dissrapper 42/60 b0 inc0 | Crystal Giant 186/186 {} [Crystal Fist 17]
+R4.1 nightfighter: play provoke sc=6.6
+R4.1 nightfighter: play suckerpunch -> e33 sc=3.3
+R4.1 nightfighter: play loosentie sc=2.0
+R4.1 nightfighter: play sturdybody sc=12.9
+R4.1 dissrapper: play sgroast -> brawler sc=12.2
+R4.1 dissrapper: play sgopeningbars -> brawler sc=1.8
+R4.1 dissrapper: play sghook -> brawler sc=1.7
+R4.1 dissrapper: play sgopeningbars -> brawler sc=1.6
+R4.2 -: STATE nightfighter 53/84 b0 inc3, dissrapper 42/60 b0 inc9 | Crystal Giant 181/186 {} [Refract 10]
+R4.2 nightfighter: play sfg_kingpin sc=6.2
+R4.2 nightfighter: play ironjaw sc=0.8
+R4.2 dissrapper: play sgopeningbars -> singer sc=5.8
+R4.2 dissrapper: play sgmiccheck -> e33 sc=4.5
+R4.2 dissrapper: play sghook -> brawler sc=1.7
+R4.3 -: STATE nightfighter 49/84 b0 inc9, dissrapper 31/60 b0 inc0 | Crystal Giant 176/186 {} [Crystal Fist 17]
+R4.3 nightfighter: play sturdybody sc=13.7
+R4.3 nightfighter: play sfg_shakedown -> e33 sc=3.2
+R4.3 nightfighter: play ironjaw sc=0.8
+R4.3 dissrapper: play sgmiccheck -> e33 sc=8.7
+R4.3 dissrapper: play sgopeningbars -> brawler sc=3.3
+R4.3 dissrapper: play sgpunchline -> e33 sc=0.4
+R4.4 -: STATE nightfighter 49/84 b0 inc3, dissrapper 31/60 b0 inc10 | Crystal Giant 161/186 {} [Refract 10]
+R4.4 nightfighter: play suckerpunch -> e33 sc=6.0
+R4.4 nightfighter: play provoke sc=4.9
+R4.4 nightfighter: play loosentie sc=2.0
+R4.4 nightfighter: play sfg_tip -> brawler sc=1.7
+R4.4 dissrapper: play sghook -> singer sc=18.6
+R4.4 dissrapper: play sgmiccheck -> e33 sc=8.4
+R4.4 dissrapper: play sgpunchline -> e33 sc=4.9
+R4.4 dissrapper: play sghook -> brawler sc=3.4
+R4.4 dissrapper: play sgopeningbars -> singer sc=3.4
+R4.4 dissrapper: play sgopeningbars -> singer sc=3.4
+R4.4 dissrapper: play sgopeningbars -> brawler sc=2.8
+R4.5 -: STATE nightfighter 49/84 b0 inc10, dissrapper 31/60 b0 inc0 | Crystal Giant 139/186 {} [Crystal Fist 17]
+R4.5 nightfighter: play suckerpunch -> e33 sc=6.5
+R4.5 nightfighter: play loosentie sc=2.0
+R4.5 nightfighter: play provoke sc=2.4
+R4.5 nightfighter: play sfg_shakedown -> e33 sc=1.5
+R4.5 dissrapper: play sgmiccheck -> e33 sc=7.2
+R4.5 dissrapper: play sgopeningbars -> singer sc=3.3
+R4.5 dissrapper: play sgpunchline -> e33 sc=2.9
+R4.6 -: STATE nightfighter 36/84 b0 inc6, dissrapper 28/60 b0 inc3 | Crystal Giant 120/186 {} [Refract 10]
+R4.6 nightfighter: play sturdybody sc=12.4
+R4.6 nightfighter: play sfg_tip -> brawler sc=3.3
+R4.6 nightfighter: play ironjaw sc=2.5
+R4.6 dissrapper: play sgduck sc=6.3
+R4.6 dissrapper: play sghook -> brawler sc=3.4
+R4.6 dissrapper: play sghook -> brawler sc=3.4
+R4.6 dissrapper: play sgopeningbars -> singer sc=3.3
+R4.6 dissrapper: play sgmiccheck -> e33 sc=2.0
+R4.6 dissrapper: play sgpunchline -> e33 sc=0.4
+R4.7 -: STATE nightfighter 36/84 b0 inc10, dissrapper 28/60 b0 inc0 | Crystal Giant 117/186 {} [Crystal Fist 17]
+R4.7 nightfighter: play sturdybody sc=20.8
+R4.7 nightfighter: play brassknucks -> e33 sc=3.0
+R4.7 nightfighter: play loosentie sc=2.0
+R4.7 nightfighter: play provoke sc=2.4
+R4.7 dissrapper: play sgmiccheck -> e33 sc=5.9
+R4.7 dissrapper: play sgmiccheck -> e33 sc=5.0
+R4.7 dissrapper: play sgpunchline -> e33 sc=4.9
+R4.7 dissrapper: play sgopeningbars -> singer sc=3.3
+R4.8 -: STATE nightfighter 36/84 b0 inc3, dissrapper 28/60 b0 inc6 | Crystal Giant 91/186 {} [Refract 10]
+R4.8 nightfighter: play suckerpunch -> e33 sc=7.0
+R4.8 nightfighter: play brassknucks -> e33 sc=4.0
+R4.8 nightfighter: play sfg_shakedown -> e33 sc=3.9
+R4.8 nightfighter: play ironjaw sc=2.5
+R4.8 dissrapper: play sgpunchline -> e33 sc=11.7
+R4.8 dissrapper: play sgduck sc=10.1
+R4.8 dissrapper: play sghook -> brawler sc=3.4
+R4.8 dissrapper: play sghook -> singer sc=3.4
+R4.8 dissrapper: play sgopeningbars -> singer sc=3.3
+R4.9 -: STATE nightfighter 31/84 b0 inc10, dissrapper 25/60 b0 inc0 | Crystal Giant 70/186 {} [Crystal Fist 17]
+R4.9 nightfighter: play suckerpunch -> e33 sc=9.5
+R4.9 nightfighter: play brassknucks -> e33 sc=6.0
+R4.9 nightfighter: play brassknucks -> e33 sc=6.0
+R4.9 nightfighter: play ironjaw sc=2.5
+R4.9 nightfighter: play provoke sc=1.9
+R4.9 dissrapper: play sgpunchline -> e33 sc=18.7
+R4.9 dissrapper: play sghook -> brawler sc=3.4
+R4.9 dissrapper: play sgopeningbars -> brawler sc=3.3
+R4.9 dissrapper: play sgmiccheck -> e33 sc=1.9
+R4.10 -: STATE nightfighter 23/84 b0 inc7, dissrapper 25/60 b0 inc4 | Crystal Giant 33/186 {} [Refract 10]
+R4.10 nightfighter: play sfg_shakedown -> e33 sc=7.4
+R4.10 nightfighter: play loosentie sc=2.0
+R4.10 nightfighter: play sturdybody sc=21.8
+R4.10 dissrapper: play sgmiccheck -> e33 sc=5.3
+R4.10 dissrapper: play sghook -> brawler sc=6.6
+R4.10 dissrapper: play sgopeningbars -> singer sc=3.3
+R4.10 dissrapper: play sgopeningbars -> brawler sc=3.3
+R4.10 dissrapper: play sgpunchline -> e33 sc=2.9
+R4.11 -: STATE nightfighter 23/84 b0 inc11, dissrapper 25/60 b0 inc0 | Crystal Giant 12/186 {} [Crystal Fist 17]
+R4.11 nightfighter: play sturdybody sc=34.0
+R4.11 nightfighter: play brassknucks -> e33 sc=3.5
+R4.11 nightfighter: play ironjaw sc=2.5
+R4.11 dissrapper: play sgmiccheck -> e33 sc=153.9
+R4.11 nightfighter: pick safetynet
+R4.11 dissrapper: pick sgroast
+R5.1 -: STATE nightfighter 23/84 b0 inc13, dissrapper 25/60 b0 inc13 | Granite Sentinel 67/67 {} [Rumble ], Granite Titan 256/256 {} [Earthquake 13]
+R5.1 nightfighter: play sturdybody sc=36.0
+R5.1 nightfighter: play suckerpunch -> e41 sc=6.3
+R5.1 nightfighter: play loosentie sc=2.0
+R5.1 nightfighter: play ironjaw sc=6.4
+R5.1 dissrapper: play sgmiccheck -> e41 sc=20.0
+R5.1 dissrapper: play sgduck sc=15.4
+R5.1 dissrapper: play sgopeningbars -> singer sc=6.5
+R5.1 dissrapper: play sghook -> brawler sc=1.7
+R5.1 dissrapper: play sghook -> brawler sc=1.7
+R5.2 -: STATE nightfighter 23/84 b0 inc50, dissrapper 20/60 b0 inc0 | Granite Sentinel 52/67 b6 {etaunt:1} [Slab Smash 11], Granite Titan 256/256 {} [Titan Fist 29]
+R5.2 nightfighter: play brassknucks -> e41 sc=11.2
+R5.2 nightfighter: play brassknucks -> e41 sc=9.5
+R5.2 nightfighter: play safetynet sc=7.2
+R5.2 nightfighter: play sfg_tip -> brawler sc=1.7
+R5.2 dissrapper: play sgmiccheck -> e41 sc=14.9
+R5.2 dissrapper: play sgroast -> brawler sc=14.9
+R5.2 dissrapper: play sgopeningbars -> brawler sc=22.6
+R5.2 dissrapper: play sgroast -> brawler sc=105.0
+R5.2 dissrapper: play sgopeningbars -> brawler sc=12.8
+R5.3 -: STATE nightfighter 20/84 b0 inc0, dissrapper 16/60 b0 inc0 | Granite Sentinel 16/67 {} [Rumble ], Granite Titan 254/256 {} [Stone Skin ]
+R5.3 nightfighter: play brassknucks -> e41 sc=14.0
+R5.3 nightfighter: play sfg_shakedown -> e41 sc=18.7
+R5.3 nightfighter: play sfg_tip -> brawler sc=2.9
+R5.3 dissrapper: play sgroast -> brawler sc=5.5
+R5.3 dissrapper: play sgmiccheck -> e40 sc=3.5
+R5.3 dissrapper: play sghook -> brawler sc=1.7
+R5.3 dissrapper: play sghook -> brawler sc=1.7
+R5.3 dissrapper: play sgopeningbars -> singer sc=1.6
+R5.4 -: STATE nightfighter 20/84 b0 inc7, dissrapper 16/60 b0 inc7 | Granite Titan 249/256 b29 {} [Earthquake 13]
+R5.4 nightfighter: play sfg_kingpin sc=10.7
+R5.4 nightfighter: play loosentie sc=2.0
+R5.4 nightfighter: play suckerpunch -> e40 sc=3.6
+R5.4 nightfighter: play ironjaw sc=0.8
+R5.4 dissrapper: play sgduck sc=20.0
+R5.4 dissrapper: play sgpunchline -> e40 sc=11.7
+R5.4 dissrapper: play sgduck sc=2.4
+R5.4 dissrapper: play sghook -> brawler sc=1.7
+R5.4 dissrapper: play sgopeningbars -> brawler sc=1.6
+R5.5 -: STATE nightfighter 16/84 b0 inc20, dissrapper 16/60 b0 inc0 | Granite Titan 249/256 {} [Titan Fist 29]
+R5.5 nightfighter: play suckerpunch -> e40 sc=9.5
+R5.5 nightfighter: play brassknucks -> e40 sc=6.0
+R5.5 nightfighter: play sfg_shakedown -> e40 sc=4.4
+R5.5 nightfighter: play sfg_tip -> brawler sc=2.9
+R5.5 dissrapper: play sgmiccheck -> e40 sc=96.0
+R5.5 dissrapper: play sgmiccheck -> e40 sc=6.0
+R5.5 dissrapper: play sgroast -> brawler sc=5.0
+R5.5 dissrapper: play sgpunchline -> e40 sc=2.2
+R5.5 dissrapper: play sghook -> brawler sc=1.7
+R5.5 dissrapper: play sgopeningbars -> brawler sc=1.6
+R5.6 -: STATE nightfighter 13/84 b0 inc0, dissrapper 13/60 b0 inc0 | Granite Titan 205/256 {} [Stone Skin ]
+R5.6 nightfighter: play brassknucks -> e40 sc=13.5
+R5.6 nightfighter: play loosentie sc=2.0
+R5.6 nightfighter: play ironjaw sc=2.5
+R5.6 dissrapper: play sgmiccheck -> e40 sc=10.4
+R5.6 dissrapper: play sghook -> brawler sc=2.9
+R5.6 dissrapper: play sgmiccheck -> e40 sc=1.2
+R5.7 -: STATE nightfighter 13/84 b0 inc8, dissrapper 13/60 b0 inc10 | Granite Titan 177/256 b29 {} [Earthquake 13]
+R5.7 nightfighter: play suckerpunch -> e40 sc=5.2
+R5.7 nightfighter: play sfg_tip -> brawler sc=3.4
+R5.7 nightfighter: play brassknucks -> e40 sc=2.8
+R5.7 nightfighter: play sfg_shakedown -> e40 sc=2.7
+R5.7 nightfighter: play loosentie sc=2.0
+R5.7 dissrapper: play sgroast -> brawler sc=47.9
+R5.7 dissrapper: play sgmiccheck -> e40 sc=31.5
+R5.7 dissrapper: play sghook -> brawler sc=23.0
+R5.7 dissrapper: play sgmiccheck -> e40 sc=3.9
+R5.7 dissrapper: play sgopeningbars -> brawler sc=2.8
+R5.7 dissrapper: play sgopeningbars -> singer sc=1.6
+R5.7 dissrapper: play sgpunchline -> e40 sc=1.2
+R5.7 dissrapper: play sgpunchline -> e40 sc=1.2
+R5.8 -: STATE nightfighter 13/84 b0 inc24, dissrapper 13/60 b0 inc0 | Granite Titan 168/256 {} [Titan Fist 29]
+R5.8 nightfighter: play sturdybody sc=28.5
+R5.8 nightfighter: play brassknucks -> e40 sc=11.5
+R5.8 nightfighter: play ironjaw sc=2.5
+R5.8 nightfighter: play provoke sc=1.9
+R5.8 dissrapper: play sgmiccheck -> e40 sc=9.6
+R5.8 dissrapper: play sghook -> brawler sc=2.9
+R5.8 dissrapper: play sgopeningbars -> brawler sc=1.6
+R5.9 -: STATE nightfighter DEAD, dissrapper 10/60 b0 inc0 | Granite Titan 148/256 {} [Stone Skin ]
+R5.9 dissrapper: play sgmiccheck -> e40 sc=3.9
+R5.9 dissrapper: play sghook -> singer sc=3.4
+R5.9 dissrapper: play sgopeningbars -> singer sc=2.8
+R5.9 dissrapper: play sgpunchline -> e40 sc=1.9
+R5.10 -: STATE nightfighter DEAD, dissrapper 10/60 b0 inc9 | Granite Titan 140/256 b29 {} [Earthquake 13]
+R5.10 dissrapper: play sgroast -> singer sc=21.7
+R5.10 dissrapper: play sghook -> singer sc=3.4
+R5.10 dissrapper: play sghook -> singer sc=27.6
+R5.10 dissrapper: play sgmiccheck -> e40 sc=6.3
+R5.10 dissrapper: play sgopeningbars -> singer sc=2.8
+R5.10 dissrapper: play sgpunchline -> e40 sc=1.0
+R5.11 -: STATE nightfighter DEAD, dissrapper 10/60 b0 inc24 | Granite Titan 140/256 {} [Titan Fist 29]
+R5.11 dissrapper: play sgduck sc=9.2
+R5.11 dissrapper: play sgmiccheck -> e40 sc=7.5
+R5.11 dissrapper: play sgopeningbars -> singer sc=2.8
+R5.11 dissrapper: play sgopeningbars -> singer sc=2.8

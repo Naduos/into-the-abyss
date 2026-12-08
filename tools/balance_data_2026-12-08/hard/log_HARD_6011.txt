@@ -1,0 +1,270 @@
+R1.1 -: STATE gladiator 70/70 b0 inc10, acolyte 61/61 b0 inc5 | Steam Harpooner 30/30 {} [Chain Harpoon 9], Workmaster 36/36 {} [Assemble Drone ]
+R1.1 gladiator: play gdefstance sc=14.4
+R1.1 gladiator: play gcounterattack -> e21 sc=17.0
+R1.1 gladiator: play gcounterattack -> e21 sc=45.4
+R1.1 gladiator: play gquickjab -> e22 sc=7.3
+R1.1 acolyte: play eldritchbite -> e22 sc=9.0
+R1.1 acolyte: play ac2_drone -> e22 sc=3.7
+R1.1 acolyte: play ac2_festering -> e22 sc=2.2
+R1.2 -: STATE gladiator 66/70 b0 inc0, acolyte 61/61 b0 inc3 | Workmaster 8/36 b5 {} [Tune-Up ], Drone 20/20 {c3summon:1} [Needle Drop 3]
+R1.2 gladiator: play gcounterattack -> e22 sc=310.4
+R1.2 gladiator: pick gglchallenge
+R1.2 acolyte: pick ac2_chorus
+R2.1 -: STATE gladiator 66/70 b0 inc6, acolyte 61/61 b0 inc6 | Boiler Imp 34/34 {} [Scald 5], Workmaster 41/41 {} [Assemble Drone ]
+R2.1 gladiator: play gcounterattack -> e29 sc=9.0
+R2.1 gladiator: play gshieldup sc=7.3
+R2.1 gladiator: play gcounterattack -> e29 sc=14.6
+R2.1 acolyte: play corruptstrike -> e29 sc=37.2
+R2.1 acolyte: play eldritchbite -> e28 sc=6.6
+R2.1 acolyte: play ac2_festering -> e28 sc=2.2
+R2.2 -: STATE gladiator 62/70 b0 inc12, acolyte 61/61 b0 inc0 | Workmaster 25/41 b5 {} [Wrench Throw 10], Drone 23/23 {c3summon:1} [Hover ]
+R2.2 gladiator: play gdefstance sc=15.9
+R2.2 gladiator: play gcounterattack -> e30 sc=31.5
+R2.2 gladiator: play gcrowdfav sc=6.4
+R2.2 gladiator: play gshieldup sc=3.2
+R2.2 gladiator: play gquickjab -> e28 sc=1.8
+R2.2 acolyte: play ac2_chorus -> e28 sc=9.7
+R2.2 acolyte: play ac2_drone -> e28 sc=5.0
+R2.2 acolyte: play corruptstrike -> e28 sc=276.9
+R2.2 gladiator: pick gbloodshed
+R2.2 acolyte: pick thousandeyes
+R3.1 -: STATE gladiator 62/70 b0 inc12, acolyte 61/61 b0 inc12 | The Grand Marionettist 263/263 {puppetmaster:1} [Tangle 12]
+R3.1 gladiator: play gshieldup sc=12.8
+R3.1 gladiator: play gcounterattack -> e35 sc=15.8
+R3.1 gladiator: play gcounterattack -> e35 sc=14.6
+R3.1 acolyte: play eldritchbite -> e35 sc=9.0
+R3.1 acolyte: play tentacleguard sc=6.6
+R3.1 acolyte: play ac2_drone -> e35 sc=3.8
+R3.1 acolyte: play clarity sc=2.7
+R3.2 -: STATE gladiator 55/70 b0 inc24, acolyte 59/61 b0 inc0 | The Grand Marionettist 199/263 {puppetmaster:1} [Jig 24]
+R3.2 gladiator: play gdefstance sc=19.6
+R3.2 gladiator: play gshieldbash -> e35 sc=17.4
+R3.2 gladiator: play gcounterattack -> e35 sc=14.6
+R3.2 gladiator: play gquickjab -> e35 sc=7.3
+R3.2 gladiator: play gcrowdfav sc=6.4
+R3.2 acolyte: play thousandeyes -> e35 sc=23.0
+R3.2 acolyte: play corruptstrike -> e35 sc=5.0
+R3.2 acolyte: play ac2_mutterward -> knight sc=4.0
+R3.3 -: STATE gladiator 55/70 b0 inc10, acolyte 59/61 b0 inc10 | The Grand Marionettist 151/263 b13 {puppetmaster:1} [Curtain Call ]
+R3.3 gladiator: play gglchallenge sc=14.1
+R3.3 gladiator: play gbloodshed -> e35 sc=11.5
+R3.3 gladiator: play gshieldbash -> e35 sc=10.9
+R3.3 gladiator: play gquickjab -> e35 sc=7.3
+R3.3 acolyte: play ac2_chorus -> e35 sc=17.1
+R3.3 acolyte: play ac2_festering -> e35 sc=9.6
+R3.3 acolyte: play tentacleguard sc=8.0
+R3.3 acolyte: play eldritchbite -> e35 sc=6.6
+R3.4 -: STATE gladiator 58/70 b0 inc26, acolyte 59/61 b0 inc0 | The Grand Marionettist 74/263 {puppetmaster:1 taunted:1} [Tangle 12]
+R3.4 gladiator: play gshieldup sc=15.9
+R3.4 gladiator: play gcounterattack -> e35 sc=16.7
+R3.4 gladiator: play gcounterattack -> e35 sc=14.6
+R3.4 acolyte: play thousandeyes -> e35 sc=23.4
+R3.4 acolyte: play ac2_mutterward -> knight sc=7.7
+R3.4 acolyte: play corruptstrike -> e35 sc=6.0
+R3.5 -: STATE gladiator 55/70 b0 inc26, acolyte 59/61 b0 inc0 | The Grand Marionettist 15/263 {puppetmaster:1} [Jig 24]
+R3.5 gladiator: play gdefstance sc=20.2
+R3.5 gladiator: play gshieldbash -> e35 sc=326.2
+R3.5 gladiator: pick gshowdown
+R3.5 acolyte: pick harbinger
+R5.1 -: STATE gladiator 55/70 b0 inc14, acolyte 59/61 b0 inc0 | The Steam Dreadnought 285/285 {} [Grind 13]
+R5.1 gladiator: play gbloodshed -> e43 sc=21.8
+R5.1 gladiator: play gcounterattack -> e43 sc=14.6
+R5.1 gladiator: play gquickjab -> e43 sc=7.3
+R5.1 gladiator: play gshieldbash -> e43 sc=4.3
+R5.1 acolyte: play thousandeyes -> e43 sc=15.5
+R5.1 acolyte: play eldritchbite -> e43 sc=9.6
+R5.1 acolyte: play ac2_mutterward -> knight sc=7.4
+R5.2 -: STATE gladiator 54/70 b0 inc16, acolyte 59/61 b0 inc8 | The Steam Dreadnought 208/285 b25 {} [Piston Punch 15]
+R5.2 gladiator: play gshowdown -> e43 sc=52.6
+R5.2 gladiator: play gdefstance sc=16.7
+R5.2 acolyte: play ac2_chorus -> e43 sc=10.9
+R5.2 acolyte: play tentacleguard sc=7.5
+R5.2 acolyte: play corruptstrike -> e43 sc=4.0
+R5.2 acolyte: play ac2_drone -> e43 sc=3.7
+R5.3 -: STATE gladiator 48/70 b0 inc31, acolyte 59/61 b0 inc0 | The Steam Dreadnought 152/285 {} [Steamroll 26]
+R5.3 gladiator: play gglchallenge sc=28.7
+R5.3 gladiator: play gbloodshed -> e43 sc=25.6
+R5.3 gladiator: play gshieldup sc=12.1
+R5.3 acolyte: play harbinger -> e43 sc=59.4
+R5.3 acolyte: play thousandeyes -> e43 sc=19.1
+R5.3 acolyte: play ac2_chorus -> e43 sc=11.4
+R5.4 -: STATE gladiator 51/70 b0 inc31, acolyte 59/61 b0 inc16 | The Steam Dreadnought 54/285 {taunted:1} [Full Steam! 23]
+R5.4 gladiator: play gshowdown -> e43 sc=454.2
+R5.4 gladiator: pick garenaexec
+R5.4 acolyte: pick gazeabyss
+R7.1 -: STATE gladiator 51/70 b0 inc29, acolyte 59/61 b0 inc0 | Brass Golem 87/87 {} [Brass Bulwark ], Sawrunner 77/77 {} [Buzzsaw 16], Rust Alchemist 40/40 {} [Vial Toss 11], Oilcan Mechanic 42/42 {} [Spanner Tap 8]
+R7.1 gladiator: play gshowdown -> e50 sc=108.3
+R7.1 gladiator: play gshieldup sc=15.6
+R7.1 gladiator: play gquickjab -> e48 sc=38.1
+R7.1 acolyte: play harbinger -> e51 sc=61.4
+R7.1 acolyte: play gazeabyss sc=38.0
+R7.1 acolyte: play corruptstrike -> e51 sc=49.7
+R7.2 -: STATE gladiator 47/70 b0 inc10, acolyte 59/61 b0 inc0 | Brass Golem 83/87 b9 {bulwark:20} [Hammer Arm 12]
+R7.2 gladiator: play garenaexec -> e49 sc=18.1
+R7.2 gladiator: play gbloodshed -> e49 sc=11.8
+R7.2 acolyte: play ac2_mutterward -> knight sc=9.7
+R7.2 acolyte: play abyssalward -> knight sc=6.6
+R7.2 acolyte: play corruptstrike -> e49 sc=5.2
+R7.2 acolyte: play ac2_chorus -> e49 sc=4.5
+R7.3 -: STATE gladiator 51/70 b0 inc0, acolyte 59/61 b0 inc0 | Brass Golem 43/87 {} [Clang! ]
+R7.3 gladiator: play gbloodshed -> e49 sc=16.2
+R7.3 gladiator: play gshieldbash -> e49 sc=2.3
+R7.3 gladiator: play gquickjab -> e49 sc=2.3
+R7.3 gladiator: play gdefstance sc=0.9
+R7.3 acolyte: play gazeabyss sc=32.4
+R7.3 acolyte: play corruptstrike -> e49 sc=289.8
+R7.3 gladiator: pick gbloodshed
+R7.3 acolyte: pick evilthoughts
+R9.1 -: STATE gladiator 55/70 b0 inc42, acolyte 59/61 b0 inc0 | Sawrunner 96/96 {} [Buzzsaw 20], Piston Brute 105/105 {} [Double Stroke 11], Assembly Line 53/53 {} [Print Drone ]
+R9.1 gladiator: play gshieldup sc=28.5
+R9.1 gladiator: play gshieldbash -> e59 sc=18.6
+R9.1 gladiator: play gcounterattack -> e59 sc=14.6
+R9.1 gladiator: play gquickjab -> e59 sc=7.3
+R9.1 acolyte: play ac2_chorus -> e59 sc=9.7
+R9.1 acolyte: play ac2_drone -> e59 sc=6.0
+R9.2 -: STATE gladiator 21/70 b0 inc42, acolyte 59/61 b0 inc22 | Sawrunner 38/96 {} [Buzzsaw 20], Piston Brute 105/105 {} [Double Stroke 11], Assembly Line 53/53 {} [Conveyor Slam 15], Drone 25/25 {c3summon:1 strength:1} [Needle Drop 6]
+R9.2 gladiator: play gshowdown -> e60 sc=348.9
+R9.2 gladiator: play gbloodshed -> e58 sc=20.2
+R9.2 acolyte: play harbinger -> e58 sc=400.7
+R9.2 gladiator: pick gtactical
+R9.2 acolyte: pick ac2_ceaseless
+R10.1 -: STATE gladiator 25/70 b0 inc31, acolyte 59/61 b0 inc18 | Saw Arm 60/60 {} [Buzzsaw 22], Grabber Arm 55/55 {} [Standby ], Archimedes Gearheart 375/375 {} [Directing ], Cannon Arm 55/55 {} [Back-Row Shell 18], Repair Arm 45/45 {} [Standby ]
+R10.1 gladiator: play gshowdown -> e68 sc=262.3
+R10.1 gladiator: play gquickjab -> e69 sc=24.4
+R10.1 gladiator: play gshieldbash -> e67 sc=4.3
+R10.1 acolyte: play thousandeyes -> e70 sc=33.3
+R10.1 acolyte: play abyssalward -> knight sc=14.3
+R10.1 acolyte: play tentacleguard sc=11.2
+R10.1 acolyte: play clarity sc=2.1
+R10.2 -: STATE gladiator 21/70 b0 inc0, acolyte 59/61 b0 inc15 | Archimedes Gearheart 350/375 {rebuildsaw:2 rebuildgrabber:2} [Steam Jet 15], Cannon Arm 55/55 {} [Standby ], Repair Arm 45/45 {} [Standby ]
+R10.2 gladiator: play gbloodshed -> e67 sc=22.6
+R10.2 gladiator: play gtactical sc=1.4
+R10.2 acolyte: play gazeabyss sc=42.1
+R10.2 acolyte: play corruptstrike -> e67 sc=27.8
+R10.2 acolyte: play tentacleguard -> e67 sc=16.2
+R10.2 acolyte: play ac2_chorus -> e67 sc=14.6
+R10.3 -: STATE gladiator 25/70 b0 inc9, acolyte 54/61 b0 inc18 | Archimedes Gearheart 277/375 {rebuildsaw:1 rebuildgrabber:1} [Directing ], Cannon Arm 55/55 {} [Back-Row Shell 18], Repair Arm 45/45 {} [Patch Up ]
+R10.3 gladiator: play garenaexec -> e70 sc=35.0
+R10.3 gladiator: play gdefstance sc=26.8
+R10.3 gladiator: play gcounterattack -> e70 sc=90.0
+R10.3 gladiator: play buddy56 -> e67 sc=10.3
+R10.3 gladiator: play gcounterattack -> e67 sc=15.8
+R10.3 acolyte: play harbinger -> e71 sc=81.5
+R10.3 acolyte: play ac2_ceaseless sc=3.3
+R10.3 acolyte: play evilthoughts sc=0.5
+R10.3 acolyte: play clarity sc=1.7
+R10.4 -: STATE gladiator 21/70 b0 inc17, acolyte 61/61 b0 inc12 | Saw Arm 78/78 {mk2:1} [Standby ], Grabber Arm 68/72 {mk2:1} [Haul In 11], Archimedes Gearheart 250/375 {rebuildcannon:2 rebuildrepair:2} [Steam Jet 15]
+R10.4 gladiator: play gbloodshed -> e67 sc=45.0
+R10.4 gladiator: play gbloodshed -> e68 sc=25.3
+R10.4 gladiator: play gshieldbash -> e68 sc=3.3
+R10.4 gladiator: play gtactical sc=1.4
+R10.4 acolyte: play gazeabyss sc=47.7
+R10.4 acolyte: play ac2_mutterward -> eldritch sc=15.3
+R10.4 acolyte: play tentacleguard -> e68 sc=12.9
+R10.4 acolyte: play tentacleguard -> e68 sc=12.8
+R10.4 acolyte: play ac2_drone -> e68 sc=7.0
+R10.5 -: STATE gladiator 32/70 b0 inc51, acolyte 22/61 b0 inc0 | Saw Arm 23/78 {mk2:1 overclocked:1} [Buzzsaw 28], Grabber Arm 68/72 {mk2:1 overclocked:1} [Haul In 11], Archimedes Gearheart 231/375 {dome:33} [Directing ]
+R10.5 gladiator: play gshowdown -> e69 sc=331.8
+R10.5 gladiator: play gbloodshed -> e67 sc=17.7
+R10.5 gladiator: play gquickjab -> e67 sc=7.3
+R10.5 acolyte: play corruptstrike -> e67 sc=11.6
+R10.5 acolyte: play clarity sc=8.0
+R10.5 acolyte: play ac2_chorus -> e67 sc=3.4
+R10.5 acolyte: play evilthoughts sc=0.5
+R10.6 -: STATE gladiator 36/70 b0 inc12, acolyte 19/61 b0 inc12 | Archimedes Gearheart 174/375 {} [Dome Pulse 11]
+R10.6 gladiator: play gdefstance sc=22.4
+R10.6 gladiator: play gcounterattack -> e67 sc=17.1
+R10.6 gladiator: play gshieldbash -> e67 sc=14.0
+R10.6 gladiator: play gtactical sc=1.4
+R10.6 acolyte: play tentacleguard sc=39.4
+R10.6 acolyte: play ac2_chorus -> e67 sc=18.9
+R10.6 acolyte: play clarity sc=8.2
+R10.6 acolyte: play thousandeyes -> e67 sc=4.4
+R10.7 -: STATE gladiator 36/70 b0 inc0, acolyte 19/61 b0 inc18 | Archimedes Gearheart 125/375 {} [Steam Jet 15]
+R10.7 gladiator: play garenaexec -> e67 sc=54.9
+R10.7 gladiator: play gdefstance sc=21.7
+R10.7 acolyte: play gazeabyss sc=55.8
+R10.7 acolyte: play tentacleguard -> e67 sc=28.4
+R10.7 acolyte: play corruptstrike -> e67 sc=26.6
+R10.8 gladiator: pick c3_undefeated
+R10.8 acolyte: pick ac2_fhtagn
+R13.1 -: STATE gladiator 68/70 b0 inc0, acolyte 59/61 b0 inc0 | Scarab Queen 273/273 b41 {burn:2} [Lay Eggs ]
+R13.1 gladiator: play gbloodshed -> e79 sc=11.0
+R13.1 gladiator: play gcounterattack -> e79 sc=3.6
+R13.1 acolyte: play eldritchbite -> e79 sc=7.6
+R13.1 acolyte: play ac2_ceaseless sc=4.5
+R13.1 acolyte: play ac2_drone -> e79 sc=4.3
+R13.2 -: STATE gladiator 67/70 b0 inc18, acolyte 56/61 b0 inc9 | Scarab Queen 269/273 b25 {burn:3} [Acid Spray 18], Scarab Egg 19/19 {c3summon:1 burn:2} [Incubating ], Scarab Egg 19/19 {c3summon:1 burn:2} [Incubating ], Scarab Egg 19/19 {c3summon:1 burn:2} [Incubating ]
+R13.2 gladiator: play gfinishing -> e82 sc=11.7
+R13.2 gladiator: play gcounterattack -> e82 sc=43.5
+R13.2 gladiator: play gshieldup sc=11.7
+R13.2 gladiator: play gcounterattack -> e81 sc=13.2
+R13.2 gladiator: play gcombatmom sc=10.3
+R13.2 gladiator: play gshieldbash -> e81 sc=40.1
+R13.2 gladiator: play gquickjab -> e80 sc=7.3
+R13.2 acolyte: play harbinger -> e80 sc=80.2
+R13.2 acolyte: play corruptstrike -> e79 sc=21.3
+R13.2 acolyte: play corruptstrike -> e79 sc=18.9
+R13.2 acolyte: play ac2_chorus -> e79 sc=11.6
+R13.3 -: STATE gladiator 57/70 b0 inc28, acolyte 50/61 b0 inc6 | Scarab Queen 202/273 {burn:4} [Royal Mandible 21]
+R13.3 gladiator: play gcounterattack -> e79 sc=20.9
+R13.3 gladiator: play gfinishing -> e79 sc=10.0
+R13.3 gladiator: play buddy56 -> e79 sc=9.1
+R13.3 gladiator: play wsecondwind sc=7.9
+R13.3 gladiator: play gcombatmom sc=5.2
+R13.3 gladiator: play gcounterattack -> e79 sc=15.8
+R13.3 gladiator: play gshieldup sc=13.8
+R13.3 acolyte: play corruptstrike -> e79 sc=21.3
+R13.3 acolyte: play corruptstrike -> e79 sc=17.3
+R13.3 acolyte: play tentacleguard sc=11.9
+R13.4 -: STATE gladiator 40/70 b0 inc5, acolyte 43/61 b0 inc5 | Scarab Queen 92/273 b35 {burn:5 strength:1} [Lay Eggs ]
+R13.4 gladiator: play gbloodshed -> e79 sc=18.8
+R13.4 gladiator: play gbloodshed -> e79 sc=17.6
+R13.4 gladiator: play gcounterattack -> e79 sc=13.1
+R13.4 acolyte: play ac2_fhtagn sc=15.4
+R13.4 acolyte: play ac2_chorus -> e79 sc=12.2
+R13.5 -: STATE gladiator 40/70 b0 inc27, acolyte 32/61 b0 inc16 | Scarab Queen 37/273 b25 {burn:6 strength:3} [Acid Spray 18], Scarab Egg 19/19 {c3summon:1 burn:2} [Incubating ], Scarab Egg 19/19 {c3summon:1 burn:2} [Incubating ], Scarab Egg 19/19 {c3summon:1 burn:2} [Incubating ]
+R13.5 gladiator: play gshieldup sc=28.5
+R13.5 gladiator: play gcounterattack -> e87 sc=14.4
+R13.5 gladiator: play gquickjab -> e87 sc=38.2
+R13.5 gladiator: play gcounterattack -> e86 sc=13.2
+R13.5 acolyte: play corruptstrike -> e85 sc=54.2
+R13.5 acolyte: play ac2_drone -> e86 sc=36.7
+R13.5 acolyte: play tentacleguard sc=29.4
+R13.5 acolyte: play abyssalward -> knight sc=12.7
+R13.6 -: STATE gladiator 21/70 b0 inc9, acolyte 23/61 b0 inc37 | Scarab Queen 31/273 {burn:7 strength:3} [Royal Mandible 21]
+R13.6 gladiator: play gshieldup sc=29.9
+R13.6 gladiator: play gfinishing -> e79 sc=16.2
+R13.6 gladiator: play gcounterattack -> e79 sc=436.5
+R13.6 gladiator: pick gchampstrike
+R13.6 acolyte: pick ac2_swallow
+R14.1 -: STATE gladiator 19/70 b0 inc39, acolyte 21/61 b0 inc22 | Sandworm Ravager 131/131 {burn:2} [Thrash 13], Scorpion Stinger 71/71 {burn:2} [Impaling Sting 22], Dust Djinn 56/56 {intangible:1 burn:2} [Dust Curse ]
+R14.1 gladiator: play gcounterattack -> e94 sc=18.8
+R14.1 gladiator: play gshieldup sc=14.3
+R14.1 gladiator: play wsecondwind sc=12.6
+R14.1 gladiator: play gcombatmom sc=11.9
+R14.1 gladiator: play gbloodshed -> e94 sc=49.9
+R14.1 acolyte: play tentacleguard sc=72.0
+R14.1 acolyte: play abyssalward -> knight sc=31.3
+R14.1 acolyte: play eldritchbite -> e94 sc=23.3
+R14.1 acolyte: play corruptstrike -> e94 sc=19.3
+R14.2 -: STATE gladiator 7/70 b0 inc51, acolyte 14/61 b0 inc27 | Sandworm Ravager 60/131 {burn:3} [Engulf 29], Scorpion Stinger 69/71 {burn:3} [Tail Strike 24], Dust Djinn 55/56 b5 {burn:3} [Whirl 22]
+R14.2 gladiator: play gbloodshed -> e94 sc=8.3
+R14.2 gladiator: play buddy56 -> e94 sc=6.4
+R14.2 gladiator: play c3_undefeated sc=9.8
+R14.2 gladiator: play gcounterattack -> e94 sc=8.6
+R14.2 gladiator: play gquickjab -> e94 sc=5.3
+R14.2 acolyte: play harbinger -> e94 sc=146.2
+R14.2 acolyte: play tentacleguard sc=70.0
+R14.2 acolyte: play abyssalward -> eldritch sc=22.1
+R14.2 acolyte: play abyssalward -> eldritch sc=14.9
+R14.2 acolyte: play ac2_drone -> e93 sc=6.7
+R14.3 -: STATE gladiator DEAD, acolyte 19/61 b0 inc28 | Scorpion Stinger 16/71 {burn:4} [Tail Strike 24], Dust Djinn 49/56 {burn:4} [Dust Curse ]
+R14.3 acolyte: play ac2_fhtagn sc=178.1
+R14.3 acolyte: play tentacleguard sc=14.3
+R14.4 -: STATE gladiator DEAD, acolyte 14/61 b0 inc27 | Dust Djinn 27/56 b5 {burn:5} [Whirl 22]
+R14.4 acolyte: play abyssalward -> eldritch sc=9.9
+R14.4 acolyte: play abyssalward -> eldritch sc=16.0
+R14.4 acolyte: play clarity sc=13.8
+R14.4 acolyte: play ac2_chorus -> e92 sc=11.0
+R14.4 acolyte: play ac2_drone -> e92 sc=3.7

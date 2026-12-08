@@ -1,0 +1,313 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc9, thief 60/60 b0 inc14 | Reed Archer 25/25 {} [Piercing Reed 8], Pinecone Sniper 29/29 {} [Needle Pierce 8]
+R1.1 drunkmaster: play dmoopsie [steal] sc=11.3
+R1.1 drunkmaster: play dmx_rinse sc=5.4
+R1.1 drunkmaster: play ironjaw sc=2.4
+R1.1 thief: play duckroll -> assassin sc=6.3
+R1.1 thief: play evade -> assassin sc=5.9
+R1.1 thief: play th2_knucklebones -> e21 sc=4.2
+R1.1 thief: play cointoss sc=2.4
+R1.1 thief: play tcheapshot -> e21 sc=3.2
+R1.1 thief: play pickpocket -> e21 sc=1.7
+R1.2 -: STATE drunkmaster 82/84 b0 inc9, thief 56/60 b0 inc0 | Reed Archer 2/25 {burn:2} [Steady Aim ], Pinecone Sniper 29/29 {} [Pinecone Shot 9]
+R1.2 drunkmaster: play drunkenfist [steal] sc=24.8
+R1.2 drunkmaster: play hiccupburst [solo] sc=9.6
+R1.2 drunkmaster: play dmx_sober sc=5.5
+R1.2 drunkmaster: play grit sc=3.0
+R1.2 thief: play precision -> e22 sc=10.3
+R1.2 thief: play stab -> e22 sc=273.0
+R1.2 drunkmaster: pick dmx_prickly
+R1.2 thief: pick tcheapshot
+R2.2 -: event arena n1 buttons 3 phase event
+R2.1 -: STATE drunkmaster 83/84 b0 inc11, thief 56/60 b0 inc7 | Hexroot 39/39 {} [Hex Splash 6], Dewdrop Lily 33/33 {} [Petal Slap 6]
+R2.1 drunkmaster: play dmoopsie [steal] sc=11.5
+R2.1 drunkmaster: play dmx_prickly sc=8.0
+R2.1 drunkmaster: play dmx_sober sc=5.5
+R2.1 thief: play th2_luckydodge -> assassin sc=8.0
+R2.1 thief: play pickpocket -> e27 sc=7.0
+R2.1 thief: play th2_knucklebones -> e27 sc=3.7
+R2.1 thief: play duckroll -> brawler sc=2.3
+R2.2 -: STATE drunkmaster 84/84 b0 inc6, thief 56/60 b0 inc11 | Hexroot 15/39 {poison:4} [Sap Drain 7], Dewdrop Lily 28/33 {poison:3} [Dew Splash 5]
+R2.2 drunkmaster: play drunkenfist [transfer] sc=15.5
+R2.2 drunkmaster: play hiccupburst [solo] sc=5.4
+R2.2 drunkmaster: play grit sc=1.9
+R2.2 drunkmaster: play ironjaw sc=2.4
+R2.2 thief: play precision -> e28 sc=7.4
+R2.2 thief: play evade -> assassin sc=6.3
+R2.2 thief: play cointoss sc=2.4
+R2.2 thief: play stab -> e27 sc=3.6
+R2.2 thief: play tcheapshot -> e27 sc=2.2
+R2.2 thief: play tcheapshot -> e28 sc=2.2
+R2.3 -: STATE drunkmaster 81/84 b0 inc0, thief 51/60 b0 inc0 | Dewdrop Lily 1/33 {poison:5} [Dew Mend ]
+R2.3 drunkmaster: play drunkenfist [heal] sc=265.9
+R2.3 drunkmaster: pick dmx_leech
+R2.3 thief: pick c3_snarepurse
+R3.1 -: STATE drunkmaster 82/84 b0 inc23, thief 51/60 b0 inc6 | Briar Brute 92/92 {} [Cleave 17], Moss Mender 43/43 {} [Spore Splash 5]
+R3.1 drunkmaster: play drunkenfist [steal] sc=19.2
+R3.1 drunkmaster: play sturdybody sc=8.7
+R3.1 drunkmaster: play dmx_rinse sc=5.4
+R3.1 drunkmaster: play grit sc=4.1
+R3.1 thief: play precision -> e34 sc=10.9
+R3.1 thief: play stab -> e33 sc=6.6
+R3.1 thief: play th2_knucklebones -> e33 sc=6.0
+R3.2 -: STATE drunkmaster 80/84 b0 inc19, thief 45/60 b0 inc1 | Briar Brute 67/92 {burn:2} [Frenzy 8], Moss Mender 25/43 {} [Soothing Spores ]
+R3.2 drunkmaster: play dmoopsie [steal] sc=12.4
+R3.2 drunkmaster: play dmx_sober sc=8.1
+R3.2 drunkmaster: play hiccupburst [solo] sc=4.4
+R3.2 thief: play th2_luckydodge -> brawler sc=8.5
+R3.2 thief: play pickpocket -> e33 sc=7.0
+R3.2 thief: play tcheapshot -> e33 sc=5.3
+R3.2 thief: play duckroll -> brawler sc=4.4
+R3.2 thief: play tcheapshot -> e33 sc=3.2
+R3.3 -: STATE drunkmaster 82/84 b0 inc27, thief 44/60 b0 inc0 | Briar Brute 54/92 {burn:1} [Frenzy 8], Moss Mender 27/43 {poison:1} [Cap Bonk 8]
+R3.3 drunkmaster: play sturdybody sc=12.7
+R3.3 drunkmaster: play dmx_sober sc=6.9
+R3.3 drunkmaster: play dmx_rinse sc=5.4
+R3.3 thief: play c3_snarepurse -> e33 sc=21.7
+R3.3 thief: play duckroll -> brawler sc=6.4
+R3.3 thief: play tcheapshot -> e33 sc=3.2
+R3.3 thief: play cointoss sc=2.4
+R3.3 thief: play precision -> e34 sc=12.9
+R3.4 -: STATE drunkmaster 78/84 b0 inc27, thief 44/60 b0 inc4 | Briar Brute 42/92 {burn:2 poison:1} [Frenzy 8], Moss Mender 8/43 {poison:1} [Spore Splash 5]
+R3.4 drunkmaster: play drunkenfist [steal] sc=20.7
+R3.4 drunkmaster: play dmx_prickly sc=5.7
+R3.4 drunkmaster: play hiccupburst [plunder] sc=3.4
+R3.4 drunkmaster: play grit sc=3.2
+R3.4 thief: play tcheapshot -> e34 sc=42.4
+R3.4 thief: play stab -> e33 sc=11.0
+R3.4 thief: play th2_luckydodge -> brawler sc=8.2
+R3.4 thief: play th2_knucklebones -> e33 sc=7.4
+R3.4 thief: play evade -> brawler sc=4.8
+R3.5 -: STATE drunkmaster 78/84 b0 inc20, thief 44/60 b0 inc0 | Briar Brute 3/92 {burn:7 poison:6} [Frenzy 8]
+R3.5 drunkmaster: play dmoopsie [heal] sc=303.4
+R3.5 drunkmaster: pick jugtoss
+R3.5 thief: pick loadeddice
+R4.1 -: STATE drunkmaster 79/84 b0 inc29, thief 44/60 b0 inc10 | Reed Archer 33/33 {} [Piercing Reed 10], Elder Thornwood 217/217 {} [Root Smash 24]
+R4.1 drunkmaster: play dmx_leech sc=14.2
+R4.1 drunkmaster: play dmx_prickly sc=8.6
+R4.1 drunkmaster: play grit sc=4.6
+R4.1 thief: play stab -> e40 sc=10.0
+R4.1 thief: play pickpocket -> e40 sc=6.8
+R4.1 thief: play duckroll -> assassin sc=6.3
+R4.1 thief: play th2_knucklebones -> e40 sc=6.2
+R4.2 -: STATE drunkmaster 58/84 b0 inc9, thief 39/60 b0 inc19 | Reed Archer 7/33 {} [Piercing Reed 10], Elder Thornwood 217/217 {} [Thorn Barrage 9]
+R4.2 drunkmaster: play jugtoss [solo] sc=55.1
+R4.2 drunkmaster: play hiccupburst [solo] sc=11.3
+R4.2 drunkmaster: play ironjaw sc=3.3
+R4.2 thief: play c3_snarepurse -> e39 sc=26.3
+R4.2 thief: play precision -> e39 sc=10.4
+R4.2 thief: play th2_luckydodge -> assassin sc=7.8
+R4.2 thief: play evade -> brawler sc=7.5
+R4.3 -: STATE drunkmaster 42/84 b0 inc0, thief 35/60 b0 inc0 | Elder Thornwood 184/217 {} [Barkskin ]
+R4.3 drunkmaster: play chaser sc=8.9
+R4.3 drunkmaster: play dmoopsie [steal] sc=3.8
+R4.3 drunkmaster: play drunkenfist [steal] sc=3.9
+R4.3 thief: play stab -> e39 sc=4.9
+R4.3 thief: play tcheapshot -> e39 sc=3.6
+R4.3 thief: play cointoss sc=2.4
+R4.3 thief: play tcheapshot -> e39 sc=0.7
+R4.4 -: STATE drunkmaster 46/84 b0 inc34, thief 23/60 b0 inc0 | Elder Thornwood 139/217 b31 {} [Root Smash 24]
+R4.4 drunkmaster: play sturdybody sc=33.0
+R4.4 drunkmaster: play provoke sc=18.2
+R4.4 drunkmaster: play grit sc=7.8
+R4.4 thief: play th2_luckydodge -> brawler sc=13.2
+R4.4 thief: play loadeddice sc=3.4
+R4.4 thief: play cointoss sc=2.4
+R4.4 thief: play th2_luckydodge -> brawler sc=13.6
+R4.4 thief: play th2_rabbitsfoot sc=1.2
+R4.5 -: STATE drunkmaster 46/84 b0 inc7, thief 23/60 b0 inc10 | Elder Thornwood 139/217 {} [Thorn Barrage 9]
+R4.5 drunkmaster: play chaser sc=9.8
+R4.5 drunkmaster: play dmoopsie [steal] sc=7.9
+R4.5 drunkmaster: play ironjaw sc=4.4
+R4.5 thief: play duckroll -> assassin sc=20.8
+R4.5 thief: play evade -> assassin sc=7.4
+R4.5 thief: play tcheapshot -> e39 sc=3.7
+R4.5 thief: play th2_rabbitsfoot sc=1.7
+R4.6 -: STATE drunkmaster 48/84 b0 inc0, thief 20/60 b0 inc0 | Elder Thornwood 123/217 {} [Barkskin ]
+R4.6 drunkmaster: play jugtoss [solo] sc=16.8
+R4.6 drunkmaster: play drunkenfist [steal] sc=11.1
+R4.6 drunkmaster: play grit sc=1.9
+R4.6 thief: play precision -> e39 sc=6.6
+R4.6 thief: play loadeddice sc=3.4
+R4.6 thief: play cointoss sc=2.4
+R4.6 thief: play th2_rabbitsfoot sc=1.7
+R4.7 -: STATE drunkmaster 42/84 b0 inc24, thief 15/60 b0 inc0 | Elder Thornwood 68/217 b31 {} [Root Smash 24]
+R4.7 drunkmaster: play sturdybody sc=26.8
+R4.7 drunkmaster: play dmoopsie [steal] sc=9.8
+R4.7 drunkmaster: play ironjaw sc=2.6
+R4.7 thief: play duckroll -> brawler sc=13.7
+R4.7 thief: play evade -> brawler sc=7.5
+R4.7 thief: play loadeddice sc=3.4
+R4.8 -: STATE drunkmaster 42/84 b0 inc6, thief 15/60 b0 inc11 | Elder Thornwood 68/217 {} [Thorn Barrage 9]
+R4.8 drunkmaster: play jugtoss [solo] sc=14.6
+R4.8 drunkmaster: play drunkenfist [steal] sc=17.4
+R4.8 drunkmaster: play chaser sc=10.2
+R4.8 drunkmaster: play grit sc=1.9
+R4.8 thief: play cointoss sc=2.4
+R4.8 thief: play evade -> assassin sc=27.2
+R4.8 thief: play th2_rabbitsfoot sc=1.7
+R4.8 thief: play duckroll -> assassin sc=23.7
+R4.9 -: STATE drunkmaster 38/84 b0 inc0, thief 15/60 b0 inc0 | Elder Thornwood 33/217 {} [Barkskin ]
+R4.9 thief: play loadeddice sc=3.4
+R4.9 thief: play cointoss sc=2.4
+R4.9 thief: play th2_rabbitsfoot sc=1.7
+R4.9 thief: play th2_luckydodge -> brawler sc=0.9
+R4.10 -: STATE drunkmaster 38/84 b0 inc26, thief 15/60 b0 inc0 | Elder Thornwood 33/217 b31 {} [Root Smash 24]
+R4.10 drunkmaster: play chaser sc=20.1
+R4.10 drunkmaster: play dmoopsie [steal] sc=13.4
+R4.10 drunkmaster: play drunkenfist [steal] sc=6.3
+R4.10 drunkmaster: play ironjaw sc=2.6
+R4.10 drunkmaster: play grit sc=1.9
+R4.10 thief: play cointoss sc=2.4
+R4.10 thief: play evade -> brawler sc=14.0
+R4.11 -: STATE drunkmaster 25/84 b0 inc6, thief 15/60 b0 inc12 | Elder Thornwood 33/217 {} [Thorn Barrage 9]
+R4.11 drunkmaster: play sturdybody sc=17.1
+R4.11 drunkmaster: play drunkenfist [steal] sc=9.0
+R4.11 drunkmaster: play dmoopsie [heal] sc=7.0
+R4.11 drunkmaster: play grit sc=1.9
+R4.11 drunkmaster: play ironjaw sc=1.4
+R4.11 thief: play duckroll -> assassin sc=37.6
+R4.11 thief: play th2_luckydodge -> assassin sc=19.3
+R4.11 thief: play loadeddice sc=3.4
+R4.11 thief: play evade -> assassin sc=4.3
+R4.11 thief: play stab -> e39 sc=5.1
+R4.11 thief: play tcheapshot -> e39 sc=301.9
+R4.11 drunkmaster: pick jugtoss
+R4.11 thief: pick c3_stickyfingers
+R5.1 -: STATE drunkmaster 26/84 b0 inc0, thief 15/60 b0 inc0 | Nightshade 42/42 {} [Wilting Curse ], Mother Fern 60/60 {} [Sprout Call ]
+R5.1 drunkmaster: play drunkenfist [heal] sc=14.6
+R5.1 drunkmaster: play jugtoss [solo] sc=16.1
+R5.1 drunkmaster: play ironjaw sc=1.4
+R5.1 thief: play th2_knucklebones -> e46 sc=13.7
+R5.1 thief: play cointoss sc=2.4
+R5.1 thief: play stab -> e46 sc=14.8
+R5.2 -: STATE drunkmaster 29/84 b0 inc12, thief 15/60 b0 inc0 | Nightshade 9/42 {} [Wilting Curse ], Mother Fern 46/60 b6 {} [Spore Bolt 13], Sprout 30/30 {c3summon:1} [Sap Mend ]
+R5.2 drunkmaster: play sturdybody sc=26.8
+R5.2 drunkmaster: play chaser sc=10.4
+R5.2 drunkmaster: play dmx_sober sc=6.1
+R5.2 drunkmaster: play grit sc=3.8
+R5.2 thief: play c3_snarepurse -> e45 sc=17.6
+R5.2 thief: play tcheapshot -> e46 sc=7.3
+R5.2 thief: play tcheapshot -> e46 sc=17.4
+R5.2 thief: play loadeddice sc=4.6
+R5.2 thief: play pickpocket -> e47 sc=7.5
+R5.2 thief: play c3_stickyfingers -> e47 sc=1.9
+R5.2 thief: play precision -> e47 sc=8.7
+R5.3 -: STATE drunkmaster 35/84 b0 inc5, thief 15/60 b0 inc6 | Mother Fern 46/60 {} [Frond Lash 5], Sprout 27/30 {poison:1 c3summon:1} [Leafguard ]
+R5.3 drunkmaster: play jugtoss [plunder] sc=13.2
+R5.3 drunkmaster: play dmx_prickly sc=7.1
+R5.3 drunkmaster: play dmx_rinse sc=5.4
+R5.3 thief: play precision -> e47 sc=32.7
+R5.3 thief: play th2_luckydodge -> assassin sc=23.3
+R5.3 thief: play duckroll -> brawler sc=6.2
+R5.3 thief: play loadeddice sc=4.6
+R5.3 thief: play tcheapshot -> e45 sc=11.3
+R5.3 thief: play cointoss sc=2.4
+R5.3 thief: play tcheapshot -> e45 sc=10.2
+R5.4 -: STATE drunkmaster 35/84 b0 inc16, thief 15/60 b0 inc0 | Mother Fern 16/60 {burn:4} [Spore Bolt 13]
+R5.4 drunkmaster: play jugtoss [solo] sc=327.3
+R5.4 drunkmaster: pick dmx_insight
+R5.4 thief: pick vault
+R7.4 drunkmaster: buy leanback
+R9.1 -: STATE drunkmaster 84/84 b0 inc11, thief 60/60 b0 inc32 | Briarblade 135/135 {} [Thorn Lunge 21], Thornblade 135/135 {} [Whirling Thorns 11]
+R9.1 drunkmaster: play drunkenfist [steal] sc=17.7
+R9.1 drunkmaster: play dmx_sober sc=4.5
+R9.1 drunkmaster: play hiccupburst [solo] sc=4.4
+R9.1 drunkmaster: play grit sc=3.0
+R9.1 thief: play c3_snarepurse -> e59 sc=28.2
+R9.1 thief: play th2_luckydodge -> assassin sc=9.4
+R9.1 thief: play th2_knucklebones -> e59 sc=5.7
+R9.1 thief: play evade -> assassin sc=5.5
+R9.2 -: STATE drunkmaster 83/84 b0 inc28, thief 47/60 b0 inc24 | Briarblade 114/135 {} [Cross Cut 28], Thornblade 127/135 {poison:1} [Backstab 24]
+R9.2 drunkmaster: play jugtoss [solo] sc=18.5
+R9.2 drunkmaster: play jugtoss [solo] sc=18.6
+R9.2 drunkmaster: play ironjaw sc=8.1
+R9.2 thief: play vault -> assassin sc=27.1
+R9.2 thief: play tcheapshot -> e59 sc=15.3
+R9.2 thief: play tcheapshot -> e59 sc=12.2
+R9.2 thief: play cointoss sc=2.4
+R9.2 thief: play precision -> e60 sc=19.5
+R9.3 -: STATE drunkmaster 60/84 b0 inc14, thief 40/60 b0 inc0 | Briarblade 82/135 {} [Vine Parry ], Thornblade 73/135 {} [Venom Thorn 15]
+R9.3 drunkmaster: play dmx_leech sc=15.0
+R9.3 drunkmaster: play dmoopsie [steal] sc=10.7
+R9.3 thief: play tcheapshot -> e59 sc=11.3
+R9.3 thief: play pickpocket -> e59 sc=10.5
+R9.3 thief: play th2_knucklebones -> e59 sc=7.4
+R9.3 thief: play loadeddice sc=4.4
+R9.3 thief: play precision -> e60 sc=15.7
+R9.3 thief: play duckroll -> brawler sc=2.1
+R9.4 -: STATE drunkmaster 60/84 b0 inc38, thief 40/60 b0 inc24 | Briarblade 50/135 b21 {strength:1} [Thorn Lunge 21], Thornblade 49/135 {} [Whirling Thorns 11]
+R9.4 drunkmaster: play drunkenfist [steal] sc=26.8
+R9.4 drunkmaster: play jugtoss [solo] sc=22.6
+R9.4 drunkmaster: play leanback sc=17.3
+R9.4 thief: play th2_luckydodge -> assassin sc=17.6
+R9.4 thief: play c3_stickyfingers -> e59 sc=12.6
+R9.4 thief: play tcheapshot -> e59 sc=12.2
+R9.4 thief: play evade -> assassin sc=9.3
+R9.4 thief: play cointoss sc=2.4
+R9.4 thief: play vault -> brawler sc=20.7
+R9.5 -: STATE drunkmaster 57/84 b0 inc31, thief 29/60 b0 inc26 | Briarblade 45/135 {} [Cross Cut 28], Thornblade 41/135 {} [Backstab 24]
+R9.5 drunkmaster: play provoke sc=27.0
+R9.5 drunkmaster: play grit sc=27.4
+R9.5 drunkmaster: play dmx_prickly sc=9.1
+R9.5 drunkmaster: play dmx_sober sc=7.9
+R9.5 thief: play precision -> e60 sc=18.9
+R9.5 thief: play evade -> brawler sc=14.0
+R9.5 thief: play tcheapshot -> e59 sc=13.3
+R9.5 thief: play tcheapshot -> e59 sc=11.2
+R9.6 -: STATE drunkmaster 22/84 b0 inc16, thief 29/60 b0 inc0 | Briarblade 12/135 {poison:5} [Vine Parry ], Thornblade 21/135 {} [Venom Thorn 15]
+R9.6 drunkmaster: play dmoopsie [steal] sc=32.2
+R9.6 drunkmaster: play leanback sc=23.3
+R9.6 drunkmaster: play drunkenfist [steal] sc=29.4
+R9.6 thief: play precision -> e60 sc=32.7
+R9.6 thief: play th2_knucklebones -> e59 sc=6.2
+R9.6 thief: play loadeddice sc=4.4
+R9.6 thief: play tcheapshot -> e59 sc=275.9
+R9.6 drunkmaster: pick dmx_pour
+R9.6 thief: pick goldendagger
+R10.1 -: STATE drunkmaster 28/84 b0 inc0, thief 29/60 b0 inc24 | Morrgan the Shapeshifter 338/338 {} [Flanking Pounce 8]
+R10.1 drunkmaster: play hiccupburst [solo] sc=6.8
+R10.1 drunkmaster: play dmoopsie [heal] sc=2.6
+R10.1 thief: play c3_snarepurse -> e65 sc=57.8
+R10.1 thief: play duckroll -> assassin sc=17.1
+R10.1 thief: play precision -> e65 sc=14.5
+R10.1 thief: play evade -> assassin sc=7.1
+R10.2 -: STATE drunkmaster 29/84 b0 inc0, thief 26/60 b0 inc24 | Morrgan the Shapeshifter 304/338 {} [Flanking Pounce 8]
+R10.2 drunkmaster: play drunkenfist [heal] sc=12.5
+R10.2 drunkmaster: play dmx_leech sc=7.4
+R10.2 drunkmaster: play chaser sc=7.2
+R10.2 thief: play th2_luckydodge -> assassin sc=31.8
+R10.2 thief: play tcheapshot -> e65 sc=3.3
+R10.3 -: STATE drunkmaster 37/84 b0 inc24, thief 7/60 b0 inc0 | Morrgan (Bear) 338/338 b16 {shifting:1} [Maul 24]
+R10.3 drunkmaster: play jugtoss [solo] sc=23.0
+R10.3 drunkmaster: play jugtoss [solo] sc=25.6
+R10.3 drunkmaster: play grit sc=7.1
+R10.3 drunkmaster: play dmx_sober sc=2.9
+R10.3 thief: play goldendagger -> e65 sc=49.3
+R10.3 thief: play vault -> brawler sc=39.3
+R10.3 thief: play pickpocket -> e65 sc=15.0
+R10.4 -: STATE drunkmaster 34/84 b0 inc26, thief 7/60 b0 inc0 | Morrgan (Bear) 234/338 b28 {} [Maul 24]
+R10.4 drunkmaster: play leanback sc=26.3
+R10.4 drunkmaster: play ironjaw sc=17.5
+R10.4 drunkmaster: play provoke sc=11.3
+R10.4 thief: play precision -> e65 sc=2.5
+R10.5 -: STATE drunkmaster 24/84 b0 inc12, thief 7/60 b0 inc18 | Morrgan (Serpent) 234/338 b28 {shifting:1} [Venom Fang 10]
+R10.5 drunkmaster: play chaser sc=18.1
+R10.5 drunkmaster: play dmx_rinse sc=11.2
+R10.5 drunkmaster: play dmx_prickly sc=6.9
+R10.5 drunkmaster: play hiccupburst [solo] sc=3.1
+R10.5 thief: play th2_luckydodge -> assassin sc=20.9
+R10.5 thief: play duckroll -> assassin sc=35.0
+R10.5 thief: play tcheapshot -> e65 sc=12.8
+R10.5 thief: play th2_knucklebones -> e65 sc=12.7
+R10.6 -: STATE drunkmaster 18/84 b0 inc16, thief DEAD | Morrgan (Serpent) 203/338 {burn:5} [Venom Fang 10]
+R10.6 drunkmaster: play drunkenfist [steal] sc=25.4
+R10.7 -: STATE drunkmaster 8/84 b0 inc36, thief DEAD | Morrgan (Bear) 256/338 b28 {burn:7 shifting:1} [Maul 24]
+R10.7 drunkmaster: play leanback sc=23.1
+R10.7 drunkmaster: play jugtoss [solo] sc=17.8
+R10.7 drunkmaster: play drunkenfist [steal] sc=26.8
+R10.7 drunkmaster: play dmoopsie [steal] sc=30.3
+R10.7 drunkmaster: play grit sc=15.3
+R10.8 -: STATE drunkmaster 6/84 b0 inc27, thief DEAD | Morrgan (Bear) 233/338 b28 {} [Maul 24]
+R10.8 drunkmaster: play ironjaw sc=8.0
+R10.8 drunkmaster: play chaser sc=8.5
+R10.8 drunkmaster: play jugtoss [solo] sc=4.1

@@ -1,0 +1,311 @@
+R1.1 -: STATE deadeye 62/62 b0 inc26, dissrapper 60/60 b0 inc0 | Avalanche Golem 66/66 {} [Pummel 6], Dwarf Slayer 52/52 {} [Twin Axes 5]
+R1.1 dissrapper: play sgmiccheck -> e21 sc=4.4
+R1.1 dissrapper: play sgmiccheck -> e21 sc=4.5
+R1.1 dissrapper: play sgopeningbars -> ranger sc=3.1
+R1.1 dissrapper: play sgpunchline -> e21 sc=2.2
+R1.1 deadeye: play de_lightfeet -> ranger sc=13.2
+R1.1 deadeye: play de_spotglass -> e21 sc=9.5
+R1.1 deadeye: play de_tagshot -> e21 sc=14.7
+R1.1 deadeye: play ar_loosearrow -> e21 sc=5.3
+R1.1 deadeye: play de_steadyshot -> e21 sc=3.5
+R1.1 deadeye: play de_finishing -> e21 sc=3.4
+R1.2 -: STATE deadeye 45/62 b0 inc26, dissrapper 60/60 b0 inc0 | Avalanche Golem 22/66 {mark:15} [Avalanche 12], Dwarf Slayer 52/52 {} [Twin Axes 5]
+R1.2 dissrapper: play sgmiccheck -> e21 sc=5.9
+R1.2 dissrapper: play sghook -> ranger sc=2.9
+R1.2 dissrapper: play sghook -> ranger sc=2.9
+R1.2 deadeye: play ar_loosearrow -> e21 sc=56.4
+R1.2 deadeye: play ar_crouch -> ranger sc=13.9
+R1.2 deadeye: play de_overwatch -> ranger sc=8.5
+R1.2 deadeye: play ar_crouch -> ranger sc=6.6
+R1.2 deadeye: play de_spotglass -> e22 sc=7.5
+R1.2 deadeye: play de_steadyshot -> e22 sc=4.4
+R1.3 -: STATE deadeye 45/62 b0 inc13, dissrapper 60/60 b0 inc0 | Dwarf Slayer 38/52 {mark:5} [Axe Cleave 11]
+R1.3 dissrapper: play sgopeningbars -> ranger sc=6.4
+R1.3 dissrapper: play sgmiccheck -> e22 sc=4.9
+R1.3 dissrapper: play sghook -> ranger sc=3.4
+R1.3 deadeye: play de_tagshot -> e22 sc=14.3
+R1.3 deadeye: play de_lightfeet -> ranger sc=15.6
+R1.3 deadeye: play de_overwatch -> ranger sc=8.5
+R1.3 deadeye: play ar_loosearrow -> e22 sc=7.2
+R1.3 deadeye: play de_finishing -> e22 sc=264.4
+R1.3 deadeye: pick de_signal
+R1.3 dissrapper: pick sgcallresp
+R2.3 -: event golem n1 buttons 1 phase event
+R2.1 -: STATE deadeye 45/62 b0 inc13, dissrapper 60/60 b0 inc0 | Crystal Giant 125/125 {} [Crystal Fist 13]
+R2.1 dissrapper: play sghook -> ranger sc=2.9
+R2.1 dissrapper: play sghook -> ranger sc=2.9
+R2.1 deadeye: play de_tagshot -> e27 sc=12.8
+R2.1 deadeye: play ar_crouch -> ranger sc=14.1
+R2.1 deadeye: play de_signal -> ranger sc=10.9
+R2.1 deadeye: play ar_loosearrow -> e27 sc=4.2
+R2.1 deadeye: play ar_loosearrow -> e27 sc=2.3
+R2.2 -: STATE deadeye 45/62 b0 inc8, dissrapper 60/60 b0 inc4 | Crystal Giant 104/125 {mark:10} [Refract 8]
+R2.2 dissrapper: play sgcallresp sc=10.2
+R2.2 dissrapper: play sgmiccheck -> e27 sc=7.5
+R2.2 dissrapper: play sgduck sc=4.6
+R2.2 dissrapper: play sgopeningbars -> ranger sc=4.2
+R2.2 dissrapper: play sgmiccheck -> e27 sc=1.2
+R2.2 deadeye: play de_lightfeet -> ranger sc=11.8
+R2.2 deadeye: play de_spotglass -> e27 sc=13.5
+R2.2 deadeye: play de_steadyshot -> e27 sc=19.1
+R2.2 deadeye: play de_signal -> ranger sc=10.9
+R2.2 deadeye: play de_tagshot -> e27 sc=8.7
+R2.2 deadeye: play de_overwatch -> ranger sc=8.5
+R2.3 -: STATE deadeye 45/62 b0 inc12, dissrapper 60/60 b0 inc0 | Crystal Giant 36/125 {mark:30} [Crystal Fist 13]
+R2.3 dissrapper: play sgopeningbars -> ranger sc=6.4
+R2.3 dissrapper: play sgmiccheck -> e27 sc=6.0
+R2.3 dissrapper: play sgmiccheck -> e27 sc=3.4
+R2.3 dissrapper: play sghook -> ranger sc=2.9
+R2.3 deadeye: play de_finishing -> e27 sc=280.7
+R2.3 deadeye: pick de_snarefield
+R2.3 dissrapper: pick sgremix
+R3.3 -: event anomaly n1 buttons 1 phase event
+R3.3 -: event anomaly n2 buttons 48 phase event
+R3.3 -: event anomaly n3 buttons 48 phase event
+R3.3 -: event anomaly n4 buttons 48 phase event
+R3.3 -: event anomaly n5 buttons 48 phase event
+R3.3 -: event anomaly n6 buttons 48 phase event
+R3.3 -: event anomaly n7 buttons 36 phase event
+R3.3 -: event anomaly n8 buttons 36 phase event
+R3.3 -: event anomaly n9 buttons 24 phase event
+R3.3 -: event anomaly n10 buttons 24 phase event
+R3.3 -: event anomaly n11 buttons 23 phase event
+R3.3 -: event anomaly n12 buttons 22 phase event
+R3.3 -: event anomaly n13 buttons 22 phase event
+R3.3 -: event anomaly n14 buttons 22 phase event
+R3.3 -: event anomaly n15 buttons 22 phase event
+R3.3 -: event anomaly n16 buttons 21 phase event
+R3.3 -: event anomaly n17 buttons 21 phase event
+R3.3 -: event anomaly n18 buttons 21 phase event
+R3.3 -: event anomaly n19 buttons 21 phase event
+R3.3 -: event anomaly n20 buttons 20 phase event
+R3.3 -: event anomaly n21 buttons 18 phase event
+R3.3 -: event anomaly n22 buttons 17 phase event
+R3.3 -: event anomaly n23 buttons 15 phase event
+R3.3 -: event anomaly n24 buttons 14 phase event
+R3.3 -: event anomaly n25 buttons 14 phase event
+R3.3 -: event anomaly n26 buttons 14 phase event
+R3.3 -: event anomaly n27 buttons 13 phase event
+R3.3 -: event anomaly n28 buttons 12 phase event
+R3.3 -: event anomaly n29 buttons 12 phase event
+R3.3 -: event anomaly n30 buttons 11 phase event
+R3.3 -: event anomaly n31 buttons 11 phase event
+R3.3 -: event anomaly n32 buttons 11 phase event
+R3.3 -: event anomaly n33 buttons 11 phase event
+R3.3 -: event anomaly n34 buttons 11 phase event
+R3.3 -: event anomaly n35 buttons 11 phase event
+R3.3 -: event anomaly n36 buttons 9 phase event
+R3.3 -: event anomaly n37 buttons 8 phase event
+R3.3 -: event anomaly n38 buttons 8 phase event
+R3.3 -: event anomaly n39 buttons 8 phase event
+R3.3 -: event anomaly n40 buttons 8 phase event
+R4.3 -: event guild n1 buttons 3 phase event
+R4.3 -: event guild n2 buttons 2 phase event
+R4.3 -: event guild n3 buttons 2 phase event
+R4.3 -: event guild n4 buttons 4 phase event
+R4.3 -: event guild n5 buttons 3 phase event
+R4.3 -: event guild n6 buttons 2 phase event
+R4.3 -: event guild n7 buttons 1 phase event
+R4.3 -: event guild n8 buttons 1 phase event
+R4.3 -: event guild n9 buttons 0 phase event
+R4.3 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R5.1 -: STATE deadeye 45/62 b0 inc11, dissrapper 60/60 b0 inc0 | Dwarf Shieldwall 65/65 {} [Shield Wall ], Storm Rune-Shaman 187/187 {} [Gather Storm (1/2) 11]
+R5.1 dissrapper: play sgcallresp sc=12.7
+R5.1 dissrapper: play sgmiccheck -> e35 sc=4.7
+R5.1 dissrapper: play sgopeningbars -> ranger sc=4.6
+R5.1 dissrapper: play sghook -> ranger sc=1.7
+R5.1 deadeye: play de_tagshot -> e34 sc=21.2
+R5.1 deadeye: play de_snarefield -> e34 sc=12.1
+R5.1 deadeye: play de_springsnare -> e34 sc=6.8
+R5.1 deadeye: play de_steadyshot -> e34 sc=5.4
+R5.2 -: STATE deadeye 36/62 b0 inc23, dissrapper 60/60 b0 inc8 | Dwarf Shieldwall 56/65 b11 {mark:5 c3trapped:1 bulwark:20} [Hammer 8], Storm Rune-Shaman 160/187 {mark:30 poison:3 strength:1} [Static Charge (2/2) 14]
+R5.2 dissrapper: play sgheckle sc=46.1
+R5.2 dissrapper: play sgpunchline -> e34 sc=11.2
+R5.2 dissrapper: play sgbeef -> e35 sc=10.3
+R5.2 dissrapper: play sgduck sc=4.4
+R5.2 deadeye: play de_spottercall -> ranger sc=21.2
+R5.2 deadeye: play de_steadyshot -> e34 sc=15.6
+R5.2 deadeye: play de_signal -> ranger sc=13.9
+R5.2 deadeye: play de_overwatch -> ranger sc=12.0
+R5.2 deadeye: play ar_loosearrow -> e34 sc=8.2
+R5.3 -: STATE deadeye 36/62 b0 inc70, dissrapper 60/60 b0 inc70 | Dwarf Shieldwall 2/65 b9 {mark:30 poison:5} [Shield Wall ], Storm Rune-Shaman 96/187 {mark:40 poison:2 strength:1} [Lightning Storm! 13]
+R5.3 dissrapper: play sgopeningbars -> singer sc=143.3
+R5.3 dissrapper: play sgduck sc=22.7
+R5.3 dissrapper: play sgmiccheck -> e34 sc=7.3
+R5.3 dissrapper: play sghook -> ranger sc=1.7
+R5.3 deadeye: play de_finishing -> e34 sc=640.7
+R5.3 deadeye: pick de_bulwark
+R5.3 dissrapper: pick sgadlib
+R6.1 -: STATE deadeye 36/62 b0 inc7, dissrapper 60/60 b0 inc20 | Dwarf Cutthroat 54/54 {} [Ambush 16], Deep Delver Hexer 39/39 {} [Lantern Curse ], Lichen Golem 44/44 {} [Pebble Splash 7]
+R6.1 dissrapper: play sgduck sc=8.1
+R6.1 dissrapper: play sgmiccheck -> e41 sc=6.5
+R6.1 dissrapper: play sgopeningbars -> singer sc=5.2
+R6.1 dissrapper: play sgpunchline -> e41 sc=2.2
+R6.1 deadeye: play de_snarefield -> e40 sc=19.4
+R6.1 deadeye: play de_overwatch -> singer sc=12.0
+R6.1 deadeye: play ar_loosearrow -> e41 sc=6.2
+R6.1 deadeye: play ar_loosearrow -> e41 sc=4.3
+R6.2 -: STATE deadeye 29/62 b0 inc7, dissrapper 49/60 b0 inc20 | Dwarf Cutthroat 21/54 {mark:15} [Ambush 16], Deep Delver Hexer 39/39 {c3trapped:1} [Blasting Splash 7], Lichen Golem 37/44 {mark:15} [Spring Water ]
+R6.2 dissrapper: play sgheckle sc=33.1
+R6.2 dissrapper: play sgadlib -> e41 sc=7.1
+R6.2 dissrapper: play sgmiccheck -> e41 sc=4.2
+R6.2 dissrapper: play sghook -> ranger sc=1.7
+R6.2 dissrapper: play sgremix -> ranger sc=1.6
+R6.2 deadeye: play de_tagshot -> e40 sc=20.7
+R6.2 deadeye: play de_spottercall -> singer sc=22.5
+R6.2 deadeye: play de_finishing -> e41 sc=20.7
+R6.2 deadeye: play de_lightfeet -> ranger sc=12.3
+R6.2 deadeye: play de_signal -> singer sc=10.9
+R6.3 -: STATE deadeye 28/62 b0 inc0, dissrapper 48/60 b0 inc0 | Deep Delver Hexer 39/39 {mark:25} [Mine Gas ], Lichen Golem 33/44 {mark:25 poison:3} [Moss Scrub ]
+R6.3 dissrapper: play sgcallresp sc=12.7
+R6.3 dissrapper: play sgbeef -> e42 sc=10.3
+R6.3 dissrapper: play sgmiccheck -> e42 sc=14.8
+R6.3 dissrapper: play sghook -> ranger sc=1.7
+R6.3 deadeye: play de_steadyshot -> e40 sc=26.5
+R6.3 deadeye: play de_steadyshot -> e42 sc=14.3
+R6.3 deadeye: play ar_loosearrow -> e42 sc=244.6
+R6.3 deadeye: pick de_signal
+R6.3 dissrapper: pick sgcallresp
+R7.1 -: STATE deadeye 28/62 b0 inc0, dissrapper 48/60 b0 inc0 | Obsidian Hexstone 53/53 {} [Cursed Shard ], Golem Shaper 59/59 {} [Shape Pebble ]
+R7.1 dissrapper: play sgbeef -> e47 sc=11.5
+R7.1 dissrapper: play sgpunchline -> e47 sc=12.4
+R7.1 dissrapper: play sgadlib -> e47 sc=9.9
+R7.1 dissrapper: play sgmiccheck -> e47 sc=7.3
+R7.1 deadeye: play ar_loosearrow -> e47 sc=7.5
+R7.1 deadeye: play de_steadyshot -> e47 sc=5.7
+R7.1 deadeye: play de_springsnare -> e47 sc=3.1
+R7.1 deadeye: play de_finishing -> e47 sc=5.9
+R7.2 -: STATE deadeye 28/62 b0 inc0, dissrapper 48/60 b0 inc16 | Pebble Golem 33/33 {c3summon:1} [Huddle ], Golem Shaper 59/59 {} [Chisel 14]
+R7.2 dissrapper: play sgcallresp sc=13.2
+R7.2 dissrapper: play sgopeningbars -> singer sc=7.3
+R7.2 dissrapper: play sgmiccheck -> e49 sc=4.8
+R7.2 dissrapper: play sghook -> ranger sc=1.7
+R7.2 dissrapper: play sgremix -> ranger sc=1.6
+R7.2 deadeye: play de_bulwark -> singer sc=15.4
+R7.2 deadeye: play de_signal -> singer sc=10.9
+R7.2 deadeye: play de_tagshot -> e49 sc=21.9
+R7.2 deadeye: play de_signal -> singer sc=9.3
+R7.3 -: STATE deadeye 28/62 b0 inc7, dissrapper 48/60 b0 inc7 | Pebble Golem 6/33 b10 {c3summon:1 mark:15 poison:3} [Pebble Taunt ], Golem Shaper 50/59 {mark:5} [Stone Shower 6]
+R7.3 dissrapper: play sgcallresp sc=27.4
+R7.3 dissrapper: play sgmiccheck -> e48 sc=16.0
+R7.3 dissrapper: play sgduck sc=1.8
+R7.3 deadeye: play de_finishing -> e48 sc=17.0
+R7.3 deadeye: play de_snarefield -> e48 sc=13.3
+R7.3 deadeye: play de_springsnare -> e48 sc=6.8
+R7.3 deadeye: play de_overwatch -> ranger sc=6.6
+R7.3 deadeye: play de_lightfeet -> singer sc=1.3
+R7.3 deadeye: pick de_doubletap
+R7.3 dissrapper: pick sghypetrain
+R8.1 -: STATE deadeye 28/62 b0 inc34, dissrapper 48/60 b0 inc5 | Dwarf Slayer 77/77 {} [Axe Cleave 16], Avalanche Golem 84/84 {} [Pummel 8], Earthcaller 42/42 {} [Tremor 4], Runesmith Cleric 37/37 {} [Rune Burst 5]
+R8.1 dissrapper: play sgbeef -> e54 sc=11.5
+R8.1 dissrapper: play sgpunchline -> e54 sc=12.4
+R8.1 dissrapper: play sgduck sc=5.5
+R8.1 dissrapper: play sgmiccheck -> e54 sc=5.3
+R8.1 deadeye: play de_bulwark -> ranger sc=96.9
+R8.1 deadeye: play de_overwatch -> ranger sc=19.3
+R8.1 deadeye: play de_doubletap -> e54 sc=9.5
+R8.2 -: STATE deadeye 20/62 b0 inc28, dissrapper 48/60 b0 inc7 | Dwarf Slayer 68/77 {} [Hurl Axe 12], Avalanche Golem 75/84 {} [Pummel 8], Runesmith Cleric 28/37 {} [Rune Burst 5]
+R8.2 dissrapper: play sgheckle sc=51.5
+R8.2 dissrapper: play sgadlib -> e56 sc=11.2
+R8.2 dissrapper: play sgopeningbars -> ranger sc=7.7
+R8.2 dissrapper: play sgmiccheck -> e56 sc=5.3
+R8.2 deadeye: play de_lightfeet -> ranger sc=46.3
+R8.2 deadeye: play de_tagshot -> e56 sc=19.1
+R8.2 deadeye: play de_signal -> ranger sc=16.9
+R8.2 deadeye: play de_signal -> ranger sc=12.2
+R8.2 deadeye: play de_spottercall -> ranger sc=41.5
+R8.3 -: STATE deadeye 20/62 b0 inc17, dissrapper 42/60 b0 inc10 | Dwarf Slayer 20/77 {poison:3 mark:20} [Battle Rage 7], Avalanche Golem 65/84 {mark:10} [Avalanche 18], Runesmith Cleric 18/37 {mark:10} [Rune Burst 5]
+R8.3 dissrapper: play sgcallresp sc=16.8
+R8.3 dissrapper: play sgcallresp sc=118.9
+R8.3 dissrapper: play sghook -> ranger sc=1.7
+R8.3 dissrapper: play sgremix -> ranger sc=1.6
+R8.3 deadeye: play de_steadyshot -> e57 sc=337.9
+R8.3 deadeye: pick de_spottercall
+R8.3 dissrapper: pick sgcrowdwork
+R10.1 -: STATE deadeye 39/62 b0 inc16, dissrapper 60/60 b0 inc0 | Vaelor, the Aegis Colossus 333/333 {} [Raise Aegis 16]
+R10.1 dissrapper: play sgheckle sc=17.4
+R10.1 dissrapper: play sgcallresp sc=6.7
+R10.1 dissrapper: play sgmiccheck -> e62 sc=7.8
+R10.1 deadeye: play de_spottercall -> ranger sc=16.5
+R10.1 deadeye: play ar_loosearrow -> e62 sc=10.9
+R10.1 deadeye: play de_springsnare -> e62 sc=8.7
+R10.1 deadeye: play de_steadyshot -> e62 sc=5.4
+R10.2 -: STATE deadeye 29/62 b0 inc0, dissrapper 60/60 b0 inc0 | Vaelor, the Aegis Colossus 303/333 aegis[25,25,25] {mark:7 aegis:14} [Charging (1/2) ]
+R10.2 dissrapper: play sgbeef -> e62 sc=11.5
+R10.2 dissrapper: play sgpunchline -> e62 sc=4.2
+R10.2 dissrapper: play sgmiccheck -> e62 sc=3.8
+R10.2 deadeye: play de_tagshot -> e62 sc=9.5
+R10.2 deadeye: play de_doubletap -> e62 sc=10.7
+R10.2 deadeye: play de_signal -> ranger sc=7.5
+R10.3 -: STATE deadeye 29/62 b0 inc71, dissrapper 60/60 b0 inc36 | Vaelor, the Aegis Colossus 303/333 aegis[25,25] {mark:17 aegis:25 poison:9 charging:1} [Annihilation Beam 71]
+R10.3 dissrapper: play sgduck sc=11.5
+R10.3 dissrapper: play sgadlib -> e62 sc=11.3
+R10.3 dissrapper: play sgcallresp sc=9.1
+R10.3 dissrapper: play sgcrowdwork -> ranger sc=402.2
+R10.3 dissrapper: play sgremix -> ranger sc=1.6
+R10.3 dissrapper: play sghypetrain sc=1.2
+R10.3 deadeye: play de_steadyshot -> e62 sc=27.7
+R10.3 deadeye: play de_steadyshot -> e62 sc=17.1
+R10.3 deadeye: play de_signal -> ranger sc=7.0
+R10.3 deadeye: play de_snarefield sc=3.0
+R10.3 deadeye: play de_lightfeet -> singer sc=1.3
+R10.3 deadeye: play de_overwatch -> ranger sc=1.5
+R10.4 -: STATE deadeye 29/62 b0 inc44, dissrapper 60/60 b0 inc0 | Vaelor, the Aegis Colossus 225/333 {mark:22 poison:8 vulnerable:1 c3trapped:1} [Shield Bash 20]
+R10.4 dissrapper: play sgmiccheck -> e62 sc=11.9
+R10.4 dissrapper: play sgbeef -> e62 sc=11.5
+R10.4 dissrapper: play sgcrowdwork -> ranger sc=3.0
+R10.4 dissrapper: play sgheckle sc=50.7
+R10.4 dissrapper: play sghook -> ranger sc=1.9
+R10.4 deadeye: play de_spottercall -> ranger sc=39.4
+R10.4 deadeye: play de_spottercall -> ranger sc=31.5
+R10.4 deadeye: play ar_loosearrow -> e62 sc=15.9
+R10.4 deadeye: play ar_loosearrow -> e62 sc=9.3
+R10.4 deadeye: play de_springsnare -> e62 sc=8.7
+R10.5 -: STATE deadeye 11/62 b0 inc18, dissrapper 60/60 b0 inc0 | Vaelor, the Aegis Colossus 147/333 b67 {mark:57 poison:13 vulnerable:1} [Raise Aegis 16]
+R10.5 dissrapper: play sgadlib -> e62 sc=13.8
+R10.5 dissrapper: play sgopeningbars -> ranger sc=12.4
+R10.5 dissrapper: play sgcallresp sc=55.2
+R10.5 deadeye: play de_finishing -> e62 sc=76.6
+R10.5 deadeye: play de_doubletap -> e62 sc=15.7
+R10.5 deadeye: play de_tagshot -> e62 sc=325.8
+R10.5 deadeye: pick de_steadyvigil
+R10.5 dissrapper: pick sgcurtain
+R11.5 deadeye: buy de_huntfocus
+R11.5 dissrapper: buy sgcallout
+R12.5 deadeye: upgrade de_steadyvigil
+R12.5 dissrapper: upgrade sgcurtain
+R13.1 -: STATE deadeye 62/62 b0 inc0, dissrapper 60/60 b0 inc0 | Lich King 241/241 {} [Curse of Ages ], Phylactery 60/60 {} [Holding the soul ]
+R13.1 dissrapper: play sgbeef -> e73 sc=11.5
+R13.1 dissrapper: play sgmiccheck -> e73 sc=8.5
+R13.1 dissrapper: play sgcurtain sc=5.3
+R13.1 dissrapper: play sgcallout -> e73 sc=5.2
+R13.1 deadeye: play de_steadyshot -> e73 sc=5.7
+R13.1 deadeye: play de_steadyshot -> e73 sc=5.7
+R13.1 deadeye: play de_springsnare -> e73 sc=3.1
+R13.1 deadeye: play de_finishing -> e73 sc=5.1
+R13.2 -: STATE deadeye 62/62 b0 inc27, dissrapper 60/60 b0 inc14 | Lich King 202/241 b22 {poison:5 vulnerable:2 c3trapped:1} [Soul Burst 27], Phylactery 60/60 {} [Holding the soul ]
+R13.2 dissrapper: play sgcallresp sc=12.7
+R13.2 dissrapper: play sgfeature -> ranger sc=2.9
+R13.2 dissrapper: play sgcrowdwork -> ranger sc=2.8
+R13.2 dissrapper: play sghook -> ranger sc=1.7
+R13.2 deadeye: play de_doubletap -> e73 sc=32.3
+R13.2 deadeye: play de_tagshot -> e73 sc=17.2
+R13.2 deadeye: play de_lightfeet -> ranger sc=12.5
+R13.2 deadeye: play de_snarefield -> e73 sc=10.9
+R13.2 deadeye: play ar_loosearrow -> e73 sc=9.2
+R13.3 -: STATE deadeye 43/62 b0 inc17, dissrapper 46/60 b0 inc17 | Lich King 140/241 {poison:8 vulnerable:1 mark:30 burn:3} [Frost Nova 17], Phylactery 60/60 {mark:5 c3trapped:1} [Holding the soul ]
+R13.3 dissrapper: play sgheckle sc=88.1
+R13.3 dissrapper: play sgpunchline -> e73 sc=26.7
+R13.3 dissrapper: play sgadlib -> e73 sc=18.0
+R13.3 dissrapper: play sgduck sc=6.2
+R13.3 deadeye: play de_bulwark -> ranger sc=12.4
+R13.3 deadeye: play de_signal -> ranger sc=10.9
+R13.3 deadeye: play de_spottercall -> singer sc=10.9
+R13.4 -: STATE deadeye 43/62 b0 inc0, dissrapper 45/60 b0 inc0 | Lich King 20/241 {poison:7 mark:40 burn:2 witching:1} [Curse of Ages ], Phylactery 48/60 {mark:5 c3trapped:1 witching:1} [Holding the soul ]
+R13.4 dissrapper: play sgdencore sc=17.1
+R13.4 dissrapper: play sgbeef -> e74 sc=11.5
+R13.4 dissrapper: play sgmiccheck -> e74 sc=7.3
+R13.4 dissrapper: play sgopeningbars -> ranger sc=1.6
+R13.4 deadeye: play de_finishing -> e74 sc=299.2
+R13.4 deadeye: pick de_suppress
+R13.4 dissrapper: pick sgcareerender

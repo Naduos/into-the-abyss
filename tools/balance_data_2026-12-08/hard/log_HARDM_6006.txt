@@ -1,0 +1,111 @@
+R1.1 -: STATE knockout 60/60 b0 inc22, tidecaller 66/66 b0 inc0 | Blood Bat 46/46 {} [Dive 9], Ghoul Ravager 51/51 {} [Frenzy 5]
+R1.1 knockout: play ironjaw sc=6.4
+R1.1 knockout: play mouthguard sc=8.9
+R1.1 knockout: play provoke sc=8.6
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 tidecaller: play eldritchbite -> e23 sc=10.2
+R1.1 tidecaller: play undertow -> e23 sc=7.3
+R1.1 tidecaller: play brineshield -> brawler sc=6.8
+R1.1 tidecaller: play summonspawn sc=4.6
+R1.2 -: STATE knockout 51/60 b0 inc18, tidecaller 66/66 b0 inc0 | Blood Bat 31/46 {} [Dive 9], Ghoul Ravager 44/51 {} [Frenzy 5]
+R1.2 knockout: play ko_again sc=19.7
+R1.2 knockout: play provoke sc=9.5
+R1.2 knockout: play grit sc=4.9
+R1.2 tidecaller: play undertow -> e23 sc=9.4
+R1.2 tidecaller: play brineshield -> brawler sc=7.3
+R1.2 tidecaller: play abyssalward -> brawler sc=4.8
+R1.2 tidecaller: play abyssalward -> brawler sc=4.7
+R1.2 tidecaller: play summonspawn sc=4.6
+R1.3 -: STATE knockout 52/61 b0 inc7, tidecaller 66/66 b0 inc0 | Blood Bat 17/46 {} [Dive 9]
+R1.3 knockout: play ko_again sc=19.7
+R1.3 knockout: play mouthguard sc=12.1
+R1.3 tidecaller: play fling -> e23 sc=4.9
+R1.3 tidecaller: play summonspawn sc=4.6
+R1.3 tidecaller: play summonspawn sc=4.6
+R1.3 tidecaller: play abyssalward -> brawler sc=4.3
+R1.3 knockout: pick ko_focus
+R1.3 tidecaller: pick callabyss
+R3.1 -: STATE knockout 57/61 b0 inc0, tidecaller 66/66 b0 inc0 | Lich King 140/140 {} [Curse of Ages ], Phylactery 35/35 {} [Holding the soul ]
+R3.1 knockout: play ko_gloves [kF] sc=11.8
+R3.1 knockout: play mouthguard sc=7.7
+R3.1 tidecaller: play eldritchbite -> e33 sc=10.2
+R3.1 tidecaller: play undertow -> e33 sc=7.3
+R3.1 tidecaller: play brineshield -> eldritch sc=1.5
+R3.1 tidecaller: play brineshield -> eldritch sc=1.5
+R3.2 -: STATE knockout 61/61 b0 inc13, tidecaller 66/66 b0 inc8 | Lich King 125/140 b15 {} [Soul Burst 16], Phylactery 35/35 {} [Holding the soul ]
+R3.2 knockout: play ko_again sc=19.7
+R3.2 knockout: play ko_focus -> e33 sc=8.2
+R3.2 knockout: play grit sc=3.4
+R3.2 tidecaller: play abyssalward -> eldritch sc=7.4
+R3.2 tidecaller: play undertow -> e33 sc=5.8
+R3.2 tidecaller: play summonspawn sc=4.6
+R3.2 tidecaller: play summonspawn sc=4.6
+R3.3 -: STATE knockout 50/62 b0 inc8, tidecaller 64/66 b0 inc10 | Lich King 61/140 {} [Frost Nova 10], Phylactery 35/35 {} [Holding the soul ]
+R3.3 knockout: play ko_gloves [kF] sc=11.8
+R3.3 knockout: play ironjaw sc=6.3
+R3.3 knockout: play handwraps sc=4.3
+R3.3 tidecaller: play abyssalward -> eldritch sc=7.8
+R3.3 tidecaller: play abyssalward -> eldritch sc=5.3
+R3.3 tidecaller: play fling -> e33 sc=4.9
+R3.3 tidecaller: play summonspawn sc=4.6
+R3.4 -: STATE knockout 37/62 b0 inc0, tidecaller 64/66 b0 inc0 | Lich King 47/140 {witching:1} [Curse of Ages ], Phylactery 27/35 {witching:1} [Holding the soul ]
+R3.4 knockout: play ko_again sc=18.1
+R3.4 knockout: play mouthguard sc=10.6
+R3.4 knockout: play grit sc=2.1
+R3.4 tidecaller: play undertow -> e33 sc=10.5
+R3.4 tidecaller: play undertow -> e33 sc=10.5
+R3.4 tidecaller: play brineshield -> eldritch sc=1.5
+R3.4 knockout: pick ko_tactics
+R3.4 tidecaller: pick spawnbrood
+R4.1 -: STATE knockout 47/63 b0 inc16, tidecaller 64/66 b0 inc16 | Bone Mage 48/48 {} [Bone Storm 7], Banshee 39/39 {} [Shriek 7]
+R4.1 knockout: play ko_again sc=19.7
+R4.1 knockout: play ko_focus -> e46 sc=11.4
+R4.1 knockout: play grit sc=2.1
+R4.1 tidecaller: play brineshield -> eldritch sc=10.7
+R4.1 tidecaller: play eldritchbite -> e46 sc=10.2
+R4.1 tidecaller: play undertow -> e46 sc=7.4
+R4.1 tidecaller: play summonspawn sc=4.6
+R4.2 -: STATE knockout 37/64 b0 inc22, tidecaller 54/66 b0 inc0 | Banshee 8/39 {} [Spectral Lance 19]
+R4.2 knockout: play mouthguard sc=26.4
+R4.2 knockout: play mouthguard sc=19.6
+R4.2 knockout: play handwraps sc=4.3
+R4.2 tidecaller: play fling -> e47 sc=307.3
+R4.2 knockout: pick ko_mate
+R4.2 tidecaller: pick c3_apex
+R6.1 -: STATE knockout 47/64 b0 inc7, tidecaller 54/66 b0 inc11 | Rotting Crossbowman 41/41 {} [Heavy Bolt 13], Grave Hexer 41/41 {} [Hex Bolt 9], Moaning Wraith 33/33 {} [Wail ], Necrophyte 43/43 {} [Raise Bats ]
+R6.1 knockout: play mouthguard sc=11.7
+R6.1 knockout: play ko_focus -> e54 sc=11.4
+R6.1 knockout: play grit sc=3.4
+R6.1 tidecaller: play brineshield -> eldritch sc=12.4
+R6.1 tidecaller: play c3_apex sc=8.1
+R6.1 tidecaller: play undertow -> e55 sc=7.4
+R6.2 -: STATE knockout 47/64 b0 inc12, tidecaller 50/66 b0 inc26 | Rotting Crossbowman 41/41 {koFocused:1} [Plague Bolt 8], Grave Hexer 36/41 {} [Necrotic Splash 6], Moaning Wraith 33/33 {} [Chilling Splash 6], Necrophyte 43/43 {} [Grave Bolt 10], Vampire Bat 17/17 {c3summon:1} [Swoop 7]
+R6.2 knockout: play ko_mate sc=16.8
+R6.2 knockout: play provoke sc=5.4
+R6.2 tidecaller: play brineshield -> eldritch sc=11.3
+R6.2 tidecaller: play spawnbrood sc=10.8
+R6.2 tidecaller: play abyssalward -> brawler sc=7.7
+R6.2 tidecaller: play undertow -> e54 sc=7.4
+R6.3 -: STATE knockout 23/64 b0 inc16, tidecaller 48/66 b0 inc22 | Rotting Crossbowman 36/41 {koFocused:1} [Plague Bolt 8], Grave Hexer 36/41 {} [Necrotic Splash 6], Moaning Wraith 33/33 {} [Chilling Splash 6], Necrophyte 36/43 {} [Grave Bolt 10], Vampire Bat 16/17 {c3summon:1} [Blood Bite 5]
+R6.3 knockout: play mouthguard sc=29.8
+R6.3 knockout: play ko_again sc=19.7
+R6.3 tidecaller: play awakening sc=10.4
+R6.3 tidecaller: play undertow -> e54 sc=7.4
+R6.3 tidecaller: play summonspawn sc=4.6
+R6.4 -: STATE knockout 12/64 b0 inc20, tidecaller 23/66 b0 inc22 | Rotting Crossbowman 24/41 {koFocused:1 witching:1} [Bolt 13], Grave Hexer 36/41 {witching:1} [Curse of Frailty ], Moaning Wraith 33/33 {witching:1} [Soul Touch 12], Necrophyte 29/43 {witching:1} [Shadow Burst 4], Vampire Bat 17/17 {c3summon:1 witching:1} [Screech ]
+R6.4 knockout: play provoke sc=50.7
+R6.4 knockout: play ko_focus -> e54 sc=11.4
+R6.4 knockout: play ironjaw sc=4.3
+R6.4 knockout: play grit sc=3.4
+R6.4 tidecaller: play brineshield -> eldritch sc=22.2
+R6.4 tidecaller: play fling -> e54 sc=6.9
+R6.4 tidecaller: play fling -> e54 sc=34.4
+R6.5 -: STATE knockout DEAD, tidecaller 21/66 b0 inc10 | Grave Hexer 36/41 {witching:1} [Bone Curse ], Moaning Wraith 33/33 {witching:1} [Wail ], Necrophyte 29/43 {witching:1} [Raise Bats ], Vampire Bat 17/17 {c3summon:1 witching:1} [Swoop 7]
+R6.5 tidecaller: play brineshield -> eldritch sc=27.0
+R6.5 tidecaller: play brineshield -> eldritch sc=11.1
+R6.5 tidecaller: play undertow -> e55 sc=7.3
+R6.5 tidecaller: play undertow -> e55 sc=7.4
+R6.6 -: STATE knockout DEAD, tidecaller 20/66 b0 inc43 | Grave Hexer 26/41 {witching:1} [Hex Bolt 9], Moaning Wraith 33/33 {witching:1} [Soul Touch 12], Necrophyte 29/43 {witching:1} [Shadow Burst 4], Vampire Bat 21/21 {c3summon:1} [Blood Bite 5], Vampire Bat 17/17 {c3summon:1 witching:1} [Swoop 7]
+R6.6 tidecaller: play summonspawn sc=4.6
+R6.6 tidecaller: play fling -> e55 sc=6.9
+R6.6 tidecaller: play summonspawn sc=4.6

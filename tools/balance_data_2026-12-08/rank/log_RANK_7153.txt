@@ -1,0 +1,164 @@
+R1.1 -: STATE tidecaller 66/66 b0 inc5, dissrapper 60/60 b0 inc15 | Thorn Stalker 36/36 {} [Backstab 10], Hexroot 25/25 {} [Hex Splash 4]
+R1.1 dissrapper: play sgduck sc=6.4
+R1.1 dissrapper: play sgopeningbars -> singer sc=5.1
+R1.1 dissrapper: play sgmiccheck -> e21 sc=3.2
+R1.1 dissrapper: play sgpunchline -> e21 sc=2.2
+R1.1 dissrapper: play sghook -> eldritch sc=1.7
+R1.1 tidecaller: play eldritchbite -> e21 sc=10.5
+R1.1 tidecaller: play abyssalward -> singer sc=5.7
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.2 -: STATE tidecaller 61/66 b0 inc7, dissrapper 58/60 b0 inc10 | Thorn Stalker 6/36 {} [Twin Thorns 4], Hexroot 18/25 {} [Sap Drain 6]
+R1.2 dissrapper: play sgduck sc=6.2
+R1.2 dissrapper: play sgduck sc=5.7
+R1.2 dissrapper: play sghook -> eldritch sc=1.7
+R1.2 dissrapper: play sgmiccheck -> e21 sc=1.3
+R1.2 dissrapper: play sgmiccheck -> e21 sc=27.1
+R1.2 tidecaller: play brineshield -> eldritch sc=9.5
+R1.2 tidecaller: play undertow -> e22 sc=8.4
+R1.2 tidecaller: play undertow -> e22 sc=6.7
+R1.2 tidecaller: play brineshield -> eldritch sc=2.8
+R1.2 tidecaller: pick bloodwater
+R1.2 dissrapper: pick sgcallresp
+R2.1 -: STATE tidecaller 61/66 b0 inc31, dissrapper 58/60 b0 inc0 | Briar Brute 70/70 {} [Cleave 14], Reed Archer 37/37 {} [Aimed Shot 13]
+R2.1 dissrapper: play sgcallresp sc=10.2
+R2.1 dissrapper: play sgmiccheck -> e29 sc=4.8
+R2.1 dissrapper: play sghook -> eldritch sc=1.7
+R2.1 tidecaller: play brineshield -> eldritch sc=15.4
+R2.1 tidecaller: play brineshield -> eldritch sc=11.1
+R2.1 tidecaller: play undertow -> e29 sc=9.5
+R2.1 tidecaller: play abyssalward -> eldritch sc=7.0
+R2.1 tidecaller: play abyssalward -> eldritch sc=6.4
+R2.2 -: STATE tidecaller 56/66 b0 inc14, dissrapper 58/60 b0 inc13 | Briar Brute 47/70 {mark:5} [Frenzy 6], Reed Archer 37/37 {mark:5} [Piercing Reed 11]
+R2.2 dissrapper: play sgmiccheck -> e29 sc=9.1
+R2.2 dissrapper: play sgduck sc=6.4
+R2.2 dissrapper: play sgopeningbars -> singer sc=5.1
+R2.2 dissrapper: play sgmiccheck -> e29 sc=3.2
+R2.2 dissrapper: play sghook -> eldritch sc=1.7
+R2.2 tidecaller: play undertow -> e29 sc=8.2
+R2.2 tidecaller: play summonspawn sc=4.0
+R2.2 tidecaller: play summonspawn sc=2.8
+R2.2 tidecaller: play fling -> e29 sc=1.3
+R2.3 -: STATE tidecaller 42/66 b0 inc29, dissrapper 52/60 b0 inc0 | Briar Brute 3/70 {mark:5} [Frenzy 6], Reed Archer 37/37 {mark:5} [Aimed Shot 13]
+R2.3 dissrapper: play sgmiccheck -> e29 sc=67.3
+R2.3 dissrapper: play sgopeningbars -> eldritch sc=8.2
+R2.3 dissrapper: play sgpunchline -> e30 sc=5.4
+R2.3 dissrapper: play sghook -> eldritch sc=1.7
+R2.3 tidecaller: play eldritchbite -> e30 sc=11.5
+R2.3 tidecaller: play abyssalward -> eldritch sc=8.9
+R2.3 tidecaller: play abyssalward -> eldritch sc=7.9
+R2.4 -: STATE tidecaller 42/66 b0 inc16, dissrapper 52/60 b0 inc0 | Reed Archer 9/37 {mark:5} [Aimed Shot 13]
+R2.4 dissrapper: play sgmiccheck -> e30 sc=316.4
+R2.4 tidecaller: pick cmddevour
+R2.4 dissrapper: pick sgbeef
+R3.4 tidecaller: upgrade bloodwater
+R3.4 dissrapper: upgrade sgcallresp
+R4.1 -: STATE tidecaller 42/66 b0 inc10, dissrapper 52/60 b0 inc10 | Thistle Sorcerer 40/40 {} [Spine Nova 4], Mother Fern 46/46 {} [Sprout Call ]
+R4.1 dissrapper: play sgmiccheck -> e38 sc=8.6
+R4.1 dissrapper: play sgduck sc=6.7
+R4.1 dissrapper: play sgbeef -> e38 sc=3.7
+R4.1 dissrapper: play sgpunchline -> e38 sc=9.2
+R4.1 dissrapper: play sgmiccheck -> e38 sc=5.3
+R4.1 tidecaller: play eldritchbite -> e38 sc=65.1
+R4.1 tidecaller: play cmddevour sc=3.0
+R4.1 tidecaller: play summonspawn sc=2.8
+R4.2 -: STATE tidecaller 42/66 b0 inc22, dissrapper 52/60 b0 inc0 | Mother Fern 39/46 b6 {} [Spore Bolt 12], Sprout 28/28 {c3summon:1} [Nibble 7]
+R4.2 dissrapper: play sgopeningbars -> eldritch sc=7.5
+R4.2 dissrapper: play sgmiccheck -> e40 sc=4.5
+R4.2 dissrapper: play sghook -> eldritch sc=1.7
+R4.2 tidecaller: play brineshield -> eldritch sc=18.8
+R4.2 tidecaller: play brineshield -> eldritch sc=13.9
+R4.2 tidecaller: play undertow -> e40 sc=10.3
+R4.2 tidecaller: play fling -> e40 sc=29.8
+R4.2 tidecaller: play summonspawn sc=2.8
+R4.3 -: STATE tidecaller 42/66 b0 inc0, dissrapper 52/60 b0 inc0 | Mother Fern 38/46 {} [Fern Blessing ]
+R4.3 dissrapper: play sgcallresp sc=14.9
+R4.3 dissrapper: play sgmiccheck -> e37 sc=8.5
+R4.3 dissrapper: play sgmiccheck -> e37 sc=4.4
+R4.3 dissrapper: play sghook -> eldritch sc=1.7
+R4.3 dissrapper: play sgopeningbars -> singer sc=1.6
+R4.3 tidecaller: play undertow -> e37 sc=280.0
+R4.3 tidecaller: pick spawnbrood
+R4.3 dissrapper: pick sgfreestyle
+R5.1 -: STATE tidecaller 42/66 b0 inc14, dissrapper 52/60 b0 inc0 | Briar Brute 76/76 {} [Cleave 14], Bloodbloom Queen 200/200 {} [Bloodroot ]
+R5.1 dissrapper: play sgmiccheck -> e47 sc=4.5
+R5.1 dissrapper: play sgpunchline -> e47 sc=3.4
+R5.1 dissrapper: play sghook -> eldritch sc=1.7
+R5.1 dissrapper: play sghook -> eldritch sc=1.7
+R5.1 tidecaller: play eldritchbite -> e47 sc=12.0
+R5.1 tidecaller: play undertow -> e47 sc=7.6
+R5.1 tidecaller: play spawnbrood sc=4.4
+R5.1 tidecaller: play cmddevour sc=3.0
+R5.2 -: STATE tidecaller 28/66 b0 inc12, dissrapper 52/60 b0 inc25 | Briar Brute 24/76 {} [Frenzy 6], Bloodbloom Queen 200/200 b14 {} [Blood Harvest 25]
+R5.2 dissrapper: play sgcallresp sc=20.9
+R5.2 dissrapper: play sgmiccheck -> e47 sc=12.6
+R5.2 dissrapper: play sgopeningbars -> singer sc=9.5
+R5.2 dissrapper: play sgduck sc=6.3
+R5.2 dissrapper: play sgbeef -> e47 sc=3.7
+R5.2 tidecaller: play undertow -> e47 sc=51.3
+R5.2 tidecaller: play brineshield -> singer sc=13.0
+R5.2 tidecaller: play abyssalward -> singer sc=5.1
+R5.3 -: STATE tidecaller 28/66 b0 inc0, dissrapper 52/60 b0 inc0 | Bloodbloom Queen 200/200 {mark:8} [Royal Seedling ]
+R5.3 dissrapper: play sgmiccheck -> e46 sc=9.6
+R5.3 dissrapper: play sgopeningbars -> eldritch sc=2.8
+R5.3 dissrapper: play sgfreestyle sc=1.6
+R5.3 dissrapper: play sgbeef -> e46 sc=3.7
+R5.3 dissrapper: play sghook -> eldritch sc=1.7
+R5.3 tidecaller: play fling -> e46 sc=9.7
+R5.3 tidecaller: play brineshield -> singer sc=1.0
+R5.3 tidecaller: play brineshield -> singer sc=1.0
+R5.4 -: STATE tidecaller 28/66 b0 inc6, dissrapper 52/60 b0 inc13 | Bloodbloom Queen 171/200 b14 {mark:8} [Pollen Burst 13], Sprout 20/20 {c3summon:1} [Leafguard ]
+R5.4 dissrapper: play sgcallresp sc=90.6
+R5.4 dissrapper: play sgpunchline -> e46 sc=9.2
+R5.4 dissrapper: play sgduck sc=5.6
+R5.4 dissrapper: play sgmiccheck -> e46 sc=4.3
+R5.4 tidecaller: play eldritchbite -> e46 sc=18.5
+R5.4 tidecaller: play undertow -> e46 sc=10.3
+R5.4 tidecaller: play undertow -> e46 sc=7.8
+R5.4 tidecaller: play cmddevour sc=4.2
+R5.4 tidecaller: play summonspawn sc=2.8
+R5.5 -: STATE tidecaller 22/66 b0 inc1, dissrapper 46/60 b0 inc1 | Bloodbloom Queen 69/200 {mark:8} [Bloodroot ]
+R5.5 dissrapper: play sgpunchline -> e46 sc=5.4
+R5.5 dissrapper: play sgmiccheck -> e46 sc=4.4
+R5.5 dissrapper: play sgfreestyle sc=3.4
+R5.5 dissrapper: play sghook -> eldritch sc=1.7
+R5.5 dissrapper: play sgduck sc=0.6
+R5.5 tidecaller: play spawnbrood sc=6.1
+R5.5 tidecaller: play eldritchbite -> e46 sc=12.0
+R5.5 tidecaller: play brineshield -> eldritch sc=5.3
+R5.5 tidecaller: play cmddevour sc=3.0
+R5.5 tidecaller: play summonspawn sc=2.8
+R5.6 -: STATE tidecaller 21/66 b0 inc0, dissrapper 45/60 b0 inc28 | Bloodbloom Queen 11/200 b14 {mark:8} [Blood Harvest 25]
+R5.6 dissrapper: play sgcallresp sc=19.5
+R5.6 dissrapper: play sgopeningbars -> singer sc=13.6
+R5.6 dissrapper: play sgmiccheck -> e46 sc=9.2
+R5.6 dissrapper: play sghook -> eldritch sc=1.7
+R5.6 tidecaller: play undertow -> e46 sc=328.4
+R5.6 tidecaller: pick callabyss
+R5.6 dissrapper: pick sghaters
+R7.6 dissrapper: upgrade sghaters
+R8.6 -: event arena n1 buttons 3 phase event
+R8.1 -: STATE tidecaller 41/66 b0 inc60, dissrapper 45/60 b0 inc0 | Bramble Golem 278/278 {} [Thorn Hug 25], Elder Thornwood 261/261 {} [Root Smash 29]
+R8.1 dissrapper: play sgopeningbars -> eldritch sc=12.4
+R8.1 dissrapper: play sghaters sc=8.7
+R8.1 dissrapper: play sgmiccheck -> e66 sc=7.4
+R8.1 dissrapper: play sgpunchline -> e66 sc=2.2
+R8.1 tidecaller: play brineshield -> eldritch sc=24.6
+R8.1 tidecaller: play brineshield -> eldritch sc=37.2
+R8.1 tidecaller: play undertow -> e66 sc=10.0
+R8.1 tidecaller: play spawnbrood sc=4.4
+R8.1 tidecaller: play abyssalward -> eldritch sc=29.5
+R8.2 -: STATE tidecaller 10/66 b0 inc33, dissrapper 45/60 b0 inc31 | Bramble Golem 256/278 {poison:3 etaunt:1} [Bramble Burst 21], Elder Thornwood 254/261 {} [Thorn Barrage 10]
+R8.2 dissrapper: play sgbeef -> e66 sc=31.8
+R8.2 dissrapper: play sgcallresp sc=25.6
+R8.2 dissrapper: play sgduck sc=7.6
+R8.2 dissrapper: play sgduck sc=6.7
+R8.2 tidecaller: play undertow -> e66 sc=20.9
+R8.2 tidecaller: play eldritchbite -> e66 sc=12.8
+R8.2 tidecaller: play summonspawn sc=2.8
+R8.2 tidecaller: play summonspawn sc=2.8
+R8.3 -: STATE tidecaller DEAD, dissrapper 26/60 b0 inc41 | Bramble Golem 201/278 {poison:2 mark:8} [Crush 41], Elder Thornwood 234/261 {mark:8} [Barkskin ]
+R8.3 dissrapper: play sgcallresp sc=19.5
+R8.3 dissrapper: play sghook -> singer sc=48.7
+R8.3 dissrapper: play sgmiccheck -> e66 sc=26.7
+R8.3 dissrapper: play sgduck sc=8.6

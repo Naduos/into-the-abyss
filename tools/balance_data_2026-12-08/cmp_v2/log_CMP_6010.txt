@@ -1,0 +1,49 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc15 | Sandworm Ravager 25/25 {} [Thrash 4]
+R1.1 nightfighter: play brassknucks -> e11 sc=5.5
+R1.1 nightfighter: play suckerpunch -> e11 sc=6.7
+R1.1 nightfighter: play brassknucks -> e11 sc=2.8
+R1.1 nightfighter: play loosentie sc=2.0
+R1.1 nightfighter: play brassknucks -> e11 sc=2.8
+R1.2 -: STATE nightfighter 70/84 b0 inc10 | Sandworm Ravager 13/25 {owed:2} [Burrow Strike 8]
+R1.2 nightfighter: play sturdybody sc=12.6
+R1.2 nightfighter: play sfg_shakedown -> e11 sc=6.4
+R1.2 nightfighter: play loosentie sc=2.0
+R1.2 nightfighter: play brassknucks -> e11 sc=5.8
+R1.3 -: STATE nightfighter 70/84 b0 inc15 | Sandworm Ravager 3/25 {owed:4} [Thrash 4]
+R1.3 nightfighter: play suckerpunch -> e11 sc=304.6
+R1.3 nightfighter: pick alleyambush
+R2.1 -: STATE nightfighter 70/84 b0 inc8 | Dust Devil 15/15 {} [Sandblast 6]
+R2.1 nightfighter: play alleyambush -> e14 sc=293.1
+R2.1 nightfighter: pick toohard
+R4.1 -: STATE nightfighter 70/84 b0 inc18 | Saguaro Brute 49/49 {} [Flurry 7]
+R4.1 nightfighter: play sturdybody sc=13.1
+R4.1 nightfighter: play alleyambush -> e17 sc=10.0
+R4.2 -: STATE nightfighter 60/84 b0 inc22 | Saguaro Brute 34/49 {owed:6} [Scimitar Cleave 17]
+R4.2 nightfighter: play suckerpunch -> e17 sc=14.8
+R4.2 nightfighter: play provoke sc=6.6
+R4.2 nightfighter: play loosentie sc=2.0
+R4.3 -: STATE nightfighter 44/84 b0 inc20 | Saguaro Brute 22/49 {} [Scimitar Cleave 17]
+R4.3 nightfighter: play sturdybody sc=21.9
+R4.3 nightfighter: play brassknucks -> e17 sc=13.7
+R4.3 nightfighter: play brassknucks -> e17 sc=310.7
+R4.3 nightfighter: pick suckerpunch
+R5.1 -: STATE nightfighter 44/84 b0 inc19 | Saguaro Brute 26/26 {} [Scimitar Cleave 11], Cactus Warlord 86/86 {} [Whirling Scimitars 7]
+R5.1 nightfighter: play sturdybody sc=20.3
+R5.1 nightfighter: play slipaway -> brawler sc=9.4
+R5.1 nightfighter: play suckerpunch -> e21 sc=2.6
+R5.1 nightfighter: play loosentie sc=2.0
+R5.2 -: STATE nightfighter 44/84 b0 inc24 | Saguaro Brute 20/26 {} [Scimitar Cleave 11], Cactus Warlord 86/86 {} [Spine Lance 13]
+R5.2 nightfighter: play provoke sc=10.1
+R5.2 nightfighter: play sfg_shakedown -> e21 sc=1.8
+R5.3 -: STATE nightfighter 22/84 b0 inc27 | Saguaro Brute 20/26 {} [Scimitar Cleave 11], Cactus Warlord 86/86 {} [Desert Fury 8]
+R5.3 nightfighter: play slipaway -> brawler sc=22.0
+R5.3 nightfighter: play toohard sc=30.9
+R5.3 nightfighter: play provoke sc=10.8
+R5.3 nightfighter: play alleyambush -> e21 sc=3.8
+R5.3 nightfighter: play loosentie sc=2.0
+R5.4 -: STATE nightfighter 7/84 b6 inc19 | Saguaro Brute 2/26 {owed:6} [Flurry 4], Cactus Warlord 86/86 {} [Whirling Scimitars 7]
+R5.4 nightfighter: play sfg_shakedown -> e21 sc=59.1
+R5.4 nightfighter: play sturdybody sc=19.2
+R5.4 nightfighter: play brassknucks -> e20 sc=4.0
+R5.5 -: STATE nightfighter 7/84 b0 inc14 | Cactus Warlord 80/86 {owed:2} [Spine Lance 13]
+R5.5 nightfighter: play suckerpunch -> e20 sc=4.9

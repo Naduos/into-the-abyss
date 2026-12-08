@@ -1,0 +1,179 @@
+R1.1 -: STATE thief 60/60 b0 inc0, tidecaller 66/66 b0 inc0 | Gatehouse Automaton 51/51 {windUp:4} [Shutters Down ], Rust Alchemist 27/27 {windUp:4} [Corroding Mist ]
+R1.1 thief: play precision -> e21 sc=10.9
+R1.1 thief: play stab -> e22 sc=6.6
+R1.1 thief: play tcheapshot -> e22 sc=3.2
+R1.1 tidecaller: play undertow -> e22 sc=6.7
+R1.1 tidecaller: play undertow -> e22 sc=6.7
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.1 tidecaller: play fling -> e22 sc=1.3
+R1.2 -: STATE thief 60/60 b0 inc10, tidecaller 66/66 b0 inc0 | Gatehouse Automaton 14/51 b12 {windUp:3 strength:1} [Portcullis Slam 7], Rust Alchemist 15/27 {windUp:3 strength:1} [Corroding Mist ]
+R1.2 thief: play th2_knucklebones -> e21 sc=5.4
+R1.2 thief: play pickpocket -> e21 sc=2.9
+R1.2 thief: play cointoss sc=2.4
+R1.2 tidecaller: play eldritchbite -> e21 sc=25.5
+R1.2 tidecaller: play summonspawn sc=2.8
+R1.2 tidecaller: play brineshield -> assassin sc=1.4
+R1.2 tidecaller: play abyssalward -> assassin sc=5.9
+R1.3 -: STATE thief 56/60 b0 inc12, tidecaller 66/66 b0 inc0 | Gatehouse Automaton 14/51 {windUp:2 strength:2} [Portcullis Slam 7]
+R1.3 thief: play precision -> e22 sc=11.9
+R1.3 thief: play pickpocket -> e22 sc=300.9
+R1.3 thief: pick goldsack
+R1.3 tidecaller: pick abyssacrifice
+R2.3 -: event replicator n1 buttons 5 phase event
+R2.3 -: event replicator n2 buttons 15 phase event
+R2.3 -: event replicator n3 buttons 14 phase event
+R2.3 -: event replicator n4 buttons 14 phase event
+R2.3 -: event replicator n5 buttons 14 phase event
+R2.3 -: event replicator n6 buttons 13 phase event
+R2.3 -: event replicator n7 buttons 13 phase event
+R2.3 -: event replicator n8 buttons 12 phase event
+R3.1 -: STATE thief 56/60 b0 inc10, tidecaller 66/66 b0 inc0 | Brass Golem 78/78 {windUp:4} [Clang! ], Oilcan Mechanic 39/39 {windUp:4} [Spanner Tap 8]
+R3.1 thief: play precision -> e30 sc=10.9
+R3.1 thief: play duckroll -> assassin sc=5.1
+R3.1 thief: play th2_knucklebones -> e30 sc=4.2
+R3.1 thief: play pickpocket -> e30 sc=1.7
+R3.1 tidecaller: play eldritchbite -> e30 sc=9.0
+R3.1 tidecaller: play eldritchbite -> e30 sc=34.8
+R3.1 tidecaller: play summonspawn sc=2.8
+R3.2 -: STATE thief 56/60 b0 inc15, tidecaller 66/66 b0 inc0 | Brass Golem 73/78 b8 {windUp:3 strength:1 etaunt:1} [Hammer Arm 11]
+R3.2 thief: play evade -> assassin sc=6.8
+R3.2 thief: play th2_luckydodge -> assassin sc=5.8
+R3.2 thief: play cointoss sc=2.4
+R3.2 thief: play stab -> e31 sc=2.2
+R3.2 thief: play tcheapshot -> e31 sc=1.2
+R3.2 tidecaller: play undertow -> e31 sc=6.8
+R3.2 tidecaller: play undertow -> e31 sc=6.8
+R3.2 tidecaller: play brineshield -> assassin sc=4.9
+R3.2 tidecaller: play summonspawn sc=2.8
+R3.3 -: STATE thief 56/60 b0 inc16, tidecaller 66/66 b0 inc0 | Brass Golem 52/78 {windUp:2 strength:2} [Hammer Arm 11]
+R3.3 thief: play th2_luckydodge -> assassin sc=10.0
+R3.3 thief: play precision -> e31 sc=8.9
+R3.3 thief: play duckroll -> assassin sc=4.9
+R3.3 thief: play th2_knucklebones -> e31 sc=2.2
+R3.3 thief: play evade -> assassin sc=1.5
+R3.3 tidecaller: play undertow -> e31 sc=9.4
+R3.3 tidecaller: play eldritchbite -> e31 sc=7.0
+R3.4 -: STATE thief 56/60 b0 inc19, tidecaller 66/66 b0 inc0 | Brass Golem 11/78 {windUp:1 strength:3} [Hammer Arm 11]
+R3.4 thief: play duckroll -> assassin sc=7.2
+R3.4 thief: play evade -> assassin sc=6.7
+R3.4 thief: play tcheapshot -> e31 sc=1.2
+R3.4 thief: play th2_knucklebones -> e31 sc=1.2
+R3.4 tidecaller: play undertow -> e31 sc=313.0
+R3.4 thief: pick th2_sidebet
+R3.4 tidecaller: pick undertow
+R4.1 -: STATE thief 56/60 b0 inc27, tidecaller 66/66 b0 inc0 | The Great Clock 240/240 {hours:2 windUp:4} [Pendulum Swing 26]
+R4.1 thief: play evade -> assassin sc=8.2
+R4.1 thief: play duckroll -> assassin sc=7.5
+R4.1 thief: play tcheapshot -> e38 sc=6.3
+R4.1 thief: play th2_knucklebones -> e38 sc=3.7
+R4.1 thief: play cointoss sc=2.4
+R4.1 thief: play th2_luckydodge -> assassin sc=5.8
+R4.1 tidecaller: play brineshield -> assassin sc=9.9
+R4.1 tidecaller: play eldritchbite -> e38 sc=7.8
+R4.1 tidecaller: play eldritchbite -> e38 sc=6.6
+R4.2 -: STATE thief 51/60 b0 inc17, tidecaller 66/66 b0 inc9 | The Great Clock 205/240 {hours:1 windUp:3 strength:1} [Cog Spit 15]
+R4.2 thief: play precision -> e38 sc=13.4
+R4.2 thief: play stab -> e38 sc=8.8
+R4.2 thief: play pickpocket -> e38 sc=4.7
+R4.2 tidecaller: play brineshield -> assassin sc=11.2
+R4.2 tidecaller: play abyssalward -> assassin sc=8.1
+R4.2 tidecaller: play abyssalward -> eldritch sc=5.7
+R4.2 tidecaller: play undertow -> e38 sc=5.5
+R4.3 -: STATE thief 46/60 b0 inc41, tidecaller 63/66 b0 inc41 | The Great Clock 169/240 {hours:0 windUp:2 strength:2} [Midnight Toll 38]
+R4.3 thief: play duckroll -> assassin sc=25.9
+R4.3 thief: play precision -> e38 sc=12.9
+R4.3 thief: play stab -> e38 sc=7.6
+R4.3 thief: play pickpocket -> e38 sc=4.7
+R4.3 tidecaller: play undertow -> e38 sc=7.2
+R4.3 tidecaller: play summonspawn sc=4.0
+R4.3 tidecaller: play summonspawn sc=4.0
+R4.3 tidecaller: play fling -> e38 sc=1.3
+R4.4 -: STATE thief 46/60 b0 inc46, tidecaller 63/66 b0 inc46 | The Great Clock 112/240 b21 {hours:0 windUp:1 strength:3} [Midnight Toll 38]
+R4.4 thief: play evade -> assassin sc=30.4
+R4.4 thief: play th2_luckydodge -> assassin sc=25.3
+R4.4 thief: play tcheapshot -> e38 sc=4.5
+R4.4 thief: play th2_knucklebones -> e38 sc=3.4
+R4.4 thief: play cointoss sc=2.4
+R4.4 tidecaller: play brineshield -> assassin sc=26.0
+R4.4 tidecaller: play brineshield -> assassin sc=18.2
+R4.4 tidecaller: play abyssalward -> eldritch sc=15.4
+R4.4 tidecaller: play undertow -> e38 sc=5.8
+R4.4 tidecaller: play eldritchbite -> e38 sc=6.6
+R4.5 -: STATE thief 21/60 b0 inc33, tidecaller 23/66 b0 inc0 | The Great Clock 94/240 {hours:2 strength:4} [Pendulum Swing 26]
+R4.5 thief: play precision -> e38 sc=13.9
+R4.5 thief: play th2_luckydodge -> assassin sc=12.4
+R4.5 thief: play evade -> assassin sc=18.3
+R4.5 thief: play stab -> e38 sc=7.6
+R4.5 thief: play pickpocket -> e38 sc=4.7
+R4.5 tidecaller: play abyssalward -> assassin sc=34.5
+R4.5 tidecaller: play abyssalward -> assassin sc=29.6
+R4.5 tidecaller: play undertow -> e38 sc=7.6
+R4.5 tidecaller: play undertow -> e38 sc=7.6
+R4.6 -: STATE thief 11/60 b0 inc11, tidecaller 23/66 b0 inc21 | The Great Clock 42/240 {hours:2 strength:4} [Cog Spit 15]
+R4.6 thief: play th2_knucklebones -> e38 sc=9.0
+R4.6 thief: play tcheapshot -> e38 sc=6.3
+R4.6 thief: play cointoss sc=2.4
+R4.6 thief: play duckroll -> assassin sc=30.4
+R4.6 tidecaller: play brineshield -> eldritch sc=35.8
+R4.6 tidecaller: play brineshield -> assassin sc=31.9
+R4.6 tidecaller: play undertow -> e38 sc=8.8
+R4.6 tidecaller: play summonspawn sc=2.8
+R4.6 tidecaller: play summonspawn sc=2.8
+R4.7 -: STATE thief 11/60 b0 inc0, tidecaller 8/66 b0 inc0 | The Great Clock 4/240 {hours:1 strength:4} [Chime ]
+R4.7 thief: play tcheapshot -> e38 sc=287.4
+R4.7 thief: pick dirtymoney
+R4.7 tidecaller: pick summonexploder
+R6.1 -: STATE thief 29/60 b0 inc9, tidecaller 28/66 b0 inc19 | Clockwork Spider 69/69 {windUp:4} [Wire Snare 8], Boiler Imp 47/47 {windUp:4} [Scald 7]
+R6.1 thief: play th2_luckydodge -> eldritch sc=32.2
+R6.1 thief: play precision -> e47 sc=12.7
+R6.1 thief: play stab -> e48 sc=8.6
+R6.1 thief: play cointoss sc=2.4
+R6.1 tidecaller: play brineshield -> eldritch sc=21.3
+R6.1 tidecaller: play abyssalward -> eldritch sc=14.0
+R6.1 tidecaller: play eldritchbite -> e48 sc=6.6
+R6.1 tidecaller: play undertow -> e48 sc=5.6
+R6.2 -: STATE thief 19/60 b0 inc0, tidecaller 24/66 b0 inc23 | Clockwork Spider 42/69 {windUp:3 strength:1} [Needle Bite 18], Boiler Imp 32/47 {windUp:3 strength:1} [Pressure Valve ]
+R6.2 thief: play duckroll -> eldritch sc=38.9
+R6.2 thief: play evade -> eldritch sc=21.7
+R6.2 thief: play dirtymoney -> e48 sc=18.7
+R6.2 thief: play tcheapshot -> e48 sc=10.3
+R6.2 thief: play pickpocket -> e48 sc=5.7
+R6.2 tidecaller: play eldritchbite -> e48 sc=78.1
+R6.2 tidecaller: play undertow -> e47 sc=3.6
+R6.2 tidecaller: play summonspawn sc=2.8
+R6.2 tidecaller: play summonspawn sc=2.8
+R6.3 -: STATE thief 21/60 b0 inc12, tidecaller 24/66 b0 inc12 | Boiler Imp 15/47 b11 {windUp:2 strength:2} [Scald 7]
+R6.3 thief: play evade -> assassin sc=20.0
+R6.3 thief: play dirtymoney -> e47 sc=16.2
+R6.3 thief: play tcheapshot -> e47 sc=6.3
+R6.3 thief: play th2_knucklebones -> e47 sc=349.0
+R6.3 thief: pick th2_soreloser
+R6.3 tidecaller: pick tidalsurge
+R7.1 -: STATE thief 23/60 b0 inc22, tidecaller 24/66 b0 inc0 | Gatehouse Automaton 74/74 {windUp:4} [Shutters Down ], Sawrunner 74/74 {windUp:4} [Buzzsaw 15], Smog Weaver 40/40 {windUp:4} [Gas Jet 10], Tesla Coil 36/36 {windUp:4} [Capacitor ]
+R7.1 thief: play th2_luckydodge -> assassin sc=34.9
+R7.1 thief: play duckroll -> assassin sc=25.4
+R7.1 thief: play th2_soreloser sc=17.2
+R7.1 thief: play dirtymoney -> e55 sc=16.2
+R7.1 tidecaller: play undertow -> e55 sc=6.7
+R7.1 tidecaller: play undertow -> e55 sc=6.7
+R7.1 tidecaller: play undertow -> e55 sc=5.5
+R7.1 tidecaller: play summonspawn sc=2.8
+R7.2 -: STATE thief 14/60 b0 inc42, tidecaller 24/66 b0 inc11 | Gatehouse Automaton 37/74 b12 {windUp:3 strength:1} [Portcullis Slam 10], Sawrunner 74/74 {windUp:3 strength:1} [Saw Frenzy 5], Smog Weaver 40/40 {windUp:3 strength:1} [Soot Splash 6], Tesla Coil 36/36 b7 {windUp:3 strength:2} [Arc Storm 5]
+R7.2 thief: play evade -> eldritch sc=16.3
+R7.2 thief: play precision -> e56 sc=9.6
+R7.2 thief: play th2_knucklebones -> e58 sc=5.2
+R7.2 thief: play cointoss sc=2.4
+R7.2 thief: play tcheapshot -> e58 sc=6.3
+R7.2 tidecaller: play tidalsurge sc=41.8
+R7.2 tidecaller: play brineshield -> eldritch sc=15.8
+R7.2 tidecaller: play eldritchbite -> e55 sc=6.6
+R7.3 -: STATE thief DEAD, tidecaller 15/66 b0 inc26 | Gatehouse Automaton 23/74 {windUp:2 strength:2} [Shutters Down ], Sawrunner 52/74 {windUp:2 strength:2} [Buzzsaw 15], Smog Weaver 22/40 {windUp:2 strength:2} [Gas Jet 10], Tesla Coil 18/36 {windUp:2 strength:3} [Capacitor ]
+R7.3 tidecaller: play abyssacrifice sc=22.0
+R7.3 tidecaller: play brineshield -> eldritch sc=16.6
+R7.3 tidecaller: play abyssalward -> eldritch sc=23.1
+R7.3 tidecaller: play summonspawn sc=2.8
+R7.4 -: STATE thief DEAD, tidecaller 1/66 b0 inc66 | Gatehouse Automaton 15/74 b12 {windUp:1 strength:3} [Portcullis Slam 10], Sawrunner 44/74 {windUp:1 strength:3} [Saw Frenzy 5], Smog Weaver 14/40 {windUp:1 strength:3} [Gas Jet 10], Tesla Coil 3/36 b7 {windUp:1 strength:5} [Lightning Arc 14]
+R7.4 tidecaller: play eldritchbite -> e56 sc=58.6
+R7.4 tidecaller: play undertow -> e58 sc=7.6
+R7.4 tidecaller: play undertow -> e58 sc=7.6
+R7.4 tidecaller: play brineshield -> eldritch sc=1.6

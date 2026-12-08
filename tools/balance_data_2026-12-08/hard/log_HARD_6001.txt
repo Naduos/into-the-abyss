@@ -1,0 +1,333 @@
+R1.1 -: STATE thief 60/60 b3 inc22, tidecaller 66/66 b3 inc5 | Dwarf Slayer 48/48 b3 {} [Twin Axes 5], Boulder Hurler 32/32 b3 {} [Rolling Boulder 9]
+R1.1 thief: play precision -> e21 sc=10.0
+R1.1 thief: play th2_luckydodge -> assassin sc=8.6
+R1.1 thief: play th2_knucklebones -> e21 sc=6.8
+R1.1 thief: play evade -> assassin sc=5.2
+R1.1 tidecaller: play eldritchbite -> e21 sc=9.0
+R1.1 tidecaller: play abyssalward -> assassin sc=5.9
+R1.1 tidecaller: play abyssalward -> assassin sc=3.4
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.2 -: STATE thief 60/60 b3 inc23, tidecaller 64/66 b3 inc5 | Dwarf Slayer 44/48 b3 {} [Axe Cleave 11], Boulder Hurler 5/32 b3 {} [Rolling Boulder 9]
+R1.2 thief: play duckroll -> assassin sc=6.9
+R1.2 thief: play cointoss sc=2.4
+R1.2 thief: play stab -> e21 sc=55.2
+R1.2 thief: play tcheapshot -> e22 sc=2.3
+R1.2 thief: play pickpocket -> e22 sc=1.7
+R1.2 tidecaller: play undertow -> e22 sc=8.8
+R1.2 tidecaller: play undertow -> e22 sc=8.8
+R1.2 tidecaller: play brineshield -> assassin sc=6.7
+R1.2 tidecaller: play summonspawn sc=2.8
+R1.3 -: STATE thief 60/60 b3 inc0, tidecaller 64/66 b3 inc0 | Dwarf Slayer 13/48 b3 {} [Battle Shout ]
+R1.3 thief: play precision -> e22 sc=10.5
+R1.3 thief: play th2_knucklebones -> e22 sc=271.3
+R1.3 tidecaller: play undertow -> e22 sc=271.4
+R1.3 thief: pick c3_snarepurse
+R1.3 tidecaller: pick summonguardian
+R2.3 -: event mine n1 buttons 1 phase event
+R2.3 -: event mine n2 buttons 2 phase event
+R2.3 -: event mine n3 buttons 2 phase event
+R3.1 -: STATE thief 60/60 b3 inc0, tidecaller 64/66 b3 inc0 | Obsidian Hexstone 41/41 b3 {} [Cursed Shard ], Golem Shaper 41/41 b3 {} [Shape Pebble ]
+R3.1 thief: play th2_knucklebones -> e32 sc=3.5
+R3.1 thief: play tcheapshot -> e32 sc=3.2
+R3.1 thief: play cointoss sc=2.4
+R3.1 thief: play c3_snarepurse -> e32 sc=3.6
+R3.1 tidecaller: play eldritchbite -> e32 sc=9.0
+R3.1 tidecaller: play summonspawn sc=2.8
+R3.2 -: STATE thief 60/60 b3 inc7, tidecaller 64/66 b3 inc5 | Pebble Golem 29/29 b3 {c3summon:1 strength:1} [Rock Guard ], Obsidian Hexstone 26/41 b3 {c3trapped:1} [Cursed Shard ], Golem Shaper 37/41 b3 {} [Stone Shower 4]
+R3.2 thief: play precision -> e31 sc=7.0
+R3.2 thief: play stab -> e31 sc=6.5
+R3.2 thief: play duckroll -> assassin sc=4.5
+R3.2 thief: play pickpocket -> e31 sc=1.7
+R3.2 tidecaller: play undertow -> e31 sc=9.3
+R3.2 tidecaller: play undertow -> e31 sc=9.3
+R3.2 tidecaller: play fling -> e31 sc=76.7
+R3.3 -: STATE thief 60/60 b3 inc7, tidecaller 64/66 b3 inc3 | Obsidian Hexstone 26/41 b3 {c3trapped:1} [Shadow Quake 7]
+R3.3 thief: play precision -> e32 sc=7.0
+R3.3 thief: play stab -> e32 sc=6.0
+R3.3 thief: play cointoss sc=2.4
+R3.3 thief: play pickpocket -> e32 sc=2.7
+R3.3 thief: play duckroll -> assassin sc=2.3
+R3.3 tidecaller: play undertow -> e32 sc=7.3
+R3.3 tidecaller: play summonspawn sc=4.5
+R3.3 tidecaller: play summonspawn sc=4.5
+R3.3 tidecaller: play abyssalward -> assassin sc=1.5
+R3.3 thief: pick tcheapshot
+R3.3 tidecaller: pick bloodwater
+R4.3 -: event guild n1 buttons 6 phase event
+R4.3 -: event guild n2 buttons 2 phase event
+R4.3 -: event guild n3 buttons 2 phase event
+R4.3 -: event guild n4 buttons 6 phase event
+R4.3 -: event guild n5 buttons 5 phase event
+R4.3 -: event guild n6 buttons 2 phase event
+R4.3 -: event guild n7 buttons 1 phase event
+R4.3 -: event guild n8 buttons 1 phase event
+R4.3 -: event guild n9 buttons 0 phase event
+R4.3 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R5.1 -: STATE thief 60/60 b3 inc0, tidecaller 66/66 b3 inc0 | Dwarf Thane 169/169 b3 {} [War Horn ]
+R5.1 thief: play stab -> e44 sc=8.1
+R5.1 thief: play pickpocket -> e44 sc=3.7
+R5.1 thief: play c3_snarepurse -> e44 sc=2.5
+R5.1 tidecaller: play undertow -> e44 sc=6.7
+R5.1 tidecaller: play summonspawn sc=4.0
+R5.1 tidecaller: play tidaloffering sc=5.6
+R5.1 tidecaller: play undertow -> e44 sc=5.5
+R5.1 tidecaller: play summonspawn sc=2.8
+R5.2 -: STATE thief 60/60 b3 inc21, tidecaller 66/66 b3 inc7 | Pebble Golem 23/23 b3 {c3summon:1 strength:1} [Pebble Toss 6], Dwarf Thane 140/169 b3 {c3trapped:1} [Shield Throw 21]
+R5.2 thief: play th2_knucklebones -> e47 sc=4.0
+R5.2 thief: play tcheapshot -> e47 sc=3.2
+R5.2 thief: play tcheapshot -> e47 sc=3.2
+R5.2 thief: play cointoss sc=2.4
+R5.2 thief: play duckroll -> assassin sc=6.7
+R5.2 tidecaller: play fling -> e47 sc=24.0
+R5.2 tidecaller: play abyssalward -> assassin sc=5.6
+R5.2 tidecaller: play abyssalward -> eldritch sc=4.4
+R5.3 -: STATE thief 59/60 b3 inc30, tidecaller 66/66 b3 inc0 | Dwarf Thane 140/169 b14 {strength:2} [Hammerfall 28]
+R5.3 thief: play precision -> e44 sc=8.3
+R5.3 thief: play evade -> assassin sc=8.3
+R5.3 thief: play cointoss sc=2.4
+R5.3 thief: play tcheapshot -> e44 sc=4.0
+R5.3 tidecaller: play brineshield -> assassin sc=13.7
+R5.3 tidecaller: play eldritchbite -> e44 sc=9.0
+R5.3 tidecaller: play undertow -> e44 sc=5.6
+R5.4 -: STATE thief 46/60 b3 inc0, tidecaller 66/66 b3 inc0 | Dwarf Thane 124/169 b3 {strength:2} [War Horn ]
+R5.4 thief: play stab -> e44 sc=9.1
+R5.4 thief: play th2_knucklebones -> e44 sc=4.9
+R5.4 thief: play c3_snarepurse -> e44 sc=4.2
+R5.4 tidecaller: play undertow -> e44 sc=7.3
+R5.4 tidecaller: play summonspawn sc=4.5
+R5.4 tidecaller: play summonspawn sc=4.0
+R5.5 -: STATE thief 46/60 b3 inc22, tidecaller 66/66 b3 inc0 | Dwarf Shield-Bearer 30/30 b3 {c3summon:1 strength:1} [Over Here! ], Dwarf Thane 94/169 b3 {strength:2 c3trapped:1} [Hammerfall 28]
+R5.5 thief: play stab -> e50 sc=9.1
+R5.5 thief: play pickpocket -> e50 sc=5.4
+R5.5 thief: play tcheapshot -> e50 sc=3.2
+R5.5 thief: play cointoss sc=2.4
+R5.5 thief: play tcheapshot -> e50 sc=6.7
+R5.5 thief: play th2_rabbitsfoot sc=1.7
+R5.5 thief: play evade -> assassin sc=8.7
+R5.5 tidecaller: play fling -> e50 sc=25.7
+R5.5 tidecaller: play brineshield -> assassin sc=14.4
+R5.5 tidecaller: play abyssalward -> assassin sc=8.4
+R5.5 tidecaller: play summonspawn sc=4.0
+R5.6 -: STATE thief 48/60 b3 inc25, tidecaller 66/66 b3 inc13 | Dwarf Thane 83/169 b3 {strength:2} [Shield Throw 21]
+R5.6 thief: play c3_snarepurse -> e44 sc=46.3
+R5.6 thief: play th2_luckydodge -> assassin sc=11.1
+R5.6 thief: play precision -> e44 sc=11.0
+R5.6 thief: play duckroll -> eldritch sc=6.1
+R5.6 tidecaller: play tidaloffering sc=11.8
+R5.6 tidecaller: play eldritchbite -> e44 sc=10.0
+R5.6 tidecaller: play undertow -> e44 sc=9.3
+R5.6 tidecaller: play undertow -> e44 sc=8.8
+R5.6 tidecaller: play summonspawn sc=4.0
+R5.7 -: STATE thief 48/60 b3 inc0, tidecaller 66/66 b3 inc0 | Dwarf Thane 36/169 b14 {strength:2} [War Horn ]
+R5.7 thief: play stab -> e44 sc=7.7
+R5.7 thief: play th2_knucklebones -> e44 sc=6.5
+R5.7 thief: play pickpocket -> e44 sc=6.4
+R5.7 thief: play cointoss sc=2.4
+R5.7 thief: play tcheapshot -> e44 sc=6.6
+R5.7 tidecaller: play undertow -> e44 sc=11.4
+R5.7 tidecaller: play fling -> e44 sc=278.2
+R5.7 thief: pick goldenopp
+R5.7 tidecaller: pick endlessbrood
+R6.1 -: STATE thief 50/60 b3 inc17, tidecaller 66/66 b3 inc0 | Granite Sentinel 95/95 b3 {} [Rumble ], Dwarf Slayer 76/76 b3 {} [Axe Cleave 17], Earthcaller 54/54 b3 {} [Call Pebbles ]
+R6.1 thief: play c3_snarepurse -> e58 sc=25.1
+R6.1 thief: play precision -> e59 sc=10.8
+R6.1 thief: play evade -> assassin sc=5.3
+R6.1 thief: play duckroll -> assassin sc=0.6
+R6.1 tidecaller: play endlessbrood sc=6.2
+R6.2 -: STATE thief 50/60 b3 inc26, tidecaller 66/66 b3 inc7 | Granite Sentinel 95/95 b11 {etaunt:1} [Bedrock ], Pebble Golem 25/25 b3 {c3summon:1} [Rock Guard ], Dwarf Slayer 72/76 b3 {} [Hurl Axe 13], Earthcaller 36/54 b3 {} [Stone Spike 13]
+R6.2 thief: play stab -> e57 sc=6.7
+R6.2 thief: play goldenopp sc=6.9
+R6.2 thief: play tcheapshot -> e57 sc=6.4
+R6.2 thief: play th2_knucklebones -> e57 sc=6.2
+R6.2 thief: play pickpocket -> e57 sc=4.9
+R6.2 thief: play cointoss sc=2.4
+R6.2 thief: play tcheapshot -> e57 sc=3.2
+R6.2 tidecaller: play brineshield -> assassin sc=14.6
+R6.2 tidecaller: play undertow -> e57 sc=10.4
+R6.2 tidecaller: play eldritchbite -> e57 sc=8.0
+R6.3 -: STATE thief 41/60 b3 inc21, tidecaller 62/66 b3 inc5 | Granite Sentinel 61/95 b9 {bulwark:30} [Stone Wall ], Pebble Golem 25/25 b3 {c3summon:1} [Huddle ], Dwarf Slayer 68/76 b3 {} [Twin Axes 8], Earthcaller 32/54 b9 {} [Tremor 5]
+R6.3 thief: play th2_luckydodge -> assassin sc=16.7
+R6.3 thief: play precision -> e59 sc=11.2
+R6.3 thief: play evade -> assassin sc=8.2
+R6.3 thief: play th2_knucklebones -> e59 sc=3.9
+R6.3 thief: play cointoss sc=2.4
+R6.3 thief: play tcheapshot -> e59 sc=7.2
+R6.3 tidecaller: play tidaloffering sc=18.5
+R6.3 tidecaller: play undertow -> e59 sc=9.3
+R6.3 tidecaller: play fling -> e59 sc=72.8
+R6.3 tidecaller: play brineshield -> eldritch sc=1.0
+R6.4 -: STATE thief 43/60 b3 inc33, tidecaller 62/66 b3 inc0 | Granite Sentinel 61/95 b17 {} [Slab Smash 13], Dwarf Slayer 68/76 b3 {} [Axe Cleave 17]
+R6.4 thief: play c3_snarepurse -> e58 sc=40.2
+R6.4 thief: play goldenopp sc=7.0
+R6.4 thief: play duckroll -> assassin sc=9.3
+R6.4 thief: play stab -> e58 sc=9.1
+R6.4 thief: play tcheapshot -> e58 sc=3.2
+R6.4 thief: play th2_rabbitsfoot sc=1.7
+R6.4 thief: play pickpocket -> e58 sc=4.9
+R6.4 tidecaller: play endlessbrood sc=22.1
+R6.4 tidecaller: play undertow -> e58 sc=17.1
+R6.4 tidecaller: play brineshield -> assassin sc=14.5
+R6.4 tidecaller: play abyssalward -> assassin sc=4.6
+R6.5 -: STATE thief 43/60 b3 inc18, tidecaller 62/66 b3 inc0 | Granite Sentinel 61/95 b3 {} [Rumble ], Dwarf Slayer 10/76 b3 {} [Twin Axes 8]
+R6.5 thief: play th2_luckydodge -> assassin sc=14.9
+R6.5 thief: play pickpocket -> e58 sc=4.5
+R6.5 thief: play cointoss sc=2.4
+R6.5 thief: play evade -> assassin sc=7.8
+R6.5 tidecaller: play undertow -> e58 sc=48.2
+R6.5 tidecaller: play eldritchbite -> e57 sc=7.6
+R6.6 -: STATE thief 43/60 b3 inc14, tidecaller 62/66 b3 inc0 | Granite Sentinel 25/95 b11 {etaunt:1} [Slab Smash 13]
+R6.6 thief: play c3_snarepurse -> e57 sc=21.4
+R6.6 thief: play precision -> e57 sc=7.6
+R6.6 thief: play duckroll -> assassin sc=7.6
+R6.6 thief: play tcheapshot -> e57 sc=2.2
+R6.6 tidecaller: play undertow -> e57 sc=16.6
+R6.6 tidecaller: play tidaloffering sc=7.3
+R6.6 tidecaller: play brineshield -> eldritch sc=1.5
+R6.6 thief: pick greedystrike
+R6.6 tidecaller: pick spawnbrood
+R7.1 -: STATE thief 43/60 b3 inc13, tidecaller 62/66 b3 inc0 | Dwarf Shieldwall 67/67 b3 {} [Over Here! ], Crystal Golem 65/65 b3 {} [Prism Guard ], Dwarf Slayer 70/70 b3 {} [Axe Cleave 16], Deep Delver Hexer 40/40 b3 {} [Mine Gas ]
+R7.1 thief: play c3_snarepurse -> e73 sc=20.7
+R7.1 thief: play stab -> e74 sc=7.9
+R7.1 thief: play goldenopp sc=6.8
+R7.1 thief: play tcheapshot -> e74 sc=5.8
+R7.1 thief: play greedystrike -> e74 sc=3.8
+R7.1 tidecaller: play undertow -> e74 sc=6.8
+R7.1 tidecaller: play spawnbrood sc=5.6
+R7.2 -: STATE thief 45/60 b3 inc39, tidecaller 62/66 b3 inc4 | Dwarf Shieldwall 46/67 b15 {etaunt:1} [Shield Bash 11], Crystal Golem 65/65 b9 {} [Crystal Shard 13], Dwarf Slayer 66/70 b9 {} [Twin Axes 7], Deep Delver Hexer 40/40 b9 {} [Blasting Splash 7]
+R7.2 thief: play th2_knucklebones -> e74 sc=4.7
+R7.2 thief: play pickpocket -> e74 sc=3.2
+R7.2 thief: play cointoss sc=2.4
+R7.2 thief: play duckroll -> assassin sc=20.0
+R7.2 thief: play tcheapshot -> e74 sc=1.6
+R7.2 thief: play th2_rabbitsfoot sc=1.2
+R7.2 thief: play precision -> e74 sc=2.9
+R7.2 tidecaller: play tidaloffering sc=26.7
+R7.2 tidecaller: play brineshield -> assassin sc=18.3
+R7.2 tidecaller: play undertow -> e74 sc=10.4
+R7.2 tidecaller: play abyssalward -> assassin sc=9.7
+R7.2 tidecaller: play eldritchbite -> e74 sc=6.8
+R7.2 tidecaller: play summonspawn sc=2.8
+R7.3 -: STATE thief 24/60 b3 inc21, tidecaller 60/66 b3 inc14 | Dwarf Shieldwall 24/67 b3 {} [Hammer 10], Crystal Golem 65/65 b3 {} [Refract 7], Dwarf Slayer 66/70 b3 {} [Axe Cleave 16], Deep Delver Hexer 40/40 b3 {} [Mine Gas ]
+R7.3 thief: play pickpocket -> e72 sc=4.5
+R7.3 thief: play tcheapshot -> e72 sc=13.5
+R7.3 thief: play cointoss sc=2.4
+R7.3 thief: play duckroll -> assassin sc=17.6
+R7.3 tidecaller: play brineshield -> assassin sc=24.4
+R7.3 tidecaller: play endlessbrood sc=19.7
+R7.3 tidecaller: play brineshield -> assassin sc=16.0
+R7.4 -: STATE thief 26/60 b3 inc38, tidecaller 53/66 b3 inc8 | Dwarf Shieldwall 24/67 b3 {} [Hammer 10], Crystal Golem 60/65 b3 {} [Refract 7], Dwarf Slayer 62/70 b3 {} [Axe Cleave 16], Deep Delver Hexer 21/40 b3 {} [Pickaxe 11]
+R7.4 thief: play c3_snarepurse -> e73 sc=26.9
+R7.4 thief: play precision -> e72 sc=11.0
+R7.4 thief: play greedystrike -> e72 sc=6.5
+R7.4 thief: play tcheapshot -> e72 sc=4.2
+R7.4 thief: play th2_rabbitsfoot sc=1.2
+R7.4 thief: play th2_knucklebones -> e72 sc=40.8
+R7.4 tidecaller: play tidaloffering sc=50.4
+R7.4 tidecaller: play abyssalward -> assassin sc=22.7
+R7.4 tidecaller: play abyssalward -> assassin sc=16.4
+R7.4 tidecaller: play spawnbrood sc=4.4
+R7.4 tidecaller: play undertow -> e74 sc=14.9
+R7.5 -: STATE thief 18/60 b3 inc0, tidecaller 50/66 b3 inc9 | Dwarf Shieldwall 5/67 b3 {} [Hammer 10], Crystal Golem 55/65 b3 {} [Harden ], Dwarf Slayer 51/70 b3 {} [Battle Shout ]
+R7.5 thief: play stab -> e74 sc=39.3
+R7.5 thief: play th2_rabbitsfoot sc=1.2
+R7.5 thief: play precision -> e73 sc=10.8
+R7.5 tidecaller: play undertow -> e73 sc=21.7
+R7.5 tidecaller: play eldritchbite -> e73 sc=9.0
+R7.5 tidecaller: play fling -> e73 sc=18.6
+R7.6 -: STATE thief 18/60 b3 inc12, tidecaller 50/66 b3 inc0 | Crystal Golem 42/65 b12 {} [Crystal Shard 13]
+R7.6 thief: play duckroll -> assassin sc=17.1
+R7.6 thief: play greedystrike -> e75 sc=3.3
+R7.6 thief: play cointoss sc=2.4
+R7.6 thief: play c3_snarepurse -> e75 sc=27.1
+R7.6 tidecaller: play undertow -> e75 sc=9.1
+R7.6 tidecaller: play spawnbrood sc=5.6
+R7.6 tidecaller: play tidaloffering sc=6.8
+R7.7 -: STATE thief 18/60 b3 inc7, tidecaller 50/66 b3 inc4 | Crystal Golem 29/65 b3 {} [Refract 7]
+R7.7 thief: play th2_luckydodge -> assassin sc=14.3
+R7.7 thief: play th2_knucklebones -> e75 sc=2.5
+R7.7 thief: play pickpocket -> e75 sc=2.4
+R7.7 tidecaller: play spawnbrood sc=6.1
+R7.7 tidecaller: play eldritchbite -> e75 sc=6.0
+R7.8 -: STATE thief 18/60 b3 inc4, tidecaller 49/66 b3 inc7 | Crystal Golem 4/65 b3 {} [Refract 7]
+R7.8 thief: play precision -> e75 sc=294.0
+R7.8 thief: pick shadowinvest
+R7.8 tidecaller: pick riptide
+R8.8 -: event anomaly n1 buttons 1 phase event
+R8.8 -: event anomaly n2 buttons 66 phase event
+R8.8 -: event anomaly n3 buttons 66 phase event
+R8.8 -: event anomaly n4 buttons 65 phase event
+R8.8 -: event anomaly n5 buttons 65 phase event
+R8.8 -: event anomaly n6 buttons 65 phase event
+R8.8 -: event anomaly n7 buttons 65 phase event
+R8.8 -: event anomaly n8 buttons 49 phase event
+R8.8 -: event anomaly n9 buttons 49 phase event
+R8.8 -: event anomaly n10 buttons 49 phase event
+R8.8 -: event anomaly n11 buttons 49 phase event
+R8.8 -: event anomaly n12 buttons 48 phase event
+R8.8 -: event anomaly n13 buttons 48 phase event
+R8.8 -: event anomaly n14 buttons 48 phase event
+R8.8 -: event anomaly n15 buttons 48 phase event
+R8.8 -: event anomaly n16 buttons 31 phase event
+R8.8 -: event anomaly n17 buttons 30 phase event
+R8.8 -: event anomaly n18 buttons 30 phase event
+R8.8 -: event anomaly n19 buttons 30 phase event
+R8.8 -: event anomaly n20 buttons 29 phase event
+R8.8 -: event anomaly n21 buttons 29 phase event
+R8.8 -: event anomaly n22 buttons 29 phase event
+R8.8 -: event anomaly n23 buttons 28 phase event
+R8.8 -: event anomaly n24 buttons 27 phase event
+R8.8 -: event anomaly n25 buttons 26 phase event
+R8.8 -: event anomaly n26 buttons 25 phase event
+R8.8 -: event anomaly n27 buttons 25 phase event
+R8.8 -: event anomaly n28 buttons 24 phase event
+R8.8 -: event anomaly n29 buttons 24 phase event
+R8.8 -: event anomaly n30 buttons 24 phase event
+R8.8 -: event anomaly n31 buttons 24 phase event
+R8.8 -: event anomaly n32 buttons 24 phase event
+R8.8 -: event anomaly n33 buttons 24 phase event
+R8.8 -: event anomaly n34 buttons 24 phase event
+R8.8 -: event anomaly n35 buttons 23 phase event
+R8.8 -: event anomaly n36 buttons 23 phase event
+R8.8 -: event anomaly n37 buttons 22 phase event
+R8.8 -: event anomaly n38 buttons 21 phase event
+R8.8 -: event anomaly n39 buttons 21 phase event
+R8.8 -: event anomaly n40 buttons 21 phase event
+R10.1 -: STATE thief 18/60 b3 inc0, tidecaller 49/66 b3 inc17 | Vaelor, the Aegis Colossus 350/350 b3 {} [Raise Aegis 17]
+R10.1 thief: play th2_luckydodge -> eldritch sc=10.6
+R10.1 thief: play duckroll -> eldritch sc=6.9
+R10.1 thief: play cointoss sc=2.4
+R10.1 thief: play tcheapshot -> e96 sc=2.3
+R10.1 thief: play greedystrike -> e96 sc=2.7
+R10.1 tidecaller: play endlessbrood sc=6.2
+R10.2 -: STATE thief 18/60 b3 inc0, tidecaller 49/66 b3 inc0 | Vaelor, the Aegis Colossus 331/350 b3 aegis[25,25,25] {aegis:25} [Charging (1/2) ]
+R10.2 thief: play goldsack -> e96 sc=5.2
+R10.2 thief: play pickpocket -> e96 sc=3.1
+R10.2 tidecaller: play undertow -> e96 sc=8.8
+R10.2 tidecaller: play summonspawn sc=4.5
+R10.3 -: STATE thief 18/60 b3 inc83, tidecaller 49/66 b3 inc42 | Vaelor, the Aegis Colossus 331/350 b3 aegis[13,25,25] {aegis:13 charging:1} [Annihilation Beam 83]
+R10.3 thief: play precision -> e96 sc=25.8
+R10.3 thief: play tcheapshot -> e96 sc=46.4
+R10.3 thief: play evade -> eldritch sc=15.9
+R10.3 thief: play vanish sc=2.6
+R10.3 tidecaller: play tidaloffering sc=22.2
+R10.3 tidecaller: play riptide sc=22.3
+R10.3 tidecaller: play abyssalward -> eldritch sc=14.8
+R10.3 tidecaller: play abyssalward -> eldritch sc=9.9
+R10.3 tidecaller: play summonguardian sc=1.6
+R10.4 -: STATE thief DEAD, tidecaller 42/66 b9 inc46 | Vaelor, the Aegis Colossus 331/350 b3 aegis[1,25] {aegis:1} [Shield Bash 21]
+R10.4 tidecaller: play tidaloffering sc=26.8
+R10.4 tidecaller: play endlessbrood sc=12.6
+R10.5 -: STATE thief DEAD, tidecaller 9/66 b3 inc19 | Vaelor, the Aegis Colossus 331/350 b3 aegis[1] {aegis:1} [Raise Aegis 17]
+R10.5 tidecaller: play undertow -> e96 sc=124.5
+R10.5 tidecaller: play brineshield -> eldritch sc=1.5
+R10.6 -: STATE thief DEAD, tidecaller 9/66 b3 inc0 | Vaelor, the Aegis Colossus 276/350 b3 {vulnerable:1} [Charging (1/2) ]
+R10.6 tidecaller: play riptide sc=24.4
+R10.7 -: STATE thief DEAD, tidecaller 9/66 b3 inc0 | Vaelor, the Aegis Colossus 209/350 b3 {charging:1} [Annihilation Beam 58]
+R10.7 tidecaller: play eldritchbite -> e96 sc=9.1
+R10.7 tidecaller: play tidaloffering sc=6.9
+R10.7 tidecaller: play spawnbrood sc=6.1
+R10.7 tidecaller: play fling -> e96 sc=4.2
+R10.7 tidecaller: play summonspawn sc=4.0
+R10.8 -: STATE thief DEAD, tidecaller 9/66 b3 inc50 | Vaelor, the Aegis Colossus 175/350 b3 {vulnerable:1} [Shield Bash 21]
+R10.8 tidecaller: play riptide sc=24.4
+R10.8 tidecaller: play abyssalward -> eldritch sc=1.2

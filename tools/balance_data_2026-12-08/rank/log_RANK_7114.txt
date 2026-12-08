@@ -1,0 +1,123 @@
+R1.1 -: STATE gladiator 70/70 b0 inc8, dreamweaver 66/66 b0 inc10 | Smog Weaver 27/27 {} [Soot Splash 4], Tesla Coil 27/27 {} [Arc Storm 4]
+R1.1 gladiator: play gshieldup sc=10.2
+R1.1 gladiator: play gcounterattack -> e22 sc=15.8
+R1.1 gladiator: play gcounterattack -> e22 sc=34.4
+R1.1 dreamweaver: play dreamseed sc=2.5
+R1.1 dreamweaver: play dw2_afterimage -> e21 sc=3.8
+R1.1 dreamweaver: play pillowfort -> knight sc=6.7
+R1.1 dreamweaver: play abyssalward -> knight sc=0.4
+R1.2 -: STATE gladiator 70/70 b0 inc0, dreamweaver 63/66 b0 inc0 | Tesla Coil 24/27 {dream:4} [Capacitor ]
+R1.2 gladiator: play gshieldbash -> e21 sc=7.8
+R1.2 gladiator: play gcrowdfav sc=7.6
+R1.2 gladiator: play gquickjab -> e21 sc=1.7
+R1.2 dreamweaver: play dw2_afterimage -> e21 sc=258.2
+R1.2 gladiator: pick gperfectdef
+R1.2 dreamweaver: pick fadeout
+R2.2 -: event tram n1 buttons 3 phase event
+R3.2 -: event forge n1 buttons 1 phase event
+R3.2 -: event forge n2 buttons 23 phase event
+R3.2 -: event forge n3 buttons 23 phase event
+R3.2 -: event forge n4 buttons 22 phase event
+R3.2 -: event forge n5 buttons 22 phase event
+R3.2 -: event forge n6 buttons 21 phase event
+R3.2 -: event forge n7 buttons 21 phase event
+R3.2 -: event forge n8 buttons 21 phase event
+R3.2 -: event forge n9 buttons 21 phase event
+R3.2 -: event forge n10 buttons 18 phase event
+R3.2 -: event forge n11 buttons 17 phase event
+R3.2 -: event forge n12 buttons 17 phase event
+R3.2 -: event forge n13 buttons 17 phase event
+R3.2 -: event forge n14 buttons 17 phase event
+R3.2 -: event forge n15 buttons 16 phase event
+R3.2 -: event forge n16 buttons 15 phase event
+R3.2 -: event forge n17 buttons 15 phase event
+R3.2 -: event forge n18 buttons 14 phase event
+R3.2 -: event forge n19 buttons 13 phase event
+R3.2 -: event forge n20 buttons 13 phase event
+R3.2 -: event forge n21 buttons 12 phase event
+R3.2 -: event forge n22 buttons 12 phase event
+R3.2 -: event forge n23 buttons 11 phase event
+R3.2 -: event forge n24 buttons 10 phase event
+R3.2 -: event forge n25 buttons 10 phase event
+R3.2 -: event forge n26 buttons 10 phase event
+R3.2 -: event forge n27 buttons 10 phase event
+R3.2 -: event forge n28 buttons 7 phase event
+R3.2 -: event forge n29 buttons 7 phase event
+R3.2 -: event forge n30 buttons 5 phase event
+R3.2 -: event forge n31 buttons 4 phase event
+R3.2 -: event forge n32 buttons 4 phase event
+R3.2 -: event forge n33 buttons 4 phase event
+R3.2 -: event forge n34 buttons 3 phase event
+R3.2 -: event forge n35 buttons 3 phase event
+R3.2 -: event forge n36 buttons 2 phase event
+R3.2 -: event forge n37 buttons 1 phase event
+R3.2 -: event forge n38 buttons 0 phase event
+R3.2 -: event fallback {"t":"evclick","k":"leave"} pend null
+R5.1 -: STATE gladiator 70/70 b0 inc14, dreamweaver 66/66 b0 inc14 | Tick 103/103 {inSync:1} [Pincer 14], Tock 103/103 {inSync:1} [Pincer 14]
+R5.1 gladiator: play gperfectdef sc=26.0
+R5.1 dreamweaver: play whispers -> e30 sc=12.6
+R5.1 dreamweaver: play eldritchbite -> e30 sc=8.1
+R5.1 dreamweaver: play abyssalward -> knight sc=0.4
+R5.2 -: STATE gladiator 70/70 b0 inc22, dreamweaver 52/66 b0 inc12 | Tick 88/103 {inSync:1 dream:3} [Crossfire 11], Tock 100/103 {inSync:1 dream:2} [Crossfire 11]
+R5.2 gladiator: play gcounterattack -> e30 sc=19.7
+R5.2 gladiator: play gquickjab -> e31 sc=5.7
+R5.2 gladiator: play gdefstance sc=2.6
+R5.2 gladiator: play gshieldup sc=12.6
+R5.2 gladiator: play gshieldup sc=11.4
+R5.2 dreamweaver: play realitybleeds -> e31 sc=24.9
+R5.2 dreamweaver: play fadeout -> e30 sc=10.3
+R5.2 dreamweaver: play dw2_hazyshelter -> eldritch sc=4.4
+R5.3 -: STATE gladiator 70/70 b0 inc0, dreamweaver 48/66 b0 inc0 | Tick 57/103 {inSync:1 weak:1} [Mainspring ], Tock 82/103 {inSync:1 dream:4} [Mainspring ]
+R5.3 gladiator: play gperfectdef sc=10.3
+R5.3 dreamweaver: play dreamseed sc=5.4
+R5.3 dreamweaver: play dw2_afterimage -> e30 sc=3.8
+R5.4 -: STATE gladiator 70/70 b0 inc19, dreamweaver 48/66 b0 inc15 | Tick 54/103 b14 {inSync:1 dream:3 tempo:1} [Pincer 14], Tock 82/103 b14 {inSync:1 dream:6 tempo:1} [Pincer 14]
+R5.4 gladiator: play gcounterattack -> e30 sc=13.2
+R5.4 gladiator: play gcounterattack -> e30 sc=11.5
+R5.4 gladiator: play gquickjab -> e30 sc=5.7
+R5.4 gladiator: play gshieldup sc=0.8
+R5.4 gladiator: play gshieldup sc=12.1
+R5.4 dreamweaver: play fadeout -> e30 sc=21.4
+R5.4 dreamweaver: play realitybleeds -> e31 sc=13.7
+R5.4 dreamweaver: play whispers -> e30 sc=11.5
+R5.4 dreamweaver: play abyssalward -> eldritch sc=8.4
+R5.4 dreamweaver: play dw2_afterimage -> e30 sc=4.7
+R5.5 -: STATE gladiator 66/70 b0 inc24, dreamweaver 39/66 b0 inc13 | Tick 2/103 {inSync:1 weak:2 tempo:1 dream:3} [Crossfire 11], Tock 76/103 {inSync:1 dream:9 tempo:1} [Crossfire 11]
+R5.5 gladiator: play gcounterattack -> e30 sc=54.1
+R5.5 gladiator: play gshieldup sc=12.5
+R5.5 gladiator: play gcounterattack -> e31 sc=13.0
+R5.5 gladiator: play gshieldbash -> e31 sc=15.3
+R5.5 gladiator: play buddy28 -> e31 sc=6.0
+R5.5 gladiator: play gquickjab -> e31 sc=9.3
+R5.5 dreamweaver: play eldritchbite -> e31 sc=319.0
+R5.5 gladiator: pick gchampstrike
+R5.5 dreamweaver: pick dreamshard
+R6.5 -: event arena n1 buttons 3 phase event
+R6.1 -: STATE gladiator 66/70 b0 inc0, dreamweaver 39/66 b0 inc14 | The Steam Dreadnought 284/284 {} [Grind 13]
+R6.1 gladiator: play gchampstrike -> e38 sc=23.2
+R6.1 gladiator: play gperfectdef sc=6.9
+R6.1 dreamweaver: play realitybleeds -> e38 sc=6.9
+R6.1 dreamweaver: play abyssalward -> knight sc=0.4
+R6.2 -: STATE gladiator 66/70 b0 inc19, dreamweaver 25/66 b0 inc10 | The Steam Dreadnought 252/284 b26 {} [Piston Punch 15]
+R6.2 dreamweaver: play eldritchbite -> e38 sc=7.0
+R6.2 dreamweaver: play whispers -> e38 sc=5.3
+R6.2 dreamweaver: play dreamseed sc=21.5
+R6.2 dreamweaver: play dw2_afterimage -> e38 sc=1.7
+R6.3 -: STATE gladiator 51/70 b0 inc27, dreamweaver 17/66 b0 inc0 | The Steam Dreadnought 252/284 {dream:5} [Steamroll 26]
+R6.3 gladiator: play gchampstrike -> e38 sc=21.4
+R6.3 gladiator: play gcounterattack -> e38 sc=11.4
+R6.3 gladiator: play gcrowdfav sc=7.6
+R6.3 gladiator: play gquickjab -> e38 sc=3.7
+R6.3 gladiator: play gdefstance sc=2.2
+R6.3 dreamweaver: play dreamshard -> e38 sc=36.3
+R6.3 dreamweaver: play eldritchbite -> e38 sc=9.0
+R6.3 dreamweaver: play dw2_afterimage -> e38 sc=3.2
+R6.4 -: STATE gladiator 17/70 b0 inc37, dreamweaver 17/66 b0 inc37 | The Steam Dreadnought 133/284 {} [Full Steam! 23]
+R6.4 gladiator: play gcounterattack -> e38 sc=11.2
+R6.4 gladiator: play buddy28 -> e38 sc=7.7
+R6.4 gladiator: play gcounterattack -> e38 sc=12.0
+R6.4 gladiator: play gperfectdef sc=3.4
+R6.4 dreamweaver: play whispers -> e38 sc=9.7
+R6.4 dreamweaver: play dreamseed sc=27.8
+R6.4 dreamweaver: play pillowfort -> knight sc=11.2
+R6.4 dreamweaver: play dw2_afterimage -> e38 sc=3.6

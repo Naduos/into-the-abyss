@@ -1,0 +1,218 @@
+R1.1 -: STATE templar 70/70 b0 inc5, rift 62/62 b0 inc3 | Bone Bulwark 44/44 {} [Rattle ], Moaning Wraith 22/22 {} [Chilling Splash 4]
+R1.1 templar: play shieldfaith sc=9.2
+R1.1 templar: play pholystrike -> e22 sc=6.5
+R1.1 templar: play smite -> e22 sc=4.3
+R1.1 templar: play tauntpresence sc=2.8
+R1.1 rift: play ra_waystone -> knight sc=12.0
+R1.1 rift: play ra_riftshot -> e22 sc=12.2
+R1.1 rift: play ar_crouch -> ranger sc=4.3
+R1.1 rift: play ra_runeforge sc=4.2
+R1.2 -: STATE templar 70/70 b0 inc0, rift 62/62 b0 inc9 | Bone Bulwark 24/44 b3 {etaunt:1} [Brace ], Moaning Wraith 18/22 {} [Soul Touch 8]
+R1.2 templar: play retribution sc=11.6
+R1.2 templar: play protectweak -> ranger sc=11.4
+R1.2 templar: play blessedarmor sc=6.0
+R1.2 templar: play pholystrike -> e22 sc=2.4
+R1.2 templar: play playonhands -> knight sc=1.9
+R1.2 rift: play ra_riftshot -> e22 sc=8.8
+R1.2 rift: play ra_shardvolley sc=7.9
+R1.2 rift: play ar_loosearrow -> e22 sc=3.5
+R1.2 rift: play ra_shardfall -> e22 sc=2.0
+R1.3 -: STATE templar 70/70 b0 inc3, rift 62/62 b0 inc5 | Bone Bulwark 5/44 b6 {bulwark:25} [Shield Wall ], Moaning Wraith 15/22 {} [Chilling Splash 4]
+R1.3 templar: play protectweak -> ranger sc=10.1
+R1.3 templar: play pholystrike -> e21 sc=6.5
+R1.3 templar: play shieldfaith sc=5.0
+R1.3 templar: play smite -> e21 sc=4.3
+R1.3 templar: play playonhands -> knight sc=1.9
+R1.3 rift: play ra_waystone -> knight sc=9.5
+R1.3 rift: play ra_riftshot -> e22 sc=9.2
+R1.3 rift: play ra_shardvolley sc=7.4
+R1.3 rift: play ra_crystalward sc=0.6
+R1.4 -: STATE templar 70/70 b0 inc0, rift 62/62 b0 inc19 | Bone Bulwark 3/44 b12 {} [Rusty Slash 7], Moaning Wraith 7/22 {} [Soul Touch 8]
+R1.4 templar: play pholystrike -> e21 sc=41.9
+R1.4 templar: play tauntpresence sc=11.8
+R1.4 templar: play retribution sc=11.3
+R1.4 templar: play blessedarmor sc=10.0
+R1.4 rift: play ra_riftshot -> e22 sc=4.9
+R1.4 rift: play ar_loosearrow -> e22 sc=4.5
+R1.4 rift: play ra_shardvolley sc=272.9
+R1.4 templar: pick blessedarmor
+R1.4 rift: pick ra_mirrorshard
+R2.1 -: STATE templar 70/70 b0 inc29, rift 62/62 b0 inc7 | Skeleton Archer 33/33 {} [Piercing Shot 11], Banshee 30/30 {} [Spectral Lance 14]
+R2.1 templar: play blessedarmor sc=18.6
+R2.1 templar: play blessedarmor sc=17.8
+R2.1 templar: play protectweak -> knight sc=11.8
+R2.1 templar: play pholystrike -> e28 sc=7.4
+R2.1 templar: play pholystrike -> e29 sc=5.3
+R2.1 rift: play ra_waystone -> knight sc=18.0
+R2.1 rift: play ra_riftshot -> e29 sc=12.2
+R2.1 rift: play ar_crouch -> ranger sc=7.4
+R2.1 rift: play ar_loosearrow -> e28 sc=6.2
+R2.1 rift: play ra_runeforge sc=4.2
+R2.2 -: STATE templar 69/70 b0 inc9, rift 61/62 b0 inc8 | Skeleton Archer 6/33 {} [Arrow Rain 3], Banshee 4/30 {} [Shriek 5]
+R2.2 templar: play smite -> e29 sc=16.8
+R2.2 templar: play retribution sc=12.6
+R2.2 templar: play tauntpresence sc=6.1
+R2.2 templar: play playonhands -> ranger sc=2.9
+R2.2 rift: play ra_riftshot -> e28 sc=29.1
+R2.2 rift: play ra_shardvolley sc=5.3
+R2.2 rift: play ra_shardfall -> e29 sc=264.9
+R2.2 templar: pick holyreversal
+R2.2 rift: pick ra_rifthook
+R3.2 -: event ferry n1 buttons 2 phase event
+R3.2 -: event ferry n2 buttons 2 phase event
+R3.2 -: event ferry n3 buttons 2 phase event
+R3.2 -: event ferry n4 buttons 2 phase event
+R3.2 -: event ferry n5 buttons 2 phase event
+R3.2 -: event ferry n6 buttons 1 phase event
+R3.2 -: event ferry n7 buttons 0 phase event
+R3.2 -: event fallback {"t":"evclick","k":"leave"} pend {}
+R4.1 -: STATE templar 69/70 b0 inc7, rift 62/62 b0 inc21 | Rotting Crossbowman 48/48 {} [Heavy Bolt 15], Plague Nurse 43/43 {} [Bile Splash 6]
+R4.1 templar: play blessedarmor sc=16.3
+R4.1 templar: play holyreversal -> e36 sc=8.0
+R4.1 templar: play smite -> e36 sc=4.3
+R4.1 templar: play playonhands -> knight sc=2.9
+R4.1 rift: play ra_rifthook -> e36 sc=8.6
+R4.1 rift: play ra_shardvolley -> e36 sc=8.4
+R4.1 rift: play ra_crystalward sc=6.9
+R4.1 rift: play ar_loosearrow -> e36 sc=6.2
+R4.1 rift: play ra_runeforge sc=4.2
+R4.2 -: STATE templar 70/70 b0 inc18, rift 47/62 b0 inc10 | Rotting Crossbowman 3/48 {} [Heavy Bolt 15], Plague Nurse 41/43 {} [Foul Tonic ]
+R4.2 templar: play pholystrike -> e36 sc=52.7
+R4.2 templar: play retribution sc=12.5
+R4.2 templar: play blessedarmor sc=6.0
+R4.2 templar: play protectweak -> ranger sc=4.2
+R4.2 templar: play shieldfaith sc=1.0
+R4.2 rift: play ra_waystone -> knight sc=12.5
+R4.2 rift: play ra_riftshot -> e36 sc=12.2
+R4.2 rift: play ra_shardfall -> e36 sc=18.9
+R4.3 -: STATE templar 69/70 b0 inc4, rift 46/62 b0 inc7 | Plague Nurse 43/43 {} [Bile Splash 6]
+R4.3 templar: play blessedarmor sc=13.2
+R4.3 templar: play pholystrike -> e35 sc=8.6
+R4.3 templar: play holyreversal -> e35 sc=6.8
+R4.3 templar: play retribution sc=10.4
+R4.3 rift: play ra_waystone -> ranger sc=14.2
+R4.3 rift: play ra_riftshot -> e35 sc=12.7
+R4.3 rift: play ra_mirrorshard sc=5.8
+R4.3 rift: play ra_shardvolley -> e35 sc=10.3
+R4.3 rift: play ra_shardfall -> e35 sc=274.9
+R4.3 templar: pick shieldfaithful
+R4.3 rift: pick ra_displace
+R5.1 -: STATE templar 69/70 b0 inc0, rift 46/62 b0 inc0 | Grave Warden 72/72 {} [Groan ], Lich King 174/174 {} [Curse of Ages ], Phylactery 43/43 {} [Holding the soul ]
+R5.1 templar: play playonhands -> ranger sc=10.4
+R5.1 templar: play blessedarmor sc=7.2
+R5.1 templar: play shieldfaith sc=1.0
+R5.1 templar: play tauntpresence sc=3.0
+R5.1 rift: play ra_riftshot -> e43 sc=10.3
+R5.1 rift: play ra_displace -> e43 sc=7.5
+R5.1 rift: play ra_runeforge sc=2.3
+R5.1 rift: play ra_measure sc=0.6
+R5.2 -: STATE templar 69/70 b0 inc20, rift 52/62 b0 inc10 | Lich King 174/174 b5 {} [Soul Burst 20], Grave Warden 55/72 {vulnerable:1} [Tombstone Guard ], Phylactery 34/43 {} [Holding the soul ]
+R5.2 templar: play holyreversal -> e43 sc=19.2
+R5.2 templar: play blessedarmor sc=16.5
+R5.2 templar: play shieldfaith sc=12.8
+R5.2 templar: play protectweak -> ranger sc=12.6
+R5.2 rift: play ra_rifthook -> e42 sc=30.5
+R5.2 rift: play ra_waystone -> knight sc=14.4
+R5.2 rift: play ra_shardvolley -> e42 sc=12.8
+R5.2 rift: play ra_shardfall -> e42 sc=2.5
+R5.2 rift: play ar_crouch -> ranger sc=0.5
+R5.3 -: STATE templar 69/70 b0 inc24, rift 52/62 b0 inc13 | Lich King 140/174 {} [Frost Nova 13], Grave Warden 36/72 b9 {bulwark:20} [Grave Slam 11], Phylactery 34/43 {} [Holding the soul ]
+R5.3 templar: play shieldfaith sc=15.5
+R5.3 templar: play protectweak -> ranger sc=14.3
+R5.3 templar: play pholystrike -> e42 sc=7.4
+R5.3 templar: play pholystrike -> e42 sc=5.3
+R5.3 templar: play smite -> e42 sc=4.3
+R5.3 rift: play ra_riftshot -> e42 sc=10.8
+R5.3 rift: play ra_shardvolley -> e42 sc=8.9
+R5.3 rift: play ar_loosearrow -> e42 sc=6.0
+R5.3 rift: play ra_measure sc=0.7
+R5.3 rift: play ra_mirrorshard sc=20.0
+R5.3 rift: play ra_shardfall -> e42 sc=6.8
+R5.4 -: STATE templar 67/70 b0 inc0, rift 52/62 b0 inc0 | Lich King 87/174 {} [Curse of Ages ], Grave Warden 32/72 {} [Tombstone Guard ], Phylactery 34/43 {} [Holding the soul ]
+R5.4 templar: play blessedarmor sc=7.2
+R5.4 templar: play shieldfaith sc=2.2
+R5.4 rift: play ra_riftshot -> e42 sc=8.8
+R5.4 rift: play ra_displace -> e42 sc=8.0
+R5.4 rift: play ra_rifthook -> e42 sc=8.1
+R5.5 -: STATE templar 67/70 b0 inc20, rift 49/62 b0 inc15 | Lich King 74/174 b16 {weak:1 vulnerable:3} [Soul Burst 20], Grave Warden 32/72 b9 {bulwark:20} [Grave Slam 11], Phylactery 34/43 {} [Holding the soul ]
+R5.5 templar: play shieldfaithful sc=31.6
+R5.5 templar: play holyreversal -> e42 sc=15.0
+R5.5 templar: play retribution sc=12.6
+R5.5 templar: play playonhands -> ranger sc=10.7
+R5.5 templar: play shieldfaith sc=7.1
+R5.5 rift: play ra_waystone -> ranger sc=13.3
+R5.5 rift: play ra_riftshot -> e42 sc=14.7
+R5.5 rift: play ar_crouch -> ranger sc=5.3
+R5.6 -: STATE templar 67/70 b0 inc26, rift 53/62 b0 inc14 | Lich King 47/174 {vulnerable:2} [Frost Nova 13], Grave Warden 21/72 {} [Grave Slam 11], Phylactery 34/43 {} [Holding the soul ]
+R5.6 templar: play blessedarmor sc=19.1
+R5.6 templar: play smite -> e42 sc=12.5
+R5.6 templar: play pholystrike -> e42 sc=11.6
+R5.6 templar: play tauntpresence sc=5.3
+R5.6 rift: play ra_shardfall -> e42 sc=14.7
+R5.6 rift: play ra_riftshot -> e42 sc=12.8
+R5.6 rift: play ra_crystalward sc=10.5
+R5.6 rift: play ra_measure sc=0.7
+R5.6 rift: play ra_shardvolley -> e42 sc=34.7
+R5.7 -: STATE templar 62/70 b0 inc0, rift 53/62 b6 inc0 | Lich King 46/174 {} [Curse of Ages ], Grave Warden 14/72 {} [Tombstone Guard ], Phylactery 29/43 {} [Holding the soul ]
+R5.7 templar: play pholystrike -> e42 sc=7.0
+R5.7 templar: play shieldfaith sc=2.2
+R5.7 templar: play protectweak -> knight sc=2.1
+R5.7 rift: play ra_waystone -> knight sc=12.5
+R5.7 rift: play ra_riftshot -> e42 sc=10.8
+R5.7 rift: play ra_rifthook -> e42 sc=7.6
+R5.7 rift: play ra_displace -> e42 sc=8.0
+R5.7 rift: play ar_loosearrow -> e42 sc=9.9
+R5.8 -: STATE templar 62/70 b0 inc16, rift 53/62 b0 inc8 | Grave Warden 14/72 b9 {bulwark:20} [Tombstone Guard ], Lich King 15/174 b16 {weak:2 vulnerable:4} [Soul Burst 20], Phylactery 29/43 {} [Holding the soul ]
+R5.8 templar: play blessedarmor sc=18.5
+R5.8 templar: play holyreversal -> e42 sc=16.4
+R5.8 templar: play shieldfaith sc=14.4
+R5.8 templar: play retribution sc=11.6
+R5.8 rift: play ra_riftshot -> e42 sc=29.3
+R5.8 rift: play ar_crouch -> knight sc=1.0
+R5.8 rift: play ra_measure sc=0.7
+R5.8 rift: play ra_shardfall -> e44 sc=2.4
+R5.9 -: STATE templar 62/70 b0 inc24, rift 53/62 b0 inc16 | Grave Warden 14/72 b9 {bulwark:20} [Rotten Claw 7], Lich King 53/174 {} [Frost Nova 13], Phylactery 24/43 {} [Holding the soul ]
+R5.9 templar: play blessedarmor sc=19.5
+R5.9 templar: play shieldfaith sc=16.0
+R5.9 templar: play protectweak -> ranger sc=15.1
+R5.9 templar: play pholystrike -> e42 sc=8.6
+R5.9 rift: play ra_crystalward sc=10.1
+R5.9 rift: play ra_shardvolley -> e42 sc=10.8
+R5.10 -: STATE templar 58/70 b0 inc10, rift 41/62 b0 inc0 | Grave Warden 5/72 {} [Rotten Claw 7], Lich King 28/174 {} [Curse of Ages ], Phylactery 24/43 {} [Holding the soul ]
+R5.10 templar: play shieldfaithful sc=17.3
+R5.10 rift: play ra_waystone -> knight sc=12.5
+R5.10 rift: play ra_riftshot -> e42 sc=10.7
+R5.10 rift: play ar_loosearrow -> e43 sc=4.0
+R5.10 rift: play ar_crouch -> knight sc=1.0
+R5.11 -: STATE templar 57/70 b0 inc41, rift 41/62 b0 inc13 | Grave Warden 22/72 {} [Grave Slam 11], Lich King 23/174 b16 {} [Soul Burst 20], Phylactery 24/43 {} [Holding the soul ]
+R5.11 templar: play shieldfaith sc=27.3
+R5.11 templar: play playonhands -> knight sc=16.7
+R5.11 templar: play tauntpresence sc=9.1
+R5.11 templar: play pholystrike -> e43 sc=7.0
+R5.11 rift: play ra_shardfall -> e43 sc=15.2
+R5.11 rift: play ra_riftshot -> e43 sc=10.8
+R5.11 rift: play ra_measure sc=0.7
+R5.11 rift: play ra_displace -> e43 sc=6.1
+R5.12 -: STATE templar 35/70 b0 inc17, rift 26/62 b0 inc17 | Lich King 17/174 {} [Frost Nova 13], Phylactery 20/43 {} [Holding the soul ]
+R5.12 templar: play holyreversal -> e42 sc=75.0
+R5.12 templar: play protectweak -> ranger sc=33.2
+R5.12 templar: play blessedarmor sc=25.7
+R5.12 templar: play retribution sc=14.0
+R5.12 rift: play ra_rifthook -> e42 sc=72.0
+R5.12 rift: play ra_shardfall -> e44 sc=4.2
+R5.13 -: STATE templar 35/70 b0 inc0, rift 26/62 b0 inc0 | Lich King 53/174 {weak:2 vulnerable:2} [Curse of Ages ], Phylactery 15/43 {} [Holding the soul ]
+R5.13 templar: play pholystrike -> e42 sc=12.1
+R5.13 templar: play blessedarmor sc=7.7
+R5.13 templar: play shieldfaithful sc=3.3
+R5.13 rift: play ra_riftshot -> e42 sc=12.8
+R5.13 rift: play ra_waystone -> knight sc=14.4
+R5.13 rift: play ra_measure sc=0.7
+R5.13 rift: play ra_displace -> e42 sc=6.1
+R5.14 -: STATE templar 35/70 b0 inc19, rift 26/62 b0 inc10 | Phylactery 15/43 {} [Holding the soul ], Lich King 32/174 b16 {weak:1 vulnerable:3} [Soul Burst 20]
+R5.14 rift: play ra_riftshot -> e42 sc=10.1
+R5.14 rift: play ra_shardvolley -> e42 sc=8.8
+R5.15 -: STATE templar 1/70 b0 inc18, rift 7/62 b0 inc18 | Phylactery 15/43 {} [Holding the soul ], Lich King 30/174 {vulnerable:2} [Frost Nova 13]
+R5.15 templar: play retribution sc=13.1
+R5.15 templar: play tauntpresence sc=3.4
+R5.15 rift: play ar_crouch -> ranger sc=15.9
+R5.15 rift: play ar_loosearrow -> e42 sc=9.9

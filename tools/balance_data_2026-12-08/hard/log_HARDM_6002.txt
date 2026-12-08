@@ -1,0 +1,561 @@
+R1.1 -: STATE stormweaver 62/62 b0 inc21, druid 68/68 b0 inc0 | Ghoul Ravager 53/53 {} [Rend 11], Grave Hexer 28/28 {} [Hex Bolt 7]
+R1.1 stormweaver: play sw_sparkscreen -> ranger sc=11.1
+R1.1 stormweaver: play sw_rainshield -> ranger sc=9.9
+R1.1 stormweaver: play sw_crackleshot -> e21 sc=11.3
+R1.1 stormweaver: play sw_galeshot -> e21 sc=5.1
+R1.1 stormweaver: play sw_gust sc=3.1
+R1.1 stormweaver: play sw_chainvolley -> e21 sc=10.8
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 stormweaver: play sparkarrow sc=2.6
+R1.1 druid: play sp_wolf -> e21 sc=24.0
+R1.1 druid: play arcanepulse -> e21 sc=11.1
+R1.2 -: STATE stormweaver 53/62 b0 inc20, druid 68/68 b0 inc0 | Ghoul Ravager 9/53 {} [Frenzy 5], Grave Hexer 21/28 {} [Hex Bolt 7]
+R1.2 stormweaver: play sw_sparkscreen -> ranger sc=12.0
+R1.2 stormweaver: play ar_crouch -> ranger sc=9.1
+R1.2 stormweaver: play ar_crouch -> ranger sc=12.1
+R1.2 stormweaver: play sw_crackleshot -> e21 sc=7.7
+R1.2 stormweaver: play sw_gatheringclouds sc=6.6
+R1.2 stormweaver: play sparkarrow sc=3.7
+R1.2 stormweaver: play sparkarrow sc=2.6
+R1.2 stormweaver: play sparkarrow sc=2.6
+R1.2 druid: play c3_ursswipe -> e21 sc=32.3
+R1.2 druid: play sp_wolf -> e22 sc=18.5
+R1.2 druid: play naturestouch -> ranger sc=7.7
+R1.2 druid: play naturestouch -> ranger sc=4.3
+R1.3 -: STATE stormweaver 62/62 b0 inc0, druid 68/68 b0 inc0 | Grave Hexer 1/28 {} [Bone Curse ]
+R1.3 stormweaver: play sw_galeshot -> e22 sc=268.1
+R1.3 stormweaver: pick sw_weatheredstance
+R1.3 druid: pick purgingvenom
+R2.1 -: STATE stormweaver 62/62 b0 inc6, druid 68/68 b0 inc12 | Phantom Shade 40/40 {} [Shadow Strike 9], Moaning Wraith 22/22 {} [Chilling Splash 4], Banshee 20/20 {} [Shriek 4], Grave Hexer 28/28 {} [Curse of Frailty ]
+R2.1 stormweaver: play sw_rainshield -> mage sc=9.5
+R2.1 stormweaver: play ar_crouch -> mage sc=7.3
+R2.1 stormweaver: play sw_weatheredstance -> ranger sc=11.0
+R2.1 stormweaver: play sw_gatheringclouds sc=6.6
+R2.1 stormweaver: play sparkarrow sc=3.7
+R2.1 stormweaver: play ar_crouch -> mage sc=3.4
+R2.1 druid: play arcanepulse -> e42 sc=6.1
+R2.1 druid: play callbear sc=5.2
+R2.1 druid: play sp_deer -> ranger sc=0.4
+R2.1 druid: play sp_bear -> ranger sc=0.4
+R2.2 -: STATE stormweaver 62/62 b0 inc8, druid 68/68 b0 inc0 | Phantom Shade 34/40 {intangible:1} [Fade ], Moaning Wraith 13/22 {} [Chilling Splash 4], Banshee 18/20 {} [Spectral Lance 10], Grave Hexer 24/28 {} [Bone Curse ]
+R2.2 stormweaver: play sw_sparkscreen -> ranger sc=10.0
+R2.2 stormweaver: play sw_crackleshot -> e43 sc=8.8
+R2.2 stormweaver: play sw_crackleshot -> e43 sc=9.2
+R2.2 stormweaver: play sw_gust sc=3.1
+R2.2 stormweaver: play sw_galeshot -> e43 sc=5.5
+R2.2 stormweaver: play sw_chainvolley -> e42 sc=6.7
+R2.2 stormweaver: play sparkarrow sc=1.6
+R2.2 stormweaver: play sparkarrow sc=1.1
+R2.2 stormweaver: play sparkarrow sc=1.1
+R2.2 stormweaver: play sparkarrow sc=1.6
+R2.2 stormweaver: play sparkarrow sc=1.6
+R2.2 stormweaver: play sparkarrow sc=0.6
+R2.2 druid: play c3_ursswipe -> e43 sc=24.0
+R2.2 druid: play sp_bear -> mage sc=0.4
+R2.3 -: STATE stormweaver 62/62 b0 inc0, druid 68/68 b0 inc7 | Phantom Shade 29/40 b5 {} [Shadow Strike 9], Banshee 9/20 {} [Shriek 4], Grave Hexer 21/28 {} [Curse of Frailty ]
+R2.3 stormweaver: play sw_rainshield -> mage sc=8.1
+R2.3 stormweaver: play sw_crackleshot -> e44 sc=6.8
+R2.3 stormweaver: play sw_gatheringclouds sc=10.2
+R2.3 stormweaver: play sw_crackleshot -> e44 sc=6.7
+R2.3 stormweaver: play sparkarrow sc=1.6
+R2.3 stormweaver: play sparkarrow sc=1.6
+R2.3 stormweaver: play sparkarrow sc=1.6
+R2.3 druid: play c3_ursswipe -> e44 sc=7.1
+R2.3 druid: play arcanepulse -> e44 sc=19.9
+R2.3 druid: play sp_bear -> ranger sc=0.4
+R2.4 -: STATE stormweaver 62/62 b0 inc0, druid 68/68 b0 inc7 | Phantom Shade 26/40 {intangible:1 witching:1} [Shadow Strike 9], Grave Hexer 15/28 {witching:1} [Bone Curse ]
+R2.4 stormweaver: play sw_chainvolley -> e45 sc=9.1
+R2.4 stormweaver: play sw_sparkscreen -> mage sc=10.0
+R2.4 stormweaver: play sw_weatheredstance -> mage sc=7.9
+R2.4 stormweaver: play sparkarrow sc=3.6
+R2.4 stormweaver: play sparkarrow sc=2.1
+R2.4 stormweaver: play sw_gust sc=2.0
+R2.4 druid: play sp_bear -> ranger sc=0.4
+R2.5 -: STATE stormweaver 62/62 b0 inc1, druid 68/68 b0 inc13 | Phantom Shade 23/40 {witching:1} [Shadow Strike 9], Grave Hexer 3/28 {witching:1} [Necrotic Splash 4]
+R2.5 stormweaver: play sw_chainvolley -> e45 sc=20.2
+R2.5 stormweaver: play sw_rainshield -> mage sc=7.0
+R2.5 stormweaver: play sw_galeshot -> e42 sc=11.2
+R2.5 stormweaver: play sw_weatheredstance -> mage sc=6.4
+R2.5 stormweaver: play sw_gatheringclouds sc=4.4
+R2.5 stormweaver: play sparkarrow sc=3.6
+R2.5 stormweaver: play sparkarrow sc=3.6
+R2.5 druid: play sp_bear -> ranger sc=0.4
+R2.5 stormweaver: pick sw_weatheredstance
+R2.5 druid: pick c3_cocoon
+R2.1 -: STATE stormweaver 53/62 b0 inc9, druid 58/68 b0 inc20 | The Master of the House 193/193 {exposed:1} [Riposte 11], Candle Imp 33/33 {} [Hellsparks 3], Candle Imp 29/29 {} [Hellsparks 3], Candle Imp 29/29 {} [Hellsparks 3]
+R2.1 stormweaver: play sw_crackleshot -> e74 sc=12.4
+R2.1 stormweaver: play sw_sparkscreen -> ranger sc=13.1
+R2.1 stormweaver: play ar_crouch -> ranger sc=12.7
+R2.1 stormweaver: play sw_gatheringclouds sc=6.6
+R2.1 stormweaver: play sparkarrow sc=4.2
+R2.1 stormweaver: play sw_gust sc=3.1
+R2.1 stormweaver: play sw_galeshot -> e74 sc=12.1
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 stormweaver: play sparkarrow sc=2.6
+R2.1 druid: play c3_cocoon -> ranger sc=15.4
+R2.1 druid: play naturestouch -> mage sc=9.3
+R2.1 druid: play purgingvenom sc=8.7
+R2.1 druid: play sp_raven sc=3.6
+R2.2 -: STATE stormweaver 53/62 b0 inc12, druid 55/68 b0 inc30 | The Master of the House 167/193 b18 {intangible:1 enGarde:1} [Flurry 8], Candle Imp 24/33 {} [Fire Bolt 6], Candle Imp 24/29 {} [Fire Bolt 6], Candle Imp 20/29 {} [Fire Bolt 6]
+R2.2 stormweaver: play sw_chainvolley -> e75 sc=15.4
+R2.2 stormweaver: play sw_rainshield -> mage sc=14.3
+R2.2 stormweaver: play sw_weatheredstance -> mage sc=17.5
+R2.2 stormweaver: play sw_weatheredstance -> mage sc=15.0
+R2.2 stormweaver: play sw_crackleshot -> e75 sc=10.4
+R2.2 stormweaver: play sparkarrow sc=2.6
+R2.2 stormweaver: play sparkarrow sc=11.1
+R2.2 druid: play c3_cocoon -> ranger sc=16.7
+R2.2 druid: play purgingvenom sc=19.6
+R2.2 druid: play naturestouch -> mage sc=7.3
+R2.2 druid: play sp_raven sc=2.0
+R2.3 -: STATE stormweaver 54/62 b0 inc6, druid 64/68 b0 inc24 | The Master of the House 167/193 {intangible:1 enGarde:1} [Lunge 24], Candle Imp 18/29 {} [Fire Bolt 6], Candle Imp 20/29 {} [Dark Ward ]
+R2.3 stormweaver: play sw_chainvolley -> e76 sc=15.4
+R2.3 stormweaver: play sw_galeshot -> e76 sc=30.1
+R2.3 stormweaver: play sw_weatheredstance -> mage sc=16.7
+R2.3 stormweaver: play ar_crouch -> mage sc=8.5
+R2.3 stormweaver: play ar_crouch -> mage sc=7.9
+R2.3 stormweaver: play sparkarrow sc=3.7
+R2.3 stormweaver: play sparkarrow sc=2.6
+R2.3 druid: play naturestouch -> ranger sc=7.2
+R2.3 druid: play arcanepulse -> e77 sc=6.1
+R2.3 druid: play naturestouch -> ranger sc=5.6
+R2.3 druid: play dbarkskin -> mage sc=5.4
+R2.3 druid: play sp_raven sc=2.0
+R2.3 druid: play c3_ursswipe -> e77 sc=6.1
+R2.4 -: STATE stormweaver 59/62 b0 inc0, druid 64/68 b0 inc24 | The Master of the House 166/193 {witching:1 exposed:1} [Riposte 11], Candle Imp 1/29 b5 {strength:1 witching:1} [Fire Bolt 6]
+R2.4 stormweaver: play sw_crackleshot -> e74 sc=14.4
+R2.4 stormweaver: play sw_sparkscreen -> ranger sc=11.7
+R2.4 stormweaver: play sw_rainshield -> mage sc=13.2
+R2.4 stormweaver: play sw_gatheringclouds sc=6.6
+R2.4 stormweaver: play sparkarrow sc=5.5
+R2.4 stormweaver: play sparkarrow sc=18.2
+R2.4 stormweaver: play sparkarrow sc=5.6
+R2.4 stormweaver: play sw_gust sc=2.0
+R2.4 stormweaver: play sw_crackleshot -> e74 sc=18.3
+R2.4 stormweaver: play sparkarrow sc=5.6
+R2.4 stormweaver: play sparkarrow sc=5.6
+R2.4 druid: play manabarrier -> ranger sc=7.6
+R2.4 druid: play purgingvenom sc=6.4
+R2.4 druid: play sp_raven sc=2.0
+R2.4 druid: play dbarkskin -> ranger sc=2.3
+R2.4 druid: play c3_fawnbless -> mage sc=1.2
+R2.5 -: STATE stormweaver 62/62 b0 inc33, druid 68/68 b0 inc0 | The Master of the House 104/193 b18 {witching:1 intangible:1 enGarde:1} [Flurry 8]
+R2.5 stormweaver: play ar_crouch -> ranger sc=10.5
+R2.5 stormweaver: play sw_weatheredstance -> ranger sc=9.5
+R2.5 stormweaver: play sw_gatheringclouds sc=8.0
+R2.5 stormweaver: play sw_gust sc=2.0
+R2.5 stormweaver: play sw_sparkscreen -> ranger sc=11.1
+R2.5 druid: play manabarrier -> ranger sc=8.3
+R2.5 druid: play sp_raven sc=2.0
+R2.5 druid: play c3_cocoon -> ranger sc=15.2
+R2.6 -: STATE stormweaver 58/62 b0 inc0, druid 68/68 b0 inc14 | The Master of the House 104/193 {witching:1 exposed:1} [Riposte 11]
+R2.6 stormweaver: play sw_crackleshot -> e74 sc=13.6
+R2.6 stormweaver: play sw_crackleshot -> e74 sc=12.2
+R2.6 stormweaver: play sw_weatheredstance -> ranger sc=14.1
+R2.6 stormweaver: play sw_rainshield -> ranger sc=8.2
+R2.6 stormweaver: play sparkarrow sc=5.6
+R2.6 stormweaver: play sparkarrow sc=5.6
+R2.6 stormweaver: play sparkarrow sc=5.6
+R2.6 druid: play c3_fawnbless -> ranger sc=5.9
+R2.6 druid: play sp_raven sc=2.0
+R2.6 druid: play callbear sc=2.4
+R2.6 druid: play sp_bear -> ranger sc=0.5
+R2.7 -: STATE stormweaver 62/62 b0 inc28, druid 68/68 b0 inc14 | The Master of the House 54/193 b18 {witching:1 intangible:1 enGarde:1} [Lunge 24]
+R2.7 stormweaver: play sw_sparkscreen -> ranger sc=9.9
+R2.7 stormweaver: play sw_weatheredstance -> ranger sc=6.6
+R2.7 stormweaver: play ar_crouch -> ranger sc=9.6
+R2.7 druid: play c3_cocoon -> mage sc=13.4
+R2.7 druid: play sp_bear -> mage sc=3.1
+R2.8 -: STATE stormweaver 51/62 b0 inc0, druid 68/68 b0 inc14 | The Master of the House 54/193 {witching:2 exposed:1} [Riposte 11]
+R2.8 stormweaver: play sw_crackleshot -> e74 sc=10.8
+R2.8 stormweaver: play sw_galeshot -> e74 sc=11.4
+R2.8 stormweaver: play sw_rainshield -> mage sc=8.7
+R2.8 stormweaver: play sparkarrow sc=8.7
+R2.8 stormweaver: play sparkarrow sc=7.6
+R2.8 stormweaver: play sparkarrow sc=7.6
+R2.8 stormweaver: play sw_gust sc=2.0
+R2.8 stormweaver: play sw_gatheringclouds sc=4.4
+R2.8 stormweaver: play ar_crouch -> mage sc=4.9
+R2.8 stormweaver: play sparkarrow sc=7.6
+R2.8 druid: play naturestouch -> ranger sc=7.0
+R2.8 druid: play c3_fawnbless -> ranger sc=5.3
+R2.8 druid: play purgingvenom sc=2.6
+R2.8 druid: play sp_bear -> mage sc=2.5
+R2.8 druid: play dbarkskin -> mage sc=1.5
+R2.8 stormweaver: pick sw_lightningspear
+R2.8 druid: pick spiritcommunion
+R3.1 -: STATE stormweaver 62/62 b0 inc16, druid 68/68 b0 inc7 | Banshee 43/43 {} [Shriek 6], Blood Acolyte 34/34 {} [Bleed 8]
+R3.1 stormweaver: play sw_rainshield -> ranger sc=9.9
+R3.1 stormweaver: play sw_crackleshot -> e119 sc=10.0
+R3.1 stormweaver: play ar_crouch -> ranger sc=12.2
+R3.1 stormweaver: play sw_galeshot -> e119 sc=7.6
+R3.1 stormweaver: play sw_gatheringclouds sc=6.6
+R3.1 stormweaver: play sparkarrow sc=3.7
+R3.1 stormweaver: play sparkarrow sc=2.6
+R3.1 stormweaver: play sparkarrow sc=2.6
+R3.1 druid: play c3_cocoon -> mage sc=12.0
+R3.1 druid: play callbear sc=8.1
+R3.1 druid: play arcanepulse -> e119 sc=6.1
+R3.1 druid: play sp_deer -> ranger sc=0.4
+R3.1 druid: play sp_bear -> mage sc=0.4
+R3.2 -: STATE stormweaver 60/62 b0 inc18, druid 68/68 b0 inc0 | Banshee 15/43 {} [Spectral Lance 18], Blood Acolyte 23/34 {} [Dark Communion ]
+R3.2 stormweaver: play sw_chainvolley -> e119 sc=9.4
+R3.2 stormweaver: play sw_sparkscreen -> ranger sc=10.1
+R3.2 stormweaver: play sw_crackleshot -> e119 sc=13.4
+R3.2 stormweaver: play sw_gust sc=3.1
+R3.2 stormweaver: play sw_weatheredstance -> mage sc=2.8
+R3.2 stormweaver: play ar_crouch -> mage sc=4.9
+R3.2 stormweaver: play sparkarrow sc=2.7
+R3.2 stormweaver: play sparkarrow sc=1.6
+R3.2 stormweaver: play sparkarrow sc=1.6
+R3.2 stormweaver: play sparkarrow sc=1.6
+R3.2 druid: play spiritcommunion sc=8.1
+R3.2 druid: play c3_ursswipe -> e118 sc=4.3
+R3.2 druid: play c3_fawnbless -> ranger sc=4.2
+R3.2 druid: play sp_bear -> mage sc=0.4
+R3.3 -: STATE stormweaver 62/62 b0 inc0, druid 68/68 b0 inc0 | Blood Acolyte 16/34 {} [Blood Rite ]
+R3.3 stormweaver: play sw_lightningspear -> e118 sc=12.5
+R3.3 stormweaver: play sw_crackleshot -> e118 sc=274.2
+R3.3 stormweaver: pick sw_gatheringclouds
+R3.3 druid: pick c3_fawnbless
+R4.1 -: STATE stormweaver 62/62 b0 inc10, druid 68/68 b0 inc0 | Grave Warden 84/84 {} [Tombstone Guard ], Blood Acolyte 42/42 {} [Bleed 9]
+R4.1 stormweaver: play sw_lightningspear -> e137 sc=25.8
+R4.1 stormweaver: play sw_sparkscreen -> ranger sc=10.9
+R4.1 stormweaver: play sw_crackleshot -> e137 sc=15.4
+R4.1 stormweaver: play sw_weatheredstance -> ranger sc=3.6
+R4.1 stormweaver: play sparkarrow sc=3.7
+R4.1 stormweaver: play sw_gust sc=3.1
+R4.1 stormweaver: play sparkarrow sc=3.7
+R4.1 stormweaver: play sparkarrow sc=2.6
+R4.1 druid: play arcanepulse -> e137 sc=6.1
+R4.1 druid: play c3_ursswipe -> e137 sc=6.1
+R4.1 druid: play sp_deer -> ranger sc=0.4
+R4.2 -: STATE stormweaver 60/62 b0 inc0, druid 68/68 b0 inc12 | Grave Warden 36/84 b12 {swRod:2 bulwark:20} [Rotten Claw 10], Blood Acolyte 35/42 {} [Dark Communion ]
+R4.2 stormweaver: play sw_chainvolley -> e138 sc=15.4
+R4.2 stormweaver: play sw_weatheredstance -> mage sc=8.9
+R4.2 stormweaver: play sw_galeshot -> e138 sc=11.2
+R4.2 stormweaver: play ar_crouch -> mage sc=8.3
+R4.2 stormweaver: play sparkarrow sc=2.1
+R4.2 stormweaver: play sparkarrow sc=1.0
+R4.2 druid: play callbear sc=5.0
+R4.2 druid: play sp_deer -> ranger sc=4.5
+R4.2 druid: play sp_bear -> ranger sc=0.4
+R4.3 -: STATE stormweaver 62/62 b0 inc5, druid 68/68 b0 inc2 | Grave Warden 50/84 {swRod:1} [Groan ], Blood Acolyte 22/42 {} [Blood Splash 7]
+R4.3 stormweaver: play sw_lightningspear -> e137 sc=25.5
+R4.3 stormweaver: play sw_crackleshot -> e137 sc=7.7
+R4.3 stormweaver: play sw_gatheringclouds sc=10.2
+R4.3 stormweaver: play sw_gatheringclouds sc=4.4
+R4.3 stormweaver: play sparkarrow sc=2.6
+R4.3 stormweaver: play sparkarrow sc=2.6
+R4.3 druid: play c3_ursswipe -> e137 sc=8.2
+R4.3 druid: play spiritcommunion sc=4.3
+R4.3 druid: play sp_bear -> ranger sc=0.5
+R4.4 -: STATE stormweaver 62/62 b0 inc17, druid 67/68 b0 inc0 | Grave Warden 5/84 b7 {swRod:3 etaunt:1 witching:1} [Grave Slam 15], Blood Acolyte 15/42 {witching:1} [Dark Communion ]
+R4.4 stormweaver: play sw_sparkscreen -> ranger sc=8.8
+R4.4 stormweaver: play sw_crackleshot -> e137 sc=8.6
+R4.4 stormweaver: play sw_galeshot -> e137 sc=39.6
+R4.4 stormweaver: play sparkarrow sc=3.6
+R4.4 stormweaver: play sparkarrow sc=3.6
+R4.4 stormweaver: play sparkarrow sc=3.6
+R4.4 stormweaver: play sparkarrow sc=269.5
+R4.4 stormweaver: pick sw_forkedlightning
+R4.4 druid: pick c3_omen
+R5.1 -: STATE stormweaver 62/62 b0 inc0, druid 67/68 b0 inc0 | Raised Bones 32/32 {c3summon:1} [Bone Claw 7], Necromancer 146/146 {} [Raise Dead ]
+R5.1 stormweaver: play sw_lightningspear -> e161 sc=24.6
+R5.1 stormweaver: play sw_gust sc=3.1
+R5.1 stormweaver: play sw_gatheringclouds sc=9.1
+R5.1 stormweaver: play sparkarrow sc=3.7
+R5.1 stormweaver: play sw_weatheredstance -> ranger sc=0.7
+R5.1 druid: play spiritcommunion sc=8.3
+R5.1 druid: play sp_deer -> mage sc=1.4
+R5.2 -: STATE stormweaver 62/62 b0 inc14, druid 68/68 b0 inc13 | Raised Bones 1/32 {c3summon:1 swRod:2} [Bone Guard ], Raised Bones 27/27 {c3summon:1} [Bone Claw 7], Necromancer 142/146 b14 {} [Soul Drain 13]
+R5.2 stormweaver: play sw_crackleshot -> e160 sc=25.7
+R5.2 stormweaver: play sw_sparkscreen -> ranger sc=11.6
+R5.2 stormweaver: play sw_crackleshot -> e164 sc=13.6
+R5.2 stormweaver: play sw_rainshield -> mage sc=10.6
+R5.2 stormweaver: play sw_forkedlightning -> e164 sc=7.1
+R5.2 stormweaver: play sparkarrow sc=2.6
+R5.2 stormweaver: play sparkarrow sc=2.3
+R5.2 stormweaver: play sparkarrow sc=2.0
+R5.2 stormweaver: play sparkarrow sc=2.0
+R5.2 druid: play c3_cocoon -> mage sc=13.1
+R5.2 druid: play arcanepulse -> e164 sc=10.1
+R5.2 druid: play c3_ursswipe -> e160 sc=28.3
+R5.2 druid: play callbear sc=6.8
+R5.2 druid: play sp_bear -> mage sc=0.5
+R5.2 druid: play sp_bear -> mage sc=0.5
+R5.2 druid: play sp_deer -> ranger sc=0.4
+R5.2 druid: play sp_deer -> ranger sc=0.4
+R5.3 -: STATE stormweaver 62/62 b0 inc0, druid 68/68 b0 inc0 | Necromancer 133/146 {} [Raise Dead ]
+R5.3 stormweaver: play sw_chainvolley -> e160 sc=9.4
+R5.3 stormweaver: play sw_gatheringclouds sc=6.6
+R5.3 stormweaver: play sw_galeshot -> e160 sc=9.1
+R5.3 stormweaver: play sw_rainshield -> ranger sc=3.0
+R5.3 stormweaver: play sparkarrow sc=1.6
+R5.3 stormweaver: play sparkarrow sc=1.6
+R5.3 druid: play arcanepulse -> e160 sc=8.1
+R5.3 druid: play c3_ursswipe -> e160 sc=4.3
+R5.3 druid: play c3_omen sc=1.8
+R5.3 druid: play sp_bear -> ranger sc=0.4
+R5.3 druid: play sp_bear -> ranger sc=0.4
+R5.4 -: STATE stormweaver 62/62 b0 inc21, druid 68/68 b0 inc6 | Raised Bones 32/32 {c3summon:1 witching:1} [Bone Claw 7], Necromancer 102/146 b14 {ice:4 witching:1} [Soul Drain 13]
+R5.4 stormweaver: play sw_lightningspear -> e177 sc=32.3
+R5.4 stormweaver: play sw_crackleshot -> e160 sc=11.1
+R5.4 stormweaver: play sw_forkedlightning -> e177 sc=37.1
+R5.4 stormweaver: play sw_gatheringclouds sc=4.4
+R5.4 stormweaver: play sparkarrow sc=3.4
+R5.4 stormweaver: play sparkarrow sc=4.6
+R5.5 -: STATE stormweaver 57/62 b0 inc0, druid 62/68 b0 inc0 | Necromancer 84/146 {ice:4 witching:1} [Raise Dead ]
+R5.5 stormweaver: play sw_crackleshot -> e160 sc=10.7
+R5.5 stormweaver: play sparkarrow sc=3.6
+R5.5 stormweaver: play sw_sparkscreen -> ranger sc=2.7
+R5.5 stormweaver: play sw_gust sc=5.6
+R5.5 stormweaver: play sw_crackleshot -> e160 sc=10.7
+R5.5 stormweaver: play sparkarrow sc=3.6
+R5.5 stormweaver: play sparkarrow sc=3.6
+R5.5 stormweaver: play sparkarrow sc=3.6
+R5.5 druid: play arcanepulse -> e160 sc=12.1
+R5.5 druid: play c3_fawnbless -> mage sc=4.4
+R5.5 druid: play c3_cocoon -> mage sc=3.0
+R5.5 druid: play c3_ursswipe -> e160 sc=8.4
+R5.5 druid: play sp_bear -> ranger sc=0.4
+R5.5 druid: play sp_bear -> ranger sc=0.4
+R5.6 -: STATE stormweaver 57/62 b0 inc5, druid 68/68 b0 inc13 | Raised Bones 27/27 {c3summon:1} [Bone Guard ], Necromancer 36/146 b14 {ice:8 witching:1} [Soul Drain 13]
+R5.6 stormweaver: play sw_chainvolley -> e160 sc=23.1
+R5.6 stormweaver: play sw_sparkscreen -> mage sc=8.3
+R5.6 stormweaver: play sw_forkedlightning -> e160 sc=11.6
+R5.6 stormweaver: play sparkarrow sc=6.6
+R5.6 stormweaver: play sparkarrow sc=6.6
+R5.6 stormweaver: play sw_gatheringclouds sc=4.4
+R5.6 stormweaver: play sw_gatheringclouds sc=4.4
+R5.6 druid: play c3_fawnbless -> ranger sc=4.7
+R5.6 druid: play sp_bear -> mage sc=4.5
+R5.6 druid: play c3_omen sc=1.8
+R5.6 druid: play purgingvenom sc=1.3
+R5.7 -: STATE stormweaver 57/62 b0 inc0, druid 63/68 b0 inc0 | Necromancer 23/146 {ice:8 witching:1} [Raise Dead ]
+R5.7 stormweaver: play sw_lightningspear -> e160 sc=13.6
+R5.7 stormweaver: play sw_crackleshot -> e160 sc=7.7
+R5.7 stormweaver: play sw_rainshield -> mage sc=5.6
+R5.7 stormweaver: play sparkarrow sc=3.6
+R5.7 stormweaver: play sparkarrow sc=258.9
+R5.7 stormweaver: pick sw_cracklingaura
+R5.7 druid: pick spiritconduit
+R7.7 stormweaver: upgrade sw_lightningspear
+R7.7 druid: upgrade spiritcommunion
+R8.1 -: STATE stormweaver 57/62 b0 inc0, druid 63/68 b0 inc9 | Grave Hexer 61/61 {} [Curse of Frailty ], Plague Nurse 61/61 {} [Scratch 10]
+R8.1 stormweaver: play sw_crackleshot -> e202 sc=10.7
+R8.1 stormweaver: play sw_sparkscreen -> mage sc=11.5
+R8.1 stormweaver: play sw_cracklingaura sc=13.5
+R8.1 stormweaver: play sw_galeshot -> e202 sc=7.6
+R8.1 stormweaver: play sw_weatheredstance -> mage sc=7.0
+R8.1 stormweaver: play sparkarrow sc=3.9
+R8.1 stormweaver: play sparkarrow sc=2.7
+R8.1 stormweaver: play sparkarrow sc=2.7
+R8.1 stormweaver: play sparkarrow sc=2.7
+R8.1 druid: play spiritcommunion sc=10.6
+R8.1 druid: play arcanepulse -> e201 sc=10.1
+R8.1 druid: play naturestouch -> ranger sc=5.4
+R8.1 druid: play sp_bear -> ranger sc=0.4
+R8.2 -: STATE stormweaver 62/62 b0 inc7, druid 63/68 b0 inc2 | Grave Hexer 44/61 {} [Necrotic Splash 9], Plague Nurse 40/61 {ice:4} [Stitch Up ]
+R8.2 stormweaver: play sw_lightningspear -> e202 sc=24.8
+R8.2 stormweaver: play sw_crackleshot -> e202 sc=7.7
+R8.2 stormweaver: play sw_gatheringclouds sc=10.2
+R8.2 stormweaver: play sw_forkedlightning -> e202 sc=6.1
+R8.2 stormweaver: play sparkarrow sc=2.7
+R8.2 stormweaver: play sparkarrow sc=1.8
+R8.2 druid: play c3_ursswipe -> e202 sc=10.6
+R8.2 druid: play c3_cocoon -> ranger sc=3.0
+R8.2 druid: play c3_fawnbless -> mage sc=1.2
+R8.2 druid: play sp_bear -> ranger sc=0.6
+R8.2 druid: play sp_bear -> ranger sc=0.6
+R8.3 -: STATE stormweaver 62/62 b0 inc2, druid 68/68 b0 inc6 | Grave Hexer 41/61 {swRod:2} [Curse of Frailty ], Plague Nurse 33/61 {ice:4} [Bile Splash 8]
+R8.3 stormweaver: play sw_chainvolley -> e202 sc=15.4
+R8.3 stormweaver: play sw_rainshield -> mage sc=10.1
+R8.3 stormweaver: play sw_gatheringclouds sc=10.2
+R8.3 stormweaver: play sparkarrow sc=5.8
+R8.3 stormweaver: play sw_weatheredstance -> mage sc=2.6
+R8.3 druid: play c3_omen sc=1.8
+R8.3 druid: play sp_bear -> ranger sc=0.5
+R8.3 druid: play sp_bear -> ranger sc=0.5
+R8.4 -: STATE stormweaver 62/62 b0 inc1, druid 68/68 b0 inc1 | Grave Hexer 11/61 {swRod:1 witching:1} [Bone Curse ], Plague Nurse 33/61 {ice:4 witching:1} [Foul Tonic ]
+R8.4 stormweaver: play sw_crackleshot -> e202 sc=8.7
+R8.4 stormweaver: play sw_gatheringclouds sc=4.4
+R8.4 stormweaver: play sw_gatheringclouds sc=8.0
+R8.4 stormweaver: play sparkarrow sc=3.7
+R8.4 stormweaver: play sparkarrow sc=21.1
+R8.4 stormweaver: play sw_weatheredstance -> mage sc=2.7
+R8.4 stormweaver: play sw_gust sc=2.0
+R8.4 stormweaver: play sw_chainvolley -> e201 sc=24.0
+R8.4 stormweaver: play sparkarrow sc=3.8
+R8.4 druid: play c3_cocoon -> mage sc=3.0
+R8.4 druid: play arcanepulse -> e201 sc=12.1
+R8.4 druid: play purgingvenom sc=1.5
+R8.4 druid: play sp_bear -> ranger sc=0.5
+R8.4 druid: play sp_bear -> ranger sc=0.5
+R8.4 stormweaver: pick sw_siphonstorm
+R8.4 druid: pick c3_omen
+R9.4 stormweaver: upgrade sw_cracklingaura
+R9.4 druid: upgrade c3_cocoon
+R10.1 -: STATE stormweaver 62/62 b0 inc48, druid 68/68 b0 inc14 | Moaning Wraith 42/42 {} [Chilling Splash 7], Skeleton Archer 40/40 {} [Piercing Shot 14], Malgrath, the Hollow King 325/325 {decree:1} [Sovereign's Edge 30]
+R10.1 stormweaver: play ar_crouch -> ranger sc=17.9
+R10.1 stormweaver: play sw_gatheringclouds sc=6.6
+R10.1 stormweaver: play sw_galeshot -> e227 sc=11.1
+R10.1 stormweaver: play sw_gatheringclouds sc=6.6
+R10.1 stormweaver: play sparkarrow sc=3.7
+R10.1 stormweaver: play sw_gust sc=3.1
+R10.1 stormweaver: play sw_crackleshot -> e227 sc=15.4
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.1 stormweaver: play sparkarrow sc=2.6
+R10.1 druid: play dbarkskin -> ranger sc=13.5
+R10.1 druid: play c3_omen sc=5.0
+R10.1 druid: play spiritcommunion sc=17.4
+R10.1 druid: play sp_raven sc=2.0
+R10.2 -: STATE stormweaver 26/62 b0 inc48, druid 60/68 b0 inc7 | Moaning Wraith 17/42 {} [Soul Touch 14], Skeleton Archer 33/40 {} [Piercing Shot 14], Malgrath, the Hollow King 313/325 {decree:1} [Dread Command 20]
+R10.2 stormweaver: play sw_lightningspear -> e227 sc=22.6
+R10.2 stormweaver: play ar_crouch -> mage sc=9.1
+R10.2 stormweaver: play sw_weatheredstance -> ranger sc=14.7
+R10.2 stormweaver: play sw_crackleshot -> e227 sc=11.2
+R10.2 stormweaver: play sparkarrow sc=91.4
+R10.2 stormweaver: play sparkarrow sc=1.6
+R10.2 druid: play callbear sc=37.3
+R10.2 druid: play manabarrier -> ranger sc=21.6
+R10.2 druid: play c3_fawnbless -> ranger sc=11.4
+R10.2 druid: play sp_raven sc=3.6
+R10.2 druid: play c3_cocoon -> ranger sc=10.2
+R10.2 druid: play sp_raven sc=2.0
+R10.2 druid: play sp_bear -> ranger sc=2.2
+R10.2 druid: play sp_bear -> ranger sc=0.7
+R10.3 -: STATE stormweaver 30/62 b0 inc25, druid 60/68 b0 inc41 | Skeleton Archer 24/40 {} [Bone Arrow 16], Malgrath, the Hollow King 311/325 {decree:1} [Royal Execution 14]
+R10.3 stormweaver: play sw_sparkscreen -> ranger sc=25.1
+R10.3 stormweaver: play sw_rainshield -> ranger sc=20.1
+R10.3 stormweaver: play sw_forkedlightning -> e228 sc=16.5
+R10.3 stormweaver: play sw_chainvolley -> e228 sc=9.4
+R10.3 stormweaver: play sw_cracklingaura sc=6.6
+R10.3 stormweaver: play sparkarrow sc=7.6
+R10.3 stormweaver: play sparkarrow sc=6.9
+R10.3 druid: play c3_cocoon -> mage sc=36.6
+R10.3 druid: play naturestouch -> ranger sc=13.3
+R10.3 druid: play sp_bear -> mage sc=11.8
+R10.3 druid: play purgingvenom sc=10.9
+R10.3 druid: play sp_bear -> mage sc=9.5
+R10.4 -: STATE stormweaver 28/62 b0 inc49, druid 38/68 b0 inc7 | Skeleton Archer 9/40 {witching:1} [Piercing Shot 14], Malgrath, the Hollow King 304/325 {decree:1 witching:1} [Sovereign's Edge 30]
+R10.4 stormweaver: play sw_forkedlightning -> e228 sc=9.1
+R10.4 stormweaver: play sw_galeshot -> e228 sc=88.2
+R10.4 stormweaver: play sparkarrow sc=11.8
+R10.4 stormweaver: play sw_gatheringclouds sc=10.2
+R10.4 stormweaver: play sparkarrow sc=15.9
+R10.4 stormweaver: play sw_gust sc=2.0
+R10.4 stormweaver: play sw_weatheredstance -> ranger sc=62.0
+R10.4 stormweaver: play sw_weatheredstance -> ranger sc=14.8
+R10.4 stormweaver: play sparkarrow sc=4.7
+R10.4 druid: play calldeer sc=15.2
+R10.4 druid: play c3_ursswipe -> e226 sc=11.9
+R10.4 druid: play sp_deer -> mage sc=7.3
+R10.4 druid: play sp_deer -> mage sc=6.9
+R10.4 druid: play c3_fawnbless -> mage sc=5.0
+R10.4 druid: play c3_omen sc=1.8
+R10.4 druid: play sp_bear -> ranger sc=0.7
+R10.4 druid: play sp_bear -> ranger sc=0.7
+R10.5 -: STATE stormweaver 30/62 b0 inc0, druid 56/68 b0 inc24 | Malgrath, the Hollow King 269/325 {decree:1 witching:1} [Dread Command 20]
+R10.5 stormweaver: play sw_sparkscreen -> mage sc=12.6
+R10.5 stormweaver: play ar_crouch -> mage sc=9.7
+R10.5 stormweaver: play ar_crouch -> mage sc=12.6
+R10.5 stormweaver: play sw_crackleshot -> e226 sc=8.7
+R10.5 stormweaver: play sparkarrow sc=4.8
+R10.5 stormweaver: play sparkarrow sc=4.7
+R10.5 stormweaver: play sparkarrow sc=4.7
+R10.5 druid: play naturestouch -> mage sc=7.7
+R10.5 druid: play sp_deer -> mage sc=6.2
+R10.5 druid: play c3_omen sc=1.8
+R10.5 druid: play c3_cocoon -> mage sc=12.3
+R10.5 druid: play arcanepulse -> e226 sc=12.1
+R10.5 druid: play sp_deer -> mage sc=1.4
+R10.6 -: STATE stormweaver 30/62 b0 inc16, druid 68/68 b0 inc34 | Malgrath, the Hollow King 233/325 {decree:1 witching:1 ice:4} [Royal Execution 14]
+R10.6 stormweaver: play sw_crackleshot -> e226 sc=12.7
+R10.6 stormweaver: play sparkarrow sc=10.9
+R10.6 stormweaver: play sw_gatheringclouds sc=4.4
+R10.6 druid: play sp_deer -> ranger sc=6.7
+R10.6 druid: play sp_deer -> ranger sc=9.4
+R10.6 druid: play c3_fawnbless -> ranger sc=6.6
+R10.6 druid: play c3_omen sc=1.8
+R10.7 -: STATE stormweaver 34/62 b0 inc38, druid 34/68 b0 inc0 | Malgrath, the Hollow King 216/325 {decree:1 witching:1 ice:4} [Sovereign's Edge 30]
+R10.7 stormweaver: play ar_crouch -> ranger sc=22.3
+R10.7 stormweaver: play sw_weatheredstance -> ranger sc=24.7
+R10.7 stormweaver: play sw_weatheredstance -> ranger sc=42.6
+R10.7 stormweaver: play sparkarrow sc=13.3
+R10.7 stormweaver: play sw_gatheringclouds sc=4.4
+R10.7 stormweaver: play sw_gust sc=2.0
+R10.7 stormweaver: play sw_forkedlightning -> e226 sc=23.3
+R10.7 stormweaver: play sparkarrow sc=11.4
+R10.7 druid: play callbear sc=34.2
+R10.7 druid: play sp_bear -> ranger sc=13.7
+R10.7 druid: play sp_deer -> ranger sc=9.6
+R10.7 druid: play sp_deer -> ranger sc=8.5
+R10.7 druid: play naturestouch -> mage sc=7.9
+R10.7 druid: play c3_fawnbless -> ranger sc=6.1
+R10.7 druid: play c3_fawnbless -> mage sc=6.0
+R10.7 druid: play sp_bear -> mage sc=2.6
+R10.7 druid: play dbarkskin -> mage sc=1.5
+R10.8 -: STATE stormweaver 41/62 b0 inc52, druid 43/68 b0 inc62 | Malgrath, the Hollow King 195/325 {decree:1 witching:2 strength:3 decree2:1} [Hellfire 14], Herald of the Crown 31/37 {c3summon:1 strength:1 witching:1} [Hellsparks 3], Herald of the Crown 24/35 {c3summon:1 strength:1 witching:1} [Fire Bolt 7]
+R10.8 stormweaver: play sw_chainvolley -> e261 sc=70.1
+R10.8 stormweaver: play ar_crouch -> mage sc=17.2
+R10.8 stormweaver: play sw_rainshield -> mage sc=26.4
+R10.8 stormweaver: play sw_crackleshot -> e226 sc=12.5
+R10.8 stormweaver: play sparkarrow sc=11.1
+R10.8 stormweaver: play sparkarrow sc=12.1
+R10.8 stormweaver: play sw_gatheringclouds sc=4.4
+R10.8 druid: play sp_bear -> mage sc=39.5
+R10.8 druid: play sp_bear -> mage sc=29.3
+R10.8 druid: play naturestouch -> ranger sc=22.0
+R10.8 druid: play manabarrier -> ranger sc=30.6
+R10.8 druid: play purgingvenom sc=24.6
+R10.8 druid: play c3_omen sc=1.8
+R10.9 -: STATE stormweaver 2/62 b0 inc45, druid 13/68 b0 inc23 | Malgrath, the Hollow King 167/325 {decree:1 witching:2 strength:3 decree2:1} [Molten Cleave 34], Herald of the Crown 16/37 {c3summon:1 strength:1 witching:1} [Dark Ward ]
+R10.9 stormweaver: play sw_lightningspear -> e262 sc=53.2
+R10.9 stormweaver: play sw_crackleshot -> e226 sc=14.7
+R10.9 stormweaver: play sw_galeshot -> e226 sc=14.1
+R10.9 stormweaver: play sparkarrow sc=6.7
+R10.9 stormweaver: play sparkarrow sc=6.7
+R10.9 stormweaver: play sparkarrow sc=6.7
+R10.9 druid: play c3_cocoon -> mage sc=77.5
+R10.9 druid: play naturestouch -> mage sc=25.2
+R10.9 druid: play sp_bear -> mage sc=15.7
+R10.9 druid: play c3_fawnbless -> mage sc=9.9
+R10.9 druid: play sp_bear -> mage sc=2.7
+R10.9 druid: play dbarkskin -> mage sc=1.5
+R10.10 -: STATE stormweaver 14/62 b0 inc49, druid 18/68 b0 inc73 | Malgrath, the Hollow King 108/325 {decree:1 witching:2 strength:3} [Royal Execution 14]
+R10.10 stormweaver: play sw_crackleshot -> e226 sc=10.6
+R10.10 stormweaver: play sw_galeshot -> e226 sc=7.7
+R10.10 stormweaver: play sw_rainshield -> ranger sc=8.8
+R10.10 stormweaver: play sparkarrow sc=5.9
+R10.10 stormweaver: play sw_weatheredstance -> ranger sc=6.4
+R10.10 stormweaver: play sparkarrow sc=7.5
+R10.10 stormweaver: play ar_crouch -> ranger sc=8.5
+R10.10 stormweaver: play sparkarrow sc=9.0
+R10.10 druid: play purgingvenom sc=39.5
+R10.10 druid: play sp_bear -> ranger sc=30.3
+R10.10 druid: play sp_bear -> ranger sc=37.3
+R10.10 druid: play c3_fawnbless -> ranger sc=14.6
+R10.10 druid: play arcanepulse -> e226 sc=11.1
+R10.10 druid: play c3_ursswipe -> e226 sc=9.9
+R10.11 -: STATE stormweaver 15/62 b0 inc0, druid DEAD | Malgrath, the Hollow King 158/325 {witching:2 strength:3 ice:4} [Gathering Doom (Cataclysm next!) ]
+R10.11 stormweaver: play sw_chainvolley -> e226 sc=27.4
+R10.11 stormweaver: play sw_gatheringclouds sc=4.4
+R10.11 stormweaver: play sw_sparkscreen -> ranger sc=6.3
+R10.11 stormweaver: play sparkarrow sc=6.8
+R10.11 stormweaver: play sparkarrow sc=6.8
+R10.11 stormweaver: play sw_gust sc=2.0
+R10.11 stormweaver: play sw_lightningspear -> e226 sc=24.7
+R10.12 -: STATE stormweaver 15/62 b0 inc55, druid DEAD | Malgrath, the Hollow King 79/325 b54 {witching:3 strength:6 ice:4 swRod:2} [Cataclysm 32]
+R10.12 stormweaver: play sw_crackleshot -> e226 sc=12.8
+R10.12 stormweaver: play sw_forkedlightning -> e226 sc=8.5
+R10.12 stormweaver: play sw_gatheringclouds sc=8.0
+R10.12 stormweaver: play sparkarrow sc=6.0
+R10.12 stormweaver: play sparkarrow sc=6.0
+R10.12 stormweaver: play sw_weatheredstance -> ranger sc=2.8
+R10.12 stormweaver: play ar_crouch -> ranger sc=3.4

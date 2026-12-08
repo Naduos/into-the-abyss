@@ -1,0 +1,360 @@
+R1.1 -: STATE deathbringer 60/60 b0 inc8, celestial 68/68 b0 inc10 | Scorpion Hexer 27/27 {} [Sting Splash 4], Sun Cactus Mage 24/24 {} [Solar Flare 4]
+R1.1 deathbringer: play stab -> e22 sc=9.0
+R1.1 deathbringer: play stab -> e22 sc=6.6
+R1.1 deathbringer: play evade -> mage sc=4.7
+R1.1 celestial: play holyspark -> e22 sc=2.5
+R1.1 celestial: play holyspark -> e22 sc=5.5
+R1.1 celestial: play sacredflame -> e22 sc=34.8
+R1.2 -: STATE deathbringer 54/60 b0 inc5, celestial 68/68 b0 inc5 | Sun Cactus Mage 24/24 {} [Solar Flare 4]
+R1.2 deathbringer: play taintneedle -> e21 sc=5.7
+R1.2 deathbringer: play taintneedle -> e21 sc=5.7
+R1.2 deathbringer: play toxicmist sc=2.6
+R1.2 deathbringer: play db2_plaguebite -> e21 sc=1.9
+R1.2 celestial: play starlit -> assassin sc=9.6
+R1.2 celestial: play manabarrier -> assassin sc=6.4
+R1.2 celestial: play manabarrier -> mage sc=5.6
+R1.2 celestial: play celmend -> assassin sc=4.2
+R1.2 celestial: play celmend -> assassin sc=5.9
+R1.2 celestial: play guidinglight sc=1.6
+R1.2 celestial: play sacredflame -> e21 sc=4.2
+R1.2 deathbringer: pick causticblade
+R1.2 celestial: pick cleansingray
+R2.2 -: event forge n1 buttons 1 phase event
+R2.2 -: event forge n2 buttons 23 phase event
+R2.2 -: event forge n3 buttons 23 phase event
+R2.2 -: event forge n4 buttons 22 phase event
+R2.2 -: event forge n5 buttons 22 phase event
+R2.2 -: event forge n6 buttons 22 phase event
+R2.2 -: event forge n7 buttons 22 phase event
+R2.2 -: event forge n8 buttons 22 phase event
+R2.2 -: event forge n9 buttons 22 phase event
+R2.2 -: event forge n10 buttons 22 phase event
+R2.2 -: event forge n11 buttons 22 phase event
+R2.2 -: event forge n12 buttons 22 phase event
+R2.2 -: event forge n13 buttons 22 phase event
+R2.2 -: event forge n14 buttons 20 phase event
+R2.2 -: event forge n15 buttons 19 phase event
+R2.2 -: event forge n16 buttons 18 phase event
+R2.2 -: event forge n17 buttons 17 phase event
+R2.2 -: event forge n18 buttons 17 phase event
+R2.2 -: event forge n19 buttons 16 phase event
+R2.2 -: event forge n20 buttons 15 phase event
+R2.2 -: event forge n21 buttons 15 phase event
+R2.2 -: event forge n22 buttons 14 phase event
+R2.2 -: event forge n23 buttons 12 phase event
+R2.2 -: event forge n24 buttons 11 phase event
+R2.2 -: event forge n25 buttons 9 phase event
+R2.2 -: event forge n26 buttons 9 phase event
+R2.2 -: event forge n27 buttons 8 phase event
+R2.2 -: event forge n28 buttons 7 phase event
+R2.2 -: event forge n29 buttons 7 phase event
+R2.2 -: event forge n30 buttons 6 phase event
+R2.2 -: event forge n31 buttons 6 phase event
+R2.2 -: event forge n32 buttons 6 phase event
+R2.2 -: event forge n33 buttons 6 phase event
+R2.2 -: event forge n34 buttons 4 phase event
+R2.2 -: event forge n35 buttons 4 phase event
+R2.2 -: event forge n36 buttons 3 phase event
+R2.2 -: event forge n37 buttons 2 phase event
+R2.2 -: event forge n38 buttons 2 phase event
+R2.2 -: event forge n39 buttons 1 phase event
+R2.2 -: event forge n40 buttons 0 phase event
+R2.2 -: event fallback {"t":"evclick","k":"leave"} pend null
+R3.2 deathbringer: upgrade causticblade
+R3.2 celestial: upgrade cleansingray
+R4.1 -: STATE deathbringer 60/60 b0 inc7, celestial 68/68 b0 inc7 | Cactus Warlord 183/183 {} [Whirling Scimitars 6]
+R4.1 deathbringer: play causticblade -> e27 sc=15.6
+R4.1 deathbringer: play stab -> e27 sc=4.3
+R4.1 celestial: play celmend -> assassin sc=5.7
+R4.1 celestial: play guidinglight sc=2.8
+R4.1 celestial: play manabarrier -> assassin sc=5.6
+R4.2 -: STATE deathbringer 59/60 b0 inc0, celestial 61/68 b0 inc15 | Cactus Warlord 158/183 {poison:7} [Spine Lance 15]
+R4.2 deathbringer: play evade -> mage sc=7.4
+R4.2 deathbringer: play toxiccut -> e27 sc=3.3
+R4.2 deathbringer: play toxicmist sc=2.6
+R4.2 deathbringer: play taintneedle -> e27 sc=2.4
+R4.2 celestial: play starlit -> mage sc=9.8
+R4.2 celestial: play celmend -> assassin sc=8.0
+R4.2 celestial: play manabarrier -> mage sc=7.3
+R4.2 celestial: play holyspark -> e27 sc=4.1
+R4.2 celestial: play cleansingray -> mage sc=1.1
+R4.3 -: STATE deathbringer 59/60 b0 inc18, celestial 64/68 b0 inc0 | Cactus Warlord 131/183 {poison:13} [Desert Fury 9]
+R4.3 deathbringer: play db2_poxcloak sc=7.3
+R4.3 deathbringer: play causticblade -> e27 sc=13.8
+R4.3 deathbringer: play toxicmist sc=2.6
+R4.3 celestial: play manabarrier -> assassin sc=8.4
+R4.3 celestial: play celmend -> mage sc=5.2
+R4.3 celestial: play guidinglight sc=2.8
+R4.3 celestial: play starlit -> assassin sc=11.6
+R4.3 celestial: play sacredflame -> e27 sc=9.1
+R4.3 celestial: play celmend -> e27 sc=3.0
+R4.4 -: STATE deathbringer 52/60 b0 inc10, celestial 63/68 b0 inc10 | Cactus Warlord 92/183 {poison:14 dbVir:5 dbInfect:2} [Whirling Scimitars 6]
+R4.4 deathbringer: play evade -> assassin sc=7.2
+R4.4 celestial: play celmend -> assassin sc=14.1
+R4.4 celestial: play manabarrier -> mage sc=7.4
+R4.4 celestial: play manabarrier -> assassin sc=4.6
+R4.5 -: STATE deathbringer 60/60 b0 inc0, celestial 59/68 b0 inc17 | Cactus Warlord 78/183 {poison:13 dbVir:5 dbInfect:1} [Spine Lance 15]
+R4.5 deathbringer: play evade -> mage sc=7.7
+R4.5 deathbringer: play stab -> e27 sc=6.9
+R4.5 celestial: play celmend -> mage sc=9.3
+R4.5 celestial: play celmend -> mage sc=11.2
+R4.5 celestial: play guidinglight sc=2.8
+R4.5 celestial: play sacredflame -> e27 sc=3.3
+R4.5 celestial: play holyspark -> e27 sc=0.6
+R4.6 -: STATE deathbringer 57/60 b0 inc20, celestial 50/68 b0 inc0 | Cactus Warlord 30/183 {poison:12} [Desert Fury 9]
+R4.6 deathbringer: play causticblade -> e27 sc=3.5
+R4.6 deathbringer: play toxicmist sc=3.1
+R4.6 celestial: play starlit -> assassin sc=10.6
+R4.6 celestial: play manabarrier -> assassin sc=9.1
+R4.6 celestial: play celmend -> mage sc=8.5
+R4.6 celestial: play manabarrier -> assassin sc=7.9
+R4.6 celestial: play cleansingray -> mage sc=3.4
+R4.7 -: STATE deathbringer 59/60 b0 inc11, celestial 62/68 b0 inc11 | Cactus Warlord 1/183 {poison:21} [Whirling Scimitars 6]
+R4.7 deathbringer: play taintneedle -> e27 sc=306.8
+R4.7 deathbringer: pick plaguerat
+R4.7 celestial: pick c3_slowsunrise
+R5.1 -: STATE deathbringer 55/60 b0 inc26, celestial 62/68 b0 inc4 | Scarab Shieldback 87/87 {} [Horn Charge 16], Oasis Bloom 45/45 {} [Pollen Splash 7]
+R5.1 deathbringer: play plaguerat -> e33 sc=47.2
+R5.1 deathbringer: play evade -> assassin sc=5.9
+R5.1 deathbringer: play taintneedle -> e33 sc=2.9
+R5.1 deathbringer: play stab -> e33 sc=6.6
+R5.1 celestial: play manabarrier -> assassin sc=7.8
+R5.1 celestial: play celmend -> mage sc=7.6
+R5.1 celestial: play sacredflame -> e33 sc=3.3
+R5.1 celestial: play cleansingray -> assassin sc=2.3
+R5.2 -: STATE deathbringer 54/60 b0 inc0, celestial 65/68 b0 inc0 | Scarab Shieldback 63/87 {poison:7} [Carapace ], Oasis Bloom 40/45 {poison:4} [Oasis Water ]
+R5.2 deathbringer: play causticblade -> e32 sc=17.9
+R5.2 deathbringer: play stab -> e33 sc=6.6
+R5.2 deathbringer: play toxicmist sc=4.4
+R5.2 celestial: play starlit -> assassin sc=8.8
+R5.2 celestial: play holyspark -> e32 sc=7.5
+R5.2 celestial: play c3_slowsunrise -> assassin sc=4.1
+R5.2 celestial: play holyspark -> e33 sc=1.3
+R5.3 -: STATE deathbringer 60/60 b0 inc4, celestial 65/68 b0 inc8 | Scarab Shieldback 67/87 b13 {poison:8 bulwark:25} [Click Taunt ], Oasis Bloom 11/45 {poison:13} [Pollen Splash 7]
+R5.3 deathbringer: play plaguerat -> e33 sc=22.8
+R5.3 deathbringer: play taintneedle -> e33 sc=2.8
+R5.3 deathbringer: play stab -> e33 sc=2.2
+R5.3 deathbringer: play toxicmist sc=1.4
+R5.3 celestial: play c3_slowsunrise -> assassin sc=6.5
+R5.3 celestial: play celmend -> mage sc=9.2
+R5.3 celestial: play manabarrier -> mage sc=4.4
+R5.3 celestial: play manabarrier -> assassin sc=2.4
+R5.4 -: STATE deathbringer 60/60 b0 inc0, celestial 68/68 b0 inc0 | Scarab Shieldback 49/87 b9 {poison:36 etaunt:1} [Carapace ]
+R5.4 deathbringer: play causticblade -> e33 sc=15.8
+R5.4 deathbringer: play taintneedle -> e33 sc=5.4
+R5.4 celestial: play holyspark -> e33 sc=2.3
+R5.4 celestial: play holyspark -> e33 sc=2.5
+R5.4 celestial: play sacredflame -> e33 sc=1.7
+R5.4 deathbringer: pick prepare
+R5.4 celestial: pick astralpurif
+R6.4 -: event quicksand n1 buttons 5 phase event
+R7.1 -: STATE deathbringer 60/60 b0 inc30, celestial 68/68 b0 inc8 | Scarab Shieldback 67/67 {} [Click Taunt ], Sandworm Ravager 81/81 {} [Thrash 6], Needle Cactus 40/40 {} [Long Needle 13], Oasis Bloom 36/36 {} [Pollen Splash 5]
+R7.1 deathbringer: play causticblade -> e40 sc=17.9
+R7.1 deathbringer: play toxicmist sc=10.4
+R7.1 deathbringer: play taintneedle -> e40 sc=2.9
+R7.1 deathbringer: play db2_plaguebite -> e40 sc=3.3
+R7.1 celestial: play manabarrier -> assassin sc=9.5
+R7.1 celestial: play manabarrier -> assassin sc=8.6
+R7.1 celestial: play sacredflame -> e40 sc=3.2
+R7.2 -: STATE deathbringer 47/60 b0 inc35, celestial 66/68 b0 inc6 | Scarab Shieldback 41/67 b7 {poison:12 dbVir:5 dbInfect:2 etaunt:1} [Horn Charge 13], Sandworm Ravager 79/81 {poison:1} [Engulf 16], Needle Cactus 38/40 {poison:1} [Long Needle 13], Oasis Bloom 34/36 {poison:1} [Clear Spring ]
+R7.2 deathbringer: play evade -> assassin sc=16.9
+R7.2 deathbringer: play stab -> e40 sc=3.0
+R7.2 deathbringer: play stab -> e40 sc=6.6
+R7.2 deathbringer: play taintneedle -> e40 sc=5.7
+R7.2 deathbringer: play toxiccut -> e40 sc=5.2
+R7.2 celestial: play astralpurif -> assassin sc=26.5
+R7.2 celestial: play c3_slowsunrise -> assassin sc=6.5
+R7.2 celestial: play celmend -> assassin sc=10.7
+R7.2 celestial: play guidinglight sc=1.6
+R7.2 celestial: play starlit -> e40 sc=0.9
+R7.3 -: STATE deathbringer 36/60 b0 inc32, celestial 60/68 b0 inc0 | Sandworm Ravager 53/81 {} [Thrash 6], Needle Cactus 37/40 {} [Needle Shot 13], Oasis Bloom 33/36 b5 {} [Thorn 7]
+R7.3 deathbringer: play plaguerat -> e41 sc=76.2
+R7.3 deathbringer: play db2_poxcloak sc=13.3
+R7.3 deathbringer: play prepare sc=8.3
+R7.3 deathbringer: play evade -> assassin sc=9.1
+R7.3 deathbringer: play taintneedle -> e41 sc=2.9
+R7.3 celestial: play celmend -> assassin sc=11.2
+R7.3 celestial: play starlit -> assassin sc=16.1
+R7.3 celestial: play manabarrier -> assassin sc=7.6
+R7.3 celestial: play holyspark -> e41 sc=7.3
+R7.3 celestial: play guidinglight sc=1.6
+R7.4 -: STATE deathbringer 54/60 b0 inc26, celestial 60/68 b0 inc0 | Sandworm Ravager 44/81 {poison:7 dbVir:5 dbInfect:2} [Engulf 16], Needle Cactus 32/40 {poison:4} [Needle Shot 13], Oasis Bloom 33/36 {} [Bloom ]
+R7.4 deathbringer: play toxicmist sc=9.1
+R7.4 deathbringer: play toxiccut -> e41 sc=6.4
+R7.4 deathbringer: play taintneedle -> e41 sc=5.7
+R7.4 deathbringer: play db2_plaguebite -> e41 sc=4.4
+R7.4 celestial: play astralpurif -> assassin sc=13.0
+R7.4 celestial: play celmend -> mage sc=12.4
+R7.4 celestial: play sacredflame -> e39 sc=13.2
+R7.4 celestial: play manabarrier -> assassin sc=7.4
+R7.5 -: STATE deathbringer 53/60 b0 inc30, celestial 66/68 b0 inc6 | Sandworm Ravager 32/81 {poison:13 dbVir:12 dbInfect:1} [Thrash 6], Needle Cactus 23/40 {poison:5} [Long Needle 13], Oasis Bloom 34/36 {poison:1} [Clear Spring ]
+R7.5 deathbringer: play causticblade -> e41 sc=18.9
+R7.5 deathbringer: play stab -> e39 sc=9.5
+R7.5 deathbringer: play prepare sc=7.5
+R7.5 deathbringer: play plaguerat -> e41 sc=50.6
+R7.5 deathbringer: play taintneedle -> e38 sc=2.9
+R7.5 deathbringer: play toxiccut -> e38 sc=5.2
+R7.5 celestial: play celmend -> assassin sc=9.5
+R7.5 celestial: play c3_slowsunrise -> assassin sc=11.3
+R7.5 celestial: play holyspark -> e38 sc=10.3
+R7.5 celestial: play celmend -> e38 sc=7.4
+R7.6 -: STATE deathbringer 55/60 b0 inc0, celestial 62/68 b0 inc0 | Oasis Bloom 20/36 b5 {} [Oasis Water ]
+R7.6 deathbringer: play stab -> e38 sc=8.0
+R7.6 deathbringer: play toxicmist sc=2.6
+R7.6 deathbringer: play db2_plaguebite -> e38 sc=0.7
+R7.6 celestial: play starlit -> mage sc=8.8
+R7.6 celestial: play astralpurif -> assassin sc=10.6
+R7.6 celestial: play sacredflame -> e38 sc=135.7
+R7.6 deathbringer: pick db2_feverbreak
+R7.6 celestial: pick starbound
+R8.1 -: STATE deathbringer 60/60 b0 inc10, celestial 65/68 b0 inc16 | Dune Stalker 52/52 {} [Back Sting 13], Scorpion Stinger 47/47 {} [Impaling Sting 12], Dust Djinn 32/32 {} [Dust Curse ], Brood Worm 47/47 {} [Spawn Scarabs ]
+R8.1 deathbringer: play causticblade -> e49 sc=20.0
+R8.1 deathbringer: play toxicmist sc=10.4
+R8.1 deathbringer: play prepare sc=5.9
+R8.1 deathbringer: play taintneedle -> e49 sc=5.7
+R8.1 deathbringer: play taintneedle -> e49 sc=2.9
+R8.1 deathbringer: play toxiccut -> e49 sc=1.7
+R8.1 celestial: play manabarrier -> mage sc=7.8
+R8.1 celestial: play holyspark -> e49 sc=7.5
+R8.1 celestial: play celmend -> mage sc=3.4
+R8.2 -: STATE deathbringer 52/60 b0 inc23, celestial 58/68 b0 inc17 | Scarab 20/20 {c3summon:1} [Pinch 6], Dune Stalker 11/52 {poison:17} [Sand in the Eyes 7], Scorpion Stinger 45/47 {poison:1} [Tail Strike 13], Dust Djinn 30/32 {poison:1} [Sand Splash 8], Brood Worm 45/47 {poison:1} [Sand Spit 4]
+R8.2 deathbringer: play plaguerat -> e47 sc=39.2
+R8.2 deathbringer: play evade -> mage sc=7.1
+R8.2 deathbringer: play stab -> e50 sc=3.6
+R8.2 deathbringer: play db2_plaguebite -> e50 sc=1.2
+R8.2 celestial: play astralpurif -> assassin sc=18.0
+R8.2 celestial: play c3_slowsunrise -> assassin sc=9.5
+R8.2 celestial: play starlit -> mage sc=14.3
+R8.2 celestial: play holyspark -> e50 sc=7.3
+R8.2 celestial: play guidinglight sc=1.6
+R8.3 -: STATE deathbringer 59/60 b0 inc22, celestial 57/68 b0 inc14 | Scarab 1/20 {c3summon:1 dbVir:5 dbInfect:2 poison:16} [Frenzied Bite 2], Scorpion Stinger 39/47 {poison:5} [Impaling Sting 12], Dust Djinn 24/32 {poison:5} [Sand Splash 8], Brood Worm 44/47 {} [Bite 11]
+R8.3 deathbringer: play stab -> e50 sc=49.3
+R8.3 deathbringer: play causticblade -> e46 sc=17.6
+R8.3 deathbringer: play prepare sc=6.2
+R8.3 deathbringer: play evade -> mage sc=5.9
+R8.3 celestial: play starlit -> mage sc=15.5
+R8.3 celestial: play manabarrier -> mage sc=7.6
+R8.3 celestial: play celmend -> e47 sc=4.4
+R8.3 celestial: play holyspark -> e47 sc=4.3
+R8.4 -: STATE deathbringer 60/60 b0 inc12, celestial 63/68 b0 inc0 | Scorpion Stinger 1/47 {poison:28 dbVir:6 dbInfect:1} [Tail Strike 13], Dust Djinn 7/32 {poison:4} [Dust Curse ], Brood Worm 44/47 {} [Spawn Scarabs ]
+R8.4 deathbringer: play taintneedle -> e46 sc=21.4
+R8.4 deathbringer: play stab -> e47 sc=61.9
+R8.4 deathbringer: play taintneedle -> e48 sc=2.9
+R8.4 deathbringer: play toxiccut -> e48 sc=5.2
+R8.4 celestial: play astralpurif -> mage sc=12.3
+R8.4 celestial: play guidinglight sc=2.8
+R8.4 deathbringer: pick db2_incubate
+R8.4 celestial: pick divinerest
+R9.1 -: STATE deathbringer 60/60 b0 inc63, celestial 68/68 b0 inc33 | Mirage Djinn 202/202 {intangible:1} [Sandstorm Curse 21], Mirage Djinn 202/202 {intangible:1} [Sandstorm Curse 21], Mirage Djinn 202/202 {intangible:1} [Sandstorm Curse 21]
+R9.1 deathbringer: play stab -> e58 sc=369.0
+R9.1 deathbringer: play causticblade -> e57 sc=308.0
+R9.1 deathbringer: play prepare sc=6.4
+R9.1 deathbringer: play toxiccut -> e56 sc=2.2
+R9.1 celestial: play holyspark -> e56 sc=7.5
+R9.1 celestial: play starlit -> assassin sc=5.6
+R9.1 celestial: play guidinglight sc=1.6
+R9.2 -: STATE deathbringer 44/60 b0 inc0, celestial 57/68 b0 inc117 | Mirage Djinn 190/202 b13 {intangible:1} [Mirage Strike 39], Mirage Djinn 190/202 b13 {intangible:1} [Mirage Strike 39], Mirage Djinn 190/202 b13 {intangible:1} [Mirage Strike 39]
+R9.2 deathbringer: play taintneedle -> e59 sc=258.1
+R9.2 deathbringer: play taintneedle -> e60 sc=380.0
+R9.2 deathbringer: play db2_plaguebite -> e56 sc=1.5
+R9.2 deathbringer: play db2_feverbreak -> e56 sc=5.6
+R9.2 celestial: play cleansingray -> mage sc=18.6
+R9.2 celestial: play manabarrier -> mage sc=11.9
+R9.2 celestial: play manabarrier -> mage sc=10.3
+R9.2 celestial: play celmend -> mage sc=7.4
+R9.2 celestial: play c3_slowsunrise -> assassin sc=13.1
+R9.3 -: STATE deathbringer 53/60 b0 inc26, celestial 41/68 b0 inc26 | Mirage Djinn 184/202 {} [Sand Blast 13]
+R9.3 deathbringer: play plaguerat -> e56 sc=62.1
+R9.3 deathbringer: play evade -> mage sc=11.0
+R9.3 deathbringer: play db2_poxcloak sc=6.1
+R9.3 deathbringer: play prepare sc=5.0
+R9.3 deathbringer: play taintneedle -> e56 sc=4.3
+R9.3 celestial: play astralpurif -> mage sc=20.1
+R9.3 celestial: play celmend -> mage sc=14.3
+R9.3 celestial: play manabarrier -> mage sc=6.9
+R9.3 celestial: play holyspark -> e56 sc=2.8
+R9.4 -: STATE deathbringer 50/60 b0 inc23, celestial 52/68 b0 inc12 | Mirage Djinn 166/202 {poison:7 dbVir:5 dbInfect:2} [Sandstorm Curse 21]
+R9.4 deathbringer: play causticblade -> e56 sc=21.0
+R9.4 celestial: play starlit -> assassin sc=10.7
+R9.4 celestial: play manabarrier -> mage sc=8.8
+R9.4 celestial: play guidinglight sc=1.6
+R9.4 celestial: play celmend -> assassin sc=15.1
+R9.5 -: STATE deathbringer 49/60 b0 inc0, celestial 46/68 b0 inc129 | Mirage Djinn 156/202 b13 {poison:14 dbVir:6 dbInfect:1 intangible:1} [Mirage Strike 39], Mirage Djinn 156/202 b13 {poison:14 dbVir:6 dbInfect:1 intangible:1} [Mirage Strike 39], Mirage Djinn 156/202 b13 {poison:14 dbVir:6 dbInfect:1 intangible:1} [Mirage Strike 39]
+R9.5 deathbringer: play taintneedle -> e62 sc=224.8
+R9.5 deathbringer: play db2_feverbreak -> e61 sc=289.8
+R9.5 deathbringer: play stab -> e56 sc=4.9
+R9.5 deathbringer: play toxicmist sc=3.1
+R9.5 celestial: play divinerest -> mage sc=85.4
+R9.5 celestial: play starlit -> assassin sc=13.9
+R9.5 celestial: play sacredflame -> e56 sc=7.4
+R9.6 -: STATE deathbringer 60/60 b0 inc28, celestial 28/68 b0 inc28 | Mirage Djinn 79/202 {poison:57} [Sand Blast 13]
+R9.6 deathbringer: play plaguerat -> e56 sc=99.6
+R9.6 deathbringer: play causticblade -> e56 sc=21.0
+R9.6 celestial: play astralpurif -> mage sc=38.6
+R9.6 celestial: play celmend -> mage sc=18.8
+R9.6 celestial: play astralremedy -> assassin sc=2.4
+R9.6 deathbringer: pick poisonextract
+R9.6 celestial: pick lightconviction
+R10.1 -: STATE deathbringer 51/60 b0 inc14, celestial 27/68 b0 inc7 | Needle Cactus 46/46 {} [Long Needle 14], Khepri, the Sun Devourer 357/357 {sundial:1} [Rising Sun ]
+R10.1 deathbringer: play causticblade -> e68 sc=20.0
+R10.1 deathbringer: play stab -> e68 sc=6.6
+R10.1 deathbringer: play taintneedle -> e68 sc=5.7
+R10.1 deathbringer: play toxicmist sc=4.4
+R10.1 celestial: play manabarrier -> mage sc=13.7
+R10.1 celestial: play holyspark -> e68 sc=7.5
+R10.1 celestial: play holyspark -> e68 sc=4.3
+R10.2 -: STATE deathbringer 51/60 b0 inc37, celestial 26/68 b0 inc33 | Needle Cactus 9/46 {poison:12} [Needle Shot 14], Khepri, the Sun Devourer 355/357 b39 {sundial:1 poison:1 sunRad:2} [Solar Beam 37]
+R10.2 deathbringer: play plaguerat -> e68 sc=119.0
+R10.2 deathbringer: play evade -> mage sc=24.9
+R10.2 deathbringer: play prepare sc=7.2
+R10.2 deathbringer: play taintneedle -> e67 sc=5.4
+R10.2 deathbringer: play toxiccut -> e67 sc=4.0
+R10.2 deathbringer: play db2_plaguebite -> e67 sc=1.8
+R10.2 celestial: play astralpurif -> mage sc=42.1
+R10.2 celestial: play celmend -> mage sc=14.0
+R10.2 celestial: play starlit -> mage sc=17.1
+R10.2 celestial: play manabarrier -> mage sc=9.1
+R10.3 -: STATE deathbringer 27/60 b0 inc24, celestial 38/68 b0 inc24 | Khepri, the Sun Devourer 330/357 {sundial:1 poison:24 sunRad:3 dbVir:4 dbInfect:2} [Sun Flare 24]
+R10.3 deathbringer: play db2_poxcloak sc=27.9
+R10.3 deathbringer: play causticblade -> e67 sc=18.8
+R10.3 deathbringer: play db2_feverbreak -> e67 sc=16.4
+R10.3 celestial: play divinerest -> assassin sc=70.9
+R10.3 celestial: play celmend -> mage sc=23.8
+R10.3 celestial: play lightconviction -> e67 sc=47.8
+R10.4 -: STATE deathbringer 35/60 b0 inc68, celestial 21/68 b0 inc0 | Sun-Roller 21/21 {c3summon:1} [Pinch 6], Sun-Roller 24/24 {c3summon:1} [Pinch 6], Khepri, the Sun Devourer 238/357 b71 {sundial:1 sunRad:3} [Emerge 49]
+R10.4 deathbringer: play toxicmist sc=9.1
+R10.4 deathbringer: play prepare sc=3.8
+R10.4 deathbringer: play taintneedle -> e69 sc=3.0
+R10.4 deathbringer: play toxiccut -> e69 sc=6.4
+R10.4 deathbringer: play taintneedle -> e69 sc=2.9
+R10.4 deathbringer: play db2_plaguebite -> e69 sc=1.9
+R10.4 celestial: play divinerest -> mage sc=39.9
+R10.4 celestial: play guidinglight sc=1.6
+R10.5 -: STATE deathbringer 22/60 b0 inc14, celestial 45/68 b0 inc47 | Sun-Roller 4/21 {c3summon:1 poison:6 dbVir:4 dbInfect:2} [Pinch 6], Sun-Roller 22/24 {c3summon:1 poison:1} [Pinch 6], Khepri, the Sun Devourer 236/357 {sundial:1 sunRad:5 poison:1} [Solar Beam 43]
+R10.5 deathbringer: play plaguerat -> e67 sc=124.0
+R10.5 deathbringer: play toxiccut -> e69 sc=50.8
+R10.5 deathbringer: play evade -> mage sc=15.6
+R10.5 deathbringer: play stab -> e70 sc=7.8
+R10.5 celestial: play celmend -> assassin sc=15.1
+R10.5 celestial: play celmend -> mage sc=15.1
+R10.5 celestial: play starlit -> mage sc=16.3
+R10.5 celestial: play sacredflame -> e70 sc=36.1
+R10.6 -: STATE deathbringer 28/60 b0 inc33, celestial 28/68 b0 inc33 | Khepri, the Sun Devourer 218/357 {sundial:1 sunRad:6 poison:17 dbVir:5 dbInfect:1} [Sun Flare 30]
+R10.6 deathbringer: play causticblade -> e67 sc=21.0
+R10.6 deathbringer: play db2_poxcloak sc=19.3
+R10.6 deathbringer: play taintneedle -> e67 sc=18.0
+R10.6 deathbringer: play stab -> e67 sc=7.8
+R10.6 deathbringer: play toxicmist sc=1.4
+R10.6 celestial: play manabarrier -> assassin sc=34.4
+R10.6 celestial: play cleansingray -> mage sc=26.6
+R10.6 celestial: play c3_slowsunrise -> assassin sc=7.1
+R10.6 celestial: play holyspark -> e67 sc=2.3
+R10.7 -: STATE deathbringer 11/60 b0 inc0, celestial DEAD | Khepri, the Sun Devourer 165/357 {sundial:1 sunRad:6 poison:21} [Sand Tomb ]
+R10.7 deathbringer: play taintneedle -> e67 sc=5.7
+R10.7 deathbringer: play poisonextract -> e67 sc=5.5
+R10.7 deathbringer: play prepare sc=3.8
+R10.7 deathbringer: play db2_feverbreak -> e67 sc=5.6
+R10.8 -: STATE deathbringer 17/60 b0 inc52, celestial DEAD | Khepri, the Sun Devourer 121/357 {sundial:1 poison:3 intangible:1} [Emerge 43]
+R10.8 deathbringer: play plaguerat -> e67 sc=32.6
+R10.8 deathbringer: play taintneedle -> e67 sc=5.7
+R10.8 deathbringer: play db2_poxcloak sc=5.6

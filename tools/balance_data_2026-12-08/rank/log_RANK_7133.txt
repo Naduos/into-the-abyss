@@ -1,0 +1,294 @@
+R1.1 -: STATE deadeye 62/62 b0 inc10, melody 60/60 b0 inc5 | Brass Golem 54/54 {windUp:4} [Clang! ], Steam Harpooner 27/27 {windUp:4} [Chain Harpoon 8]
+R1.1 deadeye: play de_lightfeet -> ranger sc=9.0
+R1.1 deadeye: play de_overwatch -> ranger sc=9.8
+R1.1 deadeye: play de_spotglass -> e22 sc=7.6
+R1.1 deadeye: play ar_crouch -> singer sc=6.4
+R1.1 deadeye: play ar_crouch -> ranger sc=3.5
+R1.1 deadeye: play de_finishing -> e21 sc=3.3
+R1.1 melody: play sgpeptalk -> ranger sc=5.1
+R1.1 melody: play sgcue -> ranger sc=4.7
+R1.2 -: STATE deadeye 62/62 b0 inc14, melody 60/60 b0 inc0 | Brass Golem 54/54 b7 {windUp:3 mark:5 strength:1 etaunt:1} [Brass Bulwark ], Steam Harpooner 8/27 {windUp:3 strength:1} [Harpoon 10]
+R1.2 deadeye: play de_tagshot -> e22 sc=14.8
+R1.2 deadeye: play de_overwatch -> ranger sc=9.8
+R1.2 deadeye: play ar_loosearrow -> e22 sc=6.5
+R1.2 deadeye: play ar_loosearrow -> e22 sc=3.4
+R1.2 deadeye: play de_steadyshot -> e22 sc=1.5
+R1.2 melody: play sgsoftchord -> ranger sc=4.7
+R1.2 melody: play sgcue -> ranger sc=4.7
+R1.2 melody: play sgsoftchord -> ranger sc=4.3
+R1.2 melody: play sgprelude -> ranger sc=3.5
+R1.2 melody: play sgcleansing -> ranger sc=1.6
+R1.3 -: STATE deadeye 62/62 b0 inc13, melody 60/60 b0 inc0 | Brass Golem 31/54 b9 {windUp:2 mark:15 strength:2 bulwark:20} [Hammer Arm 8]
+R1.3 deadeye: play de_spotglass -> e22 sc=11.6
+R1.3 deadeye: play de_finishing -> e22 sc=14.9
+R1.3 deadeye: play de_lightfeet -> ranger sc=11.7
+R1.3 deadeye: play ar_crouch -> ranger sc=6.8
+R1.3 deadeye: play ar_loosearrow -> e22 sc=5.5
+R1.3 deadeye: play ar_crouch -> ranger sc=2.4
+R1.3 melody: play sgpeptalk -> ranger sc=5.1
+R1.3 melody: play sgcue -> ranger sc=4.7
+R1.4 -: STATE deadeye 62/62 b0 inc0, melody 60/60 b0 inc0 | Brass Golem 11/54 {windUp:1 mark:20 strength:3} [Brass Bulwark ]
+R1.4 deadeye: play de_steadyshot -> e22 sc=269.9
+R1.4 deadeye: pick de_doublenock
+R1.4 melody: pick sgmetronome
+R2.4 -: event tram n1 buttons 3 phase event
+R4.4 deadeye: upgrade de_tagshot
+R4.4 melody: upgrade sgmetronome
+R5.1 -: STATE deadeye 62/62 b0 inc24, melody 60/60 b0 inc0 | The Great Clock 214/214 {hours:2 windUp:4} [Pendulum Swing 23]
+R5.1 deadeye: play de_doublenock -> e31 sc=12.8
+R5.1 deadeye: play de_spotglass -> e31 sc=9.5
+R5.1 deadeye: play ar_loosearrow -> e31 sc=8.5
+R5.1 deadeye: play ar_loosearrow -> e31 sc=5.4
+R5.1 deadeye: play de_steadyshot -> e31 sc=3.6
+R5.1 deadeye: play de_finishing -> e31 sc=2.3
+R5.1 melody: play sgsoftchord -> ranger sc=5.6
+R5.1 melody: play sgsoftchord -> ranger sc=5.1
+R5.1 melody: play sgpeptalk -> ranger sc=5.1
+R5.1 melody: play sgcue -> ranger sc=4.7
+R5.2 -: STATE deadeye 48/62 b0 inc16, melody 60/60 b0 inc8 | The Great Clock 179/214 {hours:2 windUp:3 mark:13 strength:1} [Cog Spit 14]
+R5.2 deadeye: play de_tagshot -> e31 sc=23.1
+R5.2 deadeye: play de_lightfeet -> ranger sc=13.0
+R5.2 deadeye: play de_overwatch -> singer sc=9.8
+R5.2 deadeye: play ar_crouch -> ranger sc=9.1
+R5.2 deadeye: play ar_crouch -> singer sc=5.7
+R5.2 melody: play sgmetronome sc=11.6
+R5.2 melody: play sgcue -> ranger sc=4.7
+R5.2 melody: play sgprelude -> ranger sc=2.9
+R5.2 melody: play sghum -> ranger sc=4.9
+R5.2 melody: play sgcleansing -> ranger sc=1.6
+R5.3 -: STATE deadeye 52/62 b0 inc0, melody 60/60 b0 inc0 | The Great Clock 136/214 {hours:1 windUp:2 mark:23 strength:2} [Chime ]
+R5.3 deadeye: play de_steadyshot -> e31 sc=20.7
+R5.3 deadeye: play de_doublenock -> e31 sc=12.1
+R5.3 deadeye: play ar_loosearrow -> e31 sc=7.5
+R5.3 deadeye: play ar_loosearrow -> e31 sc=7.5
+R5.3 deadeye: play de_overwatch -> ranger sc=1.5
+R5.3 melody: play sgpeptalk -> ranger sc=5.1
+R5.3 melody: play sgcue -> ranger sc=4.7
+R5.3 melody: play sghum -> ranger sc=4.6
+R5.3 melody: play sghum -> ranger sc=4.4
+R5.3 melody: play sghum -> ranger sc=2.1
+R5.4 -: STATE deadeye 62/62 b0 inc30, melody 60/60 b0 inc0 | The Great Clock 90/214 b22 {hours:1 windUp:1 mark:31 strength:3} [Pendulum Swing 23]
+R5.4 deadeye: play de_finishing -> e31 sc=45.6
+R5.4 deadeye: play de_tagshot -> e31 sc=14.4
+R5.4 deadeye: play ar_crouch -> ranger sc=11.5
+R5.4 deadeye: play ar_crouch -> ranger sc=8.3
+R5.4 deadeye: play de_spotglass -> e31 sc=3.9
+R5.4 deadeye: play de_lightfeet -> ranger sc=11.5
+R5.4 melody: play sgpeptalk -> ranger sc=5.1
+R5.4 melody: play sgsoftchord -> ranger sc=4.4
+R5.4 melody: play sgcue -> ranger sc=3.5
+R5.4 melody: play sgcleansing -> ranger sc=1.6
+R5.4 melody: play sgsoftchord -> ranger sc=4.0
+R5.5 -: STATE deadeye 62/62 b0 inc42, melody 60/60 b0 inc42 | The Great Clock 35/214 {hours:0 mark:46 strength:4} [Midnight Toll 34]
+R5.5 deadeye: play de_lightfeet -> singer sc=16.2
+R5.5 deadeye: play ar_crouch -> ranger sc=13.4
+R5.5 deadeye: play ar_crouch -> singer sc=11.5
+R5.5 deadeye: play de_overwatch -> singer sc=10.2
+R5.5 deadeye: play de_spotglass -> e31 sc=2.0
+R5.5 deadeye: play de_steadyshot -> e31 sc=461.6
+R5.5 deadeye: pick de_camonet
+R5.5 melody: pick sgheadphones
+R6.1 -: STATE deadeye 62/62 b0 inc12, melody 60/60 b0 inc16 | Brass Golem 62/62 {windUp:4} [Brass Bulwark ], Gatehouse Automaton 58/58 {windUp:4} [Shutters Down ], Steam Harpooner 34/34 {windUp:4} [Chain Harpoon 10], Rivet Gunner 30/30 {windUp:4} [Through-Rivet 11], Boiler Imp 32/32 {windUp:4} [Scald 4]
+R6.1 deadeye: play de_camonet sc=18.2
+R6.1 deadeye: play de_doublenock -> e44 sc=13.5
+R6.1 deadeye: play de_spotglass -> e42 sc=9.5
+R6.1 deadeye: play ar_crouch -> singer sc=7.8
+R6.1 deadeye: play ar_loosearrow -> e44 sc=6.3
+R6.1 melody: play sgmetronome sc=12.5
+R6.1 melody: play sgpeptalk -> ranger sc=5.1
+R6.1 melody: play sgcue -> ranger sc=4.7
+R6.1 melody: play sgsoftchord -> ranger sc=4.0
+R6.1 melody: play sgprelude -> ranger sc=0.5
+R6.1 melody: play sgheadphones sc=6.9
+R6.1 melody: play sghum -> e44 sc=5.6
+R6.2 -: STATE deadeye 61/62 b0 inc24, melody 59/60 b0 inc13 | Brass Golem 62/62 b8 {windUp:3 mark:5 strength:1 bulwark:20} [Hammer Arm 10], Gatehouse Automaton 40/58 b10 {windUp:3 mark:8 strength:1} [Portcullis Slam 9], Steam Harpooner 34/34 {windUp:3 strength:1} [Chain Harpoon 10], Rivet Gunner 30/30 {windUp:3 strength:1} [Through-Rivet 11], Boiler Imp 32/32 {windUp:3 strength:1} [Pressure Valve ]
+R6.2 deadeye: play de_tagshot -> e41 sc=22.8
+R6.2 deadeye: play de_finishing -> e41 sc=47.2
+R6.2 deadeye: play de_overwatch -> ranger sc=15.1
+R6.2 deadeye: play ar_crouch -> ranger sc=8.2
+R6.2 deadeye: play ar_loosearrow -> e45 sc=6.2
+R6.2 melody: play sgwarmsound sc=13.9
+R6.2 melody: play sghum -> e45 sc=6.1
+R6.2 melody: play sgcue -> ranger sc=4.7
+R6.2 melody: play sgsoftchord -> singer sc=3.6
+R6.2 melody: play sgsoftchord -> ranger sc=0.5
+R6.3 -: STATE deadeye 61/62 b0 inc25, melody 59/60 b0 inc5 | Brass Golem 55/62 {windUp:2 mark:5 strength:2} [Hammer Arm 10], Gatehouse Automaton 30/58 {windUp:2 mark:8 strength:2} [Shutters Down ], Rivet Gunner 18/30 {windUp:2 strength:2} [Rivet Shot 12], Boiler Imp 32/32 b7 {windUp:2 strength:2} [Scald 4]
+R6.3 deadeye: play de_overwatch -> ranger sc=19.2
+R6.3 deadeye: play de_camonet sc=17.9
+R6.3 deadeye: play de_lightfeet -> ranger sc=8.7
+R6.3 deadeye: play ar_crouch -> ranger sc=5.2
+R6.3 deadeye: play de_finishing -> e44 sc=5.0
+R6.3 melody: play sghum -> e44 sc=6.1
+R6.3 melody: play sgcue -> ranger sc=4.7
+R6.3 melody: play sgwarmsound sc=4.4
+R6.3 melody: play sgcleansing -> ranger sc=2.6
+R6.3 melody: play sgsoftchord -> ranger sc=1.3
+R6.4 -: STATE deadeye 60/62 b0 inc22, melody 58/60 b0 inc12 | Brass Golem 48/62 {windUp:1 mark:5 strength:3} [Brass Bulwark ], Gatehouse Automaton 7/58 b10 {windUp:1 mark:8 strength:3} [Portcullis Slam 9], Rivet Gunner 9/30 {windUp:1 strength:3} [Rivet Shot 12], Boiler Imp 23/32 {windUp:1 strength:3} [Steam Bolt 11]
+R6.4 deadeye: play de_doublenock -> e45 sc=13.3
+R6.4 deadeye: play ar_loosearrow -> e45 sc=50.0
+R6.4 deadeye: play de_spotglass -> e42 sc=9.5
+R6.4 deadeye: play de_tagshot -> e42 sc=22.1
+R6.4 deadeye: play de_steadyshot -> e42 sc=10.7
+R6.4 deadeye: play ar_crouch -> singer sc=8.2
+R6.4 melody: play sgsoftchord -> ranger sc=6.5
+R6.4 melody: play sghum -> e43 sc=6.1
+R6.4 melody: play sghum -> e43 sc=6.1
+R6.4 melody: play sgprelude -> singer sc=5.8
+R6.4 melody: play sgcue -> ranger sc=4.7
+R6.4 melody: play sgsoftchord -> singer sc=4.1
+R6.4 melody: play sgcleansing -> ranger sc=0.6
+R6.5 -: STATE deadeye 57/62 b0 inc0, melody 58/60 b0 inc0 | Brass Golem 32/62 b8 {mark:20 strength:4 bulwark:20} [Clang! ], Gatehouse Automaton 7/58 {mark:8 strength:4} [Shutters Down ], Boiler Imp 11/32 {strength:4} [Pressure Valve ]
+R6.5 deadeye: play de_doublenock -> e44 sc=11.3
+R6.5 deadeye: play ar_loosearrow -> e44 sc=23.8
+R6.5 deadeye: play ar_loosearrow -> e43 sc=6.0
+R6.5 deadeye: play de_lightfeet -> singer sc=2.4
+R6.5 melody: play sghum -> e43 sc=36.7
+R6.5 melody: play sghum -> ranger sc=4.3
+R6.5 melody: play sgcue -> ranger sc=3.5
+R6.6 -: STATE deadeye 61/62 b0 inc11, melody 58/60 b0 inc0 | Brass Golem 32/62 b6 {mark:20 strength:4 etaunt:1} [Hammer Arm 10]
+R6.6 deadeye: play de_finishing -> e42 sc=24.0
+R6.6 deadeye: play de_steadyshot -> e42 sc=292.4
+R6.6 deadeye: pick de_blastarrow
+R6.6 melody: pick sgrefrain
+R8.6 -: event fortune n1 buttons 4 phase event
+R8.6 -: event fortune n2 buttons 4 phase event
+R8.6 -: event fortune n3 buttons 3 phase event
+R8.6 -: event fortune n4 buttons 4 phase event
+R8.6 -: event fortune n5 buttons 4 phase event
+R8.6 -: event fortune n6 buttons 4 phase event
+R8.6 -: event fortune n7 buttons 3 phase event
+R8.6 -: event fortune n8 buttons 3 phase event
+R8.6 -: event fortune n9 buttons 3 phase event
+R9.6 -: event forge n1 buttons 1 phase event
+R9.6 -: event forge n2 buttons 25 phase event
+R9.6 -: event forge n3 buttons 25 phase event
+R9.6 -: event forge n4 buttons 24 phase event
+R9.6 -: event forge n5 buttons 24 phase event
+R9.6 -: event forge n6 buttons 23 phase event
+R9.6 -: event forge n7 buttons 23 phase event
+R9.6 -: event forge n8 buttons 22 phase event
+R9.6 -: event forge n9 buttons 22 phase event
+R9.6 -: event forge n10 buttons 21 phase event
+R9.6 -: event forge n11 buttons 21 phase event
+R9.6 -: event forge n12 buttons 21 phase event
+R9.6 -: event forge n13 buttons 20 phase event
+R9.6 -: event forge n14 buttons 20 phase event
+R9.6 -: event forge n15 buttons 20 phase event
+R9.6 -: event forge n16 buttons 20 phase event
+R9.6 -: event forge n17 buttons 19 phase event
+R9.6 -: event forge n18 buttons 17 phase event
+R9.6 -: event forge n19 buttons 16 phase event
+R9.6 -: event forge n20 buttons 16 phase event
+R9.6 -: event forge n21 buttons 14 phase event
+R9.6 -: event forge n22 buttons 13 phase event
+R9.6 -: event forge n23 buttons 13 phase event
+R9.6 -: event forge n24 buttons 12 phase event
+R9.6 -: event forge n25 buttons 12 phase event
+R9.6 -: event forge n26 buttons 11 phase event
+R9.6 -: event forge n27 buttons 11 phase event
+R9.6 -: event forge n28 buttons 11 phase event
+R9.6 -: event forge n29 buttons 11 phase event
+R9.6 -: event forge n30 buttons 11 phase event
+R9.6 -: event forge n31 buttons 11 phase event
+R9.6 -: event forge n32 buttons 8 phase event
+R9.6 -: event forge n33 buttons 8 phase event
+R9.6 -: event forge n34 buttons 7 phase event
+R9.6 -: event forge n35 buttons 5 phase event
+R9.6 -: event forge n36 buttons 4 phase event
+R9.6 -: event forge n37 buttons 3 phase event
+R9.6 -: event forge n38 buttons 3 phase event
+R9.6 -: event forge n39 buttons 3 phase event
+R9.6 -: event forge n40 buttons 2 phase event
+R10.1 -: STATE deadeye 61/62 b0 inc31, melody 58/60 b0 inc18 | Saw Arm 57/57 {windUp:4} [Buzzsaw 21], Grabber Arm 52/52 {windUp:4} [Standby ], Archimedes Gearheart 357/357 {windUp:4} [Directing ], Cannon Arm 52/52 {windUp:4} [Back-Row Shell 17], Repair Arm 43/43 {windUp:4} [Standby ]
+R10.1 deadeye: play buddy56 -> e60 sc=21.1
+R10.1 deadeye: play de_spotglass -> e60 sc=13.5
+R10.1 deadeye: play de_tagshot -> e61 sc=20.1
+R10.1 deadeye: play de_finishing -> e60 sc=12.4
+R10.1 deadeye: play de_steadyshot -> e60 sc=11.5
+R10.1 deadeye: play ar_crouch -> ranger sc=10.1
+R10.1 melody: play sgwarmsound sc=16.5
+R10.1 melody: play sghum -> e60 sc=10.1
+R10.1 melody: play sgsoftchord -> ranger sc=6.7
+R10.1 melody: play sghum -> e61 sc=6.6
+R10.1 melody: play sgsoftchord -> singer sc=5.1
+R10.1 melody: play sgcue -> ranger sc=4.7
+R10.2 -: STATE deadeye 49/62 b0 inc0, melody 51/60 b0 inc35 | Saw Arm 6/57 {windUp:3 poison:3 mark:20 strength:1} [Buzzsaw 21], Grabber Arm 38/52 {windUp:3 mark:10 strength:1} [Haul In 10], Archimedes Gearheart 357/357 {windUp:3 strength:1} [Directing ], Cannon Arm 52/52 {windUp:3 strength:1} [Standby ], Repair Arm 43/43 {windUp:3 strength:1} [Standby ]
+R10.2 deadeye: play ar_loosearrow -> e60 sc=79.4
+R10.2 deadeye: play de_camonet sc=11.1
+R10.2 deadeye: play de_overwatch -> singer sc=8.6
+R10.2 deadeye: play ar_loosearrow -> e61 sc=7.3
+R10.2 deadeye: play ar_crouch -> singer sc=7.1
+R10.2 melody: play sgmetronome sc=8.8
+R10.2 melody: play sgcue -> ranger sc=4.7
+R10.2 melody: play sgpeptalk -> ranger sc=2.5
+R10.2 melody: play sgcleansing -> ranger sc=1.1
+R10.3 -: STATE deadeye 49/62 b0 inc20, melody 51/60 b0 inc10 | Grabber Arm 21/52 {windUp:2 mark:10 strength:2} [Standby ], Archimedes Gearheart 357/357 {windUp:2 strength:2 rebuildsaw:2} [Directing ], Cannon Arm 52/52 {windUp:2 strength:2} [Back-Row Shell 17], Repair Arm 43/43 {windUp:2 strength:2} [Patch Up ]
+R10.3 deadeye: play de_blastarrow -> e61 sc=41.5
+R10.3 deadeye: play de_tagshot -> e59 sc=18.3
+R10.3 deadeye: play de_lightfeet -> ranger sc=12.2
+R10.3 deadeye: play de_doublenock -> e59 sc=13.4
+R10.3 deadeye: play de_finishing -> e59 sc=6.4
+R10.3 melody: play sghum -> e59 sc=9.1
+R10.3 melody: play sgwarmsound sc=8.9
+R10.3 melody: play sghum -> e59 sc=6.6
+R10.3 melody: play sgprelude -> singer sc=5.9
+R10.3 melody: play sgsoftchord -> ranger sc=5.5
+R10.3 melody: play sgcue -> ranger sc=4.7
+R10.4 -: STATE deadeye 48/62 b0 inc43, melody 44/60 b0 inc12 | Saw Arm 74/74 {mk2:1} [Standby ], Archimedes Gearheart 302/357 {windUp:1 strength:3 rebuildgrabber:2 mark:18} [Steam Jet 14], Cannon Arm 52/52 {windUp:1 strength:3} [Back-Row Shell 17], Repair Arm 43/43 {windUp:1 strength:3} [Standby ]
+R10.4 deadeye: play ar_crouch -> ranger sc=30.1
+R10.4 deadeye: play de_overwatch -> ranger sc=15.2
+R10.4 deadeye: play ar_loosearrow -> e59 sc=8.4
+R10.4 deadeye: play de_spotglass -> e60 sc=7.5
+R10.4 deadeye: play ar_loosearrow -> e59 sc=7.2
+R10.4 deadeye: play de_steadyshot -> e59 sc=3.5
+R10.4 melody: play sgsoftchord -> ranger sc=18.3
+R10.4 melody: play sgsoftchord -> ranger sc=13.8
+R10.4 melody: play sghum -> e59 sc=7.1
+R10.4 melody: play sgcue -> ranger sc=4.7
+R10.4 melody: play sgpeptalk -> ranger sc=2.5
+R10.4 melody: play sgcleansing -> ranger sc=0.6
+R10.4 melody: play sgsoftchord -> ranger sc=7.6
+R10.5 -: STATE deadeye 26/62 b0 inc23, melody 32/60 b0 inc42 | Saw Arm 74/74 {mk2:1 mark:5} [Buzzsaw 27], Archimedes Gearheart 264/357 {strength:4 rebuildgrabber:1 mark:18} [Directing ], Cannon Arm 43/52 {strength:4} [Back-Row Shell 17], Repair Arm 43/43 {strength:4} [Standby ]
+R10.5 deadeye: play de_camonet sc=59.4
+R10.5 deadeye: play ar_crouch -> singer sc=30.7
+R10.5 deadeye: play de_overwatch -> singer sc=15.1
+R10.5 deadeye: play ar_loosearrow -> e59 sc=9.7
+R10.5 deadeye: play de_finishing -> e60 sc=3.2
+R10.5 melody: play sgsoftchord -> singer sc=28.4
+R10.5 melody: play sgsoftchord -> singer sc=21.8
+R10.5 melody: play sghum -> ranger sc=18.7
+R10.5 melody: play sghum -> ranger sc=11.3
+R10.5 melody: play sgcue -> ranger sc=4.7
+R10.5 melody: play sgpeptalk -> ranger sc=2.0
+R10.6 -: STATE deadeye 19/62 b0 inc41, melody 13/60 b0 inc0 | Saw Arm 46/74 {mk2:1 mark:5} [Buzzsaw 27], Grabber Arm 68/68 {mk2:1} [Haul In 10], Archimedes Gearheart 252/357 {strength:4 mark:18} [Directing ], Cannon Arm 34/52 {strength:4} [Standby ], Repair Arm 43/43 {strength:4} [Standby ]
+R10.6 deadeye: play de_tagshot -> e59 sc=23.8
+R10.6 deadeye: play de_spotglass -> e60 sc=9.5
+R10.6 deadeye: play de_lightfeet -> ranger sc=9.7
+R10.6 deadeye: play ar_crouch -> ranger sc=11.3
+R10.6 deadeye: play de_steadyshot -> e60 sc=8.6
+R10.6 deadeye: play ar_loosearrow -> e60 sc=5.3
+R10.6 melody: play sgwarmsound sc=18.2
+R10.6 melody: play sgprelude -> ranger sc=14.3
+R10.6 melody: play sghum -> singer sc=12.0
+R10.6 melody: play sgcue -> ranger sc=4.7
+R10.7 -: STATE deadeye 1/62 b0 inc13, melody 17/60 b0 inc25 | Saw Arm 33/74 {mk2:1 mark:10} [Standby ], Grabber Arm 68/68 {mk2:1} [Standby ], Archimedes Gearheart 239/357 {strength:4 mark:28} [Directing ], Cannon Arm 34/52 {strength:4} [Back-Row Shell 17], Repair Arm 43/43 {strength:4} [Patch Up ]
+R10.7 deadeye: play de_lightfeet -> singer sc=22.4
+R10.7 deadeye: play de_doublenock -> e60 sc=11.2
+R10.7 deadeye: play de_spotglass -> e60 sc=7.5
+R10.7 deadeye: play de_overwatch -> ranger sc=8.3
+R10.7 deadeye: play ar_loosearrow -> e60 sc=6.4
+R10.7 deadeye: play ar_loosearrow -> e60 sc=4.5
+R10.7 melody: play sgsoftchord -> singer sc=27.3
+R10.7 melody: play sgsoftchord -> singer sc=28.4
+R10.7 melody: play sgsoftchord -> singer sc=21.8
+R10.7 melody: play sghum -> ranger sc=10.8
+R10.7 melody: play sghum -> ranger sc=13.1
+R10.7 melody: play sgcue -> ranger sc=3.5
+R10.8 -: STATE deadeye DEAD, melody 13/60 b0 inc37 | Saw Arm 58/74 b12 {mk2:1 mark:23} [Standby ], Grabber Arm 68/68 {mk2:1} [Haul In 10], Archimedes Gearheart 239/357 {strength:4 mark:28} [Directing ], Cannon Arm 25/52 {strength:4} [Back-Row Shell 17], Repair Arm 43/43 {strength:4} [Standby ]
+R10.8 melody: play sghum -> e61 sc=8.1
+R10.8 melody: play sghum -> e61 sc=6.1
+R10.8 melody: play sghum -> e61 sc=6.1
+R10.8 melody: play sgprelude -> singer sc=3.4
+R10.8 melody: play sgsoftchord -> singer sc=3.9
+R10.8 melody: play sgcue -> singer sc=2.9
+R10.8 melody: play sgpeptalk -> singer sc=1.5

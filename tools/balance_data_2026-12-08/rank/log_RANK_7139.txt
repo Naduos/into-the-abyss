@@ -1,0 +1,289 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc5, rift 62/62 b0 inc5 | Dune Burrower 41/41 {weak:1} [Burrow ], Dust Devil 24/24 {} [Sandblast 4]
+R1.1 nightfighter: play slipaway -> ranger sc=5.6
+R1.1 nightfighter: play brassknucks -> e21 sc=5.5
+R1.1 nightfighter: play sfg_shakedown -> e21 sc=3.2
+R1.1 nightfighter: play loosentie sc=2.0
+R1.1 nightfighter: play suckerpunch -> e21 sc=11.4
+R1.1 rift: play ra_riftshot -> e21 sc=8.3
+R1.1 rift: play ra_shardvolley sc=7.4
+R1.1 rift: play ra_runeforge sc=4.2
+R1.1 rift: play ra_shardfall -> e21 sc=4.6
+R1.1 rift: play ar_loosearrow -> e21 sc=2.3
+R1.2 -: STATE nightfighter 84/84 b0 inc12, rift 62/62 b0 inc9 | Dune Burrower 4/41 b7 {weak:1 intangible:1} [Ambush 11], Dust Devil 21/24 {} [Gale Bolt 10]
+R1.2 nightfighter: play sturdybody sc=11.1
+R1.2 nightfighter: play brassknucks -> e22 sc=7.5
+R1.2 nightfighter: play suckerpunch -> e22 sc=9.4
+R1.2 nightfighter: play brassknucks -> e22 sc=31.1
+R1.2 rift: play ra_waystone -> ranger sc=12.6
+R1.2 rift: play ra_riftshot -> e21 sc=5.9
+R1.2 rift: play ar_crouch -> ranger sc=4.5
+R1.2 rift: play ra_measure sc=0.7
+R1.2 rift: play ar_loosearrow -> e21 sc=0.9
+R1.3 -: STATE nightfighter 84/84 b0 inc0, rift 62/62 b0 inc6 | Dune Burrower 4/41 {weak:1} [Sand Fangs 4]
+R1.3 nightfighter: play brassknucks -> e21 sc=276.3
+R1.3 nightfighter: pick briefcasebonk
+R1.3 rift: pick ra_shardvolley
+R2.1 -: STATE nightfighter 84/84 b0 inc14, rift 62/62 b0 inc7 | Needle Cactus 39/39 {} [Long Needle 12], Dust Djinn 30/30 {weak:1} [Dust Curse ]
+R2.1 nightfighter: play suckerpunch -> e29 sc=9.6
+R2.1 nightfighter: play slipaway -> brawler sc=7.2
+R2.1 nightfighter: play brassknucks -> e29 sc=4.3
+R2.1 nightfighter: play sfg_shakedown -> e29 sc=3.2
+R2.1 rift: play ra_waystone -> brawler sc=18.0
+R2.1 rift: play ra_shardfall -> e29 sc=12.7
+R2.1 rift: play ar_crouch sc=6.5
+R2.1 rift: play ra_runeforge sc=4.2
+R2.2 -: STATE nightfighter 84/84 b0 inc19, rift 60/62 b0 inc3 | Needle Cactus 11/39 {} [Needle Shot 12], Dust Djinn 30/30 {weak:1} [Sand Splash 7]
+R2.2 nightfighter: play briefcasebonk sc=54.2
+R2.2 nightfighter: play brassknucks -> e28 sc=7.5
+R2.2 nightfighter: play sturdybody sc=2.8
+R2.2 nightfighter: play loosentie sc=2.0
+R2.2 nightfighter: play brassknucks -> e28 sc=6.3
+R2.2 rift: play ra_riftshot -> e28 sc=19.1
+R2.2 rift: play ra_riftshot -> e28 sc=280.7
+R2.2 nightfighter: pick slipaway
+R2.2 rift: pick ra_kinetictransfer
+R3.1 -: STATE nightfighter 84/84 b0 inc0, rift 60/62 b0 inc0 | Scarab Queen 184/184 {weak:1} [Lay Eggs ]
+R3.1 nightfighter: play suckerpunch -> e35 sc=6.6
+R3.1 nightfighter: play brassknucks -> e35 sc=3.5
+R3.1 nightfighter: play loosentie sc=2.0
+R3.1 rift: play ra_riftshot -> e35 sc=14.4
+R3.1 rift: play ar_loosearrow -> e35 sc=5.5
+R3.1 rift: play ra_runeforge sc=4.2
+R3.1 rift: play ra_shardvolley sc=6.0
+R3.2 -: STATE nightfighter 84/84 b0 inc7, rift 60/62 b0 inc4 | Scarab Queen 154/184 b16 {weak:1} [Acid Spray 11], Scarab Egg 12/12 {c3summon:1} [Incubating ], Scarab Egg 12/12 {c3summon:1} [Incubating ]
+R3.2 nightfighter: play briefcasebonk sc=11.5
+R3.2 nightfighter: play brassknucks -> e38 sc=6.0
+R3.2 nightfighter: play brassknucks -> e38 sc=39.9
+R3.2 nightfighter: play sturdybody sc=4.0
+R3.2 rift: play ra_waystone -> brawler sc=12.5
+R3.2 rift: play ra_shardvolley sc=12.9
+R3.2 rift: play ar_crouch sc=6.8
+R3.2 rift: play ra_measure sc=0.7
+R3.2 rift: play ra_riftshot -> e37 sc=43.9
+R3.3 -: STATE nightfighter 84/84 b0 inc14, rift 60/62 b0 inc5 | Scarab Queen 152/184 {weak:1} [Royal Mandible 13]
+R3.3 nightfighter: play sturdybody sc=11.8
+R3.3 nightfighter: play slipaway -> ranger sc=5.8
+R3.3 nightfighter: play brassknucks -> e35 sc=5.5
+R3.3 nightfighter: play brassknucks -> e35 sc=4.3
+R3.3 nightfighter: play slipaway -> brawler sc=3.4
+R3.3 rift: play ra_riftshot -> e35 sc=15.3
+R3.3 rift: play ra_waystone -> brawler sc=12.5
+R3.3 rift: play ra_shardfall -> e35 sc=4.4
+R3.3 rift: play ra_measure sc=0.7
+R3.3 rift: play ra_riftshot -> e35 sc=12.4
+R3.4 -: STATE nightfighter 79/84 b0 inc4, rift 55/62 b0 inc4 | Scarab Queen 111/184 b23 {weak:1 strength:1} [Lay Eggs ]
+R3.4 nightfighter: play brassknucks -> e35 sc=9.8
+R3.4 nightfighter: play sfg_shakedown -> e35 sc=5.7
+R3.4 nightfighter: play slipaway -> ranger sc=5.1
+R3.4 nightfighter: play loosentie sc=2.0
+R3.4 nightfighter: play sturdybody sc=2.0
+R3.4 rift: play ra_shardvolley sc=8.0
+R3.4 rift: play ra_shardvolley sc=2.9
+R3.4 rift: play ar_loosearrow -> e35 sc=1.8
+R3.4 rift: play ra_kinetictransfer -> brawler sc=2.9
+R3.4 rift: play ar_crouch sc=1.1
+R3.5 -: STATE nightfighter 75/84 b0 inc8, rift 51/62 b0 inc12 | Scarab Queen 99/184 b16 {weak:3 strength:1 vulnerable:2} [Acid Spray 11], Scarab Egg 12/12 {c3summon:1} [Incubating ], Scarab Egg 12/12 {c3summon:1 weak:1} [Incubating ]
+R3.5 nightfighter: play brassknucks -> e40 sc=46.4
+R3.5 nightfighter: play brassknucks -> e39 sc=43.3
+R3.5 nightfighter: play slipaway -> ranger sc=8.4
+R3.5 rift: play ra_riftshot -> e35 sc=10.1
+R3.5 rift: play ra_shardfall -> e35 sc=9.7
+R3.5 rift: play ra_shardvolley sc=5.8
+R3.5 rift: play ra_shardvolley sc=5.8
+R3.5 rift: play ra_measure sc=0.7
+R3.5 rift: play ra_riftshot -> e35 sc=12.7
+R3.6 -: STATE nightfighter 71/84 b0 inc18, rift 48/62 b0 inc7 | Scarab Queen 84/184 {weak:3 strength:1 vulnerable:1} [Royal Mandible 13]
+R3.6 nightfighter: play sturdybody sc=14.0
+R3.6 nightfighter: play slipaway -> ranger sc=8.7
+R3.6 nightfighter: play provoke sc=3.9
+R3.6 nightfighter: play sfg_shakedown -> e35 sc=2.2
+R3.6 nightfighter: play loosentie sc=2.0
+R3.6 rift: play ra_waystone -> brawler sc=19.3
+R3.6 rift: play ar_loosearrow -> e35 sc=9.8
+R3.6 rift: play ar_crouch sc=4.4
+R3.6 rift: play ra_kinetictransfer -> brawler sc=2.9
+R3.6 rift: play ra_shardvolley sc=8.7
+R3.7 -: STATE nightfighter 64/84 b0 inc6, rift 41/62 b0 inc6 | Scarab Queen 66/184 b23 {weak:5 strength:2 vulnerable:2} [Lay Eggs ]
+R3.7 nightfighter: play slipaway -> ranger sc=9.4
+R3.7 nightfighter: play slipaway -> brawler sc=8.6
+R3.7 nightfighter: play brassknucks -> e35 sc=5.1
+R3.7 nightfighter: play brassknucks -> e35 sc=5.1
+R3.7 nightfighter: play brassknucks -> e35 sc=4.2
+R3.7 rift: play ra_riftshot -> e35 sc=33.2
+R3.7 rift: play ra_riftshot -> e35 sc=12.8
+R3.7 rift: play ra_shardvolley sc=6.8
+R3.7 rift: play ra_shardfall -> e35 sc=4.5
+R3.7 rift: play ra_measure sc=0.7
+R3.7 rift: play ra_riftshot -> e35 sc=18.2
+R3.8 -: STATE nightfighter 58/84 b0 inc11, rift 35/62 b0 inc16 | Scarab Queen 4/184 b16 {weak:4 strength:2 vulnerable:1} [Acid Spray 11], Scarab Egg 12/12 {c3summon:1 weak:1} [Incubating ], Scarab Egg 12/12 {c3summon:1} [Incubating ]
+R3.8 nightfighter: play sturdybody sc=14.9
+R3.8 nightfighter: play slipaway -> ranger sc=13.4
+R3.8 nightfighter: play sfg_shakedown -> e42 sc=6.4
+R3.8 nightfighter: play loosentie sc=2.0
+R3.8 nightfighter: play brassknucks -> e41 sc=44.7
+R3.8 rift: play ra_shardfall -> e42 sc=41.7
+R3.8 rift: play ra_waystone -> ranger sc=17.6
+R3.9 -: STATE nightfighter 53/84 b0 inc22, rift 30/62 b0 inc9 | Scarab Queen 4/184 {weak:4 strength:2} [Royal Mandible 13]
+R3.9 nightfighter: play brassknucks -> e35 sc=328.8
+R3.9 nightfighter: pick sfg_hired
+R3.9 rift: pick ra_kinetictransfer
+R4.9 nightfighter: upgrade sfg_hired
+R5.1 -: STATE nightfighter 53/84 b0 inc0, rift 49/62 b0 inc0 | Barrel Cactus Guard 96/96 {} [Spiny Wall ], Scarab Caller 48/48 {weak:1} [Call Scarab ]
+R5.1 nightfighter: play briefcasebonk sc=11.2
+R5.1 nightfighter: play loosentie sc=2.0
+R5.1 nightfighter: play sfg_shakedown -> e47 sc=1.2
+R5.1 nightfighter: play sfg_hired -> brawler sc=1.1
+R5.1 rift: play ra_shardfall -> e47 sc=7.7
+R5.1 rift: play ar_loosearrow -> e47 sc=5.5
+R5.1 rift: play ra_runeforge sc=4.2
+R5.1 rift: play ra_kinetictransfer -> brawler sc=0.9
+R5.1 rift: play ra_shardvolley sc=9.7
+R5.1 rift: play ra_measure sc=2.5
+R5.2 -: STATE nightfighter 53/84 b0 inc25, rift 47/62 b0 inc10 | Barrel Cactus Guard 79/96 b15 {} [Needle Ram 15], Scarab 24/24 {c3summon:1} [Pinch 7], Scarab Caller 27/48 {weak:1} [Mandible 13]
+R5.2 nightfighter: play slipaway -> brawler sc=12.8
+R5.2 nightfighter: play suckerpunch -> e50 sc=12.1
+R5.2 nightfighter: play brassknucks -> e47 sc=9.5
+R5.2 nightfighter: play brassknucks -> e47 sc=9.5
+R5.2 nightfighter: play brassknucks -> e47 sc=37.8
+R5.2 rift: play ra_riftshot -> e48 sc=28.8
+R5.2 rift: play ra_waystone -> brawler sc=19.9
+R5.2 rift: play ra_riftshot -> e48 sc=14.4
+R5.2 rift: play ar_crouch sc=0.6
+R5.3 -: STATE nightfighter 53/84 b0 inc0, rift 44/62 b0 inc0 | Barrel Cactus Guard 70/96 {weak:2 vulnerable:1 poison:5} [Taunting Spines ]
+R5.3 nightfighter: play sfg_shakedown -> e48 sc=4.1
+R5.3 nightfighter: play brassknucks -> e48 sc=2.1
+R5.3 nightfighter: play brassknucks -> e48 sc=1.3
+R5.3 rift: play ra_riftshot -> e48 sc=37.2
+R5.3 rift: play ra_riftshot -> e48 sc=16.8
+R5.3 rift: play ra_shardvolley sc=1.9
+R5.3 rift: play ar_crouch sc=0.6
+R5.3 nightfighter: pick slipaway
+R5.3 rift: pick ra_runicresonance
+R6.1 -: STATE nightfighter 43/84 b0 inc17, rift 40/62 b0 inc8 | Barrel Cactus Guard 68/68 {} [Spiny Wall ], Needle Cactus 41/41 {weak:1} [Long Needle 12], Scorpion Hexer 36/36 {} [Paralyzing Sting 10], Oasis Bloom 34/34 {} [Pollen Splash 5]
+R6.1 nightfighter: play briefcasebonk sc=17.2
+R6.1 nightfighter: play brassknucks -> e56 sc=4.3
+R6.1 nightfighter: play brassknucks -> e56 sc=4.3
+R6.1 nightfighter: play sfg_shakedown -> e56 sc=3.3
+R6.1 rift: play ra_shardfall -> e56 sc=19.3
+R6.1 rift: play ar_crouch sc=16.3
+R6.1 rift: play ra_kinetictransfer -> brawler sc=6.6
+R6.1 rift: play ar_loosearrow -> e58 sc=9.6
+R6.1 rift: play ra_runeforge sc=4.2
+R6.1 rift: play ra_measure sc=0.6
+R6.1 rift: play ra_runicresonance sc=6.4
+R6.2 -: STATE nightfighter 35/84 b0 inc16, rift 37/62 b0 inc13 | Barrel Cactus Guard 44/68 b11 {weak:1} [Needle Ram 11], Needle Cactus 16/41 {} [Long Needle 12], Scorpion Hexer 36/36 {} [Paralyzing Sting 10], Oasis Bloom 34/34 {} [Oasis Water ]
+R6.2 nightfighter: play sturdybody sc=24.8
+R6.2 nightfighter: play slipaway -> brawler sc=10.8
+R6.2 nightfighter: play slipaway -> ranger sc=10.0
+R6.2 nightfighter: play slipaway -> ranger sc=8.5
+R6.2 nightfighter: play sfg_hired -> ranger sc=1.1
+R6.2 rift: play ra_shardvolley sc=21.5
+R6.2 rift: play ra_riftshot -> e57 sc=16.9
+R6.2 rift: play ra_shardvolley sc=12.3
+R6.2 rift: play ra_crystalward sc=6.6
+R6.2 rift: play ra_kinetictransfer -> ranger sc=0.7
+R6.2 rift: play ra_waystone -> brawler sc=12.7
+R6.3 -: STATE nightfighter 35/84 b0 inc13, rift 36/62 b0 inc12 | Barrel Cactus Guard 43/68 {ice:4} [Needle Ram 11], Needle Cactus 26/41 {ice:4} [Needle Shot 12], Scorpion Hexer 11/36 {ice:4 poison:5 weak:1} [Venom Hex ], Oasis Bloom 22/34 {ice:4} [Pollen Splash 5]
+R6.3 nightfighter: play slipaway -> brawler sc=14.7
+R6.3 nightfighter: play suckerpunch -> e56 sc=6.6
+R6.3 nightfighter: play brassknucks -> e56 sc=2.3
+R6.3 nightfighter: play loosentie sc=2.0
+R6.3 nightfighter: play brassknucks -> e56 sc=2.3
+R6.3 rift: play ra_riftshot -> e56 sc=85.2
+R6.3 rift: play ra_waystone -> brawler sc=16.8
+R6.3 rift: play ra_shardvolley sc=11.9
+R6.3 rift: play ar_crouch sc=6.1
+R6.4 -: STATE nightfighter 35/84 b0 inc3, rift 36/62 b0 inc0 | Barrel Cactus Guard 40/68 {ice:4} [Spiny Wall ], Scorpion Hexer 3/36 {ice:4 poison:4} [Venom Hex ], Oasis Bloom 18/34 {ice:4 weak:4 vulnerable:3} [Oasis Water ]
+R6.4 nightfighter: play sfg_shakedown -> e55 sc=14.9
+R6.4 nightfighter: play slipaway -> brawler sc=6.1
+R6.4 nightfighter: play sfg_hired -> ranger sc=1.1
+R6.4 rift: play ra_shardvolley sc=17.6
+R6.4 rift: play ra_kinetictransfer -> brawler sc=4.2
+R6.4 rift: play ar_loosearrow -> e58 sc=5.0
+R6.4 rift: play ra_measure sc=3.7
+R6.4 rift: play ra_riftshot -> e58 sc=13.9
+R6.5 -: STATE nightfighter 32/84 b0 inc2, rift 28/62 b0 inc0 | Barrel Cactus Guard 11/68 b11 {weak:1 ice:8 poison:5} [Taunting Spines ]
+R6.5 nightfighter: play slipaway -> brawler sc=5.1
+R6.5 nightfighter: play brassknucks -> e58 sc=5.6
+R6.5 nightfighter: play loosentie sc=2.0
+R6.5 rift: play ra_shardvolley sc=257.0
+R6.5 nightfighter: pick pushback
+R6.5 rift: pick ra_rifthook
+R7.1 -: STATE nightfighter 32/84 b0 inc23, rift 27/62 b0 inc14 | Saguaro Brute 74/74 {} [Flurry 7], Needle Cactus 40/40 {weak:1} [Long Needle 13], Dust Devil 31/31 {} [Sandblast 5], Oasis Bloom 31/31 {} [Thorn 7]
+R7.1 nightfighter: play sturdybody sc=37.5
+R7.1 nightfighter: play slipaway -> ranger sc=17.1
+R7.1 nightfighter: play suckerpunch -> e64 sc=8.4
+R7.1 nightfighter: play loosentie sc=2.0
+R7.1 nightfighter: play brassknucks -> e64 sc=4.3
+R7.1 rift: play ra_shardvolley sc=35.9
+R7.1 rift: play ra_runeforge sc=4.2
+R7.1 rift: play ra_shardfall -> e64 sc=5.6
+R7.1 rift: play ar_loosearrow -> e67 sc=14.4
+R7.1 rift: play ra_measure sc=2.5
+R7.1 rift: play ra_kinetictransfer -> ranger sc=5.3
+R7.1 rift: play ra_waystone -> brawler sc=25.4
+R7.2 -: STATE nightfighter 31/84 b0 inc36, rift 21/62 b0 inc9 | Saguaro Brute 67/74 {ice:2} [Flurry 7], Needle Cactus 14/40 {ice:2} [Long Needle 13], Dust Devil 28/31 {ice:2} [Gale Bolt 14], Oasis Bloom 28/31 {ice:2 weak:1} [Pollen Splash 5]
+R7.2 nightfighter: play briefcasebonk sc=17.2
+R7.2 nightfighter: play brassknucks -> e64 sc=8.3
+R7.2 nightfighter: play provoke sc=2.7
+R7.2 nightfighter: play sfg_hired -> brawler sc=1.1
+R7.2 rift: play ra_shardvolley sc=137.8
+R7.2 rift: play ra_riftshot -> e66 sc=42.4
+R7.2 rift: play ra_crystalward sc=20.3
+R7.2 rift: play ar_crouch sc=8.4
+R7.2 rift: play ra_runicresonance sc=6.4
+R7.3 -: STATE nightfighter 23/84 b0 inc12, rift 21/62 b0 inc4 | Saguaro Brute 45/74 {ice:2 weak:1} [Flurry 7], Dust Devil 7/31 {ice:2} [Sandblast 5], Oasis Bloom 24/31 {ice:2} [Clear Spring ]
+R7.3 nightfighter: play brassknucks -> e66 sc=59.0
+R7.3 nightfighter: play slipaway -> brawler sc=19.4
+R7.3 nightfighter: play sfg_shakedown -> e67 sc=7.5
+R7.3 nightfighter: play slipaway -> brawler sc=7.5
+R7.3 nightfighter: play sfg_hired -> ranger sc=1.1
+R7.3 rift: play ra_riftshot -> e67 sc=13.6
+R7.3 rift: play ra_kinetictransfer -> brawler sc=5.9
+R7.3 rift: play ra_rifthook -> e67 sc=4.9
+R7.3 rift: play ra_kinetictransfer -> brawler sc=4.8
+R7.3 rift: play ar_crouch sc=1.3
+R7.3 nightfighter: skip reward ironjaw,grit,slipaway
+R7.3 rift: pick ra_measure
+R8.1 -: STATE nightfighter 23/84 b0 inc0, rift 18/62 b0 inc0 | Dune Burrower 65/65 {weak:1} [Burrow ], Colossal Sandworm 278/278 {} [Burrow ]
+R8.1 nightfighter: play brassknucks -> e73 sc=3.5
+R8.1 nightfighter: play brassknucks -> e73 sc=3.5
+R8.1 rift: play ra_riftshot -> e73 sc=30.1
+R8.1 rift: play ra_riftshot -> e72 sc=16.9
+R8.1 rift: play ra_runeforge sc=4.2
+R8.1 rift: play ra_measure sc=0.6
+R8.2 -: STATE nightfighter 23/84 b0 inc0, rift 18/62 b0 inc44 | Dune Burrower 34/65 b7 {weak:1 intangible:1} [Ambush 16], Colossal Sandworm 270/278 b21 {poison:5 intangible:1} [Emerge & Devour 33]
+R8.2 nightfighter: play loosentie sc=2.0
+R8.2 nightfighter: play sfg_hired -> ranger sc=1.6
+R8.2 nightfighter: play brassknucks -> e73 sc=1.4
+R8.2 nightfighter: play suckerpunch -> e73 sc=3.2
+R8.2 nightfighter: play sfg_shakedown -> e73 sc=0.7
+R8.2 rift: play ra_rifthook -> e72 sc=18.7
+R8.2 rift: play ra_waystone -> ranger sc=21.7
+R8.2 rift: play ra_crystalward sc=18.9
+R8.2 rift: play ra_shardvolley sc=17.9
+R8.2 rift: play ra_measure sc=0.7
+R8.2 rift: play ra_shardfall -> e72 sc=21.0
+R8.3 -: STATE nightfighter 23/84 b0 inc19, rift 5/62 b6 inc27 | Colossal Sandworm 267/278 {poison:4 ice:2} [Sand Quake 19], Dune Burrower 34/65 {weak:1 ice:2} [Sand Fangs 6]
+R8.3 nightfighter: play briefcasebonk sc=33.4
+R8.3 nightfighter: play slipaway -> brawler sc=28.2
+R8.3 nightfighter: play slipaway -> brawler sc=22.5
+R8.3 rift: play ra_riftshot -> e72 sc=24.5
+R8.3 rift: play ra_rifthook -> e72 sc=39.0
+R8.3 rift: play ra_shardvolley sc=8.9
+R8.3 rift: play ra_kinetictransfer -> ranger sc=7.5
+R8.3 rift: play ra_waystone -> ranger sc=28.2
+R8.3 rift: play ar_loosearrow -> e72 sc=6.3
+R8.3 rift: play ra_runicresonance sc=4.0
+R8.3 rift: play ra_shardvolley sc=13.1
+R8.4 -: STATE nightfighter 23/84 b0 inc0, rift DEAD | Colossal Sandworm 205/278 {poison:9 weak:1 vulnerable:1 ice:4} [Burrow ], Dune Burrower 28/65 {weak:1 ice:4} [Burrow ]
+R8.4 nightfighter: play brassknucks -> e72 sc=10.0
+R8.4 nightfighter: play brassknucks -> e72 sc=10.0
+R8.4 nightfighter: play sfg_shakedown -> e72 sc=9.0
+R8.4 nightfighter: play sfg_hired -> brawler sc=1.3
+R8.5 -: STATE nightfighter 23/84 b0 inc48, rift DEAD | Colossal Sandworm 175/278 b21 {poison:8 ice:4 owed:5 intangible:1} [Emerge & Devour 33], Dune Burrower 28/65 b7 {weak:1 ice:4 intangible:1} [Ambush 16]
+R8.5 nightfighter: play sturdybody sc=10.4
+R8.5 nightfighter: play loosentie sc=2.0
+R8.5 nightfighter: play slipaway -> brawler sc=12.5
+R8.5 nightfighter: play brassknucks -> e73 sc=1.4
+R8.5 nightfighter: play brassknucks -> e73 sc=1.4

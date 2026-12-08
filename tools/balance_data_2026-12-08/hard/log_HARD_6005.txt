@@ -1,0 +1,184 @@
+R1.1 -: STATE drunkmaster 84/84 b0 inc0 | Bone Bulwark 22/22 {} [Shield Wall ]
+R1.1 drunkmaster: play dmx_rinse sc=6.6
+R1.1 drunkmaster: play dmx_sober sc=5.7
+R1.1 drunkmaster: play dmoopsie [steal] sc=2.8
+R1.1 drunkmaster: play ironjaw sc=1.4
+R1.2 -: STATE drunkmaster 84/84 b0 inc0 | Bone Bulwark 4/22 b14 {burn:2 poison:2} [Rattle ]
+R1.2 drunkmaster: play hiccupburst [pierce] sc=8.6
+R1.2 drunkmaster: play grit sc=1.9
+R1.3 -: STATE drunkmaster 84/84 b0 inc7 | Bone Bulwark 7/22 b9 {burn:1 poison:1 etaunt:1} [Bone Bash 7]
+R1.3 drunkmaster: play dmoopsie [steal] sc=10.4
+R1.3 drunkmaster: play dmx_rinse sc=6.2
+R1.3 drunkmaster: play dmx_sober sc=5.7
+R1.3 drunkmaster: play ironjaw sc=3.7
+R1.3 drunkmaster: pick dmthief
+R2.1 -: STATE drunkmaster 84/84 b0 inc14 | Blood Bat 26/26 {} [Dive 11]
+R2.1 drunkmaster: play dmoopsie [steal] sc=11.7
+R2.1 drunkmaster: play sturdybody sc=5.9
+R2.1 drunkmaster: play dmx_rinse sc=5.4
+R2.2 -: STATE drunkmaster 84/84 b0 inc12 | Blood Bat 14/26 {burn:2} [Blood Frenzy 3]
+R2.2 drunkmaster: play drunkenfist [steal] sc=23.9
+R2.2 drunkmaster: play hiccupburst [solo] sc=271.5
+R2.2 drunkmaster: pick dmthief
+R4.1 -: STATE drunkmaster 84/84 b0 inc18 | The Master of the House 81/81 {exposed:1} [Riposte 9], Candle Imp 12/12 {} [Hellsparks 3], Candle Imp 12/12 {} [Hellsparks 3], Candle Imp 13/13 {} [Hellsparks 3]
+R4.1 drunkmaster: play dmthief sc=6.9
+R4.1 drunkmaster: play dmx_sober sc=4.5
+R4.1 drunkmaster: play ironjaw sc=2.6
+R4.1 drunkmaster: play grit sc=3.1
+R4.2 -: STATE drunkmaster 65/84 b0 inc22 | The Master of the House 76/81 b21 {poison:1 intangible:1 enGarde:1} [Flurry 6], Candle Imp 12/12 {} [Dark Ward ], Candle Imp 10/12 {} [Dark Ward ], Candle Imp 13/13 {} [Fire Bolt 4]
+R4.2 drunkmaster: play hiccupburst [plunder] sc=29.3
+R4.2 drunkmaster: play dmoopsie [steal] sc=10.4
+R4.2 drunkmaster: play chaser sc=5.2
+R4.2 drunkmaster: play dmx_rinse sc=3.7
+R4.3 -: STATE drunkmaster 56/84 b0 inc27 | The Master of the House 74/81 {intangible:1 enGarde:1} [Lunge 19], Candle Imp 2/12 {} [Fire Bolt 4], Candle Imp 10/12 b5 {strength:1} [Hellsparks 3], Candle Imp 9/13 {} [Dark Ward ]
+R4.3 drunkmaster: play drunkenfist [steal] sc=58.0
+R4.3 drunkmaster: play hiccupburst [plunder] sc=10.5
+R4.3 drunkmaster: play chaser sc=5.3
+R4.4 -: STATE drunkmaster 58/84 b0 inc15 | The Master of the House 73/81 {exposed:1} [Riposte 9], Candle Imp 10/12 {strength:1} [Dark Ward ], Candle Imp 1/13 b5 {strength:1} [Hellsparks 3]
+R4.4 drunkmaster: play dmx_rinse sc=6.4
+R4.4 drunkmaster: play dmx_sober sc=9.3
+R4.4 drunkmaster: play ironjaw sc=4.4
+R4.4 drunkmaster: play grit sc=4.9
+R4.4 drunkmaster: play dmthief sc=0.5
+R4.5 -: STATE drunkmaster 49/84 b0 inc28 | The Master of the House 71/81 b21 {intangible:1 enGarde:1} [Flurry 6], Candle Imp 2/12 b5 {poison:1 strength:2 burn:1} [Fire Bolt 4]
+R4.5 drunkmaster: play hiccupburst [plunder] sc=52.2
+R4.5 drunkmaster: play drunkenfist [steal] sc=34.5
+R4.5 drunkmaster: play chaser sc=6.0
+R4.5 drunkmaster: play grit sc=1.9
+R4.6 -: STATE drunkmaster 49/84 b0 inc21 | The Master of the House 71/81 {intangible:1 enGarde:1} [Lunge 19]
+R4.6 drunkmaster: play hiccupburst [plunder] sc=42.6
+R4.6 drunkmaster: play drunkenfist [heal] sc=19.2
+R4.6 drunkmaster: play dmx_sober sc=12.0
+R4.7 -: STATE drunkmaster 48/84 b0 inc11 | The Master of the House 31/81 {poison:2 exposed:1} [Riposte 9]
+R4.7 drunkmaster: play drunkenfist [steal] sc=36.1
+R4.7 drunkmaster: play dmx_sober sc=12.3
+R4.7 drunkmaster: play dmx_rinse sc=272.5
+R4.7 drunkmaster: pick dmx_haze
+R5.1 -: STATE drunkmaster 50/84 b0 inc9 | Raised Bones 10/10 {c3summon:1} [Bone Claw 5], Crypt Stalker 16/16 {} [Backstab 9], Necromancer 55/55 {} [Raise Dead ]
+R5.1 drunkmaster: play dmx_sober sc=18.6
+R5.1 drunkmaster: play dmx_rinse sc=11.1
+R5.1 drunkmaster: play hiccupburst [solo] sc=8.2
+R5.2 -: STATE drunkmaster 47/84 b0 inc22 | Raised Bones 3/10 {c3summon:1 poison:2} [Rattle Rush 2], Raised Bones 13/13 {c3summon:1} [Bone Guard ], Crypt Stalker 5/16 {burn:1} [Backstab 9], Necromancer 44/55 b14 {poison:5} [Soul Drain 9]
+R5.2 drunkmaster: play drunkenfist [steal] sc=39.5
+R5.2 drunkmaster: play dmoopsie [steal] sc=17.4
+R5.2 drunkmaster: play dmthief sc=4.5
+R5.3 -: STATE drunkmaster 46/84 b0 inc5 | Raised Bones 12/13 b5 {c3summon:1} [Bone Claw 5], Necromancer 39/55 {poison:4} [Raise Dead ]
+R5.3 drunkmaster: play hiccupburst [pierce] sc=9.1
+R5.3 drunkmaster: play chaser sc=6.0
+R5.3 drunkmaster: play drunkenfist [transfer] sc=13.9
+R5.3 drunkmaster: play grit sc=1.9
+R5.4 -: STATE drunkmaster 51/84 b0 inc22 | Raised Bones 5/13 {c3summon:1} [Bone Claw 5], Raised Bones 10/10 {c3summon:1} [Rattle Rush 2], Necromancer 32/55 b14 {poison:3} [Soul Drain 9]
+R5.4 drunkmaster: play dmx_sober sc=23.3
+R5.4 drunkmaster: play dmx_rinse sc=23.3
+R5.4 drunkmaster: play sturdybody sc=13.9
+R5.5 -: STATE drunkmaster 51/84 b0 inc6 | Raised Bones 6/10 {c3summon:1 poison:2} [Bone Claw 5], Necromancer 25/55 {poison:5} [Raise Dead ]
+R5.5 drunkmaster: play drunkenfist [steal] sc=26.2
+R5.5 drunkmaster: play dmx_rinse sc=30.4
+R5.5 drunkmaster: play hiccupburst [solo] sc=12.6
+R5.5 drunkmaster: play chaser sc=5.4
+R5.5 drunkmaster: pick getup
+R6.5 drunkmaster: buy dmrehab
+R7.5 drunkmaster: upgrade dmrehab
+R10.1 -: STATE drunkmaster 76/76 b0 inc22 | Malgrath, the Hollow King 123/123 {decree:1} [Sovereign's Edge 22]
+R10.1 drunkmaster: play drunkenfist [steal] sc=25.7
+R10.1 drunkmaster: play dmx_sober sc=11.1
+R10.1 drunkmaster: play provoke sc=4.0
+R10.2 -: STATE drunkmaster 70/76 b0 inc13 | Malgrath, the Hollow King 99/123 {poison:8} [Dread Command 14]
+R10.2 drunkmaster: play dmoopsie [steal] sc=20.9
+R10.2 drunkmaster: play dmthief sc=4.5
+R10.2 drunkmaster: play grit sc=3.0
+R10.3 -: STATE drunkmaster 70/76 b0 inc33 | Malgrath, the Hollow King 82/123 b25 {strength:3 decree:1 decree2:1} [Hellfire 14], Herald of the Crown 17/17 {c3summon:1 strength:1} [Dark Ward ], Herald of the Crown 14/14 {c3summon:1 strength:1} [Dark Ward ]
+R10.3 drunkmaster: play hiccupburst [plunder] sc=17.4
+R10.3 drunkmaster: play dmx_rinse sc=18.1
+R10.3 drunkmaster: play ironjaw sc=10.2
+R10.4 -: STATE drunkmaster 42/76 b0 inc39 | Malgrath, the Hollow King 80/123 {strength:2 burn:1} [Molten Cleave 24], Herald of the Crown 12/17 b6 {c3summon:1 strength:1} [Fire Bolt 5], Herald of the Crown 12/14 b6 {c3summon:1 strength:1} [Hellsparks 3]
+R10.4 drunkmaster: play drunkenfist [steal] sc=121.8
+R10.4 drunkmaster: play getup sc=16.7
+R10.4 drunkmaster: play grit sc=6.0
+R10.4 drunkmaster: play chaser sc=5.2
+R10.4 drunkmaster: play provoke sc=3.7
+R10.5 -: STATE drunkmaster 54/76 b0 inc37 | Malgrath, the Hollow King 72/123 {strength:2 decree:1 decree2:1} [Royal Execution 10], Herald of the Crown 4/17 {c3summon:1 strength:1} [Fire Bolt 5], Herald of the Crown 12/14 {c3summon:1 strength:1} [Hellsparks 3]
+R10.5 drunkmaster: play drunkenfist [steal] sc=90.0
+R10.5 drunkmaster: play dmx_sober sc=22.9
+R10.5 drunkmaster: play dmthief sc=0.5
+R10.6 -: STATE drunkmaster 56/76 b0 inc5 | Malgrath, the Hollow King 51/123 {strength:2 poison:2} [Call the Shadows ], Herald of the Crown 5/14 {c3summon:1 strength:1 poison:2} [Hellsparks 3]
+R10.6 drunkmaster: play hiccupburst [plunder] sc=44.6
+R10.6 drunkmaster: play dmx_rinse sc=21.1
+R10.6 drunkmaster: play chaser sc=4.6
+R10.6 drunkmaster: play grit sc=1.9
+R10.6 drunkmaster: play ironjaw sc=1.4
+R10.7 -: STATE drunkmaster 63/76 b0 inc5 | Malgrath, the Hollow King 38/123 b26 {strength:1 burn:2} [Gathering Doom (Cataclysm next!) ], Herald of the Crown 13/13 {c3summon:1 strength:1} [Fire Bolt 5]
+R10.7 drunkmaster: play drunkenfist [transfer] sc=39.0
+R10.7 drunkmaster: play dmx_rinse sc=18.8
+R10.7 drunkmaster: play chaser sc=4.4
+R10.7 drunkmaster: play grit sc=1.9
+R10.8 -: STATE drunkmaster 70/76 b0 inc26 | Malgrath, the Hollow King 26/123 b54 {strength:4 burn:5} [Cataclysm 32]
+R10.8 drunkmaster: play hiccupburst [pierce] sc=220.5
+R10.8 drunkmaster: play dmx_sober sc=17.5
+R10.8 drunkmaster: play grit sc=7.3
+R10.8 drunkmaster: play dmrehab sc=5.0
+R10.8 drunkmaster: pick dmafterparty
+R11.1 -: STATE drunkmaster 76/84 b0 inc23 | Smog Weaver 20/20 {windUp:4} [Soot Splash 7], Boiler Imp 18/18 {windUp:4} [Scald 9], Assembly Line 19/19 {windUp:4} [Print Drone ], Oilcan Mechanic 16/16 {windUp:4} [Spanner Tap 9]
+R11.1 drunkmaster: play drunkenfist [steal] sc=26.8
+R11.1 drunkmaster: play getup sc=6.1
+R11.1 drunkmaster: play grit sc=1.9
+R11.2 -: STATE drunkmaster 71/84 b0 inc29 | Smog Weaver 20/20 {windUp:3 strength:1} [Gas Jet 12], Boiler Imp 18/18 {windUp:3 strength:1} [Pressure Valve ], Assembly Line 15/19 b5 {windUp:3 strength:1} [Conveyor Slam 12], Drone 9/9 {c3summon:1 windUp:2 strength:1} [Zap 7], Oilcan Mechanic 8/16 {windUp:3 strength:1} [Oil Up ]
+R11.2 drunkmaster: play hiccupburst [plunder] sc=27.6
+R11.2 drunkmaster: play dmoopsie [steal] sc=40.5
+R11.2 drunkmaster: play dmx_rinse sc=46.3
+R11.2 drunkmaster: play ironjaw sc=5.5
+R11.3 -: STATE drunkmaster 57/84 b0 inc41 | Smog Weaver 8/20 {windUp:2 strength:1} [Soot Splash 7], Boiler Imp 18/18 b14 {windUp:2 strength:1} [Scald 9], Assembly Line 14/19 {windUp:2 strength:1} [Spark Shower 8], Drone 7/9 {c3summon:1 windUp:1 strength:1} [Needle Drop 6], Oilcan Mechanic 8/16 {windUp:2 strength:2} [Spanner Tap 9]
+R11.3 drunkmaster: play dmx_sober sc=31.0
+R11.3 drunkmaster: play chaser sc=11.9
+R11.3 drunkmaster: play dmx_sober sc=38.8
+R11.4 -: STATE drunkmaster 28/84 b0 inc0 | Boiler Imp 9/18 {windUp:1 strength:2 poison:8} [Pressure Valve ], Assembly Line 8/19 {windUp:1 strength:2 poison:2} [Print Drone ], Drone 7/9 {c3summon:1 strength:2} [Hover ], Oilcan Mechanic 8/16 {windUp:1 strength:3} [Grease the Gears ]
+R11.4 drunkmaster: play drunkenfist [transfer] sc=55.3
+R11.4 drunkmaster: play hiccupburst [plunder] sc=230.5
+R11.4 drunkmaster: play dmthief sc=0.5
+R11.5 -: STATE drunkmaster 31/84 b0 inc0 | Oilcan Mechanic 3/16 b7 {strength:4} [Oil Up ]
+R11.5 drunkmaster: play dmx_rinse sc=290.8
+R11.5 drunkmaster: pick dmtouched
+R14.5 drunkmaster: upgrade dmafterparty
+R15.1 -: STATE drunkmaster 56/84 b0 inc38 | Tick 72/72 {inSync:1 windUp:4} [Pincer 18], Tock 72/72 {inSync:1 windUp:4} [Pincer 18]
+R15.1 drunkmaster: play drunkenfist [steal] sc=41.3
+R15.1 drunkmaster: play dmrehab sc=9.0
+R15.1 drunkmaster: play grit sc=4.0
+R15.2 -: STATE drunkmaster 31/84 b0 inc32 | Tick 64/72 {inSync:1 windUp:3 strength:1} [Crossfire 14], Tock 68/72 {inSync:1 windUp:3 strength:1} [Crossfire 14]
+R15.2 drunkmaster: play hiccupburst [plunder] sc=48.4
+R15.2 drunkmaster: play ironjaw sc=21.3
+R15.2 drunkmaster: play chaser sc=17.6
+R15.3 -: STATE drunkmaster 12/84 b0 inc0 | Tick 59/72 {inSync:1 windUp:2 strength:1} [Mainspring ], Tock 59/72 {inSync:1 windUp:2 strength:1} [Mainspring ]
+R15.3 drunkmaster: play dmx_sober sc=39.8
+R15.3 drunkmaster: play getup sc=31.6
+R15.3 drunkmaster: play dmx_rinse sc=24.4
+R15.3 drunkmaster: play dmoopsie [heal] sc=12.7
+R15.4 -: STATE drunkmaster 29/84 b0 inc54 | Tick 4/72 b21 {inSync:1 windUp:1 strength:2 poison:8 burn:1 tempo:1} [Pincer 18], Tock 51/72 b21 {inSync:1 windUp:1 strength:2 tempo:1} [Pincer 18]
+R15.4 drunkmaster: play drunkenfist [steal] sc=59.2
+R15.4 drunkmaster: play ironjaw sc=36.0
+R15.4 drunkmaster: play dmthief sc=0.5
+R15.5 -: STATE drunkmaster 8/84 b0 inc0 | Tock 48/72 {strength:5 offBeat:1} [Mainspring ]
+R15.5 drunkmaster: play dmx_sober sc=41.9
+R15.5 drunkmaster: play dmx_rinse sc=23.6
+R15.5 drunkmaster: play chaser sc=15.1
+R15.5 drunkmaster: play grit sc=1.9
+R15.5 drunkmaster: play dmthief sc=0.5
+R15.6 -: STATE drunkmaster 16/84 b0 inc23 | Tock 3/72 b21 {strength:5 burn:2 offBeat:1 poison:8} [Pincer 18]
+R15.6 drunkmaster: play drunkenfist [heal] sc=422.6
+R15.6 drunkmaster: pick dmx_leech
+R17.1 -: STATE drunkmaster 44/84 b0 inc24 | Gatehouse Automaton 51/51 {windUp:4} [Halt! ], Steam Harpooner 29/29 {windUp:4} [Chain Harpoon 20]
+R17.1 drunkmaster: play dmx_sober sc=23.0
+R17.1 drunkmaster: play ironjaw sc=11.8
+R17.1 drunkmaster: play dmthief sc=4.5
+R17.2 -: STATE drunkmaster 28/84 b0 inc47 | Gatehouse Automaton 43/51 b16 {windUp:3 poison:5 strength:1 etaunt:1} [Portcullis Slam 19], Steam Harpooner 25/29 {windUp:3 poison:2 strength:1} [Chain Harpoon 20]
+R17.2 drunkmaster: play drunkenfist [steal] sc=37.1
+R17.2 drunkmaster: play provoke sc=45.0
+R17.2 drunkmaster: play chaser sc=18.9
+R17.2 drunkmaster: play dmx_rinse sc=9.1
+R17.3 -: STATE drunkmaster 10/84 b0 inc24 | Gatehouse Automaton 37/51 {windUp:2 poison:4 strength:2} [Halt! ], Steam Harpooner 15/29 {windUp:2 poison:1 strength:2 burn:1} [Chain Harpoon 20]
+R17.3 drunkmaster: play dmx_haze sc=86.4
+R17.3 drunkmaster: play getup sc=43.5
+R17.3 drunkmaster: play grit sc=1.9
+R17.4 -: STATE drunkmaster 3/84 b0 inc28 | Gatehouse Automaton 33/51 b16 {windUp:1 poison:3 strength:3 etaunt:1} [Shutters Down ], Steam Harpooner 13/29 {windUp:1 strength:3} [Chain Harpoon 20]
+R17.4 drunkmaster: play dmoopsie [transfer] sc=19.7
+R17.4 drunkmaster: play dmx_sober sc=16.3
+R17.4 drunkmaster: play chaser sc=5.0

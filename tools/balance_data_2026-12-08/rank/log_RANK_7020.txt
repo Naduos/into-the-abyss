@@ -1,0 +1,261 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc22, tidecaller 66/66 b0 inc5 | Piston Brute 56/56 {} [Piston Slam 11], Steam Harpooner 27/27 {} [Chain Harpoon 8]
+R1.1 nightfighter: play slipaway -> brawler sc=7.7
+R1.1 nightfighter: play brassknucks -> e22 sc=5.5
+R1.1 nightfighter: play sfg_shakedown -> e22 sc=3.3
+R1.1 nightfighter: play loosentie sc=2.0
+R1.1 nightfighter: play sturdybody sc=8.7
+R1.1 tidecaller: play undertow -> e22 sc=13.8
+R1.1 tidecaller: play brineshield -> eldritch sc=7.9
+R1.1 tidecaller: play brineshield -> brawler sc=6.7
+R1.1 tidecaller: play summonspawn sc=2.8
+R1.2 -: STATE nightfighter 84/84 b0 inc23, tidecaller 66/66 b0 inc5 | Piston Brute 37/56 {} [Double Stroke 6], Steam Harpooner 20/27 {} [Chain Harpoon 8]
+R1.2 nightfighter: play brassknucks -> e22 sc=11.5
+R1.2 nightfighter: play suckerpunch -> e22 sc=13.5
+R1.2 nightfighter: play brassknucks -> e22 sc=10.3
+R1.2 nightfighter: play sturdybody sc=9.6
+R1.2 tidecaller: play undertow -> e22 sc=51.2
+R1.2 tidecaller: play eldritchbite -> e21 sc=9.0
+R1.2 tidecaller: play fling -> e21 sc=285.1
+R1.2 nightfighter: pick briefcasebonk
+R1.2 tidecaller: pick callspecialists
+R2.2 -: event anomaly n1 buttons 1 phase event
+R2.2 -: event anomaly n2 buttons 44 phase event
+R2.2 -: event anomaly n3 buttons 44 phase event
+R2.2 -: event anomaly n4 buttons 43 phase event
+R2.2 -: event anomaly n5 buttons 43 phase event
+R2.2 -: event anomaly n6 buttons 32 phase event
+R2.2 -: event anomaly n7 buttons 32 phase event
+R2.2 -: event anomaly n8 buttons 21 phase event
+R2.2 -: event anomaly n9 buttons 21 phase event
+R2.2 -: event anomaly n10 buttons 20 phase event
+R2.2 -: event anomaly n11 buttons 20 phase event
+R2.2 -: event anomaly n12 buttons 19 phase event
+R2.2 -: event anomaly n13 buttons 19 phase event
+R2.2 -: event anomaly n14 buttons 19 phase event
+R2.2 -: event anomaly n15 buttons 19 phase event
+R2.2 -: event anomaly n16 buttons 19 phase event
+R2.2 -: event anomaly n17 buttons 18 phase event
+R2.2 -: event anomaly n18 buttons 18 phase event
+R2.2 -: event anomaly n19 buttons 15 phase event
+R2.2 -: event anomaly n20 buttons 14 phase event
+R2.2 -: event anomaly n21 buttons 14 phase event
+R2.2 -: event anomaly n22 buttons 14 phase event
+R2.2 -: event anomaly n23 buttons 13 phase event
+R2.2 -: event anomaly n24 buttons 12 phase event
+R2.2 -: event anomaly n25 buttons 11 phase event
+R2.2 -: event anomaly n26 buttons 9 phase event
+R2.2 -: event anomaly n27 buttons 9 phase event
+R2.2 -: event anomaly n28 buttons 8 phase event
+R2.2 -: event anomaly n29 buttons 8 phase event
+R2.2 -: event anomaly n30 buttons 7 phase event
+R2.2 -: event anomaly n31 buttons 7 phase event
+R2.2 -: event anomaly n32 buttons 5 phase event
+R2.2 -: event anomaly n33 buttons 5 phase event
+R2.2 -: event anomaly n34 buttons 5 phase event
+R2.2 -: event anomaly n35 buttons 5 phase event
+R2.2 -: event anomaly n36 buttons 5 phase event
+R2.2 -: event anomaly n37 buttons 3 phase event
+R2.2 -: event anomaly n38 buttons 2 phase event
+R2.2 -: event anomaly n39 buttons 1 phase event
+R2.2 -: event anomaly n40 buttons 0 phase event
+R2.2 -: event fallback {"t":"evclick","k":"leave"} pend null
+R3.2 -: event tram n1 buttons 3 phase event
+R3.1 -: STATE nightfighter 76/84 b0 inc15, tidecaller 59/66 b0 inc0 | The Conductor 150/150 {timetable:3} [Ticket Punch 15]
+R3.1 nightfighter: play briefcasebonk sc=17.2
+R3.1 nightfighter: play sfg_take sc=5.2
+R3.1 nightfighter: play loosentie sc=2.0
+R3.1 nightfighter: play deepbreath sc=1.6
+R3.1 tidecaller: play undertow -> e28 sc=10.9
+R3.1 tidecaller: play abyssmutation sc=4.6
+R3.1 tidecaller: play summonspawn sc=2.8
+R3.2 -: STATE nightfighter 61/84 b0 inc29, tidecaller 61/66 b0 inc0 | The Conductor 119/150 {timetable:2} [Brake Lever 22]
+R3.2 nightfighter: play brassknucks -> e28 sc=7.5
+R3.2 nightfighter: play suckerpunch -> e28 sc=10.5
+R3.2 nightfighter: play brassknucks -> e28 sc=6.3
+R3.2 nightfighter: play brassknucks -> e28 sc=6.3
+R3.2 nightfighter: play loosentie sc=2.0
+R3.2 tidecaller: play eldritchbite -> e28 sc=20.8
+R3.2 tidecaller: play brineshield -> brawler sc=11.7
+R3.2 tidecaller: play fling -> e28 sc=5.3
+R3.3 -: STATE nightfighter 41/84 b0 inc0, tidecaller 61/66 b0 inc0 | The Conductor 54/150 {timetable:1} [Mind your Heads! ]
+R3.3 nightfighter: play brassknucks -> e28 sc=18.0
+R3.3 nightfighter: play sfg_shakedown -> e28 sc=10.5
+R3.3 nightfighter: play deepbreath sc=2.8
+R3.3 nightfighter: play brassknucks -> e28 sc=16.3
+R3.3 nightfighter: play loosentie sc=2.0
+R3.3 nightfighter: play brassknucks -> e28 sc=274.0
+R3.3 nightfighter: pick sfg_collection
+R3.3 tidecaller: pick riptide
+R4.1 -: STATE nightfighter 41/84 b0 inc7, tidecaller 61/66 b0 inc7 | Tesla Coil 40/40 {} [Arc Storm 6], Assembly Line 48/48 {} [Print Drone ]
+R4.1 nightfighter: play suckerpunch -> e34 sc=12.6
+R4.1 nightfighter: play sfg_take sc=8.5
+R4.1 nightfighter: play sfg_shakedown -> e34 sc=3.2
+R4.1 tidecaller: play undertow -> e34 sc=11.1
+R4.1 tidecaller: play abyssmutation sc=6.2
+R4.1 tidecaller: play brineshield -> brawler sc=6.6
+R4.2 -: STATE nightfighter 41/84 b0 inc36, tidecaller 56/66 b0 inc7 | Tesla Coil 23/40 {} [Lightning Arc 17], Assembly Line 48/48 {} [Conveyor Slam 14], Drone 26/26 {c3summon:1} [Needle Drop 6]
+R4.2 nightfighter: play briefcasebonk sc=18.7
+R4.2 nightfighter: play sfg_collection -> e34 sc=119.3
+R4.2 nightfighter: play brassknucks -> e36 sc=6.3
+R4.2 nightfighter: play brassknucks -> e36 sc=6.3
+R4.2 nightfighter: play loosentie sc=2.0
+R4.2 tidecaller: play eldritchbite -> e36 sc=48.1
+R4.2 tidecaller: play eldritchbite -> e35 sc=12.8
+R4.2 tidecaller: play summonspawn sc=2.8
+R4.3 -: STATE nightfighter 28/84 b0 inc6, tidecaller 56/66 b0 inc6 | Assembly Line 21/48 {} [Spark Shower 5]
+R4.3 nightfighter: play sfg_collection -> e35 sc=319.1
+R4.3 nightfighter: pick sfg_hush
+R4.3 tidecaller: pick abyssinstinct
+R5.1 -: STATE nightfighter 28/84 b0 inc16, tidecaller 56/66 b0 inc16 | Tick 122/122 {inSync:1} [Pincer 16], Tock 122/122 {inSync:1} [Pincer 16]
+R5.1 nightfighter: play sfg_hush -> brawler sc=50.7
+R5.1 nightfighter: play suckerpunch -> e42 sc=14.2
+R5.1 nightfighter: play sfg_collection -> e42 sc=5.6
+R5.1 tidecaller: play eldritchbite -> e42 sc=17.3
+R5.1 tidecaller: play abyssalward -> eldritch sc=6.9
+R5.1 tidecaller: play eldritchbite -> e42 sc=6.6
+R5.2 -: STATE nightfighter 27/84 b0 inc26, tidecaller 51/66 b0 inc14 | Tick 84/122 {inSync:1} [Crossfire 13], Tock 122/122 {inSync:1} [Crossfire 13]
+R5.2 nightfighter: play sturdybody sc=48.9
+R5.2 nightfighter: play sfg_take sc=15.5
+R5.2 nightfighter: play brassknucks -> e42 sc=10.3
+R5.2 nightfighter: play loosentie sc=2.0
+R5.2 tidecaller: play undertow -> e42 sc=17.6
+R5.2 tidecaller: play abyssinstinct sc=8.2
+R5.2 tidecaller: play summonspawn sc=2.8
+R5.2 tidecaller: play fling -> e42 sc=5.3
+R5.3 -: STATE nightfighter 14/84 b0 inc0, tidecaller 39/66 b0 inc0 | Tick 47/122 {inSync:1} [Mainspring ], Tock 122/122 {inSync:1} [Mainspring ]
+R5.3 nightfighter: play briefcasebonk sc=19.2
+R5.3 nightfighter: play brassknucks -> e42 sc=8.3
+R5.3 nightfighter: play loosentie sc=2.0
+R5.3 nightfighter: play deepbreath sc=1.6
+R5.3 nightfighter: play brassknucks -> e42 sc=8.3
+R5.3 tidecaller: play riptide sc=33.5
+R5.3 tidecaller: play eldritchbite -> e43 sc=6.6
+R5.4 -: STATE nightfighter 14/84 b0 inc0, tidecaller 39/66 b0 inc20 | Tock 109/122 b14 {offBeat:1 strength:2} [Pincer 16]
+R5.4 nightfighter: play sfg_hush -> brawler sc=23.7
+R5.4 nightfighter: play sfg_collection -> e43 sc=31.4
+R5.4 nightfighter: play brassknucks -> e43 sc=24.3
+R5.4 tidecaller: play eldritchbite -> e43 sc=24.6
+R5.4 tidecaller: play abyssalward -> eldritch sc=11.1
+R5.4 tidecaller: play abyssalward -> eldritch sc=8.5
+R5.4 tidecaller: play summonspawn sc=2.8
+R5.5 -: STATE nightfighter 14/84 b0 inc0, tidecaller 38/66 b0 inc17 | Tock 29/122 {offBeat:1 strength:2} [Crossfire 13]
+R5.5 nightfighter: play brassknucks -> e43 sc=15.5
+R5.5 nightfighter: play sfg_shakedown -> e43 sc=9.5
+R5.5 nightfighter: play loosentie sc=2.0
+R5.5 nightfighter: play sfg_hush -> eldritch sc=33.2
+R5.5 nightfighter: play deepbreath sc=1.6
+R5.5 tidecaller: play undertow -> e43 sc=296.8
+R5.5 nightfighter: pick overtime
+R5.5 tidecaller: pick abyssinstinct
+R7.5 -: event replicator n1 buttons 6 phase event
+R7.5 -: event replicator n2 buttons 19 phase event
+R7.5 -: event replicator n3 buttons 17 phase event
+R7.5 -: event replicator n4 buttons 17 phase event
+R7.5 -: event replicator n5 buttons 16 phase event
+R7.5 -: event replicator n6 buttons 16 phase event
+R8.5 -: event fortune n1 buttons 4 phase event
+R8.5 -: event fortune n2 buttons 4 phase event
+R8.5 -: event fortune n3 buttons 4 phase event
+R8.5 -: event fortune n4 buttons 3 phase event
+R8.5 -: event fortune n5 buttons 4 phase event
+R8.5 -: event fortune n6 buttons 4 phase event
+R8.5 -: event fortune n7 buttons 4 phase event
+R8.5 -: event fortune n8 buttons 3 phase event
+R8.5 -: event fortune n9 buttons 3 phase event
+R8.5 -: event fortune n10 buttons 3 phase event
+R8.5 -: event fortune n11 buttons 3 phase event
+R8.5 -: event fortune n12 buttons 2 phase event
+R9.5 tidecaller: upgrade abyssmutation
+R10.1 -: STATE nightfighter 64/84 b0 inc30, tidecaller 60/66 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 nightfighter: play sfg_hush -> eldritch sc=38.1
+R10.1 nightfighter: play brassknucks -> e56 sc=4.3
+R10.1 nightfighter: play loosentie sc=2.0
+R10.1 nightfighter: play brassknucks -> e56 sc=4.3
+R10.1 tidecaller: play riptide sc=31.3
+R10.1 tidecaller: play riptide sc=11.8
+R10.1 tidecaller: play undertow -> e56 sc=5.5
+R10.2 -: STATE nightfighter 34/84 b0 inc0, tidecaller 61/66 b0 inc31 | Saw Arm 30/57 {} [Buzzsaw 21], Grabber Arm 46/52 {} [Haul In 10], Archimedes Gearheart 351/357 {} [Directing ], Cannon Arm 46/52 {} [Standby ], Repair Arm 37/43 {} [Standby ]
+R10.2 nightfighter: play overtime -> e56 sc=121.1
+R10.2 nightfighter: play briefcasebonk sc=18.8
+R10.2 nightfighter: play sfg_shakedown -> e55 sc=7.3
+R10.2 tidecaller: play eldritchbite -> e57 sc=48.6
+R10.2 tidecaller: play eldritchbite -> e55 sc=8.6
+R10.2 tidecaller: play abyssinstinct sc=7.0
+R10.3 -: STATE nightfighter 34/84 b0 inc9, tidecaller 61/66 b0 inc17 | Archimedes Gearheart 331/357 {rebuildsaw:2 rebuildgrabber:2} [Directing ], Cannon Arm 46/52 {} [Back-Row Shell 17], Repair Arm 37/43 {} [Patch Up ]
+R10.3 nightfighter: play brassknucks -> e55 sc=17.5
+R10.3 nightfighter: play brassknucks -> e55 sc=17.5
+R10.3 nightfighter: play suckerpunch -> e55 sc=21.0
+R10.3 nightfighter: play sfg_take sc=7.6
+R10.3 tidecaller: play brineshield -> brawler sc=12.5
+R10.3 tidecaller: play abyssalward -> eldritch sc=8.0
+R10.3 tidecaller: play abyssalward -> eldritch sc=6.2
+R10.3 tidecaller: play abyssinstinct sc=3.0
+R10.4 -: STATE nightfighter 34/84 b0 inc10, tidecaller 58/66 b0 inc34 | Saw Arm 74/74 {mk2:1} [Standby ], Archimedes Gearheart 279/357 {rebuildgrabber:1} [Steam Jet 14], Cannon Arm 46/52 {} [Back-Row Shell 17], Repair Arm 43/43 b12 {} [Standby ]
+R10.4 nightfighter: play overtime -> e56 sc=68.7
+R10.4 nightfighter: play sfg_hush -> eldritch sc=28.4
+R10.4 tidecaller: play riptide sc=54.9
+R10.4 tidecaller: play eldritchbite -> e59 sc=11.6
+R10.4 tidecaller: play riptide sc=9.5
+R10.5 -: STATE nightfighter 24/84 b0 inc25, tidecaller 49/66 b0 inc19 | Grabber Arm 68/68 {mk2:1} [Standby ], Archimedes Gearheart 273/357 {rebuildsaw:2} [Steam Jet 14], Cannon Arm 40/52 {} [Back-Row Shell 17], Repair Arm 24/43 {} [Standby ]
+R10.5 nightfighter: play brassknucks -> e59 sc=48.9
+R10.5 nightfighter: play brassknucks -> e57 sc=33.5
+R10.5 nightfighter: play loosentie sc=2.0
+R10.5 nightfighter: play sfg_collection -> e58 sc=173.5
+R10.5 tidecaller: play undertow -> e57 sc=13.3
+R10.5 tidecaller: play eldritchbite -> e57 sc=7.8
+R10.5 tidecaller: play eldritchbite -> e57 sc=6.6
+R10.6 -: STATE nightfighter 9/84 b0 inc15, tidecaller 51/66 b0 inc11 | Grabber Arm 7/68 {mk2:1} [Haul In 10], Archimedes Gearheart 273/357 {rebuildsaw:1 rebuildrepair:2 rebuildcannon:2} [Steam Jet 14]
+R10.6 nightfighter: play overtime -> e57 sc=92.1
+R10.6 nightfighter: play sfg_hush -> brawler sc=67.3
+R10.6 nightfighter: play sfg_shakedown -> e55 sc=10.2
+R10.6 tidecaller: play summonspawn sc=4.0
+R10.6 tidecaller: play brineshield -> brawler sc=0.9
+R10.7 -: STATE nightfighter 9/84 b0 inc0, tidecaller 41/66 b0 inc17 | Archimedes Gearheart 238/357 {owed:11} [Steam Jet 14]
+R10.7 nightfighter: play overtime -> e55 sc=40.7
+R10.7 nightfighter: play sfg_shakedown -> e55 sc=3.3
+R10.7 nightfighter: play loosentie sc=2.0
+R10.7 tidecaller: play undertow -> e55 sc=66.1
+R10.7 tidecaller: play summonspawn sc=4.5
+R10.7 tidecaller: play summonspawn sc=4.5
+R10.7 tidecaller: play abyssalward -> brawler sc=0.7
+R10.7 tidecaller: play abyssalward -> brawler sc=0.7
+R10.8 -: STATE nightfighter 9/84 b0 inc13, tidecaller 26/66 b0 inc13 | Archimedes Gearheart 132/357 {burn:20} [Dome Pulse 11]
+R10.8 nightfighter: play sfg_hush -> brawler sc=80.7
+R10.9 -: STATE nightfighter 9/84 b0 inc30, tidecaller 17/66 b0 inc0 | Archimedes Gearheart 119/357 {meltdown:4} [Flail 25], Reactor Core 143/143 {coolant:0} [Reactor ]
+R10.9 nightfighter: play overtime -> e55 sc=43.4
+R10.9 nightfighter: play brassknucks -> e55 sc=6.0
+R10.9 nightfighter: play nicesuit sc=3.4
+R10.9 nightfighter: play loosentie sc=2.0
+R10.9 nightfighter: play sfg_shakedown -> e55 sc=3.3
+R10.9 tidecaller: play fling -> e55 sc=12.7
+R10.9 tidecaller: play abyssmutation sc=6.8
+R10.9 tidecaller: play riptide sc=50.6
+R10.9 tidecaller: play brineshield -> brawler sc=8.4
+R10.9 tidecaller: play abyssalward -> brawler sc=10.8
+R10.9 tidecaller: play summonspawn sc=2.8
+R10.10 -: STATE nightfighter DEAD, tidecaller 21/66 b0 inc14 | Archimedes Gearheart 27/357 {meltdown:3 burn:20} [Spark Spray 11], Reactor Core 143/143 {coolant:0} [Reactor ]
+R10.10 tidecaller: play undertow -> e55 sc=17.0
+R10.10 tidecaller: play summonspawn sc=4.0
+R10.10 nightfighter: skip reward 
+R10.10 tidecaller: pick tsunami
+R11.10 nightfighter: upgrade sfg_take
+R11.10 tidecaller: upgrade tsunami
+R12.1 -: STATE nightfighter 84/84 b0 inc24, tidecaller 66/66 b0 inc0 | Bone Bulwark 112/112 {} [Bone Bash 21], Grave Hexer 64/64 {} [Bone Curse ]
+R12.1 nightfighter: play overtime -> e68 sc=40.7
+R12.1 nightfighter: play suckerpunch -> e68 sc=46.2
+R12.1 nightfighter: play brassknucks -> e68 sc=4.3
+R12.1 tidecaller: play tsunami sc=56.0
+R12.2 -: STATE nightfighter 72/84 b1 inc32, tidecaller 66/66 b6 inc16 | Bone Bulwark 21/112 {burn:20} [Bone Bash 21], Grave Hexer 36/64 b6 {} [Necrotic Splash 14]
+R12.2 nightfighter: play sfg_hush -> brawler sc=33.4
+R12.2 nightfighter: play sfg_shakedown -> e69 sc=17.4
+R12.2 nightfighter: play briefcasebonk sc=12.0
+R12.2 nightfighter: play loosentie sc=2.0
+R12.2 tidecaller: play eldritchbite -> e69 sc=11.0
+R12.2 tidecaller: play eldritchbite -> e69 sc=51.0
+R12.3 -: STATE nightfighter 72/84 b1 inc0, tidecaller 66/66 b6 inc0 | Bone Bulwark 30/112 {burn:19} [Rattle ]
+R12.3 nightfighter: play sfg_collection -> e68 sc=9.6
+R12.3 nightfighter: play overtime -> e68 sc=259.9
+R12.3 nightfighter: pick toohard
+R12.3 tidecaller: pick cmdcrush
+R13.3 nightfighter: upgrade overtime
+R13.3 tidecaller: upgrade abyssinstinct

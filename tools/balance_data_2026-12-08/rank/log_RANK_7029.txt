@@ -1,0 +1,238 @@
+R1.1 -: STATE nightfighter 84/84 b0 inc5, thief 60/60 b0 inc5 | Gatehouse Automaton 56/56 {} [Shutters Down ], Tesla Coil 22/22 {} [Arc Storm 4]
+R1.1 nightfighter: play slipaway -> assassin sc=5.6
+R1.1 nightfighter: play suckerpunch -> e22 sc=5.5
+R1.1 nightfighter: play sfg_shakedown -> e22 sc=3.3
+R1.1 nightfighter: play loosentie sc=2.0
+R1.1 nightfighter: play brassknucks -> e22 sc=4.3
+R1.1 thief: play stab -> e22 sc=15.1
+R1.1 thief: play precision -> e21 sc=8.5
+R1.1 thief: play th2_luckydodge -> brawler sc=4.5
+R1.1 thief: play tcheapshot -> e22 sc=3.2
+R1.1 thief: play cointoss sc=2.4
+R1.2 -: STATE nightfighter 84/84 b0 inc5, thief 60/60 b0 inc5 | Gatehouse Automaton 23/56 b12 {} [Halt! ], Tesla Coil 10/22 {} [Arc Storm 4]
+R1.2 nightfighter: play brassknucks -> e21 sc=43.3
+R1.2 nightfighter: play brassknucks -> e22 sc=7.9
+R1.2 thief: play th2_knucklebones -> e22 sc=8.9
+R1.2 thief: play pickpocket -> e22 sc=2.9
+R1.2 thief: play cointoss sc=2.4
+R1.2 thief: play precision -> e22 sc=8.5
+R1.3 -: STATE nightfighter 84/84 b0 inc0, thief 60/60 b0 inc0 | Gatehouse Automaton 3/56 b6 {etaunt:1} [Shutters Down ]
+R1.3 nightfighter: play brassknucks -> e22 sc=272.9
+R1.3 nightfighter: pick callout
+R1.3 thief: pick th2_weighteddie
+R2.3 nightfighter: upgrade suckerpunch
+R2.3 thief: upgrade th2_weighteddie
+R3.3 -: event replicator n1 buttons 5 phase event
+R3.3 -: event replicator n2 buttons 15 phase event
+R3.3 -: event replicator n3 buttons 14 phase event
+R3.3 -: event replicator n4 buttons 14 phase event
+R3.3 -: event replicator n5 buttons 13 phase event
+R3.3 -: event replicator n6 buttons 13 phase event
+R3.3 -: event replicator n7 buttons 13 phase event
+R4.3 -: event tram n1 buttons 3 phase event
+R5.1 -: STATE nightfighter 84/84 b0 inc11, thief 60/60 b0 inc11 | The Grand Marionettist 236/236 {puppetmaster:1} [Tangle 11]
+R5.1 nightfighter: play suckerpunch -> e29 sc=12.7
+R5.1 nightfighter: play brassknucks -> e29 sc=5.5
+R5.1 nightfighter: play brassknucks -> e29 sc=4.3
+R5.1 nightfighter: play loosentie sc=2.0
+R5.1 nightfighter: play provoke sc=1.6
+R5.1 thief: play precision -> e29 sc=23.4
+R5.1 thief: play th2_luckydodge -> brawler sc=6.2
+R5.1 thief: play th2_knucklebones -> e29 sc=5.0
+R5.1 thief: play tcheapshot -> e29 sc=3.2
+R5.1 thief: play pickpocket -> e29 sc=1.7
+R5.2 -: STATE nightfighter 71/84 b0 inc21, thief 60/60 b0 inc0 | The Grand Marionettist 179/236 {puppetmaster:1} [Jig 21]
+R5.2 nightfighter: play brassknucks -> e29 sc=13.5
+R5.2 nightfighter: play sturdybody sc=12.2
+R5.2 nightfighter: play slipaway -> brawler sc=6.7
+R5.2 nightfighter: play loosentie sc=2.0
+R5.2 nightfighter: play sfg_shakedown -> e29 sc=7.2
+R5.2 thief: play stab -> e29 sc=16.2
+R5.2 thief: play evade -> brawler sc=3.9
+R5.2 thief: play tcheapshot -> e29 sc=3.2
+R5.2 thief: play cointoss sc=2.4
+R5.2 thief: play th2_weighteddie sc=2.2
+R5.3 -: STATE nightfighter 71/84 b0 inc0, thief 60/60 b0 inc33 | The Grand Marionettist 140/236 b14 {puppetmaster:1} [Curtain Call ]
+R5.3 nightfighter: play slipaway -> assassin sc=10.2
+R5.3 nightfighter: play brassknucks -> e29 sc=7.9
+R5.3 nightfighter: play sfg_shakedown -> e29 sc=5.7
+R5.3 nightfighter: play loosentie sc=2.0
+R5.3 nightfighter: play suckerpunch -> e29 sc=22.0
+R5.3 thief: play th2_knucklebones -> e29 sc=8.5
+R5.3 thief: play evade -> assassin sc=8.0
+R5.3 thief: play th2_weighteddie sc=4.8
+R5.3 thief: play tcheapshot -> e29 sc=3.2
+R5.3 thief: play pickpocket -> e29 sc=2.9
+R5.3 thief: play cointoss sc=2.4
+R5.3 thief: play tcheapshot -> e29 sc=3.2
+R5.4 -: STATE nightfighter 71/84 b0 inc12, thief 41/60 b0 inc12 | The Grand Marionettist 98/236 {puppetmaster:1} [Tangle 11]
+R5.4 nightfighter: play brassknucks -> e29 sc=12.0
+R5.4 nightfighter: play brassknucks -> e29 sc=11.5
+R5.4 nightfighter: play provoke sc=5.6
+R5.4 nightfighter: play loosentie sc=2.0
+R5.4 thief: play precision -> e29 sc=22.1
+R5.4 thief: play th2_luckydodge -> brawler sc=14.8
+R5.4 thief: play precision -> e29 sc=10.8
+R5.4 thief: play stab -> e29 sc=6.6
+R5.4 thief: play duckroll -> brawler sc=5.5
+R5.5 -: STATE nightfighter 64/84 b0 inc23, thief 41/60 b0 inc0 | The Grand Marionettist 34/236 {puppetmaster:1} [Jig 21]
+R5.5 nightfighter: play suckerpunch -> e29 sc=17.2
+R5.5 nightfighter: play brassknucks -> e29 sc=14.0
+R5.5 nightfighter: play sfg_shakedown -> e29 sc=322.3
+R5.5 nightfighter: pick lastcall
+R5.5 thief: pick prepare
+R6.5 nightfighter: upgrade lastcall
+R6.5 thief: upgrade prepare
+R9.5 -: event pawn n1 buttons 4 phase event
+R9.5 -: event pawn n2 buttons 17 phase event
+R9.5 -: event pawn n3 buttons 15 phase event
+R9.5 -: event pawn n4 buttons 15 phase event
+R9.5 -: event pawn n5 buttons 14 phase event
+R9.5 -: event pawn n6 buttons 14 phase event
+R9.5 -: event pawn n7 buttons 13 phase event
+R9.5 -: event pawn n8 buttons 13 phase event
+R10.1 -: STATE nightfighter 84/84 b0 inc30, thief 59/60 b0 inc17 | Saw Arm 57/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Standby ], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Back-Row Shell 17], Repair Arm 43/43 {} [Standby ]
+R10.1 nightfighter: play slipaway -> assassin sc=7.9
+R10.1 nightfighter: play buddy34 -> e38 sc=7.5
+R10.1 nightfighter: play brassknucks -> e38 sc=4.3
+R10.1 nightfighter: play loosentie sc=2.0
+R10.1 nightfighter: play sturdybody sc=10.5
+R10.1 thief: play stab -> e38 sc=60.7
+R10.1 thief: play precision -> e41 sc=10.5
+R10.1 thief: play th2_luckydodge -> brawler sc=5.3
+R10.1 thief: play cointoss sc=2.4
+R10.2 -: STATE nightfighter 76/84 b0 inc0, thief 56/60 b0 inc31 | Saw Arm 16/57 {} [Buzzsaw 21], Grabber Arm 52/52 {} [Haul In 10], Archimedes Gearheart 357/357 {} [Directing ], Cannon Arm 52/52 {} [Standby ], Repair Arm 29/43 {} [Standby ]
+R10.2 nightfighter: play lastcall -> e38 sc=214.4
+R10.2 nightfighter: play suckerpunch -> e41 sc=50.6
+R10.2 thief: play tcheapshot -> e37 sc=12.4
+R10.2 thief: play prepare sc=5.2
+R10.2 thief: play precision -> e40 sc=12.9
+R10.2 thief: play pickpocket -> e37 sc=8.3
+R10.2 thief: play th2_knucklebones -> e37 sc=4.2
+R10.2 thief: play th2_weighteddie sc=0.6
+R10.3 -: STATE nightfighter 76/84 b0 inc23, thief 56/60 b0 inc17 | Archimedes Gearheart 293/357 {rebuildsaw:2 rebuildgrabber:2 rebuildrepair:2 burn:3} [Steam Jet 14], Cannon Arm 38/52 {} [Back-Row Shell 17]
+R10.3 nightfighter: play lastcall -> e40 sc=129.5
+R10.3 nightfighter: play brassknucks -> e37 sc=12.3
+R10.3 thief: play stab -> e37 sc=18.6
+R10.3 thief: play th2_luckydodge -> brawler sc=12.9
+R10.3 thief: play pickpocket -> e37 sc=8.3
+R10.3 thief: play evade -> brawler sc=4.8
+R10.3 thief: play tcheapshot -> e37 sc=4.2
+R10.3 thief: play cointoss sc=2.4
+R10.3 thief: play th2_weighteddie sc=2.2
+R10.3 thief: play th2_knucklebones -> e37 sc=7.8
+R10.4 -: STATE nightfighter 76/84 b0 inc15, thief 56/60 b0 inc0 | Archimedes Gearheart 238/357 b71 {} [Steam Jet 14]
+R10.4 nightfighter: play sturdybody sc=12.0
+R10.4 nightfighter: play provoke sc=2.4
+R10.4 nightfighter: play loosentie sc=2.0
+R10.4 nightfighter: play suckerpunch -> e37 sc=10.4
+R10.4 thief: play precision -> e37 sc=8.7
+R10.4 thief: play prepare sc=5.2
+R10.4 thief: play pickpocket -> e37 sc=7.1
+R10.4 thief: play stab -> e37 sc=4.3
+R10.4 thief: play th2_weighteddie sc=0.4
+R10.5 -: STATE nightfighter 74/84 b0 inc0, thief 56/60 b0 inc15 | Archimedes Gearheart 234/357 {burn:3} [Steam Jet 14]
+R10.5 nightfighter: play provoke sc=6.3
+R10.5 nightfighter: play sturdybody sc=9.3
+R10.5 nightfighter: play sfg_shakedown -> e37 sc=3.2
+R10.5 thief: play th2_knucklebones -> e37 sc=11.0
+R10.5 thief: play tcheapshot -> e37 sc=4.2
+R10.5 thief: play th2_luckydodge -> brawler sc=2.7
+R10.5 thief: play pickpocket -> e37 sc=8.3
+R10.5 thief: play cointoss sc=2.4
+R10.5 thief: play th2_knucklebones -> e37 sc=7.0
+R10.6 -: STATE nightfighter 74/84 b0 inc10, thief 56/60 b0 inc12 | Archimedes Gearheart 198/357 {burn:6} [Dome Pulse 11]
+R10.6 nightfighter: play slipaway -> brawler sc=7.6
+R10.6 nightfighter: play brassknucks -> e37 sc=7.5
+R10.6 nightfighter: play brassknucks -> e37 sc=6.3
+R10.6 nightfighter: play brassknucks -> e37 sc=6.3
+R10.6 nightfighter: play loosentie sc=2.0
+R10.6 nightfighter: play suckerpunch -> e37 sc=27.9
+R10.6 thief: play precision -> e37 sc=13.9
+R10.6 thief: play stab -> e37 sc=8.6
+R10.6 thief: play duckroll -> brawler sc=0.6
+R10.7 -: STATE nightfighter 74/84 b0 inc16, thief 44/60 b0 inc0 | Archimedes Gearheart 121/357 {burn:5} [Steam Jet 14]
+R10.7 nightfighter: play slipaway -> brawler sc=8.1
+R10.7 thief: play prepare sc=5.2
+R10.7 thief: play evade -> brawler sc=6.4
+R10.7 thief: play th2_weighteddie sc=0.4
+R10.8 -: STATE nightfighter 69/84 b0 inc13, thief 44/60 b0 inc13 | Archimedes Gearheart 119/357 b71 {meltdown:4} [Spark Spray 11], Reactor Core 143/143 {coolant:0} [Reactor ]
+R10.8 nightfighter: play suckerpunch -> e37 sc=9.3
+R10.8 nightfighter: play brassknucks -> e37 sc=4.2
+R10.8 nightfighter: play sfg_shakedown -> e37 sc=3.4
+R10.8 thief: play tcheapshot -> e37 sc=10.9
+R10.8 thief: play th2_luckydodge -> assassin sc=15.6
+R10.8 thief: play duckroll -> brawler sc=10.0
+R10.8 thief: play th2_knucklebones -> e37 sc=6.1
+R10.8 thief: play prepare sc=5.2
+R10.8 thief: play stab -> e37 sc=7.9
+R10.8 thief: play evade -> brawler sc=6.5
+R10.8 thief: play precision -> e37 sc=3.5
+R10.8 thief: play cointoss sc=0.8
+R10.9 -: STATE nightfighter 68/84 b0 inc30, thief 40/60 b0 inc0 | Archimedes Gearheart 119/357 {meltdown:3} [Flail 25], Reactor Core 143/143 {coolant:0} [Reactor ]
+R10.9 nightfighter: play brassknucks -> e37 sc=12.0
+R10.9 nightfighter: play brassknucks -> e37 sc=12.0
+R10.9 nightfighter: play provoke sc=4.1
+R10.9 nightfighter: play loosentie sc=2.0
+R10.9 nightfighter: play lastcall -> e37 sc=41.1
+R10.9 thief: play pickpocket -> e37 sc=43.4
+R10.9 thief: play th2_knucklebones -> e37 sc=9.2
+R10.9 thief: play prepare sc=5.2
+R10.9 thief: play evade -> brawler sc=8.4
+R10.9 thief: play tcheapshot -> e37 sc=8.2
+R10.9 thief: play precision -> e37 sc=6.5
+R10.9 thief: play th2_weighteddie sc=0.6
+R10.9 nightfighter: pick finalnotice
+R10.9 thief: pick kingsransom
+R11.1 -: STATE nightfighter 84/84 b0 inc40, thief 60/60 b0 inc7 | Granite Sentinel 95/95 {} [Slab Smash 16], Avalanche Golem 106/106 {} [Pummel 12], Deep Delver Hexer 39/39 {} [Lantern Curse ], Thunder Rune-Priest 42/42 {} [Thunderclap 9]
+R11.1 nightfighter: play suckerpunch -> e49 sc=12.7
+R11.1 nightfighter: play brassknucks -> e49 sc=5.5
+R11.1 nightfighter: play brassknucks -> e49 sc=4.3
+R11.1 thief: play kingsransom -> e47 sc=87.0
+R11.1 thief: play pickpocket -> e49 sc=23.7
+R11.1 thief: play cointoss sc=2.4
+R11.1 thief: play tcheapshot -> e49 sc=10.2
+R11.1 thief: play th2_weighteddie sc=2.2
+R11.2 -: STATE nightfighter 54/84 b0 inc44, thief 60/60 b0 inc0 | Granite Sentinel 45/95 {burn:3} [Slab Smash 16], Avalanche Golem 106/106 {} [Avalanche 23], Deep Delver Hexer 39/39 b5 {} [Pickaxe 15]
+R11.2 nightfighter: play sturdybody sc=47.7
+R11.2 nightfighter: play finalnotice -> e49 sc=29.0
+R11.2 nightfighter: play brassknucks -> e49 sc=2.3
+R11.2 thief: play stab -> e49 sc=57.4
+R11.2 thief: play th2_luckydodge -> brawler sc=19.5
+R11.2 thief: play precision -> e50 sc=13.0
+R11.2 thief: play prepare sc=5.2
+R11.3 -: STATE nightfighter 50/84 b0 inc15, thief 60/60 b0 inc8 | Avalanche Golem 106/106 {} [Rockslide 18], Deep Delver Hexer 26/39 {} [Mine Gas ]
+R11.3 nightfighter: play lastcall -> e50 sc=50.7
+R11.3 nightfighter: play buddy34 -> e48 sc=23.8
+R11.3 nightfighter: play slipaway -> brawler sc=9.8
+R11.3 nightfighter: play loosentie sc=2.0
+R11.3 thief: play pickpocket -> e48 sc=53.9
+R11.3 thief: play th2_knucklebones -> e48 sc=10.2
+R11.3 thief: play cointoss sc=2.4
+R11.3 thief: play tcheapshot -> e48 sc=10.2
+R11.3 thief: play th2_weighteddie sc=2.2
+R11.4 -: STATE nightfighter 50/84 b0 inc17, thief 60/60 b0 inc9 | Avalanche Golem 43/106 {burn:3} [Rockslide 18]
+R11.4 nightfighter: play brassknucks -> e48 sc=37.5
+R11.4 nightfighter: play suckerpunch -> e48 sc=339.4
+R11.4 nightfighter: pick sfg_take
+R11.4 thief: pick goldendagger
+R12.4 nightfighter: buy nexttime
+R13.1 -: STATE nightfighter 50/84 b0 inc31, thief 60/60 b0 inc6 | Dwarf Shieldwall 106/106 {} [Shield Wall ], Earthcaller 69/69 {} [Stone Spike 20], Runesmith Cleric 55/55 {} [Rune Burst 11]
+R13.1 nightfighter: play lastcall -> e67 sc=21.4
+R13.1 nightfighter: play brassknucks -> e67 sc=4.3
+R13.1 nightfighter: play loosentie sc=2.0
+R13.1 thief: play kingsransom -> e67 sc=129.3
+R13.1 thief: play th2_luckydodge -> brawler sc=19.8
+R13.1 thief: play th2_weighteddie sc=2.2
+R13.1 thief: play cointoss sc=2.4
+R13.2 -: STATE nightfighter 36/84 b0 inc0, thief 60/60 b0 inc20 | Dwarf Shieldwall 5/106 {ice:2} [Shield Wall ], Earthcaller 69/69 {} [Stone Spike 20], Runesmith Cleric 55/55 {} [Rune of Renewal ]
+R13.2 nightfighter: play finalnotice -> e65 sc=110.6
+R13.2 nightfighter: play brassknucks -> e67 sc=23.1
+R13.2 thief: play goldendagger -> e66 sc=31.1
+R13.2 thief: play tcheapshot -> e66 sc=10.2
+R13.2 thief: play prepare sc=5.2
+R13.2 thief: play pickpocket -> e66 sc=11.3
+R13.3 -: STATE nightfighter 36/84 b0 inc0, thief 60/60 b0 inc0 | Runesmith Cleric 2/55 b9 {burn:1} [Hearth Blessing ]
+R13.3 nightfighter: play suckerpunch -> e66 sc=277.4
+R13.3 nightfighter: pick sfg_hush
+R13.3 thief: pick fence

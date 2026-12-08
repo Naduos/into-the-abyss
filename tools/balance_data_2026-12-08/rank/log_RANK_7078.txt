@@ -1,0 +1,342 @@
+R1.1 -: STATE templar 70/70 b0 inc15, tidecaller 66/66 b0 inc2 | Venus Snapjaw 37/37 {} [Snap 10], Moss Mender 24/24 {} [Spore Splash 3]
+R1.1 templar: play blessedarmor sc=17.0
+R1.1 templar: play shieldfaith sc=12.3
+R1.1 templar: play pholystrike -> e22 sc=5.3
+R1.1 templar: play pholystrike -> e22 sc=5.3
+R1.1 templar: play protectweak -> eldritch sc=4.9
+R1.1 tidecaller: play eldritchbite -> e22 sc=9.0
+R1.1 tidecaller: play undertow -> e22 sc=5.5
+R1.1 tidecaller: play undertow -> e22 sc=5.5
+R1.2 -: STATE templar 70/70 b0 inc1, tidecaller 66/66 b0 inc1 | Moss Mender 15/24 {} [Moss Poultice ]
+R1.2 templar: play retribution sc=12.5
+R1.2 templar: play smite -> e21 sc=5.5
+R1.2 templar: play tauntpresence sc=4.0
+R1.2 templar: play playonhands -> knight sc=1.9
+R1.2 tidecaller: play summonspawn sc=4.5
+R1.2 tidecaller: play summonspawn sc=4.0
+R1.2 tidecaller: play brineshield -> eldritch sc=4.0
+R1.2 templar: pick unyielding
+R1.2 tidecaller: pick summonleviathan
+R2.2 -: event spring n1 buttons 5 phase event
+R2.2 -: event spring n2 buttons 4 phase event
+R3.1 -: STATE templar 70/70 b0 inc17, tidecaller 66/66 b0 inc0 | Bramble Golem 187/187 {} [Thorn Hug 17]
+R3.1 templar: play unyielding sc=26.0
+R3.1 templar: play pholystrike -> e29 sc=7.7
+R3.1 templar: play blessedarmor sc=6.0
+R3.1 templar: play playonhands -> knight sc=1.9
+R3.1 tidecaller: play undertow -> e29 sc=6.8
+R3.1 tidecaller: play summonspawn sc=4.0
+R3.1 tidecaller: play fling -> e29 sc=1.3
+R3.2 -: STATE templar 70/70 b0 inc24, tidecaller 66/66 b0 inc7 | Bramble Golem 146/187 {etaunt:1} [Bramble Burst 14]
+R3.2 templar: play shieldfaith sc=19.0
+R3.2 templar: play retribution sc=12.7
+R3.2 templar: play tauntpresence sc=10.7
+R3.2 templar: play smite -> e29 sc=8.3
+R3.2 tidecaller: play brineshield -> eldritch sc=10.5
+R3.2 tidecaller: play undertow -> e29 sc=6.7
+R3.2 tidecaller: play abyssalward -> knight sc=5.6
+R3.2 tidecaller: play summonspawn sc=2.8
+R3.3 -: STATE templar 70/70 b0 inc38, tidecaller 66/66 b0 inc0 | Bramble Golem 113/187 {} [Crush 28]
+R3.3 templar: play unyielding sc=34.6
+R3.3 templar: play blessedarmor sc=16.3
+R3.3 templar: play protectweak -> knight sc=11.5
+R3.3 templar: play pholystrike -> e29 sc=7.7
+R3.3 tidecaller: play eldritchbite -> e29 sc=20.9
+R3.3 tidecaller: play undertow -> e29 sc=10.8
+R3.3 tidecaller: play summonspawn sc=4.0
+R3.4 -: STATE templar 70/70 b0 inc19, tidecaller 66/66 b0 inc0 | Bramble Golem 47/187 {} [Thorn Hug 17]
+R3.4 templar: play shieldfaith sc=18.0
+R3.4 templar: play retribution sc=12.6
+R3.4 templar: play tauntpresence sc=10.3
+R3.4 templar: play playonhands -> knight sc=1.9
+R3.4 tidecaller: play undertow -> e29 sc=11.4
+R3.4 tidecaller: play fling -> e29 sc=4.7
+R3.4 tidecaller: play summonspawn sc=4.0
+R3.4 tidecaller: play brineshield -> knight sc=1.0
+R3.4 templar: pick enduringthorns
+R3.4 tidecaller: pick bloodwater
+R4.4 -: event hunt n1 buttons 4 phase event
+R4.1 -: STATE templar 70/70 b0 inc22, tidecaller 66/66 b0 inc12 | Reed Archer 33/33 {} [Steady Aim ], Reed Archer 40/40 {} [Piercing Reed 11], Pinecone Sniper 38/38 {} [Needle Pierce 11]
+R4.1 templar: play unyielding sc=29.3
+R4.1 templar: play blessedarmor sc=11.0
+R4.1 templar: play enduringthorns sc=8.0
+R4.1 tidecaller: play brineshield -> eldritch sc=10.6
+R4.1 tidecaller: play brineshield -> eldritch sc=7.9
+R4.1 tidecaller: play summonspawn sc=2.8
+R4.2 -: STATE templar 70/70 b0 inc17, tidecaller 66/66 b0 inc20 | Reed Archer 33/33 b5 {strength:2} [Piercing Reed 11], Reed Archer 31/40 {} [Piercing Reed 11], Pinecone Sniper 22/38 {} [Cone Burst 4]
+R4.2 templar: play shieldfaith sc=17.7
+R4.2 templar: play protectweak -> eldritch sc=13.6
+R4.2 templar: play pholystrike -> e39 sc=5.3
+R4.2 templar: play smite -> e39 sc=4.3
+R4.2 templar: play playonhands -> knight sc=2.9
+R4.2 tidecaller: play eldritchbite -> e39 sc=14.1
+R4.2 tidecaller: play undertow -> e39 sc=44.5
+R4.2 tidecaller: play fling -> e40 sc=2.5
+R4.3 -: STATE templar 67/70 b0 inc13, tidecaller 64/66 b0 inc0 | Reed Archer 22/33 {strength:2} [Aimed Shot 11]
+R4.3 templar: play unyielding sc=21.9
+R4.3 templar: play retribution sc=10.4
+R4.3 templar: play blessedarmor sc=6.0
+R4.3 tidecaller: play summonspawn sc=4.5
+R4.3 tidecaller: play summonspawn sc=4.5
+R4.3 tidecaller: play undertow -> e38 sc=1.9
+R4.3 tidecaller: play eldritchbite -> e38 sc=11.9
+R4.3 templar: pick celestialfort
+R4.3 tidecaller: pick awakening
+R4.3 -: event hunt n2 buttons 4 phase event
+R4.1 -: STATE templar 67/70 b0 inc6, tidecaller 64/66 b0 inc3 | Nightshade 35/35 {} [Venom Splash 6], Nightshade 40/40 {} [Toxic Bloom ], Spore Shaman 45/45 {} [Grow Sporelings ]
+R4.1 templar: play celestialfort sc=16.3
+R4.1 templar: play blessedarmor sc=23.4
+R4.1 tidecaller: play eldritchbite -> e48 sc=13.1
+R4.1 tidecaller: play awakening sc=10.6
+R4.2 -: STATE templar 67/70 b0 inc23, tidecaller 61/66 b0 inc3 | Nightshade 3/35 {} [Thorn Bolt 10], Nightshade 40/40 {} [Toxic Bloom ], Spore Shaman 45/45 {} [Fungal Bolt 10], Sprout 19/19 {c3summon:1} [Leafguard ]
+R4.2 templar: play pholystrike -> e48 sc=44.6
+R4.2 templar: play shieldfaith sc=27.2
+R4.2 templar: play retribution sc=16.4
+R4.2 templar: play protectweak -> knight sc=13.2
+R4.2 templar: play playonhands -> eldritch sc=11.8
+R4.2 tidecaller: play undertow -> e49 sc=6.8
+R4.2 tidecaller: play brineshield -> knight sc=6.4
+R4.2 tidecaller: play abyssalward -> knight sc=2.8
+R4.2 tidecaller: play summonspawn sc=2.8
+R4.3 -: STATE templar 67/70 b0 inc14, tidecaller 63/66 b0 inc8 | Nightshade 28/40 {} [Wilting Curse ], Spore Shaman 8/45 b6 {} [Spore Cloud 3], Sprout 19/19 {c3summon:1} [Nibble 6]
+R4.3 templar: play tauntpresence sc=40.2
+R4.3 templar: play unyielding sc=21.9
+R4.3 templar: play shieldfaith sc=11.2
+R4.3 tidecaller: play eldritchbite -> e50 sc=68.0
+R4.3 tidecaller: play undertow -> e49 sc=8.8
+R4.3 tidecaller: play summonspawn sc=2.8
+R5.3 templar: upgrade celestialfort
+R5.3 tidecaller: upgrade awakening
+R6.1 -: STATE templar 62/70 b0 inc4, tidecaller 58/66 b0 inc8 | Oakshield Sapling 85/85 {} [Bark Wall ], Dewdrop Lily 44/44 {} [Dew Splash 7]
+R6.1 templar: play playonhands -> eldritch sc=13.7
+R6.1 templar: play retribution sc=12.7
+R6.1 templar: play pholystrike -> e59 sc=5.3
+R6.1 templar: play shieldfaith sc=5.2
+R6.1 templar: play smite -> e59 sc=4.3
+R6.1 tidecaller: play awakening sc=17.3
+R6.1 tidecaller: play undertow -> e59 sc=8.8
+R6.1 tidecaller: play abyssalward -> eldritch sc=5.4
+R6.2 -: STATE templar 62/70 b0 inc0, tidecaller 66/66 b0 inc10 | Oakshield Sapling 64/85 b15 {poison:2} [Provoke ], Dewdrop Lily 33/44 {} [Petal Slap 9]
+R6.2 templar: play celestialfort sc=19.4
+R6.2 templar: play protectweak -> knight sc=20.0
+R6.2 tidecaller: play eldritchbite -> e58 sc=16.4
+R6.2 tidecaller: play brineshield -> knight sc=10.3
+R6.2 tidecaller: play undertow -> e58 sc=8.9
+R6.2 tidecaller: play abyssalward -> knight sc=7.4
+R6.3 -: STATE templar 62/70 b0 inc16, tidecaller 56/66 b0 inc0 | Oakshield Sapling 62/85 b9 {poison:1 etaunt:1} [Branch Bash 14], Dewdrop Lily 8/44 {poison:5} [Morning Dew ]
+R6.3 templar: play shieldfaith sc=37.1
+R6.3 templar: play blessedarmor sc=29.5
+R6.3 templar: play shieldfaith sc=12.6
+R6.3 templar: play pholystrike -> e59 sc=3.2
+R6.3 tidecaller: play summonspawn sc=4.0
+R6.3 tidecaller: play fling -> e58 sc=10.9
+R6.3 tidecaller: play brineshield -> knight sc=0.9
+R6.4 -: STATE templar 62/70 b0 inc15, tidecaller 56/66 b0 inc0 | Oakshield Sapling 17/85 {} [Swipe 12]
+R6.4 templar: play tauntpresence sc=52.1
+R6.4 templar: play playonhands -> eldritch sc=20.3
+R6.4 templar: play retribution sc=15.3
+R6.4 templar: play smite -> e59 sc=8.3
+R6.4 tidecaller: play undertow -> e59 sc=9.5
+R6.4 tidecaller: play undertow -> e59 sc=281.8
+R6.4 templar: pick radiantexorc
+R6.4 tidecaller: pick summonguardian
+R7.4 -: event anomaly n1 buttons 1 phase event
+R7.4 -: event anomaly n2 buttons 56 phase event
+R7.4 -: event anomaly n3 buttons 56 phase event
+R7.4 -: event anomaly n4 buttons 55 phase event
+R7.4 -: event anomaly n5 buttons 55 phase event
+R7.4 -: event anomaly n6 buttons 54 phase event
+R7.4 -: event anomaly n7 buttons 54 phase event
+R7.4 -: event anomaly n8 buttons 53 phase event
+R7.4 -: event anomaly n9 buttons 53 phase event
+R7.4 -: event anomaly n10 buttons 53 phase event
+R7.4 -: event anomaly n11 buttons 53 phase event
+R7.4 -: event anomaly n12 buttons 53 phase event
+R7.4 -: event anomaly n13 buttons 53 phase event
+R7.4 -: event anomaly n14 buttons 53 phase event
+R7.4 -: event anomaly n15 buttons 39 phase event
+R7.4 -: event anomaly n16 buttons 25 phase event
+R7.4 -: event anomaly n17 buttons 25 phase event
+R7.4 -: event anomaly n18 buttons 25 phase event
+R7.4 -: event anomaly n19 buttons 25 phase event
+R7.4 -: event anomaly n20 buttons 25 phase event
+R7.4 -: event anomaly n21 buttons 25 phase event
+R7.4 -: event anomaly n22 buttons 25 phase event
+R7.4 -: event anomaly n23 buttons 25 phase event
+R7.4 -: event anomaly n24 buttons 24 phase event
+R7.4 -: event anomaly n25 buttons 23 phase event
+R7.4 -: event anomaly n26 buttons 22 phase event
+R7.4 -: event anomaly n27 buttons 21 phase event
+R7.4 -: event anomaly n28 buttons 20 phase event
+R7.4 -: event anomaly n29 buttons 19 phase event
+R7.4 -: event anomaly n30 buttons 18 phase event
+R7.4 -: event anomaly n31 buttons 18 phase event
+R7.4 -: event anomaly n32 buttons 18 phase event
+R7.4 -: event anomaly n33 buttons 17 phase event
+R7.4 -: event anomaly n34 buttons 17 phase event
+R7.4 -: event anomaly n35 buttons 16 phase event
+R7.4 -: event anomaly n36 buttons 15 phase event
+R7.4 -: event anomaly n37 buttons 15 phase event
+R7.4 -: event anomaly n38 buttons 14 phase event
+R7.4 -: event anomaly n39 buttons 14 phase event
+R7.4 -: event anomaly n40 buttons 14 phase event
+R8.1 -: STATE templar 62/70 b0 inc10, tidecaller 64/66 b0 inc31 | Briarblade 129/129 {} [Thorn Lunge 21], Thornblade 129/129 {} [Whirling Thorns 10]
+R8.1 templar: play divineprotect sc=33.6
+R8.1 templar: play holyreversal -> e65 sc=7.3
+R8.1 tidecaller: play brineshield -> eldritch sc=11.4
+R8.1 tidecaller: play brineshield -> eldritch sc=9.5
+R8.1 tidecaller: play callfrombelow sc=7.6
+R8.1 tidecaller: play undertow -> e65 sc=5.5
+R8.2 -: STATE templar 62/70 b0 inc27, tidecaller 60/66 b0 inc23 | Briarblade 110/129 {} [Cross Cut 27], Thornblade 129/129 {} [Backstab 23]
+R8.2 templar: play unyielding sc=33.4
+R8.2 templar: play radiantexorc -> e66 sc=26.8
+R8.2 templar: play protectweak -> eldritch sc=13.8
+R8.2 tidecaller: play inkcloud sc=44.9
+R8.2 tidecaller: play eldritchbite -> e65 sc=13.1
+R8.2 tidecaller: play abyssalward -> eldritch sc=6.2
+R8.2 tidecaller: play summonspawn sc=2.8
+R8.3 -: STATE templar 62/70 b0 inc0, tidecaller 58/66 b0 inc14 | Briarblade 85/129 {} [Vine Parry ], Thornblade 101/129 {ice:4 burn:3} [Venom Thorn 14]
+R8.3 templar: play smite -> e66 sc=15.6
+R8.3 templar: play retribution sc=11.6
+R8.3 templar: play pholystrike -> e65 sc=8.6
+R8.3 templar: play enduringthorns sc=4.0
+R8.3 tidecaller: play awakening sc=18.1
+R8.3 tidecaller: play eldritchbite -> e65 sc=14.0
+R8.3 tidecaller: play brineshield -> eldritch sc=8.9
+R8.4 -: STATE templar 65/70 b0 inc11, tidecaller 54/66 b0 inc37 | Briarblade 54/129 b21 {poison:2 strength:1} [Thorn Lunge 21], Thornblade 82/129 {ice:4 burn:2} [Whirling Thorns 10]
+R8.4 templar: play playonhands -> eldritch sc=23.4
+R8.4 templar: play unyielding sc=17.6
+R8.4 templar: play pholystrike -> e66 sc=13.7
+R8.4 tidecaller: play brineshield -> eldritch sc=15.3
+R8.4 tidecaller: play abyssalward -> eldritch sc=9.7
+R8.4 tidecaller: play summonspawn sc=2.8
+R8.5 -: STATE templar 65/70 b0 inc31, tidecaller 38/66 b0 inc26 | Briarblade 52/129 {poison:1 strength:1} [Cross Cut 27], Thornblade 51/129 {ice:8 burn:1} [Backstab 23]
+R8.5 templar: play divineprotect sc=64.3
+R8.5 templar: play radiantexorc -> e65 sc=43.0
+R8.5 templar: play blessedarmor sc=16.4
+R8.5 tidecaller: play inkcloud sc=48.9
+R8.5 tidecaller: play eldritchbite -> e66 sc=16.9
+R8.5 tidecaller: play undertow -> e65 sc=14.2
+R8.5 tidecaller: play abyssalward -> eldritch sc=6.9
+R8.6 -: STATE templar 65/70 b0 inc18, tidecaller 37/66 b0 inc0 | Thornblade 19/129 {ice:8 poison:2 strength:2} [Venom Thorn 14]
+R8.6 templar: play playonhands -> eldritch sc=15.7
+R8.6 templar: play holyreversal -> e66 sc=302.6
+R8.6 templar: pick holychains
+R8.6 tidecaller: pick abyssmutation
+R9.1 -: STATE templar 65/70 b0 inc18, tidecaller 45/66 b0 inc19 | Thorn Stalker 46/46 {} [Backstab 13], Hexroot 43/43 {} [Sap Drain 8], Thistle Sorcerer 39/39 {} [Thistle Storm 5], Sunpetal Sage 34/34 {} [Solar Flare 5], Dewdrop Lily 36/36 {} [Dew Splash 5]
+R9.1 templar: play holychains sc=38.0
+R9.1 templar: play playonhands -> eldritch sc=14.7
+R9.1 templar: play holyreversal -> e73 sc=11.2
+R9.1 tidecaller: play inkcloud sc=28.4
+R9.1 tidecaller: play awakening sc=19.1
+R9.1 tidecaller: play callfrombelow sc=7.6
+R9.2 -: STATE templar 65/70 b0 inc35, tidecaller 49/66 b0 inc4 | Thorn Stalker 28/46 {taunted:2} [Fade into Leaves ], Hexroot 43/43 {taunted:2} [Root Hex ], Thistle Sorcerer 39/39 {taunted:2} [Thistle Storm 5], Sunpetal Sage 34/34 {taunted:2} [Sunbeam 13], Dewdrop Lily 36/36 {taunted:2} [Dew Mend ]
+R9.2 templar: play unyielding sc=34.4
+R9.2 templar: play radiantexorc -> e73 sc=26.8
+R9.2 tidecaller: play brineshield -> knight sc=11.5
+R9.2 tidecaller: play abyssalward -> knight sc=7.3
+R9.2 tidecaller: play abyssalward -> eldritch sc=4.5
+R9.2 tidecaller: play summonspawn sc=2.8
+R9.3 -: STATE templar 65/70 b0 inc29, tidecaller 49/66 b0 inc2 | Hexroot 41/43 {taunted:1} [Strangle 11], Thistle Sorcerer 37/39 {taunted:1} [Barbed Bolt 12], Sunpetal Sage 32/34 {taunted:1} [Sunbeam 13], Dewdrop Lily 34/36 {taunted:1} [Dew Splash 5]
+R9.3 templar: play divineprotect sc=24.4
+R9.3 templar: play protectweak -> knight sc=11.3
+R9.3 templar: play smite -> e77 sc=9.4
+R9.3 tidecaller: play undertow -> e77 sc=16.6
+R9.3 tidecaller: play brineshield -> knight sc=8.4
+R9.3 tidecaller: play fling -> e77 sc=5.8
+R9.3 tidecaller: play abyssalward -> knight sc=2.6
+R9.4 -: STATE templar 65/70 b0 inc11, tidecaller 49/66 b0 inc9 | Thistle Sorcerer 33/39 {} [Spine Nova 3], Sunpetal Sage 28/34 {} [Photosynthesis ], Dewdrop Lily 30/36 {} [Dew Splash 5]
+R9.4 templar: play divineprotect sc=25.2
+R9.4 templar: play radiantexorc -> e74 sc=20.4
+R9.4 tidecaller: play eldritchbite -> e75 sc=16.9
+R9.4 tidecaller: play callfrombelow sc=8.8
+R9.4 tidecaller: play summonhealer sc=0.5
+R9.4 tidecaller: play brineshield -> knight sc=2.8
+R9.5 -: STATE templar 65/70 b0 inc9, tidecaller 52/66 b0 inc12 | Thistle Sorcerer 7/39 {burn:3} [Barbed Bolt 12], Sunpetal Sage 11/34 b6 {poison:2 strength:2} [Sunbeam 13], Dewdrop Lily 28/36 {} [Dew Mend ]
+R9.5 templar: play pholystrike -> e74 sc=39.9
+R9.5 templar: play holychains sc=21.3
+R9.5 templar: play retribution sc=11.4
+R9.5 tidecaller: play summonspawn sc=4.5
+R9.5 tidecaller: play inkcloud sc=13.7
+R9.5 tidecaller: play abyssmutation sc=0.6
+R9.6 -: STATE templar 68/70 b0 inc8, tidecaller 55/66 b0 inc0 | Dewdrop Lily 25/36 {taunted:2} [Morning Dew ]
+R9.6 templar: play unyielding sc=16.5
+R9.6 templar: play smite -> e76 sc=22.0
+R9.6 templar: play blessedarmor sc=5.9
+R9.6 templar: play protectweak -> eldritch sc=0.9
+R9.6 templar: play shieldfaith sc=0.9
+R9.6 tidecaller: play eldritchbite -> e76 sc=267.2
+R9.6 templar: pick enduringthorns
+R9.6 tidecaller: pick riptide
+R10.1 -: STATE templar 68/70 b0 inc0, tidecaller 55/66 b0 inc24 | Morrgan the Shapeshifter 338/338 {} [Flanking Pounce 8]
+R10.1 templar: play divineprotect sc=20.2
+R10.1 templar: play playonhands -> eldritch sc=9.9
+R10.1 templar: play pholystrike -> e86 sc=3.3
+R10.1 tidecaller: play inkcloud sc=22.4
+R10.1 tidecaller: play summonspawn sc=2.0
+R10.2 -: STATE templar 68/70 b0 inc0, tidecaller 63/66 b0 inc24 | Morrgan the Shapeshifter 324/338 {} [Flanking Pounce 8]
+R10.2 templar: play holychains sc=22.0
+R10.2 templar: play blessedarmor sc=13.6
+R10.2 templar: play retribution sc=9.4
+R10.2 templar: play protectweak -> knight sc=4.0
+R10.2 tidecaller: play awakening sc=16.0
+R10.2 tidecaller: play undertow -> e86 sc=6.1
+R10.3 -: STATE templar 68/70 b0 inc26, tidecaller 63/66 b0 inc0 | Morrgan (Hawk) 244/338 {taunted:1 poison:14 ice:4 shifting:1 strength:3} [Diving Talons (weakened) 10]
+R10.3 templar: play radiantexorc -> e86 sc=71.3
+R10.3 templar: play holyreversal -> e86 sc=16.4
+R10.3 templar: play smite -> e86 sc=15.4
+R10.3 tidecaller: play eldritchbite -> e86 sc=18.4
+R10.3 tidecaller: play riptide sc=12.3
+R10.3 tidecaller: play callfrombelow sc=6.8
+R10.4 -: STATE templar 54/70 b0 inc0, tidecaller 63/66 b0 inc22 | Morrgan (Hawk) 107/338 {poison:19 ice:4 burn:3} [Diving Talons (weakened) 10]
+R10.4 templar: play holychains sc=30.9
+R10.4 templar: play retribution sc=9.6
+R10.4 templar: play pholystrike -> e86 sc=7.0
+R10.4 tidecaller: play inkcloud sc=14.6
+R10.5 -: STATE templar 57/70 b0 inc22, tidecaller 63/66 b0 inc0 | Morrgan (Hawk) 49/338 {poison:18 ice:4 burn:2 taunted:2} [Diving Talons (weakened) 10]
+R10.5 templar: play holyreversal -> e86 sc=10.8
+R10.6 -: STATE templar 41/70 b0 inc18, tidecaller 63/66 b0 inc13 | Morrgan (Serpent) 6/338 {poison:17 ice:4 burn:1 taunted:1 shifting:1} [Venom Fang (weakened) 10]
+R10.6 templar: play unyielding sc=37.6
+R10.6 templar: play protectweak -> eldritch sc=10.7
+R10.6 templar: play blessedarmor sc=5.7
+R10.6 templar: play enduringthorns sc=4.4
+R10.6 templar: play enduringthorns sc=1.3
+R10.6 tidecaller: play eldritchbite -> e86 sc=287.2
+R10.6 templar: pick celestialfort
+R10.6 tidecaller: pick heartabyss
+R11.6 templar: buy sacredvow
+R11.6 tidecaller: buy tidalsurge
+R12.1 -: STATE templar 70/70 b0 inc32, tidecaller 66/66 b0 inc23 | Dwarf Slayer 81/81 {} [Axe Cleave 21], Dwarf Crossbowman 44/44 {} [Armor-Piercing Bolt 18], Boulder Hurler 52/52 {} [Rolling Boulder 18], Obsidian Hexstone 49/49 {} [Cursed Shard ]
+R12.1 templar: play radiantexorc -> e100 sc=22.8
+R12.1 templar: play pholystrike -> e102 sc=5.3
+R12.1 templar: play playonhands -> knight sc=3.3
+R12.1 tidecaller: play riptide sc=27.5
+R12.1 tidecaller: play awakening sc=19.3
+R12.2 -: STATE templar 39/70 b0 inc32, tidecaller 48/66 b0 inc32 | Dwarf Slayer 65/81 {} [Twin Axes 11], Dwarf Crossbowman 37/44 {} [Armor-Piercing Bolt 18], Boulder Hurler 43/52 {} [Boulder 21], Obsidian Hexstone 20/49 b5 {burn:3} [Obsidian Bolt 17]
+R12.2 templar: play holyreversal -> e102 sc=45.6
+R12.2 templar: play blessedarmor sc=32.0
+R12.2 templar: play enduringthorns sc=10.2
+R12.2 templar: play smite -> e102 sc=9.4
+R12.2 tidecaller: play inkcloud sc=83.5
+R12.2 tidecaller: play brineshield -> eldritch sc=17.8
+R12.2 tidecaller: play abyssalward -> eldritch sc=10.7
+R12.3 -: STATE templar 34/70 b0 inc39, tidecaller 44/66 b0 inc27 | Dwarf Slayer 32/81 {ice:6} [Hurl Axe 17], Dwarf Crossbowman 37/44 {} [Quarrel 20], Boulder Hurler 43/52 {} [Rolling Boulder 18], Obsidian Hexstone 10/49 {burn:2} [Shadow Quake 11]
+R12.3 templar: play unyielding sc=108.4
+R12.3 templar: play protectweak -> eldritch sc=26.4
+R12.3 templar: play shieldfaith sc=23.9
+R12.3 templar: play retribution sc=12.1
+R12.3 tidecaller: play tidalsurge sc=44.2
+R12.3 tidecaller: play callfrombelow sc=8.8
+R12.3 tidecaller: play summonspawn sc=2.8
+R12.3 tidecaller: play fling -> e100 sc=32.9
+R12.4 -: STATE templar 34/70 b0 inc17, tidecaller 31/66 b0 inc28 | Dwarf Slayer 4/81 {ice:6 poison:2} [Battle Shout ], Dwarf Crossbowman 9/44 {poison:2} [Armor-Piercing Bolt 18], Boulder Hurler 32/52 {poison:2} [Boulder 21]
+R12.4 templar: play divineprotect sc=114.3
+R12.4 templar: play sacredvow sc=21.7
+R12.4 tidecaller: play inkcloud sc=30.3
+R12.4 tidecaller: play callfrombelow sc=8.8
+R12.4 tidecaller: play summonspawn sc=2.8
+R12.4 tidecaller: play summonhealer sc=0.5
+R12.5 -: STATE templar 40/70 b0 inc23, tidecaller 33/66 b0 inc12 | Boulder Hurler 10/52 {poison:1 taunted:1} [Rolling Boulder 18]
+R12.5 templar: play smite -> e103 sc=377.7
+R12.5 templar: pick wexecute
+R12.5 tidecaller: pick hivefusion

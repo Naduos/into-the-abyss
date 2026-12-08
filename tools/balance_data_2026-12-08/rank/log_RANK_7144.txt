@@ -1,0 +1,230 @@
+R1.1 -: STATE elemental 68/68 b0 inc12, popidol 60/60 b0 inc8 | Saguaro Brute 52/52 {} [Flurry 5], Brood Worm 29/29 {} [Bite 7]
+R1.1 popidol: play sgpose -> mage sc=7.2
+R1.1 popidol: play sgdancestep sc=7.0
+R1.1 popidol: play sghighnote -> e22 sc=5.4
+R1.1 popidol: play sgwarmup sc=2.2
+R1.1 popidol: play sghighnote -> e22 sc=1.8
+R1.1 elemental: play estaticarmor -> mage sc=15.7
+R1.1 elemental: play frostneedle -> e22 sc=11.3
+R1.1 elemental: play sparkinit -> e22 sc=6.7
+R1.1 elemental: play arcanepulse -> e22 sc=26.1
+R1.1 elemental: play manabarrier -> mage sc=0.5
+R1.2 -: STATE elemental 68/68 b0 inc13, popidol 60/60 b0 inc0 | Saguaro Brute 47/52 {} [Scimitar Cleave 11]
+R1.2 popidol: play sgfanwall -> mage sc=8.4
+R1.2 popidol: play sghighnote -> e21 sc=7.6
+R1.2 popidol: play sgcatchyhook -> e21 sc=4.3
+R1.2 popidol: play sgpose -> mage sc=2.2
+R1.2 elemental: play embershot -> e21 sc=12.8
+R1.2 elemental: play frostneedle -> e21 sc=9.1
+R1.2 elemental: play embershot -> e21 sc=278.3
+R1.2 elemental: pick blazingheart
+R1.2 popidol: pick sgextset
+R2.2 -: event anomaly n1 buttons 1 phase event
+R2.2 -: event anomaly n2 buttons 44 phase event
+R2.2 -: event anomaly n3 buttons 44 phase event
+R2.2 -: event anomaly n4 buttons 44 phase event
+R2.2 -: event anomaly n5 buttons 33 phase event
+R2.2 -: event anomaly n6 buttons 22 phase event
+R2.2 -: event anomaly n7 buttons 22 phase event
+R2.2 -: event anomaly n8 buttons 22 phase event
+R2.2 -: event anomaly n9 buttons 21 phase event
+R2.2 -: event anomaly n10 buttons 20 phase event
+R2.2 -: event anomaly n11 buttons 20 phase event
+R2.2 -: event anomaly n12 buttons 20 phase event
+R2.2 -: event anomaly n13 buttons 19 phase event
+R2.2 -: event anomaly n14 buttons 18 phase event
+R2.2 -: event anomaly n15 buttons 18 phase event
+R2.2 -: event anomaly n16 buttons 18 phase event
+R2.2 -: event anomaly n17 buttons 18 phase event
+R2.2 -: event anomaly n18 buttons 17 phase event
+R2.2 -: event anomaly n19 buttons 16 phase event
+R2.2 -: event anomaly n20 buttons 16 phase event
+R2.2 -: event anomaly n21 buttons 16 phase event
+R2.2 -: event anomaly n22 buttons 15 phase event
+R2.2 -: event anomaly n23 buttons 14 phase event
+R2.2 -: event anomaly n24 buttons 12 phase event
+R2.2 -: event anomaly n25 buttons 12 phase event
+R2.2 -: event anomaly n26 buttons 10 phase event
+R2.2 -: event anomaly n27 buttons 10 phase event
+R2.2 -: event anomaly n28 buttons 9 phase event
+R2.2 -: event anomaly n29 buttons 9 phase event
+R2.2 -: event anomaly n30 buttons 9 phase event
+R2.2 -: event anomaly n31 buttons 9 phase event
+R2.2 -: event anomaly n32 buttons 9 phase event
+R2.2 -: event anomaly n33 buttons 9 phase event
+R2.2 -: event anomaly n34 buttons 9 phase event
+R2.2 -: event anomaly n35 buttons 7 phase event
+R2.2 -: event anomaly n36 buttons 7 phase event
+R2.2 -: event anomaly n37 buttons 6 phase event
+R2.2 -: event anomaly n38 buttons 6 phase event
+R2.2 -: event anomaly n39 buttons 5 phase event
+R2.2 -: event anomaly n40 buttons 4 phase event
+R3.1 -: STATE elemental 68/68 b0 inc0, popidol 53/60 b0 inc0 | Scarab Queen 157/157 {} [Lay Eggs ]
+R3.1 popidol: play sghighnote -> e32 sc=6.6
+R3.1 popidol: play sgstepinto -> singer sc=3.7
+R3.1 popidol: play sgglitter sc=0.9
+R3.1 elemental: play stormcollapse sc=88.9
+R3.1 elemental: play embershot -> e32 sc=6.7
+R3.1 elemental: play sparkinit -> e32 sc=2.8
+R3.1 elemental: play estaticarmor -> mage sc=2.3
+R3.2 -: STATE elemental 68/68 b0 inc10, popidol 53/60 b0 inc5 | Scarab Queen 46/157 b16 {burn:1} [Acid Spray 10], Scarab Egg 10/10 {c3summon:1} [Incubating ], Scarab Egg 10/10 {c3summon:1} [Incubating ]
+R3.2 popidol: play sgfanwall -> singer sc=7.9
+R3.2 popidol: play sghighnote -> e34 sc=6.0
+R3.2 popidol: play sgwarmup sc=4.5
+R3.2 popidol: play sgguestspot -> mage sc=1.7
+R3.2 popidol: play sgfanwall -> mage sc=4.0
+R3.2 elemental: play embershot -> e34 sc=17.7
+R3.2 elemental: play frostneedle -> e34 sc=40.5
+R3.2 elemental: play ethunderstep sc=21.7
+R3.2 elemental: play manabarrier -> mage sc=1.4
+R3.3 -: STATE elemental 68/68 b0 inc5, popidol 53/60 b0 inc16 | Scarab Queen 45/157 {} [Royal Mandible 11], Scarab Egg 10/10 {c3summon:1} [Incubating ]
+R3.3 popidol: play sghighnote -> e33 sc=23.1
+R3.3 popidol: play sgpose -> singer sc=8.4
+R3.3 popidol: play sgpose -> singer sc=7.9
+R3.3 popidol: play sgdancestep sc=5.1
+R3.3 popidol: play sgglitter sc=4.7
+R3.3 elemental: play stormcollapse sc=328.9
+R3.3 elemental: pick infernalmark
+R3.3 popidol: pick sgchorus
+R4.1 -: STATE elemental 68/68 b0 inc0, popidol 53/60 b0 inc0 | Barrel Cactus Guard 77/77 {} [Spiny Wall ], Dune Burrower 74/74 {} [Burrow ]
+R4.1 popidol: play sgchorus -> e40 sc=14.7
+R4.1 popidol: play sghighnote -> e40 sc=5.4
+R4.1 popidol: play sgstepinto -> mage sc=1.1
+R4.1 elemental: play stormcollapse sc=92.4
+R4.1 elemental: play embershot -> e39 sc=7.6
+R4.1 elemental: play frostneedle -> e39 sc=23.1
+R4.1 elemental: play sparkinit -> e39 sc=256.9
+R4.2 -: STATE elemental 44/68 b0 inc0, popidol 53/60 b0 inc0 | Barrel Cactus Guard 2/77 b14 {burn:1 ice:2} [Taunting Spines ]
+R4.2 popidol: play sgwarmup sc=5.0
+R4.2 popidol: play sghighnote -> e39 sc=1.5
+R4.2 popidol: play sgglitter sc=0.9
+R4.2 elemental: play embershot -> e39 sc=270.3
+R4.2 elemental: play frostneedle -> e39 sc=270.1
+R4.2 elemental: pick efirearmor
+R4.2 popidol: pick sgpassmic
+R5.1 -: STATE elemental 40/68 b0 inc31, popidol 49/60 b0 inc8 | Saguaro Brute 111/111 {} [Scimitar Cleave 20], Sun Cactus Mage 45/45 {} [Solar Flare 7]
+R5.1 popidol: play sgpose -> mage sc=21.7
+R5.1 popidol: play sgchorus -> e45 sc=17.6
+R5.1 popidol: play sghighnote -> e45 sc=5.4
+R5.1 elemental: play stormcollapse sc=105.7
+R5.1 elemental: play efirearmor -> mage sc=24.8
+R5.1 elemental: play frostneedle -> e46 sc=23.3
+R5.2 -: STATE elemental 21/68 b0 inc20, popidol 49/60 b0 inc0 | Saguaro Brute 37/111 {ice:2 burn:3} [Flurry 9]
+R5.2 popidol: play sgfanwall -> mage sc=42.8
+R5.2 popidol: play sgwarmup sc=4.5
+R5.2 popidol: play sghighnote -> e46 sc=3.9
+R5.2 popidol: play sgglitter sc=1.0
+R5.2 elemental: play blazingheart sc=34.7
+R5.2 elemental: play manabarrier -> mage sc=14.2
+R5.2 elemental: play frostneedle -> e46 sc=12.6
+R5.2 elemental: play ethunderstep sc=21.7
+R5.3 -: STATE elemental 21/68 b0 inc17, popidol 47/60 b0 inc9 | Saguaro Brute 16/111 {ice:4 burn:2} [Spine Impale 15]
+R5.3 popidol: play sgpose -> mage sc=27.7
+R5.3 popidol: play sgwarmup sc=5.0
+R5.3 popidol: play sghighnote -> e46 sc=3.7
+R5.3 elemental: play sparkinit -> e46 sc=356.8
+R5.3 elemental: pick blazingheart
+R5.3 popidol: pick sgglowup
+R6.1 -: STATE elemental 21/68 b0 inc29, popidol 46/60 b0 inc0 | Barrel Cactus Guard 83/83 {} [Needle Ram 13], Saguaro Brute 80/80 {} [Flurry 8], Brood Worm 44/44 {} [Spawn Scarabs ]
+R6.1 popidol: play sgfanwall -> mage sc=25.7
+R6.1 popidol: play sgglowup sc=34.6
+R6.1 popidol: play sgglitter sc=3.2
+R6.1 popidol: play sghighnote -> e54 sc=4.3
+R6.1 elemental: play efirearmor -> mage sc=37.6
+R6.1 elemental: play frostneedle -> e54 sc=12.9
+R6.1 elemental: play sparkinit -> e54 sc=25.3
+R6.1 elemental: play efirearmor -> mage sc=21.5
+R6.1 elemental: play frostneedle -> e54 sc=4.2
+R6.2 -: STATE elemental 21/68 b0 inc16, popidol 43/60 b0 inc24 | Barrel Cactus Guard 83/83 {burn:9} [Spine Swipe 10], Saguaro Brute 80/80 {} [Spine Impale 13], Scarab 29/29 {c3summon:1} [Pinch 6], Brood Worm 23/44 {ice:4} [Bite 11]
+R6.2 popidol: play sgchorus -> e54 sc=20.3
+R6.2 popidol: play sghighnote -> e53 sc=6.9
+R6.2 popidol: play sgwarmup sc=3.3
+R6.2 popidol: play sgpose -> mage sc=17.3
+R6.2 elemental: play estaticarmor -> mage sc=23.6
+R6.2 elemental: play embershot -> e53 sc=13.3
+R6.2 elemental: play manabarrier -> singer sc=10.2
+R6.2 elemental: play embershot -> e53 sc=5.6
+R6.3 -: STATE elemental 20/68 b0 inc31, popidol 33/60 b0 inc0 | Barrel Cactus Guard 50/83 {burn:12} [Needle Ram 13], Saguaro Brute 54/80 {burn:3} [Scimitar Cleave 18]
+R6.3 popidol: play sgpose -> mage sc=12.0
+R6.3 popidol: play sgstepinto -> mage sc=2.3
+R6.3 popidol: play sghighnote -> e53 sc=6.0
+R6.3 elemental: play stormcollapse sc=452.9
+R6.3 elemental: pick infcircuit
+R6.3 popidol: pick sgmeetgreet
+R7.1 -: STATE elemental 9/68 b0 inc25, popidol 32/60 b0 inc9 | Saguaro Brute 81/81 {} [Scimitar Cleave 16], Cactus Warlord 248/248 {} [Whirling Scimitars 8]
+R7.1 popidol: play sgfanwall -> mage sc=15.4
+R7.1 popidol: play sgglowup sc=19.5
+R7.1 popidol: play sghighnote -> e64 sc=3.3
+R7.1 popidol: play sgwarmup sc=2.2
+R7.1 popidol: play sgmeetgreet sc=41.2
+R7.1 elemental: play efirearmor -> mage sc=40.1
+R7.1 elemental: play sparkinit -> e64 sc=9.3
+R7.1 elemental: play frostneedle -> e64 sc=19.1
+R7.2 -: STATE elemental 15/68 b0 inc16, popidol 32/60 b0 inc20 | Saguaro Brute 66/81 {ice:2 burn:3} [Scimitar Cleave 16], Cactus Warlord 248/248 {} [Spine Lance 20]
+R7.2 popidol: play sgpose -> mage sc=28.2
+R7.2 popidol: play sgdancestep sc=15.8
+R7.2 popidol: play sgchorus -> e64 sc=4.1
+R7.2 popidol: play sghighnote -> e64 sc=2.7
+R7.2 elemental: play blazingheart sc=39.4
+R7.2 elemental: play infcircuit sc=21.9
+R7.2 elemental: play efirearmor -> singer sc=21.2
+R7.2 elemental: play blazingheart sc=7.4
+R7.3 -: STATE elemental 15/68 b0 inc38, popidol 18/60 b0 inc0 | Saguaro Brute 29/81 {ice:2 burn:10} [Flurry 7], Cactus Warlord 248/248 {burn:3} [Desert Fury 12]
+R7.3 popidol: play sgpose -> mage sc=2.4
+R7.3 popidol: play sgpose -> mage sc=5.1
+R7.3 popidol: play sgstepinto -> mage sc=1.1
+R7.3 popidol: play sghighnote -> e64 sc=1.6
+R7.3 elemental: play estaticarmor -> mage sc=25.9
+R7.3 elemental: play manabarrier -> mage sc=20.7
+R7.3 elemental: play embershot -> e64 sc=12.5
+R7.3 elemental: play frostneedle -> e64 sc=23.3
+R7.4 -: STATE elemental 15/68 b0 inc10, popidol 17/60 b0 inc10 | Cactus Warlord 245/248 {burn:2} [Whirling Scimitars 8]
+R7.4 popidol: play sgmeetgreet sc=63.1
+R7.4 popidol: play sgglowup sc=21.9
+R7.4 popidol: play sgchorus -> e63 sc=11.8
+R7.4 elemental: play estaticarmor -> singer sc=36.0
+R7.4 elemental: play efirearmor -> mage sc=24.2
+R7.4 elemental: play frostneedle -> e63 sc=22.2
+R7.5 -: STATE elemental 19/68 b0 inc22, popidol 20/60 b0 inc11 | Cactus Warlord 221/248 {burn:8} [Spine Lance 20]
+R7.5 popidol: play sgfanwall -> mage sc=41.5
+R7.5 popidol: play sgdancestep sc=19.3
+R7.5 popidol: play sgwarmup sc=4.5
+R7.5 popidol: play sgmeetgreet sc=49.5
+R7.5 elemental: play efirearmor -> mage sc=28.2
+R7.5 elemental: play blazingheart sc=8.5
+R7.5 elemental: play ethunderstep sc=4.2
+R7.6 -: STATE elemental 20/68 b0 inc26, popidol 23/60 b0 inc0 | Cactus Warlord 213/248 {burn:10} [Desert Fury 12]
+R7.6 popidol: play sghighnote -> e63 sc=4.9
+R7.6 popidol: play sgstepinto -> mage sc=2.8
+R7.6 popidol: play sgglowup sc=22.0
+R7.6 elemental: play efirearmor -> mage sc=40.9
+R7.6 elemental: play manabarrier -> mage sc=28.5
+R7.7 -: STATE elemental 12/68 b0 inc11, popidol 21/60 b0 inc11 | Cactus Warlord 195/248 {burn:12} [Whirling Scimitars 8]
+R7.7 popidol: play sgpose -> mage sc=30.0
+R7.7 popidol: play sgpose -> mage sc=25.6
+R7.7 elemental: play estaticarmor -> singer sc=34.6
+R7.8 -: STATE elemental 11/68 b0 inc0, popidol 16/60 b0 inc24 | Cactus Warlord 176/248 {burn:11} [Spine Lance 20]
+R7.8 popidol: play sgdancestep sc=15.1
+R7.8 popidol: play sgstepinto -> mage sc=2.8
+R7.8 popidol: play sgglowup sc=1.6
+R7.8 elemental: play efirearmor -> singer sc=38.2
+R7.8 elemental: play frostneedle -> e63 sc=15.2
+R7.8 elemental: play sparkinit -> e63 sc=26.2
+R7.9 -: STATE elemental 11/68 b0 inc28, popidol 2/60 b0 inc0 | Cactus Warlord 159/248 {burn:13 ice:2} [Desert Fury 12]
+R7.9 popidol: play sgfanwall -> mage sc=12.4
+R7.9 popidol: play sgmeetgreet sc=47.2
+R7.9 popidol: play sgwarmup sc=5.0
+R7.9 popidol: play sgpose -> mage sc=21.4
+R7.9 elemental: play estaticarmor -> mage sc=42.2
+R7.9 elemental: play efirearmor -> mage sc=32.0
+R7.9 elemental: play manabarrier -> mage sc=10.7
+R7.9 elemental: play embershot -> e63 sc=9.6
+R7.10 -: STATE elemental 17/68 b0 inc16, popidol 8/60 b0 inc16 | Cactus Warlord 133/248 {burn:17 ice:2} [Whirling Scimitars 8]
+R7.10 popidol: play sgdancestep sc=15.1
+R7.10 popidol: play sgstepinto -> mage sc=2.8
+R7.10 elemental: play manabarrier -> mage sc=34.1
+R7.11 -: STATE elemental 7/68 b0 inc26, popidol DEAD | Cactus Warlord 116/248 {burn:16 ice:2} [Spine Lance 20]
+R7.11 elemental: play efirearmor -> mage sc=13.6
+R7.11 elemental: play blazingheart sc=5.7
+R7.11 elemental: play embershot -> e63 sc=4.4
+R7.11 elemental: play sparkinit -> e63 sc=5.3

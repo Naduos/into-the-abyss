@@ -1,0 +1,523 @@
+R1.1 -: STATE knockout 60/60 b3 inc0, druid 68/68 b3 inc20 | Thunder Rune-Priest 27/27 b3 {} [Lightning Bolt 11], Runesmith Cleric 25/25 b3 {} [Hammer Tap 6]
+R1.1 knockout: play handwraps sc=3.7
+R1.1 knockout: play ironjaw sc=3.0
+R1.1 knockout: play grit sc=2.1
+R1.1 knockout: play ko_entrance sc=2.0
+R1.1 knockout: play ko_again sc=14.3
+R1.1 druid: play sp_wolf -> e23 sc=23.7
+R1.1 druid: play c3_snapjaws -> e23 sc=17.2
+R1.2 -: STATE knockout 60/60 b3 inc8, druid 55/68 b3 inc8 | Thunder Rune-Priest 10/27 b3 {} [Thunderclap 4], Runesmith Cleric 25/25 b3 {} [Rune Burst 4]
+R1.2 knockout: play ko_gloves [kF] sc=8.8
+R1.2 knockout: play mouthguard sc=2.1
+R1.2 druid: play thornwhip -> e23 sc=25.8
+R1.2 druid: play sp_wolf -> e23 sc=18.7
+R1.2 druid: play naturestouch -> mage sc=5.9
+R1.2 druid: play arcanepulse -> e24 sc=5.1
+R1.2 druid: play c3_fawnbless -> mage sc=4.5
+R1.3 knockout: pick chokeslam
+R1.3 druid: pick c3_talons
+R2.3 -: event forge n1 buttons 1 phase event
+R2.3 -: event forge n2 buttons 24 phase event
+R2.3 -: event forge n3 buttons 24 phase event
+R2.3 -: event forge n4 buttons 23 phase event
+R2.3 -: event forge n5 buttons 23 phase event
+R2.3 -: event forge n6 buttons 22 phase event
+R2.3 -: event forge n7 buttons 22 phase event
+R2.3 -: event forge n8 buttons 20 phase event
+R2.3 -: event forge n9 buttons 20 phase event
+R2.3 -: event forge n10 buttons 20 phase event
+R2.3 -: event forge n11 buttons 20 phase event
+R2.3 -: event forge n12 buttons 18 phase event
+R2.3 -: event forge n13 buttons 18 phase event
+R2.3 -: event forge n14 buttons 17 phase event
+R2.3 -: event forge n15 buttons 15 phase event
+R2.3 -: event forge n16 buttons 15 phase event
+R2.3 -: event forge n17 buttons 14 phase event
+R2.3 -: event forge n18 buttons 13 phase event
+R2.3 -: event forge n19 buttons 13 phase event
+R2.3 -: event forge n20 buttons 12 phase event
+R2.3 -: event forge n21 buttons 12 phase event
+R2.3 -: event forge n22 buttons 12 phase event
+R2.3 -: event forge n23 buttons 12 phase event
+R2.3 -: event forge n24 buttons 12 phase event
+R2.3 -: event forge n25 buttons 12 phase event
+R2.3 -: event forge n26 buttons 12 phase event
+R2.3 -: event forge n27 buttons 12 phase event
+R2.3 -: event forge n28 buttons 12 phase event
+R2.3 -: event forge n29 buttons 12 phase event
+R2.3 -: event forge n30 buttons 12 phase event
+R2.3 -: event forge n31 buttons 10 phase event
+R2.3 -: event forge n32 buttons 9 phase event
+R2.3 -: event forge n33 buttons 8 phase event
+R2.3 -: event forge n34 buttons 7 phase event
+R2.3 -: event forge n35 buttons 6 phase event
+R2.3 -: event forge n36 buttons 5 phase event
+R2.3 -: event forge n37 buttons 4 phase event
+R2.3 -: event forge n38 buttons 3 phase event
+R2.3 -: event forge n39 buttons 2 phase event
+R2.3 -: event forge n40 buttons 1 phase event
+R3.1 -: STATE knockout 61/61 b3 inc6, druid 64/68 b3 inc19 | Thunder Rune-Priest 34/34 b3 {} [Thunderclap 5], Earthcaller 39/39 b3 {} [Stone Spike 11]
+R3.1 knockout: play ko_gloves [kF] sc=8.8
+R3.1 knockout: play provoke sc=3.1
+R3.1 knockout: play grit sc=3.4
+R3.1 druid: play sp_wolf -> e33 sc=23.4
+R3.1 druid: play c3_talons -> e33 sc=22.0
+R3.1 druid: play manabarrier -> brawler sc=2.6
+R3.1 druid: play naturestouch -> mage sc=2.5
+R3.2 -: STATE knockout 53/61 b3 inc29, druid 68/68 b3 inc0 | Thunder Rune-Priest 13/34 b3 {} [Lightning Bolt 15], Earthcaller 39/39 b3 {} [Stone Spike 11]
+R3.2 knockout: play mouthguard sc=19.7
+R3.2 knockout: play chokeslam -> e33 sc=10.4
+R3.2 knockout: play ironjaw sc=9.9
+R3.2 knockout: play handwraps sc=2.5
+R3.2 druid: play thornwhip -> e33 sc=30.3
+R3.2 druid: play c3_snapjaws -> e33 sc=25.2
+R3.2 druid: play sp_wolf -> e32 sc=22.6
+R3.2 druid: play c3_fawnbless -> brawler sc=2.8
+R3.3 -: STATE knockout 59/61 b3 inc0, druid 68/68 b3 inc0 | Earthcaller 34/39 b3 {vulnerable:1} [Call Pebbles ]
+R3.3 knockout: play ko_gloves [kF] sc=7.2
+R3.3 knockout: play grit sc=2.1
+R3.3 knockout: play mouthguard sc=2.0
+R3.3 druid: play thornwhip -> e32 sc=19.9
+R3.3 druid: play arcanepulse -> e32 sc=15.0
+R3.3 druid: play sp_wolf -> e32 sc=11.8
+R3.3 knockout: pick ko_feint
+R3.3 druid: pick callbear
+R4.1 -: STATE knockout 62/62 b3 inc0, druid 68/68 b3 inc0 | Granite Sentinel 64/64 b3 {} [Bedrock ], Dwarf Thane 153/153 b3 {} [War Horn ]
+R4.1 knockout: play chokeslam -> e42 sc=11.6
+R4.1 knockout: play ko_gloves [kF] sc=7.6
+R4.1 knockout: play handwraps sc=2.5
+R4.1 knockout: play grit sc=2.1
+R4.1 druid: play c3_talons -> e42 sc=20.5
+R4.1 druid: play thornwhip -> e42 sc=19.1
+R4.1 druid: play c3_snapjaws -> e42 sc=22.3
+R4.1 druid: play sp_wolf -> e42 sc=11.8
+R4.2 -: STATE knockout 62/62 b3 inc7, druid 68/68 b3 inc19 | Granite Sentinel 4/64 b8 {vulnerable:1 weak:1 bulwark:30 strength:1} [Slab Smash 10], Pebble Golem 23/23 b3 {c3summon:1 strength:1} [Rock Guard ], Dwarf Thane 153/153 b3 {vulnerable:1} [Shield Throw 19]
+R4.2 knockout: play ironjaw sc=5.1
+R4.2 knockout: play mouthguard sc=2.2
+R4.2 druid: play sp_wolf -> e41 sc=20.3
+R4.2 druid: play arcanepulse -> e42 sc=8.6
+R4.2 druid: play manabarrier -> mage sc=7.0
+R4.3 -: STATE knockout 61/62 b3 inc33, druid 64/68 b3 inc0 | Granite Sentinel 1/64 b18 {strength:1} [Slab Smash 10], Pebble Golem 23/23 b13 {c3summon:1 strength:1} [Pebble Toss 5], Dwarf Thane 153/153 b13 {} [Hammerfall 26]
+R4.3 knockout: play ko_again sc=18.9
+R4.3 knockout: play chokeslam -> e42 sc=17.6
+R4.3 knockout: play provoke sc=12.1
+R4.3 knockout: play grit sc=6.3
+R4.3 druid: play sp_wolf -> e41 sc=28.8
+R4.3 druid: play callbear sc=12.4
+R4.3 druid: play arcanepulse -> e42 sc=5.6
+R4.3 druid: play naturestouch -> mage sc=4.2
+R4.3 druid: play sp_bear -> brawler sc=3.7
+R4.3 druid: play c3_fawnbless -> brawler sc=1.3
+R4.4 -: STATE knockout 51/63 b3 inc9, druid 68/68 b3 inc8 | Granite Sentinel 1/64 b3 {vulnerable:1 strength:1} [Stone Wall ], Pebble Golem 23/23 b3 {c3summon:1 strength:1 vulnerable:1} [Rock Guard ], Dwarf Thane 85/153 b3 {vulnerable:1} [Shield Throw 19]
+R4.4 knockout: play ko_gloves [kF] sc=10.5
+R4.4 knockout: play mouthguard sc=6.3
+R4.4 knockout: play ironjaw sc=1.8
+R4.4 druid: play c3_snapjaws -> e42 sc=20.4
+R4.4 druid: play thornwhip -> e44 sc=7.1
+R4.4 druid: play naturestouch -> brawler sc=6.0
+R4.4 druid: play sp_bear -> brawler sc=3.6
+R4.5 -: STATE knockout 56/63 b3 inc17, druid 63/68 b3 inc0 | Pebble Golem 18/23 b13 {c3summon:1 strength:1} [Pebble Toss 5], Dwarf Thane 85/153 b18 {} [Hammerfall 26]
+R4.5 knockout: play ko_again sc=11.9
+R4.5 knockout: play handwraps sc=2.5
+R4.5 knockout: play grit sc=2.1
+R4.5 druid: play c3_talons -> e44 sc=12.5
+R4.5 druid: play c3_snapjaws -> e44 sc=7.0
+R4.5 druid: play naturestouch -> brawler sc=6.7
+R4.5 druid: play naturestouch -> mage sc=5.3
+R4.5 druid: play sp_bear -> brawler sc=3.7
+R4.6 -: STATE knockout 51/64 b3 inc0, druid 68/68 b3 inc18 | Pebble Golem 8/23 b3 {c3summon:1 strength:1} [Pebble Taunt ], Dwarf Thane 43/153 b3 {} [Shield Throw 19]
+R4.6 knockout: play chokeslam -> e44 sc=12.1
+R4.6 knockout: play ko_gloves [kF] sc=8.8
+R4.6 knockout: play ko_feint sc=5.4
+R4.6 druid: play arcanepulse -> e44 sc=7.1
+R4.6 druid: play thornwhip -> e44 sc=6.4
+R4.6 druid: play sp_bear -> mage sc=5.7
+R4.6 druid: play c3_fawnbless -> brawler sc=4.8
+R4.6 druid: play c3_fawnbless -> brawler sc=4.5
+R4.7 -: STATE knockout 59/64 b3 inc16, druid 55/68 b3 inc0 | Dwarf Thane 43/153 b13 {vulnerable:1 strength:2} [Hammerfall 26]
+R4.7 knockout: play mouthguard sc=8.7
+R4.7 knockout: play ko_feint sc=3.7
+R4.7 knockout: play ironjaw sc=1.8
+R4.7 druid: play c3_talons -> e41 sc=18.5
+R4.7 druid: play naturestouch -> mage sc=5.9
+R4.7 druid: play c3_fawnbless -> mage sc=4.5
+R4.7 druid: play sp_bear -> brawler sc=3.7
+R4.7 druid: play manabarrier -> mage sc=1.2
+R4.8 -: STATE knockout 55/65 b3 inc0, druid 64/68 b3 inc0 | Dwarf Thane 10/153 b3 {strength:2} [War Horn ]
+R4.8 knockout: play ko_again sc=16.7
+R4.8 knockout: play grit sc=2.1
+R4.8 druid: play c3_snapjaws -> e41 sc=6.1
+R4.8 druid: play arcanepulse -> e41 sc=279.8
+R4.8 knockout: pick ko_nails
+R4.8 druid: pick spiritselect
+R5.8 -: event anomaly n1 buttons 1 phase event
+R5.8 -: event anomaly n2 buttons 54 phase event
+R5.8 -: event anomaly n3 buttons 54 phase event
+R5.8 -: event anomaly n4 buttons 53 phase event
+R5.8 -: event anomaly n5 buttons 53 phase event
+R5.8 -: event anomaly n6 buttons 52 phase event
+R5.8 -: event anomaly n7 buttons 52 phase event
+R5.8 -: event anomaly n8 buttons 53 phase event
+R5.8 -: event anomaly n9 buttons 53 phase event
+R5.8 -: event anomaly n10 buttons 39 phase event
+R5.8 -: event anomaly n11 buttons 39 phase event
+R5.8 -: event anomaly n12 buttons 27 phase event
+R5.8 -: event anomaly n13 buttons 27 phase event
+R5.8 -: event anomaly n14 buttons 26 phase event
+R5.8 -: event anomaly n15 buttons 26 phase event
+R5.8 -: event anomaly n16 buttons 25 phase event
+R5.8 -: event anomaly n17 buttons 25 phase event
+R5.8 -: event anomaly n18 buttons 25 phase event
+R5.8 -: event anomaly n19 buttons 25 phase event
+R5.8 -: event anomaly n20 buttons 25 phase event
+R5.8 -: event anomaly n21 buttons 25 phase event
+R5.8 -: event anomaly n22 buttons 25 phase event
+R5.8 -: event anomaly n23 buttons 23 phase event
+R5.8 -: event anomaly n24 buttons 22 phase event
+R5.8 -: event anomaly n25 buttons 21 phase event
+R5.8 -: event anomaly n26 buttons 20 phase event
+R5.8 -: event anomaly n27 buttons 20 phase event
+R5.8 -: event anomaly n28 buttons 19 phase event
+R5.8 -: event anomaly n29 buttons 18 phase event
+R5.8 -: event anomaly n30 buttons 18 phase event
+R5.8 -: event anomaly n31 buttons 17 phase event
+R5.8 -: event anomaly n32 buttons 16 phase event
+R5.8 -: event anomaly n33 buttons 16 phase event
+R5.8 -: event anomaly n34 buttons 15 phase event
+R5.8 -: event anomaly n35 buttons 15 phase event
+R5.8 -: event anomaly n36 buttons 15 phase event
+R5.8 -: event anomaly n37 buttons 14 phase event
+R5.8 -: event anomaly n38 buttons 14 phase event
+R5.8 -: event anomaly n39 buttons 14 phase event
+R5.8 -: event anomaly n40 buttons 13 phase event
+R6.1 -: STATE knockout 55/65 b3 inc4, druid 64/68 b3 inc17 | Dwarf Cutthroat 52/52 b3 {} [Twin Axes 8], Obsidian Hexstone 49/49 b3 {} [Cursed Shard ], Deep Delver Hexer 41/41 b3 {} [Blasting Splash 7]
+R6.1 knockout: play ko_feint sc=8.5
+R6.1 knockout: play mouthguard sc=5.6
+R6.1 druid: play naturestouch -> brawler sc=4.8
+R6.1 druid: play arcanepulse -> e57 sc=4.6
+R6.1 druid: play sp_bear -> mage sc=4.1
+R6.1 druid: play c3_fawnbless -> mage sc=3.2
+R6.2 -: STATE knockout 64/65 b3 inc9, druid 55/68 b3 inc13 | Dwarf Cutthroat 49/52 b3 {} [Ambush 16], Obsidian Hexstone 49/49 b3 {} [Obsidian Bolt 13], Deep Delver Hexer 41/41 b3 {} [Mine Gas ]
+R6.2 knockout: play ko_mate sc=18.2
+R6.2 knockout: play ko_gloves [kF] sc=3.2
+R6.2 druid: play toxicweb sc=19.5
+R6.2 druid: play manabarrier -> mage sc=6.5
+R6.2 druid: play thornwhip -> e57 sc=2.6
+R6.2 druid: play sp_bear -> brawler sc=0.9
+R6.3 -: STATE knockout 66/66 b3 inc2, druid 55/68 b3 inc33 | Dwarf Cutthroat 35/52 b3 {poison:2} [Ambush 16], Obsidian Hexstone 27/49 b3 {poison:2} [Shadow Quake 8], Deep Delver Hexer 28/41 b3 {poison:2} [Pickaxe 11]
+R6.3 knockout: play chokeslam -> e57 sc=17.6
+R6.3 knockout: play provoke sc=14.5
+R6.3 knockout: play sturdybody sc=6.6
+R6.3 knockout: play grit sc=5.4
+R6.3 druid: play c3_snapjaws -> e57 sc=8.1
+R6.3 druid: play arcanepulse -> e57 sc=8.0
+R6.3 druid: play naturestouch -> mage sc=5.9
+R6.3 druid: play sp_bear -> mage sc=2.4
+R6.3 druid: play c3_omen sc=1.2
+R6.4 -: STATE knockout 55/66 b3 inc22, druid 59/68 b3 inc15 | Dwarf Cutthroat 18/52 b3 {poison:1 vulnerable:1} [Twin Axes 8], Obsidian Hexstone 24/49 b3 {poison:1 vulnerable:1} [Obsidian Bolt 13], Deep Delver Hexer 25/41 b3 {poison:1 vulnerable:1} [Pickaxe 11]
+R6.4 knockout: play mouthguard sc=13.7
+R6.4 knockout: play mouthguard sc=9.7
+R6.4 knockout: play ironjaw sc=3.3
+R6.4 druid: play thornwhip -> e57 sc=7.1
+R6.4 druid: play manabarrier -> mage sc=5.3
+R6.4 druid: play c3_fawnbless -> mage sc=4.9
+R6.4 druid: play sp_bear -> brawler sc=3.6
+R6.4 druid: play spiritconduit sc=1.8
+R6.5 -: STATE knockout 57/66 b3 inc0, druid 59/68 b3 inc15 | Dwarf Cutthroat 12/52 b3 {} [Twin Axes 8], Obsidian Hexstone 23/49 b3 {} [Cursed Shard ], Deep Delver Hexer 24/41 b3 {} [Lantern Curse ]
+R6.5 knockout: play mouthguard sc=7.9
+R6.5 knockout: play ko_feint sc=5.4
+R6.5 druid: play toxicweb sc=15.2
+R6.5 druid: play naturestouch -> mage sc=6.0
+R6.5 druid: play sp_bear -> mage sc=3.5
+R6.5 druid: play spiritconduit sc=2.8
+R6.5 druid: play c3_omen sc=1.2
+R6.5 druid: play manabarrier -> mage sc=1.5
+R6.6 -: STATE knockout 65/67 b3 inc3, druid 64/68 b3 inc19 | Dwarf Cutthroat 9/52 b3 {poison:2} [Ambush 16], Obsidian Hexstone 10/49 b3 {poison:2} [Cursed Shard ], Deep Delver Hexer 2/41 b3 {poison:2} [Blasting Splash 7]
+R6.6 knockout: play provoke sc=4.3
+R6.6 knockout: play ironjaw sc=3.0
+R6.6 knockout: play grit sc=2.1
+R6.6 druid: play c3_fawnbless -> mage sc=4.2
+R6.6 druid: play thornwhip -> e57 sc=3.1
+R6.6 druid: play sp_bear -> brawler sc=2.9
+R6.7 -: STATE knockout 50/67 b3 inc1, druid 67/68 b3 inc7 | Dwarf Cutthroat 6/52 b3 {poison:1} [Smoke Bomb ], Obsidian Hexstone 8/49 b3 {poison:1} [Shadow Quake 8]
+R6.7 knockout: play getup sc=14.0
+R6.7 knockout: play chokeslam -> e57 sc=12.1
+R6.7 knockout: play ko_feint sc=7.7
+R6.7 druid: play c3_snapjaws -> e57 sc=18.6
+R6.7 druid: play arcanepulse -> e58 sc=7.1
+R6.7 druid: play naturestouch -> brawler sc=5.3
+R6.7 druid: play sp_bear -> mage sc=3.5
+R6.7 druid: play c3_omen sc=1.7
+R6.7 druid: play toxicweb sc=14.0
+R6.7 knockout: pick ko_mate
+R6.7 druid: pick dbarkskin
+R7.1 -: STATE knockout 67/67 b3 inc13, druid 67/68 b3 inc1 | Granite Sentinel 83/83 b3 {} [Stone Wall ], Dwarf Slayer 74/74 b3 {} [Axe Cleave 15], Deep Delver Hexer 33/33 b3 {} [Lantern Curse ], Thunder Rune-Priest 33/33 b3 {} [Thunderclap 5]
+R7.1 knockout: play ko_gloves [kF] sc=8.8
+R7.1 druid: play toxicweb sc=18.8
+R7.1 druid: play c3_snapjaws -> e72 sc=5.4
+R7.1 druid: play sp_bear -> brawler sc=4.0
+R7.1 druid: play manabarrier -> brawler sc=2.3
+R7.2 -: STATE knockout 66/67 b3 inc28, druid 68/68 b3 inc0 | Granite Sentinel 80/83 b16 {poison:2} [Stone Fist 9], Dwarf Slayer 71/74 b3 {poison:2} [Axe Cleave 15], Deep Delver Hexer 26/33 b3 {poison:2} [Lantern Curse ], Thunder Rune-Priest 30/33 b3 {poison:2} [Lightning Bolt 15]
+R7.2 knockout: play ko_mate sc=16.0
+R7.2 knockout: play sturdybody sc=7.9
+R7.2 knockout: play grit sc=2.1
+R7.2 knockout: play ko_standing sc=1.6
+R7.2 druid: play thornwhip -> e74 sc=7.1
+R7.2 druid: play arcanepulse -> e74 sc=5.5
+R7.2 druid: play sp_bear -> mage sc=2.5
+R7.2 druid: play c3_omen sc=1.2
+R7.3 -: STATE knockout 57/68 b3 inc12, druid 68/68 b3 inc11 | Granite Sentinel 68/83 {poison:1} [Stone Wall ], Dwarf Slayer 54/74 {poison:1} [Axe Cleave 15], Deep Delver Hexer 24/33 b3 {poison:1} [Blasting Splash 6], Thunder Rune-Priest 28/33 b3 {poison:1} [Lightning Bolt 15]
+R7.3 knockout: play chokeslam -> e71 sc=17.6
+R7.3 knockout: play ko_mate sc=11.4
+R7.3 knockout: play ironjaw sc=4.3
+R7.3 druid: play toxicweb sc=27.6
+R7.3 druid: play callwolf sc=16.3
+R7.3 druid: play sp_wolf -> e71 sc=11.8
+R7.3 druid: play naturestouch -> brawler sc=7.4
+R7.3 druid: play sp_bear -> mage sc=4.6
+R7.3 druid: play c3_fawnbless -> brawler sc=3.7
+R7.4 -: STATE knockout 67/68 b3 inc8, druid 62/68 b3 inc7 | Granite Sentinel 54/83 b16 {weak:1 poison:3 vulnerable:1} [Rumble ], Dwarf Slayer 49/74 b3 {poison:3 vulnerable:1} [Battle Rage 7], Deep Delver Hexer 19/33 b3 {poison:3 vulnerable:1} [Lantern Curse ], Thunder Rune-Priest 24/33 b3 {poison:3} [Lightning Bolt 15]
+R7.4 knockout: play ko_gloves [kF] sc=8.8
+R7.4 knockout: play mouthguard sc=2.2
+R7.4 druid: play sp_wolf -> e73 sc=13.7
+R7.4 druid: play arcanepulse -> e73 sc=10.7
+R7.4 druid: play dbarkskin -> mage sc=5.5
+R7.4 druid: play manabarrier -> brawler sc=2.9
+R7.4 druid: play c3_omen sc=1.2
+R7.4 druid: play thornwhip -> e74 sc=17.1
+R7.5 -: STATE knockout 69/69 b3 inc11, druid 62/68 b3 inc5 | Granite Sentinel 42/83 b10 {poison:2 etaunt:1} [Stone Wall ], Dwarf Slayer 13/74 b3 {poison:2 strength:2} [Axe Cleave 15], Deep Delver Hexer 16/33 b3 {poison:2} [Mine Gas ], Thunder Rune-Priest 11/33 b3 {poison:2} [Thunderclap 5]
+R7.5 knockout: play sturdybody sc=8.3
+R7.5 knockout: play grit sc=2.1
+R7.5 druid: play sp_wolf -> e71 sc=14.4
+R7.5 druid: play c3_fawnbless -> mage sc=4.5
+R7.5 druid: play spiritconduit sc=2.2
+R7.6 -: STATE knockout 69/69 b3 inc24, druid 66/68 b3 inc6 | Granite Sentinel 40/83 b16 {poison:1} [Stone Fist 9], Dwarf Slayer 11/74 b3 {poison:1 strength:2} [Twin Axes 7], Deep Delver Hexer 14/33 b3 {poison:1} [Lantern Curse ], Thunder Rune-Priest 9/33 b3 {poison:1} [Thunderclap 5]
+R7.6 knockout: play ko_gloves [kG] sc=15.0
+R7.6 knockout: play ko_feint sc=10.1
+R7.6 druid: play thornwhip -> e74 sc=28.8
+R7.6 druid: play sp_wolf -> e74 sc=28.8
+R7.6 druid: play arcanepulse -> e72 sc=5.1
+R7.6 druid: play dbarkskin -> mage sc=4.2
+R7.6 druid: play c3_omen sc=1.7
+R7.6 druid: play naturestouch -> mage sc=2.1
+R7.7 -: STATE knockout 66/69 b3 inc10, druid 67/68 b3 inc17 | Granite Sentinel 39/83 b3 {} [Slab Smash 12], Deep Delver Hexer 10/33 b3 {} [Blasting Splash 6], Thunder Rune-Priest 8/33 b3 {} [Lightning Bolt 15]
+R7.7 knockout: play chokeslam -> e71 sc=18.1
+R7.7 knockout: play mouthguard sc=7.9
+R7.7 knockout: play ironjaw sc=3.0
+R7.7 druid: play toxicweb sc=58.5
+R7.7 druid: play arcanepulse -> e73 sc=25.7
+R7.7 druid: play sp_wolf -> e71 sc=10.9
+R7.7 druid: play manabarrier -> brawler sc=3.9
+R7.8 -: STATE knockout 70/70 b3 inc0, druid 66/68 b3 inc0 | Granite Sentinel 4/83 b3 {weak:1 poison:2 vulnerable:1} [Stone Wall ]
+R7.8 knockout: play ko_gloves [kF] sc=11.5
+R7.8 knockout: play ko_feint sc=8.3
+R7.8 knockout: play grit sc=2.1
+R7.8 knockout: play mouthguard sc=1.2
+R7.8 druid: play sp_wolf -> e71 sc=256.3
+R7.8 knockout: pick bringit
+R7.8 druid: pick callspider
+R8.8 -: event arena n1 buttons 3 phase event
+R8.1 -: STATE knockout 70/70 b3 inc21, druid 66/68 b3 inc18 | Dwarf Slayer 79/79 b3 {} [Axe Cleave 18], Dwarf Crossbowman 51/51 b3 {} [Armor-Piercing Bolt 15], Thunder Rune-Priest 45/45 b3 {} [Thunderclap 6]
+R8.1 knockout: play chokeslam -> e90 sc=17.6
+R8.1 knockout: play ko_mate sc=15.9
+R8.1 druid: play c3_snapjaws -> e90 sc=10.1
+R8.1 druid: play thornwhip -> e90 sc=10.5
+R8.1 druid: play sp_bear -> mage sc=4.8
+R8.2 -: STATE knockout 56/70 b3 inc30, druid 56/68 b3 inc5 | Dwarf Slayer 62/79 b3 {vulnerable:1} [Axe Cleave 18], Dwarf Crossbowman 51/51 b3 {vulnerable:1} [Armor-Piercing Bolt 15], Thunder Rune-Priest 45/45 b3 {vulnerable:1} [Rune Ward ]
+R8.2 knockout: play getup sc=21.1
+R8.2 knockout: play ko_mate sc=11.9
+R8.2 druid: play naturestouch -> mage sc=8.2
+R8.2 druid: play dbarkskin -> brawler sc=5.7
+R8.2 druid: play sp_bear -> brawler sc=4.7
+R8.2 druid: play manabarrier -> brawler sc=3.5
+R8.2 druid: play c3_omen sc=1.2
+R8.3 -: STATE knockout 58/71 b3 inc36, druid 61/68 b3 inc0 | Dwarf Slayer 42/79 {} [Twin Axes 8], Dwarf Crossbowman 31/51 {} [Bolt Spray 4], Thunder Rune-Priest 45/45 b11 {strength:1} [Lightning Bolt 18]
+R8.3 knockout: play mouthguard sc=14.1
+R8.3 knockout: play bringit sc=12.6
+R8.3 knockout: play ironjaw sc=8.1
+R8.3 knockout: play grit sc=4.1
+R8.3 druid: play toxicweb sc=38.6
+R8.3 druid: play c3_fawnbless -> brawler sc=6.2
+R8.3 druid: play arcanepulse -> e90 sc=6.0
+R8.3 druid: play sp_bear -> mage sc=2.5
+R8.4 -: STATE knockout 58/71 b3 inc29, druid 61/68 b3 inc13 | Dwarf Slayer 33/79 b3 {poison:2} [Hurl Axe 14], Dwarf Crossbowman 28/51 b3 {poison:2} [Quarrel 17], Thunder Rune-Priest 42/45 b3 {strength:1 poison:2} [Thunderclap 6]
+R8.4 knockout: play mouthguard sc=19.3
+R8.4 knockout: play ko_feint sc=7.3
+R8.4 druid: play naturestouch -> brawler sc=9.2
+R8.4 druid: play manabarrier -> mage sc=5.7
+R8.4 druid: play sp_bear -> brawler sc=4.6
+R8.4 druid: play spiritconduit sc=2.9
+R8.5 -: STATE knockout 61/72 b3 inc23, druid 61/68 b3 inc6 | Dwarf Slayer 31/79 b3 {poison:1} [Axe Cleave 18], Dwarf Crossbowman 3/51 b3 {poison:1} [Armor-Piercing Bolt 15], Thunder Rune-Priest 17/45 b3 {strength:1 poison:1} [Rune Ward ]
+R8.5 knockout: play chokeslam -> e90 sc=18.1
+R8.5 knockout: play ko_gloves [kF] sc=8.8
+R8.5 knockout: play ironjaw sc=7.0
+R8.5 knockout: play grit sc=2.1
+R8.5 druid: play thornwhip -> e88 sc=43.6
+R8.5 druid: play dbarkskin -> brawler sc=6.9
+R8.5 druid: play c3_fawnbless -> brawler sc=5.8
+R8.5 druid: play sp_bear -> brawler sc=4.0
+R8.5 druid: play c3_omen sc=1.7
+R8.5 druid: play callwolf sc=1.0
+R8.5 druid: play sp_wolf -> e90 sc=24.0
+R8.5 druid: play sp_wolf -> e90 sc=11.8
+R8.6 -: STATE knockout 66/72 b3 inc12, druid 61/68 b3 inc9 | Dwarf Slayer 21/79 b3 {vulnerable:1 weak:1} [Axe Cleave 18], Thunder Rune-Priest 16/45 b11 {vulnerable:1 strength:2} [Thunderclap 6]
+R8.6 knockout: play ko_feint sc=10.6
+R8.6 knockout: play mouthguard sc=6.9
+R8.6 knockout: play mouthguard sc=1.1
+R8.6 druid: play toxicweb sc=27.1
+R8.6 druid: play arcanepulse -> e90 sc=14.1
+R8.6 druid: play sp_wolf -> e90 sc=26.3
+R8.6 druid: play manabarrier -> mage sc=4.4
+R8.7 -: STATE knockout 72/72 b3 inc12, druid 61/68 b3 inc0 | Thunder Rune-Priest 13/45 b3 {strength:2 poison:2} [Lightning Bolt 18]
+R8.7 knockout: play sturdybody sc=9.4
+R8.7 knockout: play ko_gloves [kF] sc=1.6
+R8.7 druid: play sp_wolf -> e89 sc=23.4
+R8.7 druid: play naturestouch -> mage sc=7.5
+R8.7 knockout: pick fireescape
+R8.7 druid: pick c3_shroudfeath
+R9.1 -: STATE knockout 73/73 b3 inc0, druid 68/68 b3 inc13 | Storm Rune-Shaman 223/223 b3 {} [Gather Storm (1/2) 13]
+R9.1 knockout: play ko_mate sc=13.8
+R9.1 knockout: play ironjaw sc=1.8
+R9.1 druid: play manabarrier -> mage sc=7.0
+R9.1 druid: play c3_snapjaws -> e104 sc=6.7
+R9.1 druid: play sp_spider -> e104 sc=3.7
+R9.2 -: STATE knockout 73/73 b3 inc15, druid 64/68 b3 inc9 | Storm Rune-Shaman 215/223 b24 {poison:3 strength:1} [Static Charge (2/2) 17]
+R9.2 knockout: play fireescape sc=12.9
+R9.2 knockout: play provoke sc=6.5
+R9.2 knockout: play chokeslam -> e104 sc=4.4
+R9.2 knockout: play grit sc=2.3
+R9.2 druid: play arcanepulse -> e104 sc=10.2
+R9.2 druid: play thornwhip -> e104 sc=9.4
+R9.2 druid: play dbarkskin -> mage sc=7.5
+R9.2 druid: play sp_spider -> e104 sc=3.7
+R9.3 -: STATE knockout 73/73 b3 inc66, druid 64/68 b3 inc80 | Storm Rune-Shaman 202/223 b12 {poison:7 strength:1 vulnerable:1} [Lightning Storm! 15]
+R9.3 knockout: play mouthguard sc=50.0
+R9.3 knockout: play provoke sc=19.5
+R9.3 knockout: play ko_mate sc=11.6
+R9.3 druid: play toxicweb sc=175.0
+R9.3 druid: play callbear sc=42.2
+R9.3 druid: play c3_shroudfeath -> mage sc=15.3
+R9.3 druid: play spiritconduit sc=6.6
+R9.3 druid: play sp_bear -> mage sc=4.6
+R9.3 druid: play sp_spider -> e104 sc=3.7
+R9.3 druid: play c3_omen sc=1.2
+R9.4 -: STATE knockout 53/74 b3 inc9, druid 24/68 b3 inc0 | Storm Rune-Shaman 161/223 {poison:12 strength:1} [Gather Storm (1/2) 13]
+R9.4 knockout: play mouthguard sc=13.0
+R9.4 knockout: play chokeslam -> e104 sc=4.4
+R9.4 knockout: play grit sc=2.1
+R9.4 druid: play arcanepulse -> e104 sc=12.5
+R9.4 druid: play thornwhip -> e104 sc=11.0
+R9.4 druid: play callspider sc=3.7
+R9.4 druid: play sp_spider -> e104 sc=3.7
+R9.4 druid: play sp_spider -> e104 sc=3.7
+R9.4 druid: play sp_bear -> brawler sc=2.9
+R9.4 druid: play c3_omen sc=1.2
+R9.4 druid: play dbarkskin -> brawler sc=2.9
+R9.5 -: STATE knockout 55/74 b3 inc0, druid 24/68 b3 inc21 | Storm Rune-Shaman 117/223 b24 {poison:17 strength:2 vulnerable:1} [Static Charge (2/2) 17]
+R9.5 knockout: play ko_gloves [kF] sc=11.0
+R9.5 knockout: play ironjaw sc=3.0
+R9.5 knockout: play fireescape sc=0.7
+R9.5 knockout: play mouthguard sc=6.2
+R9.5 druid: play toxicweb sc=45.1
+R9.5 druid: play naturestouch -> mage sc=21.6
+R9.5 druid: play c3_shroudfeath -> mage sc=11.7
+R9.5 druid: play calldeer sc=10.2
+R9.5 druid: play sp_deer -> brawler sc=4.0
+R9.5 druid: play sp_spider -> e104 sc=3.7
+R9.6 -: STATE knockout 63/74 b3 inc50, druid 25/68 b3 inc95 | Storm Rune-Shaman 94/223 b12 {poison:22 strength:2} [Lightning Storm! 15]
+R9.6 knockout: play getup sc=29.2
+R9.6 knockout: play chokeslam -> e104 sc=4.4
+R9.6 druid: play callbear sc=23.5
+R9.6 druid: play thornwhip -> e104 sc=7.7
+R9.6 druid: play manabarrier -> brawler sc=4.5
+R9.6 druid: play sp_bear -> brawler sc=2.9
+R9.6 druid: play sp_deer -> mage sc=0.4
+R9.7 -: STATE knockout 36/75 b3 inc9, druid DEAD | Storm Rune-Shaman 27/223 {poison:21 strength:2 vulnerable:1} [Gather Storm (1/2) 13]
+R9.7 knockout: play mouthguard sc=12.3
+R9.7 knockout: play ko_gloves [kF] sc=8.8
+R9.7 knockout: play grit sc=2.1
+R9.7 knockout: play ironjaw sc=1.8
+R9.8 -: STATE knockout 35/75 b3 inc12, druid DEAD | Storm Rune-Shaman 6/223 b24 {poison:20 strength:3} [Static Charge (2/2) 17]
+R9.8 knockout: play sturdybody sc=17.2
+R9.8 knockout: play ko_feint sc=6.6
+R9.8 knockout: play chokeslam -> e104 sc=4.4
+R9.8 knockout: pick ko_crowd
+R9.8 druid: skip reward 
+R10.1 -: STATE knockout 35/75 b3 inc29, druid 17/68 b3 inc0 | Obsidian Hexstone 43/43 b3 {} [Obsidian Bolt 13], Vaelor, the Aegis Colossus 333/333 b3 {} [Raise Aegis 16]
+R10.1 knockout: play sturdybody sc=36.5
+R10.1 knockout: play ko_mate sc=11.4
+R10.1 knockout: play grit sc=4.9
+R10.1 druid: play callbear sc=24.4
+R10.1 druid: play c3_fawnbless -> mage sc=12.7
+R10.1 druid: play arcanepulse -> e118 sc=6.4
+R10.1 druid: play sp_bear -> mage sc=2.5
+R10.1 druid: play sp_raven sc=2.0
+R10.2 -: STATE knockout 23/75 b3 inc5, druid 22/68 b3 inc1 | Obsidian Hexstone 43/43 b3 {} [Shadow Quake 8], Vaelor, the Aegis Colossus 328/333 b3 aegis[25,25,25] {aegis:25} [Charging (1/2) ]
+R10.2 knockout: play getup sc=27.6
+R10.2 knockout: play mouthguard sc=8.1
+R10.2 druid: play c3_snapjaws -> e119 sc=14.7
+R10.2 druid: play thornwhip -> e119 sc=8.0
+R10.2 druid: play sp_bear -> brawler sc=0.9
+R10.3 -: STATE knockout 40/75 b3 inc80, druid 26/68 b3 inc37 | Obsidian Hexstone 31/43 b3 {} [Obsidian Bolt 13], Vaelor, the Aegis Colossus 328/333 b3 aegis[25,25,25] {aegis:25 charging:1} [Annihilation Beam 79]
+R10.3 knockout: play ko_mate sc=11.3
+R10.3 knockout: play ironjaw sc=12.0
+R10.3 knockout: play provoke sc=49.9
+R10.3 druid: play toxicweb sc=194.7
+R10.3 druid: play naturestouch -> mage sc=33.1
+R10.3 druid: play sp_bear -> mage sc=14.9
+R10.3 druid: play c3_omen sc=1.7
+R10.3 druid: play toxicweb sc=10.7
+R10.4 -: STATE knockout 20/76 b3 inc19, druid 16/68 b3 inc0 | Vaelor, the Aegis Colossus 328/333 b3 aegis[25,25] {aegis:25 weak:1 poison:5 ice:2} [Shield Bash 20]
+R10.4 knockout: play mouthguard sc=46.2
+R10.4 knockout: play sturdybody sc=10.0
+R10.4 knockout: play ironjaw sc=1.8
+R10.4 druid: play arcanepulse -> e118 sc=6.4
+R10.4 druid: play sp_bear -> brawler sc=5.2
+R10.5 -: STATE knockout 25/76 b3 inc8, druid 16/68 b3 inc0 | Vaelor, the Aegis Colossus 328/333 b3 aegis[14,25] {aegis:14 poison:4 ice:2} [Raise Aegis 16]
+R10.5 knockout: play mouthguard sc=14.7
+R10.5 knockout: play chokeslam -> e118 sc=4.4
+R10.5 druid: play naturestouch -> mage sc=18.5
+R10.5 druid: play c3_fawnbless -> brawler sc=10.4
+R10.5 druid: play thornwhip -> e118 sc=8.8
+R10.5 druid: play dbarkskin -> brawler sc=8.1
+R10.5 druid: play sp_bear -> brawler sc=2.9
+R10.5 druid: play manabarrier -> brawler sc=2.6
+R10.6 -: STATE knockout 35/76 b3 inc0, druid 23/68 b3 inc0 | Vaelor, the Aegis Colossus 328/333 b3 aegis[23,25,25] {aegis:23 poison:1 ice:1} [Charging (1/2) ]
+R10.6 knockout: play ko_gloves [kF] sc=11.0
+R10.6 knockout: play ko_crowd sc=6.0
+R10.6 knockout: play grit sc=2.1
+R10.6 knockout: play fireescape sc=0.7
+R10.6 druid: play arcanepulse -> e118 sc=7.2
+R10.6 druid: play c3_omen sc=1.7
+R10.6 druid: play sp_bear -> brawler sc=0.8
+R10.6 druid: play callwolf sc=0.5
+R10.6 druid: play sp_wolf -> e118 sc=14.6
+R10.7 -: STATE knockout 35/76 b3 inc0, druid 23/68 b3 inc95 | Vaelor, the Aegis Colossus 328/333 b3 aegis[9,25,25] {aegis:9 ice:1 charging:1} [Annihilation Beam 79]
+R10.7 knockout: play mouthguard sc=11.0
+R10.7 knockout: play ko_feint sc=6.6
+R10.7 knockout: play chokeslam -> e118 sc=4.4
+R10.7 knockout: play ironjaw sc=1.8
+R10.7 druid: play toxicweb sc=51.7
+R10.7 druid: play callbear sc=22.9
+R10.7 druid: play c3_fawnbless -> brawler sc=7.6
+R10.7 druid: play sp_wolf -> e118 sc=5.2
+R10.7 druid: play sp_bear -> mage sc=3.7
+R10.8 -: STATE knockout 51/77 b3 inc16, druid DEAD | Vaelor, the Aegis Colossus 269/333 b3 aegis[2,25,25] {weak:1 poison:2 ice:3 vulnerable:1 aegis:2} [Shield Bash 20]
+R10.8 knockout: play mouthguard sc=10.2
+R10.8 knockout: play ko_gloves [kF] sc=6.4
+R10.9 -: STATE knockout 43/77 b3 inc10, druid DEAD | Vaelor, the Aegis Colossus 269/333 b3 aegis[25,25] {poison:1 ice:3 aegis:25} [Raise Aegis 16]
+R10.9 knockout: play mouthguard sc=10.4
+R10.9 knockout: play ko_feint sc=5.3
+R10.9 knockout: play chokeslam -> e118 sc=4.4
+R10.9 knockout: play grit sc=2.1
+R10.10 -: STATE knockout 45/78 b3 inc0, druid DEAD | Vaelor, the Aegis Colossus 237/333 b3 aegis[25,25,25] {ice:3 aegis:25} [Charging (1/2) ]
+R10.10 knockout: play ko_crowd sc=7.2
+R10.10 knockout: play fireescape sc=0.6
+R10.10 knockout: play mouthguard sc=7.1
+R10.11 -: STATE knockout 50/78 b3 inc52, druid DEAD | Vaelor, the Aegis Colossus 237/333 b3 aegis[25,25,25] {ice:3 aegis:25 charging:1} [Annihilation Beam 79]
+R10.11 knockout: play ko_gloves [kF] sc=8.8
+R10.11 knockout: play ko_feint sc=5.3
+R10.11 knockout: play grit sc=2.1
+R10.12 -: STATE knockout 1/78 b3 inc26, druid DEAD | Vaelor, the Aegis Colossus 237/333 b3 aegis[25,25,25] {ice:3 aegis:25} [Shield Bash 20]
+R10.12 knockout: play ko_crowd sc=7.2
+R10.12 knockout: play mouthguard sc=3.9
