@@ -75,7 +75,7 @@ AMB.citadel = [['cittick', 5], ['citsteam', 2], ['cithammer', 2], ['citbell', 1]
 
 /* ---------- Biom-Intro: grosses Zahnrad (1 Zahn pro Tick, mit Klang) und Dampf, der durch die Schrift zieht ---------- */
 { const st = document.createElement('style'); st.id = 'citCss'; st.textContent = `
-#biomeIntro .cit-gear{position:absolute;left:50%;top:128px;width:520px;height:520px;margin-left:-260px;opacity:.5;pointer-events:none;animation:citTick 24s steps(24) infinite;filter:drop-shadow(0 0 22px rgba(240,160,60,.35))}
+#biomeIntro .cit-gear{position:absolute;left:50%;top:128px;width:520px;height:520px;margin-left:-260px;opacity:.94;pointer-events:none;animation:citTick 24s steps(24) infinite;filter:brightness(.62) saturate(.9) drop-shadow(0 0 22px rgba(240,160,60,.3))}   /* 08.12.: fast deckend und dunkler (ruhiger, Schrift lesbar) */
 @keyframes citTick{to{transform:rotate(360deg)}}
 #biomeIntro .cit-steam{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
 #biomeIntro .bi-box{z-index:2}
