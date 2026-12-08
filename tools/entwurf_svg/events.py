@@ -90,11 +90,21 @@ def glass():
         y = 180 + i * 45
         b += f'<path d="M{620+i*20} {y}Q{900} {y-40} {1280} {y+10}" fill="none" stroke="#fff0d0" stroke-opacity=".35" stroke-width="{6-i*.5:.1f}" stroke-linecap="round"/>'
     b += '<path d="M0 560Q350 470 700 540Q1000 490 1280 560V720H0Z" fill="url(#gdune)" stroke="#0a0614" stroke-width="5"/>'
-    # halb vergrabene Glasstatue (Krieger)
-    b += f'<g transform="translate(520 560)"><path d="M-70 0L-62 -150Q-60 -190 -20 -200L-10 -240Q0 -270 20 -260Q40 -250 34 -220L30 -200Q66 -190 70 -150L78 0Z" fill="url(#gshard)" fill-opacity=".85" stroke="{K}" stroke-width="6"/>' \
-         f'<path d="M-62 -150L-120 -230L-104 -240L-40 -175" fill="url(#gshard)" fill-opacity=".85" stroke="{K}" stroke-width="5"/>' \
-         f'<path d="M-30 -180L10 -120L40 -170M0 -60L-30 -110M20 -40L50 -100" fill="none" stroke="#e8ffff" stroke-opacity=".55" stroke-width="3"/>' \
-         f'<path d="M-40 -150Q-44 -100 -38 -60" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="5" stroke-linecap="round"/></g>'
+    # halb vergrabene Glasstatue (Krieger, 08.12. Grafiker: Helm, Schulterpanzer, erhobenes Schwert, Facetten)
+    G = 'fill="url(#gshard)" fill-opacity=".88" stroke="#0a0614" stroke-linejoin="round"'
+    b += '<g transform="translate(520 566)">' \
+         f'<path d="M-34 -150L-20 -330L-6 -334L-18 -150Z" {G} stroke-width="4"/><path d="M-20 -330L-13 -362L-6 -334Z" {G} stroke-width="4"/>' \
+         f'<path d="M-48 -150H10L4 -138H-42Z" {G} stroke-width="4"/><rect x="-24" y="-138" width="14" height="26" rx="3" {G} stroke-width="4"/>' \
+         f'<path d="M-62 -40L-58 -190Q-56 -214 -30 -220H40Q66 -214 70 -190L76 -40Z" {G} stroke-width="6"/>' \
+         f'<path d="M-66 -212Q-90 -214 -94 -188L-86 -168Q-70 -184 -50 -186Z" {G} stroke-width="5"/><path d="M58 -212Q86 -216 92 -188L84 -168Q70 -184 50 -186Z" {G} stroke-width="5"/>' \
+         f'<path d="M-80 -176L-62 -128L-34 -132L-48 -180Z" {G} stroke-width="5"/>' \
+         f'<path d="M80 -176Q100 -130 92 -84L72 -86Q78 -126 62 -170Z" {G} stroke-width="5"/>' \
+         f'<path d="M-20 -224Q-22 -262 6 -266Q34 -262 32 -224Z" {G} stroke-width="6"/><path d="M-24 -246H36L30 -238H-18Z" fill="#2a7ab0" fill-opacity=".7" stroke="#0a0614" stroke-width="3"/>' \
+         f'<path d="M6 -266Q10 -296 34 -300Q22 -282 22 -262Z" {G} stroke-width="4"/>' \
+         '<path d="M-40 -200L-8 -150L20 -196M-30 -110L6 -70L40 -120M-50 -60L-10 -90M44 -60L20 -100M-10 -258L0 -228" fill="none" stroke="#e8ffff" stroke-opacity=".55" stroke-width="3"/>' \
+         '<path d="M-6 -244V-238M14 -244V-238" stroke="#0a0614" stroke-width="4" stroke-linecap="round"/>' \
+         '<path d="M30 -200L10 -150L26 -120L4 -80" fill="none" stroke="#0a0614" stroke-width="3"/>' \
+         '<path d="M-46 -180Q-50 -130 -44 -80" fill="none" stroke="#fff" stroke-opacity=".25" stroke-width="4" stroke-linecap="round"/></g>'
     b += '<path d="M380 570Q520 535 680 575" fill="#e0b060" stroke="#0a0614" stroke-width="4"/>'
     # fliegende Glassplitter
     for _ in range(38):
