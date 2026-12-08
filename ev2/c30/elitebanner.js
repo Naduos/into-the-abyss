@@ -9,7 +9,8 @@
    Bosse (special.boss, gxBossIntro, Phasenwechsel) unveraendert. Nur Anzeige/Wartezeit, keine Zustandsaenderung -> koop-sicher. */
 { const _eb = banner;
   const ELITE_PRE = new Set(['The Conductor', 'The Bell Warden', 'Smash it!', 'The master of the house', 'The demon is angered!', 'The blacksmith is back!',
-    'Ambush!', 'Collapse!', 'Haunted!', 'Rob the poachers', 'The poachers return!']);   // 08.12. Nutzer: auch Event-Kampf-Banner ohne Elite weg
+    'Ambush!', 'Collapse!', 'Haunted!', 'Rob the poachers', 'The poachers return!',
+    'The Wolf Spirit', 'The Bear Spirit', 'The Falcon Spirit', 'The Serpent Spirit']);   // 08.12. Nutzer: auch Event-Kampf-Banner ohne Elite weg
   const KEEP = /^(Your Turn|Enemy Turn)$|Knockout Punch!$/;
   const inElite = () => { try { return (S.phase === 'fight' || S.phase === 'hero' || S.phase === 'enemy') && !!S.special && !S.special.boss && S.fightKind !== 'boss'; } catch(e){ return false; } };
   banner = async function(text){
