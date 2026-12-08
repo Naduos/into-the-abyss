@@ -970,6 +970,7 @@ exec(open('/home/claude/ev2/eventfoes2.py').read())
 # 05.12.: Neue Gegnerfiguren (ev2/c30/eart), alte Koerper/Waffen/Elite-/Boss-Bilder raus
 exec(open('/home/claude/ev2/enemyart.py').read())
 R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Steingolems neu gezeichnet, einzeln abschaltbar (REWORK_1208)
+R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208b.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 2 (Granite Titan, Crystal Giant, Steam Dreadnought, Dust Djinn, Brood Worm, Sandworm Ravager, Dust Devil), einzeln abschaltbar (REWORK_1208B)
 exec(open('/home/claude/ev2/citadel_enemies.py').read())   # 06.12.: Clockwork Citadel Phase 2 (16 Gegner + Drone)
 
 # 06.12.: Spark Arrow (Token, char ranger ohne spec) im Glossar nur unter Stormweaver, nicht bei jedem Ranger
