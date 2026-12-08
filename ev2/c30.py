@@ -11,6 +11,7 @@ _files += ['idolpv.js', 'aegishist.js', 'choosepv.js']   # 05.12.: Pop-Idol Chee
 _files += ['enemyart.js']   # 05.12.: neue Gegnerfiguren – Laufzeit (Zustaende, Links); Figuren selbst in c30/eart ueber ev2/enemyart.py
 _files += ['mgscroll.js']   # 07.12.: Malgrath – Schriftrolle verbrennt in lila Geisterfeuer beim Uebergang in Phase 3 (nur Optik + Klang)
 _files += ['bossphase.js']   # 08.12.: Phasenwechsel aller Bosse weich (Leuchten blendet ueber, Blitze additiv, Bildwechsel ueberblendet)
+_files += ['bannerwait.js']   # 08.12.: Banner erst nach dem Event-Ergebnisfenster (HP-Animation lag ueber dem Conductor-Banner)
 _files += ['svguniq.js']   # 06.12.: eigene SVG-IDs je Figur im Kampffeld (gleiche Gegner doppelt -> sonst schwarze Umrisse)
 _files += ['avfit.js']   # 06.12.: fitAvatar (Glossar-Subklassenliste): Figurenrahmen mit clip-path, Fuesse buendig (Tidecaller war winzig)
 _files += ['prismdeck.js']   # 05.12.: Prismatic-Deck-Effekte aller prismatischen Edelsteine + Text unter dem normalen Effekt

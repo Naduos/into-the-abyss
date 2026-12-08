@@ -69,7 +69,7 @@ function bridgeSet(on){
   if(PREVIEW || !gfx()){ return; }
   const w = document.querySelector('#wall svg.abg'); if(!w) return;
   let g = document.getElementById('cdBridge'); if(!g){ g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.id = 'cdBridge'; w.appendChild(g); }
-  if(on === bridgeOn && bridgeRaf) return;
+  if(on === bridgeOn && (bridgeRaf || !on)) return;   // 08.12.: "aus" ohne vorherige Bruecke startete die Ausfahrt (Bruecke voll sichtbar, faehrt hoch) -> Decke in JEDER Runde
   if(on){ bridgeT0 = performance.now() / 1000; } else bridgeFade = performance.now() / 1000;
   bridgeOn = on; if(!bridgeRaf) bridgeRaf = requestAnimationFrame(bridgeDraw); }
 const clearBridge = () => { bridgeOn = false; const g = document.getElementById('cdBridge'); if(g) g.innerHTML = ''; };
