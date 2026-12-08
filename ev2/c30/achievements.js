@@ -181,10 +181,15 @@ function achIcon(ic, cat){
 function achSnd(k){
   try { if(achOff()) return; const A = AUDIO.state; if(!A || !A.ctx || !A.g || !A.g.sfx) return;
     const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx;
-    const tone = (f, at, dur, pk, type = 'triangle') => { const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
-      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t + at); g.gain.linearRampToValueAtTime(pk, t + at + .012); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur);
+    const tone = (f, at, dur, pk, type = 'triangle', cut = 2200, atk = .012) => { const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = cut;
+      o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t + at); g.gain.linearRampToValueAtTime(pk, t + at + atk); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur);
       o.connect(g); g.connect(lp); lp.connect(out); o.start(t + at); o.stop(t + at + dur + .05); };
-    if(k === 'unlock'){ tone(392, 0, .5, .045); tone(523, .09, .55, .04); tone(659, .18, .8, .035); tone(196, 0, .5, .03, 'sine'); }
+    /* 08.12. Nutzer: feierlicher, Fanfaren-Charakter, nicht nervig – kurze Blechbläser-Fanfare (weiche Sägezahn-Töne hinter Tiefpass), Auftakt G-G-C, dann gehaltener C-Dur-Akkord mit leisem Glanz */
+    const brass = (f, at, dur, pk) => { tone(f, at, dur, pk, 'sawtooth', 1500, .03); tone(f * 1.003, at, dur, pk * .6, 'sawtooth', 1200, .04); };
+    if(k === 'unlock'){
+      brass(392, 0, .16, .018); brass(392, .14, .16, .018); brass(523.25, .28, 1.15, .022);
+      brass(659.25, .30, 1.1, .015); brass(783.99, .32, 1.05, .012); tone(130.81, .28, 1.2, .03, 'sine', 800, .05);
+      tone(1567.98, .34, .9, .006, 'sine', 4000, .02); tone(2093, .40, .8, .004, 'sine', 4000, .02); }
     else if(k === 'open'){ tone(330, 0, .25, .03); tone(440, .06, .3, .025); }
   } catch(e){}
 }
@@ -266,7 +271,12 @@ function achToastTick(){
 const ACHW = {cat:'all', detail:null};
 const achCatName = id => { const c = ACH_CATS.find(x => x.id === id); return c ? c.name : ''; };
 const achEsc = t => String(t == null ? '' : t).replace(/[&<>]/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;'}[c]));
-const ACH_FLAME = '<svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 .5C12 6 18.5 10 18.5 19A8.5 8.5 0 0 1 1.5 19C1.5 13 6 11 7 6C8.5 9 9.5 10 10 .5Z" fill="#ff8a24" stroke="#3a1204" stroke-width="1.1"/><path d="M10 7C11.5 11.5 15.4 14 15.4 20A5.4 5.4 0 0 1 4.6 20C4.6 16 7.5 14.6 8 11.4C9 13.2 9.6 13 10 7Z" fill="#ffc04a"/><path d="M10 13C11 16 12.8 17.5 12.8 21A2.8 2.8 0 0 1 7.2 21C7.2 18.6 9 17.6 10 13Z" fill="#fff4c0"/><path d="M14.6 15Q16.2 17.6 15.8 20.4" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width=".9" stroke-linecap="round"/></svg>';
+/* 08.12. Nutzer: Fackelflamme flackert lebendig: drei Schichten (aussen, Mitte, Kern) als eigene Ebenen, dazu Schein und Funken; nur transform/opacity */
+const ACH_FLAME = '<b class="ach-fg"></b>'
+  + '<b class="ach-fl o"><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 .6C11.6 5.6 18.6 10.4 18.6 19.2A8.6 8.6 0 0 1 1.4 19.2C1.4 13.6 5.4 11.6 6.8 6.4C8.2 9.4 9.6 9.6 10 .6Z" fill="#ff7a1e" stroke="#3a1204" stroke-width="1.1"/><path d="M14.8 14.6Q16.6 17.4 16 20.6" fill="none" stroke="#ffd9a0" stroke-opacity=".5" stroke-width=".9" stroke-linecap="round"/></svg></b>'
+  + '<b class="ach-fl m"><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 7C11.6 11.6 15.4 14.2 15.4 20.2A5.4 5.4 0 0 1 4.6 20.2C4.6 16.2 7.4 14.8 8 11.6C9 13.4 9.6 13 10 7Z" fill="#ffb83a"/></svg></b>'
+  + '<b class="ach-fl c"><svg viewBox="0 0 20 30" aria-hidden="true"><path d="M10 13C11 16 12.8 17.6 12.8 21.2A2.8 2.8 0 0 1 7.2 21.2C7.2 18.8 9 17.6 10 13Z" fill="#fff6cc"/></svg></b>'
+  + '<i class="ach-sp"></i><i class="ach-sp"></i><i class="ach-sp"></i>';
 /* Pentagramm hinter dem Abyssal-Reiter: Doppelkreis, Stern, kleine Spitzen-Kerben */
 const ACH_PENT = `<svg class="ach-pent" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="45"/><circle r="39" class="th"/><path d="M0 39L-22.9 -31.6L37.1 12.1H-37.1L22.9 -31.6Z"/></svg>`;
 function achOpen(id){
