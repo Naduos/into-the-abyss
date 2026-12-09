@@ -1,18 +1,29 @@
-/* ---------- Celestial im Wrath: Handkarten, deren Wirkung sich im Wrath ändert, glühen (09.12.) ----------
-   Erkennung generisch: Kartentext (cardDesc) einmal mit und einmal ohne Wrath erzeugen und vergleichen.
-   Damit kommt jede neue Wrath-Karte (wrathConv, celtxt +50 %, eigene txt-Hüllen) automatisch mit.
-   Optik (2 Varianten getestet, Lava-Risse verworfen): rote Sonnenkorona, die als Glutbogen um den Kartenrand läuft,
-   weiche Innenglut, aufsteigende Funken an den Rändern. Nichts liegt über dem Textfeld.
+/* ---------- Celestial im Wrath: Handkarten, deren WIRKUNG sich im Wrath ändert, glühen (09.12.) ----------
+   Erkennung generisch (wfxEffect): Kartentext (cardDesc) einmal mit und einmal ohne Wrath erzeugen und vergleichen,
+   dabei ohne den +50 %-Schadensbonus (celtxt) und ohne Edelsteine. Reine Schadenskarten (Holy Spark, Sacred Flame,
+   Crit in Wrath …) zählen damit nicht, nur Karten mit anderer Wirkung (Heilung -> Schaden, Schutz -> Debuff, neue Bedingung).
+   Damit kommt jede neue Wrath-Karte (wrathConv, eigene txt-Hüllen) automatisch mit.
+   Optik: rote Sonnenkorona, die als Glutbogen um den Kartenrand läuft, weiche Innenglut, aufsteigende Funken.
+   Dazu blendet das Kartenbild auf die Wrath-Fassung über (WRATH_ART, wrathart.js), gleiches Timing (data-wart + --wad).
    Nur Deckkraft und transform werden animiert (Compositor), Unschärfe ist statisch.
    Ein-/Ausblenden pro Karten-id mit Zeitstempel, damit ein Neuaufbau der Hand nichts neu startet. */
 const WFX_T = {};                 // Karten-id -> {on:bool, t:Zeit des letzten Wechsels}
-const WFX_FADE = 650;
+const WFX_FADE = 600;
 const WFX_CACHE = new Map();
-function wfxSig(c){ return String(cardDesc(c)).replace(/<span class="ctiers">[\s\S]*?<\/span><\/span>/g, '').replace(/<[^>]+>/g, ''); }
+let WFX_RAW = 0;                  // >0: stats() ohne Wrath-Schadensbonus (celtxt) liefern
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); return WFX_RAW && s && s._celRaw ? s._celRaw : s; }; }
+function wfxSig(c){ return String(cardDesc(c)).replace(/<span class="ctiers">[\s\S]*?<\/span><\/span>/g, '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
 function wfxChanges(h, c){
-  const was = h.m2.wrath; let a, b;
-  try { h.m2.wrath = 0; a = wfxSig(c); h.m2.wrath = 1; b = wfxSig(c); } finally { h.m2.wrath = was; }
+  const was = h.m2.wrath, g = c.gems; let a, b;
+  WFX_RAW++; c.gems = [];
+  try { h.m2.wrath = 0; a = wfxSig(c); h.m2.wrath = 1; b = wfxSig(c); } finally { h.m2.wrath = was; c.gems = g; WFX_RAW--; }
   return a !== b;
+}
+// Hat die Karte im Wrath eine andere Wirkung? (gecacht pro Karte, Variante und aktuellem Text)
+function wfxEffect(h, c, sig){
+  const key = c.id + '|' + c.key + '|' + (c.upgraded ? 1 : 0) + (isFoil(c) ? 1 : 0) + '|' + (h.m2.wrath ? 1 : 0) + '|' + (sig || '');
+  let ch = WFX_CACHE.get(key); if(ch === undefined){ if(WFX_CACHE.size > 400) WFX_CACHE.clear(); ch = wfxChanges(h, c); WFX_CACHE.set(key, ch); }
+  return ch;
 }
 const WFX_EMB = [[6,198,0,3.4,-4],[10,150,1.1,3.0,5],[4,110,2.3,3.8,-3],[134,196,0.6,3.2,4],[130,140,1.8,3.6,-5],[136,96,2.9,3.1,3],[20,212,1.5,3.5,6],[120,212,2.6,3.3,-6],[3,60,0.9,3.5,4],[137,58,2.0,3.2,-4]];
 function wfxHTML(){
@@ -45,19 +56,18 @@ function wfxApply(){
     let want = false;
     try { const h = heroOfCard(c);
       if(h && h.spec === 'celestial' && h.m2 && !h.dead && inCombat() && !PREVIEW){
-        const key = c.id + '|' + (h.m2.wrath ? 1 : 0) + '|' + ((el.querySelector('.cdesc') || {}).innerHTML || '');
-        let ch = WFX_CACHE.get(key); if(ch === undefined){ if(WFX_CACHE.size > 300) WFX_CACHE.clear(); ch = wfxChanges(h, c); WFX_CACHE.set(key, ch); }
-        want = !!h.m2.wrath && ch; } } catch(e){ want = false; }
+        want = !!h.m2.wrath && wfxEffect(h, c, (el.querySelector('.cdesc') || {}).innerHTML); } } catch(e){ want = false; }
     let st = WFX_T[c.id];
-    if(!st){ if(!want) continue; st = WFX_T[c.id] = {on:true, t:now}; }
+    if(!st){ if(!want){ if(el.dataset.wart) delete el.dataset.wart; continue; } st = WFX_T[c.id] = {on:true, t:now}; }
     else if(st.on !== want){ const el2 = now - st.t; st.on = want; st.t = el2 < WFX_FADE ? now - (WFX_FADE - el2) : now; }   // umkehren mitten im Blenden: ohne Sprung
     const age = now - st.t;
     let fx = el.querySelector(':scope > .wfx');
-    if(!st.on && age >= WFX_FADE){ if(fx) fx.remove(); delete WFX_T[c.id]; continue; }
+    if(!st.on && age >= WFX_FADE){ if(fx) fx.remove(); delete WFX_T[c.id]; if(el.dataset.wart) delete el.dataset.wart; continue; }
     if(!fx){ fx = document.createElement('div'); fx.innerHTML = wfxHTML(); el.insertBefore(fx, el.firstChild); fx.style.setProperty('--ph', ph + 's'); }
     const cls = 'wfx ' + (st.on ? 'in' : 'out');
-    if(fx.className !== cls || fx._t !== st.t){ fx.className = cls; fx._t = st.t; fx.style.animationDelay = (-Math.min(age, WFX_FADE)) + 'ms'; }
-    if(!st.on){ clearTimeout(fx._rm); fx._rm = setTimeout(() => { const s2 = WFX_T[c.id]; if(s2 && !s2.on && performance.now() - s2.t >= WFX_FADE - 20){ fx.remove(); delete WFX_T[c.id]; } }, WFX_FADE - age + 30); }
+    if(fx.className !== cls || fx._t !== st.t){ fx.className = cls; fx._t = st.t; fx.style.animationDelay = (-Math.min(age, WFX_FADE)) + 'ms';
+      el.style.setProperty('--wad', (-Math.min(age, WFX_FADE)) + 'ms'); el.dataset.wart = st.on ? 'in' : 'out'; }   // Kartenbild blendet synchron über
+    if(!st.on){ clearTimeout(fx._rm); fx._rm = setTimeout(() => { const s2 = WFX_T[c.id]; if(s2 && !s2.on && performance.now() - s2.t >= WFX_FADE - 20){ fx.remove(); delete WFX_T[c.id]; if(el.dataset.wart === 'out') delete el.dataset.wart; } }, WFX_FADE - age + 30); }
   }
 }
 { const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { wfxApply(); } catch(e){} return r; }; }
