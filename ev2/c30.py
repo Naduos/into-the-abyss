@@ -73,10 +73,10 @@ _files += ['elitebanner.js']   # 08.12.: keine Banner bei Elite-Gegnern (nur Bos
 _files += ['histfull.js']   # 08.12.: Fight History vollstaendig (Schaden ausserhalb Aktionen, Bleed, Auslaufen, Beschwoerungen), Bericht tools/fighthistory_2026-12-08.md
 _files += ['gem_gamble.js']   # 09.12.: Gamble-Edelstein (alle Klassen, ab Rare): Wert der Karte rollt 50-150 % bis 100-200 %, Bereich auf Karte/Vorschau, Prismatic-Deckeffekt (Eintrag in prismdeck.js); braucht gem_icons_1209.js fuer Symbol/Farbe
 _files += ['gem_overture.js', 'gem_echo.js', 'gem_bulwark.js', 'gem_warding.js', 'gem_secondwind.js', 'gem_stoneskin.js']   # 09.12.: sechs Edelsteine Overture, Echo, Bulwark, Warding, Second Wind, Stoneskin (+ Prismatic-Deckeffekte); nach gem_gamble.js (gm3-Helfer aus gem_bp.js), vor gemnames.js; Symbole aus gem_icons_1209b.js
-_files += ['gem_halo.js', 'gem_plunder.js', 'gem_sfdel.js']   # 09.12.: Halo Epic/Legendary/Prismatic + Deckeffekt, Plunder Legendary/Prismatic + Deckeffekt, Soulforger-Gems (Kinship, Masterwork) entfernt + Altspielstand-Ersatz; nach gem_overture.js (gm3/gmPdIc)
-_files += ['gem_spirit.js']   # 09.12.: Spirit-Edelstein Epic 1 / Legendary 2 / Prismatic 3 Spirit-Karten + Prismatic-Deckeffekt (Runde 1 extra Spirit-Karte); nach gem_overture.js (gmPdIc)
 _files += ['gem_exec.js']   # 09.12.: Execution-Edelstein (Nightblade) Epic Assassinate / Legendary +10 % / Prismatic +20 % Schaden + Deckeffekt; nach gem_stoneskin.js (gm3-Helfer)
 _files += ['gem_encore.js']   # 09.12.: Encore-Edelstein Epic 4 / Legendary 3 / Prismatic 2 + Prismatic-Deckeffekt (2 Cheer extra zu Kampfbeginn); nach gem_overture.js (gmPdIc)
+_files += ['gem_spirit.js']   # 09.12.: Spirit-Edelstein Epic 1 / Legendary 2 / Prismatic 3 Spirit-Karten + Prismatic-Deckeffekt (Runde 1 extra Spirit-Karte); nach gem_overture.js (gmPdIc)
+_files += ['gem_halo.js', 'gem_plunder.js', 'gem_sfdel.js']   # 09.12.: Halo Epic/Legendary/Prismatic + Deckeffekt, Plunder Legendary/Prismatic + Deckeffekt, Soulforger-Gems (Kinship, Masterwork) entfernt + Altspielstand-Ersatz; nach gem_overture.js (gm3/gmPdIc)
 _files += ['gemart.js']   # 09.12.: Gem-Bildeffekte (Grafiker): jeder Gem-Typ eigenes Motiv im freien Rand des Kartenbilds, feste Zonen je Reihenfolge, ersetzt ART_FX
 _files += ['cardback.js']   # 09.12.: Kartenruecken (CARD_BACKS, cardBackEl, Stapel/Ziehen/Mischen/verdeckte Elite-Belohnung), Schalter CARDBACK_ON (Standard aus)
 _js = '\n'.join(open(_D + f).read() for f in _files)
@@ -93,18 +93,19 @@ _js += '\n' + open(_D + 'hardmods.js').read()   # 07.12.: Hard-Modifier-Wirkunge
 _js += '\n' + open(_D + 'dotscale.js').read()   # 07.12.: Gegner-DoTs auf Helden +1 Stapel pro Biomstufe (enemyDotBonus)
 _js += '\n' + open(_D + 'diffhud.js').read()   # 07.12.: Schwierigkeit + Modifiers sichtbar (Topbar, Recap-Kopf)
 _js += '\n' + open(_D + 'fxtiers.js').read()   # 08.12.: Stufen-Animationen (Gem-Fusion Stufe fuer Stufe, Score-Aufbau im Recap, Score-Kachel klickbar), Standard AN (localStorage abyssFxTiers='0' = aus)
+_js += '\n' + open(_D + 'enamefit.js').read()   # 08.12.: lange Gegnernamen einzeilig, Schrift passt sich an (kein Hochrutschen der Figur)
 _js += '\n' + open(_D + 'ach_icons_1.js').read()   # 08.12.: Achievement-Symbole Nr. 1-55 (ACH_ICONS, Medaillen-Rahmen je Kategorie)
+_js += '\n' + open(_D + 'ach_icons_2.js').read()   # 08.12.: Achievement-Symbole Nr. 56-110 (ACH_ICONS, Elites Rest, Subclasses, Secret; Generator /tmp/achicons2/gen.py)
 _js += '\n' + open(_D + 'achievements.js').read()   # 08.12.: Achievements: System-Kern (ACH_DEFS noch leer), Hauptmenue-Knopf, Galerie, Einblendung; nur beobachtend
 _js += '\n' + open(_D + 'ach_defs_core.js').read()   # 08.12.: Achievements Nr. 1-61 (Definitionen + Beobachter)
 _js += '\n' + open(_D + 'ach_defs_spec.js').read()   # 08.12.: Achievements Nr. 62-110 (Klassen + Geheime, Agent B)
+_js += '\n' + open(_D + 'cardback_ui.js').read()   # 09.12.: Kartenruecken-UI: Reiter Card Backs im Achievement-Fenster, Freischaltung (CARD_BACK_UNLOCK), Equip im Toast, Symbol in der Heldenwahl; nach ach_defs_*
+_js += '\n' + open(_D + 'netrejoin.js').read()   # 09.12.: Koop-Rejoin nach Reload: Gast fordert den Run per needsync an, wenn der Host ihn als bekannten Peer nicht schickt
 _js += '\n' + open(_D + 'wrathfx.js').read()   # 09.12.: Celestial im Wrath: Handkarten mit Wrath-Wirkung gluehen (Glut-Korona am Rand, Funken), Erkennung per Textvergleich
 _js += '\n' + open(_D + 'wrathart.js').read()   # 09.12.: Celestial: eigene Wrath-Kartenbilder (WRATH_ART), Ueberblendung synchron mit wrathfx; nach wrathfx.js
-_js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
-_js += '\n' + open(_D + 'cardback_ui.js').read()   # 09.12.: Kartenruecken-UI: Reiter Card Backs im Achievement-Fenster, Freischaltung (CARD_BACK_UNLOCK), Equip im Toast, Symbol in der Heldenwahl; nach ach_defs_*
-_js += '\n' + open(_D + 'enamefit.js').read()   # 08.12.: lange Gegnernamen einzeilig, Schrift passt sich an (kein Hochrutschen der Figur)
 _js += '\n' + open(_D + 'gemnames.js').read()   # 09.12.: Gem-Namen: 2 ranghoechste Gems, feste Wortreihenfolge, neue Vorsaetze/Paarnamen, Doppelwort-Schutz; GEMNAMES.pick auch fuer gemart.js; spaet, damit alle Spec-Gems in GEM_TYPES stehen
 _js += '\n' + open(_D + 'gemgloss.js').read()   # 09.12.: Gem-Glossar als sauberes Raster (General/Class, Subklassen-Gruppen, Marken, Wertelisten, Prismatic-Zeile, How gems work); spaet, damit alle GEM_TYPES/SPEC_GEMS/PD geladen sind
-_js += '\n' + open(_D + 'ach_icons_2.js').read()   # 08.12.: Achievement-Symbole Nr. 56-110 (ACH_ICONS, Elites Rest, Subclasses, Secret; Generator /tmp/achicons2/gen.py)
+_js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 07.12.: Come and Get It (Knockout) – Schadensvorschau: Treffer entfernen kein Guard, geben +1 Guard (+Granite Chin)
@@ -117,9 +118,9 @@ if _os.path.exists(_D + 'difficulty.css'): s = s.replace('</head>', '<style>' + 
 if _os.path.exists(_D + 'diffhud.css'): s = s.replace('</head>', '<style>' + open(_D + 'diffhud.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'leaderboard.css'): s = s.replace('</head>', '<style>' + open(_D + 'leaderboard.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'achievements.css'): s = s.replace('</head>', '<style>' + open(_D + 'achievements.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'menufont.css'):
 if _os.path.exists(_D + 'cardback_ui.css'): s = s.replace('</head>', '<style>' + open(_D + 'cardback_ui.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'gemgloss.css'): s = s.replace('</head>', '<style>' + open(_D + 'gemgloss.css').read() + '</style></head>', 1)
+if _os.path.exists(_D + 'menufont.css'):
     import base64 as _b64
     s = s.replace('</head>', '<style>' + open(_D + 'menufont.css').read().replace('__ABYSSSERIF__', _b64.b64encode(open(_D + 'abyssserif.woff2','rb').read()).decode()) + '</style></head>', 1)
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
@@ -1029,10 +1030,10 @@ exec(open('/home/claude/ev2/eventfoes2.py').read())
 exec(open('/home/claude/ev2/enemyart.py').read())
 R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Steingolems neu gezeichnet, einzeln abschaltbar (REWORK_1208)
 R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208b.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 2 (Granite Titan, Crystal Giant, Steam Dreadnought, Dust Djinn, Brood Worm, Sandworm Ravager, Dust Devil), einzeln abschaltbar (REWORK_1208B)
-exec(open('/home/claude/ev2/citadel_enemies.py').read())   # 06.12.: Clockwork Citadel Phase 2 (16 Gegner + Drone)
 R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208c.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 2b Geister/Fledermaeuse/Bones/Imp neu gezeichnet, einzeln abschaltbar (REWORK_1208C)
-R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208e.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 3B Phantom Duelist, Master of the House, Candle Imp, Herald, Blood Acolyte, Oilcan, Boiler Imp, Piston Brute, Rust Alchemist, einzeln abschaltbar (REWORK_1208E)
 R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208d.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 4 Mirage Djinn, Colossal Sandworm, Hollow Crown Demon, Cactus Warlord, Khepri, Scarab Egg/Sun-Roller/Royal Scarab, Restless Dead, einzeln abschaltbar (REWORK_1208D)
+R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208e.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 3B Phantom Duelist, Master of the House, Candle Imp, Herald, Blood Acolyte, Oilcan, Boiler Imp, Piston Brute, Rust Alchemist, einzeln abschaltbar (REWORK_1208E)
+exec(open('/home/claude/ev2/citadel_enemies.py').read())   # 06.12.: Clockwork Citadel Phase 2 (16 Gegner + Drone)
 
 # 06.12.: Spark Arrow (Token, char ranger ohne spec) im Glossar nur unter Stormweaver, nicht bei jedem Ranger
 R("""const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid));""", """const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid) && !(k === 'sparkarrow' && spid !== 'stormweaver'));""")

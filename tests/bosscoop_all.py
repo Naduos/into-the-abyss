@@ -75,13 +75,18 @@ async def main():
                 if await H.evaluate("S.enemies && S.enemies.length>0 && !['post','map','lost','won','biome','deeper'].includes(S.phase)"): break
                 await H.wait_for_timeout(500)
             await idle()
+            # VOLLE Kampflaenge: Gegner-HP x LONG (Standard 4), Helden-HP einmalig x3, damit der naive Bot-Zug nicht nach 3 Runden gewinnt
+            LONG = float(os.environ.get('LONG', '4'))
+            if LONG != 1:
+                await both("(()=>{ for(const e of (S.enemies||[])){ e.hp = e.maxHp = Math.round(e.maxHp * %s); } heroList().forEach(h => { if(!h.__big){ h.__big = 1; h.maxHp *= 3; } h.hp = h.maxHp; h.dead = false; }); })()" % LONG)
             diffs = 0; rounds = 0; last = None; rj = ''
-            for k in range(700):
+            for k in range(int(os.environ.get('MAXSTEPS', '3000'))):
                 ph = await H.evaluate("S.phase")
                 if ph in ('post', 'map', 'lost', 'won', 'biome', 'deeper'): break
                 await H.evaluate(STEP); await G.evaluate(STEP); await H.wait_for_timeout(200)
                 if await H.evaluate("S.phase==='hero' && !busy()") and await G.evaluate("S.phase==='hero' && !busy()"):
                     r = await H.evaluate("S.round")
+                    if r > int(os.environ.get('MAXR', '40')): break
                     if r != last:
                         last = r; rounds += 1; await idle()
                         hs, gs = await H.evaluate("stateHash()"), await G.evaluate("stateHash()")
