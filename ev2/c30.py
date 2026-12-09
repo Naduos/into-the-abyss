@@ -73,6 +73,7 @@ _files += ['elitebanner.js']   # 08.12.: keine Banner bei Elite-Gegnern (nur Bos
 _files += ['histfull.js']   # 08.12.: Fight History vollstaendig (Schaden ausserhalb Aktionen, Bleed, Auslaufen, Beschwoerungen), Bericht tools/fighthistory_2026-12-08.md
 _files += ['gem_gamble.js']   # 09.12.: Gamble-Edelstein (alle Klassen, ab Rare): Wert der Karte rollt 50-150 % bis 100-200 %, Bereich auf Karte/Vorschau, Prismatic-Deckeffekt (Eintrag in prismdeck.js); braucht gem_icons_1209.js fuer Symbol/Farbe
 _files += ['gem_overture.js', 'gem_echo.js', 'gem_bulwark.js', 'gem_warding.js', 'gem_secondwind.js', 'gem_stoneskin.js']   # 09.12.: sechs Edelsteine Overture, Echo, Bulwark, Warding, Second Wind, Stoneskin (+ Prismatic-Deckeffekte); nach gem_gamble.js (gm3-Helfer aus gem_bp.js), vor gemnames.js; Symbole aus gem_icons_1209b.js
+_files += ['gem_spirit.js']   # 09.12.: Spirit-Edelstein Epic 1 / Legendary 2 / Prismatic 3 Spirit-Karten + Prismatic-Deckeffekt (Runde 1 extra Spirit-Karte); nach gem_overture.js (gmPdIc)
 _files += ['gem_exec.js']   # 09.12.: Execution-Edelstein (Nightblade) Epic Assassinate / Legendary +10 % / Prismatic +20 % Schaden + Deckeffekt; nach gem_stoneskin.js (gm3-Helfer)
 _files += ['gem_encore.js']   # 09.12.: Encore-Edelstein Epic 4 / Legendary 3 / Prismatic 2 + Prismatic-Deckeffekt (2 Cheer extra zu Kampfbeginn); nach gem_overture.js (gmPdIc)
 _files += ['gemart.js']   # 09.12.: Gem-Bildeffekte (Grafiker): jeder Gem-Typ eigenes Motiv im freien Rand des Kartenbilds, feste Zonen je Reihenfolge, ersetzt ART_FX
