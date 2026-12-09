@@ -53,6 +53,7 @@ _files += ['gripinc.js']   # 08.12.: Gripped-Schaden in der Schadensvorschau des
 _files += ['ventprev.js']   # 08.12.: Steam Vents (Citadel-Affix) in der Schadensvorschau: Incoming-Anzeige (ignoriert Block, Totenkopf) + HP-Leiste Held/Gegner
 _files += ['rockprev.js']   # 08.12.: Rockslide (Peaks-Affix) in der Schadensvorschau wie Steam Vents
 _files += ['gemgrove.js']   # 08.12.: Grove-Gem +25 %
+_files.insert(_files.index('prismatic.js') + 1 if 'prismatic.js' in _files else len(_files), 'gem_icons_1209.js')   # 09.12.: Symbole Gamble/Blood Pact/Finale/Opener + Statussymbole (Grafiker), nach prismatic.js (Motiv auch auf Prismatic-Steinen)
 _files += ['guardtip.js']   # 08.12.: Guard max 50 % in Tooltip/Keyword
 _files += ['blinkstrike.js']   # 08.12.: Blink Strike Assassinate + Kopie bei Kill
 _files += [f for f in ['ev_scene_0812.js', 'ev_art_0812.js', 'ev_0812.js'] if _os.path.exists(_D + f)]   # 08.12.: Events Fairy Ring, Sleepless Bell (+ Bell Warden), Glass Storm; Art-Datei vor der Logik
