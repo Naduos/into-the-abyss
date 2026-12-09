@@ -600,7 +600,7 @@ const _sgGem = krGem;
 krGem = function(s, type, t, f){
   if(type === 'harmonygem'){ s.ax = {...(s.ax || {}), sgGemBlock:((s.ax || {}).sgGemBlock || 0) + 2 * (t - 1) * f}; return true; }
   if(type === 'hypegem'){ s.ax = {...(s.ax || {}), sgGemHype:((s.ax || {}).sgGemHype || 0) + (t >= 5 ? 2 : 1) * f}; return true; }
-  if(type === 'encoregem'){ const n = t >= 5 ? 1 : 2; const cur = (s.ax || {}).sgEncore; s.ax = {...(s.ax || {}), sgEncore:cur ? Math.min(cur, n) : n}; return true; }   // Encore überall 1 Cheer billiger
+  if(type === 'encoregem'){ const n = sgGemEnc(t); const cur = (s.ax || {}).sgEncore; s.ax = {...(s.ax || {}), sgEncore:cur ? Math.min(cur, n) : n}; return true; }   // Encore überall 1 Cheer billiger
   return _sgGem(s, type, t, f);
 };
 const _sgDP = krDescPost;

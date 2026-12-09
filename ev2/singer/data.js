@@ -173,7 +173,8 @@ DRUNK_OPTS.melody = [{id:'melancholy', name:'Melancholy', text:'Cleanse & debuff
 /* ---------------- Edelsteine ---------------- */
 GEM_TYPES.harmonygem = {name:'Harmony', spec:'melody', minTier:3, color:'#9ae87a', adj:'Harmonic', fx:t => `The hero (or you) also gains ${2 * (t - 1)} Block`};
 GEM_TYPES.hypegem    = {name:'Hype',    spec:'dissrapper', minTier:3, color:'#ff7a3a', adj:'Hyped', fx:t => `Gain ${t >= 5 ? 2 : 1} Cheer (on a hero) or Boo (on an enemy)`};
-GEM_TYPES.encoregem  = {name:'Encore',  spec:'popidol', minTier:4, noFleet:true, color:'#ff9ae0', adj:'Encore', fx:t => `The card gains Encore ${t >= 5 ? 1 : 2}`};
+const sgGemEnc = t => ({4:4, 5:3, 6:2})[t] || 4;   // Encore-Zahl = Cheer-Kosten der Wiederholung: Epic 4, Legendary 3, Prismatic 2 (kleiner = besser)
+GEM_TYPES.encoregem  = {name:'Encore',  spec:'popidol', minTier:4, noFleet:true, prism:true, color:'#ff9ae0', adj:'Encore', fx:t => `The card gains Encore ${sgGemEnc(t)}`};
 Object.assign(SPEC_GEMS, {melody:['harmonygem'], dissrapper:['hypegem'], popidol:['encoregem']}); Object.assign(SPEC_GEM, {melody:'harmonygem', dissrapper:'hypegem', popidol:'encoregem'});
 /* ---------------- Status ---------------- */
 Object.assign(STATUS, {

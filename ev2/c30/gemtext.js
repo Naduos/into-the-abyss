@@ -25,8 +25,7 @@ function c3PunchFxLines(s){ const f = s.punchFx || {}; return C3_PUNCH_FX.filter
     try { const others = (c.gems || []).filter(x => x !== g && x.id !== g.id), s0 = stats({...c, gems:others}), t = g.tier || 0;
       if(g.type === 'etchgem' && s0.imprint) return 'Already Imprints';
       if(g.type === 'permgem' && s0.imprintPerm) return 'Already permanent';
-      if(g.type === 'giftgem' && s0.craft) return 'Card already creates cards';
-      if(g.type === 'encoregem'){ const cur = (s0.ax || {}).sgEncore, n = t >= 5 ? 1 : 2; if(cur && cur <= n) return `Already Encore ${cur}`; }
+      if(g.type === 'encoregem'){ const cur = (s0.ax || {}).sgEncore, n = sgGemEnc(t); if(cur && cur <= n) return `Already Encore ${cur}`; }
       if(g.type === 'swiggem' && s0.hitsMax > 0) return 'Random number of hits'; } catch(e){}
     return r; }; }
 /* Upgrade-Buffkarte + Edelstein: die Zahl im festen Upgrade-Text durch den echten Wert ersetzen */
