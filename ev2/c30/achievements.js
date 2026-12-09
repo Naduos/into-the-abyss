@@ -259,13 +259,14 @@ function achToastTick(){
   list.forEach((d, i) => setTimeout(() => {
     const el = document.createElement('div'); el.className = 'ach-tst';
     el.innerHTML = `<div class="ach-tst-ic">${achIconOf(d)}</div><div class="ach-tst-t"><small>${ACH_MEDAL(12)}Achievement unlocked</small><b>${d.name}</b><span>${d.desc || ''}</span></div>`;
+    try { if(typeof achToastExtra === 'function') achToastExtra(el, d); } catch(e){}   // 09.12. Hook cardback_ui.js: Ruecken-Vorschau + Equip-Knopf (setzt el._extra)
     box.appendChild(el); requestAnimationFrame(() => el.classList.add('in'));
     if(i === 0) achSnd('unlock');
     const rm = () => { if(el._gone) return; el._gone = 1; el.remove(); const b = document.getElementById('achToasts'); if(b && !b.children.length) b.remove();
       ACH.live = Math.max(0, ACH.live - 1); if(ACH.q.length) setTimeout(achToastTick, 120); };
     el.title = 'Show achievement';   // 08.12. Nutzer: Klick auf die Einblendung oeffnet das Achievement im Fenster
     el.addEventListener('pointerdown', ev => { ev.stopPropagation(); ev.preventDefault(); if(el._gone || el.classList.contains('fly')) return; rm(); try { achOpen(d.id); } catch(e){} });
-    setTimeout(() => { if(el._gone) return; achFly(el, ok => { if(ok) rm(); else { el.classList.remove('in'); el.classList.add('out'); setTimeout(rm, 450); } }); }, dwell);
+    setTimeout(() => { if(el._gone) return; achFly(el, ok => { if(ok) rm(); else { el.classList.remove('in'); el.classList.add('out'); setTimeout(rm, 450); } }); }, dwell + (el._extra ? 2200 : 0));
   }, i * 380));
 }
 
