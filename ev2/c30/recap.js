@@ -151,7 +151,7 @@ function rcAwards(D){
     ['dmg', () => { if(n < 2) return null; const t = top(x => x.v.dmg); return t ? {x:t.x, t:'Most damage', s:`${rcFmt(t.v)} dealt`} : null; }],
     ['wall', () => { if(n < 2) return null; const t = top(x => x.v.blocked); return t ? {x:t.x, t:'Wall', s:`${rcFmt(t.v)} blocked`} : null; }],
     ['heal', () => { if(n < 2) return null; const t = top(x => x.v.heal); return t ? {x:t.x, t:'Most healed', s:`${rcFmt(t.v)} HP`} : null; }],
-    ['shark', () => { const t = top(x => x.v.cards); return t && (n > 1 || t.v >= 60) ? {x:t.x, t:'Card shark', s:`${rcFmt(t.v)} cards played`} : null; }],
+    ['shark', () => { const t = top(x => x.v.cards); return t && (n > 1 || t.v >= 60) ? {x:t.x, t:'Card shark', s:`${rcFmt(t.v)} card${t.v === 1 ? "" : "s"} played`} : null; }],
     ['skull', () => { const t = top(x => x.v.culls); return t ? {x:t.x, t:'Executioner', s:`${rcFmt(t.v)} execution${t.v === 1 ? '' : 's'}`} : null; }],
     ['gold', () => { const t = top(x => x.v.goldIn); return t && (n > 1 || t.v >= 400) ? {x:t.x, t:'Hoarder', s:`${rcFmt(t.v)} gold earned`} : null; }],
   ];
