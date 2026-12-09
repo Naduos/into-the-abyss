@@ -73,6 +73,7 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 18. `tools/release.sh` **nur auf ausdrückliche Ansage** des Nutzers. Version ab 07.12. 0.7.x hochzählen (ohne `LABEL`; 0.7 einmalig mit LABEL=0.7). Spieler sehen nie die Build-Nummer.
 19. Nach JS-Änderungen alle `<script>`-Blöcke mit `node --check` prüfen. `build.sh` lädt danach die HTML headless (`tools/smoke.py`): nur bei „smoke ok“ ist der Build gültig (`SMOKE=0` überspringt).
 20. Projekt-Sync (claude.ai-Projekt) macht Claude selbst: erst `project_read`, dann `project_write`.
+22. **Kartenrücken (09.12.):** Neue Rücken nur als Eintrag in `CARD_BACKS` (`ev2/c30/cardback.js`, Standard `abyss` = Abyssal Sigil). Jeder neue Rücken muss überall erscheinen, wo Rücken genutzt werden (Stapel, Ziehen/Mischen, verdeckte Belohnung, Abstimmungs-Marker auf Karte und Events, spätere Auswahl) – beim Einbau dort mit Bild prüfen. Animationen nur transform/opacity, dezent.
 21. **Achievements:** Bei jeder neuen Subklasse, jedem neuen Elite-/Event-Elite-Gegner, Boss, Biom oder Event dem Nutzer passende Achievements vorschlagen (je Subklasse 2, je Elite/Boss mind. 1); eingebaut wird nur mit seiner Zustimmung. Achievements, die an Sammlungen hängen (alle Karten, alle Biom-Bosse, alle Elites, alle Subklassen …), lesen ihre Ziel-Liste zur Laufzeit aus den Spieldaten (`CARDS`, `BIOMES`, Elite-/Boss-Listen) und passen sich so automatisch an neue Updates an. Jedes Achievement muss auch auf Hard und Hard mit Modifikatoren erreichbar sein.
 
 ## Werkzeuge
