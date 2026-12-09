@@ -388,7 +388,7 @@ function tplViewerDeco(){
         cols.querySelector('.tpl-purse').appendChild(gold); }
       const gb = cols.querySelector('.tpl-gems');
       if(gems.length) gems.forEach(x => gb.appendChild(x));
-      else gb.innerHTML = `<div class="tpl-tray">${'<i></i>'.repeat(8)}</div><div class="vempty">No unused gems. Gems are found after victories.</div>`;
+      else gb.innerHTML = `<div class="tpl-tray">${'<i></i>'.repeat(8)}</div>`;
       const dk = cols.querySelector('.tpl-deck'); cards.forEach((c, i) => { c.style.animationDelay = Math.min(i, 14) * 22 + 'ms'; dk.appendChild(c); });
       if(!was || prevId !== INV.id){ dk.classList.add('tpl-fan'); setTimeout(() => dk.classList.remove('tpl-fan'), 900); }
       if(!was){ vp.classList.remove('tpl-in'); void vp.offsetWidth; vp.classList.add('tpl-in'); }

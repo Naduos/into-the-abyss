@@ -265,6 +265,7 @@ html body #viewer.tpl-inv .inv-tab.on{border-color:#a07a3a;color:#f3cd78;backgro
 #viewer .tpl-pan{border-radius:12px;border:2px solid #3a2f4c;background:linear-gradient(#1c1626,#110c18);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 3px 0 #0a0614;padding:10px 12px;box-sizing:border-box;min-height:0}
 #viewer .tpl-pan h4{margin:0 0 8px;font:700 11px 'Abyss Serif',Georgia,serif;letter-spacing:2.5px;text-transform:uppercase;color:#b48ae0}
 #viewer .tpl-left{display:flex;flex-direction:column;gap:12px;min-height:0;overflow-y:auto;padding-bottom:4px}
+#viewer .tpl-left>.tpl-pan{flex-shrink:0}
 html body #viewer.tpl-inv .bag-gold{flex:none;padding:0;gap:12px;font:700 28px 'Abyss Serif',Georgia,serif;color:#f3cd78;flex-wrap:wrap}
 html body #viewer.tpl-inv .bag-gold .goldtxt{display:flex;align-items:center;gap:10px}
 html body #viewer.tpl-inv .bag-gold .goldtxt svg{width:34px;height:34px}
