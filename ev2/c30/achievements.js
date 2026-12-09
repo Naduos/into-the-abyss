@@ -326,7 +326,7 @@ function achRenderDetail(w){
 }
 function achRender(){
   const w = document.getElementById('achWin'); if(!w) return;
-  const T = achTotals(), pct = T.all ? Math.round(T.got / T.all * 100) : 0;
+  const T = achTotals(ACHW.cat && ACHW.cat !== 'all' ? ACHW.cat : null), pct = T.all ? Math.round(T.got / T.all * 100) : 0;
   w.querySelector('.ach-sum').innerHTML = `<div class="ach-sum-t"><b>${T.got} / ${T.all}</b> unlocked</div><div class="ach-bar"><i style="width:${pct}%"></i></div><div class="ach-pct">${pct}%</div>`;
   const tabs = [{id:'all', name:'All'}].concat(ACH_CATS);
   w.querySelector('.ach-tabs').innerHTML = tabs.map(c => { const t = achTotals(c.id === 'all' ? null : c.id);
