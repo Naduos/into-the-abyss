@@ -27,7 +27,9 @@ try { RADIUS_NO_BUFF.add('gmWard'); } catch(e){}
     return s; }; }
 
 const gmPartyDeck = type => Math.min(3, heroList().reduce((t, x) => t + (typeof pdCopies === 'function' ? pdCopies(x, type) : 0), 0));
-const gmIsDebuff = k => (typeof DEBUFF_SET !== 'undefined' && DEBUFF_SET.has(k)) || (typeof M2_DEBUFF_KEYS !== 'undefined' && M2_DEBUFF_KEYS.includes(k)) || k === 'bleed';
+// nur die klassischen Debuffs; feste Elite-/Boss-Mechaniken (z. B. Spotted) kommen durch und verbrauchen Ward nicht
+const GM_WARD_KEYS = new Set(['poison', 'burn', 'weak', 'brittle', 'drained', 'vulnerable', 'bleed', 'ice', 'mark', 'owed']);
+const gmIsDebuff = k => GM_WARD_KEYS.has(k);
 { const _as = applyStatus; applyStatus = function(u, key, n){
     try { if(u && u.hero && !u.dead && n > 0 && u.status && !S.dotTick && !(S.actor && S.actor.hero) && gmIsDebuff(key) && !(typeof LOCKED_BUFFS !== 'undefined' && LOCKED_BUFFS.has(key))){
       let used = false;

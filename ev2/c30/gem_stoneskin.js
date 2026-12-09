@@ -21,12 +21,11 @@ const gmSkinPct = t => Math.min(50, (t.status && t.status.gmSkin) || 0) + 5 * Ma
     const c = h && h.hand ? h.hand[i] : null, sg = c ? gm3Gems(c, 'stoneskingem') : [];
     if(sg.length && !PREVIEW && h && !h.dead){ h.status.gmSkin = Math.min(50, (h.status.gmSkin || 0) + sg.reduce((t, g) => t + gmSkinV(g.tier), 0)); updateUnit(h); try { AX.flash(h, '#c8a46a', {b:1.2}); } catch(e){} }
     return _pc.apply(this, arguments); }; }
-{ const _dd = dealDamage; dealDamage = function(t, amount){
-    try { if(t && t.hero && amount > 0 && t.status){ const p = gmSkinPct(t);
-      if(p > 0){ const a = Math.round(amount * (1 - p / 100));
-        try { DMG_BD = (DMG_BD || [['Damage', amount]]).concat([['Stoneskin', a, amount, `−${p}%`]]); } catch(e){}
-        amount = a; } } } catch(e){ console.error(e); }
-    return _dd.call(this, t, amount); }; }
+/* Abzug an derselben Stelle wie im Vorschau-Weg (incomingFor): nach Vulnerable, Veil/Schadensreduktion (m2HeroIn) und vor Guard, je Treffer einmal gerundet */
+{ const _hi = m2HeroIn; m2HeroIn = function(t, amount){
+    let r = _hi.apply(this, arguments);
+    try { if(t && t.hero && r > 0 && t.status){ const p = gmSkinPct(t); if(p > 0) r = Math.round(r * (1 - p / 100)); } } catch(e){ console.error(e); }
+    return r; }; }
 /* Gegner-Schadensvorschau (incomingFor rechnet die Treffer selbst): Stoneskin laeuft dort ueber den vorhandenen Bulwark-Abzug je Treffer, multiplikativ verrechnet */
 { const _inc = incomingFor; incomingFor = function(h){
     let p = 0; try { p = h && h.hero && h.status ? gmSkinPct(h) : 0; } catch(e){}
@@ -44,3 +43,8 @@ const gmSkinPct = t => Math.min(50, (t.status && t.status.gmSkin) || 0) + 5 * Ma
   }; }
 GLOSS_STATUS.push(['pdStoneskinIcon', 'Stoneskin', 'The hero takes the listed percentage less damage until their next turn. Stacks, max 50% from this source.']);
 try { KW_SCAN = null; } catch(e){}
+
+/* Stufenregel (wie gemFits bei der Erzeugung): alle sechs Gems nur auf ihren erlaubten Stufen sockelbar */
+{ const _cs = canSocket; canSocket = function(c, g){
+    const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || !['overturegem', 'echogem', 'bulwarkgem', 'wardinggem', 'secondwindgem', 'stoneskingem'].includes(g.type)) return r;
+    return gemFits(g.type, g.tier || 0) ? '' : `Needs tier ${GEM_TYPES[g.type].minTier} or higher`; }; }

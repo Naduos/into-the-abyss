@@ -45,7 +45,7 @@ gmPdIc('overturegem');
     _dp.apply(this, arguments);
     const og = gm3Gems(c, 'overturegem'); if(!og.length) return;
     const red = og.reduce((t, g) => t + gmOvRed(g.tier), 0);
-    L.push(cnd(!!(gm3InFight() && S.round === 1), `Overture: starts in your hand, costs ${red} less on the first turn.`));
+    L.push(cnd(!!(gm3InFight() && S.round === 1), `Overture: starts in hand, costs ${red} less on turn 1.`));
   }; }
 GLOSS_STATUS.push(['pdOvertureIcon', 'Overture', 'Power cards only. The card starts in your hand at the beginning of each fight (in addition to your normal hand) and costs less on the first turn.']);
 try { KW_SCAN = null; } catch(e){}
