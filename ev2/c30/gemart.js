@@ -115,6 +115,20 @@ const GEMART = (() => {
     nimbusgem: t => cloud(8.4, 8.4, 1.05, '#c0cce0') + hl('M3.4 7Q4.6 5.2 6.4 5.6') + cloud(4.6, 16, .5, '#a0acc4'),
     relaygem: t => p('M2.6 18.4V8Q2.6 2 8 2Q13.4 2 13.4 8V18.4Z', '#8fd6b4') + p('M5 18.4V9Q5 5 8 5Q11 5 11 9V18.4Z', '#1e4a3a') + dot(9.6, 12.6, .6, '#ffe08a') + hl('M3.8 9Q4 5 6 3.6'),
     gategem: t => e(8, 10, 5.6, 7.6, '#a070ff') + e(8, 10, 3.6, 5.6, '#2a1250') + ln('M8 10Q10 8 9 6.6M8 10Q6 12 7 13.4', '#d8b8ff', .6),
+    // 09.12. Teil 2 (gem_icons_1209b.js): Overture Fanfare, Echo Geisterkarten, Bulwark Zinnen, Warding Runensteine, Second Wind Herz im Wind, Stoneskin Felsplatten
+    overturegem: t => `<g transform="rotate(-38 8 10)">${p('M2.6 10.6H8V14.6L5.3 13.4L2.6 14.6Z', '#e8283c')}${p('M.6 8.6H9.6V10.6H.6Z', '#ffd24a')}${p('M9.2 8.6L15.2 5.2Q16.4 9.6 15.2 14L9.2 10.6Z', '#ffe27a')}${e(15.3, 9.6, .8, 4.2, '#c8901a')}</g>`
+      + `<path d="M3.4 4.6V1.2L6.4.4V3.8" fill="none" stroke="${K}" stroke-width="1.6"/><path d="M3.4 4.6V1.2L6.4.4V3.8" fill="none" stroke="#ffe08a" stroke-width=".7"/>` + e(2.6, 4.8, 1.1, .8, '#ffe08a', -20) + e(5.6, 4, 1.1, .8, '#ffe08a', -20),
+    echogem: t => `<rect x="1" y="7.6" width="7" height="10" rx="1.2" fill="#e8dcff" fill-opacity=".25" stroke="${K}" stroke-opacity=".5" stroke-width=".7" stroke-dasharray="1.6 1.2"/>`
+      + `<rect x="4.4" y="4.6" width="7" height="10" rx="1.2" fill="#c8a8ff" fill-opacity=".55" stroke="${K}" stroke-opacity=".75" stroke-width=".8"/>`
+      + `<rect x="8" y="1.6" width="7" height="10" rx="1.2" fill="#a45ae8" ${SW}/>` + star4(11.5, 6.6, 2, '#f0e4ff'),
+    bulwarkgem: t => p('M1 18.6V6.4H3.8V3.4H6.6V6.4H9.4V3.4H12.2V6.4H15V18.6Z', '#c8ccd8') + `<path d="M1.4 10.6H14.6M1.4 14.6H14.6M5.4 6.4V10.6M11 6.4V10.6M3.4 10.6V14.6M8.2 10.6V14.6M13 10.6V14.6M5.6 14.6V18.2M10.8 14.6V18.2" fill="none" stroke="#7a8296" stroke-width=".55"/>` + hl('M1.8 7.4V9.6'),
+    wardinggem: t => `<g transform="rotate(-14 4.6 12.6)"><rect x="1.4" y="8.4" width="6.4" height="8.6" rx="1.6" fill="#8a7aa0" ${SW}/>${ln('M4.6 10V15.6M4.6 12.4L2.8 10.4M4.6 12.4L6.4 10.4', '#ffe9a8', .8)}</g>`
+      + `<g transform="rotate(16 11.6 5.4)"><rect x="8.8" y="1.6" width="5.6" height="7.6" rx="1.4" fill="#9a8ab0" ${SW}/>${ln('M10.4 3.4L12.8 5.4L10.4 7.4', '#e8d8ff', .7)}</g>`
+      + dot(13.4, 13.4, .8, '#e8d8ff') + dot(1.6, 4, .6, '#ffe9a8') + star4(13, 17, 1.4, '#f2e8ff'),
+    secondwindgem: t => ln('M1.6 13.4Q.8 3.6 8.6 3Q14.4 3 14.6 8.6', '#c8fff0', 1.2) + ln('M14.4 12.4Q13.6 17.6 7.6 17.8', '#c8fff0', .9) + ln('M.6 17H4', '#c8fff0', .7)
+      + p('M8 15C3.6 11.8 3.6 8.4 5.6 7.8Q7 7.4 8 9Q9 7.4 10.4 7.8C12.4 8.4 12.4 11.8 8 15Z', '#ff3a5a') + hl('M5.6 9.4Q6 8.6 6.8 8.6'),
+    stoneskingem: t => p('M1 2.4L7 .8L8.4 5.8L2.6 7.6Z', '#c8b490') + p('M9.4 1.6L15 3L13.8 8.4L9.6 6.6Z', '#b49c74') + p('M1.6 9.2L7.6 7.6L8.6 13.2L3.2 14.8Z', '#b49c74')
+      + p('M9.8 8.2L14.6 10L13.2 15.4L9.6 13.8Z', '#c8b490') + p('M3.6 16.4L9 14.8L11.6 18.6H4Z', '#a08660') + `<path d="M3 3.4L4.4 4.8M11.8 3.6L11.2 5.2M4.4 10.2L5.4 11.6" fill="none" stroke="#6a5438" stroke-width=".5"/>` + hl('M1.8 3L4.4 2.4'),
   };
   const fallback = col => t => crys(8, 17, 3, 13, -10, col) + star4(13, 4, 2, '#ffffff');
   // Zonen je Anzahl: wenige Gems = groesser, mehr Gems = feste kleinere Felder (nichts ueberlappt)
