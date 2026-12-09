@@ -70,6 +70,7 @@ _files += ['evlinecolor.js']   # 08.12.: Event-Optionskarten Zeilenfarben (gut/s
 _files += ['evbg_1208.js']   # 08.12.: 18 schwache Event-Szenenbilder neu gestaltet (Generator tools/gen_evbg_1208.py, Bewertung tools/evbg_2026-12-08.md)
 _files += ['elitebanner.js']   # 08.12.: keine Banner bei Elite-Gegnern (nur Bosse), zentral in banner(), Report tools/elitebanner_2026-12-08.md
 _files += ['histfull.js']   # 08.12.: Fight History vollstaendig (Schaden ausserhalb Aktionen, Bleed, Auslaufen, Beschwoerungen), Bericht tools/fighthistory_2026-12-08.md
+_files += ['gem_gamble.js']   # 09.12.: Gamble-Edelstein (alle Klassen, ab Rare): Wert der Karte rollt 50-150 % bis 100-200 %, Bereich auf Karte/Vorschau, Prismatic-Deckeffekt (Eintrag in prismdeck.js); braucht gem_icons_1209.js fuer Symbol/Farbe
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -957,6 +958,7 @@ R("""(u.hero ? !!et : !!tauntHero())""", """(u.hero ? !!et : !!tauntHero() && !c
 # Thief Lucky Streak: Wuerfe vor Schaden/Block der Karte; Schadensvorschau zeigt Bereich
 R("""const KX = krPre(h, c, s, d, target, recipient);""", """const KX = krPre(h, c, s, d, target, recipient); await thRollPhase(h, c, s, d, KX, recipient);""")
 R("""const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm');""", """const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm' || (s.ax && (s.ax.thRoll || s.ax.c3 === 'thAllIn')) || (typeof c3PvOpts === 'function' && c3PvOpts(s)));""")
+R("""(typeof c3PvOpts === 'function' && c3PvOpts(s)));""", """(typeof c3PvOpts === 'function' && c3PvOpts(s)) || (typeof gamHas === 'function' && gamHas(s)));""")   # 09.12.: Gamble-Karten: Vorschau mit mehreren Wuerfen (Bereich)
 # Acolyte: Whisper-Karten bleiben am Zugende auf der Hand
 R("""const isRetain = c => !c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain); } catch(e){ return false; } })();""", """const isRetain = c => (typeof swKeepSpark === 'function' && swKeepSpark(c)) || (!c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain) || acHasWh(c); } catch(e){ return false; } })());""")
 # Kartentexte kuerzen (Textfeld-Ueberlauf 02.12.)

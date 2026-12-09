@@ -50,6 +50,7 @@ const PD = {
   depthgem:   {nm:'Pressure',    when:'fight', sc:1, t:n => `Gain +${2 * n} Depth at the start of each fight`, run:(h, n) => applyStatus(h, 'depth', Math.min(2 * n, Math.max(0, 10 - ((h.status && h.status.depth) || 0))))},
   naturegem:  {nm:'Grove',       when:'turn',  sc:1, t:n => `At the start of each of your turns, heal ALL heroes ${n} HP`, run:(h, n) => living().forEach(x => heal(x, n))},
   dawngem:    {nm:'Dawn',        when:'win',   sc:1, t:n => `After each fight, heal ALL heroes ${4 * n} HP`, run:(h, n) => living().forEach(x => heal(x, 4 * n))},
+  gamblegem:  {nm:'Gamble',      when:'hook',  sc:1, t:n => `Gamble ranges roll lucky, ${10 * n}% higher on average`},
   harmonygem: {nm:'Harmony',     when:'fight', sc:1, t:n => `ALL heroes gain ${6 * n} Block at the start of each fight`, run:(h, n) => living().forEach(x => gainBlock(x, 6 * n))},
   // aeltere Deck-Effekte (eigene Logik in nbcombo.js, storm.js, rift.js, lucky.js)
   twinblade:  {nm:'Twin Blade',  when:'own',   sc:0, t:() => `The first Follow up card you play each turn gains 4 Block`},
