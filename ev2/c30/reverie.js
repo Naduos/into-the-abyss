@@ -26,7 +26,7 @@ Object.assign(STATUS, {
 Object.assign(STATUS_LABEL, {dwLucid:'Lucidity', dwReverie:'Reverie', dwPact:"Dreamers' Pact", dwDreamIn:'Dream Within a Dream', dwLDreamer:'Lucid Dreamer'});
 for(const k in DW_ARTS){ CARD_ART[k] = DW_ARTS[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${DW_ARTS[k]}</svg>`; }
 { const st = document.createElement('style');
-  st.textContent = `.card.dwcopy{opacity:.9;outline:2px dashed #c8a8ff;outline-offset:-3px;box-shadow:0 0 14px #9a6aff,inset 0 0 18px #b48aff55}
+  st.textContent = `.card.dwcopy{opacity:.98;outline:2px dashed #c8a8ff;outline-offset:-3px;box-shadow:0 0 14px #9a6aff,inset 0 0 18px #b48aff55}
 .card .dwcmark{position:absolute;right:3px;top:3px;width:22px;height:22px;z-index:6;pointer-events:none;filter:drop-shadow(0 0 3px #b48aff)}`;
   document.head.appendChild(st); }
 

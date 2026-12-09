@@ -33,8 +33,8 @@ const DWFX_TEX = (() => {
 .card.dwcopy .dwfx-f{z-index:5;-webkit-mask-image:radial-gradient(ellipse 58% 54% at 50% 54%,rgba(0,0,0,.22) 40%,#000 100%);mask-image:radial-gradient(ellipse 58% 54% at 50% 54%,rgba(0,0,0,.22) 40%,#000 100%);
   box-shadow:inset 0 0 18px 5px rgba(24,4,46,.9),inset 0 0 3px 1px rgba(180,130,255,.35)}
 .card.dwcopy .dwfx-b i,.card.dwcopy .dwfx-f i{--s:150px;position:absolute;left:0;top:0;width:calc(100% + var(--s));height:calc(100% + var(--s));background-image:var(--dwtex);background-size:var(--s) var(--s);will-change:transform;backface-visibility:hidden}
-.card.dwcopy .dwfx-b i.a{opacity:.85;animation:dwfxA 15s linear infinite}
-.card.dwcopy .dwfx-b i.b{--s:210px;opacity:.6;animation:dwfxB 21s linear infinite}
+.card.dwcopy .dwfx-b i.a{opacity:.6;animation:dwfxA 15s linear infinite}
+.card.dwcopy .dwfx-b i.b{--s:210px;opacity:.42;animation:dwfxB 21s linear infinite}
 .card.dwcopy .dwfx-f i.a{--s:200px;opacity:.95;animation:dwfxB 17s linear infinite reverse}
 .card.dwcopy .dwfx-f i.b{--s:110px;opacity:.7;animation:dwfxA 12s linear infinite reverse}
 .card.dwcopy .dwfx-f i.w{left:0;top:-30%;width:100%;height:30%;background-image:none;background:linear-gradient(180deg,transparent,rgba(170,110,255,.16) 45%,rgba(120,60,220,.10) 55%,transparent);animation:dwfxW 6.5s ease-in-out infinite}
