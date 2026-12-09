@@ -96,9 +96,9 @@ function celSfx(k){
     return _sfx.call(this, n, o); }; }
 
 /* Passiv-/Glossartext: Cleanse und Schutz kippen im Wrath */
-(() => { const add = ' In Wrath, Cleanse removes buffs from the enemy instead and protective effects (damage reduction, protection, prevention) turn against it. Block stays the same.';
-  for(const g of GLOSS_STATUS) if(g[1] === 'Wrath (Celestial Mage)') g[2] = g[2].replace(' Cleanse and Block stay the same.', add);
-  try { for(const sp of SPECS.mage) if(sp.id === 'celestial') sp.passive = sp.passive.replace(' Cleanse and Block stay the same.', add); } catch(e){} })();
+(() => { const core = 'your cards hit the enemies with their inverted effect: heals deal damage, cleansing removes buffs, protection becomes a curse. Block stays the same. Deals +50% damage while in Wrath (not percentage heals). Heal over time counts once per hero each turn.';
+  for(const g of GLOSS_STATUS) if(g[1] === 'Wrath (Celestial Mage)') g[2] = 'After 3 healing effects in one turn (Fractured Halo can change this) the Celestial Mage enters Wrath for the rest of the turn: ' + core + ' Some cards reset the Wrath counter (the healing effects counted toward Wrath).';
+  try { for(const sp of SPECS.mage) if(sp.id === 'celestial') sp.passive = 'When you trigger 3 healing effects in one turn, you enter <b>Wrath</b> for the rest of the turn: ' + core; } catch(e){} })();
 
 /* ===== Hilfen ===== */
 const CELC = {astralremedy:'cleanse', dawnembrace:'cleanse', astralpurif:'cleanse', lightabsol:'cleanse', cleansingray:'cleanse',
