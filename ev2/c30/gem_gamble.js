@@ -8,7 +8,7 @@
 const GAM_BAND = {3:[50, 150], 4:[65, 165], 5:[80, 180], 6:[100, 200]};
 const GAM = {playId:null, f:1, disp:null, obj:null, force:null, manual:null, pv:{tok:-1, seeds:[]}};
 GEM_TYPES.gamblegem = {name:'Gamble', minTier:3, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' && GEM_COL_1209.gamblegem) || '#e0389c', adj:'Gambling',
-  fx:t => { const b = GAM_BAND[Math.min(6, Math.max(3, t))]; return `Each time the card is played, its Damage, Block and Healing roll ${b[0]}–${b[1]}%`; }};
+  fx:t => { const b = GAM_BAND[Math.min(6, Math.max(3, t))]; return `Each time the card is played, its Damage, Block, Healing, Heal over Time and DoT stacks (Poison, Burn, Bleed) roll ${b[0]}–${b[1]}%`; }};
 try { if(GEM_ORDER.indexOf('gamblegem') < 0) GEM_ORDER.push('gamblegem'); } catch(e){}
 try { if(PRISM_TYPES.indexOf('gamblegem') < 0) PRISM_TYPES.push('gamblegem'); } catch(e){}
 try { if(typeof PD !== 'undefined' && !PD.gamblegem){ console.warn('Gamble: Eintrag fehlt in prismdeck.js'); } } catch(e){}
@@ -16,7 +16,8 @@ try { if(typeof PD !== 'undefined' && !PD.gamblegem){ console.warn('Gamble: Eint
 const gamGem = c => { let b = null; for(const g of (c && c.gems) || []) if(g && !g.rune && g.type === 'gamblegem' && (!b || g.tier > b.tier)) b = g; return b; };
 const gamBand = c => { const g = gamGem(c); return g ? GAM_BAND[Math.min(6, Math.max(3, g.tier))] : null; };
 const gamHas = s => !!(s && s.gamRng);
-const gamCopies = h => Math.min(3, (h && h.status && h.status.pdgamblegem) || 0);
+// Deckeffekt zaehlt die Prismatic-Gamble-Karten live im Deck (auch die Karte selbst, Vanish/Exhaust ändern h.deck nicht), Status pdgamblegem nur als Reserve
+const gamCopies = h => Math.min(3, Math.max((h && h.status && h.status.pdgamblegem) || 0, (h && typeof pdCopies === 'function') ? pdCopies(h, 'gamblegem') : 0));
 // Wurf: u^k mit k = 1/m - 1 verschiebt den Mittelwert des Anteils von 0,5 auf m = 0,5 + 0,1 * Kopien (= +10 Prozentpunkte je Kopie bei Breite 100), Grenzen bleiben
 const gamFrac = (n, u) => { const m = 0.5 + 0.1 * Math.min(3, n || 0); return n > 0 ? Math.pow(u, 1 / m - 1) : u; };
 const gamRoll = (h, band) => { const u = rng(); return (band[0] + (band[1] - band[0]) * gamFrac(gamCopies(h), u)) / 100; };
@@ -32,6 +33,7 @@ const GAM_SC = v => v > 0 ? Math.max(1, Math.round(v)) : v;
       if(f != null){
         for(const k of ['dmg', 'dmgMin', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll']) if(s[k] > 0) s[k] = GAM_SC(s[k] * f);
         if(s.backstab) s.backstab = s.backstab.map(v => GAM_SC(v * f));
+        gm3Scale(s, f);                                                  // HoT und DoT-Stapel (gem_bp.js)
         if(s.dmgMax && s.dmgMin > s.dmgMax) s.dmgMin = s.dmgMax;
       } } } } catch(e){ console.error(e); }
     return s; }; }
@@ -67,7 +69,7 @@ const GAM_TOK = /<b(?: class="[^"]*")?>(\d+(?:–\d+)?)<\/b>/g;
 { const st = document.createElement('style'); st.textContent = '.cdesc .gamr,.gamr{color:#ff8ad2;text-shadow:0 0 4px #7a1050}'; document.head.appendChild(st); }
 
 /* Hover-Begriff + Glossar */
-GLOSS_STATUS.push(['pdGambleIcon', 'Gamble', 'Gem effect. Each time the card is played, its Damage, Block and Healing are scaled by one random roll shared by all hits. Rare 50–150%, Epic 65–165%, Legendary 80–180%, Prismatic 100–200%. The card, the damage preview and the heal preview show the range.']);
+GLOSS_STATUS.push(['pdGambleIcon', 'Gamble', 'Gem effect. Each time the card is played, its Damage, Block, Healing, Heal over Time and DoT stacks (Poison, Burn, Bleed) are scaled by one random roll shared by all hits. Rare 50–150%, Epic 65–165%, Legendary 80–180%, Prismatic 100–200%. The card, the damage preview and the heal preview show the range.']);
 try { KW_TERMS['Gamble'] = ['Gamble']; KW_SCAN = null; } catch(e){}
 { const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
     try { if(c && gamGem(c)){ const g = GLOSS_STATUS.find(x => x[1] === 'Gamble'); if(g && !r.some(x => x && x[1] === 'Gamble')) r.unshift(g); } } catch(e){}
@@ -78,7 +80,7 @@ document.addEventListener('DOMContentLoaded', () => { try { if(!SVG.pdGambleIcon
 { const _cs = canSocket; canSocket = function(c, g){ const r = _cs.apply(this, arguments);
     if(r || !c || !g || g.rune || g.type !== 'gamblegem') return r;
     try { if((c.gems || []).some(x => x !== g && x.type === 'gamblegem')) return 'Already has Gamble';
-      const s = stats({...c, gems:[]}); if(!(s.dmg > 0 || s.dmgMin > 0 || s.block > 0 || s.blockAll > 0 || s.heal > 0 || s.healAll > 0)) return 'No Damage, Block or Heal on this card'; } catch(e){}
+      const s = stats({...c, gems:[]}); if(!(s.dmg > 0 || s.dmgMin > 0 || s.dmgMax > 0 || gm3Kinds(s, true).length)) return 'No Damage, Block, Heal, HoT or DoT on this card'; } catch(e){}
     return r; }; }
 
 /* Vorschau: erste zwei Seeds erzwingen Untergrenze/Obergrenze */

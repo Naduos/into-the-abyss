@@ -5,10 +5,10 @@
    Prismatic-Deckeffekt: die erste Karte jedes Zuges bekommt +10 % pro Kopie (max. 3), nur Schaden/Block/Heilung. */
 const gm3OpPct = t => ({3:15, 4:25, 5:35, 6:50})[t] || 0;
 GEM_TYPES.openergem = {name:'Opener', minTier:3, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' ? GEM_COL_1209.openergem : '#34c46a'), adj:'Opening',
-  fx:t => `If this is the first card you play each turn: +${gm3OpPct(t)}% damage, Block and Heal (no such values: draw 1 card)`};
+  fx:t => `If this is the first card you play each turn: +${gm3OpPct(t)}% damage, Block, Heal, Heal over Time and DoT stacks (Poison, Burn, Bleed), or draw 1 card if the card has none of these`};
 if(!GEM_ORDER.includes('openergem')) GEM_ORDER.push('openergem');
 try { PUNCH_DEAD_GEMS.openergem = 'Never played: Opener does nothing'; } catch(e){}
-gm3Pd('openergem', 'Opener', n => `The first card you play each turn gets +${10 * n}% effect (damage, Block, Heal)`);
+gm3Pd('openergem', 'Opener', n => `The first card you play each turn gets +${10 * n}% effect (damage, Block, Heal, HoT, DoT)`);
 
 /* ist c gerade (oder gleich) die erste Karte des Zuges? */
 function gm3IsFirst(c, h){
@@ -43,5 +43,5 @@ function gm3IsFirst(c, h){
     const nm = gm3List(gm3Names(s));
     L.push(cnd(on, has ? `Opener: +${pct}% ${nm || 'effect'}.` : `Opener: draw ${og.length} card${og.length > 1 ? 's' : ''}.`));
   }; }
-GLOSS_STATUS.push(['pdOpenerIcon', 'Opener', 'Applies only if the card is the first one you play this turn. Opener gems: bonus to damage, Block and Heal, or a card draw if the card has none. Shown on the card only while it applies.']);
+GLOSS_STATUS.push(['pdOpenerIcon', 'Opener', 'Applies only if the card is the first one you play this turn. Opener gems: bonus to damage, Block, Heal, Heal over Time and DoT stacks, or a card draw if the card has none. Shown on the card only while it applies.']);
 try { KW_SCAN = null; } catch(e){}
