@@ -297,14 +297,16 @@ document.addEventListener('keydown', ev => { try {
       /* Karten auf Sockeln, Seltenheit als Schein und Schriftzug */
       /* verdeckte Belohnung (Kartenruecken): Seltenheit erst nach dem Aufdecken zeigen */
       const rar = (w, i) => { const key = p.cards[i], rr = key && CARDS[key] ? CARDS[key].rarity : 'common', R = RARITY[rr] || RARITY.common, hid = w.classList.contains('cb-covered');
-        w.style.setProperty('--rc', hid ? '#6a5a7a' : R.color); const rn = w.querySelector('.tpl-rar'); if(rn) rn.textContent = hid ? '?' : R.name;
+        w.style.setProperty('--rc', hid ? '#6a5a7a' : R.color); const rn = w.querySelector('.tpl-rar .tpl-rn'); if(rn) rn.textContent = hid ? '?' : R.name;
         const g = w.querySelector('.tpl-pg'); if(g && !hid && g._hid){ g._hid = 0; g.style.animationDelay = '0ms'; g.style.animation = 'none'; void g.offsetWidth; g.style.animation = ''; } if(g && hid) g._hid = 1; };
       [...box.children].forEach((w, i) => {
         w.classList.add('tpl-ped'); w.style.animationDelay = (120 + i * 110) + 'ms';
         if(!w.querySelector('.tpl-ps')){ w.insertAdjacentHTML('beforeend', '<i class="tpl-pg"></i>');
           const lab = w.querySelector('.rlabel'); const ps = document.createElement('i'); ps.className = 'tpl-ps';
-          const rn = document.createElement('div'); rn.className = 'tpl-rar';
-          if(lab) w.insertBefore(ps, lab); else w.appendChild(ps); ps.after(rn); }
+          const rn = document.createElement('div'); rn.className = 'tpl-rar'; rn.innerHTML = '<span class="tpl-rn"></span>';
+          /* Foil hinter die Seltenheit in dieselbe Zeile, damit die Karte nicht hoeher steht */
+          const ft = lab && lab.querySelector('.foiltxt'); if(ft){ rn.appendChild(document.createTextNode(' ')); rn.appendChild(ft); lab.remove(); }
+          if(lab && lab.isConnected) w.insertBefore(ps, lab); else w.appendChild(ps); ps.after(rn); }
         const g = w.querySelector('.tpl-pg'); if(g) g.style.animationDelay = (420 + i * 110) + 'ms';
         rar(w, i); if(w.classList.contains('cb-covered')) new MutationObserver((ms, ob) => { rar(w, i); if(!w.classList.contains('cb-covered')) ob.disconnect(); }).observe(w, {attributes:true, attributeFilter:['class']}); });
       const sk = document.getElementById('ovBtn'); if(sk && sk.classList.contains('skip') && !sk.querySelector('.tpl-ico')){

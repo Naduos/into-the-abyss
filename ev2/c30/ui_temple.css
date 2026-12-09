@@ -203,6 +203,8 @@ html body .tpl-rew .reward{margin:8px 0 0;gap:34px;align-items:flex-end}
 @keyframes tplPg{0%{opacity:0;transform:scale(.6)}45%{opacity:.75;transform:scale(1.12)}100%{opacity:.4;transform:none}}
 .tpl-ped .tpl-ps{position:relative;width:150px;height:24px;margin-top:-4px;border-radius:50%;border:2px solid #0a0614;background:radial-gradient(ellipse at 50% 30%,#4a3e5c,#1a1424 70%);box-shadow:0 4px 0 #0a0614;pointer-events:none}
 .tpl-ped .tpl-rar{margin-top:7px;font:700 10.5px Georgia,serif;letter-spacing:2px;text-transform:uppercase;color:var(--rc)}
+.tpl-ped .tpl-rar .foiltxt{letter-spacing:2px}
+.reward .cb-covered .tpl-rar .foiltxt{display:none}
 .tpl-ped>.card,.tpl-ped>*:first-child{position:relative;z-index:1}
 .tpl-rew .reward>div.tpl-ped{animation:tplRise .5s cubic-bezier(.2,.9,.3,1) both}
 @keyframes tplRise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
