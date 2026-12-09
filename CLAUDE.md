@@ -68,6 +68,7 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 16. Jedes Event: Startbildschirm mit Szenenbild, Geschichte (2 Absätze), Optionen als bebilderte Karten. HP-Verlust-Text: „Take damage equal to X% of your max HP“. Jede Option bekommt eine kurze, saubere Auswahl-Animation (0,7–1,8 s, Rezept in `ev2/c30/evoptfx.js`, eigener leiser Klang), Hover auf den Optionskarten gilt automatisch.
 17. Abstimmungen: der Host darf keine Stimme überspringen.
 17b. **Elites und Bosse (auch Event-Gegner, auch künftige):** klares Gimmick/Besonderheit, deutlich anders als normale Gegner (sichtbar an Absicht/Status/Optik, mit Gegenspiel, koop-tauglich). Überarbeitungen machen Kämpfe weder leichter noch viel schwerer (Sim vorher/nachher, ±10 %). Optik aller Gegner im Stil der Helden-Avatare/Kartenbilder (flach, kräftige Farben, dunkle Kontur, sehr dezenter Glanz), Gimmick optisch erkennbar. Pro Gegner vorher/nachher zur Freigabe zeigen. Gesichter: die Nase sitzt mittig zwischen den Augen (Nasenwurzel auf Augenhöhe, Vorbild Poacher) – gilt für alle neuen und überarbeiteten Gegnerbilder.
+17c. **Banner (08.12.):** Text-Banner nur noch bei Bossen (Intro), Runden-Banner und Biom-Intro. Keine Banner bei Elites, Event-Elites und vor Event-Kämpfen (`ev2/c30/elitebanner.js`); Infos stattdessen über Statussymbol/Absicht/Tooltip.
 
 **Veröffentlichen**
 18. `tools/release.sh` **nur auf ausdrückliche Ansage** des Nutzers. Version ab 07.12. 0.7.x hochzählen (ohne `LABEL`; 0.7 einmalig mit LABEL=0.7). Spieler sehen nie die Build-Nummer.
