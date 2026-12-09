@@ -388,6 +388,9 @@ function tplViewerDeco(){
       g.innerHTML = ''; if(tabs) g.appendChild(tabs); g.appendChild(cols);
       if(gold){ const gt = gold.querySelector('.goldtxt'); if(gt){ const tn = [...gt.childNodes].find(x => x.nodeType === 3 && /Gold/.test(x.textContent)); if(tn){ const m = /(\d+)/.exec(tn.textContent); tn.textContent = m ? m[1] : tn.textContent; gt.insertAdjacentHTML('beforeend', '<span class="tpl-gl">Gold</span>'); } }
         cols.querySelector('.tpl-purse').appendChild(gold); }
+      { const pu = cols.querySelector('.tpl-purse'), mx = Math.max(1, h.maxHp | 0), hp = h.dead ? 0 : Math.max(0, Math.min(mx, Math.ceil(h.hp))), pc = Math.round(hp / mx * 100);
+        pu.insertAdjacentHTML('beforeend', `<div class="tpl-hp${h.dead ? ' dead' : pc <= 30 ? ' low' : ''}"><span class="tpl-hpl">Health</span><div class="tpl-hpb"><i style="width:${pc}%"></i><b>${h.dead ? 'Fallen' : hp + ' / ' + mx}</b></div></div>`); }
+      if(tabs) tabs.querySelectorAll('.inv-tab').forEach(b => { const x = S.heroes[b.dataset.id]; if(!x || b.querySelector('.tpl-tabhp')) return; b.insertAdjacentHTML('beforeend', `<small class="tpl-tabhp${x.dead ? ' dead' : ''}">${x.dead ? 'Fallen' : Math.max(0, Math.ceil(x.hp)) + '/' + x.maxHp}</small>`); });
       const gb = cols.querySelector('.tpl-gems');
       if(gems.length) gems.forEach(x => gb.appendChild(x));
       else gb.innerHTML = `<div class="tpl-tray">${'<i></i>'.repeat(8)}</div>`;
