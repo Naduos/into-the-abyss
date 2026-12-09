@@ -61,14 +61,14 @@ function gm3Pd(k, nm, t){   // Symbol aus gem_icons_1209.js (GEM_PDICON_1209), s
 }
 
 GEM_TYPES.bloodpactgem = {name:'Blood Pact', minTier:2, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' ? GEM_COL_1209.bloodpactgem : '#8c1438'), adj:'Pacted',
-  fx:t => `Lose ${GM3_BP_HP} HP when played. Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) of the card +${gm3BpPct(t)}%, not direct damage`};
+  fx:t => `Lose ${GM3_BP_HP} HP when played. Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) of the card +${gm3BpPct(t)}%`};
 if(!GEM_ORDER.includes('bloodpactgem')) GEM_ORDER.push('bloodpactgem');
 
 /* nur Karten, die IN IHREM AKTUELLEN Zustand (nicht erst nach dem Upgrade) Block, Heilung, HoT oder DoT-Stapel haben (Regel 13: nie ein Edelstein ohne Wirkung) */
-function gm3HasBH(c){ try { const s0 = stats({...c, gems:[]}); return gm3Boost(s0, 100, false); } catch(e){ return false; } }
+function gm3HasBH(c){ try { const s0 = stats({...c, gems:[]}); return gm3Boost(s0, 100, true); } catch(e){ return false; } }
 { const _cs = canSocket; canSocket = function(c, g){
     const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || g.type !== 'bloodpactgem') return r;
-    return gm3HasBH(c) ? '' : 'Heal, Block, HoT and DoT cards only'; }; }
+    return gm3HasBH(c) ? '' : 'Damage, Heal, Block, HoT and DoT cards only'; }; }
 /* Altbestand/Upgrade-Wechsel: nichts noetig, Sockel wird nur beim Einsetzen geprueft */
 try { if(typeof PUNCH_DEAD_GEMS !== 'undefined') PUNCH_DEAD_GEMS.bloodpactgem = 'Never played: nothing to boost'; } catch(e){}
 
@@ -78,7 +78,7 @@ try { if(typeof PUNCH_DEAD_GEMS !== 'undefined') PUNCH_DEAD_GEMS.bloodpactgem = 
       s = gm3Raw(s, s => {
       let pct = 0;
       for(const g of gm3Gems(c, 'bloodpactgem')){ pct += gm3BpPct(g.tier); s.selfDmg = (s.selfDmg || 0) + GM3_BP_HP; }
-      if(pct) gm3Boost(s, pct, !!s.wrathConv);   // Wrath: Heilung ist schon Schaden und skaliert mit
+      if(pct) gm3Boost(s, pct, true);   // 09.12. (Nutzer): Blood Pact erhoeht auch direkten Schaden
       if(gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdbloodpactgem)){
         const h = gm3Hero(c), n = gm3Deck(h, 'bloodpactgem'); if(n) gm3Boost(s, 10 * n, true); } });
     } } catch(e){ console.error(e); }
@@ -110,7 +110,7 @@ gm3Pd('bloodpactgem', 'Blood Pact', n => `Whenever you play a card, lose ${n} HP
       else if(shown && fix > 0) el.dataset.tip = `You lose ${el.textContent.replace(/\D/g, '')} HP (card cost, Thorns)`; }); } catch(e){} }; }
 
 /* Hover-Begriff + Glossar (Regel 7), wie Gamble */
-GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 5 HP, in return its Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +10%, Rare +15%, Epic +20%, Legendary +25%, Prismatic +30%. Direct damage is not increased.']);
+GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 5 HP, in return its Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +15%, Rare +20%, Epic +25%, Legendary +30%, Prismatic +35%.']);
 try { KW_TERMS['Blood Pact'] = ['Blood Pact']; KW_SCAN = null; } catch(e){}
 { const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
     try { if(c && gm3Gems(c, 'bloodpactgem').length){ const g = GLOSS_STATUS.find(x => x[1] === 'Blood Pact'); if(g && !r.some(x => x && x[1] === 'Blood Pact')) r.unshift(g); } } catch(e){}
