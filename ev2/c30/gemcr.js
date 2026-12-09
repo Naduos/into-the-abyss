@@ -39,7 +39,7 @@ const gcrPurge = (h, cp) => { h.hand = h.hand.filter(y => y !== cp); h.discard =
     const c = h && h.hand ? h.hand[i] : null;
     let n = 0, ex = 0, s0 = null;
     try { if(c && !c.gcrCopy){ s0 = stats(c);
-        if(GCR_REPLAY.has(c.key) && (c.gems || []).some(g => g && !g.rune && g.type === 'cuts')) n = Math.max(0, (s0.repeats || 1) - 1);
+        if((GCR_REPLAY.has(c.key) || (typeof gamGem === 'function' && gamGem(c))) && (c.gems || []).some(g => g && !g.rune && g.type === 'cuts')) n = Math.max(0, (s0.repeats || 1) - 1);
         if((c.key === 'fadeout' || c.key === 'db2_feverbreak') && s0.extra > 0 && target && !target.hero) ex = s0.extra; } } catch(e){ n = 0; ex = 0; }
     if(!n && !ex) return _pci.apply(this, arguments);
     const nb = ex ? withNeighbors(target, ex).filter(x => x !== target && !x.dead) : [];
@@ -61,6 +61,7 @@ const gcrPurge = (h, cp) => { h.hand = h.hand.filter(y => y !== cp); h.discard =
       if(S.phase === 'won' || !alive().length) break;
       const cp = {...snap, id:uid++, tmp:true, gcrCopy:true, whFree:true, follow:false, gems:gems.map(g => ({...g}))};
       h.hand.push(cp); if(!PREVIEW) renderHand();
+      try { if(typeof gamPass === 'function') gamPass(h, cp); } catch(e){}   // Gamble: neuer Wurf je Wiederholung
       const nr = h.c3noRec; h.c3noRec = true; S.c3depth = (S.c3depth || 0) + 1;
       S.gcrStack = true; try { await _pci.call(this, h, h.hand.indexOf(cp), target); } finally { S.gcrStack = false; S.c3depth--; h.c3noRec = nr; gcrPurge(h, cp); }
       if(!PREVIEW) await sleep(220); }

@@ -55,6 +55,13 @@ function gamApply(s, f){
     GAM.playId = c.id; GAM.f = f; if(!PREVIEW) c.gamLast = Math.round(f * 100);
     try { return await _pc.apply(this, arguments); } finally { GAM.playId = pid; GAM.f = pf; } }; }
 
+/* Thousand Cuts + Gamble: gemcr.js spielt jede Wiederholung als eigene Kopie; vor jedem Durchlauf neuer Wurf (rng nur im echten Ablauf, Vorschau: Extremwert/Mittelwert) */
+function gamPass(h, cp){
+  const b = gamBand(cp); if(!b) return;
+  const f = PREVIEW ? (GAM.force ? (GAM.force === 'lo' ? b[0] : b[1]) / 100 : gamMean(h, b)) : gamRoll(h, b);
+  GAM.playId = cp.id; GAM.f = f; if(!PREVIEW) cp.gamLast = Math.round(f * 100);
+}
+
 /* Kartentext: Bereich statt Zahl (Untergrenze/Obergrenze rendern und vergleichen) + Zeile "Gamble: 50–150%." */
 { const _dp = m2DescPost; m2DescPost = function(c, s, d, L){ _dp.apply(this, arguments);
     try { const b = c && gamBand(c); if(b) L.unshift(`Gamble: ${b[0]}–${b[1]}%.`); } catch(e){} }; }

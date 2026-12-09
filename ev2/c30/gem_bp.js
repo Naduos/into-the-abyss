@@ -9,10 +9,10 @@ const gm3Up = (v, pct) => v + Math.max(1, Math.round(v * pct / 100));
 /* Welche Werte der Karte die %-Edelsteine (Blood Pact, Opener, Gamble, Deckeffekte) erhoehen. Generisch ueber Feldlisten statt Karte fuer Karte:
    dmg (nur Opener, Deckeffekte, Gamble), block, heal, hot (Heal over Time, im Wrath = Radiant Burn), poison, burn, bleed (DoT-Stapel, die die Karte verteilt). */
 const GM3_F = {
-  dmg:{top:['dmg'], ax:GEM_FLEX.dmg.fields},
+  dmg:{top:['dmg'], ax:GEM_FLEX.dmg.fields.filter(f => f !== 'hymn')},   // hymn zaehlt als HoT-Tick-Bonus (Art hot), nicht doppelt als Schaden
   block:{top:['block', 'blockAll'], ax:GEM_FLEX.blk.fields},
   heal:{top:['heal', 'healAll'], ax:[]},
-  hot:{top:[], ax:['hot', 'hotPct', 'gemHot', 'deerRegrow']},
+  hot:{top:[], ax:['hot', 'hotPct', 'gemHot', 'deerRegrow', 'hymn', 'constelV']},   // hymn/constelV: "heilt X mehr" auf HoT-Ticks (Wrath: Radiant-Burn-Tick)
   poison:{top:['poison', 'poisonAll'], ax:['pPoison', 'spRandP', 'neuroP', 'venomOthers', 'spiderP', 'spiderHitP', 'spiderAll']},   // spider*: Zusatz-Poison im Spider Spirit (spiritcards.js)
   burn:{top:['burn', 'burnAll'], ax:['armBurn']},
   bleed:{top:[], ax:[], kx:['bleed', 'lo50Bleed']}};     // lo50Bleed: Bonus-Bleed unter 50 % HP (Bloodletter)
