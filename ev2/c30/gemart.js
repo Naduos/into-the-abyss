@@ -126,10 +126,9 @@ const GEMART = (() => {
     return `<g transform="${Z[i]}"><g opacity="${o}" transform="translate(8 9.5) scale(${s}) translate(-8 -9.5)">${f(t || 2)}</g></g>`;
   }).join('');
   const html = gems => {
-    const seen = new Map();
-    for(const g of gems || []){ if(!g || g.rune || !g.type) continue; seen.set(g.type, Math.max(seen.get(g.type) || 0, g.tier || 2)); }
-    if(!seen.size) return '';
-    const inner = svgFor([...seen].slice(0, 5));
+    const pk = GEMNAMES.pick(gems);   // dieselben 2 Gems wie im Kartennamen
+    if(!pk.length) return '';
+    const inner = svgFor(pk);
     return `<svg class="gax l" viewBox="0 0 46 40" width="46" height="40">${inner}</svg><svg class="gax r" viewBox="0 0 46 40" width="46" height="40">${inner}</svg>`;
   };
   return {M, html};
