@@ -67,3 +67,6 @@
 #achWin .cbm-m .cbm-q{position:absolute;left:-6.5px;bottom:13px;width:13px;height:20px;border-radius:2px;border:1px solid #5a4e70;background:#1a1228;color:#7d7096;font:800 10px/18px Cinzel,serif;text-align:center}
 .cbu-q{width:74px;height:113px;border-radius:8%/5.2%;background:linear-gradient(160deg,#2a2040,#120c1c);border:2px dashed #4a3e60;box-sizing:border-box}
 .cbu-tile.soon{border-style:dashed;cursor:default}
+
+#achWin .cbm-m .cback,#achWin .cbm-m .cbm-q,#achWin .cbm-m .cback *{pointer-events:auto;cursor:help}
+#achWin .cbm-m .cback *{pointer-events:none}

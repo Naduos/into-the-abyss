@@ -127,7 +127,7 @@ function cbuMarks(){
   CARD_BACK_SOON.forEach(o => { if(!L.some(x => x.pct === o.pct)) L.push({pct:o.pct, b:null}); });
   L.forEach(({pct, b}) => { const m = document.createElement('i'); m.className = 'cbm-m' + (pc >= pct - 1e-9 ? ' on' : '') + (b ? '' : ' soon'); m.style.left = pct + '%';
     m.title = pct + '%: ' + (b ? CARD_BACKS[b].name : 'Coming soon');
-    if(b){ m.appendChild(cardBackEl(13, {id:b, still:pc < pct})); } else m.insertAdjacentHTML('beforeend', '<span class="cbm-q">?</span>');
+    if(b){ const cb = cardBackEl(13, {id:b, still:pc < pct}); cb.title = m.title; m.appendChild(cb); } else m.insertAdjacentHTML('beforeend', '<span class="cbm-q" title="' + m.title + '">?</span>');
     m.insertAdjacentHTML('beforeend', '<s></s>'); wr.appendChild(m); });
 }
 function cbuBtn(){
