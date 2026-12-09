@@ -398,3 +398,48 @@ function cbCoverReward(h, p, st){
   });
   updBtn();
 }
+
+/* ---------- Abstimmungen: kleine Kartenruecken des Spielers mit Anfangsbuchstaben statt Kreis (alle .vpip) ----------
+   Koop: jeder Spieler meldet seinen Ruecken einmal (Gast -> Host 'cbk', Host verteilt in den Lobby-Daten 'backs'). Nur Anzeige, nicht im Spielzustand. */
+NET.backsIn = NET.backsIn || {};
+const cbSlotBack = sl => { const me = typeof myRole === 'function' ? myRole() : 'host'; const id = sl === me ? cardBackId : (NET.backs || {})[sl]; return CARD_BACKS[id] ? id : 'abyss'; };
+{ const _ld = lobbyData; lobbyData = function(){ const r = _ld.apply(this, arguments); try { if(CARDBACK_ON) r.backs = Object.assign({}, NET.backsIn, {host:cardBackId}); } catch(e){} return r; }; }
+let cbNetG = null, cbSentAt = 0;
+{ const _li = listen; listen = function(topic, fn){ const r = _li.apply(this, arguments);
+  try { if(NET.g && NET.g !== cbNetG){ cbNetG = NET.g;
+    NET.g.on('cbk', msg => { if(msg.sameTab || !CARDBACK_ON || !msg.data || !CARD_BACKS[msg.data.back]) return;           // Host: Ruecken eines Gastes
+      const g = Object.values(NET.guests || {}).find(x => x.me && x.me === msg.data.me); if(!g || !g.slot) return;
+      if(NET.backsIn[g.slot] !== msg.data.back){ NET.backsIn[g.slot] = msg.data.back; NET.backs = Object.assign({}, NET.backs, {[g.slot]:msg.data.back}); try { sendLobby(); } catch(e){} } });
+    NET.g.on('lobby', msg => { if(msg.sameTab || !CARDBACK_ON || !msg.data) return;                                           // Gast: alle Ruecken + eigenen melden
+      if(msg.data.backs) NET.backs = Object.assign({}, msg.data.backs);
+      const sl = msg.data.tokens && msg.data.tokens[NET.me], now = performance.now();
+      if(sl && (NET.backs || {})[sl] !== cardBackId && now - cbSentAt > 2000){ cbSentAt = now; NET.g.emit('cbk', {me:NET.me, back:cardBackId}).catch(() => {}); } });
+  } } catch(e){ console.warn('cardback net', e); }
+  return r; }; }
+function cbVotePips(root){
+  const slots = (() => { try { return playerSlots(); } catch(e){ return ['host']; } })();
+  (root || document).querySelectorAll('.vpip:not([data-cb])').forEach(el => {
+    const t = el.title || '', vc = (el.style.getPropertyValue('--vc') || '').trim().toLowerCase();
+    const cand = slots.filter(sl => t === pName(sl) || t.startsWith(pName(sl) + ' '));
+    const sl = cand.find(s => { try { return voteColor(s).toLowerCase() === vc; } catch(e){ return false; } }) || cand[0];
+    if(!sl) return;
+    const letter = (el.textContent || '?').trim().charAt(0) || '?';
+    const par = el.parentNode, sib = par ? [...par.children].filter(x => x.classList.contains('vpip')) : [el], i = sib.indexOf(el), n = sib.length;
+    el.dataset.cb = sl; el.textContent = '';
+    const b = cardBackEl(0, {id:cbSlotBack(sl), still:true}); b.classList.add('cbv-back'); el.appendChild(b);
+    const p = document.createElement('span'); p.className = 'cbv-l'; p.textContent = letter; el.appendChild(p);
+    el.style.setProperty('--cbr', ((i - (n - 1) / 2) * 7).toFixed(1) + 'deg');
+  });
+}
+(() => { const st = document.createElement('style'); st.textContent = `
+.vpip[data-cb]{width:25px!important;height:38px!important;border-radius:3px;background:none!important;box-shadow:none!important;-webkit-text-stroke:0;text-shadow:none;position:relative;display:block;transform:rotate(var(--cbr,0deg));transform-origin:50% 90%;margin:0 -1px;flex:none}
+.vpip[data-cb] .cbv-back{position:absolute;inset:0;width:100%;height:100%;border-radius:3px;box-shadow:0 0 0 1.5px #0b0612,0 3px 6px rgba(0,0,0,.6),0 0 8px var(--vc)}
+.vpip[data-cb]>.cbv-l{position:absolute!important;left:50%!important;top:auto!important;bottom:-6px!important;transform:translateX(-50%) rotate(calc(-1 * var(--cbr,0deg)))!important;min-width:18px;height:18px;padding:0 3px!important;margin:0!important;box-sizing:border-box;border-radius:9px;background:#140e1e!important;border:1.5px solid var(--vc);display:grid!important;place-items:center;font:800 11px/1 Inter,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:#fff!important;-webkit-text-stroke:0!important;text-shadow:none!important;box-shadow:0 1px 3px rgba(0,0,0,.7)}
+.door-votes:has(.vpip[data-cb]){top:-12px;gap:4px}
+.ev2-top:has(.vpip[data-cb]){top:-30px;gap:4px}
+.ev2-bpips:has(.vpip[data-cb]){gap:2px}.ev2-bpips .vpip[data-cb]{width:16px!important;height:25px!important}.ev2-bpips .vpip[data-cb]>.cbv-l{min-width:13px;height:13px;font-size:8px;bottom:-4px}
+`; document.head.appendChild(st);
+  const go = () => { if(!document.body) return setTimeout(go, 50);
+    new MutationObserver(() => { if(!CARDBACK_ON) return; try { if(inCombat()) return; } catch(e){} if(document.querySelector('.vpip:not([data-cb])')) try { cbVotePips(); } catch(e){ console.warn('cardback vote', e); } })
+      .observe(document.body, {childList:true, subtree:true}); };
+  go(); })();
