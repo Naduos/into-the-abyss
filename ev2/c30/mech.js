@@ -1095,7 +1095,7 @@ try { STATUS_LABEL.regrowHeal = 'Regrowth'; RADIUS_NO_KEYS.add('regrowHeal'); } 
    Beschwören, die Seite schrumpfte und der Beschwörer rutschte nach hinten). Rein optisch, kein Spielzustand. */
 const c3IsGone = el => el.classList.contains('dead') || el.classList.contains('fled');
 function c3FitLoop(ms){ const t1 = performance.now() + ms; const tick = () => { try { fitEnemySide(); } catch(e){} if(performance.now() < t1) requestAnimationFrame(tick); }; requestAnimationFrame(tick); }
-function c3Collapse(el){
+function c3Collapse(el, delay){
   const side = el.parentElement; if(!side || side.id !== 'enemySide' || el._c3col || el.classList.contains('c3gone')) return;
   el._c3col = setTimeout(() => {
     el._c3col = 0;
@@ -1106,7 +1106,7 @@ function c3Collapse(el){
     const a = el.animate([{width:w + 'px', minWidth:'0px', marginRight:'0px'}, {width:'0px', minWidth:'0px', marginRight:-gap + 'px'}], {duration:D, easing:'cubic-bezier(.4,0,.2,1)', fill:'forwards'});
     el._c3anim = a; c3FitLoop(D + 60);
     a.finished.then(() => { if(el._c3anim !== a) return; el._c3anim = null; if(c3IsGone(el)) el.classList.add('c3gone'); a.cancel(); try { fitEnemySide(); } catch(e){} }, () => {});
-  }, 700);                                                                 // .dead/.fled blenden in 0,6 s aus
+  }, delay == null ? 700 : delay);                                                                 // .dead/.fled blenden in 0,6 s aus
 }
 function c3Restore(el){
   if(el._c3col){ clearTimeout(el._c3col); el._c3col = 0; }

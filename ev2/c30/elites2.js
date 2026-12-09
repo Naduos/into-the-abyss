@@ -418,6 +418,11 @@ function mdSync(){ if(PREVIEW) return; try {
 } catch(x){} }
 const doShimmer = async e => {
   const olds = S.enemies.filter(o => o.mirage && !o.dead); olds.forEach(m => { m.hp = 0; killEnemy(m); });
+  /* Nutzer 10.12.: erst alte Mirages ganz weg (Reihe schliesst sich), dann neue hin, damit die Reihe nicht kurz auf 7 Einheiten schrumpft (nur Darstellung) */
+  if(!PREVIEW && !FASTFWD && olds.length && !document.hidden){ try {
+    const els = olds.map(m => m.el).filter(Boolean); els.forEach(el => { el.classList.add('dead'); try { c3Collapse(el, 120); } catch(x){} });
+    const t0 = performance.now(); while(performance.now() - t0 < 1400 && els.some(el => el.isConnected && !el.classList.contains('c3gone'))) await sleep(40);
+  } catch(x){} }
   const n = Math.min(1 + Math.floor(NH() / 2) + (hardOn() ? 1 : 0), Math.max(0, MAX_ENEMIES - alive().length));
   for(let k = 0; k < n; k++){ const m = makeEnemy(MIRAGE_T, e.mult, {elite:true}); m.mirage = true; m.hp = m.maxHp = e.hp; m.summoner = null; addUnit(m, e); }
   const grp = S.enemies.filter(x => x.elk === 'miragedjinn' && !x.dead), slots = grp.map(x => S.enemies.indexOf(x)), sh = shuffle(grp.slice());
