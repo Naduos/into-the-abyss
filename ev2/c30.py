@@ -57,6 +57,7 @@ _files += ['guardtip.js']   # 08.12.: Guard max 50 % in Tooltip/Keyword
 _files += ['blinkstrike.js']   # 08.12.: Blink Strike Assassinate + Kopie bei Kill
 _files += [f for f in ['ev_scene_0812.js', 'ev_art_0812.js', 'ev_0812.js'] if _os.path.exists(_D + f)]   # 08.12.: Events Fairy Ring, Sleepless Bell (+ Bell Warden), Glass Storm; Art-Datei vor der Logik
 _files += ['ev_optart_1208.js']   # 08.12.: Options-Bilder der aelteren Events neu (Grafiker), Liste tools/evoptart_2026-12-08.md
+_files.insert(0, 'art_0912.js')   # 09.12.: Kartenbilder Lucid Nightmare, Harvest of Dawn, Eclipse (Grafiker); ganz vorn, damit CARD_ART vor den Karten steht
 _files += ['evoptfx.js']   # 08.12.: Auswahl-Animationen aller Event-Optionen + Hover auf Optionskarten (Grafiker), Liste tools/evoptanim_2026-12-08.md
 _files += ['hardart.js']   # 07.12.: Hart-Modus Grafik: HARD_ICON (16 Passiv-Symbole), Bleed-Debuff-Animation + Klang auf Helden; vor hardmode.js
 _files += ['dbfaudit.js']   # 08.12.: Debuff-Audit Regel 12: fehlende DBF_FX/Klaenge (Shaken, Fearful, Taunted, Shutdown, c3-Debuffs), Gegner-Debuffs auf Helden mit Animation + Klang
