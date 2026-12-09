@@ -85,6 +85,7 @@ _js += '\n' + open(_D + 'ach_icons_1.js').read()   # 08.12.: Achievement-Symbole
 _js += '\n' + open(_D + 'achievements.js').read()   # 08.12.: Achievements: System-Kern (ACH_DEFS noch leer), Hauptmenue-Knopf, Galerie, Einblendung; nur beobachtend
 _js += '\n' + open(_D + 'ach_defs_core.js').read()   # 08.12.: Achievements Nr. 1-61 (Definitionen + Beobachter)
 _js += '\n' + open(_D + 'ach_defs_spec.js').read()   # 08.12.: Achievements Nr. 62-110 (Klassen + Geheime, Agent B)
+_js += '\n' + open(_D + 'wrathfx.js').read()   # 09.12.: Celestial im Wrath: Handkarten mit Wrath-Wirkung gluehen (Glut-Korona am Rand, Funken), Erkennung per Textvergleich
 _js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
 _js += '\n' + open(_D + 'enamefit.js').read()   # 08.12.: lange Gegnernamen einzeilig, Schrift passt sich an (kein Hochrutschen der Figur)
 _js += '\n' + open(_D + 'ach_icons_2.js').read()   # 08.12.: Achievement-Symbole Nr. 56-110 (ACH_ICONS, Elites Rest, Subclasses, Secret; Generator /tmp/achicons2/gen.py)
