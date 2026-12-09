@@ -120,9 +120,9 @@ const GEMART = (() => {
       + `<rect x="4.4" y="4.6" width="7" height="10" rx="1.2" fill="#c8a8ff" fill-opacity=".55" stroke="${K}" stroke-opacity=".75" stroke-width=".8"/>`
       + `<rect x="8" y="1.6" width="7" height="10" rx="1.2" fill="#a45ae8" ${SW}/>` + star4(11.5, 6.6, 2, '#f0e4ff'),
     bulwarkgem: t => p('M1 18.6V6.4H3.8V3.4H6.6V6.4H9.4V3.4H12.2V6.4H15V18.6Z', '#c8ccd8') + `<path d="M1.4 10.6H14.6M1.4 14.6H14.6M5.4 6.4V10.6M11 6.4V10.6M3.4 10.6V14.6M8.2 10.6V14.6M13 10.6V14.6M5.6 14.6V18.2M10.8 14.6V18.2" fill="none" stroke="#7a8296" stroke-width=".55"/>` + hl('M1.8 7.4V9.6'),
-    wardinggem: t => `<g transform="rotate(-14 4.6 12.6)"><rect x="1.4" y="8.4" width="6.4" height="8.6" rx="1.6" fill="#8a7aa0" ${SW}/>${ln('M4.6 10V15.6M4.6 12.4L2.8 10.4M4.6 12.4L6.4 10.4', '#ffe9a8', .8)}</g>`
-      + `<g transform="rotate(16 11.6 5.4)"><rect x="8.8" y="1.6" width="5.6" height="7.6" rx="1.4" fill="#9a8ab0" ${SW}/>${ln('M10.4 3.4L12.8 5.4L10.4 7.4', '#e8d8ff', .7)}</g>`
-      + dot(13.4, 13.4, .8, '#e8d8ff') + dot(1.6, 4, .6, '#ffe9a8') + star4(13, 17, 1.4, '#f2e8ff'),
+    wardinggem: t => `<g transform="rotate(-10 4.6 12.4)"><rect x=".4" y="5.8" width="8.4" height="12.6" rx="2" fill="#7a6a94" ${SW}/>${ln('M4.6 8V16.4M4.6 11.6L2 8.8M4.6 11.6L7.2 8.8', '#ffe9a8', 1.1)}</g>`
+      + `<g transform="rotate(12 11.8 6)"><rect x="8.2" y=".4" width="7.4" height="10.8" rx="1.8" fill="#8a7aa8" ${SW}/>${ln('M10.4 2.8V8.8M10.4 3.6L13.4 5.8L10.4 8', '#e8d8ff', 1)}</g>`
+      + hl('M1.6 7.6V10.4') + star4(13.2, 15.4, 2, '#f2e8ff') + dot(11.4, 18.4, .7, '#ffe9a8'),
     secondwindgem: t => ln('M1.6 13.4Q.8 3.6 8.6 3Q14.4 3 14.6 8.6', '#c8fff0', 1.2) + ln('M14.4 12.4Q13.6 17.6 7.6 17.8', '#c8fff0', .9) + ln('M.6 17H4', '#c8fff0', .7)
       + p('M8 15C3.6 11.8 3.6 8.4 5.6 7.8Q7 7.4 8 9Q9 7.4 10.4 7.8C12.4 8.4 12.4 11.8 8 15Z', '#ff3a5a') + hl('M5.6 9.4Q6 8.6 6.8 8.6'),
     stoneskingem: t => p('M1 2.4L7 .8L8.4 5.8L2.6 7.6Z', '#c8b490') + p('M9.4 1.6L15 3L13.8 8.4L9.6 6.6Z', '#b49c74') + p('M1.6 9.2L7.6 7.6L8.6 13.2L3.2 14.8Z', '#b49c74')

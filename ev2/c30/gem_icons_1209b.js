@@ -8,7 +8,8 @@
      SVG.pdOvertureIcon, pdEchoIcon, pdBulwarkIcon, pdWardingIcon, pdSecondWindIcon, pdStoneskinIcon (gesperrte Prismatic-Deckeffekte).
    Nutzung: GEM_TYPES[k].color = GEM_COL_1209B[k]; STATUS['pd' + k].icon = GEM_PDICON_1209B[k]; Ward icon:'wardIcon', Bulwark icon:'bulwarkIcon'. */
 const GEM_COL_1209B = {overturegem:'#f0a028', echogem:'#38bcc8', bulwarkgem:'#7c8ca8', wardinggem:'#b46ae8', secondwindgem:'#ff7a8c', stoneskingem:'#a8885e'};
-const GEM_PDICON_1209B = {overturegem:'pdOvertureIcon', echogem:'pdEchoIcon', bulwarkgem:'pdBulwarkIcon', wardinggem:'pdWardingIcon', secondwindgem:'pdSecondWindIcon', stoneskingem:'pdStoneskinIcon'};
+const GEM_PDICON_1209B = {overturegem:'pdOvertureIcon', echogem:'pdEchoIcon', bulwarkgem:'pdBulwarkIcon', wardinggem:'pdWardingIcon', secondwindgem:'pdSecondWindIcon', stoneskingem:'pdStoneskinIcon',
+  encoregem:'pdEncoreIcon', critgem:'pdExecutionIcon', spiritgem:'pdSpiritIcon', halogem:'pdHaloIcon', lootgem:'pdPlunderIcon'};   // auch aeltere Gems, die bisher das allgemeine pdIcon hatten
 const GIB_O = '#160a1c';
 const GIB_G = (x, y, b) => `<g transform="translate(${x} ${y}) scale(.8)" stroke="${GIB_O}" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">${b}</g>`;
 const GEM_MOTIF_1209B = {
@@ -77,6 +78,35 @@ try {
   /* Stoneskin: Felsplatten-Ruestung (Zahl = Prozent weniger Schaden) */
   SVG.stoneskinIcon = sv(plates);
   SVG.pdStoneskinIcon = sv(plates + pr('gibp6'));
+  /* Teil 3: aeltere Gems mit bisher allgemeinem pdIcon (Status pdencoregem, pdcritgem, pdspiritgem, pdhalogem, pdlootgem) */
+  const st5 = (x, y, r, ri) => { let d = ''; for(let i = 0; i < 10; i++){ const a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? ri : r; d += (i ? 'L' : 'M') + (x + rr * Math.cos(a)).toFixed(1) + ' ' + (y + rr * Math.sin(a)).toFixed(1); } return d + 'Z'; };
+  const sp4 = (x, y, r) => `M${x} ${y - r}Q${x + r * .2} ${y - r * .2} ${x + r} ${y}Q${x + r * .2} ${y + r * .2} ${x} ${y + r}Q${x - r * .2} ${y + r * .2} ${x - r} ${y}Q${x - r * .2} ${y - r * .2} ${x} ${y - r}Z`;
+  SVG.pdEncoreIcon = sv(`<path d="${st5(15, 19, 14, 6.2)}" fill="#ff8ad8" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>`
+    + `<path d="${st5(15, 19.6, 6.4, 2.8)}" fill="#ffd8f4"/>`
+    + `<path d="${sp4(30, 27, 4.2)}" fill="#ffe27a" stroke="${O}" stroke-width="1.3" stroke-linejoin="round"/><path d="${sp4(4.6, 33, 2.8)}" fill="#ffd8f4" stroke="${O}" stroke-width="1.1" stroke-linejoin="round"/>`
+    + `<path d="M11.4 12.4L13 10" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".45"/>` + pr('gibp7'));
+  SVG.pdExecutionIcon = sv(`<g stroke="${O}" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">`
+    + `<path d="M5.4 34.6L22.4 10.4L25 12.2L8 36.4Z" fill="#9a6232"/>`
+    + `<path d="M15.6 5.6Q27.4 1 32.4 13.4Q31 20.6 26.6 23.4Q25 16.4 19.6 14.4Z" fill="#c8ccd8"/>`
+    + `<path d="M32.4 13.4Q31 20.6 26.6 23.4" fill="none" stroke="#c41a2a" stroke-width="2.6"/></g>`
+    + `<path d="M30.6 25.6C31.4 27 32.6 28 32.6 29.2A2 2 0 0 1 28.6 29.2C28.6 28 29.8 27 30.6 25.6Z" fill="#c41a2a" stroke="${O}" stroke-width="1.2"/>`
+    + `<path d="M20 8.6Q24.4 6.4 27.6 9" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".45"/>` + pr('gibp8'));
+  SVG.pdSpiritIcon = sv(`<path d="M15 2.6Q27.6 14 26.4 23.6Q25.2 33.6 15 33.6Q4.4 33.6 4.4 24.6Q4.4 17.6 9.4 14.8Q9 20.6 12 21.6Q10 11.4 15 2.6Z" fill="#5ad8c8" stroke="${O}" stroke-width="1.8" stroke-linejoin="round"/>`
+    + `<path d="M16.4 15Q22 21.4 20.8 26.6Q19.8 30.4 15.6 30.4Q11 30.4 11.2 25.8Q14.6 26 16.4 15Z" fill="#c8fff4"/>`
+    + `<ellipse cx="13.2" cy="24.6" rx="1.3" ry="1.9" fill="${O}"/><ellipse cx="18" cy="24.6" rx="1.3" ry="1.9" fill="${O}"/>`
+    + `<circle cx="30" cy="25" r="1.6" fill="#a8f4e8" stroke="${O}" stroke-width="1"/><circle cx="3.4" cy="8" r="1.2" fill="#a8f4e8" stroke="${O}" stroke-width=".9"/>` + pr('gibp9'));
+  SVG.pdHaloIcon = sv(`<g stroke-linecap="round"><path d="M16 17V22M8 18.6L6.4 22M24 18.6L25.6 22M11.6 18L10.8 22.4M20.4 18L21.2 22.4" stroke="${O}" stroke-width="3.6"/>`
+    + `<path d="M16 17V22M8 18.6L6.4 22M24 18.6L25.6 22M11.6 18L10.8 22.4M20.4 18L21.2 22.4" stroke="#fff4c8" stroke-width="1.8"/></g>`
+    + `<ellipse cx="16" cy="12.6" rx="13.4" ry="5.6" fill="none" stroke="${O}" stroke-width="6.4"/><ellipse cx="16" cy="12.6" rx="13.4" ry="5.6" fill="none" stroke="#ffd86a" stroke-width="3.4"/>`
+    + `<path d="M7 9.6Q11 8 16 7.8" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".5"/>`
+    + `<path d="${sp4(16, 29, 5.2)}" fill="#fff4c8" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>` + pr('gibp10'));
+  SVG.pdPlunderIcon = sv(`<g stroke="${O}" stroke-width="1.8" stroke-linejoin="round">`
+    + `<path d="M9.4 13Q2 19.6 3.6 27.6Q5 33.6 15 33.6Q25 33.6 26.4 27.6Q28 19.6 20.6 13Z" fill="#b0844a"/>`
+    + `<path d="M9.4 13Q15 15.4 20.6 13L22.4 8.6Q15 10.4 7.6 8.6Z" fill="#8a6230"/>`
+    + `<circle cx="11.6" cy="6.4" r="3.6" fill="#ffd34a"/><circle cx="18.6" cy="5" r="3" fill="#ffe27a"/>`
+    + `<circle cx="27.4" cy="31" r="3.4" fill="#ffd34a"/></g>`
+    + `<path d="M8.6 19.4Q7 23 7.8 27" stroke="#d8b080" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".6"/>`
+    + `<path d="M15 20.4V28.6M12.4 22.4Q15 20.6 17.6 22.4Q17.6 24.4 15 24.6Q12.4 24.8 12.4 26.8Q15 28.6 17.6 26.8" stroke="#ffd34a" stroke-width="1.6" fill="none" stroke-linecap="round"/>` + pr('gibp11'));
   /* Ward-Buff: Schutzblase mit Algiz-Rune, ein abprallender Gifttropfen (wehrt den naechsten Debuff ab) */
   SVG.wardIcon = sv(rune(18, 21, 14) + `<path d="M32.6 4.6C33.8 6.4 35.4 7.8 35.4 9.4A2.8 2.8 0 0 1 29.8 9.4C29.8 7.8 31.4 6.4 32.6 4.6Z" fill="#7fd12a" stroke="${O}" stroke-width="1.4" stroke-linejoin="round"/>`
     + `<path d="M28.4 13.4L30.4 11.6" stroke="#e8d8ff" stroke-width="1.4" stroke-linecap="round"/>`);
@@ -93,11 +123,14 @@ try {
 function gemIcons1209bApply(){
   try { for(const k of Object.keys(GEM_COL_1209B)){
     const T = typeof GEM_TYPES !== 'undefined' && GEM_TYPES[k]; if(T && !T.color) T.color = GEM_COL_1209B[k];
+  } } catch(e){}
+  try { for(const k of Object.keys(GEM_PDICON_1209B)){
     const S2 = typeof STATUS !== 'undefined' && STATUS['pd' + k]; if(S2 && (!S2.icon || S2.icon === 'pdIcon')) S2.icon = GEM_PDICON_1209B[k]; } } catch(e){}
   try { if(typeof ST_FIT !== 'undefined') for(const [ic, v] of Object.entries(GIB_FIT)) if(!ST_FIT[ic]) ST_FIT[ic] = v; } catch(e){}
 }
 /* Regel 11b, gemessen mit tests/stfit_measure.py */
 const GIB_FIT = {wardIcon:[0.95, -0.92, -2.97], bulwarkIcon:[0.98, -1.35, -4.71], stoneskinIcon:[0.89, 0.36, -0.81], pdOvertureIcon:[0.91, 0.18, 1.67],
-  pdEchoIcon:[0.92, -0.65, 0.77], pdBulwarkIcon:[0.93, -0.85, -0.52], pdWardingIcon:[0.87, 0.71, -0.43], pdSecondWindIcon:[0.87, 0.67, -0.43], pdStoneskinIcon:[0.88, 0.13, -0.49]};
+  pdEchoIcon:[0.92, -0.65, 0.77], pdBulwarkIcon:[0.93, -0.85, -0.52], pdWardingIcon:[0.87, 0.71, -0.43], pdSecondWindIcon:[0.87, 0.67, -0.43], pdStoneskinIcon:[0.88, 0.13, -0.49],
+  pdEncoreIcon:[0.89, 0.51, -0.44], pdExecutionIcon:[0.87, -0.72, -0.47], pdSpiritIcon:[0.94, -0.88, -0.51], pdHaloIcon:[0.9, 0.68, 0.03], pdPlunderIcon:[0.91, -0.6, -0.2]};
 gemIcons1209bApply();
 try { document.addEventListener('DOMContentLoaded', gemIcons1209bApply); } catch(e){}
