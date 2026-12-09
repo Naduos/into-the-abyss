@@ -3471,6 +3471,9 @@ body.ach-open .ti-prof,body.ach-open .ti-lb{visibility:hidden}
 #achWin .cbm-m .cbm-q{position:absolute;left:-6.5px;bottom:13px;width:13px;height:20px;border-radius:2px;border:1px solid #5a4e70;background:#1a1228;color:#7d7096;font:800 10px/18px Cinzel,serif;text-align:center}
 .cbu-q{width:74px;height:113px;border-radius:8%/5.2%;background:linear-gradient(160deg,#2a2040,#120c1c);border:2px dashed #4a3e60;box-sizing:border-box}
 .cbu-tile.soon{border-style:dashed;cursor:default}
+
+#achWin .cbm-m .cback,#achWin .cbm-m .cbm-q,#achWin .cbm-m .cback *{pointer-events:auto;cursor:help}
+#achWin .cbm-m .cback *{pointer-events:none}
 </style><style>/* Gem-Glossar (gemgloss.js) */
 .gg{flex-basis:100%;width:100%}
 .gg-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:2px 0 6px;flex-wrap:wrap}
@@ -48314,8 +48317,8 @@ try { if(typeof PD !== 'undefined' && PD.naturegem){ const P = PD.naturegem, t0 
 
 
 
-const GM3_BP_HP = 5;
-const gm3BpPct = t => 15 + 5 * (t - 2);
+const GM3_BP_HP = 3;
+const gm3BpPct = t => 20 + 5 * (t - 2);
 
 function gm3Raw(s, fn){
 if(s && s._celRaw && typeof celTxtScale === 'function'){ const raw = {...s._celRaw}; fn(raw); return celTxtScale(raw); }
@@ -48372,14 +48375,14 @@ try { if(typeof RADIUS_NO_BUFF !== 'undefined') RADIUS_NO_BUFF.add('pd' + k); } 
 }
 
 GEM_TYPES.bloodpactgem = {name:'Blood Pact', minTier:2, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' ? GEM_COL_1209.bloodpactgem : '#8c1438'), adj:'Pacted',
-fx:t => `Lose ${GM3_BP_HP} HP when played. Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) of the card +${gm3BpPct(t)}%, not direct damage`};
+fx:t => `Lose ${GM3_BP_HP} HP when played. Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) of the card +${gm3BpPct(t)}%`};
 if(!GEM_ORDER.includes('bloodpactgem')) GEM_ORDER.push('bloodpactgem');
 
 
-function gm3HasBH(c){ try { const s0 = stats({...c, gems:[]}); return gm3Boost(s0, 100, false); } catch(e){ return false; } }
+function gm3HasBH(c){ try { const s0 = stats({...c, gems:[]}); return gm3Boost(s0, 100, true); } catch(e){ return false; } }
 { const _cs = canSocket; canSocket = function(c, g){
 const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || g.type !== 'bloodpactgem') return r;
-return gm3HasBH(c) ? '' : 'Heal, Block, HoT and DoT cards only'; }; }
+return gm3HasBH(c) ? '' : 'Damage, Heal, Block, HoT and DoT cards only'; }; }
 
 try { if(typeof PUNCH_DEAD_GEMS !== 'undefined') PUNCH_DEAD_GEMS.bloodpactgem = 'Never played: nothing to boost'; } catch(e){}
 
@@ -48389,7 +48392,7 @@ try { if(c && s && !c.rune){
 s = gm3Raw(s, s => {
 let pct = 0;
 for(const g of gm3Gems(c, 'bloodpactgem')){ pct += gm3BpPct(g.tier); s.selfDmg = (s.selfDmg || 0) + GM3_BP_HP; }
-if(pct) gm3Boost(s, pct, !!s.wrathConv);
+if(pct) gm3Boost(s, pct, true);
 if(gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdbloodpactgem)){
 const h = gm3Hero(c), n = gm3Deck(h, 'bloodpactgem'); if(n) gm3Boost(s, 10 * n, true); } });
 } } catch(e){ console.error(e); }
@@ -48415,13 +48418,32 @@ try { if(DRAG.active && !PREVIEW && c){
 document.querySelectorAll('.dmgprev.selfhurt[data-by]').forEach(el => { const v = Object.values(JSON.parse(el.dataset.by || '{}')); el.dataset.fix = v.length ? Math.min(...v) : 0; });
 c3HurtSync(); } } catch(e){}
 return r; }; }
+
+{ const _dps2 = dmgPreviewStart; dmgPreviewStart = async function(h, c){
+const r = await _dps2.apply(this, arguments);
+try { if(DRAG.active && !PREVIEW && c && h && h.el && gm3Gems(c, 'bloodpactgem').length){
+const s = stats(c);
+if(!needsTarget(s) && heroTargetable(cardD(c), c) && living().length > 1){
+const tok = pvToken, by = {};
+for(const u of living()){ if(u.id === h.id) continue; const x = await simulatePlay(h.id, c.id, u.id, null); by[u.id] = (x && x._hurt && x._hurt[h.id]) || 0; }
+if(tok !== pvToken || !DRAG.active) return r;
+h.el.querySelectorAll('.dmgprev.selfhurt[data-byhero]').forEach(e => e.remove());
+const el = document.createElement('div'); el.className = 'incoming dmgprev selfhurt'; el.dataset.byhero = JSON.stringify(by); el.style.display = 'none';
+const st = h.el.querySelector('.hudstack'); if(st) st.prepend(el); else h.el.appendChild(el);
+c3HurtSync(); } } } catch(e){}
+return r; }; }
+{ const _hs = c3HurtSync; c3HurtSync = function(){ _hs.apply(this, arguments);
+try { document.querySelectorAll('.dmgprev.selfhurt[data-byhero]').forEach(el => { const by = JSON.parse(el.dataset.byhero || '{}'), o = DRAG.over, v = o && o.hero ? (by[o.id] || 0) : 0;
+const u = el.closest('.unit'), hp = u ? u.querySelectorAll('.dmgprev.healprev:not(.hotprev)') : [];
+el.style.display = v > 0 ? '' : 'none'; if(v > 0){ el.innerHTML = `<b>−${v}</b>`; el.dataset.tip = `You lose ${v} HP (card cost)`; }
+hp.forEach(x => { x.style.display = v > 0 ? 'none' : ''; }); }); } catch(e){} }; }
 { const _hs = c3HurtSync; c3HurtSync = function(){ _hs.apply(this, arguments);
 try { document.querySelectorAll('.dmgprev.selfhurt[data-fix]').forEach(el => { const fix = +el.dataset.fix || 0, shown = el.style.display !== 'none';
 if(!shown && fix > 0){ el.style.display = ''; el.innerHTML = `<b>−${fix}</b>`; el.dataset.tip = `You lose ${fix} HP`; }
 else if(shown && fix > 0) el.dataset.tip = `You lose ${el.textContent.replace(/\D/g, '')} HP (card cost, Thorns)`; }); } catch(e){} }; }
 
 
-GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 5 HP, in return its Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +10%, Rare +15%, Epic +20%, Legendary +25%, Prismatic +30%. Direct damage is not increased.']);
+GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 3 HP, in return its Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +20%, Rare +25%, Epic +30%, Legendary +35%, Prismatic +40%.']);
 try { KW_TERMS['Blood Pact'] = ['Blood Pact']; KW_SCAN = null; } catch(e){}
 { const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
 try { if(c && gm3Gems(c, 'bloodpactgem').length){ const g = GLOSS_STATUS.find(x => x[1] === 'Blood Pact'); if(g && !r.some(x => x && x[1] === 'Blood Pact')) r.unshift(g); } } catch(e){}
@@ -55883,7 +55905,7 @@ const pc = cbuPct(), L = Object.keys(CARD_BACK_UNLOCK).filter(b => CARD_BACKS[b]
 CARD_BACK_SOON.forEach(o => { if(!L.some(x => x.pct === o.pct)) L.push({pct:o.pct, b:null}); });
 L.forEach(({pct, b}) => { const m = document.createElement('i'); m.className = 'cbm-m' + (pc >= pct - 1e-9 ? ' on' : '') + (b ? '' : ' soon'); m.style.left = pct + '%';
 m.title = pct + '%: ' + (b ? CARD_BACKS[b].name : 'Coming soon');
-if(b){ m.appendChild(cardBackEl(13, {id:b, still:pc < pct})); } else m.insertAdjacentHTML('beforeend', '<span class="cbm-q">?</span>');
+if(b){ const cb = cardBackEl(13, {id:b, still:pc < pct}); cb.title = m.title; m.appendChild(cb); } else m.insertAdjacentHTML('beforeend', '<span class="cbm-q" title="' + m.title + '">?</span>');
 m.insertAdjacentHTML('beforeend', '<s></s>'); wr.appendChild(m); });
 }
 function cbuBtn(){
