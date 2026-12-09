@@ -159,9 +159,9 @@ function cbOpenTab(){ achOpen(); ACHW.cat = 'backs'; ACHW.detail = null; achRend
 /* ---------- Achievement-Meldung: Ruecken-Vorschau + Equip ---------- */
 function achToastExtra(el, d){
   const L = (CBU.newBy[d.id] || []).filter(b => CARD_BACKS[b] && cbOwned(b)); if(!L.length) return; delete CBU.newBy[d.id]; el._extra = 1;
-  const host = el.querySelector('.ach-tst-t'); if(!host) return;
+  const host = el;
   L.forEach(b => { const row = document.createElement('div'); row.className = 'cbu-tst'; row.style.setProperty('--cbglow', CARD_BACKS[b].glow);
-    row.appendChild(cardBackEl(30, {id:b})); const s = document.createElement('i'); s.innerHTML = `<small>New card back</small><em>${achEsc(CARD_BACKS[b].name)}</em>`; row.appendChild(s);
+    row.appendChild(cardBackEl(25, {id:b})); const s = document.createElement('i'); s.innerHTML = `<small>New card back</small><em>${achEsc(CARD_BACKS[b].name)}</em>`; row.appendChild(s);
     const bt = document.createElement('button'); bt.className = 'cbu-eqb sm b-no'; bt.textContent = cardBackId === b ? 'Equipped' : 'Equip'; bt.disabled = cardBackId === b;
     const stop = ev => { ev.stopPropagation(); ev.preventDefault(); };
     bt.addEventListener('pointerdown', ev => { stop(ev); if(bt.disabled) return; if(cbEquip(b)){ bt.textContent = 'Equipped'; bt.disabled = true; bt.classList.add('on'); } });

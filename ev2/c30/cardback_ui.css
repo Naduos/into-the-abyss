@@ -37,13 +37,14 @@
 .cbu-dr{display:flex;align-items:center;gap:8px;margin-top:8px;font:700 13px Cinzel,serif;color:#e2d6f2}
 .cbu-dr .cback{box-shadow:0 0 0 1px #0b0612,0 2px 5px rgba(0,0,0,.6)}.cbu-dr .cback.dim{filter:grayscale(.75) brightness(.5)}
 .cbu-dr .cbu-eqb.sm{margin-left:6px}
-/* Toast */
-.cbu-tst{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;margin-top:6px;padding:5px 6px;border-radius:7px;background:rgba(10,6,18,.55);border:1px solid color-mix(in srgb,var(--cbglow,#b88cff) 55%,#0b0612)}
-.cbu-tst .cback{box-shadow:0 0 0 1px #0b0612,0 0 6px var(--cbglow,#b88cff)}
-.cbu-tst i{font-style:normal;display:flex;flex-direction:column;gap:1px;min-width:0}
-.cbu-tst i small{font:600 8.5px Cinzel,serif;letter-spacing:.5px;color:#c8a860;text-transform:uppercase;white-space:nowrap}
-.cbu-tst i em{font:700 12px/1.15 Cinzel,serif;font-style:normal;color:#f3e6c8;white-space:normal}
-.cbu-tst .cbu-eqb{grid-column:1/3;justify-self:end;margin:0;pointer-events:auto}
+/* Toast: eine Zeile ueber die volle Breite unter dem Achievement-Text, alles vertikal mittig */
+.ach-tst:has(.cbu-tst){flex-wrap:wrap}
+.cbu-tst{flex:1 0 100%;box-sizing:border-box;display:flex;align-items:center;gap:10px;margin-top:2px;padding:7px 8px;border-radius:8px;background:rgba(10,6,18,.5);border:1px solid rgba(200,168,96,.28)}
+.cbu-tst .cback{flex:none;box-shadow:0 0 0 1px #0b0612,0 0 5px color-mix(in srgb,var(--cbglow,#b88cff) 45%,transparent)}
+.cbu-tst i{font-style:normal;display:flex;flex-direction:column;justify-content:center;gap:2px;min-width:0;flex:1}
+.cbu-tst i small{font:600 8.5px Cinzel,serif;letter-spacing:.6px;color:#b89c60;text-transform:uppercase;white-space:nowrap}
+.cbu-tst i em{font:700 12.5px/1.15 Cinzel,serif;font-style:normal;color:#f0e2c2;white-space:normal}
+.cbu-tst .cbu-eqb{flex:none;margin:0;pointer-events:auto}
 /* Heldenwahl */
 #heroSelect .hs-cbbtn{flex:none;display:flex;align-items:center;gap:7px;height:25px;margin-left:6px;padding:0 7px 0 5px;gap:5px;border-radius:8px;border:1.5px solid #4a3a62;background:linear-gradient(#241a34,#150f20);color:#d8cfe6;cursor:pointer;box-shadow:0 2px 0 #0a0614}
 #heroSelect .hs-cbbtn:hover{border-color:#c8a860;background:linear-gradient(#32244a,#1c1428)}
