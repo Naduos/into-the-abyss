@@ -1,0 +1,83 @@
+/* 09.12.: Hauptmenue 2 – Steintafel-Knoepfe mit Goldkante, Continue mit Run-Infos, Spieler-Abzeichen (mainmenu2.js) */
+html body #titleScreen.mm2 .ti-menu{gap:10px}
+html body #titleScreen.mm2 .ti-row,html body #titleScreen.mm2 .ti-row-slim{display:grid;grid-template-columns:165px 165px;gap:10px;width:340px}
+/* Steintafel: dunkler Tempelstein, Goldkante, feine innere Goldlinie */
+html body #titleScreen.mm2 .ti-btn{position:relative;box-sizing:border-box;border-radius:10px;border:2px solid #8a6424;
+ background:linear-gradient(180deg,#2f2540 0%,#211931 48%,#160f21 100%);color:#f0e4d0;text-shadow:0 2px 2px #000;
+ box-shadow:inset 0 0 0 1px rgba(255,214,130,.16),inset 0 1px 0 rgba(255,255,255,.07),inset 0 -3px 0 rgba(0,0,0,.35),0 3px 0 #0a0614,0 6px 14px rgba(0,0,0,.45);
+ transition:transform .16s ease,box-shadow .2s ease,border-color .2s ease;filter:none!important}
+html body #titleScreen.mm2 .ti-btn::after{content:none!important}
+html body #titleScreen.mm2 .ti-btn:hover:not(:disabled){transform:translateY(-2px);border-color:#e0b45a;filter:none!important;
+ box-shadow:inset 0 0 0 1px rgba(255,214,130,.3),inset 0 1px 0 rgba(255,255,255,.09),inset 0 -3px 0 rgba(0,0,0,.35),0 3px 0 #0a0614,0 0 16px rgba(255,196,96,.32),0 8px 18px rgba(0,0,0,.5)}
+html body #titleScreen.mm2 .ti-btn:active:not(:disabled){transform:translateY(1px)}
+html body #titleScreen.mm2 .ti-sec,html body #titleScreen.mm2 .ti-row-slim .ti-slim{width:100%;padding:9px 8px;font-size:17px;font-weight:700;letter-spacing:.3px}
+html body #titleScreen.mm2 #tiMain > .ti-sec,html body #titleScreen.mm2 #tiPlayMenu > .ti-btn{width:340px}
+html body #titleScreen.mm2 #tiPlay.ti-sec{font-size:19px;padding:10px 8px}
+/* Gold-Knopf (Play / Continue / Solo) */
+html body #titleScreen.mm2 .ti-play{width:340px;color:#2a1604;text-shadow:0 1px 0 rgba(255,240,200,.5);border-color:#6b4a12;
+ background:linear-gradient(180deg,#ffdc78 0%,#e8ac36 52%,#b87a1a 100%);
+ box-shadow:inset 0 0 0 1px rgba(255,248,220,.35),inset 0 -3px 0 rgba(90,50,8,.35),0 3px 0 #4a2e08,0 8px 18px rgba(0,0,0,.5)}
+html body #titleScreen.mm2 .ti-play:hover:not(:disabled){border-color:#8a5e16;
+ box-shadow:inset 0 0 0 1px rgba(255,248,220,.45),inset 0 -3px 0 rgba(90,50,8,.35),0 3px 0 #4a2e08,0 0 22px rgba(255,200,90,.5),0 10px 20px rgba(0,0,0,.5)}
+html body #titleScreen.mm2 .ti-play small{color:#5a3a10}
+/* Continue mit Run-Infos */
+html body #titleScreen.mm2 #tiCont.mm2-cont{overflow:visible;display:flex;flex-direction:column;align-items:center;gap:5px;padding:8px 12px 9px;font-size:26px;line-height:1}
+#tiCont .mm2-ct{display:block;font:700 26px/1.05 'Abyss Serif',Georgia,serif;letter-spacing:.6px}
+#tiCont .mm2-row1,#tiCont .mm2-row2{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;text-shadow:none;letter-spacing:0}
+#tiCont .mm2-party{display:flex;gap:3px}
+#tiCont .mm2-face{display:block;width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px solid #5a3a0c;background:radial-gradient(circle at 50% 35%,#fff1c8,#d39a38 80%);box-shadow:0 1px 0 rgba(255,248,220,.5);font-style:normal}
+#tiCont .mm2-face svg{display:block;width:100%;height:100%}
+#tiCont .mm2-biome{display:flex;align-items:center;gap:5px;padding:2px 9px 2px 4px;border-radius:14px;background:linear-gradient(#2c2034,#1a1220);border:1.5px solid #5a3a0c}
+#tiCont .mm2-biome b{font:700 13px Georgia,serif;color:var(--mm2bc,#f0e4d0);white-space:nowrap}
+#tiCont .mm2-bico{display:block;width:20px;height:20px;font-style:normal}
+#tiCont .mm2-bico svg,#tiCont .mm2-dico svg{display:block;width:100%;height:100%}
+#tiCont .mm2-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:11px;background:rgba(74,42,6,.2);border:1px solid rgba(90,58,12,.45);font:700 12.5px Georgia,serif;color:#3a2206;white-space:nowrap}
+#tiCont .mm2-chip b{font-weight:800;color:#2a1604}
+#tiCont .mm2-dico{display:block;width:15px;height:15px;font-style:normal}
+#tiCont .mm2-diff em{font-style:normal;font-size:11px;padding:0 4px;border-radius:6px;background:#5a2a12;color:#ffd9a0}
+#tiCont .mm2-diff u{text-decoration:none;font-size:11.5px;color:#5a3a10}
+#tiCont .mm2-when{font-weight:600;font-style:italic}
+#tiCont .mm2-more{position:absolute;top:-9px;right:-10px;font:700 11px Georgia,serif;font-style:normal;padding:2px 7px;border-radius:10px;background:#2a1c10;border:1px solid #7a5a3a;color:#f3cd78;box-shadow:0 2px 6px rgba(0,0,0,.5);letter-spacing:0;text-shadow:none}
+/* Achievements: Medaille + Zaehler bleiben */
+html body #titleScreen.mm2 #tiAch{gap:6px;padding-left:8px;padding-right:8px}
+html body #titleScreen.mm2 #tiAch span{font-size:16px}
+/* Exit: gleiche Tafel, links unten */
+html body #titleScreen.mm2 .ti-btn.ti-exit{position:absolute;left:24px;bottom:22px;width:120px;padding:7px 8px;font-size:15px;z-index:4}
+/* Leaderboard (Pokal unten rechts) im gleichen Tafel-Look */
+html body #titleScreen.mm2 .ti-lb{border:2px solid #8a6424;background:linear-gradient(#2f2540,#160f21);box-shadow:inset 0 0 0 1px rgba(255,214,130,.16),0 3px 0 #0a0614;transition:transform .16s,box-shadow .2s,border-color .2s}
+html body #titleScreen.mm2 .ti-lb:hover{border-color:#e0b45a;box-shadow:inset 0 0 0 1px rgba(255,214,130,.3),0 3px 0 #0a0614,0 0 14px rgba(255,196,96,.32)}
+/* Spieler-Abzeichen */
+html body #titleScreen .mm2-badge{position:absolute;right:24px;top:18px;z-index:4;display:flex;align-items:center;gap:10px;padding:5px 12px 5px 6px;border-radius:12px;cursor:default;
+ border:2px solid #8a6424;background:linear-gradient(180deg,rgba(47,37,64,.94),rgba(22,15,33,.94));
+ box-shadow:inset 0 0 0 1px rgba(255,214,130,.14),0 3px 0 #0a0614,0 6px 14px rgba(0,0,0,.45);transition:border-color .2s,box-shadow .2s}
+html body #titleScreen .mm2-badge:focus-within{border-color:#e0b45a;box-shadow:inset 0 0 0 1px rgba(255,214,130,.3),0 3px 0 #0a0614,0 0 16px rgba(255,196,96,.3)}
+#mm2Badge .mm2-back{all:unset;display:block;position:relative;width:30px;height:46px;cursor:pointer;border-radius:4px;transition:transform .18s ease}
+#mm2Badge .mm2-back::after{content:'';position:absolute;inset:-3px;border-radius:6px;border:1.5px solid #c89a46;opacity:.55;transition:opacity .2s;pointer-events:none}
+#mm2Badge .mm2-back:hover{transform:translateY(-2px) rotate(-4deg)}
+#mm2Badge .mm2-back:hover::after{opacity:1}
+#mm2Badge .mm2-back .cback{animation:mm2Bob 5.5s ease-in-out infinite}
+@keyframes mm2Bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px)}}
+#mm2Badge .mm2-nm{display:flex;flex-direction:column;cursor:text;min-width:0}
+#mm2Badge .mm2-nm small{font:700 9.5px 'Abyss Serif',Georgia,serif;letter-spacing:2px;text-transform:uppercase;color:#b48ae0;opacity:.85}
+#mm2Badge .mm2-nrow{display:flex;align-items:center;gap:6px}
+html body #mm2Badge input#tiName{width:146px;border:0;padding:0;margin:0;background:transparent;color:#f0e4d0;font:700 16px 'Abyss Serif',Georgia,serif;outline:none;text-shadow:0 1px 2px #000}
+html body #mm2Badge input#tiName::placeholder{color:#e6c884;opacity:.9;font-style:italic;font-weight:600}
+#mm2Badge .mm2-pen{display:block;width:14px;height:14px;opacity:.7;transition:opacity .2s;font-style:normal}
+#mm2Badge .mm2-pen svg{display:block;width:100%;height:100%}
+#mm2Badge .mm2-nm:hover .mm2-pen,#mm2Badge.mm2-empty .mm2-pen{opacity:1}
+#mm2Badge.mm2-empty{border-color:#b08436}
+body.ach-open #mm2Badge,body.lb-open #mm2Badge{visibility:hidden}
+
+/* lebendiges Menue: Titel atmet (Glow-Ebene per opacity, sanftes scale), Helden atmen und schauen zur Grube */
+html body #titleScreen.mm2 .ti-big{display:inline-block;position:relative;z-index:0;animation:mm2Breathe 5.2s ease-in-out infinite;filter:drop-shadow(0 0 24px rgba(150,90,255,.5)) drop-shadow(0 4px 2px #000)}
+html body #titleScreen.mm2 .ti-big::before{content:'Abyss';position:absolute;inset:0;z-index:-1;color:#b07aff;-webkit-text-fill-color:#b07aff;background:none;text-shadow:0 0 22px #9a5cff,0 0 44px #7a3aff;opacity:.15;animation:mm2Glow 5.2s ease-in-out infinite;pointer-events:none}
+@keyframes mm2Breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.014)}}
+@keyframes mm2Glow{0%,100%{opacity:.12}50%{opacity:.55}}
+#titleScreen .mm2-hero .mm2-lean{transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
+#titleScreen .mm2-hero .sprite{transform-origin:50% 100%;animation:mm2HeroBreath 3.6s ease-in-out infinite;animation-delay:var(--mm2d,0s)}
+@keyframes mm2HeroBreath{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.5px) scale(1.006,1.016)}}
+#titleScreen.mm2-look .mm2-hero .mm2-lean{transform:translateX(7px) rotate(4.5deg)}
+@media (prefers-reduced-motion: reduce){
+  html body #titleScreen.mm2 .ti-big,html body #titleScreen.mm2 .ti-big::before,#titleScreen .mm2-hero .sprite,#mm2Badge .mm2-back .cback{animation:none!important}
+  #titleScreen .mm2-hero .mm2-lean{transition:none}
+}

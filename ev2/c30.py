@@ -107,6 +107,7 @@ _js += '\n' + open(_D + 'gemnames.js').read()   # 09.12.: Gem-Namen: 2 ranghoech
 _js += '\n' + open(_D + 'gemgloss.js').read()   # 09.12.: Gem-Glossar als sauberes Raster (General/Class, Subklassen-Gruppen, Marken, Wertelisten, Prismatic-Zeile, How gems work); spaet, damit alle GEM_TYPES/SPEC_GEMS/PD geladen sind
 _js += '\n' + open(_D + 'glossary_temple.js').read()   # 09.12.: Glossar im Tempel-Stil (Rahmen, Saeulen, Fackeln, Reiterleiste, Status-Gruppen); nach gemgloss.js, umhuellt showGlossary zuletzt
 _js += '\n' + open(_D + 'ui_temple.js').read()   # 09.12.: Menues im Tempel-Stil (Menue-Audit): gemeinsames Tempel-Panel fuer #menu/#panel/.c3conf-box, Pause, Optionen, Join, How to play, Slots, Inventar, Belohnung, Fusion leer, Upgrade
+_js += '\n' + open(_D + 'mainmenu2.js').read()   # 09.12.: Hauptmenue 2: Continue mit Run-Infos, Steintafel-Knoepfe, Spieler-Abzeichen (Kartenruecken + Name)
 _js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -127,6 +128,7 @@ if _os.path.exists(_D + 'glossary_temple.css'): s = s.replace('</head>', '<style
 if _os.path.exists(_D + 'menufont.css'):
     import base64 as _b64
     s = s.replace('</head>', '<style>' + open(_D + 'menufont.css').read().replace('__ABYSSSERIF__', _b64.b64encode(open(_D + 'abyssserif.woff2','rb').read()).decode()) + '</style></head>', 1)
+if _os.path.exists(_D + 'mainmenu2.css'): s = s.replace('</head>', '<style>' + open(_D + 'mainmenu2.css').read() + '</style></head>', 1)   # 09.12.: Hauptmenue 2 (nach menufont.css)
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
 R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')
