@@ -1,0 +1,137 @@
+/* Glossar im Tempel-Stil (glossary_temple.js) – Rahmen/Tokens wie das Achievement-Fenster */
+#viewer.glT.show{display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,rgba(40,8,40,.55),rgba(4,2,8,.9) 70%);backdrop-filter:none}
+#viewer.glT .vpanel{position:relative;inset:auto;width:min(1200px,calc(100% - 28px));height:calc(100% - 22px);box-sizing:border-box;padding:16px 58px 12px;color:#e9dcc0;
+ border-radius:260px 260px 16px 16px/62px 62px 16px 16px;border:3px solid #4a3458;
+ background:radial-gradient(ellipse 70% 30% at 50% 110%,rgba(150,30,120,.24),transparent 70%),radial-gradient(ellipse 22% 20% at 31% 5%,rgba(255,150,60,.12),transparent),radial-gradient(ellipse 22% 20% at 69% 5%,rgba(255,150,60,.12),transparent),
+ repeating-linear-gradient(0deg,rgba(0,0,0,.2) 0 2px,transparent 2px 38px),linear-gradient(#211a2c,#120d1a 60%,#0c0812);
+ box-shadow:0 0 0 2px #0a0614,0 0 0 6px #1a1222,0 0 0 8px #3a2a46,0 14px 50px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,255,255,.05),inset 0 0 60px rgba(0,0,0,.5)}
+#viewer:not(.glT) .glt-pil,#viewer:not(.glT) .glt-torch,#viewer:not(.glT) .glt-book,#viewer:not(.glT) .glt-runes,#viewer:not(.glT) .glt-foot{display:none}
+/* Saeulen */
+#viewer.glT .glt-pil{position:absolute;top:58px;bottom:14px;width:22px;border-radius:4px;border:2px solid #0a0614;background:linear-gradient(90deg,#2a2234,#4a3e58 35%,#5a4c6a 50%,#2e2638 80%,#1e1828);pointer-events:none}
+#viewer.glT .glt-pil:before,#viewer.glT .glt-pil:after{content:"";position:absolute;left:-6px;right:-6px;height:9px;border:2px solid #0a0614;border-radius:3px;background:linear-gradient(#5e5070,#2e2638)}
+#viewer.glT .glt-pil:before{top:-11px}#viewer.glT .glt-pil:after{bottom:-11px}
+#viewer.glT .glt-pil.l{left:12px}#viewer.glT .glt-pil.r{right:12px}
+/* Kopf: Fackel, Buch, Titel, Fackel */
+#viewer.glT .vhead{position:relative;justify-content:center;gap:0;min-height:44px}
+#viewer.glT .vhead h2{font:700 29px/1.1 'Abyss Serif',Georgia,serif;letter-spacing:1.5px;color:#f3cd78;text-shadow:0 0 14px rgba(255,180,60,.3),0 2px 0 #0a0614;margin:0 0 0 10px}
+#viewer.glT .glt-book{display:flex;margin-left:26px;filter:drop-shadow(0 2px 0 #0a0614)}
+#viewer.glT .glt-torch.r{margin-left:26px}
+#viewer.glT .ach-torch{position:relative;flex:none;width:12px;height:28px;margin-top:16px;border-radius:2px 2px 4px 4px;border:2px solid #0a0614;background:linear-gradient(90deg,#4a2e1a,#8a5a30,#4a2e1a)}
+#viewer.glT .ach-fg{position:absolute;left:50%;bottom:100%;width:84px;height:84px;margin:0 0 -50px -42px;border-radius:50%;background:radial-gradient(rgba(255,160,60,.26),rgba(255,110,40,.08) 45%,transparent 68%);pointer-events:none;animation:achFg 2.3s ease-in-out infinite}
+#viewer.glT .ach-fl{position:absolute;left:50%;bottom:100%;width:18px;height:27px;margin:0 0 -3px -9px;transform-origin:50% 92%;pointer-events:none}
+#viewer.glT .ach-fl svg{display:block;width:100%;height:100%}
+#viewer.glT .ach-fl.o{animation:achFlO 1.9s ease-in-out infinite}
+#viewer.glT .ach-fl.m{animation:achFlM 1.3s ease-in-out infinite}
+#viewer.glT .ach-fl.c{animation:achFlC .95s ease-in-out infinite}
+#viewer.glT .ach-sp{position:absolute;left:50%;bottom:calc(100% + 14px);width:3px;height:3px;margin-left:-1.5px;border-radius:50%;background:#ffd27a;box-shadow:0 0 3px 1px rgba(255,140,40,.7);opacity:0;pointer-events:none;animation:achSp 2.6s ease-out infinite}
+#viewer.glT .ach-sp:nth-of-type(2){animation-duration:3.1s;animation-delay:-1.1s;--sx:-6px}
+#viewer.glT .ach-sp:nth-of-type(3){animation-duration:2.2s;animation-delay:-1.9s;--sx:4px;width:2px;height:2px}
+#viewer.glT .ach-torch.r .ach-fl.o{animation-duration:2.1s;animation-delay:-.7s}
+#viewer.glT .ach-torch.r .ach-fl.m{animation-duration:1.45s;animation-delay:-.4s}
+#viewer.glT .ach-torch.r .ach-fg{animation-duration:2.6s;animation-delay:-1.2s}
+/* Knoepfe im Kopf: Zurueck links (Stein), Schliessen rechts (rundes x) */
+#viewer.glT .vbtns{position:static}
+#viewer.glT #vClose{position:absolute;top:0;right:18px;width:32px;height:32px;padding:0;border-radius:50%;border:2px solid #3a2f4c;background:#150f1e;color:transparent;font-size:0;cursor:pointer;transition:border-color .15s}
+#viewer.glT #vClose::before{content:"\00d7";color:#9a8cb0;font:22px/28px Georgia,serif}
+#viewer.glT #vClose:hover{border-color:#6a4a86}#viewer.glT #vClose:hover::before{color:#fff}
+#viewer.glT #vBack{position:absolute;top:4px;left:18px;padding:6px 14px;border-radius:10px;border:2px solid #3a2f4c;background:linear-gradient(#2a2136,#171120);color:#e9dcc0;font:700 13.5px 'Abyss Serif',Georgia,serif;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 3px 0 #0a0614;cursor:pointer}
+#viewer.glT #vBack:hover{border-color:#8a6aa6}
+#viewer.glT #vBack small{font:600 10px Georgia,serif;color:#8a7c9e;margin-left:4px;border:1px solid #4a3e5c;border-radius:4px;padding:0 4px}
+/* Runenlinie */
+#viewer.glT .glt-runes{margin:6px auto 8px;width:62%;height:12px;display:flex;align-items:center;gap:10px;pointer-events:none;flex:none}
+#viewer.glT .glt-runes i{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(176,106,255,.55),transparent)}
+#viewer.glT .glt-runes b{width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#e0b0ff,#8a2ad0);border:1px solid #0a0614;box-shadow:0 0 6px rgba(190,110,255,.7),-18px 18px 0 -2px rgba(176,106,255,.5),18px -18px 0 -2px rgba(176,106,255,.5)}
+/* Reiterleiste + Suche */
+#viewer.glT .vnote{display:flex;align-items:center;gap:14px;margin:0 6px 6px;flex:none}
+#viewer.glT .glt-tabs{flex:1;display:flex;border-radius:10px;overflow:hidden;border:2px solid #3a2f4c;background:#120c1c;box-shadow:0 3px 0 #0a0614}
+#viewer.glT .gtab{flex:1 1 0;margin:0;display:flex;align-items:baseline;justify-content:center;gap:7px;padding:8px 10px 9px;border:0;border-left:1px solid #2a2036;border-radius:0;background:transparent;color:#8d839c;font:700 15px 'Abyss Serif',Georgia,serif;letter-spacing:.3px;cursor:pointer;transition:color .15s,background .15s}
+#viewer.glT .gtab:first-child{border-left:0}
+#viewer.glT .gtab span{font:600 11px Georgia,serif;color:#6e6382}
+#viewer.glT .gtab:hover{color:#d8cfe6;background:#1c1428}
+#viewer.glT .gtab.on{color:#ffe7a8;background:linear-gradient(#5a4470,#33264a);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),inset 0 -2px 0 #e2b23a}
+#viewer.glT .gtab.on span{color:#d6c4ee}
+#viewer.glT .glt-srch{flex:none;display:flex;align-items:center;gap:7px;padding:0 10px;height:38px;box-sizing:border-box;border-radius:10px;border:2px solid #3a2f4c;background:#0e0a14;box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 3px 0 #0a0614;cursor:text}
+#viewer.glT .glt-srch:focus-within{border-color:#a07a3a;box-shadow:inset 0 2px 4px rgba(0,0,0,.6),0 3px 0 #0a0614,0 0 10px rgba(255,190,90,.18)}
+#viewer.glT .glt-srch svg{flex:none;display:block}
+#viewer.glT .gsearch{margin:0;width:250px;padding:0;border:0;background:transparent;color:#efe4cc;font:14px Georgia,serif;outline:none}
+#viewer.glT .gsearch::placeholder{color:#75698a}
+/* Inhalt */
+#viewer.glT .vgrid{padding:8px 12px 18px 8px;gap:22px 20px}
+#viewer.glT .vgrid::-webkit-scrollbar{width:6px}
+#viewer.glT .vgrid::-webkit-scrollbar-thumb{background:linear-gradient(#7a3a5a,#4a2238);border-radius:3px}
+#viewer.glT .vgrid::-webkit-scrollbar-track{background:transparent}
+/* Gruppenkoepfe: Raute, Titel, ausblendende Linie */
+#viewer.glT .ghead{display:flex;align-items:center;gap:9px;flex-basis:100%;border:0;margin:8px 0 -6px;padding:0 0 0 2px;font:700 18px 'Abyss Serif',Georgia,serif;color:#f3cd78;letter-spacing:.3px}
+#viewer.glT .ghead::after{content:"";flex:1;height:1px;margin-left:6px;background:linear-gradient(90deg,rgba(176,106,255,.5),transparent)}
+#viewer.glT .ghead small{font:12.5px Georgia,serif;color:#8a7c9e;letter-spacing:0}
+#viewer.glT .glt-dia{flex:none;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,#ffe08a,#c08020);border:1px solid #0a0614;box-shadow:0 0 5px rgba(255,190,90,.35)}
+#viewer.glT .ghead .gclass{font:inherit}
+/* Karten-Reiter: Subklassen als Steinkacheln */
+#viewer.glT .gspecs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0}
+#viewer.glT .gspec{position:relative;min-width:0;gap:12px;padding:8px 14px 8px 8px;border-radius:12px;border:2px solid #3a2f4c;background:linear-gradient(#241c30,#140f1c);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 3px 0 #0a0614;transition:border-color .15s,transform .15s,box-shadow .15s}
+#viewer.glT .gspec:hover{border-color:color-mix(in srgb,var(--sc) 70%,#3a2f4c);transform:translateY(-2px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 5px 0 #0a0614,0 0 14px color-mix(in srgb,var(--sc) 30%,transparent)}
+#viewer.glT .gs-av{flex:none;width:62px;height:66px;align-items:flex-end;border-radius:50% 50% 8px 8px/40% 40% 8px 8px;background:radial-gradient(ellipse 60% 22% at 50% 92%,rgba(0,0,0,.55),transparent 70%),radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--sc) 22%,#1e1828),#120d1a 72%);border:1px solid #2e2440;overflow:hidden}
+#viewer.glT .gs-txt{min-width:0;gap:3px}
+#viewer.glT .gs-txt b{font:700 16px/1.15 'Abyss Serif',Georgia,serif;letter-spacing:.2px}
+#viewer.glT .gs-txt i{align-self:flex-start;font:600 11.5px Georgia,serif;letter-spacing:0;text-transform:none;color:#cbbfd8;padding:1px 8px;border-radius:9px;border:1px solid color-mix(in srgb,var(--sc) 45%,#3a2f4c);background:color-mix(in srgb,var(--sc) 10%,#120c1a)}
+#viewer.glT .gs-ic svg{width:26px;height:24px}
+#viewer.glT .glt-seen{position:absolute;top:7px;right:9px;font:600 11px Georgia,serif;font-style:normal;color:#8a7c9e}
+#viewer.glT .glt-seen.full{color:#e6c070}
+/* Karten-Reiter: Kartenraster der Subklasse */
+#viewer.glT[data-gt="cards"] .vgrid > .card,#viewer.glT[data-gt="cards"] .vgrid > .gunk{margin:0 4px}
+#viewer.glT .gunk{border-color:#3a2f4c}
+/* Status-Reiter */
+#viewer.glT .glt-bar,#viewer.glT .gg-bar{flex-basis:100%;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0;flex-wrap:wrap}
+#viewer.glT .glt-seg,#viewer.glT .gg-fl{display:inline-flex;border-radius:9px;overflow:hidden;border:2px solid #3a2f4c;background:#120c1c;box-shadow:0 2px 0 #0a0614}
+#viewer.glT .glt-sf,#viewer.glT .gg-f{display:flex;align-items:baseline;gap:6px;padding:5px 14px;border:0;border-left:1px solid #2a2036;border-right:0;background:transparent;color:#8d839c;font:700 13px 'Abyss Serif',Georgia,serif;cursor:pointer}
+#viewer.glT .glt-sf:first-child,#viewer.glT .gg-f:first-child{border-left:0}
+#viewer.glT .glt-sf span{font:600 10.5px Georgia,serif;color:#6e6382}
+#viewer.glT .glt-sf:hover,#viewer.glT .gg-f:hover{color:#d8cfe6;background:#1c1428}
+#viewer.glT .glt-sf.on,#viewer.glT .gg-f.on{color:#ffe7a8;background:linear-gradient(#5a4470,#33264a);box-shadow:inset 0 -2px 0 #e2b23a}
+#viewer.glT .glt-sf.on span{color:#d6c4ee}
+#viewer.glT .glt-sec{flex-basis:100%;display:flex;flex-direction:column;gap:12px}
+#viewer.glT .glt-gh{margin:4px 0 0}
+#viewer.glT .glt-n{order:3;font:600 11px Georgia,serif;font-style:normal;color:#9a8cb0;border:1px solid #3a2f4c;border-radius:9px;padding:0 7px;margin-left:8px}
+#viewer.glT .glt-sgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-items:start}
+#viewer.glT .glt-let{grid-column:1/-1;display:flex;align-items:center;gap:8px;margin:4px 0 -2px}
+#viewer.glT .glt-let b{font:700 13px 'Abyss Serif',Georgia,serif;color:#b48ae0;width:14px}
+#viewer.glT .glt-let i{flex:1;height:1px;background:linear-gradient(90deg,#3a2f4c,transparent)}
+#viewer.glT .gloss-item.st,#viewer.glT .gg-item{width:auto;box-sizing:border-box;gap:11px;padding:9px 12px 9px 9px;border-radius:12px;border:2px solid #3a2f4c;background:linear-gradient(#211a2c,#130e1b);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 3px 0 #0a0614}
+#viewer.glT .gloss-item.st > div:last-child{min-width:0;flex:1}
+#viewer.glT .gloss-item.st .gl-icon{width:36px;height:36px;border-radius:50%;border:2px solid #0a0614;background:radial-gradient(circle at 40% 35%,#4a3e5c,#1e1828 75%);box-shadow:0 0 0 1px #5a4c6a}
+#viewer.glT .gloss-item.st[data-g="debuff"] .gl-icon{background:radial-gradient(circle at 40% 35%,#5a2a3a,#22101a 75%);box-shadow:0 0 0 1px #7a3a4a}
+#viewer.glT .gloss-item.st[data-g="power"] .gl-icon{background:radial-gradient(circle at 40% 35%,#5a4a24,#221a0c 75%);box-shadow:0 0 0 1px #7a6430}
+#viewer.glT .gloss-item.st .gl-icon > svg{width:22px;height:22px;filter:none}
+#viewer.glT .glt-top{display:flex;align-items:center;flex-wrap:wrap;gap:4px 6px;margin-bottom:2px}
+#viewer.glT .gloss-item.st b{font:700 14.5px 'Abyss Serif',Georgia,serif;color:#f3cd78;margin-right:2px}
+#viewer.glT .gloss-item.st .gl-tiers{font:12.5px/1.4 Georgia,serif;color:#cfc4da}
+#viewer.glT .glt-mk{font:600 10.5px Georgia,serif;color:#b9afc8;border:1px solid #4a3e5c;border-radius:9px;padding:0 7px;background:#140e1c;white-space:nowrap}
+#viewer.glT .glt-mk.db{color:#ff9a8a;border-color:#6a2a34;background:#1e0c12}
+#viewer.glT .glt-mk.en{color:#ffb07a;border-color:#6a3a1a;background:#1e120a}
+#viewer.glT .gloss-item.st[data-g="enemy"] .gl-icon{background:radial-gradient(circle at 40% 35%,#5a3a24,#22140c 75%);box-shadow:0 0 0 1px #7a4a2a}
+#viewer.glT .gsearch::-webkit-search-cancel-button{filter:grayscale(1) brightness(1.6);opacity:.7;cursor:pointer}
+#viewer.glT .glt-mk.pw{color:#f3cd78;border-color:#6b4a12;background:#1e160a}
+/* Gem-Reiter: Optik angleichen (Inhalt aus gemgloss.js) */
+#viewer.glT .gg-leg{font:12px Georgia,serif;color:#8a7c9e}
+#viewer.glT .gg-h{display:flex;align-items:baseline;gap:8px;font:700 20px 'Abyss Serif',Georgia,serif;color:#f3cd78;border:0;margin:16px 0 4px;padding:0;letter-spacing:.3px}
+#viewer.glT .gg-h::before{content:"";flex:none;align-self:center;width:8px;height:8px;transform:rotate(45deg);background:linear-gradient(135deg,#ffe08a,#c08020);border:1px solid #0a0614;margin-right:2px}
+#viewer.glT .gg-h::after{content:"";flex:1;align-self:center;height:1px;margin-left:6px;background:linear-gradient(90deg,rgba(176,106,255,.5),transparent)}
+#viewer.glT .gg-h small{font:12.5px Georgia,serif;color:#8a7c9e;margin-left:0}
+#viewer.glT .gg-sub{display:flex;align-items:center;gap:8px;font:700 14px 'Abyss Serif',Georgia,serif;color:#b48ae0;margin:12px 0 7px}
+#viewer.glT .gg-sub::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#3a2f4c,transparent)}
+#viewer.glT .gg-spec{font:700 16px 'Abyss Serif',Georgia,serif;margin:14px 0 8px}
+#viewer.glT .gg-spec small{font:12px Georgia,serif;color:#8a7c9e}
+#viewer.glT .gg-grid{grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:9px}
+#viewer.glT .gg-n{font:700 15px 'Abyss Serif',Georgia,serif;color:#f3cd78}
+#viewer.glT .gg-fx{font:12.5px/1.45 Georgia,serif;color:#d6cbe0}
+#viewer.glT .gg-min{font:600 10.5px Georgia,serif}
+#viewer.glT .gg-chip{font:600 10.5px Georgia,serif;color:#b9afc8;background:#140e1c;border-color:#4a3e5c}
+#viewer.glT .gg-pd{font:11.5px/1.4 Georgia,serif;border-top-color:#3a2f4c}
+#viewer.glT .gg-how{border:2px solid #3a2f4c;border-radius:12px;background:linear-gradient(#1c1626,#120d1a);box-shadow:0 3px 0 #0a0614}
+#viewer.glT .gg-how summary{font:700 14px 'Abyss Serif',Georgia,serif;color:#cdbfe0}
+#viewer.glT .gg-how ul{font:12.5px/1.6 Georgia,serif}
+/* Fuss: Gold-Schliessen */
+#viewer.glT .glt-foot{flex:none;display:flex;justify-content:center;padding-top:8px}
+#viewer.glT .glt-close{padding:7px 34px;border-radius:10px;border:2px solid #6b4a12;background:linear-gradient(#ffd76a,#e0a42a 55%,#b87a1a);color:#2a1606;font:700 15px 'Abyss Serif',Georgia,serif;letter-spacing:.4px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 3px 0 #4a2e08,0 6px 14px rgba(0,0,0,.45)}
+#viewer.glT .glt-close:hover{filter:brightness(1.08)}
+#viewer.glT .glt-close:active{transform:translateY(1px)}
