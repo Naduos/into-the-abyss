@@ -17,7 +17,6 @@ R("for(const k in SPEC_GEMS) delete SPEC_GEMS[k];", """Object.assign(GEM_TYPES, 
   anchorgem: {name:'Anchor',         spec:'chainweaver',  minTier:5, color:'#3aa8a0', adj:'Anchored',    fx:() => 'Soulbind: both linked heroes gain 3 Block'},
   wardgem:   {name:'Ward',           spec:'runebinder',   minTier:3, color:'#8ab8ff', adj:'Warding',     fx:t => `Imprint a card in a hero's hand: +${t - 1} Block`},
   permgem:   {name:'Permanence',     spec:'runebinder',   minTier:3, onlyFleet:true, color:'#e0c8ff', adj:'Permanent', fx:() => 'Imprints from this card are permanent'},
-  mastergem: {name:'Masterwork',     spec:'soulforger',   minTier:5, noFleet:true, color:'#ffcf6a', adj:'Masterwork', fx:() => 'Cards this card creates (Gifts, Sparks …) are upgraded'},
   fencegem:  {name:'Fence',          spec:'thief',        minTier:3, attackOnly:true, color:'#d0b040', adj:'Fenced', fx:t => `Kill: +${5 * t - 5} Gold`},
   mfdgem:    {name:'Mark for Death', spec:'assassin',     minTier:4, attackOnly:true, color:'#6a0a1a', adj:'Doomed', fx:t => `+${t >= 5 ? 75 : 50}% damage against enemies below 30% HP`},
   spreadgem: {name:'Spread',         spec:'deathbringer', minTier:3, color:'#9aff5a', adj:'Spreading',   fx:t => `${[0, 0, 0, 30, 50, 70][t]}% of the target's Poison spreads to its neighbors`},
@@ -43,7 +42,6 @@ R("    case 'summongem':", """    case 'aegisgem':   s.ax = {...(s.ax || {}), ge
     case 'anchorgem':  s._anchor = 1; s.linkBlock = (s.linkBlock || 0) + 3 * f; break;   // Anchor: Grund-Soulbind sichern, Auswertung nach allen Steinen (reihenfolgeunabhaengig)
     case 'wardgem':    if(!s.imprint) s.imprint = {type:'ward', n:(t - 1) * f}; else s.imprintWard = (s.imprintWard || 0) + (t - 1) * f; break;
     case 'permgem':    s.imprintPerm = true; break;
-    case 'mastergem':  s.craftUp = true; break;
     case 'fencegem':   s.ax = {...(s.ax || {}), gemFence:((s.ax || {}).gemFence || 0) + (5 * t - 5) * f}; break;
     case 'mfdgem':     s.ax = {...(s.ax || {}), gemMfd:((s.ax || {}).gemMfd || 0) + (t >= 5 ? 75 : 50) * f}; break;
     case 'spreadgem':  s.ax = {...(s.ax || {}), gemSpread:Math.min(100, ((s.ax || {}).gemSpread || 0) + [0, 0, 0, 30, 50, 70][t] * f)}; break;
@@ -60,7 +58,6 @@ R("  if(['damage', 'poison', 'burn', 'ice'].includes(g.type) && !d.dmg", """  if
   if(g.type === 'tipsygem'){ const st0 = stats({...c, gems:[]}); if(st0.style !== 'def' && st0.style !== 'off') return 'Defensive or Offensive cards only'; }
   if(g.type === 'spreadgem' && !needsTarget(stats({...c, gems:[]})) && !d.dmg) return 'Needs an enemy target';
   if(g.type === 'permgem' && !CARDS[c.key].imprint && !c.gems.some(x => x.type === 'etchgem' || x.type === 'wardgem')) return 'Cards with Imprint only';
-  if(g.type === 'mastergem' && !(stats({...c, gems:[]}).craft) && !c.gems.some(x => x.type === 'giftgem')) return 'Cards that create cards only';
   if(['damage', 'poison', 'burn', 'ice'].includes(g.type) && !d.dmg""")
 # Permanence: nur als Fleeting
 R("    if(sk.length){ const st = pick(sk); return {id:uid++, type:st, tier, fleeting:!GEM_TYPES[st].noFleet && rng() < FLEET_CHANCE}; }",
@@ -74,9 +71,7 @@ R("  MX.first = false; MX.dealt += dealt || 0;", "  MX.first = false; MX.dealt +
 R("  if(target && !target.hero){ MX.tBurn", "  if(x.gemSurge && (h.status.momentum || 0) >= 5){ h.status.momentum -= 5; s.repeats = Math.max(s.repeats || 1, 2); if(!PREVIEW) floatText(h, 'Surge!', 'crit-f'); updateUnit(h); }\n  if(target && !target.hero){ MX.tBurn")
 # Gladiator Counter
 R("  const v = Math.floor((h.block || 0) * 0.5);\n  if(v > 0){ h.status.gcounter = v;", "  const v = Math.floor((h.block || 0) * 0.5) + (h.gcBonus || 0); h.gcBonus = 0;\n  if(v > 0){ h.status.gcounter = v;")
-# Masterwork / Ward
-R("  if(s.craft) craftCards(h, s.craft, target);", "  if(s.craft) craftCards(h, s.craftUp ? {...s.craft, up:true} : s.craft, target);")
-R("      const nc = {...newCard(key), tmp:true, by:h.id};", "      const nc = {...newCard(key), tmp:true, by:h.id}; if(craft.up) nc.upgraded = true;")
+# Ward
 R("        floatText(o.h, `Imprint: ${cardName(o.c)}`, 'gold-f');", "        if(s.imprintWard) addImprint(o.c, 'ward', s.imprintWard + bonus, h.id, s.imprintPerm);   // Ward-Gem\n        floatText(o.h, `Imprint: ${cardName(o.c)}`, 'gold-f');")
 # Fold: Rune in diesem Zug gespielt
 R("c.replayTax = 0;   // sofort zählen", "c.replayTax = 0; if(c.rune) h.runeTurn = 1;   // sofort zählen")
@@ -97,7 +92,7 @@ R("function applySpecGem(s, type, t, f){", """async function specGemPost(h, c, s
 }
 function applySpecGem(s, type, t, f){""")
 # Kartentext der neuen Gems
-R("  if(s.lootGem) L.push(cnd(false, 'If it kills: create a random gem.'));", """  if(s.lootGem) L.push(cnd(false, 'If it kills: create a random gem.'));
+R("  if(s.lootGem) L.push(cnd(false, 'If it kills: create a random gem.'));", """  if(s.lootGem) L.push(cnd(false, s.lootGem > 1 ? `If it kills: create ${s.lootGem} random gems.` : 'If it kills: create a random gem.'));
   { const gx = s.ax || {};
     if(gx.gemAegis) L.push(`The hero with the lowest HP gains <b class="up">${gx.gemAegis}</b> Block.`);
     if(gx.gemZeal) L.push('Gain <b class="up">Taunt</b> for 1 turn (only from the front).');
@@ -112,5 +107,9 @@ R("  if(s.lootGem) L.push(cnd(false, 'If it kills: create a random gem.'));", ""
     if(gx.gemMfd) L.push(`<b class="up">+${gx.gemMfd}%</b> damage against enemies below 30% HP.`);
     if(gx.gemSpread) L.push(`<b class="up">${gx.gemSpread}%</b> of the target's Poison spreads to its neighbors.`);
     if(gx.gemLull) L.push(`Enemies hit with 7+ Dream lose <b class="up">${gx.gemLull}</b> Strength.`);
-    if(s.craftUp) L.push('The created cards are <b class="up">upgraded</b>.');
   }""")
+# Plunder: Prismatic erzeugt 2 Edelsteine je Kill (Legendary 1), Text oben; Stufenlogik in c30/gem_plunder.js
+R("    case 'lootgem':    s.lootGem = (s.lootGem || 0) + 1; break;", "    case 'lootgem':    s.lootGem = (s.lootGem || 0) + (t >= 6 ? 2 : 1); break;")
+# 09.12.: Soulforger-Edelsteine Kinship (giftgem) und Masterwork (mastergem) entfernt; alte Spielstaende: c30/gem_sfdel.js
+R("""  giftgem:    {name:'Kinship',     spec:'soulforger',   minTier:2, color:'#ffb03a', adj:'Kindred',    fx:t=>`An ally gets ${t >= 4 ? 2 : 1} Tailored Gift${t >= 4 ? 's' : ''}`},\n""", "")
+R("""    case 'giftgem':    if(!s.craft) s.craft = {kind:'gift', n:(t >= 4 ? 2 : 1) * f, to:'ally'}; break;\n""", "")

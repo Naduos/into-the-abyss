@@ -271,7 +271,7 @@ const CARD_BACKS = {
 };
 
 let cardBackId = (() => { try { const v = localStorage.getItem('abyssCardBack'); return v && CARD_BACKS[v] ? v : 'abyss'; } catch(e){ return 'abyss'; } })();
-function setCardBack(id){ if(!CARD_BACKS[id]) return false; cardBackId = id; try { localStorage.setItem('abyssCardBack', id); } catch(e){} cbRefreshPiles(true); return true; }
+function setCardBack(id){ if(!CARD_BACKS[id]) return false; cardBackId = id; try { localStorage.setItem('abyssCardBack', id); } catch(e){} cbRefreshPiles(true); try { cbRepaintPips(); } catch(e){} return true; }
 /* Element des Kartenrueckens; size = Breite in px (Hoehe im Kartenformat). opt.still = ohne Animation, opt.id = bestimmter Ruecken */
 function cardBackEl(size, opt = {}){
   const id = CARD_BACKS[opt.id] ? opt.id : (CARD_BACKS[cardBackId] ? cardBackId : 'abyss'), B = CARD_BACKS[id];
@@ -519,9 +519,9 @@ let cbNetG = null, cbSentAt = 0;
   try { if(NET.g && NET.g !== cbNetG){ cbNetG = NET.g;
     NET.g.on('cbk', msg => { if(msg.sameTab || !CARDBACK_ON || !msg.data || !CARD_BACKS[msg.data.back]) return;           // Host: Ruecken eines Gastes
       const g = Object.values(NET.guests || {}).find(x => x.me && x.me === msg.data.me); if(!g || !g.slot) return;
-      if(NET.backsIn[g.slot] !== msg.data.back){ NET.backsIn[g.slot] = msg.data.back; NET.backs = Object.assign({}, NET.backs, {[g.slot]:msg.data.back}); try { sendLobby(); } catch(e){} } });
+      if(NET.backsIn[g.slot] !== msg.data.back){ NET.backsIn[g.slot] = msg.data.back; NET.backs = Object.assign({}, NET.backs, {[g.slot]:msg.data.back}); try { sendLobby(); cbRepaintPips(); } catch(e){} } });
     NET.g.on('lobby', msg => { if(msg.sameTab || !CARDBACK_ON || !msg.data) return;                                           // Gast: alle Ruecken + eigenen melden
-      if(msg.data.backs) NET.backs = Object.assign({}, msg.data.backs);
+      if(msg.data.backs){ NET.backs = Object.assign({}, msg.data.backs); try { cbRepaintPips(); } catch(e){} }
       const sl = msg.data.tokens && msg.data.tokens[NET.me], now = performance.now();
       if(sl && (NET.backs || {})[sl] !== cardBackId && now - cbSentAt > 2000){ cbSentAt = now; NET.g.emit('cbk', {me:NET.me, back:cardBackId}).catch(() => {}); } });
   } } catch(e){ console.warn('cardback net', e); }
@@ -539,6 +539,16 @@ function cbVotePips(root){
     const b = cardBackEl(0, {id:cbSlotBack(sl), still:true}); b.classList.add('cbv-back'); el.appendChild(b);
     const p = document.createElement('span'); p.className = 'cbv-l'; p.textContent = letter; el.appendChild(p);
     el.style.setProperty('--cbr', ((i - (n - 1) / 2) * 7).toFixed(1) + 'deg');
+  });
+}
+/* Equip-Wechsel (eigener oder Mitspieler) bei offener Abstimmung: vorhandene Marker sofort auf den neuen Ruecken setzen */
+function cbRepaintPips(){
+  if(!CARDBACK_ON) return;
+  document.querySelectorAll('.vpip[data-cb]').forEach(el => {
+    const id = cbSlotBack(el.dataset.cb), old = el.querySelector('.cbv-back');
+    if(old && old.dataset.back === id) return;
+    const b = cardBackEl(0, {id, still:true}); b.classList.add('cbv-back');
+    if(old) old.replaceWith(b); else el.insertBefore(b, el.firstChild);
   });
 }
 (() => { const st = document.createElement('style'); st.textContent = `
