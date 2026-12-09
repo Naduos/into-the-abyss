@@ -1,7 +1,7 @@
 /* ===== Opener-Edelstein (09.12., ab Rare) =====
    Ist die Karte die ERSTE im Zug gespielte Karte des Helden (h.cardsTurn === 0): Schaden, Block und Heilung +15 % (Rare), 25 % (Epic), 35 % (Legendary), 50 % (Prismatic).
    Hat die Karte keinen solchen Wert: stattdessen 1 Karte ziehen (je Opener-Edelstein). Mehrere Opener addieren ihre Prozente.
-   Vorschau und Kartentext zeigen den Bonus nur, solange er greift (stats() prueft den Zustand: Karte auf der Hand, noch keine Karte gespielt; beim Ausspielen h._opId).
+   Vorschau und Kartentext zeigen den Bonus, solange er greift (Karte auf der Hand, noch keine Karte gespielt; beim Ausspielen h._opId) und beim Sockeln im Edelstein-Fenster.
    Prismatic-Deckeffekt: die erste Karte jedes Zuges bekommt +10 % pro Kopie (max. 3), nur Schaden/Block/Heilung. */
 const gm3OpPct = t => ({3:15, 4:25, 5:35, 6:50})[t] || 0;
 GEM_TYPES.openergem = {name:'Opener', minTier:3, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' ? GEM_COL_1209.openergem : '#34c46a'), adj:'Opening',
@@ -11,7 +11,9 @@ try { PUNCH_DEAD_GEMS.openergem = 'Never played: Opener does nothing'; } catch(e
 gm3Pd('openergem', 'Opener', n => `The first card you play each turn gets +${10 * n}% effect (damage, Block, Heal, HoT, DoT)`);
 
 /* ist c gerade (oder gleich) die erste Karte des Zuges? */
+const gm3Sock = () => { try { const g = document.getElementById('gemScreen'); return !!(g && g.classList.contains('show')); } catch(e){ return false; } };
 function gm3IsFirst(c, h){
+  if(h && c && gm3Sock()) return true;                                               // beim Sockeln: Bonus zeigen
   if(!h || !c || !gm3InFight()) return false;
   if(h._opId === c.id) return true;
   return S.phase === 'hero' && (h.cardsTurn || 0) === 0 && (h.hand || []).some(x => x.id === c.id);
@@ -40,7 +42,7 @@ function gm3IsFirst(c, h){
     _dp.apply(this, arguments);
     const og = gm3Gems(c, 'openergem'); if(!og.length) return;
     const pct = og.reduce((t, g) => t + gm3OpPct(g.tier), 0);
-    const has = gm3Boost({...s}, 100, true), on = !!cndOn('cardsLess', 1);
+    const has = gm3Boost({...s}, 100, true), h0 = gm3Hero(c), on = gm3Sock() || (h0 ? gm3IsFirst(c, h0) : !!cndOn('cardsLess', 1));
     const nm = gm3List(gm3Names(s));
     L.push(cnd(on, has ? `Opener: +${pct}% ${nm || 'effect'}.` : `Opener: draw ${og.length} card${og.length > 1 ? 's' : ''}.`));
   }; }
