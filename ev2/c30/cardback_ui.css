@@ -1,8 +1,14 @@
 /* 09.12.: Kartenruecken-Oberflaeche (Reiter Card Backs, Toast-Equip, Heldenwahl). Passend zum Achievement-Fenster (Tempel-Stil). */
-#achWin .ach-tab.cbt{align-items:center;background:linear-gradient(#1c1530,#120c1c);border-left:1px solid #3a2f4c}
-#achWin .ach-tab.cbt .cbt-ic{display:block;flex:none;align-self:center;margin-right:3px}
-#achWin .ach-tab.cbt .cbt-ic .cback{box-shadow:0 0 0 1px #0b0612,0 0 6px var(--cbglow,#b88cff)}
-#achWin .ach-tab.cbt.on{color:#ffe7a8}
+/* Knopf Card Backs rechts neben der Fortschrittsleiste */
+#achWin .ach-sum.cbu-sum{width:92%;gap:12px}
+#achWin .cbu-open{flex:none;display:flex;align-items:center;gap:7px;height:32px;padding:0 11px 0 8px;border-radius:9px;border:2px solid #4a3a62;background:linear-gradient(#2a1f3e,#150f20);color:#d8cfe6;font:800 12.5px Cinzel,serif;letter-spacing:.4px;cursor:pointer;box-shadow:0 2px 0 #0a0614,inset 0 1px 0 rgba(255,255,255,.08);white-space:nowrap}
+#achWin .cbu-open i{display:block;line-height:0}
+#achWin .cbu-open .cback{box-shadow:0 0 0 1px #0b0612,0 0 6px var(--cbglow,#b88cff)}
+#achWin .cbu-open u{text-decoration:none}
+#achWin .cbu-open span{font:600 11.5px Georgia,serif;color:#a99dbd}
+#achWin .cbu-open:hover{border-color:#c8a860;color:#ffe7a8}
+#achWin .cbu-open.on{color:#ffe7a8;border-color:#e2b23a;background:linear-gradient(#5a4470,#33264a);box-shadow:0 2px 0 #0a0614,inset 0 -2px 0 #e2b23a}
+#achWin .cbu-open.on span{color:#d6c4ee}
 .cbu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .cbu-tile{position:relative;display:flex;gap:12px;align-items:center;padding:10px 12px 10px 10px;border-radius:12px;border:2px solid #3a2f4c;background:linear-gradient(#211a2c,#130e1b);box-shadow:inset 0 1px 0 rgba(255,255,255,.04),0 3px 0 #0a0614;overflow:hidden;min-height:130px;box-sizing:border-box}
 .cbu-tile.own{border-color:#6a4a86;background:linear-gradient(#2a2038,#16101f)}
@@ -32,11 +38,12 @@
 .cbu-dr .cback{box-shadow:0 0 0 1px #0b0612,0 2px 5px rgba(0,0,0,.6)}.cbu-dr .cback.dim{filter:grayscale(.75) brightness(.5)}
 .cbu-dr .cbu-eqb.sm{margin-left:6px}
 /* Toast */
-.cbu-tst{display:flex;align-items:center;gap:6px;margin-top:5px;padding:3px 4px 3px 4px;border-radius:7px;background:rgba(10,6,18,.55);border:1px solid color-mix(in srgb,var(--cbglow,#b88cff) 55%,#0b0612)}
+.cbu-tst{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 8px;margin-top:6px;padding:5px 6px;border-radius:7px;background:rgba(10,6,18,.55);border:1px solid color-mix(in srgb,var(--cbglow,#b88cff) 55%,#0b0612)}
 .cbu-tst .cback{box-shadow:0 0 0 1px #0b0612,0 0 6px var(--cbglow,#b88cff)}
-.cbu-tst i{font:700 11px/1.15 Cinzel,serif;font-style:normal;color:#f3e6c8;display:flex;flex-direction:column;min-width:0;flex:1}
-.cbu-tst i small{font:600 8.5px Cinzel,serif;letter-spacing:.5px;color:#c8a860;text-transform:uppercase}
-.cbu-tst .cbu-eqb{margin:0;flex:none;pointer-events:auto}
+.cbu-tst i{font-style:normal;display:flex;flex-direction:column;gap:1px;min-width:0}
+.cbu-tst i small{font:600 8.5px Cinzel,serif;letter-spacing:.5px;color:#c8a860;text-transform:uppercase;white-space:nowrap}
+.cbu-tst i em{font:700 12px/1.15 Cinzel,serif;font-style:normal;color:#f3e6c8;white-space:normal}
+.cbu-tst .cbu-eqb{grid-column:1/3;justify-self:end;margin:0;pointer-events:auto}
 /* Heldenwahl */
 #heroSelect .hs-cbbtn{flex:none;display:flex;align-items:center;gap:7px;height:25px;margin-left:6px;padding:0 7px 0 5px;gap:5px;border-radius:8px;border:1.5px solid #4a3a62;background:linear-gradient(#241a34,#150f20);color:#d8cfe6;cursor:pointer;box-shadow:0 2px 0 #0a0614}
 #heroSelect .hs-cbbtn:hover{border-color:#c8a860;background:linear-gradient(#32244a,#1c1428)}
