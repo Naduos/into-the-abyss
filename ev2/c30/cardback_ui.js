@@ -134,7 +134,7 @@ function cbuBtn(){
   const w = document.getElementById('achWin'); if(!w) return; const sum = w.querySelector('.ach-sum'); if(!sum) return;
   sum.querySelectorAll('.cbu-open').forEach(e => e.remove());
   const ids = cbuIds(), on = ACHW.cat === 'backs', b = document.createElement('button'); b.className = 'cbu-open b-no' + (on ? ' on' : ''); b.type = 'button';
-  b.title = on ? 'Back to the achievements' : 'Card backs';
+  b.removeAttribute('title');
   const ic = document.createElement('i'); ic.appendChild(cardBackEl(16, {id:cardBackId, still:true})); b.appendChild(ic);
   b.insertAdjacentHTML('beforeend', `<u>Card Backs</u><span>${ids.filter(cbOwned).length}/${ids.length}</span>`);
   b.onclick = ev => { ev.stopPropagation(); ACHW.cat = on ? 'all' : 'backs'; ACHW.detail = null; try { achSnd('open'); } catch(e){} achRender(); };
