@@ -512,7 +512,7 @@ function cbCoverReward(h, p, st){
 /* ---------- Abstimmungen: kleine Kartenruecken des Spielers mit Anfangsbuchstaben statt Kreis (alle .vpip) ----------
    Koop: jeder Spieler meldet seinen Ruecken einmal (Gast -> Host 'cbk', Host verteilt in den Lobby-Daten 'backs'). Nur Anzeige, nicht im Spielzustand. */
 NET.backsIn = NET.backsIn || {};
-const cbSlotBack = sl => { const me = typeof myRole === 'function' ? myRole() : 'host'; const id = sl === me ? cardBackId : (NET.backs || {})[sl]; return CARD_BACKS[id] ? id : 'abyss'; };
+const cbSlotBack = sl => { const me = typeof cbuMe === 'function' ? cbuMe() : (typeof myRole === 'function' ? myRole() : 'host'); const id = sl === me ? cardBackId : (NET.backs || {})[sl]; return CARD_BACKS[id] ? id : 'abyss'; };
 { const _ld = lobbyData; lobbyData = function(){ const r = _ld.apply(this, arguments); try { if(CARDBACK_ON) r.backs = Object.assign({}, NET.backsIn, {host:cardBackId}); } catch(e){} return r; }; }
 let cbNetG = null, cbSentAt = 0;
 { const _li = listen; listen = function(topic, fn){ const r = _li.apply(this, arguments);
