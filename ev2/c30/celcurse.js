@@ -24,13 +24,13 @@ const celPlural = (n, w) => `${n} ${w}${celS(n)}`;
 
 celMkDeb('celExposed', 'Exposed', '#ffb04a',
   '<path d="M27 5L46 12V27Q46 42 27 50Q8 42 8 27V12Z" fill="#6a2a2a" stroke="#ffd24a" stroke-width="4" stroke-linejoin="round"/><path d="M27 8L22 22L31 28L24 40L28 48" stroke="#fff3c0" stroke-width="3.2" fill="none" stroke-linejoin="round"/>',
-  n => n + '%', n => `Exposed: takes ${n}% more damage until the Celestial Mage's next turn.`,
-  'Exposed', 'Wrath debuff of the Celestial Mage: the enemy takes the listed percentage more damage until the Celestial Mage\'s next turn. Stacks (max 75%, together with Forsaken).',
+  n => n + '%', n => `Exposed: takes ${n}% more damage until the Celestial Mage's next turn. Together with Forsaken: max ${CEL_EXPO_CAP}%.`,
+  'Exposed', 'Wrath debuff of the Celestial Mage: the enemy takes the listed percentage more damage until the Celestial Mage\'s next turn. Stacks (together with Forsaken max 75%).',
   (u, c, d) => { AX.icon(u, DBS.eye(c), [{transform:'scaleY(0)', opacity:0}, {transform:'scaleY(1.15)', opacity:1, offset:.3}, {transform:'scaleY(1)', opacity:1, offset:.7}, {transform:'scaleY(0)', opacity:0}], 640, {cls:'ax-g', c, dy:-26, delay:d, z:27});
     AX.ring(u, c, 70, {delay:d + 200, dur:420}); AX.sparks(u, [c, '#fff3c0'], 6, {dist:36, sz:4, shape:'shard', spin:5, delay:d + 260, dur:460}); });
 celMkDeb('celForsaken', 'Forsaken', '#b89aff',
   '<path d="M8 40Q8 16 30 8Q26 18 31 22Q39 21 47 14Q46 35 29 45Q22 48 16 45Z" fill="#3a3050" stroke="#c8b0ff" stroke-width="3" stroke-linejoin="round"/><path d="M19 26L35 38" stroke="#ff6a6a" stroke-width="3.4" stroke-linecap="round"/>',
-  n => n + '%', n => `Forsaken: takes ${n}% more damage for the rest of the fight.`,
+  n => n + '%', n => `Forsaken: takes ${n}% more damage for the rest of the fight. Together with Exposed: max ${CEL_EXPO_CAP}%.`,
   'Forsaken', 'Wrath debuff of the Celestial Mage: the enemy takes the listed percentage more damage for the rest of the fight. Stacks (max 50%; Exposed and Forsaken together max 75%).',
   (u, c, d) => { AX.icon(u, DBS.arrow(c), [{transform:'translate(0,-34px) scale(.6)', opacity:0}, {transform:'translate(0,-6px) scale(1.1)', opacity:1, offset:.4}, {transform:'translate(0,10px) scale(.9)', opacity:0}], 560, {cls:'ax-g', c, at:'top', dy:-8, delay:d, z:27});
     AX.sparks(u, [c, '#e8dcff', '#3a3050'], 9, {at:'top', dy:6, dir:Math.PI / 2, spread:1.6, dist:44, sz:5, shape:'dust', grav:30, delay:d + 120, dur:700});
@@ -43,12 +43,12 @@ celMkDeb('celSealed', 'Sealed', '#ffd24a',
     AX.ring(u, c, 64, {delay:d + 220, dur:380}); AX.flash(u, c, {delay:d + 220, b:1.25}); });
 celMkDeb('celSmite', 'Smitten', '#ffe27a',
   '<path d="M27 4L33 20H48L36 30L41 46L27 36L13 46L18 30L6 20H21Z" fill="#ffe27a" stroke="#7a4a00" stroke-width="3" stroke-linejoin="round"/>',
-  n => celR(n), n => `Smitten: the Celestial Mage's next heal on it this turn deals ${celR(n)} more damage.`,
+  n => n, n => `Smitten: the Celestial Mage's next heal on it this turn deals ${n} more damage.`,
   'Smitten', 'Wrath debuff of the Celestial Mage: the next heal of the Celestial Mage that damages this enemy this turn deals the listed damage more.',
   (u, c, d) => { AX.icon(u, DBS.sun(c), [{transform:'scale(.3) rotate(-40deg)', opacity:0}, {transform:'scale(1) rotate(0deg)', opacity:1, offset:.4}, {transform:'scale(1.3) rotate(20deg)', opacity:0}], 520, {cls:'ax-g', c, delay:d, z:27}); AX.sparks(u, [c, '#fff'], 8, {dist:40, sz:4, shape:'glint', delay:d + 120, dur:520}); });
 celMkDeb('celDirge', 'Dirge', '#ffd76a',
   '<circle cx="19" cy="40" r="7.5" fill="#ffd76a" stroke="#4a3000" stroke-width="3"/><path d="M26 40V10L44 17V25L30 20" fill="none" stroke="#4a3000" stroke-width="7" stroke-linejoin="round"/><path d="M26 40V10L44 17V25L30 20" fill="none" stroke="#ffd76a" stroke-width="3.2" stroke-linejoin="round"/>',
-  n => celR(n), n => `Dirge: the next Radiant Burn tick on it deals ${celR(n)} more damage.`,
+  n => n, n => `Dirge: the next Radiant Burn tick on it deals ${n} more damage.`,
   'Dirge', 'Wrath debuff of the Celestial Mage: the next Radiant Burn tick on this enemy deals the listed damage more.',
   (u, c, d) => { [0, 1, 2].forEach(i => AX.icon(u, DBS.zzz(c), [{transform:`translate(${i * 6}px,0) scale(${.5 + i * .2})`, opacity:0}, {transform:`translate(${12 + i * 10}px,${-14 - i * 12}px) scale(${.8 + i * .25})`, opacity:1, offset:.5}, {transform:`translate(${20 + i * 14}px,${-30 - i * 16}px) scale(${.9 + i * .3})`, opacity:0}], 640, {at:'top', dx:8, dy:6, delay:d + i * 110, z:27}));
     AX.flash(u, c, {delay:d + 150, b:1.25, dur:500}); });
@@ -61,7 +61,7 @@ celMkDeb('celStarcurse', 'Starcurse', '#b89aff',
 celMkDeb('celDarkConst', 'Dark Constellation', '#ffe27a',
   '<path d="M9 41L21 15L34 31L46 12" fill="none" stroke="#3a2a00" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/><path d="M9 41L21 15L34 31L46 12" fill="none" stroke="#ffe27a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><g fill="#fff3c0" stroke="#3a2a00" stroke-width="2.4"><circle cx="9" cy="41" r="5"/><circle cx="21" cy="15" r="5"/><circle cx="34" cy="31" r="5"/><circle cx="46" cy="12" r="5"/></g>',
   (n, u) => u && u.m2wconst ? celDCount(u) + '/' + u.m2wconst : n,
-  (n, u) => { const N = u && u.m2wconst || 3, c = u ? celDCount(u) : 0; return `Dark Constellation: every ${N === 2 ? '2nd' : N + 'rd'} Radiant Burn tick deals ${celR(n)} more damage. ${c} of ${N} ticks counted.${c + 1 >= N ? ' The next tick is empowered.' : ''} Lasts until the end of the fight.`; },
+  (n, u) => { const N = u && u.m2wconst || 3, c = u ? celDCount(u) : 0; return `Dark Constellation: every ${N === 2 ? '2nd' : N + 'rd'} Radiant Burn tick deals ${n} more damage. ${c} of ${N} ticks counted.${c + 1 >= N ? ' The next tick is empowered.' : ''} Lasts until the end of the fight.`; },
   'Dark Constellation', 'Wrath debuff of the Celestial Mage: every 2nd or 3rd Radiant Burn tick on this enemy deals the listed damage more. The status shows the ticks counted. Lasts until the end of the fight.',
   (u, c, d) => { AX.ring(u, c, 90, {at:'feet', flat:true, delay:d, dur:520, s:1.3}); AX.sparks(u, [c, '#fff3c0'], 9, {dist:46, sz:4, shape:'glint', delay:d + 100, dur:620}); AX.flash(u, c, {delay:d + 120, b:1.3}); });
 celMkDeb('celCondemned', 'Condemned', '#ff8a6a',
@@ -138,6 +138,8 @@ function celExecCheck(t){
   } finally { S._celExecIn = false; }
 }
 { const _dd = dealDamage; dealDamage = function(t, amount){
+    const sm = S._celSmite;
+    if(sm && t === sm.t && amount > 0){ S._celSmite = null; const na = amount + sm.n; try { if(DMG_BD) DMG_BD.push(['Smitten', na, amount, `+${sm.n}`]); } catch(x){} arguments[1] = amount = na; }
     const m = S._celExecIn ? 1 : celTakeMul(t);
     if(m !== 1 && amount > 0){ const na = Math.max(1, Math.round(amount * m)); try { if(DMG_BD) DMG_BD.push(['Exposed / Forsaken', na, amount, `+${Math.round((m - 1) * 100)}%`]); } catch(x){} arguments[1] = na; }
     const hp0 = t ? t.hp : 0;
@@ -239,13 +241,14 @@ for(const k of ['sacredflame', 'wrathheaven']){ const o = CARDS[k].txt; CARDS[k]
         if(t && (x.cleanse || x.cleanseAllT)) MX.celRem = celStrip(t, x.cleanseAllT ? 99 : x.cleanse);        // Buffs entfernen, vor dem Schaden
       }
       if(s.wrathConv && d.cel && s.dmg > 0){
-        if(t && t.status && t.status.celSmite > 0){ s.dmg += t.status.celSmite; delete t.status.celSmite; if(!PREVIEW) updateUnit(t); }   // Astral Infusion (x1,5 im Treffer)
+        if(t && t.status && t.status.celSmite > 0){ S._celSmite = {t, n:t.status.celSmite}; delete t.status.celSmite; if(!PREVIEW) updateUnit(t); }   // Astral Infusion: fester Zuschlag auf den ersten Treffer
         if(heroList().some(u => !u.dead && u.c3ovl)) S._celOver = {sum:0};                                  // Overflowing Light: Overkill sammeln
       } 
     } catch(e){}
     return MX; }; }
 /* Nach jedem in Schaden gewandelten Heilzauber: Guiding-Light-Merker, Starcurse -> Shaken, Overkill -> Radiance (Overflowing Light) */
 function celConvPost(h, s, d, tgt){
+  S._celSmite = null;
   if(!(s.wrathConv && d.cel && s.dmg > 0)){ S._celOver = null; return; }
   if(h.m2) h.m2.healDealt = 1;
   for(const e of s.aoe ? alive() : tgt ? [tgt] : []) if(!e.dead && e.status && e.status.celStarcurse > 0) celDebuff(e, 'shaken', e.status.celStarcurse);
@@ -268,11 +271,11 @@ function celConvPost(h, s, d, tgt){
         if(K === 'veil'){ const add = Math.min(x.veil * reps, CEL_EXPO_CAP - (st.celExposed || 0)); if(add > 0) celDebuff(tgt, 'celExposed', add); }
         else if(K === 'wings'){ const add = Math.min(x.wings, CEL_FORS_CAP - (st.celForsaken || 0)); if(add > 0) celDebuff(tgt, 'celForsaken', add); }
         else if(K === 'aegis'){ tgt.m2sealN = (tgt.m2sealN || 0) + x.dbBlock; tgt.m2sealUntil = (S.round || 1) + 1; delete st.celSealed; celDebuff(tgt, 'celSealed', 2); }
-        else if(K === 'infuse') celDebuff(tgt, 'celSmite', x.infuse);
+        else if(K === 'infuse') celDebuff(tgt, 'celSmite', celWrathMul(h, x.infuse));
         else if(K === 'promise') celDebuff(tgt, 'celStarcurse', x.promise);
         else if(K === 'immortal') celDebuff(tgt, 'celCondemned', x.immortal);
-        else if(K === 'constel'){ const had = tgt.m2wconst > 0; tgt.m2wconst = had ? Math.min(tgt.m2wconst, x.constel) : x.constel; if(!had) tgt.m2wcbase = tgt.m2wtick || 0; celDebuff(tgt, 'celDarkConst', x.constelV || 12); }
-        else if(K === 'hymn'){ if((tgt.m2dot || []).length) celDebuff(tgt, 'celDirge', x.hymn); else { dealDamage(tgt, celWrathMul(h, x.hymn)); if(tgt.hp <= 0) killEnemy(tgt); } }
+        else if(K === 'constel'){ const had = tgt.m2wconst > 0; tgt.m2wconst = had ? Math.min(tgt.m2wconst, x.constel) : x.constel; if(!had) tgt.m2wcbase = tgt.m2wtick || 0; celDebuff(tgt, 'celDarkConst', celWrathMul(h, x.constelV || 12)); }
+        else if(K === 'hymn'){ if((tgt.m2dot || []).length) celDebuff(tgt, 'celDirge', celWrathMul(h, x.hymn)); else { dealDamage(tgt, celWrathMul(h, x.hymn)); if(tgt.hp <= 0) killEnemy(tgt); } }
         else if(K === 'thousand'){ for(const q of (tgt.m2dot || []).slice(n0)) q.shk = (q.shk || 0) + x.hotPow; }
       }
       if(K === 'cleanse' && x.absDraw && MX && MX.celRem >= 2) drawCards(h, x.absDraw);                       // Light of Absolution
@@ -284,10 +287,11 @@ function celConvPost(h, s, d, tgt){
     const L = (e.m2dot || []).slice();
     if(!L.length) return _et.apply(this, arguments);
     const add = new Map(); let shake = 0;
-    try { for(const q of L){ const by = S.heroes[q.by]; let b = 0;
+    try { let dirge = e.status.celDirge > 0;
+      for(const q of L){ let b = 0;
         e.m2wtick = (e.m2wtick || 0) + 1;
-        if(e.status.celDirge > 0 && !add.size){ b += celWrathMul(by, e.status.celDirge); delete e.status.celDirge; }
-        if(e.m2wconst && (e.m2wtick - (e.m2wcbase || 0)) % e.m2wconst === 0) b += celWrathMul(by, e.status.celDarkConst || 12);
+        if(dirge){ b += e.status.celDirge; delete e.status.celDirge; dirge = false; }
+        if(e.m2wconst && (e.m2wtick - (e.m2wcbase || 0)) % e.m2wconst === 0) b += e.status.celDarkConst || 18;
         if(b){ add.set(q, b); q.n += b; }
         shake += (q.shk || 0) + (e.status.celStarcurse || 0); } } catch(x){}
     const r = _et.apply(this, arguments);
@@ -307,3 +311,13 @@ function celConvPost(h, s, d, tgt){
       for(const h of heroList()) if(h.m2) h.m2.healDealt = 0;
     } catch(x){}
     return r; }; }
+
+/* Radiant-Burn-Vorschau am Lebensbalken/Tooltip: echter naechster Tick inkl. Dirge, Dark Constellation, Exposed/Forsaken */
+if(typeof rbTickAmount === 'function'){ const _rb = rbTickAmount; rbTickAmount = function(u, a){
+    const L = u && u.m2dot || [];
+    if(!L.length || !celEn(u)) return _rb.apply(this, arguments);
+    let bonus = 0, tick = u.m2wtick || 0, dirge = u.status && u.status.celDirge > 0 ? u.status.celDirge : 0;
+    for(let i = 0; i < L.length; i++){ tick++; if(dirge){ bonus += dirge; dirge = 0; } if(u.m2wconst && (tick - (u.m2wcbase || 0)) % u.m2wconst === 0) bonus += (u.status.celDarkConst || 18); }
+    const base = L.reduce((x, q) => x + (q.n || 0), 0), m = celTakeMul(u); let tot = base + bonus; if(m !== 1) tot = Math.max(1, Math.round(tot * m));
+    const dd = tot - base; L[0].n += dd;
+    try { return _rb.apply(this, arguments); } finally { L[0].n -= dd; } }; }
