@@ -99,3 +99,326 @@ function tplCodeRunes(root){
     el.classList.add('tpl-code'); el.innerHTML = [...t].map(ch => `<b class="tpl-rune">${tplEsc(ch)}</b>`).join(''); }); } catch(e){}
 }
 
+/* ---------- 1. Pausenmenue / Optionen / Players / Bestaetigung (#menu) ---------- */
+const TPL_PAUSE = {glossBtn:['book', 'Cards, gems and status effects'], mOptions:['gear', 'Speed, effects, display, audio'], mPlayersBtn:['players', 'Let friends join this run'],
+  mRestart:['restart', 'Same heroes, new start'], mQuit:['door', '']};
+function tplBtnHTML(b, ico, label, sub, key){
+  b.innerHTML = `<span class="tpl-ico">${TPL_ICON[ico] || ''}</span><span class="tpl-l">${tplEsc(label)}${sub != null ? `<small>${tplEsc(sub)}</small>` : ''}</span>${key ? `<span class="tpl-k">${key}</span>` : ''}`;
+}
+function tplMenuInit(){
+  const mp = document.querySelector('#menu .mpanel'); if(!mp || mp._tpl) return; mp._tpl = 1;
+  tplDecorate(mp, {head:false});
+  ['#mTitle', '#mPlayers > h1', '#mOpts > h1', '#mcTitle'].forEach(s => { const h = document.querySelector(s); if(h) tplHead(h); });
+  const mm = document.getElementById('mMain'); if(!mm) return;
+  const info = document.createElement('div'); info.className = 'tpl-info'; info.id = 'tplPauseInfo';
+  const top = mm.querySelector('.tpl-top'); top.after(info);
+  const list = document.createElement('div'); list.className = 'tpl-list'; info.after(list);
+  const res = document.createElement('button'); res.id = 'mResume'; res.className = 'mbtn b-no tpl-btn gold'; tplBtnHTML(res, 'play', 'Resume', 'Back to the fight', 'Esc');
+  res.addEventListener('click', ev => { ev.stopPropagation(); closeMenu(); });
+  list.appendChild(res);
+  ['glossBtn', 'mOptions', 'mPlayersBtn'].forEach(id => { const b = document.getElementById(id); if(b) list.appendChild(b); });
+  const sep = document.createElement('div'); sep.className = 'tpl-sep'; sep.id = 'tplRunSep'; sep.innerHTML = '<i></i><b>Run</b><i></i>'; list.appendChild(sep);
+  ['mRestart', 'mQuit'].forEach(id => { const b = document.getElementById(id); if(b) list.appendChild(b); });
+  Object.keys(TPL_PAUSE).forEach(id => { const b = document.getElementById(id); if(!b) return; b.classList.add('tpl-btn'); if(id === 'mQuit') b.classList.add('red'); if(id === 'mRestart') b.classList.add('mute');
+    tplBtnHTML(b, TPL_PAUSE[id][0], b.textContent.trim(), TPL_PAUSE[id][1]); });
+  /* Optionen: Gruppen, Symbole, Diagnose als kleiner Link */
+  const op = document.getElementById('mOpts');
+  if(op){
+    const row = id => { const x = document.getElementById(id); return x && x.closest('.orow'); };
+    const ico = {optSpeed:'speed', optKeys:'key', optShake:'shake', optFlash:'bolt', optDisplay:'screen', optVol:'vol', optMusic:'music', optSfx:'sfx'};
+    Object.keys(ico).forEach(id => { const r = row(id); if(r){ const s = r.querySelector(':scope > span'); if(s && !s.querySelector('.tpl-oi')) s.insertAdjacentHTML('afterbegin', `<i class="tpl-oi">${TPL_ICON[ico[id]]}</i>`); } });
+    const back = document.getElementById('mBack'), groups = [['Gameplay', ['optSpeed', 'optKeys']], ['Effects', ['optShake', 'optFlash', 'optDisplay']], ['Audio', ['optVol', 'optMusic', 'optSfx']]];
+    const runes = document.createElement('div'); runes.innerHTML = tplRunes(); op.querySelector('.tpl-top').after(runes.firstChild);
+    groups.forEach(([t, ids]) => { const s = document.createElement('div'); s.innerHTML = tplSep(t); op.insertBefore(s.firstChild, back); ids.forEach(id => { const r = row(id); if(r) op.insertBefore(r, back); }); });
+    const lg = row('optLog'); if(lg){ lg.classList.add('tpl-diag'); op.insertBefore(lg, back); const b = document.getElementById('optLog'); if(b && !b.querySelector('.tpl-oi')){ b.innerHTML = `<i class="tpl-oi">${TPL_ICON.log}</i>Save diagnostics log`; } }
+  }
+}
+function tplPauseInfo(){
+  try {
+    const box = document.getElementById('tplPauseInfo'); if(!box) return;
+    const run = !!S.runActive, res = document.getElementById('mResume'), sep = document.getElementById('tplRunSep');
+    if(res){ res.style.display = run ? '' : 'none'; const sm = res.querySelector('small'); if(sm) sm.textContent = S.phase === 'hero' || S.phase === 'enemy' ? 'Back to the fight' : 'Back to the game'; }
+    const vis = id => { const b = document.getElementById(id); return b && b.style.display !== 'none'; };
+    if(sep) sep.style.display = vis('mRestart') || vis('mQuit') ? '' : 'none';
+    const q = document.getElementById('mQuit'), qs = q && q.querySelector('small');
+    if(qs) qs.textContent = !run ? 'Back to the title screen' : S.mode === 'guest' ? 'Leave the co-op game' : 'Your run is saved';
+    const pl = document.getElementById('mPlayersBtn'), ps = pl && pl.querySelector('small');
+    if(ps) ps.textContent = S.mode === 'host' ? 'Code and hero control' : 'Let friends join this run';
+    if(!run){ box.innerHTML = tplRunes(); return; }
+    const b = (typeof BIOMES !== 'undefined' && BIOMES[S.biome]) || null, total = typeof ROOMS_PER_RUN !== 'undefined' ? ROOMS_PER_RUN : 40;
+    const chips = [];
+    try { const I = diffRunInfo(); chips.push(tplChip('skull', `${tplEsc(I.name)} ×${I.fac}`)); } catch(e){}
+    try { if(S.rs && typeof rsFmtTime === 'function') chips.push(tplChip('clock', rsFmtTime(S.rs.ms || 0))); } catch(e){}
+    try { const h = (typeof viewHero === 'function' && viewHero()) || heroList()[0]; if(h) chips.push(tplChip('gold', `${h.gold || 0} Gold`)); } catch(e){}
+    box.innerHTML = `<div class="tpl-sub">${b ? `<b style="color:${b.color || '#f3cd78'}">${tplEsc(b.name)}</b>, ` : ''}Room ${S.room || 1} of ${total}</div>
+      ${chips.length ? `<div class="tpl-chips">${chips.join('')}</div>` : ''}${tplRunes()}`;
+  } catch(e){ console.warn('tpl pause', e); }
+}
+function tplMenuAnim(){ const mp = document.querySelector('#menu .mpanel'); if(!mp) return; mp.classList.remove('tpl-in'); void mp.offsetWidth; mp.classList.add('tpl-in'); }
+{ const _om = openMenu; openMenu = function(){ const was = typeof menuOpen === 'function' && menuOpen(); const r = _om.apply(this, arguments);
+    try { tplMenuInit(); tplPauseInfo(); if(!was && menuOpen()) tplMenuAnim(); } catch(e){ console.warn('tpl menu', e); } return r; }; }
+{ const _mp = menuPage; menuPage = function(id){ const r = _mp.apply(this, arguments);
+    try { tplMenuInit(); const mp = document.querySelector('#menu .mpanel'); if(mp) mp.classList.toggle('tpl-opts', id === '#mOpts'); if(id === '#mMain') tplPauseInfo(); } catch(e){} return r; }; }
+{ const _rp = renderPlayersPage; renderPlayersPage = function(){ const r = _rp.apply(this, arguments); try { tplCodeRunes(document.getElementById('mPlayersBody')); } catch(e){} return r; }; }
+try { tplMenuInit(); } catch(e){ console.warn('tpl menu init', e); }
+
+/* ---------- 2. Overlay-Panel (#panel): jeder Inhalt bekommt den Tempel-Rahmen ---------- */
+{ const _so = showOverlay; showOverlay = function(html){
+    const ov = document.getElementById('overlay'), was = !!(ov && ov.classList.contains('show'));
+    const r = _so.apply(this, arguments);
+    try {
+      const p = document.getElementById('panel');
+      if(p && ov && ov.classList.contains('show')){
+        p.classList.remove('tpl-join', 'tpl-tut', 'tpl-rew');
+        tplDecorate(p); tplCodeRunes(p);
+        if(!was){ p.classList.remove('tpl-in'); void p.offsetWidth; p.classList.add('tpl-in'); }
+      }
+    } catch(e){ console.warn('tpl overlay', e); }
+    return r; }; }
+
+/* ---------- 3. Join Co-op: 4 Runensteine als Eingabe (das echte Eingabefeld liegt unsichtbar darueber) ---------- */
+{ const _rj = renderJoin; renderJoin = function(){
+    const r = _rj.apply(this, arguments);
+    try {
+      const p = document.getElementById('panel'), inp = document.getElementById('codeIn'); if(!p || !inp) return r;
+      p.classList.add('tpl-join');
+      const h = p.querySelector('.tpl-top h1'); if(h && !h.querySelector('.tpl-hico')) h.insertAdjacentHTML('afterbegin', `<span class="tpl-hico">${TPL_ICON.portal}</span>`);
+      const sub = [...p.querySelectorAll(':scope > p')].find(x => /Enter the code/.test(x.textContent)); if(sub){ sub.textContent = 'Enter the code your host sees.'; sub.insertAdjacentHTML('afterend', tplRunes()); }
+      if(inp.classList.contains('ipin')) return r;   // exe: Adresse statt Code, Feld bleibt sichtbar
+      const wrap = document.createElement('div'); wrap.className = 'tpl-runes4';
+      wrap.innerHTML = [0, 1, 2, 3].map(() => '<span class="tpl-rune"><i class="tpl-gl"></i><b class="tpl-ch"></b></span>').join('');
+      inp.parentNode.insertBefore(wrap, inp); wrap.appendChild(inp);
+      wrap.insertAdjacentHTML('afterend', `<div class="tpl-hint">Letters only, the code is not case sensitive.</div>
+        <div class="tpl-chips">${tplChip('players', 'Up to 4 heroes')}${tplChip('gem', 'Your own gems and gold')}</div>`);
+      const R = [...wrap.querySelectorAll('.tpl-rune')]; let last = '';
+      const draw = () => { const v = (inp.value || '').toUpperCase().slice(0, 4);
+        R.forEach((el, i) => { const ch = v[i] || ''; const b = el.querySelector('.tpl-ch'); if(b.textContent !== ch){ b.textContent = ch; if(ch && i >= last.length){ el.classList.remove('eng'); void el.offsetWidth; el.classList.add('eng'); } }
+          el.classList.toggle('cur', i === Math.min(v.length, 3) && v.length < 4); });
+        if(v.length > last.length) tplSnd('stone'); last = v; };
+      inp.addEventListener('input', draw); inp.addEventListener('focus', () => wrap.classList.add('foc')); inp.addEventListener('blur', () => wrap.classList.remove('foc'));
+      wrap.addEventListener('mousedown', ev => { ev.preventDefault(); inp.focus(); });
+      inp.focus(); if(document.activeElement === inp) wrap.classList.add('foc');
+      draw();
+    } catch(e){ console.warn('tpl join', e); }
+    return r; }; }
+
+/* ---------- 4. How to play: Reiter mit Kacheln (alle Inhalte der alten Textseite bleiben erhalten) ---------- */
+const TPL_K = t => `<span class="tpl-key">${t}</span>`;
+const TPL_TUT = [
+  {t:'Basics', tiles:[
+    ['goal', 'The goal', 'Cross <b>4 biomes</b> of 10 rooms each with 1 to 4 heroes. A <b>boss</b> waits at the end of every biome, and every biome has its own Affix.'],
+    ['turns', 'Turns', `All heroes act <b>at the same time</b>, then the enemies move. Switch heroes with the buttons or ${TPL_K('Tab')}.`],
+    ['energy', 'Energy', 'Each hero gets <b>5 Energy</b> and draws <b>5 cards</b>. Unspent Energy is saved, up to 10.'],
+    ['card', 'Play a card', `Click it or drag it onto the target. Keys ${TPL_K('1')} to ${TPL_K('9')}, ${TPL_K('0')} for the 10th card. Cards marked <i>Any hero</i> can target an ally.`],
+    ['eye', 'Read the enemy', 'The icon above an enemy shows its <b>next move</b>. Kill healers and buffers first.'],
+    ['hover', 'Hover for details', 'Hover a card in your hand to see its mechanics. Hover any icon (statuses, intents, Energy) to see what it does.']],
+   flow:true},
+  {t:'Combat', tiles:[
+    ['end', 'End your turn', `Button bottom right or ${TPL_K('Space')}. Unused cards are discarded.`],
+    ['esc', 'Cancel and menu', `${TPL_K('Right-click')} or ${TPL_K('Esc')} cancels a selection. ${TPL_K('Esc')} opens the menu.`],
+    ['fallen', 'Fallen heroes', 'If one hero falls, the others fight on. Fallen heroes return after the fight.'],
+    ['chart', 'Stats', 'The <b>Stats</b> in the top bar show damage, healing, Block and buffs per hero, for this fight or the whole run.'],
+    ['crown', 'Specializations', 'Every class has 3, each with its own passive, starting deck and Legendary cards.'],
+    ['goal', 'After a boss', 'After each boss you may <b>end the run</b> with your victory or go deeper.']]},
+  {t:'After a fight', tiles:[
+    ['card', 'Pick a card', 'Choose one of the offered cards, or <b>skip</b> it for a Reroll Token.'],
+    ['gem', 'Get a gem', 'Every victory also gives a <b>gem</b> to socket into your cards.'],
+    ['path', 'Choose your path', 'After every room choose where to go: fights, elites, campfires, shops or events.'],
+    ['fire', 'Campfires', 'Rest at a campfire to <b>heal</b>, <b>upgrade</b> a card or unsocket gems.'],
+    ['star', 'Foil cards', `Foil cards (3%) glitter and have <b>+50% base values</b>. ${TPL_K('Right-click')} any card, anywhere, to see its upgrade and Foil version.`]]},
+  {t:'Gems', tiles:[
+    ['socket', 'Sockets', 'Socket gems into cards. Common cards have <b>1 slot</b>, each higher rarity 1 more.'],
+    ['specgem', 'Specialization gems', 'Specialization gems only fit your own spec.'],
+    ['fuse', 'Fuse gems', 'Pick <b>3 gems of the same rarity</b> to make <b>1 gem of the next rarity</b>. 3 identical gems keep their type.'],
+    ['fire', 'Unsocket', 'At a campfire you can take gems out of your cards again.']]},
+  {t:'Co-op', tiles:[
+    ['portal', 'Host a game', 'Host a game and share the code. Everyone plays their own hero at the same time.'],
+    ['code', 'Join', 'Click <b>Join Co-op</b> and enter the code your host sees.'],
+    ['players', 'Join a running run', 'The host opens the run under <b>Players</b>. Friends catch up automatically.'],
+    ['crown', 'Hero control', 'The host decides which heroes each player controls.']]},
+];
+const TUT = {i:0};
+function tplTutPage(){
+  const p = document.getElementById('panel'); if(!p) return;
+  const pg = p.querySelector('.tpl-tpage'), T = TPL_TUT[TUT.i]; if(!pg || !T) return;
+  const tile = ([ico, h, txt]) => `<div class="tpl-tt"><span class="tpl-ti">${TPL_ICON[ico]}</span><div><h3>${h}</h3><p>${txt}</p></div></div>`;
+  const flow = T.flow ? `${tplSep('One round')}<div class="tpl-flow tpl-stag">
+      <div class="tpl-fs"><span class="tpl-ti">${TPL_ICON.card}</span><b>Draw 5</b><small>every hero</small></div><i class="tpl-ar"></i>
+      <div class="tpl-fs"><span class="tpl-ti">${TPL_ICON.energy}</span><b>Play cards</b><small>spend Energy</small></div><i class="tpl-ar"></i>
+      <div class="tpl-fs"><span class="tpl-ti">${TPL_ICON.end}</span><b>End turn</b><small>${TPL_K('Space')}</small></div><i class="tpl-ar"></i>
+      <div class="tpl-fs"><span class="tpl-ti">${TPL_ICON.eye}</span><b>Enemies act</b><small>as their intents showed</small></div></div>` : '';
+  pg.innerHTML = `<div class="tpl-tgrid tpl-stag">${T.tiles.map(tile).join('')}</div>${flow}`;
+  pg.querySelectorAll('.tpl-stag').forEach(g => [...g.children].forEach((c, i) => { c.style.animationDelay = (i * 40) + 'ms'; }));
+  const tabs = [...p.querySelectorAll('.tpl-tabs button')]; tabs.forEach((b, i) => b.classList.toggle('on', i === TUT.i));
+  const bar = p.querySelector('.tpl-tbar'), on = tabs[TUT.i];
+  if(bar && on){ bar.style.width = '100px'; bar.style.transform = `translateX(${on.offsetLeft}px) scaleX(${on.offsetWidth / 100})`; }
+  p.querySelectorAll('.tpl-dots i').forEach((d, i) => d.classList.toggle('on', i === TUT.i));
+  const nx = document.getElementById('tutNext'); if(nx) nx.textContent = TUT.i < TPL_TUT.length - 1 ? 'Next' : 'Done';
+}
+showTutorial = function(){
+  TUT.i = 0;
+  showOverlay(`<h1>How to Play</h1>${tplRunes()}
+    <div class="tpl-tabs"><i class="tpl-tbar"></i>${TPL_TUT.map((T, i) => `<button class="b-no" data-i="${i}">${T.t}</button>`).join('')}</div>
+    <div class="tpl-tpage"></div>
+    <div class="tpl-dots">${TPL_TUT.map((T, i) => `<i data-i="${i}" title="${T.t}"></i>`).join('')}</div>
+    <div class="mrow"><button class="mbtn b-sec" id="ovBtn">Back</button><button class="mbtn b-pri" id="tutNext">Next</button></div>`, () => hideOverlay(), true);
+  try {
+    const p = document.getElementById('panel'); p.classList.add('tpl-tut');
+    const h = p.querySelector('.tpl-top h1'); if(h && !h.querySelector('.tpl-hico')) h.insertAdjacentHTML('afterbegin', `<span class="tpl-hico">${TPL_ICON.book}</span>`);
+    const go = i => { TUT.i = Math.max(0, Math.min(TPL_TUT.length - 1, i)); tplTutPage(); };
+    p.querySelectorAll('.tpl-tabs button, .tpl-dots i').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); go(+b.dataset.i); }));
+    const nx = document.getElementById('tutNext'); if(nx) nx.onclick = ev => { ev.stopPropagation(); if(TUT.i < TPL_TUT.length - 1) go(TUT.i + 1); else hideOverlay(); };
+    tplTutPage(); requestAnimationFrame(tplTutPage);
+  } catch(e){ console.warn('tpl tutorial', e); }
+};
+/* Pfeiltasten blaettern die Seiten (nur solange How to play offen ist) */
+document.addEventListener('keydown', ev => { try {
+  const p = document.getElementById('panel'), ov = document.getElementById('overlay');
+  if(!p || !p.classList.contains('tpl-tut') || !ov || !ov.classList.contains('show')) return;
+  if(ev.key === 'ArrowRight' || ev.key === 'ArrowLeft'){ ev.preventDefault(); ev.stopPropagation(); TUT.i = Math.max(0, Math.min(TPL_TUT.length - 1, TUT.i + (ev.key === 'ArrowRight' ? 1 : -1))); tplTutPage(); }
+} catch(e){} }, true);
+
+/* ---------- 5. Kartenbelohnung nach dem Sieg ---------- */
+{ const _sr = showReward; showReward = function(h, p){
+    const r = _sr.apply(this, arguments);
+    try {
+      const pan = document.getElementById('panel'), box = document.getElementById('reward'); if(!pan || !box || !p || p.fell) return r;
+      pan.classList.add('tpl-rew');
+      const hd = pan.querySelector('.tpl-top h1'); if(hd && !hd.querySelector('.tpl-hico')) hd.insertAdjacentHTML('afterbegin', `<span class="tpl-hico" style="width:38px;height:38px">${TPL_ICON.swords}</span>`);
+      if(!pan.querySelector('.tpl-rays')) pan.insertAdjacentHTML('afterbegin', '<div class="tpl-rays"></div>');
+      /* Beute als Chips (gleiche Werte wie zuvor im Satz) */
+      const loot = [...pan.querySelectorAll(':scope > p')].find(x => x.querySelector('.goldtxt'));
+      if(loot){ const chips = [tplChip('gold', `+${p.gold} Gold`)];
+        (p.bonus || []).forEach(b => chips.push(tplChip('star', tplEsc(b))));
+        if(p.gem && !p.gemsDone) chips.push(tplChip('gem', 'Gem next'));
+        const d = document.createElement('div'); d.className = 'tpl-loot'; d.innerHTML = chips.join(''); loot.replaceWith(d); }
+      const ch = [...pan.querySelectorAll(':scope > p')].find(x => /Choose a card/.test(x.textContent));
+      if(ch){ const d = document.createElement('div'); d.innerHTML = tplSep('Choose a card'); ch.replaceWith(d.firstChild); }
+      /* Karten auf Sockeln, Seltenheit als Schein und Schriftzug */
+      /* verdeckte Belohnung (Kartenruecken): Seltenheit erst nach dem Aufdecken zeigen */
+      const rar = (w, i) => { const key = p.cards[i], rr = key && CARDS[key] ? CARDS[key].rarity : 'common', R = RARITY[rr] || RARITY.common, hid = w.classList.contains('cb-covered');
+        w.style.setProperty('--rc', hid ? '#6a5a7a' : R.color); const rn = w.querySelector('.tpl-rar'); if(rn) rn.textContent = hid ? '?' : R.name;
+        const g = w.querySelector('.tpl-pg'); if(g && !hid && g._hid){ g._hid = 0; g.style.animationDelay = '0ms'; g.style.animation = 'none'; void g.offsetWidth; g.style.animation = ''; } if(g && hid) g._hid = 1; };
+      [...box.children].forEach((w, i) => {
+        w.classList.add('tpl-ped'); w.style.animationDelay = (120 + i * 110) + 'ms';
+        if(!w.querySelector('.tpl-ps')){ w.insertAdjacentHTML('beforeend', '<i class="tpl-pg"></i>');
+          const lab = w.querySelector('.rlabel'); const ps = document.createElement('i'); ps.className = 'tpl-ps';
+          const rn = document.createElement('div'); rn.className = 'tpl-rar';
+          if(lab) w.insertBefore(ps, lab); else w.appendChild(ps); ps.after(rn); }
+        const g = w.querySelector('.tpl-pg'); if(g) g.style.animationDelay = (420 + i * 110) + 'ms';
+        rar(w, i); if(w.classList.contains('cb-covered')) new MutationObserver((ms, ob) => { rar(w, i); if(!w.classList.contains('cb-covered')) ob.disconnect(); }).observe(w, {attributes:true, attributeFilter:['class']}); });
+      const sk = document.getElementById('ovBtn'); if(sk && sk.classList.contains('skip') && !sk.querySelector('.tpl-ico')){
+        const sm = sk.querySelector('small'), lab = (sk.firstChild && sk.firstChild.nodeType === 3 ? sk.firstChild.textContent : 'Skip').trim();
+        sk.classList.add('tpl-btn', 'c'); sk.innerHTML = `<span class="tpl-ico">${TPL_ICON.token}</span><span class="tpl-l">${tplEsc(lab)}${sm ? sm.outerHTML : ''}</span>`; }
+      const rb = document.getElementById('rerollBtn'); if(rb && !rb.querySelector('.tpl-ico')){
+        const sm = rb.querySelector('small'), lab = (rb.firstChild && rb.firstChild.nodeType === 3 ? rb.firstChild.textContent : 'Reroll').trim();
+        rb.classList.add('tpl-btn', 'c'); rb.innerHTML = `<span class="tpl-ico">${TPL_ICON.restart}</span><span class="tpl-l">${tplEsc(lab)}${sm ? sm.outerHTML : ''}</span>`; }
+    } catch(e){ console.warn('tpl reward', e); }
+    return r; }; }
+
+/* ---------- 6. Speicherplaetze und Bestaetigungen (.c3conf-box) ---------- */
+const TPL_ROM = ['I', 'II', 'III', 'IV', 'V', 'VI'];
+function tplSlots(box){
+  try {
+    const L = c3SlotList(), total = typeof ROOMS_PER_RUN !== 'undefined' ? ROOMS_PER_RUN : 40, per = typeof BOSS_EVERY !== 'undefined' ? BOSS_EVERY : 10;
+    const h2 = box.querySelector('.tpl-top h2'); if(h2 && !h2.querySelector('.tpl-hico')) h2.insertAdjacentHTML('afterbegin', `<span class="tpl-hico" style="width:28px;height:28px">${TPL_ICON.crypt}</span>`);
+    const sub = box.querySelector(':scope > p'); if(sub && !sub.classList.contains('tpl-sub')){ sub.classList.add('tpl-sub'); sub.insertAdjacentHTML('afterend', tplRunes()); }
+    box.querySelectorAll('.c3slot').forEach(t => {
+      if(t._tpl) return; t._tpl = 1;
+      const n = +t.dataset.n, sv = (L[n - 1] || {}).sv, num = `<span class="tpl-num">${TPL_ROM[n - 1] || n}</span>`;
+      const lbl = t.querySelector('.c3s-n'); if(lbl) lbl.remove();
+      if(!sv){ const e = t.querySelector('.c3s-empty'), txt = e ? e.textContent : 'Empty';
+        t.innerHTML = `${num}<span class="tpl-candle">${TPL_ICON.candle}<i class="tpl-cg"></i><i class="tpl-cf">${TPL_ICON.cflame}</i></span><div class="tpl-et">${tplEsc(/start here/.test(txt) ? 'Empty' : txt)}</div><div class="tpl-es">${/start here/.test(txt) ? 'Start your new run here' : 'No run in this crypt'}</div>`;
+        return; }
+      t.classList.add('on'); t.insertAdjacentHTML('afterbegin', num);
+      const bi = sv.biome && BIOMES[sv.biome], room = sv.room || 1;
+      const rm = t.querySelector('.c3s-room');
+      if(rm){ const prog = [0, 1, 2, 3].map(k => { const f = Math.max(0, Math.min(per, room - k * per)); return `<i><b style="width:${f / per * 100}%"></b></i>`; }).join('');
+        rm.outerHTML = `<i class="tpl-plinth"></i>${bi ? `<div class="tpl-bi" style="color:${bi.color || '#f3cd78'};text-shadow:0 0 10px ${bi.glow || 'transparent'}">${tplEsc(bi.name)}</div>` : ''}
+          <div class="tpl-room">Room ${room} of ${total}, ${sv.coop ? 'Co-op' : 'Solo'}</div><div class="tpl-prog">${prog}</div>
+          <div class="tpl-chips">${tplChip('players', `${(sv.heroes || []).length} hero${(sv.heroes || []).length === 1 ? '' : 'es'}`)}${tplChip('goal', `Biome ${Math.min(4, Math.max(1, Math.ceil(room / per)))} of 4`)}</div>`; }
+      const mt = t.querySelector('.c3s-meta'); if(mt){ const d = new Date(sv.at || 0), pd = x => String(x).padStart(2, '0'); mt.textContent = `Saved ${pd(d.getDate())}.${pd(d.getMonth() + 1)}. at ${pd(d.getHours())}:${pd(d.getMinutes())}`; }
+    });
+  } catch(e){ console.warn('tpl slots', e); }
+}
+function tplConf(o){
+  try {
+    const box = o.querySelector('.c3conf-box'); if(!box) return;
+    if(!box._tplIn){ box._tplIn = 1; box.classList.add('tpl-in'); }
+    tplDecorate(box);
+    if(box.classList.contains('c3slots-box')) tplSlots(box);
+  } catch(e){ console.warn('tpl conf', e); }
+}
+try {
+  new MutationObserver(ms => { for(const m of ms) for(const n of m.addedNodes) if(n.nodeType === 1 && n.classList && n.classList.contains('c3conf')){
+    tplConf(n); new MutationObserver(() => tplConf(n)).observe(n, {childList:true}); } }).observe(document.body, {childList:true});
+} catch(e){}
+
+/* ---------- 7. Inventar (Viewer): Tempel, Helden-Reiter, Geldbeutel, Gem-Beutel, Passiv, Deck mit Typ-Zaehlern ---------- */
+const TPL_TYPE = {attack:['Attack', '#ff6a5a'], skill:['Skill', '#c080ff'], block:['Block', '#5aa8ff'], buff:['Power', '#ffd36b']};
+function tplViewerDeco(){
+  const vp = document.querySelector('#viewer .vpanel'); if(!vp || vp._tpl) return; vp._tpl = 1;
+  vp.insertAdjacentHTML('afterbegin', '<i class="tpl-pil l tpl-deco"></i><i class="tpl-pil r tpl-deco"></i>');
+  const t = document.getElementById('vTitle'); if(!t) return;
+  t.insertAdjacentHTML('beforebegin', `<i class="tpl-torch tpl-deco">${tplFlame()}</i>`); t.insertAdjacentHTML('afterend', `<i class="tpl-torch r tpl-deco">${tplFlame()}</i>`);
+}
+{ const _si = showInventory; showInventory = function(){
+    const v = document.getElementById('viewer'), was = !!(v && v.classList.contains('show') && v.classList.contains('tpl-inv')), prevId = INV.id;
+    const r = _si.apply(this, arguments);
+    try {
+      const g = document.getElementById('vGrid'); if(!v || !g || !v.classList.contains('show') || !INV.open) return r;
+      const h = S.heroes[INV.id]; if(!h) return r;
+      tplViewerDeco(); v.classList.add('tpl-inv');
+      const vp = v.querySelector('.vpanel'); vp.classList.add('tpl');
+      const tt = document.getElementById('vTitle'); tt.textContent = 'Inventory'; tt.classList.add('tpl-vt');
+      const note = document.getElementById('vNote'); if(note) note.textContent = mine(h.id) ? (heroList().length > 1 ? '' : h.name) : `${h.name} belongs to ${pName(S.roles[h.id])}, view only.`;
+      const kids = [...g.children], tabs = kids.find(x => x.classList.contains('inv-tabs')), gold = kids.find(x => x.classList.contains('bag-gold'));
+      const cards = kids.filter(x => !x.classList.contains('inv-tabs') && !x.classList.contains('bag-gold') && !x.classList.contains('ghead') && !x.classList.contains('vsec') && !x.classList.contains('vempty') && !x.classList.contains('gemtile') && !x.classList.contains('gunk'));
+      const gems = kids.filter(x => x.classList.contains('gemtile') || x.classList.contains('gunk'));
+      const cnt = {}; h.deck.forEach(c => { const t = (CARDS[c.key] || {}).type; if(t) cnt[t] = (cnt[t] || 0) + 1; });
+      const counters = Object.keys(TPL_TYPE).filter(k => cnt[k]).map(k => { const [n, c] = TPL_TYPE[k]; return `<span style="color:${c};border-color:${c}55;background:${c}14">${cnt[k]} ${n}</span>`; }).join('');
+      let sp = null; try { sp = (SPECS[clsOf(h.id)] || []).find(x => x.id === h.spec); } catch(e){}
+      const cols = document.createElement('div'); cols.className = 'tpl-cols';
+      cols.innerHTML = `<div class="tpl-left"><div class="tpl-pan tpl-purse"><h4>Purse</h4></div>
+        <div class="tpl-pan"><h4>Gem Bag <span style="color:#9a8cb0;letter-spacing:1px">(${h.gems.length})</span></h4><div class="tpl-gems"></div></div>
+        ${sp && sp.passive ? `<div class="tpl-pan tpl-pas"><h4>Passive</h4><p>${sp.passiveName ? `<b>${sp.passiveName}</b><br>` : ''}${sp.passive}</p></div>` : ''}</div>
+        <div class="tpl-pan tpl-deckp"><div class="tpl-dh"><h4>Deck</h4><span class="tpl-n">${h.deck.length} card${h.deck.length === 1 ? '' : 's'}</span><div class="tpl-cnt">${counters}</div></div><div class="tpl-deck"></div></div>`;
+      g.innerHTML = ''; if(tabs) g.appendChild(tabs); g.appendChild(cols);
+      if(gold){ const gt = gold.querySelector('.goldtxt'); if(gt){ const tn = [...gt.childNodes].find(x => x.nodeType === 3 && /Gold/.test(x.textContent)); if(tn){ const m = /(\d+)/.exec(tn.textContent); tn.textContent = m ? m[1] : tn.textContent; gt.insertAdjacentHTML('beforeend', '<span class="tpl-gl">Gold</span>'); } }
+        cols.querySelector('.tpl-purse').appendChild(gold); }
+      const gb = cols.querySelector('.tpl-gems');
+      if(gems.length) gems.forEach(x => gb.appendChild(x));
+      else gb.innerHTML = `<div class="tpl-tray">${'<i></i>'.repeat(8)}</div><div class="vempty">No unused gems. Gems are found after victories.</div>`;
+      const dk = cols.querySelector('.tpl-deck'); cards.forEach((c, i) => { c.style.animationDelay = Math.min(i, 14) * 22 + 'ms'; dk.appendChild(c); });
+      if(!was || prevId !== INV.id){ dk.classList.add('tpl-fan'); setTimeout(() => dk.classList.remove('tpl-fan'), 900); }
+      if(!was){ vp.classList.remove('tpl-in'); void vp.offsetWidth; vp.classList.add('tpl-in'); }
+    } catch(e){ console.warn('tpl inventory', e); }
+    return r; }; }
+/* andere Viewer-Ansichten (Stapel, Gold senden …) ohne Tempel-Inventar-Layout */
+try { const g = document.getElementById('vGrid'), v = document.getElementById('viewer');
+  if(g && v) new MutationObserver(() => { if(v.classList.contains('tpl-inv') && !g.querySelector(':scope > .tpl-cols')){ v.classList.remove('tpl-inv'); const vp = v.querySelector('.vpanel'); if(vp) vp.classList.remove('tpl', 'tpl-in'); } }).observe(g, {childList:true}); } catch(e){}
+
+/* ---------- 8. Gem-Fusion: leerer Zustand mit Bild 3 -> 1 ---------- */
+{ const _rg = renderGemScreen; renderGemScreen = function(){
+    const r = _rg.apply(this, arguments);
+    try {
+      if(gsMode !== 'fuse') return r;
+      const fv = document.getElementById('gsFuseView'); if(!fv || fv.querySelector('.tpl-fz')) return r;
+      if(fv.querySelector('.gxf:not(.short)')) return r;   // es gibt etwas zu verschmelzen
+      const d = document.createElement('div'); d.className = 'tpl-fz';
+      d.innerHTML = `<div class="tpl-fzr"><div class="tpl-tray3"><i>${TPL_ICON.gem}</i><i>${TPL_ICON.gem}</i><i>${TPL_ICON.gem}</i></div><i class="tpl-ar"></i><div class="tpl-out">${TPL_ICON.gemb}</div></div>
+        <b>Nothing to fuse yet</b><p>Collect <b style="color:#ffd36b">3 gems of the same rarity</b>. They become 1 gem of the next rarity.</p>`;
+      const em = fv.querySelector('.vempty'); if(em) em.replaceWith(d); else fv.appendChild(d);
+    } catch(e){ console.warn('tpl fuse', e); }
+    return r; }; }
+
+/* ---------- 9. Upgrade am Lagerfeuer: Amboss-Kopfzeile, Karten im Steinrahmen ---------- */
+{ const _cu = showCampUpgrade; showCampUpgrade = function(){
+    const r = _cu.apply(this, arguments);
+    try {
+      const rs = document.getElementById('roomScreen'), h1 = rs && rs.querySelector('.rs-head h1'), grid = document.getElementById('upGrid'); if(!h1 || !grid) return r;
+      rs.classList.add('tpl-up'); rs.scrollTop = 0;
+      if(!h1.querySelector('.tpl-anv')) h1.insertAdjacentHTML('afterbegin', `<span class="tpl-anv">${TPL_ICON.anvil}</span>`);
+      grid.classList.add('tpl-stag'); [...grid.children].forEach((c, i) => { c.style.animationDelay = Math.min(i, 16) * 25 + 'ms'; });
+    } catch(e){ console.warn('tpl upgrade', e); }
+    return r; }; }
