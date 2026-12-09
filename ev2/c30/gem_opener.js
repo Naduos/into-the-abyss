@@ -16,16 +16,17 @@ function gm3IsFirst(c, h){
   if(h._opId === c.id) return true;
   return S.phase === 'hero' && (h.cardsTurn || 0) === 0 && (h.hand || []).some(x => x.id === c.id);
 }
-{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+{ const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
     try { if(c && s && !c.rune){
       const og = gm3Gems(c, 'openergem'), anyDeck = gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdopenergem);
       if(og.length || anyDeck){
         const h = gm3Hero(c);
         if(h && gm3IsFirst(c, h)){
           const pct = og.reduce((t, g) => t + gm3OpPct(g.tier), 0) + 10 * gm3Deck(h, 'openergem');
+          s = gm3Raw(s, s => {
           const had = gm3Boost({...s}, 100, true);                                   // gibt es Schaden/Block/Heilung zu erhoehen?
           if(pct) gm3Boost(s, pct, true);
-          if(og.length && !had) s.draw = (s.draw || 0) + og.length;                  // keine Werte: Karten ziehen
+          if(og.length && !had) s.draw = (s.draw || 0) + og.length; });              // keine Werte: Karten ziehen
         }
       } } } catch(e){ console.error(e); }
     return s; }; }

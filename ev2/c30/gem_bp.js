@@ -5,6 +5,10 @@
    Prozent runden je Wert auf ganze Zahlen, mindestens +1; mehrere Quellen addieren ihre Prozente und runden einmal. */
 const GM3_BP_HP = 5;
 const gm3BpPct = t => 10 + 5 * (t - 2);                                       // Uncommon 10 ... Prismatic 30
+/* Celestial-Wrath-Text (celtxt.js) liefert stats() mit +50 % hochgerechnet (s._celRaw = Rohwerte). Edelstein-Prozente muessen VOR der +50 % wirken (wie im echten Treffer): auf die Rohwerte anwenden, dann neu hochrechnen. */
+function gm3Raw(s, fn){
+  if(s && s._celRaw && typeof celTxtScale === 'function'){ const raw = {...s._celRaw}; fn(raw); return celTxtScale(raw); }
+  fn(s); return s; }
 const gm3Up = (v, pct) => v + Math.max(1, Math.round(v * pct / 100));
 /* Welche Werte der Karte die %-Edelsteine (Blood Pact, Opener, Gamble, Deckeffekte) erhoehen. Generisch ueber Feldlisten statt Karte fuer Karte:
    dmg (nur Opener, Deckeffekte, Gamble), block, heal, hot (Heal over Time, im Wrath = Radiant Burn), poison, burn, bleed (DoT-Stapel, die die Karte verteilt). */
@@ -60,8 +64,8 @@ GEM_TYPES.bloodpactgem = {name:'Blood Pact', minTier:2, noFleet:true, prism:true
   fx:t => `Lose ${GM3_BP_HP} HP when played. Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) of the card +${gm3BpPct(t)}%, not direct damage`};
 if(!GEM_ORDER.includes('bloodpactgem')) GEM_ORDER.push('bloodpactgem');
 
-/* nur Karten mit Block- oder Heilwerten (Regel 13: nie ein Edelstein ohne Wirkung), auch wenn erst das Upgrade sie bringt */
-function gm3HasBH(c){ try { return [false, true].some(up => { const s0 = stats({...c, gems:[], upgraded:up || !!c.upgraded}); return gm3Boost(s0, 100, false); }); } catch(e){ return false; } }
+/* nur Karten, die IN IHREM AKTUELLEN Zustand (nicht erst nach dem Upgrade) Block, Heilung, HoT oder DoT-Stapel haben (Regel 13: nie ein Edelstein ohne Wirkung) */
+function gm3HasBH(c){ try { const s0 = stats({...c, gems:[]}); return gm3Boost(s0, 100, false); } catch(e){ return false; } }
 { const _cs = canSocket; canSocket = function(c, g){
     const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || g.type !== 'bloodpactgem') return r;
     return gm3HasBH(c) ? '' : 'Heal, Block, HoT and DoT cards only'; }; }
@@ -69,13 +73,14 @@ function gm3HasBH(c){ try { return [false, true].some(up => { const s0 = stats({
 try { if(typeof PUNCH_DEAD_GEMS !== 'undefined') PUNCH_DEAD_GEMS.bloodpactgem = 'Never played: nothing to boost'; } catch(e){}
 
 /* Wirkung in stats(): Selbstschaden + Prozent; Prismatic-Deckeffekt: +10 % pro Kopie auf Schaden, Block, Heilung jeder Karte des Helden */
-{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+{ const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
     try { if(c && s && !c.rune){
+      s = gm3Raw(s, s => {
       let pct = 0;
       for(const g of gm3Gems(c, 'bloodpactgem')){ pct += gm3BpPct(g.tier); s.selfDmg = (s.selfDmg || 0) + GM3_BP_HP; }
       if(pct) gm3Boost(s, pct, !!s.wrathConv);   // Wrath: Heilung ist schon Schaden und skaliert mit
       if(gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdbloodpactgem)){
-        const h = gm3Hero(c), n = gm3Deck(h, 'bloodpactgem'); if(n) gm3Boost(s, 10 * n, true); }
+        const h = gm3Hero(c), n = gm3Deck(h, 'bloodpactgem'); if(n) gm3Boost(s, 10 * n, true); } });
     } } catch(e){ console.error(e); }
     return s; }; }
 
@@ -103,3 +108,10 @@ gm3Pd('bloodpactgem', 'Blood Pact', n => `Whenever you play a card, lose ${n} HP
     try { document.querySelectorAll('.dmgprev.selfhurt[data-fix]').forEach(el => { const fix = +el.dataset.fix || 0, shown = el.style.display !== 'none';
       if(!shown && fix > 0){ el.style.display = ''; el.innerHTML = `<b>−${fix}</b>`; el.dataset.tip = `You lose ${fix} HP`; }
       else if(shown && fix > 0) el.dataset.tip = `You lose ${el.textContent.replace(/\D/g, '')} HP (card cost, Thorns)`; }); } catch(e){} }; }
+
+/* Hover-Begriff + Glossar (Regel 7), wie Gamble */
+GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 5 HP, in return its Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +10%, Rare +15%, Epic +20%, Legendary +25%, Prismatic +30%. Direct damage is not increased.']);
+try { KW_TERMS['Blood Pact'] = ['Blood Pact']; KW_SCAN = null; } catch(e){}
+{ const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
+    try { if(c && gm3Gems(c, 'bloodpactgem').length){ const g = GLOSS_STATUS.find(x => x[1] === 'Blood Pact'); if(g && !r.some(x => x && x[1] === 'Blood Pact')) r.unshift(g); } } catch(e){}
+    return r; }; }

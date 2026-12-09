@@ -6,6 +6,7 @@
    Prismatic-Deckeffekt: Zug mit 0 Energie beenden: 5 Block pro Kopie (max. 3). */
 const gm3FinV = t => ({draw:t >= 6 ? 2 : 1, en:t >= 4 ? 1 : 0, blk:t >= 5 ? 10 : 0});
 const gm3FinSum = gems => gems.reduce((a, g) => { const v = gm3FinV(g.tier); a.draw += v.draw; a.en += v.en; a.blk += v.blk; return a; }, {draw:0, en:0, blk:0});
+const gm3FinShort = v => '+' + v.draw + ' card' + (v.draw > 1 ? 's' : '') + (v.en ? `, +${v.en} Energy` : '') + (v.blk ? `, +${v.blk} Block` : '');   // knapp fuer die Kartenzeile
 const gm3FinText = v => { const L = [`draw ${v.draw} more card${v.draw > 1 ? 's' : ''}`]; if(v.en) L.push(`${v.en} Energy`); if(v.blk) L.push(`${v.blk} Block`);
   const g = L.slice(1); return L[0] + (g.length ? ' and gain ' + (g.length > 1 ? g.join(' and ') : g[0]) : ''); };
 GEM_TYPES.finalegem = {name:'Finale', minTier:3, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' ? GEM_COL_1209.finalegem : '#3550e0'), adj:'Final',
@@ -54,5 +55,5 @@ try { KW_SCAN = null; } catch(e){}
 { const _dp = m2DescPost; m2DescPost = function(c, s, d, L){
     _dp.apply(this, arguments);
     const fg = gm3Gems(c, 'finalegem'); if(!fg.length) return;
-    L.push(cnd(false, `Finale: next turn ${gm3FinText(gm3FinSum(fg))}.`));
+    L.push(cnd(false, `Finale: next turn ${gm3FinShort(gm3FinSum(fg))}.`));
   }; }
