@@ -45,7 +45,7 @@ c3Add({
     c3txt:(s, x, b) => [...DW_LUC(s, x, b), 'The last card you played this turn gains Reverie.', ...(c3Live() ? (() => { const e = dwRememberTarget(c3Live()); return [C3K(!!e, e ? `Affects: ${CARDS[e.key].name}` : 'No card to remember')]; })() : [])]},
   dw2_phantomblades:{name:'Phantom Blades', rarity:'uncommon', cost:2, type:'attack', dmg:4, hits:2, ax:{dwRev:1}, up:{dmg:1}, upText:'+1 damage per hit', c3kw:['Reverie'], c3txt:DW_RVT},
   dw2_dreamwithin:{name:'Dream Within a Dream', rarity:'rare', cost:2, type:'buff', buff:{key:'dwDreamIn', n:3}, buffText:'Whenever you play a Dreamcopy, deal 3 damage to a random enemy and gain 3 Block.', up:{buffN:1}, upText:'+1 damage and Block', c3kw:['Dreamcopy']},
-  dw2_rudeawakening:{name:'Rude Awakening', rarity:'rare', cost:2, type:'attack', dmg:6, ax:{c3:'dwRude', dwPer:3}, up:{dmg:3}, upText:'+3 damage', c3kw:['Lucidity'],
+  dw2_rudeawakening:{name:'Rude Awakening', rarity:'rare', cost:2, type:'attack', dmg:6, ax:{c3:'dwRude', dwPer:5}, up:{dmg:3}, upText:'+3 damage', c3kw:['Lucidity'],
     c3txt:(s, x, b) => [`+${C3V(x, b, 'dwPer')} damage per Lucidity.`, 'Spend all Lucidity.']},
   dw2_recurring:{name:'Recurring Nightmare', rarity:'rare', cost:2, type:'attack', dmg:5, dream:2, ax:{dwRev:1, dwNow:1}, up:{dmg:2, dream:1}, upText:'+2 damage, +1 Dream', c3kw:['Reverie', 'Dreamcopy', 'Dream (Dreamweaver)'],
     c3txt:(s, x, b, c) => c && c.dwCopy ? [] : [DW_RV, C3K(c3Live() ? alive().some(e => (e.status.dream || 0) + (s.dream || 0) >= 7) : null, 'If the target has 7+ Dream: add the Dreamcopy now.')]},

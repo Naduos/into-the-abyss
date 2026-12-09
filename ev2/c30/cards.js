@@ -76,6 +76,11 @@ c3Add({
 C3H.overflow = {post:async (h, c, s, d, K) => { const u = K.c3r && K.c3r.hero ? K.c3r : h; const o = u.c3ovl || {p:0, q:0};
   u.c3ovl = {p:Math.max(o.p, s.ax.c3p), q:Math.max(o.q, s.ax.c3q)}; u.status.c3ovl = u.c3ovl.p; if(!PREVIEW) updateUnit(u); }};
 C3H.sunrise = {};
+/* 09.12.: Overflowing Light Foil: Prozent +25 (max 100), Radiance-Max x1.5 (Foil+Upgrade 100 % / max 60) */
+{ const _af = applyFoil; applyFoil = function(s, d){
+    const r = _af.apply(this, arguments);
+    if(s && s.ax && s.ax.c3 === 'overflow') s.ax = {...s.ax, c3p:Math.min(100, s.ax.c3p + 25), c3q:Math.ceil(s.ax.c3q * 1.5)};
+    return r; }; }
 c3Add({
   c3_grove:{name:'Sacred Grove', rarity:'rare', cost:2, type:'skill', ax:{c3:'grove', c3p:30}, up:{ax:{c3p:10}}, upText:'40%',
     c3txt:(s, x, b) => ['Transform your Spirit into <b>Deer Spirit</b>.', `Until your next turn, ALL heroes below 50% HP take ${C3V(x, b, 'c3p')}% less damage.`]},

@@ -19,6 +19,7 @@ function c30BlockReason(h, s){
   set('fatpurse', {buff:{key:'fortify', n:6}, buffText:'Gain 6 Block at the start of each of your turns.', up:{buffN:3}, upText:'9 Block'});
   set('smithoath', {buff:{key:'fortify', n:6}, buffText:'Gain 6 Block at the start of each of your turns.', up:{buffN:3}, upText:'9 Block'});
   /* ---- Mage ---- */
+  set('hymndawn', {ax:{hymn:8}, up:{ax:{hymn:4}}, upText:'+12'});                 // 09.12.: Hymn of Dawn Wert verdoppelt (4/6 -> 8/12)
   set('sunfall', {dmg:32, burnAll:12, up:{dmg:8, burnAll:4}, upText:'40 damage, Burn 16'});
   const rng = (k, a, b, ua, ub, ut) => set(k, {dmgMin:a, dmgMax:b, dmg:Math.round((a + b) / 2), up:{dmgMin:ua, dmgMax:ub, dmg:Math.round((ua + ub) / 2)}, upText:ut});
   rng('sparkinit', 4, 6, 2, 2, '6–8 damage'); rng('chainflicker', 4, 7, 1, 2, '5–9 damage'); rng('lightrepeater', 4, 6, 1, 1, '5–7 damage');
