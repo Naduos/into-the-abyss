@@ -13,9 +13,9 @@ const GM3_F = {
   block:{top:['block', 'blockAll'], ax:GEM_FLEX.blk.fields},
   heal:{top:['heal', 'healAll'], ax:[]},
   hot:{top:[], ax:['hot', 'hotPct', 'gemHot', 'deerRegrow']},
-  poison:{top:['poison', 'poisonAll'], ax:['pPoison', 'spRandP', 'neuroP', 'venomOthers']},
+  poison:{top:['poison', 'poisonAll'], ax:['pPoison', 'spRandP', 'neuroP', 'venomOthers', 'spiderP', 'spiderHitP', 'spiderAll']},   // spider*: Zusatz-Poison im Spider Spirit (spiritcards.js)
   burn:{top:['burn', 'burnAll'], ax:['armBurn']},
-  bleed:{top:[], ax:[], kx:['bleed']}};
+  bleed:{top:[], ax:[], kx:['bleed', 'lo50Bleed']}};     // lo50Bleed: Bonus-Bleed unter 50 % HP (Bloodletter)
 const GM3_DH = ['hot', 'poison', 'burn', 'bleed'];                          // DoT/HoT-Arten (Gamble skaliert Schaden/Block/Heilung selbst)
 /* wendet fn(wert) auf alle Felder der Arten an, gibt die Arten zurueck, die etwas zu aendern hatten (Schaden: dmgMin/dmgMax/backstab inklusive) */
 function gm3Map(s, kinds, fn){
