@@ -6,7 +6,7 @@
 { const st = document.createElement('style');
   st.textContent = `#kwWr{position:absolute;z-index:121;pointer-events:none;width:150px;display:flex;flex-direction:column;align-items:center;gap:6px}
 #kwWr .kwpt{font-size:12px;color:#ffd9a0;background:rgba(20,10,8,.9);padding:3px 8px;border-radius:6px;white-space:nowrap;border:1px solid #c9803a88}
-#kwWr .card{margin:0;transform:none;opacity:.72}
+#kwWr .card,#kwPrev .card,#kwPrev .kwPrevX .card{margin:0;transform:none;opacity:.97;filter:saturate(.78) brightness(.88)}
 body:has(.gxfx) #kwWr,#stage:has(#gemScreen.gx-dragging) #kwWr{display:none!important}`;
   document.head.appendChild(st); }
 function wrathAltCard(c){
