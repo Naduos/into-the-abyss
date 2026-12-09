@@ -61,8 +61,8 @@ const wrathArtOf = c => c && WRATH_ART['w_' + c.key] ? SVG['card_w_' + c.key] : 
 { const _mc = makeCard; makeCard = function(c){
     const el = _mc.apply(this, arguments);
     try {
-      if(c && wrathArtOf(c) && !PREVIEW && inCombat()){
-        const h = heroOfCard(c);
+      if(c && wrathArtOf(c) && !PREVIEW && celCmb()){
+        const h = celHeroOf(c);
         if(h && h.spec === 'celestial' && h.m2 && !h.dead){
           const base = el.querySelector('.cart-base');
           if(base && !base.querySelector(':scope > .wart')){

@@ -183,8 +183,8 @@ for(const k of ['sacredflame', 'wrathheaven']){ const o = CARDS[k].txt; CARDS[k]
     return o.apply(this, arguments); }; }
 { const _cd = cardDesc; cardDesc = function(c){
     let out = _cd.apply(this, arguments);
-    try { const h = c && heroOfCard(c);
-      if(h && celWrathOn(h) && inCombat()) out = out.replace(/Outside (?:<span[^>]*>)?Wrath(?:<\/span>)?: heal <b[^>]*>\d+<\/b> more – in (?:<span[^>]*>)?Wrath(?:<\/span>)?: <b[^>]*>(\d+)<\/b> damage instead\./, (m, v) => `Also deal <b class="up">${celR(+v)}</b> damage.`);   // Halo-Edelstein
+    try { const h = c && celHeroOf(c);
+      if(h && celWrathOn(h) && celCmb()) out = out.replace(/Outside (?:<span[^>]*>)?Wrath(?:<\/span>)?: heal <b[^>]*>\d+<\/b> more – in (?:<span[^>]*>)?Wrath(?:<\/span>)?: <b[^>]*>(\d+)<\/b> damage instead\./, (m, v) => `Also deal <b class="up">${celR(+v)}</b> damage.`);   // Halo-Edelstein
       else out = out.replace(/in (<span[^>]*>)?Wrath(<\/span>)?: <b>\d+<\/b> damage instead/, (m, a, b2) => `in ${a || ''}Wrath${b2 || ''}: deal additional damage instead`);   // Halo-Edelstein ausserhalb: keine Zahl
     } catch(e){}
     return out; }; }
@@ -193,7 +193,7 @@ for(const k of ['sacredflame', 'wrathheaven']){ const o = CARDS[k].txt; CARDS[k]
 { const _sh = m2StatsHook; m2StatsHook = function(c, s, d){
     const r = _sh.apply(this, arguments);
     try { const k = c && c.key;
-      if((CELC[k] || CELO[k]) && d.char === 'mage' && S && S.heroes && inCombat()){ const h = m2Mage(c);
+      if((CELC[k] || CELO[k]) && d.char === 'mage' && (S && S.heroes || CEL_PREV) && celCmb()){ const h = celMageOf(c);
         if(celWrathOn(h) && h.m2 && h.m2.wrath){
           if(CELC[k]){ s.wrathConv = true; s.ax = {...s.ax, needT:1, cw:1}; }
           else s.ax = {...s.ax, cwo:1}; } } } catch(e){}

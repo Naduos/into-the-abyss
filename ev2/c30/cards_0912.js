@@ -42,7 +42,7 @@ FOIL_FIELDS.ax.push('harvest', 'eclipse'); FOIL_PCT.add('harvest'); FOIL_PCT.add
 /* Wrath: Harvest zielt auf einen Gegner (Radiant Burn) */
 { const _sh = m2StatsHook; m2StatsHook = function(c, s, d){
     const r = _sh.apply(this, arguments);
-    try { if(s.ax && s.ax.harvest && d.char === 'mage' && S && S.heroes && inCombat()){ const h = m2Mage(c);
+    try { if(s.ax && s.ax.harvest && d.char === 'mage' && (S && S.heroes || CEL_PREV) && celCmb()){ const h = celMageOf(c);
       if(celWrathOn(h) && h.m2 && h.m2.wrath){ s.wrathConv = true; s.ax = {...s.ax, needT:1}; } } } catch(e){}
     return r; }; }
 

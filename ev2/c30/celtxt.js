@@ -29,7 +29,7 @@ function celTxtScale(s){
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); return CEL_TXT ? celTxtScale(s) : s; }; }
 { const _cd = cardDesc; cardDesc = function(c){
-    let on = false; try { const h = c && heroOfCard(c); on = !!(h && celWrathOn(h) && inCombat()); } catch(e){}
+    let on = false; try { const h = c && celHeroOf(c); on = !!(h && celWrathOn(h) && celCmb()); } catch(e){}
     if(!on) return _cd.apply(this, arguments);
     CEL_TXT++; let out;
     try { out = _cd.apply(this, arguments); } finally { CEL_TXT--; }

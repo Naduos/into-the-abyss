@@ -1,5 +1,10 @@
 /* ---------- Celestial: Wrath +50 % Schaden, Astral Benediction als wachsender Prozent-Brand ---------- */
 const CEL_WRATH_MUL = 1.5;
+/* Zwangs-Kontext für die Wrath-Vorschau (wrathprev.js): {h:Held} -> Texte/Bilder behandeln die Karte, als läge sie bei h im Kampf. Nur kurzzeitig gesetzt, nie im Spielzustand. */
+var CEL_PREV = null;
+const celCmb = () => inCombat() || !!CEL_PREV;
+const celHeroOf = c => CEL_PREV ? CEL_PREV.h : heroOfCard(c);
+const celMageOf = c => CEL_PREV ? CEL_PREV.h : m2Mage(c);
 const celWrathOn = h => !!(h && h.hero && h.spec === 'celestial' && m2Wrath(h) && !h.dead);
 const celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? Math.round(v * CEL_WRATH_MUL) : v;       // nur feste Werte, nie Prozent-von-Max-HP
 const celBBNow = q => q.pct * (1 + Math.floor(q.ticks / 2));                                  // X, X, 2X, 2X, 3X, 3X …
@@ -15,7 +20,7 @@ KW_TERMS['Radiant Burn'] = ['Radiant Burn'];
 /* Wrath: Astral Benediction wird zum Brand auf einem Gegner */
 { const _sh = m2StatsHook; m2StatsHook = function(c, s, d){
     const r = _sh.apply(this, arguments);
-    try { if(s.ax && s.ax.bened && d.char === 'mage' && S && S.heroes && inCombat()){ const h = m2Mage(c); if(celWrathOn(h) && h.m2 && h.m2.wrath){ s.wrathConv = true; s.ax = {...s.ax, needT:1, benedWrath:1}; } } } catch(e){}
+    try { if(s.ax && s.ax.bened && d.char === 'mage' && (S && S.heroes || CEL_PREV) && celCmb()){ const h = celMageOf(c); if(celWrathOn(h) && h.m2 && h.m2.wrath){ s.wrathConv = true; s.ax = {...s.ax, needT:1, benedWrath:1}; } } } catch(e){}
     return r; }; }
 CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
   ? [`<b class="buffline">Until the end of the fight:</b> Benediction Burn <b>${x.bened}%</b> of enemy max HP each turn, <b>+${x.bened}%</b> every 2nd turn.`]
