@@ -1029,6 +1029,6 @@ R("""refreshed – ${tgt.m2scT} turns`""", """refreshed – ${tgt.m2scT} turn${c
 exec(open('/home/claude/ev2/aimfx.py').read())   # 06.12.: cardHitGroup/tauntPeek gemeinsam fuer playCard + aimfx.js
 exec(open('/home/claude/ev2/music2.py').read())   # 06.12.: Musik pro Spielbereich + taktgenaue Ueberblendung
 # 09.12.: Starlight Constellation +50 % (8 -> 12 pro empowered Tick)
-R("recipient.status.constel = (recipient.status.constel || 0) + 8;", "recipient.status.constel = (recipient.status.constel || 0) + 12;")
+R("recipient.status.constel = (recipient.status.constel || 0) + 8;", "recipient.status.constel = (recipient.status.constel || 0) + (x.constelV || 12);")
 R("v += (t.status.constel || 8);", "v += (t.status.constel || 12);")
-R("""'3rd'} heal-over-time tick on the target heals <b>8</b> more.`""", """'3rd'} heal-over-time tick on the target heals <b>12</b> more.`""")
+R("""'3rd'} heal-over-time tick on the target heals <b>8</b> more.`""", """'3rd'} heal-over-time tick on the target heals <b${(x.constelV || 12) > 12 ? ' class="up"' : ''}>${x.constelV || 12}</b> more.`""")

@@ -76,6 +76,12 @@ c3Add({
 C3H.overflow = {post:async (h, c, s, d, K) => { const u = K.c3r && K.c3r.hero ? K.c3r : h; const o = u.c3ovl || {p:0, q:0};
   u.c3ovl = {p:Math.max(o.p, s.ax.c3p), q:Math.max(o.q, s.ax.c3q)}; u.status.c3ovl = u.c3ovl.p; if(!PREVIEW) updateUnit(u); }};
 C3H.sunrise = {};
+/* 09.12.: Foil Hymn of Dawn / Starlight Constellation: Hauptwert x1,5 (aufgerundet) */
+{ const _af = applyFoil; applyFoil = function(s, d){
+    const r = _af.apply(this, arguments);
+    if(s && s.ax && s.ax.hymn) s.ax = {...s.ax, hymn:Math.ceil(s.ax.hymn * 1.5)};
+    if(s && s.ax && s.ax.constelV) s.ax = {...s.ax, constelV:Math.ceil(s.ax.constelV * 1.5)};
+    return r; }; }
 /* 09.12.: Overflowing Light Foil: Prozent +25 (max 100), Radiance-Max x1.5 (Foil+Upgrade 100 % / max 60) */
 { const _af = applyFoil; applyFoil = function(s, d){
     const r = _af.apply(this, arguments);
