@@ -1,9 +1,9 @@
 /* ===== Neue Edelsteine 09.12.: Blood Pact (ab Uncommon), Finale und Opener (ab Rare, siehe gem_finale.js / gem_opener.js) =====
    Gemeinsame Helfer (Praefix gm3): Prozentbonus auf Karten-Werte, Held zu einer Karte, Prismatic-Deckeffekt registrieren.
-   Blood Pact: Karte kostet 5 HP (s.selfDmg, Text "Lose 5 HP." kommt automatisch), dafuer Heilung/Block +10 % (Uncommon) bis +30 % (Prismatic), je Stufe +5 %. Kein Schaden.
+   Blood Pact: Karte kostet 3 HP (s.selfDmg, Text "Lose 3 HP." kommt automatisch), dafuer Schaden/Heilung/Block/HoT/DoT +15 % (Uncommon) bis +35 % (Prismatic), je Stufe +5 %.
    Prismatic-Deckeffekt: jede ausgespielte Karte kostet 1 HP pro Kopie, Karteneffekte (Schaden, Block, Heilung) +10 % pro Kopie (max. 3 Kopien, prismdeck.js).
    Prozent runden je Wert auf ganze Zahlen, mindestens +1; mehrere Quellen addieren ihre Prozente und runden einmal. */
-const GM3_BP_HP = 5;
+const GM3_BP_HP = 3;   // 09.12. (Nutzer): 3 statt 5 HP
 const gm3BpPct = t => 15 + 5 * (t - 2);                                       // Uncommon 15 ... Prismatic 35 (Nutzer 09.12.: Grundwert +15 %)
 /* Celestial-Wrath-Text (celtxt.js) liefert stats() mit +50 % hochgerechnet (s._celRaw = Rohwerte). Edelstein-Prozente muessen VOR der +50 % wirken (wie im echten Treffer): auf die Rohwerte anwenden, dann neu hochrechnen. */
 function gm3Raw(s, fn){
@@ -110,7 +110,7 @@ gm3Pd('bloodpactgem', 'Blood Pact', n => `Whenever you play a card, lose ${n} HP
       else if(shown && fix > 0) el.dataset.tip = `You lose ${el.textContent.replace(/\D/g, '')} HP (card cost, Thorns)`; }); } catch(e){} }; }
 
 /* Hover-Begriff + Glossar (Regel 7), wie Gamble */
-GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 5 HP, in return its Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +15%, Rare +20%, Epic +25%, Legendary +30%, Prismatic +35%.']);
+GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 3 HP, in return its Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +15%, Rare +20%, Epic +25%, Legendary +30%, Prismatic +35%.']);
 try { KW_TERMS['Blood Pact'] = ['Blood Pact']; KW_SCAN = null; } catch(e){}
 { const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
     try { if(c && gm3Gems(c, 'bloodpactgem').length){ const g = GLOSS_STATUS.find(x => x[1] === 'Blood Pact'); if(g && !r.some(x => x && x[1] === 'Blood Pact')) r.unshift(g); } } catch(e){}
