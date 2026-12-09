@@ -337,7 +337,7 @@ ev2Bind = function(ev){
     const send = o => { if(!busy()) dispatch({t:'ev', h:h.id, ...o, op:o.op}); };
     const bk = roomScreen.querySelector('#citBack'); if(bk) bk.onclick = () => send({t:'ev', op:'citBack'});
     if(D.gems) roomScreen.querySelectorAll('.cit-gbtn').forEach(b => b.onclick = () => send({op:'pawnGem', gem:+b.dataset.g}));
-    else { const grid = roomScreen.querySelector('.cit-cgrid');
+    else { const grid = roomScreen.querySelector('.cit-cgrid'); if(grid) grid.innerHTML = '';   // 10.12.: bei unverändertem HTML nicht doppelt füllen
       if(grid) sortCards(h.deck).forEach(card => { const ok = D.ok(card) && !(c.kind === 'citPawnCard' && h.deck.length <= MIN_DECK);
         const w = document.createElement('div'); w.className = 'ev-card'; const el = makeCard(card); w.appendChild(el);
         if(ok){ el.classList.add('pickable'); el.onclick = () => send({op:D.op, card:card.id}); }

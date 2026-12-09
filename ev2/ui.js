@@ -179,6 +179,7 @@ function ev2Bind(ev){
   if(D.bind) D.bind(ev);
   // Auswahl-Fenster füllen
   const grid = roomScreen.querySelector('.ev2-cgrid'); if(!grid) return;
+  grid.innerHTML = '';   // 10.12.: bleibt das HTML gleich (sameUi, z. B. nach der Wahl eines Mitspielers), wird nur neu gebunden – ohne Leeren hingen die Karten doppelt drin (6 statt 3)
   const h = S.heroes[grid.dataset.h], c = ev.pend[h.id][0];
   const send = o => { if(!busy()) dispatch({t:'ev', op:'claim', h:h.id, ...o}); };
   if($('#ev2Skip')) $('#ev2Skip').onclick = () => send(c.kind === 'cards' ? {i:-1} : {card:-1});
