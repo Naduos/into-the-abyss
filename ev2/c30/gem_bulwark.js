@@ -44,7 +44,7 @@ try { RADIUS_NO_BUFF.add('gmBwk'); } catch(e){}
     } } catch(e){ console.error(e); }
     return r; }; }
 { const _fs = krFightStart; krFightStart = function(h){ const r = _fs.apply(this, arguments); try { if(h){ h.gmBwkKeep = 0; delete h.status.gmBwk; } } catch(e){} return r; }; }
-{ const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments); try { for(const h of heroList()) t += `|bw${h.id}:${h.status.gmBwk || 0}:${h.gmBwkKeep || 0}`; } catch(e){} return t; }; }
+// kein stateStr-Feld: gmBwk wird erst nach dem await des Ausspielens gesetzt (zeitlich versetzte Hashes sonst moeglich)
 
 { const _dp = m2DescPost; m2DescPost = function(c, s, d, L){
     _dp.apply(this, arguments);

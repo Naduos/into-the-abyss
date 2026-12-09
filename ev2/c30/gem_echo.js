@@ -54,10 +54,7 @@ const gmInHand = c => { const h = gm3Hero(c); return h && (h.hand || []).some(x 
 function gmEchoFade(h){ if(h && h.hand && h.hand.some(c => c.echoCopy)){ h.hand = h.hand.filter(c => !c.echoCopy); if(!PREVIEW) try { renderHand(); } catch(e){} } }
 { const _f = finishHeroTurn; finishHeroTurn = async function(h){ try { gmEchoFade(h); } catch(e){} return _f.apply(this, arguments); }; }
 { const _e = enemyTurn; enemyTurn = async function(){ try { if(!PREVIEW) for(const h of heroList()) gmEchoFade(h); } catch(e){} return _e.apply(this, arguments); }; }
-{ const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments);
-    try { for(const h of heroList()) t += `|ec${h.id}:${(h.hand || []).filter(c => c.echoCopy).length}:${Object.keys(h.gmEcho || {}).length}:${h.gmSk || 0}`; } catch(e){}
-    return t; }; }
-
+// kein eigenes stateStr-Feld: die Kopie entsteht erst NACH dem await des Ausspielens (wie alle Nach-Ausspiel-Effekte), ein Hash mitten im Zug saehe sie auf Clients zeitlich versetzt; die Handgroesse steckt schon im Basis-Hash
 /* Text */
 { const _dp = m2DescPost; m2DescPost = function(c, s, d, L){
     _dp.apply(this, arguments);
