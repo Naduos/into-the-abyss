@@ -4,7 +4,7 @@
    Prismatic-Deckeffekt: jede ausgespielte Karte kostet 1 HP pro Kopie, Karteneffekte (Schaden, Block, Heilung) +10 % pro Kopie (max. 3 Kopien, prismdeck.js).
    Prozent runden je Wert auf ganze Zahlen, mindestens +1; mehrere Quellen addieren ihre Prozente und runden einmal. */
 const GM3_BP_HP = 5;
-const gm3BpPct = t => 10 + 5 * (t - 2);                                       // Uncommon 10 ... Prismatic 30
+const gm3BpPct = t => 15 + 5 * (t - 2);                                       // Uncommon 15 ... Prismatic 35 (Nutzer 09.12.: Grundwert +15 %)
 /* Celestial-Wrath-Text (celtxt.js) liefert stats() mit +50 % hochgerechnet (s._celRaw = Rohwerte). Edelstein-Prozente muessen VOR der +50 % wirken (wie im echten Treffer): auf die Rohwerte anwenden, dann neu hochrechnen. */
 function gm3Raw(s, fn){
   if(s && s._celRaw && typeof celTxtScale === 'function'){ const raw = {...s._celRaw}; fn(raw); return celTxtScale(raw); }

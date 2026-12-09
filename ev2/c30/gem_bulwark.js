@@ -1,10 +1,10 @@
 /* ===== Bulwark-Edelstein (09.12., NUR Block-Karten, ab Rare) =====
-   Nach dem Ausspielen behaelt der Held zu Beginn seines naechsten Zuges Rare 40 % / Epic 60 % / Legendary 80 % / Prismatic 100 % seines Blocks
+   Nach dem Ausspielen behaelt der Held zu Beginn seines naechsten Zuges Rare 40 % / Epic 50 % / Legendary 60 % / Prismatic 70 % (Nutzer 09.12.) seines Blocks
    (statt ihn zu verlieren). Mehrere Quellen: der hoechste Wert gilt (kein Addieren). Der Block verfaellt in startRound ('h.block = 0', direkt davor laeuft plCounter):
    dort wird der Wert vorgemerkt (h.gmBwkKeep, Block nach dem Gegnerzug), in krTurnStart wieder aufgeschlagen (ohne Block-Modifikatoren, nur Behalten).
    Statussymbol gmBwk zeigt den vorgemerkten Prozentwert (Status heisst intern gmBwk, weil 'bulwark' der Gegner-Schadensabzug ist).
    Prismatic-Deckeffekt: zu Zugbeginn 10 % des Blocks behalten (pro Kopie, max. 3); mit dem Kartenwert gilt der hoehere. */
-const gmBwkPct = t => ({3:40, 4:60, 5:80, 6:100})[t] || 40;
+const gmBwkPct = t => ({3:40, 4:50, 5:60, 6:70})[t] || 40;
 GEM_TYPES.bulwarkgem = {name:'Bulwark', minTier:3, noFleet:true, prism:true, color:gmCol('bulwarkgem', '#7a8cb8'), adj:'Bastioned',
   fx:t => `Block cards only. After playing the card, keep ${gmBwkPct(t)}% of your Block at the start of your next turn`};
 if(!GEM_ORDER.includes('bulwarkgem')) GEM_ORDER.push('bulwarkgem');
