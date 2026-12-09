@@ -93,6 +93,8 @@ function botStep(specIdx){
           if(x.c3 === 'lockon'){ if(mom < 3 || !anyCrit || !marked) continue; sc = 125; }
           if(x.c3 === 'overdrive'){ if(mom > 3) continue; sc = 90; }
           if(x.c3 === 'verdict'){ const tot = heroList().reduce((a, u) => a + (u.status.deCover || 0), 0); if(tot < 20) continue; sc = 140; }
+          if(x.c3 === 'ballista'){ if(mom < 4 || !(marked || h.status.deLock)) continue; if(marked) target = marked.id; sc = Math.max(sc, 90 + 8 * mom); }   // Ballista Shot: nur mit viel Momentum auf ein Crit-Ziel
+          if(x.c3 === 'firedisc'){ if(mom < 4 || !atk.length) continue; sc = Math.max(sc, 70 + 5 * mom); }                               // Fire Discipline: bei Momentum 4+ und Gegnerangriffen
           if(x.c3 === 'bulwark' && !heroList().some(u => u.status.deCover)) sc = Math.min(sc, 20);
         }
         if(h.spec === 'elemental' && h.m2 && d.el){                                     // Elemental: alle 3 Elemente in einem Zug -> nächste Elementkarte doppelt (stärkste Karte dafür aufheben)

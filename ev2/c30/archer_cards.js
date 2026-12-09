@@ -1,5 +1,6 @@
 /* ===== Archer-Umbau (03.12.): 8 allgemeine Archer-Karten + 53 Deadeye-Karten (tools/archer_rework.md), Startdecks, Edelsteine ===== */
-FOIL_FIELDS.ax.push('cov', 'covAll', 'covSelf', 'sg', 'sgAll', 'sc', 'rf', 'afterMark', 'lowMark', 'rfE');
+FOIL_FIELDS.ax.push('cov', 'covAll', 'covSelf', 'sg', 'sgAll', 'sc', 'rf', 'afterMark', 'lowMark', 'rfE', 'fdCov', 'fdSg');
+const DE_BS_NAME = 'Ballista Shot';   // Nutzer 09.12.: Ballista Shot
 /* Textzeilen aus den allgemeinen ax-Feldern (Cover, Safeguard, Mark nach dem Treffer …) */
 function deLines(d){
   return (s, x, b) => { const V = k => C3V(x, b, k), L = [];
@@ -76,6 +77,12 @@ const DE_C = {
   de_huntrhythm:{name:"Hunter's Rhythm", rarity:'rare', cost:2, type:'buff', buff:{key:'deRhythm', n:1}, buffText:'Your first Crit each turn gives you 1 Energy.', up:{cost:-1}, upText:'Costs 1', c3kw:['Crit']},
   de_brothers:{name:'Brothers in Arms', rarity:'rare', cost:2, type:'buff', buff:{key:'deBrothers', n:2}, buffText:'Whenever a Cover fires, the covered hero gains 2 Might.', up:{cost:-1}, upText:'Costs 1', c3kw:['Cover']},
   de_ghillie:{name:'Ghillie Suit', rarity:'rare', cost:2, type:'block', block:10, ax:{dEnergyNext:1}, up:{block:3}, upText:'13 Block'},
+  de_firedisc:{name:'Fire Discipline', rarity:'rare', cost:1, type:'skill', ax:{c3:'firedisc', fdCov:2, fdSg:0}, up:{ax:{fdSg:1}}, upText:'+1 Safeguard per Momentum', c3kw:['Cover', 'Safeguard', 'Momentum (Archer)'], deMore:false,
+    deFoil:s => {},
+    c3txt:(s, x, b) => { const V = k => C3V(x, b, k), h = c3Live(), M = h ? (h.status.momentum || 0) : 0, fl = x.fdFlat || 0, cv = x.fdCov * M + fl;
+      const L = [`<b class="crit">Spend all Momentum:</b> ALL heroes gain ${V('fdCov')} Cover${x.fdSg > 0 ? ` and ${V('fdSg')} Safeguard` : ''} per Momentum.${h && (M || fl) ? ` <b class="up">Now: ${cv} Cover${x.fdSg > 0 && M ? ` and ${x.fdSg * M} Safeguard` : ''}</b>` : ''}`];
+      if(fl) L.push(`ALL heroes gain <b class="up">${fl}</b> Cover.`);
+      return L; }},
   /* ===== Epic ===== */
   de_deathvolley:{name:'Volley of Death', rarity:'epic', cost:3, type:'attack', dmg:3, hits:5, random:true, mark:5, crit:true, up:{dmg:1}, upText:'4 damage per hit'},
   de_lockon:{name:'Lock On', rarity:'epic', cost:0, type:'skill', selfOnly:true, exhaust:true, cond:{if:'momentum', n:3, energy:2}, ax:{c3:'lockon'}, up:{draw:1}, upText:'Also draw 1 card', c3kw:['Crit'],
@@ -97,6 +104,9 @@ const DE_C = {
   /* ===== Legendary ===== */
   de_headshot:{name:'Headshot', rarity:'legendary', cost:4, type:'attack', dmg:25, crit:true, ax:{c3:'headshot', hsTriple:1}, up:{dmg:5}, upText:'30 damage',
     c3txt:() => [cnd(!!(CND_CTX && CND_CTX.live && cndTargets().some(e => (e.status.mark || 0) >= 30)), 'If the target has 30+ Marks: the Crit deals triple damage.')]},
+  de_ballista:{name:DE_BS_NAME, rarity:'legendary', cost:3, type:'attack', dmg:12, crit:true, ax:{c3:'ballista'}, up:{dmg:3}, upText:'15 damage', c3kw:['Crit', 'Momentum (Archer)'],   // 09.12. Nutzer: Kosten 3
+    c3txt:(s, x) => { const h = c3Live(), M = h ? (h.status.momentum || 0) : 0, on = !!(h && cndTargets().some(e => (e.status.mark || 0) >= 20 || h.status.deLock));
+      return ['<b class="crit">Spend all Momentum.</b>', cnd(on, `If it Crits: +100% damage per Momentum spent.${h && M ? ` <b class="up">Now: Crit ×${2 + M}</b>` : ''}`)]; }},
   de_granddet:{name:'Grand Detonation', rarity:'legendary', cost:4, type:'attack', aoe:true, dmg:8, detonateAll:2, exhaust:true, up:{dmg:4}, upText:'12 damage'},
   de_verdict:{name:"Watcher's Verdict", rarity:'legendary', cost:2, type:'attack', dmg:16, crit:true, exhaust:true, ax:{c3:'verdict', vdMax:250, vdPct:150}, up:{ax:{vdPct:50}}, upText:'200% of the Cover removed', c3kw:['Cover'],   // 07.12. (Nutzer): Bonus 150 % der entfernten Cover, Upgrade 200 %
     c3txt:(s, x) => { const n = c3Live() ? deVerdictBonus(x, living().reduce((a, u) => a + (u.status.deCover || 0), 0)) : 0; return [`Remove all Cover from ALL heroes: deal bonus damage equal to ${x.vdPct > 150 ? `<b class="up">${x.vdPct}%</b>` : `${x.vdPct}%`} of the Cover removed (max +${x.vdMax}).${n ? ` <b class="up">Now: +${n}</b>` : ''}`]; }},
@@ -137,18 +147,18 @@ Object.assign(GEM_TYPES, {
 });
 SPEC_GEMS.deadeye = ['markgem', 'covergem', 'snipergem'];
 const DE_COVF = ['cov', 'covSelf', 'covAll', 'glCov'];
-const deCoverCard = key => { const d = CARDS[key]; return !!(d && DE_COVF.some(f => (d.ax && d.ax[f] > 0) || (d.up && d.up.ax && d.up.ax[f] > 0))); };
+const deCoverCard = key => { const d = CARDS[key]; return !!(d && (key === 'de_firedisc' || DE_COVF.some(f => (d.ax && d.ax[f] > 0) || (d.up && d.up.ax && d.up.ax[f] > 0)))); };
 { const _st = stats; stats = function(c){
     const s = _st.apply(this, arguments);
     try { if(c && c.gems && c.gems.some(g => g.type === 'covergem') && s.ax){
       const n = c.gems.filter(g => g.type === 'covergem').reduce((a, g) => a + 2 * (g.tier - 1) * (g.fleeting ? FLEET_MULT : 1), 0), f = DE_COVF.find(q => s.ax[q] > 0);
-      if(n && f) s.ax = {...s.ax, [f]:s.ax[f] + n}; } } catch(e){}
+      if(n && f) s.ax = {...s.ax, [f]:s.ax[f] + n}; else if(n && s.ax.c3 === 'firedisc') s.ax = {...s.ax, fdFlat:(s.ax.fdFlat || 0) + n}; } } catch(e){}   // Fire Discipline: Watchful = flache Cover fuer ALLE, auch bei Momentum 0
     return s; }; }
 { const _cs = canSocket; canSocket = function(c, g){
     const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || g.type !== 'covergem') return r;
     return deCoverCard(c.key) ? '' : 'Cover cards only'; }; }
 /* Regel 13: Status-/Mark-Edelsteine tragen Cover-/Fallenkarten ohne eigenen Treffer nicht (kein Wirkungsort), Thousand Cuts wiederholt dort nichts */
-{ const NOCARRY = new Set(Object.keys(C3_FLEX_CARD).filter(k => DE_C[k])), NOCUTS = new Set([...NOCARRY].filter(k => !DE_C[k].draw).concat(['de_readfield', 'de_lockon', 'de_rhythmhunt', 'de_markedpack']));
+{ const NOCARRY = new Set(Object.keys(C3_FLEX_CARD).filter(k => DE_C[k])), NOCUTS = new Set([...NOCARRY].filter(k => !DE_C[k].draw).concat(['de_readfield', 'de_lockon', 'de_rhythmhunt', 'de_markedpack', 'de_firedisc']));
   const _cs2 = canSocket; canSocket = function(c, g){
     const r = _cs2.apply(this, arguments); if(r || !c || !g || g.rune) return r;
     if(NOCARRY.has(c.key) && ['poison', 'burn', 'ice', 'lightning', 'markgem'].includes(g.type)) return 'No enemy hit on this card';
