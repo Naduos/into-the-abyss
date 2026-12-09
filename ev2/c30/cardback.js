@@ -357,6 +357,11 @@ function cardBackEl(size, opt = {}){
 .reward .cb-covered .card,.reward .cb-covered .card:hover{border-color:#0b0612!important;background:#0b0612!important;box-shadow:0 10px 20px rgba(0,0,0,.65)!important;filter:none!important}
 .reward .cb-covered .card::before,.reward .cb-covered .card::after{display:none!important}
 .reward .cb-covered:hover .card{transform:translateY(-4px)}
+.reward .cb-covered .card{transition:box-shadow .25s ease,transform .15s ease}
+.reward .cb-covered:hover .card{box-shadow:0 0 0 2px var(--cbrc2,#0000),0 0 14px 2px var(--cbrc1,#0000),0 0 30px 6px var(--cbrc3,#0000),0 10px 20px rgba(0,0,0,.65)!important}
+.reward .cb-covered.cb-foil:hover .card{animation:cbFoilGlow 1.6s linear infinite}
+@keyframes cbFoilGlow{0%,100%{box-shadow:0 0 0 2px #ff7ad988,0 0 16px 2px #ff7ad966,0 0 32px 6px #ff7ad933,0 10px 20px rgba(0,0,0,.65)}33%{box-shadow:0 0 0 2px #ffe27a88,0 0 16px 2px #ffe27a66,0 0 32px 6px #ffe27a33,0 10px 20px rgba(0,0,0,.65)}66%{box-shadow:0 0 0 2px #6adfff88,0 0 16px 2px #6adfff66,0 0 32px 6px #6adfff33,0 10px 20px rgba(0,0,0,.65)}}
+html body .reward>div>i.cb-burst,html body .reward>div>i.cb-rays{position:absolute!important}
 .cb-burst{position:absolute;left:50%;top:50%;width:200px;height:200px;margin:-100px 0 0 -100px;border-radius:50%;pointer-events:none;z-index:0}
 .cb-rays{position:absolute;left:50%;top:50%;width:320px;height:320px;margin:-160px 0 0 -160px;border-radius:50%;pointer-events:none;z-index:0}
 #cbRevealAll{min-width:150px}
@@ -399,8 +404,20 @@ function cbInitPiles(){
 
 /* ---------- Ziehen: verdeckt vom Draw Pile, dann Flip ---------- */
 let cbShufAt = 0;
+/* 10.12.: Ausserhalb der Heldenphase (Gegnerzug, Zugwechsel) setzte renderHand alle Stapelzahlen auf 0 (h = null),
+   die Kartenruecken verschwanden. Jetzt zeigen Draw/Discard/Vanish im Kampf immer die Stapel des eigenen Helden (viewHero). */
+const CB_FIGHT_PH = new Set(['enemy', 'fight']);
+function cbPileCounts(){
+  if(PREVIEW || !S || !CB_FIGHT_PH.has(S.phase) || typeof viewHero !== 'function') return;
+  const h = viewHero(); if(!h || !h.draw) return;
+  const set = (sel, n) => { const e = $(sel); if(e && e.textContent !== String(n)) e.textContent = n; };
+  set('#drawCount', h.draw.length); set('#discardCount', (h.discard || []).length); set('#vanishCount', (h.vanished || []).length);
+  const nv = !(h.vanished || []).length; const vp = $('#vanishPile'), st = $('#stage');
+  if(vp) vp.classList.toggle('none', nv); if(st) st.classList.toggle('novanish', nv);
+}
 { const _rh = renderHand; renderHand = function(newIds = []){
   const r = _rh.apply(this, arguments);
+  try { cbPileCounts(); } catch(e){ console.warn('cardback piles', e); }
   if(!CARDBACK_ON) return r;
   try { cbInitPiles(); cbRefreshPiles(); cbDrawFx(newIds); } catch(e){ console.warn('cardback', e); }
   return r; }; }
@@ -503,10 +520,14 @@ function cbCoverReward(h, p, st){
     card.querySelectorAll('.gx-wipe').forEach(x => x.remove()); card.getAnimations().forEach(a => a.cancel());
     const cov = cardBackEl(140); cov.classList.add('cb-hcover', 'cb-rcover'); card.appendChild(cov); card.classList.add('cbhid');
     w.classList.add('cb-covered');
+    { const rr = (CARDS[p.cards[idx]] || {}).rarity || 'common', c = (RARITY[rr] || RARITY.common).color;
+      w.style.setProperty('--cbrc1', c + '99'); w.style.setProperty('--cbrc2', c + '88'); w.style.setProperty('--cbrc3', c + '44');
+      if(p.foils && p.foils[idx]) w.classList.add('cb-foil'); }
     w.addEventListener('click', ev => { if(!w.classList.contains('cb-covered')) return; ev.stopPropagation(); ev.preventDefault(); flip(w); }, true);
     ['mouseover', 'mouseenter', 'pointerover'].forEach(t => w.addEventListener(t, ev => { if(w.classList.contains('cb-covered') && ev.target !== w) ev.stopPropagation(); }, true));
   });
   updBtn();
+  if(btnRow){ btnRow.style.minHeight = btnRow.offsetHeight + 'px'; }                    // Hoehe fest, auch wenn 'Reveal all' nach dem letzten Umdrehen entfaellt
 }
 
 /* ---------- Abstimmungen: kleine Kartenruecken des Spielers mit Anfangsbuchstaben statt Kreis (alle .vpip) ----------
