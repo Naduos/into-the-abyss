@@ -7,6 +7,6 @@
 #biomeIntro.show{animation:none}
 #biomeIntro.show > *{animation:biFade .8s ease-out}
 #biomeIntro .bi-name{white-space:nowrap;display:flex;justify-content:center}
-#biomeIntro.show > .cit-gear{animation:citGearIn .8s ease-out,citTick 24s steps(24) infinite}
+#biomeIntro.show > .cit-gearw{animation:citGearIn .8s ease-out both}   /* 09.12.: nur Deckkraft auf dem Wrapper, Drehung bleibt ungestoert auf dem SVG */
 @keyframes citGearIn{from{opacity:0}to{opacity:.94}}
 `; document.head.appendChild(st); }

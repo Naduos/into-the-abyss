@@ -74,9 +74,12 @@ function citSfx(kind, o = {}){
 AMB.citadel = [['cittick', 5], ['citsteam', 2], ['cithammer', 2], ['citbell', 1], ['citgear', 1]];   // Ambient: Ticken, Dampf, Hammern, ferne Glocke, Zahnrad
 
 /* ---------- Biom-Intro: grosses Zahnrad (1 Zahn pro Tick, mit Klang) und Dampf, der durch die Schrift zieht ---------- */
+/* 09.12.: Zahn-Ticks weich statt steps(24): je Sekunde 0,6 s Ruhe, dann 0,4 s sanftes Weiterdrehen um 15 Grad (ease-in-out), Winkel laeuft ueber 24 s durch */
+const CIT_TICK_KF = '@keyframes citTick{' + Array.from({length:24}, (_, k) => `${(k * 100 / 24).toFixed(3)}%,${((k + .6) * 100 / 24).toFixed(3)}%{transform:rotate(${k * 15}deg);animation-timing-function:cubic-bezier(.45,0,.3,1)}`).join('') + '100%{transform:rotate(360deg)}}';
 { const st = document.createElement('style'); st.id = 'citCss'; st.textContent = `
-#biomeIntro .cit-gear{position:absolute;left:50%;top:128px;width:520px;height:520px;margin-left:-260px;opacity:.94;pointer-events:none;animation:citTick 24s steps(24) infinite;filter:brightness(.62) saturate(.9) drop-shadow(0 0 22px rgba(240,160,60,.3))}   /* 08.12.: fast deckend und dunkler (ruhiger, Schrift lesbar) */
-@keyframes citTick{to{transform:rotate(360deg)}}
+#biomeIntro .cit-gearw{position:absolute;left:50%;top:128px;width:520px;height:520px;margin-left:-260px;opacity:.94;pointer-events:none;will-change:opacity}   /* 09.12.: Deckkraft auf eigenem Wrapper, Drehung durchgehend auf dem SVG darin (kein Sprung am Ende des Einblendens) */
+#biomeIntro .cit-gear{display:block;width:520px;height:520px;will-change:transform;animation:citTick 24s linear infinite;filter:brightness(.62) saturate(.9) drop-shadow(0 0 22px rgba(240,160,60,.3))}   /* 08.12.: fast deckend und dunkler (ruhiger, Schrift lesbar) */
+${CIT_TICK_KF}
 #biomeIntro .cit-steam{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none}
 #biomeIntro .bi-box{z-index:2}
 #roomScreen.map.cit{background:radial-gradient(ellipse at 50% 40%,rgba(18,52,92,.96),rgba(8,24,46,.98)),#0a1c34;backdrop-filter:none;background-blend-mode:normal}
@@ -100,10 +103,12 @@ AMB.citadel = [['cittick', 5], ['citsteam', 2], ['cithammer', 2], ['citbell', 1]
     const cols = ['#ffe08a', '#e0a845', '#a8702c'];
     const steam = Array.from({length:9}, (_, i) => { const x = 240 + i * 100, d = 5 + (i % 3), b = (i * .9) % d;
       return `<circle cx="${x}" cy="760" r="30" fill="#f0e6dc" opacity="0"><animate attributeName="cy" values="760;250" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/><animate attributeName="r" values="26;70" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.1;.05;0" dur="${d}s" begin="-${b}s" repeatCount="indefinite"/></circle>`; }).join('');
-    const gear = `<svg class="cit-gear" viewBox="-130 -130 260 260">${citGear(0, 0, 100, 24, cols, 0, 1, {th:16, holes:8, noShine:false}).replace('translate(0 0)', 'translate(0 0)')}</svg>`;
+    const gear = `<div class="cit-gearw"><svg class="cit-gear" viewBox="-130 -130 260 260">${citGear(0, 0, 100, 24, cols, 0, 1, {th:16, holes:8, noShine:false}).replace('translate(0 0)', 'translate(0 0)')}</svg></div>`;
     return h.replace('<div class="bi-box">', `${gear}<svg class="cit-steam" viewBox="0 0 1280 720">${steam}</svg><div class="bi-box">`); }; }
 { let last = 0; setInterval(() => { try { const el = document.getElementById('biomeIntro'); if(!el || !el.classList.contains('show') || S.biome !== 'citadel' || document.hidden) return;
-  const now = performance.now(); if(now - last >= 1000){ last = now; citSfx('tick'); } } catch(e){} }, 250); }
+  const g = el.querySelector('.cit-gear'), a = g && g.getAnimations ? g.getAnimations()[0] : null;   // 09.12.: Klick genau beim Einrasten jedes Zahns (Ende der weichen Drehung)
+  if(a && a.currentTime != null){ const k = Math.floor(a.currentTime / 1000); if(k !== last){ if(k > 0 && k > last) citSfx('tick'); last = k; } return; }
+  const now = performance.now(); if(now - last >= 1000){ last = now; citSfx('tick'); } } catch(e){} }, 40); }
 
 /* ---------- Karte: Blaupausen-Optik und Raum-Plaketten aus Messing ---------- */
 const CIT_PLAQ = (inner) => `<svg width="64" height="64" viewBox="0 0 64 64"><defs><linearGradient id="citPq" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe08a"/><stop offset=".55" stop-color="#d49a3c"/><stop offset="1" stop-color="#7a4a1a"/></linearGradient></defs>

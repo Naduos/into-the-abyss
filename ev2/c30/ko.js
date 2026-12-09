@@ -145,6 +145,7 @@ knockoutPunch = async function(h){                                      // Count
   const splash = !aoe && !!h.status.koSplash;
   let list = aoe ? A.slice() : [main]; const half = new Set();
   if(splash) [A[i - 1], A[i + 1]].filter(Boolean).forEach(e => { list.push(e); half.add(e); });
+  koSplSet(h, main, half);                                             // 09.12.: nur Animation – Splash-Nachbarn bekommen keinen eigenen Schlag, sondern die Druckwelle
   if(!aoe && (s.punchExtra || h.status.reach)){ const more = A.filter(e => !list.includes(e)).sort((a, b) => Math.abs(A.indexOf(a) - i) - Math.abs(A.indexOf(b) - i)).slice(0, (s.punchExtra || 0) + (h.status.reach || 0)); list.push(...more); }   // Radius-Edelstein / Reach: weitere Ziele
   const hits = (s.punchHits || 1) + (h.status.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1), bonusF = koBonusFrac(h.koOverFury), log = [];
   const over = h.koOver ? Math.max(0, (h.koOverFury || 0) - FURY_NEED) * 0.10 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h), feint = h.koFeint;
@@ -152,8 +153,9 @@ knockoutPunch = async function(h){                                      // Count
   retrigger(h.el, 'lunge'); await sleep(250);                         // keine Texte/Banner: der Flammenschlag zeigt es
   const gxP = h._gxCard, gxT = h._gxAtkType; h._gxCard = CARDS[c.key]; h._gxAtkType = null; h._atkN = 0; h._gxHitsTotal = hits * times;   // Flammenschlag-Animation des Knockout Champions
   let total = 0, toHp = 0, leeched = 0, pw = h.status.power || 0;
-  let pause = 240;
+  let pause = 240, owe = false;                                       // owe: Splash-Nachbarn eines Schlags ohne Pause dazwischen (gleiche Reihenfolge, nur gemeinsame Druckwelle)
   const hitOnce = async (t, amount) => {
+    if(owe && !half.has(t)){ owe = false; await sleep(pause); }
     log.push({t, amount});
     const hp0 = Math.max(0, t.hp); let dealt; if(feint){ const b = t.block, ag = t.status.aegis; t.block = 0; delete t.status.aegis; dealt = dealDamage(t, amount); if(!t.dead && t.hp > 0){ t.block = b; if(ag) t.status.aegis = ag; } } else dealt = dealDamage(t, amount);
     total += dealt; toHp += Math.max(0, Math.min(dealt, hp0));                                                              // Champion's Blood: nur Schaden aufs Leben (ohne Overkill/Block)
@@ -163,7 +165,7 @@ knockoutPunch = async function(h){                                      // Count
     if(t.hp <= 0) killEnemy(t);
     else for(const st of ['poison', 'burn', 'weak', 'vuln']){ const v = s.punchFx[st]; if(v) applyStatus(t, st === 'vuln' ? 'vulnerable' : st, v); }
     if(!t.dead && s.punchFx.ice) applyStatus(t, 'ice', s.punchFx.ice);
-    await sleep(pause);
+    if(half.has(t)) owe = true; else await sleep(pause);
   };
   let nHits = 0;
   for(let r = 0; r < reps && !h.dead; r++){                            // Thousand Cuts: ganzer Schlag mehrmals
@@ -191,11 +193,13 @@ knockoutPunch = async function(h){                                      // Count
       }
     }
   }
+  if(owe){ owe = false; await sleep(pause); }
   if(bonusF && !h.dead && alive().length){                              // Overcharged: zusätzlicher Schlag, gleiche Ziele/Treffer, Schaden × 60 % bzw. 120 %
     const src = log.slice(), pct = Math.round(bonusF * 100), bh = histBegin(h, `Counter Punch (bonus ${pct}%)`, true);
     try { retrigger(h.el, 'lunge'); await sleep(120); pause = 130; h._atkN = 0; h._gxHitsTotal = src.length;
       for(const f of src){ if(h.dead || !alive().length) break; let t = f.t; if(t.dead || t.hp <= 0) t = c3NextTgt(t); if(!t) break; await hitOnce(t, koBonusAmt(f.amount, bonusF)); } }
     finally { histEnd(bh); } }
+  if(owe){ owe = false; await sleep(pause); }
   h._gxCard = gxP; h._gxAtkType = gxT;
   if(toHp > 0 && !h.dead) heal(h, Math.floor(toHp * PUNCH_HEAL));          // Champion's Blood: heilt 10 % des Schadens aufs Leben (fehlte seit dem Umbau 30.11.)
   if(nHits && !h.dead){ if(!h.koHpG || h.koHpG.f !== S.fight) h.koHpG = {f:S.fight, n:0};   // 08.12. (Nutzer): hoechstens +3 Max HP pro Kampf
@@ -438,3 +442,64 @@ function c3DeckLen(h){ return (h && h.deck || []).filter(c => !(CARDS[c.key] && 
 { const st = document.createElement('style'); st.textContent = '.ftip{max-width:calc(100vw - 24px)}.ftip .fttxt{flex:1 1 0;min-width:0;overflow-wrap:anywhere}.ftip .fttxt span,.ftip li,.ftip .ftnext{overflow-wrap:anywhere}#tip .ftip .ftheal b,#tip .ftip .ftheal span{display:inline!important;margin:0!important}'; document.head.appendChild(st); }
 /* 08.12. (Nutzer): Last Resort braucht kein Ziel – Zeile 'Self only' ausblenden */
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments); try { if(c && c.key === 'ko_lastresort') out = out.replace('<span class="tgt">Self only</span>', ''); } catch(e){} return out; }; }
+
+/* 09.12. (Nutzer): Counter Punch mit Splash (Your Mate Too!) – nur Animation. Die Nachbarn bekommen keinen eigenen Schlag mehr:
+   ein wuchtiger Schlag aufs Hauptziel, dessen Druckwelle durch das Ziel hindurch zu den Nachbarn laeuft (Trefferblitz/Zucken/Zahl beim Eintreffen).
+   Echte Extra-Treffer (Again, Megaton, Combo …) bleiben eigene Schlaege. Schaden, Reihenfolge und Koop-Sync unveraendert (nichts in PREVIEW/FASTFWD). */
+const KO_SPL = new WeakMap();                                            // Held -> {main, side:Set, mid}
+function koSplSet(h, main, side){ try { if(PREVIEW || !h) return; if(side && side.size) KO_SPL.set(h, {main, side, mid:null}); else KO_SPL.delete(h); } catch(e){} }
+{ const st = document.createElement('style'); st.id = 'koSplCss'; st.textContent = `
+.ax-kobeam{position:absolute;display:block;pointer-events:none;transform-origin:0 50%;border-radius:50%;
+  background:linear-gradient(180deg,rgba(255,80,20,0) 0%,rgba(255,90,20,.55) 26%,#ffb040 40%,#fff3c8 50%,#ffb040 60%,rgba(255,90,20,.55) 74%,rgba(255,80,20,0) 100%);
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 82%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 82%,transparent 100%);filter:drop-shadow(0 0 8px #ff6a1a)}
+.ax-kofront{position:absolute;display:block;pointer-events:none;border-radius:50%;border:3px solid #ffc860;
+  box-shadow:0 0 10px #ff7a1a,inset 0 0 10px rgba(255,150,40,.8);background:radial-gradient(ellipse at 30% 50%,rgba(255,240,200,.35),rgba(255,120,30,0) 70%)}
+`; document.head.appendChild(st); }
+function koShockSfx(n){                                                  // tiefes "Wumm" der Druckwelle + gedaempfter Aufprall je Nachbar (keine hohen Toene)
+  try { const A = AUDIO.state; if(!A || !A.ctx || !A.g || !A.g.sfx) return; const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx;
+    const env = (t0, a, pk, dec) => { const g = c.createGain(); g.gain.setValueAtTime(.0001, t0); g.gain.linearRampToValueAtTime(pk, t0 + a); g.gain.exponentialRampToValueAtTime(.0001, t0 + a + dec); g.connect(out); return g; };
+    const sine = (t0, f0, f1, d, pk) => { const o = c.createOscillator(); o.type = 'sine'; o.frequency.setValueAtTime(f0, t0); o.frequency.exponentialRampToValueAtTime(f1, t0 + d * .7); o.connect(env(t0, .006, pk, d)); o.start(t0); o.stop(t0 + d + .1); };
+    const nz = (t0, d, f0, f1, pk) => { const len = Math.max(1, Math.floor(c.sampleRate * (d + .05))), b = c.createBuffer(1, len, c.sampleRate), x = b.getChannelData(0); for(let i = 0; i < len; i++) x[i] = Math.random() * 2 - 1;
+      const s = c.createBufferSource(); s.buffer = b; const f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .8; f.frequency.setValueAtTime(f0, t0); f.frequency.exponentialRampToValueAtTime(f1, t0 + d);
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1600; s.connect(f); f.connect(lp); lp.connect(env(t0, d * .3, pk, d * .7)); s.start(t0); s.stop(t0 + d + .06); };
+    sine(t, 86, 34, .42, .26); nz(t, .26, 260, 900, .1);                // Druckwelle laeuft los
+    sine(t + .14, 130, 52, .18, .16 + .02 * Math.min(2, n - 1)); nz(t + .14, .12, 700, 300, .07);   // Eintreffen bei den Nachbarn
+  } catch(e){} }
+function koShock(h, sp, ts){                                             // Druckwelle vom Hauptziel durch zu den Nachbarn
+  const M = sp.main && sp.main.el && sp.main.el.isConnected ? AX.mid(sp.main) : sp.mid; if(!M) return false;
+  const T = 150;                                                         // Laufzeit bis zum Nachbarn
+  const sc = AX.sc(ts[0]), L = AX.layer(T + 700);
+  ts.forEach(t => {
+    const B = AX.mid(t), dx = B.x - M.x, dy = B.y - M.y, len = Math.hypot(dx, dy) || 1, dir = dx >= 0 ? 1 : -1, ang = Math.atan2(dy, dx), hh = 30 * sc;
+    const bm = document.createElement('i'); bm.className = 'ax-kobeam';
+    bm.style.cssText = `left:${M.x}px;top:${M.y - hh / 2}px;width:${len}px;height:${hh}px;transform:rotate(${ang}rad)`; L.appendChild(bm);
+    bm.animate([{clipPath:'inset(0 100% 0 0)', opacity:1, transform:`rotate(${ang}rad) scaleY(.55)`}, {clipPath:'inset(0 0 0 0)', opacity:1, transform:`rotate(${ang}rad) scaleY(1)`, offset:.4},
+                {clipPath:'inset(0 0 0 70%)', opacity:.55, transform:`rotate(${ang}rad) scaleY(.7)`, offset:.75}, {clipPath:'inset(0 0 0 100%)', opacity:0, transform:`rotate(${ang}rad) scaleY(.3)`}],
+               {duration:T / .4, easing:'cubic-bezier(.25,.6,.35,1)', fill:'both'});
+    const fr = document.createElement('i'); fr.className = 'ax-kofront'; const fw = 20 * sc, fh = 92 * sc;
+    fr.style.cssText = `left:${M.x - fw / 2}px;top:${M.y - fh / 2}px;width:${fw}px;height:${fh}px`; L.appendChild(fr);
+    fr.animate([{transform:`translate(${dx * .08}px,${dy * .08}px) scale(.5,.45)`, opacity:0}, {transform:`translate(${dx * .3}px,${dy * .3}px) scale(.8,.8)`, opacity:1, offset:.18},
+                {transform:`translate(${dx}px,${dy}px) scale(1,1.05)`, opacity:.95, offset:.6}, {transform:`translate(${dx + dir * 34 * sc}px,${dy}px) scale(1.25,1.35)`, opacity:0}],
+               {duration:T / .6, easing:'cubic-bezier(.3,.5,.4,1)', fill:'both'});
+    // Eintreffen: Trefferblitz, Zucken weg vom Hauptziel, kurzer Stern auf der zugewandten Seite, Funken fliegen weiter
+    AX.flash(t, '#ff8a2a', {delay:T, b:1.9, r:14, dur:340});
+    AX.knock(t, dir * 16 * sc, {y:-2, rot:dir * 4, delay:T, dur:300});
+    AX.burst(t, '#ff6a1a', 86, {n:9, r0:22, core:'#fff3c0', delay:T, dur:320, dx:-dir * 16});
+    AX.ring(t, '#ffb040', 64, {delay:T, dur:380, s:2.1});
+    AX.sparks(t, ['#ffd24a', '#ff8a2a', '#fff3c0'], 9, {dir:dir > 0 ? 0 : Math.PI, spread:1.2, dist:74, sz:4, grav:22, delay:T, dur:460});
+  });
+  AX.ring(sp.main && sp.main.el && sp.main.el.isConnected ? sp.main : ts[0], '#ff9a3a', 120, {at:'feet', flat:true, s:3.2, dur:460});   // Bodenwelle unter dem Hauptziel
+  koShockSfx(ts.length);
+  return true;
+}
+{ const F = typeof ATK_FX !== 'undefined' && ATK_FX.knockout; if(F){
+  const H0 = F.hit, A0 = F.area;
+  const sideOf = (h, ts) => { const sp = KO_SPL.get(h); return sp && ts.length && ts.every(t => sp.side.has(t)) ? sp : null; };
+  F.hit = function(h, t, n, last){ const sp = sideOf(h, [t]);
+    if(sp){ h._atkN = Math.max(0, (h._atkN || 1) - 1); if(koShock(h, sp, [t])) return; }
+    const sm = KO_SPL.get(h); if(sm && sm.main === t){ try { sm.mid = AX.mid(t); } catch(e){} if(!((h._gxHitsTotal || 0) > 1)) last = true; }   // Splash-Schlag: ein dicker Schlag (etwas groesser)
+    return H0.call(this, h, t, n, last); };
+  F.area = function(h, ts, n, last){ const sp = sideOf(h, ts);
+    if(sp){ h._atkN = Math.max(0, (h._atkN || 1) - 1); if(koShock(h, sp, ts)) return; }
+    return A0.apply(this, arguments); };
+} }
