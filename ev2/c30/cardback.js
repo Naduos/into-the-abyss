@@ -23,6 +23,16 @@ const cbStar = (cx, cy, r, ri, n = 5, rot = -90) => { const p = []; for(let i = 
 const cbPenta = (cx, cy, r) => { const p = []; for(let i = 0; i < 5; i++){ const a = (-90 + i * 144) * Math.PI / 180; p.push(`${(cx + Math.cos(a) * r).toFixed(2)} ${(cy + Math.sin(a) * r).toFixed(2)}`); } return 'M' + p.join('L') + 'Z'; };
 const cbGear = (cx, cy, r, teeth, depth) => { const p = []; const n = teeth * 4; for(let i = 0; i < n; i++){ const a = (i / n) * Math.PI * 2, rr = (i % 4 < 2) ? r : r - depth; p.push(`${(cx + Math.cos(a) * rr).toFixed(2)} ${(cy + Math.sin(a) * rr).toFixed(2)}`); } return 'M' + p.join('L') + 'Z'; };
 
+const cbFacets = (cx, cy, O, k, dark, light, lx = -.6, ly = -.8) => {
+  const T = O.map(([x, y]) => [cx + (x - cx) * k, cy + (y - cy) * k]);
+  const mix = (a, b, t) => { const p = s => [1, 3, 5].map(i => parseInt(s.slice(i, i + 2), 16)); const A = p(a), B = p(b); return '#' + A.map((v, i) => Math.round(v + (B[i] - v) * t).toString(16).padStart(2, '0')).join(''); };
+  let out = '';
+  for(let i = 0; i < O.length; i++){ const j = (i + 1) % O.length, mx = (O[i][0] + O[j][0]) / 2 - cx, my = (O[i][1] + O[j][1]) / 2 - cy, l = Math.hypot(mx, my) || 1;
+    const t = Math.max(0, Math.min(1, .5 + .5 * ((mx / l) * lx + (my / l) * ly) / Math.hypot(lx, ly)));
+    out += `<path d="M${O[i].map(v => v.toFixed(2))}L${O[j].map(v => v.toFixed(2))}L${T[j].map(v => v.toFixed(2))}L${T[i].map(v => v.toFixed(2))}Z" fill="${mix(dark, light, t)}" stroke="#08060c" stroke-width=".55" stroke-linejoin="round"/>`; }
+  return {out, T};
+};
+
 const CARD_BACKS = {
   abyss:{name:'Abyssal Sigil', glow:'#b88cff', edge:'#2a1046',
     svg:u => `<defs>${cbBase(u, '#3a1462', '#12061f')}
@@ -53,27 +63,38 @@ const CARD_BACKS = {
         <path d="${cbPenta(50, 76.5, 29.5)}" fill="none" stroke="#1a0204" stroke-width="4.4" stroke-linejoin="round"/><path d="${cbPenta(50, 76.5, 29.5)}" fill="none" stroke="url(#${u}pg)" stroke-width="2.2" stroke-linejoin="round"/>
         <path class="cb-flick" d="${cbPenta(50, 76.5, 29.5)}" fill="none" stroke="#fff8d0" stroke-width="1.1" stroke-linejoin="round"/>
         ${[0, 72, 144, 216, 288].map(a => { const r = (a - 90) * Math.PI / 180; return `<circle cx="${(50 + Math.cos(r) * 34).toFixed(2)}" cy="${(76.5 + Math.sin(r) * 34).toFixed(2)}" r="2.6" fill="#ffe08a" stroke="#1a0204" stroke-width="1.2"/>`; }).join('')}</g>
-      ${['M-2.5 -4 L2.5 -4 M0 -4 L0 4 M-2.5 1 L2.5 4', 'M-2.5 4 L0 -4 L2.5 4 M-1.5 1 L1.5 1', 'M-2.5 -4 L2.5 4 M2.5 -4 L-2.5 4 M0 -4 L0 4', 'M-2.5 -4 L-2.5 4 L2.5 0 Z', 'M0 -4 L2.5 0 L0 4 L-2.5 0Z M0 -4 L0 4'].flatMap((d, i) => [[16, 44 + i * 16.5, d, i], [84, 44 + i * 16.5, d, 4 - i]]).map(([x, y, d, i]) => `<path class="cb-rune" style="animation-delay:-${(i * .55 + (x > 50 ? .3 : 0)).toFixed(2)}s" transform="translate(${x} ${y})" d="${d}" fill="none" stroke="#ffb24a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/>`).join('')}
+      ${['M-2.5 -4 L2.5 -4 M0 -4 L0 4 M-2.5 1 L2.5 4', 'M-2.5 4 L0 -4 L2.5 4 M-1.5 1 L1.5 1', 'M-2.5 -4 L2.5 4 M2.5 -4 L-2.5 4 M0 -4 L0 4', 'M-2.5 -4 L-2.5 4 L2.5 0 Z', 'M0 -4 L2.5 0 L0 4 L-2.5 0Z M0 -4 L0 4'].flatMap((d, i) => [[16, 44 + i * 16.5, d, i], [84, 44 + i * 16.5, d, 4 - i]]).map(([x, y, d, i]) => `<g transform="translate(${x} ${y})"><path class="cb-rune" style="animation-delay:-${(i * .55 + (x > 50 ? .3 : 0)).toFixed(2)}s" d="${d}" fill="none" stroke="#ffb24a" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}
       <g clip-path="url(#${u}cl)">${[[22, 0], [34, 1.3], [50, .6], [63, 2.1], [76, .9], [42, 2.8], [58, 3.4], [28, 1.9], [70, 3.0]].map(([x, d], i) => `<circle class="cb-ember" style="animation-delay:-${d}s;animation-duration:${3.4 + (i % 3) * .5}s" cx="${x}" cy="140" r="${1.1 + (i % 3) * .35}" fill="${i % 2 ? '#ffd27a' : '#ff8a2a'}"/>`).join('')}
         ${[[30, .4], [70, 1.8], [50, 2.9]].map(([x, d]) => `<path class="cb-spark" style="animation-delay:-${d}s" d="${cbStar(x, 120, 2.2, .6, 4, 0)}" fill="#fff0b0"/>`).join('')}</g>
       <path d="M8 8 L22 8 L8 22Z M92 8 L78 8 L92 22Z M8 145 L22 145 L8 131Z M92 145 L78 145 L92 131Z" fill="#1a0204" stroke="#ffae4a" stroke-width="1"/>
       ${cbGloss()}`},
 
-  grove:{name:'Wildwood', glow:'#8ae05a', edge:'#123a1a',
-    svg:u => `<defs>${cbBase(u, '#2a7a34', '#0b2a12')}
-      <radialGradient id="${u}ci" cx=".5" cy=".4" r=".65"><stop offset="0" stop-color="#3e9a44"/><stop offset="1" stop-color="#14401c"/></radialGradient>
-      <radialGradient id="${u}ff" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#f4ff9a"/><stop offset=".4" stop-color="#c8f05a" stop-opacity=".6"/><stop offset="1" stop-color="#c8f05a" stop-opacity="0"/></radialGradient>
-      <linearGradient id="${u}lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b4f06a"/><stop offset="1" stop-color="#3a9a3a"/></linearGradient>
-      ${cbFrame(u, '#5a3618', '#b07a3a', '#140a04')}
-      <circle cx="50" cy="76.5" r="30" fill="url(#${u}ci)" stroke="#0b1a08" stroke-width="3.4"/><circle cx="50" cy="76.5" r="30" fill="none" stroke="#b07a3a" stroke-width="1.4"/>
-      <path d="M50 101 L50 70" stroke="#5a3618" stroke-width="4" stroke-linecap="round"/><path d="M50 101 L50 70" stroke="#8a5a2a" stroke-width="2" stroke-linecap="round"/>
-      <path d="M50 92 Q40 92 34 99 M50 92 Q60 92 66 99" stroke="#5a3618" stroke-width="2.2" fill="none" stroke-linecap="round"/>
-      <g class="cb-sway"><path d="M50 72 Q30 66 33 50 Q47 50 50 72Z" fill="url(#${u}lf)" stroke="#0b1a08" stroke-width="1.6"/><path d="M50 72 Q70 66 67 50 Q53 50 50 72Z" fill="url(#${u}lf)" stroke="#0b1a08" stroke-width="1.6"/>
-        <path d="M50 74 Q42 56 50 44 Q58 56 50 74Z" fill="#d6ff8a" stroke="#0b1a08" stroke-width="1.6"/><path d="M50 70 L50 50" stroke="#3a7a2a" stroke-width=".9"/></g>
-      ${[[15, 28, -40], [85, 28, 220], [15, 125, 40], [85, 125, 140]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 0 Q7 -6 14 0 Q7 6 0 0Z" fill="url(#${u}lf)" stroke="#0b1a08" stroke-width="1.2"/>`).join('')}
-      <path d="M18 18 Q30 14 36 22 M82 18 Q70 14 64 22 M18 135 Q30 139 36 131 M82 135 Q70 139 64 131" stroke="#3a9a3a" stroke-width="1.6" fill="none" stroke-linecap="round"/>
-      ${[[26, 46, 0], [74, 40, 1.2], [30, 112, 2.1], [72, 108, .6], [50, 126, 2.8], [20, 82, 1.7]].map(([x, y, d]) => `<circle class="cb-fly" style="animation-delay:-${d}s" cx="${x}" cy="${y}" r="3.4" fill="url(#${u}ff)"/>`).join('')}
-      ${cbGloss()}`},
+  grove:{name:'Wildwood', glow:'#9ae05a', edge:'#0e3418',
+  svg:u => `<defs>${cbBase(u, '#21603a', '#08200f')}
+    <radialGradient id="${u}ci" cx=".5" cy=".35" r=".7"><stop offset="0" stop-color="#2e7a44"/><stop offset="1" stop-color="#0c3018"/></radialGradient>
+    <linearGradient id="${u}cn" x1="0" y1="0" x2=".4" y2="1"><stop offset="0" stop-color="#b8ec6a"/><stop offset=".6" stop-color="#5aae3a"/><stop offset="1" stop-color="#2e7a2a"/></linearGradient>
+    <linearGradient id="${u}tr" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a5a2e"/><stop offset="1" stop-color="#5a361a"/></linearGradient>
+    <radialGradient id="${u}gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#e8ff9a" stop-opacity=".9"/><stop offset="1" stop-color="#e8ff9a" stop-opacity="0"/></radialGradient>
+    <clipPath id="${u}cc"><circle cx="50" cy="76.5" r="30"/></clipPath>
+    ${cbFrame(u, '#9a7a2a', '#f0d88a', '#0a1406')}
+    <circle cx="50" cy="76.5" r="31" fill="url(#${u}ci)" stroke="#0a1406" stroke-width="3.6"/>
+    <g clip-path="url(#${u}cc)">
+      <circle class="cb-pulse" cx="50" cy="68" r="26" fill="url(#${u}gl)" opacity=".5"/>
+      <path d="M14 100 Q50 88 86 100 L86 112 L14 112Z" fill="#164a22" stroke="#0a1406" stroke-width="1.4"/>
+      <path d="M50 99 Q41 99 35 104 M50 99 Q59 99 65 104 M50 99 L50 106" stroke="#5a361a" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+    </g>
+    <path d="M46.5 99 C47.5 92 46 86 47.5 76 L52.5 76 C54 86 52.5 92 53.5 99Z" fill="url(#${u}tr)" stroke="#0a1406" stroke-width="1.5" stroke-linejoin="round"/>
+    <path d="M48.5 82 Q44 78 41 74 M51.5 84 Q56 79 59 75" stroke="#5a361a" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <g class="cb-sway2">${[[50, 60, 13], [38.5, 68, 9.5], [61.5, 68, 9.5], [43, 58, 9], [57, 58, 9], [50, 71, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#0a1406" stroke-width="3.2"/>`).join('')}
+      ${[[50, 60, 13], [38.5, 68, 9.5], [61.5, 68, 9.5], [43, 58, 9], [57, 58, 9], [50, 71, 9]].map(([x, y, r]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="url(#${u}cn)"/>`).join('')}
+      <path d="M36 66 Q38 60 43 58" stroke="#d8ff9a" stroke-width="1" fill="none" stroke-linecap="round" opacity=".55"/>
+      
+      ${[[40, 66, 0], [57, 53, 1.3], [62, 70, 2.4], [47, 54, .7]].map(([x, y, d]) => `<circle class="cb-twk" style="animation-delay:-${d}s" cx="${x}" cy="${y}" r="1.4" fill="#ffe27a" stroke="#6a4a0a" stroke-width=".5"/>`).join('')}</g>
+    <circle cx="50" cy="76.5" r="31" fill="none" stroke="#e0c070" stroke-width="1.6"/>
+    ${[[50, 31, 0], [50, 122, 180]].map(([x, y, r]) => `<path transform="translate(${x} ${y}) rotate(${r})" d="M0 -6 Q5 -1 0 6 Q-5 -1 0 -6Z" fill="#8ad04a" stroke="#0a1406" stroke-width="1.2"/><path transform="translate(${x} ${y}) rotate(${r})" d="M0 -4 L0 4" stroke="#2e7a2a" stroke-width=".8"/>`).join('')}
+    <path d="M30 31 H42 M58 31 H70 M30 122 H42 M58 122 H70" stroke="#c8a050" stroke-width="1" opacity=".7"/>
+    ${[[24, 44, 0], [77, 52, 1.6], [26, 110, 2.8], [74, 104, .9]].map(([x, y, d]) => `<circle class="cb-fly" style="animation-delay:-${d}s" cx="${x}" cy="${y}" r="2.6" fill="url(#${u}gl)"/>`).join('')}
+    ${cbCorners('#e0c070', '#0a1406')}${cbGloss()}`},
 
   moon:{name:'Moonveil', glow:'#a8c4ff', edge:'#101634',
     svg:u => `<defs>${cbBase(u, '#24306a', '#080b20')}
@@ -120,26 +141,28 @@ const CARD_BACKS = {
         <path d="M10 112 Q30 104 50 110" stroke="#ffcf8a" stroke-width=".9" fill="none" opacity=".6"/></g>
       ${cbCorners('#ffe8a8', '#2a0e04')}${cbGloss()}`},
 
-  crest:{name:'Royal Crest', glow:'#ffd25a', edge:'#5a4a2a',
-    svg:u => `<defs>${cbBase(u, '#f6eed8', '#d6c296')}
-      <linearGradient id="${u}sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a64c8"/><stop offset="1" stop-color="#16307a"/></linearGradient>
-      <linearGradient id="${u}au" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe9a0"/><stop offset="1" stop-color="#c8902a"/></linearGradient>
-      <linearGradient id="${u}sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#eef2f8"/><stop offset="1" stop-color="#9aa6b8"/></linearGradient>
-      <clipPath id="${u}sc"><path d="M30 56 H70 V84 Q70 106 50 116 Q30 106 30 84Z"/></clipPath>
-      ${cbFrame(u, '#16307a', '#3a64c8', '#1a1208')}
-      <path d="M22 50 L78 112 M78 50 L22 112" stroke="#1a1208" stroke-width="5.2" stroke-linecap="round"/><path d="M22 50 L78 112 M78 50 L22 112" stroke="url(#${u}sw)" stroke-width="2.6" stroke-linecap="round"/>
-      <path d="M20 47 L25 52 M80 47 L75 52" stroke="#c8902a" stroke-width="3" stroke-linecap="round"/>
-      <path d="M30 56 H70 V84 Q70 106 50 116 Q30 106 30 84Z" fill="url(#${u}sh)" stroke="#1a1208" stroke-width="2.6" stroke-linejoin="round"/>
-      <g clip-path="url(#${u}sc)"><path d="M30 92 L50 74 L70 92 L70 100 L50 82 L30 100Z" fill="url(#${u}au)" stroke="#1a1208" stroke-width="1.2"/>
-        <path class="cb-shim" d="M-40 40 L-28 40 L-58 130 L-70 130Z" fill="#fff" opacity=".22"/></g>
-      <path d="M33.5 59.5 H66.5 V84 Q66.5 103 50 112 Q33.5 103 33.5 84Z" fill="none" stroke="#ffe08a" stroke-width="1" opacity=".9"/>
-      <path d="${cbStar(50, 66.5, 5.5, 2, 4, 0)}" fill="url(#${u}au)" stroke="#1a1208" stroke-width="1"/>
-      <path d="M36 52 L34 38 L42 45 L50 34 L58 45 L66 38 L64 52Z" fill="url(#${u}au)" stroke="#1a1208" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M36 49 H64" stroke="#8a5a14" stroke-width="1"/>
-      ${[[42, 47.5, '#d8283a', 0], [50, 46.5, '#3a64c8', 1.1], [58, 47.5, '#d8283a', 2.2]].map(([x, y, c, d]) => `<circle cx="${x}" cy="${y}" r="1.9" fill="${c}" stroke="#1a1208" stroke-width=".8"/><path class="cb-twk" style="animation-delay:-${d}s" d="${cbStar(x - .6, y - .7, 1.6, .4, 4, 0)}" fill="#fff"/>`).join('')}
-      ${[-1, 1].map(s => [0, 1, 2, 3, 4].map(i => `<ellipse transform="translate(${50 + s * (27 + i * .6)} ${118 - i * 9}) rotate(${s * (-30 - i * 8)})" rx="2.2" ry="4.4" fill="#4a8a3a" stroke="#1a1208" stroke-width=".9"/>`).join('')).join('')}
-      <path d="M30 121 L36 119 L36 127 L30 129 L32.5 125Z M70 121 L64 119 L64 127 L70 129 L67.5 125Z" fill="#a81c2c" stroke="#1a1208" stroke-width="1" stroke-linejoin="round"/><path d="M36 118 Q50 122 64 118 L64 126 Q50 130 36 126Z" fill="#d8283a" stroke="#1a1208" stroke-width="1.2" stroke-linejoin="round"/>
-      ${cbCorners('url(#' + u + 'au)', '#1a1208')}${cbGloss()}`},
+  crest:{name:'Royal Crest', glow:'#ffd25a', edge:'#3a0814',
+  svg:u => `<defs>${cbBase(u, '#7a1430', '#2a0610')}
+    <linearGradient id="${u}sh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3460c0"/><stop offset="1" stop-color="#142a6a"/></linearGradient>
+    <linearGradient id="${u}au" x1="0" y1="0" x2=".6" y2="1"><stop offset="0" stop-color="#fff0b0"/><stop offset=".5" stop-color="#f0c050"/><stop offset="1" stop-color="#b07a1a"/></linearGradient>
+    <clipPath id="${u}fc"><path d="M50 56 C56 62 58 71 51 83 L49 83 C42 71 44 62 50 56Z M52 83 C55 73 63 68 69 71 C74 74 71 81 66 79 C64 84 57 86 53 84Z M48 83 C45 73 37 68 31 71 C26 74 29 81 34 79 C36 84 43 86 47 84Z M40 84 H60 V89 H40Z M46 89 L50 99 L54 89Z"/></clipPath>
+    ${cbFrame(u, '#a8782a', '#ffe08a', '#14040a')}
+    <path d="M29 50 H71 V82 Q71 104 50 115 Q29 104 29 82Z" fill="#14040a"/>
+    <path d="M31 52 H69 V82 Q69 102.5 50 112.5 Q31 102.5 31 82Z" fill="url(#${u}sh)" stroke="url(#${u}au)" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M35 56 H65 V82 Q65 99 50 107.5 Q35 99 35 82Z" fill="none" stroke="#ffe08a" stroke-width=".6" opacity=".5"/>
+    <g><path d="M50 56 C56 62 58 71 51 83 L49 83 C42 71 44 62 50 56Z M52 83 C55 73 63 68 69 71 C74 74 71 81 66 79 C64 84 57 86 53 84Z M48 83 C45 73 37 68 31 71 C26 74 29 81 34 79 C36 84 43 86 47 84Z" transform="translate(50 80) scale(.92) translate(-50 -79)" fill="url(#${u}au)" stroke="#14040a" stroke-width="1.5" stroke-linejoin="round"/>
+      <rect x="41.5" y="82.2" width="17" height="4.4" rx="1" fill="url(#${u}au)" stroke="#14040a" stroke-width="1.3" transform="translate(50 80) scale(.92) translate(-50 -79)"/>
+      <path d="M46 88 L50 98 L54 88Z" fill="url(#${u}au)" stroke="#14040a" stroke-width="1.3" stroke-linejoin="round" transform="translate(50 80) scale(.92) translate(-50 -79)"/>
+      <g clip-path="url(#${u}fc)" transform="translate(50 80) scale(.92) translate(-50 -79)"><path class="cb-shim" d="M-40 50 L-30 50 L-56 104 L-66 104Z" fill="#fff" opacity=".55"/></g></g>
+    <path d="M36 50 L33.5 37 L42 43.5 L50 33 L58 43.5 L66.5 37 L64 50Z" fill="url(#${u}au)" stroke="#14040a" stroke-width="1.7" stroke-linejoin="round"/>
+    <path d="M36.5 47 H63.5" stroke="#8a5a14" stroke-width=".9"/>
+    ${[[33.5, 37], [50, 33], [66.5, 37]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.8" fill="url(#${u}au)" stroke="#14040a" stroke-width="1"/>`).join('')}
+    <circle cx="50" cy="44" r="2" fill="#d8283a" stroke="#14040a" stroke-width=".9"/>
+    <path class="cb-twk" d="${cbStar(49.4, 43.3, 2.4, .5, 4, 0)}" fill="#fff"/>
+    <path d="M50 120 L54 125 L50 130 L46 125Z" fill="url(#${u}au)" stroke="#14040a" stroke-width="1.1"/>
+    <path d="M30 125 H43 M57 125 H70" stroke="#c8902a" stroke-width="1" opacity=".75"/>
+    <path d="M22 60 Q16 82 26 104 M78 60 Q84 82 74 104" stroke="#c8902a" stroke-width="1" fill="none" opacity=".5"/>
+    ${cbCorners('url(#' + u + 'au)', '#14040a')}${cbGloss()}`},
 
   astral:{name:'Starchart', glow:'#6ad8ff', edge:'#0a1626',
     svg:u => `<defs>${cbBase(u, '#18304a', '#04080f', true)}
@@ -159,23 +182,28 @@ const CARD_BACKS = {
       <circle cx="50" cy="76.5" r="2" fill="#02050a"/>
       ${cbCorners('#cfefff', '#02050a')}${cbGloss()}`},
 
-  crystal:{name:'Prism Heart', glow:'#ff7ad0', edge:'#1a1424',
-    svg:u => `<defs>${cbBase(u, '#3a3550', '#0e0c16')}
-      <linearGradient id="${u}c1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc0ec"/><stop offset=".55" stop-color="#e060b8"/><stop offset="1" stop-color="#7a2a9a"/></linearGradient>
-      <linearGradient id="${u}c2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b8f4ff"/><stop offset="1" stop-color="#3a8ad8"/></linearGradient>
-      <radialGradient id="${u}gl" cx=".5" cy=".55" r=".5"><stop offset="0" stop-color="#ff8ad8" stop-opacity=".55"/><stop offset="1" stop-color="#ff8ad8" stop-opacity="0"/></radialGradient>
-      <clipPath id="${u}cc"><path d="M50 40 L60 58 L58 104 L42 104 L40 58Z M33 66 L40 74 L41 104 L28 104 L26 78Z M67 66 L74 78 L72 104 L59 104 L60 74Z"/></clipPath>
-      ${cbFrame(u, '#a8608a', '#ffd0ea', '#08060c')}
-      <circle class="cb-pulse" cx="50" cy="78" r="34" fill="url(#${u}gl)"/>
-      <path d="M22 104 Q50 96 78 104 L80 112 Q50 118 20 112Z" fill="#2a2438" stroke="#08060c" stroke-width="1.8" stroke-linejoin="round"/>
-      <path d="M33 66 L40 74 L41 104 L28 104 L26 78Z" fill="url(#${u}c2)" stroke="#08060c" stroke-width="1.8" stroke-linejoin="round"/><path d="M33 66 L40 74 L41 104 L34 104Z" fill="#fff" opacity=".18"/>
-      <path d="M67 66 L74 78 L72 104 L59 104 L60 74Z" fill="url(#${u}c2)" stroke="#08060c" stroke-width="1.8" stroke-linejoin="round"/><path d="M67 66 L60 74 L59 104 L66 104Z" fill="#08060c" opacity=".18"/>
-      <path d="M50 40 L60 58 L58 104 L42 104 L40 58Z" fill="url(#${u}c1)" stroke="#08060c" stroke-width="2" stroke-linejoin="round"/>
-      <path d="M50 40 L50 104 L42 104 L40 58Z" fill="#fff" opacity=".2"/><path d="M40 58 L50 64 L60 58" fill="none" stroke="#08060c" stroke-width=".9" opacity=".6"/>
-      <g clip-path="url(#${u}cc)"><path class="cb-shim" d="M-40 30 L-30 30 L-60 110 L-70 110Z" fill="#fff" opacity=".45"/></g>
-      ${[[50, 40, 0], [33, 66, 1.4], [67, 66, 2.6], [24, 36, .7], [78, 124, 2.0]].map(([x, y, d]) => `<path class="cb-twk" style="animation-delay:-${d}s" d="${cbStar(x, y, 3.6, .8, 4, 0)}" fill="#fff"/>`).join('')}
-      ${[[50, 24], [50, 129]].map(([x, y]) => `<path d="M${x} ${y - 5} L${x + 3.5} ${y} L${x} ${y + 5} L${x - 3.5} ${y}Z" fill="url(#${u}c1)" stroke="#08060c" stroke-width="1.1"/>`).join('')}
-      ${cbCorners('#ffd0ea', '#08060c')}${cbGloss()}`}
+  crystal:{name:'Prism Heart', glow:'#ff7ad0', edge:'#1a1030',
+  svg:u => { const O = [[50, 66], [42.5, 58.5], [33, 57.5], [25.5, 63], [23, 72.5], [27.5, 82], [50, 104], [72.5, 82], [77, 72.5], [74.5, 63], [67, 57.5], [57.5, 58.5]];
+    const O2 = O.map(([x, y]) => [50 + (x - 50) * .86, 78 + (y - 78) * .86]); O.splice(0, O.length, ...O2);
+    const f = cbFacets(50, 78, O, .52, '#8a2a6a', '#ffd6f0', -.5, -.85);
+    const T = 'M' + f.T.map(p => p.map(v => v.toFixed(2)).join(' ')).join('L') + 'Z', Od = 'M' + O.map(p => p.join(' ')).join('L') + 'Z';
+    return `<defs>${cbBase(u, '#2c2050', '#0a0818')}
+    <linearGradient id="${u}tb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe0f4"/><stop offset=".5" stop-color="#ff8ad0"/><stop offset="1" stop-color="#c03a9a"/></linearGradient>
+    <radialGradient id="${u}gl" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ff8ad8" stop-opacity=".6"/><stop offset="1" stop-color="#ff8ad8" stop-opacity="0"/></radialGradient>
+    <clipPath id="${u}hc"><path d="${Od}"/></clipPath>
+    ${cbFrame(u, '#a8608a', '#ffd6ec', '#08060c')}
+    <circle cx="50" cy="76.5" r="31" fill="#120c24" stroke="#08060c" stroke-width="3.6"/><circle cx="50" cy="76.5" r="31" fill="none" stroke="#f0b8d8" stroke-width="1.5"/>
+    <circle cx="50" cy="76.5" r="26.5" fill="none" stroke="#a8608a" stroke-width=".6" opacity=".7"/>
+    <circle class="cb-pulse" cx="50" cy="78" r="28" fill="url(#${u}gl)"/>
+    ${[0, 45, 90, 135, 180, 225, 270, 315].map(a => { const r = a * Math.PI / 180; return `<path d="M${(50 + Math.cos(r) * 27).toFixed(2)} ${(76.5 + Math.sin(r) * 27).toFixed(2)} L${(50 + Math.cos(r) * 30).toFixed(2)} ${(76.5 + Math.sin(r) * 30).toFixed(2)}" stroke="#f0b8d8" stroke-width="1"/>`; }).join('')}
+    <path d="${Od}" fill="none" stroke="#08060c" stroke-width="3.6" stroke-linejoin="round"/>
+    ${f.out}<path d="${T}" fill="url(#${u}tb)" stroke="#08060c" stroke-width=".7" stroke-linejoin="round"/>
+    <path d="M${f.T[1].join(' ')} L${f.T[3].join(' ')} L${f.T[4].join(' ')}Z" fill="#fff" opacity=".22"/>
+    <g clip-path="url(#${u}hc)"><path class="cb-shim" d="M-40 50 L-30 50 L-58 110 L-68 110Z" fill="#fff" opacity=".5"/></g>
+    ${[[33, 62, 0], [66, 76, 1.7], [50, 96, 2.9]].map(([x, y, d]) => `<path class="cb-twk" style="animation-delay:-${d}s" d="${cbStar(x, y, 3.4, .7, 4, 0)}" fill="#fff"/>`).join('')}
+    ${[[50, 31], [50, 122]].map(([x, y]) => `<path d="M${x} ${y - 5} L${x + 3.6} ${y} L${x} ${y + 5} L${x - 3.6} ${y}Z" fill="url(#${u}tb)" stroke="#08060c" stroke-width="1.1"/>`).join('')}
+    <path d="M30 31 H42 M58 31 H70 M30 122 H42 M58 122 H70" stroke="#c87aa8" stroke-width="1" opacity=".7"/>
+    ${cbCorners('#ffd6ec', '#08060c')}${cbGloss()}`; }}
 };
 
 let cardBackId = (() => { try { const v = localStorage.getItem('abyssCardBack'); return v && CARD_BACKS[v] ? v : 'abyss'; } catch(e){ return 'abyss'; } })();
@@ -192,7 +220,7 @@ function cardBackEl(size, opt = {}){
 (() => { const st = document.createElement('style'); st.id = 'cardbackCss'; st.textContent = `
 .cback{position:relative;border-radius:8%/5.2%;flex:none;pointer-events:none;contain:layout paint}
 .cback svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-.cback svg *{transform-box:fill-box;transform-origin:center}
+.cback :where(svg [class]){transform-box:fill-box;transform-origin:center}
 .cback .cb-pulse{animation:cbPulse 4.2s ease-in-out infinite}
 .cback .cb-pulse2{animation:cbPulse2 2.8s ease-in-out infinite}
 .cback .cb-blink{animation:cbBlink 7s ease-in-out infinite}
@@ -214,6 +242,7 @@ function cardBackEl(size, opt = {}){
 .cback .cb-fly{animation:cbFly 4.6s ease-in-out infinite}
 .cback .cb-twk{animation:cbTwk 3.2s ease-in-out infinite}
 .cback .cb-drift{animation:cbDrift 14s ease-in-out infinite alternate}
+.cback .cb-sway2{transform-origin:50% 100%;animation:cbSway 6s ease-in-out infinite alternate}
 .cback .cb-sway{transform-origin:50% 100%;animation:cbSway 5s ease-in-out infinite alternate}
 .cback.cb-still *,.pile.cbon.cbquiet .cback *{animation-play-state:paused!important}
 @keyframes cbPulse{0%,100%{opacity:.35}50%{opacity:.95}}
