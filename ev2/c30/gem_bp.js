@@ -1,10 +1,10 @@
 /* ===== Neue Edelsteine 09.12.: Blood Pact (ab Uncommon), Finale und Opener (ab Rare, siehe gem_finale.js / gem_opener.js) =====
    Gemeinsame Helfer (Praefix gm3): Prozentbonus auf Karten-Werte, Held zu einer Karte, Prismatic-Deckeffekt registrieren.
-   Blood Pact: Karte kostet 3 HP (s.selfDmg, Text "Lose 3 HP." kommt automatisch), dafuer Schaden/Heilung/Block/HoT/DoT +15 % (Uncommon) bis +35 % (Prismatic), je Stufe +5 %.
+   Blood Pact: Karte kostet 3 HP (s.selfDmg, Text "Lose 3 HP." kommt automatisch), dafuer Schaden/Heilung/Block/HoT/DoT +20 % (Uncommon) bis +40 % (Prismatic), je Stufe +5 %.
    Prismatic-Deckeffekt: jede ausgespielte Karte kostet 1 HP pro Kopie, Karteneffekte (Schaden, Block, Heilung) +10 % pro Kopie (max. 3 Kopien, prismdeck.js).
    Prozent runden je Wert auf ganze Zahlen, mindestens +1; mehrere Quellen addieren ihre Prozente und runden einmal. */
 const GM3_BP_HP = 3;   // 09.12. (Nutzer): 3 statt 5 HP
-const gm3BpPct = t => 15 + 5 * (t - 2);                                       // Uncommon 15 ... Prismatic 35 (Nutzer 09.12.: Grundwert +15 %)
+const gm3BpPct = t => 20 + 5 * (t - 2);                                       // Uncommon 20 ... Prismatic 40 (Nutzer 09.12.: Grundwert +20 %)
 /* Celestial-Wrath-Text (celtxt.js) liefert stats() mit +50 % hochgerechnet (s._celRaw = Rohwerte). Edelstein-Prozente muessen VOR der +50 % wirken (wie im echten Treffer): auf die Rohwerte anwenden, dann neu hochrechnen. */
 function gm3Raw(s, fn){
   if(s && s._celRaw && typeof celTxtScale === 'function'){ const raw = {...s._celRaw}; fn(raw); return celTxtScale(raw); }
@@ -104,13 +104,32 @@ gm3Pd('bloodpactgem', 'Blood Pact', n => `Whenever you play a card, lose ${n} HP
       document.querySelectorAll('.dmgprev.selfhurt[data-by]').forEach(el => { const v = Object.values(JSON.parse(el.dataset.by || '{}')); el.dataset.fix = v.length ? Math.min(...v) : 0; });
       c3HurtSync(); } } catch(e){}
     return r; }; }
+/* 09.12. Heldenziel-Karten (Heilung "Any hero"): Eigenverlust steht beim Ueberfahren eines ANDEREN Helden am Wirker (die Heil-Vorschau zeigt nur den Netto-Wert fuer sich selbst). */
+{ const _dps2 = dmgPreviewStart; dmgPreviewStart = async function(h, c){
+    const r = await _dps2.apply(this, arguments);
+    try { if(DRAG.active && !PREVIEW && c && h && h.el && gm3Gems(c, 'bloodpactgem').length){
+      const s = stats(c);
+      if(!needsTarget(s) && heroTargetable(cardD(c), c) && living().length > 1){
+        const tok = pvToken, by = {};
+        for(const u of living()){ if(u.id === h.id) continue; const x = await simulatePlay(h.id, c.id, u.id, null); by[u.id] = (x && x._hurt && x._hurt[h.id]) || 0; }
+        if(tok !== pvToken || !DRAG.active) return r;
+        h.el.querySelectorAll('.dmgprev.selfhurt[data-byhero]').forEach(e => e.remove());
+        const el = document.createElement('div'); el.className = 'incoming dmgprev selfhurt'; el.dataset.byhero = JSON.stringify(by); el.style.display = 'none';
+        const st = h.el.querySelector('.hudstack'); if(st) st.prepend(el); else h.el.appendChild(el);
+        c3HurtSync(); } } } catch(e){}
+    return r; }; }
+{ const _hs = c3HurtSync; c3HurtSync = function(){ _hs.apply(this, arguments);
+    try { document.querySelectorAll('.dmgprev.selfhurt[data-byhero]').forEach(el => { const by = JSON.parse(el.dataset.byhero || '{}'), o = DRAG.over, v = o && o.hero ? (by[o.id] || 0) : 0;
+      const u = el.closest('.unit'), hp = u ? u.querySelectorAll('.dmgprev.healprev:not(.hotprev)') : [];
+      el.style.display = v > 0 ? '' : 'none'; if(v > 0){ el.innerHTML = `<b>−${v}</b>`; el.dataset.tip = `You lose ${v} HP (card cost)`; }
+      hp.forEach(x => { x.style.display = v > 0 ? 'none' : ''; }); }); } catch(e){} }; }
 { const _hs = c3HurtSync; c3HurtSync = function(){ _hs.apply(this, arguments);
     try { document.querySelectorAll('.dmgprev.selfhurt[data-fix]').forEach(el => { const fix = +el.dataset.fix || 0, shown = el.style.display !== 'none';
       if(!shown && fix > 0){ el.style.display = ''; el.innerHTML = `<b>−${fix}</b>`; el.dataset.tip = `You lose ${fix} HP`; }
       else if(shown && fix > 0) el.dataset.tip = `You lose ${el.textContent.replace(/\D/g, '')} HP (card cost, Thorns)`; }); } catch(e){} }; }
 
 /* Hover-Begriff + Glossar (Regel 7), wie Gamble */
-GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 3 HP, in return its Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +15%, Rare +20%, Epic +25%, Legendary +30%, Prismatic +35%.']);
+GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 3 HP, in return its Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +20%, Rare +25%, Epic +30%, Legendary +35%, Prismatic +40%.']);
 try { KW_TERMS['Blood Pact'] = ['Blood Pact']; KW_SCAN = null; } catch(e){}
 { const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
     try { if(c && gm3Gems(c, 'bloodpactgem').length){ const g = GLOSS_STATUS.find(x => x[1] === 'Blood Pact'); if(g && !r.some(x => x && x[1] === 'Blood Pact')) r.unshift(g); } } catch(e){}
