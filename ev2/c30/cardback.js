@@ -1,9 +1,9 @@
 /* 09.12.: Kartenruecken (Registry CARD_BACKS, gewaehlter Ruecken cardBackId, cardBackEl(size)).
    Stapel (Draw/Discard/Vanish) zeigen den Ruecken, Ziehen fliegt verdeckt und dreht sich um, Neumischen mit fliegenden Ruecken,
    Elite-/Boss-Kartenbelohnung verdeckt (lokal, Klick dreht um, Leuchten in Seltenheitsfarbe).
-   Schalter CARDBACK_ON (Standard aus, bis der Nutzer die Videos bestaetigt). Neue Ruecken = nur ein Eintrag in CARD_BACKS.
+   Schalter CARDBACK_ON (vom Nutzer am 09.12. freigegeben, an). Neue Ruecken = nur ein Eintrag in CARD_BACKS.
    Ruecken: viewBox 100x153 (Kartenformat 140x214). Animationen nur transform/opacity (CSS-Keyframes), keine Filter. */
-var CARDBACK_ON = false;
+var CARDBACK_ON = true;
 const CB_VB = [100, 153];
 let cbUid = 0;
 /* Gemeinsame Bausteine: Grundflaeche mit dunkler Kontur, Rahmen, dezente Glanzlinie, Glanzband (Schimmer) */
