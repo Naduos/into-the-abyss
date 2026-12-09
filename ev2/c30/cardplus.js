@@ -4,7 +4,7 @@
 const CP_MIN = 8.5;
 { const st = document.createElement('style'); st.textContent = `
 .card .cpbody{overflow:hidden;display:block}
-.card .cppill{display:block;width:max-content;margin:2px auto 0;padding:0 7px;border-radius:8px;border:1px solid currentColor;font:700 8px/11px Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:rgba(255,255,255,.6);background:rgba(8,6,12,.35);pointer-events:none}
+.card .cppill{display:block;width:max-content;margin:2px auto 0;padding:0 5px;border-radius:8px;border:1px solid currentColor;font:700 11px/12px Inter,sans-serif;letter-spacing:0;text-transform:uppercase;color:rgba(255,255,255,.6);background:rgba(8,6,12,.35);pointer-events:none}
 .card.attack .cppill{color:#ff9a8a}.card.skill .cppill{color:#c9a4ff}.card.block .cppill{color:#8cc4ff}.card.buff .cppill{color:#ffd86a}
 .card:hover .cppill{background:rgba(255,255,255,.12)}
 #tip .cpfull{margin-top:4px;text-align:left;font-size:12px;line-height:1.25}#tip .cpfull *{text-align:left !important}
@@ -31,7 +31,7 @@ const cpCheck = (el, tries = 0) => { try {
   const P = d;
   [...P.childNodes].forEach(n => { if(n !== tg) bd.appendChild(n); });
   P.insertBefore(bd, tg || null);
-  const pill = document.createElement('div'); pill.className = 'cppill'; pill.textContent = '+ more'; P.insertBefore(pill, tg || null);
+  const pill = document.createElement('div'); pill.className = 'cppill'; pill.textContent = '+'; P.insertBefore(pill, tg || null);
   d.style.maxHeight = 'none';                                           // frei messen
   const cs = getComputedStyle(d), pad = (parseFloat(cs.paddingTop) || 0) + (parseFloat(cs.paddingBottom) || 0);
   const avail = 86 - pad - pill.offsetHeight - 2 - (tg ? tg.offsetHeight + 3 : 0);
