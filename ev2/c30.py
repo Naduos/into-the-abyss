@@ -58,6 +58,7 @@ _files += ['blinkstrike.js']   # 08.12.: Blink Strike Assassinate + Kopie bei Ki
 _files += [f for f in ['ev_scene_0812.js', 'ev_art_0812.js', 'ev_0812.js'] if _os.path.exists(_D + f)]   # 08.12.: Events Fairy Ring, Sleepless Bell (+ Bell Warden), Glass Storm; Art-Datei vor der Logik
 _files += ['ev_optart_1208.js']   # 08.12.: Options-Bilder der aelteren Events neu (Grafiker), Liste tools/evoptart_2026-12-08.md
 _files.insert(0, 'art_0912.js')   # 09.12.: Kartenbilder Lucid Nightmare, Harvest of Dawn, Eclipse (Grafiker); ganz vorn, damit CARD_ART vor den Karten steht
+_files += ['cards_0912.js']   # 09.12.: Lucid Nightmare, Harvest of Dawn (ersetzt Eternal Starlight), Eclipse (Celestial)
 _files += ['evoptfx.js']   # 08.12.: Auswahl-Animationen aller Event-Optionen + Hover auf Optionskarten (Grafiker), Liste tools/evoptanim_2026-12-08.md
 _files += ['hardart.js']   # 07.12.: Hart-Modus Grafik: HARD_ICON (16 Passiv-Symbole), Bleed-Debuff-Animation + Klang auf Helden; vor hardmode.js
 _files += ['dbfaudit.js']   # 08.12.: Debuff-Audit Regel 12: fehlende DBF_FX/Klaenge (Shaken, Fearful, Taunted, Shutdown, c3-Debuffs), Gegner-Debuffs auf Helden mit Animation + Klang
@@ -177,6 +178,15 @@ R("""if(s.dream && !t.dead) addDream(t, s.dream);""", """if(s.dream && !s.dreamF
 R("""  if(s.dream) L.push(`Apply <b>${s.dream}</b> Dream${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""", """  if(s.dream && s.dreamFirst){ const _dl = `Apply ${n(s.dream, d.dream || 0)} Dream${s.dmg && s.hits > 1 ? ' per hit' : ''}.`, _di = L.findIndex(l => /^Deal /.test(l));
     if(_di >= 0){ L[_di] = L[_di].replace(/^Deal /, 'Then deal '); L.splice(_di, 0, _dl); } else L.push(_dl); }
   else if(s.dream) L.push(`Apply <b>${s.dream}</b> Dream${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""")
+# 2c) 09.12.: Lucid Nightmare: Textzeile "Apply 1 Dream per Lucidity (max N)" im dreamFirst-Block (lnLine in c30/cards_0912.js)
+R("""if(s.dream && s.dreamFirst){ const _dl = `Apply ${n(s.dream, d.dream || 0)} Dream""", """if((s.dream || (s.ax && s.ax.dwLnMax)) && s.dreamFirst){ const _dl = s.ax && s.ax.dwLnMax ? lnLine(c, s, d) : `Apply ${n(s.dream, d.dream || 0)} Dream""")
+# 2d) 09.12.: Eternal Starlight (eternalstar) entfernt, ersetzt durch Harvest of Dawn
+_n0 = len(s)
+s = _re.sub(r"\n[ \t]*eternalstar:[ \t]*\{name:'Eternal Starlight'[^\n]*", '', s, count=1)
+s = _re.sub(r"\n[ \t]*eternalstar: '',", '', s, count=1)
+R("""'celoverg','eternalstar']""", """'celoverg']""")
+s = _re.sub(r"\n[ \t]*eternalstar: `[^\n]*", '', s, count=1)   # altes CARD_ART
+assert not _re.search(r"\beternalstar\b\s*[:'\]]", s.replace("['eternalstar', 'c3_antler'", '')), 'eternalstar Reste'
 # 3) Spirit Bond: auch die Geisterkarte auf der Hand, Spinne +2 Poison
 R("""    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw.`]},""",
   """    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit (also one in your hand) get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw; Spider +2 Poison.`]},""")
