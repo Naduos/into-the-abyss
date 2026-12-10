@@ -132,9 +132,9 @@ function fin3Main(){
       <i><em class="snc-pip${st.up ? ' on' : ''}">Upgrade</em><em class="snc-pip${st.rm ? ' on' : ''}">Remove</em><em class="snc-pip rdy${rd ? ' on' : ''}">Ready</em></i></span></button>`; }).join('');
   const pips = slots.filter(sl => R[sl]).map(sl => `<span class="vpip" style="--vc:${voteColor(sl)}" title="${pName(sl)}">${(pName(sl) || '?').trim().charAt(0).toUpperCase()}</span>`).join('');
   const nR = slots.filter(sl => R[sl]).length, un = fin3Unused();
-  const hint = myR ? 'Waiting for the others. Click Ready again to change something.' : un.join(' ');
+  const hint = myR ? 'Waiting for the others. Click Ready again to change something.' : '';   // offene Gratis-Stationen zeigen die Helden-Fenster (Upgrade/Remove/Ready)
   const html = `<div class="ev2-scroll"><div class="evx-main ev2-main"><div class="evx-kicker">Sanctum</div><h1>Sanctum of the Last Hope</h1>
-    <div class="evx-story"><p>One last rest before the deep. Prepare well.</p><p class="evx-rules">There is no healing here. Each hero may upgrade one card and remove one card for free. The shop and the Gem Bench stay open until you are ready.</p></div>
+    <div class="evx-story"><p>One last rest before the deep. Prepare well.</p><p class="evx-rules">Each hero may upgrade one card and remove one card for free. The shop and the Gem Bench stay open until you are ready.</p></div>
     <div class="ev2-heroes snc-strip">${strip}</div><div class="ev2-objs n4">${objs}</div>
     <div class="evx-btns"><button class="evx-btn pri bv-ready${myR ? ' mine' : ''}" id="sncReady">${myR ? 'Ready (click to undo)' : 'Ready'}<span class="ev2-bpips">${multi ? pips : ''}</span></button></div>
     <p class="evx-note">${multi ? `Everyone must be ready (${nR}/${slots.length}). ` : ''}${hint}</p></div></div>`;
