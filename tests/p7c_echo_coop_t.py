@@ -1,5 +1,5 @@
 """Endboss Paket 7c: Echoes im echten 2er-Koop (Host + Gast ueber Relay), stateHash-Vergleich nach jedem Schritt.
-usage: GAME=/tmp/p7c/g.html python3 tests/p7c_echo_coop_t.py [hard]"""
+usage: GAME=/tmp/p7c/g.html python3 tests/p7c_echo_coop_t.py [hard] [lock]   (lock: zuerst Lock 50 % -> Phase 3 mit Kristallen im Koop)"""
 import asyncio, json, os, sys
 from playwright.async_api import async_playwright
 T = '/home/claude/dev/tests/'
@@ -7,6 +7,7 @@ INIT = open(T + 'coop_desync.py').read().split('INIT = """')[1].split('"""')[0]
 UI = open(T + 'coop2h.py').read().split('UI = """')[1].split('"""')[0]
 GAME = os.environ.get('GAME', '/tmp/p7c/g.html')
 HARD = 'hard' in sys.argv[1:]
+LOCK = 'lock' in sys.argv[1:]
 STATE = """(()=>({ph:S.phase, rd:S.round, seq:S.mode==='host'?NET.seq:NET.expect-1, busy:busy(), hash:stateHash(), hp:heroList().map(h=>h.hp+'/'+h.block), en:(S.enemies||[]).map(e=>e.key+':'+e.hp+'/'+(e.block|0)+(e.dead?'x':'')),
   ech:(typeof OMECHO!=='undefined'?OMECHO.echoes():[]).map(e=>e.echo.spec+':'+e.intent.cards.map(k=>k.k).join(',')+':'+JSON.stringify(e.status))}))()"""
 P2 = "(async()=>{ const e=S.enemies.find(x=>x.key==='b_ommathra'); S.actor=S.heroes[S.party[0]]; for(let i=0;i<3&&e.phase===1;i++){ dealDamage(e, Math.round(e.maxHp*.3)); await checkBossPhase(e); } S.actor=null; })()"
@@ -42,6 +43,8 @@ async def main():
             if await H.evaluate("S.phase==='hero' && !busy()"): break
             await H.wait_for_timeout(200)
         n_e = await H.evaluate("OMECHO.echoes().length")
+        # Lock 50 % im Koop: Boss knapp ueber 50 %, ohne Block; nach dem Beitritt schlaegt der Host-Held zu (echte Aktion)
+        mem0 = [] if not LOCK else await H.evaluate("(()=>{ const B=S.enemies.find(x=>x.key==='b_ommathra'); B.hp=Math.floor(B.maxHp*.5)+2; B.block=0; B.status.omUnraveling=0; updateUnit(B); return OMMEM.shardHeroes().map(h=>h.id); })()")
         await H.evaluate("openMenu(); renderPlayersPage()"); await H.click('#mpOpen'); await H.wait_for_timeout(800)
         code = await H.evaluate('NET.code')
         G = await mk('guest'); await G.evaluate("OPT.name='Ben'; OPT.speed=4"); await G.evaluate(f"joinGame('{code}')"); await G.wait_for_timeout(5000)
@@ -59,14 +62,22 @@ async def main():
             log.append({'tag':tag, 'same':same, 'rd':h['rd'], 'host':h, 'guest':g}); print(tag, 'same' if same else 'DIFF', h['rd'], h['hp'], h['en'][:5])
             return same
         await cmp('nach Beitritt')
+        lock_ok = True
+        if LOCK:
+          act = await H.evaluate("""(()=>{ const B=S.enemies.find(x=>x.key==='b_ommathra'); for(const h of heroList().filter(x=>mine(x.id)&&!x.dead)){ const c=h.hand.find(c=>{ const s=stats(c); return s.dmg>0 && s.cost<=h.energy && !CARDS[c.key].unplayable && !(s.aoe) ; }); if(c){ dispatch({t:'play', h:h.id, card:c.id, target:B.id}); return h.id+':'+c.key; } } return null; })()""")
+          await H.wait_for_timeout(6000)
+          await cmp('Lock 50 %% nach %s' % act)
+          ph = {k: await pg.evaluate("(()=>{ const B=S.enemies.find(x=>x.key==='b_ommathra'); return {ph:B.phase, shards:S.enemies.filter(x=>x.omHero&&!x.dead).map(x=>x.omHero), echoes:OMECHO.echoes().length}; })()") for k, pg in pages.items()}
+          print('Phase 3', ph, 'erwartete Kristalle', mem0)
+          lock_ok = all(v['ph'] == 3 and v['echoes'] == 0 and sorted(v['shards']) == sorted(mem0) for v in ph.values()) and ph['host'] == ph['guest'] and len(mem0) > 0
         for rnd in range(3):
             for name, pg in pages.items():
                 await pg.evaluate("heroList().filter(x=>mine(x.id)&&!x.dead&&!x.turnDone).forEach(h=>dispatch({t:'end', h:h.id}))")
             await H.wait_for_timeout(3000)
             await cmp(f'Runde {rnd + 1}: Echo-Zuege gespielt')
         bad = [l for l in log if not l['same']]
-        json.dump({'log':log, 'errs':errs}, open('/tmp/p7/coop%s.json' % ('_hard' if HARD else ''), 'w'), indent=0)
-        ok = n_e == 3 and not bad and len(log) == 4 and not errs and log[-1]['rd'] > log[0]['rd']
-        print(('OK  ' if ok else 'FAIL'), f'Koop 2 Clients ({"Hard" if HARD else "Normal"}): {n_e} Echoes, {len(log)} Vergleiche, {len(bad)} Abweichungen, Seitenfehler {errs[:3]}')
+        json.dump({'log':log, 'errs':errs}, open('/tmp/p7/coop%s%s.json' % ('_hard' if HARD else '', '_lock' if LOCK else ''), 'w'), indent=0)
+        ok = n_e == 3 and not bad and len(log) == (5 if LOCK else 4) and not errs and log[-1]['rd'] > log[0]['rd'] and lock_ok
+        print(('OK  ' if ok else 'FAIL'), f'Koop 2 Clients ({"Hard" if HARD else "Normal"}): {n_e} Echoes, {('Lock 50 %% -> Phase 3 mit %d Kristallen auf beiden Clients, ' % len(mem0)) if LOCK else ''}{len(log)} Vergleiche, {len(bad)} Abweichungen, Seitenfehler {errs[:3]}')
         await b.close()
 asyncio.run(main())
