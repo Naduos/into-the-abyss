@@ -22,6 +22,10 @@ const clouds = (y, col, op, dur, sc, seed, O, rim) => {
   return `<g opacity="${op}"><g>${s}<animateTransform attributeName="transform" type="translate" values="0 0;-1280 0" dur="${dur}s" repeatCount="indefinite"/></g></g>`;
 };
 /* Boden als gezeichnetes SVG (statisch, einmal gemalt) */
+/* seltenes Ereignis: Zyklus P Sekunden, Werte an festen Zeitpunkten (Sekunden im Zyklus) */
+const ev = (attr, P, pts, extra = '') => `<animate attributeName="${attr}" values="${pts.map(p => p[1]).join(';')}" keyTimes="${pts.map(p => (p[0] / P).toFixed(4)).join(';')}" dur="${P}s" repeatCount="indefinite"${extra}/>`;
+const evT = (type, P, pts) => `<animateTransform attributeName="transform" type="${type}" values="${pts.map(p => p[1]).join(';')}" keyTimes="${pts.map(p => (p[0] / P).toFixed(4)).join(';')}" dur="${P}s" repeatCount="indefinite"/>`;
+const evM = (path, P, pts, rot = '') => `<animateMotion path="${path}" keyPoints="${pts.map(p => p[1]).join(';')}" keyTimes="${pts.map(p => (p[0] / P).toFixed(4)).join(';')}" calcMode="linear" dur="${P}s" repeatCount="indefinite"${rot ? ` rotate="${rot}"` : ''}/>`;
 const floorUrl = svg => `url("data:image/svg+xml,${encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='1280' height='300' viewBox='0 0 1280 300'>${svg}</svg>`).replace(/'/g, '%27')}")`;
 const rnd = s => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
@@ -30,12 +34,12 @@ const FOREST = () => {
   const O = '#13200e';
   // Wahrzeichen: uralter Riesenbaum (fern, dunstig) mit glimmenden Augen in der Rinde
   // Wahrzeichen: uralter Riesenbaum (fern, dunstig, Stamm bis hinter den Hügel) mit glimmenden Augen in der Rinde
-  const X = 575, ec = '#548a5c', ed = '#47704e', eo = '#2f5238';
-  const elderCrown = [[X, 96, 70], [X - 110, 128, 58], [X + 112, 124, 60], [X - 60, 70, 56], [X + 64, 66, 58], [X - 190, 160, 40], [X + 194, 156, 42], [X - 150, 140, 48], [X + 150, 136, 50], [X, 140, 64]].map(([a, b, r]) => [a, b + 16, r]);
+  const X = 575, ec = '#43704a', ed = '#3c5e42', eo = '#22402a';
+  const elderCrown = [[X, 96, 70], [X - 110, 128, 58], [X + 112, 124, 60], [X - 60, 70, 56], [X + 64, 66, 58], [X - 190, 160, 40], [X + 194, 156, 42], [X - 150, 140, 48], [X + 150, 136, 50], [X, 140, 64]].map(([a, b, r]) => [X + (a - X) * .78, b * .78 + 52, r * .76]);
   const elder = `<g>
     <path d="M${X - 36} 340C${X - 30} 260 ${X - 26} 220 ${X - 40} 168L${X - 14} 160L${X} 180L${X + 16} 158L${X + 42} 168C${X + 28} 220 ${X + 30} 260 ${X + 38} 340Z" fill="${ed}" stroke="${eo}" stroke-width="3"/>
-    <path d="M${X - 40} 170C${X - 90} 158 ${X - 140} 160 ${X - 180} 178M${X + 42} 170C${X + 92} 156 ${X + 140} 158 ${X + 184} 174M${X - 20} 166C${X - 40} 130 ${X - 60} 110 ${X - 70} 96M${X + 18} 164C${X + 36} 128 ${X + 56} 108 ${X + 64} 90" stroke="${ed}" stroke-width="10" fill="none" stroke-linecap="round"/>
-    ${blob(elderCrown, ec, '#457a4e', '#86b884', eo, 2.5, .2)}
+    <path d="M${X - 40} 170C${X - 70} 160 ${X - 110} 162 ${X - 140} 176M${X + 42} 170C${X + 72} 158 ${X + 110} 160 ${X + 144} 172M${X - 20} 166C${X - 40} 130 ${X - 60} 110 ${X - 70} 96M${X + 18} 164C${X + 36} 128 ${X + 56} 108 ${X + 64} 90" stroke="${ed}" stroke-width="10" fill="none" stroke-linecap="round"/>
+    ${blob(elderCrown, ec, '#3a6442', '#6e9e70', eo, 2.5, .14)}
     <path d="M${X - 12} 290V220M${X + 14} 292V214" stroke="${eo}" stroke-width="3" opacity=".55"/>
     <path d="M${X - 24} 236q9 -6 18 0M${X + 6} 236q9 -6 18 0" stroke="#2c4a34" stroke-width="3" fill="none" stroke-linecap="round"/>
     <g fill="#ffd25a"><ellipse cx="${X - 15}" cy="242" rx="5" ry="3"/><ellipse cx="${X + 15}" cy="242" rx="5" ry="3"/>
@@ -77,6 +81,15 @@ const FOREST = () => {
   const pollen = `<g fill="#fff8d0">${Array.from({length:12}, (_, i) => { const x = 700 + (i * 53) % 420, y = 120 + (i * 41) % 260;
     return `<circle cx="${x}" cy="${y}" r="${1 + i % 2 * .6}" opacity=".0"><animate attributeName="opacity" values="0;.8;0" dur="${5 + i % 3}s" begin="-${i * .8}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;-18 22" dur="${5 + i % 3}s" begin="-${i * .8}s" repeatCount="indefinite"/></circle>`; }).join('')}</g>`;
   const fly = (path, dur, b, c) => `<g><animateMotion path="${path}" dur="${dur}s" begin="-${b}s" repeatCount="indefinite"/><g><path d="M0 0L-8 -7L-9 2Z M0 0L8 -7L9 2Z" fill="${c}" stroke="${O}" stroke-width="1"><animateTransform attributeName="transform" type="scale" values="1 1;.25 1;1 1" dur=".32s" repeatCount="indefinite"/></path><path d="M0 -3V3" stroke="${O}" stroke-width="2" stroke-linecap="round"/></g></g>`;
+  const birds = `<g>${evT('translate', 24, [[0, '-90 40'], [2, '-90 40'], [12, '1390 0'], [24, '1390 0']])}${[[0, 0], [-18, -8], [-18, 9], [-34, -15], [-34, 17], [-50, -4]].map(([x, y], i) => `<path d="M${x - 7} ${70 + y}q4 -5 7 0q3 -5 7 0" stroke="#24381c" stroke-width="2" fill="none" stroke-linecap="round"><animateTransform attributeName="transform" type="translate" values="0 0;0 -2;0 0" dur="${.5 + i * .04}s" repeatCount="indefinite"/></path>`).join('')}</g>`;
+  const dP = Array.from({length:10}, (_, i) => { const x = 624 - i * 10; return `${i ? 'L' : 'M'}${x} ${f1(h2(x) + 2)}`; }).join('');
+  const deer = `<g opacity="0">${ev('opacity', 30, [[0, 0], [14, 0], [15, 1], [24.5, 1], [25.5, 0], [30, 0]])}<g>${evM(dP, 30, [[0, 0], [14, 0], [18.5, .55], [21.5, .55], [25.5, 1], [30, 1]])}
+    <g fill="#5a3e26" stroke="${O}" stroke-width="1.3" stroke-linejoin="round">
+      <path d="M-4 -6l-2 6M8 -6l2 6"><animateTransform attributeName="transform" type="rotate" values="-8 2 -8;8 2 -8;-8 2 -8" dur=".8s" repeatCount="indefinite"/></path>
+      <path d="M-2 -6l1 6M10 -6l-1 6" stroke-width="2.4"/>
+      <ellipse cx="3" cy="-10" rx="10" ry="5"/>
+      <g>${evT('rotate', 30, [[0, '0 -5 -12'], [18.6, '0 -5 -12'], [19.2, '-38 -5 -12'], [21, '-38 -5 -12'], [21.5, '0 -5 -12'], [30, '0 -5 -12']])}<path d="M-5 -12L-10 -20L-15 -19L-12 -23L-8 -23Z"/><path d="M-9 -23l-2 -5l-2 1M-8 -23l1 -5l2 -1" fill="none" stroke="#3a2614" stroke-width="1.2"/></g>
+      <circle cx="13" cy="-12" r="1.6" fill="#f0e6d0" stroke="none"/></g></g></g>`;
   const butterflies = fly('M-30 250C200 180 380 300 640 220S1000 160 1320 240', 26, 4, '#ffd84a') + fly('M1320 300C1100 250 900 330 700 270S300 200 -30 280', 31, 12, '#f08ac0');
   return `
     <defs><linearGradient id="f2Sky" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#3a6e58"/><stop offset=".45" stop-color="#7fb070"/><stop offset=".8" stop-color="#d8e49a"/><stop offset="1" stop-color="#e8eca8"/></linearGradient>
@@ -91,14 +104,14 @@ const FOREST = () => {
     <rect y="150" width="1280" height="200" fill="url(#f2Haze)"/>
     ${elder}
     ${clouds(210, '#f0f4d8', .22, 180, 1.1, 5)}
-    <path d="${hillD(h2)}" fill="#5c8a52"/>${midPines}
+    <path d="${hillD(h2)}" fill="#5c8a52"/>${midPines}${deer}
     <g fill="url(#f2Ray)">${rays}</g>
     ${midTrees}
     <path d="${hillD(h3)}" fill="#3e6a30"/><path d="${hillD(h3).replace(/L1280 470Z$/, '').replace(/^M0 470/, 'M0 ' + f1(h3(0)))}" fill="none" stroke="#7ab858" stroke-width="2" opacity=".55"/>
     ${deco}
     <rect y="330" width="1280" height="140" fill="url(#f2Shade)"/>
     ${bushL}${bushR}${tufts}
-    ${pollen}${flies}${butterflies}${leaves}`;
+    ${birds}${pollen}${flies}${butterflies}${leaves}`;
 };
 /* Waldboden: Moos/Gras oben, Erde darunter, Trittsteine, Kleeblätter, Laub (statisch) */
 const FOREST_FLOOR = (() => {
@@ -134,7 +147,7 @@ const NIGHT = () => {
     ${spire(C - 92, 170, 34, 76)}${spire(C + 92, 170, 34, 76)}${spire(C, 124, 44, 62)}${spire(C - 160, 220, 22, 44)}${spire(C + 160, 222, 22, 40)}
     <path d="M${C - 120} 196L${C} 150L${C + 120} 196" fill="none" stroke="${cl}" stroke-width="2" opacity=".8"/>
     <circle cx="${C}" cy="206" r="19" fill="#120c22" stroke="${cl}" stroke-width="2"/>
-    <circle cx="${C}" cy="206" r="15" fill="#c088ff" opacity=".6"><animate attributeName="opacity" values=".4;.75;.5;.7;.4" dur="6s" repeatCount="indefinite"/></circle>
+    <circle cx="${C}" cy="206" r="40" fill="url(#n2Wisp)" opacity="0">${ev('opacity', 23, [[0, 0], [12, 0], [12.3, .7], [12.6, .2], [12.9, .8], [13.8, 0], [23, 0]])}</circle><circle cx="${C}" cy="206" r="15" fill="#c088ff" opacity=".6"><animate attributeName="opacity" values=".4;.75;.5;.7;.4" dur="6s" repeatCount="indefinite"/></circle>
     <path d="M${C} 191V221M${C - 15} 206H${C + 15}M${C - 10} 196L${C + 10} 216M${C + 10} 196L${C - 10} 216" stroke="#120c22" stroke-width="2"/>
     ${win(C - 92, 196, 10, 22, 1)}${win(C + 92, 196, 10, 22, 2.4)}${win(C, 140, 12, 26, 3.1)}${win(C - 50, 236, 9, 18, 1.7)}${win(C + 50, 236, 9, 18, .6)}
     <g stroke="${cc}" stroke-width="3">${[-140, -110, 110, 140].map(d => `<path d="M${C + d} 300L${C + d * .86} 250"/>`).join('')}</g></g>`;
@@ -177,6 +190,12 @@ const NIGHT = () => {
   const bat = (path, dur, b, s) => `<g><animateMotion path="${path}" dur="${dur}s" begin="-${b}s" repeatCount="indefinite"/><g transform="scale(${s})"><path d="M0 0Q-6 -8 -16 -6Q-12 -2 -14 3Q-8 0 -4 4Q-2 1 0 2Q2 1 4 4Q8 0 14 3Q12 -2 16 -6Q6 -8 0 0Z" fill="#0e0a18" stroke="#2c2448" stroke-width="1"><animateTransform attributeName="transform" type="scale" values="1 1;1 -.5;1 1" dur=".36s" repeatCount="indefinite"/></path></g></g>`;
   const bats = bat('M1320 150C1100 90 900 170 700 110S300 60 -40 130', 22, 3, 1) + bat('M1320 190C1150 150 980 220 760 160S380 120 -40 170', 26, 11, .8) + bat('M-40 90C200 40 420 120 640 70S1000 40 1320 100', 30, 18, .7);
   // Nebelbänke am Boden (driften langsam), Irrlichter
+  const star = `<g opacity="0">${ev('opacity', 17, [[0, 0], [3, 0], [3.2, 1], [3.9, 1], [4.2, 0], [17, 0]])}<g>${evT('translate', 17, [[0, '0 0'], [3, '0 0'], [4.2, '260 90'], [17, '260 90']])}<path d="M180 46L238 66" stroke="url(#n2Star)" stroke-width="2.2" stroke-linecap="round"/><circle cx="238" cy="66" r="2" fill="#fff"/></g></g>`;
+  const owl = (x, y) => `<g transform="translate(${x} ${y})"><path d="M-9 0Q-11 -14 -7 -19H7Q11 -14 9 0Z" fill="#4a3e5a" stroke="${O}" stroke-width="1.6"/><path d="M-5 -2Q0 -9 5 -2" fill="none" stroke="#6a5c80" stroke-width="1.4"/>
+    <g>${evT('translate', 19, [[0, '0 0'], [8, '0 0'], [8.4, '-2.5 0'], [9.4, '-2.5 0'], [9.8, '0 0'], [19, '0 0']])}<path d="M-9 -17L-8 -26L-3 -20H3L8 -26L9 -17Q9 -10 0 -10Q-9 -10 -9 -17Z" fill="#54466a" stroke="${O}" stroke-width="1.6" stroke-linejoin="round"/>
+      <circle cx="-3.6" cy="-17" r="3" fill="#ffd25a" stroke="${O}" stroke-width="1"/><circle cx="3.6" cy="-17" r="3" fill="#ffd25a" stroke="${O}" stroke-width="1"/><circle cx="-3.4" cy="-17" r="1.2" fill="${O}"/><circle cx="3.8" cy="-17" r="1.2" fill="${O}"/>
+      <path d="M-1 -14L0 -12L1 -14Z" fill="#c89a40"/><g fill="#54466a" opacity="0">${ev('opacity', 6, [[0, 0], [5.6, 0], [5.65, 1], [5.85, 1], [5.9, 0], [6, 0]])}<circle cx="-3.6" cy="-17" r="3.3"/><circle cx="3.6" cy="-17" r="3.3"/></g></g>
+    <path d="M-5 0v3M5 0v3" stroke="#c89a40" stroke-width="1.6"/></g>`;
   const fog = Array.from({length:7}, (_, i) => `<ellipse cx="${(i * 197) % 1280}" cy="${400 + (i * 13) % 26}" rx="${140 + (i % 3) * 50}" ry="${16 + i % 3 * 5}" fill="#9a8ad0" opacity=".1"><animateTransform attributeName="transform" type="translate" values="-80 0;80 0;-80 0" dur="${22 + i * 3}s" begin="-${i * 4}s" repeatCount="indefinite"/></ellipse>`).join('');
   const wisps = `<g>${Array.from({length:6}, (_, i) => { const x = [250, 470, 836, 960, 1110, 700][i], y = 380;
     return `<g opacity="0"><animate attributeName="opacity" values="0;.9;.7;0" dur="${7 + i}s" begin="-${i * 1.6}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;${i % 2 ? 12 : -12} -70;${i % 2 ? -6 : 8} -140" dur="${7 + i}s" begin="-${i * 1.6}s" repeatCount="indefinite"/><circle cx="${x}" cy="${y}" r="9" fill="url(#n2Wisp)"/><circle cx="${x}" cy="${y}" r="2.2" fill="#f0e0ff"/></g>`; }).join('')}</g>`;
@@ -188,13 +207,14 @@ const NIGHT = () => {
       <radialGradient id="n2Glow"><stop offset="0" stop-color="#e8e0ff" stop-opacity=".3"/><stop offset=".4" stop-color="#b8a8f0" stop-opacity=".1"/><stop offset="1" stop-color="#b8a8f0" stop-opacity="0"/></radialGradient>
       <radialGradient id="n2Moon" cx="40%" cy="38%" r="70%"><stop offset="0" stop-color="#fffbe8"/><stop offset=".7" stop-color="#ece4c8"/><stop offset="1" stop-color="#c8bea0"/></radialGradient>
       <radialGradient id="n2Lamp"><stop offset="0" stop-color="#ffc070" stop-opacity=".35"/><stop offset="1" stop-color="#ffc070" stop-opacity="0"/></radialGradient>
+      <linearGradient id="n2Star" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#fff"/></linearGradient>
       <radialGradient id="n2Wisp"><stop offset="0" stop-color="#d8b0ff" stop-opacity=".9"/><stop offset="1" stop-color="#a060ff" stop-opacity="0"/></radialGradient>
       <linearGradient id="n2Haze" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#6a5aa0" stop-opacity="0"/><stop offset="1" stop-color="#6a5aa0" stop-opacity=".3"/></linearGradient>
       <linearGradient id="n2Shade" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#05030a" stop-opacity="0"/><stop offset="1" stop-color="#05030a" stop-opacity=".45"/></linearGradient></defs>
     <rect width="1280" height="470" fill="url(#n2Sky)"/>
     ${twinkle(46, '#fff', 240, 3)}
-    ${moon}
     ${clouds(70, '#2a2246', .9, 240, .9, 3, null, '#5a4a88')}
+    ${moon}${star}
     ${bats}
     <path d="${hillD(h1)}" fill="#2a2244"/>${farDead}
     <rect y="170" width="1280" height="200" fill="url(#n2Haze)"/>
@@ -204,7 +224,7 @@ const NIGHT = () => {
     ${dead(1215, h3(1215) + 4, 1.05, '#2e2644', -1)}
     <path d="${hillD(h3)}" fill="#1c1630"/><path d="${hillD(h3).replace(/L1280 470Z$/, '').replace(/^M0 470/, 'M0 ' + f1(h3(0)))}" fill="none" stroke="#5a4a8a" stroke-width="2" opacity=".5"/>
     ${stones}${fences}${crypt}
-    ${dead(70, 396, 1.25, '#2e2644')}${lantern}${crow(1180, 233, -1)}
+    ${dead(70, 396, 1.25, '#2e2644')}${lantern}${owl(138, 182)}${crow(1180, 233, -1)}
     <rect y="330" width="1280" height="140" fill="url(#n2Shade)"/>
     ${fog}${tufts}${wisps}
     <rect width="1280" height="470" fill="#d8ccff" opacity="0" style="mix-blend-mode:screen"><animate attributeName="opacity" values="0;0;.16;.02;.1;0;0" keyTimes="0;0.7;0.7008;0.7025;0.705;0.712;1" dur="95s" repeatCount="indefinite"/></rect>`;
@@ -266,18 +286,23 @@ const MOUNTAIN = () => {
     <g transform="translate(${x} ${y})"><path d="M-7 0Q-8 -12 0 -22Q8 -12 7 0Z" fill="#ff9a3a" stroke="#4a1a08" stroke-width="1.4"><animateTransform attributeName="transform" type="scale" values="1 1;.9 1.15;1.05 .92;1 1" dur="${.9 + b * .2}s" repeatCount="indefinite"/></path><path d="M-3 0Q-3 -7 0 -12Q3 -7 3 0Z" fill="#ffe08a"/></g>
     <circle cx="${x}" cy="${y - 8}" r="26" fill="url(#m2Fire)"><animate attributeName="opacity" values=".8;1;.7;.9;.8" dur="1.6s" repeatCount="indefinite"/></circle></g>`;
   const banner = (x, y, c, b) => `<g><path d="M${x - 16} ${y}H${x + 16}" stroke="${O}" stroke-width="4" stroke-linecap="round"/><g>${sway(x, y, 2.5, 5, b)}<path d="M${x - 13} ${y}H${x + 13}V${y + 46}L${x} ${y + 38}L${x - 13} ${y + 46}Z" fill="${c}" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M${x - 6} ${y + 14}L${x} ${y + 8}L${x + 6} ${y + 14}L${x} ${y + 26}Z" fill="#e8c060" stroke="${O}" stroke-width="1.2"/></g></g>`;
-  const gate = `<g transform="translate(575 362) scale(.82) translate(-575 -362)">
-    <path d="M440 360L450 230L478 170L520 140L575 128L630 140L672 170L700 230L710 360Z" fill="#76809a" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>
-    <path d="M478 170L520 140L575 128M500 260L520 200M650 270L660 210" stroke="#7e88a0" stroke-width="2" fill="none" opacity=".7"/><path d="M630 140L672 170L700 230" stroke="#4a5068" stroke-width="3" fill="none"/>
-    <path d="M500 150Q575 116 650 150L640 160Q575 132 510 160Z" fill="#f0f4fb" stroke="${O}" stroke-width="1.6"/>
+  const ledge = x => `<path d="M${x - 24} 364V250H${x + 24}V364Z" fill="#646e88" stroke="${O}" stroke-width="2.2"/><path d="M${x - 24} 280H${x + 24}M${x - 24} 310H${x + 24}M${x - 24} 340H${x + 24}M${x} 250V280M${x - 10} 280V310M${x + 10} 310V340M${x} 340V364" stroke="#4a5268" stroke-width="1.6"/><path d="M${x - 20} 252V362" stroke="#8a94ac" stroke-width="2" opacity=".5"/><path d="M${x - 30} 238H${x + 30}L${x + 22} 252H${x - 22}Z" fill="#6a748c" stroke="${O}" stroke-width="2" stroke-linejoin="round"/><path d="M${x - 28} 239H${x + 28}" stroke="#eef3fb" stroke-width="3" stroke-linecap="round"/>`;
+  const gate = `<g>
+    <path d="M452 364L460 252L478 204L516 172L575 158L634 172L672 204L690 252L698 364Z" fill="#6c7690" stroke="${O}" stroke-width="2.4" stroke-linejoin="round"/>
+    <path d="M478 204L516 172L575 158M486 320L496 270M664 320L672 274" stroke="#8a94ac" stroke-width="2" fill="none" opacity=".7"/><path d="M634 172L672 204L690 252" stroke="#545a72" stroke-width="3" fill="none"/>
+    <path d="M516 174Q575 146 634 174L624 182Q575 160 526 182Z" fill="#f0f4fb" stroke="${O}" stroke-width="1.6"/>
+    ${banner(548, 186, '#46649e', 0)}${banner(602, 186, '#46649e', 2)}
+    ${ledge(486)}${ledge(664)}
+    <g transform="translate(486 238) scale(.74) translate(-488 -356)">${statue(488, -1)}</g><g transform="translate(664 238) scale(.74) translate(-662 -356)">${statue(662, 1)}</g>
+    <g transform="translate(575 364) scale(.82) translate(-575 -362)">
     <path d="M538 352V262A37 37 0 0 1 612 262V352Z" fill="#2a2230" stroke="${O}" stroke-width="2.4"/>
     <path d="M546 352V264A29 29 0 0 1 604 264V352Z" fill="url(#m2Door)"><animate attributeName="opacity" values=".85;1;.9;.85" dur="3.2s" repeatCount="indefinite"/></path>
     <path d="M575 236V352M546 300H604" stroke="#3a2a20" stroke-width="2.4" opacity=".8"/>
     <path d="M530 262A45 45 0 0 1 620 262" fill="none" stroke="#8a92a8" stroke-width="6"/><path d="M530 262A45 45 0 0 1 620 262" fill="none" stroke="${O}" stroke-width="1.6"/>
+    <path d="M530 262A45 45 0 0 1 620 262" fill="none" stroke="#8ad8ff" stroke-width="4" opacity="0">${ev('opacity', 16, [[0, 0], [5, 0], [5.6, .75], [6.4, .2], [7, 0], [16, 0]])}</path>
     ${rune(548, 232, 0)}${rune(575, 222, 1)}${rune(602, 232, 2)}${rune(530, 270, 3)}${rune(620, 270, 1.5)}
     <path d="M520 352H630L640 360H510Z" fill="#7a8296" stroke="${O}" stroke-width="1.8"/>
-    ${banner(530, 176, '#46649e', 0)}${banner(620, 176, '#46649e', 2)}
-    ${statue(488, -1)}${statue(662, 1)}${flame(524, 318, 0)}${flame(626, 318, 1)}</g>`;
+    ${flame(524, 318, 0)}${flame(626, 318, 1)}</g></g>`;
   // Hügel, Tannen mit Schnee (Fuß auf der Linie)
   const h3 = wave(392, 18, 3.4, 2, 7);
   const spruce = (x, y, s, c, snow) => `<g transform="translate(${f1(x)} ${f1(y)}) scale(${s})"><rect x="-4" y="-6" width="8" height="12" fill="#3a2a20" stroke="${O}" stroke-width="1.6"/>
@@ -289,6 +314,10 @@ const MOUNTAIN = () => {
   const nearL = crag([[0, 440], [0, 300], [30, 282], [62, 300], [84, 340], [96, 380], [110, 440]], '#3a4256') + `<path d="M0 300L30 282L62 300L56 306L40 298L28 304L12 300L0 306Z" fill="#eef3fb" stroke="${O}" stroke-width="1.6"/><path d="M62 300L84 340L96 380" stroke="#5a6478" stroke-width="3" fill="none"/>`;
   const nearR = crag([[1280, 440], [1280, 280], [1250, 266], [1214, 292], [1196, 340], [1180, 440]], '#3a4256') + `<path d="M1280 280L1250 266L1214 292L1222 296L1236 288L1252 294L1268 288L1280 294Z" fill="#eef3fb" stroke="${O}" stroke-width="1.6"/>`;
   // Partikel: Schneefall (3 Größen), Windböen, Dunst zieht durch die Gipfel, Rauch über den Feuerschalen
+  const aval = `<g>${Array.from({length:7}, (_, i) => { const d = i * .35;
+    return `<circle cx="0" cy="0" r="${5 + i % 3 * 2}" fill="#f6f9ff" opacity="0">${ev('opacity', 26, [[0, 0], [3 + d, 0], [3.6 + d, .85], [8 + d, .5], [10 + d, 0], [26, 0]])}${evM(`M${316 - i * 2} ${94 + i * 3}L${262 - i * 3} ${158 + i}`, 26, [[0, 0], [3 + d, 0], [8 + d, 1], [26, 1]])}${ev('r', 26, [[0, 4], [3 + d, 4], [9 + d, 14 + i * 2], [26, 14 + i * 2]])}</circle>`; }).join('')}</g>`;
+  const eagle = `<g>${evM('M1360 60C1100 40 900 70 820 110A60 40 0 1 1 700 110A60 40 0 1 1 820 110A60 40 0 1 1 700 110C600 90 300 40 -80 70', 22, [[0, 0], [11, 0], [21, 1], [22, 1]], 'auto')}
+    <g transform="scale(-1 1)"><path d="M0 0L-14 -5L-22 -2L-12 1L-6 2L4 2L8 0L4 -2Z M-2 0L-8 -12L-4 -1Z M-2 1L-8 12L-4 2Z" fill="#2a2e3a" stroke="#141820" stroke-width="1" stroke-linejoin="round"/></g></g>`;
   const snow = `<g fill="#fff">${Array.from({length:34}, (_, i) => { const x = (i * 97 + 30) % 1320, d = 8 + (i % 5) * 1.6, r = .9 + (i % 3) * .7;
     return `<circle cx="${x}" cy="-10" r="${f1(r)}" opacity="${(.55 + (i % 3) * .15).toFixed(2)}"><animateTransform attributeName="transform" type="translate" values="0 0;${-50 - (i % 4) * 20} 450" dur="${f1(d)}s" begin="-${f1((i * .61) % d)}s" repeatCount="indefinite"/></circle>`; }).join('')}</g>`;
   const gust = `<g stroke="#fff" stroke-width="2" stroke-linecap="round" fill="none">${[0, 1, 2].map(i => `<path d="M0 ${150 + i * 70}q60 -10 120 0t110 -4" opacity="0"><animateTransform attributeName="transform" type="translate" values="1300 0;-260 ${10 + i * 6}" dur="${7 + i * 2}s" begin="${i * 3}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;.35;.35;0" dur="${7 + i * 2}s" begin="${i * 3}s" repeatCount="indefinite"/></path>`).join('')}</g>`;
@@ -304,7 +333,7 @@ const MOUNTAIN = () => {
     <rect width="1280" height="470" fill="url(#m2Sky)"/><rect width="1280" height="470" fill="url(#m2Sun)"/>
     <circle cx="230" cy="80" r="30" fill="#fffbf0" opacity=".9"/><circle cx="230" cy="80" r="48" fill="#fff8e8" opacity=".18"/>
     ${clouds(60, '#eef3fb', .55, 240, 1, 8)}
-    ${far}
+    ${far}${aval}
     <rect y="200" width="1280" height="150" fill="url(#m2Mist)"/>
     ${clouds(250, '#ffffff', .3, 150, 1.2, 4)}
     ${mid}
@@ -313,21 +342,25 @@ const MOUNTAIN = () => {
     ${pines}${smoke}
     <rect y="330" width="1280" height="140" fill="url(#m2Shade)"/>
     ${nearL}${nearR}
-    ${gust}${snow}`;
+    ${eagle}${gust}${snow}`;
 };
 /* Bergboden: Felsplatten (Perspektive), Schneereste in den Fugen, oben Schneekante */
 const MOUNTAIN_FLOOR = (() => {
-  const r = rnd(5); let s = `<rect width='1280' height='300' fill='#2a303e'/>`;
-  let y = 0, row = 0;
-  for(const h of [30, 38, 48, 60, 76, 100]){
-    const w0 = 110 + row * 40; let x = -r() * w0;
-    while(x < 1280){ const w = w0 * (.7 + r() * .7), c = ['#4e5668', '#545c70', '#4a5264', '#58607a'][Math.floor(r() * 4)], j = () => (r() - .5) * 8, g = 3 + row * .6;
-      s += `<path d='M${f1(x + g)} ${f1(y + g + j() / 2)}L${f1(x + w - g)} ${f1(y + g + j() / 2)}L${f1(x + w - g + j())} ${f1(y + h - g)}L${f1(x + g + j())} ${f1(y + h - g)}Z' fill='${c}' stroke='#161c2a' stroke-width='2' stroke-linejoin='round'/>`;
-      s += `<path d='M${f1(x + g + 4)} ${f1(y + g + 2)}H${f1(x + w - g - 6)}' stroke='#e8f0fb' stroke-opacity='.12' stroke-width='1.5'/>`;
-      if(r() < .45) s += `<path d='M${f1(x + g + 2)} ${f1(y + h - g)}q${f1(w * .15)} -${f1(3 + row)} ${f1(w * .35)} 0Z' fill='#e8eef8' opacity='.55'/>`;
-      if(r() < .2) s += `<path d='M${f1(x + w * .5)} ${f1(y + g)}l${f1(-w * .06)} ${f1(h * .4)}l${f1(w * .1)} ${f1(h * .25)}' stroke='#161c2a' stroke-width='1.3' fill='none' opacity='.7'/>`;
-      x += w; }
-    y += h; row++; }
+  const r = rnd(5); let s = `<rect width='1280' height='300' fill='#262c3a'/>`;
+  const ys = [0, 30, 66, 112, 170, 242, 330], NC = 24, xAt = (j, y) => 640 + (j - NC / 2) * 74 * (1 + y / 300 * .9);
+  const V = ys.map((y, k) => Array.from({length:NC + 1}, (_, j) => [xAt(j, y) + (k && k < ys.length - 1 ? (r() - .5) * 46 * (1 + k * .25) : (r() - .5) * 30), y + (k && k < ys.length - 1 ? (r() - .5) * (8 + k * 3) : 0)]));
+  for(let k = 0; k < ys.length - 1; k++){
+    for(let j = 0; j < NC;){ const span = r() < .35 && j < NC - 1 ? 2 : 1;
+      const pts = [...V[k].slice(j, j + span + 1), ...V[k + 1].slice(j, j + span + 1).reverse()];
+      const cx = pts.reduce((a, p) => a + p[0], 0) / pts.length, cy = pts.reduce((a, p) => a + p[1], 0) / pts.length, g = 3.5 + k * .9;
+      const ins = pts.map(([x, y]) => { const dx = cx - x, dy = cy - y, l = Math.hypot(dx, dy) || 1; return [f1(x + dx / l * g), f1(y + dy / l * g * .8)]; });
+      const c = ['#4e5668', '#545c70', '#4a5264', '#58607a', '#505a6e'][Math.floor(r() * 5)];
+      s += `<path d='M${ins.map(p => p.join(' ')).join('L')}Z' fill='${c}' stroke='#161c2a' stroke-width='2' stroke-linejoin='round'/>`;
+      const top = ins.slice(0, span + 1); s += `<path d='M${top.map(p => p.join(' ')).join('L')}' stroke='#e8f0fb' stroke-opacity='.13' stroke-width='1.6' fill='none' transform='translate(0 2)'/>`;
+      if(r() < .45){ const bl = ins.slice(span + 1); s += `<path d='M${bl[bl.length - 1].join(' ')}Q${f1(cx)} ${f1(cy + (ins[ins.length - 1][1] - cy) * .55)} ${bl[0].join(' ')}Z' fill='#e8eef8' opacity='.42'/>`; }
+      if(r() < .25) s += `<path d='M${f1(cx - 8)} ${f1(cy - 6)}l7 5l-3 7l9 4' stroke='#161c2a' stroke-width='1.3' fill='none' opacity='.7'/>`;
+      j += span; } }
+  for(let i = 0; i < 26; i++){ const x = r() * 1280, y = 20 + r() * 260, w = 3 + r() * 5; s += `<ellipse cx='${f1(x)}' cy='${f1(y)}' rx='${f1(w)}' ry='${f1(w * .6)}' fill='#6a7288' stroke='#161c2a' stroke-width='1.2'/>`; }
   s += `<rect width='1280' height='300' fill='url(#v)'/><defs><linearGradient id='v' x1='0' x2='0' y1='0' y2='1'><stop offset='0' stop-color='#e8f0fb' stop-opacity='.16'/><stop offset='.35' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#0a0e16' stop-opacity='.6'/></linearGradient></defs>`;
   return floorUrl(s);
 })();
