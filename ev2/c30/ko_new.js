@@ -267,8 +267,7 @@ Object.assign(C3H, {
     `Gain ${x.c3p} ${x.koSt === 'off' ? 'Power' : x.koSt === 'def' ? 'Guard' : 'Power and ' + x.c3p + ' Guard'}.`, ...(x.c3l > 0 ? [`Lose ${x.c3l} Max HP permanently.`] : [])]});
   const L = CARDS.ko_lastresort; delete L.ax.c3m; L.power = 0; L.guard = 0; L.up = {delayed:true, ax:{c3n:-6}};
   L.c3txt = (s, x) => [x.koSt === 'def' ? 'Next Counter Punch hits ALL, +2 damage per Guard gained or HP lost.' : 'Next Counter Punch hits ALL, +2 damage per Power gained or HP lost.',
-    `Take damage equal to 25% of your Max HP.${x.c3n > 0 ? ` Lose ${x.c3n} Max HP permanently.` : ''}`,
-    cnd(cndOn('koFuryAfter', 10), 'At 10+ Fury: fires now.')];
+    `Take damage equal to 25% of your Max HP.${x.c3n > 0 ? ` Lose ${x.c3n} Max HP permanently.` : ''}`];
   L.c3kw = [...(L.c3kw || []), 'Fury (Knockout Champion)'];
 }
 Object.assign(C3H, {
@@ -281,13 +280,11 @@ Object.assign(C3H, {
     if(t.hp <= 0 && !t.dead){ const pa2 = S.actor; S.actor = h; killEnemy(t); S.actor = pa2; }
     if(s.ax.c3p > 0){ if(h.koStyle !== 'def') applyStatus(h, 'power', s.ax.c3p); if(h.koStyle !== 'off') applyStatus(h, 'guard', s.ax.c3p); }
     if(s.ax.c3l > 0){ h.maxHp = Math.max(1, h.maxHp - s.ax.c3l); h.hp = Math.min(h.hp, h.maxHp); } updateUnit(h); }},
-  /* Last Resort: Power/Guard kommen ueber die Kartenwerte; der Bonus gilt fuer den naechsten Counter Punch, der feuert. Fury wird nicht mehr auf 10 gesetzt: feuert er schon jetzt (offensiv: 2 Fury je Power), dann sofort */
+  /* Last Resort: Power/Guard kommen ueber die Kartenwerte; der Bonus gilt fuer den naechsten Counter Punch, der feuert. Fury wird nicht auf 10 gesetzt, kein Sofort-Ausloesen */
   kolast:{post:async (h, c, s) => { h.koLast = true;
     const loss = Math.min(Math.round(h.maxHp * .25), Math.max(0, (h.hp || 0) - 1)); if(loss > 0){ const pa = S.actor; S.actor = null; loseHP(h, loss, 'dmg'); S.actor = pa; }
     if(s.ax.c3n > 0){ h.maxHp = Math.max(1, h.maxHp - s.ax.c3n); h.hp = Math.min(h.hp, h.maxHp); }
-    updateUnit(h); checkHeroDeaths();
-    if(!h.dead && alive().length && (h.status.fury || 0) >= FURY_NEED){ h.koDelayR = null; h.koDelayArm = false; const hp0 = new Map(S.enemies.map(e => [e.id, e.hp])); await koFireOnce(h);
-      if(PREVIEW && typeof C3_PV_PUNCHED !== 'undefined'){ C3_PV_PUNCHED = C3_PV_PUNCHED || new Set(); for(const e of S.enemies) if(e.hp < hp0.get(e.id)) C3_PV_PUNCHED.add(e.id); } } }},
+    updateUnit(h); checkHeroDeaths(); }},   /* 10.12. Nutzer: kein Sofort-Ausloesen mehr, nur Bonus auf den naechsten Counter Punch */
 });
 /* Last-Resort-Bonus: Defensiv zaehlt gewonnenes Guard statt Power */
 { const _as = applyStatus; applyStatus = function(u, k, n){ const g0 = u && u.status ? (u.status.guard || 0) : 0, r = _as.apply(this, arguments);
