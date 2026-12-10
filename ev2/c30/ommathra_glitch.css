@@ -1,0 +1,10 @@
+/* 10.12. Ommathra: von Ommathra erinnerte Handkarten (ommathra_glitch.js) */
+#hand .card.omrem > .omgl{position:absolute;inset:-1px;border-radius:13px;pointer-events:none;z-index:5;
+  box-shadow:0 0 0 1.5px rgba(150,104,232,.66),0 0 11px 2px rgba(118,70,206,.46),0 0 26px 4px rgba(76,36,150,.26),inset 0 0 0 1px rgba(30,10,52,.55),inset 0 0 16px rgba(118,70,206,.30)}
+#hand .card.omrem > .omgl.omglin{animation:omGlIn .6s ease-out}
+@keyframes omGlIn{from{opacity:0}to{opacity:1}}
+#hand .card.omrem > .omgx{position:absolute;inset:0;pointer-events:none;z-index:7;border-radius:12px}
+#hand .card .omgxk{position:absolute!important;left:0!important;top:0!important;margin:0!important;transform:none;translate:none!important;animation:none!important;transition:none!important;box-shadow:none!important;pointer-events:none!important;will-change:transform,opacity}
+#hand .card .omgxk.omgxr{filter:sepia(1) saturate(7) hue-rotate(-38deg) brightness(.72);mix-blend-mode:screen;opacity:0}
+#hand .card .omgxk.omgxc{filter:sepia(1) saturate(6) hue-rotate(148deg) brightness(.72);mix-blend-mode:screen;opacity:0}
+#hand .card .omgx > .omgxl{position:absolute;left:-6px;right:-6px;height:2px;background:linear-gradient(90deg,transparent,rgba(196,160,255,.85) 18%,rgba(236,224,255,.95) 50%,rgba(196,160,255,.85) 82%,transparent);box-shadow:0 0 6px rgba(140,90,230,.8);opacity:0}
