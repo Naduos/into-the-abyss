@@ -217,7 +217,7 @@ async function bvResolveFx(end){
 function finLeave(){ if(finRoom()) S.fin = {st:'left', ready:{}}; }
 function finDescend(){            // aus der 'deeper'-Aktion: true = Zweig uebernommen
   if(!finRoom()) return false;
-  S.fin = {st:'sanctum', ready:{}}; S.phase = 'finsanctum'; S.post = {};
+  S.fin = {st:'sanctum', ready:{}}; S.phase = 'finsanctum'; fin3Init();   // S.fin.st = 'sanctum' steht, bevor der Bildschirm erscheint (Hook fuer die Run-Rauten)
   hideAllScreens(); hideEventScreens(); refreshUI(); finShowSanctum(); return true;
 }
 function finEndRun(){             // Boss in Raum >= 40 besiegt, ohne offene Abstimmung
@@ -230,22 +230,12 @@ function finStartBoss(){
 }
 function finReadyAct(a){
   if(S.phase !== 'finsanctum' || !S.fin) return;
+  if(a.op) return fin3Act(a);                 // Upgrade/Remove im Sanctum (c30/finsanctum.js)
   if(a.h && S.roles[a.h]) S.fin.ready[S.roles[a.h]] = !S.fin.ready[S.roles[a.h]] || !!a.on;
   if(!playerSlots().every(sl => S.fin.ready[sl])) return refreshUI();
   return finStartBoss();
 }
-function finShowSanctum(){
-  if(S.phase !== 'finsanctum' || !S.fin) return;
-  hideAllScreens();
-  const ui = bvScene('bv-fin bv-sanctum', 'fin', '#ffcf5a'), slots = playerSlots(), me = (S.party || []).find(mine), R = S.fin.ready || {}, myR = me ? R[S.roles[me]] : false, multi = slots.length > 1;
-  const pips = slots.filter(sl => R[sl]).map(sl => `<span class="vpip" style="--vc:${voteColor(sl)}" title="${pName(sl)}">${(pName(sl) || '?').trim().charAt(0).toUpperCase()}</span>`).join('');
-  const html = `<div class="ev2-scroll"><div class="evx-main ev2-main"><div class="evx-kicker">Placeholder</div><h1>Sanctum of the Last Hope</h1>
-    <div class="evx-story"><p>One last rest before the deep. Prepare well.</p><p class="evx-rules">PLACEHOLDER: the real sanctum (upgrade, remove, shop, gems) is not built yet. Ready leads into a stand-in boss fight.</p></div>
-    <div class="evx-btns"><button class="evx-btn pri bv-ready${myR ? ' mine' : ''}" id="bvReady">${myR ? 'Ready (click to undo)' : 'Ready'}<span class="ev2-bpips">${multi ? pips : ''}</span></button></div>
-    <p class="evx-note">${multi ? `Everyone must be ready – ${slots.filter(sl => R[sl]).length}/${slots.length}.` : ''}</p></div></div>`;
-  if(ui._h !== html){ ui.innerHTML = html; ui._h = html; }
-  const b = $('#bvReady'); if(b) b.onclick = () => { if(me && !busy()) dispatch({t:'finready', h:me}); };
-}
+function finShowSanctum(){ return fin3Show(); }      // Bildschirm: c30/finsanctum.js
 
 /* Haken */
 { const _pf = postFlow; postFlow = function(){ if(S.phase === 'finsanctum'){ if(busy() || menuOpen()) return; return finShowSanctum(); } return _pf.apply(this, arguments); }; }
