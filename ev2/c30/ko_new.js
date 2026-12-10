@@ -145,13 +145,13 @@ const KOV = {
   ko_round2:   {N:{power:2, guard:2, c3k:4}, U:{power:2, guard:2, c3k:6}, F:{power:2, guard:2, c3k:6}, FU:{power:2, guard:2, c3k:9}},
   ko_unleash:  {N:{power:1}, U:{power:2}, F:{power:2}, FU:{power:3}},
   ko_knockyou: {N:{}, U:{}, F:{}, FU:{delayed:1}, costF:2, costFU:1},
-  ko_lastresort:{N:{c3n:6, power:5, guard:5}, U:{power:5, guard:5, delayed:1}, F:{c3n:6, power:8, guard:8}, FU:{power:8, guard:8, delayed:1}},
+  ko_lastresort:{N:{c3n:6, power:5}, U:{c3n:5, power:5, delayed:1}, F:{c3n:6, power:7}, FU:{c3n:5, power:7, delayed:1}},   // 10.12. (Nutzer): immer Might (alle Stile), Upgrade verliert 1 Max HP weniger
   ko_megaton:  {N:{c3m:2}, U:{c3m:3, c3d:1}, F:{c3m:3}, FU:{c3m:4, c3d:1}},
-  ko_round1:   {N:{c3p:3, c3l:2}, U:{c3p:3, c3l:2}, F:{c3p:3}, FU:{c3p:3}},
+  ko_round1:   {N:{c3p:3, c3l:2}, U:{c3p:3, c3l:2}, F:{c3p:3, c3l:2}, FU:{c3p:3, c3l:2}},   // 10.12. (Nutzer): Foil nur 1 billiger, Max-HP-Verlust bleibt
 };
 const KOV_TOP = ['power', 'guard', 'heal', 'draw', 'fury', 'block', 'selfWeak'];
 const KOV_KEYS = {}; for(const k in KOV){ const S_ = new Set(); for(const v of ['N', 'U', 'F', 'FU']) for(const f in KOV[k][v]) S_.add(f); KOV_KEYS[k] = [...S_]; }
-const KO_SPLIT = {ko_feint:'both', ko_triple:'both', ko_fff:'both', ko_round2:'both', ko_round1:'both', ko_knockyou:'both', ko_lastresort:'one'};
+const KO_SPLIT = {ko_feint:'both', ko_triple:'both', ko_fff:'both', ko_round2:'both', ko_round1:'both', ko_knockyou:'both'};
 const koVar = c => isFoil(c) ? (c.upgraded ? 'FU' : 'F') : (c.upgraded ? 'U' : 'N');
 const koInc = (a, b) => { for(const k in a) if(typeof a[k] === 'number' && k !== 'delayed' && a[k] > (b[k] || 0)) return true; return false; };   // erhoeht a irgendeinen Zahlenwert gegenueber b?
 function koVCost(key, v){ const d = CARDS[key], V = KOV[key], base = d.cost, upc = d.cost + ((d.up && d.up.cost) || 0);
@@ -271,9 +271,9 @@ Object.assign(C3H, {
     c3txt:(s, x) => [x.koSt === 'off' ? 'Double your Power.' : x.koSt === 'def' ? 'Double your Guard.' : 'Double your Power and Guard.']});
   Object.assign(CARDS.ko_round1, {c3txt:(s, x) => ['Knock out an enemy. Elites and bosses instead take 33% of their Max HP.',
     `Gain ${x.c3p} ${x.koSt === 'off' ? 'Power' : x.koSt === 'def' ? 'Guard' : 'Power and ' + x.c3p + ' Guard'}.`, ...(x.c3l > 0 ? [`Lose ${x.c3l} Max HP permanently.`] : [])]});
-  const L = CARDS.ko_lastresort; delete L.ax.c3m; L.power = 0; L.guard = 0; L.up = {delayed:true, ax:{c3n:-6}};
-  L.c3txt = (s, x) => [x.koSt === 'def' ? 'Next Counter Punch hits ALL, +2 damage per Guard gained or HP lost.' : 'Next Counter Punch hits ALL, +2 damage per Power gained or HP lost.',
-    `Take damage equal to 25% of your Max HP.${x.c3n > 0 ? ` Lose ${x.c3n} Max HP permanently.` : ''}`];
+  const L = CARDS.ko_lastresort; delete L.ax.c3m; L.power = 0; L.guard = 0; L.up = {delayed:true, ax:{c3n:-1}}; L.upText = 'Delayed, loses 1 less Max HP';
+  L.c3txt = (s, x) => ['Next Counter Punch hits ALL, +2 damage per Power gained, Guard or HP lost.',
+    'Take damage equal to 25% of your Max HP (never lethal).', ...(x.c3n > 0 ? [`Lose ${x.c3n} Max HP permanently.`] : [])];
   L.c3kw = [...(L.c3kw || []), 'Fury (Knockout Champion)'];
 }
 Object.assign(C3H, {
@@ -292,9 +292,6 @@ Object.assign(C3H, {
     if(s.ax.c3n > 0){ h.maxHp = Math.max(1, h.maxHp - s.ax.c3n); h.hp = Math.min(h.hp, h.maxHp); }
     updateUnit(h); checkHeroDeaths(); }},   /* 10.12. Nutzer: kein Sofort-Ausloesen mehr, nur Bonus auf den naechsten Counter Punch */
 });
-/* Last-Resort-Bonus: Defensiv zaehlt gewonnenes Guard statt Power */
-{ const _as = applyStatus; applyStatus = function(u, k, n){ const g0 = u && u.status ? (u.status.guard || 0) : 0, r = _as.apply(this, arguments);
-    try { if(u && u.hero && u.spec === 'knockout' && u.koStyle === 'def'){ if(k === 'guard' && n > 0) u.koPowGain = (u.koPowGain || 0) + Math.max(0, (u.status.guard || 0) - g0); else if(k === 'power' && n > 0) u.koPowGain = Math.max(0, (u.koPowGain || 0) - n); } } catch(e){} return r; }; }
 /* ---------- Statussymbole, Glossar ---------- */
 Object.assign(SVG, {
   koStyOffIcon: KRI('<path d="M8 19 Q7 5 20 5 Q33 5 33 19 Q34 29 25 31 H15 Q7 29 8 19Z" fill="#e8342a" stroke="#4a0a08" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="30" width="13" height="7" rx="2" fill="#f4f0e8" stroke="#4a0a08" stroke-width="1.8"/><path d="M12 12 Q16 8 22 8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".4"/><text x="25" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#ffd24a" stroke="#4a0a08" stroke-width=".9">+1</text>'),
