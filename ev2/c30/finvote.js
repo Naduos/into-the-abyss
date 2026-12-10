@@ -233,7 +233,7 @@ const BVBG = (() => {
   o.desert = () => { const R = evRand(914);
     const defs = lin('bdS', [[0, '#1e1438'], [.35, '#5a2a5a'], [.62, '#d0603a'], [.8, '#ffb060'], [1, '#ffe0a0']]) + rad('bdSunG', [[0, '#fff0b0', .9], [.35, '#ffb050', .45], [1, '#ff7a3a', 0]])
       + rad('bdSun', [[0, '#fff6c8'], [.6, '#ffd060'], [1, '#e89a30']]) + lin('bdDune1', [[0, '#e8a060'], [1, '#b8683a']]) + lin('bdDune2', [[0, '#f0b878'], [1, '#c87a44']]) + lin('bdDune3', [[0, '#d89458'], [1, '#8a4a28']])
-      + rad('bdPit', [[0, '#0e0604'], [.55, '#3a1e0e'], [1, '#a8642e']]) + DES('bdDes', .45, .72) + `<clipPath id="bdNoSun"><rect x="-60" y="112" width="400" height="260"/></clipPath>`
+      + rad('bdPit', [[0, '#0e0604'], [.55, '#3a1e0e'], [1, '#a8642e']]) + DES('bdDes', .45, .72) + lin('bdKShell', [[0, '#34447a'], [1, '#141a34']]) + `<clipPath id="bdNoSun"><rect x="-60" y="112" width="400" height="260"/></clipPath>`
       + `<clipPath id="bdSunClip"><rect x="0" y="0" width="1280" height="470"/></clipPath>`;
     let streak = ''; for(let i = 0; i < 7; i++){ const a = i / 7 * Math.PI * 2; streak += `<path d="M${f0(1000 + Math.cos(a) * 230)} ${f0(610 + Math.sin(a) * 62)} Q${f0(1000 + Math.cos(a + .7) * 140)} ${f0(610 + Math.sin(a + .7) * 40)} ${f0(1000 + Math.cos(a + 1.3) * 60)} ${f0(610 + Math.sin(a + 1.3) * 16)}" stroke="#7a4220" stroke-width="3" fill="none" opacity=".5" stroke-linecap="round"/>`; }
     return ev2Svg(defs, `<rect width="1280" height="720" fill="url(#bdS)"/>
@@ -257,11 +257,25 @@ const BVBG = (() => {
       ${stair(1000, 668, 190, 6, '#e0b478', '#2a140a', 22, .8)}
       <path d="M916 566 H920 M916 576 H924 M1080 566 H1086 M1080 580 H1084" stroke="#6a3a18" stroke-width="3"/>
       ${Array.from({length:5}, (_, i) => `<path class="ev-mote" d="M${f0(820 + i * 90)} ${f0(560 + (i % 2) * 18)} q10 20 ${f0(30 - i * 15)} 40" stroke="#ffd8a0" stroke-width="2.4" fill="none" opacity=".5" style="animation-delay:-${i * 1.7}s" stroke-linecap="round"/>`).join('')}
-      <!-- Khepri halb im Sand -->
-      <g filter="url(#bdDes)" transform="translate(-6 392) rotate(-26 150 200) scale(1.3)"><g clip-path="url(#bdNoSun)">${art('khepri', {stage:0, rad:1}, 'b_khepri')}</g></g>
+      <!-- Khepri besiegt: auf dem Ruecken, Beine eingeknickt, Leuchten erloschen, Panzer gerissen, halb im Sand -->
+      <g filter="url(#bdDes)">
+        <ellipse cx="236" cy="662" rx="190" ry="26" fill="#6a3418" opacity=".35"/>
+        ${[[150, 598, 'M0 0 L-30 -46 L-12 -76 L4 -70', 1], [222, 590, 'M0 0 L-8 -58 L22 -84 L30 -74', 1], [298, 596, 'M0 0 L30 -44 L14 -74 L2 -70', 1], [118, 604, 'M0 0 L-34 -24 L-46 -50', .8], [330, 604, 'M0 0 L36 -22 L46 -44', .8]].map(([x, y, d, s]) => `<g transform="translate(${x} ${y}) scale(${s})"><path d="${d}" stroke="${K}" stroke-width="13" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" stroke="#2c3a68" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>`).join('')}
+        <path d="M96 604 Q100 700 232 702 Q364 700 370 604Z" fill="url(#bdKShell)" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+        <path d="M112 616 Q130 680 232 686 Q336 680 354 616" stroke="#c8963a" stroke-width="4" fill="none" opacity=".7"/>
+        <circle cx="232" cy="632" r="16" fill="#7a6e50" stroke="${K}" stroke-width="3.4"/><path d="M228 617 L236 630 L228 640 L236 648" stroke="${K}" stroke-width="3" fill="none" stroke-linejoin="round"/>
+        <path d="M150 614 L166 632 L158 648 M306 612 L290 630 L300 646 M190 640 L200 626" stroke="${K}" stroke-width="3.4" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+        <path d="M100 604 Q232 572 366 604 Q232 618 100 604Z" fill="#3e4c7a" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M160 596 Q166 606 160 612 M232 590 V612 M304 596 Q298 606 304 612" stroke="${K}" stroke-width="2.6" fill="none" opacity=".6"/>
+        <g transform="translate(86 630) rotate(28)"><ellipse rx="40" ry="31" fill="#9aa4a8" stroke="${K}" stroke-width="5"/>
+          <path d="M-22 -4 Q-14 2 -6 -4 M6 -4 Q14 2 22 -4" stroke="${K}" stroke-width="3.4" fill="none" stroke-linecap="round"/>
+          <path d="M-10 -30 Q-24 -48 -44 -46 M10 -30 Q8 -52 -6 -62" stroke="${K}" stroke-width="4" fill="none" stroke-linecap="round"/>
+          <path d="M-26 -14 Q-18 -24 -6 -26" stroke="#fff" stroke-width="2" fill="none" opacity=".16" stroke-linecap="round"/></g>
+      </g>
+      <path d="M40 676 Q110 640 190 662 Q250 640 330 664 Q400 650 440 690 V720 H40Z" fill="#d89458" stroke="#6a3418" stroke-width="4" stroke-linejoin="round"/>
       <path d="M0 660 Q120 636 260 652 Q380 664 470 680 Q560 700 600 720 H0Z" fill="url(#bdDune3)" stroke="#6a3418" stroke-width="5"/>
       <path d="M20 656 Q130 640 260 656" stroke="#ffe0a8" stroke-width="3" fill="none" opacity=".45" stroke-linecap="round"/>
-      ${[[330, 622, 20], [420, 640, -30], [260, 600, 50], [510, 660, 10]].map(([x, y, r]) => `<path d="M0 0 L16 -6 L12 8 L-2 10Z" transform="translate(${x} ${y}) rotate(${r})" fill="#e8b04a" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>`).join('')}
+      ${[[392, 626, 20], [420, 650, -30], [452, 612, 50], [510, 660, 10]].map(([x, y, r]) => `<path d="M0 0 L16 -6 L12 8 L-2 10Z" transform="translate(${x} ${y}) rotate(${r})" fill="#e8b04a" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>`).join('')}
       <g transform="translate(640 600)"><path d="M-30 40 V-20 L-14 -34 L4 -22 L10 -40 L30 -26 V40Z" fill="#d8a868" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M-30 -4 H30 M-30 18 H30" stroke="#8a5a2a" stroke-width="3"/><path d="M14 -24 V40" stroke="#a87a44" stroke-width="6" opacity=".5"/><path d="M-50 44 Q0 24 50 44Z" fill="#e8b068" stroke="#6a3418" stroke-width="3"/></g>
       <path d="M600 720 Q760 660 900 690 Q1100 720 1280 680 V720Z" fill="url(#bdDune3)" stroke="#6a3418" stroke-width="5"/>
       ${ev2Motes(R, 30, '#ffe9a8', 0, 1280, 260, 680)}`); };
@@ -271,7 +285,7 @@ const BVBG = (() => {
     const gear = (cx, cy, r, n, f, op = 1) => { let d = ''; for(let i = 0; i < n * 2; i++){ const a = i * Math.PI / n, rr = i % 2 ? r : r * 1.16, a2 = a + Math.PI / n * .55; d += `${i ? 'L' : 'M'}${f0(cx + Math.cos(a) * rr)} ${f0(cy + Math.sin(a) * rr)}L${f0(cx + Math.cos(a2) * rr)} ${f0(cy + Math.sin(a2) * rr)}`; }
       return `<g opacity="${op}"><path d="${d}Z" fill="${f}" stroke="${K}" stroke-width="5" stroke-linejoin="round"/><circle cx="${cx}" cy="${cy}" r="${f0(r * .55)}" fill="none" stroke="${K}" stroke-width="4" opacity=".5"/><circle cx="${cx}" cy="${cy}" r="${f0(r * .2)}" fill="${K}"/></g>`; };
     let city = ''; for(let i = 0; i < 18; i++){ const x = i * 74 + R() * 30, w = 50 + R() * 40, h = 120 + R() * 200; city += `<path d="M${f0(x)} 520 V${f0(520 - h)} H${f0(x + w)} V520Z" fill="#3a2430" opacity=".8"/>${R() > .5 ? `<path d="M${f0(x + w * .3)} ${f0(520 - h)} V${f0(520 - h - 40)} H${f0(x + w * .3 + 12)} V${f0(520 - h)}Z" fill="#3a2430" opacity=".8"/>` : ''}${R() > .4 ? `<rect x="${f0(x + w * .4)}" y="${f0(520 - h * .6)}" width="8" height="10" fill="#ffc870" opacity=".55"/>` : ''}`; }
-    let smoke = ''; for(const [x0, y0] of [[404, 400], [466, 400]]) for(let i = 0; i < 4; i++) smoke += `<circle class="ev-mote" cx="${f0(x0 + i * 10)}" cy="${f0(y0 - i * 26)}" r="${f0(8 + i * 6)}" fill="#8a7e7c" opacity="${f1(.32 - i * .06)}" style="animation-delay:-${f1(i * 1.4 + x0 / 100)}s"/>`;
+    let smoke = ''; for(const [x0, y0] of [[404, 392], [466, 392]]) for(let i = 0; i < 4; i++) smoke += `<circle class="ev-mote" cx="${f0(x0 + i * 10)}" cy="${f0(y0 - i * 26)}" r="${f0(8 + i * 6)}" fill="#8a7e7c" opacity="${f1(.42 - i * .07)}" style="animation-delay:-${f1(i * 1.4 + x0 / 100)}s"/>`;
     const defs = lin('bcS', [[0, '#140c18'], [.5, '#3a1e28'], [.85, '#a8582a'], [1, '#e89a4a']]) + rad('bcGlow', [[0, '#ffc870', .6], [1, '#ff8a3a', 0]]) + lin('bcBrass', [[0, '#f0c070'], [.5, '#c08838'], [1, '#7a4a1a']])
       + lin('bcTower', [[0, '#4a3038'], [1, '#2a1a22']], 1, 0) + lin('bcFloor', [[0, '#4a3226'], [1, '#1c120e']]) + rad('bcShaft', [[0, '#ffb050', .55], [.4, '#4a2412', .9], [1, '#080404']], .5, .8, .7)
       + rad('bcClock', [[0, '#fff4d8'], [1, '#e8c890']]) + DES('bcDes', .55, .78) + lin('bcHaze', [[0, '#e89a4a', 0], [1, '#e89a4a', .35]]);
@@ -303,7 +317,25 @@ const BVBG = (() => {
       <ellipse cx="990" cy="640" rx="160" ry="20" fill="#ffb050" opacity=".12"/>${breath(990, 576, 50, 14, '#ffd8a0', .12)}
       <!-- Archimedes' Maschine still -->
       <ellipse cx="250" cy="690" rx="200" ry="20" fill="#0a0604" opacity=".6"/>
-      <g filter="url(#bcDes)">${boss('b_gearheart', 90, 404, 1.16)}</g>${smoke}
+      <g filter="url(#bcDes)">
+        <path d="M398 448 V412 H422 V448Z M460 448 V412 H484 V448Z" fill="#6a6260" stroke="${K}" stroke-width="5"/><path d="M392 412 H428 V402 H392Z M454 412 H490 V402 H454Z" fill="#8a807a" stroke="${K}" stroke-width="4"/>
+        <path d="M340 604 V472 Q340 446 366 446 H494 Q520 446 520 472 V604Z" fill="url(#bcBrass)" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+        ${[480, 520, 560].map(y => `<path d="M344 ${y} H516" stroke="${K}" stroke-width="3" opacity=".4"/>`).join('')}${[356, 504].map(x => [470, 500, 540, 580].map(y => `<circle cx="${x}" cy="${y}" r="3.4" fill="${K}" opacity=".55"/>`).join('')).join('')}
+        ${gear(430, 528, 40, 9, '#7a5a3a')}
+        <path d="M350 470 Q356 454 372 452" stroke="#fff" stroke-width="2" fill="none" opacity=".14" stroke-linecap="round"/>
+        <path d="M150 604 V568 H330 V604Z" fill="#7a4a24" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+        <path d="M216 568 V500 Q216 484 232 484 H300 Q316 484 316 500 V568Z" fill="#5a2a2a" stroke="${K}" stroke-width="5"/><path d="M228 560 V504 H304 V560" stroke="#3a1818" stroke-width="3" fill="none"/>
+        <path d="M206 568 H326 V580 H206Z" fill="#6a3030" stroke="${K}" stroke-width="4"/>
+        <path d="M200 500 Q190 424 266 410 Q336 418 334 480" fill="#4a5258" fill-opacity=".55" stroke="${K}" stroke-width="5"/><path d="M212 486 Q214 438 262 426" stroke="#fff" stroke-width="2" fill="none" opacity=".12" stroke-linecap="round"/>
+        <circle cx="334" cy="484" r="7" fill="#5a5450" stroke="${K}" stroke-width="3"/>
+        <path d="M120 604 L140 540 H206 L214 604Z" fill="#8a6a44" stroke="${K}" stroke-width="5" stroke-linejoin="round"/>
+        <circle cx="172" cy="566" r="16" fill="#cfc6b4" stroke="${K}" stroke-width="4"/><path d="M172 566 L162 576" stroke="${K}" stroke-width="3" stroke-linecap="round"/>
+        ${[[150, 592], [172, 592], [194, 592]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="5" fill="#3a2a2a" stroke="${K}" stroke-width="2.4"/>`).join('')}
+        <path d="M150 540 L136 500 M188 540 L210 506" stroke="${K}" stroke-width="5" stroke-linecap="round"/><circle cx="136" cy="500" r="6" fill="#5a3030" stroke="${K}" stroke-width="2.6"/><circle cx="210" cy="506" r="6" fill="#5a3030" stroke="${K}" stroke-width="2.6"/>
+        <path d="M110 604 H540 V632 H110Z" fill="#6a4a2a" stroke="${K}" stroke-width="5"/>
+        <path d="M106 640 Q106 632 130 632 H520 Q544 632 544 656 Q544 690 512 690 H136 Q106 690 106 662Z" fill="#2e2a30" stroke="${K}" stroke-width="6"/>
+        ${[150, 210, 270, 330, 390, 450, 500].map(x => `<circle cx="${x}" cy="661" r="17" fill="#5a5660" stroke="${K}" stroke-width="4"/><circle cx="${x}" cy="661" r="5" fill="${K}"/>`).join('')}
+      </g>${smoke}
       ${gear(120, 700, 70, 10, '#5a3a24')}${gear(560, 726, 56, 9, '#4a2e1e')}
       ${ev2Motes(R, 22, '#ffc870', 0, 1280, 200, 660)}`); };
 
@@ -313,23 +345,25 @@ const BVBG = (() => {
     for(let i = 0; i < 12; i++) deb += `<path class="bv-deb" d="${bits[i % 3]}" transform="translate(${f0(600 + R() * 660)} ${f0(90 + R() * 440)}) scale(${f1(.5 + R() * .9)})" fill="${['#5a5668', '#4a4658', '#3a3648'][i % 3]}" stroke="${K}" stroke-width="2.2" stroke-linejoin="round" style="animation-delay:-${f1(R() * 8)}s"/>`;
     /* graue Felssaeulen, die in die Tiefe abfallen (3 Ebenen, hinten heller und dunstiger) */
     const col = (x, w, top, c, cl, op) => `<g opacity="${op}"><path d="M${x} 760 V${top + 14} L${x + w * .2} ${top} L${x + w * .7} ${top + 6} L${x + w} ${top + 20} V760Z" fill="${c}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M${x} ${top + 14} L${x + w * .2} ${top} L${x + w * .7} ${top + 6} L${x + w} ${top + 20}" stroke="${cl}" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M${f0(x + w * .7)} ${top + 30} V760" stroke="${K}" stroke-width="3" opacity=".25"/></g>`;
-    let cols = ''; [[[560, 80, 240], [700, 60, 300], [1000, 70, 210], [1120, 90, 260], [1230, 70, 200]], [[640, 70, 380], [1060, 90, 330], [1190, 100, 360]], [[1100, 130, 440], [1220, 80, 470]]].forEach((L, j) => {
-      cols += L.map(([x, w, t]) => col(x, w, t, ['#5a5668', '#46424f', '#2e2a3a'][j], ['#8a869a', '#6e6a80', '#57536a'][j], [.45, .7, 1][j])).join('') + `<rect y="${[300, 380, 470][j]}" width="1280" height="420" fill="url(#bxGrey)" opacity="${[.5, .45, .3][j]}"/>`; });
+    const colL = []; [[[560, 80, 240], [700, 60, 300], [1000, 70, 210], [1120, 90, 260], [1230, 70, 200]], [[640, 70, 380], [1060, 90, 330], [1190, 100, 360]], [[1100, 130, 440], [1220, 80, 470]]].forEach((L, j) => {
+      colL[j] = L.map(([x, w, t]) => col(x, w, t, ['#5a5668', '#46424f', '#2e2a3a'][j], ['#8a869a', '#6e6a80', '#57536a'][j], [.45, .7, 1][j])).join('') + `<rect y="${[300, 380, 470][j]}" width="1280" height="420" fill="url(#bxGrey)" opacity="${[.5, .45, .3][j]}"/>`; });
     const lamp = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="74" fill="url(#bxLampG)"/><g class="bv-lant"><path d="M0 -52 V-30" stroke="${K}" stroke-width="4"/><path d="M-16 -30 H16 L13 12 Q0 20 -13 12Z" fill="url(#bxLamp)" stroke="${K}" stroke-width="3.4" stroke-linejoin="round"/><path d="M-19 -30 H19 L13 -39 H-13Z M-12 12 H12 L8 20 H-8Z" fill="#4a3060" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -24 V6 M6 -24 V6" stroke="#b07a2a" stroke-width="1.6" opacity=".6"/><circle cy="-8" r="6.4" fill="#fffbe8"/></g></g>`;
-    const EX = 860, EY = 640;
+    const EX = 960, EY = 578, ES = .4;   /* Auge klein, weit hinten, gedaempft, Iris auf die Lidoeffnung geclippt */
     const defs = lin('bxV', [[0, '#0c0a14'], [.45, '#24202e'], [.75, '#4a4654'], [1, '#2a2632']]) + lin('bxGrey', [[0, '#a8a4b4', 0], [.5, '#a8a4b4', .35], [1, '#a8a4b4', .1]])
       + rad('bxIris', [[0, '#fff2b0'], [.45, '#ffc23a'], [.85, '#b06a10'], [1, '#5a2a08']]) + rad('bxAura', [[0, '#ffcf5a', .4], [.35, '#8a4ab0', .22], [1, '#1a0a2a', 0]])
       + lin('bxBody', [[0, '#3a2450'], [1, '#120818']]) + lin('bxStone', [[0, '#62498a'], [1, '#2e1e48']]) + rad('bxIn', [[0, '#fff8e0'], [.35, '#ffe08a'], [.75, '#ffb848'], [1, '#c8761c']], .5, .7, .7)
       + rad('bxWarm', [[0, '#ffd880', .6], [.45, '#ffb050', .2], [1, '#ff9a3a', 0]]) + rad('bxLampG', [[0, '#ffe9a8', .55], [1, '#ffcf5a', 0]]) + lin('bxLamp', [[0, '#fff0a8'], [1, '#e0962a']])
-      + lin('bxLedge', [[0, '#5e4878'], [.25, '#3a2a52'], [1, '#160e24']]) + rad('bxFog', [[0, '#8a8698', .6], [1, '#8a8698', 0]]) + rad('bxPool', [[0, '#fff6c8'], [.6, '#ffcf5a'], [1, '#c88a2a']]);
+      + lin('bxLedge', [[0, '#5e4878'], [.25, '#3a2a52'], [1, '#160e24']]) + rad('bxFog', [[0, '#8a8698', .6], [1, '#8a8698', 0]]) + rad('bxPool', [[0, '#fff6c8'], [.6, '#ffcf5a'], [1, '#c88a2a']])
+      + `<clipPath id="bxLidC"><path d="M${EX - 230} ${EY - 4} Q${EX} ${EY - 110} ${EX + 230} ${EY - 4} Q${EX} ${EY + 80} ${EX - 230} ${EY - 4}Z"/></clipPath>`;
     return ev2Svg(defs, `<rect width="1280" height="720" fill="url(#bxV)"/>
-      ${cols}${deb}
-      <!-- Ommathras Auge tief unten, halb unter dem Nebel -->
-      <ellipse cx="${EX}" cy="${EY}" rx="460" ry="220" fill="url(#bxAura)"/>
-      <g opacity=".95">
+      ${colL[0]}
+      <!-- Ommathras Auge weit hinten zwischen den Saeulen, klein und gedaempft -->
+      <g transform="translate(${EX} ${EY}) scale(${ES}) translate(${-EX} ${-EY})" opacity=".42">
+      <ellipse cx="${EX}" cy="${EY}" rx="460" ry="220" fill="url(#bxAura)" opacity=".6"/>
+      <g>
         <path d="M${EX - 300} ${EY} Q${EX} ${EY - 190} ${EX + 300} ${EY} Q${EX} ${EY + 170} ${EX - 300} ${EY}Z" fill="url(#bxBody)" stroke="${K}" stroke-width="6"/>
         <path d="M${EX - 230} ${EY - 4} Q${EX} ${EY - 110} ${EX + 230} ${EY - 4} Q${EX} ${EY + 80} ${EX - 230} ${EY - 4}Z" fill="#14060e" stroke="${K}" stroke-width="5"/>
-        <g><ellipse cx="${EX}" cy="${EY - 6}" rx="68" ry="62" fill="url(#bxIris)" stroke="#5a2a08" stroke-width="4"/>
+        <g clip-path="url(#bxLidC)"><ellipse cx="${EX}" cy="${EY - 6}" rx="68" ry="62" fill="url(#bxIris)" stroke="#5a2a08" stroke-width="4"/>
           ${Array.from({length:18}, (_, i) => { const a = i / 18 * Math.PI * 2; return `<path d="M${f0(EX + Math.cos(a) * 20)} ${f0(EY - 6 + Math.sin(a) * 18)} L${f0(EX + Math.cos(a) * 60)} ${f0(EY - 6 + Math.sin(a) * 54)}" stroke="#a8641a" stroke-width="2" opacity=".5"/>`; }).join('')}
           <path class="bv-slit" d="M${EX} ${EY - 60} Q${EX + 14} ${EY - 6} ${EX} ${EY + 50} Q${EX - 14} ${EY - 6} ${EX} ${EY - 60}Z" fill="#0a0408"/>
           <circle cx="${EX - 22}" cy="${EY - 30}" r="5" fill="#fff" opacity=".35"/></g>
@@ -337,9 +371,10 @@ const BVBG = (() => {
         <path d="M${EX - 200} ${EY - 24} Q${EX} ${EY - 92} ${EX + 200} ${EY - 24}" stroke="#4a3462" stroke-width="3" fill="none" opacity=".7"/>
         ${[[-150, -96], [-60, -118], [40, -118], [130, -100]].map(([dx, dy]) => `<path d="M${EX + dx - 9} ${EY + dy + 22} Q${EX + dx + (dx < 0 ? -10 : 10)} ${EY + dy - 2} ${EX + dx + (dx < 0 ? -4 : 4)} ${EY + dy - 14} Q${EX + dx + (dx < 0 ? 6 : -6)} ${EY + dy + 6} ${EX + dx + 9} ${EY + dy + 22}Z" fill="#cfc2a6" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/>`).join('')}
         ${[-1, 1].map(sg => `<path d="M${EX + sg * 290} ${EY + 10} Q${EX + sg * 360} ${EY - 40} ${EX + sg * 400} ${EY + 30} Q${EX + sg * 420} ${EY + 70} ${EX + sg * 390} ${EY + 90}" stroke="${K}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M${EX + sg * 290} ${EY + 10} Q${EX + sg * 360} ${EY - 40} ${EX + sg * 400} ${EY + 30} Q${EX + sg * 420} ${EY + 70} ${EX + sg * 390} ${EY + 90}" stroke="#2a1a3a" stroke-width="11" fill="none" stroke-linecap="round"/>`).join('')}
-      </g>
-      <ellipse cx="${EX}" cy="${EY + 70}" rx="520" ry="80" fill="url(#bxFog)"/><ellipse cx="${EX + 160}" cy="${EY + 30}" rx="300" ry="50" fill="url(#bxFog)" opacity=".7"/>
-      ${breath(EX, EY + 40, 220, 40, '#b8b0c8', .1)}
+      </g></g>
+      <ellipse cx="${EX}" cy="${EY + 36}" rx="260" ry="40" fill="url(#bxFog)"/><ellipse cx="${EX + 60}" cy="${EY + 6}" rx="150" ry="26" fill="url(#bxFog)" opacity=".7"/>
+      ${breath(EX, EY + 20, 110, 20, '#b8b0c8', .1)}
+      ${colL[1]}${colL[2]}${deb}
       <!-- Sanctum vorne links -->
       <ellipse cx="220" cy="520" rx="440" ry="320" fill="url(#bxWarm)"/>
       <path d="M0 760 V556 Q160 534 330 546 Q470 556 540 590 Q574 610 566 650 L548 760Z" fill="url(#bxLedge)" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
@@ -368,9 +403,9 @@ function bvHtml(fin, key){
   const pips = id => slots.filter(sl => V[sl] === id).map(sl => `<span class="vpip" style="--vc:${voteColor(sl)}" title="${pName(sl)}">${(pName(sl) || '?').trim().charAt(0).toUpperCase()}</span>`).join('');
   const objs = opts.map(o => ev2Obj(o, `vote${myV === o.id ? ' mine' : ''}`, multi ? pips(o.id) : '')).join('');
   const title = fin ? T.title : `${(BIOMES[S.biome] || {}).name || 'The Biome'} Cleared`, kick = fin ? T.kick : 'The Descent';
-  const note = multi ? `Vote together – ${n}/${slots.length} voted. ${fin ? 'The run only ends if everyone chooses to leave.' : 'The run only ends if everyone chooses to end it.'}` : 'Choose for your group.';
+  const note = multi ? `Vote together – ${n}/${slots.length} voted. ${fin ? 'The run only ends if everyone chooses to leave.' : 'The run only ends if everyone chooses to end it.'}` : '';
   return `<div class="ev2-scroll"><div class="evx-main ev2-main"><div class="evx-kicker">${kick}</div><h1>${title}</h1><div class="evx-story">${T.p.map(p => `<p>${p}</p>`).join('')}</div>
-    <div class="ev2-objs n2">${objs}</div><p class="evx-note">${note}</p></div></div>`;
+    <div class="ev2-objs n2">${objs}</div>${note ? `<p class="evx-note">${note}</p>` : ''}</div></div>`;
 }
 function bvScene(cls, key, ac){
   const cls0 = 'show event evx ev2 evx-bossvote ' + cls; if(roomScreen.className !== cls0) roomScreen.className = cls0;
