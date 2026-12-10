@@ -1,6 +1,7 @@
 /* 10.12. Ommathra: von Ommathra erinnerte Handkarten (ommathra_glitch.js) */
 #hand .card.omrem > .omgl{position:absolute;inset:-1px;border-radius:13px;pointer-events:none;z-index:5;
-  box-shadow:0 0 0 1.5px rgba(150,104,232,.66),0 0 11px 2px rgba(118,70,206,.46),0 0 26px 4px rgba(76,36,150,.26),inset 0 0 0 1px rgba(30,10,52,.55),inset 0 0 16px rgba(118,70,206,.30)}
+  box-shadow:0 0 0 2px rgba(162,112,244,.8),0 0 14px 3px rgba(126,74,220,.58),0 0 30px 6px rgba(86,40,168,.34),inset 0 0 0 1px rgba(30,10,52,.55),inset 0 0 22px rgba(130,80,224,.42);
+  background:linear-gradient(160deg,rgba(186,140,255,.20) 0%,rgba(120,66,214,.10) 38%,rgba(150,96,240,.16) 62%,rgba(84,36,170,.24) 100%)}
 #hand .card.omrem > .omgl.omglin{animation:omGlIn .6s ease-out}
 @keyframes omGlIn{from{opacity:0}to{opacity:1}}
 #hand .card.omrem > .omgx{position:absolute;inset:0;pointer-events:none;z-index:7;border-radius:12px}
