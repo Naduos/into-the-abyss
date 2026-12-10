@@ -144,7 +144,7 @@ const KOV = {
   ko_overcharge:{N:{power:1}, U:{power:2}, F:{power:2}, FU:{power:3, fury:2}},
   ko_round2:   {N:{power:2, guard:2, c3k:4}, U:{power:2, guard:2, c3k:6}, F:{power:2, guard:2, c3k:6}, FU:{power:2, guard:2, c3k:9}},
   ko_unleash:  {N:{power:1}, U:{power:2}, F:{power:2}, FU:{power:3}},
-  ko_knockyou: {N:{}, U:{}, F:{}, FU:{}, costF:2, costFU:1},
+  ko_knockyou: {N:{}, U:{}, F:{}, FU:{delayed:1}, costF:2, costFU:1},
   ko_lastresort:{N:{c3n:6, power:5, guard:5}, U:{power:5, guard:5, delayed:1}, F:{c3n:6, power:8, guard:8}, FU:{power:8, guard:8, delayed:1}},
   ko_megaton:  {N:{c3m:2}, U:{c3m:3, c3d:1}, F:{c3m:3}, FU:{c3m:4, c3d:1}},
   ko_round1:   {N:{c3p:3, c3l:2}, U:{c3p:3, c3l:2}, F:{c3p:3}, FU:{c3p:3}},
@@ -172,12 +172,18 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
       if(isKo && KOV_KEEPCOST.has(c.key) && s.foilCost){                // Foil-Rabatt zuruecknehmen: Kosten wie ohne Foil (inkl. Infinite), nicht pauschal +1 (Infinite ging sonst an der 0-Grenze verloren)
         const u = _st.call(this, {...c, foil:false, gems:(c.gems || []).filter(g => g.type !== 'foilgem'), _c3fb:1}); s.cost = u.cost; delete s.foilCost; }
       if(isKo && KOV[c.key]){                                // NADU-Werte (Edelsteine bleiben als Differenz zum Kartenwert ohne Edelsteine erhalten)
-        const v = koVar(c), T = KOV[c.key][v] || {}, ref = _st.call(this, {...c, gems:(c.gems || []).filter(g => g.type === 'foilgem')});
+        const v = koVar(c), T = KOV[c.key][v] || {}, ref = _st.call(this, {...c, koCheapF:null, gems:(c.gems || []).filter(g => g.type === 'foilgem')});   // koCheapF raus: Battle-Tactics-Rabatt steckt in s.cost und bleibt erhalten
         for(const k of KOV_KEYS[c.key]){
           if(KOV_TOP.includes(k)) s[k] = Math.max(0, (s[k] || 0) - (ref[k] || 0) + (T[k] || 0));
           else if(k === 'delayed') s.delayed = !!T.delayed;
           else s.ax = {...s.ax, [k]:T[k] || 0}; }
-        const tc = koVCost(c.key, v); s.cost = Math.max(0, s.cost - ref.cost + tc);
+        const tc = koVCost(c.key, v);
+        if(isFoil(c)){                                       // Foil: Engine-Rabatt und Edelstein-Rabatt schneiden bei 0 ab -> Kosten aus Sollwert plus Edelstein-Differenz (Referenz ohne Foil), Battle Tactics danach
+          const nf = {...c, koCheapF:null, foil:false, gems:(c.gems || []).filter(g => g.type !== 'foilgem'), _c3fb:1};
+          const dG = _st.call(this, nf).cost - _st.call(this, {...nf, gems:[]}).cost;
+          s.cost = Math.max(0, tc + dG);
+          if(c.koCheapF != null && c.koCheapF === S.fight && inCombat() && s.cost > 0) s.cost -= 1; }
+        else s.cost = Math.max(0, s.cost - ref.cost + tc);
         const sp = KO_SPLIT[c.key];                                  // Might/Guard je Kampfstil: offensiv nur Power (Might), defensiv nur Guard; ohne Stil beide (Last Resort: nur Power)
         if(sp){ const st = koStyleOfCard(c, d); s.ax = {...s.ax, koSt:st || ''};
           if(st === 'off') s.guard = Math.max(0, (s.guard || 0) - (T.guard || 0));
@@ -320,6 +326,11 @@ GLOSS_STATUS.push(
   ['koNailsIcon', 'Tough as Nails (Buff)', 'Until the end of the fight: whenever you are hit while you have Guard, heal HP.'],
   ['koMuscleIcon', 'Muscle Memory (Buff)', 'Until the end of the fight: whenever you gain Power, gain more Power.'],
   ['koGraniteIcon', 'Granite Chin (Buff)', 'Until the end of the fight: whenever you gain Guard, gain more Guard.']);
+/* 10.12.: Aegis als Hover-Begriff (Feint); Fury-Glossar nennt die Kampfstil-Quellen */
+GLOSS_STATUS.push(['aegisIcon', 'Aegis', 'A shield that absorbs damage before Block and HP.']);
+try { const fg = GLOSS_STATUS.find(g => g[0] === 'furyIcon' && g[1] === 'Fury (Knockout Champion)'); if(fg && !/fighting style/i.test(fg[2])) fg[2] = fg[2].replace('+1 per enemy hit taken.', '+1 per enemy hit taken. Fighting style: offensive gives 2 Fury per Power gained, defensive 1 Fury per Guard gained.'); } catch(e){}
+try { KW_SCAN = null; } catch(e){}
+{ const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments); try { if(c && c.key === 'ko_down') out = out.replace('<b class="buffline">Until the end of the fight:</b> ', ''); } catch(e){} return out; }; }   // Down With All: gilt nur fuer den naechsten Schlag, kein "Until the end of the fight"
 Object.assign(KW_TERMS, {'Fighting Style (Knockout Champion)':['fighting style', 'Fighting Style'], 'Super Duper Mega Puncher (Knockout Champion)':['Super Duper Mega Puncher', 'Offensive'], 'Ultra Strong Hit-Me Man (Knockout Champion)':['Ultra Strong Hit-Me Man', 'Defensive']});
 { const _uu = updateUnit; updateUnit = function(u){                    // Stil-Symbol (Unremovable) und Come-and-Get-It-Zustand am Helden
     try { if(!PREVIEW && u && u.hero && u.spec === 'knockout' && u.status){ const st = u.status;

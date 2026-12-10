@@ -49,11 +49,14 @@ const B_WATCH = new Set(['ice', 'thorns', 'poison', 'burn', 'dbVir', 'swCloud', 
     try { if(bOn() && h && h.hand && h.hand[i]){ key = h.hand[i].key; (ACHB.playing[h.id] = ACHB.playing[h.id] || []).push(key); tracked = true; } } catch(e){}
     try { return await _pc.apply(this, arguments); }
     finally { try { if(tracked){ const L = ACHB.playing[h.id]; if(L) L.pop();
+        if(key === 'ko_lastresort' && h.spec === 'knockout' && !h.dead && h.koLast) h.koLR1 = h.hp === 1;   // Last Resort: HP direkt danach genau 1?
       } } catch(e){} } }; }
-/* Knockout: Last Resort verliert HP bis hoechstens 1 und feuert dann sofort einen Counter Punch (der heilt): HP beim Eintritt in koFireOnce messen */
-{ const _kf = koFireOnce; koFireOnce = function(h){
-    try { if(h && h.spec === 'knockout' && !h.dead && h.hp === 1 && bPlaying(h) === 'ko_lastresort' && bOn() && mineH(h)) ACHB.lr[h.id] = ACHB.fid; } catch(e){}
-    return _kf.apply(this, arguments); }; }
+/* Knockout: Last Resort laesst die HP bei hoechstens 1; der naechste Counter Punch (mit Last-Resort-Bonus, h.koLast) misst den Erfolg. Kampf gewonnen steht im Check von sp_ko_2 */
+{ const _kp = knockoutPunch; knockoutPunch = async function(h){
+    const mark = !!(h && h.spec === 'knockout' && h.koLast && h.koLR1);
+    const r = await _kp.apply(this, arguments);
+    try { if(mark){ h.koLR1 = false; if(!h.dead && bOn() && mineH(h)) ACHB.lr[h.id] = ACHB.fid; } } catch(e){}
+    return r; }; }
 /* Thornwarden: Heilung + Block pro Runde */
 { const _hl = heal; heal = function(t){ let hp0 = -1;
     try { if(t && t.hero && t.spec === 'templar' && !t.dead && bOn() && mineH(t)) hp0 = t.hp; } catch(e){}
@@ -167,7 +170,7 @@ B('sp_rift_2', 'Runelord', 'Rift Architect: own a Legendary rune.', {on:['bSweep
   try { return (h.gems || []).some(g => g && g.rune && rfLv(g) >= 4) || (h.deck || []).some(c => (c.rune && rfLv(c.rune) >= 4) || (c.gems || []).some(g => g && g.rune && rfLv(g) >= 4)); } catch(x){ return false; } })});
 /* Knockout Champion */
 B('sp_ko_1', 'Undisputed', 'Knockout Champion: gain the full +3 Max HP from Counter Punch in one fight.', {on:['bSweep', 'fightWon'], check:(e, d, ctx) => ctx.myHeroes().some(h => h.spec === 'knockout' && !h.dead && h.koHpG && h.koHpG.f === S.fight && h.koHpG.n >= KO_HP_CAP)});
-B('sp_ko_2', 'Last Resort', 'Knockout Champion: survive Last Resort at exactly 1 HP and win the fight.', {on:['fightWon'], check:(e, d, ctx) => bMyHeroes(ctx, 'knockout').some(h => ACHB.lr[h.id] === ACHB.fid)});
+B('sp_ko_2', 'Last Resort', 'Knockout Champion: drop to exactly 1 HP with Last Resort, land the boosted Counter Punch and win the fight.', {on:['fightWon'], check:(e, d, ctx) => bMyHeroes(ctx, 'knockout').some(h => ACHB.lr[h.id] === ACHB.fid)});
 /* Drunk Kung Fu Master: "drunk cards" = Karten der Subklasse, "Fire" = Poison */
 B('sp_drunk_1', 'One More Round', 'Drunk Kung Fu Master: play 6 of her cards in one turn.', {on:['cardPlayed'], check:(e, d) => { if(!(d.mine && d.h && d.h.spec === 'drunkmaster' && CARDS[d.key] && CARDS[d.key].spec === 'drunkmaster')) return false; return bRnd(ACHB.dr, d.h.id).n++ >= 5; }});
 B('sp_drunk_2', 'Firewater', 'Drunk Kung Fu Master: have Poison and Burn on 5 enemies at once.', {on:['bSweep'], check:(e, d) => bHero(d, 'drunkmaster').length > 0 && d.en.filter(x => (x.status.poison || 0) > 0 && (x.status.burn || 0) > 0).length >= 5});

@@ -41,8 +41,8 @@ c3Add({
     c3txt:() => ['This turn: every card a hero plays gives you 1 Fury.']},
   ko_triple:    {name:'Double, No Triple', rarity:'epic', cost:2, type:'skill', selfOnly:true, power:1, guard:1, ax:{c3:'kotriple'}, up:{delayed:true}, upText:'Delayed',
     c3txt:() => ['Next Counter Punch repeats <b>1</b> more time at original damage, <b>2</b> if it already repeats.']},
-  ko_down:      {name:'Down With All of You', rarity:'epic', cost:3, type:'buff', buff:{key:'koDown', n:1}, buffText:'Next Counter Punch hits ALL.', ax:{c3:'kodown', c3n:2}, up:{fury:2, ax:{c3n:2}}, upText:'+2 Fury, +2 Power on trigger',
-    c3txt:(s, x, b) => [cnd(cndOn('koSplash'), `Splash Attack already: hits ALL for the fight, +${x.c3n > b('c3n') ? `<b class="up">${x.c3n}</b>` : x.c3n} Power.`)]},
+  ko_down:      {name:'Down With All of You', rarity:'epic', cost:3, type:'buff', buff:{key:'koDown', n:1}, buffText:'Your next Counter Punch hits ALL.', ax:{c3:'kodown', c3n:2}, up:{fury:2, ax:{c3n:2}}, upText:'+2 Fury, +2 Power on trigger',
+    c3txt:(s, x, b) => [cnd(cndOn('koSplash'), `Splash Attack active: hits ALL for the fight, gain +${x.c3n > b('c3n') ? `<b class="up">${x.c3n}</b>` : x.c3n} Power.`)]},
   ko_lastresort:{name:'Last Resort', rarity:'legendary', cost:5, type:'skill', selfOnly:true, ax:{c3:'kolast', c3n:6, c3m:5}, up:{delayed:true, ax:{c3n:-6}}, upText:'Delayed, no permanent Max HP loss',
     c3txt:(s, x, b) => [`Gain <b${x.c3m > b('c3m') ? ' class="up"' : ''}>${x.c3m}</b> Power. Counter Punch hits ALL now.`, '+2 damage per Power gained, Guard or HP lost.', `Take damage equal to 25% of your Max HP (never lethal)${x.c3n > 0 ? `. Lose ${x.c3n} Max HP permanently` : ''}.`]},   // 08.12.: kuerzer, Wirkung gleich
   ko_knockyou:  {name:'I Knock You Out', rarity:'legendary', cost:3, type:'skill', selfOnly:true, ax:{c3:'kodouble', c3g:1}, up:{cost:-1, ax:{c3g:-1}}, upText:'Costs 2, only Power',
@@ -53,7 +53,7 @@ c3Add({
     c3txt:(s, x) => ['Gain 1 Fury for every Power you have.', ...(x.c3n ? ['<b class="up">If you reach 20 Fury: your next Counter Punch deals double damage.</b>'] : [])]},
 }, 'brawler', 'knockout');
 DRUNK_OPTS.koHard = [{id:'kP', name:'Power', text:'Gain Power'}, {id:'kG', name:'Guard', text:'Gain Guard'}];
-DRUNK_OPTS.koTrans = [{id:'kTG', name:'Guard → Power', text:'Lose all Guard: +1 Power and +2 Fury per stack'}, {id:'kTP', name:'Power → Guard', text:'Lose all Power: +1 Guard per stack (max 6), heal 5 per extra stack'}];
+DRUNK_OPTS.koTrans = [{id:'kTG', name:'Guard → Power', text:'Lose all Guard: +1 Power and +2 Fury per stack'}, {id:'kTP', name:'Power → Guard', text:'Lose all Power: +1 Guard per stack (max 6), heal 5 per stack gained'}];
 /* Counter Punch = die bisherige Schlag-Karte (Schlüssel knockout) */
 Object.assign(CARDS.knockout, {name:'Counter Punch', type:'attack', rarity:'legendary', cost:0, dmg:10, draw:0, koPunch:true});
 delete CARDS.knockout.draw;
@@ -425,7 +425,7 @@ Object.assign(C3H, {
   kofeint:{post:async (h) => { h.koFeint = true; updateUnit(h); }},
   kotransfer:{post:async (h, c, s, d, K) => { const o = K.opt || S.playOpt || 'kTG';
     if(o === 'kTG'){ const g = h.status.guard || 0; if(!g) return; delete h.status.guard; h.koGuardLost = (h.koGuardLost || 0) + g; applyStatus(h, 'power', g); if(s.ax.c3f > 0) gainFury(h, s.ax.c3f * g, 'card'); }
-    else { const p = h.status.power || 0; if(!p) return; delete h.status.power; const room = Math.max(0, 6 - (h.status.guard || 0)), g = Math.min(room, p); if(g) applyStatus(h, 'guard', g); if(p > g) heal(h, 5 * (p - g)); }
+    else { const p = h.status.power || 0; if(!p) return; delete h.status.power; const room = Math.max(0, 6 - (h.status.guard || 0)), g = Math.min(room, p); if(g) applyStatus(h, 'guard', g); if(g > 0) heal(h, 5 * g); }   // 10.12.: Text "heal 5 per stack": 5 je gewonnenem Guard-Stapel (max 6)
     updateUnit(h); }},
   koover:{post:async (h) => { h.koOver = true; updateUnit(h); }},   // scharf: verzoegert den naechsten Schlag erst, wenn er bei 10 Fury ausloesen wuerde
   kofff:{post:async (h, c) => { h.koFFF = {r:S.round, cid:c.id}; updateUnit(h); }},

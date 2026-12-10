@@ -92,7 +92,7 @@ Spalte „Tr“ = Zuständigkeit Tracking: A = Agent A (Datei ev2/c30/ach_defs_c
 | 84 | sp_rift_1 | Subclasses | Portal Master | Rift Architect: have 5 Portal at once. | B |
 | 85 | sp_rift_2 | Subclasses | Runelord | Rift Architect: own a Legendary rune. | B |
 | 86 | sp_ko_1 | Subclasses | Undisputed | Knockout Champion: gain the full +3 Max HP from Counter Punch in one fight. | B |
-| 87 | sp_ko_2 | Subclasses | Last Resort | Knockout Champion: survive Last Resort at exactly 1 HP and win the fight. | B |
+| 87 | sp_ko_2 | Subclasses | Last Resort | Knockout Champion: drop to exactly 1 HP with Last Resort, land the boosted Counter Punch and win the fight. | B |
 | 88 | sp_drunk_1 | Subclasses | One More Round | Drunk Kung Fu Master: play 6 of her cards in one turn. | B |
 | 89 | sp_drunk_2 | Subclasses | Firewater | Drunk Kung Fu Master: have Poison and Burn on 5 enemies at once. | B |
 | 90 | sp_street_1 | Subclasses | Debt Collector | Street Fighter at Night: collect a debt of 30 or more. | B |
