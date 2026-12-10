@@ -102,8 +102,9 @@ const hdbInMult = h => { const st = h.status || {}; return (st.mark ? 1 + Math.m
       let m = 1; if(foe && st.mark) m *= 1 + Math.min(MARK_CAP, st.mark) / 100; if((st.dream || 0) >= 7) m *= 1.25;
       if(m !== 1) amount = Math.max(1, Math.round(amount * m));
       if(foe && st.owed > 0){ const n = st.owed; amount += n;
-        delete st.owed;   // auch in Vorschau-Laeufen (geklontes S): sonst loest jeder weitere Treffer erneut ein (Echo-Sandbox)
-        if(!PREVIEW){ floatText(t, `Paid in full! +${n}`, 'crit-f'); const by = S.actor; alive().forEach(e => gainBlock(e, Math.floor(n / 2))); for(const f of HDB.owedHooks) try { f(by, t, n); } catch(e){} updateUnit(t); } }
+        // Zustand auch in Vorschau-Laeufen (geklontes S) aendern, damit die Echo-Sandbox genau wie der echte Zug rechnet; nur Anzeige bleibt !PREVIEW
+        delete st.owed; const by = S.actor; alive().forEach(e => gainBlock(e, Math.floor(n / 2))); for(const f of HDB.owedHooks) try { f(by, t, n); } catch(e){}
+        if(!PREVIEW){ floatText(t, `Paid in full! +${n}`, 'crit-f'); updateUnit(t); } }
     } else if(t && !t.hero && S.actor && S.actor.hero && amount > 0 && !S.dotTick && (S.actor.status.dream || 0) >= 4) amount = Math.max(1, Math.floor(amount * 0.75));
   } catch(e){ console.error(e); }
   return _dd.apply(this, arguments); }; }

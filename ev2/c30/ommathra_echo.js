@@ -459,7 +459,7 @@ function reactCap(t, amount){
         if(!PREVIEW){ try { servantHud(e, e.el); } catch(x){} PV.delete(e.id); queueIncoming(); } } } catch(x){} return r; }; }
 
 /* Street Fighter: eingeloestes "Deserves a Beating" auf Helden gibt dem Street-Fighter-Echo ebenso viel Payback (Block fuer Echo + Ommathra macht herodebuffs.js) */
-try { HDB.owedHooks.push((by, t, n) => { for(const e of echoes()) if(e.echo.spec === 'nightfighter' && n > 0){ e.status.payback = (e.status.payback | 0) + n; updateUnit(e); } }); } catch(x){}
+try { HDB.owedHooks.push((by, t, n) => { for(const e of echoes()) if(e.echo.spec === 'nightfighter' && n > 0){ e.status.payback = (e.status.payback | 0) + n; if(!PREVIEW && !MX) updateUnit(e); } }); } catch(x){}
 
 /* ================================================================ Vorschau: Schaden auf die Helden (bestehende "incoming"-Zahl) */
 let INC_OFF = false;
