@@ -114,7 +114,7 @@ DRUNK_OPTS.koGlove = [{id:'kP', name:'Power', text:'Gain Power'}, {id:'kG', name
 /* ---------- Werte je Variante (stats) ---------- */
 /* Unveraenderte Karten mit Sonderwerten (alter Mechanismus): nur ax-Zahlen je Variante */
 const KOV_OLD = {
-  ko_rope:    {N:{c3t:0}, U:{c3t:2}, F:{c3t:2}, FU:{c3t:3}},   // Taunt-Dauer in Zuegen (normal 1 ueber das Feld taunt); Foil: Kosten 0 (Engine) + laenger
+  ko_rope:    {N:{c3t:0}, U:{c3t:2}, F:{c3t:2}, FU:{c3t:3}, costF:1, costFU:1},   // Taunt-Dauer in Zuegen (normal 1 ueber das Feld taunt); Foil/FU kosten 1 (10.12. Nutzer)
   ko_turtle:  {N:{c3m:6}, U:{c3m:6}, F:{c3m:9}, FU:{c3m:9}},
 };
 const KOV_KEEPCOST = new Set(['ko_turtle']);   // Foil macht diese Karte nie billiger
@@ -287,7 +287,8 @@ Object.assign(C3H, {
     if(s.ax.c3p > 0){ if(h.koStyle !== 'def') applyStatus(h, 'power', s.ax.c3p); if(h.koStyle !== 'off') applyStatus(h, 'guard', s.ax.c3p); }
     if(s.ax.c3l > 0){ h.maxHp = Math.max(1, h.maxHp - s.ax.c3l); h.hp = Math.min(h.hp, h.maxHp); } updateUnit(h); }},
   /* Last Resort: Power/Guard kommen ueber die Kartenwerte; der Bonus gilt fuer den naechsten Counter Punch, der feuert. Fury wird nicht auf 10 gesetzt, kein Sofort-Ausloesen */
-  kolast:{post:async (h, c, s) => { h.koLast = true;
+  kolast:{pre:(h, c, s, d, t, r, K) => { K.koLR0 = {p:h.koPowGain || 0, g:h.koGuardLost || 0, hp:h.koHpLost || 0}; },   // Stand vor der Karte (Version B)
+    post:async (h, c, s, d, K) => { h.koLast = true; h.koLRBase = (K && K.koLR0) || {p:h.koPowGain || 0, g:h.koGuardLost || 0, hp:h.koHpLost || 0};
     const loss = Math.min(Math.round(h.maxHp * .25), Math.max(0, (h.hp || 0) - 1)); if(loss > 0){ const pa = S.actor; S.actor = null; loseHP(h, loss, 'dmg'); S.actor = pa; }
     if(s.ax.c3n > 0){ h.maxHp = Math.max(1, h.maxHp - s.ax.c3n); h.hp = Math.min(h.hp, h.maxHp); }
     updateUnit(h); checkHeroDeaths(); }},   /* 10.12. Nutzer: kein Sofort-Ausloesen mehr, nur Bonus auf den naechsten Counter Punch */
