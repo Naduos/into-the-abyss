@@ -382,7 +382,7 @@ function tplViewerDeco(){
       let sp = null; try { sp = (SPECS[clsOf(h.id)] || []).find(x => x.id === h.spec); } catch(e){}
       const cols = document.createElement('div'); cols.className = 'tpl-cols';
       cols.innerHTML = `<div class="tpl-left"><div class="tpl-pan tpl-purse"><h4>Purse</h4></div>
-        <div class="tpl-pan"><h4>Gem Bag <span style="color:#9a8cb0;letter-spacing:1px">(${h.gems.length})</span></h4><div class="tpl-gems"></div></div>
+        <div class="tpl-pan"><h4>Gem Bag <span style="color:#9a8cb0;letter-spacing:1px">(${(() => { const rn = h.gems.filter(x => x && x.rune).length; return rn ? `${h.gems.length - rn} gem${h.gems.length - rn === 1 ? '' : 's'}, ${rn} rune${rn === 1 ? '' : 's'}` : h.gems.length; })()})</span></h4><div class="tpl-gems"></div></div>
         ${sp && sp.passive ? `<div class="tpl-pan tpl-pas"><h4>Passive</h4><p>${sp.passiveName ? `<b>${sp.passiveName}</b><br>` : ''}${sp.passive}</p></div>` : ''}</div>
         <div class="tpl-pan tpl-deckp"><div class="tpl-dh"><h4>Deck</h4><span class="tpl-n">${h.deck.length} card${h.deck.length === 1 ? '' : 's'}</span><div class="tpl-cnt">${counters}</div></div><div class="tpl-deck"></div></div>`;
       g.innerHTML = ''; if(tabs) g.appendChild(tabs); g.appendChild(cols);
@@ -392,7 +392,7 @@ function tplViewerDeco(){
         pu.insertAdjacentHTML('beforeend', `<div class="tpl-hp${h.dead ? ' dead' : pc <= 30 ? ' low' : ''}"><span class="tpl-hpl">Health</span><div class="tpl-hpb"><i style="width:${pc}%"></i><b>${h.dead ? 'Fallen' : hp + ' / ' + mx}</b></div></div>`); }
       if(tabs) tabs.querySelectorAll('.inv-tab').forEach(b => { const x = S.heroes[b.dataset.id]; if(!x || b.querySelector('.tpl-tabhp')) return; b.insertAdjacentHTML('beforeend', `<small class="tpl-tabhp${x.dead ? ' dead' : ''}">${x.dead ? 'Fallen' : Math.max(0, Math.ceil(x.hp)) + '/' + x.maxHp}</small>`); });
       const gb = cols.querySelector('.tpl-gems');
-      if(gems.length) gems.forEach(x => gb.appendChild(x));
+      if(gems.length){ gems.filter(x => !x.classList.contains('rune')).forEach(x => gb.appendChild(x)); gems.filter(x => x.classList.contains('rune')).forEach(x => gb.appendChild(x)); }   // Runen (Rift Architect) nach den Gems, nicht dazwischen
       else gb.innerHTML = `<div class="tpl-tray">${'<i></i>'.repeat(8)}</div>`;
       const dk = cols.querySelector('.tpl-deck'); cards.forEach((c, i) => { c.style.animationDelay = Math.min(i, 14) * 22 + 'ms'; dk.appendChild(c); });
       if(!was || prevId !== INV.id){ dk.classList.add('tpl-fan'); setTimeout(() => dk.classList.remove('tpl-fan'), 900); }
