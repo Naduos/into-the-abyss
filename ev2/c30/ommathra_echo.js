@@ -76,7 +76,7 @@ function rec(kind, a, b, c){ if(!MX || !MX.rec) return; const r = MX.rec, ci = M
 const NOOP = () => {}, NOOPA = async () => {};
 const STUBS = {renderHand:NOOP, refreshUI:NOOP, renderHeroSwitch:NOOP, updateCounters:NOOP, arrangePlayerSide:NOOP, victory:NOOPA, defeat:NOOPA, checkTeamDone:NOOPA,
   enemyTurn:NOOPA, enemyAct:NOOPA, checkBossPhase:NOOPA, banner:NOOPA, toast:NOOP, checkMindBreak:NOOPA, hideKeywords:NOOP, showAtkArrows:NOOP, hideAtkArrows:NOOP,
-  checkHeroDeaths:NOOP, queueIncoming:NOOP, updateIncoming:NOOP, m2OpenPick:NOOP, achUnlock:() => false, achProgress:() => 0, achEmit:NOOP, statAdd:NOOP};
+  checkHeroDeaths:NOOP, histBegin:() => null, queueIncoming:NOOP, updateIncoming:NOOP, m2OpenPick:NOOP, achUnlock:() => false, achProgress:() => 0, achEmit:NOOP, statAdd:NOOP};
 function bnd(orig, name){
   return function(){
     if(!MX || MX.depth) return orig.apply(this, arguments);
@@ -89,7 +89,8 @@ function bnd(orig, name){
         // Invisible Helden: wie gegen Gegner-Angriffe (Ausweichen, allein halber Schaden); dieselbe Regel nutzt incomingFor fuer die Vorschau
         if(h.status && h.status.invis){ const others = (MX.real.party || []).map(id => MX.real.heroes[id]).some(o => o && o !== h && !o.dead); v = others ? 0 : Math.floor(v * .5); if(!v){ inReal(() => floatText(h, 'Evaded', 'blk')); return 0; } } }
       a[1] = v;
-      const r = inReal(() => { const x = orig.apply(this, mapArgs(a)); try { if(h.spec === 'knockout' && x > 0 && typeof gainFury === 'function') gainFury(h, 1, 'hit'); } catch(q){} return x; });
+      const hb0 = (h.hp | 0) + (h.block | 0);
+      const r = inReal(() => { const x = orig.apply(this, mapArgs(a)); if(MX.turn && MX.rec){ const d = Math.max(0, hb0 - (h.hp | 0) - (h.block | 0)); MX.rec.eff[h.id] = (MX.rec.eff[h.id] | 0) + d; if(globalThis.OMECHO && OMECHO.dbg) OMECHO.dbg.push([PREVIEW ? 'pv' : 'live', h.id, v, d, x, JSON.stringify(h.status)]); } try { if(h.spec === 'knockout' && x > 0 && typeof gainFury === 'function') gainFury(h, 1, 'hit'); } catch(q){} return x; });
       return r; }
     if(name === 'applyStatus' && isSh(t)){
       const h = t[REAL], k = a[1]; let n = a[2];
@@ -109,7 +110,7 @@ const GL = {
   dealDamage:[() => dealDamage, f => dealDamage = f], loseHP:[() => loseHP, f => loseHP = f], applyStatus:[() => applyStatus, f => applyStatus = f],
   gainBlock:[() => gainBlock, f => gainBlock = f], heal:[() => heal, f => heal = f], killEnemy:[() => killEnemy, f => killEnemy = f],
   updateUnit:[() => updateUnit, f => updateUnit = f], floatText:[() => floatText, f => floatText = f], slashFx:[() => slashFx, f => slashFx = f],
-  servantHud:[() => servantHud, f => servantHud = f], retrigger:[() => retrigger, f => retrigger = f],
+  servantHud:[() => servantHud, f => servantHud = f], histBegin:[() => histBegin, f => histBegin = f], retrigger:[() => retrigger, f => retrigger = f],
   renderHand:[() => renderHand, f => renderHand = f], refreshUI:[() => refreshUI, f => refreshUI = f], renderHeroSwitch:[() => renderHeroSwitch, f => renderHeroSwitch = f],
   updateCounters:[() => updateCounters, f => updateCounters = f], arrangePlayerSide:[() => arrangePlayerSide, f => arrangePlayerSide = f],
   victory:[() => victory, f => victory = f], defeat:[() => defeat, f => defeat = f], checkTeamDone:[() => checkTeamDone, f => checkTeamDone = f],
@@ -122,7 +123,7 @@ const GL = {
 const BNDN = ['dealDamage', 'loseHP', 'applyStatus', 'gainBlock', 'heal', 'killEnemy', 'updateUnit', 'floatText', 'slashFx', 'servantHud', 'retrigger'];
 function install(){ const keep = {}; for(const n in GL){ let g; try { g = GL[n][0](); } catch(x){ continue; } if(typeof g !== 'function') continue;
     try { if(BNDN.includes(n)) GL[n][1](bnd(g, n));
-      else if(STUBS[n]){ const st = STUBS[n]; GL[n][1](function(){ if(MX && MX.depth) return g.apply(this, arguments); return st.apply(this, arguments); }); }
+      else if(STUBS[n]){ const st = STUBS[n]; GL[n][1](function(){ if(MX && MX.depth) return g.apply(this, mapArgs(Array.prototype.slice.call(arguments))); return st.apply(this, arguments); }); }
       else continue;
       keep[n] = g; } catch(x){} }
   return keep; }
@@ -134,7 +135,7 @@ function mxOpen(e, o = {}){
   const P = heroProxy(e), real = grab();
   const order = (() => { const f = formationLiving().map(h => h); for(const h of heroList()) if(!f.includes(h)) f.push(h); return f; })();
   const sh = order.map(shadow);
-  MX = {e, P, real, real0actor:real.actor, depth:0, f:o.f || 1, rec:o.rec || null, ci:o.ci == null ? -1 : o.ci, turn:!!o.turn, single:false, ff0:FASTFWD, sl0:window.SIM_LITE, snap:heroSnap(), keep:null, sh};
+  MX = {ui:!!o.ui, e, P, real, real0actor:real.actor, depth:0, f:o.f || 1, rec:o.rec || null, ci:o.ci == null ? -1 : o.ci, turn:!!o.turn, single:false, ff0:FASTFWD, sl0:window.SIM_LITE, snap:heroSnap(), keep:null, sh};
   MX.keep = install();
   put({enemies:sh, heroes:{[e.echo.px.id]:P}, party:[e.echo.px.id], formation:[e.echo.px.id], actor:P, stats:null, rs:null, history:null, histStack:[]});
   FASTFWD = true; window.SIM_LITE = true;
@@ -152,7 +153,7 @@ function mxClose(){
   const e = M.e;
   if(e.status){ delete e.status.taunt; delete e.status.vowHeal; }   // das Echo zwingt keine Ziele (Taunt nicht gespiegelt)
   e.passive = e.passive || {}; e.passive.thorns = (e.status && e.status.thorns) | 0; if(!e.passive.thorns) delete e.passive.thorns;
-  if(!PREVIEW){ try { checkHeroDeaths(); } catch(x){} if(e.hp <= 0 && !e.dead){ try { killEnemy(e); } catch(x){} } } }
+  if(!PREVIEW && !M.ui){ try { checkHeroDeaths(); } catch(x){} if(e.hp <= 0 && !e.dead){ try { killEnemy(e); } catch(x){} } } }
 function sanitizePx(e){ const px = e.echo.px;
   for(const k of Object.keys(px)){ const v = px[k]; if(v && typeof v === 'object' && (v.nodeType || (v.status && 'hp' in v && v !== px))) px[k] = null; }
   px.hand = []; px.draw = []; px.discard = []; px.c3lim = []; }
@@ -199,7 +200,7 @@ function mkPx(h, pool){
   for(const k of Object.keys(h)){ if(PX_DROP.has(k)) continue; const v = h[k]; if(typeof v === 'function') continue;
     try { px[k] = v === undefined ? v : JSON.parse(JSON.stringify(v, (kk, vv) => (vv && typeof vv === 'object' && (vv.nodeType || (vv !== v && vv.status && 'hp' in vv))) ? undefined : vv)); } catch(x){} }
   px.id = h.id; px.key = h.key; px.spec = h.spec; px.gold = h.gold | 0; px.corruption = h.corruption | 0;
-  px.deck = pool.map(d => { const c = cardOf({...d, k:realKey(d.k)}); return c; });
+  px.deck = (h.deck || []).map(c => cardOf(dataOf(c)));   // ganzes Deck (Punch-Karte, Deckzaehler); gespielt wird nur der Spiegelstapel
   px.hand = []; px.draw = []; px.discard = []; px.vanished = []; px.c3lim = []; px.energy = 0; px.gems = [];
   return px; }
 function fightStartP(P){
@@ -317,10 +318,30 @@ async function vetPool(g){
   E.pool = E.pool.filter(d => !bad.has(d.k + '|' + d.u + '|' + d.f));
   E.vetOut = [...bad];
   if(E.pool.length < 3){ let i = 0; while(E.pool.length < 3) E.pool.push({k:'__mirror', u:0, f:0, g:[], r:null, uid:E.hid + ':m' + (i++)}); }
-  const px = E.px; px.deck = E.pool.map(d => cardOf({...d, k:realKey(d.k)})); }
+  }
 
 /* ================================================================ Sandbox (geklontes S, PREVIEW) wie simulatePlay */
 let SBX = false;
+/* mehrere Echoes nacheinander in EINEM geklonten Zustand (Reihenfolge wie im Gegnerzug): spaetere Echoes sehen die Debuffs der frueheren */
+async function sandboxMany(ids, fm){
+  if(PREVIEW || MX || SBX) return null;
+  const real = {...S}, sSeed = _seed, sUid = uid, sfx = AUDIO.sfx, sCN = CN;
+  const snap = pvClone(real, new Map());
+  SBX = true; PREVIEW = true; AUDIO.sfx = () => {};
+  const out = {};
+  try { for(const k of Object.keys(S)) delete S[k]; Object.assign(S, snap);
+    for(const id of ids){ const e = S.enemies.find(x => x.id === id); if(!e || e.dead || e.frozen || e.mindStun || !living().length) continue;
+      const r = {cards:{}, hits:{}, total:0, raw:0, extra:{}, eff:{}};
+      try { await echoTurn(e, {f:fm[id] || 1, rec:r, live:false}); } catch(x){ console.warn('echo sandbox', x); }
+      out[id] = r; } }
+  finally { for(const k of Object.keys(S)) delete S[k]; Object.assign(S, real); _seed = sSeed; uid = sUid; AUDIO.sfx = sfx; CN = sCN; PREVIEW = false; SBX = false; }
+  return out; }
+async function measureAll(L){
+  const ids = L.map(e => e.id), r1 = await sandboxMany(ids, {}); if(!r1) return null;
+  const fm = {}; let any = false;
+  for(const e of L){ const r = r1[e.id]; if(!r) continue; const cap = capOf(e); fm[e.id] = r.raw > cap ? cap / r.raw : 1; if(fm[e.id] < 1) any = true; }
+  const r2 = any ? await sandboxMany(ids, fm) : r1; if(!r2) return null;
+  return {fm, r:r2}; }
 async function sandbox(eid, o){
   if(PREVIEW || MX || SBX) return null;
   const real = {...S}, sSeed = _seed, sUid = uid, sfx = AUDIO.sfx, sCN = CN;
@@ -329,12 +350,13 @@ async function sandbox(eid, o){
   let out = null;
   try { for(const k of Object.keys(S)) delete S[k]; Object.assign(S, snap);
     const e = S.enemies.find(x => x.id === eid); if(!e || e.dead) return null;
-    const r = {cards:{}, hits:{}, total:0, raw:0, extra:{}};
+    const r = {cards:{}, hits:{}, total:0, raw:0, extra:{}, eff:{}};
     await echoTurn(e, {...o, rec:r, live:false});
     out = r; }
   catch(x){ console.warn('echo sandbox', x); }
   finally { for(const k of Object.keys(S)) delete S[k]; Object.assign(S, real); _seed = sSeed; uid = sUid; AUDIO.sfx = sfx; CN = sCN; PREVIEW = false; SBX = false; }
   return out; }
+function capOf0(){}
 const capOf = e => { const h = S.heroes[e.echo.hid]; return Math.max(1, Math.floor((h ? h.maxHp : 80) * capFrac())); };
 async function measure(e){                       // Pass 1 (Faktor 1) -> f; Pass 2 mit f = Vorschau
   const r1 = await sandbox(e.id, {f:1}); if(!r1) return null;
@@ -350,12 +372,15 @@ async function pvRefresh(){
   if(pvBusy){ pvAgain = true; return; }
   if(PREVIEW || MX || qRunning || !inCombat()) return;
   pvBusy = true; let changed = false;
-  try { for(const e of echoes()){ if(!e.intent || !e.intent.omEcho || e.intentDone) continue; const key = pvKey(e), old = PV.get(e.id); if(old && old.key === key) continue;
-      const m = await measure(e); if(m){ PV.set(e.id, {key, f:m.f, r:m.r}); changed = true; } } }
+  try { const L = echoes().filter(e => e.intent && e.intent.omEcho && !e.intentDone), key = pvKeyAll();
+    if(L.length && !L.every(e => { const o = PV.get(e.id); return o && o.key === key; })){
+      const m = await measureAll(L);
+      if(m){ for(const e of L) if(m.r[e.id]) PV.set(e.id, {key, f:m.fm[e.id] || 1, r:m.r[e.id]}); changed = true; } } }
   finally { pvBusy = false; }
   if(changed){ for(const e of echoes()) try { updateUnit(e); } catch(x){} try { updateIncoming(); } catch(x){} }
   if(pvAgain){ pvAgain = false; setTimeout(pvRefresh, 0); } }
-const pvOf = e => { const p = PV.get(e.id); return p && p.key === pvKey(e) ? p : (p || null); };
+const pvKeyAll = () => echoes().map(pvKey).join('&');
+const pvOf = e => PV.get(e.id) || null;
 { const _qi = queueIncoming; queueIncoming = function(){ const r = _qi.apply(this, arguments); try { if(!PREVIEW && !MX && echoes().length) setTimeout(pvRefresh, 0); } catch(x){} return r; }; }
 
 /* ================================================================ Spawn / Shatter / Revive */
@@ -433,13 +458,29 @@ function reactCap(t, amount){
     try { if(isE(e)){ e.servants = []; if(pois){ const t = formationLiving()[0]; if(t){ const B = bud(), left = 20 - (B.dot[t.id] | 0), n = Math.min(pois, Math.max(0, left)); if(n > 0){ B.dot[t.id] = (B.dot[t.id] | 0) + n; const pa = S.actor; S.actor = e; try { applyStatus(t, 'poison', n); } finally { S.actor = pa; } } } }
         if(!PREVIEW){ try { servantHud(e, e.el); } catch(x){} PV.delete(e.id); queueIncoming(); } } } catch(x){} return r; }; }
 
+/* Street Fighter: eingeloestes "Deserves a Beating" auf Helden gibt dem Street-Fighter-Echo ebenso viel Payback (Block fuer Echo + Ommathra macht herodebuffs.js) */
+try { HDB.owedHooks.push((by, t, n) => { for(const e of echoes()) if(e.echo.spec === 'nightfighter' && n > 0){ e.status.payback = (e.status.payback | 0) + n; updateUnit(e); } }); } catch(x){}
+
 /* ================================================================ Vorschau: Schaden auf die Helden (bestehende "incoming"-Zahl) */
+let INC_OFF = false;
 function hitsFor(e, h){
+  if(INC_OFF) return [];
   if(!isE(e) || !e.intent || !e.intent.omEcho || e.intentDone || e.frozen || e.mindStun || e.dead) return [];
   const p = pvOf(e); if(!p) return [];
   return (p.r.hits[h.id] || []).slice(); }
 { const _ix = window.incExtraHits;
   window.incExtraHits = (e, h) => { const r = typeof _ix === 'function' ? _ix(e, h) : []; try { const v = hitsFor(e, h); if(v.length) return [...r, ...v.map(x => (h.status && h.status.invis) ? x : x)]; } catch(x){} return r; }; }
+
+/* Vorschau-Summe: Echo-Anteil = tatsaechlicher Verlust (HP + Block) aus dem Sandbox-Zug, also inkl. Mark/Bleed/Vulnerable, die das Echo im selben Zug legt */
+{ const _inc = incomingFor;
+  incomingFor = function(h){
+    if(!h || !h.hero || h.dead || PREVIEW || MX || !echoes().length) return _inc.apply(this, arguments);
+    const L = echoes().filter(e => e.intent && e.intent.omEcho && !e.intentDone && !e.frozen && !e.mindStun && pvOf(e));
+    if(!L.length) return _inc.apply(this, arguments);
+    INC_OFF = true; let base; try { base = _inc.apply(this, arguments); } finally { INC_OFF = false; }
+    let add = 0; for(const e of L){ const p = pvOf(e); add += (p.r.eff && p.r.eff[h.id]) | 0; }
+    if(add) h._incHits = [...(h._incHits || []), add];
+    return base + add; }; }
 
 /* ================================================================ Absicht (Planung) einhaengen */
 { const _ri = rollIntent;
@@ -465,9 +506,9 @@ const flyCard = async (e, c) => {
     if(!isE(e) || !it || !it.omEcho || PREVIEW || MX) return _ea.apply(this, arguments);
     if(e.dead) return;
     try { const m = await measure(e); const f = m ? m.f : 1;
-      const rr = {cards:{}, hits:{}, total:0, raw:0, extra:{}};
+      const rr = {cards:{}, hits:{}, total:0, raw:0, extra:{}, eff:{}};
       await echoTurn(e, {f, live:true, rec:rr});
-      (OMECHO.runs = OMECHO.runs || {})[e.id] = OMECHO.lastRun = {id:e.id, spec:e.echo.spec, round:S.round, f, pv:m ? m.r.hits : null, real:rr.hits, pvSt:m ? Object.values(m.r.cards).map(c => c.sts) : null, realSt:Object.values(rr.cards).map(c => c.sts)}; }
+      (OMECHO.runs = OMECHO.runs || {})[e.id] = OMECHO.lastRun = {id:e.id, spec:e.echo.spec, round:S.round, f, pv:m ? m.r.hits : null, real:rr.hits, pvEff:m ? m.r.eff : null, realEff:rr.eff, pvSt:m ? Object.values(m.r.cards).map(c => c.sts) : null, realSt:Object.values(rr.cards).map(c => c.sts)}; }
     catch(x){ console.error('echo run', x); }
     PV.delete(e.id);
     try { for(const h of heroList()) updateUnit(h); checkHeroDeaths(); updateUnit(e); queueIncoming(); } catch(x){} }; }
@@ -507,17 +548,17 @@ function summary(e){
       return {html, tip:'Mirror: plays its hero\'s cards against the party.', tipHtml:tip}; } catch(x){ console.error('echo intent', x); return _ih.apply(this, arguments); } }; }
 
 /* ================================================================ Hover: die Karten dieses Zuges als echte Karten (Text im Spiegel, Werte aus dem Sandbox-Lauf) */
-const NAMEOF = id => { const h = S.heroes[id]; return h ? hName(h) : 'a hero'; };
+const NAMEOF = id => { const H = MX ? MX.real.heroes : S.heroes, h = H && H[id]; return h ? hName(h) : 'a hero'; };
 function fxOf(C, nHeroes){                       // Aufzeichnung einer Karte -> Ziel-/Wertliste fuer den Text
   const by = {}; for(const [id, v] of (C ? C.hits : [])) (by[id] = by[id] || []).push(v);
   const ids = Object.keys(by), all = nHeroes > 1 && ids.length >= nHeroes;
   const vs = ids.length ? by[ids[0]] : [];
   const st = {}; for(const [id, k, n] of (C ? C.sts : [])){ const x = st[k] = st[k] || {n:0, ids:new Set()}; x.n = Math.max(x.n, n); x.ids.add(id); }
-  return {by, ids, all, vs, st, blk:C ? C.blk : 0, heal:C ? C.heal : 0, ob:C ? C.ob : 0}; }
+  return {by, ids, all, vs, st, nH:nHeroes, blk:C ? C.blk : 0, heal:C ? C.heal : 0, ob:C ? C.ob : 0}; }
 function mirrorText(html, fx){
   let h = html.replace(/<b class="(?:up|down|crit)">/g, m => m.includes('crit') ? m : '<b>');
   const B = n => `<b>${n}</b>`;
-  const nH = living().length;
+  const nH = fx.nH || 1;
   const who = fx.all ? ' to ALL heroes' : fx.ids.length === 1 ? ` to ${NAMEOF(fx.ids[0])}` : fx.ids.length > 1 ? ' to random heroes' : '';
   h = h.replace(/<span class="tgt">[^<]*<\/span>/g, '');
   h = h.replace(/(?:<br>)?\s*Draw <b>\d+<\/b> cards?[^.<]*\.?/g, '').replace(/(?:<br>)?\s*Gain <b>\d+<\/b> <span class="kwy">Energy<\/span>\.?/g, '').replace(/(?:<br>)?\s*The hero draws <b>\d+<\/b> cards?\.?/g, '');
@@ -532,6 +573,8 @@ function mirrorText(html, fx){
   if(fx.heal) h = h.replace(/Heal ALL heroes <b>\d+<\/b> HP/, `Heal ${B(fx.heal)} HP`).replace(/Heal <b>\d+<\/b> HP( twice| <b>\d+<\/b> times)?/, (m, r) => `Heal ${B(fx.heal)} HP`);
   h = h.replace(/\b(an|the|each|every|a random|ALL) enem(y|ies)\b/g, (m, a, p) => `${a} hero${p === 'ies' ? 'es' : ''}`).replace(/\benemies\b/g, 'heroes').replace(/\benemy\b/g, 'hero')
        .replace(/\ball heroes\b/g, 'the Echo').replace(/\bAny hero\b/g, 'the Echo');
+  h = h.replace(/(?:<b>)?<span class="kwy">Taunt<\/span>(?:<\/b>)?\.?\s*(?:<br>)?/g, '').replace(/At the end of your turn/g, 'At the end of the Echo\u2019s turn').replace(/\bIf you have\b/g, 'If the Echo has')
+       .replace(/\bto your hand\b/g, 'to its hand').replace(/\byour Spirit\b/g, 'its Spirit').replace(/\bYou lose\b/g, 'The Echo loses');
   h = h.replace(/^(?:\s|<br>)+/, '').replace(/(?:<br>\s*){2,}/g, '<br>').replace(/(?:<br>\s*)+$/, '');
   return h; }
 function echoCards(e){
@@ -540,11 +583,11 @@ function echoCards(e){
   for(const k of it.cards){
     const c = cardOf({...k, k:realKey(k.k)}), fx = fxOf(p && p.r.cards[k.ci], nH);
     let el = null;
-    mxOpen(e, {}); try { MX.P.hand = [c];
+    mxOpen(e, {ui:true}); try { MX.P.hand = [c];
       const _cd = cardDesc; cardDesc = function(cc){ const r = _cd.apply(this, arguments); return cc === c ? mirrorText(r, fx) : r; };
       try { el = makeCard(c); } finally { cardDesc = _cd; } } catch(x){ console.warn('echo card', x); } finally { mxClose(); }
     if(el) out.push([el, k]);
-    for(const gk of ((p && p.r.extra[k.ci]) || [])){ let el2 = null; const g = cardOf({k:gk}); mxOpen(e, {}); try { MX.P.hand = [g]; el2 = makeCard(g); } catch(x){} finally { mxClose(); } if(el2) out.push([el2, {k:gk, cost:0, ci:k.ci, extra:1}]); } }
+    for(const gk of ((p && p.r.extra[k.ci]) || [])){ let el2 = null; const g = cardOf({k:gk}); mxOpen(e, {ui:true}); try { MX.P.hand = [g]; const _cd = cardDesc; cardDesc = function(cc){ const r = _cd.apply(this, arguments); return cc === g ? mirrorText(r, fxOf(null, nH)) : r; }; try { el2 = makeCard(g); } finally { cardDesc = _cd; } } catch(x){} finally { mxClose(); } if(el2) out.push([el2, {k:gk, cost:0, ci:k.ci, extra:1}]); } }
   return out; }
 let HV = null, HVT = 0;
 function hoverOpen(e){
@@ -568,9 +611,25 @@ function bindHover(e){
   const on = () => { clearTimeout(HVT); hoverOpen(e); }, off = () => { clearTimeout(HVT); HVT = setTimeout(hoverClose, 120); };
   e.el.addEventListener('mouseenter', on); e.el.addEventListener('mouseleave', off);
   e.el.addEventListener('click', () => { if(HV && HV.e === e) hoverClose(); else hoverOpen(e); }); }
+/* Zaehler des Echos ueber die echten Helden-Anzeigen (Momentum/Chain, Greed, Halo/Elemente/Spirit, Cheer/Boo, Payback, Sanity) */
+const RCLS = new Set(['deadeye', 'stormweaver', 'rift']);
+function echoHud(u){
+  const bars = u.el.querySelector('.bars'); if(!bars) return;
+  let hs = bars.querySelector('.omE-hud');
+  if(!hs){ hs = document.createElement('div'); hs.className = 'hudstack omE-hud';
+    hs.innerHTML = `${RCLS.has(u.echo.spec) ? '<div class="rhud"></div>' : ''}<div class="ghud"></div><div class="m2hud"></div><div class="sghud"></div>${u.echo.spec === 'acolyte' ? '<div class="sanity omE-san"><div class="sanfill"></div><span></span></div>' : ''}`; bars.prepend(hs); }
+  if(u.dead){ hs.innerHTML = ''; return; }
+  mxOpen(u, {ui:true}); try { const P = MX.P;
+    for(const f of [() => greedHud(P), () => m2Hud(P), () => sgHud(P), () => sfPmHud(P)]) try { f(); } catch(x){}
+    const rh = hs.querySelector('.rhud');
+    if(rh){ const lt = P.lastType, kind = lt === 'attack' ? 'atk' : lt === 'block' ? 'blk' : lt === 'buff' ? 'pwr' : lt ? 'skl' : 'none';
+      const icon = {atk:SVG.sword(.3), blk:SVG.shield(.3), skl:RHUD_MAGIC, pwr:RHUD_POWER, none:''}[kind];
+      let html = `<div class="rh-type rh-${kind}">${icon}</div>`; if(P.spec === 'stormweaver') try { html += swChainHud(P); } catch(x){} rh.innerHTML = html; }
+    const sb = hs.querySelector('.omE-san'); if(sb){ const v = P.sanity ?? SANITY_MAX; sb.querySelector('.sanfill').style.width = (v / SANITY_MAX * 100) + '%'; sb.querySelector('span').textContent = `Sanity ${v}/${SANITY_MAX}`; } }
+  finally { mxClose(); } }
 { const _uu = updateUnit;
   updateUnit = function(u){ const r = _uu.apply(this, arguments);
-    try { if(isE(u) && u.el && !PREVIEW && !MX){ bindHover(u); if(u.dead) hoverClose(); if((u.servants || []).length || u.echo.spec === 'tidecaller') servantHud(u, u.el);
+    try { if(isE(u) && u.el && !PREVIEW && !MX){ try { echoHud(u); } catch(x){ console.warn('echo hud', x); } bindHover(u); if(u.dead) hoverClose(); if((u.servants || []).length || u.echo.spec === 'tidecaller') servantHud(u, u.el);
         const ic = u.el.querySelector('.intent'); if(ic && u.intent && u.intent.omEcho) ic.classList.remove('hidden'); } } catch(x){}
     return r; }; }
 /* Absichtsboxen nebeneinander nie ueberlappen: Breite bis zum Nachbarn, Faecher staucht zuerst, Zahlen brechen in eine zweite Zeile um */

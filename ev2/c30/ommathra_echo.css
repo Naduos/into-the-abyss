@@ -18,3 +18,5 @@
 .omE-sv .servant{border-color:#6a3aa8!important;filter:saturate(.6) hue-rotate(55deg)}
 .omE-nums{display:inline-flex;align-items:center;justify-content:center;gap:2px 6px;flex-wrap:wrap}
 .omE-more{display:inline-flex;align-items:center;justify-content:center;width:22px;height:30px;border-radius:4px;border:1.5px solid #12081c;background:#2a1840;color:#e8dcff;font:800 10px sans-serif}
+.omE-hud{bottom:auto!important;top:calc(100% + 24px);flex-direction:row!important;gap:3px}
+.omE-hud:empty{display:none}
