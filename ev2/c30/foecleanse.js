@@ -1,8 +1,8 @@
-/* 10.12.: Gegner-Markierungen auf Helden, deren Tooltip "Cleansable" sagt (Bloodroot der Bloodbloom Queen, Quarry der Poacher,
+/* 10.12.: (+ Strings des Grand Marionettist) Gegner-Markierungen auf Helden, deren Tooltip "Cleansable" sagt (Bloodroot der Bloodbloom Queen, Quarry der Poacher,
    Prey der Wolfsrudel). Vorher kannten nur sgCleanse (Singer) und krCleanse (nur 1 Stapel weg) diese Schluessel:
    m2Cleanse/m2CleanseAll (Astral Remedy, Cleansing Ray, Verdant Grace ...) und HERO_DEBUFFS-Wege (cleanseN, cleanseSelf,
    rfCleanse1) gingen an ihnen vorbei. Jetzt entfernt jeder Cleanse-Weg die Markierung ganz (nicht nur 1 Zug). */
-const FOE_CLEANSE = ['bloodroot', 'quarry', 'prey'];
+const FOE_CLEANSE = ['bloodroot', 'quarry', 'prey', 'strings'];   // strings: Grand Marionettist (Tooltip: Cleanse cuts all Strings)
 const foeMarks = u => (u && u.status) ? FOE_CLEANSE.filter(k => (u.status[k] || 0) > 0) : [];
 function foeDrop(u, n){
   let k = 0; if(!u || !u.status) return 0;
