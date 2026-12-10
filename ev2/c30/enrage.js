@@ -9,7 +9,7 @@ window.ENRAGE_PCT = pct;
 { const _am = c3AtkMod;
   c3AtkMod = function(e, v){
     v = _am.apply(this, arguments);
-    try { const p = pct(); if(p > 0 && e && !e.hero && v > 0) v = Math.max(v + 1, Math.round(v * (1 + p / 100))); } catch(x){}
+    try { const p = pct(); if(p > 0 && e && !e.hero && v > 0){ const k = (e.omma || e.omPart) ? .5 : 1; v = Math.max(v + 1, Math.round(v * (1 + p * k / 100))); } } catch(x){}   // 10.12.: Ommathra und seine Kristalle nur halbe Eskalation
     return v; }; }
 const sync = e => { if(e && e.status && e.status.enrage != null) delete e.status.enrage; };   // Altstaende (Spielstaende) bereinigen
 { const _me = makeEnemy;

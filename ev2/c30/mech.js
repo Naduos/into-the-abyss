@@ -391,7 +391,9 @@ function c3ShopPoorSync(){ try { document.querySelectorAll('.shop-item[data-pric
         if(cl(e.intent)){ const it = {...e.intent}; delete it.cleanse; delete it.cleanseHalf; delete it.cleanseOwn; e.intent = it; } } } catch(x){}
     return r; }; }
 /* ---------- Boss-Schwellen: lila Ketten auf der HP-Leiste, Bruch mit Partikeln, Phasen-Animation ---------- */
+const C3_BOSS_THR = {};   // Boss-Key -> eigene Lock-Schwellen in % (z. B. b_ommathra [75, 50, 25]); Shield je Lock: e.bsShield (Anteil max HP, Standard 0,2)
 function c3BossThr(e){ if(!e || e.hero || !e.boss) return null; const k = e.key === 'b_khepri' ? 'khepri' : e.key;
+  if(C3_BOSS_THR[k]) return C3_BOSS_THR[k];
   if(BOSS_PHASES[k]) return [200 / 3, 100 / 3]; if(k === 'aegis') return [50]; return null; }
 const C3_BOSS_COL = {khepri:['#ffb84a', '#2a1404'], b_khepri:['#ffb84a', '#2a1404'], boss:['#ff4a4a', '#1a0404'], aegis:['#7ad0ff', '#04121e']};
 function c3BossChainSvg(T){                                           // je Schwelle: kurze Kette über die Leiste + Vorhängeschloss davor; gelegentlich Glanz-Wisch + Glitzern
@@ -425,7 +427,7 @@ function c3BossChainSync(e){
   if(e._bsN == null) e._bsN = nb;
   if(nb > e._bsN){ for(let i = e._bsN; i < nb; i++) c3BossChainBreak(e, i, T[i]); e._bsN = nb; } else if(nb < e._bsN) e._bsN = nb;
   ch.dataset.tip = T.map(t => `${Math.round(t)}% HP`).join(', ');
-  const sh = Math.round(e.maxHp * 0.2);                                  // jede Sperre einzeln hoverbar (Maus + Tippen über das globale data-tip)
+  const sh = Math.round(e.maxHp * (e.bsShield || 0.2));                                  // jede Sperre einzeln hoverbar (Maus + Tippen über das globale data-tip)
   ch.querySelectorAll('.bsc').forEach(g => { const i = +g.dataset.i, t = T[i], pc = Math.round(t), hv = Math.floor(e.maxHp * t / 100), broke = p < t || !!U[t];
     const tx = `HP Lock ${pc}%: One hit can't take the boss below ${pc}% HP (${hv}). When it's reached, the boss gains ${sh} Shield.`;
     g.dataset.tip = tx; g._tipHtml = `<b>HP Lock ${pc}%</b><span class="krp">One hit can't take the boss below <b style="color:#5fd46a;display:inline">${pc}% HP</b> (${hv}).</span><span class="krp">When it's reached, the boss gains <b style="color:#5aa9ff;display:inline">${sh} Shield</b>.</span>${broke ? '<span class="krp" style="color:#9a90a8">Already broken.</span>' : ''}`; });
@@ -888,7 +890,7 @@ function c3NextTgt(d, AL){
    Danach bekommt der Boss 20 % seiner Max-HP als Block (bei jeder Kette). */
 let C3_ACT = 0, C3_ACTN = 0;
 let c3ActNow = () => C3_ACT || null;
-function c3BossShield(t){ const n = Math.round(t.maxHp * 0.2); t.block = (t.block || 0) + n; if(!PREVIEW){ updateUnit(t); try { retrigger(t.el, 'blockup'); } catch(e){} try { AUDIO.sfx('block'); } catch(e){} } }
+function c3BossShield(t){ const n = Math.round(t.maxHp * (t.bsShield || 0.2)); t.block = (t.block || 0) + n; if(!PREVIEW){ updateUnit(t); try { retrigger(t.el, 'blockup'); } catch(e){} try { AUDIO.sfx('block'); } catch(e){} } }
 { const wrap = fn => function(t, amount){
     if(!t || t.hero || !c3BossThr(t)) return fn.apply(this, arguments);
     const act = c3ActNow();
