@@ -20,3 +20,6 @@
 .omE-more{display:inline-flex;align-items:center;justify-content:center;width:22px;height:30px;border-radius:4px;border:1.5px solid #12081c;background:#2a1840;color:#e8dcff;font:800 10px sans-serif}
 .omE-hud{bottom:auto!important;top:calc(100% + 24px);flex-direction:row!important;gap:3px}
 .omE-hud:empty{display:none}
+.unit.player .c3traps{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px;justify-content:center;pointer-events:auto;z-index:40;height:44px}
+.unit.player .c3traps .c3trap.omE-trap{filter:hue-rotate(230deg) saturate(.8) brightness(.95)}
+.unit.player.dead .c3traps{opacity:0;transition:opacity .5s}

@@ -87,7 +87,7 @@ function hdbNightmare(h){
 { const _as = applyStatus; applyStatus = function(u, key, n){
   const hero = !!(u && u.hero && u.status), before = hero ? (u.status[key] || 0) : 0;
   const r = _as.apply(this, arguments);
-  try { if(hero && !PREVIEW && !u.dead && n > 0 && (u.status[key] || 0) > before){
+  try { if(hero && !u.dead && n > 0 && (u.status[key] || 0) > before){   // auch im Vorschau-Lauf (geklontes S), damit die Echo-Vorschau Nightmare/Shutdown kennt
     if(key === 'hShut'){ const T = S.phase === 'hero' ? 2 : 1; u.status.hShut = Math.max(before, T); if(!before) hdbShutOn(u); updateUnit(u); }
     else if(key === 'dream' && u.status.dream >= HDB.dreamMax) hdbNightmare(u);
   } } catch(e){ console.error(e); }

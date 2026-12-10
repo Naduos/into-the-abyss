@@ -4,7 +4,7 @@ usage: GAME=/tmp/p7c/g.html python3 tests/p7c_echo_t.py [part ...]   parts: spec
 import asyncio, json, os, sys, collections
 from playwright.async_api import async_playwright
 GAME = os.environ.get('GAME', '/tmp/p7c/g.html')
-parts = sys.argv[1:] or ['specs', 'hard', 'side', 'mech', 'cap', 'react', 'lock', 'intent', 'shots']
+parts = sys.argv[1:] or ['specs', 'hard', 'side', 'mech', 'mirror2', 'cap', 'lock', 'intent', 'shots']
 COMBOS = [{'knight':'templar','mage':'elemental','assassin':'thief','ranger':'deadeye'}, {'brawler':'knockout','eldritch':'acolyte','singer':'melody','knight':'barbarian'},
   {'mage':'druid','assassin':'assassin','ranger':'stormweaver','brawler':'drunkmaster'}, {'eldritch':'dreamweaver','singer':'dissrapper','knight':'gladiator','mage':'celestial'},
   {'assassin':'deathbringer','ranger':'rift','brawler':'nightfighter','eldritch':'tidecaller'}, {'singer':'popidol','knight':'templar','mage':'druid','brawler':'knockout'}]
@@ -50,7 +50,7 @@ async def round_cmp(pg):
     return pre, post, loss
 HOVER = """(()=>{ const o={}; for(const e of OMECHO.echoes()){ const L=OMECHO.echoCards(e); o[e.echo.spec]=L.map(([el,k])=>({k:k.k, t:(el.querySelector('.cdesc')||el).innerText.replace(/\\n/g,' / ')})); } return o; })()"""
 import re
-BADTXT = re.compile(r'\benem(y|ies)\b|Draw \d|Gain \d+ Energy|Any hero| · |to Echo of|\bTaunt\b|your turn')
+BADTXT = re.compile(r'\benem(y|ies)\b|Draw \d|Gain \d+ Energy|Any hero| · |to Echo of|your turn')
 
 async def main():
     async with async_playwright() as p:
@@ -125,11 +125,66 @@ async def main():
             chk('Dreamweaver-Echo: Dream auf Helden', max(r['dream']['d']) > 0, r['dream'])
             chk('Mechanik-Test ohne Seitenfehler/Echo-Warnungen', not errs and not warns, (errs[:3], warns[:3]))
             await b.close()
-        if 'react' in parts:
-            b, pg, errs, warns = await boot(p, {'knight':'templar','mage':'celestial'}, hp=100)
-            r = await pg.evaluate("""(()=>{ const e=OMECHO.echoes().find(x=>x.echo.hid==='knight'), M=S.heroes.mage; e.passive.thorns=30; e.status.thorns=30; const h0=M.hp; M.block=0;
-              for(let i=0;i<6;i++){ S.actor=M; OMECHO.lastHitTest=1; dealDamage(e,1); S._thornHit=true; try { dealDamage(M, e.passive.thorns); } finally { S._thornHit=false; } } S.actor=null; return {lost:h0-M.hp, cap:Math.floor(S.heroes.knight.maxHp*.5)}; })()""")
-            chk('Reaktiver Deckel: Thorns eines Echos je Runde hoechstens 50 % der max HP seines Helden (danach 1 je Ausloesung)', r['cap'] <= r['lost'] <= r['cap'] + 4, r)
+        if 'mirror2' in parts:
+            # Taunt, Fallen, Cover, Thorns-/Cover-Limit 30, Diss Rapper (Ovation/Shutdown/Tumult) gespiegelt
+            b, pg, errs, warns = await boot(p, {'brawler':'knockout','assassin':'thief','ranger':'deadeye','singer':'dissrapper'}, hp=150)
+            HELP = """window.__E=sp=>OMECHO.echoes().find(x=>x.echo.spec===sp); window.__mk=ks=>({omEcho:1,name:'Mirror',cards:ks.map((k,i)=>({k,u:0,f:0,g:[],r:null,cost:1,x:0,ci:i}))});
+              window.__give=(h,k)=>{ const c={id:-(9000+Math.floor(Math.random()*999)),key:k,gems:[]}; h.hand.push(c); return c; }; window.__heal=()=>heroList().forEach(h=>{h.hp=h.maxHp;h.block=0;h.dead=false;h.status={};updateUnit(h);}); 0"""
+            await pg.evaluate(HELP)
+            B = "S.enemies.find(x=>x.key==='b_ommathra')"
+            # --- Taunt
+            r = await pg.evaluate("""(async()=>{ const e=__E('knockout'), B=%s; e.intent=__mk(['provoke']); await OMECHO.echoTurn(e,{f:1,live:false}); __heal();
+              const front=alive()[0]===e, peek=tauntPeek()===e, et=e.status.etaunt|0; const h=S.heroes.assassin; h.energy=5; const c=__give(h,'stab'); renderHand();
+              const pv=await simulatePlay('assassin', c.id, B.id, 5); const e0=e.hp, b0=B.hp; dispatch({t:'play', h:'assassin', card:c.id, target:B.id}); for(let i=0;i<60&&busy();i++) await sleep(100); await sleep(400);
+              return {front, peek, et, n:e.echo.taunt, pvE:pv[e.id]&&pv[e.id].hp, pvB:pv[B.id]&&pv[B.id].hp, realE:e0-e.hp, realB:b0-B.hp}; })()""" % B)
+            await pg.wait_for_timeout(300); await pg.screenshot(path='/tmp/p7d_taunt.png')
+            chk('Taunt gespiegelt: Echo steht vorne, Einzelziel-Angriff auf Ommathra trifft das Echo, Vorschau = echt', r['front'] and r['peek'] and r['et'] and r['realE'] > 0 and r['realB'] == 0 and r['pvE'] == r['realE'], r)
+            # --- Fallen (Thief Tripwire, Deadeye Bear Trap) unter dem Helden, Ausloesen bei Attack-Karte
+            r = await pg.evaluate("""(async()=>{ const B=%s; __heal(); const o={}; for(const [sp,k] of [['thief','c3_tripwire'],['deadeye','de_beartrap']]){ const e=__E(sp); e.intent=__mk([k]); await OMECHO.echoTurn(e,{f:1,live:false}); }
+              const hid=OMECHO.echoes().find(x=>x.echo.spec==='thief').echo.hid; const h=S.heroes[hid]; o.traps=(h.c3traps||[]).map(t=>t.k+':'+t.n+':'+!!t.omE); o.el=h.el.querySelectorAll('.c3traps .c3trap').length;
+              o.tips=[...h.el.querySelectorAll('.c3traps .c3trap')].map(x=>x.dataset.tip); const hid2=__E('deadeye').echo.hid; o.traps2=(S.heroes[hid2].c3traps||[]).map(t=>t.k+':'+t.n);
+              await sleep(300); return o; })()""" % B)
+            await pg.evaluate("document.querySelectorAll('.c3trap').forEach(x=>x.classList.remove('new'))"); await pg.wait_for_timeout(200)
+            await pg.screenshot(path='/tmp/p7d_trap.png')
+            r2 = await pg.evaluate("""(async()=>{ const B=%s; const hid=__E('thief').echo.hid, h=S.heroes[hid]; h.energy=5; const c=__give(h,'stab'); renderHand(); B.block=0;
+              const pv=await simulatePlay(hid, c.id, B.id, 5); const hp0=h.hp, b0=B.hp; dispatch({t:'play', h:hid, card:c.id, target:B.id}); for(let i=0;i<60&&busy();i++) await sleep(100); await sleep(500);
+              return {pvHurt:(pv._hurt||{})[hid]||0, hurt:hp0-h.hp, pvB:pv[B.id]&&pv[B.id].hp, realB:b0-B.hp, left:(h.c3traps||[]).filter(t=>t.omE).length, el:h.el.querySelectorAll('.c3traps .c3trap:not(.gone)').length}; })()""" % B)
+            await pg.wait_for_timeout(200); await pg.screenshot(path='/tmp/p7d_trap_fire.png')
+            chk('Fallen eines Echos liegen sichtbar unter dem Helden (x 0,7, Tooltip gespiegelt)', len(r['traps']) >= 1 and r['el'] >= 1 and all('hero plays an Attack' in x for x in r['tips']) and all(':true' in x for x in r['traps']) and all('Trap of Echo of' in x for x in r['tips']), r)
+            chk('Falle loest beim Attack des Helden aus: Schaden am Helden, Angriff -25 %, Vorschau = echt, Falle weg', r2['hurt'] > 0 and r2['pvHurt'] == r2['hurt'] and r2['pvB'] == r2['realB'] and r2['left'] == 0, r2)
+            # --- Cover (Deadeye): Limit 30, Schuss auf den Helden, der Ommathra angreift
+            r = await pg.evaluate("""(async()=>{ const B=%s; __heal(); OMECHO.echoes().forEach(x=>{ delete x.status.etaunt; x.echo.taunt=0; }); const e=__E('deadeye'); e.status.deCover=28; e.intent=__mk(['de_overwatch','de_overwatch','de_overwatch','de_overwatch','de_overwatch']); await OMECHO.echoTurn(e,{f:1,live:false}); const cov=e.status.deCover|0;
+              e.status.deCover=30; const h=S.heroes.brawler; h.energy=5; const c=__give(h,'stab'); renderHand(); B.block=0;
+              const pv=await simulatePlay('brawler', c.id, B.id, 5); const hp0=h.hp; dispatch({t:'play', h:'brawler', card:c.id, target:B.id}); for(let i=0;i<60&&busy();i++) await sleep(100); await sleep(400);
+              return {cov, raw:e.echo.px?0:0, pvHurt:(pv._hurt||{}).brawler||0, hurt:hp0-h.hp}; })()""" % B)
+            await pg.screenshot(path='/tmp/p7d_cover.png')
+            chk('Cover am Echo hoechstens 30 Stapel (5x Overwatch); Held, der Ommathra angreift, wird beschossen (x 0,7), Vorschau = echt', r['cov'] <= 30 and r['hurt'] > 0 and r['pvHurt'] == r['hurt'], r)
+            # --- Diss Rapper: Ovation, Shutdown, Tumult
+            r = await pg.evaluate("""(async()=>{ const B=%s; __heal(); const e=__E('dissrapper'), o={}; const card=e.echo.pool.find(d=>CARDS[d.k].type==='attack')||e.echo.pool[0];
+              e.echo.px.sg={cheer:10,boo:0,turnCheer:0}; B.block=0; e.intent=__mk([card.k]); await OMECHO.echoTurn(e,{f:1,live:false}); o.ov={echo:!!e.status.sgOvation, boss:!!B.status.sgOvation, bblk:B.block, last:(e.echo.px.sg.last||{}).k};
+              __heal(); e.echo.px.sg={cheer:0,boo:10,turnCheer:0}; await OMECHO.echoTurn(e,{f:1,live:false}); o.sd={last:(e.echo.px.sg.last||{}).k, weak:heroList().map(h=>h.status.weak|0), shut:heroList().map(h=>h.status.hShut|0)};
+              __heal(); e.echo.px.sg={cheer:5,boo:5,turnCheer:0}; const hp0=heroList().map(h=>h.hp); await OMECHO.echoTurn(e,{f:1,live:false}); o.tu={last:(e.echo.px.sg.last||{}).k, n:(e.echo.px.sg.last||{}).n, lost:heroList().map((h,i)=>hp0[i]-h.hp)};
+              return o; })()""" % B)
+            chk('Diss-Rapper-Echo: Ovation (Echo + Ommathra +50 %, Ommathra Block)', r['ov']['last'] == 'ovation' and r['ov']['echo'] and r['ov']['boss'] and r['ov']['bblk'] > 0, r['ov'])
+            chk('Diss-Rapper-Echo: Shutdown trifft alle Helden (Weak x 0,7, Buffs schweigen)', r['sd']['last'] == 'shutdown' and all(w >= 2 for w in r['sd']['weak']) and all(x > 0 for x in r['sd']['shut']), r['sd'])
+            chk('Diss-Rapper-Echo: Tumult trifft zufaellige Helden', r['tu']['last'] == 'tumult' and sum(r['tu']['lost']) > 0, r['tu'])
+            # Vorschau = echter Zug mit Schwellen (Sandbox gegen echten Zug)
+            r = await pg.evaluate("""(async()=>{ __heal(); const e=__E('dissrapper'); e.echo.px.sg={cheer:5,boo:5,turnCheer:0}; const card=e.echo.pool.find(d=>CARDS[d.k].type==='attack')||e.echo.pool[0]; e.intent=__mk([card.k]);
+              const m=await OMECHO.measure(e); const rr={cards:{},hits:{},total:0,raw:0,extra:{},eff:{}}; await OMECHO.echoTurn(e,{f:m.f,live:false,rec:rr}); return {pv:m.r.hits, real:rr.hits}; })()""")
+            chk('Diss-Rapper-Echo: Vorschau = echter Zug (Tumult)', json.dumps(r['pv'], sort_keys=True) == json.dumps(r['real'], sort_keys=True) and r['real'], r)
+            await pg.evaluate("__heal(); (()=>{ const e=__E('dissrapper'); e.status.sgOvation=1; OMECHO.PV.clear(); queueIncoming(); OMECHO.hoverOpen(e); })()"); await pg.wait_for_timeout(500)
+            await pg.screenshot(path='/tmp/p7d_diss.png'); await pg.evaluate("OMECHO.hoverClose()")
+            chk('Spiegel-Mechaniken ohne Seitenfehler/Echo-Warnungen', not errs and not warns, (errs[:3], warns[:3]))
+            await b.close()
+            # --- Thorns-Limit 30, kein Rundendeckel
+            b, pg, errs, warns = await boot(p, {'knight':'templar','mage':'celestial'}, hp=150)
+            await pg.evaluate(HELP)
+            r = await pg.evaluate("""(async()=>{ const e=__E('templar'), M=S.heroes.mage; e.intent=__mk(['retribution','retribution','retribution','retribution','retribution']); await OMECHO.echoTurn(e,{f:1,live:false}); const th=e.status.thorns|0, pth=e.passive.thorns|0;
+              __heal(); M.energy=5; const c=__give(M,'arcanepulse'); renderHand(); const pv=await simulatePlay('mage', c.id, e.id, 5); const h0=M.hp; let tot=0;
+              for(let k=0;k<4;k++){ const c2=k? __give(M,'arcanepulse') : c; M.energy=5; renderHand(); const a=M.hp; dispatch({t:'play', h:'mage', card:c2.id, target:e.id}); for(let i=0;i<60&&busy();i++) await sleep(100); await sleep(300); if(!k) tot=a-M.hp; }
+              return {th, pth, first:tot, pvHurt:(pv._hurt||{}).mage||0, all:h0-M.hp, cap:Math.floor(S.heroes.knight.maxHp*.5)}; })()""")
+            chk('Thorns am Echo hoechstens 30, Rueckschlag x 0,7 ohne 50-%-Rundendeckel, Vorschau = echt', r['th'] == 30 and r['pth'] == 30 and r['first'] == round(r['pth'] * .7) and r['pvHurt'] == r['first'] and r['all'] > r['cap'], r)
+            chk('Thorns-Test ohne Seitenfehler', not errs and not warns, (errs[:3], warns[:3]))
             await b.close()
         if 'lock' in parts:
             for hard in [False, True]:
