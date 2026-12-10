@@ -546,7 +546,7 @@ Lider **reißen auf** zu einem gezackten Rand (Schlund-Portal). Iris weißgold (
 | Phase 1→2 | Kettenbruch, Auge reißt auf, Scherben-Kragen wächst. |
 | Phase 2→3 | Echoes + Scherben zerspringen, Riss durch die Iris, Shards lösen sich. |
 | Phase 3→4 | Kein Lernen-Effekt. Übrige Kristalle werden eingesaugt (ihre Kerben bleiben hell), Lider reißen auf, Hintergrund dunkelt, Partikel-Sog startet. |
-| **Tod** | Sog stoppt, Pupille schrumpft auf einen Punkt, letztes langsames Lidschließen, Masse fällt in einen Lichtpunkt, Stille, weißer Blitz; Runen fliegen als Glühwürmchen zu den Helden. Klang: rückwärts Einatmen, Glas-Chime, Stille. |
+| **Tod** | Sog stoppt, Pupille schrumpft auf einen Punkt, letztes langsames Lidschließen, Masse fällt in einen Lichtpunkt, Stille, weißer Blitz; Runen fliegen als Glühwürmchen zu den Helden. Klang: rückwärts Einatmen, Glas-Chime, Stille. **Danach (Nutzer 10.12.):** Einblendung „The abyss falls silent.“, dann ein **langsamer Blackout** (ca. 2,5–3,5 s, sanftes Abdunkeln über alles, Ton blendet mit aus) direkt in den Run-Zusammenfassungs-Screen (Recap), der aus dem Schwarz eingeblendet wird. Kein normaler schneller Siegeswechsel. |
 | Hintergrund „The Deep“ | Schwarz-violette Leere, schwebende Trümmer aller Biome; Phase 4: Trümmer driften ins Zentrum. |
 
 **Statussymbole (19×18, Regel 11b):** `memory` Auge + Runenring, `remembered` geschlossenes Auge mit Goldfaden, `gaze` Auge mit Fadenkreuz, `watched` goldene Ziel-Rune, `reflection` Spiegelscherbe, `shard` Kristall, `fixated` Auge mit Mini-Karte, `unraveling` aufgerebelter Knoten. Boss-Status Unremovable; `watched`/`fixated`/`remembered` sind Mechanik-Marker, keine Debuffs.
