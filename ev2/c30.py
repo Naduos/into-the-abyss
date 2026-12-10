@@ -119,6 +119,7 @@ _js += '\n' + open(_D + 'ommathra_art.js').read()   # 10.12.: Endboss Ommathra P
 _js += '\n' + open(_D + 'ommathra.js').read()   # 10.12.: Endboss Paket 4: Ommathra-Grundgeruest (Boss, Locks, Phasen, Absichten P1/P3/P4, Finale); nach ommathra_art.js
 _js += '\n' + open(_D + 'ommathra_mem.js').read()   # 10.12.: Endboss Paket 5: Memory (Quellen-Zaehlung, Lernen, Kristall-Reset, Fixation)
 _js += '\n' + open(_D + 'ommathra_glitch.js').read()   # 10.12.: von Ommathra erinnerte Handkarten leuchten violett + kurzer Glitch; nach ommathra_mem.js
+_js += '\n' + open(_D + 'ommathra_echo.js').read()   # 10.12.: Endboss Paket 7+8: Phase-2-Echoes (Spiegelbilder) + Hover; nach ommathra_glitch.js
 _js += '\n' + open(_D + 'finrun.js').read()   # 10.12. Endboss Paket 11: Run-Ende (Zaehler fuer LB/Recap, Achievements fin_*, Menue-Narbe); nach ommathra.js
 _js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
@@ -143,6 +144,7 @@ if _os.path.exists(_D + 'menufont.css'):
 if _os.path.exists(_D + 'mainmenu2.css'): s = s.replace('</head>', '<style>' + open(_D + 'mainmenu2.css').read() + '</style></head>', 1)   # 09.12.: Hauptmenue 2 (nach menufont.css)
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
 if _os.path.exists(_D + 'ommathra_art.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_art.css').read() + '</style></head>', 1)   # 10.12.: Ommathra-Glow, Einblendung, Blackout
+if _os.path.exists(_D + 'ommathra_echo.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_echo.css').read() + '</style></head>', 1)   # 10.12.: Echo-Absicht/Hover
 if _os.path.exists(_D + 'ommathra_glitch.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_glitch.css').read() + '</style></head>', 1)   # 10.12.: erinnerte Handkarten (Glow/Glitch)
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
 R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')

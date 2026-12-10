@@ -159,8 +159,9 @@ function omClearWatch(e){ delete e.status.omGaze; omSetWatched(null); }
 /* ---------------------------------------------------------------- Phasen */
 /* Phasenwechsel-Reinigung: gemeinsame Funktion c3BossCleanse (mech.js), gilt fuer alle Bosse; om*-Mechaniken sind gesperrt und bleiben. */
 function omCleanse(e){ c3BossCleanse(e); e.frozen = false; e.freezeCD = false; e.ccImmune = false; updateUnit(e); }
-async function omEnter2(e){ omClearWatch(e); }                      // PLATZHALTER Echoes (Paket 7): hier spaeter je Held ein Echo beschwoeren
-async function omEnter3(e){                                         // PLATZHALTER Memory (Paket 5): ein Kristall je lebendem Held, noch ohne Gedaechtnis
+async function omEnter2(e){ omClearWatch(e); if(globalThis.OMECHO) await OMECHO.enter(e); }                      // PLATZHALTER Echoes (Paket 7): hier spaeter je Held ein Echo beschwoeren
+async function omEnter3(e){ if(globalThis.OMECHO) OMECHO.shatter();
+                                          // PLATZHALTER Memory (Paket 5): ein Kristall je lebendem Held, noch ohne Gedaechtnis
   const hd = hardOn(), hp = Math.max(1, Math.round(22 * MULT * ENEMY_HP_MULT * (solo() ? .6 : 1) * (hd ? 1.25 : 1)));
   const L = OMMEM.shardHeroes(); let k = 0;
   for(const h of L){ if(S.enemies.filter(o => !o.dead).length >= MAX_ENEMIES) break;
@@ -187,7 +188,7 @@ function omRecollect(e){ const n = shardsOf().length; if(n) e.status.omRecollect
     const LK = C3_BOSS_THR[KEY], want = 1 + LK.filter(x => e.hp <= Math.floor(e.maxHp * x / 100)).length;
     while(e.phase < want && !e.dead){
       const to = ++e.phase, ph = BOSS_PHASES[KEY][to], sh = shardsOf().map(s => s.el).filter(Boolean);
-      if(!fast()){ try { await ommaPhase(e, to, {echoes:[], shards:to === 4 ? sh : []}); } catch(x){ console.warn(x); } }
+      if(!fast()){ try { await ommaPhase(e, to, {echoes:to === 3 && globalThis.OMECHO ? OMECHO.els() : [], shards:to === 4 ? sh : []}); } catch(x){ console.warn(x); } }
       e.el.classList.remove('phase2', 'phase3', 'phase4'); e.el.classList.add(to >= 3 ? 'phase3' : 'phase2', 'phase' + to);
       omCleanse(e);
       e.frozen = false; e.freezeCD = false; e.ccImmune = false; updateUnit(e);
