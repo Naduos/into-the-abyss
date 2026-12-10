@@ -80,6 +80,7 @@ _files += ['gem_halo.js', 'gem_plunder.js', 'gem_sfdel.js']   # 09.12.: Halo Epi
 _files += ['gemart.js']   # 09.12.: Gem-Bildeffekte (Grafiker): jeder Gem-Typ eigenes Motiv im freien Rand des Kartenbilds, feste Zonen je Reihenfolge, ersetzt ART_FX
 _files += ['cardback.js']   # 09.12.: Kartenruecken (CARD_BACKS, cardBackEl, Stapel/Ziehen/Mischen/verdeckte Elite-Belohnung), Schalter CARDBACK_ON (Standard aus)
 _files += ['foecleanse.js']   # 10.12.: Gegner-Markierungen mit Cleansable-Tooltip (Bloodroot, Quarry, Prey) von allen Cleanse-Wegen ganz entfernen
+_files += ['herodebuffs.js']   # 10.12. Paket 6: Ice/Frozen, Mark, Deserves a Beating, Dream/Nightmare, Shutdown auf Helden (Grundlage der Echoes); heroDebuffTest
 _files += ['crashrep.js']   # 10.12.: Absturz-/Haenger-Bericht (Worker-Waechter, Breadcrumbs, Option Send crash reports), Server tools/crashreport/
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
@@ -1069,6 +1070,7 @@ R("""refreshed – ${tgt.m2scT} turns`""", """refreshed – ${tgt.m2scT} turn${c
 exec(open('/home/claude/ev2/aimfx.py').read())   # 06.12.: cardHitGroup/tauntPeek gemeinsam fuer playCard + aimfx.js
 exec(open('/home/claude/ev2/music2.py').read())   # 06.12.: Musik pro Spielbereich + taktgenaue Ueberblendung
 # 09.12.: Starlight Constellation +50 % (8 -> 12 pro empowered Tick)
+R("if(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;", "if(typeof hdbTurnSkip === 'function' && hdbTurnSkip(h)) continue;\nif(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;")   # 10.12. Paket 6: eingefrorener Held setzt den Zug aus
 R("recipient.status.constel = (recipient.status.constel || 0) + 8;", "recipient.status.constel = (recipient.status.constel || 0) + (x.constelV || 12);")
 R("v += (t.status.constel || 8);", "v += (t.status.constel || 12);")
 R("""'3rd'} heal-over-time tick on the target heals <b>8</b> more.`""", """'3rd'} heal-over-time tick on the target heals <b${(x.constelV || 12) > 12 ? ' class="up"' : ''}>${x.constelV || 12}</b> more.`""")

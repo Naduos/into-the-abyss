@@ -1,5 +1,6 @@
 """Regressionstest 10.12.: Sind alle Helden-Debuffs, die cleansebar sein sollen, ueber ALLE Cleanse-Wege cleansebar (und feste nicht)?
 Debuff-Listen werden zur Laufzeit aus den Spieldaten gebaut (HERO_DEBUFF_KEYS, DEBUFF_SET, STATUS.locked, Tooltip-Text).
+Deckt alle HERO_DEBUFF_KEYS ab (seit Paket 6 auch ice, mark, owed, dream, hShut).
 Wege: Astral Remedy (Remove 1), Cleansing Ray / Gaia's Embrace (alles), Ice Bath (cleanseN), Wobbly Fortress (cleanseSelf), Indomitable und Holy Recovery
 (Stapel), Singer Cleansing Sound, Verdant Grace (Deer), Rift Sanctuary, dazu Warding-Gem (beim Auftragen und als Deck-Effekt).
 Aufruf: GAME=/pfad/game.html python3 tests/cleanse_all_t.py   (Standard: private Kopie /tmp/cleanse_all/w/g.html)

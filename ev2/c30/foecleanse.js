@@ -2,7 +2,7 @@
    Prey der Wolfsrudel). Vorher kannten nur sgCleanse (Singer) und krCleanse (nur 1 Stapel weg) diese Schluessel:
    m2Cleanse/m2CleanseAll (Astral Remedy, Cleansing Ray, Verdant Grace ...) und HERO_DEBUFFS-Wege (cleanseN, cleanseSelf,
    rfCleanse1) gingen an ihnen vorbei. Jetzt entfernt jeder Cleanse-Weg die Markierung ganz (nicht nur 1 Zug). */
-const FOE_CLEANSE = ['bloodroot', 'quarry', 'prey', 'strings'];   // strings: Grand Marionettist (Tooltip: Cleanse cuts all Strings)
+const FOE_CLEANSE = ['bloodroot', 'quarry', 'prey', 'strings', 'ice', 'mark', 'owed', 'dream', 'hShut'];   // ice..hShut: Echo-Debuffs auf Helden (herodebuffs.js)   // strings: Grand Marionettist (Tooltip: Cleanse cuts all Strings)
 // 10.12. (Cleanse-Matrix): normale Helden-Debuffs, die in den Listen HERO_DEBUFFS/M2_DEBUFF_KEYS fehlten (Astral Remedy, Cleansing Ray, Ice Bath,
 // Wobbly Fortress, Gaia's Embrace, Rift Sanctuary liessen Bleed, Rust und Spotted stehen; Hauled = reiner Positionsmarker, endet selbst, bewusst nicht cleansebar)
 // Spotted (Grimhorn) sagt jetzt "Cleansable" -> auch bei Stapel-Cleanse ganz entfernen (WHOLE); in M2_DEBUFF_KEYS bleibt es draussen (Debuff-Block unveraendert)
