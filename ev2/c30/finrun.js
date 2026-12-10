@@ -46,7 +46,7 @@ const neverLearned = () => { const b = bossOm(); if(!b) return false; const m = 
   return typeof OMMEM !== 'undefined' && !m; };   // Paket 5 (OMMEM) legt e.mem erst beim ersten Lernen an: dann ohne e.mem = nie gelernt
 if(FIN_ON && typeof achAdd === 'function'){
   const secret = id => { const d = ACH_DEFS.find(x => x.id === id); if(d) Object.defineProperty(d, 'hidden', {get: () => !finMet(), configurable:true, enumerable:true}); };
-  achAdd('bosses', 'fin_normal', 'Eye to Eye', 'Defeat Ommathra on Normal or higher.', {on:['runEnd'], check:(e, d) => !!d.fin && (S.difficulty === 'normal' || S.difficulty === 'hard')});
+  achAdd('bosses', 'fin_normal', 'Eye to Eye', 'Defeat Ommathra on Normal or higher.', {reward:'The scar', on:['runEnd'], check:(e, d) => !!d.fin && (S.difficulty === 'normal' || S.difficulty === 'hard')});
   achAdd('difficulty', 'fin_hard', 'Unblinking', 'Defeat Ommathra on Hard.', {on:['runEnd'], check:(e, d) => !!d.fin && achHard()});
   achAdd('abyssal', 'fin_abyssal', 'The Abyss Remembers You', 'Defeat Ommathra at ×2.5 or higher.', {on:['runEnd'], check:(e, d, c) => !!d.fin && !!c.abyssal});
   achAdd('bosses', 'fin_never', 'Never Twice', 'Defeat Ommathra without it learning anything from Fixation.', {on:['runEnd'], check:(e, d) => !!d.fin && neverLearned()});

@@ -15,7 +15,8 @@ const CARD_BACK_UNLOCK = {
   crest:  {pct:25},                   // Royal Crest    <- 25 % aller Achievements
   astral: {pct:50},                   // Starchart      <- 50 %
   crystal:{pct:75},                   // Prism Heart    <- 75 %
-  maelstrom:{pct:100}                 // Prismatic Maelstrom <- 100 %
+  maelstrom:{pct:100},                // Prismatic Maelstrom <- 100 %
+  omma:   {ach:'fin_abyssal'}         // It That Remembers <- The Abyss Remembers You (Ommathra bei x2.5+, nur mit FIN_ON; finrun.js laedt spaeter -> cbuInitRewards nachholen)
 };
 const CARD_BACK_SOON = [];   // Platzhalter fuer Meilensteine ohne Ruecken, z. B. {id:'_soon100', pct:100} (Coming soon)
 const CBU = {};
@@ -36,7 +37,11 @@ function cbuInitRewards(){
   for(const b in CARD_BACK_UNLOCK){ if(!CARD_BACKS[b]) continue; for(const a of cbuReq(b)){ const d = achDef(a); if(!d) continue;
     const t = 'Card back: ' + CARD_BACKS[b].name; if(!d.reward) d.reward = t; else if(!d.reward.includes(t)) d.reward += ', ' + t; delete d.rewardId; } }
 }
-cbuInitRewards();
+cbuInitRewards(); queueMicrotask(cbuInitRewards); addEventListener('load', cbuInitRewards);   // 10.12.: Achievements aus spaeter geladenen Modulen (finrun.js)
+/* 10.12.: Ruecken eines noch geheimen Achievements: Name '???' (Kachel, Detail); Ruecken, deren Achievement es nicht gibt (z. B. FIN_ON aus), erscheinen gar nicht */
+const cbuSecret = id => { if(cbOwned(id)) return false; const r = cbuReq(id); return r.length > 0 && r.some(a => { const d = achDef(a); return d && d.hidden && !achGot(a); }); };
+const cbuName = id => cbuSecret(id) ? '???' : CARD_BACKS[id].name;
+const cbuGone = id => { const u = CARD_BACK_UNLOCK[id]; return !!(u && (u.ach || u.cat) && !cbuReq(id).length && !cbuAll()); };
 CBU.newBy = {};
 { const _g = achGrantReward; achGrantReward = function(def){ try { _g.apply(this, arguments); } catch(e){}
     try { const s = achLoad(); for(const b of cbBackOf(def.id)){ if(!cbuReq(b).every(a => achGot(a)) || (s.cb && s.cb[b])) continue;
@@ -88,7 +93,7 @@ function cbuJump(id){
 
 /* ---------- Reiter "Card Backs" ---------- */
 /* Kein eigener Reiter mehr: Knopf rechts neben der Fortschrittsleiste (cbuBtn), Ansicht ueber ACHW.cat === 'backs' */
-const cbuIds = () => Object.keys(CARD_BACKS).filter(k => CARD_BACKS[k]);
+const cbuIds = () => Object.keys(CARD_BACKS).filter(k => CARD_BACKS[k] && !cbuGone(k));
 const cbuLock = '<svg class="cbu-lk" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#0b0612" stroke-width="5" stroke-linecap="round"/><path d="M7.5 11V8a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#c8bcd8" stroke-width="2.4" stroke-linecap="round"/><rect x="4.5" y="10.5" width="15" height="11" rx="2.4" fill="#8a7aa4" stroke="#0b0612" stroke-width="1.8"/><rect x="5.6" y="11.6" width="12.8" height="3" rx="1.4" fill="#fff" opacity=".18"/><circle cx="12" cy="15.6" r="1.8" fill="#1a1024"/><rect x="11.2" y="15.8" width="1.6" height="3.4" rx=".8" fill="#1a1024"/></svg>';
 function cbuTile(id, big){
   const B = CARD_BACKS[id], own = cbOwned(id), eq = cardBackId === id, t = document.createElement('div');
@@ -97,7 +102,7 @@ function cbuTile(id, big){
   if(!own) cw.insertAdjacentHTML('beforeend', cbuLock);
   const tx = document.createElement('div'); tx.className = 'cbu-tx';
   const u = CARD_BACK_UNLOCK[id], req = cbuReq(id).map(achDef);
-  tx.innerHTML = `<b>${achEsc(B.name)}</b>` + (own
+  tx.innerHTML = `<b>${achEsc(cbuName(id))}</b>` + (own
     ? `<span class="cbu-sub">${id === 'abyss' ? 'Always available.' : (u && u.pct ? 'Unlocked at ' + u.pct + '%.' : u && req.length ? achEsc(req.length === 1 ? 'Unlocked by ' + req[0].name : 'Unlocked') : 'Unlocked')}</span>`
     : `<span class="cbu-sub">${achEsc(cbuHint(id))}</span><em class="cbu-go">${u && u.pct ? 'Show progress ›' : req.length ? 'Show achievement ›' : ''}</em>`);
   if(own){ const bt = document.createElement('button'); bt.className = 'cbu-eqb b-no' + (eq ? ' on' : ''); bt.textContent = eq ? 'Equipped' : 'Equip'; bt.disabled = eq; bt.dataset.b = id;
@@ -143,10 +148,13 @@ function cbuBtn(){
 const cbuTabFix = () => {};
 function cbuDetailFix(){
   const w = document.getElementById('achWin'); if(!w || !ACHW.detail) return; const rw = w.querySelector('.ach-det .ach-rw.big'); if(!rw) return;
-  const L = cbBackOf(ACHW.detail); if(!L.length) return;
+  const L = cbBackOf(ACHW.detail);
+  if(!L.length){ const d = achDef(ACHW.detail); if(d && d.reward && CBU_RW_ICON[d.id] && !(d.hidden && !achGot(d.id))){   // 10.12.: Belohnung ohne Ruecken (The scar)
+      const row = document.createElement('div'); row.className = 'cbu-dr cbu-drx'; row.insertAdjacentHTML('beforeend', CBU_RW_ICON[d.id]); const s = document.createElement('span'); s.textContent = d.reward; row.appendChild(s);
+      rw.parentNode.insertBefore(row, rw.nextSibling); } return; }
   const row = document.createElement('div'); row.className = 'cbu-dr';
   L.forEach(b => { const o = cbOwned(b), c = cardBackEl(34, {id:b, still:true}); if(!o) c.classList.add('dim'); row.appendChild(c);
-    const s = document.createElement('span'); s.textContent = CARD_BACKS[b].name; row.appendChild(s);
+    const s = document.createElement('span'); s.textContent = cbuName(b); row.appendChild(s);
     if(o){ const e = document.createElement('button'); e.className = 'cbu-eqb sm b-no' + (cardBackId === b ? ' on' : ''); e.textContent = cardBackId === b ? 'Equipped' : 'Equip'; e.disabled = cardBackId === b;
       e.onclick = () => { if(cbEquip(b)) achRender(); }; row.appendChild(e); } });
   rw.parentNode.insertBefore(row, rw.nextSibling);
@@ -157,7 +165,15 @@ function cbuDetailFix(){
 function cbOpenTab(){ achOpen(); ACHW.cat = 'backs'; ACHW.detail = null; achRender(); }
 
 /* ---------- Achievement-Meldung: Ruecken-Vorschau + Equip ---------- */
+/* 10.12.: Belohnungen ohne Kartenruecken (z. B. Eye to Eye: 'The scar') in derselben Zeile wie neue Ruecken; Symbol aus CBU_RW_ICON */
+const CBU_RW_ICON = {fin_normal:'<svg class="cbu-rwi" viewBox="0 0 40 40" width="30" height="30" aria-hidden="true"><circle cx="20" cy="20" r="18.4" fill="#1a0e24" stroke="#0b0612" stroke-width="2.4"/><circle cx="20" cy="20" r="16" fill="none" stroke="#c89a46" stroke-width="1.1" opacity=".7"/><path d="M5.5 21 Q20 8 34.5 21 Q20 34 5.5 21Z" fill="#3a1a5a" stroke="#0b0612" stroke-width="1.8" stroke-linejoin="round"/><circle cx="20" cy="21" r="6.6" fill="#b47cff" stroke="#0b0612" stroke-width="1.4"/><path d="M20 15.8 Q21.9 21 20 26.2 Q18.1 21 20 15.8Z" fill="#0b0612"/><circle cx="17.7" cy="18.6" r="1.2" fill="#fff" opacity=".7"/><path d="M14 6.5 L16.6 11.5 L14.8 15 L19 19.6 L17.4 23.6 L20.8 31" fill="none" stroke="#07040a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 6.5 L16.6 11.5 L14.8 15 L19 19.6 L17.4 23.6 L20.8 31" fill="none" stroke="#c04a60" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M13.4 13.6 L17.6 15.8 M16.8 22.6 L21 24.6" stroke="#a89a9a" stroke-width=".9" stroke-linecap="round"/><path d="M9 12 Q12 7.4 17 5.6" fill="none" stroke="#fff" stroke-width="1" stroke-linecap="round" opacity=".3"/></svg>'};
+function cbuRwToast(el, d){
+  if(!d || !d.reward || !CBU_RW_ICON[d.id] || cbBackOf(d.id).length) return; el._extra = 1;
+  const row = document.createElement('div'); row.className = 'cbu-tst'; row.style.setProperty('--cbglow', '#e6c860');
+  row.insertAdjacentHTML('beforeend', CBU_RW_ICON[d.id]); const s = document.createElement('i'); s.innerHTML = `<small>New reward</small><em>${achEsc(d.reward)}</em>`; row.appendChild(s); el.appendChild(row);
+}
 function achToastExtra(el, d){
+  try { cbuRwToast(el, d); } catch(e){}
   const L = (CBU.newBy[d.id] || []).filter(b => CARD_BACKS[b] && cbOwned(b)); if(!L.length) return; delete CBU.newBy[d.id]; el._extra = 1;
   const host = el;
   L.forEach(b => { const row = document.createElement('div'); row.className = 'cbu-tst'; row.style.setProperty('--cbglow', CARD_BACKS[b].glow);

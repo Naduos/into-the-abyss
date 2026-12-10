@@ -267,7 +267,61 @@ const CARD_BACKS = {
       <rect class="cb-frshim" x="7" y="7" width="86" height="139" rx="4.5" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="26 425" stroke-linecap="round" opacity=".8"/>
       <rect x="11" y="11" width="78" height="131" rx="3" fill="none" stroke="url(#${u}au)" stroke-width=".7" opacity=".6"/>
       ${[[11, 11], [89, 11], [11, 142], [89, 142]].map(([x, y], i) => `<path d="M${x} ${y - 5} L${x + 5} ${y} L${x} ${y + 5} L${x - 5} ${y}Z" fill="url(#${u}pf${i % 2 ? '2' : ''})" stroke="#05020c" stroke-width="1.2"/><path class="cb-twk" style="animation-delay:-${i * .8}s" d="${cbStar(x - 1, y - 1.2, 2.2, .45, 4, 0)}" fill="#fff"/>`).join('')}
-      ${cbGloss()}`; }}
+      ${cbGloss()}`; }},
+  /* 10.12.: It That Remembers (Ommathras Auge, Phase 4): unruhig, schaut oft ruckartig in andere Richtungen (Blickspruenge + Zucken wie TW Phase 4).
+     Freischaltung: Achievement fin_abyssal (cardback_ui.js). Klein (<= 44 px, Container-Abfrage): ruhigere, kleinere Blickspruenge, kein Zucken, kein Staub. */
+  omma:{name:'It That Remembers', glow:'#e6c860', edge:'#1e0c18',
+    svg:u => { const C = [50, 74], h = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }, f = v => v.toFixed(2);
+      const ring = (n, r0, r1, sx, sy, j) => { let d = ''; for(let i = 0; i < n; i++){ const a = i / n * Math.PI * 2, a2 = (i + .5) / n * Math.PI * 2, q1 = r0 + h(i + j) * 2.4, q2 = r1 + h(i + j + 9) * 5;
+        d += (i ? 'L' : 'M') + f(C[0] + Math.cos(a) * q1 * sx) + ' ' + f(C[1] + Math.sin(a) * q1 * sy) + 'L' + f(C[0] + Math.cos(a2) * q2 * sx) + ' ' + f(C[1] + Math.sin(a2) * q2 * sy); } return d + 'Z'; };
+      const blob = (n, r, nz, nt) => { let d = ''; for(let i = 0; i < n; i++){ const a = i / n * Math.PI * 2, rr = r + (h(i * 1.7 + nt) - .5) * nz - (i % 9 === 4 ? nz * .9 : 0); d += (i ? 'L' : 'M') + f(C[0] + Math.cos(a) * rr) + ' ' + f(C[1] + Math.sin(a) * rr); } return d + 'Z'; };
+      const hole = (() => { let d = ''; for(let i = 0; i < 30; i++){ const a = i / 30 * Math.PI * 2, rr = 1 + (h(i + 40) - .5) * .07; d += (i ? 'L' : 'M') + f(C[0] + Math.cos(a) * 22.5 * rr) + ' ' + f(C[1] + Math.sin(a) * 20 * rr); } return d + 'Z'; })();
+      const teeth = Array.from({length:14}, (_, i) => { const a = i / 14 * Math.PI * 2 + .1, x = C[0] + Math.cos(a) * 22.6, y = C[1] + Math.sin(a) * 20.1, nx = -Math.cos(a), ny = -Math.sin(a), L = 3 + h(i + 30) * 2.6, w = 1.5;
+        return `<path d="M${f(x - ny * w)} ${f(y + nx * w)}L${f(x + nx * L)} ${f(y + ny * L)}L${f(x + ny * w)} ${f(y - nx * w)}Z" fill="#b8ac94" stroke="#07040a" stroke-width=".55" stroke-linejoin="round"/>`; }).join('');
+      const fib = Array.from({length:18}, (_, i) => { const a = i / 18 * Math.PI * 2, r0 = 7.4, r1 = 14 - (i % 3) * 1.4;
+        return `M${f(C[0] + Math.cos(a) * r0)} ${f(C[1] + Math.sin(a) * r0)}Q${f(C[0] + Math.cos(a + .35) * (r0 + r1) / 2)} ${f(C[1] + Math.sin(a + .35) * (r0 + r1) / 2)} ${f(C[0] + Math.cos(a + .5) * r1)} ${f(C[1] + Math.sin(a + .5) * r1)}`; }).join('');
+      const cr = [[.3, 6], [1.6, 5], [2.7, 7], [3.9, 4.5], [5.1, 6]].map(([a, L]) => { let p = `M${f(C[0] + Math.cos(a) * 7)} ${f(C[1] + Math.sin(a) * 7)}`, r = 7; for(let k = 0; k < 3; k++){ r += L / 3; const b = a + (k % 2 ? .14 : -.12); p += `L${f(C[0] + Math.cos(b) * r)} ${f(C[1] + Math.sin(b) * r)}`; } return p; }).join('');
+      const veins = ['M24 58 C18 50 20 40 12 34', 'M76 58 C84 48 80 40 89 30', 'M26 94 C18 102 22 112 13 120', 'M74 94 C82 104 78 114 88 122', 'M50 42 C47 34 53 30 50 22'];
+      const R = {cx:50, cy:124, r:7.2};
+      const notches = Array.from({length:8}, (_, i) => { const a = (-90 + i * 45) * Math.PI / 180, x = R.cx + Math.cos(a) * R.r, y = R.cy + Math.sin(a) * R.r, lit = [0, 2, 3, 5, 6].includes(i), tq = i === 3 || i === 6;
+        const tr = `transform="rotate(${i * 45} ${f(x)} ${f(y)})"`, col = tq ? '#6ae8e0' : '#f0d070';
+        return `<g ${tr}><rect x="${f(x - 1.4)}" y="${f(y - 1.9)}" width="2.8" height="3.8" rx=".5" fill="${lit ? col : '#2a2030'}" stroke="#07040a" stroke-width=".6"/>${lit ? `<rect class="cb-rune" style="animation-delay:-${(i * .53).toFixed(2)}s" x="${f(x - 2.4)}" y="${f(y - 2.9)}" width="4.8" height="5.8" rx="1.4" fill="${col}" fill-opacity=".38"/>` : ''}</g>`; }).join('');
+      return `<defs>${cbBase(u, '#4a1a44', '#07030a', true)}
+      <radialGradient id="${u}rim" cx=".5" cy=".42" r=".6"><stop offset="0" stop-color="#7a2e4e"/><stop offset=".6" stop-color="#3a1428"/><stop offset="1" stop-color="#0a060c"/></radialGradient>
+      <radialGradient id="${u}ir" cx=".46" cy=".44" r=".55"><stop offset="0" stop-color="#fff4c0"/><stop offset=".36" stop-color="#f2d468"/><stop offset=".74" stop-color="#b8902e"/><stop offset="1" stop-color="#3a2a0c"/></radialGradient>
+      <radialGradient id="${u}pu" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#000"/><stop offset=".75" stop-color="#050308"/><stop offset="1" stop-color="#2a1834"/></radialGradient>
+      <radialGradient id="${u}gw" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#ffd860" stop-opacity=".7"/><stop offset="1" stop-color="#ffd860" stop-opacity="0"/></radialGradient>
+      <radialGradient id="${u}au" cx=".5" cy=".5" r=".5"><stop offset=".5" stop-color="#7a2a52" stop-opacity=".55"/><stop offset="1" stop-color="#7a2a52" stop-opacity="0"/></radialGradient>
+      <linearGradient id="${u}tn" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a3456"/><stop offset="1" stop-color="#26142a"/></linearGradient>
+      <clipPath id="${u}h"><path d="${hole}"/></clipPath>
+      ${cbFrame(u, '#5a4a3c', '#d8ccb0', '#050307')}
+      <g clip-path="url(#${u}in)">
+        <circle class="cb-pulse" cx="50" cy="74" r="44" fill="url(#${u}au)"/>
+        ${veins.map((d, i) => `<path d="${d}" fill="none" stroke="#07040a" stroke-width="2.4" stroke-linecap="round"/><path class="cb-rune" style="animation-delay:-${(i * .7).toFixed(1)}s;animation-duration:3.4s" d="${d}" fill="none" stroke="#9a3450" stroke-width="1" stroke-linecap="round"/>`).join('')}
+        ${[[9, 150, 1], [91, 150, -1]].map(([x, y, s], i) => `<g class="cb-sway${i ? '2' : ''}"><path d="M${x} ${y} C${x - s * 2} ${y - 22} ${x + s * 10} ${y - 30} ${x + s * 4} ${y - 44} C${x + s * 1} ${y - 50} ${x + s * 7} ${y - 54} ${x + s * 9} ${y - 50} C${x + s * 6} ${y - 46} ${x + s * 13} ${y - 34} ${x + s * 7} ${y} Z" fill="url(#${u}tn)" stroke="#07040a" stroke-width="1.3" stroke-linejoin="round"/><path d="M${x + s * 2.5} ${y - 6} C${x + s * 2} ${y - 22} ${x + s * 9} ${y - 30} ${x + s * 5} ${y - 42}" fill="none" stroke="#a07aa8" stroke-width=".7" opacity=".5"/></g>`).join('')}
+        ${Array.from({length:10}, (_, i) => `<g transform="rotate(${(i * 36 + (i % 3) * 11).toFixed(1)} 50 74)"><circle class="cb-suck cbo-dust" style="animation-delay:-${(i * .41 % 3.6).toFixed(2)}s;animation-duration:${(3.2 + (i % 4) * .4).toFixed(2)}s" cx="50" cy="74" r="${i % 3 ? .9 : 1.3}" fill="${i % 3 ? '#ffe08a' : '#fff4c8'}"/></g>`).join('')}
+      </g>
+      <g class="cbo-rim"><path d="${ring(22, 25.5, 30, 1.12, .98, 0)}" fill="url(#${u}rim)" stroke="#07040a" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="${ring(22, 25.5, 30, 1.12, .98, 0)}" fill="none" stroke="#7a3a52" stroke-width=".6" opacity=".6" transform="translate(5 7.4) scale(.9)"/></g>
+      <path d="${hole}" fill="#050307" stroke="#3a1e2a" stroke-width="3.2"/>
+      <g clip-path="url(#${u}h)">
+        <circle class="cb-pulse cbo-glow" cx="50" cy="74" r="21" fill="url(#${u}gw)"/>
+        <g class="cbo-look"><g class="cbo-tw">
+          <path d="${blob(36, 15, 1.6, 0)}" fill="url(#${u}ir)" stroke="#07040a" stroke-width="1"/>
+          <path d="${fib}" fill="none" stroke="#7a5a1c" stroke-width=".5" opacity=".6"/>
+          <path d="${cr}" fill="none" stroke="#020103" stroke-width=".55" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/>
+          <g class="cbo-pu"><path d="${blob(22, 6.6, 1.6, 3)}" fill="none" stroke="#5a3a6a" stroke-width="2.4" opacity=".5"/><path d="${blob(22, 6.4, 1.6, 3)}" fill="url(#${u}pu)" stroke="#07040a" stroke-width=".8" stroke-linejoin="round"/></g>
+        </g></g>
+        <circle cx="44.6" cy="68.6" r="1.6" fill="#fff8e8" opacity=".7"/><circle cx="54.5" cy="79" r=".6" fill="#fff8e8" opacity=".35"/>
+      </g>
+      ${teeth}
+      ${[[43, 92, 14, 0], [58, 91, 18, 1.3]].map(([x, y, L, d]) => `<path d="M${x - 1.1} ${y} Q${x - 1.5} ${y + L * .5} ${x - .8} ${y + L} Q${x} ${y + L + 2} ${x + .8} ${y + L} Q${x + .5} ${y + L * .5} ${x + 1.1} ${y}Z" fill="#030205" stroke="#2a1e30" stroke-width=".5"/><circle class="cbo-drop" style="animation-delay:-${d}s" cx="${x}" cy="${y + L + 1.6}" r="1.1" fill="#030205" stroke="#2a1e30" stroke-width=".4"/>`).join('')}
+      <circle cx="${R.cx}" cy="${R.cy}" r="${R.r}" fill="none" stroke="#07040a" stroke-width="4.6"/><circle cx="${R.cx}" cy="${R.cy}" r="${R.r}" fill="none" stroke="#2a2030" stroke-width="2.6"/>${notches}
+      <path d="M50 22.5 L53.4 28.5 L50 34.5 L46.6 28.5Z" fill="#d8ccb0" stroke="#07040a" stroke-width="1.1"/><circle cx="50" cy="28.5" r="1.3" fill="#e6c860" stroke="#07040a" stroke-width=".5"/>
+      <path d="M30 28.5 H42 M58 28.5 H70 M30 124 H39 M61 124 H70" stroke="#8a7a62" stroke-width="1" opacity=".7"/>
+      <rect x="11" y="11" width="78" height="131" rx="3" fill="none" stroke="#5aa8a4" stroke-width=".5" opacity=".35"/>
+      ${cbCorners('#d8ccb0', '#050307')}${cbGloss()}
+      <rect class="cb-frshim cbo-shim" x="7" y="7" width="86" height="139" rx="4.5" fill="none" stroke="#fff4d8" stroke-width="1.2" stroke-dasharray="20 431" stroke-linecap="round"/>`; }}
 };
 
 let cardBackId = (() => { try { const v = localStorage.getItem('abyssCardBack'); return v && CARD_BACKS[v] ? v : 'abyss'; } catch(e){ return 'abyss'; } })();
@@ -319,6 +373,21 @@ function cardBackEl(size, opt = {}){
 .cback .cb-drift{animation:cbDrift 14s ease-in-out infinite alternate}
 .cback .cb-sway2{transform-origin:50% 100%;animation:cbSway 6s ease-in-out infinite alternate}
 .cback .cb-sway{transform-origin:50% 100%;animation:cbSway 5s ease-in-out infinite alternate}
+.cback.cb-omma{container-type:inline-size}
+.cback .cbo-look{animation:cbOmLook 5.6s cubic-bezier(.15,.85,.3,1) infinite}
+.cback .cbo-tw{animation:cbOmTw 2.3s linear infinite}
+.cback .cbo-pu{animation:cbOmPu 3.7s ease-in-out infinite}
+.cback .cbo-rim{animation:cbOmRim 4.4s ease-in-out infinite}
+.cback .cbo-glow{animation-duration:2.1s}
+.cback .cbo-drop{animation:cbOmDrop 3.3s ease-in infinite;opacity:0}
+.cback .cbo-shim{animation-duration:11s}
+@container (max-width:44px){.cback .cbo-look{animation:cbOmLookS 8.4s cubic-bezier(.2,.8,.3,1) infinite}.cback .cbo-tw,.cback .cbo-rim{animation:none}.cback .cbo-dust{display:none}.cback .cbo-pu{animation-duration:6s}}
+@keyframes cbOmLook{0%,9%{transform:translate(0,0)}11%,22%{transform:translate(-6px,1.5px)}24%,31%{transform:translate(5.5px,-2px)}33%,40%{transform:translate(2px,3px)}42%,52%{transform:translate(-4.5px,-3px)}54%,60%{transform:translate(6px,1.5px)}62%,70%{transform:translate(-6px,-.5px)}72%,80%{transform:translate(0,-3.4px)}82%,90%{transform:translate(3.5px,1px)}92%,100%{transform:translate(0,0)}}
+@keyframes cbOmLookS{0%,20%{transform:translate(0,0)}23%,45%{transform:translate(-3.5px,1px)}48%,70%{transform:translate(3.5px,-1px)}73%,100%{transform:translate(0,0)}}
+@keyframes cbOmTw{0%,38%{transform:translate(0,0)}40%{transform:translate(1.2px,-.5px)}42%{transform:translate(-.9px,.6px)}44%,72%{transform:translate(0,0)}74%{transform:translate(-1.3px,-.6px)}76%{transform:translate(1px,.7px)}78%{transform:translate(-.6px,-.3px)}80%,100%{transform:translate(0,0)}}
+@keyframes cbOmPu{0%,100%{transform:scale(1)}28%{transform:scale(1.2)}33%{transform:scale(.78)}58%{transform:scale(.95)}80%{transform:scale(1.12)}}
+@keyframes cbOmRim{0%,100%{transform:scale(1)}50%{transform:scale(1.03)}}
+@keyframes cbOmDrop{0%{transform:translateY(0);opacity:0}15%{opacity:1}70%{opacity:.9}100%{transform:translateY(16px);opacity:0}}
 .cback.cb-still *,.pile.cbon.cbquiet .cback *{animation-play-state:paused!important}
 @keyframes cbPulse{0%,100%{opacity:.35}50%{opacity:.95}}
 @keyframes cbPulse2{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.04)}}
