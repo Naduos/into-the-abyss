@@ -93,7 +93,8 @@ function count(e, c, lost){
     const slot = (o, a, b) => { const x = (o[a] = o[a] || {}); const y = (x[b] = x[b] || [0, 0]); y[0] += v; y[1] = M.seq; };
     const T = (M.t[ph] = M.t[ph] || {}); slot(T, h, c.src);
     if(ph === 4) slot(M.w, h, c.src);
-    e.omDmg = e.omDmg || {}; e.omDmg[h] = (e.omDmg[h] || 0) + v; } }
+    e.omDmg = e.omDmg || {}; e.omDmg[h] = (e.omDmg[h] || 0) + v; }
+  try { if(ph === 1 && globalThis.omLiveWatch) globalThis.omLiveWatch(e); } catch(x){ console.error('omma live watch', x); } }
 let depth = 0, shAcc = 0;
 { const _sh = c3BossShield; c3BossShield = function(t){ const b = t && t.block || 0; const r = _sh.apply(this, arguments); try { if(t && t.key === KEY) shAcc += (t.block || 0) - b; } catch(x){} return r; }; }
 const wrap = fn => function(t, amount, cls){

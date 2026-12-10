@@ -111,6 +111,15 @@ function omPickWatched(e){
   return L.find(h => (m[h.id] || 0) === bv); }
 function omSetWatched(w){ for(const h of heroList()) if(h !== w && h.status && h.status.omWatched){ delete h.status.omWatched; if(!PREVIEW) updateUnit(h); }
   if(w && !w.dead && !(w.status.omWatched)){ w.status.omWatched = 1; if(!PREVIEW) updateUnit(w); } }
+/* 10.12. (Nutzer): Watched wechselt SOFORT waehrend der Heldenrunde auf den Helden mit dem meisten Schaden (omDmg, Gleichstand: bisheriger bleibt);
+   Absicht (Ziel/Vorschau) zieht mit. Aufruf aus ommathra_mem.js count(). Rein zustandsbasiert (kein rng) -> Koop-deterministisch. */
+globalThis.omLiveWatch = function(e){
+  if(PREVIEW || !e || e.dead || e.phase !== 1 || S.phase !== 'hero') return;
+  const w = omPickWatched(e), cur = living().find(h => h.status && h.status.omWatched);
+  if(!w || w === cur) return;
+  omSetWatched(w);
+  const it = e.intent; if(it && (it.omx === 'stare' || it.omx === 'blink')){ it.tgt = w.id; updateUnit(e); }
+  if(!fast()){ try { const p = ommaWatch(e, w, 'watched'); if(p && p.catch) p.catch(() => {}); } catch(x){} } };
 function omClearWatch(e){ delete e.status.omGaze; omSetWatched(null); }
 
 /* ---------------------------------------------------------------- Absicht: Ziele und Zaehler */

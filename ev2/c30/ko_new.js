@@ -114,7 +114,7 @@ DRUNK_OPTS.koGlove = [{id:'kP', name:'Power', text:'Gain Power'}, {id:'kG', name
 /* ---------- Werte je Variante (stats) ---------- */
 /* Unveraenderte Karten mit Sonderwerten (alter Mechanismus): nur ax-Zahlen je Variante */
 const KOV_OLD = {
-  ko_rope:    {N:{c3t:0}, U:{c3t:2}, F:{c3t:2}, FU:{c3t:3}, costF:1, costFU:1},   // Taunt-Dauer in Zuegen (normal 1 ueber das Feld taunt); Foil/FU kosten 1 (10.12. Nutzer)
+  ko_rope:    {N:{c3t:0}, U:{c3t:2}, F:{c3t:2}, FU:{c3t:3}},   // Taunt-Dauer in Zuegen (normal 1 ueber das Feld taunt); Kosten Foil/FU: siehe KOV (10.12.)
   ko_turtle:  {N:{c3m:6}, U:{c3m:6}, F:{c3m:9}, FU:{c3m:9}},
 };
 const KOV_KEEPCOST = new Set(['ko_turtle']);   // Foil macht diese Karte nie billiger
@@ -148,6 +148,7 @@ const KOV = {
   ko_lastresort:{N:{c3n:6, power:5}, U:{c3n:5, power:5, delayed:1}, F:{c3n:6, power:7}, FU:{c3n:5, power:7, delayed:1}},   // 10.12. (Nutzer): immer Might (alle Stile), Upgrade verliert 1 Max HP weniger
   ko_megaton:  {N:{c3m:2}, U:{c3m:3, c3d:1}, F:{c3m:3}, FU:{c3m:4, c3d:1}},
   ko_round1:   {N:{c3p:3, c3l:2}, U:{c3p:3, c3l:2}, F:{c3p:3, c3l:2}, FU:{c3p:3, c3l:2}},   // 10.12. (Nutzer): Foil nur 1 billiger, Max-HP-Verlust bleibt
+  ko_rope:    {N:{}, U:{}, F:{}, FU:{}, costF:1, costFU:1},   // 10.12. (Nutzer): Foil und Foil+Upgrade kosten 1 (nicht 0); Taunt-Dauer in KOV_OLD
 };
 const KOV_TOP = ['power', 'guard', 'heal', 'draw', 'fury', 'block', 'selfWeak'];
 const KOV_KEYS = {}; for(const k in KOV){ const S_ = new Set(); for(const v of ['N', 'U', 'F', 'FU']) for(const f in KOV[k][v]) S_.add(f); KOV_KEYS[k] = [...S_]; }
