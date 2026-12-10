@@ -76,7 +76,7 @@ html body #titleScreen.mm2 .ti-big::before{content:'Abyss';position:absolute;ins
 #titleScreen .mm2-hero .mm2-lean{transform-origin:50% 100%;transition:transform .7s cubic-bezier(.3,.7,.3,1)}
 #titleScreen .mm2-hero .sprite{transform-origin:50% 100%;animation:mm2HeroBreath 3.6s ease-in-out infinite;animation-delay:var(--mm2d,0s)}
 @keyframes mm2HeroBreath{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-1.5px) scale(1.006,1.016)}}
-#titleScreen.mm2-look .mm2-hero .mm2-lean{transform:translateX(7px) rotate(4.5deg)}
+
 @media (prefers-reduced-motion: reduce){
   html body #titleScreen.mm2 .ti-big,html body #titleScreen.mm2 .ti-big::before,#titleScreen .mm2-hero .sprite,#mm2Badge .mm2-back .cback{animation:none!important}
   #titleScreen .mm2-hero .mm2-lean{transition:none}

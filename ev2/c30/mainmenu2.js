@@ -222,8 +222,11 @@ function mm2HeroPool(){
 }
 tiHeroes = function(){
   const st = $('#tiStage'); if(!st) return;
-  const all = mm2HeroPool(), fresh = all.filter(k => !MM2L.prevHeroes.includes(k)), pool = fresh.length >= 4 ? fresh : all, pickd = [];
-  while(pickd.length < 4 && pickd.length < pool.length){ const k = pool[Math.floor(Math.random() * pool.length)]; if(!pickd.includes(k)) pickd.push(k); }
+  /* 10.12.: die 4 Helden werden nur einmal pro Spielstart ausgelost und bleiben dann gleich */
+  let pickd = MM2L.fixHeroes;
+  if(!pickd || !pickd.length){ const all = mm2HeroPool(); pickd = [];
+    while(pickd.length < 4 && pickd.length < all.length){ const k = all[Math.floor(Math.random() * all.length)]; if(!pickd.includes(k)) pickd.push(k); }
+    MM2L.fixHeroes = pickd.slice(); }
   MM2L.prevHeroes = pickd.slice();
   st.innerHTML = ''; const T = [];
   pickd.forEach((k, i) => {
@@ -249,5 +252,5 @@ function mm2Look(){
   t.addEventListener('pointerover', on); t.addEventListener('pointerout', off);
   t.addEventListener('click', () => t.classList.remove('mm2-look'), true);
 }
-{ const _ap = mm2Apply; mm2Apply = function(){ _ap.apply(this, arguments); try { mm2Look(); } catch(e){} mm2Live(); }; }
+{ const _ap = mm2Apply; mm2Apply = function(){ _ap.apply(this, arguments); mm2Live(); }; }   // 10.12.: kein Neigen zur Grube mehr beim Hover (mm2Look ausgehaengt)
 mm2Live();
