@@ -154,9 +154,9 @@ async def main():
           e.m2dot = [{n:5, left:3, by:'knight', pct:0}]; m2DotStatus(e); e.m2bb = {pct:3, ticks:1, by:'knight'}; e.status.benedBurn = 3; e.m2scT = 2; e.status.scorch = 1; e.status.omUnraveling = 2; e.dotBy = {poison:{knight:4}};
           const before = Object.keys(e.status).join(','); await tPush(75); await sleep(800);
           return {before, after:Object.keys(e.status).join(','), m2dot:e.m2dot.length, bb:!!e.m2bb, dotBy:JSON.stringify(e.dotBy), sc:e.m2scT}; })()""")
-        GONE = ['poison','burn','weak','vulnerable','dream','brittle','ice','bleed','radiance','scorch']
-        chk('Phasenwechsel (Ommathra): Zeitverfall-Debuffs weg (Poison, Burn, Bleed, Radiant, Scorch, Weak, Vuln, Ice, Dream, Brittle), kampflange (Mark, Benediction) und Boss-Mechanik bleiben',
-            not any(k in r['after'].split(',') for k in GONE) and all(k in r['after'].split(',') for k in ['omUnraveling', 'mark', 'benedBurn']) and r['m2dot'] == 0 and r['bb'] and r['dotBy'] == '{}' and r['sc'] == 0, r)
+        GONE = ['poison','burn','weak','vulnerable','ice','bleed','radiance','scorch']   # Dream/Brittle bleiben seit 3298fd7 (kein Zeitverfall bzw. kampflang)
+        chk('Phasenwechsel (Ommathra): Zeitverfall-Debuffs weg (Poison, Burn, Bleed, Radiant, Scorch, Weak, Vuln, Ice), kampflange (Mark, Dream, Brittle, Benediction) und Boss-Mechanik bleiben',
+            not any(k in r['after'].split(',') for k in GONE) and all(k in r['after'].split(',') for k in ['omUnraveling', 'mark', 'benedBurn', 'dream', 'brittle']) and r['m2dot'] == 0 and r['bb'] and r['dotBy'] == '{}' and r['sc'] == 0, r)
         r = await E("""(async()=>{ const e = tB(); const before = JSON.stringify(e.mem.t); S.dotTick = true; S.actor = S.heroes.knight; loseHP(e, 0, 'poison-f'); S.dotTick = false; S.actor = null; return {poison:e.status.poison || 0, burn:e.status.burn || 0}; })()""")
         chk('Nach dem Reset keine DoT-Stapel mehr (keine Ticks im Fenster)', r['poison'] == 0 and r['burn'] == 0, r)
         r = await E("(()=>{ tRst(); tB().phase = 2; const e = tB(); const it = e.ai ? null : null; return 0; })()")
@@ -254,7 +254,7 @@ async def main():
                     chk('Boss %s: keine HP-Locks/Phasen, nichts zu reinigen (n/a)' % bio, True); await bb.close(); continue
                 r = await pgb.evaluate(MIX); r2 = None
                 out[bio] = r
-                GONE = ['poison','burn','weak','vulnerable','dream','brittle','ice','bleed','radiance','scorch']; KEEP = ['mark', 'celForsaken', 'condemned', 'benedBurn']
+                GONE = ['poison','burn','weak','vulnerable','ice','bleed','radiance','scorch']   # Dream/Brittle bleiben seit 3298fd7 (kein Zeitverfall bzw. kampflang); KEEP = ['mark', 'celForsaken', 'condemned', 'benedBurn']
                 a = r['after'].split(',')
                 chk('Boss %s (%s) Phase %s: Zeitverfall-Debuffs weg, kampflange bleiben' % (bio, r['key'], r['ph']), r['ph'] >= 2 or r['ph'] == 1, r['after'])
                 chk('  %s: entfernt/bleibt wie Tabelle' % bio, not any(k in a for k in GONE) and all(k in a for k in KEEP) and r['m2dot'] == 0, {'before': r['before'], 'after': r['after']})
