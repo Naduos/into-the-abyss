@@ -339,48 +339,62 @@ const BVBG = (() => {
       ${gear(120, 700, 70, 10, '#5a3a24')}${gear(560, 726, 56, 9, '#4a2e1e')}
       ${ev2Motes(R, 22, '#ffc870', 0, 1280, 200, 660)}`); };
 
-  /* ===== Raum 40: vorne das Sanctum warm im Licht, dahinter die graue Tiefe; tief unten oeffnet sich Ommathras Auge ===== */
+  /* ===== Raum 40: das Sanctum-Tor in einem letzten Mauerstueck, rechts franst die Mauer aus und bricht ab; dahinter nur Void
+     (violett-schwarze Verlaeufe, drei Ebenen feiner treibender Staub-/Lichtpartikel fuer Tiefe) ===== */
   o.fin = () => { const R = evRand(916);
-    let deb = ''; const bits = ['M0 0 L22 -6 L28 8 L6 16Z', 'M0 0 L16 -12 L26 4 L8 18Z', 'M0 0 L20 -4 L18 18 L-4 14Z'];
-    for(let i = 0; i < 12; i++) deb += `<path class="bv-deb" d="${bits[i % 3]}" transform="translate(${f0(600 + R() * 660)} ${f0(90 + R() * 440)}) scale(${f1(.5 + R() * .9)})" fill="${['#5a5668', '#4a4658', '#3a3648'][i % 3]}" stroke="${K}" stroke-width="2.2" stroke-linejoin="round" style="animation-delay:-${f1(R() * 8)}s"/>`;
-    /* graue Felssaeulen, die in die Tiefe abfallen (3 Ebenen, hinten heller und dunstiger) */
-    const col = (x, w, top, c, cl, op) => `<g opacity="${op}"><path d="M${x} 760 V${top + 14} L${x + w * .2} ${top} L${x + w * .7} ${top + 6} L${x + w} ${top + 20} V760Z" fill="${c}" stroke="${K}" stroke-width="4" stroke-linejoin="round"/><path d="M${x} ${top + 14} L${x + w * .2} ${top} L${x + w * .7} ${top + 6} L${x + w} ${top + 20}" stroke="${cl}" stroke-width="4" fill="none" stroke-linejoin="round"/><path d="M${f0(x + w * .7)} ${top + 30} V760" stroke="${K}" stroke-width="3" opacity=".25"/></g>`;
-    const colL = []; [[[560, 80, 240], [700, 60, 300], [1000, 70, 210], [1120, 90, 260], [1230, 70, 200]], [[640, 70, 380], [1060, 90, 330], [1190, 100, 360]], [[1100, 130, 440], [1220, 80, 470]]].forEach((L, j) => {
-      colL[j] = L.map(([x, w, t]) => col(x, w, t, ['#5a5668', '#46424f', '#2e2a3a'][j], ['#8a869a', '#6e6a80', '#57536a'][j], [.45, .7, 1][j])).join('') + `<rect y="${[300, 380, 470][j]}" width="1280" height="420" fill="url(#bxGrey)" opacity="${[.5, .45, .3][j]}"/>`; });
-    const lamp = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="74" fill="url(#bxLampG)"/><g class="bv-lant"><path d="M0 -52 V-30" stroke="${K}" stroke-width="4"/><path d="M-16 -30 H16 L13 12 Q0 20 -13 12Z" fill="url(#bxLamp)" stroke="${K}" stroke-width="3.4" stroke-linejoin="round"/><path d="M-19 -30 H19 L13 -39 H-13Z M-12 12 H12 L8 20 H-8Z" fill="#4a3060" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -24 V6 M6 -24 V6" stroke="#b07a2a" stroke-width="1.6" opacity=".6"/><circle cy="-8" r="6.4" fill="#fffbe8"/></g></g>`;
-    const EX = 960, EY = 578, ES = .4;   /* Auge klein, weit hinten, gedaempft, Iris auf die Lidoeffnung geclippt */
-    const defs = lin('bxV', [[0, '#0c0a14'], [.45, '#24202e'], [.75, '#4a4654'], [1, '#2a2632']]) + lin('bxGrey', [[0, '#a8a4b4', 0], [.5, '#a8a4b4', .35], [1, '#a8a4b4', .1]])
-      + rad('bxIris', [[0, '#fff2b0'], [.45, '#ffc23a'], [.85, '#b06a10'], [1, '#5a2a08']]) + rad('bxAura', [[0, '#ffcf5a', .4], [.35, '#8a4ab0', .22], [1, '#1a0a2a', 0]])
-      + lin('bxBody', [[0, '#3a2450'], [1, '#120818']]) + lin('bxStone', [[0, '#62498a'], [1, '#2e1e48']]) + rad('bxIn', [[0, '#fff8e0'], [.35, '#ffe08a'], [.75, '#ffb848'], [1, '#c8761c']], .5, .7, .7)
-      + rad('bxWarm', [[0, '#ffd880', .6], [.45, '#ffb050', .2], [1, '#ff9a3a', 0]]) + rad('bxLampG', [[0, '#ffe9a8', .55], [1, '#ffcf5a', 0]]) + lin('bxLamp', [[0, '#fff0a8'], [1, '#e0962a']])
-      + lin('bxLedge', [[0, '#5e4878'], [.25, '#3a2a52'], [1, '#160e24']]) + rad('bxFog', [[0, '#8a8698', .6], [1, '#8a8698', 0]]) + rad('bxPool', [[0, '#fff6c8'], [.6, '#ffcf5a'], [1, '#c88a2a']])
-      + `<clipPath id="bxLidC"><path d="M${EX - 230} ${EY - 4} Q${EX} ${EY - 110} ${EX + 230} ${EY - 4} Q${EX} ${EY + 80} ${EX - 230} ${EY - 4}Z"/></clipPath>`;
+    const mix = (a, b, t) => '#' + [1, 3, 5].map(i => Math.round(parseInt(a.substr(i, 2), 16) * (1 - t) + parseInt(b.substr(i, 2), 16) * t).toString(16).padStart(2, '0')).join('');
+    /* Void-Partikel: --dx/--dy Driftweg, --o0/--o1 Helligkeit (nur transform/opacity) */
+    const dust = (n, x0, x1, y0, y1, r0, r1, cols, o0, o1, dur, dx, dy, glow) => { let s = '';
+      for(let i = 0; i < n; i++){ const x = x0 + R() * (x1 - x0), y = y0 + R() * (y1 - y0), r = r0 + R() * (r1 - r0), c = cols[i % cols.length], a = o0 + R() * (o1 - o0);
+        const st = `--dx:${f0(dx[0] + R() * (dx[1] - dx[0]))}px;--dy:${f0(dy[0] + R() * (dy[1] - dy[0]))}px;--o0:${(a * .35).toFixed(2)};--o1:${a.toFixed(2)};animation-duration:${f1(dur[0] + R() * (dur[1] - dur[0]))}s;animation-delay:-${f1(R() * 30)}s`;
+        s += glow ? `<g class="bv-vd" style="${st}"><circle cx="${f0(x)}" cy="${f0(y)}" r="${f1(r * 3.2)}" fill="url(#bxDot${i % cols.length})"/><circle cx="${f0(x)}" cy="${f0(y)}" r="${f1(r)}" fill="${c}"/></g>`
+                  : `<circle class="bv-vd" cx="${f0(x)}" cy="${f0(y)}" r="${f1(r)}" fill="${c}" style="${st}"/>`; } return s; };
+    /* Mauer: Steinlagen von unten nach oben; das rechte Ende jeder Lage bricht unregelmaessig ab (oben frueher als unten) */
+    const CH = 38, edge = []; let wall = '', loose = '';
+    const ENDS = [604, 586, 548, 522, 504, 474, 458, 440, 418, 396, 366, 322, 262, 160];
+    for(let i = 0; i < 14; i++){ const y = 590 - (i + 1) * CH, E = ENDS[i] + (R() - .5) * 30, xs = -30; edge.push([E, y]);
+      let x = xs - (i % 2) * 42;
+      while(x < E){ const w = 74 + R() * 16, x2 = Math.min(x + w, E), last = x + w >= E, d = Math.hypot((x + x2) / 2 - 210, y - 380) / 520, c = mix('#5e4884', '#1c1230', Math.min(1, d * .9 + R() * .08));
+        const q = last ? [x2 - 6 - R() * 10, x2, y + 8 + R() * 8, x2 - 10 - R() * 8, y + CH * .55, x2 - 2] : null;
+        const p = last ? `M${f0(x)} ${y} H${f0(q[0])} L${f0(q[1])} ${f0(q[2])} L${f0(q[3])} ${f0(q[4])} L${f0(q[5])} ${y + CH} H${f0(x)}Z` : `M${f0(x)} ${y} H${f0(x2)} V${y + CH} H${f0(x)}Z`;
+        wall += `<path d="${p}" fill="${c}" stroke="${K}" stroke-width="3.6" stroke-linejoin="round"/>`;
+        /* Bruchkante: kaltes violettes Randlicht aus dem Void */
+        if(last) wall += `<path d="M${f0(q[0] - 2)} ${y + 3} L${f0(q[1] - 3)} ${f0(q[2])} L${f0(q[3] - 2)} ${f0(q[4])} L${f0(q[5] - 4)} ${y + CH - 3}" stroke="#a88ae0" stroke-width="2.2" fill="none" opacity=".5" stroke-linecap="round" stroke-linejoin="round"/>`;
+        if(x2 - x > 30) wall += `<path d="M${f0(x + 6)} ${y + 5} H${f0(x2 - 10)}" stroke="${mix('#9a84c0', '#3a2a52', Math.min(1, d))}" stroke-width="2.2" opacity=".5" stroke-linecap="round"/>`;
+        x = x2; }
+    }
+    /* lose Steine, die sich von der Bruchkante loesen und ins Nichts treiben (je weiter weg, desto kleiner und dunkler) */
+    const hidden = (x, y) => (x > 240 && x < 1040 && y > 128 && y < 280) || (x > 392 && x < 888 && y > 280 && y < 516);
+    for(let j = 0, tries = 0; j < 14 && tries < 400; tries++){ const ei = Math.floor(R() * 14), [E, y] = edge[ei], k = R(), x = E + 20 + k * 260, yy = y + (R() - .5) * 50 + k * 30, sc = 1 - k * .6, w = 30 + R() * 30, h = 18 + R() * 14;
+      if(hidden(x, yy) || hidden(x + w * sc, yy + h * sc) || yy > 690) continue; j++; const ro = f0((R() - .5) * 50);
+      loose += `<g class="bv-deb" style="animation-delay:-${f1(R() * 9)}s;animation-duration:${f1(8 + R() * 6)}s"><path d="M0 0 L${f0(w)} ${f0(-3 + R() * 6)} L${f0(w - 3)} ${f0(h)} L${f0(2 + R() * 6)} ${f0(h - 2)}Z" transform="translate(${f0(x)} ${f0(yy)}) rotate(${ro}) scale(${(sc).toFixed(2)})" fill="${mix('#4a3670', '#1a1030', k)}" stroke="${K}" stroke-width="3" stroke-linejoin="round" opacity="${(1 - k * .5).toFixed(2)}"/><path d="M4 3 L${f0(w - 5)} 3" transform="translate(${f0(x)} ${f0(yy)}) rotate(${ro}) scale(${(sc).toFixed(2)})" stroke="#a88ae0" stroke-width="2.4" stroke-linecap="round" opacity="${(.45 - k * .3).toFixed(2)}"/></g>`; }
+    const lamp = (x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})"><circle r="74" fill="url(#bxLampG)"/><path d="M-22 -52 H8" stroke="${K}" stroke-width="6" stroke-linecap="round"/><path d="M-20 -60 V-44" stroke="${K}" stroke-width="5" stroke-linecap="round"/><g class="bv-lant"><path d="M0 -52 V-30" stroke="${K}" stroke-width="4"/><path d="M-16 -30 H16 L13 12 Q0 20 -13 12Z" fill="url(#bxLamp)" stroke="${K}" stroke-width="3.4" stroke-linejoin="round"/><path d="M-19 -30 H19 L13 -39 H-13Z M-12 12 H12 L8 20 H-8Z" fill="#4a3060" stroke="${K}" stroke-width="3" stroke-linejoin="round"/><path d="M-6 -24 V6 M6 -24 V6" stroke="#b07a2a" stroke-width="1.6" opacity=".6"/><circle cy="-8" r="6.4" fill="#fffbe8"/></g></g>`;
+    const dotCols = ['#d8c8ff', '#b89aff', '#ffe2a8'];
+    const defs = rad('bxV', [[0, '#1e1030'], [.45, '#120a1e'], [1, '#040208']], .62, .5, .75)
+      + rad('bxNeb', [[0, '#5a2a8a', .55], [.5, '#3a1a5e', .2], [1, '#1a0a2a', 0]]) + rad('bxNeb2', [[0, '#2a1a5a', .5], [1, '#0a0614', 0]]) + rad('bxDeep', [[0, '#000', 0], [.6, '#000', 0], [1, '#000', .75]], .6, .5, .7)
+      + dotCols.map((c, i) => rad('bxDot' + i, [[0, c, .45], [1, c, 0]])).join('')
+      + lin('bxStone', [[0, '#62498a'], [1, '#2e1e48']]) + rad('bxIn', [[0, '#fff8e0'], [.35, '#ffe08a'], [.75, '#ffb848'], [1, '#c8761c']], .5, .7, .7)
+      + rad('bxWarm', [[0, '#ffd880', .55], [.45, '#ffb050', .16], [1, '#ff9a3a', 0]]) + rad('bxLampG', [[0, '#ffe9a8', .55], [1, '#ffcf5a', 0]]) + lin('bxLamp', [[0, '#fff0a8'], [1, '#e0962a']])
+      + lin('bxLedge', [[0, '#5e4878'], [.25, '#3a2a52'], [1, '#160e24']]) + rad('bxPool', [[0, '#fff6c8'], [.6, '#ffcf5a'], [1, '#c88a2a']]);
     return ev2Svg(defs, `<rect width="1280" height="720" fill="url(#bxV)"/>
-      ${colL[0]}
-      <!-- Ommathras Auge weit hinten zwischen den Saeulen, klein und gedaempft -->
-      <g transform="translate(${EX} ${EY}) scale(${ES}) translate(${-EX} ${-EY})" opacity=".42">
-      <ellipse cx="${EX}" cy="${EY}" rx="460" ry="220" fill="url(#bxAura)" opacity=".6"/>
-      <g>
-        <path d="M${EX - 300} ${EY} Q${EX} ${EY - 190} ${EX + 300} ${EY} Q${EX} ${EY + 170} ${EX - 300} ${EY}Z" fill="url(#bxBody)" stroke="${K}" stroke-width="6"/>
-        <path d="M${EX - 230} ${EY - 4} Q${EX} ${EY - 110} ${EX + 230} ${EY - 4} Q${EX} ${EY + 80} ${EX - 230} ${EY - 4}Z" fill="#14060e" stroke="${K}" stroke-width="5"/>
-        <g clip-path="url(#bxLidC)"><ellipse cx="${EX}" cy="${EY - 6}" rx="68" ry="62" fill="url(#bxIris)" stroke="#5a2a08" stroke-width="4"/>
-          ${Array.from({length:18}, (_, i) => { const a = i / 18 * Math.PI * 2; return `<path d="M${f0(EX + Math.cos(a) * 20)} ${f0(EY - 6 + Math.sin(a) * 18)} L${f0(EX + Math.cos(a) * 60)} ${f0(EY - 6 + Math.sin(a) * 54)}" stroke="#a8641a" stroke-width="2" opacity=".5"/>`; }).join('')}
-          <path class="bv-slit" d="M${EX} ${EY - 60} Q${EX + 14} ${EY - 6} ${EX} ${EY + 50} Q${EX - 14} ${EY - 6} ${EX} ${EY - 60}Z" fill="#0a0408"/>
-          <circle cx="${EX - 22}" cy="${EY - 30}" r="5" fill="#fff" opacity=".35"/></g>
-        <path d="M${EX - 230} ${EY - 4} Q${EX} ${EY - 110} ${EX + 230} ${EY - 4} Q${EX} ${EY - 52} ${EX - 230} ${EY - 4}Z" fill="#2a1a3a" stroke="${K}" stroke-width="5"/>
-        <path d="M${EX - 200} ${EY - 24} Q${EX} ${EY - 92} ${EX + 200} ${EY - 24}" stroke="#4a3462" stroke-width="3" fill="none" opacity=".7"/>
-        ${[[-150, -96], [-60, -118], [40, -118], [130, -100]].map(([dx, dy]) => `<path d="M${EX + dx - 9} ${EY + dy + 22} Q${EX + dx + (dx < 0 ? -10 : 10)} ${EY + dy - 2} ${EX + dx + (dx < 0 ? -4 : 4)} ${EY + dy - 14} Q${EX + dx + (dx < 0 ? 6 : -6)} ${EY + dy + 6} ${EX + dx + 9} ${EY + dy + 22}Z" fill="#cfc2a6" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/>`).join('')}
-        ${[-1, 1].map(sg => `<path d="M${EX + sg * 290} ${EY + 10} Q${EX + sg * 360} ${EY - 40} ${EX + sg * 400} ${EY + 30} Q${EX + sg * 420} ${EY + 70} ${EX + sg * 390} ${EY + 90}" stroke="${K}" stroke-width="18" fill="none" stroke-linecap="round"/><path d="M${EX + sg * 290} ${EY + 10} Q${EX + sg * 360} ${EY - 40} ${EX + sg * 400} ${EY + 30} Q${EX + sg * 420} ${EY + 70} ${EX + sg * 390} ${EY + 90}" stroke="#2a1a3a" stroke-width="11" fill="none" stroke-linecap="round"/>`).join('')}
-      </g></g>
-      <ellipse cx="${EX}" cy="${EY + 36}" rx="260" ry="40" fill="url(#bxFog)"/><ellipse cx="${EX + 60}" cy="${EY + 6}" rx="150" ry="26" fill="url(#bxFog)" opacity=".7"/>
-      ${breath(EX, EY + 20, 110, 20, '#b8b0c8', .1)}
-      ${colL[1]}${colL[2]}${deb}
-      <!-- Sanctum vorne links -->
-      <ellipse cx="220" cy="520" rx="440" ry="320" fill="url(#bxWarm)"/>
-      <path d="M0 760 V556 Q160 534 330 546 Q470 556 540 590 Q574 610 566 650 L548 760Z" fill="url(#bxLedge)" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
+      <!-- Void: weiche violett-schwarze Schleier, sonst nichts -->
+      <ellipse class="bv-neb" cx="930" cy="300" rx="520" ry="260" fill="url(#bxNeb)" opacity=".7"/>
+      <ellipse class="bv-neb" cx="1120" cy="560" rx="380" ry="200" fill="url(#bxNeb2)" opacity=".8" style="animation-delay:-9s"/>
+      <ellipse class="bv-neb" cx="700" cy="620" rx="420" ry="160" fill="url(#bxNeb)" opacity=".35" style="animation-delay:-16s"/>
+      ${dust(70, 440, 1280, 40, 720, .5, 1, ['#8a7ab0', '#a898d0', '#6a5a90'], .25, .7, [26, 44], [-30, 30], [-36, -10])}
+      ${dust(34, 480, 1280, 60, 700, 1, 1.7, ['#c8b8f0', '#9a86d0', '#e0d0ff'], .35, .8, [18, 30], [-50, 40], [-60, -20])}
+      <rect width="1280" height="720" fill="url(#bxDeep)"/>
+      ${dust(9, 560, 1260, 120, 680, 1.6, 2.4, dotCols, .5, .9, [14, 22], [-70, 50], [-80, -30], 1)}
+      <!-- letzter Halt: Mauerstueck mit Tor, rechts ausgefranst -->
+      ${wall}
+      ${loose}
+      ${dust(14, 420, 760, 120, 600, .7, 1.4, ['#b8a0e0', '#8a74b8'], .4, .8, [10, 18], [40, 110], [-30, 20])}
+      <ellipse cx="220" cy="470" rx="420" ry="330" fill="url(#bxWarm)"/>
+      <path d="M0 760 V556 Q160 534 330 546 Q470 556 540 590 L574 606 L558 632 L570 660 L540 690 L552 718 L524 760Z" fill="url(#bxLedge)" stroke="${K}" stroke-width="6" stroke-linejoin="round"/>
       <path d="M16 560 Q170 540 330 552 Q460 562 530 594" stroke="#ffd880" stroke-width="4" fill="none" opacity=".4" stroke-linecap="round"/>
-      <path d="M540 600 L520 640 L536 680 M480 600 L470 650 M60 620 H140 M200 660 H300 M360 610 H420" stroke="${K}" stroke-width="3.4" fill="none" opacity=".45" stroke-linecap="round"/>
-      <path d="M520 700 l18 -8 l6 14Z M556 668 l12 -4 l2 10Z" fill="#3a2a52" stroke="${K}" stroke-width="2.4" stroke-linejoin="round"/>
+      <path d="M520 606 L506 646 L520 682 M470 600 L462 650 M60 620 H140 M200 660 H300 M360 610 H420" stroke="${K}" stroke-width="3.4" fill="none" opacity=".45" stroke-linecap="round"/>
+      <g class="bv-deb" style="animation-duration:11s"><path d="M592 640 l20 -6 l6 15 l-18 5Z" fill="#2e2244" stroke="${K}" stroke-width="2.6" stroke-linejoin="round"/></g>
+      <g class="bv-deb" style="animation-duration:13s;animation-delay:-5s"><path d="M606 700 l13 -3 l3 11 l-12 2Z" fill="#221a34" stroke="${K}" stroke-width="2.2" stroke-linejoin="round"/></g>
       <path d="M70 562 V320 Q70 196 210 186 Q350 196 350 320 V562Z" fill="url(#bxStone)" stroke="${K}" stroke-width="7"/>
       ${[[74, 360], [74, 440], [74, 520], [316, 360], [316, 440], [316, 520]].map(([x, y]) => `<path d="M${x} ${y} H${x + 30}" stroke="${K}" stroke-width="3" opacity=".45"/>`).join('')}
       <path d="M96 300 Q112 220 190 204 M120 214 L104 238 M300 214 L318 238" stroke="${K}" stroke-width="3" fill="none" opacity=".4"/>
@@ -391,7 +405,7 @@ const BVBG = (() => {
       <path d="M50 562 H370 V586 H50Z" fill="#4a3266" stroke="${K}" stroke-width="5"/><path d="M30 586 H390 V610 H30Z" fill="#3a2652" stroke="${K}" stroke-width="5"/><path d="M56 568 H364" stroke="#ffd880" stroke-width="2.4" opacity=".4"/>
       <path d="M108 562 L40 760 H460 L312 562Z" fill="#ffd880" opacity=".12"/>
       ${lamp(30, 456, .95)}${lamp(400, 470, .95)}
-      ${ev2Motes(R, 22, '#ffe9a8', 40, 520, 240, 640)}${ev2Motes(R, 14, '#c8c4d8', 620, 1280, 120, 600)}`); };
+      ${ev2Motes(R, 20, '#ffe9a8', 40, 480, 240, 640)}`); };
   return o;
 })();
 for(const k in BVBG) EVBG2['bv_' + k] = BVBG[k];
@@ -493,10 +507,12 @@ function finShowSanctum(){ return fin3Show(); }      // Bildschirm: c30/finsanct
 .evx-bossvote .evx-main h1{text-shadow:0 2px 14px rgba(0,0,0,.7)}
 .bv-fin .evx-bg svg .bv-deb{animation:bvDrift 9s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 .bv-fin .evx-bg svg .bv-lant{animation:bvFlick 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0}
-.bv-fin .evx-bg svg .bv-slit{animation:bvEye 7s ease-in-out 1.2s infinite;transform-box:fill-box;transform-origin:center}
+.bv-fin .evx-bg svg .bv-vd{animation:bvVoid 24s ease-in-out infinite alternate}
+.bv-fin .evx-bg svg .bv-neb{animation:bvNeb 22s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:center}
 .evx-bossvote .evx-bg svg .bv-breath{animation:bvBreath 5.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 @keyframes bvDrift{from{transform:translate(0,0) rotate(0)}to{transform:translate(10px,-14px) rotate(8deg)}}
 @keyframes bvFlick{0%,100%{opacity:1}45%{opacity:.82}60%{opacity:.95}}
-@keyframes bvEye{0%,70%,100%{transform:scaleX(1)}80%{transform:scaleX(.55)}90%{transform:scaleX(1.25)}}
+@keyframes bvVoid{0%{transform:translate(0,0);opacity:var(--o0)}50%{opacity:var(--o1)}100%{transform:translate(var(--dx),var(--dy));opacity:var(--o0)}}
+@keyframes bvNeb{from{transform:scale(1) translate(0,0);opacity:.55}to{transform:scale(1.08) translate(-18px,8px);opacity:.9}}
 @keyframes bvBreath{0%,100%{opacity:.05;transform:translateY(0) scale(.92)}50%{opacity:.22;transform:translateY(-10px) scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.evx-bossvote .evx-bg svg *{animation:none!important}}`; document.head.appendChild(st); }
