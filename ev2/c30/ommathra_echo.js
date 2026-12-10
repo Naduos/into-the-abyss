@@ -33,13 +33,13 @@ function withProxy(h, st, fn){                  // echtes stats()/cardDesc() mit
   try { return fn(); } finally { Object.assign(h, keep); } }
 const OKF = new Set(['cost', 'hits', 'repeats', 'imprintTimes', 'imprintCards', 'upgraded', 'dmg', 'dmgMin', 'dmgMax', 'hitsMin', 'hitsMax', 'aoe', 'random', 'block', 'blockAll', 'weak', 'weakAll', 'vuln', 'vulnAll',
   'poison', 'poisonAll', 'burn', 'burnAll', 'ice', 'iceAll', 'bleed', 'heal', 'healAll', 'thorns', 'selfDmg', 'buff', 'atkType', 'exhaust', 'banish', 'power', 'invis', 'draw', 'energy', 'drawAll', 'summon', 'depthGain', 'depthCost',
-  'allyDraw', 'crit', 'taunt', 'summonUp', 'mindStun', 'leechFlat', 'healSelf']);
+  'allyDraw', 'crit', '_gemD', '_gemDD', 'gemX2', 'gh', 'bonusRange', 'extra', 'leech', 'leechCap', 'initiate', 'critIf', 'gemFlex', 'taunt', 'summonUp', 'mindStun', 'leechFlat', 'healSelf']);
 const OKAX = new Set(['needT', 'toBack', 'retain']), OKKX = new Set(['bleed', 'taunt']);
 const BUFFS = {strength:'str', fortify:'fort'};  // Powers, die das Echo nutzt (Wirkung auf das Echo selbst)
 function badOf(c, d, s){
   if(typeof s.cost !== 'number' || d.unplayable || d.curse || d.status) return 'x';
   for(const f in s){ const v = s[f]; if(!v || OKF.has(f)) continue;
-    if(f === 'ax' || f === 'kx'){ for(const q in v) if(!(f === 'ax' ? OKAX : OKKX).has(q)) return f + '.' + q; continue; }
+    if(f === 'ax' || f === 'kx'){ for(const q in v) if(!(f === 'ax' ? OKAX : OKKX).has(q) && !(f === 'ax' && /^gem/.test(q))) return f + '.' + q; continue; }
     if(typeof v === 'object' && !Array.isArray(v) && !Object.keys(v).length) continue;
     return f; }
   if(d.cond && d.cond.length) return 'cond';
@@ -232,8 +232,8 @@ async function spawnOne(boss, h, k, o = {}){
   const pool = snapDeck(h).map((d, i) => ({...d, uid:E_UID(h, i)}));
   g.echo = {hid:h.id, spec, pool, pile:[], gone:[], depth:3, pr:-1, ib:0, snap:{gold:h.gold | 0, corr:h.corruption | 0}, lives:1};
   if(o.revive){ g.echo.lives = 0; }
-  const i = S.enemies.indexOf(boss), before = k % 2 === 0;
-  S.enemies.splice(before ? i : i + 1, 0, g);
+  const i = S.enemies.indexOf(boss), before = true;
+  S.enemies.splice(i, 0, g);
   if(!PREVIEW){ const el = buildUnit(g, false); el.classList.add('summoned', 'om-echo-unit'); if(before) boss.el.before(el); else boss.el.after(el);
     if(spec === 'tidecaller'){ const box = document.createElement('div'); box.className = 'servants omE-sv'; el.prepend(box); } }
   refill(g.echo); rollIntent(g); updateUnit(g);
@@ -257,7 +257,7 @@ async function revive(boss){
   if(!fallen.length) return false;
   // das Echo des Helden, das in dieser Phase den meisten Schaden bekam: einfach der erste noch lebende Held mit totem Echo
   const L = living().filter(h => fallen.some(e => e.echo.hid === h.id)); if(!L.length) return false;
-  const h = L[0], old = fallen.find(e => e.echo.hid === h.id); old.echo.gone2 = 1;
+  const old = fallen.slice().sort((a, b) => (b.echo.dmgTaken | 0) - (a.echo.dmgTaken | 0)).find(e => L.some(h => h.id === e.echo.hid)), h = S.heroes[old.echo.hid]; old.echo.gone2 = 1; 
   try { old.el && old.el.remove(); } catch(x){}
   S.enemies.splice(S.enemies.indexOf(old), 1);
   await spawnOne(boss, h, 0, {revive:true});
@@ -272,7 +272,7 @@ const ow = fn => function(t, amount){
     return fn.apply(this, args); }
   if(isE(t) && !t.dead){
     if(!solo() && t.echo.hid === a.id){ try { floatText(t, 'Immune', 'blk'); } catch(x){} return 0; }
-    OM.last = t;
+    OM.last = t; t.echo.dmgTaken = (t.echo.dmgTaken | 0) + Math.max(0, amount | 0);
     if(t.status && t.status.invis && amount > 0 && !S.dotTick){ const c = a._gxCard; const single = c && !c.aoe && !c.random && !['aoe', 'splash', 'pierce'].includes(c.atk || c.atkType); if(single) args[1] = Math.max(1, Math.floor(amount * .5)); } }
   else if(isB(t) && amount > 0 && echoOfHero(a.id)) args[1] = Math.max(1, R(amount * .25));
   return fn.apply(this, args); };
@@ -472,7 +472,7 @@ function bindHover(e){
   e.el.addEventListener('click', ev => { if(HV && HV.e === e) hoverClose(); else hoverOpen(e); }); }
 { const _uu = updateUnit;
   updateUnit = function(u){ const r = _uu.apply(this, arguments);
-    try { if(isE(u) && u.el && !PREVIEW){ bindHover(u); if(u.dead) hoverClose(); if(u.echo.spec === 'tidecaller') servantHud(u, u.el);
+    try { if(isE(u) && u.el && !PREVIEW){ bindHover(u); if(u.dead) hoverClose(); if(u.echo.spec === 'tidecaller'){ servantHud(u, u.el); if((u.status.depth | 0) !== (u.echo.depth | 0)){ if(u.echo.depth) u.status.depth = u.echo.depth; else delete u.status.depth; _uu.call(this, u); } }
         const ic = u.el.querySelector('.intent'); if(ic && u.intent && u.intent.omEcho) ic.classList.remove('hidden'); } } catch(x){}
     return r; }; }
 document.addEventListener('click', ev => { if(HV && !ev.target.closest('.om-echo-unit') && !ev.target.closest('#omEHover')) hoverClose(); });
