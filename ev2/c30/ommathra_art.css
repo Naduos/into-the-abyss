@@ -1,0 +1,12 @@
+/* 10.12. Ommathra (Paket 9): eigener, kalter Schimmer statt lila Boss-Glow (gilt in allen Phasen-Klassen), Text-Einblendung, Blackout, Echo-/Kristall-Idle */
+.unit.unit.boss .sprite:has(> svg.om-svg),.unit.unit.boss.phase2 .sprite:has(> svg.om-svg),.unit.unit.boss.phase3 .sprite:has(> svg.om-svg),.unit.om-unit .sprite{filter:drop-shadow(0 0 9px rgba(120,104,150,.32))!important}
+.unit.unit.boss .sprite:has(> svg.om-p4){filter:drop-shadow(0 0 12px rgba(90,40,70,.4))!important}
+.unit .sprite:has(> svg.om-echo-svg){animation:omEchoFl 2.6s ease-in-out infinite}
+@keyframes omEchoFl{0%,100%{opacity:1}38%{opacity:.85}52%{opacity:.97}70%{opacity:.88}}
+.unit .sprite:has(> svg.om-shard-svg) .om-shard{animation:omShardP 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 60%}
+@keyframes omShardP{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#omCap{position:fixed;z-index:99998;transform:translate(-50%,-50%);text-align:center;pointer-events:none;white-space:nowrap;opacity:0;font-family:'Abyss Serif',Georgia,serif}
+#omCap.show{opacity:1}
+#omCap .om-cap-t{font-weight:700;color:#e6dcc0;text-shadow:0 0 18px #3a2a4a,0 3px 0 #0e0414}
+#omCap .om-cap-s{font-style:italic;font-size:.55em;color:#d8c4f0;margin-top:.3em}
+#omBlack{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none}

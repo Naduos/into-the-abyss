@@ -112,6 +112,7 @@ _js += '\n' + open(_D + 'glossary_temple.js').read()   # 09.12.: Glossar im Temp
 _js += '\n' + open(_D + 'ui_temple.js').read()   # 09.12.: Menues im Tempel-Stil (Menue-Audit): gemeinsames Tempel-Panel fuer #menu/#panel/.c3conf-box, Pause, Optionen, Join, How to play, Slots, Inventar, Belohnung, Fusion leer, Upgrade
 _js += '\n' + open(_D + 'mainmenu2.js').read()   # 09.12.: Hauptmenue 2: Continue mit Run-Infos, Steintafel-Knoepfe, Spieler-Abzeichen (Kartenruecken + Name)
 _js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
+_js += '\n' + open(_D + 'ommathra_art.js').read()   # 10.12.: Endboss Ommathra Paket 9 – Grafik/Animationen/Klang als Bausteine (API am Dateikopf), nach mainmenu2.js (Menue-Auge-Narbe)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 07.12.: Come and Get It (Knockout) – Schadensvorschau: Treffer entfernen kein Guard, geben +1 Guard (+Granite Chin)
@@ -133,6 +134,7 @@ if _os.path.exists(_D + 'menufont.css'):
     s = s.replace('</head>', '<style>' + open(_D + 'menufont.css').read().replace('__ABYSSSERIF__', _b64.b64encode(open(_D + 'abyssserif.woff2','rb').read()).decode()) + '</style></head>', 1)
 if _os.path.exists(_D + 'mainmenu2.css'): s = s.replace('</head>', '<style>' + open(_D + 'mainmenu2.css').read() + '</style></head>', 1)   # 09.12.: Hauptmenue 2 (nach menufont.css)
 # 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
+if _os.path.exists(_D + 'ommathra_art.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_art.css').read() + '</style></head>', 1)   # 10.12.: Ommathra-Glow, Einblendung, Blackout
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
 R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')
 R('const CAMP_FIRE = () => {', 'const CAMP_FIRE_BASE = () => {')
