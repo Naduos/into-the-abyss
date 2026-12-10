@@ -82,6 +82,7 @@ _files += ['cardback.js']   # 09.12.: Kartenruecken (CARD_BACKS, cardBackEl, Sta
 _files += ['foecleanse.js']   # 10.12.: Gegner-Markierungen mit Cleansable-Tooltip (Bloodroot, Quarry, Prey) von allen Cleanse-Wegen ganz entfernen
 _files += ['herodebuffs.js']   # 10.12. Paket 6: Ice/Frozen, Mark, Deserves a Beating, Dream/Nightmare, Shutdown auf Helden (Grundlage der Echoes); heroDebuffTest
 _files += ['crashrep.js']   # 10.12.: Absturz-/Haenger-Bericht (Worker-Waechter, Breadcrumbs, Option Send crash reports), Server tools/crashreport/
+_files += ['finvote.js']   # 10.12.: Endboss Paket 1+2: Biom-Boss-Abstimmung als Event-Bildschirm, Raum-40-Abstimmung, Run-Zustand S.fin (Schalter FIN_ON, localStorage abyssFin)
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -1076,3 +1077,15 @@ R("if(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;", "if(typeof
 R("recipient.status.constel = (recipient.status.constel || 0) + 8;", "recipient.status.constel = (recipient.status.constel || 0) + (x.constelV || 12);")
 R("v += (t.status.constel || 8);", "v += (t.status.constel || 12);")
 R("""'3rd'} heal-over-time tick on the target heals <b>8</b> more.`""", """'3rd'} heal-over-time tick on the target heals <b${(x.constelV || 12) > 12 ? ' class="up"' : ''}>${x.constelV || 12}</b> more.`""")
+
+# 10.12.: Endboss Paket 1+2 (c30/finvote.js): Aktion 'deeper' mit Aufloese-Animation + Raum-40-Zweig, Aktion 'finready', victory() ohne runWon solange Abstimmung offen
+R("""      if(end) return runWon();
+      return enterMap();
+    }""", """      await bvResolveFx(end);
+      if(end){ finLeave(); return runWon(); }
+      if(finDescend()) return;
+      return enterMap();
+    }
+    case 'finready': return finReadyAct(a);""")
+R("""if(wasBoss && S.room >= ROOMS_PER_RUN) return runWon();""", """if(wasBoss && S.room >= ROOMS_PER_RUN && !finOpen()) return finEndRun();""")
+R("""The heroes recover fully. ${ROOMS_PER_RUN - S.room} room${ROOMS_PER_RUN - S.room === 1 ? '' : 's'} to go.""", """${finOpen() ? 'The heroes recover fully. Something stirs below.' : `The heroes recover fully. ${ROOMS_PER_RUN - S.room} room${ROOMS_PER_RUN - S.room === 1 ? '' : 's'} to go.`}""")
