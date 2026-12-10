@@ -512,3 +512,6 @@
 @keyframes c3TrapGlow{0%,100%{filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 4px rgba(255,214,110,.85)) drop-shadow(0 0 9px rgba(255,170,60,.45))}50%{filter:drop-shadow(0 1px 1px rgba(0,0,0,.9)) drop-shadow(0 0 6px rgba(255,224,140,1)) drop-shadow(0 0 14px rgba(255,170,60,.7))}}
 .unit.enemy .c3traps.many{gap:3px}
 .unit.enemy .c3traps.many .c3trap{width:38px;height:34px}
+/* UI-Ueberlappungen 10.12.: Raute (Seltenheit) deckt letzte Textzeile ab; 7+ Handkarten liegen unter der Heldenliste links */
+.card>.gem{bottom:-14px}
+#hand:has(.card:nth-child(7)){left:250px}
