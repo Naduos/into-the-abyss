@@ -237,7 +237,7 @@ function recapShow(won, instant){
   const endRec = (rs.rm || [])[(rs.rm || []).length - 1];
   const cause = !won && endRec ? (endRec.t === 'event' && !endRec.en ? `during ${endRec.nm || 'an event'}` : endRec.en ? `to ${endRec.en}${endRec.ph ? `, Phase ${endRec.ph}` : ''}` : '') : '';
   const alive = D.filter(x => !x.h.dead).length, nb = Math.floor((S.room || 0) / BIOME_ROOMS);
-  const subTxt = FN && FN.k === 'win' ? 'The abyss falls silent. <b>Ommathra, It That Remembers</b> is defeated!'
+  const subTxt = FN && FN.k === 'win' ? 'The abyss falls silent. <b>Ommathra</b> is defeated!'
     : FN && FN.k === 'lost' ? `The heroes cleared every biome, but fell to <b>Ommathra</b>${FN.ph ? `, Phase ${FN.ph}` : ''}.`
     : won ? (nb >= RUN_BIOMES ? 'All bosses have fallen. The dungeon is cleared!' : `The heroes leave the abyss after ${nb} biome${nb === 1 ? '' : 's'}.`) + (D.length > 1 ? ` <b>${alive} of ${D.length} heroes</b> made it out alive.` : alive ? '' : '')
     : `Fell ${cause ? `<b>${rcEsc(cause)}</b>, ` : ''}Room ${S.room}`;

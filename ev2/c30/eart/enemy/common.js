@@ -52,7 +52,7 @@ const EA2_BODY = {};
 const EA2_BODY_FLY = {ghost:1, bat:1, djinn:1};
 /* Änderungen an den art-Daten einzelner Gegner (beim Einbau in BIOME_ENEMIES[k].art übernehmen) */
 const EA2_ART_FIX = {};
-const ea2Art = k => ({...BIOME_ENEMIES[k].art, ...(EA2_ART_FIX[k] || {})});
+const ea2Art = k => ({...BIOME_ENEMIES[k].art, ...(EA2_ART_FIX[k] || {}), _k:k});
 
 /* ---------- Waffen (gemeinsam für alle Biome) ---------- */
 const EA2_WPN = (() => {
@@ -165,6 +165,9 @@ EA2.fist = (at, rot, col, s = 1, claw) => `<g transform="translate(${EA2.n(at[0]
 EA2.grp = (cls, s, p) => p ? `<g class="${cls}" style="transform-origin:${EA2.n(p[0])}px ${EA2.n(p[1])}px">${s}</g>` : `<g class="${cls}">${s}</g>`;
 /* Gegnerbild aus art-Daten (gleiche Daten wie enemyArt) */
 function enemyArt2(art){
+  if(!art || (!EA2_BODY[art.body] && !BODY[art.body])){                 // Körper ohne Figur (z. B. Event-Wilderer, Khepri-Boss): fertiges Bild des Gegners, sonst leeres Bild – nie ein Wurf
+    const sk = art && art._k && typeof SVG !== 'undefined' && SVG['b_' + art._k];
+    return sk || '<svg width="124" height="150" viewBox="-2 -12 124 162"></svg>'; }
   const base = EPAL[art.pal] || EPAL.oak, body = EA2_BODY[art.body], WP = k => EA2_WPN[k] || WPN[k];
   const Pl = {...base, id:'ea2' + (art.pal || 'oak') + '_' + art.body, two:EA2_GRIP[art.weapon] && !art.off ? art.weapon : ''};
   const B = body ? body(Pl) : BODY[art.body](base), sc = art.scale || 1;
