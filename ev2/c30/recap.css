@@ -115,3 +115,28 @@
 #rcBig.show{opacity:1}
 #rcBig>.card{position:relative!important;margin:0!important;left:auto!important;top:auto!important;transform:none!important}
 #tip{z-index:1200!important}
+/* Endboss (Paket 11): fuenfter Block "The Abyss". Layout: die vier Biom-Bloecke teilen sich den Rest (flex:1, min-width:0), der Endboss-Block hat feste Breite;
+   die Orte werden dafuer in der Leiste kleiner (22/30 px statt 25/34), so passt alles bei jeder Buehnengroesse (die Buehne skaliert als Ganzes). */
+.rc-jr.has-fin .rc-bio{min-width:0;padding:0 4px}
+.rc-jr.has-fin .rc-bio:not(.fin) .rc-cell{min-width:0}
+.rc-jr.has-fin .rc-bio:not(.fin) .rc-pl{width:22px;height:22px}
+.rc-jr.has-fin .rc-bio:not(.fin) .rc-cell.big .rc-pl{width:30px;height:30px}
+.rc-jr.has-fin .rc-bio:not(.fin) .rc-endb{right:-8px;top:-8px;width:16px;height:16px}
+.rc-jr.has-fin .rc-bio:not(.fin) .rc-endb svg{width:11px;height:11px}
+.rc-bio.fin{flex:0 0 112px;padding:0 6px 0 8px;border-left:1px dashed rgba(180,140,255,.38)!important}
+.rc-bio.fin .rc-row{gap:0}
+.rc-bio.fin .rc-cell{flex:0 0 auto}
+.rc-bio.fin .rc-fin-s{width:36px}
+.rc-bio.fin .rc-fin-b{width:58px}
+.rc-bio.fin .rc-fin-b .rc-pl{width:38px;height:38px}
+.rc-bio.fin.fut{opacity:.72}
+.rc-fin-s .rc-pl{width:14px;height:14px}
+.rc-pearl{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fffbe8,#ffe9a8 45%,#c8a050);border:1.5px solid #0e0414;box-shadow:0 0 8px #ffcf5a}
+.rc-ommi{width:100%;height:100%;display:flex;align-items:center;justify-content:center;overflow:visible}
+.rc-ommi svg{width:130%;height:130%;flex:none}
+.rc-fin-b.lost .rc-ommi{filter:saturate(.55) brightness(.8)}
+.rc-bio.fin .rc-sock.bs{display:flex;align-items:center;justify-content:center}
+.rc-bio.fin .rc-fin-b{--rg:rgba(190,150,255,.6)}
+.rc-bio.fin.lost .rc-fin-b{--rg:rgba(190,40,60,.8)}
+.rc-bio.fin .rc-bl{gap:4px}.rc-fg{flex:none}
+.rc-jr.has-fin~* .rc-st b,#rcp .rc-st b{white-space:nowrap}

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 const R = '/home/claude/dev/';
 // --- Formel (aus ev2/c30/lbscore.js) ---
-const F = new Function(fs.readFileSync(R + 'ev2/c30/lbscore.js', 'utf8') + '\nreturn {lbScore, lbBreakdown, LB_STAT_KEYS, LB_STAT_TOP, lbFightPts, lbOtherPts, lbBase, LB_AVG_TURNS, LB_TIME_MAX, LB_TIME_MIN, LB_WIN_BONUS};')();
+const F = new Function(fs.readFileSync(R + 'ev2/c30/lbscore.js', 'utf8') + '\nreturn {lbScore, lbBreakdown, LB_FINAL_BONUS, LB_WIN_BONUS, LB_CLEAR_BONUS, LB_STAT_KEYS, LB_STAT_TOP, lbFightPts, lbOtherPts, lbBase, LB_AVG_TURNS, LB_TIME_MAX, LB_TIME_MIN, LB_WIN_BONUS};')();
 const avg = F.LB_AVG_TURNS.n[0];
 const short = F.lbFightPts(5, 'n', 2), mid = F.lbFightPts(5, 'n', Math.round(avg)), long = F.lbFightPts(5, 'n', 12), huge = F.lbFightPts(5, 'n', 60);
 assert(short > mid && mid > long, 'kurzer Kampf zaehlt mehr');
@@ -39,6 +39,7 @@ const exp = F.lbScore({fl: good('x').fl, ol: [3], deaths: 1, won: 1, difficulty:
 r = await call('GET', '/top?players=2'); assert.equal(r.j.rows.length, 1); assert.equal(r.j.rows[0].names[0], 'Kaelen'); assert.equal(r.j.rows[0].score, exp);
 assert.equal((await call('GET', '/top?players=1')).j.rows.length, 0);
 assert.equal((await call('POST', '/submit', good('run-aaaaaaaa1'))).status, 409, 'run_id einmalig');
+const mkStats0 = players => ({own: Array.from({length: players}, (_, i) => i % 2), rt: 5400, rounds: 120, ev: 3, sh: 1, ca: 2, kN: 40, kE: 5, kB: 2, bio: 2, h: Array.from({length: players}, (_, i) => Object.fromEntries([['dead', 0], ...F.LB_STAT_KEYS.map((k, j) => [k, 10 + j])]))});
 const bad = async (name, b, st = 400) => { const x = await call('POST', '/submit', b, '2.2.2.' + (++ipn)); assert.equal(x.status, st, name + ' ' + JSON.stringify(x.j)); };
 await bad('players 5', good('run-bbbbbbbb1', {players: 5}));
 await bad('players 0', good('run-bbbbbbbb2', {players: 0}));
@@ -49,11 +50,44 @@ await bad('Raum doppelt', good('run-bbbbbbbb6', {fl: [[1, 'n', 3], [1, 'n', 3]]}
 await bad('Raum 41', good('run-bbbbbbbb7', {fl: [[41, 'n', 3]]}));
 await bad('Zuege 0', good('run-bbbbbbbb8', {fl: [[1, 'n', 0]]}));
 await bad('Sieg ohne Boss', good('run-bbbbbbbb9', {fl: [[1, 'n', 3]], ol: [], won: 1}));
-await bad('difficulty hard (noch aus)', good('run-bbbbbbbc1', {difficulty: 'hard'}));
+await bad('difficulty unbekannt', good('run-bbbbbbbc1', {difficulty: 'impossible'}));
 await bad('Tode 99', good('run-bbbbbbbc2', {deaths: 99}));
 await bad('run_id', good('x'));
 await bad('kein JSON', '{{{');
 await bad('Event in Bossraum', good('run-bbbbbbbc3', {ol: [10]}));
+// --- Endboss (Paket 11): Raum 41 = Sanctum (ol), Raum 42 = Ommathra (Typ f, nur Sieg) ---
+{ const fl40 = [], ol40 = []; for(let q = 1; q <= 40; q++){ if(q % 10 === 0) fl40.push([q, 'b', 8]); else if(q % 3 === 0) ol40.push(q); else fl40.push([q, q % 5 === 0 ? 'e' : 'n', 5]); }
+  const full = {fl: fl40, ol: ol40, won: 1, deaths: 0}, win = {fl: [...fl40, [42, 'f', 14]], ol: [...ol40, 41], won: 1, deaths: 0};
+  const sc = x => F.lbScore({...x, difficulty: 'normal'});
+  // Formel: Endboss 4,0 x Basis Raum 40, Sanctum 190, Final-Bonus nur bei Sieg
+  assert.equal(Math.round(F.lbFightPts(42, 'f', 15)), 1523); assert.equal(Math.round(F.lbOtherPts(41)), 190);
+  assert.equal(sc(win) - sc(full), Math.round(F.lbFightPts(42, 'f', 14) + F.lbOtherPts(41) + F.LB_FINAL_BONUS), 'Sieg: Endboss + Sanctum + 1000');
+  const left = {...full, ol: [...ol40, 41]}; assert.equal(sc(left) - sc(full), Math.round(F.lbOtherPts(41)), 'Sanctum zaehlt, ohne Final-Bonus');
+  const lost = {fl: fl40, ol: [...ol40, 41], won: 0, deaths: 2}; const bl = F.lbBreakdown({...lost, difficulty: 'normal'});
+  assert.equal(bl.win, 0); assert.equal(bl.clear, 0); assert.equal(bl.fin, 0); assert(bl.fights + bl.other > 0, 'Raumpunkte bleiben');
+  assert.equal(sc({...lost, won: 1}) - sc(lost), F.LB_WIN_BONUS + F.LB_CLEAR_BONUS, 'Niederlage: Win- und Clear-Bonus weg');
+  assert.equal(F.lbBreakdown({...win, difficulty: 'normal'}).fin, F.LB_FINAL_BONUS); assert.equal(F.lbBreakdown({...win, won: 0, difficulty: 'normal'}).fin, 0);
+  // Server
+  const sub = (id, o, ip) => call('POST', '/submit', good(id, {fl: [], ol: [], players: 3, names: ['A', 'B', 'C'], classes: ['Barbarian', 'Thief', 'Druid'], ...o}), ip);   // eigene Spielerzahl, damit die Raenge der anderen Tests gleich bleiben
+  r = await sub('run-finwin001', {...win, stats: undefined}, '9.9.1.1'); assert.equal(r.status, 200, JSON.stringify(r.j)); assert.equal(r.j.score, sc(win), 'Worker == Spiel (Sieg)');
+  r = await sub('run-finleave01', left, '9.9.1.2'); assert.equal(r.status, 200, JSON.stringify(r.j)); assert.equal(r.j.score, sc(left), 'Worker == Spiel (Leave)');
+  r = await sub('run-finlost001', {...lost, finph: 3, stats: mkStats0(3)}, '9.9.1.3'); assert.equal(r.status, 200, JSON.stringify(r.j)); assert.equal(r.j.score, sc(lost), 'Worker == Spiel (Niederlage)');
+  assert.deepEqual((await call('GET', '/run?id=run-finlost001')).j.run.stats.fin, {ph: 3}, 'fin-Feld Niederlage');
+  r = await sub('run-finwin002', {...win, stats: mkStats0(3)}, '9.9.1.4'); assert.equal(r.status, 200); assert.deepEqual((await call('GET', '/run?id=run-finwin002')).j.run.stats.fin, {w: 1}, 'fin-Feld Sieg');
+  assert(!('fin' in (await call('GET', '/run?id=run-finleave01')).j.run.stats), 'kein fin bei Leave');
+  const nb = async (n, o, ip) => { const x = await sub('run-finbad' + n, o, ip); assert.equal(x.status, 400, n + ' ' + JSON.stringify(x.j)); };
+  await nb('01', {...win, won: 0}, '9.9.2.1');                                   // Endboss besiegt, aber nicht gewonnen
+  await nb('02', {...win, fl: [...fl40, [42, 'n', 5]]}, '9.9.2.2');             // Raum 42 nur als Typ f
+  await nb('03', {...win, fl: [...fl40, [41, 'f', 5]]}, '9.9.2.3');             // Typ f nur in Raum 42
+  await nb('04', {...win, fl: [...fl40, [41, 'n', 5], [42, 'f', 5]]}, '9.9.2.4'); // Raum 41 kein Kampf
+  await nb('05', {...win, ol: [...ol40, 42]}, '9.9.2.5');                        // Raum 42 kein Nicht-Kampf-Raum
+  await nb('06', {...win, ol: [...ol40, 43]}, '9.9.2.6');
+  await nb('07', {fl: [...fl40.filter(f => f[0] !== 40), [42, 'f', 5]], ol: [...ol40, 41], won: 1}, '9.9.2.7');   // ohne Raum-40-Boss
+  await nb('08', {fl: [...fl40, [42, 'f', 5]], ol: ol40, won: 1}, '9.9.2.8');   // ohne Sanctum
+  await nb('09', {fl: [...fl40, [43, 'f', 5]], ol: ol40, won: 1}, '9.9.2.9');
+  r = await sub('run-finph0001', {...lost, finph: 9, stats: mkStats0(3)}, '9.9.3.1'); assert.equal(r.status, 200); assert(!('fin' in (await call('GET', '/run?id=run-finph0001')).j.run.stats), 'ungueltige Phase -> kein fin');
+  r = await sub('run-finph0002', {...left, finph: 2, won: 0, ol: ol40, stats: mkStats0(3)}, '9.9.3.2'); assert.equal(r.status, 200); assert(!('fin' in (await call('GET', '/run?id=run-finph0002')).j.run.stats), 'finph ohne Sanctum -> kein fin');
+}
 // Namen saeubern
 r = await call('POST', '/submit', good('run-cccccccc1', {names: ['<b>Evil</b>\u0000Name_that_is_too_long_for_sure', '  ', 'A&"B']}), '3.3.3.3'); assert.equal(r.status, 200);
 const nm = db.prepare("SELECT names FROM runs WHERE run_id='run-cccccccc1'").get().names; const arr = JSON.parse(nm);

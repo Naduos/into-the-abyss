@@ -116,6 +116,7 @@ _js += '\n' + open(_D + 'ui_temple.js').read()   # 09.12.: Menues im Tempel-Stil
 _js += '\n' + open(_D + 'mainmenu2.js').read()   # 09.12.: Hauptmenue 2: Continue mit Run-Infos, Steintafel-Knoepfe, Spieler-Abzeichen (Kartenruecken + Name)
 _js += '\n' + open(_D + 'ommathra_art.js').read()   # 10.12.: Endboss Ommathra Paket 9 – Grafik/Animationen/Klang als Bausteine (API am Dateikopf), nach mainmenu2.js (Menue-Auge-Narbe)
 _js += '\n' + open(_D + 'ommathra.js').read()   # 10.12.: Endboss Paket 4: Ommathra-Grundgeruest (Boss, Locks, Phasen, Absichten P1/P3/P4, Finale); nach ommathra_art.js
+_js += '\n' + open(_D + 'finrun.js').read()   # 10.12. Endboss Paket 11: Run-Ende (Zaehler fuer LB/Recap, Achievements fin_*, Menue-Narbe); nach ommathra.js
 _js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]

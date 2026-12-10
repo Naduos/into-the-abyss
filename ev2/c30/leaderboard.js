@@ -40,10 +40,12 @@ function lbUnpackDeck(list){   // zurueck zu Kartenobjekten; unbekannte Karten (
 /* Raumlisten so bauen, wie der Server sie prueft: Raum 1..40, jeder Raum nur einmal; Event-Kampf (Arena, Hollow Manor ...) zaehlt als Kampf, nicht zusaetzlich als Event;
    Boss nur in Raum 10/20/30/40 (Event-Boss sonst als Elite), dort immer Boss; Raum 10/20/30/40 nie als Nicht-Kampf-Raum. */
 function lbRooms(fl0, ol0){
-  const fl = [], ol = [], used = new Set(), ok = r => Number.isInteger(r) && r >= 1 && r <= LB_ROOMS_MAX;
+  const fl = [], ol = [], used = new Set(), ok = r => Number.isInteger(r) && r >= 1 && r <= LB_ROOMS_TOP;   // 41 = Sanctum of the Last Hope (nur ol), 42 = Endboss (nur Typ f)
   for(const f of Array.isArray(fl0) ? fl0 : []){ if(!Array.isArray(f)) continue; const r = f[0] | 0; if(!ok(r) || used.has(r)) continue;
+    if(r === LB_FIN_ROOM){ if(f[1] === 'f'){ used.add(r); fl.push([r, 'f', Math.min(400, Math.max(1, f[2] | 0))]); } continue; }
+    if(r > LB_ROOMS_MAX) continue;
     const t = r % LB_ROOMS_PER_ACT === 0 ? 'b' : f[1] === 'b' ? 'e' : f[1] === 'e' ? 'e' : 'n'; used.add(r); fl.push([r, t, Math.min(400, Math.max(1, f[2] | 0))]); }
-  for(const x of Array.isArray(ol0) ? ol0 : []){ const r = x | 0; if(!ok(r) || used.has(r) || r % LB_ROOMS_PER_ACT === 0) continue; used.add(r); ol.push(r); }
+  for(const x of Array.isArray(ol0) ? ol0 : []){ const r = x | 0; if(!ok(r) || r === LB_FIN_ROOM || used.has(r) || r % LB_ROOMS_PER_ACT === 0) continue; used.add(r); ol.push(r); }
   return {fl, ol};
 }
 function lbBuild(won){
@@ -59,7 +61,7 @@ function lbBuild(won){
   const D = rsData(), stats = {own, rt:Math.round((rs.ms || 0) / 1000), rounds:D.rounds || 0, ev:rs.events || 0, sh:rs.shops || 0, ca:rs.camps || 0, kN:rs.kN || 0, kE:rs.kE || 0, kB:rs.kB || 0, bio:(rs.biomes || []).length || 1,
     h:D.heroes.map(({h, v}) => { const o = {dead:h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) o[k] = Math.max(0, Math.round(v[k] || 0)); o.d = lbPackDeck(h.deck); return o; })};
   const {fl, ol} = lbRooms(rs.fl, rs.ol);
-  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined, mods:S.difficulty === 'hard' && Array.isArray(S.diffMods) ? S.diffMods.slice(0, 30) : undefined, fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0,
+  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined, mods:S.difficulty === 'hard' && Array.isArray(S.diffMods) ? S.diffMods.slice(0, 30) : undefined, fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0, finph:!won && rs.fin && rs.fin.res === 'lost' ? Math.min(4, Math.max(1, rs.fin.ph | 0)) : undefined,   // Endboss (Paket 11): Phase der Niederlage; der Sieg steht als Typ f in fl
     version:(window.GAME_VER && window.GAME_VER.label) || 'dev', run_id:rid};
   run.score = lbScore(run);   // nur zur Anzeige, der Server rechnet selbst
   return {run, needName};
@@ -217,12 +219,12 @@ function lbDetailHtml(d){
   const st = d.stats || {}, n = (d.classes || []).length, has = Array.isArray(st.h) && st.h.length === n && n > 0, df = LB_DIFFS[d.difficulty] || LB_DIFFS.normal;
   const bd = Array.isArray(st.fl) ? lbBreakdown({fl:st.fl, ol:st.ol || [], deaths:d.deaths, won:d.won, difficulty:d.difficulty, dm:st.dm}) : null, f = bd ? bd.f : 1, R = x => lbFmt(Math.round(x * f));
   const room = bd ? bd.maxRoom : 0, kills = (st.kN || 0) + (st.kE || 0) + (st.kB || 0);
-  const tiles = [['Result', d.won ? 'Victory' : 'Defeat', d.won ? (room >= LB_ROOMS_MAX ? 'dungeon cleared' : 'left the abyss') : 'fell in act ' + (d.act || 1)],
-    ['Reached', room ? `Room ${room}<small>/${LB_ROOMS_MAX}</small>` : 'Act ' + (d.act || 1), room ? 'act ' + lbAct(room) + ' of 4' : ''],
+  const fn = st.fin || {}, tiles = [['Result', d.won ? 'Victory' : 'Defeat', d.won ? (fn.w ? 'Ommathra defeated' : room >= LB_ROOMS_MAX ? 'dungeon cleared' : 'left the abyss') : fn.ph ? 'fell to Ommathra, phase ' + fn.ph : 'fell in act ' + (d.act || 1)],
+    ['Reached', room ? (room > LB_ROOMS_MAX ? `Room ${LB_ROOMS_MAX}<small> +${room - LB_ROOMS_MAX}</small>` : `Room ${room}<small>/${LB_ROOMS_MAX}</small>`) : 'Act ' + (d.act || 1), room ? (room > LB_ROOMS_MAX ? 'the final descent' : 'act ' + lbAct(room) + ' of 4') : ''],
     ['Fights', d.fights, `${d.elites} elite, ${d.bosses} boss`], ['Rounds', lbFmt(st.rounds || d.turns), ''],
     ['Enemies slain', has ? lbFmt(kills) : '–', has ? `${st.kN} normal, ${st.kE} elite, ${st.kB} boss` : ''],
     ['Other rooms', d.events, has ? `${st.ev} event${st.ev === 1 ? '' : 's'}, ${st.sh} shop${st.sh === 1 ? '' : 's'}, ${st.ca} camp${st.ca === 1 ? '' : 's'}` : 'events, shops, camps'], ['Deaths', d.deaths, ''], ['Run time', has && st.rt ? lbTime(st.rt) : '–', '']];
-  const pts = bd ? [['Fights', '+' + R(bd.fights), 0], ['Events and camps', '+' + R(bd.other), 0], bd.pen ? ['Death penalty', '−' + R(bd.pen), 1] : null, bd.win ? ['Victory bonus', '+' + R(bd.win), 0] : null, bd.clear ? ['Dungeon cleared', '+' + R(bd.clear), 0] : null,
+  const pts = bd ? [['Fights', '+' + R(bd.fights), 0], ['Events and camps', '+' + R(bd.other), 0], bd.pen ? ['Death penalty', '−' + R(bd.pen), 1] : null, bd.win ? ['Victory bonus', '+' + R(bd.win), 0] : null, bd.clear ? ['Dungeon cleared', '+' + R(bd.clear), 0] : null, bd.fin ? ['Ommathra defeated', '+' + R(bd.fin), 0] : null,
     f !== 1 ? ['Difficulty ' + df.name, '×' + (+f).toFixed(2), 2] : null].filter(Boolean) : [];
   let h = `<div class="lb-dsum"><div class="lb-dteam"><div class="lb-team">${lbTeam(d.names, d.classes, st.own)}</div></div><div class="lb-dmeta"><span>${lbEsc(df.name)}</span>${d.date ? '<span>' + lbEsc(d.date) + '</span>' : ''}</div></div>`;
   h += `<div class="lb-dtop"><div class="lb-tiles">${tiles.map(([t, v, s]) => `<div class="lb-tile"><em>${t}</em><b>${v}</b><small>${s}</small></div>`).join('')}</div>

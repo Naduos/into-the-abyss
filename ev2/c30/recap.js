@@ -198,6 +198,31 @@ function rcTipPlace(cell){   // Tooltip der Reiseleiste im Bild halten (Buehne i
   tip.style.marginLeft = (dx / k) + 'px';
   tip.style.setProperty('--ar', (-dx / k) + 'px');
 }
+/* ---------- Endboss (Paket 11, nur bei FIN_ON): fuenfter Block "The Abyss" in der Reiseleiste ----------
+   Zustand aus S.fin (finvote.js) und S.rs.fin (c30/finrun.js: {sanct, res, ph, t, parts}):
+   win = Ommathra besiegt, lost = im Endkampf gefallen, left = nach Raum 40 gegangen, sanct = nur Sanctum, none = Run vorher beendet. Ohne FIN_ON kein Block, nichts aendert sich. */
+const rcFinOn = () => { try { return typeof FIN_ON !== 'undefined' && !!FIN_ON; } catch(e){ return false; } };
+function rcFinState(){
+  if(!rcFinOn()) return null;
+  const st = S.fin && S.fin.st, rf = (S.rs && S.rs.fin) || {};
+  const sanct = !!(S.fin && (S.fin.hero || ['sanctum', 'boss', 'won', 'lost'].includes(st))) || !!rf.sanct;
+  const k = st === 'won' || rf.res === 'won' ? 'win' : st === 'lost' || rf.res === 'lost' ? 'lost' : st === 'left' ? 'left' : sanct ? 'sanct' : 'none';
+  return {k, sanct, ph:rf.ph | 0, t:rf.t | 0, parts:rf.parts || []};
+}
+const rcEyeG = (closed, w = 14, h = 10) => closed
+  ? `<svg width="${w}" height="${h}" viewBox="0 0 28 20" class="rc-fg"><path d="M2 8 Q14 20 26 8" fill="none" stroke="#8a7aa8" stroke-width="2.4" stroke-linecap="round"/></svg>`
+  : `<svg width="${w}" height="${h}" viewBox="0 0 28 20" class="rc-fg"><path d="M2 10 Q14 -2 26 10 Q14 22 2 10Z" fill="#2a1238" stroke="#ffcf5a" stroke-width="2"/><circle cx="14" cy="10" r="4" fill="#ffcf5a"/></svg>`;
+function rcFinBlock(F, won){
+  const miniOf = () => { try { const t = document.createElement('div'); t.innerHTML = OMMA.svg(4, {unr:0, w:44}); OMMA.pose(t, {t:1, lid:1, look:[0, 0], pupil:1}); return t.innerHTML; } catch(e){ return ''; } };
+  const tip = (b, sub) => `<div class="rc-tip"><b>${rcEsc(b)}</b><span>${rcEsc(sub)}</span></div>`;
+  const parts = F.parts.length ? F.parts.join(', ') : 'visited';
+  const sc = F.sanct ? `<div class="rc-cell v p rc-fin-s"><div class="rc-pl"><div class="rc-pearl"></div></div>${tip('Sanctum of the Last Hope', parts.charAt(0).toUpperCase() + parts.slice(1) + '.')}</div>` : `<div class="rc-cell rc-fin-s"><div class="rc-pl"><div class="rc-sock"></div></div></div>`;
+  let boss, lab = '';
+  if(F.k === 'win'){ boss = `<div class="rc-cell v big boss end rc-fin-b"><div class="rc-pl"><div class="rc-ommi">${miniOf()}</div><div class="rc-endb">${RC_ICON.crown}</div></div>${tip('Ommathra, It That Remembers', `Defeated in ${F.t || '?'} turn${F.t === 1 ? '' : 's'}.`)}</div>`; lab = rcEyeG(false) + 'The Abyss'; }
+  else if(F.k === 'lost'){ boss = `<div class="rc-cell v big boss end rc-fin-b lost"><div class="rc-pl"><div class="rc-ommi">${miniOf()}</div><div class="rc-endb">${RC_ICON.skull}</div></div>${tip('Ommathra, It That Remembers', `Fell to Ommathra, Phase ${F.ph || '?'}`)}</div>`; lab = rcEyeG(false) + 'The Abyss'; }
+  else { boss = `<div class="rc-cell big boss rc-fin-b"><div class="rc-pl"><div class="rc-sock bs">${rcEyeG(true, 22, 16)}</div></div>${F.k === 'left' ? tip('The final descent', 'You left before the final descent.') : ''}</div>`; lab = rcEyeG(true); }
+  return `<div class="rc-bio fin ${F.k}${F.k === 'win' || F.k === 'lost' ? '' : ' fut'}"><div class="rc-row">${sc}${boss}</div><div class="rc-bl">${lab}</div></div>`;
+}
 function recapShow(won, instant){
   if(!S.rs || FASTFWD || PREVIEW) return;
   try { lbRunEnd(won); } catch(e){}
@@ -207,31 +232,34 @@ function recapShow(won, instant){
   try { const a = document.getElementById('anomFx'); if(a){ a.classList.remove('show'); a.innerHTML = ''; } } catch(e){}   // Anomaly-Ergebnis, falls nie weggeklickt
   const stage = document.getElementById('stage') || document.body, rs = S.rs;
   const D = rsData().heroes.map(x => Object.assign(x, {ex:rs.h[x.h.id] || {}}));
-  const rooms = rcRooms(won), reached = Math.min(ROOMS_PER_RUN, S.room || 0), aw = rcAwards(D);
+  const rooms = rcRooms(won), reached = Math.min(ROOMS_PER_RUN, S.room || 0), aw = rcAwards(D), FN = rcFinState(), finEnd = !!FN && (FN.k === 'win' || FN.k === 'lost');
   // ----- Kopfzeile -----
   const endRec = (rs.rm || [])[(rs.rm || []).length - 1];
   const cause = !won && endRec ? (endRec.t === 'event' && !endRec.en ? `during ${endRec.nm || 'an event'}` : endRec.en ? `to ${endRec.en}${endRec.ph ? `, Phase ${endRec.ph}` : ''}` : '') : '';
   const alive = D.filter(x => !x.h.dead).length, nb = Math.floor((S.room || 0) / BIOME_ROOMS);
-  const subTxt = won ? (nb >= RUN_BIOMES ? 'All bosses have fallen. The dungeon is cleared!' : `The heroes leave the abyss after ${nb} biome${nb === 1 ? '' : 's'}.`) + (D.length > 1 ? ` <b>${alive} of ${D.length} heroes</b> made it out alive.` : alive ? '' : '')
+  const subTxt = FN && FN.k === 'win' ? 'The abyss falls silent. <b>Ommathra, It That Remembers</b> is defeated!'
+    : FN && FN.k === 'lost' ? `The heroes cleared every biome, but fell to <b>Ommathra</b>${FN.ph ? `, Phase ${FN.ph}` : ''}.`
+    : won ? (nb >= RUN_BIOMES ? 'All bosses have fallen. The dungeon is cleared!' : `The heroes leave the abyss after ${nb} biome${nb === 1 ? '' : 's'}.`) + (D.length > 1 ? ` <b>${alive} of ${D.length} heroes</b> made it out alive.` : alive ? '' : '')
     : `Fell ${cause ? `<b>${rcEsc(cause)}</b>, ` : ''}Room ${S.room}`;
   const score = rcScore(won);
-  const stats = [['Time', rsFmtTime(rs.ms || 0)], ['Rooms', `${S.room} / ${ROOMS_PER_RUN}`], ['Score', score == null ? '–' : rcFmt(score)], ['Leaderboard', '']];
+  const stats = [['Time', rsFmtTime(rs.ms || 0)], ['Rooms', `${S.room} / ${ROOMS_PER_RUN}${FN && FN.sanct ? ' +2' : ''}`], ['Score', score == null ? '–' : rcFmt(score)], ['Leaderboard', '']];
   // ----- Reiseleiste -----
   const biomeAt = bi => { const k = (S.biomesSeen || [])[bi]; return k && BIOMES[k] ? BIOMES[k] : null; };
   let jr = '';
   for(let bi = 0; bi < RUN_BIOMES; bi++){
     const cells = rooms.slice(bi * BIOME_ROOMS, (bi + 1) * BIOME_ROOMS).map(c => {
-      const big = c.t === 'elite' || c.t === 'boss' || (!c.vis && c.n % BOSS_EVERY === 0), cls = ['rc-cell', c.vis ? 'v' : '', c.vis && c.n < reached ? 'p' : '', big ? 'big ' + (c.t === 'elite' ? 'elite' : 'boss') : '', c.end ? 'end' : ''].filter(Boolean).join(' ');
+      const big = c.t === 'elite' || c.t === 'boss' || (!c.vis && c.n % BOSS_EVERY === 0), cls = ['rc-cell', c.vis ? 'v' : '', c.vis && (c.n < reached || (FN && FN.sanct && c.n === ROOMS_PER_RUN)) ? 'p' : '', big ? 'big ' + (c.t === 'elite' ? 'elite' : 'boss') : '', c.end && !finEnd ? 'end' : ''].filter(Boolean).join(' ');
       let inner;
       if(!c.vis) inner = `<div class="rc-sock${c.n % BOSS_EVERY === 0 ? ' bs' : ''}"></div>`;
       else if(c.t === 'unk' || c.t === 'skip') inner = `<div class="rc-dot"></div>`;
       else inner = rcPl(c.b, c.t);
       const tip = c.vis ? `<div class="rc-tip"><b>${rcEsc(rcTipTitle(c))}</b><span>${rcEsc(rcTipSub(c))}</span></div>` : '';
-      return `<div class="${cls}"><div class="rc-pl">${inner}${c.end ? `<div class="rc-endb">${won ? RC_ICON.crown : RC_ICON.skull}</div>` : ''}</div>${tip}</div>`; }).join('');
+      return `<div class="${cls}"><div class="rc-pl">${inner}${c.end && !finEnd ? `<div class="rc-endb">${won ? RC_ICON.crown : RC_ICON.skull}</div>` : ''}</div>${tip}</div>`; }).join('');
     const bm = biomeAt(bi), done = (bi + 1) * BIOME_ROOMS <= reached, cur = !done && bi * BIOME_ROOMS < reached;
     jr += `<div class="rc-bio${!done && !cur ? ' fut' : ''}"><div class="rc-row">${cells}</div>
       <div class="rc-bl"><em>${['I', 'II', 'III', 'IV'][bi]}</em>${bm && (done || cur) ? rcEsc(bm.name) : ''}${done ? '' : cur ? `` : ''}</div></div>`;
   }
+  if(FN) jr += rcFinBlock(FN, won);
   // ----- Helden -----
   const RC_OBJ = [], RC_GOBJ = [];
   const heroHTML = x => {
@@ -284,7 +312,7 @@ function recapShow(won, instant){
     ${typeof diffRunBlock === 'function' ? diffRunBlock() : ''}
     <div class="rc-stats">${stats.map(([l, v], i) => `<div class="rc-st rc-pan${i === 3 ? ' lb' : ''}"><small>${l}</small><b>${i === 3 ? LB_TROPHY : ''}${v}</b></div>`).join('')}</div>
   </div>
-  <div class="rc-jr rc-pan"><div class="rc-jh">THE JOURNEY<span>Hover a room for details</span></div><div class="rc-bios">${jr}</div></div>
+  <div class="rc-jr rc-pan${FN ? ' has-fin' : ''}"><div class="rc-jh">THE JOURNEY<span>Hover a room for details</span></div><div class="rc-bios">${jr}</div></div>
   <div class="rc-heroes n${D.length}">${D.map(heroHTML).join('')}</div>
   ${HL.length ? `<div class="rc-hls" style="grid-template-columns:repeat(${HL.length},1fr)">${HL.map(([t, i, m, s]) => `<div class="rc-h rc-pan">${i}<div class="rc-ht"><small>${t}</small><div>${m}</div><em>${s}</em></div></div>`).join('')}</div>` : ''}
   <div class="rc-btns"><button class="b-sec" id="rcFull">Full stats</button><button class="b-sec" id="rcLb">${LB_TROPHY}Leaderboard</button>${guest ? '<div class="rc-wait">Waiting for the host to start a new run…</div>' : '<button class="b-pri" id="rcNew">New run</button>'}<button class="b-sec" id="rcMenu">Main menu</button></div>`;
@@ -294,7 +322,7 @@ function recapShow(won, instant){
   el.querySelector('#rcLb').onclick = () => lbOpen();
   el.querySelector('#rcMenu').onclick = () => rcMainMenu();
   { const nw = el.querySelector('#rcNew'); if(nw) nw.onclick = () => { if(nw.disabled) return; nw.disabled = true; setTimeout(() => { nw.disabled = false; }, 2500); restartRun(); }; }
-  el.querySelectorAll('.rc-cell.v').forEach(c => c.addEventListener('mouseenter', () => rcTipPlace(c)));
+  el.querySelectorAll('.rc-cell.v, .rc-fin-s, .rc-fin-b').forEach(c => c.addEventListener('mouseenter', () => rcTipPlace(c)));
   el.querySelectorAll('.rc-gem[data-rcg]').forEach(g => g.addEventListener('mouseenter', () => { try { const o = RC_GOBJ[+g.dataset.rcg]; g._tipHtml = `<div class="shx-tipgem">${gemTileHTML(o)}</div>`; showTip(g); } catch(e){} }));
   // Grosse Karte beim Drueberfahren (echter makeCard, Karte wie im Deck am Ende)
   el.querySelectorAll('.rc-mcs[data-rcc]').forEach(m => {

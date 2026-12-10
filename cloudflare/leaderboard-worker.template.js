@@ -61,32 +61,37 @@ function lbValidate(b){
   if(!LB_DIFFS[difficulty] || !LB_DIFFS[difficulty].on) return {err: 'difficulty'};
   const runId = String(b.run_id || '');
   if(!/^[A-Za-z0-9_-]{8,48}$/.test(runId)) return {err: 'run_id'};
-  if(!Array.isArray(b.fl) || b.fl.length > LB_ROOMS_MAX || !Array.isArray(b.ol || []) || (b.ol || []).length > LB_ROOMS_MAX) return {err: 'rooms'};
+  if(!Array.isArray(b.fl) || b.fl.length > LB_ROOMS_TOP || !Array.isArray(b.ol || []) || (b.ol || []).length > LB_ROOMS_TOP) return {err: 'rooms'};
   const used = new Set(), fl = [];
-  let bosses = 0, elites = 0, turns = 0;
+  let bosses = 0, elites = 0, turns = 0, finFight = false;
   for(const f of b.fl){
     if(!Array.isArray(f) || f.length !== 3) return {err: 'fight'};
     const [r, t, z] = f;
-    if(!isInt(r, 1, LB_ROOMS_MAX) || !['n', 'e', 'b'].includes(t) || !isInt(z, 1, 400)) return {err: 'fight'};
+    if(!isInt(r, 1, LB_ROOMS_TOP) || !['n', 'e', 'b', 'f'].includes(t) || !isInt(z, 1, 400)) return {err: 'fight'};
+    if((r === LB_FIN_ROOM) !== (t === 'f')) return {err: 'final room'};   // Endboss (Typ f) nur in Raum 42 und dort immer; Raum 41 ist nur ein Nicht-Kampf-Raum
+    if(r === LB_SANCT_ROOM) return {err: 'final room'};
     if(used.has(r)) continue;   // doppelter Raum: nur der erste zaehlt (aeltere Clients)
-    if((r % LB_ROOMS_PER_ACT === 0) !== (t === 'b')) return {err: 'boss room'};   // Boss nur in Raum 10/20/30/40 und dort immer
+    if(t !== 'f' && (r % LB_ROOMS_PER_ACT === 0) !== (t === 'b')) return {err: 'boss room'};   // Boss nur in Raum 10/20/30/40 und dort immer
     used.add(r); fl.push([r, t, Math.min(LB_TURNS_CAP, z)]);
-    if(t === 'b') bosses++; else if(t === 'e') elites++;
+    if(t === 'f') finFight = true; else if(t === 'b') bosses++; else if(t === 'e') elites++;
     turns += Math.min(LB_TURNS_CAP, z);
   }
   const ol = [];
-  for(const r of b.ol || []){ if(!isInt(r, 1, LB_ROOMS_MAX) || r % LB_ROOMS_PER_ACT === 0) return {err: 'room'}; if(used.has(r)) continue; used.add(r); ol.push(r); }   // Event-Kampf: Raum steht schon in fl
+  for(const r of b.ol || []){ if(!isInt(r, 1, LB_SANCT_ROOM) || r % LB_ROOMS_PER_ACT === 0) return {err: 'room'}; if(used.has(r)) continue; used.add(r); ol.push(r); }   // Event-Kampf: Raum steht schon in fl
   /* Run ohne gewonnenen Kampf (Tod im ersten Kampf) wird mit 0 Punkten angenommen; erreichter Raum aus b.room (nur fuer den Akt) */
   if(!isInt(b.deaths, 0, 40)) return {err: 'deaths'};
   const won = b.won ? 1 : 0;
   if(won && !bosses) return {err: 'won without boss'};
+  if(finFight && (!won || !used.has(LB_ROOMS_MAX) || !used.has(LB_SANCT_ROOM) && !ol.includes(LB_SANCT_ROOM))) return {err: 'final without descent'};   // Endboss-Sieg nur als Sieg, nach Raum 40 und dem Sanctum
+  /* Feld fin in den Stats: {w:1} = Ommathra besiegt, {ph:1..4} = im Endkampf gefallen (nur Niederlage nach dem Sanctum) */
+  const finph = Number(b.finph), fin = finFight ? {w: 1} : !won && ol.includes(LB_SANCT_ROOM) && isInt(finph, 1, 4) ? {ph: finph} : null;
   const maxRoom = Math.max(used.size ? Math.max(...used) : 1, isInt(b.room, 1, LB_ROOMS_MAX) && b.room <= (used.size ? Math.max(...used) : 0) + 1 ? b.room : 1);
   /* Gesamtfaktor dm + Modifier-ids: easy/normal immer Basisfaktor; hard: Basis <= dm <= min(LB_DM_MAX, 1.5 * 2^Anzahl(mods)), sonst Basisfaktor */
   const mods = Array.isArray(b.mods) ? b.mods.slice(0, 30).filter(x => typeof x === 'string' && /^[a-zA-Z0-9_]{1,40}$/.test(x)) : [];
   const base = LB_DIFFS[difficulty].f, dmIn = Number(b.dm);
   const dm = difficulty === 'hard' && Number.isFinite(dmIn) && dmIn >= base && dmIn <= LB_DM_MAX && dmIn <= base * Math.pow(2, mods.length) + 1e-9 ? Math.round(dmIn * 1000) / 1000 : base;
   const run = {players, names, classes, difficulty, dm, mods: difficulty === 'hard' ? mods : [], fl, ol, deaths: b.deaths, won};
-  return {run, runId, raw: b, fights: fl.length, elites, bosses, events: ol.length, turns, act: lbAct(maxRoom), version: String(b.version || '').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 20)};
+  return {run, runId, raw: b, fin, fights: fl.length, elites, bosses, events: ol.length, turns, act: lbAct(maxRoom), version: String(b.version || '').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 20)};
 }
 
 /* Deck eines Helden: [Karten-Key, up 0/1, foil 0/1, [[Edelstein-Typ, Stufe 1..9, fleeting 0/1], ...max 6], Runentyp oder ''], max 60 Karten; ungueltige Eintraege werden verworfen */
@@ -114,6 +119,7 @@ function lbStats(b, v){
     o.h = st.h.map(h => { const q = {dead: h && h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) q[k] = statNum(h && h[k]); q.d = lbDeck(h && h.d); return q; });
     if(Array.isArray(st.own) && st.own.length === v.run.players && st.own.every(i => isInt(i, 0, v.run.names.length - 1))) o.own = st.own;
     o.fl = v.run.fl; o.ol = v.run.ol;
+    if(v.fin) o.fin = v.fin;
     if(v.run.mods.length) o.mods = v.run.mods;
     if(v.run.dm !== LB_DIFFS[v.run.difficulty].f) o.dm = v.run.dm;
     const out = JSON.stringify(o);

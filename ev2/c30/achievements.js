@@ -136,7 +136,10 @@ const achNameMap = (() => { let m = null; return () => { if(m) return m; m = {};
         const data = {kind:S.fightKind, boss, elite, bossKey, eliteKeys, room:S.room, round:S.round};
         achEmit('fightWon', data); if(boss) achEmit('bossWon', data); if(elite) achEmit('eliteWon', data); } } catch(e){}
     return _v.apply(this, arguments); }; }
-function achRunEnd(won){ try { if(achOff() || !S.rs || ACH.ended === S.rs) return; ACH.ended = S.rs; achEmit('runEnd', {won:!!won, room:S.room, mult:achMult()}); } catch(e){} }
+function achRunEnd(won){ try { if(achOff() || !S.rs || ACH.ended === S.rs) return; ACH.ended = S.rs;
+    /* Endboss (Paket 11): mit FIN_ON zaehlt "Run gewonnen" nur nach dem Sieg ueber Ommathra (d.fin); Leave/End vorher = won:false. Ohne FIN_ON unveraendert. */
+    const fo = typeof FIN_ON !== 'undefined' && FIN_ON, fin = !!(fo && won && S.fin && S.fin.st === 'won');
+    achEmit('runEnd', {won:fo ? fin : !!won, fin, room:S.room, mult:achMult()}); } catch(e){} }
 { const _rw = runWon; runWon = function(){ const r = _rw.apply(this, arguments); achRunEnd(true); return r; }; }
 { const _df = defeat; defeat = function(){ const r = _df.apply(this, arguments); try { if(S.phase === 'lost') achRunEnd(false); } catch(e){} return r; }; }
 { const _pc = playCard; playCard = function(h, i){

@@ -203,10 +203,10 @@ function fxtScoreParts(won){
   const rs = S.rs; if(!rs) return null; let deaths = 0; for(const id in rs.h) deaths += rs.h[id].falls || 0;
   const {fl, ol} = lbRooms(rs.fl, rs.ol), diff = S.difficulty || 'normal';
   const bd = lbBreakdown({fl, ol, deaths, won:won ? 1 : 0, difficulty:diff, dm:S.diffMult || undefined});
-  const sum = {n:0, e:0, b:0}, cnt = {n:0, e:0, b:0}; fl.forEach(([r, t, z]) => { sum[t] += lbFightPts(r, t, z); cnt[t]++; });
-  const raw = [['Fights won', cnt.n ? cnt.n + '×' : '', sum.n, ''], ['Elites', cnt.e ? cnt.e + '×' : '', sum.e, ''], ['Bosses', cnt.b ? cnt.b + '×' : '', sum.b, ''],
+  const sum = {n:0, e:0, b:0, f:0}, cnt = {n:0, e:0, b:0, f:0}; fl.forEach(([r, t, z]) => { sum[t] += lbFightPts(r, t, z); cnt[t]++; });
+  const raw = [['Fights won', cnt.n ? cnt.n + '×' : '', sum.n, ''], ['Elites', cnt.e ? cnt.e + '×' : '', sum.e, ''], ['Bosses', cnt.b ? cnt.b + '×' : '', sum.b, ''], ['Final boss', cnt.f ? cnt.f + '×' : '', sum.f, ''],
     ['Other rooms', ol.length ? ol.length + '×' : '', bd.other, ''], ['Falls', deaths ? deaths + '×' : '', -bd.pen, 'neg'],
-    ['Victory', '', bd.win, 'bon'], ['All biomes cleared', '', bd.clear, 'bon']].filter((x, i) => i === 0 || x[2] !== 0);
+    ['Victory', '', bd.win, 'bon'], ['All biomes cleared', '', bd.clear, 'bon'], ['Ommathra defeated', '', bd.fin, 'bon']].filter((x, i) => i === 0 || x[2] !== 0);
   let cum = 0, prev = 0; const rows = raw.map(([l, c, v, cls]) => { cum += v; const r = Math.round(cum), d = r - prev; prev = r; return {l, c, v:d, cls}; });
   const base = Math.max(0, prev);
   const DF = (typeof LB_DIFFS !== 'undefined' && LB_DIFFS[diff]) || {name:'Normal', f:1};
