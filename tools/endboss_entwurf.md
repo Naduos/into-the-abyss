@@ -152,6 +152,8 @@ Thema: Das Herz der Abyss ist ein Auge. Es hat den Helden den ganzen Run zugeseh
 
 ---
 
+> **Phasenwechsel-Reinigung (Nutzer 10.12., gilt für ALLE Bosse mit Phasen/HP-Locks):** gemeinsame Funktion `c3BossCleanse(e)` in `ev2/c30/mech.js` (Phasen-Bosse über `checkBossPhase`, reine Lock-Bosse beim Erreichen des Locks). Entfernt werden nur Debuffs, die von selbst über Züge verfallen: Poison, Burn, Bleed, Weak, Vulnerable, Ice, Radiant Burn (samt `m2dot`), Scorch (samt `m2scT`), Dream, Brittle (Nutzerliste), Drained, Shaken, Fear, Hunter's Mark, Taunted, Bribed, Exposed, Sealed, Smitten, Dirge, Lightning Rod, Sigil, Portal, Infection/Virulence/Patient Zero (Countdown). Bleiben: Mark (verfällt nie), Deserves a Beating, Death Sentence, Condemned, Forsaken, Starcurse, Dark Constellation, Benediction Burn, Branded (alle kampflang), Pain Chain, Duel, Fallen, gesperrte Boss-Mechaniken (`locked`/`om*`). Unbekannte Status entscheidet der Tooltip-Text (kampflang → bleibt, Zug-/Tick-Abbau → weg, sonst bleibt). Poison bleibt bei Sealed Veins. Keine DoT-Ticks mehr im Memory-Fenster nach dem Reset.
+
 ## 3. Kernmechanik „Memory“ (exakte Regeln)
 
 **Kurz:** An den HP-Locks 75 % und 50 % (am Lock 25 % nicht, Phase 3 ist der Reset) merkt sich der Boss **pro Held** die Quelle, mit der dieser Held ihm in der beendeten Phase am meisten Schaden gemacht hat, und nimmt von **dieser Quelle dieses Helden** für den Rest des Kampfes weniger Schaden: **50 %** durch Lock-Lernen, in Phase 4 **+25 % je Lernen bis 75 %**. Unremovable.
@@ -329,7 +331,7 @@ Ein Tidecaller-Echo mit 3–5 Dienern macht so etwa 15–50 Schaden pro Runde zu
 Koop-Determinismus: Alle Echo-Zähler liegen am Echo (`e.echo = {res:{…}, snap:{gold, corr, spirit}}`), werden nur in deterministisch ausgeführten Aktionen geändert; Zufall (Drunken-Ziele, Tumult, Kartenauswahl) nur über `rng()` in Absicht/Ausführung wie bei allen Gegnern. Schnappschüsse werden beim Erscheinen genommen und gespeichert (Rejoin/Log-Nachspielen gleich).
 Neue Subklasse → Zeile in dieser Tabelle gehört zur Subklassen-Checkliste („Endboss-Echo“).
 
-**Boss-Zyklus 3:** **Mirror Lance** Pierce 13 (≈ 41, dahinter halb) → **Shatterglass** Area 6 + Bleed 2 (≈ 19 je Held) → **Reflect**: belebt ein gefallenes Echo (das des Helden mit dem meisten Schaden in dieser Phase; jedes nur einmal), sonst Block 18 + Strength 1.
+**Boss-Zyklus 3:** **Mirror Lance** Pierce 10 (≈ 32, dahinter halb; bewusst schwach, die Spiegelbilder sind das Hauptproblem) → **Shatterglass** Area 6 + Bleed 2 (≈ 19 je Held) → **Reflect**: belebt ein gefallenes Echo (das des Helden mit dem meisten Schaden in dieser Phase; jedes nur einmal), sonst Block 18 + Strength 1.
 **Gegenspiel:** Zielabsprache (fremde Echoes töten), Absichts-Fächer lesen und Block passend planen, Area trifft fremde Echoes. Wer ein Deck voller schwerer Angriffe hat, bekommt einen gefährlicheren Spiegel – Echo zuerst töten lassen.
 **Solo:** ein Echo, nicht immun; sonst dieselben Werte wie im Koop (HP 54, × 0,7, Deckel 75/50 %, 75 % Schadensminderung für Ommathra, solange es lebt).
 
@@ -338,7 +340,7 @@ Neue Subklasse → Zeile in dieser Tabelle gehört zur Subklassen-Checkliste (�
 - **Kein Lernen in dieser Phase:** Am Lock 25 % lernt er nichts (3.3). Phase 3 ist der Reset.
 - **Shard:** HP-Basis 22 × mult × 1,75 (≈ **85**, solo × 0,6 ≈ 51). **Nimmt von allem vollen Schaden** (keine Memory-Resistenz, auch nicht gegen den eigenen Helden; jeder Held darf jeden Kristall angreifen). Status `shard` (Unremovable): „Memory Shard: holds everything Ommathra remembers about <Hero>. Destroy it to make Ommathra forget all of it.“ Zerstört → **alle Resistenzen gegen diesen Helden auf 0**. In Phase 4 kann er neu lernen (nur live über Fixation).
 - **Nicht zerstörte Kristalle (Empfehlung):** Beim Wechsel zu Phase 4 werden sie ins Auge gesaugt, **die Resistenzen dieses Helden bleiben bestehen**. Sonst wäre das Zerstören bedeutungslos; so ist die Phase eine echte Entscheidung (Alternative Q4). **Recollection:** am Ende jedes Boss-Zugs je lebendem Shard Block 5 für den Boss (≈ 16).
-- Zyklus 3: **Shard Storm** Area 5 ×2, +1 je Treffer pro lebendem Shard → **Undertow** Einzel 15 vorderster Held + Brittle 1 (≈ 48) → **Recall** Block 14 + Weak 1 alle Helden.
+- Zyklus 3 (Reihenfolge seit 10.12.): **Undertow** Einzel 15 vorderster Held + Brittle 1 (≈ 48) → **Shard Storm** Area 5 ×2, +1 je Treffer pro lebendem Shard → **Recall** Block 14 + Weak 1 alle Helden.
 - Gegenspiel: Kristalle brechen (alle Resistenzen gegen den Helden weg, weniger Block, schwächerer Shard Storm) oder direkt aufs Lock. Koop: Helden mit vielen/hohen Resistenzen zuerst; die anderen helfen beim Brechen.
 - Anzeige im Kristall: die Symbole aller gespeicherten Quellen als kleiner Ring (max. 4 sichtbar, sonst „+N“).
 
@@ -378,7 +380,7 @@ Easy: über `easyF`, Memory-Mindestwert 5 %, Echoes 4 Energie.
 | Angriff | Basis | 1 Held | 2 | 3 | 4 |
 |---|---|---|---|---|---|
 | Piercing Stare / Undertow / Abyssal Gaze | 15 | 34 | 48 | 56 | 68 |
-| Mirror Lance (Pierce) | 13 | 30 | 41 | 49 | 59 |
+| Mirror Lance (Pierce) | 10 | 23 | 32 | 38 | 45 |
 | Area (Grasping Dark 7) | 7 | 22 je Held | 22 | 22 | 22 |
 | Echo (5 Energie, Spätspiel-Deck, mit Passive, × 0,7) | – | ≈ 28–50 (× 0,7) | ≈ 28–50 je Echo im eigenen Zug, starke Decks bis 75 % max HP des Helden; reaktiv bis 50 % pro Runde | gleich | gleich |
 

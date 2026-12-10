@@ -45,12 +45,12 @@ const omAI = e => {
     if(i === 1) return {atk:'aoe', dmg:7, name:'Grasping Dark', omx:'grasp'};
     return {block:16, name:'Slow Blink', omx:'blink', ...(solo() ? {} : {vulnerable:1})}; }
   if(ph === 2){ const i = (t - 1) % 3;                                    // PLATZHALTER (Paket 7): ohne Echoes
-    if(i === 0) return {atk:'pierce', dmg:13, name:'Mirror Lance', omx:'lance'};
+    if(i === 0) return {atk:'pierce', dmg:10, name:'Mirror Lance', omx:'lance'};
     if(i === 1) return {atk:'aoe', dmg:6, name:'Shatterglass', omx:'glass', omBleed:2};
     return {block:18, strength:1, name:'Reflect', omx:'reflect'}; }
   if(ph === 3){ const i = (t - 1) % 3, n = shardsOf().length;
-    if(i === 0) return {atk:'aoe', dmg:5 + n, hits:2, name:'Shard Storm', omx:'storm', omN:n};
-    if(i === 1) return {atk:'front', dmg:15, brittle:1, name:'Undertow', omx:'under'};
+    if(i === 0) return {atk:'front', dmg:15, brittle:1, name:'Undertow', omx:'under'};
+    if(i === 1) return {atk:'aoe', dmg:5 + n, hits:2, name:'Shard Storm', omx:'storm', omN:n};
     return {atk:'aoe', block:14, weak:1, name:'Recall', omx:'recall'}; }
   const i = (t - 1) % 2;
   if(i === 0) return {atk:'aoe', dmg:7 + (e.omSing || 0) * (hd ? 2 : 1), name:'Singularity', omx:'sing'};
@@ -100,10 +100,7 @@ const ow = fn => function(t, amount){
   if(!t || t.hero || t.key !== KEY) return fn.apply(this, arguments);
   const args = Array.prototype.slice.call(arguments), u = (t.status && t.status.omUnraveling) | 0;
   if(u > 0 && amount > 0) args[1] = Math.max(1, Math.round(amount * (1 + .06 * u)));       // Unraveling: N x 6 % mehr Schaden
-  const tot = () => t.hp + (t.block || 0) + ((t.status && t.status.aegis) || 0), b0 = tot();
-  const r = fn.apply(this, args);
-  try { const a = S.actor; if(!PREVIEW && a && a.hero){ const lost = b0 - tot(); if(lost > 0){ t.omDmg = t.omDmg || {}; t.omDmg[a.id] = (t.omDmg[a.id] || 0) + lost; } } } catch(x){}
-  return r; };
+  return fn.apply(this, args); };                                  // Zaehlung + Resistenzen: ommathra_mem.js
 dealDamage = ow(dealDamage); loseHP = ow(loseHP);
 const omTop = e => { const m = e.omDmg || {}; let best = null, bv = 0; for(const h of living()) if((m[h.id] || 0) > bv){ best = h; bv = m[h.id]; } return best; };
 function omPickWatched(e){
@@ -160,10 +157,12 @@ function omClearWatch(e){ delete e.status.omGaze; omSetWatched(null); }
     return r; }; }
 
 /* ---------------------------------------------------------------- Phasen */
+/* Phasenwechsel-Reinigung: gemeinsame Funktion c3BossCleanse (mech.js), gilt fuer alle Bosse; om*-Mechaniken sind gesperrt und bleiben. */
+function omCleanse(e){ c3BossCleanse(e); e.frozen = false; e.freezeCD = false; e.ccImmune = false; updateUnit(e); }
 async function omEnter2(e){ omClearWatch(e); }                      // PLATZHALTER Echoes (Paket 7): hier spaeter je Held ein Echo beschwoeren
 async function omEnter3(e){                                         // PLATZHALTER Memory (Paket 5): ein Kristall je lebendem Held, noch ohne Gedaechtnis
   const hd = hardOn(), hp = Math.max(1, Math.round(22 * MULT * ENEMY_HP_MULT * (solo() ? .6 : 1) * (hd ? 1.25 : 1)));
-  const L = living().slice(0, 4); let k = 0;
+  const L = OMMEM.shardHeroes(); let k = 0;
   for(const h of L){ if(S.enemies.filter(o => !o.dead).length >= MAX_ENEMIES) break;
     const g = makeEnemy(SH_T, MULT); g.hp = g.maxHp = hp; g.omHero = h.id; g.summoner = e.id; g.name = 'Memory Shard';
     const i = S.enemies.indexOf(e), before = k % 2 === 0; k++;
@@ -177,7 +176,8 @@ async function omEnter4(e){
   delete e.status.omRecollect; e.omSing = 0; e.status.omUnraveling = 0; delete e.status.omUnraveling; updateUnit(e); }
 function omRecollect(e){ const n = shardsOf().length; if(n) e.status.omRecollect = n; else delete e.status.omRecollect; if(!PREVIEW) updateUnit(e); }
 { const _ke = killEnemy;
-  killEnemy = function(e){ const r = _ke.apply(this, arguments);
+  killEnemy = function(e){ try { if(isS(e) && !PREVIEW) OMMEM.onShardDeath(e); } catch(x){ console.error(x); }
+    const r = _ke.apply(this, arguments);
     try { if(isS(e)){ const b = bossOf(); if(b && !b.dead){ omRecollect(b); if(b.intent && b.intent.omx === 'storm'){ b.intent.omN = shardsOf().length; b.intent.dmg = Math.max(1, Math.round((5 + b.intent.omN) * b.mult * MV * easyF())); updateUnit(b); } } } } catch(x){}
     return r; }; }
 { const _cb = checkBossPhase;
@@ -189,9 +189,11 @@ function omRecollect(e){ const n = shardsOf().length; if(n) e.status.omRecollect
       const to = ++e.phase, ph = BOSS_PHASES[KEY][to], sh = shardsOf().map(s => s.el).filter(Boolean);
       if(!fast()){ try { await ommaPhase(e, to, {echoes:[], shards:to === 4 ? sh : []}); } catch(x){ console.warn(x); } }
       e.el.classList.remove('phase2', 'phase3', 'phase4'); e.el.classList.add(to >= 3 ? 'phase3' : 'phase2', 'phase' + to);
-      ['poison', 'burn', 'ice', 'weak', 'vulnerable'].forEach(k => delete e.status[k]);
+      omCleanse(e);
       e.frozen = false; e.freezeCD = false; e.ccImmune = false; updateUnit(e);
       if(!fast()){ try { await banner(`Phase ${to}: ${ph.name}`, ph.desc, 1400); } catch(x){} }
+      let learned = []; try { learned = to <= 3 ? OMMEM.learnAtLock(e, to - 1) : (OMMEM.phase4Start(e), []); OMMEM.sync(e); } catch(x){ console.error('omma learn', x); }
+      if(learned.length && !fast()){ try { await ommaLearn(e, learned); } catch(x){ console.warn(x); } }
       await ph.enter(e);
       e.turn = 0;
       rollIntent(e); e.intentDone = false; updateUnit(e); } }; }
@@ -214,8 +216,8 @@ function omRecollect(e){ const n = shardsOf().length; if(n) e.status.omRecollect
 { const _uu = updateUnit;
   updateUnit = function(u){ const r = _uu.apply(this, arguments);
     try { if(isS(u) && u.el && !PREVIEW){ const sp = u.el.querySelector('.sprite'), cur = sp && sp.querySelector(':scope > svg');
-        if(cur && cur.dataset.omS !== String(u.omHero)){ const h = S.heroes[u.omHero], t = document.createElement('div'); t.innerHTML = OMMA.shardSvg([], h ? h.spec : ''); const nu = t.firstElementChild;
-          if(nu){ nu.dataset.omS = String(u.omHero); cur.replaceWith(nu); } } } } catch(x){}
+        if(cur && cur.dataset.omS !== u.omHero + ':' + OMMEM.sig(u.omHero)){ const h = S.heroes[u.omHero], t = document.createElement('div'); t.innerHTML = OMMA.shardSvg(OMMEM.srcsFor(u.omHero), h ? h.spec : ''); const nu = t.firstElementChild;
+          if(nu){ nu.dataset.omS = u.omHero + ':' + OMMEM.sig(u.omHero); cur.replaceWith(nu); } } } } catch(x){}
     return r; }; }
 { const _fe = finEndRun;
   finEndRun = async function(){

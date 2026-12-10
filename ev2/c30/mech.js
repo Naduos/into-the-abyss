@@ -82,6 +82,33 @@ function c3PullLast(){
 /* ---------- Sealed Veins (Deathbringer) ---------- */
 const c3SealedOn = () => !!(S.c3sealed && S.c3sealed.until >= (S.round || 1));
 const c3Sealed = e => c3SealedOn() && !e.hero;
+/* ---------- Phasenwechsel-Reinigung (Nutzer 10.12.): EINE gemeinsame Funktion fuer alle Bosse mit Phasen/HP-Locks ----------
+   Entfernt nur Debuffs, die von selbst ueber Zuege verfallen (Dauer-/Abklingstapel, Zugdauer). Bleiben: kampflange Effekte, Marks ohne Verfall,
+   gesperrte Boss-Mechaniken (STATUS.locked/LOCKED_BUFFS, om*), Skill-/Power-Effekte mit Kampfdauer. Entscheidung je Status ueber die Tabelle,
+   unbekannte Status ueber den Tooltip-Text (kampflang -> bleibt, Zug-/Tick-Abbau -> weg, sonst bleibt). Ausnahme: Poison bleibt bei Sealed Veins. */
+const C3_CL_REMOVE = {poison:'Tick-Abbau (-1 je Tick)', burn:'Tick-Abbau (-1 je Tick)', bleed:'Tick-Abbau (-1 je Tick)', weak:'Zugdauer', vulnerable:'Zugdauer', ice:'Aufbau-Stapel, Zugdauer des Frostes', radiance:'Radiant Burn: Zugdauer (m2dot)',
+  scorch:'Zugdauer (m2scT)', dream:'Nutzer-Liste (Aufbau-Stapel)', brittle:'Nutzer-Liste', drained:'naechste Runde', shaken:'naechster Angriff', fear:'1 Runde', hunted:'1 Zug', taunted:'naechster Angriff', frozen:'naechster Zug', corruptedMind:'naechster Zug',
+  sfBribed:'Zugdauer', celExposed:'bis zum naechsten Zug des Mages', celSealed:'Zugdauer', celSmite:'nur dieser Zug', celDirge:'naechster Radiant-Tick (Radiant wird entfernt)',
+  swRod:'Zugdauer', c3sigil:'zuendet im naechsten Zug', c3portal:'zuendet im naechsten Zug', dbInfect:'Countdown in Zuegen', dbVir:'gehoert zur Infektion', dbZero:'gehoert zur Infektion'};
+const C3_CL_KEEP = {mark:'verfaellt nie', owed:'bis eingeloest', sentence:'zaehlt Angriffe, kein Zeitverfall', condemned:'kampflang', celCondemned:'kampflang', celForsaken:'kampflang', celStarcurse:'kampflang', celDarkConst:'kampflang', benedBurn:'kampflang (Tooltip)',
+  swBrand:'kampflang', c3chain:'bis ein Verkettetes stirbt', c3duel:'bis der Duellant stirbt', c3sealed:'Siegel von Sealed Veins (haelt Poison)', c3trapped:'Falle (Skill) bis zum Angriff', c3decoy:'Falle (Skill) bis zum Angriff', hauled:'Boss-Mechanik', sgShut:'gesperrt'};
+function c3BossCleanse(e){
+  const gone = [], kept = {}; if(!e || !e.status) return {gone, kept};
+  const keys = new Set(Object.keys(C3_CL_REMOVE)); try { DEBUFF_SET.forEach(k => keys.add(k)); } catch(x){} try { ENEMY_DEBUFFS.forEach(k => keys.add(k)); } catch(x){}
+  for(const k of keys){ if(!(k in e.status)) continue;
+    let lk = k.startsWith('om'); try { lk = lk || LOCKED_BUFFS.has(k) || !!(STATUS[k] && STATUS[k].locked); } catch(x){}
+    if(lk){ kept[k] = 'gesperrte Boss-Mechanik'; continue; }
+    if(k === 'poison' && c3Sealed(e)){ kept[k] = 'Sealed Veins'; continue; }
+    let rm = null;
+    if(k in C3_CL_REMOVE) rm = true; else if(k in C3_CL_KEEP) rm = false;
+    else { let t = ''; try { t = String(STATUS[k].tip(e.status[k], e)).replace(/<[^>]+>/g, ''); } catch(x){}
+      rm = /rest of the fight|end of the fight|whole fight|for this fight|until it dies|do not fade|never fade/i.test(t) ? false : /turn|round|each tick|reduced by 1|loses 1 stack|decay|fades/i.test(t); }
+    if(rm){ delete e.status[k]; gone.push(k); } else kept[k] = C3_CL_KEEP[k] || 'kein Zeitverfall / kampflang'; }
+  if(gone.includes('radiance')) e.m2dot = [];
+  if(gone.includes('scorch')) e.m2scT = 0;
+  if(e.dotBy){ for(const k of ['poison', 'burn', 'bleed']) if(!(k in e.status)) delete e.dotBy[k]; }
+  return {gone, kept}; }
+
 function c3SealedSync(){
   for(const e of (S.enemies || [])){ if(e.dead) continue;
     if(c3SealedOn() && e.status.poison) e.status.c3sealed = S.c3sealed.until - S.round + 1; else delete e.status.c3sealed;
@@ -903,6 +930,7 @@ function c3BossShield(t){ const n = Math.round(t.maxHp * (t.bsShield || 0.2)); t
     const r = fn.apply(this, arguments);
     if(cap != null && !t.dead && t.hp <= cap){                          // Kette erreicht
       if(act) t._bsLockAct = act;
+      try { if(!BOSS_PHASES[t.key === 'b_khepri' ? 'khepri' : t.key]){ const cl = c3BossCleanse(t); if(cl.gone.length && !PREVIEW){ floatText(t, 'Cleansed!', 'heal-f'); updateUnit(t); } } } catch(x){ console.error('boss cleanse', x); }   // Bosse mit Phasen reinigt checkBossPhase; reine HP-Lock-Bosse hier
       if(act && C3_ACT === act) t._bsShieldPend = (t._bsShieldPend || 0) + 1; else c3BossShield(t);
     }
     return r; };
