@@ -176,6 +176,7 @@ function botEvent(){
     return {t:'ev', op:'leave', h:S.party[0]};
   }
   if(BOTSTATE.evN > 120) return {t:'ev', op:'leave', h:S.party[BOTSTATE.evN % S.party.length]};                       // hängt fest → Lauf als "stuck" melden
+  { const up = document.querySelector('#upPreview #uppYes'); if(up){ BOTSTATE.evEl = up; return {t:'evclick', k:'uppYes'}; } }   // Upgrade-Vorschau (Djinn Power, Schmiede …) liegt in #stage, nicht in roomScreen: bestätigen
   try { showEvent(); } catch(e){}
   const rs = typeof roomScreen !== 'undefined' ? roomScreen : document.body;
   const key = b => (b.id || '') + '|' + (b.textContent || '').trim().slice(0, 40) + '|' + JSON.stringify(Object.assign({}, b.dataset));
