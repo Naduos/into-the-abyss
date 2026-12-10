@@ -35,7 +35,7 @@ CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
     try { r = await _mp.apply(this, arguments); } finally { s.ax = ax; }
     const e = target && !target.hero && !target.dead ? target : (alive()[0] || null);
     if(e && !h.dead){
-      const q = e.m2bb = e.m2bb || {pct:0, ticks:0, by:h.id}; q.pct += X; q.by = h.id;
+      const q = e.m2bb = e.m2bb || {pct:0, ticks:0, by:h.id}; q.pct += X; q.by = h.id; if(!PREVIEW) try { statAdd(h, 'debuff', X, 'benedBurn'); } catch(er){}
       e.status.benedBurn = celBBNow(q); if(!PREVIEW){ floatText(e, 'Benediction Burn', 'crit-f'); try { gxDebuff(e, 'benedBurn'); } catch(er){} } updateUnit(e);
       histNote(`Benediction Burn on ${e.name}: ${celBBNow(e.m2bb)}% max HP per enemy turn`);
     }
