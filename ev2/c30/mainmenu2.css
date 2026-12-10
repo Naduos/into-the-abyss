@@ -25,7 +25,7 @@ html body #titleScreen.mm2 #tiCont.mm2-cont{overflow:visible;display:flex;flex-d
 #tiCont .mm2-ct{display:block;font:700 26px/1.05 'Abyss Serif',Georgia,serif;letter-spacing:.6px}
 #tiCont .mm2-row1,#tiCont .mm2-row2{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;text-shadow:none;letter-spacing:0}
 #tiCont .mm2-party{display:flex;gap:3px}
-#tiCont .mm2-face{display:block;width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px solid #5a3a0c;background:radial-gradient(circle at 50% 35%,#fff1c8,#d39a38 80%);box-shadow:0 1px 0 rgba(255,248,220,.5);font-style:normal}
+#tiCont .mm2-face{display:block;width:34px;height:34px;border-radius:50%;overflow:hidden;border:2px solid #5a3a0c;background:radial-gradient(circle at 50% 35%,#fff1c8,#d39a38 80%);box-shadow:0 1px 0 rgba(255,248,220,.5);font-style:normal}
 #tiCont .mm2-face svg{display:block;width:100%;height:100%}
 #tiCont .mm2-biome{display:flex;align-items:center;gap:5px;padding:2px 9px 2px 4px;border-radius:14px;background:linear-gradient(#2c2034,#1a1220);border:1.5px solid #5a3a0c}
 #tiCont .mm2-biome b{font:700 13px Georgia,serif;color:var(--mm2bc,#f0e4d0);white-space:nowrap}
@@ -60,7 +60,7 @@ html body #titleScreen .mm2-badge:focus-within{border-color:#e0b45a;box-shadow:i
 #mm2Badge .mm2-nm{display:flex;flex-direction:column;cursor:text;min-width:0}
 #mm2Badge .mm2-nm small{font:700 9.5px 'Abyss Serif',Georgia,serif;letter-spacing:2px;text-transform:uppercase;color:#b48ae0;opacity:.85}
 #mm2Badge .mm2-nrow{display:flex;align-items:center;gap:6px}
-html body #mm2Badge input#tiName{width:146px;border:0;padding:0;margin:0;background:transparent;color:#f0e4d0;font:700 16px 'Abyss Serif',Georgia,serif;outline:none;text-shadow:0 1px 2px #000}
+html body #mm2Badge input#tiName{width:192px;border:0;padding:0;margin:0;background:transparent;color:#f0e4d0;font:700 16px 'Abyss Serif',Georgia,serif;outline:none;text-shadow:0 1px 2px #000}
 html body #mm2Badge input#tiName::placeholder{color:#e6c884;opacity:.9;font-style:italic;font-weight:600}
 #mm2Badge .mm2-pen{display:block;width:14px;height:14px;opacity:.7;transition:opacity .2s;font-style:normal}
 #mm2Badge .mm2-pen svg{display:block;width:100%;height:100%}

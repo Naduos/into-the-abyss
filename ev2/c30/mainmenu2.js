@@ -45,11 +45,21 @@ function mm2Ago(t){
 function mm2FaceHtml(h){
   try { const svg = (h.spec && SPEC_ART[h.spec]) || SVG[clsOf(h.id)] || ''; return svg ? svgUid(svg) : ''; } catch(e){ return ''; }
 }
+/* Gesicht-Ausschnitt: pro Spec (x-Verschiebung, y-Start, Kantenlaenge als Anteil der Figurbreite/-hoehe); Kronen/Geweihe werden uebersprungen */
+const MM2_FACE = {elemental:{top:.19, w:.62, dx:0}, druid:{top:.13, w:.66, dx:0}};
+/* Der Ausschnitt wird in einem unsichtbaren, voll deckenden Container berechnet (unabhaengig von Einblend-Animation/Layout des Titels) */
+function mm2FaceBox(svg, spec){
+  const probe = document.createElement('div'); probe.style.cssText = 'position:fixed;left:-9999px;top:0;width:200px;height:200px;opacity:1;pointer-events:none';
+  const c = svg.cloneNode(true); c.removeAttribute('width'); c.removeAttribute('height'); c.style.cssText = 'display:block;width:200px;height:200px;opacity:1';
+  probe.appendChild(c); document.body.appendChild(probe);
+  try { const b = (typeof avatarBox === 'function' && avatarBox(c)) || c.getBBox(); if(!b || !b.width) return null;
+    const o = MM2_FACE[spec] || {top:.02, w:.8}, side = Math.min(b.width * o.w, b.height * .5) , cx = b.x + b.width / 2 + (o.dx || 0) * b.width, top = b.y + b.height * (o.top || 0) - side * .04;
+    return [cx - side / 2, top, side, side]; } catch(e){ return null; } finally { probe.remove(); }
+}
 function mm2CropFaces(root){
   root.querySelectorAll('.mm2-face svg').forEach(svg => {
-    try { const b = (typeof avatarBox === 'function' && avatarBox(svg)) || svg.getBBox(); if(!b || !b.width) return;
-      const side = Math.min(b.width * .8, b.height * .5), cx = b.x + b.width / 2, top = b.y - side * .04;
-      svg.setAttribute('viewBox', `${cx - side / 2} ${top} ${side} ${side}`); svg.setAttribute('preserveAspectRatio', 'xMidYMin slice');
+    try { const v = mm2FaceBox(svg, svg.closest('.mm2-face').dataset.spec); if(!v) return;
+      svg.setAttribute('viewBox', v.join(' ')); svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
       svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('overflow', 'hidden'); } catch(e){}
   });
 }
@@ -68,7 +78,7 @@ function mm2DiffInfo(sv){
 /* Inhalt des Continue-Knopfs */
 function mm2ContHtml(sv, more){
   const heroes = (sv.heroes || []).slice(0, 4), bi = sv.biome && typeof BIOMES !== 'undefined' && BIOMES[sv.biome], D = mm2DiffInfo(sv);
-  const faces = heroes.map(h => `<i class="mm2-face" data-tip="${mm2Esc(mm2SpecName(h))}">${mm2FaceHtml(h)}</i>`).join('');
+  const faces = heroes.map(h => `<i class="mm2-face" data-spec="${mm2Esc(h.spec || '')}" data-tip="${mm2Esc(mm2SpecName(h))}">${mm2FaceHtml(h)}</i>`).join('');
   const bIco = bi && MM2_BIOME_ICON[sv.biome] ? `<i class="mm2-bico">${mm2Svg(MM2_BIOME_ICON[sv.biome])}</i>` : '';
   const bCol = bi && bi.color ? ` style="--mm2bc:${bi.color}"` : '';
   const dTip = D.mods.length ? `${D.name} with ${D.mods.length} modifier${D.mods.length > 1 ? 's' : ''}: ${D.names.join(', ')}. Score ×${D.f.toFixed(2)}` : `${D.name}${D.f !== 1 ? `. Score ×${D.f.toFixed(2)}` : ''}`;
@@ -86,7 +96,7 @@ function mm2Continue(){
   if(!used.length) return;
   const last = used.slice().sort((x, y) => (y.sv.at || 0) - (x.sv.at || 0))[0];
   b._mm2 = true; b.classList.add('mm2-cont');
-  try { b.innerHTML = mm2ContHtml(last.sv, used.length - 1); requestAnimationFrame(() => mm2CropFaces(b)); }
+  try { b.innerHTML = mm2ContHtml(last.sv, used.length - 1); mm2CropFaces(b); requestAnimationFrame(() => mm2CropFaces(b)); }
   catch(e){ console.warn('mm2 continue', e); }
 }
 /* Spieler-Abzeichen: ausgeruesteter Kartenruecken + Name (Input #tiName bleibt dasselbe Element -> alte Speicher-Logik) */
@@ -96,6 +106,11 @@ function mm2BadgeBack(){
   const id = typeof cardBackId !== 'undefined' ? cardBackId : ''; if(w.dataset.id === id && w.firstChild) return;
   w.dataset.id = id; w.innerHTML = ''; w.appendChild(cardBackEl(30));
   try { const B = CARD_BACKS[id]; w.dataset.tip = `Card back: ${B && B.name ? B.name : 'Abyss'}. Click to change`; } catch(e){}
+}
+/* Name passt immer komplett ins Feld: Schrift verkleinert sich nur so weit wie noetig (16 -> 11px) */
+function mm2FitName(nm){
+  try { let fs = 16; nm.style.fontSize = fs + 'px';
+    while(fs > 10 && nm.scrollWidth > nm.clientWidth - 3){ fs -= .5; nm.style.fontSize = fs + 'px'; } } catch(e){}
 }
 function mm2Badge(){
   const t = document.getElementById('titleScreen'), lab = t && t.querySelector('label.ti-prof'), nm = document.getElementById('tiName');
@@ -111,9 +126,10 @@ function mm2Badge(){
     if(lab) lab.remove();
     bd.querySelector('.mm2-back').addEventListener('click', ev => { ev.stopPropagation(); try { cbOpenTab(); } catch(e){ try { achOpen(); } catch(e2){} } });
     const upd = () => bd.classList.toggle('mm2-empty', !nm.value.trim());
-    nm.addEventListener('input', upd); nm.addEventListener('keydown', ev => { if(ev.key === 'Enter') nm.blur(); }); upd();
+    nm.addEventListener('input', () => { upd(); mm2FitName(nm); }); nm.addEventListener('keydown', ev => { if(ev.key === 'Enter') nm.blur(); }); upd();
+    if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => mm2FitName(nm));
   }
-  mm2BadgeBack();
+  mm2BadgeBack(); mm2FitName(nm);
 }
 function mm2Apply(){
   try { if(!document.getElementById('titleScreen')) return;
