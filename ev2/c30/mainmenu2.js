@@ -95,9 +95,8 @@ function mm2Continue(){
   let used = []; try { used = c3SlotList().filter(x => x.sv); } catch(e){}
   if(!used.length) return;
   const last = used.slice().sort((x, y) => (y.sv.at || 0) - (x.sv.at || 0))[0];
-  b._mm2 = true; b.classList.add('mm2-cont');
-  try { b.innerHTML = mm2ContHtml(last.sv, used.length - 1); mm2CropFaces(b); requestAnimationFrame(() => mm2CropFaces(b)); }
-  catch(e){ console.warn('mm2 continue', e); }
+  b._mm2 = true;   // 10.12. (Nutzer): schlichter Continue-Knopf ohne Run-Infos, die Auswahl der Spielstaende oeffnet sich beim Klick
+  b.textContent = 'Continue';
 }
 /* Spieler-Abzeichen: ausgeruesteter Kartenruecken + Name (Input #tiName bleibt dasselbe Element -> alte Speicher-Logik) */
 const MM2_PEN = `<svg viewBox="0 0 16 16"><path d="M2.5 13.5 L3.3 10.4 L10.9 2.8 L13.2 5.1 L5.6 12.7Z" fill="#e6c884" stroke="#1a1006" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.6 4.1 L11.9 6.4" stroke="#1a1006" stroke-width="1.1"/><path d="M4.4 10.6 L10.6 4.4" stroke="#fff6d8" stroke-width=".9" opacity=".35"/></svg>`;
