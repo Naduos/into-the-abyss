@@ -227,6 +227,7 @@ function b2Playable(h, c){
   return !(d.unplayable || s.cost > h.energy || s.depthCost > (h.status.depth || 0) || lacksSanity(h, s) || (typeof noServant === 'function' && noServant(h, s)) || (typeof axBlocked === 'function' && axBlocked(h, s)) || BOTSTATE.stuck[c.id]);
 }
 function b2Options(s){
+  if(s && s.ax && s.ax.c3 === 'kostyle') return ['off', 'def'];   // Knockout Champion: Ring Entrance, beide Kampfstile werden durchgespielt
   if(!s || !s.style) return [null];
   if(s.style === 'both') return ['steal|plunder', 'heal|plunder', 'steal|pierce', 'heal|pierce', 'transfer|plunder'];
   const L = DRUNK_OPTS[s.style]; return L && L.length > 1 ? L.map(o => o.id) : [null];

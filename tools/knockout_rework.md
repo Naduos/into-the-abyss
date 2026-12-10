@@ -1,3 +1,6 @@
+# Knockout Champion – Stand 10.12. (Umbau nach Excel-Seite NADU NADU NADU, `tools/ko_nadu.json`)
+Gilt vor allem darunter: Karten geben kaum noch Fury. Kampfstile (Namen unveraendert): Offensiv = 2 Fury je gewonnenem Might-Stapel, Defensiv = 1 Fury je gewonnenem Guard-Stapel (jede Quelle). Counter Punch nur mit gewaehltem Stil upgradebar (Offensiv +5 %/+10 % der Max HP des Ziels, Defensiv +5/+7 Schaden pro Guard). Werte je Variante stehen in `KOV` (`ev2/c30/ko_new.js`), Texte kommen aus den Kartendefinitionen in `ko.js`/`ko_new.js`. Der folgende Entwurf (07.12.) ist ueberholt.
+
 # Knockout Champion – Umbau-Entwurf (06.12.)
 
 Subklasse **Knockout Champion** (`knockout`), Überklasse Brawler. **Implementiert als Modul** `tools/knockout_wip/knockout_new.js` (nicht eingehaengt, nicht gebaut). Test: `tools/knockout_wip/inject.py` (private Kopie), Tests probe/analyze/t_new/t_flow/t_replay, Bericht siehe Testbericht (/tmp/kow/testbericht.md). Nutzeraenderungen eingearbeitet: Rope-a-Dope (+entferne 2 Debuffs, Upgrade Taunt 2 Zuege), Cover Up max 12, Showboat 2 Guard, Tough as Nails Heilung 3, Roaring Crowd 3 Might, Unleash Zielwahl bei 15 Fury, neue Epic-Power Muscle Memory. Einhaengen: ein Eintrag in ev2/c30.py nach Nutzer-ja.

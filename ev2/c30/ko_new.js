@@ -1,18 +1,17 @@
 /* === KNOCKOUT CHAMPION UMBAU (07.12., Nutzer-Freigabe; eingehaengt in c30.py nach runefuse.js; Entwurf tools/knockout_rework.md) ===
-   - 11. Startkarte Ring Entrance (0 Kosten, Initiate, Banish, zieht 1/2 Karten) mit Auswahlfenster fuer den Kampfstil (Run-weit, h.koStyle)
-   - Offensiv "Super Duper Mega Puncher": Knockout-Karten mit flachem Fury-Wert +1 (Transfer, FURY FURY FURY, All Mighty, Tricked You, Last Resort ausgenommen)
-   - Defensiv "Ultra Strong Hit-Me Man": jeder gewonnene Guard gibt 1 Fury; Karten geben KEIN Fury mehr (nur der Fury-Teil faellt weg, nichts wird ersetzt)
-   - New Boxing-Gloves: Wahlkarte (Fury oder Guard); im Hit-Me-Stil direkt Guard
-   - 14 neue Karten (7 DEF, 7 OFF), eigene Kartenbilder, neue Status (Stil-Symbole sind Unremovable)
+   10.12.: Umbau nach Excel-Seite "NADU NADU NADU" (tools/ko_nadu.json): Karten geben kaum noch Fury, Fury kommt aus den Kampfstilen:
+   - Offensiv "Super Duper Mega Puncher": 2 Fury fuer jeden Power-(Might-)Stapel, den du bekommst
+   - Defensiv "Ultra Strong Hit-Me Man": 1 Fury pro Guard-Stapel, den du bekommst
+   - Counter Punch laesst sich nur mit gewaehltem Stil upgraden (Upgrade je Stil unterschiedlich)
+   - Werte je Variante (N/U/F/FU) stehen in KOV (absolute Zahlen der Excel-Seite), Foil-Kosten nach Regel "keine Wertsteigerung = 1 billiger"
    Texte: "Power" = Status (wird im Build zu "Might"), nie das Wort "Might" selbst schreiben (wuerde zu "Strength"). */
 
 /* ---------- Grundlagen ---------- */
-const KO_NONE = '<span class="cnd">No effect in this style.</span>';   // Karten, die im Hit-Me-Stil nichts mehr tun (Nutzerwunsch: bleiben so) – grauer Hinweis statt leerem Kartentext
 const KO_STYLE = {
   off: {name:'Super Duper Mega Puncher', tag:'Offense', col:'#ff5a1f', col2:'#ffc23a', snd:'nfpunch', stIcon:'koStyOffIcon',
-        lines:() => ['Your Knockout cards that give a fixed amount of <span class="kwy">Fury</span> give 1 more.', 'Hit harder, more often.']},
+        lines:() => ['Whenever you gain <span class="kwy">Power</span>, gain 2 <span class="kwy">Fury</span> per stack.', 'Hit harder, more often.']},
   def: {name:'Ultra Strong Hit-Me Man', tag:'Defense', col:'#3a9bff', col2:'#9fe0ff', snd:'block', stIcon:'koStyDefIcon',
-        lines:() => ['Whenever you gain <span class="kwy">Guard</span>, gain that much <span class="kwy">Fury</span>.', 'Your cards no longer give <span class="kwy">Fury</span>.']},
+        lines:() => ['Whenever you gain <span class="kwy">Guard</span>, gain 1 <span class="kwy">Fury</span> per stack.', 'Take it, then punch back.']},
 };
 const koHero = () => { try { const h = S && S.heroes && S.heroes.brawler; return h && h.spec === 'knockout' ? h : null; } catch(e){ return null; } };
 const KOS = () => { const h = koHero(); return h ? (h.koStyle || null) : null; };       // Stil des Knockout Champions dieses Runs ('off' | 'def' | null)
@@ -79,83 +78,126 @@ c3Add({
   /* ---- DEF ---- */
   ko_rope:     {name:'Rope-a-Dope', rarity:'common', cost:1, type:'skill', selfOnly:true, taunt:1, ax:{c3:'kotaunt', c3t:0}, up:{ax:{c3t:2}}, upText:'Taunt for 2 turns',
     c3txt:(s, x) => x.c3t > 0 ? [`&nbsp;<b class="up">Lasts ${x.c3t} turns.</b>`] : []},
-  ko_cover:    {name:'Cover Up', rarity:'common', cost:1, type:'skill', selfOnly:true, ax:{c3:'kocover', c3g:1, c3m:12}, up:{ax:{c3u:1}}, upText:'2 Guard, max 15 Block', c3kw:['Guard (Brawler)', 'Block'],
-    c3txt:(s, x, b) => [`Gain ${koN(x.c3g, b('c3g'))} Guard, then 2 Block per Guard you have (max ${koN(x.c3m, b('c3m'))} Block).`]},
+  ko_cover:    {name:'Cover Up', rarity:'common', cost:1, type:'skill', selfOnly:true, ax:{c3:'kocover', c3g:1, c3m:4}, up:{ax:{c3u:1}}, upText:'Heal max 6', c3kw:['Guard (Brawler)'],
+    c3txt:(s, x, b) => [`Gain ${koN(x.c3g, b('c3g'))} Guard, then heal 1 per Guard you have (max ${koN(x.c3m, b('c3m'))}).`]},
   ko_skin:     {name:'Thick Skin', rarity:'uncommon', cost:2, type:'buff', buff:{key:'toughen', n:1}, buffText:'Gain 1 Guard at the start of each of your turns.', up:{cost:-1}, upText:'Costs 1'},
   ko_turtle:   {name:'Turtle Up', rarity:'rare', cost:2, type:'skill', selfOnly:true, ax:{c3:'koturtle', c3m:6}, up:{cost:-1}, upText:'Costs 1', c3kw:['Guard (Brawler)'],
     c3txt:(s, x, b) => [`Gain 1 Guard, then double your Guard (max +${koN(x.c3m, b('c3m'))}).`]},
-  ko_nails:    {name:'Tough as Nails', rarity:'rare', cost:2, type:'buff', buff:{key:'koNails', n:3}, buffText:'Whenever a hit removes one of your Guard stacks: heal 3 HP.', up:{buffN:1}, upText:'Heal 4', c3kw:['Guard (Brawler)']},
+  ko_nails:    {name:'Tough as Nails', rarity:'rare', cost:2, type:'buff', buff:{key:'koNails', n:3}, buffText:'Whenever you are hit while you have Guard, heal 3 HP.', up:{buffN:1}, upText:'Heal 4', c3kw:['Guard (Brawler)']},
   ko_granite:  {name:'Granite Chin', rarity:'epic', cost:3, type:'buff', buff:{key:'koGranite', n:1}, buffText:'Whenever you gain Guard: gain 1 more.', up:{cost:-1}, upText:'Costs 2', c3kw:['Guard (Brawler)']},
   ko_comeget:  {name:'Come and Get It', rarity:'legendary', cost:4, type:'skill', selfOnly:true, exhaust:true, taunt:1, guard:6, ax:{c3:'kocome'}, up:{cost:-1}, upText:'Costs 3', c3kw:['Guard (Brawler)'],
     c3txt:() => ["Until your next turn: hits don't remove your Guard and give you 1 Guard each."]},
   /* ---- OFF ---- */
-  ko_jumprope: {name:'Jump Rope', rarity:'common', cost:1, type:'skill', selfOnly:true, fury:2, draw:1, up:{draw:1}, upText:'Draw 2 cards'},
+  ko_jumprope: {name:'Jump Rope', rarity:'common', cost:1, type:'skill', selfOnly:true, guard:1, draw:1, up:{draw:1}, upText:'Draw 2 cards'},
   ko_showboat: {name:'Showboat', rarity:'uncommon', cost:2, type:'skill', selfOnly:true, guard:2, combo:1, up:{power:1}, upText:'Gain 1 Power'},
-  ko_bigtalk:  {name:'Big Talk', rarity:'uncommon', cost:1, type:'skill', selfOnly:true, fury:2, ax:{c3:'kobigtalk'}, up:{draw:1}, upText:'Draw 1 card', c3kw:['Fury (Knockout Champion)'],
+  ko_bigtalk:  {name:'Big Talk', rarity:'uncommon', cost:1, type:'skill', selfOnly:true, power:1, ax:{c3:'kobigtalk'}, up:{draw:1, fury:2, power:-1}, upText:'Gain 2 Fury instead of Power, draw 1 card', c3kw:['Fury (Knockout Champion)'],
     c3txt:() => [cnd(cndOn('koFury', 10), 'If you have 10 or more Fury: gain 1 Energy.')]},
-  ko_crowd:    {name:'Roaring Crowd', rarity:'rare', cost:2, type:'skill', selfOnly:true, power:3, reach:1, up:{power:1}, upText:'4 Power'},
-  ko_round2:   {name:'Second Round', rarity:'epic', cost:3, type:'skill', selfOnly:true, fury:4, ax:{c3:'koround2', c3k:4}, up:{ax:{c3u:1}}, upText:'Keep 6 Fury', c3kw:['Fury (Knockout Champion)', 'Counter Punch (Knockout Champion)'],
+  ko_crowd:    {name:'Roaring Crowd', rarity:'rare', cost:2, type:'skill', selfOnly:true, power:2, reach:1, up:{guard:1}, upText:'Gain 1 Guard'},
+  ko_round2:   {name:'Second Round', rarity:'epic', cost:3, type:'skill', selfOnly:true, power:2, guard:2, ax:{c3:'koround2', c3k:4}, up:{ax:{c3u:1}}, upText:'Keep 6 Fury', c3kw:['Fury (Knockout Champion)', 'Counter Punch (Knockout Champion)'],
     c3txt:(s, x, b) => [`After your next Counter Punch, keep ${koN(x.c3k, b('c3k'))} Fury.`]},
-  ko_unleash:  {name:'Unleash', rarity:'epic', cost:2, type:'skill', fury:3, ax:{c3:'kounleash'}, up:{cost:-1}, upText:'Costs 1', c3kw:['Fury (Knockout Champion)', 'Counter Punch (Knockout Champion)'],
+  ko_unleash:  {name:'Unleash', rarity:'epic', cost:2, type:'skill', power:1, ax:{c3:'kounleash'}, up:{cost:-1}, upText:'Costs 1', c3kw:['Fury (Knockout Champion)', 'Counter Punch (Knockout Champion)'],
     c3txt:() => [cnd(cndOn('koFuryAfter', 15), 'If you have 15 or more Fury after this: choose the target of your next Counter Punch.')]},
   ko_muscle:   {name:'Muscle Memory', rarity:'epic', cost:3, type:'buff', buff:{key:'koMuscle', n:1}, buffText:'Whenever you gain Power: gain 1 more.', up:{cost:-1}, upText:'Costs 2'},
-  ko_megaton:  {name:'Megaton Punch', rarity:'legendary', cost:4, type:'skill', selfOnly:true, exhaust:true, fury:6, ax:{c3:'komegaton', c3m:2}, up:{ax:{c3u:1}}, upText:'Max 3', c3kw:['Fury (Knockout Champion)', 'Counter Punch (Knockout Champion)'],
-    c3txt:(s, x, b) => [`Your next Counter Punch hits 1 more time per 5 Fury it fires with (max ${koN(x.c3m, b('c3m'))}).`]},
+  ko_megaton:  {name:'Megaton Punch', rarity:'legendary', cost:3, type:'skill', selfOnly:true, exhaust:true, ax:{c3:'komegaton', c3m:2, c3d:0}, up:{ax:{c3u:1}}, upText:'Max 3, delays your next Punch', c3kw:['Fury (Knockout Champion)', 'Counter Punch (Knockout Champion)'],
+    c3txt:(s, x, b) => [`Your next Counter Punch hits 1 more time per 5 Fury it fires with (max ${koN(x.c3m, b('c3m'))}).`, ...(x.c3d ? ['<b class="up">Delay your next Punch by 1 turn.</b>'] : [])]},
 }, 'brawler', 'knockout');
-/* Werte je Variante (N normal, U Upgrade, F Foil, FU Foil+Upgrade) fuer Felder, die die Foil-Engine nicht skaliert; Foil senkt hier nie die Kosten */
-const KOV = {
-  ko_rope:    {N:{c3t:0}, U:{c3t:2}, F:{c3t:2}, FU:{c3t:3}},   // Taunt-Dauer in Zuegen (normal 1 ueber das Feld taunt); Foil: Kosten 0 (Engine) + laenger
-  ko_cover:   {N:{c3g:1, c3m:12}, U:{c3g:2, c3m:15}, F:{c3g:2, c3m:15}, FU:{c3g:3, c3m:20}},
-  ko_turtle:  {N:{c3m:6}, U:{c3m:6}, F:{c3m:9}, FU:{c3m:9}},
-  ko_round2:  {N:{c3k:4}, U:{c3k:6}, F:{c3k:6}, FU:{c3k:9}},
-  ko_megaton: {N:{c3m:2}, U:{c3m:3}, F:{c3m:3}, FU:{c3m:4}},
-};
-const KOV_KEEPCOST = new Set(['ko_cover', 'ko_turtle', 'ko_round2', 'ko_megaton', 'ko_bigtalk', 'ko_unleash']);   // Foil macht diese Karten nie billiger (Big Talk gaebe sonst Energie aus dem Nichts)
-const KO_FOILFURY = new Set(['ko_jumprope', 'ko_bigtalk', 'ko_round2', 'ko_unleash', 'ko_megaton']);   // neue Fury-Karten: Foil +50 % auf den Fury-Wert (wie bei allen Foil-Werten, mind. +1); Schwellen (10/15) und Kosten bleiben
-/* New Boxing-Gloves: Wahlkarte (Fury oder Guard). Im Hit-Me-Stil entfaellt die Fury-Option: die Karte gibt direkt Guard (stats-Huelle unten) */
-Object.assign(CARDS.ko_gloves, {style:'koGlove', ax:{c3:'koglove', c3n:3}, up:{ax:{c3n:1}}, upText:'4 Fury or 4 Guard',
-  c3kw:['Fury (Knockout Champion)', 'Guard (Brawler)'],
-  c3txt:(s, x, b) => { if(KOS() === 'def') return []; const up = x.c3n > b('c3n'), f = x.c3f != null ? x.c3f : x.c3n; return [`Choose: gain <b${up ? ' class="up"' : ''}>${f}</b> Fury or gain ${koN(x.c3n, b('c3n'))} Guard.`]; }});
+/* New Boxing-Gloves: Wahlkarte (Power oder Guard) */
+Object.assign(CARDS.ko_gloves, {style:'koGlove', ax:{c3:'koglove', c3n:3, c3p:2}, up:{ax:{c3n:1, c3p:1}}, upText:'3 Power or 4 Guard',
+  c3kw:['Guard (Brawler)'],
+  c3txt:(s, x, b) => [`Choose: gain ${koN(x.c3p, b('c3p'))} Power or gain ${koN(x.c3n, b('c3n'))} Guard.`]});
 delete CARDS.ko_gloves.fury; delete CARDS.ko_gloves.up.cost;
-DRUNK_OPTS.koGlove = [{id:'kF', name:'Fury', text:'Gain Fury'}, {id:'kG', name:'Guard', text:'Gain Guard'}];
-{ const o = DRUNK_OPTS.koTrans[0]; Object.defineProperty(o, 'text', {get(){ return KOS() === 'def' ? 'Lose all Guard: +1 Power per stack' : 'Lose all Guard: +1 Power and +2 Fury per stack'; }, enumerable:true}); }
+DRUNK_OPTS.koGlove = [{id:'kP', name:'Power', text:'Gain Power'}, {id:'kG', name:'Guard', text:'Gain Guard'}];
+{ const o = DRUNK_OPTS.koTrans[0]; Object.defineProperty(o, 'text', {get(){ return 'Lose all Guard: +1 Power per stack'; }, enumerable:true}); }
 /* Startdeck: Ring Entrance als 11. Karte */
 { const sp = SPECS.brawler.find(x => x.id === 'knockout'); if(sp && !sp.starter.includes('ko_entrance')) sp.starter.splice(sp.starter.indexOf('knockout'), 0, 'ko_entrance'); }
 
-/* ---------- Stil wirkt auf die Karten (stats) ---------- */
-const KO_NOFLAT = new Set(['ko_transfer', 'ko_fff', 'ko_mighty', 'ko_tricked', 'ko_lastresort']);   // Fury pro X / bis X: nie +1
+/* ---------- Werte je Variante (stats) ---------- */
+/* Unveraenderte Karten mit Sonderwerten (alter Mechanismus): nur ax-Zahlen je Variante */
+const KOV_OLD = {
+  ko_rope:    {N:{c3t:0}, U:{c3t:2}, F:{c3t:2}, FU:{c3t:3}},   // Taunt-Dauer in Zuegen (normal 1 ueber das Feld taunt); Foil: Kosten 0 (Engine) + laenger
+  ko_turtle:  {N:{c3m:6}, U:{c3m:6}, F:{c3m:9}, FU:{c3m:9}},
+};
+const KOV_KEEPCOST = new Set(['ko_turtle']);   // Foil macht diese Karte nie billiger
+/* NADU-Seite: absolute Werte je Variante (N normal, U Upgrade, F Foil, FU Foil+Upgrade). Felder: Kartenwerte (power, guard, heal, draw, fury, block, selfWeak),
+   ax-Zahlen (c3*) und Flags (delayed). Fehlt ein Feld in einer Variante, ist es 0. Kosten: N/U aus Karte + up.cost; Foil/FU sind 1 billiger, wenn sie gegenueber Normal
+   bzw. Upgrade keinen Zahlenwert erhoehen (Foil-Engine-Regel), costF/costFU erzwingen einen Wert. */
+const KOV = {
+  dropguard:   {N:{selfWeak:2}, U:{selfWeak:2, block:4}, F:{selfWeak:2, draw:1}, FU:{selfWeak:2, block:4, draw:1}},
+  handwraps:   {N:{power:1, draw:1}, U:{power:1, draw:2}, F:{power:1, draw:2}, FU:{power:2, draw:2}},
+  ko_cover:    {N:{c3g:1, c3m:4}, U:{c3g:1, c3m:6}, F:{c3g:1, c3m:7}, FU:{c3g:1, c3m:9}},
+  ko_jumprope: {N:{guard:1, draw:1}, U:{guard:1, draw:2}, F:{guard:1, draw:2}, FU:{guard:1, draw:3}},
+  ko_gloves:   {N:{c3n:3, c3p:2}, U:{c3n:4, c3p:3}, F:{c3n:3, c3p:2}, FU:{c3n:4, c3p:3}},
+  ko_again:    {N:{power:2}, U:{power:2}, F:{power:3}, FU:{power:3}},
+  ko_bigtalk:  {N:{power:1}, U:{fury:2, draw:1}, F:{fury:3}, FU:{fury:3, draw:1}},
+  ko_strong:   {N:{power:3}, U:{power:3}, F:{power:4}, FU:{power:4}},
+  ko_prep:     {N:{}, U:{c3n:1}, F:{c3g:1}, FU:{c3g:2, c3n:1}},
+  ko_focus:    {N:{}, U:{power:1}, F:{}, FU:{power:1, guard:1}},
+  ko_mate:     {N:{power:1}, U:{power:1}, F:{power:2}, FU:{power:2}},
+  ko_feint:    {N:{power:1, guard:1}, U:{power:2, guard:2}, F:{power:2, guard:2}, FU:{power:3, guard:3}},
+  ko_hard:     {N:{heal:5, c3n:2}, U:{heal:8, c3n:2}, F:{heal:8, c3n:2}, FU:{heal:8, c3n:3}},
+  ko_hitme:    {N:{guard:4}, U:{guard:4, power:1}, F:{guard:6}, FU:{guard:6, power:2}},
+  ko_jab:      {N:{guard:2}, U:{guard:2, power:1}, F:{guard:3}, FU:{guard:3, power:2}},
+  ko_crowd:    {N:{power:2}, U:{power:2, guard:1}, F:{power:3}, FU:{power:2, guard:2}},
+  ko_transfer: {N:{c3f:0}, U:{c3f:2}, F:{c3f:2}, FU:{c3f:2}},
+  ko_triple:   {N:{power:1, guard:1}, U:{power:1, guard:1, delayed:1}, F:{power:1, guard:1}, FU:{power:1, guard:1, delayed:1}},
+  ko_fff:      {N:{power:2, guard:2}, U:{power:2, guard:2, delayed:1}, F:{power:2, guard:2}, FU:{power:2, guard:2, delayed:1}},
+  ko_overcharge:{N:{power:1}, U:{power:2}, F:{power:2}, FU:{power:3, fury:2}},
+  ko_round2:   {N:{power:2, guard:2, c3k:4}, U:{power:2, guard:2, c3k:6}, F:{power:2, guard:2, c3k:6}, FU:{power:2, guard:2, c3k:9}},
+  ko_unleash:  {N:{power:1}, U:{power:2}, F:{power:2}, FU:{power:3}},
+  ko_knockyou: {N:{c3g:1}, U:{}, F:{}, FU:{delayed:1}, costF:2, costFU:1},
+  ko_lastresort:{N:{c3n:6, c3m:5}, U:{c3m:5, delayed:1}, F:{c3n:6, c3m:8}, FU:{c3m:8, delayed:1}},
+  ko_megaton:  {N:{c3m:2}, U:{c3m:3, c3d:1}, F:{c3m:3}, FU:{c3m:4, c3d:1}},
+  ko_round1:   {N:{c3p:3, c3l:2}, U:{c3p:3, c3l:2}, F:{c3p:3}, FU:{c3p:3}},
+};
+const KOV_TOP = ['power', 'guard', 'heal', 'draw', 'fury', 'block', 'selfWeak'];
+const KOV_KEYS = {}; for(const k in KOV){ const S_ = new Set(); for(const v of ['N', 'U', 'F', 'FU']) for(const f in KOV[k][v]) S_.add(f); KOV_KEYS[k] = [...S_]; }
+const koVar = c => isFoil(c) ? (c.upgraded ? 'FU' : 'F') : (c.upgraded ? 'U' : 'N');
+const koInc = (a, b) => { for(const k in a) if(typeof a[k] === 'number' && k !== 'delayed' && a[k] > (b[k] || 0)) return true; return false; };   // erhoeht a irgendeinen Zahlenwert gegenueber b?
+function koVCost(key, v){ const d = CARDS[key], V = KOV[key], base = d.cost, upc = d.cost + ((d.up && d.up.cost) || 0);
+  if(v === 'N') return base; if(v === 'U') return upc;
+  if(v === 'F') return V.costF != null ? V.costF : Math.max(0, base - (koInc(V.F, V.N) ? 0 : 1));
+  return V.costFU != null ? V.costFU : Math.max(0, upc - (koInc(V.FU, V.U) ? 0 : 1)); }
+/* Zahl der Fury, die ein Kartenspiel im aktuellen Stil bringt (Fury-Feld + Power/Guard-Gewinn ueber den Stil; Muscle Memory/Granite Chin zaehlen mit) */
+function koFuryGain(h, s){ let f = (s && s.fury) || 0; if(!h || !s) return f;
+  if(h.koStyle === 'off'){ const p = s.power || 0; f += KO_FURY_PER_POWER * (p + (p > 0 ? (h.status.koMuscle || 0) : 0)); }
+  else if(h.koStyle === 'def'){ const g = s.guard || 0; f += KO_FURY_PER_GUARD * (g + (g > 0 ? (h.status.koGranite || 0) : 0)); }
+  return f; }
+const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
 { const _st = stats; stats = function(c){
     const s = _st.apply(this, arguments);
-    try { if(!c) return s; const d = CARDS[c.key]; if(!d || d.punchCard) return s;
+    try { if(!c) return s; const d = CARDS[c.key]; if(!d) return s;
       const isKo = d.spec === 'knockout';
-      if(isKo && KOV[c.key]){ const v = isFoil(c) ? (c.upgraded ? 'FU' : 'F') : (c.upgraded ? 'U' : 'N'); s.ax = {...s.ax, ...KOV[c.key][v]}; }
-      if(isKo && KO_FOILFURY.has(c.key) && isFoil(c) && s.fury > 0) s.fury = Math.max(s.fury + 1, Math.round(s.fury * 1.5));
+      if(isKo && KOV_OLD[c.key]){ const v = koVar(c); s.ax = {...s.ax, ...KOV_OLD[c.key][v]}; }
       if(isKo && KOV_KEEPCOST.has(c.key) && s.foilCost){                // Foil-Rabatt zuruecknehmen: Kosten wie ohne Foil (inkl. Infinite), nicht pauschal +1 (Infinite ging sonst an der 0-Grenze verloren)
         const u = _st.call(this, {...c, foil:false, gems:(c.gems || []).filter(g => g.type !== 'foilgem'), _c3fb:1}); s.cost = u.cost; delete s.foilCost; }
-      if(!isKo && !(s.fury > 0)) return s;
-      const st = koStyleOfCard(c, d);
-      if(c.key === 'ko_gloves'){ const n = s.ax.c3n; s.ax = {...s.ax, c3f:n + (st === 'off' ? 1 : 0)}; if(st === 'def'){ s.style = null; s.guard = (s.guard || 0) + n; } }
-      if(st === 'off'){
-        if(s.fury > 0 && !KO_NOFLAT.has(c.key)){ let nat = true;           // Fury nur durch den Fury-Edelstein zaehlt nicht als flacher Kartenwert
-          if(c.gems && c.gems.some(g => g.type === 'furygem')) nat = _st.call(this, {...c, gems:c.gems.filter(g => g.type !== 'furygem')}).fury > 0;
-          if(nat) s.fury += 1; } }
-      else if(st === 'def') s.fury = 0;
-      if(c.key === 'ko_unleash' && inCombat()){ const kh = koHero(); if(kh && (kh.status.fury || 0) + (s.fury || 0) >= 15) s.ax = {...s.ax, needT:1}; }   // Zielwahl nur, wenn die Bedingung greift
+      if(isKo && KOV[c.key]){                                // NADU-Werte (Edelsteine bleiben als Differenz zum Kartenwert ohne Edelsteine erhalten)
+        const v = koVar(c), T = KOV[c.key][v] || {}, ref = _st.call(this, {...c, gems:(c.gems || []).filter(g => g.type === 'foilgem')});
+        for(const k of KOV_KEYS[c.key]){
+          if(KOV_TOP.includes(k)) s[k] = Math.max(0, (s[k] || 0) - (ref[k] || 0) + (T[k] || 0));
+          else if(k === 'delayed') s.delayed = !!T.delayed;
+          else s.ax = {...s.ax, [k]:T[k] || 0}; }
+        const tc = koVCost(c.key, v); s.cost = Math.max(0, s.cost - ref.cost + tc);
+        if((v === 'F' || v === 'FU') && tc < koVCost(c.key, v === 'F' ? 'N' : 'U')) s.foilCost = true; else delete s.foilCost;
+      }
+      if(d.punchCard){                                                   // Counter Punch: Upgrade je Kampfstil (Offensiv / Defensiv)
+        const st = koStyleOfCard(c, d), up = !!c.upgraded, fo = isFoil(c), ref = _st.call(this, {...c, gems:(c.gems || []).filter(g => g.type === 'foilgem')});
+        const def = st === 'def';
+        const dmg = up ? (def ? 10 : (fo ? 20 : 15)) : (fo ? 15 : 10);
+        s.punchDmg = s.punchDmg - ref.punchDmg + dmg;
+        s.punchEhp = up && !def ? (fo ? 10 : 5) : 0; s.punchGuard = up && def ? (fo ? 7 : 5) : 0;
+        s.punchBoth = up && !st; }
+      if(c.key === 'ko_unleash' && inCombat()){ const kh = koHero(); if(kh && (kh.status.fury || 0) + koFuryGain(kh, s) >= 15) s.ax = {...s.ax, needT:1}; else s.ax = {...s.ax, needT:0}; }   // Zielwahl nur, wenn die Bedingung greift
     } catch(e){ console.error(e); }
     return s; }; }
-/* Hit-Me-Stil: Fury-Teil der Kartentexte faellt weg (nichts wird ersetzt); Karten, die dann nichts mehr tun, bleiben so */
-{ const wrap = (k, f) => { const d = CARDS[k]; if(!d || !d.c3txt) return; const o = d.c3txt; d.c3txt = function(s, x, b, c){ const L = o.apply(this, arguments); return KOS() === 'def' ? f(L, s, x, b, c) : L; }; };
-  wrap('ko_mighty', L => { const R = L.slice(1); return R.length ? R : [KO_NONE]; });
-  wrap('ko_fff', () => [KO_NONE]);
-  wrap('ko_transfer', L => [L[0].replace(' and 2 Fury per stack', ' per stack'), ...L.slice(1)]);
-  wrap('ko_lastresort', L => ['Counter Punch hits ALL now (needs 10 Fury).', ...L.slice(1)]); }
 
 /* ---------- Fury-Quellen ---------- */
-{ const _gf = gainFury; gainFury = function(h, n, src){
-    if(src === 'card' && h && h.spec === 'knockout' && h.koStyle === 'def') return;     // Hit-Me Man: Karten geben kein Fury (auch keine Umwege)
-    return _gf.apply(this, arguments); }; }
 let KO_GR = false;                                                      // Granite Chin loest sich nicht selbst aus
 let KO_PW = false;
+{ const _as = applyStatus; applyStatus = function(u, k, n){                                  // Offensiv: 2 Fury je gewonnenem Power-(Might-)Stapel (innerhalb von Muscle Memory: dessen Zusatz-Power gibt eigenes Fury)
+    if(k !== 'power' || !(n > 0) || !u || !u.hero || u.spec !== 'knockout' || u.dead || u.koStyle !== 'off') return _as.apply(this, arguments);
+    const p0 = u.status.power || 0, r = _as.apply(this, arguments), got = (u.status.power || 0) - p0;
+    if(got > 0){ try { gainFury(u, KO_FURY_PER_POWER * got, 'might'); } catch(e){ console.error(e); } }
+    return r; }; }
 { const _as = applyStatus; applyStatus = function(u, k, n){                                  // Muscle Memory: +N Power je Power-Gewinn
     if(k !== 'power' || !(n > 0) || !u || !u.hero || u.spec !== 'knockout' || u.dead || KO_PW || !u.status.koMuscle) return _as.apply(this, arguments);
     const r = _as.apply(this, arguments); KO_PW = true; try { applyStatus(u, 'power', u.status.koMuscle); } finally { KO_PW = false; } return r; }; }
@@ -165,15 +207,14 @@ let KO_PW = false;
     if(got > 0){
       try { const gr = !KO_GR ? (u.status.koGranite || 0) : 0;
         if(gr > 0){ KO_GR = true; try { applyStatus(u, 'guard', gr); } finally { KO_GR = false; } }      // Granite Chin: +N Guard je Guard-Gewinn
-        if(u.koStyle === 'def') gainFury(u, got, 'guard');            // Hit-Me Man: 1 Fury pro gewonnenem Guard (jede Quelle: Karten, Edelsteine, Mitspieler, Passive)
+        if(u.koStyle === 'def') gainFury(u, KO_FURY_PER_GUARD * got, 'guard');            // Defensiv: 1 Fury pro gewonnenem Guard (jede Quelle: Karten, Edelsteine, Mitspieler, Passive)
       } catch(e){ console.error(e); } }
     return r; }; }
 { const _dd = dealDamage; dealDamage = function(t, amount){
     if(!(t && t.hero && t.spec === 'knockout' && t.status && (t.status.koNails || (t.koComeR != null && t.koComeR >= S.round)))) return _dd.apply(this, arguments);
     const g0 = t.status.guard || 0, r = _dd.apply(this, arguments);
     try { if(!S._thornHit && !t.dead && S.actor && !S.actor.hero){
-      const lost = g0 - (t.status.guard || 0);
-      if(lost > 0 && t.status.koNails) heal(t, lost * t.status.koNails);                // Tough as Nails: Heilung je verlorenem Guard-Stack
+      if(g0 > 0 && amount > 0 && t.status.koNails) heal(t, t.status.koNails);                // Tough as Nails: Heilung je Treffer, solange Guard da ist
       if(amount > 0 && t.koComeR != null && t.koComeR >= S.round) applyStatus(t, 'guard', 1);   // Come and Get It: jeder Treffer gibt 1 Guard
     } } catch(e){ console.error(e); }
     return r; }; }
@@ -189,7 +230,7 @@ let KO_PW = false;
     const ex = Math.min(m, Math.floor((h.status.fury || 0) / 5)), c0 = h.status.combo; if(ex) h.status.combo = (c0 || 0) + ex;
     try { return _pp.apply(this, arguments); } finally { if(ex){ if(c0) h.status.combo = c0; else delete h.status.combo; } } }; }
 { const _co = cndOn; cndOn = function(key, n){
-    if(key === 'koFuryAfter'){ const x = CND_CTX; return !!(x && x.live && x.h && (x.h.status.fury || 0) + (x.s ? x.s.fury || 0 : 0) >= n); }
+    if(key === 'koFuryAfter'){ const x = CND_CTX; return !!(x && x.live && x.h && (x.h.status.fury || 0) + (x.s ? koFuryGain(x.h, x.s) : 0) >= n); }
     if(key === 'koFury'){ const x = CND_CTX; return !!(x && x.live && x.h && (x.h.status.fury || 0) >= n); }
     return _co.apply(this, arguments); }; }
 { const _ff = koFightReset; koFightReset = function(h){ _ff.apply(this, arguments); try { if(h && h.status){ delete h.status.koKeep; delete h.status.koMega; } h.koComeR = null; } catch(e){} }; }
@@ -197,9 +238,9 @@ let KO_PW = false;
 
 /* ---------- Karten-Logik ---------- */
 Object.assign(C3H, {
-  koglove:{post:async (h, c, s, d, K) => { if(KOS() === 'def') return; const o = K.opt || S.playOpt || 'kF';
-    if(o === 'kG') applyStatus(h, 'guard', s.ax.c3n); else gainFury(h, s.ax.c3f != null ? s.ax.c3f : s.ax.c3n, 'card'); }},
-  kocover:{post:async (h, c, s) => { applyStatus(h, 'guard', s.ax.c3g); const b = Math.min(s.ax.c3m, 2 * (h.status.guard || 0)); if(b > 0) gainBlock(h, b, true); }},
+  koglove:{post:async (h, c, s, d, K) => { const o = K.opt || S.playOpt || 'kP';
+    if(o === 'kG') applyStatus(h, 'guard', s.ax.c3n); else applyStatus(h, 'power', s.ax.c3p); }},
+  kocover:{post:async (h, c, s) => { applyStatus(h, 'guard', s.ax.c3g); const n = Math.min(s.ax.c3m, h.status.guard || 0); if(n > 0) heal(h, n); }},
   koturtle:{post:async (h, c, s) => { applyStatus(h, 'guard', 1); const g = h.status.guard || 0, ex = Math.min(s.ax.c3m, g); if(ex > 0) applyStatus(h, 'guard', ex); }},
   kocome:{post:async (h) => { h.koComeR = S.round; h.guardLock = true; updateUnit(h); }},
   kobigtalk:{post:async (h) => { if((h.status.fury || 0) >= 10) c3Energy(h, 1); }},
@@ -207,14 +248,12 @@ Object.assign(C3H, {
   kounleash:{post:async (h, c, s, d, K) => { const t = K.c3t; if((h.status.fury || 0) < 15 || !t || t.hero || t.dead) return;     // Fokus wie Focus: der Schlag am Rundenende trifft das gewaehlte Ziel (tot: normale Zielwahl)
     (S.enemies || []).forEach(e => delete e.status.koFocused); h.koFocus = t.id; t.status.koFocused = 1; updateUnit(t); }},
   kotaunt:{post:async (h, c, s) => { if(s.ax.c3t > 0) plTaunt(h, s.ax.c3t); }},
-  komegaton:{post:async (h, c, s) => { h.status.koMega = (h.status.koMega || 0) + s.ax.c3m; updateUnit(h); }},
+  komegaton:{post:async (h, c, s) => { h.status.koMega = (h.status.koMega || 0) + s.ax.c3m; if(s.ax.c3d) h.koDelayArm = true; updateUnit(h); }},
   kostyle:{post:async (h, c, s, d, K) => { if(h.koStyle) return;                       // der Stil laesst sich nur einmal waehlen (Kopien: nur Karten ziehen)
     const o = K.opt || S.playOpt || 'off'; if(!KO_STYLE[o]) return;
     h.koStyle = o; updateUnit(h);                                                        // bleibt fuer den Run (Heldenobjekt, Schnappschuss und Wiedergabe)
     if(!PREVIEW && !FASTFWD && !mine(h.id)) koStyleToast(h, o); }},
 });
-{ const H = C3H.kofff; if(H && H.post){ const o = H.post; H.post = async function(h){ if(h.koStyle === 'def') return; return o.apply(this, arguments); }; } }   // Hit-Me Man: kein Fury pro Karte, also auch kein Status
-
 /* ---------- Statussymbole, Glossar ---------- */
 Object.assign(SVG, {
   koStyOffIcon: KRI('<path d="M8 19 Q7 5 20 5 Q33 5 33 19 Q34 29 25 31 H15 Q7 29 8 19Z" fill="#e8342a" stroke="#4a0a08" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="30" width="13" height="7" rx="2" fill="#f4f0e8" stroke="#4a0a08" stroke-width="1.8"/><path d="M12 12 Q16 8 22 8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".4"/><text x="25" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#ffd24a" stroke="#4a0a08" stroke-width=".9">+1</text>'),
@@ -228,12 +267,12 @@ Object.assign(SVG, {
   koComeIcon: KRI('<path d="M20 3 L34 8 V20 Q34 31 20 37 Q6 31 6 20 V8Z" fill="#7ab8ff" stroke="#0a2a4a" stroke-width="2" stroke-linejoin="round"/><path d="M20 12 V28 M12 20 H28" stroke="#0a2a4a" stroke-width="5.4" stroke-linecap="round"/><path d="M20 12 V28 M12 20 H28" stroke="#fff4c8" stroke-width="2.8" stroke-linecap="round"/>'),
 });
 Object.assign(STATUS, {
-  koStyOff:{icon:'koStyOffIcon', flag:true, locked:true, tip:() => 'Super Duper Mega Puncher: your Knockout cards that give a fixed amount of Fury give 1 more (whole run).'},
-  koStyDef:{icon:'koStyDefIcon', flag:true, locked:true, tip:() => 'Ultra Strong Hit-Me Man: whenever you gain Guard, gain that much Fury. Your cards no longer give Fury (whole run).'},
-  koNails:{icon:'koNailsIcon', tip:n => `Tough as Nails: whenever a hit removes one of your Guard stacks, heal ${n} HP.`},
+  koStyOff:{icon:'koStyOffIcon', flag:true, locked:true, tip:() => 'Super Duper Mega Puncher (offensive): whenever you gain Power, gain 2 Fury per stack (whole run).'},
+  koStyDef:{icon:'koStyDefIcon', flag:true, locked:true, tip:() => 'Ultra Strong Hit-Me Man (defensive): whenever you gain Guard, gain 1 Fury per stack (whole run).'},
+  koNails:{icon:'koNailsIcon', tip:n => `Tough as Nails: whenever you are hit while you have Guard, heal ${n} HP.`},
   koGranite:{icon:'koGraniteIcon', tip:n => `Granite Chin: whenever you gain Guard, gain ${n} more.`},
   koKeep:{icon:'koKeepIcon', tip:n => `Second Round: after your next Counter Punch, keep ${n} Fury.`},
-  koMega:{icon:'koMegaIcon', tip:n => `Megaton Punch: your next Counter Punch hits 1 more time per 5 Fury it fires with (max ${n}).`},
+  koMega:{icon:'koMegaIcon', tip:(n, u) => `Megaton Punch: your next Counter Punch hits 1 more time per 5 Fury it fires with (max ${n}).${u && u.koDelayArm ? ' It is delayed by 1 turn.' : ''}`},
   koMuscle:{icon:'koMuscleIcon', tip:n => `Muscle Memory: whenever you gain Power, gain ${n} more.`},
   koCome:{icon:'koComeIcon', flag:true, tip:() => "Come and Get It: until your next turn, hits don't remove your Guard and give you 1 Guard each."},
 });
@@ -241,12 +280,12 @@ Object.assign(STATUS_LABEL, {koStyOff:'Super Duper Mega Puncher', koStyDef:'Ultr
 ['koStyOff', 'koStyDef'].forEach(k => LOCKED_BUFFS.add(k));             // feste Mechanik (Unremovable, Regel 14)
 GLOSS_STATUS.push(
   ['koStyleIcon', 'Fighting Style (Knockout Champion)', 'Chosen once per run with the card Ring Entrance: Super Duper Mega Puncher (offense) or Ultra Strong Hit-Me Man (defense). It lasts for the whole run and cannot be removed.'],
-  ['koStyOffIcon', 'Super Duper Mega Puncher (Knockout Champion)', 'Fighting style (offense): your Knockout cards that give a fixed amount of Fury give 1 more. Every hit you take still gives 1 Fury.'],
-  ['koStyDefIcon', 'Ultra Strong Hit-Me Man (Knockout Champion)', 'Fighting style (defense): whenever you gain Guard, gain that much Fury. Your cards no longer give Fury. Every hit you take still gives 1 Fury.'],
-  ['koNailsIcon', 'Tough as Nails (Buff)', 'Until the end of the fight: whenever a hit removes one of your Guard stacks, heal HP.'],
+  ['koStyOffIcon', 'Super Duper Mega Puncher (Knockout Champion)', 'Fighting style (offensive): whenever you gain Power, gain 2 Fury per stack. Every hit you take still gives 1 Fury.'],
+  ['koStyDefIcon', 'Ultra Strong Hit-Me Man (Knockout Champion)', 'Fighting style (defensive): whenever you gain Guard, gain 1 Fury per stack. Every hit you take still gives 1 Fury.'],
+  ['koNailsIcon', 'Tough as Nails (Buff)', 'Until the end of the fight: whenever you are hit while you have Guard, heal HP.'],
   ['koMuscleIcon', 'Muscle Memory (Buff)', 'Until the end of the fight: whenever you gain Power, gain more Power.'],
   ['koGraniteIcon', 'Granite Chin (Buff)', 'Until the end of the fight: whenever you gain Guard, gain more Guard.']);
-Object.assign(KW_TERMS, {'Fighting Style (Knockout Champion)':['fighting style', 'Fighting Style'], 'Super Duper Mega Puncher (Knockout Champion)':['Super Duper Mega Puncher'], 'Ultra Strong Hit-Me Man (Knockout Champion)':['Ultra Strong Hit-Me Man']});
+Object.assign(KW_TERMS, {'Fighting Style (Knockout Champion)':['fighting style', 'Fighting Style'], 'Super Duper Mega Puncher (Knockout Champion)':['Super Duper Mega Puncher', 'Offensive'], 'Ultra Strong Hit-Me Man (Knockout Champion)':['Ultra Strong Hit-Me Man', 'Defensive']});
 { const _uu = updateUnit; updateUnit = function(u){                    // Stil-Symbol (Unremovable) und Come-and-Get-It-Zustand am Helden
     try { if(!PREVIEW && u && u.hero && u.spec === 'knockout' && u.status){ const st = u.status;
       if(u.koStyle === 'off') st.koStyOff = 1; else delete st.koStyOff;
@@ -256,11 +295,14 @@ Object.assign(KW_TERMS, {'Fighting Style (Knockout Champion)':['fighting style',
 
 { const _il = isLockedBuff; isLockedBuff = function(u, k){ return (u && u.hero && (k === 'koStyOff' || k === 'koStyDef')) || _il.apply(this, arguments); }; }   // Tooltip "Unremovable" auch am Helden
 
-/* ---------- Edelsteine: Fury-Edelstein ohne Wirkung im Hit-Me-Stil (Regel 13) ---------- */
-{ const _cs = canSocket; canSocket = function(c, g){ const r = _cs.apply(this, arguments); if(r) return r;
-    try { if(g && g.type === 'furygem' && c && koStyleOfCard(c, CARDS[c.key]) === 'def') return 'No Fury from cards in your fighting style'; } catch(e){}
+/* ---------- Counter Punch: Upgrade nur mit gewaehltem Kampfstil, Stil-Stichwoerter im Text ---------- */
+{ const _cu = canUpgrade; canUpgrade = function(c){ const r = _cu.apply(this, arguments);
+    try { if(r && c && c.key === 'knockout'){ const o = heroOfCard(c) || koHero(); if(!(o && o.spec === 'knockout' && o.koStyle)) return false; } } catch(e){}
     return r; }; }
-{ const G = GEM_TYPES.furygem, o = G.fx; G.fx = t => KOS() === 'def' ? 'No effect: your fighting style gives no Fury from cards' : o(t); }
+{ const _ck = cardKeywords; cardKeywords = function(c, txt){ const N = _ck.apply(this, arguments);
+    try { if(c && c.key === 'knockout' && Array.isArray(N)){ const st = koStyleOfCard(c, CARDS.knockout), add = n => { if(!N.includes(n)) N.push(n); };
+      if(c.upgraded && (!st || st === 'off')) add('Super Duper Mega Puncher (Knockout Champion)'); if(c.upgraded && (!st || st === 'def')) add('Ultra Strong Hit-Me Man (Knockout Champion)'); } } catch(e){}
+    return N; }; }
 
 /* ---------- Kartenbilder (54x54, eigene Motive, Quelle tools/knockout_rework_arts.py) ---------- */
 const KO_ARTS = {

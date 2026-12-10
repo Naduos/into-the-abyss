@@ -671,10 +671,13 @@ R("""if(p.from === 'avatar' && c3AvWildN(h) > 0) m2SpiritFx(h, v, c3AvWildN(h));
 R("""    case 'm2pick': { if(h && h.m2pick) m2DoPick(h, a.v); return; }""", """    case 'm2pick': { if(h && h.m2pick) return m2DoPick(h, a.v); return; }""")
 # Counter Punch: Kartentext kürzer (passte nicht mehr auf die Karte)
 R("""    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${""",
-"""    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of your Max HP${s.punchEhp ? ` + <b class="up">${s.punchEhp}%</b> of its Max HP` : ''} to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
+"""    L.push(`${s.punchBoth ? 'Offensive: ' : ''}At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of your Max HP${s.punchEhp ? ` + <b class="up">${s.punchEhp}%</b> of its Max HP` : ''}${s.punchGuard ? ` + <b class="up">${s.punchGuard}</b> per Guard you have` : ''} to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
 R("""'Never drawn – it fires on its own. +1 Max HP per hit.');""", """'+1 Max HP per hit.');""")
 # 04.12.: Counter Punch zeigt Gift-/Debuff-Edelsteine (Poison, Burn, Ice) im Kartentext
 R("""'+1 Max HP per hit.');""", """...c3PunchFxLines(s), '+1 Max HP per hit.');""")
+R("""...c3PunchFxLines(s), '+1 Max HP per hit.');""", """...c3PunchFxLines(s), ...(s.punchBoth ? ['Defensive: <b>10</b> damage + 10% of your Max HP + <b class="up">' + (isFoil(c) ? 7 : 5) + '</b> per Guard you have.'] : []), '+1 Max HP per hit.');""")
+# 10.12.: Counter Punch laesst sich nur mit gewaehltem Kampfstil upgraden (canUpgrade in c30/ko_new.js umgehuellt)
+R("""const canUpgrade = c => !c.upgraded && !!upgradeKind(CARDS[c.key]);""", """let canUpgrade = c => !c.upgraded && !!upgradeKind(CARDS[c.key]);""")
 # 04.12.: Upgrade-Buffkarte mit Edelstein: Zahl im Upgrade-Text ersetzen (vorher blieb der feste Upgrade-Text stehen)
 R("""    else bt = s.buff.n !== d.buff.n && d.buffTextUp ? d.buffTextUp : s.buff.n !== d.buff.n ?""", """    else bt = s.buff.n !== d.buff.n && d.buffTextUp ? c3BuffUpText(c, s, d) : s.buff.n !== d.buff.n ?""")
 # 04.12.: Edelstein-Zeilen, die im Text fehlten (Nimbus auf Stormweaver-Karten, Ward-Edelstein auf Imprint-Karten)
