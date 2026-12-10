@@ -90,7 +90,7 @@ c3Add({
   /* ---- OFF ---- */
   ko_jumprope: {name:'Jump Rope', rarity:'common', cost:1, type:'skill', selfOnly:true, guard:1, draw:1, up:{draw:1}, upText:'Draw 2 cards'},
   ko_showboat: {name:'Showboat', rarity:'uncommon', cost:2, type:'skill', selfOnly:true, guard:2, combo:1, up:{power:1}, upText:'Gain 1 Power'},
-  ko_bigtalk:  {name:'Big Talk', rarity:'uncommon', cost:1, type:'skill', selfOnly:true, power:1, ax:{c3:'kobigtalk'}, up:{draw:1, fury:2, power:-1}, upText:'Gain 2 Fury instead of Power, draw 1 card', c3kw:['Fury (Knockout Champion)'],
+  ko_bigtalk:  {name:'Big Talk', rarity:'uncommon', cost:1, type:'skill', selfOnly:true, power:1, ax:{c3:'kobigtalk'}, up:{power:1}, upText:'Gain 2 Power', c3kw:['Fury (Knockout Champion)'],
     c3txt:() => [cnd(cndOn('koFury', 10), 'If you have 10 or more Fury: gain 1 Energy.')]},
   ko_crowd:    {name:'Roaring Crowd', rarity:'rare', cost:2, type:'skill', selfOnly:true, power:2, reach:1, up:{guard:1}, upText:'Gain 1 Guard'},
   ko_round2:   {name:'Second Round', rarity:'epic', cost:3, type:'skill', selfOnly:true, power:2, guard:2, ax:{c3:'koround2', c3k:4}, up:{ax:{c3u:1}}, upText:'Keep 6 Fury', c3kw:['Fury (Knockout Champion)', 'Counter Punch (Knockout Champion)'],
@@ -128,7 +128,7 @@ const KOV = {
   ko_jumprope: {N:{guard:1, draw:1}, U:{guard:1, draw:2}, F:{guard:1, draw:2}, FU:{guard:1, draw:3}},
   ko_gloves:   {N:{c3n:3, c3p:2}, U:{c3n:4, c3p:3}, F:{c3n:3, c3p:2}, FU:{c3n:4, c3p:3}},
   ko_again:    {N:{power:2}, U:{power:2}, F:{power:3}, FU:{power:3}},
-  ko_bigtalk:  {N:{power:1}, U:{fury:2, draw:1}, F:{fury:3}, FU:{fury:3, draw:1}},
+  ko_bigtalk:  {N:{power:1}, U:{power:2}, F:{power:2}, FU:{power:3}},
   ko_strong:   {N:{power:3}, U:{power:3}, F:{power:4}, FU:{power:4}},
   ko_prep:     {N:{}, U:{c3n:1}, F:{c3g:1}, FU:{c3g:2, c3n:1}},
   ko_focus:    {N:{}, U:{power:1}, F:{}, FU:{power:1, guard:1}},
@@ -137,20 +137,21 @@ const KOV = {
   ko_hard:     {N:{heal:5, c3n:2}, U:{heal:8, c3n:2}, F:{heal:8, c3n:2}, FU:{heal:8, c3n:3}},
   ko_hitme:    {N:{guard:4}, U:{guard:4, power:1}, F:{guard:6}, FU:{guard:6, power:2}},
   ko_jab:      {N:{guard:2}, U:{guard:2, power:1}, F:{guard:3}, FU:{guard:3, power:2}},
-  ko_crowd:    {N:{power:2}, U:{power:2, guard:1}, F:{power:3}, FU:{power:2, guard:2}},
+  ko_crowd:    {N:{power:2}, U:{power:2, guard:1}, F:{power:3}, FU:{power:3, guard:1}},
   ko_transfer: {N:{c3f:0}, U:{c3f:2}, F:{c3f:2}, FU:{c3f:2}},
   ko_triple:   {N:{power:1, guard:1}, U:{power:1, guard:1, delayed:1}, F:{power:1, guard:1}, FU:{power:1, guard:1, delayed:1}},
   ko_fff:      {N:{power:2, guard:2}, U:{power:2, guard:2, delayed:1}, F:{power:2, guard:2}, FU:{power:2, guard:2, delayed:1}},
   ko_overcharge:{N:{power:1}, U:{power:2}, F:{power:2}, FU:{power:3, fury:2}},
   ko_round2:   {N:{power:2, guard:2, c3k:4}, U:{power:2, guard:2, c3k:6}, F:{power:2, guard:2, c3k:6}, FU:{power:2, guard:2, c3k:9}},
   ko_unleash:  {N:{power:1}, U:{power:2}, F:{power:2}, FU:{power:3}},
-  ko_knockyou: {N:{c3g:1}, U:{}, F:{}, FU:{delayed:1}, costF:2, costFU:1},
-  ko_lastresort:{N:{c3n:6, c3m:5}, U:{c3m:5, delayed:1}, F:{c3n:6, c3m:8}, FU:{c3m:8, delayed:1}},
+  ko_knockyou: {N:{}, U:{}, F:{}, FU:{}, costF:2, costFU:1},
+  ko_lastresort:{N:{c3n:6, power:5, guard:5}, U:{power:5, guard:5, delayed:1}, F:{c3n:6, power:8, guard:8}, FU:{power:8, guard:8, delayed:1}},
   ko_megaton:  {N:{c3m:2}, U:{c3m:3, c3d:1}, F:{c3m:3}, FU:{c3m:4, c3d:1}},
   ko_round1:   {N:{c3p:3, c3l:2}, U:{c3p:3, c3l:2}, F:{c3p:3}, FU:{c3p:3}},
 };
 const KOV_TOP = ['power', 'guard', 'heal', 'draw', 'fury', 'block', 'selfWeak'];
 const KOV_KEYS = {}; for(const k in KOV){ const S_ = new Set(); for(const v of ['N', 'U', 'F', 'FU']) for(const f in KOV[k][v]) S_.add(f); KOV_KEYS[k] = [...S_]; }
+const KO_SPLIT = {ko_feint:'both', ko_triple:'both', ko_fff:'both', ko_round2:'both', ko_round1:'both', ko_knockyou:'both', ko_lastresort:'one'};
 const koVar = c => isFoil(c) ? (c.upgraded ? 'FU' : 'F') : (c.upgraded ? 'U' : 'N');
 const koInc = (a, b) => { for(const k in a) if(typeof a[k] === 'number' && k !== 'delayed' && a[k] > (b[k] || 0)) return true; return false; };   // erhoeht a irgendeinen Zahlenwert gegenueber b?
 function koVCost(key, v){ const d = CARDS[key], V = KOV[key], base = d.cost, upc = d.cost + ((d.up && d.up.cost) || 0);
@@ -177,6 +178,11 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
           else if(k === 'delayed') s.delayed = !!T.delayed;
           else s.ax = {...s.ax, [k]:T[k] || 0}; }
         const tc = koVCost(c.key, v); s.cost = Math.max(0, s.cost - ref.cost + tc);
+        const sp = KO_SPLIT[c.key];                                  // Might/Guard je Kampfstil: offensiv nur Power (Might), defensiv nur Guard; ohne Stil beide (Last Resort: nur Power)
+        if(sp){ const st = koStyleOfCard(c, d); s.ax = {...s.ax, koSt:st || ''};
+          if(st === 'off') s.guard = Math.max(0, (s.guard || 0) - (T.guard || 0));
+          else if(st === 'def') s.power = Math.max(0, (s.power || 0) - (T.power || 0));
+          else if(sp === 'one') s.guard = Math.max(0, (s.guard || 0) - (T.guard || 0)); }
         if((v === 'F' || v === 'FU') && tc < koVCost(c.key, v === 'F' ? 'N' : 'U')) s.foilCost = true; else delete s.foilCost;
       }
       if(d.punchCard){                                                   // Counter Punch: Upgrade je Kampfstil (Offensiv / Defensiv)
@@ -254,6 +260,38 @@ Object.assign(C3H, {
     h.koStyle = o; updateUnit(h);                                                        // bleibt fuer den Run (Heldenobjekt, Schnappschuss und Wiedergabe)
     if(!PREVIEW && !FASTFWD && !mine(h.id)) koStyleToast(h, o); }},
 });
+/* ---------- Might/Guard je Kampfstil (10.12., Nutzer): offensiv Power, defensiv Guard; ohne Stil beide ---------- */
+{ Object.assign(CARDS.ko_knockyou, {ax:{c3:'kodouble'}, up:{cost:-1}, upText:'Costs 2',
+    c3txt:(s, x) => [x.koSt === 'off' ? 'Double your Power.' : x.koSt === 'def' ? 'Double your Guard.' : 'Double your Power and Guard.']});
+  Object.assign(CARDS.ko_round1, {c3txt:(s, x) => ['Knock out an enemy. Elites and bosses instead take 33% of their Max HP.',
+    `Gain ${x.c3p} ${x.koSt === 'off' ? 'Power' : x.koSt === 'def' ? 'Guard' : 'Power and ' + x.c3p + ' Guard'}.`, ...(x.c3l > 0 ? [`Lose ${x.c3l} Max HP permanently.`] : [])]});
+  const L = CARDS.ko_lastresort; delete L.ax.c3m; L.power = 0; L.guard = 0; L.up = {delayed:true, ax:{c3n:-6}};
+  L.c3txt = (s, x) => [x.koSt === 'def' ? 'Next Counter Punch hits ALL, +2 damage per Guard gained or HP lost.' : 'Next Counter Punch hits ALL, +2 damage per Power gained or HP lost.',
+    `Take damage equal to 25% of your Max HP.${x.c3n > 0 ? ` Lose ${x.c3n} Max HP permanently.` : ''}`,
+    cnd(cndOn('koFuryAfter', 10), 'At 10+ Fury: fires now.')];
+  L.c3kw = [...(L.c3kw || []), 'Fury (Knockout Champion)'];
+}
+Object.assign(C3H, {
+  kodouble:{post:async (h) => { const st = h.koStyle, p = st !== 'def' ? (h.status.power || 0) : 0, g = st !== 'off' ? (h.status.guard || 0) : 0;
+    if(p) applyStatus(h, 'power', p); if(g) applyStatus(h, 'guard', g); }},
+  koround:{post:async (h, c, s, d, K) => { const t = K.c3t; if(!t || t.hero || t.dead) return;
+    const big = t.boss || t.elite, amount = big ? Math.round(t.maxHp * .33) : t.hp + (t.block || 0) + 999;
+    const pa = S.actor; S.actor = h; const b = t.block; if(!big){ t.block = 0; } const dealt = dealDamage(t, amount); if(!big && !t.dead && t.hp > 0) t.block = b; S.actor = pa;
+    if(!PREVIEW){ floatText(t, 'K.O.!', 'crit-f'); }
+    if(t.hp <= 0 && !t.dead){ const pa2 = S.actor; S.actor = h; killEnemy(t); S.actor = pa2; }
+    if(s.ax.c3p > 0){ if(h.koStyle !== 'def') applyStatus(h, 'power', s.ax.c3p); if(h.koStyle !== 'off') applyStatus(h, 'guard', s.ax.c3p); }
+    if(s.ax.c3l > 0){ h.maxHp = Math.max(1, h.maxHp - s.ax.c3l); h.hp = Math.min(h.hp, h.maxHp); } updateUnit(h); }},
+  /* Last Resort: Power/Guard kommen ueber die Kartenwerte; der Bonus gilt fuer den naechsten Counter Punch, der feuert. Fury wird nicht mehr auf 10 gesetzt: feuert er schon jetzt (offensiv: 2 Fury je Power), dann sofort */
+  kolast:{post:async (h, c, s) => { h.koLast = true;
+    const loss = Math.min(Math.round(h.maxHp * .25), Math.max(0, (h.hp || 0) - 1)); if(loss > 0){ const pa = S.actor; S.actor = null; loseHP(h, loss, 'dmg'); S.actor = pa; }
+    if(s.ax.c3n > 0){ h.maxHp = Math.max(1, h.maxHp - s.ax.c3n); h.hp = Math.min(h.hp, h.maxHp); }
+    updateUnit(h); checkHeroDeaths();
+    if(!h.dead && alive().length && (h.status.fury || 0) >= FURY_NEED){ h.koDelayR = null; h.koDelayArm = false; const hp0 = new Map(S.enemies.map(e => [e.id, e.hp])); await koFireOnce(h);
+      if(PREVIEW && typeof C3_PV_PUNCHED !== 'undefined'){ C3_PV_PUNCHED = C3_PV_PUNCHED || new Set(); for(const e of S.enemies) if(e.hp < hp0.get(e.id)) C3_PV_PUNCHED.add(e.id); } } }},
+});
+/* Last-Resort-Bonus: Defensiv zaehlt gewonnenes Guard statt Power */
+{ const _as = applyStatus; applyStatus = function(u, k, n){ const g0 = u && u.status ? (u.status.guard || 0) : 0, r = _as.apply(this, arguments);
+    try { if(u && u.hero && u.spec === 'knockout' && u.koStyle === 'def'){ if(k === 'guard' && n > 0) u.koPowGain = (u.koPowGain || 0) + Math.max(0, (u.status.guard || 0) - g0); else if(k === 'power' && n > 0) u.koPowGain = Math.max(0, (u.koPowGain || 0) - n); } } catch(e){} return r; }; }
 /* ---------- Statussymbole, Glossar ---------- */
 Object.assign(SVG, {
   koStyOffIcon: KRI('<path d="M8 19 Q7 5 20 5 Q33 5 33 19 Q34 29 25 31 H15 Q7 29 8 19Z" fill="#e8342a" stroke="#4a0a08" stroke-width="2" stroke-linejoin="round"/><rect x="14" y="30" width="13" height="7" rx="2" fill="#f4f0e8" stroke="#4a0a08" stroke-width="1.8"/><path d="M12 12 Q16 8 22 8" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".4"/><text x="25" y="22" text-anchor="middle" font-size="12" font-weight="900" fill="#ffd24a" stroke="#4a0a08" stroke-width=".9">+1</text>'),
