@@ -1,4 +1,4 @@
-.omE-ip{display:inline-flex;align-items:center;gap:6px;padding:4px 7px 3px 9px;background:rgba(24,12,36,.92)!important;border:1.6px solid #5a3a8a!important;border-radius:9px}
+.omE-ip{display:inline-flex;align-items:center;gap:2px 6px;box-sizing:border-box;padding:4px 7px 3px 9px;background:rgba(24,12,36,.92)!important;border:1.6px solid #5a3a8a!important;border-radius:9px}
 .omE-fan{display:inline-flex;align-items:flex-end}
 .omE-mini{position:relative;display:inline-block;width:22px;height:30px;border-radius:4px;border:1.5px solid #12081c}
 .omE-mi{position:absolute;left:1px;top:5px}
@@ -16,3 +16,5 @@
 .omE-hover .card::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(160deg,rgba(120,90,170,.22),rgba(30,20,50,.14))}
 .omE-n1{text-align:center;font:700 12px sans-serif;color:#b8a8d0;margin-top:4px}
 .omE-sv .servant{border-color:#6a3aa8!important;filter:saturate(.6) hue-rotate(55deg)}
+.omE-nums{display:inline-flex;align-items:center;justify-content:center;gap:2px 6px;flex-wrap:wrap}
+.omE-more{display:inline-flex;align-items:center;justify-content:center;width:22px;height:30px;border-radius:4px;border:1.5px solid #12081c;background:#2a1840;color:#e8dcff;font:800 10px sans-serif}
