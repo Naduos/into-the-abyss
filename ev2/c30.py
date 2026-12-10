@@ -24,6 +24,7 @@ _files += ['aspect.js']   # 06.12.: schmale Seitenverhaeltnisse (4:3, 16:10 ...)
 _files += ['floatfx.js']   # 06.12.: Schwebetext nur fuer Schaden/Heilung/Fehlschlag/Einmal-Ereignisse, sonst Animation (Regel 11)
 _files += ['evfix.js']   # 06.12.: Event-Pruefung: Forge-Text, Optionskarten (Forge/Anomaly/Buddy/Gilde), Event-Fenster passt immer auf den Schirm
 _files += ['citadel.js', 'citadel_bg.js', 'citadel_camp.js']   # 06.12.: Clockwork Citadel Phase 1 (Rahmen, Hintergrund, Lagerfeuer); citadel_affix.js/citadel_elites.js folgen
+_files += ['biome_bg2.js']   # 10.12.: neue Kampfhintergruende Wald/Nacht/Berge (Citadel-Standard, animiert, gezeichnete Boeden)
 _files += [f for f in ['citadel_affix.js', 'citadel_elites.js'] if _os.path.exists(_D + f)]
 _files += ['eliteatk.js']   # 06.12.: Angriffs-Animationen Elites/Bosse/Event-Elites (Koerper/Waffe, Projektil, Treffer im Thema)
 _files += ['citadel_fx.js']   # 06.12.: Citadel Phase 2 – Angriffs-/Todes-Animationen, Klaenge, Rust-Absicht der Citadel-Gegner
