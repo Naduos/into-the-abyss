@@ -136,7 +136,7 @@ const rfCanGive = (c, w) => c !== w && !c.wormFrom && CARDS[c.key] && !CARDS[c.k
 const rfChalkEl = (h, w) => h.hand.filter(y => y !== w && !y.rune && rfHasSlot(y) && !y.wormFrom && RUNE_ORDER.some(k => !rfFits(y, k) && (rfEpicOk() || RUNE_TYPES[k].rarity !== 'epic')));
 const rfChalkOpts = (h, y, n) => { const R = rfRand(((h.rfSeed || 1) ^ Math.imul(y.id + 7, 0x9E3779B1) ^ (S.round * 977)) >>> 0), L = RUNE_ORDER.filter(k => !rfFits(y, k) && (rfEpicOk() || RUNE_TYPES[k].rarity !== 'epic'));
   for(let i = L.length - 1; i > 0; i--){ const j = Math.floor(R() * (i + 1)); [L[i], L[j]] = [L[j], L[i]]; } return L.slice(0, n); };
-function rfCleanse1(u){ for(const k of HERO_DEBUFFS.map(([k]) => k).concat(typeof FOE_CLEANSE !== 'undefined' ? FOE_CLEANSE : [])){ if(u.status[k]){ delete u.status[k]; break; } } if(!PREVIEW) updateUnit(u); }   // 10.12.: auch Gegner-Markierungen (FOE_CLEANSE)
+function rfCleanse1(u){ for(const k of HERO_DEBUFFS.map(([k]) => k).concat(typeof FOE_CLEANSE !== 'undefined' ? FOE_CLEANSE : [])){ if(u.status[k]){ delete u.status[k]; return void(PREVIEW || updateUnit(u)); } } if(typeof foeDrop === 'function') foeDrop(u, 1); if(!PREVIEW) updateUnit(u); }   // 10.12.: danach Bleed/Rust/Spotted (foecleanse.js)   // 10.12.: auch Gegner-Markierungen (FOE_CLEANSE)
 const rfHealU = (u, n, from) => { if(!u || u.dead || !(n > 0)) return; const pa = S.actor; S.actor = from || null; heal(u, n); S.actor = pa; };
 C3H.raphase = {delayed(h, f){ if(h && !h.dead){ if(f.heal) rfHealU(h, f.n, h); else gainBlock(h, f.n, true); } }};
 const RFH = {
