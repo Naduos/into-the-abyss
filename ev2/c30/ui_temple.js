@@ -125,9 +125,9 @@ function tplMenuInit(){
   const op = document.getElementById('mOpts');
   if(op){
     const row = id => { const x = document.getElementById(id); return x && x.closest('.orow'); };
-    const ico = {optSpeed:'speed', optKeys:'key', optShake:'shake', optFlash:'bolt', optDisplay:'screen', optVol:'vol', optMusic:'music', optSfx:'sfx'};
+    const ico = {optSpeed:'speed', optKeys:'key', optShake:'shake', optFlash:'bolt', optDisplay:'screen', optVol:'vol', optMusic:'music', optSfx:'sfx', optCrash:'log'};
     Object.keys(ico).forEach(id => { const r = row(id); if(r){ const s = r.querySelector(':scope > span'); if(s && !s.querySelector('.tpl-oi')) s.insertAdjacentHTML('afterbegin', `<i class="tpl-oi">${TPL_ICON[ico[id]]}</i>`); } });
-    const back = document.getElementById('mBack'), groups = [['Gameplay', ['optSpeed', 'optKeys']], ['Effects', ['optShake', 'optFlash', 'optDisplay']], ['Audio', ['optVol', 'optMusic', 'optSfx']]];
+    const back = document.getElementById('mBack'), groups = [['Gameplay', ['optSpeed', 'optKeys']], ['Effects', ['optShake', 'optFlash', 'optDisplay']], ['Audio', ['optVol', 'optMusic', 'optSfx']], ['Diagnostics', ['optCrash']]];
     const runes = document.createElement('div'); runes.innerHTML = tplRunes(); op.querySelector('.tpl-top').after(runes.firstChild);
     groups.forEach(([t, ids]) => { const s = document.createElement('div'); s.innerHTML = tplSep(t); op.insertBefore(s.firstChild, back); ids.forEach(id => { const r = row(id); if(r) op.insertBefore(r, back); }); });
     const lg = row('optLog'); if(lg){ lg.classList.add('tpl-diag'); op.insertBefore(lg, back); const b = document.getElementById('optLog'); if(b && !b.querySelector('.tpl-oi')){ b.innerHTML = `<i class="tpl-oi">${TPL_ICON.log}</i>Save diagnostics log`; } }

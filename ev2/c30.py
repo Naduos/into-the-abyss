@@ -80,6 +80,7 @@ _files += ['gem_halo.js', 'gem_plunder.js', 'gem_sfdel.js']   # 09.12.: Halo Epi
 _files += ['gemart.js']   # 09.12.: Gem-Bildeffekte (Grafiker): jeder Gem-Typ eigenes Motiv im freien Rand des Kartenbilds, feste Zonen je Reihenfolge, ersetzt ART_FX
 _files += ['cardback.js']   # 09.12.: Kartenruecken (CARD_BACKS, cardBackEl, Stapel/Ziehen/Mischen/verdeckte Elite-Belohnung), Schalter CARDBACK_ON (Standard aus)
 _files += ['foecleanse.js']   # 10.12.: Gegner-Markierungen mit Cleansable-Tooltip (Bloodroot, Quarry, Prey) von allen Cleanse-Wegen ganz entfernen
+_files += ['crashrep.js']   # 10.12.: Absturz-/Haenger-Bericht (Worker-Waechter, Breadcrumbs, Option Send crash reports), Server tools/crashreport/
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -918,7 +919,8 @@ R("""      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh)
 R("""  if(e.code === 'version') return `Your game version differs from the host's (host: version ${e.host}). Restart the game so it updates, then try again.`;""", """  if(e.code === 'version') return `Version mismatch with the host – please restart the game to update, then try again.`;""")
 R("""      <button class="mbtn" id="mBack">Back</button>
     </div>
-    <div id="mConfirm" """, """      <div class="orow"><span>Diagnostics</span><button class="mbtn" id="optLog" onclick="alogExport()">Save log</button></div>
+    <div id="mConfirm" """, """      <div class="orow"><span>Send crash reports</span><div class="seg" id="optCrash"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="orow"><span>Diagnostics</span><button class="mbtn" id="optLog" onclick="alogExport()">Save log</button></div>
       <button class="mbtn" id="mBack">Back</button>
     </div>
     <div id="mConfirm" """)
