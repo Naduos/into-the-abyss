@@ -87,10 +87,10 @@ const c3Sealed = e => c3SealedOn() && !e.hero;
    gesperrte Boss-Mechaniken (STATUS.locked/LOCKED_BUFFS, om*), Skill-/Power-Effekte mit Kampfdauer. Entscheidung je Status ueber die Tabelle,
    unbekannte Status ueber den Tooltip-Text (kampflang -> bleibt, Zug-/Tick-Abbau -> weg, sonst bleibt). Ausnahme: Poison bleibt bei Sealed Veins. */
 const C3_CL_REMOVE = {poison:'Tick-Abbau (-1 je Tick)', burn:'Tick-Abbau (-1 je Tick)', bleed:'Tick-Abbau (-1 je Tick)', weak:'Zugdauer', vulnerable:'Zugdauer', ice:'Aufbau-Stapel, Zugdauer des Frostes', radiance:'Radiant Burn: Zugdauer (m2dot)',
-  scorch:'Zugdauer (m2scT)', dream:'Nutzer-Liste (Aufbau-Stapel)', brittle:'Nutzer-Liste', drained:'naechste Runde', shaken:'naechster Angriff', fear:'1 Runde', hunted:'1 Zug', taunted:'naechster Angriff', frozen:'naechster Zug', corruptedMind:'naechster Zug',
+  scorch:'Zugdauer (m2scT)', drained:'naechste Runde', shaken:'naechster Angriff', fear:'1 Runde', hunted:'1 Zug', taunted:'naechster Angriff', frozen:'naechster Zug', corruptedMind:'naechster Zug',
   sfBribed:'Zugdauer', celExposed:'bis zum naechsten Zug des Mages', celSealed:'Zugdauer', celSmite:'nur dieser Zug', celDirge:'naechster Radiant-Tick (Radiant wird entfernt)',
   swRod:'Zugdauer', c3sigil:'zuendet im naechsten Zug', c3portal:'zuendet im naechsten Zug', dbInfect:'Countdown in Zuegen', dbVir:'gehoert zur Infektion', dbZero:'gehoert zur Infektion'};
-const C3_CL_KEEP = {mark:'verfaellt nie', owed:'bis eingeloest', sentence:'zaehlt Angriffe, kein Zeitverfall', condemned:'kampflang', celCondemned:'kampflang', celForsaken:'kampflang', celStarcurse:'kampflang', celDarkConst:'kampflang', benedBurn:'kampflang (Tooltip)',
+const C3_CL_KEEP = {dream:'kein Zeitverfall (baut bis Nightmare auf)', brittle:'kampflang (Tooltip: Lasts for this fight)', mark:'verfaellt nie', owed:'bis eingeloest', sentence:'zaehlt Angriffe, kein Zeitverfall', condemned:'kampflang', celCondemned:'kampflang', celForsaken:'kampflang', celStarcurse:'kampflang', celDarkConst:'kampflang', benedBurn:'kampflang (Tooltip)',
   swBrand:'kampflang', c3chain:'bis ein Verkettetes stirbt', c3duel:'bis der Duellant stirbt', c3sealed:'Siegel von Sealed Veins (haelt Poison)', c3trapped:'Falle (Skill) bis zum Angriff', c3decoy:'Falle (Skill) bis zum Angriff', hauled:'Boss-Mechanik', sgShut:'gesperrt'};
 function c3BossCleanse(e){
   const gone = [], kept = {}; if(!e || !e.status) return {gone, kept};
