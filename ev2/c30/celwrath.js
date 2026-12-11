@@ -133,5 +133,7 @@ const CEL_GD = ['poison', 'burn', 'ice'];
     _dp.apply(this, arguments);
     try { const W = s && !s.wrathConv && s.celWr; if(!W) return;
       const nm = {poison:'Poison', burn:'Burn', ice:'Ice'}, tg = (s.healAll || (s.ax && s.ax.healAll)) ? ' to ALL enemies' : '';
-      L.push(cnd(cndOn('wrath'), `In Wrath: apply ${CEL_GD.filter(k => W[k]).map(k => `<b>${W[k]}</b> ${nm[k]}`).join(' and ')}${tg}.`)); } catch(e){}
+      L.push(cnd(cndOn('wrath'), `In Wrath: ${CEL_GD.filter(k => W[k]).map(k => `<b>${W[k]}</b> ${nm[k]}`).join(' and ')}${tg}.`)); } catch(e){}
   }; }
+/* kürzerer Übertrag-Satz auf Celestial-Heilkarten (Platz für die Wrath-Zeile) */
+{ const _cl = c3CarryLine; c3CarryLine = function(s){ const r = _cl.apply(this, arguments); return s && s.celWr && typeof r === 'string' ? r.replace(/Attacks it boosts also (apply [^.]*?) per hit/, 'Boosted hits $1') : r; }; }
