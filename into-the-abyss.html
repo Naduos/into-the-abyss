@@ -4118,7 +4118,7 @@ html body #titleScreen.mm2 .ti-big::before{content:'Abyss';position:absolute;ins
 .omE-flyc{width:56px;height:64px;border-radius:7px;border:2px solid #12081c;display:flex;align-items:center;justify-content:center;background:#4a1a7a}
 .omE-flyc.attack{background:#7a1a1a}.omE-flyc.block{background:#1a3a7a}.omE-flyc.buff{background:#7a5a10}
 @keyframes omEfly{0%{transform:translate(0,0) scale(.5);opacity:0}30%{opacity:1}100%{transform:translate(-80px,-40px) scale(1.3) rotate(-12deg);opacity:0}}
-.omE-hover{position:absolute;z-index:80;padding:14px 12px 6px;border-radius:12px;background:rgba(10,7,14,.94);border:2px solid #3e3450;box-shadow:0 6px 18px rgba(0,0,0,.6);transform:scale(.72);transform-origin:top left}
+.omE-hover{position:absolute;z-index:80;padding:14px 12px 6px;border-radius:12px;background:rgba(10,7,14,.94);border:2px solid #3e3450;box-shadow:0 6px 18px rgba(0,0,0,.6);transform:scale(.86);transform-origin:top left}
 .omE-hd{position:absolute;left:14px;top:-13px;padding:1px 10px 2px;border-radius:8px;background:#15101c;border:1.5px solid #3e3450;font:700 13px Georgia,serif;color:#d8cce8;white-space:nowrap}
 .omE-row{display:flex;gap:10px}
 .omE-hover .card{position:relative;transform:none!important;margin:0!important}
@@ -4127,6 +4127,11 @@ html body #titleScreen.mm2 .ti-big::before{content:'Abyss';position:absolute;ins
 .omE-sv .servant{border-color:#6a3aa8!important;filter:saturate(.6) hue-rotate(55deg)}
 .omE-nums{display:inline-flex;align-items:center;justify-content:center;gap:2px 6px;flex-wrap:wrap}
 .omE-more{display:inline-flex;align-items:center;justify-content:center;width:22px;height:30px;border-radius:4px;border:1.5px solid #12081c;background:#2a1840;color:#e8dcff;font:800 10px sans-serif}
+.omE-hud{bottom:auto!important;top:calc(100% + 24px);flex-direction:row!important;gap:3px}
+.omE-hud:empty{display:none}
+.unit.player .c3traps{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px;justify-content:center;pointer-events:auto;z-index:40;height:44px}
+.unit.player .c3traps .c3trap.omE-trap{filter:hue-rotate(230deg) saturate(.8) brightness(.95)}
+.unit.player.dead .c3traps{opacity:0;transition:opacity .5s}
 </style><style>/* 10.12. Ommathra: von Ommathra erinnerte Handkarten (ommathra_glitch.js) */
 #hand .card.omrem > .omgl{position:absolute;inset:-1px;border-radius:13px;pointer-events:none;z-index:5;
   box-shadow:0 0 0 2px rgba(162,112,244,.8),0 0 14px 3px rgba(126,74,220,.58),0 0 30px 6px rgba(86,40,168,.34),inset 0 0 0 1px rgba(30,10,52,.55),inset 0 0 22px rgba(130,80,224,.42);
@@ -53753,7 +53758,7 @@ checkHeroDeaths();
 { const _as = applyStatus; applyStatus = function(u, key, n){
 const hero = !!(u && u.hero && u.status), before = hero ? (u.status[key] || 0) : 0;
 const r = _as.apply(this, arguments);
-try { if(hero && !PREVIEW && !u.dead && n > 0 && (u.status[key] || 0) > before){
+try { if(hero && !u.dead && n > 0 && (u.status[key] || 0) > before){
 if(key === 'hShut'){ const T = S.phase === 'hero' ? 2 : 1; u.status.hShut = Math.max(before, T); if(!before) hdbShutOn(u); updateUnit(u); }
 else if(key === 'dream' && u.status.dream >= HDB.dreamMax) hdbNightmare(u);
 } } catch(e){ console.error(e); }
@@ -53768,7 +53773,9 @@ const foe = !!(S.actor && !S.actor.hero), st = t.status;
 let m = 1; if(foe && st.mark) m *= 1 + Math.min(MARK_CAP, st.mark) / 100; if((st.dream || 0) >= 7) m *= 1.25;
 if(m !== 1) amount = Math.max(1, Math.round(amount * m));
 if(foe && st.owed > 0){ const n = st.owed; amount += n;
-if(!PREVIEW){ delete st.owed; floatText(t, `Paid in full! +${n}`, 'crit-f'); const by = S.actor; alive().forEach(e => gainBlock(e, Math.floor(n / 2))); for(const f of HDB.owedHooks) try { f(by, t, n); } catch(e){} updateUnit(t); } }
+
+delete st.owed; const by = S.actor; alive().forEach(e => gainBlock(e, Math.floor(n / 2))); for(const f of HDB.owedHooks) try { f(by, t, n); } catch(e){}
+if(!PREVIEW){ floatText(t, `Paid in full! +${n}`, 'crit-f'); updateUnit(t); } }
 } else if(t && !t.hero && S.actor && S.actor.hero && amount > 0 && !S.dotTick && (S.actor.status.dream || 0) >= 4) amount = Math.max(1, Math.floor(amount * 0.75));
 } catch(e){ console.error(e); }
 return _dd.apply(this, arguments); }; }
@@ -53956,7 +53963,7 @@ addEventListener('online', () => { try { crFlush(); } catch(e){} });
 
 
 
-let FIN_ON = (() => { try { return localStorage.getItem('abyssFin') === '1'; } catch(e){ return false; } })();
+let FIN_ON = (() => { try { return localStorage.getItem('abyssFin') !== '0'; } catch(e){ return true; } })();
 
 const finRoom = () => FIN_ON && (S.room || 0) >= ROOMS_PER_RUN;
 const finOpen = () => finRoom() && !S.fin;
@@ -57987,6 +57994,59 @@ return r; }; }
 
 
 
+
+
+const GUEST_TIMEOUT = 90000, GUEST_HB = 5000;
+{ const _ln4 = leaveNet; leaveNet = async function(){ clearInterval(NET.ghbT); clearInterval(NET.gtoT); NET.ghbT = NET.gtoT = null; return _ln4.apply(this, arguments); }; }
+{ const _jg4 = joinGame; joinGame = async function(){
+const r = await _jg4.apply(this, arguments);
+try { if(NET.g && !NET.isHost){ const g = NET.g; let reHello = 0;
+clearInterval(NET.ghbT); NET.ghbT = setInterval(() => { if(NET.g !== g){ clearInterval(NET.ghbT); return; } g.emit('ghb', {me:NET.me}).catch(() => {}); }, GUEST_HB);
+listen('lobby', msg => {
+if(NET.g !== g || !NET.mySlot || !S.runActive || NET.lateJoin || !msg.data || !msg.data.tokens || msg.data.tokens[NET.me] || (NET.hostPeer && msg.peer !== NET.hostPeer)) return;
+const now = performance.now(); if(now - reHello < 3000) return; reHello = now;
+alog('coop: host no longer lists this player, signing in again');
+g.emit('hello', {me:NET.me, name:myName(), build:netBuild(), label:netLabel()}).catch(() => {});
+}); } } catch(e){ console.warn('netrejoin ghb', e); }
+return r; }; }
+{ const _hg4 = hostGame; hostGame = async function(){
+const r = await _hg4.apply(this, arguments);
+try { if(NET.g && NET.isHost && NET.gtoG !== NET.g){ const g = NET.g; NET.gtoG = g; let last = performance.now();
+const seen = peer => { const x = NET.guests[peer]; if(x) x.seen = performance.now(); };
+['ghb', 'req', 'hello', 'claim', 'lready', 'resync', 'needsync'].forEach(t => listen(t, msg => seen(msg.peer)));
+let lob = 0;
+listen('ghb', msg => { if(NET.g === g && !NET.guests[msg.peer] && S.runActive && performance.now() - lob > 3000){ lob = performance.now(); sendLobby(); } });
+clearInterval(NET.gtoT); NET.gtoT = setInterval(() => {
+if(NET.g !== g){ clearInterval(NET.gtoT); return; }
+const now = performance.now(), late = now - last > 15000; last = now;
+for(const [peer, x] of Object.entries(NET.guests)){
+if(!x.seen) continue;
+if(late){ x.seen = now; continue; }
+if(now - x.seen < (NET.guestTimeout || GUEST_TIMEOUT)) continue;
+alog(`coop: no sign of life from seat ${x.slot} for ${Math.round((now - x.seen) / 1000)} s, seat freed`);
+try { g.kick && g.kick(peer); } catch(e){}
+partnerLeft(peer);
+if(NET.owners && NET.owners[x.me]) NET.owners[x.me].timedOut = true;
+}
+}, 2500); } } catch(e){ console.warn('netrejoin gto', e); }
+return r; }; }
+{ const _nhc = netHelloCheck; netHelloCheck = function(peer, d){
+const v = _nhc.apply(this, arguments);
+try { if(v === null && d && d.me && !(NET.owners || {})[d.me]){
+const n = cleanName(d.name), k = Object.keys(NET.owners || {}).find(m => { const o = NET.owners[m]; return o && o.timedOut && o.slot && !slotConnected(o.slot) && n && cleanName(o.name) === n; });
+if(k){ const o = NET.owners[k]; delete NET.owners[k]; delete o.timedOut; NET.owners[d.me] = o;
+alog(`coop: returning player with a new id recognized by name, seat ${o.slot}`); return {slot:o.slot, known:true}; } } } catch(e){}
+return v; }; }
+
+
+
+
+
+
+
+
+
+
 const WFX_T = {};
 const WFX_FADE = 600;
 const WFX_CACHE = new Map();
@@ -58959,9 +59019,8 @@ const b = document.getElementById('tiCont'); if(!b || b._mm2) return;
 let used = []; try { used = c3SlotList().filter(x => x.sv); } catch(e){}
 if(!used.length) return;
 const last = used.slice().sort((x, y) => (y.sv.at || 0) - (x.sv.at || 0))[0];
-b._mm2 = true; b.classList.add('mm2-cont');
-try { b.innerHTML = mm2ContHtml(last.sv, used.length - 1); mm2CropFaces(b); requestAnimationFrame(() => mm2CropFaces(b)); }
-catch(e){ console.warn('mm2 continue', e); }
+b._mm2 = true;
+b.textContent = 'Continue';
 }
 
 const MM2_PEN = `<svg viewBox="0 0 16 16"><path d="M2.5 13.5L3.3 10.4L10.9 2.8L13.2 5.1L5.6 12.7Z" fill="#e6c884" stroke="#1a1006" stroke-width="1.2" stroke-linejoin="round"/><path d="M9.6 4.1L11.9 6.4" stroke="#1a1006" stroke-width="1.1"/><path d="M4.4 10.6L10.6 4.4" stroke="#fff6d8" stroke-width=".9" opacity=".35"/></svg>`;
@@ -60577,7 +60636,7 @@ else if(kind === 'blk') C.blk += a; else if(kind === 'heal') C.heal += a; else i
 const NOOP = () => {}, NOOPA = async () => {};
 const STUBS = {renderHand:NOOP, refreshUI:NOOP, renderHeroSwitch:NOOP, updateCounters:NOOP, arrangePlayerSide:NOOP, victory:NOOPA, defeat:NOOPA, checkTeamDone:NOOPA,
 enemyTurn:NOOPA, enemyAct:NOOPA, checkBossPhase:NOOPA, banner:NOOPA, toast:NOOP, checkMindBreak:NOOPA, hideKeywords:NOOP, showAtkArrows:NOOP, hideAtkArrows:NOOP,
-checkHeroDeaths:NOOP, queueIncoming:NOOP, updateIncoming:NOOP, m2OpenPick:NOOP, achUnlock:() => false, achProgress:() => 0, achEmit:NOOP, statAdd:NOOP};
+checkHeroDeaths:NOOP, histBegin:() => null, queueIncoming:NOOP, updateIncoming:NOOP, m2OpenPick:NOOP, achUnlock:() => false, achProgress:() => 0, achEmit:NOOP, statAdd:NOOP};
 function bnd(orig, name){
 return function(){
 if(!MX || MX.depth) return orig.apply(this, arguments);
@@ -60586,16 +60645,18 @@ const t = a[0];
 if(name === 'killEnemy' && isSh(t)) return;
 if((name === 'dealDamage' || name === 'loseHP') && isSh(t)){
 const h = t[REAL]; let v = a[1] | 0; if(h.dead || v <= 0) return orig.apply(this, mapArgs(a));
+if(!MX.turn && MX.react){ if(!MX.noScale) v = g07(v); if(MX.react === 'cap') v = capReact(MX.e, v); }
 if(MX.turn){ rec('raw', g07(v)); v = gCap(v); rec('hit', h.id, v);
 
 if(h.status && h.status.invis){ const others = (MX.real.party || []).map(id => MX.real.heroes[id]).some(o => o && o !== h && !o.dead); v = others ? 0 : Math.floor(v * .5); if(!v){ inReal(() => floatText(h, 'Evaded', 'blk')); return 0; } } }
 a[1] = v;
-const r = inReal(() => { const x = orig.apply(this, mapArgs(a)); try { if(h.spec === 'knockout' && x > 0 && typeof gainFury === 'function') gainFury(h, 1, 'hit'); } catch(q){} return x; });
+const hb0 = (h.hp | 0) + (h.block | 0);
+const r = inReal(() => { const x = orig.apply(this, mapArgs(a)); if(MX.turn && MX.rec){ const d = Math.max(0, hb0 - (h.hp | 0) - (h.block | 0)); MX.rec.eff[h.id] = (MX.rec.eff[h.id] | 0) + d; if(globalThis.OMECHO && OMECHO.dbg) OMECHO.dbg.push([PREVIEW ? 'pv' : 'live', h.id, v, d, x, JSON.stringify(h.status)]); } try { if(h.spec === 'knockout' && x > 0 && typeof gainFury === 'function') gainFury(h, 1, 'hit'); } catch(q){} return x; });
 return r; }
 if(name === 'applyStatus' && isSh(t)){
 const h = t[REAL], k = a[1]; let n = a[2];
 if(n > 0 && DEBUFF_SET.has(k) || (n > 0 && DOTK[k])){
-n = g07(n);
+if(!MX.noScale) n = g07(n);
 if(MX.turn && (DOTK[k] || k === 'ice')){ const B = bud(), M = k === 'ice' ? B.ice : B.dot, lim = k === 'ice' ? 8 : 20, left = lim - (M[h.id] | 0); n = Math.min(n, Math.max(0, left)); if(n <= 0) return; M[h.id] = (M[h.id] | 0) + n; }
 rec('st', h.id, k, n); a[2] = n; }
 return inReal(() => orig.apply(this, mapArgs(a))); }
@@ -60610,7 +60671,7 @@ const GL = {
 dealDamage:[() => dealDamage, f => dealDamage = f], loseHP:[() => loseHP, f => loseHP = f], applyStatus:[() => applyStatus, f => applyStatus = f],
 gainBlock:[() => gainBlock, f => gainBlock = f], heal:[() => heal, f => heal = f], killEnemy:[() => killEnemy, f => killEnemy = f],
 updateUnit:[() => updateUnit, f => updateUnit = f], floatText:[() => floatText, f => floatText = f], slashFx:[() => slashFx, f => slashFx = f],
-servantHud:[() => servantHud, f => servantHud = f], retrigger:[() => retrigger, f => retrigger = f],
+servantHud:[() => servantHud, f => servantHud = f], histBegin:[() => histBegin, f => histBegin = f], retrigger:[() => retrigger, f => retrigger = f],
 renderHand:[() => renderHand, f => renderHand = f], refreshUI:[() => refreshUI, f => refreshUI = f], renderHeroSwitch:[() => renderHeroSwitch, f => renderHeroSwitch = f],
 updateCounters:[() => updateCounters, f => updateCounters = f], arrangePlayerSide:[() => arrangePlayerSide, f => arrangePlayerSide = f],
 victory:[() => victory, f => victory = f], defeat:[() => defeat, f => defeat = f], checkTeamDone:[() => checkTeamDone, f => checkTeamDone = f],
@@ -60619,11 +60680,36 @@ banner:[() => banner, f => banner = f], toast:[() => toast, f => toast = f], che
 hideKeywords:[() => hideKeywords, f => hideKeywords = f], showAtkArrows:[() => showAtkArrows, f => showAtkArrows = f], hideAtkArrows:[() => hideAtkArrows, f => hideAtkArrows = f],
 checkHeroDeaths:[() => checkHeroDeaths, f => checkHeroDeaths = f], queueIncoming:[() => queueIncoming, f => queueIncoming = f], updateIncoming:[() => updateIncoming, f => updateIncoming = f],
 m2OpenPick:[() => m2OpenPick, f => m2OpenPick = f], achUnlock:[() => achUnlock, f => achUnlock = f], achProgress:[() => achProgress, f => achProgress = f],
-achEmit:[() => achEmit, f => achEmit = f], statAdd:[() => statAdd, f => statAdd = f] };
+achEmit:[() => achEmit, f => achEmit = f], statAdd:[() => statAdd, f => statAdd = f],
+c3SetTrap:[() => c3SetTrap, f => c3SetTrap = f], sgShutdown:[() => sgShutdown, f => sgShutdown = f], sgOvation:[() => sgOvation, f => sgOvation = f] };
+
+const MIRRORED = {
+
+c3SetTrap:g => function(h, t, key, v){
+if(!(MX && !MX.depth && h === MX.P && isSh(t))) return g.apply(this, arguments);
+const hero = t[REAL], w = {...(v || {})};
+if(w.n && key !== 'decoy') w.n = g07(w.n); if(w.m && (key === 'bellwire')) w.m = g07(w.m);
+const r = g.call(this, h, t, key, w);
+const tr = (hero.c3traps || []).find(x => x.k === key); if(tr){ tr.by = '__echo'; tr.omE = MX.e.id; }
+if(!PREVIEW) try { trapTips(hero); } catch(x){}
+return r; },
+
+sgShutdown:g => async function(h){
+if(!(MX && !MX.depth && h === MX.P)) return g.apply(this, arguments);
+sgS(h).last = {k:'shutdown'}; try { sgCurtArm(h); } catch(x){}
+try { sgSnd('sgshutdown'); sgFx(() => sgShutdownFx(h)); } catch(x){} sgFloat(h, 'Shutdown!', 'crit-f');
+for(const t of alive()){ applyStatus(t, 'weak', 3); applyStatus(t, 'hShut', 1); } },
+
+sgOvation:g => async function(h){
+const r = await g.apply(this, arguments);
+if(MX && !MX.depth && h === MX.P){ const b = MX.real.enemies.find(isB);
+if(b && !b.dead){ const v = Math.round((b.maxHp - b.hp) * .3 * .5 * bf()); inReal(() => { if(v > 0) gainBlock(b, v, true); b.status.sgOvation = 1; b.omOvBy = MX.e.id; if(!PREVIEW) updateUnit(b); }); if(v > 0) rec('ob', v); } }
+return r; } };
 const BNDN = ['dealDamage', 'loseHP', 'applyStatus', 'gainBlock', 'heal', 'killEnemy', 'updateUnit', 'floatText', 'slashFx', 'servantHud', 'retrigger'];
 function install(){ const keep = {}; for(const n in GL){ let g; try { g = GL[n][0](); } catch(x){ continue; } if(typeof g !== 'function') continue;
-try { if(BNDN.includes(n)) GL[n][1](bnd(g, n));
-else if(STUBS[n]){ const st = STUBS[n]; GL[n][1](function(){ if(MX && MX.depth) return g.apply(this, arguments); return st.apply(this, arguments); }); }
+try { if(MIRRORED[n]) GL[n][1](MIRRORED[n](g));
+else if(BNDN.includes(n)) GL[n][1](bnd(g, n));
+else if(STUBS[n]){ const st = STUBS[n]; GL[n][1](function(){ if(MX && MX.depth) return g.apply(this, mapArgs(Array.prototype.slice.call(arguments))); return st.apply(this, arguments); }); }
 else continue;
 keep[n] = g; } catch(x){} }
 return keep; }
@@ -60635,7 +60721,7 @@ if(MX) throw new Error('echo: nested mirror');
 const P = heroProxy(e), real = grab();
 const order = (() => { const f = formationLiving().map(h => h); for(const h of heroList()) if(!f.includes(h)) f.push(h); return f; })();
 const sh = order.map(shadow);
-MX = {e, P, real, real0actor:real.actor, depth:0, f:o.f || 1, rec:o.rec || null, ci:o.ci == null ? -1 : o.ci, turn:!!o.turn, single:false, ff0:FASTFWD, sl0:window.SIM_LITE, snap:heroSnap(), keep:null, sh};
+MX = {ui:!!o.ui, react:o.react || null, noScale:!!o.noScale, e, P, real, real0actor:real.actor, depth:0, f:o.f || 1, rec:o.rec || null, ci:o.ci == null ? -1 : o.ci, turn:!!o.turn, single:false, ff0:FASTFWD, sl0:window.SIM_LITE, snap:heroSnap(), keep:null, sh};
 MX.keep = install();
 put({enemies:sh, heroes:{[e.echo.px.id]:P}, party:[e.echo.px.id], formation:[e.echo.px.id], actor:P, stats:null, rs:null, history:null, histStack:[]});
 FASTFWD = true; window.SIM_LITE = true;
@@ -60651,9 +60737,22 @@ const clean = o => { if(!o || typeof o !== 'object') return; for(const k of Obje
 for(const h of heroList()) clean(h); clean(M.e); clean(M.e.echo.px); clean(M.e.status);
 sanitizePx(M.e);
 const e = M.e;
-if(e.status){ delete e.status.taunt; delete e.status.vowHeal; }
+if(e.status && (e.status.taunt | 0) > 0 && !e.dead){
+e.echo.taunt = Math.max(e.echo.taunt | 0, e.status.taunt | 0); delete e.status.taunt; e.status.etaunt = 1; tauntFront(e); }
+if(e.status){ if((e.status.thorns | 0) > STK) e.status.thorns = STK; if((e.status.deCover | 0) > STK) e.status.deCover = STK; }
 e.passive = e.passive || {}; e.passive.thorns = (e.status && e.status.thorns) | 0; if(!e.passive.thorns) delete e.passive.thorns;
-if(!PREVIEW){ try { checkHeroDeaths(); } catch(x){} if(e.hp <= 0 && !e.dead){ try { killEnemy(e); } catch(x){} } } }
+if(!PREVIEW && !M.ui){ try { checkHeroDeaths(); } catch(x){} if(e.hp <= 0 && !e.dead){ try { killEnemy(e); } catch(x){} } } }
+const STK = 30;
+function tauntFront(e){
+const A = (S.enemies || []).filter(x => !x.dead); if(!A.length || A[0] === e) return;
+S.enemies.splice(S.enemies.indexOf(e), 1); S.enemies.splice(S.enemies.indexOf(A[0]), 0, e);
+if(!PREVIEW && e.el && A[0].el){ try { krFlip(() => A[0].el.before(e.el)); } catch(x){ try { A[0].el.before(e.el); } catch(q){} } } }
+
+function capReact(e, v){
+if(!(v > 0)) return v;
+const h = (MX ? MX.real.heroes : S.heroes)[e.echo.hid], cap = Math.max(1, Math.floor((h ? h.maxHp : 80) * .5));
+if(!S.omRB || S.omRB.r !== S.round) S.omRB = {r:S.round, m:{}};
+const used = S.omRB.m[e.id] | 0, x = Math.max(1, Math.min(v, cap - used)); S.omRB.m[e.id] = used + x; return x; }
 function sanitizePx(e){ const px = e.echo.px;
 for(const k of Object.keys(px)){ const v = px[k]; if(v && typeof v === 'object' && (v.nodeType || (v.status && 'hp' in v && v !== px))) px[k] = null; }
 px.hand = []; px.draw = []; px.discard = []; px.c3lim = []; }
@@ -60700,7 +60799,7 @@ const px = {};
 for(const k of Object.keys(h)){ if(PX_DROP.has(k)) continue; const v = h[k]; if(typeof v === 'function') continue;
 try { px[k] = v === undefined ? v : JSON.parse(JSON.stringify(v, (kk, vv) => (vv && typeof vv === 'object' && (vv.nodeType || (vv !== v && vv.status && 'hp' in vv))) ? undefined : vv)); } catch(x){} }
 px.id = h.id; px.key = h.key; px.spec = h.spec; px.gold = h.gold | 0; px.corruption = h.corruption | 0;
-px.deck = pool.map(d => { const c = cardOf({...d, k:realKey(d.k)}); return c; });
+px.deck = (h.deck || []).map(c => cardOf(dataOf(c)));
 px.hand = []; px.draw = []; px.discard = []; px.vanished = []; px.c3lim = []; px.energy = 0; px.gems = [];
 return px; }
 function fightStartP(P){
@@ -60775,6 +60874,9 @@ function fpOf(){ const M = MX, u = [M.e, ...((M.real.party || []).map(id => M.re
 return JSON.stringify(u.map(x => x ? [x.hp, x.block, x.dead ? 1 : 0, x.status, (x.servants || []).length, x.m2dot, x.m2hot, x.m2later] : 0)) + JSON.stringify(M.e.echo.px.m2 || 0) + (M.e.echo.px.sanity | 0); }
 async function turnStart(P){
 P.turnDone = false;
+{ const e = MX.e; if((e.echo.taunt | 0) > 0){ e.echo.taunt--; if(!e.echo.taunt) delete e.status.etaunt; }
+delete e.status.deCover; delete e.status.deSafeguard; e.deCovBy = {};
+const b = MX.real.enemies.find(isB); if(b && b.omOvBy === e.id){ delete b.status.sgOvation; delete b.omOvBy; } }
 try { krTurnStart(P); } catch(x){ console.warn('echo krTurnStart', x); }
 Object.assign(P, {cardsTurn:0, atkTurn:0, manaTurn:0, noDraw:false, killGemTurn:false, killGemDraw:0, killBonus:false, lastType:null, turnPlays:0, kinshipGot:0, forcedEnd:false, turnPlayed:{}, runeTurn:0});
 try { plTurnStart(P); } catch(x){}
@@ -60818,10 +60920,30 @@ const bad = new Set(list.filter((d, i) => !(r.cards[i] && (r.cards[i].eff || r.c
 E.pool = E.pool.filter(d => !bad.has(d.k + '|' + d.u + '|' + d.f));
 E.vetOut = [...bad];
 if(E.pool.length < 3){ let i = 0; while(E.pool.length < 3) E.pool.push({k:'__mirror', u:0, f:0, g:[], r:null, uid:E.hid + ':m' + (i++)}); }
-const px = E.px; px.deck = E.pool.map(d => cardOf({...d, k:realKey(d.k)})); }
+}
 
 
 let SBX = false;
+
+async function sandboxMany(ids, fm){
+if(PREVIEW || MX || SBX) return null;
+const real = {...S}, sSeed = _seed, sUid = uid, sfx = AUDIO.sfx, sCN = CN;
+const snap = pvClone(real, new Map());
+SBX = true; PREVIEW = true; AUDIO.sfx = () => {};
+const out = {};
+try { for(const k of Object.keys(S)) delete S[k]; Object.assign(S, snap);
+for(const id of ids){ const e = S.enemies.find(x => x.id === id); if(!e || e.dead || e.frozen || e.mindStun || !living().length) continue;
+const r = {cards:{}, hits:{}, total:0, raw:0, extra:{}, eff:{}};
+try { await echoTurn(e, {f:fm[id] || 1, rec:r, live:false}); } catch(x){ console.warn('echo sandbox', x); }
+out[id] = r; } }
+finally { for(const k of Object.keys(S)) delete S[k]; Object.assign(S, real); _seed = sSeed; uid = sUid; AUDIO.sfx = sfx; CN = sCN; PREVIEW = false; SBX = false; }
+return out; }
+async function measureAll(L){
+const ids = L.map(e => e.id), r1 = await sandboxMany(ids, {}); if(!r1) return null;
+const fm = {}; let any = false;
+for(const e of L){ const r = r1[e.id]; if(!r) continue; const cap = capOf(e); fm[e.id] = r.raw > cap ? cap / r.raw : 1; if(fm[e.id] < 1) any = true; }
+const r2 = any ? await sandboxMany(ids, fm) : r1; if(!r2) return null;
+return {fm, r:r2}; }
 async function sandbox(eid, o){
 if(PREVIEW || MX || SBX) return null;
 const real = {...S}, sSeed = _seed, sUid = uid, sfx = AUDIO.sfx, sCN = CN;
@@ -60830,12 +60952,13 @@ SBX = true; PREVIEW = true; AUDIO.sfx = () => {};
 let out = null;
 try { for(const k of Object.keys(S)) delete S[k]; Object.assign(S, snap);
 const e = S.enemies.find(x => x.id === eid); if(!e || e.dead) return null;
-const r = {cards:{}, hits:{}, total:0, raw:0, extra:{}};
+const r = {cards:{}, hits:{}, total:0, raw:0, extra:{}, eff:{}};
 await echoTurn(e, {...o, rec:r, live:false});
 out = r; }
 catch(x){ console.warn('echo sandbox', x); }
 finally { for(const k of Object.keys(S)) delete S[k]; Object.assign(S, real); _seed = sSeed; uid = sUid; AUDIO.sfx = sfx; CN = sCN; PREVIEW = false; SBX = false; }
 return out; }
+function capOf0(){}
 const capOf = e => { const h = S.heroes[e.echo.hid]; return Math.max(1, Math.floor((h ? h.maxHp : 80) * capFrac())); };
 async function measure(e){
 const r1 = await sandbox(e.id, {f:1}); if(!r1) return null;
@@ -60851,12 +60974,15 @@ async function pvRefresh(){
 if(pvBusy){ pvAgain = true; return; }
 if(PREVIEW || MX || qRunning || !inCombat()) return;
 pvBusy = true; let changed = false;
-try { for(const e of echoes()){ if(!e.intent || !e.intent.omEcho || e.intentDone) continue; const key = pvKey(e), old = PV.get(e.id); if(old && old.key === key) continue;
-const m = await measure(e); if(m){ PV.set(e.id, {key, f:m.f, r:m.r}); changed = true; } } }
+try { const L = echoes().filter(e => e.intent && e.intent.omEcho && !e.intentDone), key = pvKeyAll();
+if(L.length && !L.every(e => { const o = PV.get(e.id); return o && o.key === key; })){
+const m = await measureAll(L);
+if(m){ for(const e of L) if(m.r[e.id]) PV.set(e.id, {key, f:m.fm[e.id] || 1, r:m.r[e.id]}); changed = true; } } }
 finally { pvBusy = false; }
 if(changed){ for(const e of echoes()) try { updateUnit(e); } catch(x){} try { updateIncoming(); } catch(x){} }
 if(pvAgain){ pvAgain = false; setTimeout(pvRefresh, 0); } }
-const pvOf = e => { const p = PV.get(e.id); return p && p.key === pvKey(e) ? p : (p || null); };
+const pvKeyAll = () => echoes().map(pvKey).join('&');
+const pvOf = e => PV.get(e.id) || null;
 { const _qi = queueIncoming; queueIncoming = function(){ const r = _qi.apply(this, arguments); try { if(!PREVIEW && !MX && echoes().length) setTimeout(pvRefresh, 0); } catch(x){} return r; }; }
 
 
@@ -60886,8 +61012,12 @@ await spawnOne(boss, h, k++); }
 try { for(const u of living()) updateUnit(u); queueIncoming(); } catch(x){} }
 function killEcho(e){ if(e.dead) return; e.dead = true; e.hp = 0; e.intentDone = true; e.servants = []; if(!PREVIEW){ try { servantHud(e, e.el); } catch(x){} } }
 function shatter(){
-for(const e of echoes()){ killEcho(e); if(!PREVIEW){ try { updateUnit(e); e.el.classList.add('fled'); } catch(x){} } }
-PV.clear(); try { queueIncoming(); } catch(x){} }
+try { dropTraps(null); } catch(x){}
+const L0 = echoes();
+for(const e of L0){ killEcho(e); if(!PREVIEW){ try { updateUnit(e); e.el.classList.add('fled'); } catch(x){} } }
+PV.clear(); try { queueIncoming(); } catch(x){}
+if(!PREVIEW){ try { hoverClose(); } catch(x){}
+setTimeout(() => { for(const e of L0){ if(!e.el) continue; try { e.el.querySelectorAll('.omE-ip').forEach(n => n.remove()); e.el.remove(); } catch(x){} } try { document.querySelectorAll('.om-echo-unit.fled, .om-echo-unit .omE-ip').forEach(n => { if(n.classList.contains('omE-ip')){ if(n.closest('.fled')) n.remove(); } else n.remove(); }); } catch(x){} }, 1400); } }
 const elsOf = () => echoes().map(e => e.el).filter(Boolean);
 async function revive(boss){
 const fallen = (S.enemies || []).filter(e => isE(e) && e.dead && e.echo.lives > 0 && !e.echo.gone2);
@@ -60907,6 +61037,7 @@ const ow = fn => function(t, amount){
 const a = actHero(), args = Array.prototype.slice.call(arguments);
 if(!t || !a || MX) return fn.apply(this, args);
 if(!t.hero) OM.lastT = t;
+if(!t.hero && a._omAtkMul != null && amount > 0 && !S.dotTick){ args[1] = Math.max(0, Math.round(amount * a._omAtkMul)); amount = args[1]; }
 if(isE(t) && !t.dead){
 if(!solo() && t.echo.hid === a.id){ if(!PREVIEW) try { floatText(t, 'Immune', 'blk'); } catch(x){} return 0; }
 OM.last = t; if(!PREVIEW) t.echo.dmgTaken = (t.echo.dmgTaken | 0) + Math.max(0, amount | 0);
@@ -60919,8 +61050,9 @@ dealDamage = ow(dealDamage); loseHP = ow(loseHP);
 { const _as = applyStatus; applyStatus = function(u, key, n){ if(!MX && isE(u) && u.echo.spec === 'deathbringer' && key === 'poison' && n > 0) n = Math.max(1, Math.ceil(n * .5)); return _as.call(this, u, key, n); }; }
 
 function reactCap(t, amount){
-if(MX || PREVIEW || !t || !t.hero || !(amount > 0)) return amount;
-const src = OM.react || (S._thornHit && isE(OM.lastT) ? OM.lastT : null);
+if(MX || !t || !t.hero || !(amount > 0)) return amount;
+if(S._thornHit && isE(OM.lastT) && !OM.react) return g07(amount);
+const src = OM.react;
 if(!src || !isE(src)) return amount;
 const h = S.heroes[src.echo.hid], cap = Math.max(1, Math.floor((h ? h.maxHp : 80) * .5));
 if(!S.omRB || S.omRB.r !== S.round) S.omRB = {r:S.round, m:{}}; const used = S.omRB.m[src.id] | 0; const v = Math.max(1, Math.min(amount, cap - used)); S.omRB.m[src.id] = used + v; return v; }
@@ -60931,16 +61063,75 @@ if(!S.omRB || S.omRB.r !== S.round) S.omRB = {r:S.round, m:{}}; const used = S.o
 { const _ke = killEnemy;
 killEnemy = function(e){ const pois = isE(e) && e.echo.spec === 'deathbringer' && !PREVIEW && !MX ? (e.status.poison | 0) : 0;
 const r = _ke.apply(this, arguments);
-try { if(isE(e)){ e.servants = []; if(pois){ const t = formationLiving()[0]; if(t){ const B = bud(), left = 20 - (B.dot[t.id] | 0), n = Math.min(pois, Math.max(0, left)); if(n > 0){ B.dot[t.id] = (B.dot[t.id] | 0) + n; const pa = S.actor; S.actor = e; try { applyStatus(t, 'poison', n); } finally { S.actor = pa; } } } }
+try { if(isE(e)){ e.servants = []; dropTraps(e.id); if(pois){ const t = formationLiving()[0]; if(t){ const B = bud(), left = 20 - (B.dot[t.id] | 0), n = Math.min(pois, Math.max(0, left)); if(n > 0){ B.dot[t.id] = (B.dot[t.id] | 0) + n; const pa = S.actor; S.actor = e; try { applyStatus(t, 'poison', n); } finally { S.actor = pa; } } } }
 if(!PREVIEW){ try { servantHud(e, e.el); } catch(x){} PV.delete(e.id); queueIncoming(); } } } catch(x){} return r; }; }
 
 
+{ const _gm = c3GuardMul; c3GuardMul = function(e, h){ const m = _gm.apply(this, arguments); try { if(isB(e) && e.status && e.status.sgOvation && h && h.hero) return m * 1.5; } catch(x){} return m; }; }
+
+const TRAP_TXT = [[/When this enemy makes a single-target attack/g, 'When this hero plays a single-target Attack'], [/When this enemy attacks/g, 'When this hero plays an Attack'],
+[/the attack is cancelled, you gain Gold equal to the damage prevented \(max \d+\)/g, 'that Attack is cancelled'], [/\bit takes\b/g, 'the hero takes'], [/\bit gets\b/g, 'the hero gets'], [/and gets/g, 'and gets'],
+[/\bits attack deals\b/g, 'that Attack deals'], [/the attack deals/g, 'that Attack deals'], [/apply 1 Weak \(already affects that attack\)/g, 'the hero gets 1 Weak'], [/\bsteal (\d+) Gold and /g, ''],
+[/, you steal \d+ Gold and/g, ' and'], [/\. If that kills it: \+\d+ Gold\./g, '.'], [/\(Crit if it has 20\+ Marks\)/g, '(Crit with 20+ Marks)'], [/\bYou gain (\d+) Momentum/g, 'The Echo gains $1 Momentum'], [/\byou gain (\d+) Momentum/g, 'the Echo gains $1 Momentum']];
+function trapTips(h){
+if(!h || !h.el) return; c3TrapRender(h);
+for(const el of h.el.querySelectorAll('.c3traps .c3trap')){ const t = (h.c3traps || []).find(x => x.k === el.dataset.k && x.omE); if(!t) continue; const D = C3_TRAPS[t.k];
+let tip = D.tip(t); for(const [a, b] of TRAP_TXT) tip = tip.replace(a, b); el.dataset.tip = `${D.name} (Trap of ${(((MX ? MX.real.enemies : S.enemies) || []).find(e => e.id === t.omE) || {}).name || 'an Echo'}): ${tip}`; el.classList.add('omE-trap'); } }
+const coverOf = e => (e && !e.dead && isE(e) && (e.status.deCover | 0) > 0) ? e : null;
+async function echoReact(h, c, target){
+const d = cardD(c), s = stats(c); if(d.type !== 'attack') return;
+const single = !(s.aoe || s.random || ['aoe', 'splash', 'pierce'].includes(s.atkType));
+
+const L = (h.c3traps || []).filter(t => t.omE);
+if(L.length){ h.c3traps = (h.c3traps || []).filter(t => !t.omE);
+for(const t of L){ const E = echoes().find(e => e.id === t.omE); if(!E || h.dead) continue; const D = C3_TRAPS[t.k]; if(!D) continue;
+if(t.k === 'decoy'){ if(single){ h._omAtkMul = 0; if(!PREVIEW) floatText(h, 'Attack cancelled!', 'crit-f'); } else (h.c3traps = h.c3traps || []).push(t); continue; }
+if(!PREVIEW && !fast()){ try { c3TrapFireFx(h, t.k); } catch(x){} await sleep(260); }
+await mxRun(E, {react:'cap', noScale:true}, async P => { const sh = MX.sh.find(x => x[REAL] === h); if(sh) await D.fire(P, sh, t, {it:{atk:single ? 'normal' : 'aoe', dmg:1, hits:1}, single}); });
+if(h.c3atkMul != null){ h._omAtkMul = (h._omAtkMul ?? 1) * h.c3atkMul; delete h.c3atkMul; } }
+if(!PREVIEW) try { trapTips(h); } catch(x){} }
+
+const tgt = target && !target.hero ? target : null, hitsCovered = !single || (tgt && (isB(tgt) || coverOf(tgt)));
+if(hitsCovered) for(const E of echoes().filter(coverOf)){ if(h.dead) break;
+await mxRun(E, {react:'cover'}, async P => { const sh = MX.sh.find(x => x[REAL] === h); if(!sh) return;
+const K = typeof deShotsOf === 'function' ? Math.max(1, deShotsOf(P)) : 1;
+for(let k = 0; k < K && !sh.dead && (P.status.deCover | 0) > 0; k++){ const {v} = deShotDmg(P, P.status.deCover, sh);
+if(!PREVIEW) inReal(() => { retrigger(E.el, 'lunge'); floatText(E, 'Cover shot', 'status-f'); });
+dealDamage(sh, v); } });
+if(!PREVIEW && !fast()) await sleep(220); } }
+{ const _pc = playCard;
+playCard = async function(h, i, target){
+if(MX || SBX || !h || !h.hero || !h.hand || !h.hand[i] || !echoes().length) return _pc.apply(this, arguments);
+try { await echoReact(h, h.hand[i], target); } catch(x){ console.warn('echo react', x); }
+if(h.dead) return;
+try { return await _pc.apply(this, arguments); } finally { delete h._omAtkMul; } }; }
+
+function dropTraps(eid){ for(const h of heroList()) if((h.c3traps || []).some(t => t.omE && (eid == null || t.omE === eid))){ h.c3traps = h.c3traps.filter(t => !(t.omE && (eid == null || t.omE === eid))); if(!PREVIEW) try { c3TrapRender(h, null, true); } catch(x){} } }
+{ const _sf = startFight; startFight = function(){ try { dropTraps(null); } catch(x){} return _sf.apply(this, arguments); }; }
+
+
+try { HDB.owedHooks.push((by, t, n) => { for(const e of echoes()) if(e.echo.spec === 'nightfighter' && n > 0){ e.status.payback = (e.status.payback | 0) + n; if(!PREVIEW && !MX) updateUnit(e); } }); } catch(x){}
+
+
+let INC_OFF = false;
 function hitsFor(e, h){
+if(INC_OFF) return [];
 if(!isE(e) || !e.intent || !e.intent.omEcho || e.intentDone || e.frozen || e.mindStun || e.dead) return [];
 const p = pvOf(e); if(!p) return [];
 return (p.r.hits[h.id] || []).slice(); }
 { const _ix = window.incExtraHits;
 window.incExtraHits = (e, h) => { const r = typeof _ix === 'function' ? _ix(e, h) : []; try { const v = hitsFor(e, h); if(v.length) return [...r, ...v.map(x => (h.status && h.status.invis) ? x : x)]; } catch(x){} return r; }; }
+
+
+{ const _inc = incomingFor;
+incomingFor = function(h){
+if(!h || !h.hero || h.dead || PREVIEW || MX || !echoes().length) return _inc.apply(this, arguments);
+const L = echoes().filter(e => e.intent && e.intent.omEcho && !e.intentDone && !e.frozen && !e.mindStun && pvOf(e));
+if(!L.length) return _inc.apply(this, arguments);
+INC_OFF = true; let base; try { base = _inc.apply(this, arguments); } finally { INC_OFF = false; }
+let add = 0; for(const e of L){ const p = pvOf(e); add += (p.r.eff && p.r.eff[h.id]) | 0; }
+if(add) h._incHits = [...(h._incHits || []), add];
+return base + add; }; }
 
 
 { const _ri = rollIntent;
@@ -60966,9 +61157,9 @@ const it = e && e.intent;
 if(!isE(e) || !it || !it.omEcho || PREVIEW || MX) return _ea.apply(this, arguments);
 if(e.dead) return;
 try { const m = await measure(e); const f = m ? m.f : 1;
-const rr = {cards:{}, hits:{}, total:0, raw:0, extra:{}};
+const rr = {cards:{}, hits:{}, total:0, raw:0, extra:{}, eff:{}};
 await echoTurn(e, {f, live:true, rec:rr});
-(OMECHO.runs = OMECHO.runs || {})[e.id] = OMECHO.lastRun = {id:e.id, spec:e.echo.spec, round:S.round, f, pv:m ? m.r.hits : null, real:rr.hits, pvSt:m ? Object.values(m.r.cards).map(c => c.sts) : null, realSt:Object.values(rr.cards).map(c => c.sts)}; }
+(OMECHO.runs = OMECHO.runs || {})[e.id] = OMECHO.lastRun = {id:e.id, spec:e.echo.spec, round:S.round, f, pv:m ? m.r.hits : null, real:rr.hits, pvEff:m ? m.r.eff : null, realEff:rr.eff, pvSt:m ? Object.values(m.r.cards).map(c => c.sts) : null, realSt:Object.values(rr.cards).map(c => c.sts)}; }
 catch(x){ console.error('echo run', x); }
 PV.delete(e.id);
 try { for(const h of heroList()) updateUnit(h); checkHeroDeaths(); updateUnit(e); queueIncoming(); } catch(x){} }; }
@@ -61008,21 +61199,21 @@ const tip = `<b>${e.name}</b>` + line('', 'Plays its hero\'s cards against the p
 return {html, tip:'Mirror: plays its hero\'s cards against the party.', tipHtml:tip}; } catch(x){ console.error('echo intent', x); return _ih.apply(this, arguments); } }; }
 
 
-const NAMEOF = id => { const h = S.heroes[id]; return h ? hName(h) : 'a hero'; };
+const NAMEOF = id => { const H = MX ? MX.real.heroes : S.heroes, h = H && H[id]; return h ? hName(h) : 'a hero'; };
 function fxOf(C, nHeroes){
 const by = {}; for(const [id, v] of (C ? C.hits : [])) (by[id] = by[id] || []).push(v);
 const ids = Object.keys(by), all = nHeroes > 1 && ids.length >= nHeroes;
 const vs = ids.length ? by[ids[0]] : [];
 const st = {}; for(const [id, k, n] of (C ? C.sts : [])){ const x = st[k] = st[k] || {n:0, ids:new Set()}; x.n = Math.max(x.n, n); x.ids.add(id); }
-return {by, ids, all, vs, st, blk:C ? C.blk : 0, heal:C ? C.heal : 0, ob:C ? C.ob : 0}; }
+return {by, ids, all, vs, st, nH:nHeroes, blk:C ? C.blk : 0, heal:C ? C.heal : 0, ob:C ? C.ob : 0}; }
 function mirrorText(html, fx){
 let h = html.replace(/<b class="(?:up|down|crit)">/g, m => m.includes('crit') ? m : '<b>');
 const B = n => `<b>${n}</b>`;
-const nH = living().length;
+const nH = fx.nH || 1;
 const who = fx.all ? ' to ALL heroes' : fx.ids.length === 1 ? ` to ${NAMEOF(fx.ids[0])}` : fx.ids.length > 1 ? ' to random heroes' : '';
 h = h.replace(/<span class="tgt">[^<]*<\/span>/g, '');
 h = h.replace(/(?:<br>)?\s*Draw <b>\d+<\/b> cards?[^.<]*\.?/g, '').replace(/(?:<br>)?\s*Gain <b>\d+<\/b> <span class="kwy">Energy<\/span>\.?/g, '').replace(/(?:<br>)?\s*The hero draws <b>\d+<\/b> cards?\.?/g, '');
-h = h.replace(/(?:<br>)?\s*<b><span class="kwy">Taunt<\/span><\/b> all enemies for <b>\d+<\/b> turns?\.?/g, '').replace(/(?:<br>)?\s*<span class="kwy">Retain<\/span>\.?(<br>)?/g, '');
+h = h.replace(/(?:<br>)?\s*<span class="kwy">Retain<\/span>\.?(<br>)?/g, '');
 if(fx.vs.length){ const vs = fx.vs, vt = vs.every(x => x === vs[0]) ? vs[0] : `${Math.min(...vs)}–${Math.max(...vs)}`;
 h = h.replace(/Deal <b>[^<]+<\/b> damage(?: to (?:a random enemy|ALL enemies|the [a-z]+ enemy|an enemy))?(?: twice| <b>\d+<\/b> times)?/, () => { const n = vs.length, rep = n === 2 ? ' twice' : n > 2 ? ` ${B(n)} times` : ''; return `Deal ${B(vt)} damage${who}${rep}`; }); }
 const SN = {Poison:'poison', Burn:'burn', Weak:'weak', Vulnerable:'vulnerable', Ice:'ice', Bleed:'bleed', Mark:'mark', Dream:'dream'};
@@ -61033,6 +61224,8 @@ if(fx.blk) h = h.replace(/(ALL heroes gain|Gain) <b>\d+<\/b> <span class="kwy">B
 if(fx.heal) h = h.replace(/Heal ALL heroes <b>\d+<\/b> HP/, `Heal ${B(fx.heal)} HP`).replace(/Heal <b>\d+<\/b> HP( twice| <b>\d+<\/b> times)?/, (m, r) => `Heal ${B(fx.heal)} HP`);
 h = h.replace(/\b(an|the|each|every|a random|ALL) enem(y|ies)\b/g, (m, a, p) => `${a} hero${p === 'ies' ? 'es' : ''}`).replace(/\benemies\b/g, 'heroes').replace(/\benemy\b/g, 'hero')
 .replace(/\ball heroes\b/g, 'the Echo').replace(/\bAny hero\b/g, 'the Echo');
+h = h.replace(/At the end of your turn/g, 'At the end of the Echo\u2019s turn').replace(/\bIf you have\b/g, 'If the Echo has')
+.replace(/\bto your hand\b/g, 'to its hand').replace(/\byour Spirit\b/g, 'its Spirit').replace(/\bYou lose\b/g, 'The Echo loses');
 h = h.replace(/^(?:\s|<br>)+/, '').replace(/(?:<br>\s*){2,}/g, '<br>').replace(/(?:<br>\s*)+$/, '');
 return h; }
 function echoCards(e){
@@ -61041,11 +61234,11 @@ const p = pvOf(e), out = [], nH = living().length;
 for(const k of it.cards){
 const c = cardOf({...k, k:realKey(k.k)}), fx = fxOf(p && p.r.cards[k.ci], nH);
 let el = null;
-mxOpen(e, {}); try { MX.P.hand = [c];
+mxOpen(e, {ui:true}); try { MX.P.hand = [c];
 const _cd = cardDesc; cardDesc = function(cc){ const r = _cd.apply(this, arguments); return cc === c ? mirrorText(r, fx) : r; };
 try { el = makeCard(c); } finally { cardDesc = _cd; } } catch(x){ console.warn('echo card', x); } finally { mxClose(); }
 if(el) out.push([el, k]);
-for(const gk of ((p && p.r.extra[k.ci]) || [])){ let el2 = null; const g = cardOf({k:gk}); mxOpen(e, {}); try { MX.P.hand = [g]; el2 = makeCard(g); } catch(x){} finally { mxClose(); } if(el2) out.push([el2, {k:gk, cost:0, ci:k.ci, extra:1}]); } }
+for(const gk of ((p && p.r.extra[k.ci]) || [])){ let el2 = null; const g = cardOf({k:gk}); mxOpen(e, {ui:true}); try { MX.P.hand = [g]; const _cd = cardDesc; cardDesc = function(cc){ const r = _cd.apply(this, arguments); return cc === g ? mirrorText(r, fxOf(null, nH)) : r; }; try { el2 = makeCard(g); } finally { cardDesc = _cd; } } catch(x){} finally { mxClose(); } if(el2) out.push([el2, {k:gk, cost:0, ci:k.ci, extra:1}]); } }
 return out; }
 let HV = null, HVT = 0;
 function hoverOpen(e){
@@ -61058,10 +61251,24 @@ box.innerHTML = `<div class="omE-hd">${e.name} plays this turn</div><div class="
 const row = box.querySelector('.omE-row');
 list.forEach(([el, k], i) => { const w = document.createElement('div'); w.className = 'omE-cw'; w.appendChild(el); const n = document.createElement('div'); n.className = 'omE-n1'; n.textContent = i + 1; w.appendChild(n); row.appendChild(w); });
 st.appendChild(box);
+row.querySelectorAll('.card').forEach(el => {
+const n = el.querySelector('.cname'); if(n){ n.style.paddingLeft = '29px'; n.style.paddingRight = '8px'; n.style.boxSizing = 'border-box'; n.style.whiteSpace = 'nowrap'; let fs = parseFloat(getComputedStyle(n).fontSize) || 12, g = 0; while(n.scrollWidth > n.clientWidth + 1 && fs > 7 && g++ < 20){ fs -= 0.5; n.style.fontSize = fs + 'px'; } }
+try { fitCardDesc(el); } catch(x){} });
 const bw = box.getBoundingClientRect().width * kk;
 const cx = (r.left - s0.left + r.width / 2) * kk;
-const x = Math.max(8, Math.min(1280 - bw - 8, cx - bw / 2)), y = 44;
-box.style.left = x + 'px'; box.style.top = y + 'px';
+const x0 = Math.max(8, Math.min(1280 - bw - 8, cx - bw / 2)), y = 44;
+box.style.top = y + 'px'; box.style.left = x0 + 'px';
+
+const obs = []; const addO = el => { if(!el || box.contains(el)) return; const q = el.getBoundingClientRect(); if(q.width > 2 && q.height > 2) obs.push(q); };
+for(const u of (S.enemies || [])){ if(u.dead || !u.el || isE(u)) continue; u.el.querySelectorAll('.intent, .bars, .hpbar, [class*="name"], [class*="boss"], [class*="tag"], [class*="block"], [class*="shield"], [class*="blk"], .status, .statuses, [class*="stat"]').forEach(n => { if(!n.closest('.sprite')) addO(n); }); }
+for(const u of heroList()){ if(u.el) u.el.querySelectorAll('.bars, .hpbar, .hudstack').forEach(addO); }
+document.querySelectorAll('#runbar, .runbar, [class*="runmap"], [class*="rhomb"], #topbar button, .topbar button, #endTurn, .endturn').forEach(addO);
+[...document.querySelectorAll('button')].filter(b => /End Turn|Inventory|Menu|Stats/.test(b.textContent)).forEach(addO);
+const hit = bx => obs.reduce((a, q) => a + Math.max(0, Math.min(bx.right, q.right) - Math.max(bx.left, q.left)) * Math.max(0, Math.min(bx.bottom, q.bottom) - Math.max(bx.top, q.top)), 0);
+let bestX = x0, bestA = Infinity;
+const cands = [x0]; for(let d = 16; d <= 1280; d += 16){ cands.push(x0 - d, x0 + d); }
+for(const cxn of cands){ const xx = Math.max(8, Math.min(1280 - bw - 8, cxn)); box.style.left = xx + 'px'; const a = hit(box.getBoundingClientRect()); if(a < bestA - 1){ bestA = a; bestX = xx; } if(a === 0) break; }
+box.style.left = bestX + 'px';
 e.el.classList.add('hovered'); HV = {e, box}; }
 function hoverClose(){ document.querySelectorAll('#omEHover').forEach(x => x.remove()); if(HV && HV.e && HV.e.el) HV.e.el.classList.remove('hovered'); HV = null; }
 function bindHover(e){
@@ -61069,9 +61276,25 @@ if(!e.el || e.el._omE) return; e.el._omE = 1;
 const on = () => { clearTimeout(HVT); hoverOpen(e); }, off = () => { clearTimeout(HVT); HVT = setTimeout(hoverClose, 120); };
 e.el.addEventListener('mouseenter', on); e.el.addEventListener('mouseleave', off);
 e.el.addEventListener('click', () => { if(HV && HV.e === e) hoverClose(); else hoverOpen(e); }); }
+
+const RCLS = new Set(['deadeye', 'stormweaver', 'rift']);
+function echoHud(u){
+const bars = u.el.querySelector('.bars'); if(!bars) return;
+let hs = bars.querySelector('.omE-hud');
+if(!hs){ hs = document.createElement('div'); hs.className = 'hudstack omE-hud';
+hs.innerHTML = `${RCLS.has(u.echo.spec) ? '<div class="rhud"></div>' : ''}<div class="ghud"></div><div class="m2hud"></div><div class="sghud"></div>${u.echo.spec === 'acolyte' ? '<div class="sanity omE-san"><div class="sanfill"></div><span></span></div>' : ''}`; bars.prepend(hs); }
+if(u.dead){ hs.innerHTML = ''; return; }
+mxOpen(u, {ui:true}); try { const P = MX.P;
+for(const f of [() => greedHud(P), () => m2Hud(P), () => sgHud(P), () => sfPmHud(P)]) try { f(); } catch(x){}
+const rh = hs.querySelector('.rhud');
+if(rh){ const lt = P.lastType, kind = lt === 'attack' ? 'atk' : lt === 'block' ? 'blk' : lt === 'buff' ? 'pwr' : lt ? 'skl' : 'none';
+const icon = {atk:SVG.sword(.3), blk:SVG.shield(.3), skl:RHUD_MAGIC, pwr:RHUD_POWER, none:''}[kind];
+let html = `<div class="rh-type rh-${kind}">${icon}</div>`; if(P.spec === 'stormweaver') try { html += swChainHud(P); } catch(x){} rh.innerHTML = html; }
+const sb = hs.querySelector('.omE-san'); if(sb){ const v = P.sanity ?? SANITY_MAX; sb.querySelector('.sanfill').style.width = (v / SANITY_MAX * 100) + '%'; sb.querySelector('span').textContent = `Sanity ${v}/${SANITY_MAX}`; } }
+finally { mxClose(); } }
 { const _uu = updateUnit;
 updateUnit = function(u){ const r = _uu.apply(this, arguments);
-try { if(isE(u) && u.el && !PREVIEW && !MX){ bindHover(u); if(u.dead) hoverClose(); if((u.servants || []).length || u.echo.spec === 'tidecaller') servantHud(u, u.el);
+try { if(isE(u) && u.el && !PREVIEW && !MX){ try { echoHud(u); } catch(x){ console.warn('echo hud', x); } bindHover(u); if(u.dead) hoverClose(); if((u.servants || []).length || u.echo.spec === 'tidecaller') servantHud(u, u.el);
 const ic = u.el.querySelector('.intent'); if(ic && u.intent && u.intent.omEcho) ic.classList.remove('hidden'); } } catch(x){}
 return r; }; }
 
@@ -61139,7 +61362,8 @@ if(v.some(x => x.up)) p.push('upgraded'); if(v.some(x => x.rm)) p.push('removed'
 if(!PREVIEW) lsSet(LSK.met);
 return _sb.apply(this, arguments); }; }
 { const _fe = finEndRun; finEndRun = function(){
-try { const f = rsFin(); if(f && !f.res){ f.res = 'won'; f.t = Math.max(1, S.round || 1); const fl = S.rs.fl = S.rs.fl || []; if(!fl.some(x => x[0] === 42)) fl.push([42, 'f', f.t]);
+try { const f = (typeof FIN_ON !== 'undefined' && FIN_ON && S.fin && S.fin.st === 'boss') ? rsFin() : null; if(f && !f.res){ f.res = 'won';
+f.t = Math.max(1, S.round || 1); const fl = S.rs.fl = S.rs.fl || []; if(!fl.some(x => x[0] === 42)) fl.push([42, 'f', f.t]);
 if(!PREVIEW){ lsSet(LSK.scar); try { ommaMenuScar(true); } catch(e){} } } } catch(e){}
 return _fe.apply(this, arguments); }; }
 { const _fl = finLeave; finLeave = function(){ const r = _fl.apply(this, arguments); try { const f = rsFin(); if(f && !f.res && S.fin && S.fin.st === 'left') f.res = 'left'; } catch(e){} return r; }; }
