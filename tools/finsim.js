@@ -1,0 +1,78 @@
+// Balance-Simulation: node sim.js game.html startSeed nRuns party(comma) specIdx out.json
+// Grenzen/Fortschritt (Umgebung): SIM_MAX_SEC=Sekunden je Lauf (Standard 1200), SIM_MAX_ROOM=Raum, ab dem abgebrochen wird (0 = keine Grenze),
+// SIM_BOT=2 lädt zusätzlich sim_bot2.js (starker Bot, siehe tools/BOT.md). SIM_LITE=0 schaltet die schnelle Anzeige ab (Standard: updateUnit ohne DOM-Teil, ca. 3x schneller).
+// SIM_IDLE_SEC=max. Wartezeit je Aktion (Standard 120), SIM_PROGRESS=Datei für Fortschrittszeilen (Standard: stderr). out.json wird nach JEDEM Lauf geschrieben (Teilergebnisse bleiben erhalten).
+const fs = require('fs');
+const { JSDOM, VirtualConsole } = require('jsdom');
+let [,, file, seed0S, nS, partyS, specS, out] = process.argv;
+const JOBS = seed0S === 'jobs' ? fs.readFileSync(nS, 'utf8').trim().split('\n').map(l => l.split(' ')) : null;
+let html = fs.readFileSync(file, 'utf8').replace(/<script src="https:\/\/unpkg[^>]*><\/script>/, '');
+const LITE = process.env.SIM_LITE !== '0';
+if(LITE){ const A = 'function updateUnit(u){ if(PREVIEW) return;\n  dmSyncTaunted(u);\n  if(u) setTimeout(() => syncRage(u), 0);\n  const el = u.el; if(!el) return;'; if(html.includes(A)) html = html.replace(A, A + '\n  if(window.SIM_LITE) return;'); else process.stderr.write('SIM_LITE: updateUnit-Muster fehlt, langsamer Modus\n'); }
+if(LITE){ const A = 'function refreshUI(){ if(PREVIEW) return;'; if(html.includes(A)) html = html.replace(A, A + '\n  if(window.SIM_LITE){ heroList().forEach(updateUnit); return; }'); }   // Kopfzeile/Hand/Knöpfe neu zeichnen entfällt, die Status-Abgleiche in updateUnit bleiben
+{ const A = 'function citPlaceRider(){\n  try { if(PREVIEW) return;'; if(html.includes(A)) html = html.replace(A, 'function citPlaceRider(){\n  try { if(PREVIEW || window.SIM_LITE) return;'); }   // Reiter-Platzierung (Grimhorn): nur Layout, getComputedStyle je Frame (in jsdom Minuten pro Zug)
+const BOT2 = process.env.SIM_BOT === '2';
+const errs = [];
+const vc = new VirtualConsole();
+vc.on('error', (...a) => errs.push(a.map(x => x && x.stack ? x.stack.split('\n').slice(0,3).join(' | ') : String(x)).join(' ').slice(0, 400)));
+vc.on('jsdomError', e => { if(!/Not implemented/.test(e.message)) errs.push('JSDOM ' + e.message.slice(0, 300)); });
+let dom, w;
+const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts: 'dangerously', pretendToBeVisual: true, virtualConsole: vc, beforeParse(win){   // jsdom kennt keine Web Animations
+  win.Element.prototype.animate = function(){ const a = {onfinish:null, oncancel:null, cancel(){}, finish(){}, play(){}, pause(){}, reverse(){}, playbackRate:1, currentTime:0, effect:null}; a.finished = Promise.resolve(a); setTimeout(() => { if(a.onfinish) a.onfinish(); }, 0); return a; };
+  win.Element.prototype.getAnimations = function(){ return []; }; win.document.getAnimations = () => [];
+} });
+w = dom.window;
+ setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8')); if(BOT2) w.eval(fs.readFileSync(__dirname + '/' + (process.env.SIM_BOT2FILE || 'sim_bot2.js'), 'utf8')); if(LITE){ w.eval('window.SIM_LITE = true'); const cs = new w.Proxy({getPropertyValue: () => ''}, {get: (t, k) => k in t ? t[k] : ''}); w.getComputedStyle = () => cs; }   // Layout-/Animationsschleifen (rAF) fragen sonst je Frame teure jsdom-Styles ab if(process.env.SIM_TRACE) w.B2TRACE = m => fs.writeFileSync(process.env.SIM_TRACE, m);
+  w.eval('if(typeof fitEnemySide === "function") fitEnemySide = function(){};');   // reine Layout-Anpassung (getComputedStyle in jsdom sehr teuer, ~60 % der Zeit)
+  w.eval('FIN_ON = true; window.RUNWON = false; BOTSTATE.hs = {}; { const _rw = runWon; runWon = function(){ window.RUNWON = true; return _rw.apply(this, arguments); }; }');
+  w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; }'.replace('process_fast', process.env.FAST ? 'true' : 'false')); res(); }, 800); });
+(async () => {
+  const idle = async () => { const te = Date.now() + 1000 * +(process.env.SIM_IDLE_SEC || 120); for(let i = 0; i < 40000 && Date.now() < te; i++){ if(!w.eval('busy()')) return true; await new Promise(r => setTimeout(r, 0)); } return false; };   // hängende Aktion: nach SIM_IDLE_SEC als stuck melden
+  const res = [];
+  const MAX_SEC = +(process.env.SIM_MAX_SEC || 1200), MAX_ROOM = +(process.env.SIM_MAX_ROOM || 0);
+  const prog = m => { const l = new Date().toISOString().slice(11, 19) + ' ' + m + '\n'; if(process.env.SIM_PROGRESS) fs.appendFileSync(process.env.SIM_PROGRESS, l); else process.stderr.write(l); };
+  const N = JOBS ? JOBS.length : +nS;
+  for(let r = 0; r < N; r++){
+    if(JOBS){ partyS = JOBS[r][0]; specS = JOBS[r][1]; }
+    if(dom) dom.window.close(); await mkDom();   // jeder Lauf in frischem Fenster (keine Timer/Zustände aus dem Vorlauf)
+    const party = partyS.split(',');
+    const seed = JOBS ? +JOBS[r][2] : +seed0S + r;
+    w.eval(`BOTSTATE.stuck = {}; dispatch({t:'start', seed:${seed}, roles:Object.fromEntries(${JSON.stringify(party)}.map(id => [id,'host'])), party:${JSON.stringify(party)}, specs:Object.fromEntries(${JSON.stringify(party)}.map((id,i)=>[id,(SPECS[id][${JSON.stringify(String(specS).split(',').map(Number))}[i] || 0] || SPECS[id][0]).id])), mode:'solo', difficulty:${JSON.stringify(process.env.SIM_DIFF || 'normal')}, diffMods:${JSON.stringify((process.env.SIM_MODS || '').split(',').filter(Boolean))}})`);   // Spec je Held: Liste "1,0,2" = Index je Held in Party-Reihenfolge (ein Wert = für alle)
+    await idle();
+    let steps = 0, stuck = false, limit = null; const bio = [];
+    const t0 = Date.now(); let tLast = t0;
+    const PRE = +(process.env.FIN_PRE_ROOM || 7), HPV = +(process.env.FIN_HP || 110); let stage = 'pre', fin = {ph:{}, rounds:0, t0:0}, orig = null, lastRound = -1;
+    while(steps < 30000){
+      if((Date.now() - t0) / 1000 > MAX_SEC){ limit = 'time'; break; }
+      const ph = w.eval('S.phase');
+      if(stage === 'pre' && ph === 'map' && w.eval('S.room') >= PRE){
+        orig = JSON.parse(w.eval('JSON.stringify(heroList().map(h => [h.id, h.maxHp, h.deck.length]))'));
+        w.eval("S.room=39; S.biome='citadel'; S.biomeIdx=3; S.biomeFor=30; heroList().forEach(h=>{ h.maxHp=9000; h.hp=9000; h.deck.forEach(c=>{ c.bonusDmg=300; }); })");
+        w.eval("S.mapOpts=['boss']; C3SV && (C3SV.snapRoom=null); dispatch({t:'room', type:'boss', h:S.party.filter(mine)[0]})"); stage = 'khepri'; await idle(); continue; }
+      if(ph === 'deeper' && stage === 'khepri'){ w.eval("dispatch({t:'deeper', h:S.party.filter(mine)[0], go:true})"); stage = 'sanct'; await idle(); continue; }
+      if(ph === 'finsanctum'){
+        for(const hid of party){ w.eval(`(()=>{ const h=S.heroes['${hid}']; const u=h.deck.find(c=>!c.upgraded&&canUpgrade(c)); if(u) dispatch({t:'finready', op:'up', h:'${hid}', card:u.id}); })()`); }
+        w.eval(`heroList().forEach(h=>{ h.deck.forEach(c=>{ c.bonusDmg=0; }); h.maxHp=${HPV}; h.hp=h.maxHp; })`);
+        w.eval(`dispatch({t:'finready', h:'${party[0]}'})`); stage = 'boss'; await idle(); continue; }
+      if(stage === 'boss'){
+        const o = JSON.parse(w.eval("JSON.stringify((()=>{ const e=S.enemies.find(x=>x.key==='b_ommathra'); return e?{ph:e.phase,r:S.round,hp:e.hp}:null; })())") || 'null');
+        if(o){ if(!fin.ph[o.ph]) fin.ph[o.ph] = {r0:o.r, r1:o.r}; fin.ph[o.ph].r1 = o.r; fin.hpMin = o.hp; fin.rounds = o.r; }
+        if(ph === 'won' || ph === 'lost' || w.eval('!!window.RUNWON')) break; }
+      if(ph === 'won' || ph === 'lost') break;
+      const a = await w.eval(`Promise.resolve(botStep(${specS.includes(',') ? '[' + specS + ']' : +specS})).then(x => JSON.stringify(x === undefined ? null : x))`);
+      if(a === 'null'){ try { prog(`seed${seed} botStep=null in Phase ${ph} Raum ${w.eval('S.room')} stage ${stage}`); } catch(e){} break; }
+      w.eval(`botApply(${a})`); steps++;
+      if(!(await idle())){ stuck = true; break; }
+    }
+    limit = limit || stage;
+    const info = JSON.parse(w.eval(`JSON.stringify({room:S.room, phase:S.phase, won:!!window.RUNWON, healDiag:BOTSTATE.heal || null, biomes:S.biomesSeen, affix:S.affix, specs:heroList().map(h => h.spec), fights:S.fight, rounds:(S.rs && S.rs.rounds) || 0, kN:S.rs && S.rs.kN, kE:S.rs && S.rs.kE, kB:S.rs && S.rs.kB, runStats:heroList().map(h => { const o = (S.stats && S.stats.run && S.stats.run[h.id]) || {}, d = o.det || {}, hl = d.heal || {}, bk = d.block || {}, ex = (S.rs && S.rs.h && S.rs.h[h.id]) || {}; const bs = (BOTSTATE.hs && BOTSTATE.hs[h.id]) || {}; return {id:h.id, spec:h.spec, dmg:o.dmg||0, heal:o.heal||0, healSelf:hl.self||0, healOth:hl.others||0, block:o.block||0, blockOth:bk.others||0, debuff:o.debuff||0, buff:o.buff||0, taken:ex.taken||0, falls:ex.falls||0, plays:bs.plays||0, st:bs.st||{}, hp:h.hp, maxHp:h.maxHp, deck:h.deck.length, dead:!!h.dead}; }), ev:S.event ? JSON.stringify(S.event).slice(0,600) : null, deadIn:S.special ? S.special.name : (S.enemies||[]).map(e=>e.name).join('+')})`));
+    if(BOT2){ const b = JSON.parse(w.eval('JSON.stringify({use:B2.use, mech:B2.mech, sims:B2.sims, simMs:Math.round(B2.simMs), dec:B2.dec})')); info.bot2 = b; if(process.env.SIM_B2LOG) fs.writeFileSync(process.env.SIM_B2LOG + '_' + seed + '.txt', w.eval('B2.log.join("\\n")')); }
+    try { info.diff = w.eval('S.difficulty'); info.mods = w.eval('S.diffMods'); const lb = w.eval('lbBuild(!!window.RUNWON)'); info.score = lb && lb.run ? lb.run.score : null; info.dm = w.eval('S.diffMult || 0'); } catch(e){ info.scoreErr = String(e).slice(0, 100); }
+    info.fin = fin; info.stage = stage; info.pre = orig; info.finwon = w.eval("!!(S.fin && S.fin.st==='won')"); info.seed = seed; info.party = party; info.steps = steps; info.stuck = stuck; info.limit = limit; info.sec = Math.round((Date.now() - t0) / 1000); info.errs = errs.splice(0);
+    res.push(info);
+    fs.writeFileSync(out, JSON.stringify(res));
+    prog(`seed${seed} fertig: ${steps} Schritte, Raum ${info.room}, ${info.phase}, ${info.sec}s${limit ? ' (Grenze ' + limit + ')' : ''}${stuck ? ' STUCK' : ''}`);
+  }
+  fs.writeFileSync(out, JSON.stringify(res));
+  process.exit(0);
+})();

@@ -65,7 +65,8 @@ async def main():
         for k in range(8):
             cap = await H.evaluate("Math.floor(%s.maxHp*%d/100)" % (E_, thr)); hp = await H.evaluate("%s.hp" % E_)
             if hp <= cap: break
-            await both("%s.block=0" % E_); await cplay(hid, 'pholystrike', (hp - cap) * 1.6 + 5)
+            await both("%s.block=0" % E_); mul = 6.5 if await H.evaluate("%s.phase" % E_) == 2 else 1.6   # Phase 2: Ommathra nimmt -75 % (Paket 7c)
+            await cplay(hid, 'pholystrike', (hp - cap) * mul + 5)
         await idle2(); await H.wait_for_timeout(1500); await idle2()
     async def cround():
         r0 = await H.evaluate("S.round")
@@ -86,11 +87,11 @@ async def main():
     await cround(); await same('Phase 3 Runde')
     async def rejoin(tag):
         nonlocal G
-        await G.close(); del pages['Ben']; await H.wait_for_timeout(800)
+        await G.close(); del pages['Ben']; await H.wait_for_timeout(2500)
         await H.evaluate("openMenu(); renderPlayersPage()"); await H.wait_for_timeout(300)
         if await H.query_selector('#mpOpen'): await H.click('#mpOpen'); await H.wait_for_timeout(800)
         G = await mk(gctx, 'Ben'); await G.evaluate("OPT.name='Ben'; OPT.speed=6")
-        code = await H.evaluate("NET.code"); await G.evaluate(f"joinGame('{code}')"); await G.wait_for_timeout(5000)
+        code = await H.evaluate("NET.code"); await G.evaluate(f"joinGame('{code}')"); await G.wait_for_timeout(8000)
         slot = await G.evaluate("NET.mySlot")
         await H.click(f'.mphero button[data-h="mage"][data-s="{slot}"]'); await H.wait_for_timeout(1500); await H.evaluate("closeMenu()")
         OWN['mage'] = G; await idle2(); await H.wait_for_timeout(1500)

@@ -32,7 +32,10 @@ async def main():
         chk('[%s] Niederlage: Phase lost, Run verloren' % TAG, await ev("S.phase") in ('lost',) , await ev("S.phase"))
         await shot(pg, 'end_lose_screen')
         txt = await ev("document.body.innerText.replace(/\\s+/g,' ')")
-        tips = await ev("[...document.querySelectorAll('.rc-bio.fin [data-tip]')].map(x=>x.dataset.tip.replace(/<[^>]+>/g,' '))")
+        for i in range(40):
+            if await ev("document.querySelectorAll('.rc-bio.fin .rc-tip').length"): break
+            await pg.wait_for_timeout(500)
+        tips = await ev("[...document.querySelectorAll('.rc-bio.fin .rc-tip')].map(x=>x.textContent)")
         chk('[%s] Recap: Fell to Ommathra, Phase %d' % (TAG, ph), any('Fell to Ommathra, Phase %d' % ph in t for t in tips), tips)
         chk('[%s] Recap: Defeat / Untertitel' % TAG, 'fell to Ommathra' in txt or 'Defeat' in txt, txt[:200])
         rs = await ev("JSON.stringify(S.rs.fin)"); chk('[%s] S.rs.fin res=lost' % TAG, '"lost"' in rs, rs)
