@@ -5,6 +5,16 @@ var CEL_PREV = null;
 const celCmb = () => inCombat() || !!CEL_PREV;
 const celHeroOf = c => CEL_PREV ? CEL_PREV.h : heroOfCard(c);
 const celMageOf = c => CEL_PREV ? CEL_PREV.h : m2Mage(c);
+/* 11.12.: Die Basis-Umwandlung Heilung -> Schaden (m2StatsHook) läuft nur im Kampf und über m2Mage (Besitzer). Ohne Kampf/Besitzer (Belohnung, Shop, Deck, Sockel, Glossar) blieb sie in der Wrath-Vorschau aus.
+   Im Vorschau-Kontext (CEL_PREV) wird sie hier nachgeholt, gleiche Regeln wie die Basis. */
+{ const _sh0 = m2StatsHook; m2StatsHook = function(c, s, d){
+    const r = _sh0.apply(this, arguments);
+    try { const h = CEL_PREV && CEL_PREV.h;
+      if(h && !inCombat() && d.char === 'mage' && d.cel && h.m2 && h.m2.wrath && h.spec === 'celestial' && !s.wrathConv){
+        if(s.heal){ s.dmg = (s.dmg || 0) + s.heal; s.heal = 0; s.wrathConv = true; }
+        if(s.healAll){ s.dmg = (s.dmg || 0) + s.healAll; s.aoe = true; s.healAll = 0; s.wrathConv = true; }
+        if(s.ax && (s.ax.hot || s.ax.hotPct)){ s.wrathConv = true; s.ax = {...s.ax, needT:1}; } } } catch(e){}
+    return r; }; }
 const celWrathOn = h => !!(h && h.hero && h.spec === 'celestial' && m2Wrath(h) && !h.dead);
 const celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? Math.round(v * CEL_WRATH_MUL) : v;       // nur feste Werte, nie Prozent-von-Max-HP
 const celBBNow = q => q.pct * (1 + Math.floor(q.ticks / 2));                                  // X, X, 2X, 2X, 3X, 3X …
