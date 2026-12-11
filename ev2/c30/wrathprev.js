@@ -44,11 +44,18 @@ function wrathAltCard(c){
       const cr = {l:(r.left - sr.left) / k, r:(r.right - sr.left) / k, t:(r.top - sr.top) / k};
       const occ = []; for(const id of ['kwPanel', 'kwPrev', 'kwCor']){ const b = document.getElementById(id);
         if(b && b.style.display !== 'none' && b.offsetWidth){ const l = parseFloat(b.style.left) || 0, t = parseFloat(b.style.top) || 0; occ.push({l, t, r:l + b.offsetWidth, b:t + b.offsetHeight}); } }
-      const top = sc(cr.t - 30, 4, 720 - bh - 4), cb = {l:cr.l, r:cr.r, t:cr.t, b:cr.t + 400};
-      const hit = (x, o) => x < o.r + 6 && x + bw > o.l - 6 && top < o.b + 6 && top + bh > o.t - 6;
-      const rights = occ.map(o => o.r + 10), lefts = occ.map(o => o.l - bw - 10);
-      const cands = [cr.r + 14, ...rights, cr.l - bw - 14, ...lefts].filter(v => v >= 4 && v + bw <= 1276);
-      let px = cands.find(x => !occ.some(o => hit(x, o)) && !hit(x, cb)); if(px === undefined) px = sc(cr.r + 14, 4, 1126);
+      /* Auch andere sichtbare Karten (Belohnung, Sockel, Deck, Shop) gelten als belegt – die Wrath-Karte darf keine Nachbarkarte verdecken (Handkarten ausgenommen, die überlappen sich ohnehin). */
+      for(const q of document.querySelectorAll('.card')){
+        if(q === el || q.contains(el) || el.contains(q) || q.closest('#kwWr,#kwPrev,#kwCor,#hand,#cardDetail,.dragGhost') || !q.offsetWidth) continue;
+        const qr = q.getBoundingClientRect(); if(qr.width < 20) continue;
+        occ.push({l:(qr.left - sr.left) / k, t:(qr.top - sr.top) / k, r:(qr.right - sr.left) / k, b:(qr.bottom - sr.top) / k, card:1}); }
+      const ov = (x, y, o) => Math.max(0, Math.min(x + bw, o.r) - Math.max(x, o.l)) * Math.max(0, Math.min(y + bh, o.b) - Math.max(y, o.t));
+      const tops = [sc(cr.t - 30, 4, 720 - bh - 4), 4, 720 - bh - 4];
+      const cands = [cr.r + 14, ...occ.map(o => o.r + 10), cr.l - bw - 14, ...occ.map(o => o.l - bw - 10)].filter(v => v >= 4 && v + bw <= 1276);
+      let best = null;
+      for(const ty of tops) for(const x of cands){ const cost = occ.reduce((a, o) => a + ov(x, ty, o), 0) + ov(x, ty, {l:cr.l, r:cr.r, t:cr.t, b:cr.t + 400}) * 4 + (ty === tops[0] ? 0 : 1);
+        if(!best || cost < best.cost - 0.5) best = {x, ty, cost}; }
+      const px = best ? best.x : sc(cr.r + 14, 4, 1126), top = best ? best.ty : tops[0];
       pv.style.left = px + 'px'; pv.style.top = top + 'px';
     } catch(e){ try { console.error('wrathprev', e); } catch(_){} } };
 }

@@ -10,7 +10,7 @@
     S.phase = 'hero'; S.active = h.id; S.round = 1;
   }
   const keys = Object.keys(CARDS).filter(k => CARDS[k].char === 'mage' && (CARDS[k].cel || ['holyspark','sacredflame','lightconviction','wrathjudg','wrathheaven','starfall'].includes(k)) && !k.startsWith('__'));
-  for(const k of keys) for(const v of [{}, {upgraded:true}, {foil:true}, {foil:true, upgraded:true}]) for(const gem of [0, 2]) for(const rep of (k === 'litanylight' && gem ? [0, 1] : [0])){
+  for(const k of keys) for(const v of [{}, {upgraded:true}, {foil:true}, {foil:true, upgraded:true}]) for(const gem of [0, 2, 3, 4, 5]) for(const rep of (k === 'litanylight' && gem ? [0, 1] : [0])){
     reset(true); const c = {...newCard(k), ...v}; c.gems = []; if(gem) c.gems.push({type:'damage', tier:gem}); if(rep) c.gems.push({type:'cuts', tier:4});
     h.hand.push(c); h.deck.push(c); const e = S.enemies[0];
     const txt = strip(cardDesc(c)); const s = stats(c);

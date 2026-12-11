@@ -19,7 +19,7 @@ function celTxtScale(s){
   if(x){ const y = {...x};
     if(y.wrathDmg > 0) y.wrathDmg = celAdd(b, y.wrathDmg);                              // Sacred Flame, Wrath of Heaven
     if(o.wrathConv){
-      for(const k of ['lowBonus', 'fullPow', 'convBonus']) if(y[k] > 0) y[k] = celAdd(b, y[k]);   // bedingter Zusatzschaden
+      for(const k of ['lowBonus', 'fullPow', 'convBonus']) if(y[k] > 0) y[k] = celR(y[k]);   // bedingter Zusatzschaden: getrennt gerundet wie im Treffer (celWrathMul/CEL_BON)
       if(y.hot > 0) y.hot = celR(y.hot);                                                // Radiant Burn je Zug (gemHot rechnet dawngem selbst)
       if(y.c3n > 0) y.c3n = celR(y.c3n);                                                // Patient Light / Slow Sunrise
       if(y.c3q > 0) y.c3q = celR(y.c3q);
