@@ -93,6 +93,19 @@ out.push('\n*The Crystal Golem – Smash it (Elite):*'); out.push(evEn(EV_CRYSTA
 out.push('\n*The Steam Tram (Elite, Citadel):*'); out.push(evEn(BE.conductor)); out.push(`  - *Gimmick:* ${CITN.conductor}`);
 out.push('\n*The Sleepless Bell – Silence the Bell (Elite, Nacht-Event, coop-faehig):*'); if(BE.bellwarden){ out.push(evEn(BE.bellwarden)); out.push(evEn(BE.thebell)); out.push(evEn(MINIONS.restlessdead)); out.push('  - *Gimmick:* Toll (Unremovable): alle 3 Runden laeutet die Glocke vor den Gegnerzuegen, alle Helden verlieren ihren Block und ein Restless Dead steigt auf. Glocke zerstoeren: kein Laeuten mehr, Warden 2 Angriffe lang Silenced (-25 % Schaden), die Toten fliehen. Warden stirbt: die Glocke verstummt. Hard: Passiv Funeral Toll, beim Laeuten zusaetzlich 1 Weak auf alle Helden und 2 Restless Dead, Glocke +20 % HP. Glocke: HP 25/30/35/40 je Biom, greift nie an. Restless Dead: Attack 3-5 oder Block 2-3. Belohnung: Gold je Held + 1 von 3 Rare.'); }
 out.push('\n*Gimmicks der Event-Gegner (Rework 04.12.):*'); if(window.EF_NOTES) for(const [k,v] of Object.entries(EF_NOTES)) out.push(`- **${k}:** ${v}`);
+out.push(`\n## Endboss: Ommathra, It That Remembers (Raum 40)\n`);
+const PH_TXT_OM={2:'jeder Held trifft ein Spiegelbild mit eigenen Karten',3:'Gelerntes wird zu Kristall, Shards brechen',4:'lernt beim Zusehen, wiederholt sich nie'};
+const OMPH={1:'The Watching Dark',2:'Reflections',3:'Shattered Memories',4:'The Abyss Stares Back'};
+out.push(`- **${BIOME_BOSSES.ommathra.name}** · ${BIOME_BOSSES.ommathra.hp} HP · Phasenwechsel bei 75, 50 und 25 % HP · Passive: Gaze (Angriffe auf den Watched-Helden), Watched (meiste Schaden letzte Runde), Unraveling (+6 % Schaden je Stapel, max. 6), alle Unremovable`);
+for(let ph=1; ph<=4; ph++){
+  out.push(`\n### Phase ${ph}: ${OMPH[ph]}${PH_TXT_OM[ph] ? ' – '+PH_TXT_OM[ph] : ''}\n`);
+  const cyc = ph===4 ? 2 : 3;
+  for(let t=1;t<=cyc;t++){ const m = BIOME_BOSSES.ommathra.ai({turn:t, phase:ph, omSing:0, hp:50, maxHp:100, status:{}, passive:{}}); out.push(`- Runde ${t}/${cyc}: ${fmt(m)}`); }
+  if(ph===3) out.push('  - *Gimmick:* Shard Storm: 5 + Anzahl lebender Shards, 2 Treffer');
+  if(ph===4) out.push('  - *Gimmick:* Singularity: +1 Schaden je bisheriger Nutzung (Hard +2), Unraveling steigt pro Nutzung');
+}
+out.push(`\n### Diener Ommathra: Memory Shard\n`);
+out.push(`- **Memory Shard** · 22 HP · Resonance (Aktion ohne Schaden). Ommathra erhält am Zugende Block je lebendem Shard (Recollection)`);
 //SKIP
 if(0) out.push(`- **${SMITH.name}** · ${SMITH.hp} HP · ${pas(SMITH.passive)}\n`+collect(SMITH.ai,{}).map(x=>`  - ${fmt(x.m)}`).join('\n'));
 return out.join('\n');
