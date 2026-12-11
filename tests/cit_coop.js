@@ -92,6 +92,8 @@ const HOOK = `(()=>{ if(window.__hooked) return; window.__hooked=1; const _ex=ex
   let desyncs = 0, steps = 0, stuck = 0, lastRoom = -1, induced = 0, phMax = 0, unhealed = 0, slFail = 0;
   const maxS2 = +maxS;
   for(; steps < maxS2; steps++){
+    if(process.env.THORNS && H.eval("S.phase") === 'hero') for(const W2 of [H, G]) W2.eval("(()=>{ const g = S.enemies.find(e=>e.elk==='armgrabber' && !e.dead && e.intent && e.intent.elx==='haul'); heroList().forEach(h=>{ if(!h.dead && !h.ally){ if(g) h.status.thorns = g.hp + (g.block||0); else delete h.status.thorns; } }); })()");   // 11.12.: Greifer stirbt am Konter (Haul trotzdem)
+    { const f = H.eval("(S.formation||[]).filter(x=>x).join()"); if(f !== global.__lastF){ global.__lastF = f; const ids = f.split(','); L('formation ' + f + (new Set(ids).size !== ids.length ? ' DUPLICATE' : '') + ' guest ' + G.eval("(S.formation||[]).filter(x=>x).join()")); } }
     for(const n of ['host', 'guest']){
       const a = ev(n, 'JSON.stringify(' + STEP + ')');
       if(a && a !== 'null'){ try { ev(n, 'dispatch(' + a + ')'); } catch(e){ errs.push(n + ' dispatch ' + e.message); } }

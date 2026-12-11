@@ -118,7 +118,7 @@ const tauntOn = e => { try { if(e && typeof c3DuelTaunter === 'function' && c3Du
 { const _at2 = atkTargets;
   atkTargets = function(e, it){
     let virt = null;
-    try { if(e && (e.elk === 'armsaw' || e.elk === 'armcannon' || e.elk === 'gearheart') && haulPend() && !tauntOn(e) && !tauntOn(arm('grabber'))){ const L = formationLiving(), bk = L[L.length - 1]; if(L.length > 1 && bk) virt = [bk.id, ...formationOrder().filter(id => id !== bk.id)]; } } catch(x){}
+    try { if(e && (e.elk === 'armsaw' || e.elk === 'armcannon' || e.elk === 'gearheart') && haulPend() && !tauntOn(e) && !tauntOn(arm('grabber'))){ const L = formationLiving(), bk = L[L.length - 1]; if(L.length > 1 && bk) virt = [bk.id, ...formationOrder().filter(id => id !== bk.id && id !== 'golem')]; } } catch(x){}
     if(!virt) return _at2.apply(this, arguments);
     const sv = S.formation; S.formation = virt; try { return _at2.apply(this, arguments); } finally { S.formation = sv; } }; }
 { const _etg = enemyTurn;
@@ -220,10 +220,14 @@ const kindOf = e => (e.elk || '').slice(3);
       if(it.elx === 'patch'){ await patch(e); return; }
     } catch(x){ console.error('gearheart pre', x); }
     let hp0 = null; if(it.elx === 'haul'){ try { const T = atkTargets(e, it); hp0 = (T[0] && T[0][0]) || backOf() || {}; } catch(x){ hp0 = backOf() || {}; } }   // gezogen wird, wen der Greifer trifft (Taunt: der Taunt-Held, bleibt vorn)
-    const r = await _ea.apply(this, arguments);
-    try { if(e.dead) return r;
-      if(it.elx === 'haul'){ const h = hp0; if(h && !h.dead){ const mk = EV(e).mk2;
-          if(NH() > 1){ const L = formationOrder(); S.formation = [h.id, ...L.filter(id => id !== h.id)]; arrangePlayerSide(); applyStatus(h, 'hauled', 1); if(gfx()) await sleep(260); }
+    /* 11.12. (Bugreport): stirbt der Greifer am Konter (Thorns, Counterhit, Static Armor ...), nachdem die Klaue getroffen hat, wird der Held
+       trotzdem nach vorn gezogen. Vorher brach der Zug ab, die Animation hatte den Helden aber schon auf den Nachbarn gezogen (zwei Helden
+       uebereinander) und liess ihn dann zurueckrutschen. Ob getroffen wurde, ist reine Spiellogik (plOnHit), also auf allen Clients gleich. */
+    const hh = it.elx === 'haul' ? (HAUL_HIT = {e, h:hp0, hit:false}) : null;
+    let r; try { r = await _ea.apply(this, arguments); } finally { if(HAUL_HIT === hh) HAUL_HIT = null; }
+    try { if(e.dead && !(hh && hh.hit)) return r;
+      if(it.elx === 'haul'){ const h = hp0; if(h && h.id && S.heroes[h.id] === h && !h.dead){ const mk = EV(e).mk2;
+          if(NH() > 1 && h.id !== 'golem'){ const L = formationOrder().filter(id => id !== 'golem'); S.formation = [h.id, ...L.filter(id => id !== h.id)]; arrangePlayerSide(); applyStatus(h, 'hauled', 1); if(gfx()) await sleep(260); }
           if(NH() === 1 || mk) applyStatus(h, 'weak', 1);
           applyStatus(h, 'rust', 1); } }
       if(it.elx === 'meltdown'){ const L = heroList().filter(h => !h.dead); for(const h of L) applyStatus(h, 'burn', 2 + enemyDotBonus());
@@ -234,6 +238,8 @@ const kindOf = e => (e.elk || '').slice(3);
     } catch(x){ console.error('gearheart post', x); }
     return r; }; }
 const backOf = () => { const L = formationLiving(); return L[L.length - 1]; };
+let HAUL_HIT = null;   // {e, h, hit}: Greifer-Treffer gelandet (fuer Haul trotz Konter-Tod)
+{ const _ph = plOnHit; plOnHit = function(h, dealt, b0, e){ try { const q = HAUL_HIT; if(q && e === q.e && h === q.h) q.hit = true; } catch(x){} return _ph.apply(this, arguments); }; }
 function rebuild(k){ const a = arm(k); if(!a) return; const ev = EV(a);
   if(!ev.mk2){ ev.mk2 = 1; a.maxHp = Math.round(a.maxHp * 1.3); }
   a.dead = false; a.hp = a.maxHp; a.block = 0; a.status = {mk2:1}; a.frozen = false; a.intentDone = true; ev.rbd = 0; a.intent = {name:'Standby', elx:'idle'};
