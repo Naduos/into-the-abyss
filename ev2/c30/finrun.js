@@ -32,7 +32,8 @@ const rsFin = () => (S.rs && !PREVIEW) ? (S.rs.fin = S.rs.fin || {}) : null;
     if(!PREVIEW) lsSet(LSK.met);
     return _sb.apply(this, arguments); }; }
 { const _fe = finEndRun; finEndRun = function(){
-    try { const f = rsFin(); if(f && !f.res){ f.res = 'won'; f.t = Math.max(1, S.round || 1); const fl = S.rs.fl = S.rs.fl || []; if(!fl.some(x => x[0] === 42)) fl.push([42, 'f', f.t]);
+    try { const f = (typeof FIN_ON !== 'undefined' && FIN_ON && S.fin && S.fin.st === 'boss') ? rsFin() : null; if(f && !f.res){ f.res = 'won';   // 11.12.: nur nach echtem Ommathra-Kampf (ohne FIN_ON endet Raum 40 wie bisher, ohne Ommathra-Score/Narbe)
+ f.t = Math.max(1, S.round || 1); const fl = S.rs.fl = S.rs.fl || []; if(!fl.some(x => x[0] === 42)) fl.push([42, 'f', f.t]);
         if(!PREVIEW){ lsSet(LSK.scar); try { ommaMenuScar(true); } catch(e){} } } } catch(e){}
     return _fe.apply(this, arguments); }; }
 { const _fl = finLeave; finLeave = function(){ const r = _fl.apply(this, arguments); try { const f = rsFin(); if(f && !f.res && S.fin && S.fin.st === 'left') f.res = 'left'; } catch(e){} return r; }; }
