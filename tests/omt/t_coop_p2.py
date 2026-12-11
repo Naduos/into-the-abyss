@@ -1,6 +1,7 @@
 import sys; sys.path.insert(0,'/home/claude/dev/tests/omt')
 from lib import *
 E_ = "S.enemies.find(x=>x.key==='b_ommathra')"
+PEER, PEERN = {}, {}
 async def main():
   async with async_playwright() as p:
     br = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox']); errs=[]; pages={}
@@ -11,7 +12,8 @@ async def main():
             for n, o in list(pages.items()):
                 if n != name and not o.is_closed(): asyncio.ensure_future(o.evaluate("m=>window.__recv(m)", json.loads(m)))
         await pg.expose_function('relay', relay)
-        await pg.add_init_script(INIT + f"window.__peer='{name}'; localStorage.setItem('abyssFin','1');")
+        PEERN[name] = PEERN.get(name, 0) + 1; pid = name if name == 'host' else f'{name}-{PEERN[name]}'; PEER[name] = pid   # Mock wie PeerJS: jede Verbindung eigene Peer-ID
+        await pg.add_init_script(INIT + f"window.__peer='{pid}'; localStorage.setItem('abyssFin','1'); if(!localStorage.getItem('abyssMe')) localStorage.setItem('abyssMe','{name.lower()}0001');")   # feste Spieler-ID wie im echten (dauerhaften) Speicher
         await pg.route('**/unpkg.com/**', lambda r: r.abort())
         await pg.goto('file://' + GAME); await pg.wait_for_timeout(1500); pages[name] = pg; return pg
     ctx = await br.new_context(viewport={'width':1280,'height':720}); H = await mk(ctx, 'host')
@@ -49,7 +51,9 @@ async def main():
     chk('[coop] Alle Ready -> Endkampf, beide im Heldenzug', ok3 and await G.evaluate("S.phase") == 'hero', ok3)
     async def rejoin(tag):
         nonlocal G
-        await G.close(); del pages['Ben']; await H.wait_for_timeout(2500)
+        await G.close(); del pages['Ben']
+        await H.evaluate("p=>window.__peers.forEach(f=>f({left:[{peer:p}], joined:[], updated:[], peers:[]}))", PEER['Ben'])   # Relay meldet das Trennen (wie PeerJS conn.close)
+        await H.wait_for_timeout(2500)
         await H.evaluate("openMenu(); renderPlayersPage()"); await H.wait_for_timeout(300)
         if await H.query_selector('#mpOpen'): await H.click('#mpOpen'); await H.wait_for_timeout(800)
         G = await mk(gctx, 'Ben'); await G.evaluate("OPT.name='Ben'; OPT.speed=6")
