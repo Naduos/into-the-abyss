@@ -664,6 +664,7 @@ function c3CarryLine(s){
     const c = h && h.hand && h.hand[i]; let s = null, ctxSet = false, pv = S._c3cc;
     try { if(c && !PREVIEW !== undefined){ s = stats(c); const d = CARDS[c.key];
       const R = h.c3cr = h.c3cr || {};
+      try { if(s.carry && s.ax && s.ax.fullPow){ const tg0 = target && typeof target === 'object' ? target : (target ? S.heroes[target] : null), rc0 = tg0 && tg0.hero && d.allyTarget ? tg0 : h; S._c3empB = [rc0, rc0.status.empower || 0]; } } catch(e){}
       let P = s.carry && c3CarryKind(s) === 'direct' ? s.carry : null;       // Alpha's Call: eigener Schaden
       if((s.dmg || s.dmgMax || d.type === 'attack') && !s.carry){               // Angriff: aktive Ladungen
         for(const k in R) if(!['next', 'turn', 'might', 'bloodrage'].includes(k) && !C3_CARRY_DIRECT.includes(k) && h.status[k] && R[k] && typeof R[k] === 'object' && !Array.isArray(R[k]) && !('r' in R[k])) P = c3CrAdd(P, R[k]);   // weitere Verstärker-Buffs
@@ -671,6 +672,7 @@ function c3CarryLine(s){
         if(h.status.bloodrage && R.bloodrage && krLo(h, 50)) P = c3CrAdd(P, R.bloodrage);    // nur wenn Blood Rage gerade wirkt
         if(R.next && R.next.length && !(h.kxNext || []).length) R.next = R.next.filter(q => !q.kx);   // „nächster Angriff“ abgelaufen
         if(R.turn && R.turn.r === S.round) P = c3CrAdd(P, R.turn.p);
+        if(R.emp && R.emp.length){ R.emp = R.emp.filter(q => !q.hot || (h.m2hot && h.m2hot.length)); if(h.status.empower > 0){ for(const q of R.emp) P = c3CrAdd(P, q.p); R.emp = R.emp.filter(q => !q.once); } }   // Empower-Karten (Starblessing, Hymn, Promise, Thousand Years, Benediction): Stapel nur auf Angriffen, die wirklich verstaerkt werden
         if(R.next && R.next.length){ for(const q of R.next){ P = c3CrAdd(P, q.p); q.n--; } R.next = R.next.filter(q => q.n > 0); }   // alle wartenden „nächster Angriff“-Boni gelten für diesen Angriff
       }
       if(P){ S._c3cc = c3CrAdd(c3CrAdd(null, pv), P); ctxSet = true; } } } catch(e){}
@@ -684,8 +686,10 @@ function c3CarryLine(s){
         else if(x.investDmg) (R.next = R.next || []).push({p:s.carry, n:x.invest || 1});
         else if(x.sentDmg) (R.next = R.next || []).push({p:s.carry, n:x.sentN || 1});
         else if(x.feastPer) (R.next = R.next || []).push({p:s.carry, n:3});
+        else if(x.fullPow || x.hymn || x.promise || x.hotPow || x.bened){ const eb = S._c3empB; S._c3empB = null;
+          if(!x.fullPow || (eb && eb[0] === rc && (rc.status.empower || 0) > eb[1])) (R.emp = R.emp || []).push({p:s.carry, once:!!(x.fullPow || x.hymn), hot:!!x.hotPow}); }   // fullPow nur wenn Empower wirklich vergeben wurde
         else if(x.rebirth){ if(rc.hp >= rc.maxHp && !s.wrathConv) R.strength = c3CrAdd(R.strength, s.carry); }   // Divine Rebirth: Strength bis Kampfende -> Edelstein-Stapel auf ALLEN Angriffen, solange die Strength hält (nicht nur dem naechsten)
-        else if(x.nextDmg || x.lo50Dmg || x.lo50Next || x.shiftDmg || x.weakDmg || x.invisDmg || x.spDmg || x.pDmg || x.contract || x.fullPow || x.hymn || x.promise || x.rebirth || x.hotPow || x.bened || x.c3n) (R.next = R.next || []).push({p:s.carry, n:1, kx:!!(x.nextDmg || x.lo50Next)}); } } catch(e){}
+        else if(x.nextDmg || x.lo50Dmg || x.lo50Next || x.shiftDmg || x.weakDmg || x.invisDmg || x.spDmg || x.pDmg || x.contract || x.rebirth || x.c3n) (R.next = R.next || []).push({p:s.carry, n:1, kx:!!(x.nextDmg || x.lo50Next)}); } } catch(e){}
     } }; }
 { const _fs2 = krFightStart; krFightStart = function(h){ if(h) delete h.c3cr; return _fs2.apply(this, arguments); }; }
 { const _dd = dealDamage; dealDamage = function(t, amount){
