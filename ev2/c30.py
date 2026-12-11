@@ -88,6 +88,7 @@ _files += ['crashrep.js']   # 10.12.: Absturz-/Haenger-Bericht (Worker-Waechter,
 _files += ['finvote.js']   # 10.12.: Endboss Paket 1+2: Biom-Boss-Abstimmung als Event-Bildschirm, Raum-40-Abstimmung, Run-Zustand S.fin (Schalter FIN_ON, localStorage abyssFin)
 _files += ['finsanctum.js']   # 10.12.: Endboss Paket 3: Sanctum of the Last Hope (Upgrade, Remove, Shop, Gem Bench, Ready)
 _files += ['finbar.js']   # 10.12. Endboss Paket 10: Fortschritts-Coda (Sanctum-Perle + Augen-Raute) in der Run-Leiste, nur bei FIN_ON
+_files += ['gem_icons_old.js']   # 11.12.: Symbole fuer alle 79 aelteren Gems ohne Motiv (Grund- und Klassen-Gems), Bauart wie gem_icons_1211.js, nach prismatic.js (auch auf Prismatic-Steinen)
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
