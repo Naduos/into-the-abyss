@@ -684,6 +684,7 @@ function c3CarryLine(s){
         else if(x.investDmg) (R.next = R.next || []).push({p:s.carry, n:x.invest || 1});
         else if(x.sentDmg) (R.next = R.next || []).push({p:s.carry, n:x.sentN || 1});
         else if(x.feastPer) (R.next = R.next || []).push({p:s.carry, n:3});
+        else if(x.rebirth){ if(rc.hp >= rc.maxHp && !s.wrathConv) R.strength = c3CrAdd(R.strength, s.carry); }   // Divine Rebirth: Strength bis Kampfende -> Edelstein-Stapel auf ALLEN Angriffen, solange die Strength hält (nicht nur dem naechsten)
         else if(x.nextDmg || x.lo50Dmg || x.lo50Next || x.shiftDmg || x.weakDmg || x.invisDmg || x.spDmg || x.pDmg || x.contract || x.fullPow || x.hymn || x.promise || x.rebirth || x.hotPow || x.bened || x.c3n) (R.next = R.next || []).push({p:s.carry, n:1, kx:!!(x.nextDmg || x.lo50Next)}); } } catch(e){}
     } }; }
 { const _fs2 = krFightStart; krFightStart = function(h){ if(h) delete h.c3cr; return _fs2.apply(this, arguments); }; }
