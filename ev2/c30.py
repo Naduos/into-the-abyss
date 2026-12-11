@@ -54,7 +54,7 @@ _files += ['gripinc.js']   # 08.12.: Gripped-Schaden in der Schadensvorschau des
 _files += ['ventprev.js']   # 08.12.: Steam Vents (Citadel-Affix) in der Schadensvorschau: Incoming-Anzeige (ignoriert Block, Totenkopf) + HP-Leiste Held/Gegner
 _files += ['rockprev.js']   # 08.12.: Rockslide (Peaks-Affix) in der Schadensvorschau wie Steam Vents
 _files += ['gemgrove.js']   # 08.12.: Grove-Gem +25 %
-_files += ['gem_bp.js', 'gem_opener.js', 'gem_finale.js']   # 09.12.: Edelsteine Blood Pact (ab Uncommon), Opener und Finale (ab Rare) + Prismatic-Deckeffekte; gem_bp.js zuerst (Helfer gm3*)
+_files += ['gem_vals.js', 'gem_bp.js', 'gem_opener.js', 'gem_finale.js']   # 09.12.: Edelsteine Blood Pact (ab Uncommon), Opener und Finale (ab Rare) + Prismatic-Deckeffekte; gem_bp.js zuerst (Helfer gm3*)
 _files.insert(_files.index('prismatic.js') + 1 if 'prismatic.js' in _files else len(_files), 'gem_icons_1209.js')   # 09.12.: Symbole Gamble/Blood Pact/Finale/Opener + Statussymbole (Grafiker), nach prismatic.js (Motiv auch auf Prismatic-Steinen)
 _files.insert(_files.index('gem_icons_1209.js') + 1, 'gem_icons_1209b.js')   # 09.12.: Symbole Overture/Echo/Bulwark/Warding/Second Wind/Stoneskin + Statussymbole (Grafiker), direkt nach gem_icons_1209.js
 _files += ['guardtip.js']   # 08.12.: Guard max 50 % in Tooltip/Keyword
