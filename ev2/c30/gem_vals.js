@@ -18,20 +18,22 @@ const GMV_NAMES = {
   poison:['dmzN', 'purge', 'dmParty'],
   burn:[],
   bleed:[],
-  buff:['sgCheer', 'sgCheerAny', 'piC', 'piN', 'sgHCheer', 'sgDBoo', 'swCl', 'swCA', 'swCB', 'swCH', 'swPD', 'swPDper', 'swRT', 'swLR', 'swEye', 'thLuck', 'bastionThorns', 'depthGain', 'sanity', 'feed', 'spawnAtk', 'allAtk'],
+  buff:['sgCheer', 'sgCheerAny', 'piC', 'piN', 'sgHCheer', 'sgDBoo', 'swCl', 'swCA', 'swCB', 'swCH', 'swPD', 'swPDper', 'swRT', 'swLR', 'swEye', 'bastionThorns', 'feed', 'spawnAtk', 'allAtk'],
+  res:['sgCheer', 'sgCheerAny', 'piC', 'piN', 'sgHCheer', 'sgDBoo', 'thLuck', 'swCl', 'swCA', 'swCB', 'swCH', 'swPD', 'swPDper', 'swRT', 'swLR', 'swEye', 'depthGain', 'sanity', 'fury', 'combo', 'reach', 'momentum', 'bwDepth', 'rfPSgain'],   // Ressourcen, die die Karte gibt (zaehlen wie Buffs)
+  self:['selfPoison', 'selfBurn', 'selfBleed', 'selfWeak', 'selfIce', 'corrupt'],   // Debuffs/Lasten, die sich der Held selbst gibt (zaehlen wie Debuffs; Kosten wie selfDmg/sanityCost bleiben fix)
   debuff:['shake', 'icNext'],
-  draw:['ravenDraw', 'ravenAlly', 'ravenHitDraw', 'dmzDraw', 'healedDraw', 'absDraw', 'nbDrawSk', 'pDraw', 'smD', 'rfDraw', 'rfPSdraw', 'swSiphonD', 'sgDrawNext', 'sgDrawSelf', 'rfAllDraw', 'g150Draw', 'killCard', 'lo50Draw', 'nextKillDraw', 'sfDraw', 'sgCollabDraw'],
-  energy:['manaIfE', 'g50Energy', 'killMana', 'ravenEn', 'smE', 'sgEnergy', 'sgCollab', 'thEnergyJ', 'lo50Energy', 'lsE', 'lsLowE', 'arenaDom', 'blkE'],
+  draw:['rhythmD', 'ravenDraw', 'ravenAlly', 'ravenHitDraw', 'dmzDraw', 'healedDraw', 'absDraw', 'nbDrawSk', 'pDraw', 'smD', 'rfDraw', 'rfPSdraw', 'swSiphonD', 'sgDrawNext', 'sgDrawSelf', 'rfAllDraw', 'g150Draw', 'killCard', 'lo50Draw', 'nextKillDraw', 'sfDraw', 'sgCollabDraw'],
+  energy:['rhythmE', 'danceE', 'manaIfE', 'g50Energy', 'killMana', 'ravenEn', 'smE', 'sgEnergy', 'sgCollab', 'thEnergyJ', 'lo50Energy', 'lsE', 'lsLowE', 'arenaDom', 'blkE'],
   gold:['gold', 'goldHit', 'killGold', 'thGold', 'nextKillGold', 'c3g', 'c3m'],
   pct:['atkPct', 'lnPct', 'nextPct', 'lo50Pct', 'lostPct', 'blk15Pct', 'thorn10Pct', 'thornsDmgPct', 'blockAddPct', 'window', 'shatter', 'burnPop', 'amp', 'dbPct', 'harvest', 'dmzPct', 'c3sc', 'drAll', 'drTarget', 'veil', 'wings', 'scorch', 'fear', 'piP', 'eclipse',
     'extract', 'extractAll', 'spreadPct', 'provision', 'lo25Ls', 'ls', 'nextLs', 'bened', 'c3p', 'spreadOwed', 'fling', 'massFling', 'devour', 'frenzyAll']};
 const GMV_TOP = {dmg:['dmg'], block:['block', 'blockAll'], heal:['heal', 'healAll', 'allyHeal'], hot:[], poison:['poison', 'poisonAll'], burn:['burn', 'burnAll'], bleed:[],
-  buff:['guard', 'power', 'thorns', 'thornsAll', 'momentum', 'flameArmor', 'frostArmor', 'staticArmor'], debuff:['weak', 'weakAll', 'vuln', 'vulnAll', 'ice', 'iceAll', 'mark', 'markAll', 'dream', 'dreamAll', 'owed', 'owedAll', 'd7Vuln', 'd7HitVuln', 'delayVuln', 'delayDream'],
-  draw:['draw', 'allyDraw', 'drawAll'], energy:['energy'], gold:[], pct:[]};
-const GMV_ORDER = ['dmg', 'block', 'heal', 'hot', 'poison', 'burn', 'bleed', 'buff', 'debuff', 'draw', 'energy', 'gold', 'pct'];
+  buff:['guard', 'power', 'thorns', 'thornsAll', 'flameArmor', 'frostArmor', 'staticArmor'], debuff:['weak', 'weakAll', 'vuln', 'vulnAll', 'ice', 'iceAll', 'mark', 'markAll', 'dream', 'dreamAll', 'owed', 'owedAll', 'd7Vuln', 'd7HitVuln', 'delayVuln', 'delayDream'],
+  draw:['draw', 'allyDraw', 'drawAll'], energy:['energy'], gold:[], pct:[], res:['momentum', 'fury', 'combo', 'reach', 'depthGain', 'sanity'], self:['selfWeak', 'corrupt']};
+const GMV_ORDER = ['dmg', 'block', 'heal', 'hot', 'poison', 'burn', 'bleed', 'buff', 'res', 'debuff', 'self', 'draw', 'energy', 'gold', 'pct'];
 const GMV_BUFF_NO = ['acChoir', 'acMouths', 'avatarWild', 'communion', 'dbEndless', 'dmthief', 'dwLDreamer', 'enduring', 'eternalFlame', 'forbidden', 'heartabyss', 'koDown', 'koSplash', 'koTricked', 'moc', 'raBulwark', 'raCorridor', 'raKeystone', 'retInc',
   'sgCurtain', 'sgForte', 'sgGoat', 'sgMagnum', 'sgPlatinum', 'sgPoly', 'swEndless', 'swPerfect', 'unbound'];
-const GMV_NAME = {dmg:'damage', block:'Block', heal:'Heal', hot:'Heal over Time', poison:'Poison', burn:'Burn', bleed:'Bleed', buff:'buffs', debuff:'debuffs', draw:'card draw', energy:'Energy', gold:'Gold', pct:'percent values'};
+const GMV_NAME = {dmg:'damage', block:'Block', heal:'Heal', hot:'Heal over Time', poison:'Poison', burn:'Burn', bleed:'Bleed', buff:'buffs', res:'resources', debuff:'debuffs', self:'self-inflicted debuffs', draw:'card draw', energy:'Energy', gold:'Gold', pct:'percent values'};
 const GMV_PER = new Set(['dwPer', 'nbPer', 'perCard', 'perHeal', 'rfSing', 'swAtk', 'swFork', 'swSky', 'swSBu', 'whPer', 'whSwPer', 'thPer', 'goldAmt', 'spendMomentum', 'perFive', 'consumeBleed', 'consumePayback', 'perDepth', 'perServant', 'sgPerDebuff', 'sgGrand', 'sgMicDrop',
   'rfHeart', 'rfInscribed', 'swSB', 'dmRehab', 'feastPer', 'bhBlk', 'swCard', 'swSC', 'swSW', 'sgCrowdSurf', 'nmBlock', 'perServantBlock']);   // Pro-Stapel/Pro-Karte-Werte
 let GMV_C = null;
@@ -119,3 +121,17 @@ function gmvValueFn(c, s, base){
     return s; }
 { const _st0 = stats; stats = function(c){ const s = _st0.apply(this, arguments); return gmvKo(c) ? s : gmvValueFn(c, s, () => _st0.call(this, {...c, gems:[]})); }; }
 GMV_LATE.push((c, s) => gmvValueFn(c, s, () => stats({...c, gems:[]})));
+
+/* Einheitlicher Katalog fuer die Status-Gems (gem_status_fx.js ruft das nach der Definition von GM4_B/GM4_D auf):
+   Buffs + Ressourcen -> GM4_B, Debuffs + Selbst-Debuffs -> GM4_D. Namen stehen in top, ax und kx (gm4Map prueft nur vorhandene Zahlen). */
+function gmvShareGm4(B, D){
+  const C = gmvCat();
+  for(const [F, kinds] of [[B, ['buff', 'res']], [D, ['debuff', 'self']]]) for(const k of kinds){
+    for(const f of C[k].top) if(!F.top.includes(f)) F.top.push(f);
+    for(const f of C[k].names) for(const L of [F.top, F.ax, F.kx]) if(!L.includes(f)) L.push(f); }
+  GMV_C = null;   // Cache verwerfen: beim Laden fehlten GM3_F/GM4_* noch
+}
+
+/* Fest eingeschriebene Zahlen als Datenwerte (11.12.): Killing Rhythm (gain 2 Energy / Else draw 2), Dance of Death (1 Energy je N Karten). Text und Wirkung lesen ax.rhythmE/rhythmD/danceE (c30.py, R-Patches). */
+try { if(CARDS.killingrhythm) CARDS.killingrhythm.ax = {...CARDS.killingrhythm.ax, rhythmE:2, rhythmD:2};
+  if(CARDS.danceofdeath) CARDS.danceofdeath.ax = {...CARDS.danceofdeath.ax, danceE:1}; } catch(e){}

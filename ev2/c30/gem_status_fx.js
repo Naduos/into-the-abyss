@@ -4,7 +4,7 @@
 const GM4_TIERS = {bolstergem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, malicegem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, resonancegem:{2:15, 3:25, 4:40, 5:60, 6:90}};
 const gm4Pc = g => { const b = (GM4_TIERS[g.type] || {})[g.tier] || 0; return g.fleeting ? Math.min(100, b * FLEET_MULT) : b; };
 const gm4Up = (v, pct) => v + Math.max(1, Math.ceil(v * pct / 100 - 1e-9));
-const GM4_NAMES = {bolstergem:'Bolster', malicegem:'Malice', resonancegem:'Resonance'};
+const GM4_NAMES = {bolstergem:'Bolster', malicegem:'Malice', resonancegem:'Harmony'};
 
 /* Katalog: welche Felder von stats() sind Status-Stapel? (per Textprobe ueberprueft: Zahl im Kartentext aendert sich mit dem Feld) */
 const GM4_B = {   // Buffs auf Helden
@@ -15,6 +15,7 @@ const GM4_D = {   // Debuffs und DoTs auf Gegnern
   top:['weak', 'weakAll', 'vuln', 'vulnAll', 'poison', 'poisonAll', 'burn', 'burnAll', 'ice', 'iceAll', 'mark', 'markAll', 'dream', 'dreamAll', 'owed', 'owedAll', 'd7Vuln', 'd7HitVuln', 'delayVuln', 'delayDream'],
   ax:['afterMark', 'armBurn', 'armIce', 'comboVuln', 'dbInf', 'hitVuln', 'lowMark', 'sc', 'sgMark', 'sgMarkAll', 'sgVuln', 'sgDVuln', 'sgDWeak', 'sgWeakAll', 'sgBeef', 'sgCallOut', 'spRandP', 'spiderAll', 'spiderHitP', 'spiderP', 'pPoison', 'neuroP', 'swRod', 'swBr', 'sfBr', 'sfHb', 'sfN', 'thVuln', 'catP', 'dmzSBp', 'spread'],
   kx:['bleed', 'lo50Bleed', 'lo50WeakAll']};
+try { gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); }   // 11.12.: gemeinsamer Katalog mit gem_vals.js (Ressourcen und Selbst-Debuffs inklusive)
 const GM4_LV_CAP = {sleepingeyes:2, unbreak:2, guardAvatar:2, unbChamp:2, kingArena:2, empire:4, heartVenom:4};   // Stufen-Buffs: Text/Wirkung aendert sich nur bis zu dieser Stufe
 const GM4_BUFF_NO = new Set(['celFort', 'colChamp', 'sgLegends', 'sgShowGo', 'acChoir', 'acMouths', 'avatarWild', 'communion', 'dbEndless', 'dmthief', 'dwLDreamer', 'enduring', 'eternalFlame', 'forbidden', 'heartabyss', 'koDown', 'koSplash', 'koTricked', 'moc', 'raBulwark', 'raCorridor', 'raKeystone', 'retInc', 'sgCurtain', 'sgForte', 'sgGoat', 'sgMagnum', 'sgPlatinum', 'sgPoly', 'swEndless', 'swPerfect', 'unbound']);   // Power-Buffs, deren Zahl nichts staerker macht (Schalter)
 

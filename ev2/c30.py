@@ -1107,3 +1107,8 @@ R("""      if(end) return runWon();
     case 'finready': return finReadyAct(a);""")
 R("""if(wasBoss && S.room >= ROOMS_PER_RUN) return runWon();""", """if(wasBoss && S.room >= ROOMS_PER_RUN && !finOpen()) return finEndRun();""")
 R("""The heroes recover fully. ${ROOMS_PER_RUN - S.room} room${ROOMS_PER_RUN - S.room === 1 ? '' : 's'} to go.""", """${finOpen() ? 'The heroes recover fully. Something stirs below.' : `The heroes recover fully. ${ROOMS_PER_RUN - S.room} room${ROOMS_PER_RUN - S.room === 1 ? '' : 's'} to go.`}""")
+# 11.12.: Killing Rhythm / Dance of Death: fest eingeschriebene Zahlen als Datenwerte (ax.rhythmE, rhythmD, danceE), damit Gems sie erfassen (c30/gem_vals.js)
+R("""'If you played <b>3+</b> cards this turn: gain <b>2</b> Energy, Invisible, Follow up.')); L.push(cnd(cndOn('cardsLess', 3), 'Else: draw <b>2</b> cards.')); }""", """`If you played <b>3+</b> cards this turn: gain <b>${x.rhythmE || 2}</b> Energy, Invisible, Follow up.`)); L.push(cnd(cndOn('cardsLess', 3), `Else: draw <b>${x.rhythmD || 2}</b> cards.`)); }""")
+R("""if(AX.prior >= 3){ s.energy = (s.energy || 0) + 2; s.invis = true; } else s.draw = (s.draw || 0) + 2; }""", """if(AX.prior >= 3){ s.energy = (s.energy || 0) + (x.rhythmE || 2); s.invis = true; } else s.draw = (s.draw || 0) + (x.rhythmD || 2); }""")
+R("""if(x.danceDiv) L.push(`Gain <b>1</b> Energy for every""", """if(x.danceDiv) L.push(`Gain <b>${x.danceE || 1}</b> Energy for every""")
+R("""if(e) s.energy = (s.energy || 0) + e; }""", """if(e) s.energy = (s.energy || 0) + e * (x.danceE || 1); }""")
