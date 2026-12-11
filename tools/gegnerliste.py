@@ -40,7 +40,7 @@ const collect = (ai, base) => { const seen=new Map(); const forms=['wolf','bear'
 /* Citadel-Gimmicks (Text aus dem Code; Elites/Boss ohne EL_NOTES-Eintrag) */
 const CITN={
  marionettist:'Strings: Debuff aus Faeden. Beim Curtain Call schlaegt der Marionettist einen Helden mit Strings gegen einen Verbuendeten (6 Schaden je String), ohne eigenen Schaden. Puppet Master: bei 2/3 und 1/3 HP verliert jeder Held 1 String. Tangle mit Taunt: jeder Tangle-Treffer trifft den Provokateur.',
- greatclock:'Hours: startet bei 4 Stunden, verliert 1 pro Zug der Uhr; bei 0 trifft Midnight Toll alle Helden, danach Reset auf 4. 5 + Heldenzahl Einzelziel-Treffer in einer Runde (Team-Zaehler unter dem Namen) geben +1 Stunde (max. 4, einmal pro Runde).',
+ greatclock:'Hours: startet bei 4 Stunden, verliert 1 pro Zug der Uhr; bei 0 trifft Midnight Toll alle Helden, danach Reset auf 4. Einzelziel-Treffer (4 + Heldenzahl bei 1-2 Helden, 3 + Heldenzahl bei 3-4 Helden) in einer Runde (Team-Zaehler unter dem Namen) geben +1 Stunde (max. 4, einmal pro Runde).',
  gearworktwins:'In Sync: Tick und Tock handeln nur gemeinsam; faellt einer aus (Frozen, Stun), setzt auch der andere aus, beide nehmen 15 % mehr Schaden.',
  gearheart:'Shield Dome: nimmt weniger Schaden, solange die Arme leben (90 % mal Armanteil). Ohne Arme: Phase 1 Steam Jet (7.2), solange ein Arm fehlt; Phase 2 Dome Pulse (AoE 5.4) jede 3. Runde, sonst Steam Jet, wenn weniger als 2 Arme leben; Phase 3 Spark Spray (AoE 5.4) und Flail (12.6) im Wechsel. Meltdown (AoE 21.6) als Ausnahme-Aktion.',
  conductor:'Timetable 3, 2, 1, 0: bei 0 Low Bridge in der Heldenrunde; jede gespielte Angriffskarte trifft den eigenen Helden (Basis 5, skaliert mit der Heldenzahl), ignoriert Block.'

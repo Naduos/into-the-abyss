@@ -68,7 +68,7 @@ defST('inSync', 'cit_inSync', 'In Sync: Tick and Tock only act together. If one 
 defST('tempo', 'cit_tempo', n => `Tempo ${n}: their joint attacks deal +2 damage per point. Resets when they fall out of sync. Unremovable.`, {label:'Tempo'});
 defST('outOfSync', 'cit_outOfSync', 'Out of Sync: skips this turn and takes 15% more damage until its next turn. Unremovable.', {flag:true, label:'Out of Sync'});
 defST('offBeat', 'cit_offBeat', 'Off Beat: its twin is gone. Acts alone every turn with +2 Strength. Unremovable.', {flag:true, label:'Off Beat'});
-defST('hours', 'cit_hours4', n => { const m = (S.enemies || []).find(o => o.elk === 'greatclock'), X = 5 + NH(); const ev = m && m.elv, k = ev && ev.hr === S.round ? ev.hits | 0 : 0, h0 = GC_H0(); return `Hours ${n}: the Great Clock loses 1 hour on each of its turns. If it starts a turn at 0 hours, it casts Midnight Toll on all heroes and resets to ${h0}. The counter under its name (${k}/${X}) counts the team's single-target hits on the clock this round. At ${X}/${X} it gains 1 hour (max ${GC_HMAX}, once per round), even at 0 hours, which stops the Toll. Unremovable.`; },
+defST('hours', 'cit_hours4', n => { const m = (S.enemies || []).find(o => o.elk === 'greatclock'), X = (NH() >= 3 ? 3 : 4) + NH(); const ev = m && m.elv, k = ev && ev.hr === S.round ? ev.hits | 0 : 0, h0 = GC_H0(); return `Hours ${n}: the Great Clock loses 1 hour on each of its turns. If it starts a turn at 0 hours, it casts Midnight Toll on all heroes and resets to ${h0}. The counter under its name (${k}/${X}) counts the team's single-target hits on the clock this round. At ${X}/${X} it gains 1 hour (max ${GC_HMAX}, once per round), even at 0 hours, which stops the Toll. Unremovable.`; },
   {label:'Hours', iconFor:u => 'cit_hours' + Math.max(0, Math.min(4, (u && u.elv && u.elv.h != null) ? u.elv.h : 4)), show:(n, u) => (u && u.elv && u.elv.h != null) ? u.elv.h : n});
 DEBUFF_SET.add('strings'); HERO_DEBUFF_KEYS.push('strings');
 DBF_COL.strings = '#e8c050';
@@ -190,7 +190,7 @@ const mrSnap = t => {                                                 // bei 2/3
 const clockHit = (t, amount, single) => {
   if(PREVIEW || !single || !(amount > 0) || t.dead) return; const ev = EV(t);
   if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; }
-  ev.hits++; const X = 5 + NH();
+  ev.hits++; const X = (NH() >= 3 ? 3 : 4) + NH();
   if(ev.hits >= X && ev.back !== S.round && (ev.h | 0) < GC_HMAX){ ev.back = S.round; const was = ev.h | 0; ev.h = was + 1; t.status.hours = ev.h; p3Sfx('ratchet');
     try { AX.sparks(t, ['#ffe8a0', '#e0a845', '#fff'], 10, {dist:44, sz:4, shape:'glint', dur:520}); AX.ring(t, '#ffd860', 90, {at:'top', flat:true, dur:480}); } catch(x){}
     if(was === 0){ try { floatText(t, 'Toll averted', 'status-f'); p3Sfx('klonk'); } catch(x){} t.intentDone = false; rollIntent(t); }   // letzte Chance: Toll faellt aus, neue Absicht
@@ -302,7 +302,7 @@ async function curtainCall(e, it){
         if(!cc.length) r.tipHtml += `<div class="tl"><span class="ti">${ic('strings')}</span><span>No hero has Strings: the curtain falls on an empty stage.</span></div>`; }
       if(it.elx === 'crossfire') add('', ic('inSync'), 'Both twins pierce the <b>same</b> hero');
       if(it.elx === 'mainspring') add(`<span class="ip buf">${ic('tempo')}+1</span>`, ic('tempo'), '<b>Tempo +1</b> for both twins (max 3): +2 damage per point on their joint attacks');
-      if(it.elx === 'toll'){ const ev = EV(e), k = ev.hr === S.round ? ev.hits | 0 : 0, X = 5 + NH(); add(`<span class="ip atk at-aoe">${SVG.cit_hours0}</span>`, SVG.cit_hours0, `Hours ran out: <b>Midnight Toll</b>. Last chance: <b>${X}</b> single-target hits this round (${k}/${X}) turn the clock back and stop the Toll.`); }
+      if(it.elx === 'toll'){ const ev = EV(e), k = ev.hr === S.round ? ev.hits | 0 : 0, X = (NH() >= 3 ? 3 : 4) + NH(); add(`<span class="ip atk at-aoe">${SVG.cit_hours0}</span>`, SVG.cit_hours0, `Hours ran out: <b>Midnight Toll</b>. Last chance: <b>${X}</b> single-target hits this round (${k}/${X}) turn the clock back and stop the Toll.`); }
       if(it.elx === 'chime') add('', SVG.cit_hours2, 'Chime: its cabinet doors close as Block');
     } catch(x){}
     return r; }; }

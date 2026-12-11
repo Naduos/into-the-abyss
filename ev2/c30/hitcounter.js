@@ -10,7 +10,7 @@ const EV = e => e.elv || {};
 const wrap = (tot, y) => tot > 0 && tot % y === 0 ? y : tot % y;       // volle Schwelle bleibt "Y/Y" stehen, der naechste Treffer springt auf 1/Y
 const HC = {
   greatclock: {col:'#ffd860', icon:e => { try { return (STATUS.hours.iconFor ? STATUS.hours.iconFor(e) : STATUS.hours.icon); } catch(x){ return 'cit_hours4'; } }, get:e => {
-    const ev = EV(e), X = 5 + NH(), tot = ev.hr === S.round ? ev.hits | 0 : 0, done = ev.back === S.round, maxed = (ev.h | 0) >= 4;
+    const ev = EV(e), X = (NH() >= 3 ? 3 : 4) + NH(), tot = ev.hr === S.round ? ev.hits | 0 : 0, done = ev.back === S.round, maxed = (ev.h | 0) >= 4;
     return {tot, n:Math.min(tot, X), max:X, off:maxed && !done,
       tip:`Team hits this round: ${Math.min(tot, X)}/${X}. Every single-target hit by any hero counts. At ${X}/${X} the Great Clock gains 1 hour (once per round, even at 0 hours, which stops the Toll). Resets each round.${maxed && !done ? ' The Hours are at the maximum, so more hits do nothing.' : ''}`}; }},
   runeshaman: {col:'#7ad8ff', icon:() => 'el_stormRunes', get:e => {
