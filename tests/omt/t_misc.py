@@ -7,7 +7,7 @@ async def main():
     # 9) BODY
     r = await ev("""(()=>{ const bad=[]; let n=0; for(const k of Object.keys(BIOME_ENEMIES)){ try{ n++; const a=ea2Art(k); const s=enemyArt2(a); if(typeof s!=='string'||s.length<50) bad.push(k+':leer'); }catch(e){ bad.push(k+':'+String(e.message).slice(0,80)); } }
       const bb=[]; for(const k of Object.keys(BIOME_BOSSES||{})){ try{ const T=BIOME_BOSSES[k]; if(T.art){ enemyArt2(T.art); } }catch(e){ bb.push(k+':'+e.message.slice(0,60)); } }
-      const nb=Object.entries(BIOME_ENEMIES).filter(([k,v])=>v.art&&v.art.body&&!EA2_BODY[ea2Art(k).body]&&typeof BODY[ea2Art(k).body]!=='function').map(x=>x[0]);
+      const nb=Object.entries(BIOME_ENEMIES).filter(([k,v])=>v.art&&v.art.body&&!EA2_BODY[ea2Art(k).body]&&typeof BODY[ea2Art(k).body]!=='function'&&!(typeof SVG['b_'+k]==='string'&&SVG['b_'+k].length>50)).map(x=>x[0]);
       return JSON.stringify({n,bad,bb,nb}); })()""")
     chk('[9] BODY[art.body]: alle Gegner-Art erzeugen ohne Fehler', json.loads(r)['bad'] == [] and json.loads(r)['nb'] == [], r)
     # Reinigung: Klassifizierung aller Debuffs

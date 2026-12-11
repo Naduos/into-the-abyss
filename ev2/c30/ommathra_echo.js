@@ -453,8 +453,11 @@ async function enter(boss){
 function killEcho(e){ if(e.dead) return; e.dead = true; e.hp = 0; e.intentDone = true; e.servants = []; if(!PREVIEW){ try { servantHud(e, e.el); } catch(x){} } }
 function shatter(){
   try { dropTraps(null); } catch(x){}
-  for(const e of echoes()){ killEcho(e); if(!PREVIEW){ try { updateUnit(e); e.el.classList.add('fled'); } catch(x){} } }
-  PV.clear(); try { queueIncoming(); } catch(x){} }
+  const L0 = echoes();
+  for(const e of L0){ killEcho(e); if(!PREVIEW){ try { updateUnit(e); e.el.classList.add('fled'); } catch(x){} } }
+  PV.clear(); try { queueIncoming(); } catch(x){}
+  if(!PREVIEW){ try { hoverClose(); } catch(x){}
+    setTimeout(() => { for(const e of L0){ if(!e.el) continue; try { e.el.querySelectorAll('.omE-ip').forEach(n => n.remove()); e.el.remove(); } catch(x){} } try { document.querySelectorAll('.om-echo-unit.fled, .om-echo-unit .omE-ip').forEach(n => { if(n.classList.contains('omE-ip')){ if(n.closest('.fled')) n.remove(); } else n.remove(); }); } catch(x){} }, 1400); } }
 const elsOf = () => echoes().map(e => e.el).filter(Boolean);
 async function revive(boss){
   const fallen = (S.enemies || []).filter(e => isE(e) && e.dead && e.echo.lives > 0 && !e.echo.gone2);
@@ -688,10 +691,24 @@ function hoverOpen(e){
   const row = box.querySelector('.omE-row');
   list.forEach(([el, k], i) => { const w = document.createElement('div'); w.className = 'omE-cw'; w.appendChild(el); const n = document.createElement('div'); n.className = 'omE-n1'; n.textContent = i + 1; w.appendChild(n); row.appendChild(w); });
   st.appendChild(box);
+  row.querySelectorAll('.card').forEach(el => {                      // Titel nie unter die Kosten-Kugel, Beschreibung wie im normalen Renderer einpassen
+    const n = el.querySelector('.cname'); if(n){ n.style.paddingLeft = '29px'; n.style.paddingRight = '8px'; n.style.boxSizing = 'border-box'; n.style.whiteSpace = 'nowrap'; let fs = parseFloat(getComputedStyle(n).fontSize) || 12, g = 0; while(n.scrollWidth > n.clientWidth + 1 && fs > 7 && g++ < 20){ fs -= 0.5; n.style.fontSize = fs + 'px'; } }
+    try { fitCardDesc(el); } catch(x){} });
   const bw = box.getBoundingClientRect().width * kk;
   const cx = (r.left - s0.left + r.width / 2) * kk;
-  const x = Math.max(8, Math.min(1280 - bw - 8, cx - bw / 2)), y = 44;
-  box.style.left = x + 'px'; box.style.top = y + 'px';
+  const x0 = Math.max(8, Math.min(1280 - bw - 8, cx - bw / 2)), y = 44;
+  box.style.top = y + 'px'; box.style.left = x0 + 'px';
+  /* Hindernisse: Absicht/HP/Banner der Nicht-Echo-Gegner, Run-Leiste, Buttons, Helden-Leisten. Nie verdecken: Position nach links/rechts verschieben */
+  const obs = []; const addO = el => { if(!el || box.contains(el)) return; const q = el.getBoundingClientRect(); if(q.width > 2 && q.height > 2) obs.push(q); };
+  for(const u of (S.enemies || [])){ if(u.dead || !u.el || isE(u)) continue; u.el.querySelectorAll('.intent, .bars, .hpbar, [class*="name"], [class*="boss"], [class*="tag"]').forEach(addO); }
+  for(const u of heroList()){ if(u.el) u.el.querySelectorAll('.bars, .hpbar, .hudstack').forEach(addO); }
+  document.querySelectorAll('#runbar, .runbar, [class*="runmap"], [class*="rhomb"], #topbar button, .topbar button, #endTurn, .endturn').forEach(addO);
+  [...document.querySelectorAll('button')].filter(b => /End Turn|Inventory|Menu|Stats/.test(b.textContent)).forEach(addO);
+  const hit = bx => obs.reduce((a, q) => a + Math.max(0, Math.min(bx.right, q.right) - Math.max(bx.left, q.left)) * Math.max(0, Math.min(bx.bottom, q.bottom) - Math.max(bx.top, q.top)), 0);
+  let bestX = x0, bestA = Infinity;
+  const cands = [x0]; for(let d = 16; d <= 1280; d += 16){ cands.push(x0 - d, x0 + d); }
+  for(const cxn of cands){ const xx = Math.max(8, Math.min(1280 - bw - 8, cxn)); box.style.left = xx + 'px'; const a = hit(box.getBoundingClientRect()); if(a < bestA - 1){ bestA = a; bestX = xx; } if(a === 0) break; }
+  box.style.left = bestX + 'px';
   e.el.classList.add('hovered'); HV = {e, box}; }
 function hoverClose(){ document.querySelectorAll('#omEHover').forEach(x => x.remove()); if(HV && HV.e && HV.e.el) HV.e.el.classList.remove('hovered'); HV = null; }
 function bindHover(e){
