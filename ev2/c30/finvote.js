@@ -4,10 +4,10 @@
    Paket 2: Run-Zustand S.fin (Endboss-Phase), Abstimmung nach Raum 40 "The Abyss Is Not Done" (eigene Szene), Zweig in victory():
             Leave = Sieg wie bisher, Descend = Sanctum of the Last Hope (PLATZHALTER) -> Endboss-Kampf (PLATZHALTER: Stellvertreter-Boss),
             Niederlage dort = Run verloren (S.fin.st 'lost', Lb: won=false -> kein Win-/Clear-Bonus, Raumpunkte bleiben).
-   Schalter FIN_ON: AUS im Build (Raum 40 endet wie bisher mit Sieg). AN in Testkopien: localStorage 'abyssFin' = '1' (oder FIN_ON = true).
+   Schalter FIN_ON: seit 0.8 AN im Build. AUS nur zum Testen: localStorage 'abyssFin' = '0' (dann endet Raum 40 wie frueher mit Sieg).
    Zustand S.fin = {st:'sanctum'|'boss'|'won'|'lost'|'left', ready:{slot:true}} (wird mit S gespeichert; Phase 'finsanctum').
    Haken (c30.py): Aktion 'deeper' (Animation + Zweig), neue Aktion 'finready', victory(): Raum-40-Boss ohne runWon solange finOpen(). */
-let FIN_ON = (() => { try { return localStorage.getItem('abyssFin') === '1'; } catch(e){ return false; } })();
+let FIN_ON = (() => { try { return localStorage.getItem('abyssFin') !== '0'; } catch(e){ return true; } })();   // ab 0.8 (11.12.) AN; Abschalten nur zum Testen: localStorage 'abyssFin' = '0'
 
 const finRoom = () => FIN_ON && (S.room || 0) >= ROOMS_PER_RUN;                 // Abstimmung nach Raum 40 aktiv?
 const finOpen = () => finRoom() && !S.fin;                                      // Raum-40-Boss gerade besiegt, Abstimmung steht noch aus
