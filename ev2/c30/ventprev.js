@@ -27,7 +27,7 @@ function ventPrevFor(u){                       // erwarteter Steam-Schaden auf u
       for(const h of heroList()){ const vent = h._incVent || 0; if(!(vent > 0) || h.dead) continue;
         const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
         const n = incomingFor(h), hitPart = Math.max(0, n - vent);
-        const blk = (h.block || 0) + living().reduce((a, u) => a + (u.status.heartForest || 0), 0), absorbed = Math.min(blk, hitPart), through = hitPart - absorbed + vent;
+        const blk0 = (h.block || 0) + living().reduce((a, u) => a + (u.status.heartForest || 0), 0), blk = typeof incBlkEff === 'function' ? incBlkEff(h, blk0, hitPart) : blk0, absorbed = Math.min(blk, hitPart), through = hitPart - absorbed + vent;
         const lethal = incLethal(h, blk), kind = absorbed > 0 ? 'broken' : 'hit', sk = lethal ? `<i class="dpk">${INC_ICON.skull}</i>` : '';
         box.className = 'incoming ' + kind;
         box.innerHTML = kind === 'broken' ? `<span class="ib">${INC_ICON.broken}<b>${absorbed}</b></span><span class="ir">${INC_ICON.hit}<b>${through}</b>${sk}</span>` : INC_ICON.hit + `<b>${n}</b>` + sk;

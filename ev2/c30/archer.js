@@ -136,10 +136,10 @@ function deShotDmg(sh, n, e){                                          // Schade
   if(sh.status.weak) v = Math.round(v * WEAK_MULT);
   return {v, crit};
 }
-async function deCoverShot(hero, e, first){                          // Cover bleibt den ganzen Gegnerzug: jeder Angreifer loest K Schuesse aus, Safeguard bei jeder Ausloesung (erster Schuss)
+async function deCoverShot(hero, e, first){                          // Cover bleibt den ganzen Gegnerzug: jeder Angreifer loest K Schuesse aus, Safeguard bei jedem Schuss
   const sh = deShooter(hero); if(!sh || e.dead) return;
   const n = hero.status.deCover;
-  const sg = first ? (hero.status.deSafeguard || 0) : 0;
+  const sg = hero.status.deSafeguard || 0;                              // Safeguard bei JEDEM Schuss (Eternal Vigil: 2-/3-mal Block)
   if(sg) gainBlock(hero, sg, true);
   if(!PREVIEW) updateUnit(hero);
   const he = histBegin(sh, `Cover shot (${hero.name})`);
@@ -179,8 +179,46 @@ function deCoverPlan(){                                                // aus de
     if(!skip.length) return _inc.apply(this, arguments);
     const hold = skip.map(e => [e, e.intentDone]); skip.forEach(e => { e.intentDone = true; });
     try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, v]) => { e.intentDone = v; }); } }; }
+/* ---------- Safeguard in der Heldenvorschau: Block, den Cover beim Angriff gibt, zaehlt der Reihe nach (Cover feuert vor dem Treffer) ----------
+   cvSim liefert je Gegner den Block, den der Held durch seine Cover-Schuesse bekommt (R.gain[heldId]); die Treffer je Gegner kommen aus incomingFor mit Gegnern eins nach dem anderen (Praefix-Differenz). */
+function incHeartBlk(){ let t = 0; for(const u of living()) if(u.status.heartForest) t += typeof pbAdd === 'function' ? pbAdd(u, 'heartForest', u.status.heartForest) : u.status.heartForest; return t; }   // Heart of the Forest: Block vor dem Gegnerzug (wie updateIncoming)
+function incSgSeq(h, blk0, n){                                          // -> {eff, gain, src} oder null (kein Safeguard-Zugewinn)
+  if(PREVIEW || h.dead || S.phase !== 'hero' || !(h.status.deSafeguard > 0)) return null;
+  const M = cvSim(), A = alive().filter(e => !e.dead); let any = false;
+  const gains = A.map(e => { const R = M.get(e), g = R && R.gain && R.gain[h.id] || 0; if(g) any = true; return g; });
+  if(!any) return null;
+  const hold = A.map(e => e.intentDone), steps = []; CVS.freeze = true;
+  try {
+    A.forEach(e => { e.intentDone = true; }); incomingFor(h); let len = (h._incHits || []).length;
+    A.forEach((e, k) => { e.intentDone = hold[k]; incomingFor(h); const H = h._incHits || []; steps.push({gain:gains[k], hits:H.slice(len)}); len = H.length; });
+  } finally { A.forEach((e, k) => { e.intentDone = hold[k]; }); CVS.freeze = false; }
+  incomingFor(h);                                                       // Zustand (_incHits, Felssturz usw.) wieder wie normal
+  const pois = h.status.intangible ? Math.min(1, h.status.poison || 0) : (h.status.poison || 0), tot = gains.reduce((a, g) => a + g, 0);
+  let b = blk0, abs = 0; for(const st of steps){ b += st.gain; for(const v of st.hits){ const a = Math.min(b, v); b -= a; abs += a; } }
+  abs += Math.min(b, pois);
+  h._incSeq = {steps, src:h._incHits, pois};
+  return {eff: abs >= n ? blk0 + tot : abs, gain:tot};
+}
+function incBlkEff(h, blk0, n){ try { const q = incSgSeq(h, blk0, n); h._incSgGain = q ? q.gain : 0; return q ? q.eff : blk0; } catch(x){ return blk0; } }
+{ const _il = incLethal; incLethal = function(h, blk){
+    const q = h._incSeq; if(!q || q.src !== h._incHits) return _il.apply(this, arguments);
+    const hpr = incHealPerHit(h), mx = h.maxHp || h.hp; let hp = h.hp - q.pois, b = (h.block || 0) + incHeartBlk();
+    if(hp <= 0) return true;
+    for(const st of q.steps){ b += st.gain; for(const v of st.hits){ const a = Math.min(b, v); b -= a; hp -= v - a; if(hp <= 0) return true; if(hpr) hp = Math.min(mx, hp + hpr); } }
+    return false; }; }
 { const _ui = updateIncoming; updateIncoming = function(){
     const r = _ui.apply(this, arguments);
+    try { if(PREVIEW) return r;
+      for(const h of heroList()){                                       // Anzeige neu, wenn Safeguard-Block zaehlt (Felssturz/Dampf: dort rechnen rockprev/ventprev mit incBlkEff)
+        if(h.dead || h._incRock > 0 || h._incVent > 0) continue;
+        const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
+        const n = incomingFor(h); if(!n) continue;
+        const blk0 = (h.block || 0) + incHeartBlk(), blk = incBlkEff(h, blk0, n); if(blk === blk0) continue;
+        const through = Math.max(0, n - blk), kind = through > 0 ? 'broken' : 'safe', lethal = incLethal(h, blk), hpr = incHealPerHit(h);
+        box.className = 'incoming ' + kind;
+        box.innerHTML = kind === 'broken' ? `<span class="ib">${INC_ICON.broken}<b>${blk}</b></span><span class="ir">${INC_ICON.hit}<b>${through}</b>${lethal ? `<i class="dpk">${INC_ICON.skull}</i>` : ''}</span>` : INC_ICON.safe + `<b>${n}</b>`;
+        box.dataset.tip = (kind === 'safe' ? `Incoming this round: ${n} damage – fully blocked.` : `Incoming this round: ${n} damage – your Block absorbs ${blk}, ${through} damage hits your HP.`) + ` Includes ${h._incSgGain} Block from Safeguard (the Cover fires before each hit).`
+          + (hpr && (h._incHits || []).length ? ` Heals ${hpr} HP per hit.` : '') + (lethal ? ' This would kill the hero!' : ''); } } catch(x){}
     try { if(PREVIEW) return r; const P = deCoverPlan();
       for(const h of heroList()){ const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
         const sgN = [...P.values()].filter(o => o.hero === h).reduce((a, o) => a + o.sg, 0);

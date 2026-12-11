@@ -93,17 +93,19 @@ function cvRunAll(){
         if(it.dmg){ try { T = atkTargets(e, it).map(x => x[0]); } catch(x){} }
         else if(tauntExtra(e)){ const tn = c3TauntTgt(e); if(tn) T = [tn]; }
         T = T.filter(u => u && u.hero && !u.dead && u.status.deCover > 0);
-        let fired = null;
+        let fired = null; const gain = {}, shots = {};                   // je Held: Safeguard-Block und Schuesse (fuer die Heldenvorschau)
         for(const u of T){
           const sh0 = deShooter(u); if(!sh0) continue; const K = deShotsOf(sh0);
           for(let i = 0; i < K && !e.dead && e.hp > 0 && u.status.deCover > 0; i++){
             const sh = deShooter(u); if(!sh) break;
             if(!fired){ let c = false; try { c = deShotDmg(sh, u.status.deCover, e).crit; } catch(x){} fired = {hero:u.id, K:0, crit:c, sg:u.status.deSafeguard || 0, n:u.status.deCover}; }
+            const b0 = u.block || 0;
             try { const p = deCoverShot(u, e, i === 0); if(p && p.catch) p.catch(() => {}); } catch(x){}
+            gain[u.id] = (gain[u.id] || 0) + Math.max(0, (u.block || 0) - b0); shots[u.id] = (shots[u.id] || 0) + 1;
             fired.K++;
           }
         }
-        if(fired){ const s2 = grab(); R.cover = {...diff(s1, s2), ...fired}; if(e.dead || e.hp <= 0) R.dead = 'cover'; }
+        if(fired){ const s2 = grab(); R.cover = {...diff(s1, s2), ...fired}; R.gain = gain; R.shots = shots; if(e.dead || e.hp <= 0) R.dead = 'cover'; }
       }
       if(R.trap.dmg || R.trap.blk || R.trap.aeg || R.cover || R.cancel || R.dead) out.set(e.id, R);
     }
@@ -117,6 +119,7 @@ function cvRunAll(){
 }
 function cvSim(){
   if(PREVIEW || S.phase !== 'hero' || !S.enemies || !alive().length) return new Map();
+  if(CVS.freeze) return CVS.map;                                       // waehrend der Safeguard-Vorschau (archer.js): gemerktes Ergebnis, keine Neuberechnung
   const sig = cvSig(); if(sig === CVS.sig) return CVS.map;
   const anyCover = heroList().some(h => h.status.deCover > 0 && !h.dead), anyTrap = alive().some(e => e.c3traps && e.c3traps.length);
   const out = new Map();
