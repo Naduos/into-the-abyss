@@ -191,6 +191,7 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
           else if(st === 'def') s.power = Math.max(0, (s.power || 0) - (T.power || 0));
           else if(sp === 'one') s.guard = Math.max(0, (s.guard || 0) - (T.guard || 0)); }
         if((v === 'F' || v === 'FU') && tc < koVCost(c.key, v === 'F' ? 'N' : 'U')) s.foilCost = true; else delete s.foilCost;
+        if(typeof gmvLate === 'function') gmvLate(c, s);            // 11.12.: Blood Pact/Opener/Gamble/Value-Zusatzwerte auf den Tabellenwerten (gem_vals.js)
       }
       if(d.punchCard){                                                   // Counter Punch: Upgrade je Kampfstil (Offensiv / Defensiv)
         const st = koStyleOfCard(c, d), up = !!c.upgraded, fo = isFoil(c), ref = _st.call(this, {...c, gems:(c.gems || []).filter(g => g.type === 'foilgem')});

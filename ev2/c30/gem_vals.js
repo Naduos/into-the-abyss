@@ -88,17 +88,25 @@ function gmvList(s){
 }
 const gmvNames = s => GMV_ORDER.filter(k => gmvKinds(s).includes(k)).map(k => GMV_NAME[k]);
 
+/* Huellen-Register: Edelstein-Prozente (Blood Pact, Opener, Gamble, Value-Zusatzwerte) laufen normal als stats()-Huelle. Knockout-Karten mit KOV-Tabelle (ko_new.js, laedt NACH allen Edelsteinen)
+   setzen ihre Werte am Ende aus der Tabelle neu: fuer diese Karten ueberspringen die Huellen und ko_new.js ruft gmvLate(c, s) nach dem Tabellenschritt auf (gleiche Reihenfolge). */
+const GMV_LATE = [];
+const gmvKo = c => { try { return !!(c && typeof KOV !== 'undefined' && KOV[c.key] && CARDS[c.key] && CARDS[c.key].spec === 'knockout'); } catch(e){ return false; } };
+function gmvHull(fn){ GMV_LATE.push(fn); const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
+    try { if(c && s && !c.rune && !gmvKo(c)){ const r = fn(c, s); if(r) s = r; } } catch(e){ console.error(e); }
+    return s; }; }
+function gmvLate(c, s){ for(const fn of GMV_LATE){ try { const r = fn(c, s); if(r) s = r; } catch(e){ console.error(e); } } return s; }
+
 /* ===== Value (Typ 'damage') und Protection bei Mehrfachwerten (11.12.) =====
    Hat die Karte neben dem Hauptwert weitere Schadens-/Block-/Heilwerte (z. B. "Deal 5 damage. If X: 3 more damage"), steigen ALLE um den Gem-Wert.
    Diese Huelle steht VOR Blood Pact/Opener/Gamble (Ladereihenfolge), die Basis ist die Fassung ohne Edelsteine aus derselben Stufe. Schaden: Einzeltreffer-Angriffe doppelt (Regel 13). */
-{ const _st = stats; stats = function(c){
-    const s = _st.apply(this, arguments);
+function gmvValueFn(c, s, base){
     try {
       if(!c || !s || c.rune || !c.gems || !c.gems.length) return s;
       let v = 0, p = 0;
       for(const g of c.gems){ if(!g || g.rune) continue; const f = g.fleeting ? 2 : 1; if(g.type === 'damage') v += g.tier * f; else if(g.type === 'protection') p += 2 * g.tier * f; }
       if(!v && !p) return s;
-      const b = _st.call(this, {...c, gems:[]});
+      const b = base();
       const add = (names, n) => { for(const f of names) if(Number.isInteger(b[f]) && b[f] > 0 && s[f] === b[f]) s[f] = b[f] + n;           // direkt auf stats() (planHeal ...)
         for(const o of ['ax', 'kx']){ if(!s[o] || !b[o]) continue; let k = null;
           for(const f of names) if(Number.isInteger(b[o][f]) && b[o][f] > 0 && s[o][f] === b[o][f]){ k = k || {...s[o]}; k[f] = b[o][f] + n; }
@@ -108,4 +116,6 @@ const gmvNames = s => GMV_ORDER.filter(k => gmvKinds(s).includes(k)).map(k => GM
       if(v || p) add(flat('block', GEM_FLEX.blk.fields.filter(f => f !== 'pbBlk')), v + p);
       if(v) add(flat('heal', C3_VAL_HEAL_AX), v);
     } catch(e){ console.error(e); }
-    return s; }; }
+    return s; }
+{ const _st0 = stats; stats = function(c){ const s = _st0.apply(this, arguments); return gmvKo(c) ? s : gmvValueFn(c, s, () => _st0.call(this, {...c, gems:[]})); }; }
+GMV_LATE.push((c, s) => gmvValueFn(c, s, () => stats({...c, gems:[]})));

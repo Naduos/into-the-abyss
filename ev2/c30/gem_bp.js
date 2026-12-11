@@ -1,9 +1,9 @@
 /* ===== Neue Edelsteine 09.12.: Blood Pact (ab Uncommon), Finale und Opener (ab Rare, siehe gem_finale.js / gem_opener.js) =====
    Gemeinsame Helfer (Praefix gm3): Prozentbonus auf Karten-Werte, Held zu einer Karte, Prismatic-Deckeffekt registrieren.
-   Blood Pact: Karte kostet 3 HP (s.selfDmg, Text "Lose 3 HP." kommt automatisch), dafuer Schaden/Heilung/Block/HoT/DoT +20 % (Uncommon) bis +40 % (Prismatic), je Stufe +5 %.
+   Blood Pact: Karte kostet 5 HP (s.selfDmg, Text "Lose 5 HP." kommt automatisch), dafuer Schaden/Heilung/Block/HoT/DoT +20 % (Uncommon) bis +40 % (Prismatic), je Stufe +5 %.
    Prismatic-Deckeffekt: jede ausgespielte Karte kostet 1 HP pro Kopie, Karteneffekte (Schaden, Block, Heilung) +10 % pro Kopie (max. 3 Kopien, prismdeck.js).
    Prozent runden je Wert auf ganze Zahlen, mindestens +1; mehrere Quellen addieren ihre Prozente und runden einmal. */
-const GM3_BP_HP = 3;   // 09.12. (Nutzer): 3 statt 5 HP
+const GM3_BP_HP = 5;   // 11.12. (Nutzer): 5 HP (vorher 3, davor 5)
 const gm3BpPct = t => 20 + 5 * (t - 2);                                       // Uncommon 20 ... Prismatic 40 (Nutzer 09.12.: Grundwert +20 %)
 /* Celestial-Wrath-Text (celtxt.js) liefert stats() mit +50 % hochgerechnet (s._celRaw = Rohwerte). Edelstein-Prozente muessen VOR der +50 % wirken (wie im echten Treffer): auf die Rohwerte anwenden, dann neu hochrechnen. */
 function gm3Raw(s, fn){
@@ -73,16 +73,16 @@ function gm3HasBH(c){ try { return gmvHas(stats({...c, gems:[]})); } catch(e){ r
 try { if(typeof PUNCH_DEAD_GEMS !== 'undefined') PUNCH_DEAD_GEMS.bloodpactgem = 'Never played: nothing to boost'; } catch(e){}
 
 /* Wirkung in stats(): Selbstschaden + Prozent; Prismatic-Deckeffekt: +10 % pro Kopie auf Schaden, Block, Heilung jeder Karte des Helden */
-{ const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
-    try { if(c && s && !c.rune){
+gmvHull((c, s) => {
+    { { if(c && s && !c.rune){
       s = gm3Raw(s, s => {
       let pct = 0;
       for(const g of gm3Gems(c, 'bloodpactgem')){ pct += gm3BpPct(g.tier); s.selfDmg = (s.selfDmg || 0) + GM3_BP_HP; }
       if(pct) gmvBoost(s, pct);   // 11.12.: alle Werte (Schaden, Block, Heilung, HoT/DoT, Buff-/Debuff-Stapel, Ziehen, Energie)
       if(gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdbloodpactgem)){
-        const h = gm3Hero(c), n = gm3Deck(h, 'bloodpactgem'); if(n) gm3Boost(s, 10 * n, true); } });
-    } } catch(e){ console.error(e); }
-    return s; }; }
+        const h = gm3Hero(c), n = gm3Deck(h, 'bloodpactgem'); if(n) gmvBoost(s, 10 * n); } });
+    } } }
+    return s; });
 
 /* Deckeffekt: jede ausgespielte Karte kostet 1 HP pro Kopie */
 gm3Pd('bloodpactgem', 'Blood Pact', n => `Whenever you play a card, lose ${n} HP. Card effects +${10 * n}%`);
@@ -129,7 +129,7 @@ gm3Pd('bloodpactgem', 'Blood Pact', n => `Whenever you play a card, lose ${n} HP
       else if(shown && fix > 0) el.dataset.tip = `You lose ${el.textContent.replace(/\D/g, '')} HP (card cost, Thorns)`; }); } catch(e){} }; }
 
 /* Hover-Begriff + Glossar (Regel 7), wie Gamble */
-GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 3 HP, in return its all values on the card (damage, Block, Heal, Heal over Time, DoT, buff and debuff stacks, card draw, Energy) are increased: Uncommon +20%, Rare +25%, Epic +30%, Legendary +35%, Prismatic +40%.']);
+GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 5 HP, in return all values on the card (damage, Block, Heal, Heal over Time, DoT, buff and debuff stacks, card draw, Energy) are increased: Uncommon +20%, Rare +25%, Epic +30%, Legendary +35%, Prismatic +40%.']);
 try { KW_TERMS['Blood Pact'] = ['Blood Pact']; KW_SCAN = null; } catch(e){}
 { const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
     try { if(c && gm3Gems(c, 'bloodpactgem').length){ const g = GLOSS_STATUS.find(x => x[1] === 'Blood Pact'); if(g && !r.some(x => x && x[1] === 'Blood Pact')) r.unshift(g); } } catch(e){}

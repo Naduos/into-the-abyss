@@ -34,8 +34,8 @@ function gamApply(s, f){
   Object.assign(s, m); if(bs) s.backstab = bs;
   if(s.dmgMax && s.dmgMin > s.dmgMax) s.dmgMin = s.dmgMax;
 }
-{ const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
-    try { if(c && c.gems && s){ const b = gamBand(c); if(b){
+gmvHull((c, s) => {
+    { { if(c && c.gems && s){ const b = gamBand(c); if(b){
       let f = null;
       if(GAM.disp && GAM.obj === c) f = (GAM.disp === 'lo' ? b[0] : b[1]) / 100;
       else if(GAM.playId != null && c.id === GAM.playId) f = GAM.f;
@@ -43,8 +43,8 @@ function gamApply(s, f){
         const raw = {...s._celRaw}; gamApply(raw, f); s = celTxtScale(raw); }
       else if(f != null) gamApply(s, f);
       s.gamRng = b;
-    } } } catch(e){ console.error(e); }
-    return s; }; }
+    } } } }
+    return s; });
 
 /* Wurf beim Ausspielen (ein Wurf je Ausspielen) */
 { const _pc = playCardInner; playCardInner = async function(h, i, target){

@@ -18,17 +18,17 @@ function gm3IsFirst(c, h){
   if(h._opId === c.id) return true;
   return S.phase === 'hero' && (h.cardsTurn || 0) === 0 && (h.hand || []).some(x => x.id === c.id);
 }
-{ const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
-    try { if(c && s && !c.rune){
+gmvHull((c, s) => {
+    { { if(c && s && !c.rune){
       const og = gm3Gems(c, 'openergem'), anyDeck = gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdopenergem);
       if(og.length || anyDeck){
         const h = gm3Hero(c);
         if(h && gm3IsFirst(c, h)){
           const gp = og.reduce((t, g) => t + gm3OpPct(g.tier), 0), dp = 10 * gm3Deck(h, 'openergem');
-          s = gm3Raw(s, s => { const had = gmvHas(s); if(gp) gmvBoost(s, gp); if(dp) gm3Boost(s, dp, true); if(og.length && !had) s.draw = (s.draw || 0) + og.length; });   // keine Werte: Karte(n) ziehen
+          s = gm3Raw(s, s => { const had = gmvHas(s); if(gp) gmvBoost(s, gp); if(dp) gmvBoost(s, dp); if(og.length && !had) s.draw = (s.draw || 0) + og.length; });   // keine Werte: Karte(n) ziehen
         }
-      } } } catch(e){ console.error(e); }
-    return s; }; }
+      } } } }
+    return s; });
 /* erste Karte merken, damit spaetere stats()-Aufrufe waehrend des Ausspielens dasselbe Ergebnis liefern */
 { const _pc = playCardInner; playCardInner = async function(h, i, target){
     const c = h && h.hand ? h.hand[i] : null, mark = c && (h.cardsTurn || 0) === 0;
