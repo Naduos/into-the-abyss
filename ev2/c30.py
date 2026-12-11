@@ -78,6 +78,8 @@ _files += ['gem_exec.js']   # 09.12.: Execution-Edelstein (Nightblade) Epic Assa
 _files += ['gem_encore.js']   # 09.12.: Encore-Edelstein Epic 4 / Legendary 3 / Prismatic 2 + Prismatic-Deckeffekt (2 Cheer extra zu Kampfbeginn); nach gem_overture.js (gmPdIc)
 _files += ['gem_spirit.js']   # 09.12.: Spirit-Edelstein Epic 1 / Legendary 2 / Prismatic 3 Spirit-Karten + Prismatic-Deckeffekt (Runde 1 extra Spirit-Karte); nach gem_overture.js (gmPdIc)
 _files += ['gem_halo.js', 'gem_plunder.js', 'gem_sfdel.js']   # 09.12.: Halo Epic/Legendary/Prismatic + Deckeffekt, Plunder Legendary/Prismatic + Deckeffekt, Soulforger-Gems (Kinship, Masterwork) entfernt + Altspielstand-Ersatz; nach gem_overture.js (gm3/gmPdIc)
+_files += ['gem_icons_1211.js', 'gem_status.js', 'gem_flurry.js']   # 11.12.: Status-Gems Bolster/Malice/Resonance + Flurry (+ Prismatic-Deckeffekte, Symbole); nach gem_overture.js (gmCol), gem_icons_1209.js (GI9_*)
+_files.insert(_files.index('gem_bp.js'), 'gem_status_fx.js')   # 11.12.: Status-%-Gems wirken VOR Blood Pact/Opener/Gamble (Reihenfolge: Flat-Gems -> Status-% -> Opener/BP/Gamble), Katalog + stats()-Huelle
 _files += ['gemart.js']   # 09.12.: Gem-Bildeffekte (Grafiker): jeder Gem-Typ eigenes Motiv im freien Rand des Kartenbilds, feste Zonen je Reihenfolge, ersetzt ART_FX
 _files += ['cardback.js']   # 09.12.: Kartenruecken (CARD_BACKS, cardBackEl, Stapel/Ziehen/Mischen/verdeckte Elite-Belohnung), Schalter CARDBACK_ON (Standard aus)
 _files += ['foecleanse.js']   # 10.12.: Gegner-Markierungen mit Cleansable-Tooltip (Bloodroot, Quarry, Prey) von allen Cleanse-Wegen ganz entfernen
@@ -93,6 +95,7 @@ _js += '\n' + open(_D + 'easystart.js').read()   # Leichterer Einstieg: Kampf 1 
 _js += '\n' + open(_D + 'rune_fx.js').read()   # Rift: Runen-Animationen (Rune einsetzen, Gem-Auswurf), 03.12.
 _js += '\n' + open(_D + 'runefuse.js').read()   # 06.12.: Runen-Fusion (5 gleiche Seltenheit -> 1 naechste) im Gem-Bildschirm
 _js += '\n' + open(_D + 'ko_new.js').read()   # 07.12.: Knockout Champion Umbau (Ring Entrance, Kampfstile, 15 neue Karten; Quelle tools/knockout_rework.md)
+_js += '\n' + open(_D + 'gem_status_ko.js').read()   # 11.12.: Status-Gems auf Knockout-Karten (Might/Guard aus der KOV-Tabelle)
 _js += '\n' + open(_D + 'difficulty.js').read()   # 07.12.: Schwierigkeitswahl in der Heldenwahl (UI)
 _js += '\n' + open(_D + 'easydiff.js').read()   # 07.12.: Easy wirksam (-20 % Gegner HP/Schaden, Lagerfeuer 40 %, freier Neuwurf)
 _js += '\n' + open(_D + 'hardmode.js').read()   # 07.12.: Hard wirksam (+5 % HP/Schaden, Zusatzstaerken, Passive, Elite-/Boss-Zahlen, Intent-Zusaetze, Score-Faktor)

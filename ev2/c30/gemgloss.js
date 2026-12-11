@@ -25,6 +25,7 @@ setInterval(ggScan, 1500);
 const GG_THEMES = [
   ['Damage and value', ['damage', 'lightning', 'radius', 'cuts']],
   ['Debuffs', ['poison', 'burn', 'ice']],
+  ['Status stacks and hits', ['bolstergem', 'malicegem', 'resonancegem', 'flurrygem']],
   ['Defense and healing', ['protection', 'bulwarkgem', 'wardinggem', 'secondwindgem', 'stoneskingem', 'vampire']],
   ['Risk and timing', ['bloodpactgem', 'gamblegem', 'openergem', 'finalegem']],
   ['Cards and energy', ['knowledge', 'energy', 'infinite', 'haste', 'retaingem', 'foilgem', 'overturegem', 'echogem']],
