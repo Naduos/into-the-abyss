@@ -5815,7 +5815,7 @@ const t = g.tier, f = g.fleeting ? FLEET_MULT : 1;
 if(g.fleeting) s.exhaust = true;
 switch(g.type){
 case 'poison': if(!d.dmg && !d.dmgMin && !s.poison && !(d.ax && d.ax.needT) && gemFlexHas(s, 'pois')){ gemFlexAdd(s, 'pois', t*f); break; } s.poison += t*f; break;
-case 'damage': if(!s.dmg && !d.dmg && !d.dmgMin && !s.dmgMax && !d.blockStrike && !(d.ax && (d.ax.cata || d.ax.efuse))){ gemFlexAdd(s, 'dmg', t*f); break; } s.dmg += t*f; if(s.dmgMax) s.dmgMax += 2*t*f; if(s.backstab) s.backstab = s.backstab.map(v => v + t*f); break;
+case 'damage': if(!s.dmg && !d.dmg && !d.dmgMin && !s.dmgMax && !d.blockStrike && !(d.ax && (d.ax.cata || d.ax.efuse))){ gemFlexAdd(s, 'dmg', t*f); break; } s.dmg += t*f; if(s.dmgMax){ s.dmgMin += t*f; s.dmgMax += t*f; } if(s.backstab) s.backstab = s.backstab.map(v => v + t*f); break;
 case 'lightning': s.bonusRange += (2*t - 1)*f; break;
 default: if(GEM_TYPES[g.type] && GEM_TYPES[g.type].spec) applySpecGem(s, g.type, t, f); break;
 case 'protection': if(!s.block && !s.blockAll && !d.dmg && !d.dmgMin && !d.blockStrike && gemFlexHas(s, 'blk')){ gemFlexAdd(s, 'blk', 2*t*f); break; } if(!s.block && s.blockAll) s.blockAll += 2*t*f; else s.block += 2*t*f; break;
@@ -6024,9 +6024,9 @@ if(x.spend) L.push(`Spend ${nl(x.spend, b('spend'))} Gold.`);
 if(x.spendUpTo) L.push(`Spend up to <b>${x.spendUpTo}</b> Gold: <b>+1</b> hit for every <b>${x.hitsPer}</b> Gold spent.`);
 if(x.toBack && !s.dmg) L.push('Targets the last enemy.');
 if(x.sapproach){ L.push(cnd(cndOn('invis'), 'If you are Invisible: draw <b>2</b> cards.')); L.push(cnd(cndOn('notInvis'), 'Otherwise: become Invisible.')); }
-if(x.rhythm){ L.push(cnd(cndOn('cards', 3), 'If you played <b>3+</b> cards this turn: gain <b>2</b> Energy, Invisible, Follow up.')); L.push(cnd(cndOn('cardsLess', 3), 'Else: draw <b>2</b> cards.')); }
+if(x.rhythm){ L.push(cnd(cndOn('cards', 3), `If you played <b>3+</b> cards this turn: gain <b>${x.rhythmE || 2}</b> Energy, Invisible, Follow up.`)); L.push(cnd(cndOn('cardsLess', 3), `Else: draw <b>${x.rhythmD || 2}</b> cards.`)); }
 if(x.manaIfN) L.push(cnd(cndOn('cards', x.manaIfN), `If you played <b>${x.manaIfN}+</b> cards this turn: gain <b>${x.manaIfE || 1}</b> Energy.`));
-if(x.danceDiv) L.push(`Gain <b>1</b> Energy for every ${nl(x.danceDiv, b('danceDiv'))} cards you played this turn (max 3).`);
+if(x.danceDiv) L.push(`Gain <b>${x.danceE || 1}</b> Energy for every ${nl(x.danceDiv, b('danceDiv'))} cards you played this turn (max 3).`);
 if(x.g50Block){ L.push(cnd(cndOn('goldMid'), `If you have 100+ Gold: ${n(x.g50Block, b('g50Block'))} more Block.`)); L.push(cnd(cndOn('gold', 300), `If you have 300+ Gold: ${n(x.g150Block, b('g150Block'))} more Block instead.`)); }
 if(x.g50Energy) L.push(cnd(cndOn('gold', 100), `If you have 100+ Gold: gain <b>${x.g50Energy}</b> Energy.`));
 if(x.g150Draw) L.push(cnd(cndOn('gold', 300), `If you have 300+ Gold: also draw <b>${x.g150Draw}</b> card.`));
@@ -19255,8 +19255,8 @@ if(AX.rich === 2 && x.g150Draw) s.draw = (s.draw || 0) + x.g150Draw;
 if(d.type === 'attack' && h.status.fade){ delete h.status.fade; S.anyFade = heroList().some(o => o.status.fade); updateUnit(h); }
 if(x.sapproach){ if(AX.invisStart) s.draw = (s.draw || 0) + 2; else s.invis = true; }
 if(x.manaIfN && AX.prior >= x.manaIfN) s.energy = (s.energy || 0) + (x.manaIfE || 1);
-if(x.rhythm){ if(AX.prior >= 3){ s.energy = (s.energy || 0) + 2; s.invis = true; } else s.draw = (s.draw || 0) + 2; }
-if(x.danceDiv){ const e = Math.min(3, Math.floor(AX.prior / x.danceDiv)); if(e) s.energy = (s.energy || 0) + e; }
+if(x.rhythm){ if(AX.prior >= 3){ s.energy = (s.energy || 0) + (x.rhythmE || 2); s.invis = true; } else s.draw = (s.draw || 0) + (x.rhythmD || 2); }
+if(x.danceDiv){ const e = Math.min(3, Math.floor(AX.prior / x.danceDiv)); if(e) s.energy = (s.energy || 0) + e * (x.danceE || 1); }
 if(x.drawIfMana && (h.manaTurn || 0) > 0) s.draw = (s.draw || 0) + x.drawIfMana;
 return AX;
 }
@@ -28259,14 +28259,14 @@ sgnamedrop: {name:'Name Drop', rarity:'common', cost:1, type:'skill', draw:1, ax
 sgshoutout: {name:'Shout-Out', rarity:'common', cost:1, type:'skill', allyTarget:true, ax:{sgPowerOther:2}, up:{ax:{sgPowerOther:1}}, upText:'3 Might', txt:(s, x, b) => [`Another hero gains ${SGV(x.sgPowerOther, b('sgPowerOther'))} Might.`]},
 sgcrowdwork: {name:'Crowd Work', rarity:'common', cost:0, type:'skill', choose:true, allyTarget:true, draw:1, ax:{sgChoose:1, sgHCheer:1, sgDBoo:1}, up:{ax:{sgHCheer:1, sgDBoo:1}}, upText:'2 Cheer / 2 Boo',
 txtPre:(s, x, b) => sgChooseTxt(`gain ${SGV(x.sgHCheer, b('sgHCheer'))} Cheer.`, `gain ${SGV(x.sgDBoo, b('sgDBoo'))} Boo.`)},
-sgheckle: {name:'Heckle', rarity:'common', cost:2, type:'skill', ax:{sgWeakAll:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Apply 1 Weak to ALL enemies.']},
+sgheckle: {name:'Heckle', rarity:'common', cost:2, type:'skill', ax:{sgWeakAll:1}, up:{cost:-1}, upText:'Costs 1', txt:(s, x, b) => [`Apply ${SGV(x.sgWeakAll, b('sgWeakAll'))} Weak to ALL enemies.`]},
 sgbounce: {name:'Bounce', rarity:'common', cost:1, type:'block', selfOnly:true, block:3, ax:{sgBlockPerCheer:1}, up:{block:2}, upText:'5 Block', txt:() => ['+1 Block for every 2 Cheer.']},
 sgdoubletime: {name:'Double Time', rarity:'uncommon', cost:1, type:'skill', ax:{sgDoubleTime:1}, up:{cost:-1}, upText:'Costs 0', txt:() => ['Your next Choose card this turn does both sides.']},
 sgadlib: {name:'Ad-Lib', rarity:'uncommon', cost:1, type:'attack', dmg:3, hits:2, ax:{sgAdLib:1}, up:{dmg:1}, upText:'4 damage twice', txt:() => ['Gain 1 Boo for each hit on a debuffed enemy.']},
 sgcallresp: {name:'Call and Response', rarity:'uncommon', cost:2, type:'skill', ax:{sgPowerAll:1, sgMarkAll:5}, up:{ax:{sgPowerAll:1, sgMarkAll:3}}, upText:'2 Might, 8 Mark',
 txt:(s, x, b) => [`ALL heroes gain ${SGV(x.sgPowerAll, b('sgPowerAll'))} Might.`, `Apply ${SGV(x.sgMarkAll, b('sgMarkAll'))} Mark to ALL enemies.`]},
 sgroast: {name:'Roast', rarity:'uncommon', cost:2, type:'skill', choose:true, allyTarget:true, ax:{sgChoose:1, sgHGuardAll:1, sgHBlockAll:3, sgDWeak:2, sgDVuln:2}, up:{ax:{sgHBlockAll:2, sgDWeak:1, sgDVuln:1}}, upText:'5 Block / 3 Weak, 3 Vulnerable',
-txt:(s, x, b) => sgChooseTxt(`ALL heroes gain 1 Guard and ${SGV(x.sgHBlockAll, b('sgHBlockAll'))} Block.`, `apply ${SGV(x.sgDWeak, b('sgDWeak'))} Weak and ${SGV(x.sgDVuln, b('sgDVuln'))} Vulnerable.`)},
+txt:(s, x, b) => sgChooseTxt(`ALL heroes gain ${SGV(x.sgHGuardAll, b('sgHGuardAll'))} Guard and ${SGV(x.sgHBlockAll, b('sgHBlockAll'))} Block.`, `apply ${SGV(x.sgDWeak, b('sgDWeak'))} Weak and ${SGV(x.sgDVuln, b('sgDVuln'))} Vulnerable.`)},
 sgbeef: {name:'Beef', rarity:'uncommon', cost:1, type:'skill', ax:{needT:1, sgBeef:1}, up:{ax:{sgBeef:1}}, upText:'2 Vulnerable', txt:(s, x, b) => [`Apply ${SGV(x.sgBeef, b('sgBeef'))} Vulnerable. Until its next turn, its single-target attacks hit your front hero.`]},
 sgfreestyle: {name:'Freestyle', rarity:'uncommon', cost:1, type:'skill', draw:2, ax:{sgFreestyle:1}, up:{draw:1}, upText:'Draw 3', txt:() => [SGC(sgLive() && CND_CTX.h.sg && CND_CTX.h.sg.cheer === CND_CTX.h.sg.boo, 'If your Cheer and Boo are equal: gain 1 Energy.')]},
 sgdisstrack: {name:'Diss Track', rarity:'rare', cost:2, type:'skill', ax:{needT:1, sgDissTrack:1}, up:{ax:{sgDissTrack:1}}, upText:'Also double its Mark', txt:(s, x) => [`Double the Weak and Vulnerable${x.sgDissTrack > 1 ? ' <b class="up">and Mark</b>' : ''} on the enemy.`]},
@@ -28318,7 +28318,7 @@ sgcharttopper:{name:'Chart Topper', rarity:'epic', cost:3, type:'buff', buff:{ke
 sggrandfinale:{name:'Grand Finale', rarity:'epic', cost:3, type:'attack', dmg:0, ax:{needT:1, sgGrand:3}, up:{ax:{sgGrand:1}}, upText:'4 per Cheer', txt:(s, x, b) => [`Spend all Cheer: deal ${SGV(x.sgGrand, b('sgGrand'))} damage per Cheer.`]},
 sgencenc: {name:'Encore, Encore!', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{sgEncAll:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Return all Encore cards from your discard pile to your hand. They cost 0 this turn.']},
 sgprismatic: {name:'Prismatic Stage', rarity:'epic', cost:3, type:'buff', buff:{key:'sgPrism', n:1}, buffText:'The Spotlight can be on 1 more hero. It also goes onto random extra heroes.', up:{cost:-1}, upText:'Costs 2'},
-sgblinding: {name:'Blinding Lights', rarity:'epic', cost:2, type:'skill', ax:{sgWeakAll:2, sgBlind:6}, up:{ax:{sgBlind:3}}, upText:'9 damage', txt:(s, x, b) => ['Apply 2 Weak to ALL enemies.', `Enemies that hit the Spotlight hero this round take ${SGV(x.sgBlind, b('sgBlind'))} damage.`]},
+sgblinding: {name:'Blinding Lights', rarity:'epic', cost:2, type:'skill', ax:{sgWeakAll:2, sgBlind:6}, up:{ax:{sgBlind:3}}, upText:'9 damage', txt:(s, x, b) => [`Apply ${SGV(x.sgWeakAll, b('sgWeakAll'))} Weak to ALL enemies.`, `Enemies that hit the Spotlight hero this round take ${SGV(x.sgBlind, b('sgBlind'))} damage.`]},
 sgsuperstar: {name:'Superstar', rarity:'legendary', cost:4, type:'buff', buff:{key:'sgSuperstar', n:1}, buffText:'Encore costs 1 less Cheer. Whenever you Encore, draw 1.', up:{cost:-1}, upText:'Costs 3'},
 sgonemore: {name:'One More Time', rarity:'legendary', cost:2, type:'skill', exhaust:true, ax:{sgOMT:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Play every card you played this turn again for free. All targets are random.']},
 sglegends: {name:'Legends Never Die', rarity:'legendary', cost:3, type:'buff', buff:{key:'sgLegends', n:1}, buffText:'The first time you would die: survive with 1 HP instead, fill your Cheer to max and take the Spotlight.', buffTextUp:'The first time you would die: survive with 1 HP instead, fill your Cheer to max, take the Spotlight <b class="up">and gain 15 Block</b>.', up:{buffN:1}, upText:'Also 15 Block'},
@@ -31227,7 +31227,7 @@ if(_ok(c, g)) return true;
 return !!(g && c && (C3_CARRY_GEMS.includes(g.type) || g.type === 'damage') && c3IsDirect(c.key));
 }; }
 
-GEM_FLEX.dmg.fields.push('contract', 'fullPow', 'hymn', 'promise', 'rebirth', 'hotPow', 'bened', 'feastPer', 'focus', 'lo50Next');
+GEM_FLEX.dmg.fields.push('contract', 'fullPow', 'hymn', 'promise', 'rebirth', 'hotPow', 'feastPer', 'focus', 'lo50Next');
 const C3_FLEX_CARD = {};
 { const _st4 = stats; stats = function(c){
 const s = _st4.apply(this, arguments);
@@ -33194,6 +33194,12 @@ return true;
 }
 
 
+
+function c3GemSweep(){
+try { for(const h of heroList()){ for(const c of h.deck || []){ if(!c.gems || !c.gems.length) continue;
+for(const g of c.gems.slice()){ if(g.type !== 'damage') continue; let r = ''; try { r = canSocket(c, g); } catch(e){}
+if(/^No Damage, Block or Heal/.test(r || '')){ c.gems = c.gems.filter(x => x !== g); h.gems.push(g); alog('gem returned to bag: Value on ' + (cardD(c) && cardD(c).name)); } } } } } catch(e){}
+}
 async function c3ResumeSnap(sv){
 const K = c3SlotKey(), raw = localStorage.getItem(K);
 alog(`continue start (slot ${C3SV.slot}): room ${sv.room}, room snapshot (room ${sv.snap.room}) + ${sv.acts.length} actions, save version ${sv.label || '?'}`);
@@ -33212,7 +33218,8 @@ let ok = false, why = '', stage = 'snapshot';
 const setLog = () => { NET.log = []; if(full) full.forEach((a, i) => { NET.log[i + 1] = a; }); else NET.log[1] = sv.start; NET.seq = sv.base; NET.runStart = 1; };
 FASTFWD = true;
 try {
-if(!c3SnapApply(sv.snap) && !c3SaveOlder(sv)) why = 'room snapshot differs';
+const _snapOk = c3SnapApply(sv.snap); c3GemSweep();
+if(!_snapOk && !c3SaveOlder(sv)) why = 'room snapshot differs';
 else {
 setLog(); stage = 'rest';
 for(const a of sv.acts){ logAct(a); Q.push(a); }
@@ -34538,8 +34545,20 @@ var CEL_PREV = null;
 const celCmb = () => inCombat() || !!CEL_PREV;
 const celHeroOf = c => CEL_PREV ? CEL_PREV.h : heroOfCard(c);
 const celMageOf = c => CEL_PREV ? CEL_PREV.h : m2Mage(c);
+
+
+{ const _sh0 = m2StatsHook; m2StatsHook = function(c, s, d){
+const r = _sh0.apply(this, arguments);
+try { const h = CEL_PREV && CEL_PREV.h;
+if(h && !inCombat() && d.char === 'mage' && d.cel && h.m2 && h.m2.wrath && h.spec === 'celestial' && !s.wrathConv){
+if(s.heal){ s.dmg = (s.dmg || 0) + s.heal; s.heal = 0; s.wrathConv = true; }
+if(s.healAll){ s.dmg = (s.dmg || 0) + s.healAll; s.aoe = true; s.healAll = 0; s.wrathConv = true; }
+if(s.ax && (s.ax.hot || s.ax.hotPct)){ s.wrathConv = true; s.ax = {...s.ax, needT:1}; } } } catch(e){}
+return r; }; }
 const celWrathOn = h => !!(h && h.hero && h.spec === 'celestial' && m2Wrath(h) && !h.dead);
-const celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? Math.round(v * CEL_WRATH_MUL) : v;
+
+var CEL_BON = 0;
+const celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? (CEL_BON > 0 && v > CEL_BON ? Math.round((v - CEL_BON) * CEL_WRATH_MUL) + Math.round(CEL_BON * CEL_WRATH_MUL) : Math.round(v * CEL_WRATH_MUL)) : v;
 const celBBNow = q => q.pct * (1 + Math.floor(q.ticks / 2));
 SVG.benedBurnIcon = `<svg width="18" height="18" viewBox="0 0 54 54">${MA.halo('#ffd24a', false, 17)}${MA.flame(27, 34, 1.05, '#fff3c0', '#ffffff')}</svg>`;
 STATUS.benedBurn = {icon:'benedBurnIcon', show:n => n + '%', tip:(n, u) => { const q = u.m2bb || {pct:n, ticks:0}; return `Benediction Burn: takes ${n}% of its max HP at the start of its turn (Radiant Burn), and the percentage grows by ${q.pct}% every 2nd turn. Lasts until the end of the fight.`; }};
@@ -34596,16 +34615,17 @@ return out; }; }
 if(key === 'tFull'){ const x = CND_CTX; if(!x || !x.live) return false; return cndTargets().some(e => e.hp >= e.maxHp); }
 return _co.apply(this, arguments); }; }
 { const _pre = m2Pre; m2Pre = function(h, c, s, d, target, recipient){
-const MX = _pre.apply(this, arguments);
+const MX = _pre.apply(this, arguments); CEL_BON = 0;
 try { if(d.cel && s.wrathConv && s.dmg > 0){
-const x = s.ax || {}, t = target && !target.hero ? target : null, M = h.m2;
-if(x.lowBonus && t && t.hp < t.maxHp / 2) s.dmg += x.lowBonus;
-if(x.fullPow && t && t.hp >= t.maxHp) s.dmg += x.fullPow;
-if(x.convBonus && M && M.heals > 0) s.dmg += x.convBonus;
+const x = s.ax || {}, t = target && !target.hero ? target : null, M = h.m2; let bon = 0;
+if(x.lowBonus && t && t.hp < t.maxHp / 2) { s.dmg += x.lowBonus; bon = x.lowBonus; }
+if(x.fullPow && t && t.hp >= t.maxHp) { s.dmg += x.fullPow; bon = x.fullPow; }
+if(x.convBonus && M && M.heals > 0) { s.dmg += x.convBonus; bon = x.convBonus; }
+CEL_BON = bon;
 } } catch(e){}
 return MX; }; }
 { const _mp2 = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
-const r = await _mp2.apply(this, arguments);
+let r; try { r = await _mp2.apply(this, arguments); } finally { CEL_BON = 0; }
 try { const x = s.ax || {}; if(x.rebirth && s.wrathConv && target && !target.hero && (target.dead || target.hp <= 0) && !h.dead) applyStatus(h, 'strength', x.rebirth); } catch(e){}
 return r; }; }
 { const _t = (k, f) => { const o = CARDS[k].txt; CARDS[k].txt = function(s, x, b){ return s.wrathConv ? f(s, x, b) : o.apply(this, arguments); }; };
@@ -34627,6 +34647,36 @@ add('Radiant Burn'); return r; }; }
 
 
 { const _pl = CARDS.c3_patientlight.c3txt; CARDS.c3_patientlight.c3txt = function(s, x, b){ const r = _pl.apply(this, arguments); return s.wrathConv ? r.map(t => t.replace('heal per turn retained', 'damage per turn retained')) : r; }; }
+
+
+
+
+
+const CEL_GD = ['poison', 'burn', 'ice'];
+{ const _st = stats; stats = function(c){
+const s = _st.apply(this, arguments);
+try { if(!s || !c || !c.gems || !c.gems.some(g => CEL_GD.includes(g.type))) return s;
+const d = cardD(c); if(!d || d.char !== 'mage' || d.spec !== 'celestial') return s;
+const x = s.ax || {}, healy = !!(s.heal || s.healAll || x.hot || x.hotPct || x.bened || x.hymn || x.regrow || x.constel);
+if(!healy || s.dmg || s.dmgMax) return s;
+if(s.wrathConv){
+const cr = s.carry; if(cr && (cr.poison || cr.burn || cr.ice)){
+for(const k of CEL_GD) if(cr[k]) s[k] = (s[k] || 0) + cr[k];
+const r = {...cr}; for(const k of CEL_GD) delete r[k]; s.carry = Object.values(r).some(v => v) ? r : null; }
+return s; }
+const base = _st.call(this, {...c, gems:c.gems.filter(g => !CEL_GD.includes(g.type))}), W = {};
+for(const k of CEL_GD){ const v = s.carry && s.carry[k] ? s.carry[k] : Math.max(0, (s[k] || 0) - (base[k] || 0));
+if(v > 0) W[k] = v; if(!(s.carry && s.carry[k])) s[k] = base[k] || 0; }
+if(Object.keys(W).length) s.celWr = W; } catch(e){}
+return s; }; }
+{ const _dp = m2DescPost; m2DescPost = function(c, s, d, L){
+_dp.apply(this, arguments);
+try { const W = s && !s.wrathConv && s.celWr; if(!W) return;
+const nm = {poison:'Poison', burn:'Burn', ice:'Ice'}, tg = (s.healAll || (s.ax && s.ax.healAll)) ? ' to ALL enemies' : '';
+L.push(cnd(cndOn('wrath'), `In Wrath: ${CEL_GD.filter(k => W[k]).map(k => `<b>${W[k]}</b> ${nm[k]}`).join(' and ')}${tg}.`)); } catch(e){}
+}; }
+
+{ const _cl = c3CarryLine; c3CarryLine = function(s){ const r = _cl.apply(this, arguments); return s && s.celWr && typeof r === 'string' ? r.replace(/Attacks it boosts also (apply [^.]*?) per hit/, 'Boosted hits $1') : r; }; }
 
 
 document.addEventListener('click', ev => {
@@ -35324,7 +35374,7 @@ const x = o.ax;
 if(x){ const y = {...x};
 if(y.wrathDmg > 0) y.wrathDmg = celAdd(b, y.wrathDmg);
 if(o.wrathConv){
-for(const k of ['lowBonus', 'fullPow', 'convBonus']) if(y[k] > 0) y[k] = celAdd(b, y[k]);
+for(const k of ['lowBonus', 'fullPow', 'convBonus']) if(y[k] > 0) y[k] = celR(y[k]);
 if(y.hot > 0) y.hot = celR(y.hot);
 if(y.c3n > 0) y.c3n = celR(y.c3n);
 if(y.c3q > 0) y.c3q = celR(y.c3q);
@@ -38598,8 +38648,10 @@ if(g.type === 'swiggem' && s0.hitsMax > 0) return 'Random number of hits'; } cat
 return r; }; }
 
 function c3BuffUpText(c, s, d){
-try { if((c.gems || []).length){ const s0 = stats({...c, gems:[]});
-if(s0.buff && s0.buff.n !== s.buff.n) return buffNumRep(d.buffTextUp, s0.buff.n, `<b class="up">${s.buff.n}</b>`).replace('extra card at', s.buff.n > 1 ? 'extra cards at' : 'extra card at'); } } catch(e){}
+const rep = n => `<b class="up">${n}</b>`, ex = t => t.replace('extra card at', s.buff.n > 1 ? 'extra cards at' : 'extra card at');
+try { if(!c.upgraded) return ex(buffNumRep(d.buffText, d.buff.n, rep(s.buff.n)));
+if((c.gems || []).length){ const s0 = stats({...c, gems:[]});
+if(s0.buff && s0.buff.n !== s.buff.n) return ex(buffNumRep(d.buffTextUp, s0.buff.n, rep(s.buff.n))); } } catch(e){}
 return d.buffTextUp;
 }
 
@@ -38771,11 +38823,18 @@ const bw = 150, bh = pv.offsetHeight || 240, sc = (v, lo, hi) => Math.max(lo, Ma
 const cr = {l:(r.left - sr.left) / k, r:(r.right - sr.left) / k, t:(r.top - sr.top) / k};
 const occ = []; for(const id of ['kwPanel', 'kwPrev', 'kwCor']){ const b = document.getElementById(id);
 if(b && b.style.display !== 'none' && b.offsetWidth){ const l = parseFloat(b.style.left) || 0, t = parseFloat(b.style.top) || 0; occ.push({l, t, r:l + b.offsetWidth, b:t + b.offsetHeight}); } }
-const top = sc(cr.t - 30, 4, 720 - bh - 4), cb = {l:cr.l, r:cr.r, t:cr.t, b:cr.t + 400};
-const hit = (x, o) => x < o.r + 6 && x + bw > o.l - 6 && top < o.b + 6 && top + bh > o.t - 6;
-const rights = occ.map(o => o.r + 10), lefts = occ.map(o => o.l - bw - 10);
-const cands = [cr.r + 14, ...rights, cr.l - bw - 14, ...lefts].filter(v => v >= 4 && v + bw <= 1276);
-let px = cands.find(x => !occ.some(o => hit(x, o)) && !hit(x, cb)); if(px === undefined) px = sc(cr.r + 14, 4, 1126);
+
+for(const q of document.querySelectorAll('.card')){
+if(q === el || q.contains(el) || el.contains(q) || q.closest('#kwWr,#kwPrev,#kwCor,#hand,#cardDetail,.dragGhost') || !q.offsetWidth) continue;
+const qr = q.getBoundingClientRect(); if(qr.width < 20) continue;
+occ.push({l:(qr.left - sr.left) / k, t:(qr.top - sr.top) / k, r:(qr.right - sr.left) / k, b:(qr.bottom - sr.top) / k, card:1}); }
+const ov = (x, y, o) => Math.max(0, Math.min(x + bw, o.r) - Math.max(x, o.l)) * Math.max(0, Math.min(y + bh, o.b) - Math.max(y, o.t));
+const tops = [sc(cr.t - 30, 4, 720 - bh - 4), 4, 720 - bh - 4];
+const cands = [cr.r + 14, ...occ.map(o => o.r + 10), cr.l - bw - 14, ...occ.map(o => o.l - bw - 10)].filter(v => v >= 4 && v + bw <= 1276);
+let best = null;
+for(const ty of tops) for(const x of cands){ const cost = occ.reduce((a, o) => a + ov(x, ty, o), 0) + ov(x, ty, {l:cr.l, r:cr.r, t:cr.t, b:cr.t + 400}) * 4 + (ty === tops[0] ? 0 : 1);
+if(!best || cost < best.cost - 0.5) best = {x, ty, cost}; }
+const px = best ? best.x : sc(cr.r + 14, 4, 1126), top = best ? best.ty : tops[0];
 pv.style.left = px + 'px'; pv.style.top = top + 'px';
 } catch(e){ try { console.error('wrathprev', e); } catch(_){} } };
 }
@@ -44293,7 +44352,7 @@ defST('inSync', 'cit_inSync', 'In Sync: Tick and Tock only act together. If one 
 defST('tempo', 'cit_tempo', n => `Tempo ${n}: their joint attacks deal +2 damage per point. Resets when they fall out of sync. Unremovable.`, {label:'Tempo'});
 defST('outOfSync', 'cit_outOfSync', 'Out of Sync: skips this turn and takes 15% more damage until its next turn. Unremovable.', {flag:true, label:'Out of Sync'});
 defST('offBeat', 'cit_offBeat', 'Off Beat: its twin is gone. Acts alone every turn with +2 Strength. Unremovable.', {flag:true, label:'Off Beat'});
-defST('hours', 'cit_hours4', n => { const m = (S.enemies || []).find(o => o.elk === 'greatclock'), X = 5 + NH(); const ev = m && m.elv, k = ev && ev.hr === S.round ? ev.hits | 0 : 0, h0 = GC_H0(); return `Hours ${n}: the Great Clock loses 1 hour on each of its turns. If it starts a turn at 0 hours, it casts Midnight Toll on all heroes and resets to ${h0}. The counter under its name (${k}/${X}) counts the team's single-target hits on the clock this round. At ${X}/${X} it gains 1 hour (max ${GC_HMAX}, once per round), even at 0 hours, which stops the Toll. Unremovable.`; },
+defST('hours', 'cit_hours4', n => { const m = (S.enemies || []).find(o => o.elk === 'greatclock'), X = (NH() >= 3 ? 3 : 4) + NH(); const ev = m && m.elv, k = ev && ev.hr === S.round ? ev.hits | 0 : 0, h0 = GC_H0(); return `Hours ${n}: the Great Clock loses 1 hour on each of its turns. If it starts a turn at 0 hours, it casts Midnight Toll on all heroes and resets to ${h0}. The counter under its name (${k}/${X}) counts the team's single-target hits on the clock this round. At ${X}/${X} it gains 1 hour (max ${GC_HMAX}, once per round), even at 0 hours, which stops the Toll. Unremovable.`; },
 {label:'Hours', iconFor:u => 'cit_hours' + Math.max(0, Math.min(4, (u && u.elv && u.elv.h != null) ? u.elv.h : 4)), show:(n, u) => (u && u.elv && u.elv.h != null) ? u.elv.h : n});
 DEBUFF_SET.add('strings'); HERO_DEBUFF_KEYS.push('strings');
 DBF_COL.strings = '#e8c050';
@@ -44415,7 +44474,7 @@ p3Sfx('snap'); updateUnit(t); } } };
 const clockHit = (t, amount, single) => {
 if(PREVIEW || !single || !(amount > 0) || t.dead) return; const ev = EV(t);
 if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; }
-ev.hits++; const X = 5 + NH();
+ev.hits++; const X = (NH() >= 3 ? 3 : 4) + NH();
 if(ev.hits >= X && ev.back !== S.round && (ev.h | 0) < GC_HMAX){ ev.back = S.round; const was = ev.h | 0; ev.h = was + 1; t.status.hours = ev.h; p3Sfx('ratchet');
 try { AX.sparks(t, ['#ffe8a0', '#e0a845', '#fff'], 10, {dist:44, sz:4, shape:'glint', dur:520}); AX.ring(t, '#ffd860', 90, {at:'top', flat:true, dur:480}); } catch(x){}
 if(was === 0){ try { floatText(t, 'Toll averted', 'status-f'); p3Sfx('klonk'); } catch(x){} t.intentDone = false; rollIntent(t); }
@@ -44527,7 +44586,7 @@ for(const [a, b] of cc){ const h = S.heroes[a], g = S.heroes[b], k = h.status.st
 if(!cc.length) r.tipHtml += `<div class="tl"><span class="ti">${ic('strings')}</span><span>No hero has Strings: the curtain falls on an empty stage.</span></div>`; }
 if(it.elx === 'crossfire') add('', ic('inSync'), 'Both twins pierce the <b>same</b> hero');
 if(it.elx === 'mainspring') add(`<span class="ip buf">${ic('tempo')}+1</span>`, ic('tempo'), '<b>Tempo +1</b> for both twins (max 3): +2 damage per point on their joint attacks');
-if(it.elx === 'toll'){ const ev = EV(e), k = ev.hr === S.round ? ev.hits | 0 : 0, X = 5 + NH(); add(`<span class="ip atk at-aoe">${SVG.cit_hours0}</span>`, SVG.cit_hours0, `Hours ran out: <b>Midnight Toll</b>. Last chance: <b>${X}</b> single-target hits this round (${k}/${X}) turn the clock back and stop the Toll.`); }
+if(it.elx === 'toll'){ const ev = EV(e), k = ev.hr === S.round ? ev.hits | 0 : 0, X = (NH() >= 3 ? 3 : 4) + NH(); add(`<span class="ip atk at-aoe">${SVG.cit_hours0}</span>`, SVG.cit_hours0, `Hours ran out: <b>Midnight Toll</b>. Last chance: <b>${X}</b> single-target hits this round (${k}/${X}) turn the clock back and stop the Toll.`); }
 if(it.elx === 'chime') add('', SVG.cit_hours2, 'Chime: its cabinet doors close as Block');
 } catch(x){}
 return r; }; }
@@ -44715,7 +44774,7 @@ const L = formationLiving(); return !!(L[0] && L[0].status && L[0].status.taunt)
 { const _at2 = atkTargets;
 atkTargets = function(e, it){
 let virt = null;
-try { if(e && (e.elk === 'armsaw' || e.elk === 'armcannon' || e.elk === 'gearheart') && haulPend() && !tauntOn(e) && !tauntOn(arm('grabber'))){ const L = formationLiving(), bk = L[L.length - 1]; if(L.length > 1 && bk) virt = [bk.id, ...formationOrder().filter(id => id !== bk.id)]; } } catch(x){}
+try { if(e && (e.elk === 'armsaw' || e.elk === 'armcannon' || e.elk === 'gearheart') && haulPend() && !tauntOn(e) && !tauntOn(arm('grabber'))){ const L = formationLiving(), bk = L[L.length - 1]; if(L.length > 1 && bk) virt = [bk.id, ...formationOrder().filter(id => id !== bk.id && id !== 'golem')]; } } catch(x){}
 if(!virt) return _at2.apply(this, arguments);
 const sv = S.formation; S.formation = virt; try { return _at2.apply(this, arguments); } finally { S.formation = sv; } }; }
 { const _etg = enemyTurn;
@@ -44817,10 +44876,14 @@ if(it.elx === 'direct'){ await sleep(gfx() ? 350 : 0); return; } }
 if(it.elx === 'patch'){ await patch(e); return; }
 } catch(x){ console.error('gearheart pre', x); }
 let hp0 = null; if(it.elx === 'haul'){ try { const T = atkTargets(e, it); hp0 = (T[0] && T[0][0]) || backOf() || {}; } catch(x){ hp0 = backOf() || {}; } }
-const r = await _ea.apply(this, arguments);
-try { if(e.dead) return r;
-if(it.elx === 'haul'){ const h = hp0; if(h && !h.dead){ const mk = EV(e).mk2;
-if(NH() > 1){ const L = formationOrder(); S.formation = [h.id, ...L.filter(id => id !== h.id)]; arrangePlayerSide(); applyStatus(h, 'hauled', 1); if(gfx()) await sleep(260); }
+
+
+
+const hh = it.elx === 'haul' ? (HAUL_HIT = {e, h:hp0, hit:false}) : null;
+let r; try { r = await _ea.apply(this, arguments); } finally { if(HAUL_HIT === hh) HAUL_HIT = null; }
+try { if(e.dead && !(hh && hh.hit)) return r;
+if(it.elx === 'haul'){ const h = hp0; if(h && h.id && S.heroes[h.id] === h && !h.dead){ const mk = EV(e).mk2;
+if(NH() > 1 && h.id !== 'golem'){ const L = formationOrder().filter(id => id !== 'golem'); S.formation = [h.id, ...L.filter(id => id !== h.id)]; arrangePlayerSide(); applyStatus(h, 'hauled', 1); if(gfx()) await sleep(260); }
 if(NH() === 1 || mk) applyStatus(h, 'weak', 1);
 applyStatus(h, 'rust', 1); } }
 if(it.elx === 'meltdown'){ const L = heroList().filter(h => !h.dead); for(const h of L) applyStatus(h, 'burn', 2 + enemyDotBonus());
@@ -44831,6 +44894,8 @@ updateUnit(e); }
 } catch(x){ console.error('gearheart post', x); }
 return r; }; }
 const backOf = () => { const L = formationLiving(); return L[L.length - 1]; };
+let HAUL_HIT = null;
+{ const _ph = plOnHit; plOnHit = function(h, dealt, b0, e){ try { const q = HAUL_HIT; if(q && e === q.e && h === q.h) q.hit = true; } catch(x){} return _ph.apply(this, arguments); }; }
 function rebuild(k){ const a = arm(k); if(!a) return; const ev = EV(a);
 if(!ev.mk2){ ev.mk2 = 1; a.maxHp = Math.round(a.maxHp * 1.3); }
 a.dead = false; a.hp = a.maxHp; a.block = 0; a.status = {mk2:1}; a.frozen = false; a.intentDone = true; ev.rbd = 0; a.intent = {name:'Standby', elx:'idle'};
@@ -48085,7 +48150,7 @@ const EV = e => e.elv || {};
 const wrap = (tot, y) => tot > 0 && tot % y === 0 ? y : tot % y;
 const HC = {
 greatclock: {col:'#ffd860', icon:e => { try { return (STATUS.hours.iconFor ? STATUS.hours.iconFor(e) : STATUS.hours.icon); } catch(x){ return 'cit_hours4'; } }, get:e => {
-const ev = EV(e), X = 5 + NH(), tot = ev.hr === S.round ? ev.hits | 0 : 0, done = ev.back === S.round, maxed = (ev.h | 0) >= 4;
+const ev = EV(e), X = (NH() >= 3 ? 3 : 4) + NH(), tot = ev.hr === S.round ? ev.hits | 0 : 0, done = ev.back === S.round, maxed = (ev.h | 0) >= 4;
 return {tot, n:Math.min(tot, X), max:X, off:maxed && !done,
 tip:`Team hits this round: ${Math.min(tot, X)}/${X}. Every single-target hit by any hero counts. At ${X}/${X} the Great Clock gains 1 hour (once per round, even at 0 hours, which stops the Toll). Resets each round.${maxed && !done ? ' The Hours are at the maximum, so more hits do nothing.' : ''}`}; }},
 runeshaman: {col:'#7ad8ff', icon:() => 'el_stormRunes', get:e => {
@@ -48861,7 +48926,7 @@ try { if(PREVIEW) return r;
 for(const h of heroList()){ const vent = h._incVent || 0; if(!(vent > 0) || h.dead) continue;
 const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
 const n = incomingFor(h), hitPart = Math.max(0, n - vent);
-const blk = (h.block || 0) + living().reduce((a, u) => a + (u.status.heartForest ? pbAdd(u, 'heartForest', u.status.heartForest) : 0), 0), absorbed = Math.min(blk, hitPart), through = hitPart - absorbed + vent;
+const blk0 = (h.block || 0) + living().reduce((a, u) => a + (u.status.heartForest ? pbAdd(u, 'heartForest', u.status.heartForest) : 0), 0), blk = typeof incBlkEff === 'function' ? incBlkEff(h, blk0, hitPart) : blk0, absorbed = Math.min(blk, hitPart), through = hitPart - absorbed + vent;
 const lethal = incLethal(h, blk), kind = absorbed > 0 ? 'broken' : 'hit', sk = lethal ? `<i class="dpk">${INC_ICON.skull}</i>` : '';
 box.className = 'incoming ' + kind;
 box.innerHTML = kind === 'broken' ? `<span class="ib">${INC_ICON.broken}<b>${absorbed}</b></span><span class="ir">${INC_ICON.hit}<b>${through}</b>${sk}</span>` : INC_ICON.hit + `<b>${n}</b>` + sk;
@@ -48939,7 +49004,7 @@ try { if(PREVIEW) return r;
 for(const h of heroList()){ const rock = h._incRock || 0; if(!(rock > 0) || h.dead) continue;
 const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
 const n = incomingFor(h), hitPart = Math.max(0, n - rock);
-const blk = (h.block || 0) + living().reduce((a, u) => a + (u.status.heartForest ? pbAdd(u, 'heartForest', u.status.heartForest) : 0), 0), absorbed = Math.min(blk, hitPart), through = hitPart - absorbed + rock;
+const blk0 = (h.block || 0) + living().reduce((a, u) => a + (u.status.heartForest ? pbAdd(u, 'heartForest', u.status.heartForest) : 0), 0), blk = typeof incBlkEff === 'function' ? incBlkEff(h, blk0, hitPart) : blk0, absorbed = Math.min(blk, hitPart), through = hitPart - absorbed + rock;
 const lethal = incLethal(h, blk), kind = absorbed > 0 ? 'broken' : 'hit', sk = lethal ? `<i class="dpk">${INC_ICON.skull}</i>` : '';
 box.className = 'incoming ' + kind;
 box.innerHTML = kind === 'broken' ? `<span class="ib">${INC_ICON.broken}<b>${absorbed}</b></span><span class="ir">${INC_ICON.hit}<b>${through}</b>${sk}</span>` : INC_ICON.hit + `<b>${n}</b>` + sk;
@@ -48979,7 +49044,209 @@ try { if(typeof PD !== 'undefined' && PD.naturegem){ const P = PD.naturegem, t0 
 
 
 
-const GM3_BP_HP = 3;
+
+
+
+
+const GMV_NAMES = {
+dmg:['alphaDmg', 'armShMin', 'armShMax', 'burnBonus', 'spDmg', 'pDmg', 'invisDmg', 'g50Dmg', 'g150Dmg', 'investDmg', 'lnMin', 'lnMax', 'nextDmg', 'turnDmg', 'lo50Dmg', 'lo50Next', 'tgtLo30Add', 'debuffBonus', 'blockBonus', 'blk5Bonus', 'blk8Bonus',
+'hasBlockAdd', 'hadBlockAdd', 'eat5', 'sentDmg', 'sentCrit', 'wolfDmg', 'rf', 'rfBreach', 'rfHeart', 'rfInscribed', 'rfSing', 'swAF', 'swAtk', 'swCT', 'swGF', 'swSB', 'swSBu', 'swSky', 'swFork', 'swSuper', 'whDmg', 'whGrow', 'whPer', 'whSwPer',
+'sgEarworm', 'sgBlind', 'sgGrand', 'sgMicDrop', 'sgPerDebuff', 'sfTakeN', 'perCard', 'perHeal', 'dwPer', 'nbPer', 'thPer', 'goldAmt', 'spendMomentum', 'perFive', 'consumeBleed', 'consumePayback', 'feastPer', 'contract', 'fullPow', 'promise',
+'hotPow', 'rebirth', 'focus', 'resF', 'shiftDmg', 'weakDmg', 'wrathDmg', 'dmDelayDmg', 'dmRehab', 'perDepth', 'perServant', 'd7Dmg', 'rfSing'],
+block:['c3blk', 'blk8Block', 'dbBlock', 'bhBlk', 'swCard', 'swSC', 'swSW', 'rfAnchor', 'rfPhase', 'rfShard', 'sfAll', 'sgHBlockAll', 'whAll', 'whLow', 'sgCrowdSurf', 'piFw', 'nmBlock', 'perServantBlock', 'arenaGuard', 'bearAll', 'bearFront', 'selfBlock'],
+heal:['sgHeal', 'sgHealAll', 'planHeal', 'killHeal', 'vowHeal', 'lo25Heal', 'lo50Heal', 'healSelf', 'healBlk', 'lowBonus', 'lowAll', 'convBonus', 'infuse', 'c3n', 'atone', 'deerAll', 'deerHeal', 'deerLow', 'sgMeet', 'sgReqT', 'reclaim', 'dmzLeechN'],
+hot:['hotPct'],
+poison:['dmzN', 'purge', 'dmParty'],
+burn:[],
+bleed:[],
+buff:['sgCheer', 'sgCheerAny', 'piC', 'piN', 'sgHCheer', 'sgDBoo', 'swCl', 'swCA', 'swCB', 'swCH', 'swPD', 'swPDper', 'swRT', 'swLR', 'swEye', 'bastionThorns', 'feed', 'spawnAtk', 'allAtk'],
+res:['sgCheer', 'sgCheerAny', 'piC', 'piN', 'sgHCheer', 'sgDBoo', 'thLuck', 'swCl', 'swCA', 'swCB', 'swCH', 'swPD', 'swPDper', 'swRT', 'swLR', 'swEye', 'depthGain', 'sanity', 'fury', 'combo', 'reach', 'momentum', 'bwDepth', 'rfPSgain'],
+self:['selfPoison', 'selfBurn', 'selfBleed', 'selfWeak', 'selfIce', 'corrupt'],
+debuff:['shake', 'icNext'],
+draw:['rhythmD', 'ravenDraw', 'ravenAlly', 'ravenHitDraw', 'dmzDraw', 'healedDraw', 'absDraw', 'nbDrawSk', 'pDraw', 'smD', 'rfDraw', 'rfPSdraw', 'swSiphonD', 'sgDrawNext', 'sgDrawSelf', 'rfAllDraw', 'g150Draw', 'killCard', 'lo50Draw', 'nextKillDraw', 'sfDraw', 'sgCollabDraw'],
+energy:['rhythmE', 'danceE', 'manaIfE', 'g50Energy', 'killMana', 'ravenEn', 'smE', 'sgEnergy', 'sgCollab', 'thEnergyJ', 'lo50Energy', 'lsE', 'lsLowE', 'arenaDom', 'blkE'],
+gold:['gold', 'goldHit', 'killGold', 'thGold', 'nextKillGold', 'c3g', 'c3m'],
+pct:['atkPct', 'lnPct', 'nextPct', 'lo50Pct', 'lostPct', 'blk15Pct', 'thorn10Pct', 'thornsDmgPct', 'blockAddPct', 'window', 'shatter', 'burnPop', 'amp', 'dbPct', 'harvest', 'dmzPct', 'c3sc', 'drAll', 'drTarget', 'veil', 'wings', 'scorch', 'fear', 'piP', 'eclipse',
+'extract', 'extractAll', 'spreadPct', 'provision', 'lo25Ls', 'ls', 'nextLs', 'bened', 'c3p', 'spreadOwed', 'fling', 'massFling', 'devour', 'frenzyAll']};
+const GMV_TOP = {dmg:['dmg'], block:['block', 'blockAll'], heal:['heal', 'healAll', 'allyHeal'], hot:[], poison:['poison', 'poisonAll'], burn:['burn', 'burnAll'], bleed:[],
+buff:['guard', 'power', 'thorns', 'thornsAll', 'flameArmor', 'frostArmor', 'staticArmor'], debuff:['weak', 'weakAll', 'vuln', 'vulnAll', 'ice', 'iceAll', 'mark', 'markAll', 'dream', 'dreamAll', 'owed', 'owedAll', 'd7Vuln', 'd7HitVuln', 'delayVuln', 'delayDream'],
+draw:['draw', 'allyDraw', 'drawAll'], energy:['energy'], gold:[], pct:[], res:['momentum', 'fury', 'combo', 'reach', 'depthGain', 'sanity'], self:['selfWeak', 'corrupt']};
+const GMV_ORDER = ['dmg', 'block', 'heal', 'hot', 'poison', 'burn', 'bleed', 'buff', 'res', 'debuff', 'self', 'draw', 'energy', 'gold', 'pct'];
+const GMV_BUFF_NO = ['acChoir', 'acMouths', 'avatarWild', 'communion', 'dbEndless', 'dmthief', 'dwLDreamer', 'enduring', 'eternalFlame', 'forbidden', 'heartabyss', 'koDown', 'koSplash', 'koTricked', 'moc', 'raBulwark', 'raCorridor', 'raKeystone', 'retInc',
+'sgCurtain', 'sgForte', 'sgGoat', 'sgMagnum', 'sgPlatinum', 'sgPoly', 'swEndless', 'swPerfect', 'unbound'];
+const GMV_NAME = {dmg:'damage', block:'Block', heal:'Heal', hot:'Heal over Time', poison:'Poison', burn:'Burn', bleed:'Bleed', buff:'buffs', res:'resources', debuff:'debuffs', self:'self-inflicted debuffs', draw:'card draw', energy:'Energy', gold:'Gold', pct:'percent values'};
+const GMV_PER = new Set(['dwPer', 'nbPer', 'perCard', 'perHeal', 'rfSing', 'swAtk', 'swFork', 'swSky', 'swSBu', 'whPer', 'whSwPer', 'thPer', 'goldAmt', 'spendMomentum', 'perFive', 'consumeBleed', 'consumePayback', 'perDepth', 'perServant', 'sgPerDebuff', 'sgGrand', 'sgMicDrop',
+'rfHeart', 'rfInscribed', 'swSB', 'dmRehab', 'feastPer', 'bhBlk', 'swCard', 'swSC', 'swSW', 'sgCrowdSurf', 'nmBlock', 'perServantBlock']);
+let GMV_C = null;
+function gmvCat(){
+if(GMV_C) return GMV_C;
+const C = {};
+for(const k of GMV_ORDER) C[k] = {top:new Set(GMV_TOP[k]), names:new Set(GMV_NAMES[k])};
+const add = (k, o, L) => { for(const f of (L || [])) if(f) C[k][o].add(f); };
+try { add('dmg', 'names', GEM_FLEX.dmg.fields.filter(f => f !== 'hymn')); add('block', 'names', GEM_FLEX.blk.fields); add('block', 'top', GEM_FLEX.blk.top); } catch(e){}
+try { for(const [k, F] of [['hot', GM3_F.hot], ['poison', GM3_F.poison], ['burn', GM3_F.burn], ['bleed', GM3_F.bleed]]){ add(k, 'top', F.top); add(k, 'names', [...(F.ax || []), ...(F.kx || [])]); } } catch(e){}
+try { for(const [k, F] of [['buff', GM4_B], ['debuff', GM4_D]]){ add(k, 'top', F.top); add(k, 'names', [...F.ax, ...(F.kx || [])]); } } catch(e){}
+for(const f of ['hymn', 'constelV']) C.hot.names.add(f);
+for(const k of ['bleed', 'lo50Bleed']) C.bleed.names.add(k);
+C.poison.names.delete('dmzSBn'); C.debuff.names.delete('sgBackup'); C.debuff.names.delete('spread');
+
+const seen = {top:new Set(), names:new Set()};
+for(const k of GMV_ORDER) for(const o of ['top', 'names']){ for(const f of [...C[k][o]]){ if(seen[o].has(f)) C[k][o].delete(f); else seen[o].add(f); } }
+return GMV_C = C;
+}
+const gmvBuffNo = () => { try { return new Set([...GMV_BUFF_NO, ...(typeof GM4_BUFF_NO !== 'undefined' ? [...GM4_BUFF_NO] : [])]); } catch(e){ return new Set(GMV_BUFF_NO); } };
+
+const gmvCap = (k, o, n) => k === 'pct' ? (o > 100 ? o : Math.min(100, n)) : n;
+const gmvUp = (v, pct) => v + Math.max(1, Math.ceil(v * pct / 100 - 1e-9));
+function gmvMap(s, kinds, fn){
+const C = gmvCat(), hit = [];
+for(const k of kinds){ const E = C[k]; if(!E) continue; let any = false;
+const f2 = v => gmvCap(k, v, fn(v, k));
+for(const f of E.top) if(typeof s[f] === 'number' && s[f] > 0){ const b = s[f]; s[f] = f2(b); any = true;
+if(f === 'dmg'){ const dd = s.dmg - b; if(s.dmgMax > 0){ s.dmgMin = (s.dmgMin || 0) + dd; s.dmgMax += dd; } if(s.backstab) s.backstab = s.backstab.map(v => v + dd); } }
+if(k === 'dmg' && !(s.dmg > 0) && s.dmgMax > 0){ s.dmgMin = f2(s.dmgMin || 0); s.dmgMax = f2(s.dmgMax); any = true; }
+if(k === 'dmg' && s.backstab && !(s.dmg > 0)){ s.backstab = s.backstab.map(v => f2(v)); any = true; }
+for(const f of E.names) if(Number.isInteger(s[f]) && s[f] > 0 && !E.top.has(f)){ s[f] = f2(s[f]); any = true; }
+for(const o of ['ax', 'kx']){ if(!s[o]) continue; let c = null;
+for(const f of E.names) if(Number.isInteger(s[o][f]) && s[o][f] > 0){ c = c || {...s[o]}; c[f] = f2(c[f]); }
+if(k === 'debuff' && o === 'ax' && s.wrathConv && typeof s.ax.hot === 'number' && s.ax.hot > 0 && false){ }
+if(c){ s[o] = c; any = true; } }
+if(k === 'hot' && s.wrathConv){ }
+if(k === 'buff' && s.buff && s.buff.n > 0 && !gmvBuffNo().has(s.buff.key)){ s.buff = {...s.buff, n:f2(s.buff.n)}; any = true; }
+if(any) hit.push(k); }
+return hit;
+}
+const gmvKinds = s => gmvMap({...s, ax:s.ax && {...s.ax}, kx:s.kx && {...s.kx}, backstab:s.backstab && s.backstab.slice()}, GMV_ORDER, v => v);
+const gmvHas = s => { try { return gmvKinds(s).length > 0; } catch(e){ return false; } };
+function gmvBoost(s, pct){ if(!(pct > 0) || !s) return false; return gmvMap(s, GMV_ORDER, v => gmvUp(v, pct)).length > 0; }
+function gmvScale(s, f){ gmvMap(s, GMV_ORDER, v => Math.max(1, Math.round(v * f))); }
+function gmvList(s){
+const C = gmvCat(), out = [];
+for(const k of GMV_ORDER){ const E = C[k];
+for(const f of E.top) if(Number.isInteger(s[f]) && s[f] > 0) out.push([k, f, s[f]]);
+for(const f of E.names) if(Number.isInteger(s[f]) && s[f] > 0 && !E.top.has(f)) out.push([k, f, s[f]]);
+for(const o of ['ax', 'kx']) if(s[o]) for(const f of E.names) if(Number.isInteger(s[o][f]) && s[o][f] > 0) out.push([k, o + '.' + f, s[o][f]]);
+if(k === 'buff' && s.buff && s.buff.n > 0 && !gmvBuffNo().has(s.buff.key)) out.push([k, 'buff.n', s.buff.n]); }
+return out;
+}
+const gmvNames = s => GMV_ORDER.filter(k => gmvKinds(s).includes(k)).map(k => GMV_NAME[k]);
+
+
+
+const GMV_LATE = [];
+const gmvKo = c => { try { return !!(c && typeof KOV !== 'undefined' && KOV[c.key] && cardD(c) && cardD(c).spec === 'knockout'); } catch(e){ return false; } };
+function gmvHull(fn){ GMV_LATE.push(fn); const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
+try { if(c && s && !c.rune && !gmvKo(c)){ const r = fn(c, s); if(r) s = r; } } catch(e){ console.error(e); }
+return s; }; }
+function gmvLate(c, s){ for(const fn of GMV_LATE){ try { const r = fn(c, s); if(r) s = r; } catch(e){ console.error(e); } } return s; }
+
+
+
+
+function gmvValueFn(c, s, base){
+try {
+if(!c || !s || c.rune || !c.gems || !c.gems.length) return s;
+let v = 0, p = 0;
+for(const g of c.gems){ if(!g || g.rune) continue; const f = g.fleeting ? 2 : 1; if(g.type === 'damage') v += g.tier * f; else if(g.type === 'protection') p += 2 * g.tier * f; }
+if(!v && !p) return s;
+const b = base();
+const add = (names, n) => { for(const f of names) if(Number.isInteger(b[f]) && b[f] > 0 && s[f] === b[f]) s[f] = b[f] + n;
+for(const o of ['ax', 'kx']){ if(!s[o] || !b[o]) continue; let k = null;
+for(const f of names) if(Number.isInteger(b[o][f]) && b[o][f] > 0 && s[o][f] === b[o][f]){ k = k || {...s[o]}; k[f] = b[o][f] + n; }
+if(k) s[o] = k; } };
+const C = gmvCat(), flat = (k, extra) => [...new Set([...C[k].names, ...extra])].filter(f => !GMV_PER.has(f));
+if(v){ const one = s.dmg > 0 && !gemMulti(s); add(flat('dmg', GEM_FLEX.dmg.fields.filter(f => f !== 'hymn')), v * (one ? 2 : 1)); }
+if(v || p) add(flat('block', GEM_FLEX.blk.fields.filter(f => f !== 'pbBlk')), v + p);
+if(v) add(flat('heal', C3_VAL_HEAL_AX), v);
+} catch(e){ console.error(e); }
+return s; }
+{ const _st0 = stats; stats = function(c){ const s = _st0.apply(this, arguments); return gmvKo(c) ? s : gmvValueFn(c, s, () => _st0.call(this, {...c, gems:[]})); }; }
+GMV_LATE.push((c, s) => gmvValueFn(c, s, () => stats({...c, gems:[]})));
+
+
+
+function gmvShareGm4(B, D){
+const C = gmvCat();
+for(const [F, kinds] of [[B, ['buff', 'res']], [D, ['debuff', 'self']]]) for(const k of kinds){
+for(const f of C[k].top) if(!F.top.includes(f)) F.top.push(f);
+for(const f of C[k].names) for(const L of [F.top, F.ax, F.kx]) if(!L.includes(f)) L.push(f); }
+GMV_C = null;
+}
+
+
+try { if(CARDS.killingrhythm) CARDS.killingrhythm.ax = {...CARDS.killingrhythm.ax, rhythmE:2, rhythmD:2};
+if(CARDS.danceofdeath) CARDS.danceofdeath.ax = {...CARDS.danceofdeath.ax, danceE:1}; } catch(e){}
+
+
+
+
+const GM4_TIERS = {bolstergem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, malicegem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, resonancegem:{2:15, 3:25, 4:40, 5:60, 6:90}};
+const gm4Pc = g => { const b = (GM4_TIERS[g.type] || {})[g.tier] || 0; return g.fleeting ? Math.min(100, b * FLEET_MULT) : b; };
+const gm4Up = (v, pct) => v + Math.max(1, Math.ceil(v * pct / 100 - 1e-9));
+const GM4_NAMES = {bolstergem:'Bolster', malicegem:'Malice', resonancegem:'Equilibrium'};
+
+
+const GM4_B = {
+top:['guard', 'power', 'thorns', 'thornsAll', 'momentum', 'flameArmor', 'frostArmor', 'staticArmor'],
+ax:['cov', 'covAll', 'covSelf', 'sg', 'sgAll', 'fdCov', 'fdSg', 'glCov', 'piM', 'sgPower', 'sgPowerAll', 'sgPowerOther', 'sgHPower', 'sgGuardSelf', 'sgHGuard', 'sgHGuardAll', 'bearGuard', 'rfPortal', 'rfPortalAll', 'rfFewest'],
+kx:['selfThorns'], buff:true};
+const GM4_D = {
+top:['weak', 'weakAll', 'vuln', 'vulnAll', 'poison', 'poisonAll', 'burn', 'burnAll', 'ice', 'iceAll', 'mark', 'markAll', 'dream', 'dreamAll', 'owed', 'owedAll', 'd7Vuln', 'd7HitVuln', 'delayVuln', 'delayDream'],
+ax:['afterMark', 'armBurn', 'armIce', 'comboVuln', 'dbInf', 'hitVuln', 'lowMark', 'sc', 'sgMark', 'sgMarkAll', 'sgVuln', 'sgDVuln', 'sgDWeak', 'sgWeakAll', 'sgBeef', 'sgCallOut', 'spRandP', 'spiderAll', 'spiderHitP', 'spiderP', 'pPoison', 'neuroP', 'swRod', 'swBr', 'sfBr', 'sfHb', 'sfN', 'thVuln', 'catP', 'dmzSBp', 'spread'],
+kx:['bleed', 'lo50Bleed', 'lo50WeakAll']};
+try { gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); }
+const GM4_LV_CAP = {sleepingeyes:2, unbreak:2, guardAvatar:2, unbChamp:2, kingArena:2, empire:4, heartVenom:4};
+const GM4_BUFF_NO = new Set(['celFort', 'colChamp', 'sgLegends', 'sgShowGo', 'acChoir', 'acMouths', 'avatarWild', 'communion', 'dbEndless', 'dmthief', 'dwLDreamer', 'enduring', 'eternalFlame', 'forbidden', 'heartabyss', 'koDown', 'koSplash', 'koTricked', 'moc', 'raBulwark', 'raCorridor', 'raKeystone', 'retInc', 'sgCurtain', 'sgForte', 'sgGoat', 'sgMagnum', 'sgPlatinum', 'sgPoly', 'swEndless', 'swPerfect', 'unbound']);
+
+
+function gm4Map(s, F, fn){
+let any = false;
+for(const f of F.top) if(typeof s[f] === 'number' && s[f] > 0){ s[f] = fn(s[f]); any = true; }
+for(const [o, L] of [['ax', F.ax], ['kx', F.kx]]){
+if(!s[o]) continue; let c = null;
+for(const f of L) if(typeof s[o][f] === 'number' && s[o][f] > 0){ c = c || {...s[o]}; c[f] = fn(c[f]); }
+if(F === GM4_D && L === F.ax && s.wrathConv && typeof s[o].hot === 'number' && s[o].hot > 0){ c = c || {...s[o]}; c.hot = fn(c.hot); }
+if(c){ s[o] = c; any = true; } }
+if(F.buff && s.buff && s.buff.n > 0 && !GM4_BUFF_NO.has(s.buff.key)){ const n0 = s.buff.n, n1 = Math.min(fn(n0), GM4_LV_CAP[s.buff.key] || 1e9); if(n1 > n0){ s.buff = {...s.buff, n:n1}; any = true; } }
+return any;
+}
+const gm4Has = (s, F) => !!s && gm4Map({...s}, F, v => v + 1);
+function gm4HasC(c){ try { const s0 = stats({...c, gems:[]}); return {b:gm4Has(s0, GM4_B), d:gm4Has(s0, GM4_D)}; } catch(e){ return {b:false, d:false}; } }
+
+const gm4Now = () => (S.fight || 0) * 1000 + (S.round || 0);
+function gm4First(c, h, k){
+if(!h || !c || !gm3InFight()) return false;
+if(h['_gm4' + k] === c.id) return true;
+return S.phase === 'hero' && h['gm4U' + k] !== gm4Now() && (h.hand || []).some(x => x.id === c.id);
+}
+
+
+{ const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
+try { if(c && s && !c.rune){
+let pb = 0, pd = 0;
+for(const g of (c.gems || [])){ if(!g || g.rune || !GM4_NAMES[g.type]) continue; const p = gm4Pc(g); if(g.type !== 'malicegem') pb += p; if(g.type !== 'bolstergem') pd += p; }
+const anyDeck = gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && (x.status.pdbolstergem || x.status.pdmalicegem || x.status.pdresonancegem));
+let nb = 0, nd = 0;
+if(anyDeck){ const h = gm3Hero(c);
+if(h){ const rs = gm3Deck(h, 'resonancegem');
+if(gm4First(c, h, 'b')) nb = gm3Deck(h, 'bolstergem') + rs;
+if(gm4First(c, h, 'd')) nd = gm3Deck(h, 'malicegem') + rs; } }
+if(pb || pd || nb || nd){
+s = gm3Raw(s, s => {
+if(pb) gm4Map(s, GM4_B, v => gm4Up(v, pb));
+if(pd) gm4Map(s, GM4_D, v => gm4Up(v, pd));
+if(nb) gm4Map(s, GM4_B, v => v + nb);
+if(nd) gm4Map(s, GM4_D, v => v + nd); });
+} } } catch(e){ console.error(e); }
+return s; }; }
+
+
+
+
+
+
+
+const GM3_BP_HP = 5;
 const gm3BpPct = t => 20 + 5 * (t - 2);
 
 function gm3Raw(s, fn){
@@ -49037,28 +49304,28 @@ try { if(typeof RADIUS_NO_BUFF !== 'undefined') RADIUS_NO_BUFF.add('pd' + k); } 
 }
 
 GEM_TYPES.bloodpactgem = {name:'Blood Pact', minTier:2, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' ? GEM_COL_1209.bloodpactgem : '#8c1438'), adj:'Pacted',
-fx:t => `Lose ${GM3_BP_HP} HP when played. Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) of the card +${gm3BpPct(t)}%`};
+fx:t => `Lose ${GM3_BP_HP} HP when played. Increases values on the card by ${gm3BpPct(t)}%`};
 if(!GEM_ORDER.includes('bloodpactgem')) GEM_ORDER.push('bloodpactgem');
 
 
-function gm3HasBH(c){ try { const s0 = stats({...c, gems:[]}); return gm3Boost(s0, 100, true); } catch(e){ return false; } }
+function gm3HasBH(c){ try { return gmvHas(stats({...c, gems:[]})); } catch(e){ return false; } }
 { const _cs = canSocket; canSocket = function(c, g){
 const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || g.type !== 'bloodpactgem') return r;
-return gm3HasBH(c) ? '' : 'Damage, Heal, Block, HoT and DoT cards only'; }; }
+return gm3HasBH(c) ? '' : 'No values on this card'; }; }
 
 try { if(typeof PUNCH_DEAD_GEMS !== 'undefined') PUNCH_DEAD_GEMS.bloodpactgem = 'Never played: nothing to boost'; } catch(e){}
 
 
-{ const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
-try { if(c && s && !c.rune){
+gmvHull((c, s) => {
+{ { if(c && s && !c.rune){
 s = gm3Raw(s, s => {
 let pct = 0;
 for(const g of gm3Gems(c, 'bloodpactgem')){ pct += gm3BpPct(g.tier); s.selfDmg = (s.selfDmg || 0) + GM3_BP_HP; }
-if(pct) gm3Boost(s, pct, true);
+if(pct) gmvBoost(s, pct);
 if(gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdbloodpactgem)){
-const h = gm3Hero(c), n = gm3Deck(h, 'bloodpactgem'); if(n) gm3Boost(s, 10 * n, true); } });
-} } catch(e){ console.error(e); }
-return s; }; }
+const h = gm3Hero(c), n = gm3Deck(h, 'bloodpactgem'); if(n) gmvBoost(s, 10 * n); } });
+} } }
+return s; });
 
 
 gm3Pd('bloodpactgem', 'Blood Pact', n => `Whenever you play a card, lose ${n} HP. Card effects +${10 * n}%`);
@@ -49105,7 +49372,7 @@ if(!shown && fix > 0){ el.style.display = ''; el.innerHTML = `<b>−${fix}</b>`;
 else if(shown && fix > 0) el.dataset.tip = `You lose ${el.textContent.replace(/\D/g, '')} HP (card cost, Thorns)`; }); } catch(e){} }; }
 
 
-GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 3 HP, in return its Damage, Heal, Block, Heal over Time and DoT stacks (Poison, Burn, Bleed) are increased: Uncommon +20%, Rare +25%, Epic +30%, Legendary +35%, Prismatic +40%.']);
+GLOSS_STATUS.push(['pdBloodPactIcon', 'Blood Pact', 'Gem effect. Playing the card costs you 5 HP, in return all values on the card (damage, Block, Heal, Heal over Time, DoT, buff and debuff stacks, card draw, Energy) are increased: Uncommon +20%, Rare +25%, Epic +30%, Legendary +35%, Prismatic +40%.']);
 try { KW_TERMS['Blood Pact'] = ['Blood Pact']; KW_SCAN = null; } catch(e){}
 { const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
 try { if(c && gm3Gems(c, 'bloodpactgem').length){ const g = GLOSS_STATUS.find(x => x[1] === 'Blood Pact'); if(g && !r.some(x => x && x[1] === 'Blood Pact')) r.unshift(g); } } catch(e){}
@@ -49118,7 +49385,7 @@ return r; }; }
 
 const gm3OpPct = t => ({3:15, 4:25, 5:35, 6:50})[t] || 0;
 GEM_TYPES.openergem = {name:'Opener', minTier:3, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' ? GEM_COL_1209.openergem : '#34c46a'), adj:'Opening',
-fx:t => `If this is the first card you play each turn: +${gm3OpPct(t)}% damage, Block, Heal, Heal over Time and DoT stacks (Poison, Burn, Bleed), or draw 1 card if the card has none of these`};
+fx:t => `If this is the first card you play each turn: increases values on the card by ${gm3OpPct(t)}% (draw 1 card if it has none)`};
 if(!GEM_ORDER.includes('openergem')) GEM_ORDER.push('openergem');
 try { PUNCH_DEAD_GEMS.openergem = 'Never played: Opener does nothing'; } catch(e){}
 gm3Pd('openergem', 'Opener', n => `The first card you play each turn gets +${10 * n}% effect (damage, Block, Heal, HoT, DoT)`);
@@ -49131,20 +49398,17 @@ if(!h || !c || !gm3InFight()) return false;
 if(h._opId === c.id) return true;
 return S.phase === 'hero' && (h.cardsTurn || 0) === 0 && (h.hand || []).some(x => x.id === c.id);
 }
-{ const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
-try { if(c && s && !c.rune){
+gmvHull((c, s) => {
+{ { if(c && s && !c.rune){
 const og = gm3Gems(c, 'openergem'), anyDeck = gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdopenergem);
 if(og.length || anyDeck){
 const h = gm3Hero(c);
 if(h && gm3IsFirst(c, h)){
-const pct = og.reduce((t, g) => t + gm3OpPct(g.tier), 0) + 10 * gm3Deck(h, 'openergem');
-s = gm3Raw(s, s => {
-const had = gm3Boost({...s}, 100, true);
-if(pct) gm3Boost(s, pct, true);
-if(og.length && !had) s.draw = (s.draw || 0) + og.length; });
+const gp = og.reduce((t, g) => t + gm3OpPct(g.tier), 0), dp = 10 * gm3Deck(h, 'openergem');
+s = gm3Raw(s, s => { const had = gmvHas(s); if(gp) gmvBoost(s, gp); if(dp) gmvBoost(s, dp); if(og.length && !had) s.draw = (s.draw || 0) + og.length; });
 }
-} } } catch(e){ console.error(e); }
-return s; }; }
+} } } }
+return s; });
 
 { const _pc = playCardInner; playCardInner = async function(h, i, target){
 const c = h && h.hand ? h.hand[i] : null, mark = c && (h.cardsTurn || 0) === 0;
@@ -49155,11 +49419,10 @@ try { return await _pc.apply(this, arguments); } finally { if(mark) delete h._op
 _dp.apply(this, arguments);
 const og = gm3Gems(c, 'openergem'); if(!og.length) return;
 const pct = og.reduce((t, g) => t + gm3OpPct(g.tier), 0);
-const has = gm3Boost({...s}, 100, true), h0 = gm3Hero(c), on = gm3Sock() || (h0 ? gm3IsFirst(c, h0) : !!cndOn('cardsLess', 1));
-const nm = gm3List(gm3Names(s));
-L.push(cnd(on, has ? `Opener: +${pct}% ${nm || 'effect'}.` : `Opener: draw ${og.length} card${og.length > 1 ? 's' : ''}.`));
+const h0 = gm3Hero(c), on = gm3Sock() || (h0 ? gm3IsFirst(c, h0) : !!cndOn('cardsLess', 1));
+L.push(cnd(on, gmvHas(stats({...c, gems:[]})) ? `Opener: values +${pct}%.` : `Opener: draw ${og.length} card${og.length > 1 ? 's' : ''}.`));
 }; }
-GLOSS_STATUS.push(['pdOpenerIcon', 'Opener', 'Applies only if the card is the first one you play this turn. Opener gems: bonus to damage, Block, Heal, Heal over Time and DoT stacks, or a card draw if the card has none. Shown on the card only while it applies.']);
+GLOSS_STATUS.push(['pdOpenerIcon', 'Opener', 'Applies only if the card is the first one you play this turn. Opener gems raise all values on the card (damage, Block, Heal, Heal over Time, DoT, buff and debuff stacks, card draw, Energy), or draw a card if the card has no values. Shown on the card only while it applies.']);
 try { KW_SCAN = null; } catch(e){}
 
 
@@ -52164,7 +52427,7 @@ return _hft.apply(this, arguments); }; }
 const GAM_BAND = {3:[50, 150], 4:[65, 165], 5:[80, 180], 6:[100, 200]};
 const GAM = {playId:null, f:1, disp:null, obj:null, force:null, manual:null, pv:{tok:-1, seeds:[]}};
 GEM_TYPES.gamblegem = {name:'Gamble', minTier:3, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' && GEM_COL_1209.gamblegem) || '#e0389c', adj:'Gambling',
-fx:t => { const b = GAM_BAND[Math.min(6, Math.max(3, t))]; return `Each time the card is played, its Damage, Block, Healing, Heal over Time and DoT stacks (Poison, Burn, Bleed) roll ${b[0]}–${b[1]}%`; }};
+fx:t => { const b = GAM_BAND[Math.min(6, Math.max(3, t))]; return `Each time the card is played, its values roll ${b[0]}–${b[1]}%`; }};
 try { if(GEM_ORDER.indexOf('gamblegem') < 0) GEM_ORDER.push('gamblegem'); } catch(e){}
 try { if(PRISM_TYPES.indexOf('gamblegem') < 0) PRISM_TYPES.push('gamblegem'); } catch(e){}
 try { if(typeof PD !== 'undefined' && !PD.gamblegem){ console.warn('Gamble: Eintrag fehlt in prismdeck.js'); } } catch(e){}
@@ -52183,13 +52446,15 @@ const GAM_SC = v => v > 0 ? Math.max(1, Math.round(v)) : v;
 
 
 function gamApply(s, f){
-for(const k of ['dmg', 'dmgMin', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll']) if(s[k] > 0) s[k] = GAM_SC(s[k] * f);
-if(s.backstab) s.backstab = s.backstab.map(v => GAM_SC(v * f));
-gm3Scale(s, f);
+const m = {}, K = ['dmg', 'dmgMin', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll'];
+for(const k of K) if(s[k] > 0) m[k] = GAM_SC(s[k] * f);
+const bs = s.backstab ? s.backstab.map(v => GAM_SC(v * f)) : null;
+gmvScale(s, f);
+Object.assign(s, m); if(bs) s.backstab = bs;
 if(s.dmgMax && s.dmgMin > s.dmgMax) s.dmgMin = s.dmgMax;
 }
-{ const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
-try { if(c && c.gems && s){ const b = gamBand(c); if(b){
+gmvHull((c, s) => {
+{ { if(c && c.gems && s){ const b = gamBand(c); if(b){
 let f = null;
 if(GAM.disp && GAM.obj === c) f = (GAM.disp === 'lo' ? b[0] : b[1]) / 100;
 else if(GAM.playId != null && c.id === GAM.playId) f = GAM.f;
@@ -52197,8 +52462,8 @@ if(f != null && s._celRaw && typeof celTxtScale === 'function'){
 const raw = {...s._celRaw}; gamApply(raw, f); s = celTxtScale(raw); }
 else if(f != null) gamApply(s, f);
 s.gamRng = b;
-} } } catch(e){ console.error(e); }
-return s; }; }
+} } } }
+return s; });
 
 
 { const _pc = playCardInner; playCardInner = async function(h, i, target){
@@ -52242,7 +52507,7 @@ return `<b class="gamr">${o[k].replace(/\d+/g, () => { const lo = Math.min(na[j]
 { const st = document.createElement('style'); st.textContent = '.cdesc .gamr,.gamr{color:#ff8ad2;text-shadow:0 0 4px #7a1050}'; document.head.appendChild(st); }
 
 
-GLOSS_STATUS.push(['pdGambleIcon', 'Gamble', 'Gem effect. Each time the card is played, its Damage, Block, Healing, Heal over Time and DoT stacks (Poison, Burn, Bleed) are scaled by one random roll shared by all hits. Rare 50–150%, Epic 65–165%, Legendary 80–180%, Prismatic 100–200%. The card, the damage preview and the heal preview show the range.']);
+GLOSS_STATUS.push(['pdGambleIcon', 'Gamble', 'Gem effect. Each time the card is played, all its values (damage, Block, Heal, DoT, buff and debuff stacks, card draw, Energy) are scaled by one random roll shared by all hits. Rare 50–150%, Epic 65–165%, Legendary 80–180%, Prismatic 100–200%. The card, the damage preview and the heal preview show the range.']);
 try { KW_TERMS['Gamble'] = ['Gamble']; KW_SCAN = null; } catch(e){}
 { const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
 try { if(c && gamGem(c)){ const g = GLOSS_STATUS.find(x => x[1] === 'Gamble'); if(g && !r.some(x => x && x[1] === 'Gamble')) r.unshift(g); } } catch(e){}
@@ -52253,7 +52518,7 @@ document.addEventListener('DOMContentLoaded', () => { try { if(!SVG.pdGambleIcon
 { const _cs = canSocket; canSocket = function(c, g){ const r = _cs.apply(this, arguments);
 if(r || !c || !g || g.rune || g.type !== 'gamblegem') return r;
 try { if((c.gems || []).some(x => x !== g && x.type === 'gamblegem')) return 'Already has Gamble';
-const s = stats({...c, gems:[]}); if(!(s.dmg > 0 || s.dmgMin > 0 || s.dmgMax > 0 || gm3Kinds(s, true).length)) return 'No Damage, Block, Heal, HoT or DoT on this card'; } catch(e){}
+const s = stats({...c, gems:[]}); if(!(s.dmg > 0 || s.dmgMin > 0 || s.dmgMax > 0 || gmvHas(s))) return 'No values on this card'; } catch(e){}
 return r; }; }
 
 
@@ -52811,6 +53076,155 @@ walk(root, 0); return n;
 const r = _d.apply(this, arguments);
 try { const n = sfSweep(r); if(n) alog(`save: ${n} removed Soulforger gem(s) replaced by Potent Value`); } catch(e){ console.error(e); }
 return r; }; }
+
+
+
+
+
+
+
+const GEM_COL_1211 = {bolstergem:'#c8e030', malicegem:'#7e1c9c', resonancegem:'#3adcb0', flurrygem:'#f2f4fb'};
+const GEM_PDICON_1211 = {bolstergem:'pdBolsterIcon', malicegem:'pdMaliceIcon', resonancegem:'pdResonanceIcon', flurrygem:'pdFlurryIcon'};
+const GI11_O = '#160a1c';
+const GI11_G = (x, y, b) => `<g transform="translate(${x} ${y}) scale(.8)" stroke="${GI11_O}" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">${b}</g>`;
+const GEM_MOTIF_1211 = {
+bolstergem: GI11_G(20, 17.4, `<path d="M-9 7.8L0 .2L9 7.8V11L0 3.6L-9 11Z" fill="#f08a1a"/>`
++ `<path d="M-9 1.4L0-6.2L9 1.4V4.6L0-2.8L-9 4.6Z" fill="#fff6b0"/>`
++ `<path d="M0-12.2L1.5-9.4L4.4-9L2.2-7L2.8-4.2L0-5.6L-2.8-4.2L-2.2-7L-4.4-9L-1.5-9.4Z" fill="#fff" stroke-width=".8"/>`
++ `<path d="M-6.2 1L-1.4-3" stroke="#fff" stroke-width=".8" opacity=".6"/>`),
+malicegem: GI11_G(20, 17, `<path d="M-10.4 0Q0-10.6 10.4 0Q0 10.6-10.4 0Z" fill="#ffe8ff"/>`
++ `<ellipse cx="0" cy="0" rx="4.2" ry="5.6" fill="#c02ae8"/>`
++ `<path d="M0-5.6V5.6" stroke="${GI11_O}" stroke-width="2.4"/>`
++ `<path d="M-9.4-5.2L-6.2-3.4M9.4-5.2L6.2-3.4M-9.4 5.2L-6.2 3.4M9.4 5.2L6.2 3.4" stroke="#ff5aa8" stroke-width="1.2" fill="none"/>`
++ `<path d="M-4.6-3.6Q-2.4-5 0-5" stroke="#fff" stroke-width=".8" fill="none" opacity=".6"/>`),
+resonancegem: GI11_G(20, 17, `<circle cx="-4" cy="0" r="6.2" fill="none" stroke="${GI11_O}" stroke-width="3.6"/><circle cx="4" cy="0" r="6.2" fill="none" stroke="${GI11_O}" stroke-width="3.6"/>`
++ `<circle cx="-4" cy="0" r="6.2" fill="none" stroke="#e8f84a" stroke-width="2" stroke-dasharray="26 14"/>`
++ `<circle cx="4" cy="0" r="6.2" fill="none" stroke="#b83ae0" stroke-width="2"/>`
++ `<path d="M-4-6.2A6.2 6.2 0 0 1 0-4.7" stroke="#e8f84a" stroke-width="2" fill="none"/>`
++ `<path d="M-6.4-3.6Q-5-5.2-3-5.6" stroke="#fff" stroke-width=".8" fill="none" opacity=".6"/>`),
+flurrygem: GI11_G(20, 17, `<path d="M-7 9.6L6.6-8.6" stroke="${GI11_O}" stroke-width="4"/><path d="M-3.6 11.4L9.6-5.6" stroke="${GI11_O}" stroke-width="3.2"/><path d="M-9.8 5.6L3-9.6" stroke="${GI11_O}" stroke-width="3.2"/>`
++ `<path d="M-7 9.6L6.6-8.6" stroke="#ff4a5a" stroke-width="2" fill="none"/><path d="M-3.6 11.4L9.6-5.6" stroke="#ff8a3a" stroke-width="1.4" fill="none"/><path d="M-9.8 5.6L3-9.6" stroke="#ff8a3a" stroke-width="1.4" fill="none"/>`
++ `<path d="M8.4 4.4L9.4 6.6L11.6 7.4L9.4 8.2L8.4 10.4L7.4 8.2L5.2 7.4L7.4 6.6Z" fill="#fff" stroke-width=".7"/>`)
+};
+{ const _gs = gemSVG; gemSVG = function(g, size = 16){ const r = _gs.apply(this, arguments);
+return g && !g.rune && GEM_MOTIF_1211[g.type] && typeof r === 'string' && size >= 20 ? r.replace(/<\/svg>\s*$/, GEM_MOTIF_1211[g.type] + '</svg>') : r; }; }
+
+
+try {
+SVG.pdBolsterIcon = GI9_SV(`<g stroke="${GI11_O}" stroke-width="1.8" stroke-linejoin="round">`
++ `<path d="M2 28L15 17L28 28V33L15 22L2 33Z" fill="#f08a1a"/><path d="M2 16.4L15 5.4L28 16.4V21.4L15 10.4L2 21.4Z" fill="#fff6b0"/></g>`
++ GI9_PRISM('gi11p1', 30.4, 7.6, 5.4));
+SVG.pdMaliceIcon = GI9_SV(`<g stroke="${GI11_O}" stroke-width="1.8" stroke-linejoin="round">`
++ `<path d="M1.5 19Q15 5.4 28.5 19Q15 32.6 1.5 19Z" fill="#ffe8ff"/><ellipse cx="15" cy="19" rx="5.6" ry="7.4" fill="#c02ae8"/></g>`
++ `<path d="M15 11.6V26.4" stroke="${GI11_O}" stroke-width="3"/>`
++ GI9_PRISM('gi11p2', 30.4, 7.6, 5.4));
+SVG.pdResonanceIcon = GI9_SV(`<circle cx="9.4" cy="21" r="8" fill="none" stroke="${GI11_O}" stroke-width="5"/><circle cx="20.6" cy="21" r="8" fill="none" stroke="${GI11_O}" stroke-width="5"/>`
++ `<circle cx="9.4" cy="21" r="8" fill="none" stroke="#e8f84a" stroke-width="2.8"/><circle cx="20.6" cy="21" r="8" fill="none" stroke="#b83ae0" stroke-width="2.8"/>`
++ `<path d="M9.4 13A8 8 0 0 1 15 15.2" stroke="#e8f84a" stroke-width="2.8" fill="none"/>`
++ GI9_PRISM('gi11p3', 30.4, 7.6, 5.4));
+SVG.pdFlurryIcon = GI9_SV(`<path d="M3 32L22 7" stroke="${GI11_O}" stroke-width="6"/><path d="M9 36L27 14" stroke="${GI11_O}" stroke-width="5"/><path d="M1 24L16 5" stroke="${GI11_O}" stroke-width="5"/>`
++ `<path d="M3 32L22 7" stroke="#ff4a5a" stroke-width="3.2" fill="none"/><path d="M9 36L27 14" stroke="#ff8a3a" stroke-width="2.4" fill="none"/><path d="M1 24L16 5" stroke="#ff8a3a" stroke-width="2.4" fill="none"/>`
++ GI9_PRISM('gi11p4', 30.4, 7.6, 5.4));
+} catch(e){}
+
+function gemIcons1211Apply(){
+try { for(const k of Object.keys(GEM_COL_1211)){
+const T = typeof GEM_TYPES !== 'undefined' && GEM_TYPES[k]; if(T && !T.color) T.color = GEM_COL_1211[k];
+if(typeof ST_FIT !== 'undefined' && !ST_FIT[GEM_PDICON_1211[k]]) ST_FIT[GEM_PDICON_1211[k]] = [0.94, -0.6, 0];
+const S2 = typeof STATUS !== 'undefined' && STATUS['pd' + k]; if(S2 && (!S2.icon || S2.icon === 'pdIcon')) S2.icon = GEM_PDICON_1211[k]; } } catch(e){}
+}
+gemIcons1211Apply();
+try { document.addEventListener('DOMContentLoaded', gemIcons1211Apply); } catch(e){}
+
+
+
+
+
+
+
+
+
+GEM_TYPES.bolstergem = {name:'Bolster', minTier:1, prism:true, color:gmCol('bolstergem', '#c8e030'), adj:'Bolstering',
+fx:t => `Buff stacks the card gives +${GM4_TIERS.bolstergem[t]}% (rounded up)`};
+GEM_TYPES.malicegem = {name:'Malice', minTier:1, prism:true, color:gmCol('malicegem', '#7e1c9c'), adj:'Malicious',
+fx:t => `Debuff and DoT stacks the card applies +${GM4_TIERS.malicegem[t]}% (rounded up)`};
+GEM_TYPES.resonancegem = {name:'Equilibrium', minTier:2, prism:true, color:gmCol('resonancegem', '#3adcb0'), adj:'Balanced',
+fx:t => `Buff, debuff and DoT stacks the card gives +${GM4_TIERS.resonancegem[t]}% (rounded up)`};
+for(const k in GM4_TIERS){ if(!GEM_ORDER.includes(k)) GEM_ORDER.push(k);
+try { FLEET_FX[k] = t => GEM_TYPES[k].fx(t).replace(/\+\d+%/, m => '+' + Math.min(100, 2 * parseInt(m.slice(1))) + '%'); } catch(e){}
+try { PUNCH_DEAD_GEMS[k] = 'Never played: ' + GM4_NAMES[k] + ' does nothing'; } catch(e){} }
+const gm4Gc = (c, k) => ((c && c.gems) || []).filter(g => g && !g.rune && g.type === k);
+
+{ const _cs = canSocket; canSocket = function(c, g){
+const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || !GM4_NAMES[g.type]) return r;
+const h = gm4HasC(c);
+if(g.type === 'bolstergem') return h.b ? '' : 'Cards that give buffs only';
+if(g.type === 'malicegem') return h.d ? '' : 'Cards that apply debuffs only';
+return h.b || h.d ? '' : 'Cards that give buffs or debuffs only'; }; }
+
+
+gm3Pd('bolstergem', 'Bolster', n => `The first card you play each turn that gives buffs: each buff on it gets +${n} stack${n > 1 ? 's' : ''}`);
+gm3Pd('malicegem', 'Malice', n => `The first card you play each turn that applies debuffs: each debuff on it gets +${n} stack${n > 1 ? 's' : ''}`);
+gm3Pd('resonancegem', 'Equilibrium', n => `The first buff card and the first debuff card you play each turn: each status on them gets +${n} stack${n > 1 ? 's' : ''}`);
+for(const k of Object.keys(GEM_PDICON_1211)) if(STATUS['pd' + k] && k !== 'flurrygem') STATUS['pd' + k].icon = GEM_PDICON_1211[k];
+{ const _pc = playCardInner; playCardInner = async function(h, i, target){
+const c = h && h.hand ? h.hand[i] : null; let fb = false, fd = false;
+try { if(c && !PREVIEW && gm3InFight() && (gm3Deck(h, 'bolstergem') || gm3Deck(h, 'malicegem') || gm3Deck(h, 'resonancegem'))){
+const q = gm4HasC(c);
+if(q.b && gm4First(c, h, 'b')){ fb = true; h._gm4b = c.id; }
+if(q.d && gm4First(c, h, 'd')){ fd = true; h._gm4d = c.id; } } } catch(e){}
+try { return await _pc.apply(this, arguments); }
+finally { if(fb){ delete h._gm4b; h.gm4Ub = gm4Now(); } if(fd){ delete h._gm4d; h.gm4Ud = gm4Now(); } } }; }
+{ const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments); try { for(const h of heroList()) t += `|g4${h.gm4Ub || 0}:${h.gm4Ud || 0}:${h.gm4Uf || 0}`; } catch(e){} return t; }; }
+
+GLOSS_STATUS.push(['pdBolsterIcon', 'Bolster', 'Gem effect. Raises the stacks of every buff the card gives (Cover, Safeguard, Strength, Guard, Thorns, Momentum, Might buffs and more) by a percentage, always rounded up (at least +1). Never changes Damage, Block, Heal or thresholds.']);
+GLOSS_STATUS.push(['pdMaliceIcon', 'Malice', 'Gem effect. Raises the stacks of every debuff and DoT the card applies (Weak, Vulnerable, Mark, Ice, Poison, Burn, Bleed, Virulence and more) by a percentage, always rounded up (at least +1). Never changes Damage or thresholds.']);
+GLOSS_STATUS.push(['pdResonanceIcon', 'Equilibrium', 'Gem effect. Raises the stacks of buffs and of debuffs and DoTs on the card by a percentage, always rounded up (at least +1).']);
+try { KW_SCAN = null; } catch(e){}
+
+
+
+
+
+
+
+const GM4_FL_HITS = t => t >= 6 ? 2 : 1;
+GEM_TYPES.flurrygem = {name:'Flurry', minTier:5, noFleet:true, prism:true, color:gmCol('flurrygem', '#f2f4fb'), adj:'Rapid',
+fx:t => `Attack hits ${GM4_FL_HITS(t) > 1 ? GM4_FL_HITS(t) + ' more times' : '1 more time'}; no longer a single-hit Attack`};
+if(!GEM_ORDER.includes('flurrygem')) GEM_ORDER.push('flurrygem');
+try { PUNCH_DEAD_GEMS.flurrygem = 'Never played: Flurry does nothing'; } catch(e){}
+try { if(typeof GEM_COL_1211 !== 'undefined') GEM_TYPES.flurrygem.color = GEM_COL_1211.flurrygem; } catch(e){}
+
+
+function gm4FlOk(s){
+if(!s || !((s.dmg > 0) || (s.dmgMax > 0))) return false;
+if(s.punchDmg || s.punchCard || s.execute || s.blockStrike) return false;
+const x = s.ax || {}; if(x.swHQ || x.whSwallow || x.whSwPer || x.swEcho || x.swGA || x.thAgain || x.thPair || x.nbAgain || x.sfPer || x.perCard || x.perHeal) return false;
+const k = s.kx || {}; if(k.blockDmgPct || k.thornsDmgPct || k.thornAoe || k.eatBlock) return false;
+return true;
+}
+{ const _cs = canSocket; canSocket = function(c, g){
+const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune || g.type !== 'flurrygem') return r;
+try { const s0 = stats({...c, gems:[]}); return gm4FlOk(s0) ? '' : 'Attacks with fixed damage only'; } catch(e){ return ''; } }; }
+
+{ const _gd = c3GemDouble; c3GemDouble = function(s, d, c){
+try { if(c && !c.rune && gm4FlOk(s) && !s._flurry){
+let n = gm4Gc(c, 'flurrygem').reduce((t, g) => t + GM4_FL_HITS(g.tier), 0);
+if(gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdflurrygem)){
+const h = gm3Hero(c), k = h ? gm3Deck(h, 'flurrygem') : 0;
+if(k && (h._gm4f === c.id || (S.phase === 'hero' && h.gm4Uf !== (S.fight || 0) && (h.hand || []).some(x => x.id === c.id)))) n += k; }
+if(n){ s.hits = (s.hits || 1) + n; if(s.hitsMax > 0){ s.hitsMin = (s.hitsMin || 0) + n; s.hitsMax += n; } s._flurry = n; } } } catch(e){ console.error(e); }
+return _gd.apply(this, arguments); }; }
+
+gm3Pd('flurrygem', 'Flurry', n => `Your first Attack each fight hits ${n} more time${n > 1 ? 's' : ''}`);
+try { if(typeof GEM_PDICON_1211 !== 'undefined') STATUS.pdflurrygem.icon = GEM_PDICON_1211.flurrygem; } catch(e){}
+{ const _pc = playCardInner; playCardInner = async function(h, i, target){
+const c = h && h.hand ? h.hand[i] : null; let mark = false;
+try { if(c && !PREVIEW && gm3InFight() && gm3Deck(h, 'flurrygem') && gm4FlOk(stats({...c, gems:[]})) && h.gm4Uf !== (S.fight || 0)){ mark = true; h._gm4f = c.id; } } catch(e){}
+try { return await _pc.apply(this, arguments); }
+finally { if(mark){ delete h._gm4f; h.gm4Uf = S.fight || 0; } } }; }
+GLOSS_STATUS.push(['pdFlurryIcon', 'Flurry', 'Gem effect. The Attack hits one more time (Prismatic two). It no longer counts as a single-hit Attack, so gems that work double on single-hit Attacks work normally. Status effects of the card apply per hit.']);
+try { KW_SCAN = null; } catch(e){}
 
 
 
@@ -54760,6 +55174,177 @@ setInterval(() => { try { finBarSync(); } catch(e){} }, 500);
 
 
 
+const GIO_O = '#160a1c';
+const GIO_G = (b, y = 17) => `<g transform="translate(20 ${y}) scale(.8)" stroke="${GIO_O}" stroke-width="1" stroke-linejoin="round" stroke-linecap="round">${b}</g>`;
+const GIO_L = (d, c, w = 2) => `<path d="${d}" stroke="${GIO_O}" stroke-width="${w + 2}" fill="none"/><path d="${d}" stroke="${c}" stroke-width="${w}" fill="none"/>`;
+const GIO_H = d => `<path d="${d}" stroke="#fff" stroke-width=".8" fill="none" opacity=".55"/>`;
+const GIO_S = (x, y, r, c) => `<path d="M${x} ${y - r}L${x + r * .28} ${y - r * .28}L${x + r} ${y}L${x + r * .28} ${y + r * .28}L${x} ${y + r}L${x - r * .28} ${y + r * .28}L${x - r} ${y}L${x - r * .28} ${y - r * .28}Z" fill="${c}" stroke-width=".7"/>`;
+const GIO_DROP = (x, y, s, c) => `<path d="M${x} ${y - 4 * s}C${x + 1.6 * s} ${y - 1.8 * s} ${x + 2.6 * s} ${y - .4 * s} ${x + 2.6 * s} ${y + 1 * s}A${2.6 * s} ${2.6 * s} 0 0 1 ${x - 2.6 * s} ${y + 1 * s}C${x - 2.6 * s} ${y - .4 * s} ${x - 1.6 * s} ${y - 1.8 * s} ${x} ${y - 4 * s}Z" fill="${c}" stroke-width=".8"/>`;
+const GEM_MOTIF_OLD = {
+
+poison: GIO_G(`<path d="M0-10.5C3-5.5 7.2-1.6 7.2 3A7.2 7.2 0 0 1-7.2 3C-7.2-1.6-3-5.5 0-10.5Z" fill="#5ac81e"/>`
++ `<circle cx="-2.2" cy="3" r="2" fill="#d8ffb0"/><circle cx="2.6" cy="5.4" r="1.2" fill="#d8ffb0" stroke-width=".8"/><circle cx="2" cy="-.6" r=".9" fill="#d8ffb0" stroke-width=".7"/>`
++ GIO_H('M-4.4 0Q-4 -3-2-5.6')),
+damage: GIO_G(`<path d="M-2.8-9.5H2.8V-2.8H9.5V2.8H2.8V9.5H-2.8V2.8H-9.5V-2.8H-2.8Z" fill="#fff1d8"/><path d="M-2.8 2.8H2.8V9.5H-2.8Z" fill="#ffc890" stroke="none"/>` + GIO_H('M-1.4-8V-3.6')),
+protection: GIO_G(`<path d="M0-10.5L8.4-7.2V-.4C8.4 4.8 4.4 8.6 0 10.8C-4.4 8.6-8.4 4.8-8.4-.4V-7.2Z" fill="#a8d0ff"/>`
++ `<path d="M0-8.2V8.4C3.4 6.6 6.2 3.6 6.2-.4V-5.6Z" fill="#2c6cd0" stroke="none"/><path d="M0-10.5V10.8" stroke-width="1"/>` + GIO_H('M-6.6-5.4V-.6')),
+knowledge: GIO_G(`<path d="M0-4.6C-3-7-7-7-10.4-5.8V6.4C-7 5.2-3 5.2 0 7.4Z" fill="#fff6dc"/><path d="M0-4.6C3-7 7-7 10.4-5.8V6.4C7 5.2 3 5.2 0 7.4Z" fill="#eedaa8"/>`
++ `<path d="M-8.4-3.2Q-5-4.2-2-2.6M-8.4 0Q-5-1-2 .6M-8.4 3.2Q-5 2.2-2 3.8M2-2.6Q5-4.2 8.4-3.2M2 .6Q5-1 8.4 0" stroke="#8a6a3a" stroke-width=".8" fill="none"/>`, 18),
+radius: GIO_G(GIO_L('M-9.6-3.4A10 10 0 0 1-9.6 3.4M9.6-3.4A10 10 0 0 0 9.6 3.4', '#fff2d8', 1.6)
++ GIO_L('M0-6A6 6 0 1 1 0 6A6 6 0 1 1 0-6', '#ffe0a0', 1.8) + `<circle r="2.6" fill="#fff"/>`),
+cuts: GIO_G(`<g transform="rotate(18)"><path d="M0-10.4L2.4-2.4L10.4 0L2.4 2.4L0 10.4L-2.4 2.4L-10.4 0L-2.4-2.4Z" fill="#eef0ff"/>`
++ `<path d="M0-10.4L2.4-2.4L0 0ZM10.4 0L2.4 2.4L0 0ZM0 10.4L-2.4 2.4L0 0ZM-10.4 0L-2.4-2.4L0 0Z" fill="#a8acd0" stroke="none"/><circle r="1.8" fill="${GIO_O}"/></g>`),
+infinite: GIO_G(GIO_L('M0 0C-2.6-4.4-9.2-4.4-9.2 0S-2.6 4.4 0 0S9.2-4.4 9.2 0S2.6 4.4 0 0', '#effffd', 2.4)),
+energy: GIO_G(GIO_L('M0-10.4V-8M0 8V10.4M-10.4 0H-8M8 0H10.4', '#fff', 1.6) + `<circle r="6.6" fill="#e6f9ff"/><circle r="3.8" fill="#2a90f0" stroke-width=".8"/>` + GIO_H('M-4.6-1.6Q-4-4-1.6-4.8')),
+haste: GIO_G(`<path d="M-10-7L-.6 0L-10 7Z" fill="#ff8a1a"/><path d="M-.6-7L8.8 0L-.6 7Z" fill="#ffb84a"/>` + GIO_H('M-8.4-3.6L-4.4-.6')),
+vampire: GIO_G(`<path d="M-9.6-8Q0-1.6 9.6-8V-4.4Q0 2.4-9.6-4.4Z" fill="#4a0010"/><path d="M-5.6-2.8L-2.4-2L-4.4 7.6Z" fill="#fff"/><path d="M5.6-2.8L2.4-2L4.4 7.6Z" fill="#fff"/>`
++ GIO_DROP(4.6, 10.2, .7, '#ff2a3e')),
+burn: GIO_G(`<path d="M0-11C3.4-6.4 8-3.4 7.2 2.8A7.2 7.2 0 0 1-7.2 2.8C-7.6-1.8-4-4-2.4-8C-1.4-5.2-.2-4.2 1-4.4C1.4-6.4.6-8.6 0-11Z" fill="#ffc23a"/>`
++ `<path d="M0-1.6C2.2.6 3.6 2.4 3.2 4.6A3.2 3.2 0 0 1-3.2 4.6C-3.4 2.4-1.6 1.2 0-1.6Z" fill="#fff4b0" stroke-width=".8"/>`),
+ice: GIO_G([0, 60, 120].map(a => `<g transform="rotate(${a})">${GIO_L('M0-9.4V9.4M-2.8-7.4L0-5L2.8-7.4M-2.8 7.4L0 5L2.8 7.4', '#fff', 1.6)}</g>`).join('') + `<circle r="1.8" fill="#bff2ff"/>`),
+lightning: GIO_G(`<path d="M2.6-11L-6.4 1.4H-.6L-3 11L6.6-2H.8L3.6-11Z" fill="#fff"/><path d="M.8-2H6.6L-3 11L-.6 1.4Z" fill="#ffd21a" stroke="none" opacity=".55"/>`),
+retaingem: GIO_G(GIO_L('M-4.8-1V-4.6A4.8 4.8 0 0 1 4.8-4.6V-1', '#dfe8f4', 2.2)
++ `<rect x="-7.4" y="-1.6" width="14.8" height="11.4" rx="2" fill="#ffcf3a"/><circle cx="0" cy="3" r="1.8" fill="${GIO_O}" stroke="none"/><path d="M-.8 3.6H.8L1.2 7H-1.2Z" fill="${GIO_O}" stroke="none"/>` + GIO_H('M-5.6 0V6.4')),
+foilgem: GIO_G(GIO_S(-2.4, 0, 8.6, '#fff') + GIO_S(6, -6.4, 3.8, '#fff3a0') + GIO_S(5.6, 6.4, 3.2, '#b8f0ff')),
+
+holygem: GIO_G(`<path d="M0-11.4L2-8.6V-5.2H5.8L8.6-3.2L5.8-1.2H2V7.6L0 10.6L-2 7.6V-1.2H-5.8L-8.6-3.2L-5.8-5.2H-2V-8.6Z" fill="#fff1b0"/>`
++ `<path d="M2-3.2H5.8M0-1.2V7.4" stroke="#d8a030" stroke-width="1" fill="none"/>`),
+bloodgem: GIO_G(`<path d="M-7.6-8.4H7.6C7.6-1.6 4.4 1.4 0 1.4C-4.4 1.4-7.6-1.6-7.6-8.4Z" fill="#f0c050"/><ellipse cx="0" cy="-8.4" rx="7.6" ry="1.8" fill="#ff2a3e"/>`
++ `<path d="M-1.2 1.4H1.2V6.2H-1.2Z" fill="#d8a030"/><path d="M-5.6 9.6Q0 4.8 5.6 9.6Z" fill="#f0c050"/>` + GIO_H('M-5.6-5.6Q-5-2-2.6-.6')),
+glorygem: GIO_G(GIO_L('M-1.4 9.6C-7.6 7-10.4-1-6.4-9M1.4 9.6C7.6 7 10.4-1 6.4-9', '#3a8a1e', 1.2)
++ [[-8.6, 3.4, -30], [-9.4, -2, -10], [-7.8, -7, 20], [-4.6, 7.8, -60], [8.6, 3.4, 30], [9.4, -2, 10], [7.8, -7, -20], [4.6, 7.8, 60]]
+.map(([x, y, a]) => `<ellipse cx="${x}" cy="${y}" rx="1.7" ry="3.2" transform="rotate(${a} ${x} ${y})" fill="#6ad83a" stroke-width=".8"/>`).join('')
++ `<circle cx="0" cy="-1" r="2" fill="#fff4c0" stroke-width=".8"/>`),
+goldgem: GIO_G(`<path d="M-3-8.6H3L1.4-5.4C6-3.4 8.2.8 8.2 4.4C8.2 8.4 5 10.4 0 10.4C-5 10.4-8.2 8.4-8.2 4.4C-8.2.8-6-3.4-1.4-5.4Z" fill="#b8783a"/>`
++ `<path d="M-2.6-5.2H2.6" stroke="#ffe070" stroke-width="1.6"/><circle cx="0" cy="3.6" r="3.4" fill="#ffe060" stroke-width=".9"/><path d="M0 1.6V5.6" stroke-width=".9"/>` + GIO_H('M-5.6 1.6Q-6 4.4-4.6 6.8')),
+shadowgem: GIO_G(`<path d="M0-11L2.4-7.6V1.2H-2.4V-7.6Z" fill="#d4d4ec"/><path d="M0-9.6V.6" stroke="#8a8ab0" stroke-width=".8"/>`
++ `<path d="M-6.4 1.2H6.4L5.4 3.6H-5.4Z" fill="#8a5ad0"/><path d="M-1.4 3.6H1.4V8.6H-1.4Z" fill="#2a1a3a"/><circle cx="0" cy="9.8" r="1.6" fill="#8a5ad0"/>`),
+toxingem: GIO_G(`<path d="M-2.2-9H2.2V-4.4C5.2-3.4 7.4-.4 7.4 3A7.4 7.4 0 0 1-7.4 3C-7.4-.4-5.2-3.4-2.2-4.4Z" fill="#effff4"/>`
++ `<path d="M-7.1 1.6H7.1C7.2 6.6 3.6 10.4 0 10.4C-3.6 10.4-7.2 6.6-7.1 1.6Z" fill="#2ab81a" stroke="none"/><path d="M-2.2-9H2.2V-4.4C5.2-3.4 7.4-.4 7.4 3A7.4 7.4 0 0 1-7.4 3C-7.4-.4-5.2-3.4-2.2-4.4Z" fill="none"/>`
++ `<rect x="-2.8" y="-11.6" width="5.6" height="2.8" rx=".8" fill="#a86a3a"/><circle cx="-2" cy="5" r="1.1" fill="#c8ffa0" stroke="none"/><circle cx="2.4" cy="3.6" r=".8" fill="#c8ffa0" stroke="none"/>` + GIO_H('M-5 0Q-5.6 2-5 4')),
+pyregem: GIO_G(GIO_L('M-9 9L7.4 4.4M9 9L-7.4 4.4', '#8a4a1e', 2.6)
++ `<path d="M0-10.6C3-6.6 6.6-3.6 6 1.6A6 6 0 0 1-6 1.6C-6.4-2-3.4-4-2.2-7.2C-1.4-5-.4-4.2.6-4.4C1-6 .4-8 0-10.6Z" fill="#ffb02a"/>`
++ `<path d="M0-2C1.8 0 3 1.4 2.6 3.2A2.6 2.6 0 0 1-2.6 3.2C-2.8 1.4-1.4.4 0-2Z" fill="#fff0a0" stroke-width=".8"/>`),
+glaciergem: GIO_G(`<path d="M-8.6 9.4L-5.6-3.6L-2.6 9.4Z" fill="#fff"/><path d="M-2.8 9.4L0-11L2.8 9.4Z" fill="#fff"/><path d="M2.6 9.4L5.6-6L8.6 9.4Z" fill="#fff"/>`
++ `<path d="M0-11L2.8 9.4H0ZM-5.6-3.6L-2.6 9.4H-5.6ZM5.6-6L8.6 9.4H5.6Z" fill="#5ab4e8" stroke="none"/>` + GIO_L('M-10 9.4H10', '#e8f8ff', 1.2)),
+stormgem: GIO_G(GIO_L('M-9.4-8.4C-3-10 3-10 9.4-8.4M-7.4-4C-2-5.2 3-5 6.4-4M-4.4.2C-1 -.6 2.4-.4 4.6.4M-2.4 4.4C-.6 3.8 1.4 4 2.8 4.8M-.6 8.4L.8 9.6', '#3a4a8a', 2)),
+markgem: GIO_G(GIO_L('M-7 7L5.4-5.4', '#f0dcb0', 1.8)
++ `<path d="M9.4-9.4L3.2-7L7-3.2Z" fill="#fff"/><path d="M-7 7L-10.6 6.4L-9 4.2L-5.4 5.4ZM-7 7L-6.4 10.6L-4.2 9L-5.4 5.4Z" fill="#ffd84a"/>`),
+flowgem: GIO_G(GIO_L('M-9.4 5.6C-4.4 5.6-4.4-1.4 0-1.4S3.4-6.2 5.6-6.2', '#fff', 2.6) + `<path d="M4.6-10L10.4-6.2L4.6-2.4Z" fill="#fff"/>`
++ GIO_L('M-8.4 10C-4 10-3.4 4.6.8 4.6', '#cfe8ff', 1.2)),
+riftgem: GIO_G(`<path d="M-.6-11L3.4-5.6L.4-1.6L4.4 3.8L-.2 11L-2.4 4.4L-4.6 1L-1.4-4.2Z" fill="#2a0a52"/>`
++ `<path d="M-.4-8.6L1.8-5.4L-.8-1.4L2.4 3.6L-.2 8" stroke="#f0dcff" stroke-width="1.2" fill="none"/>` + GIO_S(6.4, -7, 2.4, '#fff') + GIO_S(-6.4, 6.6, 2, '#e8c8ff')),
+furygem: GIO_G(`<path d="M-6.6-5C-6.6-10.4 6.4-10.6 7.6-4.6C8.6.2 7.4 3.8 4.4 4.8H-4.4C-7.2 3.8-7.4-.6-6.6-5Z" fill="#fff0e0"/>`
++ `<path d="M-6.4-.6C-4.4-2.4-1.6-2.6 0-1" stroke-width="1" fill="none"/><rect x="-5" y="4.8" width="9.6" height="5" rx="1.2" fill="#3a6aff"/>` + GIO_H('M-4.4-6.2Q-3-8.6 0-9')),
+swiggem: GIO_G(`<path d="M-7-5H4.4V9.6H-7Z" fill="#f0b030"/>` + GIO_L('M4.4-2.2H7.6V5.8H4.4', '#d8c090', 1.8)
++ `<path d="M-8.4-5C-8.8-9.4-4.6-10.4-2.6-8.2C-.8-10.4 3.8-10 5.4-5.6C4.4-4-7.4-3.6-8.4-5Z" fill="#fff"/><path d="M-4-2V7M0-2V7" stroke="#c88010" stroke-width=".8"/>`),
+debtgem: GIO_G(`<circle r="8.6" fill="#ffd34a"/><circle r="6.2" fill="none" stroke="#c88a10" stroke-width="1"/><path d="M2.4-8.6L-1-2.6L2.6 1.2L-1.4 8.6" stroke="${GIO_O}" stroke-width="2.4" fill="none"/>`
++ `<path d="M2.4-8.6L-1-2.6L2.6 1.2L-1.4 8.6" stroke="#c0392b" stroke-width="1" fill="none"/>` + GIO_H('M-5.6-4Q-4-6.4-1.6-7')),
+linkgem: GIO_G(GIO_L('M-4.2-10.4V-2A4.2 4.2 0 0 0 4.2-2V-10.4M0 2.2V10.4', '#e8f4ff', 2.2)
++ GIO_L('M-8.6-7Q-10.4-4-8.6-1M8.6-7Q10.4-4 8.6-1', '#b8fff4', 1.2)),
+etchgem: GIO_G(`<g transform="rotate(40)"><rect x="-2" y="-11" width="4" height="8.6" rx="1" fill="#b8763a"/><path d="M-2.6-2.4H2.6V4.4L0 8.4L-2.6 4.4Z" fill="#e4ecf6"/><path d="M0-2.4V7" stroke="#9aa6b8" stroke-width=".8"/></g>`
++ GIO_S(-6.2, 6.4, 2.8, '#fff3a0') + GIO_S(-2.4, 9.4, 1.6, '#fff')),
+corruptgem: GIO_G(`<path d="M-9-6.6C-9-11 9-11 9-6.6V1.6C9 4.4 6.6 4.4 6.6 1.6V-1C6.6.8 4.4.8 4.4-1V6.4C4.4 9.6 1.4 9.6 1.4 6.4V-.4C1.4 1.4-1.4 1.4-1.4-.4V3C-1.4 5.6-4.4 5.6-4.4 3V-1.6C-4.4.4-6.8.4-6.8-1.6V0C-6.8 2-9 2-9 0Z" fill="#5a2a8a"/>`
++ `<circle cx="-3" cy="-5.6" r="1.6" fill="#7dff6a" stroke="none"/><circle cx="3.4" cy="-5.6" r="1.6" fill="#7dff6a" stroke="none"/>` + GIO_H('M-6.8-7.6Q-5.4-9.2-3-9.4')),
+dreamgem: GIO_G(GIO_L('M-8.6-6H1.6L-8.6 5H1.6', '#fff', 2.4) + GIO_L('M3.6-10H8.6L3.6-5.2H8.6', '#ffe8ff', 1.6) + GIO_S(6.8, 6, 2.6, '#fff3a0')),
+critgem: GIO_G(GIO_L('M-7.6 9.4L4.6-6.4', '#8a5a2a', 2.4)
++ `<path d="M1.6-9.6C5.6-12.4 11.6-7.4 9.6-.8L6.6-3.4L3.4-3.2L4.8-6.4Z" fill="#e8eef8"/><path d="M9.6-.8L6.6-3.4L8.4-6.6C10-5 10.4-2.8 9.6-.8Z" fill="#a8b0c8" stroke="none"/>`),
+lootgem: GIO_G(`<path d="M-8.4-1.6V-4.4C-8.4-8.6 8.4-8.6 8.4-4.4V-1.6Z" fill="#d88a32"/><path d="M-8.4-1.6H8.4V9H-8.4Z" fill="#a85a1a"/>`
++ `<path d="M-1.6-7.6H1.6V9H-1.6Z" fill="#ffd34a"/><rect x="-2.2" y="-1.6" width="4.4" height="3.6" rx=".6" fill="#ffd34a"/>`
++ `<path d="M0-12.4L2.4-10.4L0-8L-2.4-10.4Z" fill="#5ad8ff" stroke-width=".8"/>`, 18),
+blightgem: GIO_G(`<path d="M-8.4 8.4C-8.4-2.4-.4-9.4 9-9.4C9-.4 2 8.4-8.4 8.4Z" fill="#c8b040"/><path d="M-8.4 8.4L5.6-5.6M-3.6 3.6L-3.6-2.4M.6-.6L5-.8" stroke-width="1" fill="none"/>`
++ `<circle cx="3.4" cy="2.6" r="1.6" fill="#6a4a1a" stroke="none"/><circle cx="-1" cy="-4" r="1.2" fill="#6a4a1a" stroke="none"/>` + GIO_DROP(7, 7.4, .8, '#7cff3a')),
+claritygem: GIO_G(GIO_L('M2.6 2.6L8.4 8.4', '#8a5a2a', 3) + `<circle cx="-2" cy="-2" r="6.4" fill="#e8fbff"/><circle cx="-2" cy="-2" r="6.4" fill="none" stroke="#e0b040" stroke-width="1.4"/>`
++ `<circle cx="-2" cy="-2" r="7.4" fill="none"/>` + GIO_H('M-5.6-3.4Q-5-5.6-3-6')),
+puritygem: GIO_G(`<path d="M0 6C-4.4 4.4-9 .6-10-4.4C-5.6-4.6-1.6-1.6 0 6Z" fill="#ffc8e4"/><path d="M0 6C4.4 4.4 9 .6 10-4.4C5.6-4.6 1.6-1.6 0 6Z" fill="#ffc8e4"/>`
++ `<path d="M0-10.6C3.4-6.6 3.6-1 0 6C-3.6-1-3.4-6.6 0-10.6Z" fill="#fff"/>` + GIO_L('M-6.6 9H6.6', '#5ad89a', 1.4)),
+distortgem: GIO_G(GIO_L('M0 0C0-2.2 3-2.2 3 0C3 3-1 4.2-3.4 2C-6.4-.8-3.6-6.2 1-6.2C6.2-6.2 8.4-.8 6.4 3.4C4.2 8.4-4 9.6-8.6 4.4', '#fff', 2)),
+depthgem: GIO_G(`<circle r="8.8" fill="#eef4fa"/><path d="M-6.2 4.4A7.4 7.4 0 0 1 6.2 4.4" stroke="none" fill="none"/>`
++ `<path d="M-6.4-3.6L-5-2.8M0-7.2V-5.6M6.4-3.6L5-2.8M-7.4 1.4H-5.8M7.4 1.4H5.8" stroke="#1a5a9a" stroke-width="1.2" fill="none"/>`
++ `<path d="M0 1.4L5-4.6" stroke="${GIO_O}" stroke-width="2.8"/><path d="M0 1.4L5-4.6" stroke="#e8302a" stroke-width="1.4"/><circle cx="0" cy="1.4" r="1.8" fill="#1a5a9a"/><path d="M-3.4 6H3.4" stroke="#1a5a9a" stroke-width="1.4"/>`),
+summongem: GIO_G(GIO_L('M0-9A9 9 0 1 1 0 9A9 9 0 1 1 0-9M0-8.4L7.3 4.2H-7.3Z', '#effffd', 1.3) + `<circle r="2.2" fill="#3ac8e0" stroke-width=".9"/>`),
+bleedgem: GIO_G(GIO_L('M-8-7.4L7.4 1.6', '#ffd0d4', 2.6) + GIO_DROP(-3, 3.6, 1, '#ff2a3e') + GIO_DROP(3.4, 7.4, .85, '#ff2a3e')),
+ragegem: GIO_G([0, 90, 180, 270].map(a => `<g transform="rotate(${a})">${GIO_L('M-1.8-9Q-1.8-1.8-9-1.8', '#fff', 2.2)}</g>`).join('')),
+naturegem: GIO_G(`<path d="M-1.6 2H1.6L2.4 10.4H-2.4Z" fill="#8a5a2a"/><circle cx="-4.4" cy="-1.4" r="4.6" fill="#2a9a3a"/><circle cx="4.4" cy="-1.4" r="4.6" fill="#2a9a3a"/>`
++ `<circle cx="0" cy="-5.6" r="5.4" fill="#3ab84a"/>` + GIO_H('M-3.4-7.6Q-2-9.6.4-9.6')),
+spiritgem: GIO_G(`<path d="M0-10.6C6.4-6.6 8.4 1 5.4 6C3.4 9.4-3 9.4-5.4 6.4C-7.6 3.2-6.6-1.2-3.4-3.4C-3.2-.4-1.4 1 0 .2C-1.2-3.2.8-6.4 0-10.6Z" fill="#e8fff8"/>`
++ `<circle cx="-1.8" cy="3.6" r="1.1" fill="${GIO_O}" stroke="none"/><circle cx="2.4" cy="3.6" r="1.1" fill="${GIO_O}" stroke="none"/>`),
+wildgem: GIO_G(`<path d="M0 .6C3.6.6 6.6 4.4 5.4 7.4C4.6 9.4 2 9 0 8.4C-2 9-4.6 9.4-5.4 7.4C-6.6 4.4-3.6.6 0 .6Z" fill="#fff4e0"/>`
++ [[-7.4, -1.6, 2], [-3, -6.6, 2.2], [3, -6.6, 2.2], [7.4, -1.6, 2]].map(([x, y, r]) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 1.3}" fill="#fff4e0" stroke-width=".9"/>`).join('')),
+halogem: GIO_G(`<ellipse cx="0" cy="-2" rx="9" ry="3.6" fill="none" stroke="${GIO_O}" stroke-width="4.4"/><ellipse cx="0" cy="-2" rx="9" ry="3.6" fill="none" stroke="#fff2a0" stroke-width="2.4"/>`
++ GIO_L('M-4 5L-5.6 8.6M0 5.6V9.6M4 5L5.6 8.6', '#ffd24a', 1.2)),
+dawngem: GIO_G(`<path d="M-7 4.4A7 7 0 0 1 7 4.4Z" fill="#ffa030"/>` + GIO_L('M0-9V-5.4M-7.4-6.2L-5.2-3.8M7.4-6.2L5.2-3.8', '#fff3b0', 1.4)
++ GIO_L('M-10.2 4.4H10.2M-6 8.2H6', '#fff', 1.4)),
+wrathgem: GIO_G(`<path d="M-1 4C-5.6 3.6-10.4-.4-11-8C-8.6-5.6-6.6-5.4-5.4-7.4C-4.6-4-3-2.6-1.4-3.6Z" fill="#ffcf3a"/><path d="M1 4C5.6 3.6 10.4-.4 11-8C8.6-5.6 6.6-5.4 5.4-7.4C4.6-4 3-2.6 1.4-3.6Z" fill="#ffcf3a"/>`
++ `<path d="M-2.6-1.6Q-6.4-1.6-8.4-5M2.6-1.6Q6.4-1.6 8.4-5" stroke="#e8501a" stroke-width="1" fill="none"/><path d="M0-6.4C2.2-3.4 3 0 1.6 2.6Q0 4.6-1.6 2.6C-3 0-2.2-3.4 0-6.4Z" fill="#ff5a1a"/>`),
+aegisgem: GIO_G(`<circle r="9" fill="#f0c050"/><circle r="6.2" fill="#fff3c8"/><path d="M0 4.4C-1.8 2.8-4 1.2-4-1.2A2 2 0 0 1 0-1.8A2 2 0 0 1 4-1.2C4 1.2 1.8 2.8 0 4.4Z" fill="#ff4a5a" stroke-width=".9"/>`
++ GIO_H('M-7-2Q-6.4-5.6-3.6-7')),
+zealgem: GIO_G(`<path d="M-2.4-10H2.4L1.4 3.2H-1.4Z" fill="#fff"/><circle cx="0" cy="7.4" r="2.2" fill="#fff"/>` + GIO_L('M-6.4-6.4Q-9-2-6.4 2.4M6.4-6.4Q9-2 6.4 2.4', '#ffe070', 1.4)),
+countergem: GIO_G(GIO_L('M6.4 9V-1A5.4 5.4 0 0 0-4.4-1V2.6', '#fff', 2.4) + `<path d="M-8.4 1.6H-.4L-4.4 7.6Z" fill="#fff"/>` + GIO_S(7.2, -8, 2.6, '#ffe070')),
+arenagem: GIO_G(`<path d="M-10 9.6V-3.6Q0-9.6 10-3.6V9.6Z" fill="#f4cc96"/>`
++ `<path d="M-7.6-.4H-5.2V2.4H-7.6ZM-3.6-1.2H-1.2V2H-3.6ZM1.2-1.2H3.6V2H1.2ZM5.2-.4H7.6V2.4H5.2ZM-7.6 5H-5.2V9.6H-7.6ZM-3.6 5H-1.2V9.6H-3.6ZM1.2 5H3.6V9.6H1.2ZM5.2 5H7.6V9.6H5.2Z" fill="#7a3a14" stroke="none"/>`
++ `<path d="M-10 3.6H10" stroke-width="1"/>`),
+snipergem: GIO_G(GIO_L('M0-6.8A6.8 6.8 0 1 1 0 6.8A6.8 6.8 0 1 1 0-6.8M0-10.6V-3M0 3V10.6M-10.6 0H-3M3 0H10.6', '#fff', 1.6) + `<circle r="1.8" fill="#ff2a2a"/>`),
+galegem: GIO_G(GIO_L('M-10-4.4H2.4A3 3 0 1 0-.6-7.4M-10 .8H6.4A3 3 0 1 1 3.4 3.8M-8 6H-.4', '#fff', 1.8)),
+surgegem: GIO_G(`<path d="M-10 9.4C-9 1-3.6-8.4 4.4-9.4C8.6-9.8 10.4-6.6 9-4.4C7.4-6.6 3.6-5.6 3.6-2.4C3.6 1 7 2 8.4.6C8 5 4 9.4-1 9.4Z" fill="#e8fbff"/>`
++ `<path d="M-6 6.6C-4.6.6-1.4-4.4 2-6" stroke="#2a8ad8" stroke-width="1.2" fill="none"/>`),
+runegem: GIO_G(`<path d="M-6.4-9.6C-1-11.4 5-10.6 7.4-7.6C9-2 8.6 5 6.6 9.4C2 10.6-3.4 10.6-7.6 8.8C-9-2-8.6-6.6-6.4-9.6Z" fill="#b6aec8"/>`
++ GIO_L('M-2.2-6.6V7.4M-2.2-6.6L3.6-3.2L-2.2 0L3.6 6.4', '#f0e0ff', 1.6)),
+foldgem: GIO_G(`<path d="M-7.4-10.4H3L8-5.4V10.4H-7.4Z" fill="#fff"/><path d="M3-10.4V-5.4H8Z" fill="#c8b6ff"/>`
++ `<path d="M-4.4 3.6L4.4-5" stroke="#7a5aff" stroke-width="1" stroke-dasharray="1.6 1.4" fill="none"/>`
++ `<path d="M-4.6 8.2H4.6" stroke="#7a5aff" stroke-width="1.2"/>`),
+bellgem: GIO_G(`<path d="M-7.4 5C-7.4-.4-6.2-7.6 0-7.6C6.2-7.6 7.4-.4 7.4 5L9.2 6.4V8H-9.2V6.4Z" fill="#e89a2a"/><circle cx="0" cy="9.6" r="1.8" fill="#8a4a10"/>`
++ `<circle cx="0" cy="-9" r="1.4" fill="#e89a2a" stroke-width=".8"/>` + GIO_H('M-4.6 2.4Q-4.6-3.4-2-5.4')),
+tipsygem: GIO_G(`<path d="M-8.4-8.4H8.4L0 1.4Z" fill="#fff"/><path d="M-6-5.6H6L0 1.4Z" fill="#ff6aa8" stroke="none"/><path d="M-8.4-8.4H8.4L0 1.4Z" fill="none"/>`
++ `<path d="M0 1.4V8.4" stroke-width="2.6"/><path d="M0 1.4V8.4" stroke="#fff" stroke-width="1"/><path d="M-4.4 9.6H4.4" stroke-width="2.6"/><path d="M-4.4 9.6H4.4" stroke="#fff" stroke-width="1"/>`
++ `<circle cx="4" cy="-9.4" r="2" fill="#7ac83a" stroke-width=".8"/><path d="M4-9.4L7.6-12" stroke-width=".8"/>`),
+collectgem: GIO_G([6.6, 2, -2.6].map(y => `<path d="M-7.4 ${y}V${y + 2.6}A7.4 2.6 0 0 0 7.4 ${y + 2.6}V${y}" fill="#e0a020"/><ellipse cx="0" cy="${y}" rx="7.4" ry="2.6" fill="#ffd84a"/>`).join('')
++ `<path d="M0-4.2V-1" stroke="#c88010" stroke-width="1.2"/>` + GIO_S(-7, -8, 2.4, '#fff')),
+paybackgem: GIO_G(`<path d="M-10 7C-7.4-3-1.4-8.4 7.4-9.4C9-8.6 9.4-7 8.4-5.8C1.4-4.6-3.4 0-5.6 8.4C-7.4 9.4-9.6 8.8-10 7Z" fill="#f0a050"/>`
++ GIO_L('M9.4 2.6A6 6 0 0 1 1.4 8.4', '#fff', 1.4) + `<path d="M3.4 6.2L.4 8.6L3.6 10.6Z" fill="#fff" stroke-width=".8"/>`),
+tethergem: GIO_G(GIO_L('M-4.4-3.4C.6-8 -.6 7.4 4.4 3.4', '#fff', 1.4) + `<circle cx="-6" cy="-5" r="3.4" fill="#c8fff6"/><circle cx="6" cy="5" r="3.4" fill="#c8fff6"/>`
++ `<circle cx="-6.8" cy="-5.8" r="1" fill="#fff" stroke="none"/><circle cx="5.2" cy="4.2" r="1" fill="#fff" stroke="none"/>`),
+anchorgem: GIO_G(GIO_L('M0-6.4V9M-5-3.2H5M-8.4 2.4C-7.6 7.6-3.4 9.6 0 9C3.4 9.6 7.6 7.6 8.4 2.4', '#e8f8f6', 2) + `<circle cx="0" cy="-8.6" r="2.2" fill="none" stroke="${GIO_O}" stroke-width="3.6"/><circle cx="0" cy="-8.6" r="2.2" fill="none" stroke="#e8f8f6" stroke-width="1.6"/>`),
+wardgem: GIO_G(`<circle cx="0" cy="-8" r="3" fill="#a86a3a"/><path d="M-1.6-5.4H1.6V-.4H-1.6Z" fill="#a86a3a"/><path d="M-7.4-.4H7.4V3.6H-7.4Z" fill="#5a3a20"/>`
++ `<path d="M-4.6 5.4H4.6V7.4C4.6 9 2 10.4 0 11C-2 10.4-4.6 9-4.6 7.4Z" fill="#a8ccff"/>`),
+permgem: GIO_G(`<path d="M-7.4-7.4Q-7.4-11 0-11Q7.4-11 7.4-7.4V9.6H-7.4Z" fill="#dcd2ec"/>`
++ `<path d="M-4.4-6H4.4M-4.4-2.4H4.4M-4.4 1.2H2.4M-4.4 4.8H3.4" stroke="#6a5a8a" stroke-width="1.2"/>` + GIO_H('M-5.6-7.4Q-5-9.2-3-9.6')),
+fencegem: GIO_G(GIO_L('M0-8.4V8.4M-5.4 9.6H5.4M-8.4-5.4H8.4', '#fff6d0', 1.4)
++ `<path d="M-8.4-5.4L-11 1M-8.4-5.4L-5.8 1M8.4-5.4L5.8 1M8.4-5.4L11 1" stroke-width=".9" fill="none"/>`
++ `<path d="M-11.4 1H-5.4A3 3 0 0 1-11.4 1ZM5.4 1H11.4A3 3 0 0 1 5.4 1Z" fill="#fff0b0"/><circle cx="0" cy="-8.8" r="1.4" fill="#fff6d0"/>`),
+mfdgem: GIO_G(`<path d="M-7.4-1.4C-7.4-9.4 7.4-9.4 7.4-1.4C7.4 1.6 5.6 3 4.4 3.6V7.4H-4.4V3.6C-5.6 3-7.4 1.6-7.4-1.4Z" fill="#f4f0e6"/>`
++ `<ellipse cx="-3" cy="-1.4" rx="2" ry="2.2" fill="${GIO_O}" stroke="none"/><ellipse cx="3" cy="-1.4" rx="2" ry="2.2" fill="${GIO_O}" stroke="none"/>`
++ `<path d="M0 1.4L-.9 3.4H.9Z" fill="${GIO_O}" stroke="none"/><path d="M-1.6 5V7.4M1.6 5V7.4" stroke-width=".8"/>` + GIO_H('M-5.4-3.4Q-5-6.4-2-7.4')),
+spreadgem: GIO_G(GIO_DROP(0, -3, 1.6, '#7cff3a') + GIO_L('M-2.6 4.4L-5.6 7M2.6 4.4L5.6 7', '#fff', 1.2)
++ GIO_DROP(-7.4, 9.6, .7, '#b8ff7a') + GIO_DROP(7.4, 9.6, .7, '#b8ff7a')),
+lullgem: GIO_G(GIO_L('M-8.6-1.4Q0 6.4 8.6-1.4', '#fff', 2.2) + GIO_L('M-5.4 2.6L-6.8 5.4M0 3.8V6.8M5.4 2.6L6.8 5.4', '#fff', 1.2)
++ `<path d="M-4.4-6.6Q0-9.4 4.4-6.6" stroke="#e8dcff" stroke-width="1" fill="none" opacity=".7"/>`),
+tidegem: GIO_G([-5.4, 0, 5.4].map((y, i) => GIO_L(`M-9.4 ${y}q2.35-2.6 4.7 0t4.7 0t4.7 0t4.7 0`, i === 1 ? '#bfe8ff' : '#fff', 1.6)).join('')),
+harmonygem: GIO_G(`<path d="M-3.4-7.4L8-9.6V-6.2L-3.4-4Z" fill="#fff"/><path d="M-3.4-7.4V6M8-9.6V3.8" stroke-width="2.8"/><path d="M-3.4-7.4V6M8-9.6V3.8" stroke="#fff" stroke-width="1.2"/>`
++ `<ellipse cx="-6" cy="6.4" rx="3.2" ry="2.4" transform="rotate(-20 -6 6.4)" fill="#fff"/><ellipse cx="5.4" cy="4.2" rx="3.2" ry="2.4" transform="rotate(-20 5.4 4.2)" fill="#fff"/>`),
+hypegem: GIO_G(`<path d="M-5.6-3.4L5.6-9.4V9.4L-5.6 3.4Z" fill="#fff0c8"/><path d="M-9.4-3.4H-5.6V3.4H-9.4Z" fill="#e85a1a"/><path d="M-6.6 3.4L-5 8.4H-2.4L-3.6 3.6" fill="#e85a1a"/>`
++ GIO_L('M8.6-3.4Q10-0 8.6 3.4', '#fff', 1.2) + GIO_H('M-3.4-1.6L3.6-5.4')),
+encoregem: GIO_G(`<path d="M-2.2-.6H2.2L1 9.4H-1Z" fill="#3a3a4e"/><circle cx="0" cy="-5" r="5" fill="#d8dcec"/>`
++ `<path d="M-3.6-5H3.6M0-9.4V-.6M-2.6-8.2L2.6-1.8M2.6-8.2L-2.6-1.8" stroke="#7a7e98" stroke-width=".7"/><circle cx="0" cy="-5" r="5" fill="none"/>`
++ GIO_S(7.4, -8.4, 2.6, '#fff')),
+covergem: GIO_G(`<path d="M-9-9L-5-5.4H5L9-9V3.4C9 7.8 5 10.4 0 10.4C-5 10.4-9 7.8-9 3.4Z" fill="#8a6a3a"/>`
++ `<circle cx="-3.8" cy="-.6" r="3.6" fill="#fff"/><circle cx="3.8" cy="-.6" r="3.6" fill="#fff"/><circle cx="-3.8" cy="-.6" r="1.7" fill="${GIO_O}" stroke="none"/><circle cx="3.8" cy="-.6" r="1.7" fill="${GIO_O}" stroke="none"/>`
++ `<path d="M-1.4 3.4H1.4L0 6.4Z" fill="#ffb03a" stroke-width=".8"/>`),
+nimbusgem: GIO_G(`<path d="M-6.4 3.4C-10 3.4-10.4-2.4-6.6-2.8C-6.6-7.4-.6-9-1.4-4.6C.4-8.6 6.4-7.6 6.2-3.4C10-3.4 10.4 3.4 6.4 3.4Z" fill="#fff"/>`
++ `<path d="M.6 3.4L-2.4 8H.4L-1.2 11.6L3.6 6.4H.8L2.6 3.4Z" fill="#ffd21a" stroke-width=".8"/>` + GIO_H('M-7.4.6Q-8-1-6.6-1.6')),
+relaygem: GIO_G(`<path d="M-8.6 10V-1.6A8.6 8.6 0 0 1 8.6-1.6V10H4.6V-1.4A4.6 4.6 0 0 0-4.6-1.4V10Z" fill="#ece6fa"/><path d="M-4.6-1.4A4.6 4.6 0 0 1 4.6-1.4V10H-4.6Z" fill="#7a4ae0" stroke="none"/>`
++ `<path d="M0 7.6C-1.8 6.2-3.4 4.8-3.4 3.2A1.7 1.7 0 0 1 0 2.6A1.7 1.7 0 0 1 3.4 3.2C3.4 4.8 1.8 6.2 0 7.6Z" fill="#ff6a8a" stroke-width=".8"/>` + GIO_H('M-7-2Q-6.4-6-3.4-8')),
+gategem: GIO_G(`<ellipse rx="6.6" ry="9.6" fill="#2a1260"/>` + GIO_L('M0 0C0-2 2.4-2 2.4 0C2.4 2.8-1.4 3.6-3 1.4C-4.6-1.4-2-5.4 1.4-5C4.6-4.6 5.4-.4 4.4 2.6', '#e0c8ff', 1.2)
++ `<ellipse rx="6.6" ry="9.6" fill="none" stroke="#c89aff" stroke-width="1"/>`)
+};
+{ const _gs = gemSVG; gemSVG = function(g, size = 16){ const r = _gs.apply(this, arguments);
+return g && !g.rune && GEM_MOTIF_OLD[g.type] && typeof r === 'string' && size >= 20 ? r.replace(/<\/svg>\s*$/, GEM_MOTIF_OLD[g.type] + '</svg>') : r; }; }
+
+
+
+
+
+
 
 const RW = {snap:null, run:-1, src:'', known:new Set()};
 const rwSilent = () => PREVIEW || FASTFWD || (typeof C3SV !== 'undefined' && C3SV.resuming);
@@ -55383,6 +55968,7 @@ if(st === 'off') s.guard = Math.max(0, (s.guard || 0) - (T.guard || 0));
 else if(st === 'def') s.power = Math.max(0, (s.power || 0) - (T.power || 0));
 else if(sp === 'one') s.guard = Math.max(0, (s.guard || 0) - (T.guard || 0)); }
 if((v === 'F' || v === 'FU') && tc < koVCost(c.key, v === 'F' ? 'N' : 'U')) s.foilCost = true; else delete s.foilCost;
+if(typeof gmvLate === 'function') gmvLate(c, s);
 }
 if(d.punchCard){
 const st = koStyleOfCard(c, d), up = !!c.upgraded, fo = isFoil(c), ref = _st.call(this, {...c, gems:(c.gems || []).filter(g => g.type === 'foilgem')});
@@ -55636,6 +56222,18 @@ t.innerHTML = `${h.name || 'Knockout Champion'} fights as <b>${o.name}</b>`; doc
 const h = S.heroes[a.h], c = h && h.hand.find(x => x.id === a.card);
 if(c && c.key === 'ko_entrance' && !a.opt && !h.koStyle) return koStyleOpen(h, id => { if(id) dispatch({...a, opt:id}); else deselect(); });
 return _pd.apply(this, arguments); }; }
+
+
+
+
+
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+try { if(c && s && !c.rune && c.gems && c.gems.length && typeof KOV !== 'undefined' && KOV[c.key] && c.gems.some(g => g && !g.rune && GM4_NAMES[g.type])){
+let pb = 0; for(const g of c.gems) if(g && !g.rune && GM4_NAMES[g.type] && g.type !== 'malicegem') pb += gm4Pc(g);
+if(pb){ const b = _st.call(this, {...c, gems:c.gems.filter(g => !(g && !g.rune && GM4_NAMES[g.type]))});
+for(const f of ['power', 'guard']) if(b[f] > 0) s[f] = gm4Up(b[f], pb);
+} } } catch(e){ console.error(e); }
+return s; }; }
 
 
 
@@ -58258,6 +58856,7 @@ setInterval(ggScan, 1500);
 const GG_THEMES = [
 ['Damage and value', ['damage', 'lightning', 'radius', 'cuts']],
 ['Debuffs', ['poison', 'burn', 'ice']],
+['Status stacks and hits', ['bolstergem', 'malicegem', 'resonancegem', 'flurrygem']],
 ['Defense and healing', ['protection', 'bulwarkgem', 'wardinggem', 'secondwindgem', 'stoneskingem', 'vampire']],
 ['Risk and timing', ['bloodpactgem', 'gamblegem', 'openergem', 'finalegem']],
 ['Cards and energy', ['knowledge', 'energy', 'infinite', 'haste', 'retaingem', 'foilgem', 'overturegem', 'echogem']],
@@ -58367,6 +58966,32 @@ g.insertAdjacentHTML('afterbegin', `<div class="ghead">${n} result${n === 1 ? ''
 { const _sg = showGlossary; showGlossary = function(tab, sub){ const r = _sg.apply(this, arguments);
 if((tab || 'cards') === 'gems'){ try { ggRender(); } catch(e){ console.warn('gemgloss', e); } }
 return r; }; }
+
+
+
+
+
+const HM_ALL = new Set(['de_snarefield']), HM_SC = new Set(['de_spottercall']);
+const hmN = c => (c.gems || []).filter(g => g && !g.rune && g.type === 'markgem').reduce((a, g) => a + 5 * (g.tier - 1) * (g.fleeting ? FLEET_MULT : 1), 0);
+{ const _cs = canSocket; canSocket = function(c, g){
+const r = _cs.apply(this, arguments);
+if(r && c && g && !g.rune && g.type === 'markgem' && (HM_ALL.has(c.key) || HM_SC.has(c.key)) && /^No .*enemy target on this card$/.test(r)) return '';
+return r; }; }
+{ const _st = stats; stats = function(c){
+const s = _st.apply(this, arguments);
+try { if(c && c.gems && c.gems.length && (HM_ALL.has(c.key) || HM_SC.has(c.key))){
+const n = hmN(c);
+if(n){ const s0 = _st.call(this, {...c, gems:c.gems.filter(g => g.type !== 'markgem')}); s.mark = s0.mark;
+if(HM_ALL.has(c.key)) s.markAll = (s.markAll || 0) + n; else s.ax = {...(s.ax || {}), sc:((s.ax && s.ax.sc) || 0) + n}; } } } catch(e){}
+return s; }; }
+
+const hmFx = s => typeof s === 'string' ? s.replace(/(Apply \+\d+ Mark)(?! to each target)/, '$1 to each target') : s;
+GEM_TYPES.markgem.fx = (_f => t => hmFx(_f(t)))(GEM_TYPES.markgem.fx);
+{ const _gf = gemFx; gemFx = function(g){ const r = _gf.apply(this, arguments); return g && !g.rune && g.type === 'markgem' ? hmFx(r) : r; }; }
+{ const _gt = gemTileHTML; gemTileHTML = function(g){ const r = _gt.apply(this, arguments);
+return g && !g.rune && g.type === 'markgem' ? r.replace('Attacks and Skills that hit enemies', 'Attacks and Skills that target enemies') : r; }; }
+{ const _gi = ggItem; ggItem = function(t){ const r = _gi.apply(this, arguments);
+return t === 'markgem' && typeof r === 'string' ? r.replace('Attacks and single-target Skills', 'Attacks and Skills that target enemies') : r; }; }
 
 
 
@@ -67459,17 +68084,19 @@ let T = [];
 if(it.dmg){ try { T = atkTargets(e, it).map(x => x[0]); } catch(x){} }
 else if(tauntExtra(e)){ const tn = c3TauntTgt(e); if(tn) T = [tn]; }
 T = T.filter(u => u && u.hero && !u.dead && u.status.deCover > 0);
-let fired = null;
+let fired = null; const gain = {}, shots = {};
 for(const u of T){
 const sh0 = deShooter(u); if(!sh0) continue; const K = deShotsOf(sh0);
 for(let i = 0; i < K && !e.dead && e.hp > 0 && u.status.deCover > 0; i++){
 const sh = deShooter(u); if(!sh) break;
 if(!fired){ let c = false; try { c = deShotDmg(sh, u.status.deCover, e).crit; } catch(x){} fired = {hero:u.id, K:0, crit:c, sg:u.status.deSafeguard || 0, n:u.status.deCover}; }
+const b0 = u.block || 0;
 try { const p = deCoverShot(u, e, i === 0); if(p && p.catch) p.catch(() => {}); } catch(x){}
+gain[u.id] = (gain[u.id] || 0) + Math.max(0, (u.block || 0) - b0); shots[u.id] = (shots[u.id] || 0) + 1;
 fired.K++;
 }
 }
-if(fired){ const s2 = grab(); R.cover = {...diff(s1, s2), ...fired}; if(e.dead || e.hp <= 0) R.dead = 'cover'; }
+if(fired){ const s2 = grab(); R.cover = {...diff(s1, s2), ...fired}; R.gain = gain; R.shots = shots; if(e.dead || e.hp <= 0) R.dead = 'cover'; }
 }
 if(R.trap.dmg || R.trap.blk || R.trap.aeg || R.cover || R.cancel || R.dead) out.set(e.id, R);
 }
@@ -67483,6 +68110,7 @@ return out;
 }
 function cvSim(){
 if(PREVIEW || S.phase !== 'hero' || !S.enemies || !alive().length) return new Map();
+if(CVS.freeze) return CVS.map;
 const sig = cvSig(); if(sig === CVS.sig) return CVS.map;
 const anyCover = heroList().some(h => h.status.deCover > 0 && !h.dead), anyTrap = alive().some(e => e.c3traps && e.c3traps.length);
 const out = new Map();
@@ -67722,7 +68350,7 @@ return {v, crit};
 async function deCoverShot(hero, e, first){
 const sh = deShooter(hero); if(!sh || e.dead) return;
 const n = hero.status.deCover;
-const sg = first ? (hero.status.deSafeguard || 0) : 0;
+const sg = hero.status.deSafeguard || 0;
 if(sg) gainBlock(hero, sg, true);
 if(!PREVIEW) updateUnit(hero);
 const he = histBegin(sh, `Cover shot (${hero.name})`);
@@ -67762,8 +68390,46 @@ const P = deCoverPlan(), skip = [...P].filter(([e, o]) => o.lethal).map(([e]) =>
 if(!skip.length) return _inc.apply(this, arguments);
 const hold = skip.map(e => [e, e.intentDone]); skip.forEach(e => { e.intentDone = true; });
 try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, v]) => { e.intentDone = v; }); } }; }
+
+
+function incHeartBlk(){ let t = 0; for(const u of living()) if(u.status.heartForest) t += typeof pbAdd === 'function' ? pbAdd(u, 'heartForest', u.status.heartForest) : u.status.heartForest; return t; }
+function incSgSeq(h, blk0, n){
+if(PREVIEW || h.dead || S.phase !== 'hero' || !(h.status.deSafeguard > 0)) return null;
+const M = cvSim(), A = alive().filter(e => !e.dead); let any = false;
+const gains = A.map(e => { const R = M.get(e), g = R && R.gain && R.gain[h.id] || 0; if(g) any = true; return g; });
+if(!any) return null;
+const hold = A.map(e => e.intentDone), steps = []; CVS.freeze = true;
+try {
+A.forEach(e => { e.intentDone = true; }); incomingFor(h); let len = (h._incHits || []).length;
+A.forEach((e, k) => { e.intentDone = hold[k]; incomingFor(h); const H = h._incHits || []; steps.push({gain:gains[k], hits:H.slice(len)}); len = H.length; });
+} finally { A.forEach((e, k) => { e.intentDone = hold[k]; }); CVS.freeze = false; }
+incomingFor(h);
+const pois = h.status.intangible ? Math.min(1, h.status.poison || 0) : (h.status.poison || 0), tot = gains.reduce((a, g) => a + g, 0);
+let b = blk0, abs = 0; for(const st of steps){ b += st.gain; for(const v of st.hits){ const a = Math.min(b, v); b -= a; abs += a; } }
+abs += Math.min(b, pois);
+h._incSeq = {steps, src:h._incHits, pois};
+return {eff: abs >= n ? blk0 + tot : abs, gain:tot};
+}
+function incBlkEff(h, blk0, n){ try { const q = incSgSeq(h, blk0, n); h._incSgGain = q ? q.gain : 0; return q ? q.eff : blk0; } catch(x){ return blk0; } }
+{ const _il = incLethal; incLethal = function(h, blk){
+const q = h._incSeq; if(!q || q.src !== h._incHits) return _il.apply(this, arguments);
+const hpr = incHealPerHit(h), mx = h.maxHp || h.hp; let hp = h.hp - q.pois, b = (h.block || 0) + incHeartBlk();
+if(hp <= 0) return true;
+for(const st of q.steps){ b += st.gain; for(const v of st.hits){ const a = Math.min(b, v); b -= a; hp -= v - a; if(hp <= 0) return true; if(hpr) hp = Math.min(mx, hp + hpr); } }
+return false; }; }
 { const _ui = updateIncoming; updateIncoming = function(){
 const r = _ui.apply(this, arguments);
+try { if(PREVIEW) return r;
+for(const h of heroList()){
+if(h.dead || h._incRock > 0 || h._incVent > 0) continue;
+const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
+const n = incomingFor(h); if(!n) continue;
+const blk0 = (h.block || 0) + incHeartBlk(), blk = incBlkEff(h, blk0, n); if(blk === blk0) continue;
+const through = Math.max(0, n - blk), kind = through > 0 ? 'broken' : 'safe', lethal = incLethal(h, blk), hpr = incHealPerHit(h);
+box.className = 'incoming ' + kind;
+box.innerHTML = kind === 'broken' ? `<span class="ib">${INC_ICON.broken}<b>${blk}</b></span><span class="ir">${INC_ICON.hit}<b>${through}</b>${lethal ? `<i class="dpk">${INC_ICON.skull}</i>` : ''}</span>` : INC_ICON.safe + `<b>${n}</b>`;
+box.dataset.tip = (kind === 'safe' ? `Incoming this round: ${n} damage – fully blocked.` : `Incoming this round: ${n} damage – your Block absorbs ${blk}, ${through} damage hits your HP.`) + ` Includes ${h._incSgGain} Block from Safeguard (the Cover fires before each hit).`
++ (hpr && (h._incHits || []).length ? ` Heals ${hpr} HP per hit.` : '') + (lethal ? ' This would kill the hero!' : ''); } } catch(x){}
 try { if(PREVIEW) return r; const P = deCoverPlan();
 for(const h of heroList()){ const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
 const sgN = [...P.values()].filter(o => o.hero === h).reduce((a, o) => a + o.sg, 0);
@@ -67982,9 +68648,9 @@ de_nomansland:{name:"No Man's Land", rarity:'legendary', cost:3, type:'skill', e
 DE(DE_C, 'deadeye');
 
 { const FLEX = {};
-for(const k in DE_C){ const x = DE_C[k].ax || {}, f = ['cov', 'covSelf', 'covAll', 'sg', 'sgAll', 'c3n', 'rf'].filter(q => x[q] > 0); if(f.length && !DE_C[k].dmg && !DE_C[k].block) FLEX[k] = f; }
+for(const k in DE_C){ const x = DE_C[k].ax || {}, f = ['rf'].filter(q => x[q] > 0); if(f.length && !DE_C[k].dmg && !DE_C[k].block) FLEX[k] = f; }
 Object.assign(C3_FLEX_CARD, FLEX);
-C3_FLEX_CARD.de_snarefield = ['c3n']; }
+}
 for(const k in DE_C){ const d = DE_C[k]; if(!d.dmg && !d.block && !d.blockAll) C3_RADIUS_NONE.add(k); }
 C3_RADIUS_NONE.add('ar_scoutahead');
 
