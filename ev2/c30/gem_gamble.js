@@ -8,7 +8,7 @@
 const GAM_BAND = {3:[50, 150], 4:[65, 165], 5:[80, 180], 6:[100, 200]};
 const GAM = {playId:null, f:1, disp:null, obj:null, force:null, manual:null, pv:{tok:-1, seeds:[]}};
 GEM_TYPES.gamblegem = {name:'Gamble', minTier:3, noFleet:true, prism:true, color:(typeof GEM_COL_1209 !== 'undefined' && GEM_COL_1209.gamblegem) || '#e0389c', adj:'Gambling',
-  fx:t => { const b = GAM_BAND[Math.min(6, Math.max(3, t))]; return `Each time the card is played, its Damage, Block, Healing, Heal over Time and DoT stacks (Poison, Burn, Bleed) roll ${b[0]}–${b[1]}%`; }};
+  fx:t => { const b = GAM_BAND[Math.min(6, Math.max(3, t))]; return `Each time the card is played, its values roll ${b[0]}–${b[1]}%`; }};
 try { if(GEM_ORDER.indexOf('gamblegem') < 0) GEM_ORDER.push('gamblegem'); } catch(e){}
 try { if(PRISM_TYPES.indexOf('gamblegem') < 0) PRISM_TYPES.push('gamblegem'); } catch(e){}
 try { if(typeof PD !== 'undefined' && !PD.gamblegem){ console.warn('Gamble: Eintrag fehlt in prismdeck.js'); } } catch(e){}
@@ -27,9 +27,11 @@ const GAM_SC = v => v > 0 ? Math.max(1, Math.round(v)) : v;
 
 /* Werte skalieren: nur waehrend des Ausspielens (GAM.playId) oder beim Rendern der Grenzen (GAM.disp) */
 function gamApply(s, f){
-  for(const k of ['dmg', 'dmgMin', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll']) if(s[k] > 0) s[k] = GAM_SC(s[k] * f);
-  if(s.backstab) s.backstab = s.backstab.map(v => GAM_SC(v * f));
-  gm3Scale(s, f);                                                  // HoT und DoT-Stapel (gem_bp.js)
+  const m = {}, K = ['dmg', 'dmgMin', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll'];
+  for(const k of K) if(s[k] > 0) m[k] = GAM_SC(s[k] * f);              // Hauptwerte einzeln (Spannen dmgMin/dmgMax proportional)
+  const bs = s.backstab ? s.backstab.map(v => GAM_SC(v * f)) : null;
+  gmvScale(s, f);                                                  // alle uebrigen Werte (gem_vals.js)
+  Object.assign(s, m); if(bs) s.backstab = bs;
   if(s.dmgMax && s.dmgMin > s.dmgMax) s.dmgMin = s.dmgMax;
 }
 { const _st = stats; stats = function(c){ let s = _st.apply(this, arguments);
@@ -86,7 +88,7 @@ const GAM_TOK = /<b(?: class="[^"]*")?>(\d[\d\s,\/–]*)<\/b>/g;   // eine Zahl,
 { const st = document.createElement('style'); st.textContent = '.cdesc .gamr,.gamr{color:#ff8ad2;text-shadow:0 0 4px #7a1050}'; document.head.appendChild(st); }
 
 /* Hover-Begriff + Glossar */
-GLOSS_STATUS.push(['pdGambleIcon', 'Gamble', 'Gem effect. Each time the card is played, its Damage, Block, Healing, Heal over Time and DoT stacks (Poison, Burn, Bleed) are scaled by one random roll shared by all hits. Rare 50–150%, Epic 65–165%, Legendary 80–180%, Prismatic 100–200%. The card, the damage preview and the heal preview show the range.']);
+GLOSS_STATUS.push(['pdGambleIcon', 'Gamble', 'Gem effect. Each time the card is played, all its values (damage, Block, Heal, DoT, buff and debuff stacks, card draw, Energy) are scaled by one random roll shared by all hits. Rare 50–150%, Epic 65–165%, Legendary 80–180%, Prismatic 100–200%. The card, the damage preview and the heal preview show the range.']);
 try { KW_TERMS['Gamble'] = ['Gamble']; KW_SCAN = null; } catch(e){}
 { const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
     try { if(c && gamGem(c)){ const g = GLOSS_STATUS.find(x => x[1] === 'Gamble'); if(g && !r.some(x => x && x[1] === 'Gamble')) r.unshift(g); } } catch(e){}
@@ -97,7 +99,7 @@ document.addEventListener('DOMContentLoaded', () => { try { if(!SVG.pdGambleIcon
 { const _cs = canSocket; canSocket = function(c, g){ const r = _cs.apply(this, arguments);
     if(r || !c || !g || g.rune || g.type !== 'gamblegem') return r;
     try { if((c.gems || []).some(x => x !== g && x.type === 'gamblegem')) return 'Already has Gamble';
-      const s = stats({...c, gems:[]}); if(!(s.dmg > 0 || s.dmgMin > 0 || s.dmgMax > 0 || gm3Kinds(s, true).length)) return 'No Damage, Block, Heal, HoT or DoT on this card'; } catch(e){}
+      const s = stats({...c, gems:[]}); if(!(s.dmg > 0 || s.dmgMin > 0 || s.dmgMax > 0 || gmvHas(s))) return 'No values on this card'; } catch(e){}
     return r; }; }
 
 /* Vorschau: erste zwei Seeds erzwingen Untergrenze/Obergrenze */
