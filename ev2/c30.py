@@ -116,6 +116,7 @@ _js += '\n' + open(_D + 'wrathfx.js').read()   # 09.12.: Celestial im Wrath: Han
 _js += '\n' + open(_D + 'wrathart.js').read()   # 09.12.: Celestial: eigene Wrath-Kartenbilder (WRATH_ART), Ueberblendung synchron mit wrathfx; nach wrathfx.js
 _js += '\n' + open(_D + 'gemnames.js').read()   # 09.12.: Gem-Namen: 2 ranghoechste Gems, feste Wortreihenfolge, neue Vorsaetze/Paarnamen, Doppelwort-Schutz; GEMNAMES.pick auch fuer gemart.js; spaet, damit alle Spec-Gems in GEM_TYPES stehen
 _js += '\n' + open(_D + 'gemgloss.js').read()   # 09.12.: Gem-Glossar als sauberes Raster (General/Class, Subklassen-Gruppen, Marken, Wertelisten, Prismatic-Zeile, How gems work); spaet, damit alle GEM_TYPES/SPEC_GEMS/PD geladen sind
+_js += '\n' + open(_D + 'hmark.js').read()   # 11.12.: Hunter's Mark: Text/Einschraenkung, Snare Field + Spotter's Call tragen den Edelstein (nach gemgloss.js)
 _js += '\n' + open(_D + 'glossary_temple.js').read()   # 09.12.: Glossar im Tempel-Stil (Rahmen, Saeulen, Fackeln, Reiterleiste, Status-Gruppen); nach gemgloss.js, umhuellt showGlossary zuletzt
 _js += '\n' + open(_D + 'ui_temple.js').read()   # 09.12.: Menues im Tempel-Stil (Menue-Audit): gemeinsames Tempel-Panel fuer #menu/#panel/.c3conf-box, Pause, Optionen, Join, How to play, Slots, Inventar, Belohnung, Fusion leer, Upgrade
 _js += '\n' + open(_D + 'mainmenu2.js').read()   # 09.12.: Hauptmenue 2: Continue mit Run-Infos, Steintafel-Knoepfe, Spieler-Abzeichen (Kartenruecken + Name)
