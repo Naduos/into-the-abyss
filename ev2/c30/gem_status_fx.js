@@ -4,7 +4,7 @@
 const GM4_TIERS = {bolstergem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, malicegem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, resonancegem:{2:15, 3:25, 4:40, 5:60, 6:90}};
 const gm4Pc = g => { const b = (GM4_TIERS[g.type] || {})[g.tier] || 0; return g.fleeting ? Math.min(100, b * FLEET_MULT) : b; };
 const gm4Up = (v, pct) => v + Math.max(1, Math.ceil(v * pct / 100 - 1e-9));
-const GM4_NAMES = {bolstergem:'Bolster', malicegem:'Malice', resonancegem:'Harmony'};
+const GM4_NAMES = {bolstergem:'Bolster', malicegem:'Malice', resonancegem:'Equilibrium'};
 
 /* Katalog: welche Felder von stats() sind Status-Stapel? (per Textprobe ueberprueft: Zahl im Kartentext aendert sich mit dem Feld) */
 const GM4_B = {   // Buffs auf Helden
