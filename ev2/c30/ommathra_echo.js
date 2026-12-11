@@ -700,7 +700,7 @@ function hoverOpen(e){
   box.style.top = y + 'px'; box.style.left = x0 + 'px';
   /* Hindernisse: Absicht/HP/Banner der Nicht-Echo-Gegner, Run-Leiste, Buttons, Helden-Leisten. Nie verdecken: Position nach links/rechts verschieben */
   const obs = []; const addO = el => { if(!el || box.contains(el)) return; const q = el.getBoundingClientRect(); if(q.width > 2 && q.height > 2) obs.push(q); };
-  for(const u of (S.enemies || [])){ if(u.dead || !u.el || isE(u)) continue; u.el.querySelectorAll('.intent, .bars, .hpbar, [class*="name"], [class*="boss"], [class*="tag"]').forEach(addO); }
+  for(const u of (S.enemies || [])){ if(u.dead || !u.el || isE(u)) continue; u.el.querySelectorAll('.intent, .bars, .hpbar, [class*="name"], [class*="boss"], [class*="tag"], [class*="block"], [class*="shield"], [class*="blk"], .status, .statuses, [class*="stat"]').forEach(n => { if(!n.closest('.sprite')) addO(n); }); }
   for(const u of heroList()){ if(u.el) u.el.querySelectorAll('.bars, .hpbar, .hudstack').forEach(addO); }
   document.querySelectorAll('#runbar, .runbar, [class*="runmap"], [class*="rhomb"], #topbar button, .topbar button, #endTurn, .endturn').forEach(addO);
   [...document.querySelectorAll('button')].filter(b => /End Turn|Inventory|Menu|Stats/.test(b.textContent)).forEach(addO);

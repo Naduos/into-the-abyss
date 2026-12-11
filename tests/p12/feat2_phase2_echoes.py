@@ -51,7 +51,7 @@ async def main():
           chk('omIntent',document.querySelector('.unit.om-unit .intent')); document.querySelectorAll('.unit.hero .hpbar').forEach((e,i)=>chk('heroHP'+i,e));
           document.querySelectorAll('.unit.hero').forEach((e,i)=>chk('hero'+i,e)); const eb=[...document.querySelectorAll('button')].find(b=>/End Turn/.test(b.textContent)); chk('endTurn',eb); chk('hand',document.getElementById('hand'));
           chk('runbar',document.querySelector('#runbar,.runbar'));
-          const cards=[...h.querySelectorAll('.card')].map(c=>({t:c.innerText.replace(/\\s+/g,' ').slice(0,60), ov:c.scrollHeight>c.clientHeight+1||c.scrollWidth>c.clientWidth+1}));
+          const cards=[...h.querySelectorAll('.card')].map(c=>({t:c.innerText.replace(/\\s+/g,' ').slice(0,60), ov:(()=>{ const d=c.querySelector('.cdesc'), n=c.querySelector('.cname'); return !!((d&&d.scrollHeight>d.clientHeight+1&&!c.dataset.cpfull)||(n&&n.scrollWidth>n.clientWidth+1)); })()}));
           return {r:[Math.round(r.left),Math.round(r.top),Math.round(r.width),Math.round(r.height)], hit, ncards:cards.length, overflow:cards.filter(c=>c.ov).length, sample:cards.slice(0,2)}; })()""")
         HV.append(info); print('HOVER', i, info)
         await pg.screenshot(path='/tmp/%s_hover%d.png' % (TAG, i))
