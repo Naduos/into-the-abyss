@@ -107,3 +107,31 @@ CARDS.astralbened.txt = (s, x) => s.wrathConv && x.benedWrath
 
 /* Wrath: Patient Light – Retain-Bonus ist Schaden statt Heilung (01.12.) */
 { const _pl = CARDS.c3_patientlight.c3txt; CARDS.c3_patientlight.c3txt = function(s, x, b){ const r = _pl.apply(this, arguments); return s.wrathConv ? r.map(t => t.replace('heal per turn retained', 'damage per turn retained')) : r; }; }
+
+/* ===== Celestial: Poison-/Burn-/Ice-Edelsteine auf Heilkarten wirken nur im Wrath (11.12.) =====
+   Im Wrath ist das Ziel ein Gegner: der Edelstein gibt den Stapel ganz normal auf das Ziel (auch auf Karten mit "Angriffe, die sie verstärkt"-Übertrag, z. B. A Thousand Years of Light).
+   Ausserhalb Wrath (Heilung auf Helden) gibt der Edelstein NIE einen Debuff auf Helden: die Zahl steht nur als graue Bedingungszeile "In Wrath: apply X Poison." (s.celWr).
+   Karten mit Übertrag (Angriffe des Ziels tragen den Stapel) behalten ihn ausserhalb Wrath und bekommen zusätzlich die Wrath-Zeile. */
+const CEL_GD = ['poison', 'burn', 'ice'];
+{ const _st = stats; stats = function(c){
+    const s = _st.apply(this, arguments);
+    try { if(!s || !c || !c.gems || !c.gems.some(g => CEL_GD.includes(g.type))) return s;
+      const d = CARDS[c.key]; if(!d || d.char !== 'mage' || d.spec !== 'celestial') return s;
+      const x = s.ax || {}, healy = !!(s.heal || s.healAll || x.hot || x.hotPct || x.bened || x.hymn || x.regrow || x.constel);
+      if(!healy || s.dmg || s.dmgMax) return s;
+      if(s.wrathConv){                                                                  // Wrath: Übertrag -> direkter Stapel auf das Gegnerziel
+        const cr = s.carry; if(cr && (cr.poison || cr.burn || cr.ice)){
+          for(const k of CEL_GD) if(cr[k]) s[k] = (s[k] || 0) + cr[k];
+          const r = {...cr}; for(const k of CEL_GD) delete r[k]; s.carry = Object.values(r).some(v => v) ? r : null; }
+        return s; }
+      const base = _st.call(this, {...c, gems:c.gems.filter(g => !CEL_GD.includes(g.type))}), W = {};
+      for(const k of CEL_GD){ const v = s.carry && s.carry[k] ? s.carry[k] : Math.max(0, (s[k] || 0) - (base[k] || 0));
+        if(v > 0) W[k] = v; if(!(s.carry && s.carry[k])) s[k] = base[k] || 0; }
+      if(Object.keys(W).length) s.celWr = W; } catch(e){}
+    return s; }; }
+{ const _dp = m2DescPost; m2DescPost = function(c, s, d, L){
+    _dp.apply(this, arguments);
+    try { const W = s && !s.wrathConv && s.celWr; if(!W) return;
+      const nm = {poison:'Poison', burn:'Burn', ice:'Ice'}, tg = (s.healAll || (s.ax && s.ax.healAll)) ? ' to ALL enemies' : '';
+      L.push(cnd(cndOn('wrath'), `In Wrath: apply ${CEL_GD.filter(k => W[k]).map(k => `<b>${W[k]}</b> ${nm[k]}`).join(' and ')}${tg}.`)); } catch(e){}
+  }; }
