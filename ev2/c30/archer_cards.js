@@ -118,11 +118,11 @@ const DE_C = {
   de_nomansland:{name:"No Man's Land", rarity:'legendary', cost:3, type:'skill', exhaust:true, markAll:20, ax:{covAll:10}, up:{ax:{covAll:2}}, upText:'12 Cover', c3kw:['Cover']},
 };
 DE(DE_C, 'deadeye');
-/* Value-Edelstein wirkt auf Cover-, Safeguard- und Fallenwerte */
+/* 11.12.: Value-Edelstein traegt Cover/Safeguard/Fallen nicht mehr (nur noch Schaden, Block, Heilung) */
 { const FLEX = {};
-  for(const k in DE_C){ const x = DE_C[k].ax || {}, f = ['cov', 'covSelf', 'covAll', 'sg', 'sgAll', 'c3n', 'rf'].filter(q => x[q] > 0); if(f.length && !DE_C[k].dmg && !DE_C[k].block) FLEX[k] = f; }
+  for(const k in DE_C){ const x = DE_C[k].ax || {}, f = ['rf'].filter(q => x[q] > 0); if(f.length && !DE_C[k].dmg && !DE_C[k].block) FLEX[k] = f; }
   Object.assign(C3_FLEX_CARD, FLEX);
-  C3_FLEX_CARD.de_snarefield = ['c3n']; }
+  }
 for(const k in DE_C){ const d = DE_C[k]; if(!d.dmg && !d.block && !d.blockAll) C3_RADIUS_NONE.add(k); }
 C3_RADIUS_NONE.add('ar_scoutahead');
 /* Foil-Sonderfaelle */

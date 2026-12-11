@@ -30,7 +30,9 @@ function c3PunchFxLines(s){ const f = s.punchFx || {}; return C3_PUNCH_FX.filter
     return r; }; }
 /* Upgrade-Buffkarte + Edelstein: die Zahl im festen Upgrade-Text durch den echten Wert ersetzen */
 function c3BuffUpText(c, s, d){
-  try { if((c.gems || []).length){ const s0 = stats({...c, gems:[]});
-      if(s0.buff && s0.buff.n !== s.buff.n) return buffNumRep(d.buffTextUp, s0.buff.n, `<b class="up">${s.buff.n}</b>`).replace('extra card at', s.buff.n > 1 ? 'extra cards at' : 'extra card at'); } } catch(e){}
+  const rep = n => `<b class="up">${n}</b>`, ex = t => t.replace('extra card at', s.buff.n > 1 ? 'extra cards at' : 'extra card at');
+  try { if(!c.upgraded) return ex(buffNumRep(d.buffText, d.buff.n, rep(s.buff.n)));   // 11.12.: nicht upgradet = Basistext, nicht der Upgrade-Text
+    if((c.gems || []).length){ const s0 = stats({...c, gems:[]});
+      if(s0.buff && s0.buff.n !== s.buff.n) return ex(buffNumRep(d.buffTextUp, s0.buff.n, rep(s.buff.n))); } } catch(e){}
   return d.buffTextUp;
 }

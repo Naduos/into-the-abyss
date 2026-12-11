@@ -801,7 +801,7 @@ C3_CARRY_GEMS.push('vampire');
     return !!(g && c && (C3_CARRY_GEMS.includes(g.type) || g.type === 'damage') && c3IsDirect(c.key));
   }; }
 /* Damage-Edelstein auf Verstärker-Karten: weitere Felder, die als Schaden gelten */
-GEM_FLEX.dmg.fields.push('contract', 'fullPow', 'hymn', 'promise', 'rebirth', 'hotPow', 'bened', 'feastPer', 'focus', 'lo50Next');
+GEM_FLEX.dmg.fields.push('contract', 'fullPow', 'hymn', 'promise', 'rebirth', 'hotPow', 'feastPer', 'focus', 'lo50Next');
 const C3_FLEX_CARD = {};
 { const _st4 = stats; stats = function(c){
     const s = _st4.apply(this, arguments);

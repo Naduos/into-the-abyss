@@ -686,6 +686,8 @@ R("""...c3PunchFxLines(s), '+1 Max HP per hit.');""", """...c3PunchFxLines(s), .
 R("""const canUpgrade = c => !c.upgraded && !!upgradeKind(CARDS[c.key]);""", """let canUpgrade = c => !c.upgraded && !!upgradeKind(CARDS[c.key]);""")
 # 04.12.: Upgrade-Buffkarte mit Edelstein: Zahl im Upgrade-Text ersetzen (vorher blieb der feste Upgrade-Text stehen)
 R("""    else bt = s.buff.n !== d.buff.n && d.buffTextUp ? d.buffTextUp : s.buff.n !== d.buff.n ?""", """    else bt = s.buff.n !== d.buff.n && d.buffTextUp ? c3BuffUpText(c, s, d) : s.buff.n !== d.buff.n ?""")
+# 11.12.: Value-Edelstein auf Spannen-Angriffen: Min und Max um denselben Wert (vorher Max +2x)
+R("s.dmg += t*f; if(s.dmgMax) s.dmgMax += 2*t*f;", "s.dmg += t*f; if(s.dmgMax){ s.dmgMin += t*f; s.dmgMax += t*f; }")
 # 04.12.: Edelstein-Zeilen, die im Text fehlten (Nimbus auf Stormweaver-Karten, Ward-Edelstein auf Imprint-Karten)
 R("""  if(s.fury) L.push(`Gain <b>${s.fury}</b> Fury.`);""", """  if(s.fury) L.push(`Gain <b>${s.fury}</b> Fury.`);
   if(s.ax && s.ax.gemNimbus) L.push(`Gain <b class="up">${s.ax.gemNimbus}</b> Thundercloud.`);

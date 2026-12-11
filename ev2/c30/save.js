@@ -519,6 +519,12 @@ async function c3ResumeRoomStart(sv, setLog){
 }
 
 /* ---------- Fortsetzen aus Schnappschuss (Spielstand v2) ---------- */
+/* 11.12.: Value-Edelsteine auf Karten, die keinen Wert mehr dafuer haben (Cover, Safeguard, Mark, Prozent-Heilung), zurueck in den Gem-Beutel des Helden */
+function c3GemSweep(){
+  try { for(const h of heroList()){ for(const c of h.deck || []){ if(!c.gems || !c.gems.length) continue;
+    for(const g of c.gems.slice()){ if(g.type !== 'damage') continue; let r = ''; try { r = canSocket(c, g); } catch(e){}
+      if(/^No Damage, Block or Heal/.test(r || '')){ c.gems = c.gems.filter(x => x !== g); h.gems.push(g); alog('gem returned to bag: Value on ' + (CARDS[c.key] && CARDS[c.key].name)); } } } } } catch(e){}
+}
 async function c3ResumeSnap(sv){
   const K = c3SlotKey(), raw = localStorage.getItem(K);
   alog(`continue start (slot ${C3SV.slot}): room ${sv.room}, room snapshot (room ${sv.snap.room}) + ${sv.acts.length} actions, save version ${sv.label || '?'}`);
@@ -537,7 +543,8 @@ async function c3ResumeSnap(sv){
   const setLog = () => { NET.log = []; if(full) full.forEach((a, i) => { NET.log[i + 1] = a; }); else NET.log[1] = sv.start; NET.seq = sv.base; NET.runStart = 1; };
   FASTFWD = true;
   try {
-    if(!c3SnapApply(sv.snap) && !c3SaveOlder(sv)) why = 'room snapshot differs';   // nach einem Update kann der Prüfwert selbst anders gerechnet sein
+    const _snapOk = c3SnapApply(sv.snap); c3GemSweep();
+    if(!_snapOk && !c3SaveOlder(sv)) why = 'room snapshot differs';   // nach einem Update kann der Prüfwert selbst anders gerechnet sein
     else {
       setLog(); stage = 'rest';
       for(const a of sv.acts){ logAct(a); Q.push(a); }
