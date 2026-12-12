@@ -93,11 +93,12 @@ const PW_WHITE = {
   ko_again:[/repeats $/], ko_jab:[/repeats $/], ko_triple:[/repeats $/],
   de_piercinground:[/Detonate $/], de_blastarrow:[/Detonate $/], gemdealer:[/Create $/],
   thornsjudg:[/[Cc]onsume $/], gshieldstrike:[/[Cc]onsume $/], reservoir:[/by $/], sgrefrain:[/with $/], sgheadphones:[/healing $/],
+  gazeabyss:[/is $/], anchorwill:[/hit, $/],
   payday:[/Steal $/], thiefpayday:[/Draw $/, /every $/], dirtymoney:[/lose $/], millionaire:[/Gold: $/]};
 function pwWhite(key, html){
   const R = PW_WHITE[key]; if(!R) return html; html = String(html);
   return html.replace(/<b(?: class="up")?>([^<]*)<\/b>/g, (m, v, off) => {
-    if(!/^[+\d–-][\d–+%-]*$/.test(v)) return m;
+    if(!/^[+\d–\u2212-][\d–+%\u2212-]*$/.test(v)) return m;
     const pre = html.slice(0, off).replace(/<[^>]*>/g, '').slice(-14);
     return R.some(r => r.test(pre)) ? v : m; }); }
 { const _cdP = cardDesc; cardDesc = function(c){
@@ -187,6 +188,13 @@ pwDefSummon('summonsleeper', {atk:['dmg', 10, 13]});
   add('draw', ['dupDraw', 'sapDraw', 'purgeD']); add('energy', ['purgeE']); add('dmg', ['d7P']); GMV_PER.add('d7P');
   for(const [k, o] of [['sggoat', {dupDraw:2}], ['silentapproach', {sapDraw:2}], ['betweenworlds', {purgeE:1, purgeD:1}], ['dreamermustdie', {d7P:50}]]) if(CARDS[k]) CARDS[k].ax = {...(CARDS[k].ax || {}), ...o};
   try { FOIL_FIELDS.ax.push('dupDraw', 'sapDraw', 'purgeD', 'purgeE'); } catch(e){}
+  /* Nutzerentscheid 12.12. (2): Bedingungsbloecke, Anchor of Will, Gift of Radiance, Refrain, Headphones, Double No Triple */
+  add('draw', ['cd_crit_draw']); add('energy', ['cd_momentum_energy']); add('pct', ['refPct', 'headPct']); add('dmg', ['anchorV']); GMV_PER.add('anchorV'); add('cnt', ['giftN', 'koRep']);
+  const setAx = (k, o) => { if(CARDS[k]) CARDS[k].ax = {...(CARDS[k].ax || {}), ...o}; };
+  const cdv = (k, f) => { const c = CARDS[k] && CARDS[k].cond; return c && c[f]; };
+  setAx('de_deadlyprec', {cd_crit_draw:cdv('de_deadlyprec', 'draw') || 2}); setAx('de_lockon', {cd_momentum_energy:cdv('de_lockon', 'energy') || 2});
+  setAx('anchorwill', {anchorV:5}); setAx('giftradiance', {giftN:2}); setAx('ko_triple', {koRep:2}); setAx('sgrefrain', {refPct:50}); setAx('sgheadphones', {headPct:50});
+  try { FOIL_FIELDS.ax.push('cd_crit_draw', 'cd_momentum_energy', 'anchorV', 'refPct', 'headPct'); FOIL_PCT.add('refPct'); FOIL_PCT.add('headPct'); } catch(e){}
   GMV_C = null; try { gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); } }
 
 /* Verschachtelte Bonuswerte (Opfer, Traum-Verbrauch, Nightmare-Bonus, Kill-Bonus ...): Blood Pact, Opener und Gamble laufen ueber gmvMap, dort mitnehmen */
@@ -196,3 +204,7 @@ const GMV_NESTED = [['collapse', 'per', 'dmg'], ['eatAll', 'per', 'dmg'], ['eatA
     for(const [o, f, k] of GMV_NESTED){ if(!kinds.includes(k) || !s[o] || !(s[o][f] > 0)) continue;
       s[o] = {...s[o], [f]:gmvCap(k, s[o][f], fn(s[o][f], k))}; if(!hit.includes(k)) hit.push(k); }
     return hit; }; }
+
+/* gelb/gruen fuer verschachtelte Werte: gruen, wenn der Wert von der Kartendefinition abweicht */
+function nb(v, base, pre, suf){ return `<b${v !== base ? ' class="up"' : ''}>${pre || ''}${v}${suf || ''}</b>`; }
+function pwCdV(s, cd, f){ return (s && s.ax && s.ax['cd_' + cd.if + '_' + f]) || cd[f]; }

@@ -417,7 +417,7 @@ krPost = async function(h, c, s, d, K){
     for(let k = 0; k < n && others.length; k++){ const open = others.filter(o => o.energy < MAX_SAVED_ENERGY); if(!open.length) break; const lo = Math.min(...open.map(o => o.energy)); const u = pick(open.filter(o => o.energy === lo));   // zuerst an die mit der wenigsten Energie, nichts verfällt
  u.energy = Math.min(MAX_SAVED_ENERGY, u.energy + 1); got.add(u); sgFx(() => sgNoteFx(h, u, '#ffd24a')); }
     got.forEach(u => { sgFloat(u, 'Energy!', 'blk'); if(x.sgSingDraw) drawCards(u, 1); if(!PREVIEW) updateUnit(u); }); }
-  if(x.sgHeadphones){ const R = sgRun(h); R.head = true; R.extraUp = (R.extraUp || 0) + 1; h.sgMel = []; sgMelSync(h); h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); sgFloat(h, 'Headphones on!', 'crit-f'); sgFx(() => sgHeadFx(h)); }
+  if(x.sgHeadphones){ const R = sgRun(h); R.head = true; R.headPct = x.headPct || 50; R.extraUp = (R.extraUp || 0) + 1; h.sgMel = []; sgMelSync(h); h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); sgFloat(h, 'Headphones on!', 'crit-f'); sgFx(() => sgHeadFx(h)); }
   if(x.sgFavourite){ const R = sgRun(h); R.extraUp = (R.extraUp || 0) + 1; h.deck = h.deck.filter(y => y.key !== 'sgpolyphony');
     if((h.sgMel || []).length){ R.fav = h.sgMel[h.sgMel.length - 1]; h.sgMel = [R.fav]; sgMelSync(h); h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); sgFloat(h, 'Favourite Song!', 'crit-f'); }
     else { R.favPending = true; sgFloat(h, 'Choose your Favourite Song!', 'status-f'); h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); h.hand.unshift({...newCard('sgchangemel'), tmp:true, sgTok:true}); } }

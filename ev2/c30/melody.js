@@ -82,7 +82,7 @@ sgAdd({
   sgcue:       {name:'Cue', rarity:'common', custom:true, basic:true, token:true, noPool:true, noUpgrade:true, cost:0, type:'skill', allyTarget:true, ax:{sgCue:1}, txt:() => ['An ally gains <b>1</b> Energy.']},
   sgfortissimo:{name:'Fortissimo', rarity:'epic', cost:3, type:'buff', buff:{key:'sgForte', n:1}, buffText:'Your Melody effects are doubled.', up:{initiate:true}, upText:'Initiate', ax:{sgCat:'buff'}},
 }, 'melody');
-Object.assign(CARDS.sgrefrain, {ax:{sgRefrain2:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['The next card you play is played an additional time with <b>50%</b> of its effect.']});
+Object.assign(CARDS.sgrefrain, {ax:{sgRefrain2:1, refPct:50}, up:{cost:-1}, upText:'Costs 1', txt:(s, x) => [`The next card you play is played an additional time with ${nb((x && x.refPct) || 50, 50, '', '%')} of its effect.`]});
 delete CARDS.sgrefrain.draw;
 Object.assign(CARDS.sgrequiem, {allyTarget:true, ax:{sgReqT:15}, up:{ax:{sgReqT:10}}, upText:'Heals 25',
   txt:(s, x, b) => [`If the hero would die this round: the hero survives with 1 HP and heals ${SGV(x.sgReqT, b('sgReqT'))}.`]});
@@ -99,7 +99,7 @@ Object.assign(SVG, {
 });
 Object.assign(STATUS, {
   sgForte:{icon:'sgForteIcon', flag:true, tip:(n, u) => `Fortissimo: your Melody effects are ×${u ? 1 + bcp(u, 'sgForte') : 2}.`},
-  sgRefrainOn:{icon:'sgRefrainIcon', tip:n => `Refrain: the next card you play is played ${n === 1 ? 'an additional time' : n + ' additional times'} with 50% of its effect.`},
+  sgRefrainOn:{icon:'sgRefrainIcon', tip:n => `Refrain: the next card you play is played ${n === 1 ? 'an additional time' : n + ' additional times'} with part of its effect.`},
   sgReqT:{icon:'sgRequiemIcon', tip:n => `Requiem: if this hero would die this round, the hero survives with 1 HP and heals ${n}.`},
 });
 Object.assign(STATUS_LABEL, {sgForte:'Fortissimo', sgRefrainOn:'Refrain', sgReqT:'Requiem'});
@@ -136,12 +136,12 @@ sgBothCard = function(h, d){ return !!(d && d.choose); };
     return s; }; }
 { const _sk = sgStrike; sgStrike = function(a, e, amount, o){ if(a && a._sgHM) amount = Math.round(amount * a._sgHM); return _sk.call(this, a, e, amount, o); }; }
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
-    try { const s = stats(c); if(s.ax && s.ax.sgHeadAtk){ const x = s.ax, h = heroOfCard(c), m = v => Math.round(v * 1.5), B = v => `<b>${v}</b>`;
+    try { const s = stats(c); if(s.ax && s.ax.sgHeadAtk){ const x = s.ax, h = heroOfCard(c), hp = (h && sgRun(h).headPct) || 50, m = v => Math.round(v * (1 + hp / 100)), B = v => `<b>${v}</b>`;
       out = out.replace(/<span class="tgt sgtgt">[^<]*<\/span>/, '').replace(/<span class="tgt">Any hero<\/span>/, '');
       out = out.replace(/Heal ALL heroes (?:<b[^>]*>)?\d+(?:<\/b>)? HP\./, `Deal ${B(m(x.sgHealAll || 0))} damage to ALL enemies.`);
       out = out.replace(/Heal (?:<b[^>]*>)?\d+(?:<\/b>)? HP\./, `Deal ${B(m(x.sgHeal || 0))} damage.`);
       out = out.replace(/ALL heroes heal [^.]*max HP\./, `Deal ${B(m(Math.round((h ? h.maxHp : 60) * (x.sgReverb || 0) / 100)))} damage to ALL enemies.`);
-      out = out.replace(/Choose the front or back hero: heal 30, the next hero in line 20, the next 10[^.]*\./, `Hit the front or back enemy for ${B(45)}, the next for ${B(30)}, the next for ${B(15)}${x.sgSonataLast ? ', the last for <b class="up">15</b>' : ''}.`); }
+      out = out.replace(/Choose the front or back hero: heal 30, the next hero in line 20, the next 10[^.]*\./, `Hit the front or back enemy for ${B(m(30))}, the next for ${B(m(20))}, the next for ${B(m(10))}${x.sgSonataLast ? ', the last for <b class="up">15</b>' : ''}.`); }
     } catch(e){}
     return out; }; }
 { const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);
@@ -150,13 +150,13 @@ sgBothCard = function(h, d){ return !!(d && d.choose); };
 /* ---------- Ausspielen: Cue, Refrain, Requiem, Headphones-Faktor ---------- */
 { const _kp = krPost; krPost = async function(h, c, s, d, K){
     const x = (s && s.ax) || {};
-    if(x.sgHeadAtk) h._sgHM = 1.5;
+    if(x.sgHeadAtk) h._sgHM = 1 + ((sgRun(h).headPct || 50) / 100);
     try { await _kp.apply(this, arguments); } finally { delete h._sgHM; }
     if(h.dead) return;
     const tgt = K && K.sgTarget, rec = tgt && tgt.hero && !tgt.dead ? tgt : h;
     if(x.sgCue){ let r = rec; if(!r || r === h || r.spec === 'melody'){ const L = living().filter(u => u !== h && u.spec !== 'melody').sort((a, b) => a.energy - b.energy); r = L[0] || null; }
       if(r){ r.energy = Math.min(MAX_SAVED_ENERGY, r.energy + 1); sgFx(() => sgNoteFx(h, r, '#ffd24a')); if(!PREVIEW) updateUnit(r); } }
-    if(x.sgRefrain2){ h.status.sgRefrainOn = (h.status.sgRefrainOn || 0) + 1; if(!PREVIEW) updateUnit(h); }
+    if(x.sgRefrain2){ h.sgRefPct = x.refPct || 50; h.status.sgRefrainOn = (h.status.sgRefrainOn || 0) + 1; if(!PREVIEW) updateUnit(h); }
     if(x.sgReqT && rec){ rec.status.sgReqT = Math.max(rec.status.sgReqT || 0, x.sgReqT); rec.sgReqR = S.round; sgFx(() => sgRequiemFx(rec)); if(!PREVIEW) updateUnit(rec); }
     if(x.sgFavourite){ h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); }
   }; }
@@ -168,12 +168,12 @@ sgBothCard = function(h, d){ return !!(d && d.choose); };
 /* Refrain: die nächste Karte wird zusätzlich mit 50 % ihrer Werte gespielt */
 const SG_HALF_TOP = ['dmg', 'dmgMax', 'dmgMin', 'block', 'blockAll', 'heal', 'healAll', 'poison', 'burn', 'ice', 'weak', 'vuln', 'mark', 'bleed', 'dream', 'guard', 'thorns', 'power', 'fury', 'poisonAll', 'burnAll', 'iceAll', 'weakAll', 'markAll', 'dreamAll', 'bonusDmg'];
 { const _st2 = stats; stats = function(c){ const s = _st2.apply(this, arguments);
-    if(c && c.sgHalf){ const hf = v => typeof v === 'number' && v > 0 ? Math.max(1, Math.round(v / 2)) : v;
+    if(c && c.sgHalf){ const fr = (c.sgHalf === true ? 50 : c.sgHalf) / 100, hf = v => typeof v === 'number' && v > 0 ? Math.max(1, Math.round(v * fr)) : v;
       for(const k of SG_HALF_TOP) if(typeof s[k] === 'number') s[k] = hf(s[k]);
       for(const g of ['ax', 'kx']) if(s[g]){ const o = {...s[g]}; for(const k in o) if(typeof o[k] === 'number' && o[k] > 1 && !/^(needT|c3|hits|cost)$/.test(k)) o[k] = hf(o[k]); s[g] = o; }
       if(s.buff && s.buff.n > 1) s.buff = {...s.buff, n:hf(s.buff.n)};
-      if(typeof s.draw === 'number') s.draw = Math.floor(s.draw / 2);
-      if(typeof s.energy === 'number') s.energy = Math.floor(s.energy / 2);
+      if(typeof s.draw === 'number') s.draw = Math.floor(s.draw * fr);
+      if(typeof s.energy === 'number') s.energy = Math.floor(s.energy * fr);
       s.cost = 0; }
     return s; }; }
 { const _pci = playCardInner; playCardInner = async function(h, i, target){
@@ -182,7 +182,7 @@ const SG_HALF_TOP = ['dmg', 'dmgMax', 'dmgMin', 'block', 'blockAll', 'heal', 'he
     const n = go ? h.status.sgRefrainOn : 0; if(go){ delete h.status.sgRefrainOn; if(!PREVIEW) updateUnit(h); }
     const r = await _pci.apply(this, arguments);
     for(let k = 0; k < n && !h.dead && inCombat() && alive().length; k++){
-      const copy = {...newCard(c.key), tmp:true, sgEcho:true, sgHalf:true, upgraded:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g})), bonusDmg:c.bonusDmg || 0};
+      const copy = {...newCard(c.key), tmp:true, sgEcho:true, sgHalf:h.sgRefPct || 50, upgraded:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g})), bonusDmg:c.bonusDmg || 0};
       h.hand.push(copy);
       let t = target && !target.dead ? target : null;
       if(!t && needsTarget(stats(copy))) t = alive()[0] || null;
