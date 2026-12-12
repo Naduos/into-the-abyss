@@ -86,10 +86,24 @@ function pwYellow(key, html){
     plain = (plain + p).slice(-40);
   }
   return parts.join(''); }
+/* Feste Anzahlen/Gold-Werte ohne Gem-Wirkung: Zahl weiss statt gelb (Nutzer 12.12.). key -> Regex-Liste auf die letzten Zeichen Klartext vor der Zahl */
+const PW_WHITE = {
+  mysticprot:[/Remove $/], purifyroots:[/Remove $/], bloomrenew:[/Remove $/], astralremedy:[/Remove $/], dawnembrace:[/Remove $/], reforgedhalo:[/Remove $/], indomitable:[/Remove $/], exorcism:[/Remove $/],
+  sw_crackleshot:[/Add $/], sw_sparkscreen:[/Add $/], sw_supercharge:[/Add $/], sw_quickening:[/Add $/], sw_splittingarrow:[/Add $/],
+  ko_again:[/repeats $/], ko_jab:[/repeats $/], ko_triple:[/repeats $/],
+  de_piercinground:[/Detonate $/], de_blastarrow:[/Detonate $/], gemdealer:[/Create $/],
+  payday:[/Steal $/], thiefpayday:[/Draw $/, /every $/], dirtymoney:[/lose $/], millionaire:[/Gold: $/]};
+function pwWhite(key, html){
+  const R = PW_WHITE[key]; if(!R) return html; html = String(html);
+  return html.replace(/<b(?: class="up")?>([^<]*)<\/b>/g, (m, v, off) => {
+    if(!/^[+\d–-][\d–+-]*$/.test(v)) return m;
+    const pre = html.slice(0, off).replace(/<[^>]*>/g, '').slice(-14);
+    return R.some(r => r.test(pre)) ? v : m; }); }
 { const _cdP = cardDesc; cardDesc = function(c){
     let out = _cdP.apply(this, arguments);
     try { const P = c && PW[c.key]; if(P && typeof out === 'string' && out.indexOf('{') >= 0){ const x = stats(c).ax || {};
         out = pwFill(out, id => x[pwName(P.key, id)], P); } else if(c && PW_YEL[c.key] && typeof out === 'string') out = pwYellow(c.key, out); } catch(e){ console.error(e); }
+    try { if(c && PW_WHITE[c.key] && typeof out === 'string') out = pwWhite(c.key, out); } catch(e){ console.error(e); }
     return out; }; }
 /* stats: fertige Werte für den Buff (werden beim Ausspielen je Kopie gespeichert) */
 { const _stP = stats; stats = function(c){ const s = _stP.apply(this, arguments);
