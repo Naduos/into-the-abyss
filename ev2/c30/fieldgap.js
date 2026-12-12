@@ -20,7 +20,7 @@ function fgExtent(side){                                              // [links,
     take(ur, 0);
     u.querySelectorAll(FG_PARTS).forEach(p => {
       if(p.offsetParent === null && getComputedStyle(p).position !== 'fixed') return;
-      take(p.getBoundingClientRect(), (p.classList.contains('sprite') || p.parentElement.classList.contains('sprite')) ? tx(p) : 0);
+      take(p.getBoundingClientRect(), p.classList.contains('sprite') ? tx(p) : p.parentElement.classList.contains('sprite') ? tx(p) + tx(p.parentElement) : 0);   // 12.12.: svg erbt Sprung/Lunge der .sprite (lungeL -60 px) -> mit abziehen, sonst stauchte jeder Angriff kurz die Gegnerhälfte
     });
   }
   return L > R ? null : [(L - x0) / sc, (R - x0) / sc];
@@ -119,6 +119,21 @@ function fieldGapFit(light){
     const v = L === FG_E_LEFT ? '' : L + 'px';
     if(es.style.left !== v){ es.style.left = v; if(typeof fgBase === 'function') fgBase(); }
   }
+  /* 12.12.: Gegner rutschten 20 px hin und her (Scarab Queen + Eier, 4 Helden): h[1] wippt mit den Helden um ~1 px, knapp an der Grenze
+     sprang die Hälfte zwischen "mittig, Skalierung 1" und "rechtsbündig, Skalierung .995" (Abstand = halber freier Platz). Jetzt stufenlos:
+     erst per padding-left nach rechts schieben (bleibt mittig, bis zum rechten Rand = rechtsbündige Lage), Änderungen unter 6 px Polster ignorieren;
+     erst wenn der freie Platz nicht reicht, rechtsbündig + Skalierung (gleiche Lage an der Übergangsstelle). */
+  if(es.style.justifyContent !== 'flex-end' && !(parseFloat(es.style.scale) < 1)){
+    const e = fgExtent(es); if(!e) return;
+    const kids = [...es.children].filter(x => x.offsetParent !== null && !x.classList.contains('fly'));
+    const gp = parseFloat(getComputedStyle(es).columnGap) || 0, W = kids.reduce((w, x) => w + x.offsetWidth, 0) + gp * Math.max(0, kids.length - 1);
+    const P = parseFloat(es.style.paddingLeft) || 0, room = Math.max(0, Math.floor(es.clientWidth - W));
+    const want = Math.max(0, Math.ceil(2 * (h[1] + FG_GAP - (e[0] - P / 2))));
+    const np = Math.abs(want - P) <= 6 && P <= room ? P : Math.min(want, room);
+    const v = np > 0 ? np + 'px' : ''; if(es.style.paddingLeft !== v) es.style.paddingLeft = v;
+    if(want <= room + 6) return;
+    es.style.paddingLeft = '';
+  } else if(es.style.paddingLeft) es.style.paddingLeft = '';
   for(let i = 0; i < 3; i++){
     const e = fgExtent(es); if(!e) return;
     const minL = h[1] + FG_GAP, z = parseFloat(es.style.scale) || 1;
@@ -134,7 +149,12 @@ let fgBase = null;
 /* 06.12.: Skalierung der Gegnerhälfte mit Haltebereich. Basis + Stauch-Schleife rechnen bei jedem Update neu (Helden-Wippen, Hover, Status) und landen mal bei .971, mal bei .973:
    bei Ursprung rechts unten springen die linken Gegner dann 1 px seitlich. Gleiche Aufstellung + Abweichung <= .004 -> bisherige Skalierung behalten. */
 { const _fgf = fieldGapFit; let lastZ = 0, lastK = '';
-  fieldGapFit = function(){ const r = _fgf.apply(this, arguments);
+  fieldGapFit = function(){
+    /* 12.12.: Beim Beschwören animiert mech.js die Skalierung der Gegnerhälfte (side.animate scale, 620 ms) und c3FitLoop ruft jeden Frame nach.
+       Gemessen wurde die animierte Lage, geschrieben die Inline-Skalierung -> Rückkopplung bis .33, danach Sprung. Während der Animation nicht nachmessen, danach einmal. */
+    try { const es = document.getElementById('enemySide'), an = es && es.getAnimations ? es.getAnimations().filter(a => a.playState === 'running') : [];
+      if(an.length){ for(const a of an) if(!a._fgWait){ a._fgWait = 1; a.finished.then(() => { try { fitEnemySide(); } catch(e){} }, () => {}); } return; } } catch(e){}
+    const r = _fgf.apply(this, arguments);
     try { const es = document.getElementById('enemySide'); if(!es) return r;
       const k = [...es.children].filter(x => x.offsetParent !== null && !x.classList.contains('fly')).length + '|' + es.style.left + '|' + es.style.right;
       const z = parseFloat(es.style.scale) || 1;
