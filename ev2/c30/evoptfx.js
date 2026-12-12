@@ -472,8 +472,9 @@ R['buddy.mod'] = c => { const d = 800, el = (typeof roomScreen !== 'undefined' &
 R['buddy.hero'] = c => { const d = 700; c.burst(c.o.x, c.o.y, {n:14, shape:'spark', cols:['#6fe0d0', '#fff'], spd:200, size:5, life:500, front:true}); c.ring(c.o.x, c.o.y, 20, 90, 'rgba(111,224,208,.8)', 4, 0, 500, true); c.snd(0, 'weld'); return d; };
 
 /* ---------------------------------------------------------------- Abspielen */
+const own = h => { try { return !h || mine(h.id || h); } catch(x){ return true; } };   // 12.12.: Pro-Held-Wahl: Animation + Klang nur beim Spieler, der diesen Helden steuert
 async function play(type, key, info = {}, opt = {}){
-  const f = R[type + '.' + key]; if(!f || !on()) return;
+  const f = R[type + '.' + key]; if(!f || !on() || (info && info.h && !own(info.h))) return;
   try { layer(); seed = (type + key).split('').reduce((a, ch) => a * 31 + ch.charCodeAt(0) >>> 0, 7) || 1;
     const c = mkCtx(type, key, info), d = Math.min(1800, f(c) || 0);
     kick(); if(opt.noWait) return; await until(E.t + d - 120);
@@ -490,19 +491,19 @@ function keyFor(ev, v){ const t = ev.type;
 /* Abstimmung: vor der Wirkung */
 { const _r = ev2Resolve; ev2Resolve = async function(ev, v){ try { if(ev && ev.type && !(ev.type === 'mine' && v === 'dig')) await play(ev.type, keyFor(ev, v), {v}); } catch(x){} return _r.apply(this, arguments); }; }
 /* pro Held: vor der Wirkung (Bild der Karte + Heldenchip) */
-{ const _hp = ev2HeroPick; ev2HeroPick = async function(ev, h, o){ try { if(ev && o && h) await play(ev.type, keyFor(ev, o.id), {v:o.id, h:h.id, icon:o.icon}); } catch(x){} return _hp.apply(this, arguments); }; }
+{ const _hp = ev2HeroPick; ev2HeroPick = async function(ev, h, o){ try { if(ev && o && h && own(h)) await play(ev.type, keyFor(ev, o.id), {v:o.id, h:h.id, icon:o.icon}); } catch(x){} return _hp.apply(this, arguments); }; }
 /* weitere Knoepfe */
 { const _ea = eventAction; eventAction = async function(a){
   try { const ev = S.event, t = ev && ev.type, h = a && a.h && S.heroes[a.h];
     if(ev && a){
       if(t === 'embrace' && a.op === 'drink' && h && !h.dead && !(ev.picked || {})[h.id] && !(a.v === 'embrace' && h.embrace)) await play(t, a.v, {v:a.v, h:h.id});
-      else if(t === 'fortune' && a.op === 'fwalk' && h) await play(t, 'walk', {el:roomScreen.querySelector('.fs-walk, [data-op="fwalk"], #fsWalk')});
-      else if(t === 'guild' && a.op === 'donate' && h && !ev.closed && (h.gold || 0) > 0 && a.amt > 0) play(t, 'don', {el:roomScreen.querySelector(`.gdon[data-h="${a.h}"][data-a="${a.amt}"]`)}, {noWait:true});
-      else if(t === 'golem' && a.op === 'feedgem' && ev.stage === 'feed' && !ev.fed && h) await play(t, 'gem', {el:roomScreen.querySelector(`.fdg[data-g="${a.gem}"]`)});
+      else if(t === 'fortune' && a.op === 'fwalk' && h && own(h)) await play(t, 'walk', {el:roomScreen.querySelector('.fs-walk, [data-op="fwalk"], #fsWalk')});
+      else if(t === 'guild' && a.op === 'donate' && h && !ev.closed && (h.gold || 0) > 0 && a.amt > 0 && own(h)) play(t, 'don', {el:roomScreen.querySelector(`.gdon[data-h="${a.h}"][data-a="${a.amt}"]`)}, {noWait:true});
+      else if(t === 'golem' && a.op === 'feedgem' && ev.stage === 'feed' && !ev.fed && h && own(h)) await play(t, 'gem', {el:roomScreen.querySelector(`.fdg[data-g="${a.gem}"]`)});
       else if(t === 'forge' && a.op === 'forgeview' && a.open && !ev.view) play(t, 'swing', {el:roomScreen.querySelector('#evAct')}, {noWait:true});
       else if(t === 'anomaly' && a.op === 'enter' && !ev.entered) await play(t, 'enter', {el:roomScreen.querySelector('#evAct')});
       else if(t === 'buddy' && a.op === 'buddymod') play(t, 'mod', {el:roomScreen.querySelector(`.buddyopt[data-i="${a.i}"]`)}, {noWait:true});
-      else if(t === 'buddy' && a.op === 'buddyhero') play(t, 'hero', {el:roomScreen.querySelector(`.buddyhero[data-h="${a.h}"]`)}, {noWait:true}); } } catch(x){}
+      else if(t === 'buddy' && a.op === 'buddyhero' && own(h)) play(t, 'hero', {el:roomScreen.querySelector(`.buddyhero[data-h="${a.h}"]`)}, {noWait:true}); } } catch(x){}
   return _ea.apply(this, arguments); }; }
 /* Arena: nach der Abstimmung, vor dem Kampf */
 { const _sf = startFight; startFight = async function(kind){ try { const ev = S.event; if(S.phase === 'event' && ev && ev.type === 'arena' && S.arena && ['normal', 'elite', 'double'].includes(kind)) await play('arena', S.arena, {el:roomScreen.querySelector(`.evx-fight[data-op="${S.arena}"]`)}); } catch(x){} return _sf.apply(this, arguments); }; }

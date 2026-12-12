@@ -39,9 +39,17 @@ GXT.boom = {c:'#ff8a5a', fill:'linear-gradient(#ff6a5a,#b8252a)', snd:'rumble'};
 .cit-cgrid{display:flex;flex-wrap:wrap;gap:18px 14px;justify-content:center;padding-top:10px}.cit-cgrid>.ev-card{position:relative}
 .cit-gems{display:flex;flex-direction:column;gap:10px;align-items:center}.cit-gems h3{margin:6px 0 0;font:600 14px Inter,sans-serif;color:#e8d8b0}
 .cit-grow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;max-width:900px}
-.cit-gbtn{background:rgba(20,14,10,.85);border:2px solid #5a4028;border-radius:12px;padding:6px 8px;cursor:pointer;color:#ddd;text-align:left;min-width:230px;max-width:290px}
-.cit-gbtn:hover{border-color:#f0c070;box-shadow:0 0 16px rgba(240,192,112,.4)}.cit-gbtn small{display:block;color:#a89878;font-size:11px;margin-top:2px}
-.cit-gbtn .gemtile{background:none;border:0;padding:0}
+.cit-gems h3{font:700 15px Inter,sans-serif !important;color:#f0e2bc;letter-spacing:.02em}
+.cit-gbtn{display:block;background:#17110d !important;background-image:none !important;border:2px solid #5a4028 !important;border-radius:12px;padding:9px 12px;cursor:pointer;color:#ece4d6 !important;text-align:left;min-width:250px;max-width:330px;font:500 14px/1.35 Inter,sans-serif;text-transform:none;letter-spacing:0;font-variant:normal;text-shadow:none !important;box-shadow:0 3px 10px rgba(0,0,0,.45) !important;transition:border-color .12s,box-shadow .12s,transform .12s,background .12s}
+.cit-gbtn *{font-family:Inter,sans-serif !important;text-transform:none !important;letter-spacing:0 !important;font-variant:normal !important}
+.cit-gbtn:hover,.cit-gbtn:focus-visible{background:#241a12 !important;border-color:#ffd35a !important;box-shadow:0 0 0 1px #ffd35a,0 0 18px rgba(255,211,90,.45) !important;transform:translateY(-2px);outline:none}
+.cit-gbtn .gemtile{background:none !important;border:0 !important;padding:0;min-width:0;cursor:pointer;transform:none;box-shadow:none}
+.cit-gbtn .gt-name{font-size:15px;font-weight:700;color:#fff6e0}
+.cit-gbtn .gt-r{font-size:11px;font-weight:700;letter-spacing:.08em !important;text-transform:uppercase !important;filter:brightness(1.25)}
+.cit-gbtn .gt-fx{font-size:13px;color:#e6dfee;line-height:1.4}.cit-gbtn .gt-fx .gt-fur,.cit-gbtn .gt-fx .gt-fl{color:#d6cce6}
+.cit-gbtn .gt-only{font-size:12px;color:#c4b8d6}
+.cit-gbtn small{display:block;margin-top:7px;padding-top:6px;border-top:1px solid #4a3828;color:#f0d9a0;font-size:12.5px;font-weight:600}
+.cit-gbtn small b{color:#fff}
 .fs-plq{position:relative;margin:10px auto 0;width:max-content;max-width:560px;padding:9px 14px 10px;border-radius:12px;background:linear-gradient(#e8c870,#b8883a 55%,#8a5e22);border:3px solid #3a2410;color:#2a1608;font:600 12.5px Inter,sans-serif;box-shadow:inset 0 0 0 2px rgba(255,240,180,.35),0 6px 18px rgba(0,0,0,.5)}
 .fs-plq h4{margin:0 0 5px;text-align:center;font:700 13px Georgia,serif;letter-spacing:.06em;text-transform:uppercase}
 .fs-plq table{border-collapse:collapse;width:100%}.fs-plq td{padding:1.5px 6px;vertical-align:middle;white-space:nowrap}
@@ -279,7 +287,7 @@ EV2.replicator = {name:'The Replicator', biome:'citadel', ac:'#b890ff', mode:'he
 const repOkC = c => ['common', 'uncommon', 'rare'].includes(rarityOf(c)) && !(CARDS[c.key] || {}).token && (CARDS[c.key] || {}).type !== 'curse';
 EV3_PICK.replicator = (ev, h, o) => { const k = {careful:'citRepC', over:'citRepO', recycle:'citRepR'}[o.id]; if(k) ev.pend[h.id] = [{kind:k}]; };
 { const _hp = ev2HeroPick;                                         // Leave: Maschine schaltet ab (nur Optik, vor dem Abschluss abgewartet)
-  ev2HeroPick = async function(ev, h, o){ if(ev && ev.type === 'replicator' && o && o.id === 'leave' && fx()){ try { await citRepAnim('leave', h, null); } catch(x){ console.error('rep anim', x); } } return _hp.apply(this, arguments); }; }
+  ev2HeroPick = async function(ev, h, o){ if(ev && ev.type === 'replicator' && o && o.id === 'leave' && fx() && mine(h.id)){ try { await citRepAnim('leave', h, null); } catch(x){ console.error('rep anim', x); } } return _hp.apply(this, arguments); }; }
 EV3_ACT.replicator = async (ev, a, h) => {
   if(a.op === 'citBack'){ if(h && (ev.pend[h.id] || []).length) backPick(ev, h); return; }
   if(a.op !== 'repCard') return 'next';
@@ -301,7 +309,7 @@ EV3_ACT.replicator = async (ev, a, h) => {
   const kind = careful ? 'careful' : fail ? 'fail' : 'ok';
   if(careful){ h.gold -= 60; floatText(h, '-60 Gold', 'dmg'); try { histGold(h, -60); } catch(x){} updateCounters(); }
   const snap = {...JSON.parse(JSON.stringify(c)), gems:(c.gems || []).map(g => ({...g}))};
-  if(fx()){ try { await citRepAnim(kind, h, snap); } catch(x){ console.error('rep anim', x); } }
+  if(fx() && mine(h.id)){ try { await citRepAnim(kind, h, snap); } catch(x){ console.error('rep anim', x); } }
   if(fail){ const rc = evRemoveCard(h, c.id); if(!rc){ h.deck = h.deck.filter(x => x !== c); evGemsBack(h, c); } }
   else { const cp = cardCopy(c, careful ? {foil:false, djVanish:false} : {}); if(careful){ delete cp.djVanish; } h.deck.push(cp); }
   GXE(sn, {title:fail ? 'The machine jams!' : careful ? 'A careful copy' : 'Overclocked copy', theme:fail ? 'boom' : 'gold', col:fail ? '#ff8a5a' : '#b890ff', notes:fail ? ['The original is lost, its gems return to your bag'] : []});
@@ -323,7 +331,7 @@ ev2ClaimHTML = function(ev){
   let body;
   if(D.gems){
     const L = pawnGems(h), bag = L.filter(x => !x.c), soc = L.filter(x => x.c);
-    const btn = x => `<button class="cit-gbtn" data-g="${x.g.id}">${gemTileHTML(x.g)}${x.c ? `<small>in ${cardName(x.c)}</small>` : ''}</button>`;
+    const btn = x => `<button class="cit-gbtn b-no" data-g="${x.g.id}">${gemTileHTML(x.g)}${x.c ? `<small>In <b>${cardName(x.c)}</b></small>` : ''}</button>`;
     body = `<div class="cit-gems">${bag.length ? `<h3>In your bag</h3><div class="cit-grow">${sortGems(bag.map(x => x.g)).map(g => btn(bag.find(x => x.g === g))).join('')}</div>` : ''}${soc.length ? `<h3>Socketed in cards</h3><div class="cit-grow">${soc.map(btn).join('')}</div>` : ''}</div>`;
   } else body = `<div class="cgrid cit-cgrid" data-h="${h.id}"></div>`;
   return `<div class="evm ev2-claim cit-claim"><div class="evm-head"><div><div class="evx-kicker">${EV2[ev.type].name}</div><h2>${D.title(h)}</h2></div><button class="evx-btn" id="citBack">Back</button></div>
