@@ -198,7 +198,7 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
         const def = st === 'def';
         const dmg = up ? (def ? 10 : (fo ? 20 : 15)) : (fo ? 15 : 10);
         s.punchDmg = s.punchDmg - ref.punchDmg + dmg;
-        s.punchEhp = up && !def ? (fo ? 10 : 5) : 0; s.punchGuard = up && def ? (fo ? 5 : 3) : 0;
+        s.punchEhp = up && !def ? (fo ? 10 : 5) : 0; s.punchGuard = up && def ? (fo ? 6 : 4) : 0;
         s.punchBoth = up && !st; }
       if(c.key === 'ko_unleash' && inCombat()){ const kh = koHero(); if(kh && (kh.status.fury || 0) + koFuryGain(kh, s) >= 15) s.ax = {...s.ax, needT:1}; else s.ax = {...s.ax, needT:0}; }   // Zielwahl nur, wenn die Bedingung greift
     } catch(e){ console.error(e); }
