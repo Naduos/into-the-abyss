@@ -28,7 +28,8 @@ function pwDef(card, key, vals, tpl, opt){
   for(const id in vals){ const [kind, b, u, alias] = vals[id], nm = alias || pwName(key, id); if(!alias){ d.ax[nm] = b; if(u != null && u !== b) upAx[nm] = u - b; } pwReg(kind, nm); }
   if(!P.keepFlex) for(const f in GEM_FLEX) GEM_FLEX[f].buffs = GEM_FLEX[f].buffs.filter(k => k !== key);   // Wert steckt jetzt in den Slots, nicht mehr in der Status-Zahl
   d.up = {...(d.up || {})}; if(Object.keys(upAx).length) d.up.ax = {...(d.up.ax || {}), ...upAx};
-  if(d.buff){ d.buffText = tpl; d.buffTextUp = tpl; }
+  if(d.buff){ const enc = String(tpl).replace(/\{#(\d+)\}/g, (m, n) => '{#' + n.split('').map(x => 'abcdefghij'[x]).join('') + '}');   // feste Zahlen ohne Ziffern im Vorlagentext (Altcode ersetzt Ziffern per Regex)
+    P.tpl = enc; d.buffText = enc; d.buffTextUp = enc; }
   if(P.noPb) delete d.ax.pbBlk;
   try { GMV_BUFF_NO.push(key); GM4_BUFF_NO.add(key); } catch(e){}
   GMV_C = null; try { gmvShareGm4(GM4_B, GM4_D); } catch(e){}
@@ -67,7 +68,7 @@ function pwFill(tpl, get, P, plain){
   let t = String(tpl);
   for(let i = 0; i < 3; i++) t = t.replace(/\{\?(\w+):((?:[^{}]|\{[^{}]*\})*)\}/g, (m, id, body) => P.vals[id] && get(id) > 0 ? body : '');
   return t.replace(/\{(#|S:|~)?(\w+)\}/g, (m, k, id) => {
-    if(k === '#') return plain ? id : `<b>${id}</b>`;
+    if(k === '#'){ const n = /^[a-j]+$/.test(id) ? id.split('').map(x => 'abcdefghij'.indexOf(x)).join('') : id; return plain ? n : `<b>${n}</b>`; }
     if(!P.vals[id]) return m;
     const v = get(id);
     if(k === 'S:') return v === 1 ? '' : 's';
@@ -128,8 +129,8 @@ pwDef('gunbchamp', 'unbChamp', {block:['block', 20, 30], energy:['energy', 1, 2]
   'The first time each turn you fall below {#50}% HP: gain {block} Block and {energy} Energy.', {noPb:1});
 pwDef('pyramid', 'pyramid', {energy:['energy', 1, 1], owed:['debuff', 5, 5]},
   'Gain {energy} Energy at the start of each of your turns. Every enemy gets {owed} Deserves a Beating each turn.');
-pwDef('stockgenius', 'stockgenius', {gold:['gold', 3, 3]},
-  '+{gold} Gold per cashed-in Deserves a Beating stack (max {#30}).');
+pwDef('stockgenius', 'stockgenius', {gold:['gold', 3, 3], cap:['fix', 30, 45]},
+  '+{gold} Gold per cashed-in Deserves a Beating stack (max {cap}).');
 pwDef('heartabyss', 'heartabyss', {pct:['pct', 50, 50]},
   'Drowned Spawns also deal {pct} of their attack to ALL enemies.');
 pwDefSummon('summonspawn', {atk:['dmg', 7, 9]});
