@@ -148,7 +148,7 @@ sgAdd({
   sgcharttopper:{name:'Chart Topper', rarity:'epic', cost:3, type:'buff', buff:{key:'sgChart', n:1}, buffText:'Your max Cheer is 30. Gain 1 Cheer at the start of each of your turns.', buffTextUp:'Your max Cheer is 30. Gain <b class="up">2</b> Cheer at the start of each of your turns.', up:{buffN:1}, upText:'2 Cheer'},
   sggrandfinale:{name:'Grand Finale', rarity:'epic', cost:3, type:'attack', dmg:0, ax:{needT:1, sgGrand:3}, up:{ax:{sgGrand:1}}, upText:'4 per Cheer', txt:(s, x, b) => [`Spend all Cheer: deal ${SGV(x.sgGrand, b('sgGrand'))} damage per Cheer.`]},
   sgencenc:     {name:'Encore, Encore!', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{sgEncAll:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Return all Encore cards from your discard pile to your hand. They cost 0 this turn.']},
-  sgprismatic:  {name:'Prismatic Stage', rarity:'epic', cost:3, type:'buff', buff:{key:'sgPrism', n:1}, buffText:'The Spotlight can be on 1 more hero. It also goes onto random extra heroes.', up:{cost:-1}, upText:'Costs 2'},
+  sgprismatic:  {name:'Prismatic Stage', rarity:'epic', cost:3, type:'buff', buff:{key:'sgPrism', n:1}, buffText:'The Spotlight can be on 1 more hero. A random ally joins it.', up:{cost:-1}, upText:'Costs 2'},
   sgblinding:   {name:'Blinding Lights', rarity:'epic', cost:2, type:'skill', ax:{sgWeakAll:2, sgBlind:6}, up:{ax:{sgBlind:3}}, upText:'9 damage', txt:(s, x, b) => [`Apply ${SGV(x.sgWeakAll, b('sgWeakAll'))} Weak to ALL enemies.`, `Enemies that hit the Spotlight hero this round take ${SGV(x.sgBlind, b('sgBlind'))} damage.`]},
   sgsuperstar:  {name:'Superstar', rarity:'legendary', cost:4, type:'buff', buff:{key:'sgSuperstar', n:1}, buffText:'Encore costs 1 less Cheer. Whenever you Encore, draw 1.', up:{cost:-1}, upText:'Costs 3'},
   sgonemore:    {name:'One More Time', rarity:'legendary', cost:2, type:'skill', exhaust:true, ax:{sgOMT:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Play every card you played this turn again for free. All targets are random.']},
@@ -197,17 +197,18 @@ Object.assign(STATUS, {
   sgShowGo:    {icon:'sgShowIcon', flag:true, tip:(n, u) => 'The Show Must Go On: no Cheer lost when hit; +' + (c3fx(u, 'sgShowGo') ? 2 : 1) + ' Cheer whenever an enemy hits you.'},
   sgStagePres: {icon:'sgStageIcon', flag:true, tip:() => 'Stage Presence: Star Power gives +1 damage per 3 Cheer.'},
   sgChart:     {icon:'sgChartIcon', tip:n => `Chart Topper: max Cheer 30, +${n} Cheer at the start of each of your turns.`},
-  sgPrism:     {icon:'sgPrismIcon', show:(n, u) => { try { return c3Cps(u, 'sgPrism'); } catch(e){ return n; } }, tip:(n, u) => { let m = 2; try { m = 1 + c3Cps(u, 'sgPrism'); } catch(e){} return 'Prismatic Stage ' + (m - 1) + ': the Spotlight can be on ' + m + ' heroes.'; }},
+  sgPrism:     {icon:'sgPrismIcon', show:(n, u) => { try { return c3Cps(u, 'sgPrism'); } catch(e){ return n; } }, tip:(n, u) => { let m = 2; try { m = 1 + c3Cps(u, 'sgPrism'); } catch(e){} return 'Prismatic Stage ' + (m - 1) + ': the Spotlight can be on ' + (m + 1) + ' heroes, counting the Pop Idol.'; }},
   sgSuperstar: {icon:'sgSuperIcon', flag:true, tip:(n, u) => 'Superstar: Encore costs 1 less Cheer; every Encore draws ' + (c3fx(u, 'sgSuperstar') ? 2 : 1) + '.'},
   sgLegends:   {icon:'sgLegendIcon', tip:(n, u) => `Legends Never Die: once this fight, survive a deadly hit with ${c3fx(u, 'sgLegends') ? 10 : 1} HP, full Cheer and the Spotlight${n >= 2 ? ' (+15 Block)' : ''}.`},
   sgShut:      {icon:'sgShutIcon', flag:true, locked:true, tip:() => 'Shutdown: its buffs are silenced until the end of its next turn.'},
+  sgSpotIdol:  {icon:'sgSpotIcon', flag:true, locked:true, tip:() => 'Spotlight: the Pop Idol is always in the Spotlight, in addition to the frontmost ally. Cards and effects that count Spotlight heroes include her. She still loses Cheer when she is hit. Unremovable.'},
   sgSpotlight: {icon:'sgSpotIcon', flag:true, locked:true, tip:(n, u) => { let b = 0; try { b = sgStarBonus(u) || 0; } catch(e){} return 'Spotlight: Attacks deal +1 damage per hit for every ' + (function(){ try { return sgStarPer(living().find(x => x.spec === 'popidol') || {}); } catch(e){ return 4; } })() + ' Cheer of the Pop Idol (now +' + b + '). Hits on this hero give her 1 Cheer.'; }},
 });
 Object.assign(STATUS_LABEL, {sgMelancholy:'Melancholy', sgDrive:'Drive', sgLament:'Lament', sgMetro:'Metronome', sgSustain:'Sustain', sgPoly:'Polyphony', sgMagnum:'Magnum Opus', sgDrawNext:'Extra draw', sgOvation:'Ovation',
   sgHypeTrain:'Hype Train', sgHaters:'Haters Gonna Hate', sgPlatinum:'Platinum Record', sgRiot:'Riot Starter', sgGoat:'G.O.A.T.', sgWorldTour:'World Tour', sgCurtain:'Curtain Call', sgShowGo:'The Show Must Go On', sgStagePres:'Stage Presence',
-  sgChart:'Chart Topper', sgPrism:'Prismatic Stage', sgSuperstar:'Superstar', sgLegends:'Legends Never Die', sgShut:'Shutdown', sgSpotlight:'Spotlight'});
-['sgMelancholy', 'sgDrive', 'sgLament', 'sgShut', 'sgSpotlight'].forEach(k => LOCKED_BUFFS.add(k));
-try { ['sgMelancholy','sgDrive','sgLament','sgMetro','sgSustain','sgPoly','sgMagnum','sgHypeTrain','sgHaters','sgPlatinum','sgRiot','sgGoat','sgWorldTour','sgCurtain','sgShowGo','sgStagePres','sgChart','sgPrism','sgSuperstar','sgLegends','sgSpotlight','sgOvation'].forEach(k => RADIUS_NO_BUFF.add(k)); } catch(e){}
+  sgChart:'Chart Topper', sgPrism:'Prismatic Stage', sgSuperstar:'Superstar', sgLegends:'Legends Never Die', sgShut:'Shutdown', sgSpotlight:'Spotlight', sgSpotIdol:'Spotlight'});
+['sgMelancholy', 'sgDrive', 'sgLament', 'sgShut', 'sgSpotlight', 'sgSpotIdol'].forEach(k => LOCKED_BUFFS.add(k));
+try { ['sgMelancholy','sgDrive','sgLament','sgMetro','sgSustain','sgPoly','sgMagnum','sgHypeTrain','sgHaters','sgPlatinum','sgRiot','sgGoat','sgWorldTour','sgCurtain','sgShowGo','sgStagePres','sgChart','sgPrism','sgSuperstar','sgLegends','sgSpotlight','sgSpotIdol','sgOvation'].forEach(k => RADIUS_NO_BUFF.add(k)); } catch(e){}
 DEBUFF_SET.add('sgShut');
 /* ---------------- Glossar ---------------- */
 GLOSS_STATUS.push(

@@ -7,7 +7,7 @@ function c3IdolLossFor(e){
   const it = e.intent;
   for(const h of living()){
     if(h.spec !== 'popidol' || !h.el) continue;
-    if(sgInSpot(h) || (h.status && h.status.sgShowGo)) continue;
+    if(sgInSpotMain(h) || (h.status && h.status.sgShowGo)) continue;   // 12.12.: Dauer-Spotlight des Idols zaehlt nicht (sie verliert weiter Cheer)
     const m = (atkTargets(e, it).find(x => x[0] === h) || [0, 0])[1]; if(!m) continue;
     let blk = h.block || 0, n = 0;
     for(let k = 0; k < (it.hits || 1); k++){

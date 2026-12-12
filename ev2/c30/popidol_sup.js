@@ -24,7 +24,7 @@ Object.assign(STATUS, {
   sgAfterglow:{icon:'piSt_sgafterglow', tip:n => `Afterglow: whenever a timed Spotlight ends, that hero gains ${3 * n + 3} Block and draws ${n} extra card${n > 1 ? 's' : ''} next turn.`},
   sgResid:    {icon:'piSt_sgresidency', tip:(n, u) => { const t = u && u.status && u.status.sgResid ? sgResidNeed(u) : n; return `Residency: while you have ${t} or more Cheer, timed Spotlights do not run out.`; }},
   sgCrowd:    {icon:'piSt_sgcrowdwild', tip:(n, u) => { const t = u && u.status && u.status.sgCrowd ? sgCrowdCost(u) : n; return `Crowd Goes Wild: the first Attack each Spotlight hero plays each round is played again for ${t} Cheer (if you have it).`; }},
-  sgShare:    {icon:'piSt_sgmeetsplit', tip:n => `Shared Spotlight: until the next round, hits on a Spotlight hero are split evenly among ALL Spotlight heroes, who also take ${n}% less damage.`},
+  sgShare:    {icon:'piSt_sgmeetsplit', tip:n => `Shared Spotlight: until the start of the next round, hits on a Spotlight hero are split evenly among ALL Spotlight heroes, who also take ${n}% less damage.`},
 });
 Object.assign(STATUS_LABEL, {sgSpotT:'Timed Spotlight', sgStarMade:'Star Maker', sgFanFav:'Fan Favorite', sgAfterglow:'Afterglow', sgResid:'Residency', sgCrowd:'Crowd Goes Wild', sgShare:'Shared Spotlight'});
 for(const k of ['sgSpotT', 'sgStarMade']) LOCKED_BUFFS.add(k);
@@ -35,10 +35,18 @@ FOIL_FIELDS.ax.push('piFw', 'piB', 'piM', 'piN');
 try { FOIL_PCT.add('piP'); FOIL_FIELDS.ax.push('piP'); } catch(e){}
 GEM_FLEX.blk.fields.push('piB');
 
+/* Statussymbol Shared Spotlight (sgShare) auf jedem Spotlight-Helden, solange S.piShare laeuft; wird bei jeder Spotlight-Aenderung nachgezogen (nur deterministisch, nie in updateUnit: Koop-Hash) */
+window.piShareSync = function(){ try {
+  const on = S.piShare && S.piShare.round === S.round && inCombat();
+  for(const u of heroList()){ if(!u.status) continue; const want = on && sgInSpot(u) ? S.piShare.pct : 0;
+    if(want ? u.status.sgShare !== want : u.status.sgShare){ if(want) u.status.sgShare = want; else delete u.status.sgShare; if(!PREVIEW) updateUnit(u); } }
+} catch(e){ console.error(e); } };
+
 /* ---------- Timed Spotlight ---------- */
 function sgSpotTAdd(u, n){
   if(!u || !u.hero || u.dead || isIdol(u) || !(n > 0) || (S.sgSpot || []).includes(u.id) || (u.status.sgStarMade || 0) > 0) return false;   // Haupt-Spotlight-Held bekommt kein Timed Spotlight
   sgSpotHoldOn(); applyStatus(u, 'sgSpotT', n); sgSnd('sgspot'); sgFx(() => sgSpotFx(u)); if(!PREVIEW){ updateUnit(u); sgSpotSync(); }
+  piShareSync();
   return true;
 }
 function sgSpotTEnd(u){                                                  // Rest-Runden entfernen, Afterglow ausloesen; gibt die entfernten Runden zurueck
@@ -46,6 +54,7 @@ function sgSpotTEnd(u){                                                  // Rest
   delete u.status.sgSpotT;
   for(const o of living()){ const k = o.status.sgAfterglow; if(!k) continue; gainBlock(u, 3 * k + 3, true); applyStatus(u, 'sgDrawNext', k); }
   if(!PREVIEW){ updateUnit(u); sgSpotSync(); }
+  piShareSync();
   return n;
 }
 function sgSpotTTick(){                                                  // Rundenbeginn: Restrunden -1, Ende, Residency haelt sie
@@ -80,8 +89,8 @@ C.sgglowup = {name:'Glow Up', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'p
   c3txt:(s, x, b) => [`Each <b>${SP}</b> hero gains ${V(x, b, 'piB')} Block and removes 1 debuff.`, ...sgPiLines(s, {noFallback:true, other:true})]};
 C.sgbigreveal = {name:'Big Reveal', rarity:'rare', cost:0, type:'skill', allyTarget:true, ax:{c3:'pibr', piMx:2}, up:{ax:{piMx:1}}, upText:'Max 3', c3kw:[SP],
   c3txt:(s, x, b) => [`End the hero's timed <b>${SP}</b>: +1 Energy per round left (max ${V(x, b, 'piMx')}).`]};
-C.sgmeetsplit = {name:'Shared Spotlight', rarity:'rare', cost:3, type:'skill', ax:{c3:'pimg', piP:20}, up:{ax:{piP:10}}, upText:'30% less damage', c3kw:[SP],
-  c3txt:(s, x, b) => [`Until your next turn, hits on a <b>${SP}</b> hero are split evenly among ALL ${SP} heroes.`, `They also take ${V(x, b, 'piP')}% less damage.`]};
+C.sgmeetsplit = {name:'Shared Spotlight', rarity:'rare', cost:3, type:'skill', allyTarget:true, ax:{c3:'pimg', piP:20}, up:{ax:{piP:10}}, upText:'30% less damage', c3kw:[SP],
+  c3txt:(s, x, b) => [`Until your next turn, the hero joins the <b>${SP}</b>.`, `Hits on a ${SP} hero are split evenly among ALL ${SP} heroes, who also take ${V(x, b, 'piP')}% less damage.`]};
 C.sgfanfav = {name:'Fan Favorite', rarity:'rare', cost:2, type:'buff', ax:{c3:'pifav', piN:1}, up:{cost:-1}, upText:'Costs 1', c3kw:[SP, 'Cheer'],
   c3txt:(s, x, b) => [PW(`Whenever a <b>${SP}</b> hero plays an Attack, gain ${V(x, b, 'piN')} Cheer (max ${sgFFcap(x.piN)} per round).`)]};
 C.sgafterglow = {name:'Afterglow', rarity:'rare', cost:2, type:'buff', ax:{c3:'piag', piN:1}, up:{cost:-1}, upText:'Costs 1', c3kw:[SP],
@@ -121,10 +130,10 @@ window.sgResidNeed = sgResidNeed; window.sgCrowdCost = sgCrowdCost;
 
 /* ---------- Zielzeilen, Sperren ---------- */
 /* Alle Pop-Idol-Karten, die sich auf einen Spotlight-Helden beziehen: Zielzeile "Any hero" (Ziel nicht im Spotlight: Ersatz steht grau im Text) */
-const PI_ANYALLY = ['sgguestspot', 'sgstarmaker', 'sgfanwall', 'sgpassmic', 'sgbigreveal', 'sgshowstop', 'sgstepinto'];
+const PI_ANYALLY = ['sgguestspot', 'sgstarmaker', 'sgfanwall', 'sgpassmic', 'sgbigreveal', 'sgshowstop', 'sgstepinto', 'sgmeetsplit'];
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
     try { const k = c && c.key; if(k && PIS_KEYS.includes(k)){
-      if(['sgextset', 'sgsolo', 'sgglowup', 'sgstadium', 'sgmeetsplit'].includes(k)) out = out.replace('<span class="tgt">Self only</span>', '');
+      if(['sgextset', 'sgsolo', 'sgglowup', 'sgstadium'].includes(k)) out = out.replace('<span class="tgt">Self only</span>', '');
     } if(k && PI_ANYALLY.includes(k)) out = out.replace('<span class="tgt">Self only</span>', '<span class="tgt">Any hero</span>');
     } catch(e){}
     return out; }; }
@@ -142,7 +151,7 @@ C3H.pigs = {need:(h, s) => living().some(u => !isIdol(u) && !sgMainSpot(u)) ? ''
 C3H.pifw = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h; if(sgInSpot(r)) gainBlock(r, s.ax.piFw, true); }};
 C3H.pies = {need:(h, s) => isIdol(h) && sgS(h).cheer < s.ax.piCh ? `Needs ${s.ax.piCh} Cheer` : '', pre0:(h, c, s) => { if(isIdol(h)) sgIdolCheer(h, -s.ax.piCh, true); },
   post:async (h) => { for(const u of living()) if((u.status.sgSpotT || 0) > 0){ u.status.sgSpotT++; if(!PREVIEW) updateUnit(u); } }};
-C3H.pipm = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h;
+C3H.pipm = {badTarget:(h, t) => isIdol(t || h) ? 'The Pop Idol always has the Spotlight' : '', post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h;
   const before = (S.sgSpot || []).slice(); sgSpotSet(r, h);                  // nur das Haupt-Spotlight wird verschoben
   for(const id of before){ if((S.sgSpot || []).includes(id)) continue; const u = S.heroes[id]; if(u && !u.dead && u !== r) sgSpotTAdd(u, s.ax.piR); } }};
 C3H.pisolo = {post:async (h, c, s, d, K) => { for(const u of sgSpotEach(s)) applyStatus(u, 'power', s.ax.piM); }};
@@ -150,9 +159,10 @@ C3H.pigl = {post:async (h, c, s, d, K) => { for(const u of sgSpotEach(s)){ gainB
 C3H.pibr = {need:() => sgAnyTimed() ? '' : 'No timed Spotlight', badTarget:(h, t) => ((t || h).status.sgSpotT || 0) > 0 ? '' : 'The hero has no timed Spotlight',
   post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h; const left = sgSpotTEnd(r); const n = Math.min(left, s.ax.piMx); if(!n) return;
     if(r.spec === 'melody') sgMelCheer(r, n); else c3Energy(r, n); }};
-C3H.pimg = {post:async (h, c, s) => { const p = Math.max(s.ax.piP, S.piShare && S.piShare.round === S.round ? S.piShare.pct : 0); S.piShare = {round:S.round, pct:p};
-  for(const u of living()) if(isIdol(u) || sgInSpot(u)){ if(isIdol(u)){ u.status.sgShare = p; if(!PREVIEW) updateUnit(u); } }
-  if(!isIdol(h)){ h.status.sgShare = p; if(!PREVIEW) updateUnit(h); } sgSnd('sgspot'); sgFx(() => sgSpotAll().forEach(u => sgSpotFx(u))); }};
+C3H.pimg = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h;
+  if(!sgInSpot(r)) sgSpotTAdd(r, 1);                                   // das Ziel kommt bis zum naechsten Rundenstart ins (Timed) Spotlight; Idol/Spotlight-Held: schon drin
+  const p = Math.max(s.ax.piP, S.piShare && S.piShare.round === S.round ? S.piShare.pct : 0); S.piShare = {round:S.round, pct:p};
+  piShareSync(); sgSnd('sgspot'); sgFx(() => sgSpotAll().forEach(u => sgSpotFx(u))); }};
 C3H.pifav = {post:async (h, c, s) => { buffApply(h, 'sgFanFav', s.ax.piN); }};
 C3H.piag = {post:async (h, c, s) => { buffApply(h, 'sgAfterglow', s.ax.piN); }};
 C3H.pist = {post:async (h, c, s) => { for(const u of living()) if(!isIdol(u) && !sgMainSpot(u)) sgSpotTAdd(u, s.ax.piR); }};
@@ -161,12 +171,14 @@ C3H.piss = {need:() => sgAnyTimed() ? '' : 'No timed Spotlight',
     if(n > 0) gainBlock(r, n * s.ax.piB, true); }};
 C3H.pires = {post:async (h, c, s) => { buffApply(h, 'sgResid', s.ax.piT); }};
 C3H.pism = {badTarget:(h, t) => noIdolTgt(h, t || h),
-  post:async (h, c, s, d, K) => { const r = K.c3r; if(!r || !r.hero || r.dead || isIdol(r)) return; sgSpotHoldOn(); delete r.status.sgSpotT; applyStatus(r, 'sgStarMade', 1); r.status.sgStarMade = 1; sgSnd('sgspot'); sgFx(() => sgSpotFx(r)); if(!PREVIEW){ updateUnit(r); sgSpotSync(); } }};
+  post:async (h, c, s, d, K) => { const r = K.c3r; if(!r || !r.hero || r.dead || isIdol(r)) return; sgSpotHoldOn(); delete r.status.sgSpotT; applyStatus(r, 'sgStarMade', 1); r.status.sgStarMade = 1; sgSnd('sgspot'); sgFx(() => sgSpotFx(r)); if(!PREVIEW){ updateUnit(r); sgSpotSync(); } piShareSync(); }};
 C3H.picw = {post:async (h, c, s) => { buffApply(h, 'sgCrowd', s.ax.piC); }};
 
 /* Ziel pruefen (auf allen Clients gleich): Idol als Ziel von Guest Spot / Star Maker, Big Reveal ohne Timed Spotlight */
 { const _ex = execute; execute = async function(a){
     try { if(a && a.t === 'play'){ const h = S.heroes[a.h], c = h && h.hand.find(x => x.id === a.card), H = c && C3H[(stats(c).ax || {}).c3];
+      const ax0 = stats(c).ax || {};
+      if(ax0.sgSpotMove){ const t0 = a.target ? (S.heroes[a.target] || null) : null; if(t0 && isIdol(t0)){ if(!PREVIEW && mine(a.h)) toast('The Pop Idol always has the Spotlight'); if(!PREVIEW) try { deselect(); } catch(e){} return; } }
       if(H && H.badTarget){ const t = a.target ? (S.heroes[a.target] || null) : null; const why = H.badTarget(h, t, stats(c)); if(why){ if(!PREVIEW && mine(a.h)) toast(why); if(!PREVIEW) try { deselect(); } catch(e){} return; } } } } catch(e){ console.error(e); }
     return _ex.apply(this, arguments); }; }
 

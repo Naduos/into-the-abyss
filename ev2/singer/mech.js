@@ -100,7 +100,7 @@ function sgStrike(a, e, amount, o = {}){
   return dealt;
 }
 /* ---------- Diss Rapper ---------- */
-const SG_NOT_BUFF = new Set(['krnext', 'krnextpct', 'krnextls', 'krturn', 'krkillgold', 'sgSpotlight', 'sgSpotT', 'sgStarMade', 'sgMelancholy', 'sgDrive', 'sgLament', 'taunted', 'depth', 'momentum', 'fury', 'combo', 'reach', 'payback']);
+const SG_NOT_BUFF = new Set(['krnext', 'krnextpct', 'krnextls', 'krturn', 'krkillgold', 'sgSpotlight', 'sgSpotIdol', 'sgSpotT', 'sgStarMade', 'sgMelancholy', 'sgDrive', 'sgLament', 'taunted', 'depth', 'momentum', 'fury', 'combo', 'reach', 'payback']);
 const sgHeroBuffKeys = u => Object.keys(u.status || {}).filter(k => (u.status[k] || 0) > 0 && STATUS[k] && !SG_NOT_BUFF.has(k) && !HERO_DEBUFF_KEYS.includes(k) && !DEBUFF_SET.has(k));
 const sgEnemyDebuffKeys = u => Object.keys(u.status || {}).filter(k => (u.status[k] || 0) > 0 && (ENEMY_DEBUFFS.includes(k) || DEBUFF_SET.has(k) || k === 'taunted' || k === 'bleed' || k === 'shaken' || k === 'fear'));
 function sgSnap(){ const m = new Map(); for(const u of [...heroList(), ...(S.enemies || [])]) if(!u.dead) m.set(u, {...u.status}); return m; }
@@ -218,7 +218,11 @@ function sgIdolCheer(h, n, quiet){
 }
 /* Timed Spotlight (sgSpotT, Zahl = Restrunden) und Star Maker (sgStarMade) zaehlen ueberall als Spotlight */
 const sgSpotTL = u => !!(u && u.status && !u.dead && ((u.status.sgSpotT || 0) > 0 || (u.status.sgStarMade || 0) > 0));
-const sgInSpot = u => !!(u && u.hero && !u.dead && ((S.sgSpot || []).includes(u.id) || sgSpotTL(u)));
+/* 12.12.: Das Pop Idol steht PERMANENT im Spotlight (zusaetzlich zum Haupt-Spotlight auf dem vordersten Verbuendeten; Status sgSpotIdol, unremovable).
+   sgInSpotMain = altes Spotlight (Haupt/Timed/Star Maker): nur das loest Cheer-Regeln des Idols aus (Cheer-Verlust bei Treffern, +1 Cheer pro Treffer). */
+const sgInSpotMain = u => !!(u && u.hero && !u.dead && ((S.sgSpot || []).includes(u.id) || sgSpotTL(u)));
+const sgIdolPerm = u => !!(u && u.hero && !u.dead && u.spec === 'popidol' && inCombat());
+const sgInSpot = u => sgInSpotMain(u) || sgIdolPerm(u);
 const sgSpotAll = () => living().filter(sgInSpot);
 /* Spotlight-Karten (Collab, Backup Dancers, Glow Up, Solo, Fan Wall, Guest Spot): Ziel = der angeklickte Held, wenn er im Spotlight ist, sonst der erste Spotlight-Held
    (Haupt-Spotlight vor Timed). Radius (s.extra) nimmt weitere Spotlight-Helden dazu: in Formationsreihenfolge nach dem Ziel, rundum. Ohne weiteren Spotlight-Helden: keine Wirkung. */
@@ -256,6 +260,7 @@ function sgSpotHoldOff(){ clearTimeout(sgSpotHoldT); if(!SG_SPOT_HOLD.size) retu
 function sgSpotSet(hero, by){
   if(!hero || hero.dead) return;
   sgSpotHoldOn();
+  if(hero.spec === 'popidol'){ sgSnd('sgspot'); sgFx(() => sgSpotFx(hero)); return; }   // Idol steht ohnehin immer im Spotlight: belegt keinen Haupt-Platz
   delete hero.status.sgSpotT;                                            // Haupt-Spotlight und Timed Spotlight nie doppelt: Timed verfaellt (Restrunden gehen verloren)
   const max = by && by.status && by.status.sgPrism ? 2 : 1;
   let L = (S.sgSpot || []).filter(id => id !== hero.id && S.heroes[id] && !S.heroes[id].dead);
@@ -263,6 +268,7 @@ function sgSpotSet(hero, by){
   S.sgSpot = L;
   for(const x of heroList()){ if(L.includes(x.id)) x.status.sgSpotlight = 1; else delete x.status.sgSpotlight; if(!PREVIEW) updateUnit(x); }
   sgSnd('sgspot'); sgFx(() => sgSpotFx(hero));
+  if(typeof piShareSync === 'function') piShareSync();
 }
 function sgSpotSync(){ if(PREVIEW) return; for(const x of heroList()){ if(SG_SPOT_HOLD.has(x.id)) continue; const on = sgInSpot(x); if(x.el) x.el.classList.toggle('sg-spot', on); } }
 function sgEncCost(h, c){
@@ -277,11 +283,11 @@ krFightStart = function(h){
   h.sg = {cheer:0, boo:0, turnCheer:0, last:null, played:[], ear:{}}; delete h.sgCurt; delete h.sgCurtPend; delete h.sgNoArm;
   delete h.sgEnc; delete h.sgDuett; delete h.sgRising; h.sgDT = 0; h.sgViral = 0; h.sgLegUsed = false;
   if(h.spec === 'melody'){ const R = sgRun(h); h.sgMel = R.fav ? [R.fav] : []; h.sgChanged = false; sgMelSync(h); }
-  if(h.spec === 'popidol'){ S.sgSpot = []; }
+  if(h.spec === 'popidol'){ S.sgSpot = []; h.status.sgSpotIdol = 1; }
 };
 const _sgKFE = krFightEnd;
 krFightEnd = function(h){ _sgKFE(h); if(!sgOn(h)) return; delete h.sgEnc; delete h.sgCurt; delete h.sgCurtPend;
-  for(const k of ['sgMelancholy', 'sgDrive', 'sgLament', 'sgSpotlight', 'sgOvation', 'sgSpotT', 'sgStarMade']) delete h.status[k];
+  for(const k of ['sgMelancholy', 'sgDrive', 'sgLament', 'sgSpotlight', 'sgSpotIdol', 'sgOvation', 'sgSpotT', 'sgStarMade']) delete h.status[k];
   h.hand = (h.hand || []).filter(c => c.key !== 'sgchangemel'); h.draw = (h.draw || []).filter(c => c.key !== 'sgchangemel'); h.discard = (h.discard || []).filter(c => c.key !== 'sgchangemel'); h.vanished = (h.vanished || []).filter(c => c.key !== 'sgchangemel');
   for(const x of heroList()) delete x.status.sgSpotlight; S.sgSpot = []; };
 const _sgKTS = krTurnStart;
@@ -296,6 +302,7 @@ krTurnStart = function(h){
   if(h.spec === 'dissrapper' && h.status.sgWorldTour){ const n = bcpm(h, 'sgWorldTour', h.status.sgWorldTour); g.cheer += n; g.boo += n; sgFloat(h, `World Tour +${n}/+${n}`, 'gold-f'); }
   if(h.spec === 'popidol'){
     if(h.status.sgChart) sgIdolCheer(h, bcpm(h, 'sgChart', h.status.sgChart));
+    h.status.sgSpotIdol = 1;
     if(!(S.sgSpot || []).length){ const o = living().filter(u => u !== h && u.spec !== 'popidol').sort((a, b) => b.maxHp - a.maxHp)[0]; if(o) sgSpotSet(o, h); }
   }
 };
@@ -540,12 +547,13 @@ dealDamage = function(t, amount){
   const atk = S.actor, enemyHit = t && t.hero && atk && !atk.hero && !S.dotTick && !S.piSub;   // piSub: Anteil aus Shared Spotlight loest Cheer/Blinding nicht noch einmal aus
   const dmg = _sgDD(t, amount);
   if(!enemyHit || t.dead) return dmg;
-  const spot = sgInSpot(t);
+  const spot = sgInSpotMain(t);                                         // Cheer-Regeln nur fuers Haupt-/Timed-Spotlight (Idol-Dauerspot zaehlt hier nicht)
   if(t.spec === 'popidol'){
     if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);
     else if(dmg > 0 && !spot) sgIdolCheer(t, -4);   // Nutzer 05.12.: -4 pro unblockten Treffer (auch je Treffer eines Mehrfachangriffs)
   }
-  if(spot){ for(const i of living()) if(i.spec === 'popidol') sgIdolCheer(i, 1);
+  if(spot) for(const i of living()) if(i.spec === 'popidol') sgIdolCheer(i, 1);
+  if(sgInSpot(t)){
     if(S.sgBlind && S.sgBlind.round === S.round && !atk.dead){ const by = living().find(x => x.spec === 'popidol') || t; const n = S.sgBlind.n; setTimeout(() => {}, 0); sgStrike(by, atk, n); } }
   return dmg;
 };
@@ -665,7 +673,7 @@ function sgCurtGive(h){
 { const _pcPr = playCard; playCard = async function(h, i){
     const c = h && h.hand ? h.hand[i] : null, isPr = !PREVIEW && c && c.key === 'sgprismatic';
     const r = await _pcPr.apply(this, arguments);
-    try { if(isPr && !h.hand.includes(c)){ const L = living().filter(x => !(S.sgSpot || []).includes(x.id));
+    try { if(isPr && !h.hand.includes(c)){ const L = living().filter(x => x.spec !== 'popidol' && !(S.sgSpot || []).includes(x.id));
       if(L.length){ const pick = L[Math.floor(rng() * L.length)]; sgSpotSet(pick, h); let L2 = L.filter(x => x !== pick); const mx = 1 + (typeof c3Cps === 'function' ? c3Cps(h, 'sgPrism') : 1); while((S.sgSpot || []).length < mx && L2.length){ const p2 = L2[Math.floor(rng() * L2.length)]; sgSpotSet(p2, h); L2 = L2.filter(x => x !== p2); } } } } catch(x){ console.error('prism', x); }
     return r; }; }
 /* Nutzer 05.12.: Blinding Lights endet mit dem Kampf (S.round beginnt im naechsten Kampf wieder bei 1) */
