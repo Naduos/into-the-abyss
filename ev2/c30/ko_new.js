@@ -187,9 +187,9 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
         else s.cost = Math.max(0, s.cost - ref.cost + tc);
         const sp = KO_SPLIT[c.key];                                  // Might/Guard je Kampfstil: offensiv nur Power (Might), defensiv nur Guard; ohne Stil beide (Last Resort: nur Power)
         if(sp){ const st = koStyleOfCard(c, d); s.ax = {...s.ax, koSt:st || ''};
-          if(st === 'off') s.guard = Math.max(0, (s.guard || 0) - (T.guard || 0));
-          else if(st === 'def') s.power = Math.max(0, (s.power || 0) - (T.power || 0));
-          else if(sp === 'one') s.guard = Math.max(0, (s.guard || 0) - (T.guard || 0)); }
+          if(st === 'off') s.guard = 0;                              // 12.12.: ganz streichen (Edelstein-Aufschlag darf den gestrichenen Wert nicht wieder auf 1+ heben)
+          else if(st === 'def') s.power = 0;
+          else if(sp === 'one') s.guard = 0; }
         if((v === 'F' || v === 'FU') && tc < koVCost(c.key, v === 'F' ? 'N' : 'U')) s.foilCost = true; else delete s.foilCost;
         if(typeof gmvLate === 'function') gmvLate(c, s);            // 11.12.: Blood Pact/Opener/Gamble/Value-Zusatzwerte auf den Tabellenwerten (gem_vals.js)
       }
