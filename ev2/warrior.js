@@ -70,7 +70,7 @@ krAdd({
   bloodstorm:   {name:'Bloodstorm',        rarity:'epic', cost:3, type:'attack', atk:'front', dmg:5, hits:4, up:{dmg:2}, upText:'7 per hit', artFrom:'axethrow'},
   berserkheart: {name:"Berserker's Heart", rarity:'epic', cost:3, type:'buff', buff:{key:'bheart', n:1}, buffText:'Below 50% HP: gain 1 Energy at the start of each turn.', up:{buffN:1}, upText:'2 Energy', artFrom:'bloodlust'},
   rupture:      {name:'Rupture',           rarity:'epic', cost:3, type:'attack', atk:'front', selfDmg:10, dmg:32, kx:{bleed:8}, up:{selfDmg:-4, dmg:10, kx:{bleed:4}}, upText:'Lose 6 HP, 42 damage, Bleed 12'},
-  warpath:      {name:'Warpath',           rarity:'epic', cost:3, type:'skill', selfDmg:5, kx:{warcry:1, turnDmg:8, lo50Draw:2}, up:{selfDmg:-2, kx:{turnDmg:4}}, upText:'+12 damage, lose 3 HP', artFrom:'warbanner'},
+  warpath:      {name:'Warpath',           rarity:'epic', cost:2, type:'skill', selfDmg:5, kx:{warcry:1, turnDmg:8, lo50Draw:2}, up:{selfDmg:-2, kx:{turnDmg:4}}, upText:'+12 damage, lose 3 HP', artFrom:'warbanner'},
   bloodreaper:  {name:'Blood Reaper',      rarity:'epic', cost:3, type:'attack', atk:'front', dmg:32, kx:{ls:25}, up:{dmg:10, kx:{ls:8}}, upText:'42 damage, 33%'},
   soakedfrenzy: {name:'Blood-Soaked Frenzy', rarity:'epic', cost:3, type:'buff', buff:{key:'soaked', n:4}, buffText:'Whenever you apply Bleed to yourself, your next Attack gains +4 damage per stack.', up:{buffN:1}, upText:'+5 per stack', artFrom:'bloodfrenzy'},
   butchermarch: {name:"Butcher's March",   rarity:'epic', cost:3, type:'attack', dmg:14, hits:2, kx:{pull:1, killHeal:10}, up:{dmg:4, kx:{killHeal:5}}, upText:'18 per hit, heal 15'},
