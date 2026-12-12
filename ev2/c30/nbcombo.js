@@ -157,7 +157,7 @@ c3Add({
     txtPre:() => ['Follow up: a copy of the last Follow up card you played this turn.']},
   sq_crosscut:{name:'Combo: Two-Blade Verdict', rarity:'legendary', cost:3, type:'attack', atk:'back', dmg:8, hits:2, crit:true, followUp:'sq_t_thrust', up:{dmg:2}, upText:'10 damage per hit, Killing Thrust upgraded'},
   sq_perfect:{name:'Flawless Sequence', rarity:'legendary', cost:3, type:'buff', buff:{key:'nbPerfect', n:1}, buffText:'The first time each turn a Combo effect works, draw 1 card and gain 1 Energy.', up:{cost:-1}, upText:'Costs 2', c3kw:[NBC]},
-  sq_final:{name:'The Final Cut', rarity:'legendary', cost:3, type:'attack', atk:'back', dmg:12, crit:true, ax:{nbPer:3}, up:{dmg:3, ax:{nbPer:1}}, upText:'15 damage, +4', c3kw:['Follow up'],
+  sq_final:{name:'The Final Cut', rarity:'legendary', cost:3, type:'attack', atk:'back', dmg:12, crit:true, ax:{nbPer:6}, up:{dmg:3, ax:{nbPer:1}}, upText:'15 damage, +7', c3kw:['Follow up'],
     c3txt:(s, x, b) => [`+${C3V(x, b, 'nbPer')} damage per Follow up card you played this turn.`]},
 }, 'assassin', 'assassin');
 try { ['sq_feint', 'sq_cross', 'sq_false', 'sq_cadence', 'sq_hidden', 'sq_endless', 'sq_again', 'sq_perfect', 'sq_t_fade'].forEach(k => C3_RADIUS_NONE.add(k)); } catch(e){}
