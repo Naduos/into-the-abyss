@@ -4,7 +4,7 @@ sys.path.insert(0, '/home/claude/dev/tests')
 import ach_lib
 CASES = [('astralremedy', 'Astral Remedy (remove 1 debuff)'), ('cleansingray', 'Cleansing Ray (cleanse all)'), ('icebath', 'Ice Bath (cleanseN 2)'),
          ('indomitable', 'Indomitable (kx cleanse)'), ('holyrecovery', 'Holy Recovery (cleanseTgt)'), ('wobblyfort', 'Wobbly Fortress (cleanseSelf)'),
-         ('leanback', 'Lean Back (cleanseN 2)'), ('gaiaembrace', "Gaia's Embrace (cleanseAll)")]
+         ('leanback', 'Lean Back (cleanseN 2)')]
 PLAY = """async (id, up) => { const h = TT.hero(); h.energy = 10; h.status.strings = 3; updateUnit(h);
   const c = newCard(id); if(up) c.upgraded = true; h.hand.push(c); const before = h.status.strings || 0;
   dispatch({t:'play', h:h.id, card:c.id, target:h.id}); await TT.idle(); return [before, h.status.strings || 0]; }"""

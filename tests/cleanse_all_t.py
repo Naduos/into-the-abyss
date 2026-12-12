@@ -1,7 +1,7 @@
 """Regressionstest 10.12.: Sind alle Helden-Debuffs, die cleansebar sein sollen, ueber ALLE Cleanse-Wege cleansebar (und feste nicht)?
 Debuff-Listen werden zur Laufzeit aus den Spieldaten gebaut (HERO_DEBUFF_KEYS, DEBUFF_SET, STATUS.locked, Tooltip-Text).
 Deckt alle HERO_DEBUFF_KEYS ab (seit Paket 6 auch ice, mark, owed, dream, hShut).
-Wege: Astral Remedy (Remove 1), Cleansing Ray / Gaia's Embrace (alles), Ice Bath (cleanseN), Wobbly Fortress (cleanseSelf), Indomitable und Holy Recovery
+Wege: Astral Remedy (Remove 1), Cleansing Ray (alles), Ice Bath (cleanseN), Wobbly Fortress (cleanseSelf), Indomitable und Holy Recovery
 (Stapel), Singer Cleansing Sound, Verdant Grace (Deer), Rift Sanctuary, dazu Warding-Gem (beim Auftragen und als Deck-Effekt).
 Aufruf: GAME=/pfad/game.html python3 tests/cleanse_all_t.py   (Standard: private Kopie /tmp/cleanse_all/w/g.html)
 Ausgabe: /tmp/cleanse_all/cleanse_all_res.md, Exitcode 1 bei Fehlern."""
@@ -11,7 +11,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import ach_lib
 OUT = os.environ.get('OUT', '/tmp/cleanse_all'); os.makedirs(OUT, exist_ok=True)
 # (Karte, Spec, Erwartung): 'ganz' = Debuff weg, 'stapel' = mindestens ein Stapel weg (nicht 'nein')
 ROUTES = [('astralremedy', 'celestial', 'ganz'), ('cleansingray', 'celestial', 'ganz'), ('icebath', 'celestial', 'ganz'), ('wobblyfort', 'drunkmaster', 'ganz'),
-          ('gaiaembrace', 'druid', 'ganz'), ('c3_spd_grace', 'druid', 'ganz'), ('sgcleansing', 'melody', 'ganz'), ('ra_sanctuary', 'rift', 'ganz'),
+          ('c3_spd_grace', 'druid', 'ganz'), ('sgcleansing', 'melody', 'ganz'), ('ra_sanctuary', 'rift', 'ganz'),
           ('indomitable', 'barbarian', 'stapel'), ('holyrecovery', 'templar', 'stapel')]
 INFO = r"""async()=>{ await TT.boot(['mage'],{specs:['celestial']}); const h=TT.hero(); const tip=(k,n)=>{ try{ return String(STATUS[k].tip(n,h)).replace(/<[^>]+>/g,''); }catch(e){ return ''; } };
  const cand=[...new Set([...HERO_DEBUFF_KEYS,...DEBUFF_SET])].filter(k=>STATUS[k]);
@@ -44,7 +44,7 @@ async def main():
             if not r['played']: rec(f'{cid}/{k}', 'gespielt', 'nicht spielbar', False); continue
             tip = info['tips'].get(k, ''); whole = ('Cleansable' in tip) or exp == 'ganz'
             if k == 'rust' and cid in ('indomitable',): continue          # Block-Gewinn verbraucht Rust ohnehin
-            if k == 'bleed' and cid in ('holyrecovery', 'icebath', 'wobblyfort', 'sgcleansing', 'gaiaembrace', 'c3_spd_grace', 'ra_sanctuary', 'cleansingray'): pass  # Heilung entfernt Bleed ohnehin (nicht aussagekraeftig)
+            if k == 'bleed' and cid in ('holyrecovery', 'icebath', 'wobblyfort', 'sgcleansing', 'c3_spd_grace', 'ra_sanctuary', 'cleansingray'): pass  # Heilung entfernt Bleed ohnehin (nicht aussagekraeftig)
             ok = (v == 0) if whole else (v < 2)
             rec(f'{cid}/{k}', 'weg' if whole else '>=1 Stapel weg', f'{v} uebrig', ok)
         for k in unrem:

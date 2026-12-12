@@ -1,8 +1,8 @@
-# Druid-Karten entfernt (06.12.): Antler Charge, Predatory Vines, Thorn Armor, Ravenous Roots, Feral Ascension, Living Sanctuary, Spiritbound Strike, Regrowth.
+# Druid-Karten entfernt (06.12.): Antler Charge, Predatory Vines, Thorn Armor, Ravenous Roots, Feral Ascension, Living Sanctuary, Spiritbound Strike, Regrowth; 12.12.: Gaia's Embrace, Primordial Guardian.
 # Laeuft in post29.py direkt nach archer.py. c3_antler ist schon direkt in c30/cards.js, c30/art.js, artv2/elemdruid.js entfernt.
 # Alte Spielstaende: Migration in c30/dropped.js (Karten mit diesen Keys fliegen beim Laden aus Deck/Hand/Ablage).
 import re as _re
-_DK = 'thornarmor predvines ravenousroots feralascension livingsanct spiritstrike regrowth'.split()
+_DK = 'thornarmor predvines ravenousroots feralascension livingsanct spiritstrike regrowth gaiaembrace primordial'.split()
 _L = s.split('\n'); _out = []; _n = 0; _i = 0
 _pat = _re.compile(r"^\s*(%s):\s*(\{|`|'|SVG|\()" % '|'.join(_DK))
 while _i < len(_L):

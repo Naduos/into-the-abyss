@@ -52,7 +52,7 @@ EXTRACT_JS = r"""
 ([hid, spid, general]) => {
   const h = S.heroes[hid]; const out = [];
   const keys = Object.keys(CARDS).filter(k => { const d = CARDS[k];
-    return d.char === hid && !d.custom && !d.crafted && !d.token && !d.noPool && !d.unplayable && d.type !== 'curse' && d.rarity
+    return d.char === hid && !d.custom && !d.crafted && !d.token && !d.noPool && k !== 'om_mirrorstrike' && !d.unplayable && d.type !== 'curse' && d.rarity
       && (d.spec ? d.spec === spid : general); });
   for(const k of keys){
     const d = CARDS[k]; const rec = {key:k, char:hid, spec:d.spec||'', rarity:d.rarity, type:d.type, v:{}};

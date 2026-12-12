@@ -24,8 +24,6 @@ c3Add({
     c3txt:(s, x, b) => [`Apply ${C3V(x, b, 'venomOthers')} Poison to ALL other enemies.`, REQ('spider')]},
 }, 'mage', 'druid');
 for(const k in PRM_ARTS){ CARD_ART[k] = PRM_ARTS[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${PRM_ARTS[k]}</svg>`; CARDS[k].art = () => SVG['card_' + k]; try { delete ART_V2[k]; } catch(e){} }
-// Gaia's Embrace / Primordial Guardian: nicht mehr im Druidenpool (Ersatz: Primal Cards); alte Decks behalten sie
-CARDS.gaiaembrace.noPool = true; CARDS.primordial.noPool = true;
 // Hover-Begriff
 GLOSS_STATUS.push(['m2spiritIcon', 'Primal Card', 'A Legendary card bound to one Spirit. It can only be played while you are in that Spirit. Primal Cards fade at the end of your turn and vanish after use. They cannot hold gems.']);
 KW_TERMS['Primal Card'] = ['Primal Cards', 'Primal Card']; try { KW_SCAN = null; } catch(e){}
