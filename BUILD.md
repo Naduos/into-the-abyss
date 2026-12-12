@@ -25,3 +25,6 @@ Braucht `python3`, `node` (Syntaxprüfung) und `patch`.
 - Veröffentlichen nur auf Ansage: im Godot-Projekt `tools/release.sh` (Zweig `main`).
 - Gegnerliste: `python3 tools/gegnerliste.py`.
 - Tests: `tests/` (Playwright: `svtest.py` Spielstand, `detrep5.py`/`coop_desync.py` Koop-Determinismus, `c3/t.js`, `c3/kot.js`, `sing_t.*`, `bal_t.*` Mechanik); Bot-Simulation `node tools/sim.js game.html jobs jobs.txt x x out.json`.
+
+## Excel-Kartenliste (tools/cardxl.py)
+`python3 tools/cardxl.py export` liest alle Klassenkarten aus dem Spiel und schreibt `/tmp/cardxl/Into_the_Abyss_Klassenkarten.xlsx` (nur Text/Werte) und `..._mit_Bildern.xlsx` (plus Kartenbilder, JPEG) sowie den Referenzstand `tools/cardxl_ref.json`. `python3 tools/cardxl.py diff <geaenderte.xlsx>` listet pro Karte/Variante, was in Excel geaendert wurde (Kosten, Werte, Text, Seltenheit, Name, neue Zeilen = neue Karten, geloeschte Zeilen). Nach grossen Kartenaenderungen im Spiel `export` neu laufen lassen, damit die Referenz stimmt.
