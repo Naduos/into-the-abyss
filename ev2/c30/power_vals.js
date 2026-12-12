@@ -291,3 +291,27 @@ delete PW_YEL.goldenempire;
       return flat(out).replace(TOK, (m0, v) => { const k = i++; if(a[k] === z[k]) return m0; const na = N(a[k]), nz = N(z[k]), pl = /^\+/.test(v) ? '+' : '', pc = /%$/.test(v) ? '%' : '';
         return `<b class="gamr">${pl}${Math.min(na[0], nz[0])}–${Math.max(na[na.length - 1], nz[nz.length - 1])}${pc}</b>`; });
     } catch(e){ console.error(e); return out; } }; }
+/* Heart of the Forest: Block-Zahl im Text = Heilwert + Schutz-Bonus (Wirkung: pbAdd(n)); vorher stand fest 5 (+Gem) */
+{ const _cdHF = cardDesc; cardDesc = function(c){ let out = _cdHF.apply(this, arguments);
+    try { if(c && c.key === 'heartforest' && typeof out === 'string'){
+      const val = w => { if(w){ GAM.disp = w; GAM.obj = c; } try { const s = stats(c); return ((s.buff && s.buff.n) || 0) + (s.pbb || 0); } finally { if(w){ GAM.disp = null; GAM.obj = null; } } };
+      const v = val(null), base = (CARDS.heartforest.buff || {}).n || 5; let html;
+      if(gamGem(c) && !GAM.disp){ const lo = val('lo'), hi = val('hi'); html = lo === hi ? `<b${lo !== base ? ' class="up"' : ''}>${lo}</b>` : `<b class="gamr">${Math.min(lo, hi)}–${Math.max(lo, hi)}</b>`; }
+      else html = `<b${v !== base ? ' class="up"' : ''}>${v}</b>`;
+      out = out.replace(/(and gain )<b[^>]*>[^<]*<\/b>( (?:<span[^>]*>)?Block)/, `$1${html}$2`); } } catch(e){ console.error(e); }
+    return out; }; }
+/* Abgeleitete Zahlen aus buff.n im Text (Wirkung rechnet sie aus n): To the Death (Ziehen n, Duel n+1, Energie fest 1), Undefeated (Block 8 + 4 je n über 3 + Schutz) */
+function pwDerHtml(c, f, base){
+  const at = w => { if(w){ GAM.disp = w; GAM.obj = c; } try { return f(stats(c)); } finally { if(w){ GAM.disp = null; GAM.obj = null; } } };
+  if(gamGem(c) && !GAM.disp){ const lo = at('lo'), hi = at('hi'); if(lo !== hi) return {v:hi, h:`<b class="gamr">${Math.min(lo, hi)}–${Math.max(lo, hi)}</b>`}; }
+  const v = at(null); return {v, h:`<b${v !== base ? ' class="up"' : ''}>${v}</b>`}; }
+delete PW_YEL.c3_todeath; delete PW_YEL.c3_undefeated;
+{ const _cdDV = cardDesc; cardDesc = function(c){ let out = _cdDV.apply(this, arguments);
+    try { if(c && typeof out === 'string' && (c.key === 'c3_todeath' || c.key === 'c3_undefeated')){ const n = s => (s.buff && s.buff.n) || 0;
+      if(c.key === 'c3_todeath'){ const d = pwDerHtml(c, n, 1), du = pwDerHtml(c, s => n(s) + 1, 2);
+        const N = '(?:<b[^>]*>)*[\\d–]+(?:<\\/b>)*';
+        out = out.replace(new RegExp('gain ' + N + ' ((?:<span[^>]*>)?Energy(?:<\\/span>)?), draw ' + N + ' cards? and ((?:(?!the enemy).)*?Duel(?:<\\/span>)?(?:<\\/b>)?) ' + N + ' the enemy'), (m, en, dl) => `gain 1 ${en}, draw ${d.h} card${d.v === 1 ? '' : 's'} and ${dl} ${du.h} the enemy`); }
+      else { const st = pwDerHtml(c, n, 3), bl = pwDerHtml(c, s => 8 + (n(s) - 3) * 4 + (s.pbb || 0), 8);
+        out = out.replace(/(your Attacks deal )(?:<b[^>]*>)?\+?(?:<b[^>]*>)?[\d–]+(?:<\/b>)?(?:<\/b>)?( damage)/, `$1+${st.h}$2`)
+                 .replace(/(and you gain )(?:<b[^>]*>)?[\d–]+(?:<\/b>)?( (?:<span[^>]*>)?Block)/, `$1${bl.h}$2`); } } } catch(e){ console.error(e); }
+    return out; }; }
