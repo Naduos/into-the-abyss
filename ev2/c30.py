@@ -1114,3 +1114,7 @@ R("""'If you played <b>3+</b> cards this turn: gain <b>2</b> Energy, Invisible, 
 R("""if(AX.prior >= 3){ s.energy = (s.energy || 0) + 2; s.invis = true; } else s.draw = (s.draw || 0) + 2; }""", """if(AX.prior >= 3){ s.energy = (s.energy || 0) + (x.rhythmE || 2); s.invis = true; } else s.draw = (s.draw || 0) + (x.rhythmD || 2); }""")
 R("""if(x.danceDiv) L.push(`Gain <b>1</b> Energy for every""", """if(x.danceDiv) L.push(`Gain <b>${x.danceE || 1}</b> Energy for every""")
 R("""if(e) s.energy = (s.energy || 0) + e; }""", """if(e) s.energy = (s.energy || 0) + e * (x.danceE || 1); }""")
+# 12.12.: Back Attacks ignorieren Taunt (Engine tut das seit cardHitGroup); Hinweis in Tooltip/Glossar
+R('Taunt (buff): your single-target attacks must hit this enemy until its next turn. Only works while it is the front enemy. Can be plundered.', 'Taunt (buff): your single-target attacks must hit this enemy until its next turn. Back Attacks ignore it. Only works while it is the front enemy. Can be plundered.')
+R('Always hits the enemy at the back – no target needed.', 'Always hits the enemy at the back – no target needed. Ignores Taunt.')
+R('<b>Taunt</b>: your single-target attacks must hit it until its next turn', '<b>Taunt</b>: your single-target attacks must hit it until its next turn (Back Attacks ignore it)')
