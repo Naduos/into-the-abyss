@@ -244,7 +244,7 @@ function koPunchPlan(h, hiRoll){
     if(s.punchLeech && a > 0 && P.leech < s.punchLeechCap) P.leech += Math.min(s.punchLeech, s.punchLeechCap - P.leech);   // Vampir-Edelstein
     if(s.punchLs && a > 0) P.leech += Math.max(1, Math.round(a * s.punchLs / 100));                                    // Blood-Edelstein (Lifesteal %)
     const d = Math.min(a, v.hp); R.hp += d; P.toHp += d; v.hp -= d; };   // 07.12.: Max HP waechst erst nach dem Schlag (+1 pro Counter Punch)
-  const nextT = d => { const j = S.enemies.indexOf(d); for(const e of S.enemies.slice(j + 1).concat(S.enemies.slice(0, j).reverse())) if(!e.dead && V.get(e).hp > 0) return e; return null; };
+  const nextT = d => { const j = S.enemies.indexOf(d); for(const e of S.enemies.slice(j + 1).concat(S.enemies.slice(0, j).reverse())) if(!e.dead && !e.objOnly && V.get(e).hp > 0) return e; return null; };
   for(let r = 0; r < reps; r++){
     const first = [];
     for(const t of list) for(let k = 0; k < hits; k++){
