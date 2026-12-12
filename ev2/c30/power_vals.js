@@ -208,3 +208,86 @@ const GMV_NESTED = [['collapse', 'per', 'dmg'], ['eatAll', 'per', 'dmg'], ['eatA
 /* gelb/gruen fuer verschachtelte Werte: gruen, wenn der Wert von der Kartendefinition abweicht */
 function nb(v, base, pre, suf){ return `<b${v !== base ? ' class="up"' : ''}>${pre || ''}${v}${suf || ''}</b>`; }
 function pwCdV(s, cd, f){ return (s && s.ax && s.ax['cd_' + cd.if + '_' + f]) || cd[f]; }
+
+/* ===== Stufen-Buffs mit Gem-Wert (12.12., Stage Presence): Wirkung = angezeigter Wert =====
+   Bei BUFF_LEVEL_KEYS hält status[key] nur die höchste/niedrigste Stufe, Gems erhöhen aber buff.n der Kopie.
+   lvSum = Summe der Werte aller Kopien (n x Foil je Kopie), damit wirkt der grüne Gem-Wert und Kopien stapeln (Regel 10). */
+function lvSum(u, key){
+  if(!u || !u.status || !u.status[key]) return 0;
+  const L = u.bcl && u.bcl[key];
+  if(L && L.length) return L.reduce((a, e) => a + Math.round((e.n || 1) * (e.foil || 1)), 0);
+  return Math.round(u.status[key] * Math.max(1, bcp(u, key))); }
+/* Star Power: +X Schaden je Stufe (X = 1 + Gem-Plus aller Kopien), Teiler 4 - Kopien wie bisher */
+function sgStarStep(h){
+  if(!h || !h.status || !h.status.sgStagePres) return 1;
+  const L = h.bcl && h.bcl.sgStagePres;
+  if(L && L.length) return 1 + L.reduce((a, e) => a + Math.max(0, (e.n || 1) - 1), 0);
+  return Math.max(1, h.status.sgStagePres); }
+const sgIdolOf = () => { try { return living().find(x => x.spec === 'popidol') || null; } catch(e){ return null; } };
+const sgStarRaw = i => Math.floor(sgS(i).cheer / sgStarPer(i)) * sgStarStep(i);
+sgStarBonus = function(h){
+  if(!h || !h.hero) return 0;
+  if(h.spec === 'popidol') return sgStarRaw(h);
+  if(!sgInSpot(h)) return 0;
+  let best = 0; for(const i of living()) if(i.spec === 'popidol') best = Math.max(best, sgStarRaw(i));
+  return best * (h.status && h.status.sgStarMade ? 2 : 1); };
+try { const S0 = STATUS.sgStagePres; if(S0) S0.tip = (n, u) => `Stage Presence: Star Power gives +${sgStarStep(u)} damage per ${sgStarPer(u)} Cheer.`; } catch(e){}
+try { const S1 = STATUS.sgSpotlight; if(S1){ S1.tip = (n, u) => { let b = 0; try { b = sgStarBonus(u) || 0; } catch(e){} const i = sgIdolOf() || {};
+  return `Spotlight: Attacks deal +${sgStarStep(i)} damage per hit for every ${sgStarPer(i)} Cheer of the Pop Idol (now +${b}). Hits on this hero give her 1 Cheer.`; }; } } catch(e){}
+/* Prismatic Stage, Superstar, Chart Topper, Apex Predator, Lady Luck, Golden Empire, Avatar of Rage: Tooltips nach Wert */
+const pwCnt = k => ['', 'one more time', 'two more times', 'three more times', 'four more times'][k] || `${k} more times`;
+const thLadyTxt = k => { k = Math.min(5, Math.max(1, k)); return k === 1 ? '1' : Array.from({length:k}, (x, i) => i + 1).slice(0, -1).join(', ') + ' or ' + k; };
+try {
+  if(STATUS.sgPrism){ STATUS.sgPrism.show = (n, u) => lvSum(u, 'sgPrism') || n; STATUS.sgPrism.tip = (n, u) => { const m = 1 + lvSum(u, 'sgPrism'); return 'Prismatic Stage ' + (m - 1) + ': the Spotlight can be on ' + m + ' heroes.'; }; }
+  if(STATUS.sgSuperstar) STATUS.sgSuperstar.tip = (n, u) => `Superstar: Encore costs ${lvSum(u, 'sgSuperstar')} less Cheer; every Encore draws ${c3fx(u, 'sgSuperstar') ? 2 : 1}.`;
+  if(STATUS.c3apex) STATUS.c3apex.tip = (n, u) => 'Apex Predator (buff): while you have exactly 1 Servant, it attacks ' + pwCnt(apexN(u)) + ' each turn.';
+  if(STATUS.thLady) STATUS.thLady.tip = (n, u) => `Lady Luck (buff): whenever you roll a ${thLadyTxt(lvSum(u, 'thLady'))}, it counts as a 6.`;
+} catch(e){ console.error(e); }
+function apexN(h){ return (c3fx(h, 'c3apex') ? 2 : 1) * lvSum(h, 'c3apex'); }
+/* Avatar of Rage: Schwellen nach Upgrade der Karte, nicht nach (Gem-erhöhtem) Wert */
+{ const _stAR = stats; stats = function(c){ const s = _stAR.apply(this, arguments);
+    try { if(s && s.buff && s.buff.key === 'avatarRage') s.buff = {...s.buff, pv:{...(s.buff.pv || {}), up:c && c.upgraded ? 1 : 0}}; } catch(e){}
+    return s; }; }
+krThr = function(h){ const a = h && h.status && h.status.avatarRage; if(!a) return [75, 50, 25];
+  const L = h.bcl && h.bcl.avatarRage, P = L && L.filter(e => e.pv && e.pv.up != null);
+  const up = P && P.length ? P.some(e => e.pv.up) : a >= 4;
+  return up ? [90, 65, 40] : [85, 60, 35]; };
+/* Dream Eater: Stufen-Flag ohne Zahl -> kein Gem-Wert (Bolster ersetzte sonst die 1 in "12+") */
+try { for(const k of ['dreameater']){ if(!GMV_BUFF_NO.includes(k)) GMV_BUFF_NO.push(k); GM4_BUFF_NO.add(k); } GMV_C = null; gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); }
+/* Kartentext: Apex Predator (Schwelle "exactly 1" fest, Gem-Wert = Zusatzangriffe), Lady Luck (Wurf 1 bis X) */
+delete PW_YEL.c3_apex; delete PW_YEL.th2_ladyluck;
+{ const _cdL = cardDesc; cardDesc = function(c){
+    let out = _cdL.apply(this, arguments);
+    try { if(c && typeof out === 'string' && (c.key === 'c3_apex' || c.key === 'th2_ladyluck')){ const b = stats(c).buff || {}, n = b.n || 1;
+      if(c.key === 'c3_apex'){ const k = (b.fx ? 2 : 1) * n, base = b.fx ? 2 : 1;
+        out = out.replace(/exactly (?:<b[^>]*>)?\d+(?:<\/b>)? ((?:<span[^>]*>)?Servant)/, 'exactly 1 $1')
+                 .replace(/it attacks (?:<b[^>]*>)?(?:one more time|two more times)(?:<\/b>)? each turn/, `it attacks ${k === 1 ? pwCnt(1) : `<b${k !== base || b.fx ? ' class="up"' : ''}>${pwCnt(k)}</b>`} each turn`); }
+      else out = out.replace(/(roll(?:<\/span>)?) a (?:<b[^>]*>)?\d+(?:<\/b>)?,/, (m, r) => n > 1 ? `${r} a ${thLadyTxt(n).replace(/(\d+)$/, '<b class="up">$1</b>')},` : `${r} a 1,`); } } catch(e){ console.error(e); }
+    return out; }; }
+/* Infinite Circuit, Storm Engine: Zahl der Treffer als Gem-Wert, Schwelle fest (Gems verdoppelten vorher die Schwelle) */
+pwDef('infcircuit', 'infCircuit', {thr:['fix', 4, 3], hits:['cnt', 2, 2]},
+  'Whenever a Lightning card hits the same enemy {thr} times in one turn, your next Lightning card gains +{hits} hits.');
+pwDef('stormengine', 'stormEngine', {every:['fix', 3, 2], hits:['cnt', 3, 3]},
+  'Every {~every} Lightning card you play gains +{hits} hits.', {words:{every:{3:'3rd', 2:'2nd'}}});
+delete PW_YEL.infcircuit; delete PW_YEL.stormengine;
+/* The Golden Empire: Gold je Karte als Gem-Wert (Bolster u.a.), Foil-Werte (Schritt, Gold je Schritt, Bonus ab 200) wie bisher im Text; Kopien addieren Gold und Bonus */
+function pwvMax(u, key, id){ const P = PWK[key]; if(!P || !u || !u.status || !u.status[key]) return 0; const L = (u.bcl && u.bcl[key]) || [];
+  let m = 0; for(const e of L) m = Math.max(m, e.pv && e.pv[id] != null ? e.pv[id] : Math.round(pwBase(P, id, e.n || 1) * (e.foil || 1))); return m || pwBase(P, id, 1); }
+pwDef('goldenempire', 'empire', {gold:['buff', 2, 3], step:['dur', 1, 1], per:['dur', 50, 50], more:['dur', 2, 3]},
+  'Gain {gold} Gold per card played. +{step} damage per hit per {per} Gold, +{more} more at 200+ Gold.');
+delete PW_YEL.goldenempire;
+/* Gamble-Spanne auch für Werte, die erst die äußeren Textstufen fett machen (Power-Werte, n-Verknüpfung) */
+{ const _cdG = cardDesc; cardDesc = function(c){ const out = _cdG.apply(this, arguments);
+    try { if(!c || GAM.disp || typeof out !== 'string' || !gamGem(c) || !(PW[c.key] || PW_YEL[c.key] || c.key === 'c3_apex' || c.key === 'th2_ladyluck')) return out;
+      const R = {}; for(const w of ['lo', 'hi']){ GAM.disp = w; GAM.obj = c; try { R[w] = String(_cdG.apply(this, arguments)); } finally { GAM.disp = null; GAM.obj = null; } }
+      if(c.key === 'c3_apex' || c.key === 'th2_ladyluck'){ const nv = w => { GAM.disp = w; GAM.obj = c; try { return (stats(c).buff || {}).n || 1; } finally { GAM.disp = null; GAM.obj = null; } };
+        const lo = nv('lo'), hi = nv('hi'); if(lo === hi) return out; const fx = (stats(c).buff || {}).fx ? 2 : 1;
+        if(c.key === 'c3_apex') return out.replace(/it attacks (?:<b[^>]*>)?[a-z ]+?(?:<\/b>)? each turn/, `it attacks <b class="gamr">${lo * fx}–${hi * fx}</b> more times each turn`);
+        return out.replace(/(roll(?:<\/span>)?) a .*?, it counts/, (m, r) => `${r} a <b class="gamr">1–${Math.min(5, hi)}</b>, it counts`); }
+      const TOK = /<b(?: class="[^"]*")?>(\+?\d[\d\s,\/–%]*)<\/b>/g, flat = x => String(x).replace(/<b( class="[^"]*")?>\+<b(?: class="[^"]*")?>(\d+)<\/b><\/b>/g, '<b$1>+$2</b>');
+      const T = x => [...flat(x).matchAll(TOK)].map(m => m[1]); const a = T(R.lo), z = T(R.hi), o = T(out);
+      if(a.length !== z.length || a.length !== o.length) return out;
+      const N = x => (x.match(/\d+/g) || []).map(Number); let i = 0;
+      return flat(out).replace(TOK, (m0, v) => { const k = i++; if(a[k] === z[k]) return m0; const na = N(a[k]), nz = N(z[k]), pl = /^\+/.test(v) ? '+' : '', pc = /%$/.test(v) ? '%' : '';
+        return `<b class="gamr">${pl}${Math.min(na[0], nz[0])}–${Math.max(na[na.length - 1], nz[nz.length - 1])}${pc}</b>`; });
+    } catch(e){ console.error(e); return out; } }; }
