@@ -518,3 +518,15 @@ function keyFor(ev, v){ const t = ev.type;
 
 return {play, R, snd, keyFor, get t(){ return E.t; }, get manual(){ return E.manual; }, set manual(v){ E.manual = !!v; if(!v) kick(); }, step(ms){ frame(ms); }, busy:() => !!(E.items.length || E.waits.length)};
 })();
+
+/* 12.12. (Nutzer): Klicksperre 0,4 s nach Betreten eines Events – wer gerade auf "Event" klicken wollte, waehlt sonst sofort eine Option */
+(() => {
+  let gEv = null, gT = -1e9;
+  const _se = showEvent;
+  showEvent = function(){ try { if(S.event && S.event !== gEv){ gEv = S.event; gT = performance.now(); } } catch(e){} return _se.apply(this, arguments); };
+  const block = e => { try {
+    if(performance.now() - gT >= 400) return;
+    if(typeof roomScreen === 'undefined' || !roomScreen.classList.contains('event') || !roomScreen.contains(e.target)) return;
+    e.stopPropagation(); e.stopImmediatePropagation(); e.preventDefault(); } catch(_){} };
+  for(const t of ['pointerdown', 'mousedown', 'pointerup', 'mouseup', 'click', 'touchstart']) document.addEventListener(t, block, true);
+})();
