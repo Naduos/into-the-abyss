@@ -5196,8 +5196,8 @@ if(cd.burn) P.push(`<b>+${cd.burn}</b> Burn`);
 if(cd.ice) P.push(`<b>+${cd.ice}</b> Ice`);
 if(cd.weak) P.push(`<b>+${cd.weak}</b> Weak`);
 if(cd.vuln) P.push(`<b>+${cd.vuln}</b> Vulnerable`);
-if(cd.energy) P.push(`<b>+${cd.energy}</b> Energy`);
-if(cd.draw) P.push(`Draw <b>+${cd.draw}</b> card${cd.draw > 1 ? 's' : ''}`);
+if(cd.energy) P.push(`${nb(pwCdV(s, cd, 'energy'), cd.energy, '+')} Energy`);
+if(cd.draw) P.push(`Draw ${nb(pwCdV(s, cd, 'draw'), cd.draw, '+')} card${pwCdV(s, cd, 'draw') > 1 ? 's' : ''}`);
 if(cd.gold) P.push(`<b>+${cd.gold}</b> Gold`);
 if(cd.momentum) P.push(`<b>+${cd.momentum}</b> Momentum`);
 if(cd.mark) P.push(`<b>+${cd.mark}</b> Mark`);
@@ -5631,7 +5631,7 @@ if(h._owedGold && h.hero){ const g = n * h._owedGold; h.gold += g; histGold(h, g
 const blk = Math.floor(n / 2);
 if(blk) living().forEach(x => gainBlock(x, blk));
 heroList().filter(x => x.status.stockgenius && !x.dead).forEach(x => {
-const g = Math.min(3 * n, x.status.stockgenius - (x.stockGot || 0));
+const g = Math.min(pwv(x, 'stockgenius', 'gold') * n, x.status.stockgenius - (x.stockGot || 0));
 if(g > 0){ x.stockGot = (x.stockGot || 0) + g; x.gold += g; floatText(x, `+${g} Gold`, 'gold-f'); updateCounters(); }
 });
 heroList().filter(x => x.spec === 'nightfighter' && !x.dead).forEach(x => { x.status.paybackNext = (x.status.paybackNext || 0) + n; statAdd(x, 'buff', n, 'payback'); updateUnit(x); });
@@ -6023,7 +6023,7 @@ const x = s.ax; if(!x) return; const b = k => (d.ax || {})[k] || 0, n = (v, base
 if(x.spend) L.push(`Spend ${nl(x.spend, b('spend'))} Gold.`);
 if(x.spendUpTo) L.push(`Spend up to <b>${x.spendUpTo}</b> Gold: <b>+1</b> hit for every <b>${x.hitsPer}</b> Gold spent.`);
 if(x.toBack && !s.dmg) L.push('Targets the last enemy.');
-if(x.sapproach){ L.push(cnd(cndOn('invis'), 'If you are Invisible: draw <b>2</b> cards.')); L.push(cnd(cndOn('notInvis'), 'Otherwise: become Invisible.')); }
+if(x.sapproach){ L.push(cnd(cndOn('invis'), `If you are Invisible: draw ${n(x.sapDraw, b('sapDraw'))} cards.`)); L.push(cnd(cndOn('notInvis'), 'Otherwise: become Invisible.')); }
 if(x.rhythm){ L.push(cnd(cndOn('cards', 3), `If you played <b>3+</b> cards this turn: gain <b>${x.rhythmE || 2}</b> Energy, Invisible, Follow up.`)); L.push(cnd(cndOn('cardsLess', 3), `Else: draw <b>${x.rhythmD || 2}</b> cards.`)); }
 if(x.manaIfN) L.push(cnd(cndOn('cards', x.manaIfN), `If you played <b>${x.manaIfN}+</b> cards this turn: gain <b>${x.manaIfE || 1}</b> Energy.`));
 if(x.danceDiv) L.push(`Gain <b>${x.danceE || 1}</b> Energy for every ${nl(x.danceDiv, b('danceDiv'))} cards you played this turn (max 3).`);
@@ -6197,12 +6197,12 @@ if(s.momentumSparks) L.push('<b class="crit">Spend all Momentum:</b> add <b>1</b
 if(s.runeScale) L.push(`<b>+${s.runeScale}</b> damage for every Rune socketed in your deck.`);
 if(s.detonate) L.push(`Detonate <b>${s.detonate}</b>.`);
 if(s.detonateAll) L.push(`Detonate <b>${s.detonateAll}</b> on ALL enemies.`);
-if(s.followIf7 && s.followUp && CARDS[s.followUp.key]) L.push(cnd(cndOn('tDream', 7), `If the target has <b>7+</b> Dream when played, ${CARDS[s.followUp.key].name} deals <b>+${s.followIf7.dmg}</b> damage.`));
+if(s.followIf7 && s.followUp && CARDS[s.followUp.key]) L.push(cnd(cndOn('tDream', 7), `If the target has <b>7+</b> Dream when played, ${CARDS[s.followUp.key].name} deals ${nb(s.followIf7.dmg, (d.followIf7 || {}).dmg, '+')} damage.`));
 if(s.followUp && CARDS[s.followUp.key]) L.push(`Follow up${s.followUp.chance && s.followUp.chance < 1 ? ` (<b>${Math.round(s.followUp.chance * 100)}%</b>)` : ''}: ${s.followUp.n > 1 ? `<b>${s.followUp.n}</b> ` : ''}${CARDS[s.followUp.key].name}${c.upgraded && upgradeKind(CARDS[s.followUp.key]) ? '<b class="up">+</b>' : ''}${s.followUp.bonus && s.followUp.bonus.dmg ? ` (<b class="up">+${s.followUp.bonus.dmg}</b> damage)` : ''}.`);
 if(s.healSelf) L.push(`Heal <b>${s.healSelf}</b> HP.`);
 if(s.debuffSplash) L.push('Also hits the neighbors.');
-if(s.killBonus) L.push(cnd(false, `If it kills: ${[s.killBonus.energy ? `+<b>${s.killBonus.energy}</b> Energy` : '', s.killBonus.sanity ? `+<b>${s.killBonus.sanity}</b> Sanity` : ''].filter(Boolean).join(', ')}.`));
-if(s.anchorWill) L.push('Permanently: Eldritch Vigor becomes <b>+5</b> damage per hit, <b>−1</b> per 20 Corruption.');
+if(s.killBonus) L.push(cnd(false, `If it kills: ${[s.killBonus.energy ? `${nb(s.killBonus.energy, (d.killBonus || {}).energy, '+')} Energy` : '', s.killBonus.sanity ? `${nb(s.killBonus.sanity, (d.killBonus || {}).sanity, '+')} Sanity` : ''].filter(Boolean).join(', ')}.`));
+if(s.anchorWill) L.push(`Permanently: Eldritch Vigor becomes ${nb((s.ax && s.ax.anchorV) || 5, 5, '+')} damage per hit, −1 per 20 Corruption.`);
 if(s.gaze) L.push(corruptionOf() >= 100 ? 'Until the end of the round your Corruption is <b>0</b>, then it goes back to 100.' : 'Until the end of the round your Corruption is <b>100</b>, then it goes back to its old value.');
 if(s.createCard) L.push(`Add <b>${s.createCard.n}</b> ${CARDS[s.createCard.key].name}${s.createCard.n > 1 ? 's' : ''} to your hand.`);
 if(s.link) L.push(`<b class="crit">Soulbind</b> ${s.link > 1 ? `<b>${s.link}</b> pairs of cards` : '2 cards'} in your team's hands${s.linkResonant ? ' – both start Resonating' : ''}.`);
@@ -6223,7 +6223,7 @@ if(s.craft){
 const cr = s.craft, nm = cr.kind === 'gift' ? 'Tailored Gift' : CARDS[cr.kind].name;
 L.push(`${cr.to === 'all' ? 'Every hero gets' : cr.to === 'ally' ? 'An ally gets' : 'A hero gets'} <b>${cr.n}</b> ${nm}${cr.n > 1 ? 's' : ''}${cr.where === 'draw' ? ' shuffled into their draw pile' : ''}.`);
 }
-if(d.summon) L.push(`<b class="crit">Summon</b> ${SERVANTS[d.summon].name} (<b>${s.depthCost}</b> Depth): ${svText(d.summon, s.summonUp)}`);
+if(d.summon) L.push(`<b class="crit">Summon</b> ${SERVANTS[d.summon].name} (<b>${s.depthCost}</b> Depth): ${svTextPv(d.summon, s.summonUp, s)}`);
 if(s.summonList) L.push(`<b class="crit">Summon</b> an Abyssal Assassin, Exploder, Healer, Guardian and a Drowned Spawn (<b>${s.depthCost}</b> Depth)${s.summonBonus ? `. They gain <b class="up">+${s.summonBonus}</b> attack` : ''}.`);
 if(s.pickSummon) L.push(`Choose and <b class="crit">summon</b> an Abyssal Assassin (4 Depth), Exploder (4) or Healer (3)${s.summonBonus ? `. It gains <b class="up">+${s.summonBonus}</b> attack (Healer: heals +1)` : ''}.`);
 if(s.brood) L.push(`<b class="crit">Summon</b> Drowned Spawns (2 Depth each) until you have ${SERVANT_MAX} Servants or run out of Depth.${s.brood.free ? ' <b class="up">The first one is free.</b>' : ''}`);
@@ -6241,7 +6241,7 @@ if(s.sacAll && s.sacAll.heal) L.push(`<b class="crit">Sacrifice</b> ALL your Ser
 if(s.depthGain) L.push(`Gain <b>${s.depthGain}</b> Depth.`);
 for(const _ge of (s.gemSummons || (s.gemSummon ? [{k:s.gemSummon, n:s.gemSummonN}] : []))) L.push(cnd(cndOn('depth', SERVANTS[_ge.k].depth), `If you have <b>${SERVANTS[_ge.k].depth}</b> Depth: spend it and <b class="crit">summon</b> ${SERVANTS[_ge.k].name}${_ge.n > 1 ? ` (up to ${_ge.n}×)` : ''}.`));
 if(s.feed) L.push(`Your strongest Servant gets +${n(s.feed, d.feed)} attack.${s.bwDepth ? ` If it kills an enemy this turn: +<b>${s.bwDepth}</b> Depth.` : ''}`);
-if(s.sacrifice) L.push(`<b class="crit">Sacrifice</b> your weakest Servant: ${[s.sacrifice.depth ? `+<b>${s.sacrifice.depth}</b> Depth` : '', s.sacrifice.draw ? `draw <b>${s.sacrifice.draw}</b>` : '', s.sacrifice.blockAll ? `ALL heroes gain <b>${s.sacrifice.blockAll}</b> Block (+half its attack)` : ''].filter(Boolean).join(', ')}.`);
+if(s.sacrifice) L.push(`<b class="crit">Sacrifice</b> your weakest Servant: ${[s.sacrifice.depth ? `+${nb(s.sacrifice.depth, (d.sacrifice || {}).depth)} Depth` : '', s.sacrifice.draw ? `draw ${nb(s.sacrifice.draw, (d.sacrifice || {}).draw)}` : '', s.sacrifice.blockAll ? `ALL heroes gain ${nb(s.sacrifice.blockAll, (d.sacrifice || {}).blockAll)} Block (+half its attack)` : ''].filter(Boolean).join(', ')}.`);
 if(s.fuse) L.push(`Fuse your 2 weakest Drowned Spawns into one (attack added, +${n(s.fuse, d.fuse)}).`);
 if(s.perDepth) L.push(`+${n(s.perDepth, d.perDepth)} damage per Depth.`);
 if(s.perServant) L.push(`+${n(s.perServant, d.perServant)} damage per Servant.`);
@@ -6252,18 +6252,18 @@ else if(s.dream) L.push(`Apply <b>${s.dream}</b> Dream${s.dmg && s.hits > 1 ? ' 
 if(s.dreamAll) L.push(`Apply <b>${s.dreamAll}</b> Dream to ALL enemies.`);
 if(s.dreamStun) L.push(cnd(cndOn('tDream', s.dreamStun), `If it has <b>${s.dreamStun}+</b> Dream: it loses its next turn.`));
 if(s.dreamDouble) L.push('Double the target\'s Dream.');
-if(s.spread) L.push(`Copy <b>${Math.round(s.spread * 100)}%</b> of the target's Dream to ALL other enemies.`);
-if(s.collapse) L.push(`<b class="crit">Consume</b> all its Dream: <b>${s.collapse.per}</b> damage per stack, 1 Weak per ${s.collapse.weakPer}.`);
-if(s.eatAll) L.push(`<b class="crit">Consume</b> the Dream of ALL enemies: <b>${s.eatAll.per}</b> damage per stack, heal ${s.eatAll.heal} per stack.`);
+if(s.spread) L.push(`Copy <b${s.ax && s.ax.dwCopy > 75 ? ' class="up"' : ''}>${s.ax && s.ax.dwCopy || Math.round(s.spread * 100)}%</b> of the target's Dream to ALL other enemies.`);
+if(s.collapse) L.push(`<b class="crit">Consume</b> all its Dream: ${nb(s.collapse.per, (d.collapse || {}).per)} damage per stack, 1 Weak per ${s.collapse.weakPer}.`);
+if(s.eatAll) L.push(`<b class="crit">Consume</b> the Dream of ALL enemies: ${nb(s.eatAll.per, (d.eatAll || {}).per)} damage per stack, heal ${nb(s.eatAll.heal, (d.eatAll || {}).heal)} per stack.`);
 if(s.nmStun) L.push(cnd(false, 'If this causes a Nightmare, it also loses its next turn.'));
 if(s.d4Weak) L.push(cnd(cndOn('tDream', 4), `If the target has <b>4+</b> Dream: <b>${s.d4Weak}</b> Weak.`));
 if(s.d7Dmg) L.push(cnd(cndOn('tDream', 7), `If the target has <b>7+</b> Dream: <b${s.d7Dmg > (d.d7Dmg || 0) ? ' class="up"' : ''}>+${s.d7Dmg}</b> damage${s.d7HitVuln ? ` and <b>${s.d7HitVuln}</b> Vulnerable` : ''}.`));
-if(s.d7Pct) L.push(cnd(cndOn('tDream', 7), `If the target has <b>7+</b> Dream: <b>+${Math.round(s.d7Pct * 100)}%</b> damage.`));
+if(s.d7Pct) L.push(cnd(cndOn('tDream', 7), `If the target has <b>7+</b> Dream: <b${s.ax && s.ax.d7P > 50 ? ' class="up"' : ''}>+${s.ax && s.ax.d7P || Math.round(s.d7Pct * 100)}%</b> damage.`));
 if(s.d7Vuln) L.push(cnd(cndOn('tDream', Math.max(1, 7 - (s.dream || 0))), `If the target then has <b>7+</b> Dream: <b>${s.d7Vuln}</b> Vulnerable.`));
-if(s.nmBonus) L.push(cnd(false, `If this triggers a Nightmare: draw <b>${s.nmBonus.draw}</b> cards, <b>+${s.nmBonus.energy}</b> Energy.`));
+if(s.nmBonus) L.push(cnd(false, `If this triggers a Nightmare: draw ${nb(s.nmBonus.draw, (d.nmBonus || {}).draw)} cards, ${nb(s.nmBonus.energy, (d.nmBonus || {}).energy, '+')} Energy.`));
 if(s.delayDream) L.push(`At the start of your next turn: apply <b${s.delayDream > (d.delayDream || 0) ? ' class="up"' : ''}>${s.delayDream}</b> Dream${s.delayVuln ? ` and <b>${s.delayVuln}</b> Vulnerable` : ''} to the target (if it is still alive).`);
 if(s.delayAoe) L.push(`At the start of your next turn: deal <b${s.delayAoe > (d.delayAoe || 0) ? ' class="up"' : ''}>${s.delayAoe}</b> damage to ALL enemies (each hit triggers Lingering Dreams).`);
-if(s.purge) L.push(`Remove all Dream from the target: <b>+1</b> Energy and draw 1 card per <b>${s.purge.per}</b> Dream (max ${s.purge.max}).`);
+if(s.purge){ const pE = (s.ax && s.ax.purgeE) || 1, pD = (s.ax && s.ax.purgeD) || 1; L.push(`Remove all Dream from the target: <b${pE > 1 ? ' class="up"' : ''}>+${pE}</b> Energy and draw <b${pD > 1 ? ' class="up"' : ''}>${pD}</b> card${pD > 1 ? 's' : ''} per <b>${s.purge.per}</b> Dream (max ${s.purge.max}).`); }
 if(s.clearDreamAll) L.push('Remove all Dream from ALL enemies.');
 if(s.nmBlock) L.push(`Gain <b>${s.nmBlock}</b> Block per Nightmare this fight.`);
 if(s.nmHeal) L.push(`Heal <b class="up">${s.nmHeal}</b> HP per Nightmare this fight.`);
@@ -7367,7 +7367,7 @@ delete e.nmBoost;
 if(e.hp <= 0) killEnemy(e);
 for(const x of living()){
 if((x.status.dreameater || 0) >= 2) drawCards(x, bcpi(x, 'dreameater'));
-if(x.status.sleepingeyes){ drawCards(x, bcpi(x, 'sleepingeyes')); if(x.status.sleepingeyes >= 2){ x.energy = Math.min(MAX_SAVED_ENERGY, x.energy + bcpi(x, 'sleepingeyes')); floatText(x, '+1 Energy', 'blk'); updateUnit(x); } }
+if(x.status.sleepingeyes){ drawCards(x, pwv(x, 'sleepingeyes', 'draw')); { const _en = pwv(x, 'sleepingeyes', 'energy'); if(_en > 0){ x.energy = Math.min(MAX_SAVED_ENERGY, x.energy + _en); floatText(x, `+${_en} Energy`, 'blk'); updateUnit(x); } } }
 }
 }
 function mindStunEnemy(e){
@@ -7391,7 +7391,7 @@ function summonServant(h, key, o = {}){
 const sv = SERVANTS[key], list = servantsOf(h);
 if(list.length >= SERVANT_MAX){ const k = list.findIndex(x => x.id === S.playReplace); const gone = list.splice(k >= 0 ? k : 0, 1)[0]; floatText(h, `${SERVANTS[gone.key].name} returns to the deep`, 'status-f'); }
 const n = {key, atk:o.atk || (o.up && sv.upAtk ? sv.upAtk : sv.atk), id:uid++, next:0};
-if(sv.blk){ n.blk = o.up ? sv.upBlk : sv.blk; n.blkO = o.up ? sv.upBlkO : sv.blkO; }
+if(sv.blk){ n.blk = o.blk || (o.up ? sv.upBlk : sv.blk); n.blkO = o.blkO || (o.up ? sv.upBlkO : sv.blkO); }
 if(sv.fuse) n.timer = sv.fuse;
 if(svAttacker(n)) n.atk += (o.bonus || 0) + (h.status.instinct || 0) + (h.status.commander || 0);
 else if(sv.heal && o.bonus) n.atk += Math.ceil(o.bonus / 3);
@@ -7432,7 +7432,7 @@ for(let k = 0; k < times && alive().length; k++){
 const dmg = Math.round(sv.atk * (1 + (sv.next || 0) / 100)); sv.next = 0;
 if(d.aoe) for(let q = 0; q < (d.hits || 1) && alive().length; q++){ for(const e of alive().slice()) svHit(h, sv, e, dmg); if(q + 1 < (d.hits || 1)) await sleep(200); }
 else { const e = d.back ? alive()[alive().length - 1] : pick(alive()); svHit(h, sv, e, dmg); }
-if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg * .5 * c3Cps(h, 'heartabyss')); for(const e of alive().slice()) svHit(h, sv, e, sp); }
+if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg * pwv(h, 'heartabyss', 'pct') / 100); for(const e of alive().slice()) svHit(h, sv, e, sp); }
 if(h.status.mutation){ sv.atk += h.status.mutation; floatText(h, `${d.name} +${h.status.mutation}`, 'gold-f'); }
 await sleep(220);
 }
@@ -7510,7 +7510,7 @@ if(s.purge && enemy && enemy.status.dream){
 const n = enemy.status.dream; delete enemy.status.dream; updateUnit(enemy);
 const k = Math.min(s.purge.max, Math.floor(n / s.purge.per));
 floatText(enemy, 'Dream removed', 'status-f');
-if(k){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + k); floatText(h, `+${k} Energy`, 'blk'); drawCards(h, k); updateUnit(h); }
+if(k){ const pE = (s.ax && s.ax.purgeE) || 1, pD = (s.ax && s.ax.purgeD) || 1; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + k * pE); floatText(h, `+${k * pE} Energy`, 'blk'); drawCards(h, k * pD); updateUnit(h); }
 }
 if(s.clearDreamAll) alive().forEach(e => { if(e.status.dream){ delete e.status.dream; updateUnit(e); } });
 if(s.nmBlock && S.nmCount) gainBlock(h, s.nmBlock * S.nmCount, true);
@@ -7519,7 +7519,7 @@ if(s.dreamStun && enemy && !enemy.dead && (enemy.status.dream || 0) >= s.dreamSt
 if(s.dreamAll) for(const e of alive().slice()) addDream(e, s.dreamAll);
 if(s.dreamDouble && enemy && enemy.status.dream) addDream(enemy, enemy.status.dream);
 if(s.spread && enemy && enemy.status.dream){
-const n = Math.floor(enemy.status.dream * s.spread);
+const n = Math.floor(enemy.status.dream * (s.ax && s.ax.dwCopy ? s.ax.dwCopy : s.spread * 100) / 100);
 for(const e of alive().filter(x => x !== enemy)) addDream(e, n);
 }
 if(s.collapse && enemy && enemy.status.dream){
@@ -7538,7 +7538,7 @@ if(s.allyDraw){ const t = target && target.hero && !target.dead ? target : h; dr
 
 if(s.depthGain) gainDepth(h, s.depthGain);
 const pay = n => { h.status.depth = Math.max(0, (h.status.depth || 0) - n); };
-if(s.summon){ pay(s.depthCost); summonServant(h, s.summon, {up:s.summonUp}); }
+if(s.summon){ pay(s.depthCost); summonServant(h, s.summon, {up:s.summonUp, ...(s.summonPv || {})}); }
 if(s.summonList){ pay(s.depthCost); for(const k of s.summonList) summonServant(h, k, {bonus:s.summonBonus}); }
 if(s.pickSummon){
 let k = ['assassin', 'exploder', 'healer'].includes(S.playOpt) ? S.playOpt : null;
@@ -8758,7 +8758,7 @@ txt:(s, x, b) => [`Your next Lightning card this turn deals ${m2range(x.lnMin, x
 embershot: {name:'Ember Shot', rarity:'common', el:'fire', cost:1, type:'attack', dmg:6, burn:2, up:{dmg:3, burn:1}, upText:'9 damage, Burn 3'},
 frostneedle: {name:'Frost Needle', rarity:'common', el:'ice', cost:1, type:'attack', dmg:4, ice:2, up:{dmg:3, ice:1}, upText:'7 damage, Ice 3'},
 ekindle: {name:'Kindle', rarity:'common', el:'fire', cost:1, type:'skill', burn:3, ax:{kindleE:1}, up:{burn:1}, upText:'Burn 4',
-txt:() => [cnd(cndOn('enemyBurn'), 'If the target already has Burn: gain <b>1</b> Energy.')]},
+txt:(s, x, b) => [cnd(cndOn('enemyBurn'), `If the target already has Burn: gain ${m2v(x.kindleE, b('kindleE'))} Energy.`)]},
 chainflicker: {name:'Chain Flicker', rarity:'common', el:'light', cost:2, type:'attack', dmgMin:3, dmgMax:6, hits:3, random:true, up:{dmgMin:1, dmgMax:2}, upText:'4–8 damage'},
 efrostarmor: {name:'Frost Armor', rarity:'common', el:'ice', cost:1, type:'block', block:6, allyTarget:true, ax:{armIce:2}, up:{block:4, ax:{armIce:1}}, upText:'10 Block, Ice 3',
 txt:(s, x, b) => [`The next enemy that hits the target gets ${m2v(x.armIce, b('armIce'))} Ice.`]},
@@ -8855,7 +8855,7 @@ calldeer: {name:'Call of the Deer', rarity:'common', cost:1, type:'skill', ax:{s
 callraven: {name:'Call of the Raven', rarity:'common', cost:1, type:'skill', ax:{spirit:'raven'}, up:{draw:1}, upText:'Also draw 1', txtPre:() => [spTxt('raven')]},
 naturestouch: {name:"Nature's Touch", rarity:'common', cost:1, type:'skill', heal:5, allyTarget:true, up:{heal:3}, upText:'Heal 8'},
 thornwhip: {name:'Thorn Whip', rarity:'common', cost:1, type:'attack', dmg:6, ax:{wolfWeak:1}, up:{dmg:3}, upText:'9 damage',
-txt:() => [cnd(cndOn('spirit', 'wolf'), 'In Wolf Spirit: apply <b>1</b> Weak.')]},
+txt:(s, x, b) => [cnd(cndOn('spirit', 'wolf'), `In Wolf Spirit: apply ${m2v(x.wolfWeak, b('wolfWeak'))} Weak.`)]},
 dbarkskin: {name:'Barkskin', rarity:'common', cost:1, type:'block', block:6, allyTarget:true, ax:{bearBlk:4}, up:{block:4, ax:{bearBlk:1}}, upText:'10 Block, +5',
 txt:(s, x, b) => [cnd(cndOn('spirit', 'bear'), `In Bear Spirit: ${m2v(x.bearBlk, b('bearBlk'))} more Block.`)]},
 cleansespores:{name:'Cleansing Spores', rarity:'common', cost:1, type:'skill', allyTarget:true, ax:{cleanse:1}, up:{ax:{cleanse:1}}, upText:'2 debuffs',
@@ -8915,10 +8915,6 @@ buffText:'At the start of each enemy turn, heal ALL heroes 25% of the Poison on 
 
 heartforest: {name:'Heart of the Forest', rarity:'legendary', cost:5, type:'buff', buff:{key:'heartForest', n:5}, up:{buffN:2}, upText:'7 + 7',
 buffText:'At the end of each of your turns, ALL heroes heal 5 HP and gain 5 Block.'},
-gaiaembrace: {name:"Gaia's Embrace", rarity:'legendary', cost:4, type:'skill', healAll:15, ax:{cleanseAll:1}, up:{healAll:5}, upText:'Heal ALL 20',
-txt:() => ['Remove ALL debuffs from ALL heroes.']},
-primordial: {name:'Primordial Guardian', rarity:'legendary', cost:4, type:'block', blockAll:25, ax:{drAll:25, drT:2}, up:{blockAll:10, ax:{drAll:10}}, upText:'35 Block, 35%',
-txt:(s, x, b) => [`ALL heroes take ${m2v(x.drAll, b('drAll'))}% less damage for <b>${x.drT}</b> turns.`]},
 eternalcycle: {name:'Eternal Cycle', rarity:'legendary', cost:2, type:'skill', ax:{cycle:4}, up:{ax:{cycleUp:1}}, upText:'Upgraded effect',
 txt:(s, x, b) => [`Trigger your current Spirit Card's ${x.cycleUp ? '<b class="up">upgraded</b> ' : ''}effect ${x.cycle} times.`, '']},
 avatarwild: {name:'Avatar of the Wild', rarity:'legendary', cost:3, type:'buff', buff:{key:'avatarWild', n:1}, up:{buffN:1}, upText:'Card triggers itself',
@@ -9014,7 +9010,7 @@ txt:() => ['Counts as Fire, Ice and Lightning for Elemental Instability.']},
 giftwild: {name:'Gift of the Wild', rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', heal:3, allyTarget:true, ax:{giftSpirit:1},
 txt:() => ['Gain the Spirit Card of your current Spirit.']},
 giftradiance: {name:'Gift of Radiance', rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', heal:5, allyTarget:true, cel:true, ax:{giftHalo:1},
-txt:() => ['Counts as <b>2</b> healing effects for Wrath.']},
+txt:(s, x) => [`Counts as ${nb((x && x.giftN) || 2, 2)} healing effects for Wrath.`]},
 });
 
 SPECS.mage = [
@@ -9119,9 +9115,9 @@ if(d.el === 'ice'){ if(s.iceAll) s.iceAll += p; else s.ice += p; }
 if(d.el === 'light'){ MX.lnMin += p; MX.lnMax += p; }
 }
 if(h.status.avatarEl){
-const n = Math.round(h.status.avatarEl * bcp(h, 'avatarEl'));
+const n = pwv(h, 'avatarEl', 'burn'), n2 = pwv(h, 'avatarEl', 'ice');
 if(d.el === 'fire'){ if(s.burn) s.burn += n; if(s.burnAll) s.burnAll += n; }
-if(d.el === 'ice'){ if(s.ice) s.ice += n; if(s.iceAll) s.iceAll += n; }
+if(d.el === 'ice'){ if(s.ice) s.ice += n2; if(s.iceAll) s.iceAll += n2; }
 }
 if(M.res && d.el){ const RS = M.res; M.res = null;
 if(d.el === 'fire'){ if(s.dmg) MX.fireDmg += RS.f; else MX.resHit = {el:'fire', n:RS.f}; }
@@ -9136,7 +9132,7 @@ for(const q of M.lq){ s.hits += q.hits || 0; MX.lnMin += q.min || 0; MX.lnMax +=
 M.lq = M.lq.filter(q => q.cnt > 0);
 M.lcount = (M.lcount || 0) + 1;
 if(h.status.stormEngine && M.lcount % Math.max(1, h.status.stormEngine) === 0){ s.hits += bcpm(h, 'stormEngine', 3); floatText(h, 'Storm Engine!', 'crit-f'); }
-if(h.status.avatarEl && M.lcount % (h.status.avatarEl >= 3 ? 2 : 3) === 0) s.hits += bcpi(h, 'avatarEl');
+if(h.status.avatarEl && M.lcount % (h.status.avatarEl >= 3 ? 2 : 3) === 0) s.hits += pwv(h, 'avatarEl', 'hit');
 if(M.icBonus){ s.hits += 2 * M.icBonus; M.icBonus = 0; floatText(h, 'Infinite Circuit!', 'crit-f'); }
 }
 if(x.shatter && target && !target.hero && target.frozen){ MX.shatter = x.shatter; target.frozen = false; floatText(target, 'Shattered!', 'ice-f'); updateUnit(target); }
@@ -9387,7 +9383,7 @@ if(x.atkPct){ M.atkPct = (M.atkPct || 0) + x.atkPct; h.status.arcaneOv = M.atkPc
 
 for(let rep = 0; rep < Math.max(1, s.repeats || 1); rep++){ if(rep) await sleep(220);
 if(x.lnHits || x.lnMin || x.lnPct){ (M.lq = M.lq || []).push({hits:x.lnHits || 0, min:x.lnMin || 0, max:x.lnMax || 0, pct:x.lnPct || 0, cnt:x.lnCount || 1, keep:!!x.lnKeep}); }
-if(x.kindleE && MX.tBurn){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 1); floatText(h, '+1 Energy', 'blk'); updateUnit(h); }
+if(x.kindleE && MX.tBurn){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + x.kindleE); floatText(h, `+${x.kindleE} Energy`, 'blk'); updateUnit(h); }
 if(x.armIce) applyStatus(recipient, 'armIce', x.armIce);
 if(x.armBurn) applyStatus(recipient, 'armBurn', x.armBurn);
 if(x.armShMax){ const had = recipient.status.armShock || 0; recipient.status.armShock = had + x.armShMax; recipient.m2shMin = (had ? (recipient.m2shMin || 0) : 0) + x.armShMin; floatText(recipient, 'Static Armor', 'status-f'); updateUnit(recipient); }
@@ -9484,7 +9480,7 @@ if(x.gemHot){
 if(m2Wrath(h)){ const e = tgt && !tgt.hero && !tgt.dead ? tgt : (alive().length ? pick(alive()) : null); if(e){ (e.m2dot = e.m2dot || []).push({n:celWrathMul(h, x.gemHot), left:2, by:h.id}); m2DotStatus(e); floatText(e, 'Radiant Burn', 'crit-f'); } }
 else { const r = recipient && recipient.hero && !recipient.dead ? recipient : h; (r.m2hot = r.m2hot || []).push({n:x.gemHot, pct:0, pow:0, left:2, by:h.id}); m2HotStatus(r); floatText(r, 'Dawn', 'heal-f'); }
 }
-if(h.spec === 'celestial' && !s.wrathConv && (d.heal || d.healAll || x.hot || x.hotPct || x.giftHalo || (x.gemHalo && !m2Wrath(h)) || (x.gemHot && !m2Wrath(h)))) m2HealCount(h, x.giftHalo ? 2 : 1);
+if(h.spec === 'celestial' && !s.wrathConv && (d.heal || d.healAll || x.hot || x.hotPct || x.giftHalo || (x.gemHalo && !m2Wrath(h)) || (x.gemHot && !m2Wrath(h)))) m2HealCount(h, x.giftHalo ? (x.giftN || 2) : 1);
 if(x.gemWrath && h.spec === 'celestial') m2EnterWrath(h);
 m2Hud(h);
 }
@@ -9765,8 +9761,6 @@ eternalspring: '',
 ravenprophecy: '',
 spiritcommunion: '',
 heartforest: '',
-gaiaembrace: '',
-primordial: '',
 eternalcycle: '',
 avatarwild: '',
 
@@ -9997,7 +9991,7 @@ function krFightStart(h){ dmFightStart(h); h.kxNext = []; h.kxRage = 0; h.kxTurn
 function krFightEnd(h){ if(h.kxResMax){ const lost = h.kxResMax - h.maxHp; h.maxHp = h.kxResMax; delete h.kxResMax; if(lost > 0) updateUnit(h); } h.kxNext = []; h.kxRage = 0; }
 function krTurnStart(h){
 h.kxTurnDmg = 0; h.kxLost = false; h.kxTurn = {}; h.kxNext = (h.kxNext || []).filter(x => !x.turn); glTurnStart(h); dmTurnStart(h);
-if(h.status.bheart && krLo(h, 50) && !h.dead){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + h.status.bheart); if(!PREVIEW) floatText(h, `Berserker's Heart +${h.status.bheart} Energy`, 'blk'); }
+if(h.status.bheart && krLo(h, 50) && !h.dead){ { const _be = pwv(h, 'bheart', 'energy'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + _be); if(!PREVIEW) floatText(h, `Berserker's Heart +${_be} Energy`, 'blk'); } }
 krSyncNext(h);
 }
 function krSyncNext(h){
@@ -10043,15 +10037,15 @@ if(!t || !t.hero || before === t.hp) return;
 const h = t, M = h.maxHp || 1, p0 = before / M * 100, p1 = h.hp / M * 100;
 if(h.hp < before){
 h.kxLost = true;
-const add = (h.status.unrelent || 0) + (h.status.endlessfury || 0);
+const add = (h.status.unrelent || 0) + pwv(h, 'endlessfury', 'dmg');
 if(add && !h.dead){ h.kxRage = (h.kxRage || 0) + add; krSyncNext(h); }
 plHpCross(h, p0, p1); glHpCross(h, p0, p1);
 if(p0 >= 25 && p1 < 25 && h.hp > 0 && !h.dead){
 h.kxTurn = h.kxTurn || {};
-if(h.status.endlessfury && !h.kxTurn.efury){ h.kxTurn.efury = 1; const c = Math.max(1, ((h.bcl && h.bcl.endlessfury) || []).length); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); if(!PREVIEW) floatText(h, `Endless Fury! +${c} Energy`, 'crit-f'); }
-if(h.status.unstop && !h.kxTurn.unstop){ h.kxTurn.unstop = 1; const n = h.status.unstop; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); krNext(h, {dmg:4 + 4 * n}); if(!PREVIEW) floatText(h, `Unstoppable! +${n} Energy`, 'crit-f'); }
+if(h.status.endlessfury && !h.kxTurn.efury){ h.kxTurn.efury = 1; const c = pwv(h, 'endlessfury', 'energy'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); if(!PREVIEW) floatText(h, `Endless Fury! +${c} Energy`, 'crit-f'); }
+if(h.status.unstop && !h.kxTurn.unstop){ h.kxTurn.unstop = 1; const n = pwv(h, 'unstop', 'energy'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); krNext(h, {dmg:pwv(h, 'unstop', 'dmg')}); if(!PREVIEW) floatText(h, `Unstoppable! +${n} Energy`, 'crit-f'); }
 if(h.status.lastDrop && !h.kxTurn.drop){ h.kxTurn.drop = 1; const L = h.status.lastDrop >= 2; delete h.status.bleed; if(!PREVIEW) floatText(h, 'The Last Drop!', 'crit-f');
-const c = bcp(h, 'lastDrop'), ci = Math.round(c); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + Math.round((L ? 3 : 2) * c)); heal(h, Math.round((L ? 25 : 15) * c)); }
+const c = bcp(h, 'lastDrop'), ci = Math.round(c); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + pwv(h, 'lastDrop', 'energy')); heal(h, pwv(h, 'lastDrop', 'heal')); }
 if(h.status.avatarRage && !h.kxTurn.avatar){ h.kxTurn.avatar = 1; heal(h, krAvHeal(h)); }
 }
 }
@@ -10076,7 +10070,7 @@ if(K.atk){
 for(const n of (h.kxNext || [])){ n.uses--; if(n.needBlock && !(h.block > 0)) continue; K.dmg += n.dmg || 0; K.pct += n.pct || 0; K.ls += n.ls || 0; if(n.crit) K.critNext = true; if(n.pierce) K.pierce = true; if((n.killDraw || n.killGold) && !n.kdUsed) (K.killDrawObjs = K.killDrawObjs || []).push(n); if(n.hitDraw && !n.hdUsed){ n.hdUsed = true; K.hitDraw = (K.hitDraw || 0) + n.hitDraw; } }
 K.dmg += h.kxRage || 0; h.kxRage = 0;
 h.kxNext = (h.kxNext || []).filter(n => n.uses > 0); krSyncNext(h);
-if(h.status.lastDrop) K.ls += Math.min(100, bcpm(h, 'lastDrop', (h.status.lastDrop >= 2 ? 15 : 10)));
+if(h.status.lastDrop) K.ls += Math.min(100, pwv(h, 'lastDrop', 'ls'));
 if(x.lo25Ls && krLo(h, 25)) K.ls += x.lo25Ls;
 }
 if(x.lo50Heal && krLo(h, 50)) s.heal += x.lo50Heal;
@@ -10100,7 +10094,7 @@ if(K.consumed && x.consumeBleed && !K.bleedUsed){ amount += K.consumed * x.consu
 amount = plHit(h, s, t, K, amount);
 amount = glHit(h, s, t, K, amount);
 let pct = K.pct;
-if(h.status.unbound){ const up = h.status.unbound >= 2, c = bcp(h, 'unbound'); if(krLo(h, 25)) pct += Math.min(100, Math.round((up ? 75 : 50) * c)); else if(krLo(h, 50)) pct += Math.min(100, Math.round((up ? 40 : 25) * c)); }
+if(h.status.unbound){ const up = h.status.unbound >= 2, c = bcp(h, 'unbound'); if(krLo(h, 25)) pct += Math.min(100, pwv(h, 'unbound', 'lo25')); else if(krLo(h, 50)) pct += Math.min(100, pwv(h, 'unbound', 'lo50')); }
 if(x.lo50Pct && krLo(h, 50)) pct += x.lo50Pct;
 if(x.lostPct && h.kxLost) pct += x.lostPct;
 if(x.execPct && krPct(t) < x.execPct) pct += x.execBonus || 50;
@@ -10288,10 +10282,10 @@ const plThornsOf = h => h.status.thorns || 0;
 function plEnemyBuffs(e){ return Object.keys(e.status || {}).filter(k => (e.status[k] || 0) > 0 && STATUS[k] && !DEBUFF_SET.has(k) && !isLockedBuff(e, k)); }
 function plTaunt(h, n){
 if(formationLiving()[0] !== h){ if(!PREVIEW) floatText(h, 'Taunt fails – not in front', 'status-f'); return false; }
-const av = h.status.guardAvatar ? bcpm(h, 'guardAvatar', (h.status.guardAvatar >= 2 ? 2 : 1)) : 0;
+const av = h.status.guardAvatar ? pwv(h, 'guardAvatar', 'turns') : 0;
 h.status.taunt = Math.max(h.status.taunt || 0, n + av);
 if(!PREVIEW){ floatText(h, 'Come at me!', 'dmg'); updateUnit(h); setTimeout(() => living().forEach(syncRage), 0); }
-if(h.status.celFort) living().forEach(x => gainBlock(x, pbAdd(h, 'celFort', bcpm(h, 'celFort', (h.status.celFort >= 2 ? 15 : 10))), true));
+if(h.status.celFort) living().forEach(x => gainBlock(x, pwv(h, 'celFort', 'block'), true));
 return true;
 }
 function plDr(u, pct){ const cur = u.m2dr && u.m2dr.until >= (S.round || 1) ? u.m2dr.pct : 0; u.m2dr = {pct:Math.max(cur, pct), until:S.round || 1}; if(!PREVIEW){ floatText(u, `−${pct}% damage`, 'blk'); updateUnit(u); } }
@@ -10336,13 +10330,13 @@ else if(x.oath && !PREVIEW) floatText(h, 'Choose an ally', 'status-f');
 await glPost(h, c, s, d, K);
 }
 function plThornDmg(h){ let v = h.status.thorns || 0; if(h.status.thornAmp) v = Math.round(v * (1 + h.status.thornAmp / 100)); if(h.status.retInc) v = Math.round(v * (1 + bcp(h, 'retInc'))); return v; }
-function plThornsIn(u, n){ return u.hero && n > 0 && u.status.retInc ? Math.round(n * (1 + Math.min(1, (u.status.retInc >= 2 ? .75 : .5) * bcp(u, 'retInc')))) : n; }
-function plBlockIn(u, amount){ return u.hero && u.status.guardAvatar ? Math.round(amount * (1 + Math.min(1, (u.status.guardAvatar >= 2 ? .75 : .5) * bcp(u, 'guardAvatar')))) : amount; }
+function plThornsIn(u, n){ return u.hero && n > 0 && u.status.retInc ? Math.round(n * (1 + Math.min(1, pwv(u, 'retInc', 'more') / 100))) : n; }
+function plBlockIn(u, amount){ return u.hero && u.status.guardAvatar ? Math.round(amount * (1 + Math.min(1, pwv(u, 'guardAvatar', 'more') / 100))) : amount; }
 function plBlockAfter(u, amount){
 if(!u.hero || amount <= 0 || u._plBA) return; u._plBA = true;
 try {
 if(u.status.thornHalo){ const t = Math.round(amount * u.status.thornHalo / 100); if(t) applyStatus(u, 'thorns', t); }
-if(u.status.celFort) applyStatus(u, 'thorns', bcpm(u, 'celFort', (u.status.celFort >= 2 ? 5 : 3)));
+if(u.status.celFort) applyStatus(u, 'thorns', pwv(u, 'celFort', 'thorn'));
 if(u.status.divBastion){ const v = Math.round(amount * u.status.divBastion / 100); if(v) heal(u, v); }
 glBlockAfter(u, amount);
 } finally { u._plBA = false; }
@@ -10359,17 +10353,17 @@ try { plThornHitFx(h); } catch(x){}
 glOnHit(h, e, b0); dmHeroHit(h, e, b0);
 if(h.status.taunt && h.status.vowHeal) heal(h, h.status.vowHeal);
 if(h.status.taunt && h.status.bastionThorns) applyStatus(h, 'thorns', h.status.bastionThorns);
-if(h.status.guardAvatar) heal(h, bcpm(h, 'guardAvatar', (h.status.guardAvatar >= 2 ? 8 : 5)));
-if(dealt > 0) living().filter(x => x !== h && x.status.guardAvatar).forEach(x => applyStatus(x, 'thorns', bcpm(x, 'guardAvatar', (x.status.guardAvatar >= 2 ? 8 : 5))));
+if(h.status.guardAvatar) heal(h, pwv(h, 'guardAvatar', 'heal'));
+if(dealt > 0) living().filter(x => x !== h && x.status.guardAvatar).forEach(x => applyStatus(x, 'thorns', pwv(x, 'guardAvatar', 'thorn')));
 }
 function plTurnStart(h){
 if(!h.status.enduring) delete h.status.thorns; else if(h.status.thorns) h.status.thorns = Math.ceil(h.status.thorns * c3EndKeep(h));
 if(h.status.taunt){ h.status.taunt--; if(h.status.taunt <= 0){ delete h.status.taunt; delete h.status.vowHeal; delete h.status.bastionThorns; } }
-if(h.status.retInc && !h.dead) applyStatus(h, 'thorns', bcpm(h, 'retInc', (h.status.retInc >= 2 ? 7 : 5)));
+if(h.status.retInc && !h.dead) applyStatus(h, 'thorns', pwv(h, 'retInc', 'thorn'));
 }
 function plTeamTurnEnd(){ dmTeamTurnEnd(); }
 function plHpCross(h, p0, p1){
-if(h.status.unbreak && p0 >= 50 && p1 < 50 && !(h.kxTurn = h.kxTurn || {}).unbreak){ h.kxTurn.unbreak = 1; const up = h.status.unbreak >= 2, c = bcp(h, 'unbreak'); const R2 = v => Math.round(v); if(!PREVIEW) floatText(h, 'Unbreakable Faith!', 'crit-f'); gainBlock(h, pbAdd(h, 'unbreak', R2((up ? 20 : 15) * c))); applyStatus(h, 'thorns', R2((up ? 15 : 10) * c)); }
+if(h.status.unbreak && p0 >= 50 && p1 < 50 && !(h.kxTurn = h.kxTurn || {}).unbreak){ h.kxTurn.unbreak = 1; const up = h.status.unbreak >= 2, c = bcp(h, 'unbreak'); const R2 = v => Math.round(v); if(!PREVIEW) floatText(h, 'Unbreakable Faith!', 'crit-f'); gainBlock(h, pwv(h, 'unbreak', 'block')); applyStatus(h, 'thorns', pwv(h, 'unbreak', 'thorn')); }
 }
 
 function plCounter(h){
@@ -10496,7 +10490,7 @@ if(x.blk8Bonus && K.blk0 >= 8) amount += x.blk8Bonus;
 if(x.blockAddPct && h.block > 0) amount += Math.round(h.block * x.blockAddPct / 100);
 if(K.eat5 && !K.eat5Used){ amount += K.eat5; K.eat5Used = true; }
 if(K.vet && !K.vetUsed){ amount += K.vet; K.vetUsed = true; }
-if(K.moc) amount += 10 * Math.max(1, bcp(h, 'moc'));
+if(K.moc) amount += pwv(h, 'moc', 'dmg');
 if(x.blk15Pct && K.blk0 >= 15) amount = Math.round(amount * (1 + x.blk15Pct / 100));
 return amount;
 }
@@ -10515,15 +10509,15 @@ if(x.nextPierce) krNext(h, {pierce:true, uses:x.nextPierce, turn:true});
 if(x.adapt){ const up = c.upgraded; if(K.opt === 'gDef') gainBlock(h, up ? 26 : 20, true); else krNext(h, {dmg:up ? 9 : 6, uses:2}); }
 if(K.killDrawObjs && K.killed) for(const n of K.killDrawObjs) if(!n.kdUsed){ n.kdUsed = true; if(n.killDraw) drawCards(h, n.killDraw); if(n.killGold){ h.gold += n.killGold; if(!PREVIEW) floatText(h, `+${n.killGold} Gold`, 'heal-f'); } }
 if(K.hitDraw && K.dealt > 0) drawCards(h, K.hitDraw);
-if(h.status.kingArena && K.atk && K.dealt > 0) gainBlock(h, pbAdd(h, 'kingArena', bcpm(h, 'kingArena', (h.status.kingArena >= 2 ? 5 : 3))));
+if(h.status.kingArena && K.atk && K.dealt > 0) gainBlock(h, pwv(h, 'kingArena', 'block'));
 if(x.endTurn) K.endTurn = true;
 }
 function glOnKill(h){
-if(h.status.colChamp){ const up = h.status.colChamp >= 2, c = bcp(h, 'colChamp'); gainBlock(h, pbAdd(h, 'colChamp', Math.round((up ? 15 : 10) * c))); h.kxRage = (h.kxRage || 0) + Math.round((up ? 15 : 10) * c); krSyncNext(h); }
-if(h.status.kingArena){ const n = bcpm(h, 'kingArena', (h.status.kingArena >= 2 ? 2 : 1)); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); if(!PREVIEW) floatText(h, `+${n} Energy`, 'blk'); }
+if(h.status.colChamp){ const up = h.status.colChamp >= 2, c = bcp(h, 'colChamp'); gainBlock(h, pwv(h, 'colChamp', 'block')); h.kxRage = (h.kxRage || 0) + pwv(h, 'colChamp', 'dmg'); krSyncNext(h); }
+if(h.status.kingArena){ const n = pwv(h, 'kingArena', 'energy'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); if(!PREVIEW) floatText(h, `+${n} Energy`, 'blk'); }
 }
 function glBlockAfter(u, amount){
-const r = (u.status.ironGlad || 0) + (u.status.kingArena ? bcpm(u, 'kingArena', (u.status.kingArena >= 2 ? 3 : 2)) : 0);
+const r = (u.status.ironGlad || 0) + (u.status.kingArena ? pwv(u, 'kingArena', 'dmg') : 0);
 if(r){ u.kxRage = (u.kxRage || 0) + r; krSyncNext(u); }
 }
 function glOnHit(h, e, b0){
@@ -10543,7 +10537,7 @@ delete h.status.arenaGuard; delete h.status.arenaDom;
 if(h.kxEndure && !h.dead){ const n = h.kxEndure; h.kxEndure = 0; gainBlock(h, n); }
 }
 function glHpCross(h, p0, p1){
-if(h.status.unbChamp && p0 >= 50 && p1 < 50 && !(h.kxTurn = h.kxTurn || {}).unbc){ h.kxTurn.unbc = 1; const up = h.status.unbChamp >= 2, c = bcp(h, 'unbChamp'); const R3 = v => Math.round(v); if(!PREVIEW) floatText(h, 'Unbreakable Champion!', 'crit-f'); gainBlock(h, pbAdd(h, 'unbChamp', R3((up ? 30 : 20) * c))); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + R3((up ? 2 : 1) * c)); }
+if(h.status.unbChamp && p0 >= 50 && p1 < 50 && !(h.kxTurn = h.kxTurn || {}).unbc){ h.kxTurn.unbc = 1; const up = h.status.unbChamp >= 2, c = bcp(h, 'unbChamp'); const R3 = v => Math.round(v); if(!PREVIEW) floatText(h, 'Unbreakable Champion!', 'crit-f'); gainBlock(h, pwv(h, 'unbChamp', 'block')); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + pwv(h, 'unbChamp', 'energy')); }
 }
 
 function glDescPre(c, s, d, L){
@@ -17684,7 +17678,7 @@ return `<div class="ftip"><div class="ftcard">${makeCard(c).outerHTML}</div><div
     <span class="ftsm">${heroList().some(x => clsOf(x.id) === 'ranger') || alive().some(e => e.status.mark) ? 'Marks on the target add +1% each (max +30%). ' : ''}Block on the target absorbs damage and does not heal.</span></div></div>`;
 }
 
-function incHealPerHit(h){ let v = 0; if(h.status.guardAvatar) v += bcpm(h, 'guardAvatar', (h.status.guardAvatar >= 2 ? 8 : 5)); if(h.status.taunt && h.status.vowHeal) v += h.status.vowHeal; return v; }
+function incHealPerHit(h){ let v = 0; if(h.status.guardAvatar) v += pwv(h, 'guardAvatar', 'heal'); if(h.status.taunt && h.status.vowHeal) v += h.status.vowHeal; return v; }
 function incLethal(h, blk){
 const hits = h._incHits || [], hpr = incHealPerHit(h), mx = h.maxHp || h.hp;
 let hp = h.hp - (h.status.intangible ? Math.min(1, h.status.poison || 0) : (h.status.poison || 0)), b = blk;
@@ -18709,8 +18703,8 @@ if(n > 0 && !u.hero && !S.dotTick && S.actor && S.actor.hero && S.actor._gxCard 
 if(m2StatusIn(u, key, n)) return;
 if(!u.hero && n > 0 && ENEMY_DEBUFFS.includes(key)){ u.dbSeq = u.dbSeq || {}; u.dbSeq[key] = (S.dbSeq = (S.dbSeq || 0) + 1); }
 if(key === 'poison' && n > 0){
-if(u.hero && u.status.toxmut){ u.mutAtk = (u.mutAtk || 0) + u.status.toxmut; u.status.toxmight = u.mutAtk; }
-if(!u.hero && S.actor && S.actor.hero && S.actor.status.heartVenom && !S._hv){ S._hv = true; selfPoison(S.actor, 1); S._hv = false; }
+if(u.hero && u.status.toxmut){ u.mutAtk = (u.mutAtk || 0) + pwv(u, 'toxmut', 'dmg'); u.status.toxmight = u.mutAtk; }
+if(!u.hero && S.actor && S.actor.hero && S.actor.status.heartVenom && !S._hv){ S._hv = true; selfPoison(S.actor, pwv(S.actor, 'heartVenom', 'self')); S._hv = false; }
 }
 if(S.actor && n > 0 && !S.actor.hero){ statAdd(S.actor, !!u.hero ? 'debuff' : 'buff', n, key); }
 else if(S.actor && n > 0){
@@ -18972,12 +18966,12 @@ if(invisAtk) amount = Math.round(amount * INVIS_MULT);
 mk('Invisible ×1.5');
 amount = axHitPost(h, s, t, critHit, AX, amount);
 mk('Card effect');
-if(h.spec === 'acolyte') amount += h.vigorAnchor ? Math.max(0, 5 - Math.floor((h.corruption || 0) / 20)) : Math.floor((h.corruption || 0) / 20);
+if(h.spec === 'acolyte') amount += h.vigorAnchor ? Math.max(0, (h.vigorAnchor === true ? 5 : h.vigorAnchor) - Math.floor((h.corruption || 0) / 20)) : Math.floor((h.corruption || 0) / 20);
 mk('Eldritch Vigor');
 if(s.dreamFirst && s.dream){ addDream(t, s.dream); if(t.dead){ killed = true; continue; } }
 const dPre = t.status.dream || 0;
 if(s.d7Dmg && dPre >= 7) amount += s.d7Dmg;
-if(s.d7Pct && dPre >= 7) amount = Math.round(amount * (1 + s.d7Pct));
+if(s.d7Pct && dPre >= 7) amount = Math.round(amount * (1 + (s.ax && s.ax.d7P ? s.ax.d7P / 100 : s.d7Pct)));
 mk('Deep Dream');
 let bleedFx = null;
 if(s.bleed){ const n = t.status.dream || 0; const rdm = dreamEaterOn() ? 2 : 1;
@@ -19016,7 +19010,7 @@ onHitEffects(t, met);
 if(bleedFx === 3 && !t.dead) t.nmBoost = 1.5;
 if(s.dream && !s.dreamFirst && !t.dead) addDream(t, s.dream);
 if(!s.dream && !s.dreamAll && !t.dead && t.status.dream && !dreamTouched.has(t) && living().some(x => x.spec === 'dreamweaver')){ dreamTouched.add(t); addDream(t, 1); }
-if(!t.dead && t.status.dream && h.status.sleepingeyes && !eyesTouched.has(t)){ eyesTouched.add(t); addDream(t, bcpi(h, 'sleepingeyes')); }
+if(!t.dead && t.status.dream && h.status.sleepingeyes && !eyesTouched.has(t)){ eyesTouched.add(t); addDream(t, pwv(h, 'sleepingeyes', 'dream')); }
 if(s.d4Weak && dPre >= 4 && !t.dead) applyStatus(t, 'weak', s.d4Weak);
 if(s.d7HitVuln && dPre >= 7 && !t.dead) applyStatus(t, 'vulnerable', s.d7HitVuln);
 if(s.ax && s.ax.hitVuln && !t.dead) applyStatus(t, 'vulnerable', s.ax.hitVuln);
@@ -19045,8 +19039,8 @@ if(cd.blockAll){ living().forEach(x => gainBlock(x, cd.blockAll, true)); any = t
 if(cd.thorns){ applyStatus(recipient, 'thorns', cd.thorns); any = true; }
 if(cd.heal){ heal(recipient, cd.heal); any = true; }
 if(cd.gold){ h.gold += cd.gold; floatText(h, `+${cd.gold} Gold`, 'gold-f'); updateCounters(); any = true; }
-if(cd.energy){ h.manaTurn = (h.manaTurn || 0) + cd.energy; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + cd.energy); updateUnit(h); floatText(h, `+${cd.energy} Energy`, 'blk'); any = true; }
-if(cd.draw){ drawCards(h, cd.draw); any = true; }
+if(cd.energy){ const ce = pwCdV(s, cd, 'energy'); h.manaTurn = (h.manaTurn || 0) + ce; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + ce); updateUnit(h); floatText(h, `+${ce} Energy`, 'blk'); any = true; }
+if(cd.draw){ drawCards(h, pwCdV(s, cd, 'draw')); any = true; }
 if(cd.momentum){ gainMomentum(h, cd.momentum); any = true; }
 if(any) showCond();
 });
@@ -19101,7 +19095,7 @@ for(const e of alive()) if(e.status.poison){ loseHP(e, poisonHit(e), 'poison-f')
 await sleep(300);
 }
 if(s.invis) applyStatus(h, 'invis', 1);
-if(s.buff){ (s.buffAll ? living() : [h]).forEach(x => { buffApply(x, s.buff.key, s.buff.n, s.buff.foil); if(s.pbb) pbStore(x, s.buff.key, s.pbb); if(s.buff.fx){ x.c3fx = x.c3fx || {}; x.c3fx[s.buff.key] = 1; } }); retrigger(h.el, 'shield'); await sleep(250); }
+if(s.buff){ (s.buffAll ? living() : [h]).forEach(x => { buffApply(x, s.buff.key, s.buff.n, s.buff.foil, s.buff.pv); if(s.pbb) pbStore(x, s.buff.key, s.pbb); if(s.buff.fx){ x.c3fx = x.c3fx || {}; x.c3fx[s.buff.key] = 1; } }); retrigger(h.el, 'shield'); await sleep(250); }
 if(s.gold){ const g = rand(s.gold[0], s.gold[1]); h.gold += g; floatText(h, `+${g} Gold`, 'gold-f'); updateCounters(); }
 if(s.lootGem && killed && !PREVIEW) axGemFor(h, s.lootGem);
 if(s.makeGem){
@@ -19133,7 +19127,7 @@ if(!h.dead) await m2Post(h, c, s, d, MX, enemyTarget, recipient);
 if(!h.dead) await specGemPost(h, c, s, enemyTarget, killed);
 if(s.exhaust || s.banish) c3LimboOut(h, c);
 if(s.exhaust){ h.discard = h.discard.filter(x => x !== c); h.draw = h.draw.filter(x => x !== c); h.hand = h.hand.filter(x => x !== c); (h.vanished = h.vanished || []).filter(x => x === c).length || (h.vanished = h.vanished || []).push(c); }
-if(s.anchorWill && !h.dead){ h.vigorAnchor = true; floatText(h, 'Anchored!', 'crit-f'); updateUnit(h); }
+if(s.anchorWill && !h.dead){ h.vigorAnchor = (s.ax && s.ax.anchorV) || true; floatText(h, 'Anchored!', 'crit-f'); updateUnit(h); }
 if(s.banish){ h.discard = h.discard.filter(x => x !== c); h.vanished = (h.vanished || []).filter(x => x !== c); h.deck = h.deck.filter(x => x !== c && x.id !== c.id); if(!c.tmp) floatText(h, 'Banished', 'status-f'); }
 for(let r = 0; r < s.repeats && !h.dead; r++){
 if(r > 0) await sleep(220);
@@ -19235,7 +19229,7 @@ const m = h.status.heartVenom, thr = 10 - 2 * (m - 2);
 h.heartCnt = (h.heartCnt || 0) + n;
 if(h.heartCnt >= thr){
 h.heartCnt -= thr; h.status.poison = Math.max(0, (h.status.poison || 0) - thr); if(!h.status.poison) delete h.status.poison;
-const mc = Math.round(m * bcp(h, 'heartVenom')); h.manaTurn = (h.manaTurn || 0) + mc; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + mc); floatText(h, `Heart of Venom! +${mc} Energy`, 'crit-f'); drawCards(h, mc);
+const mc = pwv(h, 'heartVenom', 'energy'), md = pwv(h, 'heartVenom', 'draw'); h.manaTurn = (h.manaTurn || 0) + mc; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + mc); floatText(h, `Heart of Venom! +${mc} Energy`, 'crit-f'); drawCards(h, md);
 }
 }
 updateUnit(h);
@@ -19253,7 +19247,7 @@ if(AX.rich && x.g50Block) s.block = (s.block || 0) + (AX.rich === 2 ? x.g150Bloc
 if(AX.rich && x.g50Energy) s.energy = (s.energy || 0) + x.g50Energy;
 if(AX.rich === 2 && x.g150Draw) s.draw = (s.draw || 0) + x.g150Draw;
 if(d.type === 'attack' && h.status.fade){ delete h.status.fade; S.anyFade = heroList().some(o => o.status.fade); updateUnit(h); }
-if(x.sapproach){ if(AX.invisStart) s.draw = (s.draw || 0) + 2; else s.invis = true; }
+if(x.sapproach){ if(AX.invisStart) s.draw = (s.draw || 0) + (x.sapDraw || 2); else s.invis = true; }
 if(x.manaIfN && AX.prior >= x.manaIfN) s.energy = (s.energy || 0) + (x.manaIfE || 1);
 if(x.rhythm){ if(AX.prior >= 3){ s.energy = (s.energy || 0) + (x.rhythmE || 2); s.invis = true; } else s.draw = (s.draw || 0) + (x.rhythmD || 2); }
 if(x.danceDiv){ const e = Math.min(3, Math.floor(AX.prior / x.danceDiv)); if(e) s.energy = (s.energy || 0) + e * (x.danceE || 1); }
@@ -19576,7 +19570,7 @@ if(h.dead){ h.turnDone = true; continue; }
 if(h.status.fortify) gainBlock(h, h.status.fortify);
 if(h.status.toughen) applyStatus(h, 'guard', h.status.toughen);
 h.guardLock = !!(h.koLockR != null && S.round <= h.koLockR);
-if(h.status.pyramid){ const c = bcpi(h, 'pyramid'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); floatText(h, `+${c} Energy`, 'blk'); alive().forEach(e => applyStatus(e, 'owed', 5 * c)); updateUnit(h); }
+if(h.status.pyramid){ const c = pwv(h, 'pyramid', 'energy'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); floatText(h, `+${c} Energy`, 'blk'); alive().forEach(e => applyStatus(e, 'owed', pwv(h, 'pyramid', 'owed'))); updateUnit(h); }
 if(typeof hdbTurnSkip === 'function' && hdbTurnSkip(h)) continue;
 if(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;
 if(S.round === 1) h.draw = h.draw.filter(c => !cardD(c).punchCard);
@@ -19626,7 +19620,7 @@ if(!alive().length){ h.discard.push(...h.hand.filter(y => !cardD(y).spirit)); h.
 }
 if(h.status.weak){ h.status.weak--; updateUnit(h); }
 const hexes = h.hand.filter(c => c.key === 'hex').length;
-if(h.status.plagueEng && !h.dead){ const n = h.status.plagueEng, ex = h.status.poison ? n - 1 : 0; const P = alive().filter(e => e.status.poison); if(P.length){ P.forEach(e => applyStatus(e, 'poison', n + ex)); floatText(h, 'Plague Engine', 'status-f'); await sleep(250); } }
+if(h.status.plagueEng && !h.dead){ const n = pwv(h, 'plagueEng', 'poison'), ex = h.status.poison ? pwv(h, 'plagueEng', 'bonus') : 0; const P = alive().filter(e => e.status.poison); if(P.length){ P.forEach(e => applyStatus(e, 'poison', n + ex)); floatText(h, 'Plague Engine', 'status-f'); await sleep(250); } }
 h.noDraw = false;
 { const keep = h.hand.filter(isRetain); c3Retained(keep); h.discard.push(...h.hand.filter(x => !keep.includes(x) && !cardD(x).spirit)); h.hand = keep; renderHand(); }
 if(hexes && !h.dead){
@@ -28820,7 +28814,7 @@ if(x.sgSingSong){ const n = h.energy; h.energy = 0; const got = new Set(); const
 for(let k = 0; k < n && others.length; k++){ const open = others.filter(o => o.energy < MAX_SAVED_ENERGY); if(!open.length) break; const lo = Math.min(...open.map(o => o.energy)); const u = pick(open.filter(o => o.energy === lo));
 u.energy = Math.min(MAX_SAVED_ENERGY, u.energy + 1); got.add(u); sgFx(() => sgNoteFx(h, u, '#ffd24a')); }
 got.forEach(u => { sgFloat(u, 'Energy!', 'blk'); if(x.sgSingDraw) drawCards(u, 1); if(!PREVIEW) updateUnit(u); }); }
-if(x.sgHeadphones){ const R = sgRun(h); R.head = true; R.extraUp = (R.extraUp || 0) + 1; h.sgMel = []; sgMelSync(h); h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); sgFloat(h, 'Headphones on!', 'crit-f'); sgFx(() => sgHeadFx(h)); }
+if(x.sgHeadphones){ const R = sgRun(h); R.head = true; R.headPct = x.headPct || 50; R.extraUp = (R.extraUp || 0) + 1; h.sgMel = []; sgMelSync(h); h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); sgFloat(h, 'Headphones on!', 'crit-f'); sgFx(() => sgHeadFx(h)); }
 if(x.sgFavourite){ const R = sgRun(h); R.extraUp = (R.extraUp || 0) + 1; h.deck = h.deck.filter(y => y.key !== 'sgpolyphony');
 if((h.sgMel || []).length){ R.fav = h.sgMel[h.sgMel.length - 1]; h.sgMel = [R.fav]; sgMelSync(h); h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); sgFloat(h, 'Favourite Song!', 'crit-f'); }
 else { R.favPending = true; sgFloat(h, 'Choose your Favourite Song!', 'status-f'); h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); h.hand.unshift({...newCard('sgchangemel'), tmp:true, sgTok:true}); } }
@@ -31090,6 +31084,7 @@ return c3CarryKind(s) === 'direct' ? `Its damage also ${what.replace(/^applies/,
 const c = h && h.hand && h.hand[i]; let s = null, ctxSet = false, pv = S._c3cc;
 try { if(c && !PREVIEW !== undefined){ s = stats(c); const d = cardD(c);
 const R = h.c3cr = h.c3cr || {};
+try { if(s.carry && s.ax && s.ax.fullPow){ const tg0 = target && typeof target === 'object' ? target : (target ? S.heroes[target] : null), rc0 = tg0 && tg0.hero && d.allyTarget ? tg0 : h; S._c3empB = [rc0, rc0.status.empower || 0]; } } catch(e){}
 let P = s.carry && c3CarryKind(s) === 'direct' ? s.carry : null;
 if((s.dmg || s.dmgMax || d.type === 'attack') && !s.carry){
 for(const k in R) if(!['next', 'turn', 'strength', 'bloodrage'].includes(k) && !C3_CARRY_DIRECT.includes(k) && h.status[k] && R[k] && typeof R[k] === 'object' && !Array.isArray(R[k]) && !('r' in R[k])) P = c3CrAdd(P, R[k]);
@@ -31097,6 +31092,7 @@ if(h.status.strength && R.strength) P = c3CrAdd(P, R.strength);
 if(h.status.bloodrage && R.bloodrage && krLo(h, 50)) P = c3CrAdd(P, R.bloodrage);
 if(R.next && R.next.length && !(h.kxNext || []).length) R.next = R.next.filter(q => !q.kx);
 if(R.turn && R.turn.r === S.round) P = c3CrAdd(P, R.turn.p);
+if(R.emp && R.emp.length){ R.emp = R.emp.filter(q => !q.hot || (h.m2hot && h.m2hot.length)); if(h.status.empower > 0){ for(const q of R.emp) P = c3CrAdd(P, q.p); R.emp = R.emp.filter(q => !q.once); } }
 if(R.next && R.next.length){ for(const q of R.next){ P = c3CrAdd(P, q.p); q.n--; } R.next = R.next.filter(q => q.n > 0); }
 }
 if(P){ S._c3cc = c3CrAdd(c3CrAdd(null, pv), P); ctxSet = true; } } } catch(e){}
@@ -31110,7 +31106,10 @@ else if(x.turnDmg) R.turn = {r:S.round, p:c3CrAdd(R.turn && R.turn.r === S.round
 else if(x.investDmg) (R.next = R.next || []).push({p:s.carry, n:x.invest || 1});
 else if(x.sentDmg) (R.next = R.next || []).push({p:s.carry, n:x.sentN || 1});
 else if(x.feastPer) (R.next = R.next || []).push({p:s.carry, n:3});
-else if(x.nextDmg || x.lo50Dmg || x.lo50Next || x.shiftDmg || x.weakDmg || x.invisDmg || x.spDmg || x.pDmg || x.contract || x.fullPow || x.hymn || x.promise || x.rebirth || x.hotPow || x.bened || x.c3n) (R.next = R.next || []).push({p:s.carry, n:1, kx:!!(x.nextDmg || x.lo50Next)}); } } catch(e){}
+else if(x.fullPow || x.hymn || x.promise || x.hotPow || x.bened){ const eb = S._c3empB; S._c3empB = null;
+if(!x.fullPow || (eb && eb[0] === rc && (rc.status.empower || 0) > eb[1])) (R.emp = R.emp || []).push({p:s.carry, once:!!(x.fullPow || x.hymn), hot:!!x.hotPow}); }
+else if(x.rebirth){ if(rc.hp >= rc.maxHp && !s.wrathConv) R.strength = c3CrAdd(R.strength, s.carry); }
+else if(x.nextDmg || x.lo50Dmg || x.lo50Next || x.shiftDmg || x.weakDmg || x.invisDmg || x.spDmg || x.pDmg || x.contract || x.rebirth || x.c3n) (R.next = R.next || []).push({p:s.carry, n:1, kx:!!(x.nextDmg || x.lo50Next)}); } } catch(e){}
 } }; }
 { const _fs2 = krFightStart; krFightStart = function(h){ if(h) delete h.c3cr; return _fs2.apply(this, arguments); }; }
 { const _dd = dealDamage; dealDamage = function(t, amount){
@@ -31193,12 +31192,12 @@ if(t.bcl) t.bcl.sgLegends = L; if(!L.length) delete t.status.sgLegends; else if(
 
 const C3_BUFF_DUP_DRAW = new Set(['sgGoat']);
 { const _pc = playCard; playCard = async function(h, i, target){
-let dup = null; try { const c = h && h.hand && h.hand[i], d = c && cardD(c); if(d && d.buff && C3_BUFF_DUP_DRAW.has(d.buff.key)){ const rc = d.allyTarget && target ? (typeof target === 'object' ? (target.hero ? target : h) : (S.heroes[target] || h)) : h; if(rc.status[d.buff.key]) dup = h; } } catch(e){}
+let dup = null, dupN = 2; try { const c = h && h.hand && h.hand[i], d = c && cardD(c); dupN = (c && stats(c).ax && stats(c).ax.dupDraw) || 2; if(d && d.buff && C3_BUFF_DUP_DRAW.has(d.buff.key)){ const rc = d.allyTarget && target ? (typeof target === 'object' ? (target.hero ? target : h) : (S.heroes[target] || h)) : h; if(rc.status[d.buff.key]) dup = h; } } catch(e){}
 const r = await _pc.apply(this, arguments);
-try { if(dup && !dup.dead) drawCards(dup, 2); } catch(e){}
+try { if(dup && !dup.dead) drawCards(dup, dupN); } catch(e){}
 return r; }; }
 { const _cd5 = cardDesc; cardDesc = function(c){ let out = _cd5.apply(this, arguments);
-try { const d = c && cardD(c); if(d && d.buff && C3_BUFF_DUP_DRAW.has(d.buff.key)) out = out.replace(/(<b class="vanishkw">)/, 'If already active: draw <b>2</b> cards instead. $1'); } catch(e){} return out; }; }
+try { const d = c && cardD(c); if(d && d.buff && C3_BUFF_DUP_DRAW.has(d.buff.key)) out = out.replace(/(<b class="vanishkw">)/, 'If already active: draw <b' + (((stats(c).ax || {}).dupDraw || 2) > 2 ? ' class="up"' : '') + '>' + ((stats(c).ax || {}).dupDraw || 2) + '</b> cards instead. $1'); } catch(e){} return out; }; }
 
 try { for(const k in CARDS){ const b = CARDS[k].buff; if(b && STATUS[b.key] && STATUS[b.key].flag && !BUFF_LEVEL_KEYS[b.key]) BUFF_LEVEL_KEYS[b.key] = 'max'; } } catch(e){}
 
@@ -32124,7 +32123,7 @@ c3txt:() => ['The next time your Counter Punch would fire, it is delayed 1 turn 
 ko_fff: {name:'FURY FURY FURY', rarity:'epic', cost:5, type:'skill', selfOnly:true, exhaust:true, power:2, guard:2, ax:{c3:'kofff'}, up:{cost:-1, delayed:true}, upText:'Costs 4, Delayed',
 c3txt:() => ['This turn: every card a hero plays gives you 1 Fury.']},
 ko_triple: {name:'Double, No Triple', rarity:'epic', cost:2, type:'skill', selfOnly:true, power:1, guard:1, ax:{c3:'kotriple'}, up:{delayed:true}, upText:'Delayed',
-c3txt:() => ['Next Counter Punch repeats <b>1</b> more time at original damage, <b>2</b> if it already repeats.']},
+c3txt:() => ['Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.']},
 ko_down: {name:'Down With All of You', rarity:'epic', cost:3, type:'buff', buff:{key:'koDown', n:1}, buffText:'Your next Counter Punch hits ALL.', ax:{c3:'kodown', c3n:2}, up:{fury:2, ax:{c3n:2}}, upText:'+2 Fury, +2 Might on trigger',
 c3txt:(s, x, b) => [cnd(cndOn('koSplash'), `Splash Attack active: hits ALL for the fight, gain +${x.c3n > b('c3n') ? `<b class="up">${x.c3n}</b>` : x.c3n} Might.`)]},
 ko_lastresort:{name:'Last Resort', rarity:'legendary', cost:5, type:'skill', selfOnly:true, ax:{c3:'kolast', c3n:6, c3m:5}, up:{delayed:true, ax:{c3n:-6}}, upText:'Delayed, no permanent Max HP loss',
@@ -32717,7 +32716,7 @@ alog('storage full: could not write ' + k + ' (' + Math.round(v.length / 1024) +
 }
 
 
-const C3_DROPPED = ['eternalstar', 'c3_antler', 'predvines', 'thornarmor', 'ravenousroots', 'feralascension', 'livingsanct', 'spiritstrike', 'regrowth',
+const C3_DROPPED = ['eternalstar', 'c3_antler', 'predvines', 'thornarmor', 'ravenousroots', 'feralascension', 'livingsanct', 'spiritstrike', 'regrowth', 'gaiaembrace', 'primordial',
 
 'soullash', 'spiritveil', 'soulbindc', 'etchedge', 'etchward', 'kindredgift', 'etchmend', 'etchhaste', 'soulsiphon', 'sharedsoul', 'spiritbulwark', 'chainlink', 'tetherlash', 'kinshield', 'resonate', 'networkpulse', 'soulwebc', 'fateweave', 'tapestry', 'spiritknot', 'boundblow', 'linkguard', 'threadheal', 'weavestrike', 'soulchorus', 'twinbond', 'netlash', 'harmonics', 'spiderweb', 'soulspear', 'bondshield', 'grandweave', 'soulstorm', 'oneheart', 'unbreakbond', 'worldweb', 'finalchord', 'deepetch', 'runeburst', 'glyphguard', 'overwrite', 'etchstorm', 'layered', 'runicstrike', 'masterwork', 'eternalrune', 'etchspark', 'inscribewall', 'quicketch', 'glyphstrike', 'doubleetch', 'mendglyph', 'runelash', 'hasteglyph', 'engrave', 'glyphnova', 'echoglyph', 'runearmor', 'grandinscribe', 'amplifier', 'codex', 'sealedward', 'livingscript', 'eternityrune', 'spiritblade', 'wardcraft', 'forgestrike', 'soulforgec', 'giftplenty', 'soulhammer', 'soulanvil', 'avatarforge', 'handspark', 'sharedward', 'anvilstrike', 'temper', 'twinforge', 'sparkrain', 'emberingot', 'quench', 'masterforge', 'arsenal', 'forgeshield', 'grandforge', 'starmetal', 'smithoath', 'heartforge', 'legendforge', 'soulsteel', 'soulavatar', 'spiritward', 'c3_shackle', 'c3_sharedagony', 'c3_tighten', 'c3_chaingang', 'c3_lifeline', 'c3_borrowed', 'c3_sigilruin', 'c3_feedsigil', 'c3_sigilbinding', 'c3_chaindet', 'c3_meltdown', 'c3_reforge', 'c3_scraparmor', 'c3_overheat', 'c3_soulblade', 'c3_whetstone'];
 try { C3_DROPPED.forEach(k => SEEN.delete(k)); } catch(e){}
@@ -33666,12 +33665,12 @@ sgAdd({
 sgcue: {name:'Cue', rarity:'common', custom:true, basic:true, token:true, noPool:true, noUpgrade:true, cost:0, type:'skill', allyTarget:true, ax:{sgCue:1}, txt:() => ['An ally gains <b>1</b> Energy.']},
 sgfortissimo:{name:'Fortissimo', rarity:'epic', cost:3, type:'buff', buff:{key:'sgForte', n:1}, buffText:'Your Melody effects are doubled.', up:{initiate:true}, upText:'Initiate', ax:{sgCat:'buff'}},
 }, 'melody');
-Object.assign(CARDS.sgrefrain, {ax:{sgRefrain2:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['The next card you play is played an additional time with <b>50%</b> of its effect.']});
+Object.assign(CARDS.sgrefrain, {ax:{sgRefrain2:1, refPct:50}, up:{cost:-1}, upText:'Costs 1', txt:(s, x) => [`The next card you play is played an additional time with ${nb((x && x.refPct) || 50, 50, '', '%')} of its effect.`]});
 delete CARDS.sgrefrain.draw;
 Object.assign(CARDS.sgrequiem, {allyTarget:true, ax:{sgReqT:15}, up:{ax:{sgReqT:10}}, upText:'Heals 25',
 txt:(s, x, b) => [`If the hero would die this round: the hero survives with 1 HP and heals ${SGV(x.sgReqT, b('sgReqT'))}.`]});
 Object.assign(CARDS.sgsonata, {exhaust:true, txt:(s, x) => [`Choose the front or back hero: heal 30, the next hero in line 20, the next 10${x.sgSonataLast ? ', <b class="up">the last 10</b>' : ''}.`]});
-CARDS.sgheadphones.txt = () => ['Your Melodies are gone for the run. Your heal cards become Attacks dealing their healing <b>+50%</b> as damage. Next campfire: upgrade 1 more card.'];
+CARDS.sgheadphones.txt = (s, x) => [`Your Melodies are gone for the run. Your heal cards become Attacks dealing their healing ${nb((x && x.headPct) || 50, 50, '+', '%')} as damage. Next campfire: upgrade 1 more card.`];
 CARDS.sgfavourite.txt = () => ["Your Melody is locked for the run: it plays every round on its own and its effect is doubled (not its cost reduction). Next campfire: upgrade 1 more card."];
 CARDS.sgpolyphony.buffText = 'You can pick 2 Melodies each round.';
 for(const m of SG_MELS){ const d = CARDS['sgmel_' + m]; if(d) d.txt = () => [SG_MEL_FX[m].fx(1), SG_MEL_FX[m].cost]; }
@@ -33683,7 +33682,7 @@ sgRefrainIcon: KRI('<path d="M10 22A10 10 0 1 1 20 32" fill="none" stroke="#9ae8
 });
 Object.assign(STATUS, {
 sgForte:{icon:'sgForteIcon', flag:true, tip:(n, u) => `Fortissimo: your Melody effects are ×${u ? 1 + bcp(u, 'sgForte') : 2}.`},
-sgRefrainOn:{icon:'sgRefrainIcon', tip:n => `Refrain: the next card you play is played ${n === 1 ? 'an additional time' : n + ' additional times'} with 50% of its effect.`},
+sgRefrainOn:{icon:'sgRefrainIcon', tip:n => `Refrain: the next card you play is played ${n === 1 ? 'an additional time' : n + ' additional times'} with part of its effect.`},
 sgReqT:{icon:'sgRequiemIcon', tip:n => `Requiem: if this hero would die this round, the hero survives with 1 HP and heals ${n}.`},
 });
 Object.assign(STATUS_LABEL, {sgForte:'Fortissimo', sgRefrainOn:'Refrain', sgReqT:'Requiem'});
@@ -33720,12 +33719,12 @@ try { const d = cardD(c); if(d && d.ax && (d.ax.sgHeal || d.ax.sgHealAll || d.ax
 return s; }; }
 { const _sk = sgStrike; sgStrike = function(a, e, amount, o){ if(a && a._sgHM) amount = Math.round(amount * a._sgHM); return _sk.call(this, a, e, amount, o); }; }
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
-try { const s = stats(c); if(s.ax && s.ax.sgHeadAtk){ const x = s.ax, h = heroOfCard(c), m = v => Math.round(v * 1.5), B = v => `<b>${v}</b>`;
+try { const s = stats(c); if(s.ax && s.ax.sgHeadAtk){ const x = s.ax, h = heroOfCard(c), hp = (h && sgRun(h).headPct) || 50, m = v => Math.round(v * (1 + hp / 100)), B = v => `<b>${v}</b>`;
 out = out.replace(/<span class="tgt sgtgt">[^<]*<\/span>/, '').replace(/<span class="tgt">Any hero<\/span>/, '');
 out = out.replace(/Heal ALL heroes (?:<b[^>]*>)?\d+(?:<\/b>)? HP\./, `Deal ${B(m(x.sgHealAll || 0))} damage to ALL enemies.`);
 out = out.replace(/Heal (?:<b[^>]*>)?\d+(?:<\/b>)? HP\./, `Deal ${B(m(x.sgHeal || 0))} damage.`);
 out = out.replace(/ALL heroes heal [^.]*max HP\./, `Deal ${B(m(Math.round((h ? h.maxHp : 60) * (x.sgReverb || 0) / 100)))} damage to ALL enemies.`);
-out = out.replace(/Choose the front or back hero: heal 30, the next hero in line 20, the next 10[^.]*\./, `Hit the front or back enemy for ${B(45)}, the next for ${B(30)}, the next for ${B(15)}${x.sgSonataLast ? ', the last for <b class="up">15</b>' : ''}.`); }
+out = out.replace(/Choose the front or back hero: heal 30, the next hero in line 20, the next 10[^.]*\./, `Hit the front or back enemy for ${B(m(30))}, the next for ${B(m(20))}, the next for ${B(m(10))}${x.sgSonataLast ? ', the last for <b class="up">15</b>' : ''}.`); }
 } catch(e){}
 return out; }; }
 { const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);
@@ -33734,13 +33733,13 @@ return el; }; }
 
 { const _kp = krPost; krPost = async function(h, c, s, d, K){
 const x = (s && s.ax) || {};
-if(x.sgHeadAtk) h._sgHM = 1.5;
+if(x.sgHeadAtk) h._sgHM = 1 + ((sgRun(h).headPct || 50) / 100);
 try { await _kp.apply(this, arguments); } finally { delete h._sgHM; }
 if(h.dead) return;
 const tgt = K && K.sgTarget, rec = tgt && tgt.hero && !tgt.dead ? tgt : h;
 if(x.sgCue){ let r = rec; if(!r || r === h || r.spec === 'melody'){ const L = living().filter(u => u !== h && u.spec !== 'melody').sort((a, b) => a.energy - b.energy); r = L[0] || null; }
 if(r){ r.energy = Math.min(MAX_SAVED_ENERGY, r.energy + 1); sgFx(() => sgNoteFx(h, r, '#ffd24a')); if(!PREVIEW) updateUnit(r); } }
-if(x.sgRefrain2){ h.status.sgRefrainOn = (h.status.sgRefrainOn || 0) + 1; if(!PREVIEW) updateUnit(h); }
+if(x.sgRefrain2){ h.sgRefPct = x.refPct || 50; h.status.sgRefrainOn = (h.status.sgRefrainOn || 0) + 1; if(!PREVIEW) updateUnit(h); }
 if(x.sgReqT && rec){ rec.status.sgReqT = Math.max(rec.status.sgReqT || 0, x.sgReqT); rec.sgReqR = S.round; sgFx(() => sgRequiemFx(rec)); if(!PREVIEW) updateUnit(rec); }
 if(x.sgFavourite){ h.hand = h.hand.filter(y => y.key !== 'sgchangemel'); }
 }; }
@@ -33752,12 +33751,12 @@ return _sv.apply(this, arguments); }; }
 
 const SG_HALF_TOP = ['dmg', 'dmgMax', 'dmgMin', 'block', 'blockAll', 'heal', 'healAll', 'poison', 'burn', 'ice', 'weak', 'vuln', 'mark', 'bleed', 'dream', 'guard', 'thorns', 'power', 'fury', 'poisonAll', 'burnAll', 'iceAll', 'weakAll', 'markAll', 'dreamAll', 'bonusDmg'];
 { const _st2 = stats; stats = function(c){ const s = _st2.apply(this, arguments);
-if(c && c.sgHalf){ const hf = v => typeof v === 'number' && v > 0 ? Math.max(1, Math.round(v / 2)) : v;
+if(c && c.sgHalf){ const fr = (c.sgHalf === true ? 50 : c.sgHalf) / 100, hf = v => typeof v === 'number' && v > 0 ? Math.max(1, Math.round(v * fr)) : v;
 for(const k of SG_HALF_TOP) if(typeof s[k] === 'number') s[k] = hf(s[k]);
 for(const g of ['ax', 'kx']) if(s[g]){ const o = {...s[g]}; for(const k in o) if(typeof o[k] === 'number' && o[k] > 1 && !/^(needT|c3|hits|cost)$/.test(k)) o[k] = hf(o[k]); s[g] = o; }
 if(s.buff && s.buff.n > 1) s.buff = {...s.buff, n:hf(s.buff.n)};
-if(typeof s.draw === 'number') s.draw = Math.floor(s.draw / 2);
-if(typeof s.energy === 'number') s.energy = Math.floor(s.energy / 2);
+if(typeof s.draw === 'number') s.draw = Math.floor(s.draw * fr);
+if(typeof s.energy === 'number') s.energy = Math.floor(s.energy * fr);
 s.cost = 0; }
 return s; }; }
 { const _pci = playCardInner; playCardInner = async function(h, i, target){
@@ -33766,7 +33765,7 @@ const go = !!(c && h.spec === 'melody' && h.status.sgRefrainOn && !c.sgEcho && !
 const n = go ? h.status.sgRefrainOn : 0; if(go){ delete h.status.sgRefrainOn; if(!PREVIEW) updateUnit(h); }
 const r = await _pci.apply(this, arguments);
 for(let k = 0; k < n && !h.dead && inCombat() && alive().length; k++){
-const copy = {...newCard(c.key), tmp:true, sgEcho:true, sgHalf:true, upgraded:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g})), bonusDmg:c.bonusDmg || 0};
+const copy = {...newCard(c.key), tmp:true, sgEcho:true, sgHalf:h.sgRefPct || 50, upgraded:!!c.upgraded, foil:!!c.foil, gems:(c.gems || []).map(g => ({...g})), bonusDmg:c.bonusDmg || 0};
 h.hand.push(copy);
 let t = target && !target.dead ? target : null;
 if(!t && needsTarget(stats(copy))) t = alive()[0] || null;
@@ -48377,8 +48376,6 @@ c3_sps_venom: {name:'Queen of Venom', rarity:'legendary', token:true, noPool:tru
 c3txt:(s, x, b) => [`Apply ${C3V(x, b, 'venomOthers')} Poison to ALL other enemies.`, REQ('spider')]},
 }, 'mage', 'druid');
 for(const k in PRM_ARTS){ CARD_ART[k] = PRM_ARTS[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${PRM_ARTS[k]}</svg>`; CARDS[k].art = () => SVG['card_' + k]; try { delete ART_V2[k]; } catch(e){} }
-
-CARDS.gaiaembrace.noPool = true; CARDS.primordial.noPool = true;
 
 GLOSS_STATUS.push(['m2spiritIcon', 'Primal Card', 'A Legendary card bound to one Spirit. It can only be played while you are in that Spirit. Primal Cards fade at the end of your turn and vanish after use. They cannot hold gems.']);
 KW_TERMS['Primal Card'] = ['Primal Cards', 'Primal Card']; try { KW_SCAN = null; } catch(e){}
@@ -63196,8 +63193,6 @@ ART_V2['ravenprophecy'] = '<defs><radialGradient id="a2ravenprophecy1"><stop off
 ART_V2['spiritcommunion'] = '<defs><radialGradient id="a2spiritcommunion1"><stop offset="0" stop-color="#fff2a0"/><stop offset="1" stop-color="#ff9a1a"/></radialGradient></defs><circle cx="27" cy="27" r="23" fill="#0c2a2e"/><circle cx="27" cy="27" r="15" fill="none" stroke="#5ae8d8" stroke-width="1.6" stroke-dasharray="3 3"/><g transform="translate(27 11) scale(.7)"><path d="M0-12C5-6 8-2 7 4C6 9 2 10 0 10C-2 10-6 9-7 4C-8-2-5-6 0-12Z" fill="#b8fff4" stroke="#0a0614" stroke-width="2.9" stroke-linejoin="round"/><circle cx="-2.5" cy="2" r="1.2" fill="#0a0614"/><circle cx="2.5" cy="2" r="1.2" fill="#0a0614"/></g><g transform="translate(41 35) scale(.7)"><path d="M0-12C5-6 8-2 7 4C6 9 2 10 0 10C-2 10-6 9-7 4C-8-2-5-6 0-12Z" fill="#8ae8d8" stroke="#0a0614" stroke-width="2.9" stroke-linejoin="round"/><circle cx="-2.5" cy="2" r="1.2" fill="#0a0614"/><circle cx="2.5" cy="2" r="1.2" fill="#0a0614"/></g><g transform="translate(13 35) scale(.7)"><path d="M0-12C5-6 8-2 7 4C6 9 2 10 0 10C-2 10-6 9-7 4C-8-2-5-6 0-12Z" fill="#3ac8b8" stroke="#0a0614" stroke-width="2.9" stroke-linejoin="round"/><circle cx="-2.5" cy="2" r="1.2" fill="#0a0614"/><circle cx="2.5" cy="2" r="1.2" fill="#0a0614"/></g><circle cx="27" cy="29" r="5" fill="url(#a2spiritcommunion1)" stroke="#0a0614" stroke-width="1.6"/><g transform="translate(27 26) scale(.3)"><path d="M0-12C4-6 10-2 9 4C8 10 3 11 0 11C-3 11-8 10-9 4C-10-1-6-3-5-8C-3-4-2-3-1-2C-1-6-2-9 0-12Z" fill="#ff5a1a" stroke="#0a0614" stroke-width="5" stroke-linejoin="round"/><path d="M0-1C3 2 5 4 4 7C3 10-3 10-4 7C-5 4-2 3 0-1Z" fill="#ffd23a" stroke="#0a0614" stroke-width="4" stroke-linejoin="round"/><path d="M-6 1C-6-2-4-4-4-6" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" opacity=".8"/></g>';
 ART_V2['weboflife'] = '<defs><linearGradient id="a2weboflife1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7dffb0"/><stop offset="1" stop-color="#2a9a5a"/></linearGradient></defs><circle cx="27" cy="27" r="23" fill="#1c1030"/><g transform="translate(27 27) scale(1.15)"><path d="M0 0L18 0M0 0L12.7 12.7M0 0L0 18M0 0L-12.7 12.7M0 0L-18 0M0 0L-12.7-12.7M0 0L0-18M0 0L12.7-12.7M6 0L4.2 4.2L0 6L-4.2 4.2L-6 0L-4.2-4.2L0-6L4.2-4.2L6 0M12 0L8.5 8.5L0 12L-8.5 8.5L-12 0L-8.5-8.5L0-12L8.5-8.5L12 0M18 0L12.7 12.7L0 18L-12.7 12.7L-18 0L-12.7-12.7L0-18L12.7-12.7L18 0" stroke="#0a0614" stroke-width="2.3" fill="none" stroke-linecap="round"/><path d="M0 0L18 0M0 0L12.7 12.7M0 0L0 18M0 0L-12.7 12.7M0 0L-18 0M0 0L-12.7-12.7M0 0L0-18M0 0L12.7-12.7M6 0L4.2 4.2L0 6L-4.2 4.2L-6 0L-4.2-4.2L0-6L4.2-4.2L6 0M12 0L8.5 8.5L0 12L-8.5 8.5L-12 0L-8.5-8.5L0-12L8.5-8.5L12 0M18 0L12.7 12.7L0 18L-12.7 12.7L-18 0L-12.7-12.7L0-18L12.7-12.7L18 0" stroke="#d0f0c0" stroke-width="1" fill="none" stroke-linecap="round"/></g><g transform="translate(27 27) scale(.6)"><path d="M0 10C-12 2-12-8-5-9C-2-9 0-7 0-5C0-7 2-9 5-9C12-8 12 2 0 10Z" fill="url(#a2weboflife1)" stroke="#0a0614" stroke-width="2.9" stroke-linejoin="round"/><path d="M-6-5Q-8-2-6 1" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".8"/></g><g transform="translate(10 10) scale(.35)"><path d="M0-9Q7 0 6 4A6 6 0 0 1-6 4Q-7 0 0-9Z" fill="#7cd42a" stroke="#0a0614" stroke-width="4.4" stroke-linejoin="round"/><path d="M-3 2Q-3 5-1 6" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".8"/></g><g transform="translate(45 44) scale(.35)"><path d="M0-9Q7 0 6 4A6 6 0 0 1-6 4Q-7 0 0-9Z" fill="#7cd42a" stroke="#0a0614" stroke-width="4.4" stroke-linejoin="round"/><path d="M-3 2Q-3 5-1 6" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" opacity=".8"/></g><g transform="translate(44 11) scale(.3)"><path d="M3-4L10-10L13-11M3-1L10-7L13-4M3 2L10 6L13 3M3 4L10 8L13 12M-3-4L-10-10L-13-11M-3-1L-10-7L-13-4M-3 2L-10 6L-13 3M-3 4L-10 8L-13 12" stroke="#0a0614" stroke-width="12" fill="none" stroke-linecap="round"/><path d="M3-4L10-10L13-11M3-1L10-7L13-4M3 2L10 6L13 3M3 4L10 8L13 12M-3-4L-10-10L-13-11M-3-1L-10-7L-13-4M-3 2L-10 6L-13 3M-3 4L-10 8L-13 12" stroke="#3a2a4a" stroke-width="5.3" fill="none" stroke-linecap="round"/><circle cx="0" cy="4" r="6.5" fill="#3a2a4a" stroke="#0a0614" stroke-width="6.7"/><circle cx="0" cy="-5" r="4" fill="#3a2a4a" stroke="#0a0614" stroke-width="6.7"/><path d="M0 1L2 4L0 8L-2 4Z" fill="#ff3a4a" stroke="none" stroke-width="0" stroke-linejoin="round"/><circle cx="-1.5" cy="-6" r="1" fill="#ff5a5a"/><circle cx="1.5" cy="-6" r="1" fill="#ff5a5a"/><path d="M-3 1Q-4 4-2 7" stroke="#fff" stroke-width="3.3" fill="none" stroke-linecap="round" opacity=".6"/></g>';
 ART_V2['heartforest'] = '<defs><linearGradient id="a2heartforest1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7ae06a"/><stop offset="1" stop-color="#1a8a3a"/></linearGradient></defs><circle cx="27" cy="27" r="23" fill="#10281a"/><path d="M23 50Q25 40 24 32H30Q29 40 31 50Z" fill="#6a4424" stroke="#0a0614" stroke-width="2" stroke-linejoin="round"/><path d="M27 36L20 30M27 38L34 32" stroke="#6a4424" stroke-width="1.6" fill="none" stroke-linecap="round"/><g transform="translate(27 21) scale(1.55)"><path d="M0 10C-12 2-12-8-5-9C-2-9 0-7 0-5C0-7 2-9 5-9C12-8 12 2 0 10Z" fill="url(#a2heartforest1)" stroke="#0a0614" stroke-width="1.3" stroke-linejoin="round"/><path d="M-6-5Q-8-2-6 1" stroke="#fff" stroke-width=".8" fill="none" stroke-linecap="round" opacity=".8"/></g><g transform="translate(27 21) scale(.5)"><path d="M0 10C-12 2-12-8-5-9C-2-9 0-7 0-5C0-7 2-9 5-9C12-8 12 2 0 10Z" fill="#ff6a7a" stroke="#0a0614" stroke-width="3.3" stroke-linejoin="round"/><path d="M-6-5Q-8-2-6 1" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".8"/></g><path d="M8 50H46" fill="none" stroke="#3a2414" stroke-width="1.6" stroke-linejoin="round"/>';
-ART_V2['gaiaembrace'] = '<defs><linearGradient id="a2gaiaembrace1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5ab0f0"/><stop offset="1" stop-color="#1a4ac8"/></linearGradient></defs><circle cx="27" cy="27" r="23" fill="#0e2a26"/><circle cx="27" cy="28" r="14" fill="url(#a2gaiaembrace1)" stroke="#0a0614" stroke-width="2.2"/><path d="M18 22Q22 18 26 22Q24 28 20 28Q16 26 18 22ZM30 30Q36 28 38 34Q34 38 30 36Z" fill="#5ac85a" stroke="#0a0614" stroke-width="1.4" stroke-linejoin="round"/><path d="M18 20A10 10 0 0 1 24 16" stroke="#fff" stroke-width="1.4" fill="none" stroke-linecap="round" opacity=".8"/><path d="M6 44Q4 26 14 18M48 44Q50 26 40 18" stroke="#0a0614" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M6 44Q4 26 14 18M48 44Q50 26 40 18" stroke="#4aa83a" stroke-width="2.6" fill="none" stroke-linecap="round"/><g transform="translate(14 16) rotate(30) scale(.45)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#5ad84a" stroke="#0a0614" stroke-width="3.6" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/></g><g transform="translate(40 16) rotate(-30) scale(.45)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#5ad84a" stroke="#0a0614" stroke-width="3.6" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" opacity=".7"/></g><g transform="translate(6 34) rotate(-100) scale(.35)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#5ad84a" stroke="#0a0614" stroke-width="4.4" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.9" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.9" fill="none" stroke-linecap="round" opacity=".7"/></g><g transform="translate(48 34) rotate(100) scale(.35)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#5ad84a" stroke="#0a0614" stroke-width="4.4" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.9" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.9" fill="none" stroke-linecap="round" opacity=".7"/></g><g transform="translate(27 7) scale(.8)"><path d="M0-5L1.2-1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2-1.2Z" fill="#fff2a0"/></g>';
-ART_V2['primordial'] = '<defs><linearGradient id="a2primordial1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9a9aa8"/><stop offset="1" stop-color="#4a4a5a"/></linearGradient></defs><circle cx="27" cy="27" r="23" fill="#2a1a0e"/><path d="M10 14L18 6H36L44 14L46 34L36 48H18L8 34Z" fill="url(#a2primordial1)" stroke="#0a0614" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 14L18 6H36L44 14Q27 18 10 14Z" fill="#4aa83a" stroke="#0a0614" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 24H24V28H16ZM30 24H38V28H30Z" fill="#7cf0ff" stroke="#0a0614" stroke-width="1.4" stroke-linejoin="round"/><path d="M20 38H34" stroke="#0a0614" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M14 18V32M42 36L38 40M27 6V12" stroke="#0a0614" stroke-width="1" fill="none" stroke-linecap="round" opacity=".6"/><path d="M13 20Q12 26 14 30" stroke="#fff" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".5"/><g transform="translate(8 12) rotate(-50) scale(.35)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#5ad84a" stroke="#0a0614" stroke-width="4.4" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.9" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.9" fill="none" stroke-linecap="round" opacity=".7"/></g><g transform="translate(46 14) rotate(50) scale(.35)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#5ad84a" stroke="#0a0614" stroke-width="4.4" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.9" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.9" fill="none" stroke-linecap="round" opacity=".7"/></g>';
 ART_V2['eternalcycle'] = '<circle cx="27" cy="27" r="23" fill="#10281a"/><path d="M27 27L27 8A19 19 0 0 1 46 27Z" fill="#5ad84a" stroke="#0a0614" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 27L46 27A19 19 0 0 1 27 46Z" fill="#ffd23a" stroke="#0a0614" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 27L27 46A19 19 0 0 1 8 27Z" fill="#e07a2a" stroke="#0a0614" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 27L8 27A19 19 0 0 1 27 8Z" fill="#bfe8ff" stroke="#0a0614" stroke-width="1.8" stroke-linejoin="round"/><g transform="translate(35 18) rotate(45) scale(.38)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#2a8a3a" stroke="#0a0614" stroke-width="4.1" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/></g><circle cx="36" cy="36" r="3.4" fill="#fff2a0" stroke="#0a0614" stroke-width="1.2"/><g transform="translate(18 36) rotate(-135) scale(.38)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#a04a10" stroke="#0a0614" stroke-width="4.1" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/></g><g transform="translate(18 18) scale(.3)"><path d="M-10 0L10 0M7-3L5 0L7 3M-7-3L-5 0L-7 3M-5-8.7L5 8.7M6.1 4.6L2.5 4.3L.9 7.6M-.9-7.6L-2.5-4.3L-6.1-4.6M5-8.7L-5 8.7M-.9 7.6L-2.5 4.3L-6.1 4.6M6.1-4.6L2.5-4.3L.9-7.6" stroke="#0a0614" stroke-width="9.3" fill="none" stroke-linecap="round"/><path d="M-10 0L10 0M7-3L5 0L7 3M-7-3L-5 0L-7 3M-5-8.7L5 8.7M6.1 4.6L2.5 4.3L.9 7.6M-.9-7.6L-2.5-4.3L-6.1-4.6M5-8.7L-5 8.7M-.9 7.6L-2.5 4.3L-6.1 4.6M6.1-4.6L2.5-4.3L.9-7.6" stroke="#e8f6ff" stroke-width="4.3" fill="none" stroke-linecap="round"/></g><circle cx="27" cy="27" r="22" fill="none" stroke="#7dffb0" stroke-width="2"/><path d="M46 20L52 25L45 27Z" fill="#7dffb0" stroke="#0a0614" stroke-width="1.2" stroke-linejoin="round"/><path d="M8 34L2 29L9 27Z" fill="#7dffb0" stroke="#0a0614" stroke-width="1.2" stroke-linejoin="round"/>';
 ART_V2['avatarwild'] = '<defs><linearGradient id="a2avatarwild1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3a8a4a"/><stop offset="1" stop-color="#14402a"/></linearGradient></defs><circle cx="27" cy="27" r="23" fill="#10281a"/><path d="M19 16Q12 10 12 2M14 8L8 6M16 12L8 13M35 16Q42 10 42 2M40 8L46 6M38 12L46 13" stroke="#0a0614" stroke-width="4.4" fill="none" stroke-linecap="round"/><path d="M19 16Q12 10 12 2M14 8L8 6M16 12L8 13M35 16Q42 10 42 2M40 8L46 6M38 12L46 13" stroke="#e8d8b0" stroke-width="2.2" fill="none" stroke-linecap="round"/><path d="M14 48Q14 32 27 30Q40 32 40 48Z" fill="url(#a2avatarwild1)" stroke="#0a0614" stroke-width="2" stroke-linejoin="round"/><path d="M17 22Q17 12 27 12Q37 12 37 22Q37 32 27 34Q17 32 17 22Z" fill="#d8c8a0" stroke="#0a0614" stroke-width="2" stroke-linejoin="round"/><path d="M20 20L25 22L20 24ZM34 20L29 22L34 24Z" fill="#5ae05a" stroke="#0a0614" stroke-width="1" stroke-linejoin="round"/><path d="M27 26V30" stroke="#0a0614" stroke-width="1.4" fill="none" stroke-linecap="round"/><g transform="translate(16 40) rotate(-30) scale(.4)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#5ad84a" stroke="#0a0614" stroke-width="4" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></g><g transform="translate(38 40) rotate(30) scale(.4)"><path d="M0-11Q9-2 0 11Q-9-2 0-11Z" fill="#5ad84a" stroke="#0a0614" stroke-width="4" stroke-linejoin="round"/><path d="M0-8V9M0 0L3-3M0 4L-3 1" stroke="#1a5a1a" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M-3-5Q-4 0-2 4" stroke="#fff" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7"/></g><path d="M20 16Q22 14 25 14" stroke="#fff" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".7"/>';
 ART_V2['c3_grove'] = '<circle cx="27" cy="27" r="23" fill="#10281a"/><path d="M20 2H34L44 46H10Z" fill="#fff8c0" stroke="none" stroke-width="0" stroke-linejoin="round" opacity=".25"/><g transform="translate(10 32) scale(.65)"><path d="M-2 4H2L3 13H-3Z" fill="#6a4424" stroke="#0a0614" stroke-width="2.5" stroke-linejoin="round"/><circle cx="0" cy="-3" r="9" fill="#3aa84a" stroke="#0a0614" stroke-width="3.1"/><circle cx="-5" cy="1" r="5" fill="#3aa84a" stroke="#0a0614" stroke-width="2.5"/><circle cx="5" cy="1" r="5" fill="#3aa84a" stroke="#0a0614" stroke-width="2.5"/><path d="M-5-7Q-2-11 3-10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".6"/></g><g transform="translate(44 32) scale(.65)"><path d="M-2 4H2L3 13H-3Z" fill="#6a4424" stroke="#0a0614" stroke-width="2.5" stroke-linejoin="round"/><circle cx="0" cy="-3" r="9" fill="#3aa84a" stroke="#0a0614" stroke-width="3.1"/><circle cx="-5" cy="1" r="5" fill="#3aa84a" stroke="#0a0614" stroke-width="2.5"/><circle cx="5" cy="1" r="5" fill="#3aa84a" stroke="#0a0614" stroke-width="2.5"/><path d="M-5-7Q-2-11 3-10" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".6"/></g><path d="M22 46V36H32V46Z" fill="#9a9aa8" stroke="#0a0614" stroke-width="1.6" stroke-linejoin="round"/><path d="M19 34H35V37H19Z" fill="#b8b8c8" stroke="#0a0614" stroke-width="1.4" stroke-linejoin="round"/><g transform="translate(27 23) scale(.55)"><path d="M-4-6Q-8-12-6-18M-6-13L-11-15M-7-9L-12-9M4-6Q8-12 6-18M6-13L11-15M7-9L12-9" stroke="#0a0614" stroke-width="7.3" fill="none" stroke-linecap="round"/><path d="M-4-6Q-8-12-6-18M-6-13L-11-15M-7-9L-12-9M4-6Q8-12 6-18M6-13L11-15M7-9L12-9" stroke="#fff" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-11-6L-5-3L-6 0ZM11-6L5-3L6 0Z" fill="#d8f0c0" stroke="#0a0614" stroke-width="2.5" stroke-linejoin="round"/><path d="M-6-6Q0-9 6-6L3 10Q0 12-3 10Z" fill="#d8f0c0" stroke="#0a0614" stroke-width="3.1" stroke-linejoin="round"/><path d="M-2.5 6Q0 4 2.5 6L1.5 10H-1.5Z" fill="#fff" stroke="#0a0614" stroke-width="1.8" stroke-linejoin="round"/><circle cx="-3" cy="-1" r="1.5" fill="#0a0614"/><circle cx="3" cy="-1" r="1.5" fill="#0a0614"/><circle cx="0" cy="9.5" r="1.3" fill="#0a0614"/><path d="M-4-4L-2 4" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".6"/></g><path d="M4 48H50" fill="none" stroke="#3a2414" stroke-width="1.6" stroke-linejoin="round"/><g transform="translate(27 6) scale(.9)"><path d="M0-5L1.2-1.2L5 0L1.2 1.2L0 5L-1.2 1.2L-5 0L-1.2-1.2Z" fill="#fff2a0"/></g>';
@@ -71181,6 +71176,219 @@ return `<span style="white-space:nowrap">${sp('Corruption ', '')}${T.map(x => sp
 } }
 } catch(e){}
 return _tl.apply(this, arguments); }; }
+
+
+
+
+
+
+
+
+
+
+
+const PW = {}, PWK = {};
+const PW_GMV = {dmg:'dmg', block:'block', heal:'heal', poison:'poison', burn:'burn', ice:'debuff', buff:'buff', cnt:'cnt', res:'res', debuff:'debuff', self:'self', pct:'pct', energy:'energy', draw:'draw', gold:'gold'};
+const PW_FLEX = {dmg:'dmg', block:'blk', poison:'pois', burn:'burn', ice:'ice'};
+const pwName = (key, id) => (PWK[key] && PWK[key].vals[id] && PWK[key].vals[id][3]) || `pw_${key}_${id}`;
+function pwReg(kind, name){
+const add = L => { if(Array.isArray(L) && !L.includes(name)) L.push(name); };
+if(kind === 'fix') return;
+if(kind === 'dur'){ add(FOIL_FIELDS.ax); return; }
+add(GMV_NAMES[PW_GMV[kind]]);
+if(PW_FLEX[kind]) add(GEM_FLEX[PW_FLEX[kind]].fields);
+if(kind === 'heal') add(C3_VAL_HEAL_AX);
+add(FOIL_FIELDS.ax);
+if(kind === 'pct') FOIL_PCT.add(name);
+}
+
+function pwDef(card, key, vals, tpl, opt){
+const d = CARDS[card]; if(!d) return;
+const P = PW[card] = PWK[key] = {card, key, vals, tpl, ...(opt || {})};
+d.ax = {...(d.ax || {})}; const upAx = {};
+for(const id in vals){ const [kind, b, u, alias] = vals[id], nm = alias || pwName(key, id); if(!alias){ d.ax[nm] = b; if(u != null && u !== b) upAx[nm] = u - b; } pwReg(kind, nm); }
+if(!P.keepFlex) for(const f in GEM_FLEX) GEM_FLEX[f].buffs = GEM_FLEX[f].buffs.filter(k => k !== key);
+d.up = {...(d.up || {})}; if(Object.keys(upAx).length) d.up.ax = {...(d.up.ax || {}), ...upAx};
+if(d.buff){ const enc = String(tpl).replace(/\{#(\d+)\}/g, (m, n) => '{#' + n.split('').map(x => 'abcdefghij'[x]).join('') + '}');
+P.tpl = enc; d.buffText = enc; d.buffTextUp = enc; }
+if(P.noPb) delete d.ax.pbBlk;
+try { GMV_BUFF_NO.push(key); GM4_BUFF_NO.add(key); } catch(e){}
+GMV_C = null; try { gmvShareGm4(GM4_B, GM4_D); } catch(e){}
+try { const S0 = STATUS[key]; if(S0 && (P.tip !== false)){ const lab = P.label || (STATUS_LABEL[key] || d.name);
+S0.tip = (n, u) => `${lab} (${P.tipKind || 'buff'}): ${pwFill(P.tip || tpl, u && u.status && u.status[key] ? (id => pwv(u, key, id)) : (id => pwBase(P, id, n)), P, true)}`; } } catch(e){}
+}
+
+function pwDefSummon(card, vals){
+const d = CARDS[card]; if(!d || !d.summon) return;
+const key = 'sv_' + card, P = PW[card] = PWK[key] = {card, key, vals, summon:true};
+d.ax = {...(d.ax || {})}; const upAx = {};
+for(const id in vals){ const [kind, b, u] = vals[id], nm = pwName(key, id); d.ax[nm] = b; if(u != null && u !== b) upAx[nm] = u - b; pwReg(kind, nm); }
+d.up = {...(d.up || {})}; if(Object.keys(upAx).length) d.up.ax = {...(d.up.ax || {}), ...upAx};
+GMV_C = null; try { gmvShareGm4(GM4_B, GM4_D); } catch(e){}
+}
+function svTextPv(key, up, s){
+const d = SERVANTS[key], x = s && s.ax || {};
+const g = id => { for(const k in x) if(k.startsWith('pw_sv_') && k.endsWith('_' + id)) return x[k]; return null; };
+const A = g('atk'), B = g('blk'), O = g('blkO');
+if(A == null && B == null) return svText(key, up);
+const b = (v, base) => `<b${v !== base ? ' class="up"' : ''}>${v}</b>`;
+return d.text.replace('{a}', b(A == null ? d.atk : A, d.atk)).replace('{b}', b(B == null ? d.blk : B, d.blk)).replace('{o}', b(O == null ? d.blkO : O, d.blkO));
+}
+function pwBase(P, id, lvl){ const [kind, b, u] = P.vals[id]; return lvl >= 2 && u != null ? u : b; }
+
+function pwv(u, key, id){
+const P = PWK[key]; if(!P || !u || !u.status || !u.status[key]) return 0;
+const L = u.bcl && u.bcl[key]; let sum = 0;
+if(L && L.length){ for(const e of L) sum += e.pv && e.pv[id] != null ? e.pv[id] : Math.round(pwBase(P, id, e.n || 1) * (e.foil || 1)); }
+else sum = Math.round(pwBase(P, id, u.status[key]) * Math.max(1, bcp(u, key)));
+return sum; }
+const pwvm = (u, key, id, f) => Math.round(pwv(u, key, id) * (f == null ? 1 : f));
+
+function pwFill(tpl, get, P, plain){
+const b = (v, id) => plain ? String(v) : `<b${P.vals[id] && v !== P.vals[id][1] ? ' class="up"' : ''}>${v}</b>`;
+let t = String(tpl);
+for(let i = 0; i < 3; i++) t = t.replace(/\{\?(\w+):((?:[^{}]|\{[^{}]*\})*)\}/g, (m, id, body) => P.vals[id] && get(id) > 0 ? body : '');
+return t.replace(/\{(#|S:|~)?(\w+)\}/g, (m, k, id) => {
+if(k === '#'){ const n = /^[a-j]+$/.test(id) ? id.split('').map(x => 'abcdefghij'.indexOf(x)).join('') : id; return plain ? n : `<b>${n}</b>`; }
+if(!P.vals[id]) return m;
+const v = get(id);
+if(k === 'S:') return v === 1 ? '' : 's';
+if(k === '~'){ const w = (P.words && P.words[id] && P.words[id][v]) || v; return plain ? String(w) : `<b${v !== P.vals[id][1] ? ' class="up"' : ''}>${w}</b>`; }
+return b(v, id) + (P.vals[id][0] === 'pct' ? '%' : ''); }); }
+
+const PW_YEL = {"safetynet": ["ght: Gain "], "comeatme": ["emy gains "], "deepmark": ["ion, gain "], "abyssalbinding": ["s 0, gain "], "eldritchrestraint": ["s 0, gain "], "regaincontrol": ["urn: gain "], "embracevoid": ["ity, deal "], "hourawakening": ["rns, deal "], "nicesuit": ["ght: Gain "], "fatpurse": ["ght: Gain "], "richespower": ["ead (max +"], "goldenempire": ["ght: Gain "], "huntersmark": ["acks deal "], "venomtol": ["ned, heal "], "venomlord": ["its apply "], "abyssinstinct": ["it gains +"], "awakening": ["g One (2× "], "abysscommander": ["mon gain +"], "abyssmutation": ["it gains +"], "infcircuit": ["ame enemy "], "stormengine": ["ht: Every "], "thermalshock": ["lso apply "], "spiritwolf": ["ard, deal "], "plaguegarden": ["ns, apply "], "weboflife": ["LL heroes "], "heartforest": [" and gain ", "roes heal "], "unrelenting": ["ck gains +"], "bloodrage": ["cks gain +"], "soakedfrenzy": ["ck gains +"], "ironless": [" you take "], "unquenchable": ["reased by "], "avatarrage": [" Attacks +"], "retribaura": ["orns deal "], "thornedhalo": [" equal to "], "divinebastion": ["rself for "], "gveteran": ["rn deals +"], "gironglad": ["ck gains +"], "gendurance": ["ock, gain "], "gcounterhit": ["hit, deal "], "dmtouched": ["ou: apply "], "bottomless": ["ght: Gain "], "sgmetronome": ["ght: Gain "], "sganthem": ["roes gain "], "sgsustain": ["lock (max "], "sghypetrain": ["ero gains "], "sghaters": ["emy takes "], "sgriot": ["its deal +"], "sgworldtour": ["Cheer and ", "ght: Gain "], "sgstagepres": ["er gives +"], "sgcharttopper": [" 30. Gain "], "sgprismatic": ["can be on "], "sgsuperstar": ["ore costs "], "c3_scentblood": ["cks deal +"], "c3_prizefighter": ["emy, gain "], "c3_openseason": ["emy, gain "], "c3_dreamcatcher": ["LL heroes "], "c3_apex": ["e exactly "], "c3_todeath": ["ory: gain "], "c3_undefeated": [" you gain ", "cks deal +"], "dw2_dreamwithin": [" and gain ", "opy, deal "], "th2_soreloser": [" and gain ", "r 2, deal "], "th2_hotdice": ["pot, deal "], "th2_ladyluck": ["ou roll a "], "th2_sharedfortune": ["roes gain "], "ac2_ceaseless": ["urn, draw "], "sq_cadence": ["emy takes "], "sq_endless": [" and deal "], "sq_perfect": ["rks, draw "], "sgfanfav": ["heer (max "], "sgafterglow": ["ero gains "], "c3_whitehart": ["lowest HP "], "ko_skin": ["ght: Gain "], "ko_nails": ["ard, heal "], "ko_granite": ["ard: gain "], "ko_muscle": ["ght: gain "], "db2_feverpitch": ["emy gains "], "db2_herald": [" hero add "], "de_huntfocus": ["rn, apply "], "de_crossfire": ["ots apply "], "de_huntrhythm": ["gives you "], "de_brothers": ["ero gains "], "de_trapinstinct": ["rs, apply "], "de_firingline": ["roes gain "], "de_steadyvigil": [" grows by "], "de_eternalvigil": ["er shoots "], "de_endlesshunt": ["emy, draw "], "de_killground": ["st Marks ("], "sw_cracklingaura": ["row, gain "], "sw_brewingtempest": ["ock, gain "], "sw_iontips": ["ows deal +"], "sw_stormrhythm": ["tum, gain "], "sw_highvoltage": ["lts deal +"], "sw_capacitor": ["urn, gain "], "sw_livinglightning": ["ows, draw "], "sw_sharedsky": ["hero adds "], "ra_runicresonance": ["une, gain "], "ra_perpetual": ["urn, gain "], "ra_kineticinsight": ["tum, draw "], "ra_livingrunes": ["card (max "], "ra_openrift": ["tal gains "]};
+function pwYellow(key, html){
+const set = PW_YEL[key]; if(!set) return html;
+const parts = String(html).split(/(<[^>]*>)/); let plain = '', inB = 0;
+for(let i = 0; i < parts.length; i++){
+const p = parts[i];
+if(p[0] === '<'){ if(/^<b[\s>]/.test(p)) inB++; else if(p === '</b>') inB = Math.max(0, inB - 1); continue; }
+parts[i] = p.replace(/\d+(?:\.\d+)?%?/g, (m, off) => { const ctx = (plain + p.slice(0, off)).slice(-10); return !inB && set.indexOf(ctx) >= 0 ? '<b>' + m + '</b>' : m; });
+plain = (plain + p).slice(-40);
+}
+return parts.join(''); }
+
+const PW_WHITE = {
+mysticprot:[/Remove $/], purifyroots:[/Remove $/], bloomrenew:[/Remove $/], astralremedy:[/Remove $/], dawnembrace:[/Remove $/], reforgedhalo:[/Remove $/], indomitable:[/Remove $/], exorcism:[/Remove $/],
+sw_crackleshot:[/Add $/], sw_sparkscreen:[/Add $/], sw_supercharge:[/Add $/], sw_quickening:[/Add $/], sw_splittingarrow:[/Add $/],
+ko_again:[/repeats $/], ko_jab:[/repeats $/], ko_triple:[/repeats $/],
+de_piercinground:[/Detonate $/], de_blastarrow:[/Detonate $/], gemdealer:[/Create $/],
+thornsjudg:[/[Cc]onsume $/], gshieldstrike:[/[Cc]onsume $/], reservoir:[/by $/], sgrefrain:[/with $/], sgheadphones:[/healing $/],
+gazeabyss:[/is $/], anchorwill:[/hit, $/],
+payday:[/Steal $/], thiefpayday:[/Draw $/, /every $/], dirtymoney:[/lose $/], millionaire:[/Gold: $/]};
+function pwWhite(key, html){
+const R = PW_WHITE[key]; if(!R) return html; html = String(html);
+return html.replace(/<b(?: class="up")?>([^<]*)<\/b>/g, (m, v, off) => {
+if(!/^[+\d–\u2212-][\d–+%\u2212-]*$/.test(v)) return m;
+const pre = html.slice(0, off).replace(/<[^>]*>/g, '').slice(-14);
+return R.some(r => r.test(pre)) ? v : m; }); }
+{ const _cdP = cardDesc; cardDesc = function(c){
+let out = _cdP.apply(this, arguments);
+try { const P = c && PW[c.key]; if(P && typeof out === 'string' && out.indexOf('{') >= 0){ const x = stats(c).ax || {};
+out = pwFill(out, id => x[pwName(P.key, id)], P); } else if(c && PW_YEL[c.key] && typeof out === 'string') out = pwYellow(c.key, out); } catch(e){ console.error(e); }
+try { if(c && PW_WHITE[c.key] && typeof out === 'string') out = pwWhite(c.key, out); } catch(e){ console.error(e); }
+return out; }; }
+
+{ const _stP = stats; stats = function(c){ const s = _stP.apply(this, arguments);
+try { const P = c && PW[c.key]; if(P && P.summon && s && s.summon && s.ax){ const pv = {}; for(const id in P.vals) pv[id] = s.ax[pwName(P.key, id)] || 0; s.summonPv = pv; } if(P && s && s.buff && s.ax){ const pv = {}; for(const id in P.vals) pv[id] = s.ax[pwName(P.key, id)] || 0; s.buff = {...s.buff, pv}; if(P.nSlot && pv[P.nSlot] > 0) s.buff.n = pv[P.nSlot]; } } catch(e){}
+return s; }; }
+{ const _baP = buffApply; buffApply = function(u, key, n, foil, pv){ const r = _baP.apply(this, arguments);
+try { if(pv && u && u.bcl && u.bcl[key] && u.bcl[key].length) u.bcl[key][u.bcl[key].length - 1].pv = {...pv}; } catch(e){}
+return r; }; }
+
+
+pwDef('retribincarn', 'retInc', {more:['pct', 50, 75], thorn:['buff', 5, 7]},
+'Whenever you gain Thorns, gain {more} more. Your Thorns deal double damage. Gain {thorn} Thorns at the start of each turn.',
+{tip:'+{more} Thorns gained, Thorns deal double damage, +{thorn} Thorns at the start of each turn.'});
+pwDef('celestialfort', 'celFort', {block:['block', 10, 15], thorn:['buff', 3, 5]},
+'Whenever you Taunt, ALL heroes gain {block} Block. Whenever you gain Block, gain {thorn} Thorns.', {noPb:1});
+pwDef('gcolosseum', 'colChamp', {block:['block', 10, 15], dmg:['dmg', 10, 15]},
+'Whenever you kill an enemy: gain {block} Block, your next Attack deals +{dmg} damage.', {noPb:1});
+pwDef('sleepingeyes', 'sleepingeyes', {dream:['debuff', 1, 1], draw:['draw', 1, 1], energy:['energy', 0, 1]},
+'Your attacks give enemies with Dream {dream} more Dream. Every Nightmare draws you {draw} card{S:draw}{?energy: and gives {energy} Energy}.');
+pwDef('plagueengine', 'plagueEng', {poison:['poison', 3, 5], bonus:['poison', 2, 4]},
+'At the end of your turn, each Poisoned enemy gains {poison} Poison (+{bonus} more if you are Poisoned).', {nSlot:'poison'});
+pwDef('heartvenom', 'heartVenom', {self:['self', 1, 1], thr:['fix', 10, 8], energy:['energy', 2, 3], draw:['draw', 2, 3]},
+'Poisoning an enemy poisons you by {self}. At {thr} self-inflicted Poison: use it up, gain {energy} Energy, draw {draw}.');
+pwDef('selfmutation', 'toxmut', {dmg:['dmg', 2, 3], thr:['fix', 10, 8, 'mutThr']},
+'When Poison is applied to you: +{dmg} damage per hit. {thr} self-inflicted Poison: double damage.', {nSlot:'dmg'});
+pwDef('avatarel', 'avatarEl', {burn:['burn', 2, 3], ice:['ice', 2, 3], every:['fix', 3, 2], hit:['cnt', 1, 1]},
+'Fire cards apply {burn} more Burn, Ice cards {ice} more Ice, and every {~every} Lightning card gains +{hit} hit{S:hit}.', {words:{every:{3:'3rd', 2:'2nd'}}});
+pwDef('avatarguard', 'guardAvatar', {turns:['dur', 1, 2], more:['pct', 50, 75], thorn:['buff', 5, 8], heal:['heal', 5, 8]},
+'Taunts last {turns} turn{S:turns} longer. Gain {more} more Block. Whenever an ally takes damage, gain {thorn} Thorns. When hit, heal {heal} HP.');
+pwDef('unbreakfaith', 'unbreak', {block:['block', 15, 20], thorn:['buff', 10, 15]},
+'Whenever you fall below {#50}% HP (once per turn): gain {block} Block and {thorn} Thorns.', {noPb:1});
+pwDef('gking', 'kingArena', {dmg:['dmg', 2, 3], block:['block', 3, 5], energy:['energy', 1, 2]},
+'Gaining Block gives your next Attack +{dmg} damage. Dealing Attack damage gives {block} Block. Kills give {energy} Energy.', {noPb:1});
+pwDef('gmaster', 'moc', {every:['fix', 3, 2], dmg:['dmg', 10, 10]},
+'Every {~every} Attack you play gains Crit and +{dmg} damage.', {words:{every:{3:'third', 2:'second'}}});
+pwDef('lastdrop', 'lastDrop', {heal:['heal', 15, 25], energy:['energy', 2, 3], ls:['pct', 10, 15]},
+'Once per turn, when you fall below {#25}% HP: remove all Bleed, heal {heal} HP and gain {energy} Energy. Attacks gain Lifesteal {ls}.');
+
+
+pwDef('bunstoppable', 'unstop', {energy:['energy', 1, 2], dmg:['dmg', 8, 12]},
+'The first time each turn you fall below {#25}% HP: gain {energy} Energy, your next Attack gains +{dmg} damage.');
+pwDef('endlessfury', 'endlessfury', {dmg:['dmg', 3, 4], energy:['energy', 1, 1]},
+'Every time you lose HP, your next Attack gains +{dmg} damage. The first time each turn you fall below {#25}% HP: gain {energy} Energy.');
+pwDef('berserkheart', 'bheart', {energy:['energy', 1, 2]},
+'Below {#50}% HP: gain {energy} Energy at the start of each turn.');
+pwDef('unbound', 'unbound', {lo50:['pct', 25, 40], lo25:['pct', 50, 75]},
+'Below {#50}% HP, your Attacks deal +{lo50} damage. Below {#25}% HP, +{lo25} instead.');
+pwDef('gunbchamp', 'unbChamp', {block:['block', 20, 30], energy:['energy', 1, 2]},
+'The first time each turn you fall below {#50}% HP: gain {block} Block and {energy} Energy.', {noPb:1});
+pwDef('pyramid', 'pyramid', {energy:['energy', 1, 1], owed:['debuff', 5, 5]},
+'Gain {energy} Energy at the start of each of your turns. Every enemy gets {owed} Deserves a Beating each turn.');
+pwDef('stockgenius', 'stockgenius', {gold:['gold', 3, 3], cap:['fix', 30, 45]},
+'+{gold} Gold per cashed-in Deserves a Beating stack (max {cap}).');
+pwDef('heartabyss', 'heartabyss', {pct:['pct', 50, 50]},
+'Drowned Spawns also deal {pct} of their attack to ALL enemies.');
+pwDefSummon('summonspawn', {atk:['dmg', 7, 9]});
+pwDefSummon('spawnbrood', {atk:['dmg', 7, 9]});
+pwDefSummon('summonhealer', {atk:['heal', 2, 3]});
+pwDefSummon('summonguardian', {blk:['block', 6, 8], blkO:['block', 2, 3]});
+pwDefSummon('broodmother', {blk:['block', 6, 8], blkO:['block', 2, 3]});
+pwDefSummon('summonassassin', {atk:['dmg', 10, 13]});
+pwDefSummon('summonleviathan', {atk:['dmg', 14, 18]});
+pwDefSummon('summonexploder', {atk:['dmg', 24, 30]});
+pwDefSummon('summonsleeper', {atk:['dmg', 10, 13]});
+
+
+
+
+
+{ const add = (k, L) => { for(const f of L) if(!GMV_NAMES[k].includes(f)) GMV_NAMES[k].push(f); };
+add('dmg', ['thornsDmgPct', 'window', 'shatter']); add('debuff', ['extract', 'extractAll']); add('buff', ['devour']); add('pct', ['dwCopy']);
+for(const f of ['thornsDmgPct', 'window', 'shatter']) GMV_PER.add(f);
+if(CARDS.sharedslumber) CARDS.sharedslumber.ax = {...(CARDS.sharedslumber.ax || {}), dwCopy:75};
+try { FOIL_FIELDS.ax.push('dwCopy'); FOIL_PCT.add('dwCopy'); } catch(e){}
+
+add('dmg', ['efuse', 'escal']); for(const f of ['efuse', 'escal']) GMV_PER.add(f);
+add('debuff', ['prism', 'wolfWeak']); add('buff', ['fuse']); add('energy', ['kindleE']);
+if(!GMV_NAMES.cnt){ GMV_NAMES.cnt = []; GMV_TOP.cnt = []; GMV_ORDER.push('cnt'); GMV_NAME.cnt = 'hit counts'; }
+add('cnt', ['lnHits', 'whHits', 'dmzSBn']); add('block', ['sgBackup']);
+add('draw', ['dupDraw', 'sapDraw', 'purgeD']); add('energy', ['purgeE']); add('dmg', ['d7P']); GMV_PER.add('d7P');
+for(const [k, o] of [['sggoat', {dupDraw:2}], ['silentapproach', {sapDraw:2}], ['betweenworlds', {purgeE:1, purgeD:1}], ['dreamermustdie', {d7P:50}]]) if(CARDS[k]) CARDS[k].ax = {...(CARDS[k].ax || {}), ...o};
+try { FOIL_FIELDS.ax.push('dupDraw', 'sapDraw', 'purgeD', 'purgeE'); } catch(e){}
+
+add('draw', ['cd_crit_draw']); add('energy', ['cd_momentum_energy']); add('pct', ['refPct', 'headPct']); add('dmg', ['anchorV']); GMV_PER.add('anchorV'); add('cnt', ['giftN']);
+const setAx = (k, o) => { if(CARDS[k]) CARDS[k].ax = {...(CARDS[k].ax || {}), ...o}; };
+const cdv = (k, f) => { const c = CARDS[k] && CARDS[k].cond; return c && c[f]; };
+setAx('de_deadlyprec', {cd_crit_draw:cdv('de_deadlyprec', 'draw') || 2}); setAx('de_lockon', {cd_momentum_energy:cdv('de_lockon', 'energy') || 2});
+setAx('anchorwill', {anchorV:5}); setAx('giftradiance', {giftN:2}); setAx('sgrefrain', {refPct:50}); setAx('sgheadphones', {headPct:50});
+try { FOIL_FIELDS.ax.push('cd_crit_draw', 'cd_momentum_energy', 'anchorV', 'refPct', 'headPct'); FOIL_PCT.add('refPct'); FOIL_PCT.add('headPct'); } catch(e){}
+GMV_C = null; try { gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); } }
+
+
+const GMV_NESTED = [['collapse', 'per', 'dmg'], ['eatAll', 'per', 'dmg'], ['eatAll', 'heal', 'heal'], ['followIf7', 'dmg', 'dmg'], ['nmBonus', 'draw', 'draw'], ['nmBonus', 'energy', 'energy'],
+['sacrifice', 'depth', 'res'], ['sacrifice', 'draw', 'draw'], ['sacrifice', 'blockAll', 'block'], ['cond', 'draw', 'draw'], ['cond', 'energy', 'energy'], ['killBonus', 'energy', 'energy'], ['killBonus', 'sanity', 'res']];
+{ const _gmN = gmvMap; gmvMap = function(s, kinds, fn){ const hit = _gmN.apply(this, arguments);
+for(const [o, f, k] of GMV_NESTED){ if(!kinds.includes(k) || !s[o] || !(s[o][f] > 0)) continue;
+s[o] = {...s[o], [f]:gmvCap(k, s[o][f], fn(s[o][f], k))}; if(!hit.includes(k)) hit.push(k); }
+return hit; }; }
+
+
+function nb(v, base, pre, suf){ return `<b${v !== base ? ' class="up"' : ''}>${pre || ''}${v}${suf || ''}</b>`; }
+function pwCdV(s, cd, f){ return (s && s.ax && s.ax['cd_' + cd.if + '_' + f]) || cd[f]; }
 
 </script>
 </body>
