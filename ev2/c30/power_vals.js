@@ -7,7 +7,7 @@
    Text: Vorlage mit {id} (Wirkzahl, gelb, grün wenn vom Grundwert verschieden) und {#N} (feste Zahl: Schwelle/Dauer/Obergrenze, gelb, nie von Gems verändert).
    Arten (kind): dmg, block, heal, poison, burn, ice, buff, res, debuff, self, pct (Prozent, nie über 100), energy, draw, gold. */
 const PW = {}, PWK = {};
-const PW_GMV = {dmg:'dmg', block:'block', heal:'heal', poison:'poison', burn:'burn', ice:'debuff', buff:'buff', res:'res', debuff:'debuff', self:'self', pct:'pct', energy:'energy', draw:'draw', gold:'gold'};
+const PW_GMV = {dmg:'dmg', block:'block', heal:'heal', poison:'poison', burn:'burn', ice:'debuff', buff:'buff', cnt:'cnt', res:'res', debuff:'debuff', self:'self', pct:'pct', energy:'energy', draw:'draw', gold:'gold'};
 const PW_FLEX = {dmg:'dmg', block:'blk', poison:'pois', burn:'burn', ice:'ice'};
 const pwName = (key, id) => (PWK[key] && PWK[key].vals[id] && PWK[key].vals[id][3]) || `pw_${key}_${id}`;
 function pwReg(kind, name){
@@ -92,11 +92,12 @@ const PW_WHITE = {
   sw_crackleshot:[/Add $/], sw_sparkscreen:[/Add $/], sw_supercharge:[/Add $/], sw_quickening:[/Add $/], sw_splittingarrow:[/Add $/],
   ko_again:[/repeats $/], ko_jab:[/repeats $/], ko_triple:[/repeats $/],
   de_piercinground:[/Detonate $/], de_blastarrow:[/Detonate $/], gemdealer:[/Create $/],
+  thornsjudg:[/[Cc]onsume $/], gshieldstrike:[/[Cc]onsume $/], reservoir:[/by $/], sgrefrain:[/with $/], sgheadphones:[/healing $/],
   payday:[/Steal $/], thiefpayday:[/Draw $/, /every $/], dirtymoney:[/lose $/], millionaire:[/Gold: $/]};
 function pwWhite(key, html){
   const R = PW_WHITE[key]; if(!R) return html; html = String(html);
   return html.replace(/<b(?: class="up")?>([^<]*)<\/b>/g, (m, v, off) => {
-    if(!/^[+\d–-][\d–+-]*$/.test(v)) return m;
+    if(!/^[+\d–-][\d–+%-]*$/.test(v)) return m;
     const pre = html.slice(0, off).replace(/<[^>]*>/g, '').slice(-14);
     return R.some(r => r.test(pre)) ? v : m; }); }
 { const _cdP = cardDesc; cardDesc = function(c){
@@ -129,8 +130,8 @@ pwDef('heartvenom', 'heartVenom', {self:['self', 1, 1], thr:['fix', 10, 8], ener
   'Poisoning an enemy poisons you by {self}. At {thr} self-inflicted Poison: use it up, gain {energy} Energy, draw {draw}.');
 pwDef('selfmutation', 'toxmut', {dmg:['dmg', 2, 3], thr:['fix', 10, 8, 'mutThr']},
   'When Poison is applied to you: +{dmg} damage per hit. {thr} self-inflicted Poison: double damage.', {nSlot:'dmg'});
-pwDef('avatarel', 'avatarEl', {burn:['burn', 2, 3], ice:['ice', 2, 3], every:['fix', 3, 2]},
-  'Fire cards apply {burn} more Burn, Ice cards {ice} more Ice, and every {~every} Lightning card gains +{#1} hit.', {words:{every:{3:'3rd', 2:'2nd'}}});
+pwDef('avatarel', 'avatarEl', {burn:['burn', 2, 3], ice:['ice', 2, 3], every:['fix', 3, 2], hit:['cnt', 1, 1]},
+  'Fire cards apply {burn} more Burn, Ice cards {ice} more Ice, and every {~every} Lightning card gains +{hit} hit{S:hit}.', {words:{every:{3:'3rd', 2:'2nd'}}});
 pwDef('avatarguard', 'guardAvatar', {turns:['dur', 1, 2], more:['pct', 50, 75], thorn:['buff', 5, 8], heal:['heal', 5, 8]},
   'Taunts last {turns} turn{S:turns} longer. Gain {more} more Block. Whenever an ally takes damage, gain {thorn} Thorns. When hit, heal {heal} HP.');
 pwDef('unbreakfaith', 'unbreak', {block:['block', 15, 20], thorn:['buff', 10, 15]},
@@ -168,3 +169,30 @@ pwDefSummon('summonassassin', {atk:['dmg', 10, 13]});
 pwDefSummon('summonleviathan', {atk:['dmg', 14, 18]});
 pwDefSummon('summonexploder', {atk:['dmg', 24, 30]});
 pwDefSummon('summonsleeper', {atk:['dmg', 10, 13]});
+
+/* ---------- Prozent-Umrechnungen an Gems koppeln (12.12., Nutzerentscheid) ----------
+   Schaden-Umrechnungen (Thorns/Back Attack/Frozen in Schaden): Art dmg, wachsen mit Blood Pact/Opener/Gamble (nicht mit dem flachen Value-Gem: GMV_PER).
+   Poison-Umrechnung (Extract): Art debuff, wachsen zusaetzlich mit Malice/Equilibrium. Servant-Bonus (Command: Devour): Art buff, wachsen zusaetzlich mit Bolster/Equilibrium.
+   Shared Slumber: Kopieranteil als Datenwert ax.dwCopy (Art pct, max 100). Keine Kappung bei den Umrechnungen (Multiplikatoren ueber 100 %). */
+{ const add = (k, L) => { for(const f of L) if(!GMV_NAMES[k].includes(f)) GMV_NAMES[k].push(f); };
+  add('dmg', ['thornsDmgPct', 'window', 'shatter']); add('debuff', ['extract', 'extractAll']); add('buff', ['devour']); add('pct', ['dwCopy']);
+  for(const f of ['thornsDmgPct', 'window', 'shatter']) GMV_PER.add(f);
+  if(CARDS.sharedslumber) CARDS.sharedslumber.ax = {...(CARDS.sharedslumber.ax || {}), dwCopy:75};
+  try { FOIL_FIELDS.ax.push('dwCopy'); FOIL_PCT.add('dwCopy'); } catch(e){}
+  /* Bonus-Zahlen am Kartenende (Nutzerentscheid 12.12.): bestehende Felder den Arten zuordnen */
+  add('dmg', ['efuse', 'escal']); for(const f of ['efuse', 'escal']) GMV_PER.add(f);
+  add('debuff', ['prism', 'wolfWeak']); add('buff', ['fuse']); add('energy', ['kindleE']);
+  if(!GMV_NAMES.cnt){ GMV_NAMES.cnt = []; GMV_TOP.cnt = []; GMV_ORDER.push('cnt'); GMV_NAME.cnt = 'hit counts'; }
+  add('cnt', ['lnHits', 'whHits', 'dmzSBn']); add('block', ['sgBackup']);
+  add('draw', ['dupDraw', 'sapDraw', 'purgeD']); add('energy', ['purgeE']); add('dmg', ['d7P']); GMV_PER.add('d7P');
+  for(const [k, o] of [['sggoat', {dupDraw:2}], ['silentapproach', {sapDraw:2}], ['betweenworlds', {purgeE:1, purgeD:1}], ['dreamermustdie', {d7P:50}]]) if(CARDS[k]) CARDS[k].ax = {...(CARDS[k].ax || {}), ...o};
+  try { FOIL_FIELDS.ax.push('dupDraw', 'sapDraw', 'purgeD', 'purgeE'); } catch(e){}
+  GMV_C = null; try { gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); } }
+
+/* Verschachtelte Bonuswerte (Opfer, Traum-Verbrauch, Nightmare-Bonus, Kill-Bonus ...): Blood Pact, Opener und Gamble laufen ueber gmvMap, dort mitnehmen */
+const GMV_NESTED = [['collapse', 'per', 'dmg'], ['eatAll', 'per', 'dmg'], ['eatAll', 'heal', 'heal'], ['followIf7', 'dmg', 'dmg'], ['nmBonus', 'draw', 'draw'], ['nmBonus', 'energy', 'energy'],
+  ['sacrifice', 'depth', 'res'], ['sacrifice', 'draw', 'draw'], ['sacrifice', 'blockAll', 'block'], ['cond', 'draw', 'draw'], ['cond', 'energy', 'energy'], ['killBonus', 'energy', 'energy'], ['killBonus', 'sanity', 'res']];
+{ const _gmN = gmvMap; gmvMap = function(s, kinds, fn){ const hit = _gmN.apply(this, arguments);
+    for(const [o, f, k] of GMV_NESTED){ if(!kinds.includes(k) || !s[o] || !(s[o][f] > 0)) continue;
+      s[o] = {...s[o], [f]:gmvCap(k, s[o][f], fn(s[o][f], k))}; if(!hit.includes(k)) hit.push(k); }
+    return hit; }; }
