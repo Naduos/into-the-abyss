@@ -28,6 +28,1422 @@
   "Diss Rapper",
   "Pop Idol"
  ],
+ "blocks": {
+  "Knockout Champion": {
+   "passiveName": "Counter Punch",
+   "passive": "Every hit he takes gives 1 Fury (Poison/Burn/Bleed ticks count as one hit each). With 10 Fury at the start or end of his turn, his Counter Punch fires: 10 damage + 10% of his Max HP (the upgrade depends on his fighting style: offensive +5% of the target's Max HP, defensive +5 damage per Guard), against the enemy with the most HP, and heals him for 10% of the damage dealt to HP. All Fury is used up. At 15 Fury: an extra punch for 60% damage, at 20 Fury: 120%.\nThe Counter Punch card sits in his deck as an extra card: it is never drawn, cannot be removed and does not count for the deck size – socket gems into it! It can only be upgraded once a fighting style is chosen.\nBlock from other heroes: −50%. Starts with 60 Max HP; every punch hit on the main target (extra hits, repeats, bonus punch) gives +1 Max HP permanently, max +3 per fight.",
+   "starter": [
+    {
+     "key": "ironjaw",
+     "n": 1,
+     "name": "Iron Jaw",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Gain 2 Guard."
+    },
+    {
+     "key": "grit",
+     "n": 1,
+     "name": "Grit Teeth",
+     "cost": 0,
+     "type": "Skill",
+     "text": "Gain 1 Guard."
+    },
+    {
+     "key": "provoke",
+     "n": 2,
+     "name": "Provoke",
+     "cost": 2,
+     "type": "Skill",
+     "text": "Taunt.\nGain 2 Guard."
+    },
+    {
+     "key": "mouthguard",
+     "n": 2,
+     "name": "Mouthguard",
+     "cost": 2,
+     "type": "Skill",
+     "text": "Heal 5 HP.\nGain 2 Guard."
+    },
+    {
+     "key": "ko_gloves",
+     "n": 1,
+     "name": "New Boxing-Gloves",
+     "cost": 3,
+     "type": "Skill",
+     "text": "Choose: gain 2 Might or gain 3 Guard."
+    },
+    {
+     "key": "ko_standing",
+     "n": 1,
+     "name": "Standing Strong",
+     "cost": 2,
+     "type": "Skill",
+     "text": "Gain 1 Guard.\nYou lose no Guard stacks for 2 turns."
+    },
+    {
+     "key": "ko_again",
+     "n": 1,
+     "name": "Again",
+     "cost": 3,
+     "type": "Skill",
+     "text": "Gain 2 Might. Next Counter Punch repeats 1 more time (original damage)."
+    },
+    {
+     "key": "handwraps",
+     "n": 1,
+     "name": "Hand Wraps",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Gain 1 Might.\nDraw 1 card."
+    },
+    {
+     "key": "ko_entrance",
+     "n": 1,
+     "name": "Ring Entrance",
+     "cost": 0,
+     "type": "Skill",
+     "text": "Initiate. Draw 1 card. Choose your fighting style for the rest of the run. Banish."
+    },
+    {
+     "key": "knockout",
+     "n": 1,
+     "name": "Counter Punch",
+     "cost": 0,
+     "type": "Attack",
+     "text": "At 10 Fury: 10 damage + 10% of your Max HP to the highest-HP enemy. +1 Max HP per hit."
+    }
+   ]
+  },
+  "Drunk Kung Fu Master": {
+   "passiveName": "Tipsy Flurry",
+   "passive": "All her attacks hit random enemies.",
+   "starter": [
+    {
+     "key": "drunkenfist",
+     "n": 1,
+     "name": "Drunken Fist",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 2 damage 3 times.\nDefensive."
+    },
+    {
+     "key": "dmoopsie",
+     "n": 1,
+     "name": "Oopsie Doopsie",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 6 damage.\nDefensive."
+    },
+    {
+     "key": "hiccupburst",
+     "n": 1,
+     "name": "Hiccup Burst",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 2 damage 2–4 times.\nOffensive."
+    },
+    {
+     "key": "chaser",
+     "n": 1,
+     "name": "Chaser",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Heal 4 HP.\nDraw 1 card."
+    },
+    {
+     "key": "sturdybody",
+     "n": 1,
+     "name": "Sturdy Body",
+     "cost": 2,
+     "type": "Block",
+     "text": "Gain 10 Block."
+    },
+    {
+     "key": "ironjaw",
+     "n": 1,
+     "name": "Iron Jaw",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Gain 2 Guard."
+    },
+    {
+     "key": "grit",
+     "n": 1,
+     "name": "Grit Teeth",
+     "cost": 0,
+     "type": "Skill",
+     "text": "Gain 1 Guard."
+    },
+    {
+     "key": "provoke",
+     "n": 1,
+     "name": "Provoke",
+     "cost": 2,
+     "type": "Skill",
+     "text": "Taunt.\nGain 2 Guard."
+    },
+    {
+     "key": "dmx_sober",
+     "n": 1,
+     "name": "Sobering Slap",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 1 damage 3 times. Apply 1 Poison per hit. Then heal 1 HP per 2 Poison and Burn on ALL enemies (max 6)."
+    },
+    {
+     "key": "dmx_rinse",
+     "n": 1,
+     "name": "Firewater Rinse",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 1 damage 3 times. Apply 1 Burn per hit.\nEvery hit on an enemy that already has Poison or Burn: remove 1 of your debuffs."
+    }
+   ]
+  },
+  "Street Fighter at Night": {
+   "passiveName": "Collect the Debt",
+   "passive": "Every hit puts Deserves a Beating on the target. When an ally attacks it, the whole stack is cashed in: +1 damage per stack, all heroes get 50% of it as Block – and he gets that many Payback stacks: +1 damage on every hit in his next turn. His finishers spend all Payback for big damage.",
+   "starter": [
+    {
+     "key": "sfg_shakedown",
+     "n": 1,
+     "name": "Shakedown",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 5 damage. Gain 1 Protection Money per Deserves a Beating on the target."
+    },
+    {
+     "key": "slipaway",
+     "n": 1,
+     "name": "Slip Away",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    },
+    {
+     "key": "sturdybody",
+     "n": 1,
+     "name": "Sturdy Body",
+     "cost": 2,
+     "type": "Block",
+     "text": "Gain 10 Block."
+    },
+    {
+     "key": "brassknucks",
+     "n": 3,
+     "name": "Brass Knuckles",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 3 damage twice."
+    },
+    {
+     "key": "suckerpunch",
+     "n": 1,
+     "name": "Sucker Punch",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage.\nCashes in Deserves a Beating."
+    },
+    {
+     "key": "planahead",
+     "n": 1,
+     "name": "Planning Ahead",
+     "cost": 2,
+     "type": "Skill",
+     "text": "At the start of the next round: heal 10."
+    },
+    {
+     "key": "loosentie",
+     "n": 1,
+     "name": "Loosen the Tie",
+     "cost": 0,
+     "type": "Skill",
+     "text": "Draw 1 card."
+    },
+    {
+     "key": "provoke",
+     "n": 1,
+     "name": "Provoke",
+     "cost": 2,
+     "type": "Skill",
+     "text": "Taunt.\nGain 2 Guard."
+    }
+   ]
+  },
+  "Thornwarden": {
+   "passiveName": "Holy Retribution",
+   "passive": "Whenever the Thornwarden plays a non-Attack card, he gains 1 Block and 2 Thorns until his next turn.",
+   "starter": [
+    {
+     "key": "pholystrike",
+     "n": 2,
+     "name": "Holy Strike",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 7 damage."
+    },
+    {
+     "key": "playonhands",
+     "n": 1,
+     "name": "Lay on Hands",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Heal 6 HP."
+    },
+    {
+     "key": "shieldfaith",
+     "n": 2,
+     "name": "Shield of Faith",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 8 Block."
+    },
+    {
+     "key": "smite",
+     "n": 1,
+     "name": "Smite",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage.\nIf the enemy has a debuff: +4 damage."
+    },
+    {
+     "key": "blessedarmor",
+     "n": 1,
+     "name": "Blessed Armor",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block.\nGain 3 Thorns."
+    },
+    {
+     "key": "protectweak",
+     "n": 1,
+     "name": "Protect the Weak",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 7 Block."
+    },
+    {
+     "key": "retribution",
+     "n": 1,
+     "name": "Retribution",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Gain 5 Thorns."
+    },
+    {
+     "key": "tauntpresence",
+     "n": 1,
+     "name": "Taunting Presence",
+     "cost": 2,
+     "type": "Skill",
+     "text": "Taunt all enemies for 1 turn.\nGain 5 Block."
+    }
+   ]
+  },
+  "Barbarian": {
+   "passiveName": "Bloodied Fury",
+   "passive": "Below 75% HP: +2 damage on all Attacks.\nBelow 50% HP: +4 more.\nBelow 25% HP: all his Attacks Crit.\nThe bonuses stack.",
+   "starter": [
+    {
+     "key": "axecleave",
+     "n": 3,
+     "name": "Axe Cleave",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Front Attack.\nDeal 9 damage."
+    },
+    {
+     "key": "recklessswing",
+     "n": 1,
+     "name": "Reckless Swing",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Front Attack.\nLose 4 HP.\nDeal 14 damage."
+    },
+    {
+     "key": "deepwound",
+     "n": 1,
+     "name": "Deep Wound",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Front Attack.\nDeal 7 damage.\nApply 4 Bleed."
+    },
+    {
+     "key": "bloodrush",
+     "n": 1,
+     "name": "Blood Rush",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Lose 5 HP.\nGain 1 Energy."
+    },
+    {
+     "key": "savageroar",
+     "n": 1,
+     "name": "Savage Roar",
+     "cost": 1,
+     "type": "Skill",
+     "text": "War Cry. ALL enemies deal 2 less damage on their next attack. Your next Attack gains +3 damage."
+    },
+    {
+     "key": "bloodfeast",
+     "n": 1,
+     "name": "Blood Feast",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Heal 5 HP.\nBelow 50% HP: heal 8 instead."
+    },
+    {
+     "key": "braceyourself",
+     "n": 2,
+     "name": "Brace Yourself",
+     "cost": 2,
+     "type": "Block",
+     "text": "Gain 10 Block."
+    }
+   ]
+  },
+  "Gladiator": {
+   "passiveName": "Counterstrike",
+   "passive": "At the end of each round, 50% of his unused Block turns into bonus damage for his first Attack of the next turn (added once, to its first hit).",
+   "starter": [
+    {
+     "key": "gcounterattack",
+     "n": 3,
+     "name": "Counterattack",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 10 damage.\nIf you have Block: +8 damage."
+    },
+    {
+     "key": "gshieldup",
+     "n": 3,
+     "name": "Shield Up",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 9 Block."
+    },
+    {
+     "key": "gquickjab",
+     "n": 1,
+     "name": "Trident Jab",
+     "cost": 0,
+     "type": "Attack",
+     "text": "Deal 4 damage.\nIf you have Block: +3 damage."
+    },
+    {
+     "key": "gdefstance",
+     "n": 1,
+     "name": "Defensive Stance",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 10 Block.\nYour next Attack gains +3 damage."
+    },
+    {
+     "key": "gshieldbash",
+     "n": 1,
+     "name": "Shield Slam",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage.\nIf you have at least 8 Block: +6 damage and gain 3 Block."
+    },
+    {
+     "key": "gcrowdfav",
+     "n": 1,
+     "name": "Crowd Favorite",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Your next Attack gains +4 damage.\nIf it kills an enemy: gain 8 Gold."
+    }
+   ]
+  },
+  "Thief": {
+   "passiveName": "Greed",
+   "passive": "The Thief deals +1 damage per hit for every 50 Gold he owns (max +10 at 500 Gold).",
+   "starter": [
+    {
+     "key": "stab",
+     "n": 1,
+     "name": "Stab",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 10 damage."
+    },
+    {
+     "key": "pickpocket",
+     "n": 1,
+     "name": "Pickpocket",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 3 damage.\nSteal 4 Gold."
+    },
+    {
+     "key": "precision",
+     "n": 1,
+     "name": "Precision",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 8 damage.\nAssassinate."
+    },
+    {
+     "key": "tcheapshot",
+     "n": 1,
+     "name": "Gilded Jab",
+     "cost": 0,
+     "type": "Attack",
+     "text": "Deal 3 damage.\nIf you have 100+ Gold: 3 more damage.\nIf you have 300+ Gold: 6 more damage instead."
+    },
+    {
+     "key": "th2_knucklebones",
+     "n": 1,
+     "name": "Knucklebones",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 2 damage. Roll: add the roll to the damage.\nJackpot: gain 5 Gold."
+    },
+    {
+     "key": "evade",
+     "n": 1,
+     "name": "Evade",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block."
+    },
+    {
+     "key": "duckroll",
+     "n": 1,
+     "name": "Duck and Roll",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block.\nIf you have 100+ Gold: 2 more Block.\nIf you have 300+ Gold: 4 more Block instead."
+    },
+    {
+     "key": "th2_luckydodge",
+     "n": 1,
+     "name": "Lucky Dodge",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 3 Block. Roll: add the roll to the Block.\nJackpot: draw 1 card."
+    },
+    {
+     "key": "cointoss",
+     "n": 1,
+     "name": "Coin Toss",
+     "cost": 0,
+     "type": "Skill",
+     "text": "Draw 1 card.\nGain 3 Gold."
+    },
+    {
+     "key": "th2_rabbitsfoot",
+     "n": 1,
+     "name": "Rabbit's Foot",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Draw 1 card.\nGain 2 Luck."
+    }
+   ]
+  },
+  "Nightblade": {
+   "passiveName": "Shadow Kill",
+   "passive": "When the Nightblade kills an enemy, he becomes Invisible.",
+   "starter": [
+    {
+     "key": "stab",
+     "n": 2,
+     "name": "Stab",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 10 damage."
+    },
+    {
+     "key": "nightblade",
+     "n": 1,
+     "name": "Night Blade",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 7 damage.\nAssassinate."
+    },
+    {
+     "key": "quickexec",
+     "n": 1,
+     "name": "Quick Execution",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Back Attack.\nDeal 7 damage."
+    },
+    {
+     "key": "throatslit",
+     "n": 1,
+     "name": "Throat Slit",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 7 damage. Apply 2 Bleed.\nIf you are Invisible: 6 more damage."
+    },
+    {
+     "key": "sq_main",
+     "n": 1,
+     "name": "Main-hand Cut",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Back Attack.\nDeal 6 damage.\nCombo (Skill): draw 1 card."
+    },
+    {
+     "key": "sq_feint",
+     "n": 1,
+     "name": "Combo: Feint and Stab",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block.\nFollow up: Off-hand Stab."
+    },
+    {
+     "key": "sq_cross",
+     "n": 1,
+     "name": "Cross Guard",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block.\nCombo (Back Attack): Follow up: Off-hand Stab."
+    },
+    {
+     "key": "shadowstep",
+     "n": 1,
+     "name": "Shadow Step",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Become Invisible.\nDraw 1 card."
+    },
+    {
+     "key": "fade",
+     "n": 1,
+     "name": "Fade",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Become Invisible.\nYour next attack costs 1 less."
+    }
+   ]
+  },
+  "Plaguedoctor": {
+   "passiveName": "Contagion",
+   "passive": "When a poisoned enemy dies, its Poison spreads to the nearest enemy. Poison on the Plaguedoctor deals only 50% damage.",
+   "starter": [
+    {
+     "key": "stab",
+     "n": 2,
+     "name": "Stab",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 10 damage."
+    },
+    {
+     "key": "taintneedle",
+     "n": 2,
+     "name": "Tainted Needle",
+     "cost": 0,
+     "type": "Attack",
+     "text": "Deal 1 damage.\nApply 3 Poison."
+    },
+    {
+     "key": "toxiccut",
+     "n": 1,
+     "name": "Toxic Cut",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 4 damage.\nIf the target is Poisoned: apply 2 Poison."
+    },
+    {
+     "key": "db2_plaguebite",
+     "n": 1,
+     "name": "Plague Bite",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 5 damage.\nApply 4 Virulence."
+    },
+    {
+     "key": "evade",
+     "n": 1,
+     "name": "Evade",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block."
+    },
+    {
+     "key": "db2_poxcloak",
+     "n": 1,
+     "name": "Pox Cloak",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block.\nApply 3 Virulence to a random enemy."
+    },
+    {
+     "key": "toxicmist",
+     "n": 1,
+     "name": "Toxic Mist",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Apply 2 Poison to ALL enemies."
+    },
+    {
+     "key": "db2_incubate",
+     "n": 1,
+     "name": "Incubate",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Apply 9 Virulence."
+    }
+   ]
+  },
+  "Deadeye": {
+   "passiveName": "Dead Center",
+   "passive": "The Deadeye's Crit cards Crit against enemies with 20 or more Marks. His Cover shots and Traps with Crit follow the same rule.\nMomentum (all Archers): +1 whenever you play a different card type than your previous card (Attack → Skill → Block …). Max 10, lasts the whole fight; finishers and “Spend Momentum” effects use it.",
+   "starter": [
+    {
+     "key": "ar_loosearrow",
+     "n": 2,
+     "name": "Loose Arrow",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage."
+    },
+    {
+     "key": "de_tagshot",
+     "n": 1,
+     "name": "Tag Shot",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 5 damage.\nApply 10 Mark."
+    },
+    {
+     "key": "de_steadyshot",
+     "n": 1,
+     "name": "Steady Shot",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 5 damage.\nCrit."
+    },
+    {
+     "key": "de_finishing",
+     "n": 1,
+     "name": "Finishing Shot",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 4 damage. Crit. Spend all Momentum: +2 damage per Momentum."
+    },
+    {
+     "key": "de_spotglass",
+     "n": 1,
+     "name": "Spotter's Glass",
+     "cost": 0,
+     "type": "Skill",
+     "text": "Apply 5 Mark.\nDraw 1 card."
+    },
+    {
+     "key": "de_overwatch",
+     "n": 1,
+     "name": "Overwatch",
+     "cost": 1,
+     "type": "Skill",
+     "text": "The hero gains 9 Cover."
+    },
+    {
+     "key": "de_lightfeet",
+     "n": 1,
+     "name": "Light Feet",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block.\nGain 1 Momentum."
+    },
+    {
+     "key": "ar_crouch",
+     "n": 2,
+     "name": "Hunter's Crouch",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    }
+   ]
+  },
+  "Stormweaver": {
+   "passiveName": "Chain Lightning",
+   "passive": "Every 3rd card the Stormweaver plays in a turn adds a Spark Arrow to his hand (Spark Arrows don't count). If his hand is full, it appears as soon as there is room.\nMomentum (all Archers): +1 whenever you play a different card type than your previous card (Attack → Skill → Block …). Max 10, lasts the whole fight; finishers and “Spend Momentum” effects use it.",
+   "starter": [
+    {
+     "key": "sw_crackleshot",
+     "n": 2,
+     "name": "Crackle Shot",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 3 damage.\nAdd 1 Spark Arrow to your hand."
+    },
+    {
+     "key": "sw_chainvolley",
+     "n": 1,
+     "name": "Chain Volley",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 2 damage 3 times.\nIf you played a Spark Arrow this turn: hit 1 more time."
+    },
+    {
+     "key": "sw_galeshot",
+     "n": 1,
+     "name": "Gale Shot",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 5 damage.\nSpend 2 Momentum: add 1 Spark Arrow to your hand."
+    },
+    {
+     "key": "sw_gust",
+     "n": 1,
+     "name": "Gust",
+     "cost": 0,
+     "type": "Skill",
+     "text": "Draw 1 card."
+    },
+    {
+     "key": "sw_gatheringclouds",
+     "n": 1,
+     "name": "Gathering Clouds",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Gain 1 Momentum.\nGain 3 Thundercloud."
+    },
+    {
+     "key": "sw_sparkscreen",
+     "n": 1,
+     "name": "Spark Screen",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block.\nAdd 1 Spark Arrow to your hand."
+    },
+    {
+     "key": "sw_rainshield",
+     "n": 1,
+     "name": "Rain Shield",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block.\nYou gain 2 Thundercloud."
+    },
+    {
+     "key": "ar_crouch",
+     "n": 2,
+     "name": "Hunter's Crouch",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    }
+   ]
+  },
+  "Rift Architect": {
+   "passiveName": "Runecraft",
+   "passive": "Every card in the Rift Architect's deck has a Rune slot. Rune Forge starts every fight in his hand and forges a Rune: choose 1 of 3. Runes change what a card does.\nMomentum (all Archers): +1 whenever you play a different card type than your previous card (Attack → Skill → Block …). Max 10, lasts the whole fight; finishers and “Spend Momentum” effects use it.",
+   "starter": [
+    {
+     "key": "ar_loosearrow",
+     "n": 1,
+     "name": "Loose Arrow",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage."
+    },
+    {
+     "key": "ra_riftshot",
+     "n": 2,
+     "name": "Rift Shot",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 7 damage.\nGain 2 Momentum."
+    },
+    {
+     "key": "ra_shardvolley",
+     "n": 1,
+     "name": "Shard Volley",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Area Attack.\nDeal 4 damage.\nGain 1 Momentum."
+    },
+    {
+     "key": "ra_shardfall",
+     "n": 1,
+     "name": "Shardfall",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 7 damage.\nSpend 3 Momentum: ALL heroes gain 4 Block."
+    },
+    {
+     "key": "ar_crouch",
+     "n": 1,
+     "name": "Hunter's Crouch",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    },
+    {
+     "key": "ra_crystalward",
+     "n": 1,
+     "name": "Crystal Ward",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block.\nRelay."
+    },
+    {
+     "key": "ra_waystone",
+     "n": 1,
+     "name": "Waystone",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block.\nThe hero gains 2 Portal."
+    },
+    {
+     "key": "ra_measure",
+     "n": 1,
+     "name": "Measure Twice",
+     "cost": 0,
+     "type": "Skill",
+     "text": "Draw 1 card.\nRelay."
+    },
+    {
+     "key": "ra_runeforge",
+     "n": 1,
+     "name": "Rune Forge",
+     "cost": 0,
+     "type": "Skill",
+     "text": "Initiate.\nForge a Rune: choose 1 of 3.\nVanish"
+    }
+   ]
+  },
+  "Elemental Mage": {
+   "passiveName": "Elemental Instability",
+   "passive": "If you play cards of all 3 elements (Fire, Ice, Lightning) in one turn, your next elemental card this turn is played twice. Once per turn.",
+   "starter": [
+    {
+     "key": "arcanepulse",
+     "n": 1,
+     "name": "Arcane Pulse",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage."
+    },
+    {
+     "key": "manabarrier",
+     "n": 1,
+     "name": "Mana Barrier",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    },
+    {
+     "key": "efrostarmor",
+     "n": 1,
+     "name": "Frost Armor",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block. The next enemy that hits the target gets 2 Ice."
+    },
+    {
+     "key": "sparkinit",
+     "n": 1,
+     "name": "Spark Initiate",
+     "cost": 0,
+     "type": "Attack",
+     "text": "Initiate.\nDeal 4–6 damage."
+    },
+    {
+     "key": "embershot",
+     "n": 2,
+     "name": "Ember Shot",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage.\nApply 2 Burn."
+    },
+    {
+     "key": "frostneedle",
+     "n": 2,
+     "name": "Frost Needle",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 4 damage.\nApply 2 Ice."
+    },
+    {
+     "key": "efirearmor",
+     "n": 1,
+     "name": "Fire Armor",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block. The next enemy that hits the target gets 3 Burn."
+    },
+    {
+     "key": "estaticarmor",
+     "n": 1,
+     "name": "Static Armor",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block. The next enemy that hits the target takes 4–7 damage."
+    }
+   ]
+  },
+  "Druid": {
+   "passiveName": "Spirits of the Wild",
+   "passive": "Each fight starts with a random Spirit: Wolf (+5 damage against Weak enemies), Bear (every hero ignores the first 3 damage from enemies each round), Deer (+4 heal on heroes below 50% HP), Raven (Skills: 33% to draw 1, once per round) or Spider (each attack hit applies 1 Poison). At the start of each round and whenever you change your Spirit you get its free Spirit Card (Vanish).",
+   "starter": [
+    {
+     "key": "arcanepulse",
+     "n": 1,
+     "name": "Arcane Pulse",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage."
+    },
+    {
+     "key": "manabarrier",
+     "n": 1,
+     "name": "Mana Barrier",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    },
+    {
+     "key": "naturestouch",
+     "n": 2,
+     "name": "Nature's Touch",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Heal 5 HP."
+    }
+   ]
+  },
+  "Celestial Mage": {
+   "passiveName": "Wrath of the Fractured Halo",
+   "passive": "When you trigger 3 healing effects in one turn, you enter Wrath for the rest of the turn: your cards hit the enemies with their inverted effect: heals deal damage, cleansing removes buffs, protection becomes a curse. Block stays the same. Deals +50% damage while in Wrath (not percentage heals). Heal over time counts once per hero each turn.",
+   "starter": [
+    {
+     "key": "holyspark",
+     "n": 2,
+     "name": "Holy Spark",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage."
+    },
+    {
+     "key": "manabarrier",
+     "n": 2,
+     "name": "Mana Barrier",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    },
+    {
+     "key": "celmend",
+     "n": 2,
+     "name": "Celestial Mend",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Retain.\nHeal 6 HP."
+    },
+    {
+     "key": "starlit",
+     "n": 1,
+     "name": "Starlit Renewal",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Retain. Heal 3 HP. Heal 3 HP again at the start of your next 2 turns."
+    },
+    {
+     "key": "astralremedy",
+     "n": 1,
+     "name": "Astral Remedy",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Remove 1 debuff from the target."
+    },
+    {
+     "key": "sacredflame",
+     "n": 1,
+     "name": "Sacred Flame",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 5 damage.\nDeals additional damage in Wrath."
+    },
+    {
+     "key": "guidinglight",
+     "n": 1,
+     "name": "Guiding Light",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Draw 1 card.\nIf you already healed a hero this turn: draw 1 more."
+    }
+   ]
+  },
+  "Cthulhu's Acolyte": {
+   "passiveName": "Eldritch Vigor",
+   "passive": "+1 damage per hit for every 20 Corruption. Whenever he transforms (0 → 10 → 25 → 50 → 100 Corruption, or back), he draws 1 card.\nCorruption: permanent for the whole run (max 100). Sanity: each turn he loses 1 Sanity per 10 Corruption. At 0 he gets Corrupted Mind: he loses his turn and ALL his Energy, then Sanity refills. At 100 Corruption, every further Corruption he gains costs 1 Sanity.",
+   "starter": [
+    {
+     "key": "corruptstrike",
+     "n": 2,
+     "name": "Corrupted Strike",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 6 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: +2 damage"
+    },
+    {
+     "key": "eldritchbite",
+     "n": 1,
+     "name": "Eldritch Bite",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 10 damage."
+    },
+    {
+     "key": "ac2_drone",
+     "n": 1,
+     "name": "Droning Chant",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 5 damage. +1 Corruption\nWhisper: deal 4 damage to a random enemy."
+    },
+    {
+     "key": "ac2_festering",
+     "n": 1,
+     "name": "Festering Thought",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 4 damage.\nWhisper: this card gains +6 damage."
+    },
+    {
+     "key": "tentacleguard",
+     "n": 2,
+     "name": "Tentacle Guard",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block. +1 Corruption\n10: +2 Block, 25: +2 Block, 50: heal 4, 100: becomes an Attack"
+    },
+    {
+     "key": "ac2_mutterward",
+     "n": 1,
+     "name": "Muttering Ward",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block.\nWhisper: the hero with the least Block gains 4 Block."
+    },
+    {
+     "key": "abyssalward",
+     "n": 1,
+     "name": "Abyssal Ward",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    },
+    {
+     "key": "clarity",
+     "n": 1,
+     "name": "Moment of Clarity",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Gain 4 Block.\nRestore 5 Sanity."
+    }
+   ]
+  },
+  "Cthulhu's Dreamweaver": {
+   "passiveName": "Lingering Dreams",
+   "passive": "Whenever ANY hero's attack hits an enemy that has Dream, it gains +1 Dream (once per card).\nDream: 4+ = deals 25% less damage; 7+ = takes 25% more damage; 10 = Nightmare: the Dream is consumed and it loses 20% of its max HP (bosses 10%), ignoring Block.",
+   "starter": [
+    {
+     "key": "realitybleeds",
+     "n": 1,
+     "name": "Reality Is Bleeding",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 8 damage.\nReality Distortion."
+    },
+    {
+     "key": "whispers",
+     "n": 1,
+     "name": "Whispers in the Dark",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Piercing Attack.\nDeal 5 damage.\nApply 2 Dream."
+    },
+    {
+     "key": "eldritchbite",
+     "n": 1,
+     "name": "Eldritch Bite",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 10 damage."
+    },
+    {
+     "key": "dw2_afterimage",
+     "n": 1,
+     "name": "Afterimage",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 3 damage.\nReverie."
+    },
+    {
+     "key": "pillowfort",
+     "n": 1,
+     "name": "Pillow Fort",
+     "cost": 2,
+     "type": "Block",
+     "text": "Gain 6 Block.\nApply 1 Dream to ALL enemies."
+    },
+    {
+     "key": "dw2_hazyshelter",
+     "n": 2,
+     "name": "Hazy Shelter",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 4 Block.\nReverie."
+    },
+    {
+     "key": "abyssalward",
+     "n": 1,
+     "name": "Abyssal Ward",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    },
+    {
+     "key": "dreamseed",
+     "n": 1,
+     "name": "Dream Seed",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Apply 2 Dream to ALL enemies."
+    },
+    {
+     "key": "dw2_dejavu",
+     "n": 1,
+     "name": "Déjà Vu",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Draw 1 card.\nReverie."
+    }
+   ]
+  },
+  "Cthulhu's Tidecaller": {
+   "passiveName": "Pressure of the Deep",
+   "passive": "Start every fight with 3 Depth. Gain 1 Depth at the start of each of your turns, and 1 Depth whenever an enemy dies.\nServants (max 5) act on their own and stay until the fight ends: Spawn (2 Depth); Healer (3); Guardian, Assassin, Exploder (4); Leviathan (8); The Sleeping One (10).\nDamage buffs on you (Strength, Star Power …) also boost every Servant hit by 50% of their value (rounded down).",
+   "starter": [
+    {
+     "key": "summonspawn",
+     "n": 2,
+     "name": "Drowned Spawn",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Summon Drowned Spawn (2 Depth): At the end of your turn: hits a random enemy for 7."
+    },
+    {
+     "key": "brineshield",
+     "n": 2,
+     "name": "Brine Shield",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block.\nGain 1 Depth."
+    },
+    {
+     "key": "undertow",
+     "n": 2,
+     "name": "Undertow",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 5 damage.\nGain 1 Depth.\n+2 damage per Servant."
+    },
+    {
+     "key": "fling",
+     "n": 1,
+     "name": "Fling",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Sacrifice a Servant of your choice and Fling it (200% of its attack)."
+    },
+    {
+     "key": "abyssalward",
+     "n": 2,
+     "name": "Abyssal Ward",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 6 Block."
+    },
+    {
+     "key": "eldritchbite",
+     "n": 1,
+     "name": "Eldritch Bite",
+     "cost": 2,
+     "type": "Attack",
+     "text": "Deal 10 damage."
+    }
+   ]
+  },
+  "Melody": {
+   "passiveName": "Melody",
+   "passive": "Her cards cost Cheer instead of Energy.\n+1 Cheer when an ally plays a card that costs 1+ Energy. Unused Cheer is lost at the end of the round.\nFewer than 3 allies: +3 Cheer per missing ally each round.\nEvery round: pick a Melody on the bar above her HP, and get Cue (0 Cheer): an ally gains 1 Energy.",
+   "starter": [
+    {
+     "key": "sghum",
+     "n": 3,
+     "name": "Hum",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Heal 4 HP."
+    },
+    {
+     "key": "sgsoftchord",
+     "n": 3,
+     "name": "Soft Chord",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block."
+    },
+    {
+     "key": "sgprelude",
+     "n": 1,
+     "name": "Prelude",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 3 Block.\nDraw 1 card."
+    },
+    {
+     "key": "sgcleansing",
+     "n": 1,
+     "name": "Cleansing Sound",
+     "cost": 2,
+     "type": "Skill",
+     "text": "Remove 1 debuff from the hero.\nDraw 1 card."
+    },
+    {
+     "key": "sgpeptalk",
+     "n": 1,
+     "name": "Pep Talk",
+     "cost": 2,
+     "type": "Skill",
+     "text": "The hero gains 1 Might."
+    },
+    {
+     "key": "sgwarmsound",
+     "n": 1,
+     "name": "Warm Sound",
+     "cost": 4,
+     "type": "Block",
+     "text": "ALL heroes gain 6 Block."
+    }
+   ]
+  },
+  "Diss Rapper": {
+   "passiveName": "Hype & Diss",
+   "passive": "Buff a hero: +1 Cheer. Debuff an enemy: +1 Boo.\n10 Cheer → Ovation: all heroes gain Block (30% of their missing HP), +50% damage this round and 1 Energy.\n10 Boo → Shutdown: all enemies get 3 Weak, lose their buffs until their next turn ends and are shuffled.\n5 Cheer + 5 Boo → Tumult: both are used up – each point lets a random ally hit a random enemy for 4.",
+   "starter": [
+    {
+     "key": "sgmiccheck",
+     "n": 3,
+     "name": "Mic Check",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 5 damage."
+    },
+    {
+     "key": "sgduck",
+     "n": 3,
+     "name": "Duck",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block."
+    },
+    {
+     "key": "sghook",
+     "n": 2,
+     "name": "Hook",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Hype: the hero gains 1 Might.\nDiss: apply 1 Weak."
+    },
+    {
+     "key": "sgpunchline",
+     "n": 1,
+     "name": "Punchline",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 4 damage. +2 damage for each different debuff on the target."
+    },
+    {
+     "key": "sgopeningbars",
+     "n": 1,
+     "name": "Opening Bars",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Hype: the hero gains 2 Guard.\nDiss: apply 2 Vulnerable."
+    }
+   ]
+  },
+  "Pop Idol": {
+   "passiveName": "Star Power",
+   "passive": "+1 Cheer per card she plays (max 3 per turn, 20 in total).\nEvery 4 Cheer: her attacks deal +1 damage per hit, and so do the attacks of every hero in the Spotlight.\nEvery unblocked hit she takes: −4 Cheer.\nThe Spotlight starts on the frontmost ally. Whenever an enemy hits the Spotlight hero: +1 Cheer.",
+   "starter": [
+    {
+     "key": "sgguestspot",
+     "n": 1,
+     "name": "Guest Spot",
+     "cost": 1,
+     "type": "Skill",
+     "text": "The hero joins the Spotlight for 1 round.\nGain 1 Cheer."
+    },
+    {
+     "key": "sghighnote",
+     "n": 2,
+     "name": "High Note",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 6 damage."
+    },
+    {
+     "key": "sgfanwall",
+     "n": 1,
+     "name": "Fan Wall",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 4 Block.\nIf the hero is in the Spotlight: +4 Block."
+    },
+    {
+     "key": "sgpose",
+     "n": 2,
+     "name": "Pose",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 5 Block."
+    },
+    {
+     "key": "sgwarmup",
+     "n": 1,
+     "name": "Warm-Up",
+     "cost": 1,
+     "type": "Skill",
+     "text": "Gain 2 Cheer.\nDraw 1 card."
+    },
+    {
+     "key": "sgcatchyhook",
+     "n": 1,
+     "name": "Catchy Hook",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Deal 4 damage.\nEncore 2."
+    },
+    {
+     "key": "sgglitter",
+     "n": 1,
+     "name": "Glitter Burst",
+     "cost": 1,
+     "type": "Attack",
+     "text": "Area Attack.\nDeal 3 damage."
+    },
+    {
+     "key": "sgdancestep",
+     "n": 1,
+     "name": "Dance Step",
+     "cost": 1,
+     "type": "Block",
+     "text": "Gain 4 Block.\nGain 1 Cheer."
+    }
+   ]
+  }
+ },
  "cards": {
   "chokehold": {
    "sheet": "Brawler – Allgemein",
@@ -24833,7 +26249,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Deal 3 damage. +2 damage for every other Attack you played this turn. Now: +2",
+     "text": "Deal 3 damage. +2 damage for every other Attack you played this turn.",
      "dmg": 3,
      "hits": 1,
      "block": "",
@@ -24842,7 +26258,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Deal 3 damage. +3 damage for every other Attack you played this turn. Now: +3",
+     "text": "Deal 3 damage. +3 damage for every other Attack you played this turn.",
      "dmg": 3,
      "hits": 1,
      "block": "",
@@ -24851,7 +26267,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Deal 5 damage. +3 damage for every other Attack you played this turn. Now: +3",
+     "text": "Deal 5 damage. +3 damage for every other Attack you played this turn.",
      "dmg": 5,
      "hits": 1,
      "block": "",
@@ -24860,7 +26276,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Deal 5 damage. +5 damage for every other Attack you played this turn. Now: +5",
+     "text": "Deal 5 damage. +5 damage for every other Attack you played this turn.",
      "dmg": 5,
      "hits": 1,
      "block": "",
@@ -24923,7 +26339,7 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Gain 4 Block. +2 Block for every card you played this turn. Now: +2",
+     "text": "Gain 4 Block.\n+2 Block for every card you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 4,
@@ -24932,7 +26348,7 @@
     },
     "U": {
      "cost": 1,
-     "text": "Gain 6 Block. +2 Block for every card you played this turn. Now: +2",
+     "text": "Gain 6 Block.\n+2 Block for every card you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -24941,7 +26357,7 @@
     },
     "F": {
      "cost": 1,
-     "text": "Gain 6 Block. +3 Block for every card you played this turn. Now: +3",
+     "text": "Gain 6 Block.\n+3 Block for every card you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 6,
@@ -24950,7 +26366,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Gain 9 Block. +3 Block for every card you played this turn. Now: +3",
+     "text": "Gain 9 Block.\n+3 Block for every card you played this turn.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -26003,7 +27419,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Gain 9 Block. +2 Block for every Spark Arrow in your hand. Now: +2",
+     "text": "Gain 9 Block.\n+2 Block for every Spark Arrow in your hand.",
      "dmg": "",
      "hits": "",
      "block": 9,
@@ -26012,7 +27428,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Gain 12 Block. +2 Block for every Spark Arrow in your hand. Now: +2",
+     "text": "Gain 12 Block.\n+2 Block for every Spark Arrow in your hand.",
      "dmg": "",
      "hits": "",
      "block": 12,
@@ -26021,7 +27437,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Gain 14 Block. +3 Block for every Spark Arrow in your hand. Now: +3",
+     "text": "Gain 14 Block.\n+3 Block for every Spark Arrow in your hand.",
      "dmg": "",
      "hits": "",
      "block": 14,
@@ -26030,7 +27446,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Gain 18 Block. +3 Block for every Spark Arrow in your hand. Now: +3",
+     "text": "Gain 18 Block.\n+3 Block for every Spark Arrow in your hand.",
      "dmg": "",
      "hits": "",
      "block": 18,
@@ -26633,7 +28049,7 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Deal 2 damage. Repeat once for every card you played this turn (max 12). Now: 1",
+     "text": "Deal 2 damage. Repeat once for every card you played this turn (max 12).",
      "dmg": 2,
      "hits": 1,
      "block": "",
@@ -26642,7 +28058,7 @@
     },
     "U": {
      "cost": 2,
-     "text": "Deal 3 damage. Repeat once for every card you played this turn (max 12). Now: 1",
+     "text": "Deal 3 damage. Repeat once for every card you played this turn (max 12).",
      "dmg": 3,
      "hits": 1,
      "block": "",
@@ -26651,7 +28067,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Deal 3 damage. Repeat once for every card you played this turn (max 12). Now: 1",
+     "text": "Deal 3 damage. Repeat once for every card you played this turn (max 12).",
      "dmg": 3,
      "hits": 1,
      "block": "",
@@ -26660,7 +28076,7 @@
     },
     "FU": {
      "cost": 2,
-     "text": "Deal 5 damage. Repeat once for every card you played this turn (max 12). Now: 1",
+     "text": "Deal 5 damage. Repeat once for every card you played this turn (max 12).",
      "dmg": 5,
      "hits": 1,
      "block": "",

@@ -12,6 +12,12 @@
       gibt eine Markdown-Liste der Aenderungen aus (Kosten, Werte, Text, Seltenheit, Name,
       neue Zeilen = neue Karten, geloeschte Zeilen).
 
+Auf jedem Subklassen-Blatt steht ganz oben ein Block mit dem Passiv (Name, Text; in Fassung 2 auch
+Passiv-Symbol und Avatar) und dem Startdeck (Anzahl, Karte, Kosten, Typ, Kurztext; in Fassung 2 die
+Startdeck-Karten als Bilder nebeneinander). "Allgemein"-Blaetter haben keinen Block (Ueberklassen
+haben kein Passiv). Der Vergleich meldet Aenderungen an Passivname/-text und Startdeck mit.
+Wegen des Blocks gibt es kein eingefrorenes Fenster (Autofilter nur auf der Kartentabelle).
+
 Ausgeschlossen: Fluch, Token/temporaere Karten, Soulbinder (gesperrt), Karten ohne Pool (noPool),
 vom Soulforger erzeugte Karten. Blattname = Subklassenname wie im Spiel; je Ueberklasse ein Blatt
 "<Ueberklasse> - Allgemein" (mit Gedankenstrich) fuer die allgemeinen Klassenkarten.
@@ -62,6 +68,30 @@ EXTRACT_JS = r"""
   h.hand.length = 0;
   return out;
 }
+"""
+INFO_JS = r"""
+([hid, spid]) => {
+  const sp = SPECS[hid].find(x => x.id === spid); const h = S.heroes[hid];
+  const starter = []; const idx = {};
+  for(const k of sp.starter){
+    if(idx[k] === undefined){ idx[k] = starter.length; starter.push({key:k, n:0}); } starter[idx[k]].n++; }
+  for(const e of starter){
+    const c = newCard(e.key); c.gems = []; h.hand.push(c);
+    try { const s = stats(c); e.name = cardName(c); e.cost = s.cost; e.html = cardDesc(c); e.type = CARDS[e.key].type; } catch(x){ e.err = String(x); }
+  }
+  h.hand.length = 0;
+  const art = (typeof SPEC_ART_BASE !== 'undefined' ? SPEC_ART_BASE : SPEC_ART)[spid === 'acolyte' ? 'acolyte_0' : spid] || SVG[HEROES[hid].key];
+  return {passiveName: sp.passiveName || '', passive: sp.passive || '', starter,
+          icon: svgUid(passiveIconOf(sp)), avatar: svgUid(art)};
+}
+"""
+SVG_JS = r"""
+([items]) => {
+  document.querySelectorAll('#cxs').forEach(x => x.remove());
+  const o = document.createElement('div'); o.id = 'cxs'; o.style.cssText = 'position:fixed;left:0;top:0;z-index:999999;display:flex;flex-direction:column;gap:6px;background:#000';
+  for(const [id, svg, hh] of items){ const w = document.createElement('div'); w.id = id; w.style.cssText = 'display:inline-block;background:#2a2538;padding:6px;width:max-content';
+    w.innerHTML = svg; const e = w.querySelector('svg'); if(e){ e.style.height = hh + 'px'; e.style.width = 'auto'; e.style.display = 'block'; } o.append(w); }
+  document.body.append(o); return true; }
 """
 IMG_JS = r"""
 ([items]) => {
@@ -134,10 +164,13 @@ async def read_game(game, out, want_images):
             gen = hid not in done; done.add(hid)
             cards = await pg.evaluate(EXTRACT_JS, [hid, sid, gen])
             cname = await pg.evaluate("HEROES['%s'].name" % hid)
-            res.append({'class': hid, 'classname': cname, 'spec': sid, 'specname': name, 'cards': cards})
+            info = await pg.evaluate(INFO_JS, [hid, sid])
+            res.append({'class': hid, 'classname': cname, 'spec': sid, 'specname': name, 'cards': cards, 'info': info})
             print('gelesen', hid, sid, len(cards), flush=True)
             if want_images:
                 await render_images(pg, cards, imgdir)
+                await render_images(pg, [{'key': e['key']} for e in info['starter']], imgdir)
+                await render_svgs(pg, sid, info, imgdir)
         await b.close()
     return res
 
@@ -153,6 +186,29 @@ async def render_images(pg, cards, imgdir, per=6):
         im = Image.open(io.BytesIO(png)).convert('RGB')
         for kk, v, x, y, w, h in boxes:
             im.crop((round(x - root[0]), round(y - root[1]), round(x - root[0] + w), round(y - root[1] + h))).save(f'{imgdir}/{kk}_{v}.png')
+
+
+async def render_svgs(pg, sid, info, imgdir):
+    """Passiv-Symbol und Avatar als PNG (dunkler Grund), Dateien _ic_<spec>.png / _av_<spec>.png."""
+    await pg.evaluate(SVG_JS, [[['cxs_ic', info['icon'], 52], ['cxs_av', info['avatar'], 64]]])
+    await pg.wait_for_timeout(80)
+    for el, nm in (('cxs_ic', 'ic'), ('cxs_av', 'av')):
+        await (await pg.query_selector('#' + el)).screenshot(path=f'{imgdir}/_{nm}_{sid}.png')
+
+
+def plain_passive(h):
+    h = re.sub(r'<br\s*/?>', '\n', h)
+    h = re.sub(r'<span class="krp\b', lambda m: '\n' + m.group(0), h)
+    h = re.sub(r'<[^>]+>', '', h)
+    h = _html.unescape(h).replace('\xa0', ' ')
+    lines = [re.sub(r'[ \t]+', ' ', l).strip() for l in h.split('\n')]
+    return '\n'.join(l for l in lines if l).replace(' · ', ', ')
+
+
+def block_of(info):
+    st = [{'key': e['key'], 'n': e['n'], 'name': e['name'], 'cost': e['cost'], 'type': TYPE_NAME.get(e['type'], e['type']),
+           'text': plain(e['html'])} for e in info['starter']]
+    return {'passiveName': info['passiveName'], 'passive': plain_passive(info['passive']), 'starter': st}
 
 
 def normalize(res):
@@ -171,7 +227,8 @@ def normalize(res):
                 out.append({'id': c['key'], 'name': v['N']['name'], 'rarity': RAR_NAME[c['rarity']],
                             'type': TYPE_NAME.get(c['type'], c['type']), 'target': target_of(v['N'], c['type']),
                             'v': {k: values_of(v[k]) for k, _ in VAR}})
-            sheets.append({'name': name[:31], 'class': cls, 'classname': sps[0]['classname'], 'spec': spec, 'cards': out})
+            blk = block_of(next(sp['info'] for sp in sps if sp['spec'] == spec)) if spec else None
+            sheets.append({'name': name[:31], 'class': cls, 'classname': sps[0]['classname'], 'spec': spec, 'cards': out, 'block': blk})
     return sheets
 
 
@@ -191,6 +248,77 @@ def est_lines(text, width):
     return sum(max(1, math.ceil(len(l) / per)) for l in (text or '').split('\n'))
 
 
+def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box):
+    """Passiv- und Startdeck-Block ganz oben; gibt die naechste freie Zeile zurueck."""
+    from openpyxl.drawing.image import Image as XImage
+    from openpyxl.drawing.spreadsheet_drawing import AnchorMarker, OneCellAnchor
+    from openpyxl.drawing.xdr import XDRPositiveSize2D
+    from openpyxl.styles import Alignment, Font
+    from openpyxl.utils import get_column_letter as L
+    from PIL import Image
+    b = sh['block']; widths = [c[3] for c in cols]; pxw = [int(w * 7 + 5) for w in widths]
+    cum = 0; W = len(cols)
+    for i, w in enumerate(widths, 1):
+        cum += w
+        if i >= 7 and cum >= 100: W = i; break
+    def place(path, x, row, w, h):  # Bild an Pixelposition x (von Spalte A) in Zeile row
+        acc = 0; ci = 0
+        while ci < len(pxw) - 1 and acc + pxw[ci] <= x: acc += pxw[ci]; ci += 1
+        xi = XImage(path); xi.width, xi.height = w, h
+        xi.anchor = OneCellAnchor(_from=AnchorMarker(col=ci, colOff=(x - acc) * 9525, row=row - 1, rowOff=2 * 9525),
+                                  ext=XDRPositiveSize2D(w * 9525, h * 9525))
+        ws.add_image(xi)
+    def banner(r, t):
+        ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=W)
+        c = ws.cell(r, 1, t); c.font = Font(name=A, bold=True, size=11, color='FFFFFF'); c.alignment = Alignment(vertical='center')
+        for cc in range(1, W + 1): ws.cell(r, cc).fill = fill('262626')
+        ws.row_dimensions[r].height = 20
+    def put(r, c, v, bold=False, size=10, bg=None, wrap=True, h='left', v_='top'):
+        x = ws.cell(r, c, v); x.font = Font(name=A, bold=bold, size=size); x.alignment = Alignment(horizontal=h, vertical=v_, wrap_text=wrap)
+        x.border = box
+        if bg: x.fill = fill(bg)
+        return x
+    r = 1; banner(r, 'Passiv der Subklasse'); r += 1
+    put(r, 1, 'Passiv', True, bg='D9D9D9', v_='center'); put(r, 2, b['passiveName'], True, 12, bg='FFF2CC', v_='center')
+    ws.row_dimensions[r].height = 62 if with_img else 22
+    if with_img:
+        ic, av = f"{imgdir}/_ic_{sh['spec']}.png", f"{imgdir}/_av_{sh['spec']}.png"
+        x0 = sum(pxw[:2]) + 8
+        for pth, dx in ((ic, 0), (av, 90)):
+            if os.path.exists(pth):
+                with Image.open(pth) as im: iw, ih = im.size
+                k = 56 / ih if 'ic' in os.path.basename(pth) else 56 / ih
+                place(pth, x0 + dx, r, round(iw * k), round(ih * k))
+    r += 1
+    put(r, 1, 'Passivtext', True, bg='D9D9D9')
+    ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=W)
+    put(r, 2, b['passive'], wrap=True)
+    ws.row_dimensions[r].height = max(18, est_lines(b['passive'], sum(widths[1:W])) * 13 + 6)
+    r += 2
+    banner(r, 'Startdeck der Subklasse'); r += 1
+    for ci, t in enumerate(['Anzahl', 'Karte', 'Kosten', 'Typ', 'Kurztext'], 1):
+        put(r, ci, t, True, bg='D9D9D9', h='center', v_='center')
+    ws.merge_cells(start_row=r, start_column=5, end_row=r, end_column=W)
+    for cc in range(5, W + 1): ws.cell(r, cc).border = box
+    r += 1
+    for e in b['starter']:
+        put(r, 1, f"{e['n']}×", True, h='center'); put(r, 2, e['name'], True); put(r, 3, e['cost'], h='center')
+        put(r, 4, e['type'], h='center'); ws.merge_cells(start_row=r, start_column=5, end_row=r, end_column=W)
+        put(r, 5, e['text']); 
+        for cc in range(5, W + 1): ws.cell(r, cc).border = box
+        ws.row_dimensions[r].height = max(18, est_lines(e['text'], sum(widths[4:W])) * 13 + 6)
+        r += 1
+    if with_img:
+        x = 6; hmax = 0; any_ = False
+        for e in b['starter']:
+            jp = f"{jpgdir}/{e['key']}_N.jpg"
+            if os.path.exists(jp):
+                with Image.open(jp) as im: iw, ih = im.size
+                place(jp, x, r, iw, ih); x += iw + 6; hmax = max(hmax, ih); any_ = True
+        if any_: ws.row_dimensions[r].height = hmax * 0.75 + 6; r += 1
+    return r + 1
+
+
 def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None):
     from openpyxl import Workbook
     from openpyxl.drawing.image import Image as XImage
@@ -207,6 +335,9 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None):
         ws = wb.create_sheet(sh['name'])
         for ci, (g, f, lab, w) in enumerate(cols, 1):
             ws.column_dimensions[L(ci)].width = w
+        T = 1  # erste Zeile der Kartentabelle (Gruppenkopf)
+        if sh.get('block'): T = write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box)
+        sh['first'] = T + 2
         # Kopf Ebene 1
         gi = 0
         i = 1
@@ -214,19 +345,19 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None):
             g = cols[i - 1][0]; j = i
             while j < len(cols) and cols[j][0] == g: j += 1
             vk = next((k for k, n in VAR if n == g), None)
-            ws.merge_cells(start_row=1, start_column=i, end_row=1, end_column=j)
-            c = ws.cell(1, i, g); c.font = Font(name=A, bold=True, color='FFFFFF', size=11)
+            ws.merge_cells(start_row=T, start_column=i, end_row=T, end_column=j)
+            c = ws.cell(T, i, g); c.font = Font(name=A, bold=True, color='FFFFFF', size=11)
             c.fill = fill(VAR_HEAD[vk] if vk else '262626'); c.alignment = Alignment(horizontal='center', vertical='center')
-            for cc in range(i, j + 1): ws.cell(1, cc).fill = fill(VAR_HEAD[vk] if vk else '262626')
+            for cc in range(i, j + 1): ws.cell(T, cc).fill = fill(VAR_HEAD[vk] if vk else '262626')
             i = j + 1
         vk_of_col = []
         for ci, (g, f, lab, w) in enumerate(cols, 1):
             vk = next((k for k, n in VAR if n == g), None); vk_of_col.append(vk)
-            c = ws.cell(2, ci, lab); c.font = Font(name=A, bold=True, size=10, color='000000')
+            c = ws.cell(T + 1, ci, lab); c.font = Font(name=A, bold=True, size=10, color='000000')
             c.fill = fill(VAR_SUB[vk] if vk else 'D9D9D9'); c.border = box
             c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
-        ws.row_dimensions[1].height = 20; ws.row_dimensions[2].height = 30
-        for ri, card in enumerate(sh['cards'], 3):
+        ws.row_dimensions[T].height = 20; ws.row_dimensions[T + 1].height = 30
+        for ri, card in enumerate(sh['cards'], T + 2):
             h = 18
             for ci, (g, f, lab, w) in enumerate(cols, 1):
                 vk = vk_of_col[ci - 1]
@@ -255,8 +386,8 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None):
                         ws.add_image(xi, f"{L(ci)}{ri}")
                         h = max(h, ih * 0.75 + 4)
             ws.row_dimensions[ri].height = min(409, h)
-        ws.freeze_panes = 'C3'
-        ws.auto_filter.ref = f"A2:{L(len(cols))}{max(2, len(sh['cards']) + 2)}"
+        if not sh.get('block'): ws.freeze_panes = 'C3'  # mit Block oben kein Freeze (Block waere zu hoch)
+        ws.auto_filter.ref = f"A{T + 1}:{L(len(cols))}{max(T + 1, len(sh['cards']) + T + 1)}"
         ws.sheet_properties.tabColor = '44546A'
         ws.sheet_view.zoomScale = 90
     write_overview(ov, sheets, A, fill, thin, box)
@@ -284,9 +415,9 @@ def write_overview(ov, sheets, A, fill, thin, box):
         q = sh['name'].replace("'", "''")
         c = put(r, 1, sh['name'], border=True); c.hyperlink = f"#'{q}'!A1"; c.font = Font(name=A, size=10, color='0563C1', underline='single')
         put(r, 2, sh['classname'], border=True)
-        put(r, 3, f"=COUNTA('{q}'!$A$3:$A$2000)", border=True, h='center')
+        put(r, 3, f"=COUNTA('{q}'!$A${sh['first']}:$A$2000)", border=True, h='center')
         for i, x in enumerate(RAR, 4):
-            put(r, i, f"=COUNTIF('{q}'!$C$3:$C$2000,\"{RAR_NAME[x]}\")", border=True, bg=RAR_FILL[x], h='center')
+            put(r, i, f"=COUNTIF('{q}'!$C${sh['first']}:$C$2000,\"{RAR_NAME[x]}\")", border=True, bg=RAR_FILL[x], h='center')
         r += 1
     last = r - 1
     put(r, 1, 'Summe', True, border=True); put(r, 2, '', border=True)
@@ -311,7 +442,8 @@ def write_overview(ov, sheets, A, fill, thin, box):
               '3. Neue Karte: eine neue Zeile unten im passenden Blatt anfügen, ID leer lassen, Name, Seltenheit, Typ, Ziel und Text ausfüllen.',
               '4. Karte löschen: Zeile ganz entfernen (nicht nur leeren).',
               '5. Die ID-Spalte nie ändern. Bildspalten (nur in der Fassung mit Bildern) sind reine Ansicht, Änderungen dort zählen nicht.',
-              '6. Datei speichern und zurückgeben. Ein Vergleich (tools/cardxl.py diff) listet dann jede Änderung pro Karte und Variante.']:
+              '6. Auf jedem Subklassen-Blatt stehen ganz oben Passiv und Startdeck der Subklasse (Name, Text, Karten mit Anzahl); auch Änderungen dort meldet der Vergleich. Dort gibt es kein festes Kopfzeilen-Fenster.',
+              '7. Datei speichern und zurückgeben. Ein Vergleich (tools/cardxl.py diff) listet dann jede Änderung pro Karte und Variante.']:
         put(r, 1, t); r += 1
     for col, w in zip('ABCDEFGH', [36, 22, 9, 11, 11, 11, 11, 11]): ov.column_dimensions[col].width = w
 
@@ -320,10 +452,12 @@ def write_overview(ov, sheets, A, fill, thin, box):
 def make_jpgs(sheets, imgdir, jpgdir):
     from PIL import Image
     os.makedirs(jpgdir, exist_ok=True)
-    for sh in sheets:
-        for c in sh['cards']:
-            for vk, _ in VAR:
-                src = f"{imgdir}/{c['id']}_{vk}.png"; dst = f"{jpgdir}/{c['id']}_{vk}.jpg"
+    items = [(c['id'], vk) for sh in sheets for c in sh['cards'] for vk, _ in VAR]
+    items += [(e['key'], 'N') for sh in sheets if sh.get('block') for e in sh['block']['starter']]
+    for kid, vk in dict.fromkeys(items):
+        if True:
+            if True:
+                src = f"{imgdir}/{kid}_{vk}.png"; dst = f"{jpgdir}/{kid}_{vk}.jpg"
                 if os.path.exists(src) and not os.path.exists(dst):
                     im = Image.open(src).convert('RGB'); im = im.resize((110, round(im.height * 110 / im.width)), Image.LANCZOS)
                     im.save(dst, 'JPEG', quality=82)
@@ -342,6 +476,7 @@ def cmd_export(a):
     p1 = os.path.join(out, 'Into_the_Abyss_Klassenkarten.xlsx')
     write_xlsx(sheets, p1, False)
     ref = {'sheets': [s['name'] for s in sheets],
+           'blocks': {s['name']: s['block'] for s in sheets if s.get('block')},
            'cards': {c['id']: {'sheet': s['name'], **{k: c[k] for k in ('name', 'rarity', 'type', 'target')}, 'v': c['v']} for s in sheets for c in s['cards']}}
     json.dump(ref, open(REF, 'w'), ensure_ascii=False, indent=1)
     print('Fassung 1:', p1, os.path.getsize(p1) // 1024, 'KB')
@@ -363,11 +498,25 @@ def nv(x):
 def read_xlsx(path):
     from openpyxl import load_workbook
     wb = load_workbook(path, read_only=True, data_only=True)
-    rows = []
+    rows = []; blocks = {}
     for ws in wb.worksheets:
         if ws.title == 'Übersicht': continue
         it = ws.iter_rows(values_only=True)
-        try: r1 = list(next(it)); r2 = list(next(it))
+        blk = {'passiveName': None, 'passive': None, 'starter': None}; r1 = None; mode = None
+        for row in it:   # Block oben lesen, bis der Gruppenkopf der Kartentabelle ('Karte') kommt
+            row = list(row)
+            a0 = nv(row[0]) if row else ''
+            if a0 == 'Karte': r1 = row; break
+            b0 = nv(row[1]) if len(row) > 1 else ''
+            if a0 == 'Passiv': blk['passiveName'] = b0
+            elif a0 == 'Passivtext': blk['passive'] = b0
+            elif a0 == 'Anzahl': mode = 'deck'; blk['starter'] = []
+            elif mode == 'deck' and re.fullmatch(r'\d+×', a0):
+                g = lambda i: nv(row[i]) if len(row) > i else ''
+                blk['starter'].append({'n': int(a0[:-1]), 'name': b0, 'cost': g(2), 'type': g(3), 'text': g(4)})
+        if r1 is None: continue
+        if blk['passiveName'] is not None or blk['starter'] is not None: blocks[ws.title] = blk
+        try: r2 = list(next(it))
         except StopIteration: continue
         grp = []; cur = ''
         for x in r1:
@@ -387,7 +536,7 @@ def read_xlsx(path):
             rows.append({'sheet': ws.title, 'id': g(None, 'id'), 'name': g(None, 'name'), 'rarity': g(None, 'rarity'),
                          'type': g(None, 'type'), 'target': g(None, 'target'),
                          'v': {vk: {f: g(vk, f) for f, _ in VFIELDS} for vk, _ in VAR}})
-    return rows
+    return rows, blocks
 
 
 def short(t, n=400):
@@ -396,7 +545,7 @@ def short(t, n=400):
 
 
 def cmd_diff(a):
-    ref = json.load(open(REF)); rows = read_xlsx(a.xlsx)
+    ref = json.load(open(REF)); rows, blocks = read_xlsx(a.xlsx)
     lab = {f: l for f, l in TOP + VFIELDS}; out = []; seen = set(); nchg = 0; new = []; dups = []
     for r in rows:
         if r['id'] and r['id'] in ref['cards']:
@@ -416,9 +565,33 @@ def cmd_diff(a):
         else:
             new.append(r)
     gone = [k for k in ref['cards'] if k not in seen]
+    bout = []
+    for sn, ob in ref.get('blocks', {}).items():
+        nb = blocks.get(sn)
+        if nb is None: continue   # Blatt fehlt oder Block entfernt: nur Kartenvergleich
+        ch = []
+        if nv(ob['passiveName']) != (nb['passiveName'] or ''): ch.append(f"- Passiv-Name: {ob['passiveName']} → {nb['passiveName']}")
+        if nv(ob['passive']) != (nb['passive'] or ''): ch.append(f"- Passivtext: «{short(ob['passive'], 700)}» → «{short(nb['passive'] or '', 700)}»")
+        if nb['starter'] is not None:
+            fo = [(e['n'], e['name'], nv(e['cost']), e['type'], nv(e['text'])) for e in ob['starter']]
+            fn = [(e['n'], e['name'], nv(e['cost']), e['type'], nv(e['text'])) for e in nb['starter']]
+            if fo != fn:
+                so = {e[1]: e for e in fo}; sn_ = {e[1]: e for e in fn}
+                for k in so:
+                    if k not in sn_: ch.append(f"- Startdeck: {so[k][0]}× {k} entfernt")
+                    elif so[k] != sn_[k]:
+                        o, n = so[k], sn_[k]
+                        for lab_, i in (('Anzahl', 0), ('Kosten', 2), ('Typ', 3), ('Kurztext', 4)):
+                            if o[i] != n[i]: ch.append(f"- Startdeck {k}, {lab_}: «{short(str(o[i]))}» → «{short(str(n[i]))}»")
+                for k in sn_:
+                    if k not in so: ch.append(f"- Startdeck: {sn_[k][0]}× {k} neu")
+                if not ch or all(not c.startswith('- Startdeck') for c in ch): ch.append('- Startdeck: Reihenfolge geändert')
+        if ch: bout.append(f"### {sn} (Passiv / Startdeck)\n" + '\n'.join(ch) + '\n')
     md = [f"# Änderungen gegen die Referenz ({os.path.basename(a.xlsx)})\n",
           f"Geänderte Karten: {nchg}, neue Karten: {len(new)}, gelöschte Karten: {len(gone)}\n"]
-    if not (nchg or new or gone): md.append('Keine Änderungen.\n')
+    if bout: md.insert(1, f"Geänderte Passiv-/Startdeck-Blöcke: {len(bout)}\n")
+    if not (nchg or new or gone or bout): md.append('Keine Änderungen.\n')
+    if bout: md.append('## Passiv und Startdeck\n'); md += bout
     if out: md.append('## Geänderte Karten\n'); md += out
     if new:
         md.append('## Neue Karten (Zeilen ohne bekannte ID)\n')
