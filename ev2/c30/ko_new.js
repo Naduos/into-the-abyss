@@ -145,7 +145,7 @@ const KOV = {
   ko_round2:   {N:{power:2, guard:2, c3k:4}, U:{power:2, guard:2, c3k:6}, F:{power:2, guard:2, c3k:6}, FU:{power:2, guard:2, c3k:9}},
   ko_unleash:  {N:{power:1}, U:{power:2}, F:{power:2}, FU:{power:3}},
   ko_knockyou: {N:{}, U:{}, F:{}, FU:{delayed:1}, costF:2, costFU:1},
-  ko_lastresort:{N:{c3n:6, power:5}, U:{c3n:5, power:5, delayed:1}, F:{c3n:6, power:7}, FU:{c3n:5, power:7, delayed:1}},   // 10.12. (Nutzer): immer Might (alle Stile), Upgrade verliert 1 Max HP weniger
+  ko_lastresort:{N:{c3n:6, power:5}, U:{c3n:3, power:5, delayed:1}, F:{c3n:6, power:7}, FU:{c3n:3, power:7, delayed:1}},   // 10.12. (Nutzer): immer Might (alle Stile), Upgrade verliert 3 statt 6 Max HP (12.12.)
   ko_megaton:  {N:{c3m:2}, U:{c3m:3, c3d:1}, F:{c3m:3}, FU:{c3m:4, c3d:1}},
   ko_round1:   {N:{c3p:3, c3l:2}, U:{c3p:3, c3l:2}, F:{c3p:3, c3l:2}, FU:{c3p:3, c3l:2}},   // 10.12. (Nutzer): Foil nur 1 billiger, Max-HP-Verlust bleibt
   ko_rope:    {N:{}, U:{}, F:{}, FU:{}, costF:1, costFU:1},   // 10.12. (Nutzer): Foil und Foil+Upgrade kosten 1 (nicht 0); Taunt-Dauer in KOV_OLD
@@ -198,7 +198,7 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
         const def = st === 'def';
         const dmg = up ? (def ? 10 : (fo ? 20 : 15)) : (fo ? 15 : 10);
         s.punchDmg = s.punchDmg - ref.punchDmg + dmg;
-        s.punchEhp = up && !def ? (fo ? 10 : 5) : 0; s.punchGuard = up && def ? (fo ? 7 : 5) : 0;
+        s.punchEhp = up && !def ? (fo ? 10 : 5) : 0; s.punchGuard = up && def ? (fo ? 5 : 3) : 0;
         s.punchBoth = up && !st; }
       if(c.key === 'ko_unleash' && inCombat()){ const kh = koHero(); if(kh && (kh.status.fury || 0) + koFuryGain(kh, s) >= 15) s.ax = {...s.ax, needT:1}; else s.ax = {...s.ax, needT:0}; }   // Zielwahl nur, wenn die Bedingung greift
     } catch(e){ console.error(e); }
@@ -273,7 +273,7 @@ Object.assign(C3H, {
     c3txt:(s, x) => [x.koSt === 'off' ? 'Double your Power.' : x.koSt === 'def' ? 'Double your Guard.' : 'Double your Power and Guard.']});
   Object.assign(CARDS.ko_round1, {c3txt:(s, x) => ['Knock out an enemy. Elites and bosses instead take 33% of their Max HP.',
     `Gain ${x.c3p} ${x.koSt === 'off' ? 'Power' : x.koSt === 'def' ? 'Guard' : 'Power and ' + x.c3p + ' Guard'}.`, ...(x.c3l > 0 ? [`Lose ${x.c3l} Max HP permanently.`] : [])]});
-  const L = CARDS.ko_lastresort; delete L.ax.c3m; L.power = 0; L.guard = 0; L.up = {delayed:true, ax:{c3n:-1}}; L.upText = 'Delayed, loses 1 less Max HP';
+  const L = CARDS.ko_lastresort; delete L.ax.c3m; L.power = 0; L.guard = 0; L.up = {delayed:true, ax:{c3n:-3}}; L.upText = 'Delayed, loses 3 Max HP';
   L.c3txt = (s, x) => ['Next Counter Punch hits ALL, +2 damage per Power gained, Guard or HP lost.',
     'Take damage equal to 25% of your Max HP (never lethal).', ...(x.c3n > 0 ? [`Lose ${x.c3n} Max HP permanently.`] : [])];
   L.c3kw = [...(L.c3kw || []), 'Fury (Knockout Champion)'];
