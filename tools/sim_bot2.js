@@ -126,7 +126,7 @@ const B2SPEC = {
   popidol: (h) => { if(typeof sgS !== 'function') return 0; const g = sgS(h); const sp = (typeof sgSpotAll === 'function' ? sgSpotAll() : []); const L = living();
     const tot = L.reduce((a, u) => a + b2Dps(u), 0) || 1, per = typeof sgStarPer === 'function' ? sgStarPer(h) : 4, star = Math.floor((g.cheer || 0) / per);
     const spv = u => { const share = b2Dps(u) / tot; return (4 + 16 * share) * (1 + star / 3) * Math.min(3, 1 + (u.status.sgSpotT || 0) * 0.4); };
-    return 1.1 * Math.min(g.cheer || 0, 40) + sp.reduce((a, u) => a + spv(u), 0); },
+    return 1.1 * Math.min(g.cheer || 0, 40) + sp.filter(u => u !== h).reduce((a, u) => a + spv(u), 0); },
 };
 function b2SpiritFit(h, sp){                           // Druide: passender Geist für die Lage (Bär = viel eingehender Schaden, Reh = Verletzte, Spinne/Wolf = Angriff)
   if(!sp) return 0;
