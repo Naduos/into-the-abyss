@@ -44,3 +44,19 @@ R("amount += 10 * Math.max(1, bcp(h, 'moc'))", "amount += pwv(h, 'moc', 'dmg')")
 # The Last Drop
 R("h.energy + Math.round((L ? 3 : 2) * c)); heal(h, Math.round((L ? 25 : 15) * c));", "h.energy + pwv(h, 'lastDrop', 'energy')); heal(h, pwv(h, 'lastDrop', 'heal'));")
 R("K.ls += Math.min(100, bcpm(h, 'lastDrop', (h.status.lastDrop >= 2 ? 15 : 10)))", "K.ls += Math.min(100, pwv(h, 'lastDrop', 'ls'))")
+# Unstoppable, Endless Fury, Berserker's Heart, Unbound Berserker, Unbreakable Champion
+R("const n = h.status.unstop; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); krNext(h, {dmg:4 + 4 * n});", "const n = pwv(h, 'unstop', 'energy'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + n); krNext(h, {dmg:pwv(h, 'unstop', 'dmg')});")
+R("const add = (h.status.unrelent || 0) + (h.status.endlessfury || 0);", "const add = (h.status.unrelent || 0) + pwv(h, 'endlessfury', 'dmg');")
+R("const c = Math.max(1, ((h.bcl && h.bcl.endlessfury) || []).length); h.energy", "const c = pwv(h, 'endlessfury', 'energy'); h.energy")
+R("h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + h.status.bheart); if(!PREVIEW) floatText(h, `Berserker's Heart +${h.status.bheart} Energy`, 'blk');", "{ const _be = pwv(h, 'bheart', 'energy'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + _be); if(!PREVIEW) floatText(h, `Berserker's Heart +${_be} Energy`, 'blk'); }")
+R("pct += Math.min(100, Math.round((up ? 75 : 50) * c));", "pct += Math.min(100, pwv(h, 'unbound', 'lo25'));")
+R("pct += Math.min(100, Math.round((up ? 40 : 25) * c));", "pct += Math.min(100, pwv(h, 'unbound', 'lo50'));")
+R("gainBlock(h, pbAdd(h, 'unbChamp', R3((up ? 30 : 20) * c))); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + R3((up ? 2 : 1) * c));", "gainBlock(h, pwv(h, 'unbChamp', 'block')); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + pwv(h, 'unbChamp', 'energy'));")
+# Pyramid Scheme, Stock Market Genius, Heart of the Abyss
+R("const c = bcpi(h, 'pyramid'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); floatText(h, `+${c} Energy`, 'blk'); alive().forEach(e => applyStatus(e, 'owed', 5 * c));", "const c = pwv(h, 'pyramid', 'energy'); h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + c); floatText(h, `+${c} Energy`, 'blk'); alive().forEach(e => applyStatus(e, 'owed', pwv(h, 'pyramid', 'owed')));")
+R("const g = Math.min(3 * n, x.status.stockgenius - (x.stockGot || 0));", "const g = Math.min(pwv(x, 'stockgenius', 'gold') * n, x.status.stockgenius - (x.stockGot || 0));")
+R("Math.floor(dmg * .5 * c3Cps(h, 'heartabyss'))", "Math.floor(dmg * pwv(h, 'heartabyss', 'pct') / 100)")
+# Diener
+R("summonServant(h, s.summon, {up:s.summonUp});", "summonServant(h, s.summon, {up:s.summonUp, ...(s.summonPv || {})});")
+R("if(sv.blk){ n.blk = o.up ? sv.upBlk : sv.blk; n.blkO = o.up ? sv.upBlkO : sv.blkO; }", "if(sv.blk){ n.blk = o.blk || (o.up ? sv.upBlk : sv.blk); n.blkO = o.blkO || (o.up ? sv.upBlkO : sv.blkO); }")
+R("${svText(d.summon, s.summonUp)}", "${svTextPv(d.summon, s.summonUp, s)}")

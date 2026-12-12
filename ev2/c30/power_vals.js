@@ -35,6 +35,23 @@ function pwDef(card, key, vals, tpl, opt){
   try { const S0 = STATUS[key]; if(S0 && (P.tip !== false)){ const lab = P.label || (STATUS_LABEL[key] || d.name);
     S0.tip = (n, u) => `${lab} (${P.tipKind || 'buff'}): ${pwFill(P.tip || tpl, u && u.status && u.status[key] ? (id => pwv(u, key, id)) : (id => pwBase(P, id, n)), P, true)}`; } } catch(e){}
 }
+/* Diener-Karten: Wirkzahl des Dieners (atk = Schaden/Heilung, blk/blkO = Block für sich/andere) als Datenwert der Karte */
+function pwDefSummon(card, vals){
+  const d = CARDS[card]; if(!d || !d.summon) return;
+  const key = 'sv_' + card, P = PW[card] = PWK[key] = {card, key, vals, summon:true};
+  d.ax = {...(d.ax || {})}; const upAx = {};
+  for(const id in vals){ const [kind, b, u] = vals[id], nm = pwName(key, id); d.ax[nm] = b; if(u != null && u !== b) upAx[nm] = u - b; pwReg(kind, nm); }
+  d.up = {...(d.up || {})}; if(Object.keys(upAx).length) d.up.ax = {...(d.up.ax || {}), ...upAx};
+  GMV_C = null; try { gmvShareGm4(GM4_B, GM4_D); } catch(e){}
+}
+function svTextPv(key, up, s){
+  const d = SERVANTS[key], x = s && s.ax || {};
+  const g = id => { for(const k in x) if(k.startsWith('pw_sv_') && k.endsWith('_' + id)) return x[k]; return null; };
+  const A = g('atk'), B = g('blk'), O = g('blkO');
+  if(A == null && B == null) return svText(key, up);
+  const b = (v, base) => `<b${v !== base ? ' class="up"' : ''}>${v}</b>`;
+  return d.text.replace('{a}', b(A == null ? d.atk : A, d.atk)).replace('{b}', b(B == null ? d.blk : B, d.blk)).replace('{o}', b(O == null ? d.blkO : O, d.blkO));
+}
 function pwBase(P, id, lvl){ const [kind, b, u] = P.vals[id]; return lvl >= 2 && u != null ? u : b; }
 /* Wert aus allen Kopien (Summe); ohne gespeicherten Wert (alter Spielstand, Radius-Kopie) Grund-/Upgradewert nach Stufe */
 function pwv(u, key, id){
@@ -63,7 +80,7 @@ function pwFill(tpl, get, P, plain){
     return out; }; }
 /* stats: fertige Werte für den Buff (werden beim Ausspielen je Kopie gespeichert) */
 { const _stP = stats; stats = function(c){ const s = _stP.apply(this, arguments);
-    try { const P = c && PW[c.key]; if(P && s && s.buff && s.ax){ const pv = {}; for(const id in P.vals) pv[id] = s.ax[pwName(P.key, id)] || 0; s.buff = {...s.buff, pv}; if(P.nSlot && pv[P.nSlot] > 0) s.buff.n = pv[P.nSlot]; } } catch(e){}
+    try { const P = c && PW[c.key]; if(P && P.summon && s && s.summon && s.ax){ const pv = {}; for(const id in P.vals) pv[id] = s.ax[pwName(P.key, id)] || 0; s.summonPv = pv; } if(P && s && s.buff && s.ax){ const pv = {}; for(const id in P.vals) pv[id] = s.ax[pwName(P.key, id)] || 0; s.buff = {...s.buff, pv}; if(P.nSlot && pv[P.nSlot] > 0) s.buff.n = pv[P.nSlot]; } } catch(e){}
     return s; }; }
 { const _baP = buffApply; buffApply = function(u, key, n, foil, pv){ const r = _baP.apply(this, arguments);
     try { if(pv && u && u.bcl && u.bcl[key] && u.bcl[key].length) u.bcl[key][u.bcl[key].length - 1].pv = {...pv}; } catch(e){}
@@ -97,3 +114,30 @@ pwDef('gmaster', 'moc', {every:['fix', 3, 2], dmg:['dmg', 10, 10]},
   'Every {~every} Attack you play gains Crit and +{dmg} damage.', {words:{every:{3:'third', 2:'second'}}});
 pwDef('lastdrop', 'lastDrop', {heal:['heal', 15, 25], energy:['energy', 2, 3], ls:['pct', 10, 15]},
   'Once per turn, when you fall below {#25}% HP: remove all Bleed, heal {heal} HP and gain {energy} Energy. Attacks gain Lifesteal {ls}.');
+
+/* Barbarian, Gladiator, Nightfighter, Tidecaller */
+pwDef('bunstoppable', 'unstop', {energy:['energy', 1, 2], dmg:['dmg', 8, 12]},
+  'The first time each turn you fall below {#25}% HP: gain {energy} Energy, your next Attack gains +{dmg} damage.');
+pwDef('endlessfury', 'endlessfury', {dmg:['dmg', 3, 4], energy:['energy', 1, 1]},
+  'Every time you lose HP, your next Attack gains +{dmg} damage. The first time each turn you fall below {#25}% HP: gain {energy} Energy.');
+pwDef('berserkheart', 'bheart', {energy:['energy', 1, 2]},
+  'Below {#50}% HP: gain {energy} Energy at the start of each turn.');
+pwDef('unbound', 'unbound', {lo50:['pct', 25, 40], lo25:['pct', 50, 75]},
+  'Below {#50}% HP, your Attacks deal +{lo50} damage. Below {#25}% HP, +{lo25} instead.');
+pwDef('gunbchamp', 'unbChamp', {block:['block', 20, 30], energy:['energy', 1, 2]},
+  'The first time each turn you fall below {#50}% HP: gain {block} Block and {energy} Energy.', {noPb:1});
+pwDef('pyramid', 'pyramid', {energy:['energy', 1, 1], owed:['debuff', 5, 5]},
+  'Gain {energy} Energy at the start of each of your turns. Every enemy gets {owed} Deserves a Beating each turn.');
+pwDef('stockgenius', 'stockgenius', {gold:['gold', 3, 3]},
+  '+{gold} Gold per cashed-in Deserves a Beating stack (max {#30}).');
+pwDef('heartabyss', 'heartabyss', {pct:['pct', 50, 50]},
+  'Drowned Spawns also deal {pct} of their attack to ALL enemies.');
+pwDefSummon('summonspawn', {atk:['dmg', 7, 9]});
+pwDefSummon('spawnbrood', {atk:['dmg', 7, 9]});
+pwDefSummon('summonhealer', {atk:['heal', 2, 3]});
+pwDefSummon('summonguardian', {blk:['block', 6, 8], blkO:['block', 2, 3]});
+pwDefSummon('broodmother', {blk:['block', 6, 8], blkO:['block', 2, 3]});
+pwDefSummon('summonassassin', {atk:['dmg', 10, 13]});
+pwDefSummon('summonleviathan', {atk:['dmg', 14, 18]});
+pwDefSummon('summonexploder', {atk:['dmg', 24, 30]});
+pwDefSummon('summonsleeper', {atk:['dmg', 10, 13]});
