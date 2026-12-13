@@ -137,7 +137,7 @@ Auslöser: erster Kampfbeginn (`startFight` → `startRound`) mit einer eigenen 
 | Thief (assassin) | Greed | The Thief deals +1 damage per hit for every 50 Gold he carries, up to +10. Every coin you spend makes him a little weaker. |
 | Nightblade (assassin) | Shadow Kill | Whenever the Nightblade kills an enemy, he becomes Invisible. Chain your kills to stay out of reach and make your next attack hit harder. |
 | Plaguedoctor (assassin) | Contagion | When a poisoned enemy dies, its Poison spreads to the nearest enemy. Stack it high on one target and let it jump. Poison on the Plaguedoctor himself deals only 50% damage. |
-| Deadeye (ranger) | Dead Center | Mark enemies: each Mark adds +1% damage taken. At 20 or more Marks, his Crit cards Crit. Like every Archer he gains Momentum when he switches card types. |
+| Deadeye (ranger) | Dead Center | Mark enemies: each Mark adds +1% damage taken. At 20 or more Marks, his Crit cards Crit. He also sets Traps that go off when an enemy attacks (prüfen: genauer Auslöser). Like every Archer he gains Momentum when he switches card types. |
 | Stormweaver (ranger) | Chain Lightning | Every 3rd card he plays in a turn adds a Spark Arrow to his hand. Mix card types for Momentum, then fire the arrows. |
 | Rift Architect (ranger) | Runecraft | Every card has a Rune slot. Rune Forge starts each fight in his hand: pick 1 of 3 Runes and socket it to change what a card does. |
 | Knockout Champion (brawler) | Counter Punch | Every hit he takes gives 1 Fury. At 10 Fury his Counter Punch fires at the enemy with the most HP. He starts with only 60 max HP, but his punches make him tougher. |
