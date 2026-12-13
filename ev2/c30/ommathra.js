@@ -42,7 +42,7 @@ const omAI = e => {
   const t = Math.max(1, e.turn || 1), hd = hardOn(), ph = e.phase || 1;
   if(ph === 1){ const i = (t - 1) % 3;
     if(i === 0) return {atk:'normal', dmg:15, name:'Piercing Stare', omx:'stare', ...(hd ? {weak:1} : {})};
-    if(i === 1) return {atk:'aoe', dmg:7, name:'Grasping Dark', omx:'grasp'};
+    if(i === 1) return {atk:'aoe', dmg:9, name:'Grasping Dark', omx:'grasp'};
     return {block:16, name:'Slow Blink', omx:'blink', ...(solo() ? {} : {vulnerable:1})}; }
   if(ph === 2){ const i = (t - 1) % 3;                                    // PLATZHALTER (Paket 7): ohne Echoes
     if(i === 0) return {atk:'pierce', dmg:10, name:'Mirror Lance', omx:'lance'};
