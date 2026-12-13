@@ -364,12 +364,31 @@ function tplViewerDeco(){
   const t = document.getElementById('vTitle'); if(!t) return;
   t.insertAdjacentHTML('beforebegin', `<i class="tpl-torch tpl-deco">${tplFlame()}</i>`); t.insertAdjacentHTML('afterend', `<i class="tpl-torch r tpl-deco">${tplFlame()}</i>`);
 }
+/* 13.12.: showInventory läuft bei jedem refreshUI/updateCounters (jede eigene oder fremde Aktion, Koop-Sync, Gold, HP) und baute das ganze
+   Inventar neu – Deck und linke Spalte sprangen dabei nach oben. Jetzt wird bei offenem Inventar in ein verstecktes Ersatz-Raster gebaut:
+   gleicher Held und unveränderter Inhalt -> das sichtbare Raster bleibt unangetastet (Scroll, Hover, keine Einblendung); sonst wird der neue
+   Inhalt übernommen und die Scrollposition je Bereich wiederhergestellt. Reine Darstellung, kein Zustand. */
+const TPL_INV_SC = ['.tpl-deck', '.tpl-left', '.tpl-gems', '.tpl-pas'];
+const tplInvSig = g => g.innerHTML.replace(/_u\d+(?=[")#])/g, '_u').replace(/animation-delay:[^;"]*;?/g, '');
 { const _si = showInventory; showInventory = function(){
-    const v = document.getElementById('viewer'), was = !!(v && v.classList.contains('show') && v.classList.contains('tpl-inv')), prevId = INV.id;
-    const r = _si.apply(this, arguments);
+    const v = document.getElementById('viewer'), real = document.getElementById('vGrid'), was = !!(v && real && v.classList.contains('show') && v.classList.contains('tpl-inv'));
+    let tmp = null;
+    if(was){ tmp = document.createElement('div'); tmp.id = 'vGrid'; tmp.className = real.className; tmp.style.display = 'none'; real.id = 'vGrid_keep'; real.after(tmp); }
+    let r, res = null;
+    try { r = _si.apply(this, arguments); res = tplInvBuild(v, was, real); }
+    finally {
+      if(tmp){ tmp.remove(); real.id = 'vGrid';
+        if((res && res.keep) || (!res && !tmp.firstChild)){}      // unverändert (oder nichts gebaut): sichtbares Raster bleibt stehen
+        else { const sc = {}; TPL_INV_SC.forEach(s => { const e = real.querySelector(s); if(e) sc[s] = e.scrollTop; });
+          const g0 = real.scrollTop; real.replaceChildren(...tmp.childNodes);
+          if(res && res.same){ TPL_INV_SC.forEach(s => { const e = real.querySelector(s); if(e && sc[s]) e.scrollTop = sc[s]; }); real.scrollTop = g0; } } }
+      if(real){ if(res){ real._tplHero = res.hero; real._tplSig = res.sig; } else real._tplHero = real._tplSig = null; }
+    }
+    return r; }; }
+function tplInvBuild(v, was, real){
     try {
-      const g = document.getElementById('vGrid'); if(!v || !g || !v.classList.contains('show') || !INV.open) return r;
-      const h = S.heroes[INV.id]; if(!h) return r;
+      const g = document.getElementById('vGrid'); if(!v || !g || !v.classList.contains('show') || !INV.open) return null;
+      const h = S.heroes[INV.id]; if(!h) return null;
       tplViewerDeco(); v.classList.add('tpl-inv');
       const vp = v.querySelector('.vpanel'); vp.classList.add('tpl');
       const tt = document.getElementById('vTitle'); tt.textContent = 'Inventory'; tt.classList.add('tpl-vt');
@@ -395,10 +414,12 @@ function tplViewerDeco(){
       if(gems.length){ gems.filter(x => !x.classList.contains('rune')).forEach(x => gb.appendChild(x)); gems.filter(x => x.classList.contains('rune')).forEach(x => gb.appendChild(x)); }   // Runen (Rift Architect) nach den Gems, nicht dazwischen
       else gb.innerHTML = `<div class="tpl-tray">${'<i></i>'.repeat(8)}</div>`;
       const dk = cols.querySelector('.tpl-deck'); cards.forEach((c, i) => { c.style.animationDelay = Math.min(i, 14) * 22 + 'ms'; dk.appendChild(c); });
-      if(!was || prevId !== INV.id){ dk.classList.add('tpl-fan'); setTimeout(() => dk.classList.remove('tpl-fan'), 900); }
+      const same = was && real._tplHero === h.id, sig = tplInvSig(g);
+      if(!same){ dk.classList.add('tpl-fan'); setTimeout(() => dk.classList.remove('tpl-fan'), 900); }
       if(!was){ vp.classList.remove('tpl-in'); void vp.offsetWidth; vp.classList.add('tpl-in'); }
-    } catch(e){ console.warn('tpl inventory', e); }
-    return r; }; }
+      return {hero:h.id, sig, same, keep: same && real._tplSig === sig && !!real.firstChild};
+    } catch(e){ console.warn('tpl inventory', e); return null; }
+}
 /* andere Viewer-Ansichten (Stapel, Gold senden …) ohne Tempel-Inventar-Layout */
 try { const g = document.getElementById('vGrid'), v = document.getElementById('viewer');
   if(g && v) new MutationObserver(() => { if(v.classList.contains('tpl-inv') && !g.querySelector(':scope > .tpl-cols')){ v.classList.remove('tpl-inv'); const vp = v.querySelector('.vpanel'); if(vp) vp.classList.remove('tpl', 'tpl-in'); } }).observe(g, {childList:true}); } catch(e){}
