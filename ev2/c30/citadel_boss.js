@@ -24,7 +24,7 @@ for(const k of ARMK){ defST('rebuild' + k, 'cit_rebuild' + k, n => `Rebuilding t
 defST('dome', 'cit_dome', n => `Shield Dome ${n}%: Gearheart takes ${n}% less damage. It is powered by his arms: damage to the arms weakens it. Unremovable.`, {show:n => n + '%', label:'Shield Dome'});
 defST('overclocked', 'cit_overclocked', 'Overclocked: this arm deals +2 damage with every attack. Unremovable.', {flag:true, label:'Overclocked'});
 defST('meltdown', 'cit_meltdown', n => `Meltdown ${n}: the reactor explodes in ${n} turn${n > 1 ? 's' : ''}. Cool the Reactor Core with Ice to delay it. Unremovable.`, {label:'Meltdown'});
-defST('coolant', 'cit_coolant', 'Reactor Core: immune to damage. Only hit when targeted directly. Every 4 Ice cools it and delays the Meltdown by 1 turn. Unremovable.', {show:(n, u) => ((u && u.elv && u.elv.cool) | 0) + '/4', label:'Coolant'});
+defST('coolant', 'cit_coolant', 'Reactor Core: immune to damage. Only hit by targeted attacks, splash and area damage. Every 4 Ice cools it and delays the Meltdown by 1 turn. Unremovable.', {show:(n, u) => ((u && u.elv && u.elv.cool) | 0) + '/4', label:'Coolant'});
 defST('mk2', 'cit_mk2', 'Mk II: rebuilt stronger with +30% max HP and a better attack. Unremovable.', {flag:true, label:'Mk II'});
 defST('hauled', 'cit_hauled', 'Hauled: dragged to the front by the Grabber Arm.', {flag:true, locked:false, label:'Hauled'});
 DEBUFF_SET.add('hauled'); DBF_COL.hauled = '#ffd040';
@@ -34,7 +34,7 @@ DBF_FX.hauled = (u, c, d) => { try { AX.icon(u, `<svg viewBox="-24 -90 48 110" w
 GLOSS_STATUS.push(['cit_dome', 'Shield Dome', "Archimedes Gearheart takes less damage while his arms live: 90% times the share of arm HP left. Damage to the arms weakens it, the Repair Arm strengthens it. Unremovable."],
   ['cit_overclocked', 'Overclocked', 'The arms deal +2 damage with every attack. Unremovable.'],
   ['cit_meltdown', 'Meltdown', 'The reactor explodes when the counter runs out: Area attack, Burn, and damage to Gearheart himself. Cooling the Reactor Core with Ice delays it. Unremovable.'],
-  ['cit_coolant', 'Reactor Core', 'Immune to damage. Only hit when targeted directly. Every 4 Ice cools it and delays the Meltdown by 1 turn.'],
+  ['cit_coolant', 'Reactor Core', 'Immune to damage. Only hit by targeted attacks, splash and area damage. Every 4 Ice cools it and delays the Meltdown by 1 turn.'],
   ['cit_mk2', 'Mk II', 'A rebuilt arm: +30% max HP and a better attack. Unremovable.'],
   ['cit_hauled', 'Hauled', 'Dragged to the front of the formation by the Grabber Arm.']);
 
@@ -70,7 +70,7 @@ const ARM_AI = {}; for(const k of ARMK) ARM_AI[k] = armAI(k);
 const CORE_AI = () => ({name:'Reactor', elx:'idle'});
 const tmpl = (k) => ({key:'b_arm' + k, name:ARMN[k], hp:ARMHP[k], passive:{}, ai:ARM_AI[k], elk:'arm' + k, desc:'An arm of the Clockwork King. Destroy it, and he rebuilds it as a stronger Mk II.', flyer:false});
 const BOSS_T = {id:'gearheart', key:'b_gearheart', name:'Archimedes Gearheart', hp:150, boss:true, phased:true, passive:{}, ai:bodyAI, elk:'gearheart', desc:BDESC, flyer:false};
-const CORE_T = {key:'b_gearcore', name:'Reactor Core', hp:60, passive:{}, ai:CORE_AI, elk:'gearcore', desc:'The exposed reactor. Immune to damage, only Ice can cool it. Only hit when targeted directly.', flyer:false};
+const CORE_T = {key:'b_gearcore', name:'Reactor Core', hp:60, passive:{}, ai:CORE_AI, elk:'gearcore', desc:'The exposed reactor. Immune to damage, only Ice can cool it. Only hit by targeted attacks, splash and area damage.', flyer:false};
 SVG.b_gearheart = EBA_ART.gearheart({phase:1}); SVG.b_gearcore = EBA_ART.reactorcore();
 for(const k of ARMK) SVG['b_arm' + k] = EBA_ART.gearArm({kind:k});
 const FULL = Object.assign({}, BOSS_T, {name:'Archimedes Gearheart, the Clockwork King'});
@@ -145,7 +145,7 @@ function domeSync(){ const b = body(); if(!b || b.dead || b.phase !== 2 || PREVI
 { const _lh = loseHP; loseHP = function(t, amount){ if(t && t.elk === 'gearcore') return 0; const was = t && t.hp, r = _lh.apply(this, arguments); try { if(!PREVIEW && t && /^arm/.test(t.elk || '') && t.hp !== was) domeSync(); } catch(x){} return r; }; }
 { const _as = applyStatus;
   applyStatus = function(u, key, n){
-    if(u && u.elk === 'gearcore'){ if(key === 'ice' && n > 0 && !PREVIEW && S._coreAim === u) cool(u, n); return; }   // 12.12.: Objekt, nur bei ausdruecklichem Anwaehlen (Karte direkt auf den Core), nie durch AoE/Zufall/Splash
+    if(u && u.elk === 'gearcore'){ if(key === 'ice' && n > 0 && !PREVIEW && (S._coreAim === u || S._coreArea)) cool(u, n); return; }   // 12.12.: Objekt: Eis zaehlt bei gezieltem Anwaehlen (_coreAim) und bei Splash/AoE (_coreArea, vom Gruppenbau gesetzt); Zufall/Back/Auto-Ziele erreichen den Core nie (alive() blendet ihn aus)
     return _as.apply(this, arguments); }; }
 function cool(c, n){ const ev = EV(c), b = body(); if(!b || b.dead) return; if(ev.cr !== S.round){ ev.cr = S.round; ev.cooled = 0; }
   ev.cool = (ev.cool | 0) + n; const lim = NH() >= 3 ? 2 : 1;
@@ -162,6 +162,22 @@ function cool(c, n){ const ev = EV(c), b = body(); if(!b || b.dead) return; if(e
     const prev = S._coreAim; let tg = target; try { if(tg && typeof tg !== 'object') tg = (S.enemies || []).find(o => o.id === tg); } catch(x){}
     S._coreAim = tg && tg.elk === 'gearcore' ? tg : null;
     try { return await _pcc.apply(this, arguments); } finally { S._coreAim = prev; } }; }
+
+/* 12.12. (Nutzerregel): Der Core wird getroffen von gezielten Angriffen (Spieler waehlt ihn), Splash/Nachbarn (Radius-Gem, adjacent, Pierce) und AoE
+   (ALL enemies, Flaechenkarten, iceAll, Blizzard). Er wird NICHT getroffen von Zufall, Back Attacks, Counter Punch, Dienern, Gem-Wiederholungen ohne Ziel,
+   Bounce/Ketten, Taunt (alles ueber alive(), das ihn ausblendet). Schaden bleibt wirkungslos (loseHP -> 0), nur Eis kuehlt. Gruppenbau erweitert gezielt um den Core. */
+const coreAny = () => (S.enemies || []).find(o => o.elk === 'gearcore' && !o.dead);
+const allT = () => (S.enemies || []).filter(o => !o.dead);
+window.citAoe = function(){ if(coreAny()) S._coreArea = true; return allT(); };
+{ const _wn = withNeighbors;
+  withNeighbors = function(primary, n){ const c = coreAny(); if(!c) return _wn.apply(this, arguments);
+    const list = allT(), idx = list.indexOf(primary);
+    const others = list.filter(e => e !== primary).sort((a, b) => Math.abs(list.indexOf(a) - idx) - Math.abs(list.indexOf(b) - idx));
+    const r = [primary, ...others.slice(0, n)]; if(r.includes(c)) S._coreArea = true; return r; }; }
+{ const _chg = cardHitGroup;
+  cardHitGroup = function(c, s, primary, AL){ const co = coreAny(); if(!co) return _chg.apply(this, arguments);
+    const r = _chg.call(this, c, s, primary, allT()); if(r.includes(co)) S._coreArea = true; return r; }; }
+{ const _pc2 = playCard; playCard = async function(){ const prev = S._coreArea; S._coreArea = false; try { return await _pc2.apply(this, arguments); } finally { S._coreArea = prev; } }; }
 
 /* ---------- Phasen ---------- */
 function rerollAll(){ if(PREVIEW || S.phase === 'enemy') return; for(const x of S.enemies) if(!x.dead && (x.elk === 'gearheart' || /^arm/.test(x.elk || ''))){ x.intentDone = false; rollIntent(x); } }

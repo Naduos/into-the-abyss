@@ -135,6 +135,12 @@ s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end
 _al = "const alive = () => S.enemies.filter(e => !e.dead);"
 assert s.count(_al) == 1, s.count(_al)
 s = s.replace(_al, "const alive = () => S.enemies.filter(e => !e.dead && !e.objOnly);")
+# 12.12.: Reactor Core trifft Flaechenschaden: AoE-Gruppe, iceAll, Blizzard erweitern gezielt um den Core (citAoe in citadel_boss.js)
+for _o, _n in [("if(s.aoe) group = alive();", "if(s.aoe) group = window.citAoe ? citAoe() : alive();"),
+               ("if(s.iceAll){ alive().forEach(e => applyStatus(e, 'ice', ice(s.iceAll)));", "if(s.iceAll){ (window.citAoe ? citAoe() : alive()).forEach(e => applyStatus(e, 'ice', ice(s.iceAll)));"),
+               ("for(const e of alive()){ dealDamage(e, h.blizzardFx.dmg);", "for(const e of (window.citAoe ? citAoe() : alive())){ dealDamage(e, h.blizzardFx.dmg);")]:
+    assert s.count(_o) == 1, _o
+    s = s.replace(_o, _n)
 s = s.replace("alive().find(e => e.el === uEl)", "S.enemies.find(e => !e.dead && e.el === uEl)").replace("alive().find(e => e.el === ue)", "S.enemies.find(e => !e.dead && e.el === ue)")
 # 07.12.: Come and Get It (Knockout) – Schadensvorschau: Treffer entfernen kein Guard, geben +1 Guard (+Granite Chin)
 _gl = "if(!h.guardLock) g--; }"
