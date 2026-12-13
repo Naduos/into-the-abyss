@@ -196,9 +196,9 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
       if(d.punchCard){                                                   // Counter Punch: Upgrade je Kampfstil (Offensiv / Defensiv)
         const st = koStyleOfCard(c, d), up = !!c.upgraded, fo = isFoil(c), ref = _st.call(this, {...c, gems:(c.gems || []).filter(g => g.type === 'foilgem')});
         const def = st === 'def';
-        const dmg = up ? (def ? 10 : (fo ? 20 : 15)) : (fo ? 15 : 10);
+        const dmg = up ? (def ? 10 : (fo ? 25 : 20)) : (fo ? 15 : 10);   // 13.12. (Nutzer): offensiv-Upgrade 20 (Foil 25) statt 15/20, dafuer kein %-Max-HP-Schaden mehr
         s.punchDmg = s.punchDmg - ref.punchDmg + dmg;
-        s.punchEhp = up && !def ? (fo ? 10 : 5) : 0; s.punchGuard = up && def ? (fo ? 6 : 4) : 0;
+        s.punchEhp = 0; s.punchGuard = up && def ? (fo ? 6 : 4) : 0;
         s.punchBoth = up && !st; }
       if(c.key === 'ko_unleash' && inCombat()){ const kh = koHero(); if(kh && (kh.status.fury || 0) + koFuryGain(kh, s) >= 15) s.ax = {...s.ax, needT:1}; else s.ax = {...s.ax, needT:0}; }   // Zielwahl nur, wenn die Bedingung greift
     } catch(e){ console.error(e); }
