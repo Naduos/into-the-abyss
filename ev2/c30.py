@@ -305,7 +305,7 @@ R("""if(optHas('steal')){ const got = blockBefore - t.block; if(got > 0) gainBlo
   """if(optHas('steal')){ const got = Math.max(0, blockBefore - t.block) + Math.max(0, hpBefore - Math.max(0, t.hp)); if(got > 0) gainBlock(h, Math.round(got * (1 + .5 * (h.status.dmthief || 0)))); }""")
 # 30.11. abends: Dornen verbrauchen keinen Guard-Stack; Guard max 60 %
 R("""          if(t.passive && t.passive.thorns){ await sleep(90); dealDamage(h, t.passive.thorns); checkHeroDeaths(); if(h.dead) break; }""",
-  """          if(t.passive && t.passive.thorns){ await sleep(90); S._thornHit = true; S._thornSrc = t; try { dealDamage(h, t.passive.thorns); } finally { S._thornHit = false; S._thornSrc = null; } checkHeroDeaths(); if(h.dead) break; }""")
+  """          if(t.passive && t.passive.thorns){ await sleep(90); S._thornHit = true; try { dealDamage(h, t.passive.thorns); } finally { S._thornHit = false; } checkHeroDeaths(); if(h.dead) break; }""")
 R("""    if(!t.guardLock){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }""", """    if(!t.guardLock && !S._thornHit){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }   // Dornen-Schaden verbraucht keinen Stack""")
 R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.5;""", """const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""")
 R("""'Each stack: 10% less damage taken (max. 50%). Every hit taken removes 1 stack.'""", """'Each stack: 10% less damage taken (max. 60% at 6 stacks). Every hit taken removes 1 stack (Thorns damage does not).'""")
