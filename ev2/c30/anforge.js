@@ -25,7 +25,8 @@ function anfCur(ev, hs){
   if(!hs.find(h => h.id === id)){ const m = hs.find(h => mine(h.id)); id = (m || hs[0] || {}).id; ANF.sel[t] = id; }
   return S.heroes[id] || null;
 }
-const anfCanAct = (ev, h) => !!h && mine(h.id) && !h.dead;
+/* Nutzer 14.12.: in der Forge wertet der Host (Entscheider) alle Helden auf, jeder Spieler zusaetzlich seine eigenen */
+const anfCanAct = (ev, h) => !!h && !h.dead && (mine(h.id) || (ev.type === 'forge' && decider()));
 
 function anfTabs(ev, hs, cur){
   return hs.map(h => {
@@ -37,9 +38,9 @@ function anfTabs(ev, hs, cur){
     } else {
       const n = (ev.upBy || {})[h.id] || 0;
       sub = `Upgrades here: <b>${n}</b>`;
-      badge = mine(h.id) ? '' : `<span class="anf-vo" title="Another player's hero">${ANF_EYE}View only</span>`;
+      badge = anfCanAct(ev, h) || mine(h.id) ? '' : `<span class="anf-vo" title="Another player's hero">${ANF_EYE}View only</span>`;
     }
-    return `<div role="button" tabindex="0" class="anf-tab${h === cur ? ' cur' : ''}${mine(h.id) ? '' : ' foreign'}" data-h="${h.id}" title="${anfEsc(h.name)}"><span class="anf-pt">${heroPortrait(h.id, 38, true)}</span>
+    return `<div role="button" tabindex="0" class="anf-tab${h === cur ? ' cur' : ''}${mine(h.id) || anfCanAct(ev, h) ? '' : ' foreign'}" data-h="${h.id}" title="${anfEsc(h.name)}"><span class="anf-pt">${heroPortrait(h.id, 38, true)}</span>
       <span class="anf-tx"><span class="anf-nm"><b>${anfEsc(h.name)}</b>${badge}</span><small>${sub}</small></span></div>`;
   }).join('');
 }
@@ -79,7 +80,7 @@ function anfInfo(ev, cur){
     if(cur.gold < cost) return `<span class="anf-warn">Not enough gold for the next try (${cost} Gold).</span>`;
     return `<span>${cost ? `The next try costs <b class="anf-gtx">${cost} Gold</b>.` : 'The next try is <b class="anf-free">free</b>.'}</span>`;
   }
-  if(!mine(cur.id)){ const sl = S.roles && S.roles[cur.id];
+  if(!anfCanAct(ev, cur)){ const sl = S.roles && S.roles[cur.id];
     return `<span class="anf-vobar">${ANF_EYE}<b>View only.</b> ${anfEsc(typeof pName === 'function' && sl ? pName(sl) : 'Another player')} controls this hero.</span>`; }
   const n = cur.deck.filter(canUpgrade).length;
   return `<span>${n ? `${n} card${n === 1 ? '' : 's'} can be upgraded.` : 'Every card of this hero is already upgraded.'}</span>`;
