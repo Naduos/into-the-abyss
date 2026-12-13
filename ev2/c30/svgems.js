@@ -2,13 +2,13 @@
    Vorher: Damage-Gem nur einfach (+t), Lightning einfach, Burn/Poison/Ice nur als Text (Carry wurde nie vom Diener zugefügt).
    Jetzt: (1) Damage-Gem auf Diener-Werten (atk/blk/blkO) doppelt, Lightning-Bonus doppelt (Poison/Burn/Ice kommen schon doppelt aus stats).
    (2) Die Gem-Wirkung (stats.carry) wird beim Beschwören am Diener gespeichert (sv.cr, je Diener eigener Wert) und bei jedem Treffer des Dieners zugefügt (svHit -> S._c3cc -> c3CarryHit).
-   (2b) Flaechendiener (aoe/fuse: Leviathan, Sleeper, Exploder) bekommen KEINE Verdopplung: Damage/Value, Lightning, Poison/Burn/Ice wirken einfach (Nutzerentscheidung 13.12.). Healer/Guardian: Value-Gem doppelt (Heilung/Block), Block-Gem einfach.
+   (2b) Mehrfachtreffer-Diener (Sleeper) bekommen KEINE Verdopplung; Leviathan/Exploder doppelt wie normale Flaechenkarten (Nutzer 13.12. abends): Damage/Value, Lightning, Poison/Burn/Ice wirken einfach (Nutzerentscheidung 13.12.). Healer/Guardian: Value-Gem doppelt (Heilung/Block), Block-Gem einfach.
    (3) Text auf Karte und im Diener-Tooltip. Schwellen bleiben unberührt, Foil steckt schon in den Werten. */
 { const _st = stats; stats = function(c){
     const s = _st.apply(this, arguments);
     try { if(c && s && s.summon && SERVANTS[s.summon] && (c.gems || []).length && !s._svg){
       s._svg = 1;
-      const area = !!(SERVANTS[s.summon].aoe || SERVANTS[s.summon].fuse);   // Flaechendiener (Leviathan, Sleeper, Exploder): Gems nur einfach, keine Einzeltreffer-Verdopplung
+      const area = (SERVANTS[s.summon].hits || 1) > 1;   // nur Mehrfachtreffer (Sleeper, 2 Treffer): Gems einfach; Leviathan/Exploder wie normale Flaechenkarten doppelt (Nutzer 13.12. abends)
       if(!area && (c.gems || []).some(g => g && g.type === 'damage' && !g.rune)){
         const s0 = _st.call(this, {...c, gems:c.gems.filter(g => !(g && g.type === 'damage' && !g.rune))}), P = typeof PW !== 'undefined' ? PW[c.key] : null;
         if(s.ax && s0.ax) for(const k in s.ax) if(k.startsWith('pw_sv_')){ const dl = (s.ax[k] || 0) - (s0.ax[k] || 0); if(dl > 0) s.ax[k] += dl; }
