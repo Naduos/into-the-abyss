@@ -1,43 +1,32 @@
 /* ===== Plaguedoctor (intern deathbringer): 5 neue Virulence-Karten (13.12.2026), Entwurf tools/entwurf_plaguedoctor_virulenz_2026-12-13.md =====
-   Latent Strain (db3_latent, C), Tainted Edge (db3_taintedge, U, Any hero), Plague Pit (db3_plaguepit, R), Corpse Spores (db3_corpsespores, E), Wasting Sickness (db3_wasting, L).
+   (Latent Strain wurde am 13.12. entfernt.) Tainted Edge (db3_taintedge, U, Any hero), Plague Pit (db3_plaguepit, R), Corpse Spores (db3_corpsespores, E), Wasting Sickness (db3_wasting, L).
    *** GESPERRT: PD_VIR_LOCKED = true -> die Karten werden gar nicht in CARDS eingetragen. Damit tauchen sie nirgends auf (Belohnungen, Shop, Events, Zufallskarten,
    Anomaly, Fae-Tausch, Kopien, Glossar, Klassenwahl-Vorschau, Achievements, Statistiken). Freischalten = EINE Zeile: PD_VIR_LOCKED = false. ***
-   Tests/Tester: im Spiel pdvRegister() aufrufen (idempotent), dann sind die Karten da (newCard('db3_latent') usw.).
-   Neue Status (immer registriert, ohne Karten wirkungslos): dbTaint (Held, Buff, Zahl = Virulence pro Angriffskarte, nur dieser Zug), dbWaste (Held, Power-Buff, Zahl = Obergrenze in %).
+   Tests/Tester: im Spiel pdvRegister() aufrufen (idempotent), dann sind die Karten da (newCard('db3_plaguepit') usw.).
+   Neue Status (immer registriert, ohne Karten wirkungslos): dbTaint (GEGNER-Debuff 'Tainted', Zahl = Zuege (1 = diese Runde), Staerke e.dbTaintN: Angriffskarten legen N statt 1 Virulence), dbWaste (Held, Stufen-Power-Buff 'max': Zahl = Obergrenze in %, Kopien (bcp) = % je Virulence).
    Alle Werte der offenen Fragen stehen in PDV (leicht aenderbar). Alles laeuft ueber Kartenaktionen/Gegnerphase (Replay-deterministisch), neue Zustaende stehen im stateStr. */
 const PD_VIR_LOCKED = true;
 const PDV = {
-  latentMax:5,        // Frage 2: Latent Strain, Countdown hoechstens so viele Zuege (beliebig verzoegern = 99)
-  latentLater:1,      // Zuege Verzoegerung pro Karte
   wastePer:1,         // Wasting Sickness: % weniger Schaden je Virulence
-  wasteHard:75,       // Frage 3: harte Grenze (Summe aller Kopien, in %)
+  wasteHard:75,       // Sicherheitsnetz: harte Grenze in % (die Obergrenze der Karte ist je Variante fest 30/40/45/60)
   wasteBoss:1,        // Frage 3: Faktor auf die Rate bei Bossen (1 = keine Abschwaechung, 0.5 = halbe Rate)
   sporeZeroAll:false, // Frage 4: Corpse Spores, Patient Zero springt auf ALLE (false = nur auf den naechsten)
-  taintCredit:'doctor'// Frage 5: Tainted Edge, Outbreak-Gutschrift: 'doctor' (Plaguedoctor) oder 'attacker' (angreifender Held)
 };
 /* Frage 1 (Plague Pit: Zusatz-Draw bei Einzelgegnern) ist bewusst NICHT gebaut: kein Zusatz-Draw. */
 const PDV_O = 'stroke="#0a0612" stroke-width="2" stroke-linejoin="round"';
 const PDV_ARTS = {
-// Latent Strain: gruener Kokon mit schlafendem lila Erreger, goldene Sanduhr davor
-db3_latent: `<circle cx="27" cy="27" r="23" fill="#14221a"/>
-<ellipse cx="24" cy="27" rx="15" ry="19" fill="#7cd42a" ${PDV_O}/>
-<ellipse cx="24" cy="27" rx="10" ry="14" fill="#3f7a16" opacity=".7"/>
-<g transform="translate(24 27)"><g stroke="#2a0f45" stroke-width="2.4" stroke-linecap="round">${[0,45,90,135,180,225,270,315].map(a => `<path transform="rotate(${a})" d="M6 0 L10 0"/>`).join('')}</g><circle r="6.5" fill="#b04aff" stroke="#2a0f45" stroke-width="1.6"/><path d="M-3 -1 Q-1.5 1 0 -1 M1 -1 Q2.5 1 4 -1" stroke="#2a0f45" stroke-width="1.2" fill="none"/></g>
-<path d="M14 15 Q17 10 22 9.5" stroke="#fff" stroke-width="1.3" fill="none" opacity=".4" stroke-linecap="round"/>
-<g transform="translate(40 37)"><path d="M-7 -11 H7 L1 0 L7 11 H-7 L-1 0Z" fill="#ffd36a" ${PDV_O}/><path d="M-4 -8 H4 L0 -2Z" fill="#b04aff"/><path d="M-4 9 H4 L0 4Z" fill="#b04aff"/><path d="M-8 -12 H8 M-8 12 H8" stroke="#5a3a10" stroke-width="3" stroke-linecap="round"/></g>`,
-// Tainted Edge: Dolch, dessen Klinge in gruen-lila Schleim getaucht ist, Tropfen fallen
+// Tainted Edge: gruen-lila Zielscheibe mit Schleim, Dolch steckt in der Mitte, Tropfen
 db3_taintedge: `<circle cx="27" cy="27" r="23" fill="#1c1428"/>
-<g transform="rotate(45 27 27)">
-<path d="M27 2 L32 9 L32 31 L22 31 L22 9Z" fill="#d8e4ee" ${PDV_O}/>
-<path d="M29.4 9 L29.4 22" stroke="#fff" stroke-width="1.1" opacity=".4" stroke-linecap="round"/>
-<path d="M22 17 Q24.5 13.5 27 17 Q29.5 13 32 17 L32 31 L22 31Z" fill="#7cd42a" stroke="#0a0612" stroke-width="1.5" stroke-linejoin="round"/>
-<path d="M24 20 Q25.5 23 24 26" stroke="#d8ff9a" stroke-width="1.2" fill="none" opacity=".5" stroke-linecap="round"/>
-<path d="M17 31 H37" stroke="#0a0612" stroke-width="6.4" stroke-linecap="round"/><path d="M17 31 H37" stroke="#c9a14a" stroke-width="3.6" stroke-linecap="round"/>
-<path d="M27 32 V43" stroke="#0a0612" stroke-width="7" stroke-linecap="round"/><path d="M27 32 V43" stroke="#8a5a2a" stroke-width="4.2" stroke-linecap="round"/>
-<circle cx="27" cy="46" r="3.6" fill="#ffd36a" ${PDV_O}/>
-</g>
-<path d="M33 31 Q31.5 35 33 38 Q35 35 33.6 31Z" fill="#b04aff" stroke="#0a0612" stroke-width="1.2" stroke-linejoin="round"/>
-<circle cx="33" cy="43" r="2.6" fill="#7cd42a" stroke="#0a0612" stroke-width="1.2"/><circle cx="40" cy="39" r="1.9" fill="#b04aff" stroke="#0a0612" stroke-width="1.1"/>`,
+<circle cx="27" cy="29" r="19" fill="#3a2a5a" ${PDV_O}/><circle cx="27" cy="29" r="13" fill="#7cd42a" ${PDV_O}/><circle cx="27" cy="29" r="7" fill="#b04aff" ${PDV_O}/>
+<path d="M9 29 H14 M40 29 H45 M27 11 V16 M27 42 V47" stroke="#e0b0ff" stroke-width="2.2" stroke-linecap="round"/>
+<path d="M16 22 Q19 18 24 17" stroke="#fff" stroke-width="1.3" fill="none" opacity=".4" stroke-linecap="round"/>
+<g transform="translate(27 29) rotate(35)">
+<path d="M0 0 L-3 -10 L-3 -23 L3 -23 L3 -10Z" fill="#d8e4ee" ${PDV_O}/>
+<path d="M-9 -23 H9" stroke="#0a0612" stroke-width="6" stroke-linecap="round"/><path d="M-9 -23 H9" stroke="#c9a14a" stroke-width="3.2" stroke-linecap="round"/>
+<path d="M0 -24 V-31" stroke="#0a0612" stroke-width="6.6" stroke-linecap="round"/><path d="M0 -24 V-31" stroke="#8a5a2a" stroke-width="3.8" stroke-linecap="round"/>
+<path d="M-3 -10 Q-1 -13 0 -10 Q1.6 -14 3 -10 L3 -16 L-3 -16Z" fill="#7cd42a"/></g>
+<path d="M34 34 Q32.5 38 34 41 Q36 38 34.6 34Z" fill="#b04aff" stroke="#0a0612" stroke-width="1.2" stroke-linejoin="round"/>
+<circle cx="37" cy="45" r="2.6" fill="#7cd42a" stroke="#0a0612" stroke-width="1.2"/><circle cx="19" cy="40" r="1.9" fill="#b04aff" stroke="#0a0612" stroke-width="1.1"/>`,
 // Plague Pit: dunkle Grube, drei lila und gruene Stroeme fliessen hinein
 db3_plaguepit: `<circle cx="27" cy="27" r="23" fill="#1a1022"/>
 <ellipse cx="27" cy="35" rx="20" ry="11" fill="#3a2a18" ${PDV_O}/>
@@ -76,23 +65,34 @@ const PDV_ICONS = {
 
 Object.assign(SVG, PDV_ICONS);
 Object.assign(STATUS, {
-  dbTaint:{icon:'dbTaintIcon', tip:n => `Tainted Edge (buff): this turn, your attack cards apply ${n} Virulence to every enemy they hit.`},
-  dbWaste:{icon:'dbWasteIcon', tip:n => `Wasting Sickness (buff): Infected enemies deal 1% less damage per Virulence (max ${n}%).`},
+  dbTaint:{icon:'dbTaintIcon', tip:(n, u) => { const k = dbTaintN(u); return `Tainted (debuff, this turn): Attack cards of every hero that hit this enemy add ${k + dbHerald()} Virulence instead of ${1 + dbHerald()} (needs Infection).`; }},
+  dbWaste:{icon:'dbWasteIcon', tip:(n, u) => { const r = pdvWasteRate(u); return `Wasting Sickness (buff): Infected enemies deal ${r}% less damage per Virulence (max ${n}%).`; }},
 });
-Object.assign(STATUS_LABEL, {dbTaint:'Tainted Edge', dbWaste:'Wasting Sickness'});
+Object.assign(STATUS_LABEL, {dbTaint:'Tainted', dbWaste:'Wasting Sickness'});
+['dbTaint'].forEach(k => { DEBUFF_SET.add(k); if(!ENEMY_DEBUFFS.includes(k)) ENEMY_DEBUFFS.push(k); });
+BUFF_LEVEL_KEYS.dbWaste = 'max';                    // Obergrenze = hoechste gespielte Variante; Kopien (bcp) erhoehen den % je Virulence
+{ const _fb = foilBuffText; foilBuffText = function(t){ const r = _fb.apply(this, arguments);   // Foil-Kopie von Wasting Sickness: 1,5 % je Virulence (Obergrenze bleibt)
+    return /less damage per Virulence/.test(r) ? r.replace(/\b1% less/, '<b class="up">1.5</b>% less') : r; }; }
+DBF_COL.dbTaint = '#7cd42a';
+DBF_FX.dbTaint = (u, c, d) => {
+  AX.icon(u, SVG.dbTaintIcon.replace('width="22" height="22"', 'width="46" height="46"'), [{transform:'translate(0,-46px) scale(.4) rotate(-40deg)', opacity:0}, {transform:'translate(0,-8px) scale(1.15) rotate(0deg)', opacity:1, offset:.5}, {transform:'translate(0,2px) scale(1)', opacity:0}], 600, {at:'top', dy:8, delay:d, z:27, cls:'ax-g', c});
+  AX.sparks(u, [c, '#b04aff', '#d8ff9a'], 8, {dist:32, sz:4, shape:'bubble', delay:d + 300, dur:520}); AX.ring(u, c, 70, {at:'feet', flat:true, delay:d + 280, dur:460}); };
 RADIUS_NO_BUFF.add('dbWaste');                       // Klassen-Buff: Radius-Gem sockelt nicht
-try { for(const k of ['db3_taintedge']){ RAD_ALLY_BUFF.add(k); RAD_ALLY_ALL.add(k); RADIUS_OK.add(k); C3_RADIUS_NONE.delete(k); } } catch(e){ console.error(e); }   // Radius auf Tainted Edge: radiusSpread kopiert dbTaint auf weitere Helden (wie Overflowing Light)
+try { for(const k of ['db3_taintedge']) C3_RADIUS_NONE.add(k); } catch(e){ console.error(e); }   // Debuff auf einen Gegner: kein Radius (kopiert sonst Status/Staerke unkontrolliert)
+try { if(!GM4_D.ax.includes('dbTaint')) GM4_D.ax.push('dbTaint'); GMV_C = null; gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); }   // Malice/Equilibrium wirken auf Tainted (Bolster nur auf Buffs)
 if(!FOIL_FIELDS.ax.includes('dbTaint')) FOIL_FIELDS.ax.push('dbTaint');
-try { if(!GM4_B.ax.includes('dbTaint')) GM4_B.ax.push('dbTaint'); GMV_C = null; gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); }   // Bolster/Equilibrium wirken auf Tainted Edge (nicht Malice)
+const dbTaintN = u => (u && u.status && u.status.dbTaint && u.dbTaintN) || 1;
 
 /* ---------- Wasting Sickness: Infizierte Gegner machen weniger Schaden ---------- */
+const pdvWasteRate = u => Math.round(bcp(u, 'dbWaste') * PDV.wastePer * 10) / 10;   // % je Virulence: 1 pro Kopie (Foil-Kopie 1,5)
 function pdvWastePct(e){
   if(!e || e.hero || !e.status || !e.status.dbInfect) return 0;
-  const cap = Math.min(PDV.wasteHard, living().reduce((a, u) => a + (u.status.dbWaste || 0), 0));
-  if(!(cap > 0)) return 0;
-  let p = Math.min(cap, e.status.dbVir || 0) * PDV.wastePer;
-  if(e.boss) p *= PDV.wasteBoss;
-  return Math.round(p);
+  let best = 0;
+  for(const u of Object.values(S.heroes || {})){                           // bleibt auch nach dem Tod des Wirkers (Kampf-Power)
+    const cap = Math.min(PDV.wasteHard, (u.status && u.status.dbWaste) || 0); if(!(cap > 0)) continue;
+    let p = Math.min(cap, (e.status.dbVir || 0) * pdvWasteRate(u)); if(e.boss) p *= PDV.wasteBoss;
+    best = Math.max(best, p); }
+  return Math.round(best);
 }
 { const _am = c3AtkMod; c3AtkMod = function(e, v){
     v = _am.apply(this, arguments);
@@ -102,18 +102,10 @@ function pdvWastePct(e){
     try { const p = pdvWastePct(u); if(p > 0) r += ` Wasting Sickness: deals ${p}% less damage.`; } catch(x){}
     return r; }; }
 
-/* ---------- Tainted Edge: dbTaint am Helden, Angriffskarten legen Virulence auf jeden getroffenen Gegner (einmal pro Karte und Ziel) ---------- */
-function pdvTaintBy(h){ return PDV.taintCredit === 'attacker' ? h : (S.heroes[h.dbTaintBy] && !S.heroes[h.dbTaintBy].dead ? S.heroes[h.dbTaintBy] : (living().find(u => u.spec === 'deathbringer') || h)); }
-{ const _oh = krOnHit; krOnHit = function(h, s, t, K, dealt){
-    const r = _oh.apply(this, arguments);
-    try { const n = h && h.status && h.status.dbTaint;
-      if(n > 0 && K && K.atk && t && !t.hero && !t.dead && t.hp > 0){
-        const seen = K.taintSeen || (K.taintSeen = new Set());
-        if(!seen.has(t)){ seen.add(t); dbApply(t, n, pdvTaintBy(h)); } } } catch(x){ console.error(x); }
-    return r; }; }
+/* ---------- Tainted Edge: Debuff am Gegner, Angriffskarten legen dort N statt 1 Virulence (der Bump steht in plague.js, dbAtkAdd) ---------- */
 { const _te = m2TeamTurnEnd; m2TeamTurnEnd = async function(){
     const r = await _te.apply(this, arguments);
-    try { for(const u of heroList()) if(u.status && u.status.dbTaint){ delete u.status.dbTaint; delete u.dbTaintBy; if(!PREVIEW) updateUnit(u); } } catch(x){}
+    try { for(const e of (S.enemies || [])) if(e.status && e.status.dbTaint){ delete e.status.dbTaint; delete e.dbTaintN; if(!PREVIEW) updateUnit(e); } } catch(x){}
     return r; }; }
 
 /* ---------- Corpse Spores: Sprung beim Tod auf ALLE anderen Gegner ---------- */
@@ -157,30 +149,28 @@ function pdvGather(h, t){
     const x = s.ax, t = K.c3t && !K.c3t.hero ? K.c3t : null;
     if(x.dbGather && t && !t.dead) pdvGather(h, t);                         // zuerst buendeln, dann legt der normale dbInf-Block die eigene Virulence drauf
     await _post.apply(this, arguments);
-    if(x.dbLater && t && !t.dead && t.status.dbInfect){                      // Latent Strain: Ausbruch spaeter (nie ueber die Obergrenze, nie kuerzer als vorher)
-      const cur = t.status.dbInfect; t.status.dbInfect = Math.max(cur, Math.min(PDV.latentMax, cur + x.dbLater)); if(!PREVIEW) updateUnit(t); }
-    if(x.dbTaint){ const u = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h;   // Tainted Edge: Status auf den Zielhelden
-      applyStatus(u, 'dbTaint', x.dbTaint); u.dbTaintBy = h.id; }
+    if(x.dbTaint && t && !t.dead){                                           // Tainted Edge: Debuff auf den Gegner (Dauer fix diese Runde, Staerke addiert sich)
+      const had = !!t.status.dbTaint; if(!had) applyStatus(t, 'dbTaint', 1);
+      t.dbTaintN = (had ? (t.dbTaintN || 0) : 0) + x.dbTaint; if(!PREVIEW) updateUnit(t); }
   }; }
 
 /* Koop: neue Zustaende im Pruefwert */
 { const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments);
-    try { for(const u of heroList()) if(u.status && (u.status.dbTaint || u.status.dbWaste)) t += 'dv' + u.id + ':' + (u.status.dbTaint || 0) + ':' + (u.status.dbWaste || 0) + ':' + (u.dbTaintBy || '') + ';'; } catch(x){}
+    try { for(const u of heroList()) if(u.status && u.status.dbWaste) t += 'dw' + u.id + ':' + u.status.dbWaste + ':' + bcp(u, 'dbWaste') + ';';
+      for(const e of (S.enemies || [])) if(e.status && e.status.dbTaint) t += 'dt' + e.id + ':' + (e.dbTaintN || 0) + ';'; } catch(x){}
     return t; }; }
 
 /* ---------- Die Karten (gesperrt, solange PD_VIR_LOCKED) ---------- */
 function pdvRegister(){
-  if(CARDS.db3_latent) return;
+  if(CARDS.db3_plaguepit) return;
   for(const k in PDV_ARTS){ CARD_ART[k] = PDV_ARTS[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${PDV_ARTS[k]}</svg>`; }
   const V = (x, b, k) => C3V(x, b, k), VIR = ['Virulence', 'Outbreak'];
   c3Add({
-    db3_latent:{name:'Latent Strain', rarity:'common', cost:1, type:'skill', ax:{c3:'db', dbInf:5, dbLater:PDV.latentLater, needT:1}, up:{ax:{dbInf:3}}, upText:'8 Virulence', c3kw:VIR,
-      c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence.`, `The target's Infection breaks out ${x.dbLater} turn${x.dbLater === 1 ? '' : 's'} later (max ${PDV.latentMax} turns).`]},
-    db3_taintedge:{name:'Tainted Edge', rarity:'uncommon', cost:1, type:'skill', allyTarget:true, ax:{c3:'db', dbTaint:3}, up:{ax:{dbTaint:2}}, upText:'5 Virulence', c3kw:['Virulence'],
-      c3txt:(s, x, b) => [`This turn, the hero's attack cards apply ${V(x, b, 'dbTaint')} Virulence to every enemy they hit.`]},
+    db3_taintedge:{name:'Tainted Edge', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'db', dbTaint:3, needT:1}, up:{ax:{dbTaint:1}}, upText:'4 Virulence', c3kw:['Virulence', 'Infection'],
+      c3txt:(s, x, b) => [`This turn, Attack cards of every hero add ${V(x, b, 'dbTaint')} Virulence to the Infected target instead of 1.`]},
     db3_plaguepit:{name:'Plague Pit', rarity:'rare', cost:1, type:'skill', ax:{c3:'db', dbInf:6, dbGather:1, needT:1}, up:{ax:{dbInf:3}}, upText:'9 Virulence', c3kw:[...VIR, 'Infection'],
       c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence.`, 'Gather the Infections of ALL other enemies into the target.']},
-    db3_corpsespores:{name:'Corpse Spores', rarity:'epic', cost:2, type:'attack', dmg:11, ax:{c3:'db', dbSpore:1}, up:{dmg:4}, upText:'15 damage', c3kw:['Infection'],
+    db3_corpsespores:{name:'Corpse Spores', rarity:'epic', cost:2, type:'attack', dmg:15, ax:{c3:'db', dbSpore:1}, up:{dmg:4}, upText:'19 damage', c3kw:['Infection'],
       c3txt:() => [cnd(cndOn('dbInfKill'), 'If this kills an Infected enemy: its Infection jumps to ALL other enemies.')]},
     db3_wasting:{name:'Wasting Sickness', rarity:'legendary', cost:2, type:'buff', buff:{key:'dbWaste', n:30}, buffText:'Infected enemies deal 1% less damage per Virulence (max 30%).', buffTextUp:'Infected enemies deal 1% less damage per Virulence (max <b class="up">40</b>%).', up:{buffN:10}, upText:'max 40%', c3kw:['Virulence', 'Infection']},
   }, 'assassin', 'deathbringer');

@@ -11,6 +11,7 @@
 const DB_TURNS = 3;
 Object.assign(SVG, DB_ICONS);
 for(const k in DB_ARTS){ CARD_ART[k] = DB_ARTS[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${DB_ARTS[k]}</svg>`; }
+const dbAtkAdd = t => ((t && t.status && t.status.dbTaint && t.dbTaintN) || 1) + dbHerald();   // Virulence je Angriffskarte auf einen Infizierten: 1 (Tainted: N) + Herald
 const dbHerald = () => living().reduce((a, u) => a + (u.status.dbHerald || 0), 0);
 GLOSS_STATUS.push(
   ['dbInfectIcon', 'Virulence', 'The strength of an Infection. An enemy has only one Infection: more Virulence adds to its Outbreak damage but never restarts the countdown. Applying Virulence to a healthy enemy starts an Infection that breaks out after 3 enemy turns. Attack cards of every hero that hit an Infected enemy add 1 Virulence.'],
@@ -26,8 +27,8 @@ Object.assign(DBF_COL, {dbInfect:'#b04aff', dbVir:'#b04aff', dbZero:'#7cd42a'});
 const dbPlural = n => n === 1 ? '' : 's';
 Object.assign(STATUS, {
   dbInfect:{icon:'dbInfectIcon', tip:(n, u) => { const v = (u && u.status && u.status.dbVir) || 0;
-    return `Infection: breaks out in ${n} turn${dbPlural(n)} (end of its turn) and deals ${v} damage (Virulence ${v}, ignores Block). More Virulence adds damage but never restarts the countdown. Attack cards of every hero that hit it add ${1 + dbHerald()} Virulence.`; }},
-  dbVir:{icon:'dbOutbreakIcon', tip:n => `Virulence ${n}: the damage of this enemy's Outbreak. Attack cards of every hero that hit it add ${1 + dbHerald()} more. Cleanse removes it and ends the Infection.`},
+    return `Infection: breaks out in ${n} turn${dbPlural(n)} (end of its turn) and deals ${v} damage (Virulence ${v}, ignores Block). More Virulence adds damage but never restarts the countdown. Attack cards of every hero that hit it add ${dbAtkAdd(u)} Virulence.`; }},
+  dbVir:{icon:'dbOutbreakIcon', tip:(n, u) => `Virulence ${n}: the damage of this enemy's Outbreak. Attack cards of every hero that hit it add ${dbAtkAdd(u)} more. Cleanse removes it and ends the Infection.`},
   dbZero:{icon:'dbZeroIcon', tip:() => "Patient Zero: this enemy's next Outbreak also hits ALL other enemies for the same damage."},
   dbFever:{icon:'dbFeverIcon', tip:n => `Fever Pitch (buff): at the start of your turn, each Infected enemy gains ${n} Virulence.`},
   dbEndless:{icon:'dbEndlessIcon', tip:(n, u) => { const c = u ? bcp(u, 'dbEndless') : 1, f = Math.round(c * 10) / 10; return `Endless Plague (buff): after an Outbreak, the Infection starts over with its Virulence multiplied by the copies played (Foil counts 1.5).${u && f > 1 ? ` Now Virulence ×${f}.` : ''}`; }},
@@ -131,7 +132,7 @@ function dbJump(e, J){                                                    // Geg
     const r = _oh.apply(this, arguments);
     try { if(K && K.atk && t && !t.hero && !t.dead && t.hp > 0 && t.status.dbInfect){
         const seen = K.dbSeen || (K.dbSeen = new Set());
-        if(!seen.has(t)){ seen.add(t); dbBump(t, 1 + dbHerald()); } } } catch(x){}
+        if(!seen.has(t)){ seen.add(t); dbBump(t, dbAtkAdd(t)); } } } catch(x){}
     return r; }; }
 /* Koop: Infection im Pruefwert */
 { const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments);

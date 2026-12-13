@@ -205,12 +205,11 @@ function b2Hint(h, c, d, s, t){                        // -> {skip, bonus}
       else if(isMark && mk < 20 && others.some(x => (cardD(x).crit) && b2Cost(x) + cc <= en)) H.bonus += 2;
     }
   }
-  if(h.spec === 'deathbringer' && s && s.ax && s.ax.c3 === 'db'){                                // Plaguedoctor-Virulenzkarten (13.12.): Plague Pit, Latent Strain, Tainted Edge, Corpse Spores
+  if(h.spec === 'deathbringer' && s && s.ax && s.ax.c3 === 'db'){                                // Plaguedoctor-Virulenzkarten (13.12.): Plague Pit, Tainted Edge, Corpse Spores
     const x = s.ax, en = S.enemies.filter(e => !e.dead), tg = t ? S.enemies.find(e => e.id === t) : null;
     if(x.dbGather && tg){ const oth = en.filter(e => e !== tg && e.status.dbInfect).length; if(!(oth >= 2 || tg.boss)) H.skip = true; else H.bonus += 2 * oth; }   // Pit nur mit >= 2 anderen Infizierten oder auf einen Boss
-    if(x.dbLater && tg && tg.status.dbInfect){ const inf = tg.status.dbInfect; if((tg.status.dbVir || 0) >= tg.hp + (tg.block || 0) && inf <= 1) H.skip = true; else if(inf <= 2) H.bonus += 2; }   // nie den toedlichen Outbreak verzoegern
-    if(x.dbTaint){ const rec = (t && S.heroes[t]) || h; const atk = rec.hand.filter(q => q !== c && cardD(q).type === 'attack' && b2Playable(rec, q));
-      if(rec.turnDone || (rec !== h && rec.dead) || !atk.length) H.skip = true; else H.bonus += 2 * Math.min(atk.length, 3) + (atk.some(q => stats(q).aoe) ? 3 : 0); }   // nur, wenn der Held danach noch Angriffe spielt
+    if(x.dbTaint){ const atk = h.hand.filter(q => q !== c && cardD(q).type === 'attack' && b2Playable(h, q));   // Tainted nur auf Infizierte, wenn danach Angriffe folgen
+      if(!tg || !tg.status.dbInfect || !atk.length) H.skip = true; else H.bonus += 2 * Math.min(atk.length, 3); }
     if(x.dbSpore && tg && tg.status.dbInfect && (s.dmg || 0) >= tg.hp + (tg.block || 0)) H.bonus += 3 + 2 * Math.max(0, en.length - 1);   // Kill auf Infizierten mit Dienern: Sprung auf alle
   }
   if(h.spec === 'rift'){
