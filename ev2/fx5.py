@@ -72,7 +72,7 @@ rep("bus.gain.value = (0.9 + Math.random() * 0.2) * (kind === 'card' && opt === 
 rep("    for(const [k, o, t] of list){ if(k === 'hit') last.hitE = last.hitH = undefined; SFX[k](ctx, g, t, o); }",
     "    for(const [k, o, t] of list){ if(k === 'hit') last.hitE = last.hitH = undefined; const bg = ctx.createGain(); bg.gain.value = sfxGain(k, o); bg.connect(g.sfx); SFX[k](ctx, Object.assign({}, g, {sfx:bg}), t, o); }")
 rep("    master.connect(comp); comp.connect(out);",
-    "    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;   // Limiter auf die Gesamtausgabe\n    master.connect(comp); comp.connect(lim); lim.connect(out);")
+    "    const lim = ctx.createDynamicsCompressor(); lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.12;   // Limiter auf die Gesamtausgabe\n    const clip = ctx.createWaveShaper(), cv = new Float32Array(2048); for(let i = 0; i < 2048; i++){ const x = i / 1023.5 - 1, a = Math.abs(x); cv[i] = Math.sign(x) * (a <= .7 ? a : .7 + .25 * Math.tanh((a - .7) / .25)); } clip.curve = cv; clip.oversample = '2x';   // 13.12. Sound-Mix: weiche Saettigung statt Uebersteuern (Decke ca. -0,5 dBFS)\n    master.connect(comp); comp.connect(lim); lim.connect(clip); clip.connect(out);")
 
 # ---------- Thief & Co.: Münzen fliegen vom Ziel zum Helden, wenn er im Kampf Gold bekommt
 COIN = r"""

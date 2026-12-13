@@ -90,6 +90,7 @@ _files += ['finsanctum.js']   # 10.12.: Endboss Paket 3: Sanctum of the Last Hop
 _files += ['finbar.js']   # 10.12. Endboss Paket 10: Fortschritts-Coda (Sanctum-Perle + Augen-Raute) in der Run-Leiste, nur bei FIN_ON
 _files += ['gem_icons_old.js']   # 11.12.: Symbole fuer alle 79 aelteren Gems ohne Motiv (Grund- und Klassen-Gems), Bauart wie gem_icons_1211.js, nach prismatic.js (auch auf Prismatic-Steinen)
 _files += ['dthprev.js']   # 12.12.: Todesvorschau (Totenkopf) wie der echte Gegnerzug: DoT-Tod/Zwilling-Recalibrating zaehlen nicht, KO-Punch-/Zugende-Heilung vor den Treffern, Gift-Tod auch bei vollem Block
+_files += ['sndmix.js']   # 13.12.: Sound-Mix – aeusserster AUDIO.sfx-Wrapper (Pegel je Kategorie, Mitten-/Obertonschicht, Entschaerfung)
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
