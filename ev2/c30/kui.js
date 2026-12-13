@@ -26,6 +26,44 @@ st.textContent = `@font-face{font-family:'KLilita';font-weight:400;font-display:
 .unit.player .uname .who:empty{display:none}
 .unit.player.active .uname .who{color:#ffd860;box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 3px 0 ${K},0 0 0 2px #ffcf3a}
 .unit.player.dead .uname .who{filter:grayscale(1) brightness(.6);opacity:.75}`;
+/* 13.12. (3) Knoepfe "flach im Comic-Stil" (Nutzerwahl Entwurf B): Indigo-Flaeche, dicke Kontur, harter versetzter Schatten, leicht
+   ungleiche Ecken, Lilita mit Kontur; Hauptknopf sattgelb, Gefahr rot. Gilt fuer Menues ausserhalb des Kampfs, Kampf-HUD oben,
+   Heldenumschalter und End Turn. Unveraendert: Bildkarten (Events, Lagerfeuer-Kacheln, Spielstaende), Spielkarten, An/Aus-Schalter.
+   Hohe Spezifitaet, weil ui_temple.css/btn.py mit 'html body .tpl button...' und !important arbeiten. */
+const P = 'html:not(.k0):not(.k1) body:not(.k2):not(.k3)', I = '#0d0a1c';
+const SEC = ['button.b-sec', 'button.mbtn:not(.b-pri):not(.gold):not(.danger):not(.red):not(.copybtn)', 'button.ti-btn.ti-sec', 'button.tpl-btn:not(.gold):not(.red)',
+  'button.skip', 'button.inv-tab', 'button.hs-cbbtn', '.tpl-stone', 'button.hudBtn', 'button#menuBtn', 'button#statsBtn', 'button#invBtn', 'button#achHud', 'button.hsw'];
+const PRI = ['button.b-pri:not(#optLog)', 'button.ti-btn.ti-play', 'button.tpl-btn.gold', 'button.hs-go', '.tpl-gold', 'button#endTurn'];
+const DAN = ['button.mbtn.danger', 'button.tpl-btn.red'];
+const ALL = SEC.concat(PRI, DAN), J = (L, suf = '') => L.map(x => `${P} ${x}${suf}`).join(',');
+const OLI = `-1px -1px 0 ${I},1px -1px 0 ${I},-1px 1px 0 ${I},1px 1px 0 ${I}`;
+st.textContent += `
+${J(ALL)}{font-family:${F}!important;font-weight:400!important;letter-spacing:.4px!important;border:2.5px solid ${I}!important;border-radius:9px 4px 9px 4px!important;transition:transform .1s,background .12s!important}
+${J(ALL, '::after')}{content:none!important;display:none!important}
+${J(SEC)}{background:#3d3270!important;color:#f4efff!important;text-shadow:${OLI},0 2px 0 ${I}!important;box-shadow:inset 0 -4px 0 #2c2356,inset 0 2px 0 #5a4c98,4px 4px 0 ${I}!important}
+${J(PRI)}{background:#ffc93c!important;color:#fff!important;text-shadow:-1.5px -1.5px 0 ${I},1.5px -1.5px 0 ${I},-1.5px 1.5px 0 ${I},1.5px 1.5px 0 ${I},0 2px 0 ${I}!important;box-shadow:inset 0 -4px 0 #e89a1a,inset 0 2px 0 #ffe48a,4px 4px 0 ${I}!important}
+${J(DAN)}{background:#a8323a!important;color:#fff!important;text-shadow:${OLI},0 2px 0 ${I}!important;box-shadow:inset 0 -4px 0 #7e2028,inset 0 2px 0 #d05a5a,4px 4px 0 ${I}!important}
+${J(ALL, ' small')},${J(ALL, ' .tpl-l small')}{font-family:Inter,sans-serif!important;letter-spacing:0!important;text-shadow:none!important}
+${J(SEC, ' small')}{color:#cfc6f0!important}${J(PRI, ' small')}{color:#5a3008!important}${J(DAN, ' small')}{color:#ffd8d4!important}
+${J(SEC, ':hover:not(:disabled)')}{background:#4c3f8a!important}
+${J(PRI, ':hover:not(:disabled)')}{background:#ffd65c!important}
+${J(DAN, ':hover:not(:disabled)')}{background:#bc3c44!important}
+${J(ALL, ':hover:not(:disabled)')}{transform:translate(-1px,-1px)!important}
+${J(SEC, ':active:not(:disabled)')}{transform:translate(3px,3px)!important;box-shadow:inset 0 2px 0 #2c2356,1px 1px 0 ${I}!important}
+${J(PRI, ':active:not(:disabled)')}{transform:translate(3px,3px)!important;box-shadow:inset 0 2px 0 #e89a1a,1px 1px 0 ${I}!important}
+${J(DAN, ':active:not(:disabled)')}{transform:translate(3px,3px)!important;box-shadow:inset 0 2px 0 #7e2028,1px 1px 0 ${I}!important}
+${J(ALL, ':disabled')}{filter:grayscale(.9) brightness(.7)!important;opacity:.65!important;cursor:default!important;transform:none!important}
+${P} button.tpl-btn .tpl-ico{background:#2c2356!important;border-color:${I}!important;box-shadow:none!important}
+${P} button.tpl-btn.gold .tpl-ico{background:#fff1c0!important}
+${P} button.tpl-btn.red .tpl-ico{background:#7e2028!important}
+${P} button.tpl-btn .tpl-k{font-family:Inter,sans-serif!important;color:#e8e0ff!important;background:#2c2356!important;border-color:${I}!important;text-shadow:none!important}
+${P} button.tpl-btn.gold .tpl-k{color:#5a3008!important;background:#ffe48a!important}
+${P} button.hsw.on,${P} button.inv-tab.on{background:#5a4ca8!important;color:#ffd860!important;box-shadow:inset 0 -3px 0 #3d3270,3px 3px 0 ${I},0 0 0 2px #ffc93c!important}
+${P} button.hsw{box-shadow:inset 0 -3px 0 #2c2356,inset 0 2px 0 #5a4c98,3px 3px 0 ${I}!important}
+${P} button.hsw span,${P} button.hsw b{font-family:${F}!important;font-weight:400!important}
+${P} button.hudBtn span{background:rgba(13,10,28,.45)!important;color:#fff!important}
+${P} button#endTurn{font-size:24px!important}
+${P} button#endTurn small{font-family:Inter,sans-serif!important;color:#5a3008!important}`;
 document.head.appendChild(st);
 if(document.fonts && document.fonts.load) document.fonts.load("14px KLilita").then(() => { try { (S.enemies || []).forEach(e => window.fitEnemyName && fitEnemyName(e, 1)); } catch(x){} });
 })();
