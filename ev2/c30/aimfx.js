@@ -19,9 +19,9 @@ function aimEnemySet(c, hov){
   if(tgt && !taunt && !hov) return null;                            // Taunt zwingt das Ziel: gilt sofort, egal wo die Maus ist
   let prims;
   if(s.aoe){ AL.forEach(e => hit.set(e, 'hl')); return {hit, out}; }
-  if(s.ax && s.ax.c3 === 'portal') prims = [A0, AL[AL.length - 1]];
+  if(s.ax && s.ax.c3 === 'portal') prims = [A0, backPrimary(AL)];
   else if(s.atkType === 'front') prims = [A0];
-  else if(s.atkType === 'back') prims = [AL[AL.length - 1]];
+  else if(s.atkType === 'back') prims = [backPrimary(AL)];   // 13.12.: Taunt-Gegner statt des hintersten
   else if(tgt) prims = [taunt || hov];
   else { AL.forEach(e => hit.set(e, 'hl2')); return {hit, out}; }   // Random: jeder kann getroffen werden
   for(const p of new Set(prims)){

@@ -32,6 +32,7 @@ const REAL = Symbol('omReal'), PXS = new WeakSet();
 const isSh = v => !!(v && typeof v === 'object' && PXS.has(v) && v[REAL] && v[REAL].hero);   // Schatten eines Helden
 const unwrap = v => (v && typeof v === 'object' && PXS.has(v)) ? v[REAL] : v;
 let MX = null;                                   // aktive Sitzung
+window.omBackTaunt = AL => { const f = MX && MX.e && AL[0]; return f && f.status && (f.status.taunt | 0) > 0 && !(f.status.invis) ? f : null; };   // 13.12.: Back Attack des Echos trifft den Taunt-Helden (vorne)
 function shadow(h){
   const p = new Proxy(h, {
     get(t, k){ if(k === REAL) return t; if(k === 'hero') return false;

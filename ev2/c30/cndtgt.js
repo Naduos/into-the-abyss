@@ -6,7 +6,7 @@ let CND_REAL = null;
 const cndDragTgt = () => (typeof DRAG !== 'undefined' && DRAG.active && DRAG.over) ? DRAG.over : null;
 function cndRestrict(c){
   const s = stats(c), A = alive(); if(!A.length) return null;
-  if(s.atkType === 'back') return A.slice(-1);
+  if(s.atkType === 'back') return [backPrimary(A)];   // 13.12.: Taunt lenkt Back Attacks um
   if(s.atkType === 'front') return A.slice(0, 1);
   if(!needsTarget(s)) return null;
   const t = cndDragTgt(); if(t && !t.hero && A.includes(t)) return [t];

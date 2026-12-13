@@ -140,7 +140,7 @@ c3Add({
   c3_twistknife:{name:'Twist the Knife', rarity:'common', cost:1, type:'attack', atk:'back', dmg:5, ax:{c3:'twist', c3n:3, c3q:9}, up:{dmg:2, ax:{c3n:1, c3q:3}}, upText:'7 damage, +4 (max +12)', c3kw:['Vulnerable'],
     c3txt:(s, x, b) => [`+${C3V(x, b, 'c3n')} damage per Vulnerable on the target (max +${C3V(x, b, 'c3q')}).`]},
   c3_exposedthroat:{name:'Exposed Throat', rarity:'rare', cost:2, type:'attack', atk:'back', dmg:13, ax:{c3:'exposed'}, up:{dmg:4}, upText:'17 damage', c3kw:['Vulnerable'],
-    c3txt:() => [C3K(c3Live() && alive().length ? (alive().slice(-1)[0].status.vulnerable || 0) > 0 : null, 'If the target is Vulnerable: gain 1 Energy and draw 1 card.')]},
+    c3txt:() => [C3K(c3Live() && alive().length ? (backPrimary(alive()).status.vulnerable || 0) > 0 : null, 'If the target is Vulnerable: gain 1 Energy and draw 1 card.')]},
   c3_openseason:{name:'Open Season', rarity:'epic', cost:2, type:'buff', buff:{key:'c3open', n:4}, buffText:'Whenever one of your Back Attack cards hits a Vulnerable enemy, gain 4 Block (once per card).', up:{buffN:2}, upText:'6 Block', c3kw:['Back Attack', 'Vulnerable']},
   c3_bleedout:{name:'Bleed Out', rarity:'epic', cost:2, type:'attack', atk:'back', dmg:10, ax:{c3:'bleedout'}, up:{dmg:3}, upText:'13 damage', c3kw:['Bleed'],
     c3txt:() => ['Then the target takes damage equal to its Bleed. The Bleed stays.']},
