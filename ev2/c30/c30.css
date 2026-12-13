@@ -515,3 +515,6 @@
 /* UI-Ueberlappungen 10.12.: Raute (Seltenheit) deckt letzte Textzeile ab; 7+ Handkarten liegen unter der Heldenliste links */
 .card>.gem{bottom:-14px}
 #hand:has(.card:nth-child(7)){left:250px}
+.servant b .svhits{font:800 8px Inter,sans-serif;margin-left:2px;color:#ffe08a;white-space:nowrap}
+.servant b:has(.svhits){display:flex;align-items:baseline;white-space:nowrap}
+.svrow:has(.svhits){gap:6px}

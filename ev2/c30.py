@@ -93,6 +93,7 @@ _files += ['dthprev.js']   # 12.12.: Todesvorschau (Totenkopf) wie der echte Geg
 _files += ['sndmix.js']   # 13.12.: Sound-Mix – aeusserster AUDIO.sfx-Wrapper (Pegel je Kategorie, Mitten-/Obertonschicht, Entschaerfung)
 _files += ['svfx.js']   # 13.12.: Tidecaller-Diener Angriffs-Animationen je Art + Klang, Trefferframe-Sync, Feed/Frenzy-Puls (Grafiker)
 _files += ['svgems.js']   # 13.12.: Summon-Karten: Edelsteine wie Einzelziel-Angriff (doppelt), Wirkung am Diener (sv.cr) + Tooltip
+_files += ['svhits.js']   # 13.12.: Diener-Abzeichen zeigen Trefferzahl pro Rundenende (x2 Sleeper, Mutation >= 20, Apex)
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
