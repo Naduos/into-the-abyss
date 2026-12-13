@@ -6,7 +6,7 @@
    Neue Virulence addiert sich nur auf dbVir, der Countdown wird NIE zurueckgesetzt. Erst-Infektion: 3 Gegnerzuege (Tick am Ende des Gegnerzugs).
    Jede Angriffskarte JEDES Helden, die einen infizierten Gegner trifft, gibt +1 Virulence (einmal pro Karte und Ziel), Herald of Pestilence +n mehr.
    Stirbt ein infizierter Gegner vor dem Ausbruch, springt die Infection (Virulence + Restzuege) zum naechsten Gegner (dort: nur Virulence addieren).
-   Helden-Buffs: dbFever (Zugbeginn: jede Infection +n Virulence), dbHerald (teamweit +n pro Angriffskarte), dbEndless (Stufen-Buff, nach Outbreak Neustart, +3 Virulence je weitere Kopie).
+   Helden-Buffs: dbFever (Zugbeginn: jede Infection +n Virulence), dbHerald (teamweit +n pro Angriffskarte), dbEndless (Stufen-Buff, nach Outbreak Neustart mit Virulence × Kopien, Foil-Kopie zählt 1,5).
    Alles laeuft nur ueber Aktionen / Gegnerphase (Replay-deterministisch). */
 const DB_TURNS = 3;
 Object.assign(SVG, DB_ICONS);
@@ -30,9 +30,11 @@ Object.assign(STATUS, {
   dbVir:{icon:'dbOutbreakIcon', tip:n => `Virulence ${n}: the damage of this enemy's Outbreak. Attack cards of every hero that hit it add ${1 + dbHerald()} more. Cleanse removes it and ends the Infection.`},
   dbZero:{icon:'dbZeroIcon', tip:() => "Patient Zero: this enemy's next Outbreak also hits ALL other enemies for the same damage."},
   dbFever:{icon:'dbFeverIcon', tip:n => `Fever Pitch (buff): at the start of your turn, each Infected enemy gains ${n} Virulence.`},
-  dbEndless:{icon:'dbEndlessIcon', tip:n => `Endless Plague (buff): after an Outbreak, the Infection starts over with the same Virulence (+3 per additional copy played).`},
+  dbEndless:{icon:'dbEndlessIcon', tip:(n, u) => { const c = u ? bcp(u, 'dbEndless') : 1, f = Math.round(c * 10) / 10; return `Endless Plague (buff): after an Outbreak, the Infection starts over with its Virulence multiplied by the copies played (Foil counts 1.5).${u && f > 1 ? ` Now Virulence ×${f}.` : ''}`; }},
   dbHerald:{icon:'dbHeraldIcon', tip:n => `Herald of Pestilence (buff): attack cards of every hero add ${n} more Virulence to Infected enemies.`},
 });
+{ const _fb = foilBuffText; foilBuffText = function(t){ const r = _fb.apply(this, arguments);
+    return /multiplied by the copies played\./.test(r) ? r.replace('copies played.', 'copies played, this copy counting as <b class="up">1.5</b>.') : r; }; }
 Object.assign(STATUS_LABEL, {dbInfect:'Infection', dbVir:'Infection', dbZero:'Patient Zero', dbFever:'Fever Pitch', dbEndless:'Endless Plague', dbHerald:'Herald of Pestilence'});
 
 /* ---------- Animationen (Debuff + Outbreak) ---------- */
@@ -83,9 +85,9 @@ async function dbOutbreak(e, o = {}){
   if(e.hp <= 0) killEnemy(e);
   if(zero) for(const t of alive().slice()){ if(t === e || t.dead) continue; dbOutbreakFx(t, true); const b1 = t.hp; loseHP(t, dmg, 'dbvir-f'); if(PREVIEW) dbPvCap(t, b1 - Math.max(0, t.hp)); if(t.hp <= 0) killEnemy(t); }
   S.actor = pa; S.dotTick = pd;
-  if(!e.dead){                                                            // Endless Plague: Neustart mit gleicher Virulence (+3 je weitere Kopie)
+  if(!e.dead){                                                            // Endless Plague: Neustart mit Virulence × Kopien (Foil-Kopie 1,5, gerundet)
     const E = living().reduce((a, u) => a + (u.status.dbEndless ? bcp(u, 'dbEndless') : 0), 0);
-    if(E > 0){ e.status.dbVir = vir + Math.round(3 * (E - 1)); e.status.dbInfect = DB_TURNS; e.dbBy = by ? by.id : e.dbBy; if(!PREVIEW) updateUnit(e); }
+    if(E > 0){ e.status.dbVir = Math.max(1, Math.round(vir * E)); e.status.dbInfect = DB_TURNS; e.dbBy = by ? by.id : e.dbBy; if(!PREVIEW) updateUnit(e); }
   }
   if(!PREVIEW) await sleep(300);
   if(e.boss && !e.dead && !PREVIEW) await checkBossPhase(e);
@@ -260,7 +262,7 @@ c3Add({
     c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence to ALL enemies.`, 'Every Infection breaks out 1 turn sooner.']},
   db2_lancetheboil:{name:'Lance the Boil', rarity:'epic', cost:2, type:'attack', dmg:8, ax:{c3:'db', dbBoil:1}, up:{dmg:3}, upText:'11 damage', c3kw:VIR,
     c3txt:() => [cnd(cndOn('dbInf'), 'If the target is Infected: +damage equal to its Virulence.')]},
-  db2_endless:{name:'Endless Plague', rarity:'legendary', cost:3, type:'buff', buff:{key:'dbEndless', n:1}, buffText:'After an Outbreak, the Infection starts over with the same Virulence.', up:{cost:-1}, upText:'Costs 2', c3kw:VIR},
+  db2_endless:{name:'Endless Plague', rarity:'legendary', cost:3, type:'buff', buff:{key:'dbEndless', n:1}, buffText:'After an Outbreak, the Infection starts over with the same Virulence, multiplied by the copies played.', up:{cost:-1}, upText:'Costs 2', c3kw:VIR},
   db2_herald:{name:'Herald of Pestilence', rarity:'legendary', cost:2, type:'buff', buff:{key:'dbHerald', n:2}, buffText:'Attack cards of every hero add 2 more Virulence to Infected enemies.', buffTextUp:'Attack cards of every hero add <b class="up">3</b> more Virulence to Infected enemies.', up:{buffN:1}, upText:'3 Virulence', c3kw:VIR},
   db2_plaguebell:{name:'Plague Bell', rarity:'legendary', cost:2, type:'skill', exhaust:true, ax:{c3:'db', dbBell:1}, up:{cost:-1}, upText:'Costs 1', c3kw:['Infection', 'Outbreak'],
     c3txt:() => ['ALL Infections break out now.', 'Gain 1 Energy per Outbreak (max 3).']},
