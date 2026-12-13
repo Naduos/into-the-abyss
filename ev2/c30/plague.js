@@ -262,7 +262,7 @@ c3Add({
     c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence to ALL enemies.`, 'Every Infection breaks out 1 turn sooner.']},
   db2_lancetheboil:{name:'Lance the Boil', rarity:'epic', cost:2, type:'attack', dmg:8, ax:{c3:'db', dbBoil:1}, up:{dmg:3}, upText:'11 damage', c3kw:VIR,
     c3txt:() => [cnd(cndOn('dbInf'), 'If the target is Infected: +damage equal to its Virulence.')]},
-  db2_endless:{name:'Endless Plague', rarity:'legendary', cost:3, type:'buff', buff:{key:'dbEndless', n:1}, buffText:'After an Outbreak, the Infection starts over with the same Virulence, multiplied by the copies played.', up:{cost:-1}, upText:'Costs 2', c3kw:VIR},
+  db2_endless:{name:'Endless Plague', rarity:'legendary', cost:3, type:'buff', buff:{key:'dbEndless', n:1}, buffText:'After an Outbreak, the Infection starts over with the same Virulence.', up:{cost:-1}, upText:'Costs 2', c3kw:VIR},
   db2_herald:{name:'Herald of Pestilence', rarity:'legendary', cost:2, type:'buff', buff:{key:'dbHerald', n:2}, buffText:'Attack cards of every hero add 2 more Virulence to Infected enemies.', buffTextUp:'Attack cards of every hero add <b class="up">3</b> more Virulence to Infected enemies.', up:{buffN:1}, upText:'3 Virulence', c3kw:VIR},
   db2_plaguebell:{name:'Plague Bell', rarity:'legendary', cost:2, type:'skill', exhaust:true, ax:{c3:'db', dbBell:1}, up:{cost:-1}, upText:'Costs 1', c3kw:['Infection', 'Outbreak'],
     c3txt:() => ['ALL Infections break out now.', 'Gain 1 Energy per Outbreak (max 3).']},
