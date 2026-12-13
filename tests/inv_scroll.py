@@ -90,6 +90,7 @@ async def main():
                 "dispatch({t:'end', h:'assassin'})"]
         for a in acts:
             await H.evaluate(a); await G.wait_for_timeout(1800); await idle(G)
+            if not await G.evaluate("viewerOpen() && INV.open"): print('HINWEIS Inventar beim Gast geschlossen (Neuverbindung unter Last?)')
             check(await G.evaluate(SC) == g0, 'Koop: Host-Aktion laesst Gast-Scroll ' + a[:40] + ' ' + str(await G.evaluate(SC)))
         # Gast handelt selbst (Magier: Gold an Ritter -> Inhalt des offenen Inventars aendert sich)
         await G.evaluate("dispatch({t:'sendgold', h:'mage', to:'knight', n:10})"); await G.wait_for_timeout(1800)
