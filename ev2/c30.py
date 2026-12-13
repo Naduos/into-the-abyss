@@ -134,6 +134,7 @@ _js += '\n' + open(_D + 'flyshadow.js').read()   # 12.12.: Bodenschatten fuer sc
 _js += '\n' + open(_D + 'lesbar.js').read()   # 13.12.: Lesbarkeit im Kampf (Randlicht dunkle Biome, Crit-Kontur, Eisblock, tote Helden ohne Energie, Block-Schild)
 _js += '\n' + open(_D + 'kui.js').read().replace('__KLILITA__', __import__('base64').b64encode(open(_D + 'kui_lilita.ttf', 'rb').read()).decode())   # 13.12.: Kampf-UI bemaltes Holz (Gegner-Namensschilder, Elite/Boss-Reiter, HUD-Knoepfe, End Turn), Schrift Lilita One (OFL) eingebettet
 _js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
+_js += '\n' + open(_D + 'evlock.js').read()   # 13.12.: pro Klick genau eine Event-Aktion (Klicksperre + Host-Dedupe), zuletzt
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 12.12.: Objekt-Ziele (Reactor Core, e.objOnly) zaehlen nicht als Gegner fuer alive()/rearmost()/Zufall; Anwaehlen per Klick/Drag bleibt moeglich
