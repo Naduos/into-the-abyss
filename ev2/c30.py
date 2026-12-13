@@ -109,9 +109,11 @@ _js += '\n' + open(_D + 'enamefit.js').read()   # 08.12.: lange Gegnernamen einz
 _js += '\n' + open(_D + 'ach_icons_1.js').read()   # 08.12.: Achievement-Symbole Nr. 1-55 (ACH_ICONS, Medaillen-Rahmen je Kategorie)
 _js += '\n' + open(_D + 'ach_icons_2.js').read()   # 08.12.: Achievement-Symbole Nr. 56-110 (ACH_ICONS, Elites Rest, Subclasses, Secret; Generator /tmp/achicons2/gen.py)
 _js += '\n' + open(_D + 'achievements.js').read()   # 08.12.: Achievements: System-Kern (ACH_DEFS noch leer), Hauptmenue-Knopf, Galerie, Einblendung; nur beobachtend
+_js += '\n' + open(_D + 'ach_icons_3.js').read()   # 13.12.: Symbole Nr. 111-119
 _js += '\n' + open(_D + 'ach_defs_core.js').read()   # 08.12.: Achievements Nr. 1-61 (Definitionen + Beobachter)
 _js += '\n' + open(_D + 'ach_defs_spec.js').read()   # 08.12.: Achievements Nr. 62-110 (Klassen + Geheime, Agent B)
 _js += '\n' + open(_D + 'cardback_ui.js').read()   # 09.12.: Kartenruecken-UI: Reiter Card Backs im Achievement-Fenster, Freischaltung (CARD_BACK_UNLOCK), Equip im Toast, Symbol in der Heldenwahl; nach ach_defs_*
+_js += '\n' + open(_D + 'ach_new.js').read()   # 13.12.: neue Achievements Nr. 111-119 (Elite-Bedingungen, Poachers, Bear Hug, Perfect Balance, Flurry of Blows)
 _js += '\n' + open(_D + 'netrejoin.js').read()   # 09.12.: Koop-Rejoin nach Reload: Gast fordert den Run per needsync an, wenn der Host ihn als bekannten Peer nicht schickt
 _js += '\n' + open(_D + 'wrathfx.js').read()   # 09.12.: Celestial im Wrath: Handkarten mit Wrath-Wirkung gluehen (Glut-Korona am Rand, Funken), Erkennung per Textvergleich
 _js += '\n' + open(_D + 'wrathart.js').read()   # 09.12.: Celestial: eigene Wrath-Kartenbilder (WRATH_ART), Ueberblendung synchron mit wrathfx; nach wrathfx.js
@@ -301,7 +303,7 @@ R("""if(optHas('steal')){ const got = blockBefore - t.block; if(got > 0) gainBlo
   """if(optHas('steal')){ const got = Math.max(0, blockBefore - t.block) + Math.max(0, hpBefore - Math.max(0, t.hp)); if(got > 0) gainBlock(h, Math.round(got * (1 + .5 * (h.status.dmthief || 0)))); }""")
 # 30.11. abends: Dornen verbrauchen keinen Guard-Stack; Guard max 60 %
 R("""          if(t.passive && t.passive.thorns){ await sleep(90); dealDamage(h, t.passive.thorns); checkHeroDeaths(); if(h.dead) break; }""",
-  """          if(t.passive && t.passive.thorns){ await sleep(90); S._thornHit = true; try { dealDamage(h, t.passive.thorns); } finally { S._thornHit = false; } checkHeroDeaths(); if(h.dead) break; }""")
+  """          if(t.passive && t.passive.thorns){ await sleep(90); S._thornHit = true; S._thornSrc = t; try { dealDamage(h, t.passive.thorns); } finally { S._thornHit = false; S._thornSrc = null; } checkHeroDeaths(); if(h.dead) break; }""")
 R("""    if(!t.guardLock){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }""", """    if(!t.guardLock && !S._thornHit){ t.status.guard--; if(!t.status.guard) delete t.status.guard; }   // Dornen-Schaden verbraucht keinen Stack""")
 R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.5;""", """const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""")
 R("""'Each stack: 10% less damage taken (max. 50%). Every hit taken removes 1 stack.'""", """'Each stack: 10% less damage taken (max. 60% at 6 stacks). Every hit taken removes 1 stack (Thorns damage does not).'""")

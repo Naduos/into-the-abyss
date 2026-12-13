@@ -95,7 +95,7 @@ function achHitPost(t, pre, cls){
 function achMirageHit(t){
   const F = achF(); if(!F || !F.mirShim || !t || t.elk !== 'miragedjinn') return;
   const A = S.actor; if(!(A && A.hero) || S.dotTick) return; const cx = S._elCtx; if(cx && (cx.aoe || cx.rnd)) return;
-  F.mirShim = false; if(t.mirage) F.mirFail = true; else F.mirHits = (F.mirHits | 0) + 1;
+  F.mirShim = false; if(t.mirage) F.mirFail = true; else { F.mirHits = (F.mirHits | 0) + 1; if(F.mirHits === 3) achEmit('hit', {k:'mirage3'}); }
 }
 { const _dd = dealDamage; dealDamage = function(t, amount){
     let pre = null; try { if(achF() && t){ pre = achHitPre(t); achMirageHit(t); } } catch(e){}
