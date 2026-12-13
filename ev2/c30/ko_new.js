@@ -73,7 +73,7 @@ KO_STYLE.def.art = `<svg viewBox="0 0 120 120" width="100%" height="100%"><defs>
 
 /* ---------- Karten: Ring Entrance, New Boxing-Gloves, 14 neue Karten ---------- */
 c3Add({
-  ko_entrance: {name:'Ring Entrance', rarity:'common', cost:0, type:'skill', selfOnly:true, initiate:true, banish:true, draw:1, ax:{c3:'kostyle'}, up:{draw:1}, upText:'Draw 2 cards',
+  ko_entrance: {name:'Ring Entrance', rarity:'common', noPool:true, cost:0, type:'skill', selfOnly:true, initiate:true, banish:true, draw:1, ax:{c3:'kostyle'}, up:{draw:1}, upText:'Draw 2 cards',
     c3kw:['Fighting Style (Knockout Champion)'], c3txt:() => ['Choose your fighting style for the rest of the run.']},
   /* ---- DEF ---- */
   ko_rope:     {name:'Rope-a-Dope', rarity:'common', cost:1, type:'skill', selfOnly:true, taunt:1, ax:{c3:'kotaunt', c3t:0}, up:{ax:{c3t:2}}, upText:'Taunt for 2 turns',
