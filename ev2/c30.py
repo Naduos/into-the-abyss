@@ -1135,3 +1135,4 @@ R("""if(e) s.energy = (s.energy || 0) + e; }""", """if(e) s.energy = (s.energy |
 # 13.12.: Glossar Back Attack: Taunt lenkt um (Logik + Texte in ev2/tauntback.py; die Texte vom 12.12. entfallen)
 R('Always hits the enemy at the back – no target needed.', 'Hits the enemy at the back, no target needed. Taunt redirects it.')
 exec(open('/home/claude/ev2/tauntback.py').read())   # 13.12.: Back Attacks folgen Taunt (Spieler + Gegner)
+exec(open('/home/claude/ev2/goldrad.py').read())   # 13.12.: Siegesgold fuer alle Helden gleich
