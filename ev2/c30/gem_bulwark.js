@@ -43,12 +43,12 @@ const gmBwkParty = c => { try { const d = cardD(c); return !!(d && (d.blockAll |
       const p = Math.max(h.status.gmBwk || 0, Math.min(100, 10 * gm3Deck(h, 'bulwarkgem')));
       h.gmBwkKeep = p > 0 ? Math.floor((h.block || 0) * p / 100) : 0; delete h.status.gmBwk; } } catch(e){ console.error(e); }
     return _pl.apply(this, arguments); }; }
-/* Zugbeginn: aufschlagen */
+/* Zugbeginn: aufschlagen (13.12.: ohne Schwebetext, nur Schild-Effekt und Block-Zahl, Nutzer) */
 { const _ks = krTurnStart; krTurnStart = function(h){
     const r = _ks.apply(this, arguments);
     try { if(h && h.hero !== false && !PREVIEW){
       const k = h.gmBwkKeep || 0; h.gmBwkKeep = 0;
-      if(k > 0 && !h.dead && S.round > 1){ h.block = (h.block || 0) + k; try { retrigger(h.el, 'shield'); } catch(e){} floatText(h, '+' + k + ' Block', 'blk'); updateUnit(h); }
+      if(k > 0 && !h.dead && S.round > 1){ h.block = (h.block || 0) + k; try { retrigger(h.el, 'shield'); } catch(e){} updateUnit(h); }
     } } catch(e){ console.error(e); }
     return r; }; }
 { const _fs = krFightStart; krFightStart = function(h){ const r = _fs.apply(this, arguments); try { if(h){ h.gmBwkKeep = 0; delete h.status.gmBwk; } } catch(e){} return r; }; }
