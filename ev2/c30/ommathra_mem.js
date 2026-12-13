@@ -108,13 +108,13 @@ const wrap = fn => function(t, amount, cls){
 dealDamage = wrap(dealDamage); loseHP = wrap(loseHP);
 
 /* ---------------------------------------------------------------- Lernen (3.3) */
-function cands(e, ph, hid, src){                                     // ungelernte Quellen ueber dem Mindestwert, beste zuerst (Gleichstand: zuletzt Schaden, dann Key)
+function cands(e, ph, hid, src, any){   // any: jede Quelle mit Schaden > 0 (Lernen am Lock, Nutzer 13.12.: jeder Held, der ueberhaupt Schaden gemacht hat)                                     // ungelernte Quellen ueber dem Mindestwert, beste zuerst (Gleichstand: zuletzt Schaden, dann Key)
   const T = (src || (e.mem && e.mem.t && e.mem.t[ph]) || {})[hid] || {}, min = e.maxHp * minPct() / 100;
-  return Object.entries(T).filter(([s, x]) => x[0] >= min && !rOf(e, hid, s)).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || (a[0] < b[0] ? -1 : 1)); }
+  return Object.entries(T).filter(([s, x]) => (any ? x[0] > 0 : x[0] >= min) && !rOf(e, hid, s)).sort((a, b) => b[1][0] - a[1][0] || b[1][1] - a[1][1] || (a[0] < b[0] ? -1 : 1)); }
 function freeNotch(e){ const used = new Set((e.mem.L || []).filter(x => !x.f && x.n != null && rOf(e, x.h, x.src)).map(x => x.n)); for(let i = 0; i < 8; i++) if(!used.has(i)) return i; return null; }
 function learnAtLock(e, old){                                          // old = beendete Phase (1 oder 2); Lock 25 % lernt nichts
   const M = mem(e), out = [];
-  if(old <= 2) for(const h of heroList()){ const c = cands(e, old, h.id)[0]; if(!c) continue;
+  if(old <= 2) for(const h of heroList()){ const c = cands(e, old, h.id, null, true)[0]; if(!c) continue;
     const R = (M.R[h.id] = M.R[h.id] || {}), n = freeNotch(e); R[c[0]] = 50; M.L.push({h:h.id, src:c[0], ph:old, pct:50, n});
     out.push({hero:h, ...srcSpec(c[0]), notch:n == null ? 0 : n, level:2, src:c[0]}); }
   delete M.t[old]; M.w = {}; M.fix = {};
