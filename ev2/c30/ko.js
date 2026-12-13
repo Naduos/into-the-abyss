@@ -186,7 +186,7 @@ knockoutPunch = async function(h){                                      // Count
         amount = Math.round(amount * mult);
         if(half.has(t)) amount = Math.max(1, Math.round(amount * .5));
         if(h.status.weak) amount = Math.round(amount * WEAK_MULT);
-        const mm = !flx && t === list[0];                                // 13.12.: Flurry-Zusatztreffer zaehlen nicht fuer Max HP; 09.12.: Schlag = Treffer aufs Hauptziel (Splash/Reach/ALL-Nachbarn zaehlen nicht extra)
+        const mm = flx || t === list[0];                                 // 13.12. (Nutzer): Flurry-Zusatztreffer zaehlen auch fuer Max HP (Deckel 3 pro Kampf bleibt); 09.12.: Schlag = Treffer aufs Hauptziel (Splash/Reach/ALL-Nachbarn zaehlen nicht extra)
         first.push({t, amount, m:mm});
         await hitOnce(t, amount, mm);
       }
@@ -259,7 +259,7 @@ function koPunchPlan(h, hiRoll){
       a = Math.round(a * mult);
       if(half.has(t)) a = Math.max(1, Math.round(a * .5));
       if(st.weak) a = Math.round(a * WEAK_MULT);
-      const mm = !flx && t === list[0]; first.push({t, a, m:mm}); hit(t, a, mm);
+      const mm = flx || t === list[0]; first.push({t, a, m:mm}); hit(t, a, mm);
     }
     for(let x = 1; x < times; x++) for(const f of first){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, f.a, f.m); }
   }
