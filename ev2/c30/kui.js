@@ -1,4 +1,4 @@
-/* === 13.12. Kampf-UI "bemaltes Holz" (Nutzerwahl Entwurf C): Gegner-Namensschilder als Holzschild mit dicker Kontur,
+/* === 13.12. Kampf-UI (auch Spielernamen unter den Helden im selben Holzschild, aktiver Held gelb mit Rand wie die Heldenwahl-Markierung) "bemaltes Holz" (Nutzerwahl Entwurf C): Gegner-Namensschilder als Holzschild mit dicker Kontur,
    Elite/Boss als schraeger Reiter auf der Schildecke (kostet keine Namensbreite), Bossname zweizeilig ausgewogen,
    (HUD-Knoepfe, Helden-Umschalter, End Turn und Menue-Knoepfe in Holz am 13.12. auf Nutzerwunsch zurueckgenommen.) Schrift Lilita One
    (SIL OFL 1.1, unveraendert eingebettet, Lizenz in c30/kui_lilita_OFL.txt), kein externer Abruf. Schildbreite: enamefit.js. */
@@ -20,7 +20,12 @@ st.textContent = `@font-face{font-family:'KLilita';font-weight:400;font-display:
   border:2px solid ${K};border-radius:4px;padding:2px 4px 1px;margin:0;position:absolute;left:3px;top:-19px;z-index:2;
   transform:rotate(-6deg);box-shadow:0 2px 0 ${K};text-shadow:none!important;vertical-align:baseline;pointer-events:none}
 .unit:not(.player) .uname .etag.boss{color:#fff;background:#e0402a;text-shadow:0 1px 0 ${K}!important}
-.unit:not(.player) .uname .erole{margin-left:4px}.unit:not(.player) .uname .erole svg{filter:drop-shadow(0 1px 0 ${K})}`;
+.unit:not(.player) .uname .erole{margin-left:4px}.unit:not(.player) .uname .erole svg{filter:drop-shadow(0 1px 0 ${K})}
+.unit.player .uname .who{display:inline-block;font:400 14px ${F}!important;letter-spacing:.3px;color:#fff3d8;white-space:nowrap;margin-top:3px!important;
+  background:${WOOD};border:2.5px solid ${K};border-radius:5px;padding:0 9px 1px;box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 3px 0 ${K};text-shadow:${OL}!important}
+.unit.player .uname .who:empty{display:none}
+.unit.player.active .uname .who{color:#ffd860;box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 3px 0 ${K},0 0 0 2px #ffcf3a}
+.unit.player.dead .uname .who{filter:grayscale(1) brightness(.6);opacity:.75}`;
 document.head.appendChild(st);
 if(document.fonts && document.fonts.load) document.fonts.load("14px KLilita").then(() => { try { (S.enemies || []).forEach(e => window.fitEnemyName && fitEnemyName(e, 1)); } catch(x){} });
 })();
