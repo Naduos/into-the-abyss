@@ -16,13 +16,13 @@ R("""  if(!any && !s.draw && !s.energy && s.cost > 0){ s.cost -= 1; s.foilCost =
   if(pc0.sac > 0) s.sacAll = {...s.sacAll, dmgPct:fpc(pc0.sac)};
 }
 function fpc(v){ return v > 100 ? v : Math.min(100, Math.max(v + 1, Math.round(v * 1.5))); }
-const FOIL_PCT = new Set(['execBonus', 'scorch', 'atkPct', 'spreadPct', 'lo50Pct', 'nextPct', 'ls', 'nextLs', 'lo25Ls', 'blockAddPct', 'thornsDmgPct', 'lostPct', 'hotPct', 'lnPct', 'blk15Pct', 'thorn10Pct', 'blockDmgPct']);
+const FOIL_PCT = new Set(['amp', 'execBonus', 'scorch', 'atkPct', 'spreadPct', 'lo50Pct', 'nextPct', 'ls', 'nextLs', 'lo25Ls', 'blockAddPct', 'thornsDmgPct', 'lostPct', 'hotPct', 'lnPct', 'blk15Pct', 'thorn10Pct', 'blockDmgPct']);
 const FOIL_FIELDS = {
   ax:['alphaDmg','armBurn','armIce','armShMax','armShMin','atkPct','backVuln','bearBlk','bearBlk2','bhBlk','burnBonus','cF','cFb','cI','cLmax','cLmin','convBonus','deerHeal','dpgPer','frozenBlk',
-      'g150Block','g150Dmg','g50Block','g50Dmg','gold','goldHit','goldAmt','hitVuln','hot','icNext','investDmg','invisDmg','killGold','lowBonus','neuroP','pDmg','pPoison','perCard','perHeal','rootHeal',
+      'amp','g150Block','g150Dmg','g50Block','g50Dmg','gold','goldHit','goldAmt','hitVuln','hot','icNext','investDmg','invisDmg','killGold','lowBonus','neuroP','pDmg','pPoison','perCard','perHeal','rootHeal',
       'selfBlk','sentDmg','shiftDmg','spDmg','spreadPct','wolfWeak','weakDmg','wrathDmg','resF','resI','resL','lnPct','scorch','regrow'],
   kx:['bastionThorns','bleed','blk5Bonus','blk8Block','blk8Bonus','blockBonus','dmDelayDmg','execBonus','feastPer','healBlk','healSelf','killHeal','lo25Heal','lo25Ls','lo50Bleed','lo50Block','lo50Dmg',
-      'lo50Heal','lo50Pct','ls','nextDmg','nextPct','nextLs','nextKillGold','selfBlock','selfThorns','turnDmg','vowHeal','tgtLo30Add','debuffBonus','execBonus','hasBlockAdd','hadBlockAdd','thornsDmgPct','blockAddPct']};""")
+      'lo50Heal','lo50Pct','lostPct','ls','nextDmg','nextPct','nextLs','nextKillGold','selfBlock','selfThorns','turnDmg','vowHeal','tgtLo30Add','debuffBonus','execBonus','hasBlockAdd','hadBlockAdd','thornsDmgPct','blockAddPct']};""")
 # Buff-Text: Zahl nur als eigenständige Zahl (nicht in "50%") ersetzen; Foil-Stufen-Buffs: Wirkzahlen ×1,5
 R("""  if(s.buff) L.push(`<b class="buffline">Until the end of the fight:</b> ${s.buff.n !== d.buff.n && d.buffTextUp ? d.buffTextUp : s.buff.n !== d.buff.n ? d.buffText.replace(String(d.buff.n), `<b class="up">${s.buff.n}</b>`).replace('extra card at', s.buff.n > 1 ? 'extra cards at' : 'extra card at') : d.buffText}`);""",
 """  if(s.buff){ let bt;

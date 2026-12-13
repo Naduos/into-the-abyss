@@ -169,8 +169,19 @@ function pdvRegister(){
     db3_taintedge:{name:'Tainted Edge', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'db', dbTaint:3, needT:1}, up:{ax:{dbTaint:1}}, upText:'4 Virulence', c3kw:['Virulence', 'Infection'],
       c3txt:(s, x, b) => [`This turn, Attack cards of every hero add ${V(x, b, 'dbTaint')} Virulence to the Infected target instead of 1.`]},
     db3_plaguepit:{name:'Plague Pit', rarity:'rare', cost:1, type:'skill', ax:{c3:'db', dbInf:6, dbGather:1, needT:1}, up:{ax:{dbInf:3}}, upText:'9 Virulence', c3kw:[...VIR, 'Infection'],
-      c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence.`, 'Gather the Infections of ALL other enemies into the target.']},
+      c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence${s.extra > 0 ? `, also to <b class="up">${s.extra}</b> nearby enem${s.extra > 1 ? 'ies' : 'y'}` : ''}.`, 'Gather the Infections of ALL other enemies into the target.']},   // Radius: Nachbarn bekommen nur die eigene Virulence (radiusSpreadEnemy-Huelle unten)
     db3_corpsespores:{name:'Corpse Spores', rarity:'epic', cost:2, type:'attack', dmg:15, ax:{c3:'db', dbSpore:1}, up:{dmg:4}, upText:'19 damage', c3kw:['Infection'],
+/* Plague Pit + Radius (Nutzer 13.12.): die Nachbarn des Ziels bekommen NUR die eigene Virulence der Karte (dbInf, mit Upgrade/Foil/Gems), nicht die gebuendelte
+   Menge; Patient Zero wird nicht auf die Nachbarn kopiert. (Der allgemeine Radius-Spread kopiert sonst die Status-Differenz des Ziels, also auch das Gesammelte.) */
+{ const _rse = radiusSpreadEnemy; radiusSpreadEnemy = async function(h, s, snap){
+    if(!(s && s.ax && s.ax.dbGather)) return _rse.apply(this, arguments);
+    const t = snap && snap.u; if(!t || !(s.extra > 0) || !(s.ax.dbInf > 0)) return;
+    const L = withNeighbors(t, s.extra).filter(x => x !== t && !x.dead); if(!L.length) return;
+    if(!PREVIEW) await sleep(120);
+    const pa = S.actor; S.actor = h;
+    try { for(const e of L) dbApply(e, s.ax.dbInf, h); } finally { S.actor = pa; }
+  }; }
+
       c3txt:() => [cnd(cndOn('dbInfKill'), 'If this kills an Infected enemy: its Infection jumps to ALL other enemies.')]},
     db3_wasting:{name:'Wasting Sickness', rarity:'legendary', cost:2, type:'buff', buff:{key:'dbWaste', n:30}, buffText:'Infected enemies deal 1% less damage per Virulence (max 30%).', buffTextUp:'Infected enemies deal 1% less damage per Virulence (max <b class="up">40</b>%).', up:{buffN:10}, upText:'max 40%', c3kw:['Virulence', 'Infection']},
   }, 'assassin', 'deathbringer');
