@@ -303,12 +303,25 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
       const type = atkOf(it) || 'normal', L = formationLiving(), taunted = !!(dmTauntedBy(e) || tauntHero());
       if(e.elk === 'colossalworm' && it.elx === 'devour' && !taunted){ const h = S.heroes[EV(e).tremor]; if(h && !h.dead && L.includes(h)) r = [[h, 1]]; }
       else if(e.elk === 'juggernaut' && it.elx === 'fs' && !taunted){ r = L.slice(0, 2).map(h => [h, 1]); }
-      else if(e.elk === 'phantomduel' && !(e.status && e.status.intangible) && (type === 'back' || type === 'normal') && !taunted){ const h = challengeTarget(e); if(h) r = [[h, 1]]; }
+      else if(e.elk === 'phantomduel' && !(e.status && e.status.intangible) && (type === 'back' || type === 'normal') && !taunted && !(typeof c3DuelTaunter === 'function' && c3DuelTaunter(e))){ const h = challengeTarget(e); if(h) r = [[h, 1]]; }
       else if(e.minion && e.key === 'b_sprout' && e.summoner && type !== 'aoe'){ const q = S.enemies.find(o => o.id === e.summoner && o.elk === 'bloodbloom'), h = L.find(u => u.status && u.status.bloodroot);
         if(q && h) r = [[h, 1]]; }
     } catch(x){}
     return r; }; }
 const challengeTarget = e => { const ev = EV(e), by = ev.dmgBy || {}; let best = null, bv = 0; for(const h of formationLiving()){ const v = by[S.round + ':' + h.id] || 0; if(v > bv){ bv = v; best = h; } } return best; };
+/* 13.12.: Absichts-Tooltip nennt die Challenge, wenn sie das Ziel bestimmt (sonst wirkt "Back Attack" auf den Herausgeforderten wie ein Fehler). Rein lesend, keine Zustandsaenderung. */
+{ const _ihC = intentHTML;
+  intentHTML = function(e){
+    const r = _ihC.apply(this, arguments);
+    try { const it = e && e.intent; if(!it || e.elk !== 'phantomduel' || !it.dmg || e.frozen || e.mindStun || (e.status && e.status.intangible)) return r;
+      const type = atkOf(it) || 'normal', L = formationLiving(); if(type !== 'back' && type !== 'normal') return r;
+      if((typeof c3DuelTaunter === 'function' && c3DuelTaunter(e)) || dmTauntedBy(e) || (L[0] && L[0].status.taunt)) return r;
+      const h = challengeTarget(e); if(!h) return r;
+      const nm = typeof heroLabel === 'function' ? heroLabel(h.id) : h.name, txt = `Challenge: strikes <b>${nm}</b>, the hero who dealt him the most damage this round`;
+      r.tip += (r.tip.endsWith(': ') ? '' : ', ') + txt.replace(/<[^>]+>/g, '');
+      r.tipHtml += `<div class="tl"><span class="ti">${SVG.el_challenged || ''}</span><span>${txt}</span></div>`;
+    } catch(x){}
+    return r; }; }
 
 /* ---------- Dynamischer Schaden (live in der Absicht) ---------- */
 { const _am = c3AtkMod;
