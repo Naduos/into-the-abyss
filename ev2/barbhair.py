@@ -1,4 +1,4 @@
-# Barbar: natürliche Haare, mit Wut Super-Saiyajin-Stacheln; kleinere, angebundene Schultern; Bizeps wächst mit der Wut
+# Barbar: natürliche Haare, mit Wut Super-Saiyajin-Stacheln; runde Schultern (Deltamuskel, keine Spitzen); Bizeps wächst mit der Wut
 R("""  const B = SPEC_ART.barbarian;
 """, r"""  {
     const SK = '#d9a074', SO = '#6b3e22', HC = '#7a3d14';
@@ -31,7 +31,6 @@ R("""  const B = SPEC_ART.barbarian;
     const hairBack0 = `<g class="kr-hb"><path d="${B0.d} L84 44 L56 44Z" fill="${HD}" stroke="${HO}" stroke-width="1" stroke-linejoin="round"/></g>`;
     const hairN = `<g class="kr-hair"><path d="${F0.d.replace(/^M/, 'M53 35 Q51.8 31 ')} Q88.2 30 87 35 ${LINE}Z" fill="${HC}" stroke="${HO}" stroke-width="1" stroke-linejoin="round"/><path d="${F0.tips.map(([bx, by, tx, ty]) => `M${f1(bx + (70 - bx) * .25)} ${f1(by + 6)} Q${f1(bx)} ${f1(by)} ${f1(bx + (tx - bx) * .6)} ${f1(by + (ty - by) * .6)}`).join(' ')}" stroke="${HS}" stroke-width="1.1" fill="none" stroke-linecap="round" opacity=".8"/><path d="M60.5 21 Q68 17.5 77 19.5" stroke="${HL}" stroke-width="1.8" fill="none" stroke-linecap="round" opacity=".6"/></g>`;
     const onHead = (a, r = 16.5) => { const t = a * Math.PI / 180; return [70 + r * Math.sin(t), 38 - r * Math.cos(t)]; };
-    const shN = `<path d="M58 55 Q50 57 46 61 Q38 63 36 72 Q42 76 50 70Z M82 55 Q90 57 94 61 Q102 63 104 72 Q98 76 90 70Z" fill="${SK}"/><path d="M46 61 Q38 63 36 72 M94 61 Q102 63 104 72" stroke="${SO}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M41 67 Q44 71 43 75 M99 67 Q96 71 97 75" stroke="#a96d44" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
     // Muskel-Arme: ein durchgehender Umriss je Arm (Schulter → Bizeps/Trizeps → Ellbogen → Unterarm), Muskeln wachsen mit der Wut
     const BG = [0, .9, 1.8, 2.8];
     const armGeo = b => ({
@@ -41,11 +40,18 @@ R("""  const B = SPEC_ART.barbarian;
       hl:`M40.2 73.2 Q${f1(43.8 + b * .6)} 75 ${f1(44 + b * .6)} 79.5 M29.4 79 Q29 75.5 31.6 72.5`,
       vein:`M${f1(41.6 + b * .4)} 75 Q${f1(40.2 + b * .4)} 78.5 ${f1(42 + b * .4)} 82.5 M36.4 91 Q38 94.2 36.6 98`});
     const mirror = d => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${f1(140 - +x)} ${f1(66 + (+y - 66) * .88)}`);
+    // Schulter: runder Deltamuskel über dem Bizeps-Ansatz, deckt die Rumpfkante; Kontur setzt tangential an der Rumpf-Oberkante an und läuft tangential in die Bizeps-Außenkante (keine Spitzen). kr-strap: Platz für den Gurt (art4), Schulterkontur liegt darüber
+    const SH_L = 'M52.7 59.6 C46 61.1 34.5 62 30.3 71.4 Q33 76 39.5 75 Q43.5 74.6 48.3 73.4 L48.6 66 Q50.5 62.4 53.4 61 L52.7 59.6Z', SH_LO = 'M52.7 59.6 C46 61.1 34.5 62 30.3 71.4', SH_LC = 'M40.5 66.5 Q43.6 70.2 42.6 74';
+    const mirS = d => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${f1(140 - +x)} ${f1(59.6 + (+y - 59.6) * .945)}`);   // rechts: Ansatz bleibt auf der Rumpf-Oberkante, Ende trifft den (gestauchten) rechten Bizeps
+    const SH_D = SH_L + ' ' + mirS(SH_L), SH_O = SH_LO + ' ' + mirS(SH_LO), SH_C = SH_LC + ' ' + mirS(SH_LC);
+    const SH_SH = 'M87.3 59.6 L94.3 60.95 L94 61 L93.5 72.9 L91.7 72.6 L91.4 65.6 Q89.5 62.25 86.6 60.9Z';   // Brustschatten des Rumpfs (rechts) läuft über den inneren Schulterteil weiter
+    const PIT = [[46.1, 3.8], [46.1, 3.3], [46.8, 2.7], [47.2, 2.6]];   // Achsel: Rumpfkante + Bizeps-Innenkante enden unter der Schulter rund statt abgeschnitten
     window.krBicep = (st, fill) => { const G = armGeo(BG[st]);
       const arm = g => fill ? `<path d="${g.fill}" fill="${fill}"/>`
         : `<path d="${g.fill}" fill="${SK}"/><path d="${g.edge}" stroke="${SO}" stroke-width="1.8" fill="none" stroke-linecap="round"/><path d="${g.lines}" stroke="#a96d44" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="${g.hl}" stroke="#f3cba3" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".75"/>` + (st >= 2 ? `<path d="${g.vein}" stroke="#9a1a10" stroke-width="1" fill="none" opacity="${(.22 * st).toFixed(2)}"/>` : '');
       const R = {fill:mirror(G.fill), edge:mirror(G.edge), lines:mirror(G.lines), hl:mirror(G.hl), vein:mirror(G.vein)};
-      return `<g class="kr-bicep">${arm(G)}${arm(R)}</g>`; };
+      const sh = fill ? `<path d="${SH_D}" fill="${fill}"/>` : `<g class="kr-sh"><path d="${SH_D}" fill="${SK}"/><path d="${SH_SH}" fill="#7a3e1c" opacity=".16"/><path d="${SH_C}" stroke="#a96d44" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".75"/><g class="kr-strap"></g><path d="${SH_O}" stroke="${SO}" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M${PIT[st][0]} 76.5 L${PIT[st][0]} 73.6 M${f1(140 - PIT[st][0])} 75.7 L${f1(140 - PIT[st][0])} 72.9" stroke="${SO}" stroke-width="${PIT[st][1]}" fill="none" stroke-linecap="round"/></g>`;
+      return `<g class="kr-bicep">${arm(G)}${arm(R)}</g>${sh}`; };
     const armL13 = '<path d="M36 70 Q28 92 38 104" stroke="#d9a074" stroke-width="13" fill="none" stroke-linecap="round"/>';
     const SPK = [0, 9, 15, 22];
     window.krHairSpikes = st => {
@@ -68,7 +74,7 @@ R("""  const B = SPEC_ART.barbarian;
     window.krArtStage = (a, st) => { if(!st) return a; const H = krHairSpikes(st); return a.replace(hairBack0, H.back).replace(hairN, H.front).replace(krBicep(0), krBicep(st)); };
     let A = SPEC_ART.barbarian;
     if(![capOld, lockOld, shOld, armR, headAnchor].every(x => A.includes(x))) console.warn('barbhair anchors missing');
-    A = A.replace(headAnchor, hairBack0 + headAnchor).replace(capOld, hairN).replace(lockOld, locksN).replace(shOld, shN).replace(armR + '', krBicep(0)).replace(armL13, '');
+    A = A.replace(headAnchor, hairBack0 + headAnchor).replace(capOld, hairN).replace(lockOld, locksN).replace(shOld, '').replace(armR + '', krBicep(0)).replace(armL13, '');
     SPEC_ART.barbarian = A; try { SPEC_ART_BASE.barbarian = A; } catch(e){}
   }
   const B = SPEC_ART.barbarian;
@@ -76,7 +82,7 @@ R("""  const B = SPEC_ART.barbarian;
 R("""    let a = B.replace(brows, browsS[st]).replace(eyes, eyesS[st]).replace(paint, paintS[st] + mouth[st]);""",
 """    let a = krArtStage(B, st).replace(brows, browsS[st]).replace(eyes, eyesS[st]).replace(paint, paintS[st] + mouth[st]);""")
 R("""<ellipse cx="44" cy="66" rx="12" ry="10"/><ellipse cx="96" cy="66" rx="12" ry="10"/>""",
-"""<path d="M58 55 Q50 57 46 61 Q38 63 36 72 Q42 76 50 70Z M82 55 Q90 57 94 61 Q102 63 104 72 Q98 76 90 70Z"/>${krBicep(o > .15 ? 3 : 2, '#ff2a10')}""")
+"""${krBicep(o > .15 ? 3 : 2, '#ff2a10')}""")
 
 R("""    SPEC_ART['barbarian_' + st] = a;
   }

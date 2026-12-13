@@ -20,23 +20,11 @@ const STRAP = '<path d="M46 62 L92 104" stroke="#5a3a1e" stroke-width="5"/>';
 const BELT = '<path d="M44 104 H96 L92 112 H48Z" fill="#4a2e16"/>';
 const CLOTH = 'fill="#8a6038" stroke="#4a2e16" stroke-width="2"/>';
 const SHADOW = '<ellipse cx="70" cy="164" rx="48" ry="7" fill="#000" opacity=".4"/>';
-const SH_OLD = 'M58 55 Q50 57 46 61 Q38 63 36 72 Q42 76 50 70Z M82 55 Q90 57 94 61 Q102 63 104 72 Q98 76 90 70Z';
-const SH_BLOCK = `<path d="${SH_OLD}" fill="#d9a074"/><path d="M46 61 Q38 63 36 72 M94 61 Q102 63 104 72" stroke="#6b3e22" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M41 67 Q44 71 43 75 M99 67 Q96 71 97 75" stroke="#a96d44" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
-/* Neue Schulter: nur der runde Deltamuskel außen (innen endet sie an der Rumpfkante, liegt nie über dem Gurt, keine Spitze zum Hals), Außenkontur läuft tangential in die Bizeps-Außenkante (35,68 → 30.3,71.4), Unterkante ohne Kontur deckt den Bizeps-Ansatz */
-const mir = d => d.replace(/(-?\d+(?:\.\d+)?) (-?\d+(?:\.\d+)?)/g, (m, x, y) => `${(140 - +x).toFixed(1)} ${(66 + (+y - 66) * .88).toFixed(1)}`);
-const SH_L = 'M47.6 61.1 Q36 61.6 30.3 71.4 Q33 76 39.5 75 Q43.5 74.6 46.6 73.4 Q45.6 66.5 47.6 61.1Z', SH_LO = 'M47.6 61.1 Q36 61.6 30.3 71.4', SH_LC = 'M40.5 66.5 Q43.6 70.2 42.6 74';
-const SH_NEW = SH_L + ' ' + mir(SH_L);
 const HANDL = '<circle cx="38" cy="106" r="7" fill="#d9a074" stroke="#6b3e22" stroke-width="1.5"/>';
 const HANDR = '<circle cx="103" cy="101" r="7" fill="#d9a074" stroke="#6b3e22" stroke-width="1.5"/>';
 
 function restyle(a){
   if(!a || a.includes('b4-up') || ![LEGS, TORSO, HANDR, SHADOW].every(x => a.includes(x))){ if(a && !a.includes('b4-up')) console.warn('barbarian art4: Anker fehlen'); return a; }
-  /* 0) Schultern: altes Dreieck raus, neue Schulter nach dem Bizeps (deckt dessen Ansatz) */
-  const bi = grab(a, '<g class="kr-bicep">');
-  if(a.includes(SH_BLOCK) && bi){ const sh = `<g class="b4-sh2"><path d="${SH_NEW}" fill="#d9a074"/><path d="${SH_LO} ${mir(SH_LO)}" stroke="#6b3e22" stroke-width="2" fill="none" stroke-linecap="round"/>` +
-      `<path d="${SH_LC} ${mir(SH_LC)}" stroke="#a96d44" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".75"/><!--b4strap--></g>`;
-    a = a.slice(0, bi[1]) + sh + a.slice(bi[1]); a = a.replace(SH_BLOCK, ''); a = a.split(`<path d="${SH_OLD}"/>`).join(`<path d="${SH_NEW}"/>`); }
-  else console.warn('barbarian art4: Schulter-Anker fehlen');
   /* 1) Gruppen für Ruhe/Tod */
   a = a.replace(SHADOW, SHADOW.replace('<ellipse', '<ellipse class="b4-sh"'));
   a = a.replace(LEGS, `<g class="b4-lo"><rect x="52" y="112" width="15" height="40" rx="6" fill="url(#b4Leg)" stroke="${OL}" stroke-width="1.8"/><rect x="73" y="112" width="15" height="40" rx="6" fill="url(#b4Leg)" stroke="${OL}" stroke-width="1.8"/>` +
@@ -58,7 +46,8 @@ function restyle(a){
        .replace(/stroke="#6b3e22" stroke-width="1.5"/g, `stroke="${OL}" stroke-width="1.8"`).replace(/stroke="#6b3e22"/g, `stroke="${OL}"`);
   const strapNew = `<path d="M46 62 L92 104" stroke="${OL}" stroke-width="7.2"/><path d="M46 62 L92 104" stroke="#6a4224" stroke-width="5"/><path d="M47 60.6 L93 102.6" stroke="#8a5a32" stroke-width="1" opacity=".7"/>` +
     '<circle cx="59.8" cy="74.6" r="1.4" fill="#9aa2ac" stroke="#1a1c20" stroke-width=".7"/><circle cx="78.2" cy="91.4" r="1.4" fill="#9aa2ac" stroke="#1a1c20" stroke-width=".7"/>';
-  a = a.replace(STRAP, strapNew).replace('<!--b4strap-->', strapNew);
+  a = a.replace(STRAP, strapNew);
+  const sh = grab(a, '<g class="kr-strap"'); if(sh) a = a.slice(0, sh[1] - 4) + strapNew + a.slice(sh[1] - 4); else console.warn('barbarian art4: Schulter fehlt');   // Gurt liegt über der Schulter, Schulterkontur darüber
   a = a.replace(BELT, `<path d="M44 104 H96 L92 112 H48Z" fill="url(#b4Belt)" stroke="${OL}" stroke-width="1.6" stroke-linejoin="round"/>` +
     `<rect x="64.5" y="104.2" width="11" height="7.6" rx="1.6" fill="#8e96a0" stroke="#15171b" stroke-width="1.2"/><rect x="67.4" y="106.4" width="5.2" height="3.2" rx=".8" fill="#2e1a0a"/><path d="M65.8 105.6 H70" stroke="#dfe4ea" stroke-width=".7" opacity=".45"/>`);
   a = a.replace(CLOTH, `fill="url(#b4Fur)" stroke="${OL}" stroke-width="2"/>`);
