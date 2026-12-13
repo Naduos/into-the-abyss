@@ -89,7 +89,7 @@ function showInventory(){
     + `<div class="vsec">Deck (${h.deck.length})</div>`;
   sortCards(h.deck).forEach(c => g.appendChild(detailCard(c)));
   g.querySelectorAll('.inv-tab').forEach(b => b.onclick = e => { e.stopPropagation(); INV.id = b.dataset.id; showInventory(); });
-  const b = $('#bagSend'); if(b) b.onclick = e => { e.stopPropagation(); INV.open = false; GOLDUI.open = true; GOLDUI.amt = {}; renderGoldSend(); };
+  const b = g.querySelector('#bagSend'); if(b) b.onclick = e => { e.stopPropagation(); INV.open = false; GOLDUI.open = true; GOLDUI.amt = {}; renderGoldSend(); };
   $('#viewer').classList.add('show');
 }
 """)
