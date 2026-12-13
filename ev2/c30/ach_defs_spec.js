@@ -153,7 +153,7 @@ B('sp_thief_2', 'Loaded Dice', 'Thief: roll a 6 three times in a row.', {on:['bD
 /* Nightblade (assassin) */
 B('sp_assassin_1', 'Blink and Gone', 'Nightblade: kill 3 enemies in one turn with Blink Strike and its copies.', {on:['enemyKilled'], check:(e, d) => { const h = d.h;
   if(!(d.byMine && h && h.spec === 'assassin' && bPlaying(h) === 'blinkstrike')) return false; return ++bRnd(ACHB.bs, h.id).n >= 3; }});
-B('sp_assassin_2', 'Executioner', 'Nightblade: execute 20 enemies in total.', {goal:20, on:['bCull'], check:() => ({add:1})});
+B('sp_assassin_2', 'Nightblade', 'Nightblade: execute 20 enemies in total.', {goal:20, on:['bCull'], check:() => ({add:1})});
 /* Plaguedoctor (deathbringer) */
 B('sp_plague_1', 'Pandemic', 'Plaguedoctor: have 10 Poison on 5 enemies at once.', {on:['bSweep'], check:(e, d) => bHero(d, 'deathbringer').length > 0 && d.en.filter(x => (x.status.poison || 0) >= 10).length >= 5});
 B('sp_plague_2', 'Plague Incarnate', 'Plaguedoctor: reach 100 Virulence on an enemy.', {on:['bSweep'], check:(e, d) => bHero(d, 'deathbringer').length > 0 && d.en.some(x => (x.status.dbVir || 0) >= 100)});
