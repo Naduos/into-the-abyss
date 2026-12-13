@@ -11,19 +11,20 @@ import asyncio, sys, os, json
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__))); import r40
 from playwright.async_api import async_playwright
 FAIL = []
+GT = os.environ.get('GEMT', 'finalegem'); T1, T2 = (6, 5) if GT == 'overturegem' else (5, 4)   # Gem-Typ und Stufen (Overture ab Legendary)
 def check(ok, msg):
     print(('OK   ' if ok else 'FAIL ') + msg)
     if not ok: FAIL.append(msg)
 INJ = """() => { const h=S.heroes.assassin; const c=newCard('db2_feverpitch'); c.upgraded=true; h.deck.push(c);
- h.gems.push({id:uid++,type:'finalegem',tier:5,fleeting:false},{id:uid++,type:'finalegem',tier:4,fleeting:false}); return c.id; }"""
+ h.gems.push({id:uid++,type:'""" + GT + """',tier:""" + str(T1) + """,fleeting:false},{id:uid++,type:'""" + GT + """',tier:""" + str(T2) + """,fleeting:false}); return c.id; }"""
 CARD = "S.heroes.assassin.deck.find(x=>x.key==='db2_feverpitch'&&x.upgraded)"
-SNAP = "() => { const h=S.heroes.assassin, c=" + CARD + "; return {ph:S.phase, f:S.fight, gems:c?c.gems.map(g=>g.type+g.tier).sort().join(','):'GONE', bagOp:h.gems.filter(g=>g.type==='finalegem').length}; }"
+SNAP = "() => { const h=S.heroes.assassin, c=" + CARD + "; return {ph:S.phase, f:S.fight, gems:c?c.gems.map(g=>g.type+g.tier).sort().join(','):'GONE', bagOp:h.gems.filter(g=>g.type==='" + GT + "').length}; }"
 DET = """() => { const h=S.heroes.assassin, c=""" + CARD + """, gs=document.getElementById('gemScreen'); const R=[];
- const o5={id:-71,type:'finalegem',tier:5}, o4={id:-72,type:'finalegem',tier:4}, b4={id:-73,type:'bolstergem',tier:4}, sv=c.gems;
+ const o5={id:-71,type:'""" + GT + """',tier:""" + str(T1) + """}, o4={id:-72,type:'""" + GT + """',tier:""" + str(T2) + """}, b4={id:-73,type:'bolstergem',tier:4}, sv=c.gems;
  for(const pre of [[o5],[o5,b4],[b4,o5]]){ c.gems=pre; const a=[]; for(const on of [false,true]){ gs.classList.toggle('show',on); a.push(canSocket(c,o4)||'ok'); } R.push(a); }
  c.gems=sv; gs.classList.remove('show'); return R; }"""
 SOCK = """() => { const h=S.heroes.assassin, c=""" + CARD + """; const out=[], used=new Set();
- for(const ty of ['finalegem','finalegem']){ const g=h.gems.find(x=>x.type===ty&&!used.has(x)); used.add(g); out.push(ty+g.tier); dispatch({t:'socket',h:h.id,card:c.id,gem:g.id}); }
+ for(const ty of ['""" + GT + """','""" + GT + """']){ const g=h.gems.find(x=>x.type===ty&&!used.has(x)); used.add(g); out.push(ty+g.tier); dispatch({t:'socket',h:h.id,card:c.id,gem:g.id}); }
  return out; }"""
 EFF = """async () => { const h=S.heroes.assassin, c=""" + CARD + """; if(!c) return null;
  for(const p of ['hand','draw','discard']) h[p]=h[p].filter(x=>x!==c); h.hand.unshift(c);
@@ -38,6 +39,21 @@ EFF = """async () => { const h=S.heroes.assassin, c=""" + CARD + """; if(!c) ret
  dispatch({t:'end',h:h.id}); for(let i=0;i<600;i++){ await sleep(60); if(S.round>rnd && S.phase==='hero' && !busy()) break; }
  clearInterval(iv); await sleep(300);
  return {sum,tx,yel,seen,line:txt,nextHand:h.hand.length,nextEn:h.energy,nextBlk:h.block,round:[rnd,S.round]}; }"""
+EFFX = """async (ty) => { const h=S.heroes.assassin, c=""" + CARD + """; if(!c) return null;
+ for(const e of alive()){ e.hp=e.maxHp=9999; }
+ for(const p of ['hand','draw','discard']) h[p]=h[p].filter(x=>x!==c); h.hand.unshift(c);
+ const G=c.gems.filter(g=>g.type===ty), html=cardDesc(c), txt=html.replace(/<[^>]+>/g,' ').replace(/\\s+/g,' ');
+ const yel=(html.match(/<b class="gmy">/g)||[]).length; const R={ty,n:G.length,yel,round:S.round}; h.energy=Math.max(h.energy,5);
+ const play=async()=>{ dispatch({t:'play',h:h.id,card:c.id,target:h.id}); for(let i=0;i<80;i++){ await sleep(60); if(!busy()&&i>3) break; } };
+ if(ty==='wardinggem'){ const w=G.reduce((t,g)=>t+(g.tier>=5?2:1),0), b=G.reduce((t,g)=>t+(g.tier>=6?5:g.tier>=4?3:0),0); const b0=h.status.gmWard||0, d=stats(c).block-stats({...c,gems:[]}).block;
+   await play(); R.exp=[w,b]; R.tx=[+(txt.match(/Gain (\\d+) Ward/)||[])[1], null]; R.got=[(h.status.gmWard||0)-b0, d]; R.ok=R.exp[0]==R.tx[0]&&R.got[0]==w&&d==b; }
+ if(ty==='secondwindgem'){ const v=G.reduce((t,g)=>t+gmSwV(g.tier),0); h.hp=Math.floor(h.maxHp*.3); h.gmSwTurn=0; const hp0=h.hp; await play();
+   R.exp=v; R.tx=+(txt.match(/heal (\\d+) if below/)||[])[1]; R.got=h.hp-hp0; R.once=h.gmSwTurn; R.ok=R.exp==R.tx&&R.got==v&&R.once==1; }
+ if(ty==='stoneskingem'){ const v=G.reduce((t,g)=>t+gmSkinV(g.tier),0); h.status.gmSkin=20; await play();
+   R.exp=v; R.tx=+(txt.match(/take (\\d+)\\s*% less/)||[])[1]; R.got=h.status.gmSkin-20; R.ok=R.exp==R.tx&&R.got==v&&v==25; }
+ if(ty==='overturegem'){ const r=G.reduce((t,g)=>t+(g.tier>=6?2:1),0), c1=stats(c).cost, c0=stats({...c,gems:[]}).cost;
+   R.exp=[r,Math.max(0,c0-r)]; R.tx=+(txt.match(/costs (\\d+) less/)||[])[1]; R.got=[c0-c1,c1]; R.ok=R.tx==r&&c1==Math.max(0,c0-r); }
+ return R; }"""
 async def until(pg, cond, n=400):
     for i in range(n):
         if await pg.evaluate(cond): return True
@@ -54,14 +70,18 @@ async def main():
         await until(pg, "S.fight>=1 && S.phase==='post'")
         r = await pg.evaluate(SOCK); await pg.wait_for_timeout(300); print('socket', r)
         s = await pg.evaluate(SNAP); print('A', s)
-        check(s['gems'].count('finalegem') == 2, 'beide Opener gesockelt (Aktion bei geschlossenem Gem-Fenster)')
+        check(s['gems'].count(GT) == 2, 'beide Opener gesockelt (Aktion bei geschlossenem Gem-Fenster)')
         for k in range(2):                                   # zwei weitere Kaempfe, je Opener-Karte als erste Karte gespielt
             await until(pg, f"S.fight>={s['f']+1} && S.phase==='hero' && !busy()")
-            e = await pg.evaluate(EFF); print('Wirkung', e)
-            check(e and e['sum'] == e['tx'] == e['seen'] and e['yel'] >= 3 and e['sum']['draw'] == 2, f'Kampf {k+1}: Text (Summe, gelb) == vorgemerkte Wirkung ({e})')
-            check(e and e['nextBlk'] >= e['sum']['blk'] and e['nextHand'] >= 5 + e['sum']['draw'] - 1, f'Kampf {k+1}: Naechster Zug hat Bonus ({e["nextHand"]} Karten, Energie {e["nextEn"]}, Block {e["nextBlk"]})')
+            if GT == 'finalegem':
+                e = await pg.evaluate(EFF); print('Wirkung', e)
+                check(e and e['sum'] == e['tx'] == e['seen'] and e['yel'] >= 3 and e['sum']['draw'] == 2, f'Kampf {k+1}: Text (Summe, gelb) == vorgemerkte Wirkung ({e})')
+                check(e and e['nextBlk'] >= e['sum']['blk'] and e['nextHand'] >= 5 + e['sum']['draw'] - 1, f'Kampf {k+1}: Naechster Zug hat Bonus ({e["nextHand"]} Karten, Energie {e["nextEn"]}, Block {e["nextBlk"]})')
+            else:
+                e = await pg.evaluate(EFFX, GT); print('Wirkung', e)
+                check(e and e['n'] == 2 and e['ok'] and e['yel'] >= 1, f'Kampf {k+1}: Text (Summe, gelb) == Wirkung ({e})')
             await until(pg, "S.phase==='post' || S.phase==='map'"); s = await pg.evaluate(SNAP); print('nach Kampf', s)
-            check(s['gems'].count('finalegem') == 2 and s['bagOp'] == 0, f'nach Kampf {k+1}: beide Opener auf der Karte, keiner im Beutel')
+            check(s['gems'].count(GT) == 2 and s['bagOp'] == 0, f'nach Kampf {k+1}: beide Opener auf der Karte, keiner im Beutel')
         await until(pg, "S.phase==='hero' && !busy()")
         await pg.evaluate("c3SaveNow()"); await pg.wait_for_timeout(500); pre = await pg.evaluate(SNAP)
         await pg.reload(); await pg.wait_for_timeout(1800)
@@ -70,9 +90,9 @@ async def main():
             if await pg.evaluate("!document.getElementById('c3Load') && !C3SV.resuming"): break
             await pg.wait_for_timeout(100)
         await pg.wait_for_timeout(800); s = await pg.evaluate(SNAP); print('nach Laden', s)
-        check(s['gems'] == pre['gems'] and s['gems'].count('finalegem') == 2, 'nach Speichern/Laden: beide Opener auf der Karte')
+        check(s['gems'] == pre['gems'] and s['gems'].count(GT) == 2, 'nach Speichern/Laden: beide Opener auf der Karte')
         f0 = s['f']; await until(pg, f"S.fight>={f0+1} && S.phase==='hero' && !busy()"); s = await pg.evaluate(SNAP); print('weiterer Kampf', s)
-        check(s['gems'].count('finalegem') == 2 and s['bagOp'] == 0, 'Kampf nach dem Laden: beide Opener bleiben')
+        check(s['gems'].count(GT) == 2 and s['bagOp'] == 0, 'Kampf nach dem Laden: beide Opener bleiben')
         if png:
             await pg.evaluate("() => { const c=" + CARD + "; const el=makeCard(c); el.id='shotcard'; el.style.cssText+=';position:fixed;left:520px;top:180px;z-index:99999;transform:scale(1.6);transform-origin:top left'; document.body.appendChild(el); }")
             await pg.wait_for_timeout(400); await pg.locator('#shotcard').screenshot(path=png); print('Bild', png)
@@ -114,7 +134,7 @@ async def coop():
         await G.evaluate("document.getElementById('gemScreen').classList.remove('show')")
         sh, sg = await H.evaluate(SNAP), await G.evaluate(SNAP); hh, hg = await H.evaluate("stateHash()"), await G.evaluate("stateHash()")
         print('Koop nach Sockeln host', sh, 'gast', sg)
-        check(sh['gems'] == sg['gems'] and sh['gems'].count('finalegem') == 2 and hh == hg, 'Koop: Host und Gast sehen beide Opener, Zustand gleich')
+        check(sh['gems'] == sg['gems'] and sh['gems'].count(GT) == 2 and hh == hg, 'Koop: Host und Gast sehen beide Opener, Zustand gleich')
         f0 = sh['f']
         for k in range(400):
             sh = await H.evaluate(SNAP)
@@ -124,7 +144,7 @@ async def coop():
         await idle(); await H.wait_for_timeout(1500)
         sh, sg = await H.evaluate(SNAP), await G.evaluate(SNAP); hh, hg = await H.evaluate("stateHash()"), await G.evaluate("stateHash()")
         print('Koop nach 2 Kaempfen host', sh, 'gast', sg, 'hash gleich', hh == hg)
-        check(sh['f'] >= f0 + 2 and sg['gems'] == sh['gems'] and sg['gems'].count('finalegem') == 2 and sg['bagOp'] == 0, 'Koop-Gast nach 2 Kaempfen: beide Opener auf der Karte, keiner im Beutel')
+        check(sh['f'] >= f0 + 2 and sg['gems'] == sh['gems'] and sg['gems'].count(GT) == 2 and sg['bagOp'] == 0, 'Koop-Gast nach 2 Kaempfen: beide Opener auf der Karte, keiner im Beutel')
         check(hh == hg, 'Koop: stateHash Host == Gast')
         check(not errs, f'Koop: keine Seitenfehler {errs[:2]}')
         await b.close()

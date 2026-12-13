@@ -39,7 +39,7 @@ const gmSkinPct = t => Math.min(50, (t.status && t.status.gmSkin) || 0) + 5 * Ma
 { const _dp = m2DescPost; m2DescPost = function(c, s, d, L){
     _dp.apply(this, arguments);
     const sg = gm3Gems(c, 'stoneskingem'); if(!sg.length) return;
-    L.push(`Stoneskin: take ${sg.reduce((t, g) => t + gmSkinV(g.tier), 0)}% less damage until your next turn.`);
+    L.push(`Stoneskin: take <b class="up">${sg.reduce((t, g) => t + gmSkinV(g.tier), 0)}</b>% less damage until your next turn.`);
   }; }
 GLOSS_STATUS.push(['pdStoneskinIcon', 'Stoneskin', 'The hero takes the listed percentage less damage until their next turn. Stacks, max 50% from this source.']);
 try { KW_SCAN = null; } catch(e){}

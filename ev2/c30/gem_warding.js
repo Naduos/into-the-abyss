@@ -48,7 +48,7 @@ const gmIsDebuff = k => { try {
     _dp.apply(this, arguments);
     const wg = gm3Gems(c, 'wardinggem'); if(!wg.length) return;
     const n = wg.reduce((t, g) => t + gmWardV(g.tier).ward, 0);
-    L.push(`Gain ${n} Ward.`);   // der Block steht schon im Kartenwert
+    L.push(`Gain <b class="up">${n}</b> Ward.`);   // der Block steht schon im Kartenwert
   }; }
 GLOSS_STATUS.push(['wardIcon', 'Ward', 'Prevents the next debuff that would hit the hero. Each debuff uses up 1 Ward. Stacks. Fixed boss mechanics are not affected.']);
 try { KW_SCAN = null; } catch(e){}

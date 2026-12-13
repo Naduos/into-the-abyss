@@ -48,10 +48,10 @@ const gmLowCheck = t => { try {
     const v = sw.reduce((t, g) => t + gmSwV(g.tier), 0), h = gm3Hero(c), x = typeof CND_CTX !== 'undefined' ? CND_CTX : null;
     if(h && gmWrath(h)){
       const on = !!(x && x.live && !h.gmSwTurn && alive().some(e => e.hp < e.maxHp / 2));
-      L.push(cnd(on, `Second Wind: ${celWrathMul(h, v)} damage if the target is below 50% HP, once per turn.`));
+      L.push(cnd(on, `Second Wind: <b class="up">${celWrathMul(h, v)}</b> damage if the target is below 50% HP, once per turn.`));
     } else {
       const on = !!(x && x.live && h && !h.gmSwTurn && h.hp < h.maxHp / 2);
-      L.push(cnd(on, `Second Wind: heal ${v} if below 50% HP, once per turn.`));
+      L.push(cnd(on, `Second Wind: heal <b class="up">${v}</b> if below 50% HP, once per turn.`));
     }
   }; }
 GLOSS_STATUS.push(['pdSecondWindIcon', 'Second Wind', 'Heals when you play the card while below 50% HP (exactly 50% does not count), once per turn per hero. For the Celestial Mage in Wrath it deals damage to a target below 50% HP instead.']);
