@@ -174,9 +174,10 @@ knockoutPunch = async function(h){                                      // Count
   let nHits = 0;
   for(let r = 0; r < reps && !h.dead; r++){                            // Thousand Cuts: ganzer Schlag mehrmals
     const first = [];                                                   // der eigentliche Schlag (mit allen Buffs) – Wiederholungen nutzen genau diese Werte
-    for(const t of list){
+    for(const t0 of list){
       for(let k = 0; k < hits; k++){
-        if(t.dead || h.dead) break;
+        let t = t0; const flx = k >= hits - (s.punchFl || 0);            // 13.12.: Flurry-Zusatztreffer: bei Tod des Ziels weiter auf den naechsten Gegner (nicht bei ALL)
+        if(h.dead) break; if(t.dead){ if(!flx || aoe) break; t = c3NextTgt(t, alive().filter(e => !e.objOnly)); if(!t) break; }
         let amount = s.punchDmg + (h.status.training || 0) + (h.status.strength || 0) + Math.round(h.maxHp * KO_HP_PCT) + koEhp(s, t) + lastB + koGd(s, h.status.guard);
         if(s.punchRange) amount += h.status.maxRange ? s.punchRange : rand(0, s.punchRange);
         if(pw){ amount += pw * POWER_DMG; pw = 0; delete h.status.power; }
@@ -185,7 +186,7 @@ knockoutPunch = async function(h){                                      // Count
         amount = Math.round(amount * mult);
         if(half.has(t)) amount = Math.max(1, Math.round(amount * .5));
         if(h.status.weak) amount = Math.round(amount * WEAK_MULT);
-        const mm = t === list[0];                                       // 09.12.: Schlag = Treffer aufs Hauptziel (Splash/Reach/ALL-Nachbarn zaehlen nicht extra)
+        const mm = !flx && t === list[0];                                // 13.12.: Flurry-Zusatztreffer zaehlen nicht fuer Max HP; 09.12.: Schlag = Treffer aufs Hauptziel (Splash/Reach/ALL-Nachbarn zaehlen nicht extra)
         first.push({t, amount, m:mm});
         await hitOnce(t, amount, mm);
       }
@@ -247,8 +248,9 @@ function koPunchPlan(h, hiRoll){
   const nextT = d => { const j = S.enemies.indexOf(d); for(const e of S.enemies.slice(j + 1).concat(S.enemies.slice(0, j).reverse())) if(!e.dead && !e.objOnly && V.get(e).hp > 0) return e; return null; };
   for(let r = 0; r < reps; r++){
     const first = [];
-    for(const t of list) for(let k = 0; k < hits; k++){
-      if(V.get(t).hp <= 0) break;
+    for(const t0 of list) for(let k = 0; k < hits; k++){
+      let t = t0; const flx = k >= hits - (s.punchFl || 0);
+      if(V.get(t).hp <= 0){ if(!flx || aoe) break; t = nextT(t); if(!t) break; }
       let a = s.punchDmg + (st.training || 0) + (st.strength || 0) + Math.round(maxHp * KO_HP_PCT) + koEhp(s, t) + lastB + koGd(s, st.guard);
       if(s.punchRange) a += (st.maxRange || hiRoll) ? s.punchRange : 0;
       if(pw){ a += pw * POWER_DMG; pw = 0; }
@@ -257,7 +259,7 @@ function koPunchPlan(h, hiRoll){
       a = Math.round(a * mult);
       if(half.has(t)) a = Math.max(1, Math.round(a * .5));
       if(st.weak) a = Math.round(a * WEAK_MULT);
-      const mm = t === list[0]; first.push({t, a, m:mm}); hit(t, a, mm);
+      const mm = !flx && t === list[0]; first.push({t, a, m:mm}); hit(t, a, mm);
     }
     for(let x = 1; x < times; x++) for(const f of first){ let t = f.t; if(V.get(t).hp <= 0) t = nextT(t); if(!t) break; hit(t, f.a, f.m); }
   }
