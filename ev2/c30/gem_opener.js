@@ -11,7 +11,14 @@ try { PUNCH_DEAD_GEMS.openergem = 'Never played: Opener does nothing'; } catch(e
 gm3Pd('openergem', 'Opener', n => `The first card you play each turn gets +${10 * n}% effect (damage, Block, Heal, HoT, DoT)`);
 
 /* ist c gerade (oder gleich) die erste Karte des Zuges? */
-const gm3Sock = () => { try { const g = document.getElementById('gemScreen'); return !!(g && g.classList.contains('show')); } catch(e){ return false; } };
+/* 13.12.: Sockel-Pruefung (canSocket) deterministisch: frueher hing der Opener-Bonus in stats() am offenen Gem-Fenster (DOM). Die Duplikat-Sperre (gemcombo.js)
+   liess den zweiten Opener nur beim Spieler mit offenem Fenster zu; Host/Mitspieler/Nachspielen beim Laden lehnten dieselbe socket-Aktion ab -> Gem blieb dort
+   im Beutel, nach dem Abgleich mit dem Host "flog" er von der Karte. Jetzt gilt in canSocket immer die Sockel-Sicht (Opener aktiv), auf allen Clients gleich. */
+let GM3_SOCKCTX = 0;
+const gm3Sock = () => { if(GM3_SOCKCTX > 0) return true; try { const g = document.getElementById('gemScreen'); return !!(g && g.classList.contains('show')); } catch(e){ return false; } };
+{ const gm3WrapCs = () => { if(typeof canSocket !== 'function' || canSocket._gm3) return;   // aeusserste Huelle: erst nach allen Skripten (alle anderen canSocket-Huellen liegen darunter)
+    const _cs = canSocket; canSocket = function(){ GM3_SOCKCTX++; try { return _cs.apply(this, arguments); } finally { GM3_SOCKCTX--; } }; canSocket._gm3 = true; };
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', gm3WrapCs); else setTimeout(gm3WrapCs, 0); }
 function gm3IsFirst(c, h){
   if(h && c && gm3Sock()) return true;                                               // beim Sockeln: Bonus zeigen
   if(!h || !c || !gm3InFight()) return false;
