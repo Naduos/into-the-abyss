@@ -144,6 +144,7 @@ _js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems,
 _js += '\n' + open(_D + 'evlock.js').read()   # 13.12.: pro Klick genau eine Event-Aktion (Klicksperre + Host-Dedupe), zuletzt
 _js += '\n' + open(_D + 'dyncards.js').read()   # 13.12.: Laufzeit-Karten (Buddy) in S.dynCards, Wiederaufbau nach Snapshot/Spielstand; cardD-Platzhalter statt Absturz
 _js += '\n' + open(_D + 'waitov.js').read()   # 13.12.: Koop-Wartefenster (Waiting… is not done yet) bleibt stehen, nur Text wird getauscht; umhuellt postFlow/showOverlay/hideOverlay zuletzt
+_js += '\n' + open(_D + 'gem_yellow.js').read()   # 13.12.: Zahlen, die ein Edelstein veraendert hat, im Kartentext GELB (nicht Upgrade-Gruen); aeusserster cardDesc-Wrapper
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 12.12.: Objekt-Ziele (Reactor Core, e.objOnly) zaehlen nicht als Gegner fuer alive()/rearmost()/Zufall; Anwaehlen per Klick/Drag bleibt moeglich

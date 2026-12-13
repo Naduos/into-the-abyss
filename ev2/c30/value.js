@@ -1,14 +1,15 @@
 /* ===== Value-Edelstein (01.12.) – ersetzt den Damage-Edelstein (interner Typ bleibt 'damage') =====
    Gleiche Werte wie vorher (+Stufe pro Wert, Fleeting doppelt, Angriffe mit einem Treffer doppelt beim Schaden).
    Erhöht jetzt jeden Schadens-, Block- und Heilwert der Karte; passt damit auch auf Block-, Heil-, Skill- und Power-Karten. */
-Object.assign(GEM_TYPES.damage, {name:'Value', adj:'Potent', fx:t => `+${t} to every Damage, Block and Heal value on the card, ×2 Damage on single-hit Attacks`});
+Object.assign(GEM_TYPES.damage, {name:'Value', adj:'Potent', fx:t => `+${t} to every Damage, Block and Heal value on the card, +${5 * t}% to every “% more damage” bonus, ×2 on single-hit Attacks`});
 // Fleeting: gleiche Formulierung mit doppelten Werten (vorher fiel der Text auf den alten Damage-Text zurück)
-{ const _gfV = gemFx; gemFx = function(g){ if(g && !g.rune && g.type === 'damage' && g.fleeting){ const t = g.tier * FLEET_MULT; return `+${t} to every Damage, Block and Heal value on the card, ×2 Damage on single-hit Attacks, card gains Vanish`; } return _gfV(g); }; }
+{ const _gfV = gemFx; gemFx = function(g){ if(g && !g.rune && g.type === 'damage' && g.fleeting){ const t = g.tier * FLEET_MULT; return `+${t} to every Damage, Block and Heal value on the card, +${5 * t}% to every “% more damage” bonus, ×2 on single-hit Attacks, card gains Vanish`; } return _gfV(g); }; }
 const C3_VAL_HEAL_AX = ['sgHeal', 'sgHealAll'];
 const C3_VAL_HOT_AX = ['hot', 'regrow', 'gemHot'];                // flache Heil-über-Zeit-Werte (hymn läuft schon über GEM_FLEX; Prozent-HoTs hotPct bleiben unverändert)
 function c3ValueParts(s){                                                   // was die Karte an Block/Heilung hat
   const x = s.ax || {}, B = !!(s.block > 0 || s.blockAll > 0 || gemFlexHas(s, 'blk')), H = !!(s.heal > 0 || s.healAll > 0 || C3_VAL_HEAL_AX.some(k => x[k] > 0) || C3_VAL_HOT_AX.some(k => x[k] > 0));
-  return {B, H};
+  const xk = s.kx || {}, P = !!(['amp', 'dbPct', 'lo50Pct', 'lostPct'].some(k => x[k] > 0 || xk[k] > 0));   // bedingte %-Schaden-Boni (13.12.)
+  return {B, H, P};
 }
 { const _stV = stats; stats = function(c){
     const s = _stV.apply(this, arguments);
@@ -28,7 +29,7 @@ function c3ValueParts(s){                                                   // w
 { const _csV = canSocket; canSocket = function(c, g){
     let r = _csV.apply(this, arguments);
     try { if(r && g && g.type === 'damage' && !g.rune && /damage/i.test(r) && c){
-        const d = CARDS[c.key]; if(d && !C3_ATKGEM_NONE.has(c.key)){ const s = stats({...c, gems:[]}); const P = c3ValueParts(s); if(P.B || P.H) r = ''; } } }
+        const d = CARDS[c.key]; if(d && !C3_ATKGEM_NONE.has(c.key)){ const s = stats({...c, gems:[]}); const P = c3ValueParts(s); if(P.B || P.H || P.P) r = ''; } } }
     catch(e){}
     if(r && /damage/i.test(r) && g && g.type === 'damage') r = 'No Damage, Block or Heal on this card';
     return r; }; }

@@ -85,7 +85,7 @@ krAdd({
   apocalypse:   {name:'Apocalypse',        rarity:'legendary', cost:4, type:'attack', atk:'front', selfDmg:20, dmg:24, hits:2, up:{selfDmg:-10, dmg:8}, upText:'Lose 10 HP, 2 × 32', artFrom:'ragnarok'},
   avatarrage:   {name:'Avatar of Rage',    rarity:'legendary', cost:4, type:'buff', buff:{key:'avatarRage', n:3}, buffText:'HP thresholds 85%, 60%, 35%. Attacks +3 damage per threshold you are below. First time each turn below 25% HP: heal 10.',
                   buffTextUp:'HP thresholds <b class="up">90%, 65%, 40%</b>. Attacks <b class="up">+4</b> damage per threshold you are below. First time each turn below 25% HP: heal <b class="up">15</b>.', up:{buffN:1}, upText:'90/65/40, +4, heal 15'},
-  bloodapoc:    {name:'Blood Apocalypse',  rarity:'legendary', cost:5, type:'attack', selfDmg:15, dmg:40, kx:{pull:1, consumeBleed:3}, up:{selfDmg:-5, dmg:15, kx:{consumeBleed:1}}, upText:'Lose 10 HP, 55 damage, +4 per Bleed'},
+  bloodapoc:    {name:'Blood Apocalypse',  rarity:'legendary', cost:4, type:'attack', selfDmg:15, dmg:40, kx:{pull:1, consumeBleed:3}, up:{selfDmg:-5, dmg:15, kx:{consumeBleed:1}}, upText:'Lose 10 HP, 55 damage, +4 per Bleed'},
   lastdrop:     {name:'The Last Drop',     rarity:'legendary', cost:4, type:'buff', buff:{key:'lastDrop', n:1}, buffText:'Once per turn, when you fall below 25% HP: remove all your Bleed, heal 15 HP and gain 2 Energy. Your Attacks gain Lifesteal 10%.',
                   buffTextUp:'Once per turn, when you fall below 25% HP: remove all your Bleed, heal <b class="up">25</b> HP and gain <b class="up">3</b> Energy. Your Attacks gain Lifesteal <b class="up">15%</b>.', up:{buffN:1}, upText:'Heal 25, 3 Energy, 15%'},
 }, 'barbarian');

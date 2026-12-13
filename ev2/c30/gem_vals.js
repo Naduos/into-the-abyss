@@ -58,7 +58,9 @@ const gmvBuffNo = () => { try { return new Set([...GMV_BUFF_NO, ...(typeof GM4_B
 const gmvCap = (k, o, n) => k === 'pct' ? (o > 100 ? o : Math.min(100, n)) : n;
 const gmvUp = (v, pct) => v + Math.max(1, Math.ceil(v * pct / 100 - 1e-9));
 /* 13.12.: Prozent-Boni ohne natuerliche Obergrenze ("deals X% more damage", Diener-Schaden): Gems (Blood Pact, Opener, Gamble) heben sie auch ueber 100 %. Foil bleibt bei max. 100 % (fpc). Anteile (Lifesteal, Schadensreduktion ...) bleiben bei 100 % gedeckelt. */
-const GMV_PCT_FREE = new Set(['frenzyAll', 'devour', 'nextPct', 'atkPct', 'lnPct']);
+const GMV_PCT_FREE = new Set(['frenzyAll', 'devour', 'nextPct', 'atkPct', 'lnPct', 'lo50Pct', 'lostPct', 'amp', 'dbPct']);
+/* 13.12.: bedingte "+X % Schaden"-Boni (lo50Pct Barbar/Gladiator, lostPct, amp Toxic Amplifier, dbPct Fever Break) wachsen auch mit Value-Gems: +5 %-Punkte je Stufe (Fleeting x2, Einzeltreffer-Angriffe x2 wie beim Schaden). */
+const GMV_VAL_PCT = ['lo50Pct', 'lostPct', 'amp', 'dbPct'];
 function gmvMap(s, kinds, fn){
   const C = gmvCat(), hit = [];
   for(const k of kinds){ const E = C[k]; if(!E) continue; let any = false;
@@ -119,6 +121,7 @@ function gmvValueFn(c, s, base){
           if(k) s[o] = k; } };
       const C = gmvCat(), flat = (k, extra) => [...new Set([...C[k].names, ...extra])].filter(f => !GMV_PER.has(f));   // Pro-Stapel-Werte ("+2 per Whisper") bleiben den %-Gems
       if(v){ const one = s.dmg > 0 && !gemMulti(s); add(flat('dmg', GEM_FLEX.dmg.fields.filter(f => f !== 'hymn')), v * (one ? 2 : 1)); }
+      if(v) add(GMV_VAL_PCT, 5 * v * (s.dmg > 0 && !gemMulti(s) ? 2 : 1));   // Prozent-Boni: +5 %-Punkte je Stufe
       if(v || p) add(flat('block', GEM_FLEX.blk.fields.filter(f => f !== 'pbBlk')), v + p);
       if(v) add(flat('heal', C3_VAL_HEAL_AX), v);
     } catch(e){ console.error(e); }
