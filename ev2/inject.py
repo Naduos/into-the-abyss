@@ -11,7 +11,7 @@ rep("const evUi = {ev:null, menu:false, animating:false, scroll:0};", "/* EV2-ST
 rep("/* ---- Events: Szene + Geschichte ---- */", css + "\n/* ---- Events: Szene + Geschichte ---- */")
 # Event-Pool
 rep("const eventsLeft = () => EVENT_TYPES.filter(t => !(S.eventsSeen || []).includes(t));", "const eventsLeft = () => evPool();                          // allgemeine + Biom-Events, jedes nur 1× pro Run")
-rep("  const evType = pick(eventsLeft().length ? eventsLeft() : EVENT_TYPES);", "  const evType = pick(eventsLeft().length ? eventsLeft() : EVENT_TYPES);   // alle gleich wahrscheinlich")
+rep("  const evType = pick(eventsLeft().length ? eventsLeft() : EVENT_TYPES);", "  const evType = pick(eventsLeft().length ? eventsLeft() : EVENT_TYPES.filter(t => t !== 'arena' || (S.biomeIdx || 0) >= 1));   // alle gleich wahrscheinlich; Arena erst ab Akt 2")
 rep("  S.event = {type:evType, upgrades:0, tries:0, stage:'roll', mods:[]};", "  S.event = {type:evType, upgrades:0, tries:0, stage:'roll', mods:[]};\n  if(EV2[evType]) ev2Init(S.event);")
 rep("  hideAllScreens();\n  if(ev.type === 'anomaly' && ev.entered) return showEventWork(ev);", "  hideAllScreens();\n  if(EV2[ev.type]) return ev2Show();\n  if(ev.type === 'anomaly' && ev.entered) return showEventWork(ev);")
 rep("  const ev = S.event; if(S.phase !== 'event' || !ev) return;\n", "  const ev = S.event; if(S.phase !== 'event' || !ev) return;\n  if(EV2[ev.type]) return ev2Action(a);\n")

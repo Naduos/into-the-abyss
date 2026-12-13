@@ -10,7 +10,7 @@ const EV3_ACT = {}, EV3_RESOLVE = {}, EV3_DONE = {}, EV3_VMOD = {}, EV3_AFTER = 
 const BIOME_EVENTS = {forest:['spring', 'altar', 'hunt', 'stag'], night:['bargain'], mountain:['mine', 'guild', 'golem', 'avalanche', 'armory'], desert:[]};
 const evLevel = () => (S.biomeIdx || 0) + 1;                                 // Biom-Level 1–4
 const evL = arr => arr[Math.min(arr.length, evLevel()) - 1];                 // Staffel-Wert nach Biom-Level
-const evPool = () => [...EVENT_TYPES, ...(BIOME_EVENTS[S.biome] || [])].filter(t => !(S.eventsSeen || []).includes(t));
+const evPool = () => [...EVENT_TYPES, ...(BIOME_EVENTS[S.biome] || [])].filter(t => !(S.eventsSeen || []).includes(t) && (t !== 'arena' || (S.biomeIdx || 0) >= 1));   // 13.12. (Nutzer): Arena erst ab Akt 2
 const evGem = tier => ({id:uid++, type:pick(GEM_ORDER.filter(t => gemFits(t, tier) && t !== 'foilgem')), tier, fleeting:false});
 const evHurt = (h, n) => { if(h.dead || n <= 0) return; const v = Math.min(n, h.hp - 1); if(v > 0){ h.hp -= v; floatText(h, '-' + v, 'dmg'); histAdd && histAdd(h, 'hp', v); } updateUnit(h); };   // nie tödlich
 const evGemsBack = (h, c) => { const back = [...(c.gems || [])]; if(c.rune) back.push(c.rune); for(const g of back) h.gems.push(g); if(!RW.noBack) try { rwGemsBackNote(h, back); } catch(e){} };   // Event-Bonus: Gems gehen zurück in den Beutel
