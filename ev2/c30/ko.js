@@ -36,7 +36,7 @@ c3Add({
     c3txt:(s, x) => [`Choose: lose all Guard, gain 1 Power${x.c3f ? ` and <b class="up">${x.c3f}</b> Fury` : ''} per stack.`, 'Or: lose all Power, gain 1 Guard per stack (max 6), then heal 5 per stack.']},
   ko_tricked:   {name:'Tricked You', rarity:'epic', cost:3, type:'buff', buff:{key:'koTricked', n:1}, buffText:'You gain double Fury for every hit you take.', buffTextUp:'You gain double Fury for every hit you take <b class="up">and 1 Power</b>.', up:{buffN:1}, upText:'+1 Power per hit'},
   ko_overcharge:{name:'Overcharge', rarity:'epic', cost:2, type:'skill', selfOnly:true, power:1, ax:{c3:'koover'}, up:{power:1}, upText:'Gain 2 Power',
-    c3txt:() => ['The next time your Counter Punch would fire, it is delayed 1 turn instead. Then it uses all Fury: +10% damage per Fury above 10.']},
+    c3txt:() => ['The next time your Counter Punch would fire, it is delayed 1 turn instead. Then it uses all Fury: +5% damage per Fury above 10.']},
   ko_fff:       {name:'FURY FURY FURY', rarity:'epic', cost:5, type:'skill', selfOnly:true, exhaust:true, power:2, guard:2, ax:{c3:'kofff'}, up:{cost:-1, delayed:true}, upText:'Costs 4, Delayed',
     c3txt:() => ['This turn: every card a hero plays gives you 1 Fury.']},
   ko_triple:    {name:'Double, No Triple', rarity:'epic', cost:2, type:'skill', selfOnly:true, power:1, guard:1, ax:{c3:'kotriple'}, up:{delayed:true}, upText:'Delayed',
@@ -95,7 +95,7 @@ Object.assign(STATUS, {
   koDown:{icon:'koDownIcon', flag:true, tip:() => 'Down With All of You: your next Counter Punch hits ALL enemies.'},
   koAoe:{icon:'koDownIcon', flag:true, tip:() => 'Your Counter Punch hits ALL enemies for the rest of the fight.'},
   koTricked:{icon:'koTrickIcon', tip:n => `Tricked You: double Fury for every hit you take${n >= 2 ? ', and +1 Power' : ''}.`},
-  koOver:{icon:'koOverIcon', flag:true, tip:n => n === 2 ? 'Overcharge: your Counter Punch is delayed and fires at the end of next turn. It then uses all your Fury (+10% damage per Fury above 10).' : 'Overcharge: the next time your Counter Punch would fire (10 Fury), it is delayed one turn instead. It then uses all your Fury (+10% damage per Fury above 10).'},
+  koOver:{icon:'koOverIcon', flag:true, tip:n => n === 2 ? 'Overcharge: your Counter Punch is delayed and fires at the end of next turn. It then uses all your Fury (+5% damage per Fury above 10).' : 'Overcharge: the next time your Counter Punch would fire (10 Fury), it is delayed one turn instead. It then uses all your Fury (+5% damage per Fury above 10).'},
   koTimes:{icon:'koTimesIcon', tip:n => `Your next Counter Punch is repeated ${n === 2 ? '1 more time' : (n - 1) + ' more times'} with its original damage (all buffs included). If the target dies, the repeats hit the next enemy.`},
   koFeint:{icon:'koFeintIcon', flag:true, tip:() => 'Feint: your next Counter Punch ignores Block and Aegis.'},
   koFocused:{icon:'koFocusIcon', flag:true, tip:() => 'Focus: the next Counter Punch hits this enemy.'},
@@ -152,7 +152,7 @@ knockoutPunch = async function(h){                                      // Count
   koSplSet(h, main, half);                                             // 09.12.: nur Animation – Splash-Nachbarn bekommen keinen eigenen Schlag, sondern die Druckwelle
   if(!aoe && (s.punchExtra || h.status.reach)){ const more = A.filter(e => !list.includes(e)).sort((a, b) => Math.abs(A.indexOf(a) - i) - Math.abs(A.indexOf(b) - i)).slice(0, (s.punchExtra || 0) + (h.status.reach || 0)); list.push(...more); }   // Radius-Edelstein / Reach: weitere Ziele
   const hits = (s.punchHits || 1) + (h.status.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1), bonusF = koBonusFrac(h.koOverFury), log = [];
-  const over = h.koOver ? Math.max(0, (h.koOverFury || 0) - FURY_NEED) * 0.10 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h), feint = h.koFeint;
+  const over = h.koOver ? Math.max(0, (h.koOverFury || 0) - FURY_NEED) * 0.05 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h), feint = h.koFeint;
   delete h.status.reach; delete h.status.combo;
   retrigger(h.el, 'lunge'); await sleep(250);                         // keine Texte/Banner: der Flammenschlag zeigt es
   const gxP = h._gxCard, gxT = h._gxAtkType; h._gxCard = CARDS[c.key]; h._gxAtkType = null; h._atkN = 0; h._gxHitsTotal = hits * times;   // Flammenschlag-Animation des Knockout Champions
@@ -229,7 +229,7 @@ function koPunchPlan(h, hiRoll){
   if(!aoe && (s.punchExtra || st.reach)) list.push(...A.filter(e => !list.includes(e)).sort((a, b) => Math.abs(A.indexOf(a) - i) - Math.abs(A.indexOf(b) - i)).slice(0, (s.punchExtra || 0) + (st.reach || 0)));
   const hits = (s.punchHits || 1) + (st.combo || 0), reps = Math.max(1, s.punchRepeats || 1), times = Math.max(1, h.koTimes || 1);
   Object.assign(P, {list, hits, reps, times});
-  const over = h.koOver ? Math.max(0, (st.fury || 0) - FURY_NEED) * 0.10 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h);
+  const over = h.koOver ? Math.max(0, (st.fury || 0) - FURY_NEED) * 0.05 : 0, mult = (1 + over) * (h.koAM ? 2 : 1), lastB = koLastBonus(h);
   const V = new Map(S.enemies.map(e => [e, {hp:Math.max(0, e.hp), block:e.block || 0, aegis:e.status.aegis || 0}])), owed = new Set();
   let maxHp = h.maxHp, pw = st.power || 0;
   const log = []; let bon = false;
@@ -293,7 +293,7 @@ furyTipHTML = function(h){                                               // 07.1
     if(ms.mark) D.push(row(`Mark on ${main.name}`, `+${Math.min(MARK_CAP, ms.mark)}%`));
     if(ms.vulnerable) D.push(row(`Vulnerable on ${main.name}`, `+${Math.round((VULN_MULT - 1) * 100)}%`)); }
   if(h.koAM) D.push(row('All Mighty', '×2'));
-  if(h.koOver) D.push(row('Overcharge', `+${Math.max(0, fury - FURY_NEED) * 10}%`));
+  if(h.koOver) D.push(row('Overcharge', `+${Math.max(0, fury - FURY_NEED) * 5}%`));
   if(st.weak) D.push(row('Weak', `−${Math.round((1 - WEAK_MULT) * 100)}%`, 'neg'));
   if(st.overgrown) D.push(row('Overgrowth <i>(biome affix)</i>', `+${AFX().overgrown}%`));
   Hh.push(row(`Hits per enemy${st.combo ? ` <i>(Combo +${st.combo})</i>` : ''}`, `${hits}`));
