@@ -94,6 +94,7 @@ _files += ['sndmix.js']   # 13.12.: Sound-Mix – aeusserster AUDIO.sfx-Wrapper 
 _files += ['svfx.js']   # 13.12.: Tidecaller-Diener Angriffs-Animationen je Art + Klang, Trefferframe-Sync, Feed/Frenzy-Puls (Grafiker)
 _files += ['svgems.js']   # 13.12.: Summon-Karten: Edelsteine wie Einzelziel-Angriff (doppelt), Wirkung am Diener (sv.cr) + Tooltip
 _files += ['svhits.js']   # 13.12.: Diener-Abzeichen zeigen Trefferzahl pro Rundenende (x2 Sleeper, Mutation >= 20, Apex)
+_files += ['anforge.js']   # 13.12.: Anomaly innen + Forge-Kartenwahl als eigene Event-Oberflaeche (Tabs, Risiko-Leiste); CSS + Basis-Patch am Dateiende
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -1152,3 +1153,6 @@ exec(open('/home/claude/ev2/goldrad.py').read())   # 13.12.: Siegesgold fuer all
 # 13.12.: Schriften komplett eingebettet (c30/fonts.js) -> kein Abruf von Google Fonts mehr
 s = _re.sub(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', s)
 assert 'fonts.googleapis' not in s and 'fonts.gstatic' not in s, 'Google-Fonts-Verweis uebrig'
+# 13.12.: Anomaly/Forge-Oberflaeche (c30/anforge.js): Forge mit offener Kartenwahl laeuft wie Anomaly innen ueber showEventWork
+s = s.replace('</head>', '<style>' + open(_D + 'anforge.css').read() + '</style></head>', 1)
+R("if(ev.type === 'anomaly' && ev.entered) return showEventWork(ev);", "if((ev.type === 'anomaly' && ev.entered) || (typeof anfForgeOn === 'function' && anfForgeOn(ev))) return showEventWork(ev);")

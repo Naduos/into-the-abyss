@@ -1,0 +1,85 @@
+/* 13.12.: Anomaly (innen) und Forge (Kartenwahl) – eigene Event-Oberflaeche (ev2/c30/anforge.js) */
+#roomScreen.anf-on{display:block;overflow:hidden}
+.anf{position:absolute;left:0;right:0;top:56px;bottom:0;display:flex;flex-direction:column;align-items:stretch;max-width:1560px;margin:0 auto;padding:0 32px;box-sizing:border-box;--lf:'KLilita','Lilita One',sans-serif;color:#e8dcf0;font-family:Nunito,sans-serif}
+/* Kopf */
+.anf-head{flex:none;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:6px 0 10px;min-width:0}
+.anf-ttl{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 auto}
+.anf-ttl>div{min-width:0}
+.anf-ic{flex:none;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:2px solid #0a0614;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--ac) 42%,#2a1e3a),#120c1a 75%);box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 55%,transparent),0 4px 12px rgba(0,0,0,.55)}
+.anf-ic svg{width:32px;height:32px;filter:drop-shadow(0 1px 0 #0a0614)}
+.anf .evx-kicker{font-size:11px;letter-spacing:5px;line-height:1.2}
+.anf-ttl h1{margin:0;font:400 34px/1.05 var(--lf);color:#ffe2a0;text-shadow:0 3px 0 #0d0a1c,0 0 18px color-mix(in srgb,var(--ac) 30%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anf-sub{margin:3px 0 0;font-size:14px;line-height:1.35;color:#cfc4dc}
+.anf-sub span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anf-side{flex:none;display:flex;align-items:center;gap:16px}
+.anf .anf-btn{font:400 19px var(--lf);padding:10px 26px;border-radius:12px;white-space:nowrap;min-width:110px}
+/* Tabs */
+.anf-tabs{flex:none;display:flex;gap:10px;padding:2px 0 0;min-width:0}
+.anf-tab{position:relative;flex:0 1 290px;min-width:0;display:flex;align-items:center;gap:10px;padding:7px 14px 7px 8px;border-radius:14px 14px 0 0;border:2px solid #3a3048;border-bottom:none;cursor:pointer;color:#cfc4dc;text-align:left;
+  background:linear-gradient(180deg,rgba(40,30,56,.88),rgba(20,14,30,.88));transition:transform .15s,border-color .15s,opacity .15s;font-family:inherit}
+.anf-tab:hover:not(.cur){transform:translateY(-2px);border-color:#5a4e6a}
+.anf-tab.cur{border-color:color-mix(in srgb,var(--ac) 75%,#3a3048);color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 30%,#2a1e3a),rgba(22,15,32,.96) 85%);z-index:1}
+.anf-tab.cur:before{content:"";position:absolute;left:14px;right:14px;top:3px;height:1px;border-radius:1px;background:rgba(255,255,255,.22);pointer-events:none}
+.anf-tab.foreign:not(.cur){opacity:.78}
+.anf-pt{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 40% 35%,#3a2e52,#140e1e);border:2px solid #0a0614;overflow:hidden}
+.anf-tab.cur .anf-pt{box-shadow:0 0 0 2px color-mix(in srgb,var(--ac) 70%,transparent)}
+.anf-pt svg{display:block}
+.anf-tx{min-width:0;flex:1 1 auto;display:flex;flex-direction:column;gap:2px}
+.anf-nm{display:flex;align-items:center;gap:8px;min-width:0}
+.anf-nm b{font:400 17px/1.15 var(--lf);color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;text-shadow:0 2px 0 #0d0a1c}
+.anf-tx small{font-size:12.5px;line-height:1.2;color:#b8acc8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anf-tx small b{color:#fff;font-weight:800}
+.anf-gold{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:3px;padding:1px 8px 1px 4px;border-radius:9px;background:rgba(0,0,0,.4);border:1px solid #5a4a20}
+.anf-gold svg{width:14px;height:14px}
+.anf-gold b{font:400 14px var(--lf);color:#ffd35a!important;overflow:visible!important}
+.anf-free{color:#7ee08a!important}
+.anf-no{color:#ff8a7a!important}
+.anf-gtx{color:#ffd35a}
+.anf-vo{flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:4px;padding:1px 7px 1px 5px;border-radius:8px;font:800 10.5px Nunito,sans-serif;letter-spacing:.5px;text-transform:uppercase;color:#c8bce0;background:rgba(0,0,0,.4);border:1px solid #4a4060}
+.anf-vo svg{width:13px;height:13px}
+/* Infozeile + Raster (eine Flaeche, an den aktiven Tab angesetzt) */
+.anf-info{flex:none;display:flex;align-items:center;min-height:34px;padding:6px 16px;border:2px solid color-mix(in srgb,var(--ac) 45%,#3a3048);border-bottom:none;border-radius:0 12px 0 0;margin-top:-2px;
+  background:rgba(22,15,32,.96);font-size:14px;color:#cfc4dc;box-sizing:border-box}
+.anf-info span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anf-warn{color:#ff9a8a}
+.anf-vobar{display:inline-flex;align-items:center;gap:6px}
+.anf-vobar svg{width:16px;height:16px;flex:none}
+.anf-vobar b{color:#e8dcf0}
+.anf-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;margin-bottom:14px;border:2px solid color-mix(in srgb,var(--ac) 45%,#3a3048);border-top:1px solid rgba(255,255,255,.06);border-radius:0 0 12px 12px;
+  background:linear-gradient(180deg,rgba(22,15,32,.92),rgba(12,8,18,.86));scrollbar-width:thin;scrollbar-color:#5a4e6a transparent}
+#roomScreen .anf .anf-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:52px 16px;padding:22px 16px 46px;margin:0}
+.anf-cw{position:relative;display:flex;flex-direction:column;align-items:center}
+.anf-grid.anf-in .anf-cw{animation:anfIn .32s ease-out both;animation-delay:calc(var(--i) * 14ms)}
+@keyframes anfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.anf-cw.off>.card{opacity:.45;filter:saturate(.5)}
+.anf-tag{position:absolute;left:50%;bottom:-36px;transform:translate(-50%,4px);display:inline-flex;align-items:center;gap:5px;padding:3px 11px 3px 7px;border-radius:10px;white-space:nowrap;pointer-events:none;z-index:3;
+  font:400 13px var(--lf);color:#fff;background:linear-gradient(180deg,color-mix(in srgb,var(--ac) 55%,#2a1a3a),#1a1226);border:2px solid #0a0614;box-shadow:0 0 0 1px color-mix(in srgb,var(--ac) 60%,transparent),0 3px 8px rgba(0,0,0,.6);
+  opacity:0;transition:opacity .15s,transform .15s}
+.anf .anf-tag{margin:0;line-height:1.2;cursor:pointer}
+.anf-tag svg{width:15px;height:15px}
+.anf-tag em{font-style:normal;color:#ffd35a}
+.anf-cw.can:hover .anf-tag,.anf-tag.show{opacity:1;transform:translate(-50%,0)}
+.anf-tag.show{background:#1a1226;color:#b8acc8;box-shadow:none;border-color:#3a3048}
+.anf-empty{padding:40px;font:400 20px var(--lf);color:#9a8eaa}
+/* Forge: Schmied-Risiko */
+.anf-risk{display:flex;align-items:center;gap:10px;padding:6px 14px 6px 8px;border-radius:12px;background:rgba(12,8,18,.8);border:2px solid #3a3048}
+.anf-hm{flex:none;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 40% 35%,#5a3a22,#1a100a);border:2px solid #0a0614}
+.anf-hm svg{width:24px;height:24px}
+.anf-rk{display:flex;flex-direction:column;gap:4px}
+.anf-rk small{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#b8acc8;white-space:nowrap}
+.anf-seg{display:flex;gap:4px}
+.anf-seg i{width:22px;height:10px;border-radius:3px;border:1.5px solid #0a0614;background:#2a2234}
+.anf-seg i.on{background:color-mix(in srgb,#ffb040 calc(100% - var(--k) * 15%),#e0402a)}
+.anf-seg i.nx{background:color-mix(in srgb,#ffb040 calc(100% - var(--k) * 15%),#e0402a);animation:anfNx 1.6s ease-in-out infinite}
+@keyframes anfNx{50%{opacity:.45}}
+.anf-pct{font:400 26px var(--lf);color:#ff9a6a;text-shadow:0 2px 0 #0d0a1c;min-width:58px;text-align:right}
+/* Anomaly: andere Spieler */
+.anf-oth{display:flex;flex-direction:column;align-items:flex-end;gap:3px}
+.anf-oth small{font-size:11px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase;color:#9a8eaa}
+.anf-oth>span{display:flex;gap:6px}
+.anf-om{position:relative;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#1a1226;border:2px solid #3a3048;overflow:visible}
+.anf-om svg{display:block;border-radius:50%}
+.anf-om b{position:absolute;right:-6px;bottom:-5px;min-width:16px;height:16px;padding:0 3px;box-sizing:border-box;border-radius:8px;background:#2a1e3a;border:1.5px solid #0a0614;font:400 11px/13px var(--lf);color:#fff;text-align:center}
+.anf-om.done b{background:#2a6a3a}
+/* kleine Fenster */
+@media (max-width:1400px){ .anf{padding:0 22px} .anf-ttl h1{font-size:30px} .anf-sub{font-size:13px} }
