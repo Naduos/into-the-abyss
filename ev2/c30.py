@@ -216,7 +216,7 @@ R("""const has = ENEMY_DEBUFFS.filter(k => w.status[k])""", """const has = ENEMY
 R("""    ['poison','burn','ice','weak','vulnerable'].forEach(k => delete e.status[k]);
     e.frozen = false;""", """    ['poison','burn','ice','weak','vulnerable'].forEach(k => { if(!(k === 'poison' && c3Sealed(e))) delete e.status[k]; });
     e.frozen = false;""")
-R("""const times = !now && h.status.mutation && sv.atk >= 20 ? 2 : 1;""", """const times = (!now && h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""")
+R("""const times = !now && h.status.mutation && sv.atk >= 20 ? 2 : 1;""", """const times = (h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""")
 R("""const primary = s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""", """const primary = s.ax && s.ax.c3 === 'portal' ? (k % 2 === 0 ? AL[0] : AL[AL.length - 1]) : s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""")
 R("""        for(const t of group){
           const left = alive().length;""", """        for(const t of group){ if(t.dead) continue;
@@ -1103,8 +1103,8 @@ R("""    case 'fuse': {                                     // 3 Edelsteine""", 
     case 'fuse': {                                     // 3 Edelsteine""")
 
 # 06.12.: Oberflaechen-Pruefung (Bereich 6): Texte, Plural, Mittelpunkt
-R("""Servants with 20+ attack attack twice at the end of his turn.""", """From 20 attack, Servants attack twice at the end of your turn.""")
-R("""Servants with 20+ attack attack twice at the end of your turn.""", """From 20 attack, Servants attack twice at the end of your turn.""")
+R("""Servants with 20+ attack attack twice at the end of his turn.""", """From 20 attack, Servants attack twice.""")
+R("""Servants with 20+ attack attack twice at the end of your turn.""", """From 20 attack, Servants attack twice.""")
 R("""<h3>Choose one <span>· each hero for themselves</span></h3>""", """<h3>Choose one <span>(each hero for themselves)</span></h3>""")
 R("""The heroes recover fully. ${ROOMS_PER_RUN - S.room} rooms to go.""", """The heroes recover fully. ${ROOMS_PER_RUN - S.room} room${ROOMS_PER_RUN - S.room === 1 ? '' : 's'} to go.""")
 R("""ignored for ${S.hydrated} fights`""", """ignored for ${S.hydrated} fight${S.hydrated === 1 ? '' : 's'}`""")
