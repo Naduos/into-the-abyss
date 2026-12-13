@@ -177,13 +177,13 @@ c3Add({
   c3_thickhide:{name:'Thick Hide', rarity:'uncommon', cost:1, type:'skill', ax:{c3:'hide', c3n:3}, up:{ax:{c3n:2}}, upText:'+5 attack', c3kw:['Servant (Tidecaller)'],
     c3txt:(s, x, b) => [`Your strongest Servant gets +${C3V(x, b, 'c3n')} attack. You gain Block equal to half its attack.`]},
   c3_apex:{name:'Apex Predator', rarity:'rare', cost:2, type:'buff', buff:{key:'c3apex', n:1}, buffText:'While you have exactly 1 Servant, it attacks one more time each turn.', up:{cost:-1}, upText:'Costs 1', c3kw:['Servant (Tidecaller)']},
-  c3_consumebrood:{name:'Consume the Brood', rarity:'epic', cost:2, type:'skill', ax:{c3:'brood', c3n:4}, up:{ax:{c3n:4}}, upText:'+8 attack', c3kw:['Servant (Tidecaller)', 'Depth (Tidecaller)'],
+  c3_consumebrood:{name:'Consume the Brood', rarity:'epic', cost:2, type:'skill', ax:{c3:'consumebrood', c3n:4}, up:{ax:{c3n:4}}, upText:'+8 attack', c3kw:['Servant (Tidecaller)', 'Depth (Tidecaller)'],
     c3txt:(s, x, b) => [`Your strongest Servant devours all your other Servants: it gains their combined attack +${C3V(x, b, 'c3n')}.`, 'Gain 1 Depth for each Servant devoured.']},
 }, 'eldritch', 'tidecaller');
-const c3Strongest = h => servantsOf(h).slice().sort((a, b) => (b.atk || 0) - (a.atk || 0))[0];
+const c3Strongest = h => svStrongest(h) || servantsOf(h)[0];   // Diener-Typ-Rang (svStrongest), Fallback: irgendein Diener
 C3H.hide = {need:h => servantsOf(h).length ? '' : 'You have no Servants',
   post:async (h, c, s) => { const sv = c3Strongest(h); if(!sv) return; sv.atk = (sv.atk || 0) + s.ax.c3n; if(!PREVIEW) floatText(h, `${SERVANTS[sv.key].name} +${s.ax.c3n}`, 'gold-f'); gainBlock(h, Math.floor(sv.atk / 2), true); updateUnit(h); }};
-C3H.brood = {need:h => servantsOf(h).length >= 2 ? '' : 'You need at least 2 Servants',
+C3H.consumebrood = {need:h => servantsOf(h).length >= 2 ? '' : 'You need at least 2 Servants',
   post:async (h, c, s) => { const sv = c3Strongest(h); if(!sv) return; const rest = servantsOf(h).filter(x => x !== sv); if(!rest.length) return;
     const add = rest.reduce((a, x) => a + (x.atk || 0), 0) + s.ax.c3n; h.servants = [sv]; sv.atk = (sv.atk || 0) + add;
     if(!PREVIEW) floatText(h, `${SERVANTS[sv.key].name} devours ${rest.length}! +${add}`, 'crit-f'); gainDepth(h, rest.length); updateUnit(h); }};
