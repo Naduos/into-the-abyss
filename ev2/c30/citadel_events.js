@@ -246,7 +246,7 @@ EV3_ACT.pawn = async (ev, a, h) => {
     h.pawn = {kind:'gem', gem:{id:it.g.id, type:it.g.type, tier:it.g.tier, fleeting:!!it.g.fleeting}, left:4};
   } else return;
   ev.pend[h.id] = []; pawnSync(h);
-  try { AUDIO.sfx('socket'); } catch(x){}
+  try { if(fx() && mine(h.id)) AUDIO.sfx('socket'); } catch(x){}
   GXE(sn, {title:'Pawned', theme:'gold', col:'#f0c070', notes:[`${h.name}: back after 4 fights`]});
   updateUnit(h); return ev2HeroCheck(ev);
 };
@@ -296,7 +296,7 @@ EV3_ACT.replicator = async (ev, a, h) => {
   const sn = GXS();
   if(q.kind === 'citRepR'){
     if(h.deck.length <= MIN_DECK) return;
-    if(fx()){ const snap = {...JSON.parse(JSON.stringify(c)), gems:(c.gems || []).map(g => ({...g}))}; ev.pend[h.id] = []; try { await citRepAnim('recycle', h, snap); } catch(x){ console.error('rep anim', x); } ev.pend[h.id] = [q]; }
+    if(fx() && mine(h.id)){ const snap = {...JSON.parse(JSON.stringify(c)), gems:(c.gems || []).map(g => ({...g}))}; ev.pend[h.id] = []; try { await citRepAnim('recycle', h, snap); } catch(x){ console.error('rep anim', x); } ev.pend[h.id] = [q]; }
     const rc = evRemoveCard(h, c.id); if(!rc) return; h.gold += 25; floatText(h, '+25 Gold', 'gold-f'); try { histGold(h, 25); } catch(x){} updateCounters();
     ev.pend[h.id] = []; GXE(sn, {title:'Recycled', theme:'gold', col:'#b890ff'});
     updateUnit(h); return ev2HeroCheck(ev);

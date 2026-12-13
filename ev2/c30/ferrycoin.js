@@ -22,7 +22,7 @@ function ferryCoinSvg(P){
 }
 async function ferryCoinFx(h, coin){
   try {
-    if((typeof PREVIEW !== 'undefined' && PREVIEW) || (typeof FASTFWD !== 'undefined' && FASTFWD) || !h){ if(h) ferryRelease(h); return; }
+    if((typeof PREVIEW !== 'undefined' && PREVIEW) || (typeof FASTFWD !== 'undefined' && FASTFWD) || !h || !mine(h.id)){ if(h) ferryRelease(h); return; }
     const P = FERRY_COIN_FX[coin] || FERRY_COIN_FX.copper;
     { let t0 = performance.now(), k0 = typeof gxK === 'function' ? gxK() : 1;   // alle sichtbaren Treffer (auch Mehrfachtreffer) und Debuff-Symbole abwarten, höchstens ~3 s
       const busyH = () => (typeof gxDqPending === 'function' && gxDqPending(h)) || (h.el && h.el.querySelector('.ax-dbi, .float'));   // auch Schadenszahlen

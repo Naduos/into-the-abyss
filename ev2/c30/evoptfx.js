@@ -496,7 +496,7 @@ function keyFor(ev, v){ const t = ev.type;
 { const _ea = eventAction; eventAction = async function(a){
   try { const ev = S.event, t = ev && ev.type, h = a && a.h && S.heroes[a.h];
     if(ev && a){
-      if(t === 'embrace' && a.op === 'drink' && h && !h.dead && !(ev.picked || {})[h.id] && !(a.v === 'embrace' && h.embrace)) await play(t, a.v, {v:a.v, h:h.id});
+      if(t === 'embrace' && a.op === 'drink' && h && own(h) && !h.dead && !(ev.picked || {})[h.id] && !(a.v === 'embrace' && h.embrace)) await play(t, a.v, {v:a.v, h:h.id});
       else if(t === 'fortune' && a.op === 'fwalk' && h && own(h)) await play(t, 'walk', {el:roomScreen.querySelector('.fs-walk, [data-op="fwalk"], #fsWalk')});
       else if(t === 'guild' && a.op === 'donate' && h && !ev.closed && (h.gold || 0) > 0 && a.amt > 0 && own(h)) play(t, 'don', {el:roomScreen.querySelector(`.gdon[data-h="${a.h}"][data-a="${a.amt}"]`)}, {noWait:true});
       else if(t === 'golem' && a.op === 'feedgem' && ev.stage === 'feed' && !ev.fed && h && own(h)) await play(t, 'gem', {el:roomScreen.querySelector(`.fdg[data-g="${a.gem}"]`)});
