@@ -2,7 +2,7 @@
    Nur Seiteneffekt ausserhalb des Spielzustands (kein stateHash-Einfluss): liest S.rs/S.party, schreibt nur in LB/localStorage.
    Die Punkteformel steht in lbscore.js (identisch im Worker, cloudflare/leaderboard-worker.js). Backend: cloudflare/README.md. */
 const LB_URL = 'https://into-the-abyss-leaderboard.into-the-abyss.workers.dev';   // Worker-URL, z. B. 'https://into-the-abyss-leaderboard.<name>.workers.dev' (leer = noch nicht verbunden)
-const LB = {tab:1, diff:'normal', rows:null, state:'idle', err:'', queue:[], qBusy:false, last:null, mock:false, sentRs:null, req:0, view:null, vreq:0};
+const LB = {tab:1, diff:'', rows:null, state:'idle', err:'', queue:[], qBusy:false, last:null, mock:false, sentRs:null, req:0, view:null, vreq:0};
 const LB_KEY = {name:'abyss-lb-name', mine:'abyss-lb-mine', pend:'abyss-lb-pending', queue:'abyss-lb-queue'};
 /* Warteschlange (02.12.): jeder beendete Run kommt hinein und bleibt, bis der Server ihn angenommen hat (Retry beim Spielstart, beim Oeffnen des Leaderboards, nach jedem Run, wenn wieder online).
    LB.pending = juengster Eintrag (fuer die Fusszeile). Server-Ablehnung (400) wird bis LB_TRIES-mal wiederholt (z. B. bis ein gelockerter Worker live ist), dann verworfen. */
@@ -175,10 +175,15 @@ function lbMockDetail(row){
     events:run.ol.length, turns:tm, deaths:run.deaths, version:'dev', date:row.date, stats:st};
 }
 const lbSleep = ms => new Promise(r => setTimeout(r, ms));
-async function lbFetchTop(){   // frisch, ohne Cache (no-store + Zeitstempel), Abbruch nach 8 s
+async function lbFetchTop(){   // Filter: LB.diff '' = alle Schwierigkeiten (je Stufe holen, mischen, nach Punkten sortieren, Rang neu), sonst nur diese
+  if(LB.diff) return lbFetchTop1(LB.diff);
+  const ks = Object.keys(LB_DIFFS).filter(k => LB_DIFFS[k].on), all = await Promise.all(ks.map(k => lbFetchTop1(k)));
+  return [].concat(...all).sort((a, b) => b.score - a.score || String(a.date).localeCompare(String(b.date))).slice(0, 50).map((x, i) => Object.assign({}, x, {rank:i + 1}));
+}
+async function lbFetchTop1(diff){   // frisch, ohne Cache (no-store + Zeitstempel), Abbruch nach 8 s
   const ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac && setTimeout(() => ac.abort(), 8000);
   try {
-    const r = await fetch(`${LB_URL.replace(/\/+$/, '')}/top?players=${LB.tab}&difficulty=${LB.diff}&limit=50&_=${Date.now()}`, {cache:'no-store', signal:ac ? ac.signal : undefined});
+    const r = await fetch(`${LB_URL.replace(/\/+$/, '')}/top?players=${LB.tab}&difficulty=${diff}&limit=50&_=${Date.now()}`, {cache:'no-store', signal:ac ? ac.signal : undefined});
     const j = await r.json(); if(!r.ok || !j.ok) throw new Error(j && j.error || 'HTTP ' + r.status);
     return j.rows || [];
   } finally { clearTimeout(tm); }
@@ -207,7 +212,7 @@ async function lbLoad(wait){
     }
     LB.msg = '';
     let rows = await lbFetchTop(); if(my !== LB.req) return;
-    const own = lbOwnRun(), ownHere = own && own.run.players === LB.tab && (own.run.difficulty || 'normal') === LB.diff, gw = S.mode === 'guest' && LB.gWant && LB.gWant.players === LB.tab;
+    const own = lbOwnRun(), ownHere = own && own.run.players === LB.tab && (!LB.diff || (own.run.difficulty || 'normal') === LB.diff), gw = S.mode === 'guest' && LB.gWant && LB.gWant.players === LB.tab;
     // Der Server kann kurz hinterherhinken (oder der Gast ist schneller als der Host): bis zu 3 Nachladeversuche
     for(let t = 0; t < 3 && wait; t++){
       const miss = ownHere ? !rows.some(x => x.run_id === own.run.run_id) && !(own.run.score < (rows[49] ? rows[49].score : -1)) : gw ? !lbGuestMatch(rows) : false;
@@ -325,7 +330,7 @@ function lbDraw(){
   let f = '';
   if(p && p.needName) f = `<label class="lb-name">Your name<input id="lbName" maxlength="16" placeholder="Your name" autocomplete="off" spellcheck="false"><button class="mbtn" id="lbNameGo">Save</button></label><span class="lb-note">Your last run (${lbFmt(p.run.score)} points) is uploaded as soon as you enter a name.</span>`;
   else if(p && LB_URL) f = `<span class="lb-note">${p.fail ? `Upload failed (${lbEsc(p.fail)}), <a id="lbRetryUp">try again</a>` : 'Uploading your last run…'}</span>`;
-  else if(L) f = `<span class="lb-note">Your last run: <b>${lbFmt(L.score)}</b> points${L.rank ? `, rank ${L.rank} on the ${L.players === 1 ? '1 Hero' : L.players + ' Heroes'} board` : ''}</span>`;
+  else if(L){ const vr = (LB.rows || []).find(x => x.run_id === L.run_id), rk = vr ? vr.rank : null; f = `<span class="lb-note">Your last run: <b>${lbFmt(L.score)}</b> points${rk ? `, rank ${rk} on the ${L.players === 1 ? '1 Hero' : L.players + ' Heroes'} board` : ''}</span>`; }
   else if(LB.mock) f = '<span class="lb-note">Your last run: <b>9,415</b> points, rank 5</span>';
   ft.innerHTML = f;
   const ng = document.getElementById('lbNameGo'), ni = document.getElementById('lbName');
@@ -338,10 +343,9 @@ function lbKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault
 function lbSaveView(){ lbSet('abyss-lb-view', LB.tab + ':' + LB.diff); }
 function lbPickView(){
   try {
-    const o = lbOwnRun(); if(o){ LB.tab = o.run.players; LB.diff = LB_DIFFS[o.run.difficulty] ? o.run.difficulty : 'normal'; return; }
-    if(S.mode === 'guest' && LB.gWant){ LB.tab = LB.gWant.players; if(LB_DIFFS[S.difficulty]) LB.diff = S.difficulty; return; }
-    const m = /^([1-4]):([a-z]+)$/.exec(lbGet('abyss-lb-view')); if(m && LB_DIFFS[m[2]]){ LB.tab = +m[1]; LB.diff = m[2]; return; }
-    if(LB_DIFFS[S.difficulty]) LB.diff = S.difficulty;
+    const m = /^([1-4]):([a-z]*)$/.exec(lbGet('abyss-lb-view')); if(m && (!m[2] || LB_DIFFS[m[2]])){ LB.tab = +m[1]; LB.diff = m[2]; }
+    const o = lbOwnRun(); if(o){ LB.tab = o.run.players; if(LB.diff && LB.diff !== o.run.difficulty) LB.diff = ''; return; }   // eigener Run: dessen Heldenzahl, Filter nur behalten, wenn er passt
+    if(S.mode === 'guest' && LB.gWant){ LB.tab = LB.gWant.players; if(LB.diff && LB.diff !== S.difficulty) LB.diff = ''; }
   } catch(e){}
 }
 function lbOpen(opt){   // opt.won: vom Finish-Run-Bildschirm (wartet auf das Senden, springt zum eigenen Run)
@@ -349,8 +353,8 @@ function lbOpen(opt){   // opt.won: vom Finish-Run-Bildschirm (wartet auf das Se
   if(fin){ try {
     if(S.mode === 'guest' && S.rs){ const pt = (S.party || []).filter(id => S.heroes[id]), cls = pt.map(id => { const h = S.heroes[id], sp = h.spec && typeof specOf === 'function' && specOf(h.id, h.spec); return (sp && sp.name) || h.name || id; }), sc = rcScore(opt.won);
       LB.gWant = sc != null ? {players:pt.length, score:sc, k:cls.map(lbNorm).sort().join('|')} : null; LB.gmine = null; if(LB.gWant) LB.tab = pt.length;
-      if(LB.gWant && LB_DIFFS[S.difficulty]) LB.diff = S.difficulty; }
-    else { const o = lbOwnRun(); if(o){ LB.tab = o.run.players; LB.diff = LB_DIFFS[o.run.difficulty] ? o.run.difficulty : 'normal'; } }
+      if(LB.gWant && LB.diff && LB.diff !== S.difficulty) LB.diff = ''; }
+    else { const o = lbOwnRun(); if(o){ LB.tab = o.run.players; if(LB.diff && LB.diff !== o.run.difficulty) LB.diff = ''; } }
   } catch(e){} }
   else lbPickView();   // Hauptmenue/Run-Statistik: eigener letzter Run, sonst letzte Auswahl, sonst aktuelle Schwierigkeit
   const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'lbWin';
@@ -362,7 +366,7 @@ function lbOpen(opt){   // opt.won: vom Finish-Run-Bildschirm (wartet auf das Se
   w.addEventListener('pointerdown', e => e.stopPropagation()); w.addEventListener('click', e => { if(e.target === w){ if(LB.view) lbBack(); else lbClose(); } });   // Klick daneben: aus Deck/Detail eine Ebene zurück, sonst schließen
   w.querySelector('#lbX').onclick = w.querySelector('#lbClose').onclick = lbClose;
   w.querySelectorAll('.lb-tab').forEach(b => b.onclick = () => { LB.tab = +b.dataset.p; lbSaveView(); lbLoad(fin); });
-  w.querySelectorAll('.lb-df-b').forEach(b => b.onclick = () => { if(b.disabled || !LB_DIFFS[b.dataset.d]) return; LB.diff = b.dataset.d; lbSaveView(); lbLoad(fin); });
+  w.querySelectorAll('.lb-df-b').forEach(b => b.onclick = () => { if(b.disabled || !LB_DIFFS[b.dataset.d]) return; LB.diff = LB.diff === b.dataset.d ? '' : b.dataset.d; lbSaveView(); lbLoad(fin); });   // Filter: nochmal klicken = alle
   addEventListener('keydown', lbKey, true);
   lbUploadQueue();
   lbLoad(fin);
