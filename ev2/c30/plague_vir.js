@@ -1,14 +1,16 @@
 /* ===== Plaguedoctor (intern deathbringer): 5 neue Virulence-Karten (13.12.2026), Entwurf tools/entwurf_plaguedoctor_virulenz_2026-12-13.md =====
    (Latent Strain wurde am 13.12. entfernt.) Tainted Edge (db3_taintedge, U, Any hero), Plague Pit (db3_plaguepit, R), Corpse Spores (db3_corpsespores, E), Wasting Sickness (db3_wasting, L).
-   *** GESPERRT: PD_VIR_LOCKED = true -> die Karten werden gar nicht in CARDS eingetragen. Damit tauchen sie nirgends auf (Belohnungen, Shop, Events, Zufallskarten,
+   *** (13.12. FREIGESCHALTET: PD_VIR_LOCKED = false.) Sperre war: PD_VIR_LOCKED = true -> die Karten werden gar nicht in CARDS eingetragen. Damit tauchen sie nirgends auf (Belohnungen, Shop, Events, Zufallskarten,
    Anomaly, Fae-Tausch, Kopien, Glossar, Klassenwahl-Vorschau, Achievements, Statistiken). Freischalten = EINE Zeile: PD_VIR_LOCKED = false. ***
    Tests/Tester: im Spiel pdvRegister() aufrufen (idempotent), dann sind die Karten da (newCard('db3_plaguepit') usw.).
    Neue Status (immer registriert, ohne Karten wirkungslos): dbTaint (GEGNER-Debuff 'Tainted', Zahl = Zuege (1 = diese Runde), Staerke e.dbTaintN: Angriffskarten legen N statt 1 Virulence), dbWaste (Held, Stufen-Power-Buff 'max': Zahl = Obergrenze in %, Kopien (bcp) = % je Virulence).
    Alle Werte der offenen Fragen stehen in PDV (leicht aenderbar). Alles laeuft ueber Kartenaktionen/Gegnerphase (Replay-deterministisch), neue Zustaende stehen im stateStr. */
-const PD_VIR_LOCKED = true;
+const PD_VIR_LOCKED = false;
 const PDV = {
   wastePer:1,         // Wasting Sickness: % weniger Schaden je Virulence
   wasteHard:75,       // Sicherheitsnetz: harte Grenze in % (die Obergrenze der Karte ist je Variante fest 30/40/45/60)
+  wasteCap:30,        // Wasting Sickness: Obergrenze Normal (Upgrade 40, Foil x1,5 = 45/60)
+  wasteCapUp:40,
   wasteBoss:1,        // Frage 3: Faktor auf die Rate bei Bossen (1 = keine Abschwaechung, 0.5 = halbe Rate)
   sporeZeroAll:false, // Frage 4: Corpse Spores, Patient Zero springt auf ALLE (false = nur auf den naechsten)
 };
@@ -66,13 +68,25 @@ const PDV_ICONS = {
 Object.assign(SVG, PDV_ICONS);
 Object.assign(STATUS, {
   dbTaint:{icon:'dbTaintIcon', tip:(n, u) => { const k = dbTaintN(u); return `Tainted (debuff, this turn): Attack cards of every hero that hit this enemy add ${k + dbHerald()} Virulence instead of ${1 + dbHerald()} (needs Infection).`; }},
-  dbWaste:{icon:'dbWasteIcon', tip:(n, u) => { const r = pdvWasteRate(u); return `Wasting Sickness (buff): Infected enemies deal ${r}% less damage per Virulence (max ${n}%).`; }},
+  dbWaste:{icon:'dbWasteIcon', show:(n, u) => pdvWasteRate(u) + '%', tip:(n, u) => { const r = pdvWasteRate(u); return `Wasting Sickness (buff): Infected enemies deal ${r}% less damage per Virulence (max ${pdvWasteCap(u)}%).`; }},
 });
 Object.assign(STATUS_LABEL, {dbTaint:'Tainted', dbWaste:'Wasting Sickness'});
 ['dbTaint'].forEach(k => { DEBUFF_SET.add(k); if(!ENEMY_DEBUFFS.includes(k)) ENEMY_DEBUFFS.push(k); });
-BUFF_LEVEL_KEYS.dbWaste = 'max';                    // Obergrenze = hoechste gespielte Variante; Kopien (bcp) erhoehen den % je Virulence
-{ const _fb = foilBuffText; foilBuffText = function(t){ const r = _fb.apply(this, arguments);   // Foil-Kopie von Wasting Sickness: 1,5 % je Virulence (Obergrenze bleibt)
-    return /less damage per Virulence/.test(r) ? r.replace(/\b1% less/, '<b class="up">1.5</b>% less') : r; }; }
+BUFF_LEVEL_KEYS.dbWaste = 'max';                    // buff.n = % je Virulence (Kopien addieren sich, Foil x1,5, Bolster/Equilibrium erhoehen), Obergrenze = hoechste Variante (pv.cap)
+{ const _fb = foilBuffText; foilBuffText = function(t){ const r = _fb.apply(this, arguments);   // Foil-Kopie von Wasting Sickness: 1,5 % je Virulence, Obergrenze x1,5 (45/60)
+    return /less damage per Virulence/.test(r) ? r.replace(/\b(\d+(?:\.\d+)?)% less/, (m, v) => `<b class="up">${Math.round(+v * 15) / 10}</b>% less`).replace(/\(max (?:<b class="up">)?(\d+)(?:<\/b>)?%\)/, (m, v) => `(max <b class="up">${Math.round(+v * 1.5)}</b>%)`) : r; }; }
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);   // Obergrenze steckt im pv der Kopie (nicht in buff.n: das ist der % je Virulence und wird von Bolster/Equilibrium erhoeht)
+    try { if(s && s.buff && s.buff.key === 'dbWaste') s.buff = {...s.buff, pv:{...(s.buff.pv || {}), cap:Math.round((c && c.upgraded ? PDV.wasteCapUp : PDV.wasteCap) * (c && c.foil ? 1.5 : 1))}}; } catch(e){}
+    return s; }; }
+{ const _cd = cardDesc; cardDesc = function(c){ let r = _cd.apply(this, arguments);   // Wasting Sickness: Zahlen im Text == Wirkung (% je Virulence = buff.n x Foil, auch Gamble-Spanne; Obergrenze = pv.cap, gruen ueber Normal)
+    try { if(c && c.key === 'db3_wasting' && typeof r === 'string'){ const sb = stats(c).buff, f = sb.foil || 1, cap = sb.pv.cap, fmt = v => String(Math.round(v * 10) / 10);
+      let tok = `<b${sb.n * f > 1 ? ' class="up"' : ''}>${fmt(sb.n * f)}</b>`;
+      if(typeof GAM !== 'undefined' && !GAM.disp && typeof gamGem === 'function' && gamGem(c)){ const R = {};
+        for(const w of ['lo', 'hi']){ GAM.disp = w; GAM.obj = c; try { R[w] = stats(c).buff.n * f; } finally { GAM.disp = null; GAM.obj = null; } }
+        if(R.lo !== R.hi) tok = `<b class="gamr">${fmt(R.lo)}–${fmt(R.hi)}</b>`; }
+      r = r.replace(/deal (?:<b[^>]*>)?[\d.]+(?:–[\d.]+)?(?:<\/b>)?% less/, `deal ${tok}% less`)
+           .replace(/\(max (?:<b[^>]*>)?(\d+)(?:<\/b>)?%\)/, () => `(max ${cap > PDV.wasteCap ? '<b class="up">' + cap + '</b>' : cap}%)`); } } catch(e){}
+    return r; }; }
 DBF_COL.dbTaint = '#7cd42a';
 DBF_FX.dbTaint = (u, c, d) => {
   AX.icon(u, SVG.dbTaintIcon.replace('width="22" height="22"', 'width="46" height="46"'), [{transform:'translate(0,-46px) scale(.4) rotate(-40deg)', opacity:0}, {transform:'translate(0,-8px) scale(1.15) rotate(0deg)', opacity:1, offset:.5}, {transform:'translate(0,2px) scale(1)', opacity:0}], 600, {at:'top', dy:8, delay:d, z:27, cls:'ax-g', c});
@@ -84,12 +98,15 @@ if(!FOIL_FIELDS.ax.includes('dbTaint')) FOIL_FIELDS.ax.push('dbTaint');
 const dbTaintN = u => (u && u.status && u.status.dbTaint && u.dbTaintN) || 1;
 
 /* ---------- Wasting Sickness: Infizierte Gegner machen weniger Schaden ---------- */
-const pdvWasteRate = u => Math.round(bcp(u, 'dbWaste') * PDV.wastePer * 10) / 10;   // % je Virulence: 1 pro Kopie (Foil-Kopie 1,5)
+const pdvWasteRate = u => { const L = u && u.status && u.status.dbWaste && u.bcl && u.bcl.dbWaste;   // % je Virulence: Summe der Kopien (n x Foil je Kopie)
+  return Math.round((L && L.length ? L.reduce((a, e) => a + (e.n || 1) * (e.foil || 1), 0) : (u && u.status && u.status.dbWaste) || 0) * PDV.wastePer * 10) / 10; };
+const pdvWasteCap = u => { const L = u && u.status && u.status.dbWaste && u.bcl && u.bcl.dbWaste;      // Obergrenze: hoechste gespielte Variante, nie addiert
+  return Math.min(PDV.wasteHard, L && L.length ? Math.max(...L.map(e => (e.pv && e.pv.cap) || PDV.wasteCap)) : PDV.wasteCap); };
 function pdvWastePct(e){
   if(!e || e.hero || !e.status || !e.status.dbInfect) return 0;
   let best = 0;
   for(const u of Object.values(S.heroes || {})){                           // bleibt auch nach dem Tod des Wirkers (Kampf-Power)
-    const cap = Math.min(PDV.wasteHard, (u.status && u.status.dbWaste) || 0); if(!(cap > 0)) continue;
+    if(!(u.status && u.status.dbWaste)) continue; const cap = pdvWasteCap(u);
     let p = Math.min(cap, (e.status.dbVir || 0) * pdvWasteRate(u)); if(e.boss) p *= PDV.wasteBoss;
     best = Math.max(best, p); }
   return Math.round(best);
@@ -154,9 +171,20 @@ function pdvGather(h, t){
       t.dbTaintN = (had ? (t.dbTaintN || 0) : 0) + x.dbTaint; if(!PREVIEW) updateUnit(t); }
   }; }
 
+/* Plague Pit + Radius (Nutzer 13.12.): die Nachbarn des Ziels bekommen NUR die eigene Virulence der Karte (dbInf, mit Upgrade/Foil/Gems), nicht die gebuendelte
+   Menge; Patient Zero wird nicht auf die Nachbarn kopiert. (Der allgemeine Radius-Spread kopiert sonst die Status-Differenz des Ziels, also auch das Gesammelte.) */
+{ const _rse = radiusSpreadEnemy; radiusSpreadEnemy = async function(h, s, snap){
+    if(!(s && s.ax && s.ax.dbGather)) return _rse.apply(this, arguments);
+    const t = snap && snap.u; if(!t || !(s.extra > 0) || !(s.ax.dbInf > 0)) return;
+    const L = withNeighbors(t, s.extra).filter(x => x !== t && !x.dead); if(!L.length) return;
+    if(!PREVIEW) await sleep(120);
+    const pa = S.actor; S.actor = h;
+    try { for(const e of L) dbApply(e, s.ax.dbInf, h); } finally { S.actor = pa; }
+  }; }
+
 /* Koop: neue Zustaende im Pruefwert */
 { const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments);
-    try { for(const u of heroList()) if(u.status && u.status.dbWaste) t += 'dw' + u.id + ':' + u.status.dbWaste + ':' + bcp(u, 'dbWaste') + ';';
+    try { for(const u of heroList()) if(u.status && u.status.dbWaste) t += 'dw' + u.id + ':' + pdvWasteRate(u) + ':' + pdvWasteCap(u) + ';';
       for(const e of (S.enemies || [])) if(e.status && e.status.dbTaint) t += 'dt' + e.id + ':' + (e.dbTaintN || 0) + ';'; } catch(x){}
     return t; }; }
 
@@ -171,19 +199,8 @@ function pdvRegister(){
     db3_plaguepit:{name:'Plague Pit', rarity:'rare', cost:1, type:'skill', ax:{c3:'db', dbInf:6, dbGather:1, needT:1}, up:{ax:{dbInf:3}}, upText:'9 Virulence', c3kw:[...VIR, 'Infection'],
       c3txt:(s, x, b) => [`Apply ${V(x, b, 'dbInf')} Virulence${s.extra > 0 ? `, also to <b class="up">${s.extra}</b> nearby enem${s.extra > 1 ? 'ies' : 'y'}` : ''}.`, 'Gather the Infections of ALL other enemies into the target.']},   // Radius: Nachbarn bekommen nur die eigene Virulence (radiusSpreadEnemy-Huelle unten)
     db3_corpsespores:{name:'Corpse Spores', rarity:'epic', cost:2, type:'attack', dmg:15, ax:{c3:'db', dbSpore:1}, up:{dmg:4}, upText:'19 damage', c3kw:['Infection'],
-/* Plague Pit + Radius (Nutzer 13.12.): die Nachbarn des Ziels bekommen NUR die eigene Virulence der Karte (dbInf, mit Upgrade/Foil/Gems), nicht die gebuendelte
-   Menge; Patient Zero wird nicht auf die Nachbarn kopiert. (Der allgemeine Radius-Spread kopiert sonst die Status-Differenz des Ziels, also auch das Gesammelte.) */
-{ const _rse = radiusSpreadEnemy; radiusSpreadEnemy = async function(h, s, snap){
-    if(!(s && s.ax && s.ax.dbGather)) return _rse.apply(this, arguments);
-    const t = snap && snap.u; if(!t || !(s.extra > 0) || !(s.ax.dbInf > 0)) return;
-    const L = withNeighbors(t, s.extra).filter(x => x !== t && !x.dead); if(!L.length) return;
-    if(!PREVIEW) await sleep(120);
-    const pa = S.actor; S.actor = h;
-    try { for(const e of L) dbApply(e, s.ax.dbInf, h); } finally { S.actor = pa; }
-  }; }
-
       c3txt:() => [cnd(cndOn('dbInfKill'), 'If this kills an Infected enemy: its Infection jumps to ALL other enemies.')]},
-    db3_wasting:{name:'Wasting Sickness', rarity:'legendary', cost:2, type:'buff', buff:{key:'dbWaste', n:30}, buffText:'Infected enemies deal 1% less damage per Virulence (max 30%).', buffTextUp:'Infected enemies deal 1% less damage per Virulence (max <b class="up">40</b>%).', up:{buffN:10}, upText:'max 40%', c3kw:['Virulence', 'Infection']},
+    db3_wasting:{name:'Wasting Sickness', rarity:'legendary', cost:2, type:'buff', buff:{key:'dbWaste', n:1}, buffText:'Infected enemies deal 1% less damage per Virulence (max 30%).', buffTextUp:'Infected enemies deal 1% less damage per Virulence (max <b class="up">40</b>%).', up:{}, upText:'max 40%', c3kw:['Virulence', 'Infection']},
   }, 'assassin', 'deathbringer');
   try { KW_SCAN = null; } catch(e){}
 }
