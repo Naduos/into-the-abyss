@@ -112,7 +112,7 @@ function dbJump(e, J){                                                    // Geg
     try { if(e && !e.dead && e.status){
         const mins = S.enemies.filter(m => m.minion && !m.dead && m !== e && (m.summoner === e.id || (e.passive && e.passive.summoner)));   // Diener fliehen mit ihrem Beschwoerer
         const vir = (e.status.dbInfect ? e.status.dbVir || 0 : 0) + mins.reduce((a, m) => a + (m.status && m.status.dbInfect ? m.status.dbVir || 0 : 0), 0);
-        if(vir > 0) J = {vir, turns:e.status.dbInfect || Math.min(...mins.filter(m => m.status.dbInfect).map(m => m.status.dbInfect)), zero:!!e.status.dbZero, by:e.dbBy}; } } catch(x){}
+        if(vir > 0) J = {vir, turns:e.status.dbInfect || Math.min(...mins.filter(m => m.status.dbInfect).map(m => m.status.dbInfect)), zero:!!e.status.dbZero, by:e.dbBy, self:!!e.status.dbInfect}; } } catch(x){}
     const r = _ke.apply(this, arguments);
     try { if(J && e.dead) dbJump(e, J); } catch(x){ console.error(x); }
     return r; }; }

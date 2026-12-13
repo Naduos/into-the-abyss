@@ -38,7 +38,7 @@ const FX2_MAP = [
   ['dbf-burnpop', /^Detonate!$/, 'dbf', 'burn'],
   ['dbf-poison', /^(Venom Bloom!|Amplified!|Infected!)$/, 'dbf', 'poison'],
   ['t-poison', /^(Contagion!|Extracted!|Plague Garden|Plague Engine)$/, 'trig', {keys:['plagueGarden', 'plagueEng', 'poison'], col:'#7cd42a', shape:'drop'}],
-  ['t-virus', /^(Outbreak!|Infection jumps!)$/, 'trig', {keys:['dbInfect', 'dbVir'], col:'#c05ad8', shape:'bubble'}],
+  ['t-virus', /^(Outbreak!|Infection jumps!|Gathered!|Spores spread!)$/, 'trig', {keys:['dbInfect', 'dbVir'], col:'#c05ad8', shape:'bubble'}],
   ['dbf-sentence', /^Sentenced$/, 'dbf', 'sentence'],
   ['dbf-hunted', /^Hunted$/, 'dbf', 'hunted'],
   ['dbf-premon', /^Premonition!$/, 'dbf', 'dream'],

@@ -48,6 +48,8 @@ const ST_FIT = {
   dbFeverIcon:[0.86, 2.8, -0.36],
   dbEndlessIcon:[0.93, -1.26, -3.17],
   dbHeraldIcon:[0.95, -3.15, 0.91],
+  dbTaintIcon:[0.88, -1.75, -1.8],
+  dbWasteIcon:[0.86, 0.07, -1.35],
   /* Deadeye (Archer-Umbau 03.12.), gemessen mit tests/stfit_measure.py */
   deCoverIcon:[0.95, -1.79, -3.17],
   deSafeguardIcon:[0.9, -0.7, -2.06],

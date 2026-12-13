@@ -105,7 +105,9 @@ const B2SPEC = {
   // Assassin
   thief: (h) => 0.12 * Math.min(h.gold || 0, 300),                                       // Greed: Gold macht Treffer stärker
   assassin: (h) => (h.status.invis ? 3 : 0),
-  deathbringer: (h, live) => live.reduce((a, e) => a + 0.4 * Math.min(e.status.poison || 0, e.hp), 0),
+  deathbringer: (h, live) => live.reduce((a, e) => a + 0.4 * Math.min(e.status.poison || 0, e.hp)
+    + (e.status.dbInfect && e.status.dbVir ? 0.35 * Math.min(e.status.dbVir, e.hp) : 0)                                   // Virulence = verzoegerter Schaden (Outbreak), Wasting Sickness: Schutz je Virulence
+    + (e.status.dbInfect && e.status.dbVir && h.status.dbWaste && typeof pdvWastePct === 'function' ? 0.12 * pdvWastePct(e) : 0), 0),
   // Ranger
   deadeye: (h, live) => live.reduce((a, e) => a + 0.25 * Math.min(e.status.mark || 0, 40), 0) + 0.8 * (h.status.momentum || 0),
   stormweaver: (h) => 0.7 * Math.min(h.status.swCloud || 0, 30) + 2 * (h.hand || []).filter(c => c.key === 'sparkarrow').length,
@@ -202,6 +204,14 @@ function b2Hint(h, c, d, s, t){                        // -> {skip, bonus}
       if(isMark && mk < 20 && mk + isMark >= 20 && others.some(x => (cardD(x).crit || (stats(x) || {}).crit) && b2Cost(x) + cc <= en)) H.bonus += 6;
       else if(isMark && mk < 20 && others.some(x => (cardD(x).crit) && b2Cost(x) + cc <= en)) H.bonus += 2;
     }
+  }
+  if(h.spec === 'deathbringer' && s && s.ax && s.ax.c3 === 'db'){                                // Plaguedoctor-Virulenzkarten (13.12.): Plague Pit, Latent Strain, Tainted Edge, Corpse Spores
+    const x = s.ax, en = S.enemies.filter(e => !e.dead), tg = t ? S.enemies.find(e => e.id === t) : null;
+    if(x.dbGather && tg){ const oth = en.filter(e => e !== tg && e.status.dbInfect).length; if(!(oth >= 2 || tg.boss)) H.skip = true; else H.bonus += 2 * oth; }   // Pit nur mit >= 2 anderen Infizierten oder auf einen Boss
+    if(x.dbLater && tg && tg.status.dbInfect){ const inf = tg.status.dbInfect; if((tg.status.dbVir || 0) >= tg.hp + (tg.block || 0) && inf <= 1) H.skip = true; else if(inf <= 2) H.bonus += 2; }   // nie den toedlichen Outbreak verzoegern
+    if(x.dbTaint){ const rec = (t && S.heroes[t]) || h; const atk = rec.hand.filter(q => q !== c && cardD(q).type === 'attack' && b2Playable(rec, q));
+      if(rec.turnDone || (rec !== h && rec.dead) || !atk.length) H.skip = true; else H.bonus += 2 * Math.min(atk.length, 3) + (atk.some(q => stats(q).aoe) ? 3 : 0); }   // nur, wenn der Held danach noch Angriffe spielt
+    if(x.dbSpore && tg && tg.status.dbInfect && (s.dmg || 0) >= tg.hp + (tg.block || 0)) H.bonus += 3 + 2 * Math.max(0, en.length - 1);   // Kill auf Infizierten mit Dienern: Sprung auf alle
   }
   if(h.spec === 'rift'){
     const isPortal = !!(d.rfPortal || d.rfPortalAll || (s && (s.rfPortal || s.rfPortalAll))), isRelay = !!(d.rfRelay || (c.rune && /relay/.test(String(c.rune.type || ''))) || (s && s.rfRelay));
@@ -467,6 +477,7 @@ function b2Track(){
     if(sp === 'barbarian' && typeof krStage === 'function') M(sp, 'stageMax', krStage(h), 1);
     if(sp === 'drunkmaster' || sp === 'nightfighter' || sp === 'gladiator'){ if(h.status.taunt && !P.taunt) M(sp, 'taunt', 1); P.taunt = !!h.status.taunt; }
     if(sp === 'deathbringer') M(sp, 'poisonMax', alive().reduce((a, e) => Math.max(a, e.status.poison || 0), 0), 1);
+    if(sp === 'deathbringer') M(sp, 'virMax', alive().reduce((a, e) => Math.max(a, e.status.dbVir || 0), 0), 1);
     if(sp === 'assassin'){ if(h.status.invis && !P.inv) M(sp, 'invisible', 1); P.inv = !!h.status.invis; }
   }
 }
