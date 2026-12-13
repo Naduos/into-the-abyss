@@ -69,10 +69,12 @@ function ebaLinksFrame(){
   const o = ebaLinksEnsure(); if(!o) return;
   /* Bildschirm- → Ebenen-Koordinaten: die Bühne (#stage) ist per transform skaliert (stageScale), getBoundingClientRect liefert
      skalierte Pixel, das SVG zeichnet in unskalierten Arena-Pixeln → durch den Faktor teilen (sonst bei 1920×1080 & Co. verschoben/außerhalb) */
+  /* 13.12. Leistung: ohne Verbindungen (fast alle Kaempfe) nichts messen; vorher erzwang getBoundingClientRect hier in jedem Bild Stil+Layout */
+  const PAIRS = ebaPairs(); if(!PAIRS.length && !EBA_LK.items.size) return;
   const HR = EBA_LK.host.getBoundingClientRect(), seen = new Set(), H0 = EBA_LK.host;
   const kx = HR.width / (H0.offsetWidth || HR.width) || 1, ky = HR.height / (H0.offsetHeight || HR.height) || 1;
   const loc = p => [(p[0] - HR.left) / kx, (p[1] - HR.top) / ky];
-  for(const [a, b, kind] of ebaPairs()){
+  for(const [a, b, kind] of PAIRS){
     const K = EBA_LINK[kind], key = `${a.id}>${b.id}:${kind}`, op = Math.min(ebaVisible(a), ebaVisible(b));
     const pa = ebaAnchor(a, kind, K.fa, ebaCenterX(b)), pb = ebaAnchor(b, kind, K.fb, ebaCenterX(a)); if(!pa || !pb) continue; seen.add(key);
     let it = EBA_LK.items.get(key); if(it && it.dying){ clearTimeout(it.dying); it.dying = null; }

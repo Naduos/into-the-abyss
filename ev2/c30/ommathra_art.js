@@ -765,7 +765,7 @@ function eyeSetup(svg){
     return null; }).filter(Boolean);
   return {base, eyes};
 }
-function eyeStep(svg){
+function eyeStep(svg, W){
   if(!svg.isConnected || svg.closest('.dead')) return;
   let q = EYEQ.get(svg);
   if(q === undefined){ if(!svg.getClientRects().length || !svg.getBoundingClientRect().width) return; q = eyeSetup(svg); EYEQ.set(svg, q); }
@@ -773,8 +773,17 @@ function eyeStep(svg){
   const bc = q.base.getCTM(); if(!bc) return; const inv = dm(bc).inverse();
   for(const e of q.eyes){ const c = e.a.getCTM(); if(!c) continue; const m = inv.multiply(dm(c)).multiply(e.rest);
     const f4 = x => +x.toFixed(4), v = `matrix(${f4(m.a)} ${f4(m.b)} ${f4(m.c)} ${f4(m.d)} ${f4(m.e)} ${f4(m.f)})`;
-    if(v !== e.last){ e.last = v; e.g.setAttribute('transform', v); } }
+    if(v !== e.last){ e.last = v; W.push([e.g, v]); } }
 }
+/* 13.12. (2) Leistung: Augen erst NACH dem gezeichneten Bild nachfuehren (eigene Aufgabe per MessageChannel). Vorher lief eyeStep im rAF:
+   die CSS-Animationen hatten den Stil gerade verschmutzt, jedes getCTM erzwang Stil+Layout, und weil jedes Auge sofort geschrieben wurde,
+   erzwang das naechste getCTM beides erneut (4 Echos x 2 Augen: ~2 Stil- und ~1,6 Layout-Laeufe extra je Bild). Jetzt: alle Werte lesen
+   (Layout ist sauber, nichts wird erzwungen), dann alle schreiben; das naechste Bild uebernimmt sie mit dem normalen Stil-/Layout-Lauf. */
+const EYE_MC = typeof MessageChannel === 'function' ? new MessageChannel() : null; let eyePend = false;
+function eyeFlush(){ eyePend = false; if(document.hidden) return; const W = [];
+  for(const s of echoList) try { eyeStep(s, W); } catch(x){}
+  for(const [g, v] of W) g.setAttribute('transform', v); }
+if(EYE_MC) EYE_MC.port1.onmessage = eyeFlush;
 function idleLoop(now){
   idleRaf = 0; if(document.hidden) return;
   if(now - idleScan > 500){ idleScan = now; idleList = [...document.querySelectorAll('svg.om-svg')].filter(s => s.isConnected && !s.closest('#omIcw'));
@@ -782,7 +791,7 @@ function idleLoop(now){
   const bgOn = !!document.querySelector('#wall .om-bgrings');
   if(!idleList.length && !bgOn && !echoList.length) return;
   idleRaf = requestAnimationFrame(idleLoop);
-  if(echoList.length) for(const s of echoList) try { eyeStep(s); } catch(x){}
+  if(echoList.length){ if(!EYE_MC) eyeFlush(); else if(!eyePend){ eyePend = true; EYE_MC.port2.postMessage(0); } }
   if(now - idleLast < 40) return; idleLast = now; const t = now / 1000;
   if(bgOn && now - bgLast > 80){ bgLast = now; bgStep(t); }
   for(const s of idleList){ if(s._omBusy || s.dataset.static) continue; const ph = +s.dataset.ph, st = idle(ph, t + (+s.dataset.seed || 0));
