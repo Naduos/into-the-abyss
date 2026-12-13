@@ -27,6 +27,12 @@ const SC = [
     `const d = S.heroes.mage; d.status.heartForest = 4; S.heroes.assassin.m2later = [{at:S.round, by:'mage', n:6}]; for(const e of alive()) if(!e.intent || !e.intent.dmg) e.intent = {atk:'aoe', dmg:8, name:'Test'};`],
   ['poison_block', 'knight,mage', 'templar,elemental', 'desert', 'normal', null, null,
     `for(const h of heroList()){ h.status.poison = 4; h.block = 40; }`, 0],
+  // 13.12.: Gegner-Gift tickt erst NACH dem Angriff (enemyTurn: Poison am Ende des Gegnerzugs) -> tödliches Gift darf den Gegner NICHT aus der Vorschau nehmen
+  ['enemy_poison', 'knight,mage,ranger', 'gladiator,elemental,deadeye', 'mountain', 'normal', null, null,
+    `const E = alive(); E[0].status.poison = E[0].hp + 5; for(const e of E) e.intent = {atk:'aoe', dmg:10, name:'Test'};`],
+  // Radiant-DoT (m2dot) tickt VOR dem Angriff -> Gegner fällt aus der Vorschau
+  ['enemy_radiance', 'knight,mage,ranger', 'gladiator,elemental,deadeye', 'mountain', 'normal', null, null,
+    `const E = alive(); (E[0].m2dot = [{n:E[0].hp + 5, left:2, by:'knight'}]); m2DotStatus(E[0]); for(const e of E) e.intent = {atk:'aoe', dmg:10, name:'Test'};`],
   ['enemy_burn', 'knight,mage,ranger', 'gladiator,elemental,deadeye', 'mountain', 'normal', null, null,
     `const E = alive(); E[0].status.burn = E[0].hp + 2; for(const e of E) e.intent = {atk:'aoe', dmg:10, name:'Test'};`],
 ];
