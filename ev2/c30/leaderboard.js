@@ -289,6 +289,7 @@ function lbDraw(){
   const w = document.getElementById('lbWin'); if(!w) return;
   const body = w.querySelector('.lb-body'), y0 = body.scrollTop, mine = LB.mock ? 'mock-mine' : (S.mode === 'guest' && LB.gmine) || (LB.last && LB.last.run_id) || (LB.pending && LB.pending.run && LB.pending.run.run_id) || lbGet(LB_KEY.mine), V = LB.view;
   w.querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('on', +b.dataset.p === LB.tab));
+  w.querySelectorAll('.lb-df-b').forEach(b => b.classList.toggle('on', b.dataset.d === LB.diff));
   w.classList.toggle('detail', !!V);
   const pn = w.querySelector('.lb-prof'); if(pn){ const nm = lbMyName(); pn.hidden = !nm; pn.innerHTML = nm ? `<i>${lbEsc(nm.slice(0, 1).toUpperCase())}</i><span>${lbEsc(nm)}</span>` : ''; }
   let h = '';
@@ -333,22 +334,35 @@ function lbDraw(){
 }
 function lbClose(){ const w = document.getElementById('lbWin'); if(w) w.remove(); document.body.classList.remove('lb-open'); removeEventListener('keydown', lbKey, true); LB.req++; LB.vreq++; LB.view = null; LB._lvl = null; LB.sp = []; }
 function lbKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(LB.view) lbBack(); else lbClose(); } }
+/* Ansicht (Heldenzahl + Schwierigkeit): die Schwierigkeits-Knoepfe waren ohne Funktion, LB.diff blieb immer 'normal' -> Hard-Runs nie sichtbar (13.12.) */
+function lbSaveView(){ lbSet('abyss-lb-view', LB.tab + ':' + LB.diff); }
+function lbPickView(){
+  try {
+    const o = lbOwnRun(); if(o){ LB.tab = o.run.players; LB.diff = LB_DIFFS[o.run.difficulty] ? o.run.difficulty : 'normal'; return; }
+    if(S.mode === 'guest' && LB.gWant){ LB.tab = LB.gWant.players; if(LB_DIFFS[S.difficulty]) LB.diff = S.difficulty; return; }
+    const m = /^([1-4]):([a-z]+)$/.exec(lbGet('abyss-lb-view')); if(m && LB_DIFFS[m[2]]){ LB.tab = +m[1]; LB.diff = m[2]; return; }
+    if(LB_DIFFS[S.difficulty]) LB.diff = S.difficulty;
+  } catch(e){}
+}
 function lbOpen(opt){   // opt.won: vom Finish-Run-Bildschirm (wartet auf das Senden, springt zum eigenen Run)
   lbClose(); const fin = !!(opt && typeof opt === 'object' && 'won' in opt);
   if(fin){ try {
     if(S.mode === 'guest' && S.rs){ const pt = (S.party || []).filter(id => S.heroes[id]), cls = pt.map(id => { const h = S.heroes[id], sp = h.spec && typeof specOf === 'function' && specOf(h.id, h.spec); return (sp && sp.name) || h.name || id; }), sc = rcScore(opt.won);
-      LB.gWant = sc != null ? {players:pt.length, score:sc, k:cls.map(lbNorm).sort().join('|')} : null; LB.gmine = null; if(LB.gWant) LB.tab = pt.length; }
-    else { const o = lbOwnRun(); if(o){ LB.tab = o.run.players; } }
+      LB.gWant = sc != null ? {players:pt.length, score:sc, k:cls.map(lbNorm).sort().join('|')} : null; LB.gmine = null; if(LB.gWant) LB.tab = pt.length;
+      if(LB.gWant && LB_DIFFS[S.difficulty]) LB.diff = S.difficulty; }
+    else { const o = lbOwnRun(); if(o){ LB.tab = o.run.players; LB.diff = LB_DIFFS[o.run.difficulty] ? o.run.difficulty : 'normal'; } }
   } catch(e){} }
+  else lbPickView();   // Hauptmenue/Run-Statistik: eigener letzter Run, sonst letzte Auswahl, sonst aktuelle Schwierigkeit
   const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'lbWin';
-  const dis = Object.entries(LB_DIFFS).map(([k, d]) => `<button class="lb-df-b b-no${d.on ? ' on' : ''}" ${d.on ? '' : 'disabled title="Coming soon"'} data-d="${k}"><i class="dico dico-s">${diffIcon(k)}</i>${d.name}</button>`).join('');
+  const dis = Object.entries(LB_DIFFS).map(([k, d]) => `<button class="lb-df-b b-no${k === LB.diff ? ' on' : ''}" ${d.on ? '' : 'disabled title="Coming soon"'} data-d="${k}"><i class="dico dico-s">${diffIcon(k)}</i>${d.name}</button>`).join('');
   w.innerHTML = `<div class="lb-box"><div class="lb-top"><h1>${LB_TROPHY}<span>Leaderboard</span></h1><div class="lb-prof" hidden title="Your profile name"></div><button class="lb-x b-no" id="lbX" title="Close (Esc)">&times;</button></div>
     <div class="lb-nav"><div class="lb-tabs">${[1, 2, 3, 4].map(n => `<button class="lb-tab b-no" data-p="${n}">${n} ${n > 1 ? 'Heroes' : 'Hero'}</button>`).join('')}</div><div class="lb-diffs">${dis}</div></div>
     <div class="lb-body"></div><div class="lb-foot"><div class="lb-foot-t"></div><button class="lb-close b-no" id="lbClose">Close</button></div></div>`;
   stage.appendChild(w); document.body.classList.add('lb-open');
   w.addEventListener('pointerdown', e => e.stopPropagation()); w.addEventListener('click', e => { if(e.target === w){ if(LB.view) lbBack(); else lbClose(); } });   // Klick daneben: aus Deck/Detail eine Ebene zurück, sonst schließen
   w.querySelector('#lbX').onclick = w.querySelector('#lbClose').onclick = lbClose;
-  w.querySelectorAll('.lb-tab').forEach(b => b.onclick = () => { LB.tab = +b.dataset.p; lbLoad(fin); });
+  w.querySelectorAll('.lb-tab').forEach(b => b.onclick = () => { LB.tab = +b.dataset.p; lbSaveView(); lbLoad(fin); });
+  w.querySelectorAll('.lb-df-b').forEach(b => b.onclick = () => { if(b.disabled || !LB_DIFFS[b.dataset.d]) return; LB.diff = b.dataset.d; lbSaveView(); lbLoad(fin); });
   addEventListener('keydown', lbKey, true);
   lbUploadQueue();
   lbLoad(fin);
