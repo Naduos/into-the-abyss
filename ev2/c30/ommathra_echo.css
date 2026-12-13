@@ -23,3 +23,5 @@
 .unit.player .c3traps{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:6px;justify-content:center;pointer-events:auto;z-index:40;height:44px}
 .unit.player .c3traps .c3trap.omE-trap{filter:hue-rotate(230deg) saturate(.8) brightness(.95)}
 .unit.player.dead .c3traps{opacity:0;transition:opacity .5s}
+/* 13.12. (Nutzer): Echo-Absicht (Kartenfaecher + Zahlen) ist hoeher als die normale Intent-Zeile (34px) und ragte auf die HP-Leiste: Hoehe frei, mehr Abstand nach unten */
+.intent:has(.omE-ip){height:auto;min-height:34px;margin-bottom:12px;align-items:flex-end}
