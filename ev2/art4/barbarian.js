@@ -97,8 +97,8 @@ try { const _ks = krSwapFx; krSwapFx = function(spr, old){ const el = spr && spr
   /* Axt aus dem Modell übernehmen (ohne Blutstropfen), in Figur-Koordinaten */
   const base = SPEC_ART_BASE.barbarian || SPEC_ART.barbarian, r = grab(base, '<g class="idl-axe">');
   let axe = r ? base.slice(r[0], r[1]) : '';
-  axe = axe.replace(/<path d="M0 -3 Q2\.5 1 0 3 Q-2\.5 1 0 -3Z"[\s\S]*?<\/path>/g, '').replace('<g class="idl-axe">', '<g>').replace('<g transform="translate(118 24) rotate(12) scale(.7)">', '<g transform="scale(.7)">')
-           .replace(/id="bxSheen"/, 'id="b4dSheen"').replace(/url\(#bxSheen\)/, 'url(#b4dSheen)');
+  axe = axe.replace(/<path class=["']bx-drop["'][\s\S]*?<\/path>/g, '').replace('<g class="idl-axe">', '<g>').replace('<g transform="translate(118 24) rotate(12) scale(.7)">', '<g transform="scale(.7)">')
+           .replace(/id="bxSheen"/, 'id="b4dSheen"').replace(/url\(#bxSheen\)/, 'url(#b4dSheen)');   // Blutstropfen per Klasse (nicht Pfaddaten: shrink_svg verdichtet sie)
   const LG = 160;                                         // Bodenlinie (Figur)
   /* Axt: ab T.show statt der Modell-Axt sichtbar (noch in der Hand), bei T.drop rutscht sie ab, der Dorn fährt in den Boden, kurzes Nachwippen */
   const L0 = 126.6, PX = 91.7, PY = 147.8, fall = T.land - T.drop, dW = fall + .6, kt = (a, d) => a.map(x => (x / d).toFixed(3)).join(';');

@@ -46,7 +46,7 @@ def axe(haft=178, blood=False, sheen=None, flat_scale=1):
 
 # ---- Avatar
 AV = ('<g class="idl-axe"><g transform="translate(118 24) rotate(12) scale(.7)">' + axe(blood=True, sheen='bxSheen') + '</g>'
-      + ''.join(f'<path d="M0 -3 Q2.5 1 0 3 Q-2.5 1 0 -3Z" fill="#b01818" opacity="0"><animateTransform attributeName="transform" type="translate" values="{x} {y0};{x} {y0+66}" dur="{dur}s" begin="{b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.8;1" dur="{dur}s" begin="{b}s" repeatCount="indefinite"/></path>'
+      + ''.join(f'<path class="bx-drop" d="M0 -3 Q2.5 1 0 3 Q-2.5 1 0 -3Z" fill="#b01818" opacity="0"><animateTransform attributeName="transform" type="translate" values="{x} {y0};{x} {y0+66}" dur="{dur}s" begin="{b}s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" keyTimes="0;.12;.8;1" dur="{dur}s" begin="{b}s" repeatCount="indefinite"/></path>'
                 for x, y0, dur, b in [(136, 51, 1.7, 0), (139, 44, 2.1, .8), (96, 54, 2.4, 1.5)])
       + '</g>')
 m = re.search(r'<path d="M28 144 L118 6".*?(?=<circle cx="38" cy="106")', s, re.S)
