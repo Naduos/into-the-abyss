@@ -23,14 +23,23 @@ function ev2Show(){
   const extraStory = D.storyNow ? D.storyNow(ev) : '';
   const story = D.story.map(p => `<p>${p}</p>`).join('') + (extraStory || `<p class="evx-rules">${D.rules}</p>`);
   const uiHtml = `<div class="ev2-scroll"><div class="evx-main ev2-main"><div class="evx-kicker">Event</div><h1>${D.name}</h1>
-    <div class="evx-story">${story}</div>${panel}</div>${D.overlayTop ? `<div class="ev2-top-over">${D.overlayTop(ev)}</div>` : ''}</div>${ev2ClaimHTML(ev)}`;
+    <div class="evx-story">${story}</div>${panel}</div>${D.overlayTop ? `<div class="ev2-top-over">${D.overlayTop(ev)}</div>` : ''}</div>`;
+  const claimHtml = ev2ClaimHTML(ev);
   /* Flackern vermeiden (Koop: jede fremde Stimme löst ev2Show aus): unveränderte Oberfläche bleibt stehen, und bereits gezeigte Marken/Stimm-Pips
      spielen ihre Einblend-Animation nicht erneut ab (nur neue Marken poppen). */
-  const sameUi = ui._h === uiHtml && ui._tw === ev.tieWin;
+  /* 13.12.: Vergleich ohne SVG-Uid-Suffixe (heroPortrait/svgUid zählt bei jedem Aufruf hoch, sonst war das HTML nie gleich und alles wurde neu
+     aufgebaut). Das eigene Auswahlfenster (ev2-claim) bleibt stehen, solange es sich nicht ändert – nur der Teil darüber wird ersetzt. */
+  const nU = x => x.replace(/_u\d+(?=[")])/g, '_u');
+  const uiN = nU(uiHtml), clN = nU(claimHtml), oldClaim = ui.querySelector(':scope > .ev2-claim');
+  const sameUi = ui._h === uiN && ui._tw === ev.tieWin && ui._ch === clN && !!ui.querySelector('.ev2-scroll');
   if(!sameUi){
     const tokSig = u => new Set([...u.querySelectorAll('.ev2-tok,.vpip')].map(el => { const o = el.closest('[data-v]'); return (o ? o.dataset.v : '') + '|' + (el.title || '') + '|' + el.className; }));
     const had = ui.querySelector('.ev2-scroll') && ui._h ? tokSig(ui) : null;
-    ui.innerHTML = uiHtml; ui._h = uiHtml; ui._tw = ev.tieWin;
+    const sc0 = ui.querySelector(':scope > .ev2-scroll');
+    if(sc0 && ui._ch === clN && (oldClaim || !claimHtml)){
+      if(ui._h !== uiN || ui._tw !== ev.tieWin){ const tmp = document.createElement('div'); tmp.innerHTML = uiHtml; sc0.replaceWith(...tmp.childNodes); }
+    } else ui.innerHTML = uiHtml + claimHtml;
+    ui._h = uiN; ui._ch = clN; ui._tw = ev.tieWin;
     if(had) ui.querySelectorAll('.ev2-tok,.vpip').forEach(el => { const o = el.closest('[data-v]'); if(had.has((o ? o.dataset.v : '') + '|' + (el.title || '') + '|' + el.className)) el.style.animation = 'none'; });
     ui.querySelector('.ev2-scroll').scrollTop = keep;
   }
@@ -40,8 +49,19 @@ function ev2Show(){
     over.innerHTML = overH;
     const cart = over.querySelector('.mine-cart');                       // Karren gleitet von der alten Tiefe zur neuen (statt zu springen)
     if(cart && d0 != null && d0 !== '' && cart.style.getPropertyValue('--d') !== d0){ const d1 = cart.style.getPropertyValue('--d'); cart.style.setProperty('--d', d0); cart.getBoundingClientRect(); requestAnimationFrame(() => cart.style.setProperty('--d', d1)); } }
-  ev2Bind(ev);
+  /* 13.12.: Kartenraster der eigenen Auswahl nur neu füllen, wenn sich die Wahl (Held, Angebot, Deck) geändert hat – sonst laufen bei jeder
+     fremden Aktion makeCard + Einblendungen neu und Hover geht verloren. Die Builder (Basis + Wrapper) finden das Raster dann nicht und lassen es stehen. */
+  const gk = ev2ClaimKey(ev), keepG = [...ui.querySelectorAll('.ev2-cgrid,.cit-cgrid')].filter(g => g._k === gk && g._hero === ev2ClaimHero(ev) && g.firstElementChild);
+  keepG.forEach(g => { g._cls = g.className; g.className = 'cgrid ev2-gridkeep'; });
+  try { ev2Bind(ev); } finally { keepG.forEach(g => { g.className = g._cls; }); }
+  ui.querySelectorAll('.ev2-cgrid,.cit-cgrid').forEach(g => { g._k = gk; g._hero = ev2ClaimHero(ev); });
   if(ev.tieWin) ev2TieMark(ev);
+}
+const ev2ClaimHero = ev => { try { return evMyHeroes().find(x => ((ev.pend || {})[x.id] || []).length) || null; } catch(e){ return null; } };
+function ev2ClaimKey(ev){
+  try { const h = ev2ClaimHero(ev); if(!h) return '';
+    return JSON.stringify([ev.type, h.id, ev.pend[h.id][0], (h.deck || []).map(c => [c.id, c.key, !!c.upgraded, !!c.foil, (c.gems || []).map(g => g.id + g.type + g.tier).join()])]);
+  } catch(e){ return {}; }   // Fehler: nie gleich -> neu aufbauen
 }
 /* Gleichstand bei einer Abstimmung: Gewinner groß und leuchtend, Rest ausgegraut, Hinweis darunter (nur Anzeige) */
 function ev2IsTie(ev){

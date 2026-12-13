@@ -305,3 +305,30 @@ for(const t of ['normal', 'elite', 'event', 'camp', 'shop', 'boss']){ const _i =
         roomScreen.insertAdjacentHTML('afterbegin', `<div class="mt-deco"><svg viewBox="0 0 1280 720" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">${MT_DECO[b]()}</svg></div>`);
         roomScreen.insertAdjacentHTML('beforeend', MT_STAMP[b]((S.biomeIdx || 0) + 1)); } } catch(e){}
     return r; }; }
+
+/* 13.12.: Koop-Wegwahl ohne Flackern. Jede Stimme (auch fremde) rief showMap auf, das den ganzen Raum neu aufbaute: Deko-Animationen
+   starteten neu, Hover ging verloren. Ändert sich nur die Stimmverteilung (gleicher Raum, gleiche Türen, gleiche Tür-Infos), werden nur
+   Pips und die Klassen voted/myvote der Türen angepasst; vorhandene Pips bleiben stehen (keine erneute Einblendung). Rein lokal, kein Zustand. */
+{ const _smv = showMap;
+  const nU = x => String(x).replace(/_u\d+(?=\\*[")])/g, '_u');   // svgUid-Suffixe (auch JSON-maskiert) ignorieren
+  const sigOf = () => nU(JSON.stringify([S.room, S.mapOpts, decider(), S.biome, S.biomeIdx || 0, S.sinceElite, S.mode, (S.party || []).find(mine), S.mapOpts.length === 1 && S.mapOpts[0] === 'elite' && S.sinceElite >= 4, (S.mapOpts || []).map(t => doorInfo(t) + evDoorInfo(t) + ROOM_TYPES[t].icon())]));
+  const patch = doors => {
+    const votes = S.mapVote || {}, multi = S.mode !== 'solo', me = (S.party || []).find(mine), mySl = me && S.roles[me];
+    const cnt = t => Object.values(votes).filter(v => v === t).length, top = Math.max(0, ...S.mapOpts.map(cnt));
+    doors.forEach(b => { const t = b.dataset.t;
+      b.classList.toggle('voted', !!(multi && top && cnt(t) === top)); b.classList.toggle('myvote', votes[mySl] === t);
+      const box = b.querySelector('.door-votes'); if(!box) return;
+      const want = Object.keys(votes).filter(sl => votes[sl] === t), tt = sl => `${pName(sl)} wants to go here`;
+      [...box.querySelectorAll('.vpip')].forEach(el => { if(!want.some(sl => tt(sl) === el.title)) el.remove(); });
+      want.forEach(sl => { if(![...box.querySelectorAll('.vpip')].some(el => el.title === tt(sl)))
+        box.insertAdjacentHTML('beforeend', `<span class="vpip" style="--vc:${voteColor(sl)}" title="${tt(sl)}">${(pName(sl) || '?').trim().charAt(0).toUpperCase()}</span>`); });
+    });
+  };
+  showMap = function(){
+    let sig = null; try { sig = sigOf(); } catch(e){}
+    const doors = roomScreen.querySelectorAll('.doors .door');
+    if(sig && roomScreen._mvSig === sig && roomScreen.classList.contains('show') && roomScreen.classList.contains('map') && doors.length === S.mapOpts.length){
+      try { hideAllScreens(); patch(doors); return; } catch(e){ console.error('map vote patch', e); }
+    }
+    const r = _smv.apply(this, arguments); roomScreen._mvSig = sig; return r; };
+}
