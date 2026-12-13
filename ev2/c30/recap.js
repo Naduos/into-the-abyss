@@ -319,7 +319,7 @@ function recapShow(won, instant){
   stage.appendChild(el);
   el.addEventListener('pointerdown', e => { e.stopPropagation(); const b = document.getElementById('rcBig'); if(b) b.remove(); });
   el.querySelector('#rcFull').onclick = () => rcFull(won);
-  el.querySelector('#rcLb').onclick = () => lbOpen();
+  el.querySelector('#rcLb').onclick = () => lbOpen({won});
   el.querySelector('#rcMenu').onclick = () => rcMainMenu();
   { const nw = el.querySelector('#rcNew'); if(nw) nw.onclick = () => { if(nw.disabled) return; nw.disabled = true; setTimeout(() => { nw.disabled = false; }, 2500); restartRun(); }; }
   el.querySelectorAll('.rc-cell.v, .rc-fin-s, .rc-fin-b').forEach(c => c.addEventListener('mouseenter', () => rcTipPlace(c)));

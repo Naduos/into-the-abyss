@@ -67,13 +67,15 @@ function lbBuild(won){
   return {run, needName};
 }
 async function lbPost(run){
-  let r; try { r = await fetch(LB_URL.replace(/\/+$/, '') + '/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(run)}); }
-  catch(e){ const x = new Error('no connection'); x.status = 0; throw x; }
+  let r, ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac && setTimeout(() => ac.abort(), 15000);
+  try { r = await fetch(LB_URL.replace(/\/+$/, '') + '/submit', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(run), cache:'no-store', signal:ac ? ac.signal : undefined}); clearTimeout(tm); }
+  catch(e){ clearTimeout(tm); const x = new Error('no connection'); x.status = 0; throw x; }
   let j = null; try { j = await r.json(); } catch(e){}
   if(!r.ok || !j || !j.ok){ const x = new Error((j && j.error) || ('HTTP ' + r.status)); x.status = r.status; throw x; }
   return j;
 }
-async function lbUploadQueue(){
+function lbUploadQueue(){ if(LB.qBusy) return LB.upP; return LB.upP = lbUploadRun(); }   // Promise merken, damit das Leaderboard auf das Senden warten kann
+async function lbUploadRun(){
   if(LB.qBusy || !LB_URL || LB.mock) return;
   LB.qBusy = true;
   try {
@@ -81,7 +83,7 @@ async function lbUploadQueue(){
       if(e.needName) continue;
       try {
         const j = await lbPost(e.run);
-        LB.queue = LB.queue.filter(x => x !== e); LB.last = {run_id:e.run.run_id, score:j.score, rank:j.rank, players:e.run.players}; lbSet(LB_KEY.mine, e.run.run_id);
+        LB.queue = LB.queue.filter(x => x !== e); LB.last = {run_id:e.run.run_id, score:j.score, rank:j.rank, players:e.run.players}; LB.lastRun = e.run; lbSet(LB_KEY.mine, e.run.run_id);
         lbLog('upload: ok, score ' + j.score + (j.rank ? ', rank ' + j.rank : '') + ' (' + e.run.players + (e.run.players === 1 ? ' hero' : ' heroes') + ', room ' + (e.run.room || '?') + (e.run.won ? ', won' : ', defeat') + ')');
       } catch(err){
         const st = err && err.status | 0, msg = String(err && err.message || err);
@@ -172,17 +174,54 @@ function lbMockDetail(row){
   return {players:row.classes.length, names:row.names, classes:row.classes, difficulty:row.difficulty, score:row.score, won:row.won, act:row.act, rank:row.rank, fights:run.fl.length, elites:run.fl.filter(x => x[1] === 'e').length, bosses:run.fl.filter(x => x[1] === 'b').length,
     events:run.ol.length, turns:tm, deaths:run.deaths, version:'dev', date:row.date, stats:st};
 }
-async function lbLoad(){
-  const my = ++LB.req; LB.rows = null; LB.err = ''; LB.view = null;
+const lbSleep = ms => new Promise(r => setTimeout(r, ms));
+async function lbFetchTop(){   // frisch, ohne Cache (no-store + Zeitstempel), Abbruch nach 8 s
+  const ac = typeof AbortController === 'function' ? new AbortController() : null, tm = ac && setTimeout(() => ac.abort(), 8000);
+  try {
+    const r = await fetch(`${LB_URL.replace(/\/+$/, '')}/top?players=${LB.tab}&difficulty=${LB.diff}&limit=50&_=${Date.now()}`, {cache:'no-store', signal:ac ? ac.signal : undefined});
+    const j = await r.json(); if(!r.ok || !j.ok) throw new Error(j && j.error || 'HTTP ' + r.status);
+    return j.rows || [];
+  } finally { clearTimeout(tm); }
+}
+function lbOwnRun(){   // der eigene Run dieser Sitzung (noch in der Warteschlange oder gerade gesendet), sonst null
+  const p = LB.pending; if(p && !p.needName && p.run) return {run:p.run, queued:true};
+  if(LB.lastRun && LB.last && LB.last.run_id === LB.lastRun.run_id) return {run:LB.lastRun, queued:false};
+  return null;
+}
+function lbGuestMatch(rows){   // Gast kennt die run_id nicht: Team (Klassen) + Punktzahl wie beim Host
+  const g = LB.gWant; if(!g) return null;
+  const k = a => a.map(lbNorm).sort().join('|');
+  const r = rows.find(x => x.score === g.score && k(x.classes || []) === g.k);
+  return r ? r.run_id : null;
+}
+async function lbLoad(wait){
+  const my = ++LB.req; LB.rows = null; LB.err = ''; LB.view = null; LB.ghost = null;
   if(LB.mock){ LB.state = 'ok'; LB.rows = lbMockRows(LB.tab); return lbDraw(); }
   if(!LB_URL){ LB.state = 'offline'; return lbDraw(); }
-  LB.state = 'loading'; lbDraw();
+  LB.state = 'loading'; LB.msg = ''; lbDraw();
   try {
-    const r = await fetch(`${LB_URL.replace(/\/+$/, '')}/top?players=${LB.tab}&difficulty=${LB.diff}&limit=50`);
-    const j = await r.json(); if(my !== LB.req) return;
-    if(!r.ok || !j.ok) throw new Error(j && j.error || 'HTTP ' + r.status);
-    LB.rows = j.rows || []; LB.state = 'ok';
-  } catch(e){ if(my !== LB.req) return; LB.state = 'error'; LB.err = String(e && e.message || e); }
+    if(wait && (LB.qBusy || LB.pending && !LB.pending.needName)){   // Senden abwarten (max. 8 s)
+      LB.msg = 'Submitting your run…'; lbDraw();
+      const p = LB.qBusy ? LB.upP : lbUploadQueue();
+      await Promise.race([p, lbSleep(8000)]); if(my !== LB.req) return;
+    }
+    LB.msg = '';
+    let rows = await lbFetchTop(); if(my !== LB.req) return;
+    const own = lbOwnRun(), ownHere = own && own.run.players === LB.tab && (own.run.difficulty || 'normal') === LB.diff, gw = S.mode === 'guest' && LB.gWant && LB.gWant.players === LB.tab;
+    // Der Server kann kurz hinterherhinken (oder der Gast ist schneller als der Host): bis zu 3 Nachladeversuche
+    for(let t = 0; t < 3 && wait; t++){
+      const miss = ownHere ? !rows.some(x => x.run_id === own.run.run_id) && !(own.run.score < (rows[49] ? rows[49].score : -1)) : gw ? !lbGuestMatch(rows) : false;
+      if(!miss || LB.qBusy) break;
+      await lbSleep(1500); if(my !== LB.req) return; try { rows = await lbFetchTop(); } catch(e){ break; } if(my !== LB.req) return;
+    }
+    if(gw) LB.gmine = lbGuestMatch(rows);
+    // Eigener Run fehlt noch: optimistisch einfuegen und als "pending" markieren
+    if(ownHere && !rows.some(x => x.run_id === own.run.run_id) && !(rows.length >= 50 && own.run.score < rows[rows.length - 1].score)){
+      const R = own.run, row = {run_id:R.run_id, names:R.names, classes:R.classes, own:R.stats && R.stats.own, difficulty:R.difficulty || 'normal', score:R.score, won:R.won, act:R.finph ? 5 : Math.max(1, Math.ceil((R.room || 1) / 10)), _pending:true, _queued:own.queued};
+      let i = rows.findIndex(x => x.score < row.score); if(i < 0) i = rows.length; rows = rows.slice(0, i).concat([row], rows.slice(i)).map((x, n) => Object.assign({}, x, {rank:n + 1})).slice(0, 50);
+    }
+    LB.rows = rows; LB.state = 'ok';
+  } catch(e){ if(my !== LB.req) return; LB.state = 'error'; LB.err = String(e && e.name === 'AbortError' ? 'timeout' : e && e.message || e); }
   lbDraw();
 }
 async function lbOpenRun(id){   // Detailansicht eines Runs
@@ -248,7 +287,7 @@ function lbFillDeck(gr, list){
 }
 function lbDraw(){
   const w = document.getElementById('lbWin'); if(!w) return;
-  const body = w.querySelector('.lb-body'), y0 = body.scrollTop, mine = LB.mock ? 'mock-mine' : (LB.last && LB.last.run_id) || lbGet(LB_KEY.mine), V = LB.view;
+  const body = w.querySelector('.lb-body'), y0 = body.scrollTop, mine = LB.mock ? 'mock-mine' : (S.mode === 'guest' && LB.gmine) || (LB.last && LB.last.run_id) || (LB.pending && LB.pending.run && LB.pending.run.run_id) || lbGet(LB_KEY.mine), V = LB.view;
   w.querySelectorAll('.lb-tab').forEach(b => b.classList.toggle('on', +b.dataset.p === LB.tab));
   w.classList.toggle('detail', !!V);
   const pn = w.querySelector('.lb-prof'); if(pn){ const nm = lbMyName(); pn.hidden = !nm; pn.innerHTML = nm ? `<i>${lbEsc(nm.slice(0, 1).toUpperCase())}</i><span>${lbEsc(nm)}</span>` : ''; }
@@ -262,13 +301,13 @@ function lbDraw(){
     else h += lbDetailHtml(V.data);
   }
   else if(LB.state === 'offline') h = '<div class="lb-msg"><div class="lb-big">' + LB_TROPHY + '</div><b>Leaderboard not connected yet</b><span>The online ranking is coming soon. Your runs will be listed here once it is live.</span></div>';
-  else if(LB.state === 'loading') h = '<div class="lb-msg"><div class="lb-spin"></div><span>Loading…</span></div>';
-  else if(LB.state === 'error') h = `<div class="lb-msg"><b>Could not load the leaderboard</b><span>Check your connection and try again.</span><button class="mbtn lb-retry" id="lbRetry">Retry</button></div>`;
+  else if(LB.state === 'loading') h = '<div class="lb-msg"><div class="lb-spin"></div><span>' + (LB.msg || 'Loading…') + '</span></div>';
+  else if(LB.state === 'error') h = `<div class="lb-msg"><b>Could not load the leaderboard</b><span>${/timeout|no connection|Failed to fetch|NetworkError|Load failed/i.test(LB.err) || (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'You seem to be offline or the server is not answering. Check your connection and try again.' : 'Check your connection and try again.'}</span><button class="mbtn lb-retry" id="lbRetry">Retry</button></div>`;
   else if(LB.state === 'ok' && !(LB.rows || []).length) h = '<div class="lb-msg"><div class="lb-big">' + LB_TROPHY + '</div><b>No runs yet</b><span>Finish a run with this party size to take the first place.</span></div>';
   else if(LB.state === 'ok') h = '<div class="lb-head"><span>Rank</span><span>Team</span><span>Difficulty</span><span>Score</span><span></span></div>' + LB.rows.map(r => { const me = r.run_id && r.run_id === mine;
-    return `<div class="lb-row${me ? ' mine' : ''}" data-id="${lbEsc(r.run_id || '')}" tabindex="0" role="button" title="Show run statistics">
-      <span class="lb-rk">${r.rank <= 3 ? lbMedal(r.rank) : '<i>' + r.rank + '</i>'}</span>
-      <span class="lb-who"><span class="lb-team">${lbTeam(r.names, r.classes, r.own)}</span>${me ? '<em>you</em>' : ''}</span>
+    return `<div class="lb-row${me ? ' mine' : ''}" data-id="${r._pending ? '' : lbEsc(r.run_id || '')}" tabindex="0" role="button" title="Show run statistics">
+      <span class="lb-rk">${r.rank <= 3 ? lbMedal(r.rank) : '<i>' + r.rank + (r._pending ? '*' : '') + '</i>'}</span>
+      <span class="lb-who"><span class="lb-team">${lbTeam(r.names, r.classes, r.own)}</span>${me ? '<em>you</em>' : ''}${r._pending ? `<em class="lb-pend">${r._queued ? 'pending' : 'not listed yet'}</em>` : ''}</span>
       <span class="lb-df"><i class="dico dico-s">${diffIcon(LB_DIFFS[r.difficulty] ? r.difficulty : 'normal')}</i>${lbEsc((LB_DIFFS[r.difficulty] || LB_DIFFS.normal).name)}<small>${r.won ? 'Victory' : 'Fell in act ' + (r.act || 1)}</small></span>
       <span class="lb-sc">${lbFmt(r.score)}</span><span class="lb-go">&#8250;</span></div>`; }).join('');
   const lvl = !V ? 0 : (V.deck != null && V.data && V.data.stats && V.data.stats.h && V.data.stats.h[V.deck] ? 2 : 1), ol = LB._lvl; LB.sp = LB.sp || [];
@@ -294,8 +333,13 @@ function lbDraw(){
 }
 function lbClose(){ const w = document.getElementById('lbWin'); if(w) w.remove(); document.body.classList.remove('lb-open'); removeEventListener('keydown', lbKey, true); LB.req++; LB.vreq++; LB.view = null; LB._lvl = null; LB.sp = []; }
 function lbKey(e){ if(e.key === 'Escape'){ e.stopPropagation(); e.preventDefault(); if(LB.view) lbBack(); else lbClose(); } }
-function lbOpen(){
-  lbClose();
+function lbOpen(opt){   // opt.won: vom Finish-Run-Bildschirm (wartet auf das Senden, springt zum eigenen Run)
+  lbClose(); const fin = !!(opt && typeof opt === 'object' && 'won' in opt);
+  if(fin){ try {
+    if(S.mode === 'guest' && S.rs){ const pt = (S.party || []).filter(id => S.heroes[id]), cls = pt.map(id => { const h = S.heroes[id], sp = h.spec && typeof specOf === 'function' && specOf(h.id, h.spec); return (sp && sp.name) || h.name || id; }), sc = rcScore(opt.won);
+      LB.gWant = sc != null ? {players:pt.length, score:sc, k:cls.map(lbNorm).sort().join('|')} : null; LB.gmine = null; if(LB.gWant) LB.tab = pt.length; }
+    else { const o = lbOwnRun(); if(o){ LB.tab = o.run.players; } }
+  } catch(e){} }
   const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'lbWin';
   const dis = Object.entries(LB_DIFFS).map(([k, d]) => `<button class="lb-df-b b-no${d.on ? ' on' : ''}" ${d.on ? '' : 'disabled title="Coming soon"'} data-d="${k}"><i class="dico dico-s">${diffIcon(k)}</i>${d.name}</button>`).join('');
   w.innerHTML = `<div class="lb-box"><div class="lb-top"><h1>${LB_TROPHY}<span>Leaderboard</span></h1><div class="lb-prof" hidden title="Your profile name"></div><button class="lb-x b-no" id="lbX" title="Close (Esc)">&times;</button></div>
@@ -304,10 +348,10 @@ function lbOpen(){
   stage.appendChild(w); document.body.classList.add('lb-open');
   w.addEventListener('pointerdown', e => e.stopPropagation()); w.addEventListener('click', e => { if(e.target === w){ if(LB.view) lbBack(); else lbClose(); } });   // Klick daneben: aus Deck/Detail eine Ebene zurück, sonst schließen
   w.querySelector('#lbX').onclick = w.querySelector('#lbClose').onclick = lbClose;
-  w.querySelectorAll('.lb-tab').forEach(b => b.onclick = () => { LB.tab = +b.dataset.p; lbLoad(); });
+  w.querySelectorAll('.lb-tab').forEach(b => b.onclick = () => { LB.tab = +b.dataset.p; lbLoad(fin); });
   addEventListener('keydown', lbKey, true);
   lbUploadQueue();
-  lbLoad();
+  lbLoad(fin);
 }
 /* Testfunktion fuer Screenshots: Beispieleintraege, NICHT im echten Spiel aktiv */
 function lbTestMock(on = true, tab = 1){ LB.mock = !!on; LB.tab = tab; if(on && !LB.last) LB.last = null; }
