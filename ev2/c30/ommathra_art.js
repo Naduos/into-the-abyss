@@ -242,10 +242,11 @@ function svg(ph, o = {}){
 const LID_OPEN = {1:.66, 2:0, 3:.14, 4:0};
 function pose(root, st){
   const S = root && (root.matches && root.matches('svg.om-svg') ? root : root.querySelector && root.querySelector('svg.om-svg')); if(!S) return; const ph = +S.dataset.ph, t = st.t || 0;
-  const q = sel => S.querySelectorAll(sel), set = (el, v) => el && el.setAttribute('transform', v);
+  const QC = S._omQ || (S._omQ = {}), q = sel => QC[sel] || (QC[sel] = S.querySelectorAll(sel)), set = (el, v) => el && el.setAttribute('transform', v);
+  const q1 = sel => ('1' + sel in QC) ? QC['1' + sel] : (QC['1' + sel] = S.querySelector(sel));
   const br = st.breath != null ? st.breath : Math.sin(t / 5.4 * Math.PI * 2);
   const sy = 1 + .012 + br * .014 + (st.squash || 0), sx = 1 - br * .006 + (st.stretch || 0);
-  set(S.querySelector('.om-body'), `translate(${r2(st.dx || 0)} ${r2((st.dy || 0) + br * 1.2)}) ${pv(150, 222, `scale(${r2(sx * (st.scale || 1))} ${r2(sy * (st.scale || 1))})`)} ${st.shake ? `translate(${r2(Math.sin(t * 90) * st.shake)} ${r2(Math.cos(t * 77) * st.shake * .5)})` : ''}`);
+  set(q1('.om-body'), `translate(${r2(st.dx || 0)} ${r2((st.dy || 0) + br * 1.2)}) ${pv(150, 222, `scale(${r2(sx * (st.scale || 1))} ${r2(sy * (st.scale || 1))})`)} ${st.shake ? `translate(${r2(Math.sin(t * 90) * st.shake)} ${r2(Math.cos(t * 77) * st.shake * .5)})` : ''}`);
   q('.om-arm').forEach(g => { const i = +g.dataset.i, a = Math.sin(t * (ph === 4 ? 1.2 : .55) + i * 2.3) * (ph === 4 ? 5 : 3) + (st.armA || 0) * (i ? 1 : -1); set(g, `rotate(${r2(a)} ${g.dataset.px} ${g.dataset.py})`); });
   q('.om-tent').forEach(g => { const i = +g.dataset.i, a = Math.sin(t * (ph === 4 ? 1.3 : .7) + i * 1.1) * (ph === 4 ? 6 : 3) + (st.tentA || 0) * (i < 3 ? -1 : 1); set(g, `rotate(${r2(a)} ${g.dataset.px} ${g.dataset.py})`); });
   q('.om-chain').forEach(g => set(g, `rotate(${r2(Math.sin(t * .8) * 4 + (st.armA || 0) * .3)} ${g.dataset.px} ${g.dataset.py})`));
@@ -261,18 +262,18 @@ function pose(root, st){
     set(g, `translate(${r2(x + Math.sin(t * .7 + i) * 8)} ${r2(y - k * 150)})`); g.setAttribute('opacity', r2(Math.sin(k * Math.PI) * .7 * (st.ashOp != null ? st.ashOp : 1))); });
   q('.om-drop').forEach((g, i) => { const k = ((t / 2.6 + i * .37) % 1); set(g, `translate(0 ${r2(k < .4 ? 0 : (k - .4) * (k - .4) * 90)}) ${pv(+g.dataset.x, +g.dataset.y, `scale(${r2(k < .4 ? .4 + k * 1.5 : 1)})`)}`); g.setAttribute('opacity', r2(k < .85 ? 1 : (1 - k) / .15)); });
   const lid = cl(st.lid != null ? st.lid : LID_OPEN[ph]);
-  set(S.querySelector('.om-lidT'), `translate(0 ${r2(-6 + lid * 52)})`); set(S.querySelector('.om-lash'), `translate(0 ${r2(-6 + lid * 52)})`); set(S.querySelector('.om-lidB'), `translate(0 ${r2(6 - lid * 19)})`);
-  const lk = st.look || [0, 0]; set(S.querySelector('.om-iris'), `translate(${r2(lk[0])} ${r2(lk[1])})`);
+  set(q1('.om-lidT'), `translate(0 ${r2(-6 + lid * 52)})`); set(q1('.om-lash'), `translate(0 ${r2(-6 + lid * 52)})`); set(q1('.om-lidB'), `translate(0 ${r2(6 - lid * 19)})`);
+  const lk = st.look || [0, 0]; set(q1('.om-iris'), `translate(${r2(lk[0])} ${r2(lk[1])})`);
   const pu = (st.pupil != null ? st.pupil : 1) * (ph === 4 ? 1 + (+S.dataset.unr || 0) * .035 : 1);
-  set(S.querySelector('.om-pupil'), ph === 4 ? pv(CX, CY, `scale(${r2(pu)}) rotate(${r2(Math.sin(t * .9) * 12)})`) : pv(CX, CY, `scale(${r2(pu)} ${r2(.7 + .3 * Math.min(1.2, pu))})`));
-  const irOp = st.irisOp != null ? st.irisOp : 1, irg = S.querySelector('.om-iris'); if(irg) irg.setAttribute('opacity', r2(irOp));
+  set(q1('.om-pupil'), ph === 4 ? pv(CX, CY, `scale(${r2(pu)}) rotate(${r2(Math.sin(t * .9) * 12)})`) : pv(CX, CY, `scale(${r2(pu)} ${r2(.7 + .3 * Math.min(1.2, pu))})`));
+  const irOp = st.irisOp != null ? st.irisOp : 1, irg = q1('.om-iris'); if(irg) irg.setAttribute('opacity', r2(irOp));
   const f = st.flick != null ? st.flick : flick(t);
   q('.om-rl').forEach((g, i) => g.setAttribute('opacity', r2((i ? .32 : .42) + .18 * f)));
-  const ig = S.querySelector('.om-iglow'); if(ig) ig.setAttribute('opacity', r2((.25 + .45 * f) * irOp * (st.glow != null ? st.glow : 1)));
-  const ev = S.querySelector('.om-evh'); if(ev) ev.setAttribute('opacity', r2(.3 + .25 * f));
-  const au = S.querySelector('.om-aura'); if(au) au.setAttribute('opacity', r2(.15 + .25 * f));
-  const rs = pv(CX, CY, `scale(${r2(1 + Math.sin(t * 4) * .008 + (st.rimS || 0))}) rotate(${r2(Math.sin(t * .9) * 1.5)})`); set(S.querySelector('.om-rim'), rs); set(S.querySelector('.om-rimt'), rs);
-  const ring = S.querySelector('.om-ring'); if(ring) ring.setAttribute('opacity', r2(st.ringOp != null ? st.ringOp : 1));
+  const ig = q1('.om-iglow'); if(ig) ig.setAttribute('opacity', r2((.25 + .45 * f) * irOp * (st.glow != null ? st.glow : 1)));
+  const ev = q1('.om-evh'); if(ev) ev.setAttribute('opacity', r2(.3 + .25 * f));
+  const au = q1('.om-aura'); if(au) au.setAttribute('opacity', r2(.15 + .25 * f));
+  const rs = pv(CX, CY, `scale(${r2(1 + Math.sin(t * 4) * .008 + (st.rimS || 0))}) rotate(${r2(Math.sin(t * .9) * 1.5)})`); set(q1('.om-rim'), rs); set(q1('.om-rimt'), rs);
+  const ring = q1('.om-ring'); if(ring) ring.setAttribute('opacity', r2(st.ringOp != null ? st.ringOp : 1));
   q('.om-nglow').forEach(g => g.setAttribute('opacity', r2(.12 + .14 * f)));
   q('.om-vein,.om-crack').forEach((g, i) => g.setAttribute('opacity', r2(.45 + .4 * f * (.6 + .4 * Math.sin(t * 1.5 + i)))));
   q('.om-vn').forEach((g, i) => g.setAttribute('opacity', r2(.6 + .4 * Math.max(0, Math.sin(t * 1.1 + i * .9)))));
@@ -360,8 +361,8 @@ function echoSvg(spec){
     <mask id="${id}m" maskUnits="userSpaceOnUse" x="${vb[0] - 20}" y="${vb[1] - 20}" width="${vb[2] + 40}" height="${vb[3] + 40}"><rect x="${vb[0] - 20}" y="${vb[1] - 20}" width="${vb[2] + 40}" height="${vb[3] + 40}" fill="url(#${id}f)"/></mask></defs>
     <g class="om-echo" transform="translate(${r2(cx * 2)} 0) scale(-1 1)"><g mask="url(#${id}m)"><g filter="url(#${id})">${inn}</g>
       <path d="${crk}" fill="none" stroke="#050308" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="${crk}" fill="none" stroke="#9ab0b8" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round" opacity=".7"/></g>${smoke}
-      ${E.map(([x, y, k = 1]) => `<path d="M${x - .8} ${y + 2.5 * k} Q${x - 1.1} ${y + 7 * k} ${x - .2} ${y + 11 * k} Q${x + .5} ${y + 11.6 * k} ${x + .7} ${y + 10 * k} Q${x + .8} ${y + 6 * k} ${x + .8} ${y + 2.5 * k}Z" fill="#020103" opacity=".8"/>
-        <circle class="om-eglow" cx="${x}" cy="${y}" r="${r2(5.2 * k)}" fill="url(#${id}eg)" opacity=".6"/><circle cx="${x}" cy="${y}" r="${r2(1.6 * k)}" fill="#ffe9a8" opacity=".85"/><circle cx="${x}" cy="${y}" r="${r2(.7 * k)}" fill="#fff8e0"/>`).join('')}</g></svg>`;
+      ${E.map(([x, y, k = 1]) => `<g class="om-eye" data-ex="${x}" data-ey="${y}"><path d="M${x - .8} ${y + 2.5 * k} Q${x - 1.1} ${y + 7 * k} ${x - .2} ${y + 11 * k} Q${x + .5} ${y + 11.6 * k} ${x + .7} ${y + 10 * k} Q${x + .8} ${y + 6 * k} ${x + .8} ${y + 2.5 * k}Z" fill="#020103" opacity=".8"/>
+        <circle class="om-eglow" cx="${x}" cy="${y}" r="${r2(5.2 * k)}" fill="url(#${id}eg)" opacity=".6"/><circle cx="${x}" cy="${y}" r="${r2(1.6 * k)}" fill="#ffe9a8" opacity=".85"/><circle cx="${x}" cy="${y}" r="${r2(.7 * k)}" fill="#fff8e0"/></g>`).join('')}</g></svg>`;
 }
 function srcIcon(src, sz = 22){
   const h = r2(sz / 2);
@@ -743,15 +744,47 @@ function blackoutLift(ms = 1400){
 async function finale(b, showRecap){ await death(b); await new Promise(r => setTimeout(r, 900)); await blackout(3000); caption(''); try { if(showRecap) await showRecap(); } catch(x){ console.warn(x); } await blackoutLift(1400); }
 
 /* ======================= 12. Idle-Schleife ======================= */
-let idleRaf = 0, idleLast = 0, idleList = [], idleScan = 0;
+/* 13.12. Leistung: Boss-Pose ~25 fps, Hintergrund-Ringe ~12 fps (vorher beides 30 fps: jedes Bild malte Boss + Drop-Shadow und die ganze Wand neu).
+   Echo-Augen: die Augen haengen ausserhalb des Filters (ungetoent) und laufen per Matrix mit dem Avatar-Teil unter dem Augenpunkt mit
+   (Atmen, Idle, Angriff, Treffer: alles, was diesen Teil oder seine Eltern per CSS/Attribut bewegt). */
+let idleRaf = 0, idleLast = 0, bgLast = 0, idleList = [], echoList = [], idleScan = 0;
+const EYEQ = new WeakMap();
+const dm = m => (m instanceof DOMMatrix ? m : DOMMatrix.fromMatrix(m));
+function attrChain(el, stop){ let m = new DOMMatrix(); for(let x = el; x && x !== stop; x = x.parentNode){ const tl = x.transform && x.transform.baseVal; if(tl && tl.numberOfItems){ const c = tl.consolidate(); if(c) m = dm(c.matrix).multiply(m); } } return m; }
+function eyeSetup(svg){
+  const base = svg.querySelector('g.om-echo'), cont = base && base.querySelector('g[filter]'); if(!cont) return null;
+  const geo = [...cont.querySelectorAll('path,circle,ellipse,rect,polygon,polyline')].reverse();
+  const eyes = [...base.querySelectorAll(':scope > g.om-eye')].map(g => {
+    const p = new DOMPoint(+g.dataset.ex, +g.dataset.ey);
+    for(const el of geo){
+      let hit = false; try { const cs = getComputedStyle(el); if(cs.display === 'none' || cs.visibility === 'hidden' || cs.fill === 'none' || +cs.opacity === 0 || !el.getClientRects().length) continue;
+        hit = el.isPointInFill(attrChain(el, base).inverse().transformPoint(p)); } catch(x){}
+      if(!hit) continue;
+      let anim = false; for(let x = el; x && x !== base; x = x.parentNode) if(x.getAnimations && x.getAnimations().length){ anim = true; break; }
+      return anim ? {g, a:el, rest:attrChain(el, base).inverse(), last:''} : null; }
+    return null; }).filter(Boolean);
+  return {base, eyes};
+}
+function eyeStep(svg){
+  if(!svg.isConnected || svg.closest('.dead')) return;
+  let q = EYEQ.get(svg);
+  if(q === undefined){ if(!svg.getClientRects().length || !svg.getBoundingClientRect().width) return; q = eyeSetup(svg); EYEQ.set(svg, q); }
+  if(!q || !q.eyes.length) return;
+  const bc = q.base.getCTM(); if(!bc) return; const inv = dm(bc).inverse();
+  for(const e of q.eyes){ const c = e.a.getCTM(); if(!c) continue; const m = inv.multiply(dm(c)).multiply(e.rest);
+    const f4 = x => +x.toFixed(4), v = `matrix(${f4(m.a)} ${f4(m.b)} ${f4(m.c)} ${f4(m.d)} ${f4(m.e)} ${f4(m.f)})`;
+    if(v !== e.last){ e.last = v; e.g.setAttribute('transform', v); } }
+}
 function idleLoop(now){
   idleRaf = 0; if(document.hidden) return;
-  if(now - idleScan > 500){ idleScan = now; idleList = [...document.querySelectorAll('svg.om-svg')].filter(s => s.isConnected && !s.closest('#omIcw')); }
+  if(now - idleScan > 500){ idleScan = now; idleList = [...document.querySelectorAll('svg.om-svg')].filter(s => s.isConnected && !s.closest('#omIcw'));
+    echoList = [...document.querySelectorAll('.unit:not(.dead) .sprite > svg.om-echo-svg')]; }
   const bgOn = !!document.querySelector('#wall .om-bgrings');
-  if(!idleList.length && !bgOn) return;
+  if(!idleList.length && !bgOn && !echoList.length) return;
   idleRaf = requestAnimationFrame(idleLoop);
-  if(now - idleLast < 32) return; idleLast = now; const t = now / 1000;
-  if(bgOn) bgStep(t);
+  if(echoList.length) for(const s of echoList) try { eyeStep(s); } catch(x){}
+  if(now - idleLast < 40) return; idleLast = now; const t = now / 1000;
+  if(bgOn && now - bgLast > 80){ bgLast = now; bgStep(t); }
   for(const s of idleList){ if(s._omBusy || s.dataset.static) continue; const ph = +s.dataset.ph, st = idle(ph, t + (+s.dataset.seed || 0));
     if(ph === 1){ try { const w = typeof heroList === 'function' && heroList().find(h => h.status && h.status.omWatched && h.el); if(w){ const r = s.getBoundingClientRect(), hr = (w.el.querySelector('.sprite') || w.el).getBoundingClientRect(), a = Math.atan2(hr.top + hr.height * .45 - r.top - r.height * .45, hr.left + hr.width / 2 - r.left - r.width / 2);
       st.look = [Math.cos(a) * 11 + Math.sin(t * .9) * 1.5 + st.twOff[0], Math.sin(a) * 3 + st.twOff[1]]; } } catch(x){} }

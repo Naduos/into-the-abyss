@@ -10,3 +10,6 @@
 #omCap .om-cap-t{font-weight:700;color:#e6dcc0;text-shadow:0 0 18px #3a2a4a,0 3px 0 #0e0414}
 #omCap .om-cap-s{font-style:italic;font-size:.55em;color:#d8c4f0;margin-top:.3em}
 #omBlack{position:fixed;inset:0;z-index:99999;background:#000;opacity:0;pointer-events:none}
+/* 13.12. Leistung: Boss- und Echo-Sprite als eigene Ebene (Drop-Shadow/Opacity im Compositor, Neumalen bleibt auf die Figur begrenzt) */
+.unit.om-unit .sprite,.unit .sprite:has(> svg.om-echo-svg){will-change:transform}
+.unit .sprite > svg.om-echo-svg g.om-eye{pointer-events:none}
