@@ -4,7 +4,7 @@
    'Cinzel' und 'Abyss Serif' -> Lilita, 'Inter' und 'Georgia' -> Nunito. Logo: Cinzel-Teilsatz ('Cinzel Logo').
    Biom-Schriften (Uncial Antiqua, Pirata One, Germania One, Aladin) unveraendert eingebettet (Reserved Font Names),
    IM Fell English SC als Latin-Teilsatz. Alle SIL OFL 1.1, Lizenzen in c30/fonts/OFL_*.txt und c30/kui_lilita_OFL.txt.
-   Kartennamen: eine Zeile, Schrift passt sich an; zu lang -> zwei ausgewogene Zeilen, notfalls drei (fitCardName). */
+   Kartennamen: eine Zeile, Schrift passt sich an; zu lang -> zwei ausgewogene Zeilen, nie mehr als zwei, erste Zeile vom Kosten-Kreis eingerueckt (fitCardName). */
 (() => {
 const LIL = ((document.getElementById('kuiStyle') || {}).textContent || '').match(/url\((data:font\/ttf;base64,[^)]+)\)/);
 const ff = (fam, url, fmt, w) => `@font-face{font-family:'${fam}';font-style:normal;font-weight:${w};font-display:block;src:url(${url}) format('${fmt}')}`;
@@ -31,27 +31,42 @@ const st = document.createElement('style'); st.id = 'fontsStyle'; st.textContent
 // Kartennamen anpassen: gemessen in einem unsichtbaren Messfeld (ohne Drehung/Skalierung der Handkarten)
 const M = document.createElement('div');
 M.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;contain:layout';
-const MIN = [0, 10.5, 9, 7];
+const MIN = [0, 10.5], MIN2 = 7.5;
 window.fitCardName = el => {
   const n = el && el.querySelector && el.querySelector('.cname'); if(!n || !n.isConnected || !n.clientWidth) return;
-  n.style.fontSize = ''; n.style.whiteSpace = ''; n.style.textWrap = '';
+  // Zustand vor dem ersten Anpassen merken (Polster aus CSS/gemnames), bei jedem Aufruf zuruecksetzen
+  if(n.dataset.cnPl === undefined){ n.dataset.cnPl = n.style.paddingLeft; n.dataset.cnPr = n.style.paddingRight; }
+  if(n.dataset.cnTxt !== undefined){ if(n.textContent.replace(/\s+/g, ' ') === n.dataset.cnTxt.replace(/\s+/g, ' ')) n.textContent = n.dataset.cnTxt; delete n.dataset.cnTxt; }
+  n.style.fontSize = ''; n.style.whiteSpace = ''; n.style.textWrap = ''; n.style.textIndent = ''; n.style.letterSpacing = ''; n.style.paddingLeft = n.dataset.cnPl; n.style.paddingRight = n.dataset.cnPr;
   const cs = getComputedStyle(n), base = parseFloat(cs.fontSize);
-  const avail = n.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), H = n.clientHeight;
+  const padL = parseFloat(cs.paddingLeft), padR = parseFloat(cs.paddingRight);
+  const avail = n.clientWidth - padL - padR, H = n.clientHeight;
   if(!M.isConnected) document.body.appendChild(M);
   M.style.fontFamily = cs.fontFamily; M.style.fontWeight = cs.fontWeight; M.style.letterSpacing = cs.letterSpacing; M.style.lineHeight = String((parseFloat(cs.lineHeight) || base * 1.05) / base);   // als Faktor, damit er mit der Schriftgroesse mitwaechst
+  M.style.display = 'inline-block'; M.style.width = 'auto'; M.style.whiteSpace = 'nowrap'; M.style.textWrap = '';
+  const plain = !n.children.length, txt = n.textContent;
   M.innerHTML = n.innerHTML;
-  const fits = (s, lines) => {
-    M.style.fontSize = s + 'px';
-    if(lines === 1){ M.style.display = 'inline-block'; M.style.width = 'auto'; M.style.whiteSpace = 'nowrap'; M.style.textWrap = ''; return M.offsetWidth <= avail + .5; }
-    M.style.display = 'block'; M.style.width = avail + 'px'; M.style.whiteSpace = 'normal'; M.style.textWrap = 'balance';
-    const h = M.offsetHeight; return M.scrollWidth <= avail + .5 && h <= H + .5 && h <= s * 1.08 * lines + 2;
-  };
-  let res = null;
-  for(let lines = 1; lines <= 3 && !res; lines++) for(let s = base; s >= MIN[lines]; s -= .5) if(fits(s, lines)){ res = [s, lines]; break; }
-  if(!res) res = [MIN[3], 3];
-  if(res[0] !== base) n.style.fontSize = res[0] + 'px';
-  if(res[1] > 1){ n.style.whiteSpace = 'normal'; n.style.textWrap = 'balance'; }
-  M.innerHTML = '';
+  const fit1 = s => { M.style.fontSize = s + 'px'; return M.offsetWidth <= avail + .5; };
+  for(let s = base; s >= MIN[1]; s -= .5) if(fit1(s)){ if(s !== base) n.style.fontSize = s + 'px'; M.innerHTML = ''; return; }
+  // zwei Zeilen: Umbruch von Hand, damit die erste Zeile vom Kosten-Kreis eingerueckt ist (text-indent) und die zweite die volle Breite nutzt.
+  // Mehr als zwei Zeilen gibt es nie: Schrift sinkt bis MIN2 (Namen mit Gem-Vorsatz).
+  const words = plain ? txt.trim().split(/\s+/) : [];
+  if(words.length > 1){
+    const ind = Math.max(0, Math.max(padL, 30) - 22), ls0 = cs.letterSpacing;
+    const modes = [{PL:padL, PR:padR, IND:0, min:9, ls:ls0}, {PL:22, PR:8, IND:ind, min:MIN2, ls:ls0}, {PL:22, PR:8, IND:ind, min:7, ls:'0px'}, {PL:22, PR:8, IND:ind, min:7, ls:'-.3px'}];   // 1: normales Polster, 2: Notfall (kleine Raender, erste Zeile eingerueckt), 3/4: Extremfall (Godforged/Mythic + langer Name): enge Buchstaben, Mindestgroesse 7
+    for(const m of modes) for(let s = base; s >= m.min; s -= .25){
+      const W = n.clientWidth - m.PL - m.PR;
+      M.style.fontSize = s + 'px'; M.style.letterSpacing = m.ls; M.innerHTML = words.map(w => '<span style="display:inline-block;white-space:nowrap">' + w.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</span>').join('<span style="display:inline-block;white-space:pre"> </span>');
+      const k = M.children, ww = [], sp = k[1].offsetWidth; for(let i = 0; i < k.length; i += 2) ww.push(k[i].offsetWidth);
+      let best = -1, bd = 1e9;
+      for(let i = 1; i < words.length; i++){
+        const w1 = ww.slice(0, i).reduce((a, x) => a + x, 0) + sp * (i - 1), w2 = ww.slice(i).reduce((a, x) => a + x, 0) + sp * (words.length - i - 1);
+        if(w1 + m.IND <= W + .5 && w2 <= W + .5 && Math.abs(w1 + m.IND - w2) < bd){ bd = Math.abs(w1 + m.IND - w2); best = i; } }
+      if(best > 0 && s * 1.08 * 2 + 2 <= H + 4){
+        n.style.paddingLeft = m.PL + 'px'; n.style.paddingRight = m.PR + 'px'; if(m.IND) n.style.textIndent = m.IND + 'px'; n.style.fontSize = s + 'px'; n.style.whiteSpace = 'nowrap'; if(m.ls !== ls0) n.style.letterSpacing = m.ls;
+        n.innerHTML = ''; n.append(words.slice(0, best).join(' ') + ' ', document.createElement('br'), words.slice(best).join(' ')); n.dataset.cnTxt = txt; M.innerHTML = ''; return; } }
+  }
+  n.style.fontSize = '7px'; M.innerHTML = '';
 };
 const _fcd = fitCardDesc;
 fitCardDesc = function(el, tries){ const r = _fcd.apply(this, arguments); if(!PREVIEW) requestAnimationFrame(() => { try { fitCardName(el); } catch(e){} }); return r; };

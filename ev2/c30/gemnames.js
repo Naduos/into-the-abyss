@@ -37,5 +37,5 @@ const GEMNAMES = (() => {
   return p ? `${p} ${base}` : base; }; }
 // lange Titel mit Gems: mehr Abstand links (Kostenabzeichen verdeckt sonst den Anfang), ab 38 Zeichen Schrift kleiner (3 Zeilen im 34-px-Titelfeld)
 { const _mcGN = makeCard; makeCard = function(c){ const el = _mcGN.apply(this, arguments);
-  try { const n = el.querySelector('.cname'); if(n && c && c.gems && c.gems.length){ const L = n.textContent.length; if(L > 13) n.style.paddingLeft = '30px'; if(L > 38) n.style.fontSize = '9.5px'; } } catch(e){}
+  try { const n = el.querySelector('.cname'); if(n && c && c.gems && c.gems.length){ const L = n.textContent.length; if(L > 10) n.style.paddingLeft = '30px'; if(L > 38) n.style.fontSize = '9.5px'; } } catch(e){}
   return el; }; }

@@ -183,6 +183,11 @@ c3Add({
 const c3Strongest = h => svStrongest(h) || servantsOf(h)[0];   // Diener-Typ-Rang (svStrongest), Fallback: irgendein Diener
 C3H.hide = {need:h => servantsOf(h).length ? '' : 'You have no Servants',
   post:async (h, c, s) => { const sv = c3Strongest(h); if(!sv) return; sv.atk = (sv.atk || 0) + s.ax.c3n; if(!PREVIEW) floatText(h, `${SERVANTS[sv.key].name} +${s.ax.c3n}`, 'gold-f'); gainBlock(h, Math.floor(sv.atk / 2), true); updateUnit(h); }};
+/* 13.12. (Nutzer-OK): Consume the Brood Foil = Kosten -1 UND mehr Bonus (c3n x1,5, mind. +1: 4 -> 6, mit Upgrade 8 -> 12) */
+{ const _afCB = applyFoil; applyFoil = function(s, d){
+    if(s.ax && s.ax.c3 === 'consumebrood'){ const c0 = s.cost, n = s.ax.c3n, r = _afCB.call(this, s, d);
+      s.ax = {...s.ax, c3n:Math.max(n + 1, Math.round(n * 1.5))}; s.cost = Math.max(0, c0 - 1); s.foilCost = true; delete s.foilDraw; return r; }
+    return _afCB.apply(this, arguments); }; }
 C3H.consumebrood = {need:h => servantsOf(h).length >= 2 ? '' : 'You need at least 2 Servants',
   post:async (h, c, s) => { const sv = c3Strongest(h); if(!sv) return; const rest = servantsOf(h).filter(x => x !== sv); if(!rest.length) return;
     const add = rest.reduce((a, x) => a + (x.atk || 0), 0) + s.ax.c3n; h.servants = [sv]; sv.atk = (sv.atk || 0) + add;
