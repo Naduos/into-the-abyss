@@ -36,7 +36,7 @@ n0 = len(html)
 html = re.sub(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\s*', '', html)
 html, a = re.subn(r'<link href="https://fonts\.googleapis\.com/css2[^"]*" rel="stylesheet">', '<link href="fonts/fonts.css" rel="stylesheet">', html)
 html, b = re.subn(r'<script src="https://unpkg\.com/peerjs@[^"]*"></script>', '<script src="peerjs.min.js"></script>', html)
-if a != 1 or b != 1:
+if a > 1 or b != 1 or (a == 0 and 'fonts.googleapis.com' in html):   # ab 0.8.5 sind die Schriften in der HTML eingebettet (kein Link mehr)
     sys.exit(f'build_web: Schrift-Link ({a}) oder PeerJS ({b}) nicht gefunden')
 open(os.path.join(web, 'index.html'), 'w', encoding='utf-8').write(html)
 print(f'web/ gebaut: index.html {len(html)//1024} KB, {len(os.listdir(fonts)) - 1} Schriftdateien')
