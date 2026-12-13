@@ -1,16 +1,74 @@
 /* 13.12. (Nutzer): Radius auf Einzelziel-Verbuendeten-Karten (Heilung, Schadensreduktion, Buffs). Vorher: Small Note+ (Singer, Heilung ueber ax.sgHeal) liess sich nicht sockeln.
    Heilung: weitere Helden mit den wenigsten HP heilen dasselbe (wie bei normalen Heilkarten). Schadensreduktion (Vow of Protection, Divine Shield): weitere Helden (meiste eingehende Treffer zuerst) bekommen sie auch.
    Karten mit Status auf dem Ziel (Shout-Out, Cover, Hired Help, Overflow): radiusSpread kopiert den Status schon, sie waren nur ueber C3_RADIUS_NONE gesperrt.
-   Nicht freigegeben (Radius kann dort nichts verteilen): reine Entfernen-Karten (Cleanse), Heal-over-Time, Spotlight/Sonata/Duett, Guardian Oath (Bund mit EINEM Verbuendeten). Regel 13 bleibt. */
+   Nicht freigegeben (Radius kann dort nichts verteilen): Spotlight/Sonata/Duett, Guardian Oath (Bund mit EINEM Verbuendeten). Regel 13 bleibt.
+   13.12. (Nutzer, 2. Runde): Cleanse, Heal over Time, Harvest of Dawn und Astral Infusion sind ebenfalls freigegeben (RAD_CLEAN / RAD_HOT / RAD_MISC, Spreizung in radXPost, Text in cardDesc).
+   Cleanse: gleiche Entfernung bei weiteren Helden; hat die Karte Heilung/Block, gelten dieselben Ziele wie dort (wenigste HP bzw. am meisten bedroht), sonst Helden mit den meisten Debuffs zuerst, dann radiusHeroes (meiste eingehende Treffer, dann wenigste HP).
+   Heal over Time: dieselben m2hot/m2later-Eintraege (Staerke, Dauer, Zusatz) auf weitere Helden mit den wenigsten HP. Harvest: weitere Helden mit Heal over Time. Infusion: weitere Helden mit den wenigsten HP.
+   Celestial im Wrath (Regel 10a): Cleanse = Buffs entfernen, HoT = Radiant Burn, Harvest = Radiant Burn sofort; Radius wirkt auf die Nachbar-Gegner des Ziels (wie bei Angriffen). */
 const RAD_ALLY_HEAL = new Set(['sghum', 'sggracenote', 'sgsmallnote', 'giftsong']);
 const RAD_ALLY_DR = new Set(['vowprotect', 'pdivineshield']);
 const RAD_ALLY_BUFF = new Set(['sgshoutout', 'de_overwatch', 'de_guardian', 'sfg_hired', 'c3_overflow']);
-const RAD_ALLY_ALL = new Set([...RAD_ALLY_HEAL, ...RAD_ALLY_DR, ...RAD_ALLY_BUFF]);
+const RAD_CLEAN = new Set(['mysticprot', 'cleansespores', 'purifyroots', 'bloomrenew', 'astralremedy', 'cleansingray', 'dawnembrace', 'astralpurif', 'lightabsol', 'holyrecovery', 'sgcleansing', 'sglullaby']);
+const RAD_HOT = new Set(['starlit', 'eternalradiance', 'celoverg', 'thousandyears', 'c3_slowsunrise', 'c3_fawnbless']);
+const RAD_MISC = new Set(['harvestdawn', 'astralinfusion']);
+const RAD_X = new Set([...RAD_CLEAN, ...RAD_HOT, ...RAD_MISC]);
+const RAD_ALLY_ALL = new Set([...RAD_ALLY_HEAL, ...RAD_ALLY_DR, ...RAD_ALLY_BUFF, ...RAD_X]);
 for(const k of RAD_ALLY_ALL){ try { RADIUS_OK.add(k); C3_RADIUS_NONE.delete(k); } catch(e){} }
 { const _cs = canSocket; canSocket = function(c, g){ const r = _cs.apply(this, arguments);       // Sperrliste C3_RADIUS_NONE wird teils erst spaeter gefuellt (Archer-Karten): hier endgueltig freigeben
     if(r && c && g && !g.rune && g.type === 'radius' && RAD_ALLY_ALL.has(c.key) && /^(Nothing to spread|No effect on this card|This buff only works for you|Class-specific buff)$/.test(r)) return '';
     return r; }; }
 let RAD_LAST = null;
+/* ---- Cleanse / Heal over Time / Harvest / Infusion auf weitere Helden (bzw. im Wrath auf Nachbar-Gegner) ---- */
+const radDebs = u => { try { return M2_DEBUFF_KEYS.filter(k => (u.status[k] || 0) > 0).length; } catch(e){ return 0; } };
+const radHotN = u => (u.m2hot || []).length;
+function radXPre(h, c, target){
+  const d = CARDS[c.key], s = stats(c), n = s.extra || 0, x = s.ax || {};
+  if(!(n > 0) || !c.gems || !c.gems.some(g => g.type === 'radius' && !g.rune)) return null;
+  const wrath = !!(s.wrathConv && target && !target.hero && !target.dead);
+  const P = {c, s, x, n, wrath, tp:(h.turnPlayed && h.turnPlayed[c.id]) || 0};
+  if(wrath){ const t = target; P.t = t; P.tn = (t.m2dot || []).length; P.L = withNeighbors(t, n).filter(e => e !== t && !e.dead); return P; }
+  const u = (target && target.hero && !target.dead && heroTargetable(d, c)) ? target : h; P.u = u; P.hn = radHotN(u); P.ln = (u.m2later || []).length;
+  const others = living().filter(q => q !== u), ratio = q => q.hp / q.maxHp;
+  const low = others.slice().sort((a, b) => ratio(a) - ratio(b));
+  if(c.key === 'harvestdawn') P.L = others.filter(q => radHotN(q) > 0).sort((a, b) => radHotN(b) - radHotN(a) || ratio(a) - ratio(b)).slice(0, n);
+  else if(s.heal > 0 || RAD_HOT.has(c.key) || c.key === 'astralinfusion') P.L = low.slice(0, n);                         // wie die Heilung: wenigste HP
+  else if(s.block > 0) P.L = radiusHeroes(u, n);                                                                            // wie der Block: meiste eingehende Treffer
+  else { const base = radiusHeroes(u, n + others.length);                                                                    // reines Cleanse: meiste Debuffs zuerst, dann radiusHeroes
+    P.L = base.slice().sort((a, b) => radDebs(b) - radDebs(a) || base.indexOf(a) - base.indexOf(b)).slice(0, n); }
+  return P;
+}
+async function radXPost(h, P){
+  if(!P || h.dead || ((h.turnPlayed && h.turnPlayed[P.c.id]) || 0) <= P.tp) return;
+  const {s, x, c} = P, k = s.kx || {}, L = P.L.filter(e => !e.dead); if(!L.length) return;
+  if(P.wrath){
+    const t = P.t, strip = x.cleanseAllT ? 99 : (x.cleanse || 0), dots = (t.m2dot || []).slice(P.tn).map(q => ({...q}));
+    if(!(strip > 0 || dots.length || c.key === 'harvestdawn')) return;
+    await sleep(120);
+    for(const e of L){ if(e.dead) continue;
+      if(strip > 0) celStrip(e, strip);
+      if(dots.length){ e.m2dot = (e.m2dot || []).concat(dots.map(q => ({...q}))); m2DotStatus(e); if(!PREVIEW) floatText(e, 'Radiant Burn', 'crit-f'); }
+      if(c.key === 'harvestdawn' && (e.m2dot || []).length) await hvRun(h, s, x, e, e); }
+    return; }
+  const u = P.u, hots = (u.m2hot || []).slice(P.hn).map(q => ({...q})), laters = (u.m2later || []).slice(P.ln).map(q => ({...q}));
+  const deer = x.deerCl && h.m2 && h.m2.spirit === 'deer', cl = (x.cleanse || 0) > 0, all = !!x.cleanseAllT || deer;
+  if(!(cl || all || k.cleanseTgt || x.sgCleanse || x.sgMelCleanse || hots.length || laters.length || x.infuse || c.key === 'harvestdawn')) return;
+  await sleep(120);
+  for(const e of L){ if(e.dead) continue;
+    if(all) m2CleanseAll(e); else if(cl) m2Cleanse(e, x.cleanse);
+    if(k.cleanseTgt) for(let i = 0; i < k.cleanseTgt; i++){ const ks = HERO_DEBUFF_KEYS.concat(['bleed']).filter(q => (e.status[q] || 0) > 0); if(!ks.length) break; const q = ks[Math.floor(rng() * ks.length)]; e.status[q]--; if(!e.status[q]) delete e.status[q]; updateUnit(e); }
+    if(x.sgCleanse) sgCleanse(e, x.sgCleanse);
+    if(x.sgMelCleanse){ const lv = sgMelLv(h, 'melancholy'); if(lv) sgCleanse(e, lv); }
+    if(hots.length){ e.m2hot = (e.m2hot || []).concat(hots.map(q => ({...q}))); m2HotStatus(e); }
+    if(laters.length){ e.m2later = (e.m2later || []).concat(laters.map(q => ({...q}))); if(!PREVIEW) updateUnit(e); }
+    if(x.infuse){ e.m2inf = (e.m2inf || 0) + x.infuse; if(!PREVIEW) updateUnit(e); }
+    if(c.key === 'harvestdawn') await hvRun(h, s, x, e, e); }
+}
+{ const _pci = playCardInner; playCardInner = async function(h, i, target){
+    let P = null; try { const c = h && h.hand ? h.hand[i] : null; if(c && RAD_X.has(c.key)) P = radXPre(h, c, target); } catch(e){ P = null; }
+    const r = await _pci.apply(this, arguments);
+    try { await radXPost(h, P); } catch(e){ console.error('radius clean/hot', e); }
+    return r; }; }
 { const _sho = sgHealOut; sgHealOut = function(h, t, n, multi){ const r = _sho.apply(this, arguments); if(!multi && h && t) RAD_LAST = {h, t, n}; return r; }; }
 { const _rs = radiusSpread; radiusSpread = async function(h, s, snap){
     const r = await _rs.apply(this, arguments);
@@ -27,8 +85,27 @@ let RAD_LAST = null;
       }
     } catch(e){ console.error('radius ally', e); }
     return r; }; }
+/* Text der Karten mit Cleanse / Heal over Time / Harvest / Infusion: alle Radius-Zeilen der Basis raus, genau eine passende Zeile */
+function radXDesc(c, h){
+  const s = stats(c), n = s.extra || 0, x = s.ax || {}, k = c.key, es = n > 1 ? 'es' : '', mh = `${n} more hero${es}`;
+  const B = /<b class="up">(?:Also heals \d+ more heroe?s?<\/b> \(lowest HP\)\.|\d+ more heroe?s? also gets? this\.<\/b>|\d+ more heroe?s? also gets? its <span class="kwy">Block<\/span> and buffs\.<\/b>|\d+ more heroe?s? also gains? the <span class="kwy">Block<\/span><\/b> \(most threatened\)\.|Its debuffs also hit \d+ nearby enem(?:y|ies)\.<\/b>)/g;
+  h = h.replace(B, '\u0001').replace(/ ?\u0001/g, '\u0001');
+  if(n <= 0) return h.replace(/\u0001/g, '').replace(/  +/g, ' ');
+  const hot = RAD_HOT.has(k), cleans = RAD_CLEAN.has(k), heal = s.heal > 0, blk = s.block > 0, tgt = /<span class="tgt">/;
+  const put = (line, re) => { h = h.replace(/\u0001/g, ''); h = re && re.test(h) ? h.replace(re, m => m + ' ' + line) : tgt.test(h) ? h.replace(tgt, ' ' + line + '<span class="tgt">') : h + ' ' + line; return h.replace(/  +/g, ' '); };
+  if(s.wrathConv){                                                       // Celestial im Wrath: Radius auf die Nachbar-Gegner des Ziels
+    const en = `${n} nearby enem${n > 1 ? 'ies' : 'y'}`;
+    return put(k === 'harvestdawn' ? `<b class="up">Also harvests ${en}.</b>` : k === 'astralinfusion' ? `<b class="up">${en} also get this.</b>`
+      : hot ? `<b class="up">Its Radiant Burn also hits ${en}.</b>` : `<b class="up">Also removes buffs from ${en}.</b>`); }
+  if(heal) return put(`<b class="up">Also heals${cleans ? ' and cleanses' : ''} ${mh}</b> (lowest HP)${hot ? ', including the later heals' : ''}.`, /Heal <b[^>]*>\d+<\/b> HP\./);
+  if(blk) return put(`<b class="up">${mh} also gain the <span class="kwy">Block</span>${k === 'sglullaby' ? '' : ' and the cleanse'}</b> (most threatened)${k === 'sglullaby' ? ', and the cleanse in <span class="kwy">Melancholy</span>' : ''}.`, /Gain <b>\d+<\/b> <span class="kwy">Block<\/span>\./);
+  if(k === 'harvestdawn') return put(`<b class="up">Also harvests ${mh}</b> (most Heal over Time).`);
+  if(hot || k === 'astralinfusion') return put(`<b class="up">${mh} also get${n > 1 ? '' : 's'} this</b> (lowest HP).`);
+  return put(`<b class="up">Also cleanses ${mh}</b> (most debuffs).`, /Remove [^.<]*debuff[^.<]*\./);
+}
 { const _cd = cardDesc; cardDesc = function(c){
     let h = _cd.apply(this, arguments);
+    try { if(c && RAD_X.has(c.key) && c.gems && c.gems.some(g => g.type === 'radius' && !g.rune)) return radXDesc(c, h); } catch(e){}
     try {
       if(c && c.gems && c.gems.some(g => g.type === 'radius' && !g.rune) && RAD_ALLY_ALL.has(c.key) && !/Also heals \d+ more/.test(h)){
         const GEN = /<b class="up">\d+ more heroe?s? also gets? its <span class="kwy">Block<\/span> and buffs\.<\/b>/, n = stats(c).extra || 0;
