@@ -20,6 +20,12 @@ Braucht `python3`, `node` (Syntaxprüfung) und `patch`.
 
 `R(alt, neu)` ersetzt genau eine Fundstelle – bricht ab, wenn der Text 0× oder mehrfach vorkommt.
 
+## Grafik-Waechter (tools/artguard.py, laeuft am Ende von build.sh)
+Faengt stille Ausfaelle von Figuren-/Grafik-Korrekturen (Text-Anker auf SVG-Strings, die nach shrink_svg o. a. nicht mehr treffen). Ausgabe `artguard ok` oder `ARTGUARD FAILED` mit nummerierter Fehlerliste (Build ungueltig, wie smoke); Umgehung `ARTGUARD=0 sh tools/build.sh`. Dauer ca. 5 s.
+- Prueft (1) Anker-Protokoll: jeder replace/includes/... auf Grafik-Strings, der nie trifft, ist ein Fehler (Ausnahmen: `expected_miss` in `tools/artguard_ref.json`; Treffer duerfen nicht sinken, z. B. Barbar-Augenglanz bleibt 3 von 5, Wutstufe 2/3 haben eigene Augen) und (2) Tag-/Klassen-/ID-Signatur aller ca. 5400 Grafik-Strings gegen `tools/artguard_ref.json`.
+- **Referenz aktualisieren** (`python3 tools/artguard.py --update`, danach `artguard_ref.json` mitcommitten) nur wenn die Grafikaenderung gewollt ist, also nach neuen/geaenderten Figuren, Avataren, Todes-Requisiten, Kartenbildern (Fehlerliste vorher ansehen: nur erwartete Figuren betroffen?). Nie aktualisieren, um einen unerklaerten Fehler loszuwerden.
+- `python3 tools/artguard.py --full`: zusaetzlich Pixelvergleich aller Bilder SHRINK=0 gegen normal (baut zweimal, mehrere Minuten, nur bei Aenderungen an shrink_svg.js/Ankern).
+
 ## Danach
 - `game.html` = Inhalt von `into-the-abyss.html` (Projekt-Datei).
 - Veröffentlichen nur auf Ansage: im Godot-Projekt `tools/release.sh` (Zweig `main`).

@@ -12,3 +12,4 @@ for i,b in enumerate(bl):
 print('scripts', len(bl))
 P
 [ "${SMOKE:-1}" = "0" ] || python3 /home/claude/dev/tools/smoke.py /home/claude/src/game.html || exit 1
+[ "${ARTGUARD:-1}" = "0" ] || python3 /home/claude/dev/tools/artguard.py /home/claude/src/game.html || exit 1   # Grafik-Anker/Signaturen gegen Referenz (ARTGUARD=0 ueberspringt; gewollte Aenderung: python3 tools/artguard.py --update)
