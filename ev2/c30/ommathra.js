@@ -73,7 +73,7 @@ try { C3_BOSS_THR[KEY] = [75, 50, 25]; } catch(x){ console.error('C3_BOSS_THR fe
 /* ---------------------------------------------------------------- Spawn, Einheiten */
 { const _sb = spawnBiome;
   spawnBiome = function(kind){
-    if(kind === 'boss' && S.fin && S.fin.st === 'boss') return {list:[makeEnemy(OM_T, MULT)], special:OM_T};
+    if(kind === 'boss' && S.fin && S.fin.st === 'boss') return {list:[(() => { const b = makeEnemy(OM_T, MULT); b.maxHp = Math.round(b.maxHp * 1.6); b.hp = b.maxHp; return b; })()], special:OM_T};   // 13.12.: Ommathra +60 % HP (nach allen Skalierungen)
     return _sb.apply(this, arguments); }; }
 { const _me = makeEnemy;
   makeEnemy = function(t){ const e = _me.apply(this, arguments);
@@ -171,7 +171,7 @@ function omCleanse(e){ c3BossCleanse(e); e.frozen = false; e.freezeCD = false; e
 async function omEnter2(e){ omClearWatch(e); if(globalThis.OMECHO) await OMECHO.enter(e); }                      // PLATZHALTER Echoes (Paket 7): hier spaeter je Held ein Echo beschwoeren
 async function omEnter3(e){ if(globalThis.OMECHO) OMECHO.shatter();
                                           // PLATZHALTER Memory (Paket 5): ein Kristall je lebendem Held, noch ohne Gedaechtnis
-  const hd = hardOn(), hp = Math.max(1, Math.round(22 * MULT * ENEMY_HP_MULT * (solo() ? .6 : 1) * (hd ? 1.25 : 1)));
+  const hd = hardOn(), hp = 4 * Math.max(1, Math.round(22 * MULT * ENEMY_HP_MULT * (solo() ? .6 : 1) * (hd ? 1.25 : 1)));   // 13.12.: Shard-HP vervierfacht
   const L = OMMEM.shardHeroes(); let k = 0;
   for(const h of L){ if(S.enemies.filter(o => !o.dead).length >= MAX_ENEMIES) break;
     const g = makeEnemy(SH_T, MULT); g.hp = g.maxHp = hp; g.omHero = h.id; g.summoner = e.id; g.name = 'Memory Shard';

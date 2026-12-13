@@ -518,3 +518,12 @@
 .servant b .svhits{font:800 8px Inter,sans-serif;margin-left:2px;color:#ffe08a;white-space:nowrap}
 .servant b:has(.svhits){display:flex;align-items:baseline;white-space:nowrap}
 .svrow:has(.svhits){gap:6px}
+
+/* 13.12.: Gold-senden-Fenster: Send-Knopf bleibt in der Zeile, Spiel-Schrift auf den Knoepfen */
+.goldsend{max-width:760px;box-sizing:border-box}
+.gs-row{grid-template-columns:minmax(0,170px) auto minmax(0,1fr) auto;gap:10px 14px;box-sizing:border-box;max-width:100%}
+.gs-name{min-width:0;overflow-wrap:anywhere}
+.gs-ctl{flex-wrap:nowrap}
+.gs-got{min-width:0;white-space:nowrap;text-align:right}
+.gs-ctl button,.gs-send{font-family:'KLilita','Lilita One',sans-serif;font-weight:400;letter-spacing:.3px}
+.gs-send{min-width:78px;justify-self:end;box-sizing:border-box}

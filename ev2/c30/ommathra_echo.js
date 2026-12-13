@@ -12,7 +12,7 @@
 (() => {
 if(typeof FIN_ON === 'undefined' || !FIN_ON) return;
 const KEY = 'b_ommathra', EKEY = 'b_echo_';
-const F = .7, EHP = 54, ENERGY = 5;
+const F = .7, EHP = 54 * 3, ENERGY = 5;   // 13.12.: Echo-HP verdreifacht (vorher 54, ohne Skalierung)
 const isB = e => !!(e && !e.hero && e.key === KEY);
 const isE = e => !!(e && !e.hero && e.echo);
 const bossOf = () => (S.enemies || []).find(isB);
