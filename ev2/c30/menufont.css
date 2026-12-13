@@ -1,5 +1,5 @@
 /* 08.12.: Hauptmenue-Buttons in 'Abyss Serif' (DejaVu Serif Bold, Latin-Subset, eingebettet) – Gross-/Kleinschreibung, in exe und HTML gleich */
-@font-face{font-family:'Abyss Serif';font-style:normal;font-weight:400 900;font-display:block;src:url(data:font/woff2;base64,__ABYSSSERIF__) format('woff2')}
+/* 13.12.: 'Abyss Serif' ist jetzt ein Alias auf Lilita One (c30/fonts.js); die eingebettete DejaVu-Schrift entfaellt */
 #titleScreen .ti-btn{font-family:'Abyss Serif',Georgia,serif;font-weight:700;letter-spacing:.4px}
 #titleScreen .ti-play{font-size:28px}
 #titleScreen .ti-sec{font-size:17px}

@@ -134,6 +134,10 @@ _js += '\n' + open(_D + 'finrun.js').read()   # 10.12. Endboss Paket 11: Run-End
 _js += '\n' + open(_D + 'flyshadow.js').read()   # 12.12.: Bodenschatten fuer schwebende Gegner
 _js += '\n' + open(_D + 'lesbar.js').read()   # 13.12.: Lesbarkeit im Kampf (Randlicht dunkle Biome, Crit-Kontur, Eisblock, tote Helden ohne Energie, Block-Schild)
 _js += '\n' + open(_D + 'kui.js').read().replace('__KLILITA__', __import__('base64').b64encode(open(_D + 'kui_lilita.ttf', 'rb').read()).decode())   # 13.12.: Kampf-UI bemaltes Holz (Gegner-Namensschilder, Elite/Boss-Reiter, HUD-Knoepfe, End Turn), Schrift Lilita One (OFL) eingebettet
+_fjs = open(_D + 'fonts.js').read()   # 13.12.: alle Schriften eingebettet (Nutzerwahl V2: Lilita fuer Titel, Nunito fuer Text, Logo Cinzel-Teilsatz, Biom-Schriften), Kartennamen-Anpassung
+for _k, _f in (('NUNITO', 'nunito.woff2'), ('CINZEL', 'cinzel_logo.woff2'), ('IMFELL', 'imfell_sc.woff2'), ('PIRATA', 'pirata_one.ttf'), ('GERMANIA', 'germania_one.ttf'), ('ALADIN', 'aladin.ttf'), ('UNCIAL', 'uncial_antiqua.ttf')):
+    _fjs = _fjs.replace('__F_' + _k + '__', __import__('base64').b64encode(open(_D + 'fonts/' + _f, 'rb').read()).decode())
+_js += '\n' + _fjs
 _js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
 _js += '\n' + open(_D + 'evlock.js').read()   # 13.12.: pro Klick genau eine Event-Aktion (Klicksperre + Host-Dedupe), zuletzt
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
@@ -1139,3 +1143,6 @@ R("""if(e) s.energy = (s.energy || 0) + e; }""", """if(e) s.energy = (s.energy |
 R('Always hits the enemy at the back – no target needed.', 'Hits the enemy at the back, no target needed. Taunt redirects it.')
 exec(open('/home/claude/ev2/tauntback.py').read())   # 13.12.: Back Attacks folgen Taunt (Spieler + Gegner)
 exec(open('/home/claude/ev2/goldrad.py').read())   # 13.12.: Siegesgold fuer alle Helden gleich
+# 13.12.: Schriften komplett eingebettet (c30/fonts.js) -> kein Abruf von Google Fonts mehr
+s = _re.sub(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', s)
+assert 'fonts.googleapis' not in s and 'fonts.gstatic' not in s, 'Google-Fonts-Verweis uebrig'
