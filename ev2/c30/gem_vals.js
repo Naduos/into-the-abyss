@@ -57,20 +57,24 @@ const gmvBuffNo = () => { try { return new Set([...GMV_BUFF_NO, ...(typeof GM4_B
 /* Rundung/Kappung je Art. pct: Werte ueber 100 % (Multiplikatoren wie 150 %) bleiben unveraendert, sonst max 100 */
 const gmvCap = (k, o, n) => k === 'pct' ? (o > 100 ? o : Math.min(100, n)) : n;
 const gmvUp = (v, pct) => v + Math.max(1, Math.ceil(v * pct / 100 - 1e-9));
+/* 13.12.: Prozent-Boni ohne natuerliche Obergrenze ("deals X% more damage", Diener-Schaden): Gems (Blood Pact, Opener, Gamble) heben sie auch ueber 100 %. Foil bleibt bei max. 100 % (fpc). Anteile (Lifesteal, Schadensreduktion ...) bleiben bei 100 % gedeckelt. */
+const GMV_PCT_FREE = new Set(['frenzyAll', 'devour', 'nextPct', 'atkPct', 'lnPct']);
 function gmvMap(s, kinds, fn){
   const C = gmvCat(), hit = [];
   for(const k of kinds){ const E = C[k]; if(!E) continue; let any = false;
     const f2 = v => gmvCap(k, v, fn(v, k));
+    const f2f = (f, v) => GMV_PCT_FREE.has(f) ? fn(v, k) : f2(v);
     for(const f of E.top) if(typeof s[f] === 'number' && s[f] > 0){ const b = s[f]; s[f] = f2(b); any = true;
       if(f === 'dmg'){ const dd = s.dmg - b; if(s.dmgMax > 0){ s.dmgMin = (s.dmgMin || 0) + dd; s.dmgMax += dd; } if(s.backstab) s.backstab = s.backstab.map(v => v + dd); } }
     if(k === 'dmg' && !(s.dmg > 0) && s.dmgMax > 0){ s.dmgMin = f2(s.dmgMin || 0); s.dmgMax = f2(s.dmgMax); any = true; }
     if(k === 'dmg' && s.backstab && !(s.dmg > 0)){ s.backstab = s.backstab.map(v => f2(v)); any = true; }
-    for(const f of E.names) if(Number.isInteger(s[f]) && s[f] > 0 && !E.top.has(f)){ s[f] = f2(s[f]); any = true; }   // Namen, die direkt auf stats() liegen (depthGain, sanity, feed, perServant ...)
+    for(const f of E.names) if(Number.isInteger(s[f]) && s[f] > 0 && !E.top.has(f)){ s[f] = f2f(f, s[f]); any = true; }   // Namen, die direkt auf stats() liegen (depthGain, sanity, feed, perServant ...)
     for(const o of ['ax', 'kx']){ if(!s[o]) continue; let c = null;
-      for(const f of E.names) if(Number.isInteger(s[o][f]) && s[o][f] > 0){ c = c || {...s[o]}; c[f] = f2(c[f]); }
+      for(const f of E.names) if(Number.isInteger(s[o][f]) && s[o][f] > 0){ c = c || {...s[o]}; c[f] = f2f(f, c[f]); }
       if(k === 'debuff' && o === 'ax' && s.wrathConv && typeof s.ax.hot === 'number' && s.ax.hot > 0 && false){ /* Wrath: Radiant Burn gehoert zur Art hot (siehe unten) */ }
       if(c){ s[o] = c; any = true; } }
     if(k === 'hot' && s.wrathConv){ /* Wrath: HoT wird Radiant Burn, bleibt Art hot (gleiches Feld ax.hot) */ }
+    if(k === 'pct' && s.sacAll && s.sacAll.dmgPct > 0){ s.sacAll = {...s.sacAll, dmgPct:fn(s.sacAll.dmgPct, k)}; any = true; }   // Abyssacrifice: % der Diener-Angriffe als Schaden
     if(k === 'buff' && s.buff && s.buff.n > 0 && !gmvBuffNo().has(s.buff.key)){ s.buff = {...s.buff, n:f2(s.buff.n)}; any = true; }
     if(any) hit.push(k); }
   return hit;
