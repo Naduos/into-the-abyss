@@ -93,7 +93,7 @@ const D = {
   ra_harmonic:{name:'Harmonic Lattice', rarity:'epic', cost:2, type:'skill', selfOnly:true, exhaust:true, ...RF({rfHarm:1, rfNoTwin:1}), up:{cost:-1}, upText:'Costs 1', c3kw:[kwM], c3txt:T},
   ra_gravitylock:{name:'Gravity Lock', rarity:'epic', cost:2, type:'skill', selfOnly:true, vulnAll:2, momentum:2, ...RF({}), up:{vulnAll:1}, upText:'3 Vulnerable', c3kw:[kwM]},
   ra_relaybeacon:{name:'Relay Beacon', rarity:'epic', cost:2, type:'skill', selfOnly:true, ...RF({rfBeacon:1, rfNoTwin:1}), up:{cost:-1}, upText:'Costs 1', c3kw:[kwR], c3txt:T},
-  ra_wormhole:{name:'Wormhole', rarity:'epic', cost:3, type:'skill', allyTarget:true, ...RF({rfWorm:1, rfNoTwin:1}), up:{cost:-1}, upText:'Costs 2', c3txt:T},
+  ra_wormhole:{name:'Wormhole', rarity:'epic', cost:2, type:'skill', allyTarget:true, ...RF({rfWorm:1, rfNoTwin:1}), up:{cost:-1}, upText:'Costs 1', c3txt:T},
   ra_livingrunes:{name:'Living Runes', rarity:'epic', cost:3, type:'buff', buff:{key:'raLiving', n:2}, buffText:'Whenever you play a card with a Rune, draw 1 card (max 2 per turn).', buffTextUp:'Whenever you play a card with a Rune, draw 1 card (max <b class="up">3</b> per turn).', up:{cost:-1, buffN:1}, upText:'Costs 2, max 3 per turn', c3kw:['Runes (Rift Architect)']},
   ra_openrift:{name:'Open Rift', rarity:'epic', cost:2, type:'buff', buff:{key:'raOpenRift', n:1}, buffText:'At the start of your turn, the hero with the fewest Portal gains 1 Portal.', up:{cost:-1}, upText:'Costs 1', c3kw:[kwP]},
   /* Legendary */

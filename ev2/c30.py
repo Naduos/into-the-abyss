@@ -149,6 +149,7 @@ _js += '\n' + open(_D + 'waitov.js').read()   # 13.12.: Koop-Wartefenster (Waiti
 _js += '\n' + open(_D + 'gem_yellow.js').read()   # 13.12.: Zahlen, die ein Edelstein veraendert hat, im Kartentext GELB (nicht Upgrade-Gruen); aeusserster cardDesc-Wrapper
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 _js += '\n' + open(_D + 'goldfrom.js').read()   # 13.12.: Gold senden: Absender-Leiste "From" (eigene Helden), kein Zurueckspringen
+_js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knight/Elementar-Mage/Gladiator/Sonstiges): Werte; zuletzt
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 12.12.: Objekt-Ziele (Reactor Core, e.objOnly) zaehlen nicht als Gegner fuer alive()/rearmost()/Zufall; Anwaehlen per Klick/Drag bleibt moeglich
 _al = "const alive = () => S.enemies.filter(e => !e.dead);"
@@ -1157,3 +1158,6 @@ assert 'fonts.googleapis' not in s and 'fonts.gstatic' not in s, 'Google-Fonts-V
 # 13.12.: Anomaly/Forge-Oberflaeche (c30/anforge.js): Forge mit offener Kartenwahl laeuft wie Anomaly innen ueber showEventWork
 s = s.replace('</head>', '<style>' + open(_D + 'anforge.css').read() + '</style></head>', 1)
 R("if(ev.type === 'anomaly' && ev.entered) return showEventWork(ev);", "if((ev.type === 'anomaly' && ev.entered) || (typeof anfForgeOn === 'function' && anfForgeOn(ev))) return showEventWork(ev);")
+# 14.12.: Black Market: alle Preise nochmal -50 % (25 % des Listenpreises, Foil doppelt)
+R("price:Math.round(PRICES[CARDS[k].rarity] * 0.5) * (i === fi ? 2 : 1)", "price:Math.max(1, Math.round(PRICES[CARDS[k].rarity] * 0.25)) * (i === fi ? 2 : 1)")
+R("Choose 1 of 3 cards at 50% off", "Choose 1 of 3 cards at 75% off")

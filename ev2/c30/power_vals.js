@@ -121,7 +121,7 @@ pwDef('retribincarn', 'retInc', {more:['pct', 50, 75], thorn:['buff', 5, 7]},
   {tip:'+{more} Thorns gained, Thorns deal double damage, +{thorn} Thorns at the start of each turn.'});
 pwDef('celestialfort', 'celFort', {block:['block', 10, 15], thorn:['buff', 3, 5]},
   'Whenever you Taunt, ALL heroes gain {block} Block. Whenever you gain Block, gain {thorn} Thorns.', {noPb:1});
-pwDef('gcolosseum', 'colChamp', {block:['block', 10, 15], dmg:['dmg', 10, 15]},
+pwDef('gcolosseum', 'colChamp', {block:['block', 20, 25], dmg:['dmg', 20, 25]},
   'Whenever you kill an enemy: gain {block} Block, your next Attack deals +{dmg} damage.', {noPb:1});
 pwDef('sleepingeyes', 'sleepingeyes', {dream:['debuff', 1, 1], draw:['draw', 1, 1], energy:['energy', 0, 1]},
   'Your attacks give enemies with Dream {dream} more Dream. Every Nightmare draws you {draw} card{S:draw}{?energy: and gives {energy} Energy}.');
@@ -137,7 +137,7 @@ pwDef('avatarguard', 'guardAvatar', {turns:['dur', 1, 2], more:['pct', 50, 75], 
   'Taunts last {turns} turn{S:turns} longer. Gain {more} more Block. Whenever an ally takes damage, gain {thorn} Thorns. When hit, heal {heal} HP.');
 pwDef('unbreakfaith', 'unbreak', {block:['block', 15, 20], thorn:['buff', 10, 15]},
   'Whenever you fall below {#50}% HP (once per turn): gain {block} Block and {thorn} Thorns.', {noPb:1});
-pwDef('gking', 'kingArena', {dmg:['dmg', 2, 3], block:['block', 3, 5], energy:['energy', 1, 2]},
+pwDef('gking', 'kingArena', {dmg:['dmg', 3, 4], block:['block', 4, 6], energy:['energy', 1, 2]},
   'Gaining Block gives your next Attack +{dmg} damage. Dealing Attack damage gives {block} Block. Kills give {energy} Energy.', {noPb:1});
 pwDef('gmaster', 'moc', {every:['fix', 3, 2], dmg:['dmg', 10, 10]},
   'Every {~every} Attack you play gains Crit and +{dmg} damage.', {words:{every:{3:'third', 2:'second'}}});
@@ -308,7 +308,7 @@ function pwDerHtml(c, f, base){
 delete PW_YEL.c3_todeath; delete PW_YEL.c3_undefeated;
 { const _cdDV = cardDesc; cardDesc = function(c){ let out = _cdDV.apply(this, arguments);
     try { if(c && typeof out === 'string' && (c.key === 'c3_todeath' || c.key === 'c3_undefeated')){ const n = s => (s.buff && s.buff.n) || 0;
-      if(c.key === 'c3_todeath'){ const d = pwDerHtml(c, n, 1), du = pwDerHtml(c, s => n(s) + 1, 2);
+      if(c.key === 'c3_todeath'){ const d = pwDerHtml(c, n, 1), du = pwDerHtml(c, s => n(s) + 3, 4);
         const N = '(?:<b[^>]*>)*[\\d–]+(?:<\\/b>)*';
         out = out.replace(new RegExp('gain ' + N + ' ((?:<span[^>]*>)?Energy(?:<\\/span>)?), draw ' + N + ' cards? and ((?:(?!the enemy).)*?Duel(?:<\\/span>)?(?:<\\/b>)?) ' + N + ' the enemy'), (m, en, dl) => `gain 1 ${en}, draw ${d.h} card${d.v === 1 ? '' : 's'} and ${dl} ${du.h} the enemy`); }
       else { const st = pwDerHtml(c, n, 3), bl = pwDerHtml(c, s => 8 + (n(s) - 3) * 4 + (s.pbb || 0), 8);

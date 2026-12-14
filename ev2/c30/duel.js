@@ -27,7 +27,7 @@ function c3DuelVictory(h, dead){
   if(!td && !ud) return;
   if(!PREVIEW) try { c3VictoryFx(h); } catch(x){}
   if(td){ c3Energy(h, 1); drawCards(h, td);
-    const tg = alive().filter(x => x !== dead).sort((a, b) => b.hp - a.hp)[0]; if(tg) c3DuelSet(h, tg, td + 1); }
+    const tg = alive().filter(x => x !== dead).sort((a, b) => b.hp - a.hp)[0]; if(tg) c3DuelSet(h, tg, td + 3); }
   if(ud){ applyStatus(h, 'strength', ud); gainBlock(h, 8 + (ud - 3) * 4); }
   if(!PREVIEW) updateUnit(h);
 }
@@ -83,15 +83,15 @@ c3Add({
     c3txt:() => ['Each hit on your <b>Duel</b> opponent raises its Duel by 1.']},
   c3_single:{name:'Single Combat', rarity:'rare', cost:2, type:'skill', ax:{c3:'gduel', c3n:4, c3sc:25, needT:1}, up:{ax:{c3n:2, c3sc:10}}, upText:'Duel 6, 35%', c3kw:C3_DUELKW,
     c3txt:(s, x, b) => [`<b>Duel</b> ${C3V(x, b, 'c3n')} an enemy. While this Duel lasts, all other enemies deal ${C3V(x, b, 'c3sc')}% less damage to you.`]},
-  c3_todeath:{name:'To the Death', rarity:'rare', cost:2, type:'buff', buff:{key:'c3todeath', n:1}, up:{buffN:1}, upText:'Draw 2, Duel 3', c3kw:C3_VICKW,
-    buffText:'Victory: gain 1 Energy, draw 1 card and <b>Duel</b> 2 the enemy with the most HP.', buffTextUp:'Victory: gain 1 Energy, draw <b class="up">2</b> cards and <b>Duel</b> <b class="up">3</b> the enemy with the most HP.'},
+  c3_todeath:{name:'To the Death', rarity:'rare', cost:2, type:'buff', buff:{key:'c3todeath', n:1}, up:{buffN:1}, upText:'Draw 2, Duel 5', c3kw:C3_VICKW,
+    buffText:'Victory: gain 1 Energy, draw 1 card and <b>Duel</b> 4 the enemy with the most HP.', buffTextUp:'Victory: gain 1 Energy, draw <b class="up">2</b> cards and <b>Duel</b> <b class="up">5</b> the enemy with the most HP.'},
   c3_coup:{name:'Coup de Grâce', rarity:'epic', cost:3, type:'attack', dmg:22, ax:{c3duel3:1}, up:{dmg:6}, upText:'28 damage', c3kw:C3_DUELKW,
     c3txt:() => ['Against your <b>Duel</b> opponent, your Duel bonus counts triple.']},
-  c3_thumbs:{name:'Thumbs Down', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{c3:'gthumbs', c3n:25, c3m:40, c3g:15}, up:{ax:{c3n:10, c3m:15}}, upText:'Below 35%, 55 damage', c3kw:C3_DUELKW,
+  c3_thumbs:{name:'Thumbs Down', rarity:'epic', cost:1, type:'skill', exhaust:true, ax:{c3:'gthumbs', c3n:25, c3m:40, c3g:15}, up:{ax:{c3n:10, c3m:15}}, upText:'Below 35%, 55 damage', c3kw:C3_DUELKW,
     c3txt:(s, x, b) => [`If your <b>Duel</b> opponent is below ${C3V(x, b, 'c3n')}% HP: kill it (bosses take ${C3V(x, b, 'c3m')} damage instead) and gain ${C3V(x, b, 'c3g')} Gold.`]},
   c3_undefeated:{name:'Undefeated', rarity:'legendary', cost:4, type:'buff', buff:{key:'c3undef', n:3}, up:{buffN:1}, upText:'+4 damage, 12 Block', c3kw:C3_VICKW,
     buffText:'Victory: your Attacks deal +3 damage for the rest of the fight (Strength) and you gain 8 Block.', buffTextUp:'Victory: your Attacks deal <b class="up">+4</b> damage for the rest of the fight (Strength) and you gain <b class="up">12</b> Block.'},
-  c3_sudden:{name:'Sudden Death', rarity:'legendary', cost:3, type:'skill', exhaust:true, ax:{c3:'gduel', c3n:5, c3sd:1, needT:1}, up:{ax:{c3n:3}}, upText:'Duel 8', c3kw:C3_DUELKW,
+  c3_sudden:{name:'Sudden Death', rarity:'legendary', cost:3, type:'skill', exhaust:true, ax:{c3:'gduel', c3n:10, c3sd:1, needT:1}, up:{ax:{c3n:3}}, upText:'Duel 13', c3kw:C3_DUELKW,
     c3txt:(s, x, b) => [`<b>Duel</b> ${C3V(x, b, 'c3n')} an enemy. Your Attacks against it gain Crit. Its attacks deal 25% more damage to you.`]},
 }, 'knight', 'gladiator');
 { const _cdD = cardDesc; cardDesc = function(c){ let out = _cdD.apply(this, arguments); try { if(c && c.key === 'c3_thumbs') out = out.replace('<span class="tgt">Self only</span>', '<span class="tgt">Duel opponent</span>'); } catch(x){} return out; }; }   // Thumbs Down zielt automatisch auf den Duellgegner
@@ -115,7 +115,7 @@ SVG.c3undefIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M20 
 Object.assign(STATUS, {
   c3duel:{icon:'c3duelIcon', tip:(n, u) => { const D = u && u.c3duel || {}, g = S.heroes[D.by], nm = g ? (typeof heroLabel === 'function' ? heroLabel(g.id) : g.name) : 'the Gladiator';
     return `Duel ${n}: attacks ${nm} with every single-target attack, wherever ${nm} stands. ${nm.replace(/^the /, 'The ')}'s Attacks deal +${n} damage per hit against it.` + (D.sc ? ` Other enemies deal ${Math.round(D.sc * 100)}% less damage to ${nm}.` : '') + (D.sd ? ` Sudden Death: ${nm.replace(/^the /, 'The ')}'s Attacks against it Crit, its attacks deal 25% more damage to ${nm}.` : '') + ' Lasts until it dies.'; }},
-  c3todeath:{icon:'c3victoryIcon', tip:n => `To the Death (buff): Victory – gain 1 Energy, draw ${n} card${n > 1 ? 's' : ''} and Duel ${n + 1} the enemy with the most HP.`},
+  c3todeath:{icon:'c3victoryIcon', tip:n => `To the Death (buff): Victory – gain 1 Energy, draw ${n} card${n > 1 ? 's' : ''} and Duel ${n + 3} the enemy with the most HP.`},
   c3undef:{icon:'c3undefIcon', tip:n => `Undefeated (buff): Victory – gain ${n} Strength and ${8 + (n - 3) * 4} Block.`},
 });
 Object.assign(STATUS_LABEL, {c3duel:'Duel', c3todeath:'To the Death', c3undef:'Undefeated'});

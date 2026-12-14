@@ -73,8 +73,8 @@ C.sfg_hired = {name:'Hired Muscle', rarity:'rare', cost:1, type:'skill', allyTar
   c3txt:(s, x, b) => [`Pay <b${x.sfPay < b('sfPay') ? ' class="up"' : ''}>${x.sfPay}</b> Gold.`, `The target's next Attack is played twice.`]};
 C.sfg_take = {name:'On the Take', rarity:'rare', cost:2, type:'buff', ax:{c3:'sftake', sfTakeN:2}, up:{cost:-1}, upText:'Costs 1', c3kw:[BR],
   c3txt:(s, x, b) => [PW(`${BR} enemies take +${V(x, b, 'sfTakeN')} damage per hit.`)]};
-C.sfg_price = {name:'Everyone Has a Price', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{c3:'sfprice', needT:1, sfPay:10, sfBrB:2}, up:{cost:-1}, upText:'Costs 1', c3kw:[BR],
-  c3txt:(s, x, b) => [`Pay <b${x.sfPay < b('sfPay') ? ' class="up"' : ''}>${x.sfPay}</b> Gold.`, 'The target skips the next turn.', `Bosses: ${x.sfBrB} ${BR} instead.`]};
+C.sfg_price = {name:'Everyone Has a Price', rarity:'epic', cost:2, type:'skill', exhaust:true, ax:{c3:'sfprice', needT:1, sfPay:10}, up:{cost:-1}, upText:'Costs 1', c3kw:[],
+  c3txt:(s, x, b) => [`Pay <b${x.sfPay < b('sfPay') ? ' class="up"' : ''}>${x.sfPay}</b> Gold.`, 'The target skips the next turn.']};
 C.sfg_rain = {name:'Make It Rain', rarity:'epic', cost:2, type:'attack', aoe:true, dmg:5, hits:3, ax:{c3:'sfrain', sfPay:20}, up:{dmg:1}, upText:'+1 damage per hit',
   c3fix:(s, x, L) => { L.unshift(`Pay ${x.sfPay} Gold.`); const i = L.findIndex(t => /Area Attack/.test(t)); if(i > 0){ const [a] = L.splice(i, 1); L.unshift(a); } }};
 C.sfg_payroll = {name:'Payroll', rarity:'epic', cost:2, type:'buff', ax:{c3:'sfpayroll', sfN:1}, up:{cost:-1}, upText:'Costs 1', c3kw:[BR],
@@ -118,7 +118,7 @@ C3H.sfhired = {need:(h, s) => sfNeed(h, s.ax.sfPay), pre0:(h, c, s) => { sfSpend
 C3H.sftake = {post:async (h, c, s) => { buffApply(h, 'sfTake', s.ax.sfTakeN); }};
 C3H.sfprice = {need:(h, s) => sfNeed(h, s.ax.sfPay), pre0:(h, c, s) => { sfSpend(h, s.ax.sfPay); },
   post:async (h, c, s, d, K) => { const t = K.c3t; if(!t || t.hero || t.dead) return;
-    if(t.boss) applyStatus(t, 'sfBribed', s.ax.sfBrB); else mindStunEnemy(t); }};
+    mindStunEnemy(t); }};
 C3H.sfrain = {need:(h, s) => sfNeed(h, s.ax.sfPay), pre0:(h, c, s) => { sfSpend(h, s.ax.sfPay); }};
 C3H.sfpayroll = {post:async (h, c, s) => { buffApply(h, 'sfPayroll', s.ax.sfN); }};
 C3H.sfkingpin = {post:async (h, c, s) => { buffApply(h, 'sfKingpin', 1); }};

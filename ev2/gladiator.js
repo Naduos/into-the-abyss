@@ -34,7 +34,7 @@ krAdd({
   gendurance:    {name:"Gladiator's Endurance", rarity:'rare', cost:2, type:'buff', buff:{key:'glEndure', n:3}, buffText:'Whenever you take damage while you have Block, gain 3 Block at the start of your next turn.', up:{buffN:2}, upText:'5 Block'},
   gcrushcounter: {name:'Crushing Counter',    rarity:'rare', cost:3, type:'attack', dmg:15, kx:{blockAddPct:50}, up:{dmg:5, kx:{blockAddPct:25}}, upText:'20, 75%', artFrom:'crush'},
   gadapt:        {name:'Battle Adaptation',   rarity:'rare', cost:2, type:'skill', kx:{adapt:1}, up:{kx:{adapt:1}}, upText:'+9 or 26 Block', artFrom:'netandtrident'},
-  gshieldexpl:   {name:'Shield Explosion',    rarity:'rare', cost:3, type:'attack', kx:{blockDmgPct:100, eatBlock:1}, up:{kx:{blockDmgPct:25}}, upText:'125%'},
+  gshieldexpl:   {name:'Shield Explosion',    rarity:'rare', cost:3, type:'attack', kx:{blockDmgPct:125, eatBlock:1}, up:{kx:{blockDmgPct:25}}, upText:'150%'},
   // Epic
   gcolosseum:    {name:'Colosseum Champion',  rarity:'epic', cost:3, type:'buff', buff:{key:'colChamp', n:1}, buffText:'Whenever you kill an enemy: gain 10 Block, your next Attack deals +10 damage.', buffTextUp:'Whenever you kill an enemy: gain <b class="up">15</b> Block, your next Attack deals <b class="up">+15</b> damage.', up:{buffN:1}, upText:'15 Block, +15', artFrom:'emperorfavor'},
   gendlessduel:  {name:'Endless Duel',        rarity:'epic', cost:3, type:'attack', dmg:12, hits:3, kx:{hasBlockAdd:3}, up:{dmg:4, kx:{hasBlockAdd:1}}, upText:'16 per hit, +4', artFrom:'whirlwind'},
@@ -50,7 +50,7 @@ krAdd({
   gshowdown:     {name:'Final Showdown',      rarity:'legendary', cost:4, type:'attack', dmg:40, kx:{critIfBlock:15, lo50Pct:50}, up:{dmg:10, kx:{lo50Pct:25}}, upText:'50, +75%', artFrom:'strike'},
   gpeople:       {name:"The People's Champion", rarity:'legendary', cost:4, type:'block', block:35, selfOnly:true, kx:{nextDmg:10, nextUses:3, nextKillDraw:2}, up:{block:10, kx:{nextDmg:4}}, upText:'45 Block, +14'},
   gaegiscata:    {name:'Aegis Cataclysm',     rarity:'legendary', cost:3, type:'attack', aoe:true, kx:{blockDmgPct:125, eatBlock:1}, up:{kx:{blockDmgPct:50}}, upText:'175%'},
-  gtitanstrike:  {name:"Titan's Shieldstrike",rarity:'legendary', cost:3, type:'attack', atk:'front', kx:{blockDmgPct:175}, up:{kx:{blockDmgPct:50}}, upText:'225%'},
+  gtitanstrike:  {name:"Titan's Shieldstrike",rarity:'legendary', cost:2, type:'attack', atk:'front', kx:{blockDmgPct:175}, up:{kx:{blockDmgPct:50}}, upText:'225%'},
 }, 'gladiator');
 SPECS.knight.find(x => x.id === 'gladiator').starter = ['gcounterattack','gcounterattack','gcounterattack','gshieldup','gshieldup','gshieldup','gquickjab','gdefstance','gshieldbash','gcrowdfav'];
 SPECS.knight.find(x => x.id === 'gladiator').desc = 'A balanced arena fighter: he stacks Block and turns it into damage – counters, Shieldstrikes and Crits when his guard is up.';

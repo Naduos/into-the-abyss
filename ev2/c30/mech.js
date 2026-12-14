@@ -375,7 +375,7 @@ const C3_FOILCOST = new Set(['sgStagePres']);                          // keine 
       else if(s.ax.c3blk) s.ax = {...s.ax, c3n:u ? 5 : 4, c3blk:u ? 13 : 10};
       else s.ax = {...s.ax, c3n:u ? 9 : 7, c3sc:u ? 50 : 40};
       return r; }
-    if(s.ax && s.ax.c3sd){ const r = _af.call(this, s, d); s.ax = {...s.ax, c3n:s.ax.c3n >= 8 ? 12 : 7}; return r; }   // Sudden Death: Foil = mehr Duel (7, mit Upgrade 12)
+    if(s.ax && s.ax.c3sd){ const r = _af.call(this, s, d); s.ax = {...s.ax, c3n:s.ax.c3n >= 13 ? 17 : 12}; return r; }   // Sudden Death: Foil = mehr Duel (12, mit Upgrade 17)
     if(k && C3_FOILFX[k]){ const b0 = s.buff; const r = _af.call(this, s, d); s.buff = {...b0, fx:1}; return r; }
     if(k && C3_FOILCOST.has(k)){ const b0 = s.buff; delete s.buff; const r = _af.call(this, s, d); s.buff = b0; return r; }
     if(s.ax && s.ax.sgHeal > 0){ const c0 = s.cost, r = _af.call(this, s, d);                 // Melody-Heilkarten: Foil = +50 % Heilung statt 0 Cheer
