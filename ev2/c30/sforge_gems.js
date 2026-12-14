@@ -58,7 +58,7 @@ const isCnd = l => /^<span class="cnd/.test(l);
    Protection: Karten ohne sofortigen Block bekommen den Wert als vorbereiteten Block (stats: s.block -> s.ax.sfGb; sfGemOps/sfGemLines).
    Value (damage): +t Block auf JEDEN vorbereiteten Block-Wert (zusaetzlich zum sofortigen Wert, den die Engine erhoeht).
    Gesperrt auf Karten ohne sofortigen Block: Radius und Bulwark (kein sofortiger Block, den sie verbreiten oder halten koennten). */
-const prepBlock = k => { const d = CARDS[k]; return !!(d && d.sf && !d.sf.r.basic && /Block/.test(JSON.stringify(d.sf.r.lines))); };
+const prepBlock = k => { const d = CARDS[k]; return !!(d && d.sf && !d.sf.r.basic && d.type !== 'buff' && d.sf.K.pk && /Block/.test(JSON.stringify(d.sf.r.lines))); };
 const pureP = k => { const d = CARDS[k]; return !!(d && d.sf && !d.sf.r.basic && !(d.block > 0)); };
 const gemSum = (c, k) => gemsOf(c, k).reduce((a, g) => a + g.tier * (g.fleeting ? FLEET_MULT : 1), 0);
 { const _st2 = stats; stats = function(c){ const s = _st2.apply(this, arguments);
@@ -69,6 +69,7 @@ const gemSum = (c, k) => gemsOf(c, k).reduce((a, g) => a + g.tier * (g.fleeting 
 { const _c0 = canSocket0; canSocket0 = function(c, g){
     const r = _c0.apply(this, arguments);
     if(c && g && !g.rune && c.key && CARDS[c.key] && CARDS[c.key].sf && !CARDS[c.key].sf.r.basic){
+      if(CARDS[c.key].type === 'buff' && (g.type === 'damage' || g.type === 'protection') && !r) return 'No Block on this card';   // Powers haben keinen Wert
       if(g.type === 'damage' && prepBlock(c.key) && r && /^(No .* on this card|No values.*|Attacks only|Needs .*)$/.test(r) && !/tier/.test(r)) return '';
       if(r === '' && (g.type === 'radius' || g.type === 'bulwarkgem') && pureP(c.key)) return 'No immediate Block on this card';
     }
