@@ -50,7 +50,7 @@ STATUS_KEYS = [('weak', 'Weak'), ('weakAll', 'Weak (all)'), ('vuln', 'Vulnerable
 
 EXTRACT_JS = r"""
 ([hid, spid, general]) => {
-  const h = S.heroes[hid]; const out = [];
+  const h = S.heroes[hid]; const out = []; const _cxR = _cxN();
   const keys = Object.keys(CARDS).filter(k => { const d = CARDS[k];
     return d.char === hid && !d.custom && !d.crafted && !d.token && !d.noPool && k !== 'om_mirrorstrike' && !d.unplayable && d.type !== 'curse' && d.rarity
       && (d.spec ? d.spec === spid : general); });
@@ -65,13 +65,13 @@ EXTRACT_JS = r"""
     }
     out.push(rec);
   }
-  h.hand.length = 0;
+  h.hand.length = 0; _cxR();
   return out;
 }
 """
 INFO_JS = r"""
 ([hid, spid]) => {
-  const sp = SPECS[hid].find(x => x.id === spid); const h = S.heroes[hid];
+  const sp = SPECS[hid].find(x => x.id === spid); const h = S.heroes[hid]; const _cxR = _cxN();
   const starter = []; const idx = {};
   for(const k of sp.starter){
     if(idx[k] === undefined){ idx[k] = starter.length; starter.push({key:k, n:0}); } starter[idx[k]].n++; }
@@ -79,7 +79,7 @@ INFO_JS = r"""
     const c = newCard(e.key); c.gems = []; h.hand.push(c);
     try { const s = stats(c); e.name = cardName(c); e.cost = s.cost; e.html = cardDesc(c); e.type = CARDS[e.key].type; } catch(x){ e.err = String(x); }
   }
-  h.hand.length = 0;
+  h.hand.length = 0; _cxR();
   const art = (typeof SPEC_ART_BASE !== 'undefined' ? SPEC_ART_BASE : SPEC_ART)[spid === 'acolyte' ? 'acolyte_0' : spid] || SVG[HEROES[hid].key];
   return {passiveName: sp.passiveName || '', passive: sp.passive || '', starter,
           icon: svgUid(passiveIconOf(sp)), avatar: svgUid(art)};
@@ -95,14 +95,14 @@ SVG_JS = r"""
 """
 IMG_JS = r"""
 ([items]) => {
-  document.querySelectorAll('#cxq').forEach(x=>x.remove());
+  document.querySelectorAll('#cxq').forEach(x=>x.remove()); const _cxR = _cxN();
   const o=document.createElement('div'); o.id='cxq'; o.style.cssText='position:fixed;left:0;top:0;z-index:999999;background:#14121c;padding:10px;display:flex;flex-direction:column;gap:10px;width:max-content';
   const h = S.heroes[Object.keys(S.heroes)[0]];
   for(const k of items){ const r=document.createElement('div'); r.style.cssText='display:flex;gap:10px';
     for(const v of [{},{upgraded:true},{foil:true},{foil:true,upgraded:true}]){ const c={...newCard(k),...v}; c.gems=[]; h.hand.push(c);
       const w=document.createElement('div'); w.className='cxc'; w.dataset.k=k; w.dataset.v=((v.foil?'F':'')+(v.upgraded?'U':''))||'N'; w.style.cssText='display:inline-block';
       const el=makeCard(c); el.style.position='relative'; el.style.margin='0'; el.style.transform='none'; el.style.left=el.style.top='auto'; w.append(el); r.append(w);} o.append(r);}
-  document.body.append(o); return true; }
+  _cxR(); document.body.append(o); return true; }
 """
 
 
@@ -154,6 +154,10 @@ async def read_game(game, out, want_images):
         await pg.route('**/unpkg.com/**', lambda r: r.abort())
         await pg.goto('file://' + game); await pg.wait_for_timeout(1500)
         await pg.evaluate('OPT.speed=5')
+        await pg.evaluate("""window._cxN = () => { const bak = []; for(const hh of Object.values(S.heroes)){
+            bak.push([hh, hh.servants, hh.status && hh.status.depth]);
+            if(hh.servants) hh.servants = []; if(hh.status && hh.status.depth) hh.status.depth = 0; }
+          return () => { for(const [hh, sv, dp] of bak){ if(sv) hh.servants = sv; if(dp) hh.status.depth = dp; } }; }""")  # Diener/Depth neutral
         specs = await pg.evaluate("CLASS_ORDER.flatMap(h=>SPECS[h].filter(s=>!s.locked).map(s=>[h,s.id,s.name]))")
         done = set()
         for hid, sid, name in specs:
@@ -309,12 +313,22 @@ def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box):
         ws.row_dimensions[r].height = max(18, est_lines(e['text'], sum(widths[4:W])) * 13 + 6)
         r += 1
     if with_img:
-        x = 6; hmax = 0; any_ = False
+        # Jedes Bild ohne Versatz an den Anfang einer eigenen Spalte: Google Sheets kappt Versaetze
+        # beim Import auf die Zellbreite, dann rutschen Bilder uebereinander. Spaltenbreiten vorsichtig
+        # (eher zu klein) schaetzen, damit nie zwei Bilder in denselben Bereich fallen.
+        lefts = [0]
+        for w in widths: lefts.append(lefts[-1] + w * 6.5)
+        cur = 0; ci = 0; hmax = 0; any_ = False
         for e in b['starter']:
             jp = f"{jpgdir}/{e['key']}_N.jpg"
             if os.path.exists(jp):
                 with Image.open(jp) as im: iw, ih = im.size
-                place(jp, x, r, iw, ih); x += iw + 6; hmax = max(hmax, ih); any_ = True
+                while ci < len(widths) - 1 and lefts[ci] < cur: ci += 1
+                xi = XImage(jp); xi.width, xi.height = iw, ih
+                xi.anchor = OneCellAnchor(_from=AnchorMarker(col=ci, colOff=0, row=r - 1, rowOff=2 * 9525),
+                                          ext=XDRPositiveSize2D(iw * 9525, ih * 9525))
+                ws.add_image(xi)
+                cur = lefts[ci] + iw + 6; ci += 1; hmax = max(hmax, ih); any_ = True
         if any_: ws.row_dimensions[r].height = hmax * 0.75 + 6; r += 1
     return r + 1
 
