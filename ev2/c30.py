@@ -152,6 +152,7 @@ _js += '\n' + open(_D + 'goldfrom.js').read()   # 13.12.: Gold senden: Absender-
 _js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knight/Elementar-Mage/Gladiator/Sonstiges): Werte; zuletzt
 _js += '\n' + open(_D + 'bal1214_d.js').read()   # 14.12.: Balance-Nachtrag (Step Into the Light, Warm-Up/Encore, Arcane Focus, Eldritch Restraint, Everyone Has a Price, Anchor of Will)
 _js += '\n' + open(_D + 'sforge2.js').read()   # 14.12.: Soulforger Rework V2 Phase 1 (Threat-Snapshot, Prepare, Anticipation, Temper, Tailored Gifts, Passiv Soulforge)
+_js += '\n' + open(_D + 'sforge_cards_data.js').read() + '\n' + open(_D + 'sforge_cards_art.js').read() + '\n' + open(_D + 'sforge_cards.js').read()   # 14.12.: Soulforger Phase 2: Kartenpool (6 Soulbinder-Basis + 49 Soulforger), generiert aus kern.json
 _js += '\n' + open(_D + 'sforge_ach.js').read()   # 14.12.: Soulforger-Achievements Foresight + Smith's Gift (Regel 21)
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 12.12.: Objekt-Ziele (Reactor Core, e.objOnly) zaehlen nicht als Gegner fuer alive()/rearmost()/Zufall; Anwaehlen per Klick/Drag bleibt moeglich

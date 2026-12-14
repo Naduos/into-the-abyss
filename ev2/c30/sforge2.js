@@ -100,6 +100,7 @@ function sfSnapTake(){
     const t = sfThreatCalc(h), mx = h.maxHp || 1;
     o.h[h.id] = {dmg:t.dmg, hits:t.hits, attacks:t.attacks, maxHit:t.maxHit, deb:!!t.deb, hp:h.hp, maxHp:h.maxHp, pct:Math.round(t.dmg * 1000 / mx) / 10, inDanger:t.dmg > 0 && t.dmg * 100 >= SF_DANGER_PCT * mx};
   }
+  let top = null; for(const id in o.h){ const x = o.h[id]; if(x.dmg > 0 && (!top || x.dmg > top.dmg)) top = x; } if(top) top.top = true;   // hoechster Incoming Damage (bei Gleichstand der erste)
   S.sfSnap = o; return o;
 }
 function sfThreat(id){ const o = S.sfSnap; return o && o.round === S.round && o.h[id] ? o.h[id] : null; }
@@ -118,6 +119,7 @@ function sfCond(str, m){
     t = t.trim(); if(!t) continue;
     if(t === 'inDanger') { if(!m.inDanger) return false; continue; }
     if(t === '!inDanger') { if(m.inDanger) return false; continue; }
+    if(t === 'topDmg') { if(!m.top) return false; continue; }
     if(t === 'debuffIncoming') { if(!m.deb) return false; continue; }
     if(t === '!debuffIncoming') { if(m.deb) return false; continue; }
     const r = /^([A-Za-z]+)\s*(>=|<=|==|!=|<|>)\s*([A-Za-z0-9.]+)$/.exec(t); if(!r){ try { console.warn('sfCond?', t); } catch(e){} return false; }
@@ -138,7 +140,7 @@ function sfCondText(str){
 }
 
 /* ---------- Prepare: Eintraege, Abwicklung ---------- */
-const SF_NUM = ['block', 'thorns', 'empower', 'energy', 'dr', 'heal'];
+const SF_NUM = ['block', 'thorns', 'empower', 'energy', 'dr', 'heal', 'ward', 'weakAtk', 'survive', 'titan'];   // Phase 2: ward = Warding-Status, weakAtk = Weak auf Angreifer, survive/titan = Schutz-Ausloeser
 const SF_TEMPER_KEYS = ['block', 'thorns', 'empower', 'heal'];        // Temper wirkt nicht auf Energie, Dauer, Prozente (dr), Schwellen
 const sfClone = o => JSON.parse(JSON.stringify(o));
 function sfPrepare(heroId, pkg, opts){
@@ -147,10 +149,12 @@ function sfPrepare(heroId, pkg, opts){
   opts = opts || {};
   const e = {id:(S.sfSeq = (S.sfSeq || 0) + 1), due:opts.due != null ? opts.due : (S.round || 0) + 1, by:opts.by || null, pkg:sfClone(pkg), tempered:!!pkg.tempered};
   (h.sfPrep = h.sfPrep || []).push(e);
+  if(opts.by && S.heroes[opts.by]){ const b = S.heroes[opts.by]; if(b.sfMadeR !== S.round){ b.sfMadeR = S.round; b.sfMade = []; } b.sfMade.push({hid:heroId, id:e.id}); if(sfHasGift(pkg)) b.sfGiftRound = S.round; }
   sfSync(h);
   try { sfPrepFx(h); } catch(x){}
   return e;
 }
+const sfHasGift = p => !!(p && (p.gift || (p.tiers || []).some(t => sfHasGift(t.pkg))));
 const sfTemperHero = (heroId, opts) => sfPrepare(heroId, {tempered:true}, opts);
 function sfSync(h){
   const n = (h.sfPrep || []).length;
@@ -167,25 +171,33 @@ function sfAdd(acc, p){ for(const k of SF_NUM) if(p[k] > 0) acc[k] = (acc[k] || 
     for(const kind of p.gift === 'both' ? ['off', 'def'] : [p.gift]) for(let i = 0; i < n; i++) acc.gifts.push({kind, v}); } }
 function sfFlat(pkg, m, acc){                                            // Paket + zutreffende Stufen in acc summieren
   const own = {gifts:[]}; sfAdd(own, pkg);
+  if(pkg.scale && m){ const q = pkg.scale, v = Math.min(q.max || 1e9, (m[q.m] || 0) * q.thorns); if(v > 0) own.thorns = (own.thorns || 0) + v; }   // z. B. 2 Thorns je Angriff, max 8
   let hit = (pkg.tiers || []).filter(t => sfCond(t.cond, m));
   if(pkg.first) hit = hit.slice(0, 1);
   for(const t of hit){
+    if(t.top) own.top = true;                                              // hoechste Schwelle erreicht (Master of Contingencies)
     if(t.replace){ for(const k of SF_NUM) delete own[k]; own.gifts = []; }
     sfFlat(t.pkg || {}, m, own);
   }
   for(const k of SF_NUM) if(own[k] > 0) acc[k] = (acc[k] || 0) + own[k];
-  acc.gifts.push(...own.gifts);
+  acc.gifts.push(...own.gifts); if(own.top) acc.top = true;
   return acc;
 }
 const sfUp = n => Math.ceil(n * SF_TEMPER - 1e-9);
 /* Abwicklung einer Runde fuer einen Helden: gibt die Summe zurueck (fuer Tests) */
 function sfResolveHero(h){
+  delete h.status.sfTitan; delete h.status.sfSurvive; h.sfTitan = null; h.sfSurv = 0;   // Schutz-Ausloeser der Vorrunde enden
   const due = (h.sfPrep || []).filter(e => e.due <= S.round), rest = (h.sfPrep || []).filter(e => e.due > S.round);
   h.sfPrep = rest; sfSync(h);
   if(!due.length) return null;
   const m = sfThreat(h.id) || {dmg:0, hits:0, attacks:0, maxHit:0, deb:false, hp:h.hp, maxHp:h.maxHp, pct:0, inDanger:false};
   const acc = {gifts:[]}; let temper = false;
-  for(const e of due){ sfFlat(e.pkg, m, acc); if(e.tempered || e.pkg.tempered) temper = true; }
+  const mocF = typeof sfMocF === 'function' ? sfMocF() : 0;
+  for(const e of due){ const one = {gifts:[]}; sfFlat(e.pkg, m, one); if(e.tempered || e.pkg.tempered) temper = true;
+    if(e.giftT) for(const g of one.gifts) g.v = 'T';
+    if(one.top && mocF > 0) for(const k of ['block', 'thorns', 'empower', 'ward', 'weakAtk']) if(one[k] > 0) one[k] += Math.ceil(one[k] * mocF - 1e-9);   // Master of Contingencies: ganzer Effekt noch einmal (F: x1,5)
+    for(const k of SF_NUM) if(one[k] > 0) acc[k] = (acc[k] || 0) + one[k]; acc.gifts.push(...one.gifts); }
+  if(acc.energy > 2) acc.energy = 2;                                      // Deckel: max. +2 vorbereitete Energie pro Held und Zielrunde
   if(temper){ for(const k of SF_TEMPER_KEYS) if(acc[k] > 0) acc[k] = sfUp(acc[k]); for(const g of acc.gifts) g.v = 'T'; }
   acc.temper = temper;
   const pa = S.actor; S.actor = (due.find(e => e.by && S.heroes[e.by] && !S.heroes[e.by].dead) ? S.heroes[due.find(e => e.by && S.heroes[e.by] && !S.heroes[e.by].dead).by] : null) || pa;
@@ -197,6 +209,11 @@ function sfResolveHero(h){
     if(acc.energy > 0) c3Energy(h, acc.energy);
     if(acc.dr > 0) plDr(h, Math.min(75, acc.dr));
     if(acc.heal > 0) heal(h, acc.heal);
+    if(acc.ward > 0){ h.status.gmWard = (h.status.gmWard || 0) + acc.ward; }
+    if(acc.survive > 0){ h.sfSurv = S.round; h.status.sfSurvive = 1; }
+    if(acc.titan > 0){ h.sfTitan = {pct:Math.min(100, acc.titan), round:S.round}; h.status.sfTitan = Math.min(100, acc.titan); }
+    if(acc.weakAtk > 0) for(const e of alive()){ if(!sfEnemyActive(e)) continue; let tg = []; try { tg = atkTargets(e, e.intent); } catch(x){} if(e.intent.dmg && tg.some(x => x[0] === h && x[1] > 0)) applyStatus(e, 'weak', acc.weakAtk); }
+    if(acc.block > 0 && typeof sfSpiteN === 'function'){ const n = sfSpiteN(); if(n > 0) applyStatus(h, 'thorns', n); }   // Spiteforged
   } finally { S.actor = pa; }
   if(acc.gifts.length) (h.sfGiftQ = h.sfGiftQ || []).push(...acc.gifts);
   if(!PREVIEW){ try { updateUnit(h); } catch(e){} }
@@ -219,9 +236,10 @@ function sfPassive(){
   const sf = heroList().filter(x => x.spec === SF_SPEC && !x.dead); if(!sf.length) return;
   for(const s of sf){
     const t = sfPassiveTarget(); if(!t) continue;
-    const m = sfThreat(t.id), n = SF_PASSIVE_BLOCK + (m && m.inDanger ? SF_PASSIVE_DANGER : 0);
+    const m = sfThreat(t.id), n = SF_PASSIVE_BLOCK + (m && m.inDanger ? SF_PASSIVE_DANGER : 0) + (typeof sfPassiveExtra === 'function' ? sfPassiveExtra(s) : 0);
     const pa = S.actor; S.actor = s;
     try { gainBlock(t, n, false); } finally { S.actor = pa; }
+    if(typeof sfPassivePost === 'function') sfPassivePost(s, t, m);
     if(!PREVIEW){ try { sfSoulFx(s, t); } catch(e){} }
   }
 }
@@ -242,6 +260,7 @@ function sfDeliverGift(heroId, kind, v){
   const toHand = (h.hand || []).length < MAX_HAND;
   if(toHand) h.hand.push(c); else h.discard.push(c);
   c.sfFull = !toHand;
+  if(typeof sfAttune === 'function') sfAttune(h);
   return c;
 }
 const sfGiftVarOf = c => c && c.sfGift ? (c.sfv || (c.tempered ? 'T' : c.foil ? (c.upgraded ? 'FU' : 'F') : c.upgraded ? 'U' : 'N')) : null;
@@ -290,7 +309,7 @@ function sfGiftFx(h){ try { retrigger(h.el, 'shield'); AUDIO.sfx('card', 'skill'
 function sfPkgLines(p, m){
   const L = [], q = [];
   if(p.block) q.push(`${p.block} Block`); if(p.thorns) q.push(`${p.thorns} Thorns`); if(p.empower) q.push(`${p.empower} Empower`);
-  if(p.energy) q.push(`${p.energy} Energy`); if(p.dr) q.push(`${p.dr}% damage reduction`); if(p.heal) q.push(`heal ${p.heal} HP`);
+  if(p.energy) q.push(`${p.energy} Energy`); if(p.ward) q.push(`${p.ward} Ward`); if(p.weakAtk) q.push(`${p.weakAtk} Weak on attackers`); if(p.survive) q.push('survive the first lethal hit with 1 HP'); if(p.titan) q.push(`first hit of 20+ deals ${p.titan}% less`); if(p.scale) q.push(`${p.scale.thorns} Thorns per attack (max ${p.scale.max})`); if(p.dr) q.push(`${p.dr}% damage reduction`); if(p.heal) q.push(`heal ${p.heal} HP`);
   if(p.gift) q.push(p.gift === 'both' ? 'both Tailored Gifts' : `${p.giftVar === 'T' ? 'a Tempered ' : p.gift === 'off' ? 'an ' : 'a '}${p.gift === 'off' ? 'Offensive' : 'Defensive'} Tailored Gift`);
   if(q.length) L.push(q.join(', '));
   if(p.tempered && !q.length) L.push('Temper');
