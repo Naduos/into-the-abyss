@@ -18,8 +18,12 @@ Startdeck-Karten als Bilder nebeneinander). "Allgemein"-Blaetter haben keinen Bl
 haben kein Passiv). Der Vergleich meldet Aenderungen an Passivname/-text und Startdeck mit.
 Kopf (Zeilen 1+2) und Spalten ID/Name sind eingefroren (C3), Autofilter nur auf der Kartentabelle.
 
-Ausgeschlossen: Fluch, Token/temporaere Karten, Soulbinder (gesperrt), Karten ohne Pool (noPool),
-vom Soulforger erzeugte Karten. Blattname = Subklassenname wie im Spiel; je Ueberklasse ein Blatt
+Auf dem Soulforger-Blatt steht zwischen Kartentabelle und Passiv-/Startdeck-Block der Abschnitt
+"Tailored Gifts" (Tailored Gifts aller freigeschalteten Subklassen aus SF_GIFTS, gleiche Spalten, Spalte C = "Fuer Subklasse"
+statt Seltenheit, am Ende Spalte "Tempered (+50 %)" mit dem Text der getemperten Normal-Fassung).
+
+Ausgeschlossen: Fluch, Token/temporaere Karten, gesperrte Subklassen (SB_LOCKED: Chainweaver, Runebinder; ihre Blaetter fehlen
+ganz), Karten ohne Pool (noPool), vom Soulforger erzeugte Karten (ausser den Gifts im eigenen Abschnitt). Blattname = Subklassenname wie im Spiel; je Ueberklasse ein Blatt
 "<Ueberklasse> - Allgemein" (mit Gedankenstrich) fuer die allgemeinen Klassenkarten.
 Bilder: nur Fassung 2, JPEG q82, 110 px breit (PNG waere >100 MB). Zwischenstand der Bilder liegt in
 <out>/img (PNG, fortsetzbar) und <out>/img_jpg."""
@@ -69,6 +73,29 @@ EXTRACT_JS = r"""
   return out;
 }
 """
+GIFT_JS = r"""
+([hid]) => {
+  const h = S.heroes[hid]; const out = []; const _cxR = _cxN();
+  const locked = id => typeof SB_LOCKED !== 'undefined' && SB_LOCKED.includes(id);
+  for(const cls of CLASS_ORDER) for(const sp of SPECS[cls]){
+    if(sp.locked || locked(sp.id) || !SF_GIFTS[sp.id]) continue;
+    for(const kind of ['off', 'def']){
+      const k = SF_GIFTS[sp.id][kind]; if(!k || !CARDS[k]) continue;
+      const d = CARDS[k]; const rec = {key:k, char:cls, spec:sp.id, forSpec:sp.name, kind, rarity:d.rarity, type:d.type, v:{}};
+      for(const [vk, v] of [['N',{}],['U',{upgraded:true}],['F',{foil:true}],['FU',{foil:true,upgraded:true}],['T',{tempered:true}]]){
+        const c = {...newCard(k), sfGift:1, ...v}; c.gems = []; h.hand.push(c);
+        let s, html, nm;
+        try { s = stats(c); html = cardDesc(c); nm = cardName(c); } catch(e){ rec.v[vk] = {err:String(e)}; continue; }
+        const num = {}; for(const x in s){ if(typeof s[x] === 'number' && s[x]) num[x] = s[x]; }
+        rec.v[vk] = {name:nm, cost:s.cost, html, num, aoe:!!s.aoe, random:!!s.random};
+      }
+      out.push(rec);
+    }
+  }
+  h.hand.length = 0; _cxR();
+  return out;
+}
+"""
 INFO_JS = r"""
 ([hid, spid]) => {
   const sp = SPECS[hid].find(x => x.id === spid); const h = S.heroes[hid]; const _cxR = _cxN();
@@ -99,7 +126,7 @@ IMG_JS = r"""
   const o=document.createElement('div'); o.id='cxq'; o.style.cssText='position:fixed;left:0;top:0;z-index:999999;background:#14121c;padding:10px;display:flex;flex-direction:column;gap:10px;width:max-content';
   const h = S.heroes[Object.keys(S.heroes)[0]];
   for(const k of items){ const r=document.createElement('div'); r.style.cssText='display:flex;gap:10px';
-    for(const v of [{},{upgraded:true},{foil:true},{foil:true,upgraded:true}]){ const c={...newCard(k),...v}; c.gems=[]; h.hand.push(c);
+    for(const v of [{},{upgraded:true},{foil:true},{foil:true,upgraded:true}]){ const c={...newCard(k),...v}; c.gems=[]; if(CARDS[k].sfGift) c.sfGift=1; h.hand.push(c);
       const w=document.createElement('div'); w.className='cxc'; w.dataset.k=k; w.dataset.v=((v.foil?'F':'')+(v.upgraded?'U':''))||'N'; w.style.cssText='display:inline-block';
       const el=makeCard(c); el.style.position='relative'; el.style.margin='0'; el.style.transform='none'; el.style.left=el.style.top='auto'; w.append(el); r.append(w);} o.append(r);}
   _cxR(); document.body.append(o); return true; }
@@ -158,7 +185,7 @@ async def read_game(game, out, want_images):
             bak.push([hh, hh.servants, hh.status && hh.status.depth]);
             if(hh.servants) hh.servants = []; if(hh.status && hh.status.depth) hh.status.depth = 0; }
           return () => { for(const [hh, sv, dp] of bak){ if(sv) hh.servants = sv; if(dp) hh.status.depth = dp; } }; }""")  # Diener/Depth neutral
-        specs = await pg.evaluate("CLASS_ORDER.flatMap(h=>SPECS[h].filter(s=>!s.locked).map(s=>[h,s.id,s.name]))")
+        specs = await pg.evaluate("CLASS_ORDER.flatMap(h=>SPECS[h].filter(s=>!s.locked && !(typeof SB_LOCKED !== 'undefined' && SB_LOCKED.includes(s.id))).map(s=>[h,s.id,s.name]))")
         done = set()
         for hid, sid, name in specs:
             await start_run(pg, 9, {hid: sid}, [hid])
@@ -169,10 +196,12 @@ async def read_game(game, out, want_images):
             cards = await pg.evaluate(EXTRACT_JS, [hid, sid, gen])
             cname = await pg.evaluate("HEROES['%s'].name" % hid)
             info = await pg.evaluate(INFO_JS, [hid, sid])
-            res.append({'class': hid, 'classname': cname, 'spec': sid, 'specname': name, 'cards': cards, 'info': info})
+            gifts = await pg.evaluate(GIFT_JS, [hid]) if sid == 'soulforger' else []
+            res.append({'class': hid, 'classname': cname, 'spec': sid, 'specname': name, 'cards': cards, 'info': info, 'gifts': gifts})
             print('gelesen', hid, sid, len(cards), flush=True)
             if want_images:
                 await render_images(pg, cards, imgdir)
+                await render_images(pg, [{'key': g['key']} for g in gifts], imgdir)
                 await render_images(pg, [{'key': e['key']} for e in info['starter']], imgdir)
                 await render_svgs(pg, sid, info, imgdir)
         await b.close()
@@ -232,7 +261,15 @@ def normalize(res):
                             'type': TYPE_NAME.get(c['type'], c['type']), 'target': target_of(v['N'], c['type']),
                             'v': {k: values_of(v[k]) for k, _ in VAR}})
             blk = block_of(next(sp['info'] for sp in sps if sp['spec'] == spec)) if spec else None
-            sheets.append({'name': name[:31], 'class': cls, 'classname': sps[0]['classname'], 'spec': spec, 'cards': out, 'block': blk})
+            gl = []
+            for gsp in sps:
+                if gsp['spec'] != spec: continue
+                for g in gsp.get('gifts', []):
+                    v = g['v']
+                    gl.append({'id': g['key'], 'name': v['N']['name'], 'rarity': RAR_NAME[g['rarity']], 'forspec': g['forSpec'],
+                               'type': TYPE_NAME.get(g['type'], g['type']), 'target': target_of(v['N'], g['type']),
+                               'v': {k: values_of(v[k]) for k, _ in VAR}, 'temp': plain(v['T']['html'])})
+            sheets.append({'name': name[:31], 'class': cls, 'classname': sps[0]['classname'], 'spec': spec, 'cards': out, 'block': blk, 'gifts': gl})
     return sheets
 
 
@@ -388,63 +425,82 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None, img_url=None):
             ws.column_dimensions[L(ci)].width = w
         T = 1  # Kartentabelle ganz oben (Kopf Zeile 1+2, eingefroren), Passiv/Startdeck-Block darunter
         sh['first'] = T + 2
-        # Kopf Ebene 1
-        gi = 0
-        i = 1
-        while i <= len(cols):
-            g = cols[i - 1][0]; j = i
-            while j < len(cols) and cols[j][0] == g: j += 1
-            vk = next((k for k, n in VAR if n == g), None)
-            if g == 'Karte' and j >= i + 2:  # Spalten A und B (ID, Name) eingefroren: Zusammenfassung nicht ueber B|C
-                ws.merge_cells(start_row=T, start_column=i, end_row=T, end_column=i + 1)
-                if j > i + 2: ws.merge_cells(start_row=T, start_column=i + 2, end_row=T, end_column=j)
-            else: ws.merge_cells(start_row=T, start_column=i, end_row=T, end_column=j)
-            c = ws.cell(T, i, g); c.font = Font(name=A, bold=True, color='FFFFFF', size=11)
-            c.fill = fill(VAR_HEAD[vk] if vk else '262626'); c.alignment = Alignment(horizontal='center', vertical='center')
-            for cc in range(i, j + 1): ws.cell(T, cc).fill = fill(VAR_HEAD[vk] if vk else '262626')
-            i = j + 1
-        vk_of_col = []
-        for ci, (g, f, lab, w) in enumerate(cols, 1):
-            vk = next((k for k, n in VAR if n == g), None); vk_of_col.append(vk)
-            c = ws.cell(T + 1, ci, lab); c.font = Font(name=A, bold=True, size=10, color='000000')
-            c.fill = fill(VAR_SUB[vk] if vk else 'D9D9D9'); c.border = box
-            c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
-        ws.row_dimensions[T].height = 20; ws.row_dimensions[T + 1].height = 30
-        for ri, card in enumerate(sh['cards'], T + 2):
-            h = 18
+        def table(T, cards, cols, ncols_img=True):
+            """Kopf (Zeilen T, T+1) und Kartenzeilen ab T+2; gibt die letzte beschriebene Zeile zurueck."""
+            # Kopf Ebene 1
+            gi = 0
+            i = 1
+            while i <= len(cols):
+                g = cols[i - 1][0]; j = i
+                while j < len(cols) and cols[j][0] == g: j += 1
+                vk = next((k for k, n in VAR if n == g), None)
+                if g == 'Karte' and j >= i + 2:  # Spalten A und B (ID, Name) eingefroren: Zusammenfassung nicht ueber B|C
+                    ws.merge_cells(start_row=T, start_column=i, end_row=T, end_column=i + 1)
+                    if j > i + 2: ws.merge_cells(start_row=T, start_column=i + 2, end_row=T, end_column=j)
+                else: ws.merge_cells(start_row=T, start_column=i, end_row=T, end_column=j)
+                c = ws.cell(T, i, g); c.font = Font(name=A, bold=True, color='FFFFFF', size=11)
+                c.fill = fill(VAR_HEAD[vk] if vk else '262626'); c.alignment = Alignment(horizontal='center', vertical='center')
+                for cc in range(i, j + 1): ws.cell(T, cc).fill = fill(VAR_HEAD[vk] if vk else '262626')
+                i = j + 1
+            vk_of_col = []
             for ci, (g, f, lab, w) in enumerate(cols, 1):
-                vk = vk_of_col[ci - 1]
-                if f == 'img':
-                    c = ws.cell(ri, ci); c.fill = fill(VAR_BODY[vk]); c.border = box
-                    if img_url and os.path.exists(f"{jpgdir}/{card['id']}_{vk}.jpg"):
-                        c.value = f'=IMAGE("{img_url}/{card["id"]}_{vk}.jpg",1)'; h = max(h, 150 * 0.75 + 4)
-                    continue
-                val = card[f] if vk is None else card['v'][vk][f]
-                c = ws.cell(ri, ci)
-                if isinstance(val, str): c.value = val; c.data_type = 's'
-                else: c.value = val
-                c.border = box
-                c.font = Font(name=A, size=10, color='808080' if f == 'id' else '000000', bold=(f == 'name'))
-                if f == 'id': c.font = Font(name=A, size=8, color='808080')
-                horiz = 'left' if f in ('text', 'name', 'status', 'id', 'target') else 'center'
-                c.alignment = Alignment(horizontal=horiz, vertical='top' if f == 'text' else 'center', wrap_text=True)
-                if vk: c.fill = fill(VAR_BODY[vk])
-                elif f in ('name', 'rarity'): c.fill = fill(RAR_FILL[card['rarity'].lower()])
-                if f == 'text': h = max(h, est_lines(val, w) * 13 + 6)
-                if f == 'status': h = max(h, est_lines(val, w) * 13 + 6)
-            if with_img and not img_url:
-                for vk, _ in VAR:
-                    ci = next(i for i, (g, f, lab, w) in enumerate(cols, 1) if f == 'img' and g == dict(VAR)[vk])
-                    jp = f"{jpgdir}/{card['id']}_{vk}.jpg"
-                    if os.path.exists(jp):
-                        with Image.open(jp) as im: iw, ih = im.size
-                        xi = XImage(jp); xi.width, xi.height = iw, ih
-                        ws.add_image(xi, f"{L(ci)}{ri}")
-                        h = max(h, ih * 0.75 + 4)
-            ws.row_dimensions[ri].height = min(409, h)
+                vk = next((k for k, n in VAR if n == g), None); vk_of_col.append(vk)
+                c = ws.cell(T + 1, ci, lab); c.font = Font(name=A, bold=True, size=10, color='000000')
+                c.fill = fill(VAR_SUB[vk] if vk else 'D9D9D9'); c.border = box
+                c.alignment = Alignment(horizontal='center', vertical='center', wrap_text=True)
+            ws.row_dimensions[T].height = 20; ws.row_dimensions[T + 1].height = 30
+            for ri, card in enumerate(cards, T + 2):
+                h = 18
+                for ci, (g, f, lab, w) in enumerate(cols, 1):
+                    vk = vk_of_col[ci - 1]
+                    if f == 'img':
+                        c = ws.cell(ri, ci); c.fill = fill(VAR_BODY[vk]); c.border = box
+                        if img_url and os.path.exists(f"{jpgdir}/{card['id']}_{vk}.jpg"):
+                            c.value = f'=IMAGE("{img_url}/{card["id"]}_{vk}.jpg",1)'; h = max(h, 150 * 0.75 + 4)
+                        continue
+                    val = card[f] if vk is None else card['v'][vk][f]
+                    c = ws.cell(ri, ci)
+                    if isinstance(val, str): c.value = val; c.data_type = 's'
+                    else: c.value = val
+                    c.border = box
+                    c.font = Font(name=A, size=10, color='808080' if f == 'id' else '000000', bold=(f == 'name'))
+                    if f == 'id': c.font = Font(name=A, size=8, color='808080')
+                    horiz = 'left' if f in ('text', 'name', 'status', 'id', 'target', 'temp') else 'center'
+                    c.alignment = Alignment(horizontal=horiz, vertical='top' if f in ('text', 'temp') else 'center', wrap_text=True)
+                    if vk: c.fill = fill(VAR_BODY[vk])
+                    elif f in ('name', 'rarity'): c.fill = fill(RAR_FILL[card['rarity'].lower()])
+                    if f in ('text', 'temp'): h = max(h, est_lines(val, w) * 13 + 6)
+                    if f == 'status': h = max(h, est_lines(val, w) * 13 + 6)
+                if with_img and not img_url:
+                    for vk, _ in VAR:
+                        ci = next(i for i, (g, f, lab, w) in enumerate(cols, 1) if f == 'img' and g == dict(VAR)[vk])
+                        jp = f"{jpgdir}/{card['id']}_{vk}.jpg"
+                        if os.path.exists(jp):
+                            with Image.open(jp) as im: iw, ih = im.size
+                            xi = XImage(jp); xi.width, xi.height = iw, ih
+                            ws.add_image(xi, f"{L(ci)}{ri}")
+                            h = max(h, ih * 0.75 + 4)
+                ws.row_dimensions[ri].height = min(409, h)
+            return T + 1 + len(cards)
+        last = table(T, sh['cards'], cols)
         ws.freeze_panes = 'C3'
         ws.auto_filter.ref = f"A{T + 1}:{L(len(cols))}{max(T + 1, len(sh['cards']) + T + 1)}"
-        if sh.get('block'): write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url, r0=max(T + 1, len(sh['cards']) + T + 1) + 3)
+        nxt = max(T + 1, len(sh['cards']) + T + 1) + 3
+        if sh.get('gifts'):
+            # Abschnitt Tailored Gifts: gleiche Spalten, Spalte C = Fuer Subklasse (statt Seltenheit, alle Uncommon),
+            # dazu Spalte Tempered (+50 %) hinter den Varianten (Text der getemperten Normal-Fassung)
+            gcols = [(g, 'forspec', 'Für Subklasse', 14) if f == 'rarity' else (g, f, lab, w) for g, f, lab, w in cols]
+            gcols.append(('Tempered', 'temp', 'Tempered (+50 %)', 46))
+            ws.column_dimensions[L(len(gcols))].width = 46
+            W = len(cols)
+            ws.merge_cells(start_row=nxt, start_column=1, end_row=nxt, end_column=2); ws.merge_cells(start_row=nxt, start_column=3, end_row=nxt, end_column=W)
+            c = ws.cell(nxt, 1, f"Tailored Gifts ({len(sh['gifts'])}): vom Soulforger erzeugte 0-Kosten-Karten, je Subklasse ein Offensive- und ein Defensive-Gift. Tempered: +50 % auf alle Zahlen, aufgerundet (Spalte rechts)")
+            c.font = Font(name=A, bold=True, size=11, color='FFFFFF'); c.alignment = Alignment(vertical='center')
+            for cc in range(1, W + 1): ws.cell(nxt, cc).fill = fill('262626')
+            ws.row_dimensions[nxt].height = 20
+            lastg = table(nxt + 1, sh['gifts'], gcols)
+            nxt = lastg + 3
+        if sh.get('block'): write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url, r0=nxt)
         ws.sheet_properties.tabColor = '44546A'
         ws.sheet_view.zoomScale = 90
     write_overview(ov, sheets, A, fill, thin, box)
@@ -461,7 +517,7 @@ def write_overview(ov, sheets, A, fill, thin, box):
         if border: x.border = box
         return x
     put(1, 1, 'Into the Abyss: Klassenkarten', True, 16)
-    put(2, 1, 'Alle Klassenkarten aus dem Spiel (Stand der gebauten Spieldatei). Ohne Flüche, Token und temporäre Karten, ohne Soulbinder (gesperrt).', wrap=False)
+    put(2, 1, 'Alle Klassenkarten aus dem Spiel (Stand der gebauten Spieldatei). Ohne Flüche, Token und temporäre Karten, ohne die gesperrten Soulbinder-Subklassen (Chainweaver, Runebinder). Soulforger inklusive Tailored Gifts.', wrap=False)
     r = 4
     put(r, 1, 'Blätter', True, 12); r += 1
     heads = ['Blatt', 'Überklasse', 'Karten'] + [RAR_NAME[x] for x in RAR]
@@ -472,7 +528,7 @@ def write_overview(ov, sheets, A, fill, thin, box):
         q = sh['name'].replace("'", "''")
         c = put(r, 1, sh['name'], border=True); c.hyperlink = f"#'{q}'!A1"; c.font = Font(name=A, size=10, color='0563C1', underline='single')
         put(r, 2, sh['classname'], border=True)
-        put(r, 3, f"=COUNTA('{q}'!$A${sh['first']}:$A$2000)", border=True, h='center')
+        put(r, 3, f"=SUM(D{r}:H{r})", border=True, h='center')   # Summe der Seltenheiten (COUNTA ueber A zaehlte Gifts- und Block-Zeilen mit)
         for i, x in enumerate(RAR, 4):
             put(r, i, f"=COUNTIF('{q}'!$C${sh['first']}:$C$2000,\"{RAR_NAME[x]}\")", border=True, bg=RAR_FILL[x], h='center')
         r += 1
@@ -509,7 +565,7 @@ def write_overview(ov, sheets, A, fill, thin, box):
 def make_jpgs(sheets, imgdir, jpgdir):
     from PIL import Image
     os.makedirs(jpgdir, exist_ok=True)
-    items = [(c['id'], vk) for sh in sheets for c in sh['cards'] for vk, _ in VAR]
+    items = [(c['id'], vk) for sh in sheets for c in sh['cards'] + sh.get('gifts', []) for vk, _ in VAR]
     items += [(e['key'], 'N') for sh in sheets if sh.get('block') for e in sh['block']['starter']]
     for kid, vk in dict.fromkeys(items):
         if True:
@@ -533,12 +589,14 @@ def cmd_export(a):
     p1 = os.path.join(out, 'Into_the_Abyss_Klassenkarten.xlsx')
     if a.img_url:
         base = a.img_url.rstrip('/'); jd = os.path.join(out, 'img_jpg')
+        make_jpgs(sheets, os.path.join(out, 'img'), jd)   # JPEGs der neuen Karten (Gifts, Soulforger) erzeugen, bestehende bleiben
         p3 = os.path.join(out, 'Into_the_Abyss_Klassenkarten_url.xlsx')
         write_xlsx(sheets, p3, True, os.path.join(out, 'img'), jd, base)
         print('URL-Fassung (IMAGE-Formeln):', p3, os.path.getsize(p3) // 1024, 'KB'); return
     write_xlsx(sheets, p1, False)
     ref = {'sheets': [s['name'] for s in sheets],
            'blocks': {s['name']: s['block'] for s in sheets if s.get('block')},
+           'gifts': {g['id']: {'sheet': s['name'], **{k: g[k] for k in ('name', 'forspec', 'type', 'target', 'temp')}, 'v': g['v']} for s in sheets for g in s.get('gifts', [])},
            'cards': {c['id']: {'sheet': s['name'], **{k: c[k] for k in ('name', 'rarity', 'type', 'target')}, 'v': c['v']} for s in sheets for c in s['cards']}}
     json.dump(ref, open(REF, 'w'), ensure_ascii=False, indent=1)
     print('Fassung 1:', p1, os.path.getsize(p1) // 1024, 'KB')
@@ -547,7 +605,7 @@ def cmd_export(a):
         p2 = os.path.join(out, 'Into_the_Abyss_Klassenkarten_mit_Bildern.xlsx')
         write_xlsx(sheets, p2, True, os.path.join(out, 'img'), jd)
         print('Fassung 2:', p2, os.path.getsize(p2) // 1048576, 'MB')
-    print('Referenz:', REF, '| Blätter:', len(sheets), '| Karten:', len(ref['cards']))
+    print('Referenz:', REF, '| Blätter:', len(sheets), '| Karten:', len(ref['cards']), '| Gifts:', len(ref['gifts']))
 
 
 # ---------------------------------------------------------------- Diff
