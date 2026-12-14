@@ -1,202 +1,14 @@
 # Kartenänderungen 30.11. (Fable-Auftrag): Werte, Mechaniken, neue Karten
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
-_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'melody2.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'glossscroll.js', 'glossalpha.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'jackpot.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js', 'smilpause.js', 'hswstatic.js', 'tune.js', 'radiusrule.js', 'radiusenergy.js', 'hiccup.js', 'evscene.js', 'madeprev.js', 'gemtext.js', 'evbanner.js', 'protgem.js', 'hsdeckfit.js', 'gemcr.js', 'wrathprev.js'] if _os.path.exists(_D + f)]
-_files += [f for f in ['elites2.js'] if _os.path.exists(_D + f)]   # 04.12.: Elite-Rework (Mechanik der 16 Elites)
-_files += [f for f in ['khepri_bg.js', 'bosses2.js', 'eventfoes2.js'] if _os.path.exists(_D + f)]   # Boss-Rework 04.12.
-_files += [f for f in ['enrage.js'] if _os.path.exists(_D + f)]   # 05.12.: Enrage (alle 3 Runden +10 % Gegnerschaden)
-_files += [f for f in ['embrace2.js'] if _os.path.exists(_D + f)]   # 05.12.: Crimson Embrace pro Held + Vampir-Status
-_files += [f for f in ['affixused.js'] if _os.path.exists(_D + f)]   # 05.12.: Restless Dead ausgegraut nach Ausloesen
-_files += ['idolpv.js', 'aegishist.js', 'choosepv.js']   # 05.12.: Pop-Idol Cheer-Verlust-Vorschau nur beim Hover
-_files += ['enemyart.js']   # 05.12.: neue Gegnerfiguren – Laufzeit (Zustaende, Links); Figuren selbst in c30/eart ueber ev2/enemyart.py
-_files += ['mgscroll.js']   # 07.12.: Malgrath – Schriftrolle verbrennt in lila Geisterfeuer beim Uebergang in Phase 3 (nur Optik + Klang)
-_files += ['bossphase.js']   # 08.12.: Phasenwechsel aller Bosse weich (Leuchten blendet ueber, Blitze additiv, Bildwechsel ueberblendet)
-_files += ['bannerwait.js']   # 08.12.: Banner erst nach dem Event-Ergebnisfenster (HP-Animation lag ueber dem Conductor-Banner)
-_files += ['svguniq.js']   # 06.12.: eigene SVG-IDs je Figur im Kampffeld (gleiche Gegner doppelt -> sonst schwarze Umrisse)
-_files += ['avfit.js']   # 06.12.: fitAvatar (Glossar-Subklassenliste): Figurenrahmen mit clip-path, Fuesse buendig (Tidecaller war winzig)
-_files += ['prismdeck.js']   # 05.12.: Prismatic-Deck-Effekte aller prismatischen Edelsteine + Text unter dem normalen Effekt
-_files += ['notoken.js']   # 06.12.: Token-Karten (Spark Arrow) nie in Belohnungs-/Shop-/Zufallspools
-_files += ['cardplus.js']   # 05.12.: langer Kartentext: Mindestschrift, Ausblendverlauf, "+" und Voll-Tooltip beim Hover
-_files += ['ferrycoin.js']   # 06.12.: Muenze des Faehrmanns (Nacht-Event) – Dreh-Animation + Klang beim Ausloesen
-_files += ['roomfade.js']   # 06.12.: Blende bei Event -> Lagerfeuer/Karawanen-Laden
-_files += ['uifix.js']   # 06.12.: UI-Pruefung (Fuse-Knopf Seltenheitswort lesbar, Gegnernamen auf heller Wueste lesbar)
-_files += ['aspect.js']   # 06.12.: schmale Seitenverhaeltnisse (4:3, 16:10 ...): Buehne waechst in die Hoehe statt schwarzer Balken
-_files += ['floatfx.js']   # 06.12.: Schwebetext nur fuer Schaden/Heilung/Fehlschlag/Einmal-Ereignisse, sonst Animation (Regel 11)
-_files += ['evfix.js']   # 06.12.: Event-Pruefung: Forge-Text, Optionskarten (Forge/Anomaly/Buddy/Gilde), Event-Fenster passt immer auf den Schirm
-_files += ['citadel.js', 'citadel_bg.js', 'citadel_camp.js']   # 06.12.: Clockwork Citadel Phase 1 (Rahmen, Hintergrund, Lagerfeuer); citadel_affix.js/citadel_elites.js folgen
-_files += ['biome_bg2.js']   # 10.12.: neue Kampfhintergruende Wald/Nacht/Berge (Citadel-Standard, animiert, gezeichnete Boeden)
-_files += [f for f in ['citadel_affix.js', 'citadel_elites.js'] if _os.path.exists(_D + f)]
-_files += ['eliteatk.js']   # 06.12.: Angriffs-Animationen Elites/Bosse/Event-Elites (Koerper/Waffe, Projektil, Treffer im Thema)
-_files += ['citadel_fx.js']   # 06.12.: Citadel Phase 2 – Angriffs-/Todes-Animationen, Klaenge, Rust-Absicht der Citadel-Gegner
-_files += ['enemyfx.js']   # 06.12.: Angriffs-/Todes-Animationen normale Gegner (Wald/Nacht/Berge/Wueste), Diener, Event-Gegner
-_files += [f for f in ['citadel_p3.js', 'citadel_boss.js', 'citadel_p3atk.js'] if _os.path.exists(_D + f)]   # 06.12.: Citadel Phase 3 (Elites, Boss, Animationen)
-_files += ['formreset.js']   # 07.12.: Formation nach dem Kampf wieder wie vor dem Kampf (Haul, Swap, Push/Pull)
-_files += ['biomefade.js']   # 07.12.: Biom-Intro deckt sofort (kein Aufblitzen des Kampfbildschirms)
-_files += [f for f in ['citadel_evart.js', 'citadel_fortune_art.js', 'citadel_events.js', 'citadel_conductor.js'] if _os.path.exists(_D + f)]   # 06.12.: Citadel Phase 4 (Events, Conductor)
-_files += ['mapthemes.js']   # 06.12.: Wegwahl im Biom-Thema fuer Wald/Nacht/Berge/Wueste (Hintergrund, Deko, Stempel, Tuer-Rahmen, Raum-Plaketten)
-_files += ['drunken.js']   # 06.12.: Drunk Master – 14 DoT-Utility-Karten (Dodge, temporaere max HP, Sage's Fumes), Startdeck, Poison-/Burn-Gem-Gewicht; Quelle tools/drunken_wip/
-_files += ['sf_gold_art.js', 'sf_gold.js']   # 07.12.: Street Fighter at Night, Gold-Spielweise (14 Karten, Protection Money, Bribed)
-_files += ['noscroll.js']   # 06.12.: keine Scrollbalken, kein horizontales Scrollen
-_files += ['aimfx.js']   # 06.12.: Ziel-Hervorhebung beim Zielen (alle Gegner/Helden, lokal); Grimhorn-Sonderlogik ersetzt
-_files += ['popidol_sup_art.js', 'popidol_sup.js']   # 07.12.: Pop Idol Support-Karten + Timed Spotlight (sgSpotT)
-_files += ['hitcounter.js']   # 08.12.: Team-Trefferzaehler (Pille unter dem Gegner: Great Clock, Storm Rune-Shaman, Cactus Warlord)
-_files += ['wolfcards.js']   # 07.12.: Druid Wolf-Angriffe (Snapping Jaws, Wild Leap, Howling Rush, Bloodmoon Fangs)
-_files += ['spiritcards.js']   # 07.12.: Druid Spirit-Karten (Bear/Deer/Raven/Spider, 15 Karten) + Crippling Bite (Thorn Whip), Front-Hero-Ziel, White Hart
-_files += ['primal_art.js', 'primal.js']   # 06.12.: Primal Calling + 5 Primal Cards (Druid), Auswahl-Dialog, Fading
-_files += ['spiritfade.js']   # 07.12.: Spirit-Karten zeigen Fading (verschwinden am Zugende, wie bisher)
-_files += ['roles.js']   # 07.12.: Rollen-Tags Rift/Druide
-_files += ['sb_lock.js']   # 07.12.: Soulbinder-Klasse ausgegraut (Rework in progress), Heldenwahl + Glossar
-_files += ['recap.js']   # 07.12.: Run-Recap-Bildschirm (Sieg/Niederlage), Tracking S.rs.rm; alter Statschirm ueber Full stats
-_files += ['escnomenu.js']   # 07.12.: Esc oeffnet im Hauptmenue kein Pausenmenue
-_files += ['resumehand.js']   # 07.12.: Resume Turn zeigt wieder die eigene Hand (zuletzt gewaehlter eigener Held)
-_files += ['gripinc.js']   # 08.12.: Gripped-Schaden in der Schadensvorschau des Helden
-_files += ['ventprev.js']   # 08.12.: Steam Vents (Citadel-Affix) in der Schadensvorschau: Incoming-Anzeige (ignoriert Block, Totenkopf) + HP-Leiste Held/Gegner
-_files += ['rockprev.js']   # 08.12.: Rockslide (Peaks-Affix) in der Schadensvorschau wie Steam Vents
-_files += ['gemgrove.js']   # 08.12.: Grove-Gem +25 %
-_files += ['gem_vals.js', 'gem_bp.js', 'gem_opener.js', 'gem_finale.js']   # 09.12.: Edelsteine Blood Pact (ab Uncommon), Opener und Finale (ab Rare) + Prismatic-Deckeffekte; gem_bp.js zuerst (Helfer gm3*)
-_files.insert(_files.index('prismatic.js') + 1 if 'prismatic.js' in _files else len(_files), 'gem_icons_1209.js')   # 09.12.: Symbole Gamble/Blood Pact/Finale/Opener + Statussymbole (Grafiker), nach prismatic.js (Motiv auch auf Prismatic-Steinen)
-_files.insert(_files.index('gem_icons_1209.js') + 1, 'gem_icons_1209b.js')   # 09.12.: Symbole Overture/Echo/Bulwark/Warding/Second Wind/Stoneskin + Statussymbole (Grafiker), direkt nach gem_icons_1209.js
-_files += ['guardtip.js']   # 08.12.: Guard max 50 % in Tooltip/Keyword
-_files += ['blinkstrike.js']   # 08.12.: Blink Strike Assassinate + Kopie bei Kill
-_files += [f for f in ['ev_scene_0812.js', 'ev_art_0812.js', 'ev_0812.js'] if _os.path.exists(_D + f)]   # 08.12.: Events Fairy Ring, Sleepless Bell (+ Bell Warden), Glass Storm; Art-Datei vor der Logik
-_files += ['ev_optart_1208.js']   # 08.12.: Options-Bilder der aelteren Events neu (Grafiker), Liste tools/evoptart_2026-12-08.md
-_files.insert(0, 'art_0912.js')   # 09.12.: Kartenbilder Lucid Nightmare, Harvest of Dawn, Eclipse (Grafiker); ganz vorn, damit CARD_ART vor den Karten steht
-_files += ['cards_0912.js']   # 09.12.: Lucid Nightmare, Harvest of Dawn (ersetzt Eternal Starlight), Eclipse (Celestial)
-_files += ['evoptfx.js']   # 08.12.: Auswahl-Animationen aller Event-Optionen + Hover auf Optionskarten (Grafiker), Liste tools/evoptanim_2026-12-08.md
-_files += ['hardart.js']   # 07.12.: Hart-Modus Grafik: HARD_ICON (16 Passiv-Symbole), Bleed-Debuff-Animation + Klang auf Helden; vor hardmode.js
-_files += ['dbfaudit.js']   # 08.12.: Debuff-Audit Regel 12: fehlende DBF_FX/Klaenge (Shaken, Fearful, Taunted, Shutdown, c3-Debuffs), Gegner-Debuffs auf Helden mit Animation + Klang
-_files += ['celcurse.js']   # 09.12.: Celestial Wrath-Fassungen aller Schutz-/Buff-Karten (Exposed, Forsaken, Sealed u.a.), Kopfzeilen weg, 'In Wrath'-Zeilen entdoppelt
-_files += ['floatfx2.js']   # 06.12.: Schwebetexte Teil 2: 139 Muster -> Animation statt Text (Mapping FX2_MAP), muss die aeusserste floatText-Huelle bleiben
-_files += ['evlinecolor.js']   # 08.12.: Event-Optionskarten Zeilenfarben (gut/schlecht/Belohnung/neutral), Schalter AUS (EV_LINE_COLORS / localStorage abyssEvColors)
-_files += ['evbg_1208.js']   # 08.12.: 18 schwache Event-Szenenbilder neu gestaltet (Generator tools/gen_evbg_1208.py, Bewertung tools/evbg_2026-12-08.md)
-_files += ['elitebanner.js']   # 08.12.: keine Banner bei Elite-Gegnern (nur Bosse), zentral in banner(), Report tools/elitebanner_2026-12-08.md
-_files += ['histfull.js']   # 08.12.: Fight History vollstaendig (Schaden ausserhalb Aktionen, Bleed, Auslaufen, Beschwoerungen), Bericht tools/fighthistory_2026-12-08.md
-_files += ['gem_gamble.js']   # 09.12.: Gamble-Edelstein (alle Klassen, ab Rare): Wert der Karte rollt 50-150 % bis 100-200 %, Bereich auf Karte/Vorschau, Prismatic-Deckeffekt (Eintrag in prismdeck.js); braucht gem_icons_1209.js fuer Symbol/Farbe
-_files += ['gem_overture.js', 'gem_echo.js', 'gem_bulwark.js', 'glad_bulwark.js', 'gem_warding.js', 'gem_secondwind.js', 'gem_stoneskin.js']   # 09.12.: sechs Edelsteine Overture, Echo, Bulwark, Warding, Second Wind, Stoneskin (+ Prismatic-Deckeffekte); nach gem_gamble.js (gm3-Helfer aus gem_bp.js), vor gemnames.js; Symbole aus gem_icons_1209b.js
-_files += ['gem_exec.js']   # 09.12.: Execution-Edelstein (Nightblade) Epic Assassinate / Legendary +10 % / Prismatic +20 % Schaden + Deckeffekt; nach gem_stoneskin.js (gm3-Helfer)
-_files += ['gem_encore.js']   # 09.12.: Encore-Edelstein Epic 4 / Legendary 3 / Prismatic 2 + Prismatic-Deckeffekt (2 Cheer extra zu Kampfbeginn); nach gem_overture.js (gmPdIc)
-_files += ['gem_spirit.js']   # 09.12.: Spirit-Edelstein Epic 1 / Legendary 2 / Prismatic 3 Spirit-Karten + Prismatic-Deckeffekt (Runde 1 extra Spirit-Karte); nach gem_overture.js (gmPdIc)
-_files += ['gem_halo.js', 'gem_plunder.js', 'gem_sfdel.js']   # 09.12.: Halo Epic/Legendary/Prismatic + Deckeffekt, Plunder Legendary/Prismatic + Deckeffekt, Soulforger-Gems (Kinship, Masterwork) entfernt + Altspielstand-Ersatz; nach gem_overture.js (gm3/gmPdIc)
-_files += ['gem_icons_1211.js', 'gem_status.js', 'gem_flurry.js']   # 11.12.: Status-Gems Bolster/Malice/Resonance + Flurry (+ Prismatic-Deckeffekte, Symbole); nach gem_overture.js (gmCol), gem_icons_1209.js (GI9_*)
-_files.insert(_files.index('gem_bp.js'), 'gem_status_fx.js')   # 11.12.: Status-%-Gems wirken VOR Blood Pact/Opener/Gamble (Reihenfolge: Flat-Gems -> Status-% -> Opener/BP/Gamble), Katalog + stats()-Huelle
-_files += ['gemart.js']   # 09.12.: Gem-Bildeffekte (Grafiker): jeder Gem-Typ eigenes Motiv im freien Rand des Kartenbilds, feste Zonen je Reihenfolge, ersetzt ART_FX
-_files += ['cardback.js']   # 09.12.: Kartenruecken (CARD_BACKS, cardBackEl, Stapel/Ziehen/Mischen/verdeckte Elite-Belohnung), Schalter CARDBACK_ON (Standard aus)
-_files += ['foecleanse.js']   # 10.12.: Gegner-Markierungen mit Cleansable-Tooltip (Bloodroot, Quarry, Prey) von allen Cleanse-Wegen ganz entfernen
-_files += ['herodebuffs.js']   # 10.12. Paket 6: Ice/Frozen, Mark, Deserves a Beating, Dream/Nightmare, Shutdown auf Helden (Grundlage der Echoes); heroDebuffTest
-_files += ['crashrep.js']   # 10.12.: Absturz-/Haenger-Bericht (Worker-Waechter, Breadcrumbs, Option Send crash reports), Server tools/crashreport/
-_files += ['finvote.js']   # 10.12.: Endboss Paket 1+2: Biom-Boss-Abstimmung als Event-Bildschirm, Raum-40-Abstimmung, Run-Zustand S.fin (Schalter FIN_ON, localStorage abyssFin)
-_files += ['finsanctum.js']   # 10.12.: Endboss Paket 3: Sanctum of the Last Hope (Upgrade, Remove, Shop, Gem Bench, Ready)
-_files += ['finbar.js']   # 10.12. Endboss Paket 10: Fortschritts-Coda (Sanctum-Perle + Augen-Raute) in der Run-Leiste, nur bei FIN_ON
-_files += ['gem_icons_old.js']   # 11.12.: Symbole fuer alle 79 aelteren Gems ohne Motiv (Grund- und Klassen-Gems), Bauart wie gem_icons_1211.js, nach prismatic.js (auch auf Prismatic-Steinen)
-_files += ['dthprev.js']   # 12.12.: Todesvorschau (Totenkopf) wie der echte Gegnerzug: DoT-Tod/Zwilling-Recalibrating zaehlen nicht, KO-Punch-/Zugende-Heilung vor den Treffern, Gift-Tod auch bei vollem Block
-_files += ['sndmix.js']   # 13.12.: Sound-Mix – aeusserster AUDIO.sfx-Wrapper (Pegel je Kategorie, Mitten-/Obertonschicht, Entschaerfung)
-_files += ['svfx.js']   # 13.12.: Tidecaller-Diener Angriffs-Animationen je Art + Klang, Trefferframe-Sync, Feed/Frenzy-Puls (Grafiker)
-_files += ['svgems.js']   # 13.12.: Summon-Karten: Edelsteine wie Einzelziel-Angriff (doppelt), Wirkung am Diener (sv.cr) + Tooltip
-_files += ['svhits.js']   # 13.12.: Diener-Abzeichen zeigen Trefferzahl pro Rundenende (x2 Sleeper, Mutation >= 20, Apex)
-_files += ['anforge.js']   # 13.12.: Anomaly innen + Forge-Kartenwahl als eigene Event-Oberflaeche (Tabs, Risiko-Leiste); CSS + Basis-Patch am Dateiende
+_files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'glossscroll.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'jackpot.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js', 'smilpause.js', 'hswstatic.js', 'tune.js', 'radiusrule.js'] if _os.path.exists(_D + f)]
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
-_js += '\n' + open(_D + 'easystart.js').read()   # Leichterer Einstieg: Kampf 1 -30 %, Kampf 2 -15 % (03.12.)
-_js += '\n' + open(_D + 'rune_fx.js').read()   # Rift: Runen-Animationen (Rune einsetzen, Gem-Auswurf), 03.12.
-_js += '\n' + open(_D + 'runefuse.js').read()   # 06.12.: Runen-Fusion (5 gleiche Seltenheit -> 1 naechste) im Gem-Bildschirm
-_js += '\n' + open(_D + 'ko_new.js').read()   # 07.12.: Knockout Champion Umbau (Ring Entrance, Kampfstile, 15 neue Karten; Quelle tools/knockout_rework.md)
-_js += '\n' + open(_D + 'gem_status_ko.js').read()   # 11.12.: Status-Gems auf Knockout-Karten (Might/Guard aus der KOV-Tabelle)
-_js += '\n' + open(_D + 'difficulty.js').read()   # 07.12.: Schwierigkeitswahl in der Heldenwahl (UI)
-_js += '\n' + open(_D + 'easydiff.js').read()   # 07.12.: Easy wirksam (-20 % Gegner HP/Schaden, Lagerfeuer 40 %, freier Neuwurf)
-_js += '\n' + open(_D + 'hardmode.js').read()   # 07.12.: Hard wirksam (+5 % HP/Schaden, Zusatzstaerken, Passive, Elite-/Boss-Zahlen, Intent-Zusaetze, Score-Faktor)
-_js += '\n' + open(_D + 'hardmods.js').read()   # 07.12.: Hard-Modifier-Wirkungen (9 Stueck, S.diffMods)
-_js += '\n' + open(_D + 'dotscale.js').read()   # 07.12.: Gegner-DoTs auf Helden +1 Stapel pro Biomstufe (enemyDotBonus)
-_js += '\n' + open(_D + 'diffhud.js').read()   # 07.12.: Schwierigkeit + Modifiers sichtbar (Topbar, Recap-Kopf)
-_js += '\n' + open(_D + 'fxtiers.js').read()   # 08.12.: Stufen-Animationen (Gem-Fusion Stufe fuer Stufe, Score-Aufbau im Recap, Score-Kachel klickbar), Standard AN (localStorage abyssFxTiers='0' = aus)
-_js += '\n' + open(_D + 'enamefit.js').read()   # 08.12.: lange Gegnernamen einzeilig, Schrift passt sich an (kein Hochrutschen der Figur)
-_js += '\n' + open(_D + 'ach_icons_1.js').read()   # 08.12.: Achievement-Symbole Nr. 1-55 (ACH_ICONS, Medaillen-Rahmen je Kategorie)
-_js += '\n' + open(_D + 'ach_icons_2.js').read()   # 08.12.: Achievement-Symbole Nr. 56-110 (ACH_ICONS, Elites Rest, Subclasses, Secret; Generator /tmp/achicons2/gen.py)
-_js += '\n' + open(_D + 'achievements.js').read()   # 08.12.: Achievements: System-Kern (ACH_DEFS noch leer), Hauptmenue-Knopf, Galerie, Einblendung; nur beobachtend
-_js += '\n' + open(_D + 'ach_icons_3.js').read()   # 13.12.: Symbole Nr. 111-119
-_js += '\n' + open(_D + 'ach_defs_core.js').read()   # 08.12.: Achievements Nr. 1-61 (Definitionen + Beobachter)
-_js += '\n' + open(_D + 'ach_defs_spec.js').read()   # 08.12.: Achievements Nr. 62-110 (Klassen + Geheime, Agent B)
-_js += '\n' + open(_D + 'cardback_ui.js').read()   # 09.12.: Kartenruecken-UI: Reiter Card Backs im Achievement-Fenster, Freischaltung (CARD_BACK_UNLOCK), Equip im Toast, Symbol in der Heldenwahl; nach ach_defs_*
-_js += '\n' + open(_D + 'ach_new.js').read()   # 13.12.: neue Achievements Nr. 111-119 (Elite-Bedingungen, Poachers, Bear Hug, Perfect Balance, Flurry of Blows)
-_js += '\n' + open(_D + 'netrejoin.js').read()   # 09.12.: Koop-Rejoin nach Reload: Gast fordert den Run per needsync an, wenn der Host ihn als bekannten Peer nicht schickt
-_js += '\n' + open(_D + 'wrathfx.js').read()   # 09.12.: Celestial im Wrath: Handkarten mit Wrath-Wirkung gluehen (Glut-Korona am Rand, Funken), Erkennung per Textvergleich
-_js += '\n' + open(_D + 'wrathart.js').read()   # 09.12.: Celestial: eigene Wrath-Kartenbilder (WRATH_ART), Ueberblendung synchron mit wrathfx; nach wrathfx.js
-_js += '\n' + open(_D + 'gemnames.js').read()   # 09.12.: Gem-Namen: 2 ranghoechste Gems, feste Wortreihenfolge, neue Vorsaetze/Paarnamen, Doppelwort-Schutz; GEMNAMES.pick auch fuer gemart.js; spaet, damit alle Spec-Gems in GEM_TYPES stehen
-_js += '\n' + open(_D + 'gemgloss.js').read()   # 09.12.: Gem-Glossar als sauberes Raster (General/Class, Subklassen-Gruppen, Marken, Wertelisten, Prismatic-Zeile, How gems work); spaet, damit alle GEM_TYPES/SPEC_GEMS/PD geladen sind
-_js += '\n' + open(_D + 'hmark.js').read()   # 11.12.: Hunter's Mark: Text/Einschraenkung, Snare Field + Spotter's Call tragen den Edelstein (nach gemgloss.js)
-_js += '\n' + open(_D + 'glossary_temple.js').read()   # 09.12.: Glossar im Tempel-Stil (Rahmen, Saeulen, Fackeln, Reiterleiste, Status-Gruppen); nach gemgloss.js, umhuellt showGlossary zuletzt
-_js += '\n' + open(_D + 'ui_temple.js').read()   # 09.12.: Menues im Tempel-Stil (Menue-Audit): gemeinsames Tempel-Panel fuer #menu/#panel/.c3conf-box, Pause, Optionen, Join, How to play, Slots, Inventar, Belohnung, Fusion leer, Upgrade
-_js += '\n' + open(_D + 'mainmenu2.js').read()   # 09.12.: Hauptmenue 2: Continue mit Run-Infos, Steintafel-Knoepfe, Spieler-Abzeichen (Kartenruecken + Name)
-_js += '\n' + open(_D + 'ommathra_art.js').read()   # 10.12.: Endboss Ommathra Paket 9 – Grafik/Animationen/Klang als Bausteine (API am Dateikopf), nach mainmenu2.js (Menue-Auge-Narbe)
-_js += '\n' + open(_D + 'ommathra.js').read()   # 10.12.: Endboss Paket 4: Ommathra-Grundgeruest (Boss, Locks, Phasen, Absichten P1/P3/P4, Finale); nach ommathra_art.js
-_js += '\n' + open(_D + 'ommathra_mem.js').read()   # 10.12.: Endboss Paket 5: Memory (Quellen-Zaehlung, Lernen, Kristall-Reset, Fixation)
-_js += '\n' + open(_D + 'ommathra_glitch.js').read()   # 10.12.: von Ommathra erinnerte Handkarten leuchten violett + kurzer Glitch; nach ommathra_mem.js
-_js += '\n' + open(_D + 'ommathra_echo.js').read()   # 10.12.: Endboss Paket 7+8: Phase-2-Echoes (Spiegelbilder) + Hover; nach ommathra_glitch.js
-_js += '\n' + open(_D + 'bal1214_a.js').read()   # 14.12.: Balance Gruppe A (Acolyte, Assassin, Barbar, Celestial), Mark of the Deep ab 100 Corruption, Anchor of Will einmal pro Run
-_js += '\n' + open(_D + 'finrun.js').read()   # 10.12. Endboss Paket 11: Run-Ende (Zaehler fuer LB/Recap, Achievements fin_*, Menue-Narbe); nach ommathra.js
-_js += '\n' + open(_D + 'flyshadow.js').read()   # 12.12.: Bodenschatten fuer schwebende Gegner
-_js += '\n' + open(_D + 'lesbar.js').read()   # 13.12.: Lesbarkeit im Kampf (Randlicht dunkle Biome, Crit-Kontur, Eisblock, tote Helden ohne Energie, Block-Schild)
-_js += '\n' + open(_D + 'kui.js').read().replace('__KLILITA__', __import__('base64').b64encode(open(_D + 'kui_lilita.ttf', 'rb').read()).decode())   # 13.12.: Kampf-UI bemaltes Holz (Gegner-Namensschilder, Elite/Boss-Reiter, HUD-Knoepfe, End Turn), Schrift Lilita One (OFL) eingebettet
-_fjs = open(_D + 'fonts.js').read()   # 13.12.: alle Schriften eingebettet (Nutzerwahl V2: Lilita fuer Titel, Nunito fuer Text, Logo Cinzel-Teilsatz, Biom-Schriften), Kartennamen-Anpassung
-for _k, _f in (('NUNITO', 'nunito.woff2'), ('CINZEL', 'cinzel_logo.woff2'), ('IMFELL', 'imfell_sc.woff2'), ('PIRATA', 'pirata_one.ttf'), ('GERMANIA', 'germania_one.ttf'), ('ALADIN', 'aladin.ttf'), ('UNCIAL', 'uncial_antiqua.ttf')):
-    _fjs = _fjs.replace('__F_' + _k + '__', __import__('base64').b64encode(open(_D + 'fonts/' + _f, 'rb').read()).decode())
-_js += '\n' + _fjs
-_js += '\n' + open(_D + 'runreset.js').read()   # 08.12.: Run-Zustaende (Totems, Embrace, Hydrated, Golem, Djinn …) beim neuen Run leeren; zuletzt einhaengen
-_js += '\n' + open(_D + 'evlock.js').read()   # 13.12.: pro Klick genau eine Event-Aktion (Klicksperre + Host-Dedupe), zuletzt
-_js += '\n' + open(_D + 'dyncards.js').read()   # 13.12.: Laufzeit-Karten (Buddy) in S.dynCards, Wiederaufbau nach Snapshot/Spielstand; cardD-Platzhalter statt Absturz
-_js += '\n' + open(_D + 'waitov.js').read()   # 13.12.: Koop-Wartefenster (Waiting… is not done yet) bleibt stehen, nur Text wird getauscht; umhuellt postFlow/showOverlay/hideOverlay zuletzt
-_js += '\n' + open(_D + 'gem_yellow.js').read()   # 13.12.: Zahlen, die ein Edelstein veraendert hat, im Kartentext GELB (nicht Upgrade-Gruen); aeusserster cardDesc-Wrapper
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
-_js += '\n' + open(_D + 'goldfrom.js').read()   # 13.12.: Gold senden: Absender-Leiste "From" (eigene Helden), kein Zurueckspringen
-_js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knight/Elementar-Mage/Gladiator/Sonstiges): Werte; zuletzt
-_js += '\n' + open(_D + 'bal1214_d.js').read()   # 14.12.: Balance-Nachtrag (Step Into the Light, Warm-Up/Encore, Arcane Focus, Eldritch Restraint, Everyone Has a Price, Anchor of Will)
-_js += '\n' + open(_D + 'sforge2.js').read()   # 14.12.: Soulforger Rework V2 Phase 1 (Threat-Snapshot, Prepare, Anticipation, Temper, Tailored Gifts, Passiv Soulforge)
-_js += '\n' + open(_D + 'sforge_cards_data.js').read() + '\n' + open(_D + 'sforge_cards_art.js').read() + '\n' + open(_D + 'sforge_cards.js').read()   # 14.12.: Soulforger Phase 2: Kartenpool (6 Soulbinder-Basis + 49 Soulforger), generiert aus kern.json
-_js += '\n' + open(_D + 'sforge_ach.js').read()   # 14.12.: Soulforger-Achievements Foresight + Smith's Gift (Regel 21)
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
-# 12.12.: Objekt-Ziele (Reactor Core, e.objOnly) zaehlen nicht als Gegner fuer alive()/rearmost()/Zufall; Anwaehlen per Klick/Drag bleibt moeglich
-_al = "const alive = () => S.enemies.filter(e => !e.dead);"
-assert s.count(_al) == 1, s.count(_al)
-s = s.replace(_al, "const alive = () => S.enemies.filter(e => !e.dead && !e.objOnly);")
-# 12.12.: Reactor Core trifft Flaechenschaden: AoE-Gruppe, iceAll, Blizzard erweitern gezielt um den Core (citAoe in citadel_boss.js)
-for _o, _n in [("if(s.aoe) group = alive();", "if(s.aoe) group = window.citAoe ? citAoe() : alive();"),
-               ("if(s.iceAll){ alive().forEach(e => applyStatus(e, 'ice', ice(s.iceAll)));", "if(s.iceAll){ (window.citAoe ? citAoe() : alive()).forEach(e => applyStatus(e, 'ice', ice(s.iceAll)));"),
-               ("for(const e of alive()){ dealDamage(e, h.blizzardFx.dmg);", "for(const e of (window.citAoe ? citAoe() : alive())){ dealDamage(e, h.blizzardFx.dmg);")]:
-    assert s.count(_o) == 1, _o
-    s = s.replace(_o, _n)
-s = s.replace("alive().find(e => e.el === uEl)", "S.enemies.find(e => !e.dead && e.el === uEl)").replace("alive().find(e => e.el === ue)", "S.enemies.find(e => !e.dead && e.el === ue)")
-# 07.12.: Come and Get It (Knockout) – Schadensvorschau: Treffer entfernen kein Guard, geben +1 Guard (+Granite Chin)
-_gl = "if(!h.guardLock) g--; }"
-assert s.count(_gl) >= 2, s.count(_gl)
-s = s.replace(_gl, "if(!h.guardLock) g--; else if(h.koComeR != null && h.koComeR >= S.round) g += 1 + (h.status.koGranite || 0); }")
 if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'recap.css'): s = s.replace('</head>', '<style>' + open(_D + 'recap.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'difficulty.css'): s = s.replace('</head>', '<style>' + open(_D + 'difficulty.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'diffhud.css'): s = s.replace('</head>', '<style>' + open(_D + 'diffhud.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'leaderboard.css'): s = s.replace('</head>', '<style>' + open(_D + 'leaderboard.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'achievements.css'): s = s.replace('</head>', '<style>' + open(_D + 'achievements.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'cardback_ui.css'): s = s.replace('</head>', '<style>' + open(_D + 'cardback_ui.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'gemgloss.css'): s = s.replace('</head>', '<style>' + open(_D + 'gemgloss.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'ui_temple.css'): s = s.replace('</head>', '<style>' + open(_D + 'ui_temple.css').read() + '</style></head>', 1)   # 09.12.: Tempel-Panel (gemeinsame Klassen .tpl*)
-if _os.path.exists(_D + 'glossary_temple.css'): s = s.replace('</head>', '<style>' + open(_D + 'glossary_temple.css').read() + '</style></head>', 1)
-if _os.path.exists(_D + 'menufont.css'):
-    import base64 as _b64
-    s = s.replace('</head>', '<style>' + open(_D + 'menufont.css').read().replace('__ABYSSSERIF__', _b64.b64encode(open(_D + 'abyssserif.woff2','rb').read()).decode()) + '</style></head>', 1)
-if _os.path.exists(_D + 'mainmenu2.css'): s = s.replace('</head>', '<style>' + open(_D + 'mainmenu2.css').read() + '</style></head>', 1)   # 09.12.: Hauptmenue 2 (nach menufont.css)
-# 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
-if _os.path.exists(_D + 'ommathra_art.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_art.css').read() + '</style></head>', 1)   # 10.12.: Ommathra-Glow, Einblendung, Blackout
-if _os.path.exists(_D + 'ommathra_echo.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_echo.css').read() + '</style></head>', 1)   # 10.12.: Echo-Absicht/Hover
-if _os.path.exists(_D + 'ommathra_glitch.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_glitch.css').read() + '</style></head>', 1)   # 10.12.: erinnerte Handkarten (Glow/Glitch)
-R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
-R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')
-R('const CAMP_FIRE = () => {', 'const CAMP_FIRE_BASE = () => {')
-R('const SHOPBG = () => {', 'const SHOPBG_BASE = () => {')
-R('base + (e.status.strength || 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)', 'base + (e.status.strength || 0) + (typeof citWindPend === "function" ? citWindPend(e) : 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)')
-# 07.12.: Hard – Morrgan Restless 1 Karte frueher (mind. 3)
-R("const shiftLimit = () => 5 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2));", "const shiftLimit = () => { const v = 5 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2)); return (S.difficulty === 'hard' && S.runActive) ? Math.max(3, v - 1) : v; };")
-R("const removeCost = h => REMOVE_COST + 25 * ((h && h.removals) || 0);", "const removeCost = h => Math.round((REMOVE_COST + 25 * ((h && h.removals) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
-R("const shopRerollCost = p => 50 + 50 * ((p && p.shopRerolls) || 0);", "const shopRerollCost = p => Math.round((50 + 50 * ((p && p.shopRerolls) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
-R("const evGemsBack = (h, c) => { const back = [...(c.gems || [])];", "const evGemsBack = (h, c) => { if(typeof dmOn === 'function' && dmOn('fragileGems')){ try { dmGemsLost(h, c); } catch(e){} return; } const back = [...(c.gems || [])];")   # Hard-Modifier Fragile Gems
 # Mark: höchstens +30 %
 _n0 = len(_re.findall(r'(\b[\w.]+)\.status\.mark / 100', s))
 s = _re.sub(r'(\b[\w.]+)\.status\.mark / 100', r'Math.min(MARK_CAP, \1.status.mark) / 100', s)
@@ -227,7 +39,9 @@ R("""const has = ENEMY_DEBUFFS.filter(k => w.status[k])""", """const has = ENEMY
 R("""    ['poison','burn','ice','weak','vulnerable'].forEach(k => delete e.status[k]);
     e.frozen = false;""", """    ['poison','burn','ice','weak','vulnerable'].forEach(k => { if(!(k === 'poison' && c3Sealed(e))) delete e.status[k]; });
     e.frozen = false;""")
-R("""const times = !now && h.status.mutation && sv.atk >= 20 ? 2 : 1;""", """const times = (h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""")
+R("""e.status.mark = 0; updateUnit(e); floatText(e, 'Detonate!', 'crit-f');""", """if(e.status.c3weakspot){ delete e.status.c3weakspot; floatText(e, 'Marks kept!', 'status-f'); } else e.status.mark = 0; updateUnit(e); floatText(e, 'Detonate!', 'crit-f');""")
+R("""if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', 1);""", """if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', h.status.c3lord ? 2 : 1);""")
+R("""const times = !now && h.status.mutation && sv.atk >= 20 ? 2 : 1;""", """const times = (!now && h.status.mutation && sv.atk >= 20 ? 2 : 1) + (!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""")
 R("""const primary = s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""", """const primary = s.ax && s.ax.c3 === 'portal' ? (k % 2 === 0 ? AL[0] : AL[AL.length - 1]) : s.atkType === 'front' ? AL[0] : s.atkType === 'back' ? AL[AL.length - 1]""")
 R("""        for(const t of group){
           const left = alive().length;""", """        for(const t of group){ if(t.dead) continue;
@@ -252,24 +66,6 @@ R("""  if(s.weak) L.push(`Apply ${n(s.weak, d.weak)} Weak.`);
   if(s.vuln) L.push(`Apply ${n(s.vuln, d.vuln)} Vulnerable.`);""", """  if(s.weak) L.push(`Apply ${n(s.weak, d.weak)} Weak${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);
   if(s.vuln) L.push(`Apply ${n(s.vuln, d.vuln)} Vulnerable${s.dmg && (s.hits > 1 || s.hitsMax > 1) ? ' per hit' : ''}.`);""")
 R("""  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed.`);""", """  if(x.bleed) L.push(`Apply ${v('bleed')} Bleed${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""")
-# 2b) 08.12.: Night Hag (dreamFirst): erst Dream aufs Ziel (ggf. normaler Nightmare), dann Reality Distortion mit dem dann aktuellen Dream, dann der Treffer
-R("""dreamDouble:!!d.dreamDouble,""", """dreamDouble:!!d.dreamDouble, dreamFirst:!!d.dreamFirst,""")
-R("""bleed:true, dream:2, up:{dmg:3, dream:1}, upText:'+3 damage, +1 Dream'},""", """bleed:true, dreamFirst:true, dream:2, up:{dmg:3, dream:1}, upText:'+3 damage, +1 Dream'},""")
-R("""const dPre = t.status.dream || 0;""", """if(s.dreamFirst && s.dream){ addDream(t, s.dream); if(t.dead){ killed = true; continue; } }
-const dPre = t.status.dream || 0;""")
-R("""if(s.dream && !t.dead) addDream(t, s.dream);""", """if(s.dream && !s.dreamFirst && !t.dead) addDream(t, s.dream);""")
-R("""  if(s.dream) L.push(`Apply <b>${s.dream}</b> Dream${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""", """  if(s.dream && s.dreamFirst){ const _dl = `Apply ${n(s.dream, d.dream || 0)} Dream${s.dmg && s.hits > 1 ? ' per hit' : ''}.`, _di = L.findIndex(l => /^Deal /.test(l));
-    if(_di >= 0){ L[_di] = L[_di].replace(/^Deal /, 'Then deal '); L.splice(_di, 0, _dl); } else L.push(_dl); }
-  else if(s.dream) L.push(`Apply <b>${s.dream}</b> Dream${s.dmg && s.hits > 1 ? ' per hit' : ''}.`);""")
-# 2c) 09.12.: Lucid Nightmare: Textzeile "Apply 1 Dream per Lucidity (max N)" im dreamFirst-Block (lnLine in c30/cards_0912.js)
-R("""if(s.dream && s.dreamFirst){ const _dl = `Apply ${n(s.dream, d.dream || 0)} Dream""", """if((s.dream || (s.ax && s.ax.dwLnMax)) && s.dreamFirst){ const _dl = s.ax && s.ax.dwLnMax ? lnLine(c, s, d) : `Apply ${n(s.dream, d.dream || 0)} Dream""")
-# 2d) 09.12.: Eternal Starlight (eternalstar) entfernt, ersetzt durch Harvest of Dawn
-_n0 = len(s)
-s = _re.sub(r"\n[ \t]*eternalstar:[ \t]*\{name:'Eternal Starlight'[^\n]*", '', s, count=1)
-s = _re.sub(r"\n[ \t]*eternalstar: '',", '', s, count=1)
-R("""'celoverg','eternalstar']""", """'celoverg']""")
-s = _re.sub(r"\n[ \t]*eternalstar: `[^\n]*", '', s, count=1)   # altes CARD_ART
-assert not _re.search(r"\beternalstar\b\s*[:'\]]", s.replace("['eternalstar', 'c3_antler'", '')), 'eternalstar Reste'
 # 3) Spirit Bond: auch die Geisterkarte auf der Hand, Spinne +2 Poison
 R("""    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw.`]},""",
   """    txt:(s, x) => [`Your next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} of this Spirit (also one in your hand) get${x.bond > 1 ? '' : 's'} a bonus: Wolf +1 Weak, +1 Vulnerable; Bear +8 Block; Deer +5 heal; Raven +1 draw; Spider +2 Poison.`]},""")
@@ -383,7 +179,7 @@ R("""    e.phase++; try { if(!PREVIEW) AUDIO.sfx('roar'); } catch(e){}""", """  
     try { await c3BossPhaseFx(e); } catch(x){}""")
 R("""    ['poison','burn','ice','weak','vulnerable'].forEach(k => { if(!(k === 'poison' && c3Sealed(e))) delete e.status[k]; });
     e.frozen = false; e.freezeCD = false; e.ccImmune = false;
-    floatText(e, 'Cleansed!', 'heal-f'); updateUnit(e);""", """    if(!e._clLast){ c3BossCleanse(e); floatText(e, 'Cleansed!', 'heal-f'); e._clLast = true; }   // nie zwei Cleanses direkt nacheinander
+    floatText(e, 'Cleansed!', 'heal-f'); updateUnit(e);""", """    if(!e._clLast){ ['poison','burn','ice','weak','vulnerable'].forEach(k => { if(!(k === 'poison' && c3Sealed(e))) delete e.status[k]; }); floatText(e, 'Cleansed!', 'heal-f'); e._clLast = true; }   // nie zwei Cleanses direkt nacheinander
     e.frozen = false; e.freezeCD = false; e.ccImmune = false;
     updateUnit(e);""")
 # Vaelor: Debuff-Schaden (Gift, Burn, Bleed …) trifft zuerst das Aegis
@@ -398,7 +194,7 @@ R("""      if(t % 3 === 1) return {aegis:low ? 24 : 18, atk:'normal', dmg:8, cle
 
 # 30.11. abends: Knockout Champion neu (Counter Punch)
 R("""PUNCH_HEAL = 0.35,""", """PUNCH_HEAL = 0.10,""")   # 01.12.: Champion's Blood heilt 10 % statt 35 %
-R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""", """const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.5;""")   # 08.12. (Nutzer): Guard max 50 %
+R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""", """const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""")
 R("""    if(s.fury){ gainFury(h, s.fury); await checkPunch(h); }""", """    if(s.fury){ gainFury(h, s.fury, 'card'); }   // Counter Punch feuert nur zu Beginn/Ende des eigenen Zugs""")
 _n = s.count("gainFury(h, 1);"); assert _n == 2, _n
 s = s.replace("gainFury(h, 1);", "gainFury(h, 1, 'hit');")
@@ -619,13 +415,18 @@ R("""  loseHP(e, Math.round(e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_P
 R("""  h.sgMel = poly ? [...act, opt].slice(-2) : [opt];""", """  h.sgMel = poly ? [...act, opt].slice(-(1 + c3Cps(h, 'sgPoly'))) : [opt];""")
 R("""  const carry = h.status.sgMagnum ? (h.status.sgMagnum >= 2 ? h.energy : Math.min(5, h.energy)) : 0;""", """  const carry = h.status.sgMagnum ? Math.min(c3MagCarry(h), h.energy) : 0;""")
 R("""const sgNeed = h => h.status.sgPlatinum ? 7 : 10;""", """const sgNeed = h => h.status.sgPlatinum ? Math.max(4, 10 - 3 * c3Cps(h, 'sgPlatinum')) : 10;""")
-R("""function sgStarPer(h){ return h.status && h.status.sgStagePres ? 2 : 3; }""", """function sgStarPer(h){ return h.status && h.status.sgStagePres ? Math.max(1, 4 - c3Cps(h, 'sgStagePres')) : 4; }   /* Nutzer 05.12.: 1 Cheer mehr pro +1 Schaden */""")
+R("""function sgStarPer(h){ return h.status && h.status.sgStagePres ? 2 : 3; }""", """function sgStarPer(h){ return h.status && h.status.sgStagePres ? Math.max(1, 3 - c3Cps(h, 'sgStagePres')) : 3; }""")
 R("""  const max = by && by.status && by.status.sgPrism ? 2 : 1;""", """  const max = by && by.status && by.status.sgPrism ? 1 + c3Cps(by, 'sgPrism') : 1;""")
 R("""  return Math.max(1, n - (h.status.sgSuperstar ? 1 : 0));""", """  return Math.max(1, n - (h.status.sgSuperstar ? c3Cps(h, 'sgSuperstar') : 0));""")
 R("""    if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);""", """    if(t.status.sgShowGo) sgIdolCheer(t, (c3fx(t, 'sgShowGo') ? 2 : 1) * c3Cps(t, 'sgShowGo'));""")
 R("""  if(t.spec === 'popidol' && t.status.sgLegends && !t.sgLegUsed){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = t.status.sgLegends >= 2; delete t.status.sgLegends;""",
   """  if(t.spec === 'popidol' && t.status.sgLegends){ t.sgLegUsed = true; t.hp = c3fx(t, 'sgLegends') ? Math.min(t.maxHp, 10) : 1; const up = c3LegUse(t);""")
 R("""const sgIdolMax = h => h.status && h.status.sgChart ? 30 : 20;""", """const sgIdolMax = h => h.status && h.status.sgChart ? 20 + 10 * c3Cps(h, 'sgChart') : 20;""")
+R("""      if(K.c3anyCrit && h.status.c3pred && h.c3predR !== S.round){ h.c3predR = S.round; c3Energy(h, 1); if(c3fx(h, 'c3pred')) drawCards(h, 1); }""",
+  """      if(K.c3anyCrit && h.status.c3pred && h.c3predR !== S.round){ h.c3predR = S.round; c3Energy(h, c3Cps(h, 'c3pred')); if(c3fx(h, 'c3pred')) drawCards(h, 1); }""")
+R("""applyStatus(t, 'c3static', c3fx(h, 'c3cond') ? 2 : 1);""", """applyStatus(t, 'c3static', (c3fx(h, 'c3cond') ? 2 : 1) * c3Cps(h, 'c3cond'));""")
+R("""addTempCard(h, 'sparkarrow', h.status.c3lord ? 2 : 1);""", """addTempCard(h, 'sparkarrow', 1 + c3Cps(h, 'c3lord'));""")
+R("""    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (c3fx(h, 'c3lord') ? 1.75 : 1.5));""", """    if(K.atk && h.status.c3lord && t.mindStun) amount = Math.round(amount * (1 + (c3fx(h, 'c3lord') ? .75 : .5) * c3Cps(h, 'c3lord')));""")
 R("""(!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) : 0);""", """(!now && h.status.c3apex && servantsOf(h).length === 1 ? (c3fx(h, 'c3apex') ? 2 : 1) * c3Cps(h, 'c3apex') : 0);""")
 R("""        if(half.has(t)) amount = Math.max(1, Math.round(amount * .5));""", """        if(half.has(t)) amount = Math.max(1, Math.round(amount * Math.min(1, .5 * c3Cps(h, 'koSplash'))));""")
 R("""  if(h.status.koDown) delete h.status.koDown;""", """  if(h.status.koDown){ h.status.koDown--; if(h.status.koDown <= 0) delete h.status.koDown; }""")
@@ -656,11 +457,6 @@ R("""  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV));
 """  const MVk = e.key === 'boss' ? 1.15 : 1;                            // Malgrath, the Hollow King: +15 % Schaden und Block
   if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV * MVk));
   if(it.block) it.block = Math.max(1, Math.round(it.block * e.mult * MV * MVk));""")
-R("""  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV * MVk));""", """  if(it.dmg) it.dmg = Math.max(1, Math.round(it.dmg * e.mult * MV * MVk * easyF()));""")
-R("""* mult * ENEMY_HP_MULT * partyHpMult()));
-  return {id:'e' + uid++""", """* mult * ENEMY_HP_MULT * partyHpMult() * easyF()));
-  return {id:'e' + uid++""")
-R("""const v = min === Infinity ? 0 : Math.max(1, Math.round(min * e.mult));""", """const v = min === Infinity ? 0 : Math.max(1, Math.round(min * e.mult * easyF()));""")
 # Mehrtreffer: stirbt das Ziel, gehen die restlichen Treffer auf den nächsten Gegner (dahinter, sonst davor)
 R("""            : pre ? (pre[k] && !pre[k].dead ? pre[k] : pick(AL)) : (enemyTarget && !enemyTarget.dead ? enemyTarget : pick(AL));""",
 """            : pre ? (pre[k] && !pre[k].dead ? pre[k] : c3NextTgt(pre[k], AL)) : (enemyTarget && !enemyTarget.dead ? enemyTarget : (enemyTarget = c3NextTgt(enemyTarget, AL)));""")
@@ -718,21 +514,8 @@ R("""if(p.from === 'avatar' && c3AvWildN(h) > 0) m2SpiritFx(h, v, c3AvWildN(h));
 R("""    case 'm2pick': { if(h && h.m2pick) m2DoPick(h, a.v); return; }""", """    case 'm2pick': { if(h && h.m2pick) return m2DoPick(h, a.v); return; }""")
 # Counter Punch: Kartentext kürzer (passte nicht mehr auf die Karte)
 R("""    L.push(`At ${FURY_NEED} Fury (start or end of your turn): deal <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> + 10% of your Max HP + 10% of the target's Max HP${s.punchHits > 1 ? ` ×${s.punchHits}` : ''} to the enemy with the most HP${""",
-"""    L.push(`${s.punchBoth ? 'Offensive: ' : ''}At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of your Max HP${s.punchEhp ? ` + <b class="up">${s.punchEhp}%</b> of its Max HP` : ''}${s.punchGuard ? ` + <b class="up">${s.punchGuard}</b> per Guard you have` : ''} to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
+"""    L.push(`At ${FURY_NEED} Fury: <b>${s.punchDmg}${s.punchRange ? `–${s.punchDmg + s.punchRange}` : ''}</b> damage + 10% of your Max HP${s.punchEhp ? ` + <b class="up">${s.punchEhp}%</b> of its Max HP` : ''} to the highest-HP enemy${s.punchHits > 1 ? ` ×${s.punchHits}` : ''}${""")
 R("""'Never drawn – it fires on its own. +1 Max HP per hit.');""", """'+1 Max HP per hit.');""")
-# 04.12.: Counter Punch zeigt Gift-/Debuff-Edelsteine (Poison, Burn, Ice) im Kartentext
-R("""'+1 Max HP per hit.');""", """...c3PunchFxLines(s), '+1 Max HP per hit.');""")
-R("""...c3PunchFxLines(s), '+1 Max HP per hit.');""", """...c3PunchFxLines(s), ...(s.punchBoth ? ['Defensive: <b>10</b> damage + 10% of your Max HP + <b class="up">' + (isFoil(c) ? 7 : 5) + '</b> per Guard you have.'] : []), '+1 Max HP per hit.');""")
-# 10.12.: Counter Punch laesst sich nur mit gewaehltem Kampfstil upgraden (canUpgrade in c30/ko_new.js umgehuellt)
-R("""const canUpgrade = c => !c.upgraded && !!upgradeKind(CARDS[c.key]);""", """let canUpgrade = c => !c.upgraded && !!upgradeKind(CARDS[c.key]);""")
-# 04.12.: Upgrade-Buffkarte mit Edelstein: Zahl im Upgrade-Text ersetzen (vorher blieb der feste Upgrade-Text stehen)
-R("""    else bt = s.buff.n !== d.buff.n && d.buffTextUp ? d.buffTextUp : s.buff.n !== d.buff.n ?""", """    else bt = s.buff.n !== d.buff.n && d.buffTextUp ? c3BuffUpText(c, s, d) : s.buff.n !== d.buff.n ?""")
-# 11.12.: Value-Edelstein auf Spannen-Angriffen: Min und Max um denselben Wert (vorher Max +2x)
-R("s.dmg += t*f; if(s.dmgMax) s.dmgMax += 2*t*f;", "s.dmg += t*f; if(s.dmgMax){ s.dmgMin += t*f; s.dmgMax += t*f; }")
-# 04.12.: Edelstein-Zeilen, die im Text fehlten (Nimbus auf Stormweaver-Karten, Ward-Edelstein auf Imprint-Karten)
-R("""  if(s.fury) L.push(`Gain <b>${s.fury}</b> Fury.`);""", """  if(s.fury) L.push(`Gain <b>${s.fury}</b> Fury.`);
-  if(s.ax && s.ax.gemNimbus) L.push(`Gain <b class="up">${s.ax.gemNimbus}</b> Thundercloud.`);
-  if(s.imprintWard && s.imprint) L.push(`Also Imprint a card: <b class="up">+${s.imprintWard}</b> Block.`);""")
 # 01.12.: einheitlich „Counter Punch“ statt altem Namen „Knockout Punch“ (gleiche Mechanik)
 R("""Your next Knockout Punch hits <b>${s.combo}</b>""", """Your next Counter Punch hits <b>${s.combo}</b>""")
 R("""Your next Knockout Punch hits <b>${s.reach}</b>""", """Your next Counter Punch hits <b>${s.reach}</b>""")
@@ -740,9 +523,8 @@ R("""return 'Knockout Punch only'""", """return 'Counter Punch only'""")
 # Pop Idol: Spotlight startet auf dem vordersten Verbündeten (nicht sie selbst)
 R("""const o = living().filter(u => u !== h && u.spec !== 'popidol').sort((a, b) => b.maxHp - a.maxHp)[0]; if(o) sgSpotSet(o, h);""",
 """const o = formationLiving().filter(u => u !== h && !u.ally && u.spec !== 'popidol')[0]; if(o) sgSpotSet(o, h);""")
-R("""The <span class="sgk">Spotlight</span> starts on the ally with the most HP. Whenever an enemy hits the Spotlight hero: <span class="sgk">+1 Cheer</span>.""", """She is always in the <span class="sgk">Spotlight</span>, and so is the frontmost ally. Whenever an enemy hits that ally: <span class="sgk">+1 Cheer</span>.""")   # 12.12.: Idol permanent im Spotlight
-R("""Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP.""", """The Pop Idol is always in the Spotlight. It also lies on an ally (2 with Prismatic Stage), at the start of the fight on the frontmost ally.""")   # 12.12.
-R("""Every Spotlight hero gets her Star Power damage bonus; whenever an enemy hits one, she gains 1 Cheer.""", """Every Spotlight hero gets her Star Power damage bonus; whenever an enemy hits one of her allies in it, she gains 1 Cheer.""")   # 12.12.
+R("""The <span class="sgk">Spotlight</span> starts on the ally with the most HP.""", """The <span class="sgk">Spotlight</span> starts on the frontmost ally.""")
+R("""Lies on one ally of the Pop Idol – at the start of the fight on the ally with the most HP.""", """Lies on one ally of the Pop Idol – at the start of the fight on the frontmost ally.""")
 # Koop: Desync-Bericht (Gast schickt die letzten Zustände an den Host, Host speichert sie zum Kopieren)
 R("""      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh);""", """      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh); try { c3DsReport(d.hq, d.hh); } catch(e){}""")
 R("""  listen('hello', msg => {                                         // bis zu drei Gäste""", """  listen('dsrep', msg => { try { c3DsGot(msg.data, msg.peer); } catch(e){} });
@@ -769,8 +551,6 @@ R("""  nightmareSkull(e);
 # ===== Testbericht 3 (Edelsteine) =====
 # Protection auf Angriffen: schlicht +X Block (keine Bedingungswerte)
 R("""      case 'protection': if(!s.block && !s.blockAll && gemFlexHas(s, 'blk')){""", """      case 'protection': if(!s.block && !s.blockAll && !d.dmg && !d.dmgMin && !d.blockStrike && gemFlexHas(s, 'blk')){""")
-# Protection-Edelstein: Block-Wert verdoppelt (2 x Stufe, Prismatic 12)
-R("""gemFlexAdd(s, 'blk', t*f); break; } if(!s.block && s.blockAll) s.blockAll += t*f; else s.block += t*f; break;""", """gemFlexAdd(s, 'blk', 2*t*f); break; } if(!s.block && s.blockAll) s.blockAll += 2*t*f; else s.block += 2*t*f; break;""")
 # Corruption-Edelstein bei 100: ALL-Block-Karten (Black Tide) bekommen ALL-Block (wird zum Flächenangriff)
 R("""    case 'corruptgem': if(corruptionOf() >= 100){ if(s.dmg) s.dmg += 2 * (t - 1) * f; else s.block += 2 * (t - 1) * f; }""",
 """    case 'corruptgem': if(corruptionOf() >= 100){ if(s.dmg) s.dmg += 2 * (t - 1) * f; else if(s.blockAll && !s.block) s.blockAll += 2 * (t - 1) * f; else s.block += 2 * (t - 1) * f; }""")
@@ -895,7 +675,7 @@ R("""(eh.hand.includes(c) || eh.draw.includes(c) || eh.discard.includes(c) || (e
 R("""function combatCards(h){ return [...(h.hand || []), ...(h.draw || []), ...(h.discard || [])]; }""", """function combatCards(h){ return [...(h.hand || []), ...(h.draw || []), ...(h.discard || []), ...(h.c3lim || [])]; }""")
 R("""for(const pile of [h.hand, h.draw, h.discard, h.vanished || [], h.deck]){""", """for(const pile of [h.hand, h.draw, h.discard, h.vanished || [], h.c3lim || [], h.deck]){""")
 # ---- Prismatic (Stufe 6, geheim): Daten in c30/prismatic.js, hier nur Ersetzungen ----
-R("""const gemRarity = g => g.rune ? 'rare' : RARITY_ORDER[g.tier - 1];""", """const gemRarity = g => g.rune ? (typeof runeRarOf === 'function' ? runeRarOf(g) : 'rare') : g.tier >= 6 ? 'prismatic' : RARITY_ORDER[g.tier - 1];""")
+R("""const gemRarity = g => g.rune ? 'rare' : RARITY_ORDER[g.tier - 1];""", """const gemRarity = g => g.rune ? 'rare' : g.tier >= 6 ? 'prismatic' : RARITY_ORDER[g.tier - 1];""")
 R("""const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier);""", """const gemFits = (t, tier) => GEM_TYPES[t].minTier <= tier && (!GEM_TYPES[t].maxTier || GEM_TYPES[t].maxTier >= tier) && (tier < 6 || !!GEM_TYPES[t].prism);""")
 R("""      if(gs.some(g => g.tier !== tier || g.rune)) return;   // Legendary → neuer Legendary
       const nt2 = Math.min(5, tier + 1);
@@ -980,8 +760,7 @@ R("""      console.warn('Koop: Desync bei Aktion', d.hq, STATE_HASH[d.hq], d.hh)
 R("""  if(e.code === 'version') return `Your game version differs from the host's (host: version ${e.host}). Restart the game so it updates, then try again.`;""", """  if(e.code === 'version') return `Version mismatch with the host – please restart the game to update, then try again.`;""")
 R("""      <button class="mbtn" id="mBack">Back</button>
     </div>
-    <div id="mConfirm" """, """      <div class="orow"><span>Send crash reports</span><div class="seg" id="optCrash"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
-      <div class="orow"><span>Diagnostics</span><button class="mbtn" id="optLog" onclick="alogExport()">Save log</button></div>
+    <div id="mConfirm" """, """      <div class="orow"><span>Diagnostics</span><button class="mbtn" id="optLog" onclick="alogExport()">Save log</button></div>
       <button class="mbtn" id="mBack">Back</button>
     </div>
     <div id="mConfirm" """)
@@ -989,9 +768,6 @@ R("""      <button class="mbtn" id="mBack">Back</button>
 # der neue Phasen-Intent kommt beim normalen Würfeln am Ende des Gegnerzugs (turn = 0 → erster Phasenzug). Gilt für Malgrath und Khepri.
 R("""    e.turn = 0; rollIntent(e);""", """    e.turn = 0; updateUnit(e);""")
 
-# 06.12.: High Roller wuerfelt ueber thRoll (Luck = 2 Wuerfel/hoeherer zaehlt, Rigged, Lady Luck, Hot Streak, Jackpot-Folgen, Sore Loser)
-R("""  const r = 1 + Math.floor(rng() * 6);
-  diceAnim(h, r); histNote(`🎲 rolled a ${r}`); await sleep(900);""", """  const r = (await thRoll(h)).r; await sleep(PREVIEW ? 0 : 500);""")
 # 01.12.: High Roller (Thief, Epic) war in der Grundfassung zu schwach (Gold-Gewinn 20 < Kosten 25): Basis spend 20, Verlust 8 HP, Gold-Gewinn 30; Upgrade bleibt darueber
 R("""spec:'thief', cost:1, type:'skill', ax:{spend:25, dice:1}, selfOnly:true, up:{ax:{spend:-10, dice:1}}, upText:'Spend 15 Gold, better odds'},""", """spec:'thief', cost:1, type:'skill', ax:{spend:20, dice:1}, selfOnly:true, up:{ax:{spend:-5, dice:1}}, upText:'Spend 15 Gold, better odds'},""")
 R("""'Roll a die: <b>1</b> lose 5 HP; <b>2–3</b> gain 20 Gold; <b>4–5</b> draw 3, gain 1 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 10 HP; <b>3–4</b> gain 20 Gold; <b>5</b> draw 3, gain 2 Energy; <b>6</b> gain 20 Gold, draw 3, gain 2 Energy.'""", """'Roll a die: <b>1</b> lose 5 HP; <b>2–3</b> gain 30 Gold; <b>4–5</b> draw 3, gain 1 Energy; <b>6</b> gain 30 Gold, draw 3, gain 2 Energy.' : 'Roll a die: <b>1–2</b> lose 8 HP; <b>3–4</b> gain 30 Gold; <b>5</b> draw 3, gain 2 Energy; <b>6</b> gain 30 Gold, draw 3, gain 2 Energy.'""")
@@ -1018,15 +794,6 @@ R("""    for(let k = 0; k < 2; k++){
 # Duel geht vor Taunt (Gladiator): Ziel/Anzeige des Duellgegners (Basis-Zielwahl atkTargets wird in duel.js umhuellt)
 R("""const h = tauntHero(); if(!h || e.dead) return;""", """const h0 = tauntHero(), h = h0 && c3TauntTgt(e); if(!h || e.dead) return;""")
 R("""const tx = tauntExtra(e); if(tx){ const tn = tauntHero();""", """const tx = tauntExtra(e); if(tx){ const tn = c3TauntTgt(e);""")
-# Curtain Call (Marionettist) ist kein Angriff: kein Taunt-Zusatzschlag/-pfeil
-R("""const tauntExtra = e => !e.dead && e.intent && !e.intent.dmg && tauntHero()""", """const tauntExtra = e => !e.dead && e.intent && !e.intent.dmg && !(e.elk === 'marionettist' && e.intent.elx === 'curtain') && tauntHero()""")
-# Zielpfeile: gleiche Ziele zu einem Pfeil zusammenlegen (mit Zahl), z.B. Tangle/Mehrfachtreffer auf denselben Helden
-R("""  if(!list.length) return;
-  const st = $('#stage'), sr = st.getBoundingClientRect(), k = stageScale();""", """  if(!list.length) return;
-  const arrN = new Map(); { const merged = []; for(const x of list){ const key = x[0].id + '|' + x[1]; if(arrN.has(key)) arrN.set(key, arrN.get(key) + 1); else { arrN.set(key, 1); merged.push(x); } } list = merged; }
-  const st = $('#stage'), sr = st.getBoundingClientRect(), k = stageScale();""")
-R("""    if(m !== 1) html += `<text x="${x2}" y="${y2 - 46}" text-anchor="middle" fill="#ff8a8a" font-size="16" font-weight="800" font-family="Inter,sans-serif">½</text>`;""", """    const nn = arrN.get(h.id + '|' + m) || 1, lab = (m !== 1 ? '½' : '') + (nn > 1 ? '\\u00d7' + nn : '');
-    if(lab) html += `<text x="${x2}" y="${y2 - 46}" text-anchor="middle" fill="#ff8a8a" font-size="${nn > 1 ? 20 : 16}" font-weight="800" font-family="Inter,sans-serif">${lab}</text>`;""")
 R("""    const tn = tauntHero();
     parts.push""", """    const tn = c3TauntTgt(e);
     parts.push""")
@@ -1034,17 +801,13 @@ R("""Taunted: also attacks <b>${tn.name}</b>""", """${c3DuelTaunter(e) ? 'Duel' 
 R("""const tauntH = tauntH0 && !TAUNT_KEEPS.has(atkOf(it)) ? tauntH0 : null;""", """const duelH = c3DuelTaunter(e), tauntH = !TAUNT_KEEPS.has(atkOf(it)) ? (duelH || tauntH0) : null;""")
 R("""`Taunted: <b>${T.name}</b> on""", """`${duelH ? 'Duel' : 'Taunted'}: <b>${T.name}</b> on""")
 R("""if(tx && taunter === h)""", """if(tx && (c3DuelTaunter(e) || taunter) === h)""")
-# 06.12.: Sonderschaden ausserhalb von it.dmg (Marionettist Curtain Call) in der Helden-Schadensvorschau: Hook incExtraHits(e, h) -> Liste roher Treffer
-R("""if(tx && (c3DuelTaunter(e) || taunter) === h) list.push(hitFor(tx));""", """if(tx && (c3DuelTaunter(e) || taunter) === h){ const tx2 = c3TauntPrev(e, tx); if(tx2) list.push(hitFor(tx2)); }   // Taunt-Schlag nach noch liegenden Fallen
-    try { if(typeof incExtraHits === 'function') for(const xv of incExtraHits(e, h)) list.push(hitFor(xv)); } catch(x){}""")
 R("""(u.hero ? !!et : !!tauntHero())""", """(u.hero ? !!et : !!tauntHero() && !c3DuelTaunter(u))""")
 
 # Thief Lucky Streak: Wuerfe vor Schaden/Block der Karte; Schadensvorschau zeigt Bereich
 R("""const KX = krPre(h, c, s, d, target, recipient);""", """const KX = krPre(h, c, s, d, target, recipient); await thRollPhase(h, c, s, d, KX, recipient);""")
-R("""const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm');""", """const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm' || (s.ax && (s.ax.thRoll || s.ax.c3 === 'thAllIn')) || (typeof c3PvOpts === 'function' && c3PvOpts(s)));""")
-R("""(typeof c3PvOpts === 'function' && c3PvOpts(s)));""", """(typeof c3PvOpts === 'function' && c3PvOpts(s)) || (typeof gamHas === 'function' && gamHas(s)));""")   # 09.12.: Gamble-Karten: Vorschau mit mehreren Wuerfen (Bereich)
+R("""const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm');""", """const rnd = !!(s.dmgMax || s.hitsMax || s.random || s.bonusRange || h.spec === 'drunkmaster' || S.affix === 'sandstorm' || (s.ax && (s.ax.thRoll || s.ax.c3 === 'thAllIn')));""")
 # Acolyte: Whisper-Karten bleiben am Zugende auf der Hand
-R("""const isRetain = c => !c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain); } catch(e){ return false; } })();""", """const isRetain = c => (typeof swKeepSpark === 'function' && swKeepSpark(c)) || (!c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain) || acHasWh(c); } catch(e){ return false; } })());""")
+R("""const isRetain = c => !c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain); } catch(e){ return false; } })();""", """const isRetain = c => !c.tmp && (() => { try { const s = stats(c); return !!(s.ax && s.ax.retain) || acHasWh(c); } catch(e){ return false; } })();""")
 # Kartentexte kuerzen (Textfeld-Ueberlauf 02.12.)
 exec(open('/home/claude/ev2/ovtext.py').read())
 R("""    const rr = ['rare', 'rare', 'rare', 'epic', 'legendary'][Math.floor(rng() * 5)];
@@ -1062,102 +825,3 @@ R("""h.gems.push(rn); if(!PREVIEW) floatText(h, '+1 Rune', 'gold-f'); updateCoun
 R("""ax:{goldPer:20, goldMax:10, loseGold:20}, up:{dmg:2, ax:{goldMax:2}}, upText:'8 damage, max +12'}""", """ax:{goldPer:20, goldAmt:2, goldMax:20, loseGold:20}, up:{dmg:2, ax:{goldMax:4}}, upText:'8 damage, max +24'}""")
 R("""L.push(`<b>+1</b> damage for every <b>${x.goldPer}</b> Gold you own""", """L.push(`<b${x.goldAmt > b('goldAmt') ? ' class="up"' : ''}>+${x.goldAmt || 1}</b> damage for every <b>${x.goldPer}</b> Gold you own""")
 R("""a += Math.min(x.goldMax || 99, Math.floor(g / x.goldPer));""", """a += Math.min(x.goldMax || 99, Math.floor(g / x.goldPer) * (x.goldAmt || 1));""")
-
-# 03.12.: Stormweaver-Umbau (ev2/c30/storm.js): Chain Lightning, Ziele (Rod/Branded), HUD-Zaehler
-R("""    if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', 1);   // Chain Lightning""", """    if(h.spec === 'stormweaver') swAfterPlay(h, c, s, d);   // Chain Lightning, Zaehler""")
-R("""? Array.from({length:hits}, () => pick(alive())) : null;   // Ziele vorher würfeln""", """? Array.from({length:hits}, () => swPick(c, alive())) : null;   // Ziele vorher würfeln""")
-R("""      if(u.spec === 'stormweaver'){ const n = (u.turnPlays || 0) % 3; html += `<div class="rh-spark" data-tip="Chain Lightning: ${n}/3 cards this turn – every 3rd card adds a Spark Arrow.">${SVG.spark.replace(/width="58" height="52"/, 'width="16" height="14"')}<b>${n}/3</b></div>`; }""", """      if(u.spec === 'stormweaver'){ html += swChainHud(u); }""")
-# 04.12.: Momentum-Symbol (Ranger): Farbe wie der Kartentyp (Attack rot, Skill lila, Block blau, Power gelb), Rune-Typwechsel kommt ueber cardD
-R("""const lt = u.lastType, kind = lt === 'attack' ? 'atk' : lt === 'block' ? 'blk' : lt ? 'skl' : 'none';""", """const lt = u.lastType, kind = lt === 'attack' ? 'atk' : lt === 'block' ? 'blk' : lt === 'buff' ? 'pwr' : lt ? 'skl' : 'none';""")
-R("""const icon = {atk:SVG.sword(.3), blk:SVG.shield(.3), skl:RHUD_MAGIC, none:''}[kind];""", """const icon = {atk:SVG.sword(.3), blk:SVG.shield(.3), skl:RHUD_MAGIC, pwr:RHUD_POWER, none:''}[kind];""")
-R("""const name = {atk:'an Attack', blk:'a Block card', skl:'a Skill', none:'nothing yet'}[kind];""", """const name = {atk:'an Attack', blk:'a Block card', skl:'a Skill', pwr:'a Power', none:'nothing yet'}[kind];""")
-R("""(red = Attack, blue = Block, green = Skill).""", """(red = Attack, purple = Skill, blue = Block, yellow = Power).""")
-R("""const RHUD_MAGIC = """, """const RHUD_POWER = `<svg width="16" height="16" viewBox="0 0 40 40"><path d="M20 3 L25 15 L38 16 L28 25 L31 37 L20 30 L9 37 L12 25 L2 16 L15 15Z" fill="#fff3c0"/></svg>`;
-const RHUD_MAGIC = """)
-# Nutzer 05.12.: Schaden/Debuffs der Mage-Ruestungen (Static/Flame/Frost Armor) zaehlen fuer den Helden (Statistik, Leaderboard)
-R("""if(st.staticArmor) dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor));""", """if(st.staticArmor) c3As(h, () => dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor)));""")
-R("""if(st.staticArmor){ dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor)); }""", """if(st.staticArmor){ c3As(h, () => dealDamage(e, st.maxRange ? st.staticArmor : rand(1, st.staticArmor))); }""")
-R("""if(st.flameArmor) applyStatus(e, 'burn', st.flameArmor);""", """if(st.flameArmor) c3As(h, () => applyStatus(e, 'burn', st.flameArmor));""", 2)
-R("""if(st.frostArmor) applyStatus(e, 'ice', st.frostArmor);""", """if(st.frostArmor) c3As(h, () => applyStatus(e, 'ice', st.frostArmor));""", 2)
-# Nutzer 05.12.: Dornen-Eigenschaden bei Einzelziel-Karten nur fuer das gerade anvisierte Ziel zeigen
-R("""  const hurt = {};                                                   // eigener Schaden""", """  const hurt = {}, hurtBy = {};                                      // eigener Schaden""")
-R("""if(r[e.id]) add(e.id, r[e.id]); addHurt(r);""", """if(r[e.id]) add(e.id, r[e.id]); addHurt(r); if(r._hurt){ const o = hurtBy[e.id] || (hurtBy[e.id] = {}); for(const k in r._hurt) o[k] = Math.max(o[k] || 0, r._hurt[k] || 0); }""")
-R("""    const st = u.el.querySelector('.hudstack'); if(st) st.prepend(el); else u.el.appendChild(el); }
-  for(const e of alive()){""", """    if(targeted){ const by = {}; for(const eid in hurtBy) by[eid] = hurtBy[eid][u.id] || 0; el.dataset.by = JSON.stringify(by); el.style.display = 'none'; }
-    const st = u.el.querySelector('.hudstack'); if(st) st.prepend(el); else u.el.appendChild(el); }
-  if(targeted) c3HurtSync();
-  for(const e of alive()){""")
-# Nutzer 05.12.: Fractured Halo Farben getauscht (Focused rot, Unstable gold)
-R("""triggers Wrath.', M2_ART.haloIcon('#ffd24a')]""", """triggers Wrath.', M2_ART.haloIcon('#ff5a3a')]""")
-R("""needed for Wrath.', M2_ART.haloIcon('#ff5a3a')]""", """needed for Wrath.', M2_ART.haloIcon('#ffd24a')]""")
-# Nutzer 04.12.: kein roter Schwebetext beim Diener-Beschwoeren
-R("""  floatText(h, `${sv.name}!`, 'crit-f');""", """""")
-# 04.12.: Boss-Rework (Quell-Patches fuer ev2/c30/bosses2.js)
-exec(open('/home/claude/ev2/bosses2.py').read())
-# 04.12.: Event-Gegner (Quell-Patches fuer ev2/c30/eventfoes2.js)
-exec(open('/home/claude/ev2/eventfoes2.py').read())
-# 05.12.: Neue Gegnerfiguren (ev2/c30/eart), alte Koerper/Waffen/Elite-/Boss-Bilder raus
-exec(open('/home/claude/ev2/enemyart.py').read())
-R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Steingolems neu gezeichnet, einzeln abschaltbar (REWORK_1208)
-R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208b.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 2 (Granite Titan, Crystal Giant, Steam Dreadnought, Dust Djinn, Brood Worm, Sandworm Ravager, Dust Devil), einzeln abschaltbar (REWORK_1208B)
-R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208c.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 2b Geister/Fledermaeuse/Bones/Imp neu gezeichnet, einzeln abschaltbar (REWORK_1208C)
-R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208d.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 4 Mirage Djinn, Colossal Sandworm, Hollow Crown Demon, Cactus Warlord, Khepri, Scarab Egg/Sun-Roller/Royal Scarab, Restless Dead, einzeln abschaltbar (REWORK_1208D)
-R("""\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""", '\n' + open(_D + 'eart/rework_1208e.js').read() + """\n/* Einbau: art-Korrekturen der Entwürfe übernehmen""")   # 08.12.: Teil 3B Phantom Duelist, Master of the House, Candle Imp, Herald, Blood Acolyte, Oilcan, Boiler Imp, Piston Brute, Rust Alchemist, einzeln abschaltbar (REWORK_1208E)
-exec(open('/home/claude/ev2/citadel_enemies.py').read())   # 06.12.: Clockwork Citadel Phase 2 (16 Gegner + Drone)
-
-# 06.12.: Spark Arrow (Token, char ranger ohne spec) im Glossar nur unter Stormweaver, nicht bei jedem Ranger
-R("""const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid));""", """const all = Object.keys(CARDS).filter(k => CARDS[k].char === hid && !CARDS[k].custom && (!CARDS[k].spec || CARDS[k].spec === spid) && !(k === 'sparkarrow' && spid !== 'stormweaver'));""")
-R("""const pool = Object.keys(CARDS).filter(k => !CARDS[k].custom && (!sub ||""", """const pool = Object.keys(CARDS).filter(k => !CARDS[k].custom && !(k === 'sparkarrow' && sub && sub.split(':')[1] !== 'stormweaver') && (!sub ||""")
-
-# 06.12.: Runen-Fusion – Aktion 'runefuse' im Reduzierer (Logik in c30/runefuse.js, rfuseApply)
-R("""    case 'fuse': {                                     // 3 Edelsteine""", """    case 'runefuse': return rfuseApply(h, a);
-    case 'fuse': {                                     // 3 Edelsteine""")
-
-# 06.12.: Oberflaechen-Pruefung (Bereich 6): Texte, Plural, Mittelpunkt
-R("""Servants with 20+ attack attack twice at the end of his turn.""", """From 20 attack, Servants attack twice.""")
-R("""Servants with 20+ attack attack twice at the end of your turn.""", """From 20 attack, Servants attack twice.""")
-R("""<h3>Choose one <span>· each hero for themselves</span></h3>""", """<h3>Choose one <span>(each hero for themselves)</span></h3>""")
-R("""The heroes recover fully. ${ROOMS_PER_RUN - S.room} rooms to go.""", """The heroes recover fully. ${ROOMS_PER_RUN - S.room} room${ROOMS_PER_RUN - S.room === 1 ? '' : 's'} to go.""")
-R("""ignored for ${S.hydrated} fights`""", """ignored for ${S.hydrated} fight${S.hydrated === 1 ? '' : 's'}`""")
-R("""`${h.name}: ${h.deck.length} cards`""", """`${h.name}: ${h.deck.length} card${h.deck.length === 1 ? '' : 's'}`""")
-R("""`Run – ${S.fight || 0} fights`""", """`Run – ${S.fight || 0} fight${(S.fight || 0) === 1 ? '' : 's'}`""")
-R("""<div class="gt-only">${t.skillDebuff ? 'Attacks and Skills that hit enemies' : 'Attacks only'}""", """<div class="gt-only">${t.skillDebuff ? 'Works on Attacks and Skills that hit enemies' : 'Works on Attacks only'}""")
-# 06.12.: Plural bei Zahl 1 (Zaehltexte aus Kartenwerten)
-R("""Your next ${n(x.sentN, b('sentN'))} attacks against""", """Your next ${n(x.sentN, b('sentN'))} attack${c30pl(x.sentN)} against""")
-R("""for ${m2v(x.scorchT, b('scorchT'))} turns.`]}""", """for ${m2v(x.scorchT, b('scorchT'))} turn${c30pl(m2v(x.scorchT, b('scorchT')))}.`]}""")
-R("""gain ${m2v(x.lnHits, b('lnHits'))} hits.`]}""", """gain ${m2v(x.lnHits, b('lnHits'))} hit${c30pl(m2v(x.lnHits, b('lnHits')))}.`]}""")
-R("""refreshed – ${tgt.m2scT} turns`""", """refreshed – ${tgt.m2scT} turn${c30pl(tgt.m2scT)}`""")
-exec(open('/home/claude/ev2/aimfx.py').read())   # 06.12.: cardHitGroup/tauntPeek gemeinsam fuer playCard + aimfx.js
-exec(open('/home/claude/ev2/music2.py').read())   # 06.12.: Musik pro Spielbereich + taktgenaue Ueberblendung
-# 09.12.: Starlight Constellation +50 % (8 -> 12 pro empowered Tick)
-R("if(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;", "if(typeof hdbTurnSkip === 'function' && hdbTurnSkip(h)) continue;\nif(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;")   # 10.12. Paket 6: eingefrorener Held setzt den Zug aus
-R("recipient.status.constel = (recipient.status.constel || 0) + 8;", "recipient.status.constel = (recipient.status.constel || 0) + (x.constelV || 12);")
-R("v += (t.status.constel || 8);", "v += (t.status.constel || 12);")
-R("""'3rd'} heal-over-time tick on the target heals <b>8</b> more.`""", """'3rd'} heal-over-time tick on the target heals <b${(x.constelV || 12) > 12 ? ' class="up"' : ''}>${x.constelV || 12}</b> more.`""")
-
-# 10.12.: Endboss Paket 1+2 (c30/finvote.js): Aktion 'deeper' mit Aufloese-Animation + Raum-40-Zweig, Aktion 'finready', victory() ohne runWon solange Abstimmung offen
-R("""      if(end) return runWon();
-      return enterMap();
-    }""", """      await bvResolveFx(end);
-      if(end){ finLeave(); return runWon(); }
-      if(finDescend()) return;
-      return enterMap();
-    }
-    case 'finready': return finReadyAct(a);""")
-R("""if(wasBoss && S.room >= ROOMS_PER_RUN) return runWon();""", """if(wasBoss && S.room >= ROOMS_PER_RUN && !finOpen()) return finEndRun();""")
-R("""The heroes recover fully. ${ROOMS_PER_RUN - S.room} room${ROOMS_PER_RUN - S.room === 1 ? '' : 's'} to go.""", """${finOpen() ? 'The heroes recover fully. Something stirs below.' : `The heroes recover fully. ${ROOMS_PER_RUN - S.room} room${ROOMS_PER_RUN - S.room === 1 ? '' : 's'} to go.`}""")
-# 11.12.: Killing Rhythm / Dance of Death: fest eingeschriebene Zahlen als Datenwerte (ax.rhythmE, rhythmD, danceE), damit Gems sie erfassen (c30/gem_vals.js)
-R("""'If you played <b>3+</b> cards this turn: gain <b>2</b> Energy, Invisible, Follow up.')); L.push(cnd(cndOn('cardsLess', 3), 'Else: draw <b>2</b> cards.')); }""", """`If you played <b>3+</b> cards this turn: gain <b>${x.rhythmE || 2}</b> Energy, Invisible, Follow up.`)); L.push(cnd(cndOn('cardsLess', 3), `Else: draw <b>${x.rhythmD || 2}</b> cards.`)); }""")
-R("""if(AX.prior >= 3){ s.energy = (s.energy || 0) + 2; s.invis = true; } else s.draw = (s.draw || 0) + 2; }""", """if(AX.prior >= 3){ s.energy = (s.energy || 0) + (x.rhythmE || 2); s.invis = true; } else s.draw = (s.draw || 0) + (x.rhythmD || 2); }""")
-R("""if(x.danceDiv) L.push(`Gain <b>1</b> Energy for every""", """if(x.danceDiv) L.push(`Gain <b>${x.danceE || 1}</b> Energy for every""")
-R("""if(e) s.energy = (s.energy || 0) + e; }""", """if(e) s.energy = (s.energy || 0) + e * (x.danceE || 1); }""")
-# 13.12.: Glossar Back Attack: Taunt lenkt um (Logik + Texte in ev2/tauntback.py; die Texte vom 12.12. entfallen)
-R('Always hits the enemy at the back – no target needed.', 'Hits the enemy at the back, no target needed. Taunt redirects it.')
-exec(open('/home/claude/ev2/tauntback.py').read())   # 13.12.: Back Attacks folgen Taunt (Spieler + Gegner)
-exec(open('/home/claude/ev2/goldrad.py').read())   # 13.12.: Siegesgold fuer alle Helden gleich
-# 13.12.: Schriften komplett eingebettet (c30/fonts.js) -> kein Abruf von Google Fonts mehr
-s = _re.sub(r'<link[^>]*fonts\.(?:googleapis|gstatic)\.com[^>]*>\s*', '', s)
-assert 'fonts.googleapis' not in s and 'fonts.gstatic' not in s, 'Google-Fonts-Verweis uebrig'
-# 13.12.: Anomaly/Forge-Oberflaeche (c30/anforge.js): Forge mit offener Kartenwahl laeuft wie Anomaly innen ueber showEventWork
-s = s.replace('</head>', '<style>' + open(_D + 'anforge.css').read() + '</style></head>', 1)
-R("if(ev.type === 'anomaly' && ev.entered) return showEventWork(ev);", "if((ev.type === 'anomaly' && ev.entered) || (typeof anfForgeOn === 'function' && anfForgeOn(ev))) return showEventWork(ev);")
