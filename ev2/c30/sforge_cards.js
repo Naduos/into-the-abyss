@@ -69,13 +69,13 @@ const SFK = {
   sf_dauntingvigil:{pk:x => [P('t', {tiers:[TIER('dmgPct<20', {block:x.v[0]}), TIER('dmgPct>=20&&dmgPct<40', {block:x.v[1]}), TIER('inDanger', {block:x.v[2], weakAtk:2}, {top:1})]})]},
 };
 /* ---------- Texte ---------- */
-const sfBold = t => t.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/\d+(?:[–-]\d+)?%?\+?/g, m => `<b>${m}</b>`)).join('');
+const sfBold = t => t.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/(?<![\u0002\d])\d+(?:[–-]\d+)?%?\+?/g, m => `<b>${m}</b>`)).join('');
 function sfLines(key, vi){
   const r = SFD_BY[key], out = [];
   for(const l of r.lines){
     let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
-    t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i], n = a[vi]; return `<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`; });
-    t = sfBold(t.replace(/<b[^>]*>\d+<\/b>/g, m => m.replace(/\d+/, q => '\u0001' + q + '\u0001'))).replace(/\u0001/g, '');
+    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i], n = a[vi]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
+    t = sfBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
     const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
     if(/^If /.test(t)) t = cnd(key === 'sf_shieldwalloath' && sfLive() && (() => { try { const m = sfThreat((CND_CTX.h || {}).id); return !!(m && m.inDanger); } catch(e){ return false; } })() || (key === 'sf_strikewhilehot' && sfLive() && (CND_CTX.h || {}).sfGiftRound === S.round), t);
     out.push(t);

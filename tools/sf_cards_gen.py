@@ -24,6 +24,8 @@ for e in d:
                 else: o.append(tk[0][j])
             lines.append(''.join(o))
         else: lines.append(vs)
+    if e['key'] == 'sf_undyingforge':   # Text zu lang fuer die Karte: gekuerzt, gleicher Sinn (14.12.)
+        lines = [['Until the end of the fight: each round, prepare %s Tailored Gift for the hero Soulforge protects: Defensive if In Danger, otherwise Offensive.' % x for x in ('a', 'a', 'a Foil', 'a Foil')], 'Vanish']
     cost = [e['cost']] + [e['costV'][v] for v in ['U', 'F', 'FU']]
     # Gift-Variante je Variante
     gv = []
