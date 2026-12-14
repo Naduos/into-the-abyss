@@ -146,6 +146,12 @@ _js += '\n' + open(_D + 'evlock.js').read()   # 13.12.: pro Klick genau eine Eve
 _js += '\n' + open(_D + 'dyncards.js').read()   # 13.12.: Laufzeit-Karten (Buddy) in S.dynCards, Wiederaufbau nach Snapshot/Spielstand; cardD-Platzhalter statt Absturz
 _js += '\n' + open(_D + 'waitov.js').read()   # 13.12.: Koop-Wartefenster (Waiting… is not done yet) bleibt stehen, nur Text wird getauscht; umhuellt postFlow/showOverlay/hideOverlay zuletzt
 _js += '\n' + open(_D + 'gem_yellow.js').read()   # 13.12.: Zahlen, die ein Edelstein veraendert hat, im Kartentext GELB (nicht Upgrade-Gruen); aeusserster cardDesc-Wrapper
+_js += '\n' + open(_D + 'chain_art.js').read() + '\n' + open(_D + 'chain_cards_data.js').read() + '\n' + open(_D + 'chain_cards_art.js').read()   # 15.12.: Chainweaver Rework: Bilder, Kartendaten (Generator tools/cw_cards_gen.py, tools/cw_art_gen.py)
+_js += '\n' + open(_D + 'chain_gems.js').read()   # 15.12.: Chainweaver Spec-Gems Resonance/Anchor (VOR chain_core.js: Gem-Wert steckt im Kartenwert, danach skaliert Resonating)
+_js += '\n' + open(_D + 'chain_core.js').read() + '\n' + open(_D + 'chain_cards.js').read()   # 15.12.: Chainweaver Soulbind-Register S.sb, Soul Mend, 44 Karten
+_js += '\n' + open(_D + 'chain_misc.js').read() + '\n' + open(_D + 'chain_gifts.js').read()   # 15.12.: Chainweaver Status, Glossar, Klassendaten, Buddy, 2 Gifts
+_js += '\n' + open(_D + 'chain_ui.js').read()   # 15.12.: Chainweaver Anzeige (Kanten-Plaketten, Soul-Mend-Leiste, Auswahlmenue, Animationen)
+exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 _js += '\n' + open(_D + 'goldfrom.js').read()   # 13.12.: Gold senden: Absender-Leiste "From" (eigene Helden), kein Zurueckspringen
 _js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knight/Elementar-Mage/Gladiator/Sonstiges): Werte; zuletzt

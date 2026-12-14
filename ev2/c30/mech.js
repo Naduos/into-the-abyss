@@ -344,7 +344,7 @@ async function c3Replay(h, list){
     if(h.dead || !alive().length || S.phase === 'won') break;
     const src = o.c; if(!CARDS[src.key]) continue;
     const cp = {...src, id:uid++, tmp:true, follow:false, imprints:src.imprints ? src.imprints.map(x => ({...x})) : undefined, gems:(src.gems || []).map(g => ({...g, fleeting:false}))};
-    delete cp.link; delete cp.resonant; delete cp.c3ret;
+    delete cp.c3ret;
     h.hand.push(cp); if(!PREVIEW) renderHand();
     h.c3noRec = true; S.c3depth = (S.c3depth || 0) + 1;
     try { await playCardInner(h, h.hand.indexOf(cp), pick(alive())); } finally { delete h.c3noRec; S.c3depth--; }

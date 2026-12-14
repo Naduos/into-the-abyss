@@ -45,10 +45,6 @@ function c30BlockReason(h, s){
   for(const k of ['engrave', 'eternalrune', 'eternityrune']) if(C[k]) C[k].ax = {...(C[k].ax || {}), c30PermOnce:1};
   set('spiritbulwark', {cost:2});
   set('threadheal', {healAll:2, up:{healAll:1}, upText:'Heal ALL 3'});
-  const pl = {tetherlash:6, boundblow:5, networkpulse:3, weavestrike:2, netlash:3, soulspear:7, soulstorm:3, finalchord:8};
-  for(const k in pl) if(C[k]) C[k].perLink = pl[k];
-  set('netlash', {dmg:3});
-  set('kinshield', {blockAll:3, perLinkBlock:2}); set('linkguard', {perLinkBlock:3}); set('bondshield', {perLinkBlock:3}); set('unbreakbond', {perLinkBlock:3});
   /* ---- Eldritch ---- */
   set('sleeperdreams', {draw:2});
   set('riptide', {perServant:2});
