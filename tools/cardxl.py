@@ -328,11 +328,20 @@ def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url=No
         ws.row_dimensions[r].height = max(18, est_lines(e['text'], sum(widths[4:W])) * 13 + 6)
         r += 1
     if with_img and img_url:
+        # EIN Sammelbild je Subklasse (dicht, 6 px Abstand), in einer zusammengefassten Zelle, Modus 4 = linksbuendig
         todo = [e for e in b['starter'] if os.path.exists(f"{jpgdir}/{e['key']}_N.jpg")]
-        sl = slots(1, 999); per = max(1, len(sl)); rr = r
-        for i in range(0, len(todo), per):
-            for (c0, c1), e in zip(sl, todo[i:i + per]): img_cell(rr, c0, c1, f"{img_url}/{e['key']}_N.jpg")
-            ws.row_dimensions[rr].height = 160 * 0.75 + 6; rr += 1
+        rr = r
+        if todo:
+            ims = [Image.open(f"{jpgdir}/{e['key']}_N.jpg").convert('RGB') for e in todo]
+            ih = ims[0].height; iw = sum(i.width for i in ims) + 6 * (len(ims) - 1)
+            col = Image.new('RGB', (iw, ih), (38, 38, 38)); x = 0
+            for i in ims: col.paste(i, (x, 0)); x += i.width + 6
+            name = f"_starter_{sh['spec']}.jpg"; col.save(f"{jpgdir}/{name}", quality=85)
+            acc = 0; n = 0
+            while n < len(pxw) and acc < iw + 4: acc += pxw[n]; n += 1
+            if n > 1: ws.merge_cells(start_row=rr, start_column=1, end_row=rr, end_column=n)
+            x = ws.cell(rr, 1); x.value = f'=IMAGE("{img_url}/{name}",4,{ih},{iw})'; x.border = box
+            ws.row_dimensions[rr].height = (ih + 4) * 0.75; rr += 1
         r = rr
     elif with_img:
         # Jedes Bild ohne Versatz an den Anfang einer eigenen Spalte: Google Sheets kappt Versaetze
