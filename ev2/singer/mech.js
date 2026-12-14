@@ -464,7 +464,6 @@ krPost = async function(h, c, s, d, K){
     if(x.sgBlockPerCheer) gainBlock(h, Math.floor(sgS(h).cheer / 2), true);
     if(x.sgSpotMove) sgSpotSet(rec, h);
     if(x.sgSpotTake) sgSpotSet(h, h);
-    if(x.sgDiva){ h.status.sgDiva = 1; if(!PREVIEW) updateUnit(h); }   // 13.12.: bis zum naechsten Rundenstart +1 Cheer statt -4 bei Treffern
     if(x.sgGuardSelf) applyStatus(h, 'guard', x.sgGuardSelf);
     if(x.sgViral){ h.sgViral = (h.sgViral || 0) + 1; if(!PREVIEW) updateUnit(h); }
     if(x.sgBackup) sgSpotEach(s).forEach(u => gainBlock(u, x.sgBackup, true));
@@ -547,12 +546,11 @@ const _sgDD = dealDamage;
 dealDamage = function(t, amount){
   const atk = S.actor, enemyHit = t && t.hero && atk && !atk.hero && !S.dotTick && !S.piSub;   // piSub: Anteil aus Shared Spotlight loest Cheer/Blinding nicht noch einmal aus
   const dmg = _sgDD(t, amount);
-  if(t && t.hero && !t.dead && t.spec === 'popidol' && t.status.sgDiva && S.piSub && atk && !atk.hero && !S.dotTick && dmg > 0) sgIdolCheer(t, 1);   // Diva Moment: auch der Anteil aus Shared Spotlight zaehlt als Treffer
   if(!enemyHit || t.dead) return dmg;
   const spot = sgInSpotMain(t);                                         // Cheer-Regeln nur fuers Haupt-/Timed-Spotlight (Idol-Dauerspot zaehlt hier nicht)
   if(t.spec === 'popidol'){
     if(t.status.sgShowGo) sgIdolCheer(t, c3fx(t, 'sgShowGo') ? 2 : 1);
-    else if(dmg > 0 && !spot) sgIdolCheer(t, t.status.sgDiva ? 1 : -4);   // Nutzer 05.12.: -4 pro unblockten Treffer (auch je Treffer eines Mehrfachangriffs)
+    else if(dmg > 0 && !spot) sgIdolCheer(t, -4);   // Nutzer 05.12.: -4 pro unblockten Treffer (auch je Treffer eines Mehrfachangriffs)
   }
   if(spot) for(const i of living()) if(i.spec === 'popidol') sgIdolCheer(i, 1);
   if(sgInSpot(t)){
@@ -593,7 +591,6 @@ startTeamTurn = async function(){
   for(const h of heroList()) if(!h.dead) sgGiveChangeCard(h);
   if(S.sgRequiem && S.sgRequiem.round !== S.round) S.sgRequiem = null;
   sgSpotSync();
-  for(const h of heroList()) if(h.status && h.status.sgDiva){ delete h.status.sgDiva; if(!PREVIEW) updateUnit(h); }   // Diva Moment endet zum Rundenstart
   return _sgSTT.apply(this, arguments);
 };
 /* ---------- Kartenpool: Favourite Song / Headphones / Polyphony schließen sich aus ---------- */
@@ -628,7 +625,6 @@ krKeywords = function(c, s, d, add){
   if(!d || (d.char !== 'singer' && !(s.ax && (s.ax.sgEncore || s.ax.sgGemHype)))) return;
   const x = s.ax || {}, txt = JSON.stringify(x);
   if(x.sgEncore) add('Encore');
-  if(x.sgDiva) add('Cheer');
   if(d.choose) add('Choose');
   if(x.sgSpotMove || x.sgSpotTake || x.sgBackup || x.sgCollab || x.sgBlind || (s.buff && ['sgPrism', 'sgLegends'].includes(s.buff.key))) add('Spotlight');
   if(x.sgChange) add('Change Melody');

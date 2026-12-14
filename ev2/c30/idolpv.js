@@ -14,8 +14,8 @@ function c3IdolLossFor(e){
       let v = m === 1 ? attackValue(e, it.dmg) : Math.max(1, Math.round(attackValue(e, it.dmg) * m));
       const a = Math.min(blk, v); blk -= a; v -= a; if(v > 0) n++;
     }
-    const dv = !!(h.status && h.status.sgDiva), lose = dv ? Math.min(n, Math.max(0, sgIdolMax(h) - (sgS(h).cheer || 0))) : Math.min(n * C3_IDOL_LOSS, sgS(h).cheer || 0);
-    if(lose > 0) out.push([h, dv ? lose : -lose, n]);
+    const lose = Math.min(n * C3_IDOL_LOSS, sgS(h).cheer || 0);
+    if(lose > 0) out.push([h, -lose, n]);
   }
   return out;
 }

@@ -195,18 +195,17 @@ Object.assign(STATUS, {
   sgCurtain:   {icon:'sgCurtainIcon', tip:n => `Curtain Call: after each Ovation, Shutdown or Tumult, ${n > 1 ? n + ' Encore! cards are' : 'an Encore! card is'} added to your hand next turn.`},
   sgWorldTour: {icon:'sgTourIcon', tip:n => `World Tour: gain ${n} Cheer and ${n} Boo at the start of each of your turns.`},
   sgShowGo:    {icon:'sgShowIcon', flag:true, tip:(n, u) => 'The Show Must Go On: no Cheer lost when hit; +' + (c3fx(u, 'sgShowGo') ? 2 : 1) + ' Cheer whenever an enemy hits you.'},
-  sgDiva:      {icon:'sgDivaIcon', flag:true, tip:() => 'Diva Moment: until your next turn, you gain 1 Cheer instead of losing Cheer each time you are hit.'},
   sgStagePres: {icon:'sgStageIcon', flag:true, tip:() => 'Stage Presence: Star Power gives +1 damage per 3 Cheer.'},
   sgChart:     {icon:'sgChartIcon', tip:n => `Chart Topper: max Cheer 30, +${n} Cheer at the start of each of your turns.`},
   sgPrism:     {icon:'sgPrismIcon', show:(n, u) => { try { return c3Cps(u, 'sgPrism'); } catch(e){ return n; } }, tip:(n, u) => { let m = 2; try { m = 1 + c3Cps(u, 'sgPrism'); } catch(e){} return 'Prismatic Stage ' + (m - 1) + ': the Spotlight can be on ' + (m + 1) + ' heroes, counting the Pop Idol.'; }},
   sgSuperstar: {icon:'sgSuperIcon', flag:true, tip:(n, u) => 'Superstar: Encore costs 1 less Cheer; every Encore draws ' + (c3fx(u, 'sgSuperstar') ? 2 : 1) + '.'},
   sgLegends:   {icon:'sgLegendIcon', tip:(n, u) => `Legends Never Die: once this fight, survive a deadly hit with ${c3fx(u, 'sgLegends') ? 10 : 1} HP, full Cheer and the Spotlight${n >= 2 ? ' (+15 Block)' : ''}.`},
   sgShut:      {icon:'sgShutIcon', flag:true, locked:true, tip:() => 'Shutdown: its buffs are silenced until the end of its next turn.'},
-  sgSpotIdol:  {icon:'sgSpotIcon', flag:true, locked:true, tip:() => 'Spotlight: the Pop Idol is always in the Spotlight, in addition to the frontmost ally. Cards and effects that count Spotlight heroes include her. She still loses Cheer when she is hit, unless Diva Moment is active. Unremovable.'},
+  sgSpotIdol:  {icon:'sgSpotIcon', flag:true, locked:true, tip:() => 'Spotlight: the Pop Idol is always in the Spotlight, in addition to the frontmost ally. Cards and effects that count Spotlight heroes include her. She still loses Cheer when she is hit. Unremovable.'},
   sgSpotlight: {icon:'sgSpotIcon', flag:true, locked:true, tip:(n, u) => { let b = 0; try { b = sgStarBonus(u) || 0; } catch(e){} return 'Spotlight: Attacks deal +1 damage per hit for every ' + (function(){ try { return sgStarPer(living().find(x => x.spec === 'popidol') || {}); } catch(e){ return 4; } })() + ' Cheer of the Pop Idol (now +' + b + '). Hits on this hero give her 1 Cheer.'; }},
 });
 Object.assign(STATUS_LABEL, {sgMelancholy:'Melancholy', sgDrive:'Drive', sgLament:'Lament', sgMetro:'Metronome', sgSustain:'Sustain', sgPoly:'Polyphony', sgMagnum:'Magnum Opus', sgDrawNext:'Extra draw', sgOvation:'Ovation',
-  sgHypeTrain:'Hype Train', sgHaters:'Haters Gonna Hate', sgPlatinum:'Platinum Record', sgRiot:'Riot Starter', sgGoat:'G.O.A.T.', sgWorldTour:'World Tour', sgCurtain:'Curtain Call', sgShowGo:'The Show Must Go On', sgDiva:'Diva Moment', sgStagePres:'Stage Presence',
+  sgHypeTrain:'Hype Train', sgHaters:'Haters Gonna Hate', sgPlatinum:'Platinum Record', sgRiot:'Riot Starter', sgGoat:'G.O.A.T.', sgWorldTour:'World Tour', sgCurtain:'Curtain Call', sgShowGo:'The Show Must Go On', sgStagePres:'Stage Presence',
   sgChart:'Chart Topper', sgPrism:'Prismatic Stage', sgSuperstar:'Superstar', sgLegends:'Legends Never Die', sgShut:'Shutdown', sgSpotlight:'Spotlight', sgSpotIdol:'Spotlight'});
 ['sgMelancholy', 'sgDrive', 'sgLament', 'sgShut', 'sgSpotlight', 'sgSpotIdol'].forEach(k => LOCKED_BUFFS.add(k));
 try { ['sgMelancholy','sgDrive','sgLament','sgMetro','sgSustain','sgPoly','sgMagnum','sgHypeTrain','sgHaters','sgPlatinum','sgRiot','sgGoat','sgWorldTour','sgCurtain','sgShowGo','sgStagePres','sgChart','sgPrism','sgSuperstar','sgLegends','sgSpotlight','sgSpotIdol','sgOvation'].forEach(k => RADIUS_NO_BUFF.add(k)); } catch(e){}

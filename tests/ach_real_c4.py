@@ -36,12 +36,12 @@ J['sp_diss'] = (['singer'], ['dissrapper'], """
 J['sp_pop_2'] = (['singer', 'knight', 'mage', 'assassin'], ['popidol', 'templar', 'elemental', 'thief'], """
   R.fullhp(); const hs = heroList(); const idol = hs.find(u => u.spec === 'popidol'); R.big(); const seen = new Set(); const mark = () => hs.forEach(u => { if(sgInSpot(u)) seen.add(u.id); }); let g3 = null; const log = [];
   mark(); const others = hs.filter(u => u !== idol);
-  for(let i = 0; i < others.length; i++){ await R.turn(idol, ['sgstepinto'], others[i]); mark(); log.push(hs.map(u => sgInSpot(u) ? 1 : 0).join('')); await sleep(100); await R.endTurn(); R.fullhp(); R.big(); mark(); if(seen.size === 3) g3 = achGot('sp_pop_2'); }
-  await R.turn(idol, ['sgdivamoment'], null); mark(); await R.killAll(); await sleep(450); return {log, seen:seen.size, g3, got:achGot('sp_pop_2'), want:seen.size >= 4};""")
+  for(let i = 0; i < 14 && seen.size < 4; i++){ await R.turn(idol, ['sgstepinto'], null); mark(); log.push(hs.map(u => sgInSpot(u) ? 1 : 0).join('') + '|' + hs.map(u => u.spec + (u.status.sgSpotT | 0)).join(',') + '|' + (S.sgSpot || []).join(',')); await sleep(100); await R.endTurn(); R.fullhp(); R.big(); mark(); if(seen.size === 3) g3 = achGot('sp_pop_2'); }
+  await R.turn(idol, ['sgdivamoment'], others[0]); mark(); await R.killAll(); await sleep(450); return {log, seen:seen.size, g3, got:achGot('sp_pop_2'), want:seen.size >= 4};""")
 J['sp_pop_2n'] = (['singer', 'knight', 'mage', 'assassin'], ['popidol', 'templar', 'elemental', 'thief'], """
   R.fullhp(); const hs = heroList(); const idol = hs.find(u => u.spec === 'popidol'); R.big(); const seen = new Set(); const mark = () => hs.forEach(u => { if(sgInSpot(u)) seen.add(u.id); });
   mark(); const others = hs.filter(u => u !== idol);
-  for(let i = 0; i < 2; i++){ await R.turn(idol, ['sgstepinto'], others[i]); mark(); await sleep(100); await R.endTurn(); R.fullhp(); R.big(); mark(); }
+  for(let i = 0; i < 2; i++){ await R.turn(idol, ['sgstepinto'], null); mark(); await sleep(100); await R.endTurn(); R.fullhp(); R.big(); mark(); }
   await R.killAll(); await sleep(450); return {seen:seen.size, got:achGot('sp_pop_2'), want:false};""")
 J['sp_pop_1'] = (['singer', 'knight', 'mage', 'assassin'], ['popidol', 'templar', 'elemental', 'thief'], """
   R.fullhp(); const hs = heroList(); const idol = hs.find(u => u.spec === 'popidol'); const A = hs.find(u => sgInSpot(u) && u !== idol), B = hs.find(u => u !== idol && u !== A); R.big(); const log = [];

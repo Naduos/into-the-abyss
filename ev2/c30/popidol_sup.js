@@ -201,10 +201,10 @@ C3H.pidm = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.
   piJoinMore(r, Math.max(0, s.extra || 0), s.ax.piR); }};
 Object.assign(CARDS.sgstepinto, {c3kw:[SP], c3fix:(s, x, L) => { L.unshift(`A random hero joins the <b>${SP}</b> for ${x.piR} ${rnd(x.piR)}.`); L.push(...sgPiLines(s, {noFallback:true, join:true})); }});
 Object.assign(CARDS.sgdivamoment, {c3kw:[SP, 'Guard'], c3txt:(s, x, b) => [`The hero joins the <b>${SP}</b> for ${x.piR} ${rnd(x.piR)}.`, `Gain ${V(x, b, 'sgGuardSelf')} Guard.`, ...sgPiLines(s, {noFallback:true, join:true})]});
-{ const _af = applyFoil; applyFoil = function(s, d){                       // Meet & Greet: Foil 8, Foil+ 10 Heal (Kosten bleiben)
+{ const _af = applyFoil; applyFoil = function(s, d){                       // Meet & Greet: Foil 8, Foil+ 10 Heal (Kosten 0 wie vorher)
     if(!(s && s.ax && s.ax.sgMeet > 0)) return _af.apply(this, arguments);
-    const c0 = s.cost, up = !!s.upgraded, r = _af.call(this, s, d);
-    s.cost = c0; delete s.foilCost; if(s.foilDraw){ s.draw = 0; delete s.foilDraw; }
+    const up = !!s.upgraded, r = _af.call(this, s, d);                     // Foil: Kosten 0 (Standard) und Heal 8, Foil+ Heal 10
+    if(s.foilDraw){ s.draw = 0; delete s.foilDraw; }
     s.ax = {...s.ax, sgMeet:up ? 10 : 8}; return r; }; }
 
 /* Ziel pruefen (auf allen Clients gleich): Idol als Ziel von Guest Spot / Star Maker, Big Reveal ohne Timed Spotlight */

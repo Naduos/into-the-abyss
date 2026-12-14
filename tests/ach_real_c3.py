@@ -81,8 +81,8 @@ J['sp_pop_1'] = (['singer', 'knight', 'mage', 'assassin'], ['popidol', 'templar'
   await sleep(450); return {log, got:achGot('sp_pop_1'), want:true};""")
 J['sp_pop_2'] = (['singer', 'knight', 'mage', 'assassin'], ['popidol', 'templar', 'elemental', 'thief'], """
   R.fullhp(); const hs = heroList(); const idol = hs[0]; R.big(); const seen = new Set(); const mark = () => hs.forEach(u => { if(sgInSpot(u)) seen.add(u.id); }); let g3 = null;
-  for(let i = 1; i < hs.length; i++){ await R.turn(idol, ['sgstepinto'], hs[i]); mark(); await sleep(100); await R.endTurn(); R.fullhp(); R.big(); mark(); if(i === 2) g3 = achGot('sp_pop_2'); }
-  await R.turn(idol, ['sgdivamoment'], null); mark(); await R.killAll(); await sleep(450); return {seen:seen.size, g3, got:achGot('sp_pop_2'), want:seen.size >= 4};""")
+  for(let i = 0; i < 14 && seen.size < 4; i++){ await R.turn(idol, ['sgstepinto'], null); mark(); await sleep(100); await R.endTurn(); R.fullhp(); R.big(); mark(); if(seen.size === 3) g3 = achGot('sp_pop_2'); }   // Step Into the Light: Zufallsheld, 1 Runde
+  await R.turn(idol, ['sgdivamoment'], hs[1]); mark(); await R.killAll(); await sleep(450); return {seen:seen.size, g3, got:achGot('sp_pop_2'), want:seen.size >= 4};""")
 HARD = os.environ.get('HARDALL') == '1'
 MODS8 = ['tightPockets', 'dimDoses', 'eliteEscort', 'inflation', 'fragileGems', 'abyssCurse', 'shortFuse', 'fogOfWar']
 async def main():
