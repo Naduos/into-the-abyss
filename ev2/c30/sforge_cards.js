@@ -87,7 +87,7 @@ const SFC = {};
 for(const r of SFD){
   const K = SFK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(vOf(r, 0), 0) : {};
   const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, ax:{c3:'sfp', sfV:0}, up:{ax:{sfV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', sf:{r, K},
-    c3fix:(s, x, L) => { L.length = 0; L.push(...sfLines(r.key, x.sfV | 0)); }};
+    c3fix:(s, x, L) => { L.length = 0; L.push(...sfLines(r.key, x.sfV | 0)); if(typeof sfGemLines === 'function') sfGemLines(L, r, x); }};
   if(!r.basic) d.spec = 'soulforger';
   if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes') d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
   if(tg === 'ALL heroes') d.sfAllTag = true;
@@ -114,7 +114,8 @@ C3H.sfp = {
     const r = d.sf.r, K = d.sf.K, vi = s.ax.sfV | 0, t = K0.c3r && K0.c3r.hero && !K0.c3r.dead ? K0.c3r : h;
     const x = {h, t, K:K0, s, vi, v:vOf(r, vi), gv:r.gv[vi], c};
     if(K.now) K.now(x);
-    if(K.pk) for(const op of K.pk(x)){
+    if(K.now && typeof sfGemNow === 'function') sfGemNow(x);        // Gilding auf Undying Forge (sforge_gems.js)
+    if(K.pk) for(const op of (typeof sfGemOps === 'function' ? sfGemOps(K.pk(x), c, d) : K.pk(x))){
       const L = op.to === 'all' ? living() : [op.to === 'self' ? h : t];
       for(const u of L) for(const rd of (op.rounds || [1])) sfPrepare(u.id, op.p, {by:h.id, due:(S.round || 0) + rd});
     }
@@ -169,12 +170,12 @@ GLOSS_STATUS.push(
 try { KW_SCAN = null; } catch(e){}
 window.sfMocF = () => sfSum(h => h.sfMoCf);
 window.sfSpiteN = () => sfSum(h => h.status.sfSpite);
-window.sfPassiveExtra = s => s.sfRtB || 0;
+window.sfPassiveExtra = s => (s.sfRtB || 0) + (typeof sfGemDeckBlock === 'function' ? sfGemDeckBlock(s) : 0);
 window.sfPassivePost = (s, t, m) => {
   if(PREVIEW) return;
   if(s.status.sfRoutine) sfPrepare(t.id, {tempered:true}, {by:s.id, due:S.round});
   const n = s.status.sfUndying || 0;
-  for(let i = 0; i < n; i++) sfPrepare(t.id, {gift:m && m.inDanger ? 'def' : 'off', giftVar:i < (s.sfUndF || 0) ? 'F' : 'N'}, {by:s.id});
+  for(let i = 0; i < n; i++) { const gv = i < (s.sfUndF || 0) ? 'F' : 'N', g = s.sfUndG; sfPrepare(t.id, g ? {gift:m && m.inDanger ? 'def' : 'off', giftVar:'T', giftBase:gv, giftBlk:g.blk} : {gift:m && m.inDanger ? 'def' : 'off', giftVar:gv}, {by:s.id}); }
 };
 window.sfAttune = h => { for(const x of heroList()) if(!x.dead && x.status.sfAtt > 0) gainBlock(h, x.status.sfAtt, true); };
 /* Nothing Wasted: vor dem Block-Reset der neuen Runde; Block wird als Vorbereitung fuer diese Runde gewaehrt */
@@ -192,7 +193,7 @@ window.sfAttune = h => { for(const x of heroList()) if(!x.dead && x.status.sfAtt
     try { if(t && t.hero && t.hp <= 0 && t.sfSurv === S.round && t.status.sfSurvive){ t.hp = 1; t.sfSurv = 0; delete t.status.sfSurvive; if(!PREVIEW){ floatText(t, 'Against All Odds!', 'heal-f'); updateUnit(t); } } } catch(e){}
     return _im.apply(this, arguments); }; }
 const SF_RESET = h => { for(const k of ['sfSpite', 'sfMoC', 'sfNW', 'sfAtt', 'sfRoutine', 'sfUndying', 'sfTitan', 'sfSurvive']) delete h.status[k];
-  for(const k of ['sfMoCf', 'sfNWc', 'sfRtB', 'sfUndF', 'sfMade', 'sfMadeR', 'sfGiftRound', 'sfTitan', 'sfSurv']) delete h[k]; };
+  for(const k of ['sfMoCf', 'sfNWc', 'sfRtB', 'sfUndF', 'sfMade', 'sfMadeR', 'sfGiftRound', 'sfTitan', 'sfSurv', 'sfUndG']) delete h[k]; };
 { const _s = krFightStart; krFightStart = function(h){ const r = _s.apply(this, arguments); try { SF_RESET(h); } catch(e){} return r; }; }
 { const _e = krFightEnd; krFightEnd = function(h){ const r = _e.apply(this, arguments); try { SF_RESET(h); } catch(e){} return r; }; }
 /* Klasse: Startdeck */

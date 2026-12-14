@@ -168,7 +168,7 @@ function sfPrepFx(h){
 }
 function sfAdd(acc, p){ for(const k of SF_NUM) if(p[k] > 0) acc[k] = (acc[k] || 0) + p[k];
   if(p.gift){ const n = Math.max(1, p.giftN || 1), v = SF_VARS.includes(p.giftVar) ? p.giftVar : 'N';
-    for(const kind of p.gift === 'both' ? ['off', 'def'] : [p.gift]) for(let i = 0; i < n; i++) acc.gifts.push({kind, v}); } }
+    for(const kind of p.gift === 'both' ? ['off', 'def'] : [p.gift]) for(let i = 0; i < n; i++) acc.gifts.push(p.giftBlk || p.giftBase ? {kind, v, base:p.giftBase || null, blk:p.giftBlk || 0} : {kind, v}); } }   // Gilding: Zusatzfelder
 function sfFlat(pkg, m, acc){                                            // Paket + zutreffende Stufen in acc summieren
   const own = {gifts:[]}; sfAdd(own, pkg);
   if(pkg.scale && m){ const q = pkg.scale, v = Math.min(q.max || 1e9, (m[q.m] || 0) * q.thorns); if(v > 0) own.thorns = (own.thorns || 0) + v; }   // z. B. 2 Thorns je Angriff, max 8
@@ -252,7 +252,7 @@ function sfDefGift(key, def, spec, kind){
   CARDS[key] = def; (SF_GIFTS[spec] = SF_GIFTS[spec] || {})[kind] = key; return def;
 }
 const sfGiftKey = (h, kind) => { const g = h && SF_GIFTS[h.spec]; return g && g[kind] && CARDS[g[kind]] ? g[kind] : null; };
-function sfDeliverGift(heroId, kind, v){
+function sfDeliverGift(heroId, kind, v, gx){
   const h = S.heroes[heroId]; if(!h || h.dead) return null;
   const key = sfGiftKey(h, kind); if(!key) return null;
   v = SF_VARS.includes(v) ? v : 'N';
@@ -260,7 +260,9 @@ function sfDeliverGift(heroId, kind, v){
   const toHand = (h.hand || []).length < MAX_HAND;
   if(toHand) h.hand.push(c); else h.discard.push(c);
   c.sfFull = !toHand;
+  if(gx && gx.base && gx.base !== 'N' && gx.base !== 'T') c.sfBase = gx.base;     // Gilding: Zahlen = Maximum aus Karten-Fassung und T
   if(typeof sfAttune === 'function') sfAttune(h);
+  if(gx && gx.blk > 0){ try { gainBlock(h, gx.blk, true); } catch(e){} }     // Gilding: Block bei Ankunft
   return c;
 }
 const sfGiftVarOf = c => c && c.sfGift ? (c.sfv || (c.tempered ? 'T' : c.foil ? (c.upgraded ? 'FU' : 'F') : c.upgraded ? 'U' : 'N')) : null;
@@ -293,7 +295,7 @@ const sfGiftVarOf = c => c && c.sfGift ? (c.sfv || (c.tempered ? 'T' : c.foil ? 
       for(const h of heroList()){
         const q = h.sfGiftQ || []; if(!q.length) continue; h.sfGiftQ = [];
         if(h.dead) continue;
-        for(const g of q){ if(sfDeliverGift(h.id, g.kind, g.v)){ any = true; if(typeof sfAchCount === 'function') sfAchCount('gifts', 1); } }
+        for(const g of q){ if(sfDeliverGift(h.id, g.kind, g.v, g)){ any = true; if(typeof sfAchCount === 'function') sfAchCount('gifts', 1); } }
         if(!PREVIEW){ try { if(S.active === h.id) renderHand(); else updateUnit(h); sfGiftFx(h); } catch(e){} }
       }
       if(any && !PREVIEW) try { refreshUI(); } catch(e){}

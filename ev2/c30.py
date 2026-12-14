@@ -155,6 +155,7 @@ _js += '\n' + open(_D + 'sforge_cards_data.js').read() + '\n' + open(_D + 'sforg
 _js += '\n' + open(_D + 'sforge_gifts_art.js').read()   # 14.12.: Soulforger Phase 2: Bilder der 44 Tailored Gifts
 _js += '\n' + open(_D + 'sforge_gifts.js').read()   # 14.12.: Soulforger Phase 2: 44 Tailored Gifts (nach sforge2.js)
 _js += '\n' + open(_D + 'sforge_ach.js').read()   # 14.12.: Soulforger-Achievements Foresight + Smith's Gift (Regel 21)
+_js += '\n' + open(_D + 'sforge_gems.js').read()   # 14.12.: Soulforger Spec-Gems Quenching + Gilding (gems.md)
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 12.12.: Objekt-Ziele (Reactor Core, e.objOnly) zaehlen nicht als Gegner fuer alive()/rearmost()/Zufall; Anwaehlen per Klick/Drag bleibt moeglich
 _al = "const alive = () => S.enemies.filter(e => !e.dead);"
