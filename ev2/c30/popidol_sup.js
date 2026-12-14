@@ -33,7 +33,7 @@ BUFF_LEVEL_KEYS.sgResid = 'min'; BUFF_LEVEL_KEYS.sgCrowd = 'min';
 try { KW_SCAN = null; } catch(e){}
 FOIL_FIELDS.ax.push('piFw', 'piB', 'piM', 'piN');
 try { FOIL_PCT.add('piP'); FOIL_FIELDS.ax.push('piP'); } catch(e){}
-GEM_FLEX.blk.fields.push('piB');
+GEM_FLEX.blk.fields.push('piB', 'piO', 'piQ', 'piF');
 
 /* Statussymbol Shared Spotlight (sgShare) auf jedem Spotlight-Helden, solange S.piShare laeuft; wird bei jeder Spotlight-Aenderung nachgezogen (nur deterministisch, nie in updateUnit: Koop-Hash) */
 window.piShareSync = function(){ try {
@@ -97,8 +97,9 @@ C.sgafterglow = {name:'Afterglow', rarity:'rare', cost:2, type:'buff', ax:{c3:'p
   c3txt:(s, x, b) => [PW(`Whenever a timed <b>${SP}</b> ends, that hero gains ${3 * x.piN + 3} Block and draws ${V(x, b, 'piN')} extra card${x.piN > 1 ? 's' : ''} next turn.`)]};
 C.sgstadium = {name:'Stadium Lights', rarity:'epic', cost:2, type:'skill', ax:{c3:'pist', piR:1}, up:{ax:{piR:1}}, upText:'2 rounds', c3kw:[SP],
   c3txt:(s, x, b) => [`ALL allies join the <b>${SP}</b> for ${V(x, b, 'piR')} ${rnd(x.piR)}.`]};
-C.sgshowstop = {name:'Showstopper', rarity:'epic', cost:2, type:'skill', allyTarget:true, ax:{c3:'piss', piB:5}, up:{ax:{piB:2}}, upText:'7 Block', c3kw:[SP],
-  c3txt:(s, x, b) => [`End ALL timed <b>${SP}</b>s.`, `The hero gains ${V(x, b, 'piB')} Block for each round removed.`]};
+C.sgshowstop = {name:'Showstopper', rarity:'epic', cost:2, type:'skill', allyTarget:true, ax:{c3:'piss', piO:10, piB:5, piQ:5}, up:{ax:{piB:5, piQ:5}}, upText:'10 Block per removal', c3kw:[SP],
+  c3txt:(s, x, b) => x.piF ? [`Gain ${V(x, b, 'piO')} Block.`, `<b>${x.piF}</b> more Block for each <b>${SP}</b> in your team.`]
+    : [`End ALL <b>${SP}</b>s besides your own.`, `Gain ${V(x, b, 'piO')} Block.`, `The hero gains ${V(x, b, 'piB')} Block for each round removed and ${V(x, b, 'piQ')} for each permanent <b>${SP}</b> removed.`]};
 C.sgresidency = {name:'Residency', rarity:'epic', cost:3, type:'buff', ax:{c3:'pires', piT:15}, up:{ax:{piT:-5}}, upText:'10 Cheer', c3kw:[SP, 'Cheer'],
   c3txt:(s, x, b) => [PW(`While you have <b${x.piT < b('piT') ? ' class="up"' : ''}>${x.piT}</b> or more Cheer, timed <b>${SP}</b>s do not run out.`)]};
 C.sgstarmaker = {name:'Star Maker', rarity:'legendary', cost:3, type:'skill', allyTarget:true, exhaust:true, ax:{c3:'pism'}, up:{cost:-1}, upText:'Costs 2', c3kw:[SP, 'Star Power'],
@@ -123,18 +124,22 @@ window.sgResidNeed = sgResidNeed; window.sgCrowdCost = sgCrowdCost;
       case 'pibr': break;                                                    // Foil: zieht 1 Karte (0 Energie)
       case 'pires': keep(); s.ax = {...s.ax, piT:up ? 8 : 12}; break;       // Schwelle sinkt (verdoppelt nie)
       case 'picw': keep(); s.ax = {...s.ax, piC:3}; break;
-      case 'pifav': case 'piag': case 'pisolo': case 'pigl': case 'piss': case 'pifw': case 'pimg': break;   // Zahlen ueber FOIL_FIELDS
+      case 'piss': s.ax = up ? {c3:'piss', piO:10, piF:10} : {...s.ax, piO:10, piB:5, piQ:10};     // Foil 5/10 (Runden/dauerhaft); Foil+: 10 Block + 10 je Spotlight, beendet keine
+        if(up){ s.allyTarget = false; s.selfOnly = true; } break;
+      case 'pifav': case 'piag': case 'pisolo': case 'pigl': case 'pifw': case 'pimg': break;   // Zahlen ueber FOIL_FIELDS
     }
     if(s.foilDraw && c3 !== 'pibr'){ s.draw = 0; delete s.foilDraw; }
     return r; }; }
 
 /* ---------- Zielzeilen, Sperren ---------- */
 /* Alle Pop-Idol-Karten, die sich auf einen Spotlight-Helden beziehen: Zielzeile "Any hero" (Ziel nicht im Spotlight: Ersatz steht grau im Text) */
-const PI_ANYALLY = ['sgguestspot', 'sgstarmaker', 'sgfanwall', 'sgpassmic', 'sgbigreveal', 'sgshowstop', 'sgmeetsplit'];
+const PI_ANYALLY = ['sgguestspot', 'sgstarmaker', 'sgfanwall', 'sgpassmic', 'sgbigreveal', 'sgshowstop', 'sgmeetsplit', 'sgdivamoment'];
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
     try { const k = c && c.key; if(k && PIS_KEYS.includes(k)){
       if(['sgextset', 'sgsolo', 'sgglowup', 'sgstadium'].includes(k)) out = out.replace('<span class="tgt">Self only</span>', '');
-    } if(k && PI_ANYALLY.includes(k)) out = out.replace('<span class="tgt">Self only</span>', '<span class="tgt">Any hero</span>');
+    } if(k === 'sgstepinto') out = out.replace('<span class="tgt">Self only</span>', '');
+    if(k === 'sgshowstop' && c.foil && c.upgraded) out = out.replace('<span class="tgt">Any hero</span>', '<span class="tgt">Self only</span>');   // Foil+: wirkt nur auf die Idol
+    else if(k && PI_ANYALLY.includes(k)) out = out.replace('<span class="tgt">Self only</span>', '<span class="tgt">Any hero</span>');
     } catch(e){}
     return out; }; }
 const sgMainSpot = u => !!u && (S.sgSpot || []).includes(u.id);
@@ -166,13 +171,41 @@ C3H.pimg = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.
 C3H.pifav = {post:async (h, c, s) => { buffApply(h, 'sgFanFav', s.ax.piN); }};
 C3H.piag = {post:async (h, c, s) => { buffApply(h, 'sgAfterglow', s.ax.piN); }};
 C3H.pist = {post:async (h, c, s) => { for(const u of living()) if(!isIdol(u) && !sgMainSpot(u)) sgSpotTAdd(u, s.ax.piR); }};
-C3H.piss = {need:() => sgAnyTimed() ? '' : 'No timed Spotlight',
-  post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h; let n = 0; for(const u of living()) n += sgSpotTEnd(u);
-    if(n > 0) gainBlock(r, n * s.ax.piB, true); }};
+C3H.piss = {post:async (h, c, s, d, K) => { const x = s.ax;
+    if(x.piF){ gainBlock(h, x.piO + x.piF * sgSpotAll().length, true); return; }   // Foil+: beendet nichts, zaehlt jedes Spotlight im Team (Idol eingeschlossen)
+    const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : h; let rounds = 0, perm = 0;
+    gainBlock(h, x.piO, true);
+    for(const u of living()){ if(isIdol(u)) continue;                         // das eigene (dauerhafte) Spotlight der Idol bleibt
+      const mainOn = sgMainSpot(u), starOn = (u.status.sgStarMade || 0) > 0;
+      rounds += sgSpotTEnd(u);
+      if(mainOn || starOn){ perm++; S.sgSpot = (S.sgSpot || []).filter(id => id !== u.id); delete u.status.sgSpotlight; delete u.status.sgStarMade; if(!PREVIEW) updateUnit(u); } }
+    if(perm || rounds){ if(!PREVIEW) sgSpotSync(); piShareSync(); }
+    const n = rounds * x.piB + perm * x.piQ; if(n > 0) gainBlock(r, n, true); }};
 C3H.pires = {post:async (h, c, s) => { buffApply(h, 'sgResid', s.ax.piT); }};
 C3H.pism = {badTarget:(h, t) => noIdolTgt(h, t || h),
   post:async (h, c, s, d, K) => { const r = K.c3r; if(!r || !r.hero || r.dead || isIdol(r)) return; sgSpotHoldOn(); delete r.status.sgSpotT; applyStatus(r, 'sgStarMade', 1); r.status.sgStarMade = 1; sgSnd('sgspot'); sgFx(() => sgSpotFx(r)); if(!PREVIEW){ updateUnit(r); sgSpotSync(); } piShareSync(); }};
 C3H.picw = {post:async (h, c, s) => { buffApply(h, 'sgCrowd', s.ax.piC); }};
+
+/* ---------- 14.12.: Step Into the Light (Zufallsheld ins Spotlight, zieht), Diva Moment (Ziel ins Spotlight, Guard), Meet & Greet (Foil-Werte) ----------
+   Karten stehen in singer/data.js (ax.c3 'pisi'/'pidm'), Text und Logik hier. Zufall ueber pick() = Spiel-RNG (laeuft auf allen Clients gleich). */
+const piJoinable = u => !!u && u.hero && !u.dead && !isIdol(u) && !sgMainSpot(u) && !((u.status.sgStarMade || 0) > 0);
+function piJoinMore(r, n, rounds){                                         // Radius: weitere Helden (ohne Spotlight zuerst), Formationsreihenfolge nach dem Ziel
+  if(!(n > 0)) return; const i = living().indexOf(r), ord = u => (living().indexOf(u) - i + 99) % 99;
+  const L = living().filter(u => u !== r && piJoinable(u)).sort((a, b) => (sgSpotTL(a) ? 1 : 0) - (sgSpotTL(b) ? 1 : 0) || ord(a) - ord(b)).slice(0, n);
+  for(const u of L) sgSpotTAdd(u, rounds); }
+C3H.pisi = {post:async (h, c, s) => { const n = 1 + Math.max(0, s.extra || 0), got = [];
+  for(let i = 0; i < n; i++){ const all = living().filter(u => piJoinable(u) && !got.includes(u)); if(!all.length) break;
+    const fresh = all.filter(u => !sgInSpot(u)), u = pick(fresh.length ? fresh : all); got.push(u); sgSpotTAdd(u, s.ax.piR); } }};
+C3H.pidm = {post:async (h, c, s, d, K) => { const r = K.c3r && K.c3r.hero && !K.c3r.dead ? K.c3r : null; if(!r) return;
+  if(piJoinable(r)) sgSpotTAdd(r, s.ax.piR);
+  piJoinMore(r, Math.max(0, s.extra || 0), s.ax.piR); }};
+Object.assign(CARDS.sgstepinto, {c3kw:[SP], c3fix:(s, x, L) => { L.unshift(`A random hero joins the <b>${SP}</b> for ${x.piR} ${rnd(x.piR)}.`); L.push(...sgPiLines(s, {noFallback:true, join:true})); }});
+Object.assign(CARDS.sgdivamoment, {c3kw:[SP, 'Guard'], c3txt:(s, x, b) => [`The hero joins the <b>${SP}</b> for ${x.piR} ${rnd(x.piR)}.`, `Gain ${V(x, b, 'sgGuardSelf')} Guard.`, ...sgPiLines(s, {noFallback:true, join:true})]});
+{ const _af = applyFoil; applyFoil = function(s, d){                       // Meet & Greet: Foil 8, Foil+ 10 Heal (Kosten bleiben)
+    if(!(s && s.ax && s.ax.sgMeet > 0)) return _af.apply(this, arguments);
+    const c0 = s.cost, up = !!s.upgraded, r = _af.call(this, s, d);
+    s.cost = c0; delete s.foilCost; if(s.foilDraw){ s.draw = 0; delete s.foilDraw; }
+    s.ax = {...s.ax, sgMeet:up ? 10 : 8}; return r; }; }
 
 /* Ziel pruefen (auf allen Clients gleich): Idol als Ziel von Guest Spot / Star Maker, Big Reveal ohne Timed Spotlight */
 { const _ex = execute; execute = async function(a){

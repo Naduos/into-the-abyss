@@ -1,9 +1,8 @@
 /* === Balance 14.12. Nachtrag (Nutzer-Antworten): Step Into the Light, Warm-Up, Arcane Focus, Eldritch Restraint, Everyone Has a Price, Anchor of Will === */
 (() => {
   const C = CARDS;
-  // Step Into the Light / Warm-Up: kein Encore-Edelstein (Cheer-Gewinn >= Encore-Kosten, Endlosschleife); Foil: 3 statt 2 Cheer pro Held
-  try { FOIL_FIELDS.ax.push('sgCheerSpot'); } catch(e){ console.error('bal1214_d: FOIL_FIELDS', e); }
-  const NOENC = new Set(['sgstepinto', 'sgwarmup']);
+  // Warm-Up: kein Encore-Edelstein (Cheer-Gewinn >= Encore-Kosten, Endlosschleife). Step Into the Light gibt seit der Neufassung (Zufallsheld ins Spotlight, zieht 1) kein Cheer mehr: Sperre aufgehoben, Encore kostet mind. 1 Cheer
+  const NOENC = new Set(['sgwarmup']);
   const _cs = canSocket;
   canSocket = function(c, g){
     const r = _cs.apply(this, arguments);
