@@ -70,11 +70,12 @@ const SFK = {
 };
 /* ---------- Texte ---------- */
 const sfBold = t => t.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/(?<![\u0002\d])\d+(?:[–-]\d+)?%?\+?/g, m => `<b>${m}</b>`)).join('');
-function sfLines(key, vi){
-  const r = SFD_BY[key], out = [];
+const sfImMap = r => { const K = SFK[r.key] || {}, m = {}; if(!K.im) return m; try { const o = K.im(r.slots.map((x, i) => 1000 + i), 0); for(const k of ['dmg', 'block', 'heal']) if(o[k] >= 1000 && o[k] < 1100) m[o[k] - 1000] = k; } catch(e){} return m; };
+function sfLines(key, vi, st){
+  const r = SFD_BY[key], out = [], im = st ? sfImMap(r) : {};
   for(const l of r.lines){
     let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
-    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i], n = a[vi]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
+    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi]; if(im[+i] && typeof st[im[+i]] === 'number' && st[im[+i]] > 0) n = st[im[+i]]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
     t = sfBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
     const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
     if(/^If /.test(t)) t = cnd(key === 'sf_shieldwalloath' && sfLive() && (() => { try { const m = sfThreat((CND_CTX.h || {}).id); return !!(m && m.inDanger); } catch(e){ return false; } })() || (key === 'sf_strikewhilehot' && sfLive() && (CND_CTX.h || {}).sfGiftRound === S.round), t);
@@ -87,7 +88,7 @@ const SFC = {};
 for(const r of SFD){
   const K = SFK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(vOf(r, 0), 0) : {};
   const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, ax:{c3:'sfp', sfV:0}, up:{ax:{sfV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', sf:{r, K},
-    c3fix:(s, x, L) => { L.length = 0; L.push(...sfLines(r.key, x.sfV | 0)); if(typeof sfGemLines === 'function') sfGemLines(L, r, x); }};
+    c3fix:(s, x, L) => { L.length = 0; L.push(...sfLines(r.key, x.sfV | 0, s)); if(typeof sfGemLines === 'function') sfGemLines(L, r, x); }};
   if(!r.basic) d.spec = 'soulforger';
   if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes') d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
   if(tg === 'ALL heroes') d.sfAllTag = true;
@@ -175,7 +176,7 @@ window.sfPassivePost = (s, t, m) => {
   if(PREVIEW) return;
   if(s.status.sfRoutine) sfPrepare(t.id, {tempered:true}, {by:s.id, due:S.round});
   const n = s.status.sfUndying || 0;
-  for(let i = 0; i < n; i++) { const gv = i < (s.sfUndF || 0) ? 'F' : 'N', g = s.sfUndG; sfPrepare(t.id, g ? {gift:m && m.inDanger ? 'def' : 'off', giftVar:'T', giftBase:gv, giftBlk:g.blk} : {gift:m && m.inDanger ? 'def' : 'off', giftVar:gv}, {by:s.id}); }
+  for(let i = 0; i < n; i++) { const gv = i < (s.sfUndF || 0) ? 'F' : 'N', g = s.sfUndG; sfPrepare(t.id, g ? {gift:m && m.inDanger ? 'def' : 'off', giftVar:sfTv(gv), giftBlk:g.blk} : {gift:m && m.inDanger ? 'def' : 'off', giftVar:gv}, {by:s.id}); }
 };
 window.sfAttune = h => { for(const x of heroList()) if(!x.dead && x.status.sfAtt > 0) gainBlock(h, x.status.sfAtt, true); };
 /* Nothing Wasted: vor dem Block-Reset der neuen Runde; Block wird als Vorbereitung fuer diese Runde gewaehrt */

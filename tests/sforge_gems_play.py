@@ -41,10 +41,10 @@ JS = """async () => {
     const r = await play(k, [G('gildgem', tier)], v); nC++; due();
     const want = 2 * (tier - 3); let any = 0;
     for(const h of heroList()){ if(h.dead) continue; sfResolveHero(h); }
-    for(const h of heroList()){ const d = await deliver(h); for(const x of d){ any++; if(x.v !== 'T') badC.push([k, v, tier, 'notT', x.v]); if(x.got < want) badC.push([k, v, tier, 'block', x.got, want]);
-      const s = stats(x.c), sT = stats({...x.c, sfBase:null}), sB = x.base ? stats({...x.c, sfv:x.base, sfBase:null, tempered:false}) : null;
+    for(const h of heroList()){ const d = await deliver(h); for(const x of d){ any++; if(!/T$/.test(x.v)) badC.push([k, v, tier, 'notTv', x.v]); if(x.got < want) badC.push([k, v, tier, 'block', x.got, want]);
+      const s = stats(x.c), sT = stats({...x.c, sfBase:null}), sB = stats({...x.c, sfv:v, tempered:false});
       const cmp = (a, b, p) => { for(const q in b){ if(q === 'cost') continue; if(typeof a[q] === 'number' && typeof b[q] === 'number' && a[q] < b[q]) badC.push([k, v, tier, 'weaker ' + p + q, a[q], b[q]]); else if(a[q] && b[q] && typeof a[q] === 'object' && typeof b[q] === 'object' && !Array.isArray(a[q])) cmp(a[q], b[q], p + q + '.'); } };
-      cmp(s, sT, 'T:'); if(sB) cmp(s, sB, 'base:'); } }
+      if(sB) cmp(s, sB, 'base:'); } }
     if(!any) badC.push([k, v, tier, 'noGift']); }
   ok('C Gilding ' + GK.length + ' Karten x 4 Varianten x 3 Stufen (' + nC + ' Laeufe): Gift T, Block, nie schwaecher', badC.length === 0, badC.slice(0, 8));
   // FU-Beispiel: Gift of Power FU gilded gegen FU und T (Hauptwerte)
@@ -56,7 +56,7 @@ JS = """async () => {
   { const r = await play('sf_masteroftheforge', [G('gildgem', 6)], 'N'); due(); let n = 0, blk = 0, vs = {};
     for(const h of heroList()) sfResolveHero(h);
     for(const h of heroList()){ const d = await deliver(h); n += d.length; for(const x of d){ blk += x.got; vs[x.v] = (vs[x.v] || 0) + 1; } }
-    ok('D Master of the Forge x4 Helden: ' + n + ' Gifts, Block ' + blk, n === 8 && vs.T === 8 && blk >= 48, {n, blk, vs}); }
+    ok('D Master of the Forge x4 Helden: ' + n + ' Gifts, Block ' + blk, n === 8 && vs.T === 8 || vs.NT === 8 && blk >= 48, {n, blk, vs}); }
   // ---- E: Undying Forge gilded
   { reset(); const c = {...newCard('sf_undyingforge'), gems:[G('gildgem', 6)]}; sf.hand.push(c); S.active = sf.id; await dispatch({t:'play', h:sf.id, card:c.id}); for(let i = 0; i < 40 && busy(); i++) await sleep(50);
     ok('E Undying gilded Flag', !!(sf.sfUndG && sf.sfUndG.blk === 6), sf.sfUndG);

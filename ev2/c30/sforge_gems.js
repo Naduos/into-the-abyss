@@ -54,9 +54,24 @@ STATUS.pdquenchgem.icon = 'pdQuenchIcon'; STATUS.pdgildgem.icon = 'pdGildIcon';
 const gemsOf = (c, k) => ((c && c.gems) || []).filter(g => g && !g.rune && g.type === k);
 const sumB = (c, k, f) => gemsOf(c, k).reduce((a, g) => a + f(g.tier, !!g.fleeting), 0);
 const isCnd = l => /^<span class="cnd/.test(l);
+/* ---- Normale Edelsteine auf Prepare-Karten (Regel 13) ----
+   Protection: Karten ohne sofortigen Block bekommen den Wert als vorbereiteten Block (stats: s.block -> s.ax.sfGb; sfGemOps/sfGemLines).
+   Value (damage): +t Block auf JEDEN vorbereiteten Block-Wert (zusaetzlich zum sofortigen Wert, den die Engine erhoeht).
+   Gesperrt auf Karten ohne sofortigen Block: Radius und Bulwark (kein sofortiger Block, den sie verbreiten oder halten koennten). */
+const prepBlock = k => { const d = CARDS[k]; return !!(d && d.sf && !d.sf.r.basic && /Block/.test(JSON.stringify(d.sf.r.lines))); };
+const pureP = k => { const d = CARDS[k]; return !!(d && d.sf && !d.sf.r.basic && !(d.block > 0)); };
+const gemSum = (c, k) => gemsOf(c, k).reduce((a, g) => a + g.tier * (g.fleeting ? FLEET_MULT : 1), 0);
+{ const _st2 = stats; stats = function(c){ const s = _st2.apply(this, arguments);
+    try { if(c && c.key && c.gems && c.gems.length && pureP(c.key) && s && s.block > 0){ const pg = Math.min(s.block, 2 * gemSum(c, 'protection'));      // Protection = 2 x Stufe
+      if(pg > 0){ s.block -= pg; s.ax = {...(s.ax || {}), sfGb:pg}; } } } catch(e){}
+    return s; }; }
 /* ---- Sockelregeln ---- */
 { const _c0 = canSocket0; canSocket0 = function(c, g){
     const r = _c0.apply(this, arguments);
+    if(c && g && !g.rune && c.key && CARDS[c.key] && CARDS[c.key].sf && !CARDS[c.key].sf.r.basic){
+      if(g.type === 'damage' && prepBlock(c.key) && r && /^(No .* on this card|No values.*|Attacks only|Needs .*)$/.test(r) && !/tier/.test(r)) return '';
+      if(r === '' && (g.type === 'radius' || g.type === 'bulwarkgem') && pureP(c.key)) return 'No immediate Block on this card';
+    }
     if(r || !c || !g || g.rune || (g.type !== 'quenchgem' && g.type !== 'gildgem')) return r;
     const k = c.key;
     if(g.type === 'quenchgem'){
@@ -67,11 +82,15 @@ const isCnd = l => /^<span class="cnd/.test(l);
     if(k === 'sf_masterwork') return 'Already Tempered';
     return 'No Tailored Gift on this card'; }; }
 /* ---- Wirkung beim Ausspielen: Pakete ---- */
-const gildP = (p, b) => { if(p.gift){ p.giftBase = p.giftVar && p.giftVar !== 'N' && p.giftVar !== 'T' ? p.giftVar : null; p.giftVar = 'T'; p.giftBlk = (p.giftBlk || 0) + b; } for(const t of (p.tiers || [])) if(t.pkg) gildP(t.pkg, b); };
+const gildP = (p, b) => { if(p.gift){ p.giftVar = sfTv(p.giftVar || 'N'); p.giftBlk = (p.giftBlk || 0) + b; } for(const t of (p.tiers || [])) if(t.pkg) gildP(t.pkg, b); };
 window.sfGemOps = (ops, c, d) => {
   const qb = sumB(c, 'quenchgem', qBlk), gb = sumB(c, 'gildgem', gBlk), hq = gemsOf(c, 'quenchgem').length, hg = gemsOf(c, 'gildgem').length;
-  if(!hq && !hg) return ops;
+  let pg = 0, pv = 0; try { pg = (stats(c).ax || {}).sfGb || 0; } catch(e){} if(prepBlock(c.key)) pv = gemSum(c, 'damage');
+  if(!hq && !hg && !pg && !pv) return ops;
+  const addVal = (p, n) => { if(p.block > 0) p.block += n; for(const t of (p.tiers || [])) if(t.pkg) addVal(t.pkg, n); };
   return ops.map(op => { const p = sfClone(op.p);
+    if(pv > 0) addVal(p, pv);
+    if(pg > 0) p.block = (p.block || 0) + pg;
     if(hq && Q_OK.has(c.key)){ p.tempered = true; if(qb > 0) p.block = (p.block || 0) + qb; }
     if(hg && G_OK.has(c.key)) gildP(p, gb);
     return {...op, p}; });
@@ -89,6 +108,8 @@ window.sfGemLines = (L, r, x) => {
   const c = CUR; if(!c || !c.gems || !c.gems.length) return;
   const hq = gemsOf(c, 'quenchgem').length && Q_OK.has(r.key), hg = gemsOf(c, 'gildgem').length && G_OK.has(r.key);
   const at = () => { const i = L.findIndex(isCnd); return i < 0 ? L.length : i; };
+  const pv = prepBlock(r.key) ? gemSum(c, 'damage') : 0, pg = (x && x.sfGb) || 0;
+  if(pv > 0) for(let i = 0; i < L.length; i++) L[i] = L[i].replace(/<b[^>]*>(\d+)<\/b>((?: more)? Block)/g, (m, n, t) => `<b class="up">${+n + pv}</b>${t}`);   // Value: jeder vorbereitete Block-Wert
   if(hg){
     const b = sumB(c, 'gildgem', gBlk), multi = ['sf_perfectbalance', 'sf_soulcontingency', 'sf_echoinganvil', 'sf_masteroftheforge', 'sf_undyingforge'].includes(r.key);
     let last = -1;
@@ -101,23 +122,14 @@ window.sfGemLines = (L, r, x) => {
     if(last >= 0){ if(/:$/.test(L[last]) || r.key === 'sf_echoinganvil') last++; L.splice(Math.min(last + 1, L.length), 0, r.key === 'sf_soulcontingency' ? `Each Gift gives <b class="up">${b}</b> Block.` : `${r.key === 'sf_masteroftheforge' ? 'Each hero' : 'The hero'} gains <b class="up">${b}</b> Block when ${multi ? 'one' : 'it'} arrives.`);
       if(r.key === 'sf_soulcontingency') for(let q = 0; q < L.length; q++) L[q] = L[q].replace("of the hero's max HP", 'of max HP').replace('Offensive Tailored Gift', 'Offensive Gift'); }
   }
-  if(hq){
-    const b = sumB(c, 'quenchgem', qBlk); let done = false;
+  { const b = (hq ? sumB(c, 'quenchgem', qBlk) : 0) + pg; let done = false;
     if(b > 0){
       for(let i = 0; i < L.length && !done; i++){ if(isCnd(L[i]) || !/^Prepare /.test(L[i])) continue; const m = /<b[^>]*>(\d+)<\/b> Block/.exec(L[i]); if(m){ L[i] = L[i].replace(m[0], `<b class="up">${+m[1] + b}</b> Block`); done = true; } }
       if(!done) L.splice(at(), 0, `Prepare <b class="up">${b}</b> Block.`);
     }
-    const d = CARDS[r.key], who = d.sfAllTag ? 'the Preparations of ALL heroes' : d.allyTarget ? "the hero's Preparations" : 'your Preparations';
-    L.splice(at(), 0, `Temper ${who}.`);
-  }
+    if(hq){ const d = CARDS[r.key], who = d.sfAllTag ? 'the Preparations of ALL heroes' : d.allyTarget ? "the hero's Preparations" : 'your Preparations';
+      L.splice(at(), 0, `Temper ${who}.`); } }
 };
-/* ---- Gift-Fassung Maximum aus Kartenfassung und T (Gilding) ---- */
-const mx = (a, b) => { for(const k in b){ if(k === 'cost') continue; const x = a[k], y = b[k];
-  if(typeof x === 'number' && typeof y === 'number'){ if(y > x) a[k] = y; }
-  else if(x && y && typeof x === 'object' && typeof y === 'object' && !Array.isArray(x)) mx(x, y); } };
-{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
-    try { if(c && c.sfGift && c.sfBase){ const s2 = _st.call(this, {...c, sfv:c.sfBase, tempered:false, sfBase:null}); mx(s, s2); } } catch(e){ console.error(e); }
-    return s; }; }
 /* ---- Prismatic Gilding: Kampfbeginn, Tempered Defensive Gift je Kopie ---- */
 { const _t = m2TeamTurnStart; m2TeamTurnStart = function(){
     const r = _t.apply(this, arguments);
@@ -126,7 +138,7 @@ const mx = (a, b) => { for(const k in b){ if(k === 'cost') continue; const x = a
         const L = (typeof formationLiving === 'function' ? formationLiving() : living()).slice();
         const rk = L.map((u, i) => { const t = (typeof sfThreat === 'function' && sfThreat(u.id)) || {dmg:0}; return {u, i, d:t.dmg, q:t.dmg / Math.max(1, u.maxHp)}; }).sort((a, b) => b.d - a.d || b.q - a.q || a.i - b.i);
         if(!rk.length) continue;
-        for(let i = 0; i < n; i++) sfPrepare((rk[i] || rk[0]).u.id, {gift:'def', giftVar:'T'}, {by:h.id}); } }
+        for(let i = 0; i < n; i++) sfPrepare((rk[i] || rk[0]).u.id, {gift:'def', giftVar:sfTv('N')}, {by:h.id}); } }
     } catch(e){ console.error('sforge_gems', e); }
     return r; }; }
 }
