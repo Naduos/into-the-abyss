@@ -29,7 +29,8 @@
 const SF_SPEC = 'soulforger', SF_DANGER_PCT = 40, SF_PASSIVE_BLOCK = 5, SF_PASSIVE_DANGER = 3, SF_TEMPER = 1.5;
 const SF_GIFTS = {};
 window.SF_GIFTS = SF_GIFTS;
-const SF_VARS = ['N', 'U', 'F', 'FU', 'T'];
+const SF_VARS = ['N', 'U', 'F', 'FU', 'T', 'NT', 'UT', 'FT', 'FUT'];   // 14.12.: Tempered ist eine Veredelung auf jeder Variante: 'T' = 'NT', sonst Variante + 'T'
+const sfTv = v => !v || v === 'N' ? 'T' : /T$/.test(v) ? v : v + 'T';        // Variante veredeln (Quelle behaelt ihre Variante)
 
 /* ---------- Symbole (keywords.json / kern.json), Status, Glossar ---------- */
 Object.assign(SVG, {
@@ -194,11 +195,11 @@ function sfResolveHero(h){
   const acc = {gifts:[]}; let temper = false;
   const mocF = typeof sfMocF === 'function' ? sfMocF() : 0;
   for(const e of due){ const one = {gifts:[]}; sfFlat(e.pkg, m, one); if(e.tempered || e.pkg.tempered) temper = true;
-    if(e.giftT) for(const g of one.gifts) g.v = 'T';
+    if(e.giftT) for(const g of one.gifts) g.v = sfTv(g.v);
     if(one.top && mocF > 0) for(const k of ['block', 'thorns', 'empower', 'ward', 'weakAtk']) if(one[k] > 0) one[k] += Math.ceil(one[k] * mocF - 1e-9);   // Master of Contingencies: ganzer Effekt noch einmal (F: x1,5)
     for(const k of SF_NUM) if(one[k] > 0) acc[k] = (acc[k] || 0) + one[k]; acc.gifts.push(...one.gifts); }
   if(acc.energy > 2) acc.energy = 2;                                      // Deckel: max. +2 vorbereitete Energie pro Held und Zielrunde
-  if(temper){ for(const k of SF_TEMPER_KEYS) if(acc[k] > 0) acc[k] = sfUp(acc[k]); for(const g of acc.gifts) g.v = 'T'; }
+  if(temper){ for(const k of SF_TEMPER_KEYS) if(acc[k] > 0) acc[k] = sfUp(acc[k]); for(const g of acc.gifts) g.v = sfTv(g.v); }
   acc.temper = temper;
   const pa = S.actor; S.actor = (due.find(e => e.by && S.heroes[e.by] && !S.heroes[e.by].dead) ? S.heroes[due.find(e => e.by && S.heroes[e.by] && !S.heroes[e.by].dead).by] : null) || pa;
   try {
@@ -256,22 +257,33 @@ function sfDeliverGift(heroId, kind, v, gx){
   const h = S.heroes[heroId]; if(!h || h.dead) return null;
   const key = sfGiftKey(h, kind); if(!key) return null;
   v = SF_VARS.includes(v) ? v : 'N';
-  const c = {...newCard(key), sfGift:1, sfv:v}; if(v === 'U' || v === 'FU') c.upgraded = true; if(v === 'F' || v === 'FU') c.foil = true; if(v === 'T') c.tempered = true;
+  const tmp = /T$/.test(v); let bv = tmp ? v.slice(0, -1) : v;
+  if(tmp && !bv && gx && ['U', 'F', 'FU'].includes(gx.base)) bv = gx.base;     // Gilding/Quenching: Variante der Quelle bleibt
+  bv = bv || 'N'; v = tmp ? bv + 'T' : bv;
+  const c = {...newCard(key), sfGift:1, sfv:bv}; if(bv === 'U' || bv === 'FU') c.upgraded = true; if(bv === 'F' || bv === 'FU') c.foil = true; if(tmp) c.tempered = true;
   const toHand = (h.hand || []).length < MAX_HAND;
   if(toHand) h.hand.push(c); else h.discard.push(c);
   c.sfFull = !toHand;
-  if(gx && gx.base && gx.base !== 'N' && gx.base !== 'T') c.sfBase = gx.base;     // Gilding: Zahlen = Maximum aus Karten-Fassung und T
+  // (frueher sfBase = Maximum aus Fassung und T; jetzt Variante + Tempered)     // Gilding: Zahlen = Maximum aus Karten-Fassung und T
   if(typeof sfAttune === 'function') sfAttune(h);
   if(gx && gx.blk > 0){ try { gainBlock(h, gx.blk, true); } catch(e){} }     // Gilding: Block bei Ankunft
   return c;
 }
-const sfGiftVarOf = c => c && c.sfGift ? (c.sfv || (c.tempered ? 'T' : c.foil ? (c.upgraded ? 'FU' : 'F') : c.upgraded ? 'U' : 'N')) : null;
+const sfGiftVarOf = c => c && c.sfGift ? ((c.sfv && c.sfv !== 'T' ? c.sfv.replace(/T$/, '') : null) || (c.foil ? (c.upgraded ? 'FU' : 'F') : c.upgraded ? 'U' : 'N')) : null;   // nur die Variante, Tempered ist c.tempered
+const sfGiftTemp = c => !!(c && c.sfGift && (c.tempered || /T$/.test(c.sfv || '')));
+const sfTScale = (n0, cur, tv) => n0 > 0 ? Math.ceil(cur * 1.5 - 1e-9) : Math.max(tv, Math.ceil((cur || 0) * 1.5 - 1e-9));   // Tempered: +50 % auf den Wert der Variante (aufgerundet); neue T-Wirkung (N = 0) kommt obendrauf
 { const _st = stats; stats = function(c){
     const d = c && c.key && CARDS[c.key];
     if(!d || !d.sfGift) return _st.apply(this, arguments);
     const v = sfGiftVarOf(c) || 'N', c2 = {...c, upgraded:false, foil:false, tempered:false};
     const s = _st.call(this, c2), o = d.sfv && d.sfv[v];
     if(o) for(const k in o){ const x = o[k]; s[k] = k === 'ax' ? {...(s.ax || {}), ...x} : Array.isArray(x) ? x.slice() : x; }
+    if(sfGiftTemp(c) && d.sfv && d.sfv.T){ const T = d.sfv.T;
+      for(const k in T){ const x = T[k];
+        if(k === 'ax'){ s.ax = {...(s.ax || {})}; for(const a in x) if(typeof x[a] === 'number') s.ax[a] = sfTScale((d.ax || {})[a], s.ax[a], x[a]); else s.ax[a] = x[a]; }
+        else if(k === 'kx'){ s.kx = {...(s.kx || d.kx || {})}; for(const a in x) if(x[a] !== (d.kx || {})[a] && typeof x[a] === 'number') s.kx[a] = sfTScale((d.kx || {})[a], s.kx[a], x[a]); }
+        else if(typeof x === 'number') s[k] = sfTScale(d[k], s[k], x);
+        else s[k] = Array.isArray(x) ? x.slice() : x; } }
     s.upgraded = v === 'U' || v === 'FU'; s.cost = 0; s.exhaust = true; return s; }; }
 { const _mk = makeCard; makeCard = function(c){ const el = _mk.apply(this, arguments);
     try { if(c && c.sfGift){ el.classList.add('sfgift'); if(c.tempered) el.classList.add('sftempered'); } } catch(e){} return el; }; }
@@ -312,7 +324,7 @@ function sfPkgLines(p, m){
   const L = [], q = [];
   if(p.block) q.push(`${p.block} Block`); if(p.thorns) q.push(`${p.thorns} Thorns`); if(p.empower) q.push(`${p.empower} Empower`);
   if(p.energy) q.push(`${p.energy} Energy`); if(p.ward) q.push(`${p.ward} Ward`); if(p.weakAtk) q.push(`${p.weakAtk} Weak on attackers`); if(p.survive) q.push('survive the first lethal hit with 1 HP'); if(p.titan) q.push(`first hit of 20+ deals ${p.titan}% less`); if(p.scale) q.push(`${p.scale.thorns} Thorns per attack (max ${p.scale.max})`); if(p.dr) q.push(`${p.dr}% damage reduction`); if(p.heal) q.push(`heal ${p.heal} HP`);
-  if(p.gift) q.push(p.gift === 'both' ? 'both Tailored Gifts' : `${p.giftVar === 'T' ? 'a Tempered ' : p.gift === 'off' ? 'an ' : 'a '}${p.gift === 'off' ? 'Offensive' : 'Defensive'} Tailored Gift`);
+  if(p.gift) q.push(p.gift === 'both' ? 'both Tailored Gifts' : `${/T$/.test(p.giftVar || '') ? 'a Tempered ' : p.gift === 'off' ? 'an ' : 'a '}${p.gift === 'off' ? 'Offensive' : 'Defensive'} Tailored Gift`);
   if(q.length) L.push(q.join(', '));
   if(p.tempered && !q.length) L.push('Temper');
   for(const t of (p.tiers || [])){ const sub = sfPkgLines(t.pkg || {}, m); if(sub.length) L.push(`${sfCondText(t.cond)}${t.replace ? ' (instead)' : ''}: ${sub.join('; ')}`); }
@@ -376,5 +388,5 @@ C3H.sfbuddy = {post:async (h, c, s) => {
 
 /* ---------- Gestaltung ---------- */
 { const st = document.createElement('style');
-  st.textContent = `.incoming .sfdng{display:inline-flex;margin-left:3px;vertical-align:middle}.incoming .sfdng svg{width:14px;height:14px}.card.sftempered::before{content:"Tempered";z-index:3;pointer-events:none;position:absolute;top:-9px;right:6px;font:800 9px Inter,sans-serif;letter-spacing:1px;color:#ffcf6a;background:#2a1408;border:1px solid #ff8a3a;border-radius:6px;padding:1px 5px}`;
+  st.textContent = `.incoming .sfdng{display:inline-flex;margin-left:3px;vertical-align:middle}.incoming .sfdng svg{width:14px;height:14px}.card.sftempered::before{content:"Tempered";z-index:3;pointer-events:none;position:absolute;top:-9px;right:6px;font:800 9px Inter,sans-serif;letter-spacing:1px;color:#ffcf6a;background:#2a1408;border:1px solid #ff8a3a;border-radius:6px;padding:1px 5px}.card.sftempered.foil::before{right:auto;left:32px;font-size:8px;letter-spacing:.5px;padding:1px 4px}`;
   document.head.appendChild(st); }
