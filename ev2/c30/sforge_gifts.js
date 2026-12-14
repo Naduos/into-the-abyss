@@ -203,7 +203,7 @@ GF('sf_g_starforgedaegis', 'Starforged Aegis', 'celestial', 'def', {type:'skill'
 
 /* ---------- Eldritch: Cthulhu's Acolyte ---------- */
 GF('sf_g_choirforge', 'Choir of the Forge', 'acolyte', 'off', {type:'attack', f:{dmg:[6, 8, 9, 12, 9], corrupt:1}, ax:{c3:'acRecite'}, kw:['Whisper', 'Corruption'],
-  txt:() => ['All Whisper cards in your hand whisper now.']});
+  txt:() => ['<br>All Whisper cards in your hand whisper now.']});   // eigene Zeile nach der Corruption-Marke (sonst haengt der Satz direkt dahinter)
 GF('sf_g_lucidbulwark', 'Lucid Bulwark', 'acolyte', 'def', {type:'block', tgt:'self', f:{block:[7, 10, 11, 15, 11], sanity:[4, 4, 4, 4, 6]}});
 
 /* ---------- Eldritch: Cthulhu's Dreamweaver ---------- */
