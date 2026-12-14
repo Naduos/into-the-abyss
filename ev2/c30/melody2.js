@@ -70,7 +70,7 @@ sgAdd(MLC, 'melody');
     if(d && d.mlFoil){ const ax0 = {...s.ax}, c0 = s.cost, dr = s.draw, r = _af.apply(this, arguments); s.ax = ax0; s.cost = c0; s.draw = dr; delete s.foilCost; delete s.foilDraw; d.mlFoil(s); return r; }
     return _af.apply(this, arguments); }; }
 /* Edelsteine: Werte der neuen Karten in die gemeinsame Wertliste (Value, Gamble, Blood Pact, Opener) */
-try { for(const k of ['dsH', 'btP']) if(!GMV_NAMES.heal.includes(k)) GMV_NAMES.heal.push(k); if(!GMV_NAMES.pct.includes('wsP')) GMV_NAMES.pct.push('wsP'); GMV_C = null; } catch(e){ console.error(e); }
+setTimeout(() => { try { for(const k of ['dsH', 'btP']) if(!GMV_NAMES.heal.includes(k)) GMV_NAMES.heal.push(k); if(!GMV_NAMES.pct.includes('wsP')) GMV_NAMES.pct.push('wsP'); GMV_C = null; } catch(e){ console.error(e); } }, 0);   /* verzoegert: gem_vals.js (GMV_NAMES) wird spaeter eingehaengt */
 /* Belt It Out: Gesamtwert aus aktuellem Cheer; Texte mit Headphones */
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
     try { const s = stats(c), x = s.ax || {};
