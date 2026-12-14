@@ -40,10 +40,10 @@ const SFK = {
   sf_strikewhilehot:{im:v => ({dmg:v[0]}), pre:(h, s, x) => { if(h.sfGiftRound === S.round) s.dmg += x.v[1]; }},
   sf_barbedpromise:{im:v => ({block:v[0]}), pk:x => [P('t', {thorns:x.v[1]})]},
   sf_countblows:{pk:x => [P('t', {tiers:[TIER('hits<=1', {block:x.v[0]}), TIER('hits>=2&&hits<=3', {block:x.v[1]}), TIER('hits>=4', {block:x.v[2]}, {top:1})]})]},
-  sf_revengeprotocol:{pk:x => [P('t', {block:x.v[0], scale:{m:'attacks', thorns:x.v[1], max:x.v[2]}})]},
+  sf_revengeprotocol:{pk:x => [P('t', {block:x.v[0], scale:{m:'attacks', thorns:x.v[1]}})]},
   sf_titansprotection:{pk:x => [P('t', {block:x.v[0], titan:x.v[1]})]},
-  sf_masterwork:{choose:true, pk:x => [P('t', {gift:S.playOpt === 'off' ? 'off' : 'def', giftVar:'T', block:x.vi >= 2 ? 6 : 0})]},
-  sf_foreseenneed:{pk:x => [P('t', {block:[4, 6, 6, 9][x.vi], tiers:[TIER('dmg>=15', {gift:'def', giftVar:x.gv}, {top:1}), TIER('dmg<15', {gift:'off', giftVar:x.gv})]})]},
+  sf_masterwork:{choose:true, pk:x => [P('t', {gift:S.playOpt === 'off' ? 'off' : 'def', giftVar:'T', block:x.vi >= 2 ? 7 : 0})]},
+  sf_foreseenneed:{pk:x => [P('t', {block:[5, 7, 7, 10][x.vi], tiers:[TIER('dmg>=15', {gift:'def', giftVar:x.gv}, {top:1}), TIER('dmg<15', {gift:'off', giftVar:x.gv})]})]},
   sf_overforge:{im:v => ({dmg:v[0]}), pk:x => [P('self', {block:x.v[1]})]},
   sf_sentinelsvigil:{pk:x => [P('all', {block:x.v[0], tiers:[TIER('inDanger', {block:x.v[1]}, {top:1})]})]},
   sf_forgeroutine:{now:x => { buffApply(x.h, 'sfRoutine', 1); if(x.vi >= 2) x.h.sfRtB = (x.h.sfRtB || 0) + 2; }},
@@ -169,6 +169,10 @@ GLOSS_STATUS.push(
   ['sfUndyingIcon', 'Undying Forge', 'Buff: every round, a Tailored Gift is prepared for the hero Soulforge protects. Stacks.'],
 );
 try { KW_SCAN = null; } catch(e){}
+/* 14.12.: "Offensive"/"Defensive" auf Soulforger-Karten und Gifts ist nur Beschreibung (Art des Tailored Gift): kein gelbes Keyword, kein Drunk-Master-Hover. Drunk-Master-Karten bleiben unveraendert. */
+{ const _ckOff = cardKeywords; cardKeywords = function(c, txt){ const r = _ckOff.apply(this, arguments);
+  try { const d = cardD(c); if(d && d.spec !== 'drunkmaster' && (d.spec === 'soulforger' || (d.sfGift && d.spec !== 'drunkmaster') || /Tailored Gift/.test(txt || ''))) return r.filter(x => x[1] !== 'Offensive (Drunk Master)' && x[1] !== 'Defensive (Drunk Master)'); } catch(e){}
+  return r; }; }
 window.sfMocF = () => sfSum(h => h.sfMoCf);
 window.sfSpiteN = () => sfSum(h => h.status.sfSpite);
 window.sfPassiveExtra = s => (s.sfRtB || 0) + (typeof sfGemDeckBlock === 'function' ? sfGemDeckBlock(s) : 0);

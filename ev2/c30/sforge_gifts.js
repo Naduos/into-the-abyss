@@ -252,7 +252,7 @@ STATUS_LABEL.sfTmp = 'Tempering Blow';
 GF('sf_gift_sf_off', 'Tempering Blow', 'soulforger', 'off', {type:'attack', f:{dmg:[6, 8, 9, 12, 9]}, ax:{sfTn:[1, 1, 1, 1, 2]}, kw:['Temper', 'Prepare'],
   hook:{post:async (h, c, s) => { h.sfTmpN = (h.sfTmpN || 0) + s.ax.sfTn; h.status.sfTmp = h.sfTmpN; sfMark(h); if(!PREVIEW) updateUnit(h); }},
   txt:(s, x, b) => [x.sfTn > 1 ? `Temper your next ${x.sfTn} Prepare effects this round (not Tailored Gifts).` : 'Temper your next Prepare this round (not Tailored Gifts).']});
-GF('sf_gift_sf_def', 'Self-Forged Plate', 'soulforger', 'def', {type:'block', tgt:'self', f:{block:[4, 5, 6, 8, 6]}, ax:{sfPb:[4, 5, 6, 8, 6], sfPx:[4, 4, 4, 4, 6]}, kw:['Prepare', 'Incoming Damage'],
+GF('sf_gift_sf_def', 'Self-Forged Plate', 'soulforger', 'def', {type:'block', tgt:'self', f:{block:[4, 5, 6, 8, 6]}, ax:{sfPb:[5, 6, 7, 9, 7], sfPx:[5, 5, 5, 5, 7]}, kw:['Prepare', 'Incoming Damage'],
   hook:{post:async (h, c, s) => { sfPrepare(h.id, {block:s.ax.sfPb, tiers:[{cond:'dmg>=15', pkg:{block:s.ax.sfPx}}]}, {by:h.id}); }},
   txt:(s, x, b) => [`Prepare ${V(x, b, 'sfPb')} Block.`, `If Incoming Damage is 15+: prepare ${V(x, b, 'sfPx')} additional Block.`]});
 { const _sp = sfPrepare; sfPrepare = function(heroId, pkg, opts){                          // Tempering Blow: naechster Prepare des Soulforgers wird +50 % (ohne Gifts)
