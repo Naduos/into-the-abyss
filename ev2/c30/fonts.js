@@ -39,7 +39,8 @@ window.fitCardName = el => {
   if(n.dataset.cnTxt !== undefined){ if(n.textContent.replace(/\s+/g, ' ') === n.dataset.cnTxt.replace(/\s+/g, ' ')) n.textContent = n.dataset.cnTxt; delete n.dataset.cnTxt; }
   n.style.fontSize = ''; n.style.whiteSpace = ''; n.style.textWrap = ''; n.style.textIndent = ''; n.style.letterSpacing = ''; n.style.paddingLeft = n.dataset.cnPl; n.style.paddingRight = n.dataset.cnPr;
   const cs = getComputedStyle(n), base = parseFloat(cs.fontSize);
-  const padL = parseFloat(cs.paddingLeft), padR = parseFloat(cs.paddingRight);
+  const padL = Math.max(parseFloat(cs.paddingLeft), 32), padR = parseFloat(cs.paddingRight);   // Kosten-Kreis ragt ca. 28 px in die Namenszeile: erste Zeile beginnt immer mindestens 32 px vom Kartenrand
+  if(padL > parseFloat(cs.paddingLeft)) n.style.paddingLeft = padL + 'px';
   const avail = n.clientWidth - padL - padR, H = n.clientHeight;
   if(!M.isConnected) document.body.appendChild(M);
   M.style.fontFamily = cs.fontFamily; M.style.fontWeight = cs.fontWeight; M.style.letterSpacing = cs.letterSpacing; M.style.lineHeight = String((parseFloat(cs.lineHeight) || base * 1.05) / base);   // als Faktor, damit er mit der Schriftgroesse mitwaechst
