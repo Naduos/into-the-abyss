@@ -26,3 +26,13 @@ for(const g of RBD_GIFTS){
     return s; }; }
 if(SB_LOCKED.includes('runebinder')) delete SF_GIFTS.runebinder;
 }
+/* ---------- Buddy-Karten (BUDDY_CLASS.runebinder, set:{rbBuddy}) ---------- */
+{
+const bd = c => { const d = c && c.key && CARDS[c.key]; return d && d.buddy && d.rbBuddy ? d.rbBuddy : null; };
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); const b = bd(c); if(b && s) s.ax = {...(s.ax || {}), c3:'rbbuddy', rbBd:1}; return s; }; }
+C3H.rbbuddy = {post:async (h, c, s) => { const b = bd(c); if(!b || !(s.ax && s.ax.rbBd)) return;
+  const al = living().filter(u => u !== h), pool = al.length ? al : [h];
+  const o = {n:1, heroes:pool, hand:true, noRenew:false}; if(b.pick === 'costliest'){ o.noRenew = true; o.score = k => { const q = rbBase(k); return q.cost * 1000 + (q.dmg || 0) * (q.hits || 1) + (q.block || 0); }; }
+  const L = rbAutoCards(b.t, h, o); for(const k of L) rbGive(k, b.t, {by:h.id, auto:true}); if(!PREVIEW && L.length) try { rbPassiveFx(h, L); } catch(e){} }};
+{ const _dp = krDescPost; krDescPost = function(c, s, d, L){ _dp.apply(this, arguments); const b = bd(c); if(b && Array.isArray(L)) L.push(b.t === 'edge' ? 'Apply <b class="crit">Edge</b> to an Attack in an ally\'s hand.' : 'Apply <b class="crit">Quicken</b> to the costliest card in an ally\'s hand.'); }; }
+}

@@ -49,7 +49,7 @@ try { C3_DROPPED.forEach(k => SEEN.delete(k)); } catch(e){}
 function c3SaveCompat(sv){ const b = typeof aBuild === 'function' ? aBuild() : 0; if(sv && !c3SaveNoDropped(sv)) return false; if(sv && sv.snap && (sv.v || 0) >= 2) return true;   /* 08.12.: Spielstaende mit Raum-Schnappschuss laden auch nach einem Update (nur die Aktionen des aktuellen Raums werden nachgespielt) */
   return !(sv && sv.build && b && sv.build !== b); }
 const c3SaveOlder = sv => { const b = typeof aBuild === 'function' ? aBuild() : 0; return !!(sv && sv.build && b && sv.build !== b); };
-function c3SaveNoDropped(sv){ try { const j = JSON.stringify(sv); return !C3_DROPPED.some(k => j.indexOf('"' + k + '"') >= 0 || j.indexOf(k + '+') >= 0) && !/"(chainweaver|runebinder)"/.test(j); } catch(e){ return true; } }   // 07.12.: Soulbinder-Klasse gesperrt
+function c3SaveNoDropped(sv){ try { const j = JSON.stringify(sv); return !C3_DROPPED.some(k => j.indexOf('"' + k + '"') >= 0 || j.indexOf(k + '+') >= 0) && !(typeof SB_LOCKED !== 'undefined' && SB_LOCKED.length && new RegExp('"(' + SB_LOCKED.join('|') + ')"').test(j)); } catch(e){ return true; } }   // 15.12.: Sperre folgt SB_LOCKED (freigeschaltete Subklassen duerfen gespeichert werden); 07.12.: Soulbinder-Klasse gesperrt
 function c3SaveNow(){
   try {
     clearTimeout(C3SV.timer); C3SV.timer = 0;

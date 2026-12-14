@@ -24,6 +24,7 @@ const mkDom = () => new Promise(res => { dom = new JSDOM(html, { runScripts: 'da
 w = dom.window;
  setTimeout(() => { w.eval(fs.readFileSync(__dirname + '/sim_bot.js', 'utf8')); if(BOT2) w.eval(fs.readFileSync(__dirname + '/' + (process.env.SIM_BOT2FILE || 'sim_bot2.js'), 'utf8')); if(LITE){ w.eval('window.SIM_LITE = true'); const cs = new w.Proxy({getPropertyValue: () => ''}, {get: (t, k) => k in t ? t[k] : ''}); w.getComputedStyle = () => cs; }   // Layout-/Animationsschleifen (rAF) fragen sonst je Frame teure jsdom-Styles ab if(process.env.SIM_TRACE) w.B2TRACE = m => fs.writeFileSync(process.env.SIM_TRACE, m);
   w.eval('if(typeof fitEnemySide === "function") fitEnemySide = function(){};');   // reine Layout-Anpassung (getComputedStyle in jsdom sehr teuer, ~60 % der Zeit)
+  if(process.env.SIM_RB === '1') w.eval('if(typeof rbUnlock === "function") rbUnlock();');   // Runebinder ist gesperrt: nur im privaten Sim freischalten (nur mit SIM_RB=1)
   w.eval('window.RUNWON = false; BOTSTATE.hs = {}; { const _rw = runWon; runWon = function(){ window.RUNWON = true; return _rw.apply(this, arguments); }; }');
   w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; }'.replace('process_fast', process.env.FAST ? 'true' : 'false')); res(); }, 800); });
 (async () => {

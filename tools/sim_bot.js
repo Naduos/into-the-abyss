@@ -80,6 +80,14 @@ function botStep(specIdx){
           if(d.type === 'buff') sc = 100; else sc = Math.max(sc, 70);
           if(c.key === 'sf_quench' || c.key === 'sf_annealing'){ if(!heroList().some(u => (u.sfPrep || []).length)) sc = Math.min(sc, 40); }   // Temper braucht vorhandene Vorbereitungen
         }
+        if(s.ax && s.ax.c3 === 'rbp' && d.rb){                                           // Runebinder: Imprint-Karten nur mit passenden Zielen, Vergaben vor den Angriffen (Auswahl: Spiel-Autopick)
+          const K = d.rb.K, steps = K.pk ? K.pk(s.ax.rbV | 0) : [];
+          if(steps.length && !steps.every(p => p.f === 'dst' || (p.f === 'rewrite' ? true : rbCands(p, c).length))) { if(d.type === 'skill' || d.type === 'buff') continue; }
+          else if(steps.length && (d.type === 'skill')) sc = Math.max(sc, 72);
+          if(d.type === 'skill' && !steps.length && /^rb_(coiledglyph|hurriedscript|wakingglyphs|lightenedload|spreadingscript|rallyingglyph|runicrenewal|gatheredglyphs)$/.test(c.key)) sc = Math.max(sc, 70);
+          if(c.key === 'rb_runicrenewal' && !h.hand.concat(h.discard).some(rbHas)) continue;
+          if(c.key === 'rb_gatheredglyphs' && !h.discard.some(rbHas)) continue;
+        }
         if(s.cost === 0) sc += 8;
         if(h.spec === 'deadeye'){                                                       // Deadeye: Cover auf den bedrohten Helden, Marks vor Crit/Detonate, Momentum-Spender erst mit genug Momentum, Fallen auf Angreifer
           const x = s.ax || {}, mom = h.status.momentum || 0, al = alive(), mk = e => e.status.mark || 0, atk = al.filter(e => e.intent && e.intent.dmg && !e.intentDone);
