@@ -57,5 +57,6 @@ exec(open('/home/claude/ev2/rift.py').read())      # Rift Architect Runen 2.0 + 
 exec(open('/home/claude/ev2/powerblock.py').read())      # Power-Karten mit Block (09.12.): Block-/Value-Gems erhoehen den wiederkehrenden Block (c30/powerblock.js)
 exec(open('/home/claude/ev2/pwvals.py').read())      # 12.12.: Power-/Diener-Karten: Effekt-Stellen lesen pwv() (c30/power_vals.js)
 exec(open('/home/claude/ev2/popidol_late.py').read())      # 12.12.: Pop Idol Dauer-Spotlight: Prismatic-Tooltip nach power_vals.js
+exec(open('/home/claude/ev2/bal1214_b.py').read())      # 14.12.: Balance Gruppe B (Ranger, Plaguedoctor, Bard/Rock, Druide)
 if __import__('os').environ.get('LAZY', '1') != '0': exec(open('/home/claude/ev2/lazyart.py').read())      # Ladezeit (08.12.): Gegnerbilder erst bei Bedarf
 open(P, 'w').write(s); print('post29 ok')
