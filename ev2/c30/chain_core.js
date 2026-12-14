@@ -15,6 +15,7 @@ const SB_RES_KEYS = ['dmg', 'dmgMin', 'dmgMax', 'block', 'blockAll', 'heal', 'he
 window.SB_RES_KEYS = SB_RES_KEYS;
 const sbNew = () => ({seq:0, edges:{}, manual:{}, essence:{}, done:0});
 const sbOn = () => !!(S && S.sb);
+window.sbOn = sbOn;
 window.sbReg = () => (S.sb = S.sb || sbNew());
 const sbEdgeList = () => (S && S.sb ? Object.values(S.sb.edges) : []);
 const live = e => e.state === 'open' || e.state === 'primed';
