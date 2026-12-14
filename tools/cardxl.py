@@ -252,7 +252,7 @@ def est_lines(text, width):
     return sum(max(1, math.ceil(len(l) / per)) for l in (text or '').split('\n'))
 
 
-def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box):
+def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url=None):
     """Passiv- und Startdeck-Block ganz oben; gibt die naechste freie Zeile zurueck."""
     from openpyxl.drawing.image import Image as XImage
     from openpyxl.drawing.spreadsheet_drawing import AnchorMarker, OneCellAnchor
@@ -285,7 +285,22 @@ def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box):
     r = 1; banner(r, 'Passiv der Subklasse'); r += 1
     put(r, 1, 'Passiv', True, bg='D9D9D9', v_='center'); put(r, 2, b['passiveName'], True, 12, bg='FFF2CC', v_='center')
     ws.row_dimensions[r].height = 62 if with_img else 22
-    if with_img:
+    def slots(start, n, minpx=115):  # n Platzhalter ab Spalte start (1-basiert), je >= minpx breit, zusammengefasst
+        out = []; ci = start
+        for _ in range(n):
+            c0 = ci; acc = 0
+            while ci <= len(pxw) and acc < minpx: acc += pxw[ci - 1]; ci += 1
+            if acc < minpx: break
+            out.append((c0, ci - 1))
+        return out
+    def img_cell(r, c0, c1, url):
+        if c1 > c0: ws.merge_cells(start_row=r, start_column=c0, end_row=r, end_column=c1)
+        x = ws.cell(r, c0); x.value = f'=IMAGE("{url}",1)'; x.border = box
+    if with_img and img_url:
+        ws.row_dimensions[r].height = 84
+        for (c0, c1), nm in zip(slots(3, 2, 90), (f"_ic_{sh['spec']}.png", f"_av_{sh['spec']}.png")):
+            if os.path.exists(f"{imgdir}/{nm}"): img_cell(r, c0, c1, f"{img_url}/{nm}")
+    elif with_img:
         ic, av = f"{imgdir}/_ic_{sh['spec']}.png", f"{imgdir}/_av_{sh['spec']}.png"
         x0 = sum(pxw[:2]) + 8
         for pth, dx in ((ic, 0), (av, 90)):
@@ -312,7 +327,14 @@ def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box):
         for cc in range(5, W + 1): ws.cell(r, cc).border = box
         ws.row_dimensions[r].height = max(18, est_lines(e['text'], sum(widths[4:W])) * 13 + 6)
         r += 1
-    if with_img:
+    if with_img and img_url:
+        todo = [e for e in b['starter'] if os.path.exists(f"{jpgdir}/{e['key']}_N.jpg")]
+        sl = slots(1, 999); per = max(1, len(sl)); rr = r
+        for i in range(0, len(todo), per):
+            for (c0, c1), e in zip(sl, todo[i:i + per]): img_cell(rr, c0, c1, f"{img_url}/{e['key']}_N.jpg")
+            ws.row_dimensions[rr].height = 160 * 0.75 + 6; rr += 1
+        r = rr
+    elif with_img:
         # Jedes Bild ohne Versatz an den Anfang einer eigenen Spalte: Google Sheets kappt Versaetze
         # beim Import auf die Zellbreite, dann rutschen Bilder uebereinander. Spaltenbreiten vorsichtig
         # (eher zu klein) schaetzen, damit nie zwei Bilder in denselben Bereich fallen.
@@ -333,7 +355,7 @@ def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box):
     return r + 1
 
 
-def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None):
+def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None, img_url=None):
     from openpyxl import Workbook
     from openpyxl.drawing.image import Image as XImage
     from openpyxl.styles import Alignment, Border, Font, PatternFill, Side
@@ -350,7 +372,7 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None):
         for ci, (g, f, lab, w) in enumerate(cols, 1):
             ws.column_dimensions[L(ci)].width = w
         T = 1  # erste Zeile der Kartentabelle (Gruppenkopf)
-        if sh.get('block'): T = write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box)
+        if sh.get('block'): T = write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url)
         sh['first'] = T + 2
         # Kopf Ebene 1
         gi = 0
@@ -376,7 +398,10 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None):
             for ci, (g, f, lab, w) in enumerate(cols, 1):
                 vk = vk_of_col[ci - 1]
                 if f == 'img':
-                    c = ws.cell(ri, ci); c.fill = fill(VAR_BODY[vk]); c.border = box; continue
+                    c = ws.cell(ri, ci); c.fill = fill(VAR_BODY[vk]); c.border = box
+                    if img_url and os.path.exists(f"{jpgdir}/{card['id']}_{vk}.jpg"):
+                        c.value = f'=IMAGE("{img_url}/{card["id"]}_{vk}.jpg",1)'; h = max(h, 150 * 0.75 + 4)
+                    continue
                 val = card[f] if vk is None else card['v'][vk][f]
                 c = ws.cell(ri, ci)
                 if isinstance(val, str): c.value = val; c.data_type = 's'
@@ -390,7 +415,7 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None):
                 elif f in ('name', 'rarity'): c.fill = fill(RAR_FILL[card['rarity'].lower()])
                 if f == 'text': h = max(h, est_lines(val, w) * 13 + 6)
                 if f == 'status': h = max(h, est_lines(val, w) * 13 + 6)
-            if with_img:
+            if with_img and not img_url:
                 for vk, _ in VAR:
                     ci = next(i for i, (g, f, lab, w) in enumerate(cols, 1) if f == 'img' and g == dict(VAR)[vk])
                     jp = f"{jpgdir}/{card['id']}_{vk}.jpg"
@@ -488,6 +513,11 @@ def cmd_export(a):
     res = asyncio.run(read_game(game, out, not a.no_images))
     sheets = normalize(res)
     p1 = os.path.join(out, 'Into_the_Abyss_Klassenkarten.xlsx')
+    if a.img_url:
+        base = a.img_url.rstrip('/'); jd = os.path.join(out, 'img_jpg')
+        p3 = os.path.join(out, 'Into_the_Abyss_Klassenkarten_url.xlsx')
+        write_xlsx(sheets, p3, True, os.path.join(out, 'img'), jd, base)
+        print('URL-Fassung (IMAGE-Formeln):', p3, os.path.getsize(p3) // 1024, 'KB'); return
     write_xlsx(sheets, p1, False)
     ref = {'sheets': [s['name'] for s in sheets],
            'blocks': {s['name']: s['block'] for s in sheets if s.get('block')},
@@ -631,7 +661,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sp = ap.add_subparsers(dest='cmd', required=True)
     e = sp.add_parser('export'); e.add_argument('--game'); e.add_argument('--out', default='/tmp/cardxl')
-    e.add_argument('--no-images', action='store_true'); e.add_argument('--fresh', action='store_true')
+    e.add_argument('--no-images', action='store_true'); e.add_argument('--fresh', action='store_true'); e.add_argument('--img-url', help='Basis-URL: IMAGE-Formeln statt eingebetteter Bilder (nur URL-Fassung)')
     d = sp.add_parser('diff'); d.add_argument('xlsx'); d.add_argument('--out')
     a = ap.parse_args()
     {'export': cmd_export, 'diff': cmd_diff}[a.cmd](a)
