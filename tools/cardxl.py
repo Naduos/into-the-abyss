@@ -12,11 +12,11 @@
       gibt eine Markdown-Liste der Aenderungen aus (Kosten, Werte, Text, Seltenheit, Name,
       neue Zeilen = neue Karten, geloeschte Zeilen).
 
-Auf jedem Subklassen-Blatt steht ganz oben ein Block mit dem Passiv (Name, Text; in Fassung 2 auch
+Auf jedem Subklassen-Blatt steht unter der Kartentabelle (2 Leerzeilen Abstand) ein Block mit dem Passiv (Name, Text; in Fassung 2 auch
 Passiv-Symbol und Avatar) und dem Startdeck (Anzahl, Karte, Kosten, Typ, Kurztext; in Fassung 2 die
 Startdeck-Karten als Bilder nebeneinander). "Allgemein"-Blaetter haben keinen Block (Ueberklassen
 haben kein Passiv). Der Vergleich meldet Aenderungen an Passivname/-text und Startdeck mit.
-Wegen des Blocks gibt es kein eingefrorenes Fenster (Autofilter nur auf der Kartentabelle).
+Kopf (Zeilen 1+2) und Spalten ID/Name sind eingefroren (C3), Autofilter nur auf der Kartentabelle.
 
 Ausgeschlossen: Fluch, Token/temporaere Karten, Soulbinder (gesperrt), Karten ohne Pool (noPool),
 vom Soulforger erzeugte Karten. Blattname = Subklassenname wie im Spiel; je Ueberklasse ein Blatt
@@ -252,8 +252,9 @@ def est_lines(text, width):
     return sum(max(1, math.ceil(len(l) / per)) for l in (text or '').split('\n'))
 
 
-def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url=None):
-    """Passiv- und Startdeck-Block ganz oben; gibt die naechste freie Zeile zurueck."""
+def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url=None, r0=1):
+    """Passiv- und Startdeck-Block ab Zeile r0 (unter der Kartentabelle); gibt die naechste freie Zeile zurueck.
+    Keine Zusammenfassung ueber die Spaltengrenze B|C (Spalten A und B sind eingefroren)."""
     from openpyxl.drawing.image import Image as XImage
     from openpyxl.drawing.spreadsheet_drawing import AnchorMarker, OneCellAnchor
     from openpyxl.drawing.xdr import XDRPositiveSize2D
@@ -273,7 +274,8 @@ def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url=No
                                   ext=XDRPositiveSize2D(w * 9525, h * 9525))
         ws.add_image(xi)
     def banner(r, t):
-        ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=W)
+        ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=2)
+        ws.merge_cells(start_row=r, start_column=3, end_row=r, end_column=W)
         c = ws.cell(r, 1, t); c.font = Font(name=A, bold=True, size=11, color='FFFFFF'); c.alignment = Alignment(vertical='center')
         for cc in range(1, W + 1): ws.cell(r, cc).fill = fill('262626')
         ws.row_dimensions[r].height = 20
@@ -282,7 +284,7 @@ def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url=No
         x.border = box
         if bg: x.fill = fill(bg)
         return x
-    r = 1; banner(r, 'Passiv der Subklasse'); r += 1
+    r = r0; banner(r, 'Passiv der Subklasse'); r += 1
     put(r, 1, 'Passiv', True, bg='D9D9D9', v_='center'); put(r, 2, b['passiveName'], True, 12, bg='FFF2CC', v_='center')
     ws.row_dimensions[r].height = 62 if with_img else 22
     def slots(start, n, minpx=115):  # n Platzhalter ab Spalte start (1-basiert), je >= minpx breit, zusammengefasst
@@ -310,9 +312,12 @@ def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url=No
                 place(pth, x0 + dx, r, round(iw * k), round(ih * k))
     r += 1
     put(r, 1, 'Passivtext', True, bg='D9D9D9')
-    ws.merge_cells(start_row=r, start_column=2, end_row=r, end_column=W)
-    put(r, 2, b['passive'], wrap=True)
-    ws.row_dimensions[r].height = max(18, est_lines(b['passive'], sum(widths[1:W])) * 13 + 6)
+    PE = min(W, 8)  # Passivtext in C:H (Spalten A und B eingefroren)
+    ws.merge_cells(start_row=r, start_column=1, end_row=r, end_column=2)
+    ws.merge_cells(start_row=r, start_column=3, end_row=r, end_column=PE)
+    put(r, 3, b['passive'], wrap=True)
+    for cc in range(3, PE + 1): ws.cell(r, cc).border = box
+    ws.row_dimensions[r].height = max(18, est_lines(b['passive'], sum(widths[2:PE])) * 13 + 6)
     r += 2
     banner(r, 'Startdeck der Subklasse'); r += 1
     for ci, t in enumerate(['Anzahl', 'Karte', 'Kosten', 'Typ', 'Kurztext'], 1):
@@ -337,10 +342,11 @@ def write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url=No
             col = Image.new('RGB', (iw, ih), (38, 38, 38)); x = 0
             for i in ims: col.paste(i, (x, 0)); x += i.width + 6
             name = f"_starter_{sh['spec']}.jpg"; col.save(f"{jpgdir}/{name}", quality=85)
-            acc = 0; n = 0
+            acc = 0; n = 2
             while n < len(pxw) and acc < iw + 4: acc += pxw[n]; n += 1
-            if n > 1: ws.merge_cells(start_row=rr, start_column=1, end_row=rr, end_column=n)
-            x = ws.cell(rr, 1); x.value = f'=IMAGE("{img_url}/{name}",4,{ih},{iw})'; x.border = box
+            ws.merge_cells(start_row=rr, start_column=1, end_row=rr, end_column=2)
+            ws.merge_cells(start_row=rr, start_column=3, end_row=rr, end_column=n)
+            x = ws.cell(rr, 3); x.value = f'=IMAGE("{img_url}/{name}",4,{ih},{iw})'; x.border = box
             ws.row_dimensions[rr].height = (ih + 4) * 0.75; rr += 1
         r = rr
     elif with_img:
@@ -380,8 +386,7 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None, img_url=None):
         ws = wb.create_sheet(sh['name'])
         for ci, (g, f, lab, w) in enumerate(cols, 1):
             ws.column_dimensions[L(ci)].width = w
-        T = 1  # erste Zeile der Kartentabelle (Gruppenkopf)
-        if sh.get('block'): T = write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url)
+        T = 1  # Kartentabelle ganz oben (Kopf Zeile 1+2, eingefroren), Passiv/Startdeck-Block darunter
         sh['first'] = T + 2
         # Kopf Ebene 1
         gi = 0
@@ -390,7 +395,10 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None, img_url=None):
             g = cols[i - 1][0]; j = i
             while j < len(cols) and cols[j][0] == g: j += 1
             vk = next((k for k, n in VAR if n == g), None)
-            ws.merge_cells(start_row=T, start_column=i, end_row=T, end_column=j)
+            if g == 'Karte' and j >= i + 2:  # Spalten A und B (ID, Name) eingefroren: Zusammenfassung nicht ueber B|C
+                ws.merge_cells(start_row=T, start_column=i, end_row=T, end_column=i + 1)
+                if j > i + 2: ws.merge_cells(start_row=T, start_column=i + 2, end_row=T, end_column=j)
+            else: ws.merge_cells(start_row=T, start_column=i, end_row=T, end_column=j)
             c = ws.cell(T, i, g); c.font = Font(name=A, bold=True, color='FFFFFF', size=11)
             c.fill = fill(VAR_HEAD[vk] if vk else '262626'); c.alignment = Alignment(horizontal='center', vertical='center')
             for cc in range(i, j + 1): ws.cell(T, cc).fill = fill(VAR_HEAD[vk] if vk else '262626')
@@ -434,8 +442,9 @@ def write_xlsx(sheets, path, with_img, imgdir=None, jpgdir=None, img_url=None):
                         ws.add_image(xi, f"{L(ci)}{ri}")
                         h = max(h, ih * 0.75 + 4)
             ws.row_dimensions[ri].height = min(409, h)
-        if not sh.get('block'): ws.freeze_panes = 'C3'  # mit Block oben kein Freeze (Block waere zu hoch)
+        ws.freeze_panes = 'C3'
         ws.auto_filter.ref = f"A{T + 1}:{L(len(cols))}{max(T + 1, len(sh['cards']) + T + 1)}"
+        if sh.get('block'): write_block(ws, sh, cols, with_img, imgdir, jpgdir, A, fill, box, img_url, r0=max(T + 1, len(sh['cards']) + T + 1) + 3)
         ws.sheet_properties.tabColor = '44546A'
         ws.sheet_view.zoomScale = 90
     write_overview(ov, sheets, A, fill, thin, box)
@@ -490,7 +499,7 @@ def write_overview(ov, sheets, A, fill, thin, box):
               '3. Neue Karte: eine neue Zeile unten im passenden Blatt anfügen, ID leer lassen, Name, Seltenheit, Typ, Ziel und Text ausfüllen.',
               '4. Karte löschen: Zeile ganz entfernen (nicht nur leeren).',
               '5. Die ID-Spalte nie ändern. Bildspalten (nur in der Fassung mit Bildern) sind reine Ansicht, Änderungen dort zählen nicht.',
-              '6. Auf jedem Subklassen-Blatt stehen ganz oben Passiv und Startdeck der Subklasse (Name, Text, Karten mit Anzahl); auch Änderungen dort meldet der Vergleich. Dort gibt es kein festes Kopfzeilen-Fenster.',
+              '6. Auf jedem Subklassen-Blatt stehen unter der Kartentabelle Passiv und Startdeck der Subklasse (Name, Text, Karten mit Anzahl); auch Änderungen dort meldet der Vergleich. Der Tabellenkopf (2 Zeilen) und die Spalten ID und Name bleiben beim Scrollen sichtbar.',
               '7. Datei speichern und zurückgeben. Ein Vergleich (tools/cardxl.py diff) listet dann jede Änderung pro Karte und Variante.']:
         put(r, 1, t); r += 1
     for col, w in zip('ABCDEFGH', [36, 22, 9, 11, 11, 11, 11, 11]): ov.column_dimensions[col].width = w
@@ -556,19 +565,20 @@ def read_xlsx(path):
         if ws.title == 'Übersicht': continue
         it = ws.iter_rows(values_only=True)
         blk = {'passiveName': None, 'passive': None, 'starter': None}; r1 = None; mode = None
-        for row in it:   # Block oben lesen, bis der Gruppenkopf der Kartentabelle ('Karte') kommt
-            row = list(row)
+        def parse_block(row):   # eine Zeile des Passiv-/Startdeck-Blocks lesen
+            nonlocal mode
             a0 = nv(row[0]) if row else ''
-            if a0 == 'Karte': r1 = row; break
-            b0 = nv(row[1]) if len(row) > 1 else ''
-            if a0 == 'Passiv': blk['passiveName'] = b0
-            elif a0 == 'Passivtext': blk['passive'] = b0
+            g = lambda i: nv(row[i]) if len(row) > i else ''
+            if a0 == 'Passiv': blk['passiveName'] = g(1)
+            elif a0 == 'Passivtext': blk['passive'] = g(1) or g(2)   # alt: Text in B, neu: in C (A:B eingefroren)
             elif a0 == 'Anzahl': mode = 'deck'; blk['starter'] = []
             elif mode == 'deck' and re.fullmatch(r'\d+×', a0):
-                g = lambda i: nv(row[i]) if len(row) > i else ''
-                blk['starter'].append({'n': int(a0[:-1]), 'name': b0, 'cost': g(2), 'type': g(3), 'text': g(4)})
+                blk['starter'].append({'n': int(a0[:-1]), 'name': g(1), 'cost': g(2), 'type': g(3), 'text': g(4)})
+        for row in it:   # alte Fassung: Block oben bis zum Gruppenkopf 'Karte'; neue: Gruppenkopf steht in Zeile 1
+            row = list(row)
+            if (nv(row[0]) if row else '') == 'Karte': r1 = row; break
+            parse_block(row)
         if r1 is None: continue
-        if blk['passiveName'] is not None or blk['starter'] is not None: blocks[ws.title] = blk
         try: r2 = list(next(it))
         except StopIteration: continue
         grp = []; cur = ''
@@ -582,13 +592,17 @@ def read_xlsx(path):
             f = lab2f.get(str(l).strip() if l else '')
             if not f: continue
             cmap[(vname.get(g), f) if g in vname else (None, f)] = i
+        in_block = False
         for row in it:
             row = list(row) + [None] * (len(r2) - len(row))
             if all(nv(x) == '' for x in row): continue
+            if nv(row[0]) == 'Passiv der Subklasse': in_block = True   # neue Fassung: Block unter den Karten
+            if in_block: parse_block(row); continue
             g = lambda vk, f: nv(row[cmap[(vk, f)]]) if (vk, f) in cmap and cmap[(vk, f)] < len(row) else ''
             rows.append({'sheet': ws.title, 'id': g(None, 'id'), 'name': g(None, 'name'), 'rarity': g(None, 'rarity'),
                          'type': g(None, 'type'), 'target': g(None, 'target'),
                          'v': {vk: {f: g(vk, f) for f, _ in VFIELDS} for vk, _ in VAR}})
+        if blk['passiveName'] is not None or blk['starter'] is not None: blocks[ws.title] = blk
     return rows, blocks
 
 
