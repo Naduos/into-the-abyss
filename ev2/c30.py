@@ -133,6 +133,7 @@ _js += '\n' + open(_D + 'ommathra.js').read()   # 10.12.: Endboss Paket 4: Ommat
 _js += '\n' + open(_D + 'ommathra_mem.js').read()   # 10.12.: Endboss Paket 5: Memory (Quellen-Zaehlung, Lernen, Kristall-Reset, Fixation)
 _js += '\n' + open(_D + 'ommathra_glitch.js').read()   # 10.12.: von Ommathra erinnerte Handkarten leuchten violett + kurzer Glitch; nach ommathra_mem.js
 _js += '\n' + open(_D + 'ommathra_echo.js').read()   # 10.12.: Endboss Paket 7+8: Phase-2-Echoes (Spiegelbilder) + Hover; nach ommathra_glitch.js
+_js += '\n' + open(_D + 'bal1214_a.js').read()   # 14.12.: Balance Gruppe A (Acolyte, Assassin, Barbar, Celestial), Mark of the Deep ab 100 Corruption, Anchor of Will einmal pro Run
 _js += '\n' + open(_D + 'finrun.js').read()   # 10.12. Endboss Paket 11: Run-Ende (Zaehler fuer LB/Recap, Achievements fin_*, Menue-Narbe); nach ommathra.js
 _js += '\n' + open(_D + 'flyshadow.js').read()   # 12.12.: Bodenschatten fuer schwebende Gegner
 _js += '\n' + open(_D + 'lesbar.js').read()   # 13.12.: Lesbarkeit im Kampf (Randlicht dunkle Biome, Crit-Kontur, Eisblock, tote Helden ohne Energie, Block-Schild)
