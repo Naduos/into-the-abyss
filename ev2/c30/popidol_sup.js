@@ -130,7 +130,7 @@ window.sgResidNeed = sgResidNeed; window.sgCrowdCost = sgCrowdCost;
 
 /* ---------- Zielzeilen, Sperren ---------- */
 /* Alle Pop-Idol-Karten, die sich auf einen Spotlight-Helden beziehen: Zielzeile "Any hero" (Ziel nicht im Spotlight: Ersatz steht grau im Text) */
-const PI_ANYALLY = ['sgguestspot', 'sgstarmaker', 'sgfanwall', 'sgpassmic', 'sgbigreveal', 'sgshowstop', 'sgstepinto', 'sgmeetsplit'];
+const PI_ANYALLY = ['sgguestspot', 'sgstarmaker', 'sgfanwall', 'sgpassmic', 'sgbigreveal', 'sgshowstop', 'sgmeetsplit'];
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
     try { const k = c && c.key; if(k && PIS_KEYS.includes(k)){
       if(['sgextset', 'sgsolo', 'sgglowup', 'sgstadium'].includes(k)) out = out.replace('<span class="tgt">Self only</span>', '');

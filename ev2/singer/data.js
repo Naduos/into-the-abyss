@@ -129,7 +129,7 @@ sgAdd({
   sgcatchyhook: {name:'Catchy Hook', rarity:'common', cost:1, type:'attack', dmg:4, ax:{sgEncore:2}, up:{dmg:2}, upText:'6 damage', txt:sgEncTxt},
   sgdancestep:  {name:'Dance Step', rarity:'common', cost:1, type:'block', selfOnly:true, block:4, ax:{sgCheer:1}, up:{block:2}, upText:'6 Block', txt:(s, x) => [`Gain ${x.sgCheer} Cheer.`]},
   sgblowkiss:   {name:'Blow a Kiss', rarity:'common', cost:0, type:'skill', weak:1, up:{weak:1}, upText:'2 Weak'},
-  sgstepinto:   {name:'Step Into the Light', rarity:'common', cost:1, type:'skill', allyTarget:true, draw:1, ax:{sgSpotMove:1}, up:{cost:-1}, upText:'Costs 0', txtPre:() => ['Move the <b>Spotlight</b> to the hero.']},
+  sgstepinto:   {name:'Step Into the Light', rarity:'common', cost:1, type:'skill', ax:{sgCheerSpot:2}, up:{draw:1}, upText:'Draw 1 card', txt:(s, x, b) => [`Gain ${SGV(x.sgCheerSpot, b('sgCheerSpot'))} Cheer for each hero in the <b>Spotlight</b>.`]},
   sgpopbeat:    {name:'Pop Beat', rarity:'common', cost:1, type:'attack', dmg:3, hits:2, up:{dmg:1}, upText:'4 damage twice'},
   sgfanservice: {name:'Fan Service', rarity:'common', cost:1, type:'block', selfOnly:true, block:3, ax:{sgBlockPerCheer:1}, up:{block:2}, upText:'5 Block', txt:() => ['+1 Block for every 2 Cheer.']},
   sgchorus:     {name:'Chorus', rarity:'uncommon', cost:2, type:'attack', dmg:9, ax:{sgEncore:2}, up:{dmg:3}, upText:'12 damage', txt:sgEncTxt},

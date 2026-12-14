@@ -18,8 +18,8 @@ const GMV_NAMES = {
   poison:['dmzN', 'purge', 'dmParty'],
   burn:[],
   bleed:[],
-  buff:['sgCheer', 'sgCheerAny', 'piC', 'piN', 'sgHCheer', 'sgDBoo', 'swCl', 'swCA', 'swCB', 'swCH', 'swPD', 'swPDper', 'swRT', 'swLR', 'swEye', 'bastionThorns', 'feed', 'spawnAtk', 'allAtk'],
-  res:['sgCheer', 'sgCheerAny', 'piC', 'piN', 'sgHCheer', 'sgDBoo', 'thLuck', 'swCl', 'swCA', 'swCB', 'swCH', 'swPD', 'swPDper', 'swRT', 'swLR', 'swEye', 'depthGain', 'sanity', 'fury', 'combo', 'reach', 'momentum', 'bwDepth', 'rfPSgain'],   // Ressourcen, die die Karte gibt (zaehlen wie Buffs)
+  buff:['sgCheer', 'sgCheerSpot', 'sgCheerAny', 'piC', 'piN', 'sgHCheer', 'sgDBoo', 'swCl', 'swCA', 'swCB', 'swCH', 'swPD', 'swPDper', 'swRT', 'swLR', 'swEye', 'bastionThorns', 'feed', 'spawnAtk', 'allAtk'],
+  res:['sgCheer', 'sgCheerSpot', 'sgCheerAny', 'piC', 'piN', 'sgHCheer', 'sgDBoo', 'thLuck', 'swCl', 'swCA', 'swCB', 'swCH', 'swPD', 'swPDper', 'swRT', 'swLR', 'swEye', 'depthGain', 'sanity', 'fury', 'combo', 'reach', 'momentum', 'bwDepth', 'rfPSgain'],   // Ressourcen, die die Karte gibt (zaehlen wie Buffs)
   self:['selfPoison', 'selfBurn', 'selfBleed', 'selfWeak', 'selfIce', 'corrupt'],   // Debuffs/Lasten, die sich der Held selbst gibt (zaehlen wie Debuffs; Kosten wie selfDmg/sanityCost bleiben fix)
   debuff:['shake', 'icNext'],
   draw:['rhythmD', 'ravenDraw', 'ravenAlly', 'ravenHitDraw', 'dmzDraw', 'healedDraw', 'absDraw', 'nbDrawSk', 'pDraw', 'smD', 'rfDraw', 'rfPSdraw', 'swSiphonD', 'sgDrawNext', 'sgDrawSelf', 'rfAllDraw', 'g150Draw', 'killCard', 'lo50Draw', 'nextKillDraw', 'sfDraw', 'sgCollabDraw'],

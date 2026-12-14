@@ -15,7 +15,7 @@
   set('de_endlesshunt', {cost:1, upText:'Costs 0'});
   set('de_killground', {buff:{key:'deGround', n:15}, buffText:'At turn start: Trap the enemy with the most Marks (15 damage, Crit at 20+ Marks).'});
   /* ---- Plaguedoctor ---- */
-  set('contamblood', {cost:0, energy:0, upText:'6 Poison on you, draw 1 card'}); ax('contamblood', {selfPoison:5});
+  set('contamblood', {cost:0, upText:'6 Poison on you, draw 1 card'}); ax('contamblood', {selfPoison:5});
   ax('venomprep', {selfPoison:3});
   set('antidote', {heal:5, upText:'Heal 7'});
   ax('c3_sealedveins', {c3n:3}); set('c3_sealedveins', {upText:'4 rounds'});

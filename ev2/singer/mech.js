@@ -461,6 +461,7 @@ krPost = async function(h, c, s, d, K){
   /* ---- Pop Idol ---- */
   if(h.spec === 'popidol'){
     if(x.sgCheer) sgIdolCheer(h, x.sgCheer);
+    if(x.sgCheerSpot) sgIdolCheer(h, x.sgCheerSpot * Math.max(1, sgSpotAll().length));   // 14.12.: Step Into the Light
     if(x.sgBlockPerCheer) gainBlock(h, Math.floor(sgS(h).cheer / 2), true);
     if(x.sgSpotMove) sgSpotSet(rec, h);
     if(x.sgSpotTake) sgSpotSet(h, h);
@@ -628,9 +629,9 @@ krKeywords = function(c, s, d, add){
   if(!d || (d.char !== 'singer' && !(s.ax && (s.ax.sgEncore || s.ax.sgGemHype)))) return;
   const x = s.ax || {}, txt = JSON.stringify(x);
   if(x.sgEncore) add('Encore');
-  if(x.sgDiva) add('Cheer');
+  if(x.sgDiva || x.sgCheerSpot) add('Cheer');
   if(d.choose) add('Choose');
-  if(x.sgSpotMove || x.sgSpotTake || x.sgBackup || x.sgCollab || x.sgBlind || (s.buff && ['sgPrism', 'sgLegends'].includes(s.buff.key))) add('Spotlight');
+  if(x.sgSpotMove || x.sgCheerSpot || x.sgSpotTake || x.sgBackup || x.sgCollab || x.sgBlind || (s.buff && ['sgPrism', 'sgLegends'].includes(s.buff.key))) add('Spotlight');
   if(x.sgChange) add('Change Melody');
   if(x.sgMelCleanse || x.sgMelWeak) add('Melancholy');
   if(x.sgCallOut) add('Reposition');
