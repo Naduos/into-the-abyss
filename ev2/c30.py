@@ -157,6 +157,11 @@ _js += '\n' + open(_D + 'sforge_gifts_art.js').read()   # 14.12.: Soulforger Pha
 _js += '\n' + open(_D + 'sforge_gifts.js').read()   # 14.12.: Soulforger Phase 2: 44 Tailored Gifts (nach sforge2.js)
 _js += '\n' + open(_D + 'sforge_ach.js').read()   # 14.12.: Soulforger-Achievements Foresight + Smith's Gift (Regel 21)
 _js += '\n' + open(_D + 'sforge_gems.js').read()   # 14.12.: Soulforger Spec-Gems Quenching + Gilding (gems.md)
+_js += '\n' + open(_D + 'rune_fx.js').read()   # Rift: Runen-Animationen (Rune einsetzen, Gem-Auswurf), 03.12.
+_js += '\n' + open(_D + 'rune_cards_data.js').read() + '\n' + open(_D + 'rune_cards_art.js').read()   # 15.12.: Runebinder Rework (Daten aus tools/rb_cards_gen.py)
+_js += '\n' + open(_D + 'rune_core.js').read() + '\n' + open(_D + 'rune_cards.js').read()   # 15.12.: Runebinder Kern (Imprint-Register, Passiv, Verbrauch) und Kartenpool
+_js += '\n' + open(_D + 'rune_gems.js').read() + '\n' + open(_D + 'rune_gifts.js').read()   # 15.12.: Runebinder Spec-Gems Etching/Glyphwork, 2 Gifts
+_js += '\n' + open(_D + 'rune_ui.js').read()   # 15.12.: Runebinder Anzeige (Plaketten, Menue Inscribe, Glossar, Animationen)
 _js += '\n' + open(_D + 'anomsnd.js').read()   # 14.12.: Anomaly-Transform: dezenter Klang (Ticken, Aufblitzen, Enthuellung), nur Besitzer
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 12.12.: Objekt-Ziele (Reactor Core, e.objOnly) zaehlen nicht als Gegner fuer alive()/rearmost()/Zufall; Anwaehlen per Klick/Drag bleibt moeglich

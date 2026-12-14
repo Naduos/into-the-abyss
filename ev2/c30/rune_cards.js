@@ -1,0 +1,197 @@
+/* === Runebinder Rework (15.12.): Kartenpool (44 Karten), Verhalten, Texte, Start-Deck ===
+   Daten GENERIERT (rune_cards_data.js RBD, rune_cards_art.js RBD_ART) aus /tmp/runebinder/kern.json. Verhalten je Karte: RBK[key] = {im, st, pk, give, post, need, hit}.
+   vi: 0 Normal, 1 Upgrade, 2 Foil, 3 Foil+Upgrade. Auswahl: S.playPick (Karten-IDs, aus dem Menue rune_ui.js) oder, ohne Auswahl (Bot/Sim), deterministisch automatisch. */
+const RBD_BY = {}; for(const r of RBD) RBD_BY[r.key] = r;
+const rbF = vi => vi >= 2, rbU = vi => vi % 2 === 1, rbV = (vi, a) => a[vi];
+const rbBy = (h, c) => h.id;
+/* ---------- Auswahl und Vergabe ---------- */
+function rbDstTypes(src, noEcho){ const m = rbImpOf(src); return m ? ['amp', 'mod'].map(sl => m[sl]).filter(i => i && !(noEcho && i.t === 'echo')).map(i => i.t) : []; }
+function rbPkOk(step, c, self, src){
+  if(!c || self && c.id === self.id) return false;
+  const f = step.f;
+  if(f === 'any') return true;
+  if(f === 'dst') return !!src && c !== src && rbDstTypes(src, step.noEcho).some(t => rbOk(c, t, {manual:true}));
+  if(f === 'imp') return rbHas(c);
+  if(f === 'surge'){ const m = rbImpOf(c); return !!(m && m.amp && RB_NUM.has(m.amp.t)); }
+  if(f === 'rewrite'){ const m = rbImpOf(c); return !!(m && ((m.amp) || (m.mod && m.mod.t !== 'echo'))); }
+  if(f === 'eternal') return rbOk(c, 'edge', {manual:true}) && !c.tmp;
+  return rbOk(c, f, {manual:true});
+}
+function rbAllCards(){ const L = []; for(const u of heroList()){ if(u.dead) continue; for(const [p, n] of [[u.hand, 0], [u.draw, 1], [u.discard, 2]]) for(const c of (p || [])) L.push({h:u, c, pile:n}); } return L; }
+function rbCands(step, self){ return rbAllCards().filter(o => rbPkOk(step, o.c, self)); }
+function rbAutoPicks(step, self, n, taken, src){
+  const L = rbAllCards().filter(o => rbPkOk(step, o.c, self, src)).filter(o => !(taken || []).includes(o.c.id));
+  const t = typeof step.f === 'string' && RBI[step.f] ? step.f : step.f === 'dst' && src ? (rbDstTypes(src, step.noEcho)[0] || 'edge') : 'edge';
+  L.sort((a, b) => a.pile - b.pile || (a.c.tmp ? 1 : 0) - (b.c.tmp ? 1 : 0) || rbScore(b.c, t) - rbScore(a.c, t) || a.c.id - b.c.id);
+  return L.slice(0, n).map(o => o.c);
+}
+function rbPicked(x, stepIdx){
+  const steps = x.pk, st = steps[stepIdx]; if(!st) return [];
+  const n = typeof st.n === 'function' ? st.n(x.vi) : (st.n || 1);
+  let off = 0; for(let i = 0; i < stepIdx; i++) off += typeof steps[i].n === 'function' ? steps[i].n(x.vi) : (steps[i].n || 1);
+  const src = st.f === 'dst' ? rbPicked(x, 0)[0] : null;
+  if(Array.isArray(S.playPick)){
+    const out = []; for(const id of S.playPick.slice(off, off + n)){ const o = rbFind(id); if(o && rbPkOk(st, o.c, x.c, src) && !out.includes(o.c)) out.push(o.c); } return out; }
+  return rbAutoPicks(st, x.c, n, x.taken, src);
+}
+function rbGiveBy(x, c, t, o){   // Vergabe durch eine Karte: Etching-/Glyphwork-Edelstein, Convergence
+  o = {...o, by:x.h.id}; const g = typeof rbGemB === 'function' ? rbGemB(x.c, t) : null;
+  if(g){ o.ch = (o.ch != null ? o.ch : RBI[t].ch) + g.ch; if(RBI[t].v && o.manual !== 2) o.v = (o.v != null ? o.v : RBI[t].v) + g.v; }
+  const m = rbGive(c, t, o);
+  if(m && o.manual && t !== 'echo') rbConverge(x, c, t, m);
+  return m;
+}
+function rbConverge(x, c, t, m){
+  try { const R = rbS(); if(R.conv.r !== S.round) R.conv = {r:S.round, n:0}; let cap = 0; for(const u of heroList()) if(!u.dead) cap += u.status.rbConv || 0;
+    if(R.conv.n >= cap || !cap || x.noConv) return; const ow = rbOwner(c); if(!ow) return;
+    const L = rbAutoCards(t, x.h, {n:1, heroes:[ow], hand:true, exclude:[c.id], noRenew:true}); if(!L.length) return;
+    R.conv.n++; rbGive(L[0], t, {v:m.v, ch:m.ch, by:x.h.id, auto:true}); } catch(e){ console.error(e); }
+}
+/* ---------- Verhalten je Karte ---------- */
+const RB_PW = (key, stat, vals) => ({post:x => { buffApply(x.h, stat, vals[x.vi]); if(key === 'livingscript') x.h.rbLivV = Math.max(x.h.rbLivV || 3, rbF(x.vi) ? 4 : 3); }});
+const gv1 = (t, vf, chf) => ({pk:vi => [{f:t}], give:vi => [{t, ...(vf ? {v:vf(vi)} : {}), ...(chf ? {ch:chf(vi)} : {})}]});
+const RBK = {
+  rb_whettingglyph:{im:(v, vi) => ({draw:1}), pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbF(vi) ? 4 : 3}]},
+  rb_etchedstrike:{im:v => ({dmg:v[0]}), post:x => { if(x.hadImp) drawCards(x.h, 1); }},
+  rb_crackingblow:{im:v => ({dmg:v[0]}), pk:vi => [{f:'shatter'}], give:vi => [{t:'shatter'}]},
+  rb_shieldsigil:{im:v => ({block:v[0]}), pk:vi => [{f:'fortify'}], give:vi => [{t:'fortify'}]},
+  rb_quickeningglyph:{im:v => ({draw:1}), pk:vi => [{f:'quicken'}], give:vi => [{t:'quicken', ch:rbF(vi) ? 3 : 2}]},
+  rb_wideningsigil:{im:v => ({block:v[0]}), pk:vi => [{f:'radius'}], give:vi => [{t:'radius', ch:rbF(vi) ? 3 : 2}]},
+  rb_mendingglyph:{im:v => ({heal:v[0]}), pk:vi => [{f:'mending'}], give:vi => [{t:'mending'}]},
+  rb_coiledglyph:{post:x => { { const g = rbGemB(x.c, 'edge') || {ch:0, v:0}; rbPrime(x.t, 'edge', {v:(rbU(x.vi) ? 4 : 3) + g.v, ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 4 : 3) + g.ch), by:x.h.id}); } }},
+  rb_glyphburst:{im:v => ({dmg:v[0]}), st:(c, s, m) => { const o = rbOwner(c); if(!o) return; const d = RBD_BY[c.key], vi = s.ax ? s.ax.rbV | 0 : 0, n = (o.hand || []).filter(y => y !== c && rbHas(y)).length; if(n) s.dmg += n * (rbF(vi) ? 2 : 1); }},
+  rb_retrace:{im:v => ({draw:1}), pk:vi => [{f:'imp'}], post:x => { for(const c of rbPicked(x, 0)){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } try { rbFx(c, 'refill'); } catch(e){} } }},
+  rb_keensight:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), pk:vi => [{f:'precision'}], give:vi => [{t:'precision', ch:rbF(vi) ? 2 : 1}]},
+  rb_deepetch:{pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbU(vi) ? 4 : 3, ch:rbF(vi) ? 5 : 4}]},
+  rb_flurrysigil:{pk:vi => [{f:'flurry'}], give:vi => [{t:'flurry', ch:rbF(vi) ? 2 : 1}]},
+  rb_rewrite:{im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), pk:vi => [{f:'rewrite'}], typeStep:true, post:x => {
+      const c = rbPicked(x, 0)[0]; if(!c) return; const m = rbImpOf(c); if(!m) return;
+      const alts = {amp:['edge', 'fortify', 'mending', 'shatter'], mod:['quicken', 'radius', 'flurry']};
+      let t = S.playOpt && RBI[S.playOpt] && S.playOpt !== 'echo' && S.playOpt !== 'precision' ? S.playOpt : null, sl = t ? RBI[t].slot : (m.amp ? 'amp' : 'mod'); const cur = m[sl];
+      if(!cur || cur.t === 'echo') return; if(!t){ t = alts[sl].find(k => k !== cur.t && rbOk(c, k, {manual:true})); if(!t) return; }
+      if(t === cur.t || !rbOk(c, t, {manual:true})) return;
+      const ch = Math.min(RB_MAXCH, cur.ch + (rbU(x.vi) ? 1 : 0)); m[sl] = null; rbGive(c, t, {v:RBI[t].v, ch, by:x.h.id, manual:true}); const n = rbImpOf(c)[sl]; if(n) n.cap = Math.max(n.cap, cur.cap); }},
+  rb_shiftsigil:{im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), pk:vi => [{f:'imp'}, {f:'dst'}], post:x => {
+      const src = rbPicked(x, 0)[0], dst = rbPicked(x, 1)[0]; if(!src || !dst || src === dst) return; const m = rbImpOf(src); if(!m) return;
+      for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i) continue; if(!rbOk(dst, i.t, {manual:true})) continue;
+        const r = rbGive(dst, i.t, {v:i.v, ch:Math.min(RB_MAXCH, i.ch + (rbU(x.vi) && i.t !== 'echo' ? 1 : 0)), by:x.h.id, manual:true}); if(r) m[sl] = null; }
+      if(!m.amp && !m.mod) delete S.rbImp[src.id]; }},
+  rb_honingstrike:{im:v => ({dmg:v[0]}), post:x => { rbGiveBy(x, x.c, 'edge', {auto:true}); }},
+  rb_etchedbarrier:{im:v => ({block:v[0]}), pk:vi => [{f:'fortify'}], give:vi => [{t:'fortify'}]},
+  rb_hurriedscript:{post:x => { { const g = rbGemB(x.c, 'quicken') || {ch:0}; rbPrime(x.t, 'quicken', {ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 3 : 2) + g.ch), by:x.h.id}); } drawCards(x.t, 1); }},
+  rb_faultlinestrike:{im:v => ({dmg:v[0]}), hit:(x, t) => t && t.status && t.status.vulnerable > 0 ? x.v[1] : 0},
+  rb_rallyingglyph:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { for(const u of heroList()) if(u.dead) {} ;
+      const L = rbAutoCards('edge', x.h, {n:living().length, perHero:1}); for(const c of L) rbGiveBy(x, c, 'edge', {v:rbF(x.vi) ? 4 : 3, auto:true}); }},
+  rb_mirrorglyph:{pk:vi => [{f:'imp'}, {f:'dst', noEcho:true}], post:x => {
+      const src = rbPicked(x, 0)[0], dst = rbPicked(x, 1)[0]; if(!src || !dst || src === dst) return; const m = rbImpOf(src); if(!m) return;
+      for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(!rbOk(dst, i.t, {manual:true})) continue;
+        if(rbGive(dst, i.t, {v:i.v, ch:rbF(x.vi) ? i.cap : i.ch, by:x.h.id, manual:true})) break; } }},
+  rb_surgeglyph:{pk:vi => [{f:'surge'}], post:x => { for(const c of rbPicked(x, 0)){ const a = (rbImpOf(c) || {}).amp; if(!a || !RB_NUM.has(a.t)) continue; a.v = Math.min(RBI[a.t].max, a.v + x.v[0]); } }},
+  rb_runicrenewal:{post:x => { const u = x.t; for(const c of [...(u.hand || []), ...(u.discard || [])]){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } } drawCards(u, rbU(x.vi) ? 2 : 1); try { rbFx(null, 'refill', {hero:u}); } catch(e){} }},
+  rb_greaterinscription:RB_PW('greaterinscription', 'rbGreater', [2, 2, 3, 3]),
+  rb_enduringglyphs:RB_PW('enduringglyphs', 'rbEndure', [1, 1, 2, 2]),
+  rb_scatterglyph:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), pk:vi => [{f:'radius', n:2}], give:vi => [{t:'radius', ch:rbF(vi) ? 3 : 2}]},
+  rb_sunderingedge:{im:v => ({dmg:v[0]}), post:x => { const t = x.K && x.K.c3t; if(x.hadAmp && t && !t.hero && !t.dead) applyStatus(t, 'vulnerable', 2); }},
+  rb_perfectetching:{pk:vi => [{f:'precision'}], give:vi => [{t:'precision', ch:rbF(vi) ? 2 : 1}, {t:'quicken', ch:2}]},
+  rb_lightenedload:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { for(const u of heroList()){ if(u.dead) continue;
+      const L = rbAutoCards('quicken', x.h, {n:1, heroes:[u], hand:true, noRenew:true, score:c => { const s = rbBase(c); return s.cost * 1000 + (s.dmg || 0) * (s.hits || 1) + (s.block || 0); }}); for(const c of L) rbGiveBy(x, c, 'quicken', {ch:rbF(x.vi) ? 2 : 1, auto:true}); } }},
+  rb_runicpreservation:RB_PW('runicpreservation', 'rbPres', [1, 1, 2, 2]),
+  rb_runicconvergence:RB_PW('runicconvergence', 'rbConv', [1, 1, 2, 2]),
+  rb_doubledglyph:{pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbU(vi) ? 5 : 3, ch:rbF(vi) ? 2 : 3}, {t:'flurry', ch:rbF(vi) ? 2 : 1}]},
+  rb_codexstrike:{im:v => ({dmg:v[0]}), st:(c, s, m) => { const n = m ? (m.amp ? 1 : 0) + (m.mod ? 1 : 0) : 0; if(n) s.dmg += 4 * n; }},
+  rb_glyphwall:{im:v => ({blockAll:v[0]}), post:x => { const L = rbAutoCards('fortify', x.h, {n:living().length, perHero:1}); for(const c of L) rbGiveBy(x, c, 'fortify', {auto:true}); }},
+  rb_stormofglyphs:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), pk:vi => [{f:'flurry', n:rbF(vi) ? 3 : 2}], give:vi => [{t:'flurry'}]},
+  rb_livingscript:RB_PW('livingscript', 'rbLiving', [1, 1, 1, 1]),
+  rb_shatteringverdict:{im:v => ({dmg:v[0], vuln:1}), post:x => { rbGiveBy(x, x.c, 'precision', {auto:true}); }},
+  rb_gatheredglyphs:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => {
+      for(const u of (rbF(x.vi) ? living() : [x.h])){ const src = (u.discard || []).filter(rbHas).sort((a, b) => a.id - b.id);
+        for(const c of src){ const m = rbImpOf(c); for(const sl of ['amp', 'mod']){ const i = m && m[sl]; if(!i) continue;
+          const L = rbAutoCards(i.t, x.h, {n:1, heroes:[u], hand:true, noRenew:true}); if(!L.length) continue; if(rbGive(L[0], i.t, {v:i.v, ch:i.ch, by:x.h.id, auto:true})) m[sl] = null; }
+          if(m && !m.amp && !m.mod) delete S.rbImp[c.id]; } } }},
+  rb_echoinscription:{pk:vi => [{f:'echo', n:rbF(vi) ? 2 : 1}], give:vi => [{t:'echo'}]},
+  rb_eternalinscription:{pk:vi => [{f:'eternal'}], need:(h, s) => h.rbEt === (S.biomeIdx || 0) ? 'Once per biome' : '', post:x => {
+      const c = rbPicked(x, 0)[0]; if(!c) return; const ow = rbOwner(c); if(!ow || !(ow.deck || []).includes(c)) return;
+      rbGiveBy(x, c, 'edge', {manual:true}); const R = rbS(); (R.eternal = R.eternal || []).push({hero:ow.id, card:c.id, n:[2, 3, 3, 5][x.vi]}); x.h.rbEt = S.biomeIdx || 0; }},
+  rb_masterengraver:RB_PW('masterengraver', 'rbMaster', [2, 2, 3, 3]),
+  rb_spreadingscript:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { const L = rbAutoCards('radius', x.h, {n:99, noRenew:true}); for(const c of L) rbGiveBy(x, c, 'radius', {ch:rbF(x.vi) ? 2 : 1, auto:true}); }},
+  rb_wakingglyphs:{im:(v, vi) => ({}), post:x => { for(const u of living()){ if(!u.rbPrime) rbPrime(u, 'flurry', {by:x.h.id, auto:true}); if(rbF(x.vi)) drawCards(u, 1); } }},
+  rb_masterpiece:{pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbU(vi) ? 8 : 6, ch:rbF(vi) ? 4 : 3}, {t:'quicken', ch:rbF(vi) ? 4 : 3}]},
+};
+/* ---------- Texte ---------- */
+const rbBold = t => t.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/(?<![\u0002\d])\d+(?:[–-]\d+)?%?\+?/g, m => `<b>${m}</b>`)).join('');
+let RB_CUR = null;
+{ const _dp = krDescPost; krDescPost = function(c){ const o = RB_CUR; RB_CUR = c; try { return _dp.apply(this, arguments); } finally { RB_CUR = o; } }; }
+const rbLive = () => !!(CND_CTX && CND_CTX.live);
+function rbCondOn(key){
+  if(!rbLive() || !RB_CUR) return false;
+  if(key === 'imp') return rbCount(RB_CUR) > 0 || !!rbVirtual(RB_CUR, null);
+  if(key === 'amp'){ const m = rbEff(RB_CUR); return !!(m && m.amp); }
+  if(key === 'vuln'){ try { return cndTargets().some(e => (e.status.vulnerable || 0) > 0); } catch(e){ return false; } }
+  return false;
+}
+function rbLines(key, vi){
+  const r = RBD_BY[key], out = [];
+  for(const l of r.lines){
+    let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
+    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; const n = a[vi]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
+    t = rbBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
+    const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
+    if(/^If this card has an Imprint/.test(t)) t = cnd(rbCondOn('imp'), t);
+    else if(/^If this card has an Amplification/.test(t)) t = cnd(rbCondOn('amp'), t);
+    else if(/^If the target is Vulnerable/.test(t)) t = cnd(rbCondOn('vuln'), t);
+    out.push(t);
+  }
+  return out;
+}
+/* ---------- CARDS aufbauen ---------- */
+const RBC = {};
+for(const r of RBD){
+  const K = RBK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(r.slots.map(a => a[0]), 0) : {};
+  const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, spec:'runebinder', ax:{c3:'rbp', rbk:r.key, rbV:0}, up:{ax:{rbV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', rb:{r, K},
+    c3fix:(s, x, L) => { L.length = 0; L.push(...rbLines(r.key, (x && x.rbV) | 0)); if(typeof rbGemLines === 'function') rbGemLines(L, r, x);  }};
+  if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes' || tg === 'Chosen card') d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
+  if(tg === 'ALL heroes' || tg === 'Chosen card') d.rbTgt = tg === 'Chosen card' ? 'Chosen card' : 'ALL heroes';
+  if(r.lines.some(l => l === 'Vanish') || r.type === 'buff') d.exhaust = true;
+  Object.assign(d, im0); RBC[r.key] = d;
+}
+addExpansion(RBC, RBD_ART);
+for(const r of RBD) SVG['card_' + r.key] = `<svg width="54" height="54" viewBox="0 0 54 54">${CARD_ART[r.key]}</svg>`;
+function rbVarApply(s, d, vi){
+  const r = d.rb.r, K = d.rb.K, o = K.im ? K.im(r.slots.map(a => a[vi]), vi) : {};
+  for(const k in o) if(k !== 'ax') s[k] = o[k];
+  s.ax = {...s.ax, rbV:vi}; s.cost = r.cost[vi];
+}
+{ const _au = applyUpgrade; applyUpgrade = function(s, d){ if(d && d.rb) return rbVarApply(s, d, 1); return _au.apply(this, arguments); }; }
+{ const _af = applyFoil; applyFoil = function(s, d){ if(d && d.rb) return rbVarApply(s, d, s.upgraded ? 3 : 2); return _af.apply(this, arguments); }; }
+{ const _cd = cardDesc; cardDesc = function(c){ const o = _cd.apply(this, arguments); try { const d = c && CARDS[c.key]; if(d && d.rbTgt) return o.replace('<span class="tgt">Self only</span>', `<span class="tgt">${d.rbTgt}</span>`); } catch(e){} return o; }; }
+/* ---------- Ausfuehrung ---------- */
+C3H.rbp = {
+  need:(h, s) => { const k = s.ax && s.ax.rbk, K = RBK[k]; if(!K) return ''; const vi = s.ax.rbV | 0;
+    if(K.need){ const q = K.need(h, s); if(q) return q; }
+    if(K.pk && !(s.draw > 0 || s.block > 0 || s.heal > 0 || s.dmg > 0 || s.blockAll > 0) && !K.typeStep){ const st = K.pk(vi); if(st.length && !st.some(p => rbCands(p, null).length)) return 'No fitting card'; }
+    return ''; },
+  hit:(h, s, t, K0) => { const K = RBK[s.ax.rbk]; return K && K.hit ? K.hit({h, s, v:RBD_BY[s.ax.rbk].slots.map(a => a[s.ax.rbV | 0])}, t) || 0 : 0; },
+  post:async (h, c, s, d, K0) => {
+    const k = s.ax.rbk, K = RBK[k], r = RBD_BY[k], vi = s.ax.rbV | 0, pl = S.rb && S.rb.play && S.rb.play[c.id];
+    const t = K0 && K0.c3r && K0.c3r.hero && !K0.c3r.dead ? K0.c3r : h;
+    const x = {h, c, s, d, K:K0, t, vi, v:r.slots.map(a => a[vi]), hadImp:!!(pl && (pl.amp || pl.mod)), hadAmp:!!(pl && pl.amp), pk:K.pk ? K.pk(vi) : [], taken:[]};
+    if(K.give){ const steps = x.pk, gives = K.give(vi);
+      const picks = rbPicked(x, 0);
+      if(!picks.length && S.playPick == null) {}
+      for(const c2 of picks) for(const g of gives) rbGiveBy(x, c2, g.t, {...g, manual:true});
+      if(picks.length && !PREVIEW) try { rbBeam(h, picks); } catch(e){} }
+    if(K.post) await K.post(x);
+    if(!PREVIEW){ try { updateUnit(h); renderHand(); heroList().forEach(updateUnit); } catch(e){} } }};
+/* ---------- Hover-Begriffe fuer Runebinder-Karten und Karten mit Imprints ---------- */
+const RB_TERMS = [['Edge', /\bEdge\b/], ['Fortify', /\bFortify\b/], ['Mending', /\bMending\b/], ['Precision', /\bPrecision\b/], ['Shatter', /\bShatter\b/], ['Quicken', /\bQuicken\b/], ['Radius', /\bRadius\b/], ['Flurry', /\bFlurry\b/],
+  ['Echo (Imprint)', /\bEcho\b/], ['Prime', /\bPrimed?\b/], ['Charges', /\bcharges?\b/], ['Amplification', /\bAmplification\b/], ['Modification', /\bModification\b/], ['Imprint', /\bImprints?\b/], ['Runic Infusion', /\bRunic Infusion\b/]];
+{ const _ck = cardKeywords; cardKeywords = function(c, txt){ const r = _ck.apply(this, arguments);
+    try { const d = cardD(c), mine = d && d.spec === 'runebinder', has = rbHas(c); if(mine || has){
+      let out = r.filter(x => x[1] !== 'Imprint (Soulbinder)' && !(mine && x[1] === 'Echo' || mine && x[1] === 'Flurry' && !/Flurry/.test(txt || '')));
+      const plain = String(txt || '').replace(/<[^>]+>/g, ' ');
+      for(const [n, re] of RB_TERMS){ if(n === 'Flurry' || n === 'Echo (Imprint)' ? (re.test(plain) && mine) || (has && rbHasType(c, n === 'Flurry' ? 'flurry' : 'echo')) : re.test(plain) || (has && n === 'Imprint')){
+        const g = GLOSS_STATUS.find(y => y[1] === n); if(g && !out.some(y => y[1] === n)) out.push(g); } }
+      return out; } } catch(e){ console.error(e); }
+    return r; }; }
+const rbHasType = (c, t) => { const m = rbImpOf(c); return !!(m && ((m.amp && m.amp.t === t) || (m.mod && m.mod.t === t))); };
+/* Start-Deck setzt rbApplySpec (rune_core.js) */
