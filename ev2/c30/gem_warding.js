@@ -35,10 +35,10 @@ const gmIsDebuff = k => { try {
 } catch(e){ return false; } };
 { const _as = applyStatus; applyStatus = function(u, key, n){
     try { if(u && u.hero && !u.dead && n > 0 && u.status && !S.dotTick && !(S.actor && S.actor.hero) && gmIsDebuff(key) && !(typeof LOCKED_BUFFS !== 'undefined' && LOCKED_BUFFS.has(key))){
-      let used = false;
-      if(u.status.gmWard > 0){ u.status.gmWard--; if(!u.status.gmWard) delete u.status.gmWard; used = true; }
+      let used = false, wdU = false;
+      if(u.status.gmWard > 0){ u.status.gmWard--; if(!u.status.gmWard) delete u.status.gmWard; used = true; wdU = true; }
       else if(S.round >= 1 && (S.gmWdUsed || 0) < gmPartyDeck('wardinggem')){ if(!PREVIEW) S.gmWdUsed = (S.gmWdUsed || 0) + 1; used = true; }
-      if(used){ if(!PREVIEW){ floatText(u, 'Blocked', 'blk'); try { AX.flash(u, '#8fd0ff', {b:1.25}); } catch(e){} updateUnit(u); } return; }
+      if(used){ if(!PREVIEW){ floatText(u, 'Blocked', 'blk'); try { AX.flash(u, '#8fd0ff', {b:1.25}); } catch(e){} updateUnit(u); if(wdU && typeof sgWardUsed === 'function') sgWardUsed(u, key, n); } return; }
     } } catch(e){ console.error(e); }
     return _as.apply(this, arguments); }; }
 { const _fs = krFightStart; krFightStart = function(h){ const r = _fs.apply(this, arguments); try { if(h){ S.gmWdUsed = 0; delete h.status.gmWard; } } catch(e){} return r; }; }
