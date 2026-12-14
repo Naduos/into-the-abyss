@@ -191,6 +191,7 @@ function sfResolveHero(h){
   const pa = S.actor; S.actor = (due.find(e => e.by && S.heroes[e.by] && !S.heroes[e.by].dead) ? S.heroes[due.find(e => e.by && S.heroes[e.by] && !S.heroes[e.by].dead).by] : null) || pa;
   try {
     if(acc.block > 0) gainBlock(h, acc.block, true);
+    if(acc.block > 0 && typeof sfAchCount === 'function') sfAchCount('block', acc.block);   // Achievement Foresight
     if(acc.thorns > 0) applyStatus(h, 'thorns', acc.thorns);
     if(acc.empower > 0) applyStatus(h, 'empower', acc.empower);
     if(acc.energy > 0) c3Energy(h, acc.energy);
@@ -273,7 +274,7 @@ const sfGiftVarOf = c => c && c.sfGift ? (c.sfv || (c.tempered ? 'T' : c.foil ? 
       for(const h of heroList()){
         const q = h.sfGiftQ || []; if(!q.length) continue; h.sfGiftQ = [];
         if(h.dead) continue;
-        for(const g of q){ if(sfDeliverGift(h.id, g.kind, g.v)) any = true; }
+        for(const g of q){ if(sfDeliverGift(h.id, g.kind, g.v)){ any = true; if(typeof sfAchCount === 'function') sfAchCount('gifts', 1); } }
         if(!PREVIEW){ try { if(S.active === h.id) renderHand(); else updateUnit(h); sfGiftFx(h); } catch(e){} }
       }
       if(any && !PREVIEW) try { refreshUI(); } catch(e){}

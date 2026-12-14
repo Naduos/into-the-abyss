@@ -147,7 +147,8 @@ _js += '\n' + open(_D + 'evlock.js').read()   # 13.12.: pro Klick genau eine Eve
 _js += '\n' + open(_D + 'dyncards.js').read()   # 13.12.: Laufzeit-Karten (Buddy) in S.dynCards, Wiederaufbau nach Snapshot/Spielstand; cardD-Platzhalter statt Absturz
 _js += '\n' + open(_D + 'waitov.js').read()   # 13.12.: Koop-Wartefenster (Waiting… is not done yet) bleibt stehen, nur Text wird getauscht; umhuellt postFlow/showOverlay/hideOverlay zuletzt
 _js += '\n' + open(_D + 'gem_yellow.js').read()   # 13.12.: Zahlen, die ein Edelstein veraendert hat, im Kartentext GELB (nicht Upgrade-Gruen); aeusserster cardDesc-Wrapper
-_scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
+_js += '\n' + open(_D + 'sforge2.js').read()   # 14.12.: Soulforger Rework V2 Phase 1 (Threat-Snapshot, Prepare, Anticipation, Temper, Tailored Gifts, Passiv Soulforge)
+_js += '\n' + open(_D + 'sforge_ach.js').read()   # 14.12.: Soulforger-Achievements Foresight + Smith's Gift (Regel 21)
 _js += '\n' + open(_D + 'goldfrom.js').read()   # 13.12.: Gold senden: Absender-Leiste "From" (eigene Helden), kein Zurueckspringen
 _js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knight/Elementar-Mage/Gladiator/Sonstiges): Werte; zuletzt
 _js += '\n' + open(_D + 'bal1214_d.js').read()   # 14.12.: Balance-Nachtrag (Step Into the Light, Warm-Up/Encore, Arcane Focus, Eldritch Restraint, Everyone Has a Price, Anchor of Will)
