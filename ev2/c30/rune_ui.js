@@ -143,11 +143,11 @@ function rbOpenMenu(a, h, c, steps, vi, K){
     const grid = box.querySelector('.rp-grid');
     for(const y of pile){
       if(y === c) continue; const ok = rbPkOk(step, y, c, sel[0]) && !sel.includes(y);
-      const w = document.createElement('div'); w.className = 'rp-c' + (ok ? '' : ' off') + (sel.includes(y) ? ' sel' : ''); const ce = makeCard(y); ce.classList.add('mini'); w.appendChild(ce);
+      const w = document.createElement('div'); w.className = 'rp-c' + (ok || sel.includes(y) ? '' : ' off') + (sel.includes(y) ? ' sel' : ''); const ce = makeCard(y); ce.classList.add('mini'); w.appendChild(ce);
       const k = sel.indexOf(y); if(k >= 0) w.insertAdjacentHTML('beforeend', `<div class="rp-no">${k + 1}</div>`);
       if(y === best && ok) w.insertAdjacentHTML('beforeend', '<div class="rp-star" data-tip="Recommended">★</div>');
       if(ok && STK){ const m = rbImpOf(y), x = m && m[STK.slot]; if(x && x.t !== step.f) w.insertAdjacentHTML('beforeend', `<div class="rp-warn">Replaces ${RBI[x.t].name} (${x.ch})</div>`); }
-      if(!ok) w.title = sel.includes(y) ? 'Already chosen' : 'Does not fit';
+      if(!ok && !sel.includes(y)) w.title = 'Does not fit';
       w.onclick = ev => { ev.stopPropagation(); const i = sel.indexOf(y); if(i >= 0){ sel.splice(i, 1); opt = null; return render(); }
         if(!ok) return; const st2 = stepOf(sel.length); if(sel.length >= total){ return; }
         const cs = steps[st2]; if(!rbPkOk(cs, y, c, sel[0])) return; sel.push(y); if(K.typeStep) opt = null; render(); };
