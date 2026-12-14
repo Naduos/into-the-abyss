@@ -155,7 +155,7 @@ c3Add({
 }, 'assassin', 'deathbringer');
 C3H.sealed = {post:async (h, c, s) => { const u = S.round + s.ax.c3n - 1; S.c3sealed = {until:Math.max(u, S.c3sealed ? S.c3sealed.until : 0)}; c3SealedSync(); }};
 
-/* SOULBINDER: alle Karten entfernt (07.12., Soulforger-Rework). Neue Soulforger-Karten: c30/soulforge.js */
+/* SOULBINDER: alle Karten entfernt (07.12., Soulforger-Rework). Neue Soulforger-Karten: c30/sforge_cards.js */
 
 /* ======================= ELDRITCH ======================= */
 c3Add({

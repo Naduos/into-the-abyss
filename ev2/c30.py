@@ -45,7 +45,6 @@ _files += ['spiritcards.js']   # 07.12.: Druid Spirit-Karten (Bear/Deer/Raven/Sp
 _files += ['primal_art.js', 'primal.js']   # 06.12.: Primal Calling + 5 Primal Cards (Druid), Auswahl-Dialog, Fading
 _files += ['spiritfade.js']   # 07.12.: Spirit-Karten zeigen Fading (verschwinden am Zugende, wie bisher)
 _files += ['roles.js']   # 07.12.: Rollen-Tags Rift/Druide
-# 07.12. AUSGETRAGEN (Nutzer: Soulbinder vorerst ohne Karten): _files += ['soulforge_art.js', 'soulforge_art_v2.js', 'soulforge.js']   # 07.12.: Soulforger-Rework Teil 1 (Passiv, Equipment, Temper, Salvage, Durability, 10 Schluesselkarten)
 _files += ['sb_lock.js']   # 07.12.: Soulbinder-Klasse ausgegraut (Rework in progress), Heldenwahl + Glossar
 _files += ['recap.js']   # 07.12.: Run-Recap-Bildschirm (Sieg/Niederlage), Tracking S.rs.rm; alter Statschirm ueber Full stats
 _files += ['escnomenu.js']   # 07.12.: Esc oeffnet im Hauptmenue kein Pausenmenue
