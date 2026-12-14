@@ -145,7 +145,7 @@ const SF_NUM = ['block', 'thorns', 'empower', 'energy', 'dr', 'heal', 'ward', 'w
 const SF_TEMPER_KEYS = ['block', 'thorns', 'empower', 'heal'];        // Temper wirkt nicht auf Energie, Dauer, Prozente (dr), Schwellen
 const sfClone = o => JSON.parse(JSON.stringify(o));
 function sfPrepare(heroId, pkg, opts){
-  if(PREVIEW) return null;
+  if(PREVIEW){ if(window.SF_REC && pkg) window.SF_REC.push({id:heroId, pkg:sfClone(pkg), by:(opts && opts.by) || null}); return null; }   // Zielvorschau (sforge_ui.js) sammelt hier mit
   const h = S.heroes[heroId]; if(!h || h.dead || !pkg) return null;
   opts = opts || {};
   const e = {id:(S.sfSeq = (S.sfSeq || 0) + 1), due:opts.due != null ? opts.due : (S.round || 0) + 1, by:opts.by || null, pkg:sfClone(pkg), tempered:!!pkg.tempered};
@@ -185,13 +185,8 @@ function sfFlat(pkg, m, acc){                                            // Pake
   return acc;
 }
 const sfUp = n => Math.ceil(n * SF_TEMPER - 1e-9);
-/* Abwicklung einer Runde fuer einen Helden: gibt die Summe zurueck (fuer Tests) */
-function sfResolveHero(h){
-  delete h.status.sfTitan; delete h.status.sfSurvive; h.sfTitan = null; h.sfSurv = 0;   // Schutz-Ausloeser der Vorrunde enden
-  const due = (h.sfPrep || []).filter(e => e.due <= S.round), rest = (h.sfPrep || []).filter(e => e.due > S.round);
-  h.sfPrep = rest; sfSync(h);
-  if(!due.length) return null;
-  const m = sfThreat(h.id) || {dmg:0, hits:0, attacks:0, maxHit:0, deb:false, hp:h.hp, maxHp:h.maxHp, pct:0, inDanger:false};
+/* Summe eines Satzes Eintraege fuer eine Bedrohungslage m (rein, ohne Seiteneffekte; auch fuer die Vorschau in sforge_ui.js) */
+function sfAccum(due, m){
   const acc = {gifts:[]}; let temper = false;
   const mocF = typeof sfMocF === 'function' ? sfMocF() : 0;
   for(const e of due){ const one = {gifts:[]}; sfFlat(e.pkg, m, one); if(e.tempered || e.pkg.tempered) temper = true;
@@ -201,6 +196,17 @@ function sfResolveHero(h){
   if(acc.energy > 2) acc.energy = 2;                                      // Deckel: max. +2 vorbereitete Energie pro Held und Zielrunde
   if(temper){ for(const k of SF_TEMPER_KEYS) if(acc[k] > 0) acc[k] = sfUp(acc[k]); for(const g of acc.gifts) g.v = sfTv(g.v); }
   acc.temper = temper;
+  return acc;
+}
+const SF_ARR = {};
+/* Abwicklung einer Runde fuer einen Helden: gibt die Summe zurueck (fuer Tests) */
+function sfResolveHero(h){
+  delete h.status.sfTitan; delete h.status.sfSurvive; h.sfTitan = null; h.sfSurv = 0;   // Schutz-Ausloeser der Vorrunde enden
+  const due = (h.sfPrep || []).filter(e => e.due <= S.round), rest = (h.sfPrep || []).filter(e => e.due > S.round);
+  h.sfPrep = rest; sfSync(h);
+  if(!due.length) return null;
+  const m = sfThreat(h.id) || {dmg:0, hits:0, attacks:0, maxHit:0, deb:false, hp:h.hp, maxHp:h.maxHp, pct:0, inDanger:false};
+  const acc = sfAccum(due, m); SF_ARR[h.id] = acc;                       // SF_ARR: nur Anzeige (Ankunfts-Animation), nicht im Spielzustand
   const pa = S.actor; S.actor = (due.find(e => e.by && S.heroes[e.by] && !S.heroes[e.by].dead) ? S.heroes[due.find(e => e.by && S.heroes[e.by] && !S.heroes[e.by].dead).by] : null) || pa;
   try {
     if(acc.block > 0) gainBlock(h, acc.block, true);

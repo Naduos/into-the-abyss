@@ -150,6 +150,7 @@ _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.
 _js += '\n' + open(_D + 'goldfrom.js').read()   # 13.12.: Gold senden: Absender-Leiste "From" (eigene Helden), kein Zurueckspringen
 _js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knight/Elementar-Mage/Gladiator/Sonstiges): Werte; zuletzt
 _js += '\n' + open(_D + 'bal1214_d.js').read()   # 14.12.: Balance-Nachtrag (Step Into the Light, Warm-Up/Encore, Arcane Focus, Eldritch Restraint, Everyone Has a Price, Anchor of Will)
+_js += '\n' + open(_D + 'sforge_ui.js').read()   # 15.12.: Soulforger UI: Schild-Vorschau, Gift-Karten im Prepared-Tooltip, Zielvorschau, Ankunfts-Animation (nach sforge_gifts.js)
 _js += '\n' + open(_D + 'sforge2.js').read()   # 14.12.: Soulforger Rework V2 Phase 1 (Threat-Snapshot, Prepare, Anticipation, Temper, Tailored Gifts, Passiv Soulforge)
 _js += '\n' + open(_D + 'sforge_cards_data.js').read() + '\n' + open(_D + 'sforge_cards_art.js').read() + '\n' + open(_D + 'sforge_cards.js').read()   # 14.12.: Soulforger Phase 2: Kartenpool (6 Soulbinder-Basis + 49 Soulforger), generiert aus kern.json
 _js += '\n' + open(_D + 'sforge_gifts_art.js').read()   # 14.12.: Soulforger Phase 2: Bilder der 44 Tailored Gifts
