@@ -82,6 +82,7 @@ function botStep(specIdx){
         }
         if(s.ax && s.ax.c3 === 'rbp' && d.rb){                                           // Runebinder: Imprint-Karten nur mit passenden Zielen, Vergaben vor den Angriffen (Auswahl: Spiel-Autopick)
           const K = d.rb.K, steps = K.pk ? K.pk(s.ax.rbV | 0) : [];
+          if(K.sel || K.fit){ const vi0 = s.ax.rbV | 0; let ok = true; try { ok = (K.fit || K.sel)({h, c, vi:vi0, dry:true, taken:[]}).length > 0; } catch(e){} if(!ok && (d.type === 'skill' || d.type === 'buff') && !(s.draw > 0)) continue; if(ok && d.type === 'skill') sc = Math.max(sc, 72); }
           if(steps.length && !steps.every(p => p.f === 'dst' || (p.f === 'rewrite' ? true : rbCands(p, c).length))) { if(d.type === 'skill' || d.type === 'buff') continue; }
           else if(steps.length && (d.type === 'skill')) sc = Math.max(sc, 72);
           if(d.type === 'skill' && !steps.length && /^rb_(coiledglyph|hurriedscript|wakingglyphs|lightenedload|spreadingscript|rallyingglyph|runicrenewal|gatheredglyphs)$/.test(c.key)) sc = Math.max(sc, 70);

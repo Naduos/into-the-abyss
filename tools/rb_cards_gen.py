@@ -47,7 +47,7 @@ for e in d:
             lines.append(''.join(o))
         else: lines.append(vs)
     cost = [e['cost']] + [e['costV'][v] for v in ['U', 'F', 'FU']]
-    rec = {'key': e['key'], 'name': e['name'], 'rarity': e['group'], 'type': e['type'], 'cost': cost, 'target': e['target'], 'lines': lines, 'slots': slots, 'build': e.get('build', '')}
+    rec = {'key': e['key'], 'name': e['name'], 'rarity': e['group'], 'type': e['type'], 'cost': cost, 'target': e['target'], 'lines': lines, 'slots': slots, 'build': e.get('build', ''), 'pick': (e.get('pick') or {}).get('mode', '')}
     out.append(rec)
     if e.get('art'): arts[e['key']] = inner(e['art'])
     else: arts[e['key']] = placeholder(e['key']); missing.append(e['key'])

@@ -90,7 +90,9 @@ function rbAddDmg(s, v){ s.dmg += v; if(s.dmgMax){ s.dmgMin += v; s.dmgMax += v;
 function rbStatsApply(c, s, m){
   const d = cardD(c), perm = c.permDmg || 0, ed = m && m.amp && m.amp.t === 'edge' ? m.amp.v : 0, tot = ed + perm;
   if(tot > 0 && (s.dmg > 0 || s.dmgMax > 0)){
-    if((s.hits || 1) === 1 && !s.hitsMax && !s.random){ rbAddDmg(s, tot); } else s.rbFirst = (s.rbFirst || 0) + tot; }
+    if((s.hits || 1) === 1 && !s.hitsMax && !s.random){ rbAddDmg(s, tot); }
+    else { if(perm > 0) s.rbFirst = (s.rbFirst || 0) + perm;                      // Eternal: dauerhafter Bonus nur auf den ersten Treffer
+      if(ed > 0){ s.rbEach = ed; s.rbCap = m.amp.ch; s.rbCid = c.id; } } }          // Edge: jeder Treffer, jeder Treffer verbraucht 1 Ladung (Anzahl = Aufladungen)
   if(!m) return;
   const a = m.amp, o = m.mod;
   if(a){
@@ -120,8 +122,23 @@ window.rbInstallStats = function(){ if(window.__rbStatsOn) return; window.__rbSt
 /* Erster Treffer: Edge/Dauer-Bonus bei Mehrfachtreffern; Precision: erster Treffer ist ein Crit */
 { const _ha = m2HitAdd; m2HitAdd = function(h, s, t, MX, k){
     let a = _ha.apply(this, arguments);
-    try { s._rbK = k; if(k === 0 && s.rbFirst) a += s.rbFirst; } catch(e){}
+    try { s._rbK = k; if(k === 0 && s.rbFirst) a += s.rbFirst; if(s.rbEach) a += rbEdgeHit(h, s, k); } catch(e){ console.error(e); }
     return a; }; }
+/* Edge auf Mehrfachtreffern: jeder Treffer (nicht jedes Ziel eines Treffers) bekommt den Bonus und verbraucht 1 Ladung. Die erste Ladung zahlt rbConsume beim Ausspielen,
+   weitere Treffer zahlen hier. Ohne Ladung mehr: kein Bonus. Zaehler im Snapshot S.rb.play. In PREVIEW/ohne Snapshot nur Anzeige (Treffer k < Ladungen), kein Verbrauch. */
+function rbEdgeHit(h, s, k){
+  const R = S.rb, pl = R && R.play && R.play[s.rbCid];
+  if(!pl || PREVIEW) return k < (s.rbCap || 0) ? s.rbEach : 0;
+  const st = pl.hit = pl.hit || {n:0, k:-1, on:false};
+  if(k !== st.k){ st.k = k; st.on = false;
+    if(st.n < (s.rbCap || 0)){ st.on = true; st.n++; if(st.n > 1) rbEdgePay(h, pl, s.rbCid); } }
+  return st.on ? s.rbEach : 0;
+}
+function rbEdgePay(h, pl, cid){
+  const m = S.rbImp && S.rbImp[cid], a = m && m.amp; if(!a || a.t !== 'edge' || !pl.amp || a.g !== pl.amp.g) return;
+  const R = rbS(); if(rbPreserveLeft() > 0){ R.pres.n++; return; }
+  a.ch -= 1; if(a.ch <= 0){ m.amp = null; if(!m.mod) delete S.rbImp[cid]; rbOnEnd(h, pl.c || null, a); }
+}
 { const _kh = krHit; krHit = function(h, s, t, K, amount){
     let r = _kh.apply(this, arguments);
     try { if(K && s.rbPrec && s._rbK === 0 && s.dmg > 0 && !K.crit){ K.crit = true; K.preCrit = r; r *= 2; K._rbc = 1; if(!PREVIEW) floatText(t, 'CRIT!', 'crit-f'); }
@@ -144,7 +161,7 @@ function rbMaterializePrime(h, c){
 function rbPreserveLeft(){ const R = rbS(); if(R.pres.r !== S.round){ R.pres = {r:S.round, n:0}; } let cap = 0; for(const x of heroList()) if(!x.dead) cap += x.status.rbPres || 0; return cap - R.pres.n; }
 function rbConsume(h, c){
   const m = rbImpOf(c); if(!m || !(m.amp || m.mod)) return;
-  const R = rbS(); R.play[c.id] = {amp:m.amp ? {...m.amp} : null, mod:m.mod ? {...m.mod} : null};
+  const R = rbS(); R.play[c.id] = {amp:m.amp ? {...m.amp} : null, mod:m.mod ? {...m.mod} : null, c};
   const ended = [];
   for(const sl of ['amp', 'mod']){ const x = m[sl]; if(!x) continue;
     if(x.t === 'echo'){ m[sl] = null; continue; }
@@ -154,11 +171,11 @@ function rbConsume(h, c){
   if(ex || (!m.amp && !m.mod)) delete S.rbImp[c.id];
   for(const x of ended) rbOnEnd(h, c, x);
 }
-function rbOnEnd(h, c, x){   // Living Script: Edge auf einen Angriff in der Hand des Helden, hoechstens 3x je Runde und Kopie
-  try { const R = rbS(); if(R.liv.r !== S.round) R.liv = {r:S.round, n:0}; let cap = 0, v = 3; for(const u of heroList()) if(!u.dead && u.status.rbLiving){ cap += 3 * u.status.rbLiving; v = Math.max(v, u.rbLivV || 3); }
+function rbOnEnd(h, c, x){   // Living Script: zufaelliger Imprint (nicht Echo) auf eine zufaellige andere passende Karte der Hand des Helden, hoechstens 3x je Runde und Kopie
+  try { const R = rbS(); if(R.liv.r !== S.round) R.liv = {r:S.round, n:0}; let cap = 0, extra = 0, own = null; for(const u of heroList()) if(!u.dead && u.status.rbLiving){ cap += 3 * u.status.rbLiving; extra = Math.max(extra, u.rbLivV || 0); own = own || u; }
     if(R.liv.n >= cap || !cap) return;
-    const t = rbOwner(c) || h; const L = rbAutoCards('edge', t, {n:1, heroes:[t], hand:true, exclude:[c.id]}); if(!L.length) return;
-    rbGive(L[0], 'edge', {v, ch:3, by:t.id, auto:true}); R.liv.n++; } catch(e){ console.error(e); }
+    const t = (c && rbOwner(c)) || h; const pk = rbLivingPick(t, c ? [c.id] : [], false); if(!pk) return;
+    const T = RBI[pk.t]; if(rbGive(pk.c, pk.t, {v:T.v, ch:T.ch + extra, by:own.id, auto:true})){ R.liv.n++; rbAnnounce(h, [pk.c], 'Living Script', T.col); } } catch(e){ console.error(e); }
 }
 { const _pci = playCardInner; playCardInner = async function(h, i, target){
     const c = h.hand[i];
@@ -250,11 +267,11 @@ function rbApplySpec(){
     passiveName:'Runic Infusion',
     passive:'At the start of each round, apply <span class="kwy">Edge</span> to 2 Attacks in your team\'s hands.<br><span class="sp-mom">Imprint:</span> a temporary enhancement on a card. It uses 1 charge each time the card is played and ends with the fight.',
     starter:['sb_soullash', 'sb_soullash', 'sb_spiritveil', 'sb_spiritmend', 'rb_etchedstrike', 'rb_crackingblow', 'rb_whettingglyph', 'rb_shieldsigil', 'rb_quickeningglyph', 'rb_coiledglyph']});
-  SPEC_ROLES.runebinder = ['dps', 'support'];
+  SPEC_ROLES.runebinder = ['support'];
   try { SPEC_PASSIVE_ICON.runebinder = 'rbPassiveIcon'; } catch(e){}
   BUDDY_CLASS.runebinder = [
-    {set:{rbBuddy:{t:'edge', pick:'passive'}}, label:'Runic Spark: apply Edge to an Attack in an ally\'s hand'},
-    {set:{rbBuddy:{t:'quicken', pick:'costliest'}}, label:'Quickening Touch: apply Quicken to the costliest card in an ally\'s hand'}];
+    {set:{rbBuddy:{t:'edge', pick:'passive'}}, label:'Runic Spark: apply Edge to the Attack with the highest damage in an ally\'s hand'},
+    {set:{rbBuddy:{t:'quicken', pick:'costliest'}}, label:'Quickening Touch: apply Quicken to the most expensive card in an ally\'s hand'}];
   try { SF_GIFTS.runebinder = {off:'sf_gift_rb_off', def:'sf_gift_rb_def'}; } catch(e){}
 }
 if(!SB_LOCKED.includes('runebinder')) rbApplySpec();

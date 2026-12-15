@@ -14,9 +14,12 @@ function rbPkOk(step, c, self, src){
   if(f === 'imp') return rbHas(c);
   if(f === 'surge'){ const m = rbImpOf(c); return !!(m && m.amp && RB_NUM.has(m.amp.t)); }
   if(f === 'rewrite'){ const m = rbImpOf(c); return !!(m && ((m.amp) || (m.mod && m.mod.t !== 'echo'))); }
-  if(f === 'eternal') return rbOk(c, 'edge', {manual:true}) && !c.tmp;
+  if(f === 'eternal') return rbOk(c, 'edge', {manual:true}) && !c.tmp && !rbEternalUsed(c);
   return rbOk(c, f, {manual:true});
 }
+/* Eternal Inscription: einmal pro Karte und Biom (Marke an der Deck-Karte, wird mitgespeichert) */
+const rbBiomeNo = () => S.biomeIdx || 0;
+const rbEternalUsed = c => c.rbEtB !== undefined && c.rbEtB === rbBiomeNo();
 function rbAllCards(){ const L = []; for(const u of heroList()){ if(u.dead) continue; for(const [p, n] of [[u.hand, 0], [u.draw, 1], [u.discard, 2]]) for(const c of (p || [])) L.push({h:u, c, pile:n}); } return L; }
 function rbCands(step, self){ return rbAllCards().filter(o => rbPkOk(step, o.c, self)); }
 function rbAutoPicks(step, self, n, taken, src){
@@ -38,82 +41,86 @@ function rbGiveBy(x, c, t, o){   // Vergabe durch eine Karte: Etching-/Glyphwork
   o = {...o, by:x.h.id}; const g = typeof rbGemB === 'function' ? rbGemB(x.c, t) : null;
   if(g){ o.ch = (o.ch != null ? o.ch : RBI[t].ch) + g.ch; if(RBI[t].v && o.manual !== 2) o.v = (o.v != null ? o.v : RBI[t].v) + g.v; }
   const m = rbGive(c, t, o);
-  if(m && o.manual && t !== 'echo') rbConverge(x, c, t, m);
+  if(m && t !== 'echo' && !o.noConv) rbConverge(x, c, t, m);
   return m;
 }
 function rbConverge(x, c, t, m){
   try { const R = rbS(); if(R.conv.r !== S.round) R.conv = {r:S.round, n:0}; let cap = 0; for(const u of heroList()) if(!u.dead) cap += u.status.rbConv || 0;
-    if(R.conv.n >= cap || !cap || x.noConv) return; const ow = rbOwner(c); if(!ow) return;
+    if(R.conv.n >= cap || !cap) return; const ow = rbOwner(c); if(!ow) return;
     const L = rbAutoCards(t, x.h, {n:1, heroes:[ow], hand:true, exclude:[c.id], noRenew:true}); if(!L.length) return;
     R.conv.n++; rbGive(L[0], t, {v:m.v, ch:m.ch, by:x.h.id, auto:true}); } catch(e){ console.error(e); }
 }
 /* ---------- Verhalten je Karte ---------- */
-const RB_PW = (key, stat, vals) => ({post:x => { buffApply(x.h, stat, vals[x.vi]); if(key === 'livingscript') x.h.rbLivV = Math.max(x.h.rbLivV || 3, rbF(x.vi) ? 4 : 3); }});
+const RB_PW = (key, stat, vals) => ({post:x => { buffApply(x.h, stat, vals[x.vi]); if(key === 'livingscript') x.h.rbLivV = Math.max(x.h.rbLivV || 0, rbF(x.vi) ? 1 : 0); }});
 const gv1 = (t, vf, chf) => ({pk:vi => [{f:t}], give:vi => [{t, ...(vf ? {v:vf(vi)} : {}), ...(chf ? {ch:chf(vi)} : {})}]});
+/* Auto-Karten: sel(x) liefert die Zielkarten (x = {h, c, vi, dry, taken}); Trockenlauf (x.dry) nur fuer need/Bot, ohne Zufall. give(vi) = Imprints je Zielkarte. Menue nur bei pk (Echo, Eternal, Masterpiece, Mirror, Doubled). */
+const rbEx = x => [...(x.taken || []), ...(x.c ? [x.c.id] : [])];
 const RBK = {
-  rb_whettingglyph:{im:(v, vi) => ({draw:1}), pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbF(vi) ? 4 : 3}]},
+  rb_whettingglyph:{im:(v, vi) => ({draw:1}), sel:x => rbPickRandom('edge', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'edge', v:rbF(vi) ? 5 : 4}]},
   rb_etchedstrike:{im:v => ({dmg:v[0]}), post:x => { if(x.hadImp) drawCards(x.h, 1); }},
-  rb_crackingblow:{im:v => ({dmg:v[0]}), pk:vi => [{f:'shatter'}], give:vi => [{t:'shatter'}]},
-  rb_shieldsigil:{im:v => ({block:v[0]}), pk:vi => [{f:'fortify'}], give:vi => [{t:'fortify'}]},
-  rb_quickeningglyph:{im:v => ({draw:1}), pk:vi => [{f:'quicken'}], give:vi => [{t:'quicken', ch:rbF(vi) ? 3 : 2}]},
-  rb_wideningsigil:{im:v => ({block:v[0]}), pk:vi => [{f:'radius'}], give:vi => [{t:'radius', ch:rbF(vi) ? 3 : 2}]},
-  rb_mendingglyph:{im:v => ({heal:v[0]}), pk:vi => [{f:'mending'}], give:vi => [{t:'mending'}]},
+  rb_crackingblow:{im:v => ({dmg:v[0]}), sel:x => rbPickRandom('shatter', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'shatter'}]},
+  rb_shieldsigil:{im:v => ({block:v[0]}), sel:x => rbPickRandom('fortify', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'fortify'}]},
+  rb_quickeningglyph:{im:(v, vi) => ({draw:1}), sel:x => rbMostExpensive('quicken', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'quicken', ch:rbF(vi) ? 3 : 2}]},
+  rb_wideningsigil:{im:v => ({block:v[0]}), sel:x => rbPickRandom('radius', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'radius', ch:rbF(vi) ? 3 : 2}]},
+  rb_mendingglyph:{im:v => ({heal:v[0]}), sel:x => rbTopHeal('mending', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'mending'}]},
   rb_coiledglyph:{post:x => { { const g = rbGemB(x.c, 'edge') || {ch:0, v:0}; rbPrime(x.t, 'edge', {v:(rbU(x.vi) ? 4 : 3) + g.v, ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 4 : 3) + g.ch), by:x.h.id}); } }},
   rb_glyphburst:{im:v => ({dmg:v[0]}), st:(c, s, m) => { const o = rbOwner(c); if(!o) return; const d = RBD_BY[c.key], vi = s.ax ? s.ax.rbV | 0 : 0, n = (o.hand || []).filter(y => y !== c && rbHas(y)).length; if(n) s.dmg += n * (rbF(vi) ? 2 : 1); }},
-  rb_retrace:{im:v => ({draw:1}), pk:vi => [{f:'imp'}], post:x => { for(const c of rbPicked(x, 0)){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } try { rbFx(c, 'refill'); } catch(e){} } }},
-  rb_keensight:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), pk:vi => [{f:'precision'}], give:vi => [{t:'precision', ch:rbF(vi) ? 2 : 1}]},
-  rb_deepetch:{pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbU(vi) ? 4 : 3, ch:rbF(vi) ? 5 : 4}]},
-  rb_flurrysigil:{pk:vi => [{f:'flurry'}], give:vi => [{t:'flurry', ch:rbF(vi) ? 2 : 1}]},
-  rb_rewrite:{im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), pk:vi => [{f:'rewrite'}], typeStep:true, post:x => {
-      const c = rbPicked(x, 0)[0]; if(!c) return; const m = rbImpOf(c); if(!m) return;
-      const alts = {amp:['edge', 'fortify', 'mending', 'shatter'], mod:['quicken', 'radius', 'flurry']};
-      let t = S.playOpt && RBI[S.playOpt] && S.playOpt !== 'echo' && S.playOpt !== 'precision' ? S.playOpt : null, sl = t ? RBI[t].slot : (m.amp ? 'amp' : 'mod'); const cur = m[sl];
-      if(!cur || cur.t === 'echo') return; if(!t){ t = alts[sl].find(k => k !== cur.t && rbOk(c, k, {manual:true})); if(!t) return; }
-      if(t === cur.t || !rbOk(c, t, {manual:true})) return;
-      const ch = Math.min(RB_MAXCH, cur.ch + (rbU(x.vi) ? 1 : 0)); m[sl] = null; rbGive(c, t, {v:RBI[t].v, ch, by:x.h.id, manual:true}); const n = rbImpOf(c)[sl]; if(n) n.cap = Math.max(n.cap, cur.cap); }},
-  rb_shiftsigil:{im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), pk:vi => [{f:'imp'}, {f:'dst'}], post:x => {
-      const src = rbPicked(x, 0)[0], dst = rbPicked(x, 1)[0]; if(!src || !dst || src === dst) return; const m = rbImpOf(src); if(!m) return;
-      for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i) continue; if(!rbOk(dst, i.t, {manual:true})) continue;
-        const r = rbGive(dst, i.t, {v:i.v, ch:Math.min(RB_MAXCH, i.ch + (rbU(x.vi) && i.t !== 'echo' ? 1 : 0)), by:x.h.id, manual:true}); if(r) m[sl] = null; }
-      if(!m.amp && !m.mod) delete S.rbImp[src.id]; }},
+  rb_retrace:{im:v => ({draw:1}), fit:x => rbMostDrained(x.h, {exclude:rbEx(x)}), post:x => { const L = rbMostDrained(x.h, {exclude:rbEx(x)}); for(const c of L){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } try { rbFx(c, 'refill'); } catch(e){} } rbAnnounce(x.h, L, 'Retrace', '#b47cff'); }},
+  rb_keensight:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), sel:x => rbTopDamage('precision', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'precision', ch:rbF(vi) ? 2 : 1}]},
+  rb_deepetch:{sel:x => rbCheapest('edge', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'edge', v:rbU(vi) ? 4 : 3, ch:rbF(vi) ? 5 : 4}]},
+  rb_flurrysigil:{im:(v, vi) => ({draw:1}), sel:x => rbPickRandom('flurry', x.h, {n:1, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'flurry', ch:rbF(vi) ? 2 : 1}]},
+  /* Rewrite: schwaechste Amplification (nicht Precision) wird je nach Kartentyp frisches Edge, Fortify oder Mending (Standard-Aufladungen, U +1, max 5) */
+  rb_rewrite:{im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), fit:x => rbWeakestAmp(x.h, {exclude:rbEx(x)}), post:x => {
+      const c = rbWeakestAmp(x.h, {exclude:rbEx(x)})[0]; if(!c) return; const m = rbImpOf(c), old = m && m.amp; if(!old) return; const t = rbRewriteType(c); if(!t) return;
+      const g = rbGemB(x.c, t) || {ch:0, v:0}; m.amp = null;
+      const r = rbGive(c, t, {v:Math.max(RBI[t].v, t === old.t ? old.v : 0), ch:Math.min(RB_MAXCH, RBI[t].ch + (rbU(x.vi) ? 1 : 0)), by:x.h.id, manual:true}); if(!r){ m.amp = old; return; }
+      rbAnnounce(x.h, [c], 'Rewrite', RBI[t].col); }},
+  /* Shift Sigil: Imprints der Ablagekarte mit den meisten Aufladungen wandern auf eine passende Handkarte desselben Helden */
+  rb_shiftsigil:{im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), fit:x => rbBestDiscardSource(x.h, {exclude:rbEx(x)}), post:x => {
+      const src = rbBestDiscardSource(x.h, {exclude:rbEx(x)})[0]; if(!src) return; const m = rbImpOf(src), u = rbOwner(src); if(!m || !u) return; const moved = [];
+      let dst = null;
+      for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i) continue;
+        let d2 = dst && rbOk(dst, i.t) ? dst : rbBestHandFor(i.t, x.h, u, [src.id]); if(!d2) continue;
+        const r = rbGive(d2, i.t, {v:i.v, ch:Math.min(RB_MAXCH, i.ch + (rbU(x.vi) && i.t !== 'echo' ? 1 : 0)), by:x.h.id, auto:true}); if(r){ m[sl] = null; dst = d2; if(!moved.includes(d2)) moved.push(d2); } }
+      if(!m.amp && !m.mod) delete S.rbImp[src.id]; rbAnnounce(x.h, moved, 'Shift Sigil', '#b47cff'); }},
   rb_honingstrike:{im:v => ({dmg:v[0]}), post:x => { rbGiveBy(x, x.c, 'edge', {auto:true}); }},
-  rb_etchedbarrier:{im:v => ({block:v[0]}), pk:vi => [{f:'fortify'}], give:vi => [{t:'fortify'}]},
+  rb_etchedbarrier:{im:v => ({block:v[0]}), sel:x => rbTopBlock('fortify', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'fortify'}]},
   rb_hurriedscript:{post:x => { { const g = rbGemB(x.c, 'quicken') || {ch:0}; rbPrime(x.t, 'quicken', {ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 3 : 2) + g.ch), by:x.h.id}); } drawCards(x.t, 1); }},
   rb_faultlinestrike:{im:v => ({dmg:v[0]}), hit:(x, t) => t && t.status && t.status.vulnerable > 0 ? x.v[1] : 0},
-  rb_rallyingglyph:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { for(const u of heroList()) if(u.dead) {} ;
-      const L = rbAutoCards('edge', x.h, {n:living().length, perHero:1}); for(const c of L) rbGiveBy(x, c, 'edge', {v:rbF(x.vi) ? 4 : 3, auto:true}); }},
-  rb_mirrorglyph:{pk:vi => [{f:'imp'}, {f:'dst', noEcho:true}], post:x => {
+  rb_rallyingglyph:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => {
+      const L = rbTopDamage('edge', x.h, {n:living().length, perHero:true}); for(const c of L) rbGiveBy(x, c, 'edge', {v:rbF(x.vi) ? 4 : 3, auto:true}); rbAnnounce(x.h, L, 'Rallying Glyph', RBI.edge.col); }},
+  rb_mirrorglyph:{pk:vi => [{f:'imp'}, {f:'dst'}], post:x => {
       const src = rbPicked(x, 0)[0], dst = rbPicked(x, 1)[0]; if(!src || !dst || src === dst) return; const m = rbImpOf(src); if(!m) return;
-      for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(!rbOk(dst, i.t, {manual:true})) continue;
+      for(const sl of ['mod', 'amp']){ const i = m[sl]; if(!i) continue; if(sl === 'mod' && i.t !== 'echo' && m.amp && rbOk(dst, m.amp.t, {manual:true})) continue; if(!rbOk(dst, i.t, {manual:true})) continue;
         if(rbGive(dst, i.t, {v:i.v, ch:rbF(x.vi) ? i.cap : i.ch, by:x.h.id, manual:true})) break; } }},
-  rb_surgeglyph:{pk:vi => [{f:'surge'}], post:x => { for(const c of rbPicked(x, 0)){ const a = (rbImpOf(c) || {}).amp; if(!a || !RB_NUM.has(a.t)) continue; a.v = Math.min(RBI[a.t].max, a.v + x.v[0]); } }},
-  rb_runicrenewal:{post:x => { const u = x.t; for(const c of [...(u.hand || []), ...(u.discard || [])]){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } } drawCards(u, rbU(x.vi) ? 2 : 1); try { rbFx(null, 'refill', {hero:u}); } catch(e){} }},
+  rb_surgeglyph:{fit:x => rbMostCharges(x.h, {exclude:rbEx(x)}), post:x => { const L = rbMostCharges(x.h, {exclude:rbEx(x)}); for(const c of L){ const a = (rbImpOf(c) || {}).amp; if(!a || !RB_NUM.has(a.t)) continue; a.v = Math.min(RBI[a.t].max, a.v + x.v[0]); } rbAnnounce(x.h, L, 'Surge Glyph', '#ffd24a'); }},
+  rb_runicrenewal:{fit:x => [1], post:x => { const u = rbHeroMostDrained(x.h) || x.h; for(const c of [...(u.hand || []), ...(u.discard || [])]){ const m = rbImpOf(c); if(!m) continue; for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || i.t === 'echo') continue; if(rbF(x.vi)) i.cap = Math.min(RB_MAXCH, i.cap + 1); i.ch = i.cap; } } drawCards(u, rbU(x.vi) ? 2 : 1); try { rbFx(null, 'refill', {hero:u}); } catch(e){} }},
   rb_greaterinscription:RB_PW('greaterinscription', 'rbGreater', [2, 2, 3, 3]),
   rb_enduringglyphs:RB_PW('enduringglyphs', 'rbEndure', [1, 1, 2, 2]),
-  rb_scatterglyph:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), pk:vi => [{f:'radius', n:2}], give:vi => [{t:'radius', ch:rbF(vi) ? 3 : 2}]},
+  rb_scatterglyph:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), sel:x => rbTopDamage('radius', x.h, {n:2, perHero:true, exclude:rbEx(x)}), give:vi => [{t:'radius', ch:rbF(vi) ? 3 : 2}]},
   rb_sunderingedge:{im:v => ({dmg:v[0]}), post:x => { const t = x.K && x.K.c3t; if(x.hadAmp && t && !t.hero && !t.dead) applyStatus(t, 'vulnerable', 2); }},
-  rb_perfectetching:{pk:vi => [{f:'precision'}], give:vi => [{t:'precision', ch:rbF(vi) ? 2 : 1}, {t:'quicken', ch:2}]},
-  rb_lightenedload:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { for(const u of heroList()){ if(u.dead) continue;
-      const L = rbAutoCards('quicken', x.h, {n:1, heroes:[u], hand:true, noRenew:true, score:c => { const s = rbBase(c); return s.cost * 1000 + (s.dmg || 0) * (s.hits || 1) + (s.block || 0); }}); for(const c of L) rbGiveBy(x, c, 'quicken', {ch:rbF(x.vi) ? 2 : 1, auto:true}); } }},
+  rb_perfectetching:{sel:x => { const both = c => rbOk(c, 'quicken'); const L = rbMostExpensive('precision', x.h, {n:1, exclude:rbEx(x), filter:both}); return L.length ? L : rbMostExpensive('precision', x.h, {n:1, exclude:rbEx(x)}); }, give:vi => [{t:'precision', ch:rbF(vi) ? 2 : 1}, {t:'quicken', ch:2}]},
+  rb_lightenedload:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { const all = []; for(const u of heroList()){ if(u.dead) continue;
+      const L = rbMostExpensive('quicken', x.h, {n:1, heroes:[u]}); for(const c of L){ rbGiveBy(x, c, 'quicken', {ch:rbF(x.vi) ? 2 : 1, auto:true}); all.push(c); } } rbAnnounce(x.h, all, 'Lightened Load', RBI.quicken.col); }},
   rb_runicpreservation:RB_PW('runicpreservation', 'rbPres', [1, 1, 2, 2]),
   rb_runicconvergence:RB_PW('runicconvergence', 'rbConv', [1, 1, 2, 2]),
   rb_doubledglyph:{pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbU(vi) ? 5 : 3, ch:rbF(vi) ? 2 : 3}, {t:'flurry', ch:rbF(vi) ? 2 : 1}]},
   rb_codexstrike:{im:v => ({dmg:v[0]}), st:(c, s, m) => { const n = m ? (m.amp ? 1 : 0) + (m.mod ? 1 : 0) : 0; if(n) s.dmg += 4 * n; }},
-  rb_glyphwall:{im:v => ({blockAll:v[0]}), post:x => { const L = rbAutoCards('fortify', x.h, {n:living().length, perHero:1}); for(const c of L) rbGiveBy(x, c, 'fortify', {auto:true}); }},
-  rb_stormofglyphs:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), pk:vi => [{f:'flurry', n:rbF(vi) ? 3 : 2}], give:vi => [{t:'flurry'}]},
+  rb_glyphwall:{im:v => ({blockAll:v[0]}), post:x => { const L = rbTopBlock('fortify', x.h, {n:living().length, perHero:true}); for(const c of L) rbGiveBy(x, c, 'fortify', {auto:true}); rbAnnounce(x.h, L, 'Glyphwall', RBI.fortify.col); }},
+  rb_stormofglyphs:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), sel:x => rbPickRandom('flurry', x.h, {n:rbF(x.vi) ? 4 : 3, exclude:rbEx(x), dry:x.dry}), give:vi => [{t:'flurry'}]},
   rb_livingscript:RB_PW('livingscript', 'rbLiving', [1, 1, 1, 1]),
   rb_shatteringverdict:{im:v => ({dmg:v[0], vuln:1}), post:x => { rbGiveBy(x, x.c, 'precision', {auto:true}); }},
-  rb_gatheredglyphs:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => {
+  rb_gatheredglyphs:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { const all = [];
       for(const u of (rbF(x.vi) ? living() : [x.h])){ const src = (u.discard || []).filter(rbHas).sort((a, b) => a.id - b.id);
         for(const c of src){ const m = rbImpOf(c); for(const sl of ['amp', 'mod']){ const i = m && m[sl]; if(!i) continue;
-          const L = rbAutoCards(i.t, x.h, {n:1, heroes:[u], hand:true, noRenew:true}); if(!L.length) continue; if(rbGive(L[0], i.t, {v:i.v, ch:i.ch, by:x.h.id, auto:true})) m[sl] = null; }
-          if(m && !m.amp && !m.mod) delete S.rbImp[c.id]; } } }},
+          const L = rbAutoCards(i.t, x.h, {n:1, heroes:[u], hand:true, noRenew:true}); if(!L.length) continue; if(rbGive(L[0], i.t, {v:i.v, ch:i.ch, by:x.h.id, auto:true})){ m[sl] = null; all.push(L[0]); } }
+          if(m && !m.amp && !m.mod) delete S.rbImp[c.id]; } } rbAnnounce(x.h, all, 'Gathered Glyphs', '#b47cff'); }},
   rb_echoinscription:{pk:vi => [{f:'echo', n:rbF(vi) ? 2 : 1}], give:vi => [{t:'echo'}]},
-  rb_eternalinscription:{pk:vi => [{f:'eternal'}], need:(h, s) => h.rbEt === (S.biomeIdx || 0) ? 'Once per biome' : '', post:x => {
-      const c = rbPicked(x, 0)[0]; if(!c) return; const ow = rbOwner(c); if(!ow || !(ow.deck || []).includes(c)) return;
-      rbGiveBy(x, c, 'edge', {manual:true}); const R = rbS(); (R.eternal = R.eternal || []).push({hero:ow.id, card:c.id, n:[2, 3, 3, 5][x.vi]}); x.h.rbEt = S.biomeIdx || 0; }},
+  rb_eternalinscription:{pk:vi => [{f:'eternal'}], post:x => {
+      const c = rbPicked(x, 0)[0]; if(!c || rbEternalUsed(c)) return; const ow = rbOwner(c); if(!ow || !(ow.deck || []).includes(c)) return;
+      rbGiveBy(x, c, 'edge', {manual:true}); const R = rbS(); (R.eternal = R.eternal || []).push({hero:ow.id, card:c.id, n:[2, 3, 3, 5][x.vi]}); c.rbEtB = rbBiomeNo(); }},
   rb_masterengraver:RB_PW('masterengraver', 'rbMaster', [2, 2, 3, 3]),
-  rb_spreadingscript:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { const L = rbAutoCards('radius', x.h, {n:99, noRenew:true}); for(const c of L) rbGiveBy(x, c, 'radius', {ch:rbF(x.vi) ? 2 : 1, auto:true}); }},
+  rb_spreadingscript:{im:(v, vi) => ({draw:rbU(vi) ? 1 : 0}), post:x => { const L = rbAutoCards('radius', x.h, {n:99, noRenew:true}); for(const c of L) rbGiveBy(x, c, 'radius', {ch:rbF(x.vi) ? 2 : 1, auto:true}); rbAnnounce(x.h, L, 'Spreading Script', RBI.radius.col); }},
   rb_wakingglyphs:{im:(v, vi) => ({}), post:x => { for(const u of living()){ if(!u.rbPrime) rbPrime(u, 'flurry', {by:x.h.id, auto:true}); if(rbF(x.vi)) drawCards(u, 1); } }},
   rb_masterpiece:{pk:vi => [{f:'edge'}], give:vi => [{t:'edge', v:rbU(vi) ? 8 : 6, ch:rbF(vi) ? 4 : 3}, {t:'quicken', ch:rbF(vi) ? 4 : 3}]},
 };
@@ -150,13 +157,13 @@ function rbLines(key, vi, st){
   return out;
 }
 /* ---------- CARDS aufbauen ---------- */
-const RBC = {};
+const RBC = {}, RB_AUTO_TGT = ['Random card', 'Auto card', 'Auto hero'];
 for(const r of RBD){
   const K = RBK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(r.slots.map(a => a[0]), 0) : {};
   const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, spec:'runebinder', ax:{c3:'rbp', rbk:r.key, rbV:0}, up:{ax:{rbV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', rb:{r, K},
     c3fix:(s, x, L) => { L.length = 0; L.push(...rbLines(r.key, (x && x.rbV) | 0, s)); if(typeof rbGemLines === 'function') rbGemLines(L, r, x);  }};
-  if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes' || tg === 'Chosen card') d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
-  if(tg === 'ALL heroes' || tg === 'Chosen card') d.rbTgt = tg === 'Chosen card' ? 'Chosen card' : 'ALL heroes';
+  if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes' || tg === 'Chosen card' || RB_AUTO_TGT.includes(tg)) d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
+  if(tg === 'ALL heroes' || tg === 'Chosen card' || RB_AUTO_TGT.includes(tg)) d.rbTgt = tg;
   if(r.lines.some(l => l === 'Vanish') || r.type === 'buff') d.exhaust = true;
   Object.assign(d, im0); RBC[r.key] = d;
 }
@@ -174,16 +181,20 @@ function rbVarApply(s, d, vi){
 C3H.rbp = {
   need:(h, s) => { const k = s.ax && s.ax.rbk, K = RBK[k]; if(!K) return ''; const vi = s.ax.rbV | 0;
     if(K.need){ const q = K.need(h, s); if(q) return q; }
-    if(K.pk && !(s.draw > 0 || s.block > 0 || s.heal > 0 || s.dmg > 0 || s.blockAll > 0) && !K.typeStep){ const st = K.pk(vi); if(st.length && !st.some(p => rbCands(p, null).length)) return 'No fitting card'; }
+    if(!(s.draw > 0 || s.block > 0 || s.heal > 0 || s.dmg > 0 || s.blockAll > 0)){
+      if(K.pk){ const st = K.pk(vi); if(st.length && !st.some(p => rbCands(p, null).length)) return 'No fitting card'; }
+      else if(K.sel || K.fit){ const f = K.fit || K.sel; if(!f({h, c:null, vi, dry:true, taken:[]}).length) return 'No fitting card'; } }
     return ''; },
   hit:(h, s, t, K0) => { const K = RBK[s.ax.rbk]; return K && K.hit ? K.hit({h, s, v:RBD_BY[s.ax.rbk].slots.map(a => a[s.ax.rbV | 0])}, t) || 0 : 0; },
   post:async (h, c, s, d, K0) => {
     const k = s.ax.rbk, K = RBK[k], r = RBD_BY[k], vi = s.ax.rbV | 0, pl = S.rb && S.rb.play && S.rb.play[c.id];
     const t = K0 && K0.c3r && K0.c3r.hero && !K0.c3r.dead ? K0.c3r : h;
-    const x = {h, c, s, d, K:K0, t, vi, v:r.slots.map(a => a[vi]), hadImp:!!(pl && (pl.amp || pl.mod)), hadAmp:!!(pl && pl.amp), pk:K.pk ? K.pk(vi) : [], taken:[]};
-    if(K.give){ const steps = x.pk, gives = K.give(vi);
+    const x = {h, c, s, d, K:K0, t, vi, v:r.slots.map(a => a[vi]), hadImp:!!(pl && (pl.amp || pl.mod)), hadAmp:!!(pl && pl.amp), pk:K.pk ? K.pk(vi) : [], taken:[], dry:false};
+    if(K.sel){ const gives = K.give(vi), reps = Math.min(3, Math.max(1, s.repeats || 1)), all = [];   // Wiederholung (Echo): waehlt neu und laesst schon getroffene Karten aus
+      for(let rp = 0; rp < reps; rp++){ const picks = K.sel(x); for(const c2 of picks){ for(const g of gives) rbGiveBy(x, c2, g.t, {...g, auto:true}); x.taken.push(c2.id); all.push(c2); } if(!picks.length) break; }
+      if(all.length) rbAnnounce(h, all, c.name || cardName(c), RBI[gives[0].t].col); }
+    else if(K.give){ const gives = K.give(vi);
       const picks = rbPicked(x, 0);
-      if(!picks.length && S.playPick == null) {}
       for(const c2 of picks) for(const g of gives) rbGiveBy(x, c2, g.t, {...g, manual:true});
       if(picks.length && !PREVIEW) try { rbBeam(h, picks); } catch(e){} }
     if(K.post) await K.post(x);

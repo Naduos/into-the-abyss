@@ -8,7 +8,7 @@ Object.assign(SVG, {rbImprintIcon:RB_ICO['Imprint'], rbAmpIcon:RB_ICO['Amplifica
   rbPrecisionIcon:RB_ICO['Precision'], rbShatterIcon:RB_ICO['Shatter'], rbQuickenIcon:RB_ICO['Quicken'], rbRadiusIcon:RB_ICO['Radius'], rbFlurryIcon:RB_ICO['Flurry'], rbEchoIcon:RB_ICO['Echo'], rbPrimeIcon:RB_ICO['Prime'], rbPassiveIcon:rbIcoSvg('Runic Infusion', 18)});
 try { SPEC_PASSIVE_ICON.runebinder = 'rbPassiveIcon'; } catch(e){}
 const RB_ICON_OF = {edge:'rbEdgeIcon', fortify:'rbFortifyIcon', mending:'rbMendingIcon', precision:'rbPrecisionIcon', shatter:'rbShatterIcon', quicken:'rbQuickenIcon', radius:'rbRadiusIcon', flurry:'rbFlurryIcon', echo:'rbEchoIcon'};
-const RB_EFFECT = {edge:(v) => `+${v} damage on the first hit`, fortify:(v) => `+${v} Block`, mending:(v) => `+${v} healing`, precision:() => 'the first hit is a Crit', shatter:() => 'applies 1 more Vulnerable', quicken:() => 'costs 1 less', radius:() => 'hits 1 more nearby enemy', flurry:() => 'hits 1 more time', echo:() => 'its effects happen once more'};
+const RB_EFFECT = {edge:(v) => `+${v} damage (multi-hit Attacks: on every hit, each hit uses 1 charge)`, fortify:(v) => `+${v} Block`, mending:(v) => `+${v} healing`, precision:() => 'the first hit is a Crit', shatter:() => 'applies 1 more Vulnerable', quicken:() => 'costs 1 less', radius:() => 'hits 1 more nearby enemy', flurry:() => 'hits 1 more time', echo:() => 'its effects happen once more'};
 /* ---------- Status: Prime und Kraefte ---------- */
 STATUS.rbPrime = {icon:'rbPrimeIcon', tip:(n, u) => { const p = u && u.rbPrime; return p ? `Primed ${RBI[p.t].name}: the hero's next fitting card gains ${RBI[p.t].name}${RBI[p.t].v ? ' +' + p.v : ''} with ${p.ch} charge${p.ch > 1 ? 's' : ''} just before it is played.` : 'Primed Imprint'; }};
 const rbPw = (k, ico, nm, f) => { STATUS[k] = {icon:ico, tip:(n, u) => f(n, u)}; STATUS_LABEL[k] = nm; try { RADIUS_NO_BUFF.add(k); } catch(e){} };
@@ -16,8 +16,8 @@ rbPw('rbGreater', 'rbEdgeIcon', 'Greater Inscription', n => `Greater Inscription
 rbPw('rbEndure', 'rbChargesIcon', 'Enduring Glyphs', n => `Enduring Glyphs: Edge, Fortify and Mending applied by the Runebinder gain ${n} charge${n > 1 ? 's' : ''} (max 5).`);
 rbPw('rbMaster', 'rbPassiveIcon', 'Master Engraver', n => `Master Engraver: Runic Infusion applies Edge to ${n} more Attack${n > 1 ? 's' : ''}.`);
 rbPw('rbPres', 'rbChargesIcon', 'Runic Preservation', n => `Runic Preservation: the first ${n} time${n > 1 ? 's' : ''} each round an Edge, Fortify or Mending is used in the team, it keeps its charge.`);
-rbPw('rbConv', 'rbModIcon', 'Runic Convergence', n => `Runic Convergence: the first ${n} Imprint${n > 1 ? 's' : ''} applied each round ${n > 1 ? 'are' : 'is'} also applied to another eligible card in the same hero's hand.`);
-rbPw('rbLiving', 'rbImprintIcon', 'Living Script', (n, u) => `Living Script: when an Imprint in the team runs out of charges, Edge${u && u.rbLivV > 3 ? ' +' + u.rbLivV : ''} is applied to an Attack in that hero's hand. At most ${3 * n} times per round.`);
+rbPw('rbConv', 'rbModIcon', 'Runic Convergence', n => `Runic Convergence: the first ${n} Imprint${n > 1 ? 's' : ''} your cards apply each round ${n > 1 ? 'are' : 'is'} also applied to another eligible card in the same hero's hand.`);
+rbPw('rbLiving', 'rbImprintIcon', 'Living Script', (n, u) => `Living Script: when an Imprint in the team runs out of charges, a random Imprint (not Echo)${u && u.rbLivV > 0 ? ' with ' + u.rbLivV + ' extra charge' : ''} is applied to another fitting card in that hero's hand. At most ${3 * n} times per round.`);
 Object.assign(STATUS_LABEL, {rbPrime:'Primed'});
 /* ---------- Glossar (nur, wenn die Subklasse freigeschaltet ist) ---------- */
 let RB_GLOSS_DONE = false;
@@ -32,8 +32,8 @@ function rbGlossInit(){
     GLOSS_STATUS.push([ico, nm, o.tip]); KW_TERMS[nm] = []; }
   GLOSS_STATUS.push(['rbEdgeIcon', 'Greater Inscription', 'Buff: Edge from Runic Infusion deals more damage. Stacks.'], ['rbChargesIcon', 'Enduring Glyphs', 'Buff: Edge, Fortify and Mending you apply gain charges. Stacks.'],
     ['rbPassiveIcon', 'Master Engraver', 'Buff: Runic Infusion applies Edge to more Attacks. Stacks.'], ['rbChargesIcon', 'Runic Preservation', 'Buff: the first Edge, Fortify or Mending used each round keeps its charge. Stacks.'],
-    ['rbModIcon', 'Runic Convergence', 'Buff: the first Imprint you apply each round is also applied to another eligible card in the same hero\'s hand. Stacks.'],
-    ['rbImprintIcon', 'Living Script', 'Buff: when an Imprint in the team runs out of charges, Edge is applied to an Attack in that hero\'s hand. At most 3 times per round. Stacks.']);
+    ['rbModIcon', 'Runic Convergence', 'Buff: the first Imprint your cards apply each round is also applied to another eligible card in the same hero\'s hand. Stacks.'],
+    ['rbImprintIcon', 'Living Script', 'Buff: when an Imprint in the team runs out of charges, a random Imprint (not Echo) is applied to another fitting card in that hero\'s hand. At most 3 times per round. Stacks.']);
   for(const k of ['Greater Inscription', 'Enduring Glyphs', 'Master Engraver', 'Runic Preservation', 'Runic Convergence', 'Living Script']) KW_TERMS[k] = [];
   try { KW_SCAN = null; } catch(e){}
 }
@@ -65,6 +65,7 @@ if(!SB_LOCKED.includes('runebinder')) rbGlossInit();
 #rbPick .rp-grid{display:flex;gap:8px;flex-wrap:wrap;overflow:auto;min-height:150px;max-height:46vh;padding:10px 6px 4px;align-content:flex-start}
 #rbPick .rp-c{position:relative;cursor:pointer}
 #rbPick .rp-c.off{opacity:.3;cursor:not-allowed;filter:grayscale(.6)}
+#rbPick .rp-c.red{opacity:1;filter:none;cursor:not-allowed}#rbPick .rp-c.red .card{outline:3px solid #ff3a3a;outline-offset:1px;box-shadow:0 0 12px #ff3a3a}#rbPick .rp-c.red .rp-warn{background:#5a1010;color:#ffb0b0;border-color:#ff3a3a}
 #rbPick .rp-c.sel .card{outline:3px solid #ffd24a;outline-offset:1px}
 #rbPick .rp-no{position:absolute;top:-6px;left:-6px;z-index:6;background:#ffd24a;color:#1a1030;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font:800 12px Inter,sans-serif}
 #rbPick .rp-warn{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);z-index:6;background:#5a2a10;color:#ffd0a0;border:1px solid #ff9a3a;border-radius:6px;padding:0 5px;font:700 9px Inter,sans-serif;white-space:nowrap}
@@ -94,9 +95,10 @@ function rbPlaques(el, c){
 /* Kartentext: Zeilen fuer Imprints auf beliebigen Karten */
 { const _dp = krDescPost; krDescPost = function(c, s, d, L){
     const r = _dp.apply(this, arguments);
-    try { if(c && Array.isArray(L) && (s.rbFirst || s.rbPrec || s.rbShat || (s.extra && rbHasType(c, 'radius')) || rbHasType(c, 'echo') || rbHasType(c, 'precision'))){
+    try { if(c && Array.isArray(L) && (s.rbFirst || s.rbEach || s.rbPrec || s.rbShat || (s.extra && rbHasType(c, 'radius')) || rbHasType(c, 'echo') || rbHasType(c, 'precision'))){
       const add = [], m = rbEff(c) || {}; const a = m.amp, o = m.mod, cls = 'class="up"';
-      if(s.rbFirst && ((a && a.t === 'edge') || c.permDmg)) add.push(`First hit: <b ${cls}>+${s.rbFirst}</b> damage.`);
+      if(s.rbEach) add.push(`Each hit (up to ${s.rbCap}): <b ${cls}>+${s.rbEach}</b> damage.`);
+      if(s.rbFirst && c.permDmg) add.push(`First hit: <b ${cls}>+${s.rbFirst}</b> damage.`);
       if(s.rbPrec) add.push(`First hit is a <b ${cls}>Crit</b>.`);
       if(s.rbShat) add.push(`Apply <b ${cls}>1</b> more Vulnerable.`);
       if(o && o.t === 'radius') add.push(`Hits <b ${cls}>1</b> more nearby enemy.`);
@@ -165,7 +167,8 @@ function rbOpenMenu(a, h, c, steps, vi, K){
       const k = sel.indexOf(y); if(k >= 0) w.insertAdjacentHTML('beforeend', `<div class="rp-no">${k + 1}</div>`);
       if(y === best && ok) w.insertAdjacentHTML('beforeend', '<div class="rp-star" data-tip="Recommended">★</div>');
       if(ok && STK){ const m = rbImpOf(y), x = m && m[STK.slot]; if(x && x.t !== step.f) w.insertAdjacentHTML('beforeend', `<div class="rp-warn">Replaces ${RBI[x.t].name} (${x.ch})</div>`); }
-      if(!ok && !sel.includes(y)) w.title = 'Does not fit';
+      if(step.f === 'eternal' && !ok && !sel.includes(y) && rbEternalUsed(y) && rbOk(y, 'edge', {manual:true}) && !y.tmp){ w.classList.add('red'); w.insertAdjacentHTML('beforeend', '<div class="rp-warn">Already used this biome</div>'); w.title = 'Once per card per biome'; }
+      else if(!ok && !sel.includes(y)) w.title = 'Does not fit';
       w.onclick = ev => { ev.stopPropagation(); const i = sel.indexOf(y); if(i >= 0){ sel.splice(i, 1); opt = null; return render(); }
         if(!ok) return; const st2 = stepOf(sel.length); if(sel.length >= total){ return; }
         const cs = steps[st2]; if(!rbPkOk(cs, y, c, sel[0])) return; sel.push(y); if(K.typeStep) opt = null; render(); };
