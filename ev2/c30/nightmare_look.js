@@ -70,7 +70,7 @@ drawDiff = function(){
     box._sig = sg;
     box.innerHTML = `<div class="dseg" role="group" aria-label="Difficulty">${DIFF_ORDER.filter(k => k !== 'nightmare' || (window.nmVisible && window.nmVisible())).map(k => {
       const L = k === 'nightmare' && lk, tip = L ? `<div class="dtip"><b><i class="dico dico-t">${diffIcon(k)}</i>Nightmare</b>${lk}</div>` : diffTipHtml(k);
-      return `<button class="dbtn b-no d-${k} ${k === cur ? 'on' : ''}${L ? ' nm-lock' : ''}" data-dsel="${k}" data-tip="${DIFFS[k].name}" data-tiph="${encodeURIComponent(tip)}" ${canSet && !L ? '' : 'aria-disabled="true"'}><i class="dico">${diffIcon(k)}${L ? `<u class="nm-pad">${LOCK_SVG}</u>` : ''}</i>${k === 'nightmare' ? '<span class="nm-lbl">Nightmare</span>' : DIFFS[k].name}${k === 'nightmare' ? '<b class="nm-aura"></b>' : ''}</button>`; }).join('')}</div>
+      return `<button class="dbtn b-no d-${k} ${k === cur ? 'on' : ''}${L ? ' nm-lock' : ''}" data-dsel="${k}" data-tip="${DIFFS[k].name}" data-tiph="${encodeURIComponent(tip)}" ${canSet && !L ? '' : 'aria-disabled="true"'}><i class="dico">${diffIcon(k)}${L ? `<u class="nm-pad">${LOCK_SVG}</u>` : ''}</i>${k === 'nightmare' ? '<span class="nm-lbl">Nightmare</span>' : DIFFS[k].name}${k === 'nightmare' ? '<b class="nm-bglow"></b>' : ''}</button>`; }).join('')}</div>
       <button class="dmodbtn b-no${mods.length ? ' has' : ''}${cur === 'nightmare' ? ' nm' : ''}" data-dact="mods" ${modded(cur) ? '' : 'tabindex="-1" aria-hidden="true" style="visibility:hidden"'}><i class="dico dico-s">${diffIcon(cur === 'nightmare' ? 'nightmare' : 'hard')}</i>Modifiers (${mods.length})</button>
       <div class="dfac d-${cur}">×${diffFac(cur, mods)} score${canSet ? '' : ' (set by host)'}</div>`;
   }
@@ -144,8 +144,8 @@ const css = document.createElement('style'); css.id = 'nmCss'; css.textContent =
 .dbtn.d-nightmare.on .dico{animation:nmIco 2.6s ease-in-out infinite}
 @keyframes nmIco{0%,100%{transform:scale(1);filter:drop-shadow(0 0 2px rgba(255,60,200,.6))}50%{transform:scale(1.08);filter:drop-shadow(0 0 5px rgba(255,40,120,.95))}}
 .dseg:has(.d-nightmare.on){overflow:visible}
-.dbtn .nm-aura{position:absolute;inset:-3px;border-radius:7px;pointer-events:none;opacity:0;box-shadow:0 0 10px 2px rgba(200,40,255,.65),0 0 22px 4px rgba(255,30,90,.35);transition:opacity .5s}
-.dbtn.d-nightmare.on .nm-aura{animation:nmAura 2.6s ease-in-out infinite}
+.dbtn .nm-bglow{position:absolute;inset:-3px;border-radius:7px;pointer-events:none;opacity:0;box-shadow:0 0 10px 2px rgba(200,40,255,.65),0 0 22px 4px rgba(255,30,90,.35);transition:opacity .5s}
+.dbtn.d-nightmare.on .nm-bglow{animation:nmAura 2.6s ease-in-out infinite}
 @keyframes nmAura{0%,100%{opacity:.35}50%{opacity:1}}
 .dbtn.nm-lock{cursor:not-allowed!important;color:#5e5470!important}
 .dbtn.nm-lock .dico>svg{filter:grayscale(1) brightness(.45)}
