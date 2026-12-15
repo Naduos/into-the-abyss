@@ -93,6 +93,7 @@ function sfuGiftCard(h, kind, v, base){
 #tip.sfgtip{max-width:calc(100vw - 14px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 14px}
 #tip .sfgl{max-width:264px;flex:0 1 auto}
 #tip .sfgp{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;flex:0 0 auto}
+#tip .sfmore{margin:6px 0 4px;flex:1 0 100%;width:0;min-width:100%;font:600 11px/14px Nunito,Inter,sans-serif;color:#cfc3ee}#tip .sfmore b{display:inline;margin:0;color:#ffd86b;font-weight:800}
 #tip .sfgc{display:flex;flex-direction:column;align-items:center;gap:2px}
 #tip .sfgc .card{margin:0;pointer-events:none;transform:none;cursor:default}
 #tip .sfgc .card b{display:inline;font:inherit;font-weight:800;margin:0;color:inherit}
@@ -121,8 +122,11 @@ function sfGiftTip(el){
   const uEl = el.closest('.unit'), h = heroList().find(x => x.el === uEl); if(!h || !(h.sfPrep || []).length) return;
   const R = sfRange(h); if(!R || !Object.keys(R.gifts).length) return;
   const gp = document.createElement('div'); gp.className = 'sfgp';
+  const SFG_MAX = 3, rest = new Map(); let shown = 0, nRest = 0;           // hoechstens 3 Karten, der Rest als kompakte Namensliste
   for(const kk in R.gifts){
     const [kind, v, base] = kk.split('|'), g = R.gifts[kk], c = sfuGiftCard(h, kind, v, base); if(!c) continue;
+    if(shown >= SFG_MAX){ const d = CARDS[c.key] || {}, nm = (d.name || c.key) + (c.upgraded ? '+' : '') + (c.foil ? ' (Foil)' : ''); rest.set(nm, (rest.get(nm) || 0) + Math.max(1, g[1])); nRest++; continue; }
+    shown++;
     const w = document.createElement('div'); w.className = 'sfgc';
     let ce; try { ce = makeCard(c); } catch(e){ continue; }
     ce.classList.add('mini'); ce.style.zoom = '.72'; ce.removeAttribute('data-tip'); ce.removeAttribute('data-tiph'); w.appendChild(ce);
@@ -131,6 +135,8 @@ function sfGiftTip(el){
     gp.appendChild(w);
   }
   if(!gp.children.length) return;
+  if(nRest){ const mo = document.createElement('div'); mo.className = 'sfmore'; const it = [...rest].map(([n, k]) => k > 1 ? `${n} x${k}` : n), cut = it.length > 4;
+    mo.innerHTML = `<b>+${nRest} more</b>`; mo.appendChild(document.createTextNode(': ' + it.slice(0, 4).join(', ') + (cut ? ` and ${it.length - 4} other${it.length - 4 > 1 ? 's' : ''}` : ''))); gp.appendChild(mo); }
   const gl = document.createElement('div'); gl.className = 'sfgl'; while(tipEl.firstChild) gl.appendChild(tipEl.firstChild);
   tipEl.append(gl, gp); tipEl.classList.add('sfgtip');
   const place = () => { const r = el.getBoundingClientRect(), t = tipEl.getBoundingClientRect();
