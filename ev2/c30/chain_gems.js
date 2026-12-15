@@ -23,7 +23,7 @@ GEM_MOTIF_OLD.linkgem = G.linkgem.motif; GEM_MOTIF_OLD.anchorgem = G.anchorgem.m
 GEMART.M.linkgem = () => G.linkgem.card; GEMART.M.anchorgem = () => G.anchorgem.card; delete GEMART.M.tethergem;
 try { for(const m of [GEM_MOTIF_1209, GEM_MOTIF_1209B]) if(m){ delete m.linkgem; delete m.anchorgem; delete m.tethergem; } } catch(e){}
 SVG.pdResIcon = G.linkgem.pdIcon; SVG.pdAnchorIcon = G.anchorgem.pdIcon;
-try { ST_FIT.pdResIcon = [0.94, -0.6, 0]; ST_FIT.pdAnchorIcon = [0.94, -0.6, 0]; } catch(e){}
+try { ST_FIT.pdResIcon = [0.92, -0.4, -1.0]; ST_FIT.pdAnchorIcon = [0.9, -0.4, -1.6]; } catch(e){}
 /* ---- Prismatic-Deckeffekte ---- */
 gm3Pd('linkgem', 'Resonance', n => `At the start of each round, gain ${n} Soul Essence`);
 gm3Pd('anchorgem', 'Anchor', n => n === 1 ? 'At the start of each round, after Soul Network, a random Soulbound card in your team\'s hands starts Resonating' : `At the start of each round, after Soul Network, ${n} random Soulbound cards in your team's hands start Resonating`);
