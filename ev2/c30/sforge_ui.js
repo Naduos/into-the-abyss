@@ -121,8 +121,8 @@ function sfuGiftCard(h, kind, v, base){
 #tip .sfgc{display:flex;flex-direction:column;align-items:center;gap:2px}
 #tip .sfgc .card{margin:0;pointer-events:none;transform:none;cursor:default}
 #tip .sfgc .card b{display:inline;font:inherit;font-weight:800;margin:0;color:inherit}
-#tip .sfgc .card{margin-bottom:12px}
-#tip .sfgc .card .cname,#tip .sfgc .card .cname b{display:inline}
+#tip .sfgc .card{margin-bottom:12px;white-space:normal;font-size:16px;line-height:normal;color:#eee}   /* wie in der Hand: #tip vererbt pre-line (Zeilenumbrueche im Karten-HTML) und 13px */
+#tip .sfgc .card .cname b{display:inline}
 #tip .sfgc i{font:700 9px/10px Inter,sans-serif;font-style:normal;color:#b9a6e6;letter-spacing:.4px;text-transform:uppercase}`;
   document.head.appendChild(st); }
 const SFU_SHIELD = `<svg class="sfsh" viewBox="0 0 48 54"><path d="M24 3 L44 10 Q44 38 24 51 Q4 38 4 10Z" fill="rgba(40,92,170,.62)" stroke="rgba(215,232,255,.85)" stroke-width="3.5" stroke-dasharray="7 4"/></svg>`;
