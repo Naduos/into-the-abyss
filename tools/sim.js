@@ -29,7 +29,11 @@ w = dom.window;
   w.eval('window.RUNWON = false; BOTSTATE.hs = {}; { const _rw = runWon; runWon = function(){ window.RUNWON = true; return _rw.apply(this, arguments); }; }');
   w.eval('OPT.speed = 1e7; hideTitle && hideTitle(); postFlow = function(){}; banner = async function(){}; if(process_fast){ floatText = function(){}; retrigger = function(){}; slashFx = function(){}; toast = function(){}; renderHand = function(){}; queueIncoming = function(){}; }'.replace('process_fast', process.env.FAST ? 'true' : 'false')); res(); }, 800); });
 (async () => {
-  const idle = async () => { const te = Date.now() + 1000 * +(process.env.SIM_IDLE_SEC || 120); for(let i = 0; i < 40000 && Date.now() < te; i++){ if(!w.eval('busy()')) return true; await new Promise(r => setTimeout(r, 0)); } return false; };   // hängende Aktion: nach SIM_IDLE_SEC als stuck melden
+  // Event-Klicksperre (ev2/c30/evlock.js): nach jeder Event-Aktion verwirft das Spiel weitere Event-Aktionen, bis der Bildschirm neu
+  // aufgebaut ist (mind. 400 ms Echtzeit). busy() kennt die Sperre nicht -> der Bot schickte die naechste Aktion sofort, sie wurde verworfen,
+  // und nach 160 verworfenen Versuchen blieb der Lauf im Event haengen. Darum auch auf die freie Sperre warten (wie ein Spieler).
+  const BUSY = 'busy() || (S.phase === "event" && typeof EVLK !== "undefined" && (EVLK.tryRelease(), EVLK.state() !== "idle"))';
+  const idle = async () => { const te = Date.now() + 1000 * +(process.env.SIM_IDLE_SEC || 120); for(let i = 0; i < 40000 && Date.now() < te; i++){ if(!w.eval(BUSY)) return true; await new Promise(r => setTimeout(r, 0)); } return false; };   // hängende Aktion: nach SIM_IDLE_SEC als stuck melden
   const res = [];
   const MAX_SEC = +(process.env.SIM_MAX_SEC || 1200), MAX_ROOM = +(process.env.SIM_MAX_ROOM || 0);
   const prog = m => { const l = new Date().toISOString().slice(11, 19) + ' ' + m + '\n'; if(process.env.SIM_PROGRESS) fs.appendFileSync(process.env.SIM_PROGRESS, l); else process.stderr.write(l); };

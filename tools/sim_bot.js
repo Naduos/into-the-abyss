@@ -194,6 +194,7 @@ function botStep(specIdx){
 // Jeder Knopf höchstens 2×, Auswahl über einen festen Zähler (deterministisch), nach 40 Klicks wird das Event verlassen.
 function botEvent(){
   const ev = S.event; if(BOTSTATE.ev !== ev){ BOTSTATE.ev = ev; BOTSTATE.evN = 0; BOTSTATE.evSeen = {}; }
+  if(typeof EVLK !== 'undefined'){ EVLK.tryRelease(); if(EVLK.state() !== 'idle'){ BOTSTATE.evEl = null; return {t:'evclick', k:'wait'}; } }   // Event-Klicksperre (evlock.js) noch aktiv: warten statt Aktion verwerfen lassen (zaehlt nicht als Versuch)
   BOTSTATE.evN++; if(BOTSTATE.evN > 160) return null;
   if(ev && ev.type === 'buddy' && BOTSTATE.evN <= 30){                      // Buddy-Event: Würfeln, Held wählen (nicht Heiler/Singer), erste Modifikation
     if(ev.stage === 'roll') return {t:'ev', op:'buddyroll'};
