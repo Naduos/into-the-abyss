@@ -88,7 +88,7 @@ function sgHealOut(h, t, n, multi){                                      // Melo
 /* ---------- gemeinsamer Treffer (Tumult, Mic Drop, Grand Finale, Headphones, Haters) ---------- */
 function sgStrike(a, e, amount, o = {}){
   if(!e || e.dead) return 0;
-  const pa = S.actor; S.actor = a;
+  const pa = S.actor; S.actor = o.credit || a;   // credit: Schaden (Stats, Lifesteal) zaehlt beim Verursacher der Mechanik, Boni kommen von a
   if(o.buffs){ amount += a.status.might || 0; if(a.status.strength) amount += a.status.strength; }
   if(o.star) amount += sgStarBonus(a);
   if(a.status.sgOvation) amount = Math.round(amount * 1.5);
@@ -123,8 +123,11 @@ const sgNeed = h => h.status.sgPlatinum ? 7 : 10;
 async function sgCheckThresholds(h){
   if(h.spec !== 'dissrapper' || h.dead) return;
   const g = sgS(h);
+  let highroll = false;
   for(let guard = 0; guard < 6; guard++){
     if(!alive().length) return;
+    if(!highroll && g.cheer >= sgNeed(h) && g.boo >= sgNeed(h)){   // Highroll 10/10: Ovation, dann Shutdown (Gegner mischen), dann Tumult mit allen Stacks (nichts wird vorher verbraucht)
+      highroll = true; await sgOvation(h); if(!alive().length) return; await sgShutdown(h); if(!alive().length) return; await sgTumult(h); continue; }
     if(g.cheer >= 5 && g.boo >= 5){ await sgTumult(h); continue; }
     if(g.cheer >= sgNeed(h)){ g.cheer -= sgNeed(h); await sgOvation(h); continue; }
     if(g.boo >= sgNeed(h)){ g.boo -= sgNeed(h); await sgShutdown(h); continue; }
@@ -145,7 +148,7 @@ async function sgTumult(h, nForced){
   const dmg = 4 + (h.status.sgRiot ? bcpm(h, 'sgRiot', h.status.sgRiot) : 0);
   for(let k = 0; k < n && alive().length; k++){
     const others = living().filter(x => x !== h), a = others.length ? pick(others) : h, e = pick(alive());
-    sgStrike(a, e, dmg, {buffs:true});
+    sgStrike(a, e, dmg, {buffs:true, credit:h});
     await sleep(PREVIEW ? 0 : n > 8 ? 90 : 150);
   }
 }
@@ -591,7 +594,10 @@ startTeamTurn = async function(){
   for(const h of heroList()) if(!h.dead) sgGiveChangeCard(h);
   if(S.sgRequiem && S.sgRequiem.round !== S.round) S.sgRequiem = null;
   sgSpotSync();
-  return _sgSTT.apply(this, arguments);
+  const r = await _sgSTT.apply(this, arguments);
+  /* World Tour & Co.: Cheer/Boo aus Rundenstart-Effekten loesen Tumult/Ovation/Shutdown sofort aus (nach Block-Reset, Ziehen, allen Rundenstart-Effekten), ohne dass eine Karte gespielt werden muss */
+  try { if(S.phase === 'hero') for(const h of heroList()) if(h.spec === 'dissrapper' && !h.dead && alive().length) await sgCheckThresholds(h); } catch(x){ console.error('sg turnstart thresholds', x); }
+  return r;
 };
 /* ---------- Kartenpool: Favourite Song / Headphones / Polyphony schließen sich aus ---------- */
 function sgPoolOk(h, k){
