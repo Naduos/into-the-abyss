@@ -54,25 +54,66 @@ if(!SB_LOCKED.includes('runebinder')) rbGlossInit();
 @keyframes rbpop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1)}}
 .card.rbimp .cart{box-shadow:inset 0 0 12px rgba(180,124,255,.45)}
 .card.rbfit{outline:1.5px dashed var(--rc,#b47cff);outline-offset:1px}
-#rbPick{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:rgba(8,4,16,.72)}
-#rbPick .rp-in{width:min(920px,94%);max-height:92%;display:flex;flex-direction:column;gap:8px;padding:12px 14px;border-radius:12px;background:linear-gradient(#20143a,#150c28);border:2px solid #b47cff;box-shadow:0 0 30px rgba(180,124,255,.4);color:#e8def8;font:600 13px Inter,sans-serif}
-#rbPick h3{margin:0;font:800 16px Inter,sans-serif;color:#e0c8ff;display:flex;align-items:center;gap:8px}
-#rbPick .rp-sub{color:#b9a8d8;font-weight:600}
-#rbPick .rp-row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-#rbPick .rp-tab,#rbPick .rp-hero{padding:4px 10px;border-radius:8px;background:#2a1a48;border:1.5px solid #4a3470;color:#d8c8f0;cursor:pointer;font:700 12px Inter,sans-serif}
-#rbPick .rp-tab.on,#rbPick .rp-hero.on{border-color:#b47cff;background:#43287a;color:#fff}
-#rbPick .rp-tab.zero{opacity:.45}
-#rbPick .rp-grid{display:flex;gap:8px;flex-wrap:wrap;overflow:auto;min-height:150px;max-height:46vh;padding:10px 6px 4px;align-content:flex-start}
-#rbPick .rp-c{position:relative;cursor:pointer}
-#rbPick .rp-c.off{opacity:.3;cursor:not-allowed;filter:grayscale(.6)}
-#rbPick .rp-c.red{opacity:1;filter:none;cursor:not-allowed}#rbPick .rp-c.red .card{outline:3px solid #ff3a3a;outline-offset:1px;box-shadow:0 0 12px #ff3a3a}#rbPick .rp-c.red .rp-warn{background:#5a1010;color:#ffb0b0;border-color:#ff3a3a}
-#rbPick .rp-c.sel .card{outline:3px solid #ffd24a;outline-offset:1px}
-#rbPick .rp-no{position:absolute;top:-6px;left:-6px;z-index:6;background:#ffd24a;color:#1a1030;border-radius:50%;width:20px;height:20px;line-height:20px;text-align:center;font:800 12px Inter,sans-serif}
-#rbPick .rp-warn{position:absolute;bottom:-4px;left:50%;transform:translateX(-50%);z-index:6;background:#5a2a10;color:#ffd0a0;border:1px solid #ff9a3a;border-radius:6px;padding:0 5px;font:700 9px Inter,sans-serif;white-space:nowrap}
-#rbPick .rp-star{position:absolute;top:-6px;right:-4px;z-index:6;color:#ffd24a;font:800 14px Inter,sans-serif;text-shadow:0 0 4px #000}
-#rbPick .rp-types .rp-t{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;background:#2a1a48;border:1.5px solid #4a3470;color:#e8def8;cursor:pointer;font:700 12px Inter,sans-serif}
-#rbPick .rp-types .rp-t.on{border-color:#ffd24a;background:#43287a}
-#rbPick .rp-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center}#rbPick .rp-btns .rp-sub{flex:1 1 100%;margin:0 0 2px!important;text-align:center}#rbPick .rp-btns .mbtn{flex:0 0 auto!important;width:180px!important;min-width:0}
+#rbPick{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,rgba(20,10,34,.6),rgba(4,2,10,.86));backdrop-filter:blur(2px)}
+#rbPick .rp-in{width:min(1120px,95%);max-height:96%;display:flex;flex-direction:column;padding:14px 46px 16px;color:#e9dcc0;font:600 13px Inter,sans-serif}
+#rbPick .rp-in>*:not(.tpl-pil){position:relative;z-index:1}
+#rbPick .tpl-top{margin:0;gap:18px;min-width:0}
+#rbPick .tpl-top>h2{font-size:24px!important;min-width:0;white-space:nowrap}
+#rbPick .tpl-top .tpl-hico{width:40px;height:40px;border-radius:50%;filter:drop-shadow(0 2px 0 #0a0614) drop-shadow(0 0 8px rgba(180,124,255,.45))}
+#rbPick .rp-kick{font:700 10.5px 'Abyss Serif',Georgia,serif;letter-spacing:2.5px;text-transform:uppercase;color:#b48ae0;text-align:center;margin-top:2px}
+#rbPick .rp-ask{text-align:center;color:#d8cfe6;font:600 14px Inter,sans-serif;margin:2px 0 0}
+#rbPick .rp-ask b{color:#f3cd78}
+#rbPick .tpl-sep{margin:8px 4px 6px}
+#rbPick .rp-seg{display:flex;justify-content:center;align-self:center;max-width:100%;border-radius:11px;border:2px solid #3a2f4c;background:#120c1c;box-shadow:0 3px 0 #0a0614;overflow:hidden;flex:none}
+#rbPick .rp-seg+.rp-seg{margin-top:8px}
+#rbPick .rp-seg button{position:relative;display:flex;align-items:center;gap:8px;min-width:0;margin:0;padding:5px 14px 5px 10px;border:0;border-left:1px solid #2a2236;background:transparent;color:#9a8cb0;cursor:pointer;font:700 13.5px 'Abyss Serif',Georgia,serif;text-align:left;transition:color .15s,background .15s}
+#rbPick .rp-seg button:first-child{border-left:0}
+#rbPick .rp-seg button:hover{color:#e9dcc0;background:rgba(255,255,255,.03)}
+#rbPick .rp-seg button.on{color:#f3cd78;background:linear-gradient(#3a2e4a,#241c30);box-shadow:inset 0 -3px 0 #f3cd78}
+#rbPick .rp-seg button.zero{opacity:.5}
+#rbPick .rp-hero .rp-av{flex:none;width:30px;height:34px;display:flex;align-items:flex-end;justify-content:center;border-radius:8px;background:radial-gradient(circle at 50% 70%,#3a2a52,#1a1226);border:1.5px solid #0a0614;overflow:hidden}
+#rbPick .rp-hero.on .rp-av{border-color:#f3cd78;box-shadow:0 0 8px rgba(243,205,120,.35)}
+#rbPick .rp-hero .rp-av svg{width:30px;height:34px;display:block}
+#rbPick .rp-nm{display:flex;flex-direction:column;min-width:0;line-height:1.15}
+#rbPick .rp-nm b{font:inherit;white-space:nowrap}
+#rbPick .rp-nm small{font:600 10.5px Inter,sans-serif;color:#8a7ca2;white-space:nowrap}
+#rbPick .rp-hero.on .rp-nm small{color:#c8b48a}
+#rbPick .rp-cnt{flex:none;min-width:22px;height:20px;padding:0 6px;box-sizing:border-box;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;font:800 11.5px Inter,sans-serif;color:#1a1030;background:linear-gradient(#ffe08a,#e0a42a);border:1.5px solid #0a0614}
+#rbPick .zero .rp-cnt{background:#2a2236;color:#7a6c90}
+#rbPick .rp-tab{padding:6px 16px 6px 12px!important}
+#rbPick .rp-tab svg{flex:none;width:20px;height:20px}
+#rbPick .rp-grid{position:relative;display:flex;flex-wrap:wrap;justify-content:center;gap:24px 14px;overflow-x:hidden;overflow-y:auto;min-height:224px;flex:1 1 auto;margin:6px -8px 0;padding:28px 18px 18px;align-content:flex-start;border-radius:12px;background:linear-gradient(rgba(0,0,0,.28),rgba(0,0,0,.12));box-shadow:inset 0 0 0 1px rgba(176,106,255,.14),inset 0 8px 18px rgba(0,0,0,.35);scrollbar-width:thin;scrollbar-color:#5a4a70 transparent}
+#rbPick .rp-c{position:relative;cursor:pointer;flex:none;zoom:var(--rpz,1);transition:transform .14s}
+#rbPick .rp-c .card{position:relative;margin:0;left:auto;top:auto;transition:transform .14s,box-shadow .14s,filter .14s}
+#rbPick .rp-c:hover{z-index:5}
+#rbPick .rp-c:not(.off):not(.red) .card:hover,#rbPick .rp-c.sel .card:hover{transform:translateY(-6px) scale(1.16);box-shadow:0 0 0 3px #f3cd78,0 14px 26px rgba(0,0,0,.7);z-index:5}
+#rbPick .rp-c.off .card{filter:grayscale(.75) brightness(.45);cursor:not-allowed}
+#rbPick .rp-c.off .card:hover{transform:none;box-shadow:none}
+#rbPick .rp-c.red{cursor:not-allowed}
+#rbPick .rp-c.red .card{filter:grayscale(.35) brightness(.5);box-shadow:0 0 0 3px #ff3a3a,0 0 16px rgba(255,58,58,.7);transform:none}
+#rbPick .rp-c.sel .card{transform:translateY(-6px);box-shadow:0 0 0 3px #ffd24a,0 0 22px rgba(255,210,74,.75)}
+#rbPick .rp-no{position:absolute;top:-10px;right:-10px;z-index:7;width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 40% 35%,#ffe9a0,#e0a42a);border:2px solid #0a0614;color:#2a1606;font:800 13px Inter,sans-serif;box-shadow:0 2px 0 #0a0614,0 0 10px rgba(255,210,74,.6);pointer-events:none}
+#rbPick .rp-star{position:absolute;top:-10px;right:-10px;z-index:6;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#241a34;border:2px solid #f3cd78;box-shadow:0 2px 0 #0a0614;cursor:help}
+#rbPick .rp-star svg{width:15px;height:15px}
+#rbPick .rp-warn{position:absolute;left:6px;right:6px;bottom:30px;z-index:6;padding:3px 4px;border-radius:6px;text-align:center;font:800 10.5px/1.15 Inter,sans-serif;color:#ffe2b8;background:linear-gradient(#6a3a12,#3e1e08);border:1.5px solid #ff9a3a;box-shadow:0 2px 0 #0a0614;pointer-events:none}
+#rbPick .rp-ban{position:absolute;left:-4px;right:-4px;top:50%;z-index:6;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;gap:5px;padding:6px 6px;text-align:center;font:800 11.5px/1.15 Inter,sans-serif;color:#ffe0dc;background:linear-gradient(#8a1a1a,#4a0a0e);border:2px solid #0a0614;box-shadow:0 0 0 1px #ff5a5a inset,0 3px 0 #0a0614,0 0 14px rgba(255,58,58,.45);pointer-events:none}
+#rbPick .rp-ban svg{flex:none;width:16px;height:16px}
+#rbPick .rp-ban::before,#rbPick .rp-ban::after{content:"";position:absolute;bottom:-7px;border:3px solid transparent;border-top-color:#2a0408}
+#rbPick .rp-ban::before{left:0;border-right-color:#2a0408}#rbPick .rp-ban::after{right:0;border-left-color:#2a0408}
+#rbPick .rp-empty{align-self:center;margin:auto;padding:30px;color:#8a7ca2;font:italic 600 14px Inter,sans-serif}
+#rbPick .rp-types{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin-top:8px;color:#d8cfe6}
+#rbPick .rp-types .rp-t{display:flex;align-items:center;gap:5px;padding:4px 12px 4px 8px;border-radius:9px;background:#1a1226;border:2px solid #3a2f4c;color:#e9dcc0;cursor:pointer;font:700 12.5px 'Abyss Serif',Georgia,serif;box-shadow:0 2px 0 #0a0614}
+#rbPick .rp-types .rp-t svg{width:18px;height:18px}
+#rbPick .rp-types .rp-t.on{border-color:#f3cd78;background:linear-gradient(#3a2e4a,#241c30);color:#f3cd78}
+#rbPick .rp-foot{display:flex;flex-direction:column;align-items:center;gap:8px;margin-top:10px;flex:none}
+#rbPick .rp-hint{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;color:#9a8cb0;font:600 12.5px Inter,sans-serif;text-align:center}
+#rbPick .rp-pips{display:inline-flex;gap:4px;align-items:center}
+#rbPick .rp-pips i{width:10px;height:10px;transform:rotate(45deg);border:1.5px solid #0a0614;background:#2a2236;box-shadow:0 0 0 1px #5a4a70}
+#rbPick .rp-pips i.on{background:#f3cd78;box-shadow:0 0 0 1px #f3cd78,0 0 6px rgba(243,205,120,.6)}
+#rbPick .rp-hint b{color:#e9dcc0}
+#rbPick .rp-btns{display:flex;gap:14px;justify-content:center}
+#rbPick .rp-btns .mbtn{width:170px;min-width:0;margin:0}
+#rbPick .rp-btns .mbtn:disabled{opacity:.45;filter:grayscale(.6);cursor:not-allowed}
 .sh-rb{display:flex;align-items:center;gap:3px;font:800 11px Inter,sans-serif;color:#e0c8ff;cursor:help}
 .sh-rb svg{width:16px;height:16px}
 `; document.head.appendChild(st); }
@@ -138,6 +179,15 @@ function rbInfuseOne(c, i){
 function rbPassiveFx(h, L){ if(PREVIEW) return; for(const c of L){ const ow = rbOwner(c); if(ow && ow !== h) try { soulBeam(h, ow, '#ff6a4a'); } catch(e){} } try { AUDIO.sfx('rune'); } catch(e){} try { renderHand(); } catch(e){}
   if(window.__SIM) return; L.forEach((c, i) => { try { rbInfuseOne(c, i); } catch(e){} }); }
 /* ---------- Menue "Inscribe" ---------- */
+const RP_O = 'stroke="#0a0614" stroke-width="1.5" stroke-linejoin="round"';
+const RP_PILE = {
+  hand:`<svg viewBox="0 0 24 24"><rect x="3" y="6" width="9" height="13" rx="1.6" transform="rotate(-14 7.5 12.5)" fill="#7a5ab0" ${RP_O}/><rect x="7.5" y="4.5" width="9" height="13" rx="1.6" fill="#9a7ad0" ${RP_O}/><rect x="12" y="6" width="9" height="13" rx="1.6" transform="rotate(14 16.5 12.5)" fill="#c8a8f0" ${RP_O}/></svg>`,
+  draw:`<svg viewBox="0 0 24 24"><rect x="6" y="8" width="12" height="13" rx="1.6" fill="#3a5a9a" ${RP_O}/><rect x="6" y="5.5" width="12" height="13" rx="1.6" fill="#4a7ad0" ${RP_O}/><rect x="6" y="3" width="12" height="13" rx="1.6" fill="#6a9ae8" ${RP_O}/><path d="M12 6.5v6M9.5 10l2.5 2.5 2.5-2.5" fill="none" stroke="#0a0614" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  discard:`<svg viewBox="0 0 24 24"><rect x="4" y="8" width="12" height="13" rx="1.6" transform="rotate(-10 10 14.5)" fill="#6a3a3a" ${RP_O}/><rect x="8" y="5" width="12" height="13" rx="1.6" transform="rotate(12 14 11.5)" fill="#b05a4a" ${RP_O}/><path d="M11.5 9.5l5 4M16.5 9.5l-5 4" stroke="#0a0614" stroke-width="1.6" stroke-linecap="round" transform="rotate(12 14 11.5)"/></svg>`};
+const RP_STAR = `<svg viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.8 6.3.7-4.7 4.3 1.3 6.2L12 16.7l-5.6 3.1 1.3-6.2L3 9.3l6.3-.7z" fill="#f3cd78" ${RP_O}/></svg>`;
+const RP_CHECK = `<svg viewBox="0 0 24 24" width="16" height="16"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#2a1606" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const RP_LOCK = `<svg viewBox="0 0 24 24"><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="#0a0614" stroke-width="4"/><path d="M7.5 10.5V8a4.5 4.5 0 0 1 9 0v2.5" fill="none" stroke="#e0c0c0" stroke-width="2"/><rect x="5" y="10" width="14" height="11" rx="2" fill="#ffb0a0" ${RP_O}/><circle cx="12" cy="15" r="1.7" fill="#5a1010"/></svg>`;
+const RP_ART = c => { try { const a = CARD_ART[c.key] || ''; return a ? svgUid(`<svg viewBox="0 0 54 54" width="40" height="40">${a}</svg>`) : ''; } catch(e){ return ''; } };
 function rbOpenMenu(a, h, c, steps, vi, K){
   const total = steps.reduce((t, p) => t + (typeof p.n === 'function' ? p.n(vi) : (p.n || 1)), 0), nOf = i => typeof steps[i].n === 'function' ? steps[i].n(vi) : (steps[i].n || 1);
   const sel = [], stepOf = k => { let o = 0; for(let i = 0; i < steps.length; i++){ o += nOf(i); if(k < o) return i; } return steps.length - 1; };
@@ -147,33 +197,50 @@ function rbOpenMenu(a, h, c, steps, vi, K){
   const labels = {edge:'an Attack', shatter:'an Attack', precision:'an Attack', flurry:'an Attack', radius:'an Attack', echo:'an Attack with cost 1 or more', fortify:'a card that grants Block', mending:'a card that heals', quicken:'a card with cost 1 or more', imp:'a card with an Imprint', rewrite:'a card with an Imprint to rewrite', surge:'a card with Edge, Fortify or Mending', any:'a card', eternal:'a deck Attack', dst:'a card to receive it'};
   const stepName = i => steps.length === 2 ? (i === 0 ? 'Source: ' : 'Target: ') : '';
   const cur = () => steps[stepOf(sel.length >= total ? total - 1 : sel.length)];
+  let gridTop = 0;
   const render = () => {
+    { const g0 = box.querySelector('.rp-grid'); gridTop = g0 && g0.dataset.k === hid + tab ? g0.scrollTop : 0; }
     const stp = stepOf(Math.min(sel.length, total - 1)), step = steps[stp], hs = living();
     if(!hid || !hs.some(u => u.id === hid)){ const best = rbAutoPicks(step, c, 1, sel.map(x => x.id), sel[0])[0]; const o = best ? rbOwner(best) : null; hid = o ? o.id : h.id; if(best){ tab = (o.hand || []).includes(best) ? 'hand' : (o.draw || []).includes(best) ? 'draw' : 'discard'; } }
     const hero = S.heroes[hid], pile = tab === 'hand' ? hero.hand : tab === 'draw' ? hero.draw.slice().sort((x, y) => cardName(x).localeCompare(cardName(y))) : hero.discard;
     const elig = u => ['hand', 'draw', 'discard'].map(p => (u[p] || []).filter(y => y !== c && rbPkOk(step, y, c, sel[0]) && !sel.includes(y)).length);
     const best = rbAutoPicks(step, c, 1, sel.map(x => x.id), sel[0])[0];
     const STK = typeof RBI[step.f] !== 'undefined' ? RBI[step.f] : null;
-    box.innerHTML = `<div class="rp-in"><h3>${cardName(c)}<span class="rp-sub">${stepName(stp)}choose ${labels[step.f] || 'a card'}${nOf(stp) > 1 ? ` (up to ${nOf(stp)})` : ''}</span></h3>
-      <div class="rp-row">${hs.map(u => { const e = elig(u); return `<button class="rp-hero ${u.id === hid ? 'on' : ''}" data-h="${u.id}">${u.name}${u === h ? ' (you)' : ''}${u.turnDone ? ' – turn ended' : ''} <small>${e.reduce((p, q) => p + q, 0)}</small></button>`; }).join('')}</div>
-      <div class="rp-row">${[['hand', 'Hand'], ['draw', 'Draw pile'], ['discard', 'Discard pile']].map(([k, n], i) => `<button class="rp-tab ${tab === k ? 'on' : ''} ${elig(hero)[i] ? '' : 'zero'}" data-t="${k}">${n} (${elig(hero)[i]})</button>`).join('')}</div>
+    const need2 = steps.length === 1 ? 1 : need, maxSel = steps.length === 1 ? nOf(0) : total, okOn = sel.length >= need2 && (!K.typeStep || opt);
+    const kick = steps.length === 2 ? `Step ${stp + 1} of 2, ${stp === 0 ? 'the source' : 'the target'}` : 'Runebinder Inscription';
+    const ask = `Choose <b>${labels[step.f] || 'a card'}</b>${nOf(stp) > 1 ? ` (up to ${nOf(stp)})` : ''}${step.f === 'eternal' ? ' from any hero\'s deck' : ''}.`;
+    const av = u => { try { return svgUid(u.spec && SPEC_ART[u.spec] ? SPEC_ART[u.spec] : SVG[clsOf(u.id)]).replace(/width="\d+" height="\d+"/, 'width="30" height="34"'); } catch(e){ return ''; } };
+    const heroSub = u => [u === h ? 'You' : '', u.turnDone ? 'Turn ended' : ''].filter(Boolean).join(', ');
+    const pilesE = elig(hero);
+    const hint = `${maxSel > 1 ? `<span class="rp-pips">${Array.from({length:maxSel}, (_, i) => `<i class="${i < sel.length ? 'on' : ''}"></i>`).join('')}</span>` : ''}<span><b>${sel.length} of ${maxSel}</b> chosen.${K.typeStep && sel.length && !opt ? ' Now pick the new Imprint.' : ''} Cancel costs no Energy.</span>`;
+    box.innerHTML = `<div class="rp-in"><div class="rp-kick">${kick}</div>
+      <div class="tpl-top"><i class="tpl-torch">${typeof tplFlame === 'function' ? tplFlame() : ''}</i><h2><span class="tpl-hico">${RP_ART(c)}</span><span class="rp-title">${cardName(c)}</span></h2><i class="tpl-torch r">${typeof tplFlame === 'function' ? tplFlame() : ''}</i></div>
+      <div class="rp-ask">${ask}</div>
+      ${typeof tplRunes === 'function' ? tplRunes() : ''}
+      <div class="rp-seg rp-heroes">${hs.map(u => { const n = elig(u).reduce((p, q) => p + q, 0), sub = heroSub(u); return `<button class="rp-hero ${u.id === hid ? 'on' : ''} ${n ? '' : 'zero'}" data-h="${u.id}" title="${u.name}"><span class="rp-av">${av(u)}</span><span class="rp-nm"><b>${u.name}</b>${sub ? `<small>${sub}</small>` : ''}</span><span class="rp-cnt">${n}</span></button>`; }).join('')}</div>
+      <div class="rp-seg rp-piles">${[['hand', 'Hand'], ['draw', 'Draw pile'], ['discard', 'Discard pile']].map(([k, n], i) => `<button class="rp-tab ${tab === k ? 'on' : ''} ${pilesE[i] ? '' : 'zero'}" data-t="${k}">${RP_PILE[k]}<span class="rp-nm"><b>${n}</b></span><span class="rp-cnt">${pilesE[i]}</span></button>`).join('')}</div>
       <div class="rp-grid"></div>
-      ${K.typeStep && sel.length ? `<div class="rp-row rp-types">Change it into: ${(() => { const cd = sel[0], m = rbImpOf(cd) || {}, sl = m.amp ? (m.mod && m.mod.t !== 'echo' && opt && RBI[opt].slot === 'mod' ? 'mod' : 'amp') : 'mod'; const alts = (sl === 'amp' ? ['edge', 'fortify', 'mending', 'shatter'] : ['quicken', 'radius', 'flurry']).filter(t => m[sl] && m[sl].t !== t && rbOk(cd, t, {manual:true})); const both = []; for(const s2 of ['amp', 'mod']) if(m[s2] && m[s2].t !== 'echo') for(const t of (s2 === 'amp' ? ['edge', 'fortify', 'mending', 'shatter'] : ['quicken', 'radius', 'flurry'])) if(m[s2].t !== t && rbOk(cd, t, {manual:true})) both.push(t); return both.map(t => `<button class="rp-t ${opt === t ? 'on' : ''}" data-ty="${t}">${SVG[RB_ICON_OF[t]]} ${RBI[t].name}</button>`).join('') || '<i>No other Imprint fits</i>'; })()}</div>` : ''}
-      <div class="rp-btns"><span class="rp-sub" style="margin-right:auto">${sel.length}/${need}${K.typeStep ? (opt ? '' : ' – pick the new Imprint') : ''}. Cancel costs no Energy.</span><button class="mbtn" id="rpNo">Cancel</button><button class="mbtn" id="rpOk" ${sel.length >= (steps.length === 1 ? 1 : need) && (!K.typeStep || opt) ? '' : 'disabled'}>Confirm</button></div></div>`;
+      ${K.typeStep && sel.length ? `<div class="rp-types">Change it into: ${(() => { const cd = sel[0], m = rbImpOf(cd) || {}; const both = []; for(const s2 of ['amp', 'mod']) if(m[s2] && m[s2].t !== 'echo') for(const t of (s2 === 'amp' ? ['edge', 'fortify', 'mending', 'shatter'] : ['quicken', 'radius', 'flurry'])) if(m[s2].t !== t && rbOk(cd, t, {manual:true})) both.push(t); return both.map(t => `<button class="rp-t ${opt === t ? 'on' : ''}" data-ty="${t}">${SVG[RB_ICON_OF[t]]} ${RBI[t].name}</button>`).join('') || '<i>No other Imprint fits</i>'; })()}</div>` : ''}
+      <div class="rp-foot"><div class="rp-hint">${hint}</div><div class="rp-btns"><button class="mbtn b-sec" id="rpNo">Cancel</button><button class="mbtn b-pri" id="rpOk" ${okOn ? '' : 'disabled'}>Confirm</button></div></div></div>`;
+    const inn = box.firstElementChild; try { if(typeof tplDecorate === 'function') tplDecorate(inn); else inn.classList.add('tpl'); } catch(e){ inn.classList.add('tpl'); }
+    inn.style.setProperty('--rpz', innerHeight < 800 ? .9 : innerHeight < 1000 ? .94 : 1);
     const grid = box.querySelector('.rp-grid');
     for(const y of pile){
       if(y === c) continue; const ok = rbPkOk(step, y, c, sel[0]) && !sel.includes(y);
-      const w = document.createElement('div'); w.className = 'rp-c' + (ok || sel.includes(y) ? '' : ' off') + (sel.includes(y) ? ' sel' : ''); const ce = makeCard(y); ce.classList.add('mini'); w.appendChild(ce);
-      const k = sel.indexOf(y); if(k >= 0) w.insertAdjacentHTML('beforeend', `<div class="rp-no">${k + 1}</div>`);
-      if(y === best && ok) w.insertAdjacentHTML('beforeend', '<div class="rp-star" data-tip="Recommended">★</div>');
+      const w = document.createElement('div'); w.className = 'rp-c' + (ok || sel.includes(y) ? '' : ' off') + (sel.includes(y) ? ' sel' : ''); const ce = makeCard(y); w.appendChild(ce);
+      const k = sel.indexOf(y); if(k >= 0) w.insertAdjacentHTML('beforeend', `<div class="rp-no">${maxSel > 1 ? k + 1 : RP_CHECK}</div>`);
+      else if(y === best && ok) w.insertAdjacentHTML('beforeend', `<div class="rp-star" data-tip="Recommended">${RP_STAR}</div>`);
       if(ok && STK){ const m = rbImpOf(y), x = m && m[STK.slot]; if(x && x.t !== step.f) w.insertAdjacentHTML('beforeend', `<div class="rp-warn">Replaces ${RBI[x.t].name} (${x.ch})</div>`); }
-      if(step.f === 'eternal' && !ok && !sel.includes(y) && rbEternalUsed(y) && rbOk(y, 'edge', {manual:true}) && !y.tmp){ w.classList.add('red'); w.insertAdjacentHTML('beforeend', '<div class="rp-warn">Already used this biome</div>'); w.title = 'Once per card per biome'; }
+      if(step.f === 'eternal' && !ok && !sel.includes(y) && rbEternalUsed(y) && rbOk(y, 'edge', {manual:true}) && !y.tmp){ w.classList.remove('off'); w.classList.add('red'); w.insertAdjacentHTML('beforeend', `<div class="rp-ban">${RP_LOCK}<span>Already used<br>this biome</span></div>`); w.dataset.tip = 'Eternal Inscription works once per card in each biome.'; }
       else if(!ok && !sel.includes(y)) w.title = 'Does not fit';
-      w.onclick = ev => { ev.stopPropagation(); const i = sel.indexOf(y); if(i >= 0){ sel.splice(i, 1); opt = null; return render(); }
-        if(!ok) return; const st2 = stepOf(sel.length); if(sel.length >= total){ return; }
-        const cs = steps[st2]; if(!rbPkOk(cs, y, c, sel[0])) return; sel.push(y); if(K.typeStep) opt = null; render(); };
+      w.onclick = ev => { ev.stopPropagation(); const i = sel.indexOf(y); if(i >= 0){ sel.splice(i, 1); opt = null; try { AUDIO.sfx('click'); } catch(e){} return render(); }
+        if(!ok) return; if(sel.length >= total){ if(maxSel === 1 && steps.length === 1){ sel.length = 0; } else return; } const st2 = stepOf(sel.length);
+        const cs = steps[st2]; if(!rbPkOk(cs, y, c, sel[0])) return; sel.push(y); if(K.typeStep) opt = null; try { AUDIO.sfx('click'); } catch(e){} render(); };
       grid.appendChild(w); }
-    if(!grid.children.length) grid.innerHTML = '<div class="rp-sub" style="padding:20px">No cards here.</div>';
+    if(!grid.children.length) grid.innerHTML = `<div class="rp-empty">${pile.length ? 'No fitting cards here.' : 'This pile is empty.'}</div>`;
+    grid.dataset.k = hid + tab; grid.scrollTop = gridTop;
+    /* lange Namen: Schrift verkleinern statt abschneiden */
+    box.querySelectorAll('.rp-nm b, .rp-title').forEach(el => { let f = parseFloat(getComputedStyle(el).fontSize), n = 0; while(el.scrollWidth > el.clientWidth + 1 && f > 10 && n++ < 12){ f -= 1; el.style.fontSize = f + 'px'; } if(el.scrollWidth > el.clientWidth + 1){ el.style.whiteSpace = 'normal'; } });
     box.querySelectorAll('.rp-hero').forEach(b => b.onclick = ev => { ev.stopPropagation(); hid = b.dataset.h; const hh = S.heroes[hid]; const e = elig(hh); tab = e[0] ? 'hand' : e[1] ? 'draw' : e[2] ? 'discard' : 'hand'; render(); });
     box.querySelectorAll('.rp-tab').forEach(b => b.onclick = ev => { ev.stopPropagation(); tab = b.dataset.t; render(); });
     box.querySelectorAll('[data-ty]').forEach(b => b.onclick = ev => { ev.stopPropagation(); opt = b.dataset.ty; render(); });
