@@ -126,18 +126,24 @@ function rbCondOn(key){
   if(!rbLive() || !RB_CUR) return false;
   if(key === 'imp') return rbCount(RB_CUR) > 0 || !!rbVirtual(RB_CUR, null);
   if(key === 'amp'){ const m = rbEff(RB_CUR); return !!(m && m.amp); }
+  if(key === 'hand'){ const o = rbOwner(RB_CUR); return !!o && (o.hand || []).some(y => y !== RB_CUR && rbHas(y)); }
   if(key === 'vuln'){ try { return cndTargets().some(e => (e.status.vulnerable || 0) > 0); } catch(e){ return false; } }
   return false;
 }
-function rbLines(key, vi){
-  const r = RBD_BY[key], out = [];
+const RB_LIVE_STAT = ['dmg', 'block', 'heal', 'blockAll'];
+function rbLines(key, vi, st){
+  const r = RBD_BY[key], out = [], K = RBK[key] || {};
+  /* Slot 0 zeigt die Wirkung (stats inkl. Edge/Fortify/Mending/Edelsteine/Zaehl-Boni), Bonus gelb (gmy) wie bei Edelstein-Werten */
+  let live = null; try { if(st && K.im){ const o = K.im(r.slots.map(a => a[vi]), vi), k = RB_LIVE_STAT.find(q => o[q] != null); if(k && st[k] > 0 && r.slots[0]) live = st[k]; } } catch(e){}
   for(const l of r.lines){
     let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
-    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; const n = a[vi]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
+    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi]; if(live != null && +i === 0) n = live; hold.push(`<b${live != null && +i === 0 && n > a[vi] ? ' class="gmy"' : n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
     t = rbBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
     const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
     if(/^If this card has an Imprint/.test(t)) t = cnd(rbCondOn('imp'), t);
     else if(/^If this card has an Amplification/.test(t)) t = cnd(rbCondOn('amp'), t);
+    else if(/^Deal <b>4<\/b> more for each Imprint/.test(t)) t = cnd(rbCondOn('imp'), t);
+    else if(/more for each card in your hand with an Imprint/.test(t)) t = cnd(rbCondOn('hand'), t);
     else if(/^If the target is Vulnerable/.test(t)) t = cnd(rbCondOn('vuln'), t);
     out.push(t);
   }
@@ -148,7 +154,7 @@ const RBC = {};
 for(const r of RBD){
   const K = RBK[r.key] || {}, tg = r.target, im0 = K.im ? K.im(r.slots.map(a => a[0]), 0) : {};
   const d = {name:r.name, rarity:r.rarity, cost:r.cost[0], type:r.type, spec:'runebinder', ax:{c3:'rbp', rbk:r.key, rbV:0}, up:{ax:{rbV:1}}, upText:r.cost[1] < r.cost[0] ? 'Costs less' : 'Higher values', rb:{r, K},
-    c3fix:(s, x, L) => { L.length = 0; L.push(...rbLines(r.key, (x && x.rbV) | 0)); if(typeof rbGemLines === 'function') rbGemLines(L, r, x);  }};
+    c3fix:(s, x, L) => { L.length = 0; L.push(...rbLines(r.key, (x && x.rbV) | 0, s)); if(typeof rbGemLines === 'function') rbGemLines(L, r, x);  }};
   if(tg === 'Any hero') d.allyTarget = true; else if(tg === 'Self only' || tg === 'ALL heroes' || tg === 'Chosen card') d.selfOnly = true; else if(tg === 'All enemies') d.aoe = true;
   if(tg === 'ALL heroes' || tg === 'Chosen card') d.rbTgt = tg === 'Chosen card' ? 'Chosen card' : 'ALL heroes';
   if(r.lines.some(l => l === 'Vanish') || r.type === 'buff') d.exhaust = true;

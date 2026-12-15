@@ -13,7 +13,7 @@ const cardEl = id => document.querySelector(`#hand .card[data-cwid="${id}"]`);
 const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 /* ---------- CSS ---------- */
 { const st = document.createElement('style'); st.textContent = `
-.cwbs{position:absolute;left:3px;top:3px;display:flex;flex-direction:column;gap:3px;z-index:4;pointer-events:auto}
+.cwbs{position:absolute;left:5px;top:50px;display:flex;flex-direction:column;gap:3px;z-index:4;pointer-events:auto}
 .cwb{width:22px;height:22px;border-radius:50%;border:2px solid var(--c);background:#10242a;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #000;opacity:.9}
 .cwb svg{width:15px;height:15px}
 .cwb.open{opacity:.65;border-style:dashed}
@@ -22,7 +22,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 .cwb i{font:800 9px Inter,sans-serif;color:#fff;font-style:normal;position:absolute;right:-6px;bottom:-5px;background:var(--c);color:#10242a;border-radius:6px;padding:0 3px}
 .cwglow{position:absolute;inset:-4px;border-radius:15px;border:3px solid #5ff0e0;pointer-events:none;z-index:3;animation:cwpulse 1.4s ease-in-out infinite}
 @keyframes cwpulse{0%,100%{opacity:.35}50%{opacity:1}}
-.cwpct{position:absolute;right:4px;top:4px;z-index:5;font:800 11px Inter,sans-serif;color:#10242a;background:#5ff0e0;border-radius:8px;padding:1px 6px;box-shadow:0 1px 3px #000;pointer-events:none}
+.cwpct{position:absolute;right:6px;top:52px;z-index:5;font:800 11px Inter,sans-serif;color:#10242a;background:#5ff0e0;border-radius:8px;padding:1px 6px;box-shadow:0 1px 3px #000;pointer-events:none}
 .card.cwbrk{animation:cwbrk .5s ease-out}
 @keyframes cwbrk{0%{opacity:.4}100%{opacity:1}}
 .card.cwprime{animation:cwprime .6s ease-out}

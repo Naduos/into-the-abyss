@@ -41,9 +41,9 @@ if(!SB_LOCKED.includes('runebinder')) rbGlossInit();
 { const _a = rbApplySpec; rbApplySpec = function(){ const r = _a.apply(this, arguments); rbGlossInit(); return r; }; }
 /* ---------- CSS ---------- */
 { const st = document.createElement('style'); st.textContent = `
-.rbpl{position:absolute;top:-12px;left:0;right:0;height:0;z-index:4;pointer-events:none}
+.rbpl{position:absolute;top:-18px;left:0;right:0;height:0;z-index:4;pointer-events:none}
 .rbpl i{position:absolute;top:0;width:22px;height:22px;display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:help;font-style:normal;filter:drop-shadow(0 1px 2px #000)}
-.rbpl i.a{left:30px}.rbpl i.m{right:4px}
+.rbpl i.a{left:31px}.rbpl i.m{left:54px}
 .rbpl i svg{width:22px;height:22px;display:block}
 .rbpl i.m svg{border-radius:3px;transform:rotate(0deg)}
 .rbpl i b{position:absolute;right:-5px;bottom:-5px;min-width:12px;height:12px;line-height:12px;text-align:center;font:800 9px Inter,sans-serif;color:#fff;background:#140c1e;border:1px solid var(--rc,#b47cff);border-radius:6px;padding:0 2px}
@@ -116,7 +116,25 @@ function rbFx(c, t, o){
   try { const ow = o && o.hero ? o.hero : c ? rbOwner(c) : null, by = o && o.by != null ? S.heroes[o.by] : null; if(ow && by && ow !== by) soulBeam(by, ow, RBI[t] ? RBI[t].col : '#b47cff'); if(ow && ow.el) retrigger(ow.el, 'shield'); } catch(e){}
 }
 function rbBeam(h, cards){ if(PREVIEW) return; for(const c of cards){ const ow = rbOwner(c); if(ow && ow !== h) try { soulBeam(h, ow, '#b47cff'); } catch(e){} } }
-function rbPassiveFx(h, L){ if(PREVIEW) return; for(const c of L){ const ow = rbOwner(c); if(ow && ow !== h) try { soulBeam(h, ow, '#ff6a4a'); } catch(e){} } try { AUDIO.sfx('rune'); } catch(e){} try { renderHand(); } catch(e){} }
+/* Runic Infusion: Runen-Lichtstrahl faellt auf die Karte, Glyphe setzt sich, Ring um die neue Edge-Plakette (nur transform/opacity, ca. 0,9 s, skaliert mit OPT.speed) */
+function rbInfuseOne(c, i){
+  const sp = Math.max(1, (typeof OPT !== 'undefined' && OPT.speed) || 1), T = ms => ms / sp, col = (RBI.edge && RBI.edge.col) || '#ff8a4a';
+  setTimeout(() => { try {
+    const el = [...document.querySelectorAll('#hand .card')].find(e => e._card && e._card.id === c.id); if(!el || !el.isConnected) return;
+    const mk = (css, html) => { const d = document.createElement('div'); d.style.cssText = 'position:absolute;pointer-events:none;z-index:9;' + css; if(html) d.innerHTML = html; el.appendChild(d); return d; };
+    const done = (a, d) => { try { a.finished.then(() => d.remove()).catch(() => d.remove()); } catch(e){ d.remove(); } };
+    const beam = mk(`left:50%;top:-70px;width:34px;height:130px;margin-left:-17px;transform-origin:50% 0;background:linear-gradient(180deg,transparent,${col}cc 60%,#fff8 100%);filter:blur(1px);border-radius:50% 50% 6px 6px/20% 20% 6px 6px;opacity:0`);
+    done(beam.animate([{opacity:0, transform:'scaleY(.1)'}, {opacity:.9, transform:'scaleY(1)', offset:.35}, {opacity:0, transform:'scaleY(1)'}], {duration:T(620), easing:'ease-out'}), beam);
+    const gl = mk('left:50%;top:78px;width:50px;height:50px;margin:-25px 0 0 -25px;opacity:0;filter:drop-shadow(0 0 6px ' + col + ')', (SVG.rbEdgeIcon || '').replace('<svg', '<svg style="width:50px;height:50px"'));
+    done(gl.animate([{opacity:0, transform:'translateY(-46px) scale(1.7)'}, {opacity:1, transform:'translateY(0) scale(1)', offset:.5}, {opacity:1, transform:'scale(1.12)', offset:.75}, {opacity:0, transform:'scale(.8)'}], {duration:T(760), delay:T(120), easing:'ease-out', fill:'backwards'}), gl);
+    const pl = el.querySelector('.rbpl i.a');
+    if(pl){ const ring = document.createElement('span'); ring.style.cssText = `position:absolute;inset:-5px;border-radius:50%;border:2px solid ${col};pointer-events:none;opacity:0;box-shadow:0 0 8px ${col}`; pl.appendChild(ring);
+      done(ring.animate([{opacity:0, transform:'scale(.5)'}, {opacity:1, transform:'scale(1.05)', offset:.4}, {opacity:0, transform:'scale(1.9)'}], {duration:T(520), delay:T(440), easing:'ease-out', fill:'backwards'}), ring);
+      try { pl.animate([{transform:'scale(1)'}, {transform:'scale(1.35)', offset:.5}, {transform:'scale(1)'}], {duration:T(360), delay:T(440), easing:'ease-out'}); } catch(e){} }
+  } catch(e){ console.error(e); } }, T(380) + i * T(140));
+}
+function rbPassiveFx(h, L){ if(PREVIEW) return; for(const c of L){ const ow = rbOwner(c); if(ow && ow !== h) try { soulBeam(h, ow, '#ff6a4a'); } catch(e){} } try { AUDIO.sfx('rune'); } catch(e){} try { renderHand(); } catch(e){}
+  if(window.__SIM) return; L.forEach((c, i) => { try { rbInfuseOne(c, i); } catch(e){} }); }
 /* ---------- Menue "Inscribe" ---------- */
 function rbOpenMenu(a, h, c, steps, vi, K){
   const total = steps.reduce((t, p) => t + (typeof p.n === 'function' ? p.n(vi) : (p.n || 1)), 0), nOf = i => typeof steps[i].n === 'function' ? steps[i].n(vi) : (steps[i].n || 1);
