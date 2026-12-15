@@ -330,16 +330,16 @@ function sfPkgLines(p, m){
   const L = [], q = [];
   if(p.block) q.push(`${p.block} Block`); if(p.thorns) q.push(`${p.thorns} Thorns`); if(p.empower) q.push(`${p.empower} Empower`);
   if(p.energy) q.push(`${p.energy} Energy`); if(p.ward) q.push(`${p.ward} Ward`); if(p.weakAtk) q.push(`${p.weakAtk} Weak on attackers`); if(p.survive) q.push('survive the first lethal hit with 1 HP'); if(p.titan) q.push(`first hit of 20+ deals ${p.titan}% less`); if(p.scale) q.push(`${p.scale.thorns} Thorns per attack (max ${p.scale.max})`); if(p.dr) q.push(`${p.dr}% damage reduction`); if(p.heal) q.push(`heal ${p.heal} HP`);
-  if(p.gift) q.push(p.gift === 'both' ? 'both Tailored Gifts' : `${/T$/.test(p.giftVar || '') ? 'a Tempered ' : p.gift === 'off' ? 'an ' : 'a '}${p.gift === 'off' ? 'Offensive' : 'Defensive'} Tailored Gift`);
-  if(q.length) L.push(q.join(', '));
+  const gt = p.gift ? (p.gift === 'both' ? 'both Tailored Gifts' : `${/T$/.test(p.giftVar || '') ? 'a Tempered ' : p.gift === 'off' ? 'an ' : 'a '}${p.gift === 'off' ? 'Offensive' : 'Defensive'} Tailored Gift`) : '';   // 15.12.: mit Verb ("Receive a ... Gift")
+  if(q.length || gt){ const ln = q.join(', ') + (gt ? (q.length ? ' and receive ' : 'Receive ') + gt : ''); L.push(ln.charAt(0).toUpperCase() + ln.slice(1)); }
   if(p.tempered && !q.length) L.push('Temper');
-  for(const t of (p.tiers || [])){ const sub = sfPkgLines(t.pkg || {}, m); if(sub.length) L.push(`${sfCondText(t.cond)}${t.replace ? ' (instead)' : ''}: ${sub.join('; ')}`); }
+  for(const t of (p.tiers || [])){ const sub = sfPkgLines(t.pkg || {}, m); if(sub.length) L.push(`${sfCondText(t.cond)}${t.replace ? ' (instead)' : ''}: ${sub.join('; ').replace(/^Receive /, 'receive ')}`); }
   return L;
 }
 function sfPrepTip(u, plain){
   const E = (u && u.sfPrep) || [];
   const rows = [];
-  for(const e of E) for(const l of sfPkgLines(e.pkg)) rows.push(`${l}${e.tempered ? ' (Tempered)' : ''}`);
+  for(const e of E) for(const l of sfPkgLines(e.pkg)) rows.push(`${l}${e.tempered && !/Tempered|^Temper/.test(l) ? ' (Tempered)' : ''}`);
   const head = `Prepared (next round${E.length > 1 ? ', ' + E.length + ' effects' : ''})`;
   if(plain) return head + ': ' + (rows.length ? rows.join(' | ') : 'nothing') + '. Happens automatically at the start of the next round.';
   return `<b>${head}</b>` + rows.map(r => `<div class="tl"><span class="ti">${SVG.sfPrepareIcon}</span><span>${r}</span></div>`).join('') + `<div class="tl"><span>Happens automatically at the start of the next round, after Block is reset.</span></div>`;

@@ -11,6 +11,20 @@
 const SFU_RESKEYS = [['block', 'Block'], ['thorns', 'Thorns'], ['empower', 'Empower'], ['energy', 'Energy'], ['heal', 'Healing'], ['dr', '% less damage'], ['ward', 'Ward'], ['weakAtk', 'Weak on attackers']];
 const sfuRng = (a, b) => a === b ? `${b}` : `${a}–${b}`;
 const SFU_CACHE = new Map();
+/* 15.12.: Kartenvorschauen in Tooltips/Panels: Kartengroesse wie eine Handkarte (Buehne) und Kartentext nie ueber den unteren Kartenrand.
+   fitCardDesc (Basis) misst nur gegen .cdesc (max 86 px), nicht gegen die Karte; hier zaehlt die Unterkante der Karte (Raritaets-Raute sitzt auf dem Rand). */
+/* Zoom: groesser als eine Handkarte, damit auch lange Gift-Texte lesbar bleiben */
+const ttZoom = () => { try { return Math.max(1.25, Math.min(2, stageScale() * 1.3)); } catch(e){ return 1; } };
+function ttFitCard(c){
+  try {
+    const d = c.querySelector('.cdesc'); if(!d) return; const inner = d.querySelector('.tinydesc') || d, cr = c.getBoundingClientRect(); if(!cr.height) return;
+    const z = cr.height / (c.offsetHeight || cr.height), lim = cr.bottom - 11 * z, rg = document.createRange();
+    const bot = () => { rg.selectNodeContents(d); return rg.getBoundingClientRect().bottom; };
+    let fs = parseFloat(getComputedStyle(inner).fontSize) || 12, g = 0;
+    while((bot() > lim + .5 || d.scrollHeight > d.clientHeight + 1) && fs > 5.5 && g++ < 30){ fs -= .5; inner.style.fontSize = fs + 'px'; inner.style.lineHeight = '1.1'; }
+  } catch(e){}
+}
+function ttFitCards(root){ try { root.querySelectorAll('.card').forEach(ttFitCard); } catch(e){} }
 
 /* ---------- moegliche Bedrohungslagen ---------- */
 function sfScen(pkgs, h){
@@ -90,6 +104,16 @@ function sfuGiftCard(h, kind, v, base){
 .sfaim{display:flex;flex-direction:column;align-items:flex-start;gap:1px;max-width:112px;padding:3px 7px 3px 6px;border-radius:8px;background:rgba(16,12,26,.92);border:1px solid #8a6fc8;box-shadow:0 2px 6px rgba(0,0,0,.5);font:700 10px/12px Nunito,Inter,sans-serif;color:#e9e0ff;pointer-events:none;white-space:nowrap}
 .sfaim .sfah{display:flex;align-items:center;gap:3px;font-size:8px;letter-spacing:.6px;text-transform:uppercase;color:#b9a6e6}.sfaim .sfah svg{width:11px;height:11px}
 .sfaim .sfar b{color:#fff;font-weight:800}
+.sfaim.hasg{max-width:none;white-space:normal}
+.sfaim .sfgs{display:flex;flex-wrap:wrap;gap:2px 3px;margin-top:2px;max-width:150px}
+.sfaim .sfgc{display:flex;flex-direction:column;align-items:center;gap:0}.sfaim .sfgc .card{margin:0;pointer-events:none;transform:none}.sfaim .sfgc i{font:700 8px/9px Inter,sans-serif;font-style:normal;color:#b9a6e6;text-transform:uppercase}
+.sfaim .sfmore{flex:1 0 100%;font:600 8px/10px Nunito,Inter,sans-serif;color:#cfc3ee}.sfaim .sfmore b{color:#ffd86b}
+#sfgfocus{position:fixed;z-index:9000;pointer-events:none;padding:6px 8px 4px;border-radius:10px;background:rgba(16,12,26,.95);border:1px solid #8a6fc8;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:calc(100vw - 14px)}
+#sfgfocus .sfgh{display:flex;align-items:center;gap:4px;font:800 10px/12px Nunito,Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#d7c8ff;margin-bottom:4px}#sfgfocus .sfgh svg{width:12px;height:12px}
+#sfgfocus .sfgp{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
+#sfgfocus .sfgc{display:flex;flex-direction:column;align-items:center;gap:2px}#sfgfocus .sfgc .card{margin:0 0 10px;pointer-events:none;transform:none}
+#sfgfocus .sfgc i{font:700 9px/10px Inter,sans-serif;font-style:normal;color:#b9a6e6;text-transform:uppercase}
+#sfgfocus .sfmore{flex:1 0 100%;font:600 11px/14px Nunito,Inter,sans-serif;color:#cfc3ee}#sfgfocus .sfmore b{color:#ffd86b}
 #tip.sfgtip{max-width:calc(100vw - 14px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 14px}
 #tip .sfgl{max-width:264px;flex:0 1 auto}
 #tip .sfgp{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;flex:0 0 auto}
@@ -129,7 +153,7 @@ function sfGiftTip(el){
     shown++;
     const w = document.createElement('div'); w.className = 'sfgc';
     let ce; try { ce = makeCard(c); } catch(e){ continue; }
-    ce.classList.add('mini'); ce.style.zoom = '.72'; ce.removeAttribute('data-tip'); ce.removeAttribute('data-tiph'); w.appendChild(ce);
+    ce.classList.add('mini'); ce.style.zoom = String(ttZoom()); ce.removeAttribute('data-tip'); ce.removeAttribute('data-tiph'); w.appendChild(ce);
     const cap = g[0] === g[1] ? (g[1] > 1 ? `x${g[1]}` : '') : (g[1] > 1 ? `${g[0]}–${g[1]}` : 'if conditions met');
     if(cap) w.insertAdjacentHTML('beforeend', `<i>${cap}</i>`);
     gp.appendChild(w);
@@ -143,13 +167,34 @@ function sfGiftTip(el){
     let x = r.left + r.width / 2 - t.width / 2, y = r.top - t.height - 8; if(y < 6) y = r.bottom + 8;
     y = Math.max(6, Math.min(innerHeight - t.height - 6, y)); x = Math.max(6, Math.min(innerWidth - t.width - 6, x));
     tipEl.style.left = x + 'px'; tipEl.style.top = y + 'px'; };
-  let z = .72, guard = 0;                                            // zu hoch fuer das Fenster: Karten verkleinern (nie aus dem Bild)
-  while(tipEl.getBoundingClientRect().height > innerHeight - 14 && z > .4 && guard++ < 8){ z -= .06; gp.querySelectorAll('.card').forEach(c => c.style.zoom = z.toFixed(2)); }
-  place();
+  let z = ttZoom(), guard = 0;                                       // zu hoch/breit fuer das Fenster: Karten verkleinern (nie aus dem Bild), Text wird danach angepasst
+  while((tipEl.getBoundingClientRect().height > innerHeight - 14 || tipEl.scrollWidth > innerWidth - 12) && z > .5 && guard++ < 14){ z -= .06; gp.querySelectorAll('.card').forEach(c => c.style.zoom = z.toFixed(2)); }
+  ttFitCards(gp); place();
 }
 { const _st = showTip; showTip = function(el){ tipEl.classList.remove('sfgtip'); const r = _st.apply(this, arguments);
-    try { if(!PREVIEW && el && el.classList && el.classList.contains('s-sfPrep')) sfGiftTip(el); } catch(e){ console.error('sfGiftTip', e); }
+    try { if(!PREVIEW && el && el.classList && el.classList.contains('s-sfPrep')) sfGiftTip(el); else if(tipEl.querySelector('.card')) ttFitCards(tipEl); } catch(e){ console.error('sfGiftTip', e); }
     return r; }; }
+
+/* Gift-Karten eines Helden als Streifen (Anzeige-Karten, kein newCard, kein Zufall). zoom: Kartengroesse, max: Anzahl, Rest als Namensliste */
+function sfuGiftStrip(h, R, zoom, max, cls){
+  const wrap = document.createElement('div'); wrap.className = cls || 'sfgs'; if(!R || !R.gifts) return null;
+  let shown = 0, nRest = 0; const rest = new Map();
+  for(const kk in R.gifts){
+    const [kind, v, base] = kk.split('|'), g = R.gifts[kk], c = sfuGiftCard(h, kind, v, base); if(!c) continue;
+    if(shown >= max){ const d = CARDS[c.key] || {}, nm = (d.name || c.key) + (c.upgraded ? '+' : '') + (c.foil ? ' (Foil)' : ''); rest.set(nm, (rest.get(nm) || 0) + Math.max(1, g[1])); nRest++; continue; }
+    let ce; try { ce = makeCard(c); } catch(e){ continue; }
+    shown++; const w = document.createElement('div'); w.className = 'sfgc';
+    ce.classList.add('mini'); ce.style.zoom = String(zoom); ce.removeAttribute('data-tip'); ce.removeAttribute('data-tiph'); w.appendChild(ce);
+    const cap = g[0] === g[1] ? (g[1] > 1 ? `x${g[1]}` : '') : (g[1] > 1 ? `${g[0]}–${g[1]}` : 'if conditions met');
+    if(cap) w.insertAdjacentHTML('beforeend', `<i>${cap}</i>`);
+    wrap.appendChild(w);
+  }
+  if(!shown) return null;
+  if(nRest){ const mo = document.createElement('div'); mo.className = 'sfmore'; const it = [...rest].map(([n, k]) => k > 1 ? `${n} x${k}` : n);
+    mo.innerHTML = `<b>+${nRest} more</b>`; mo.appendChild(document.createTextNode(': ' + it.slice(0, 4).join(', ') + (it.length > 4 ? ` and ${it.length - 4} other${it.length - 4 > 1 ? 's' : ''}` : ''))); wrap.appendChild(mo); }
+  return wrap;
+}
+const sfuGiftSig = (R) => R && R.gifts ? Object.keys(R.gifts).sort().map(k => k + ':' + R.gifts[k].join('-')).join(',') : '';
 
 /* ---------- 3. Zielvorschau (Ziehen oder Auswaehlen einer Prepare-Karte) ---------- */
 let SF_AIM = null, saTok = 0, SA_RES = null, SA_FOCUS = null, SA_CARD = null, SA_TICK = null;
@@ -188,30 +233,51 @@ async function saCompute(h, c, tok){
   }
   return any ? {heroT, per} : null;
 }
-function saRows(R){
+function saRows(R, noGift){
   const rows = [];
   for(const [k, nm] of SFU_RESKEYS){ const r = R.keys[k]; if(r) rows.push(`<b>${k === 'dr' ? sfuRng(r[0], r[1]) + '%' : sfuRng(r[0], r[1])}</b> ${k === 'dr' ? 'less damage' : nm}`); }
   if(R.keys.survive) rows.push('Survive a lethal hit');
   if(R.keys.titan) rows.push(`<b>${sfuRng(R.keys.titan[0], R.keys.titan[1])}%</b> less on a big hit`);
-  if(R.gn && R.gn[1] > 0){ const lo = R.gn[0], hi = R.gn[1]; rows.push(lo === hi ? (hi > 1 ? `<b>+${hi}</b> Gifts` : '<b>+</b>Gift') : `<b>+${lo}–${hi}</b> Gift`); }
+  if(!noGift && R.gn && R.gn[1] > 0){ const lo = R.gn[0], hi = R.gn[1]; rows.push(lo === hi ? (hi > 1 ? `<b>+${hi}</b> Gifts` : '<b>+</b>Gift') : `<b>+${lo}–${hi}</b> Gift`); }
   return rows;
 }
-function saClearDom(){ document.querySelectorAll('.sfaim').forEach(x => x.remove()); }
+/* grosse, lesbare Gift-Karten am Helden, ueber den man gerade mit der Karte zeigt (Ziehen) oder faehrt (Auswahl) */
+let SA_HOV = null;
+function sfuFocusPanel(GH){
+  let pn = document.getElementById('sfgfocus');
+  const only = GH && living().length === 1 ? Object.keys(GH)[0] : null;      // Solo: kein Zielheld zum Ueberfahren, die Karte in der Luft reicht
+  const id = SA_HOV != null ? SA_HOV : only, R = GH && id != null ? GH[id] : null, u = R ? S.heroes[id] : null;
+  if(!R || !u || !u.el || PREVIEW){ if(pn) pn.remove(); return; }
+  const sig = id + '|' + sfuGiftSig(R);
+  if(!pn || pn._s !== sig){ if(pn) pn.remove(); const strip = sfuGiftStrip(u, R, ttZoom(), 4, 'sfgp');
+    if(!strip){ return; } pn = document.createElement('div'); pn.id = 'sfgfocus'; pn._s = sig;
+    const hd = document.createElement('div'); hd.className = 'sfgh'; hd.innerHTML = SVG.sfPrepareIcon; hd.appendChild(document.createTextNode((u.name || 'Hero') + ' gets')); pn.appendChild(hd); pn.appendChild(strip); document.body.appendChild(pn); { let z = ttZoom(), gd = 0; while(pn.getBoundingClientRect().height > innerHeight - 14 && z > .5 && gd++ < 14){ z -= .06; pn.querySelectorAll('.card').forEach(c => c.style.zoom = z.toFixed(2)); } } ttFitCards(pn); }
+  const r = u.el.getBoundingClientRect(), t = pn.getBoundingClientRect();
+  let x = r.left - t.width - 8; if(x < 6) x = Math.min(innerWidth - t.width - 6, r.right + 8);
+  let y = r.top + r.height / 2 - t.height / 2; y = Math.max(6, Math.min(innerHeight - t.height - 6, y));
+  pn.style.left = x + 'px'; pn.style.top = y + 'px';
+}
+function saClearDom(){ document.querySelectorAll('.sfaim').forEach(x => x.remove()); sfuFocusPanel(null); }
 function saApply(){
   if(!SA_RES || PREVIEW) return saClearDom();
   const P = SA_RES.per, M = {};
-  if(SA_RES.heroT){ if(SA_FOCUS && P[SA_FOCUS]) Object.assign(M, P[SA_FOCUS]); }
+  const soft = !!(SA_RES.heroT && !SA_FOCUS);                          // Karte in der Luft, noch kein Ziel: jeder Held zeigt, was er bekaeme
+  if(SA_RES.heroT){ if(SA_FOCUS && P[SA_FOCUS]) Object.assign(M, P[SA_FOCUS]); else for(const t in P) if(P[t][t]) M[t] = P[t][t]; }
   else for(const t in P) for(const id in P[t]) M[id] = M[id] ? (saMerge(M[id], P[t][id]), M[id]) : sfClone(P[t][id]);
-  const want = new Set();
+  const want = new Set(), giftHeroes = {};
   for(const id in M){ const u = S.heroes[id]; if(!u || u.dead || !u.el) continue;
-    const rows = saRows(M[id]); if(!rows.length) continue; want.add(id);
-    const html = `<div class="sfah">${SVG.sfPrepareIcon}Next round</div>` + rows.map(r => `<div class="sfar">${r}</div>`).join('');
+    const gsig = sfuGiftSig(M[id]), hasG = !!gsig && Object.keys(M[id].gifts).some(k => sfGiftKey(u, k.split('|')[0]));
+    const rows = saRows(M[id], hasG); if(!rows.length && !hasG) continue; want.add(id);
+    const html = `<div class="sfah">${SVG.sfPrepareIcon}${soft ? 'If targeted' : 'Next round'}</div>` + rows.map(r => `<div class="sfar">${r}</div>`).join('');
     let el = u.el.querySelector('.hudstack > .sfaim');
     if(!el){ el = document.createElement('div'); el.className = 'sfaim'; const st = u.el.querySelector('.hudstack'); if(!st) continue; st.prepend(el); }
-    if(el._h !== html){ el._h = html; el.innerHTML = html; } }
+    if(el._h !== html + '|' + gsig){ el._h = html + '|' + gsig; el.innerHTML = html;
+      if(hasG){ const g = sfuGiftStrip(u, M[id], .4, 4, 'sfgs'); if(g){ el.appendChild(g); el.classList.add('hasg'); ttFitCards(g); } } else el.classList.remove('hasg'); }
+    if(hasG) giftHeroes[id] = M[id]; }
+  sfuFocusPanel(giftHeroes);
   document.querySelectorAll('.sfaim').forEach(el => { const uEl = el.closest('.unit'); const u = heroList().find(x => x.el === uEl); if(!u || !want.has(u.id)) el.remove(); });
 }
-function saClear(){ saTok++; SA_RES = null; SA_FOCUS = null; SA_CARD = null; if(SA_TICK){ clearInterval(SA_TICK); SA_TICK = null; } saClearDom(); }
+function saClear(){ saTok++; SA_RES = null; SA_FOCUS = null; SA_HOV = null; SA_CARD = null; if(SA_TICK){ clearInterval(SA_TICK); SA_TICK = null; } saClearDom(); }
 async function saStart(h, c){
   saClear(); if(!h || !c || !inCombat() || S.phase !== 'hero' || !saIsPrep(c)) return;
   const tok = saTok; SA_CARD = c.id;
@@ -220,7 +286,8 @@ async function saStart(h, c){
   SA_RES = r; SA_CARD = c.id; saApply();
   SA_TICK = setInterval(() => { if(!PREVIEW && SA_RES) saApply(); }, 250);
 }
-function saFocus(u){ const id = u && u.hero && SA_RES && SA_RES.heroT ? u.id : null; if(id === SA_FOCUS) return; SA_FOCUS = id; if(SA_RES) saApply(); }
+function saFocus(u){ const hv = u && u.hero && SA_RES ? u.id : null; if(hv !== SA_HOV){ SA_HOV = hv; if(SA_RES) saApply(); }
+  const id = u && u.hero && SA_RES && SA_RES.heroT ? u.id : null; if(id === SA_FOCUS) return; SA_FOCUS = id; if(SA_RES) saApply(); }
 { const _dps = dmgPreviewStart; dmgPreviewStart = async function(h, c){
     const r = await _dps.apply(this, arguments);
     if(DRAG.active && !PREVIEW) await saStart(h, c);

@@ -112,6 +112,7 @@ const edgeTip = (e, id) => {
         const inn = document.createElement('div'); inn.className = 'cwg-in'; inn.style.outline = `2px solid ${eCol(e)}`; inn.style.borderRadius = '8px'; inn.appendChild(makeCardGhost(p.c)); w.appendChild(inn);
         const t = document.createElement('div'); t.className = 'cwg-t'; t.textContent = `${heroName(p.h)}'s ${cardName(p.c)}${p.p === 'hand' ? '' : ' (not in hand)'}${e.state === 'primed' && e.res.includes(p.c.id) ? ' - Resonating' : ''}`; w.appendChild(t); g.appendChild(w); });
       g.style.display = 'flex'; g.style.flexDirection = 'row'; g.style.gap = '8px';
+      if(typeof ttFitCards === 'function') requestAnimationFrame(() => ttFitCards(g));   // Text nie ueber den Kartenrand (sforge_ui.js)
       /* 15.12.: Platz erst nach dem Anheben endgueltig - die Karte hebt sich per Transition; bis die Lage 6 Bilder lang ruht (max. ~1 s) jedes Bild neu setzen, Unterkante 8 px ueber der Oberkante der Karte */
       const place = () => { const c = document.querySelector(`#hand .card[data-cwid="${id}"]`) || el; if(!c.isConnected) return null; const r = c.getBoundingClientRect(), sr = st.getBoundingClientRect(), k = stageScale();
         const gx = Math.max(6, Math.min(1280 - g.offsetWidth - 6, (r.left - sr.left) / k + (r.width / k) / 2 - g.offsetWidth / 2)), gy = Math.max(4, (r.top - sr.top) / k - g.offsetHeight - 8);
