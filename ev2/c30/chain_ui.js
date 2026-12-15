@@ -31,12 +31,12 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 #cwGhost .cwg-in{width:84px;height:128px;position:relative;opacity:.96}
 #cwGhost .cwg-in .card{transform:scale(.6);transform-origin:0 0;margin:0!important;position:absolute;left:0;top:0;pointer-events:none}
 #cwGhost .cwg-t{font:700 11px Inter,sans-serif;color:#d8fffa;background:#0c1c20ee;border:1px solid #5ff0e0;border-radius:8px;padding:2px 8px;white-space:nowrap}
-#hand.cwnarrow{right:354px}
 #cwMend{position:absolute;left:934px;bottom:-72px;width:152px;height:230px;z-index:12;display:none;pointer-events:none}
 #cwMend.on{display:block}
 #cwMend .card.cwm{position:absolute;margin:0;--rc:#5ad07a;border-color:#5ad07a;background:linear-gradient(160deg,#2c3a36,#121a18);pointer-events:none}
 #cwMend .card.cwm.top{pointer-events:auto}
 #cwMend .card.cwm:not(.top){filter:brightness(.7)}
+#cwMend .card.cwm:not(.top)>*{visibility:hidden}
 #cwMend .card.cwm .cart{--cartbg:radial-gradient(circle,#2f6a48,#0f1e16);background:var(--cartbg)}
 #cwMend .card.cwm.top:hover{transform:translateY(-104px) scale(1.08);z-index:5}
 #cwMend .card.cwm.sel{transform:translateY(-118px) scale(1.1);z-index:6;box-shadow:0 0 0 3px #ffd35a,0 0 26px #ffcf4a}
@@ -118,19 +118,29 @@ let mendSel = null;
 const myWeaver = () => { const L = heroList().filter(x => !x.dead && x.spec === 'chainweaver' && (typeof mine !== 'function' || mine(x.id))); const a = (typeof activeHero === 'function') ? activeHero() : null;
   return (a && L.includes(a) ? a : null) || L.find(x => cwEssence(x) > 0) || L[0] || null; };
 function mendCancel(){ mendSel = null; const s = document.querySelector('#arena'); if(s) s.classList.remove('cwTargeting'); const m = document.getElementById('cwMend'); if(m) m.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); }
+/* Hover-Erklaerung wie die Begriffs-Kaesten der Handkarten (#kwPanel), links neben der angehobenen Karte */
+function mendKw(d, blk, n){
+  try { hideKeywords(); const st = stage(), sr = st.getBoundingClientRect(), k = stageScale(), r = d.getBoundingClientRect();
+    const L = [[SVG.cwKw_SoulMend || '', 'Soul Mend', `A free action, not a card. Click it, then choose a hero. Right-click or Esc cancels. ${n} left this round.`]];
+    if(blk) L.push([SVG.cwGuardIcon || '', 'Guardian Network', `Each Soul Mend also grants ${blk} Block.`]);
+    const box = document.createElement('div'); box.id = 'kwPanel';
+    box.innerHTML = L.map(([i, a, b]) => `<div class="kw"><span class="kwi">${i}</span><div><b>${a}</b><span>${b}</span></div></div>`).join('');
+    st.appendChild(box); const mb = document.getElementById('cwMend'); if(mb) mb._kw = true; kwFor = d;   /* kwFor: sonst raeumt der Begriffs-Waechter (250-ms-Takt) den Kasten sofort weg */
+    box.style.left = Math.max(4, (r.left - sr.left) / k - 270) + 'px'; box.style.top = Math.max(50, Math.min(720 - box.offsetHeight - 4, (r.top - sr.top) / k - 110)) + 'px';
+  } catch(e){} }
 function mendRender(){
   if(PREVIEW) return; const box = mk('cwMend');
   const w = sbOn() && S.phase === 'hero' ? myWeaver() : null, n = w ? cwEssence(w) : 0;
-  if(!w || n <= 0){ const was = box.classList.contains('on'); box.classList.remove('on'); box.innerHTML = ''; box._sig = null; mendCancel(); if(was) handFit(); return; }
+  if(!w || n <= 0){ if(box._kw){ box._kw = false; try { hideKeywords(); } catch(e){} } const was = box.classList.contains('on'); box.classList.remove('on'); box.innerHTML = ''; box._sig = null; mendCancel(); if(was) handFit(); return; }
   const heal = cwMendHeal(w), blk = cwMendBlock(w), shown = Math.min(3, n);
   if(box._sig === `${w.id}|${n}|${heal}|${blk}`){ box.classList.add('on'); return; } box._sig = `${w.id}|${n}|${heal}|${blk}`;
-  const was = box.classList.contains('on'); box.classList.add('on'); box.innerHTML = ''; if(!was) handFit();
+  const was = box.classList.contains('on'); box.classList.add('on'); if(box._kw){ box._kw = false; try { hideKeywords(); } catch(e){} } box.innerHTML = ''; if(!was) handFit();
   /* normales Kartenformat (wie makeCard: Kostenkugel, Name, Bild, Typzeile, Text, Zielzeile), nur gruener Rand; Stapel nach hinten versetzt, Zaehler auf der obersten Karte */
   for(let i = 0; i < shown; i++){ const top = i === shown - 1, d = document.createElement('div'), o = shown - 1 - i;
     d.className = 'card cwm' + (top ? ' top' : '') + (top && box._pop ? ' pop' : ''); d.style.left = (12 - o * 6) + 'px'; d.style.bottom = (o * 7) + 'px'; d.style.zIndex = i;
     d.innerHTML = `<div class="cost">0</div><div class="cname">Soul Mend</div><div class="cart"><div class="cart-base"><svg width="54" height="54" viewBox="0 0 54 54">${CW_ART.mend}</svg></div></div><div class="ctype">Free Action</div><div class="cdesc">Heal <b>${heal}</b> HP.${blk ? `<br>Grant <b>${blk}</b> Block.` : ''}<span class="tgt">Any hero</span></div>`;
     if(top){ if(n > 1) d.insertAdjacentHTML('beforeend', `<div class="cwx">x${n}</div>`);
-      d.setAttribute('data-tip', `Soul Mend: a free action, not a card. Click, then choose a hero: heals ${heal} HP${blk ? ` and grants ${blk} Block (Guardian Network)` : ''}. ${n} left this round. Right-click or Esc cancels.`);
+      d.onmouseenter = () => mendKw(d, blk, n); d.onmouseleave = () => { try { hideKeywords(); } catch(e){} };
       if(mendSel === w.id) d.classList.add('sel');
       d.onclick = ev => { ev.stopPropagation(); if(mendSel){ mendCancel(); return; } mendSel = w.id; d.classList.add('sel'); document.querySelector('#arena').classList.add('cwTargeting'); sfx('chain', {vol:.3}); }; }
     box.appendChild(d); }
@@ -172,13 +182,14 @@ window.cwUiRefresh = function(){
   raf = requestAnimationFrame(() => { raf = 0; try { mendRender(); netRender(); renderHand(); } catch(e){ console.error('cwui', e); } });
 };
 { const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { if(!PREVIEW){ mendRender(); netRender(); handFit(); } } catch(e){} return r; }; }
-/* Solange Soul Mends neben der Hand liegen, endet die Hand links davon (rechter Rand 926 statt 980): Kartenabstand wie renderHand, nur mit kleinerer Breite */
+/* Solange Soul Mends neben der Hand liegen, endet der Kartenfaecher links davon (bei x 926 inkl. gekippter Ecke der aeussersten Karte): Abstand wie renderHand, nur schmaler; Box mittig auf dem sichtbaren Bereich */
 function handFit(){
   const hand = document.getElementById('hand'), m = document.getElementById('cwMend'); if(!hand) return;
-  const on = !!(m && m.classList.contains('on')); hand.classList.toggle('cwnarrow', on); if(!on) return;
+  const on = !!(m && m.classList.contains('on')); hand.classList.toggle('cwnarrow', on); if(!on){ hand.style.right = ''; return; }
   const C = [...hand.children].filter(x => x.classList && x.classList.contains('card')), n = C.length; if(!n) return;
-  const W = 926 - (n >= 7 ? 250 : 190), mg = Math.min(-7, (W - n * 140) / (2 * n));
-  C.forEach(x => { x.style.margin = `0 ${mg}px`; }); }
+  const th = (n - 1) / 2 * 4 * Math.PI / 180, slack = Math.max(0, 70 * Math.cos(th) + 107 * Math.sin(th) - 70), R = 926 - Math.ceil(slack);
+  const z = (typeof aspZoom === 'function') ? aspZoom() : 1, V = (R - (n >= 7 ? 250 : 190)) / z, mg = n > 1 ? Math.min(-7, ((V - 140) / (n - 1) - 140) / 2) : -7;   /* V = sichtbare Breite: negative Raender lassen die aeusseren Karten um |mg| ueber die Box ragen */
+  hand.style.right = (1280 - R) + 'px'; C.forEach(x => { x.style.margin = `0 ${mg}px`; }); }
 
 /* ---------- Animationen (nur transform/opacity, dezenter Klang) ---------- */
 const owner = id => { const f = findCard(id); return f ? f.h : null; };
