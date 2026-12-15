@@ -152,7 +152,7 @@ function glDescPost(c, s, d, L){
   if(x.nextCritBlk) L.push(cnd(blk >= x.nextCritBlk, `If you have at least <b${x.nextCritBlk < b('nextCritBlk') ? ' class="up"' : ''}>${x.nextCritBlk}</b> Block: it also gains <b>Crit</b>.`));
   if(x.nextPierce) L.push(`Your next ${x.nextPierce > 1 ? `<b class="up">${x.nextPierce}</b> Attacks` : 'Attack'} this turn ${x.nextPierce > 1 ? 'ignore' : 'ignores'} enemy Block.`);
   if(x.healSelf) L.push(`Heal ${v('healSelf')} HP, or <b>${x.healSelf + x.healBlk}</b> if you have Block.`);
-  if(x.adapt) L.push(c.upgraded ? 'Choose one: <b>Offensive</b> – your next 2 Attacks deal <b class="up">+9</b> damage. <b>Defensive</b> – gain <b class="up">26</b> Block.' : 'Choose one: <b>Offensive</b> – your next 2 Attacks deal +6 damage. <b>Defensive</b> – gain 20 Block.');
+  if(x.adapt) L.push(c.upgraded ? 'Choose one: your next 2 Attacks deal <b class="up">+9</b> damage, or gain <b class="up">26</b> Block.' : 'Choose one: your next 2 Attacks deal +6 damage, or gain 20 Block.');
   if(x.endTurn) L.push('<b>End your turn.</b>');
 }
 function glKeywords(c, s, d, add){
