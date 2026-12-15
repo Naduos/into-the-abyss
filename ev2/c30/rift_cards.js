@@ -180,7 +180,7 @@ const RFH = {
       if(x.rfPhase && s.block + (s.heal || 0) >= 0){ (S.pendingFx = S.pendingFx || []).push({kind:'c3raphase', round:S.round + 1, h:rec.id, n:s.rfMend ? rfSc(x.rfPhase, s.rfCF) : x.rfPhase, ...(s.rfMend ? {heal:1} : {})}); }
       if(x.rfBreach && s.rfShelter){ for(const u of living()){ if(u === h || portalOf(u) <= 0 || rec.dead) continue; gainBlock(rec, rfSc(x.rfBreach, s.rfCF || 1), true); rfLose(u); rfFx(u, 4); } }   // Shelter: jeder Portal-Held gibt dem Ziel Block statt Schaden
       else if(x.rfBreach){ const t = K.c3t && !K.c3t.hero && !K.c3t.dead ? K.c3t : null;
-        for(const u of living()){ if(u === h || portalOf(u) <= 0 || !t || t.dead) continue; dealDamage(t, x.rfBreach); rfLose(u); rfFx(u, 4); if(t.hp <= 0) killEnemy(t); else if(!PREVIEW) updateUnit(t); } }
+        for(const u of living()){ if(u === h || portalOf(u) <= 0 || !t || t.dead) continue; { const pa = S.actor; S.actor = u; try { dealDamage(t, x.rfBreach); } finally { S.actor = pa; } } rfLose(u); rfFx(u, 4); if(t.hp <= 0) killEnemy(t); else if(!PREVIEW) updateUnit(t); } }
       if(x.rfHorizon) living().forEach(u => { if(portalOf(u) > 0) applyStatus(u, 'raHorizon', 1); });
       if(x.rfCleanse) living().forEach(rfCleanse1);
       if(x.rfAllEnergy) living().forEach(u => c3Energy(u, x.rfAllEnergy));

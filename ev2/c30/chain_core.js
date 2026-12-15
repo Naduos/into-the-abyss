@@ -131,7 +131,8 @@ function cwOnComplete(e, h, c){
   for(const x of living()) if(x.status.cwBast) gainBlock(x, x.status.cwBast, true);
   if(e.burst > 0){                                                         // Barbed Knot: Abschlussschaden an den vordersten Gegner (kein Angriff: keine Angriffs-Trigger, keine Edelstein-Treffer)
     const en = alive()[0];
-    if(en){ if(!PREVIEW){ try { cwFxThorn(by || h, en); } catch(x){} } const pa = S.actor; dealDamage(en, e.burst); S.actor = pa; if(en.hp <= 0) killEnemy(en); }
+    if(en){ if(!PREVIEW){ try { cwFxThorn(by || h, en); } catch(x){} } const pa = S.actor; S.actor = by || h; try { dealDamage(en, e.burst); } finally { S.actor = pa; }   // Stats: Schaden zaehlt beim Besitzer des Knotens
+    if(en.hp <= 0) killEnemy(en); }
   }
   if(!PREVIEW){ try { cwFxComplete(e, h, c); } catch(x){} }
 }
