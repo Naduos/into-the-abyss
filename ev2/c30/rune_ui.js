@@ -194,7 +194,7 @@ function rbOpenMenu(a, h, c, steps, vi, K){
   let tab = 'hand', hid = null, opt = null;
   const need = steps.length === 1 ? 1 : total;
   const box = document.createElement('div'); box.id = 'rbPick';
-  const labels = {edge:'an Attack', shatter:'an Attack', precision:'an Attack', flurry:'an Attack', radius:'an Attack', echo:'an Attack with cost 1 or more', fortify:'a card that grants Block', mending:'a card that heals', quicken:'a card with cost 1 or more', imp:'a card with an Imprint', rewrite:'a card with an Imprint to rewrite', surge:'a card with Edge, Fortify or Mending', any:'a card', eternal:'a deck Attack', dst:'a card to receive it'};
+  const labels = {shiftsrc:'a card with Imprints in a discard pile', shiftdst:'a fitting card in that hero\'s hand', edge:'an Attack', shatter:'an Attack', precision:'an Attack', flurry:'an Attack', radius:'an Attack', echo:'an Attack with cost 1 or more', fortify:'a card that grants Block', mending:'a card that heals', quicken:'a card with cost 1 or more', imp:'a card with an Imprint', rewrite:'a card with an Imprint to rewrite', surge:'a card with Edge, Fortify or Mending', any:'a card', eternal:'a deck Attack', dst:'a card to receive it'};
   const stepName = i => steps.length === 2 ? (i === 0 ? 'Source: ' : 'Target: ') : '';
   const cur = () => steps[stepOf(sel.length >= total ? total - 1 : sel.length)];
   let gridTop = 0;
@@ -235,7 +235,7 @@ function rbOpenMenu(a, h, c, steps, vi, K){
       else if(!ok && !sel.includes(y)) w.title = 'Does not fit';
       w.onclick = ev => { ev.stopPropagation(); const i = sel.indexOf(y); if(i >= 0){ sel.splice(i, 1); opt = null; try { AUDIO.sfx('click'); } catch(e){} return render(); }
         if(!ok) return; if(sel.length >= total){ if(maxSel === 1 && steps.length === 1){ sel.length = 0; } else return; } const st2 = stepOf(sel.length);
-        const cs = steps[st2]; if(!rbPkOk(cs, y, c, sel[0])) return; sel.push(y); if(K.typeStep) opt = null; try { AUDIO.sfx('click'); } catch(e){} render(); };
+        const cs = steps[st2]; if(!rbPkOk(cs, y, c, sel[0])) return; sel.push(y); if(cs.f === 'shiftsrc'){ const ow = rbOwner(y); if(ow){ hid = ow.id; tab = 'hand'; } } if(K.typeStep) opt = null; try { AUDIO.sfx('click'); } catch(e){} render(); };
       grid.appendChild(w); }
     if(!grid.children.length) grid.innerHTML = `<div class="rp-empty">${pile.length ? 'No fitting cards here.' : 'This pile is empty.'}</div>`;
     grid.dataset.k = hid + tab; grid.scrollTop = gridTop;
@@ -257,6 +257,6 @@ function rbOpenMenu(a, h, c, steps, vi, K){
 { const _pd = playDispatch; playDispatch = function(a){
     try { const h = S.heroes[a.h], c = h && h.hand.find(x => x.id === a.card), d = c && CARDS[c.key];
       if(d && d.rb && a.pick === undefined && !window.__SIM && !PREVIEW){ const K = d.rb.K, s = stats(c), vi = s.ax.rbV | 0, steps = K.pk ? K.pk(vi) : [];
-        if(steps.length){ const any = steps.every(p => p.f === 'dst' || rbCands(p, c).length); if(any){ rbOpenMenu(a, h, c, steps, vi, K); return; } return _pd.call(this, {...a, pick:[]}); } } } catch(e){ console.error(e); }
+        if(steps.length){ const any = steps.every(p => p.f === 'dst' || p.f === 'shiftdst' || rbCands(p, c).length); if(any){ rbOpenMenu(a, h, c, steps, vi, K); return; } return _pd.call(this, {...a, pick:[]}); } } } catch(e){ console.error(e); }
     return _pd.apply(this, arguments); }; }
 if(!SB_LOCKED.includes('runebinder')) { try { rbGlossInit(); } catch(e){} }

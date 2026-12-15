@@ -158,6 +158,7 @@ _js += '\n' + open(_D + 'rune_cards_data.js').read() + '\n' + open(_D + 'rune_ca
 _js += '\n' + open(_D + 'rune_core.js').read() + '\n' + open(_D + 'rune_auto.js').read() + '\n' + open(_D + 'rune_cards.js').read()   # 15.12.: Runebinder Kern (Imprint-Register, Passiv, Verbrauch) und Kartenpool
 _js += '\n' + open(_D + 'rune_gems.js').read() + '\n' + open(_D + 'rune_gifts.js').read()   # 15.12.: Runebinder Spec-Gems Etching/Glyphwork, 2 Gifts
 _js += '\n' + open(_D + 'rune_ui.js').read()   # 15.12.: Runebinder Anzeige (Plaketten, Menue Inscribe, Glossar, Animationen)
+_js += '\n' + open(_D + 'rune_ach.js').read()   # 15.12.: Runebinder-Achievements Runic Overload + Eternal Edge (erst nach Freischaltung registriert)
 _js += '\n' + open(_D + 'anomsnd.js').read()   # 14.12.: Anomaly-Transform: dezenter Klang (Ticken, Aufblitzen, Enthuellung), nur Besitzer
 _js += '\n' + open(_D + 'goldfrom.js').read()   # 13.12.: Gold senden: Absender-Leiste "From" (eigene Helden), kein Zurueckspringen
 _js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knight/Elementar-Mage/Gladiator/Sonstiges): Werte; zuletzt

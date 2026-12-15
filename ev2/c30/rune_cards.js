@@ -12,6 +12,9 @@ function rbPkOk(step, c, self, src){
   if(f === 'any') return true;
   if(f === 'dst') return !!src && c !== src && rbDstTypes(src, step.noEcho).some(t => rbOk(c, t, {manual:true}));
   if(f === 'imp') return rbHas(c);
+  if(f === 'shiftsrc'){ const o = rbFind(c.id), m = rbImpOf(c); if(!o || o.pile !== 'discard' || !m) return false;   // Shift Sigil, Schritt 1: Karte mit Imprints im Ablagestapel, deren Imprint auf eine Handkarte desselben Helden passt
+    return ['amp', 'mod'].some(sl => m[sl] && (o.h.hand || []).some(y => (!self || y.id !== self.id) && rbOk(y, m[sl].t, {manual:true}))); }
+  if(f === 'shiftdst'){ if(!src) return false; const o = rbFind(c.id), so = rbFind(src.id); return !!o && !!so && o.pile === 'hand' && o.h === so.h && c !== src && rbDstTypes(src).some(t => rbOk(c, t, {manual:true})); }   // Schritt 2: passende Handkarte desselben Helden
   if(f === 'surge'){ const m = rbImpOf(c); return !!(m && m.amp && RB_NUM.has(m.amp.t)); }
   if(f === 'rewrite'){ const m = rbImpOf(c); return !!(m && ((m.amp) || (m.mod && m.mod.t !== 'echo'))); }
   if(f === 'eternal') return rbOk(c, 'edge', {manual:true}) && !c.tmp && !rbEternalUsed(c);
@@ -24,7 +27,8 @@ function rbAllCards(){ const L = []; for(const u of heroList()){ if(u.dead) cont
 function rbCands(step, self){ return rbAllCards().filter(o => rbPkOk(step, o.c, self)); }
 function rbAutoPicks(step, self, n, taken, src){
   const L = rbAllCards().filter(o => rbPkOk(step, o.c, self, src)).filter(o => !(taken || []).includes(o.c.id));
-  const t = typeof step.f === 'string' && RBI[step.f] ? step.f : step.f === 'dst' && src ? (rbDstTypes(src, step.noEcho)[0] || 'edge') : 'edge';
+  const t = typeof step.f === 'string' && RBI[step.f] ? step.f : (step.f === 'dst' || step.f === 'shiftdst') && src ? (rbDstTypes(src, step.noEcho)[0] || 'edge') : 'edge';
+  if(step.f === 'shiftsrc'){ const q = c => { const m = rbImpOf(c) || {}; return (m.amp ? m.amp.ch : 0) + (m.mod ? m.mod.ch : 0); }; L.sort((a, b) => q(b.c) - q(a.c) || a.c.id - b.c.id); return L.slice(0, n).map(o => o.c); }
   L.sort((a, b) => a.pile - b.pile || (a.c.tmp ? 1 : 0) - (b.c.tmp ? 1 : 0) || rbScore(b.c, t) - rbScore(a.c, t) || a.c.id - b.c.id);
   return L.slice(0, n).map(o => o.c);
 }
@@ -32,7 +36,7 @@ function rbPicked(x, stepIdx){
   const steps = x.pk, st = steps[stepIdx]; if(!st) return [];
   const n = typeof st.n === 'function' ? st.n(x.vi) : (st.n || 1);
   let off = 0; for(let i = 0; i < stepIdx; i++) off += typeof steps[i].n === 'function' ? steps[i].n(x.vi) : (steps[i].n || 1);
-  const src = st.f === 'dst' ? rbPicked(x, 0)[0] : null;
+  const src = st.f === 'dst' || st.f === 'shiftdst' ? rbPicked(x, 0)[0] : null;
   if(Array.isArray(S.playPick)){
     const out = []; for(const id of S.playPick.slice(off, off + n)){ const o = rbFind(id); if(o && rbPkOk(st, o.c, x.c, src) && !out.includes(o.c)) out.push(o.c); } return out; }
   return rbAutoPicks(st, x.c, n, x.taken, src);
@@ -75,14 +79,13 @@ const RBK = {
       const g = rbGemB(x.c, t) || {ch:0, v:0}; m.amp = null;
       const r = rbGive(c, t, {v:Math.max(RBI[t].v, t === old.t ? old.v : 0), ch:Math.min(RB_MAXCH, RBI[t].ch + (rbU(x.vi) ? 1 : 0)), by:x.h.id, manual:true}); if(!r){ m.amp = old; return; }
       rbAnnounce(x.h, [c], 'Rewrite', RBI[t].col); }},
-  /* Shift Sigil: Imprints der Ablagekarte mit den meisten Aufladungen wandern auf eine passende Handkarte desselben Helden */
-  rb_shiftsigil:{im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), fit:x => rbBestDiscardSource(x.h, {exclude:rbEx(x)}), post:x => {
-      const src = rbBestDiscardSource(x.h, {exclude:rbEx(x)})[0]; if(!src) return; const m = rbImpOf(src), u = rbOwner(src); if(!m || !u) return; const moved = [];
-      let dst = null;
-      for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i) continue;
-        let d2 = dst && rbOk(dst, i.t) ? dst : rbBestHandFor(i.t, x.h, u, [src.id]); if(!d2) continue;
-        const r = rbGive(d2, i.t, {v:i.v, ch:Math.min(RB_MAXCH, i.ch + (rbU(x.vi) && i.t !== 'echo' ? 1 : 0)), by:x.h.id, auto:true}); if(r){ m[sl] = null; dst = d2; if(!moved.includes(d2)) moved.push(d2); } }
-      if(!m.amp && !m.mod) delete S.rbImp[src.id]; rbAnnounce(x.h, moved, 'Shift Sigil', '#b47cff'); }},
+  /* Shift Sigil (manuell, 15.12.): Schritt 1 Quelle = Karte mit Imprints im Ablagestapel des Teams, Schritt 2 Ziel = passende Karte in der Hand desselben Helden. Alle passenden Imprints wandern (U: +1 Aufladung, Echo nicht). */
+  rb_shiftsigil:{pk:vi => [{f:'shiftsrc'}, {f:'shiftdst'}], im:(v, vi) => ({draw:rbF(vi) ? 1 : 0}), need:(h, s) => rbCands({f:'shiftsrc'}, null).length ? '' : 'No fitting card', post:x => {
+      const src = rbPicked(x, 0)[0], dst = rbPicked(x, 1)[0]; if(!src || !dst || src === dst) return; const m = rbImpOf(src); if(!m) return; let moved = false;
+      for(const sl of ['amp', 'mod']){ const i = m[sl]; if(!i || !rbOk(dst, i.t, {manual:true})) continue;
+        const r = rbGive(dst, i.t, {v:i.v, ch:Math.min(RB_MAXCH, i.ch + (rbU(x.vi) && i.t !== 'echo' ? 1 : 0)), by:x.h.id, manual:true}); if(r){ m[sl] = null; moved = true; } }
+      if(!m.amp && !m.mod) delete S.rbImp[src.id];
+      if(moved){ try { const ow = rbOwner(dst); if(!PREVIEW && ow) rbBeam(x.h, [dst]); } catch(e){} rbAnnounce(x.h, [dst], 'Shift Sigil', '#b47cff'); } }},
   rb_honingstrike:{im:v => ({dmg:v[0]}), post:x => { rbGiveBy(x, x.c, 'edge', {auto:true}); }},
   rb_etchedbarrier:{im:v => ({block:v[0]}), sel:x => rbTopBlock('fortify', x.h, {n:1, exclude:rbEx(x)}), give:vi => [{t:'fortify'}]},
   rb_hurriedscript:{post:x => { { const g = rbGemB(x.c, 'quicken') || {ch:0}; rbPrime(x.t, 'quicken', {ch:Math.min(RB_MAXCH, (rbF(x.vi) ? 3 : 2) + g.ch), by:x.h.id}); } drawCards(x.t, 1); }},
