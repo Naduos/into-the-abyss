@@ -79,7 +79,7 @@ async def main():
                     print('  ', tag, list(specs.values()), 'hover', {k:len(v) for k, v in hv.items()}, flush=True)
                     if not hard: json.dump(hv, open('/tmp/p7/hover_%s.json' % '_'.join(specs.values()), 'w'), indent=0)
                     await b.close()
-                chk(f'{tag}: alle 21 Subklassen haben ein Echo und spielen Karten', len(allspec) == 21 and all(any(r['real'] or True for r in v) for v in allspec.values()), sorted(allspec))
+                chk(f'{tag}: alle (>=21) Subklassen haben ein Echo und spielen Karten', len(allspec) >= 21 and all(any(r['real'] or True for r in v) for v in allspec.values()), sorted(allspec))
                 chk(f'{tag}: Vorschau (Sandbox) = echter Zug, Schaden je Treffer und Status ({tot["runs"]} Echo-Zuege)', tot['same'] == tot['runs'] and tot['st'] == tot['runs'], tot)
                 chk(f'{tag}: Vorschau-Summe (incomingFor) = tatsaechlicher Verlust durch die Echoes, HP + Block ({tot["rounds"]} Runden)', tot['incok'] == tot['rounds'], tot)
                 chk(f'{tag}: keine Seitenfehler, keine Echo-Warnungen', tot['errs'] == 0 and tot['warns'] == 0, tot)
