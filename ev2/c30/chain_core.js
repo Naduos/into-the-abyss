@@ -306,4 +306,27 @@ window.cwRetriSync = cwRetriSync;
     return _im.apply(this, arguments); }; }
 /* ---------- Spezifische Karten-Vorschau (Karten in der Hand bekommen die Kantenanzeige) ---------- */
 window.cwEdgesFor = id => sbEdgeList().filter(e => e.state === 'open' || e.state === 'primed').filter(e => e.a === id || e.b === id);
+/* ---------- Historie (soulhist.js): Soulbind, Abschluss, Bruch, Soul Mend ---------- */
+{ const _a = sbAdd; sbAdd = function(a, b, by, src, pct){
+    const e = _a.apply(this, arguments);
+    try { if(window.shOn()){ const hb = S.heroes && S.heroes[by], man = src === 'manual';
+      window.shNote({tag:'cw', head:man ? 'Perfect Soulbind' : 'Soulbind', mid:': ', sep:'; ', item:`${window.shCardAt(a)} and ${window.shCardAt(b)}${man ? ` (+${pct}% Resonance)` : ''}`, who:hb ? histName(hb) : (SH.src || 'Soulbind')}); } } catch(x){}
+    return e; }; }
+{ const _c = cwOnComplete; cwOnComplete = function(e, h, c){
+    try { if(window.shOn()){ const by = S.heroes[e.by];
+      window.shNote({tag:'cw', head:'Soulbind complete', mid:': ', sep:'; ', item:`${window.shCardAt(e.a)} and ${window.shCardAt(e.b)}${e.burst > 0 ? `, burst ${e.burst} damage` : ''}${by && !by.dead ? ', +1 Soul Essence' : ''}`, who:h ? histName(h) : undefined}); } } catch(x){}
+    return _c.apply(this, arguments); }; }
+{ const _b = sbBreakEdge; sbBreakEdge = function(e){
+    const was = e && e.state;
+    const r = _b.apply(this, arguments);
+    try { if(window.shOn() && e && was !== 'broken' && was !== 'done' && e.state === 'broken')
+      window.shNote({tag:'cw', head:'Soulbind broken', mid:': ', sep:'; ', item:`${window.shCardAt(e.a)} and ${window.shCardAt(e.b)}`, who:S.actor ? histName(S.actor) : 'Soulbind'}); } catch(x){}
+    return r; }; }
+{ const _m = cwMendAct; cwMendAct = async function(a){
+    const h = S.heroes[a.h], t = S.heroes[a.target], ok = !!(h && t && cwMendOk(h, t)), hp0 = t ? t.hp : 0, bl0 = t ? t.block : 0;
+    const r = await _m.apply(this, arguments);
+    try { if(ok && window.shOn()){ const hl = t.hp - hp0, bl = (t.block || 0) - bl0;
+      S.history.push({round:S.round || 1, hero:true, who:histName(h), what:'Soul Mend', fx:[{kind:'note', n:1, text:`<span class="hsum">Soul Mend</span> on ${histName(t)}: ${hl > 0 ? '+' + hl + ' HP' : 'no healing'}${bl > 0 ? ', +' + bl + ' Block' : ''}`}]}); } } catch(x){}
+    return r; }; }
+
 }
