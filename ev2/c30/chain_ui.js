@@ -23,7 +23,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 .cwb i{font:800 9px Inter,sans-serif;color:#fff;font-style:normal;position:absolute;right:-6px;bottom:-5px;background:var(--c);color:#10242a;border-radius:6px;padding:0 3px}
 .cwglow{position:absolute;inset:-4px;border-radius:15px;border:3px solid #5ff0e0;pointer-events:none;z-index:3;animation:cwpulse 1.4s ease-in-out infinite}
 @keyframes cwpulse{0%,100%{opacity:.35}50%{opacity:1}}
-.card>.cost{z-index:6}
+.card:has(>.cwglow){isolation:isolate}.card:has(>.cwglow)>.cost{z-index:6}
 .cwpct{position:absolute;right:6px;top:52px;z-index:5;font:800 11px Inter,sans-serif;color:#10242a;background:#5ff0e0;border-radius:8px;padding:1px 6px;box-shadow:0 1px 3px #000;pointer-events:none}
 .card.cwbrk{animation:cwbrk .5s ease-out}
 @keyframes cwbrk{0%{opacity:.4}100%{opacity:1}}
