@@ -31,7 +31,7 @@ const achMine = id => { try { return mine(id); } catch(e){ return true; } };
 const achParty = () => { try { return heroList(); } catch(e){ return []; } };
 const achOwn = () => achParty().filter(h => achMine(h.id));
 const achFalls = () => { try { return Object.values(S.rs.h).reduce((a, o) => a + (o.falls || 0), 0); } catch(e){ return 0; } };
-const achHard = () => (S.difficulty || 'normal') === 'hard';
+const achHard = () => { const d = S.difficulty || 'normal'; return d === 'hard' || d === 'nightmare'; };   // 15.12.: Nightmare zaehlt als Hard
 const achSolo = () => achParty().length === 1;
 /* elk -> Elite-Id (dynamisch aus BIOME_ELITES, auch Teil-Einheiten wie Grimhorn/Rider, Tick/Tock, Briarblade/Thornblade) */
 const achElkMap = (() => { let m = null; return () => { if(m) return m; m = {}; try { for(const k in BIOME_ELITES){ const b = BIOME_ELITES[k]; if(b.elk) m[b.elk] = k; (b.parts || []).forEach(p => { if(p.elk) m[p.elk] = k; }); m[k] = m[k] || k; } } catch(e){} return m; }; })();
@@ -186,7 +186,7 @@ achAdd('general', 'gen_solo', 'Lone Wolf', 'Win a solo run.', {on:['runEnd'], ch
 achAdd('general', 'gen_nofall', 'Nobody Left Behind', 'Win a co-op run without any hero falling.', {on:['runEnd'], check:(e, d) => d.won && achParty().length >= 2 && achFalls() === 0});
 
 /* --- Difficulty (Normal/Hard heissen "oder hoeher") --- */
-achAdd('difficulty', 'diff_normal', 'Initiate', 'Win a run on Normal or higher.', {on:['runEnd'], check:(e, d) => d.won && (S.difficulty === 'normal' || S.difficulty === 'hard')});
+achAdd('difficulty', 'diff_normal', 'Initiate', 'Win a run on Normal or higher.', {on:['runEnd'], check:(e, d) => d.won && (S.difficulty === 'normal' || S.difficulty === 'hard' || S.difficulty === 'nightmare')});
 achAdd('difficulty', 'diff_hard', 'No Mercy', 'Win a run on Hard.', {on:['runEnd'], check:(e, d) => d.won && achHard()});
 achAdd('difficulty', 'diff_hard3', 'Twisted Fate', 'Win a run on Hard with at least 3 modifiers.', {on:['runEnd'], check:(e, d) => d.won && achHard() && (S.diffMods || []).length >= 3});
 achAdd('difficulty', 'diff_everymod', 'Every Twist', 'Win a run with each Hard modifier active at least once.', {list:achListMods, label:achModName, on:['runEnd'], check:(e, d, c) => { if(d.won && achHard()) (S.diffMods || []).forEach(m => c.collect(m)); }});

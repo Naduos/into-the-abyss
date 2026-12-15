@@ -3,7 +3,7 @@
    Punkte: Faktoren stehen in DIFF_MODS[id].f, lbScore/diffScoreMult rechnet sie ein (hier NICHT nochmal anwenden). */
 function dmOn(id){
   try {
-    if(S.difficulty !== 'hard' || !S.runActive || !Array.isArray(S.diffMods) || !S.diffMods.includes(id)) return false;
+    if((S.difficulty !== 'hard' && S.difficulty !== 'nightmare') || !S.runActive || !Array.isArray(S.diffMods) || !S.diffMods.includes(id)) return false;
     if(id === 'loneWolves' && (S.party || []).length < 2) return false;   // Solo: nie aktiv
     return true;
   } catch(e){ return false; }

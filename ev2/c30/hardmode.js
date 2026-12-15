@@ -5,8 +5,8 @@
           1) HARD_MODS: Zusatzstaerke je normalem Gegner (Zug-Zusaetze im Intent), HARD_PASS: 16 eigene gesperrte Passive
           2) Elites/Bosse: Zahlen direkt an den Gimmicks (elites2.js, citadel_*.js, eventfoes2.js, bosses2.js) ueber hardOn()
           3) Intent-Anzeige der Zusaetze, Score-Faktor (S.diffMult) */
-function hardOn(){ try { return S.difficulty === 'hard' && !!S.runActive; } catch(e){ return false; } }
-{ const _ef = easyF; easyF = function(){ const f = _ef.apply(this, arguments); return PREVIEW || !S.runActive || S.difficulty !== 'hard' ? f : f * 1.05; }; }   // +5 % Gegner-HP und -Schaden (wie Easy ueber easyF)
+function hardOn(){ try { return (S.difficulty === 'hard' || S.difficulty === 'nightmare') && !!S.runActive; } catch(e){ return false; } }   // 15.12.: Nightmare = Hard + Zusaetze (nightmare.js)
+{ const _ef = easyF; easyF = function(){ const f = _ef.apply(this, arguments); if(PREVIEW || !S.runActive) return f; if(S.difficulty === 'nightmare') return f * 1.05 * (window.NM_HPCTX ? 1.15 : 1.10 * (window.NM_BRUTAL ? 1.10 : 1)); return S.difficulty !== 'hard' ? f : f * 1.05; }; }   // Nightmare: HP +15 % (nur in makeEnemy, NM_HPCTX), Schaden +10 %   // +5 % Gegner-HP und -Schaden (wie Easy ueber easyF)
 
 /* ---------- 1) Zusaetze je Gegner: [Zugname, {Zusatzfelder}] (Zahlen = Grundwerte, laufen durch die normale Skalierung) ----------
    Standardfelder des Spiels: poison burn weak vulnerable brittle drain(=Drained) hex leech strength block blockAllies healSelf armorUp rust

@@ -168,6 +168,7 @@ _js += '\n' + open(_D + 'chain_core.js').read() + '\n' + open(_D + 'chain_links.
 _js += '\n' + open(_D + 'chain_misc.js').read() + '\n' + open(_D + 'chain_gifts.js').read()   # 15.12.: Chainweaver Status, Glossar, Klassendaten, Buddy, 2 Gifts
 _js += '\n' + open(_D + 'chain_ui.js').read() + '\n' + open(_D + 'chain_resup.js').read() + '\n' + open(_D + 'chain_ach.js').read()   # 15.12.: Chainweaver Anzeige (Kanten-Plaketten, Soul-Mend-Leiste, Auswahlmenue, Animationen)
 _js += '\n' + open(_D + 'passicons.js').read()   # 15.12.: 17 neue Passiv-Symbole (SVG pi_<id>, SPEC_PASSIVE_ICON), nach allen Chainweaver-/Spec-Definitionen
+_js += '\n' + open(_D + 'nm_afx_icons.js').read() + '\n' + open(_D + 'nightmare.js').read() + '\n' + open(_D + 'nightmare_ui.js').read()   # 15.12.: Nightmare (gesperrt, NM_LOCKED): Kern, 16 Affixe, Modifikatoren, Freischaltung, Lobby
 _js += '\nrbInstallStats();'   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
@@ -211,7 +212,7 @@ R('const CAMP_FIRE = () => {', 'const CAMP_FIRE_BASE = () => {')
 R('const SHOPBG = () => {', 'const SHOPBG_BASE = () => {')
 R('base + (e.status.strength || 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)', 'base + (e.status.strength || 0) + (typeof citWindPend === "function" ? citWindPend(e) : 0) + (e.status.eclipse || 0) - (e.status.shaken || 0)')
 # 07.12.: Hard – Morrgan Restless 1 Karte frueher (mind. 3)
-R("const shiftLimit = () => 5 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2));", "const shiftLimit = () => { const v = 5 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2)); return (S.difficulty === 'hard' && S.runActive) ? Math.max(3, v - 1) : v; };")
+R("const shiftLimit = () => 5 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2));", "const shiftLimit = () => { const v = 5 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2)); return ((S.difficulty === 'hard' || S.difficulty === 'nightmare') && S.runActive) ? Math.max(3, v - 1) : v; };")
 R("const removeCost = h => REMOVE_COST + 25 * ((h && h.removals) || 0);", "const removeCost = h => Math.round((REMOVE_COST + 25 * ((h && h.removals) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
 R("const shopRerollCost = p => 50 + 50 * ((p && p.shopRerolls) || 0);", "const shopRerollCost = p => Math.round((50 + 50 * ((p && p.shopRerolls) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
 R("const evGemsBack = (h, c) => { const back = [...(c.gems || [])];", "const evGemsBack = (h, c) => { if(typeof dmOn === 'function' && dmOn('fragileGems')){ try { dmGemsLost(h, c); } catch(e){} return; } const back = [...(c.gems || [])];")   # Hard-Modifier Fragile Gems

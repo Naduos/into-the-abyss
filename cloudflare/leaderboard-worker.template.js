@@ -86,11 +86,11 @@ function lbValidate(b){
   /* Feld fin in den Stats: {w:1} = Ommathra besiegt, {ph:1..4} = im Endkampf gefallen (nur Niederlage nach dem Sanctum) */
   const finph = Number(b.finph), fin = finFight ? {w: 1} : !won && ol.includes(LB_SANCT_ROOM) && isInt(finph, 1, 4) ? {ph: finph} : null;
   const maxRoom = Math.max(used.size ? Math.max(...used) : 1, isInt(b.room, 1, LB_ROOMS_MAX) && b.room <= (used.size ? Math.max(...used) : 0) + 1 ? b.room : 1);
-  /* Gesamtfaktor dm + Modifier-ids: easy/normal immer Basisfaktor; hard: Basis <= dm <= min(LB_DM_MAX, 1.5 * 2^Anzahl(mods)), sonst Basisfaktor */
+  /* Gesamtfaktor dm + Modifier-ids: easy/normal immer Basisfaktor; hard und nightmare: Basis <= dm <= min(LB_DM_MAX, Basis * 2^Anzahl(mods)), sonst Basisfaktor */
   const mods = Array.isArray(b.mods) ? b.mods.slice(0, 30).filter(x => typeof x === 'string' && /^[a-zA-Z0-9_]{1,40}$/.test(x)) : [];
   const base = LB_DIFFS[difficulty].f, dmIn = Number(b.dm);
-  const dm = difficulty === 'hard' && Number.isFinite(dmIn) && dmIn >= base && dmIn <= LB_DM_MAX && dmIn <= base * Math.pow(2, mods.length) + 1e-9 ? Math.round(dmIn * 1000) / 1000 : base;
-  const run = {players, names, classes, difficulty, dm, mods: difficulty === 'hard' ? mods : [], fl, ol, deaths: b.deaths, won};
+  const dm = (difficulty === 'hard' || difficulty === 'nightmare') && Number.isFinite(dmIn) && dmIn >= base && dmIn <= LB_DM_MAX && dmIn <= base * Math.pow(2, mods.length) + 1e-9 ? Math.round(dmIn * 1000) / 1000 : base;
+  const run = {players, names, classes, difficulty, dm, mods: difficulty === 'hard' || difficulty === 'nightmare' ? mods : [], fl, ol, deaths: b.deaths, won};
   return {run, runId, raw: b, fin, fights: fl.length, elites, bosses, events: ol.length, turns, act: lbAct(maxRoom), version: String(b.version || '').replace(/[^A-Za-z0-9._ -]/g, '').slice(0, 20)};
 }
 

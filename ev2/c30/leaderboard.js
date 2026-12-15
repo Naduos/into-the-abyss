@@ -61,7 +61,7 @@ function lbBuild(won){
   const D = rsData(), stats = {own, rt:Math.round((rs.ms || 0) / 1000), rounds:D.rounds || 0, ev:rs.events || 0, sh:rs.shops || 0, ca:rs.camps || 0, kN:rs.kN || 0, kE:rs.kE || 0, kB:rs.kB || 0, bio:(rs.biomes || []).length || 1,
     h:D.heroes.map(({h, v}) => { const o = {dead:h.dead ? 1 : 0}; for(const k of LB_STAT_KEYS) o[k] = Math.max(0, Math.round(v[k] || 0)); o.d = lbPackDeck(h.deck); return o; })};
   const {fl, ol} = lbRooms(rs.fl, rs.ol);
-  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined, mods:S.difficulty === 'hard' && Array.isArray(S.diffMods) ? S.diffMods.slice(0, 30) : undefined, fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0, finph:!won && rs.fin && rs.fin.res === 'lost' ? Math.min(4, Math.max(1, rs.fin.ph | 0)) : undefined,   // Endboss (Paket 11): Phase der Niederlage; der Sieg steht als Typ f in fl
+  const run = {players:party.length, names:names.slice(0, 4), classes, stats, difficulty:S.difficulty || 'normal', dm:S.diffMult || undefined, mods:(S.difficulty === 'hard' || S.difficulty === 'nightmare') && Array.isArray(S.diffMods) ? S.diffMods.slice(0, 30) : undefined, fl, ol, room:Math.max(1, Math.min(LB_ROOMS_MAX, S.room | 0)), deaths, won:won ? 1 : 0, finph:!won && rs.fin && rs.fin.res === 'lost' ? Math.min(4, Math.max(1, rs.fin.ph | 0)) : undefined,   // Endboss (Paket 11): Phase der Niederlage; der Sieg steht als Typ f in fl
     version:(window.GAME_VER && window.GAME_VER.label) || 'dev', run_id:rid};
   run.score = lbScore(run);   // nur zur Anzeige, der Server rechnet selbst
   return {run, needName};
@@ -76,7 +76,7 @@ async function lbPost(run){
 }
 function lbUploadQueue(){ if(LB.qBusy) return LB.upP; return LB.upP = lbUploadRun(); }   // Promise merken, damit das Leaderboard auf das Senden warten kann
 async function lbUploadRun(){
-  if(LB.qBusy || !LB_URL || LB.mock) return;
+  if(LB.qBusy || !LB_URL || LB.mock || (typeof nmTestMode === 'function' && nmTestMode() && !window.NM_LB_SEND)) return;   // 15.12.: Test-Schalter Nightmare sendet nichts (NM_LB_SEND=true erlaubt es)
   LB.qBusy = true;
   try {
     for(const e of LB.queue.slice()){
@@ -177,7 +177,7 @@ function lbMockDetail(row){
 const lbSleep = ms => new Promise(r => setTimeout(r, ms));
 async function lbFetchTop(){   // Filter: LB.diff '' = alle Schwierigkeiten (je Stufe holen, mischen, nach Punkten sortieren, Rang neu), sonst nur diese
   if(LB.diff) return lbFetchTop1(LB.diff);
-  const ks = Object.keys(LB_DIFFS).filter(k => LB_DIFFS[k].on), all = await Promise.all(ks.map(k => lbFetchTop1(k)));
+  const ks = Object.keys(LB_DIFFS).filter(k => LB_DIFFS[k].on && !LB_DIFFS[k].hide), all = await Promise.all(ks.map(k => lbFetchTop1(k)));
   return [].concat(...all).sort((a, b) => b.score - a.score || String(a.date).localeCompare(String(b.date))).slice(0, 50).map((x, i) => Object.assign({}, x, {rank:i + 1}));
 }
 async function lbFetchTop1(diff){   // frisch, ohne Cache (no-store + Zeitstempel), Abbruch nach 8 s
@@ -358,7 +358,7 @@ function lbOpen(opt){   // opt.won: vom Finish-Run-Bildschirm (wartet auf das Se
   } catch(e){} }
   else lbPickView();   // Hauptmenue/Run-Statistik: eigener letzter Run, sonst letzte Auswahl, sonst aktuelle Schwierigkeit
   const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = 'lbWin';
-  const dis = Object.entries(LB_DIFFS).map(([k, d]) => `<button class="lb-df-b b-no${k === LB.diff ? ' on' : ''}" ${d.on ? '' : 'disabled title="Coming soon"'} data-d="${k}"><i class="dico dico-s">${diffIcon(k)}</i>${d.name}</button>`).join('');
+  const dis = Object.entries(LB_DIFFS).filter(([k, d]) => !d.hide).map(([k, d]) => `<button class="lb-df-b b-no${k === LB.diff ? ' on' : ''}" ${d.on ? '' : 'disabled title="Coming soon"'} data-d="${k}"><i class="dico dico-s">${diffIcon(k)}</i>${d.name}</button>`).join('');
   w.innerHTML = `<div class="lb-box"><div class="lb-top"><h1>${LB_TROPHY}<span>Leaderboard</span></h1><div class="lb-prof" hidden title="Your profile name"></div><button class="lb-x b-no" id="lbX" title="Close (Esc)">&times;</button></div>
     <div class="lb-nav"><div class="lb-tabs">${[1, 2, 3, 4].map(n => `<button class="lb-tab b-no" data-p="${n}">${n} ${n > 1 ? 'Heroes' : 'Hero'}</button>`).join('')}</div><div class="lb-diffs">${dis}</div></div>
     <div class="lb-body"></div><div class="lb-foot"><div class="lb-foot-t"></div><button class="lb-close b-no" id="lbClose">Close</button></div></div>`;

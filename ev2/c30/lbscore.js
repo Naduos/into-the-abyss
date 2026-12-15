@@ -2,7 +2,8 @@
    Diese Datei wird vom Spiel (ev2/c30.py) und per tools/lb_sync.py in cloudflare/leaderboard-worker.js eingebettet. Keine Abhaengigkeiten.
    Eingabe: run = {fl:[[raum, 'n'|'e'|'b', zuege], ...] gewonnene Kaempfe, ol:[raum, ...] Raeume ohne Kampf, deaths, won, difficulty}
    Raeume 1..40, 4 Akte (Biome) a 10 Raeume, Boss in Raum 10/20/30/40. Alle Zahlen ganzzahlig gerundet. */
-const LB_DIFFS = {easy:{name:'Easy', f:0.6, on:true}, normal:{name:'Normal', f:1, on:true}, hard:{name:'Hard', f:1.5, on:true}};   // Faktor je Stufe (Modifikatoren spaeter hier)
+const LB_DIFFS = {easy:{name:'Easy', f:0.6, on:true}, normal:{name:'Normal', f:1, on:true}, hard:{name:'Hard', f:1.5, on:true},
+  nightmare:{name:'Nightmare', f:1.7, on:true, get hide(){ return typeof nmVisible === 'function' ? !nmVisible() : false; }}};   // 15.12.: Nightmare (Filterknopf nur sichtbar, wenn Nightmare sichtbar ist: nmVisible, ev2/c30/nightmare.js)   // Faktor je Stufe (Modifikatoren spaeter hier)
 const LB_DM_MAX = 20;   // Obergrenze des Gesamtfaktors (Hard-Modifier/kuenftige Affixe); Worker prueft zusaetzlich dm <= 1.5 * 2^Modifier
 const LB_ROOMS_PER_ACT = 10, LB_ROOMS_MAX = 40, LB_TURNS_CAP = 60;
 const LB_FIGHT_BASE = [100, 150, 210, 280];      // Basispunkte eines normalen Kampfes im Akt 1..4 (Raum 1 des Akts)

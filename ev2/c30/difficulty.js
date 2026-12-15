@@ -16,8 +16,8 @@ function diffIcon(k){
 window.DIFF_ICON = DIFF_ICON; window.diffIcon = diffIcon;
 
 const DIFF_KEY = 'abyssDiff';
-const DIFFS = {easy:{name:'Easy', f:0.6}, normal:{name:'Normal', f:1.0}, hard:{name:'Hard', f:1.5}};
-const DIFF_TIP = {easy:'Less enemy HP and damage, stronger rests and a free reroll.', normal:'The intended experience.', hard:'An extra challenge: slightly more enemy HP and damage, tougher movesets.'};
+const DIFFS = {easy:{name:'Easy', f:0.6}, normal:{name:'Normal', f:1.0}, hard:{name:'Hard', f:1.5}, nightmare:{name:'Nightmare', f:1.7}};   // 15.12.: nightmare nur im Register (Replay/Speicherstand); sichtbar nur ueber nightmare.js (nmVisible)
+const DIFF_TIP = {easy:'Less enemy HP and damage, stronger rests and a free reroll.', normal:'The intended experience.', hard:'An extra challenge: slightly more enemy HP and damage, tougher movesets.', nightmare:'The Abyss fights back: 15% more enemy HP, 10% more damage on top of Hard, and enemies can carry Affixes. Elites and bosses always do.'};
 const diffTipHtml = k => `<div class="dtip"><b><i class="dico dico-t">${diffIcon(k)}</i>${DIFFS[k].name}</b>${DIFF_TIP[k]}<div class="dtip-f">Score ×${DIFFS[k].f.toFixed(2)}</div></div>`;
 const DIFF_ORDER = ['easy', 'normal', 'hard'];
 /* Hard-Modifier: Register id -> {name, f, desc, icon, solo}. hardmods.js (Wirkungen) traegt eigene Eintraege ein und ueberschreibt
@@ -144,19 +144,20 @@ function diffModIcon(k){
 window.DIFF_MOD_ICON = DIFF_MOD_ICON; window.diffModIcon = diffModIcon;
 
 const DIFF_MODS_KEY = 'abyssDiffMods';
-const diffModList = () => DIFF_MOD_ORDER.filter(id => DIFF_MODS[id]).concat(Object.keys(DIFF_MODS).filter(id => !DIFF_MOD_ORDER.includes(id)));
+const diffIsNm = () => { try { return diffCur(HSEL.ctx || {mode:'host'}) === 'nightmare'; } catch(e){ return false; } };
+const diffModList = () => DIFF_MOD_ORDER.filter(id => DIFF_MODS[id]).concat(Object.keys(DIFF_MODS).filter(id => !DIFF_MOD_ORDER.includes(id) && (!DIFF_MODS[id].nm || diffIsNm())));
 /* solo:false = braucht mindestens 2 Helden im Team (Nutzer 07.12.: Lone Wolves ist kein Koop-Modifier, sondern wirkt zwischen den Helden) */
 const diffTeamN = ctx => { try { const t = (ctx && ctx.team) || (HSEL.ctx && HSEL.ctx.team) || {}; return teamKeys().filter(id => t[id]).length; } catch(e){ return 0; } };
-const diffModOk = (ctx, id) => !!DIFF_MODS[id] && !(DIFF_MODS[id].solo === false && diffTeamN(ctx) < 2);
+const diffModOk = (ctx, id) => !!DIFF_MODS[id] && !(DIFF_MODS[id].nm && diffCur(ctx) !== 'nightmare') && !(DIFF_MODS[id].solo === false && diffTeamN(ctx) < 2);
 /* wirksame Modifier: Gast = Auswahl des Hosts, sonst eigene; im Solo ohne Koop-Modifier */
 function diffModsEff(ctx){
   const src = ctx && ctx.mode === 'guest' ? ((NET.lobby && NET.lobby.mods) || []) : (HSEL.mods || []);
-  return src.filter(id => diffModOk(ctx, id));
+  return src.filter(id => diffModOk(ctx, id));   // Nightmare-only-Modifikatoren fallen ausserhalb von Nightmare weg (diffModOk)
 }
 /* Gesamtfaktor = Basis der Stufe x Produkt der Faktoren aller aktiven Modifier (nur bei Hard). Fuer lbScore nutzbar. */
 function diffScoreMult(k, mods){
   const d = DIFFS[k] || DIFFS.normal; let m = d.f;
-  if(k === 'hard') (mods || (HSEL.ctx ? diffModsEff(HSEL.ctx) : HSEL.mods) || []).forEach(id => { const q = DIFF_MODS[id]; if(q && q.f) m *= q.f; });
+  if(k === 'hard' || k === 'nightmare') (mods || (HSEL.ctx ? diffModsEff(HSEL.ctx) : HSEL.mods) || []).forEach(id => { const q = DIFF_MODS[id]; if(q && q.f && !(q.nm && k !== 'nightmare')) m *= q.f; });
   return Math.round(m * 100) / 100;
 }
 window.diffScoreMult = diffScoreMult; window.DIFF_MODS = DIFF_MODS; window.diffModsEff = diffModsEff;
@@ -167,14 +168,15 @@ try { const v = localStorage.getItem(DIFF_KEY); HSEL.diff = DIFFS[v] ? v : 'norm
 try { const v = JSON.parse(localStorage.getItem(DIFF_MODS_KEY) || '[]'); HSEL.mods = Array.isArray(v) ? v.filter(x => typeof x === 'string') : []; } catch(e){ HSEL.mods = HSEL.mods || []; }
 function diffCur(ctx){                                   // Gast: Wert vom Host, sonst eigener Zustand
   if(ctx && ctx.mode === 'guest'){ const d = NET.lobby && NET.lobby.diff; return DIFFS[d] ? d : 'normal'; }
-  return DIFFS[HSEL.diff] ? HSEL.diff : 'normal';
+  const d = DIFFS[HSEL.diff] ? HSEL.diff : 'normal';
+  return d === 'nightmare' && window.nmBlock && window.nmBlock(ctx) ? 'hard' : d;   // 15.12.: Nightmare gesperrt/unsichtbar/Lobby -> Hard (nmBlock in nightmare_ui.js)
 }
 function diffSync(){
   if(HSEL.ctx && HSEL.ctx.mode === 'host'){ try { sendLobby(); } catch(e){} }
   drawDiff();
 }
 function diffSet(k){
-  if(!DIFFS[k]) return;
+  if(!DIFFS[k] || (k === 'nightmare' && window.nmBlock && window.nmBlock(HSEL.ctx))) return;
   HSEL.diff = k; try { localStorage.setItem(DIFF_KEY, k); } catch(e){}
   diffSync();
 }
@@ -188,8 +190,8 @@ function diffModToggle(id){
    (mehr Risse, Blut rinnt, Pentagramm hinter dem Titel, Glut), d ab x2.50 (Tempel bricht ein: zersplitterte Saeulen, Blutlachen,
    gluehende Risse mit Hoellenlicht, brennendes Pentagramm, schwarz-rote Fackeln, Rauch/Funkenregen, Dornen-/Knochenrahmen).
    d traegt zusaetzlich t-c (baut auf c auf). Ebenen liegen immer im Fenster, die Stufe blendet sie per CSS ein/aus. */
-const diffTier = (m, n) => !n ? 'a' : m >= 2.5 ? 'd' : m >= 2.0 ? 'c' : 'b';
-const diffTierCls = on => { const t = diffTier(diffScoreMult('hard', on), on.length); return t === 'd' ? ['t-c', 't-d'] : ['t-' + t]; };
+const diffTier = (m, n) => !n ? 'a' : m >= 3.5 ? 'f' : m >= 3.0 ? 'e' : m >= 2.5 ? 'd' : m >= 2.0 ? 'c' : 'b';   // 15.12.: e ab x3.00, f ab x3.50 (nur Nightmare erreicht sie)
+const diffTierCls = on => { const t = diffTier(diffScoreMult(diffIsNm() ? 'nightmare' : 'hard', on), on.length); return t === 'f' ? ['t-c', 't-d', 't-e', 't-f'] : t === 'e' ? ['t-c', 't-d', 't-e'] : t === 'd' ? ['t-c', 't-d'] : ['t-' + t]; };
 const _dfxCrk = (cls, d, vb) => `<svg class="fx-crk ${cls}" viewBox="${vb}" preserveAspectRatio="none">${d.map(x =>
   `<path d="${x}" pathLength="1" class="k"/><path d="${x}" pathLength="1" class="h"/>`).join('')}</svg>`;
 const _dfxBl = 'M2 5Q8 1 15 4Q22 1 30 3Q38 2 38 6Q37 10 31 10L30 17Q29 21 27 17L26 11Q20 12 16 11L15 24Q14 28 12 24L11 11Q3 11 2 5Z';
@@ -254,14 +256,14 @@ function diffModTile(ctx, id, on, guest){
       <span class="dmt-txt"><span class="dmt-name">${DIFF_MOD_NAME[id] || q.name}</span><span class="dmt-desc">${q.desc || ''}</span></span>
       <span class="dmt-f">×${modFac(q.f || 1)}</span>${ok ? '' : '<span class="dmt-tag">2+ heroes</span>'}</div>`;
 }
-const diffModFacHtml = (ctx, on) => `Total score <b>×${diffFac('hard', on)}</b><span>${on.length ? on.length + ' active' : 'none active'}${ctx && ctx.mode === 'guest' ? ', chosen by the host' : ''}</span>`;
+const diffModFacHtml = (ctx, on) => `Total score <b>×${diffFac(diffCur(ctx), on)}</b><span>${on.length ? on.length + ' active' : 'none active'}${ctx && ctx.mode === 'guest' ? ', chosen by the host' : ''}</span>`;
 const diffModLay = ctx => diffModList().map(id => id + (diffModOk(ctx, id) ? '' : '!')).join(',') + '|' + (ctx && ctx.mode === 'guest');
 function diffModsHtml(ctx){
   const on = diffModsEff(ctx), guest = ctx && ctx.mode === 'guest';
   const tiles = diffModList().map(id => diffModTile(ctx, id, on, guest)).join('');
   return `<div class="dmod-box ${diffTierCls(on).join(' ')}"><i class="dmod-pil l"></i><i class="dmod-pil r"></i>${DMOD_FX.replace('<div class="fx-emb">', DMOD_PENT + '<div class="fx-emb">')}
     <div class="dmod-head"><i class="dmod-torch"><b></b></i>
-      <div><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}<b class="dmod-eye l"></b><b class="dmod-eye r"></b></i>Hard Modifiers</div>
+      <div><div class="dmod-title"><i class="dico dico-m">${diffIcon('hard')}<b class="dmod-eye l"></b><b class="dmod-eye r"></b></i>${diffCur(ctx) === 'nightmare' ? 'Nightmare' : 'Hard'} Modifiers</div>
       <div class="dmod-fac">${diffModFacHtml(ctx, on)}</div></div>
       <i class="dmod-torch r"><b></b></i></div>
     <div class="dmod-runes"><i></i><b></b><i></i></div>
@@ -276,7 +278,7 @@ function diffModsPatch(o, ctx){
   o.querySelectorAll('.dmt').forEach(t => { const act = diffModOk(ctx, t.dataset.dmod) && on.includes(t.dataset.dmod);
     t.classList.toggle('on', act); t.setAttribute('aria-pressed', act); });
   const f = box.querySelector('.dmod-fac'); if(f) f.innerHTML = diffModFacHtml(ctx, on);
-  const tr = diffTierCls(on), all = ['t-a', 't-b', 't-c', 't-d'];
+  const tr = diffTierCls(on), all = ['t-a', 't-b', 't-c', 't-d', 't-e', 't-f'];
   all.forEach(c => { if(!tr.includes(c)) box.classList.remove(c); }); tr.forEach(c => box.classList.add(c));
 }
 /* Platz: passt das Raster nicht, erst kompakter (cmp), dann noch kompakter (cmp2), sonst Scrollen nur im Kachelbereich */
@@ -295,17 +297,18 @@ function drawDiff(){
   const cov = bar.querySelector('.hs-cov'); if(cov) cov.remove();
   const cur = diffCur(ctx), canSet = ctx.mode !== 'guest', mods = diffModsEff(ctx);
   let box = bar.querySelector('.hs-diff');
-  const sig = [cur, canSet, ctx.mode, mods.join(',')].join('|');
+  const nmLk = window.nmBlock ? window.nmBlock(ctx) : '', order = DIFF_ORDER.filter(k => k !== 'nightmare' || (window.nmVisible && window.nmVisible()));
+  const sig = [cur, canSet, ctx.mode, mods.join(','), nmLk, order.length].join('|');
   if(!box){ box = document.createElement('div'); box.className = 'hs-diff'; bar.insertBefore(box, bar.firstChild); }
   if(box._sig !== sig){
     box._sig = sig;
-    box.innerHTML = `<div class="dseg" role="group" aria-label="Difficulty">${DIFF_ORDER.map(k =>
-      `<button class="dbtn b-no d-${k} ${k === cur ? 'on' : ''}" data-dsel="${k}" data-tip="${DIFFS[k].name}: ${DIFF_TIP[k]}" data-tiph="${encodeURIComponent(diffTipHtml(k))}" ${canSet ? '' : 'aria-disabled="true"'}><i class="dico">${diffIcon(k)}</i>${DIFFS[k].name}</button>`).join('')}</div>
-      <button class="dmodbtn b-no${mods.length ? ' has' : ''}" data-dact="mods" ${cur === 'hard' ? '' : 'tabindex="-1" aria-hidden="true" style="visibility:hidden"'}><i class="dico dico-s">${diffIcon('hard')}</i>Modifiers (${mods.length})</button>
+    box.innerHTML = `<div class="dseg" role="group" aria-label="Difficulty">${order.map(k => { const L = k === 'nightmare' && nmLk, tip = L ? `<div class="dtip"><b><i class="dico dico-t">${diffIcon(k)}</i>Nightmare</b>${nmLk}</div>` : diffTipHtml(k);
+      return `<button class="dbtn b-no d-${k} ${k === cur ? 'on' : ''}${L ? ' nm-lock' : ''}" data-dsel="${k}" data-tip="${DIFFS[k].name}${L ? '' : ': ' + DIFF_TIP[k]}" data-tiph="${encodeURIComponent(tip)}" ${canSet && !L ? '' : 'aria-disabled="true"'}><i class="dico">${diffIcon(k)}</i>${DIFFS[k].name}</button>`; }).join('')}</div>
+      <button class="dmodbtn b-no${mods.length ? ' has' : ''}" data-dact="mods" ${cur === 'hard' || cur === 'nightmare' ? '' : 'tabindex="-1" aria-hidden="true" style="visibility:hidden"'}><i class="dico dico-s">${diffIcon(cur === 'nightmare' ? 'nightmare' : 'hard')}</i>Modifiers (${mods.length})</button>
       <div class="dfac d-${cur}">×${diffFac(cur, mods)} score${canSet ? '' : ' (set by host)'}</div>`;
   }
   const o = el.querySelector('.dmod');
-  if(o && cur !== 'hard') o.remove();
+  if(o && cur !== 'hard' && cur !== 'nightmare') o.remove();
   else if(o && o._sig !== sig){ o._sig = sig; diffModsPatch(o, ctx); }
 }
 if(!window._diffClick){
@@ -327,15 +330,15 @@ if(!window._diffClick){
   let _rz = 0; window.addEventListener('resize', () => { clearTimeout(_rz); _rz = setTimeout(() => { const o = document.querySelector('#heroSelect .dmod'); if(o) diffModsFit(o); }, 120); });
 }
 { const _d = drawHeroSelect; drawHeroSelect = function(){ const r = _d.apply(this, arguments); try { drawDiff(); } catch(e){ console.warn('diff', e); } return r; }; }
-{ const _ld = lobbyData; lobbyData = function(){ const d = _ld.apply(this, arguments); d.diff = DIFFS[HSEL.diff] ? HSEL.diff : 'normal'; d.mods = d.diff === 'hard' ? diffModsEff(HSEL.ctx || {mode:'host'}) : []; return d; }; }
+{ const _ld = lobbyData; lobbyData = function(){ const d = _ld.apply(this, arguments); d.diff = diffCur({mode:'host'}); d.mods = (d.diff === 'hard' || d.diff === 'nightmare') ? diffModsEff(HSEL.ctx || {mode:'host'}) : []; return d; }; }
 { const _la = logAct; logAct = function(a){
   if(a && a.t === 'start'){
-    if(!a.difficulty) a.difficulty = DIFFS[HSEL.diff] ? HSEL.diff : 'normal';
-    if(!a.diffMods) a.diffMods = a.difficulty === 'hard' ? diffModsEff(HSEL.ctx || {mode: a.mode === 'solo' ? 'solo' : 'host'}) : [];
+    if(!a.difficulty || (a.difficulty === 'nightmare' && window.nmBlock && window.nmBlock({mode:a.mode === 'solo' ? 'solo' : 'host'}))) a.difficulty = a.difficulty === 'nightmare' ? 'hard' : diffCur({mode:'host'});
+    if(!a.diffMods) a.diffMods = (a.difficulty === 'hard' || a.difficulty === 'nightmare') ? diffModsEff(HSEL.ctx || {mode: a.mode === 'solo' ? 'solo' : 'host'}) : [];
   }
   return _la.apply(this, arguments); }; }
 { const _sr = startRun; startRun = function(a){
   const k = DIFFS[a && a.difficulty] ? a.difficulty : 'normal';
-  const m = k === 'hard' && a && Array.isArray(a.diffMods) ? a.diffMods.filter(id => DIFF_MODS[id]) : [];
+  const m = (k === 'hard' || k === 'nightmare') && a && Array.isArray(a.diffMods) ? a.diffMods.filter(id => DIFF_MODS[id] && (k === 'nightmare' || !DIFF_MODS[id].nm)) : [];
   S.difficulty = k; S.diffMods = m.slice();
   const r = _sr.apply(this, arguments); S.difficulty = k; S.diffMods = m.slice(); return r; }; }
