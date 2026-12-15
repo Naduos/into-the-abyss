@@ -18,6 +18,9 @@ function botStep(specIdx){
     return {t:'fready', h:S.party[0]};
   }
   if(ph === 'deeper') return {t:'deeper', h:S.party[0], go:true};      // nach dem Biom-Boss: weiter
+  if(ph === 'finsanctum' && S.fin){                                    // Sanctum of the Last Hope (vor dem Endboss): alle Helden bereit melden (kein Upgrade/Shop, Bot bleibt einfach)
+    const nr = S.party.find(id => S.heroes[id] && !(S.fin.ready || {})[S.roles[id]]); if(nr) return {t:'finready', h:nr};
+  }
   if(ph === 'hero'){
     for(const h of heroList()){
       if(h.dead || h.turnDone) continue;
