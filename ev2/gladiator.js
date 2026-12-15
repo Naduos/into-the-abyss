@@ -33,7 +33,7 @@ krAdd({
   gperfectdef:   {name:'Perfect Defense',     rarity:'rare', cost:2, type:'block', block:25, selfOnly:true, kx:{nextDmg:10, nextNeedBlock:1, endTurn:1}, up:{block:7, kx:{nextDmg:4}}, upText:'32 Block, +14', artFrom:'perfectform'},
   gendurance:    {name:"Gladiator's Endurance", rarity:'rare', cost:2, type:'buff', buff:{key:'glEndure', n:3}, buffText:'Whenever you take damage while you have Block, gain 3 Block at the start of your next turn.', up:{buffN:2}, upText:'5 Block'},
   gcrushcounter: {name:'Crushing Counter',    rarity:'rare', cost:3, type:'attack', dmg:15, kx:{blockAddPct:50}, up:{dmg:5, kx:{blockAddPct:25}}, upText:'20, 75%', artFrom:'crush'},
-  gadapt:        {name:'Battle Adaptation',   rarity:'rare', cost:2, type:'skill', kx:{adapt:1}, up:{kx:{adapt:1}}, upText:'+9 or 26 Block', artFrom:'netandtrident'},
+  gadapt:        {name:'Battle Adaptation',   rarity:'rare', cost:2, type:'skill', kx:{adapt:1, adaptDmg:6, adaptBlk:20}, up:{kx:{adapt:1, adaptDmg:3, adaptBlk:6}}, upText:'+9 or 26 Block', artFrom:'netandtrident'},
   gshieldexpl:   {name:'Shield Explosion',    rarity:'rare', cost:3, type:'attack', kx:{blockDmgPct:125, eatBlock:1}, up:{kx:{blockDmgPct:25}}, upText:'150%'},
   // Epic
   gcolosseum:    {name:'Colosseum Champion',  rarity:'epic', cost:3, type:'buff', buff:{key:'colChamp', n:1}, buffText:'Whenever you kill an enemy: gain 10 Block, your next Attack deals +10 damage.', buffTextUp:'Whenever you kill an enemy: gain <b class="up">15</b> Block, your next Attack deals <b class="up">+15</b> damage.', up:{buffN:1}, upText:'15 Block, +15', artFrom:'emperorfavor'},
@@ -90,7 +90,7 @@ async function glPost(h, c, s, d, K){
   const L = last();
   if(x.nextDmg && L){ if(x.nextKillDraw) L.killDraw = x.nextKillDraw; if(x.nextKillGold) L.killGold = x.nextKillGold; if(x.nextHitDraw) L.hitDraw = x.nextHitDraw; if(x.nextNeedBlock) L.needBlock = true; if(x.nextCritBlk && h.block >= x.nextCritBlk) L.crit = true; krSyncNext(h); }
   if(x.nextPierce) krNext(h, {pierce:true, uses:x.nextPierce, turn:true});
-  if(x.adapt){ const up = c.upgraded; if(K.opt === 'gDef') gainBlock(h, up ? 26 : 20, true); else krNext(h, {dmg:up ? 9 : 6, uses:2}); }
+  if(x.adapt){ if(K.opt === 'gDef') gainBlock(h, x.adaptBlk, true); else krNext(h, {dmg:x.adaptDmg, uses:2}); }
   if(K.killDrawObjs && K.killed) for(const n of K.killDrawObjs) if(!n.kdUsed){ n.kdUsed = true; if(n.killDraw) drawCards(h, n.killDraw); if(n.killGold){ h.gold += n.killGold; if(!PREVIEW) floatText(h, `+${n.killGold} Gold`, 'heal-f'); } }
   if(K.hitDraw && K.dealt > 0) drawCards(h, K.hitDraw);
   if(h.status.kingArena && K.atk && K.dealt > 0) gainBlock(h, (h.status.kingArena >= 2 ? 5 : 3) * bcp(h, 'kingArena'));
@@ -152,7 +152,7 @@ function glDescPost(c, s, d, L){
   if(x.nextCritBlk) L.push(cnd(blk >= x.nextCritBlk, `If you have at least <b${x.nextCritBlk < b('nextCritBlk') ? ' class="up"' : ''}>${x.nextCritBlk}</b> Block: it also gains <b>Crit</b>.`));
   if(x.nextPierce) L.push(`Your next ${x.nextPierce > 1 ? `<b class="up">${x.nextPierce}</b> Attacks` : 'Attack'} this turn ${x.nextPierce > 1 ? 'ignore' : 'ignores'} enemy Block.`);
   if(x.healSelf) L.push(`Heal ${v('healSelf')} HP, or <b>${x.healSelf + x.healBlk}</b> if you have Block.`);
-  if(x.adapt) L.push(c.upgraded ? 'Choose one: your next 2 Attacks deal <b class="up">+9</b> damage, or gain <b class="up">26</b> Block.' : 'Choose one: your next 2 Attacks deal +6 damage, or gain 20 Block.');
+  if(x.adapt) L.push(`Choose one: your next 2 Attacks deal +${v('adaptDmg')} damage, or gain ${v('adaptBlk')} Block.`);
   if(x.endTurn) L.push('<b>End your turn.</b>');
 }
 function glKeywords(c, s, d, add){
@@ -168,3 +168,6 @@ function glCounterhitFx(h, e){
   AX.streak(h, e, '', {h:5, dur:300, c:'#8ac8ff', delay:120});
   AX.flash(e, '#8ac8ff', {delay:260, b:1.3}); AX.knock(e, 8, {delay:260});
 }
+
+/* Battle Adaptation: Gem-Werte (Damage -> Schadensbonus, Protection -> Block) */
+GEM_FLEX.dmg.fields.push('adaptDmg'); GEM_FLEX.blk.fields.push('adaptBlk');

@@ -82,7 +82,7 @@ sgAdd({
   sgmiccheck:   {name:'Mic Check', rarity:'common', basic:true, cost:1, type:'attack', dmg:5, up:{dmg:3}, upText:'8 damage'},
   sghook:       {name:'Hook', rarity:'common', basic:true, cost:1, type:'skill', choose:true, allyTarget:true, ax:{sgChoose:1, sgHPower:1, sgDWeak:1}, up:{ax:{sgHPower:1, sgDWeak:1}}, upText:'2 Power / 2 Weak',
     txt:(s, x, b) => sgChooseTxt(`the hero gains ${SGV(x.sgHPower, b('sgHPower'))} Power.`, `apply ${SGV(x.sgDWeak, b('sgDWeak'))} Weak.`)},
-  sgduck:       {name:'Duck', rarity:'common', basic:true, cost:1, type:'block', selfOnly:true, block:5, up:{block:3}, upText:'8 Block'},
+  sgduck:       {name:'Duck', rarity:'common', basic:true, cost:1, type:'block', allyTarget:true, block:5, up:{block:3}, upText:'8 Block'},
   sgopeningbars:{name:'Opening Bars', rarity:'common', cost:1, type:'skill', choose:true, allyTarget:true, ax:{sgChoose:1, sgHGuard:2, sgDVuln:2}, up:{ax:{sgHGuard:1, sgDVuln:1}}, upText:'3 Guard / 3 Vulnerable',
     txt:(s, x, b) => sgChooseTxt(`the hero gains ${SGV(x.sgHGuard, b('sgHGuard'))} Guard.`, `apply ${SGV(x.sgDVuln, b('sgDVuln'))} Vulnerable.`)},
   sgpunchline:  {name:'Punchline', rarity:'common', cost:1, type:'attack', dmg:4, ax:{sgPerDebuff:2}, up:{dmg:2, ax:{sgPerDebuff:1}}, upText:'6 damage, +3', txt:(s, x, b) => [`+${SGV(x.sgPerDebuff, b('sgPerDebuff'))} damage for each different debuff on the target.`]},
