@@ -104,7 +104,7 @@ function cbuTile(id, big){
   const u = CARD_BACK_UNLOCK[id], req = cbuReq(id).map(achDef);
   tx.innerHTML = `<b>${achEsc(cbuName(id))}</b>` + (own
     ? `<span class="cbu-sub">${id === 'abyss' ? 'Always available.' : (u && u.pct ? 'Unlocked at ' + u.pct + '%.' : u && req.length ? achEsc(req.length === 1 ? 'Unlocked by ' + req[0].name : 'Unlocked') : 'Unlocked')}</span>`
-    : `<span class="cbu-sub">${achEsc(cbuHint(id))}</span><em class="cbu-go">${u && u.pct ? 'Show progress ›' : req.length ? 'Show achievement ›' : ''}</em>`);
+    : `<span class="cbu-sub">${achEsc(cbuHint(id))}</span><em class="cbu-go">${u && u.pct ? 'Show progress ›' : req.length === 1 && !(req[0].hidden && !achGot(req[0].id)) ? achEsc(req[0].name) + ' ›' : req.length ? 'Show achievement ›' : ''}</em>`);
   if(own){ const bt = document.createElement('button'); bt.className = 'cbu-eqb b-no' + (eq ? ' on' : ''); bt.textContent = eq ? 'Equipped' : 'Equip'; bt.disabled = eq; bt.dataset.b = id;
     bt.onclick = ev => { ev.stopPropagation(); if(cbEquip(id)){ cbuRenderBody(); const n = document.querySelector('#achWin .cbu-tile.eq'); if(n){ n.classList.add('flash'); setTimeout(() => n.classList.remove('flash'), 700); } } };
     tx.appendChild(bt); }

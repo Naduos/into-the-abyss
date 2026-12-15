@@ -1,5 +1,5 @@
 /* ===== 15.12. Nightmare-Achievements (Nutzer freigegeben, Ausnahme von Regel 21): Reiter "Nightmare" und "Eternal x3.5", 12 Achievements mit eigenen Medaillen-Symbolen.
-   Ziel-Listen zur Laufzeit. nm_affixes zaehlt alle Affixe ueber Object.keys(NM_AFFIX). Kartenruecken-Haken: NM_CB_HOOK (Ruecken folgen spaeter). ===== */
+   Ziel-Listen zur Laufzeit. nm_affixes zaehlt alle Affixe ueber Object.keys(NM_AFFIX). Kartenruecken: nm_backs.js. ===== */
 const ACH_ETERNAL = 3.5;
 ACH_CATS.push({id:'nightmare', name:'Nightmare'}, {id:'eternal', name:'Eternal', tag:'×3.5', tip:'Score factor 3.5 or higher'});
 ACH_CAT_COL.nightmare = '#c04ae0'; ACH_CAT_COL.eternal = '#e0407a';
@@ -51,5 +51,5 @@ achAdd('eternal', 'et_allspecs', 'Eternal Master', 'Win a run at ×3.5 or higher
 })();
 
 /* ---------- Kartenruecken-Haken (Ruecken kommen spaeter): Eintraege werden nur wirksam, wenn der Ruecken in CARD_BACKS existiert ---------- */
-window.NM_CB_HOOK = {fears:{ach:'nm_affixes'}};   // dritter Ruecken (Name folgt); inferno/ommaprime: nm_backs.js
+window.NM_CB_HOOK = {};   // alle Nightmare-Ruecken samt Freischaltung jetzt in nm_backs.js
 try { if(typeof CARD_BACK_UNLOCK !== 'undefined' && typeof CARD_BACKS !== 'undefined') Object.keys(NM_CB_HOOK).forEach(k => { if(CARD_BACKS[k] && !CARD_BACK_UNLOCK[k]) CARD_BACK_UNLOCK[k] = NM_CB_HOOK[k]; }); } catch(e){}
