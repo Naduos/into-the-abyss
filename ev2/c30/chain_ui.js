@@ -4,6 +4,7 @@
    Auswahlmenue fuer Pluck/Tighten/Needle/Perfect Union (Abbrechen kostet nichts), Animationen nur transform/opacity, dezenter Klang 'chain'.
    Alles Rein-Anzeige: der Spielzustand liegt in S.sb (chain_core.js), Soul Mend laeuft als Aktion {t:'cwmend'} ueber die Warteschlange. */
 {
+const sbOn = () => !!(S && S.sb);   // lokal: chain_core.js haelt sein sbOn nur im eigenen Block (window.sbOn), Fehler 'sbOn is not defined' vermeiden
 const COL = ['#5ff0e0', '#ff8ad8', '#8ac0ff', '#9aff8a', '#ffa05a', '#c8a0ff'];
 const eCol = e => e.src === 'manual' ? '#ffd24a' : COL[(parseInt(String(e.id).slice(1), 10) - 1 + COL.length) % COL.length];
 const sfx = (n, o) => { try { if(!PREVIEW && !window.__SIM) AUDIO.sfx(n, o); } catch(e){} };

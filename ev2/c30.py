@@ -112,12 +112,12 @@ _js += '\n' + open(_D + 'fxtiers.js').read()   # 08.12.: Stufen-Animationen (Gem
 _js += '\n' + open(_D + 'enamefit.js').read()   # 08.12.: lange Gegnernamen einzeilig, Schrift passt sich an (kein Hochrutschen der Figur)
 _js += '\n' + open(_D + 'ach_icons_1.js').read()   # 08.12.: Achievement-Symbole Nr. 1-55 (ACH_ICONS, Medaillen-Rahmen je Kategorie)
 _js += '\n' + open(_D + 'ach_icons_2.js').read()   # 08.12.: Achievement-Symbole Nr. 56-110 (ACH_ICONS, Elites Rest, Subclasses, Secret; Generator /tmp/achicons2/gen.py)
-_js += '\n' + open(_D + 'achievements.js').read()   # 08.12.: Achievements: System-Kern (ACH_DEFS noch leer), Hauptmenue-Knopf, Galerie, Einblendung; nur beobachtend
 _js += '\n' + open(_D + 'ach_icons_3.js').read()   # 13.12.: Symbole Nr. 111-119
+_js += '\n' + open(_D + 'achievements.js').read()   # 08.12.: Achievements: System-Kern (ACH_DEFS noch leer), Hauptmenue-Knopf, Galerie, Einblendung; nur beobachtend
 _js += '\n' + open(_D + 'ach_defs_core.js').read()   # 08.12.: Achievements Nr. 1-61 (Definitionen + Beobachter)
 _js += '\n' + open(_D + 'ach_defs_spec.js').read()   # 08.12.: Achievements Nr. 62-110 (Klassen + Geheime, Agent B)
-_js += '\n' + open(_D + 'cardback_ui.js').read()   # 09.12.: Kartenruecken-UI: Reiter Card Backs im Achievement-Fenster, Freischaltung (CARD_BACK_UNLOCK), Equip im Toast, Symbol in der Heldenwahl; nach ach_defs_*
 _js += '\n' + open(_D + 'ach_new.js').read()   # 13.12.: neue Achievements Nr. 111-119 (Elite-Bedingungen, Poachers, Bear Hug, Perfect Balance, Flurry of Blows)
+_js += '\n' + open(_D + 'cardback_ui.js').read()   # 09.12.: Kartenruecken-UI: Reiter Card Backs im Achievement-Fenster, Freischaltung (CARD_BACK_UNLOCK), Equip im Toast, Symbol in der Heldenwahl; nach ach_defs_*
 _js += '\n' + open(_D + 'netrejoin.js').read()   # 09.12.: Koop-Rejoin nach Reload: Gast fordert den Run per needsync an, wenn der Host ihn als bekannten Peer nicht schickt
 _js += '\n' + open(_D + 'wrathfx.js').read()   # 09.12.: Celestial im Wrath: Handkarten mit Wrath-Wirkung gluehen (Glut-Korona am Rand, Funken), Erkennung per Textvergleich
 _js += '\n' + open(_D + 'wrathart.js').read()   # 09.12.: Celestial: eigene Wrath-Kartenbilder (WRATH_ART), Ueberblendung synchron mit wrathfx; nach wrathfx.js
@@ -146,29 +146,29 @@ _js += '\n' + open(_D + 'evlock.js').read()   # 13.12.: pro Klick genau eine Eve
 _js += '\n' + open(_D + 'dyncards.js').read()   # 13.12.: Laufzeit-Karten (Buddy) in S.dynCards, Wiederaufbau nach Snapshot/Spielstand; cardD-Platzhalter statt Absturz
 _js += '\n' + open(_D + 'waitov.js').read()   # 13.12.: Koop-Wartefenster (Waiting… is not done yet) bleibt stehen, nur Text wird getauscht; umhuellt postFlow/showOverlay/hideOverlay zuletzt
 _js += '\n' + open(_D + 'gem_yellow.js').read()   # 13.12.: Zahlen, die ein Edelstein veraendert hat, im Kartentext GELB (nicht Upgrade-Gruen); aeusserster cardDesc-Wrapper
-_js += '\n' + open(_D + 'chain_art.js').read() + '\n' + open(_D + 'chain_cards_data.js').read() + '\n' + open(_D + 'chain_cards_art.js').read()   # 15.12.: Chainweaver Rework: Bilder, Kartendaten (Generator tools/cw_cards_gen.py, tools/cw_art_gen.py)
-_js += '\n' + open(_D + 'chain_gems.js').read()   # 15.12.: Chainweaver Spec-Gems Resonance/Anchor (VOR chain_core.js: Gem-Wert steckt im Kartenwert, danach skaliert Resonating)
-_js += '\n' + open(_D + 'chain_core.js').read() + '\n' + open(_D + 'chain_cards.js').read()   # 15.12.: Chainweaver Soulbind-Register S.sb, Soul Mend, 44 Karten
-_js += '\n' + open(_D + 'chain_misc.js').read() + '\n' + open(_D + 'chain_gifts.js').read()   # 15.12.: Chainweaver Status, Glossar, Klassendaten, Buddy, 2 Gifts
-_js += '\n' + open(_D + 'chain_ui.js').read()   # 15.12.: Chainweaver Anzeige (Kanten-Plaketten, Soul-Mend-Leiste, Auswahlmenue, Animationen)
-exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
-_scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
-_js += '\n' + open(_D + 'goldfrom.js').read()   # 13.12.: Gold senden: Absender-Leiste "From" (eigene Helden), kein Zurueckspringen
-_js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knight/Elementar-Mage/Gladiator/Sonstiges): Werte; zuletzt
-_js += '\n' + open(_D + 'bal1214_d.js').read()   # 14.12.: Balance-Nachtrag (Step Into the Light, Warm-Up/Encore, Arcane Focus, Eldritch Restraint, Everyone Has a Price, Anchor of Will)
-_js += '\n' + open(_D + 'sforge_ui.js').read()   # 15.12.: Soulforger UI: Schild-Vorschau, Gift-Karten im Prepared-Tooltip, Zielvorschau, Ankunfts-Animation (nach sforge_gifts.js)
 _js += '\n' + open(_D + 'sforge2.js').read()   # 14.12.: Soulforger Rework V2 Phase 1 (Threat-Snapshot, Prepare, Anticipation, Temper, Tailored Gifts, Passiv Soulforge)
 _js += '\n' + open(_D + 'sforge_cards_data.js').read() + '\n' + open(_D + 'sforge_cards_art.js').read() + '\n' + open(_D + 'sforge_cards.js').read()   # 14.12.: Soulforger Phase 2: Kartenpool (6 Soulbinder-Basis + 49 Soulforger), generiert aus kern.json
 _js += '\n' + open(_D + 'sforge_gifts_art.js').read()   # 14.12.: Soulforger Phase 2: Bilder der 44 Tailored Gifts
 _js += '\n' + open(_D + 'sforge_gifts.js').read()   # 14.12.: Soulforger Phase 2: 44 Tailored Gifts (nach sforge2.js)
+_js += '\n' + open(_D + 'sforge_ui.js').read()   # 15.12.: Soulforger UI: Schild-Vorschau, Gift-Karten im Prepared-Tooltip, Zielvorschau, Ankunfts-Animation (nach sforge_gifts.js)
 _js += '\n' + open(_D + 'sforge_ach.js').read()   # 14.12.: Soulforger-Achievements Foresight + Smith's Gift (Regel 21)
 _js += '\n' + open(_D + 'sforge_gems.js').read()   # 14.12.: Soulforger Spec-Gems Quenching + Gilding (gems.md)
-_js += '\n' + open(_D + 'rune_fx.js').read()   # Rift: Runen-Animationen (Rune einsetzen, Gem-Auswurf), 03.12.
 _js += '\n' + open(_D + 'rune_cards_data.js').read() + '\n' + open(_D + 'rune_cards_art.js').read()   # 15.12.: Runebinder Rework (Daten aus tools/rb_cards_gen.py)
 _js += '\n' + open(_D + 'rune_core.js').read() + '\n' + open(_D + 'rune_cards.js').read()   # 15.12.: Runebinder Kern (Imprint-Register, Passiv, Verbrauch) und Kartenpool
 _js += '\n' + open(_D + 'rune_gems.js').read() + '\n' + open(_D + 'rune_gifts.js').read()   # 15.12.: Runebinder Spec-Gems Etching/Glyphwork, 2 Gifts
 _js += '\n' + open(_D + 'rune_ui.js').read()   # 15.12.: Runebinder Anzeige (Plaketten, Menue Inscribe, Glossar, Animationen)
 _js += '\n' + open(_D + 'anomsnd.js').read()   # 14.12.: Anomaly-Transform: dezenter Klang (Ticken, Aufblitzen, Enthuellung), nur Besitzer
+_js += '\n' + open(_D + 'goldfrom.js').read()   # 13.12.: Gold senden: Absender-Leiste "From" (eigene Helden), kein Zurueckspringen
+_js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knight/Elementar-Mage/Gladiator/Sonstiges): Werte; zuletzt
+_js += '\n' + open(_D + 'bal1214_d.js').read()   # 14.12.: Balance-Nachtrag (Step Into the Light, Warm-Up/Encore, Arcane Focus, Eldritch Restraint, Everyone Has a Price, Anchor of Will)
+_js += '\n' + open(_D + 'chain_art.js').read() + '\n' + open(_D + 'chain_cards_data.js').read() + '\n' + open(_D + 'chain_cards_art.js').read()   # 15.12.: Chainweaver Rework: Bilder, Kartendaten (Generator tools/cw_cards_gen.py, tools/cw_art_gen.py)
+_js += '\n' + open(_D + 'chain_gems.js').read()   # 15.12.: Chainweaver Spec-Gems Resonance/Anchor (VOR chain_core.js: Gem-Wert steckt im Kartenwert, danach skaliert Resonating)
+_js += '\n' + open(_D + 'chain_core.js').read() + '\n' + open(_D + 'chain_cards.js').read()   # 15.12.: Chainweaver Soulbind-Register S.sb, Soul Mend, 44 Karten
+_js += '\n' + open(_D + 'chain_misc.js').read() + '\n' + open(_D + 'chain_gifts.js').read()   # 15.12.: Chainweaver Status, Glossar, Klassendaten, Buddy, 2 Gifts
+_js += '\n' + open(_D + 'chain_ui.js').read()   # 15.12.: Chainweaver Anzeige (Kanten-Plaketten, Soul-Mend-Leiste, Auswahlmenue, Animationen)
+_js += '\nrbInstallStats();'   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
+exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
+_scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
 # 12.12.: Objekt-Ziele (Reactor Core, e.objOnly) zaehlen nicht als Gegner fuer alive()/rearmost()/Zufall; Anwaehlen per Klick/Drag bleibt moeglich
 _al = "const alive = () => S.enemies.filter(e => !e.dead);"
@@ -199,10 +199,10 @@ if _os.path.exists(_D + 'menufont.css'):
     import base64 as _b64
     s = s.replace('</head>', '<style>' + open(_D + 'menufont.css').read().replace('__ABYSSSERIF__', _b64.b64encode(open(_D + 'abyssserif.woff2','rb').read()).decode()) + '</style></head>', 1)
 if _os.path.exists(_D + 'mainmenu2.css'): s = s.replace('</head>', '<style>' + open(_D + 'mainmenu2.css').read() + '</style></head>', 1)   # 09.12.: Hauptmenue 2 (nach menufont.css)
-# 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
 if _os.path.exists(_D + 'ommathra_art.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_art.css').read() + '</style></head>', 1)   # 10.12.: Ommathra-Glow, Einblendung, Blackout
-if _os.path.exists(_D + 'ommathra_echo.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_echo.css').read() + '</style></head>', 1)   # 10.12.: Echo-Absicht/Hover
 if _os.path.exists(_D + 'ommathra_glitch.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_glitch.css').read() + '</style></head>', 1)   # 10.12.: erinnerte Handkarten (Glow/Glitch)
+if _os.path.exists(_D + 'ommathra_echo.css'): s = s.replace('</head>', '<style>' + open(_D + 'ommathra_echo.css').read() + '</style></head>', 1)   # 10.12.: Echo-Absicht/Hover
+# 06.12.: Citadel – Schrift, Lagerfeuer-/Shop-Hintergruende je Biom, Wind-Up-Vorschau in der Gegner-Absicht
 R('family=Aladin&display=swap', 'family=Aladin&family=IM+Fell+English+SC&display=swap')
 R('const CAMPBG = () => {', 'const CAMPBG_BASE = () => {')
 R('const CAMP_FIRE = () => {', 'const CAMP_FIRE_BASE = () => {')
@@ -1143,10 +1143,10 @@ R("""Your next ${n(x.sentN, b('sentN'))} attacks against""", """Your next ${n(x.
 R("""for ${m2v(x.scorchT, b('scorchT'))} turns.`]}""", """for ${m2v(x.scorchT, b('scorchT'))} turn${c30pl(m2v(x.scorchT, b('scorchT')))}.`]}""")
 R("""gain ${m2v(x.lnHits, b('lnHits'))} hits.`]}""", """gain ${m2v(x.lnHits, b('lnHits'))} hit${c30pl(m2v(x.lnHits, b('lnHits')))}.`]}""")
 R("""refreshed – ${tgt.m2scT} turns`""", """refreshed – ${tgt.m2scT} turn${c30pl(tgt.m2scT)}`""")
+R("if(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;", "if(typeof hdbTurnSkip === 'function' && hdbTurnSkip(h)) continue;\nif(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;")   # 10.12. Paket 6: eingefrorener Held setzt den Zug aus
 exec(open('/home/claude/ev2/aimfx.py').read())   # 06.12.: cardHitGroup/tauntPeek gemeinsam fuer playCard + aimfx.js
 exec(open('/home/claude/ev2/music2.py').read())   # 06.12.: Musik pro Spielbereich + taktgenaue Ueberblendung
 # 09.12.: Starlight Constellation +50 % (8 -> 12 pro empowered Tick)
-R("if(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;", "if(typeof hdbTurnSkip === 'function' && hdbTurnSkip(h)) continue;\nif(clsOf(h.id) === 'eldritch' && eldritchTurnStart(h)) continue;")   # 10.12. Paket 6: eingefrorener Held setzt den Zug aus
 R("recipient.status.constel = (recipient.status.constel || 0) + 8;", "recipient.status.constel = (recipient.status.constel || 0) + (x.constelV || 12);")
 R("v += (t.status.constel || 8);", "v += (t.status.constel || 12);")
 R("""'3rd'} heal-over-time tick on the target heals <b>8</b> more.`""", """'3rd'} heal-over-time tick on the target heals <b${(x.constelV || 12) > 12 ? ' class="up"' : ''}>${x.constelV || 12}</b> more.`""")

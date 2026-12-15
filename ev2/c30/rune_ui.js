@@ -71,7 +71,7 @@ if(!SB_LOCKED.includes('runebinder')) rbGlossInit();
 #rbPick .rp-star{position:absolute;top:-6px;right:-4px;z-index:6;color:#ffd24a;font:800 14px Inter,sans-serif;text-shadow:0 0 4px #000}
 #rbPick .rp-types .rp-t{display:flex;align-items:center;gap:4px;padding:4px 10px;border-radius:8px;background:#2a1a48;border:1.5px solid #4a3470;color:#e8def8;cursor:pointer;font:700 12px Inter,sans-serif}
 #rbPick .rp-types .rp-t.on{border-color:#ffd24a;background:#43287a}
-#rbPick .rp-btns{display:flex;gap:8px;justify-content:flex-end}
+#rbPick .rp-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:center}#rbPick .rp-btns .rp-sub{flex:1 1 100%;margin:0 0 2px!important;text-align:center}#rbPick .rp-btns .mbtn{flex:0 0 auto!important;width:180px!important;min-width:0}
 .sh-rb{display:flex;align-items:center;gap:3px;font:800 11px Inter,sans-serif;color:#e0c8ff;cursor:help}
 .sh-rb svg{width:16px;height:16px}
 `; document.head.appendChild(st); }

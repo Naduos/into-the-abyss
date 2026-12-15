@@ -105,12 +105,13 @@ function rbStatsApply(c, s, m){
     if(o.t === 'echo') s.repeats += 1;
   }
 }
-{ const _st = stats; stats = function(c){
+/* Wird NACH den Chainweaver-Modulen installiert (c30.py ruft rbInstallStats() am Ende von chain_ui.js): aeusserster stats-Wrapper, damit Resonating (+x %) die Imprint-Werte nicht vervielfacht. */
+window.rbInstallStats = function(){ if(window.__rbStatsOn) return; window.__rbStatsOn = 1; const _st = stats; stats = function(c){
     const s = _st.apply(this, arguments);
     if(RB_SKIP || !c || c.id == null || !s || !S.heroes) return s;
     try { const m = rbEff(c); if(m || c.permDmg) rbStatsApply(c, s, m);
       const d = CARDS[c.key]; if(d && d.rb && d.rb.K.st) d.rb.K.st(c, s, m); } catch(e){ console.error('rbstats', e); }
-    return s; }; }
+    return s; }; };
 /* Flurry-Imprint: wie der Flurry-Edelstein (zusaetzlicher Treffer vor der Edelstein-Verdopplung) */
 { const _gd = c3GemDouble; c3GemDouble = function(s, d, c){
     try { if(!RB_SKIP && c && !c.rune && s && !s._rbFl){ const m = rbEff(c); if(m && m.mod && m.mod.t === 'flurry' && gm4FlOk(s) && !s.punchDmg){
