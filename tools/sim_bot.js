@@ -147,11 +147,25 @@ function botStep(specIdx){
           if(x.rfBreach && !L.some(u => u !== h && portalOf(u) > 0)) sc = Math.min(sc, 30);
           if(x.rfAnchor && !L.some(u => portalOf(u) > 0)) sc = Math.min(sc, 30);
         }
+        if(h.spec === 'chainweaver' && typeof sbOn === 'function' && sbOn()){                // Chainweaver (15.12.): Partnerkarten sinnvoll, Abschluss-Karten spaet, Auswahl-Karten mit Wahl
+          const dc = CARDS[c.key], md = dc && dc.cwPick, E = sbEdgesOf(c.id), resn = sbResonanceRaw(c.id) > 0;
+          if(md){ const info = cwPickInfo(md, h, c).filter(o => o.ok);
+            const val = o => { const q = stats(o.c); return (q.dmg || 0) * (q.hits || 1) + (q.block || 0) + (q.heal || 0) * 1.5 + q.cost * 2; };
+            if(md === 'union'){ const a0 = info.filter(o => o.h !== h || true).sort((p, q) => val(q) - val(p)); const A = a0[0], B = a0.find(o => o !== A && o.h !== A.h) || a0[1]; if(!A || !B || sbReg().manual[h.id] || sbEdgeList().some(e => e.state !== 'broken' && ((e.a === A.c.id && e.b === B.c.id) || (e.a === B.c.id && e.b === A.c.id)))) continue; pickArr = [A.c.id, B.c.id]; sc = 55; }
+            else if(md === 'pluck'){ const best = info.sort((p, q) => val(q) - val(p))[0]; if(!best) continue; pickArr = [best.c.id]; sc = 70; }
+            else if(md === 'tighten'){ const best = info.sort((p, q) => val(q) - val(p))[0]; if(!best) continue; pickArr = [best.c.id]; sc = 50; }
+            else { const best = info.filter(o => stats(o.c).cost > 0).sort((p, q) => stats(q.c).cost - stats(p.c).cost)[0]; if(!best) continue; pickArr = [best.c.id]; sc = 65; } }
+          else if(resn) sc += 45;                                                        // Resonating-Karte: Abschluss lohnt (Essence + Bonus)
+          else if(E.some(e => e.state === 'open') && (s.dmg || s.block || s.heal)) sc += 8;   // Partner anspannen
+          if(dc && dc.cwr && false) sc = 0;
+        }
         if(c.key === 'sgchangemel' || c.key === 'sgcue') sc = 200;
         if(calmSc != null) sc = calmSc;
         if(sc > bestS){ bestS = sc; bestA = {t:'play', h:h.id, card:c.id, target, opt, pick:pickArr}; }
       }
       if(bestA) return bestA;
+      { const w = typeof sbOn === 'function' && sbOn() ? heroList().find(x => !x.dead && x.spec === 'chainweaver' && cwEssence(x) > 0) : null;     // Chainweaver: Soul Mends vor dem Rundenende (Berserker unter 25 % nicht heilen)
+        if(w){ const L = living().filter(u => !(u.spec === 'barbarian' && u.hp < u.maxHp * .25)), t = (L.length ? L : living()).slice().sort((a, b) => a.hp / a.maxHp - b.hp / b.maxHp)[0]; if(t) return {t:'cwmend', h:w.id, target:t.id}; } }
       return {t:'end', h:h.id};
     }
     return null;
@@ -207,6 +221,7 @@ function botApply(a){
     BOTSTATE.last = {id:a.card, h:a.h, before};
   } else BOTSTATE.last = null;
   if(a.t === 'play'){ const hs = (BOTSTATE.hs = BOTSTATE.hs || {})[a.h] = (BOTSTATE.hs || {})[a.h] || {plays:0, st:{}}; hs.plays++; }
+  if(a.t === 'play' && a.pick && S.heroes[a.h] && S.heroes[a.h].spec === 'chainweaver'){ const q = S.heroes[a.h].hand.find(x => x.id === a.card); if(q && CARDS[q.key] && CARDS[q.key].cwPick) a = {...a, cwp:a.pick}; }   // Chainweaver: Auswahl als cwp
   dispatch(a);
 }
 // nach der Aktion prüfen, ob eine Karte nicht spielbar war (dann nicht nochmal versuchen)
