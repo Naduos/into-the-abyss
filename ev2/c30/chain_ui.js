@@ -31,18 +31,17 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 #cwGhost .cwg-in{width:84px;height:128px;position:relative;opacity:.96}
 #cwGhost .cwg-in .card{transform:scale(.6);transform-origin:0 0;margin:0!important;position:absolute;left:0;top:0;pointer-events:none}
 #cwGhost .cwg-t{font:700 11px Inter,sans-serif;color:#d8fffa;background:#0c1c20ee;border:1px solid #5ff0e0;border-radius:8px;padding:2px 8px;white-space:nowrap}
-#cwMend{position:absolute;left:992px;bottom:40px;width:100px;height:150px;z-index:12;display:none}
+#hand.cwnarrow{right:354px}
+#cwMend{position:absolute;left:934px;bottom:-72px;width:152px;height:230px;z-index:12;display:none;pointer-events:none}
 #cwMend.on{display:block}
-#cwMend .cwm{position:absolute;left:0;top:0;width:84px;height:128px;border-radius:9px;border:2px solid #5ad07a;background:linear-gradient(160deg,#233a30,#101c18);cursor:pointer;box-shadow:0 6px 12px rgba(0,0,0,.6);transition:transform .15s,filter .15s;overflow:hidden}
-#cwMend .cwm.top:hover,#cwMend .cwm.sel{transform:translateY(-8px) scale(1.05);filter:brightness(1.15)}
-#cwMend .cwm.sel{box-shadow:0 0 0 2px #ffd35a,0 0 14px #ffcf4a}
-#cwMend .cwm .cwm-n{font:700 9px Cinzel,serif;color:#e8fff0;text-align:center;margin-top:2px;letter-spacing:.3px}
-#cwMend .cwm .cwm-a{width:44px;height:44px;margin:2px auto 0;display:block}
-#cwMend .cwm .cwm-t{font:600 9px Inter,sans-serif;color:#dff;text-align:center;padding:0 4px;line-height:1.25}
-#cwMend .cwm .cwm-c{position:absolute;left:3px;top:3px;width:15px;height:15px;border-radius:50%;background:#2a6a44;color:#fff;font:800 9px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
-#cwMend .cwx{position:absolute;right:2px;bottom:0;font:800 15px Inter,sans-serif;color:#fff;text-shadow:0 1px 3px #000;z-index:3;background:#2a6a44;border-radius:9px;padding:0 7px;border:1px solid #5ad07a}
-#cwMend .cwgn{position:absolute;left:2px;bottom:22px;z-index:3;font:800 9px Inter,sans-serif;color:#fff;background:#2a5ad0;border:1px solid #8ac0ff;border-radius:8px;padding:0 5px}
-#cwMend .cwm.pop{animation:cwpop .5s ease-out}
+#cwMend .card.cwm{position:absolute;margin:0;--rc:#5ad07a;border-color:#5ad07a;background:linear-gradient(160deg,#2c3a36,#121a18);pointer-events:none}
+#cwMend .card.cwm.top{pointer-events:auto}
+#cwMend .card.cwm:not(.top){filter:brightness(.7)}
+#cwMend .card.cwm .cart{--cartbg:radial-gradient(circle,#2f6a48,#0f1e16);background:var(--cartbg)}
+#cwMend .card.cwm.top:hover{transform:translateY(-104px) scale(1.08);z-index:5}
+#cwMend .card.cwm.sel{transform:translateY(-118px) scale(1.1);z-index:6;box-shadow:0 0 0 3px #ffd35a,0 0 26px #ffcf4a}
+#cwMend .cwx{position:absolute;right:-9px;top:-11px;z-index:8;font:800 13px Inter,sans-serif;color:#fff;text-shadow:0 1px 2px #000;background:#2a6a44;border-radius:10px;padding:1px 7px;border:2px solid #5ad07a;box-shadow:0 2px 4px rgba(0,0,0,.6)}
+#cwMend .card.cwm.pop{animation:cwpop .5s ease-out}
 @keyframes cwpop{0%{opacity:.2}100%{opacity:1}}
 .cwTargeting .unit.player{cursor:crosshair}
 .cwTargeting .unit.player .sprite{filter:drop-shadow(0 0 5px rgba(90,255,138,.7))}
@@ -76,7 +75,7 @@ const edgeTip = (e, id) => {
   const p = partnerOf(e, id), pn = p ? `${heroName(p.h)}'s ${cardName(p.c)}${p.p === 'hand' ? '' : ' (not in hand)'}` : 'a card';
   const pct = sbEdgePct(e), perf = e.src === 'manual' ? 'Perfect ' : '';
   if(e.state === 'open') return `${perf}Soulbind with ${pn}. Play either card to make the other one Resonate (+${pct}%).`;
-  if(e.res.includes(id)) return `${perf}Soulbind with ${pn}. This card is Resonating: +${pct}% damage, Block and healing. Playing it completes the Soulbind.`;
+  if(e.res.includes(id)) return `${perf}Soulbind with ${pn}. This card is Resonating: +${pct}% damage, Block, healing, buffs and debuffs. Playing it completes the Soulbind.`;
   return `${perf}Soulbind with ${pn}. That card is Resonating. Playing it completes the Soulbind.`;
 };
 { const _mc = makeCard; makeCard = function(c){
@@ -92,7 +91,7 @@ const edgeTip = (e, id) => {
         el.appendChild(box); }
       const r = sbResonanceRaw(c.id);
       if(r > 0){ const g = document.createElement('div'); g.className = 'cwglow'; el.appendChild(g);
-        const chip = document.createElement('div'); chip.className = 'cwpct'; chip.textContent = '+' + Math.min(r, 999) + '%'; chip.setAttribute('data-tip', 'Resonating: this card deals more damage and grants more Block and healing on its next play.'); el.appendChild(chip); }
+        const chip = document.createElement('div'); chip.className = 'cwpct'; chip.textContent = '+' + Math.min(r, 999) + '%'; chip.setAttribute('data-tip', 'Resonating: this card deals more damage, grants more Block and healing and applies more buffs and debuffs on its next play.'); el.appendChild(chip); }
     } catch(e){ console.error('cwui makeCard', e); }
     return el; }; }
 /* ---------- Partner-Vorschau beim Draufzeigen ---------- */
@@ -122,17 +121,19 @@ function mendCancel(){ mendSel = null; const s = document.querySelector('#arena'
 function mendRender(){
   if(PREVIEW) return; const box = mk('cwMend');
   const w = sbOn() && S.phase === 'hero' ? myWeaver() : null, n = w ? cwEssence(w) : 0;
-  if(!w || n <= 0){ box.classList.remove('on'); box.innerHTML = ''; mendCancel(); return; }
+  if(!w || n <= 0){ const was = box.classList.contains('on'); box.classList.remove('on'); box.innerHTML = ''; box._sig = null; mendCancel(); if(was) handFit(); return; }
   const heal = cwMendHeal(w), blk = cwMendBlock(w), shown = Math.min(3, n);
   if(box._sig === `${w.id}|${n}|${heal}|${blk}`){ box.classList.add('on'); return; } box._sig = `${w.id}|${n}|${heal}|${blk}`;
-  box.classList.add('on'); box.innerHTML = '';
-  for(let i = 0; i < shown; i++){ const top = i === shown - 1, d = document.createElement('div'); d.className = 'cwm' + (top ? ' top' : '') + (top && box._pop ? ' pop' : ''); d.style.left = (i * 8) + 'px'; d.style.top = (-i * 3 + 6) + 'px'; d.style.zIndex = i;
-    if(top){ d.innerHTML = `<div class="cwm-c">0</div><div class="cwm-n">Soul Mend</div><svg class="cwm-a" viewBox="0 0 54 54">${CW_ART.mend}</svg><div class="cwm-t">Heal ${heal} HP.${blk ? `<br>Grant ${blk} Block.` : ''}</div>`;
-      d.setAttribute('data-tip', `Soul Mend: a free action, not a card. Click, then choose a hero: heals ${heal} HP${blk ? ` and grants ${blk} Block` : ''}. ${n} left this round. Right-click or Esc cancels.`);
+  const was = box.classList.contains('on'); box.classList.add('on'); box.innerHTML = ''; if(!was) handFit();
+  /* normales Kartenformat (wie makeCard: Kostenkugel, Name, Bild, Typzeile, Text, Zielzeile), nur gruener Rand; Stapel nach hinten versetzt, Zaehler auf der obersten Karte */
+  for(let i = 0; i < shown; i++){ const top = i === shown - 1, d = document.createElement('div'), o = shown - 1 - i;
+    d.className = 'card cwm' + (top ? ' top' : '') + (top && box._pop ? ' pop' : ''); d.style.left = (12 - o * 6) + 'px'; d.style.bottom = (o * 7) + 'px'; d.style.zIndex = i;
+    d.innerHTML = `<div class="cost">0</div><div class="cname">Soul Mend</div><div class="cart"><div class="cart-base"><svg width="54" height="54" viewBox="0 0 54 54">${CW_ART.mend}</svg></div></div><div class="ctype">Free Action</div><div class="cdesc">Heal <b>${heal}</b> HP.${blk ? `<br>Grant <b>${blk}</b> Block.` : ''}<span class="tgt">Any hero</span></div>`;
+    if(top){ if(n > 1) d.insertAdjacentHTML('beforeend', `<div class="cwx">x${n}</div>`);
+      d.setAttribute('data-tip', `Soul Mend: a free action, not a card. Click, then choose a hero: heals ${heal} HP${blk ? ` and grants ${blk} Block (Guardian Network)` : ''}. ${n} left this round. Right-click or Esc cancels.`);
+      if(mendSel === w.id) d.classList.add('sel');
       d.onclick = ev => { ev.stopPropagation(); if(mendSel){ mendCancel(); return; } mendSel = w.id; d.classList.add('sel'); document.querySelector('#arena').classList.add('cwTargeting'); sfx('chain', {vol:.3}); }; }
     box.appendChild(d); }
-  if(n > 1) box.insertAdjacentHTML('beforeend', `<div class="cwx">x${n}</div>`);
-  if(blk) box.insertAdjacentHTML('beforeend', `<div class="cwgn" data-tip="Guardian Network: each Soul Mend also grants ${blk} Block.">+${blk} Block</div>`);
   box._pop = false;
 }
 document.addEventListener('click', ev => {
@@ -170,7 +171,15 @@ window.cwUiRefresh = function(){
   if(PREVIEW || window.__SIM || raf) return;
   raf = requestAnimationFrame(() => { raf = 0; try { mendRender(); netRender(); renderHand(); } catch(e){ console.error('cwui', e); } });
 };
-{ const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { if(!PREVIEW){ mendRender(); netRender(); } } catch(e){} return r; }; }
+{ const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { if(!PREVIEW){ mendRender(); netRender(); handFit(); } } catch(e){} return r; }; }
+/* Solange Soul Mends neben der Hand liegen, endet die Hand links davon (rechter Rand 926 statt 980): Kartenabstand wie renderHand, nur mit kleinerer Breite */
+function handFit(){
+  const hand = document.getElementById('hand'), m = document.getElementById('cwMend'); if(!hand) return;
+  const on = !!(m && m.classList.contains('on')); hand.classList.toggle('cwnarrow', on); if(!on) return;
+  const C = [...hand.children].filter(x => x.classList && x.classList.contains('card')), n = C.length; if(!n) return;
+  const W = 926 - (n >= 7 ? 250 : 190), mg = Math.min(-7, (W - n * 140) / (2 * n));
+  C.forEach(x => { x.style.margin = `0 ${mg}px`; }); }
+
 /* ---------- Animationen (nur transform/opacity, dezenter Klang) ---------- */
 const owner = id => { const f = findCard(id); return f ? f.h : null; };
 window.cwFxPrime = function(e, h, cardId){ if(PREVIEW || window.__SIM) return; try { const pid = e.res[0], o = owner(pid); if(o && o !== h) soulBeam(h, o, eCol(e)); sfx('chain', {vol:.25}); setTimeout(() => pop(cardEl(pid), 'cwprime'), 60); } catch(x){} };

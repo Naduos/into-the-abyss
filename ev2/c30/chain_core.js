@@ -139,8 +139,29 @@ window.sbScale = function(s, b){
   if(s.backstab) s.backstab = s.backstab.map(v => sbCeil(v, b));
   s.cwRes = b;
 };
+/* ---------- Resonanz auf Buff-/Debuff-Stapel (16.12.): gleicher Katalog und gleiche Rundung wie die Status-Edelsteine (gm4Map: GM4_B Buffs/Ressourcen, GM4_D Debuffs/DoTs/Selbst-Debuffs;
+   aufrunden, mind. +1, Schwellen/Dauer/Draw/Energie unberuehrt). Additiv zu Bolster/Malice/Equilibrium: Basis ohne diese Gems x (1 + Gem-% + Resonating-%), nur der Aufschlag kommt dazu. Mehrere Links addieren sich schon in b. ---------- */
+function sbStatusScale(c, s, b, base, self){
+  if(typeof gm4Map !== 'function' || !(b > 0) || !s) return s;
+  let pb = 0, pd = 0;
+  for(const g of (c.gems || [])){ if(!g || g.rune || !GM4_NAMES[g.type]) continue; const p = gm4Pc(g); if(g.type !== 'malicegem') pb += p; if(g.type !== 'bolstergem') pd += p; }
+  let s0 = null;
+  if(pb || pd){ try { s0 = base.call(self, {...c, gems:(c.gems || []).filter(g => !g || g.rune || !GM4_NAMES[g.type])}); } catch(e){ s0 = null; } }
+  for(const [F, pg] of [[GM4_B, pb], [GM4_D, pd]]){
+    let rec = null;
+    if(pg > 0 && s0){ rec = []; try { gm3Raw({...s0}, r => gm4Map(r, F, v => { rec.push(v); return v; })); } catch(e){ rec = null; } }
+    let i = 0;
+    const seq = v => { const v0 = rec[i++]; if(v0 === undefined || v0 > v) return gm4Up(v, b); return v + (gm4Up(v0, pg + b) - gm4Up(v0, pg)); };
+    const plain = v => gm4Up(v, b);
+    let t = null;
+    if(rec){ t = gm3Raw({...s}, r => gm4Map(r, F, seq)); if(i !== rec.length) t = null; }
+    s = t || gm3Raw(s, r => gm4Map(r, F, plain));
+  }
+  return s;
+}
+window.sbStatusScale = sbStatusScale;
 { const _st = stats; stats = function(c){
-    const s = _st.apply(this, arguments);
+    let s = _st.apply(this, arguments);
     try {
       if(!c || c.id == null) return s;
       let b = 0;
@@ -148,7 +169,7 @@ window.sbScale = function(s, b){
         if(c.cwCut && c.cwCut.r === S.round && s.cost > 0) s.cost = Math.max(0, s.cost - c.cwCut.n);   // Thread the Needle
         if(S.sbCtx && S.sbCtx.card === c.id) b = S.sbCtx.bonus;
         else { const raw = sbResonanceRaw(c.id); if(raw && (PREVIEW || cwHandOf(c.id))) b = raw; }
-        if(b > 0) sbScale(s, b);
+        if(b > 0){ sbScale(s, b); s = sbStatusScale(c, s, b, _st, this); }
       }
       if(typeof cwStatsMod === 'function') cwStatsMod(c, s, b);          // kartenspezifische Zusatzwerte (bereits einzeln resoniert)
     } catch(e){ console.error('cwStats', e); }
