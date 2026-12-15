@@ -31,6 +31,7 @@ STATUS.pdlinkgem.icon = 'pdResIcon'; STATUS.pdanchorgem.icon = 'pdAnchorIcon';
 /* ---- Hilfen ---- */
 const gemsOf = (c, k) => ((c && c.gems) || []).filter(g => g && !g.rune && g.type === k);
 const rSum = c => gemsOf(c, 'linkgem').reduce((a, g) => a + g.tier * (g.fleeting ? FLEET_MULT : 1), 0);
+window.cwRSum = rSum;
 const singleHit = (s, d) => d.type === 'attack' && s.dmg > 0 && !s.aoe && !s.random && (s.hits || 1) <= 1 && !s.hitsMax;
 /* ---- Resonance: Wert (VOR Resonating, nur auf vorhandene Werte der Karte ohne Edelsteine) ---- */
 { const _st = stats; stats = function(c){
@@ -51,6 +52,7 @@ const NO_VAL = new Set(['cw_pluckthread', 'cw_tightenbond', 'cw_threadtheneedle'
     if(r || !c || !g || g.rune || (g.type !== 'linkgem' && g.type !== 'anchorgem')) return r;
     const d = CARDS[c.key]; if(!d) return r;
     if(g.type === 'linkgem'){
+      if(c.key === 'cw_barbedknot') return '';                    // Abschlussschaden zaehlt als Schadenswert
       if(d.type === 'buff' || NO_VAL.has(c.key)) return 'No damage, Block or healing on this card';
       let s = null; try { s = stats({...c, gems:[]}); } catch(e){}
       if(s && !(s.dmg > 0 || s.block > 0 || s.blockAll > 0 || s.heal > 0 || s.healAll > 0)) return 'No damage, Block or healing on this card';

@@ -2,6 +2,7 @@
 import re as _re, os as _os
 _D = '/home/claude/ev2/c30/'
 _files = [f for f in ['changes.js', 'alog.js', 'mech.js', 'cards.js', 'art.js', 'fx.js', 'ko.js', 'tb3.js', 'save.js', 'focus.js', 'hpthr.js', 'value.js', 'duel.js', 'melody.js', 'melody2.js', 'kopv.js', 'names.js', 'runstats.js', 'prismatic.js', 'enemyopen.js', 'enemycap.js', 'celwrath.js', 'hsgloss.js', 'glossscroll.js', 'glossalpha.js', 'gemdrag.js', 'discard.js', 'campfauna.js', 'staticarmor.js', 'constel.js', 'uifix3.js', 'gemalt.js', 'radiantfx.js', 'dawngem.js', 'collectgem.js', 'celtxt.js', 'cndtgt.js', 'celhot.js', 'celcalm.js', 'statusbar.js', 'cleansepv.js', 'netfix.js', 'fieldgap.js', 'dicetop.js', 'cull.js', 'execfx.js', 'reverie_art.js', 'reverie.js', 'dreamfx.js', 'lucky_art.js', 'lucky.js', 'jackpot.js', 'acolyte_art.js', 'acolyte.js', 'nbcombo_art.js', 'nbcombo.js', 'lbscore.js', 'leaderboard.js', 'brawlcol.js', 'comeatme.js', 'stfit.js', 'smilpause.js', 'hswstatic.js', 'tune.js', 'radiusrule.js', 'radiusenergy.js', 'hiccup.js', 'evscene.js', 'madeprev.js', 'gemtext.js', 'evbanner.js', 'protgem.js', 'hsdeckfit.js', 'gemcr.js', 'wrathprev.js'] if _os.path.exists(_D + f)]
+_files.insert(0, 'chain_hits.js')   # 15.12.: Woven Retort: +1 Treffer je Resonating-Karte (ganz innen in stats, damit Edelsteine die Trefferzahl sehen)
 _files += [f for f in ['elites2.js'] if _os.path.exists(_D + f)]   # 04.12.: Elite-Rework (Mechanik der 16 Elites)
 _files += [f for f in ['khepri_bg.js', 'bosses2.js', 'eventfoes2.js'] if _os.path.exists(_D + f)]   # Boss-Rework 04.12.
 _files += [f for f in ['enrage.js'] if _os.path.exists(_D + f)]   # 05.12.: Enrage (alle 3 Runden +10 % Gegnerschaden)
@@ -163,9 +164,10 @@ _js += '\n' + open(_D + 'bal1214_c.js').read()   # 14.12.: Balance Agent C (Knig
 _js += '\n' + open(_D + 'bal1214_d.js').read()   # 14.12.: Balance-Nachtrag (Step Into the Light, Warm-Up/Encore, Arcane Focus, Eldritch Restraint, Everyone Has a Price, Anchor of Will)
 _js += '\n' + open(_D + 'chain_art.js').read() + '\n' + open(_D + 'chain_cards_data.js').read() + '\n' + open(_D + 'chain_cards_art.js').read()   # 15.12.: Chainweaver Rework: Bilder, Kartendaten (Generator tools/cw_cards_gen.py, tools/cw_art_gen.py)
 _js += '\n' + open(_D + 'chain_gems.js').read()   # 15.12.: Chainweaver Spec-Gems Resonance/Anchor (VOR chain_core.js: Gem-Wert steckt im Kartenwert, danach skaliert Resonating)
-_js += '\n' + open(_D + 'chain_core.js').read() + '\n' + open(_D + 'chain_cards.js').read()   # 15.12.: Chainweaver Soulbind-Register S.sb, Soul Mend, 44 Karten
+_js += '\n' + open(_D + 'chain_core.js').read() + '\n' + open(_D + 'chain_links.js').read() + '\n' + open(_D + 'chain_cards.js').read()   # 15.12.: Chainweaver Soulbind-Register S.sb, Soul Mend, 44 Karten
 _js += '\n' + open(_D + 'chain_misc.js').read() + '\n' + open(_D + 'chain_gifts.js').read()   # 15.12.: Chainweaver Status, Glossar, Klassendaten, Buddy, 2 Gifts
-_js += '\n' + open(_D + 'chain_ui.js').read()   # 15.12.: Chainweaver Anzeige (Kanten-Plaketten, Soul-Mend-Leiste, Auswahlmenue, Animationen)
+_js += '\n' + open(_D + 'chain_ui.js').read() + '\n' + open(_D + 'chain_resup.js').read() + '\n' + open(_D + 'chain_ach.js').read()   # 15.12.: Chainweaver Anzeige (Kanten-Plaketten, Soul-Mend-Leiste, Auswahlmenue, Animationen)
+_js += '\n' + open(_D + 'passicons.js').read()   # 15.12.: 17 neue Passiv-Symbole (SVG pi_<id>, SPEC_PASSIVE_ICON), nach allen Chainweaver-/Spec-Definitionen
 _js += '\nrbInstallStats();'   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))

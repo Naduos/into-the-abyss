@@ -11,7 +11,7 @@
 {
 const CW_SPEC = 'chainweaver';
 const CW_COL = '#5ff0e0';
-const SB_RES_KEYS = ['dmg', 'dmgMin', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll'];     // nur diese Werte resonieren (Schaden, Block, Heilung)
+const SB_RES_KEYS = ['dmg', 'dmgMin', 'dmgMax', 'block', 'blockAll', 'heal', 'healAll', 'perServant', 'perServantBlock', 'perDepth', 'planHeal', 'nmBlock', 'nmHeal', 'd7Dmg', 'punchDmg'];     // Schaden-, Block-, Heilwerte (15.12.: auch Pro-Diener/Tiefe-, Planungs-, Albtraum- und Knockout-Werte); Buff-/Debuff-Stapel ueber sbStatusScale
 window.SB_RES_KEYS = SB_RES_KEYS;
 const sbNew = () => ({seq:0, edges:{}, manual:{}, essence:{}, done:0});
 const sbOn = () => !!(S && S.sb);
@@ -72,7 +72,8 @@ async function cwMendAct(a){
   const pa = S.actor; S.actor = h;
   try {
     if(!PREVIEW){ try { cwFxMend(h, t); } catch(x){} await sleep(220); }
-    m2Heal(h, t, cwMendHeal(h));                       // zaehlt als Heilung des Chainweavers (Heal-Trigger), nie als gespielte Karte
+    const hp0 = t.hp; m2Heal(h, t, cwMendHeal(h));                       // zaehlt als Heilung des Chainweavers (Heal-Trigger), nie als gespielte Karte
+    try { if(!PREVIEW && t.hp > hp0 && typeof cwAchCount === 'function') cwAchCount('mend', t.hp - hp0); } catch(x){}
     const b = cwMendBlock(h); if(b > 0) gainBlock(t, b, true);
   } finally { S.actor = pa; }
   if(!PREVIEW){ try { updateUnit(t); updateUnit(h); } catch(x){} }
@@ -117,7 +118,7 @@ async function sbAfterPlay(ctx, h, c){
   for(const e of sbEdgeList()) if(e.state === 'open' && (e.a === ctx.card || e.b === ctx.card) && !fin.includes(e)){
     e.state = 'primed'; e.res = [e.a === ctx.card ? e.b : e.a];
     if(!PREVIEW) try { cwFxPrime(e, h, ctx.card); } catch(x){} }
-  for(const e of fin){ R.done++; cwOnComplete(e, h, c); }
+  for(const e of fin){ R.done++; cwOnComplete(e, h, c); try { if(typeof cwAchCount === 'function') cwAchCount('round', R.done); } catch(x){} }
   sbValidate();
   S.sbCtx = null;
   cwSyncStatus();
@@ -128,6 +129,10 @@ function cwOnComplete(e, h, c){
     if(st.cwSteady && !h.dead) gainBlock(h, st.cwSteady, true);
     if(st.cwLiving) for(const y of living()) gainBlock(y, st.cwLiving, true); }
   for(const x of living()) if(x.status.cwBast) gainBlock(x, x.status.cwBast, true);
+  if(e.burst > 0){                                                         // Barbed Knot: Abschlussschaden an den vordersten Gegner (kein Angriff: keine Angriffs-Trigger, keine Edelstein-Treffer)
+    const en = alive()[0];
+    if(en){ if(!PREVIEW){ try { cwFxThorn(by || h, en); } catch(x){} } const pa = S.actor; dealDamage(en, e.burst); S.actor = pa; if(en.hp <= 0) killEnemy(en); }
+  }
   if(!PREVIEW){ try { cwFxComplete(e, h, c); } catch(x){} }
 }
 window.sbOnComplete = cwOnComplete;
@@ -167,7 +172,8 @@ window.sbStatusScale = sbStatusScale;
       let b = 0;
       if(sbOn()){
         if(c.cwCut && c.cwCut.r === S.round && s.cost > 0) s.cost = Math.max(0, s.cost - c.cwCut.n);   // Thread the Needle
-        if(S.sbCtx && S.sbCtx.card === c.id) b = S.sbCtx.bonus;
+        if(window.__cwNoRes) b = 0;                                                  // Textvergleich ohne Resonating (chain_resup.js)
+        else if(S.sbCtx && S.sbCtx.card === c.id) b = S.sbCtx.bonus;
         else { const raw = sbResonanceRaw(c.id); if(raw && (PREVIEW || cwHandOf(c.id))) b = raw; }
         if(b > 0){ sbScale(s, b); s = sbStatusScale(c, s, b, _st, this); }
       }
@@ -272,11 +278,11 @@ function cwFightReset(){
 { const _hd = checkHeroDeaths; checkHeroDeaths = function(){ const r = _hd.apply(this, arguments); try { if(sbOn() && !PREVIEW) sbValidate(); } catch(e){} return r; }; }
 { const _te = plTeamTurnEnd; plTeamTurnEnd = function(){ const r = _te.apply(this, arguments); try { if(sbOn()){ S.sb.essence = {}; cwSyncStatus(); } } catch(e){} return r; }; }
 { const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments);
-    try { if(S.sb){ t += '|sb' + S.sb.done + ':' + Object.values(S.sb.edges).map(e => e.id + e.state[0] + e.res.join('.') + (e.add || 0)).join(',') + ':' + Object.keys(S.sb.essence).map(k => k + '=' + S.sb.essence[k]).join(',') + ':' + Object.keys(S.sb.manual).join(','); } } catch(e){} return t; }; }
+    try { if(S.sb){ t += '|sb' + S.sb.done + ':' + Object.values(S.sb.edges).map(e => e.id + e.state[0] + e.res.join('.') + (e.add || 0)).join(',') + ':' + Object.keys(S.sb.essence).map(k => k + '=' + S.sb.essence[k]).join(',') + ':' + Object.keys(S.sb.manual).join(',') + ':' + Object.values(S.sb.edges).filter(e => e.burst).map(e => e.id + 'b' + e.burst).join(','); } } catch(e){} return t; }; }
 /* ---------- Soul Retribution / Overflowing Grace: Heilung des Besitzers ---------- */
 function cwRetriSync(h){
-  const L = h.cwRt || []; const left = L.reduce((n, r) => n + Math.max(0, r.max - (r.used || 0)), 0);
-  if(L.length && !h.dead) h.status.cwRetri = left; else delete h.status.cwRetri;
+  const L = h.cwRt || []; const pct = L.reduce((n, r) => n + r.pct, 0);            // kein Maximum mehr (15.12.): Statuszahl = Prozent der Heilung, die als Schaden zurueckkommt
+  if(L.length && !h.dead) h.status.cwRetri = pct; else delete h.status.cwRetri;
 }
 window.cwRetriSync = cwRetriSync;
 { const _h = heal; heal = function(t, amount){
@@ -286,11 +292,10 @@ window.cwRetriSync = cwRetriSync;
       if(t && t.hero && a && a.hero && !PREVIEW && !a.dead){
         const got = t.hp - pre;
         if(a.status.cwGrace && t.hero){ const ex = Math.max(0, Math.round(raw) - (t.maxHp - pre)); if(ex > 0 && !t.dead) gainBlock(t, ex * a.status.cwGrace, true); }
-        if(got > 0 && a.cwRt && a.cwRt.length){
-          let dmg = 0; for(const q of a.cwRt){ const left = q.max - (q.used || 0); if(left <= 0) continue; const d = Math.min(left, Math.floor(got * q.pct / 100)); if(d > 0){ q.used = (q.used || 0) + d; dmg += d; } }
-          cwRetriSync(a);
+        if(got > 0 && a.cwRt && a.cwRt.length && !window.__cwRtBusy){          // Sperre gegen Rueckkopplung (Schaden -> Heilung -> Schaden ...)
+          let dmg = 0; for(const q of a.cwRt){ const d = Math.max(1, Math.floor(got * q.pct / 100)); dmg += d; }
           const e = alive()[0];
-          if(dmg > 0 && e){ try { cwFxThorn(t, e); } catch(x){} const pa = S.actor; dealDamage(e, dmg); S.actor = pa; if(e.hp <= 0) killEnemy(e); }
+          if(dmg > 0 && e){ window.__cwRtBusy = true; try { try { cwFxThorn(t, e); } catch(x){} const pa = S.actor; dealDamage(e, dmg); S.actor = pa; if(e.hp <= 0) killEnemy(e); } finally { window.__cwRtBusy = false; } }
         }
       }
     } catch(e){ console.error('cwHeal', e); }

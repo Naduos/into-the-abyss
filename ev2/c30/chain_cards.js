@@ -29,7 +29,7 @@ const CWK = {
   cw_boundblow:{im:v => ({dmg:v[0]}), main:{0:'dmg'}, ext:{1:'block'}, now:x => { if(x.soul) gainBlock(x.h, x.r(x.v[1]), true); }},
   cw_lifeweave:{im:v => ({heal:v[0], block:v[1]}), main:{0:'heal', 1:'block'}},
   cw_soothingweb:{im:v => ({healAll:v[0]}), main:{0:'healAll'}, ext:{1:'healAll'}, mod:(s, X) => { if(X.done) X.add('healAll', X.v[1]); }},
-  cw_wovenretort:{im:v => ({dmg:v[0]}), main:{0:'dmg'}, ext:{1:'dmg'}, mod:(s, X) => X.add('dmg', X.v[1] * teamRes(X.c, X.c.id))},
+  cw_wovenretort:{im:v => ({dmg:v[0]}), main:{0:'dmg'}},                                   // +1 Treffer je Resonating-Karte: chain_hits.js (stats, s.hits)
   cw_steadyweave:{stk:{0:1}, now:x => buffApply(x.h, 'cwSteady', x.r(x.v[0]))},
   cw_sparethread:{im:(v, vi) => vi % 2 ? {draw:1} : {}, now:x => cwGainEssence(x.h, x.v[0])},
   cw_threadneedle:{pick:'needle', now:x => { const id = x.pick && x.pick[0]; const l = id != null ? cwSbLoc(id) : null;
@@ -47,7 +47,7 @@ const CWK = {
       r.energy = Math.min(MAX_SAVED_ENERGY, r.energy + 1); if(!PREVIEW) try { floatText(r, '+1 Energy', 'blk'); updateUnit(r); } catch(e){}
       const base = vi === 3 ? 2 : vi >= 1 ? 1 : 0, bonus = (vi === 0 || vi === 2) && handHas(r, resHand) ? 1 : 0; if(base + bonus) drawCards(r, base + bonus); }},
   cw_guardiannetwork:{stk:{0:1}, now:x => buffApply(x.h, 'cwGuard', x.r(x.v[0]))},
-  cw_soulretribution:{now:x => { x.h.cwRt = x.h.cwRt || []; x.h.cwRt.push({pct:x.v[0], max:x.v[1], used:0}); cwRetriSync(x.h); if(!PREVIEW) updateUnit(x.h); }},
+  cw_soulretribution:{now:x => { x.h.cwRt = x.h.cwRt || []; x.h.cwRt.push({pct:x.v[0]}); cwRetriSync(x.h); if(!PREVIEW) updateUnit(x.h); }},
   cw_harmonicconvergence:{now:x => { let n = 0; for(const u of living()) for(const y of u.hand) n += cwPrimeCard(y.id, true); if(FOILV(x.vi)) cwGainEssence(x.h, 1); if(n && !PREVIEW) cwFxPick(x.h, null); }},
   cw_unbreakablebond:{im:v => ({blockAll:v[0]}), main:{0:'blockAll'}, now:x => { if(x.done) for(const u of living()) plDr(u, x.v[1]); }},
   cw_wellspringthread:{im:v => ({heal:v[0]}), main:{0:'heal'}, now:x => cwGainEssence(x.h, 1)},
@@ -59,6 +59,10 @@ const CWK = {
   cw_heartofnetwork:{stk:{0:1}, now:x => buffApply(x.h, 'cwHeart', x.r(x.v[0]))},
   cw_reckoningthread:{im:v => ({dmg:v[0]}), main:{0:'dmg'}, now:x => { if(x.done) cwGainEssence(x.h, x.done); }},
   cw_aegisofthebound:{im:v => ({blockAll:v[0]}), main:{0:'blockAll'}, ext:{1:'block'}, now:x => { for(const u of living()) if(handHas(u, sbSoulbound)) gainBlock(u, x.r(x.v[1]), true); }},
+  cw_crossstitch:{im:v => ({dmg:v[0]}), main:{0:'dmg'}, now:x => { if(x.ctx) cwCardBind(x, {mode:'cross', pairs:1}); }},
+  cw_balancedweave:{im:v => ({block:v[0]}), main:{0:'block'}, now:x => { if(x.ctx) cwCardBind(x, {mode:'type', pairs:1}); }},
+  cw_barbedknot:{im:v => ({}), show:{0:'cwBurst'}, mod:(s, X) => X.add('cwBurst', X.v[0] + (window.cwRSum ? window.cwRSum(X.c) : 0)), now:x => { if(x.ctx) cwCardBind(x, {mode:'any', pairs:1, burst:x.s.cwBurst || 0}); }},
+  cw_loomofsouls:{im:v => ({}), now:x => { if(x.ctx) cwCardBind(x, {mode:'any', pairs:2}); cwGainEssence(x.h, x.v[0]); }},
   cw_unseverable:{im:v => ({block:v[0]}), main:{0:'block'}, now:x => { x.rec.cwSurvR = S.round; x.rec.status.cwSurv = 1; if(!PREVIEW) updateUnit(x.rec); }},
 };
 window.CWK = CWK;
@@ -87,13 +91,15 @@ function cwLines(c, st, vi){
   for(const l of r.lines){
     let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
     const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi], k;
-      if(K.main && (k = K.main[+i]) && typeof st[k] === 'number') n = st[k] - ((st.cwEx || {})[k] || 0);
+      if(K.show && (k = K.show[+i]) && typeof st[k] === 'number') n = st[k];
+      else if(K.main && (k = K.main[+i]) && typeof st[k] === 'number') n = st[k] - ((st.cwEx || {})[k] || 0);
       else if(K.ext && (k = K.ext[+i]) && b > 0 && k !== undefined) n = sbCeil(n, b);
       else if(K.stk && K.stk[+i] && b > 0) n = sbCeil(n, b);                  // Buff-/Debuff-Stapel resonieren mit (16.12.)
       hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
     t = bold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
+    if(c.key === 'cw_wovenretort' && /^Deal /.test(t.replace(/<[^>]+>/g, '')) && st.cwHitsX) t = t.replace(/damage\.$/, `damage <b class="up">${st.hits}</b> times.`);
     const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
-    if(/^If |^Whenever a Soulbind completes this round|^Deal .* more for each|for each Soulbind completed|^Heroes with a Soulbound/.test(t.replace(/<[^>]+>/g, ''))) t = cnd(liveOn(t.replace(/<[^>]+>/g, ''), X), t);
+    if(/^If |^Whenever a Soulbind completes this round|^Deal .* more for each|^\+1 hit for each|for each Soulbind completed|^Heroes with a Soulbound/.test(t.replace(/<[^>]+>/g, ''))) t = cnd(liveOn(t.replace(/<[^>]+>/g, ''), X), t);
     out.push(t);
   }
   return out;

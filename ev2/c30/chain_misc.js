@@ -32,7 +32,7 @@ const ST = (k, icon, label, tip, o = {}) => { STATUS[k] = Object.assign({icon, t
 ST('cwEssence', 'cwEssenceIcon', 'Soul Essence', n => `Soul Essence ${n}: ${n} Soul Mend${n > 1 ? 's' : ''} ready. Each Soul Mend heals any hero for ${2} HP. Unspent Soul Essence expires at the end of the round.`, {locked:true});
 ST('cwPerfect', 'cwPerfectIcon', 'Perfect Soulbind used', () => 'Perfect Soulbind used this round: this Chainweaver cannot choose another one until next round.', {locked:true, flag:true});
 ST('cwGuard', 'cwGuardIcon', 'Guardian Network', n => `Guardian Network: each Soul Mend also grants ${n} Block to its target.`);
-ST('cwRetri', 'cwRetriIcon', 'Soul Retribution', n => `Soul Retribution: deals damage to the front enemy equal to part of the HP you restore, ${n} damage left this round.`);
+ST('cwRetri', 'cwRetriIcon', 'Soul Retribution', n => `Soul Retribution: ${n}% of the HP you restore is dealt as damage to the front enemy.`);
 ST('cwGrace', 'cwGraceIcon', 'Overflowing Grace', n => `Overflowing Grace: healing you do beyond max HP becomes ${n > 1 ? n + ' times as much ' : ''}Block.`);
 ST('cwHeart', 'cwHeartIcon', 'Heart of the Network', n => `Heart of the Network: Soul Mend heals ${n} more HP.`);
 ST('cwSpindle', 'cwSpindleIcon', 'Ever-Turning Spindle', n => `Ever-Turning Spindle: gain ${n} Soul Essence at the start of each round.`);

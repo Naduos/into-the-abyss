@@ -157,6 +157,10 @@ function botStep(specIdx){
             else { const best = info.filter(o => stats(o.c).cost > 0).sort((p, q) => stats(q.c).cost - stats(p.c).cost)[0]; if(!best) continue; pickArr = [best.c.id]; sc = 65; } }
           else if(resn) sc += 45;                                                        // Resonating-Karte: Abschluss lohnt (Essence + Bonus)
           else if(E.some(e => e.state === 'open') && (s.dmg || s.block || s.heal)) sc += 8;   // Partner anspannen
+          if(['cw_crossstitch', 'cw_balancedweave', 'cw_barbedknot', 'cw_loomofsouls'].includes(c.key)){                     // Link-Karten (15.12.): frueh in der Runde, solange Partner in den Haenden liegen; Barbed Knot/Loom nie ohne 2 gueltige Karten
+            const n = cwCards().filter(o => o.c.id !== c.id && sbEdgesOf(o.c.id).length < 2).length;
+            if((n < 2) && (c.key === 'cw_barbedknot' || c.key === 'cw_loomofsouls')) continue;
+            if(n >= 2) sc += 25; }
           if(dc && dc.cwr && false) sc = 0;
         }
         if(c.key === 'sgchangemel' || c.key === 'sgcue') sc = 200;

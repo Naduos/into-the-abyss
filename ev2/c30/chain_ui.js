@@ -19,6 +19,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 .cwb.open{opacity:.65;border-style:dashed}
 .cwb.primed{opacity:1;box-shadow:0 0 6px var(--c),0 1px 3px #000}
 .cwb.perf{background:#2a2008}
+.cwb.burst::after{content:'';position:absolute;right:-3px;top:-3px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #ff6a7a;filter:drop-shadow(0 0 1px #000)}
 .cwb i{font:800 9px Inter,sans-serif;color:#fff;font-style:normal;position:absolute;right:-6px;bottom:-5px;background:var(--c);color:#10242a;border-radius:6px;padding:0 3px}
 .cwglow{position:absolute;inset:-4px;border-radius:15px;border:3px solid #5ff0e0;pointer-events:none;z-index:3;animation:cwpulse 1.4s ease-in-out infinite}
 @keyframes cwpulse{0%,100%{opacity:.35}50%{opacity:1}}
@@ -74,9 +75,10 @@ const heroName = u => u ? u.name : 'a hero';
 const edgeTip = (e, id) => {
   const p = partnerOf(e, id), pn = p ? `${heroName(p.h)}'s ${cardName(p.c)}${p.p === 'hand' ? '' : ' (not in hand)'}` : 'a card';
   const pct = sbEdgePct(e), perf = e.src === 'manual' ? 'Perfect ' : '';
-  if(e.state === 'open') return `${perf}Soulbind with ${pn}. Play either card to make the other one Resonate (+${pct}%).`;
-  if(e.res.includes(id)) return `${perf}Soulbind with ${pn}. This card is Resonating: +${pct}% damage, Block, healing, buffs and debuffs. Playing it completes the Soulbind.`;
-  return `${perf}Soulbind with ${pn}. That card is Resonating. Playing it completes the Soulbind.`;
+  const bt = e.burst > 0 ? ` When it completes: ${e.burst} damage to the front enemy.` : '';
+  if(e.state === 'open') return `${perf}Soulbind with ${pn}. Play either card to make the other one Resonate (+${pct}%).${bt}`;
+  if(e.res.includes(id)) return `${perf}Soulbind with ${pn}. This card is Resonating: +${pct}% damage, Block, healing, buffs and debuffs. Playing it completes the Soulbind.${bt}`;
+  return `${perf}Soulbind with ${pn}. That card is Resonating. Playing it completes the Soulbind.${bt}`;
 };
 { const _mc = makeCard; makeCard = function(c){
     const el = _mc.apply(this, arguments);
@@ -86,7 +88,7 @@ const edgeTip = (e, id) => {
       const E = cwEdgesFor(c.id).slice(0, 2);
       if(E.length){
         const box = document.createElement('div'); box.className = 'cwbs';
-        E.forEach((e, i) => { const b = document.createElement('div'); b.className = 'cwb ' + e.state + (e.src === 'manual' ? ' perf' : ''); b.style.setProperty('--c', eCol(e)); b.setAttribute('data-tip', edgeTip(e, c.id));
+        E.forEach((e, i) => { const b = document.createElement('div'); b.className = 'cwb ' + e.state + (e.src === 'manual' ? ' perf' : '') + (e.burst > 0 ? ' burst' : ''); b.style.setProperty('--c', eCol(e)); b.setAttribute('data-tip', edgeTip(e, c.id));
           b.innerHTML = (e.src === 'manual' ? SVG.cwKw_PerfectSoulbind : SVG.cwKw_Soulbind) + (e.state === 'primed' && e.res.includes(c.id) ? '' : ''); box.appendChild(b); });
         el.appendChild(box); }
       const r = sbResonanceRaw(c.id);
@@ -169,7 +171,7 @@ function netRender(){
   if(!on){ box.classList.remove('on'); return; }
   const E = Object.values(S.sb.edges).filter(e => e.state !== 'broken'), col = !!box._col;
   const rows = E.slice(0, 5).map(e => { const a = findCard(e.a), b = findCard(e.b);
-    return `<div class="r ${e.state}" style="--c:${eCol(e)}" data-tip="${e.src === 'manual' ? 'Perfect ' : ''}Soulbind: ${a ? heroName(a.h) + "'s " + cardName(a.c) : 'a card'} and ${b ? heroName(b.h) + "'s " + cardName(b.c) : 'a card'} (${e.state === 'open' ? 'waiting' : e.state === 'primed' ? 'one is Resonating' : 'completed'})"><i></i>${a ? cardName(a.c) : '?'} + ${b ? cardName(b.c) : '?'}</div>`; }).join('');
+    return `<div class="r ${e.state}" style="--c:${eCol(e)}" data-tip="${e.src === 'manual' ? 'Perfect ' : ''}Soulbind: ${a ? heroName(a.h) + "'s " + cardName(a.c) : 'a card'} and ${b ? heroName(b.h) + "'s " + cardName(b.c) : 'a card'} (${e.state === 'open' ? 'waiting' : e.state === 'primed' ? 'one is Resonating' : 'completed'})${e.burst > 0 ? '. When it completes: ' + e.burst + ' damage to the front enemy' : ''}"><i></i>${a ? cardName(a.c) : '?'} + ${b ? cardName(b.c) : '?'}</div>`; }).join('');
   const sig = JSON.stringify([E.map(e => e.id + e.state), S.sb.done, col]); if(box._sig === sig){ box.classList.add('on'); return; } box._sig = sig;
   box.classList.add('on');
   box.innerHTML = `<h4><span>Soul Network</span><span>${S.sb.done}</span></h4>` + (col ? '' : rows + (E.length > 5 ? `<div class="f">+${E.length - 5} more</div>` : '') + `<div class="f">Completed this round: ${S.sb.done}</div>`);
