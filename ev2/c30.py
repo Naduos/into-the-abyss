@@ -173,6 +173,7 @@ _js += '\n' + open(_D + 'passicons.js').read()   # 15.12.: 17 neue Passiv-Symbol
 _js += '\n' + open(_D + 'nm_afx_icons.js').read() + '\n' + open(_D + 'nightmare.js').read() + '\n' + open(_D + 'nightmare_ui.js').read() + '\n' + open(_D + 'nm_icons.js').read() + '\n' + open(_D + 'nm_unlock.js').read() + '\n' + open(_D + 'nightmare_look.js').read() + '\n' + open(_D + 'nm_ach.js').read() + '\n' + open(_D + 'nm_ach_look.js').read() + '\n' + open(_D + 'nm_aura.js').read() + '\n' + open(_D + 'nm_backs.js').read()   # 15.12.: Nightmare (gesperrt, NM_LOCKED): Kern, 16 Affixe, Modifikatoren, Freischaltung, Lobby
 _js += '\n' + open(_D + 'soulhist.js').read()   # 15.12.: Soulbinder-Effekte (Chainweaver, Runebinder, Soulforger) in der Fight History
 _js += '\n' + open(_D + 'nm_prev.js').read()   # 15.12.: Nightmare-Affixe in Schadensvorschauen (Shattering in Incoming, Searing/Lacerating in DoT-Vorschau)
+_js += '\n' + open(_D + 'gem_lines.js').read()   # 16.12.: fehlende Gem-Zeilen (Lightning, Status, Vampire, ...) auf Karten mit eigenem Text zentral ergaenzen
 _js += '\nrbInstallStats();'   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
