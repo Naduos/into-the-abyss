@@ -36,7 +36,7 @@ R("    if(gx.gemRune) L.push('Create a random <b class=\"up\">Rune</b> (first ti
 R("const heroTargetable = d =>", "let heroTargetable = (d, c) =>")
 s = s.replace("heroTargetable(d)", "heroTargetable(d, c)")
 s = s.replace("heroTargetable(CARDS[x.c.key])", "heroTargetable(CARDS[x.c.key], x.c)")
-R("""const tag = s.morphed ? '' : (d.selfOnly || selfish) ?""", """const tag = s.morphed ? '' : ((d.selfOnly || selfish) && !s.rfTgt) ?""")
+R("""const tag = s.morphed ? '' : (d.selfOnly || selfish) ?""", """const tag = s.morphed ? '' : (((d.selfOnly && !needsTarget(s)) || selfish) && !s.rfTgt) ?""")
 R("const rOwner = !d.unplayable && (c.rune || (heroOfCard(c) || {}).spec === 'rift');", "const rOwner = rfSlotShown(c, d);")
 R("Runes cannot be taken out again.", "Runes can only be taken out at a Campfire.")
 R("${RUNE_TYPES[g.type].name}: ${RUNE_TYPES[g.type].fx}. Runes can only", "${RUNE_TYPES[g.type].name} (${RARITY[runeRarOf(g)].name}): ${runeFxOf(g).replace(/\\.$/, '')}. Runes can only")

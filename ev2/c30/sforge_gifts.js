@@ -48,6 +48,8 @@ function GF(key, name, spec, kind, o){
   return sfDefGift(key, d, spec, kind);
 }
 window.SFG_DEFS = SFG;
+/* Gegnerziel (ax.needT) bei Block/Heilkarten: kein Heldenziel, Zielfuss nicht "Any hero" (On the House: Block auf den Spieler, Status auf den gewaehlten Gegner) */
+{ const _htg = heroTargetable; heroTargetable = function(d, c){ if(d && d.ax && d.ax.needT && !d.allyTarget && !d.choose && !d.dmg) return false; return _htg.apply(this, arguments); }; }
 
 /* ---------- Brawler: Knockout Champion ---------- */
 GF('sf_gift_ko_off', 'Ringside Roar', 'knockout', 'off', {type:'skill', tgt:'self', f:{fury:[3, 4, 5, 6, 5], power:[1, 1, 1, 1, 2]}});
