@@ -1,7 +1,8 @@
-/* ===== 15.12. Achievements-Reiter: Reihenfolge Abyssal, Eternal, Nightmare. Eternal (x3.5) als gesteigertes Abyssal: Gold-Violett, rotierendes Achtstern-Siegel,
+/* ===== 15.12. Achievements-Reiter: Reihenfolge Nightmare, Abyssal, Eternal. Eternal (x3.5) als gesteigertes Abyssal: Gold-Violett, rotierendes Achtstern-Siegel,
    wandernder Glanz, funkelnde Sterne (nur transform/opacity). Schrift wie Abyssal (nicht kursiv). ===== */
 (function(){
-  try { const i = ACH_CATS.findIndex(c => c.id === 'eternal'), j = ACH_CATS.findIndex(c => c.id === 'nightmare'); if(i > j && j >= 0){ const [c] = ACH_CATS.splice(i, 1); ACH_CATS.splice(j, 0, c); } } catch(e){}
+  /* 15.12. Nutzer: Reihenfolge am Ende Nightmare, Abyssal, Eternal */
+  try { ['nightmare', 'abyssal', 'eternal'].forEach(id => { const i = ACH_CATS.findIndex(c => c.id === id); if(i >= 0) ACH_CATS.push(ACH_CATS.splice(i, 1)[0]); }); } catch(e){}
   const st = document.createElement('style'); st.textContent = `
 #achWin .ach-tab.etn{color:#ffe08a;background:radial-gradient(circle at 50% 50%,rgba(255,196,60,.3),transparent 58%),radial-gradient(circle at 18% 20%,rgba(170,90,255,.38),transparent 55%),radial-gradient(circle at 85% 90%,rgba(120,50,230,.4),transparent 55%),linear-gradient(#2a1450,#120626);border-left:1px solid #6a3ab0;box-shadow:inset 0 0 14px rgba(190,120,255,.35),inset 0 1px 0 rgba(255,224,138,.35),inset 0 -1px 0 rgba(255,196,60,.4);text-shadow:0 0 6px rgba(255,200,80,.55),0 1px 1px #000}
 #achWin .ach-tab.etn em{font-style:normal;font-size:11px;color:#fff0b0}
