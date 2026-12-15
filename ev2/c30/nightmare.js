@@ -215,12 +215,12 @@ const nmPct = (n, p) => Math.max(1, Math.round(n * p / 100));
         if(nmHas(A.e, 'venomous')) applyStatus(t, 'poison', A.e.nmV.venomous);
         if(nmHas(A.e, 'vampiric')) nmHeal(A.e, nmPct(r, A.e.nmV.vampiric));
       }
-      if(!PREVIEW && t && !t.hero && !t.dead && S.actor && S.actor.hero && !S.dotTick){
+      if(t && !t.hero && !t.dead && S.actor && S.actor.hero && !S.dotTick){                              // auch in PREVIEW (Kartenvorschau: Rueckschaden/Block), dort ohne Anzeige
         if(t.nmAfx && t.nmAfx.includes('thorned') && !S._thornHit && !NMX.mute && amount > 0){           // Thorned: Schaden zurueck je Treffer
-          const h = S.actor, v = t.nmV.thorned; S._thornHit = true; NMX.mute = true; try { floatText(h, 'Thorned!', 'status-f'); dealDamage(h, v); } finally { S._thornHit = false; NMX.mute = false; } try { checkHeroDeaths(); } catch(x){}
+          const h = S.actor, v = t.nmV.thorned; S._thornHit = true; NMX.mute = true; try { if(!PREVIEW) floatText(h, 'Thorned!', 'status-f'); dealDamage(h, v); } finally { S._thornHit = false; NMX.mute = false; } if(!PREVIEW) try { checkHeroDeaths(); } catch(x){}
         }
         if(nmHas(t, 'undying') && t.boss && t.hp > 0 && !t.nmSt.undyingUsed && t.hp < t.maxHp / 2){          // Boss-Undying: Block statt Ueberleben
-          t.nmSt.undyingUsed = 1; gainBlock(t, nmPct(t.maxHp, t.nmV.undying)); floatText(t, 'Undying!', 'blk'); updateUnit(t); }
+          t.nmSt.undyingUsed = 1; gainBlock(t, nmPct(t.maxHp, t.nmV.undying)); if(!PREVIEW){ floatText(t, 'Undying!', 'blk'); updateUnit(t); } }
       }
     } catch(x){ console.error('nm dd', x); }
     return r; }; }
@@ -252,6 +252,11 @@ const nmPct = (n, p) => Math.max(1, Math.round(n * p / 100));
 /* Tod: Undying (Ueberleben), Rallying, Volatile, Lingering Dread */
 { const _ke = killEnemy; killEnemy = function(e){
     try { if(e && !e.dead && !PREVIEW && e.nmAfx && e.nmAfx.length) e.nmAfxK = e.nmAfx.slice(); } catch(err){}   // Achievements (Know Your Fears, Double Dread): Affixe zum Todeszeitpunkt merken
+    if(e && !e.dead && PREVIEW && nmOn()){                                                                 // Kartenvorschau (geklonter Zustand): Undying ueberlebt, Volatile trifft die Helden
+      if(e.nmAfx && e.nmAfx.includes('undying') && !e.boss && !(e.nmSt && e.nmSt.undyingUsed)){ e.nmSt = e.nmSt || {}; e.nmSt.undyingUsed = 1; e.hp = nmPct(e.maxHp, e.nmV.undying); e.block = 0; return; }
+      const vol = e.nmAfx && e.nmAfx.includes('volatile') ? (e.nmV || {}).volatile : 0, r = _ke.apply(this, arguments);
+      if(vol && e.dead){ const pa = S.actor; S.actor = e; NMX.mute = true; try { living().forEach(h => dealDamage(h, vol)); } finally { S.actor = pa; NMX.mute = false; } }
+      return r; }
     if(!e || e.dead || PREVIEW || !nmOn()) return _ke.apply(this, arguments);
     if(e.nmAfx && e.nmAfx.includes('undying') && !e.boss && !(e.nmSt && e.nmSt.undyingUsed)){
       e.nmSt = e.nmSt || {}; e.nmSt.undyingUsed = 1; e.hp = nmPct(e.maxHp, e.nmV.undying); e.block = 0;
