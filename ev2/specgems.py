@@ -13,7 +13,6 @@ R("for(const k in SPEC_GEMS) delete SPEC_GEMS[k];", """Object.assign(GEM_TYPES, 
   tipsygem:  {name:'Tipsy',          spec:'drunkmaster',  minTier:3, noFleet:true, color:'#c8e070', adj:'Tipsy', fx:() => 'Defensive or Offensive card: gets both'},
   collectgem:{name:'Collector',      spec:'nightfighter', minTier:3, attackOnly:true, color:'#e8c040', adj:'Collecting', fx:t => `Cashing in Deserves a Beating gives +${t - 1} Gold per stack`},
   paybackgem:{name:'Payback',        spec:'nightfighter', minTier:5, attackOnly:true, color:'#ff5a7a', adj:'Vengeful', fx:() => '+1 Payback per hit'},
-  tethergem: {name:'Tether',         spec:'chainweaver',  minTier:3, color:'#5ae0d0', adj:'Tethered',    fx:() => 'Soulbind 1 more pair of cards'},
   anchorgem: {name:'Anchor',         spec:'chainweaver',  minTier:5, color:'#3aa8a0', adj:'Anchored',    fx:() => 'Soulbind: both linked heroes gain 3 Block'},
   wardgem:   {name:'Ward',           spec:'runebinder',   minTier:3, color:'#8ab8ff', adj:'Warding',     fx:t => `Imprint a card in a hero's hand: +${t - 1} Block`},
   permgem:   {name:'Permanence',     spec:'runebinder',   minTier:3, onlyFleet:true, color:'#e0c8ff', adj:'Permanent', fx:() => 'Imprints from this card are permanent'},
@@ -38,7 +37,6 @@ R("    case 'summongem':", """    case 'aegisgem':   s.ax = {...(s.ax || {}), ge
     case 'tipsygem':   s._tipsy = true; break;
     case 'collectgem': s.owedGold = (s.owedGold || 0) + (t - 1) * f; break;
     case 'paybackgem': s.ax = {...(s.ax || {}), gemPayback:((s.ax || {}).gemPayback || 0) + f}; break;
-    case 'tethergem':  s.link = (s.link || 0) + f; s._tetN = (s._tetN || 0) + f; break;
     case 'anchorgem':  s._anchor = 1; s.linkBlock = (s.linkBlock || 0) + 3 * f; break;   // Anchor: Grund-Soulbind sichern, Auswertung nach allen Steinen (reihenfolgeunabhaengig)
     case 'wardgem':    if(!s.imprint) s.imprint = {type:'ward', n:(t - 1) * f}; else s.imprintWard = (s.imprintWard || 0) + (t - 1) * f; break;
     case 'permgem':    s.imprintPerm = true; break;

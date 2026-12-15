@@ -131,8 +131,6 @@ const GEM_MOTIF_OLD = {
     + `<path d="M0-4.2V-1" stroke="#c88010" stroke-width="1.2"/>` + GIO_S(-7, -8, 2.4, '#fff')),
   paybackgem: GIO_G(`<path d="M-10 7C-7.4-3-1.4-8.4 7.4-9.4C9-8.6 9.4-7 8.4-5.8C1.4-4.6-3.4 0-5.6 8.4C-7.4 9.4-9.6 8.8-10 7Z" fill="#f0a050"/>`
     + GIO_L('M9.4 2.6A6 6 0 0 1 1.4 8.4', '#fff', 1.4) + `<path d="M3.4 6.2L.4 8.6L3.6 10.6Z" fill="#fff" stroke-width=".8"/>`),
-  tethergem: GIO_G(GIO_L('M-4.4-3.4C.6-8 -.6 7.4 4.4 3.4', '#fff', 1.4) + `<circle cx="-6" cy="-5" r="3.4" fill="#c8fff6"/><circle cx="6" cy="5" r="3.4" fill="#c8fff6"/>`
-    + `<circle cx="-6.8" cy="-5.8" r="1" fill="#fff" stroke="none"/><circle cx="5.2" cy="4.2" r="1" fill="#fff" stroke="none"/>`),
   anchorgem: GIO_G(GIO_L('M0-6.4V9M-5-3.2H5M-8.4 2.4C-7.6 7.6-3.4 9.6 0 9C3.4 9.6 7.6 7.6 8.4 2.4', '#e8f8f6', 2) + `<circle cx="0" cy="-8.6" r="2.2" fill="none" stroke="${GIO_O}" stroke-width="3.6"/><circle cx="0" cy="-8.6" r="2.2" fill="none" stroke="#e8f8f6" stroke-width="1.6"/>`),
   wardgem: GIO_G(`<circle cx="0" cy="-8" r="3" fill="#a86a3a"/><path d="M-1.6-5.4H1.6V-.4H-1.6Z" fill="#a86a3a"/><path d="M-7.4-.4H7.4V3.6H-7.4Z" fill="#5a3a20"/>`
     + `<path d="M-4.6 5.4H4.6V7.4C4.6 9 2 10.4 0 11C-2 10.4-4.6 9-4.6 7.4Z" fill="#a8ccff"/>`),

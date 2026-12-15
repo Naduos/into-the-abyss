@@ -521,6 +521,7 @@ async function c3ResumeRoomStart(sv, setLog){
 /* ---------- Fortsetzen aus Schnappschuss (Spielstand v2) ---------- */
 /* 11.12.: Value-Edelsteine auf Karten, die keinen Wert mehr dafuer haben (Cover, Safeguard, Mark, Prozent-Heilung), zurueck in den Gem-Beutel des Helden */
 function c3GemSweep(){
+  try { const _o = 'tether' + 'gem'; for(const h of heroList()){ for(const g of h.gems || []) if(g.type === _o) g.type = 'anchorgem'; for(const c of h.deck || []) for(const g of c.gems || []) if(g.type === _o) g.type = 'anchorgem'; } } catch(e){}   // alter Tether-Stein (entfernt) wird zu Anchor gleicher Stufe
   try { for(const h of heroList()){ for(const c of h.deck || []){ if(!c.gems || !c.gems.length) continue;
     for(const g of c.gems.slice()){ if(g.type !== 'damage') continue; let r = ''; try { r = canSocket(c, g); } catch(e){}
       if(/^No Damage, Block or Heal/.test(r || '')){ c.gems = c.gems.filter(x => x !== g); h.gems.push(g); alog('gem returned to bag: Value on ' + (CARDS[c.key] && CARDS[c.key].name)); } } } } } catch(e){}

@@ -11,17 +11,15 @@ const rFx = (t, fl) => { const v = t * (fl ? FLEET_MULT : 1); return `+${v} to e
 const aFx = (t, fl) => `When played: a random Soulbound card in your team's hands starts Resonating${aBlk(t, fl) ? `, its owner gains ${aBlk(t, fl)} Block` : ''}`;
 GEM_TYPES.linkgem = {name:'Resonance', spec:'chainweaver', minTier:2, prism:true, color:'#5ff0e0', adj:'Resonant', fx:t => rFx(t, false)};
 GEM_TYPES.anchorgem = {name:'Anchor', spec:'chainweaver', minTier:3, prism:true, color:'#3aa8a0', adj:'Anchored', fx:t => aFx(t, false)};
-delete GEM_TYPES.tethergem;
 try { FLEET_FX.linkgem = t => rFx(t, true); FLEET_FX.anchorgem = t => aFx(t, true); } catch(e){}
 try { for(const k of ['linkgem', 'anchorgem']) if(PRISM_TYPES.indexOf(k) < 0) PRISM_TYPES.push(k); } catch(e){}
 { const L = SPEC_GEMS.chainweaver = ['linkgem', 'anchorgem']; SPEC_GEM.chainweaver = 'linkgem'; }
-for(const L of [SPEC_GEMS]) for(const k in L) if(Array.isArray(L[k])) L[k] = L[k].filter(g => g !== 'tethergem');
 try { PUNCH_DEAD_GEMS.linkgem = 'Never played: Resonance does nothing'; PUNCH_DEAD_GEMS.anchorgem = 'Never played: Anchor does nothing'; } catch(e){}
 /* ---- Bilder ---- */
 const G = CW_ART.gems;
-GEM_MOTIF_OLD.linkgem = G.linkgem.motif; GEM_MOTIF_OLD.anchorgem = G.anchorgem.motif; delete GEM_MOTIF_OLD.tethergem;
-GEMART.M.linkgem = () => G.linkgem.card; GEMART.M.anchorgem = () => G.anchorgem.card; delete GEMART.M.tethergem;
-try { for(const m of [GEM_MOTIF_1209, GEM_MOTIF_1209B]) if(m){ delete m.linkgem; delete m.anchorgem; delete m.tethergem; } } catch(e){}
+GEM_MOTIF_OLD.linkgem = G.linkgem.motif; GEM_MOTIF_OLD.anchorgem = G.anchorgem.motif;
+GEMART.M.linkgem = () => G.linkgem.card; GEMART.M.anchorgem = () => G.anchorgem.card; 
+try { for(const m of [GEM_MOTIF_1209, GEM_MOTIF_1209B]) if(m){ delete m.linkgem; delete m.anchorgem; } } catch(e){}
 SVG.pdResIcon = G.linkgem.pdIcon; SVG.pdAnchorIcon = G.anchorgem.pdIcon;
 try { ST_FIT.pdResIcon = [0.92, -0.4, -1.0]; ST_FIT.pdAnchorIcon = [0.9, -0.4, -1.6]; } catch(e){}
 /* ---- Prismatic-Deckeffekte ---- */
