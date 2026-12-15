@@ -87,9 +87,8 @@ const nmSpent = (e, id) => !!(e.nmSt && ((id === 'undying' && e.nmSt.undyingUsed
 /* ---------- Name-Zusatz + Status-Zustand (nur transform/opacity-Animation) ---------- */
 { const st = document.createElement('style'); st.textContent = `
 .unit.enemy .uname{max-width:170px;text-align:center;line-height:1.12;overflow-wrap:break-word}
-.uname .nmpre{color:#ffa0bc;text-shadow:0 1px 0 #2a0612,0 0 3px #2a0612;margin-right:.28em;display:inline-block;transform-origin:50% 60%}
+.uname .nmpre{color:#ffa0bc;text-shadow:0 1px 0 #2a0612,0 0 3px #2a0612;margin-right:0;display:block;font-size:.9em;transform-origin:50% 60%}
 .unit.boss .uname .nmpre,.unit.elite .uname .nmpre{color:#ffa0bc}
-.uname .nmpre.nm-long{display:block;margin-right:0;font-size:.9em}
 .status.nm-afx{position:relative}
 /* Erscheinen: kurzes, dezentes Aufgluehen (nur transform/opacity) */
 .uname .nmpre.nm-in{animation:nmPreIn 1.1s cubic-bezier(.22,.8,.3,1) both}
@@ -121,7 +120,6 @@ function nmDecorate(e){
       sp = document.createElement('span'); sp.className = 'nmpre' + (anim ? ' nm-in' : ''); sp.dataset.p = want; sp.innerHTML = want + '<i class="nmglow"></i>';
       un.insertBefore(sp, tn0 || null);
     } else if(!want && sp) sp.remove();
-    if(sp) sp.classList.toggle('nm-long', (want + ' ' + (tn0 ? tn0.textContent.trim() : e.name)).length >= 19);
     for(const id of (e.nmAfx || [])){
       const el = e.el.querySelector('.status.s-' + NM_AFX_D[id].key); if(!el) continue;
       el.classList.add('nm-afx'); el.classList.toggle('nm-used', nmSpent(e, id));
