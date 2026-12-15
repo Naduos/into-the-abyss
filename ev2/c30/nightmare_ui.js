@@ -27,6 +27,7 @@ function nmShowUnlock(){
   try {
     if(!window.nmVisible() || localStorage.getItem(NM_LS_PEND) !== '1' || document.getElementById('nmUnl')) return;
     localStorage.removeItem(NM_LS_PEND);
+    if(typeof window.nmUnlockShow === 'function'){ window.nmUnlockShow(); return; }   // freigegebene Animation (nm_unlock.js)
     const o = document.createElement('div'); o.id = 'nmUnl';
     o.style.cssText = 'position:fixed;inset:0;z-index:9000;display:flex;align-items:center;justify-content:center;background:rgba(10,4,20,.82)';
     o.innerHTML = '<div style="max-width:440px;padding:26px 30px;text-align:center;border:2px solid #7a2a9a;border-radius:10px;background:#160a26;color:#e8d8f4;font:15px Inter,sans-serif"><div style="font:700 26px Cinzel,serif;color:#e89aff;margin-bottom:10px">Nightmare Unlocked</div><p>Ommathra has fallen, but the Abyss still dreams of you.</p><p>A new difficulty awaits in hero selection: Nightmare.</p><button class="mbtn b-pri" id="nmUnlOk">Enter the Nightmare</button></div>';

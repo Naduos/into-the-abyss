@@ -252,6 +252,7 @@ const nmPct = (n, p) => Math.max(1, Math.round(n * p / 100));
 
 /* Tod: Undying (Ueberleben), Rallying, Volatile, Lingering Dread */
 { const _ke = killEnemy; killEnemy = function(e){
+    try { if(e && !e.dead && !PREVIEW && e.nmAfx && e.nmAfx.length) e.nmAfxK = e.nmAfx.slice(); } catch(err){}   // Achievements (Know Your Fears, Double Dread): Affixe zum Todeszeitpunkt merken
     if(!e || e.dead || PREVIEW || !nmOn()) return _ke.apply(this, arguments);
     if(e.nmAfx && e.nmAfx.includes('undying') && !e.boss && !(e.nmSt && e.nmSt.undyingUsed)){
       e.nmSt = e.nmSt || {}; e.nmSt.undyingUsed = 1; e.hp = nmPct(e.maxHp, e.nmV.undying); e.block = 0;
