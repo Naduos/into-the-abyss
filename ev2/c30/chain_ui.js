@@ -46,6 +46,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 #cwMend .card.cwm.pop{animation:cwpop .5s ease-out}
 @keyframes cwpop{0%{opacity:.2}100%{opacity:1}}
 .cwTargeting .unit.player{cursor:crosshair}
+#cwMend .card.cwm.top{touch-action:none}
 .cwTargeting .unit.player .sprite{filter:drop-shadow(0 0 5px rgba(90,255,138,.7))}
 .cwTargeting .unit.player:hover .sprite{filter:drop-shadow(0 0 16px #5aff8a) brightness(1.15)}
 #cwNet{position:absolute;left:12px;top:62px;width:196px;z-index:11;font:600 11px Inter,sans-serif;color:#dffcf8;background:#0c1c20d8;border:1px solid #5ff0e0aa;border-radius:10px;padding:5px 8px;display:none;cursor:pointer}
@@ -130,7 +131,7 @@ function mendCancel(){ mendSel = null; const s = document.querySelector('#arena'
 /* Hover-Erklaerung wie die Begriffs-Kaesten der Handkarten (#kwPanel), links neben der angehobenen Karte */
 function mendKw(d, blk, n){
   try { hideKeywords(); const st = stage(), sr = st.getBoundingClientRect(), k = stageScale(), r = d.getBoundingClientRect();
-    const L = [[SVG.cwKw_SoulMend || '', 'Soul Mend', `A free action, not a card. Click it, then choose a hero. Right-click or Esc cancels. ${n} left this round.`]];
+    const L = [[SVG.cwKw_SoulMend || '', 'Soul Mend', `A free action, not a card. Click it then choose a hero, or drag it onto a hero. Right-click or Esc cancels. ${n} left this round.`]];
     if(blk) L.push([SVG.cwGuardIcon || '', 'Guardian Network', `Each Soul Mend also grants ${blk} Block.`]);
     const box = document.createElement('div'); box.id = 'kwPanel';
     box.innerHTML = L.map(([i, a, b]) => `<div class="kw"><span class="kwi">${i}</span><div><b>${a}</b><span>${b}</span></div></div>`).join('');
@@ -164,6 +165,36 @@ document.addEventListener('click', ev => {
     if(!t || !w || !cwMendOk(w, t)){ mendCancel(); return; }
     ev.stopPropagation(); ev.preventDefault(); mendCancel(); dispatch({t:'cwmend', h:w.id, target:t.id});
   } catch(e){ console.error('cwmend click', e); mendCancel(); } }, true);
+/* Drag and Drop: Soul Mend aus der Leiste auf einen Helden ziehen (wie normale Handkarten: Geist folgt der Maus, Ziel leuchtet, Loslassen woanders = Abbruch) */
+let mendDrag = null, mendSwallow = false;
+function mendDragEnd(ev, cancel){
+  const D = mendDrag; if(!D) return; mendDrag = null; if(!D.active) return;
+  mendSwallow = true; setTimeout(() => { mendSwallow = false; }, 0);
+  document.querySelectorAll('#playerSide .unit.dropHover').forEach(x => x.classList.remove('dropHover'));
+  if(D.ghost) D.ghost.remove();
+  const w = S.heroes[D.id]; let t = null;
+  if(!cancel){ const el = document.elementFromPoint(ev.clientX, ev.clientY), u = el && el.closest && el.closest('#playerSide .unit.player');
+    t = u ? heroList().find(x => x.el === u || (x.el && x.el.contains(u))) : null; }
+  mendCancel();
+  if(t && w && !PREVIEW && S.phase === 'hero' && cwMendOk(w, t)) dispatch({t:'cwmend', h:w.id, target:t.id}); }
+document.addEventListener('pointerdown', ev => {
+  try { const d = ev.target.closest && ev.target.closest('#cwMend .card.cwm.top'); if(!d || ev.button !== 0 || mendDrag) return;
+    const w = sbOn() && S.phase === 'hero' ? myWeaver() : null; if(!w || cwEssence(w) <= 0) return;
+    mendDrag = {id:w.id, x:ev.clientX, y:ev.clientY, active:false, ghost:null, src:d}; } catch(e){} }, true);
+addEventListener('pointermove', ev => {
+  const D = mendDrag; if(!D) return;
+  if(!D.active){ if(Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 10) return;
+    D.active = true; mendSel = D.id; document.querySelector('#arena').classList.add('cwTargeting'); D.src.classList.add('sel'); try { hideKeywords(); } catch(e){}
+    const g = D.src.cloneNode(true); g.classList.remove('top', 'pop', 'sel', 'cwm'); g.classList.add('dragGhost'); g.removeAttribute('style'); g.querySelectorAll('.cwx').forEach(x => x.remove()); g.onclick = g.onmouseenter = g.onmouseleave = null;
+    g.style.transform = `translate(-50%,-50%) scale(${stageScale() * 1.05}) rotate(-3deg)`; document.body.appendChild(g); D.ghost = g; sfx('chain', {vol:.3}); }
+  D.ghost.style.left = ev.clientX + 'px'; D.ghost.style.top = ev.clientY + 'px';
+  const el = document.elementFromPoint(ev.clientX, ev.clientY), u = el && el.closest && el.closest('#playerSide .unit.player'), w = S.heroes[D.id];
+  const t = u ? heroList().find(x => x.el === u || (x.el && x.el.contains(u))) : null, ok = !!(t && w && cwMendOk(w, t));
+  document.querySelectorAll('#playerSide .unit.dropHover').forEach(x => { if(!ok || x !== u) x.classList.remove('dropHover'); }); if(ok) u.classList.add('dropHover');
+  D.ghost.classList.toggle('ready', ok); });
+addEventListener('pointerup', ev => mendDragEnd(ev, false));
+addEventListener('pointercancel', ev => mendDragEnd(ev, true));
+addEventListener('click', ev => { if(mendSwallow){ ev.stopPropagation(); ev.preventDefault(); mendSwallow = false; } }, true);
 document.addEventListener('contextmenu', ev => { if(mendSel){ ev.preventDefault(); mendCancel(); } });
 document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && mendSel){ mendCancel(); } });
 /* Hinweis beim eigenen "End Turn" mit unbenutzten Soul Mends (kein Bestaetigungsdialog) */
