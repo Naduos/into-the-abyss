@@ -101,12 +101,12 @@ function rbPulseCards(cards, col){
       const a = ring.animate([{opacity:0, transform:'scale(1.12)'}, {opacity:1, transform:'scale(1)', offset:.3}, {opacity:1, offset:.7}, {opacity:0}], {duration:900 / Math.max(1, (typeof OPT !== 'undefined' && OPT.speed) || 1), easing:'ease-out'});
       a.finished.then(() => ring.remove()).catch(() => ring.remove()); } catch(e){} }, 120); }
 }
-/* Hinweis fuer alle Mitspieler: Strahl zum Besitzer, Leuchtrahmen in der eigenen Hand, Hinweiszeile wenn die Karte nicht sichtbar ist (fremde Hand, Ablage) */
+/* Hinweis fuer alle Mitspieler: Strahl zum Besitzer, Leuchtrahmen in der eigenen Hand (keine Hinweiszeile mehr, Info steht in der History) */
 function rbAnnounce(h, cards, label, col){
   if(PREVIEW || window.__SIM || !cards || !cards.length) return;
   try { const shown = typeof peekHero === 'function' ? (peekHero() || activeHero()) : null, hidden = [];
     for(const c of cards){ const ow = rbOwner(c); if(ow && ow !== h) try { soulBeam(h, ow, col || '#b47cff'); } catch(e){}
       if(!ow || ow !== shown || !(ow.hand || []).includes(c)) hidden.push(`${cardName(c)}${ow && ow !== h ? ' (' + ow.name + ')' : ''}`); }
     rbPulseCards(cards, col);
-    if(hidden.length) try { toast(`${label || 'Imprint'}: ${hidden.join(', ')}`); } catch(e){} } catch(e){ console.error(e); }
+    } catch(e){ console.error(e); }
 }

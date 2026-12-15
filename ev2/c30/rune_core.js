@@ -251,7 +251,7 @@ function rbPrime(h, t, o){
 lastingEtch = function(){ try { rbVictory(); } catch(e){ console.error(e); } };
 function rbVictory(){
   const R = rbS(), list = R.eternal || []; R.eternal = [];
-  for(const e of list){ const h = S.heroes[e.hero]; if(!h) continue; const c = (h.deck || []).find(x => x.id === e.card); if(c){ c.permDmg = (c.permDmg || 0) + e.n; try { toast(`${cardName(c)} permanently gains +${e.n} damage`); } catch(x){} } }
+  for(const e of list){ const h = S.heroes[e.hero]; if(!h) continue; const c = (h.deck || []).find(x => x.id === e.card); if(c){ c.permDmg = (c.permDmg || 0) + e.n; } }
   S.rbImp = {}; R.play = {};
 }
 { const _cs = clearSoulState; clearSoulState = function(h){ try { _cs.apply(this, arguments); } catch(e){} try { delete h.rbPrime; delete h.status.rbPrime; } catch(e){} }; }

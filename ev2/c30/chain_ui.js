@@ -197,11 +197,6 @@ addEventListener('pointercancel', ev => mendDragEnd(ev, true));
 addEventListener('click', ev => { if(mendSwallow){ ev.stopPropagation(); ev.preventDefault(); mendSwallow = false; } }, true);
 document.addEventListener('contextmenu', ev => { if(mendSel){ ev.preventDefault(); mendCancel(); } });
 document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && mendSel){ mendCancel(); } });
-/* Hinweis beim eigenen "End Turn" mit unbenutzten Soul Mends (kein Bestaetigungsdialog) */
-{ const _dp = dispatch; dispatch = function(a){
-    try { if(a && a.t === 'end' && !PREVIEW && sbOn()){ const h = S.heroes[a.h], n = h && h.spec === 'chainweaver' ? cwEssence(h) : 0;
-        if(n > 0) toast(`${n} Soul Mend${n > 1 ? 's' : ''} unused. You can still use ${n > 1 ? 'them' : 'it'} until the round ends.`); } } catch(e){}
-    return _dp.apply(this, arguments); }; }
 /* ---------- Soul-Network-Panel ---------- */
 function netRender(){
   if(PREVIEW) return; const box = mk('cwNet');
