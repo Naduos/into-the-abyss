@@ -4,7 +4,7 @@ const DH_COL = {easy:'#7ed87e', normal:'#a9a2b8', hard:'#ff7a6a'};
 const dhFmt = f => (+f).toFixed(2);   // immer zwei Nachkommastellen (x1.10, x2.94)
 function diffRunInfo(){
   const k = DIFFS[S.difficulty] ? S.difficulty : 'normal';
-  const ids = k === 'hard' && Array.isArray(S.diffMods) ? S.diffMods.filter(id => DIFF_MODS[id]) : [];
+  const ids = (k === 'hard' || k === 'nightmare') && Array.isArray(S.diffMods) ? S.diffMods.filter(id => DIFF_MODS[id]) : [];
   const f = S.diffMult > 0 ? S.diffMult : diffScoreMult(k, ids);
   return {k, name:DIFFS[k].name, f, fac:dhFmt(f), mods:ids.map(id => ({id, name:DIFF_MOD_NAME[id] || DIFF_MODS[id].name, f:DIFF_MODS[id].f, desc:DIFF_MODS[id].desc || ''}))};
 }

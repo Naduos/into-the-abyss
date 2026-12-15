@@ -93,6 +93,7 @@ if(!document.getElementById('fxtCss')){ const st = document.createElement('style
 .fxs-m.dn b{color:#9ccaff}
 .fxs-m svg.fxs-mk{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);overflow:visible;pointer-events:none}
 .fxs-mk rect{opacity:0;fill:none;stroke:#ff6a3a;stroke-width:2;stroke-dasharray:1 1;stroke-dashoffset:1;filter:drop-shadow(0 0 4px rgba(255,90,40,.9))}
+.fxs-mul.dense{gap:4px}.fxs-mul.dense .fxs-m{padding:2px 9px 2px 4px;gap:8px}.fxs-mul.dense .fxs-m i{width:26px;height:26px;padding:2px}.fxs-mul.dense .fxs-m span{font-size:12.5px}.fxs-mul.dense .fxs-m b{font-size:14px}
 .fxs-m.dn .fxs-mk rect{stroke:#7ab4ff;filter:drop-shadow(0 0 4px rgba(90,160,255,.9))}
 .fxs-tot{position:relative;margin-top:14px;text-align:center}
 .fxs-tot b{display:block;font:800 54px/1.05 Cinzel,serif;color:#ffe9a8;text-shadow:0 0 18px rgba(255,200,90,.45),0 3px 8px #000;opacity:0}
@@ -211,7 +212,7 @@ function fxtScoreParts(won){
   const base = Math.max(0, prev);
   const DF = (typeof LB_DIFFS !== 'undefined' && LB_DIFFS[diff]) || {name:'Normal', f:1};
   let mul = [{l:(typeof DIFFS !== 'undefined' && DIFFS[diff] ? DIFFS[diff].name : DF.name), ic:typeof diffIcon === 'function' ? diffIcon(diff) : '', f:DF.f}];
-  if(diff === 'hard') (Array.isArray(S.diffMods) ? S.diffMods : []).forEach(id => { const q = DIFF_MODS[id]; if(q && q.f) mul.push({l:(typeof DIFF_MOD_NAME !== 'undefined' && DIFF_MOD_NAME[id]) || q.name, ic:diffModIcon(q.icon || id), f:q.f}); });
+  if(diff === 'hard' || diff === 'nightmare') (Array.isArray(S.diffMods) ? S.diffMods : []).forEach(id => { const q = DIFF_MODS[id]; if(q && q.f) mul.push({l:(typeof DIFF_MOD_NAME !== 'undefined' && DIFF_MOD_NAME[id]) || q.name, ic:diffModIcon(q.icon || id), f:q.f}); });
   const prod = Math.round(mul.reduce((a, m) => a * m.f, 1) * 100) / 100;
   if(Math.abs(prod - bd.f) > .011) mul = [{l:'Difficulty', ic:typeof diffIcon === 'function' ? diffIcon(diff) : '', f:bd.f}];   // z. B. Gast mit abweichendem Startfaktor: nur der echte Gesamtfaktor
   return {rows, base, mul, f:bd.f, total:bd.total};
@@ -230,7 +231,7 @@ function fxtScoreFx(won, host, replay){
       <div><div class="fxs-rows">${P.rows.map(r => `<div class="fxs-r ${r.cls}"><span>${r.l}</span><em>${r.c}</em><b>${r.v < 0 ? '−' : '+'}${fxtFmt(Math.abs(r.v))}</b></div>`).join('')}</div>
         <div class="fxs-base"><small>Base</small><b class="fxs-bv">0</b></div></div>
       <div class="fxs-sep"></div>
-      <div class="fxs-mul"><div class="fxs-mh"><small>Multiplier</small><span class="fxs-mx">×1.00</span></div>
+      <div class="fxs-mul${P.mul.length > 7 ? ' dense' : ''}"><div class="fxs-mh"><small>Multiplier</small><span class="fxs-mx">×1.00</span></div>
         ${P.mul.map(m => `<div class="fxs-m${m.f < 1 ? ' dn' : ''}"><i>${m.ic}</i><span>${m.l}</span><b>×${(+m.f).toFixed(2)}</b><svg class="fxs-mk" viewBox="0 0 100 100" preserveAspectRatio="none">${rk}</svg></div>`).join('')}</div>
     </div>
     <div class="fxs-tot"><small>Total score</small><b>0</b><svg class="fxs-tring" viewBox="0 0 100 100" preserveAspectRatio="none">${rk}</svg></div>

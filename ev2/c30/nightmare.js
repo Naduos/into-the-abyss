@@ -111,6 +111,7 @@ const nmSpent = (e, id) => !!(e.nmSt && ((id === 'undying' && e.nmSt.undyingUsed
 function nmDecorate(e){
   try {
     if(!e || !e.el || e.hero) return;
+    try { if(e.nmAfx && e.nmAfx.length && !e.dead && !PREVIEW && typeof nmAuraOn === 'function') nmAuraOn(e); else if(typeof nmAuraOff === 'function') nmAuraOff(e); } catch(x){}   // Partikel-Aura (nm_aura.js)
     const un = e.el.querySelector(':scope > .uname'); if(!un) return;
     const want = e.nmAfx && e.nmAfx.length ? NM_AFX_D[e.nmAfx[0]].name : '', tn0 = [...un.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
     let sp = un.querySelector(':scope > .nmpre'), anim = false;

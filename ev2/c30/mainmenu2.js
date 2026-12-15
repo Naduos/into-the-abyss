@@ -70,7 +70,7 @@ function mm2SpecName(h){
 function mm2DiffInfo(sv){
   const st = sv.start || (sv.acts && sv.acts[0]) || {};
   const k = typeof DIFFS !== 'undefined' && DIFFS[st.difficulty] ? st.difficulty : 'normal';
-  const mods = k === 'hard' && Array.isArray(st.diffMods) ? st.diffMods.filter(id => typeof DIFF_MODS === 'undefined' || DIFF_MODS[id]) : [];
+  const mods = (k === 'hard' || k === 'nightmare') && Array.isArray(st.diffMods) ? st.diffMods.filter(id => typeof DIFF_MODS === 'undefined' || DIFF_MODS[id]) : [];
   let f = 1; try { f = diffScoreMult(k, mods); } catch(e){ f = (DIFFS[k] && DIFFS[k].f) || 1; }
   const names = mods.map(id => (typeof DIFF_MOD_NAME !== 'undefined' && DIFF_MOD_NAME[id]) || (DIFF_MODS[id] && DIFF_MODS[id].name) || id);
   return {k, name:(DIFFS[k] && DIFFS[k].name) || 'Normal', mods, names, f};

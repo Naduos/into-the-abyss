@@ -51,5 +51,5 @@ achAdd('eternal', 'et_allspecs', 'Eternal Master', 'Win a run at ×3.5 or higher
 })();
 
 /* ---------- Kartenruecken-Haken (Ruecken kommen spaeter): Eintraege werden nur wirksam, wenn der Ruecken in CARD_BACKS existiert ---------- */
-window.NM_CB_HOOK = {infernal:{ach:'nm_win'}, ascends:{ach:'et_win'}, fears:{ach:'nm_affixes'}};
+window.NM_CB_HOOK = {fears:{ach:'nm_affixes'}};   // dritter Ruecken (Name folgt); inferno/ommaprime: nm_backs.js
 try { if(typeof CARD_BACK_UNLOCK !== 'undefined' && typeof CARD_BACKS !== 'undefined') Object.keys(NM_CB_HOOK).forEach(k => { if(CARD_BACKS[k] && !CARD_BACK_UNLOCK[k]) CARD_BACK_UNLOCK[k] = NM_CB_HOOK[k]; }); } catch(e){}
