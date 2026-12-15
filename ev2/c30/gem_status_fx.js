@@ -46,7 +46,7 @@ function gm4First(c, h, k){   // erste Karte dieser Art in diesem Zug (Vorschau 
     try { if(c && s && !c.rune){
       let pb = 0, pd = 0;
       for(const g of (c.gems || [])){ if(!g || g.rune || !GM4_NAMES[g.type]) continue; const p = gm4Pc(g); if(g.type !== 'malicegem') pb += p; if(g.type !== 'bolstergem') pd += p; }
-      const anyDeck = gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && (x.status.pdbolstergem || x.status.pdmalicegem || x.status.pdresonancegem));
+      const anyDeck = !c._gmRef && gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && (x.status.pdbolstergem || x.status.pdmalicegem || x.status.pdresonancegem));
       let nb = 0, nd = 0;
       if(anyDeck){ const h = gm3Hero(c);
         if(h){ const rs = gm3Deck(h, 'resonancegem');

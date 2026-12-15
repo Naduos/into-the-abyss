@@ -1181,3 +1181,5 @@ assert 'fonts.googleapis' not in s and 'fonts.gstatic' not in s, 'Google-Fonts-V
 # 13.12.: Anomaly/Forge-Oberflaeche (c30/anforge.js): Forge mit offener Kartenwahl laeuft wie Anomaly innen ueber showEventWork
 s = s.replace('</head>', '<style>' + open(_D + 'anforge.css').read() + '</style></head>', 1)
 R("if(ev.type === 'anomaly' && ev.entered) return showEventWork(ev);", "if((ev.type === 'anomaly' && ev.entered) || (typeof anfForgeOn === 'function' && anfForgeOn(ev))) return showEventWork(ev);")
+# 15.12.: Buddy-Event Koop-Desync: Wuerfel-Marke aus dem Spiel-Seed statt Uhrzeit (alte Spielstaende mit Zahl bleiben gueltig, nur Animations-Marke)
+R("ev.rolled = Date.now();", "ev.rolled = 'b' + (_seed >>> 0);")

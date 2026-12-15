@@ -17,7 +17,7 @@ try { if(PRISM_TYPES.indexOf('halogem') < 0) PRISM_TYPES.push('halogem'); } catc
 gm3Pd('halogem', 'Halo', n => `Your healing is ${10 * n}% stronger, in Wrath the damage it turns into too`);
 gmPdIc('halogem');
 { const _sh = m2StatsHook; m2StatsHook = function(c, s, d){
-    try { if(c && s && !c.rune && gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdhalogem)){
+    try { if(c && s && !c.rune && !c._gmRef && gm3InFight() && S.heroes && Object.values(S.heroes).some(x => x.status && x.status.pdhalogem)){
       const n = gm3Deck(gm3Hero(c), 'halogem'); if(n) gm3Map(s, ['heal', 'hot'], v => gm3Up(v, 10 * n)); }
     } catch(e){ console.error(e); }
     return _sh.apply(this, arguments); }; }

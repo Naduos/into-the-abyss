@@ -173,7 +173,7 @@ const KO_FURY_PER_POWER = 2, KO_FURY_PER_GUARD = 1;
       if(isKo && KOV_KEEPCOST.has(c.key) && s.foilCost){                // Foil-Rabatt zuruecknehmen: Kosten wie ohne Foil (inkl. Infinite), nicht pauschal +1 (Infinite ging sonst an der 0-Grenze verloren)
         const u = _st.call(this, {...c, foil:false, gems:(c.gems || []).filter(g => g.type !== 'foilgem'), _c3fb:1}); s.cost = u.cost; delete s.foilCost; }
       if(isKo && KOV[c.key]){                                // NADU-Werte (Edelsteine bleiben als Differenz zum Kartenwert ohne Edelsteine erhalten)
-        const v = koVar(c), T = KOV[c.key][v] || {}, ref = _st.call(this, {...c, koCheapF:null, gems:(c.gems || []).filter(g => g.type === 'foilgem')});   // koCheapF raus: Battle-Tactics-Rabatt steckt in s.cost und bleibt erhalten
+        const v = koVar(c), T = KOV[c.key][v] || {}, ref = _st.call(this, {...c, koCheapF:null, _gmRef:1, gems:(c.gems || []).filter(g => g.type === 'foilgem')});   // _gmRef: ohne Deck-Bolster/Malice (15.12., sonst hob sich der Bonus auf: Overcharge FU+Bolster 3 statt 4); koCheapF raus: Battle-Tactics-Rabatt steckt in s.cost und bleibt erhalten
         for(const k of KOV_KEYS[c.key]){
           if(KOV_TOP.includes(k)) s[k] = Math.max(0, (s[k] || 0) - (ref[k] || 0) + (T[k] || 0));
           else if(k === 'delayed') s.delayed = !!T.delayed;
