@@ -3,7 +3,7 @@
    Test-Schalter: window.NM_TEST = true | 'all' (sichtbar + freigeschaltet) oder 'view' (sichtbar, echte Freischaltung noetig); oder localStorage 'abyssNmTest'.
    Determinismus: Affixe werden NUR beim Kampfaufbau (evFightStart2) und in Aktionen mit rng() gewuerfelt, nie in PREVIEW. Alles liegt in e.nmAfx / e.nmV / e.nmSt
    (Gegner-Objekt, Replay-/Koop-/Speicherstand ueber das Aktions-Log), stateStr traegt die Affixe. Normal/Easy/Hard bleiben rng-gleich. */
-const NM_LOCKED = true;
+const NM_LOCKED = false;   // 15.12.: vom Nutzer freigegeben (0.8.7)
 const nmTestMode = () => { try { const w = window.NM_TEST; if(w) return w === true ? 'all' : String(w); return localStorage.getItem('abyssNmTest') || ''; } catch(e){ return ''; } };
 const nmVisible = () => !NM_LOCKED || !!nmTestMode();
 const nmUnlockedReal = () => { try { return localStorage.getItem('abyssNmUnlock') === '1' || (typeof achGot === 'function' && achGot('diff_hard')); } catch(e){ return false; } };

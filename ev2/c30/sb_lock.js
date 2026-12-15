@@ -1,6 +1,6 @@
 /* 07.12.: Soulbinder-Klasse gesperrt (Rework in progress). Ersetzt die Sperre aus soulforge.js (Modul ausgetragen, Datei bleibt fuer spaeter).
    Alle drei Subklassen (Chainweaver, Runebinder, Soulforger) ausgegraut, nicht waehlbar, ohne Karten und Rollen; Glossar zeigt Hinweis. */
-const SB_LOCKED = ['runebinder'];   // 14.12.: Soulforger freigeschaltet (sforge2.js); 15.12.: Chainweaver freigeschaltet (chain_misc.js cwApplySpec), nur Runebinder bleibt gesperrt
+const SB_LOCKED = [];   // 15.12. abends: Runebinder freigeschaltet (0.8.7); 14.12.: Soulforger freigeschaltet (sforge2.js); 15.12.: Chainweaver freigeschaltet (chain_misc.js cwApplySpec), nur Runebinder bleibt gesperrt
 for(const sp of SPECS.soulbinder){ if(!SB_LOCKED.includes(sp.id)) continue;
   sp.locked = 'Rework in progress'; sp.starter = []; sp.desc = 'Rework in progress. This subclass is not available yet.';
   sp.passiveName = 'Rework in progress'; sp.passive = 'Coming back with a new card pool.'; sp.tag = 'Rework in progress'; }
