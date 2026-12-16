@@ -29,7 +29,7 @@ c3Add({
     txt:() => []},
   atonement:{name:'Atonement', rarity:'epic', cost:1, type:'skill', ax:{retain:1, calm:1, atone:3}, up:{ax:{atone:1}}, upText:'4 per effect',
     txt:(s, x, b) => { const h = c3Live(), n = h && h.m2 ? (h.m2.heals || 0) : 0;
-      return [`Heal ALL heroes ${m2v(x.atone, b('atone'))} for each healing effect you triggered this turn.${n ? ` <b class="up">(now ${x.atone * n})</b>` : ''}`]; }},
+      return [`Heal ALL heroes ${m2v(x.atone, b('atone'))} for each healing effect you triggered this turn.`]; }},
 }, 'mage', 'celestial');
 for(const k in CALM_ART){ CARD_ART[k] = CALM_ART[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${CALM_ART[k]}</svg>`; if(CARDS[k]) CARDS[k].art = () => SVG['card_' + k]; }
 FOIL_FIELDS.ax.push('atone');
