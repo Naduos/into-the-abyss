@@ -98,6 +98,7 @@ _files += ['vulnicon.js']   # 15.12.: Vulnerable-Statussymbol neu (gesprungener 
 _files += ['statusicons2.js']   # 16.12.: 56 Statussymbole neu gezeichnet (Verwechslungen/Platzhalter), Bewertung /tmp/iconpass/bewertung.md
 _files += ['anforge.js']   # 13.12.: Anomaly innen + Forge-Kartenwahl als eigene Event-Oberflaeche (Tabs, Risiko-Leiste); CSS + Basis-Patch am Dateiende
 _files += ['ctrbadge.js']   # 16.12.: Zaehler-Plakette (Ereignis x N) + 'Now:'-Wert auf 23 Karten mit Pro-Ereignis-Bonus (Inventar /tmp/counter/inventar.md)
+_files += ['intenticons.js']   # 16.12.: Gegner-Absichtssymbole neu (Runde 3, /tmp/intentneu3/icons.js), Huelle um intentHTML, SVG.atkKw_*
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
@@ -177,6 +178,7 @@ _js += '\n' + open(_D + 'nm_afx_icons.js').read() + '\n' + open(_D + 'nightmare.
 _js += '\n' + open(_D + 'soulhist.js').read()   # 15.12.: Soulbinder-Effekte (Chainweaver, Runebinder, Soulforger) in der Fight History
 _js += '\n' + open(_D + 'nm_prev.js').read()   # 15.12.: Nightmare-Affixe in Schadensvorschauen (Shattering in Incoming, Searing/Lacerating in DoT-Vorschau)
 _js += '\n' + open(_D + 'gem_lines.js').read()   # 16.12.: fehlende Gem-Zeilen (Lightning, Status, Vampire, ...) auf Karten mit eigenem Text zentral ergaenzen
+_js += '\n' + open(_D + 'enemyart2.js').read()   # 16.12.: Gegnerpass – 23 neue Gegnerkoerper (EA2 'gp_<key>', Citadel clockspider), Wolf-/Falken-Geist erben; Thistle/Oasis Bloom/Wraith/Banshee/Shade bleiben alt
 _js += '\n' + open(_D + 'histrecon.js').read()   # 16.12.: Kampfverlauf: Zustandsabgleich schliesst Luecken (HP, Block verbraucht, Stapel herunter), Bericht /tmp/histaudit/luecken.md
 _js += '\nrbInstallStats();'   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
