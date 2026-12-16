@@ -211,6 +211,8 @@ function lkTick(){
     for(const f of lkFlags){ const c = f.card; if(!c.isConnected) continue; const cs = getComputedStyle(c);
       const k = c.offsetLeft + ',' + c.offsetTop + ',' + c.offsetWidth + ',' + c.offsetHeight + '|' + cs.transform + '|' + cs.transformOrigin;
       if(k !== f.k){ f.k = k; const s = f.fw.style; s.left = c.offsetLeft + 'px'; s.top = c.offsetTop + 'px'; s.width = c.offsetWidth + 'px'; s.height = c.offsetHeight + 'px'; s.transform = cs.transform === 'none' ? '' : cs.transform; s.transformOrigin = cs.transformOrigin; } }
+    { const hv = lkHovered(), hc = hv != null ? cardEl(hv) : null, hr = hc ? hc.getBoundingClientRect() : null;   // Faehnchen anderer Karten nie ueber der angehobenen Karte (Text)
+      for(const f of lkFlags){ let hide = false; if(hr && f.id !== hv){ const r = f.fw.firstChild.getBoundingClientRect(); hide = r.right > hr.left && r.left < hr.right && r.bottom > hr.top && r.top < hr.bottom; } if(f.hide !== hide){ f.hide = hide; f.fw.style.visibility = hide ? 'hidden' : ''; } } }
     lkSpot(); lkMarks(); lkDock();
   } catch(e){ console.error('cwlink', e); }
   lkLoop = requestAnimationFrame(lkTick); }
