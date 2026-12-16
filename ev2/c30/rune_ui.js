@@ -41,24 +41,28 @@ if(!SB_LOCKED.includes('runebinder')) rbGlossInit();
 { const _a = rbApplySpec; rbApplySpec = function(){ const r = _a.apply(this, arguments); rbGlossInit(); return r; }; }
 /* ---------- CSS ---------- */
 { const st = document.createElement('style'); st.textContent = `
-.rbst{position:absolute;left:calc(-20px - var(--cwn,0) * 26px);top:31px;width:22px;z-index:7;display:flex;flex-direction:column;gap:3px;pointer-events:none}
-.rbsl{position:relative;width:22px;pointer-events:auto;cursor:help}
-.rbsl .bg{position:relative;display:block;width:22px;height:22px;box-sizing:border-box;border:2px solid #12081c;background:radial-gradient(circle at 34% 28%,#ffffffcc 0,var(--rc) 38%,color-mix(in srgb,var(--rc) 45%,#000) 100%);box-shadow:0 0 7px var(--rc),0 2px 3px #000a}
-.rbsl.a .bg{border-radius:50%}
-.rbsl.m .bg{border-radius:4px;transform:rotate(45deg) scale(.8)}
-.rbsl .bg::after{content:"";position:absolute;left:18%;top:10%;width:40%;height:22%;border-radius:50%;background:#fff8;transform:rotate(-25deg)}
-.rbsl .ic{position:absolute;left:0;top:0;width:22px;height:22px;display:flex;align-items:center;justify-content:center;pointer-events:none}
-.rbsl .ic svg{width:14px;height:14px;display:block;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
-.rbsl .pp{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5px;width:21px;margin:2px auto 0}
-.rbsl .pp u{display:block;width:5.5px;height:5.5px;box-sizing:border-box;border-radius:50%;border:1px solid #12081c;background:var(--rc);box-shadow:0 0 3px var(--rc);text-decoration:none}
-.rbsl.m .pp u{border-radius:1px;transform:rotate(45deg) scale(.9)}
-.rbsl .pp u.e{background:#2a1e36;box-shadow:none;border-color:color-mix(in srgb,var(--rc) 65%,#000)}
-.rbsl .x2{display:block;width:max-content;margin:2px auto 0;font:900 9px/10px Inter,sans-serif;color:#fff;background:#12081c;border:1px solid var(--rc);border-radius:5px;padding:0 3px}
-.rbsl.virt{display:none}
-.card:hover .rbsl.virt,.card.selected .rbsl.virt,.card.dragging .rbsl.virt{display:block}
-.rbsl.virt .bg{opacity:.7;border-style:dashed;border-color:var(--rc)}
-.rbrail{position:absolute;left:-1px;top:31px;bottom:14px;width:3px;z-index:2;pointer-events:none;border-radius:2px;opacity:.5;box-shadow:0 0 6px var(--rc0);background:linear-gradient(180deg,var(--rc0) 0 50%,var(--rc1) 50% 100%);-webkit-mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
-.rbsl.pop{animation:rbpop .45s ease-out}
+.rbst{position:absolute;z-index:5;left:12px;top:-12.75px;display:flex;flex-direction:row;align-items:center;gap:2px;padding:0 5px 0 14px;height:23px;box-sizing:border-box;border-radius:0 12px 12px 0;background:linear-gradient(#2e2040,#170d24);border:1.5px solid #12081c;box-shadow:inset 0 0 0 1px #6a4a8a,inset 0 1px 0 1px #8a6aaa55,0 2px 3px #000a;pointer-events:none}
+.card.rbimp>.cost,.card.rbprev>.cost{z-index:6}
+.card:has(>.cost.m2c) .rbst{left:15px}
+.rbsl{position:relative;flex:none;width:19px;height:19px;pointer-events:auto;cursor:help;filter:drop-shadow(0 0 2px color-mix(in srgb,var(--rc) 70%,transparent))}
+.rbsl.m{width:21px;height:21px}
+.rbsl>i{position:absolute;display:block;box-sizing:border-box}
+.rbsl.a>i{border-radius:50%}
+.rbsl.m>i{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}
+.rbsl .o{inset:0;background:#12081c}
+.rbsl .r{inset:1.3px}
+.rbsl .k{inset:4px;background:#12081c}
+.rbsl .b{inset:5px;background:radial-gradient(circle at 34% 28%,#ffffffcc 0,var(--rc) 40%,color-mix(in srgb,var(--rc) 45%,#000) 100%)}
+.rbsl.m .k{inset:4.6px}
+.rbsl.m .b{inset:5.8px}
+.rbsl .ic{position:absolute;inset:0;width:auto;height:auto;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.rbsl .ic svg{width:10px;height:10px;display:block;filter:drop-shadow(0 0 .8px #000) drop-shadow(0 0 .8px #000)}
+.rbsl .n{position:absolute;right:-5px;top:-5px;min-width:9px;height:10px;padding:0 1.5px;box-sizing:border-box;border-radius:5px;background:#12081c;border:1px solid var(--rc);font:900 7.5px/8px Inter,sans-serif;color:#fff;text-align:center;font-style:normal;z-index:2}
+.rbsl.virt,.rbst.allv{display:none}
+.card:hover .rbsl.virt,.card.selected .rbsl.virt,.card.dragging .rbsl.virt{display:block;opacity:.75}
+.card:hover .rbst.allv,.card.selected .rbst.allv,.card.dragging .rbst.allv,.rbprev .rbst.allv{display:flex}
+.rbsl.pop,.rbst.pop{animation:rbpop .45s ease-out}
+.rbst.pop{transform-origin:0 50%}
 @keyframes rbpop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1)}}
 .rbn{color:var(--rc)!important;text-shadow:0 0 5px color-mix(in srgb,var(--rc) 70%,transparent);font-weight:900}
 .rbln{color:var(--rc);font-weight:800;filter:brightness(1.2)}
@@ -134,17 +138,24 @@ function rbTip(x, virt){
   const T = RBI[x.t];
   return `${T.slot === 'amp' ? 'Amplification' : 'Modification'}: ${T.name} ${RB_EFFECT[x.t](x.v)}. ${x.t === 'echo' ? 'Used once' : (virt ? `Primed, ${x.ch} charge${x.ch > 1 ? 's' : ''} left` : `${x.ch} of ${x.cap} charges`)}${x.by != null && S.heroes && S.heroes[x.by] ? ` (by ${S.heroes[x.by].name})` : ''}${x.auto && x.pas ? ' (Runic Infusion)' : ''}`;
 }
-/* Siegel links am Kartenrand: Amplification rund oben, Modification Raute darunter, Ladungen als volle/leere Punkte (bis 5, ab 4 in zwei Reihen), durchgehende transparente Rille in den Imprint-Farben.
-   Chainweaver-Faehnchen belegen links x -17..13 ab y 24 (--cwn = Anzahl): dann rutscht der Stapel eine Spalte nach aussen (rune_seal.js setzt --cwn). */
+/* 16.12. (v2, Variante D): Siegel in einer lila Kapsel oben rechts neben der Kosten-Kugel, Mitte auf der oberen Randlinie, vor Resonating-/Chainweaver-Rahmen (Kapsel z 5, Kugel z 6).
+   Amplification rund, Modification Raute. Ladungen = Ring-Segmente (voll in Runenfarbe, verbraucht grau); ab 5 Ladungen durchgehender Ring als Anteil + kleine Zahl, Echo "×2". */
+const RB_GREY = '#6b6378', RB_SEP = '#12081c';
+function rbSegs(col, ch, cap){
+  const gap = cap >= 5 ? 0 : cap > 3 ? 20 : cap > 1 ? 24 : 0, d = 360 / cap, st = [];
+  for(let i = 0; i < cap; i++){ const c = i < ch ? col : RB_GREY, a = i * d, b = (i + 1) * d;
+    st.push(`${RB_SEP} ${a}deg ${a + gap / 2}deg`, `${c} ${a + gap / 2}deg ${b - gap / 2}deg`, `${RB_SEP} ${b - gap / 2}deg ${b}deg`); }
+  return `conic-gradient(from 0deg,${st.join(',')})`;
+}
 function rbSealHTML(m, o){
-  o = o || {}; let h = '', cols = [];
+  o = o || {}; const fr = s => { const x = m[s]; return !!(x && x.g && !RB_SEEN.has(x.g) && !o.mini && !PREVIEW); }; const all = ['amp', 'mod'].filter(s => m[s]), capPop = all.length && all.every(fr); let h = '', n = 0, nv = 0;
   for(const sl of ['amp', 'mod']){ const x = m[sl]; if(!x) continue; const virt = !!x.virt, col = RBI[x.t].col, fresh = x.g && !RB_SEEN.has(x.g) && !o.mini;
-    if(x.g && !o.mini) RB_SEEN.add(x.g); cols.push(col);
-    const cap = Math.max(x.cap || x.ch, x.ch, 1); let pp = '';
-    if(x.t === 'echo') pp = '<span class="x2">×2</span>'; else { let u = ''; for(let i = 0; i < cap; i++) u += `<u class="${i < x.ch ? '' : 'e'}"></u>`; pp = `<span class="pp">${u}</span>`; }
-    h += `<div class="rbsl ${sl[0]}${virt ? ' virt' : ''}${fresh && !PREVIEW ? ' pop' : ''}" style="--rc:${col}" data-sl="${sl}" data-t="${x.t}" data-tip="${(o.tip || rbTip)(x, virt).replace(/"/g, '&quot;')}"><i class="bg"></i><i class="ic">${SVG[RB_ICON_OF[x.t]] || ''}</i>${pp}</div>`; }
-  if(!cols.length) return '';
-  return `<div class="rbrail" style="--rc0:${cols[0]};--rc1:${cols[1] || cols[0]}"></div><div class="rbst">${h}</div>`;
+    if(x.g && !o.mini) RB_SEEN.add(x.g); n++; if(virt) nv++;
+    const cap = Math.max(x.cap || x.ch, x.ch, 1), ch = x.t === 'echo' ? 1 : x.ch;
+    const badge = x.t === 'echo' ? '<b class="n">×2</b>' : cap >= 5 ? `<b class="n">${ch}</b>` : '';
+    h += `<div class="rbsl ${sl[0]}${virt ? ' virt' : ''}${fresh && !PREVIEW && !capPop ? ' pop' : ''}" style="--rc:${col}" data-sl="${sl}" data-t="${x.t}" data-tip="${(o.tip || rbTip)(x, virt).replace(/"/g, '&quot;')}"><i class="o"></i><i class="r" style="background:${rbSegs(col, ch, cap)}"></i><i class="k"></i><i class="b"></i><i class="ic">${SVG[RB_ICON_OF[x.t]] || ''}</i>${badge}</div>`; }
+  if(!n) return '';
+  return `<div class="rbst${nv === n ? ' allv' : ''}${capPop ? ' pop' : ''}">${h}</div>`;
 }
 function rbPlaques(el, c){
   try { const m = rbEff(c); if(!m || !(m.amp || m.mod)) return; const h = rbSealHTML(m); if(!h) return; el.classList.add('rbimp'); el.insertAdjacentHTML('beforeend', h);
@@ -197,8 +208,8 @@ function rbInfuseOne(c, i){
     done(beam.animate([{opacity:0, transform:'scaleY(.1)'}, {opacity:.9, transform:'scaleY(1)', offset:.35}, {opacity:0, transform:'scaleY(1)'}], {duration:T(620), easing:'ease-out'}), beam);
     const gl = mk('left:50%;top:78px;width:50px;height:50px;margin:-25px 0 0 -25px;opacity:0;filter:drop-shadow(0 0 6px ' + col + ')', (SVG.rbEdgeIcon || '').replace('<svg', '<svg style="width:50px;height:50px"'));
     done(gl.animate([{opacity:0, transform:'translateY(-46px) scale(1.7)'}, {opacity:1, transform:'translateY(0) scale(1)', offset:.5}, {opacity:1, transform:'scale(1.12)', offset:.75}, {opacity:0, transform:'scale(.8)'}], {duration:T(760), delay:T(120), easing:'ease-out', fill:'backwards'}), gl);
-    const pl = el.querySelector('.rbsl.a .bg');
-    if(pl){ const ring = document.createElement('span'); ring.style.cssText = `position:absolute;inset:-5px;border-radius:50%;border:2px solid ${col};pointer-events:none;opacity:0;box-shadow:0 0 8px ${col}`; pl.appendChild(ring);
+    const pl = el.querySelector('.rbsl.a');
+    if(pl){ const ring = document.createElement('span'); ring.style.cssText = `position:absolute;inset:-4px;border-radius:50%;z-index:3;border:2px solid ${col};pointer-events:none;opacity:0;box-shadow:0 0 8px ${col}`; pl.appendChild(ring);
       done(ring.animate([{opacity:0, transform:'scale(.5)'}, {opacity:1, transform:'scale(1.05)', offset:.4}, {opacity:0, transform:'scale(1.9)'}], {duration:T(520), delay:T(440), easing:'ease-out', fill:'backwards'}), ring);
       try { pl.animate([{transform:'scale(1)'}, {transform:'scale(1.35)', offset:.5}, {transform:'scale(1)'}], {duration:T(360), delay:T(440), easing:'ease-out'}); } catch(e){} }
   } catch(e){ console.error(e); } }, T(380) + i * T(140));

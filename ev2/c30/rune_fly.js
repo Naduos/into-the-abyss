@@ -1,4 +1,4 @@
-/* === Runebinder 16.12.: Lichtfunke-Flug (Imprint vergeben), Verbrauchs-Animation am Siegel (Ladung springt ab, letztes Siegel zerspringt, Echo-Geisterkarte), Siegel-Versatz bei Chainweaver-Faehnchen ===
+/* === Runebinder 16.12.: Lichtfunke-Flug (Imprint vergeben), Verbrauchs-Animation am Siegel (Ring-Segment blitzt, wird grau, Splitter in Segmentrichtung; letztes Siegel zerspringt; Echo-Geisterkarte). Siegel-Kapsel oben neben der Kosten-Kugel (rune_ui.js) ===
    Nur Darstellung (lokale DOM-Ebene #rbFly, kein Spielzustand, nichts davon in PREVIEW/Sim). Alle Clients fuehren rbGive/rbConsume deterministisch aus, deshalb sieht jeder den Flug auch in fremden Haenden. */
 function rbLayer(){   // Ebene IN #stage (sonst liegt sie hinter der Buehne); _k = Buehnen-Skalierung, rbL() rechnet Bildschirm- in Ebenen-Koordinaten um
   const st = document.getElementById('stage') || document.body;
@@ -20,7 +20,7 @@ function rbSpark(P0, P1, col, onArrive){
     const d = mk(`width:${sz}px;height:${sz}px;margin:-${sz / 2}px 0 0 -${sz / 2}px;border-radius:50%;background:radial-gradient(circle,${n ? col : '#fff'} 0,${col} 45%,transparent 75%);box-shadow:0 0 ${n ? 6 : 12}px ${col};opacity:0`);
     rbAnim(d, path(), {duration:dur, delay:n * T(38), easing:'ease-in-out'}); rbAnim(d, [{opacity:0}, {opacity:o, offset:.08}, {opacity:o, offset:.92}, {opacity:0}], {duration:dur, delay:n * T(38)}); }
   setTimeout(() => { try {
-    const ring = mk(`width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid ${col};box-shadow:0 0 14px ${col},inset 0 0 8px ${col};left:${b[0]}px;top:${b[1]}px;opacity:0`);
+    const ring = mk(`width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid ${col};box-shadow:0 0 14px ${col},inset 0 0 8px ${col};left:${b[0]}px;top:${b[1]}px;opacity:0`);
     rbAnim(ring, [{opacity:0, transform:'scale(.3)'}, {opacity:.95, transform:'scale(.9)', offset:.35}, {opacity:0, transform:'scale(1.6)'}], {duration:T(520)});
     if(onArrive) onArrive(); } catch(e){} }, dur + T(190));
   setTimeout(() => nodes.forEach(n => n.remove()), dur + T(900));
@@ -33,7 +33,8 @@ function rbFly(c, t, o){
     const src = by && by.el && by.el.querySelector('.sprite'); if(!src || !src.isConnected) return;
     const ow = o.hero || (c ? rbOwner(c) : null), sr = src.getBoundingClientRect(), P0 = [sr.x + sr.width * .55, sr.y + sr.height * .3];
     let P1 = null;
-    if(c){ const ce = [...document.querySelectorAll('#hand .card')].find(e => e._card && e._card.id === c.id); if(ce){ const r = ce.getBoundingClientRect(); P1 = [r.x + r.width / 2, r.y + 34]; } }
+    if(c){ const ce = [...document.querySelectorAll('#hand .card')].find(e => e._card && e._card.id === c.id); if(ce){ const sg = ce.querySelector('.rbsl.' + RBI[t].slot[0]) || ce.querySelector('.rbst');   // 16.12. v2: Ziel = Mitte des Siegels (Kapsel oben neben der Kugel)
+      if(sg){ const r = sg.getBoundingClientRect(); P1 = [r.x + r.width / 2, r.y + r.height / 2]; } else { const r = ce.getBoundingClientRect(); P1 = [r.x + 36 * r.width / (ce.offsetWidth || r.width), r.y]; } } }
     if(!P1 && ow && ow.el){ const sp2 = ow.el.querySelector('.sprite'); if(sp2){ const r = sp2.getBoundingClientRect(); P1 = [r.x + r.width / 2, r.y + r.height * .3]; } }
     if(!P1 || Math.hypot(P1[0] - P0[0], P1[1] - P0[1]) < 30) return;
     rbSpark(P0, P1, col);
@@ -56,30 +57,34 @@ function rbShards(host, col, n, rad, T, delay, ox, oy){
   for(let i = 0; i < n; i++){ const sh = document.createElement('i'); sh.style.cssText = `position:absolute;left:${ox}px;top:${oy}px;width:7px;height:7px;background:${col};border:1.5px solid #12081c;clip-path:polygon(0 0,100% 30%,40% 100%);pointer-events:none`; host.appendChild(sh);
     const ang = (i * (360 / n) + 20) * Math.PI / 180; rbAnim(sh, [{opacity:0, transform:'translate(0,0) rotate(0)'}, {opacity:1, offset:.12}, {opacity:0, transform:`translate(${Math.cos(ang) * rad}px,${Math.sin(ang) * rad}px) rotate(${i * 70}deg) scale(.5)`}], {duration:T(640), delay}); } }
 function rbSpendFx(h, c, B, A){
-  const L = rbLayer(), k = L._k, T = ms => ms / rbSp(); let cx, cy;
+  const L = rbLayer(), T = ms => ms / rbSp(); let cx, cy;
   if(RB_GH && RB_GH.id === c.id){ cx = RB_GH.cx; cy = RB_GH.cy; }
   else { const sp = h.el && h.el.querySelector('.sprite'); if(!sp) return; const r = sp.getBoundingClientRect(); cx = r.x + r.width / 2; cy = r.y - 90; }
   const wrap = document.createElement('div'); { const q = rbL(L, [cx, cy]); wrap.style.cssText = `position:absolute;left:${q[0]}px;top:${q[1]}px;width:0;height:0;pointer-events:none`; }
   const el = makeCard(c); el.style.cssText += ';position:absolute;left:-70px;top:-107px;margin:0;transform:none;pointer-events:none;z-index:1'; el.classList.remove('selected', 'playing'); wrap.appendChild(el); L.appendChild(wrap);
+  /* Siegel im Zustand VOR dem Verbrauch zeigen (B), dann am Siegel abbauen */
+  el.querySelectorAll('.rbst').forEach(n => n.remove()); { const hh = rbSealHTML(B, {mini:true}); if(hh){ el.classList.add('rbimp'); el.insertAdjacentHTML('beforeend', hh); } }
   rbAnim(wrap, [{opacity:.96, transform:'translateY(0)'}, {opacity:.96, transform:'translateY(-12px)', offset:.5}, {opacity:0, transform:'translateY(-34px)'}], {duration:T(1350), easing:'ease-out'});
   let ghost = false;
-  for(const sl of ['amp', 'mod']){ const x = B[sl]; if(!x) continue; const a = A[sl], s = el.querySelector('.rbsl.' + sl[0]); if(!s) continue; const col = RBI[x.t].col, bg = s.querySelector('.bg'), ic = s.querySelector('.ic');
-    const ended = !a || a.g !== x.g, spent = !ended && a.ch < x.ch && x.t !== 'echo', dots = [...s.querySelectorAll('.pp u:not(.e)')], last = dots[dots.length - 1];
-    rbAnim(s, [{transform:'scale(1)', filter:'brightness(1)'}, {transform:'scale(1.4)', filter:'brightness(1.9) drop-shadow(0 0 8px #fff)', offset:.3}, {transform:'scale(1)', filter:'brightness(1)'}], {duration:T(560), delay:T(260)});
-    if(last && x.t !== 'echo'){ rbAnim(last, [{background:col, boxShadow:`0 0 4px ${col}`}, {background:col, offset:.35}, {background:'#2a1e36', boxShadow:'none'}], {duration:T(500), delay:T(380)});
-      rbShards(last, col, 4, 22, T, T(430), 2, 2); }
-    if(ended){ const d0 = T(900);
-      rbAnim(bg, [{opacity:1}, {opacity:1, offset:.35}, {opacity:0, transform:(sl === 'mod' ? 'rotate(45deg) ' : '') + 'scale(1.7)'}], {duration:T(620), delay:d0});
-      if(ic) rbAnim(ic, [{opacity:1}, {opacity:1, offset:.35}, {opacity:0, transform:'translateY(-8px) scale(.6)'}], {duration:T(620), delay:d0});
-      rbShards(s, col, 6, 30, T, d0 + T(120), 11, 11);
-      const rail = el.querySelector('.rbrail'); if(rail && !A.amp && !A.mod) rbAnim(rail, [{opacity:.5}, {opacity:0}], {duration:T(500), delay:d0});
+  for(const sl of ['amp', 'mod']){ const x = B[sl]; if(!x) continue; const a = A[sl], s = el.querySelector('.rbsl.' + sl[0]); if(!s) continue; const col = RBI[x.t].col;
+    const ended = !a || a.g !== x.g, cap = Math.max(x.cap || x.ch, x.ch, 1), i = Math.max(0, (x.t === 'echo' ? 1 : x.ch) - 1), w = s.offsetWidth || 19;
+    rbAnim(s, [{transform:'scale(1)', filter:'brightness(1)'}, {transform:'scale(1.35)', filter:'brightness(1.8)', offset:.3}, {transform:'scale(1)', filter:'brightness(1)'}], {duration:T(560), delay:T(200)});
+    /* Segment der verbrauchten Ladung: weiss aufblitzen, dann grau; Splitter fliegen in Segmentrichtung */
+    const d = 360 / cap, g = cap >= 5 ? 0 : cap > 3 ? 10 : cap > 1 ? 12 : 0, arc = cc => `conic-gradient(from 0deg,transparent 0 ${i * d + g}deg,${cc} ${i * d + g}deg ${(i + 1) * d - g}deg,transparent ${(i + 1) * d - g}deg)`;
+    const k = s.querySelector('.k'), mkr = bgc => { const e = document.createElement('i'); e.className = 'r'; e.style.background = bgc; s.insertBefore(e, k); return e; };
+    const gr = mkr(arc(RB_GREY)), fl = mkr(arc('#fff'));
+    rbAnim(fl, [{opacity:0}, {opacity:1, offset:.4}, {opacity:0}], {duration:T(500), delay:T(400)});
+    rbAnim(gr, [{opacity:0}, {opacity:0, offset:.45}, {opacity:1}], {duration:T(500), delay:T(400)});
+    const ang = ((i + .5) * d - 90) * Math.PI / 180;
+    for(let q = 0; q < 4; q++){ const sh = document.createElement('i'); sh.style.cssText = `position:absolute;left:${w / 2 - 3}px;top:${w / 2 - 3}px;width:6px;height:6px;background:${col};border:1.2px solid #12081c;clip-path:polygon(0 0,100% 30%,40% 100%);pointer-events:none;z-index:3;opacity:0`; s.appendChild(sh);
+      const an = ang + (q - 1.5) * .5; rbAnim(sh, [{opacity:0, transform:`translate(${Math.cos(an) * 8}px,${Math.sin(an) * 8}px)`}, {opacity:1, offset:.15}, {opacity:0, transform:`translate(${Math.cos(an) * 26}px,${Math.sin(an) * 26}px) rotate(${q * 80}deg) scale(.5)`}], {duration:T(640), delay:T(520)}); }
+    const nb = s.querySelector('.n'); if(nb && x.t !== 'echo' && !ended) setTimeout(() => { nb.textContent = Math.max(0, x.ch - 1); }, T(700));
+    if(ended){ const d0 = T(950), parts = [...s.querySelectorAll('i,b')];
+      parts.forEach(p => rbAnim(p, [{opacity:1}, {opacity:1, offset:.35}, {opacity:0, transform:'scale(1.6)'}], {duration:T(600), delay:d0}));
+      rbShards(s, col, 6, 28, T, d0 + T(100), w / 2 - 3, w / 2 - 3);
+      if(!A.amp && !A.mod){ const st = el.querySelector('.rbst'); if(st) rbAnim(st, [{opacity:1}, {opacity:0, transform:'scaleX(.6)'}], {duration:T(450), delay:d0 + T(250)}); }
       if(x.t === 'echo') ghost = true; } }
-  if(ghost){ const gh = makeCard(c); gh.style.cssText += ';position:absolute;left:-70px;top:-107px;margin:0;transform:none;pointer-events:none;z-index:0;filter:sepia(1) hue-rotate(220deg) saturate(2.5) brightness(1.15) drop-shadow(0 0 10px #e0c8ff)'; gh.querySelectorAll('.rbst,.rbrail').forEach(e => e.remove()); wrap.insertBefore(gh, el);
+  if(ghost){ const gh = makeCard(c); gh.style.cssText += ';position:absolute;left:-70px;top:-107px;margin:0;transform:none;pointer-events:none;z-index:0;filter:sepia(1) hue-rotate(220deg) saturate(2.5) brightness(1.15) drop-shadow(0 0 10px #e0c8ff)'; gh.querySelectorAll('.rbst').forEach(e => e.remove()); wrap.insertBefore(gh, el);
     rbAnim(gh, [{opacity:0, transform:'translate(0,0)'}, {opacity:0, offset:.2}, {opacity:.65, transform:'translate(46px,-8px)', offset:.6}, {opacity:0, transform:'translate(78px,-4px)'}], {duration:T(1250), delay:T(300)}); }
-  setTimeout(() => wrap.remove(), T(1500));
+  setTimeout(() => wrap.remove(), T(1600));
 }
-/* ---------- Siegel neben die Chainweaver-Faehnchen (links x -17..13) schieben ---------- */
-if(typeof lkBuild === 'function'){ const _lb = lkBuild; lkBuild = function(){ const r = _lb.apply(this, arguments);
-    try { document.querySelectorAll('#hand .card').forEach(e => e.style.removeProperty('--cwn'));
-      if(typeof lkFlags !== 'undefined') for(const f of lkFlags) if(f.card && f.fw && f.fw.querySelector('.tw')) f.card.style.setProperty('--cwn', 1); } catch(e){}
-    return r; }; }
