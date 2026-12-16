@@ -126,6 +126,14 @@ function gmvValueFn(c, s, base){
       if(v) add(flat('heal', C3_VAL_HEAL_AX), v);
     } catch(e){ console.error(e); }
     return s; }
+/* 16.12.: Felder, die Value (Typ 'damage') und Protection erhoehen = Schaden-/Block-/Heilwerte in ax/kx. Resonating (chain_core.js sbScale) skaliert genau dieselben Felder (ohne Pro-X-Werte aus GMV_PER und ohne Prozent-Boni). */
+let GMV_VN = null, GMV_VN_C = null;
+window.gmvValueNames = function(){
+  const C = gmvCat(); if(GMV_VN && GMV_VN_C === C) return GMV_VN;
+  const flat = (k, extra) => [...new Set([...C[k].names, ...extra])].filter(f => !GMV_PER.has(f));
+  GMV_VN_C = C;
+  return GMV_VN = new Set([...flat('dmg', GEM_FLEX.dmg.fields.filter(f => f !== 'hymn')), ...flat('block', GEM_FLEX.blk.fields.filter(f => f !== 'pbBlk')), ...flat('heal', C3_VAL_HEAL_AX)]);
+};
 { const _st0 = stats; stats = function(c){ const s = _st0.apply(this, arguments); return gmvKo(c) ? s : gmvValueFn(c, s, () => _st0.call(this, {...c, gems:[]})); }; }
 GMV_LATE.push((c, s) => gmvValueFn(c, s, () => stats({...c, gems:[]})));
 
