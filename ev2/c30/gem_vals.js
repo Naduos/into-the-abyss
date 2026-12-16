@@ -34,7 +34,7 @@ const GMV_ORDER = ['dmg', 'block', 'heal', 'hot', 'poison', 'burn', 'bleed', 'bu
 const GMV_BUFF_NO = ['acChoir', 'acMouths', 'avatarWild', 'communion', 'dbEndless', 'dmthief', 'dwLDreamer', 'enduring', 'eternalFlame', 'forbidden', 'heartabyss', 'koDown', 'koSplash', 'koTricked', 'moc', 'raBulwark', 'raCorridor', 'raKeystone', 'retInc',
   'sgCurtain', 'sgForte', 'sgGoat', 'sgMagnum', 'sgPlatinum', 'sgPoly', 'swEndless', 'swPerfect', 'unbound'];
 const GMV_NAME = {dmg:'damage', block:'Block', heal:'Heal', hot:'Heal over Time', poison:'Poison', burn:'Burn', bleed:'Bleed', buff:'buffs', res:'resources', debuff:'debuffs', self:'self-inflicted debuffs', draw:'card draw', energy:'Energy', gold:'Gold', pct:'percent values'};
-const GMV_PER = new Set(['dwPer', 'nbPer', 'perCard', 'perHeal', 'rfSing', 'swAtk', 'swSBu', 'whPer', 'whSwPer', 'thPer', 'goldAmt', 'spendMomentum', 'perFive', 'consumeBleed', 'consumePayback', 'perDepth', 'perServant', 'sgPerDebuff', 'sgGrand', 'sgMicDrop',
+const GMV_PER = new Set(['dwPer', 'nbPer', 'perCard', 'perHeal', 'rfSing', 'swAtk', 'swSky', 'swSBu', 'whPer', 'whSwPer', 'thPer', 'goldAmt', 'spendMomentum', 'perFive', 'consumeBleed', 'consumePayback', 'perDepth', 'perServant', 'sgPerDebuff', 'sgGrand', 'sgMicDrop',
   'rfHeart', 'rfInscribed', 'swSB', 'dmRehab', 'feastPer', 'bhBlk', 'swCard', 'swSC', 'swSW', 'sgCrowdSurf', 'nmBlock', 'perServantBlock']);   // Pro-Stapel/Pro-Karte-Werte
 let GMV_C = null;
 function gmvCat(){

@@ -43,7 +43,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 .cwTargeting .unit.player:hover .sprite{filter:drop-shadow(0 0 16px #5aff8a) brightness(1.15)}
 /* 16.12.: Link-Anzeige. Rahmen je Paar (Karte), Faehnchen in einer Ebene UEBER allen Handkarten (#cwFlags in #hand), Spotlight, Marken unter den Helden */
 .cwring{position:absolute;inset:-4px;border-radius:14px;pointer-events:none;z-index:3;box-shadow:0 0 0 3px var(--c1),0 0 0 6px var(--c2),0 0 10px 4px color-mix(in srgb,var(--c1) 55%,transparent)}
-#cwFlags{position:absolute;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+#cwFlags{position:absolute;left:0;top:0;width:0;height:0;z-index:6;pointer-events:none}
 #cwFlags .fw{position:absolute;pointer-events:none}
 #cwFlags .tabs{position:absolute;left:-17px;top:24px;display:flex;flex-direction:column;gap:4px}
 #cwFlags .tw{filter:drop-shadow(1.5px 0 0 #120a1c) drop-shadow(-1.5px 0 0 #120a1c) drop-shadow(0 1.5px 0 #120a1c) drop-shadow(0 -1.5px 0 #120a1c) drop-shadow(0 2px 2px #0008)}
@@ -68,7 +68,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 #playerSide .unit.player{transition:filter .18s}
 #playerSide.cwsp .unit.player.cwdim{filter:brightness(.4) saturate(.4)}
 #playerSide .unit.player.cwlit .sprite{filter:drop-shadow(0 0 3px var(--lc)) drop-shadow(0 0 10px var(--lc)) brightness(1.12)}
-#cwMarks{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none;z-index:26}
+#cwMarks{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none;z-index:0}
 #cwMarks .base{position:absolute;pointer-events:none;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 14px var(--c);animation:cwhlin .9s ease-out 1}
 #cwMarks .ch{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:2px 6px 2px 4px;border-radius:10px;background:linear-gradient(#2a2238,#141020);border:2px solid var(--c0);box-shadow:0 0 8px color-mix(in srgb,var(--c0) 70%,transparent),0 2px 4px #000a,inset 0 1px 0 #fff2;pointer-events:auto;cursor:default;transition:transform .15s}
 #cwMarks .ch svg.lk{width:14px;height:14px}
@@ -92,7 +92,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 #cwPick .cwp-b{display:flex;gap:10px;margin-top:6px}`;
   document.head.appendChild(st); }
 const stage = () => document.querySelector('#stage');
-const mk = (id, cls) => { let e = document.getElementById(id); if(!e){ e = document.createElement('div'); e.id = id; if(cls) e.className = cls; const s = stage(); if(s) s.appendChild(e); } return e; };
+const mk = (id, cls) => { let e = document.getElementById(id); if(!e){ e = document.createElement('div'); e.id = id; if(cls) e.className = cls; const s = stage(); if(s){ const hd = id === 'cwMarks' && document.getElementById('hand'); if(hd && hd.parentElement === s) s.insertBefore(e, hd); else s.appendChild(e); } } return e; };
 /* ---------- Plaketten und Resonating auf Handkarten ---------- */
 const partnerOf = (e, id) => findCard(e.a === id ? e.b : e.a);
 const heroName = u => u ? u.name : 'a hero';
