@@ -316,3 +316,12 @@ C3H.acLitany = {need:h => acLitElig(h, null).length ? '' : 'No card to whisper t
         const e = c.createGain(); e.gain.setValueAtTime(0, t); e.gain.linearRampToValueAtTime(.05 - i * .02, t + .14); e.gain.exponentialRampToValueAtTime(.0001, t + .6);
         ns.connect(bp); bp.connect(e); e.connect(g.sfx); if(g.sfxRev) e.connect(g.sfxRev); ns.start(t); ns.stop(t + .65); });
     } catch(e){} }; }
+
+/* 16.12.: Sanity-Kosten aller Acolyte-Karten -20 % (Rundung auf ganze Zahl, mind. 1): 5 -> 4, 7 -> 6, 10 -> 8. Upgrade-Delta und Stufen-Texte laufen mit (Thousand Eyes -2 bleibt: 6 -> 4; Black Tide Stufe 50 %: +4 statt +5). */
+(() => {
+  const f = n => Math.max(1, Math.round(n * 0.8));
+  for(const k in CARDS){ const c = CARDS[k]; if(!c || c.spec !== 'acolyte' || c.acSanity20) continue;
+    if(c.sanityCost > 0) c.sanityCost = f(c.sanityCost);
+    for(const t of (c.tiers || [])) if(t[1] && t[1].sanityCost > 0){ const o = t[1].sanityCost; t[1].sanityCost = f(o); t[2] = String(t[2]).replace('+' + o + ' Sanity', '+' + t[1].sanityCost + ' Sanity'); }
+    c.acSanity20 = true; }
+})();

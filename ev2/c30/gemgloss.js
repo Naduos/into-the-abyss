@@ -67,7 +67,7 @@ function ggItem(t, accent, minShow){
   if(!tiers.length) return '';
   const lo = tiers[0], hi5 = tiers.filter(x => x <= 5).pop() || tiers[tiers.length - 1];
   const hide6 = tiers.includes(6) && !GGSEEN.has(t); const e = ggEffect(T, tiers, hide6); const chips = e.chips.slice();
-  if(T.attackOnly && !T.noOnlyLabel) chips.unshift((T.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only') + (T.noAoe ? ', not ALL-enemy' : ''));
+  if(T.attackOnly && !T.noOnlyLabel) chips.unshift((T.onlyLabel || (T.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only')) + (T.noAoe ? ', not ALL-enemy' : ''));
   const dim = [];
   if(T.noFleet) dim.push('Never Fleeting');
   const mr = ggRar(lo);

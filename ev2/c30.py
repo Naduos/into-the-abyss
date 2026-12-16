@@ -1195,3 +1195,11 @@ R("""<b>${k + 1}. ${o.name}</b><span>${o.text}</span></button>`).join('')}
     </div>`;
   $('#stage').appendChild(box);
   const done = id =>""")
+
+def _RO(a, b):
+    global s
+    if s.count(a) == 1: s = s.replace(a, b)   # Altfassung evtl. schon ersetzt (Zweitfassung)
+# 16.12.: Lightning-Edelstein: Filtertext "Cards that deal damage" statt "Attacks only" (T.onlyLabel; Filter selbst unveraendert, attackOnly + canSocket0 lassen Karten mit direktem Schaden zu)
+_RO("""${t.attackOnly ? `<div class="gt-only">Attacks only${t.noAoe""", """${t.attackOnly ? `<div class="gt-only">${t.onlyLabel || 'Attacks only'}${t.noAoe""")
+_RO("""${T.attackOnly ? '<span class="gt-only"> (Attacks only' + (T.noAoe""", """${T.attackOnly ? '<span class="gt-only"> (' + (T.onlyLabel || 'Attacks only') + (T.noAoe""")
+R("""(t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only') + (t.noAoe ? ' (not ALL-enemy)' : '') : ''].filter(Boolean)""", """(t.onlyLabel || (t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only')) + (t.noAoe ? ' (not ALL-enemy)' : '') : ''].filter(Boolean)""")
