@@ -94,6 +94,7 @@ const nmSpent = (e, id) => !!(e.nmSt && ((id === 'undying' && e.nmSt.undyingUsed
 .uname .nmpre.nm-in{animation:nmPreIn 1.1s cubic-bezier(.22,.8,.3,1) both}
 .uname .nmpre .nmglow{position:absolute;inset:-2px -6px;border-radius:8px;background:radial-gradient(closest-side,rgba(255,80,130,.55),rgba(255,80,130,0));opacity:0;pointer-events:none}
 .uname .nmpre{position:relative}
+.uname .nmpre.nm-two{white-space:nowrap;margin-left:-20px;margin-right:-20px;line-height:1.1}
 .uname .nmpre.nm-in .nmglow{animation:nmGlow 1.1s ease-out both}
 .status.nm-in>svg{animation:nmIcoIn .9s cubic-bezier(.22,.8,.3,1) both}
 .status.nm-in-x::after{content:'';position:absolute;inset:-3px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,90,140,.6),rgba(255,90,140,0));animation:nmGlow 1s ease-out both;pointer-events:none}
@@ -112,12 +113,13 @@ function nmDecorate(e){
     if(!e || !e.el || e.hero) return;
     try { if(e.nmAfx && e.nmAfx.length && !e.dead && !PREVIEW && typeof nmAuraOn === 'function') nmAuraOn(e); else if(typeof nmAuraOff === 'function') nmAuraOff(e); } catch(x){}   // Partikel-Aura (nm_aura.js)
     const un = e.el.querySelector(':scope > .uname'); if(!un) return;
-    const want = e.nmAfx && e.nmAfx.length ? NM_AFX_D[e.nmAfx[0]].name : '', tn0 = [...un.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
+    const want = e.nmAfx && e.nmAfx.length ? e.nmAfx.map(i => NM_AFX_D[i].name).join(', ') : '', tn0 = [...un.childNodes].find(n => n.nodeType === 3 && n.textContent.trim());
     let sp = un.querySelector(':scope > .nmpre'), anim = false;
     if(want && (!sp || sp.dataset.p !== want)){
       if(sp) sp.remove();
       anim = !e._nmShown && !PREVIEW; e._nmShown = 1;
       sp = document.createElement('span'); sp.className = 'nmpre' + (anim ? ' nm-in' : ''); sp.dataset.p = want; sp.innerHTML = want + '<i class="nmglow"></i>';
+      if(e.nmAfx.length > 1){ sp.classList.add('nm-two'); sp.style.fontSize = (want.length > 24 ? .66 : want.length > 18 ? .74 : .82) + 'em'; }
       un.insertBefore(sp, tn0 || null);
     } else if(!want && sp) sp.remove();
     for(const id of (e.nmAfx || [])){
