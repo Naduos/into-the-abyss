@@ -4,15 +4,9 @@
 @keyframes a3On{from{opacity:0}to{opacity:1}}
 #playerSide .unit.player.dead[data-death^="a3"] .a3-tmp{display:none}
 /* Singer: Herkunftspunkte an die neuen Figuren angepasst */
-#playerSide .unit.player.dead[data-death="sgfairy"] .sgm-wings{transform-origin:62px 96px}
 #playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-legs{transform-origin:62px 152px}
 #playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-up{transform-origin:62px 116px}
 #playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-point{transform-origin:82px 80px}
 #playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-head{transform-origin:62px 70px}
 #playerSide .unit.player.dead[data-death="sgmicdrop"] .sgr-mic{transform-origin:70px 70px}
 /* Pop Idol: Mic Drop, dann umfallen */
-/* Melody: verpufft in Musiknoten */
-#playerSide .unit.player.dead[data-death="sgfairy"] .sprite>svg{transform-origin:50% 62%;animation:a3NotePoof .62s ease-in forwards}
-#playerSide .unit.player.dead[data-death="sgfairy"] .sgm-wings{animation:none}
-#playerSide .unit.player.dead[data-death="sgfairy"] .deathprop{animation-delay:0s;animation-duration:.05s}
-@keyframes a3NotePoof{0%{transform:none;opacity:1;filter:none}38%{transform:translateY(-4px) scale(1.04);opacity:1;filter:brightness(1.7) drop-shadow(0 0 10px #fff0a0)}100%{transform:translateY(-10px) scale(.5);opacity:0;filter:brightness(2.4) blur(3px)}}

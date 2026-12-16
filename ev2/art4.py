@@ -8,7 +8,7 @@
 # 2) Die neuen Figuren (JS + CSS) kommen ans Ende des Hauptskripts, die Todesklänge (*_snd.py) in die hdeath-Tabelle.
 import re as _re
 _A4 = '/home/claude/ev2/art4/'
-_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial', 'deadeye', 'stormweaver', 'rift', 'druid', 'tidecaller']
+_A4_SPECS = ['gladiator', 'barbarian', 'dreamweaver', 'acolyte', 'thief', 'chainweaver', 'runebinder', 'soulforger', 'elemental', 'knockout', 'nightfighter', 'drunkmaster', 'dissrapper', 'popidol', 'celestial', 'deadeye', 'stormweaver', 'rift', 'druid', 'tidecaller', 'melody']
 
 def _a4rm(old, new=''):
     global s

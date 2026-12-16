@@ -1,0 +1,95 @@
+/* Melody (Neuentwurf 16.12.): Dauer-Idle (alle Perioden teilen 8 s -> nahtlos) und Tod a4melody */
+.ml-float,.ml-shadow,.ml-wingL,.ml-wingR,.ml-wingUp,.ml-wingLo,.ml-hairback,.ml-skirt,.ml-chest,.ml-head,.ml-armL,.ml-armR,.ml-palm,.ml-legR,.ml-mouth,.ml-eyes,.ml-n1,.ml-n2,.ml-n3,.ml-aura,.ml-gem,.ml-bow,.ml-stamen,.ml-bellglow{transform-box:view-box}
+/* Schweben (4 s) mit Schatten im Takt */
+.ml-float{transform-origin:62px 110px;animation:mlFloat 4s ease-in-out infinite}
+.ml-shadow{transform-origin:62px 158px;animation:mlShadow 4s ease-in-out infinite}
+@keyframes mlFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.2px)}}
+@keyframes mlShadow{0%,100%{transform:none;opacity:.32}50%{transform:scaleX(.86);opacity:.24}}
+/* Flügel: schnelles, weiches Schwirren (0,5 s), Unterflügel leicht versetzt */
+.ml-wingL{transform-origin:61px 88px;animation:mlWing .5s ease-in-out infinite}
+.ml-wingR{transform-origin:61px 88px;animation:mlWing .5s ease-in-out infinite}
+.ml-wingLo{transform-origin:60px 91px;animation:mlWingLo .5s ease-in-out -.12s infinite}
+@keyframes mlWing{0%,100%{transform:none}50%{transform:scaleX(.8) skewY(-3deg)}}
+@keyframes mlWingLo{0%,100%{transform:none}50%{transform:rotate(6deg)}}
+/* Haare und Rock schwingen gegenläufig zum Schweben (4 s), Brust atmet (4 s) */
+.ml-hairback{transform-origin:62px 52px;animation:mlHair 4s ease-in-out -.6s infinite}
+@keyframes mlHair{0%,100%{transform:skewX(1.4deg)}50%{transform:skewX(-1.4deg) scaleY(1.012)}}
+/* langes Haar: Spitzen schwingen verzögert nach (zweite, phasenversetzte Welle ab Hüfthöhe) */
+.ml-hairtail{transform-box:view-box;transform-origin:62px 96px;animation:mlHairT 4s ease-in-out -1.5s infinite}
+@keyframes mlHairT{0%,100%{transform:skewX(2.2deg)}50%{transform:skewX(-2.2deg) scaleY(1.01)}}
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-hairtail{transform-origin:62px 96px;animation:mlDHair 2.75s ease-in-out forwards}
+@keyframes mlDHair{0%{transform:none}30%{transform:skewX(-3deg) scaleY(.97)}55%{transform:skewX(4deg) scaleY(.93)}80%{transform:skewX(-2deg) scaleY(.96)}100%{transform:none}}
+.ml-skirt{transform-origin:62px 93px;animation:mlSkirt 4s ease-in-out -.9s infinite}
+@keyframes mlSkirt{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg) scaleY(1.03)}}
+.ml-stamen{transform-origin:62px 118px;animation:mlStamen 2s ease-in-out infinite}
+@keyframes mlStamen{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.ml-chest{transform-origin:62px 93px;animation:mlBreath 4s ease-in-out infinite}
+@keyframes mlBreath{0%,100%{transform:none}50%{transform:scale(1.015,1.035)}}
+/* Kopf wiegt sich zur eigenen Melodie (8 s), Arme folgen */
+.ml-head{transform-origin:62px 70px;animation:mlHead 8s ease-in-out infinite}
+@keyframes mlHead{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}50%{transform:rotate(1deg) translateY(.4px)}75%{transform:rotate(3deg)}}
+.ml-armL{transform-origin:56.6px 79px;animation:mlArmL 4s ease-in-out infinite}
+@keyframes mlArmL{0%,100%{transform:none}50%{transform:rotate(-3deg) translateY(-.4px)}}
+.ml-armR{transform-origin:67.4px 79px;animation:mlArmR 4s ease-in-out -1s infinite}
+@keyframes mlArmR{0%,100%{transform:rotate(2deg)}50%{transform:rotate(-6deg)}}
+.ml-palm{transform-origin:83px 72px;animation:mlPalm 2s ease-in-out infinite}
+@keyframes mlPalm{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-2.4px) rotate(5deg)}}
+.ml-legR{transform-origin:65px 112px;animation:mlLeg 4s ease-in-out -.5s infinite}
+@keyframes mlLeg{0%,100%{transform:rotate(0)}50%{transform:rotate(7deg)}}
+/* Singen: Mund öffnet und schließt im Rhythmus (2 s), Blinzeln (4 s) */
+.ml-mouth{transform-origin:62px 60.4px;animation:mlSing 2s ease-in-out infinite}
+@keyframes mlSing{0%,100%{transform:scaleY(1)}20%{transform:scaleY(.55)}35%{transform:scaleY(1.1)}55%{transform:scaleY(.7)}75%{transform:scaleY(1.15)}}
+.ml-eyes{transform-origin:62px 51.4px;animation:mlBlink 4s linear infinite}
+@keyframes mlBlink{0%,93%,100%{transform:none}95.5%{transform:scaleY(.1)}}
+/* Schwebende Noten: steigen auf und verblassen, versetzt (je 4 s) */
+.ml-n1{animation:mlNote 4s ease-in-out infinite}
+.ml-n2{animation:mlNote 4s ease-in-out -1.35s infinite}
+.ml-n3{animation:mlNote 4s ease-in-out -2.7s infinite}
+@keyframes mlNote{0%{transform:translate(0,6px) rotate(-6deg);opacity:0}20%{opacity:1}50%{transform:translate(3px,-4px) rotate(6deg)}80%{opacity:.9}100%{transform:translate(-1px,-14px) rotate(-4deg);opacity:0}}
+.ml-aura{transform-origin:62px 92px;animation:mlAura 4s ease-in-out infinite}
+@keyframes mlAura{0%,100%{opacity:.75;transform:scale(.96)}50%{opacity:1;transform:scale(1.04)}}
+.ml-gem{transform-origin:62px 81.4px;animation:mlGem 2s ease-in-out infinite}
+@keyframes mlGem{0%,100%{filter:none}50%{filter:brightness(1.35) drop-shadow(0 0 1.6px #b8ffe0)}}
+.ml-bellglow{animation:mlGem 2s ease-in-out -1s infinite}
+.ml-bow{transform-origin:57px 93.6px;animation:mlBow 2s ease-in-out infinite}
+@keyframes mlBow{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
+
+/* ---------- Tod a4melody: letzter Ton, Augen zu, Flügel sinken, segelt wie ein Blatt zu Boden, löst sich in Licht auf ---------- */
+#playerSide .unit.player.dead[data-death="a4melody"] .deathprop{animation:none}
+#playerSide .unit.player.dead[data-death="a4melody"] .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead[data-death="a4melody"] :is(.ml-float,.ml-wingL,.ml-wingR,.ml-wingLo,.ml-hairback,.ml-skirt,.ml-chest,.ml-head,.ml-armL,.ml-armR,.ml-palm,.ml-legR,.ml-mouth,.ml-eyes,.ml-n1,.ml-n2,.ml-n3,.ml-aura,.ml-gem,.ml-bow,.ml-stamen,.ml-shadow){animation:none}
+#playerSide .unit.player.dead[data-death="a4melody"] .sprite>svg .ml-bellglow{animation:none}
+#playerSide .unit.player.dead[data-death="a4melody"] :is(.ml-notes,.ml-glint,.ml-palm,.a3-tmp){display:none}
+/* Gesicht: Ton (Mund weit), Bruch -> Augen zu */
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-mouth{animation:a3Off .02s .05s forwards}
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-mouthO{animation:mlOnOff 1.05s .05s forwards}
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-eyes{animation:a3Off .02s .95s forwards}
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-eyesC{animation:piOn .02s .95s forwards}
+@keyframes mlOnOff{0%{opacity:0}4%,90%{opacity:1}100%{opacity:0}}
+/* Kopf: leicht zurück beim Ton, dann sinkt er nach vorn */
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-head{transform-origin:62px 70px;animation:mlDHead 2s ease-in-out forwards}
+@keyframes mlDHead{0%{transform:none}35%{transform:rotate(-8deg) translateY(-.6px)}55%{transform:rotate(-6deg)}100%{transform:rotate(12deg) translateY(1.4px)}}
+/* Glockenblume: leuchtet beim Ton, wird ab 1 s vom fallenden Requisit ersetzt */
+#playerSide .unit.player.dead[data-death="a4melody"] .sprite>svg .ml-bellglow{animation:mlDBell 1s forwards}
+@keyframes mlDBell{0%{filter:none}30%,80%{filter:brightness(2) drop-shadow(0 0 3px #fff2a0)}100%{filter:none}}
+#playerSide .unit.player.dead[data-death="a4melody"] .sprite>svg .ml-bell{animation:a3Off .01s 1s forwards}
+/* Arme sinken */
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-armL{transform-origin:56.6px 79px;animation:mlDArmL 1.6s .9s ease-in-out forwards}
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-armR{transform-origin:67.4px 79px;animation:mlDArmR 1.6s .9s ease-in-out forwards}
+@keyframes mlDArmL{to{transform:rotate(32deg)}}
+@keyframes mlDArmR{to{transform:rotate(-22deg) translateY(1px)}}
+/* Flügel: zittern beim Ton, falten sich dann nach unten und verblassen */
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-wingL,#playerSide .unit.player.dead[data-death="a4melody"] .ml-wingR{transform-origin:61px 88px;animation:mlDWing 2.2s ease-in-out forwards}
+@keyframes mlDWing{0%{transform:none}8%{transform:scaleX(.8)}16%{transform:none}24%{transform:scaleX(.82)}32%{transform:none}44%{transform:scaleX(.9)}
+  70%{transform:rotate(-26deg) scale(.82,.9);opacity:.85}100%{transform:rotate(-34deg) scale(.72,.82);opacity:.4}}
+/* ganze Figur: segelt wie ein Blatt hin und her zu Boden, entfärbt sich, löst sich auf */
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-float{transform-origin:62px 120px;animation:mlDFall 2.75s forwards}
+@keyframes mlDFall{0%{transform:none;opacity:1;filter:none}
+  32%{transform:translateY(-3px) rotate(-1deg);animation-timing-function:ease-in-out}
+  48%{transform:translate(-3px,3px) rotate(-6deg);filter:saturate(.85);animation-timing-function:ease-in-out}
+  60%{transform:translate(3px,9px) rotate(5deg);animation-timing-function:ease-in-out}
+  71%{transform:translate(-2px,14px) rotate(-4deg);filter:saturate(.55) brightness(1.05);opacity:1;animation-timing-function:ease-in-out}
+  80%{transform:translate(0,16.5px) rotate(2deg) scale(1,.97);filter:saturate(.3) brightness(1.5) drop-shadow(0 0 3px #fff2a0);opacity:.85}
+  100%{transform:translate(0,17px) rotate(2deg) scale(1,.96);filter:saturate(0) brightness(2.4) drop-shadow(0 0 5px #fff2a0);opacity:0}}
+#playerSide .unit.player.dead[data-death="a4melody"] .ml-shadow{transform-origin:62px 158px;animation:mlDShadow 2.6s forwards}
+@keyframes mlDShadow{0%{transform:none;opacity:.32}70%{transform:scaleX(1.15);opacity:.4}100%{transform:scaleX(.7);opacity:0}}

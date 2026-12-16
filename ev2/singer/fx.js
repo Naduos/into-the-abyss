@@ -128,21 +128,8 @@ function sgLegendFx(t){ AX.ring(t, '#ffe27a', 120, {s:2.4, dur:800}); AX.burst(t
   /* Pop Idol: ATK_DEFS.popidol in ev2/art4/popidol.js (Modell M) */
   for(const k of ['melody', 'dissrapper']) try { ATK_FX[k] = axSpec(ATK_DEFS[k]); } catch(e){}
   /* ---------- Ruhe-Momente ---------- */
-  IDLE.melody = function(h){                                          // dreht sich, das Haar schwingt einmal um sie herum und fällt wieder herunter
-    const sp = AX.sp(h), svg = sp && sp.querySelector('svg'); if(!svg) return null;
-    const body = svg.querySelector('.sgm-body'), front = svg.querySelector('.sgm-hairfront'), back = svg.querySelector('.sgm-hairback'), wings = svg.querySelector('.sgm-wings');
-    const D = 1500;
-    [body, front, wings].forEach(g => { if(!g) return; g.style.transformBox = 'view-box'; g.style.transformOrigin = '72px 90px';
-      g.animate([{transform:'scaleX(1)'}, {transform:'scaleX(.05)', offset:.25}, {transform:'scaleX(-1)', offset:.5}, {transform:'scaleX(-.05)', offset:.75}, {transform:'scaleX(1)'}], {duration:D * .6, easing:'ease-in-out'}); });
-    if(back){ back.style.transformBox = 'view-box'; back.style.transformOrigin = '72px 52px';
-      back.animate([{transform:'rotate(0deg) scaleY(1)'}, {transform:'rotate(70deg) scaleY(.7)', offset:.2}, {transform:'rotate(180deg) scaleY(.55)', offset:.4}, {transform:'rotate(290deg) scaleY(.7)', offset:.6}, {transform:'rotate(352deg) scaleY(.95)', offset:.8, easing:'cubic-bezier(.3,0,.6,1)'}, {transform:'rotate(360deg) scaleY(1)'}], {duration:D, easing:'ease-in-out'}); }
-    for(let i = 0; i < 8; i++) setTimeout(() => { if(h.el) AX.sparks(h, ['#fff0a0', '#d8ffb0'], 2, {dist:30, sz:3, shape:'glint', dur:600}); }, i * 120);
-    setTimeout(() => { if(h.el) AX.icon(h, sgNoteHtml('#fff0a0', 1), [{transform:'translate(14px,0) scale(.4)', opacity:0}, {transform:'translate(26px,-20px) scale(1)', opacity:1, offset:.4}, {transform:'translate(40px,-46px) scale(.8)', opacity:0}], 1100, {at:'top', dy:20, z:27}); }, D * .55);
-    return null; };
   /* ---------- Tode ---------- */
-  Object.assign(DEATH_STYLE, {melody:'sgfairy', dissrapper:'sgmicdrop'});
-  DEATH_PROPS.sgfairy = {b:`<ellipse cx="72" cy="166" rx="34" ry="5" fill="#000" opacity=".3"/>`,
-    f:`<g>${[[54, 150, 0], [88, 140, .9], [70, 120, 1.7], [100, 156, 2.4]].map(([x, y, b]) => `<path d="M${x} ${y} l1 3 l3 1 l-3 1 l-1 3 l-1 -3 l-3 -1 l3 -1Z" fill="#fff0a0" opacity="0"><animate attributeName="opacity" values="0;.9;0" dur="2.8s" begin="${b}s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="0 0;0 -20" dur="2.8s" begin="${b}s" repeatCount="indefinite"/></path>`).join('')}</g>`};
+  Object.assign(DEATH_STYLE, {dissrapper:'sgmicdrop'});   // Melody: Tod a4melody in ev2/art4/melody.js
   DEATH_PROPS.sgmicdrop = {b:`<ellipse cx="72" cy="166" rx="48" ry="6" fill="#000" opacity=".38"/>`,
     f:`<g transform="translate(112 158) rotate(78)">${SGMIC(0, 0, .8, 0)}</g><g fill="#ffb070" stroke="#2a0a04" stroke-width="2" paint-order="stroke" font-family="Inter,sans-serif" font-weight="900" font-size="10" opacity="0"><text x="116" y="96">mic</text><text x="120" y="107">drop.</text><animate attributeName="opacity" values="0;0;.9;.9;0" keyTimes="0;.2;.35;.8;1" dur="3.2s" repeatCount="indefinite"/></g>`};
 })();

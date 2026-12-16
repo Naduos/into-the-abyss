@@ -9,7 +9,7 @@ function avatarBox(svg){
   const cut = (a, b) => [Math.max(a[0], b[0]), Math.max(a[1], b[1]), Math.min(a[2], b[2]), Math.min(a[3], b[3])];
   let R = null;
   svg.querySelectorAll('path,circle,ellipse,rect,polygon,polyline,line,image,use,text').forEach(el => {
-    if(el.closest('defs,clipPath,mask,pattern,marker,symbol')) return;
+    if(el.closest('defs,clipPath,mask,pattern,marker,symbol,.av-skip')) return;   // .av-skip: Aura/Schwebe-Schatten/Glitzer zählen nicht zum Figurenrahmen (Melody)
     let b; try{ b = el.getBBox(); }catch(e){ return; } if(!(b.width || b.height)) return;
     let r = boxOf(el, b), op = 1;
     for(let p = el; p && p !== svg; p = p.parentElement){

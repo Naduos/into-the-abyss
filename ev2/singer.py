@@ -1,7 +1,7 @@
 # Singer (30.11.): Klasse mit Melody, Diss Rapper, Pop Idol
 import re as _re
 _D = '/home/claude/ev2/singer/'
-_js = '\n'.join(open(_D + f).read() for f in ['data.js', 'mech.js', 'ui.js', 'avatars.js', 'fx.js', 'cardart.js'])
+_js = '\n'.join(open(_D + f).read() for f in ['data.js', 'mech.js', 'ui.js', 'fx.js', 'cardart.js'])
 _css = open(_D + 'singer.css').read()
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 _end = _scr.end(1)
@@ -68,8 +68,7 @@ R("""    roar(c, g, t){""", """    sgmel(c, g, t, o = {}){                      
     roar(c, g, t){""")
 R("""  const SFX_LEN = {cthulhu:3.4,""", """  const SFX_LEN = {sgovation:1.4, sgshutdown:1.2, sgtumult:1.2, sgmel:1.2, sgmicdrop:1.2, sgfinale:1.2, cthulhu:3.4,""")
 # Todes-Klänge
-R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        sgfairy:() => { [72, 76, 79, 84, 88].forEach((m, i) => tone(t + 0.14 + i * 0.07, m, 0.35, 0.018, 'triangle')); for(let i = 0; i < 7; i++) ring(t + 0.2 + i * 0.09, [rnd(1700, 2400)], 0.012, 0.25); },
-        sgmicdrop:() => { thud(t + 0.35, 0.18); ring(t + 0.36, [2093], 0.015, 0.8); thud(t + 0.9, 0.22); },
+R("""        kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""", """        sgmicdrop:() => { thud(t + 0.35, 0.18); ring(t + 0.36, [2093], 0.015, 0.8); thud(t + 0.9, 0.22); },
         kneel:() => { ring(t, [880, 2200, 3700], 0.08, 1.2);""")
 # Glossar: doppelt gewählte Klassen (singer2, singer3 …) – Klasse aus der Helden-ID ableiten
 R("""    const [hid, spid] = sub.split(':'); const sp = specOf(hid, spid);""", """    const [hid0, spid] = sub.split(':'), hid = clsOf(hid0); const sp = specOf(hid, spid);""")
