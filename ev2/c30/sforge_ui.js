@@ -104,16 +104,6 @@ function sfuGiftCard(h, kind, v, base){
 .sfaim{display:flex;flex-direction:column;align-items:flex-start;gap:1px;max-width:112px;padding:3px 7px 3px 6px;border-radius:8px;background:rgba(16,12,26,.92);border:1px solid #8a6fc8;box-shadow:0 2px 6px rgba(0,0,0,.5);font:700 10px/12px Nunito,Inter,sans-serif;color:#e9e0ff;pointer-events:none;white-space:nowrap}
 .sfaim .sfah{display:flex;align-items:center;gap:3px;font-size:8px;letter-spacing:.6px;text-transform:uppercase;color:#b9a6e6}.sfaim .sfah svg{width:11px;height:11px}
 .sfaim .sfar b{color:#fff;font-weight:800}
-.sfaim.hasg{max-width:none;white-space:normal}
-.sfaim .sfgs{display:flex;flex-wrap:wrap;gap:2px 3px;margin-top:2px;max-width:150px}
-.sfaim .sfgc{display:flex;flex-direction:column;align-items:center;gap:0}.sfaim .sfgc .card{margin:0;pointer-events:none;transform:none}.sfaim .sfgc i{font:700 8px/9px Inter,sans-serif;font-style:normal;color:#b9a6e6;text-transform:uppercase}
-.sfaim .sfmore{flex:1 0 100%;font:600 8px/10px Nunito,Inter,sans-serif;color:#cfc3ee}.sfaim .sfmore b{color:#ffd86b}
-#sfgfocus{position:fixed;z-index:9000;pointer-events:none;padding:6px 8px 4px;border-radius:10px;background:rgba(16,12,26,.95);border:1px solid #8a6fc8;box-shadow:0 4px 14px rgba(0,0,0,.6);max-width:calc(100vw - 14px)}
-#sfgfocus .sfgh{display:flex;align-items:center;gap:4px;font:800 10px/12px Nunito,Inter,sans-serif;letter-spacing:.6px;text-transform:uppercase;color:#d7c8ff;margin-bottom:4px}#sfgfocus .sfgh svg{width:12px;height:12px}
-#sfgfocus .sfgp{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start}
-#sfgfocus .sfgc{display:flex;flex-direction:column;align-items:center;gap:2px}#sfgfocus .sfgc .card{margin:0 0 10px;pointer-events:none;transform:none}
-#sfgfocus .sfgc i{font:700 9px/10px Inter,sans-serif;font-style:normal;color:#b9a6e6;text-transform:uppercase}
-#sfgfocus .sfmore{flex:1 0 100%;font:600 11px/14px Nunito,Inter,sans-serif;color:#cfc3ee}#sfgfocus .sfmore b{color:#ffd86b}
 #tip.sfgtip{max-width:calc(100vw - 14px);display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 14px}
 #tip .sfgl{max-width:264px;flex:0 1 auto}
 #tip .sfgp{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-start;flex:0 0 auto}
@@ -175,25 +165,6 @@ function sfGiftTip(el){
     try { if(!PREVIEW && el && el.classList && el.classList.contains('s-sfPrep')) sfGiftTip(el); else if(tipEl.querySelector('.card')) ttFitCards(tipEl); } catch(e){ console.error('sfGiftTip', e); }
     return r; }; }
 
-/* Gift-Karten eines Helden als Streifen (Anzeige-Karten, kein newCard, kein Zufall). zoom: Kartengroesse, max: Anzahl, Rest als Namensliste */
-function sfuGiftStrip(h, R, zoom, max, cls){
-  const wrap = document.createElement('div'); wrap.className = cls || 'sfgs'; if(!R || !R.gifts) return null;
-  let shown = 0, nRest = 0; const rest = new Map();
-  for(const kk in R.gifts){
-    const [kind, v, base] = kk.split('|'), g = R.gifts[kk], c = sfuGiftCard(h, kind, v, base); if(!c) continue;
-    if(shown >= max){ const d = CARDS[c.key] || {}, nm = (d.name || c.key) + (c.upgraded ? '+' : '') + (c.foil ? ' (Foil)' : ''); rest.set(nm, (rest.get(nm) || 0) + Math.max(1, g[1])); nRest++; continue; }
-    let ce; try { ce = makeCard(c); } catch(e){ continue; }
-    shown++; const w = document.createElement('div'); w.className = 'sfgc';
-    ce.classList.add('mini'); ce.style.zoom = String(zoom); ce.removeAttribute('data-tip'); ce.removeAttribute('data-tiph'); w.appendChild(ce);
-    const cap = g[0] === g[1] ? (g[1] > 1 ? `x${g[1]}` : '') : (g[1] > 1 ? `${g[0]}–${g[1]}` : 'if conditions met');
-    if(cap) w.insertAdjacentHTML('beforeend', `<i>${cap}</i>`);
-    wrap.appendChild(w);
-  }
-  if(!shown) return null;
-  if(nRest){ const mo = document.createElement('div'); mo.className = 'sfmore'; const it = [...rest].map(([n, k]) => k > 1 ? `${n} x${k}` : n);
-    mo.innerHTML = `<b>+${nRest} more</b>`; mo.appendChild(document.createTextNode(': ' + it.slice(0, 4).join(', ') + (it.length > 4 ? ` and ${it.length - 4} other${it.length - 4 > 1 ? 's' : ''}` : ''))); wrap.appendChild(mo); }
-  return wrap;
-}
 const sfuGiftSig = (R) => R && R.gifts ? Object.keys(R.gifts).sort().map(k => k + ':' + R.gifts[k].join('-')).join(',') : '';
 
 /* ---------- 3. Zielvorschau (Ziehen oder Auswaehlen einer Prepare-Karte) ---------- */
@@ -241,41 +212,104 @@ function saRows(R, noGift){
   if(!noGift && R.gn && R.gn[1] > 0){ const lo = R.gn[0], hi = R.gn[1]; rows.push(lo === hi ? (hi > 1 ? `<b>+${hi}</b> Gifts` : '<b>+</b>Gift') : `<b>+${lo}–${hi}</b> Gift`); }
   return rows;
 }
-/* grosse, lesbare Gift-Karten am Helden, ueber den man gerade mit der Karte zeigt (Ziehen) oder faehrt (Auswahl) */
-let SA_HOV = null;
-function sfuFocusPanel(GH){
-  let pn = document.getElementById('sfgfocus');
-  const only = GH && living().length === 1 ? Object.keys(GH)[0] : null;      // Solo: kein Zielheld zum Ueberfahren, die Karte in der Luft reicht
-  const id = SA_HOV != null ? SA_HOV : only, R = GH && id != null ? GH[id] : null, u = R ? S.heroes[id] : null;
-  if(!R || !u || !u.el || PREVIEW){ if(pn) pn.remove(); return; }
-  const sig = id + '|' + sfuGiftSig(R);
-  if(!pn || pn._s !== sig){ if(pn) pn.remove(); const strip = sfuGiftStrip(u, R, ttZoom(), 4, 'sfgp');
-    if(!strip){ return; } pn = document.createElement('div'); pn.id = 'sfgfocus'; pn._s = sig;
-    const hd = document.createElement('div'); hd.className = 'sfgh'; hd.innerHTML = SVG.sfPrepareIcon; hd.appendChild(document.createTextNode((u.name || 'Hero') + ' gets')); pn.appendChild(hd); pn.appendChild(strip); document.body.appendChild(pn); { let z = ttZoom(), gd = 0; while(pn.getBoundingClientRect().height > innerHeight - 14 && z > .5 && gd++ < 14){ z -= .06; pn.querySelectorAll('.card').forEach(c => c.style.zoom = z.toFixed(2)); } } ttFitCards(pn); }
-  const r = u.el.getBoundingClientRect(), t = pn.getBoundingClientRect();
-  let x = r.left - t.width - 8; if(x < 6) x = Math.min(innerWidth - t.width - 6, r.right + 8);
-  let y = r.top + r.height / 2 - t.height / 2; y = Math.max(6, Math.min(innerHeight - t.height - 6, y));
-  pn.style.left = x + 'px'; pn.style.top = y + 'px';
+/* Gift-Anzeige (eine Anzeige, kein zweites Panel): in der Luft pro betroffenem Helden ein schmales Kaertchen ("If targeted" / "Next round") mit Gift-Namen
+   und Marken. Faehrt man ueber einen Helden, klappt genau dieses Kaertchen zu breiten Kacheln mit vollem Kartentext auf, die anderen werden blasser.
+   Liegt ueber der obersten HUD-Kante des Helden (Statusreihen, Leisten, Marken). Rein optisch: kein Zufall, keine IDs, kein Zustand (PREVIEW: nie). */
+{ const st = document.createElement('style');
+  st.textContent = `#sfvL{position:fixed;inset:0;pointer-events:none;z-index:8800}#sfvL *{box-sizing:border-box}
+.sfvchip{display:flex;align-items:center;gap:6px;min-height:26px;padding:2px 8px 2px 3px;border-radius:7px;background:linear-gradient(#2a2140,#1a1428);border:1px solid #6d58a8;box-shadow:0 2px 5px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,255,255,.08);color:#f2ecff;font:800 12.5px/14px Nunito,Inter,sans-serif;max-width:124px;white-space:normal}
+.sfvchip .ga{flex:0 0 22px;height:22px;border-radius:5px;overflow:hidden;background:#0d0a16;border:1px solid rgba(0,0,0,.6)}.sfvchip .ga svg{width:22px;height:22px;display:block}
+.sfvchip .gt{display:flex;flex-direction:column;gap:1px}.sfvchip small{display:flex;gap:3px;font:800 9.5px/11px Inter,sans-serif;letter-spacing:.3px;text-transform:uppercase}
+.sfvchip.t-attack,.sfvtile.t-attack{border-left:4px solid #e0453c}.sfvchip.t-skill,.sfvtile.t-skill{border-left:4px solid #9b5de5}.sfvchip.t-block,.sfvtile.t-block{border-left:4px solid #3e8ee8}.sfvchip.t-buff,.sfvtile.t-buff{border-left:4px solid #e8b931}
+.sfvtag{padding:0 4px;border-radius:3px;background:#3c2f5c;color:#d9ccff}.sfvtag.tm{background:#5a3a12;color:#ffc46b}.sfvtag.fo{background:linear-gradient(90deg,#3a6ea8,#8a4fc8,#c0508a);color:#fff}.sfvtag.up{background:#1f4d2e;color:#8ff0a8}.sfvtag.n{background:#5b4a14;color:#ffe48a}
+.sfvhd{display:flex;align-items:center;gap:5px;font:900 10.5px/12px Nunito,Inter,sans-serif;letter-spacing:.8px;text-transform:uppercase;color:#cdbcff;text-shadow:0 1px 2px #000;white-space:nowrap}.sfvhd svg{width:13px;height:13px}.sfvhd b{color:#fff}
+.sfv{position:absolute;display:flex;flex-direction:column;align-items:center;gap:4px;padding:5px 6px 6px;border-radius:10px;background:rgba(14,10,24,.82);border:1px solid rgba(138,111,200,.7);box-shadow:0 3px 10px rgba(0,0,0,.55);transition:opacity .22s,filter .22s;max-width:136px}
+.sfv::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-6px;border:6px solid transparent;border-top-color:rgba(138,111,200,.85);border-bottom:0}
+.sfv .sfvlist{display:flex;flex-direction:column;gap:3px;align-items:stretch}
+.sfv.dim{opacity:.32;filter:saturate(.5)}
+.sfv.foc{max-width:none;z-index:3;background:rgba(14,10,24,.97);border-color:#c9a8ff;box-shadow:0 0 0 1px rgba(201,168,255,.35),0 0 18px rgba(160,120,255,.45),0 6px 16px rgba(0,0,0,.6)}
+.sfvtiles{display:grid;gap:6px}
+.sfvtile{display:flex;gap:9px;width:300px;padding:7px 10px 8px 7px;border-radius:9px;background:linear-gradient(135deg,#2c2244,#17111f);border:1px solid #7a62b8;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 3px 8px rgba(0,0,0,.5)}
+.sfvtile .ga{flex:0 0 54px;height:54px;border-radius:7px;overflow:hidden;background:#0d0a16;border:1px solid rgba(0,0,0,.7);position:relative}.sfvtile .ga svg{width:54px;height:54px;display:block}
+.sfvtile .ga i{position:absolute;left:-1px;top:-1px;width:19px;height:19px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#7fd0ff,#1f6fd0);border:1px solid #0b2a55;color:#fff;font:900 11px/17px Nunito,sans-serif;font-style:normal;text-align:center}
+.sfvtile .gb{display:flex;flex-direction:column;gap:3px;min-width:0}
+.sfvtile .gn{font:900 15px/17px Nunito,Inter,sans-serif;color:#fff;display:flex;flex-wrap:wrap;gap:4px;align-items:center}.sfvtile .gn small{display:flex;gap:3px;font:800 10px/13px Inter,sans-serif;text-transform:uppercase;letter-spacing:.3px}
+.sfvtile .gd{display:block!important;font:600 13.5px/17px Nunito,Inter,sans-serif;color:#e9e2f7;white-space:normal}.sfvtile{min-width:0}.sfvtile .gd *{white-space:normal!important;font-size:inherit!important;line-height:inherit!important;display:inline!important;position:static!important}.sfvtile .gd .kwy{color:#ffd86b}.sfvtile .gd b{color:#fff}.sfvtile .gd .vanishkw .kwy{color:#c9a8ff}.sfvtile .gd .tgt{display:block!important;margin-top:2px;font:800 10px/12px Inter,sans-serif!important;letter-spacing:.5px;text-transform:uppercase;color:#7fe39a}
+body.sfvhidetip #tip{display:none!important}`;
+  document.head.appendChild(st); }
+const sfvLayer = () => { let L = document.getElementById('sfvL'); if(!L){ L = document.createElement('div'); L.id = 'sfvL'; document.body.appendChild(L); } return L; };
+const sfvR = e => e.getBoundingClientRect();
+function sfvTags(g){ const c = g.c, t = [];
+  if(c.tempered) t.push('<span class="sfvtag tm">Tempered</span>'); if(c.foil) t.push('<span class="sfvtag fo">Foil</span>'); if(c.upgraded) t.push('<span class="sfvtag up">Upgraded</span>');
+  const n = g.lo === g.hi ? (g.hi > 1 ? `x${g.hi}` : '') : (g.hi > 1 ? `${g.lo}–${g.hi}` : 'If conditions met'); if(n) t.push(`<span class="sfvtag n">${n}</span>`); return t.join(''); }
+function sfvParts(g){ const d = CARDS[g.c.key] || {}; let art = '', desc = '', cost = '';
+  try { const mc = makeCard(g.c), a = mc.querySelector('.cart-base svg'), ds = mc.querySelector('.cdesc'), co = mc.querySelector('.cost'); if(a) art = a.outerHTML; if(ds) desc = ds.innerHTML; if(co) cost = co.textContent.trim(); } catch(e){}
+  return {d, art, desc, cost, name:(d.name || g.c.key) + (g.c.upgraded ? '+' : '')}; }
+function sfvChip(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvchip t-' + (P.d.type || 'skill'), tg = sfvTags(g);
+  el.innerHTML = `<span class="ga">${P.art}</span><span class="gt">${P.name}${tg ? `<small>${tg}</small>` : ''}</span>`; return el; }
+function sfvTile(g){ const P = sfvParts(g), el = document.createElement('div'); el.className = 'sfvtile t-' + (P.d.type || 'skill'), tg = sfvTags(g);
+  el.innerHTML = `<span class="ga">${P.art}${P.cost !== '' ? `<i>${P.cost}</i>` : ''}</span><span class="gb"><span class="gn">${P.name}${tg ? `<small>${tg}</small>` : ''}</span><div class="gd">${P.desc}</div></span>`; return el; }
+/* oberste Kante aller HUD-Teile eines Helden (Statusreihen, Leisten, Marken, Fähnchen), ohne Sprite und Name */
+function sfvTop(u){ let t = 1e9; u.el.querySelectorAll('*').forEach(x => { if(x.closest('.sprite') || x.closest('.uname')) return; const r = x.getBoundingClientRect(); if(r.width > 1 && r.height > 1 && r.top < t) t = r.top; }); return t; }
+function sfvData(M){
+  const out = {};
+  for(const h of heroList()){ if(h.dead || !h.el) continue; const R = M[h.id]; if(!R || !R.gifts) continue; const gifts = [];
+    for(const kk in R.gifts){ const [kind, v, base] = kk.split('|'), c = sfuGiftCard(h, kind, v, base); if(!c) continue; gifts.push({c, lo:R.gifts[kk][0], hi:R.gifts[kk][1]}); }
+    if(gifts.length) out[h.id] = {h, gifts, sig:h.id + ':' + gifts.map(g => g.c.key + g.c.sfv + (g.c.tempered ? 'T' : '') + g.lo + '-' + g.hi).join(',')}; }
+  return out;
 }
-function saClearDom(){ document.querySelectorAll('.sfaim').forEach(x => x.remove()); sfuFocusPanel(null); }
+let SFV_SIG = null;
+function sfvClear(){ const L = document.getElementById('sfvL'); if(L) L.remove(); SFV_SIG = null; document.body.classList.remove('sfvhidetip'); }
+function sfvRender(air, foc, hov, soft){
+  const L = sfvLayer(), sig = Object.values(air).map(x => x.sig).join(';') + '|' + (hov == null ? '' : hov) + '|' + (hov != null && foc[hov] ? foc[hov].sig : '') + '|' + (soft ? 1 : 0);
+  if(SFV_SIG !== sig){
+    const had = new Set([...L.querySelectorAll('.sfv:not(.foc)')].map(e => e.dataset.id)); L.innerHTML = ''; SFV_SIG = sig;
+    for(const h of heroList().filter(x => !x.dead && x.el).sort((a, b) => sfvR(a.el).left - sfvR(b.el).left)){
+      const isF = hov === h.id && !!foc[h.id], D = (isF && foc[h.id]) || air[h.id]; if(!D) continue;
+      const g = document.createElement('div'); g.className = 'sfv' + (isF ? ' foc' : hov != null ? ' dim' : ''); g.dataset.id = h.id;
+      g.innerHTML = isF ? `<div class="sfvhd">${SVG.sfPrepareIcon}<b>${h.name || 'Hero'}</b>&nbsp;gets next round</div>` : `<div class="sfvhd">${SVG.sfPrepareIcon}${soft ? 'If targeted' : 'Next round'}</div>`;
+      if(isF){ const cw = document.createElement('div'); cw.className = 'sfvtiles'; if(D.gifts.length > 2) cw.style.gridTemplateColumns = '1fr 1fr'; D.gifts.slice(0, 4).forEach(x => cw.appendChild(sfvTile(x))); g.appendChild(cw); }
+      else { const ls = document.createElement('div'); ls.className = 'sfvlist'; D.gifts.forEach(x => ls.appendChild(sfvChip(x))); g.appendChild(ls); }
+      L.appendChild(g);
+      try { if(isF) g.animate([{transform:'scale(.85)', opacity:.3}, {transform:'scale(1)', opacity:1}], {duration:200, easing:'cubic-bezier(.2,.8,.3,1.1)'});
+        else if(!had.has(String(h.id))) g.animate([{transform:'translateY(8px)', opacity:0}, {transform:'none', opacity:1}], {duration:220, easing:'ease-out'}); } catch(e){}
+    }
+  }
+  /* Lage: mittig ueber dem Helden, Unterkante 10 px ueber der hoechsten HUD-Kante aller Einheiten im selben Bereich (Nachbarn koennen hoeher liegen) */
+  const HUDS = []; for(const u of Object.values(S.heroes).concat(S.enemies || [])){ if(!u || u.dead || !u.el) continue; u.el.querySelectorAll('*').forEach(x => { if(x.closest('.sprite') || x.closest('.uname')) return; const r = x.getBoundingClientRect(); if(r.width > 1 && r.height > 1) HUDS.push(r); }); }
+  const topAt = (x0, x1) => { let t = 1e9; for(const r of HUDS) if(r.right > x0 && r.left < x1 && r.top < t) t = r.top; return t; };
+  const put = g => { const u = S.heroes[g.dataset.id], r = sfvR(u.el), t = sfvR(g); const x = Math.max(6, Math.min(innerWidth - t.width - 6, r.left + r.width / 2 - t.width / 2)); return {g, x, w:t.width, h:t.height, f:g.classList.contains('foc')}; };
+  L.querySelectorAll('.sfv.foc').forEach(g => { const cw = g.querySelector('.sfvtiles'); if(!cw) return;
+    const fit = () => { const p = put(g); return topAt(p.x, p.x + p.w) - 10 - 6 - p.h >= 0; };
+    const tiers = [[1, 300], [2, 300], [2, 262], [2, 232]];
+    for(const [cols, w] of tiers){ cw.style.gridTemplateColumns = cols > 1 ? `repeat(${cols},${w}px)` : ''; if(cols === 1 && cw.children.length > 1) continue; cw.querySelectorAll('.sfvtile').forEach(t => t.style.width = w + 'px'); if(fit()) break; }
+    if(!fit()){ let z = 1, n = 0; while(!fit() && z > .5 && n++ < 10){ z -= .06; cw.style.zoom = z.toFixed(2); } } });
+  const pos = [...L.querySelectorAll('.sfv')].map(put);
+  const nf = pos.filter(p => !p.f); for(let i = 1; i < nf.length; i++){ const p = nf[i - 1], q = nf[i]; if(q.x < p.x + p.w + 4) q.x = p.x + p.w + 4; }
+  pos.forEach(p => { p.g.style.left = p.x + 'px'; p.g.style.top = Math.max(6, topAt(p.x, p.x + p.w) - 10 - p.h) + 'px'; });
+}
+function saClearDom(){ document.querySelectorAll('.sfaim').forEach(x => x.remove()); sfvClear(); }
 function saApply(){
   if(!SA_RES || PREVIEW) return saClearDom();
-  const P = SA_RES.per, M = {};
-  const soft = !!(SA_RES.heroT && !SA_FOCUS);                          // Karte in der Luft, noch kein Ziel: jeder Held zeigt, was er bekaeme
-  if(SA_RES.heroT){ if(SA_FOCUS && P[SA_FOCUS]) Object.assign(M, P[SA_FOCUS]); else for(const t in P) if(P[t][t]) M[t] = P[t][t]; }
-  else for(const t in P) for(const id in P[t]) M[id] = M[id] ? (saMerge(M[id], P[t][id]), M[id]) : sfClone(P[t][id]);
-  const want = new Set(), giftHeroes = {};
+  const P = SA_RES.per, M = {}, merged = (foc) => { const m = {};
+    if(SA_RES.heroT){ if(foc != null && P[foc]) Object.assign(m, P[foc]); else for(const t in P) if(P[t][t]) m[t] = P[t][t]; }
+    else for(const t in P) for(const id in P[t]) m[id] = m[id] ? (saMerge(m[id], P[t][id]), m[id]) : sfClone(P[t][id]);
+    return m; };
+  Object.assign(M, merged(SA_FOCUS));
+  const want = new Set();
   for(const id in M){ const u = S.heroes[id]; if(!u || u.dead || !u.el) continue;
     const gsig = sfuGiftSig(M[id]), hasG = !!gsig && Object.keys(M[id].gifts).some(k => sfGiftKey(u, k.split('|')[0]));
-    const rows = saRows(M[id], hasG); if(!rows.length && !hasG) continue; want.add(id);
-    const html = `<div class="sfah">${SVG.sfPrepareIcon}${soft ? 'If targeted' : 'Next round'}</div>` + rows.map(r => `<div class="sfar">${r}</div>`).join('');
+    const rows = saRows(M[id], hasG); if(!rows.length) continue; want.add(id);        // Gifts zeigt nur das Kaertchen ueber dem Helden (sfvRender)
+    const html = `<div class="sfah">${SVG.sfPrepareIcon}${SA_RES.heroT && !SA_FOCUS ? 'If targeted' : 'Next round'}</div>` + rows.map(r => `<div class="sfar">${r}</div>`).join('');
     let el = u.el.querySelector('.hudstack > .sfaim');
     if(!el){ el = document.createElement('div'); el.className = 'sfaim'; const st = u.el.querySelector('.hudstack'); if(!st) continue; st.prepend(el); }
-    if(el._h !== html + '|' + gsig){ el._h = html + '|' + gsig; el.innerHTML = html;
-      if(hasG){ const g = sfuGiftStrip(u, M[id], .4, 4, 'sfgs'); if(g){ el.appendChild(g); el.classList.add('hasg'); ttFitCards(g); } } else el.classList.remove('hasg'); }
-    if(hasG) giftHeroes[id] = M[id]; }
-  sfuFocusPanel(giftHeroes);
+    if(el._h !== html){ el._h = html; el.innerHTML = html; } }
   document.querySelectorAll('.sfaim').forEach(el => { const uEl = el.closest('.unit'); const u = heroList().find(x => x.el === uEl); if(!u || !want.has(u.id)) el.remove(); });
+  /* Gift-Kaertchen: in der Luft immer alle moeglichen Ziele, im Fokus die Gifts des gehoverten Helden (nur sein Ziel) */
+  const air = sfvData(merged(null)), hov = SA_HOV != null ? SA_HOV : (living().length === 1 ? Object.keys(air)[0] : null);
+  if(!Object.keys(air).length){ sfvClear(); return; }
+  document.body.classList.add('sfvhidetip');
+  sfvRender(air, sfvData(merged(SA_HOV != null ? SA_HOV : null)), hov, SA_RES.heroT);
 }
 function saClear(){ saTok++; SA_RES = null; SA_FOCUS = null; SA_HOV = null; SA_CARD = null; if(SA_TICK){ clearInterval(SA_TICK); SA_TICK = null; } saClearDom(); }
 async function saStart(h, c){
