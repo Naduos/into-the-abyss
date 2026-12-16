@@ -1,73 +1,145 @@
-/* ---------- Statusleiste: feste Breite, max. 2 Reihen, "+N"-Chip mit Panel (Held und Gegner) ---------- */
-/* Reihenfolge: Debuffs zuerst, wichtige aktive Buffs, Rest (unbekannt = Mitte), feste/passive Buffs zuletzt. Je kleiner, desto weiter vorn. */
-const SB_PRIO = {wrath:10, fury:11, rage:11, bloodrage:11, endlessfury:11, avatarRage:11, strength:12, power:12, empower:12, critBuff:12, momentum:13, combo:13,
-  armor:14, guard:14, fortify:14, bulwark:14, aegis:14, toughen:14, flameArmor:15, frostArmor:15, staticArmor:15, thornArmor:15, thorns:15, enduring:15, taunt:16, hot:16, constel:16, immortal:16, wings:16, venomEdge:16};
-function sbPrio(u, k){
-  const deb = new Set([...DEBUFF_SET, ...(u && u.hero ? HERO_DEBUFF_KEYS : ENEMY_DEBUFFS)]);
-  if(deb.has(k)) return 0;
-  if(u && u.passive && u.passive[k] && !(u.status && u.status[k])) return 90;     // dauerhaftes Passiv
-  if(u && isLockedBuff(u, k)) return 85;                                          // feste Mechanik
-  return SB_PRIO[k] !== undefined ? SB_PRIO[k] : 50;
-}
-{ const _sh = statusHTML;
-  statusHTML = function(u){
-    const html = _sh.apply(this, arguments);
-    if(!html) return html;
-    const t = document.createElement('template'); t.innerHTML = html;
-    const its = [...t.content.querySelectorAll('.status')];
-    if(!its.length) return html;
-    const rec = its.map((el, i) => { const m = /(?:^|\s)s-([\w]+)/.exec(el.className), k = m ? m[1] : ''; return {el, k, i, p: sbPrio(u, k)}; });
-    rec.sort((a, b) => a.p - b.p || a.i - b.i);
-    return rec.map(r => { r.el.dataset.st = r.k; if(r.p === 0) r.el.classList.add('sb-deb'); return r.el.outerHTML; }).join('');
-  }; }
-function sbSet2(sb, need){   /* 2. Reihe reserviert (Klasse sbt2): nur bei Wechsel animiert (Hoehe .22s), erste Zuweisung ohne Animation */
-  if(sb._t2 === need) return;
-  const first = sb._t2 === undefined; sb._t2 = need;
-  if(first){ sb.classList.add('sb-na'); sb.classList.toggle('sbt2', need); void sb.offsetHeight; requestAnimationFrame(() => sb.classList.remove('sb-na')); }
-  else sb.classList.toggle('sbt2', need);
-}
-const sbRoQ = new Set();   /* Breite geaendert -> im naechsten Frame neu einpassen (nicht im Observer selbst: sonst ResizeObserver-Schleife) */
-const sbRO = typeof ResizeObserver === 'function' ? new ResizeObserver(es => { for(const e of es){ const sb = e.target, w = Math.round(e.contentRect.width); if(sb._row === w) continue; sb._row = w; sbRoQ.add(sb); }
-  if(sbRoQ.size) requestAnimationFrame(() => { const L = [...sbRoQ]; sbRoQ.clear(); L.forEach(sb => { if(sb.isConnected && sb._u && sb._u.el && sb._u.el.contains(sb)) try { sb._fk = null; sbFit(sb._u); } catch(x){} }); }); }) : null;
-function sbFit(u){
-  const sb = u && u.el && u.el.querySelector && u.el.querySelector('.statuses'); if(!sb) return;
-  /* 06.12.: Gegner breiter als die HP-Leiste (Juggernaut, Marionettist, Great Clock, Twins …): die Statusleiste war so breit wie die Einheit (min-width 100 %)
-     und die Leiste mittig -> Symbole sassen links neben der HP-Leiste. Jetzt immer genau so breit wie die HP-Leiste (offsetWidth = ohne Transform, wackelt nicht mit). */
-  if(!u.el.classList.contains('player')){ const bw = (u.el.querySelector(':scope > .bars') || {}).offsetWidth;
-    if(bw && sb._bw !== bw){ sb._bw = bw; sb.style.width = sb.style.minWidth = bw + 'px'; sb._fk = null; } }
-  sb._u = u; if(!sb._ro && typeof ResizeObserver === 'function'){ sb._ro = 1; sbRO.observe(sb); }   /* Breite der Einheit aendert sich auch ohne updateUnit (Gleiten/Stauchen) */
-  /* 02.12.: Inhalt und Block unveraendert -> nicht neu messen (clientWidth erzwingt sonst nach jedem updateUnit ein Layout der ganzen Seite).
-     Breitenaenderungen meldet sbRO (setzt _fk zurueck), Fenstergroesse der resize-Handler. */
-  const K0 = sb._h + '|' + (u.el.classList.contains('blocked') ? 1 : 0);
-  if(sbRO && sb._fk && sb._fk0 === K0 && sb._ff === sb.firstElementChild) return;
-  const first = sb.firstElementChild, W = sb.clientWidth, K = sb._h + '|' + W + '|' + (u.el.classList.contains('blocked') ? 1 : 0);   /* Block verschiebt die Reihe (Innenabstand) */
-  if(sb._fk === K && sb._ff === first) return;
-  sb.querySelectorAll('.sb-chip').forEach(c => c.remove());
-  const its = [...sb.querySelectorAll('.status')];
-  its.forEach(i => i.classList.remove('sb-hid'));
-
-  sb.classList.remove('sb2');
-  if(!its.length || !W){ sb._fk = null; if(!its.length){ sbSet2(sb, false); sb._fk = '0'; sb._fk0 = K0; sb._ff = sb.firstElementChild; } return; }
-  const rowOf = el => Math.round((el.offsetTop - its[0].offsetTop) / Math.max(1, its[0].offsetHeight));
-  const rows = () => its.filter(i => !i.classList.contains('sb-hid')).reduce((m, i) => Math.max(m, rowOf(i)), 0);
-  if(rows() > 0){
-    sb.classList.add('sb2');
-    if(rows() > 1){
-      let k = its.findIndex(i => rowOf(i) > 1);
-      const chip = document.createElement('div'); chip.className = 'sb-chip'; chip._u = u; sb.appendChild(chip);
-      for(; k > 0; k--){
-        its.forEach((i, j) => i.classList.toggle('sb-hid', j >= k));
-        chip.textContent = '+' + (its.length - k);
-        if(rowOf(chip) <= 1) break;
-      }
-    }
+/* ---------- Status-Reihen (16.12.): obere Reihe = Buffs, untere Reihe = Debuffs, bei Gegnern UND Helden ----------
+   Aufbau je Einheit: .statuses.sbuf (Buffs, ueber der HP-Leiste) – .bars – .statuses (Debuffs, unter der HP-Leiste). Beide sind echte Kaesten (kein display:contents).
+   Farben: Gegner Buffs rot, Debuffs gruen; Helden umgekehrt (gruen = gut fuer euch, rot = schlecht fuer euch). Unremovable (Schloss) = gold, immer vorn.
+   Breite = HP-Leiste (Bosse/Elites mind. 172 px); passt nicht alles in die Reihe, zeigt ein "+N"-Chip ein Panel mit allen Status.
+   Aufgerufen aus updateUnit (anim.py) per sbRender(u, el). Ausnahmen/Listen: SR_* unten. */
+const SR_EXTRA_DEB = new Set(['bleed','shaken','fear','stun','stunned','frail','exposed','silenced','slow','blind','confused','root','rooted','taunted','koMarked','omWatched','binding','bwSilenced']);
+const SR_DOT = ['poison','burn','bleed','radiance','scorch','benedBurn','dbInfect','dbVir','dbTaint','bloodroot','celSmite'];   // Schadens-Debuffs in dieser Reihenfolge; Rust direkt dahinter (Gruppe 0.5)
+const SR_CTRL = new Set(['frozen','ice','paralyze','corruptedMind','stun','stunned','taunted','sgShut','hShut','bwSilenced','c3sealed','c3trapped','c3chain','celSealed','strings','gripped','binding','hauled','dream','challenged','c3duel','sfBribed','omWatched']);
+const SR_WEAK = new Set(['weak','vulnerable','brittle','mark','drained','frail','hunted','exposed','celExposed','fear','shaken','prey','quarry','spotted','sentence','condemned','celCondemned','tremor','owed','koMarked']);
+const SR_BUFF_FORCE = new Set(['cwPerfect','acWhisper','immortal','corruption','taunt','etaunt','ccImmune','sfPrep']);   // Nutzer 16.12.: Perfect Soulbind und Whispering (Anzahl Whisper-Karten, positiv) sind Buffs
+const SR_ABSTRACT_DEBUFF = new Set(['c3sigil','c3portal','thief','celStarcurse','dbZero','swRod']);
+const SR_RX_DEB = /(takes?|receives?) (\d+% )?(more|extra|additional) damage|deals? (\d+% )?less|(at the (start|end) of (its|their|your|the) turn|each turn|every turn)[^.]*?\b(takes?|loses?|suffers?)\b|loses? \d+ (HP|hp|Block)|\bcannot\b|can't|\bskips?\b|\bstunn?ed\b|\bfrozen\b|\bsilenced\b|is marked|less Block|reduced|weakened|is slowed|costs? \d+ more/i;
+const SR_RX_BUF = /\bgains?\b|deals? (\d+% )?more|\+\d+|\bheals?\b|\bimmune\b|reflects?|\bdodges?\b|less damage|\bBlock\b|\bStrength\b|Intangible|negates?|ignores?|can't kill|stays at 1 HP/i;
+const srCache = {};
+function srTip(k, u){ try { return String(STATUS[k].tip(2, u || {status:{}, passive:{}}) || '').replace(/<[^>]+>/g, ''); } catch(e){ return ''; } }
+function srClassify(k, u){                                   // -> {deb, grp}: Debuff? und Sortiergruppe (je kleiner, desto weiter vorn)
+  if(srCache[k]) return srCache[k];
+  const d = STATUS[k] || {}, tip = srTip(k, u);
+  let deb = false;
+  const dc = typeof DBF_COL !== 'undefined' && DBF_COL[k], df = typeof DBF_FX !== 'undefined' && DBF_FX[k];
+  if(SR_BUFF_FORCE.has(k)) deb = false;
+  else if(DEBUFF_SET.has(k) || HERO_DEBUFF_KEYS.includes(k) || ENEMY_DEBUFFS.includes(k) || (typeof M2_DEBUFF_KEYS !== 'undefined' && M2_DEBUFF_KEYS.includes(k)) || SR_EXTRA_DEB.has(k) || SR_ABSTRACT_DEBUFF.has(k)) deb = true;
+  else if(dc || df) deb = true;
+  else if(LOCKED_BUFFS.has(k) || d.locked) deb = false;
+  else { const nd = SR_RX_DEB.test(tip), nb = SR_RX_BUF.test(tip); deb = nd && !nb; }
+  let grp;
+  if(deb){
+    grp = SR_DOT.includes(k) ? SR_DOT.indexOf(k) / 100 : k === 'rust' ? 0.5 : SR_CTRL.has(k) ? 2 : SR_WEAK.has(k) ? 1
+      : /(start|end) of[^.]*(takes?|loses?)[^.]*(damage|HP)/i.test(tip) ? 0.4
+      : /cannot|can't|skip|stunn|frozen|silenc/i.test(tip) ? 2
+      : /more damage|less damage|less Block|reduc/i.test(tip) ? 1 : 3;
+  } else {
+    const p = SR_PRIO[k];
+    grp = p !== undefined ? (p <= 13 ? 1 : 2)
+      : /Strength|deals? (\d+% )?more|\+\d+ damage|damage[^.]*increase|critical|crit/i.test(tip) ? 1
+      : /Block|less damage|Thorns|heal|immune|reflect|dodge|evade|Intangible|Regenerat/i.test(tip) ? 2 : 3;
   }
-  sbSet2(sb, sb.classList.contains('sb2'));
-  sb._fk = K; sb._fk0 = K0; sb._ff = sb.firstElementChild;
-  if(sb._open) sbPanelOpen(sb.querySelector('.sb-chip'));
+  return srCache[k] = {deb, grp};
+}
+const SR_PRIO = {wrath:10, fury:11, rage:11, bloodrage:11, endlessfury:11, avatarRage:11, strength:12, power:12, empower:12, critBuff:12, momentum:13, combo:13};
+
+/* ---------- Unremovable: EINE Quelle fuer Anzeige (Schloss) und Entfernen (Cleanse/Purge) ---------- */
+/* Power-Karten (Kartentyp 'buff'): Status, die beim Ausspielen entstehen oder wachsen, werden an der Einheit in u.pw vermerkt = nicht entfernbar. */
+{ const _lk = isLockedBuff;
+  isLockedBuff = function(u, k){ try { if(u && u.pw && u.pw[k] && ((u.status || {})[k] || 0) > 0) return true; } catch(e){} return _lk.apply(this, arguments); }; }
+function srSnapAll(){ const m = new Map(); for(const u of [...heroList(), ...(S.enemies || [])]){ const o = {}; for(const k in (u.status || {})) if(typeof u.status[k] === 'number') o[k] = u.status[k]; m.set(u, o); } return m; }
+function srMarkPower(snap){
+  for(const [u, o] of snap){ if(!u || !u.status) continue;
+    for(const k in u.status){ const v = u.status[k]; if(typeof v !== 'number' || v <= (o[k] || 0) || !STATUS[k]) continue;
+      if(srClassify(k, u).deb) continue;
+      (u.pw = u.pw || {})[k] = 1; } } }
+{ const _pi = playCardInner;
+  playCardInner = async function(h, i, target){
+    let snap = null; try { const c = h && h.hand && h.hand[i]; if(c && CARDS[c.key] && CARDS[c.key].type === 'buff') snap = srSnapAll(); } catch(e){}
+    const r = await _pi.apply(this, arguments);
+    try { if(snap) srMarkPower(snap); } catch(e){}
+    return r; }; }
+function srPwSync(u){ if(u && u.pw){ for(const k in u.pw) if(!((u.status || {})[k] > 0)) delete u.pw[k]; if(!Object.keys(u.pw).length) delete u.pw; } }
+const SR_DERIVED = new Set(['acWhisper']);                   // aus dem Zustand abgeleitet (Whisper-Karten auf der Hand): nicht entfernbar
+function sbLocked(u, k){                                     // true = Unremovable (Schloss, wird von Cleanse/Purge nie entfernt)
+  if(!u || !STATUS[k]) return false;
+  try { if(isLockedBuff(u, k)) return true; } catch(e){}
+  if(LOCKED_BUFFS.has(k) || STATUS[k].locked) return true;
+  if(SR_DERIVED.has(k)) return true;
+  if(!u.hero && u.nmAfx && /^nm[A-Z]/.test(k)) return true;
+  if(!u.hero && u.passive && u.passive[k] && !(u.status && u.status[k])) return true;
+  if(srClassify(k, u).deb && !srDebRemovable(u, k)) return true;     // Debuff, den kein Cleanse dieser Seite entfernt (Zug-/Mechanik-Zustaende): ehrlich als Unremovable gekennzeichnet
+  return false;
+}
+/* Entfernbare Debuffs je Seite = genau die Listen der echten Wege: Held -> m2Cleanse/m2CleanseAll/foeDrop (M2_DEBUFF_KEYS, FOE_CLEANSE, CLEANSE_MORE), Gegner-Heiler -> ENEMY_DEBUFFS */
+function srDebRemovable(u, k){
+  if(!u.hero) return ENEMY_DEBUFFS.includes(k);
+  return M2_DEBUFF_KEYS.includes(k) || (typeof WHOLE !== 'undefined' && WHOLE.includes(k)) || (typeof CLEANSE_MORE !== 'undefined' && CLEANSE_MORE.includes(k));
+}
+
+/* ---------- Reihen bauen ---------- */
+const srRowW = u => Math.max(u._srW || 124, (u.boss || u.elite) && !u.hero ? 172 : 0);
+const srCap = u => Math.max(3, Math.floor((srRowW(u) - 12 + 3) / 23));
+function srLockTip(el){
+  if(/Unremovable/.test(el.dataset.tip || '')) return;
+  el.dataset.tip = ((el.dataset.tip || '') + ' Unremovable.').trim();
+  if(el.dataset.tiph){ try { el.dataset.tiph = encodeURIComponent(decodeURIComponent(el.dataset.tiph) + '<div class="tpsub">Unremovable.</div>'); } catch(e){} }
+}
+function srRows(u){                                          // -> {buf, deb}: HTML der beiden Reihen
+  const h = statusHTML(u); if(!h || typeof h !== 'string') return {buf:'', deb:''};
+  const t = document.createElement('template'); t.innerHTML = h;
+  const B = [], D = [];
+  [...t.content.querySelectorAll('.status')].forEach((el, i) => {
+    const k = ((/(?:^|\s)s-(\w+)/.exec(el.className)) || [])[1] || '';
+    el.dataset.st = k; el.classList.remove('sb-hid', 'sb-deb');
+    const c = srClassify(k, u), lk = sbLocked(u, k);
+    el.classList.add(lk ? 'sr-l' : c.deb ? 'sr-d' : 'sr-b');
+    if(lk){ srLockTip(el); if(!el.querySelector('.sr-lk')) el.insertAdjacentHTML('beforeend', '<i class="sr-lk"></i>'); }
+    (c.deb ? D : B).push({el, g:lk ? -1 : c.grp, i});
+  });
+  const row = L => {
+    L.sort((a, b) => a.g - b.g || a.i - b.i);
+    const cap = srCap(u), over = L.length > cap ? L.length - (cap - 1) : 0;
+    if(over) L.forEach((r, j) => { if(j >= cap - 1) r.el.classList.add('sb-hid'); });
+    return L.map(r => r.el.outerHTML).join('') + (over ? `<div class="sb-chip sr-more">+${over}</div>` : '');
+  };
+  return {buf:row(B), deb:row(D)};
+}
+function sbEnsure(el){                                       // obere Reihe (Buffs) vor der HP-Leiste anlegen
+  let b = el.querySelector(':scope > .statuses.sbuf');
+  if(!b){ b = document.createElement('div'); b.className = 'statuses sbuf sr-row sr-buf'; const bars = el.querySelector(':scope > .bars'); el.insertBefore(b, bars); }
+  const d = el.querySelector(':scope > .statuses:not(.sbuf)'); if(d) d.classList.add('sr-row', 'sr-deb');
+  return {b, d};
+}
+function sbRender(u, el){
+  srPwSync(u);
+  const {b, d} = sbEnsure(el), r = srRows(u);
+  if(b._h !== r.buf){ b.innerHTML = r.buf; b._h = r.buf; }
+  if(d && d._h !== r.deb){ d.innerHTML = r.deb; d._h = r.deb; }
+  el.classList.toggle('sr-hb', !!r.buf);
+  gxBuffBump(u, b); if(d) gxBuffBump(u, d);
+}
+/* Breite der Reihen = HP-Leiste; aendert sie sich (Bosse, Gleiten), neu zeichnen. Nicht im selben Frame (sonst Schleife) */
+function sbFit(u){
+  if(!u || !u.el) return;
+  const bars = u.el.querySelector(':scope > .bars'), w = bars ? bars.offsetWidth : 0;
+  if(w && u._srW !== w){ u._srW = w; u.el.style.setProperty('--srw', srRowW(u) + 'px'); requestAnimationFrame(() => { try { if(u.el) updateUnit(u); } catch(e){} }); }
+  else if(!u.el.style.getPropertyValue('--srw')) u.el.style.setProperty('--srw', srRowW(u) + 'px');
 }
 { const _uuS = updateUnit; updateUnit = function(u){ const r = _uuS.apply(this, arguments); try { if(!PREVIEW && u && u.el) sbFit(u); } catch(e){} return r; }; }
-addEventListener('resize', () => { try { document.querySelectorAll('.statuses').forEach(sb => { sb._fk = null; }); [...(S.heroes ? Object.values(S.heroes) : []), ...(S.enemies || [])].forEach(u => sbFit(u)); } catch(e){} });
+
+/* Puls bei neuem Buff (kein Schwebetext); Stapel-Zuwachs wie bisher (gxBuffBump) */
+{ const _bb = gxBuffBump;
+  gxBuffBump = function(u, sb){
+    const prev = sb._st ? {...sb._st} : null;
+    const r = _bb.apply(this, arguments);
+    if(!prev || gxOff()) return r;
+    for(const key in (sb._st || {})){
+      if(prev[key] !== undefined) continue;
+      const ic = sb.querySelector('.status.s-' + key); if(!ic || ic.classList.contains('sr-d')) continue;
+      ic.querySelectorAll('.gx-bump').forEach(x => x.remove());
+      ic.getAnimations().forEach(a => a.cancel());
+      ic.classList.remove('sr-new'); void ic.offsetWidth; ic.classList.add('sr-new');
+      setTimeout(() => ic.classList.remove('sr-new'), 900);
+    }
+    return r;
+  }; }
 
 /* Panel mit allen Status (Symbol, Name, Wert, Kurzbeschreibung) */
 const sbPanel = document.createElement('div'); sbPanel.id = 'sbPanel'; document.body.appendChild(sbPanel);
@@ -78,7 +150,7 @@ function sbPanelOpen(chip){
   const rows = [...sb.querySelectorAll('.status')].map(el => {
     const tip = el.dataset.tip || '', i = tip.indexOf(':'), nm = i > 0 && i < 40 ? tip.slice(0, i).trim() : (el.dataset.st || ''), ds = i > 0 && i < 40 ? tip.slice(i + 1).trim() : tip;
     const v = el.querySelector(':scope > span'), tl = el.querySelector('.st-t'), ic = el.cloneNode(true);
-    ic.removeAttribute('data-tip'); ic.className = 'status sbp-ic' + (el.classList.contains('sb-deb') ? ' sb-deb' : ''); ic.querySelectorAll('span,.st-t,.st-lock').forEach(x => x.remove());
+    ic.removeAttribute('data-tip'); ic.className = 'status sbp-ic'; ic.querySelectorAll('span,.st-t,.st-lock,.sr-lk').forEach(x => x.remove());
     const row = document.createElement('div'); row.className = 'sbp-row';
     const h = document.createElement('div'); h.className = 'sbp-h';
     const b = document.createElement('b'); b.textContent = nm.charAt(0).toUpperCase() + nm.slice(1);

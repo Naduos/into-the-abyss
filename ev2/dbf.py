@@ -78,7 +78,7 @@ function gxDebuffFx(u, key, delay = 0){
 }
 function dbfIcon(u, key, c, delay){                                    // Grund-Animation: Status-Symbol springt groß hoch und fliegt in die Statusleiste
   const st = STATUS[key === 'paralyze' ? 'corruptedMind' : key], svg = st && SVG[st.icon]; if(!svg) return;
-  const b = AX.box(u), bar = u.el.querySelector('.statuses'), ty = bar ? bar.offsetTop + bar.offsetHeight / 2 - (b.top - 16) : 30;
+  const b = AX.box(u), bar = u.el.querySelector('.statuses:not(.sbuf)'), ty = bar ? bar.offsetTop + bar.offsetHeight / 2 - (b.top - 16) : 30;
   const el = AX.put(u, `<span class="ax-dbi" style="--c:${c}">${svg}</span>`, {at:'top', dx:-40, dy:16, z:28});
   AX.go(el, [{transform:'translate(0,6px) scale(.3)', opacity:0}, {transform:'translate(0,-10px) scale(1.6)', opacity:1, offset:.25}, {transform:'translate(0,-10px) scale(1.45)', opacity:1, offset:.6}, {transform:`translate(0,${ty}px) scale(.6)`, opacity:0}], 820, {delay, ease:'cubic-bezier(.4,0,.5,1)'});
 }

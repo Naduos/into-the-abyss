@@ -160,7 +160,7 @@ function citPlaceRider(){
     const dx0 = parseFloat(m.el.style.getPropertyValue('--citdx')) || 0; let dxN = dx0;
     { const bar = m.el.querySelector(':scope > .bars'), br = LR(bar, m);
       const nat = br.left + br.width / 2, headX = a.left + 74 * a.width / 236;
-      const rb = LR(rd.el.querySelector(':scope > .bars'), rd), rTop = LR(rd.el.querySelector(':scope > .intent'), rd).top, mBot = LR(m.el.querySelector(':scope > .statuses'), m).bottom;
+      const rb = LR(rd.el.querySelector(':scope > .bars'), rd), rTop = LR(rd.el.querySelector(':scope > .intent'), rd).top, mBot = LR([...m.el.querySelectorAll(':scope > .statuses')].pop(), m).bottom;
       let cx = headX; if(mBot > rTop - 4 * f) cx = Math.min(cx, rb.left - 26 * f - br.width / 2);   // hoehengleich: nie ueberlappen
       else cx = Math.max(Math.min(cx, rb.left - 26 * f - br.width / 2), a.left - 56 * fm + 22 * fm + br.width / 2);   // sonst moeglichst links neben den Reiter, aber nicht weit ueber das Mammut hinaus
       dxN = Math.round((cx - nat) / fm); if(Math.abs(dxN - dx0) > 1) m.el.style.setProperty('--citdx', dxN + 'px'); else dxN = dx0; }

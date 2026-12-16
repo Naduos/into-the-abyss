@@ -20,7 +20,7 @@ rep("""    S.waiting = false;
   if(S.runId === run){ qRunning = false; refreshUI();""")
 # Statusleiste nur bei Änderung neu, dann Buff-Level-up hüpfen lassen
 rep("  el.querySelector('.statuses').innerHTML = statusHTML(u);",
-    "  { const sb = el.querySelector('.statuses'), sh = statusHTML(u); if(sb._h !== sh){ sb.innerHTML = sh; sb._h = sh; } gxBuffBump(u, sb); }")
+    "  sbRender(u, el);")
 # Belohnung: Karte fliegt zum Stapel, seltene Karten mit Glanz
 rep("    card.addEventListener('click', () => { hideOverlay(); dispatch({t:'pick', h:h.id, key}); });",
     "    card.addEventListener('click', () => { gxRewardFx(card, box); hideOverlay(); dispatch({t:'pick', h:h.id, key}); });\n    if(['epic', 'legendary'].includes(CARDS[key].rarity)) gxShine(card, idx, key);")

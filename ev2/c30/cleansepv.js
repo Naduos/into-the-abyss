@@ -5,18 +5,18 @@
    Markierung nur über CSS-Klassen am Symbol (.status.s-<key>) – egal wo es steht (auch im „+N“-Überlauf). === */
 let CP_STYLE = 'pulse';                                   // 'pulse' (Standard) | 'sweep' (Variante 2)
 let CP_CAP = null, cpTok = 0, CP_RES = null, CP_FOCUS = null, CP_TICK = null, CP_CARD = null;
-const cpDebuffish = k => DEBUFF_SET.has(k) || HERO_DEBUFF_KEYS.includes(k) || (typeof M2_DEBUFF_KEYS !== 'undefined' && M2_DEBUFF_KEYS.includes(k)) || k === 'bleed';
-function cpRemovable(u){ const o = {};                    // entfernbare Debuffs eines Helden: key -> Wert
+const cpUnits = () => [...heroList(), ...(S.enemies || [])];
+function cpRemovable(u){ const o = {};                    // entfernbare Status einer Einheit (Held: Debuffs, Gegner: alles Entfernbare): key -> Wert. Gesperrte (Schloss, sbLocked) nie
   for(const k of Object.keys(u.status || {})){ const v = u.status[k];
-    if(typeof v === 'number' && v > 0 && STATUS[k] && cpDebuffish(k) && !isLockedBuff(u, k)) o[k] = v; }
+    if(typeof v === 'number' && v > 0 && STATUS[k] && !STATUS[k].flag && (!u.hero || srClassify(k, u).deb) && !sbLocked(u, k)) o[k] = v; }
   return o; }
-const CP_RX = /cleans|purif|remov[a-z ]{0,30}debuff|debuffs? (are|is) removed/i;
+const CP_RX = /cleans|purif|remov[a-z ]{0,30}(debuff|buff)|debuffs? (are|is) removed|exorcis|remove all dream/i;
 function cpIsCleanse(c){
   try { const s = stats(c);
     const hit = (x, d) => { if(!x || typeof x !== 'object' || d > 3) return false;
       for(const k in x){ const v = x[k]; if(!v || typeof v === 'function') continue;
         if(/cleans|purif/i.test(k)) return true; if(typeof v === 'object' && hit(v, d + 1)) return true; } return false; };
-    if(hit(s, 0)) return true;
+    if(hit(s, 0) || (s.kx && s.kx.removeBuff) || s.purge) return true;
     const t = String(cardDesc(c) || '').replace(/<[^>]*>/g, ' ');
     return CP_RX.test(t);
   } catch(e){ return false; } }
@@ -25,7 +25,7 @@ function cpIsCleanse(c){
     if(!PREVIEW || !CP_CAP) return _pc.apply(this, arguments);
     dep++; let r;
     try { r = await _pc.apply(this, arguments); } finally { dep--; }
-    if(dep === 0 && CP_CAP){ const o = {}; for(const u of heroList()) o[u.id] = {...(u.status || {})}; CP_CAP.out = o; }
+    if(dep === 0 && CP_CAP){ const o = {}; for(const u of cpUnits()) o[u.id] = u.dead ? null : {...(u.status || {})}; CP_CAP.out = o; }
     return r; }; }
 const cpSleep = ms => new Promise(r => setTimeout(r, ms));
 async function cpSim(h, c, tid, seed){                    // eine Simulation; null = nicht möglich
@@ -38,12 +38,13 @@ async function cpSim(h, c, tid, seed){                    // eine Simulation; nu
 /* Ergebnis je Ziel: heroId -> key -> {v0, v1, rnd} (v1 = Wert danach, 0 = ganz weg) */
 async function cpCompute(h, c, tok){
   const base = {}; let any = false;
-  for(const u of heroList()){ if(u.dead) continue; base[u.id] = cpRemovable(u); if(Object.keys(base[u.id]).length) any = true; }
+  for(const u of cpUnits()){ if(u.dead) continue; base[u.id] = cpRemovable(u); if(Object.keys(base[u.id]).length) any = true; }
   if(!any) return null;
   const d = CARDS[c.key], s = stats(c);
   const heroT = !needsTarget(s) && heroTargetable(d) && living().length + (allyGolem() ? 1 : 0) > 1;
-  const tgts = heroT ? living().map(u => u.id) : [null];
-  const seeds = Array.from({length:6}, (_, k) => (_seed + 7919 * (k + 1)) | 0);
+  const enT = !heroT && needsTarget(s) && !s.aoe;
+  const tgts = heroT ? living().map(u => u.id) : enT ? alive().map(e => e.id) : [null];
+  const seeds = Array.from({length:12}, (_, k) => (_seed + 7919 * (k + 1)) | 0);
   const per = {};
   for(const tid of tgts){
     const runs = [];
@@ -51,14 +52,14 @@ async function cpCompute(h, c, tok){
     if(!runs.length) continue;
     const res = {};
     for(const id in base) for(const k in base[id]){
-      const v0 = base[id][k], vs = runs.map(o => o[id] ? (typeof o[id][k] === 'number' ? Math.max(0, o[id][k]) : 0) : v0);
+      const v0 = base[id][k], vs = runs.map(o => o[id] === null ? v0 : o[id] ? (typeof o[id][k] === 'number' ? Math.max(0, o[id][k]) : 0) : v0);   // null = Einheit in der Simulation gestorben: nicht als Entfernen zaehlen
       const lo = Math.min(...vs); if(lo >= v0) continue;
       const rnd = vs.some(v => v !== vs[0]);
       (res[id] = res[id] || {})[k] = {v0, v1: rnd ? lo : vs[0], rnd};
     }
     per[tid == null ? '_' : tid] = res;
   }
-  return {heroT, per};
+  return {heroT, enT, tgtT:heroT || enT, per};
 }
 function cpMerged(){                                      // was gerade gezeigt wird: Fokus-Ziel oder alle Ziele zusammen
   if(!CP_RES) return {};
@@ -84,7 +85,7 @@ function cpUnmark(){
 function cpApply(){                                       // idempotent: setzt Markierungen (auch nach Neuaufbau der Statusleiste)
   if(!CP_RES) return;
   const M = cpMerged(), want = new Set();
-  for(const id in M){ const u = S.heroes[id] || heroList().find(x => x.id === id); if(!u || u.dead) continue;
+  for(const id in M){ const u = S.heroes[id] || cpUnits().find(x => x.id === id); if(!u || u.dead) continue;
     for(const k in M[id]){ const x = M[id][k];
       for(const el of cpIconsOf(u, k)){ want.add(el);
         const cls = ['cp-mark', CP_STYLE === 'sweep' ? 'cp-sweep' : 'cp-pulse', x.rnd ? 'cp-rnd' : (x.v1 > 0 ? 'cp-less' : 'cp-gone')];
@@ -113,6 +114,7 @@ function cpOverflow(){                                    // „+N“-Überlauf:
     const src = [...sbChip.parentNode.querySelectorAll('.status')], ics = [...pn.querySelectorAll('.sbp-row > .status')];
     ics.forEach((ic, j) => { const el = src[j]; ic.classList.remove(...CP_CLS); if(el && el.classList.contains('cp-mark')) ic.classList.add(...CP_CLS.filter(c => el.classList.contains(c))); });
   } }
+let CP_HOV = null;                                        // Karte, ueber der die Maus steht (Hand): Vorschau haelt bis zum Verlassen
 function cpClear(){ cpTok++; CP_RES = null; CP_FOCUS = null; CP_CARD = null; if(CP_TICK){ clearInterval(CP_TICK); CP_TICK = null; } cpUnmark(); }
 async function cpStart(h, c){
   cpClear(); if(!h || !c || !inCombat() || S.phase !== 'hero' || !cpIsCleanse(c)) return;
@@ -123,7 +125,7 @@ async function cpStart(h, c){
   CP_TICK = setInterval(() => { if(PREVIEW) return; if(!CP_RES) return; cpApply(); }, 180);
 }
 function cpFocus(u){                                      // über einem Helden: nur dessen Vorschau (Karten mit einem Helden als Ziel)
-  const id = u && u.hero && CP_RES && CP_RES.heroT ? u.id : null;
+  const id = u && CP_RES && CP_RES.tgtT && (CP_RES.heroT ? u.hero : !u.hero) ? u.id : null;
   if(id === CP_FOCUS) return; CP_FOCUS = id; if(CP_RES) cpApply(); }
 /* Einhängen: Ziehen (Start/Neuberechnung/Ende), Ziel unter dem Mauszeiger, Auswahl per Klick */
 { const _dps = dmgPreviewStart; dmgPreviewStart = async function(h, c){
@@ -131,17 +133,28 @@ function cpFocus(u){                                      // über einem Helden:
     if(DRAG.active && !PREVIEW) await cpStart(h, c);
     if(DRAG.over) cpFocus(DRAG.over);
     return r; }; }
-{ const _dc = dmgPreviewClear; dmgPreviewClear = function(){ const r = _dc.apply(this, arguments); if(!PREVIEW && !(S.selected != null && S.selKind && !DRAG.active)) cpClear(); return r; }; }
+{ const _dc = dmgPreviewClear; dmgPreviewClear = function(){ const r = _dc.apply(this, arguments); if(!PREVIEW && !(S.selected != null && S.selKind && !DRAG.active) && CP_CARD !== CP_HOV) cpClear(); return r; }; }
 { const _dh = dragHighlight; dragHighlight = function(u){ const r = _dh.apply(this, arguments); if(!PREVIEW && CP_RES) cpFocus(u); return r; }; }
 { const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments);
     if(!PREVIEW && !DRAG.active){ const h = activeHero(), c = h && S.selected != null ? h.hand[S.selected] : null;
-      if(c && S.selKind === 'hero'){ if(CP_CARD !== c.id) cpStart(h, c); }
-      else if(CP_CARD != null) cpClear(); }
+      if(c && (S.selKind === 'hero' || S.selKind === 'enemy')){ if(CP_CARD !== c.id) cpStart(h, c); }
+      else if(CP_CARD != null && CP_CARD !== CP_HOV) cpClear(); }
     return r; }; }
-document.addEventListener('mouseover', ev => {             // Klick-Auswahl: Held unter dem Mauszeiger
+document.addEventListener('mouseover', ev => {             // Klick-Auswahl bzw. Hover: Einheit unter dem Mauszeiger
   if(!CP_RES || DRAG.active || PREVIEW) return;
   const uEl = ev.target && ev.target.closest && ev.target.closest('.unit');
-  cpFocus(uEl ? heroList().find(x => x.el === uEl && !x.dead) || null : null); }, true);
+  cpFocus(uEl ? cpUnits().find(x => x.el === uEl && !x.dead) || null : null); }, true);
+/* Hover ueber einer Handkarte: Entfernen-Vorschau sofort zeigen (ohne Ziehen/Klick) */
+document.addEventListener('mouseover', ev => {
+  if(PREVIEW || DRAG.active) return;
+  const el = ev.target && ev.target.closest && ev.target.closest('#hand .card'); if(!el || !el._card || el.classList.contains('spectate')) return;
+  const c = el._card; if(CP_HOV === c.id) return; CP_HOV = c.id;
+  const h = heroList().find(x => x.hand && x.hand.includes(c)); if(!h || !mine(h.id) || h.dead) return;
+  if(CP_CARD !== c.id) cpStart(h, c); });
+document.addEventListener('mouseout', ev => {
+  const el = ev.target && ev.target.closest && ev.target.closest('#hand .card'); if(!el || !el._card || CP_HOV !== el._card.id) return;
+  const to = ev.relatedTarget && ev.relatedTarget.closest && ev.relatedTarget.closest('#hand .card'); if(to === el) return;
+  CP_HOV = null; if(!DRAG.active && !(S.selected != null && S.selKind)) cpClear(); });
 /* Optik: sanftes Ausblenden (Puls zwischen voll und ~35 %) mit weiß-blauem Spül-Schimmer; Variante 2: schmaler diagonaler Lichtstreif */
 { const st = document.createElement('style'); st.textContent = `
 .status.cp-mark{z-index:3}

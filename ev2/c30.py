@@ -1205,3 +1205,6 @@ def _RO(a, b):
 _RO("""${t.attackOnly ? `<div class="gt-only">Attacks only${t.noAoe""", """${t.attackOnly ? `<div class="gt-only">${t.onlyLabel || 'Attacks only'}${t.noAoe""")
 _RO("""${T.attackOnly ? '<span class="gt-only"> (Attacks only' + (T.noAoe""", """${T.attackOnly ? '<span class="gt-only"> (' + (T.onlyLabel || 'Attacks only') + (T.noAoe""")
 R("""(t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only') + (t.noAoe ? ' (not ALL-enemy)' : '') : ''].filter(Boolean)""", """(t.onlyLabel || (t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only')) + (t.noAoe ? ' (not ALL-enemy)' : '') : ''].filter(Boolean)""")
+# 16.12.: Gegner-Cleanse (Heiler: cleanse/cleanseHalf) entfernt nur entfernbare Debuffs (Schloss/Unremovable bleibt, z. B. Duel)
+R("""const n = o => ENEMY_DEBUFFS.reduce((s, k) => s + (o.status[k] || 0), 0);""", """const n = o => ENEMY_DEBUFFS.reduce((s, k) => s + (sbLocked(o, k) ? 0 : (o.status[k] || 0)), 0);""")
+R("""const has = ENEMY_DEBUFFS.filter(k => w.status[k] && !(k === 'poison' && c3Sealed(w))).sort(""", """const has = ENEMY_DEBUFFS.filter(k => w.status[k] && !(k === 'poison' && c3Sealed(w)) && !sbLocked(w, k)).sort(""")
