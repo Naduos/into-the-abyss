@@ -1,11 +1,11 @@
 /* === Chainweaver Anzeige (15.12.), Plan kern.md Abschnitt 12 ===
    Kanten-Plaketten auf Handkarten (max. 2, Farbe je Kante, Gold fuer Perfect), Resonating-Glanz + "+x%", Partner-Vorschau beim Draufzeigen,
-   Soul-Mend-Leiste neben der Hand (Kartenoptik, Heldenauswahl per Klick, Rechtsklick/Esc bricht ab), Soul-Network-Panel (links oben),
+   Soul-Mend-Leiste neben der Hand (Kartenoptik, Heldenauswahl per Klick/Drag, Rechtsklick/Esc bricht ab), 16.12.: Link-Anzeige A+D+C (Rahmen+Faehnchen, Spotlight beim Hover, Marken unter den Helden); Soul-Network-Panel entfernt,
    Auswahlmenue fuer Pluck/Tighten/Needle/Perfect Union (Abbrechen kostet nichts), Animationen nur transform/opacity, dezenter Klang 'chain'.
    Alles Rein-Anzeige: der Spielzustand liegt in S.sb (chain_core.js), Soul Mend laeuft als Aktion {t:'cwmend'} ueber die Warteschlange. */
 {
 const sbOn = () => !!(S && S.sb);   // lokal: chain_core.js haelt sein sbOn nur im eigenen Block (window.sbOn), Fehler 'sbOn is not defined' vermeiden
-const COL = ['#5ff0e0', '#ff8ad8', '#8ac0ff', '#9aff8a', '#ffa05a', '#c8a0ff'];
+const COL = ['#ff7ad0', '#ffa03a', '#6aa8ff', '#c08aff', '#ff5a6a', '#e8e8e8'];   // ohne Cyan/Gruen: die bleiben fuer Resonating und Soul Mend
 const eCol = e => e.src === 'manual' ? '#ffd24a' : COL[(parseInt(String(e.id).slice(1), 10) - 1 + COL.length) % COL.length];
 const sfx = (n, o) => { try { if(!PREVIEW && !window.__SIM) AUDIO.sfx(n, o); } catch(e){} };
 const findCard = id => { for(const h of heroList()) for(const p of ['hand', 'draw', 'discard']){ const c = (h[p] || []).find(x => x.id === id); if(c) return {h, c, p}; } return null; };
@@ -13,17 +13,9 @@ const cardEl = id => document.querySelector(`#hand .card[data-cwid="${id}"]`);
 const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 /* ---------- CSS ---------- */
 { const st = document.createElement('style'); st.textContent = `
-.cwbs{position:absolute;left:5px;top:50px;display:flex;flex-direction:column;gap:3px;z-index:4;pointer-events:auto}
-.cwb{width:22px;height:22px;border-radius:50%;border:2px solid var(--c);background:#10242a;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 3px #000;opacity:.9}
-.cwb svg{width:15px;height:15px}
-.cwb.open{opacity:.65;border-style:dashed}
-.cwb.primed{opacity:1;box-shadow:0 0 6px var(--c),0 1px 3px #000}
-.cwb.perf{background:#2a2008}
-.cwb.burst::after{content:'';position:absolute;right:-3px;top:-3px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #ff6a7a;filter:drop-shadow(0 0 1px #000)}
-.cwb i{font:800 9px Inter,sans-serif;color:#fff;font-style:normal;position:absolute;right:-6px;bottom:-5px;background:var(--c);color:#10242a;border-radius:6px;padding:0 3px}
 .cwglow{position:absolute;inset:-4px;border-radius:15px;border:3px solid #5ff0e0;pointer-events:none;z-index:3;animation:cwpulse 1.4s ease-in-out infinite}
 @keyframes cwpulse{0%,100%{opacity:.35}50%{opacity:1}}
-.card:has(>.cwglow){isolation:isolate}.card:has(>.cwglow)>.cost{z-index:6}
+.card:has(>.cwglow,>.cwring){isolation:isolate}.card:has(>.cwglow,>.cwring)>.cost{z-index:6}
 .cwpct{position:absolute;right:6px;top:52px;z-index:5;font:800 11px Inter,sans-serif;color:#10242a;background:#5ff0e0;border-radius:8px;padding:1px 6px;box-shadow:0 1px 3px #000;pointer-events:none}
 .card.cwbrk{animation:cwbrk .5s ease-out}
 @keyframes cwbrk{0%{opacity:.4}100%{opacity:1}}
@@ -49,13 +41,43 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 #cwMend .card.cwm.top{touch-action:none}
 .cwTargeting .unit.player .sprite{filter:drop-shadow(0 0 5px rgba(90,255,138,.7))}
 .cwTargeting .unit.player:hover .sprite{filter:drop-shadow(0 0 16px #5aff8a) brightness(1.15)}
-#cwNet{position:absolute;left:12px;top:62px;width:196px;z-index:11;font:600 11px Inter,sans-serif;color:#dffcf8;background:#0c1c20d8;border:1px solid #5ff0e0aa;border-radius:10px;padding:5px 8px;display:none;cursor:pointer}
-#cwNet.on{display:block}
-#cwNet h4{margin:0 0 3px;font:700 11px Cinzel,serif;letter-spacing:1px;color:#5ff0e0;display:flex;justify-content:space-between}
-#cwNet .r{display:flex;align-items:center;gap:5px;padding:1px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#cwNet .r i{width:9px;height:9px;border-radius:50%;flex:none;border:2px solid var(--c)}
-#cwNet .r.primed i{background:var(--c)} #cwNet .r.done{opacity:.55;text-decoration:line-through} #cwNet .r.broken{opacity:.45}
-#cwNet .f{opacity:.8;margin-top:2px}
+/* 16.12.: Link-Anzeige. Rahmen je Paar (Karte), Faehnchen in einer Ebene UEBER allen Handkarten (#cwFlags in #hand), Spotlight, Marken unter den Helden */
+.cwring{position:absolute;inset:-4px;border-radius:14px;pointer-events:none;z-index:3;box-shadow:0 0 0 3px var(--c1),0 0 0 6px var(--c2),0 0 10px 4px color-mix(in srgb,var(--c1) 55%,transparent)}
+#cwFlags{position:absolute;left:0;top:0;width:0;height:0;z-index:60;pointer-events:none}
+#cwFlags .fw{position:absolute;pointer-events:none}
+#cwFlags .tabs{position:absolute;left:-17px;top:24px;display:flex;flex-direction:column;gap:4px}
+#cwFlags .tw{filter:drop-shadow(1.5px 0 0 #120a1c) drop-shadow(-1.5px 0 0 #120a1c) drop-shadow(0 1.5px 0 #120a1c) drop-shadow(0 -1.5px 0 #120a1c) drop-shadow(0 2px 2px #0008)}
+#cwFlags .t{width:30px;height:34px;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 100%,#fff 25%),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:flex;align-items:flex-start;justify-content:center;padding-top:3px}
+#cwFlags .t .pf{width:22px;height:22px;border-radius:50%;background:#1a1426;border:1.5px solid #120a1c;overflow:hidden;display:flex;align-items:center;justify-content:center}
+#cwFlags .t b{font:900 16px Cinzel,serif;color:#1a1020;text-shadow:0 1px 0 #fff8;line-height:20px}
+#cwFlags .t .st{position:absolute;right:1px;top:-1px;font:900 10px Inter;color:#fff6c0;text-shadow:0 0 2px #000}
+#cwFlags .t .bu{position:absolute;right:2px;bottom:9px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #ff6a7a}
+#cwFlags .t::after{content:'';position:absolute;left:3px;top:2px;width:3px;height:18px;border-radius:2px;background:#fff7}
+#cwFlags .tw.res .t{animation:cwfpulse 1.3s ease-in-out infinite}
+@keyframes cwfpulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.35)}}
+#cwFlags .fw.dim{filter:brightness(.38) saturate(.4)}
+#heroSwitch .hsw{position:relative}
+.cwhd{position:absolute;right:6px;top:50%;transform:translateY(-50%);display:flex;gap:3px}
+.cwhd i{width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid #120a1c;box-shadow:0 0 4px var(--c)}
+#hand.cwsp .card{transition:filter .18s}
+#hand.cwsp .card.cwdim{filter:brightness(.38) saturate(.4)}
+#hand .card .cwhl{position:absolute;inset:-5px;border-radius:15px;border:3px solid var(--c);box-shadow:0 0 16px var(--c),inset 0 0 12px color-mix(in srgb,var(--c) 60%,transparent);pointer-events:none;z-index:8;animation:cwhlin .9s ease-out 1,cwhlglow 1.4s ease-in-out .9s infinite}
+#hand .card .cwhl.self{animation:none;opacity:.9}
+@keyframes cwhlin{0%{opacity:0;transform:scale(1.12)}50%{opacity:1;transform:scale(.98)}100%{transform:scale(1)}}
+@keyframes cwhlglow{0%,100%{opacity:.75}50%{opacity:1}}
+#playerSide .unit.player{transition:filter .18s}
+#playerSide.cwsp .unit.player.cwdim{filter:brightness(.4) saturate(.4)}
+#playerSide .unit.player.cwlit .sprite{filter:drop-shadow(0 0 3px var(--lc)) drop-shadow(0 0 10px var(--lc)) brightness(1.12)}
+#cwMarks{position:absolute;left:0;top:0;width:1280px;height:720px;pointer-events:none;z-index:26}
+#cwMarks .base{position:absolute;pointer-events:none;border-radius:50%;border:3px solid var(--c);box-shadow:0 0 14px var(--c);animation:cwhlin .9s ease-out 1}
+#cwMarks .ch{position:absolute;transform:translateX(-50%);display:flex;align-items:center;gap:3px;padding:2px 6px 2px 4px;border-radius:10px;background:linear-gradient(#2a2238,#141020);border:2px solid var(--c0);box-shadow:0 0 8px color-mix(in srgb,var(--c0) 70%,transparent),0 2px 4px #000a,inset 0 1px 0 #fff2;pointer-events:auto;cursor:default;transition:transform .15s}
+#cwMarks .ch svg.lk{width:14px;height:14px}
+#cwMarks .ch i{width:11px;height:11px;border-radius:50%;border:2.5px solid var(--c);box-sizing:border-box;box-shadow:0 0 4px var(--c)}
+#cwMarks .ch i.on{background:var(--c);box-shadow:0 0 7px var(--c)}
+#cwMarks .ch.hot{transform:translateX(-50%) scale(1.25);box-shadow:0 0 14px var(--hc),0 2px 4px #000a}
+#hand .card.cwup{filter:drop-shadow(0 0 10px var(--hc)) brightness(1.1)}
+.card.dragGhost.cwmg{--rc:#5ad07a;border-color:#5ad07a;background:linear-gradient(160deg,#2c3a36,#121a18)}
+.card.dragGhost.cwmg .cart{--cartbg:radial-gradient(circle,#2f6a48,#0f1e16);background:var(--cartbg)}
 #cwPick{position:absolute;inset:0;z-index:60;background:rgba(6,10,14,.82);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 #cwPick h3{margin:0;font:700 18px Cinzel,serif;color:#5ff0e0;letter-spacing:1px}
 #cwPick .cwp-s{font:600 12px Inter,sans-serif;color:#cfe}
@@ -88,11 +110,7 @@ const edgeTip = (e, id) => {
       if(PREVIEW || !c || c.id == null || !sbOn() || !cwHandOf(c.id)) return el;
       el.dataset.cwid = c.id;
       const E = cwEdgesFor(c.id).slice(0, 2);
-      if(E.length){
-        const box = document.createElement('div'); box.className = 'cwbs';
-        E.forEach((e, i) => { const b = document.createElement('div'); b.className = 'cwb ' + e.state + (e.src === 'manual' ? ' perf' : '') + (e.burst > 0 ? ' burst' : ''); b.style.setProperty('--c', eCol(e)); b.setAttribute('data-tip', edgeTip(e, c.id));
-          b.innerHTML = (e.src === 'manual' ? SVG.cwKw_PerfectSoulbind : SVG.cwKw_Soulbind) + (e.state === 'primed' && e.res.includes(c.id) ? '' : ''); box.appendChild(b); });
-        el.appendChild(box); }
+      if(E.length){ const g = document.createElement('div'); g.className = 'cwring'; g.style.setProperty('--c1', eCol(E[0])); g.style.setProperty('--c2', E[1] ? eCol(E[1]) : 'transparent'); el.appendChild(g); }   // Faehnchen: Ebene #cwFlags (cwLinkSync)
       const r = sbResonanceRaw(c.id);
       if(r > 0){ const g = document.createElement('div'); g.className = 'cwglow'; el.appendChild(g);
         const chip = document.createElement('div'); chip.className = 'cwpct'; chip.textContent = '+' + Math.min(r, 999) + '%'; chip.setAttribute('data-tip', 'Resonating: this card deals more damage, grants more Block and healing and applies more buffs and debuffs on its next play.'); el.appendChild(chip); }
@@ -124,11 +142,84 @@ const edgeTip = (e, id) => {
   document.addEventListener('mouseout', ev => { if(ev.target.closest && ev.target.closest('#hand .card')) hide(); });
   window.cwGhostHide = hide; }
 function makeCardGhost(c){ const keep = c.id; const el = makeCard({...c, id:null}); return el; }
+/* ---------- Link-Anzeige (16.12.): A Rahmen+Faehnchen, D Spotlight beim Hover, C Marken unter den Helden ---------- */
+const lkMe = () => (typeof viewHero === 'function' ? viewHero() : activeHero());
+const lkHand = () => document.getElementById('hand');
+const lkRel = el => { const r = el.getBoundingClientRect(), s = stage().getBoundingClientRect(), k = stageScale(); return {x:(r.left - s.left) / k, y:(r.top - s.top) / k, w:r.width / k, h:r.height / k}; };
+const lkUnit = h => h && h.el ? (h.el.querySelector('.sprite') || h.el) : null;
+const lkPortrait = (hid, w) => { const s = document.querySelector(`#heroSwitch .hsw[data-id="${hid}"] svg`); if(!s) return ''; const c = s.cloneNode(true); c.setAttribute('width', w); c.setAttribute('height', w); c.setAttribute('viewBox', '24 -4 82 82'); c.setAttribute('preserveAspectRatio', 'xMidYMin slice'); return c.outerHTML; };
+const lkSameHand = (e, id) => { const p = partnerOf(e, id), o = findCard(id); return !!(p && o && p.h === o.h && p.p === 'hand'); };
+const lkLetter = e => { const L = Object.values(S.sb.edges).filter(x => (x.state === 'open' || x.state === 'primed') && (() => { const p = findCard(x.a), q = findCard(x.b); return p && q && p.h === q.h; })()); return 'ABCDEFGH'[Math.max(0, L.indexOf(e))] || 'A'; };
+const lkHandEdges = () => { const h = lkMe(); if(!h) return []; const ids = new Set(h.hand.map(c => c.id)); return Object.values(S.sb.edges).filter(e => (e.state === 'open' || e.state === 'primed') && (ids.has(e.a) || ids.has(e.b))); };
+const lkHovered = () => { const c = document.querySelector('#hand .card[data-cwid]:hover, #hand .card.keephov[data-cwid]'); return c ? +c.dataset.cwid : null; };
+const LK_SVG = '<svg class="lk" viewBox="0 0 24 24"><path d="M9 15l6-6M7.5 11.5l-2 2a3.5 3.5 0 0 0 5 5l2-2M16.5 12.5l2-2a3.5 3.5 0 0 0-5-5l-2 2" fill="none" stroke="#120a1c" stroke-width="4.5" stroke-linecap="round"/><path d="M9 15l6-6M7.5 11.5l-2 2a3.5 3.5 0 0 0 5 5l2-2M16.5 12.5l2-2a3.5 3.5 0 0 0-5-5l-2 2" fill="none" stroke="#9feee6" stroke-width="2.2" stroke-linecap="round"/></svg>';
+let lkFlags = [], lkLoop = 0, lkD = null, lkChip = null;
+/* Faehnchen: eigene Ebene als LETZTES Kind von #hand (ueber allen Karten, auch ueber der Nachbarkarte), Lage und Neigung folgen der Karte */
+function lkBuild(){
+  const hand = lkHand(); if(!hand) return; const old = document.getElementById('cwFlags'); if(old) old.remove(); lkFlags = []; lkD = null;
+  if(PREVIEW || !sbOn() || S.phase !== 'hero') return;
+  const L = document.createElement('div'); L.id = 'cwFlags';
+  hand.querySelectorAll('.card[data-cwid]').forEach(card => { const id = +card.dataset.cwid, E = cwEdgesFor(id).slice(0, 2); if(!E.length) return;
+    const fw = document.createElement('div'); fw.className = 'fw'; const box = document.createElement('div'); box.className = 'tabs';
+    E.forEach(e => { const p = partnerOf(e, id), w = document.createElement('div'); w.className = 'tw' + (e.state === 'primed' && e.res.includes(id) ? ' res' : '');
+      const t = document.createElement('div'); t.className = 't'; t.style.setProperty('--c', eCol(e));
+      t.innerHTML = lkSameHand(e, id) ? `<b>${lkLetter(e)}</b>` : `<span class="pf">${p ? lkPortrait(p.h.id, 22) : ''}</span>`;
+      if(e.src === 'manual') t.insertAdjacentHTML('beforeend', '<span class="st">&#9733;</span>');
+      if(e.burst > 0) t.insertAdjacentHTML('beforeend', '<span class="bu"></span>');
+      w.appendChild(t); box.appendChild(w); });
+    fw.appendChild(box); L.appendChild(fw); lkFlags.push({id, fw, card, k:''}); });
+  hand.appendChild(L); if(lkFlags.length) lkStart(); }
+function lkSpot(){   // D: Spotlight
+  const hand = lkHand(), ps = document.getElementById('playerSide'), me = lkMe(), hv = (sbOn() && S.phase === 'hero' && !(typeof DRAG !== 'undefined' && DRAG.active)) ? lkHovered() : null;
+  const key = hv == null ? '' : hv + '|' + cwEdgesFor(hv).map(e => e.id + e.state).join();
+  if(key === lkD && (hv == null || hand.querySelector('.cwhl'))) return; lkD = key;
+  hand.classList.remove('cwsp'); if(ps) ps.classList.remove('cwsp'); hand.querySelectorAll('.cwdim').forEach(x => x.classList.remove('cwdim')); hand.querySelectorAll('.cwhl').forEach(x => x.remove());
+  lkFlags.forEach(f => f.fw.classList.remove('dim')); heroList().forEach(h => h.el && h.el.classList.remove('cwdim', 'cwlit'));
+  const lay = document.getElementById('cwMarks'); if(lay) lay.querySelectorAll('.base').forEach(x => x.remove());
+  if(hv == null) return; const E = cwEdgesFor(hv); if(!E.length) return;
+  const keep = new Set([hv]), heroes = {};
+  for(const e of E){ const p = partnerOf(e, hv); if(!p) continue;
+    if(p.h === me && p.p === 'hand'){ keep.add(p.c.id); const pe = cardEl(p.c.id); if(pe){ const d = document.createElement('div'); d.className = 'cwhl'; d.style.setProperty('--c', eCol(e)); pe.appendChild(d); } }
+    else heroes[p.h.id] = eCol(e); }
+  hand.classList.add('cwsp'); hand.querySelectorAll('.card[data-cwid]').forEach(x => { if(!keep.has(+x.dataset.cwid)) x.classList.add('cwdim'); }); lkFlags.forEach(f => { if(!keep.has(f.id)) f.fw.classList.add('dim'); });
+  const hd = document.createElement('div'); hd.className = 'cwhl self'; hd.style.setProperty('--c', eCol(E[0])); const he = cardEl(hv); if(he) he.appendChild(hd);
+  if(Object.keys(heroes).length && ps){ ps.classList.add('cwsp'); const lay2 = mk('cwMarks'); let html = '';
+    for(const h of heroList()){ if(h === me) continue; if(!heroes[h.id]){ h.el && h.el.classList.add('cwdim'); continue; }
+      const u = lkUnit(h); if(!u) continue; const r = lkRel(u), c = heroes[h.id];
+      h.el.classList.add('cwlit'); h.el.style.setProperty('--lc', c); html += `<div class="base" style="--c:${c};left:${r.x}px;top:${r.y + r.h - 16}px;width:${r.w}px;height:24px"></div>`; }
+    lay2.insertAdjacentHTML('beforeend', html); } }
+function lkMarks(){   // C: Marken unter den Helden (Farbe = Rahmenfarbe des Paars)
+  const l = mk('cwMarks'); if(!sbOn() || S.phase !== 'hero'){ l.innerHTML = ''; l._h = ''; return; }
+  const me = lkMe(), E = lkHandEdges(); let html = '';
+  for(const h of heroList()){ if(h === me || h.dead) continue; const u = lkUnit(h); if(!u) continue;
+    const M = E.filter(e => { const x = findCard(e.a), y = findCard(e.b); return (x && x.h === h) || (y && y.h === h); }); if(!M.length) continue;
+    const r = lkRel(u), cx = r.x + r.w / 2, by = r.y + r.h + 4;
+    html += `<div class="ch${lkChip === h.id ? ' hot' : ''}" data-h="${h.id}" style="left:${cx}px;top:${by}px;--c0:${eCol(M[0])};--hc:${lkChip === h.id ? '#fff' : eCol(M[0])}" data-tip="Soulbound cards in your hand with ${heroName(h)}">${LK_SVG}${M.map(e => `<i class="${e.state === 'primed' ? 'on' : ''}" style="--c:${eCol(e)}"></i>`).join('')}</div>`; }
+  const keepB = [...l.querySelectorAll('.base')].map(x => x.outerHTML).join(''); const sig = html + '|' + keepB;
+  if(l._h !== sig){ l._h = sig; l.innerHTML = html + keepB;
+    l.querySelectorAll('.ch').forEach(ch => { ch.onmouseenter = () => { lkChip = ch.dataset.h; lkMark(); }; ch.onmouseleave = () => { lkChip = null; lkMark(); }; }); } }
+function lkMark(){ document.querySelectorAll('#hand .card.cwup').forEach(x => x.classList.remove('cwup')); if(!lkChip) return; const me = lkMe(); if(!me) return;
+  for(const c of me.hand) for(const e of cwEdgesFor(c.id)){ const p = partnerOf(e, c.id); if(p && p.h.id === lkChip){ const el = cardEl(c.id); if(el){ el.classList.add('cwup'); el.style.setProperty('--hc', eCol(e)); } } } }
+function lkDock(){   // A: farbige Punkte in der Heldenleiste
+  try { const me = lkMe(), on = sbOn() && S.phase === 'hero'; document.querySelectorAll('#heroSwitch .hsw').forEach(b => { const hid = b.dataset.id, old = b.querySelector('.cwhd');
+    let E = []; if(on && me && hid !== me.id) E = lkHandEdges().filter(e => { const x = findCard(e.a), y = findCard(e.b); return (x && x.h.id === hid) || (y && y.h.id === hid); });
+    const html = E.map(e => `<i style="--c:${eCol(e)}"></i>`).join(''); if(!E.length){ if(old) old.remove(); return; }
+    if(old && old.innerHTML === html) return; if(old) old.remove(); const d = document.createElement('span'); d.className = 'cwhd'; d.innerHTML = html; b.appendChild(d); }); } catch(x){} }
+function lkTick(){
+  lkLoop = 0; if(PREVIEW || window.__SIM || !sbOn() || S.phase !== 'hero'){ const l = document.getElementById('cwMarks'); if(l){ l.innerHTML = ''; l._h = ''; } return; }
+  try {
+    for(const f of lkFlags){ const c = f.card; if(!c.isConnected) continue; const cs = getComputedStyle(c);
+      const k = c.offsetLeft + ',' + c.offsetTop + ',' + c.offsetWidth + ',' + c.offsetHeight + '|' + cs.transform + '|' + cs.transformOrigin;
+      if(k !== f.k){ f.k = k; const s = f.fw.style; s.left = c.offsetLeft + 'px'; s.top = c.offsetTop + 'px'; s.width = c.offsetWidth + 'px'; s.height = c.offsetHeight + 'px'; s.transform = cs.transform === 'none' ? '' : cs.transform; s.transformOrigin = cs.transformOrigin; } }
+    lkSpot(); lkMarks(); lkDock();
+  } catch(e){ console.error('cwlink', e); }
+  lkLoop = requestAnimationFrame(lkTick); }
+function lkStart(){ if(!lkLoop && !PREVIEW && !window.__SIM) lkLoop = requestAnimationFrame(lkTick); }
 /* ---------- Soul Mend: Leiste neben der Hand ---------- */
 let mendSel = null;
 const myWeaver = () => { const L = heroList().filter(x => !x.dead && x.spec === 'chainweaver' && (typeof mine !== 'function' || mine(x.id))); const a = (typeof activeHero === 'function') ? activeHero() : null;
   return (a && L.includes(a) ? a : null) || L.find(x => cwEssence(x) > 0) || L[0] || null; };
-function mendCancel(){ mendSel = null; const s = document.querySelector('#arena'); if(s) s.classList.remove('cwTargeting'); const m = document.getElementById('cwMend'); if(m) m.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); }
+function mendCancel(){ if(mendSel){ try { dmgPreviewClear(); } catch(e){} } mendSel = null; const s = document.querySelector('#arena'); if(s) s.classList.remove('cwTargeting'); const m = document.getElementById('cwMend'); if(m) m.querySelectorAll('.sel').forEach(x => x.classList.remove('sel')); }
 /* Hover-Erklaerung wie die Begriffs-Kaesten der Handkarten (#kwPanel), links neben der angehobenen Karte */
 function mendKw(d, blk, n){
   try { hideKeywords(); const st = stage(), sr = st.getBoundingClientRect(), k = stageScale(), r = d.getBoundingClientRect();
@@ -139,12 +230,24 @@ function mendKw(d, blk, n){
     st.appendChild(box); const mb = document.getElementById('cwMend'); if(mb) mb._kw = true; kwFor = d;   /* kwFor: sonst raeumt der Begriffs-Waechter (250-ms-Takt) den Kasten sofort weg */
     box.style.left = Math.max(4, (r.left - sr.left) / k - 270) + 'px'; box.style.top = Math.max(50, Math.min(720 - box.offsetHeight - 4, (r.top - sr.top) / k - 110)) + 'px';
   } catch(e){} }
+/* Heal-Vorschau wie bei normalen Heilkarten: gruener Chip +N in der HP-Leiste jedes Helden (auch des eigenen), solange Soul Mend angefasst ist */
+function mendPreview(w){
+  try { dmgPreviewClear(); const heal = cwMendHeal(w); if(!heal) return;
+    for(const u of heroList()){ if(u.dead || !u.el || !cwMendOk(w, u)) continue; let v = heal; if(S.affix === 'verdantBloom' && typeof AFX === 'function') v = Math.round(v * (1 + AFX().heal / 100)); v = Math.min(v, u.maxHp - u.hp); if(v <= 0) continue;
+      const el = document.createElement('div'); el.className = 'incoming dmgprev healprev'; el.innerHTML = `<b>+${v}</b>`; el.dataset.tip = `Heals ${v} HP`;
+      const st = u.el.querySelector('.hudstack'); if(st) st.prepend(el); else u.el.appendChild(el); } } catch(e){ console.error('cwmend prev', e); } }
+/* Beim Ziehen liegt die Karte nicht mehr im Stapel: Zaehler -1 (mendLift = Anzahl zu Beginn); Abbruch stellt sie wieder her, bei Erfolg bis der Essence-Wert gesunken ist */
+let mendLift = null;
+function mendLiftEnd(){ mendLift = null; const m = document.getElementById('cwMend'); if(m){ m._sig = null; } try { mendRender(); } catch(e){} }
 function mendRender(){
   if(PREVIEW) return; const box = mk('cwMend');
-  const w = sbOn() && S.phase === 'hero' ? myWeaver() : null, n = w ? cwEssence(w) : 0;
-  if(!w || n <= 0){ if(box._kw){ box._kw = false; try { hideKeywords(); } catch(e){} } const was = box.classList.contains('on'); box.classList.remove('on'); box.innerHTML = ''; box._sig = null; mendCancel(); if(was) handFit(); return; }
+  const w = sbOn() && S.phase === 'hero' ? myWeaver() : null; let n = w ? cwEssence(w) : 0;
+  if(mendLift && w && n < mendLift.base) mendLift = null;
+  if(mendLift && w) n = Math.min(n, mendLift.base - 1);
+  const nLift = !!mendLift;
+  if(!w || (n <= 0 && !nLift)){ if(box._kw){ box._kw = false; try { hideKeywords(); } catch(e){} } const was = box.classList.contains('on'); box.classList.remove('on'); box.innerHTML = ''; box._sig = null; mendCancel(); if(was) handFit(); return; }
   const heal = cwMendHeal(w), blk = cwMendBlock(w), shown = Math.min(3, n);
-  if(box._sig === `${w.id}|${n}|${heal}|${blk}`){ box.classList.add('on'); return; } box._sig = `${w.id}|${n}|${heal}|${blk}`;
+  if(box._sig === `${w.id}|${n}|${heal}|${blk}|${nLift}`){ box.classList.add('on'); return; } box._sig = `${w.id}|${n}|${heal}|${blk}|${nLift}`;
   const was = box.classList.contains('on'); box.classList.add('on'); if(box._kw){ box._kw = false; try { hideKeywords(); } catch(e){} } box.innerHTML = ''; if(!was) handFit();
   /* normales Kartenformat (wie makeCard: Kostenkugel, Name, Bild, Typzeile, Text, Zielzeile), nur gruener Rand; Stapel nach hinten versetzt, Zaehler auf der obersten Karte */
   for(let i = 0; i < shown; i++){ const top = i === shown - 1, d = document.createElement('div'), o = shown - 1 - i;
@@ -152,8 +255,8 @@ function mendRender(){
     d.innerHTML = `<div class="cost">0</div><div class="cname">Soul Mend</div><div class="cart"><div class="cart-base"><svg width="54" height="54" viewBox="0 0 54 54">${CW_ART.mend}</svg></div></div><div class="ctype">Free Action</div><div class="cdesc">Heal <b>${heal}</b> HP.${blk ? `<br>Grant <b>${blk}</b> Block.` : ''}<span class="tgt">Any hero</span></div>`;
     if(top){ if(n > 1) d.insertAdjacentHTML('beforeend', `<div class="cwx">x${n}</div>`);
       d.onmouseenter = () => mendKw(d, blk, n); d.onmouseleave = () => { try { hideKeywords(); } catch(e){} };
-      if(mendSel === w.id) d.classList.add('sel');
-      d.onclick = ev => { ev.stopPropagation(); if(mendSel){ mendCancel(); return; } mendSel = w.id; d.classList.add('sel'); document.querySelector('#arena').classList.add('cwTargeting'); sfx('chain', {vol:.3}); }; }
+      if(mendSel === w.id && !mendLift) d.classList.add('sel');
+      d.onclick = ev => { ev.stopPropagation(); if(mendSel){ mendCancel(); return; } mendSel = w.id; d.classList.add('sel'); document.querySelector('#arena').classList.add('cwTargeting'); mendPreview(w); sfx('chain', {vol:.3}); }; }
     box.appendChild(d); }
   box._pop = false;
 }
@@ -177,7 +280,9 @@ function mendDragEnd(ev, cancel){
   if(!cancel){ const el = document.elementFromPoint(ev.clientX, ev.clientY), u = el && el.closest && el.closest('#playerSide .unit.player');
     t = u ? heroList().find(x => x.el === u || (x.el && x.el.contains(u))) : null; }
   mendCancel();
-  if(t && w && !PREVIEW && S.phase === 'hero' && cwMendOk(w, t)) dispatch({t:'cwmend', h:w.id, target:t.id}); }
+  const go = !!(t && w && !PREVIEW && S.phase === 'hero' && cwMendOk(w, t));
+  if(go){ dispatch({t:'cwmend', h:w.id, target:t.id}); setTimeout(() => { if(mendLift) mendLiftEnd(); }, 2500); try { mendRender(); } catch(e){} }   // Karte bleibt weg, bis der Essence-Wert gesunken ist
+  else mendLiftEnd(); }
 document.addEventListener('pointerdown', ev => {
   try { const d = ev.target.closest && ev.target.closest('#cwMend .card.cwm.top'); if(!d || ev.button !== 0 || mendDrag) return;
     const w = sbOn() && S.phase === 'hero' ? myWeaver() : null; if(!w || cwEssence(w) <= 0) return;
@@ -185,9 +290,11 @@ document.addEventListener('pointerdown', ev => {
 addEventListener('pointermove', ev => {
   const D = mendDrag; if(!D) return;
   if(!D.active){ if(Math.hypot(ev.clientX - D.x, ev.clientY - D.y) < 10) return;
-    D.active = true; mendSel = D.id; document.querySelector('#arena').classList.add('cwTargeting'); D.src.classList.add('sel'); try { hideKeywords(); } catch(e){}
-    const g = D.src.cloneNode(true); g.classList.remove('top', 'pop', 'sel', 'cwm'); g.classList.add('dragGhost'); g.removeAttribute('style'); g.querySelectorAll('.cwx').forEach(x => x.remove()); g.onclick = g.onmouseenter = g.onmouseleave = null;
-    g.style.transform = `translate(-50%,-50%) scale(${stageScale() * 1.05}) rotate(-3deg)`; document.body.appendChild(g); D.ghost = g; sfx('chain', {vol:.3}); }
+    D.active = true; mendSel = D.id; document.querySelector('#arena').classList.add('cwTargeting'); try { hideKeywords(); } catch(e){}
+    const w0 = S.heroes[D.id], g = D.src.cloneNode(true); g.classList.remove('top', 'pop', 'sel', 'cwm'); g.classList.add('dragGhost', 'cwmg'); g.removeAttribute('style'); g.querySelectorAll('.cwx').forEach(x => x.remove()); g.onclick = g.onmouseenter = g.onmouseleave = null;
+    g.style.transform = `translate(-50%,-50%) scale(${stageScale() * 1.05}) rotate(-3deg)`; document.body.appendChild(g); D.ghost = g;
+    if(w0){ mendLift = {base:cwEssence(w0), t:Date.now()}; mendPreview(w0); const m = document.getElementById('cwMend'); if(m){ m._sig = null; } mendRender(); }
+    sfx('chain', {vol:.3}); }
   D.ghost.style.left = ev.clientX + 'px'; D.ghost.style.top = ev.clientY + 'px';
   const el = document.elementFromPoint(ev.clientX, ev.clientY), u = el && el.closest && el.closest('#playerSide .unit.player'), w = S.heroes[D.id];
   const t = u ? heroList().find(x => x.el === u || (x.el && x.el.contains(u))) : null, ok = !!(t && w && cwMendOk(w, t));
@@ -198,26 +305,13 @@ addEventListener('pointercancel', ev => mendDragEnd(ev, true));
 addEventListener('click', ev => { if(mendSwallow){ ev.stopPropagation(); ev.preventDefault(); mendSwallow = false; } }, true);
 document.addEventListener('contextmenu', ev => { if(mendSel){ ev.preventDefault(); mendCancel(); } });
 document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && mendSel){ mendCancel(); } });
-/* ---------- Soul-Network-Panel ---------- */
-function netRender(){
-  if(PREVIEW) return; const box = mk('cwNet');
-  const on = sbOn() && S.phase === 'hero' && heroList().some(x => !x.dead && x.spec === 'chainweaver' && (typeof mine !== 'function' || mine(x.id)));
-  if(!on){ box.classList.remove('on'); return; }
-  const E = Object.values(S.sb.edges).filter(e => e.state !== 'broken'), col = !!box._col;
-  const rows = E.slice(0, 5).map(e => { const a = findCard(e.a), b = findCard(e.b);
-    return `<div class="r ${e.state}" style="--c:${eCol(e)}" data-tip="${e.src === 'manual' ? 'Perfect ' : ''}Soulbind: ${a ? heroName(a.h) + "'s " + cardName(a.c) : 'a card'} and ${b ? heroName(b.h) + "'s " + cardName(b.c) : 'a card'} (${e.state === 'open' ? 'waiting' : e.state === 'primed' ? 'one is Resonating' : 'completed'})${e.burst > 0 ? '. When it completes: ' + e.burst + ' damage to the front enemy' : ''}"><i></i>${a ? cardName(a.c) : '?'} + ${b ? cardName(b.c) : '?'}</div>`; }).join('');
-  const sig = JSON.stringify([E.map(e => e.id + e.state), S.sb.done, col]); if(box._sig === sig){ box.classList.add('on'); return; } box._sig = sig;
-  box.classList.add('on');
-  box.innerHTML = `<h4><span>Soul Network</span><span>${S.sb.done}</span></h4>` + (col ? '' : rows + (E.length > 5 ? `<div class="f">+${E.length - 5} more</div>` : '') + `<div class="f">Completed this round: ${S.sb.done}</div>`);
-  box.onclick = () => { box._col = !box._col; box._sig = null; netRender(); };
-}
 /* ---------- Auffrischen ---------- */
 let raf = 0;
 window.cwUiRefresh = function(){
   if(PREVIEW || window.__SIM || raf) return;
-  raf = requestAnimationFrame(() => { raf = 0; try { mendRender(); netRender(); renderHand(); } catch(e){ console.error('cwui', e); } });
+  raf = requestAnimationFrame(() => { raf = 0; try { mendRender(); renderHand(); } catch(e){ console.error('cwui', e); } });
 };
-{ const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { if(!PREVIEW){ mendRender(); netRender(); handFit(); } } catch(e){} return r; }; }
+{ const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { if(!PREVIEW){ mendRender(); handFit(); lkBuild(); lkStart(); } } catch(e){} return r; }; }
 /* Solange Soul Mends neben der Hand liegen, endet der Kartenfaecher links davon (bei x 926 inkl. gekippter Ecke der aeussersten Karte): Abstand wie renderHand, nur schmaler; Box mittig auf dem sichtbaren Bereich */
 function handFit(){
   const hand = document.getElementById('hand'), m = document.getElementById('cwMend'); if(!hand) return;
