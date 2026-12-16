@@ -41,17 +41,28 @@ if(!SB_LOCKED.includes('runebinder')) rbGlossInit();
 { const _a = rbApplySpec; rbApplySpec = function(){ const r = _a.apply(this, arguments); rbGlossInit(); return r; }; }
 /* ---------- CSS ---------- */
 { const st = document.createElement('style'); st.textContent = `
-.rbpl{position:absolute;top:-18px;left:0;right:0;height:0;z-index:4;pointer-events:none}
-.rbpl i{position:absolute;top:0;width:22px;height:22px;display:flex;align-items:center;justify-content:center;pointer-events:auto;cursor:help;font-style:normal;filter:drop-shadow(0 1px 2px #000)}
-.rbpl i.a{left:31px}.rbpl i.m{left:54px}
-.rbpl i svg{width:22px;height:22px;display:block}
-.rbpl i.m svg{border-radius:3px;transform:rotate(0deg)}
-.rbpl i b{position:absolute;right:-5px;bottom:-5px;min-width:12px;height:12px;line-height:12px;text-align:center;font:800 9px Inter,sans-serif;color:#fff;background:#140c1e;border:1px solid var(--rc,#b47cff);border-radius:6px;padding:0 2px}
-.rbpl i.virt{opacity:.8;filter:drop-shadow(0 0 4px var(--rc))}
-.rbpl i.virt::before{content:"";position:absolute;inset:-3px;border:1.5px dashed var(--rc);border-radius:50%}
-.rbpl i.m.virt::before{border-radius:5px}
-.rbpl i.pop{animation:rbpop .45s ease-out}
+.rbst{position:absolute;left:calc(-20px - var(--cwn,0) * 26px);top:31px;width:22px;z-index:7;display:flex;flex-direction:column;gap:3px;pointer-events:none}
+.rbsl{position:relative;width:22px;pointer-events:auto;cursor:help}
+.rbsl .bg{position:relative;display:block;width:22px;height:22px;box-sizing:border-box;border:2px solid #12081c;background:radial-gradient(circle at 34% 28%,#ffffffcc 0,var(--rc) 38%,color-mix(in srgb,var(--rc) 45%,#000) 100%);box-shadow:0 0 7px var(--rc),0 2px 3px #000a}
+.rbsl.a .bg{border-radius:50%}
+.rbsl.m .bg{border-radius:4px;transform:rotate(45deg) scale(.8)}
+.rbsl .bg::after{content:"";position:absolute;left:18%;top:10%;width:40%;height:22%;border-radius:50%;background:#fff8;transform:rotate(-25deg)}
+.rbsl .ic{position:absolute;left:0;top:0;width:22px;height:22px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.rbsl .ic svg{width:14px;height:14px;display:block;filter:drop-shadow(0 0 1px #000) drop-shadow(0 0 1px #000)}
+.rbsl .pp{display:flex;flex-wrap:wrap;justify-content:center;gap:1.5px;width:21px;margin:2px auto 0}
+.rbsl .pp u{display:block;width:5.5px;height:5.5px;box-sizing:border-box;border-radius:50%;border:1px solid #12081c;background:var(--rc);box-shadow:0 0 3px var(--rc);text-decoration:none}
+.rbsl.m .pp u{border-radius:1px;transform:rotate(45deg) scale(.9)}
+.rbsl .pp u.e{background:#2a1e36;box-shadow:none;border-color:color-mix(in srgb,var(--rc) 65%,#000)}
+.rbsl .x2{display:block;width:max-content;margin:2px auto 0;font:900 9px/10px Inter,sans-serif;color:#fff;background:#12081c;border:1px solid var(--rc);border-radius:5px;padding:0 3px}
+.rbsl.virt{display:none}
+.card:hover .rbsl.virt,.card.selected .rbsl.virt,.card.dragging .rbsl.virt{display:block}
+.rbsl.virt .bg{opacity:.7;border-style:dashed;border-color:var(--rc)}
+.rbrail{position:absolute;left:-1px;top:31px;bottom:14px;width:3px;z-index:2;pointer-events:none;border-radius:2px;opacity:.5;box-shadow:0 0 6px var(--rc0);background:linear-gradient(180deg,var(--rc0) 0 50%,var(--rc1) 50% 100%);-webkit-mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.rbsl.pop{animation:rbpop .45s ease-out}
 @keyframes rbpop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.3);opacity:1}100%{transform:scale(1)}}
+.rbn{color:var(--rc)!important;text-shadow:0 0 5px color-mix(in srgb,var(--rc) 70%,transparent);font-weight:900}
+.rbln{color:var(--rc);font-weight:800;filter:brightness(1.2)}
+.rbln svg{width:11px;height:11px;vertical-align:-1px;margin-right:1px}
 .card.rbimp .cart{box-shadow:inset 0 0 12px rgba(180,124,255,.45)}
 .card.rbfit{outline:1.5px dashed var(--rc,#b47cff);outline-offset:1px}
 #rbPick{position:absolute;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 45%,rgba(20,10,34,.6),rgba(4,2,10,.86));backdrop-filter:blur(2px)}
@@ -121,31 +132,46 @@ if(!SB_LOCKED.includes('runebinder')) rbGlossInit();
 const RB_SEEN = new Set();
 function rbTip(x, virt){
   const T = RBI[x.t];
-  return `${T.name}: ${RB_EFFECT[x.t](x.v)}. ${x.t === 'echo' ? 'Used once' : (virt ? `Primed, ${x.ch} charge${x.ch > 1 ? 's' : ''} left` : `${x.ch} of ${x.cap} charges`)}${x.by != null && S.heroes && S.heroes[x.by] ? ` (by ${S.heroes[x.by].name})` : ''}${x.auto && x.pas ? ' (Runic Infusion)' : ''}`;
+  return `${T.slot === 'amp' ? 'Amplification' : 'Modification'}: ${T.name} ${RB_EFFECT[x.t](x.v)}. ${x.t === 'echo' ? 'Used once' : (virt ? `Primed, ${x.ch} charge${x.ch > 1 ? 's' : ''} left` : `${x.ch} of ${x.cap} charges`)}${x.by != null && S.heroes && S.heroes[x.by] ? ` (by ${S.heroes[x.by].name})` : ''}${x.auto && x.pas ? ' (Runic Infusion)' : ''}`;
+}
+/* Siegel links am Kartenrand: Amplification rund oben, Modification Raute darunter, Ladungen als volle/leere Punkte (bis 5, ab 4 in zwei Reihen), durchgehende transparente Rille in den Imprint-Farben.
+   Chainweaver-Faehnchen belegen links x -17..13 ab y 24 (--cwn = Anzahl): dann rutscht der Stapel eine Spalte nach aussen (rune_seal.js setzt --cwn). */
+function rbSealHTML(m, o){
+  o = o || {}; let h = '', cols = [];
+  for(const sl of ['amp', 'mod']){ const x = m[sl]; if(!x) continue; const virt = !!x.virt, col = RBI[x.t].col, fresh = x.g && !RB_SEEN.has(x.g) && !o.mini;
+    if(x.g && !o.mini) RB_SEEN.add(x.g); cols.push(col);
+    const cap = Math.max(x.cap || x.ch, x.ch, 1); let pp = '';
+    if(x.t === 'echo') pp = '<span class="x2">×2</span>'; else { let u = ''; for(let i = 0; i < cap; i++) u += `<u class="${i < x.ch ? '' : 'e'}"></u>`; pp = `<span class="pp">${u}</span>`; }
+    h += `<div class="rbsl ${sl[0]}${virt ? ' virt' : ''}${fresh && !PREVIEW ? ' pop' : ''}" style="--rc:${col}" data-sl="${sl}" data-t="${x.t}" data-tip="${(o.tip || rbTip)(x, virt).replace(/"/g, '&quot;')}"><i class="bg"></i><i class="ic">${SVG[RB_ICON_OF[x.t]] || ''}</i>${pp}</div>`; }
+  if(!cols.length) return '';
+  return `<div class="rbrail" style="--rc0:${cols[0]};--rc1:${cols[1] || cols[0]}"></div><div class="rbst">${h}</div>`;
 }
 function rbPlaques(el, c){
-  try { const m = rbEff(c); if(!m || !(m.amp || m.mod)) return; el.classList.add('rbimp');
-    let h = '';
-    for(const sl of ['amp', 'mod']){ const x = m[sl]; if(!x) continue; const virt = !!x.virt, fresh = x.g && !RB_SEEN.has(x.g);
-      if(x.g) RB_SEEN.add(x.g);
-      h += `<i class="${sl[0]}${virt ? ' virt' : ''}${fresh && !PREVIEW ? ' pop' : ''}" style="--rc:${RBI[x.t].col}" data-tip="${rbTip(x, virt).replace(/"/g, '&quot;')}">${SVG[RB_ICON_OF[x.t]] || ''}<b>${x.t === 'echo' ? '×2' : x.ch}</b></i>`; }
-    el.insertAdjacentHTML('beforeend', `<div class="rbpl">${h}</div>`);
+  try { const m = rbEff(c); if(!m || !(m.amp || m.mod)) return; const h = rbSealHTML(m); if(!h) return; el.classList.add('rbimp'); el.insertAdjacentHTML('beforeend', h);
   } catch(e){}
 }
 { const _mk = makeCard; makeCard = function(c){ const el = _mk.apply(this, arguments); try { if(c && c.id != null && S.heroes) rbPlaques(el, c); } catch(e){} return el; }; }
 /* Kartentext: Zeilen fuer Imprints auf beliebigen Karten */
 { const _dp = krDescPost; krDescPost = function(c, s, d, L){
     const r = _dp.apply(this, arguments);
-    try { if(c && Array.isArray(L) && (s.rbFirst || s.rbEach || s.rbPrec || s.rbShat || (s.extra && rbHasType(c, 'radius')) || rbHasType(c, 'echo') || rbHasType(c, 'precision'))){
+    try { if(c && Array.isArray(L) && (s.rbFirst || s.rbEach || s.rbPrec || s.rbShat || (s.extra && rbHasType(c, 'radius')) || rbHasType(c, 'echo') || rbHasType(c, 'precision') || rbHasType(c, 'flurry'))){
       const add = [], m = rbEff(c) || {}; const a = m.amp, o = m.mod, cls = 'class="up"';
-      if(s.rbEach) add.push(`Each hit (up to ${s.rbCap}): <b ${cls}>+${s.rbEach}</b> damage.`);
+      const R = (t, html) => `<span class="rbln" style="--rc:${RBI[t].col}">${SVG[RB_ICON_OF[t]] || ''}${html}</span>`, N = (t, v) => `<b class="rbn" style="--rc:${RBI[t].col}">${v}</b>`;   // 16.12.: Zeilen und Zahlen in der Runenfarbe
+      if(s.rbEach) add.push(R('edge', `Each hit (up to ${s.rbCap}): ${N('edge', '+' + s.rbEach)} damage.`));
       if(s.rbFirst && c.permDmg) add.push(`First hit: <b ${cls}>+${s.rbFirst}</b> damage.`);
-      if(s.rbPrec) add.push(`First hit is a <b ${cls}>Crit</b>.`);
-      if(s.rbShat) add.push(`Apply <b ${cls}>1</b> more Vulnerable.`);
-      if(o && o.t === 'radius') add.push(`Hits <b ${cls}>1</b> more nearby enemy.`);
-      if(o && o.t === 'echo') add.push(`Plays its effects <b ${cls}>twice</b>.`);
+      if(s.rbPrec) add.push(R('precision', `First hit is a <b>Crit</b>.`));
+      if(s.rbShat) add.push(R('shatter', `Apply ${N('shatter', 1)} more Vulnerable.`));
+      if(o && o.t === 'radius') add.push(R('radius', `Hits ${N('radius', 1)} more nearby enemy.`));
+      if(o && o.t === 'flurry') add.push(R('flurry', `Hits ${N('flurry', 1)} more time.`));
+      if(o && o.t === 'echo') add.push(R('echo', `Plays its effects <b>twice</b>.`));
       if(add.length){ let i = L.findIndex(l => /^<span class="cnd/.test(l)); if(i < 0) i = L.length; L.splice(i, 0, ...add); } } } catch(e){ console.error(e); }
     return r; }; }
+/* Zahl, die Edge/Fortify/Mending veraendert hat (in der Kartenzahl eingerechnet), in der Runenfarbe statt Edelstein-Gelb/Upgrade-Gruen */
+{ const _cd2 = cardDesc; cardDesc = function(c){ const o = _cd2.apply(this, arguments);
+    try { if(!c || c.id == null || !S.heroes || RB_SKIP) return o; const m = rbEff(c), a = m && m.amp; if(!a || !RB_NUM.has(a.t)) return o;
+      const st = stats(c); if(a.t === 'edge' && st.rbEach) return o;
+      const w = {edge:/(Deal )<b(?: class="[^"]*")?>(\d+)<\/b>/, fortify:/((?:Grant|Gain) )<b(?: class="[^"]*")?>(\d+)<\/b>/, mending:/(Heal )<b(?: class="[^"]*")?>(\d+)<\/b>/}[a.t];
+      return o.replace(w, (q, p, n) => `${p}<b class="rbn" style="--rc:${RBI[a.t].col}">${n}</b>`); } catch(e){ return o; } }; }
 /* Karten mit Prime-Eignung: gestrichelter Rand (Plakette virtuell) – kommt aus rbEff; Hero-Chip */
 { const _sh = soulHud; soulHud = function(u, el){ const r = _sh.apply(this, arguments);
     try { if(PREVIEW || !el) return r; const box = el.querySelector('.soulhud'); if(!box) return r;
@@ -156,9 +182,10 @@ function rbPlaques(el, c){
 function rbFx(c, t, o){
   if(PREVIEW || window.__SIM || typeof AUDIO === 'undefined') return;
   try { AUDIO.sfx('rune'); } catch(e){}
-  try { const ow = o && o.hero ? o.hero : c ? rbOwner(c) : null, by = o && o.by != null ? S.heroes[o.by] : null; if(ow && by && ow !== by) soulBeam(by, ow, RBI[t] ? RBI[t].col : '#b47cff'); if(ow && ow.el) retrigger(ow.el, 'shield'); } catch(e){}
+  try { const ow = o && o.hero ? o.hero : c ? rbOwner(c) : null; if(ow && ow.el) retrigger(ow.el, 'shield'); } catch(e){}
+  try { if(typeof rbFly === 'function') rbFly(c, t, o || {}); } catch(e){ console.error(e); }   // 16.12.: Lichtfunke in Runenfarbe vom Runebinder zur Karte bzw. zum Helden (rune_fly.js)
 }
-function rbBeam(h, cards){ if(PREVIEW) return; for(const c of cards){ const ow = rbOwner(c); if(ow && ow !== h) try { soulBeam(h, ow, '#b47cff'); } catch(e){} } }
+function rbBeam(h, cards){ /* 16.12.: ersetzt durch den Funkenflug aus rbFx (rune_fly.js) */ }
 /* Runic Infusion: Runen-Lichtstrahl faellt auf die Karte, Glyphe setzt sich, Ring um die neue Edge-Plakette (nur transform/opacity, ca. 0,9 s, skaliert mit OPT.speed) */
 function rbInfuseOne(c, i){
   const sp = Math.max(1, (typeof OPT !== 'undefined' && OPT.speed) || 1), T = ms => ms / sp, col = (RBI.edge && RBI.edge.col) || '#ff8a4a';
@@ -170,13 +197,13 @@ function rbInfuseOne(c, i){
     done(beam.animate([{opacity:0, transform:'scaleY(.1)'}, {opacity:.9, transform:'scaleY(1)', offset:.35}, {opacity:0, transform:'scaleY(1)'}], {duration:T(620), easing:'ease-out'}), beam);
     const gl = mk('left:50%;top:78px;width:50px;height:50px;margin:-25px 0 0 -25px;opacity:0;filter:drop-shadow(0 0 6px ' + col + ')', (SVG.rbEdgeIcon || '').replace('<svg', '<svg style="width:50px;height:50px"'));
     done(gl.animate([{opacity:0, transform:'translateY(-46px) scale(1.7)'}, {opacity:1, transform:'translateY(0) scale(1)', offset:.5}, {opacity:1, transform:'scale(1.12)', offset:.75}, {opacity:0, transform:'scale(.8)'}], {duration:T(760), delay:T(120), easing:'ease-out', fill:'backwards'}), gl);
-    const pl = el.querySelector('.rbpl i.a');
+    const pl = el.querySelector('.rbsl.a .bg');
     if(pl){ const ring = document.createElement('span'); ring.style.cssText = `position:absolute;inset:-5px;border-radius:50%;border:2px solid ${col};pointer-events:none;opacity:0;box-shadow:0 0 8px ${col}`; pl.appendChild(ring);
       done(ring.animate([{opacity:0, transform:'scale(.5)'}, {opacity:1, transform:'scale(1.05)', offset:.4}, {opacity:0, transform:'scale(1.9)'}], {duration:T(520), delay:T(440), easing:'ease-out', fill:'backwards'}), ring);
       try { pl.animate([{transform:'scale(1)'}, {transform:'scale(1.35)', offset:.5}, {transform:'scale(1)'}], {duration:T(360), delay:T(440), easing:'ease-out'}); } catch(e){} }
   } catch(e){ console.error(e); } }, T(380) + i * T(140));
 }
-function rbPassiveFx(h, L){ if(PREVIEW) return; for(const c of L){ const ow = rbOwner(c); if(ow && ow !== h) try { soulBeam(h, ow, '#ff6a4a'); } catch(e){} } try { AUDIO.sfx('rune'); } catch(e){} try { renderHand(); } catch(e){}
+function rbPassiveFx(h, L){ if(PREVIEW) return; try { AUDIO.sfx('rune'); } catch(e){} try { renderHand(); } catch(e){}
   if(window.__SIM) return; L.forEach((c, i) => { try { rbInfuseOne(c, i); } catch(e){} }); }
 /* ---------- Menue "Inscribe" ---------- */
 const RP_O = 'stroke="#0a0614" stroke-width="1.5" stroke-linejoin="round"';

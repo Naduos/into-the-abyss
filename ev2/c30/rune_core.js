@@ -241,7 +241,7 @@ function rbPrime(h, t, o){
   if(h.rbPrime && o.auto) return false;
   const ch = Math.min(RB_MAXCH, (o.ch != null ? o.ch : T.ch) + (o.by && S.heroes[o.by] && RB_NUM.has(t) ? (S.heroes[o.by].status.rbEndure || 0) : 0));
   h.rbPrime = {t, v:T.v ? Math.min(T.max || 99, o.v != null ? o.v : T.v) : 0, ch, by:o.by != null ? o.by : null};
-  h.status.rbPrime = ch; if(!PREVIEW) try { updateUnit(h); rbFx(null, t, {hero:h, prime:true}); renderHand(); } catch(e){}
+  h.status.rbPrime = ch; if(!PREVIEW) try { updateUnit(h); rbFx(null, t, {hero:h, prime:true, by:o.by}); renderHand(); } catch(e){}
   return true;
 }
 /* ---------- Aufraeumen ---------- */

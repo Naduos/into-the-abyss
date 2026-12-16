@@ -105,8 +105,7 @@ function rbPulseCards(cards, col){
 function rbAnnounce(h, cards, label, col){
   if(PREVIEW || window.__SIM || !cards || !cards.length) return;
   try { const shown = typeof peekHero === 'function' ? (peekHero() || activeHero()) : null, hidden = [];
-    for(const c of cards){ const ow = rbOwner(c); if(ow && ow !== h) try { soulBeam(h, ow, col || '#b47cff'); } catch(e){}
+    for(const c of cards){ const ow = rbOwner(c);   // 16.12.: Strahl und Leuchtrahmen ersetzt der Funkenflug (rbFx in rune_fly.js)
       if(!ow || ow !== shown || !(ow.hand || []).includes(c)) hidden.push(`${cardName(c)}${ow && ow !== h ? ' (' + ow.name + ')' : ''}`); }
-    rbPulseCards(cards, col);
     } catch(e){ console.error(e); }
 }
