@@ -108,6 +108,9 @@ function gmvLate(c, s){ for(const fn of GMV_LATE){ try { const r = fn(c, s); if(
 /* ===== Value (Typ 'damage') und Protection bei Mehrfachwerten (11.12.) =====
    Hat die Karte neben dem Hauptwert weitere Schadens-/Block-/Heilwerte (z. B. "Deal 5 damage. If X: 3 more damage"), steigen ALLE um den Gem-Wert.
    Diese Huelle steht VOR Blood Pact/Opener/Gamble (Ladereihenfolge), die Basis ist die Fassung ohne Edelsteine aus derselben Stufe. Schaden: Einzeltreffer-Angriffe doppelt (Regel 13). */
+const GMV_C3N_HEAL = ['c3_mendbulwark', 'c3_patientlight', 'c3_slowsunrise', 'de_bellwire', 'de_springsnare', 'de_beartrap'];   // c3n = Heilung bzw. Fallenschaden
+const gmvC3nOk = key => GMV_C3N_HEAL.includes(key) || !!(typeof C3_FLEX_CARD !== 'undefined' && C3_FLEX_CARD[key] && C3_FLEX_CARD[key].includes('c3n'));
+window.gmvC3nOk = gmvC3nOk;
 function gmvValueFn(c, s, base){
     try {
       if(!c || !s || c.rune || !c.gems || !c.gems.length) return s;
@@ -115,7 +118,8 @@ function gmvValueFn(c, s, base){
       for(const g of c.gems){ if(!g || g.rune) continue; const f = g.fleeting ? 2 : 1; if(g.type === 'damage') v += g.tier * f; else if(g.type === 'protection') p += 2 * g.tier * f; }
       if(!v && !p) return s;
       const b = base();
-      const add = (names, n) => { for(const f of names) if(Number.isInteger(b[f]) && b[f] > 0 && s[f] === b[f]) s[f] = b[f] + n;           // direkt auf stats() (planHeal ...)
+      const add = (names, n) => { names = names.filter(f => f !== 'c3n' || gmvC3nOk(c.key));   // c3n = Mehrzweckfeld (Runden, Duell, Might ...): nur wo es Schaden/Heilung ist
+        for(const f of names) if(Number.isInteger(b[f]) && b[f] > 0 && s[f] === b[f]) s[f] = b[f] + n;           // direkt auf stats() (planHeal ...)
         for(const o of ['ax', 'kx']){ if(!s[o] || !b[o]) continue; let k = null;
           for(const f of names) if(Number.isInteger(b[o][f]) && b[o][f] > 0 && s[o][f] === b[o][f]){ k = k || {...s[o]}; k[f] = b[o][f] + n; }
           if(k) s[o] = k; } };

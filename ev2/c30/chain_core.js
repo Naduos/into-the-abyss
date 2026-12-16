@@ -140,11 +140,13 @@ window.sbOnComplete = cwOnComplete;
 /* ---------- Resonanz im Kartenwert (nur Schaden, Block, Heilung; aufgerundet, einmal, nach Upgrade/Foil/Gems, vor Strength) ---------- */
 const sbCeil = (v, b) => Math.ceil(v * (100 + b) / 100 - 1e-9);
 window.sbCeil = sbCeil;
+let SB_RN = null, SB_RN_B = null;
+const sbResNames = () => { const B = gmvValueNames(); if(SB_RN_B !== B){ SB_RN_B = B; SB_RN = new Set([...B, 'hot', 'hymn']); } return SB_RN; };
 window.sbScale = function(s, b, c){
   for(const k of SB_RES_KEYS) if(typeof s[k] === 'number' && s[k] > 0) s[k] = sbCeil(s[k], b);
   if(s.backstab) s.backstab = s.backstab.map(v => sbCeil(v, b));
   /* 16.12.: auch Schaden-/Block-/Heilwerte in ax/kx ("next Attack gains +3 damage", Fallen, Bedingungswerte ...): gleiche Felder wie Value (gmvValueNames). c3n ist ein Mehrzweckfeld (Runden, Duell, Might ...): nur auf Karten, wo es Schaden/Heilung ist. */
-  const N = typeof gmvValueNames === 'function' ? gmvValueNames() : null;
+  const N = typeof gmvValueNames === 'function' ? sbResNames() : null;   // hot/hymn = Heal over Time (Heilung zaehlt)
   if(N) for(const o of ['ax', 'kx']){ const x = s[o]; if(!x) continue; let t = null;
     for(const f in x){ const v = x[f]; if(typeof v !== 'number' || !(v > 0) || !N.has(f)) continue;
       if(f === 'c3n' && !(c && SB_C3N_OK(c.key))) continue;
@@ -152,8 +154,7 @@ window.sbScale = function(s, b, c){
     if(t) s[o] = t; }
   s.cwRes = b;
 };
-const SB_C3N_HEAL = ['c3_mendbulwark', 'c3_patientlight', 'c3_slowsunrise'];
-const SB_C3N_OK = key => SB_C3N_HEAL.includes(key) || !!(typeof C3_FLEX_CARD !== 'undefined' && C3_FLEX_CARD[key] && C3_FLEX_CARD[key].includes('c3n'));
+const SB_C3N_OK = key => gmvC3nOk(key);
 /* ---------- Resonanz auf Buff-/Debuff-Stapel (16.12.): gleicher Katalog und gleiche Rundung wie die Status-Edelsteine (gm4Map: GM4_B Buffs/Ressourcen, GM4_D Debuffs/DoTs/Selbst-Debuffs;
    aufrunden, mind. +1, Schwellen/Dauer/Draw/Energie unberuehrt). Additiv zu Bolster/Malice/Equilibrium: Basis ohne diese Gems x (1 + Gem-% + Resonating-%), nur der Aufschlag kommt dazu. Mehrere Links addieren sich schon in b. ---------- */
 function sbStatusScale(c, s, b, base, self){
