@@ -17,10 +17,12 @@ CHECK = r"""(() => { const out = {fails: [], rows: []}; const F = m => out.fails
     out.rows.push([nm, tH, tD, tC, heroTargetable(d, c), !!needsTarget(stats(c))]);
     if(heroTargetable(d, c)) F(nm + ': heroTargetable true');
     if(!needsTarget(stats(c))) F(nm + ': needsTarget false');
+    for(const [w, t] of [['hand', tH], ['deck', tD], ['desc', tC]]) if(!t.some(x => /single enemy/i.test(x))) F(nm + ' ' + w + ': Fuss "Single enemy" fehlt (' + t.join(',') + ')');
     for(const [w, t] of [['hand', tH], ['deck', tD], ['desc', tC]]) if(t.some(x => /any hero|self only/i.test(x))) F(nm + ' ' + w + ': Zielfuss ' + t.join(','));
     h.hand.pop(); }
   if(typeof sfuGiftCard === 'function') for(const v of ['N', 'U', 'F', 'FU']){ const c = sfuGiftCard(nf, 'def', v); if(!c || c.key !== 'sf_gift_sn_def'){ F('Gift-Vorschau: ' + (c && c.key)); continue; }
-    const t = tags(makeCard(c)); if(t.some(x => /any hero/i.test(x))) F('Gift-Vorschau ' + v + ': ' + t.join(',')); }
+    const t = tags(makeCard(c)); if(t.some(x => /any hero/i.test(x))) F('Gift-Vorschau ' + v + ': ' + t.join(',')); if(!t.some(x => /single enemy/i.test(x))) F('Gift-Vorschau ' + v + ': Fuss fehlt (' + t.join(',') + ')'); }
+  { const a = newCard('stab'); a.gems = []; if(tags(makeCard(a)).some(x => /enemy/i.test(x))) F('Attacke stab: darf keinen Gegner-Fuss haben'); }
   return out; })()"""
 PLAY = r"""([k, specId]) => { const h = S.heroes[Object.keys(S.heroes).find(id => S.heroes[id].spec === specId)];
   if(S.enemies.filter(e => !e.dead).length < 2) return 'needs 2 enemies';
