@@ -95,6 +95,7 @@ _files += ['svfx.js']   # 13.12.: Tidecaller-Diener Angriffs-Animationen je Art 
 _files += ['svgems.js']   # 13.12.: Summon-Karten: Edelsteine wie Einzelziel-Angriff (doppelt), Wirkung am Diener (sv.cr) + Tooltip
 _files += ['svhits.js']   # 13.12.: Diener-Abzeichen zeigen Trefferzahl pro Rundenende (x2 Sleeper, Mutation >= 20, Apex)
 _files += ['vulnicon.js']   # 15.12.: Vulnerable-Statussymbol neu (gesprungener Schild statt Fadenkreuz, Verwechslung mit Mark)
+_files += ['statusicons2.js']   # 16.12.: 56 Statussymbole neu gezeichnet (Verwechslungen/Platzhalter), Bewertung /tmp/iconpass/bewertung.md
 _files += ['anforge.js']   # 13.12.: Anomaly innen + Forge-Kartenwahl als eigene Event-Oberflaeche (Tabs, Risiko-Leiste); CSS + Basis-Patch am Dateiende
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
