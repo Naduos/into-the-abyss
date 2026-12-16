@@ -99,6 +99,7 @@ _files += ['statusicons2.js']   # 16.12.: 56 Statussymbole neu gezeichnet (Verwe
 _files += ['anforge.js']   # 13.12.: Anomaly innen + Forge-Kartenwahl als eigene Event-Oberflaeche (Tabs, Risiko-Leiste); CSS + Basis-Patch am Dateiende
 _files += ['ctrbadge.js']   # 16.12.: Zaehler-Plakette (Ereignis x N) + 'Now:'-Wert auf 23 Karten mit Pro-Ereignis-Bonus (Inventar /tmp/counter/inventar.md)
 _files += ['intenticons.js']   # 16.12.: Gegner-Absichtssymbole neu (Runde 3, /tmp/intentneu3/icons.js), Huelle um intentHTML, SVG.atkKw_*
+_files += ['intentplate.js']   # 16.12.: Absichts-Platten (Farbe je Kategorie, geteilte Platte, Boss-Sonderplatten, War Horn/Swaying); legt seine Huelle erst nach dem Laden als aeusserste
 _js = '\n'.join(open(_D + f).read() for f in _files)
 _js += '\n' + open(_D + 'rewardlog.js').read()   # Belohnungs-Protokoll + Gem-Hinweise (zuletzt: umhüllt execute)
 _js += '\n' + open(_D + 'postready.js').read()   # Koop: mehrere eigene Helden nach dem Kampf, 'ready' wiederholen (03.12.)
