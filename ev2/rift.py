@@ -33,7 +33,8 @@ s = s.replace(" || s.momentumSparks || s.riftFinish ||", " || s.momentumSparks |
 R("  if(c.rune || s.runeScale || s.makeRune) add('Runes (Rift Architect)');", "  if(c.rune || s.runeScale) add('Runes (Rift Architect)');")
 R("    if(gx.gemRune) L.push('Create a random <b class=\"up\">Rune</b> (first time this card is played each fight).');", "    if(gx.gemRune) L.push('Forge a random <b class=\"up\">Rune</b> (first time this card is played each fight).');")
 # Ziel-Override durch Runen
-R("const heroTargetable = d =>", "let heroTargetable = (d, c) =>")
+# Gegnerziel (ax.needT) bei Block/Heilkarten (On the House, Venom Carapace): nie Heldenziel - im Grundtext, damit kein spaeterer Wrapper es verliert (Test tests/needt_tgt_t.py)
+R("const heroTargetable = d =>", "let heroTargetable = (d, c) => !(d.ax && d.ax.needT && !d.allyTarget && !d.choose && !d.dmg) &&")
 s = s.replace("heroTargetable(d)", "heroTargetable(d, c)")
 s = s.replace("heroTargetable(CARDS[x.c.key])", "heroTargetable(CARDS[x.c.key], x.c)")
 R("""const tag = s.morphed ? '' : (d.selfOnly || selfish) ?""", """const tag = s.morphed ? '' : (((d.selfOnly && !needsTarget(s)) || selfish) && !s.rfTgt) ?""")
