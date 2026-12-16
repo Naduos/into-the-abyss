@@ -175,6 +175,7 @@ _js += '\n' + open(_D + 'nm_afx_icons.js').read() + '\n' + open(_D + 'nightmare.
 _js += '\n' + open(_D + 'soulhist.js').read()   # 15.12.: Soulbinder-Effekte (Chainweaver, Runebinder, Soulforger) in der Fight History
 _js += '\n' + open(_D + 'nm_prev.js').read()   # 15.12.: Nightmare-Affixe in Schadensvorschauen (Shattering in Incoming, Searing/Lacerating in DoT-Vorschau)
 _js += '\n' + open(_D + 'gem_lines.js').read()   # 16.12.: fehlende Gem-Zeilen (Lightning, Status, Vampire, ...) auf Karten mit eigenem Text zentral ergaenzen
+_js += '\n' + open(_D + 'histrecon.js').read()   # 16.12.: Kampfverlauf: Zustandsabgleich schliesst Luecken (HP, Block verbraucht, Stapel herunter), Bericht /tmp/histaudit/luecken.md
 _js += '\nrbInstallStats();'   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
