@@ -15,7 +15,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 { const st = document.createElement('style'); st.textContent = `
 .cwglow{position:absolute;inset:-4px;border-radius:15px;border:3px solid #5ff0e0;pointer-events:none;z-index:3;animation:cwpulse 1.4s ease-in-out infinite}
 @keyframes cwpulse{0%,100%{opacity:.35}50%{opacity:1}}
-.card:has(>.cwglow,>.cwring){isolation:isolate}.card:has(>.cwglow,>.cwring)>.cost{z-index:6}
+.card:has(>.cwglow,>.cwring,>.cwhl){isolation:isolate}.card:has(>.cwglow,>.cwring,>.cwhl)>.cost{z-index:6}
 .cwpct{position:absolute;right:6px;top:52px;z-index:5;font:800 11px Inter,sans-serif;color:#10242a;background:#5ff0e0;border-radius:8px;padding:1px 6px;box-shadow:0 1px 3px #000;pointer-events:none}
 .card.cwbrk{animation:cwbrk .5s ease-out}
 @keyframes cwbrk{0%{opacity:.4}100%{opacity:1}}
@@ -61,7 +61,7 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 .cwhd i{width:10px;height:10px;border-radius:50%;background:var(--c);border:1.5px solid #120a1c;box-shadow:0 0 4px var(--c)}
 #hand.cwsp .card{transition:filter .18s}
 #hand.cwsp .card.cwdim{filter:brightness(.38) saturate(.4)}
-#hand .card .cwhl{position:absolute;inset:-5px;border-radius:15px;border:3px solid var(--c);box-shadow:0 0 16px var(--c),inset 0 0 12px color-mix(in srgb,var(--c) 60%,transparent);pointer-events:none;z-index:8;animation:cwhlin .9s ease-out 1,cwhlglow 1.4s ease-in-out .9s infinite}
+#hand .card .cwhl{position:absolute;inset:-5px;border-radius:15px;border:3px solid var(--c);box-shadow:0 0 16px var(--c),inset 0 0 12px color-mix(in srgb,var(--c) 60%,transparent);pointer-events:none;z-index:3;animation:cwhlin .9s ease-out 1,cwhlglow 1.4s ease-in-out .9s infinite}
 #hand .card .cwhl.self{animation:none;opacity:.9}
 @keyframes cwhlin{0%{opacity:0;transform:scale(1.12)}50%{opacity:1;transform:scale(.98)}100%{transform:scale(1)}}
 @keyframes cwhlglow{0%,100%{opacity:.75}50%{opacity:1}}
