@@ -175,7 +175,7 @@ _js += '\n' + open(_D + 'chain_core.js').read() + '\n' + open(_D + 'chain_links.
 _js += '\n' + open(_D + 'chain_misc.js').read() + '\n' + open(_D + 'chain_gifts.js').read()   # 15.12.: Chainweaver Status, Glossar, Klassendaten, Buddy, 2 Gifts
 _js += '\n' + open(_D + 'chain_ui.js').read() + '\n' + open(_D + 'chain_resup.js').read() + '\n' + open(_D + 'chain_ach.js').read()   # 15.12.: Chainweaver Anzeige (Kanten-Plaketten, Soul-Mend-Leiste, Auswahlmenue, Animationen)
 _js += '\n' + open(_D + 'passicons.js').read()   # 15.12.: 17 neue Passiv-Symbole (SVG pi_<id>, SPEC_PASSIVE_ICON), nach allen Chainweaver-/Spec-Definitionen
-_js += '\n' + open(_D + 'rune_fly.js').read() + '\n' + open(_D + 'rune_preview.js').read()   # 16.12.: Runebinder Imprint-Anzeige: Funkenflug, Verbrauchs-Animation, Hover-Vorschau (nach chain_ui.js wegen lkBuild/renderHand)
+_js += '\n' + open(_D + 'rune_fly.js').read() + '\n' + open(_D + 'rune_preview.js').read() + '\n' + open(_D + 'dragsafe.js').read()   # 16.12.: Runebinder Imprint-Anzeige: Funkenflug, Verbrauchs-Animation, Hover-Vorschau (nach chain_ui.js wegen lkBuild/renderHand)
 _js += '\n' + open(_D + 'nm_afx_icons.js').read() + '\n' + open(_D + 'nightmare.js').read() + '\n' + open(_D + 'nightmare_ui.js').read() + '\n' + open(_D + 'nm_icons.js').read() + '\n' + open(_D + 'nm_unlock.js').read() + '\n' + open(_D + 'nightmare_look.js').read() + '\n' + open(_D + 'nm_ach.js').read() + '\n' + open(_D + 'nm_ach_look.js').read() + '\n' + open(_D + 'nm_aura.js').read() + '\n' + open(_D + 'nm_backs.js').read()   # 15.12.: Nightmare (gesperrt, NM_LOCKED): Kern, 16 Affixe, Modifikatoren, Freischaltung, Lobby
 _js += '\n' + open(_D + 'soulhist.js').read()   # 15.12.: Soulbinder-Effekte (Chainweaver, Runebinder, Soulforger) in der Fight History
 _js += '\n' + open(_D + 'nm_prev.js').read()   # 15.12.: Nightmare-Affixe in Schadensvorschauen (Shattering in Incoming, Searing/Lacerating in DoT-Vorschau)
@@ -1216,3 +1216,4 @@ R("""(t.skillDebuff ? 'Attacks and single-target Skills' : 'Attacks only') + (t.
 # 16.12.: Gegner-Cleanse (Heiler: cleanse/cleanseHalf) entfernt nur entfernbare Debuffs (Schloss/Unremovable bleibt, z. B. Duel)
 R("""const n = o => ENEMY_DEBUFFS.reduce((s, k) => s + (o.status[k] || 0), 0);""", """const n = o => ENEMY_DEBUFFS.reduce((s, k) => s + (sbLocked(o, k) ? 0 : (o.status[k] || 0)), 0);""")
 R("""const has = ENEMY_DEBUFFS.filter(k => w.status[k] && !(k === 'poison' && c3Sealed(w))).sort(""", """const has = ENEMY_DEBUFFS.filter(k => w.status[k] && !(k === 'poison' && c3Sealed(w)) && !sbLocked(w, k)).sort(""")
+
