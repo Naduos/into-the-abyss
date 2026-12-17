@@ -24,6 +24,7 @@ function rockPrevFor(u, raw){                     // erwarteter Felsschaden auf 
       const bl = m2BearLeft(u); if(bl > 0 && v > 0) v -= Math.min(bl, v); }
     let g = st.guard || 0; if(g > 0 && !u.guardLock) g = Math.max(0, g - (u._incHits || []).filter(x => x > 0).length);   // Guard nach den Gegnertreffern
     if(g > 0 && v > 0) v = Math.ceil(v * (1 - Math.min(GUARD_MAX, g * GUARD_PCT)) - 1e-9);
+    u._rockPb = 0; if(v > 0 && typeof sfPrepBlockNext === 'function'){ const pb = sfPrepBlockNext(u); if(pb > 0){ u._rockPb = Math.min(pb, v); v -= u._rockPb; } }   // 17.12.: vorbereiteter Block kommt vor dem Felssturz an
   }
   return Math.max(0, v);
 }
@@ -47,7 +48,13 @@ function rockEnemyBlock(e){                       // Block des Gegners beim Fels
 { const _ui = updateIncoming; updateIncoming = function(){
     const r = _ui.apply(this, arguments);
     try { if(PREVIEW) return r;
-      for(const h of heroList()){ const rock = h._incRock || 0; if(!(rock > 0) || h.dead) continue;
+      for(const h of heroList()){ const rock = h._incRock || 0;
+        if(!(rock > 0) && h._rockPb > 0 && !h.dead && rockPrevOn()){                 // 17.12.: Felssturz komplett von vorbereitetem Block abgefangen
+          const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'), pt = ` Rockslide next round: ${h._rockPb} damage – fully blocked by your prepared Block.`;
+          if(box && !incomingFor(h)){ box.className = 'incoming safe'; box.innerHTML = INC_ICON.safe + `<b>${h._rockPb}</b>`; box.dataset.tip = pt.trim(); }
+          else if(box && box.dataset.tip && box.dataset.tip.indexOf('Rockslide') < 0) box.dataset.tip += pt;
+          continue; }
+        if(!(rock > 0) || h.dead) continue;
         const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(!box) continue;
         const n = incomingFor(h), hitPart = Math.max(0, n - rock);
         const blk0 = (h.block || 0) + living().reduce((a, u) => a + (u.status.heartForest || 0), 0), blk = typeof incBlkEff === 'function' ? incBlkEff(h, blk0, hitPart) : blk0, absorbed = Math.min(blk, hitPart), through = hitPart - absorbed + rock;
@@ -55,7 +62,7 @@ function rockEnemyBlock(e){                       // Block des Gegners beim Fels
         box.className = 'incoming ' + kind;
         box.innerHTML = kind === 'broken' ? `<span class="ib">${INC_ICON.broken}<b>${absorbed}</b></span><span class="ir">${INC_ICON.hit}<b>${through}</b>${sk}</span>` : INC_ICON.hit + `<b>${n}</b>` + sk;
         box.dataset.tip = (hitPart > 0 ? (absorbed > 0 ? `Incoming this round: ${n} damage – your Block absorbs ${absorbed}, ${through} damage hits your HP.` : `Incoming this round: ${n} damage – you have no Block.`) : `Incoming: ${n} damage.`)
-          + ` Rockslide: ${rock} damage at the start of the next round (your Block is gone by then).` + (lethal ? ' This would kill the hero!' : '');
+          + ` Rockslide: ${rock} damage at the start of the next round (your Block is gone by then${h._rockPb ? `, your prepared Block absorbs ${h._rockPb}` : ''}).` + (lethal ? ' This would kill the hero!' : '');
       } } catch(e){}
     return r; }; }
 { const _dp = dotPreview; dotPreview = function(u, el){

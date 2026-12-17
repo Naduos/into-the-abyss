@@ -295,17 +295,27 @@ const sfTScale = (n0, cur, tv) => n0 > 0 ? Math.ceil(cur * 1.5 - 1e-9) : Math.ma
     try { if(c && c.sfGift){ el.classList.add('sfgift'); if(c.tempered) el.classList.add('sftempered'); } } catch(e){} return el; }; }
 
 /* ---------- Einhaengen in den Rundenablauf ---------- */
+function sfRoundResolve(){
+  const need = heroList().some(h => h.spec === SF_SPEC && !h.dead || (h.sfPrep || []).length);
+  S.sfSnap = need ? sfSnapTake() : null;
+  if(need){
+    sfPassive();
+    for(const h of heroList()){ if(h.dead){ if((h.sfPrep || []).length){ h.sfPrep = []; sfSync(h); } continue; } sfResolveHero(h); }
+  }
+}
 { const _t = m2TeamTurnStart; m2TeamTurnStart = function(){
     const r = _t.apply(this, arguments);
-    try {
-      const need = heroList().some(h => h.spec === SF_SPEC && !h.dead || (h.sfPrep || []).length);
-      S.sfSnap = need ? sfSnapTake() : null;
-      if(need){
-        sfPassive();
-        for(const h of heroList()){ if(h.dead){ if((h.sfPrep || []).length){ h.sfPrep = []; sfSync(h); } continue; } sfResolveHero(h); }
-      }
-    } catch(e){ console.error('sforge2', e); }
+    try { if(S.sfResR !== S.round) sfRoundResolve(); } catch(e){ console.error('sforge2', e); }
     return r; }; }
+/* 17.12. (Nutzer): In einer Rockslide-Runde kommen die vorbereiteten Wirkungen (v. a. Block) VOR dem Felssturz an, damit vorbereiteter Block ihn abfaengt. */
+{ const _ar = affixRoundStart; affixRoundStart = async function(){
+    try { if(S.affix === 'rockslide' && S.round % 3 === 0 && alive().length && S.sfResR !== S.round){ S.sfResR = S.round; sfRoundResolve(); } } catch(e){ console.error('sforge2 rock', e); }
+    return _ar.apply(this, arguments); }; }
+/* Vorschau: vorbereiteter Block, der zu Beginn der naechsten Runde ankommt (rein, ohne Seiteneffekte) */
+function sfPrepBlockNext(h){
+  try { const E = (h.sfPrep || []).filter(e => e.due <= (S.round || 0) + 1); if(!E.length) return 0;
+    const m = sfThreat(h.id) || {dmg:0, hits:0, attacks:0, maxHit:0, deb:false, hp:h.hp, maxHp:h.maxHp, pct:0, inDanger:false};
+    return sfAccum(E, m).block || 0; } catch(e){ return 0; } }
 { const _a = m2AfterDraw; m2AfterDraw = function(){
     const r = _a.apply(this, arguments);
     try {
