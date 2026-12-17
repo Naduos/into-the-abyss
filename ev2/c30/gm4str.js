@@ -10,3 +10,11 @@ const undefBlk0 = c => { try { const s = stats({...c, gems:(c.gems || []).filter
 { const _fs = krFightStart; krFightStart = function(h){ if(h) delete h.c3undefB; return _fs.apply(this, arguments); }; }
 const undefBlk = (h, n) => h && h.c3undefB ? h.c3undefB : 8 + (n - 3) * 4;
 STATUS.c3undef.tip = (n, u) => `Undefeated (buff): Victory – gain ${n} Strength and ${undefBlk(u, n)} Block.`;
+/* 17.12.: Status-Gem (Burn/Poison/Ice …) auf Karten, die denselben Status schon an ALLE Gegner geben: erhoeht die „to ALL enemies“-Zahl statt eine eigene Zeile */
+const GEM_ALL_PAIRS = [['burn', 'burnAll'], ['poison', 'poisonAll'], ['ice', 'iceAll'], ['mark', 'markAll'], ['dream', 'dreamAll'], ['weak', 'weakAll'], ['vuln', 'vulnAll']];
+{ const _st = stats; stats = function(c){
+    const s = _st.apply(this, arguments);
+    try { if(c && s && (c.gems || []).length && GEM_ALL_PAIRS.some(([a, b]) => s[a] > 0 && s[b] > 0)){
+      const s0 = _st.call(this, {...c, gems:[]});
+      for(const [a, b] of GEM_ALL_PAIRS) if(s[a] > 0 && s[b] > 0 && !(s0[a] > 0) && s0[b] > 0){ s[b] += s[a]; s[a] = 0; } } } catch(e){}
+    return s; }; }
