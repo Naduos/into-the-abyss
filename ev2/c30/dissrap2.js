@@ -30,21 +30,18 @@ const drTxtN = (v, base) => SGV(v, base);
 
 sgAdd({
   drcleanver: {name:'Clean Version', rarity:'uncommon', dr:true, cost:2, type:'skill', ax:{drCleanVer:1}, up:{ax:{drCleanVer:1}}, upText:'Cleanse 2 stacks per stack',
-    txt:(s, x, b) => { const L = [`Cleanse ${drTxtN(x.drCleanVer, b('drCleanVer'))} debuff stack${x.drCleanVer > 1 ? 's' : ''} from a random hero for each debuff stack you applied this round.`];
-      if(sgLive()){ const n = (CND_CTX.h.status.drAppl || 0); L.push(cnd(n > 0, `Applied this round: <b>${n}</b>.`)); } return L; }},
+    txt:(s, x, b) => { const L = [`Cleanse ${drTxtN(x.drCleanVer, b('drCleanVer'))} debuff stack${x.drCleanVer > 1 ? 's' : ''} per debuff stack you applied this round.`];
+      if(sgLive()){ const n = (CND_CTX.h.status.drAppl || 0); L.push(cnd(n > 0, `Applied: <b>${n}</b>.`)); } return L; }},
   drtriple:   {name:'Triple Threat', rarity:'rare', dr:true, cost:1, type:'skill', poison:1, burn:1, ice:1, up:{poison:1, burn:1, ice:1}, upText:'2 of each'},
   drshots:    {name:'Shots Fired', rarity:'rare', dr:true, cost:3, type:'buff', buff:{key:'drShots', n:1}, buffText:'Whenever you apply a debuff to an enemy, also apply it to 1 other random enemy.', up:{cost:-1}, upText:'Costs 2'},
   drroyal:    {name:'Royalties', rarity:'epic', dr:true, cost:3, type:'buff', buff:{key:'drRoyal', n:1}, ax:{drRoyalDraw:0}, buffText:'Whenever you trigger Ovation, Shutdown or Tumult, gain 1 Energy (max 2 per turn).', up:{buffN:1}, upText:'2 Energy'},
   drrapsheet: {name:'Rap Sheet', rarity:'epic', dr:true, cost:3, type:'attack', dmg:1, ax:{drRapPer:2, drRapMax:10}, up:{ax:{drRapSplash:1}}, upText:'Also copies the debuffs to its neighbors',
-    txtPre:(s, x, b) => { const L = [`Deal ${drTxtN(x.drRapPer, b('drRapPer'))} damage per debuff stack on the target (max <b>${x.drRapMax}</b> per debuff)${s.hits > 1 ? (s.hits === 2 ? ' <b class="up">twice</b>' : ` <b class="up">${s.hits}</b> times`) : ''}.`];
-      if(s.dmg > 1) L.push(`<b class="up">+${s.dmg - 1}</b> damage${s.hits > 1 ? ' per hit' : ''}.`);
-      if(x.drRapSplash) L.push('<b class="up">Then copy its debuffs to its neighbors.</b>'); return L; }},
+    txt:(s, x, b) => x.drRapSplash ? ['<b class="up">Then copy its debuffs to its neighbors.</b>'] : []},
   drcrewlove: {name:'Crew Love', rarity:'epic', dr:true, cost:3, type:'skill', ax:{drCrewCl:1, drCrewWard:1}, up:{cost:-1}, upText:'Costs 2',
-    txt:(s, x, b) => ['Cleanse 1 debuff from ALL heroes.', `ALL heroes gain ${drTxtN(x.drCrewWard, b('drCrewWard'))} Ward.`]},
+    txt:(s, x, b) => ['Cleanse 1 debuff.', `Gain ${drTxtN(x.drCrewWard, b('drCrewWard'))} Ward.`]},
   drexposed:  {name:'Exposed', rarity:'legendary', dr:true, cost:4, type:'attack', dmg:1, ax:{drExpPer:5, drExpCap:300}, up:{ax:{drExpPer:2, drExpCap:100}}, upText:'7 per stack, max 400',
-    txtPre:(s, x, b) => { const L = ['Remove all buffs and debuffs from the target.', `Deal ${drTxtN(x.drExpPer, b('drExpPer'))} damage per stack removed (max ${drTxtN(x.drExpCap, b('drExpCap'))})${s.hits > 1 ? (s.hits === 2 ? ' <b class="up">twice</b>' : ` <b class="up">${s.hits}</b> times`) : ''}.`];
-      if(s.dmg > 1) L.push(`<b class="up">+${s.dmg - 1}</b> damage${s.hits > 1 ? ' per hit' : ''}.`); return L; }},
-  drhypeman:  {name:'Hype Man', rarity:'legendary', dr:true, cost:3, type:'buff', buff:{key:'drHypeMan', n:2}, ax:{drHypeCh:1}, buffText:'At the start of your turn, each hero loses 2 stacks of a random debuff. Gain 1 Hype for each debuff fully removed.', up:{buffN:1}, upText:'3 stacks'},
+    txtPre:() => ['Remove all buffs and debuffs from the target.']},
+  drhypeman:  {name:'Hype Man', rarity:'legendary', dr:true, cost:3, type:'buff', buff:{key:'drHypeMan', n:2}, ax:{drHypeCh:1}, buffText:'At turn start, each hero loses 2 stacks of a random debuff. Gain 1 Hype per debuff fully removed.', up:{buffN:1}, upText:'3 stacks'},
 }, 'dissrapper');
 for(const k of ['drcleanver', 'drtriple', 'drshots', 'drroyal', 'drrapsheet', 'drcrewlove', 'drexposed', 'drhypeman']) CARDS[k].art = () => SVG['card_' + k];
 
@@ -98,8 +95,18 @@ const drCap = (re, str, fn) => str.replace(re, fn);
       if(c.key === 'drcleanver') out = out.replace('<span class="tgt">Self only</span>', '<span class="tgt">Random hero</span>');
       if(c.key === 'drcrewlove') out = out.replace(/<span class="tgt">[^<]*<\/span>/, '<span class="tgt">ALL heroes</span>');
       if(c.key === 'drrapsheet' || c.key === 'drexposed'){
-        // das Standard-"Deal N damage" gehoert zum Grundwert 1 und entfaellt (der Text steht in txtPre)
-        out = out.replace(/Deal <b[^>]*>\d+<\/b> damage(?: <b[^>]*>(?:\d+)<\/b> times| twice)?\.(<br>)?/, '');
+        // Standardzeile "Deal N damage" = 1 + Edelstein-Schaden. Ohne Edelstein entfaellt sie, mit Edelstein steht nur der flache Teil (N-1) da, danach der Stapel-Teil wie bei Punchline.
+        const x = s.ax || {}, F = s.dmg - 1, hp = s.hits > 1 ? (s.hits === 2 ? ' <b class="up">twice</b>' : ` <b class="up">${s.hits}</b> times`) : '';
+        const rap = c.key === 'drrapsheet';
+        const ph = F > 0 && s.hits > 1 ? ' per hit' : '';
+        const P = rap ? `damage per debuff stack on the target${ph} (max <b>${x.drRapMax}</b> per debuff)` : `damage per stack removed${ph} (max ${drTxtN(x.drExpCap, CARDS[c.key].ax.drExpCap)})`;
+        const per = drTxtN(rap ? x.drRapPer : x.drExpPer, CARDS[c.key].ax[rap ? 'drRapPer' : 'drExpPer']);
+        const rx = /Deal <b[^>]*>\d+<\/b> damage(?: <b[^>]*>(?:\d+)<\/b> times| twice)?\.(<br>)?/;
+        const m = out.match(rx);
+        if(m){
+          if(F > 0) out = out.replace(rx, t => t.replace(/(Deal <b[^>]*>)\d+(<\/b>)/, `$1${F}$2`).replace(/<br>$/, '') + ` +${per} ${P}. ` + (m[1] || ''));
+          else out = out.replace(rx, `Deal ${per} ${P}${hp}. ` + (m[1] || ''));
+        }
       }
       if(c.key === 'drtriple'){
         const rx = nm => new RegExp(`Apply (<b[^>]*>\\d+</b>) (?:<span class="kwy">)?${nm}(?:</span>)?\\.(?:<br>)?`);
@@ -114,8 +121,8 @@ const drCap = (re, str, fn) => str.replace(re, fn);
         let t = null;
         if(c.key === 'drshots') t = `Whenever you apply a debuff to an enemy, also apply it to ${n === 1 ? '1 other random enemy' : `<b class="up">${n}</b> other random enemies`}.`;
         if(c.key === 'drroyal'){ const dr = (s.ax && s.ax.drRoyalDraw) || 0; t = `Whenever you trigger ${K('Ovation')}, ${K('Shutdown')} or ${K('Tumult')}, gain ${n > 1 ? `<b class="up">${n}</b>` : n} Energy (max 2 per turn)${dr ? ` <b class="up">and draw ${dr} card${dr > 1 ? 's' : ''}</b>` : ''}.`;
-          if(sgLive() && CND_CTX.h.status.drRoyal) t += ' ' + cnd(true, 'Already active: Energy adds up, still max 2 per turn in total.'); }
-        if(c.key === 'drhypeman'){ const ch = (s.ax && s.ax.drHypeCh) || 1; t = `At the start of your turn, each hero loses ${n > 2 ? `<b class="up">${n}</b>` : n} stacks of a random debuff. Gain ${ch > 1 ? `<b class="up">${ch}</b>` : ch} ${K('Hype')} for each debuff fully removed.`; }
+          if(sgLive() && CND_CTX.h.status.drRoyal) t += ' ' + cnd(true, 'Stacks: max 2 per turn in total.'); }
+        if(c.key === 'drhypeman'){ const ch = (s.ax && s.ax.drHypeCh) || 1; t = `At turn start, each hero loses ${n > 2 ? `<b class="up">${n}</b>` : n} stacks of a random debuff. Gain ${ch > 1 ? `<b class="up">${ch}</b>` : ch} ${K('Hype')} per debuff fully removed.`; }
         if(t) out = out.replace(/(<b class="buffline">Until the end of the fight:<\/b> )[\s\S]*?(?=\s*<span class="cnd|\s*<b class="vanishkw">|$)/, (m, a1) => a1 + t);
       }
     } catch(e){ console.error(e); }
