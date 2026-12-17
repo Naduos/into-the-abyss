@@ -28,9 +28,9 @@ const BB5 = (() => {
     const maneD = st === 3
       ? 'M62 12 Q44 10 38 24 Q26 22 30 36 Q20 44 30 54 Q24 66 36 72 Q36 82 46 78 L50 60 Q62 66 74 60 L78 78 Q88 82 88 72 Q100 66 94 54 Q104 44 94 36 Q98 22 86 24 Q80 10 62 12Z'
       : 'M62 14 Q46 13 40 26 Q32 32 34 44 Q30 56 36 68 Q38 78 46 78 L50 60 Q62 66 74 60 L78 78 Q86 78 88 68 Q94 56 90 44 Q92 32 84 26 Q78 13 62 14Z';
-    const flick = st === 3 ? [[30, 36, -8, -16], [27, 54, -12, -8], [94, 36, 8, -16], [97, 54, 12, -8], [44, 16, -4, -18], [80, 16, 4, -18], [62, 11, 0, -16]]
+    const flick = st === 3 ? [[44, 18, -4, -18], [80, 18, 4, -18], [62, 13, 0, -16]]
       .map(([x, y, dx, dy], i) => `<path class="bb-flk" d="M${x - 4} ${y + 2} Q${x + dx * .4} ${y + dy * .5} ${x + dx} ${y + dy} Q${x + dx * .2 + 3} ${y + dy * .4} ${x + 4} ${y + 2}Z" fill="${U('Hr')}" stroke="${OL}" stroke-width="1.2" stroke-linejoin="round" style="--d:${(i * .13).toFixed(2)}s"/>`).join('') : '';
-    const mane = `<g class="bb-maneW"><g class="bb-mane">${flick}${CL(id + 'cM', maneD, U('HrB'), F('M62 14 Q78 20 84 40 Q88 60 80 78 H96 V10Z', '#000', .22) + S('M40 40 Q38 56 42 70 M84 40 Q86 56 82 70 M46 30 Q42 44 44 58', '#3a0c02', .9, .5), 1.9)}</g></g>`;
+    const mane = `<g class="bb-maneW"><g class="bb-mane">${flick}</g></g>`;   /* 17.12.: keine Maehne hinter dem Kopf mehr (nur Zoepfe), maneD ungenutzt */
 
     /* ---------- Beine, Fellstiefel ---------- */
     const leg = (x0, x1, x2, cid) => CL(cid, `M${x0} 120 L${x1 - 7.6} 140 H${x1 + 7.6} L${x2} 120Z`, U('SkA'), F(`M${x2 - 4} 120 L${x1 + 3} 141 H${x2 + 6} V120Z`, so, .32) + gl(`M${x0 + 3} 124 L${x1 - 3.4} 136`, .4, 1.1), 1.9);
@@ -116,10 +116,10 @@ const BB5 = (() => {
     const eye = (x, m, cls) => { const X = dx => f1(x + m * dx);
       if(st === 3) return `<g class="${cls}"><path d="M${X(-3.6)} 40.4 Q${X(0)} 38.6 ${X(3.8)} 40 Q${X(.2)} 42.4 ${X(-3.6)} 40.4Z" fill="#ff2a0a" style="filter:drop-shadow(0 0 2.4px #ff0a00)"/>
         <ellipse cx="${X(.2)}" cy="40.4" rx=".9" ry=".9" fill="#ffd0a0"/><path d="M${X(-4)} 39.6 Q${X(0)} 36.6 ${X(4.2)} 39" stroke="${OL}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`;
-      return `<g class="${cls}"><path d="M${X(-3.6)} 40.6 Q${X(0)} 38.6 ${X(3.8)} 39.2 Q${X(.6)} 43 ${X(-3.6)} 40.6Z" fill="${st === 2 ? '#e8c8b8' : st === 1 ? '#e0d4c8' : '#d8d0c4'}"/>
+      return `<g class="${cls}"><path d="M${X(-3.8)} 40.6 Q${X(0)} 37.8 ${X(4)} 38.9 Q${X(.8)} 43.6 ${X(-3.8)} 40.6Z" fill="${st === 2 ? '#f0d4c4' : '#f4ece2'}" stroke="${OL}" stroke-width=".8" stroke-linejoin="round"/>
         ${st === 2 ? S(`M${X(-3)} 40 l1.4 -.4 M${X(3)} 40.4 l-1.2 -.6`, '#d82a1a', .5, .8) : ''}
-        <circle cx="${X(.4)}" cy="40.6" r="${st === 2 ? 1.3 : 1.6}" fill="${U('Ir')}"/><circle cx="${X(.4)}" cy="40.6" r=".6" fill="#140804"/><circle cx="${X(.9)}" cy="40.1" r=".3" fill="#fff" opacity=".7"/>
-        <path d="M${X(-4)} 40.4 Q${X(0)} 38.2 ${X(4.2)} 38.8" stroke="${OL}" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`; };
+        <circle cx="${X(.4)}" cy="40.5" r="${st === 2 ? 1.5 : 1.75}" fill="${U('Ir')}" stroke="${OL}" stroke-width=".35"/><circle cx="${X(.4)}" cy="40.5" r=".7" fill="#140804"/><circle cx="${X(1)}" cy="39.9" r=".4" fill="#fff" opacity=".9"/>
+        <path d="M${X(-4.2)} 40.1 Q${X(0)} 37.2 ${X(4.4)} 38.4" stroke="${OL}" stroke-width="1.3" fill="none" stroke-linecap="round"/></g>`; };
     const skull = 'M46 36 Q45.6 19 62 18.6 Q78.4 19 78 36 L77.8 44 Q77.2 52.6 71 56.6 Q62 60.6 53 56.6 Q46.8 52.6 46.2 44Z';
     const skullIn = F('M72 20 Q83 34 77 50 Q73 58 64 60 H86 V18Z', so, .22) + gl('M51.6 25 Q56 21.4 62.6 21.2', .6, 1.6) + spark(54.6, 24, .6, .8)
       + S('M47.6 44 Q50 48 53.6 50 M49 46.4 l1.4 -1 M50.6 48 l1.4 -1', '#5a2a1a', .9, .8) + S('M60 41 L65.4 47', '#5a2a1a', .8, .7) + F('M66 46 Q72 44 76 48 Q72 52 68 51Z', '#000', .18)
