@@ -10,7 +10,7 @@ R("function enemyArt(art){", """function bossDoorIcon(){                        
 function enemyArt(art){""")
 # Khepri minimal tiefer (schwebte beim Eingraben über dem Boden)
 R("(u.minion ? ' minion' : '') + (u.cls ? ' ' + u.cls : '');", "(u.minion ? ' minion' : '') + (u.cls ? ' ' + u.cls : '') + (!isHero && u.key ? ' k-' + u.key : '');")
-R("</head>", "<style>#enemySide .unit.k-b_khepri .sprite>svg{translate:0 9px}</style></head>")
+R("</head>", "<style>#enemySide .unit.k-b_khepri .sprite>svg{translate:0 9px}#enemySide .unit.k-b_khepri{translate:0 30px}</style></head>")
 # Schmied (Forge-Event): keine Dornen mehr, dafür jede Runde +2 Strength (stapelt), Start +3
 R("""const SMITH = {id:'smith', key:'smith', name:'Furious Blacksmith', hp:85, passive:{thorns:2},
   desc:'He caught you at his anvil. Heats up, hammers hard and sprays molten metal (Burn). His hot apron gives Thorns 2.',
