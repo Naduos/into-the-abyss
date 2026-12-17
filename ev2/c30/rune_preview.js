@@ -9,14 +9,15 @@
 .rbpv-chip{position:absolute;display:flex;flex-direction:column;align-items:center;gap:2px;pointer-events:none}
 .rbpv-chip .lb{font:800 11px Inter,sans-serif;color:#fff;background:#160c22f0;border:1.5px solid var(--rc);border-radius:8px;padding:2px 7px;white-space:nowrap;box-shadow:0 0 10px var(--rc)}
 .rbpv-chip .lb svg{width:13px;height:13px;vertical-align:-2px}
-.rbpv-chip .mc{zoom:.46;padding:0 16px;filter:drop-shadow(0 0 8px var(--rc))}
+.rbpv-chip .mc{zoom:.56;padding:0 16px;filter:drop-shadow(0 0 8px var(--rc))}
 .rbpv-chip .mc .card{position:relative;margin:0;left:auto;top:auto;transform:none}
+body.rbpvdrag #tip{display:none!important}
 `; document.head.appendChild(st); }
 let RBPV = null, RBPV_EL = null;
 function rbPvClear(){
   if(!RBPV) return; for(const f of RBPV.undo) try { f(); } catch(e){}
   for(const n of RBPV.nodes) try { n.remove(); } catch(e){}
-  RBPV = null;
+  RBPV = null; document.body.classList.remove('rbpvdrag');
 }
 function rbPvTargets(c){   // Trockenlauf: {t, col, rand, picks[], gives, h}
   const d = c && CARDS[c.key], K = d && d.rb && d.rb.K; if(!K || !K.sel || !K.give) return null;
@@ -28,10 +29,17 @@ function rbPvTargets(c){   // Trockenlauf: {t, col, rand, picks[], gives, h}
 }
 const rbPvMini = (c, T) => { const m0 = rbImpOf(c) || {}, m = {amp:m0.amp, mod:m0.mod}, g = T.gives[0], B = RBI[T.t];
   m[B.slot] = {t:T.t, v:g.v != null ? g.v : B.v, ch:g.ch != null ? g.ch : B.ch, cap:g.ch != null ? g.ch : B.ch, virt:1}; return m; };
+/* 17.12.: eigene Ebene ueber der gezogenen Karte (die haengt am body mit z-index 9999): gleiche Geometrie wie #stage, damit die Etiketten beim Ziehen nicht verdeckt werden */
+function rbPvLayer(){
+  const st = document.getElementById('stage') || document.body, r = st.getBoundingClientRect(), k = st.offsetWidth ? (r.width / st.offsetWidth) || 1 : 1;
+  let L = document.getElementById('rbPvTop'); if(!L){ L = document.createElement('div'); L.id = 'rbPvTop'; document.body.appendChild(L); }
+  L.style.cssText = `position:fixed;left:${r.x}px;top:${r.y}px;width:0;height:0;overflow:visible;pointer-events:none;z-index:10000;transform:scale(${k});transform-origin:0 0`;
+  L._k = k; L._x = r.x; L._y = r.y; return L; }
 function rbPvShow(cardEl){
   if(PREVIEW || window.__SIM || !inCombat() || S.phase !== 'hero') return;
   const c = cardEl._card; let T; try { T = rbPvTargets(c); } catch(e){ return; } if(!T) return;
-  const L = rbLayer(), k = L._k, col = T.col, nodes = [], undo = []; RBPV = {nodes, undo};
+  if(rbPvDrag()){ document.body.classList.add('rbpvdrag'); }   /* beim Ziehen keine Helden-Tooltips ueber dem Etikett */
+  const L = rbPvLayer(), k = L._k, col = T.col, nodes = [], undo = []; RBPV = {nodes, undo};
   const shown = typeof peekHero === 'function' ? (peekHero() || activeHero()) : activeHero();
   const hr = cardEl.getBoundingClientRect(), P0 = rbL(L, [hr.x + hr.width / 2, hr.y + 6]);
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); svg.style.cssText = 'position:absolute;left:0;top:0;width:1px;height:1px;overflow:visible;pointer-events:none';
