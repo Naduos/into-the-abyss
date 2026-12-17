@@ -1,0 +1,5 @@
+/* Helden-Modelle 5 (17.12.): gemeinsame Tod-Regeln fuer a5night, a5drunk, a5barb, a5aco1-4 (Modell-CSS-Animation und Standard-Requisit aus, die Spec-CSS uebernimmt) */
+#playerSide .unit.player.dead:is([data-death="a5night"],[data-death="a5drunk"],[data-death="a5barb"],[data-death^="a5aco"]) .sprite>svg{animation:none;filter:none}
+#playerSide .unit.player.dead:is([data-death="a5night"],[data-death="a5drunk"],[data-death="a5barb"],[data-death^="a5aco"]) .deathprop{animation:none}
+@keyframes h5Off{to{opacity:0}}
+@keyframes h5On{to{opacity:1}}
