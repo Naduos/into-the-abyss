@@ -180,6 +180,7 @@ _js += '\n' + open(_D + 'soulhist.js').read()   # 15.12.: Soulbinder-Effekte (Ch
 _js += '\n' + open(_D + 'nm_prev.js').read()   # 15.12.: Nightmare-Affixe in Schadensvorschauen (Shattering in Incoming, Searing/Lacerating in DoT-Vorschau)
 _js += '\n' + open(_D + 'gem_lines.js').read()   # 16.12.: fehlende Gem-Zeilen (Lightning, Status, Vampire, ...) auf Karten mit eigenem Text zentral ergaenzen
 _js += '\n' + open(_D + 'enemyart2.js').read()   # 16.12.: Gegnerpass – 23 neue Gegnerkoerper (EA2 'gp_<key>', Citadel clockspider), Wolf-/Falken-Geist erben; Thistle/Oasis Bloom/Wraith/Banshee/Shade bleiben alt
+_js += '\n' + open(_D + 'bossart5.js').read()   # 17.12.: neue Figuren der 5 Biom-Bosse (Morrgan/Malgrath/Vaelor v2, Khepri Entwurf 1 + Eclipse-Fluegel, Gearheart Entwurf 1), neue Tode, weicher Morrgan-Formwechsel
 _js += '\n' + open(_D + 'histrecon.js').read()   # 16.12.: Kampfverlauf: Zustandsabgleich schliesst Luecken (HP, Block verbraucht, Stapel herunter), Bericht /tmp/histaudit/luecken.md
 _js += '\nrbInstallStats();'   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
