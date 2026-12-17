@@ -304,7 +304,7 @@ function krOverheal(t, amount){ if(t.hero && t.status.reservoir){ const ex = amo
 const krCnd = n => CND_CTX && CND_CTX.live && krLo(CND_CTX.h, n);
 function krDescPre(c, s, d, L){
   const x = s.kx || {};
-  if(x.warcry) L.push('<b>War Cry</b>.');
+  /* 17.12.: War Cry ist kein Keyword mehr (reine Optik/Animation, kein Kartentext) */
   if(x.pull) L.push('Pull any enemy to the front row.');
   if(CND_CTX && CND_CTX.live && CND_CTX.h && CND_CTX.h.spec === 'barbarian' && s.dmg && d.type === 'attack' && krStage(CND_CTX.h) >= 3) L.push('<b class="up">Crit</b> (Bloodied Fury).');
   plDescPre(c, s, d, L);
@@ -354,7 +354,6 @@ function krKeywords(c, s, d, add){
   dmKeywords(c, s, d, add);
   if(x.bleed || x.selfBleed || x.consumeBleed || x.reclaim || (s.buff && s.buff.key === 'soaked')) add('Bleed');
   if(x.ls || x.lo25Ls || x.nextLs || (s.buff && s.buff.key === 'lastDrop')) add('Lifesteal');
-  if(x.warcry) add('War Cry');
   if(Object.keys(x).some(k => /^lo\d|^lsLowE/.test(k)) || (s.buff && ['bloodrage','unbound','bheart','unstop','lastDrop','avatarRage'].includes(s.buff.key))) add('Bloodied');
   if(x.critBelow || (CND_CTX && CND_CTX.live && CND_CTX.h && CND_CTX.h.spec === 'barbarian' && s.dmg && krStage(CND_CTX.h) >= 3)) add('Crit');
   if(x.pull) add('Pull');
