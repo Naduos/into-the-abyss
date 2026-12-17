@@ -28,7 +28,7 @@ function c3DuelVictory(h, dead){
   if(!PREVIEW) try { c3VictoryFx(h); } catch(x){}
   if(td){ c3Energy(h, 1); drawCards(h, td);
     const tg = alive().filter(x => x !== dead).sort((a, b) => b.hp - a.hp)[0]; if(tg) c3DuelSet(h, tg, td + 3); }
-  if(ud){ applyStatus(h, 'strength', ud); gainBlock(h, 8 + (ud - 3) * 4); }
+  if(ud){ applyStatus(h, 'strength', ud); gainBlock(h, typeof undefBlk === 'function' ? undefBlk(h, ud) : 8 + (ud - 3) * 4); }
   if(!PREVIEW) updateUnit(h);
 }
 /* Feinde ziehen: Duellgegner greift den Gladiator an; Single Combat / Sudden Death ändern den Schaden */

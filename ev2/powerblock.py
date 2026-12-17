@@ -14,7 +14,7 @@ _pb("gainBlock(h, Math.round((up ? 15 : 10) * c)); h.kxRage", "gainBlock(h, pbAd
 _pb("gainBlock(h, R3((up ? 30 : 20) * c))", "gainBlock(h, pbAdd(h, 'unbChamp', R3((up ? 30 : 20) * c)))")
 _pb("gainBlock(h, bcpm(h, 'kingArena', (h.status.kingArena >= 2 ? 5 : 3)))", "gainBlock(h, pbAdd(h, 'kingArena', bcpm(h, 'kingArena', (h.status.kingArena >= 2 ? 5 : 3))))")
 _pb("gainBlock(u, 3 * k + 3, true)", "gainBlock(u, pbAdd(o, 'sgAfterglow', 3 * k + 3), true)")
-_pb("gainBlock(h, 8 + (ud - 3) * 4)", "gainBlock(h, pbAdd(h, 'c3undef', 8 + (ud - 3) * 4))")
+_pb("gainBlock(h, typeof undefBlk === 'function' ? undefBlk(h, ud) : 8 + (ud - 3) * 4)", "gainBlock(h, pbAdd(h, 'c3undef', typeof undefBlk === 'function' ? undefBlk(h, ud) : 8 + (ud - 3) * 4))")
 _pb("n = Math.round(m * h.status.raBulwark); if(n > 0)", "n = Math.round(m * h.status.raBulwark) + pbBn(h, 'raBulwark'); if(n > 0)")
 _pb("gainBlock(h, dmg, true); }", "gainBlock(h, pbAdd(h, 'dwDreamIn', dmg), true); }")
 _m = _re2.findall(r"gainBlock\(h, n, true\);(?=\s*\}\s*checkHeroDeaths\(\);)", s); assert len(_m) == 1, len(_m)

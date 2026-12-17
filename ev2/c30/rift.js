@@ -84,7 +84,7 @@ const rfT = h => h.rfT || (h.rfT = {types:[], liv:0, rel:0});
       const x = s.ax || {}, mom = h.status.momentum || 0; let all = false, max = 0, n = 0;
       K.rfM0 = mom; K.rfBonus = 0;
       if(x.rfSing && mom >= 1){ if(s.rfShelter) rfAddDmg(s, x.rfSing, mom); else K.rfBonus += x.rfSing * mom; all = true; n++; }
-      if(x.rfHarm && mom >= 4){ K.rfHarm = Math.floor(mom / 4); all = true; n++; }
+      if(x.rfHarm && mom >= 4){ K.rfHarm = Math.floor(mom / 4) * x.rfHarm; all = true; n++; }
       if(x.rfShard && mom >= 3){ K.rfShardOn = true; max = Math.max(max, 3); n++; }
       if(x.rfKT && mom >= (x.rfKTneed || 4)){ K.rfKTOn = true; max = Math.max(max, x.rfKTneed || 4); n++; }
       if(s.rfRn && mom >= s.rfSpend){

@@ -311,7 +311,7 @@ delete PW_YEL.c3_todeath; delete PW_YEL.c3_undefeated;
       if(c.key === 'c3_todeath'){ const d = pwDerHtml(c, n, 1), du = pwDerHtml(c, s => n(s) + 3, 4);
         const N = '(?:<b[^>]*>)*[\\d–]+(?:<\\/b>)*';
         out = out.replace(new RegExp('gain ' + N + ' ((?:<span[^>]*>)?Energy(?:<\\/span>)?), draw ' + N + ' cards? and ((?:(?!the enemy).)*?Duel(?:<\\/span>)?(?:<\\/b>)?) ' + N + ' the enemy'), (m, en, dl) => `gain 1 ${en}, draw ${d.h} card${d.v === 1 ? '' : 's'} and ${dl} ${du.h} the enemy`); }
-      else { const st = pwDerHtml(c, n, 3), bl = pwDerHtml(c, s => 8 + (n(s) - 3) * 4 + (s.pbb || 0), 8);
+      else { const st = pwDerHtml(c, n, 3), bl = pwDerHtml(c, s => (typeof undefBlk0 === 'function' ? undefBlk0(c) : 8 + (n(s) - 3) * 4) + (s.pbb || 0), 8);   /* 17.12.: Bolster erhoeht nur Strength, nicht Block */
         out = out.replace(/(your Attacks deal )(?:<b[^>]*>)?\+?(?:<b[^>]*>)?[\d–]+(?:<\/b>)?(?:<\/b>)?( damage)/, `$1+${st.h}$2`)
                  .replace(/(and you gain )(?:<b[^>]*>)?[\d–]+(?:<\/b>)?( (?:<span[^>]*>)?Block)/, `$1${bl.h}$2`); } } } catch(e){ console.error(e); }
     return out; }; }
