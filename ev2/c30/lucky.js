@@ -189,12 +189,12 @@ async function thRollApply(h, w){
   if(jackpot){
     thJackpotFx(h);
     const hd = h.status.thHotDice || 0, sf = h.status.thShared || 0;
-    if(hd && alive().length){ const pa = S.actor; S.actor = h; for(const e of alive().slice()){ dealDamage(e, hd); if(e.hp <= 0) killEnemy(e); } S.actor = pa; await sleep(PREVIEW ? 0 : 200); }
+    if(hd && alive().length){ const pa = S.actor; S.actor = h; for(const e of alive().slice()){ c3CrRun(c3CrGet(h, 'thHotDice'), () => dealDamage(e, hd)); if(e.hp <= 0) killEnemy(e); } S.actor = pa; await sleep(PREVIEW ? 0 : 200); }
     if(sf){ const fx = c3fx(h, 'thShared'); for(const u of living()){ c3Energy(u, sf); if(fx) drawCards(u, 1); } }
   }
   if(low && h.status.thSore && !h.dead){
     const n = h.status.thSore;
-    if(alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; dealDamage(e, typeof pbAdd === 'function' ? pbAdd(h, 'thSore', n) : n); if(e.hp <= 0) killEnemy(e); S.actor = pa; }
+    if(alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; c3CrRun(c3CrGet(h, 'thSore'), () => dealDamage(e, typeof pbAdd === 'function' ? pbAdd(h, 'thSore', n) : n)); if(e.hp <= 0) killEnemy(e); S.actor = pa; }
     gainBlock(h, n, true);
   }
   checkHeroDeaths();

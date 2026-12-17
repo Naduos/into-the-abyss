@@ -112,7 +112,7 @@ function glOnHit(h, e, b0){
   if(h.status.counterhit && h.block > 0 && e && !e.dead && e.hp > 0){
     const v = Math.round(h.block * h.status.counterhit / 100);
     if(!PREVIEW) try { glCounterhitFx(h, e); } catch(er){}
-    const a0 = S.actor; S.actor = h; dealDamage(e, v); S.actor = a0;
+    const a0 = S.actor; S.actor = h; c3CrRun(c3CrGet(h, 'counterhit'), () => dealDamage(e, v)); S.actor = a0;
     if(e.hp <= 0) killEnemy(e);
   }
 }
