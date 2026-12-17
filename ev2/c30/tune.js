@@ -12,3 +12,5 @@
   c.buffTextUp = 'HP thresholds <b class="up">90%, 65%, 40%</b>. Attacks <b class="up">+4</b> damage per threshold you are below. Once per turn while below 25% HP: heal up to <b class="up">40%</b> HP.';
   c.upText = '90/65/40, +4, heal up to 40%';
 })();
+/* 17.12.: Starfall Judgment 4 -> 3 Energie (Nutzer) */
+if(typeof CARDS !== 'undefined' && CARDS.starfall) CARDS.starfall.cost = 3;
