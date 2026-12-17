@@ -4,66 +4,6 @@
 "svgUid /href=": "allgemeiner id-Umbenenner, trifft nur SVGs mit href (selten)"
 },
 "anchors": {
-"includes - <circle cx=\"103\" cy=\"101\" r=\"7\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"1.5\"/>": [
-5,
-0
-],
-"includes - <circle cx=\"63\" cy=\"40\" r=\"2\" fill=\"#1a1010\"/><circle cx=\"77\" cy=\"40\" r=\"2\" fill=\"#1a1010\"/>": [
-1,
-0
-],
-"includes - <ellipse cx=\"44\" cy=\"66\" rx=\"12\" ry=\"10\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"2\"/><ellipse cx=\"96\" cy=\"66\" rx=\"12\" ry=\"10\" fill=\"#d9a074\" stroke=\"#6b3e": [
-1,
-0
-],
-"includes - <ellipse cx=\"70\" cy=\"164\" rx=\"48\" ry=\"7\" fill=\"#000\" opacity=\".4\"/>": [
-6,
-0
-],
-"includes - <ellipse cx=\"70\" cy=\"40\" rx=\"17\" ry=\"19\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"2\"/>": [
-1,
-0
-],
-"includes - <path d=\"M104 70Q112 86 104 100\" stroke=\"#d9a074\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>": [
-1,
-0
-],
-"includes - <path d=\"M46 62Q70 52 94 62L92 108L48 108Z\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"2\"/>": [
-6,
-0
-],
-"includes - <path d=\"M52 34Q42 44 46 56M88 36Q98 46 94 58\" stroke=\"#7a3d14\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>": [
-1,
-0
-],
-"includes - <path d=\"M52 34Q48 10 70 12Q94 10 88 36Q84 22 70 22Q58 22 52 34Z\" fill=\"#7a3d14\"/>": [
-1,
-0
-],
-"includes - <path d=\"M54 30l8 6M64 26l2 8\" stroke=\"#2c66c4\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>": [
-1,
-0
-],
-"includes - <path d=\"M60 36l7 2M80 36l-7 2\" stroke=\"#3a1a08\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>": [
-1,
-0
-],
-"includes - <rect x=\"52\" y=\"112\" width=\"15\" height=\"40\" rx=\"6\" fill=\"#c98d62\"/><rect x=\"73\" y=\"112\" width=\"15\" height=\"40\" rx=\"6\" fill=\"#c98d62\"/>": [
-5,
-0
-],
-"indexOf grab <g class=\"idl-axe\">": [
-1,
-0
-],
-"indexOf grab <g class=\"kr-strap\"": [
-5,
-0
-],
-"indexOf restyle <g class=\"kr-hb": [
-5,
-0
-],
 "indexOf svgUid id=\"": [
 4,
 0
@@ -81,10 +21,6 @@
 0
 ],
 "replace - /<\\/svg>\\s*$/": [
-4,
-0
-],
-"replace - /<path class=[\"']bx-drop[\"'][\\s\\S]*?<\\/path>/g": [
 1,
 0
 ],
@@ -92,68 +28,12 @@
 1,
 0
 ],
-"replace - /id=\"bxSheen\"/": [
-1,
-0
-],
 "replace - </defs>": [
-1,
-0
-],
-"replace - <circle cx=\"63\" cy=\"40\" r=\"2\" fill=\"#1a1010\"/><circle cx=\"77\" cy=\"40\" r=\"2\" fill=\"#1a1010\"/>": [
-3,
-0
-],
-"replace - <ellipse cx=\"44\" cy=\"66\" rx=\"12\" ry=\"10\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"2\"/><ellipse cx=\"96\" cy=\"66\" rx=\"12\" ry=\"10\" fill=\"#d9a074\" stroke=\"#6b3e": [
-1,
-0
-],
-"replace - <ellipse cx=\"70\" cy=\"164\" rx=\"48\" ry=\"7\" fill=\"#000\" opacity=\".4\"/>": [
-2,
-0
-],
-"replace - <ellipse cx=\"70\" cy=\"40\" rx=\"17\" ry=\"19\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"2\"/>": [
-1,
-0
-],
-"replace - <g class=\"idl-axe\">": [
-1,
-0
-],
-"replace - <g transform=\"translate(118 24) rotate(12) scale(.7)\">": [
 1,
 0
 ],
 "replace - <path ": [
 1,
-0
-],
-"replace - <path d=\"M104 70Q112 86 104 100\" stroke=\"#d9a074\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>": [
-1,
-0
-],
-"replace - <path d=\"M36 70Q28 92 38 104\" stroke=\"#d9a074\" stroke-width=\"13\" fill=\"none\" stroke-linecap=\"round\"/>": [
-1,
-0
-],
-"replace - <path d=\"M46 62Q70 52 94 62L92 108L48 108Z\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"2\"/>": [
-2,
-0
-],
-"replace - <path d=\"M52 34Q42 44 46 56M88 36Q98 46 94 58\" stroke=\"#7a3d14\" stroke-width=\"6\" fill=\"none\" stroke-linecap=\"round\"/>": [
-1,
-0
-],
-"replace - <path d=\"M52 34Q48 10 70 12Q94 10 88 36Q84 22 70 22Q58 22 52 34Z\" fill=\"#7a3d14\"/>": [
-1,
-0
-],
-"replace - <path d=\"M54 30l8 6M64 26l2 8\" stroke=\"#2c66c4\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>": [
-4,
-0
-],
-"replace - <path d=\"M60 36l7 2M80 36l-7 2\" stroke=\"#3a1a08\" stroke-width=\"2.5\" stroke-linecap=\"round\"/>": [
-3,
 0
 ],
 "replace - <svg width=\"14\" height=\"14\"": [
@@ -173,11 +53,15 @@
 0
 ],
 "replace ATK_SVG.exec /width=\"28\" height=\"28\"/": [
-1,
+2,
 0
 ],
 "replace EBA_ART.spiritbear /<svg width=\"\\d+\" height=\"\\d+\"/": [
 1,
+0
+],
+"replace nc / class=\"[^\"]*\"/g": [
+2,
 0
 ],
 "replace rbIcoSvg / xmlns='[^']*'/": [
@@ -190,102 +74,6 @@
 ],
 "replace reid /id=\"([^\"]+)\"/g": [
 1,
-0
-],
-"replace restyle /(<svg[^>]*>)/": [
-5,
-0
-],
-"replace restyle /<\\/svg>\\s*$/": [
-5,
-0
-],
-"replace restyle /fill=\"#f2f5f8\"/g": [
-5,
-0
-],
-"replace restyle /stroke=\"#262b32\"/g": [
-5,
-0
-],
-"replace restyle /stroke=\"#2a1004\" stroke-width=\"1\"/g": [
-5,
-0
-],
-"replace restyle /stroke=\"#30363e\"/g": [
-5,
-0
-],
-"replace restyle /stroke=\"#6b3e22\" stroke-width=\"1.5\"/g": [
-5,
-0
-],
-"replace restyle /stroke=\"#6b3e22\" stroke-width=\"1.8\"/g": [
-5,
-0
-],
-"replace restyle /stroke=\"#6b3e22\" stroke-width=\"2\"/g": [
-5,
-0
-],
-"replace restyle /stroke=\"#6b3e22\"/g": [
-5,
-0
-],
-"replace restyle /stroke=\"#f3cba3\" stroke-width=\"1.2\" fill=\"none\" stroke-linecap=\"round\" opacity=\".75\"/g": [
-5,
-0
-],
-"replace restyle <circle cx=\"103\" cy=\"101\" r=\"7\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"1.5\"/>": [
-5,
-0
-],
-"replace restyle <circle cx=\"38\" cy=\"106\" r=\"7\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"1.5\"/>": [
-5,
-0
-],
-"replace restyle <circle cx=\"63\" cy=\"40\" r=\"2\" fill=\"#1a1010\"/><circle cx=\"77\" cy=\"40\" r=\"2\" fill=\"#1a1010\"/>": [
-3,
-2
-],
-"replace restyle <ellipse cx=\"70\" cy=\"164\" rx=\"48\" ry=\"7\" fill=\"#000\" opacity=\".4\"/>": [
-5,
-0
-],
-"replace restyle <ellipse cx=\"70\" cy=\"40\" rx=\"17\" ry=\"19\" fill=\"#d9a074\"": [
-5,
-0
-],
-"replace restyle <path d=\"M-8-40L2-40L-10 40L-20 40Z\" fill=\"#fff\" opacity=\".7\">": [
-5,
-0
-],
-"replace restyle <path d=\"M44 104H96L92 112H48Z\" fill=\"#4a2e16\"/>": [
-5,
-0
-],
-"replace restyle <path d=\"M46 62L92 104\" stroke=\"#5a3a1e\" stroke-width=\"5\"/>": [
-5,
-0
-],
-"replace restyle <path d=\"M46 62Q70 52 94 62L92 108L48 108Z\" fill=\"#d9a074\" stroke=\"#6b3e22\" stroke-width=\"2\"/>": [
-5,
-0
-],
-"replace restyle <path d=\"M48 146h22M70 146h24\" stroke=\"#d9c3a0\" stroke-width=\"3\" stroke-dasharray=\"3 3\"/>": [
-5,
-0
-],
-"replace restyle <path d=\"M48 146h22v11h-24ZM70 146h24l2 11h-26Z\" fill=\"#6e4a2c\"/>": [
-5,
-0
-],
-"replace restyle <rect x=\"52\" y=\"112\" width=\"15\" height=\"40\" rx=\"6\" fill=\"#c98d62\"/><rect x=\"73\" y=\"112\" width=\"15\" height=\"40\" rx=\"6\" fill=\"#c98d62\"/>": [
-5,
-0
-],
-"replace restyle fill=\"#8a6038\" stroke=\"#4a2e16\" stroke-width=\"2\"/>": [
-5,
 0
 ],
 "replace s46 /<\\/svg>$/": [
@@ -312,24 +100,20 @@
 4,
 0
 ],
-"replace window.krArtStage <g class=\"kr-bicep\"><path d=\"M35 68 C27.5 72.0 25.2 80.0 28 88 C27.2 92 29.4 97 33.5 102 L42.5 101 C43.6 98 42.8 93 40.6 88 C45.6 83.0 46.0 73.5 45 69 Q40 73.5 ": [
-3,
+"split GP_BODY.bramblefist <g class=\"ewf\"": [
+2,
 0
 ],
-"replace window.krArtStage <g class=\"kr-hair\"><path d=\"M53 35 Q51.8 31 54.9 32.5 Q52.8 31.8 52.3 27.5 Q56.4 25.2 58.0 26.2 L58.3 25.8 Q56.6 24.1 58.5 19.5 Q63.8 19.5 65.0 21.3 L64.7 21.4 ": [
-3,
+"split GP_BODY.needlecactus <g class=\"ewf\"": [
+2,
 0
 ],
-"replace window.krArtStage <g class=\"kr-hb\"><path d=\"M53.9 42.5 Q51.8 42.9 48.7 40.4 Q50.9 37.3 53.0 37.3 L53.0 35.8 Q49.8 35.2 47.2 30.6 Q52.1 28.0 55.0 29.0 L55.3 28.5 Q52.5 26.6 51.9 2": [
-3,
+"split GP_BODY.reedarcher <g class=\"ewf\"": [
+2,
 0
 ],
-"search restyle /<g opacity=\"[\\d.]+\" fill=\"#ff2a10\">|<circle cx=\"40\" cy=\"120\"|<\\/g><\\/svg>\\s*$/": [
-5,
-0
-],
-"split restyle fill=\"#d9a074\"": [
-5,
+"split GP_BODY.thornstalker <g class=\"ewf\"": [
+2,
 0
 ]
 },
@@ -1323,8 +1107,9 @@
 "AXS.zap": "3e9457d6",
 "AXS.zarrow": "79cbabba",
 "AXS_OATH": "ee954c79",
-"B4_DM.svg": "c508d951",
 "B4_PI.svg": "d40b3ff1",
+"BB5.PROP.axe": "8d88bbed",
+"BB5.PROP.pelt": "691d3deb",
 "BS_GLYPH.bear": "2594f3f8",
 "BS_GLYPH.hawk": "92a6a08b",
 "BS_GLYPH.serpent": "b9bef3cb",
@@ -2919,16 +2704,6 @@
 "DEATH_PROPS.a3plague.f": "fb09b386",
 "DEATH_PROPS.a3thief.b": "c5adfb47",
 "DEATH_PROPS.a3thief.f": "c7189bb4",
-"DEATH_PROPS.a4aco1.b": "8997398c",
-"DEATH_PROPS.a4aco1.f": "8aad54fd",
-"DEATH_PROPS.a4aco2.b": "8997398c",
-"DEATH_PROPS.a4aco2.f": "4d7209d4",
-"DEATH_PROPS.a4aco3.b": "8997398c",
-"DEATH_PROPS.a4aco3.f": "3dd5cd1f",
-"DEATH_PROPS.a4aco4.b": "8997398c",
-"DEATH_PROPS.a4aco4.f": "7ed607be",
-"DEATH_PROPS.a4barb.b": "8997398c",
-"DEATH_PROPS.a4barb.f": "a383e145",
 "DEATH_PROPS.a4bloom.b": "410b1e83",
 "DEATH_PROPS.a4bloom.f": "195f6cc6",
 "DEATH_PROPS.a4celL.b": "a0a970f8",
@@ -2943,17 +2718,29 @@
 "DEATH_PROPS.a4idolM.f": "b7fda791",
 "DEATH_PROPS.a4leaf.b": "c98d4415",
 "DEATH_PROPS.a4leaf.f": "ee3876b8",
+"DEATH_PROPS.a4melody.b": "9e590a3c",
+"DEATH_PROPS.a4melody.f": "bf9d03d3",
 "DEATH_PROPS.a4rift.b": "e7272ee3",
 "DEATH_PROPS.a4rift.f": "68cea7bf",
 "DEATH_PROPS.a4rune.b": "9e590a3c",
 "DEATH_PROPS.a4rune.f": "ae021f3a",
 "DEATH_PROPS.a4storm.b": "bf26a797",
 "DEATH_PROPS.a4storm.f": "78d02e79",
+"DEATH_PROPS.a5aco1.b": "8997398c",
+"DEATH_PROPS.a5aco1.f": "c7cb0332",
+"DEATH_PROPS.a5aco2.b": "8997398c",
+"DEATH_PROPS.a5aco2.f": "95aa4613",
+"DEATH_PROPS.a5aco3.b": "8997398c",
+"DEATH_PROPS.a5aco3.f": "2dec5491",
+"DEATH_PROPS.a5aco4.b": "8997398c",
+"DEATH_PROPS.a5aco4.f": "5bbac0e4",
+"DEATH_PROPS.a5barb.b": "8997398c",
+"DEATH_PROPS.a5barb.f": "8a09104a",
+"DEATH_PROPS.a5drunk.b": "658198b1",
+"DEATH_PROPS.a5drunk.f": "9aa8be06",
 "DEATH_PROPS.a5elemB.b": "8997398c",
 "DEATH_PROPS.a5elemB.f": "f9828fa9",
-"DEATH_PROPS.b4drunk.b": "0869842c",
-"DEATH_PROPS.b4drunk.f": "1c582f93",
-"DEATH_PROPS.b4night.f": "f536559d",
+"DEATH_PROPS.a5night.f": "21a7ae40",
 "DEATH_PROPS.bastion.b": "edf3f376",
 "DEATH_PROPS.bastion.f": "6010fa30",
 "DEATH_PROPS.fall.b": "edf3f376",
@@ -3032,16 +2819,22 @@
 "DE_NEW_ARTS.de_firedisc": "76697902",
 "DIFF_ICON.easy": "94c863ae",
 "DIFF_ICON.hard": "ee35d048",
+"DIFF_ICON.nightmare": "50ae76da",
 "DIFF_ICON.normal": "8f0b5cc5",
 "DIFF_MOD_ICON.abyssCurse": "b53d465d",
 "DIFF_MOD_ICON.dimDoses": "01f22432",
 "DIFF_MOD_ICON.eliteEscort": "5f0c474f",
+"DIFF_MOD_ICON.endlessNightmare": "38f90a74",
 "DIFF_MOD_ICON.fogOfWar": "0f77d546",
 "DIFF_MOD_ICON.fragileGems": "014cba3a",
 "DIFF_MOD_ICON.inflation": "75520e0e",
+"DIFF_MOD_ICON.lingeringDread": "aa7c37cc",
 "DIFF_MOD_ICON.loneWolves": "723296da",
 "DIFF_MOD_ICON.shortFuse": "7af3996b",
 "DIFF_MOD_ICON.tightPockets": "f8d04ecf",
+"DIFF_MOD_ICON.twinTerrors": "608a7099",
+"DK5.gourd": "1635edbe",
+"DK5.svg": "0723c1ac",
 "DMOD_FX": "15bbd61f",
 "DMOD_FX_D": "beb3379e",
 "DMOD_PENT": "7bd78f8c",
@@ -3380,6 +3173,40 @@
 "HARD_ICON.hpSwarmMother": "8dd77c5c",
 "HARD_ICON.hpUpgradedModel": "9afbc316",
 "HARD_ICON.hpVolatileFlasks": "7472493c",
+"IN2.aoe.A": "757af4d2",
+"IN2.aoe.B": "35eae41a",
+"IN2.back.A": "45e54e70",
+"IN2.back.B": "98435622",
+"IN2.block.A": "8b8df0eb",
+"IN2.block.B": "0d554d62",
+"IN2.buff.A": "20b0bfcb",
+"IN2.buff.B": "5ef35bd4",
+"IN2.charge.A": "83885709",
+"IN2.charge.B": "fc972254",
+"IN2.cleanse.A": "b0411fbc",
+"IN2.cleanse.B": "fc972254",
+"IN2.debuff.A": "20b0bfcb",
+"IN2.debuff.B": "fe1a41b9",
+"IN2.drain.A": "cee7ffde",
+"IN2.drain.B": "82977d80",
+"IN2.front.A": "d6058b1a",
+"IN2.front.B": "daddb7fa",
+"IN2.guard.A": "5ef35bd4",
+"IN2.guard.B": "4957ea4f",
+"IN2.heal.A": "20b0bfcb",
+"IN2.heal.B": "c71d26a6",
+"IN2.healAll.A": "2d8eed53",
+"IN2.healAll.B": "2d8eed53",
+"IN2.normal.A": "44d602d2",
+"IN2.normal.B": "5a06a3da",
+"IN2.pierce.A": "0ff9efcc",
+"IN2.pierce.B": "d9e45e22",
+"IN2.rally.A": "b1b4eba3",
+"IN2.rally.B": "e53c74c0",
+"IN2.splash.A": "df19029f",
+"IN2.splash.B": "50f21e57",
+"IN2.taunt.A": "96cfbe0c",
+"IN2.taunt.B": "96cfbe0c",
 "INC_ICON.broken": "b9bef3cb",
 "INC_ICON.chainbrk": "f104691e",
 "INC_ICON.heart": "b9bef3cb",
@@ -3741,7 +3568,13 @@
 "ROLE_ICON.heal": "3df72083",
 "ROLE_ICON.support": "3df72083",
 "ROLE_ICON.tank": "3381603b",
+"RP_CHECK": "c6477396",
+"RP_LOCK": "61cc1d60",
 "RP_ORN": "2b5677f8",
+"RP_PILE.discard": "4685a4c1",
+"RP_PILE.draw": "a4b4330c",
+"RP_PILE.hand": "8772e20c",
+"RP_STAR": "c6477396",
 "RS_CROWN": "e5530137",
 "RS_GROUPS.0.2": "27f18fa8",
 "RS_GROUPS.1.2": "27f18fa8",
@@ -3764,6 +3597,8 @@
 "SERVANT_ART.leviathan": "2c8459a1",
 "SERVANT_ART.sleeper": "a0780d3e",
 "SERVANT_ART.spawn": "9c8fe050",
+"SF5.caseG": "7e87a0ed",
+"SF5.svg": "f76f8a49",
 "SFD_ART.sb_kindredshield": "f3575aa9",
 "SFD_ART.sb_sharedinsight": "ce4aee98",
 "SFD_ART.sb_soullash": "2c95278a",
@@ -3952,17 +3787,17 @@
 "SPC_ARTS.c3_whitehart": "9e68d8bb",
 "SPC_ARTS.c3_widowkiss": "118e2190",
 "SPC_ARTS.thornwhip": "a3f2482b",
-"SPEC_ART.acolyte": "f0176a57",
-"SPEC_ART.acolyte_0": "f0176a57",
-"SPEC_ART.acolyte_1": "4b8d92b9",
-"SPEC_ART.acolyte_2": "e68f87b1",
-"SPEC_ART.acolyte_3": "6a239fee",
-"SPEC_ART.acolyte_4": "5b5ae24c",
+"SPEC_ART.acolyte": "f346e7cb",
+"SPEC_ART.acolyte_0": "f346e7cb",
+"SPEC_ART.acolyte_1": "db491f78",
+"SPEC_ART.acolyte_2": "13a71ea5",
+"SPEC_ART.acolyte_3": "6d2bbd4f",
+"SPEC_ART.acolyte_4": "c9a182e6",
 "SPEC_ART.assassin": "59184cdb",
-"SPEC_ART.barbarian": "02e116d7",
-"SPEC_ART.barbarian_1": "35a83fee",
-"SPEC_ART.barbarian_2": "94642965",
-"SPEC_ART.barbarian_3": "f6a1475d",
+"SPEC_ART.barbarian": "a10dc3f9",
+"SPEC_ART.barbarian_1": "184ce7f4",
+"SPEC_ART.barbarian_2": "eba5d0d4",
+"SPEC_ART.barbarian_3": "8f744c0d",
 "SPEC_ART.celestial": "dbc253ee",
 "SPEC_ART.celestial_wrath": "42e72d8f",
 "SPEC_ART.chainweaver": "a3004ed2",
@@ -3971,12 +3806,12 @@
 "SPEC_ART.dissrapper": "94a5e3b5",
 "SPEC_ART.dreamweaver": "7e72584f",
 "SPEC_ART.druid": "abc59290",
-"SPEC_ART.drunkmaster": "c508d951",
+"SPEC_ART.drunkmaster": "0723c1ac",
 "SPEC_ART.elemental": "35ec5767",
 "SPEC_ART.gladiator": "0c2cb9d7",
 "SPEC_ART.knockout": "0de2fb43",
 "SPEC_ART.melody": "1842ea62",
-"SPEC_ART.nightfighter": "b3cba850",
+"SPEC_ART.nightfighter": "f76f8a49",
 "SPEC_ART.popidol": "d40b3ff1",
 "SPEC_ART.rift": "4841b24c",
 "SPEC_ART.runebinder": "d79100c8",
@@ -3985,14 +3820,14 @@
 "SPEC_ART.templar": "0b3e3ebd",
 "SPEC_ART.thief": "fe86fb18",
 "SPEC_ART.tidecaller": "500c6d14",
-"SPEC_ART_BASE.acolyte": "f0176a57",
-"SPEC_ART_BASE.acolyte_0": "f0176a57",
-"SPEC_ART_BASE.acolyte_1": "4b8d92b9",
-"SPEC_ART_BASE.acolyte_2": "e68f87b1",
-"SPEC_ART_BASE.acolyte_3": "6a239fee",
-"SPEC_ART_BASE.acolyte_4": "5b5ae24c",
+"SPEC_ART_BASE.acolyte": "f346e7cb",
+"SPEC_ART_BASE.acolyte_0": "f346e7cb",
+"SPEC_ART_BASE.acolyte_1": "db491f78",
+"SPEC_ART_BASE.acolyte_2": "13a71ea5",
+"SPEC_ART_BASE.acolyte_3": "6d2bbd4f",
+"SPEC_ART_BASE.acolyte_4": "c9a182e6",
 "SPEC_ART_BASE.assassin": "59184cdb",
-"SPEC_ART_BASE.barbarian": "02e116d7",
+"SPEC_ART_BASE.barbarian": "a10dc3f9",
 "SPEC_ART_BASE.celestial": "dbc253ee",
 "SPEC_ART_BASE.chainweaver": "a3004ed2",
 "SPEC_ART_BASE.deadeye": "7c9c9cbe",
@@ -4000,12 +3835,12 @@
 "SPEC_ART_BASE.dissrapper": "94a5e3b5",
 "SPEC_ART_BASE.dreamweaver": "7e72584f",
 "SPEC_ART_BASE.druid": "abc59290",
-"SPEC_ART_BASE.drunkmaster": "c508d951",
+"SPEC_ART_BASE.drunkmaster": "0723c1ac",
 "SPEC_ART_BASE.elemental": "35ec5767",
 "SPEC_ART_BASE.gladiator": "0c2cb9d7",
 "SPEC_ART_BASE.knockout": "0de2fb43",
 "SPEC_ART_BASE.melody": "1842ea62",
-"SPEC_ART_BASE.nightfighter": "b3cba850",
+"SPEC_ART_BASE.nightfighter": "f76f8a49",
 "SPEC_ART_BASE.popidol": "d40b3ff1",
 "SPEC_ART_BASE.rift": "4841b24c",
 "SPEC_ART_BASE.runebinder": "d79100c8",
@@ -5934,7 +5769,7 @@
 "SVG.el_tremor": "0420ce0f",
 "SVG.el_undying": "d3437543",
 "SVG.el_vineSeed": "e402b667",
-"SVG.eldritch": "f0176a57",
+"SVG.eldritch": "f346e7cb",
 "SVG.empireIcon": "d3437543",
 "SVG.empowerIcon": "c6477396",
 "SVG.endlessfuryIcon": "b9bef3cb",
@@ -6021,6 +5856,8 @@
 "SVG.interruptIcon": "e944a6b2",
 "SVG.investIcon": "8f2f922c",
 "SVG.invisIcon": "2c8459a1",
+"SVG.ipxSwaying": "afb13586",
+"SVG.ipxWarHorn": "e3c3d2ba",
 "SVG.ironGladIcon": "11d703c8",
 "SVG.ironWillIcon": "fa6b0aa3",
 "SVG.ironlessIcon": "c5540583",
@@ -6096,6 +5933,23 @@
 "SVG.nbSeamIcon": "daf8fd82",
 "SVG.necromancer": "0442b71b",
 "SVG.nightmare": "b932be2b",
+"SVG.nmAscending": "30f4654c",
+"SVG.nmBrutal": "99c9517e",
+"SVG.nmElusive": "d09b85df",
+"SVG.nmFortified": "0d3029fc",
+"SVG.nmHexing": "46d8a06b",
+"SVG.nmLacerating": "21e9c2cf",
+"SVG.nmRallying": "d8a278c7",
+"SVG.nmRegenerating": "d8a278c7",
+"SVG.nmSearing": "30f4654c",
+"SVG.nmShattering": "1bf1db34",
+"SVG.nmShielding": "0d3029fc",
+"SVG.nmThorned": "ab46c111",
+"SVG.nmUndying": "6758fd6e",
+"SVG.nmVampiric": "21e9c2cf",
+"SVG.nmVenomous": "359578ab",
+"SVG.nmVolatile": "904a2efe",
+"SVG.nmWarded": "0d3029fc",
 "SVG.null": "663c0cab",
 "SVG.oathIcon": "75ea73c0",
 "SVG.omFixatedIcon": "259fc7d6",
