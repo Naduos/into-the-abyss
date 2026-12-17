@@ -45,6 +45,7 @@ GEM_FLEX.dmg.fields.push('sfTakeN');
 const sfEarned = h => (h && h.sfPM) || 0;
 function sfGainPM(h, n){                                               // Protection Money: Gold geben, max. 30 pro Kampf
   if(!h || h.dead || !(n > 0)) return 0;
+  try { if(typeof gm4RtHook === 'function') n = gm4RtHook('sfProt', n, true); } catch(e){}   /* 17.12.: Bolster/Equilibrium */
   const g = Math.min(Math.floor(n), PM_MAX - sfEarned(h)); if(g <= 0) return 0;
   if(PREVIEW) return g;
   h.sfPM = sfEarned(h) + g; h.gold = (h.gold || 0) + g; histGold(h, g); floatText(h, `+${g} ${PM}`, 'gold-f'); updateCounters(); updateUnit(h); return g; }
