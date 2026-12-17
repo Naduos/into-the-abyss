@@ -5,7 +5,7 @@ Object.assign(GEM_TYPES.damage, {name:'Value', adj:'Potent', fx:t => `+${t} to e
 // Fleeting: gleiche Formulierung mit doppelten Werten (vorher fiel der Text auf den alten Damage-Text zurück)
 { const _gfV = gemFx; gemFx = function(g){ if(g && !g.rune && g.type === 'damage' && g.fleeting){ const t = g.tier * FLEET_MULT; return `+${t} to every Damage, Block and Heal value on the card, +${5 * t}% to every “% more damage” bonus, ×2 on single-hit Attacks, card gains Vanish`; } return _gfV(g); }; }
 const C3_VAL_HEAL_AX = ['sgHeal', 'sgHealAll'];
-const C3_VAL_HOT_AX = ['hot', 'regrow', 'gemHot'];                // flache Heil-über-Zeit-Werte (hymn läuft schon über GEM_FLEX; Prozent-HoTs hotPct bleiben unverändert)
+const C3_VAL_HOT_AX = ['hot', 'regrow', 'gemHot', 'deerRegrow'];                // flache Heil-über-Zeit-Werte (hymn läuft schon über GEM_FLEX; Prozent-HoTs hotPct bleiben unverändert)
 function c3ValueParts(s){                                                   // was die Karte an Block/Heilung hat
   const x = s.ax || {}, B = !!(s.block > 0 || s.blockAll > 0 || gemFlexHas(s, 'blk')), H = !!(s.heal > 0 || s.healAll > 0 || C3_VAL_HEAL_AX.some(k => x[k] > 0) || C3_VAL_HOT_AX.some(k => x[k] > 0));
   const xk = s.kx || {}, P = !!(['amp', 'dbPct', 'lo50Pct', 'lostPct'].some(k => x[k] > 0 || xk[k] > 0));   // bedingte %-Schaden-Boni (13.12.)
@@ -43,3 +43,20 @@ function c3ValueParts(s){                                                   // w
     return r; }; }
 /* Strength-Power-Karten (Anthem, Bottomless Gourd): kein Value-/Status-Edelstein mehr – war zu stark */
 GEM_FLEX.dmg.buffs = GEM_FLEX.dmg.buffs.filter(k => k !== 'strength');
+
+/* 17.12.: Value auch auf zweite, eigenständige Werte der Tabellen-Karten (Soulbinder/Soulforger/Chainweaver), z. B. Soul Lash "lowest HP gains {1} Block".
+   Erkennung über die Textvorlage: "{i} damage/Block/HP" oder "Heal {i}". Nicht: Boni ("{i} more", "per", "for each", %), Kosten ("Lose {i} HP"), Schwellen ("at least {i}").
+   skip = Slots, die schon als Kartenwert (dmg/block/heal) laufen und daher über stats erhöht werden. */
+function c3ValGemV(c){ let v = 0; if(c && c.gems) for(const g of c.gems) if(g && !g.rune && g.type === 'damage') v += g.tier * (g.fleeting ? FLEET_MULT : 1); return v; }
+function c3ValSlotAdd(r, c, vi, skip){
+  const v = c3ValGemV(c), add = r.slots.map(() => 0); if(!v) return add;
+  for(const l of r.lines){ const t = Array.isArray(l) ? l[vi | 0] : l; if(!t) continue;
+    t.replace(/\{(\d+)\}/g, (m, i, at) => { i = +i; if(skip && skip[i] != null) return m;
+      const bef = t.slice(Math.max(0, at - 14), at), aft = t.slice(at + m.length, at + m.length + 22);
+      const ok = /^\s*(damage|Block|HP)\b/.test(aft) || /(Heal|heals?)\s*$/.test(bef);
+      const no = /^(%|\s*(more|per|for|times|hits?|Max)\b)/.test(aft) || /^\s*(damage|Block|HP)\s+(per|for every|for each)\b/.test(aft) || /(Lose|lose|least|below|above|max|up to|every)\s*$/.test(bef);
+      if(ok && !no) add[i] = v; return m; }); }
+  return add; }
+function c3ValSlots(r, vi, c, skip){ const a = c3ValSlotAdd(r, c, vi, skip); return r.slots.map((x, i) => x[vi | 0] + a[i]); }
+/* aktuelle Karte waehrend cardDesc (fuer Kartentexte ohne Kartenzugriff, z. B. Evergreen Ballad) */
+{ const _cdC = cardDesc; cardDesc = function(c){ const o = window.__c3DescCur; window.__c3DescCur = c; try { return _cdC.apply(this, arguments); } finally { window.__c3DescCur = o; } }; }

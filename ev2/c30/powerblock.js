@@ -41,3 +41,12 @@ for(const key of Object.values(PB_KEY)){ const d = STATUS[key]; if(!d || !d.tip)
       } }
   } catch(e){}
   return _tl.apply(this, arguments); }; }
+
+/* 17.12.: Value-Edelstein erhoeht bei Powers mit zweitem Wert beide: Heart of the Forest (Heilung + Block), Dream Within a Dream / Sore Loser (Schaden + Block). Wirkung: pbAdd am Ausloeser. */
+const PB_BOTH = {heartForest:/(heal )(?:<b[^>]*>)?(\d+)(?:<\/b>)?(\s*(?:<span[^>]*>)?HP)/, dwDreamIn:/(deal )(?:<b[^>]*>)?(\d+)(?:<\/b>)?(\s*(?:<span[^>]*>)?damage)/, thSore:/(deal )(?:<b[^>]*>)?(\d+)(?:<\/b>)?(\s*(?:<span[^>]*>)?damage)/};
+{ const _cd = cardDesc; cardDesc = function(c){
+  let h = _cd.apply(this, arguments);
+  try { const key = c && PB_KEY[c.key], re = key && PB_BOTH[key]; if(re && typeof h === 'string'){ const pb = (stats(c).pbb) || 0; if(pb > 0) h = h.replace(re, (m, a, n, b) => `${a}<b class="up">${+n + pb}</b>${b}`); } } catch(e){}
+  return h; }; }
+for(const key in PB_BOTH){ const d = STATUS[key]; if(!d || !d.tip) continue; const _t = d.tip;
+  d.tip = function(n, u){ let t = _t.apply(this, arguments); try { const pb = pbBn(u, key); if(pb > 0) t = key === 'heartForest' ? t.replace(/(heal )(\d+)/i, (m, a, x) => a + (+x + pb)) : t.replace(/(deal )(\d+)( damage)/, (m, a, x, b) => a + (+x + pb) + b); } catch(e){} return t; }; }

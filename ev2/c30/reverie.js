@@ -139,7 +139,7 @@ function dwFade(h){ if(h && h.hand && h.hand.some(c => c.dwCopy)){ h.hand = h.ha
       if(c.dwCopy){                                                       // Dreamcopy gespielt (von irgendeinem Helden): jeder Dreamweaver +1 Lucidity
         for(const u of living()) if(u.spec === 'dreamweaver'){ u.dwLucid = Math.min(DW_CAP, (u.dwLucid || 0) + 1); if(!PREVIEW) updateUnit(u); }
         const dmg = h.status.dwDreamIn || 0, dr = h.status.dwLDreamer || 0;
-        if(dmg && alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; dealDamage(e, dmg); if(e.hp <= 0) killEnemy(e); S.actor = pa; gainBlock(h, dmg, true); }
+        if(dmg && alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; dealDamage(e, typeof pbAdd === 'function' ? pbAdd(h, 'dwDreamIn', dmg) : dmg); if(e.hp <= 0) killEnemy(e); S.actor = pa; gainBlock(h, dmg, true); }
         if(dr && (h.dwLucid || 0) >= dwLDThr(h)) drawCards(h, dr);          // Lucid Dreamer: ab 4 Lucidity (Foil 3), zählt nach dem Gewinn dieser Kopie
         if(!PREVIEW) updateUnit(h);
       } else if((!c.tmp || s.exhaust) && !c.sgTok && !c.sgEcho && d.type !== 'buff' && !s.banish){      // normale Karte: Reverie (eigene oder Pakt) und Liste des Zuges

@@ -59,7 +59,7 @@ const MLC = {
   sgdescant:{name:'Descant', rarity:'rare', cost:3, type:'skill', allyTarget:true, ax:{dsW:2, dsH:5, sgCat:'cleanse'}, up:{ax:{dsW:1}}, upText:'3 Ward', mlFoil:s => { s.ax = {...s.ax, dsH:Math.max(s.ax.dsH + 1, Math.round(s.ax.dsH * 1.5))}; },
     txt:(s, x, b) => [`The hero gains ${SGV(x.dsW, b('dsW'))} Ward. Whenever one of these Wards is used up, the hero heals ${SGV(x.dsH, b('dsH'))} HP.`, SGC(mlMel('melancholy'), 'In Melancholy: stopped debuffs go to a random enemy.')]},
   sgevergreen:{name:'Evergreen Ballad', rarity:'legendary', cost:5, type:'skill', ax:{hot:4, hotT:3, sgCat:'heal'}, up:{ax:{hot:1}}, upText:'5 per turn',
-    txt:(s, x, b) => [`ALL heroes heal ${SGV(x.hot, b('hot'))} HP at the start of your next ${x.hotT} turns.`, SGC(mlMel('lament'), 'In Lament: each heal also gives 3 Block.')]},
+    txt:(s, x, b) => [`ALL heroes heal ${SGV(x.hot, b('hot'))} HP at the start of your next ${x.hotT} turns.`, SGC(mlMel('lament'), `In Lament: each heal also gives ${(() => { const v = c3ValGemV(window.__c3DescCur); return v ? `<b class="up">${3 + v}</b>` : '3'; })()} Block.`)]},
   sgbelt:{name:'Belt It Out', rarity:'uncommon', cost:0, type:'skill', allyTarget:true, ax:{sgHeal:4, btP:4, sgCat:'heal'}, up:{ax:{btP:1}}, upText:'+5 per Cheer', mlFoil:s => { s.ax = {...s.ax, sgHeal:10}; },
     txt:(s, x, b) => { const h = sgLive() ? CND_CTX.h : null, tot = h ? x.sgHeal + x.btP * mlCheer(h) : 0;
       return ['Spend all Cheer.', `Heal ${SGV(x.sgHeal, b('sgHeal'))} HP, plus ${SGV(x.btP, b('btP'))} per Cheer spent.${h ? ` <span class="mltot">(${tot})</span>` : ''}`]; }},
@@ -97,7 +97,7 @@ setTimeout(() => { try { for(const k of ['dsH', 'btP']) if(!GMV_NAMES.heal.inclu
       else { const row = living().filter(u => u !== rec).sort((a, b) => a.hp - b.hp).slice(0, jumps); for(const u of row) sgHealOut(h, u, half); }
       if(!PREVIEW) await sleep(120); }
     if(x.wsP){ const n = x.wsP + (lam ? 5 : 0); living().forEach(u => { u.status.sgWall = (u.status.sgWall || 0) + n; if(!PREVIEW) updateUnit(u); sgFx(() => sgNoteFx(h, u, '#4a8ae0')); }); }
-    if(egg) for(const u of living()){ (u.m2hot = u.m2hot || []).push({n:x.hot, pct:0, pow:0, left:x.hotT, by:h.id, ...(lam ? {blk:3} : {})}); m2HotStatus(u); sgFx(() => sgNoteFx(h, u, SG_MEL_COL.lament)); }   // Lingering Note nutzt den vorhandenen Heal-over-Time-Weg (Empfaenger)
+    if(egg) for(const u of living()){ (u.m2hot = u.m2hot || []).push({n:x.hot, pct:0, pow:0, left:x.hotT, by:h.id, ...(lam ? {blk:3 + c3ValGemV(c)} : {})}); m2HotStatus(u); sgFx(() => sgNoteFx(h, u, SG_MEL_COL.lament)); }   // Lingering Note nutzt den vorhandenen Heal-over-Time-Weg (Empfaenger)
     if(x.cvW){ const n = x.cvW + (mel ? 1 : 0); rec.status.gmWard = (rec.status.gmWard || 0) + n; if(!PREVIEW){ updateUnit(rec); try { AX.flash(rec, '#8fd0ff', {b:1.2}); } catch(e){} } sgFx(() => sgNoteFx(h, rec, '#8fd0ff')); }
     if(x.dsW){ const n = x.dsW; rec.status.gmWard = (rec.status.gmWard || 0) + n; rec.sgDescL = (rec.sgDescL || []).concat(Array.from({length:n}, () => ({h:x.dsH, ...(mel ? {r:1} : {})}))); sgDescSync(rec);
       if(!PREVIEW){ updateUnit(rec); try { AX.flash(rec, '#9ab0e8', {b:1.2}); } catch(e){} } sgFx(() => sgNoteFx(h, rec, '#9ab0e8')); }

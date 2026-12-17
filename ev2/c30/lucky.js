@@ -194,7 +194,7 @@ async function thRollApply(h, w){
   }
   if(low && h.status.thSore && !h.dead){
     const n = h.status.thSore;
-    if(alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; dealDamage(e, n); if(e.hp <= 0) killEnemy(e); S.actor = pa; }
+    if(alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; dealDamage(e, typeof pbAdd === 'function' ? pbAdd(h, 'thSore', n) : n); if(e.hp <= 0) killEnemy(e); S.actor = pa; }
     gainBlock(h, n, true);
   }
   checkHeroDeaths();

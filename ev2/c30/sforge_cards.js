@@ -72,10 +72,10 @@ const SFK = {
 const sfBold = t => t.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/(?<![\u0002\d])\d+(?:[–-]\d+)?%?\+?/g, m => `<b>${m}</b>`)).join('');
 const sfImMap = r => { const K = SFK[r.key] || {}, m = {}; if(!K.im) return m; try { const o = K.im(r.slots.map((x, i) => 1000 + i), 0); for(const k of ['dmg', 'block', 'heal']) if(o[k] >= 1000 && o[k] < 1100) m[o[k] - 1000] = k; } catch(e){} return m; };
 function sfLines(key, vi, st){
-  const r = SFD_BY[key], out = [], im = st ? sfImMap(r) : {};
+  const r = SFD_BY[key], out = [], im = st ? sfImMap(r) : {}, va = c3ValSlotAdd(r, window.__sfCur && window.__sfCur.key === key ? window.__sfCur : null, vi, sfImMap(r));
   for(const l of r.lines){
     let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
-    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi]; if(im[+i] && typeof st[im[+i]] === 'number' && st[im[+i]] > 0) n = st[im[+i]]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
+    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi] + va[+i]; if(im[+i] && typeof st[im[+i]] === 'number' && st[im[+i]] > 0) n = st[im[+i]]; hold.push(`<b${n > a[0] ? ' class="up"' : ''}>${n}</b>`); return '\u0002' + (hold.length - 1) + '\u0003'; });
     t = sfBold(t).replace(/\u0002(\d+)\u0003/g, (m, i) => hold[+i]);
     const pw = /^Until the end of the fight:\s*/.exec(t); if(pw) t = `<b class="buffline">Until the end of the fight:</b> ${t.slice(pw[0].length)}`;
     if(/^If /.test(t)) t = cnd(key === 'sf_shieldwalloath' && sfLive() && (() => { try { const m = sfThreat((CND_CTX.h || {}).id); return !!(m && m.inDanger); } catch(e){ return false; } })() || (key === 'sf_strikewhilehot' && sfLive() && (CND_CTX.h || {}).sfGiftRound === S.round), t);
@@ -110,10 +110,10 @@ function sfVarApply(s, d, vi){
 { const _af = applyFoil; applyFoil = function(s, d){ if(d && d.sf) return sfVarApply(s, d, s.upgraded ? 3 : 2); return _af.apply(this, arguments); }; }
 /* ---------- Ausfuehrung ---------- */
 C3H.sfp = {
-  pre0:(h, c, s, d) => { const K = d.sf && d.sf.K; if(K && K.pre){ const vi = s.ax.sfV | 0; K.pre(h, s, {v:vOf(d.sf.r, vi), vi}); } },
+  pre0:(h, c, s, d) => { const K = d.sf && d.sf.K; if(K && K.pre){ const vi = s.ax.sfV | 0; K.pre(h, s, {v:c3ValSlots(d.sf.r, vi, c, sfImMap(d.sf.r)), vi}); } },
   post:async (h, c, s, d, K0) => {
     const r = d.sf.r, K = d.sf.K, vi = s.ax.sfV | 0, t = K0.c3r && K0.c3r.hero && !K0.c3r.dead ? K0.c3r : h;
-    const x = {h, t, K:K0, s, vi, v:vOf(r, vi), gv:r.gv[vi], c};
+    const x = {h, t, K:K0, s, vi, v:c3ValSlots(r, vi, c, sfImMap(r)), gv:r.gv[vi], c};
     if(K.now) K.now(x);
     if(K.now && typeof sfGemNow === 'function') sfGemNow(x);        // Gilding auf Undying Forge (sforge_gems.js)
     if(K.pk) for(const op of (typeof sfGemOps === 'function' ? sfGemOps(K.pk(x), c, d) : K.pk(x))){
@@ -122,6 +122,8 @@ C3H.sfp = {
     }
     if(!PREVIEW) try { updateUnit(h); } catch(e){}
   }};
+/* aktuelle Karte fuer sfLines (Value-Edelstein auf zweiten Werten, 17.12.) */
+{ const _dp = krDescPost; krDescPost = function(c, s, d, L){ const o = window.__sfCur; window.__sfCur = d && d.sf ? c : o; try { return _dp.apply(this, arguments); } finally { window.__sfCur = o; } }; }
 /* Zielzeile "ALL heroes" */
 { const _cd = cardDesc; cardDesc = function(c){ const o = _cd.apply(this, arguments); try { const d = c && CARDS[c.key]; if(d && d.sfAllTag) return o.replace('<span class="tgt">Self only</span>', '<span class="tgt">ALL heroes</span>'); } catch(e){} return o; }; }
 /* Masterwork: Wahl Offensive/Defensive beim Ausspielen (Aktion mit opt, koop-sicher) */

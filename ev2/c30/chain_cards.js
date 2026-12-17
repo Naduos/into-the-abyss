@@ -72,11 +72,13 @@ window.cwStatsMod = function(c, s, b){
   const d = CARDS[c.key]; if(!d || !d.cw) return;
   const K = d.cw.K; if(!K.mod) return;
   const vi = (s.ax && s.ax.cwV) | 0, ctx = cwCtxFor(c);
-  const X = {c, vi, v:vOf(d.cw.r, vi), res:b, done:ctx ? ctx.done0 : cwDone(), ess:0,
+  const X = {c, vi, v:c3ValSlots(d.cw.r, vi, c, cwValSkip(d.cw.r)), res:b, done:ctx ? ctx.done0 : cwDone(), ess:0,
     add:(k, n) => { if(n <= 0) return; n = b > 0 ? sbCeil(n, b) : n; s[k] = (s[k] || 0) + n; s.cwEx = s.cwEx || {}; s.cwEx[k] = (s.cwEx[k] || 0) + n; }};
   if(K.ess){ const o = owner(c); X.ess = o ? cwEssence(o) : 0; }
   K.mod(s, X);
 };
+/* Value-Edelstein: Slots, die schon Kartenwerte sind (main/im), nicht doppelt erhoehen (17.12.) */
+const cwValSkip = r => { const K = CWK[r.key] || {}, m = {...(K.main || {}), ...(K.show || {})}; try { if(K.im){ const o = K.im(r.slots.map((x, i) => 1000 + i), 0); for(const k of ['dmg', 'block', 'heal']) if(o[k] >= 1000 && o[k] < 1100) m[o[k] - 1000] = k; } } catch(e){} return m; };
 /* ---------- Texte ---------- */
 const bold = t => t.split(/(<[^>]+>)/).map(p => p[0] === '<' ? p : p.replace(/(?<![\u0002\d])\d+(?:[–-]\d+)?%?\+?/g, m => `<b>${m}</b>`)).join('');
 const liveOn = (line, X) => {
@@ -86,11 +88,11 @@ const liveOn = (line, X) => {
   if(/for each Resonating card/.test(line)) return X.nres > 0;
   return false; };
 function cwLines(c, st, vi){
-  const r = CWD_BY[c.key], K = CWK[c.key] || {}, out = [], b = st.cwRes || 0, ctx = cwCtxFor(c);
+  const r = CWD_BY[c.key], K = CWK[c.key] || {}, out = [], b = st.cwRes || 0, ctx = cwCtxFor(c), va = c3ValSlotAdd(r, c, vi, cwValSkip(r));
   const X = {done:ctx ? ctx.done0 : cwDone(), res:b, soul:ctx ? ctx.soulbound : sbSoulbound(c), nres:teamRes(c, c.id)};
   for(const l of r.lines){
     let t = Array.isArray(l) ? l[vi] : l; if(!t || t === 'Vanish') continue;
-    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi], k;
+    const hold = []; t = t.replace(/\{(\d+)\}/g, (m, i) => { const a = r.slots[+i]; let n = a[vi] + va[+i], k;
       if(K.show && (k = K.show[+i]) && typeof st[k] === 'number') n = st[k];
       else if(K.main && (k = K.main[+i]) && typeof st[k] === 'number') n = st[k] - ((st.cwEx || {})[k] || 0);
       else if(K.ext && (k = K.ext[+i]) && b > 0 && k !== undefined) n = sbCeil(n, b);
@@ -133,7 +135,7 @@ function cwVarApply(s, d, vi){
 const mk = (h, c, s, d, t, rec, K0) => {
   const vi = (s.ax && s.ax.cwV) | 0, ctx = cwCtxFor(c), prev = PREVIEW;
   const res = ctx ? ctx.bonus : (PREVIEW ? sbResonanceRaw(c.id) : 0);
-  return {h, c, s, d, vi, v:vOf(d.cw.r, vi), rec:rec && rec.hero && !rec.dead ? rec : h, et:t && !t.hero && !t.dead ? t : null, ctx, res,
+  return {h, c, s, d, vi, v:c3ValSlots(d.cw.r, vi, c, cwValSkip(d.cw.r)), rec:rec && rec.hero && !rec.dead ? rec : h, et:t && !t.hero && !t.dead ? t : null, ctx, res,
     done:ctx ? ctx.done0 : cwDone(), soul:ctx ? ctx.soulbound : (PREVIEW ? sbSoulbound(c) : false), pick:ctx ? ctx.pick : null, K0,
     r:n => res > 0 ? sbCeil(n, res) : n};
 };
