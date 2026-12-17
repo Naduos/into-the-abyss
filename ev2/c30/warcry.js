@@ -130,3 +130,90 @@ function wcStun(e){ if(e.dead || e.mindCD || e.ccImmune || e.frozen){ if(!e.dead
     try { const x = s.kx || {}; if(x.wcPer || x.wcEcho || (s.buff && s.buff.key === 'wcRhythm')) add('War Cry'); if(x.wcBleed) add('Bleed'); if(x.wcAoeLo || x.wcBleed50 || x.wcStr50 || x.wcLoCut) add('Bloodied'); } catch(e){} return r; }; }
 
 { const _cs = canSocket; canSocket = function(c, g){ const r = _cs.apply(this, arguments); try { if(r && c && g && !g.rune && g.type === 'bleedgem' && c.key === 'wc_howl') return ''; } catch(e){} return r; }; }
+
+/* === 17.12. (2): Rally the Warband (War Cry) + Ersatz doppelter Barbaren-Karten durch Bleed-Synergien ===
+   Blood Rush -> Open Veins, Executioner's Axe -> Sanguine Cleave, Unstoppable -> Blood Tide. Die alten Karten bleiben fuer bestehende Decks spielbar, kommen aber nicht mehr vor (noPool/token). */
+(() => {
+const AXI = AXS.axe.replace(/^<svg[^>]*>/, '').replace(/<\/svg>$/, '');
+// echte Berserker-Doppelaxt: Mitte der Klingen bei (x,y), Groesse h = Hoehe in Kartenpixeln, Drehung r
+const AXE = (x, y, h, r = 0, op = 1, extra = '') => { const w = h * 100 / 150; return `<g transform="translate(${x} ${y}) rotate(${r})" opacity="${op}" ${extra}><svg x="${-w / 2}" y="${-h * 48 / 150}" width="${w}" height="${h}" viewBox="-50 -48 100 150" overflow="visible">${AXI}</svg></g>`; };
+const K = '#0a0614';
+const BG = (id, a, b) => `<defs><radialGradient id="${id}bg" cx=".5" cy=".42" r=".62"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs><circle cx="27" cy="27" r="23" fill="url(#${id}bg)"/>`;
+const ARC = (cx, cy, r, a0, a1, col, w, op = 1) => { const p = a => [cx + r * Math.cos(a * Math.PI / 180), cy + r * Math.sin(a * Math.PI / 180)]; const [x0, y0] = p(a0), [x1, y1] = p(a1);
+  return `<path d="M${x0.toFixed(1)} ${y0.toFixed(1)} A${r} ${r} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`; };
+const RING = (cx, cy, rs, col, a0 = -50, a1 = 50) => rs.map((r, i) => ARC(cx, cy, r, a0, a1, K, 4.2, 1 - i * .18) + ARC(cx, cy, r, a0, a1, col, 2.2, 1 - i * .18)).join('');
+const MOUTH = (cx, cy, s = 1, lip = '#7a2a1a') => `<g transform="translate(${cx} ${cy}) scale(${s})"><path d="M-9 -6 Q0 -12 9 -6 Q12 2 7 9 Q0 13 -7 9 Q-12 2 -9 -6Z" fill="${lip}" stroke="${K}" stroke-width="1.8"/><path d="M-6.5 -3.5 Q0 -8 6.5 -3.5 Q8.5 2 5 6.5 Q0 9 -5 6.5 Q-8.5 2 -6.5 -3.5Z" fill="#2a0404"/>
+  <path d="M-5.5 -4.2 L-4.4 -0.8 L-3.2 -4.9 L-2 -1.2 L-0.6 -5.3 L0.6 -1.2 L2 -5.3 L3.2 -1.2 L4.4 -4.9 L5.5 -1.2 L6 -3.8" fill="#f4efe6" stroke="${K}" stroke-width=".7" stroke-linejoin="round"/><path d="M-4.5 6 L-3.6 3.2 L-2.4 6.4 L-1.2 3.4 L0 6.6 L1.2 3.4 L2.4 6.4 L3.6 3.2 L4.5 6" fill="#f4efe6" stroke="${K}" stroke-width=".7" stroke-linejoin="round"/><ellipse cx="0" cy="3" rx="3" ry="1.6" fill="#b0303a" opacity=".85"/></g>`;
+const DROP = (x, y, s = 1, c = '#d81e2a') => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -5 Q4 0 4 2.6 A4 4 0 0 1 -4 2.6 Q-4 0 0 -5Z" fill="${c}" stroke="${K}" stroke-width="1.1"/><path transform="translate(${x} ${y}) scale(${s})" d="M-1.8 2 A2 2 0 0 0 0 4.2" fill="none" stroke="#ffb0b0" stroke-width=".8"/>`;
+const ROCK = (x, y, s = 1, r = 0) => `<path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M-3 -2 L1 -3.5 L3.5 -0.5 L2 3 L-2.5 2.5Z" fill="#8a7a6a" stroke="${K}" stroke-width="1"/><path transform="translate(${x} ${y}) rotate(${r}) scale(${s})" d="M-2 -1.5 L1 -2.5" stroke="#c8b8a6" stroke-width=".8"/>`;
+const SPARK = (x, y, s = 1, c = '#fff4c8') => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 -3 Q.5 -.5 3 0 Q.5 .5 0 3 Q-.5 .5 -3 0 Q-.5 -.5 0 -3Z" fill="${c}" stroke="${K}" stroke-width=".6"/>`;
+window.WC_ART2 = {
+ wc_rally: BG('wcl', '#3a2a12', '#140c06') + `<g transform="translate(27 30)">${[-1, 0, 1].map(i => `<g transform="rotate(${i * 12 - 8}) translate(${i * 7} -14)"><rect x="-4.6" y="-6.5" width="9.2" height="12.5" rx="1.4" fill="#2a2244" stroke="${K}" stroke-width="1.3"/><rect x="-3.2" y="-5" width="6.4" height="5.2" rx=".8" fill="${['#e8b84a', '#e0453c', '#3e8ee8'][i + 1]}"/><path d="M-3 2.5 H3 M-3 4 H1.5" stroke="#cbbde8" stroke-width=".8"/></g>`).join('')}</g>` + AXE(13, 31, 30, -24) + AXE(41, 31, 30, 24) + RING(27, 30, [18], '#ffcf6a', 200, 340) + SPARK(27, 8, .8) + SPARK(16, 13, .6) + SPARK(38, 13, .6),
+ rd_veins: BG('rdv', '#3a0a10', '#12040a') + `<path d="M6 40 Q14 34 20 36 L22 40 Q14 42 6 46Z" fill="#c8846a" stroke="${K}" stroke-width="1.4"/><path d="M14 38 L18 37" stroke="#7a0a14" stroke-width="1.6"/>`
+   + `<path d="M17 37 Q24 22 38 20" fill="none" stroke="${K}" stroke-width="4.6" stroke-linecap="round"/><path d="M17 37 Q24 22 38 20" fill="none" stroke="#d81e2a" stroke-width="2.8" stroke-linecap="round"/><path d="M19 33 Q24 24 33 21" fill="none" stroke="#ff8a8a" stroke-width=".9"/>`
+   + `<g transform="translate(40 19)"><circle r="8" fill="#5a1a2a" stroke="${K}" stroke-width="1.6"/><circle r="5" fill="none" stroke="#ff5a5a" stroke-width="1.3"/><path d="M-9 0 H-5 M5 0 H9 M0 -9 V-5 M0 5 V9" stroke="#ff5a5a" stroke-width="1.3"/></g>` + DROP(30, 33, 1) + DROP(36, 38, .8) + DROP(26, 42, .9),
+ rd_sanguine: BG('rds', '#4a0a0e', '#14040a') + `<defs><radialGradient id="rdsg"><stop offset="0" stop-color="#ff3a2a" stop-opacity=".7"/><stop offset="1" stop-color="#ff3a2a" stop-opacity="0"/></radialGradient></defs><circle cx="27" cy="21" r="15" fill="url(#rdsg)"/>` + ARC(27, 30, 19, 195, 335, '#ff5a3a', 3.6, .6) + AXE(27, 21, 38, 0, 1, 'style="filter:drop-shadow(0 0 1.5px #ff2a1a)"') + DROP(11, 36, 1.1) + DROP(43, 36, 1.1) + `<path d="M13 41 Q27 47 41 41" fill="none" stroke="#9a0a14" stroke-width="1.6" stroke-dasharray="2 2"/>`,
+ rd_tide: BG('rdt', '#3a0814', '#10030a') + `<circle cx="38" cy="15" r="6.5" fill="#e04a4a" stroke="${K}" stroke-width="1.5"/><circle cx="36" cy="13" r="1.4" fill="#9a1a24"/>`
+   + `<path d="M5 40 Q12 26 21 30 Q15 32 17 37 Q22 24 33 28 Q42 31 49 26 L49 46 L5 46Z" fill="#a8101e" stroke="${K}" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 38 Q13 30 19 31 M20 35 Q25 28 32 30" fill="none" stroke="#ff7a7a" stroke-width="1.2"/><path d="M5 44 Q27 38 49 43" fill="none" stroke="#5a0610" stroke-width="2"/>`
+   + DROP(14, 22, .9) + DROP(24, 16, .7) + DROP(30, 22, .8),
+};
+})();
+
+krAdd({
+  wc_rally:      {name:'Rally the Warband', rarity:'uncommon', cost:2, type:'skill', kx:{warcry:1, wcDraw:1, wcDraw50:2}, up:{cost:-1}, upText:'Costs 1'},
+  bb_openveins:  {name:'Open Veins', rarity:'common', cost:1, type:'skill', ax:{needT:1}, kx:{veins:1, veinsE:5}, up:{kx:{veinsE:-2}}, upText:'Energy from 3 Bleed'},
+  bb_sanguine:   {name:'Sanguine Cleave', rarity:'rare', cost:2, type:'attack', atk:'front', dmg:10, kx:{sangPer:2}, up:{dmg:4, kx:{sangPer:1}}, upText:'14 damage, +3 per Bleed'},
+  bb_bloodtide:  {name:'Blood Tide', rarity:'rare', cost:2, type:'buff', buff:{key:'bTide', n:1}, buffText:'At the start of your turn, apply Bleed equal to your Bleed to ALL enemies.', up:{cost:-1}, upText:'Costs 1'},
+}, 'barbarian');
+{ const M = {wc_rally:'wc_rally', bb_openveins:'rd_veins', bb_sanguine:'rd_sanguine', bb_bloodtide:'rd_tide'};
+  for(const k in M){ CARD_ART[k] = WC_ART2[M[k]]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${WC_ART2[M[k]]}</svg>`; } }
+for(const k of ['bloodrush', 'execaxe', 'bunstoppable']) if(CARDS[k]) Object.assign(CARDS[k], {noPool:true, token:true});   // ersetzt, nur noch in alten Decks
+{ const b = SPECS.knight.find(x => x.id === 'barbarian'); if(b && b.starter){ const i = b.starter.indexOf('bloodrush'); if(i >= 0) b.starter[i] = 'bloodletting'; } }
+FOIL_FIELDS.kx.push('wcDraw', 'wcDraw50', 'sangPer');
+GMV_BUFF_NO.push('bTide', 'wcRhythm'); try { GM4_BUFF_NO.add('bTide'); GM4_BUFF_NO.add('wcRhythm'); GMV_C = null; } catch(e){}   /* Stufen-artige Powers: Opener/Gamble/Bolster runden 1 nicht auf 2 hoch */
+GMV_NAMES.draw.push('wcDraw', 'wcDraw50'); GMV_NAMES.dmg.push('sangPer'); GMV_PER.add('sangPer');
+SVG.bTideIcon = `<svg width="22" height="22" viewBox="0 0 40 40"><circle cx="28" cy="11" r="6" fill="#e04a4a" stroke="#0a0614" stroke-width="2"/><path d="M3 30 Q9 18 17 22 Q12 24 14 28 Q18 17 27 20 Q34 23 38 19 L38 36 L3 36Z" fill="#a8101e" stroke="#0a0614" stroke-width="2" stroke-linejoin="round"/><path d="M6 29 Q10 23 15 24" fill="none" stroke="#ff7a7a" stroke-width="1.4"/></svg>`;
+Object.assign(STATUS, {bTide:{icon:'bTideIcon', tip:(n, u) => `Blood Tide (buff): at the start of your turn, apply Bleed equal to your Bleed${n > 1 ? ` ×${n}` : ''}${u && u.bTidePct ? ` (+${u.bTidePct}%)` : ''} to ALL enemies.`}});
+Object.assign(STATUS_LABEL, {bTide:'Blood Tide'});
+GLOSS_STATUS.push(['bTideIcon', 'Blood Tide (Buff)', 'Until the end of the fight: at the start of your turn, apply Bleed equal to your Bleed to ALL enemies.']);
+/* Malice/Equilibrium auf Open Veins und Blood Tide: verschobenes bzw. uebertragenes Bleed +% (aufgerundet) */
+const wcMalPct = c => ((c && c.gems) || []).reduce((a, g) => a + (g && !g.rune && GM4_TIERS[g.type] && g.type !== 'bolstergem' ? Math.min(100, (GM4_TIERS[g.type][g.tier] || 0) * (g.fleeting ? 2 : 1)) : 0), 0);
+{ const _cs = canSocket; canSocket = function(c, g){ const r = _cs.apply(this, arguments);
+    try { if(r && c && g && !g.rune && ['malicegem', 'resonancegem'].includes(g.type) && ['bb_openveins', 'bb_bloodtide'].includes(c.key) && /buffs or debuffs only|debuffs only/.test(r)) return ''; } catch(e){} return r; }; }
+/* Rally, Open Veins, Sanguine Cleave, Blood Tide */
+{ const _kp = krPre; krPre = function(h, c, s, d, target){ const K = _kp.apply(this, arguments);
+    try { const x = s.kx || {}; if(K){ K.wcT = target && !target.hero ? target : null;
+      if(K.atk && x.sangPer){ const t = K.wcT || alive()[0]; K.dmg += x.sangPer * ((h.status.bleed || 0) + (t ? t.status.bleed || 0 : 0)); } } } catch(e){} return K; }; }
+{ const _kpo = krPost; krPost = async function(h, c, s, d, K){
+    const x = s.kx || {};
+    await _kpo.apply(this, arguments);
+    if(h.dead) return;
+    const pa = S.actor; S.actor = h;
+    try {
+      if(x.wcDraw){ const n = krLo(h, 50) && x.wcDraw50 ? x.wcDraw50 : x.wcDraw; for(const u of living()) drawCards(u, n); }
+      if(x.veins){ const t = (K && K.wcT && !K.wcT.dead) ? K.wcT : alive()[0], n = h.status.bleed || 0;
+        if(t){ const pct = wcMalPct(c), m = pct ? Math.ceil(n * (1 + pct / 100) - 1e-9) : n, extra = 0;   /* Bleed-Edelstein laeuft ueber die Gem-Ladung des Ziels */
+          if(n){ delete h.status.bleed; if(!PREVIEW) updateUnit(h); }
+          if(m + extra > 0) applyStatus(t, 'bleed', m + extra);
+          if(n >= x.veinsE){ h.manaTurn = (h.manaTurn || 0) + 1; h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 1); if(!PREVIEW) floatText(h, '+1 Energy', 'blk'); }
+          if(!n && !extra && !PREVIEW) floatText(h, 'No Bleed', 'status-f'); } }
+      if(s.buff && s.buff.key === 'bTide'){ const pct = wcMalPct(c); if(pct) h.bTidePct = (h.bTidePct || 0) + pct; }
+    } finally { S.actor = pa; }
+  }; }
+{ const _ts = krTurnStart; krTurnStart = function(h){ const r = _ts.apply(this, arguments);
+    try { if(!h.dead && h.status.bTide && (h.status.bleed || 0) > 0 && inCombat() && alive().length){ const pa = S.actor; S.actor = h;
+        const n = Math.ceil(h.status.bleed * h.status.bTide * (1 + (h.bTidePct || 0) / 100) - 1e-9);
+        for(const e of alive()) applyStatus(e, 'bleed', n); if(!PREVIEW) floatText(h, 'Blood Tide', 'crit-f'); S.actor = pa; } } catch(e){ console.error(e); }
+    return r; }; }
+{ const _fs = krFightStart; krFightStart = function(h){ const r = _fs.apply(this, arguments); h.bTidePct = 0; return r; }; }
+{ const _kd = krDescPost; krDescPost = function(c, s, d, L){
+    const r = _kd.apply(this, arguments);
+    try { const x = s.kx || {}, b = k => (d.kx || {})[k] || 0, v = k => `<b${(x[k] || 0) > b(k) ? ' class="up"' : ''}>${x[k]}</b>`, live = CND_CTX && CND_CTX.live && CND_CTX.h;
+      if(x.wcDraw){ L.push(`ALL heroes draw ${v('wcDraw')} card${x.wcDraw > 1 ? 's' : ''}.`); if(x.wcDraw50) L.push(cnd(krCnd(50), `Below 50% HP: ${v('wcDraw50')} cards instead.`)); }
+      if(x.veins){ const pct = wcMalPct(c); L.push(`Move all your Bleed${pct ? ` <b class="up">+${pct}%</b>` : ''} to the target enemy.`); L.push(cnd(!!(live && (live.status.bleed || 0) >= x.veinsE), `If you moved <b${x.veinsE < b('veinsE') ? ' class="up"' : ''}>${x.veinsE}</b> or more: gain <b>1</b> Energy.`)); }
+      if(x.sangPer) L.push(`+${v('sangPer')} damage for each Bleed on you and on the target.`);
+      if(s.buff && s.buff.key === 'bTide'){ const pct = wcMalPct(c); if(pct) L.push(`The Bleed it applies <b class="up">+${pct}%</b>.`); }
+    } catch(e){}
+    return r; }; }
+{ const _kk = krKeywords; krKeywords = function(c, s, d, add){ const r = _kk.apply(this, arguments);
+    try { const x = s.kx || {}; if(x.veins || x.sangPer || (s.buff && s.buff.key === 'bTide')) add('Bleed'); if(x.wcDraw50) add('Bloodied'); } catch(e){} return r; }; }
