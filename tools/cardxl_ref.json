@@ -1864,7 +1864,7 @@
    "name": "Unpaid Tab",
    "forspec": "Street Fighter at Night",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "temp": "Apply 6 Deserves a Beating.\nGain 3 Payback.\nVanish",
    "v": {
     "N": {
@@ -1910,7 +1910,7 @@
    "name": "On the House",
    "forspec": "Street Fighter at Night",
    "type": "Block",
-   "target": "No target",
+   "target": "Single enemy",
    "temp": "Gain 9 Block.\nApply 1 Bribed.\nVanish",
    "v": {
     "N": {
@@ -2416,7 +2416,7 @@
    "name": "Fevered Tithe",
    "forspec": "Plaguedoctor",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "temp": "Apply 12 Virulence.\nIf the target was already Infected: its Infection breaks out 1 turn sooner.\nVanish",
    "v": {
     "N": {
@@ -2508,7 +2508,7 @@
    "name": "Perfect Aim",
    "forspec": "Deadeye",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "temp": "Apply 15 Mark.\nYour next 2 Crit cards this turn Crit.\nVanish",
    "v": {
     "N": {
@@ -3890,7 +3890,7 @@
    "name": "Chokehold",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -4385,7 +4385,7 @@
    "name": "Chokeslam",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -5375,7 +5375,7 @@
    "name": "Stare Down",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -6590,7 +6590,7 @@
    "name": "Round One K.O.",
    "rarity": "Legendary",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 5,
@@ -6860,7 +6860,7 @@
    "name": "I Thrive in Sadness",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 3,
@@ -7355,7 +7355,7 @@
    "name": "Toxic Drink",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 4,
@@ -7940,7 +7940,7 @@
    "name": "Distill the Venom",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -8615,7 +8615,7 @@
    "name": "Grease the Palm",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 0,
@@ -8705,7 +8705,7 @@
    "name": "Pocket Sand",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -8930,7 +8930,7 @@
    "name": "Call Them Out",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -9290,7 +9290,7 @@
    "name": "You Are Paying My Provision",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -9380,7 +9380,7 @@
    "name": "Black Ledger",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -9830,7 +9830,7 @@
    "name": "Everyone Has a Price",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -15545,7 +15545,7 @@
    "name": "Throw the Gauntlet",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -16670,7 +16670,7 @@
    "name": "Single Combat",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -17480,7 +17480,7 @@
    "name": "Sudden Death",
    "rarity": "Legendary",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 3,
@@ -17930,7 +17930,7 @@
    "name": "Dirty Trick",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 0,
@@ -18560,7 +18560,7 @@
    "name": "Tripwire",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -19010,7 +19010,7 @@
    "name": "Smokescreen Escape",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -19055,7 +19055,7 @@
    "name": "Snare Purse",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -19100,7 +19100,7 @@
    "name": "Sticky Fingers",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -19505,7 +19505,7 @@
    "name": "Spring Blade",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -19730,7 +19730,7 @@
    "name": "Decoy Chest",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -19910,7 +19910,7 @@
    "name": "Grand Theft",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -23195,7 +23195,7 @@
    "name": "Incubate",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -23330,7 +23330,7 @@
    "name": "Spreading Infection",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -23780,7 +23780,7 @@
    "name": "Fever Spike",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -23915,7 +23915,7 @@
    "name": "Plague Rat",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -24005,7 +24005,7 @@
    "name": "Tainted Edge",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -24050,7 +24050,7 @@
    "name": "Toxic Amplifier",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -24095,7 +24095,7 @@
    "name": "Venom Carapace",
    "rarity": "Uncommon",
    "type": "Block",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -24140,7 +24140,7 @@
    "name": "Venom Sacrifice",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -24275,7 +24275,7 @@
    "name": "Fever Break",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -24320,7 +24320,7 @@
    "name": "Grave Gas",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -24410,7 +24410,7 @@
    "name": "Patient Zero",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -24500,7 +24500,7 @@
    "name": "Plague Pit",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -24545,7 +24545,7 @@
    "name": "Poison Extraction",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -24635,7 +24635,7 @@
    "name": "Septic Bloom",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -24680,7 +24680,7 @@
    "name": "Toxic Burst",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -25445,7 +25445,7 @@
    "name": "Pandemic",
    "rarity": "Legendary",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 4,
@@ -25580,7 +25580,7 @@
    "name": "Plaguelord's Touch",
    "rarity": "Legendary",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -26030,7 +26030,7 @@
    "name": "Bell Wire",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -26435,7 +26435,7 @@
    "name": "Spotter's Glass",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 0,
@@ -26750,7 +26750,7 @@
    "name": "Paint Target",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -26975,7 +26975,7 @@
    "name": "Spring Snare",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -27605,7 +27605,7 @@
    "name": "Bear Trap",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -27875,7 +27875,7 @@
    "name": "Marked Pack",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -29270,7 +29270,7 @@
    "name": "Grounding Spike",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -30980,7 +30980,7 @@
    "name": "Stormcaller's Brand",
    "rarity": "Legendary",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -31520,7 +31520,7 @@
    "name": "Trace the Lines",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -32150,7 +32150,7 @@
    "name": "Displace",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -34220,7 +34220,7 @@
    "name": "Kindle",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -34400,7 +34400,7 @@
    "name": "Crystal Prison",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -34535,7 +34535,7 @@
    "name": "Infernal Mark",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -35210,7 +35210,7 @@
    "name": "Elemental Fusion",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -36200,7 +36200,7 @@
    "name": "Ill Omen",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -36335,7 +36335,7 @@
    "name": "Silk Snare",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -37370,7 +37370,7 @@
    "name": "Neurotoxin",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -38270,7 +38270,7 @@
    "name": "Venom Bloom",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -41375,7 +41375,7 @@
    "name": "Taut Line",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -47724,39 +47724,39 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Costs 10 Sanity. Deal 10 damage twice. +1 Corruption\n10: −2 damage, 25: −2 damage, 50: −2 damage, 100: −1 hit",
+     "text": "Costs 8 Sanity. Deal 10 damage twice. +1 Corruption\n10: −2 damage, 25: −2 damage, 50: −2 damage, 100: −1 hit",
      "dmg": 10,
      "hits": 2,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "U": {
      "cost": 1,
-     "text": "Costs 10 Sanity. Deal 13 damage twice. +1 Corruption\n10: −2 damage, 25: −2 damage, 50: −2 damage, 100: −1 hit",
+     "text": "Costs 8 Sanity. Deal 13 damage twice. +1 Corruption\n10: −2 damage, 25: −2 damage, 50: −2 damage, 100: −1 hit",
      "dmg": 13,
      "hits": 2,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "F": {
      "cost": 1,
-     "text": "Costs 10 Sanity. Deal 15 damage twice. +1 Corruption\n10: −2 damage, 25: −2 damage, 50: −2 damage, 100: −1 hit",
+     "text": "Costs 8 Sanity. Deal 15 damage twice. +1 Corruption\n10: −2 damage, 25: −2 damage, 50: −2 damage, 100: −1 hit",
      "dmg": 15,
      "hits": 2,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "FU": {
      "cost": 1,
-     "text": "Costs 10 Sanity. Deal 20 damage twice. +1 Corruption\n10: −2 damage, 25: −2 damage, 50: −2 damage, 100: −1 hit",
+     "text": "Costs 8 Sanity. Deal 20 damage twice. +1 Corruption\n10: −2 damage, 25: −2 damage, 50: −2 damage, 100: −1 hit",
      "dmg": 20,
      "hits": 2,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     }
    }
   },
@@ -47994,39 +47994,39 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Front Attack. Costs 5 Sanity. Deal 8 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: −1 cost",
+     "text": "Front Attack. Costs 4 Sanity. Deal 8 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: −1 cost",
      "dmg": 8,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5"
+     "status": "Corruption 1, Sanity cost 4"
     },
     "U": {
      "cost": 2,
-     "text": "Front Attack. Costs 5 Sanity. Deal 10 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: −1 cost",
+     "text": "Front Attack. Costs 4 Sanity. Deal 10 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: −1 cost",
      "dmg": 10,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5"
+     "status": "Corruption 1, Sanity cost 4"
     },
     "F": {
      "cost": 2,
-     "text": "Front Attack. Costs 5 Sanity. Deal 12 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: −1 cost",
+     "text": "Front Attack. Costs 4 Sanity. Deal 12 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: −1 cost",
      "dmg": 12,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5"
+     "status": "Corruption 1, Sanity cost 4"
     },
     "FU": {
      "cost": 2,
-     "text": "Front Attack. Costs 5 Sanity. Deal 15 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: −1 cost",
+     "text": "Front Attack. Costs 4 Sanity. Deal 15 damage. +1 Corruption\n10: +1 damage, 25: +1 hit, 50: +1 damage, 100: −1 cost",
      "dmg": 15,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5"
+     "status": "Corruption 1, Sanity cost 4"
     }
    }
   },
@@ -48035,43 +48035,43 @@
    "name": "Whisper of Madness",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
-     "text": "Costs 5 Sanity. Apply 1 Weak. Draw 1 card. +1 Corruption\n100: +1 Vulnerable",
+     "text": "Costs 4 Sanity. Apply 1 Weak. Draw 1 card. +1 Corruption\n100: +1 Vulnerable",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Weak 1, Draw 1, Corruption 1, Sanity cost 5"
+     "status": "Weak 1, Draw 1, Corruption 1, Sanity cost 4"
     },
     "U": {
      "cost": 1,
-     "text": "Costs 5 Sanity. Apply 1 Weak. Draw 2 cards. +1 Corruption\n100: +1 Vulnerable",
+     "text": "Costs 4 Sanity. Apply 1 Weak. Draw 2 cards. +1 Corruption\n100: +1 Vulnerable",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Weak 1, Draw 2, Corruption 1, Sanity cost 5"
+     "status": "Weak 1, Draw 2, Corruption 1, Sanity cost 4"
     },
     "F": {
      "cost": 1,
-     "text": "Costs 5 Sanity. Apply 2 Weak. Draw 2 cards. +1 Corruption\n100: +1 Vulnerable",
+     "text": "Costs 4 Sanity. Apply 2 Weak. Draw 2 cards. +1 Corruption\n100: +1 Vulnerable",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Weak 2, Draw 2, Corruption 1, Sanity cost 5"
+     "status": "Weak 2, Draw 2, Corruption 1, Sanity cost 4"
     },
     "FU": {
      "cost": 1,
-     "text": "Costs 5 Sanity. Apply 2 Weak. Draw 3 cards. +1 Corruption\n100: +1 Vulnerable",
+     "text": "Costs 4 Sanity. Apply 2 Weak. Draw 3 cards. +1 Corruption\n100: +1 Vulnerable",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Weak 2, Draw 3, Corruption 1, Sanity cost 5"
+     "status": "Weak 2, Draw 3, Corruption 1, Sanity cost 4"
     }
    }
   },
@@ -48084,39 +48084,39 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Costs 5 Sanity. ALL heroes gain 5 Block. +1 Corruption\n10: +2 Block, 25: +3 Block, 50: Block twice, +5 Sanity cost, 100: Area Attack",
+     "text": "Costs 4 Sanity. ALL heroes gain 5 Block. +1 Corruption\n10: +2 Block, 25: +3 Block, 50: Block twice, +4 Sanity cost, 100: Area Attack",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5, Block (all) 5"
+     "status": "Corruption 1, Sanity cost 4, Block (all) 5"
     },
     "U": {
      "cost": 2,
-     "text": "Costs 5 Sanity. ALL heroes gain 6 Block. +1 Corruption\n10: +2 Block, 25: +3 Block, 50: Block twice, +5 Sanity cost, 100: Area Attack",
+     "text": "Costs 4 Sanity. ALL heroes gain 6 Block. +1 Corruption\n10: +2 Block, 25: +3 Block, 50: Block twice, +4 Sanity cost, 100: Area Attack",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5, Block (all) 6"
+     "status": "Corruption 1, Sanity cost 4, Block (all) 6"
     },
     "F": {
      "cost": 2,
-     "text": "Costs 5 Sanity. ALL heroes gain 8 Block. +1 Corruption\n10: +2 Block, 25: +3 Block, 50: Block twice, +5 Sanity cost, 100: Area Attack",
+     "text": "Costs 4 Sanity. ALL heroes gain 8 Block. +1 Corruption\n10: +2 Block, 25: +3 Block, 50: Block twice, +4 Sanity cost, 100: Area Attack",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5, Block (all) 8"
+     "status": "Corruption 1, Sanity cost 4, Block (all) 8"
     },
     "FU": {
      "cost": 2,
-     "text": "Costs 5 Sanity. ALL heroes gain 9 Block. +1 Corruption\n10: +2 Block, 25: +3 Block, 50: Block twice, +5 Sanity cost, 100: Area Attack",
+     "text": "Costs 4 Sanity. ALL heroes gain 9 Block. +1 Corruption\n10: +2 Block, 25: +3 Block, 50: Block twice, +4 Sanity cost, 100: Area Attack",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5, Block (all) 9"
+     "status": "Corruption 1, Sanity cost 4, Block (all) 9"
     }
    }
   },
@@ -48399,39 +48399,39 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Area Attack. Costs 10 Sanity. Deal 6 damage 3 times. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −1 hit",
+     "text": "Area Attack. Costs 8 Sanity. Deal 6 damage 3 times. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −1 hit",
      "dmg": 6,
      "hits": 3,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "U": {
      "cost": 2,
-     "text": "Area Attack. Costs 10 Sanity. Deal 8 damage 3 times. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −1 hit",
+     "text": "Area Attack. Costs 8 Sanity. Deal 8 damage 3 times. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −1 hit",
      "dmg": 8,
      "hits": 3,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "F": {
      "cost": 2,
-     "text": "Area Attack. Costs 10 Sanity. Deal 9 damage 3 times. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −1 hit",
+     "text": "Area Attack. Costs 8 Sanity. Deal 9 damage 3 times. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −1 hit",
      "dmg": 9,
      "hits": 3,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "FU": {
      "cost": 2,
-     "text": "Area Attack. Costs 10 Sanity. Deal 12 damage 3 times. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −1 hit",
+     "text": "Area Attack. Costs 8 Sanity. Deal 12 damage 3 times. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −1 hit",
      "dmg": 12,
      "hits": 3,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     }
    }
   },
@@ -48440,43 +48440,43 @@
    "name": "Thousand Eyes",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
-     "text": "Costs 7 Sanity. Apply 1 Weak. Apply 1 Vulnerable. +2 Corruption\n50: also hits the neighbors, 100: hits ALL enemies",
+     "text": "Costs 6 Sanity. Apply 1 Weak. Apply 1 Vulnerable. +2 Corruption\n50: also hits the neighbors, 100: hits ALL enemies",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Weak 1, Vulnerable 1, Corruption 2, Sanity cost 7"
+     "status": "Weak 1, Vulnerable 1, Corruption 2, Sanity cost 6"
     },
     "U": {
      "cost": 2,
-     "text": "Costs 5 Sanity. Apply 1 Weak. Apply 1 Vulnerable. +2 Corruption\n50: also hits the neighbors, 100: hits ALL enemies",
+     "text": "Costs 4 Sanity. Apply 1 Weak. Apply 1 Vulnerable. +2 Corruption\n50: also hits the neighbors, 100: hits ALL enemies",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Weak 1, Vulnerable 1, Corruption 2, Sanity cost 5"
+     "status": "Weak 1, Vulnerable 1, Corruption 2, Sanity cost 4"
     },
     "F": {
      "cost": 2,
-     "text": "Costs 7 Sanity. Apply 2 Weak. Apply 2 Vulnerable. +2 Corruption\n50: also hits the neighbors, 100: hits ALL enemies",
+     "text": "Costs 6 Sanity. Apply 2 Weak. Apply 2 Vulnerable. +2 Corruption\n50: also hits the neighbors, 100: hits ALL enemies",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Weak 2, Vulnerable 2, Corruption 2, Sanity cost 7"
+     "status": "Weak 2, Vulnerable 2, Corruption 2, Sanity cost 6"
     },
     "FU": {
      "cost": 2,
-     "text": "Costs 5 Sanity. Apply 2 Weak. Apply 2 Vulnerable. +2 Corruption\n50: also hits the neighbors, 100: hits ALL enemies",
+     "text": "Costs 4 Sanity. Apply 2 Weak. Apply 2 Vulnerable. +2 Corruption\n50: also hits the neighbors, 100: hits ALL enemies",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Weak 2, Vulnerable 2, Corruption 2, Sanity cost 5"
+     "status": "Weak 2, Vulnerable 2, Corruption 2, Sanity cost 4"
     }
    }
   },
@@ -48485,7 +48485,7 @@
    "name": "Void Gaze",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -48534,39 +48534,39 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Costs 5 Sanity. Until the end of the fight: Whenever your Sanity hits 0, gain 5 Block.\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +2, Block\nVanish",
+     "text": "Costs 4 Sanity. Until the end of the fight: Whenever your Sanity hits 0, gain 5 Block.\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +2, Block\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Sanity cost 5"
+     "status": "Sanity cost 4"
     },
     "U": {
      "cost": 2,
-     "text": "Initiate. Costs 5 Sanity. Until the end of the fight: Whenever your Sanity hits 0, gain 5 Block.\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +2, Block\nVanish",
+     "text": "Initiate. Costs 4 Sanity. Until the end of the fight: Whenever your Sanity hits 0, gain 5 Block.\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +2, Block\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Sanity cost 5"
+     "status": "Sanity cost 4"
     },
     "F": {
      "cost": 2,
-     "text": "Costs 5 Sanity. Until the end of the fight: Whenever your Sanity hits 0, gain 8 Block.\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +2, Block\nVanish",
+     "text": "Costs 4 Sanity. Until the end of the fight: Whenever your Sanity hits 0, gain 8 Block.\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +2, Block\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Sanity cost 5"
+     "status": "Sanity cost 4"
     },
     "FU": {
      "cost": 2,
-     "text": "Initiate. Costs 5 Sanity. Until the end of the fight: Whenever your Sanity hits 0, gain 8 Block.\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +2, Block\nVanish",
+     "text": "Initiate. Costs 4 Sanity. Until the end of the fight: Whenever your Sanity hits 0, gain 8 Block.\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +2, Block\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Sanity cost 5"
+     "status": "Sanity cost 4"
     }
    }
   },
@@ -48624,39 +48624,39 @@
    "v": {
     "N": {
      "cost": 0,
-     "text": "Area Attack. Costs 10 Sanity. Deal 5 damage. +1 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +2, /, +2, /, +2, /, +4, damage",
+     "text": "Area Attack. Costs 8 Sanity. Deal 5 damage. +1 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +2, /, +2, /, +2, /, +4, damage",
      "dmg": 5,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "U": {
      "cost": 0,
-     "text": "Area Attack. Costs 10 Sanity. Deal 10 damage. +1 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +2, /, +2, /, +2, /, +4, damage",
+     "text": "Area Attack. Costs 8 Sanity. Deal 10 damage. +1 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +2, /, +2, /, +2, /, +4, damage",
      "dmg": 10,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "F": {
      "cost": 0,
-     "text": "Area Attack. Costs 10 Sanity. Deal 8 damage. +1 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +2, /, +2, /, +2, /, +4, damage",
+     "text": "Area Attack. Costs 8 Sanity. Deal 8 damage. +1 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +2, /, +2, /, +2, /, +4, damage",
      "dmg": 8,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "FU": {
      "cost": 0,
-     "text": "Area Attack. Costs 10 Sanity. Deal 15 damage. +1 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +2, /, +2, /, +2, /, +4, damage",
+     "text": "Area Attack. Costs 8 Sanity. Deal 15 damage. +1 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +2, /, +2, /, +2, /, +4, damage",
      "dmg": 15,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     }
    }
   },
@@ -48669,39 +48669,39 @@
    "v": {
     "N": {
      "cost": 0,
-     "text": "Costs 5 Sanity. Lose 5 HP. Draw 2 cards. −5 Corruption\n50: lose 5 more HP, −5 more Corruption",
+     "text": "Costs 4 Sanity. Lose 5 HP. Draw 2 cards. −5 Corruption\n50: lose 5 more HP, −5 more Corruption",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Draw 2, Corruption -5, Sanity cost 5, Self damage 5"
+     "status": "Draw 2, Corruption -5, Sanity cost 4, Self damage 5"
     },
     "U": {
      "cost": 0,
-     "text": "Costs 5 Sanity. Lose 5 HP. Draw 2 cards. −7 Corruption\n50: lose 5 more HP, −5 more Corruption",
+     "text": "Costs 4 Sanity. Lose 5 HP. Draw 2 cards. −7 Corruption\n50: lose 5 more HP, −5 more Corruption",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Draw 2, Corruption -7, Sanity cost 5, Self damage 5"
+     "status": "Draw 2, Corruption -7, Sanity cost 4, Self damage 5"
     },
     "F": {
      "cost": 0,
-     "text": "Costs 5 Sanity. Lose 5 HP. Draw 3 cards. −5 Corruption\n50: lose 5 more HP, −5 more Corruption",
+     "text": "Costs 4 Sanity. Lose 5 HP. Draw 3 cards. −5 Corruption\n50: lose 5 more HP, −5 more Corruption",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Draw 3, Corruption -5, Sanity cost 5, Self damage 5"
+     "status": "Draw 3, Corruption -5, Sanity cost 4, Self damage 5"
     },
     "FU": {
      "cost": 0,
-     "text": "Costs 5 Sanity. Lose 5 HP. Draw 3 cards. −7 Corruption\n50: lose 5 more HP, −5 more Corruption",
+     "text": "Costs 4 Sanity. Lose 5 HP. Draw 3 cards. −7 Corruption\n50: lose 5 more HP, −5 more Corruption",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Draw 3, Corruption -7, Sanity cost 5, Self damage 5"
+     "status": "Draw 3, Corruption -7, Sanity cost 4, Self damage 5"
     }
    }
   },
@@ -48759,39 +48759,39 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Costs 5 Sanity. +1 Corruption Gain 2 Energy.\n50: +1 card, 100: +1 card",
+     "text": "Costs 4 Sanity. +1 Corruption Gain 2 Energy.\n50: +1 card, 100: +1 card",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Energy 2, Corruption 1, Sanity cost 5"
+     "status": "Energy 2, Corruption 1, Sanity cost 4"
     },
     "U": {
      "cost": 0,
-     "text": "Costs 5 Sanity. +1 Corruption Gain 2 Energy.\n50: +1 card, 100: +1 card",
+     "text": "Costs 4 Sanity. +1 Corruption Gain 2 Energy.\n50: +1 card, 100: +1 card",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Energy 2, Corruption 1, Sanity cost 5"
+     "status": "Energy 2, Corruption 1, Sanity cost 4"
     },
     "F": {
      "cost": 1,
-     "text": "Costs 5 Sanity. +1 Corruption Gain 3 Energy.\n50: +1 card, 100: +1 card",
+     "text": "Costs 4 Sanity. +1 Corruption Gain 3 Energy.\n50: +1 card, 100: +1 card",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Energy 3, Corruption 1, Sanity cost 5"
+     "status": "Energy 3, Corruption 1, Sanity cost 4"
     },
     "FU": {
      "cost": 0,
-     "text": "Costs 5 Sanity. +1 Corruption Gain 3 Energy.\n50: +1 card, 100: +1 card",
+     "text": "Costs 4 Sanity. +1 Corruption Gain 3 Energy.\n50: +1 card, 100: +1 card",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Energy 3, Corruption 1, Sanity cost 5"
+     "status": "Energy 3, Corruption 1, Sanity cost 4"
     }
    }
   },
@@ -48939,39 +48939,39 @@
    "v": {
     "N": {
      "cost": 0,
-     "text": "Front Attack. Costs 10 Sanity. Deal 15 damage. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −3 damage",
+     "text": "Front Attack. Costs 8 Sanity. Deal 15 damage. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −3 damage",
      "dmg": 15,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "U": {
      "cost": 0,
-     "text": "Front Attack. Costs 10 Sanity. Deal 20 damage. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −3 damage",
+     "text": "Front Attack. Costs 8 Sanity. Deal 20 damage. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −3 damage",
      "dmg": 20,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "F": {
      "cost": 0,
-     "text": "Front Attack. Costs 10 Sanity. Deal 23 damage. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −3 damage",
+     "text": "Front Attack. Costs 8 Sanity. Deal 23 damage. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −3 damage",
      "dmg": 23,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     },
     "FU": {
      "cost": 0,
-     "text": "Front Attack. Costs 10 Sanity. Deal 30 damage. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −3 damage",
+     "text": "Front Attack. Costs 8 Sanity. Deal 30 damage. +1 Corruption\n10: −1 damage, 25: −1 damage, 50: −1 damage, 100: −3 damage",
      "dmg": 30,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 10"
+     "status": "Corruption 1, Sanity cost 8"
     }
    }
   },
@@ -49119,39 +49119,39 @@
    "v": {
     "N": {
      "cost": 1,
-     "text": "Costs 5 Sanity. Deal 25 damage. +1 Corruption\nIf it kills: +1 Energy, +5 Sanity.\n10: +2 damage, 25: +2 damage, 50: +2 damage, 100: returns to your hand if it kills",
+     "text": "Costs 4 Sanity. Deal 25 damage. +1 Corruption\nIf it kills: +1 Energy, +5 Sanity.\n10: +2 damage, 25: +2 damage, 50: +2 damage, 100: returns to your hand if it kills",
      "dmg": 25,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5"
+     "status": "Corruption 1, Sanity cost 4"
     },
     "U": {
      "cost": 1,
-     "text": "Costs 5 Sanity. Deal 31 damage. +1 Corruption\nIf it kills: +1 Energy, +5 Sanity.\n10: +2 damage, 25: +2 damage, 50: +2 damage, 100: returns to your hand if it kills",
+     "text": "Costs 4 Sanity. Deal 31 damage. +1 Corruption\nIf it kills: +1 Energy, +5 Sanity.\n10: +2 damage, 25: +2 damage, 50: +2 damage, 100: returns to your hand if it kills",
      "dmg": 31,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5"
+     "status": "Corruption 1, Sanity cost 4"
     },
     "F": {
      "cost": 1,
-     "text": "Costs 5 Sanity. Deal 38 damage. +1 Corruption\nIf it kills: +1 Energy, +5 Sanity.\n10: +2 damage, 25: +2 damage, 50: +2 damage, 100: returns to your hand if it kills",
+     "text": "Costs 4 Sanity. Deal 38 damage. +1 Corruption\nIf it kills: +1 Energy, +5 Sanity.\n10: +2 damage, 25: +2 damage, 50: +2 damage, 100: returns to your hand if it kills",
      "dmg": 38,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5"
+     "status": "Corruption 1, Sanity cost 4"
     },
     "FU": {
      "cost": 1,
-     "text": "Costs 5 Sanity. Deal 47 damage. +1 Corruption\nIf it kills: +1 Energy, +5 Sanity.\n10: +2 damage, 25: +2 damage, 50: +2 damage, 100: returns to your hand if it kills",
+     "text": "Costs 4 Sanity. Deal 47 damage. +1 Corruption\nIf it kills: +1 Energy, +5 Sanity.\n10: +2 damage, 25: +2 damage, 50: +2 damage, 100: returns to your hand if it kills",
      "dmg": 47,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 1, Sanity cost 5"
+     "status": "Corruption 1, Sanity cost 4"
     }
    }
   },
@@ -49344,39 +49344,39 @@
    "v": {
     "N": {
      "cost": 2,
-     "text": "Costs 5 Sanity.\nGain 2 Energy.\nDraw 2 cards.",
+     "text": "Costs 4 Sanity.\nGain 2 Energy.\nDraw 2 cards.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Draw 2, Energy 2, Sanity cost 5"
+     "status": "Draw 2, Energy 2, Sanity cost 4"
     },
     "U": {
      "cost": 2,
-     "text": "Costs 5 Sanity.\nGain 3 Energy.\nDraw 3 cards.",
+     "text": "Costs 4 Sanity.\nGain 3 Energy.\nDraw 3 cards.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Draw 3, Energy 3, Sanity cost 5"
+     "status": "Draw 3, Energy 3, Sanity cost 4"
     },
     "F": {
      "cost": 2,
-     "text": "Costs 5 Sanity.\nGain 3 Energy.\nDraw 3 cards.",
+     "text": "Costs 4 Sanity.\nGain 3 Energy.\nDraw 3 cards.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Draw 3, Energy 3, Sanity cost 5"
+     "status": "Draw 3, Energy 3, Sanity cost 4"
     },
     "FU": {
      "cost": 2,
-     "text": "Costs 5 Sanity.\nGain 5 Energy.\nDraw 5 cards.",
+     "text": "Costs 4 Sanity.\nGain 5 Energy.\nDraw 5 cards.",
      "dmg": "",
      "hits": "",
      "block": "",
      "heal": "",
-     "status": "Draw 5, Energy 5, Sanity cost 5"
+     "status": "Draw 5, Energy 5, Sanity cost 4"
     }
    }
   },
@@ -49389,39 +49389,39 @@
    "v": {
     "N": {
      "cost": 4,
-     "text": "Costs 10 Sanity. Deal 10 damage 3 times. Apply 1 Weak per hit. Draw 1 card. +1 Corruption\n100: +1 Vulnerable",
+     "text": "Costs 8 Sanity. Deal 10 damage 3 times. Apply 1 Weak per hit. Draw 1 card. +1 Corruption\n100: +1 Vulnerable",
      "dmg": 10,
      "hits": 3,
      "block": "",
      "heal": "",
-     "status": "Weak 1, Draw 1, Corruption 1, Sanity cost 10"
+     "status": "Weak 1, Draw 1, Corruption 1, Sanity cost 8"
     },
     "U": {
      "cost": 3,
-     "text": "Costs 10 Sanity. Deal 10 damage 3 times. Apply 1 Weak per hit. Draw 1 card. +1 Corruption\n100: +1 Vulnerable",
+     "text": "Costs 8 Sanity. Deal 10 damage 3 times. Apply 1 Weak per hit. Draw 1 card. +1 Corruption\n100: +1 Vulnerable",
      "dmg": 10,
      "hits": 3,
      "block": "",
      "heal": "",
-     "status": "Weak 1, Draw 1, Corruption 1, Sanity cost 10"
+     "status": "Weak 1, Draw 1, Corruption 1, Sanity cost 8"
     },
     "F": {
      "cost": 4,
-     "text": "Costs 10 Sanity. Deal 15 damage 3 times. Apply 2 Weak per hit. Draw 2 cards. +1 Corruption\n100: +1 Vulnerable",
+     "text": "Costs 8 Sanity. Deal 15 damage 3 times. Apply 2 Weak per hit. Draw 2 cards. +1 Corruption\n100: +1 Vulnerable",
      "dmg": 15,
      "hits": 3,
      "block": "",
      "heal": "",
-     "status": "Weak 2, Draw 2, Corruption 1, Sanity cost 10"
+     "status": "Weak 2, Draw 2, Corruption 1, Sanity cost 8"
     },
     "FU": {
      "cost": 3,
-     "text": "Costs 10 Sanity. Deal 15 damage 3 times. Apply 2 Weak per hit. Draw 2 cards. +1 Corruption\n100: +1 Vulnerable",
+     "text": "Costs 8 Sanity. Deal 15 damage 3 times. Apply 2 Weak per hit. Draw 2 cards. +1 Corruption\n100: +1 Vulnerable",
      "dmg": 15,
      "hits": 3,
      "block": "",
      "heal": "",
-     "status": "Weak 2, Draw 2, Corruption 1, Sanity cost 10"
+     "status": "Weak 2, Draw 2, Corruption 1, Sanity cost 8"
     }
    }
   },
@@ -49434,39 +49434,39 @@
    "v": {
     "N": {
      "cost": 5,
-     "text": "Delayed. Area Attack. Costs 10 Sanity. Deal 15 damage. +5 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +1, hit",
+     "text": "Delayed. Area Attack. Costs 8 Sanity. Deal 15 damage. +5 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +1, hit",
      "dmg": 15,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 5, Sanity cost 10"
+     "status": "Corruption 5, Sanity cost 8"
     },
     "U": {
      "cost": 5,
-     "text": "Delayed. Area Attack. Costs 10 Sanity. Deal 20 damage. +5 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +1, hit",
+     "text": "Delayed. Area Attack. Costs 8 Sanity. Deal 20 damage. +5 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +1, hit",
      "dmg": 20,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 5, Sanity cost 10"
+     "status": "Corruption 5, Sanity cost 8"
     },
     "F": {
      "cost": 5,
-     "text": "Delayed. Area Attack. Costs 10 Sanity. Deal 23 damage. +5 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +1, hit",
+     "text": "Delayed. Area Attack. Costs 8 Sanity. Deal 23 damage. +5 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +1, hit",
      "dmg": 23,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 5, Sanity cost 10"
+     "status": "Corruption 5, Sanity cost 8"
     },
     "FU": {
      "cost": 5,
-     "text": "Delayed. Area Attack. Costs 10 Sanity. Deal 30 damage. +5 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +1, hit",
+     "text": "Delayed. Area Attack. Costs 8 Sanity. Deal 30 damage. +5 Corruption\nCorruption , 10, /, 25, /, 50, /, 100, : +1, /, +1, /, +1, /, +1, hit",
      "dmg": 30,
      "hits": 1,
      "block": "",
      "heal": "",
-     "status": "Corruption 5, Sanity cost 10"
+     "status": "Corruption 5, Sanity cost 8"
     }
    }
   },
@@ -49659,39 +49659,39 @@
    "v": {
     "N": {
      "cost": 4,
-     "text": "Delayed. Splash Attack. Costs 10 Sanity. Deal 60 damage twice. +5 Corruption\n10: −1 hit, 25: −5 damage, 50: −5 damage, 100: −10 damage",
+     "text": "Delayed. Splash Attack. Costs 8 Sanity. Deal 60 damage twice. +5 Corruption\n10: −1 hit, 25: −5 damage, 50: −5 damage, 100: −10 damage",
      "dmg": 60,
      "hits": 2,
      "block": "",
      "heal": "",
-     "status": "Corruption 5, Sanity cost 10"
+     "status": "Corruption 5, Sanity cost 8"
     },
     "U": {
      "cost": 4,
-     "text": "Delayed. Splash Attack. Costs 10 Sanity. Deal 75 damage twice. +5 Corruption\n10: −1 hit, 25: −5 damage, 50: −5 damage, 100: −10 damage",
+     "text": "Delayed. Splash Attack. Costs 8 Sanity. Deal 75 damage twice. +5 Corruption\n10: −1 hit, 25: −5 damage, 50: −5 damage, 100: −10 damage",
      "dmg": 75,
      "hits": 2,
      "block": "",
      "heal": "",
-     "status": "Corruption 5, Sanity cost 10"
+     "status": "Corruption 5, Sanity cost 8"
     },
     "F": {
      "cost": 4,
-     "text": "Delayed. Splash Attack. Costs 10 Sanity. Deal 90 damage twice. +5 Corruption\n10: −1 hit, 25: −5 damage, 50: −5 damage, 100: −10 damage",
+     "text": "Delayed. Splash Attack. Costs 8 Sanity. Deal 90 damage twice. +5 Corruption\n10: −1 hit, 25: −5 damage, 50: −5 damage, 100: −10 damage",
      "dmg": 90,
      "hits": 2,
      "block": "",
      "heal": "",
-     "status": "Corruption 5, Sanity cost 10"
+     "status": "Corruption 5, Sanity cost 8"
     },
     "FU": {
      "cost": 4,
-     "text": "Delayed. Splash Attack. Costs 10 Sanity. Deal 113 damage twice. +5 Corruption\n10: −1 hit, 25: −5 damage, 50: −5 damage, 100: −10 damage",
+     "text": "Delayed. Splash Attack. Costs 8 Sanity. Deal 113 damage twice. +5 Corruption\n10: −1 hit, 25: −5 damage, 50: −5 damage, 100: −10 damage",
      "dmg": 113,
      "hits": 2,
      "block": "",
      "heal": "",
-     "status": "Corruption 5, Sanity cost 10"
+     "status": "Corruption 5, Sanity cost 8"
     }
    }
   },
@@ -50015,7 +50015,7 @@
    "name": "Night Whisper",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -50465,7 +50465,7 @@
    "name": "Fade Out",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -50645,7 +50645,7 @@
    "name": "Premonition",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -50780,7 +50780,7 @@
    "name": "Deep Slumber",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -50825,7 +50825,7 @@
    "name": "Dream Snare",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -51230,7 +51230,7 @@
    "name": "Shared Slumber",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -51365,7 +51365,7 @@
    "name": "Between Two Worlds",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -51815,7 +51815,7 @@
    "name": "Sleep Paralysis",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 3,
@@ -55055,7 +55055,7 @@
    "name": "Counterpoint",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -55100,7 +55100,7 @@
    "name": "Listen",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 4,
@@ -55460,7 +55460,7 @@
    "name": "Octave",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 4,
@@ -56495,7 +56495,7 @@
    "name": "Name Drop",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -56720,7 +56720,7 @@
    "name": "Beef",
    "rarity": "Uncommon",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -56945,7 +56945,7 @@
    "name": "Call Out",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 1,
@@ -57035,7 +57035,7 @@
    "name": "Diss Track",
    "rarity": "Rare",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 2,
@@ -57260,7 +57260,7 @@
    "name": "Cancel Culture",
    "rarity": "Epic",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 3,
@@ -57620,7 +57620,7 @@
    "name": "Blow a Kiss",
    "rarity": "Common",
    "type": "Skill",
-   "target": "No target",
+   "target": "Single enemy",
    "v": {
     "N": {
      "cost": 0,
