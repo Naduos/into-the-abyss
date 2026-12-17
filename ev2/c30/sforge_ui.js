@@ -278,7 +278,7 @@ function sfvRender(air, foc, hov, soft){
   /* Lage: mittig ueber dem Helden, Unterkante 10 px ueber der hoechsten HUD-Kante aller Einheiten im selben Bereich (Nachbarn koennen hoeher liegen) */
   const HUDS = []; for(const u of Object.values(S.heroes).concat(S.enemies || [])){ if(!u || u.dead || !u.el) continue; u.el.querySelectorAll('*').forEach(x => { if(x.closest('.sprite') || x.closest('.uname')) return; const r = x.getBoundingClientRect(); if(r.width > 1 && r.height > 1) HUDS.push(r); }); }
   const topAt = (x0, x1) => { let t = 1e9; for(const r of HUDS) if(r.right > x0 && r.left < x1 && r.top < t) t = r.top; return t; };
-  const put = g => { const u = S.heroes[g.dataset.id], r = sfvR(u.el), t = sfvR(g); const x = Math.max(6, Math.min(innerWidth - t.width - 6, r.left + r.width / 2 - t.width / 2)); return {g, x, w:t.width, h:t.height, f:g.classList.contains('foc')}; };
+  const put = g => { const u = S.heroes[g.dataset.id], r = sfvR(u.el), t = {width:g.offsetWidth, height:g.offsetHeight}; /* Layout-Maße statt Rect: die Einblend-Animation (scale) verfälschte sonst die Höhe, die Karte sprang danach hoch */ const x = Math.max(6, Math.min(innerWidth - t.width - 6, r.left + r.width / 2 - t.width / 2)); return {g, x, w:t.width, h:t.height, f:g.classList.contains('foc')}; };
   L.querySelectorAll('.sfv.foc').forEach(g => { const cw = g.querySelector('.sfvtiles'); if(!cw) return;
     const fit = () => { const p = put(g); return topAt(p.x, p.x + p.w) - 10 - 6 - p.h >= 0; };
     const tiers = [[1, 300], [2, 300], [2, 262], [2, 232]];

@@ -1,6 +1,6 @@
 /* === Runebinder 16.12.: Hover-Vorschau "wohin geht der Imprint" ===
    Hover ueber eine Karte, die einen Imprint vergibt (Auto-Karten mit sel + give): Zielkarte(n) im Trockenlauf (dry: kein rng, kein Zustand), Pfeil vom Hover zur Zielkarte in der eigenen Hand bzw. zur Mini-Karte ueber dem Helden (auch fremde Haende).
-   Feste Wahl (Smart): durchgezogener Pfeil, Zielkarte zeigt das gestrichelte Siegel. Zufall: gestrichelte Pfeile, Kandidaten gestrichelt, Helden-Etikett "N possible". Rein lokal, nichts davon im Spielzustand. */
+   Feste Wahl (Smart): durchgezogener Pfeil, Zielkarte zeigt das gestrichelte Siegel. Zufall: keine Pfeile (Nutzerwunsch 17.12.), Kandidaten gestrichelt, Helden-Etikett "N possible". Rein lokal, nichts davon im Spielzustand. */
 { const st = document.createElement('style'); st.textContent = `
 .rbprev .rbsl.virt{display:block}
 .rbpv-ring{position:absolute;inset:-5px;border-radius:13px;border:3px solid var(--rc);box-shadow:0 0 14px var(--rc),inset 0 0 10px color-mix(in srgb,var(--rc) 70%,transparent);z-index:9;pointer-events:none}
@@ -56,10 +56,23 @@ function rbPvShow(cardEl){
     if(!T.rand){ const mc = document.createElement('div'); mc.className = 'mc rbprev'; const ce = makeCard(cs[0]); ce.querySelectorAll('.rbst,.rbrail').forEach(n => n.remove()); ce.insertAdjacentHTML('beforeend', rbSealHTML(rbPvMini(cs[0], T), {mini:true})); ce.style.position = 'relative'; mc.appendChild(ce); chip.appendChild(mc); }
     chip.insertAdjacentHTML('beforeend', `<div class="lb">${ic} ${T.rand ? cs.length + ' possible' : RBI[T.t].name + ' → ' + cardName(cs[0])}</div>`);
     L.appendChild(chip); nodes.push(chip); const cr = chip.getBoundingClientRect(), cw = cr.width / k, ch = cr.height / k;
-    const top = Math.max(4, rbL(L, [0, sr.y])[1] - ch - (T.rand ? 26 : 8)); chip.style.left = (cx - cw / 2) + 'px'; chip.style.top = top + 'px'; arrow([cx * k + L._x, (top + ch) * k + L._y + 4]); }
+    const top = Math.max(4, rbL(L, [0, sr.y])[1] - ch - (T.rand ? 26 : 8)); chip.style.left = (cx - cw / 2) + 'px'; chip.style.top = top + 'px'; if(!T.rand) arrow([cx * k + L._x, (top + ch) * k + L._y + 4]); }
 }
+/* 17.12.: Vorschau bleibt auch beim Ziehen der Karte (bis losgelassen) */
+const rbPvDrag = () => DRAG.down || DRAG.active;
 document.addEventListener('mouseover', ev => {
+  if(rbPvDrag()) return;
   const el = ev.target && ev.target.closest ? ev.target.closest('#hand .card') : null; if(el === RBPV_EL) return;
   RBPV_EL = el; rbPvClear(); if(el && el._card) try { rbPvShow(el); } catch(e){ console.error(e); } }, true);
-document.addEventListener('mousedown', () => { RBPV_EL = null; rbPvClear(); }, true);
-{ const _rh = renderHand; renderHand = function(){ if(RBPV) { RBPV_EL = null; rbPvClear(); } return _rh.apply(this, arguments); }; }
+document.addEventListener('mousedown', ev => { const el = ev.target && ev.target.closest ? ev.target.closest('#hand .card') : null; if(el && el === RBPV_EL) return; RBPV_EL = null; rbPvClear(); }, true);
+document.addEventListener('mouseup', () => setTimeout(() => { if(!rbPvDrag()){ RBPV_EL = null; rbPvClear(); } }, 0), true);
+{ const _rh = renderHand; renderHand = function(){
+    if(PREVIEW) return _rh.apply(this, arguments); /* Schadensvorschau baut die Hand im Trockenlauf: Rune-Vorschau dabei nicht anfassen */
+    const keep = RBPV && rbPvDrag() && RBPV_EL ? RBPV_EL._card : null;
+    if(RBPV) rbPvClear();
+    const r = _rh.apply(this, arguments);
+    if(keep){ const el = [...document.querySelectorAll('#hand .card')].find(e => e._card === keep || (e._card && e._card.id === keep.id));
+      const src = el || (DRAG.ghost ? {_card:keep, getBoundingClientRect:() => DRAG.ghost.getBoundingClientRect()} : null);
+      if(src){ RBPV_EL = el || RBPV_EL; try { rbPvShow(src); } catch(e){ console.error(e); } } else RBPV_EL = null; }
+    else RBPV_EL = null;
+    return r; }; }
