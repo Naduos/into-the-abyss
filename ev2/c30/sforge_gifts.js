@@ -78,9 +78,10 @@ GF('sf_gift_tw_def', 'Iron Shelter', 'templar', 'def', {type:'block', tgt:'self'
 GF('sf_gift_bb_off', 'Bloodforged Fury', 'barbarian', 'off', {type:'skill', tgt:'self', kx:{turnDmg:[3, 4, 5, 6, 5]}, ax:{sfLo:[3, 3, 3, 3, 5]},
   hook:{post:async (h, c, s) => { if(krLo(h, 50) && s.ax.sfLo){ h.kxTurnDmg = (h.kxTurnDmg || 0) + s.ax.sfLo; krSyncNext(h); } }},
   txt:(s, x, b) => [cnd(krCnd(50), `Below 50% HP: +${V(x, b, 'sfLo')} more.`)]});
-GF('sf_gift_bb_def', 'Bloodforged Resolve', 'barbarian', 'def', {type:'block', tgt:'self', f:{block:[7, 10, 11, 15, 11]}, kx:{warcry:1, shake:[2, 2, 2, 2, 3]}, ax:{sfLo:[4, 4, 4, 4, 6]},
-  hook:{post:async (h, c, s) => { if(krLo(h, 50) && s.ax.sfLo) gainBlock(h, s.ax.sfLo, true); }},
-  txt:(s, x, b) => [cnd(krCnd(50), `Below 50% HP: gain ${V(x, b, 'sfLo')} more Block.`)]});
+GF('sf_gift_bb_def', 'Bloodforged Resolve', 'barbarian', 'def', {type:'skill', f:{blockAll:[5, 7, 8, 11, 8]}, kx:{warcry:1}, ax:{sfLo:[3, 4, 4, 5, 4]},   // 17.12.: War Cry (Skill, ALLE Helden), kostet 1
+  hook:{post:async (h, c, s) => { if(krLo(h, 50) && s.ax.sfLo) for(const u of living()) gainBlock(u, s.ax.sfLo, true); }},
+  txt:(s, x, b) => [cnd(krCnd(50), `Below 50% HP: <b${x.sfLo > b('sfLo') ? ' class="up"' : ''}>${(s.blockAll || 0) + x.sfLo}</b> instead.`)]});
+if(CARDS.sf_gift_bb_def) CARDS.sf_gift_bb_def.cost = 1;
 
 /* ---------- Knight: Gladiator ---------- */
 GF('sf_gift_gl_off', "Crowd's Verdict", 'gladiator', 'off', {type:'attack', f:{dmg:[8, 11, 12, 17, 12]}, ax:{sfDuel:[1, 1, 1, 1, 2]}, kw:['Duel'],
