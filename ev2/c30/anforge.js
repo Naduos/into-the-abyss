@@ -176,3 +176,8 @@ function anfRender(ev){
   } catch(e){}
   return _anfEa.apply(this, arguments);
 }; }
+
+/* 17.12. (Nutzer): Anomaly mit mehreren eigenen Helden – nicht automatisch verlassen, solange ein anderer eigener Held noch Gold fuer einen Versuch und eine verwandelbare Karte hat */
+function anfOtherCan(ev){
+  try { if(!ev || ev.type !== 'anomaly') return false;
+    return heroList().some(h => anfCanAct(ev, h) && h.gold >= anomTries(ev, h.id) * 10 && (h.deck || []).some(c => !cardD(c).noRemove)); } catch(e){ return false; } }

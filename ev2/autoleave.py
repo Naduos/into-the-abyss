@@ -13,6 +13,7 @@ function autoLeaveTick(){
       if(AUTO_LV.key !== key){ AUTO_LV.key = key; AUTO_LV.had = false; AUTO_LV.since = 0; }
       const acts = [...roomScreen.querySelectorAll(AUTO_LV_ACT)].filter(b => b.id !== 'evLeave' && !b.classList.contains('ev2-hero') && b.offsetParent !== null);
       if(acts.length){ AUTO_LV.had = true; AUTO_LV.since = 0; return; }
+      if(typeof anfOtherCan === 'function' && anfOtherCan(ev)){ AUTO_LV.had = true; AUTO_LV.since = 0; return; } /* 17.12.: Anomaly – ein anderer eigener Held kann noch */
       const slots = playerSlots(), leftN = slots.filter(sl => (ev.leaveOk || {})[sl]).length;
       ready = !!lv && !lv.disabled && !(ev.leaveOk || {})[myRole()] && (AUTO_LV.had || leftN > 0);
       go = () => lv.click();
