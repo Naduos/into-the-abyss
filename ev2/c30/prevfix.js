@@ -3,9 +3,9 @@
    Burn/Bleed/Lacerating am Rundenstart zaehlen fuer den Totenkopf mit. */
 function incHexDmg(h){ try { const n = (h.hand || []).filter(c => c && c.key === 'hex').length; if(!n) return 0; const st = h.status || {};
   let v = 3; if(st.vulnerable) v = Math.round(v * VULN_MULT); if(st.bulwark) v = Math.round(v * (1 - st.bulwark / 100)); if(st.intangible) v = Math.min(v, 1); return n * Math.max(0, v); } catch(e){ return 0; } }
-function incDotDmg(h){ try { const st = h.status || {}, it1 = v => st.intangible ? Math.min(v, 1) : v; let lac = 0;
-  try { if(typeof nmOn === 'function' && nmOn()) for(const e of alive()) if(typeof nmHas === 'function' && nmHas(e, 'lacerating')) lac += (e.nmV && e.nmV.lacerating) || 0; } catch(x){}
-  return it1(st.burn || 0) + it1(krDrIn(h, (st.bleed || 0) + lac)); } catch(e){ return 0; } }
+function incDotDmg(h){ try { const st = h.status || {}, it1 = v => st.intangible ? Math.min(v, 1) : v; let lac = 0, sear = 0;   /* Searing: Burn kommt im Gegnerzug dazu */
+  try { if(typeof nmOn === 'function' && nmOn()) for(const e of alive()){ if(typeof nmHas !== 'function') break; if(nmHas(e, 'lacerating')) lac += (e.nmV && e.nmV.lacerating) || 0; if(nmHas(e, 'searing')) sear += (e.nmV && e.nmV.searing) || 0; } } catch(x){}
+  return it1((st.burn || 0) + sear) + it1(krDrIn(h, (st.bleed || 0) + lac)); } catch(e){ return 0; } }
 { const _ui = updateIncoming; updateIncoming = function(){
   const r = _ui.apply(this, arguments);
   try { if(PREVIEW) return r;

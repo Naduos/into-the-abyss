@@ -172,8 +172,9 @@ function sgRepoOrder(){                                                  // Repo
 }
 function sgReposition(order){
   if(!order || order.length < 2) return;
-  const fixed = alive().filter(e => e.boss || (S.special && S.special.parts));   // zusammengesetzte Bosse / Bosse bleiben stehen
-  if(fixed.length) return;
+  if(S.special && S.special.parts) return;   // zusammengesetzte Bosse bleiben stehen
+  /* 18.12.: in Bosskaempfen bleibt der Boss auf seinem Platz, die uebrigen Gegner werden auf die freien Plaetze gemischt */
+  if(alive().some(e => e.boss)){ const cur = alive(), slots = cur.map(e => e.boss ? e : null), rest = order.filter(e => !e.boss); order = slots.map(x => x || rest.shift()); if(order.every((e, i) => e === cur[i])) return; }
   const dead = S.enemies.filter(e => e.dead);
   const old = S.enemies.slice();
   S.enemies = [...order, ...dead];

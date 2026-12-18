@@ -23,7 +23,7 @@ c3Add({
     c3txt:() => ['Next Counter Punch repeats <b>1</b> more time (original damage).']},
   ko_prep:      {name:'Preparation', rarity:'uncommon', cost:3, type:'skill', selfOnly:true, ax:{c3:'koprep', c3n:0, c3g:0}, up:{ax:{c3n:1}}, upText:'+1 Energy next turn',
     c3txt:(s, x) => ["You can't play other cards this turn.", 'Each hit you take until your next turn draws 1 more card next turn.', ...(x.c3g ? [`<b class="up">Gain ${x.c3g} Guard.</b>`] : []), ...(x.c3n ? ['<b class="up">Gain 1 Energy next turn.</b>'] : [])]},
-  ko_tactics:   {name:'Battle Tactics', rarity:'rare', cost:2, type:'skill', selfOnly:true, ax:{c3:'kotactics'}, up:{cost:-1}, upText:'Costs 1',
+  ko_tactics:   {name:'Battle Tactics', rarity:'rare', cost:2, type:'skill', selfOnly:true, exhaust:true, ax:{c3:'kotactics'}, up:{cost:-1}, upText:'Costs 1',
     c3txt:() => ['All other cards in your hand cost 1 less until the end of the fight.']},
   ko_jab:       {name:'Quick Jab', rarity:'rare', cost:2, type:'skill', selfOnly:true, guard:2, ax:{c3:'kotimes', c3n:2}, up:{power:1}, upText:'Gain 1 Power',
     c3txt:() => ['Next Counter Punch repeats <b>1</b> more time (original damage).']},
@@ -163,7 +163,7 @@ knockoutPunch = async function(h){                                      // Count
     log.push({t, amount, m});
     const hp0 = Math.max(0, t.hp); let dealt; if(feint){ const b = t.block, ag = t.status.aegis; t.block = 0; delete t.status.aegis; dealt = dealDamage(t, amount); if(!t.dead && t.hp > 0){ t.block = b; if(ag) t.status.aegis = ag; } } else dealt = dealDamage(t, amount);
     total += dealt; toHp += Math.max(0, Math.min(dealt, hp0));                                                              // Champion's Blood: nur Schaden aufs Leben (ohne Overkill/Block)
-    if(s.punchLeech && dealt > 0 && leeched < s.punchLeechCap){ const x = Math.min(s.punchLeech, s.punchLeechCap - leeched); leeched += x; heal(h, x); }   // Vampir-Edelstein
+    if(s.punchLeech && amount > 0 && !t.status.intangible && leeched < s.punchLeechCap){ const x = Math.min(s.punchLeech, s.punchLeechCap - leeched); leeched += x; heal(h, x); }   // Vampir-Edelstein
     if(s.punchLs && dealt > 0) heal(h, Math.max(1, Math.round(dealt * s.punchLs / 100)));                                   // Blood-Edelstein (Lifesteal %)
     if(!h.dead && m) nHits++;                                                                                                       // 07.12. (Nutzer): Max HP nur noch +1 pro Counter Punch (nicht pro Treffer/Kill)
     if(t.hp <= 0) killEnemy(t);
@@ -241,8 +241,8 @@ function koPunchPlan(h, hiRoll){
     if(t.passive && t.passive.armor) a = Math.max(0, a - t.passive.armor);
     if(t.status.intangible) a = Math.min(a, 1);
     const R = P.byT.get(t) || {hp:0, blk:0, hits:[]}; P.byT.set(t, R); R.hits.push(a);
-    if(!h.koFeint){ const ab = Math.min(v.aegis, a); v.aegis -= ab; a -= ab; const b = Math.min(v.block, a); v.block -= b; a -= b; R.blk += ab + b; }   // 08.12.: von Block/Aegis geschluckter Teil wird mitgezaehlt (Anzeige: Gesamtschaden)
-    if(s.punchLeech && a > 0 && P.leech < s.punchLeechCap) P.leech += Math.min(s.punchLeech, s.punchLeechCap - P.leech);   // Vampir-Edelstein
+    const aRaw = a; if(!h.koFeint){ const ab = Math.min(v.aegis, a); v.aegis -= ab; a -= ab; const b = Math.min(v.block, a); v.block -= b; a -= b; R.blk += ab + b; }   // 08.12.: von Block/Aegis geschluckter Teil wird mitgezaehlt (Anzeige: Gesamtschaden)
+    if(s.punchLeech && aRaw > 0 && P.leech < s.punchLeechCap) P.leech += Math.min(s.punchLeech, s.punchLeechCap - P.leech);   // Vampir-Edelstein
     if(s.punchLs && a > 0) P.leech += Math.max(1, Math.round(a * s.punchLs / 100));                                    // Blood-Edelstein (Lifesteal %)
     const d = Math.min(a, v.hp); R.hp += d; P.toHp += d; v.hp -= d; };   // 07.12.: Max HP waechst erst nach dem Schlag (+1 pro Counter Punch)
   const nextT = d => { const j = S.enemies.indexOf(d); for(const e of S.enemies.slice(j + 1).concat(S.enemies.slice(0, j).reverse())) if(!e.dead && !e.objOnly && V.get(e).hp > 0) return e; return null; };
