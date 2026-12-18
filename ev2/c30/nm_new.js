@@ -236,10 +236,14 @@ window.nmClearDis = nmClearDis;
 .card.nm-dis .cost{color:#ff6a5a!important}
 .card.nm-dis .nm-disb{position:absolute;left:24px;top:-9px;width:22px;height:22px;z-index:6;pointer-events:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));animation:nmDisIn .5s cubic-bezier(.3,1.5,.5,1) both}
 .card.nm-dis .nm-disb>svg{width:100%;height:100%;display:block}
+.card.nm-dis .rbst>.nm-disb{position:relative;left:auto;top:auto;width:19px;height:19px;flex:none;margin-left:1px}
+.card.nm-disrb .rbst.allv{display:flex}
+.card.nm-disrb .rbst.allv>.rbsl.virt{display:none}
+.card.nm-disrb:hover .rbst.allv>.rbsl.virt,.card.nm-disrb.selected .rbst.allv>.rbsl.virt{display:block}
 @keyframes nmDisIn{0%{opacity:0;transform:scale(.3) rotate(-20deg)}100%{opacity:1;transform:none}}`; document.head.appendChild(st); }
 { const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);
     try { if(c && c.nmDis && el && !PREVIEW){ el.classList.add('nm-dis'); const i = document.createElement('i'); i.className = 'nm-disb';
-      i.innerHTML = (SVG.nmDisruptive || '').replace(/width="18" height="18"/, ''); i.dataset.tip = 'Disrupted: costs ' + c.nmDis + ' more this turn (Disruptive).'; el.appendChild(i); } } catch(x){}
+      i.innerHTML = (SVG.nmDisruptive || '').replace(/width="18" height="18"/, ''); i.dataset.tip = 'Disrupted: costs ' + c.nmDis + ' more this turn (Disruptive).'; const rb = el.querySelector(':scope>.rbst'); if(rb){ rb.appendChild(i); el.classList.add('nm-disrb'); } else el.appendChild(i); } } catch(x){}   /* 18.12.: bei Runebinder-Imprints als letztes Abzeichen in die Imprint-Leiste statt darueber */
     return el; }; }
 { const _tt = startTeamTurn; startTeamTurn = async function(){ try { if(nmOn()){ nmClearDis(); nmHuntFix(); } } catch(x){} return _tt.apply(this, arguments); }; }
 { const _v = victory; victory = async function(){ try { nmClearDis(); for(const h of heroList()) h.nmDis = 0; } catch(x){} return _v.apply(this, arguments); }; }
