@@ -14,8 +14,7 @@ frenzied: W('#300808', '#ff3a2a',
    <path d="${HEART}" fill="none" stroke="#140a1c" stroke-width="1.3" stroke-linejoin="round"/>
    <path d="M11.6 15.2Q12.2 12.6 14.6 12.2" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".28"/>
    ${GL('M12.6 22.6Q14.6 25.4 17.4 27.2', .9, .45)}</g>
-   <g transform="translate(29.6 9.2)"><path d="M-4 -1.4Q-1.6 -1.4 -1.4 -4M1.4 -4Q1.6 -1.4 4 -1.4M4 1.4Q1.6 1.4 1.4 4M-1.4 4Q-1.6 1.4 -4 1.4" fill="none" stroke="#140a1c" stroke-width="3.2" stroke-linecap="round"/>
-   <path d="M-4 -1.4Q-1.6 -1.4 -1.4 -4M1.4 -4Q1.6 -1.4 4 -1.4M4 1.4Q1.6 1.4 1.4 4M-1.4 4Q-1.6 1.4 -4 1.4" fill="none" stroke="#ffb02e" stroke-width="1.5" stroke-linecap="round"/></g>`),
+   <g transform="translate(29.4 9.6)"><path d="M0 -6.4C2.8 -3.4 4.4 -1 4.4 1.6A4.4 4.4 0 0 1 -4.4 1.6C-4.4 -0.6 -3.2 -2.2 -1.8 -3.2C-1.6 -1.6 -0.8 -0.6 0.2 -0.4C0.6 -2.6 0.4 -4.6 0 -6.4Z" fill="#ff4a34" stroke="#140a1c" stroke-width="1.2" stroke-linejoin="round"/><path d="M0.2 2.6C1.6 2.2 2 0.8 1.8 -0.4C2.8 0.6 3 1.8 2.6 3C2 4.4 0.6 4.6 -0.4 4.2Z" fill="#ffd25a"/></g>`),
 /* Disruptive: gesprungene Energiekugel, Glitch-Splitter, rotes Plus */
 disruptive: W('#2a0826', '#ff4ad0',
   `<path d="M7.2 15.2H11.6M6.4 24.4H10.2" stroke="#140a1c" stroke-width="3" stroke-linecap="round"/>

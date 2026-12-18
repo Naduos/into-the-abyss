@@ -10,7 +10,6 @@ const COL = {ascending:'255,90,68', venomous:'106,216,58', searing:'255,150,40',
   elusive:'170,160,255', volatile:'255,180,40', frenzied:'255,58,42', disruptive:'255,74,208', plated:'216,162,74',
   splitting:'138,224,74', hunting:'255,207,58', withering:'176,154,106', siphoning:'58,214,230'};
 const st = (o) => Object.entries(o).map(([k, v]) => `--${k}:${typeof v === 'number' ? (Math.abs(v) < 20 && k !== 'x' && k !== 'y' && k !== 'r' && k !== 'rot' ? v.toFixed(2) : v.toFixed(1)) : v}`).join(';');
-const ANGER = '<svg viewBox="-6 -6 12 12" width="100%" height="100%"><path d="M-4.6 -1.5Q-1.7 -1.5 -1.5 -4.6M1.5 -4.6Q1.7 -1.5 4.6 -1.5M4.6 1.5Q1.7 1.5 1.5 4.6M-1.5 4.6Q-1.7 1.5 -4.6 1.5" fill="none" stroke="#140a1c" stroke-width="3.4" stroke-linecap="round"/><path d="M-4.6 -1.5Q-1.7 -1.5 -1.5 -4.6M1.5 -4.6Q1.7 -1.5 4.6 -1.5M4.6 1.5Q1.7 1.5 1.5 4.6M-1.5 4.6Q-1.7 1.5 -4.6 1.5" fill="none" stroke="#ff4030" stroke-width="1.7" stroke-linecap="round"/></svg>';
 const P = (cls, o, inner = '') => `<i class="nmp ${cls}" style="${st(o)}">${inner}</i>`;
 /* Partikel-Bauer je Affix: (n, k) -> HTML. k = Groessenfaktor (Spritehoehe / 110). Zeiten in s, Wege in px. */
 const FX = {
@@ -32,8 +31,9 @@ const FX = {
   shielding:(n, k) => { let h = ''; for(let i = 0; i < 4; i++){ const s = i % 2 ? 1 : -1; h += P('nmp-arc' + (s < 0 ? ' l' : ''), {y:'34%', d:'3.6s', del:-(i >> 1) * 1.8 + 's', dx:s * 30 * k + 'px'}); } return h; },
   elusive:(n, k) => { let h = ''; for(let i = 0; i < n; i++){ const d = R(2.2, 3.2); h += P('nmp-wind', {x:R(30, 80) + '%', y:R(14, 80) + '%', d:d + 's', del:-R(0, d) + 's', dx:-R(34, 54) * k + 'px'}); } return h; },
   volatile:(n, k) => { let h = ''; for(let i = 0; i < n + 1; i++){ const d = R(1.8, 3); h += P('nmp-spark', {x:R(18, 82) + '%', y:R(18, 78) + '%', d:d + 's', del:-R(0, d) + 's', rot:R(0, 90) + 'deg'}); } return h + P('nmp-core', {d:'1.7s', del:'0s'}); },
-  frenzied:(n, k) => { let h = ''; for(let i = 0; i < 4; i++){ const s = i % 2 ? 1 : -1; h += P('nmp-steam', {x:(50 + s * 14) + '%', y:'74%', d:'2.4s', del:-i * .6 + 's', dx:s * 16 * k + 'px', rise:24 * k + 'px'}); }
-    return h + P('nmp-anger', {x:'70%', y:'80%', d:'3.2s', del:'0s'}, ANGER) + P('nmp-anger', {x:'30%', y:'70%', d:'3.2s', del:'-1.6s'}, ANGER); },
+  frenzied:(n, k) => { let h = P('nmp-beat', {d:'1.8s', del:'0s'}); const sp = [[24, 34], [30, 54], [76, 38], [70, 58], [50, 76]];
+    for(let i = 0; i < 5; i++) h += P('nmp-rage', {x:sp[i][0] + '%', y:sp[i][1] + '%', d:'1.8s', del:-(i * .37).toFixed(2) + 's', s:(i === 4 ? .8 : 1)});
+    return h; },
   disruptive:(n, k) => { let h = ''; for(let i = 0; i < n + 1; i++){ const d = R(1.8, 2.8); h += P('nmp-glitch' + (i % 2 ? ' c' : ''), {x:R(12, 70) + '%', y:R(16, 84) + '%', d:d + 's', del:-R(0, d) + 's', w:R(9, 18) * k + 'px'}); } return h; },
   plated:(n, k) => { let h = ''; const pos = [[12, 58, 1], [16, 38, 1], [88, 56, -1], [84, 36, -1]]; for(let i = 0; i < 4; i++){ h += P('nmp-plate', {x:pos[i][0] + '%', y:pos[i][1] + '%', d:'4.2s', del:-i * 1.05 + 's', dx:pos[i][2] * -10 * k + 'px'}, '<b></b>'); } return h; },
   splitting:(n, k) => { let h = ''; for(let i = 0; i < Math.max(2, n - 2); i++){ const d = R(2.8, 3.6), x = R(26, 74), del = -R(0, d); for(const s of [-1, 1]) h += P('nmp-blob', {x:x + '%', y:R(0, 4) + '%', d:d + 's', del:del + 's', dx:s * 8 * k + 'px', rise:16 * k + 'px'}); } return h; },
@@ -54,7 +54,6 @@ css.textContent = `
 :where(.nm-aura .nmp)>b,:where(.nm-aura .nmp)>u{position:absolute;display:block}
 .nm-aura .nmp{filter:drop-shadow(0 0 .7px rgba(20,10,28,.95)) drop-shadow(0 0 .7px rgba(20,10,28,.6))}
 .nm-aura .nmp-ward,.nm-aura .nmp-orbit,.nm-aura .nmp-sip,.nm-aura .nmp-reticle{filter:none}
-.unit.nm-hot .nm-aura .nmp-steam{animation-duration:1.3s}
 .nm-aura.nm-two .nmp{--sc:.85}
 /* Ascending: rote Winkel steigen stufenweise */
 .nmp-asc{width:14px;height:10px;margin-left:-7px;background:linear-gradient(#ffc0b0,#ff4a34 60%,#b81c16);clip-path:polygon(50% 0,100% 72%,80% 100%,50% 50%,20% 100%,0 72%);animation-name:nmAsc;animation-timing-function:ease-out}
@@ -125,14 +124,15 @@ css.textContent = `
 @keyframes nmSpark{0%{opacity:0;transform:rotate(var(--rot)) scale(0)}4%{opacity:1;transform:rotate(var(--rot)) scale(1.25)}12%{opacity:0;transform:rotate(calc(var(--rot) + 45deg)) scale(.4)}100%{opacity:0}}
 .nmp-core{left:50%;bottom:42%;width:26px;height:26px;margin-left:-13px;border-radius:50%;filter:none!important;background:radial-gradient(circle,rgba(255,230,140,.7),rgba(255,140,30,.35) 50%,rgba(255,140,30,0) 72%);animation-name:nmCore;animation-timing-function:ease-in-out}
 @keyframes nmCore{0%,100%{opacity:.25;transform:scale(.8)}45%{opacity:.7;transform:scale(1.15)}55%{opacity:.4;transform:scale(1)}}
-/* Frenzied: Wutdampf zischt vom Kopf (unter 50 % HP schneller) */
-.nmp-steam{width:11px;height:11px;margin-left:-5.5px;border-radius:50%;background:radial-gradient(circle,rgba(255,200,190,.95) 0 25%,rgba(255,80,60,.7) 55%,rgba(255,60,40,0) 75%);filter:none!important;animation-name:nmSteam;animation-timing-function:ease-out}
-@keyframes nmSteam{0%{opacity:0;transform:translate(0,0) scale(.3)}15%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),calc(var(--rise) * -1)) scale(1.5)}}
-.unit.nm-hot .nm-aura .nmp-steam{background:radial-gradient(circle,rgba(255,220,210,.95) 0 25%,rgba(255,70,50,.7) 55%,rgba(255,40,30,0) 75%)}
-
-.nmp-anger{width:15px;height:15px;margin-left:-7.5px;filter:none!important;animation-name:nmAnger;animation-timing-function:ease-out}
-.unit.nm-hot .nm-aura .nmp-anger{animation-duration:1.6s}
-@keyframes nmAnger{0%{opacity:0;transform:scale(0) rotate(-20deg)}6%{opacity:1;transform:scale(1.25) rotate(0)}10%{transform:scale(.9)}14%{transform:scale(1.05)}18%{transform:scale(.95)}34%{opacity:.9;transform:scale(1)}44%,100%{opacity:0;transform:scale(.7)}}
+/* Frenzied: dunkelrote Raserei-Flammen zuengeln aus der Silhouette, Herzschlag-Ring (ba-bum); unter 50 % HP groesser und schneller */
+.nmp-rage{width:7px;height:15px;margin-left:-3.5px;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;transform-origin:50% 100%;
+  background:radial-gradient(ellipse at 50% 78%,#ffd8c8 0 12%,#ff3a2a 38%,#a8081a 70%,rgba(80,0,10,0) 100%);animation-name:nmRage;animation-timing-function:ease-in-out}
+@keyframes nmRage{0%{opacity:0;transform:scale(calc(var(--s) * .6),calc(var(--s) * .2))}12%{opacity:.9;transform:scale(var(--s),calc(var(--s) * 1.1))}22%{opacity:.55;transform:scale(calc(var(--s) * .8),calc(var(--s) * .6))}34%{opacity:.9;transform:scale(var(--s),calc(var(--s) * 1.25))}60%{opacity:.45;transform:translateY(-3px) scale(calc(var(--s) * .7),calc(var(--s) * .9))}80%,100%{opacity:0;transform:translateY(-6px) scale(calc(var(--s) * .4),calc(var(--s) * .5))}}
+.nmp-beat{left:50%;bottom:22%;width:74%;height:52%;margin-left:-37%;border-radius:50%;filter:none!important;
+  box-shadow:inset 0 0 10px 2px rgba(230,20,30,.5),0 0 8px rgba(230,20,30,.3);animation-name:nmBeat;animation-timing-function:ease-out}
+@keyframes nmBeat{0%{opacity:0;transform:scale(.96)}8%{opacity:.7;transform:scale(1.03)}18%{opacity:.15;transform:scale(1)}26%{opacity:.55;transform:scale(1.05)}44%,100%{opacity:0;transform:scale(1.08)}}
+.unit.nm-hot .nm-aura .nmp-rage,.unit.nm-hot .nm-aura .nmp-beat{animation-duration:1.15s}
+.unit.nm-hot .nm-aura .nmp-rage{width:9px;height:19px;margin-left:-4.5px}
 /* Disruptive: Glitch-Balken springen kurz auf */
 .nmp-glitch{width:var(--w);height:4px;background:#ff4ad0;box-shadow:0 0 3px rgba(255,74,208,.8);animation-name:nmGlitch;animation-timing-function:steps(1,end)}
 .nmp-glitch.c{background:#3ad6ff;box-shadow:0 0 3px rgba(58,214,255,.8);height:3px}
