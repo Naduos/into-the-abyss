@@ -186,7 +186,8 @@ _js += '\n' + open(_D + 'bossart5.js').read()   # 17.12.: neue Figuren der 5 Bio
 _js += '\n' + open(_D + 'histrecon.js').read()   # 16.12.: Kampfverlauf: Zustandsabgleich schliesst Luecken (HP, Block verbraucht, Stapel herunter), Bericht /tmp/histaudit/luecken.md
 _js += '\nrbInstallStats();'
 _js += '\n' + open(_D + 'gemgreen.js').read()
-_js += '\n' + open(_D + 'prevfix.js').read()   # 18.12.: Incoming-Box mit Hex, Poison ohne Block, DoT-Totenkopf   # 18.12.: durch Edelsteine erhoehte Zahlen gruen   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
+_js += '\n' + open(_D + 'prevfix.js').read()
+_js += '\n' + open(_D + 'art_fix1218.js').read()   # 18.12.: neue Kartenbilder   # 18.12.: Incoming-Box mit Hex, Poison ohne Block, DoT-Totenkopf   # 18.12.: durch Edelsteine erhoehte Zahlen gruen   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 _js += '\n' + open(_D + 'txtstyle.js').read()   # 18.12.: einheitliche Wortwahl/Hervorhebung im Kartentext (ALL/all, per, +N, Keywords), aeusserster cardDesc-Wrapper
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
