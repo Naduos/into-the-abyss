@@ -23,7 +23,8 @@ html,body,#stage{overflow-x:hidden!important}
     if(el.scrollLeft) el.scrollLeft = 0;
   }
   // 07.12. (Perf): SVG-Innenleben kann nie scrollen -> nicht pruefen (Kampf: ~70 % der #stage-Knoten); unsichtbarer Tab: gar nicht
-  function scan(){ if(document.hidden) return; document.querySelectorAll('#stage *:not(svg):not(svg *)').forEach(e => { if(e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) lockX(e); }); }
+  function scan(){ if(document.hidden || (typeof DRAG !== 'undefined' && (DRAG.down || DRAG.active))) return;   /* 18.12.: nicht waehrend des Kartenziehens (erzwingt sonst Layout der ganzen Buehne) */
+  document.querySelectorAll('#stage *:not(svg):not(svg *)').forEach(e => { if(e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1) lockX(e); }); }
   function more(){
     const r = document.getElementById('roomScreen'); if(!r) return;
     r.classList.toggle('scrollmore', r.classList.contains('show') && r.scrollHeight - r.scrollTop - r.clientHeight > 12);
