@@ -375,7 +375,7 @@ async function koFireOnce0(h){                                           // gena
 }
 checkPunchInner = async function(h){
   while(!h.dead && h.spec === 'knockout' && (h.status.fury || 0) >= FURY_NEED && alive().length){
-    if(h.koDelayArm){ h.koDelayArm = false; if(h.koDelayR == null) h.koDelayR = S.round; updateUnit(h); }   // Megaton (Upgrade): naechster Schlag eine Runde spaeter
+    if(h.koDelayArm){ h.koDelayArm = false; h.koDelayR = h.koDelayR == null ? S.round : h.koDelayR + 1; updateUnit(h); }   /* 18.12.: laeuft schon eine Verzoegerung (z. B. Overcharge), kommt eine weitere Runde dazu statt nichts */   // Megaton (Upgrade): naechster Schlag eine Runde spaeter
     if(h.koOver && !h.koOverD){ h.koOverD = true; h.koDelayR = S.round; updateUnit(h); }   // Overcharge: Schlag ab 10 Fury um eine Runde verzoegert, Buff bleibt bis zum Schlag
     if(h.koDelayR != null){ const ok = S._koEnd ? S.round >= h.koDelayR + 1 : S.round >= h.koDelayR + 2; if(!ok) break; h.koDelayR = null; }
     h.koOverFury = h.status.fury; h.status.fury = 0;                  // 02.12.: gesamte Fury wird verbraucht updateUnit(h);
