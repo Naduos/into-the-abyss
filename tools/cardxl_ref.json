@@ -374,12 +374,12 @@
      "text": "Front Attack.\nDeal 7 damage.\nApply 4 Bleed."
     },
     {
-     "key": "bloodrush",
+     "key": "bloodletting",
      "n": 1,
-     "name": "Blood Rush",
+     "name": "Bloodletting",
      "cost": 1,
      "type": "Skill",
-     "text": "Lose 5 HP.\nGain 1 Energy."
+     "text": "Lose 4 HP.\nGain 1 Energy.\nApply 6 Bleed to yourself."
     },
     {
      "key": "savageroar",
@@ -2093,45 +2093,45 @@
    "sheet": "Soulforger",
    "name": "Bloodforged Resolve",
    "forspec": "Barbarian",
-   "type": "Block",
-   "target": "Self only",
-   "temp": "War Cry. Gain 11 Block. ALL enemies deal 3 less damage on their next attack.\nBelow 50% HP: gain 6 more Block.\nVanish",
+   "type": "Skill",
+   "target": "No target",
+   "temp": "War Cry. ALL heroes gain 8 Block.\nBelow 50% HP: 13 instead.\nVanish",
    "v": {
     "N": {
-     "cost": 0,
-     "text": "War Cry. Gain 7 Block. ALL enemies deal 2 less damage on their next attack.\nBelow 50% HP: gain 4 more Block.\nVanish",
+     "cost": 1,
+     "text": "War Cry. ALL heroes gain 5 Block.\nBelow 50% HP: 8 instead.\nVanish",
      "dmg": "",
      "hits": "",
-     "block": 7,
+     "block": "",
      "heal": "",
-     "status": ""
+     "status": "Block (all) 5"
     },
     "U": {
-     "cost": 0,
-     "text": "War Cry. Gain 10 Block. ALL enemies deal 2 less damage on their next attack.\nBelow 50% HP: gain 4 more Block.\nVanish",
+     "cost": 1,
+     "text": "War Cry. ALL heroes gain 7 Block.\nBelow 50% HP: 11 instead.\nVanish",
      "dmg": "",
      "hits": "",
-     "block": 10,
+     "block": "",
      "heal": "",
-     "status": ""
+     "status": "Block (all) 7"
     },
     "F": {
-     "cost": 0,
-     "text": "War Cry. Gain 11 Block. ALL enemies deal 2 less damage on their next attack.\nBelow 50% HP: gain 4 more Block.\nVanish",
+     "cost": 1,
+     "text": "War Cry. ALL heroes gain 8 Block.\nBelow 50% HP: 12 instead.\nVanish",
      "dmg": "",
      "hits": "",
-     "block": 11,
+     "block": "",
      "heal": "",
-     "status": ""
+     "status": "Block (all) 8"
     },
     "FU": {
-     "cost": 0,
-     "text": "War Cry. Gain 15 Block. ALL enemies deal 2 less damage on their next attack.\nBelow 50% HP: gain 4 more Block.\nVanish",
+     "cost": 1,
+     "text": "War Cry. ALL heroes gain 11 Block.\nBelow 50% HP: 16 instead.\nVanish",
      "dmg": "",
      "hits": "",
-     "block": 15,
+     "block": "",
      "heal": "",
-     "status": ""
+     "status": "Block (all) 11"
     }
    }
   },
@@ -12795,51 +12795,6 @@
     }
    }
   },
-  "bloodrush": {
-   "sheet": "Barbarian",
-   "name": "Blood Rush",
-   "rarity": "Common",
-   "type": "Skill",
-   "target": "Self only",
-   "v": {
-    "N": {
-     "cost": 1,
-     "text": "Lose 5 HP.\nGain 1 Energy.",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": "Energy 1, Self damage 5"
-    },
-    "U": {
-     "cost": 1,
-     "text": "Lose 5 HP.\nGain 2 Energy.",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": "Energy 2, Self damage 5"
-    },
-    "F": {
-     "cost": 1,
-     "text": "Lose 5 HP.\nGain 2 Energy.",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": "Energy 2, Self damage 5"
-    },
-    "FU": {
-     "cost": 1,
-     "text": "Lose 5 HP.\nGain 3 Energy.",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": "Energy 3, Self damage 5"
-    }
-   }
-  },
   "bloodiedadv": {
    "sheet": "Barbarian",
    "name": "Bloodied Advance",
@@ -12975,6 +12930,51 @@
     }
    }
   },
+  "bb_openveins": {
+   "sheet": "Barbarian",
+   "name": "Open Veins",
+   "rarity": "Common",
+   "type": "Skill",
+   "target": "Single enemy",
+   "v": {
+    "N": {
+     "cost": 1,
+     "text": "Move all your Bleed to the target enemy.\nIf you moved 5 or more: gain 1 Energy.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "Move all your Bleed to the target enemy.\nIf you moved 3 or more: gain 1 Energy.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 0,
+     "text": "Move all your Bleed to the target enemy.\nIf you moved 5 or more: gain 1 Energy.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 0,
+     "text": "Move all your Bleed to the target enemy.\nIf you moved 3 or more: gain 1 Energy.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "recklessswing": {
    "sheet": "Barbarian",
    "name": "Reckless Swing",
@@ -13057,6 +13057,51 @@
     "FU": {
      "cost": 1,
      "text": "War Cry. ALL enemies deal 3 less damage on their next attack. Your next Attack gains +8 damage.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "wc_bellow": {
+   "sheet": "Barbarian",
+   "name": "Thunderous Bellow",
+   "rarity": "Common",
+   "type": "Skill",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 1,
+     "text": "War Cry. Deal 4 damage to ALL enemies.\nBelow 50% HP: 7 instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "War Cry. Deal 6 damage to ALL enemies.\nBelow 50% HP: 10 instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 1,
+     "text": "War Cry. Deal 6 damage to ALL enemies.\nBelow 50% HP: 11 instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "War Cry. Deal 9 damage to ALL enemies.\nBelow 50% HP: 15 instead.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13470,6 +13515,51 @@
     }
    }
   },
+  "wc_echocleave": {
+   "sheet": "Barbarian",
+   "name": "Echoing Cleave",
+   "rarity": "Uncommon",
+   "type": "Attack",
+   "target": "Single enemy",
+   "v": {
+    "N": {
+     "cost": 1,
+     "text": "Front Attack. Deal 7 damage.\n+5 damage for each War Cry you played this turn.",
+     "dmg": 7,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "Front Attack. Deal 9 damage.\n+6 damage for each War Cry you played this turn.",
+     "dmg": 9,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 1,
+     "text": "Front Attack. Deal 11 damage.\n+5 damage for each War Cry you played this turn.",
+     "dmg": 11,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "Front Attack. Deal 14 damage.\n+6 damage for each War Cry you played this turn.",
+     "dmg": 14,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "intimidating": {
    "sheet": "Barbarian",
    "name": "Intimidating Presence",
@@ -13552,6 +13642,51 @@
     "FU": {
      "cost": 1,
      "text": "Below 30% HP: gain 4 Energy.\nOtherwise: lose 3 HP and gain 2 Energy.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "wc_rally": {
+   "sheet": "Barbarian",
+   "name": "Rally the Warband",
+   "rarity": "Uncommon",
+   "type": "Skill",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 2,
+     "text": "War Cry. ALL heroes draw 1 card.\nBelow 50% HP: 2 cards instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "War Cry. ALL heroes draw 1 card.\nBelow 50% HP: 2 cards instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 2,
+     "text": "War Cry. ALL heroes draw 2 cards.\nBelow 50% HP: 3 cards instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "War Cry. ALL heroes draw 2 cards.\nBelow 50% HP: 3 cards instead.",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13650,6 +13785,51 @@
     }
    }
   },
+  "wc_howl": {
+   "sheet": "Barbarian",
+   "name": "Blood Howl",
+   "rarity": "Rare",
+   "type": "Skill",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 1,
+     "text": "War Cry. Lose 4 HP. Apply 4 Bleed to ALL enemies.\nBelow 50% HP: 6 instead.\nBelow 25% HP: 10 instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Self damage 4"
+    },
+    "U": {
+     "cost": 1,
+     "text": "War Cry. Lose 4 HP. Apply 5 Bleed to ALL enemies.\nBelow 50% HP: 8 instead.\nBelow 25% HP: 12 instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Self damage 4"
+    },
+    "F": {
+     "cost": 1,
+     "text": "War Cry. Lose 4 HP. Apply 6 Bleed to ALL enemies.\nBelow 50% HP: 9 instead.\nBelow 25% HP: 15 instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Self damage 4"
+    },
+    "FU": {
+     "cost": 1,
+     "text": "War Cry. Lose 4 HP. Apply 8 Bleed to ALL enemies.\nBelow 50% HP: 12 instead.\nBelow 25% HP: 18 instead.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Self damage 4"
+    }
+   }
+  },
   "bloodrage": {
    "sheet": "Barbarian",
    "name": "Blood Rage",
@@ -13687,6 +13867,51 @@
     "FU": {
      "cost": 2,
      "text": "Until the end of the fight: Below 50% HP, all your Attacks gain +12 damage.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "bb_bloodtide": {
+   "sheet": "Barbarian",
+   "name": "Blood Tide",
+   "rarity": "Rare",
+   "type": "Power",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 2,
+     "text": "Until the end of the fight: At the start of your turn, apply Bleed equal to your Bleed to ALL enemies.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "Until the end of the fight: At the start of your turn, apply Bleed equal to your Bleed to ALL enemies.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 1,
+     "text": "Until the end of the fight: At the start of your turn, apply Bleed equal to your Bleed to ALL enemies.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 0,
+     "text": "Until the end of the fight: At the start of your turn, apply Bleed equal to your Bleed to ALL enemies.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -13875,51 +14100,6 @@
     }
    }
   },
-  "execaxe": {
-   "sheet": "Barbarian",
-   "name": "Executioner's Axe",
-   "rarity": "Rare",
-   "type": "Attack",
-   "target": "Single enemy",
-   "v": {
-    "N": {
-     "cost": 3,
-     "text": "Front Attack. Deal 27 damage.\nIf the enemy is below 40% HP: Crit.",
-     "dmg": 27,
-     "hits": 1,
-     "block": "",
-     "heal": "",
-     "status": ""
-    },
-    "U": {
-     "cost": 3,
-     "text": "Front Attack. Deal 35 damage.\nIf the enemy is below 50% HP: Crit.",
-     "dmg": 35,
-     "hits": 1,
-     "block": "",
-     "heal": "",
-     "status": ""
-    },
-    "F": {
-     "cost": 3,
-     "text": "Front Attack. Deal 41 damage.\nIf the enemy is below 40% HP: Crit.",
-     "dmg": 41,
-     "hits": 1,
-     "block": "",
-     "heal": "",
-     "status": ""
-    },
-    "FU": {
-     "cost": 3,
-     "text": "Front Attack. Deal 53 damage.\nIf the enemy is below 50% HP: Crit.",
-     "dmg": 53,
-     "hits": 1,
-     "block": "",
-     "heal": "",
-     "status": ""
-    }
-   }
-  },
   "fearless": {
    "sheet": "Barbarian",
    "name": "Fearless",
@@ -14010,6 +14190,51 @@
     }
    }
   },
+  "wc_chorus": {
+   "sheet": "Barbarian",
+   "name": "Rising Chorus",
+   "rarity": "Rare",
+   "type": "Skill",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 1,
+     "text": "War Cry. ALL other heroes heal 2 HP for each War Cry you played this fight.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "War Cry. ALL other heroes heal 3 HP for each War Cry you played this fight.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 1,
+     "text": "War Cry. ALL other heroes heal 3 HP for each War Cry you played this fight.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "War Cry. ALL other heroes heal 5 HP for each War Cry you played this fight.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "ruinouscleave": {
    "sheet": "Barbarian",
    "name": "Ruinous Cleave",
@@ -14048,6 +14273,51 @@
      "cost": 3,
      "text": "Front Attack. Deal 39 damage. Consume all your Bleed: +3 damage per stack. Lifesteal 100%.",
      "dmg": 39,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "bb_sanguine": {
+   "sheet": "Barbarian",
+   "name": "Sanguine Cleave",
+   "rarity": "Rare",
+   "type": "Attack",
+   "target": "Single enemy",
+   "v": {
+    "N": {
+     "cost": 2,
+     "text": "Front Attack. Deal 10 damage. +2 damage for each Bleed on you and on the target.",
+     "dmg": 10,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 2,
+     "text": "Front Attack. Deal 14 damage. +3 damage for each Bleed on you and on the target.",
+     "dmg": 14,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 2,
+     "text": "Front Attack. Deal 15 damage. +3 damage for each Bleed on you and on the target.",
+     "dmg": 15,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 2,
+     "text": "Front Attack. Deal 21 damage. +5 damage for each Bleed on you and on the target.",
+     "dmg": 21,
      "hits": 1,
      "block": "",
      "heal": "",
@@ -14094,51 +14364,6 @@
      "text": "Front Attack. Deal 12 damage. Apply 6 Bleed. Then double the target's Bleed.",
      "dmg": 12,
      "hits": 1,
-     "block": "",
-     "heal": "",
-     "status": ""
-    }
-   }
-  },
-  "bunstoppable": {
-   "sheet": "Barbarian",
-   "name": "Unstoppable",
-   "rarity": "Rare",
-   "type": "Power",
-   "target": "No target",
-   "v": {
-    "N": {
-     "cost": 2,
-     "text": "Until the end of the fight: The first time each turn you fall below 25% HP: gain 1 Energy, your next Attack gains +8 damage.\nVanish",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": ""
-    },
-    "U": {
-     "cost": 2,
-     "text": "Until the end of the fight: The first time each turn you fall below 25% HP: gain 2 Energy, your next Attack gains +12 damage.\nVanish",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": ""
-    },
-    "F": {
-     "cost": 2,
-     "text": "Until the end of the fight: The first time each turn you fall below 25% HP: gain 2 Energy, your next Attack gains +12 damage.\nVanish",
-     "dmg": "",
-     "hits": "",
-     "block": "",
-     "heal": "",
-     "status": ""
-    },
-    "FU": {
-     "cost": 2,
-     "text": "Until the end of the fight: The first time each turn you fall below 25% HP: gain 3 Energy, your next Attack gains +18 damage.\nVanish",
-     "dmg": "",
-     "hits": "",
      "block": "",
      "heal": "",
      "status": ""
@@ -14415,6 +14640,51 @@
     }
    }
   },
+  "wc_clans": {
+   "sheet": "Barbarian",
+   "name": "Call of the Clans",
+   "rarity": "Epic",
+   "type": "Skill",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 3,
+     "text": "War Cry. ALL heroes gain 1 Strength.\nBelow 50% HP: 2 instead.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 2,
+     "text": "War Cry. ALL heroes gain 1 Strength.\nBelow 50% HP: 2 instead.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 2,
+     "text": "War Cry. ALL heroes gain 1 Strength.\nBelow 50% HP: 2 instead.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "War Cry. ALL heroes gain 1 Strength.\nBelow 50% HP: 2 instead.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "endlessfury": {
    "sheet": "Barbarian",
    "name": "Endless Fury",
@@ -14685,6 +14955,51 @@
     }
    }
   },
+  "wc_rhythm": {
+   "sheet": "Barbarian",
+   "name": "Warlord's Rhythm",
+   "rarity": "Epic",
+   "type": "Power",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 2,
+     "text": "Until the end of the fight: Whenever you play a War Cry, draw 1 card.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "Until the end of the fight: Whenever you play a War Cry, draw 1 card.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 2,
+     "text": "Until the end of the fight: Whenever you play a War Cry, draw 2 cards.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "Until the end of the fight: Whenever you play a War Cry, draw 2 cards.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "warpath": {
    "sheet": "Barbarian",
    "name": "Warpath",
@@ -14910,6 +15225,51 @@
     }
    }
   },
+  "wc_mountain": {
+   "sheet": "Barbarian",
+   "name": "Roar That Shakes the Mountain",
+   "rarity": "Legendary",
+   "type": "Skill",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 5,
+     "text": "War Cry. ALL enemies lose their next action.\nBelow 25% HP: costs 2 less.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 5,
+     "text": "War Cry. ALL enemies lose their next action.\nBelow 25% HP: costs 3 less.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 4,
+     "text": "War Cry. ALL enemies lose their next action.\nBelow 25% HP: costs 2 less.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 4,
+     "text": "War Cry. ALL enemies lose their next action.\nBelow 25% HP: costs 3 less.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "lastdrop": {
    "sheet": "Barbarian",
    "name": "The Last Drop",
@@ -14947,6 +15307,51 @@
     "FU": {
      "cost": 3,
      "text": "Until the end of the fight: Once per turn, when you fall below 25% HP: remove all Bleed, heal 38 HP and gain 5 Energy. Attacks gain Lifesteal 23%.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "wc_thousand": {
+   "sheet": "Barbarian",
+   "name": "Thousand-Throat Echo",
+   "rarity": "Legendary",
+   "type": "Skill",
+   "target": "Self only",
+   "v": {
+    "N": {
+     "cost": 2,
+     "text": "Play every War Cry you played this turn again, without its HP cost.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 1,
+     "text": "Play every War Cry you played this turn again, without its HP cost.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 1,
+     "text": "Play every War Cry you played this turn again, without its HP cost.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 0,
+     "text": "Play every War Cry you played this turn again, without its HP cost.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -40748,7 +41153,7 @@
    "target": "Single enemy",
    "v": {
     "N": {
-     "cost": 4,
+     "cost": 3,
      "text": "Deal 30 damage. 5 more damage for each healing effect you triggered this turn. Heal over time counts once per hero each turn.\nCrit in Wrath.",
      "dmg": 30,
      "hits": 1,
@@ -40757,7 +41162,7 @@
      "status": ""
     },
     "U": {
-     "cost": 4,
+     "cost": 3,
      "text": "Deal 40 damage. 6 more damage for each healing effect you triggered this turn. Heal over time counts once per hero each turn.\nCrit in Wrath.",
      "dmg": 40,
      "hits": 1,
@@ -40766,7 +41171,7 @@
      "status": ""
     },
     "F": {
-     "cost": 4,
+     "cost": 3,
      "text": "Deal 45 damage. 8 more damage for each healing effect you triggered this turn. Heal over time counts once per hero each turn.\nCrit in Wrath.",
      "dmg": 45,
      "hits": 1,
@@ -40775,7 +41180,7 @@
      "status": ""
     },
     "FU": {
-     "cost": 4,
+     "cost": 3,
      "text": "Deal 60 damage. 9 more damage for each healing effect you triggered this turn. Heal over time counts once per hero each turn.\nCrit in Wrath.",
      "dmg": 60,
      "hits": 1,
@@ -56805,6 +57210,51 @@
     }
    }
   },
+  "drcleanver": {
+   "sheet": "Diss Rapper",
+   "name": "Clean Version",
+   "rarity": "Uncommon",
+   "type": "Skill",
+   "target": "Random hero",
+   "v": {
+    "N": {
+     "cost": 2,
+     "text": "Cleanse 1 debuff stack per debuff stack you applied this round.\nApplied: 0.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 2,
+     "text": "Cleanse 2 debuff stacks per debuff stack you applied this round.\nApplied: 0.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 1,
+     "text": "Cleanse 1 debuff stack per debuff stack you applied this round.\nApplied: 0.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 1,
+     "text": "Cleanse 2 debuff stacks per debuff stack you applied this round.\nApplied: 0.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "sgdoubletime": {
    "sheet": "Diss Rapper",
    "name": "Double Time",
@@ -57255,6 +57705,96 @@
     }
    }
   },
+  "drshots": {
+   "sheet": "Diss Rapper",
+   "name": "Shots Fired",
+   "rarity": "Rare",
+   "type": "Power",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 3,
+     "text": "Until the end of the fight: Whenever you apply a debuff to an enemy, also apply it to 1 other random enemy.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 2,
+     "text": "Until the end of the fight: Whenever you apply a debuff to an enemy, also apply it to 1 other random enemy.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 3,
+     "text": "Until the end of the fight: Whenever you apply a debuff to an enemy, also apply it to 2 other random enemies.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 2,
+     "text": "Until the end of the fight: Whenever you apply a debuff to an enemy, also apply it to 2 other random enemies.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "drtriple": {
+   "sheet": "Diss Rapper",
+   "name": "Triple Threat",
+   "rarity": "Rare",
+   "type": "Skill",
+   "target": "Single enemy",
+   "v": {
+    "N": {
+     "cost": 1,
+     "text": "Apply 1 Burn, 1 Poison and 1 Ice.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Poison 1, Burn 1, Ice 1"
+    },
+    "U": {
+     "cost": 1,
+     "text": "Apply 2 Burn, 2 Poison and 2 Ice.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Poison 2, Burn 2, Ice 2"
+    },
+    "F": {
+     "cost": 1,
+     "text": "Apply 2 Burn, 2 Poison and 2 Ice.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Poison 2, Burn 2, Ice 2"
+    },
+    "FU": {
+     "cost": 1,
+     "text": "Apply 3 Burn, 3 Poison and 3 Ice.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": "Poison 3, Burn 3, Ice 3"
+    }
+   }
+  },
   "sgcancel": {
    "sheet": "Diss Rapper",
    "name": "Cancel Culture",
@@ -57339,6 +57879,51 @@
      "text": "Deal 27 damage.\nCrit if the target has 3 or more different debuffs.\nOn kill: gain 5 Cheer.",
      "dmg": 27,
      "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "drcrewlove": {
+   "sheet": "Diss Rapper",
+   "name": "Crew Love",
+   "rarity": "Epic",
+   "type": "Skill",
+   "target": "ALL heroes",
+   "v": {
+    "N": {
+     "cost": 3,
+     "text": "Cleanse 1 debuff.\nGain 1 Ward.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 2,
+     "text": "Cleanse 1 debuff.\nGain 1 Ward.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 3,
+     "text": "Cleanse 1 debuff.\nGain 2 Ward.",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 2,
+     "text": "Cleanse 1 debuff.\nGain 2 Ward.",
+     "dmg": "",
+     "hits": "",
      "block": "",
      "heal": "",
      "status": ""
@@ -57435,6 +58020,51 @@
     }
    }
   },
+  "drrapsheet": {
+   "sheet": "Diss Rapper",
+   "name": "Rap Sheet",
+   "rarity": "Epic",
+   "type": "Attack",
+   "target": "Single enemy",
+   "v": {
+    "N": {
+     "cost": 3,
+     "text": "Deal 2 damage per debuff stack on the target (max 10 per debuff).",
+     "dmg": 1,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 3,
+     "text": "Deal 2 damage per debuff stack on the target (max 10 per debuff). Then copy its debuffs to its neighbors.",
+     "dmg": 1,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 3,
+     "text": "Deal 3 damage per debuff stack on the target (max 10 per debuff).",
+     "dmg": 1,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 3,
+     "text": "Deal 3 damage per debuff stack on the target (max 10 per debuff). Then copy its debuffs to its neighbors.",
+     "dmg": 1,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "sgriot": {
    "sheet": "Diss Rapper",
    "name": "Riot Starter",
@@ -57472,6 +58102,51 @@
     "FU": {
      "cost": 3,
      "text": "Until the end of the fight: Tumult hits deal +6 damage, and Tumult only uses up half of your stacks.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "drroyal": {
+   "sheet": "Diss Rapper",
+   "name": "Royalties",
+   "rarity": "Epic",
+   "type": "Power",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 3,
+     "text": "Until the end of the fight: Whenever you trigger Ovation, Shutdown or Tumult, gain 1 Energy (max 2 per turn).\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 3,
+     "text": "Until the end of the fight: Whenever you trigger Ovation, Shutdown or Tumult, gain 2 Energy (max 2 per turn).\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 3,
+     "text": "Until the end of the fight: Whenever you trigger Ovation, Shutdown or Tumult, gain 1 Energy (max 2 per turn) and draw 1 card.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 3,
+     "text": "Until the end of the fight: Whenever you trigger Ovation, Shutdown or Tumult, gain 2 Energy (max 2 per turn) and draw 1 card.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -57525,6 +58200,51 @@
     }
    }
   },
+  "drexposed": {
+   "sheet": "Diss Rapper",
+   "name": "Exposed",
+   "rarity": "Legendary",
+   "type": "Attack",
+   "target": "Single enemy",
+   "v": {
+    "N": {
+     "cost": 4,
+     "text": "Remove all buffs and debuffs from the target.\nDeal 5 damage per stack removed (max 300).",
+     "dmg": 1,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 4,
+     "text": "Remove all buffs and debuffs from the target.\nDeal 7 damage per stack removed (max 400).",
+     "dmg": 1,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 4,
+     "text": "Remove all buffs and debuffs from the target.\nDeal 8 damage per stack removed (max 300).",
+     "dmg": 1,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 4,
+     "text": "Remove all buffs and debuffs from the target.\nDeal 11 damage per stack removed (max 400).",
+     "dmg": 1,
+     "hits": 1,
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
   "sggoat": {
    "sheet": "Diss Rapper",
    "name": "G.O.A.T.",
@@ -57562,6 +58282,51 @@
     "FU": {
      "cost": 3,
      "text": "Until the end of the fight: Your Choose cards always do both sides. If already active: draw 3 cards instead.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    }
+   }
+  },
+  "drhypeman": {
+   "sheet": "Diss Rapper",
+   "name": "Hype Man",
+   "rarity": "Legendary",
+   "type": "Power",
+   "target": "No target",
+   "v": {
+    "N": {
+     "cost": 3,
+     "text": "Until the end of the fight: At turn start, each hero loses 2 stacks of a random debuff. Gain 1 Hype per debuff fully removed.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "U": {
+     "cost": 3,
+     "text": "Until the end of the fight: At turn start, each hero loses 3 stacks of a random debuff. Gain 1 Hype per debuff fully removed.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "F": {
+     "cost": 3,
+     "text": "Until the end of the fight: At turn start, each hero loses 2 stacks of a random debuff. Gain 2 Hype per debuff fully removed.\nVanish",
+     "dmg": "",
+     "hits": "",
+     "block": "",
+     "heal": "",
+     "status": ""
+    },
+    "FU": {
+     "cost": 3,
+     "text": "Until the end of the fight: At turn start, each hero loses 3 stacks of a random debuff. Gain 2 Hype per debuff fully removed.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
