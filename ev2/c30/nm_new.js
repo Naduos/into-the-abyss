@@ -105,8 +105,15 @@ const SX = {
 };
 window.NM_SIPH_SX = SX;
 const SX_COUNT = new Set(['fury', 'momentum', 'dwLucid', 'thLuck', 'thStreak', 'thRigged', 'depth', 'combo', 'reach', 'koInvul', 'koPrep', 'koLock', 'immortal', 'dmzDodge', 'invest', 'catalyst', 'acWhisper', 'dwReverie', 'dwPact', 'sgDT', 'sgViralOn', 'c3wep', 'paybackNext']);
+/* 18.12.: nie stehlen/verringern: Taunt und Ziel-Mechaniken, Ueberlebens-Schalter, Gegner-/Boss-eigene Status, Kampfregeln */
+const NM_SIPH_NO = new Set(['witching', 'wings', 'bened', 'constel', 'promise', 'vowHeal', 'bastionThorns', 'arenaDom', 'arenaGuard', 'celEclipse', 'c3guard', 'sgWall', 'sgFanFav', 'sgAfterglow', 'sgResid', 'sgCrowd',
+  'sfSpite', 'sfMoC', 'sfNW', 'sfAtt', 'sfRoutine', 'sfUndying', 'rbGreater', 'rbEndure', 'rbMaster', 'rbPres', 'rbConv', 'rbLiving', 'toxmight', 'koLock', 'koPrep', 'dmhitback', 'dmrehab', 'taunt', 'tauntAll', 'provoke', 'stealth', 'invis', 'intangible', 'koInvul', 'immortal', 'sgRequiemOn', 'sgReqT', 'sgLegends', 'raHorizon', 'sgShare',
+  'armor', 'aegis', 'sunRad', 'corona', 'reservoir', 'dmzTemp', 'c3oath', 'sfPrep', 'rbPrime', 'paybackNext']);
 let NM_PWR = null;                                                                  // kampflange Power-Effekte (Tooltip "(buff)"), einmal ermittelt
-const nmPwr = k => { if(!NM_PWR){ NM_PWR = new Set(); for(const [q, st] of Object.entries(STATUS)){ let t = ''; try { t = typeof st.tip === 'function' ? st.tip(3) : (st.tip || ''); } catch(x){} if(/\(buff/i.test(String(t))) NM_PWR.add(q); } } return NM_PWR.has(k); };
+const nmPwr = k => { if(!NM_PWR){ NM_PWR = new Set(); for(const [q, st] of Object.entries(STATUS)){ let t = ''; try { t = typeof st.tip === 'function' ? st.tip(3) : (st.tip || ''); } catch(x){} if(/\((buff|power)/i.test(String(t)) || /rest of the fight|whole fight|end of the fight|this fight|Ends with the fight|at the start of each|after each enemy turn|[Ww]henever|[Ww]hile Taunting|while you have|each round|every \d+(st|nd|rd|th) /.test(String(t))) NM_PWR.add(q); }   /* kampflange/ausloesende Effekte */
+    /* 18.12.: alle Status, die eine Power-Karte setzt, sind kampflange Power-Effekte und weder stehlbar noch verringerbar */
+    try { for(const d of Object.values(CARDS)){ if(d && d.type === 'buff'){ if(d.buff && d.buff.key) NM_PWR.add(d.buff.key); if(d.ax && d.ax.buffKey) NM_PWR.add(d.ax.buffKey); } } } catch(x){}
+    for(const q of NM_SIPH_NO) NM_PWR.add(q); } return NM_PWR.has(k); };
 const nmSiphOk = (h, k) => { const st = STATUS[k], n = h.status[k];
   return typeof n === 'number' && n > 0 && st && !st.locked && !st.flag && !DEBUFF_SET.has(k) && k !== 'corruption' && k !== 'taunt' && !nmPwr(k) && !(typeof isLockedBuff === 'function' && isLockedBuff(h, k)); };
 window.nmSiphPool = h => Object.keys(h.status || {}).filter(k => nmSiphOk(h, k)).sort();
