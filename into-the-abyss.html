@@ -7611,7 +7611,7 @@ for(let k = 0; k < times && alive().length; k++){
 const dmg = Math.round(sv.atk * (1 + (sv.next || 0) / 100)); sv.next = 0;
 if(d.aoe) for(let q = 0; q < (d.hits || 1) && alive().length; q++){ for(const e of alive().slice()) svHit(h, sv, e, dmg); if(q + 1 < (d.hits || 1)) await sleep(200); }
 else { const e = d.back ? backPrimary(alive()) : pick(alive()); svHit(h, sv, e, dmg); }
-if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg * pwv(h, 'heartabyss', 'pct') / 100); for(const e of alive().slice()) svHit(h, sv, e, sp); }
+if(sv.key === 'spawn' && h.status.heartabyss && alive().length){ const sp = Math.floor(dmg * pwv(h, 'heartabyss', 'pct') / 100); c3CrRun(c3CrGet(h, 'heartabyss'), () => { for(const e of alive().slice()) svHit(h, sv, e, sp); }); }
 if(h.status.mutation){ sv.atk += h.status.mutation; floatText(h, `${d.name} +${h.status.mutation}`, 'gold-f'); }
 await sleep(220);
 }
@@ -10707,7 +10707,7 @@ if(h.status.glEndure && b0 > 0) h.kxEndure = (h.kxEndure || 0) + h.status.glEndu
 if(h.status.counterhit && h.block > 0 && e && !e.dead && e.hp > 0){
 const v = Math.round(h.block * h.status.counterhit / 100);
 if(!PREVIEW) try { glCounterhitFx(h, e); } catch(er){}
-const a0 = S.actor; S.actor = h; dealDamage(e, v); S.actor = a0;
+const a0 = S.actor; S.actor = h; c3CrRun(c3CrGet(h, 'counterhit'), () => dealDamage(e, v)); S.actor = a0;
 if(e.hp <= 0) killEnemy(e);
 }
 }
@@ -22439,6 +22439,7 @@ const ev = S.event, lv = $('#evLeave'); key = 'ev|' + S.room + '|' + ev.type;
 if(AUTO_LV.key !== key){ AUTO_LV.key = key; AUTO_LV.had = false; AUTO_LV.since = 0; }
 const acts = [...roomScreen.querySelectorAll(AUTO_LV_ACT)].filter(b => b.id !== 'evLeave' && !b.classList.contains('ev2-hero') && b.offsetParent !== null);
 if(acts.length){ AUTO_LV.had = true; AUTO_LV.since = 0; return; }
+if(typeof anfOtherCan === 'function' && anfOtherCan(ev)){ AUTO_LV.had = true; AUTO_LV.since = 0; return; }
 const slots = playerSlots(), leftN = slots.filter(sl => (ev.leaveOk || {})[sl]).length;
 ready = !!lv && !lv.disabled && !(ev.leaveOk || {})[myRole()] && (AUTO_LV.had || leftN > 0);
 go = () => lv.click();
@@ -33420,7 +33421,7 @@ if(!td && !ud) return;
 if(!PREVIEW) try { c3VictoryFx(h); } catch(x){}
 if(td){ c3Energy(h, 1); drawCards(h, td);
 const tg = alive().filter(x => x !== dead).sort((a, b) => b.hp - a.hp)[0]; if(tg) c3DuelSet(h, tg, td + 3); }
-if(ud){ applyStatus(h, 'strength', ud); gainBlock(h, pbAdd(h, 'c3undef', 8 + (ud - 3) * 4)); }
+if(ud){ applyStatus(h, 'strength', ud); gainBlock(h, pbAdd(h, 'c3undef', typeof undefBlk === 'function' ? undefBlk(h, ud) : 8 + (ud - 3) * 4)); }
 if(!PREVIEW) updateUnit(h);
 }
 
@@ -36960,7 +36961,7 @@ if(x.dwLuc > 0){ h.dwLucid = Math.min(DW_CAP, (h.dwLucid || 0) + x.dwLuc); if(!P
 if(c.dwCopy){
 for(const u of living()) if(u.spec === 'dreamweaver'){ u.dwLucid = Math.min(DW_CAP, (u.dwLucid || 0) + 1); if(!PREVIEW) updateUnit(u); }
 const dmg = h.status.dwDreamIn || 0, dr = h.status.dwLDreamer || 0;
-if(dmg && alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; dealDamage(e, typeof pbAdd === 'function' ? pbAdd(h, 'dwDreamIn', dmg) : dmg); if(e.hp <= 0) killEnemy(e); S.actor = pa; gainBlock(h, pbAdd(h, 'dwDreamIn', dmg), true); }
+if(dmg && alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; c3CrRun(c3CrGet(h, 'dwDreamIn'), () => dealDamage(e, typeof pbAdd === 'function' ? pbAdd(h, 'dwDreamIn', dmg) : dmg)); if(e.hp <= 0) killEnemy(e); S.actor = pa; gainBlock(h, pbAdd(h, 'dwDreamIn', dmg), true); }
 if(dr && (h.dwLucid || 0) >= dwLDThr(h)) drawCards(h, dr);
 if(!PREVIEW) updateUnit(h);
 } else if((!c.tmp || s.exhaust) && !c.sgTok && !c.sgEcho && d.type !== 'buff' && !s.banish){
@@ -37272,12 +37273,12 @@ if(!PREVIEW) updateUnit(h);
 if(jackpot){
 thJackpotFx(h);
 const hd = h.status.thHotDice || 0, sf = h.status.thShared || 0;
-if(hd && alive().length){ const pa = S.actor; S.actor = h; for(const e of alive().slice()){ dealDamage(e, hd); if(e.hp <= 0) killEnemy(e); } S.actor = pa; await sleep(PREVIEW ? 0 : 200); }
+if(hd && alive().length){ const pa = S.actor; S.actor = h; for(const e of alive().slice()){ c3CrRun(c3CrGet(h, 'thHotDice'), () => dealDamage(e, hd)); if(e.hp <= 0) killEnemy(e); } S.actor = pa; await sleep(PREVIEW ? 0 : 200); }
 if(sf){ const fx = c3fx(h, 'thShared'); for(const u of living()){ c3Energy(u, sf); if(fx) drawCards(u, 1); } }
 }
 if(low && h.status.thSore && !h.dead){
 const n = h.status.thSore;
-if(alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; dealDamage(e, typeof pbAdd === 'function' ? pbAdd(h, 'thSore', n) : n); if(e.hp <= 0) killEnemy(e); S.actor = pa; }
+if(alive().length){ const e = pick(alive()), pa = S.actor; S.actor = h; c3CrRun(c3CrGet(h, 'thSore'), () => dealDamage(e, typeof pbAdd === 'function' ? pbAdd(h, 'thSore', n) : n)); if(e.hp <= 0) killEnemy(e); S.actor = pa; }
 gainBlock(h, pbAdd(h, 'thSore', n), true);
 }
 checkHeroDeaths();
@@ -38655,6 +38656,8 @@ c.buffText = 'HP thresholds 85%, 60%, 35%. Attacks +3 damage per threshold you a
 c.buffTextUp = 'HP thresholds <b class="up">90%, 65%, 40%</b>. Attacks <b class="up">+4</b> damage per threshold you are below. Once per turn while below 25% HP: heal up to <b class="up">40%</b> HP.';
 c.upText = '90/65/40, +4, heal up to 40%';
 })();
+
+if(typeof CARDS !== 'undefined' && CARDS.starfall) CARDS.starfall.cost = 3;
 
 
 
@@ -47942,6 +47945,7 @@ GEM_FLEX.dmg.fields.push('sfTakeN');
 const sfEarned = h => (h && h.sfPM) || 0;
 function sfGainPM(h, n){
 if(!h || h.dead || !(n > 0)) return 0;
+try { if(typeof gm4RtHook === 'function') n = gm4RtHook('sfProt', n, true); } catch(e){}
 const g = Math.min(Math.floor(n), PM_MAX - sfEarned(h)); if(g <= 0) return 0;
 if(PREVIEW) return g;
 h.sfPM = sfEarned(h) + g; h.gold = (h.gold || 0) + g; histGold(h, g); floatText(h, `+${g} ${PM}`, 'gold-f'); updateCounters(); updateUnit(h); return g; }
@@ -56897,6 +56901,11 @@ if(c && canUpgrade(c)){ ev.upBy = ev.upBy || {}; ev.upBy[h.id] = (ev.upBy[h.id] 
 } catch(e){}
 return _anfEa.apply(this, arguments);
 }; }
+
+
+function anfOtherCan(ev){
+try { if(!ev || ev.type !== 'anomaly') return false;
+return heroList().some(h => anfCanAct(ev, h) && h.gold >= anomTries(ev, h.id) * 10 && (h.deck || []).some(c => !cardD(c).noRemove)); } catch(e){ return false; } }
 
 
 (() => {
@@ -68985,6 +68994,155 @@ try { const x = s.kx || {}; if(x.veins || x.sangPer || (s.buff && s.buff.key ===
 
 
 
+
+
+const VAMP_EXTRA = {dw2_dreamwithin:'dwDreamIn', th2_soreloser:'thSore', th2_hotdice:'thHotDice', gcounterhit:'counterhit', heartabyss:'heartabyss'};
+C3_CARRY_DIRECT.push('dwDreamIn', 'thSore', 'thHotDice', 'counterhit', 'heartabyss', 'awakening');
+const vampOk = c => { const d = c && cardD(c); return !!(d && (VAMP_EXTRA[c.key] || ((d.summon || (d.buff && C3_CARRY_DIRECT.includes(d.buff.key))) && c3IsCarrier(c)))); };
+{ const _cs = canSocket; canSocket = function(c, g){
+const r = _cs.apply(this, arguments);
+try { if(r && g && g.type === 'vampire' && !g.rune && vampOk(c) && /^(Attacks only|No own damage on this card)$/.test(r)) return null; } catch(e){}
+return r; }; }
+{ const _st = stats; stats = function(c){
+const s = _st.apply(this, arguments);
+try { if(c && s && !s.carryDirect && (c.gems || []).some(g => g && g.type === 'vampire' && !g.rune) && vampOk(c)){
+const v = c.gems.filter(g => g && g.type === 'vampire' && !g.rune).reduce((a, g) => a + (g.tier - 1) * (g.fleeting ? FLEET_MULT : 1), 0);
+if(v > 0){ s.carry = c3CrAdd(s.carry || null, {vamp:v}); s.leech = 0; s.leechCap = 0; } } } catch(e){}
+return s; }; }
+
+{ const _ca = checkAwaken; checkAwaken = function(h){
+const prev = SVGEM_CR; try { const P = c3CrGet(h, 'awakening'); if(P) SVGEM_CR = {key:'sleeper', p:{...P}}; } catch(e){}
+try { return _ca.apply(this, arguments); } finally { SVGEM_CR = prev; } }; }
+
+
+
+
+GM4_B.kx.push('wcStr', 'wcStr50'); GM4_B.ax.push('rfHarm'); GMV_C = null;
+
+const undefBlk0 = c => { try { const s = stats({...c, gems:(c.gems || []).filter(g => !g || g.rune || !GM4_NAMES[g.type])}); return 8 + ((s.buff && s.buff.n || 3) - 3) * 4; } catch(e){ return 8; } };
+{ const _kp = krPost; krPost = async function(h, c){
+try { if(h && c && c.key === 'c3_undefeated' && !PREVIEW) h.c3undefB = (h.c3undefB || 0) + undefBlk0(c); } catch(e){}
+return _kp.apply(this, arguments); }; }
+{ const _fs = krFightStart; krFightStart = function(h){ if(h) delete h.c3undefB; return _fs.apply(this, arguments); }; }
+const undefBlk = (h, n) => h && h.c3undefB ? h.c3undefB : 8 + (n - 3) * 4;
+STATUS.c3undef.tip = (n, u) => `Undefeated (buff): Victory – gain ${n} Strength and ${undefBlk(u, n)} Block.`;
+
+const GEM_ALL_PAIRS = [['burn', 'burnAll'], ['poison', 'poisonAll'], ['ice', 'iceAll'], ['mark', 'markAll'], ['dream', 'dreamAll'], ['weak', 'weakAll'], ['vuln', 'vulnAll']];
+{ const _st = stats; stats = function(c){
+const s = _st.apply(this, arguments);
+try { if(c && s && (c.gems || []).length && GEM_ALL_PAIRS.some(([a, b]) => s[a] > 0 && s[b] > 0)){
+const s0 = _st.call(this, {...c, gems:[]});
+for(const [a, b] of GEM_ALL_PAIRS) if(s[a] > 0 && s[b] > 0 && !(s0[a] > 0) && s0[b] > 0){ s[b] += s[a]; s[a] = 0; } } } catch(e){}
+return s; }; }
+
+
+const GM4_X = {
+ko_cover:{b:['ax.c3g']}, ko_gloves:{b:['ax.c3n', 'ax.c3p']}, ko_hard:{b:['ax.c3n']}, ko_round1:{b:['ax.c3p']},
+de_snarefield:{b:['ax.c3m'], d:['ax.c3n']}, de_springsnare:{b:['ax.c3m']}, sf_gift_cw_def:{b:['ax.cwEs']}, sf_gift_sn_off:{b:['ax.sfPb']},
+sfg_collection:{b:['ax.sfPM']}, sgclearvoice:{b:['ax.cvW']}, sgdescant:{b:['ax.dsW']}, sp_bear:{b:['ax.guardT']},
+c3_daydream:{d:['ax.c3n']}, c3_guardsleep:{d:['ax.c3n']}, dmx_prickly:{d:['ax.dmzN']}, execmark:{d:['ax.backVuln']}, purgingvenom:{d:['ax.purge']},
+sq_t_grip:{d:['ax.nbVuln']}, plagueengine:{d:['ax.pw_plagueEng_poison']},
+plaguegarden:{d:['buff.n']}, dmtouched:{d:['buff.n']}, thermalshock:{d:['buff.n']}, de_trapinstinct:{d:['buff.n']}, de_huntfocus:{d:['buff.n']}, de_crossfire:{d:['buff.n']}};
+let GM4_CUR = null;
+function gm4XMap(s, side, fn){
+const X = GM4_CUR && GM4_X[GM4_CUR]; const L = X && X[side]; if(!L) return false; let any = false;
+for(const p of L){ const [o, f] = p.split('.');
+if(o === 'buff'){ if(s.buff && s.buff.n > 0){ s.buff = {...s.buff, n:fn(s.buff.n)}; any = true; } }
+else if(o === 'top'){ if(s[f] > 0){ s[f] = fn(s[f]); any = true; } }
+else if(s[o] && s[o][f] > 0){ s[o] = {...s[o], [f]:fn(s[o][f])}; any = true; } }
+return any; }
+{ const _m = gm4Map; gm4Map = function(s, F, fn){
+const X = GM4_CUR && GM4_X[GM4_CUR];
+if(X && F === GM4_D && X.d && X.d.includes('buff.n')){ const b = s.buff; s.buff = null; const r = _m.apply(this, arguments); s.buff = b; return gm4XMap(s, 'd', fn) || r; }
+if(X && F === GM4_B && X.d && X.d.includes('buff.n')){ const b = s.buff; s.buff = null; const r = _m.apply(this, arguments); s.buff = b; return gm4XMap(s, 'b', fn) || r; }
+const r = _m.apply(this, arguments);
+return gm4XMap(s, F === GM4_B ? 'b' : F === GM4_D ? 'd' : '', fn) || r; }; }
+{ const _st = stats; stats = function(c){ const pv = GM4_CUR; GM4_CUR = c && c.key; try { return _st.apply(this, arguments); } finally { GM4_CUR = pv; } }; }
+{ const _hc = gm4HasC; gm4HasC = function(c){ const pv = GM4_CUR; GM4_CUR = c && c.key; try { return _hc.apply(this, arguments); } finally { GM4_CUR = pv; } }; }
+
+{ const _st = stats; stats = function(c){
+const s = _st.apply(this, arguments);
+try { const X = c && GM4_X[c.key]; if(X && s && (c.gems || []).some(g => g && !g.rune && GM4_NAMES[g.type])){
+let pb = 0, pd = 0; for(const g of c.gems){ if(!g || g.rune || !GM4_NAMES[g.type]) continue; const p = gm4Pc(g); if(g.type !== 'malicegem') pb += p; if(g.type !== 'bolstergem') pd += p; }
+const s0 = _st.call(this, {...c, gems:c.gems.filter(g => !g || g.rune || !GM4_NAMES[g.type])});
+const get = (o, p) => { const [a, f] = p.split('.'); return a === 'buff' ? o.buff && o.buff.n : a === 'top' ? o[f] : o[a] && o[a][f]; };
+for(const [side, pc] of [['b', pb], ['d', pd]]) if(pc && X[side]) for(const p of X[side]){ const v = get(s, p), v0 = get(s0, p);
+if(v > 0 && v === v0){ const [a, f] = p.split('.'), n = gm4Up(v, pc);
+if(a === 'buff') s.buff = {...s.buff, n}; else if(a === 'top') s[f] = n; else s[a] = {...s[a], [f]:n}; } } } } catch(e){}
+return s; }; }
+
+const GM4_TRAP = new Set(['c3_snarepurse', 'c3_houseoftraps']);
+const GM4_RT = new Set(['jugtoss', 'sgcounterpoint', 'sgcrescendo', 'ko_transfer', 'ko_mighty', 'ko_turtle', 'dmx_jab', 'sfg_shakedown',
+'lucidnightmare', 'rb_sunderingedge', 'rb_shatteringverdict', 'ra_shatterline', 'ra_vectorshift',
+'cw_resonantremedy', 'cw_wellspringthread', 'cw_reckoningthread', 'sf_gift_cw_off', 'cw_harmonicconvergence']);
+const GM4_RE = () => { if(GM4_RE.v) return GM4_RE.v; const m = {'Soul Essence':'cwEss', Weak:'weak', Vulnerable:'vulnerable', Strength:'strength', Thorns:'thorns', Momentum:'momentum', Dream:'dream', Poison:'poison', Burn:'burn', Mark:'mark'};
+for(const k in STATUS){ const L = (typeof STATUS_LABEL !== 'undefined' && STATUS_LABEL[k]) || ''; if(L && L.length > 2 && !m[L] && !/^(Block|Energy|Gold|HP|Depth|Sanity)$/.test(L)) m[L] = k; }
+const names = Object.keys(m).sort((a, b) => b.length - a.length).map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+return GM4_RE.v = {m, re:new RegExp('(gains?|Gain|apply|Apply|applies)( (?:<[^>]+>)*)(\\d+)((?:<\\/[^>]+>)*) ((?:<span[^>]*>)?)(' + names.join('|') + ')\\b', 'g')}; };
+const gm4Side = (verb, key) => /pply|applies/.test(verb) || DEBUFF_SET.has(key) ? 'd' : 'b';
+function gm4RtInfo(key){
+if(!GM4_RT.has(key) && !GM4_TRAP.has(key)) return null; gm4RtInfo.c = gm4RtInfo.c || {}; if(key in gm4RtInfo.c) return gm4RtInfo.c[key];
+const R = GM4_RE(), I = {b:new Set(), d:new Set()}; let t = ''; try { t = _gm4Desc0({key, id:-7, gems:[]}); } catch(e){}
+for(const x of t.matchAll(R.re)){ const k = R.m[x[6]]; if(k) I[gm4Side(x[1], k)].add(k); }
+return gm4RtInfo.c[key] = (I.b.size || I.d.size) ? I : null; }
+const gm4Pcts = c => { let pb = 0, pd = 0; for(const g of (c && c.gems) || []){ if(!g || g.rune || !GM4_NAMES[g.type]) continue; const p = gm4Pc(g); if(g.type !== 'malicegem') pb += p; if(g.type !== 'bolstergem') pd += p; } return {pb, pd}; };
+const _gm4Desc0 = cardDesc;
+{ const _cs = canSocket; canSocket = function(c, g){
+const r = _cs.apply(this, arguments);
+try { if(r && g && !g.rune && GM4_NAMES[g.type] && c && /only$/.test(r)){ const I = gm4RtInfo(c.key);
+if(I && (g.type === 'bolstergem' ? I.b.size : g.type === 'malicegem' ? I.d.size : I.b.size || I.d.size)) return null; } } catch(e){}
+return r; }; }
+{ const _hc = gm4HasC; gm4HasC = function(c){ const r = _hc.apply(this, arguments); try { const I = c && gm4RtInfo(c.key); if(I) return {b:r.b || I.b.size > 0, d:r.d || I.d.size > 0}; } catch(e){} return r; }; }
+{ const _cd = cardDesc; cardDesc = function(c){
+let t = _cd.apply(this, arguments);
+try { const I = c && gm4RtInfo(c.key); if(I && typeof t === 'string'){ const {pb, pd} = gm4Pcts(c); if(pb || pd){ const R = GM4_RE();
+t = t.replace(R.re, (m, v, a, n, z, sp, L) => { const k = R.m[L], sd = gm4Side(v, k), p = sd === 'b' ? pb : pd; if(!k || !p || !I[sd].has(k)) return m;
+return `${v} <b class="up">${gm4Up(+n, p)}</b> ${sp}${L}`; }); } } } catch(e){}
+return t; }; }
+const GM4_RT_TXT = new Set(['rb_shatteringverdict']);
+const GM4_RT_ONCE = new Set(['ko_turtle']);
+let GM4_RTC = null;
+const gm4Rt = (k, n, hero) => { const X = GM4_RTC; if(!X || X.busy || !(n > 0)) return n; const sd = X.I.d.has(k) && !hero ? 'd' : X.I.b.has(k) && hero ? 'b' : ''; const p = sd === 'b' ? X.pb : sd === 'd' ? X.pd : 0; if(!p || X.used) return n; if(X.once) X.used = true; return gm4Up(n, p); };
+{ const _pc = playCard; playCard = async function(h, i){
+const c = h && h.hand && h.hand[i], pv = GM4_RTC; let set = false;
+try { const I = c && !GM4_RT_TXT.has(c.key) && !GM4_TRAP.has(c.key) && gm4RtInfo(c.key); if(I){ const P = gm4Pcts(c); if(P.pb || P.pd){ GM4_RTC = {I, ...P, once:GM4_RT_ONCE.has(c.key)}; set = true; } } } catch(e){}
+try { return await _pc.apply(this, arguments); } finally { if(set) GM4_RTC = pv; } }; }
+const gm4Busy = (fn, self, a) => { const X = GM4_RTC, pv = X.busy; X.busy = true; try { return fn.apply(self, a); } finally { X.busy = pv; } };
+{ const _as = applyStatus; applyStatus = function(u, key, n){ if(GM4_RTC && !GM4_RTC.busy && u){ const a = [...arguments]; a[2] = gm4Rt(key, n, !!u.hero); return gm4Busy(_as, this, a); } return _as.apply(this, arguments); }; }
+{ const _gm = gainMomentum; gainMomentum = function(h, n){ if(GM4_RTC && !GM4_RTC.busy && h){ const a = [...arguments]; a[1] = gm4Rt('momentum', n, true); return gm4Busy(_gm, this, a); } return _gm.apply(this, arguments); }; }
+{ const _gf = gainFury; gainFury = function(h, n){ if(GM4_RTC && !GM4_RTC.busy && h){ const a = [...arguments]; a[1] = gm4Rt('fury', n, true); return gm4Busy(_gf, this, a); } return _gf.apply(this, arguments); }; }
+function gm4RtHook(k, n, hero){ if(!GM4_RTC || GM4_RTC.busy) return n; return gm4Rt(k, n, hero); }
+{ const _ad = addDream; addDream = function(e, n){ if(GM4_RTC && !GM4_RTC.busy && e && !e.hero){ const a = [...arguments]; a[1] = gm4Rt('dream', n, false); return gm4Busy(_ad, this, a); } return _ad.apply(this, arguments); }; }
+if(typeof window.cwGainEssence === 'function'){ const _ge = window.cwGainEssence; window.cwGainEssence = function(h, n){ if(!GM4_RTC || GM4_RTC.busy) return _ge.call(this, h, n); return gm4Busy(_ge, this, [h, gm4Rt('cwEss', n, true)]); }; }
+
+function gm4CwSides(r, vi){ const o = {}, R = GM4_RE(); for(const l of r.lines){ const t = Array.isArray(l) ? l[vi | 0] : l; if(!t) continue;
+t.replace(/(\w+) \{(\d+)\}( more)? ([A-Z][A-Za-z]+(?: [A-Z][a-z]+)?)/g, (m, v, i, mo, L) => { const k = R.m[L]; if(k && !/^(per|for)$/.test(v)) o[+i] = /pply/.test(v) || DEBUFF_SET.has(k) ? 'd' : 'b'; return m; }); } return o; }
+{ const _sa = c3ValSlotAdd; c3ValSlotAdd = function(r, c, vi, skip){
+const add = _sa.apply(this, arguments);
+try { if(r && c && r.key && r.slots){ const {pb, pd} = gm4Pcts(c); if(pb || pd){ const S2 = gm4CwSides(r, vi);
+for(const i in S2){ const p = S2[i] === 'b' ? pb : pd; if(!p) continue; const v = r.slots[i][vi | 0] + add[i]; if(v > 0) add[i] += gm4Up(v, p) - v; } } } } catch(e){}
+return add; }; }
+const gm4CwInfo = c => { try { const d = c && cardD(c), r = d && ((d.cw && d.cw.r) || (d.sf && d.sf.r)); if(!r) return null; const o = gm4CwSides(r, 0), v = Object.values(o); return v.length ? {b:v.includes('b'), d:v.includes('d')} : null; } catch(e){ return null; } };
+{ const _cs = canSocket; canSocket = function(c, g){
+const r = _cs.apply(this, arguments);
+try { if(r && g && !g.rune && GM4_NAMES[g.type] && /only$/.test(r)){ const I = gm4CwInfo(c); if(I && (g.type === 'bolstergem' ? I.b : g.type === 'malicegem' ? I.d : I.b || I.d)) return null; } } catch(e){}
+return r; }; }
+{ const _hc = gm4HasC; gm4HasC = function(c){ const r = _hc.apply(this, arguments); try { const I = gm4CwInfo(c); if(I) return {b:r.b || I.b, d:r.d || I.d}; } catch(e){} return r; }; }
+
+let GM4_TRAPC = null;
+{ const _pc = playCard; playCard = async function(h, i){
+const c = h && h.hand && h.hand[i], pv = GM4_TRAPC; let set = false;
+try { if(c && GM4_TRAP.has(c.key)){ const P = gm4Pcts(c); if(P.pb || P.pd){ GM4_TRAPC = {key:c.key, ...P}; set = true; } } } catch(e){}
+try { return await _pc.apply(this, arguments); } finally { if(set) GM4_TRAPC = pv; } }; }
+{ const _ts = c3SetTrap; c3SetTrap = function(h, e, key, v){ if(GM4_TRAPC) v = {...(v || {}), gm4:{...GM4_TRAPC}}; return _ts.call(this, h, e, key, v); }; }
+for(const k in C3_TRAPS){ const D = C3_TRAPS[k];
+if(typeof D.fire === 'function'){ const _f = D.fire; D.fire = async function(h, e, t){ const G = t && t.gm4; if(!G) return _f.apply(this, arguments);
+const pv = GM4_RTC; GM4_RTC = {I:gm4RtInfo(G.key) || {b:new Set(), d:new Set()}, pb:G.pb, pd:G.pd}; try { return await _f.apply(this, arguments); } finally { GM4_RTC = pv; } }; }
+if(typeof D.tip === 'function'){ const _t = D.tip; D.tip = function(t){ let r = _t.apply(this, arguments);
+try { const G = t && t.gm4; if(G && G.pd && typeof r === 'string') r = r.replace(/(\d+) (Weak|Vulnerable)\b/g, (m, n, L) => `${gm4Up(+n, G.pd)} ${L}`); } catch(e){} return r; }; } }
+
+
+
 window.NM_AFFIX_SVG = {
 "ascending": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#2e0a0a' stroke='#ff5a44' stroke-width='2.5'/><path d='M10.5 31H15V28H10.5ZM17.75 31H22.25V25H17.75ZM25 31H29.5V22H25Z' fill='#7a1a16' stroke='#140a1c' stroke-width='1' stroke-linejoin='round'/><path d='M20 6L29 15.5H24V24H16V15.5H11Z' fill='#ff5a44' stroke='#140a1c' stroke-width='1.2' stroke-linejoin='round'/><path d='M20 6L29 15.5H24V24H20Z' fill='#c22a22'/><path d='M20 6L29 15.5H24V24H16V15.5H11Z' fill='none' stroke='#140a1c' stroke-width='1.2' stroke-linejoin='round'/><path d='M13.4 14.6L19.4 8.3' fill='none' stroke='#fff' stroke-width='1' stroke-linecap='round' opacity='.55'/><path d='M17.6 16.5V21.6' fill='none' stroke='#fff' stroke-width='.8' stroke-linecap='round' opacity='.4'/></svg>",
 "venomous": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#0e2a0a' stroke='#6ad83a' stroke-width='2.5'/><path d='M8.5 11.5Q20 17.5 31.5 11.5L30.5 15.5Q20 20.5 9.5 15.5Z' fill='#2e7a1e' stroke='#140a1c' stroke-width='1.1' stroke-linejoin='round'/><path d='M20 17.6Q26 17.4 30.5 15.5L31.5 11.5Q26 14.6 20 15Z' fill='#1e5212'/><path d='M12.6 15.4Q13.4 22 16.6 26.6Q17 21.4 17.6 17.4Z' fill='#f4f0dc' stroke='#140a1c' stroke-width='1.1' stroke-linejoin='round'/><path d='M15.4 17.2Q15.8 22 16.6 26.6Q17 21.4 17.6 17.4Z' fill='#c8c0a0'/><path d='M22.4 17.4Q23 21.4 23.4 26.6Q26.6 22 27.4 15.4Z' fill='#f4f0dc' stroke='#140a1c' stroke-width='1.1' stroke-linejoin='round'/><path d='M24.6 17.2Q24.2 22 23.4 26.6Q26.6 22 27.4 15.4Z' fill='#c8c0a0'/><path d='M23.4 27.2Q25.53 30.32 25.53 31.46A2.13 2.13 0 0 1 21.27 31.46Q21.27 30.32 23.4 27.2Z' fill='#7ae04a' stroke='#140a1c' stroke-width='.9' stroke-linejoin='round'/><path d='M23.4 28.18Q25.04 30.48 25.04 31.46A1.64 1.64 0 0 1 23.4 33.1Z' fill='#2e7a1e' opacity='.55'/><path d='M16.6 28.4Q18.16 30.68 18.16 31.52A1.56 1.56 0 0 1 15.04 31.52Q15.04 30.68 16.6 28.4Z' fill='#7ae04a' stroke='#140a1c' stroke-width='.9' stroke-linejoin='round'/><path d='M16.6 29.12Q17.8 30.8 17.8 31.52A1.2 1.2 0 0 1 16.6 32.72Z' fill='#2e7a1e' opacity='.55'/><path d='M11.5 13.5Q16 15.6 19 15.9' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.45'/></svg>",
@@ -69004,6 +69162,16 @@ window.NM_AFFIX_SVG = {
 "lacerating": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#300610' stroke='#ff3a4a' stroke-width='2.5'/><path d='M8.6 15.6Q16 11.4 25.4 7.6Q18.8 13.6 9.8 17.4Z' fill='#ff3a4a' stroke='#140a1c' stroke-width='1' stroke-linejoin='round'/><path d='M9.6 22.6Q19 16.6 30.6 11.6Q22 19.8 10.8 24.6Z' fill='#ff3a4a' stroke='#140a1c' stroke-width='1' stroke-linejoin='round'/><path d='M10.8 24.6Q22 19.8 30.6 11.6Q24 15.6 11 23.2Z' fill='#a8101e'/><path d='M13 29.4Q21.6 23.6 31.8 19.4Q24.6 26 14.2 31.2Z' fill='#ff3a4a' stroke='#140a1c' stroke-width='1' stroke-linejoin='round'/><path d='M14.2 31.2Q24.6 26 31.8 19.4Q25.6 23 14 30Z' fill='#a8101e'/><path d='M9.8 17.4Q18.8 13.6 25.4 7.6Q19 12 9.2 16.6Z' fill='#a8101e'/><path d='M11.6 15.2Q16 13 19.6 11.4' fill='none' stroke='#fff' stroke-width='.8' stroke-linecap='round' opacity='.55'/><path d='M13 21.8Q18.6 18.4 23.4 16.2' fill='none' stroke='#fff' stroke-width='.8' stroke-linecap='round' opacity='.55'/><path d='M17.6 24.8Q19.16 27.08 19.16 27.92A1.56 1.56 0 0 1 16.04 27.92Q16.04 27.08 17.6 24.8Z' fill='#ff2a3a' stroke='#140a1c' stroke-width='.9' stroke-linejoin='round'/><path d='M17.6 25.52Q18.8 27.2 18.8 27.92A1.2 1.2 0 0 1 17.6 29.12Z' fill='#8a0c1e' opacity='.55'/><path d='M24.2 26.4Q25.5 28.3 25.5 29A1.3 1.3 0 0 1 22.9 29Q22.9 28.3 24.2 26.4Z' fill='#ff2a3a' stroke='#140a1c' stroke-width='.9' stroke-linejoin='round'/><path d='M24.2 27Q25.2 28.4 25.2 29A1 1 0 0 1 24.2 30Z' fill='#8a0c1e' opacity='.55'/></svg>",
 "brutal": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#341204' stroke='#ff7a2a' stroke-width='2.5'/><path d='M10.4 31.6L18.8 21.4' fill='none' stroke='#140a1c' stroke-width='4.4' stroke-linecap='round' stroke-linejoin='round'/><path d='M10.4 31.6L18.8 21.4' fill='none' stroke='#8a5a2e' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/><path d='M16.2 22.2Q13.4 15.2 18 10.4Q23.2 6 28.6 9.4Q33 13.4 29.6 19.6Q24.6 25.6 16.2 22.2Z' fill='#b87a3a' stroke='#140a1c' stroke-width='1.2' stroke-linejoin='round'/><path d='M28.6 9.4Q33 13.4 29.6 19.6Q24.6 25.6 16.2 22.2Q24 21.6 27.6 16.8Q30 13 28.6 9.4Z' fill='#7a4a1e'/><path d='M16.2 22.2Q13.4 15.2 18 10.4Q23.2 6 28.6 9.4Q33 13.4 29.6 19.6Q24.6 25.6 16.2 22.2Z' fill='none' stroke='#140a1c' stroke-width='1.2' stroke-linejoin='round'/><path d='M17.4 10.6L15.6 7.4L19.4 9.2ZM23.4 7.6L24.4 4.2L25.6 8ZM30 11.4L33.6 10.6L31 13.6ZM31 18L34 19.8L30.2 20.4ZM24.6 23L25 26.6L22.8 23.8ZM15 15.6L11.6 15.2L14.6 18Z' fill='#e8e4dc' stroke='#140a1c' stroke-width='.8' stroke-linejoin='round'/><circle cx='20.6' cy='14.6' r='1.1' fill='#4a2a10'/><circle cx='25.2' cy='17.4' r='1.1' fill='#4a2a10'/><circle cx='21.4' cy='19.4' r='1' fill='#4a2a10'/><path d='M17 18Q16.4 13.6 19.6 11.4' fill='none' stroke='#fff' stroke-width='1' stroke-linecap='round' opacity='.5'/><path d='M7 12.4L10.4 14.4M6.4 17.6H10M8.4 8.4L11.4 11' stroke='#ff7a2a' stroke-width='1.3' stroke-linecap='round' opacity='.8'/></svg>"
 };
+
+Object.assign(window.NM_AFFIX_SVG, {
+"frenzied": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#300808' stroke='#ff3a2a' stroke-width='2.5'/><g transform='translate(20 21) scale(1.1) translate(-20 -21)'><path d='M20 31C13 26.2 8.6 21.8 8.6 16.6C8.6 12.9 11.3 10.2 14.6 10.2C17 10.2 18.8 11.6 20 13.4C21.2 11.6 23 10.2 25.4 10.2C28.7 10.2 31.4 12.9 31.4 16.6C31.4 21.8 27 26.2 20 31Z' fill='#521418'/><path d='M9 19.4L12.2 20.9L15.2 19.1L18.2 21L21.2 19.1L24.2 21L27.2 19.1L31 19.4C29.8 23.6 25.8 27.2 20 31C14.2 27.2 10.2 23.6 9 19.4Z' fill='#ff4a34'/><path d='M20 31C25.8 27.2 29.8 23.6 31 19.4L27.2 19.1L24.2 21L22.4 19.9C22.6 24 21.8 28 20 31Z' fill='#c4221c'/><path d='M9 19.4L12.2 20.9L15.2 19.1L18.2 21L21.2 19.1L24.2 21L27.2 19.1L31 19.4' fill='none' stroke='#140a1c' stroke-width='1.1' stroke-linejoin='round'/><path d='M20 31C13 26.2 8.6 21.8 8.6 16.6C8.6 12.9 11.3 10.2 14.6 10.2C17 10.2 18.8 11.6 20 13.4C21.2 11.6 23 10.2 25.4 10.2C28.7 10.2 31.4 12.9 31.4 16.6C31.4 21.8 27 26.2 20 31Z' fill='none' stroke='#140a1c' stroke-width='1.3' stroke-linejoin='round'/><path d='M11.6 15.2Q12.2 12.6 14.6 12.2' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.28'/><path d='M12.6 22.6Q14.6 25.4 17.4 27.2' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.45'/></g><g transform='translate(29.4 9.6)'><path d='M0-6.4C2.8-3.4 4.4-1 4.4 1.6A4.4 4.4 0 0 1-4.4 1.6C-4.4-.6-3.2-2.2-1.8-3.2C-1.6-1.6-.8-.6.2-.4C.6-2.6.4-4.6 0-6.4Z' fill='#ff4a34' stroke='#140a1c' stroke-width='1.2' stroke-linejoin='round'/><path d='M.2 2.6C1.6 2.2 2 .8 1.8-.4C2.8.6 3 1.8 2.6 3C2 4.4.6 4.6-.4 4.2Z' fill='#ffd25a'/></g></svg>",
+"disruptive": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#2a0826' stroke='#ff4ad0' stroke-width='2.5'/><path d='M7.2 15.2H11.6M6.4 24.4H10.2' stroke='#140a1c' stroke-width='3' stroke-linecap='round'/><path d='M7.2 15.2H11.6' stroke='#ff4ad0' stroke-width='1.4' stroke-linecap='round'/><path d='M6.4 24.4H10.2' stroke='#3ad6ff' stroke-width='1.4' stroke-linecap='round'/><circle cx='20' cy='20' r='9.6' fill='#3a8eff' stroke='#140a1c' stroke-width='1.3'/><path d='M20 29.6A9.6 9.6 0 0 0 29.6 20A9.6 9.6 0 0 0 26.4 12.9C27.4 18.6 25.2 25.6 20 29.6Z' fill='#2460cc'/><circle cx='20' cy='20' r='9.6' fill='none' stroke='#140a1c' stroke-width='1.3'/><path d='M25.4 11.4L22.2 16.6L25 18.6L20.6 24.2' fill='none' stroke='#140a1c' stroke-width='1.5' stroke-linejoin='round' stroke-linecap='round'/><path d='M27.6 8.2L30.4 7.4L29.8 10.2ZM31 12.4L33 12.8L31.8 14.2Z' fill='#7ab8ff' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='.9'/><path d='M13.6 17.4Q14.6 14 17.8 12.8' fill='none' stroke='#fff' stroke-width='1' stroke-linecap='round' opacity='.5'/><circle cx='28.6' cy='28.6' r='5' fill='#e8302a' stroke='#140a1c' stroke-width='1.2'/><path d='M28.6 26.1V31.1M26.1 28.6H31.1' stroke='#fff' stroke-width='1.6' stroke-linecap='round'/></svg>",
+"plated": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#221a0e' stroke='#d8a24a' stroke-width='2.5'/><path d='M9 22.6H31V25.4Q20 33 9 25.4Z' fill='#b8c6d4' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.2'/><path d='M20 25.6H31V25.4Q26.6 28.6 20 29.4Z' fill='#76879a'/><path d='M9 22.6H31V25.4Q20 33 9 25.4Z' fill='none' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.2'/><path d='M9.6 16.2H30.4V19Q20 26.4 9.6 19Z' fill='#c8d4e0' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.2'/><path d='M20 19.2H30.4V19Q26.2 22 20 22.8Z' fill='#7a8a9c'/><path d='M9.6 16.2H30.4V19Q20 26.4 9.6 19Z' fill='none' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.2'/><path d='M10.6 9.6H29.4V12.6Q20 19.8 10.6 12.6Z' fill='#dce6f0' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.2'/><path d='M20 12.8H29.4V12.6Q25.4 15.6 20 16.2Z' fill='#8a9aac'/><path d='M10.6 9.6H29.4V12.6Q20 19.8 10.6 12.6Z' fill='none' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.2'/><circle cx='13.4' cy='11.8' r='1' fill='#140a1c'/><circle cx='26.6' cy='11.8' r='1' fill='#140a1c'/><circle cx='12.4' cy='18.2' r='1' fill='#140a1c'/><circle cx='27.6' cy='18.2' r='1' fill='#140a1c'/><circle cx='11.8' cy='24.6' r='1' fill='#140a1c'/><circle cx='28.2' cy='24.6' r='1' fill='#140a1c'/><path d='M15.4 11.2H22.4' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.55'/><path d='M14.6 17.8H20' fill='none' stroke='#fff' stroke-width='.8' stroke-linecap='round' opacity='.35'/><path d='M31.2 4.8L32 7.4L34.6 7.8L32.2 8.8L32.2 11.4L31 9L28.4 9.4L30.4 7.8Z' fill='#ffd25a' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='.8'/></svg>",
+"splitting": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#142a08' stroke='#8ae04a' stroke-width='2.5'/><path d='M20 17.6C18 14.6 15.6 13.4 13 14C8.6 15 6.6 19 7 23C7.4 27.4 11 30 14.6 29.6C17 29.3 18.6 27.9 20 26.1C21.4 27.9 23 29.3 25.4 29.6C29 30 32.6 27.4 33 23C33.4 19 31.4 15 27 14C24.4 13.4 22 14.6 20 17.6Z' fill='#7ed84a' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.3'/><path d='M33 23C32.6 27.4 29 30 25.4 29.6C23 29.3 21.4 27.9 20 26.1C24 27.4 29.6 26.6 32.9 21.6ZM7.4 25.6C9 28.6 12 30 14.6 29.6C17 29.3 18.6 27.9 20 26.1C16.6 27.8 10.8 28.2 7.4 25.6Z' fill='#3e9a24'/><path d='M20 17.6C18 14.6 15.6 13.4 13 14C8.6 15 6.6 19 7 23C7.4 27.4 11 30 14.6 29.6C17 29.3 18.6 27.9 20 26.1C21.4 27.9 23 29.3 25.4 29.6C29 30 32.6 27.4 33 23C33.4 19 31.4 15 27 14C24.4 13.4 22 14.6 20 17.6Z' fill='none' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.3'/><path d='M20 18.6V20.2M20 22V23.6M20 25.2V25.8' stroke='#140a1c' stroke-width='1.2' stroke-linecap='round'/><circle cx='11.8' cy='21.4' r='1.25' fill='#140a1c'/><circle cx='15.6' cy='21.4' r='1.25' fill='#140a1c'/><circle cx='24.4' cy='21.4' r='1.25' fill='#140a1c'/><circle cx='28.2' cy='21.4' r='1.25' fill='#140a1c'/><path d='M9.6 18.2Q10.8 15.8 13.6 15.4' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.5'/><path d='M23 17.2Q24.6 15.6 27.2 15.6' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.45'/><path d='M13.8 9.6L11.2 11.4M26.2 9.6L28.8 11.4' stroke='#140a1c' stroke-width='2.6' stroke-linecap='round'/><path d='M13.8 9.6L11.2 11.4M26.2 9.6L28.8 11.4' stroke='#c8f08a' stroke-width='1.1' stroke-linecap='round'/></svg>",
+"hunting": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#2a1e06' stroke='#ffcf3a' stroke-width='2.5'/><circle cx='20' cy='20' r='9.4' fill='none' stroke='#140a1c' stroke-width='4.2'/><path d='M20 6.4V13.2M20 26.8V33.6M6.4 20H13.2M26.8 20H33.6' stroke='#140a1c' stroke-width='4' stroke-linecap='round'/><circle cx='20' cy='20' r='9.4' fill='none' stroke='#ff3a30' stroke-width='2'/><path d='M20 6.4V13.2M20 26.8V33.6M6.4 20H13.2M26.8 20H33.6' stroke='#ff3a30' stroke-width='1.8' stroke-linecap='round'/><path d='M20 15.6Q23.4 19.8 23.4 21.6A3.4 3.4 0 0 1 16.6 21.6Q16.6 19.8 20 15.6Z' fill='#ff3a30' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.1'/><path d='M20 17.2Q22.6 20.4 22.6 21.6A2.6 2.6 0 0 1 20 24.2Z' fill='#b8181c'/><path d='M20 15.6Q23.4 19.8 23.4 21.6A3.4 3.4 0 0 1 16.6 21.6Q16.6 19.8 20 15.6Z' fill='none' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.1'/><path d='M13.4 14.8Q15.4 12.2 18.4 11.4' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.4'/></svg>",
+"withering": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#1e170e' stroke='#b09a6a' stroke-width='2.5'/><path d='M16.6 9H23.4V16.6H31V23.4L28.8 22.2L26.4 23.8L23.4 23.2V26.4L21.8 25.2L19.4 27.2L16.6 26.2V23.4H9V16.6H16.6Z' fill='#9ab84a' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.3'/><path d='M23.4 16.6H31V23.4L28.8 22.2L26.4 23.8L23.4 23.2V26.4L21.8 25.2L19.4 27.2L16.6 26.2V23.4H23.4Z' fill='#6e7e34'/><path d='M16.6 9H23.4V16.6H31V23.4L28.8 22.2L26.4 23.8L23.4 23.2V26.4L21.8 25.2L19.4 27.2L16.6 26.2V23.4H9V16.6H16.6Z' fill='none' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.3'/><path d='M25.6 18.4L23.6 20.2L24.8 21.6M18.8 21.2L20.4 23.2' fill='none' stroke='#3e3216' stroke-width='.9' stroke-linecap='round' stroke-linejoin='round'/><path d='M27.4 26L29.6 25.4L29.8 27.6L27.6 28ZM23.6 29.4L25.4 29.2L25.2 31L23.6 31ZM30.8 29.6L32.2 29.8L31.6 31.2ZM18.6 30.6L20.2 30.8L19.6 32.4Z' fill='#8a7450' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='.8'/><path d='M18.2 10.8V15.2' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.5'/><path d='M10.6 18.2H14.6' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.4'/></svg>",
+"siphoning": "<svg width=\"18\" height=\"18\" viewBox=\"0 0 40 40\" xmlns=\"http://www.w3.org/2000/svg\"><circle cx='20' cy='20' r='17' fill='#06262a' stroke='#3ad6e6' stroke-width='2.5'/><path d='M19.4 20.6A1.8 1.8 0 1 1 21.2 18.8A4 4 0 0 1 17.2 22.8A6.4 6.4 0 0 1 10.8 16.4A8.4 8.4 0 0 1 19.2 8A11 11 0 0 1 30.2 19' fill='none' stroke='#140a1c' stroke-width='4.4' stroke-linecap='round'/><path d='M19.4 20.6A1.8 1.8 0 1 1 21.2 18.8A4 4 0 0 1 17.2 22.8A6.4 6.4 0 0 1 10.8 16.4A8.4 8.4 0 0 1 19.2 8A11 11 0 0 1 30.2 19' fill='none' stroke='#3ad6e6' stroke-width='2.2' stroke-linecap='round'/><path d='M17.2 22.8A6.4 6.4 0 0 1 10.8 16.4' fill='none' stroke='#1a8a9a' stroke-width='2.2' stroke-linecap='round'/><g transform='translate(27.6 27.6) rotate(-45)'><path d='M0-5.6L5 0H2.2V4.6H-2.2V0H-5Z' fill='#ffd23a' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.2'/><path d='M0-5.6L5 0H2.2V4.6H0Z' fill='#d89a1a'/><path d='M0-5.6L5 0H2.2V4.6H-2.2V0H-5Z' fill='none' stroke='#140a1c' stroke-linejoin='round' stroke-linecap='round' stroke-width='1.2'/></g><circle cx='23.2' cy='24.6' r='1.1' fill='#ffd23a' stroke='#140a1c' stroke-width='.7'/><circle cx='21.4' cy='22.6' r='.7' fill='#ffd23a'/><path d='M13.2 12.4Q15.6 9.8 18.8 9.6' fill='none' stroke='#fff' stroke-width='.9' stroke-linecap='round' opacity='.45'/></svg>"
+});
 
 
 
@@ -69056,6 +69224,21 @@ elusive: {key:'nmElusive', name:'Elusive', cat:'position', noBoss:true, v:[30, 3
 text:'Takes {v}% less damage while it is not the front enemy.'},
 volatile: {key:'nmVolatile', name:'Volatile', cat:'team', noBoss:true, v:[10, 13, 17, 20], ve:[15, 20, 25, 30],
 text:'When it dies, deals {v} damage to every hero.'},
+
+frenzied: {key:'nmFrenzied', name:'Frenzied', cat:'offense', v:[20, 25, 30, 35], vb:[15, 20, 20, 25],
+text:'Below 50% HP, deals {v}% more damage.'},
+disruptive: {key:'nmDisruptive', name:'Disruptive', cat:'status', v:[1, 1, 1, 1],
+text:"When it attacks a hero, a random card in that hero's next hand costs 1 more."},
+plated: {key:'nmPlated', name:'Plated', cat:'defense', v:[2, 3, 4, 5], vb:[2, 3, 4, 5],
+text:'After the 3rd hit it takes in a round, each further hit deals {v} less damage.'},
+splitting: {key:'nmSplitting', name:'Splitting', cat:'team', noBoss:true, noTop:true, v:[25, 25, 30, 30],
+text:'When it dies, splits into 2 copies with {v}% of its max HP.'},
+hunting: {key:'nmHunting', name:'Hunting', cat:'position', v:[10, 15, 15, 20], vb:[10, 10, 15, 15],
+text:'Hunts the hero with the lowest HP. Its attacks focus that hero and deal {v}% more damage. Taunt overrides the hunt.'},
+withering: {key:'nmWithering', name:'Withering', cat:'team', v:[25, 30, 35, 40], vb:[25, 30, 35, 40],
+text:'While it lives, healing on heroes is {v}% weaker.'},
+siphoning: {key:'nmSiphoning', name:'Siphoning', cat:'status', v:[1, 1, 2, 2], vb:[1, 2, 2, 3],
+text:'Unblocked hits steal a random buff from the target and gain it. Class resources like Fury are drained instead.'},
 };
 const NM_AFX_IDS = Object.keys(NM_AFX_D);
 const NM_DOT = ['venomous', 'searing', 'lacerating'];
@@ -69333,6 +69516,278 @@ return _sr.apply(this, arguments); }; }
 { const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments);
 try { for(const e of (S.enemies || [])) if(e.nmAfx && e.nmAfx.length) t += '|nm' + e.id + ':' + e.nmAfx.join(',') + ':' + JSON.stringify(e.nmV) + ':' + JSON.stringify(e.nmSt || {}); } catch(x){}
 return t; }; }
+
+
+
+
+(function(){
+const has = (e, id) => typeof nmHas === 'function' && nmHas(e, id);
+const pct = (n, p) => Math.max(1, Math.round(n * p / 100));
+const SINGLE = new Set(['normal', 'pierce', 'splash']);
+const typeOf = it => (it && (atkOf(it) || 'normal')) || 'normal';
+
+
+const nmSplitOk = e => { const k = String(e.key || ''); const p = e.passive || {};
+return k.startsWith('b_') && !!BT[k.slice(2)] && !e.boss && !e.elite && !e.group && !e.minion && !e.summoner && !e.echo && !p.split && !p.regrow && !p.hpReassemble && !/burrower/.test(k) && k !== 'b_slimeking'; };
+{ const _el = nmEligible; nmEligible = function(e, id, list, o){
+if(!_el.apply(this, arguments)) return false;
+if(id === 'splitting') return nmSplitOk(e);
+if(id === 'hunting') return living().length >= 2;
+return true; }; }
+
+const nmLowest = () => { const L = formationLiving(); let b = null; for(const h of L) if(!b || h.hp < b.hp) b = h; return b; };
+function nmHunted(e){
+if(!has(e, 'hunting')) return null;
+const id = e.nmSt && e.nmSt.hunt, h = id && S.heroes[id];
+return h && !h.dead ? h : nmLowest();
+}
+window.nmHunted = nmHunted;
+const nmHuntFix = () => { for(const e of alive()) if(has(e, 'hunting')){ const h = nmHunted(e); e.nmSt = e.nmSt || {}; if(h) e.nmSt.hunt = h.id; } };
+{ const _f = evFightStart2; evFightStart2 = function(){ const r = _f.apply(this, arguments);
+try { nmClearDis(); if(nmOn() && !PREVIEW) nmHuntFix(); } catch(x){ console.error('nm hunt', x); } return r; }; }
+
+
+const nmTaunted = e => { try { return !!(dmTauntedBy(e) || tauntHero() || (e.c3duel && S.heroes[e.c3duel.by] && !S.heroes[e.c3duel.by].dead)); } catch(x){ return false; } };
+{ const _am = c3AtkMod; c3AtkMod = function(e, v){
+v = _am.apply(this, arguments);
+try {
+if(e && !e.hero && e.nmAfx && v > 0){
+let m = 1;
+if(has(e, 'frenzied') && e.hp > 0 && e.hp < e.maxHp / 2) m *= 1 + (e.nmV.frenzied || 0) / 100;
+if(has(e, 'hunting') && e.intent && SINGLE.has(typeOf(e.intent)) && nmHunted(e) && !nmTaunted(e)) m *= 1 + (e.nmV.hunting || 0) / 100;
+if(m !== 1) v = Math.max(1, Math.round(v * m));
+}
+} catch(x){}
+return v; }; }
+
+{ const _at = atkTargets; atkTargets = function(e, it){
+let r = _at.apply(this, arguments);
+try {
+if(e && has(e, 'hunting') && SINGLE.has(typeOf(it)) && !nmTaunted(e)){
+const g = nmHunted(e), L = formationLiving();
+if(g && L.includes(g)){ const j = L.indexOf(g), type = typeOf(it);
+if(type === 'pierce') r = [[g, 1], ...(L[j + 1] ? [[L[j + 1], 0.5]] : [])];
+else if(type === 'splash') r = [[g, 1], ...[L[j - 1], L[j + 1]].filter(Boolean).map(x => [x, 0.5])];
+else r = [[g, 1]]; }
+}
+} catch(x){}
+return r; }; }
+
+{ const _ih = intentHTML; intentHTML = function(e){
+const r = _ih.apply(this, arguments);
+try {
+if(r && e && has(e, 'hunting') && e.intent && e.intent.dmg && SINGLE.has(typeOf(e.intent))){
+const g = nmHunted(e);
+if(g){ const txt = nmTaunted(e) ? `Hunting <b>${heroLabel(g.id)}</b> (Taunt overrides the hunt)` : `Hunting: focuses <b>${heroLabel(g.id)}</b> (+${e.nmV.hunting}% damage)`;
+const ic = `<span class="ti">${SVG.nmHunting || ''}</span>`;
+if(r.tipHtml){ if(!nmTaunted(e)) r.tipHtml = r.tipHtml.replace('hits one random hero', 'hits the hunted hero'); r.tipHtml += `<div class="tl">${ic}<span>${txt}</span></div>`; }
+if(r.tip) r.tip += ' ' + txt.replace(/<[^>]+>/g, ''); }
+}
+} catch(x){}
+return r; }; }
+
+
+{ const _ad = affixDmg; affixDmg = function(t, amount){
+let r = _ad.apply(this, arguments);
+try {
+if(r > 0 && t && !t.hero && has(t, 'plated') && S.actor && S.actor.hero && !S.dotTick && !S._thornHit){
+const st = t.nmSt || (t.nmSt = {});
+if(st.plR !== S.round){ st.plR = S.round; st.plN = 0; }
+st.plN++;
+if(st.plN > 3){ r = Math.max(1, r - (t.nmV.plated || 0)); if(!PREVIEW && st.plN === 4) try { floatText(t, 'Plated!', 'blk'); } catch(x){} }
+}
+} catch(x){}
+return r; }; }
+
+
+const nmWither = () => { if(!nmOn() || !S.enemies) return 0; let p = 0; for(const e of S.enemies) if(has(e, 'withering')) p = Math.max(p, e.nmV.withering || 0); return p; };
+window.nmWither = nmWither;
+{ const _h = heal; heal = function(t, amount){
+try { if(t && t.hero && amount > 0 && !t.dead){ const p = nmWither(); if(p) amount = Math.max(1, Math.round(amount * (1 - p / 100))); } } catch(x){}
+return _h.call(this, t, amount); }; }
+
+
+
+
+
+
+const SX = {
+strength:{c:1},
+power:{c:1, first:4}, empower:{first:1}, krnext:{first:1}, c3rad:{first:1},
+eclipse:{per:1}, toxmight:{per:1}, krturn:{per:1, exp:1}, payback:{per:1, exp:1}, contract:{per:1, act:1},
+arcaneOv:{pct:1, act:1}, krnextpct:{pct:1, act:1},
+guard:{c:1, guard:1},
+veil:{dr:1, exp:1}, guardian:{dr:1, exp:1}, gmSkin:{dr:1, exp:1}, wings:{dr:1},
+gmWard:{c:1, ward:1}, dbBlock:{c:1, ward:1},
+thorns:{thorn:1, exp:1}, thornArmor:{thorn:1, exp:1},
+hot:{heal:1}, regrowHeal:{heal:1},
+};
+window.NM_SIPH_SX = SX;
+const SX_COUNT = new Set(['fury', 'momentum', 'dwLucid', 'thLuck', 'thStreak', 'thRigged', 'depth', 'combo', 'reach', 'koInvul', 'koPrep', 'koLock', 'immortal', 'dmzDodge', 'invest', 'catalyst', 'acWhisper', 'dwReverie', 'dwPact', 'sgDT', 'sgViralOn', 'c3wep', 'paybackNext']);
+let NM_PWR = null;
+const nmPwr = k => { if(!NM_PWR){ NM_PWR = new Set(); for(const [q, st] of Object.entries(STATUS)){ let t = ''; try { t = typeof st.tip === 'function' ? st.tip(3) : (st.tip || ''); } catch(x){} if(/\(buff/i.test(String(t))) NM_PWR.add(q); } } return NM_PWR.has(k); };
+const nmSiphOk = (h, k) => { const st = STATUS[k], n = h.status[k];
+return typeof n === 'number' && n > 0 && st && !st.locked && !st.flag && !DEBUFF_SET.has(k) && k !== 'corruption' && k !== 'taunt' && !nmPwr(k) && !(typeof isLockedBuff === 'function' && isLockedBuff(h, k)); };
+window.nmSiphPool = h => Object.keys(h.status || {}).filter(k => nmSiphOk(h, k)).sort();
+const nmSiphAmt = (k, have, v) => (SX[k] ? SX[k].c : SX_COUNT.has(k) || have <= 10) ? Math.min(have, v) : Math.min(have, Math.max(1, Math.ceil(have * .25 * v)));
+function nmSiphon(e, h){
+const L = nmSiphPool(h); if(!L.length) return null;
+const k = L[Math.floor(rng() * L.length)], have = h.status[k], v = e.nmV.siphoning || 1;
+const n = SX[k] && !SX[k].c ? Math.min(have, Math.max(1, Math.ceil(have * .25 * v))) : nmSiphAmt(k, have, v);
+h.status[k] -= n; if(h.status[k] <= 0) delete h.status[k];
+const lab = STATUS_LABEL[k] || k;
+if(SX[k]){ e.status[k] = (e.status[k] || 0) + n; const T = e.nmSiT || (e.nmSiT = {}); T[k] = S.round; floatText(e, `+${n} ${lab}`, 'status-f'); }
+floatText(h, `${lab} −${n}`, 'status-f'); updateUnit(h); updateUnit(e);
+return {k, n, stolen:!!SX[k]};
+}
+window.nmSiphon = nmSiphon;
+const sxSum = (u, f) => { let t = 0; for(const k in SX) if(SX[k][f] && u.status[k] > 0) t += u.status[k] * (f === 'first' ? SX[k].first : 1); return t; };
+
+const SX_TIP = {
+strength:n => `Strength ${n}: its attacks deal ${n} more damage.`,
+power:n => `Strength ${n}: its next hit deals +${n * 4} damage, then Strength is used up.`,
+empower:n => `Empower: its next hit deals +${n} damage.`,
+krnext:n => `Next Attack: its next hit deals +${n} damage.`,
+c3rad:n => `Radiance ${n}: its next hit deals +${n} damage.`,
+eclipse:n => `Eclipse: its attacks deal +${n} damage per hit.`,
+toxmight:n => `Mutation: its attacks deal +${n} damage per hit.`,
+krturn:n => `Warpath: its attacks deal +${n} damage per hit until the end of its next turn.`,
+payback:n => `Payback ${n}: its attacks deal +${n} damage per hit until the end of its next turn.`,
+contract:n => `Golden Contract: its next attack deals +${n} damage per hit.`,
+arcaneOv:n => `Arcane Overload: its next attack deals ${n}% more damage.`,
+krnextpct:n => `Next Attack: its next attack deals ${n}% more damage.`,
+guard:n => `Guard ${n}: takes ${Math.round(Math.min(GUARD_MAX, n * GUARD_PCT) * 100)}% less damage from heroes (max ${Math.round(GUARD_MAX * 100)}%). Each hit removes 1 stack.`,
+veil:n => `Veil: takes ${n}% less damage until the end of its next turn.`,
+guardian:n => `Primordial Guardian: takes ${n}% less damage until the end of its next turn.`,
+gmSkin:n => `Stoneskin: takes ${n}% less damage until the end of its next turn.`,
+wings:n => `Wings of the Firmament: takes ${n}% less damage for the rest of the fight.`,
+gmWard:n => `Ward: prevents the next ${n > 1 ? n + ' debuffs' : 'debuff'} on it.`,
+dbBlock:n => `Aegis of the Seraphim: prevents the next ${n > 1 ? n + ' debuffs' : 'debuff'} on it.`,
+thorns:n => `Thorns ${n}: heroes that hit it take ${n} damage per hit until the end of its next turn.`,
+thornArmor:n => `Thorn Armor ${n}: heroes that hit it take ${n} damage per hit until the end of its next turn.`,
+hot:n => `Heal over Time: heals ${n} HP at the start of its next turn.`,
+regrowHeal:n => `Regrowth: heals ${n} HP at the start of its next turn.`,
+};
+window.NM_SX_TIP = SX_TIP;
+const sxEnemy = u => !!(u && !u.hero && u.status);
+let sxTipsOn = false;
+function nmSxTips(){
+if(sxTipsOn || typeof STATUS === 'undefined') return; sxTipsOn = true;
+for(const k of Object.keys(SX_TIP)){ const d = STATUS[k]; if(!d) continue;
+const tx = (n, u) => SX_TIP[k](Number(n) || 0) + (u.nmSiT && u.nmSiT[k] !== undefined ? ' Stolen by Siphoning.' : '');
+const _t = d.tip; d.tip = function(n, u){ return sxEnemy(u) ? tx(n, u) : (typeof _t === 'function' ? _t.apply(this, arguments) : _t); };
+if(d.tipHtml){ const _h = d.tipHtml; d.tipHtml = function(n, u){ return sxEnemy(u) ? tx(n, u) : _h.apply(this, arguments); }; }
+}
+}
+window.nmSxTips = nmSxTips;
+{ const _sh = statusHTML; statusHTML = function(u){ if(!sxTipsOn) nmSxTips(); return _sh.apply(this, arguments); }; }
+
+{ const _am = c3AtkMod; c3AtkMod = function(e, v){
+v = _am.apply(this, arguments);
+try { if(e && !e.hero && e.status && v > 0){
+const per = sxSum(e, 'per'), first = sxSum(e, 'first'), pc = sxSum(e, 'pct');
+if(per || first || pc) v = Math.max(1, Math.round((v + per + first) * (1 + pc / 100))); } } catch(x){}
+return v; }; }
+
+{ const _ad = affixDmg; affixDmg = function(t, amount){
+let r = _ad.apply(this, arguments);
+try { if(r > 0 && t && !t.hero && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit){
+const dr = Math.min(75, sxSum(t, 'dr')); if(dr) r = Math.max(1, Math.round(r * (1 - dr / 100)));
+const g = t.status.guard || 0;
+if(g > 0){ r = Math.max(1, Math.ceil(r * (1 - Math.min(GUARD_MAX, g * GUARD_PCT)) - 1e-9)); t.status.guard--; if(!t.status.guard) delete t.status.guard; }
+} } catch(x){}
+return r; }; }
+
+{ const _as = applyStatus; applyStatus = function(u, key, n){
+try { if(n > 0 && u && !u.hero && !u.dead && u.status && (DEBUFF_SET.has(key) || ENEMY_DEBUFFS.includes(key))){
+const w = (u.status.gmWard || 0) > 0 ? 'gmWard' : (u.status.dbBlock || 0) > 0 ? 'dbBlock' : null;
+if(w){ u.status[w]--; if(!u.status[w]) delete u.status[w]; if(!PREVIEW){ floatText(u, 'Prevented!', 'blk'); updateUnit(u); } return; } } } catch(x){}
+return _as.apply(this, arguments); }; }
+
+{ const _dd = dealDamage; dealDamage = function(t, amount){
+const r = _dd.apply(this, arguments);
+try { if(t && !t.hero && !t.dead && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit && !NMX.mute && amount > 0){
+const th = sxSum(t, 'thorn');
+if(th > 0){ const h = S.actor; S._thornHit = true; NMX.mute = true; try { if(!PREVIEW) floatText(h, 'Thorns!', 'status-f'); dealDamage(h, th); } finally { S._thornHit = false; NMX.mute = false; } if(!PREVIEW) try { checkHeroDeaths(); } catch(x){} } } } catch(x){ console.error('nm sx thorns', x); }
+return r; }; }
+
+{ const _ea = enemyAction; enemyAction = async function(e){
+try { if(e && !e.dead && e.status && !PREVIEW){ const hl = sxSum(e, 'heal'); if(hl > 0){ for(const k in SX) if(SX[k].heal) delete e.status[k]; heal(e, hl); updateUnit(e); } } } catch(x){}
+const atk = !!(e && e.intent && e.intent.dmg);
+const r = await _ea.apply(this, arguments);
+try { if(e && e.status && !PREVIEW){ const T = e.nmSiT || {};
+for(const k in SX){ if(!(e.status[k] > 0)) continue;
+if((SX[k].act && atk) || (SX[k].exp && T[k] !== undefined && T[k] < S.round)) delete e.status[k]; }
+updateUnit(e); } } catch(x){}
+return r; }; }
+
+{ const _dd = dealDamage; dealDamage = function(t, amount){
+const A = NMX.act, ok = !PREVIEW && A && !NMX.mute && t && t.hero && A.e && !A.e.dead && S.actor === A.e && amount > 0;
+const sa = S.actor, snap = {};
+if(!PREVIEW && t && t.hero && sa && !sa.hero && sa.status && amount > 0) for(const k in SX) if(SX[k].first && sa.status[k] > 0) snap[k] = sa.status[k];
+const r = _dd.apply(this, arguments);
+try {
+if(Object.keys(snap).length){ for(const k in snap){ sa.status[k] = (sa.status[k] || 0) - snap[k]; if(sa.status[k] <= 0) delete sa.status[k]; } updateUnit(sa); }
+if(ok && !t.dead){
+if(has(A.e, 'disruptive')){ const ds = A.ds || (A.ds = new Set());
+if(!ds.has(t)){ ds.add(t); t.nmDis = Math.min(2, (t.nmDis || 0) + 1); floatText(t, 'Disrupted', 'status-f'); } }
+if(has(A.e, 'siphoning') && r > 0) nmSiphon(A.e, t);
+}
+} catch(x){ console.error('nm new dd', x); }
+return r; }; }
+
+function nmClearDis(){ try { for(const h of heroList()) for(const c of [...(h.hand || []), ...(h.draw || []), ...(h.discard || []), ...(h.exhaust || [])]) if(c && c.nmDis) delete c.nmDis; } catch(x){} }
+window.nmClearDis = nmClearDis;
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); try { if(c && c.nmDis && s && typeof s.cost === 'number' && s.cost >= 0) s.cost += c.nmDis; } catch(x){} return s; }; }
+{ const _dc = drawCards; drawCards = function(h, n){
+const r = _dc.apply(this, arguments);
+try {
+if(h && h.nmDis > 0 && !PREVIEW){
+let k = h.nmDis; h.nmDis = 0;
+const pool = (h.hand || []).filter(c => { const d = cardD(c); return typeof d.cost === 'number' && d.cost >= 0 && !d.unplayable && !c.nmDis; });
+while(k-- > 0 && pool.length){ const c = pool.splice(Math.floor(rng() * pool.length), 1)[0]; c.nmDis = 1; }
+try { if(typeof renderHand === 'function') renderHand(); } catch(x){}
+}
+} catch(x){ console.error('nm dis', x); }
+return r; }; }
+
+{ const st = document.createElement('style'); st.textContent = `
+.card.nm-dis .cost{color:#ff6a5a!important}
+.card.nm-dis .nm-disb{position:absolute;left:24px;top:-9px;width:22px;height:22px;z-index:6;pointer-events:auto;filter:drop-shadow(0 1px 1px rgba(0,0,0,.6));animation:nmDisIn .5s cubic-bezier(.3,1.5,.5,1) both}
+.card.nm-dis .nm-disb>svg{width:100%;height:100%;display:block}
+@keyframes nmDisIn{0%{opacity:0;transform:scale(.3) rotate(-20deg)}100%{opacity:1;transform:none}}`; document.head.appendChild(st); }
+{ const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);
+try { if(c && c.nmDis && el && !PREVIEW){ el.classList.add('nm-dis'); const i = document.createElement('i'); i.className = 'nm-disb';
+i.innerHTML = (SVG.nmDisruptive || '').replace(/width="18" height="18"/, ''); i.dataset.tip = 'Disrupted: costs ' + c.nmDis + ' more this turn (Disruptive).'; el.appendChild(i); } } catch(x){}
+return el; }; }
+{ const _tt = startTeamTurn; startTeamTurn = async function(){ try { if(nmOn()){ nmClearDis(); nmHuntFix(); } } catch(x){} return _tt.apply(this, arguments); }; }
+{ const _v = victory; victory = async function(){ try { nmClearDis(); for(const h of heroList()) h.nmDis = 0; } catch(x){} return _v.apply(this, arguments); }; }
+
+
+{ const _ke = killEnemy; killEnemy = function(e){
+const go = e && !e.dead && !PREVIEW && nmOn() && has(e, 'splitting') && !e.boss;
+const v = go ? (e.nmV.splitting || 25) : 0, r = _ke.apply(this, arguments);
+try {
+if(go && e.dead && !e.fled && alive().length < MAX_ENEMIES){
+const T = BT[String(e.key).slice(2)]; let at = S.enemies.indexOf(e), after = e.el;
+const hp = Math.max(1, Math.round(e.maxHp * v / 100));
+for(let k = 0; k < 2 && alive().length < MAX_ENEMIES && T; k++){
+const m = makeEnemy(T, e.mult); m.hp = m.maxHp = hp; m.nmSplit = 1; m.name = e.name;
+S.enemies.splice(++at, 0, m);
+const el = buildUnit(m, false); el.classList.add('summoned'); if(after && after.parentNode) after.after(el); else document.getElementById('enemySide').appendChild(el); after = el;
+rollIntent(m); m.intentDone = true; updateUnit(m);
+}
+floatText(e, 'Splits!', 'status-f');
+try { fitEnemySide(); } catch(x){}
+}
+} catch(x){ console.error('nm split', x); }
+return r; }; }
+
+
+{ const _ss = stateStr; stateStr = function(){ let t = _ss.apply(this, arguments);
+try { for(const h of heroList()){ const d = (h.hand || []).filter(c => c.nmDis).map(c => c.id).join('.'); if(d || h.nmDis) t += '|nd' + h.id + ':' + (h.nmDis || 0) + ':' + d; } } catch(x){}
+return t; }; }
+})();
 
 
 
@@ -69809,7 +70264,7 @@ ACH_CAT_COL.nightmare = '#c04ae0'; ACH_CAT_COL.eternal = '#e0407a';
 ACH_CAT_EMB.nightmare = 'eye'; ACH_CAT_EMB.eternal = 'eye';
 const achNm = () => { try { return S.difficulty === 'nightmare'; } catch(e){ return false; } };
 const achEt = () => { try { return achNm() && achMult() >= ACH_ETERNAL; } catch(e){ return false; } };
-const achListNmAffixes = () => { try { return Object.keys(window.NM_AFFIX || {}); } catch(e){ return []; } };
+const achListNmAffixes = () => { try { return Object.keys(window.NM_AFFIX || {}).filter(id => !(window.NM_AFFIX[id] || {}).noTop); } catch(e){ return []; } };
 window.NM_AFFIX = window.NM_AFFIX || (typeof NM_AFX_D !== 'undefined' ? NM_AFX_D : {});
 const achNmName = id => { try { return NM_AFX_D[id].name; } catch(e){ return id; } };
 const achNmTop = () => { try { return S.enemies.filter(e => e.boss || e.elite || e.group); } catch(e){ return []; } };
@@ -69891,45 +70346,199 @@ return r; };
 
 
 
+
 (function(){
-const NM_AURA_COL = {offense:'255,106,74', status:'150,224,74', team:'255,170,60', defense:'90,200,255', position:'184,154,255'};
+const R = (a, b) => a + Math.random() * (b - a);
+
+const COL = {ascending:'255,90,68', venomous:'106,216,58', searing:'255,150,40', brutal:'255,120,50', lacerating:'255,58,74',
+shattering:'120,190,255', fortified:'150,190,230', regenerating:'70,220,140', thorned:'170,210,60', undying:'90,220,190',
+warded:'170,120,255', hexing:'200,80,230', vampiric:'230,30,60', rallying:'255,120,60', shielding:'80,160,255',
+elusive:'170,160,255', volatile:'255,180,40', frenzied:'255,58,42', disruptive:'255,74,208', plated:'216,162,74',
+splitting:'138,224,74', hunting:'255,207,58', withering:'176,154,106', siphoning:'58,214,230'};
+const st = (o) => Object.entries(o).map(([k, v]) => `--${k}:${typeof v === 'number' ? (Math.abs(v) < 20 && k !== 'x' && k !== 'y' && k !== 'r' && k !== 'rot' ? v.toFixed(2) : v.toFixed(1)) : v}`).join(';');
+const P = (cls, o, inner = '') => `<i class="nmp ${cls}" style="${st(o)}">${inner}</i>`;
+
+const FX = {
+ascending:(n, k) => { let h = ''; for(let i = 0; i < n; i++){ const d = R(3.2, 4.2); h += P('nmp-asc', {x:R(18, 82) + '%', y:R(6, 40) + '%', d:d + 's', del:-R(0, d) + 's', rise:(48 + R(0, 20)) * k + 'px'}); } return h; },
+venomous:(n, k) => { let h = ''; for(let i = 0; i < n; i++){ const d = R(2.8, 3.8), y = R(28, 62); h += P('nmp-drop', {x:R(22, 78) + '%', y:y + '%', d:d + 's', del:-R(0, d) + 's', fall:(y / 100 * 100 - 2) * k + 'px'}); } return h; },
+searing:(n, k) => { let h = ''; for(let i = 0; i < n + 1; i++){ const d = R(2.2, 3.2); h += P('nmp-ember', {x:R(14, 86) + '%', y:R(0, 22) + '%', d:d + 's', del:-R(0, d) + 's', rise:(60 + R(0, 30)) * k + 'px', dx:R(-10, 10) + 'px'}); } return h; },
+brutal:(n, k) => P('nmp-quake', {d:'3.2s', del:'0s'}) + P('nmp-quake', {d:'3.2s', del:'.28s'}) + P('nmp-peb', {x:'38%', d:'3.2s', del:'0s', dx:-22 * k + 'px'}) + P('nmp-peb', {x:'62%', d:'3.2s', del:'.05s', dx:22 * k + 'px'}),
+lacerating:(n, k) => { let h = ''; for(let i = 0; i < n; i++){ const d = R(2.6, 3.8); h += P('nmp-slash', {x:R(14, 72) + '%', y:R(25, 80) + '%', d:d + 's', del:-R(0, d) + 's', r:R(-40, -20) + 'deg'}); }
+return h + P('nmp-drop nmp-blood', {x:'46%', y:'44%', d:'3.4s', del:'-1.2s', fall:42 * k + 'px'}); },
+shattering:(n, k) => { let h = ''; for(let i = 0; i < n; i++){ const d = R(2.6, 3.6), s = i % 2 ? 1 : -1; h += P('nmp-shard', {x:(s < 0 ? R(16, 34) : R(66, 84)) + '%', y:R(30, 70) + '%', d:d + 's', del:-R(0, d) + 's', dx:s * R(12, 24) * k + 'px', dy:R(18, 34) * k + 'px', rot:s * R(160, 320) + 'deg'}); } return h; },
+fortified:(n, k) => { let h = ''; const pos = [[8, 58], [4, 34], [14, 12], [90, 50], [94, 26], [84, 76]]; for(let i = 0; i < Math.min(n + 1, 6); i++){ const d = R(3.4, 4.4); h += P('nmp-hex', {x:pos[i][0] + '%', y:pos[i][1] + '%', d:d + 's', del:-R(0, d) + 's'}); } return h; },
+regenerating:(n, k) => { let h = ''; for(let i = 0; i < n; i++){ const d = R(3.2, 4.4); h += P('nmp-plus', {x:R(16, 84) + '%', y:R(4, 30) + '%', d:d + 's', del:-R(0, d) + 's', rise:(50 + R(0, 24)) * k + 'px', dx:R(-8, 8) + 'px'}); } return h; },
+thorned:(n, k) => { let h = ''; const sp = [[24, 34, 175], [20, 56, 195], [28, 76, 215], [76, 36, 5], [80, 58, -15], [72, 78, -35], [50, 88, -90]]; for(let i = 0; i < Math.min(n + 2, 7); i++){ const d = R(2.6, 3.6); h += P('nmp-thorn', {x:sp[i][0] + '%', y:sp[i][1] + '%', r:sp[i][2] + 'deg', d:d + 's', del:-R(0, d) + 's'}); } return h; },
+undying:(n, k) => { let h = P('nmp-wisp', {x:'50%', y:'86%', d:'2.6s', del:'0s'}); for(let i = 0; i < 3; i++) h += P('nmp-orbit', {d:'5.4s', del:-i * 1.8 + 's'}, '<b></b>'); return h; },
+warded:(n, k) => P('nmp-ward', {d:'16s', del:'0s'}, '<b></b><u></u><u></u><u></u><u></u>'),
+hexing:(n, k) => { let h = ''; for(let i = 0; i < Math.max(2, n - 1); i++){ const d = R(4.2, 5.4); h += P('nmp-hexcard', {x:(i % 2 ? R(70, 86) : R(14, 30)) + '%', y:R(14, 46) + '%', d:d + 's', del:-R(0, d) + 's', rise:(40 + R(0, 18)) * k + 'px', rot:R(-30, 30) + 'deg'}); } return h; },
+vampiric:(n, k) => { let h = ''; for(let i = 0; i < n; i++){ const d = R(2.6, 3.4), a = R(0, Math.PI * 2), r = R(34, 48) * k; h += P('nmp-suck', {d:d + 's', del:-R(0, d) + 's', sx:Math.cos(a) * r + 'px', sy:Math.sin(a) * r * .8 + 'px'}); } return h; },
+rallying:(n, k) => { let h = ''; for(let i = 0; i < 4; i++){ const s = i % 2 ? 1 : -1; h += P('nmp-rally' + (s < 0 ? ' l' : ''), {y:(44 + (i >> 1) * 10) + '%', d:'2.6s', del:-(i >> 1) * 1.5 + 's', dx:s * 44 * k + 'px'}); } return h; },
+shielding:(n, k) => { let h = ''; for(let i = 0; i < 4; i++){ const s = i % 2 ? 1 : -1; h += P('nmp-arc' + (s < 0 ? ' l' : ''), {y:'34%', d:'3.6s', del:-(i >> 1) * 1.8 + 's', dx:s * 30 * k + 'px'}); } return h; },
+elusive:(n, k) => { let h = ''; const hs = [70, 50, 30]; for(let i = 0; i < 3; i++) h += P('nmp-swish' + (i % 2 ? ' r' : ''), {y:hs[i] + '%', d:'3s', del:-i + 's'});
+for(let i = 0; i < 3; i++){ const d = R(2.4, 3.2); h += P('nmp-blink', {x:R(32, 68) + '%', y:R(20, 80) + '%', d:d + 's', del:-R(0, d) + 's'}); } return h; },
+volatile:(n, k) => { let h = ''; for(let i = 0; i < n + 1; i++){ const d = R(1.8, 3); h += P('nmp-spark', {x:R(18, 82) + '%', y:R(18, 78) + '%', d:d + 's', del:-R(0, d) + 's', rot:R(0, 90) + 'deg'}); } return h + P('nmp-core', {d:'1.7s', del:'0s'}); },
+frenzied:(n, k) => { let h = P('nmp-beat', {d:'1.8s', del:'0s'}); const sp = [[24, 34], [30, 54], [76, 38], [70, 58], [50, 76]];
+for(let i = 0; i < 5; i++) h += P('nmp-rage', {x:sp[i][0] + '%', y:sp[i][1] + '%', d:'1.8s', del:-(i * .37).toFixed(2) + 's', s:(i === 4 ? .8 : 1)});
+return h; },
+disruptive:(n, k) => { let h = ''; for(let i = 0; i < Math.max(3, n - 1); i++){ const d = R(2.6, 3.4); h += P('nmp-orbx', {x:(i % 2 ? R(64, 78) : R(22, 36)) + '%', y:R(30, 76) + '%', d:d + 's', del:-R(0, d) + 's', dx:(i % 2 ? 1 : -1) * 6 + 'px', fall:16 * k + 'px'}, '<b></b><b></b>'); } return h; },
+plated:(n, k) => { let h = ''; const pos = [[12, 58, 1], [16, 38, 1], [88, 56, -1], [84, 36, -1]]; for(let i = 0; i < 4; i++){ h += P('nmp-plate', {x:pos[i][0] + '%', y:pos[i][1] + '%', d:'4.2s', del:-i * 1.05 + 's', dx:pos[i][2] * -10 * k + 'px'}, '<b></b>'); } return h; },
+splitting:(n, k) => { let h = ''; for(let i = 0; i < Math.max(2, n - 2); i++){ const d = R(2.8, 3.6), x = [48, 56, 52][i % 3] + R(-2, 2), del = -R(0, d); for(const s of [-1, 1]) h += P('nmp-blob', {x:x + '%', y:R(0, 3) + '%', d:d + 's', del:del + 's', dx:s * 9 * k + 'px', rise:7 * k + 'px'}); } return h; },
+hunting:(n, k) => P('nmp-laser', {y:'60%', d:'3s', del:'0s'}) + P('nmp-reticle', {y:'60%', d:'3s', del:'0s'}, '<b></b><u></u>'),
+withering:(n, k) => { let h = ''; for(let i = 0; i < n + 3; i++){ const d = R(4, 5.4); h += P('nmp-ash', {x:R(14, 86) + '%', y:R(66, 96) + '%', d:d + 's', del:-R(0, d) + 's', fall:R(60, 90) * k + 'px', dx:R(-14, 14) + 'px', rot:R(120, 300) + 'deg'}); } return h; },
+siphoning:(n, k) => { let h = ''; for(let i = 0; i < n; i++){ const d = R(2.8, 3.6); h += P('nmp-sip' + (i % 2 ? ' g' : ''), {d:d + 's', del:-R(0, d) + 's', a0:R(0, 360) + 'deg', rr:R(30, 42) * k + 'px'}, '<b></b>'); } return h; },
+};
 const css = document.createElement('style');
 css.textContent = `
 .unit.nmx .sprite{isolation:isolate}
-/* leichter Schatten-Hauch auf dem Gegner (statisch, kein animierter Filter) */
-.nm-aura .nm-halo{position:absolute;left:-6%;right:-6%;top:6%;bottom:-2%;border-radius:50%;background:radial-gradient(closest-side,rgba(110,30,170,.30),rgba(var(--nmc),.10) 62%,rgba(var(--nmc),0));opacity:.9;animation:nmFloor 4.4s ease-in-out infinite;z-index:-1}
 .nm-aura{position:absolute;left:50%;bottom:0;width:86%;height:92%;transform:translateX(-50%);pointer-events:none;z-index:2}
-.nm-aura .nm-floor{z-index:-1}
 .unit.dead .nm-aura{display:none}
-/* Bodenschimmer: Ellipse unter den Fuessen, atmet langsam */
-.nm-aura .nm-floor{position:absolute;left:8%;right:8%;bottom:-4%;height:14%;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(50,0,80,.85),rgba(130,40,200,.5) 50%,rgba(var(--nmc),0));opacity:.75;animation:nmFloor 3.6s ease-in-out infinite}
-/* Partikel: kleine Funken, steigen langsam auf und verblassen */
-.nm-aura .nm-mote{position:absolute;bottom:var(--b,8%);width:11px;height:11px;margin-left:-5.5px;border-radius:50%;opacity:0;
-  background:radial-gradient(circle,#fff4ff 0,#fff4ff 18%,rgba(190,110,255,1) 34%,rgba(var(--nmc),.75) 52%,rgba(var(--nmc),0) 74%);
-  animation:nmMote var(--dur,4s) cubic-bezier(.3,.1,.6,1) infinite;animation-delay:var(--del,0s)}
-.nm-aura .nm-mote.v{background:radial-gradient(circle,rgba(255,240,255,.95) 0,rgba(180,90,255,.9) 35%,rgba(180,90,255,0) 72%)}
-.unit.boss .nm-aura .nm-mote{width:12px;height:12px;margin-left:-6px}
-.unit.boss .nm-aura .nm-floor{opacity:.7;height:13%}
-@keyframes nmMote{0%{opacity:0;transform:translate(0,0) scale(.6)}18%{opacity:.95}60%{opacity:.6}100%{opacity:0;transform:translate(var(--dx,0px),calc(var(--rise,60px) * -1)) scale(.35)}}
+.nm-aura .nm-halo{position:absolute;left:-6%;right:-6%;top:6%;bottom:-2%;border-radius:50%;background:radial-gradient(closest-side,rgba(110,30,170,.26),rgba(var(--nmc),.10) 62%,rgba(var(--nmc),0));opacity:.9;animation:nmFloor 4.4s ease-in-out infinite;z-index:-1}
+.nm-aura .nm-floor{position:absolute;left:8%;right:8%;bottom:-4%;height:14%;border-radius:50%;z-index:-1;
+  background:radial-gradient(closest-side,rgba(40,0,60,.8),rgba(var(--nmc),.45) 55%,rgba(var(--nmc),0));opacity:.75;animation:nmFloor 3.6s ease-in-out infinite}
 @keyframes nmFloor{0%,100%{opacity:.55;transform:scaleX(.94)}50%{opacity:.85;transform:scaleX(1.04)}}
+:where(.nm-aura .nmp){position:absolute;left:var(--x,50%);bottom:var(--y,0);opacity:0;animation-duration:var(--d);animation-delay:var(--del);animation-iteration-count:infinite;will-change:transform,opacity}
+:where(.nm-aura .nmp)>b,:where(.nm-aura .nmp)>u{position:absolute;display:block}
+.nm-aura .nmp{filter:drop-shadow(0 0 .7px rgba(20,10,28,.95)) drop-shadow(0 0 .7px rgba(20,10,28,.6))}
+.nm-aura .nmp-ward,.nm-aura .nmp-orbit,.nm-aura .nmp-sip,.nm-aura .nmp-reticle{filter:none}
+.nm-aura.nm-two .nmp{--sc:.85}
+/* Ascending: rote Winkel steigen stufenweise */
+.nmp-asc{width:14px;height:10px;margin-left:-7px;background:linear-gradient(#ffc0b0,#ff4a34 60%,#b81c16);clip-path:polygon(50% 0,100% 72%,80% 100%,50% 50%,20% 100%,0 72%);animation-name:nmAsc;animation-timing-function:ease-out}
+@keyframes nmAsc{0%{opacity:0;transform:translateY(0) scale(.7)}10%{opacity:.9;transform:translateY(0) scale(1)}28%,38%{transform:translateY(calc(var(--rise) * -.34))}56%,66%{opacity:.85;transform:translateY(calc(var(--rise) * -.68))}100%{opacity:0;transform:translateY(calc(var(--rise) * -1)) scale(.8)}}
+/* Venomous: Gifttropfen bilden sich und fallen */
+.nmp-drop{width:8px;height:11px;margin-left:-4px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 38% 62%,#e4ffb0 0 14%,#7ae04a 40%,#2e8a1e 90%);box-shadow:0 0 0 .8px rgba(20,10,28,.55);animation-name:nmDrop;animation-timing-function:cubic-bezier(.5,0,.9,.5)}
+.nmp-drop.nmp-blood{background:radial-gradient(circle at 38% 62%,#ffc0c0 0 14%,#ff3a4a 42%,#8a0a1a 90%)}
+@keyframes nmDrop{0%{opacity:0;transform:translateY(0) scale(.2)}18%{opacity:.95;transform:translateY(0) scale(1,.9)}30%{transform:translateY(2px) scale(.9,1.15)}82%{opacity:.9;transform:translateY(var(--fall)) scale(.85,1.2)}88%,100%{opacity:0;transform:translateY(var(--fall)) scale(1.6,.3)}}
+/* Searing: Glut steigt flackernd */
+.nmp-ember{width:6px;height:6px;margin-left:-3px;border-radius:50%;background:radial-gradient(circle,#fff2b0 0 25%,#ffa030 55%,rgba(255,80,20,0) 100%);box-shadow:0 0 4px 1px rgba(255,120,30,.55);animation-name:nmEmber;animation-timing-function:linear}
+@keyframes nmEmber{0%{opacity:0;transform:translate(0,0)}12%{opacity:.95}30%{opacity:.5;transform:translate(calc(var(--dx) * .5),calc(var(--rise) * -.3))}42%{opacity:.95}62%{opacity:.6;transform:translate(calc(var(--dx) * -.3),calc(var(--rise) * -.62))}100%{opacity:0;transform:translate(var(--dx),calc(var(--rise) * -1)) scale(.5)}}
+/* Brutal: schwerer Doppel-Stampfer am Boden, Steinchen */
+.nmp-quake{left:50%;bottom:-3%;width:76%;height:14%;margin-left:-38%;border-radius:50%;border:3px solid rgba(255,130,60,.9);box-shadow:inset 0 0 6px rgba(255,90,40,.5),0 0 0 1px rgba(20,10,28,.5);animation-name:nmQuake;animation-timing-function:cubic-bezier(.2,.7,.4,1)}
+@keyframes nmQuake{0%{opacity:0;transform:scale(.35)}6%{opacity:.85}34%,100%{opacity:0;transform:scale(1.18)}}
+.nmp-peb{bottom:1%;width:6px;height:5px;margin-left:-3px;border-radius:1px;background:#8a6248;box-shadow:0 0 0 .8px #140a1c;animation-name:nmPeb;animation-timing-function:ease-out}
+@keyframes nmPeb{0%{opacity:0;transform:translate(0,0)}5%{opacity:.9}14%{transform:translate(calc(var(--dx) * .55),-10px) rotate(90deg)}24%{opacity:.8;transform:translate(var(--dx),0) rotate(180deg)}34%,100%{opacity:0;transform:translate(var(--dx),0) rotate(180deg)}}
+/* Lacerating: kurze Schnitt-Linien, ein Blutstropfen */
+.nmp-slash{width:34px;height:3.5px;margin-left:-17px;border-radius:2px;background:linear-gradient(90deg,rgba(255,40,60,0),#ffe0e0 45%,#ff2a3a 70%,rgba(255,40,60,0));transform-origin:0 50%;animation-name:nmSlash;animation-timing-function:ease-out}
+@keyframes nmSlash{0%{opacity:0;transform:rotate(var(--r)) scaleX(0)}5%{opacity:1;transform:rotate(var(--r)) scaleX(1)}16%{opacity:0;transform:rotate(var(--r)) scaleX(1.15) translateY(2px)}100%{opacity:0;transform:rotate(var(--r)) scaleX(1.15)}}
+/* Shattering: Eissplitter brechen ab und fallen */
+.nmp-shard{width:9px;height:12px;margin-left:-4.5px;background:linear-gradient(135deg,#f4fbff,#9ad0ff 55%,#4a86d8);clip-path:polygon(50% 0,100% 80%,10% 100%);animation-name:nmShard;animation-timing-function:cubic-bezier(.3,.2,.7,1)}
+@keyframes nmShard{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}10%{opacity:1;transform:translate(0,0) scale(1)}70%{opacity:.85}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--rot)) scale(.7)}}
+/* Fortified: blasse Sechseck-Platten blenden ein und aus */
+.nmp-hex{width:17px;height:19px;margin-left:-8.5px;background:linear-gradient(160deg,#e8f6ff,#7ab4ea);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);animation-name:nmHex;animation-timing-function:ease-in-out}
+.nmp-hex::after{content:'';position:absolute;inset:3px;background:rgba(30,60,110,.75);clip-path:inherit}
+@keyframes nmHex{0%,100%{opacity:0;transform:scale(.8)}25%,60%{opacity:.8;transform:scale(1)}}
+/* Regenerating: gruene Kreuze steigen sanft */
+.nmp-plus{width:11px;height:11px;margin-left:-5.5px;background:linear-gradient(#9effc4,#2ac880) center/3.6px 100% no-repeat,linear-gradient(#9effc4,#2ac880) center/100% 3.6px no-repeat;animation-name:nmPlus;animation-timing-function:ease-in-out}
+@keyframes nmPlus{0%{opacity:0;transform:translate(0,0) scale(.5)}20%{opacity:.9;transform:translate(calc(var(--dx) * .3),calc(var(--rise) * -.2)) scale(1)}55%{transform:translate(calc(var(--dx) * -.4),calc(var(--rise) * -.6))}100%{opacity:0;transform:translate(var(--dx),calc(var(--rise) * -1)) scale(.7)}}
+/* Thorned: Dornen stechen kurz aus der Silhouette */
+.nmp-thorn{width:15px;height:8px;margin:-3px 0 0 0;background:linear-gradient(#d8f070,#5a8a1c);clip-path:polygon(0 0,100% 50%,0 100%);transform-origin:0 50%;animation-name:nmThorn;animation-timing-function:cubic-bezier(.3,1.6,.5,1)}
+@keyframes nmThorn{0%{opacity:0;transform:rotate(var(--r)) scaleX(0)}8%{opacity:.95;transform:rotate(var(--r)) scaleX(1)}46%{opacity:.9;transform:rotate(var(--r)) scaleX(1)}56%,100%{opacity:0;transform:rotate(var(--r)) scaleX(0)}}
+/* Undying: Seelenflamme ueber dem Kopf, blasse Seelen kreisen */
+.nmp-wisp{width:13px;height:19px;margin-left:-6.5px;border-radius:50% 50% 50% 50%/65% 65% 35% 35%;background:radial-gradient(circle at 50% 70%,#f0fff8 0 18%,#7af0d0 45%,rgba(60,200,170,0) 75%);animation-name:nmWisp;animation-timing-function:ease-in-out}
+@keyframes nmWisp{0%,100%{opacity:.75;transform:translateY(0) scale(1,1)}25%{opacity:.95;transform:translateY(-3px) scale(.9,1.12)}50%{opacity:.7;transform:translateY(-1px) scale(1.05,.95)}75%{opacity:.9;transform:translateY(-4px) scale(.92,1.08)}}
+.nmp-orbit{left:50%;bottom:38%;width:0;height:0;opacity:1;animation:none}
+.nmp-orbit>b{box-shadow:0 0 0 .8px rgba(20,10,28,.5);left:-3.5px;top:-3.5px;width:7px;height:7px;border-radius:50%;background:radial-gradient(circle,#effff9 0 30%,rgba(120,240,210,.6) 60%,rgba(120,240,210,0) 100%);animation:nmOrb var(--d) linear var(--del) infinite}
+@keyframes nmOrb{0%{opacity:0;transform:translate(-34px,4px) scale(.7)}10%{opacity:.8}25%{transform:translate(0,12px) scale(1.1)}50%{opacity:.7;transform:translate(34px,4px) scale(.8)}75%{opacity:.25;transform:translate(0,-8px) scale(.6)}100%{opacity:0;transform:translate(-34px,4px) scale(.7)}}
+.nm-aura.nm-spent-undying .nmp-wisp,.nm-aura.nm-spent-undying .nmp-orbit{display:none}
+/* Warded: Runenkreis am Boden dreht sich langsam */
+.nmp-ward{left:50%;bottom:-6%;width:88%;height:0;padding-bottom:88%;margin-left:-44%;opacity:1;animation:none;transform:scaleY(.24);transform-origin:50% 100%}
+.nmp-ward>b{inset:0;border-radius:50%;border:3px dashed rgba(200,170,255,.9);animation:nmWard 16s linear infinite}
+.nmp-ward>u{left:50%;top:50%;width:10px;height:10px;margin:-5px;background:#d8c0ff;clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);animation:nmWardR 16s linear infinite}
+.nmp-ward>u:nth-of-type(2){animation-delay:-4s}.nmp-ward>u:nth-of-type(3){animation-delay:-8s}.nmp-ward>u:nth-of-type(4){animation-delay:-12s}
+@keyframes nmWard{to{transform:rotate(360deg)}}
+@keyframes nmWardR{from{transform:rotate(0) translateY(-44%) translateY(-26px)}to{transform:rotate(360deg) translateY(-44%) translateY(-26px)}}
+.nm-aura.nm-spent-warded .nmp-ward{opacity:.3}
+/* Hexing: kleine verfluchte Karten schweben und drehen sich */
+.nmp-hexcard{width:10px;height:14px;margin-left:-5px;border-radius:1.5px;background:radial-gradient(circle at 50% 50%,#b8ff5a 0 14%,#1a0a24 16% 24%,rgba(0,0,0,0) 26%),linear-gradient(#c878f0,#7a2aa8);box-shadow:0 0 0 .9px #140a1c;animation-name:nmHexC;animation-timing-function:ease-in-out}
+@keyframes nmHexC{0%{opacity:0;transform:translateY(0) rotate(0) scale(.6)}18%{opacity:.85;transform:translateY(calc(var(--rise) * -.18)) rotate(calc(var(--rot) * .3)) scale(1)}60%{opacity:.75;transform:translateY(calc(var(--rise) * -.6)) rotate(calc(var(--rot) * -.4))}100%{opacity:0;transform:translateY(calc(var(--rise) * -1)) rotate(var(--rot)) scale(.8)}}
+/* Vampiric: Blutfunken werden zur Brust gezogen */
+.nmp-suck{left:50%;bottom:48%;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:radial-gradient(circle,#ffb0b8 0 22%,#e8203c 55%,rgba(140,0,20,0) 100%);animation-name:nmSuck;animation-timing-function:cubic-bezier(.5,0,.8,.6)}
+@keyframes nmSuck{0%{opacity:0;transform:translate(var(--sx),var(--sy)) scale(1.2)}20%{opacity:.9}85%{opacity:.8;transform:translate(0,0) scale(.5)}100%{opacity:0;transform:translate(0,0) scale(.2)}}
+/* Rallying: goldene Funken laufen seitlich zu den Verbuendeten */
+.nmp-rally{left:50%;width:17px;height:11px;margin-left:-8.5px;background:linear-gradient(90deg,rgba(255,170,60,.2),#ffc23a 55%,#fff2c0);clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%);animation-name:nmRally;animation-timing-function:ease-out}
+.nmp-rally.l{transform:scaleX(-1)}
+@keyframes nmRally{0%{opacity:0;transform:translateX(0) scaleX(var(--fl,1))}8%{opacity:1}30%{opacity:.9}45%{opacity:0;transform:translateX(var(--dx)) scaleX(var(--fl,1))}100%{opacity:0;transform:translateX(var(--dx)) scaleX(var(--fl,1))}}
+.nmp-rally.l{--fl:-1}
+/* Shielding: blaue Schildboegen wandern zu den Nachbarn */
+.nmp-arc{left:50%;width:14px;height:32px;margin:0 0 0 -7px;border-radius:50%;border-right:3.5px solid rgba(150,210,255,.95);box-shadow:3px 0 4px -2px rgba(80,160,255,.8);animation-name:nmArc;animation-timing-function:ease-out}
+.nmp-arc.l{border-right:0;border-left:3.5px solid rgba(150,210,255,.95);box-shadow:-3px 0 4px -2px rgba(80,160,255,.8)}
+@keyframes nmArc{0%{opacity:0;transform:translateX(0) scale(.6)}12%{opacity:.85}55%{opacity:0;transform:translateX(var(--dx)) scale(1.1)}100%{opacity:0;transform:translateX(var(--dx)) scale(1.1)}}
+/* Elusive: Ausweich-Schwuenge wischen eng um den Koerper, kurzes Aufblitzen (bleibt auf der Figur) */
+.nmp-swish{left:50%;width:46%;height:16%;margin-left:-23%;border-radius:50%;border-top:3.5px solid #d4caff;border-left:1px solid transparent;border-right:1px solid transparent;
+  box-shadow:0 -2px 3px -1px rgba(150,130,255,.7);animation-name:nmSwish;animation-timing-function:cubic-bezier(.3,.6,.4,1)}
+.nmp-swish.r{--fl:-1}
+@keyframes nmSwish{0%{opacity:0;transform:scaleX(var(--fl,1)) rotate(-28deg) scale(.7)}8%{opacity:.9}26%{opacity:0;transform:scaleX(var(--fl,1)) rotate(26deg) scale(1.02)}100%{opacity:0;transform:scaleX(var(--fl,1)) rotate(26deg)}}
+.nmp-blink{width:8px;height:8px;margin-left:-4px;background:radial-gradient(circle,#fff 0 18%,#bfb2ff 40%,rgba(150,130,255,0) 70%);clip-path:polygon(50% 0,58% 42%,100% 50%,58% 58%,50% 100%,42% 58%,0 50%,42% 42%);filter:none!important;animation-name:nmBlink;animation-timing-function:ease-out}
+@keyframes nmBlink{0%{opacity:0;transform:scale(0)}6%{opacity:1;transform:scale(1.2)}16%,100%{opacity:0;transform:scale(.3)}}
+/* Volatile: Funken knistern, Glutkern pulsiert */
+.nmp-spark{width:17px;height:17px;margin-left:-8.5px;background:radial-gradient(circle,#fffbe0 0 20%,#ffc23a 45%,rgba(255,140,20,0) 70%);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation-name:nmSpark;animation-timing-function:ease-out}
+@keyframes nmSpark{0%{opacity:0;transform:rotate(var(--rot)) scale(0)}4%{opacity:1;transform:rotate(var(--rot)) scale(1.25)}12%{opacity:0;transform:rotate(calc(var(--rot) + 45deg)) scale(.4)}100%{opacity:0}}
+.nmp-core{left:50%;bottom:42%;width:26px;height:26px;margin-left:-13px;border-radius:50%;filter:none!important;background:radial-gradient(circle,rgba(255,230,140,.7),rgba(255,140,30,.35) 50%,rgba(255,140,30,0) 72%);animation-name:nmCore;animation-timing-function:ease-in-out}
+@keyframes nmCore{0%,100%{opacity:.25;transform:scale(.8)}45%{opacity:.7;transform:scale(1.15)}55%{opacity:.4;transform:scale(1)}}
+/* Frenzied: dunkelrote Raserei-Flammen zuengeln aus der Silhouette, Herzschlag-Ring (ba-bum); unter 50 % HP groesser und schneller */
+.nmp-rage{width:7px;height:15px;margin-left:-3.5px;border-radius:50% 50% 45% 45%/70% 70% 30% 30%;transform-origin:50% 100%;
+  background:radial-gradient(ellipse at 50% 78%,#ffd8c8 0 12%,#ff3a2a 38%,#a8081a 70%,rgba(80,0,10,0) 100%);animation-name:nmRage;animation-timing-function:ease-in-out}
+@keyframes nmRage{0%{opacity:0;transform:scale(calc(var(--s) * .6),calc(var(--s) * .2))}12%{opacity:.9;transform:scale(var(--s),calc(var(--s) * 1.1))}22%{opacity:.55;transform:scale(calc(var(--s) * .8),calc(var(--s) * .6))}34%{opacity:.9;transform:scale(var(--s),calc(var(--s) * 1.25))}60%{opacity:.45;transform:translateY(-3px) scale(calc(var(--s) * .7),calc(var(--s) * .9))}80%,100%{opacity:0;transform:translateY(-6px) scale(calc(var(--s) * .4),calc(var(--s) * .5))}}
+.nmp-beat{left:50%;bottom:22%;width:74%;height:52%;margin-left:-37%;border-radius:50%;filter:none!important;
+  box-shadow:inset 0 0 10px 2px rgba(230,20,30,.5),0 0 8px rgba(230,20,30,.3);animation-name:nmBeat;animation-timing-function:ease-out}
+@keyframes nmBeat{0%{opacity:0;transform:scale(.96)}8%{opacity:.7;transform:scale(1.03)}18%{opacity:.15;transform:scale(1)}26%{opacity:.55;transform:scale(1.05)}44%,100%{opacity:0;transform:scale(1.08)}}
+.unit.nm-hot .nm-aura .nmp-rage,.unit.nm-hot .nm-aura .nmp-beat{animation-duration:1.15s}
+.unit.nm-hot .nm-aura .nmp-rage{width:9px;height:19px;margin-left:-4.5px}
+/* Disruptive: kleine Energiekugeln erscheinen, zittern, springen in zwei Haelften und fallen */
+.nmp-orbx{width:10px;height:10px;margin-left:-5px;opacity:1;animation:none}
+.nmp-orbx>b{top:0;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#dff0ff 0 16%,#3a8eff 48%,#1e52b8 100%);
+  animation:nmOrbL var(--d) ease-in var(--del) infinite}
+.nmp-orbx>b:first-child{left:0;clip-path:polygon(0 0,60% 0,40% 45%,55% 60%,38% 100%,0 100%)}
+.nmp-orbx>b:last-child{left:0;clip-path:polygon(60% 0,100% 0,100% 100%,38% 100%,55% 60%,40% 45%);animation-name:nmOrbR}
+@keyframes nmOrbL{0%{opacity:0;transform:scale(0)}8%{opacity:1;transform:scale(1.1)}12%{transform:scale(1)}20%{transform:translateX(-1px)}23%{transform:translateX(1px)}26%{transform:translateX(-1px)}29%{opacity:1;transform:translateX(0)}52%{opacity:.85;transform:translate(calc(var(--dx) * -1),var(--fall)) rotate(-50deg)}60%,100%{opacity:0;transform:translate(calc(var(--dx) * -1.2),var(--fall)) rotate(-60deg)}}
+@keyframes nmOrbR{0%{opacity:0;transform:scale(0)}8%{opacity:1;transform:scale(1.1)}12%{transform:scale(1)}20%{transform:translateX(-1px)}23%{transform:translateX(1px)}26%{transform:translateX(-1px)}29%{opacity:1;transform:translateX(0)}52%{opacity:.85;transform:translate(var(--dx),var(--fall)) rotate(50deg)}60%,100%{opacity:0;transform:translate(calc(var(--dx) * 1.2),var(--fall)) rotate(60deg)}}
+/* Plated: Stahlplatten schieben sich an die Seiten, kurzer Glanz */
+.nmp-plate{width:12px;height:15px;margin-left:-6px;border-radius:2px 2px 5px 5px;background:linear-gradient(90deg,#e4eef6,#a8b8c8 55%,#6c7c8e);box-shadow:0 0 0 .9px #140a1c;animation-name:nmPlate;animation-timing-function:cubic-bezier(.3,1.4,.6,1)}
+.nmp-plate>b{left:50%;top:2px;width:7px;height:7px;margin-left:-3.5px;background:#fffbe8;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);opacity:0;animation:nmGlint var(--d) ease-out var(--del) infinite}
+@keyframes nmPlate{0%{opacity:0;transform:translateX(var(--dx))}12%{opacity:.8;transform:translateX(0)}60%{opacity:.75;transform:translateX(0)}75%,100%{opacity:0;transform:translateX(0) scale(.9)}}
+@keyframes nmGlint{0%,16%{opacity:0;transform:scale(0)}21%{opacity:1;transform:scale(1)}30%,100%{opacity:0;transform:scale(.2)}}
+/* Splitting: Schleimblasen steigen auf und teilen sich */
+.nmp-blob{width:10px;height:10px;margin-left:-5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0ffb8 0 18%,#8ae04a 45%,#3e9a24 95%);box-shadow:0 0 0 .8px rgba(20,10,28,.6);animation-name:nmBlob;animation-timing-function:ease-in-out}
+@keyframes nmBlob{0%{opacity:0;transform:translate(0,0) scale(.4)}15%{opacity:.9;transform:translate(0,calc(var(--rise) * -.4)) scale(1.15)}35%{transform:translate(0,calc(var(--rise) * -.7)) scale(1.2,.9)}60%{opacity:.85;transform:translate(var(--dx),calc(var(--rise) * -1)) scale(.75)}100%{opacity:0;transform:translate(calc(var(--dx) * 1.4),calc(var(--rise) * -1.3)) scale(.5)}}
+/* Hunting: kurzer roter Ziellaser nach vorne, Fadenkreuz am Ende */
+.nmp-laser{left:-6%;width:34%;height:2px;background:linear-gradient(90deg,rgba(255,50,40,.9),rgba(255,60,50,0));transform-origin:0 50%;transform-origin:100% 50%;animation-name:nmLaser;animation-timing-function:ease-in-out}
+@keyframes nmLaser{0%,100%{opacity:.15;transform:scaleX(.85)}40%,60%{opacity:.75;transform:scaleX(1)}}
+.nmp-reticle{left:-6%;width:0;height:0;opacity:1;animation:none}
+.nmp-reticle>b{left:-8px;top:-8px;width:16px;height:16px;box-sizing:border-box;border-radius:50%;border:2.5px solid #ff4636;box-shadow:0 0 0 1px rgba(20,10,28,.8),inset 0 0 0 1px rgba(20,10,28,.6);background:radial-gradient(circle,#ff4a3a 0 16%,rgba(255,74,58,0) 22%);animation:nmRet var(--d) ease-in-out var(--del) infinite}
+/* Kreuz-Striche */
+.nmp-reticle>u{left:-11px;top:-1px;width:22px;height:2px;background:linear-gradient(90deg,#ff4636 0 6px,transparent 6px 16px,#ff4636 16px);animation:nmRet var(--d) ease-in-out var(--del) infinite}
+@keyframes nmRet{0%,100%{opacity:.25;transform:scale(1.3) rotate(0)}40%,60%{opacity:.95;transform:scale(1) rotate(90deg)}}
+/* Withering: Asche und welke Flocken rieseln */
+.nmp-ash{width:8px;height:7px;margin-left:-4px;border-radius:1px 5px 1px 5px;background:linear-gradient(135deg,#a89068,#4e3e26);animation-name:nmAsh;animation-timing-function:linear}
+@keyframes nmAsh{0%{opacity:0;transform:translate(0,0) rotate(0)}12%{opacity:.9}35%{transform:translate(var(--dx),calc(var(--fall) * .35)) rotate(calc(var(--rot) * .35))}65%{opacity:.6;transform:translate(calc(var(--dx) * -.5),calc(var(--fall) * .65)) rotate(calc(var(--rot) * .65))}100%{opacity:0;transform:translate(var(--dx),var(--fall)) rotate(var(--rot))}}
+/* Siphoning: Funken (cyan/gold) werden spiralfoermig eingesogen */
+.nmp-sip{left:50%;bottom:48%;width:0;height:0;opacity:1;animation-name:nmSipR;animation-timing-function:linear}
+.nmp-sip>b{left:-3.5px;top:-3.5px;width:7px;height:7px;box-shadow:0 0 0 .8px rgba(20,10,28,.7);border-radius:50%;background:radial-gradient(circle,#e8ffff 0 25%,#3ad6e6 55%,rgba(58,214,230,0) 100%);animation:nmSip var(--d) cubic-bezier(.4,0,.8,.7) var(--del) infinite}
+.nmp-sip.g>b{background:radial-gradient(circle,#fffbe0 0 25%,#ffd23a 55%,rgba(255,210,58,0) 100%)}
+@keyframes nmSipR{from{transform:rotate(var(--a0)) scaleY(.75)}to{transform:rotate(calc(var(--a0) - 540deg)) scaleY(.75)}}
+@keyframes nmSip{0%{opacity:0;transform:translateX(var(--rr)) scale(1.1)}15%{opacity:.9}85%{opacity:.75;transform:translateX(0) scale(.4)}100%{opacity:0;transform:translateX(0) scale(.2)}}
 `;
 document.head.appendChild(css);
-
+const nmCount = e => e.boss ? 7 : e.elite ? 5 : 4;
+window.NM_AURA_FX = FX; window.NM_AURA_COL2 = COL;
 window.nmAuraOn = function(e){
-if(!e || !e.el || e.el.querySelector('.nm-aura')) return;
-const A = (typeof NM_AFX_D !== 'undefined' && e.nmAfx && NM_AFX_D[e.nmAfx[0]]) || {}, col = NM_AURA_COL[A.cat] || '184,154,255';
+if(!e || !e.el) return;
 const sp = e.el.querySelector('.sprite'); if(!sp) return;
-e.el.classList.add('nmx'); e.el.style.setProperty('--nmc', col);
-const n = e.boss ? 9 : e.elite ? 6 : 5, a = document.createElement('div'); a.className = 'nm-aura';
-let h = '<i class="nm-halo"></i><i class="nm-floor"></i>';
-for(let i = 0; i < n; i++){
-const x = 10 + (i + .5) * 80 / n + (Math.random() * 8 - 4), dur = 3.4 + Math.random() * 1.8;
-h += `<i class="nm-mote${i % 3 === 2 ? ' v' : ''}" style="left:${x.toFixed(1)}%;--dur:${dur.toFixed(2)}s;--del:${(-Math.random() * dur).toFixed(2)}s;--rise:${(e.boss ? 130 : 85) + Math.random() * 50 | 0}px;--dx:${(Math.random() * 24 - 12) | 0}px;--b:${(4 + Math.random() * 30) | 0}%"></i>`;
+const ids = (e.nmAfx || []).filter(id => FX[id]).slice(0, 2), sig = ids.join(',');
+let a = e.el.querySelector('.nm-aura');
+if(a && a.dataset.sig !== sig){ a.remove(); a = null; }
+if(!a && ids.length){
+const H = sp.getBoundingClientRect().height || 110, k = Math.max(.7, Math.min(2, H / 110)), n = ids.length > 1 ? Math.max(2, nmCount(e) - 2) : nmCount(e);
+e.el.classList.add('nmx'); e.el.style.setProperty('--nmc', COL[ids[0]] || '184,154,255');
+a = document.createElement('div'); a.className = 'nm-aura' + (ids.length > 1 ? ' nm-two' : ''); a.dataset.sig = sig;
+a.innerHTML = '<i class="nm-halo"></i><i class="nm-floor"></i>' + ids.map(id => FX[id](n, k)).join('');
+sp.insertBefore(a, sp.firstChild);
 }
-a.innerHTML = h; sp.insertBefore(a, sp.firstChild);
+if(!a) return;
+try { e.el.classList.toggle('nm-hot', ids.includes('frenzied') && e.hp > 0 && e.hp < e.maxHp * .5); } catch(x){}
+try { a.classList.toggle('nm-spent-undying', !!(e.nmSt && e.nmSt.undyingUsed)); a.classList.toggle('nm-spent-warded', !!(e.nmSt && e.nmSt.wardR === S.round && e.nmSt.wardN >= ((e.nmV && e.nmV.warded) || 1))); } catch(x){}
 };
-window.nmAuraOff = function(e){ if(!e || !e.el) return; e.el.classList.remove('nmx'); e.el.querySelectorAll('.nm-aura').forEach(x => x.remove()); };
+window.nmAuraOff = function(e){ if(!e || !e.el) return; e.el.classList.remove('nmx', 'nm-hot'); e.el.querySelectorAll('.nm-aura').forEach(x => x.remove()); };
 })();
 
 
@@ -72083,6 +72692,24 @@ return window.HIST_RECON === false ? _d.apply(this, arguments) : fx.filter(f => 
 { const _et = enemyTurn; enemyTurn = async function(){ const r = await _et.apply(this, arguments); try { hrFlush('Enemy turn'); } catch(x){} return r; }; }
 
 rbInstallStats();
+
+
+function ggNums(html){
+const out = [], parts = String(html).split(/(<[^>]+>)/); let up = 0; const st = [];
+parts.forEach((p, i) => {
+if(p[0] === '<'){ if(/^<\//.test(p)){ const o = st.pop(); if(o) up--; } else if(!/\/>$/.test(p) && !/^<(br|img|hr|input)\b/i.test(p)){ const u = /class=["'][^"']*\b(up|dn|gm3up)\b/.test(p); st.push(u); if(u) up++; } return; }
+p.replace(/\d+/g, (m, off) => { out.push({i, off, n:+m, len:m.length, up:up > 0}); return m; }); });
+return {parts, out}; }
+{ const _cd = cardDesc; cardDesc = function(c){
+const t = _cd.apply(this, arguments);
+try { if(!c || !(c.gems || []).some(g => g && !g.rune) || typeof t !== 'string') return t;
+const b = _cd.call(this, {...c, gems:[]}); if(b === t) return t;
+const A = ggNums(t), B = ggNums(b); if(A.out.length !== B.out.length) return t;
+const mark = {}; A.out.forEach((x, k) => { if(!x.up && x.n > B.out[k].n) (mark[x.i] = mark[x.i] || []).push(x); });
+if(!Object.keys(mark).length) return t;
+for(const i in mark){ let p = A.parts[i]; for(const x of mark[i].sort((a, z) => z.off - a.off)) p = p.slice(0, x.off) + '<b class="up">' + p.substr(x.off, x.len) + '</b>' + p.slice(x.off + x.len); A.parts[i] = p; }
+return A.parts.join(''); } catch(e){ return t; } }; }
+
 
 
 
@@ -81045,7 +81672,7 @@ try {
 const x = s.ax || {}, mom = h.status.momentum || 0; let all = false, max = 0, n = 0;
 K.rfM0 = mom; K.rfBonus = 0;
 if(x.rfSing && mom >= 1){ if(s.rfShelter) rfAddDmg(s, x.rfSing, mom); else K.rfBonus += x.rfSing * mom; all = true; n++; }
-if(x.rfHarm && mom >= 4){ K.rfHarm = Math.floor(mom / 4); all = true; n++; }
+if(x.rfHarm && mom >= 4){ K.rfHarm = Math.floor(mom / 4) * x.rfHarm; all = true; n++; }
 if(x.rfShard && mom >= 3){ K.rfShardOn = true; max = Math.max(max, 3); n++; }
 if(x.rfKT && mom >= (x.rfKTneed || 4)){ K.rfKTOn = true; max = Math.max(max, x.rfKTneed || 4); n++; }
 if(s.rfRn && mom >= s.rfSpend){
@@ -82637,7 +83264,7 @@ try { if(c && typeof out === 'string' && (c.key === 'c3_todeath' || c.key === 'c
 if(c.key === 'c3_todeath'){ const d = pwDerHtml(c, n, 1), du = pwDerHtml(c, s => n(s) + 3, 4);
 const N = '(?:<b[^>]*>)*[\\d–]+(?:<\\/b>)*';
 out = out.replace(new RegExp('gain ' + N + ' ((?:<span[^>]*>)?Energy(?:<\\/span>)?), draw ' + N + ' cards? and ((?:(?!the enemy).)*?Duel(?:<\\/span>)?(?:<\\/b>)?) ' + N + ' the enemy'), (m, en, dl) => `gain 1 ${en}, draw ${d.h} card${d.v === 1 ? '' : 's'} and ${dl} ${du.h} the enemy`); }
-else { const st = pwDerHtml(c, n, 3), bl = pwDerHtml(c, s => 8 + (n(s) - 3) * 4 + (s.pbb || 0), 8);
+else { const st = pwDerHtml(c, n, 3), bl = pwDerHtml(c, s => (typeof undefBlk0 === 'function' ? undefBlk0(c) : 8 + (n(s) - 3) * 4) + (s.pbb || 0), 8);
 out = out.replace(/(your Attacks deal )(?:<b[^>]*>)?\+?(?:<b[^>]*>)?[\d–]+(?:<\/b>)?(?:<\/b>)?( damage)/, `$1+${st.h}$2`)
 .replace(/(and you gain )(?:<b[^>]*>)?[\d–]+(?:<\/b>)?( (?:<span[^>]*>)?Block)/, `$1${bl.h}$2`); } } } catch(e){ console.error(e); }
 return out; }; }
