@@ -32,14 +32,17 @@ const tsFix = h => {
 /* Schluesselwoerter gelb, wo cardKeywords sie kennt, der Text sie aber nicht hervorhebt (nicht in Tags, <b>, kwy, tgt) */
 const tsKw = (h, c) => { try {
   const plain = h.replace(/<[^>]+>/g, ' '), names = cardKeywords(c, plain).map(x => x && x[1]).filter(Boolean);
-  const terms = [...new Set(names.flatMap(n => KW_TERMS[n] || [n.replace(/ \(.*\)$/, '')]).filter(t => t && t.length > 2 && !/^(Vanish|Block|Crit)$/.test(t)))].sort((a, b) => b.length - a.length);
+  const terms = [...new Set(names.flatMap(n => (KW_TERMS[n] && KW_TERMS[n].length) ? KW_TERMS[n] : [n.replace(/ \(.*\)$/, '')]).filter(t => t && t.length > 2 && !/^(Vanish|Block|Crit)$/.test(t)))].sort((a, b) => b.length - a.length);
   if(!terms.length) return h;
   const re = new RegExp('\\b(' + terms.map(x => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')\\b', 'g');
-  let depth = 0, tgt = 0;
+  const st = []; let depth = 0;
   return h.split(/(<[^>]+>)/).map(p => {
-    if(p[0] === '<'){ if(/^<\/(b|span|i|em)>/.test(p)){ if(depth) depth--; } else if(/^<(b|span|i|em)\b/.test(p)){ depth++; } return p; }
+    if(p[0] === '<'){
+      if(/^<\/(b|span|i|em)>/.test(p)){ if(st.pop()) depth--; }
+      else if(/^<(b|span|i|em)\b/.test(p)){ const skip = /^<(b|i|em)\b/.test(p) || /class="(kwy|tgt|hpt|sgk)/.test(p); st.push(skip); if(skip) depth++; }
+      return p; }
     return depth ? p : p.replace(re, '<span class="kwy">$1</span>'); }).join('');
 } catch(e){ return h; } };
 { const _cd = cardDesc; cardDesc = function(c){
     const t = _cd.apply(this, arguments);
-    try { let o = tsFix(t); if(c && c.key && /^rb_/.test(c.key)) o = tsKw(o, c); return o; } catch(e){ return t; } }; }
+    try { let o = tsFix(t); if(c && c.key) o = tsKw(o, c); return o; } catch(e){ return t; } }; }
