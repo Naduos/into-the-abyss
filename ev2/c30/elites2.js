@@ -302,7 +302,7 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
     try {
       const type = atkOf(it) || 'normal', L = formationLiving(), taunted = !!(dmTauntedBy(e) || tauntHero());
       if(e.elk === 'colossalworm' && it.elx === 'devour' && !taunted){ const h = S.heroes[EV(e).tremor]; if(h && !h.dead && L.includes(h)) r = [[h, 1]]; }
-      else if(e.elk === 'juggernaut' && it.elx === 'fs' && !taunted){ r = L.slice(0, 2).map(h => [h, 1]); }
+      /* 18.12.: Full Steam ist ein normaler Piercing Attack (vorderster Held voll, der dahinter halb), wie Symbol, Tooltip und Gegnerliste sagen – vorher trafen beide voll */
       else if(e.elk === 'phantomduel' && !(e.status && e.status.intangible) && (type === 'back' || type === 'normal') && !taunted && !(typeof c3DuelTaunter === 'function' && c3DuelTaunter(e))){ const h = challengeTarget(e); if(h) r = [[h, 1]]; }
       else if(e.minion && e.key === 'b_sprout' && e.summoner && type !== 'aoe'){ const q = S.enemies.find(o => o.id === e.summoner && o.elk === 'bloodbloom'), h = L.find(u => u.status && u.status.bloodroot);
         if(q && h) r = [[h, 1]]; }
