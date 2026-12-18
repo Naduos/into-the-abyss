@@ -63,7 +63,7 @@ const NM_AFX_D = {
   withering:  {key:'nmWithering', name:'Withering', cat:'team', v:[25, 30, 35, 40], vb:[25, 30, 35, 40],
     text:'While it lives, healing on heroes is {v}% weaker.'},
   siphoning:  {key:'nmSiphoning', name:'Siphoning', cat:'status', v:[1, 1, 2, 2], vb:[1, 2, 2, 3],
-    text:'Unblocked hits steal {v} Might or Thorns from the target and give it to itself.'},
+    text:'Unblocked hits steal a random buff from the target and gain it. Class resources like Fury are drained instead.'},
 };
 const NM_AFX_IDS = Object.keys(NM_AFX_D);
 const NM_DOT = ['venomous', 'searing', 'lacerating'];

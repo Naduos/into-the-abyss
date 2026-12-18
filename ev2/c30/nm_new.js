@@ -87,21 +87,93 @@ window.nmWither = nmWither;
     try { if(t && t.hero && amount > 0 && !t.dead){ const p = nmWither(); if(p) amount = Math.max(1, Math.round(amount * (1 - p / 100))); } } catch(x){}
     return _h.call(this, t, amount); }; }
 
+/* ---------- Siphoning (18.12. nachmittags, Nutzerwunsch): stiehlt prinzipiell jeden Buff ----------
+   Ungeblockter Treffer: ein zufaelliger Buff des Ziels. Gibt es fuer ihn eine Wirkung auf Gegnern (SX), wird er gestohlen und der Gegner
+   bekommt DENSELBEN Buff (keine Umwandlung). Klassen-Ressourcen und rein heldische Buffs (Fury, Cheer, Momentum ...) werden nur verringert.
+   Nicht angetastet: Debuffs, gesperrte/Unremovable, Schalter ohne Wert, kampflange Power-Effekte ("(buff)"), Corruption.
+   Menge: Zaehl-Buffs v Stapel; Wert-Buffs (%/Schaden/Heilung/Dornen) v x 25 % des Werts (mind. 1). */
+const SX = {
+  strength:{c:1},                                                                   // Schaden: nativ bei Gegnern
+  power:{c:1, first:4}, empower:{first:1}, krnext:{first:1}, c3rad:{first:1},      // naechster Treffer (Might: +4 je Stapel)
+  eclipse:{per:1}, toxmight:{per:1}, krturn:{per:1, exp:1}, payback:{per:1, exp:1}, contract:{per:1, act:1},
+  arcaneOv:{pct:1, act:1}, krnextpct:{pct:1, act:1},
+  guard:{c:1, guard:1},                                                             // Guard: 10 % weniger je Stapel (max 50 %), jeder Treffer -1
+  veil:{dr:1, exp:1}, guardian:{dr:1, exp:1}, gmSkin:{dr:1, exp:1}, wings:{dr:1},   // % weniger Schaden
+  gmWard:{c:1, ward:1}, dbBlock:{c:1, ward:1},                                     // Ward: verhindert die naechsten Debuffs
+  thorns:{thorn:1, exp:1}, thornArmor:{thorn:1, exp:1},                             // Dornen: Schaden zurueck je Treffer
+  hot:{heal:1}, regrowHeal:{heal:1},                                                // Heilung zu Beginn seines naechsten Zugs
+};
+window.NM_SIPH_SX = SX;
+const SX_COUNT = new Set(['fury', 'momentum', 'dwLucid', 'thLuck', 'thStreak', 'thRigged', 'depth', 'combo', 'reach', 'koInvul', 'koPrep', 'koLock', 'immortal', 'dmzDodge', 'invest', 'catalyst', 'acWhisper', 'dwReverie', 'dwPact', 'sgDT', 'sgViralOn', 'c3wep', 'paybackNext']);
+let NM_PWR = null;                                                                  // kampflange Power-Effekte (Tooltip "(buff)"), einmal ermittelt
+const nmPwr = k => { if(!NM_PWR){ NM_PWR = new Set(); for(const [q, st] of Object.entries(STATUS)){ let t = ''; try { t = typeof st.tip === 'function' ? st.tip(3) : (st.tip || ''); } catch(x){} if(/\(buff/i.test(String(t))) NM_PWR.add(q); } } return NM_PWR.has(k); };
+const nmSiphOk = (h, k) => { const st = STATUS[k], n = h.status[k];
+  return typeof n === 'number' && n > 0 && st && !st.locked && !st.flag && !DEBUFF_SET.has(k) && k !== 'corruption' && k !== 'taunt' && !nmPwr(k) && !(typeof isLockedBuff === 'function' && isLockedBuff(h, k)); };
+window.nmSiphPool = h => Object.keys(h.status || {}).filter(k => nmSiphOk(h, k)).sort();
+const nmSiphAmt = (k, have, v) => (SX[k] ? SX[k].c : SX_COUNT.has(k) || have <= 10) ? Math.min(have, v) : Math.min(have, Math.max(1, Math.ceil(have * .25 * v)));
+function nmSiphon(e, h){
+  const L = nmSiphPool(h); if(!L.length) return null;
+  const k = L[Math.floor(rng() * L.length)], have = h.status[k], v = e.nmV.siphoning || 1;
+  const n = SX[k] && !SX[k].c ? Math.min(have, Math.max(1, Math.ceil(have * .25 * v))) : nmSiphAmt(k, have, v);
+  h.status[k] -= n; if(h.status[k] <= 0) delete h.status[k];
+  const lab = STATUS_LABEL[k] || k;
+  if(SX[k]){ e.status[k] = (e.status[k] || 0) + n; const T = e.nmSiT || (e.nmSiT = {}); T[k] = S.round; floatText(e, `+${n} ${lab}`, 'status-f'); }
+  floatText(h, `${lab} −${n}`, 'status-f'); updateUnit(h); updateUnit(e);
+  return {k, n, stolen:!!SX[k]};
+}
+window.nmSiphon = nmSiphon;
+const sxSum = (u, f) => { let t = 0; for(const k in SX) if(SX[k][f] && u.status[k] > 0) t += u.status[k] * (f === 'first' ? SX[k].first : 1); return t; };
+/* Gestohlene Buffs wirken auf Gegnern: Angriffswert */
+{ const _am = c3AtkMod; c3AtkMod = function(e, v){
+    v = _am.apply(this, arguments);
+    try { if(e && !e.hero && e.status && v > 0){
+      const per = sxSum(e, 'per'), first = sxSum(e, 'first'), pc = sxSum(e, 'pct');
+      if(per || first || pc) v = Math.max(1, Math.round((v + per + first) * (1 + pc / 100))); } } catch(x){}
+    return v; }; }
+/* Gestohlene Buffs wirken auf Gegnern: eingehender Schaden (Guard, % weniger), auch in PREVIEW */
+{ const _ad = affixDmg; affixDmg = function(t, amount){
+    let r = _ad.apply(this, arguments);
+    try { if(r > 0 && t && !t.hero && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit){
+      const dr = Math.min(75, sxSum(t, 'dr')); if(dr) r = Math.max(1, Math.round(r * (1 - dr / 100)));
+      const g = t.status.guard || 0;
+      if(g > 0){ r = Math.max(1, Math.ceil(r * (1 - Math.min(GUARD_MAX, g * GUARD_PCT)) - 1e-9)); t.status.guard--; if(!t.status.guard) delete t.status.guard; }
+    } } catch(x){}
+    return r; }; }
+/* Gestohlener Ward/Aegis auf Gegnern verhindert Debuffs */
+{ const _as = applyStatus; applyStatus = function(u, key, n){
+    try { if(n > 0 && u && !u.hero && !u.dead && u.status && (DEBUFF_SET.has(key) || ENEMY_DEBUFFS.includes(key))){
+      const w = (u.status.gmWard || 0) > 0 ? 'gmWard' : (u.status.dbBlock || 0) > 0 ? 'dbBlock' : null;
+      if(w){ u.status[w]--; if(!u.status[w]) delete u.status[w]; if(!PREVIEW){ floatText(u, 'Prevented!', 'blk'); updateUnit(u); } return; } } } catch(x){}
+    return _as.apply(this, arguments); }; }
+/* Gestohlene Dornen: Held nimmt Schaden je Treffer (auch in PREVIEW) */
+{ const _dd = dealDamage; dealDamage = function(t, amount){
+    const r = _dd.apply(this, arguments);
+    try { if(t && !t.hero && !t.dead && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit && !NMX.mute && amount > 0){
+      const th = sxSum(t, 'thorn');
+      if(th > 0){ const h = S.actor; S._thornHit = true; NMX.mute = true; try { if(!PREVIEW) floatText(h, 'Thorns!', 'status-f'); dealDamage(h, th); } finally { S._thornHit = false; NMX.mute = false; } if(!PREVIEW) try { checkHeroDeaths(); } catch(x){} } } } catch(x){ console.error('nm sx thorns', x); }
+    return r; }; }
+/* Zugablauf des Gegners: Heilung zu Beginn, Verbrauch und Ablauf am Ende */
+{ const _ea = enemyAction; enemyAction = async function(e){
+    try { if(e && !e.dead && e.status && !PREVIEW){ const hl = sxSum(e, 'heal'); if(hl > 0){ for(const k in SX) if(SX[k].heal) delete e.status[k]; heal(e, hl); updateUnit(e); } } } catch(x){}
+    const atk = !!(e && e.intent && e.intent.dmg);
+    const r = await _ea.apply(this, arguments);
+    try { if(e && e.status && !PREVIEW){ const T = e.nmSiT || {};
+      for(const k in SX){ if(!(e.status[k] > 0)) continue;
+        if((SX[k].act && atk) || (SX[k].exp && T[k] !== undefined && T[k] < S.round)) delete e.status[k]; }
+      updateUnit(e); } } catch(x){}
+    return r; }; }
 /* ---------- Disruptive + Siphoning: Treffer des Gegners auf Helden ---------- */
-const SIPH = {power:'strength', thorns:'thorns'};                              // stehlbar: Might (wird Strength) und Thorns
 { const _dd = dealDamage; dealDamage = function(t, amount){
     const A = NMX.act, ok = !PREVIEW && A && !NMX.mute && t && t.hero && A.e && !A.e.dead && S.actor === A.e && amount > 0;
+    const sa = S.actor, snap = {};                                                   // "naechster Treffer"-Buffs, die VOR diesem Treffer da waren
+    if(!PREVIEW && t && t.hero && sa && !sa.hero && sa.status && amount > 0) for(const k in SX) if(SX[k].first && sa.status[k] > 0) snap[k] = sa.status[k];
     const r = _dd.apply(this, arguments);
     try {
+      if(Object.keys(snap).length){ for(const k in snap){ sa.status[k] = (sa.status[k] || 0) - snap[k]; if(sa.status[k] <= 0) delete sa.status[k]; } updateUnit(sa); }
       if(ok && !t.dead){
         if(has(A.e, 'disruptive')){ const ds = A.ds || (A.ds = new Set());
           if(!ds.has(t)){ ds.add(t); t.nmDis = Math.min(2, (t.nmDis || 0) + 1); floatText(t, 'Disrupted', 'status-f'); } }
-        if(has(A.e, 'siphoning') && r > 0){
-          const L = Object.keys(SIPH).filter(k => (t.status[k] || 0) > 0);
-          if(L.length){ const k = L[Math.floor(rng() * L.length)], n = Math.min(t.status[k], A.e.nmV.siphoning || 1);
-            t.status[k] -= n; if(t.status[k] <= 0) delete t.status[k];
-            if(k === 'thorns'){ A.e.passive = A.e.passive || {}; A.e.passive.thorns = (A.e.passive.thorns || 0) + n; } else applyStatus(A.e, SIPH[k], n); floatText(t, `${STATUS_LABEL[k] || k} −${n}`, 'status-f'); updateUnit(t); updateUnit(A.e); }
-        }
+        if(has(A.e, 'siphoning') && r > 0) nmSiphon(A.e, t);
       }
     } catch(x){ console.error('nm new dd', x); }
     return r; }; }

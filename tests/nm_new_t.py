@@ -130,21 +130,58 @@ async def main():
         ok('Withering: Gegner-Heilung unveraendert', r['enemy'] == 10, r)
         ok('Withering: nach Tod wieder volle Heilung', r['dead'] == 10, r)
 
-        # ---------- Siphoning ----------
-        r = await pg.evaluate("""async () => { T.clean(); const e = alive()[0], h = living()[0]; T.give(e, 'siphoning'); const v = e.nmV.siphoning;
-          h.status.power = 3; e.intent = {name:'Hit', dmg:6, atk:'normal', tgt:h.id}; S.actor = e; await enemyAction(e); S.actor = null;
-          const out = {v, pow:h.status.power || 0, str:e.status.strength || 0};
-          T.clean(); T.give(e, 'siphoning'); h.status.thorns = 1; e.passive.thorns = 0; e.intent = {name:'Hit', dmg:6, atk:'normal', tgt:h.id}; S.actor = e; await enemyAction(e); S.actor = null;
-          out.th = h.status.thorns || 0; out.eth = e.passive.thorns || 0;
-          T.clean(); T.give(e, 'siphoning'); h.status.power = 3; h.block = 99; e.intent = {name:'Hit', dmg:6, atk:'normal', tgt:h.id}; S.actor = e; await enemyAction(e); S.actor = null;
-          out.blocked = h.status.power; out.bstr = e.status.strength || 0;
-          T.clean(); T.give(e, 'siphoning'); e.intent = {name:'Hit', dmg:6, atk:'normal', tgt:h.id}; S.actor = e; await enemyAction(e); S.actor = null; out.none = Object.keys(e.status).length;
-          return out; }""")
-        await wq(pg)
-        ok('Siphoning: Might wird gestohlen und Strength', r['pow'] == max(0, 3 - r['v']) and r['str'] == min(3, r['v']), r)
-        ok('Siphoning: Thorns -> Thorns des Gegners (hoechstens vorhanden)', r['th'] == 0 and r['eth'] == 1, r)
-        ok('Siphoning: geblockter Treffer stiehlt nichts', r['blocked'] == 3 and r['bstr'] == 0, r)
-        ok('Siphoning: ohne Buff passiert nichts', r['none'] == 0, r)
+        # ---------- Siphoning (stiehlt jeden Buff; Klassen-Ressourcen werden nur verringert) ----------
+        SIPH = """async ([buffs, dmg, blockIt]) => { T.clean(); const E = alive(), e = E[0], h = living()[0]; T.give(e, 'siphoning'); e.nmV.siphoning = 1;
+          for(const x of E.slice(1)) T.give(x, []);
+          Object.assign(h.status, buffs); if(blockIt) h.block = 999; e.intent = {name:'Hit', dmg:dmg || 6, atk:'normal', tgt:h.id};
+          S.actor = e; await enemyAction(e); S.actor = null; h.block = 0;
+          const pick = k => [h.status[k] || 0, e.status[k] || 0];
+          return {h:{...h.status}, e:{...e.status}, pick:Object.fromEntries(Object.keys(buffs).map(k => [k, pick(k)]))}; }"""
+        r = await pg.evaluate(SIPH, [{'power':3}, 6, False]); await wq(pg)
+        ok('Siphoning: Might wird gestohlen und bleibt Might (kein Umwandeln)', r['pick']['power'] == [2, 1] and not r['e'].get('strength'), r)
+        r = await pg.evaluate("""async () => { const e = alive()[0], h = living()[0]; T.give(e, []); e.status = {power:2}; e.intent = {name:'Hit', dmg:6, atk:'normal', tgt:h.id};
+          const v = attackValue(e, 6); h.block = 0; const hp0 = h.hp; S.actor = e; await enemyAction(e); S.actor = null; return {v, lost:hp0 - h.hp, left:e.status.power || 0}; }"""); await wq(pg)
+        ok('Siphoning: gestohlenes Might wirkt beim Gegner (+4 je Stapel) und ist danach weg', r['v'] == 6 + 8 and r['lost'] == 14 and r['left'] == 0, r)
+        r = await pg.evaluate(SIPH, [{'guard':3}, 6, False]); await wq(pg)
+        ok('Siphoning: Guard wird gestohlen (Held 3 -1 durch den Treffer -1 gestohlen = 1, Gegner 1)', r['pick']['guard'] == [1, 1], r)
+        r = await pg.evaluate("""() => { const e = alive()[0], h = living()[0]; e.status = {guard:2}; e.maxHp = e.hp = 500; S.actor = h; const a = e.hp; dealDamage(e, 20); const d1 = a - e.hp; const b0 = e.hp; dealDamage(e, 20); const d2 = b0 - e.hp; const c0 = e.hp; dealDamage(e, 20); const d3 = c0 - e.hp; S.actor = null; return {d1, d2, d3, left:e.status.guard || 0}; }""")
+        ok('Siphoning: Guard auf Gegner = 20 %/10 % weniger, je Treffer -1', r['d1'] == 16 and r['d2'] == 18 and r['d3'] == 20 and r['left'] == 0, r)
+        r = await pg.evaluate(SIPH, [{'gmWard':2}, 6, False]); await wq(pg)
+        ok('Siphoning: Ward wird gestohlen', r['pick']['gmWard'] == [1, 1], r)
+        r = await pg.evaluate("""() => { const e = alive()[0], h = living()[0]; e.status = {gmWard:1}; S.actor = h; applyStatus(e, 'weak', 2); const w1 = e.status.weak || 0; applyStatus(e, 'weak', 2); const w2 = e.status.weak || 0; S.actor = null; return {w1, w2, ward:e.status.gmWard || 0}; }""")
+        ok('Siphoning: Ward auf Gegner verhindert den naechsten Debuff', r['w1'] == 0 and r['w2'] == 2 and r['ward'] == 0, r)
+        r = await pg.evaluate(SIPH, [{'thorns':8}, 6, False]); await wq(pg)
+        ok('Siphoning: Thorns (Wert-Buff) 25 % gestohlen: 8 -> 6, Gegner 2', r['pick']['thorns'] == [6, 2], r)
+        r = await pg.evaluate("""async () => { const e = alive()[0], h = living()[0]; h.status = {}; h.block = 0; e.maxHp = e.hp = 500; const a = h.hp; S.actor = h; dealDamage(e, 5); S.actor = null; const lost = a - h.hp;
+          S.dotTick = true; const b = h.hp; S.actor = h; dealDamage(e, 5); S.actor = null; S.dotTick = false; const dot = b - h.hp;
+          e.intent = {name:'Wait', block:1}; S.actor = e; await enemyAction(e); S.actor = null; const still = e.status.thorns || 0;
+          S.round++; e.intent = {name:'Wait', block:1}; S.actor = e; await enemyAction(e); S.actor = null; S.round--; return {lost, dot, still, gone:e.status.thorns || 0}; }"""); await wq(pg)
+        ok('Siphoning: gestohlene Thorns treffen den angreifenden Helden (nicht bei DoT)', r['lost'] == 2 and r['dot'] == 0, r)
+        ok('Siphoning: gestohlene Thorns halten bis zum Ende seines naechsten Zugs', r['still'] == 2 and r['gone'] == 0, r)
+        r = await pg.evaluate(SIPH, [{'veil':20}, 6, False]); await wq(pg)
+        ok('Siphoning: Veil 20 % -> Held 15, Gegner 5', r['pick']['veil'] == [15, 5], r)
+        r = await pg.evaluate("""() => { const e = alive()[0], h = living()[0]; e.status = {veil:20}; e.maxHp = e.hp = 500; S.actor = h; const a = e.hp; dealDamage(e, 10); S.actor = null; return a - e.hp; }""")
+        ok('Siphoning: Veil auf Gegner = weniger Schaden', r == 8, r)
+        r = await pg.evaluate(SIPH, [{'fury':5}, 6, False]); await wq(pg)
+        ok('Siphoning: Fury (Klassen-Ressource) wird nur verringert', r['pick']['fury'][0] <= 5 and r['pick']['fury'][1] == 0 and r['e'].get('fury') is None, r)
+        r = await pg.evaluate(SIPH, [{'momentum':4}, 6, False]); await wq(pg)
+        ok('Siphoning: Momentum wird nur verringert', r['pick']['momentum'] == [3, 0], r)
+        r = await pg.evaluate(SIPH, [{'strength':3}, 6, False]); await wq(pg)
+        ok('Siphoning: Strength bleibt Strength', r['pick']['strength'] == [2, 1], r)
+        r = await pg.evaluate(SIPH, [{'hot':6}, 6, False]); await wq(pg)
+        r2 = await pg.evaluate("""async () => { const e = alive()[0], h = living()[0]; e.hp = e.maxHp - 20; const a = e.hp; e.intent = {name:'Wait', block:1}; S.actor = e; await enemyAction(e); S.actor = null; return {healed:e.hp - a, left:e.status.hot || 0}; }"""); await wq(pg)
+        ok('Siphoning: Heal over Time gestohlen und heilt den Gegner im naechsten Zug', r['pick']['hot'] == [4, 2] and r2['healed'] == 2 and r2['left'] == 0, (r, r2))
+        r = await pg.evaluate(SIPH, [{'insight':2, 'weak':2}, 6, False]); await wq(pg)
+        ok('Siphoning: Power-Effekte und Debuffs bleiben unangetastet', r['pick']['insight'] == [2, 0] and r['pick']['weak'][0] == 2, r)
+        r = await pg.evaluate(SIPH, [{'power':3}, 6, True]); await wq(pg)
+        ok('Siphoning: geblockter Treffer stiehlt nichts', r['pick']['power'] == [3, 0], r)
+        r = await pg.evaluate(SIPH, [{}, 6, False]); await wq(pg)
+        ok('Siphoning: ohne Buff passiert nichts', not any(k in r['e'] for k in ('power', 'guard', 'thorns')), r)
+        r = await pg.evaluate("""async () => { T.clean(); const e = alive()[0], h = living()[0]; T.give(e, 'siphoning'); e.nmV.siphoning = 2; h.status.power = 5;
+          e.intent = {name:'Flurry', dmg:2, hits:3, atk:'normal', tgt:h.id}; S.actor = e; await enemyAction(e); S.actor = null; return {h:h.status.power || 0, e:e.status.power || 0}; }"""); await wq(pg)
+        ok('Siphoning: Mehrfachtreffer stiehlt je Treffer (v=2: 3x2 von 5 Might -> alles weg, Rest verbraucht)', r['h'] == 0, r)
+        r = await pg.evaluate("""() => { const h = living()[0]; h.status = {power:2, guard:1, fury:3, thorns:4, insight:2, weak:1}; return nmSiphPool(h); }""")
+        ok('Siphoning: Auswahl-Liste enthaelt Buffs und Ressourcen, keine Debuffs/Power-Effekte', set(r) == {'power', 'guard', 'fury', 'thorns'}, r)
 
         # ---------- Splitting ----------
         r = await pg.evaluate("""() => { T.clean(); const n0 = alive().length, e = alive().find(x => x.key.startsWith('b_')); if(!e) return {skip:1}; T.give(e, 'splitting'); const v = e.nmV.splitting;
