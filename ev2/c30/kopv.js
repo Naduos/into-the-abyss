@@ -18,12 +18,14 @@ async function c3SimPunch(force, seed){   // force = Held-ID: nur dieser Schlag,
     if(seed != null) _seed = seed;   // 07.12.: Zufall (Lightning, Schadensspanne) je Durchlauf variieren
     for(const k of Object.keys(S)) delete S[k];
     Object.assign(S, snap);
-    const before = new Map(S.enemies.map(e => [e.id, [e.hp, (e.block || 0) + (e.status.aegis || 0)]]));
+    const before = new Map(S.enemies.map(e => [e.id, [e.hp, (e.block || 0) + (e.status.aegis || 0), !!(e.nmSt && e.nmSt.undyingUsed)]]));
     S._koEnd = true;
     if(force){ const k = living().find(x => x.id === force); if(k && k.spec === 'knockout'){ k.status.fury = Math.max(k.status.fury || 0, FURY_NEED); k.koDelayR = null; if(k.koOver) k.koOverD = true; await checkPunchInner(k); } }
     else for(const k of living().filter(koWillPunch)) await checkPunchInner(k);
     for(const e of S.enemies){ const b = before.get(e.id); if(!b) continue; const blk = Math.max(0, b[1] - ((e.block || 0) + (e.status.aegis || 0)));
-      if(e.hp < b[0] || blk) out[e.id] = {hp:b[0] - Math.max(0, e.hp), blk, dead:!!e.dead || e.hp <= 0}; }
+      const rev = !e.dead && !e.boss && !b[2] && !!(e.nmSt && e.nmSt.undyingUsed);   /* 18.12.: Undying belebt im Schlag wieder -> volle HP waren Schaden, kein negativer Wert */
+      if(rev) out[e.id] = {hp:b[0], blk, dead:false, rev:true};
+      else if(e.hp < b[0] || blk) out[e.id] = {hp:Math.max(0, b[0] - Math.max(0, e.hp)), blk, dead:!!e.dead || e.hp <= 0}; }
   } catch(err){ console.warn('punch preview', err); }
   finally {
     for(const k of Object.keys(S)) delete S[k];
@@ -38,15 +40,18 @@ async function c3SimPunchRange(force){
   const N = 12, base = _seed, R = {}; let any = false;
   for(let i = 0; i < N; i++){
     const r = await c3SimPunch(force, i === 0 ? null : ((base + i * 7919) >>> 0) || (i + 1)); if(!r) return null;
-    for(const id in r){ const x = r[id], t = x.hp + x.blk, o = R[id] || (R[id] = {lo:1e9, hi:-1, hlo:1e9, hhi:-1, blk:0, kills:0, n:0});
+    for(const id in r){ const x = r[id], t = x.hp + x.blk, o = R[id] || (R[id] = {lo:1e9, hi:-1, hlo:1e9, hhi:-1, blk:0, kills:0, revs:0, n:0}); if(x.rev) o.revs++;
       o.lo = Math.min(o.lo, t); o.hi = Math.max(o.hi, t); o.hlo = Math.min(o.hlo, x.hp); o.hhi = Math.max(o.hhi, x.hp); o.blk = Math.max(o.blk, x.blk); o.n++; if(x.dead) o.kills++; any = true; }
   }
-  for(const id in R){ const o = R[id]; if(o.n < N){ o.lo = 0; o.hlo = 0; } o.dead = o.kills === N ? 'sure' : o.kills ? 'maybe' : ''; }
+  for(const id in R){ const o = R[id]; if(o.n < N){ o.lo = 0; o.hlo = 0; } o.dead = o.kills === N ? 'sure' : o.kills ? 'maybe' : ''; o.rev = o.revs === N ? 'sure' : o.revs ? 'maybe' : ''; }
   return R;
 }
 const c3Rng = (a, b) => a === b ? `${a}` : `${a}–${b}`;
+const C3_REV = '<svg viewBox="0 0 24 24" width="15" height="15"><path d="M12 4a8 8 0 1 1-7.5 5.2" fill="none" stroke="#7ae0d0" stroke-width="2.6" stroke-linecap="round"/><path d="M2.5 4.5 4.6 9.6 9.6 7.6" fill="none" stroke="#7ae0d0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 9v6M9 12h6" stroke="#e8fffb" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const c3Rev = x => x && x.rev ? `<i class="dpk c3rev">${C3_REV}${x.rev === 'maybe' ? '<em>?</em>' : ''}</i>` : '';
+const c3RevTip = x => x && x.rev ? (x.rev === 'sure' ? ' – kills it, but Undying revives it' : ' – may kill it, Undying would revive it') : '';
 const c3Skull = d => d === 'sure' ? `<i class="dpk">${INC_ICON.skull}</i>` : d === 'maybe' ? `<i class="dpk dpkq">${INC_ICON.skull}<em>?</em></i>` : '';
-{ const st = document.createElement('style'); st.textContent = '.dpk.dpkq{position:relative;opacity:.9}.dpk.dpkq em{position:absolute;right:-9px;top:-7px;font:900 13px/1 Inter,sans-serif;font-style:normal;color:#ffd24a;text-shadow:0 0 2px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000}'; document.head.appendChild(st); }
+{ const st = document.createElement('style'); st.textContent = '.dpk.c3rev{position:relative;margin-left:2px}.dpk.c3rev em{position:absolute;right:-9px;top:-7px;font:900 13px/1 Inter,sans-serif;font-style:normal;color:#ffd24a;text-shadow:0 0 2px #000}.dpk.dpkq{position:relative;opacity:.9}.dpk.dpkq em{position:absolute;right:-9px;top:-7px;font:900 13px/1 Inter,sans-serif;font-style:normal;color:#ffd24a;text-shadow:0 0 2px #000,0 1px 0 #000,1px 0 0 #000,-1px 0 0 #000}'; document.head.appendChild(st); }
 function c3PunchIdleClear(){ document.querySelectorAll('.c3punchpv').forEach(x => x.remove()); }
 let c3PunchTok = 0, c3PunchTimer = null, c3PunchKey = '';
 function c3PunchIdle(){
@@ -61,8 +66,8 @@ function c3PunchIdle(){
       c3PunchIdleClear(); c3PunchKey = key;
       for(const e of alive()){ const x = r[e.id]; if(!x || !e.el) continue;
         const el = document.createElement('div'); el.className = 'incoming c3punchpv hit' + (x.dead === 'sure' ? ' lethal' : '');
-        el.innerHTML = `<span class="c3fist">${C3_FIST}</span><b>${c3Rng(x.hlo, x.hhi)}</b>${c3Skull(x.dead)}`;
-        el.dataset.tip = `Counter Punch (fires at the end of your turn): ${c3Rng(x.hlo, x.hhi)} damage with all current buffs${x.dead === 'sure' ? ' – lethal' : x.dead === 'maybe' ? ' – may be lethal, depends on the roll' : ''}`;
+        el.innerHTML = `<span class="c3fist">${C3_FIST}</span><b>${c3Rng(x.hlo, x.hhi)}</b>${c3Skull(x.dead)}${c3Rev(x)}`;
+        el.dataset.tip = `Counter Punch (fires at the end of your turn): ${c3Rng(x.hlo, x.hhi)} damage with all current buffs${x.dead === 'sure' ? ' – lethal' : x.dead === 'maybe' ? ' – may be lethal, depends on the roll' : ''}`; el.dataset.tip += c3RevTip(x);
         e.el.appendChild(el); }
     } catch(err){ console.warn(err); }
   }, 180);
@@ -82,8 +87,8 @@ async function kofPvShow(hid){
   document.querySelectorAll('.kofpv').forEach(x => x.remove()); document.body.classList.add('kofpvon');
   for(const e of alive()){ const x = r[e.id]; if(!x || !e.el) continue; const tot = c3Rng(x.lo, x.hi);
     const el = document.createElement('div'); el.className = 'incoming dmgprev kofpv hit' + (x.dead === 'sure' ? ' lethal' : '');
-    el.innerHTML = `<span class="c3fist">${C3_FIST}</span><b>${tot}</b>${c3Skull(x.dead)}`;
-    el.dataset.tip = `Counter Punch: ${tot} damage${x.blk ? `, up to ${x.blk} absorbed by Block` : ''}${(h.status.fury || 0) < FURY_NEED ? ` (calculated with ${FURY_NEED} Fury)` : ''}${x.dead === 'sure' ? ' – lethal' : x.dead === 'maybe' ? ' – may be lethal, depends on the roll' : ''}`;
+    el.innerHTML = `<span class="c3fist">${C3_FIST}</span><b>${tot}</b>${c3Skull(x.dead)}${c3Rev(x)}`;
+    el.dataset.tip = `Counter Punch: ${tot} damage${x.blk ? `, up to ${x.blk} absorbed by Block` : ''}${(h.status.fury || 0) < FURY_NEED ? ` (calculated with ${FURY_NEED} Fury)` : ''}${x.dead === 'sure' ? ' – lethal' : x.dead === 'maybe' ? ' – may be lethal, depends on the roll' : ''}`; el.dataset.tip += c3RevTip(x);
     e.el.appendChild(el); }
 }
 document.addEventListener('mouseover', ev => {
