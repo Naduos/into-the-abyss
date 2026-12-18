@@ -13,7 +13,7 @@ function rockPrevFor(u, raw){                     // erwarteter Felsschaden auf 
     if(u.elk === 'phantomduel' && !st.intangible) v = Math.round(v * 1.25);
     else if(u.elk === 'granitetitan') v = ev.plates > 0 ? Math.max(0, v - ev.plates) : Math.round(v * 1.25);
     else if(u.elk === 'necromancer' && v > 1 && alive().some(o => o.key === 'bones' && !o.dead)) v -= Math.floor(v * (hardOn() ? .5 : .4)); }
-  if(st.bulwark) v = Math.round(v * (1 - st.bulwark / 100));
+  if(st.bulwark && !u.hero) v = Math.round(v * (1 - st.bulwark / 100));   /* 18.12.: Helden-Bulwark ist beim Felssturz (Rundenstart) schon abgelaufen */
   if(st.vulnerable) v = Math.round(v * VULN_MULT);
   if(!u.hero && (st.dream || 0) >= 7) v = Math.floor(v * 1.25);
   if((!u.hero || u.ally) && u.passive && u.passive.armor) v = Math.max(0, v - u.passive.armor);

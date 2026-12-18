@@ -112,13 +112,17 @@ BOSS_PHASES.b_gearheart[2].name = 'The Upgrade';
 
 /* Reihenfolge: der Grabber zieht VOR Saege und Kanone (Entwurf: der hergezogene Held faengt die Saege). Die Absichten von Saege/Kanone zeigen die Aufstellung nach dem Zug. */
 const haulPend = () => { const g = arm('grabber'); return !!(g && !g.dead && !g.frozen && !g.mindStun && !g.intentDone && g.intent && g.intent.elx === 'haul' && NH() > 1); };
+/* 18.12.: stirbt der hinterste Held schon am Haul-Treffer, wird er nicht nach vorn gezogen -> Vorschau ohne virtuelle Aufstellung */
+const haulKills = bk => { try { const g = arm('grabber'), it = g && g.intent; if(!it || !it.dmg || !bk) return false; const st = bk.status || {};
+  let v = Math.round(c3GuardMul(g, bk) * attackValue(g, it.dmg)); if(st.vulnerable) v = Math.round(v * VULN_MULT); if(st.intangible) v = Math.min(v, 1); if(st.invis && formationLiving().length > 1) return false;
+  return Math.max(0, v - (bk.block || 0)) >= bk.hp; } catch(x){ return false; } };
 /* Taunt (07.12.): vorne stehender Taunt-Held oder Duell-Taunt -> Einzelziele gehen auf ihn. Nur lesen (tauntHero() loescht sonst Taunts, hier mit virtueller Aufstellung falsch). */
 const tauntOn = e => { try { if(e && typeof c3DuelTaunter === 'function' && c3DuelTaunter(e)) return true; if(e && typeof dmTauntedBy === 'function' && dmTauntedBy(e)) return true; } catch(x){}
   const L = formationLiving(); return !!(L[0] && L[0].status && L[0].status.taunt); };
 { const _at2 = atkTargets;
   atkTargets = function(e, it){
     let virt = null;
-    try { if(e && (e.elk === 'armsaw' || e.elk === 'armcannon' || e.elk === 'gearheart') && haulPend() && !tauntOn(e) && !tauntOn(arm('grabber'))){ const L = formationLiving(), bk = L[L.length - 1]; if(L.length > 1 && bk) virt = [bk.id, ...formationOrder().filter(id => id !== bk.id && id !== 'golem')]; } } catch(x){}
+    try { if(e && (e.elk === 'armsaw' || e.elk === 'armcannon' || e.elk === 'gearheart') && haulPend() && !tauntOn(e) && !tauntOn(arm('grabber'))){ const L = formationLiving(), bk = L[L.length - 1]; if(L.length > 1 && bk && !haulKills(bk)) virt = [bk.id, ...formationOrder().filter(id => id !== bk.id && id !== 'golem')]; } } catch(x){}
     if(!virt) return _at2.apply(this, arguments);
     const sv = S.formation; S.formation = virt; try { return _at2.apply(this, arguments); } finally { S.formation = sv; } }; }
 { const _etg = enemyTurn;
