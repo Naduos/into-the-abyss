@@ -6,7 +6,7 @@ ACH_CAT_COL.nightmare = '#c04ae0'; ACH_CAT_COL.eternal = '#e0407a';
 ACH_CAT_EMB.nightmare = 'eye'; ACH_CAT_EMB.eternal = 'eye';
 const achNm = () => { try { return S.difficulty === 'nightmare'; } catch(e){ return false; } };
 const achEt = () => { try { return achNm() && achMult() >= ACH_ETERNAL; } catch(e){ return false; } };
-const achListNmAffixes = () => { try { return Object.keys(window.NM_AFFIX || {}); } catch(e){ return []; } };
+const achListNmAffixes = () => { try { return Object.keys(window.NM_AFFIX || {}).filter(id => !(window.NM_AFFIX[id] || {}).noTop); } catch(e){ return []; } };   // 18.12.: Splitting gibt es nicht auf Elites/Bossen
 window.NM_AFFIX = window.NM_AFFIX || (typeof NM_AFX_D !== 'undefined' ? NM_AFX_D : {});
 const achNmName = id => { try { return NM_AFX_D[id].name; } catch(e){ return id; } };
 const achNmTop = () => { try { return S.enemies.filter(e => e.boss || e.elite || e.group); } catch(e){ return []; } };

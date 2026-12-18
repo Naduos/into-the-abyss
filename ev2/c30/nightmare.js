@@ -49,6 +49,21 @@ const NM_AFX_D = {
     text:'Takes {v}% less damage while it is not the front enemy.'},
   volatile:   {key:'nmVolatile', name:'Volatile', cat:'team', noBoss:true, v:[10, 13, 17, 20], ve:[15, 20, 25, 30],
     text:'When it dies, deals {v} damage to every hero.'},
+  /* 18.12.: 7 neue Affixe (Wirkung in nm_new.js) */
+  frenzied:   {key:'nmFrenzied', name:'Frenzied', cat:'offense', v:[20, 25, 30, 35], vb:[15, 20, 20, 25],
+    text:'Below 50% HP, deals {v}% more damage.'},
+  disruptive: {key:'nmDisruptive', name:'Disruptive', cat:'status', v:[1, 1, 1, 1],
+    text:"When it attacks a hero, a random card in that hero's next hand costs 1 more."},
+  plated:     {key:'nmPlated', name:'Plated', cat:'defense', v:[2, 3, 4, 5], vb:[2, 3, 4, 5],
+    text:'After the 3rd hit it takes in a round, each further hit deals {v} less damage.'},
+  splitting:  {key:'nmSplitting', name:'Splitting', cat:'team', noBoss:true, noTop:true, v:[25, 25, 30, 30],
+    text:'When it dies, splits into 2 copies with {v}% of its max HP.'},
+  hunting:    {key:'nmHunting', name:'Hunting', cat:'position', v:[10, 15, 15, 20], vb:[10, 10, 15, 15],
+    text:'Hunts the hero with the lowest HP. Its attacks focus that hero and deal {v}% more damage. Taunt overrides the hunt.'},
+  withering:  {key:'nmWithering', name:'Withering', cat:'team', v:[25, 30, 35, 40], vb:[25, 30, 35, 40],
+    text:'While it lives, healing on heroes is {v}% weaker.'},
+  siphoning:  {key:'nmSiphoning', name:'Siphoning', cat:'status', v:[1, 1, 2, 2], vb:[1, 2, 2, 3],
+    text:'Unblocked hits steal {v} Might or Thorns from the target and give it to itself.'},
 };
 const NM_AFX_IDS = Object.keys(NM_AFX_D);
 const NM_DOT = ['venomous', 'searing', 'lacerating'];
