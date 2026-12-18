@@ -115,7 +115,7 @@ GLOSS_STATUS.push(['furyIcon', 'Counter Punch (Knockout Champion)', 'Every hit t
 /* ---------- Mechanik ---------- */
 function koLastBonus(h){ if(!h || !h.koLast) return 0; const B = h.koLRBase || {p:0, g:0, hp:0};   // 10.12. (Nutzer, Version B): nur was seit dem Ausspielen von Last Resort dazukam
   return 2 * (Math.max(0, (h.koPowGain || 0) - B.p) + Math.max(0, (h.koGuardLost || 0) - B.g) + Math.max(0, (h.koHpLost || 0) - B.hp)); }
-function koFightReset(h){ if(!h || !h.hero) return; h.koDmgBy = {}; h.koFocus = null; h.koMark = null; h.koDelayArm = false; h.koTimes = 0; h.koPowGain = 0; h.koGuardLost = 0; h.koHpLost = 0; h.koLast = false; h.koFeint = false; h.koOver = false; h.koOverD = false; h.koDelayR = null; h.koAM = false; h.koFFF = null; h.koPrep = false; h.koPrepE = 0; h.koLockR = null; h.koCornerHeal = 0; h.koPrepR = null; h.koPrepTurn = false; h.koFightK = S.fight; }
+function koFightReset(h){ if(!h || !h.hero) return; h.koDmgBy = {}; h.koFocus = null; h.koMark = null; h.koDelayArm = false; h.koDelayAt = null; h.koTimes = 0; h.koPowGain = 0; h.koGuardLost = 0; h.koHpLost = 0; h.koLast = false; h.koFeint = false; h.koOver = false; h.koOverD = false; h.koDelayR = null; h.koAM = false; h.koFFF = null; h.koPrep = false; h.koPrepE = 0; h.koLockR = null; h.koCornerHeal = 0; h.koPrepR = null; h.koPrepTurn = false; h.koFightK = S.fight; }
 gainFury = function(h, n, src){
   if(!h || h.dead || h.spec !== 'knockout') return;
   if(src === 'hit'){ if(h.status.koTricked){ n *= 2; if(h.status.koTricked >= 2) applyStatus(h, 'power', 1); } if(h.koPrep) applyStatus(h, 'sgDrawNext', 1); }
@@ -373,9 +373,12 @@ async function koFireOnce0(h){                                           // gena
   h.koOverFury = h.status.fury; h.status.fury = 0;                  // 02.12.: gesamte Fury wird verbraucht updateUnit(h);
   await knockoutPunch(h);
 }
+function koDelayAtOk(h){ const a = h && h.koDelayAt; return !a || S.round > a.r || (S.round === a.r && (!!S._koEnd || !a.e)); }
+window.koDelayAtOk = koDelayAtOk;
 checkPunchInner = async function(h){
   while(!h.dead && h.spec === 'knockout' && (h.status.fury || 0) >= FURY_NEED && alive().length){
-    if(h.koDelayArm){ h.koDelayArm = false; h.koDelayR = h.koDelayR == null ? S.round : h.koDelayR + 1; updateUnit(h); }   /* 18.12.: laeuft schon eine Verzoegerung (z. B. Overcharge), kommt eine weitere Runde dazu statt nichts */   // Megaton (Upgrade): naechster Schlag eine Runde spaeter
+    if(h.koDelayArm){ h.koDelayArm = false; h.koDelayAt = {r:S.round + 1, e:!!S._koEnd}; updateUnit(h); }   /* 19.12.: Megaton+ verschiebt den Schlag genau um eine Runde (gleicher Zeitpunkt naechste Runde) */
+    if(h.koDelayAt){ if(!koDelayAtOk(h)) break; h.koDelayAt = null; }   // Megaton (Upgrade): naechster Schlag eine Runde spaeter
     if(h.koOver && !h.koOverD){ h.koOverD = true; h.koDelayR = S.round; updateUnit(h); }   // Overcharge: Schlag ab 10 Fury um eine Runde verzoegert, Buff bleibt bis zum Schlag
     if(h.koDelayR != null){ const ok = S._koEnd ? S.round >= h.koDelayR + 1 : S.round >= h.koDelayR + 2; if(!ok) break; h.koDelayR = null; }
     h.koOverFury = h.status.fury; h.status.fury = 0;                  // 02.12.: gesamte Fury wird verbraucht updateUnit(h);
@@ -436,7 +439,7 @@ Object.assign(C3H, {
     const loss = Math.min(Math.round(h.maxHp * .25), Math.max(0, (h.hp || 0) - 1)); if(loss > 0){   /* 07.12.: kann dich nicht toeten (hoechstens bis 1 HP) */ const pa = S.actor; S.actor = null; loseHP(h, loss, 'dmg'); S.actor = pa; }
     if(s.ax.c3n > 0){ h.maxHp = Math.max(1, h.maxHp - s.ax.c3n); h.hp = Math.min(h.hp, h.maxHp); }
     updateUnit(h); checkHeroDeaths();
-    if(!h.dead && alive().length){ h.koDelayR = null; h.koDelayArm = false; if((h.status.fury || 0) < FURY_NEED) h.status.fury = FURY_NEED; const hp0 = new Map(S.enemies.map(e => [e.id, e.hp])); await koFireOnce(h);   // sofort, auch wenn Overcharge den Schlag verzögert
+    if(!h.dead && alive().length){ h.koDelayR = null; h.koDelayArm = false; h.koDelayAt = null; if((h.status.fury || 0) < FURY_NEED) h.status.fury = FURY_NEED; const hp0 = new Map(S.enemies.map(e => [e.id, e.hp])); await koFireOnce(h);   // sofort, auch wenn Overcharge den Schlag verzögert
       if(PREVIEW && typeof C3_PV_PUNCHED !== 'undefined'){ C3_PV_PUNCHED = C3_PV_PUNCHED || new Set(); for(const e of S.enemies) if(e.hp < hp0.get(e.id)) C3_PV_PUNCHED.add(e.id); } } }},
   kodown:{post:async (h, c, s) => { if(h.status.koSplash){ h.status.koAoe = 1; applyStatus(h, 'power', s.ax.c3n || 0); updateUnit(h); } }},
   kodouble:{post:async (h, c, s) => { const p = h.status.power || 0, g = s.ax.c3g ? (h.status.guard || 0) : 0; if(p) applyStatus(h, 'power', p); if(g) applyStatus(h, 'guard', g); }},

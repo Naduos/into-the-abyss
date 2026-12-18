@@ -29,7 +29,7 @@
   const dpKoFires = h => {
     if(!h || h.dead || h.spec !== 'knockout' || (h.status.fury || 0) < FURY_NEED || !alive().length) return false;
     try { if(typeof punchCardOf === 'function' && !punchCardOf(h)) return false; } catch(x){}
-    let r = h.koDelayR; if(h.koDelayArm) r = r == null ? S.round : r + 1; if(h.koOver && !h.koOverD) r = S.round;
+    if(h.koDelayArm || (typeof koDelayAtOk === 'function' && !koDelayAtOk(h))) return false; let r = h.koDelayR; if(h.koOver && !h.koOverD) r = S.round;
     return r == null || S.round >= r + 1; };
   const dpKoHeal = h => {                          // sicher: +1 Max HP/HP; dazu die Mindestheilung aus dem Fury-Tooltip ("Heals <b>lo–hi HP</b>")
     if(!dpKoFires(h)) return 0;

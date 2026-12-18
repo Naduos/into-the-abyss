@@ -1,6 +1,6 @@
 /* === 01.12.: Knockout – Counter Punch in der Schadensvorschau (finaler Schaden mit allen Buffs) === */
 let C3_PV_PUNCHED = null;                                               // Gegner-IDs, die der Counter Punch in der Vorschau trifft
-const koWillPunch = k => k && !k.dead && k.spec === 'knockout' && (k.status.fury || 0) >= FURY_NEED && !(k.koOver && !k.koOverD) && !k.koDelayArm && (k.koDelayR == null || S.round >= k.koDelayR + 1);   /* 18.12.: scharfes Megaton+ verzoegert -> keine Schlag-Vorschau */
+const koWillPunch = k => k && !k.dead && k.spec === 'knockout' && (k.status.fury || 0) >= FURY_NEED && !(k.koOver && !k.koOverD) && !k.koDelayArm && (typeof koDelayAtOk !== 'function' || koDelayAtOk(k)) && (k.koDelayR == null || S.round >= k.koDelayR + 1);   /* 18.12.: scharfes Megaton+ verzoegert -> keine Schlag-Vorschau */
 /* 06.12.: Die Kartenvorschau spielt den Counter Punch NICHT mehr nach jeder Karte ab – sie zeigt nur, was die Karte selbst auslöst.
    Vorher bekam der Knockout bei jeder Karte (auch eines Mitspielers) die Punch-Heilung als grünes „+N“ und der Punch-Schaden
    floss in die Kartenzahl ein. Den Schlag zeigt allein der Punch-Chip (c3PunchIdle). Karten, die den Punch selbst feuern (Last Resort), bleiben drin. */
@@ -20,7 +20,7 @@ async function c3SimPunch(force, seed){   // force = Held-ID: nur dieser Schlag,
     Object.assign(S, snap);
     const before = new Map(S.enemies.map(e => [e.id, [e.hp, (e.block || 0) + (e.status.aegis || 0), !!(e.nmSt && e.nmSt.undyingUsed)]]));
     S._koEnd = true;
-    if(force){ const k = living().find(x => x.id === force); if(k && k.spec === 'knockout'){ k.status.fury = Math.max(k.status.fury || 0, FURY_NEED); k.koDelayR = null; if(k.koOver) k.koOverD = true; await checkPunchInner(k); } }
+    if(force){ const k = living().find(x => x.id === force); if(k && k.spec === 'knockout'){ k.status.fury = Math.max(k.status.fury || 0, FURY_NEED); k.koDelayR = null; k.koDelayAt = null; k.koDelayArm = false; if(k.koOver) k.koOverD = true; await checkPunchInner(k); } }
     else for(const k of living().filter(koWillPunch)) await checkPunchInner(k);
     for(const e of S.enemies){ const b = before.get(e.id); if(!b) continue; const blk = Math.max(0, b[1] - ((e.block || 0) + (e.status.aegis || 0)));
       const rev = !e.dead && !e.boss && !b[2] && !!(e.nmSt && e.nmSt.undyingUsed);   /* 18.12.: Undying belebt im Schlag wieder -> volle HP waren Schaden, kein negativer Wert */
