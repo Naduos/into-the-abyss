@@ -239,6 +239,8 @@ function lkDock(){   // A: farbige Punkte in der Heldenleiste
 function lkTick(){
   lkLoop = 0; if(PREVIEW || window.__SIM || !sbOn() || S.phase !== 'hero'){ const l = document.getElementById('cwMarks'); if(l){ l.innerHTML = ''; l._h = ''; } return; }
   try {
+    /* 18.12.: ohne Seelenbande in der Hand nichts zu tun -> Schleife anhalten (lief sonst fuer alle Helden in jedem Frame und erzwang Layout; Neustart bei renderHand) */
+    if(!lkFlags.length && !lkHandEdges().length){ const l = document.getElementById('cwMarks'); if(l && l._h){ l.innerHTML = ''; l._h = ''; } lkSpot(); lkDock(); return; }
     for(const f of lkFlags){ const c = f.card; if(!c.isConnected) continue; const cs = getComputedStyle(c);
       const k = c.offsetLeft + ',' + c.offsetTop + ',' + c.offsetWidth + ',' + c.offsetHeight + '|' + cs.transform + '|' + cs.transformOrigin;
       if(k !== f.k){ f.k = k; const s = f.fw.style; s.left = c.offsetLeft + 'px'; s.top = c.offsetTop + 'px'; s.width = c.offsetWidth + 'px'; s.height = c.offsetHeight + 'px'; s.transform = cs.transform === 'none' ? '' : cs.transform; s.transformOrigin = cs.transformOrigin; } }
