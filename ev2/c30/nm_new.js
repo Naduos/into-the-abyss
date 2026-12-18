@@ -123,6 +123,45 @@ function nmSiphon(e, h){
 }
 window.nmSiphon = nmSiphon;
 const sxSum = (u, f) => { let t = 0; for(const k in SX) if(SX[k][f] && u.status[k] > 0) t += u.status[k] * (f === 'first' ? SX[k].first : 1); return t; };
+/* Tooltips gestohlener Buffs auf Gegnern: eigener Gegner-Text statt "this hero" (Helden-Text bleibt unveraendert) */
+const SX_TIP = {
+  strength:n => `Strength ${n}: its attacks deal ${n} more damage.`,
+  power:n => `Might ${n}: its next hit deals +${n * 4} damage, then Might is used up.`,
+  empower:n => `Empower: its next hit deals +${n} damage.`,
+  krnext:n => `Next Attack: its next hit deals +${n} damage.`,
+  c3rad:n => `Radiance ${n}: its next hit deals +${n} damage.`,
+  eclipse:n => `Eclipse: its attacks deal +${n} damage per hit.`,
+  toxmight:n => `Mutation: its attacks deal +${n} damage per hit.`,
+  krturn:n => `Warpath: its attacks deal +${n} damage per hit until the end of its next turn.`,
+  payback:n => `Payback ${n}: its attacks deal +${n} damage per hit until the end of its next turn.`,
+  contract:n => `Golden Contract: its next attack deals +${n} damage per hit.`,
+  arcaneOv:n => `Arcane Overload: its next attack deals ${n}% more damage.`,
+  krnextpct:n => `Next Attack: its next attack deals ${n}% more damage.`,
+  guard:n => `Guard ${n}: takes ${Math.round(Math.min(GUARD_MAX, n * GUARD_PCT) * 100)}% less damage from heroes (max ${Math.round(GUARD_MAX * 100)}%). Each hit removes 1 stack.`,
+  veil:n => `Veil: takes ${n}% less damage until the end of its next turn.`,
+  guardian:n => `Primordial Guardian: takes ${n}% less damage until the end of its next turn.`,
+  gmSkin:n => `Stoneskin: takes ${n}% less damage until the end of its next turn.`,
+  wings:n => `Wings of the Firmament: takes ${n}% less damage for the rest of the fight.`,
+  gmWard:n => `Ward: prevents the next ${n > 1 ? n + ' debuffs' : 'debuff'} on it.`,
+  dbBlock:n => `Aegis of the Seraphim: prevents the next ${n > 1 ? n + ' debuffs' : 'debuff'} on it.`,
+  thorns:n => `Thorns ${n}: heroes that hit it take ${n} damage per hit until the end of its next turn.`,
+  thornArmor:n => `Thorn Armor ${n}: heroes that hit it take ${n} damage per hit until the end of its next turn.`,
+  hot:n => `Heal over Time: heals ${n} HP at the start of its next turn.`,
+  regrowHeal:n => `Regrowth: heals ${n} HP at the start of its next turn.`,
+};
+window.NM_SX_TIP = SX_TIP;
+const sxEnemy = u => !!(u && !u.hero && u.status);
+let sxTipsOn = false;
+function nmSxTips(){
+  if(sxTipsOn || typeof STATUS === 'undefined') return; sxTipsOn = true;
+  for(const k of Object.keys(SX_TIP)){ const d = STATUS[k]; if(!d) continue;
+    const tx = (n, u) => SX_TIP[k](Number(n) || 0) + (u.nmSiT && u.nmSiT[k] !== undefined ? ' Stolen by Siphoning.' : '');
+    const _t = d.tip; d.tip = function(n, u){ return sxEnemy(u) ? tx(n, u) : (typeof _t === 'function' ? _t.apply(this, arguments) : _t); };
+    if(d.tipHtml){ const _h = d.tipHtml; d.tipHtml = function(n, u){ return sxEnemy(u) ? tx(n, u) : _h.apply(this, arguments); }; }
+  }
+}
+window.nmSxTips = nmSxTips;
+{ const _sh = statusHTML; statusHTML = function(u){ if(!sxTipsOn) nmSxTips(); return _sh.apply(this, arguments); }; }
 /* Gestohlene Buffs wirken auf Gegnern: Angriffswert */
 { const _am = c3AtkMod; c3AtkMod = function(e, v){
     v = _am.apply(this, arguments);

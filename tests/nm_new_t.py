@@ -183,6 +183,14 @@ async def main():
         r = await pg.evaluate("""() => { const h = living()[0]; h.status = {power:2, guard:1, fury:3, thorns:4, insight:2, weak:1}; return nmSiphPool(h); }""")
         ok('Siphoning: Auswahl-Liste enthaelt Buffs und Ressourcen, keine Debuffs/Power-Effekte', set(r) == {'power', 'guard', 'fury', 'thorns'}, r)
 
+        r = await pg.evaluate("""() => { const e = alive()[0], h = living()[0]; const keys = Object.keys(NM_SX_TIP); const bad = [];
+          for(const k of keys){ if(!STATUS[k]) continue; e.status = {[k]:3}; e.nmSiT = {[k]:S.round}; const tipsOf = u => { const d = document.createElement('div'); d.innerHTML = statusHTML(u); return [...d.querySelectorAll('.status')].map(x => (x.dataset.tip || '') + ' ' + (x.dataset.tiph ? decodeURIComponent(x.dataset.tiph) : '')).join(' | '); }; const html = tipsOf(e);
+            if(/this hero|your next|your turn|\\byou\\b|\\byour\\b/i.test(html.replace(/<[^>]+>/g, ' ')) || !html.includes('Stolen by Siphoning')) bad.push(k); }
+          e.status = {}; e.nmSiT = {}; h.status = {veil:20, guard:2}; const hh = (() => { const d = document.createElement('div'); d.innerHTML = statusHTML(h); return [...d.querySelectorAll('.status')].map(x => x.dataset.tip || '').join(' | '); })(); h.status = {};
+          return {bad, n:keys.length, heroKeeps:hh.includes('Veil') && !hh.includes('Stolen by Siphoning')}; }""")
+        ok('Siphoning: Tooltips gestohlener Buffs auf Gegnern ohne Helden-Text (%d Buffs)' % r['n'], not r['bad'], r)
+        ok('Siphoning: Helden behalten ihren eigenen Tooltip-Text', r['heroKeeps'], r)
+
         # ---------- Splitting ----------
         r = await pg.evaluate("""() => { T.clean(); const n0 = alive().length, e = alive().find(x => x.key.startsWith('b_')); if(!e) return {skip:1}; T.give(e, 'splitting'); const v = e.nmV.splitting;
           const max = e.maxHp; S.actor = living()[0]; e.hp = 0; killEnemy(e); S.actor = null;
