@@ -124,3 +124,14 @@ for(const k in C3_TRAPS){ const D = C3_TRAPS[k];
       const pv = GM4_RTC; GM4_RTC = {I:gm4RtInfo(G.key) || {b:new Set(), d:new Set()}, pb:G.pb, pd:G.pd}; try { return await _f.apply(this, arguments); } finally { GM4_RTC = pv; } }; }
   if(typeof D.tip === 'function'){ const _t = D.tip; D.tip = function(t){ let r = _t.apply(this, arguments);
       try { const G = t && t.gm4; if(G && G.pd && typeof r === 'string') r = r.replace(/(\d+) (Weak|Vulnerable)\b/g, (m, n, L) => `${gm4Up(+n, G.pd)} ${L}`); } catch(e){} return r; }; } }
+/* 18.12.: Protection-Gem auf Karten, die ALLE Helden betreffen: der Block geht an alle Helden (blockAll) statt nur an den Spieler */
+let GM_PROT_BUSY = false;
+const gmProtAll = c => { if(GM_PROT_BUSY) return false; GM_PROT_BUSY = true;
+  try { const d = cardD(c); if(!d || d.type === 'attack') return false; const s0 = stats({...c, gems:[]}); if(s0.blockAll > 0 || s0.blockAllies > 0) return true;
+    const e = document.createElement('div'); e.innerHTML = cardDesc({...c, gems:[]}); return /\bALL (heroes|allies)\b/.test(e.textContent); } catch(x){ return false; } finally { GM_PROT_BUSY = false; } };
+{ const _st = stats; stats = function(c){
+    const s = _st.apply(this, arguments);
+    try { if(!GM_PROT_BUSY && c && s && (c.gems || []).some(g => g && !g.rune && g.type === 'protection') && gmProtAll(c)){
+      GM_PROT_BUSY = true; let s0; try { s0 = _st.call(this, {...c, gems:c.gems.filter(g => !g || g.rune || g.type !== 'protection')}); } finally { GM_PROT_BUSY = false; }
+      const add = (s.block || 0) - (s0.block || 0); if(add > 0){ s.block = s0.block || 0; s.blockAll = (s.blockAll || 0) + add; } } } catch(e){}
+    return s; }; }
