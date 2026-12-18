@@ -105,7 +105,9 @@ const clearBridge = () => { bridgeOn = false; const g = document.getElementById(
 { const _rh = renderHand;
   renderHand = function(){ const r = _rh.apply(this, arguments);
     try { const hand = document.getElementById('hand'), h = hand && (S.phase === 'hero') && (typeof peekHero === 'function' ? (peekHero() || activeHero()) : activeHero());
-      if(hand) for(const el of hand.children){ const c = el._card; el.classList.toggle('cd-bridge-card', !!(c && h && h.status && h.status.lowBridge && cardD(c).type === 'attack')); } } catch(x){}
+      if(hand) for(const el of hand.children){ const c = el._card, on = !!(c && h && h.status && h.status.lowBridge && cardD(c).type === 'attack'); el.classList.toggle('cd-bridge-card', on);
+        const bb = el.querySelector(':scope>.cd-bb'); if(on && !bb){ const i = document.createElement('i'); i.className = 'cd-bb'; i.innerHTML = SVG.cit_lowBridge || ''; el.appendChild(i); } else if(!on && bb) bb.remove();   /* 18.12.: echtes Abzeichen statt ::after (das ::after der Karte ist die Hover-Flaeche) */
+        if(on && !el._cdHov){ el._cdHov = true; el.addEventListener('mouseenter', () => cdSelfPrev(el._card)); el.addEventListener('mouseleave', () => { if(!DRAG.active) cdSelfPrevClear(); }); } } } catch(x){}
     return r; }; }
 
 /* ---------- Figur: Zustand folgt dem Kampf ---------- */
@@ -179,3 +181,17 @@ BIOME_BG.citram = () => CONDUCTOR_FX.tramBg(); BIOME_FLOOR.citram = 'bf-tram';
     return r; }; }
 { for(const n of ['victory', 'defeat']){ const f = window[n]; window[n] = function(){ try { clearBridge(); const g = document.getElementById('cdBridge'); if(g) g.remove(); bridgeRaf = 0; } catch(x){} return f.apply(this, arguments); }; } }
 })();
+
+/* 18.12.: Selbstschaden der Brueckenrunde in der eigenen Schadensvorschau (Hover und Ziehen) */
+function cdBridgeHero(c){ try { const h = (typeof peekHero === 'function' && peekHero()) || activeHero(); if(!h || !(h.hand || []).includes(c)) return null; return h.status && h.status.lowBridge && cardD(c).type === 'attack' && S.phase === 'hero' ? h : null; } catch(x){ return null; } }
+function cdSelfPrevClear(){ document.querySelectorAll('.cdselfprev').forEach(x => x.remove()); document.querySelectorAll('.selfhurt[data-cd0]').forEach(x => { x.innerHTML = x.dataset.cd0; x.dataset.tip = x.dataset.cdt0; delete x.dataset.cd0; x.classList.toggle('lethal', x.dataset.cdl0 === '1'); }); }
+function cdSelfPrev(c){
+  try { cdSelfPrevClear(); const h = cdBridgeHero(c); if(!h || !h.el) return; const e = (S.enemies || []).find(o => o.elk === 'conductor'); let x = 5; try { x = e ? BRIDGE_X(e) : (hardOn() ? 7 : 5); } catch(y){} const tipB = `Low Bridge: this Attack strikes you for ${x} damage, ignoring Block`;
+    const ex = h.el.querySelector('.selfhurt:not(.cdselfprev)');
+    if(ex){ ex.dataset.cd0 = ex.innerHTML; ex.dataset.cdt0 = ex.dataset.tip || ''; ex.dataset.cdl0 = ex.classList.contains('lethal') ? '1' : '0';
+      let mx = 0; ex.innerHTML = ex.innerHTML.replace(/\d+/g, m => { const v = +m + x; mx = Math.max(mx, v); return v; }); ex.dataset.tip = (ex.dataset.tip || '') + '. ' + tipB; if(mx >= h.hp) ex.classList.add('lethal'); return; }
+    const el = document.createElement('div'); el.className = 'incoming dmgprev selfhurt cdselfprev' + (x >= h.hp ? ' lethal' : ''); el.innerHTML = `<b>−${x}</b>`; el.dataset.tip = tipB;
+    const st = h.el.querySelector('.hudstack'); if(st) st.prepend(el); else h.el.appendChild(el); } catch(x){} }
+{ const _dps = dmgPreviewStart; dmgPreviewStart = async function(h, c){ const r = await _dps.apply(this, arguments);
+    try { if(DRAG.active && c && cdBridgeHero(c)) cdSelfPrev(c); } catch(x){} return r; }; }
+{ const _dc = dmgPreviewClear; dmgPreviewClear = function(){ const r = _dc.apply(this, arguments); try { cdSelfPrevClear(); } catch(x){} return r; }; }

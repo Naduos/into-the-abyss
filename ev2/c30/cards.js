@@ -195,3 +195,5 @@ C3H.consumebrood = {need:h => servantsOf(h).length >= 2 ? '' : 'You need at leas
 
 /* 09.12. (Nutzer): Sleep Paralysis (Cthulhu's Dreamweaver) ist jetzt Epic */
 CARDS.sleepparalysis.rarity = 'epic';
+/* 18.12.: Rundengebundene Helden-Effekte nicht in den naechsten Kampf mitnehmen (z. B. Sanctified Shield: Rundenstempel des alten Kampfs blieb haengen) */
+{ const _fs = krFightStart; krFightStart = function(h){ try { if(h){ delete h.c3sanct; delete h.c3day; } if(S){ delete S.c3heat; delete S.c3tight; delete S.sgRequiem; delete S.sgBlind; } } catch(e){} return _fs.apply(this, arguments); }; }
