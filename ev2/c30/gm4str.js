@@ -135,3 +135,8 @@ const gmProtAll = c => { if(GM_PROT_BUSY) return false; GM_PROT_BUSY = true;
       GM_PROT_BUSY = true; let s0; try { s0 = _st.call(this, {...c, gems:c.gems.filter(g => !g || g.rune || g.type !== 'protection')}); } finally { GM_PROT_BUSY = false; }
       const add = (s.block || 0) - (s0.block || 0); if(add > 0){ s.block = s0.block || 0; s.blockAll = (s.blockAll || 0) + add; } } } catch(e){}
     return s; }; }
+/* 18.12.: Echo-Kopie kostet immer weniger als das Original – auch bei Karten, deren Kosten eine spaetere Huelle neu berechnet (Knockout, Tabellenkarten) */
+{ const _st = stats; stats = function(c){
+    const s = _st.apply(this, arguments);
+    try { if(c && c.echoCopy && s && typeof s.cost === 'number'){ const o = _st.call(this, {...c, echoCopy:false}); if(o && typeof o.cost === 'number') s.cost = Math.min(s.cost, Math.max(0, o.cost - (c.echoRed || 1))); } } catch(e){}
+    return s; }; }
