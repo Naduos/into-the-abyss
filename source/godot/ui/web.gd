@@ -144,7 +144,7 @@ func _restore_frame(req: int) -> void:
 	await get_tree().process_frame
 	if req != _disp_req: return
 	w.size = sz
-	w.position = pos
+	w.position = pos if _pos_ok(pos, sz, _usable_rect()) else _usable_rect().position + (_usable_rect().size - sz) / 2
 	print("display: frame restored borderless=", w.borderless, " size=", w.size, " pos=", w.position)
 
 ## Nutzbare Fläche (ohne Taskleiste) des Bildschirms, auf dem das Fenster gerade ist.
@@ -171,10 +171,16 @@ func _apply_window_rect(center_if_unknown: bool) -> void:
 	if _too_big(s): s = WIN_DEFAULT
 	s = Vector2i(clampi(s.x, mini(640, maxs.x), maxs.x), clampi(s.y, mini(360, maxs.y), maxs.y))
 	w.size = s
-	if d.has("pos") and u.encloses(Rect2i(d["pos"], Vector2i(80, 30))):
+	# Position = Innenfläche; die Titelleiste (~32-40 px) liegt darüber. Nur gemerkte Positionen übernehmen,
+	# bei denen die Titelleiste sichtbar bleibt, sonst mittig (19.12.: (0,0) versteckte die Titelleiste).
+	if d.has("pos") and _pos_ok(d["pos"], s, u):
 		w.position = d["pos"]
-	elif center_if_unknown:
+	elif center_if_unknown or not _pos_ok(w.position, s, u):
 		w.position = u.position + (u.size - s) / 2
+
+## Titelleiste sichtbar: oben mindestens 40 px Platz, links mindestens 8 px.
+func _pos_ok(p: Vector2i, s: Vector2i, u: Rect2i) -> bool:
+	return p.y >= u.position.y + 40 and p.x >= u.position.x + 8 and p.x + s.x <= u.end.x and p.y + s.y <= u.end.y
 
 # ---------- Fenstergröße merken ----------
 func _tick_window_save(delta: float) -> void:
@@ -188,7 +194,7 @@ func _save_window() -> void:
 	if _too_big(w.size): return                         # nie eine Vollbild-/Bildschirmgröße als Fenstergröße merken
 	var cf := ConfigFile.new()
 	cf.set_value("window", "size", w.size)
-	cf.set_value("window", "pos", w.position)
+	if _pos_ok(w.position, w.size, _usable_rect()): cf.set_value("window", "pos", w.position)
 	cf.save(WIN_CFG)
 
 func _saved_window() -> Dictionary:
