@@ -9,7 +9,7 @@ JS = r"""async (keys) => {
   host = document.createElement('div'); host.id = '__ovf'; host.style.cssText = 'position:fixed;left:0;top:0;width:3000px;height:2000px;overflow:hidden;visibility:hidden;display:flex;flex-wrap:wrap;gap:6px;z-index:-1'; document.body.append(host);
   const VV = [{}, {upgraded:true}, {foil:true}, {foil:true, upgraded:true}], els = [];
   const old = CD_BUILD; CD_BUILD = true;
-  for(const k of keys) VV.forEach((v, i) => { try { const c = {...newCard(k), ...v}; c.gems = []; const el = makeCard(c); el.style.position = 'relative'; el.style.left = el.style.top = 'auto'; el.style.margin = '0'; el.style.transform = 'none'; host.append(el); els.push([k, i, el]); } catch(e){ els.push([k, i, null, String(e.message)]); } });
+  for(const k of keys) VV.forEach((v, i) => { try { const c = {...newCard(k), ...v}; if(CARDS[k].sfGift){ c.sfGift = 1; c.sfv = ['N', 'U', 'F', 'FU'][i]; } c.gems = []; const el = makeCard(c); el.style.position = 'relative'; el.style.left = el.style.top = 'auto'; el.style.margin = '0'; el.style.transform = 'none'; host.append(el); els.push([k, i, el]); } catch(e){ els.push([k, i, null, String(e.message)]); } });
   CD_BUILD = old;
   await new Promise(r => setTimeout(r, 1500));
   const out = [];

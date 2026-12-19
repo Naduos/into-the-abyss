@@ -3,20 +3,24 @@ Error.stackTraceLimit = 40; window.__errs = []; window.addEventListener('error',
 window.addEventListener('unhandledrejection', e => __errs.push('R:' + (e.reason && e.reason.message || e.reason)));
 { const ce = console.error; console.error = function(...a){ __errs.push('C:' + a.map(x => (x && x.message) || String(x)).join(' ').slice(0, 200)); return ce.apply(console, a); }; }
 const VARS = [{}, {upgraded:true}, {foil:true}, {foil:true, upgraded:true}];
+/* Soulforger-Gifts (d.sfGift) tragen die Variante in c.sfGift/c.sfv, nicht nur in foil/upgraded */
+const mkv = (k, i) => { const c = {...newCard(k), ...VARS[i]}; if(CARDS[k] && CARDS[k].sfGift){ c.sfGift = 1; c.sfv = ['N', 'U', 'F', 'FU'][i]; } return c; };
+window.__acMk = mkv;
 const plain = html => { const d = document.createElement('div'); d.innerHTML = html; return d; };
 const clean = html => { const d = plain(html); d.querySelectorAll('.cnd,.cndg').forEach(x => x.remove()); return d.textContent.replace(/\s+/g, ' ').trim(); };
 const snapE = () => S.enemies.map(e => ({hp:e.hp, block:e.block || 0, st:{...e.status}, dead:!!e.dead}));
 const sumSt = (a, b) => { const o = {}; for(const k of new Set([...Object.keys(a), ...Object.keys(b)])){ const d = (b[k] || 0) - (a[k] || 0); if(d) o[k] = d; } return o; };
 window.__acStatic = (k) => {                       // Texte aller 4 Varianten ohne Spielen
+  { const h0 = Object.values(S.heroes)[0]; if(h0 && h0.m2) h0.m2.wrath = 0; }   /* Wrath-Rest einer vorherigen Karte (Celestial) nicht in die Textpruefung mitnehmen */
   const out = [];
-  VARS.forEach((v, i) => { const c = {...newCard(k), ...v}; c.gems = []; let html = '', st = null, err = null;
+  VARS.forEach((v, i) => { const c = mkv(k, i); c.gems = []; let html = '', st = null, err = null;
     try { html = cardDesc(c); st = stats(c); } catch(e){ err = String(e.message || e); }
     let ovf = null; try { ovf = __acOvf(c); } catch(e){ ovf = {err:String(e.message || e).slice(0, 120)}; }
     out.push({v:i, ovf, html, txt:html ? clean(html) : '', cost:st ? st.cost : null, err, name:(()=>{ try { return cardName(c); } catch(e){ return '?'; } })(),
       stats:st ? {dmg:st.dmg, hits:st.hits, block:st.block, weak:st.weak, vuln:st.vuln, poison:st.poison, burn:st.burn, ice:st.ice, mark:st.mark, draw:st.draw, energy:st.energy, heal:st.heal, aoe:st.aoe, random:st.random} : null}); });
   return out; };
 window.__acPlay = async (k, vi) => {
-  const h = Object.values(S.heroes)[0]; const c = {...newCard(k), ...VARS[vi]}; c.gems = [];
+  const h = Object.values(S.heroes)[0]; const c = mkv(k, vi); c.gems = [];
   const d = CARDS[k]; const rec = {k, v:vi};
   const e0 = __errs.length;
   try {

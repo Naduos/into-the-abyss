@@ -29,7 +29,7 @@ for fn in sorted(glob.glob(D + '/raw_*.jsonl')):
             if o.get('err'): add(k, ch, sp, 'Render-Crash', v, o['err'])
             # Textueberlauf: nicht hier (vor fitCardDesc gemessen), sondern tests/allcards_ovf.py
             # Vanish/Once/Banish Reihenfolge
-            h2 = re.sub(r'<span class="tgt">.*?</span>', '', html)
+            h2 = re.sub(r'<span class="tgt[^"]*">.*?</span>', '', html)
             vs = [m_ for m_ in re.finditer(r'<b class="vanishkw"><span class="kwy">Vanish</span></b>', h2)]
             if vs:
                 rest = re.sub(r'<[^>]+>', '', h2[vs[-1].end():]).strip()
@@ -49,7 +49,7 @@ for fn in sorted(glob.glob(D + '/raw_*.jsonl')):
             if v in (2, 3):
                 chance = lambda t_: re.findall(r'\((\d+)%\)|(\d+)% chance|chance of (\d+)%|with (\d+)%', t_); fl = lambda t_: [int(y) for x in chance(t_) for y in x if y]
                 pf = [x for x in fl(txt) if x > 100]; pn = [x for x in fl(st[v - 2]['txt']) if x > 100]
-                if pf and not pn: add(k, ch, sp, 'Foil', v, 'Prozent > 100: ' + ','.join(pf) + ' | ' + txt[:100])
+                if pf and not pn: add(k, ch, sp, 'Foil', v, 'Prozent > 100: ' + ','.join(map(str, pf)) + ' | ' + txt[:100])
                 # Schwellen: Bedingungsteil vor dem ':' aus cnd-Zeilen
                 def thr(h): return [re.sub(r'<[^>]+>', '', c).split(':')[0] for c in re.findall(r'<span class="cnd[^"]*">(.*?)</span>', h, re.S)]
                 a_, b_ = thr(st[v - 2]['html']), thr(html)
