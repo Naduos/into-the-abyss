@@ -20,6 +20,8 @@ def _artprune(s):
         n = m.group(2) or m.group(3)
         if n in _kset and m.group(1) not in ('C', 'CARDS', 'ART_V2'): skip.add(n)
         elif n and n.startswith('card_') and n[5:] in _kset and m.group(1) == 'SVG': pass
+    # 19.12.: neue Kartenbilder (CARD_ART_FIX/FIX2, Pakete 18./19.12.) werden nach ART_V2 erneut angewandt -> nie streichen
+    for _fm in _re.finditer(r"const CARD_ART_FIX\d* = \{([\s\S]*?)\n\};", pre): skip.update(_re.findall(r'"(\w+)":', _fm.group(1)))
     ks = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), 'artprune.js')
     try:
         r = _sp.run(['node', ks], input=_json.dumps({'src': pre, 'keys': keys, 'skip': sorted(skip)}), capture_output=True, text=True, timeout=180)
