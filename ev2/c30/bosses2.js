@@ -135,8 +135,12 @@ function malCondemn(h){
 { const _inc = incomingFor; incomingFor = function(h){                    // Vorschau: Royal Execution trifft jeden Condemned-Helden Stapel-mal
     const ex = (S.enemies || []).filter(e => !e.dead && e.intent && e.intent.exec && !e.intentDone);
     if(!ex.length) return _inc.apply(this, arguments);
-    const hold = ex.map(e => [e, e.intent]); ex.forEach(e => { e.intent = {...e.intent, hits:Math.max(1, h.status.condemned || 0), dmg:(h.status.condemned || 0) > 0 ? e.intent.dmg : 0}; });
-    try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, it]) => { e.intent = it; }); } }; }
+    /* 19.12.: Decree of Haste verurteilt beim Zugende jeden Helden mit weniger als 3 Karten (enemyTurn-Huelle oben) - Vorschau rechnet diesen Stapel mit.
+       dmg bleibt stehen (dmg 0 loeste sonst tauntExtra aus: falscher Taunt-Treffer auf den Taunter), Ziele kommen aus atkTargets (nur Condemned). */
+    const mb = malBoss(), pend = [];
+    if(mb && malActive(mb).includes('haste')) for(const u of heroList()) if(!u.dead && !(mb.malViol || {})[u.id] && ((mb.malCnt || {})[u.id] || 0) < 3){ pend.push([u, u.status.condemned]); u.status.condemned = (u.status.condemned || 0) + 1; }
+    const hold = ex.map(e => [e, e.intent]); ex.forEach(e => { e.intent = {...e.intent, hits:Math.max(1, h.status.condemned || 0)}; });
+    try { return _inc.apply(this, arguments); } finally { hold.forEach(([e, it]) => { e.intent = it; }); pend.forEach(([u, v]) => { if(v) u.status.condemned = v; else delete u.status.condemned; }); } }; }
 const malAI0 = e => {
   const t = e.turn, ph = e.phase, st = malStacks(), EX = {atk:'exec', exec:1, dmg:6, name:'Royal Execution'};
   if(ph === 1) return [{atk:'front', dmg:13, name:"Sovereign's Edge"}, {atk:'normal', dmg:9, brittle:1, name:'Dread Command'}, EX][(t - 1) % 3];
