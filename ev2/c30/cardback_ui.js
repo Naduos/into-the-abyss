@@ -68,7 +68,14 @@ function cbuNetSend(){
     else NET.g.emit('cbk', {me:NET.me, back:cardBackId}).catch(() => {}); } catch(e){}
 }
 /* beim Laden: nicht freigeschalteten gespeicherten Ruecken zuruecksetzen */
-addEventListener('load', () => setTimeout(() => { try { if(!cbOwned(cardBackId)) setCardBack('abyss'); } catch(e){} }, 50));
+/* 19.12.: cardBackId wird in cardback.js gesetzt, bevor spaetere Module (nm_backs.js usw.) ihre Ruecken in CARD_BACKS eintragen ->
+   gespeicherten Ruecken hier nach dem Laden aller Module erneut aus localStorage uebernehmen (gilt fuer alle kuenftigen Ruecken) */
+addEventListener('load', () => setTimeout(() => { try {
+  let v = null; try { v = localStorage.getItem('abyssCardBack'); } catch(e){}
+  if(v && v !== cardBackId && CARD_BACKS[v] && cbOwned(v)) setCardBack(v);
+  else if(!cbOwned(cardBackId)) setCardBack('abyss');
+  try { if(typeof mm2BadgeBack === 'function') mm2BadgeBack(); } catch(e){}
+} catch(e){} }, 50));
 
 /* ---------- Texte ---------- */
 function cbuHint(id){
