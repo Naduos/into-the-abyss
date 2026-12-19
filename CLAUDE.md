@@ -15,7 +15,8 @@ Koop-Roguelike-Deckbuilder (1–4 Spieler, rundenbasiert). Spielsprache **Englis
 - **Tests realistisch:** Energie nie über 10 setzen (Spielgrenze `MAX_SAVED_ENERGY`), keine unmöglichen Werte in Screenshots.
 - **Jede sichtbare Änderung mit Bild:** Screenshot der echten Ingame-Grafik (Playwright auf der gebauten HTML) nach `/tmp/…png` speichern und im Bericht nennen – der Nutzer bekommt es immer zu sehen.
 - **Karten immer als Ingame-Bild:** Bei Fragen nach Karteneffekten und bei Kartenentwürfen die Karte mit dem echten Renderer (`makeCard`, Vorlage `/tmp/exw/render.py`) als Bild zeigen.
-- Projekt-Doks liegen im claude.ai-Projekt (`into-the-abyss/…`). Den Änderungsverlauf (`arbeitsregeln-und-stand.md`, ~150 KB) nie ganz lesen, nur mit `project_search` gezielt suchen.
+- Projekt-Doks liegen im Repo unter `docs/projekt/` (Gegnerliste, Events-Übersicht, Buffs mehrfach, Nightmare-Affixe, Tutorial-Plan) und zusätzlich im claude.ai-Projekt (`into-the-abyss/…`), falls die Sitzung dort läuft: dann beide aktuell halten. Offene Punkte: `docs/offen.md`. Den Änderungsverlauf (`arbeitsregeln-und-stand.md`, ~240 KB) nie ganz lesen, nur gezielt mit `grep -n` bzw. `project_search`.
+- Arbeit auf dem Windows-PC: in WSL nach `SETUP_WINDOWS.md` (gleiche Pfade wie in der Cloud).
 
 ## Agenten
 Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.claude/agents/` geben:
@@ -38,7 +39,7 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 10b. Vorsicht mit „max HP“ in Texten: Schaden heißt „Take damage equal to X% of your max HP“. „Lose … max HP“ nur bei echtem Verlust, dann mit „permanently“/„until …“.
 
 **Buffs/Debuffs/Edelsteine**
-10. Buffs stapeln immer spürbar (Zahlen addieren; Stufen-Buffs in `BUFF_LEVEL_KEYS`, Wirkung × `bcp()`), neue Buffs in Projekt-Dok `into-the-abyss/buffs-mehrfach.md`.
+10. Buffs stapeln immer spürbar (Zahlen addieren; Stufen-Buffs in `BUFF_LEVEL_KEYS`, Wirkung × `bcp()`), neue Buffs in `docs/projekt/buffs-mehrfach.md` (und Projekt-Dok `into-the-abyss/buffs-mehrfach.md`).
 11. Neue Mechanik → Statussymbol statt Schwebetext. Schwebetext nur für Schaden/Heilung, Ausweichen/Immun, Fehlschlag, echte Einmal-Ereignisse.
 11b. Neue Statussymbole müssen in den Rahmen der Status-Kachel passen (innen ca. 19×18 px): mit `tests/stfit_measure.py` prüfen, Korrektur über `ST_FIT` in `ev2/c30/stfit.js`.
 12. Jeder Debuff bekommt eine Animation (`DBF_FX` + `DBF_COL` + Klang). Debuffs mit Dauer: Zahl = Züge, Stärke im Tooltip.
@@ -65,7 +66,7 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 - Biom-Reihenfolge (Nutzer 06.12.): Die 4 Biome eines Runs werden zufällig aus dem Pool aller Biome gewählt, jedes höchstens einmal pro Run.
 
 **Gegner/Events**
-15. Gegner geändert → Projekt-Dok `into-the-abyss/gegnerliste.md` neu erzeugen (Generator `tools/gegnerliste.py`). Event geändert → `into-the-abyss/events-uebersicht.md` sofort anpassen.
+15. Gegner geändert → `docs/projekt/gegnerliste.md` neu erzeugen (Generator `tools/gegnerliste.py`, schreibt `/tmp/doc/gegnerliste.md`) und ins Projekt-Dok `into-the-abyss/gegnerliste.md` übernehmen. Event geändert → `docs/projekt/events-uebersicht.md` (und Projekt-Dok) sofort anpassen.
 16. Jedes Event: Startbildschirm mit Szenenbild, Geschichte (2 Absätze), Optionen als bebilderte Karten. HP-Verlust-Text: „Take damage equal to X% of your max HP“. Jede Option bekommt eine kurze, saubere Auswahl-Animation (0,7–1,8 s, Rezept in `ev2/c30/evoptfx.js`, eigener leiser Klang), Hover auf den Optionskarten gilt automatisch.
 17. Abstimmungen: der Host darf keine Stimme überspringen.
 17b. **Elites und Bosse (auch Event-Gegner, auch künftige):** klares Gimmick/Besonderheit, deutlich anders als normale Gegner (sichtbar an Absicht/Status/Optik, mit Gegenspiel, koop-tauglich). Überarbeitungen machen Kämpfe weder leichter noch viel schwerer (Sim vorher/nachher, ±10 %). Optik aller Gegner im Stil der Helden-Avatare/Kartenbilder (flach, kräftige Farben, dunkle Kontur, sehr dezenter Glanz), Gimmick optisch erkennbar. Pro Gegner vorher/nachher zur Freigabe zeigen. Gesichter: die Nase sitzt mittig zwischen den Augen (Nasenwurzel auf Augenhöhe, Vorbild Poacher) – gilt für alle neuen und überarbeiteten Gegnerbilder.
@@ -74,7 +75,7 @@ Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`,
 **Veröffentlichen**
 18. `tools/release.sh` **nur auf ausdrückliche Ansage** des Nutzers. Version ab 11.12. 0.8.x hochzählen (ohne `LABEL`; 0.8 einmalig mit LABEL=0.8). Spieler sehen nie die Build-Nummer.
 19. Nach JS-Änderungen alle `<script>`-Blöcke mit `node --check` prüfen. `build.sh` lädt danach die HTML headless (`tools/smoke.py`): nur bei „smoke ok“ ist der Build gültig (`SMOKE=0` überspringt).
-20. Projekt-Sync (claude.ai-Projekt) macht Claude selbst: erst `project_read`, dann `project_write`.
+20. Projekt-Sync (claude.ai-Projekt) macht Claude selbst, wenn verfügbar: erst `project_read`, dann `project_write`. Ohne claude.ai-Projekt (z. B. Claude Code auf dem PC) gelten die Dateien in `docs/projekt/`.
 22. **Kartenrücken (09.12.):** Neue Rücken nur als Eintrag in `CARD_BACKS` (`ev2/c30/cardback.js`, Standard `abyss` = Abyssal Sigil). Jeder neue Rücken muss überall erscheinen, wo Rücken genutzt werden (Stapel, Ziehen/Mischen, verdeckte Belohnung, Abstimmungs-Marker auf Karte und Events, spätere Auswahl) – beim Einbau dort mit Bild prüfen. Animationen nur transform/opacity, dezent.
 21. **Achievements:** Bei jeder neuen Subklasse, jedem neuen Elite-/Event-Elite-Gegner, Boss, Biom oder Event dem Nutzer passende Achievements vorschlagen (je Subklasse 2, je Elite/Boss mind. 1); eingebaut wird nur mit seiner Zustimmung. Achievements, die an Sammlungen hängen (alle Karten, alle Biom-Bosse, alle Elites, alle Subklassen …), lesen ihre Ziel-Liste zur Laufzeit aus den Spieldaten (`CARDS`, `BIOMES`, Elite-/Boss-Listen) und passen sich so automatisch an neue Updates an. Jedes Achievement muss auch auf Hard und Hard mit Modifikatoren erreichbar sein.
 
