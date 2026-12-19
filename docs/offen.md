@@ -8,12 +8,12 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 - **Tutorial (Punkt 8):** gebaut, aber `TUT_ENABLED = false` bis zur Freigabe. Plan: `docs/projekt/tutorial-plan.md` (bzw. `tools/tutorial_plan.md`), offene Fragen 1–5 dort am Ende.
 - **Übergänge (Version 3, nur sanfte Blende):** Entwurf `/tmp/trans3/` (nicht im Repo, bei Bedarf neu bauen), Nutzer hat noch nicht freigegeben.
 - **Karten-Fragen aus dem Kartenaudit (Punkt 4, `docs/nachtschicht/4_bericht.md`):** sf_soulaegis (Radius) und cw_guardiannetwork (Protection) – Gem sperren oder Textzeile? Drunkmaster-Gifts „Deal 2 damage 3 times“ verteilen auf mehrere Gegner ohne Text. Alte Gifts (giftsong, giftfury …) haben Upgrade = normal (nicht upgradebar?). db2_endless Foil 150 % gewollt?
-- **Release:** alles seit 0.9 (Build 67) ist nur auf `dev`. Veröffentlichen nur auf ausdrückliche Ansage.
+- **Release:** 0.9.1 (Build 68) am 19.12. veröffentlicht. Release immer aus `/home/claude/abyss` starten (siehe SETUP_WINDOWS.md), mit `NODE_PATH=/home/claude/dev/tools/node_modules`.
 
 ## Noch zu erledigen (technisch)
 - **Ruckeln mit 4 Helden (Punkt 2) Rest:** Bosse + Ommathra-Finale nicht gemessen (Ommathra startet im Messskript nicht, eigener Startweg nötig). Bekannte Posten: soulHud baut bei jedem renderHand neu auf, renderHand läuft 3× je gespielter Karte, Layout-Lesungen in AX.box und fitEnemySide. Messwerkzeug: `docs/nachtschicht/2_bericht.md`.
 - **Schadensvorschau (Punkt 3) Rest:** Flüche/Hex auf der Hand, HP-Lock/Undying, Event-Gegner, andere Raumstufen, Vorschau des eigenen Kartenschadens nicht geprüft. Audit-Werkzeug `tests/incaudit/` (Aufruf in der ersten Zeile von drv.py). Malgrath-Execution-Plakette zeigt die anstehende Haste-Verurteilung noch nicht.
-- **Exe Fenstermodus (19.12.):** Fix als Patch für `main` bereit: `docs/patches/main_web_gd_fenstermodus.patch` (Bericht daneben). Beim nächsten Release vor `release.sh` auf `main` anwenden: `cd /home/claude/main && git apply /home/claude/dev/docs/patches/main_web_gd_fenstermodus.patch` (normales Update reicht, keine neue exe). Danach Nutzer testen lassen: F11 hin und her, Optionen Fullscreen/Window, maximiert → Fullscreen → Window, Neustart im Vollbild → Window; bei Problemen godot.log (Zeilen „display:“).
+- **Exe Fenstermodus:** Fix ist mit 0.9.1 (Build 68) veröffentlicht. Nutzer testen lassen: F11 hin und her, Optionen Fullscreen/Window, maximiert → Fullscreen → Window, Neustart im Vollbild → Window; bei Problemen godot.log (Zeilen „display:“).
 - Koop-Bedienung (Punkt 5) nur im Solo mit 4 Helden getestet, Koop nicht live.
 
 ## Hinweise für die Arbeit in Claude Code (PC)

@@ -36,5 +36,5 @@ sudo apt-get install -y gh && gh auth login
 
 ## 5. Hinweise
 - Der PC muss wach bleiben, solange Claude arbeitet.
-- Releases laufen weiter nur auf ausdrückliche Ansage: `sh /home/claude/main/source/godot/tools/release.sh`. Den ersten Release nach dem Umzug einmal genau prüfen (Godot-Export, Upload).
+- Releases laufen weiter nur auf ausdrückliche Ansage, und zwar immer aus der Arbeitskopie: `cd /home/claude/abyss && NODE_PATH=/home/claude/dev/tools/node_modules sh tools/release.sh`. Vorher `source/godot` aus `main` nach `/home/claude/abyss` übernehmen. Nie aus `/home/claude/main/source/godot` starten, das Skript bricht dort jetzt ab. Den ersten Release nach dem Umzug einmal genau prüfen (Godot-Export, Upload, `latest.json` online).
 - Die Balance-Simulation läuft in WSL direkt: `node tools/sim.js …`. Mehrere parallele Läufe nutzen die Kerne, siehe `tools/sim.js` und `docs/nachtschicht/7_bericht.md`.

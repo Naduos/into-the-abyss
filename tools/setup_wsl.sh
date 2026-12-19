@@ -33,6 +33,8 @@ ln -sfn /home/claude/dev /home/claude/dev-wt
 ln -sfn /home/claude/dev/ev2 /home/claude/ev2
 ln -sfn /home/claude/main /home/claude/into-the-abyss
 mkdir -p /home/claude/src
+# Godot-Arbeitskopie für release.sh (nie im Klon selbst starten, Schritt 4 löscht dort source/godot)
+[ -d /home/claude/abyss ] || cp -r /home/claude/main/source/godot /home/claude/abyss
 (cd /home/claude/dev/tools && npm install --no-audit --no-fund >/dev/null)
 
 echo "== Godot 4.4.1 + Windows-Exportvorlagen (nur für release.sh) =="
