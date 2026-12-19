@@ -31,7 +31,7 @@ const st = document.createElement('style'); st.id = 'fontsStyle'; st.textContent
 // Kartennamen anpassen: gemessen in einem unsichtbaren Messfeld (ohne Drehung/Skalierung der Handkarten)
 const M = document.createElement('div');
 M.style.cssText = 'position:fixed;left:-9999px;top:0;visibility:hidden;pointer-events:none;contain:layout';
-const MIN = [0, 10.5], MIN2 = 7.5;
+const MIN = [0, 10.5], MIN2 = 7.5, FCN_CACHE = new Map();
 window.fitCardName = el => {
   const n = el && el.querySelector && el.querySelector('.cname'); if(!n || !n.isConnected || !n.clientWidth) return;
   // Zustand vor dem ersten Anpassen merken (Polster aus CSS/gemnames), bei jedem Aufruf zuruecksetzen
@@ -46,9 +46,16 @@ window.fitCardName = el => {
   M.style.fontFamily = cs.fontFamily; M.style.fontWeight = cs.fontWeight; M.style.letterSpacing = cs.letterSpacing; M.style.lineHeight = String((parseFloat(cs.lineHeight) || base * 1.05) / base);   // als Faktor, damit er mit der Schriftgroesse mitwaechst
   M.style.display = 'inline-block'; M.style.width = 'auto'; M.style.whiteSpace = 'nowrap'; M.style.textWrap = '';
   const plain = !n.children.length, txt = n.textContent;
+  /* 19.12. (Perf, 4 Helden): Ergebnis je Name+Schrift+Breite merken -> jede neu gebaute Handkarte misst nicht erneut (je Schritt ein erzwungenes Layout) */
+  const ck = [n.innerHTML, base, avail, H, n.clientWidth, padL, padR, cs.fontFamily, cs.fontWeight, cs.letterSpacing, cs.lineHeight].join('|'), hit = FCN_CACHE.get(ck);
+  const words0 = plain ? txt.trim().split(/\s+/) : [];
+  const apply2 = (m, s, best, ls0) => { n.style.paddingLeft = m.PL + 'px'; n.style.paddingRight = m.PR + 'px'; if(m.IND) n.style.textIndent = m.IND + 'px'; n.style.fontSize = s + 'px'; n.style.whiteSpace = 'nowrap'; if(m.ls !== ls0) n.style.letterSpacing = m.ls;
+    n.innerHTML = ''; n.append(words0.slice(0, best).join(' ') + ' ', document.createElement('br'), words0.slice(best).join(' ')); n.dataset.cnTxt = txt; };
+  const put = v => { if(FCN_CACHE.size > 600) FCN_CACHE.clear(); FCN_CACHE.set(ck, v); };
+  if(hit){ if(hit.k === 1){ if(hit.s !== base) n.style.fontSize = hit.s + 'px'; } else if(hit.k === 2) apply2(hit.m, hit.s, hit.best, cs.letterSpacing); else n.style.fontSize = '7px'; return; }
   M.innerHTML = n.innerHTML;
   const fit1 = s => { M.style.fontSize = s + 'px'; return M.offsetWidth <= avail + .5; };
-  for(let s = base; s >= MIN[1]; s -= .5) if(fit1(s)){ if(s !== base) n.style.fontSize = s + 'px'; M.innerHTML = ''; return; }
+  for(let s = base; s >= MIN[1]; s -= .5) if(fit1(s)){ if(s !== base) n.style.fontSize = s + 'px'; M.innerHTML = ''; put({k:1, s}); return; }
   // zwei Zeilen: Umbruch von Hand, damit die erste Zeile vom Kosten-Kreis eingerueckt ist (text-indent) und die zweite die volle Breite nutzt.
   // Mehr als zwei Zeilen gibt es nie: Schrift sinkt bis MIN2 (Namen mit Gem-Vorsatz).
   const words = plain ? txt.trim().split(/\s+/) : [];
@@ -64,14 +71,13 @@ window.fitCardName = el => {
         const w1 = ww.slice(0, i).reduce((a, x) => a + x, 0) + sp * (i - 1), w2 = ww.slice(i).reduce((a, x) => a + x, 0) + sp * (words.length - i - 1);
         if(w1 + m.IND <= W + .5 && w2 <= W + .5 && Math.abs(w1 + m.IND - w2) < bd){ bd = Math.abs(w1 + m.IND - w2); best = i; } }
       if(best > 0 && s * 1.08 * 2 + 2 <= H + 4){
-        n.style.paddingLeft = m.PL + 'px'; n.style.paddingRight = m.PR + 'px'; if(m.IND) n.style.textIndent = m.IND + 'px'; n.style.fontSize = s + 'px'; n.style.whiteSpace = 'nowrap'; if(m.ls !== ls0) n.style.letterSpacing = m.ls;
-        n.innerHTML = ''; n.append(words.slice(0, best).join(' ') + ' ', document.createElement('br'), words.slice(best).join(' ')); n.dataset.cnTxt = txt; M.innerHTML = ''; return; } }
+        apply2(m, s, best, ls0); M.innerHTML = ''; put({k:2, m, s, best}); return; } }
   }
-  n.style.fontSize = '7px'; M.innerHTML = '';
+  n.style.fontSize = '7px'; M.innerHTML = ''; put({k:0});
 };
 const _fcd = fitCardDesc;
 fitCardDesc = function(el, tries){ const r = _fcd.apply(this, arguments); if(!PREVIEW) requestAnimationFrame(() => { try { fitCardName(el); } catch(e){} }); return r; };
 // nach dem Laden der Schriften alles einmal neu messen (Breiten aendern sich)
-const refit = () => document.querySelectorAll('.card').forEach(c => { try { fitCardName(c); fitCardDesc(c); } catch(e){} });
+const refit = () => { FCN_CACHE.clear(); return document.querySelectorAll('.card').forEach(c => { try { fitCardName(c); fitCardDesc(c); } catch(e){} }); };
 if(document.fonts){ document.fonts.ready.then(refit); document.fonts.addEventListener && document.fonts.addEventListener('loadingdone', refit); }
 })();

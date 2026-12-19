@@ -81,9 +81,10 @@ function ebaLinksFrame(){
     if(K.ground){ if(!it){ it = ebaRootCreate(K); EBA_LK.items.set(key, it); } ebaRootUpdate(it, loc(pa), loc(pb), b, op); continue; }
     if(!it){ it = ebaLineCreate(K, key); EBA_LK.items.set(key, it); }
     const A = loc(pa), B = loc(pb), d = ebaLinkPath(A, B, K);
-    for(const g of it.parts) g.querySelectorAll('path.lk').forEach(p => p.setAttribute('d', d));
+    if(it.__d !== d){ it.__d = d;   /* 19.12. (Perf): nur bei Aenderung schreiben (sonst jedes Bild SVG-Neuaufbau) */
+for(const g of it.parts) g.querySelectorAll('path.lk').forEach(p => p.setAttribute('d', d));
     it.front.querySelectorAll('.ca').forEach(c => { c.setAttribute('cx', A[0]); c.setAttribute('cy', A[1]); });
-    it.front.querySelectorAll('.cb').forEach(c => { c.setAttribute('cx', B[0]); c.setAttribute('cy', B[1]); });
+    it.front.querySelectorAll('.cb').forEach(c => { c.setAttribute('cx', B[0]); c.setAttribute('cy', B[1]); }); }
     for(const g of it.parts) g.style.opacity = op > .05 ? op : 0;
   }
   for(const [key, it] of EBA_LK.items) if(!seen.has(key)){ (it.parts || [it.g]).forEach(g => g.style.opacity = 0); if(!it.dying){ it.dying = setTimeout(() => { (it.parts || [it.g]).forEach(g => g.remove()); EBA_LK.items.delete(key); }, 500); } }

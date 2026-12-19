@@ -29,6 +29,9 @@ html,body,#stage{overflow-x:hidden!important}
     const r = document.getElementById('roomScreen'); if(!r) return;
     r.classList.toggle('scrollmore', r.classList.contains('show') && r.scrollHeight - r.scrollTop - r.clientHeight > 12);
   }
-  setInterval(() => { scan(); more(); }, 700);
-  document.addEventListener('scroll', more, true);
+  /* 19.12. (Perf, 4 Helden): Pruefung im naechsten Bild (rAF) statt mitten im Takt -> das Layout, das sie liest, ist dasselbe, das das Bild ohnehin braucht (kein zusaetzliches erzwungenes Layout).
+     Waehrend Animationen laufen (Aktionsschlange, Gegnerphase) keine Ganz-Buehnen-Pruefung; seitliches Verschieben setzt der scroll-Lauscher sofort zurueck. */
+  let scanQ = false;
+  setInterval(() => { if(scanQ) return; scanQ = true; requestAnimationFrame(() => { scanQ = false; try { if(!(typeof qRunning !== 'undefined' && qRunning)) scan(); more(); } catch(e){} }); }, 700);
+  document.addEventListener('scroll', ev => { more(); const t = ev.target; if(t && t.nodeType === 1 && t.scrollLeft) lockX(t); }, true);
 })();
