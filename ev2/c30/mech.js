@@ -927,7 +927,11 @@ function c3BossShield(t){ const n = Math.round(t.maxHp * (t.bsShield || 0.2)); t
 { const wrap = fn => function(t, amount){
     if(!t || t.hero || !c3BossThr(t)) return fn.apply(this, arguments);
     const act = c3ActNow();
-    if(act && t._bsLockAct === act) return fn.apply(this, arguments);   /* 19.12. (Nutzer): nach dem HP-Lock machen die restlichen Treffer derselben Aktion wieder normalen Schaden (vorher 0) */
+    if(act && t._bsLockAct === act){                                   /* 19.12. (Nutzer): nach dem HP-Lock machen die restlichen Treffer derselben Aktion 0 Schaden (auch Counter Punch, Mehrfachtreffer) */
+      const hp = t.hp, bl = t.block, ag = t.status && t.status.aegis;
+      const r = fn.call(this, t, 0, ...[].slice.call(arguments, 2));
+      t.hp = hp; t.block = bl; if(ag) t.status.aegis = ag; return 0 * (r || 0);
+    }
     const cap = c3BossCapHp(t);
     const r = fn.apply(this, arguments);
     if(cap != null && !t.dead && t.hp <= cap){                          // Kette erreicht
