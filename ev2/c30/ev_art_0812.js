@@ -8,7 +8,7 @@
      EV0812_ART.fx      toll(p,cx,cy) Klangwellen, bellBreak(p,cx,cy) Staubring  (Zeichner fuer EATK_LIB.fx)
                         rise(u), dieWarden(u), dieDead(u), bellFall(u), shatter(h)  (laufen von selbst ueber Hooks, s. unten)
      EV0812_ART.sfx(k)  bellToll, bellCrack, bellFall, clapper, wardenDie, deadRise, deadDie, blockShatter
-     EBA_ART.bellwarden(st)  {} | {swing:1} holt aus | {hurt:1} unter 50 % | {silenced:1} Laterne aus, gebeugt | {call:1} Laterne hoch | {dead:1} ohne Laterne (Tod)
+     EBA_ART.bellwarden(st)  {} | {swing:1} holt aus | {hurt:1} unter 50 % | {silenced:1} Laterne aus, gebeugt (19.12. neu: Kapuzen-Gloeckner) | {call:1} Laterne hoch | {dead:1} ohne Laterne (Tod)
      EBA_ART.thebell(st)     {} | {ring:1} schwingt gedaempft 1,5 s (SMIL) + Klangboegen | {cracked:1}/{crack:1|2} Risse | {broken:1} nur Gestell | {bellOnly:1}
      EBA_ART.restlessdead(st) {} | {rise:0..1} steigt aus dem Grab
    Hooks hier: summonMinion (Diener steigt auf), killEnemy (Todes-Animationen + Klaenge statt 'death'), AUDIO.sfx ('toll' im Glockenkampf -> Glocke),
@@ -113,76 +113,122 @@ const evi = {
     + `<path d="M6 12 q6 -2 12 0 M42 10 q6 -2 12 0 M30 16 q5 -2 10 0" stroke="#ffe0b0" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`
     + [[10, 22, 30], [54, 18, -20], [36, 8, 70]].map(([x, y, a]) => `<path d="M0 -3.4 L1.6 0 L0 3.4 L-1.6 0Z" transform="translate(${x} ${y}) rotate(${a})" fill="#7ad8f0" stroke="${O}" stroke-width="1"/>`).join(''))
 };
-/* ================================================================ Bell Warden (Event-Elite), 172x220, Boden y=212 */
-const VI = ['#b88af0', '#7a48c0', '#3e1c70'], SK = ['#e8e0cc', '#b8ac94', '#7a6e5c'], IR = ['#9aa0ae', '#5a5e6a', '#2a2c34'], BRS = ['#ffe8a0', '#d8a040', '#8a5a18'];
-EBA_ART.bellwarden = (st = {}) => { const id = uid('bw', st), sil = st.silenced, hurt = st.hurt, call = st.call && !sil, dead = st.dead, sw = st.swing && !sil && !call;
-  const FL = sil ? null : ['#fff8c0', '#ffc030', '#ff8a10'];
-  const d = defs(lg(id + 'c', VI[0], VI[1], false, VI[2]) + lg(id + 'cd', VI[1], VI[2]) + lg(id + 'k', SK[0], SK[1], false, SK[2]) + lg(id + 'i', IR[0], IR[1], false, IR[2])
-    + lg(id + 'b', BRS[0], BRS[1], false, BRS[2]) + rg(id + 'gl', sil ? '#5a5a6a' : '#fff6c8', sil ? '#24242e' : '#ffb840', .4, .35, .8) + glowG(id + 'lg', '#ffc850', .7) + glowG(id + 'eg', sil ? '#9a9aa8' : '#ffd86a', .8));
-  const lean = sil ? 9 : 0, T = `rotate(${lean} 86 206)`;
-  /* Mantel (A-Linie, ausgefranster Saum) */
-  const hem = hurt ? 'L128 204 L120 198 L114 206 L104 196 L96 206 L88 198 L78 206 L70 196 L62 205 L54 198 L46 204' : 'L128 204 L116 200 L104 205 L92 200 L80 205 L68 200 L56 205 L46 204';
-  const coat = P(`M62 80 Q86 72 110 80 L118 140 Q123 176 128 204 ${hem} Q50 170 56 140Z`, `url(#${id}c)`, 2.4)
-    + shade(`M100 80 L110 80 L118 140 Q123 176 128 204 L112 202 Q108 150 100 80Z`, VI[2], .45)
-    + line('M86 84 L86 200', VI[2], 1.6, .8) + [96, 110, 124, 152, 166].map(y => C(89.5, y, 1.8, `url(#${id}b)`, 1)).join('')
-    + hl('M64 90 Q58 140 52 190', .18)
-    + (hurt ? line('M66 150 L72 160 L68 168', VI[2], 1.4) + line('M108 130 L104 140', VI[2], 1.2) : '');
-  /* Strickguertel mit Schluesselring */
-  const belt = P('M58 122 Q86 128 116 122 L116 129 Q86 135 58 129Z', '#8a6a3a', 1.6) + line('M64 124 L66 130 M72 125 L74 131 M80 126 L82 132 M98 126 L96 132 M106 125 L104 131', '#5a4220', 1, .8)
-    + line('M100 130 Q102 142 98 148', '#c8b070', 1.2) + C(98, 150, 4.6, 'none', 1.6) + `<circle cx="98" cy="150" r="4.6" fill="none" stroke="${BRS[1]}" stroke-width="1.2"/>`
-    + P('M95 153 L94 162 L97 162 L97 159 L99 159 L99 157 L97 157 L97 153Z', `url(#${id}b)`, 1) + P('M101 152 L104 160 L106 159 L105 157 L107 156 L106 154 L104 155 L103 151Z', `url(#${id}b)`, 1);
+/* ================================================================ Bell Warden (Event-Elite), 172x220, Boden y=212
+   19.12. neu: Kapuzen-Glöckner (Schiefer-Indigo, rote Stola, Messing), Laterne am Hakenstab (hinten), Läutehammer (vorn), Handglocken am Gürtel.
+   Leerlauf (SMIL, aus bei anim:0/dead): Laterne pendelt, Flamme flackert, Gürtelglocken schwingen, Kopf atmet. */
+const CL = ['#7484b4', '#424e84', '#1e2446'], MN = ['#544a78', '#2f284c', '#17122a'], RDs = ['#e0545e', '#a02a3a', '#561424'], WDh = ['#b08050', '#6e4a2a', '#3a2414'];
+const SK = ['#e4ded4', '#b2a99c', '#766c62'], IR = ['#a4aab8', '#5c6070', '#2a2c36'], BRS = ['#ffe6a0', '#d6a040', '#8a5a18'];
+const spl = (vals, dur, beg = 0, extra = '') => `values="${vals}" dur="${dur}s" begin="${beg}s" repeatCount="indefinite" calcMode="spline" keySplines="${vals.split(';').slice(1).map(() => '.45 0 .55 1').join(';')}"${extra}`;
+/* Geometrie: Stab (unten b, oben t), Hand auf dem Stab, Ellbogen, Haken, Laternenmitte; auch für die Todes-Animation */
+const bwGeo = (st = {}) => { const sil = st.silenced, call = st.call && !sil;
+  const g = call ? {b:[130, 186], t:[136, 14], f:.68, e:[129, 90]} : sil ? {b:[118, 210], t:[146, 54], f:.52, e:[121, 116]} : {b:[130, 210], t:[138, 38], f:.6, e:[127, 112]};
+  g.h = [g.b[0] + (g.t[0] - g.b[0]) * g.f, g.b[1] + (g.t[1] - g.b[1]) * g.f];
+  g.hk = [g.t[0] + 17, g.t[1] - 1]; g.l = [g.hk[0], g.hk[1] + 24]; g.lean = sil ? 4 : 0; return g; };
+/* Laterne, Mitte 0,0 (Ring oben bei y=-22): Messingkappe, Glas, Eisengitter, Kerze */
+const bwLan = (id, lit, hurt, an) => {
+  const fl = lit ? `<g transform="translate(0 3)"><g>${an ? `<animateTransform attributeName="transform" type="scale" ${spl('1 1;1.1 .9;.94 1.08;1.04 .96;1 1', 1.3)}/>` : ''}`
+      + `<path d="M0 -9 Q4.4 -2 1.8 2 Q0 3.4 -1.8 2 Q-4.4 -2 0 -9Z" fill="#ffb428" stroke="${OL}" stroke-width=".9"/><path d="M0 -4 Q1.8 -.6 .8 1.4 Q0 2 -.8 1.4 Q-1.8 -.6 0 -4Z" fill="#fff4b8"/></g></g>` : '';
+  return (lit ? `<circle cx="0" cy="0" r="34" fill="url(#${id}lg)">${an ? `<animate attributeName="opacity" ${spl('.8;1;.85;.95;.8', 1.7)}/>` : ''}</circle>` : '')
+    + `<circle cx="0" cy="-21" r="3" fill="none" stroke="${OL}" stroke-width="3"/><circle cx="0" cy="-21" r="3" fill="none" stroke="${BRS[1]}" stroke-width="1.4"/>`
+    + P('M-5 -12 L5 -12 L2.6 -18.4 L-2.6 -18.4Z', `url(#${id}b)`, 1.5) + P('M-10.5 -13.4 L10.5 -13.4 L9.5 -9 L-9.5 -9Z', `url(#${id}b)`, 1.5)
+    + P('M-9 -9 L9 -9 L10 10 L-10 10Z', `url(#${id}gl)`, 1.8)
+    + `<path d="M3 4 L3 10 L-3 10 L-3 4Z" fill="#f2ead6" stroke="${OL}" stroke-width=".9"/>` + fl
+    + line('M-4.4 -9 L-5 10 M4.4 -9 L5 10 M-9.5 .5 L9.5 .5', IR[2], 1.4, .85)
+    + (hurt ? line('M6 -8 L2 -2 L6 3 M2 -2 L-1 -4', '#2a1a10', 1) : '')
+    + P('M-12 9 L12 9 L9.5 15.5 L-9.5 15.5Z', `url(#${id}b)`, 1.5) + C(0, 18, 2.2, BRS[2], 1.2)
+    + hl('M-6.6 -6 L-7.2 6', .22, 1); };
+const bwLanDefs = (id, lit) => lg(id + 'b', BRS[0], BRS[1], false, BRS[2]) + rg(id + 'gl', lit ? '#fff6c8' : '#6a6a7c', lit ? '#ffb440' : '#262634', .45, .4, .8) + glowG(id + 'lg', '#ffc04a', .6);
+/* kleine Handglocke an Schnur, hängt bei x,y */
+const bwHb = (id, x, y, s, an, beg) => `<g transform="translate(${x} ${y})"><g>${an ? `<animateTransform attributeName="transform" type="rotate" ${spl('-9 0 0;9 0 0;-9 0 0', 1.9, beg)}/>` : ''}`
+  + line(`M0 0 L0 ${n(7 * s)}`, '#3a2414', 1.4)
+  + P(`M${n(-3 * s)} ${n(7 * s)} Q${n(-4.4 * s)} ${n(8 * s)} ${n(-4.6 * s)} ${n(12 * s)} Q${n(-5 * s)} ${n(15 * s)} ${n(-6.6 * s)} ${n(16.4 * s)} L${n(6.6 * s)} ${n(16.4 * s)} Q${n(5 * s)} ${n(15 * s)} ${n(4.6 * s)} ${n(12 * s)} Q${n(4.4 * s)} ${n(8 * s)} ${n(3 * s)} ${n(7 * s)}Z`, `url(#${id}b)`, 1.5)
+  + C(0, n(17.6 * s), n(1.5 * s), IR[1], 1) + hl(`M${n(-2.6 * s)} ${n(9 * s)} L${n(-3.6 * s)} ${n(14 * s)}`, .25, .9) + '</g></g>';
+EBA_ART.bellwarden = (st = {}) => { const id = uid('bw', st), sil = st.silenced, hurt = st.hurt, call = st.call && !sil, dead = st.dead, sw = st.swing && !sil && !call, an = st.anim !== 0 && !dead;
+  const G = bwGeo(st);
+  const d = defs(lg(id + 'c', CL[0], CL[1], false, CL[2]) + lg(id + 'cd', CL[1], CL[2]) + lg(id + 'm', MN[0], MN[1], false, MN[2]) + lg(id + 'r', RDs[0], RDs[1], false, RDs[2])
+    + lg(id + 'k', SK[0], SK[1], false, SK[2]) + lg(id + 'i', IR[0], IR[1], false, IR[2]) + lg(id + 'w', WDh[0], WDh[1], false, WDh[2]) + bwLanDefs(id, !sil) + glowG(id + 'eg', sil ? '#9a9aa8' : '#ffc850', .85));
+  /* Hakenstab (hinter der Figur) + hinterer Arm + Laterne */
+  const [bx, by] = G.b, [tx, ty] = G.t;
+  const staffD = `M${bx} ${by} L${tx} ${ty} Q${tx + 1} ${ty - 12} ${tx + 9} ${ty - 12} Q${tx + 18} ${ty - 12} ${tx + 17} ${ty - 2}`;
+  const staff = `<path d="${staffD}" stroke="${OL}" stroke-width="6.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="${staffD}" stroke="url(#${id}i)" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+    + C(tx, ty, 2.6, BRS[1], 1.2) + C(n(bx + (tx - bx) * .3), n(by + (ty - by) * .3), 2.2, BRS[1], 1.1);
+  const lantern = dead ? '' : `<g transform="translate(${G.hk[0]} ${G.hk[1]})"><g>${an ? `<animateTransform attributeName="transform" type="rotate" ${spl(sil ? '-2 0 0;2 0 0;-2 0 0' : '-6 0 0;6 0 0;-6 0 0', 3.4)}/>` : ''}<g transform="translate(0 24)">${bwLan(id, !sil, hurt, an)}</g></g></g>`
+    + (sil && !dead ? `<path d="M${G.l[0]} ${G.l[1] - 24} q-4 -8 0 -14 q4 -6 -1 -12" stroke="#9a96a8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".55"/>` : '');
+  const bSh = [108, 88], [ex, ey] = G.e, [hx_, hy_] = G.h;
+  const backArm = limb(`M${bSh[0]} ${bSh[1]} L${ex} ${ey} L${n(hx_)} ${n(hy_)}`, 8, `url(#${id}cd)`)
+    + C(hx_, hy_, 4.6, SK[1], 1.4) + line(`M${n(hx_ - 3.4)} ${n(hy_ - 1)} L${n(hx_ + 3.4)} ${n(hy_ - 1)} M${n(hx_ - 3.4)} ${n(hy_ + 1.8)} L${n(hx_ + 3.4)} ${n(hy_ + 1.8)}`, SK[2], .8);
+  /* Robe (A-Linie, Saum ausgefranst) */
+  const hem = hurt ? 'L130 204 L122 197 L117 206 L106 195 L98 206 L90 197 L80 206 L71 195 L62 205 L54 197 L44 204' : 'L130 204 L119 199 L108 205 L96 199 L84 205 L72 199 L60 205 L50 200 L44 204';
+  const robe = P(`M60 86 Q86 79 112 86 L119 140 Q124 176 130 204 ${hem} Q47 172 53 140Z`, `url(#${id}c)`, 2.4)
+    + shade(`M102 86 L112 86 L119 140 Q124 176 130 204 L114 202 Q108 150 102 86Z`, CL[2], .45)
+    + line('M62 150 Q58 176 56 198 M108 150 Q112 176 116 198', CL[2], 1.4, .7) + hl('M61 100 Q55 140 51 182', .14)
+    + (hurt ? line('M58 160 L64 168 L60 176', CL[2], 1.5) + line('M110 132 L106 142 L110 148', CL[2], 1.3) : '');
+  /* Stola (rot, Messing-Glockenstickerei, Fransen) */
+  const stoleEnd = (x0, x1, y) => line(`M${x0 + 1} ${y} L${x0 + 1} ${y + 6} M${(x0 + x1) / 2} ${y} L${(x0 + x1) / 2} ${y + 7} M${x1 - 1} ${y} L${x1 - 1} ${y + 6}`, BRS[1], 1.3);
+  const miniBell = (x, y) => P(`M${x - 1.6} ${y - 3} Q${x - 2.4} ${y + 1} ${x - 3.4} ${y + 2.4} L${x + 3.4} ${y + 2.4} Q${x + 2.4} ${y + 1} ${x + 1.6} ${y - 3}Z`, BRS[1], .9);
+  const stole = P('M70 92 L80 92 L79 186 L68 184Z', `url(#${id}r)`, 1.8) + P('M88 92 L98 92 L100 184 L89 186Z', `url(#${id}r)`, 1.8)
+    + line('M71 176 L79 177 M89 177 L99 176', BRS[1], 1.4) + stoleEnd(68, 79, 186) + stoleEnd(89, 100, 186)
+    + miniBell(74, 166) + miniBell(94, 166) + shade('M94 92 L98 92 L100 184 L96 185Z', RDs[2], .45);
+  /* Gürtel, Schnalle, Handglocken, Schlüsselring */
+  const belt = P('M53 124 Q84 131 117 124 L117 132 Q84 139 53 132Z', '#4a3020', 1.8) + line('M53 128 Q84 135 117 128', '#7a5232', 1, .7)
+    + P('M78 127 L88 127.6 L88 137 L78 136.4Z', `url(#${id}b)`, 1.4) + `<rect x="81" y="130" width="4" height="4" fill="#4a3020"/>`
+    + bwHb(id, 60, 131, 1, an, 0) + (hurt ? line('M73 134 L73 139', '#3a2414', 1.4) : bwHb(id, 73, 134, .85, an, -.7))
+    + line('M104 134 Q106 142 103 147', '#c8b070', 1.2) + C(103, 150, 4.4, 'none', 2.6) + `<circle cx="103" cy="150" r="4.4" fill="none" stroke="${BRS[1]}" stroke-width="1.3"/>`
+    + P('M100 153 L99 162 L102 162 L102 159 L104 159 L104 157 L102 157 L102 153Z', `url(#${id}b)`, 1) + P('M106 152 L109 160 L111 159 L110 157 L112 156 L111 154 L109 155 L108 151Z', `url(#${id}b)`, 1);
+  /* Schulterumhang (gezackt, Messingsaum) + Glocken-Spange */
+  const mHem = hurt ? 'L120 98 L113 106 L108 99 L103 112 L96 103 L90 113 L84 103 L78 111 L72 102 L66 112 L62 100 L55 107 L50 97' : 'L120 98 L113 105 L107 99 L101 110 L95 102 L89 111 L83 102 L77 110 L71 101 L65 109 L61 99 L55 105 L50 97';
+  const mantle = P(`M58 76 Q84 66 110 76 Q118 84 120 98 ${mHem} Q50 84 58 76Z`, `url(#${id}m)`, 2.2)
+    + line('M57 80 Q84 70 111 80', BRS[1], 1.3, .8) + shade('M100 74 Q112 78 118 92 L113 104 L107 98 Q106 84 100 74Z', MN[2], .5)
+    + P('M79 76 Q84 70 89 76 Q90 82 93 84 L75 84 Q78 82 79 76Z', `url(#${id}b)`, 1.4) + C(84, 86, 1.8, BRS[2], 1);
   /* Stiefel */
-  const boots = P('M58 204 L80 204 L82 212 L52 212 Q50 206 58 204Z', '#2a1e24', 1.8) + P('M94 204 L114 204 Q120 206 120 212 L92 212Z', '#1e1418', 1.8);
-  /* Stehkragen hinter dem Kopf */
-  const collar = P('M64 82 L58 46 Q70 54 86 54 Q102 54 114 46 L108 82Z', `url(#${id}cd)`, 2.2) + line('M64 80 L60 50', VI[0], 1, .5);
-  /* Kopf: hager, kahl, Haarstraehnen, eingefallene Wangen; Nase mittig zwischen den Augen */
-  const hx = 86, hy = sil ? 54 : 50, tilt = sil ? 10 : call ? -6 : 0;
-  const head = `<g transform="rotate(${tilt} ${hx} ${hy + 20})">`
-    + P(`M${hx - 14} ${hy - 8} Q${hx - 15} ${hy - 26} ${hx} ${hy - 27} Q${hx + 15} ${hy - 26} ${hx + 14} ${hy - 8} L${hx + 12} ${hy + 10} Q${hx + 9} ${hy + 22} ${hx} ${hy + 24} Q${hx - 9} ${hy + 22} ${hx - 12} ${hy + 10}Z`, `url(#${id}k)`, 2.2)
-    + E(hx - 15, hy - 2, 3, 5, SK[1], 1.4) + E(hx + 15, hy - 2, 3, 5, SK[1], 1.4)
-    + shade(`M${hx - 12} ${hy + 4} Q${hx - 8} ${hy + 8} ${hx - 9} ${hy + 15} Q${hx - 12} ${hy + 10} ${hx - 12} ${hy + 4}Z`, SK[2], .6) + shade(`M${hx + 12} ${hy + 4} Q${hx + 8} ${hy + 8} ${hx + 9} ${hy + 15} Q${hx + 12} ${hy + 10} ${hx + 12} ${hy + 4}Z`, SK[2], .6)
-    + line(`M${hx - 14} ${hy - 12} Q${hx - 22} ${hy - 10} ${hx - 21} ${hy - 2} M${hx - 13} ${hy - 16} Q${hx - 20} ${hy - 18} ${hx - 22} ${hy - 12} M${hx + 14} ${hy - 12} Q${hx + 22} ${hy - 10} ${hx + 21} ${hy - 2}`, '#d8d4e0', 1.6)
-    /* Augenhoehlen + Augen */
-    + E(hx - 6, hy - 3, 5, 4, SK[2], 0) + E(hx + 6, hy - 3, 5, 4, SK[2], 0)
-    + (sil ? line(`M${hx - 9} ${hy - 2} Q${hx - 6} ${hy} ${hx - 3} ${hy - 2} M${hx + 3} ${hy - 2} Q${hx + 6} ${hy} ${hx + 9} ${hy - 2}`, OL, 1.4)
-      : glow(hx - 6, hy - 3, 7, id + 'eg') + glow(hx + 6, hy - 3, 7, id + 'eg') + E(hx - 6, hy - 3, 3, 2.4, '#1a1014', 1) + E(hx + 6, hy - 3, 3, 2.4, '#1a1014', 1) + C(hx - 6.6, hy - 3, 1.3, '#ffd86a', 0) + C(hx + 5.4, hy - 3, 1.3, '#ffd86a', 0))
-    + line(`M${hx - 11} ${hy - 9} L${hx - 2} ${hy - 6} M${hx + 11} ${hy - 9} L${hx + 2} ${hy - 6}`, '#3a3040', 2.2)
-    /* Nase: Wurzel auf Augenhoehe, mittig */
-    + P(`M${hx} ${hy - 4} L${hx - 3} ${hy + 8} Q${hx} ${hy + 10} ${hx + 3} ${hy + 8}Z`, SK[1], 1.3)
-    /* Mund */
-    + (call ? P(`M${hx - 5} ${hy + 14} Q${hx} ${hy + 12} ${hx + 5} ${hy + 14} Q${hx + 4} ${hy + 20} ${hx} ${hy + 20} Q${hx - 4} ${hy + 20} ${hx - 5} ${hy + 14}Z`, '#2a1018', 1.3)
-      : line(`M${hx - 6} ${hy + 15} Q${hx} ${hy + (sil ? 17 : 13)} ${hx + 6} ${hy + 15}`, OL, 1.5) + line(`M${hx - 4} ${hy + 18} L${hx - 3} ${hy + 19} M${hx} ${hy + 18.6} L${hx} ${hy + 19.8} M${hx + 4} ${hy + 18} L${hx + 3} ${hy + 19}`, SK[2], 1))
-    + hl(`M${hx - 9} ${hy - 20} Q${hx - 4} ${hy - 24} ${hx + 2} ${hy - 24}`, .25) + '</g>';
-  /* Laterne (hinterer Arm) */
-  const lan = (x, y) => { const lit = !sil;
-    return line(`M${x} ${y - 20} L${x} ${y - 12}`, IR[2], 1.6) + (lit ? glow(x, y + 4, 30, id + 'lg') : '')
-      + P(`M${x - 8} ${y - 12} L${x + 8} ${y - 12} L${x + 5} ${y - 17} L${x - 5} ${y - 17}Z`, `url(#${id}b)`, 1.5)
-      + P(`M${x - 8} ${y - 12} L${x + 8} ${y - 12} L${x + 9} ${y + 14} L${x - 9} ${y + 14}Z`, `url(#${id}gl)`, 1.8)
-      + line(`M${x - 3} ${y - 12} L${x - 3} ${y + 14} M${x + 3} ${y - 12} L${x + 3} ${y + 14}`, BRS[2], 1.1, .8)
-      + P(`M${x - 11} ${y + 13} L${x + 11} ${y + 13} L${x + 9} ${y + 18} L${x - 9} ${y + 18}Z`, `url(#${id}b)`, 1.5)
-      + (lit ? `<path d="M${x} ${y - 6} Q${x + 4} ${y + 1} ${x + 1.6} ${y + 5} Q${x} ${y + 6.4} ${x - 1.6} ${y + 5} Q${x - 4} ${y + 1} ${x} ${y - 6}Z" fill="${FL[1]}" stroke="${OL}" stroke-width=".9"/><path d="M${x} ${y - 1} Q${x + 1.6} ${y + 3} ${x} ${y + 4.6} Q${x - 1.6} ${y + 3} ${x} ${y - 1}Z" fill="${FL[0]}"/>` : '')
-      + P(`M${x - 2.4} ${y + 5} L${x + 2.4} ${y + 5} L${x + 2.4} ${y + 12} L${x - 2.4} ${y + 12}Z`, '#f4ecd8', .9)
-      + (sil && !dead ? `<path d="M${x} ${y - 20} q-4 -8 0 -14 q4 -6 -1 -12" stroke="#9a96a8" stroke-width="2" fill="none" stroke-linecap="round" opacity=".6"/>` : '')
-      + (hurt ? line(`M${x + 6} ${y - 10} L${x + 2} ${y - 2} L${x + 6} ${y + 4}`, '#3a2a14', 1) : '')
-      + hl(`M${x - 6} ${y - 9} L${x - 6} ${y + 10}`, .3, 1); };
-  const bSh = [108, 86], bEl = call ? [126, 64] : sil ? [126, 116] : [124, 114], bHd = call ? [128, 36] : sil ? [134, 132] : [130, 106];
-  const backArm = limb(`M${bSh[0]} ${bSh[1]} L${bEl[0]} ${bEl[1]} L${bHd[0]} ${bHd[1]}`, 7, `url(#${id}cd)`) + C(bHd[0], bHd[1], 4.2, SK[1], 1.4)
-    + line(`M${bHd[0] - 3} ${bHd[1] - 1} L${bHd[0] + 3} ${bHd[1] - 1} M${bHd[0] - 3} ${bHd[1] + 1.6} L${bHd[0] + 3} ${bHd[1] + 1.6}`, SK[2], .8);
-  const lantern = dead ? '' : lan(bHd[0], bHd[1] + 24);
-  /* Glockenkloeppel als Keule (vorderer Arm) */
-  const clap = (x, y, ang) => `<g transform="translate(${x} ${y}) rotate(${ang})">`
-    + C(0, 10, 5, 'none', 2.2) + `<circle cx="0" cy="10" r="5" fill="none" stroke="${IR[1]}" stroke-width="1.6"/>`
-    + `<path d="M0 6 L0 -44" stroke="${OL}" stroke-width="8" stroke-linecap="round"/><path d="M0 6 L0 -44" stroke="url(#${id}i)" stroke-width="4.6" stroke-linecap="round"/>`
-    + P('M-3 -2 L3 -2 L3 6 L-3 6Z', '#5a3a1e', 1.1) + line('M-3 0 L3 2 M-3 3 L3 5', '#3a2410', .8)
-    + P('M0 -40 Q10 -42 12 -54 Q14 -70 0 -74 Q-14 -70 -12 -54 Q-10 -42 0 -40Z', `url(#${id}i)`, 2.2)
-    + P('M-12 -54 Q0 -50 12 -54 L12 -50 Q0 -46 -12 -50Z', IR[2], 1.2) + (st.hard ? '' : '')
-    + hl('M-7 -64 Q-9 -58 -8 -52', .3) + '</g>';
-  const fSh = [64, 86], fEl = sil ? [56, 120] : sw ? [58, 108] : [50, 116], fHd = sil ? [54, 150] : sw ? [68, 84] : [54, 104];
-  const frontArm = limb(`M${fSh[0]} ${fSh[1]} L${fEl[0]} ${fEl[1]} L${fHd[0]} ${fHd[1]}`, 7.4, `url(#${id}cd)`) + line(`M${fSh[0] - 2} ${fSh[1] + 2} L${fEl[0] - 2} ${fEl[1]}`, VI[0], 1.2, .6) + P(`M${fHd[0] - 6} ${fHd[1] + 3} L${fHd[0] + 4} ${fHd[1] + 7} L${fHd[0] + 7} ${fHd[1] - 1} L${fHd[0] - 3} ${fHd[1] - 5}Z`, VI[2], 1.4) + E(fEl[0] - 1, fEl[1] + 2, 6, 4, VI[2], 0, ' opacity=".4"');
-  const club = sil ? clap(fHd[0], fHd[1] + 4, 168) : clap(fHd[0], fHd[1] + 3, sw ? 32 : -24);
+  const boots = P('M56 203 L78 203 L80 212 L50 212 Q48 206 56 203Z', '#241a22', 1.8) + P('M94 203 L114 203 Q120 205 121 212 L92 212Z', '#1c141a', 1.8)
+    + line('M53 209 L78 209 M94 209 L119 209', '#3a2c36', 1, .8);
+  /* Kopf in der Kapuze (Nase mittig zwischen den Augen, Wurzel auf Augenhöhe) */
+  const hx = 82, hy = sil ? 54 : 50, tilt = sil ? 12 : call ? -7 : 0;
+  const hoodOut = `M${hx - 19} ${hy + 28} Q${hx - 25} ${hy - 2} ${hx - 17} ${hy - 20} Q${hx - 7} ${hy - 35} ${hx + 10} ${hy - 33} Q${hx + 24} ${hy - 31} ${hx + 34} ${hy - 42} Q${hx + 33} ${hy - 22} ${hx + 27} ${hy - 8} Q${hx + 25} ${hy + 14} ${hx + 25} ${hy + 30}Z`;
+  const opening = `M${hx - 15} ${hy + 24} Q${hx - 18} ${hy - 4} ${hx - 10} ${hy - 16} Q${hx} ${hy - 24} ${hx + 10} ${hy - 16} Q${hx + 18} ${hy - 4} ${hx + 15} ${hy + 24}`;
+  const eyes = sil ? line(`M${hx - 8.6} ${hy - 1} Q${hx - 5.5} ${hy + 1} ${hx - 2.4} ${hy - 1} M${hx + 2.4} ${hy - 1} Q${hx + 5.5} ${hy + 1} ${hx + 8.6} ${hy - 1}`, OL, 1.4)
+    : `<g>${an ? `<animate attributeName="opacity" ${spl('.85;1;.85', 2.6)}/>` : ''}${glow(hx - 5.5, hy - 2, 7.5, id + 'eg')}${glow(hx + 5.5, hy - 2, 7.5, id + 'eg')}</g>`
+      + E(hx - 5.5, hy - 2, 2.6, 1.9, '#ffd060', 1) + E(hx + 5.5, hy - 2, 2.6, 1.9, '#ffd060', 1) + C(hx - 6.2, hy - 2, 1, '#5a2a08', 0) + C(hx + 4.8, hy - 2, 1, '#5a2a08', 0);
+  const mouth = call ? P(`M${hx - 4.6} ${hy + 12} Q${hx} ${hy + 10.4} ${hx + 4.6} ${hy + 12} Q${hx + 4} ${hy + 18.6} ${hx} ${hy + 18.6} Q${hx - 4} ${hy + 18.6} ${hx - 4.6} ${hy + 12}Z`, '#2a1018', 1.3) + line(`M${hx - 3} ${hy + 12.6} L${hx + 3} ${hy + 12.6}`, '#e8e0d0', 1.2)
+    : line(`M${hx - 5.4} ${hy + 13.4} Q${hx} ${hy + (sil ? 15.4 : 12)} ${hx + 5.4} ${hy + 13.4}`, OL, 1.5) + line(`M${hx - 3} ${hy + 11.8} L${hx - 3} ${hy + 15} M${hx} ${hy + 11.6} L${hx} ${hy + 15} M${hx + 3} ${hy + 11.8} L${hx + 3} ${hy + 15}`, SK[2], .9);
+  const head = `<g transform="rotate(${tilt} ${hx} ${hy + 20})"><g>${an ? `<animateTransform attributeName="transform" type="translate" ${spl('0 0;0 1.2;0 0', 3.6)}/>` : ''}`
+    + P(hoodOut, `url(#${id}m)`, 2.4) + shade(`M${hx + 14} ${hy - 30} Q${hx + 26} ${hy - 32} ${hx + 34} ${hy - 42} Q${hx + 33} ${hy - 22} ${hx + 27} ${hy - 8} Q${hx + 25} ${hy + 14} ${hx + 25} ${hy + 30} L${hx + 17} ${hy + 28} Q${hx + 22} ${hy} ${hx + 14} ${hy - 30}Z`, MN[2], .5)
+    + `<path d="${opening}Z" fill="#120a16"/>`
+    /* Gesicht */
+    + P(`M${hx - 11} ${hy - 11} Q${hx} ${hy - 16} ${hx + 11} ${hy - 11} L${hx + 10.4} ${hy + 6} Q${hx + 7.4} ${hy + 19} ${hx} ${hy + 21} Q${hx - 7.4} ${hy + 19} ${hx - 10.4} ${hy + 6}Z`, `url(#${id}k)`, 2)
+    + shade(`M${hx - 10} ${hy + 3} Q${hx - 6} ${hy + 7} ${hx - 7} ${hy + 13} Q${hx - 10} ${hy + 9} ${hx - 10} ${hy + 3}Z`, SK[2], .55) + shade(`M${hx + 10} ${hy + 3} Q${hx + 6} ${hy + 7} ${hx + 7} ${hy + 13} Q${hx + 10} ${hy + 9} ${hx + 10} ${hy + 3}Z`, SK[2], .55)
+    + E(hx - 5.5, hy - 2, 4.4, 3.4, SK[2], 0) + E(hx + 5.5, hy - 2, 4.4, 3.4, SK[2], 0) + eyes
+    + line(`M${hx - 10.4} ${hy - 6.6} L${hx - 2} ${hy - 4} M${hx + 10.4} ${hy - 6.6} L${hx + 2} ${hy - 4}`, '#3a2c38', 2.2)
+    + P(`M${hx} ${hy - 3} L${hx - 2.6} ${hy + 7} Q${hx} ${hy + 9} ${hx + 2.6} ${hy + 7}Z`, SK[1], 1.2) + mouth
+    + (hurt ? line(`M${hx + 7} ${hy + 4} L${hx + 9} ${hy + 10}`, '#9a3040', 1.1) : '')
+    /* Haarsträhnen + Schatten unter der Kapuze */
+    + line(`M${hx - 11} ${hy - 9} Q${hx - 16} ${hy - 2} ${hx - 14} ${hy + 12} M${hx - 9} ${hy - 12} Q${hx - 14} ${hy - 6} ${hx - 13} ${hy + 4} M${hx + 11} ${hy - 9} Q${hx + 16} ${hy - 2} ${hx + 14} ${hy + 12}`, '#dcd8e4', 1.5)
+    + shade(`M${hx - 11} ${hy - 11} Q${hx} ${hy - 16} ${hx + 11} ${hy - 11} L${hx + 11} ${hy - 5} Q${hx} ${hy - 10} ${hx - 11} ${hy - 5}Z`, '#120a16', .5)
+    /* Kapuzenrand mit Messingsaum */
+    + `<path d="${opening}" stroke="${OL}" stroke-width="6" fill="none" stroke-linecap="round"/><path d="${opening}" stroke="${MN[0]}" stroke-width="3.2" fill="none" stroke-linecap="round"/><path d="${opening}" stroke="${BRS[1]}" stroke-width="1" fill="none" opacity=".85"/>`
+    + (hurt ? line(`M${hx + 20} ${hy - 20} L${hx + 15} ${hy - 13} L${hx + 21} ${hy - 9}`, MN[2], 1.4) : '')
+    + hl(`M${hx - 14} ${hy - 18} Q${hx - 6} ${hy - 29} ${hx + 6} ${hy - 29}`, .16) + '</g></g>';
+  /* Läutehammer (vorderer Arm): Holzstiel, Eisentrommel mit Messingbändern */
+  const ham = (x, y, ang) => `<g transform="translate(${x} ${y}) rotate(${ang})">`
+    + `<path d="M0 10 L0 -46" stroke="${OL}" stroke-width="8" stroke-linecap="round"/><path d="M0 10 L0 -46" stroke="url(#${id}w)" stroke-width="4.6" stroke-linecap="round"/>`
+    + C(0, 12, 3.2, BRS[1], 1.3) + P('M-3.2 -3 L3.2 -3 L3.2 7 L-3.2 7Z', '#3a2418', 1.1) + line('M-3.2 -1 L3.2 1 M-3.2 2.4 L3.2 4.4', '#6a4a30', .9)
+    + P('M-17 -63 L17 -63 Q20.4 -54 17 -45 L-17 -45 Q-20.4 -54 -17 -63Z', `url(#${id}i)`, 2.2)
+    + E(-18.4, -54, 3, 9.4, IR[0], 1.8) + E(18.4, -54, 3, 9.4, IR[1], 1.8)
+    + P('M-12.6 -63.6 L-8.6 -63.6 L-8.6 -44.4 L-12.6 -44.4Z', `url(#${id}b)`, 1.2) + P('M8.6 -63.6 L12.6 -63.6 L12.6 -44.4 L8.6 -44.4Z', `url(#${id}b)`, 1.2)
+    + P('M-4.4 -46.4 L4.4 -46.4 L3.6 -42 L-3.6 -42Z', `url(#${id}b)`, 1.1)
+    + P('M-1.6 -59 Q-2.6 -55 -4 -51 L4 -51 Q2.6 -55 1.6 -59Z', BRS[1], .9)
+    + hl('M-15 -60 L-1 -60', .2, 1) + '</g>';
+  /* vorderer Arm mit weitem Ärmel */
+  const fSh = [64, 88], fEl = sil ? [56, 120] : sw ? [46, 84] : [50, 116], fHd = sil ? [54, 150] : sw ? [56, 62] : [54, 104];
+  const dx = fHd[0] - fEl[0], dy = fHd[1] - fEl[1], L0 = Math.hypot(dx, dy), ux = dx / L0, uy = dy / L0, px = -uy, py = ux;
+  const q = (f, w) => [n(fEl[0] + dx * f + px * w), n(fEl[1] + dy * f + py * w)], [a1, a2, a3, a4] = [q(.35, 5), q(.8, 10), q(.8, -10), q(.35, -5)];
+  const cuff = P(`M${a1} L${a2} Q${q(.86, 0)} ${a3} L${a4}Z`, `url(#${id}cd)`, 1.8) + line(`M${a2} Q${q(.86, 0)} ${a3}`, BRS[1], 1.2, .85);
+  const frontArm = limb(`M${fSh[0]} ${fSh[1]} L${fEl[0]} ${fEl[1]} L${n(fEl[0] + dx * .5)} ${n(fEl[1] + dy * .5)}`, 9, `url(#${id}cd)`) + line(`M${fSh[0] - 2} ${fSh[1] + 2} L${fEl[0] - 2} ${fEl[1]}`, CL[0], 1.2, .5) + cuff;
+  const hammer = sil ? ham(fHd[0], fHd[1] + 4, 168) : ham(fHd[0], fHd[1] + 3, sw ? 12 : -24);
   const fist = C(fHd[0], fHd[1], 5, SK[1], 1.5) + line(`M${fHd[0] - 4} ${fHd[1] - 1.4} L${fHd[0] + 4} ${fHd[1] - 1.4} M${fHd[0] - 4} ${fHd[1] + 1.6} L${fHd[0] + 4} ${fHd[1] + 1.6}`, SK[2], .8);
-  const body = `<g transform="${T}">${pv('back', bSh[0], bSh[1], backArm + lantern)}${collar}${coat}${belt}${pv('head', 86, 78, head)}${pv('arm', fSh[0], fSh[1], frontArm + club + fist)}</g>`;
-  return svg(180, 230, d + shadow(88, 212, 50, 6) + boots + body + anc('lantern', bHd[0], bHd[1] + 24) + anc('club', 30, 40), '0 0 172 220');
+  const body = `<g transform="rotate(${G.lean} 86 206)">${pv('back', bSh[0], bSh[1], staff + backArm + lantern)}${robe}${stole}${belt}${mantle}${pv('head', 82, 78, head)}${pv('arm', fSh[0], fSh[1], frontArm + hammer + fist)}</g>`;
+  return svg(180, 230, d + shadow(88, 212, 50, 6) + boots + body + anc('lantern', G.l[0], G.l[1]) + anc('club', 30, 40), '0 0 172 220');
 };
 EBA_STATES.bellwarden = [['Normal', {}], ['holt aus (swing)', {swing:1}], ['Glocke läutet', {call:1}], ['unter 50 %', {hurt:1}], ['Silenced (Glocke zerstört)', {silenced:1}], ['Silenced, unter 50 %', {silenced:1, hurt:1}]];
 
@@ -364,11 +410,11 @@ function dieDead(u){ sfx('deadDie'); if(!gfxOn()) return; const s = sprite(u); i
   const d = ghost(u, EBA_ART.restlessdead({})); if(!d) return; const sv = d.firstElementChild; const L = LIB();
   if(L) L.burst(r.x + r.width * .5, r.y + r.height * .85, {n:10, cols:['#6a4a32', '#e8e4d8', '#8a6a4a'], shape:['chip', 'grain'], spd:44, size:3.4, grav:120, dir:-90, spread:120, life:600});
   tween(800, p => { const k = ease(p); const t = document.createElement('div'); t.innerHTML = EBA_ART.restlessdead({rise:1 - k}); const nu = t.firstElementChild; nu.setAttribute('width', r.width); nu.setAttribute('height', r.height); nu.style.cssText = 'width:100%;height:100%;overflow:visible'; d.replaceChildren(nu); d.style.opacity = String(p > .75 ? 1 - (p - .75) / .25 : 1); }).then(() => d.remove()); }
-/* Tod des Waechters: Laterne faellt und rollt, Flamme erlischt, Figur kippt nach hinten und loest sich in violetten Rauch auf */
+/* Tod des Waechters: Laterne faellt und rollt, Flamme erlischt, Figur kippt nach hinten und loest sich in indigoblauen Rauch auf */
 function dieWarden(u){ sfx('wardenDie'); if(!gfxOn()) return; const s = sprite(u); if(!s) return; const r = s.getBoundingClientRect(), sc = r.width / 172;
   const st = {}; if(u.status && u.status.bwSilenced > 0) st.silenced = 1; if(u.hp < u.maxHp * .5) st.hurt = 1;
   const d = ghost(u, EBA_ART.bellwarden(Object.assign({}, st, {dead:1}))); if(!d) return;
-  const sx = r.width / 172, sy = r.height / 220, lx = r.x + (st.silenced ? 134 : 130) * sx, ly = r.y + (st.silenced ? 156 : 130) * sy;
+  const sx = r.width / 172, sy = r.height / 220, Gw = bwGeo(st), ra = Gw.lean * Math.PI / 180, ox = Gw.l[0] - 86, oy = Gw.l[1] - 206, lx = r.x + (86 + ox * Math.cos(ra) - oy * Math.sin(ra)) * sx, ly = r.y + (206 + ox * Math.sin(ra) + oy * Math.cos(ra)) * sy;
   const ln = document.createElement('div'); ln.style.cssText = `position:fixed;left:${lx - 14 * sx}px;top:${ly - 24 * sy}px;width:${28 * sx}px;height:${46 * sy}px;z-index:9991;pointer-events:none;transform-origin:50% 80%`;
   /* Laterne: eigenes kleines Bild (gleiche Form wie an der Figur) */
   ln.innerHTML = `<svg viewBox="-14 -24 28 46" width="100%" height="100%" overflow="visible">${lanternSvg(!st.silenced)}</svg>`;
@@ -376,13 +422,9 @@ function dieWarden(u){ sfx('wardenDie'); if(!gfxOn()) return; const s = sprite(u
   ln.animate([{transform:'translate(0,0) rotate(0)'}, {transform:`translate(${-6 * sc}px,${60 * sc}px) rotate(-30deg)`, offset:.35}, {transform:`translate(${-40 * sc}px,${66 * sc}px) rotate(-200deg)`, offset:.7}, {transform:`translate(${-70 * sc}px,${66 * sc}px) rotate(-280deg)`, opacity:0}], {duration:1500 / spd(), easing:'ease-out', fill:'forwards'});
   setTimeout(() => { if(L) L.burst(lx, ly + 60 * sc, {n:6, cols:['#9a96a8', '#c8c4d8'], shape:'puff', spd:20, size:4, grav:-30, life:700}); }, 520 / spd());
   d.animate([{transform:'rotate(0)', opacity:1, filter:'none'}, {transform:'rotate(-6deg) translateY(4px)', opacity:1, offset:.25}, {transform:'rotate(58deg) translate(10px,6px)', opacity:1, offset:.6, filter:'brightness(.8)'}, {transform:'rotate(76deg) translate(14px,10px)', opacity:0, filter:'brightness(.6) blur(2px)'}], {duration:1500 / spd(), easing:'cubic-bezier(.5,0,.7,1)', fill:'forwards'});
-  setTimeout(() => { if(L){ L.burst(r.x + r.width * .7, r.y + r.height * .8, {n:12, cols:['#7a48c0', '#b88af0', '#3e1c70'], shape:'puff', spd:36, size:6, grav:-60, life:900}); try { L.shake(3, 200); } catch(x){} } }, 900 / spd());
+  setTimeout(() => { if(L){ L.burst(r.x + r.width * .7, r.y + r.height * .8, {n:12, cols:[CL[1], CL[0], MN[2]], shape:'puff', spd:36, size:6, grav:-60, life:900}); try { L.shake(3, 200); } catch(x){} } }, 900 / spd());
   setTimeout(() => { d.remove(); ln.remove(); }, 1700 / spd()); }
-const lanternSvg = lit => { const id = 'bwlx' + (lit ? 1 : 0);
-  return `<defs>${lg(id + 'b', BRS[0], BRS[1], false, BRS[2])}${rg(id + 'g', lit ? '#fff6c8' : '#5a5a6a', lit ? '#ffb840' : '#24242e', .4, .35, .8)}</defs>`
-    + P('M-8 -12 L8 -12 L5 -17 L-5 -17Z', `url(#${id}b)`, 1.5) + P('M-8 -12 L8 -12 L9 14 L-9 14Z', `url(#${id}g)`, 1.8) + line('M-3 -12 L-3 14 M3 -12 L3 14', BRS[2], 1.1, .8)
-    + P('M-11 13 L11 13 L9 18 L-9 18Z', `url(#${id}b)`, 1.5) + P('M-2.4 5 L2.4 5 L2.4 12 L-2.4 12Z', '#f4ecd8', .9)
-    + (lit ? `<path d="M0 -6 Q4 1 1.6 5 Q0 6.4 -1.6 5 Q-4 1 0 -6Z" fill="#ffc030" stroke="${OL}" stroke-width=".9"/>` : ''); };
+const lanternSvg = lit => { const id = 'bwlx' + (lit ? 1 : 0); return `<defs>${bwLanDefs(id, lit)}</defs>` + bwLan(id, lit, false, false); };
 /* Vertrag: bellBreak(p, cx, cy) = Zeichner (Staubring am Boden, 1,1 s); die fallende Glocke zeigt bellBreak(u) im Tod-Hook */
 const bellBreakDraw = (p, cx, cy) => { const k = ease(Math.min(1, p / .8)), op = 1 - Math.max(0, (p - .55) / .45), gy = cy + 70;
   return `<ellipse cx="${n(cx)}" cy="${n(gy)}" rx="${n(40 + k * 120)}" ry="${n(10 + k * 26)}" fill="#c8a878" opacity="${n(.35 * op)}"/><ellipse cx="${n(cx)}" cy="${n(gy)}" rx="${n(40 + k * 120)}" ry="${n(10 + k * 26)}" fill="none" stroke="${K}" stroke-width="2" opacity="${n(.4 * op)}"/>`; };

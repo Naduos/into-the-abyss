@@ -90,7 +90,7 @@ const tollN = u => 3 - (((u | 0) - 1) % 3);                                    /
 window.bwAI = e => [{atk:'front', dmg:13, name:'Clapper Swing'}, {atk:'normal', dmg:9, block:8, name:'Lantern Strike'}, {atk:'splash', dmg:8, name:'Dirge Sweep'}][((e.turn || 1) - 1) % 3];
 window.bellAI = e => ((S.round || 0) + 1) % 3 === 0 ? {elx:'toll', name:'Toll the Bell'} : {name:'Swaying'};
 BE.bellwarden = {id:'bellwarden', key:'b_bellwarden', name:'The Bell Warden', hp:85, passive:{}, desc:WD, ai:window.bwAI, elk:'bellwarden', flyer:false};
-BE.thebell = {id:'thebell', key:'b_thebell', name:'The Bell', hp:30, passive:{}, desc:BD, ai:window.bellAI, elk:'thebell', flyer:false};
+BE.thebell = {id:'thebell', key:'b_thebell', name:'The Bell', hp:60, passive:{}, desc:BD, ai:window.bellAI, elk:'thebell', flyer:false};
 try { if(!window.basicAI && typeof basicAI === 'function') window.basicAI = basicAI; } catch(x){}   // Schnappschuss: Standard-KI der Diener muss als window-Funktion registrierbar sein
 MINIONS.restlessdead = {key:'b_restlessdead', name:'Restless Dead', hp:[9, 12], atk:[3, 5], blk:[2, 3], atkChance:.8, minion:true, desc:'Woken by the Bell. Weak, but they keep coming.'};
 const EVT = e => e.elv || (e.elv = {});
@@ -102,7 +102,7 @@ const wardenOf = () => (S.enemies || []).find(o => o.elk === 'bellwarden' && !o.
     try {
       if(t && t.elk === 'thebell'){
         e.elk = 'thebell'; e.elite = false; EVT(e);
-        e.hp = e.maxHp = Math.max(1, Math.round(evL([25, 30, 35, 40]) * partyHpMult() * easyF() * (hardOn() ? 1.2 : 1)));
+        e.hp = e.maxHp = Math.max(1, Math.round(evL([50, 60, 70, 80]) * partyHpMult() * easyF() * (hardOn() ? 1.2 : 1)));
         e.status.toll = 3; if(hardOn()) e.passive.hpFuneralToll = 1; }
       if(t && t.elk === 'bellwarden'){ e.elk = 'bellwarden'; EVT(e); }
     } catch(x){ console.error('ev0812 makeEnemy', x); }
