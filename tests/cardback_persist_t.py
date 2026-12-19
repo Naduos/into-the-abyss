@@ -53,6 +53,7 @@ with sync_playwright() as pw:
         p.screenshot(path=SHOT[1])
     ctx.close()
 
+os.makedirs(os.path.dirname(OUT) or '.', exist_ok=True)
 json.dump(rows, open(OUT, 'w'), indent=1)
 bad = [r for r in rows if not r['pass']]
 print(f"{len(rows) - len(bad)}/{len(rows)} ok", 'FAIL: ' + ', '.join(r['id'] for r in bad) if bad else '')
