@@ -63,8 +63,8 @@ PUNCH = r"""async () => {
  const real = h.deck.find(x => cardD(x).punchCard);
  const strip = x => String(x).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
  const VAR = [['N',{}],['U',{upgraded:true}],['F',{foil:true}],['FU',{foil:true,upgraded:true}]];
- const GEMS = [['poison',2],['poison',4],['burn',2],['burn',4],['ice',2],['ice',4],['damage',2],['damage',4],['lightning',2],['vampire',2],['vampire',4],['radius',3],['radius',4],['cuts',4],['bellgem',4],['foilgem',4]];
- const DEAD = ['protection','knowledge','energy','haste','retaingem','furygem'];
+ const GEMS = [['poison',2],['poison',4],['burn',2],['burn',4],['ice',2],['ice',4],['damage',2],['damage',4],['lightning',2],['vampire',2],['vampire',4],['radius',3],['radius',4],['bellgem',4],['foilgem',4]];
+ const DEAD = ['cuts','protection','knowledge','energy','haste','retaingem','furygem'];
  const total = () => S.enemies.reduce((a, e) => a + (e.maxHp - e.hp), 0);
  const reset = () => { S.enemies.forEach(e => { e.dead = false; e.hp = e.maxHp = 5000; e.block = 0; e.status = {}; }); while(S.enemies.length < 3) S.enemies.push({...S.enemies[0], status:{}}); S.enemies.forEach(e => { e.hp = e.maxHp = 5000; e.status = {}; });
    h.hp = 50; h.maxHp = 100; h.block = 0; h.status = {fury:10}; h.koTimes = 0; S.phase = 'hero'; };

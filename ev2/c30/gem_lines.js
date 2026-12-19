@@ -18,6 +18,7 @@ const GL_GEMLINE = /^(?:<span class="cnd[^"]*">)?(?:Finale|Opener|Second Wind|St
         if(has(t) && s[t] > 0 && !new RegExp('\\b' + s[t] + '\\b[^.]*' + nm + '|' + nm + '[^.]*\\b' + s[t] + '\\b').test(txt())) add.push(`Apply <b class="up">${s[t]}</b> ${nm}${ph}.`);
       if(has('vampire') && s.leech > 0 && !/Heal[^.]*\bHP\b[^.]*max/.test(txt())) add.push(`Heal <b class="up">${s.leech}</b> HP${ph} (max <b>${s.leechCap}</b>).`);
       if(has('protection') && s.block > 0 && !(b0.block > 0) && !new RegExp('\\b' + s.block + '\\b[^.]*Block|Block[^.]*\\b' + s.block + '\\b').test(txt()) ) add.push(`Gain <b class="up">${s.block}</b> Block.`);
+      if(has('protection') && s.blockAll > 0 && !(b0.blockAll > 0) && !new RegExp('(?:ALL heroes|Grant|Every hero)[^.]*\\b' + s.blockAll + '\\b[^.]*Block').test(txt())) add.push(`ALL heroes gain <b class="up">${s.blockAll}</b> Block.`);   /* 20.12.: Karten mit blockAll (Runebinder/Chainweaver) */
       if(has('knowledge') && s.draw > 0 && (!b0.draw ? !L.some(l => new RegExp('^Draw\\s*<b[^>]*>' + s.draw + '</b>\\s*cards?\\.?$').test(l)) : !new RegExp('Draw\\s+' + s.draw + '\\b').test(txt()))){
         const j = L.findIndex(l => /Draw\s*<b[^>]*>\d+<\/b>\s*cards?/.test(l));
         if(j >= 0 && b0.draw) L[j] = L[j].replace(/(Draw\s*)<b[^>]*>\d+<\/b>(\s*card)s?/, `$1<b class="up">${s.draw}</b>$2${s.draw > 1 ? 's' : ''}`);
@@ -26,14 +27,14 @@ const GL_GEMLINE = /^(?:<span class="cnd[^"]*">)?(?:Finale|Opener|Second Wind|St
         const j = L.findIndex(l => /gains?\s*<b[^>]*>\d+<\/b>\s*(?:<[^>]+>)*Energy/i.test(l));
         if(j >= 0 && b0.energy) L[j] = L[j].replace(/(gains?\s*)<b[^>]*>\d+<\/b>(\s*(?:<[^>]+>)*Energy)/i, `$1<b class="up">${s.energy}</b>$2`);
         else add.push(`Gain <b class="up">${s.energy}</b> Energy.`); }
-      if(has('radius') && s.extra > 0 && !/more enem|nearby|ALL|additional/i.test(txt())) add.push(`Hits <b class="up">${s.extra}</b> more enem${s.extra > 1 ? 'ies' : 'y'}.`);
+      if(has('radius') && s.extra > 0 && /damage/i.test(txt()) && !/more enem|nearby|ALL |additional/.test(txt())) add.push(`Hits <b class="up">${s.extra}</b> more enem${s.extra > 1 ? 'ies' : 'y'}.`);
       if(has('cuts') && s.repeats > 1 && !/Twice|times:/.test(txt())) L.unshift(`<i class="up">${s.repeats === 2 ? 'Twice' : s.repeats + ' times'}:</i>`);
       for(const [k, re] of [['dmg', /(\bDeal\s*)<b[^>]*>(\d+)<\/b>(\s*damage)/], ['block', /((?:\bGain|\bGrant|grants?|gains?)\s*)<b[^>]*>(\d+)<\/b>(\s*(?:<[^>]+>)*Block)/], ['draw', /(\bDraw\s*)<b[^>]*>(\d+)<\/b>(\s*cards?)/], ['energy', /(\bgains?\s*)<b[^>]*>(\d+)<\/b>(\s*(?:<[^>]+>)*Energy)/i]])
         if(s[k] > 0 && b0[k] > 0 && s[k] !== b0[k] && !(k === 'draw' && has('knowledge')) && !(k === 'energy' && has('energy'))){
           const j = L.findIndex(l => !/^<span class="c(3)?nd/.test(l) && re.test(l) && +l.match(re)[2] === b0[k]);
           if(j >= 0) L[j] = L[j].replace(re, `$1<b class="up">${s[k]}</b>$3`); }
       if(has('flurrygem') && s.hits > 1 && !/twice|\btimes\b/.test(txt())){
-        const j = L.findIndex(l => !/^<span class="c(3)?nd/.test(l) && /^Deal\b[^<]*<b[^>]*>\d+<\/b>[^.]*damage\.?$/.test(l));
+        const j = L.findIndex(l => !/^<span class="c(3)?nd/.test(l) && /^Deal\b[^<]*<b[^>]*>\d+<\/b>[^.]*damage(?: to ALL enemies)?\.?$/.test(l));
         if(j >= 0) L[j] = L[j].replace(/\.?$/, s.hits === 2 ? ' <b class="up">twice</b>.' : ` <b class="up">${s.hits}</b> times.`); }
       if(add.length){
         let i = L.findIndex(l => /^<span class="c(3)?nd|vanishkw|Once per fight/.test(l)); if(i < 0) i = L.length;
@@ -52,5 +53,6 @@ const GL_CORE = new Set(['damage', 'protection', 'knowledge', 'energy', 'radius'
       const rep = (k, v) => k[0] === '_' || k === 'gemX2' ? undefined : v;
       const a = {...c, gems:[...(c.gems || [])]}, b = {...c, gems:[...(c.gems || []), {id:-1, type:g.type, tier:g.tier, fleeting:g.fleeting}]};
       if(JSON.stringify(stats(a), rep) === JSON.stringify(stats(b), rep) && cardDesc(a) === cardDesc(b)) return 'No effect on this card';
+      if(g.type === 'radius' && !/damage/i.test(cardDesc(a))) return 'No effect on this card';   /* Radius braucht Schaden (z.B. Unspool gibt nur Block) */
     } catch(e){} finally { busy = false; }
     return r; }; }
