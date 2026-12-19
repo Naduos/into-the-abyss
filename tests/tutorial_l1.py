@@ -1,6 +1,8 @@
 import asyncio, sys, json
 from playwright.async_api import async_playwright
-OUT='/tmp/night/8/'
+import os
+OUT=os.environ.get('OUT','/tmp/tut2/'); os.makedirs(OUT, exist_ok=True)
+GAMEF=os.environ.get('GAME','/tmp/tips/g.html'); BOT=os.environ.get('BOT','good')
 async def st(pg): return await pg.evaluate("({on:TUTG.on, step:TUTG.step, txt:(document.querySelector('.tutBub .tutTxt')||{}).textContent, hint:(document.querySelector('.tutBub .tutHint')||{style:{}}).style.display, btn:[...document.querySelectorAll('.tutBub button')].map(b=>b.textContent+(b.disabled?'(dis)':'')), ph:S.phase, rd:S.round, hand:S.heroes.knight?S.heroes.knight.hand.map(c=>c.key):[]})")
 async def until(pg, step, t=40):
   for i in range(t*4):
@@ -24,7 +26,7 @@ async def boot(force=True):
   pg.on('pageerror', lambda e: pg.errs.append(str(e)))
   await pg.route('**/unpkg.com/**', lambda r: r.abort())
   if force: await pg.add_init_script("window.TUT_FORCE=true")
-  await pg.goto('file:///tmp/night/8/g1.html'); await pg.wait_for_timeout(2500)
+  await pg.goto('file://'+GAMEF); await pg.wait_for_timeout(2500)
   return p,b,pg
 async def main():
   # A: abgeschaltet
@@ -95,8 +97,70 @@ async def main():
   for k in ['recklessswing','axecleave','axecleave']:
     if await pg.evaluate("(k)=>S.heroes.knight.hand.some(c=>c.key===k)",k) and await pg.evaluate("S.enemies.some(e=>!e.dead)"): await drag(pg,k,*ap); await pg.wait_for_timeout(800)
   s = await until(pg,15,40); await pg.screenshot(path=OUT+'step15.png'); await pg.evaluate("(document.querySelector('.tutBub button')||{click(){}}).click()"); await pg.wait_for_timeout(1500)
-  await pg.screenshot(path=OUT+'complete.png')
-  print('end:', await pg.evaluate("({on:TUTG.on, tips:localStorage.getItem('dc-tips'), save:localStorage.getItem('abyssRunSave'), logSame:localStorage.getItem('abyssLog')===window.__log0, achSame:localStorage.getItem('abyssAch')===window.__ach0, seenSame:localStorage.getItem('dc-seen')===window.__seen0, opt:OPT.endAsk})"))
+  # ---- Belohnung ----
+  await pg.wait_for_timeout(4000); print('diag', await pg.evaluate("({ph:S.phase, busy:busy(), ov:document.getElementById('overlay').className, rw:!!document.querySelector('#reward .card'), post:JSON.stringify(Object.keys(S.post||{})), step:TUTG.step, pressed:TUTG.pressed, rewardOn:TUTG.rewardOn, h1:document.querySelector('#panel h1')&&document.querySelector('#panel h1').textContent})"))
+  s = await until(pg,16,30); await pg.wait_for_timeout(1500); await pg.screenshot(path=OUT+'reward.png')
+  print('rew:', s['txt'], '|', await pg.evaluate("S.post.knight.cards.join()+' foils:'+S.post.knight.foils.join()+' gem:'+JSON.stringify(S.post.knight.gem)"))
+  await pg.evaluate("document.getElementById('ovBtn').click()"); await pg.wait_for_timeout(500)
+  print('skip locked:', await pg.evaluate("!S.post.knight.picked"))
+  cp = await pg.evaluate("(()=>{const el=[...document.querySelectorAll('#reward .card')][2]; const r=el.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]})()")
+  await pg.mouse.click(*cp); await pg.wait_for_timeout(1500)
+  print('after pick click:', cp, await pg.evaluate("({picked:S.post.knight.picked, deck:S.heroes.knight.deck.length, step:TUTG.step, el:(document.elementFromPoint(%d,%d)||{}).className})" % tuple(cp)), pg.errs[:2])
+  # ---- Gem ----
+  s = await until(pg,17,30); await pg.wait_for_timeout(800); await pg.screenshot(path=OUT+'gem.png'); print('gem:', s['txt'])
+  await pg.click('#gsContinue', force=True); await pg.wait_for_timeout(500)
+  print('leave locked before socket:', await pg.evaluate("S.phase==='post' && !S.post.knight.gemsDone"))
+  gt = await pg.evaluate("(()=>{const r=document.querySelector('#gsBag .gxt').getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]})()")
+  cd = await pg.evaluate("(()=>{const c=S.heroes.knight.deck.find(x=>x.key==='axecleave'); const r=document.querySelector(`#gsDeck .gs-wrap[data-cid=\"${c.id}\"] .card`).getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]})()")
+  await pg.mouse.move(*gt); await pg.mouse.down(); await pg.mouse.move(gt[0]+30,gt[1]-20,steps=4); await pg.mouse.move(*cd,steps=14); await pg.wait_for_timeout(300); await pg.screenshot(path=OUT+'gem_drag.png'); await pg.mouse.up(); await pg.wait_for_timeout(700)
+  await pg.screenshot(path=OUT+'gem_confirm.png')
+  await pg.evaluate("document.getElementById('cfYes').click()"); await pg.wait_for_timeout(2500)
+  print('diag2', await pg.evaluate("({g:S.heroes.knight.deck.filter(c=>c.gems.length).map(c=>c.key), cf:document.getElementById('confirm').className, cfd:getComputedStyle(document.getElementById('confirm')).display, step:TUTG.step, busy:busy(), gs:document.getElementById('gemScreen').className, tgt:!!document.querySelector('#gsBag .gxt')})"))
+  s = await until(pg,18,20); await pg.screenshot(path=OUT+'gem_socketed.png'); print('slots:', s['txt'])
+  s = await until(pg,19,20); await pg.screenshot(path=OUT+'gem_fuse.png'); print('fuse:', s['txt'])
+  s = await until(pg,20,20); await pg.screenshot(path=OUT+'gem_leave.png'); print('leave:', s['txt'])
+  await pg.click('#gsContinue'); await pg.wait_for_timeout(2500)
+  s = await until(pg,21,40); await pg.wait_for_timeout(600); await pg.screenshot(path=OUT+'fight2_start.png'); print('go2:', s['txt'], '| hand:', s['hand'], 'enemies:', await pg.evaluate("S.enemies.map(e=>e.name+' '+e.hp+' '+(e.intent&&e.intent.dmg))"))
+  await pg.evaluate("(document.querySelector('.tutBub button')||{click(){}}).click()"); await pg.wait_for_timeout(800)
+  await pg.screenshot(path=OUT+'fight2_free.png')
+  print('free state:', await pg.evaluate("({step:TUTG.step, bub:!!document.querySelector('.tutBub'), ring:[...document.querySelectorAll('.tutRing')].filter(r=>r.style.display!=='none').length, lock:document.querySelectorAll('#hand .card.tutLock').length, endlock:document.getElementById('endTurn').classList.contains('tutLock'), skip:!!document.querySelector('.tutSkip')})"))
+  # ---- Kampf 2 spielen ----
+  rounds = 0; minhp = 999
+  for it in range(80):
+    st2 = await pg.evaluate("({on:TUTG.on, ph:S.phase, rd:S.round, hp:S.heroes.knight&&S.heroes.knight.hp, en:S.enemies.filter(e=>!e.dead).length})")
+    if not st2['on']: break
+    minhp = min(minhp, st2['hp'] or 999); rounds = max(rounds, st2['rd'])
+    if st2['ph']!='hero' or await pg.evaluate("busy()"): await pg.wait_for_timeout(500); continue
+    if await pg.evaluate("S.heroes.knight.hand.length===0") and st2['rd']>0:
+      empt = locals().get('empt',0)+1
+      if empt < 5: await pg.wait_for_timeout(500); continue
+    empt = 0
+    hand = await pg.evaluate("S.heroes.knight.hand.map(c=>({k:c.key,id:c.id,cost:CARDS[c.key].cost,t:CARDS[c.key].type,g:c.gems.length,d:CARDS[c.key].dmg||0}))")
+    en = await pg.evaluate("S.heroes.knight.energy")
+    if BOT=='good':
+      hand.sort(key=lambda c: (0 if c['t']=='attack' else 1, -(c['d']+10*c['g'])))
+      if st2['en']>0 and rounds>=1:
+        pass
+    print('  r%s en=%s hp=%s hand=%s foes=%s' % (st2['rd'], en, st2['hp'], [h['k'] for h in hand], await pg.evaluate("S.enemies.map(e=>e.name+':'+e.hp+(e.dead?'x':''))")))
+    played = False
+    for c in hand:
+      if c['cost'] > en or c['k'] in ('recklessswing',) and BOT=='good' and False: continue
+      if BOT=='good' and c['t']!='attack' and c['k'] not in ('braceyourself',): continue
+      if BOT=='good' and c['k']=='braceyourself' and any(h['t']=='attack' and h['cost']<=en for h in hand if h is not c): continue
+      el_ok = await pg.evaluate("(id)=>!!(([...document.querySelectorAll('#hand .card')].find(e=>e._card&&e._card.id===id)))", c['id'])
+      if not el_ok: continue
+      cpos = await pg.evaluate("(id)=>{const el=[...document.querySelectorAll('#hand .card')].find(e=>e._card&&e._card.id===id); const r=el.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]}", c['id'])
+      if c['t']=='attack':
+        tp = await pg.evaluate("(()=>{const e=S.enemies.find(x=>!x.dead); const r=e.el.getBoundingClientRect(); return [r.left+r.width/2,r.top+r.height/2]})()")
+      else:
+        tp = await pg.evaluate("(()=>{const r=document.getElementById('arena').getBoundingClientRect(); return [r.left+r.width/2,r.top+100]})()")
+      await pg.mouse.move(*cpos); await pg.mouse.down(); await pg.mouse.move(cpos[0],cpos[1]-60,steps=4); await pg.mouse.move(*tp,steps=10); await pg.mouse.up(); await pg.wait_for_timeout(900)
+      played = True; break
+    if not played:
+      await pg.click('#endTurn', force=True); await pg.wait_for_timeout(2500)
+  print('KAMPF2 bot=%s: Runden %d, min HP %d' % (BOT, rounds, minhp))
+  await pg.wait_for_timeout(1500); await pg.screenshot(path=OUT+'complete.png')
+  print('end:', await pg.evaluate("({on:TUTG.on, tips:localStorage.getItem('dc-tips'), save:localStorage.getItem('abyssRunSave'), logSame:localStorage.getItem('abyssLog')===window.__log0, achSame:localStorage.getItem('abyssAch')===window.__ach0, dlg:!!document.getElementById('tutDlgBg')})"))
   print('errs', pg.errs[:5])
   await b.close(); await p.stop()
 asyncio.run(main())

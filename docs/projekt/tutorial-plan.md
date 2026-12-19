@@ -1,4 +1,4 @@
-# Tutorial – Plan (Stand 19.12.2026: Ebene 1, 2 und 3 gebaut, alles hinter dem Schalter `TUT_ENABLED`/`window.TUT_FORCE`) – Kopie aus dem claude.ai-Projekt, 19.12.
+# Tutorial – Plan (Stand 19.12.2026: Ebene 1 (mit Belohnung, Gem und Kampf 2), 2 und 3 gebaut, alles hinter dem Schalter `TUT_ENABLED`/`window.TUT_FORCE`) – Kopie aus dem claude.ai-Projekt, 19.12.
 
 Drei Ebenen: **1** geführter erster Kampf (~3 Min), **2** Tipps beim ersten Auftreten, **3** Subklassen-Intro beim ersten Spiel einer Subklasse.
 Alle Mechanik-Angaben sind im Build vom 13.12. nachgeschlagen (`SPECS`, `GLOSS_STATUS`, Kartendaten, Gegnerdaten, `ROOM_TYPES`, `RARITY`). Was noch geprüft werden muss, ist mit **(prüfen)** markiert.
@@ -78,6 +78,26 @@ Fortschrittsanzeige im Schild der Blase: „Tutorial 3/12“ (nur zählende Schr
 - **Neuladen mitten im Tutorial:** kein Speicherstand, Spiel startet im Hauptmenü, `tutDone` bleibt false.
 
 **Überspringen:** Comic-Knopf „Skip tutorial“ (indigo) oben rechts unter der HUD-Leiste, immer sichtbar. Rückfrage „Skip the tutorial? You can replay it anytime from How to play.“ → „Skip“ / „Keep playing“. Überspringen setzt `tutDone`.
+
+### 2.3b Erweiterung 19.12.: Belohnung, Gem und zweiter Kampf (gebaut in `tutorial.js`)
+
+Nach dem Sieg in Kampf 1 läuft der echte Belohnungsablauf (`victory` → `showReward` → `showGemScreen`) mit festen Inhalten. Alle Schutzmaßnahmen (kein Run-Speicher, keine Achievements, kein `abyssLog`) bleiben aktiv. Schilder „Tutorial x/21“.
+
+| # | Schritt | Blase (EN) | Weiter |
+|---|---|---|---|
+| 15 | Sieg | „Victory! That's every fight in a nutshell: read the moves, spend Energy, block what hurts. Now for your rewards.“ Knopf „Next“ | Knopf, startet die echte `victory`-Logik |
+| 16 | Belohnung | „Pick a card for your deck. The label under each card shows its rarity: rarer cards are stronger. Skip and Reroll are locked this time.“ Ring um das Angebot | Karte gewählt |
+| 17 | Gem | „You found a gem! Drag it onto a glowing card to socket it. The gem on an Attack adds damage.“ Ring um den neuen Gem, Pfeil zu Axe Cleave | Gem gesockelt (Rückfrage des Spiels läuft normal) |
+| 18 | Sockel | „Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.“ | Next |
+| 19 | Verschmelzen | „Found 3 gems of the same rarity? Fuse them in this tab into 1 gem of the next rarity.“ Ring um den Tab | Next |
+| 20 | Leave | „All set. Press Leave to head into the next fight.“ | Kampf 2 beginnt (Leave ist bis zum Sockeln gesperrt) |
+| 21 | Kampf 2 | „Your turn now. No more hints. Good luck!“ Knopf „Let's go“ | danach keine Sperren, Ringe oder Pfeile mehr |
+
+Feste Inhalte: Kartenangebot Wild Charge (common), Bone Crusher (uncommon), Carnage (rare), keine Foils, Skip, Reroll, Fuse und Remove gesperrt (Ring/Schloss, `deny()`); Gem = Damage Stufe 2 („Value“, +2 Damage, doppelt auf Einzeltreffern, Axe Cleave 9 → 13). Die Ebene-2-Tipps `reward`, `rarity`, `gem_first`, `socket`, `fuse` gelten danach als gesehen (`markSeen`). Der Skip-Knopf rutscht auf dem Gem-Bildschirm nach unten links (sonst über „Leave“).
+
+**Kampf 2** (Biom forest, kein Affix, keine Wegwahl): Oakshield Sapling vorn 30 HP (Zug 1 Branch Bash 12, danach Swipe 8), Reed Archer hinten 20 HP (Aimed Shot 12, Zug 2 Steady Aim, ab Zug 3 Aimed Shot 14). Front-Angriffe treffen zuerst den Sapling, der Archer ist erst nach dessen Tod erreichbar. Erste Hand: gewählte Karte, gesockelte Karte, dann Brace Yourself, Axe Cleave, Deep Wound; der Rest des Decks in fester Reihenfolge. Sicherheitsnetz: bei der Absichtswahl wird der Held auf mindestens 27 HP gesetzt (größter Schaden einer Runde 26), er kann nicht sterben. Abschluss nach dem Sieg: Panel „Tutorial complete“ (2.4).
+Rechnung (Carnage gewählt, Axe Cleave gesockelt): Runde 1: Carnage 24 + Axe Cleave 13 = 37 ≥ 30, der Sapling fällt, bevor er schlägt; Rest-Energie Axe Cleave 9 auf den Archer. Runde 2: Archer hat 11, ein Axe Cleave tötet ihn. Gutes Spiel: 2 Runden, Verlust nur ein Archer-Schuss (12). Bot „erste spielbare Karte“: siehe Testbericht, gewinnt in wenigen Runden, Held bleibt über dem Netz.
+Test: `tests/tutorial_l1.py` (Umgebung `BOT=good|dumb`, `OUT=/tmp/tut2/`).
 
 ### 2.4 Abschluss
 

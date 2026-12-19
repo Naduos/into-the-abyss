@@ -147,7 +147,7 @@ function placeAt(c, anc, strict){
   cands.push({x:(W - bw) / 2, y:70}, {x:40, y:90}, {x:W - bw - 40, y:90});
   let best = null;
   for(const q of cands){
-    const x = Math.max(8, Math.min(W - bw - 8, q.x)), y = Math.max(8, Math.min(H - bh - 8, q.y)), r = {x, y, w:bw, h:bh};
+    const x = Math.max(8, Math.min(W - bw - 8, q.x)), y = Math.max(60, Math.min(H - bh - 8, q.y)), r = {x, y, w:bw, h:bh};
     let sc = Math.abs(x - q.x) + Math.abs(y - q.y) + ovl(r, avoid) * 40;
     for(const o of soft) if(!(o.x <= anc.x + 1 && o.y <= anc.y + 1 && o.x + o.w >= anc.x + anc.w - 1 && o.y + o.h >= anc.y + anc.h - 1)) sc += ovl(r, o) * (c.kind === 'intro' ? 3 : 5);
     sc += Math.hypot(x + bw / 2 - (anc.x + anc.w / 2), y + bh / 2 - (anc.y + anc.h / 2)) * .05;

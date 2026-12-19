@@ -70,7 +70,7 @@ async def intros(P):
     g = await pg.evaluate(GEOM)
     if g:
       ck(not g['over'], '  %s: Text passt (kein Ueberlauf), Hoehe %d' % (sid, g['r']['h']))
-      ck(g['r']['y'] >= 0 and g['r']['y'] + g['r']['h'] <= g['H'] and g['r']['x'] >= 0 and g['r']['x'] + g['r']['w'] <= 1280, '  %s: Blase im Bild' % sid)
+      ck(g['r']['y'] >= 59 and g['r']['y'] + g['r']['h'] <= g['H'] and g['r']['x'] >= 0 and g['r']['x'] + g['r']['w'] <= 1280, '  %s: Blase im Bild' % sid)
       ck(g['heroOv'] == 0, '  %s: Blase verdeckt den Helden nicht' % sid)
       ck(' \u00b7 ' not in g['txt'], '  %s: keine Mittelpunkte' % sid)
       if sid in shots: await shot(pg, OUT + 'intro_%s.png' % sid)

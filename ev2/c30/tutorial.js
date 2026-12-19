@@ -40,6 +40,11 @@ function calm(){ const ok = G.on && S.phase === 'hero' && !busy() && !bannerUp()
 const hl = html => { try { return hsPassiveColor(html); } catch(e){ return html; } };
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 const stageEl = () => document.getElementById('stage');
+const gemScreenOn = () => { const g = document.getElementById('gemScreen'); return !!(g && g.classList.contains('show')); };
+const gemmed = () => !!hero() && hero().deck.some(c => c.gems && c.gems.length);
+const gemTarget = () => { const h = hero(); if(!h) return null; const c = h.deck.find(x => x.key === 'axecleave' && (!x.gems || !x.gems.length)) || h.deck.find(x => x.gems && x.gems.length); const w = c && document.querySelector(`#gsDeck .gs-wrap[data-cid="${c.id}"]`); return w ? (w.querySelector('.card') || w) : null; };
+const gemmedEl = () => { const h = hero(), c = h && h.deck.find(x => x.gems && x.gems.length), w = c && document.querySelector(`#gsDeck .gs-wrap[data-cid="${c.id}"]`); return w ? (w.querySelector('.card') || w) : null; };
+const markSeen = ids => { const o = tipsLoad(); ids.forEach(i => { if(!o.seen.includes(i)) o.seen.push(i); }); tipsSave(o); };
 
 /* ---------- Schritte ---------- */
 const A = () => arch();
@@ -68,9 +73,21 @@ const STEPS = [
   {id:'finish', allow:'*', allowEnd:true, nodim:true, anchor:() => A() && A().el,
     holes:() => G.idle20 && cardEl('recklessswing') ? [cardEl('recklessswing')] : [],
     text:() => S.round >= 3 ? 'Almost! The Archer is still standing. Finish it this turn.' : 'Finish it! Drag cards toward the Archer and look for the skull.', done:() => !!A() && A().dead},
-  {id:'victory', text:"Victory! That's every fight in a nutshell: read the moves, spend Energy, block what hurts.", btn:'Finish', block:true, center:true, when:() => G.won && !busy()}
+  {id:'victory', text:"Victory! That's every fight in a nutshell: read the moves, spend Energy, block what hurts. Now for your rewards.", btn:'Next', block:true, center:true, when:() => G.won && !busy(), onDone:() => { G.rewardOn = true; Promise.resolve(G.realVictory()).then(() => setTimeout(() => { try { if(G.on && S.phase === 'post' && !document.querySelector('#overlay.show #reward .card') && !gemScreenOn()) postFlow(); } catch(e){ console.error(e); } }, 700)); }},
+  {id:'rew', mark:['reward', 'rarity'], text:'Pick a card for your deck. The label under each card shows its rarity: rarer cards are stronger. Skip and Reroll are locked this time.', holes:() => [document.getElementById('reward')],
+    when:() => S.phase === 'post' && !!document.querySelector('#overlay.show #reward .card') && !busy(), done:() => !!(S.post && S.post.knight && S.post.knight.picked)},
+  {id:'gem', mark:['gem_first', 'socket'], text:'You found a gem! Drag it onto a glowing card to socket it. The gem on an Attack adds damage.',
+    holes:() => [document.querySelector('#gsBag .gxt'), gemTarget()].filter(Boolean), arrow:() => [document.querySelector('#gsBag .gxt'), gemTarget()],
+    when:() => gemScreenOn() && !busy() && !!document.querySelector('#gsBag .gxt') && !!gemTarget(), done:() => { if(gemmed()){ if(!G.gemAt) G.gemAt = now(); return true; } return false; }},
+  {id:'slots', text:'Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.', btn:'Next', block:true, holes:() => [gemmedEl()].filter(Boolean),
+    when:() => gemScreenOn() && !busy() && gemmed() && G.gemAt && now() - G.gemAt > 1300},
+  {id:'fuse', mark:['fuse'], text:'Found 3 gems of the same rarity? Fuse them in this tab into 1 gem of the next rarity.', btn:'Next', block:true, holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
+    when:() => gemScreenOn() && !busy()},
+  {id:'leave', text:'All set. Press Leave to head into the next fight.', holes:() => [document.getElementById('gsContinue')].filter(Boolean), when:() => gemScreenOn() && !busy(), done:() => G.fight === 2 && S.phase === 'hero'},
+  {id:'go2', text:'Your turn now. No more hints. Good luck!', btn:"Let's go", block:true, center:true, when:() => G.fight === 2 && calm() && hero() && hero().hand.length >= 5, onDone:() => { G.free = true; }},
+  {id:'free', free:true, allow:'*', allowEnd:true}
 ];
-const COUNTED = STEPS.filter(s => !s.silent);
+const COUNTED = STEPS.filter(s => !s.silent && !s.free);
 
 /* ---------- Ebene (Blase, Abdunklung, Ringe, Pfeil) ---------- */
 const CSS = `
@@ -94,6 +111,7 @@ const CSS = `
 #tutLayer .tutBub .tutBtns button:disabled{opacity:.45}
 #tutLayer .tutBub i.tutTail{position:absolute;width:14px;height:14px;background:#2a2350;border:3px solid #0d0a1c;transform:rotate(45deg)}
 #tutLayer .tutSkip{position:absolute;top:48px;right:10px;width:auto!important;min-width:0!important;padding:5px 14px;font-size:14px;pointer-events:auto}
+#tutLayer .tutSkip.low{top:auto;bottom:10px;right:auto;left:10px}
 #tutLayer .tutDlgBg{position:absolute;inset:0;background:rgba(8,6,18,.7);display:grid;place-items:center;pointer-events:auto;z-index:5}
 #tutLayer .tutDlg{position:relative;width:380px;max-width:92%;box-sizing:border-box;background:#2a2350;color:#f4efff;border:3px solid #0d0a1c;border-radius:12px 5px 12px 5px;box-shadow:4px 4px 0 #0d0a1c;padding:26px 20px 16px;text-align:center;animation:tutPop .18s ease-out}
 #tutLayer .tutDlg h2{margin:0 0 8px;font:400 24px 'KLilita','Lilita One','Arial Black',sans-serif;color:#ffd860;letter-spacing:.4px}
@@ -103,7 +121,7 @@ const CSS = `
 #hand .card.tutLock{filter:grayscale(.85) brightness(.62);cursor:not-allowed}
 #hand .card.tutShake{animation:tutShake .45s}
 @keyframes tutShake{0%,100%{translate:0}20%{translate:-6px 0}40%{translate:6px 0}60%{translate:-4px 0}80%{translate:4px 0}}
-#endTurn.tutLock{filter:grayscale(.85) brightness(.7);cursor:not-allowed}
+#endTurn.tutLock,.rewardbtns button.tutLock,#gsContinue.tutLock{filter:grayscale(.85) brightness(.7);cursor:not-allowed}
 `;
 function ensureCss(){ if(document.getElementById('tutCss')) return; const s = document.createElement('style'); s.id = 'tutCss'; s.textContent = CSS; document.head.appendChild(s); }
 let L = null, dimPath = null, bubEl = null, ringEls = [], arrowEl = null, shownKey = '', blockEl = null, skipEl = null;
@@ -168,7 +186,7 @@ function placeBubble(anchor, holes, center){
   }
   let best = null;
   for(const c of cands){
-    const x = Math.max(8, Math.min(W - bw - 8, c.x)), y = Math.max(8, Math.min(H - bh - 8, c.y)), r = {x, y, w:bw, h:bh};
+    const x = Math.max(8, Math.min(W - bw - 8, c.x)), y = Math.max(60, Math.min(H - bh - 8, c.y)), r = {x, y, w:bw, h:bh};
     let sc = Math.abs(x - c.x) + Math.abs(y - c.y);
     for(const o of avoidH) sc += ovl(r, o) * 12; for(const o of soft) sc += ovl(r, o) * 2; for(const o of sk) sc += ovl(r, o) * 20;
     if(anchor) sc += Math.hypot(x + bw / 2 - (anchor.x + anchor.w / 2), y + bh / 2 - (anchor.y + anchor.h / 2)) * .05;
@@ -216,7 +234,7 @@ function deny(){
 /* ---------- Schrittmaschine ---------- */
 let raf = 0, cur = null, curKey = '';
 function plateOf(s){ const i = COUNTED.indexOf(s) + 1; return `Tutorial ${i}/${COUNTED.length}`; }
-function goNext(){ G.step++; G.pressed = false; G.hov = {}; cur = null; clearVisuals(); const s = STEPS[G.step]; if(s) s.t0 = 0; if(!s){ finishTut(true); } }
+function goNext(){ { const s0 = STEPS[G.step]; if(s0 && s0.onDone){ try { s0.onDone(); } catch(e){ console.error(e); } } } G.step++; G.pressed = false; G.hov = {}; cur = null; clearVisuals(); const s = STEPS[G.step]; if(s) s.t0 = 0; if(!s){ finishTut(true); } }
 function tick(){
   raf = 0; if(!G.on) return;
   raf = requestAnimationFrame(tick);
@@ -230,9 +248,14 @@ function loop(){
   const s = STEPS[G.step];
   cardEls().forEach(el => el.classList.toggle('tutLock', !(s && allowCard(el._card.key))));
   const et = document.getElementById('endTurn'); if(et) et.classList.toggle('tutLock', !(s && s.allowEnd));
+  if(skipEl) skipEl.classList.toggle('low', gemScreenOn());
+  document.querySelectorAll('.rewardbtns button').forEach(b => b.classList.add('tutLock'));
+  { const gc = document.getElementById('gsContinue'); if(gc) gc.classList.toggle('tutLock', !gemmed()); }
   if(!skipEl || !skipEl.isConnected){ skipEl = document.createElement('button'); skipEl.className = 'mbtn b-sec tutSkip'; skipEl.textContent = T.skip; skipEl.onclick = ev => { ev.stopPropagation(); askSkip(); }; L.appendChild(skipEl); }
   if(!blockEl || !blockEl.isConnected){ blockEl = document.createElement('div'); blockEl.className = 'tutBlock'; blockEl.style.display = 'none'; L.insertBefore(blockEl, L.firstChild.nextSibling); }
   if(!s) return;
+  if(s.free){ clearVisuals(); blockEl.style.display = 'none'; return; }
+  { const cf = document.getElementById('confirm'); if(cf && getComputedStyle(cf).display !== 'none'){ clearVisuals(); return; } }
   if(s.shownOnce && !s.silent && s.done && s.done()) return goNext();
   G.idle20 = now() - G.lastAct > 20000 && !!s.allow;
   if(!s.shownOnce && (!s.when ? !calm() : !s.when())){
@@ -240,7 +263,7 @@ function loop(){
     return;
   }
   if(s.silent){ blockEl.style.display = ''; if(s.done && s.done()) goNext(); return; }
-  if(!s.t0){ s.t0 = now(); s.shownOnce = true; curKey = ''; try { AUDIO.sfx('click'); } catch(e){} }
+  if(!s.t0){ s.t0 = now(); s.shownOnce = true; curKey = ''; try { AUDIO.sfx('click'); } catch(e){} if(s.mark) markSeen(s.mark); }
   /* Fertig? */
   if(s.done && s.done()){ return goNext(); }
   if(s.btn && !s.done && G.pressed){ return goNext(); }
@@ -274,6 +297,8 @@ function install(){
     if(G.on && a){
       G.lastAct = now();
       if(a.t === 'play'){ const h = S.heroes[a.h], c = h && h.hand.find(x => x.id === a.card); if(!c || !allowCard(c.key)){ deny(); return; } }
+      else if(a.t === 'pick' && !a.key){ deny(); return; }
+      else if(['reroll', 'fuse', 'remove', 'runefuse'].includes(a.t)){ deny(); return; }
       else if(a.t === 'end' || a.t === 'resume'){ const s = STEPS[G.step]; if(!(s && s.allowEnd)){ deny(); return; } if(a.t === 'end') G.ended = true; }
     }
     return _dp.apply(this, arguments);
@@ -290,6 +315,12 @@ function install(){
     if(!G.on) return _se.apply(this, arguments);
     const mk = (id, hp, moves) => { const e = makeEnemy(BT[id], 1); e.hp = e.maxHp = hp; e.tut = true; e.ai = en => moves(en.turn); return e; };
     const mvOf = (id, name) => { const m = BT[id].moves.find(x => x.name === name), it = {}; for(const [k, v] of Object.entries(m)) if(!['w', 'if', 'cd', 'minTier', 'up'].includes(k)) it[k] = v; return it; };
+    if(G.fight === 2){
+      /* Kampf 2 (frei spielbar): Oakshield Sapling 30 HP vorn, Reed Archer 20 HP hinten. Absichten fest, Schaden per Skript */
+      const O2 = mk('oakshield', 30, t => t === 1 ? mvOf('oakshield', 'Branch Bash') : mvOf('oakshield', 'Swipe')), R2 = mk('reedarcher', 20, t => t === 2 ? mvOf('reedarcher', 'Steady Aim') : mvOf('reedarcher', 'Aimed Shot'));
+      O2.tutDmg = t => t === 1 ? 12 : 8; R2.tutDmg = t => t >= 3 ? 14 : 12;
+      return {list:[O2, R2], special:null};
+    }
     const L1 = mk('dewlily', 9, () => mvOf('dewlily', 'Petal Slap')), A1 = mk('reedarcher', 24, t => t === 2 ? mvOf('reedarcher', 'Steady Aim') : mvOf('reedarcher', 'Aimed Shot'));
     L1.tutDmg = 6; A1.tutDmg = 12;
     return {list:[L1, A1], special:null};
@@ -298,11 +329,19 @@ function install(){
   rollIntent = function(e){
     if(!G.on || !e || !e.tut) return _ri.apply(this, arguments);
     S.groupMult = 1; const r = _ri.apply(this, arguments);
-    try { if(e.intent && e.intent.dmg) e.intent.dmg = e.tutDmg; if(e.intent && e.intent.block && e.intent.name === 'Steady Aim') e.intent.block = 4; updateUnit(e); } catch(x){}
+    try { if(G.fight === 2){ const h = hero(); if(h && h.hp < 27){ h.hp = 27; updateUnit(h); } } if(e.intent && e.intent.dmg) e.intent.dmg = typeof e.tutDmg === 'function' ? e.tutDmg(e.turn) : e.tutDmg; if(e.intent && e.intent.block && e.intent.name === 'Steady Aim') e.intent.block = 4; updateUnit(e); } catch(x){}
     return r;
   };
   const _oo = openingOrder;
   openingOrder = function(list){
+    if(G.on && G.fight === 2){
+      const pool = list.slice(), out = [], take = f => { const i = pool.findIndex(f); if(i >= 0) out.push(pool.splice(i, 1)[0]); };
+      if(G.pickKey) take(c => c.key === G.pickKey);
+      take(c => c.gems && c.gems.length);
+      for(const k of ['braceyourself', 'axecleave', 'deepwound', 'savageroar', 'axecleave', 'recklessswing', 'bloodfeast', 'bloodletting', 'braceyourself', 'axecleave']) { if(out.length >= 5) break; take(c => c.key === k); }
+      while(pool.length) out.push(pool.shift());
+      return out.reverse();
+    }
     if(!G.on || list.length !== ORDER.length) return _oo.apply(this, arguments);
     const pool = list.slice(), out = [];
     for(const k of ORDER){ const i = pool.findIndex(c => c.key === k); if(i < 0) return _oo.apply(this, arguments); out.push(pool.splice(i, 1)[0]); }
@@ -310,8 +349,25 @@ function install(){
   };
   const _cb = chooseBiome;
   chooseBiome = function(){ if(!G.on) return _cb.apply(this, arguments); S.biomesSeen = ['forest']; S.biome = 'forest'; S.biomeIdx = 0; S.affix = null; S.eliteBag = []; S.phase = 'idle'; try { updateBiomeLabel(); } catch(e){} };
-  const _vi = victory;
-  victory = async function(){ if(!G.on) return _vi.apply(this, arguments); S.phase = 'won'; S.active = null; G.won = true; };
+  const _vi = victory; G.realVictory = () => _vi.call(window);
+  victory = async function(){
+    if(!G.on) return _vi.apply(this, arguments);
+    S.phase = 'won'; S.active = null;
+    if(G.fight === 2){ setTimeout(() => { if(G.on) finishTut(true); }, 1300); return; }
+    G.won = true;
+  };
+  /* feste Belohnung: 3 Barbarian-Karten verschiedener Seltenheit, keine Foils, ein Damage-Gem (Stufe 2) */
+  const _rc = rewardChoices; rewardChoices = function(){ if(G.on) return ['wildcharge', 'bonecrusher', 'carnage']; return _rc.apply(this, arguments); };
+  const _rg0 = rollGem; rollGem = function(){ if(G.on) return {id:uid++, type:'damage', tier:2, fleeting:false}; return _rg0.apply(this, arguments); };
+  const _sr = showReward; showReward = function(h, p){ if(G.on && p && p.cards) p.foils = p.cards.map(() => false); return _sr.apply(this, arguments); };
+  const _em = enterMap;
+  enterMap = function(){
+    if(!G.on || !G.rewardOn) return _em.apply(this, arguments);
+    G.fight = 2; G.rewardOn = false; S.room = 2; try { updateBiomeLabel(); } catch(e){}
+    const o = (hero().deck.find(c => c.key === 'wildcharge' || c.key === 'bonecrusher' || c.key === 'carnage')); G.pickKey = o ? o.key : null;
+    startFight('normal').catch(e => console.error('tutorial fight 2', e));
+  };
+  document.addEventListener('click', ev => { if(!G.on) return; const sk = ev.target.closest && ev.target.closest('#reward ~ .rewardbtns button, .rewardbtns button'); if(sk && document.getElementById('reward') && !(S.post && S.post.knight && S.post.knight.picked)){ ev.stopImmediatePropagation(); ev.preventDefault(); deny(); return; } const b = ev.target.closest && ev.target.closest('#gsContinue'); if(b && !gemmed()){ ev.stopImmediatePropagation(); ev.preventDefault(); deny(); const t = document.querySelector('#gsBag .gxt'); if(t){ t.classList.remove('tutShake'); void t.offsetWidth; t.classList.add('tutShake'); } } }, true);
   const _df = defeat;
   defeat = async function(){ if(!G.on) return _df.apply(this, arguments); finishTut(false); };
   /* keine Nebenwirkungen auf Speicher, Achievements, Protokoll */
@@ -347,7 +403,7 @@ async function tutStart(){
   if(G.on) return;
   closeDlg();
   try { hideOverlay(); } catch(e){}
-  Object.assign(G, {on:true, step:0, pressed:false, won:false, ended:false, hov:{}, lastAct:now(), calmAt:0, started:Date.now()});
+  Object.assign(G, {on:true, step:0, pressed:false, won:false, ended:false, hov:{}, lastAct:now(), calmAt:0, started:Date.now(), fight:1, free:false, rewardOn:false, gemAt:0, pickKey:null});
   STEPS.forEach(s => { s.t0 = 0; s.hinted = false; s.shownOnce = false; });
   guards(true); install();
   G.seenBak = [...SEEN]; G.endAsk = OPT.endAsk; OPT.endAsk = 0;
@@ -367,6 +423,7 @@ function finishTut(done){
   document.querySelectorAll('#hand .card.tutLock,#endTurn.tutLock').forEach(el => el.classList.remove('tutLock'));
   if(L){ L.remove(); L = null; ringEls = []; arrowEl = null; bubEl = null; blockEl = null; skipEl = null; }
   shownKey = '';
+  try { document.getElementById('gemScreen').classList.remove('show'); hideOverlay(); } catch(e){}
   const o = tipsLoad(); o.tutAsked = true; o.tutDone = true; tipsSave(o);
   try { resetRunState(); $('#playerSide').innerHTML = ''; S.runActive = false; S.mode = 'solo'; } catch(e){ console.error(e); }
   try { showTitle(); } catch(e){ console.error(e); }
