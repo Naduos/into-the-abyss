@@ -36,7 +36,7 @@ const cardEls = () => [...document.querySelectorAll('#hand .card')].filter(el =>
 const cardEl = k => cardEls().find(el => el._card.key === k) || null;
 const bannerUp = () => { const b = document.getElementById('banner'); return !!(b && b.classList.contains('show') && parseFloat(getComputedStyle(b).opacity) > .05); };
 const now = () => performance.now();
-function calm(){ const ok = G.on && S.phase === 'hero' && !busy() && !bannerUp() && !(window.DRAG && DRAG.active); if(!ok){ G.calmAt = 0; return false; } if(!G.calmAt) G.calmAt = now(); return now() - G.calmAt > 380; }
+function calm(){ const ok = G.on && S.phase === 'hero' && !busy() && !bannerUp() && !((typeof DRAG !== 'undefined' && DRAG.active)); if(!ok){ G.calmAt = 0; return false; } if(!G.calmAt) G.calmAt = now(); return now() - G.calmAt > 380; }
 const hl = html => { try { return hsPassiveColor(html); } catch(e){ return html; } };
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 const stageEl = () => document.getElementById('stage');
@@ -51,7 +51,7 @@ const STEPS = [
     holes:() => [hero().el.querySelector('.energy'), (cardEl('axecleave') || {querySelector:() => null}).querySelector('.cost')].filter(Boolean)},
   {id:'axe', allow:['axecleave'], holes:() => [cardEl('axecleave'), lily() && lily().el, ...(lily() && lily().el.querySelector('.dmgprev') ? [lily().el.querySelector('.dmgprev')] : [])].filter(Boolean),
     arrow:() => [cardEl('axecleave'), lily() && lily().el],
-    text:() => window.DRAG && DRAG.active ? 'See the skull? This hit defeats the Lily. Let go!' : "Drag Axe Cleave up into the fight. It's a Front Attack, so it hits the enemy in front.",
+    text:() => (typeof DRAG !== 'undefined' && DRAG.active) ? 'See the skull? This hit defeats the Lily. Let go!' : "Drag Axe Cleave up into the fight. It's a Front Attack, so it hits the enemy in front.",
     done:() => !!lily() && lily().dead},
   {id:'defeated', text:'Defeated! A defeated enemy never makes its move.', btn:'Next', delayBtn:1000, holes:() => lily() ? [lily().el] : [], when:() => calm() && lily() && lily().dead, block:true},
   {id:'intent', text:() => `Enemies show their next move above their heads. The Archer will shoot you for ${archDmg()}. Hover the icon for details.`, holes:() => [A().el.querySelector('.intent')],
@@ -234,7 +234,7 @@ function loop(){
   if(!s) return;
   if(s.shownOnce && !s.silent && s.done && s.done()) return goNext();
   G.idle20 = now() - G.lastAct > 20000 && !!s.allow;
-  if(!s.when ? !calm() : !s.when()){
+  if(!s.shownOnce && (!s.when ? !calm() : !s.when())){
     if(!s.shownOnce){ clearVisuals(); blockEl.style.display = (s.block || G.step > 0) && !s.allow ? '' : 'none'; if(s.silent) blockEl.style.display = ''; }
     return;
   }
@@ -246,7 +246,7 @@ function loop(){
   if(s.btn && s.done && G.pressed){ return goNext(); }
   /* Darstellung */
   const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = holesEl.map(rectOf);
-  const arrow = s.arrow && !(window.DRAG && DRAG.active) ? s.arrow() : null;
+  const arrow = s.arrow && !((typeof DRAG !== 'undefined' && DRAG.active)) ? s.arrow() : null;
   const txt = typeof s.text === 'function' ? s.text() : s.text;
   const showBtn = s.btn && (!s.fallbackBtn || !s.done || now() - s.t0 > s.fallbackBtn);
   const btnOn = showBtn && (!s.delayBtn || now() - s.t0 > s.delayBtn);
@@ -323,7 +323,7 @@ function install(){
   /* Menü: Quit run wird Leave tutorial */
   const _om = openMenu;
   openMenu = function(){ const r = _om.apply(this, arguments); if(G.on){ try { menuTut(); } catch(e){} } return r; };
-  document.addEventListener('pointerover', ev => { if(!G.on) return; const a = arch(); if(!a || !a.el || !a.el.contains(ev.target)) return; if(ev.target.closest('.intent')) G.hov.intent = true; if(ev.target.closest('.status')) G.hov.status = true; }, true);
+  document.addEventListener('pointerover', ev => { if(!G.on) return; const cs = STEPS[G.step]; if(!cs || !cs.shownOnce || now() - cs.t0 < 400) return; const a = arch(); if(!a || !a.el || !a.el.contains(ev.target)) return; if(ev.target.closest('.intent')) G.hov.intent = true; if(ev.target.closest('.status')) G.hov.status = true; }, true);
   document.addEventListener('pointerdown', () => { if(G.on) G.lastAct = now(); }, true);
   document.addEventListener('keydown', ev => { if(G.on) G.lastAct = now(); }, true);
 }

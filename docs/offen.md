@@ -20,3 +20,8 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 - Projekt-Doks liegen jetzt auch im Repo: `docs/projekt/` (gegnerliste, events-uebersicht, buffs-mehrfach, nightmare-affixe, tutorial-plan). Änderungsverlauf: `arbeitsregeln-und-stand.md` im Repo-Wurzelordner. Bei Regel 10/15 diese Dateien pflegen.
 - Nachtschicht-Berichte und Bilder: `docs/nachtschicht/`.
 - Einrichtung unter Windows: `SETUP_WINDOWS.md`.
+
+## Tutorial (pausiert 19.12.)
+- Fertig: Ebene 1 in `ev2/c30/tutorial.js` (letztes Modul in c30.py), `TUT_ENABLED = false`, Test mit `window.TUT_FORCE = true`, Testskript /tmp/night/8/t4.py (ggf. nach tests/ kopieren).
+- Fehlt: Ebene 2 (Tipps, Option Tips/Reset tips), Ebene 3 (Subklassen-Intros, Dreamweaver-Text mit 19.12.-Korrektur), Tempo 1.5x/2x und 1920x1080 testen, Freigabe + Plan-Fragen 1-5.
+- Weiter: Plan docs/projekt/tutorial-plan.md; Bericht /tmp/night/8_bericht.md.
