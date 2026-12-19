@@ -1,0 +1,21 @@
+/* ==== Into the Abyss: Bildschirm-Uebergaenge (Entwurf 3, kaum merklich) ====
+   Eine schlichte dunkle Ebene #scrTrans ueber allem (unter Tooltips). Keine Farben, keine Raender, keine Formen.
+   Alter Bildschirm blendet sanft ab, neuer blendet sanft auf. Overlays: nur Opacity + winzige Skalierung. */
+#scrTrans{position:fixed;inset:0;z-index:9999;pointer-events:none;display:none;contain:strict}
+#scrTrans.on{display:block}
+#scrTrans.lock{pointer-events:auto}
+#scrTrans .st-veil{position:absolute;inset:0;pointer-events:none;opacity:0;background:#05030a;will-change:opacity}
+
+/* --- Overlays --- */
+.st-pop-bg{animation:stBgIn .15s ease-out both}
+.st-pop-in{animation:stPopIn .15s cubic-bezier(.25,.8,.35,1) both}
+.st-pop-bgout{animation:stBgOut .15s ease-in both;pointer-events:none}
+@keyframes stBgIn{from{opacity:0}to{opacity:1}}
+@keyframes stBgOut{from{opacity:1}to{opacity:0}}
+@keyframes stPopIn{from{opacity:0;transform:scale(.985)}to{opacity:1;transform:none}}
+
+/* Etikett nur fuer die Vorschau-Videos */
+#stLabel{position:fixed;left:14px;bottom:12px;z-index:10050;pointer-events:none;font:700 15px/1 Inter,system-ui,sans-serif;
+  color:#f4ecff;background:rgba(10,6,18,.78);border:1px solid rgba(180,150,255,.45);padding:7px 11px;border-radius:8px;letter-spacing:.3px;
+  box-shadow:0 2px 10px rgba(0,0,0,.5)}
+#stLabel small{display:block;font:500 11px/1.25 Inter,system-ui,sans-serif;color:#b9aed0;margin-top:3px}

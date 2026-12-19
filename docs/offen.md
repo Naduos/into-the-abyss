@@ -6,7 +6,7 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 - **Gegner-Grafiken (Punkt 6):** eingebaut und mit 0.9.11 veröffentlicht (19.12.). Offen: Geister (Moaning Wraith, Banshee, Phantom Shade) bewusst behalten? ~28 alte unerreichbare Gegner-SVGs löschen?
 - **Balance (Punkt 7):** Bericht `docs/nachtschicht/7_bericht.md`, Grafik `7_siegquote.png`. 8 Wertvorschläge als Hypothesen, nichts geändert. Auffällig: Melody solo 0 Schaden (Designpunkt), Tidecaller/Executioner/Diss Rapper/Deathbringer/Pop Idol schwach, Thornwarden/Drunk Master stark; Boss 1 tötet 55 % der Bot-Läufe. Größerer Lauf (866 Läufe) liegt auf dem PC des Nutzers: `C:\Users\PS\Documents\into-the-abyss-sim` (start.bat, Ergebnisse in `out\`, Fortschritt `status.json`).
 - **Tutorial (Punkt 8):** gebaut, aber `TUT_ENABLED = false` bis zur Freigabe. Plan: `docs/projekt/tutorial-plan.md` (bzw. `tools/tutorial_plan.md`), offene Fragen 1–5 dort am Ende.
-- **Übergänge (Version 3, nur sanfte Blende):** Entwurf `/tmp/trans3/` (nicht im Repo, bei Bedarf neu bauen), Nutzer hat noch nicht freigegeben.
+- **Übergänge (Version 3, nur sanfte Blende):** Entwurf in `docs/entwuerfe/uebergaenge_v3/` (transitions.js/.css, Bilder), Nutzer hat noch nicht freigegeben.
 - **Karten-Fragen aus dem Kartenaudit (Punkt 4, `docs/nachtschicht/4_bericht.md`):** sf_soulaegis (Radius) und cw_guardiannetwork (Protection) – Gem sperren oder Textzeile? Drunkmaster-Gifts „Deal 2 damage 3 times“ verteilen auf mehrere Gegner ohne Text. Alte Gifts (giftsong, giftfury …) haben Upgrade = normal (nicht upgradebar?). db2_endless Foil 150 % gewollt?
 - **Release:** 0.9.1 (Build 68) am 19.12. veröffentlicht. Release immer aus `/home/claude/abyss` starten (siehe SETUP_WINDOWS.md), mit `NODE_PATH=/home/claude/dev/tools/node_modules`.
 
@@ -19,7 +19,8 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 ## Hinweise für die Arbeit in Claude Code (PC)
 - Projekt-Doks liegen jetzt auch im Repo: `docs/projekt/` (gegnerliste, events-uebersicht, buffs-mehrfach, nightmare-affixe, tutorial-plan). Änderungsverlauf: `arbeitsregeln-und-stand.md` im Repo-Wurzelordner. Bei Regel 10/15 diese Dateien pflegen.
 - Nachtschicht-Berichte und Bilder: `docs/nachtschicht/`.
-- Einrichtung unter Windows: `SETUP_WINDOWS.md`.
+- Einrichtung unter Windows: `SETUP_WINDOWS.md`, erste Nachricht an Claude Code: `docs/start-claude-code.md`.
+- Karten als Bild: `tools/render_card.py`.
 
 ## Tutorial (pausiert 19.12.)
 - Fertig: Ebene 1 in `ev2/c30/tutorial.js` (letztes Modul in c30.py), `TUT_ENABLED = false`, Test mit `window.TUT_FORCE = true`, Testskript /tmp/night/8/t4.py (ggf. nach tests/ kopieren).
