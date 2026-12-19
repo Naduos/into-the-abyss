@@ -100,7 +100,7 @@ PUNCH = r"""async () => {
  real.upgraded = false; real.foil = false; real.gems = [];
  return res; }"""
 async def party(p, pty):
-    b, pg, errs = await r40.boot(p, party=pty, seed=7)
+    b, pg, errs = await r40.boot(p, party=pty, seed=7, specs={'brawler': 'knockout'} if 'brawler' in pty else None)
     await pg.evaluate("OPT.speed=60")
     return b, pg, errs
 async def main():
