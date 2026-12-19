@@ -191,6 +191,7 @@ _js += '\n' + open(_D + 'art_fix1218.js').read()
 _js += '\n' + open(_D + 'art_fix1219.js').read()   # 19.12.: Kartenbilder Paket 2
 _js += '\n' + open(_D + 'perf1218.js').read()   # 18.12.: weniger Ruckeln beim Kartenziehen   # 18.12.: neue Kartenbilder   # 18.12.: Incoming-Box mit Hex, Poison ohne Block, DoT-Totenkopf   # 18.12.: durch Edelsteine erhoehte Zahlen gruen   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 _js += '\n' + open(_D + 'txtstyle.js').read()   # 18.12.: einheitliche Wortwahl/Hervorhebung im Kartentext (ALL/all, per, +N, Keywords), aeusserster cardDesc-Wrapper
+_js += '\n' + open(_D + 'incfix19.js').read()   # 19.12.: Bloodroot vor Sprout-Angriffen in der Helden-Schadensvorschau
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
