@@ -14,7 +14,7 @@ const G = window.TUTG = {on:false, step:-1, pressed:false, won:false, ended:fals
 function tipsLoad(){ try { const o = JSON.parse(LS.getItem(TIPS_KEY)); if(o && typeof o === 'object') return Object.assign({v:1, seen:[], intro:[], tutAsked:false, tutDone:false}, o); } catch(e){} return {v:1, seen:[], intro:[], tutAsked:false, tutDone:false}; }
 function tipsSave(o){ try { _lsSet.call(LS, TIPS_KEY, JSON.stringify(o)); } catch(e){} }
 function tipsSet(k, v){ const o = tipsLoad(); o[k] = v; tipsSave(o); }
-window.tipsLoad = tipsLoad; window.tipsSet = tipsSet;
+window.tipsLoad = tipsLoad; window.tipsSet = tipsSet; window.tutAvail = avail;
 
 /* ---------- Texte (EN, als Daten) ---------- */
 const T = {
@@ -115,6 +115,7 @@ function layer(){
   dimPath = L.querySelector('path'); stageEl().appendChild(L); return L;
 }
 function rectOf(el){ const sc = stageScale(), st = stageEl().getBoundingClientRect(), r = el.getBoundingClientRect(); return {x:(r.left - st.left) / sc, y:(r.top - st.top) / sc, w:r.width / sc, h:r.height / sc}; }
+window.tutRectOf = rectOf;
 const ovl = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 function setDim(rects, full){
   const svg = L.querySelector('svg.tutDim'), H = stageH(); svg.setAttribute('viewBox', `0 0 1280 ${H}`);

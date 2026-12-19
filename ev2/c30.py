@@ -194,6 +194,7 @@ _js += '\n' + open(_D + 'txtstyle.js').read()   # 18.12.: einheitliche Wortwahl/
 _js += '\n' + open(_D + 'multihero.js').read()   # 19.12.: Mehrere Helden: Plaketten, Shift+1-4, Auto-Wechsel, End-Turn-Rueckfrage
 _js += '\n' + open(_D + 'incfix19.js').read()   # 19.12.: Bloodroot vor Sprout-Angriffen in der Helden-Schadensvorschau
 _js += '\n' + open(_D + 'tutorial.js').read()   # 19.12.: Tutorial Ebene 1 (aus, solange TUT_ENABLED false)
+_js += '\n' + open(_D + 'tips.js').read()   # 19.12.: Tutorial Ebene 2+3 (Tipps, Subklassen-Intro; aus, solange tutAvail() false)
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
