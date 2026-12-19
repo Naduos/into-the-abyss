@@ -230,6 +230,8 @@ function specName(spec){ for(const c in SPECS) for(const s of SPECS[c]) if(s.id 
 const echoAI = () => ({name:'Mirror'});
 try { BIOME_BOSSES.ommathra.partAI = Object.assign(BIOME_BOSSES.ommathra.partAI || {}, {echo:echoAI}); } catch(x){}
 const sv = (spec) => { try { const k = EKEY + spec; if(!SVG[k]) SVG[k] = OMMA.echoSvg(spec); } catch(x){ console.warn('echo svg', x); } };
+/* 19.12.: Echo-Bild auch anlegen, wenn das Echo nicht per spawnOne kommt (Raum-Snapshot, Gast-Abgleich c3SnapGuestApply) – sonst stand "undefined" statt der Figur */
+{ const _bu = buildUnit; buildUnit = function(u, isHero){ try { if(!isHero && u && typeof u.key === 'string' && u.key.startsWith(EKEY) && !SVG[u.key]) sv(u.key.slice(EKEY.length)); } catch(x){} return _bu.apply(this, arguments); }; }
 Object.assign(STATUS.omReflection || (STATUS.omReflection = {}), {locked:true, tip:(n, u) => { const h = u && u.echo && S.heroes[u.echo.hid], nm = h ? hName(h) : 'its hero'; return `Reflection of ${nm}: ${solo() ? '' : `immune to ${nm}'s damage. `}While it stands, Ommathra takes 75% less damage from ${nm}. Unremovable.`; }});
 try { if(LOCKED_BUFFS.add) LOCKED_BUFFS.add('omReflection'); } catch(x){}
 const echoOfHero = hid => echoes().find(e => e.echo.hid === hid);
@@ -407,18 +409,20 @@ async function measure(e){                       // Pass 1 (Faktor 1) -> f; Pass
   if(f === 1) return {f, r:r1};
   const r2 = await sandbox(e.id, {f}); return r2 ? {f, r:r2} : null; }
 /* Vorschau-Cache (ausserhalb von S: kein Einfluss auf stateHash/Speicher) */
-const PV = new Map();
+const PV = new Map(), PVT = new Map();
 function pvKey(e){ try { return [S.round, e.hp, e.block, JSON.stringify(e.status), JSON.stringify(e.intent && e.intent.cards.map(k => k.k + k.ci)), JSON.stringify(e.echo.px && {m2:e.echo.px.m2}),
-  heroList().map(h => [h.id, h.hp, h.block, h.dead ? 1 : 0, JSON.stringify(h.status)].join(':')).join('|'), (S.enemies || []).filter(x => !x.dead).length, JSON.stringify(S.omEB || null)].join('#'); } catch(x){ return Math.random() + ''; } }
+  heroList().map(h => [h.id, h.hp, h.block, h.dead ? 1 : 0, JSON.stringify(h.status)].join(':')).join('|'), (S.enemies || []).filter(x => !x.dead).length, JSON.stringify(S.omEB || null)].join('#'); } catch(x){ return 'err#' + S.round + '#' + e.id + '#' + e.hp; } }   /* kein Zufallswert: der loeste dieselbe Endlosschleife aus */
 let pvBusy = false, pvAgain = false;
 async function pvRefresh(){
   if(pvBusy){ pvAgain = true; return; }
   if(PREVIEW || MX || qRunning || !inCombat() || S.phase !== 'hero') return;   /* 19.12.: keine Echo-Vorschau in der Gegnerphase (Lag/Freeze) */
   pvBusy = true; let changed = false;
   try { const L = echoes().filter(e => e.intent && e.intent.omEcho && !e.intentDone), key = pvKeyAll();
-    if(L.length && !L.every(e => { const o = PV.get(e.id); return o && o.key === key; })){
+    /* 19.12.: PVT merkt sich den gemessenen Stand auch fuer Echos ohne Ergebnis (Mind Stun/Frozen werden in sandboxMany uebersprungen);
+       vorher blieb deren Eintrag leer -> Messen + updateUnit + queueIncoming -> pvRefresh ohne Ende (Freeze nach Sleep Paralysis auf ein Echo) */
+    if(L.length && !L.every(e => PVT.get(e.id) === key)){
       const m = await measureAll(L);
-      if(m){ for(const e of L) if(m.r[e.id]) PV.set(e.id, {key, f:m.fm[e.id] || 1, r:m.r[e.id]}); changed = true; } } }
+      if(m){ for(const e of L){ PVT.set(e.id, key); if(m.r[e.id]) PV.set(e.id, {key, f:m.fm[e.id] || 1, r:m.r[e.id]}); else PV.delete(e.id); } changed = true; } } }
   finally { pvBusy = false; }
   if(changed){ for(const e of echoes()) try { updateUnit(e); } catch(x){} try { updateIncoming(); } catch(x){} }
   if(pvAgain){ pvAgain = false; setTimeout(pvRefresh, 0); } }
@@ -456,7 +460,7 @@ function shatter(){
   try { dropTraps(null); } catch(x){}
   const L0 = echoes();
   for(const e of L0){ killEcho(e); if(!PREVIEW){ try { updateUnit(e); e.el.classList.add('fled'); } catch(x){} } }
-  PV.clear(); try { queueIncoming(); } catch(x){}
+  PV.clear(); PVT.clear(); try { queueIncoming(); } catch(x){}
   if(!PREVIEW){ try { hoverClose(); } catch(x){}
     setTimeout(() => { for(const e of L0){ if(!e.el) continue; try { e.el.querySelectorAll('.omE-ip').forEach(n => n.remove()); e.el.remove(); } catch(x){} } try { document.querySelectorAll('.om-echo-unit.fled, .om-echo-unit .omE-ip').forEach(n => { if(n.classList.contains('omE-ip')){ if(n.closest('.fled')) n.remove(); } else n.remove(); }); } catch(x){} }, 1400); } }
 const elsOf = () => echoes().map(e => e.el).filter(Boolean);
@@ -505,7 +509,7 @@ function reactCap(t, amount){
   killEnemy = function(e){ const pois = isE(e) && e.echo.spec === 'deathbringer' && !PREVIEW && !MX ? (e.status.poison | 0) : 0;
     const r = _ke.apply(this, arguments);
     try { if(isE(e)){ e.servants = []; dropTraps(e.id); if(pois){ const t = formationLiving()[0]; if(t){ const B = bud(), left = 20 - (B.dot[t.id] | 0), n = Math.min(pois, Math.max(0, left)); if(n > 0){ B.dot[t.id] = (B.dot[t.id] | 0) + n; const pa = S.actor; S.actor = e; try { applyStatus(t, 'poison', n); } finally { S.actor = pa; } } } }
-        if(!PREVIEW){ try { servantHud(e, e.el); } catch(x){} PV.delete(e.id); queueIncoming(); } } } catch(x){} return r; }; }
+        if(!PREVIEW){ try { servantHud(e, e.el); } catch(x){} PV.delete(e.id); PVT.delete(e.id); queueIncoming(); } } } catch(x){} return r; }; }
 
 /* Ovation eines Diss-Rapper-Echos: Ommathra +50 % Schaden bis zum naechsten Zug dieses Echos */
 { const _gm = c3GuardMul; c3GuardMul = function(e, h){ const m = _gm.apply(this, arguments); try { if(isB(e) && e.status && e.status.sgOvation && h && h.hero) return m * 1.5; } catch(x){} return m; }; }   // Vorschau und Treffer nutzen beide c3GuardMul
@@ -582,7 +586,7 @@ function hitsFor(e, h){
     if(E.pr === S.round && e.intent && e.intent.omEcho && !e.intentDone) return;
     const r = _ri.apply(this, arguments);
     try { e.intent = planEcho(e); e.intentDone = false; } catch(x){ console.error('echo plan', x); e.intent = {omEcho:1, name:'Mirror', cards:[]}; }
-    PV.delete(e.id); updateUnit(e); try { queueIncoming(); } catch(x){}
+    PV.delete(e.id); PVT.delete(e.id); updateUnit(e); try { queueIncoming(); } catch(x){}
     return r; }; }
 
 /* ================================================================ Ausfuehrung */
@@ -602,7 +606,7 @@ const flyCard = async (e, c) => {
       await echoTurn(e, {f, live:true, rec:rr});
       (OMECHO.runs = OMECHO.runs || {})[e.id] = OMECHO.lastRun = {id:e.id, spec:e.echo.spec, round:S.round, f, pv:m ? m.r.hits : null, real:rr.hits, pvEff:m ? m.r.eff : null, realEff:rr.eff, pvSt:m ? Object.values(m.r.cards).map(c => c.sts) : null, realSt:Object.values(rr.cards).map(c => c.sts)}; }
     catch(x){ console.error('echo run', x); }
-    PV.delete(e.id);
+    PV.delete(e.id); PVT.delete(e.id);
     try { for(const h of heroList()) updateUnit(h); checkHeroDeaths(); updateUnit(e); queueIncoming(); } catch(x){} }; }
 /* Boss: Reflect belebt ein gefallenes Echo (nur einmal je Echo) */
 { const _ea2 = enemyAction;
