@@ -29,3 +29,7 @@ function incDotDmg(h){ try { const st = h.status || {}, it1 = v => st.intangible
         : `Incoming this round: ${n} damage – you have no Block.`) + (extra ? ` (${extra}.)` : '')
         + (dot ? ` Then ${dot} Burn/Bleed at the start of the next round.` : '') + (kill ? ' This would kill the hero!' : ''); } } catch(x){}
   return r; }; }
+/* 19.12.: Counter Punch zaehlt fuer den Boss-HP-Lock als eine Aktion (wie eine Karte): Schild erst nach dem ganzen Schlag, restliche Treffer machen Schaden */
+{ const _kp = knockoutPunch; knockoutPunch = async function(){
+    const outer = !C3_ACT; if(outer) C3_ACT = ++C3_ACTN; const id = C3_ACT;
+    try { return await _kp.apply(this, arguments); } finally { if(outer){ C3_ACT = 0; c3ActEnd(id); } } }; }

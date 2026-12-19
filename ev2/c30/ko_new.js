@@ -270,7 +270,7 @@ Object.assign(C3H, {
 });
 /* ---------- Might/Guard je Kampfstil (10.12., Nutzer): offensiv Power, defensiv Guard; ohne Stil beide ---------- */
 { Object.assign(CARDS.ko_knockyou, {ax:{c3:'kodouble'}, up:{cost:-1}, upText:'Costs 2',
-    c3txt:(s, x) => [x.koSt === 'off' ? 'Double your Power.' : x.koSt === 'def' ? 'Double your Guard.' : 'Double your Power and Guard.']});
+    c3txt:(s, x) => [(x.koSt === 'off' ? 'Double your Power' : x.koSt === 'def' ? 'Double your Guard' : 'Double your Power and Guard') + ' (max +15).']});   /* 19.12.: hoechstens 15 dazu */
   Object.assign(CARDS.ko_round1, {c3txt:(s, x) => ['Knock out an enemy. Elites and bosses instead take 33% of their Max HP.',
     `Gain ${x.c3p} ${x.koSt === 'off' ? 'Power' : x.koSt === 'def' ? 'Guard' : 'Power and ' + x.c3p + ' Guard'}.`, ...(x.c3l > 0 ? [`Lose ${x.c3l} Max HP permanently.`] : [])]});
   const L = CARDS.ko_lastresort; delete L.ax.c3m; L.power = 0; L.guard = 0; L.up = {delayed:true, ax:{c3n:-3}}; L.upText = 'Delayed, loses 3 Max HP';
@@ -280,7 +280,7 @@ Object.assign(C3H, {
 }
 Object.assign(C3H, {
   kodouble:{post:async (h) => { const st = h.koStyle, p = st !== 'def' ? (h.status.power || 0) : 0, g = st !== 'off' ? (h.status.guard || 0) : 0;
-    if(p) applyStatus(h, 'power', p); if(g) applyStatus(h, 'guard', g); }},
+    if(p) applyStatus(h, 'power', Math.min(15, p)); if(g) applyStatus(h, 'guard', Math.min(15, g)); }},
   koround:{post:async (h, c, s, d, K) => { const t = K.c3t; if(!t || t.hero || t.dead) return;
     const big = t.boss || t.elite, amount = big ? Math.round(t.maxHp * .33) : t.hp + (t.block || 0) + 999;
     const pa = S.actor; S.actor = h; const b = t.block; if(!big){ t.block = 0; } const dealt = dealDamage(t, amount); if(!big && !t.dead && t.hp > 0) t.block = b; S.actor = pa;

@@ -188,6 +188,7 @@ _js += '\nrbInstallStats();'
 _js += '\n' + open(_D + 'gemgreen.js').read()
 _js += '\n' + open(_D + 'prevfix.js').read()
 _js += '\n' + open(_D + 'art_fix1218.js').read()
+_js += '\n' + open(_D + 'art_fix1219.js').read()   # 19.12.: Kartenbilder Paket 2
 _js += '\n' + open(_D + 'perf1218.js').read()   # 18.12.: weniger Ruckeln beim Kartenziehen   # 18.12.: neue Kartenbilder   # 18.12.: Incoming-Box mit Hex, Poison ohne Block, DoT-Totenkopf   # 18.12.: durch Edelsteine erhoehte Zahlen gruen   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 _js += '\n' + open(_D + 'txtstyle.js').read()   # 18.12.: einheitliche Wortwahl/Hervorhebung im Kartentext (ALL/all, per, +N, Keywords), aeusserster cardDesc-Wrapper
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
@@ -1215,6 +1216,13 @@ R("""<b>${k + 1}. ${o.name}</b><span>${o.text}</span></button>`).join('')}
 def _RO(a, b):
     global s
     if s.count(a) == 1: s = s.replace(a, b)   # Altfassung evtl. schon ersetzt (Zweitfassung)
+# 19.12.: Lingering Dreams nur noch durch die Angriffe des Dreamweavers selbst (andere Helden stapeln Dream nicht mehr hoch)
+_n0 = s.count("t.status.dream && !dreamTouched.has(t) && living().some(x => x.spec === 'dreamweaver')")
+s = s.replace("t.status.dream && !dreamTouched.has(t) && living().some(x => x.spec === 'dreamweaver')", "t.status.dream && !dreamTouched.has(t) && h && h.spec === 'dreamweaver'")
+_n1 = s.count("if(e.status.dream && living().some(x => x.spec === 'dreamweaver')) addDream(e, 1);")
+s = s.replace("if(e.status.dream && living().some(x => x.spec === 'dreamweaver')) addDream(e, 1);", "if(e.status.dream && h && h.spec === 'dreamweaver') addDream(e, 1);")
+s = s.replace("Whenever ANY hero\\'s attack hits an enemy that has Dream, it gains +1 Dream (once per card).", "Whenever your attack hits an enemy that has Dream, it gains +1 Dream (once per card).")
+assert _n0 == 1 and _n1 == 2, (_n0, _n1)
 # 16.12.: Lightning-Edelstein: Filtertext "Cards that deal damage" statt "Attacks only" (T.onlyLabel; Filter selbst unveraendert, attackOnly + canSocket0 lassen Karten mit direktem Schaden zu)
 _RO("""${t.attackOnly ? `<div class="gt-only">Attacks only${t.noAoe""", """${t.attackOnly ? `<div class="gt-only">${t.onlyLabel || 'Attacks only'}${t.noAoe""")
 _RO("""${T.attackOnly ? '<span class="gt-only"> (Attacks only' + (T.noAoe""", """${T.attackOnly ? '<span class="gt-only"> (' + (T.onlyLabel || 'Attacks only') + (T.noAoe""")

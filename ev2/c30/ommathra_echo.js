@@ -676,7 +676,9 @@ function echoCards(e){
     const c = cardOf({...k, k:realKey(k.k)}), fx = fxOf(p && p.r.cards[k.ci], nH);
     let el = null;
     mxOpen(e, {ui:true}); try { MX.P.hand = [c];
-      const _cd = cardDesc; cardDesc = function(cc){ const r = _cd.apply(this, arguments); return cc === c ? mirrorText(r, fx) : r; };
+      let area = false; try { const sc = stats(c), d0 = cardD(c); area = !!(sc.aoe || d0.aoe || sc.healAll || d0.healAll || sc.dmgAll || sc.hitAll); } catch(x){}   /* 19.12.: Flaechenkarten zeigen immer 'ALL heroes' */
+      const fxA = area ? {...fx, all:true} : fx;
+      const _cd = cardDesc; cardDesc = function(cc){ const r = _cd.apply(this, arguments); return cc === c ? mirrorText(r, fxA) : r; };
       try { el = makeCard(c); } finally { cardDesc = _cd; } } catch(x){ console.warn('echo card', x); } finally { mxClose(); }
     if(el) out.push([el, k]);
     for(const gk of ((p && p.r.extra[k.ci]) || [])){ let el2 = null; const g = cardOf({k:gk}); mxOpen(e, {ui:true}); try { MX.P.hand = [g]; const _cd = cardDesc; cardDesc = function(cc){ const r = _cd.apply(this, arguments); return cc === g ? mirrorText(r, fxOf(null, nH)) : r; }; try { el2 = makeCard(g); } finally { cardDesc = _cd; } } catch(x){} finally { mxClose(); } if(el2) out.push([el2, {k:gk, cost:0, ci:k.ci, extra:1}]); } }
@@ -687,7 +689,7 @@ function hoverOpen(e){
   const st = document.getElementById('stage'); if(!st) return;
   const list = echoCards(e); if(!list.length) return;
   const sprite = e.el.querySelector('.sprite') || e.el, s0 = st.getBoundingClientRect(), kk = 1280 / s0.width, r = sprite.getBoundingClientRect();
-  const box = document.createElement('div'); box.id = 'omEHover'; box.className = 'omE-hover';
+  const box = document.createElement('div'); box.id = 'omEHover'; box.className = 'omE-hover'; box.style.pointerEvents = 'none';   /* 19.12.: Box ueber dem Echo loeste mouseleave aus -> auf/zu in Schleife */
   box.innerHTML = `<div class="omE-hd">${e.name} plays this turn</div><div class="omE-row"></div>`;
   const row = box.querySelector('.omE-row');
   list.forEach(([el, k], i) => { const w = document.createElement('div'); w.className = 'omE-cw'; w.appendChild(el); const n = document.createElement('div'); n.className = 'omE-n1'; n.textContent = i + 1; w.appendChild(n); row.appendChild(w); });
