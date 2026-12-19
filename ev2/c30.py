@@ -209,6 +209,12 @@ s = s.replace("alive().find(e => e.el === uEl)", "S.enemies.find(e => !e.dead &&
 _gl = "if(!h.guardLock) g--; }"
 assert s.count(_gl) >= 2, s.count(_gl)
 s = s.replace(_gl, "if(!h.guardLock) g--; else if(h.koComeR != null && h.koComeR >= S.round) g += 1 + (h.status.koGranite || 0); }")
+# 19.12.: DoT-Tick in enemyTurn: der Tick-Schaden kann eine Boss-Reinigung ausloesen (c3BossCleanse an HP-Schwelle, z. B. Vaelor 50 %),
+# die poison/burn loescht; danach machte poison--/burn-- bzw. burn += ... daraus NaN (Status kaputt, spaetere Stapel wirkungslos). Nur noch zaehlen, wenn noch vorhanden.
+for _o, _n in [("S.actor = null; e.status.poison--; updateUnit(e);", "S.actor = null; if(e.status.poison > 0) e.status.poison--; updateUnit(e);"),
+               ("S.actor = null; if(m2BurnKeeps()) e.status.burn +=", "S.actor = null; if(!(e.status.burn > 0)) {} else if(m2BurnKeeps()) e.status.burn +=")]:
+    assert s.count(_o) == 1, (_o, s.count(_o))
+    s = s.replace(_o, _n)
 if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'recap.css'): s = s.replace('</head>', '<style>' + open(_D + 'recap.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'difficulty.css'): s = s.replace('</head>', '<style>' + open(_D + 'difficulty.css').read() + '</style></head>', 1)
