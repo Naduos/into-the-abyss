@@ -116,12 +116,14 @@ function sbRender(u, el){
   gxBuffBump(u, b); if(d) gxBuffBump(u, d);
 }
 /* Breite der Reihen = HP-Leiste; aendert sie sich (Bosse, Gleiten), neu zeichnen. Nicht im selben Frame (sonst Schleife) */
+const SR_Q = new WeakSet();   /* 19.12.: Breitenmessung je Einheit in einem rAF gebuendelt (vorher erzwungenes Layout nach jedem updateUnit) */
 function sbFit(u){
-  if(!u || !u.el) return;
-  const bars = u.el.querySelector(':scope > .bars'), w = bars ? bars.offsetWidth : 0;
-  if(w && u._srW !== w){ u._srW = w; u.el.style.setProperty('--srw', srRowW(u) + 'px'); requestAnimationFrame(() => { try { if(u.el) updateUnit(u); } catch(e){} }); }
-  else if(!u.el.style.getPropertyValue('--srw')) u.el.style.setProperty('--srw', srRowW(u) + 'px');
+  if(!u || !u.el || SR_Q.has(u)) return;
+  if(!u.el.style.getPropertyValue('--srw')) u.el.style.setProperty('--srw', srRowW(u) + 'px');
+  SR_Q.add(u); requestAnimationFrame(() => { SR_Q.delete(u); try { if(!u.el) return; const bars = u.el.querySelector(':scope > .bars'), w = bars ? bars.offsetWidth : 0;
+    if(w && u._srW !== w){ u._srW = w; u.el.style.setProperty('--srw', srRowW(u) + 'px'); updateUnit(u); } } catch(e){} });
 }
+
 { const _uuS = updateUnit; updateUnit = function(u){ const r = _uuS.apply(this, arguments); try { if(!PREVIEW && u && u.el) sbFit(u); } catch(e){} return r; }; }
 
 /* Puls bei neuem Buff (kein Schwebetext); Stapel-Zuwachs wie bisher (gxBuffBump) */

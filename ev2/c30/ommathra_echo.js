@@ -413,7 +413,7 @@ function pvKey(e){ try { return [S.round, e.hp, e.block, JSON.stringify(e.status
 let pvBusy = false, pvAgain = false;
 async function pvRefresh(){
   if(pvBusy){ pvAgain = true; return; }
-  if(PREVIEW || MX || qRunning || !inCombat()) return;
+  if(PREVIEW || MX || qRunning || !inCombat() || S.phase !== 'hero') return;   /* 19.12.: keine Echo-Vorschau in der Gegnerphase (Lag/Freeze) */
   pvBusy = true; let changed = false;
   try { const L = echoes().filter(e => e.intent && e.intent.omEcho && !e.intentDone), key = pvKeyAll();
     if(L.length && !L.every(e => { const o = PV.get(e.id); return o && o.key === key; })){
