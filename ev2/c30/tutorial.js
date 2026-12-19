@@ -1,0 +1,405 @@
+/* ===== Tutorial, Ebene 1: geführter erster Kampf (Plan tutorial-plan.md, Stand 19.12.) =====
+   Alles AUS, solange TUT_ENABLED false ist (und kein window.TUT_FORCE gesetzt wird): keine Erststart-Frage, kein geänderter
+   "How to play"-Knopf, keine Tipps. Der Zustand liegt in eigenem Objekt TUTG (nicht in S), Speicher nur localStorage['dc-tips'].
+   Im Tutorial sind alle anderen localStorage-Schreibzugriffe, abyssLog, Achievements, Run-Speicher und dc-seen gesperrt/zurückgesetzt. */
+(() => {
+const TUT_ENABLED = false;   /* Schalter: erst nach Freigabe durch den Nutzer auf true */
+const avail = () => TUT_ENABLED || window.TUT_FORCE === true;
+const TIPS_KEY = 'dc-tips';
+const LS = window.localStorage;
+const _lsSet = Storage.prototype.setItem, _lsRem = Storage.prototype.removeItem;
+const G = window.TUTG = {on:false, step:-1, pressed:false, won:false, ended:false, hov:{}, lastAct:0, calmAt:0, started:0};
+
+/* ---------- Speicher (nur dc-tips) ---------- */
+function tipsLoad(){ try { const o = JSON.parse(LS.getItem(TIPS_KEY)); if(o && typeof o === 'object') return Object.assign({v:1, seen:[], intro:[], tutAsked:false, tutDone:false}, o); } catch(e){} return {v:1, seen:[], intro:[], tutAsked:false, tutDone:false}; }
+function tipsSave(o){ try { _lsSet.call(LS, TIPS_KEY, JSON.stringify(o)); } catch(e){} }
+function tipsSet(k, v){ const o = tipsLoad(); o[k] = v; tipsSave(o); }
+window.tipsLoad = tipsLoad; window.tipsSet = tipsSet;
+
+/* ---------- Texte (EN, als Daten) ---------- */
+const T = {
+  askT: 'Play the tutorial?', askX: 'New to the Abyss? One short guided fight shows you the basics. It takes about 3 minutes.', askYes: 'Play tutorial', askNo: 'No thanks', askFoot: 'You can start it anytime from How to play.',
+  chT: 'How to play', chPlay: 'Play the tutorial', chRead: 'Read the manual', chBack: 'Back',
+  skip: 'Skip tutorial', skipQ: 'Skip the tutorial? You can replay it anytime from How to play.', skipYes: 'Skip', skipNo: 'Keep playing',
+  hint: 'Try the glowing card first.',
+  doneT: 'Tutorial complete', doneX: "You're ready for the Abyss. More tips will pop up the first time you meet something new.", doneRun: 'Start a run', doneMenu: 'Main menu'
+};
+const ORDER = ['axecleave', 'savageroar', 'deepwound', 'braceyourself', 'axecleave', 'recklessswing', 'axecleave', 'bloodfeast', 'bloodletting', 'braceyourself'];
+
+/* ---------- Helfer ---------- */
+const hero = () => S.heroes && S.heroes.knight;
+const lily = () => (S.enemies || []).find(e => e.key === 'b_dewlily');
+const arch = () => (S.enemies || []).find(e => e.key === 'b_reedarcher');
+const handKeys = () => (hero() ? hero().hand : []).map(c => c.key);
+const inHand = k => handKeys().includes(k);
+const cardEls = () => [...document.querySelectorAll('#hand .card')].filter(el => el._card);
+const cardEl = k => cardEls().find(el => el._card.key === k) || null;
+const bannerUp = () => { const b = document.getElementById('banner'); return !!(b && b.classList.contains('show') && parseFloat(getComputedStyle(b).opacity) > .05); };
+const now = () => performance.now();
+function calm(){ const ok = G.on && S.phase === 'hero' && !busy() && !bannerUp() && !(window.DRAG && DRAG.active); if(!ok){ G.calmAt = 0; return false; } if(!G.calmAt) G.calmAt = now(); return now() - G.calmAt > 380; }
+const hl = html => { try { return hsPassiveColor(html); } catch(e){ return html; } };
+const sleepMs = ms => new Promise(r => setTimeout(r, ms));
+const stageEl = () => document.getElementById('stage');
+
+/* ---------- Schritte ---------- */
+const A = () => arch();
+const archDmg = () => { const a = A(); if(!a || !a.intent || !a.intent.dmg) return 12; try { return Math.max(0, attackValue(a, a.intent.dmg)); } catch(e){ return a.intent.dmg; } };
+const STEPS = [
+  {id:'welcome', text:"Welcome to the Abyss! Let's learn the basics in one short fight.", btn:"Let's go", block:true, center:true, when:() => calm() && S.round === 1 && hero() && hero().hand.length >= 5},
+  {id:'hero', text:'This is your Barbarian. If his HP drops to 0, he falls.', btn:'Next', block:true, holes:() => [hero().el]},
+  {id:'energy', text:'You get 5 Energy every turn. The blue number on a card is its Energy cost.', btn:'Next', block:true,
+    holes:() => [hero().el.querySelector('.energy'), (cardEl('axecleave') || {querySelector:() => null}).querySelector('.cost')].filter(Boolean)},
+  {id:'axe', allow:['axecleave'], holes:() => [cardEl('axecleave'), lily() && lily().el, ...(lily() && lily().el.querySelector('.dmgprev') ? [lily().el.querySelector('.dmgprev')] : [])].filter(Boolean),
+    arrow:() => [cardEl('axecleave'), lily() && lily().el],
+    text:() => window.DRAG && DRAG.active ? 'See the skull? This hit defeats the Lily. Let go!' : "Drag Axe Cleave up into the fight. It's a Front Attack, so it hits the enemy in front.",
+    done:() => !!lily() && lily().dead},
+  {id:'defeated', text:'Defeated! A defeated enemy never makes its move.', btn:'Next', delayBtn:1000, holes:() => lily() ? [lily().el] : [], when:() => calm() && lily() && lily().dead, block:true},
+  {id:'intent', text:() => `Enemies show their next move above their heads. The Archer will shoot you for ${archDmg()}. Hover the icon for details.`, holes:() => [A().el.querySelector('.intent')],
+    done:() => G.hov.intent, fallbackBtn:6000, btn:'Next'},
+  {id:'roar', allow:['savageroar'], text:'Play Savage Roar to weaken that shot.', holes:() => [cardEl('savageroar')], arrow:() => [cardEl('savageroar'), document.getElementById('arena')], done:() => !inHand('savageroar')},
+  {id:'wound', allow:['deepwound'], text:'Now Deep Wound. Savage Roar makes it hit harder.', holes:() => [cardEl('deepwound'), A().el], arrow:() => [cardEl('deepwound'), A().el], done:() => !inHand('deepwound')},
+  {id:'status', text:'Icons under the HP bars are buffs and debuffs. Hover one to see what it does.', holes:() => [A().el.querySelector('.statuses.sr-deb')], done:() => G.hov.status, fallbackBtn:6000, btn:'Next'},
+  {id:'brace', allow:['braceyourself'], text:() => `This number shows the damage coming at you: ${archDmg()}. Play Brace Yourself to block it.`, holes:() => [hero().el.querySelector('.incoming'), cardEl('braceyourself')],
+    arrow:() => [cardEl('braceyourself'), hero().el], done:() => !inHand('braceyourself') && hero().block > 0},
+  {id:'blocked', text:'Fully blocked! If a hit would defeat a hero, a skull shows up here.', btn:'Next', block:true, holes:() => [hero().el.querySelector('.incoming')]},
+  {id:'end', allowEnd:true, text:'No Energy left. Press End Turn or Space. Unplayed cards are discarded, unused Energy is saved.', holes:() => [document.getElementById('endTurn')], done:() => G.ended},
+  {id:'enemy', silent:true, block:true, when:() => G.ended, done:() => S.round === 2 && calm()},
+  {id:'buff', text:'New turn, new hand. This icon means the Archer buffs itself instead of attacking.', btn:'Next', block:true, holes:() => [A().el.querySelector('.intent')], when:() => S.round >= 2 && calm() && hero().hand.length >= 4},
+  {id:'finish', allow:'*', allowEnd:true, nodim:true, anchor:() => A() && A().el,
+    holes:() => G.idle20 && cardEl('recklessswing') ? [cardEl('recklessswing')] : [],
+    text:() => S.round >= 3 ? 'Almost! The Archer is still standing. Finish it this turn.' : 'Finish it! Drag cards toward the Archer and look for the skull.', done:() => !!A() && A().dead},
+  {id:'victory', text:"Victory! That's every fight in a nutshell: read the moves, spend Energy, block what hurts.", btn:'Finish', block:true, center:true, when:() => G.won && !busy()}
+];
+const COUNTED = STEPS.filter(s => !s.silent);
+
+/* ---------- Ebene (Blase, Abdunklung, Ringe, Pfeil) ---------- */
+const CSS = `
+#tutLayer{position:absolute;inset:0;z-index:50;pointer-events:none;font-family:Inter,system-ui,sans-serif}
+#tutLayer .tutBlock{position:absolute;inset:0;pointer-events:auto}
+#tutLayer svg.tutDim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;transition:opacity .2s}
+#tutLayer svg.tutDim.on{opacity:1}
+#tutLayer .tutRing{position:absolute;border:3px solid #ffc93c;border-radius:10px;box-shadow:0 0 0 2px #0d0a1c,inset 0 0 0 2px #0d0a1c;pointer-events:none;animation:tutPulse 1.1s ease-in-out infinite;will-change:transform,opacity}
+#tutLayer .tutRing.hurry{animation-duration:.55s}
+@keyframes tutPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.035)}}
+#tutLayer svg.tutArrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+#tutLayer svg.tutArrow g{animation:tutBob 1s ease-in-out infinite}
+@keyframes tutBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#tutLayer .tutBub{position:absolute;box-sizing:border-box;width:330px;background:#2a2350;color:#f4efff;border:3px solid #0d0a1c;border-radius:12px 5px 12px 5px;box-shadow:4px 4px 0 #0d0a1c;padding:24px 16px 14px;pointer-events:auto;animation:tutPop .18s ease-out;font-size:15px;line-height:1.35}
+@keyframes tutPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+#tutLayer .tutBub .tutPlate{position:absolute;left:-8px;top:-15px;transform:rotate(-3deg);font:400 14px 'KLilita','Lilita One','Arial Black',sans-serif;letter-spacing:.3px;color:#fff3d8;background:repeating-linear-gradient(178deg,rgba(0,0,0,0) 0 5px,rgba(60,30,10,.18) 5px 6px),linear-gradient(180deg,#b07a42 0%,#8a5628 100%);border:2.5px solid #1c1008;border-radius:5px;padding:0 9px 1px;box-shadow:0 3px 0 #1c1008;text-shadow:-1px -1px 0 #1c1008,1px -1px 0 #1c1008,-1px 1px 0 #1c1008,1px 1px 0 #1c1008}
+#tutLayer .tutBub .tutTxt .kwy{color:#ffd860}
+#tutLayer .tutBub .tutHint{margin-top:6px;color:#ffd860;font-weight:700}
+#tutLayer .tutBub .tutBtns{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}
+#tutLayer .tutBub .tutBtns button{pointer-events:auto;width:auto!important;min-width:110px;flex:none}
+#tutLayer .tutBub .tutBtns button:disabled{opacity:.45}
+#tutLayer .tutBub i.tutTail{position:absolute;width:14px;height:14px;background:#2a2350;border:3px solid #0d0a1c;transform:rotate(45deg)}
+#tutLayer .tutSkip{position:absolute;top:48px;right:10px;width:auto!important;min-width:0!important;padding:5px 14px;font-size:14px;pointer-events:auto}
+#tutLayer .tutDlgBg{position:absolute;inset:0;background:rgba(8,6,18,.7);display:grid;place-items:center;pointer-events:auto;z-index:5}
+#tutLayer .tutDlg{position:relative;width:380px;max-width:92%;box-sizing:border-box;background:#2a2350;color:#f4efff;border:3px solid #0d0a1c;border-radius:12px 5px 12px 5px;box-shadow:4px 4px 0 #0d0a1c;padding:26px 20px 16px;text-align:center;animation:tutPop .18s ease-out}
+#tutLayer .tutDlg h2{margin:0 0 8px;font:400 24px 'KLilita','Lilita One','Arial Black',sans-serif;color:#ffd860;letter-spacing:.4px}
+#tutLayer .tutDlg p{margin:0 0 14px;font-size:15px;line-height:1.4}
+#tutLayer .tutDlg .foot{margin:12px 0 0;font-size:12.5px;opacity:.75}
+#tutLayer .tutDlg .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+#hand .card.tutLock{filter:grayscale(.85) brightness(.62);cursor:not-allowed}
+#hand .card.tutShake{animation:tutShake .45s}
+@keyframes tutShake{0%,100%{translate:0}20%{translate:-6px 0}40%{translate:6px 0}60%{translate:-4px 0}80%{translate:4px 0}}
+#endTurn.tutLock{filter:grayscale(.85) brightness(.7);cursor:not-allowed}
+`;
+function ensureCss(){ if(document.getElementById('tutCss')) return; const s = document.createElement('style'); s.id = 'tutCss'; s.textContent = CSS; document.head.appendChild(s); }
+let L = null, dimPath = null, bubEl = null, ringEls = [], arrowEl = null, shownKey = '', blockEl = null, skipEl = null;
+function layer(){
+  ensureCss();
+  if(L && L.isConnected) return L;
+  L = document.createElement('div'); L.id = 'tutLayer';
+  L.innerHTML = `<svg class="tutDim" viewBox="0 0 1280 720" preserveAspectRatio="none"><path fill="rgba(8,6,18,.7)" fill-rule="evenodd" d=""/></svg>`;
+  dimPath = L.querySelector('path'); stageEl().appendChild(L); return L;
+}
+function rectOf(el){ const sc = stageScale(), st = stageEl().getBoundingClientRect(), r = el.getBoundingClientRect(); return {x:(r.left - st.left) / sc, y:(r.top - st.top) / sc, w:r.width / sc, h:r.height / sc}; }
+const ovl = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
+function setDim(rects, full){
+  const svg = L.querySelector('svg.tutDim'), H = stageH(); svg.setAttribute('viewBox', `0 0 1280 ${H}`);
+  let d = `M0 0H1280V${H}H0Z`;
+  for(const r of rects){ const x = r.x - 5, y = r.y - 5, w = r.w + 10, h = r.h + 10, q = 9; d += `M${x + q} ${y}H${x + w - q}Q${x + w} ${y} ${x + w} ${y + q}V${y + h - q}Q${x + w} ${y + h} ${x + w - q} ${y + h}H${x + q}Q${x} ${y + h} ${x} ${y + h - q}V${y + q}Q${x} ${y} ${x + q} ${y}Z`; }
+  dimPath.setAttribute('d', d); svg.classList.toggle('on', !!full);
+}
+function setRings(rects, hurry){
+  while(ringEls.length < rects.length){ const r = document.createElement('div'); r.className = 'tutRing'; L.appendChild(r); ringEls.push(r); }
+  ringEls.forEach((el, i) => { const r = rects[i]; if(!r){ el.style.display = 'none'; return; } el.style.display = ''; el.classList.toggle('hurry', !!hurry);
+    el.style.left = (r.x - 5) + 'px'; el.style.top = (r.y - 5) + 'px'; el.style.width = (r.w + 10) + 'px'; el.style.height = (r.h + 10) + 'px'; });
+}
+function setArrow(pair){
+  if(!pair){ if(arrowEl) arrowEl.style.display = 'none'; return; }
+  if(!arrowEl){ arrowEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); arrowEl.setAttribute('class', 'tutArrow'); L.appendChild(arrowEl); }
+  arrowEl.style.display = ''; arrowEl.setAttribute('viewBox', `0 0 1280 ${stageH()}`);
+  const a = rectOf(pair[0]), b = rectOf(pair[1]);
+  const x1 = a.x + a.w / 2, y1 = a.y + 4, x2 = b.x + b.w / 2, y2 = b.y + b.h * .55;
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
+  const ex = x2 - ux * 30, ey = y2 - uy * 30, cx = (x1 + ex) / 2 + 40, cy = (y1 + ey) / 2 - 60;
+  const ang = Math.atan2(ey - cy, ex - cx), h1 = [ex - Math.cos(ang - .45) * 20, ey - Math.sin(ang - .45) * 20], h2 = [ex - Math.cos(ang + .45) * 20, ey - Math.sin(ang + .45) * 20];
+  arrowEl.innerHTML = `<g><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#0d0a1c" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 10"/><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10"/>
+    <path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#0d0a1c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#ffc93c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
+}
+function buildBubble(plate, html, btns){
+  if(bubEl) bubEl.remove();
+  bubEl = document.createElement('div'); bubEl.className = 'tutBub';
+  bubEl.innerHTML = `<div class="tutPlate"></div><div class="tutTxt"></div><div class="tutHint" style="display:none">${T.hint}</div><div class="tutBtns"></div><i class="tutTail"></i>`;
+  bubEl.querySelector('.tutPlate').textContent = plate; bubEl.querySelector('.tutTxt').innerHTML = html;
+  const bx = bubEl.querySelector('.tutBtns');
+  (btns || []).forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.id = b.id || ''; if(b.dis) e.disabled = true; e.onclick = ev => { ev.stopPropagation(); b.fn(); }; bx.appendChild(e); });
+  L.appendChild(bubEl); return bubEl;
+}
+function placeBubble(anchor, holes, center){
+  const W = 1280, H = stageH(), bw = bubEl.offsetWidth, bh = bubEl.offsetHeight, tail = bubEl.querySelector('.tutTail');
+  const avoidH = holes.map(r => ({x:r.x - 8, y:r.y - 8, w:r.w + 16, h:r.h + 16}));
+  const soft = [...document.querySelectorAll('#playerSide .unit,#enemySide .unit:not(.dead)')].map(rectOf);
+  const hd = document.getElementById('hand'); if(hd) soft.push(rectOf(hd));
+  const et = document.getElementById('endTurn'); if(et) soft.push(rectOf(et));
+  const sk = skipEl && skipEl.isConnected ? [rectOf(skipEl)] : [];
+  let cands = [];
+  if(center || !anchor){ cands.push({x:(W - bw) / 2, y:(H - bh) / 2 - 20}); }
+  else {
+    const a = anchor, g = 20;
+    for(const off of [0, -90, 90, -180, 180]){
+      cands.push({x:a.x + a.w + g, y:a.y + a.h / 2 - bh / 2 + off}, {x:a.x - bw - g, y:a.y + a.h / 2 - bh / 2 + off},
+        {x:a.x + a.w / 2 - bw / 2 + off, y:a.y - bh - g}, {x:a.x + a.w / 2 - bw / 2 + off, y:a.y + a.h + g});
+    }
+    cands.push({x:(W - bw) / 2, y:70}, {x:40, y:90}, {x:W - bw - 40, y:90}, {x:40, y:200}, {x:W - bw - 40, y:200});
+  }
+  let best = null;
+  for(const c of cands){
+    const x = Math.max(8, Math.min(W - bw - 8, c.x)), y = Math.max(8, Math.min(H - bh - 8, c.y)), r = {x, y, w:bw, h:bh};
+    let sc = Math.abs(x - c.x) + Math.abs(y - c.y);
+    for(const o of avoidH) sc += ovl(r, o) * 12; for(const o of soft) sc += ovl(r, o) * 2; for(const o of sk) sc += ovl(r, o) * 20;
+    if(anchor) sc += Math.hypot(x + bw / 2 - (anchor.x + anchor.w / 2), y + bh / 2 - (anchor.y + anchor.h / 2)) * .05;
+    if(!best || sc < best.sc) best = {sc, x, y};
+  }
+  bubEl.style.left = best.x + 'px'; bubEl.style.top = best.y + 'px';
+  /* Spitze zum Ziel */
+  if(anchor && !center){
+    const cx = best.x + bw / 2, cy = best.y + bh / 2, ax = anchor.x + anchor.w / 2, ay = anchor.y + anchor.h / 2, dx = ax - cx, dy = ay - cy;
+    tail.style.display = '';
+    if(Math.abs(dx) / bw > Math.abs(dy) / bh){ const right = dx > 0; tail.style.top = Math.max(14, Math.min(bh - 28, ay - best.y - 7)) + 'px'; tail.style.left = right ? (bw - 9) + 'px' : '-9px'; tail.style.borderWidth = right ? '3px 3px 0 0' : '0 0 3px 3px'; tail.style.bottom = ''; }
+    else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - best.x - 7)) + 'px'; tail.style.top = down ? (bh - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
+  } else tail.style.display = 'none';
+}
+function clearVisuals(){
+  if(bubEl){ bubEl.remove(); bubEl = null; }
+  if(blockEl) blockEl.style.display = 'none';
+  if(L){ setRings([]); setArrow(null); setDim([], false); }
+  shownKey = '';
+}
+
+/* ---------- Dialoge ---------- */
+function dlg(title, text, btns, foot){
+  layer(); closeDlg();
+  const bg = document.createElement('div'); bg.className = 'tutDlgBg'; bg.id = 'tutDlgBg';
+  bg.innerHTML = `<div class="tutDlg"><h2></h2><p></p><div class="row"></div>${foot ? '<p class="foot"></p>' : ''}</div>`;
+  bg.querySelector('h2').textContent = title; bg.querySelector('p').textContent = text; if(foot) bg.querySelector('.foot').textContent = foot;
+  const row = bg.querySelector('.row');
+  btns.forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.onclick = ev => { ev.stopPropagation(); closeDlg(); b.fn && b.fn(); }; row.appendChild(e); });
+  bg.addEventListener('pointerdown', ev => ev.stopPropagation());
+  L.appendChild(bg); return bg;
+}
+function closeDlg(){ const d = document.getElementById('tutDlgBg'); if(d) d.remove(); if(!G.on && L && L.isConnected && !L.children.length) {} }
+function dropLayerIfIdle(){ if(!G.on && L && L.isConnected && !document.getElementById('tutDlgBg')) { L.remove(); L = null; ringEls = []; arrowEl = null; bubEl = null; blockEl = null; skipEl = null; } }
+
+/* ---------- Gates ---------- */
+function allowCard(key){ const s = STEPS[G.step]; if(!s) return false; if(s.allow === '*') return true; return Array.isArray(s.allow) && s.allow.includes(key); }
+function deny(){
+  const s = STEPS[G.step]; if(!s) return;
+  const keys = s.allow === '*' ? [] : (s.allow || []);
+  keys.forEach(k => { const el = cardEl(k); if(el){ el.classList.remove('tutShake'); void el.offsetWidth; el.classList.add('tutShake'); setTimeout(() => el.classList.remove('tutShake'), 500); } });
+  if(s.allow && !s.hinted){ s.hinted = true; if(bubEl){ const h = bubEl.querySelector('.tutHint'); if(h) h.style.display = ''; } }
+}
+
+/* ---------- Schrittmaschine ---------- */
+let raf = 0, cur = null, curKey = '';
+function plateOf(s){ const i = COUNTED.indexOf(s) + 1; return `Tutorial ${i}/${COUNTED.length}`; }
+function goNext(){ G.step++; G.pressed = false; G.hov = {}; cur = null; clearVisuals(); const s = STEPS[G.step]; if(s) s.t0 = 0; if(!s){ finishTut(true); } }
+function tick(){
+  raf = 0; if(!G.on) return;
+  raf = requestAnimationFrame(tick);
+  try { loop(); } catch(e){ console.error('tutorial', e); }
+}
+function loop(){
+  const hp = hero(); if(!hp || !S.runActive) return;
+  layer();
+  { const st = stageEl(); if(st.scrollTop || st.scrollLeft){ st.scrollTop = 0; st.scrollLeft = 0; } }
+  /* Sperren sichtbar machen */
+  const s = STEPS[G.step];
+  cardEls().forEach(el => el.classList.toggle('tutLock', !(s && allowCard(el._card.key))));
+  const et = document.getElementById('endTurn'); if(et) et.classList.toggle('tutLock', !(s && s.allowEnd));
+  if(!skipEl || !skipEl.isConnected){ skipEl = document.createElement('button'); skipEl.className = 'mbtn b-sec tutSkip'; skipEl.textContent = T.skip; skipEl.onclick = ev => { ev.stopPropagation(); askSkip(); }; L.appendChild(skipEl); }
+  if(!blockEl || !blockEl.isConnected){ blockEl = document.createElement('div'); blockEl.className = 'tutBlock'; blockEl.style.display = 'none'; L.insertBefore(blockEl, L.firstChild.nextSibling); }
+  if(!s) return;
+  if(s.shownOnce && !s.silent && s.done && s.done()) return goNext();
+  G.idle20 = now() - G.lastAct > 20000 && !!s.allow;
+  if(!s.when ? !calm() : !s.when()){
+    if(!s.shownOnce){ clearVisuals(); blockEl.style.display = (s.block || G.step > 0) && !s.allow ? '' : 'none'; if(s.silent) blockEl.style.display = ''; }
+    return;
+  }
+  if(s.silent){ blockEl.style.display = ''; if(s.done && s.done()) goNext(); return; }
+  if(!s.t0){ s.t0 = now(); s.shownOnce = true; curKey = ''; try { AUDIO.sfx('click'); } catch(e){} }
+  /* Fertig? */
+  if(s.done && s.done()){ return goNext(); }
+  if(s.btn && !s.done && G.pressed){ return goNext(); }
+  if(s.btn && s.done && G.pressed){ return goNext(); }
+  /* Darstellung */
+  const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = holesEl.map(rectOf);
+  const arrow = s.arrow && !(window.DRAG && DRAG.active) ? s.arrow() : null;
+  const txt = typeof s.text === 'function' ? s.text() : s.text;
+  const showBtn = s.btn && (!s.fallbackBtn || !s.done || now() - s.t0 > s.fallbackBtn);
+  const btnOn = showBtn && (!s.delayBtn || now() - s.t0 > s.delayBtn);
+  const key = [G.step, txt, showBtn ? 1 : 0, btnOn ? 1 : 0].join('|');
+  blockEl.style.display = s.block ? '' : 'none';
+  if(key !== shownKey){
+    shownKey = key; const hint = bubEl && bubEl.querySelector('.tutHint') && bubEl.querySelector('.tutHint').style.display !== 'none';
+    buildBubble(plateOf(s), hl(txt), showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : []);
+    if(hint || s.hinted){ const h = bubEl.querySelector('.tutHint'); if(h) h.style.display = s.hinted ? '' : 'none'; }
+  }
+  const full = !s.nodim;
+  setDim(holes, full && (s.center || holes.length > 0));
+  setRings(holes, G.idle20);
+  setArrow(arrow && arrow[0] && arrow[1] ? arrow : null);
+  const anchorEl = s.anchor ? s.anchor() : holesEl[0];
+  placeBubble(anchorEl ? rectOf(anchorEl) : null, holes, s.center);
+}
+
+/* ---------- Eingabe-Gates (außen um die Spiel-Funktionen) ---------- */
+function install(){
+  if(install.done) return; install.done = true;
+  const _dp = dispatch;
+  dispatch = function(a){
+    if(G.on && a){
+      G.lastAct = now();
+      if(a.t === 'play'){ const h = S.heroes[a.h], c = h && h.hand.find(x => x.id === a.card); if(!c || !allowCard(c.key)){ deny(); return; } }
+      else if(a.t === 'end' || a.t === 'resume'){ const s = STEPS[G.step]; if(!(s && s.allowEnd)){ deny(); return; } if(a.t === 'end') G.ended = true; }
+    }
+    return _dp.apply(this, arguments);
+  };
+  const _le = localEndTurn;
+  localEndTurn = function(){ if(G.on){ const s = STEPS[G.step]; if(!(s && s.allowEnd)){ deny(); return; } } return _le.apply(this, arguments); };
+  const _dd = dragDown;
+  dragDown = function(ev, i){ if(G.on){ const h = activeHero(), c = h && h.hand[i]; if(c && !allowCard(c.key)){ deny(); return; } } return _dd.apply(this, arguments); };
+  const _cc = onCardClick;
+  onCardClick = function(i){ if(G.on){ const h = activeHero(), c = h && h.hand[i]; if(c && !allowCard(c.key)){ deny(); return; } } return _cc.apply(this, arguments); };
+  /* Aufstellung */
+  const _se = spawnEnemies;
+  spawnEnemies = function(kind){
+    if(!G.on) return _se.apply(this, arguments);
+    const mk = (id, hp, moves) => { const e = makeEnemy(BT[id], 1); e.hp = e.maxHp = hp; e.tut = true; e.ai = en => moves(en.turn); return e; };
+    const mvOf = (id, name) => { const m = BT[id].moves.find(x => x.name === name), it = {}; for(const [k, v] of Object.entries(m)) if(!['w', 'if', 'cd', 'minTier', 'up'].includes(k)) it[k] = v; return it; };
+    const L1 = mk('dewlily', 9, () => mvOf('dewlily', 'Petal Slap')), A1 = mk('reedarcher', 24, t => t === 2 ? mvOf('reedarcher', 'Steady Aim') : mvOf('reedarcher', 'Aimed Shot'));
+    L1.tutDmg = 6; A1.tutDmg = 12;
+    return {list:[L1, A1], special:null};
+  };
+  const _ri = rollIntent;
+  rollIntent = function(e){
+    if(!G.on || !e || !e.tut) return _ri.apply(this, arguments);
+    S.groupMult = 1; const r = _ri.apply(this, arguments);
+    try { if(e.intent && e.intent.dmg) e.intent.dmg = e.tutDmg; if(e.intent && e.intent.block && e.intent.name === 'Steady Aim') e.intent.block = 4; updateUnit(e); } catch(x){}
+    return r;
+  };
+  const _oo = openingOrder;
+  openingOrder = function(list){
+    if(!G.on || list.length !== ORDER.length) return _oo.apply(this, arguments);
+    const pool = list.slice(), out = [];
+    for(const k of ORDER){ const i = pool.findIndex(c => c.key === k); if(i < 0) return _oo.apply(this, arguments); out.push(pool.splice(i, 1)[0]); }
+    return out.reverse();
+  };
+  const _cb = chooseBiome;
+  chooseBiome = function(){ if(!G.on) return _cb.apply(this, arguments); S.biomesSeen = ['forest']; S.biome = 'forest'; S.biomeIdx = 0; S.affix = null; S.eliteBag = []; S.phase = 'idle'; try { updateBiomeLabel(); } catch(e){} };
+  const _vi = victory;
+  victory = async function(){ if(!G.on) return _vi.apply(this, arguments); S.phase = 'won'; S.active = null; G.won = true; };
+  const _df = defeat;
+  defeat = async function(){ if(!G.on) return _df.apply(this, arguments); finishTut(false); };
+  /* keine Nebenwirkungen auf Speicher, Achievements, Protokoll */
+  const _ao = achOff; achOff = function(){ return G.on || _ao.apply(this, arguments); };
+  const _al = alog; alog = function(){ if(G.on) return; return _al.apply(this, arguments); };
+  { const f = c3SaveNow; c3SaveNow = function(){ if(G.on) return; return f.apply(this, arguments); }; }
+  { const f = c3SaveSoon; c3SaveSoon = function(){ if(G.on) return; return f.apply(this, arguments); }; }
+  { const f = c3SaveDrop; c3SaveDrop = function(){ if(G.on) return; return f.apply(this, arguments); }; }
+  { const f = c3SaveBackup; c3SaveBackup = function(){ if(G.on) return; return f.apply(this, arguments); }; }
+  /* Menü: Quit run wird Leave tutorial */
+  const _om = openMenu;
+  openMenu = function(){ const r = _om.apply(this, arguments); if(G.on){ try { menuTut(); } catch(e){} } return r; };
+  document.addEventListener('pointerover', ev => { if(!G.on) return; const a = arch(); if(!a || !a.el || !a.el.contains(ev.target)) return; if(ev.target.closest('.intent')) G.hov.intent = true; if(ev.target.closest('.status')) G.hov.status = true; }, true);
+  document.addEventListener('pointerdown', () => { if(G.on) G.lastAct = now(); }, true);
+  document.addEventListener('keydown', ev => { if(G.on) G.lastAct = now(); }, true);
+}
+function menuTut(){
+  const q = document.getElementById('mQuit'), r = document.getElementById('mRestart'), pl = document.getElementById('mPlayersBtn');
+  if(r) r.style.display = 'none'; if(pl) pl.style.display = 'none';
+  if(q){ const small = q.querySelector('small'); if(small) small.textContent = 'Back to the title screen'; const lab = [...q.childNodes].find(n => n.nodeType === 3 && n.textContent.trim()); if(lab) lab.textContent = 'Leave tutorial'; else { const b = q.querySelector('b,span'); if(b && b !== small) b.textContent = 'Leave tutorial'; }
+    if(!q._tutBound){ q._tutBound = true; document.getElementById('menu').addEventListener('click', ev => { if(G.on && ev.target.closest && ev.target.closest('#mQuit')){ ev.stopPropagation(); ev.preventDefault(); try { closeMenu(); } catch(e){} finishTut(false); } }, true); } }
+}
+/* Speicherzugriffe im Tutorial: nur dc-tips darf schreiben */
+function guards(on){
+  if(on){
+    Storage.prototype.setItem = function(k){ if(G.on && this === LS && k !== TIPS_KEY) return; return _lsSet.apply(this, arguments); };
+    Storage.prototype.removeItem = function(k){ if(G.on && this === LS && k !== TIPS_KEY) return; return _lsRem.apply(this, arguments); };
+  } else { Storage.prototype.setItem = _lsSet; Storage.prototype.removeItem = _lsRem; }
+}
+
+/* ---------- Start / Ende ---------- */
+async function tutStart(){
+  if(G.on) return;
+  closeDlg();
+  try { hideOverlay(); } catch(e){}
+  Object.assign(G, {on:true, step:0, pressed:false, won:false, ended:false, hov:{}, lastAct:now(), calmAt:0, started:Date.now()});
+  STEPS.forEach(s => { s.t0 = 0; s.hinted = false; s.shownOnce = false; });
+  guards(true); install();
+  G.seenBak = [...SEEN]; G.endAsk = OPT.endAsk; OPT.endAsk = 0;
+  dispatch({t:'start', seed:20261219, roles:{knight:'host'}, party:['knight'], specs:{knight:'barbarian'}, mode:'solo'});
+  for(let i = 0; i < 100 && !(S.runActive && hero() && !busy()); i++) await sleepMs(40);
+  S.room = 1; try { updateBiomeLabel(); } catch(e){}
+  layer(); clearVisuals(); cur = null; shownKey = '';
+  if(!raf) raf = requestAnimationFrame(tick);
+  startFight('normal').catch(e => console.error('tutorial fight', e));
+}
+function finishTut(done){
+  if(!G.on) return;
+  G.on = false; cancelAnimationFrame(raf); raf = 0;
+  try { SEEN.clear(); (G.seenBak || []).forEach(k => SEEN.add(k)); } catch(e){}
+  try { OPT.endAsk = G.endAsk; } catch(e){}
+  guards(false);
+  document.querySelectorAll('#hand .card.tutLock,#endTurn.tutLock').forEach(el => el.classList.remove('tutLock'));
+  if(L){ L.remove(); L = null; ringEls = []; arrowEl = null; bubEl = null; blockEl = null; skipEl = null; }
+  shownKey = '';
+  const o = tipsLoad(); o.tutAsked = true; o.tutDone = true; tipsSave(o);
+  try { resetRunState(); $('#playerSide').innerHTML = ''; S.runActive = false; S.mode = 'solo'; } catch(e){ console.error(e); }
+  try { showTitle(); } catch(e){ console.error(e); }
+  if(done) setTimeout(() => dlg(T.doneT, T.doneX, [{t:T.doneRun, fn:() => { dropLayerIfIdle(); try { showSoloSelect(); } catch(e){} }}, {t:T.doneMenu, sec:true, fn:() => setTimeout(dropLayerIfIdle, 0)}]), 250);
+}
+function askSkip(){
+  const bg = dlg('Skip tutorial', T.skipQ, [{t:T.skipYes, sec:true, fn:() => finishTut(false)}, {t:T.skipNo, fn:() => {}}]);
+}
+
+/* ---------- Titel: Erststart-Frage, How to play ---------- */
+function firstRun(){
+  try {
+    if(LS.getItem('abyssRunSave') || LS.getItem('abyssRunSave2') || LS.getItem('abyssRunSave3')) return false;
+    if(storedSeen().length) return false;
+    const al = JSON.parse(LS.getItem(ALOG_KEY) || 'null'); if(al && Array.isArray(al.s) && al.s.some(x => x && Array.isArray(x.l) && x.l.some(t => /run start/.test(t)))) return false;
+    for(let i = 0; i < LS.length; i++){ const k = LS.key(i); if(/^abyss(Run|Slot)/i.test(k) && k !== 'abyssSlotCur') return false; if(k === 'abyssAch' && /"got":\{"/.test(LS.getItem(k))) return false; }
+  } catch(e){}
+  return true;
+}
+function askFirst(){
+  if(!avail() || G.on || NET.room) return;
+  const o = tipsLoad(); if(o.tutAsked) return;
+  if(!document.body.classList.contains('ontitle')) return;
+  o.tutAsked = true; tipsSave(o);
+  if(!firstRun()) return;
+  dlg(T.askT, T.askX, [{t:T.askYes, fn:() => tutStart()}, {t:T.askNo, sec:true, fn:() => setTimeout(dropLayerIfIdle, 0)}], T.askFoot);
+}
+const _st = showTutorial;
+showTutorial = function(){
+  if(!avail() || G.on || NET.room || !document.body.classList.contains('ontitle')) return _st.apply(this, arguments);
+  dlg(T.chT, '', [{t:T.chPlay, fn:() => tutStart()}, {t:T.chRead, sec:true, fn:() => { dropLayerIfIdle(); _st(); }}, {t:T.chBack, sec:true, fn:() => setTimeout(dropLayerIfIdle, 0)}]);
+};
+const _sti = showTitle;
+showTitle = function(){ const r = _sti.apply(this, arguments); if(avail() && !G.on) setTimeout(() => { try { askFirst(); } catch(e){ console.error(e); } }, 450); return r; };
+if(avail()) setTimeout(() => { try { askFirst(); } catch(e){} }, 900);
+window.tutStart = tutStart;
+})();
