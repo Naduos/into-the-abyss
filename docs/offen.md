@@ -13,7 +13,7 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 ## Noch zu erledigen (technisch)
 - **Ruckeln mit 4 Helden (Punkt 2) Rest:** Bosse + Ommathra-Finale nicht gemessen (Ommathra startet im Messskript nicht, eigener Startweg nötig). Bekannte Posten: soulHud baut bei jedem renderHand neu auf, renderHand läuft 3× je gespielter Karte, Layout-Lesungen in AX.box und fitEnemySide. Messwerkzeug: `docs/nachtschicht/2_bericht.md`.
 - **Schadensvorschau (Punkt 3) Rest:** Flüche/Hex auf der Hand, HP-Lock/Undying, Event-Gegner, andere Raumstufen, Vorschau des eigenen Kartenschadens nicht geprüft. Audit-Werkzeug `tests/incaudit/` (Aufruf in der ersten Zeile von drv.py). Malgrath-Execution-Plakette zeigt die anstehende Haste-Verurteilung noch nicht.
-- **Exe Fenstermodus:** erledigt mit 0.9.11 (Nutzer bestätigt: Fenster mit Rahmen, verschiebbar).
+- **Exe Fenstermodus:** Rahmen da, aber Fenster landet bei (0,0) → Titelleiste über dem Bildschirmrand (Log vom PC). Fix: `docs/patches/main_web_gd_titelleiste.patch` (gemerkte Position nur, wenn Titelleiste sichtbar, sonst mittig). Noch nicht veröffentlicht.
 - Koop-Bedienung (Punkt 5) nur im Solo mit 4 Helden getestet, Koop nicht live.
 
 ## Hinweise für die Arbeit in Claude Code (PC)
