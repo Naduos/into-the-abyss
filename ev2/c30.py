@@ -191,6 +191,7 @@ _js += '\n' + open(_D + 'art_fix1218.js').read()
 _js += '\n' + open(_D + 'art_fix1219.js').read()   # 19.12.: Kartenbilder Paket 2
 _js += '\n' + open(_D + 'perf1218.js').read()   # 18.12.: weniger Ruckeln beim Kartenziehen   # 18.12.: neue Kartenbilder   # 18.12.: Incoming-Box mit Hex, Poison ohne Block, DoT-Totenkopf   # 18.12.: durch Edelsteine erhoehte Zahlen gruen   # 15.12.: Runebinder-stats-Wrapper zuletzt (aeusserster), nach Resonating
 _js += '\n' + open(_D + 'txtstyle.js').read()   # 18.12.: einheitliche Wortwahl/Hervorhebung im Kartentext (ALL/all, per, +N, Keywords), aeusserster cardDesc-Wrapper
+_js += '\n' + open(_D + 'multihero.js').read()   # 19.12.: Mehrere Helden: Plaketten, Shift+1-4, Auto-Wechsel, End-Turn-Rueckfrage
 _js += '\n' + open(_D + 'incfix19.js').read()   # 19.12.: Bloodroot vor Sprout-Angriffen in der Helden-Schadensvorschau
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
@@ -1033,6 +1034,10 @@ R("""      <button class="mbtn" id="mBack">Back</button>
       <button class="mbtn" id="mBack">Back</button>
     </div>
     <div id="mConfirm" """)
+# 19.12.: Mehrere Helden: zwei Optionen (Auto-Wechsel, Rueckfrage bei End Turn), nur lokal (OPT), nichts im Sync
+R("""      <div class="orow"><span>Show hotkeys on cards</span><div class="seg" id="optKeys"><button data-v="1">On</button><button data-v="0">Off</button></div></div>""", """      <div class="orow"><span>Show hotkeys on cards</span><div class="seg" id="optKeys"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="orow"><span>Auto-switch hero</span><div class="seg" id="optAutoHero"><button data-v="1">On</button><button data-v="0">Off</button></div></div>
+      <div class="orow"><span>Ask before ending turn</span><div class="seg" id="optEndAsk"><button data-v="1">On</button><button data-v="0">Off</button></div></div>""")
 # 01.12.: Boss-Phasenwechsel (Ketten-Schwelle) würfelt den Intent NICHT sofort neu – der gezeigte Intent bleibt und wird ausgeführt,
 # der neue Phasen-Intent kommt beim normalen Würfeln am Ende des Gegnerzugs (turn = 0 → erster Phasenzug). Gilt für Malgrath und Khepri.
 R("""    e.turn = 0; rollIntent(e);""", """    e.turn = 0; updateUnit(e);""")
