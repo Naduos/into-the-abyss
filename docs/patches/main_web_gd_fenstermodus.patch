@@ -1,0 +1,115 @@
+--- a/source/godot/ui/web.gd
++++ b/source/godot/ui/web.gd
+@@ -85,21 +85,78 @@
+ 
+ ## Anzeige: Fenster / Vollbild. (Exklusives Vollbild und ein randloses Fenster funktionieren mit dem
+ ## eingebauten Browserfenster nicht – beides wurde entfernt; alte Einstellung "borderless" = Vollbild.)
++## Godot 4.4 / Windows hält JEDES Fenster, dessen Außenmaße genau dem Bildschirm entsprechen, selbst für
++## "Vollbild" (WM_WINDOWPOSCHANGED setzt wd.fullscreen). Dann ignoriert es size/position, und beim Wechsel
++## auf "Fenster" springt es auf dieselbe Bildschirmgröße zurück und setzt am Ende wieder den randlosen
++## Vollbild-Stil -> das Fenster bleibt scheinbar Vollbild und lässt sich nicht ziehen. Darum:
++##  - Vollbild nur aus einem normalen, kleineren Fenster betreten (dann merkt sich Godot eine brauchbare Größe),
++##  - beim Verlassen eine Maximalgröße unter Bildschirmgröße setzen, Ergebnis prüfen und notfalls über
++##    "maximiert" ausbrechen, danach Größe/Position aus dem Speicher (oder 1280×720 zentriert) setzen.
++const WIN_DEFAULT := Vector2i(1280, 720)
++var _disp_req := 0
++
+ func _display(mode: String) -> void:
++	_disp_req += 1
++	var req := _disp_req
+ 	var w := get_window()
+-	var scr := DisplayServer.window_get_current_screen()
++	var before := w.mode
+ 	match mode:
+ 		"fullscreen", "borderless":
+ 			w.borderless = false
++			if w.mode == Window.MODE_FULLSCREEN: return
++			if w.mode != Window.MODE_WINDOWED or _too_big(w.size):
++				w.mode = Window.MODE_WINDOWED
++				_apply_window_rect(true)
++				await get_tree().process_frame
++				if req != _disp_req: return
+ 			w.mode = Window.MODE_FULLSCREEN
+ 		_:
+-			var was_big := w.mode != Window.MODE_WINDOWED or w.borderless
++			var was_big := w.mode != Window.MODE_WINDOWED or w.borderless or _too_big(w.size)
++			if not was_big: return
++			w.max_size = _usable_rect().size * 95 / 100      # Windows begrenzt so jede Größenänderung unter Bildschirmgröße
+ 			w.mode = Window.MODE_WINDOWED
+ 			w.borderless = false
+-			if was_big:
+-				var saved := _saved_window()
+-				w.size = saved.get("size", Vector2i(1280, 720))
+-				w.position = saved.get("pos", DisplayServer.screen_get_position(scr) + (DisplayServer.screen_get_size(scr) - w.size) / 2)
++			await get_tree().process_frame
++			if req != _disp_req: w.max_size = Vector2i(); return
++			if w.mode != Window.MODE_WINDOWED:               # hängt im "Vollbild" fest -> über "maximiert" ausbrechen
++				w.mode = Window.MODE_MAXIMIZED
++				await get_tree().process_frame
++				w.mode = Window.MODE_WINDOWED
++				await get_tree().process_frame
++				if req != _disp_req: w.max_size = Vector2i(); return
++			_apply_window_rect(true)
++			await get_tree().process_frame
++			w.max_size = Vector2i()
++	print("display: ", mode, " mode ", before, " -> ", w.mode, " size=", w.size, " pos=", w.position, " screen=", _usable_rect())
++
++## Nutzbare Fläche (ohne Taskleiste) des Bildschirms, auf dem das Fenster gerade ist.
++func _usable_rect() -> Rect2i:
++	var r := DisplayServer.screen_get_usable_rect(DisplayServer.window_get_current_screen())
++	if r.size.x < 640 or r.size.y < 360:
++		var scr := DisplayServer.window_get_current_screen()
++		r = Rect2i(DisplayServer.screen_get_position(scr), DisplayServer.screen_get_size(scr))
++	if r.size.x < 640 or r.size.y < 360: r = Rect2i(0, 0, 7680, 4320)   # keine Bildschirmdaten -> nichts begrenzen
++	return r
++
++## Fenster (Innenmaß) so groß wie die nutzbare Fläche -> zählt nicht als Fenstergröße.
++func _too_big(s: Vector2i) -> bool:
++	var u := _usable_rect().size
++	return s.x >= u.x - 16 or s.y >= u.y - 40
++
++## Gemerkte (oder 1280×720) Größe, passend auf den Bildschirm, gemerkte Position oder zentriert.
++func _apply_window_rect(center_if_unknown: bool) -> void:
++	var w := get_window()
++	var u := _usable_rect()
++	var d := _saved_window()
++	var maxs := u.size * 9 / 10
++	var s: Vector2i = d.get("size", WIN_DEFAULT)
++	if _too_big(s): s = WIN_DEFAULT
++	s = Vector2i(clampi(s.x, mini(640, maxs.x), maxs.x), clampi(s.y, mini(360, maxs.y), maxs.y))
++	w.size = s
++	if d.has("pos") and u.encloses(Rect2i(d["pos"], Vector2i(80, 30))):
++		w.position = d["pos"]
++	elif center_if_unknown:
++		w.position = u.position + (u.size - s) / 2
+ 
+ # ---------- Fenstergröße merken ----------
+ func _tick_window_save(delta: float) -> void:
+@@ -110,6 +167,7 @@
+ func _save_window() -> void:
+ 	var w := get_window()
+ 	if w.mode != Window.MODE_WINDOWED or w.borderless: return
++	if _too_big(w.size): return                         # nie eine Vollbild-/Bildschirmgröße als Fenstergröße merken
+ 	var cf := ConfigFile.new()
+ 	cf.set_value("window", "size", w.size)
+ 	cf.set_value("window", "pos", w.position)
+@@ -118,7 +176,7 @@
+ func _saved_window() -> Dictionary:
+ 	var cf := ConfigFile.new()
+ 	if cf.load(WIN_CFG) != OK: return {}
+-	var s: Vector2i = cf.get_value("window", "size", Vector2i(1280, 720))
++	var s: Vector2i = cf.get_value("window", "size", WIN_DEFAULT)
+ 	var p: Vector2i = cf.get_value("window", "pos", Vector2i(-99999, -99999))
+ 	s = Vector2i(clampi(s.x, 640, 7680), clampi(s.y, 360, 4320))
+ 	var d := {"size": s}
+@@ -131,9 +189,7 @@
+ func _restore_window() -> void:
+ 	var w := get_window()
+ 	if w.mode != Window.MODE_WINDOWED: return
+-	var d := _saved_window()
+-	if d.has("size"): w.size = d["size"]
+-	if d.has("pos"): w.position = d["pos"]
++	if FileAccess.file_exists(WIN_CFG) or _too_big(w.size): _apply_window_rect(false)
+ 
+ # ---------- Programmdateien selbst aktualisieren (exe/DLL) ----------
+ ## Die pck-Updates können die exe nicht ändern (z. B. das Symbol im Explorer). Steht in latest.json

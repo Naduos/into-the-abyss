@@ -13,8 +13,7 @@ Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Ne
 ## Noch zu erledigen (technisch)
 - **Ruckeln mit 4 Helden (Punkt 2) Rest:** Bosse + Ommathra-Finale nicht gemessen (Ommathra startet im Messskript nicht, eigener Startweg nötig). Bekannte Posten: soulHud baut bei jedem renderHand neu auf, renderHand läuft 3× je gespielter Karte, Layout-Lesungen in AX.box und fitEnemySide. Messwerkzeug: `docs/nachtschicht/2_bericht.md`.
 - **Schadensvorschau (Punkt 3) Rest:** Flüche/Hex auf der Hand, HP-Lock/Undying, Event-Gegner, andere Raumstufen, Vorschau des eigenen Kartenschadens nicht geprüft. Audit-Werkzeug `tests/incaudit/` (Aufruf in der ersten Zeile von drv.py). Malgrath-Execution-Plakette zeigt die anstehende Haste-Verurteilung noch nicht.
-- **Exe Fenstermodus:** Nutzer meldet (19.12.), dass Windowed in der exe nicht geht (F11 und Optionen). Analyse läuft/Bericht `/tmp/win/bericht.md`; Fix betrifft `source/godot/ui/web.gd` auf `main`.
-- **Kartenrücken-Speicherung:** „It That Ascends“ wird nach Neustart abgewählt (19.12. gemeldet), Fix in Arbeit.
+- **Exe Fenstermodus (19.12.):** Fix als Patch für `main` bereit: `docs/patches/main_web_gd_fenstermodus.patch` (Bericht daneben). Beim nächsten Release vor `release.sh` auf `main` anwenden: `cd /home/claude/main && git apply /home/claude/dev/docs/patches/main_web_gd_fenstermodus.patch` (normales Update reicht, keine neue exe). Danach Nutzer testen lassen: F11 hin und her, Optionen Fullscreen/Window, maximiert → Fullscreen → Window, Neustart im Vollbild → Window; bei Problemen godot.log (Zeilen „display:“).
 - Koop-Bedienung (Punkt 5) nur im Solo mit 4 Helden getestet, Koop nicht live.
 
 ## Hinweise für die Arbeit in Claude Code (PC)
