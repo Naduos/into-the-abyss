@@ -1,5 +1,6 @@
 // Findet alte Kartenbild-Literale (Zeichenketten), die durch ART_V2 ersetzt werden. stdin: JSON {src, keys, skip}; stdout: JSON [[start,end,key],...]
-const acorn = require(process.env.ACORN || '/opt/npm-tools/node_modules/acorn');
+let acorn; for(const p of [process.env.ACORN, __dirname + '/../tools/node_modules/acorn', '/home/claude/dev/tools/node_modules/acorn', 'acorn', '/opt/npm-tools/node_modules/acorn'].filter(Boolean)){ try { acorn = require(p); break; } catch(e){} }
+if(!acorn) throw new Error('acorn fehlt (cd tools && npm install)');
 const inp = JSON.parse(require('fs').readFileSync(0, 'utf8'));
 const keys = new Set(inp.keys), skip = new Set(inp.skip || []);
 const MIN = 60;
