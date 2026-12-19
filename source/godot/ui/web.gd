@@ -127,7 +127,25 @@ func _display(mode: String) -> void:
 			_apply_window_rect(true)
 			await get_tree().process_frame
 			w.max_size = Vector2i()
+			await _restore_frame(req)
 	print("display: ", mode, " mode ", before, " -> ", w.mode, " size=", w.size, " pos=", w.position, " screen=", _usable_rect())
+
+## Nach dem Verlassen des Vollbilds behält Windows manchmal den randlosen Fensterstil (keine Titelleiste,
+## Fenster nicht verschiebbar). Rand einmal aus- und wieder einschalten zwingt Godot, den normalen Stil neu zu setzen.
+func _restore_frame(req: int) -> void:
+	var w := get_window()
+	if w.mode != Window.MODE_WINDOWED: return
+	var pos := w.position
+	var sz := w.size
+	w.borderless = true
+	await get_tree().process_frame
+	if req != _disp_req: return
+	w.borderless = false
+	await get_tree().process_frame
+	if req != _disp_req: return
+	w.size = sz
+	w.position = pos
+	print("display: frame restored borderless=", w.borderless, " size=", w.size, " pos=", w.position)
 
 ## Nutzbare Fläche (ohne Taskleiste) des Bildschirms, auf dem das Fenster gerade ist.
 func _usable_rect() -> Rect2i:
