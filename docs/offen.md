@@ -3,7 +3,7 @@
 Diese Liste ist der Einstieg für die nächste Sitzung. Erledigtes streichen, Neues ergänzen.
 
 ## Wartet auf Freigabe/Entscheidung des Nutzers
-- **Gegner-Grafiken (Nachtschicht Punkt 6):** Lich King + Phylactery, Necromancer, Vampire Lord, Bramble Golem, Briarblade/Thornblade neu gezeichnet. Code: `docs/nachtschicht/6/neu/*.js`, Vergleiche `docs/nachtschicht/6/*_vergleich.png`, Übersicht `uebersicht.png`, Bericht `docs/nachtschicht/6_bericht.md`. Einbau: Dateien nach `ev2/c30/` kopieren, in `ev2/c30.py` nach night.js/forest.js einhängen (oder Blöcke ersetzen), `artguard --update`, bauen. Fragen: Geister (Moaning Wraith, Banshee, Phantom Shade, 2,5) bewusst behalten? ~28 alte unerreichbare Gegner-SVGs (grunt, slimeling, hydra …) löschen?
+- **Gegner-Grafiken (Punkt 6):** eingebaut und mit 0.9.11 veröffentlicht (19.12.). Offen: Geister (Moaning Wraith, Banshee, Phantom Shade) bewusst behalten? ~28 alte unerreichbare Gegner-SVGs löschen?
 - **Balance (Punkt 7):** Bericht `docs/nachtschicht/7_bericht.md`, Grafik `7_siegquote.png`. 8 Wertvorschläge als Hypothesen, nichts geändert. Auffällig: Melody solo 0 Schaden (Designpunkt), Tidecaller/Executioner/Diss Rapper/Deathbringer/Pop Idol schwach, Thornwarden/Drunk Master stark; Boss 1 tötet 55 % der Bot-Läufe. Größerer Lauf (866 Läufe) liegt auf dem PC des Nutzers: `C:\Users\PS\Documents\into-the-abyss-sim` (start.bat, Ergebnisse in `out\`, Fortschritt `status.json`).
 - **Tutorial (Punkt 8):** gebaut, aber `TUT_ENABLED = false` bis zur Freigabe. Plan: `docs/projekt/tutorial-plan.md` (bzw. `tools/tutorial_plan.md`), offene Fragen 1–5 dort am Ende.
 - **Übergänge (Version 3, nur sanfte Blende):** Entwurf `/tmp/trans3/` (nicht im Repo, bei Bedarf neu bauen), Nutzer hat noch nicht freigegeben.
