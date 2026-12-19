@@ -1,0 +1,21 @@
+acolyte 2362 TOP [('corruptstrike', 19), ('ac2_drone', 12), ('ac2_festering', 11), ('tentacleguard', 10)] PICKED-NEVER-PLAYED ['ac2_manymouths', 'fleshforgotten'] n_distinct_played 41
+assassin 1831 TOP [('stab', 14), ('shadowstep', 11), ('nightblade', 10), ('fade', 9)] PICKED-NEVER-PLAYED ['contractkill', 'c3_twistknife'] n_distinct_played 51
+barbarian 2131 TOP [('axecleave', 30), ('braceyourself', 11), ('deepwound', 11), ('savageroar', 11)] PICKED-NEVER-PLAYED ['bloodletting', 'bbloodlust', 'bloodforblood', 'ironless'] n_distinct_played 44
+celestial 3797 TOP [('celmend', 19), ('holyspark', 17), ('manabarrier', 13), ('starlit', 11)] PICKED-NEVER-PLAYED ['c3_overflow', 'astralinfusion', 'celimmortal'] n_distinct_played 40
+deadeye 2018 TOP [('ar_loosearrow', 14), ('ar_crouch', 13), ('de_lightfeet', 9), ('de_overwatch', 9)] PICKED-NEVER-PLAYED ['de_verdict'] n_distinct_played 43
+deathbringer 1918 TOP [('taintneedle', 19), ('stab', 16), ('toxicmist', 10), ('db2_plaguebite', 9)] PICKED-NEVER-PLAYED ['db3_taintedge', 'bloodcatalyst', 'venomprep', 'contamblood', 'c3_sealedveins'] n_distinct_played 41
+dissrapper 2106 TOP [('sgmiccheck', 26), ('sgduck', 21), ('sghook', 17), ('sgopeningbars', 10)] PICKED-NEVER-PLAYED ['drshots'] n_distinct_played 26
+dreamweaver 2729 TOP [('dw2_hazyshelter', 14), ('dw2_afterimage', 11), ('realitybleeds', 9), ('whispers', 9)] PICKED-NEVER-PLAYED ['premonition', 'dw2_rememberthis', 'c3_daydream', 'madnessveil', 'dw2_dreamerspact', 'lucidgift', 'dw2_luciddreamer'] n_distinct_played 45
+druid 3861 TOP [('naturestouch', 13), ('sp_bear', 10), ('arcanepulse', 8), ('c3_fawnbless', 7)] PICKED-NEVER-PLAYED ['spiritselect', 'ravenprophecy', 'c3_whitehart', 'c3_primal', 'c3_augury', 'c3_attune'] n_distinct_played 59
+drunkmaster 3005 TOP [('dmx_rinse', 11), ('grit', 11), ('dmx_sober', 11), ('drunkenfist', 11)] PICKED-NEVER-PLAYED ['dmtouched', 'dmafterparty', 'pushback', 'comeatme', 'dmx_haze'] n_distinct_played 45
+elemental 2678 TOP [('embershot', 17), ('frostneedle', 16), ('sparkinit', 12), ('estaticarmor', 8)] PICKED-NEVER-PLAYED [] n_distinct_played 41
+gladiator 2573 TOP [('gcounterattack', 26), ('gshieldup', 18), ('gdefstance', 11), ('gquickjab', 10)] PICKED-NEVER-PLAYED ['gshieldexpl'] n_distinct_played 49
+knockout 1769 TOP [('mouthguard', 19), ('grit', 14), ('ko_again', 12), ('handwraps', 12)] PICKED-NEVER-PLAYED ['ko_prep', 'ko_focus', 'ko_tactics', 'ko_corner', 'ko_tricked'] n_distinct_played 41
+melody 5069 TOP [('sgcue', 23), ('sgsoftchord', 20), ('sghum', 18), ('sgprelude', 10)] PICKED-NEVER-PLAYED ['sgoctave', 'sgsingsong'] n_distinct_played 30
+nightfighter 2758 TOP [('brassknucks', 30), ('suckerpunch', 13), ('loosentie', 11), ('sfg_shakedown', 9)] PICKED-NEVER-PLAYED ['sfg_price'] n_distinct_played 47
+popidol 1612 TOP [('sghighnote', 19), ('sgpose', 16), ('sgwarmup', 10), ('sgcatchyhook', 10)] PICKED-NEVER-PLAYED ['sgbigreveal', 'sgextset', 'sgshowstop', 'sggrandfinale'] n_distinct_played 32
+rift 2779 TOP [('ra_riftshot', 20), ('ra_waystone', 11), ('ra_shardfall', 10), ('ra_shardvolley', 8)] PICKED-NEVER-PLAYED [] n_distinct_played 41
+stormweaver 3422 TOP [('sparkarrow', 35), ('sw_crackleshot', 12), ('ar_crouch', 8), ('sw_sparkscreen', 6)] PICKED-NEVER-PLAYED ['sw_calllightning', 'sw_highvoltage', 'sw_skyfall'] n_distinct_played 41
+templar 3453 TOP [('shieldfaith', 16), ('pholystrike', 12), ('blessedarmor', 10), ('retribution', 10)] PICKED-NEVER-PLAYED [] n_distinct_played 44
+thief 2750 TOP [('cointoss', 12), ('tcheapshot', 9), ('precision', 9), ('th2_knucklebones', 9)] PICKED-NEVER-PLAYED ['fatpurse'] n_distinct_played 43
+tidecaller 1746 TOP [('undertow', 22), ('summonspawn', 20), ('brineshield', 19), ('abyssalward', 11)] PICKED-NEVER-PLAYED ['callabyss', 'bloodwater', 'summonleviathan', 'tentaclewall', 'abyssfusion', 'heartabyss', 'c3_consumebrood', 'summonassassin'] n_distinct_played 34

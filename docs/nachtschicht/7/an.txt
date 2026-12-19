@@ -1,0 +1,26 @@
+runs 268 errs-JS(ohne CSS) 89 stuck 0
+Thornwarden    solo[n=8 Ø13.6 B10:50% B20:0% W:0] grp[n=16 Ø14.3 B10:31% B20:12% W:0] dmg/R 33 blk/R 29 taken/R 6 dead 96%
+Barbarian      solo[n=8 Ø11.6 B10:25% B20:0% W:0] grp[n=15 Ø10.1 B10:7% B20:0% W:0] dmg/R 40 blk/R 7 taken/R 9 dead 100%
+Gladiator      solo[n=8 Ø11.2 B10:12% B20:0% W:0] grp[n=16 Ø11.0 B10:12% B20:0% W:0] dmg/R 38 blk/R 20 taken/R 5 dead 100%
+Celestial      solo[n=8 Ø11.0 B10:12% B20:0% W:0] grp[n=15 Ø10.9 B10:13% B20:7% W:0] dmg/R 19 blk/R 5 taken/R 13 dead 96%
+Rift           solo[n=7 Ø10.7 B10:29% B20:0% W:0] grp[n=13 Ø12.2 B10:23% B20:8% W:0] dmg/R 27 blk/R 14 taken/R 6 dead 95%
+Elemental      solo[n=8 Ø10.2 B10:12% B20:0% W:0] grp[n=14 Ø13.9 B10:29% B20:14% W:0] dmg/R 31 blk/R 11 taken/R 5 dead 100%
+Street Fighter solo[n=7 Ø10.1 B10:14% B20:0% W:0] grp[n=14 Ø14.6 B10:21% B20:21% W:0] dmg/R 41 blk/R 11 taken/R 11 dead 100%
+Deadeye        solo[n=7 Ø9.7 B10:0% B20:0% W:0] grp[n=12 Ø12.9 B10:42% B20:0% W:0] dmg/R 33 blk/R 11 taken/R 7 dead 100%
+Drunk Master   solo[n=7 Ø9.6 B10:14% B20:0% W:0] grp[n=14 Ø13.8 B10:43% B20:0% W:0] dmg/R 27 blk/R 10 taken/R 7 dead 100%
+Dreamweaver    solo[n=7 Ø9.4 B10:0% B20:0% W:0] grp[n=16 Ø15.0 B10:31% B20:19% W:0] dmg/R 37 blk/R 7 taken/R 5 dead 91%
+Stormweaver    solo[n=7 Ø9.1 B10:14% B20:0% W:0] grp[n=14 Ø10.8 B10:14% B20:7% W:0] dmg/R 36 blk/R 19 taken/R 8 dead 95%
+Executioner    solo[n=8 Ø9.1 B10:0% B20:0% W:0] grp[n=15 Ø9.3 B10:7% B20:0% W:0] dmg/R 36 blk/R 5 taken/R 6 dead 100%
+Acolyte        solo[n=7 Ø8.4 B10:14% B20:0% W:0] grp[n=16 Ø12.4 B10:19% B20:6% W:0] dmg/R 28 blk/R 13 taken/R 5 dead 100%
+Pop Idol       solo[n=7 Ø8.1 B10:14% B20:0% W:0] grp[n=12 Ø9.4 B10:8% B20:0% W:0] dmg/R 24 blk/R 12 taken/R 5 dead 100%
+Tidecaller     solo[n=7 Ø8.0 B10:0% B20:0% W:0] grp[n=16 Ø10.6 B10:6% B20:0% W:0] dmg/R 29 blk/R 9 taken/R 6 dead 100%
+Druid          solo[n=8 Ø7.9 B10:0% B20:0% W:0] grp[n=13 Ø14.0 B10:31% B20:8% W:0] dmg/R 22 blk/R 11 taken/R 12 dead 100%
+Deathbringer   solo[n=7 Ø7.1 B10:0% B20:0% W:0] grp[n=16 Ø10.2 B10:12% B20:0% W:0] dmg/R 38 blk/R 5 taken/R 8 dead 100%
+Knockout       solo[n=7 Ø7.1 B10:0% B20:0% W:0] grp[n=14 Ø12.0 B10:29% B20:7% W:0] dmg/R 31 blk/R 1 taken/R 12 dead 95%
+Thief          solo[n=7 Ø7.0 B10:0% B20:0% W:0] grp[n=15 Ø12.6 B10:27% B20:7% W:0] dmg/R 37 blk/R 12 taken/R 9 dead 95%
+Diss Rapper    solo[n=7 Ø5.1 B10:0% B20:0% W:0] grp[n=13 Ø11.7 B10:8% B20:8% W:0] dmg/R 20 blk/R 12 taken/R 7 dead 100%
+Melody         solo[n=7 Ø1.1 B10:0% B20:0% W:0] grp[n=13 Ø10.8 B10:23% B20:0% W:0] dmg/R 0 blk/R 13 taken/R 7 dead 100%
+deaths:
+[('Malgrath, the Hollow King', 40), ('Khepri, the Sun Devourer', 33), ('Vaelor, the Aegis Colossus', 30), ('Morrgan the Shapeshifter', 27), ('Archimedes Gearheart, the Clockwork King', 27), ('Storm Rune-Shaman', 9), ('Bramble Golem', 9), ('Scarab Queen', 7), ('Mirage Djinn', 7), ('Piston Brute', 6), ('Gearwork Twins', 5), ('Elder Thornwood', 5), ('Lich King', 3), ('Briarblade Twins', 3), ('Grimhorn & Rider', 3), ('Phantom Duelist', 3), ('Saguaro Brute', 2), ('Ghoul Ravager', 2), ('Dwarf Shieldwall', 2), ('Gatehouse Automaton', 2), ('Scarab Shieldback', 2), ('The Grand Marionettist', 2), ('Bramblefist Vine', 2), ('Colossal Sandworm', 2), ('Grave Warden', 2)]
+wins 0 of 268
+by n: {1: (154, 0, 8.9), 2: (77, 0, 10.4), 4: (37, 0, 13.8)}
