@@ -1085,6 +1085,9 @@ R("""if(tx && taunter === h)""", """if(tx && (c3DuelTaunter(e) || taunter) === h
 R("""if(tx && (c3DuelTaunter(e) || taunter) === h) list.push(hitFor(tx));""", """if(tx && (c3DuelTaunter(e) || taunter) === h){ const tx2 = c3TauntPrev(e, tx); if(tx2) list.push(hitFor(tx2)); }   // Taunt-Schlag nach noch liegenden Fallen
     try { if(typeof incExtraHits === 'function') for(const xv of incExtraHits(e, h)) list.push(hitFor(xv)); } catch(x){}""")
 R("""(u.hero ? !!et : !!tauntHero())""", """(u.hero ? !!et : !!tauntHero() && !c3DuelTaunter(u))""")
+# 19.12.: Treffer, die VOR der Gegneraktion fallen (Bramble-Grip-Tick), stehen vor dem Angriff in der Trefferliste (Guard-Reihenfolge)
+R("""    const afx = v => { if(e.status.overgrown)""", """    try { if(typeof incPreHits === 'function') for(const xv of incPreHits(e, h)) list.push(hitFor(xv)); } catch(x){}
+    const afx = v => { if(e.status.overgrown)""")
 
 # Thief Lucky Streak: Wuerfe vor Schaden/Block der Karte; Schadensvorschau zeigt Bereich
 R("""const KX = krPre(h, c, s, d, target, recipient);""", """const KX = krPre(h, c, s, d, target, recipient); await thRollPhase(h, c, s, d, KX, recipient);""")

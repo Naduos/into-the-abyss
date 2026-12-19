@@ -570,8 +570,12 @@ window.EL_NOTES = {
 { const _sfMd = startFight; startFight = async function(){ const r = await _sfMd.apply(this, arguments); try { if((S.enemies || []).some(x => x.elk === 'miragedjinn')) mdSync(); } catch(x){} return r; }; }
 /* 06.12.: Rally-Strength, die ein allein stehender Gegner VOR seinem eigenen Angriff auf sich legt (Scarab Queen „Royal Mandible“,
    Taktiker „Battle Cry“), zählt in Intent und Schadensvorschau schon mit (vorher 1 zu wenig angezeigt). Nur Anzeige, Zustand bleibt gleich. */
-const c3RallySelf = e => { const it = e && e.intent; const A = it && it.rallyStr && it.dmg && !e.dead && !e.frozen && !e.mindStun && !e.intentDone ? alive() : null;
-  return A && A.length === 1 && A[0] === e ? it.rallyStr : 0; };
+const c3RallySelf = e => { const it = e && e.intent; if(!it || e.dead) return 0; const L = alive(); let r = 0;
+  if(it.rallyStr && it.dmg && !e.frozen && !e.mindStun && !e.intentDone && L.length === 1 && L[0] === e) r += it.rallyStr;
+  /* 19.12.: Rally eines Verbündeten, der VOR diesem Gegner handelt (Mother Fern „Fern Blessing“, Drummer, War Horn): Stärke liegt schon beim Angriff */
+  if(!e.intentDone && it.dmg){ const i = L.indexOf(e); for(let k = 0; k < i; k++){ const o = L[k], oi = o.intent;
+    if(oi && oi.rallyStr && !o.dead && !o.frozen && !o.mindStun && !o.intentDone && !(oi.needsAegis && !o.status.aegis)) r += oi.rallyStr; } }
+  return r; };
 function c3WithRally(list, fn){
   const hold = [];
   for(const e of list){ const r = c3RallySelf(e); if(r){ hold.push([e, 'strength' in e.status, e.status.strength]); e.status.strength = (e.status.strength || 0) + r; } }
