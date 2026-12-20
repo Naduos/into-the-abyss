@@ -81,6 +81,9 @@ const STUBS = {renderHand:NOOP, refreshUI:NOOP, renderHeroSwitch:NOOP, updateCou
 function bnd(orig, name){
   return function(){
     if(!MX || MX.depth) return orig.apply(this, arguments);
+    /* 20.12.: Leistung – reine Anzeige-Funktionen (UIMAP) zeichnen in der Vorschau-Simulation (PREVIEW) nichts; vorher je Karte ~90x
+       Zustandstausch (inReal) + alle updateUnit-Huellen fuer nichts. Vergleich: window.OM_UIFULL = true schaltet den alten Weg ein. */
+    if(PREVIEW && UIMAP.has(name) && !window.OM_UIFULL) return;
     const a = Array.prototype.slice.call(arguments), sh = a.some(isSh), hasP = a.some(x => x === MX.P);
     const t = a[0];
     if(name === 'killEnemy' && isSh(t)) return;                     // Helden sterben ueber checkHeroDeaths (nach der Aktion)
