@@ -1,0 +1,1446 @@
+{
+ "nodes": [
+  {
+   "id": "start",
+   "x": 800,
+   "y": 820,
+   "k": "start",
+   "c": 0,
+   "n": "Start",
+   "d": "",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "V1",
+   "x": 800,
+   "y": 708,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality"
+  },
+  {
+   "id": "VH1",
+   "x": 742,
+   "y": 618,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Leben)"
+  },
+  {
+   "id": "VB1",
+   "x": 858,
+   "y": 618,
+   "k": "s",
+   "c": 1,
+   "n": "Brace",
+   "d": "Runde 1 jedes Kampfes: +2 Block.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Block)"
+  },
+  {
+   "id": "VC",
+   "x": 800,
+   "y": 501,
+   "k": "c",
+   "c": 2,
+   "n": "Class",
+   "d": "",
+   "col": "#4fc46a",
+   "up": false,
+   "area": 0,
+   "a": "Vitality"
+  },
+  {
+   "id": "VHN",
+   "x": 670,
+   "y": 528,
+   "k": "n",
+   "c": 2,
+   "n": "Toughness",
+   "d": "+4 max HP.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Leben)"
+  },
+  {
+   "id": "VH2",
+   "x": 660,
+   "y": 436,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Leben)"
+  },
+  {
+   "id": "VHN2",
+   "x": 631,
+   "y": 357,
+   "k": "n",
+   "c": 2,
+   "n": "Vigor",
+   "d": "Rasten am Lagerfeuer heilt 10 % mehr.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Leben)"
+  },
+  {
+   "id": "VH3",
+   "x": 603,
+   "y": 278,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Leben)"
+  },
+  {
+   "id": "VHK",
+   "x": 570,
+   "y": 189,
+   "k": "k",
+   "c": 3,
+   "n": "Hardy",
+   "d": "Zu Beginn jedes Bioms: +3 max HP für den Rest des Runs.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Leben)"
+  },
+  {
+   "id": "VBN",
+   "x": 930,
+   "y": 528,
+   "k": "n",
+   "c": 2,
+   "n": "Drilled",
+   "d": "Beim Run-Start wird 1 zufällige Block-Karte im Startdeck aufgewertet.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Block)"
+  },
+  {
+   "id": "VB2",
+   "x": 940,
+   "y": 436,
+   "k": "s",
+   "c": 1,
+   "n": "Brace",
+   "d": "Runde 1 jedes Kampfes: +2 Block.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Block)"
+  },
+  {
+   "id": "VBN2",
+   "x": 969,
+   "y": 357,
+   "k": "n",
+   "c": 2,
+   "n": "Bulwark",
+   "d": "Block-Karten geben +1 Block je Ziel. Block auf einen einzelnen Helden: +2 (wie bei Gems).",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Block)"
+  },
+  {
+   "id": "VB3",
+   "x": 997,
+   "y": 278,
+   "k": "s",
+   "c": 1,
+   "n": "Brace",
+   "d": "Runde 1 jedes Kampfes: +1 Block.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Block)"
+  },
+  {
+   "id": "VBK",
+   "x": 1030,
+   "y": 189,
+   "k": "k",
+   "c": 3,
+   "n": "Steadfast",
+   "d": "Am Ende des Zuges bleiben bis zu 5 Block erhalten.",
+   "col": "#4fc46a",
+   "up": false,
+   "a": "Vitality (Block)"
+  },
+  {
+   "id": "M1",
+   "x": 907,
+   "y": 785,
+   "k": "s",
+   "c": 1,
+   "n": "Bloodletting",
+   "d": "Tötet der Held einen Gegner, heilt er 1 HP.",
+   "col": "#e0503a",
+   "up": false,
+   "a": "Might"
+  },
+  {
+   "id": "M2L",
+   "x": 978,
+   "y": 709,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#e0503a",
+   "up": false,
+   "a": "Might"
+  },
+  {
+   "id": "M2R",
+   "x": 1009,
+   "y": 805,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#e0503a",
+   "up": false,
+   "a": "Might"
+  },
+  {
+   "id": "MNL",
+   "x": 1045,
+   "y": 615,
+   "k": "n",
+   "c": 2,
+   "n": "Sharpen",
+   "d": "Angriffe machen +1 Schaden pro Treffer. Einzeltreffer-Angriffe: +2 (wie bei Gems).",
+   "col": "#e0503a",
+   "up": false,
+   "a": "Might"
+  },
+  {
+   "id": "MM3",
+   "x": 1104,
+   "y": 721,
+   "k": "n",
+   "c": 2,
+   "n": "Battle-Tested",
+   "d": "Beim Run-Start wird 1 zufällige Attack im Startdeck aufgewertet.",
+   "col": "#e0503a",
+   "up": false,
+   "a": "Might"
+  },
+  {
+   "id": "MCR",
+   "x": 1118,
+   "y": 842,
+   "k": "c",
+   "c": 2,
+   "n": "Class",
+   "d": "",
+   "col": "#e0503a",
+   "up": false,
+   "area": 1,
+   "a": "Might"
+  },
+  {
+   "id": "M4",
+   "x": 1189,
+   "y": 694,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#e0503a",
+   "up": false,
+   "a": "Might"
+  },
+  {
+   "id": "MN2",
+   "x": 1269,
+   "y": 668,
+   "k": "n",
+   "c": 2,
+   "n": "Executioner",
+   "d": "Gegner unter 25 % HP bekommen von Angriffen +1 Schaden pro Treffer, bei Einzeltreffern +2.",
+   "col": "#e0503a",
+   "up": false,
+   "a": "Might"
+  },
+  {
+   "id": "M5",
+   "x": 1349,
+   "y": 642,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#e0503a",
+   "up": false,
+   "a": "Might"
+  },
+  {
+   "id": "MK",
+   "x": 1439,
+   "y": 612,
+   "k": "k",
+   "c": 3,
+   "n": "Ambush",
+   "d": "Runde 1 jedes Kampfes: +1 Energie.",
+   "col": "#e0503a",
+   "up": false,
+   "a": "Might"
+  },
+  {
+   "id": "F1",
+   "x": 866,
+   "y": 911,
+   "k": "s",
+   "c": 1,
+   "n": "+10 Gold",
+   "d": "+10 Startgold.",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "F2L",
+   "x": 961,
+   "y": 955,
+   "k": "s",
+   "c": 1,
+   "n": "+10 Gold",
+   "d": "+10 Startgold.",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "F2R",
+   "x": 879,
+   "y": 1015,
+   "k": "s",
+   "c": 1,
+   "n": "Bounty",
+   "d": "+5 Gold nach jedem Elite-Kampf.",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "FNL",
+   "x": 1071,
+   "y": 989,
+   "k": "n",
+   "c": 2,
+   "n": "Prospector",
+   "d": "Einmal pro Biom: Der nächste gefundene Gem ist eine Stufe höher.",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "FM3",
+   "x": 988,
+   "y": 1078,
+   "k": "n",
+   "c": 2,
+   "n": "Keen Eye",
+   "d": "Kartenbelohnungen: etwas bessere Seltenheit (+3 % Chance auf Rare oder höher).",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "FCR",
+   "x": 877,
+   "y": 1130,
+   "k": "n",
+   "c": 2,
+   "n": "Gem Sense",
+   "d": "Gefundene Gems: etwas bessere Stufen (+5 % Chance auf eine Stufe höher).",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "F4",
+   "x": 1040,
+   "y": 1151,
+   "k": "s",
+   "c": 1,
+   "n": "+10 Gold",
+   "d": "+10 Startgold.",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "FN2",
+   "x": 1090,
+   "y": 1219,
+   "k": "n",
+   "c": 2,
+   "n": "Haggler",
+   "d": "Alle Shop-Preise −10 %.",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "F5",
+   "x": 1139,
+   "y": 1287,
+   "k": "s",
+   "c": 1,
+   "n": "+10 Gold",
+   "d": "+10 Startgold.",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "FK",
+   "x": 1195,
+   "y": 1364,
+   "k": "k",
+   "c": 3,
+   "n": "Spoils of War",
+   "d": "Das erste Elite jedes Bioms gibt zusätzlich 1 Gem.",
+   "col": "#e8b83a",
+   "up": false,
+   "a": "Fortune"
+  },
+  {
+   "id": "C1",
+   "x": 734,
+   "y": 911,
+   "k": "s",
+   "c": 1,
+   "n": "Cheap Remove",
+   "d": "Card Remove nach dem Kampf kostet 5 Gold weniger.",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "C2L",
+   "x": 721,
+   "y": 1015,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Reroll",
+   "d": "Einmal mehr pro Run: eine Kartenbelohnung neu würfeln.",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "C2R",
+   "x": 639,
+   "y": 955,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Reroll",
+   "d": "Einmal mehr pro Run: eine Kartenbelohnung neu würfeln.",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "CNL",
+   "x": 723,
+   "y": 1130,
+   "k": "n",
+   "c": 2,
+   "n": "Thrift",
+   "d": "Jedes weitere Card Remove wird nur 15 statt 25 Gold teurer.",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "CM3",
+   "x": 612,
+   "y": 1078,
+   "k": "n",
+   "c": 2,
+   "n": "Reforge",
+   "d": "Beim Run-Start: 1 Startkarte transformieren (Auswahl 1 aus 3, höchstens Uncommon).",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "CCR",
+   "x": 529,
+   "y": 989,
+   "k": "c",
+   "c": 2,
+   "n": "Class",
+   "d": "",
+   "col": "#5a8ae8",
+   "up": false,
+   "area": 2,
+   "a": "Craft"
+  },
+  {
+   "id": "C4",
+   "x": 560,
+   "y": 1151,
+   "k": "s",
+   "c": 1,
+   "n": "Cheap Remove",
+   "d": "Card Remove nach dem Kampf kostet 5 Gold weniger.",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "CN2",
+   "x": 510,
+   "y": 1219,
+   "k": "n",
+   "c": 2,
+   "n": "Greater Reforge",
+   "d": "Beim Run-Start: 2 weitere Startkarten transformieren, gleiche Regeln wie Reforge.",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "C5",
+   "x": 461,
+   "y": 1287,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Reroll",
+   "d": "Einmal mehr pro Run: eine Kartenbelohnung neu würfeln.",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "CK",
+   "x": 405,
+   "y": 1364,
+   "k": "k",
+   "c": 3,
+   "n": "Purge",
+   "d": "1 kostenloses Card Remove pro Biom.",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "CCF",
+   "x": 406,
+   "y": 1117,
+   "k": "n",
+   "c": 2,
+   "n": "Cleansing Fire",
+   "d": "Am Lagerfeuer gibt es zusätzlich den Knopf „Remove a card“ (statt Rasten oder Upgrade).",
+   "col": "#5a8ae8",
+   "up": false,
+   "a": "Craft"
+  },
+  {
+   "id": "S1",
+   "x": 693,
+   "y": 785,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#3fc9c0",
+   "up": false,
+   "a": "Support"
+  },
+  {
+   "id": "S2L",
+   "x": 591,
+   "y": 805,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#3fc9c0",
+   "up": false,
+   "a": "Support"
+  },
+  {
+   "id": "S2R",
+   "x": 622,
+   "y": 709,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#3fc9c0",
+   "up": false,
+   "a": "Support"
+  },
+  {
+   "id": "SNL",
+   "x": 482,
+   "y": 842,
+   "k": "n",
+   "c": 2,
+   "n": "Campfire Tales",
+   "d": "Rastet der Held am Lagerfeuer, heilen auch alle anderen Helden 10 %.",
+   "col": "#3fc9c0",
+   "up": false,
+   "a": "Support"
+  },
+  {
+   "id": "SM3",
+   "x": 496,
+   "y": 721,
+   "k": "n",
+   "c": 2,
+   "n": "Practiced",
+   "d": "Beim Run-Start wird 1 zufällige Skill im Startdeck aufgewertet.",
+   "col": "#3fc9c0",
+   "up": false,
+   "a": "Support"
+  },
+  {
+   "id": "SCR",
+   "x": 555,
+   "y": 615,
+   "k": "c",
+   "c": 2,
+   "n": "Class",
+   "d": "",
+   "col": "#3fc9c0",
+   "up": false,
+   "area": 3,
+   "a": "Support"
+  },
+  {
+   "id": "S4",
+   "x": 411,
+   "y": 694,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#3fc9c0",
+   "up": false,
+   "a": "Support"
+  },
+  {
+   "id": "SN2",
+   "x": 331,
+   "y": 668,
+   "k": "n",
+   "c": 2,
+   "n": "Soothe",
+   "d": "Heilungen geben +1 HP je Ziel. Heilung auf einen einzelnen Helden: +2 (wie bei Gems).",
+   "col": "#3fc9c0",
+   "up": false,
+   "a": "Support"
+  },
+  {
+   "id": "S5",
+   "x": 251,
+   "y": 642,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#3fc9c0",
+   "up": false,
+   "a": "Support"
+  },
+  {
+   "id": "SK",
+   "x": 161,
+   "y": 612,
+   "k": "k",
+   "c": 3,
+   "n": "Overflow",
+   "d": "Überheilung auf einen Helden wird zu Block (höchstens 5 pro Zug).",
+   "col": "#3fc9c0",
+   "up": false,
+   "a": "Support"
+  },
+  {
+   "id": "JVMa",
+   "x": 1004,
+   "y": 453,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JVM",
+   "x": 1086,
+   "y": 426,
+   "k": "j",
+   "c": 2,
+   "n": "Vanguard",
+   "d": "Tötet der Held einen Gegner, bekommt er 2 Block.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JVMb",
+   "x": 1086,
+   "y": 513,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JMFa",
+   "x": 1212,
+   "y": 900,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JMF",
+   "x": 1263,
+   "y": 971,
+   "k": "j",
+   "c": 2,
+   "n": "Plunder",
+   "d": "+15 Gold nach jedem Elite-Kampf.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JMFb",
+   "x": 1181,
+   "y": 997,
+   "k": "s",
+   "c": 1,
+   "n": "+5 Gold",
+   "d": "+5 Startgold.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JFCa",
+   "x": 851,
+   "y": 1237,
+   "k": "s",
+   "c": 1,
+   "n": "+5 Gold",
+   "d": "+5 Startgold.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JFC",
+   "x": 800,
+   "y": 1307,
+   "k": "j",
+   "c": 2,
+   "n": "Layaway",
+   "d": "Im Shop eine Karte oder einen Gem einfrieren: Sie erscheint im nächsten Shop wieder.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JFCb",
+   "x": 749,
+   "y": 1237,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JCSa",
+   "x": 419,
+   "y": 997,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JCS",
+   "x": 337,
+   "y": 971,
+   "k": "j",
+   "c": 2,
+   "n": "Second Wind",
+   "d": "Wertet der Held am Lagerfeuer eine Karte auf, heilt er zusätzlich 8 HP.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JCSb",
+   "x": 388,
+   "y": 900,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JSVa",
+   "x": 514,
+   "y": 513,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JSV",
+   "x": 514,
+   "y": 426,
+   "k": "j",
+   "c": 2,
+   "n": "Lifebond",
+   "d": "+3 max HP. Heilung, die der Held bekommt, +1.",
+   "col": "#b08ae8",
+   "up": false
+  },
+  {
+   "id": "JSVb",
+   "x": 596,
+   "y": 453,
+   "k": "s",
+   "c": 1,
+   "n": "+1 Max HP",
+   "d": "+1 max HP.",
+   "col": "#b08ae8",
+   "up": false
+  }
+ ],
+ "edges": [
+  [
+   "start",
+   "V1"
+  ],
+  [
+   "V1",
+   "VH1"
+  ],
+  [
+   "VH1",
+   "VHN"
+  ],
+  [
+   "VHN",
+   "VH2"
+  ],
+  [
+   "VH2",
+   "VHN2"
+  ],
+  [
+   "VHN2",
+   "VH3"
+  ],
+  [
+   "VH3",
+   "VHK"
+  ],
+  [
+   "V1",
+   "VB1"
+  ],
+  [
+   "VB1",
+   "VBN"
+  ],
+  [
+   "VBN",
+   "VB2"
+  ],
+  [
+   "VB2",
+   "VBN2"
+  ],
+  [
+   "VBN2",
+   "VB3"
+  ],
+  [
+   "VB3",
+   "VBK"
+  ],
+  [
+   "VH1",
+   "VC"
+  ],
+  [
+   "VB1",
+   "VC"
+  ],
+  [
+   "start",
+   "M1"
+  ],
+  [
+   "M1",
+   "M2L"
+  ],
+  [
+   "M2L",
+   "MNL"
+  ],
+  [
+   "M1",
+   "M2R"
+  ],
+  [
+   "M2R",
+   "MCR"
+  ],
+  [
+   "M2L",
+   "MM3"
+  ],
+  [
+   "MM3",
+   "M4"
+  ],
+  [
+   "M4",
+   "MN2"
+  ],
+  [
+   "MN2",
+   "M5"
+  ],
+  [
+   "M5",
+   "MK"
+  ],
+  [
+   "M2R",
+   "MM3"
+  ],
+  [
+   "start",
+   "F1"
+  ],
+  [
+   "F1",
+   "F2L"
+  ],
+  [
+   "F2L",
+   "FNL"
+  ],
+  [
+   "F1",
+   "F2R"
+  ],
+  [
+   "F2R",
+   "FCR"
+  ],
+  [
+   "F2L",
+   "FM3"
+  ],
+  [
+   "FM3",
+   "F4"
+  ],
+  [
+   "F4",
+   "FN2"
+  ],
+  [
+   "FN2",
+   "F5"
+  ],
+  [
+   "F5",
+   "FK"
+  ],
+  [
+   "F2R",
+   "FM3"
+  ],
+  [
+   "start",
+   "C1"
+  ],
+  [
+   "C1",
+   "C2L"
+  ],
+  [
+   "C2L",
+   "CNL"
+  ],
+  [
+   "C1",
+   "C2R"
+  ],
+  [
+   "C2R",
+   "CCR"
+  ],
+  [
+   "C2L",
+   "CM3"
+  ],
+  [
+   "CM3",
+   "C4"
+  ],
+  [
+   "C4",
+   "CN2"
+  ],
+  [
+   "CN2",
+   "C5"
+  ],
+  [
+   "C5",
+   "CK"
+  ],
+  [
+   "C2R",
+   "CM3"
+  ],
+  [
+   "C4",
+   "CCF"
+  ],
+  [
+   "start",
+   "S1"
+  ],
+  [
+   "S1",
+   "S2L"
+  ],
+  [
+   "S2L",
+   "SNL"
+  ],
+  [
+   "S1",
+   "S2R"
+  ],
+  [
+   "S2R",
+   "SCR"
+  ],
+  [
+   "S2L",
+   "SM3"
+  ],
+  [
+   "SM3",
+   "S4"
+  ],
+  [
+   "S4",
+   "SN2"
+  ],
+  [
+   "SN2",
+   "S5"
+  ],
+  [
+   "S5",
+   "SK"
+  ],
+  [
+   "S2R",
+   "SM3"
+  ],
+  [
+   "VBN",
+   "JVMa"
+  ],
+  [
+   "JVMa",
+   "JVM"
+  ],
+  [
+   "JVM",
+   "JVMb"
+  ],
+  [
+   "JVMb",
+   "MNL"
+  ],
+  [
+   "MCR",
+   "JMFa"
+  ],
+  [
+   "JMFa",
+   "JMF"
+  ],
+  [
+   "JMF",
+   "JMFb"
+  ],
+  [
+   "JMFb",
+   "FNL"
+  ],
+  [
+   "FCR",
+   "JFCa"
+  ],
+  [
+   "JFCa",
+   "JFC"
+  ],
+  [
+   "JFC",
+   "JFCb"
+  ],
+  [
+   "JFCb",
+   "CNL"
+  ],
+  [
+   "CCR",
+   "JCSa"
+  ],
+  [
+   "JCSa",
+   "JCS"
+  ],
+  [
+   "JCS",
+   "JCSb"
+  ],
+  [
+   "JCSb",
+   "SNL"
+  ],
+  [
+   "SCR",
+   "JSVa"
+  ],
+  [
+   "JSVa",
+   "JSV"
+  ],
+  [
+   "JSV",
+   "JSVb"
+  ],
+  [
+   "JSVb",
+   "VHN"
+  ]
+ ],
+ "classes": [
+  [
+   "Thornwarden",
+   "Knight",
+   [
+    "Blockt der Thornwarden einen Angriff vollständig, heilt er 1 HP.",
+    "+1 Thorns pro Runde.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Gibt der Thornwarden einem Helden Block, heilt dieser Held 1 HP."
+   ]
+  ],
+  [
+   "Barbarian",
+   "Knight",
+   [
+    "Bringt ein Gegnerangriff den Barbarian unter 25 % HP, bekommt er 5 Block (einmal pro Kampf).",
+    "Unter 50 % HP: Angriffe +1 Schaden mehr, unter 25 % HP +2.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Seine Skill-Heilkarten heilen ihn um 1 mehr, unter 50 % HP um 2, unter 25 % HP um 3."
+   ]
+  ],
+  [
+   "Gladiator",
+   "Knight",
+   [
+    "Am Ende jeder Runde bleiben 2 Block erhalten.",
+    "Bonusschaden aus seinem Passiv +2.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Block-Karten des Gladiators auf andere Helden geben +1 Block."
+   ]
+  ],
+  [
+   "Elemental Mage",
+   "Mage",
+   [
+    "Spielt der Mage alle 3 Elemente in einem Zug: +3 Block.",
+    "Fire-Karten geben 1 Burn mehr, Lightning-Karten machen +1 Schaden.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Ice-Karten geben 1 Ice-Stack mehr."
+   ]
+  ],
+  [
+   "Druid",
+   "Mage",
+   [
+    "Wechselt der Druide den Spirit: +2 Block.",
+    "Wolf-Spirit: +1 Schaden mehr gegen Weak-Gegner. Spider-Spirit-Karte: +1 Poison.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Bear-Spirit: Jeder Held ignoriert 4 statt 3 Schaden pro Runde. Deer-Spirit: Heilung auf Helden unter 50 % HP +1."
+   ]
+  ],
+  [
+   "Celestial Mage",
+   "Mage",
+   [
+    "Heilt der Celestial sich selbst, entfernt das zusätzlich 1 Stack eines Debuffs.",
+    "Wrath: +60 % statt +50 % Schaden.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Heilungen (auch Heilung über Zeit) auf Helden unter 50 % HP +1, unter 25 % HP +2."
+   ]
+  ],
+  [
+   "Thief",
+   "Assassin",
+   [
+    "Runde 1: +1 Block je 50 Gold (höchstens 5).",
+    "+5 Gold nach jedem Kampf.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Klaut der Thief einen Buff, klaut er wenn möglich auch 5 Block vom selben Gegner."
+   ]
+  ],
+  [
+   "Nightblade",
+   "Assassin",
+   [
+    "Tötet der Nightblade einen Gegner, heilt er 5 HP.",
+    "Angriffe aus Invisible: +3 Schaden.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Tötet der Nightblade einen Gegner, zieht der Held mit den wenigsten Handkarten 1 Karte (bei Gleichstand zufällig)."
+   ]
+  ],
+  [
+   "Plaguedoctor",
+   "Assassin",
+   [
+    "Poison auf dem Plaguedoctor macht 1 Schaden weniger.",
+    "Karten, die Poison geben, geben 1 Poison mehr. Karten, die Virulence geben, geben 1 Virulence mehr.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Poison auf anderen Helden macht 1 Schaden weniger (mindestens 1)."
+   ]
+  ],
+  [
+   "Deadeye",
+   "Ranger",
+   [
+    "Cover-Karten geben 1 Cover mehr.",
+    "Marks: Gegner nehmen bis zu 35 % statt 30 % mehr Schaden (bei 35 Marks).",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Gegner mit 10+ Marks machen 1 Schaden weniger pro Treffer."
+   ]
+  ],
+  [
+   "Stormweaver",
+   "Ranger",
+   [
+    "Spark Arrows geben dem Stormweaver 1 Block.",
+    "Spark Arrows: +1 Schaden und +1 Thundercloud.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Jede 3. Karte pro Zug gibt dem Helden mit den wenigsten HP 1 Block."
+   ]
+  ],
+  [
+   "Rift Architect",
+   "Ranger",
+   [
+    "Block-Karten mit Rune geben +1 Block.",
+    "Karten mit Rune: +1 Schaden pro Treffer.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Rune Forge heilt alle Helden um 1."
+   ]
+  ],
+  [
+   "Knockout Champion",
+   "Brawler",
+   [
+    "Counter Punch heilt 15 % statt 10 % des Schadens.",
+    "Counter Punch +3 Schaden.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Feuert der Counter Punch, bekommen alle anderen Helden 3 Block."
+   ]
+  ],
+  [
+   "Drunk Kung Fu Master",
+   "Brawler",
+   [
+    "Jeder 5. Treffer pro Zug gibt ihr 2 Block.",
+    "Angriffe +1 Schaden gegen Gegner, die in diesem Zug schon getroffen wurden.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Jeder 5. Treffer pro Zug gibt dem Helden mit den wenigsten HP 2 Block."
+   ]
+  ],
+  [
+   "Street Fighter at Night",
+   "Brawler",
+   [
+    "Bekommt er Payback-Stacks, bekommt er auch 1 Block pro Stack (höchstens 5).",
+    "Finisher +4 Schaden.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Beim Einlösen von Deserves a Beating bekommen alle Helden 60 % statt 50 % als Block."
+   ]
+  ],
+  [
+   "Chainweaver",
+   "Soulbinder",
+   [
+    "Schließt ein Soulbind ab: +2 Block.",
+    "Schließt ein Soulbind ab: +1 Might.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Soul Mend heilt 3 statt 2."
+   ]
+  ],
+  [
+   "Runebinder",
+   "Soulbinder",
+   [
+    "Imprints, die Block verbessern, verbessern ihn um 1 mehr.",
+    "Edge gibt +1 Schaden mehr.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Imprints, die Heilung verbessern, verbessern sie um 1 mehr."
+   ]
+  ],
+  [
+   "Soulforger",
+   "Soulbinder",
+   [
+    "Ist der Soulforger selbst das Ziel seines Passivs: +2 Block.",
+    "Karten mit Prepare: +2 Schaden.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "In Danger: +4 statt +3 Block."
+   ]
+  ],
+  [
+   "Cthulhu's Acolyte",
+   "Eldritch",
+   [
+    "Bekommt er Corrupted Mind, erhält er 5 Block.",
+    "Ab 50 Corruption: +1 Schaden pro Treffer, ab 100 Corruption +2.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Bei jeder Transformation heilt er sich um 5."
+   ]
+  ],
+  [
+   "Cthulhu's Dreamweaver",
+   "Eldritch",
+   [
+    "Löst ein Gegner Nightmare aus, bekommt der Dreamweaver 4 Block.",
+    "Nightmare macht 3 Schaden mehr.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Gegner mit 4+ Dream machen 1 Schaden weniger pro Treffer."
+   ]
+  ],
+  [
+   "Cthulhu's Tidecaller",
+   "Eldritch",
+   [
+    "Guardian-Servants geben dem Tidecaller 2 Block mehr.",
+    "Startet jeden Kampf mit 4 statt 3 Depth.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Healer-Servants heilen +1."
+   ]
+  ],
+  [
+   "Melody",
+   "Singer",
+   [
+    "Lament gibt allen Helden 5 statt 4 Block.",
+    "Cue gibt zusätzlich 1 Might.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Melancholy entfernt 2 statt 1 Debuff-Stack."
+   ]
+  ],
+  [
+   "Diss Rapper",
+   "Singer",
+   [
+    "Löst Shutdown aus: Der Diss Rapper bekommt 5 Block.",
+    "Tumult: Jeder Treffer macht 5 statt 4 Schaden.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Ovation: Block in Höhe von 35 % statt 30 % des fehlenden HP."
+   ]
+  ],
+  [
+   "Pop Idol",
+   "Singer",
+   [
+    "Ungeblockte Treffer kosten nur 3 statt 4 Cheer.",
+    "Jeder Kampf startet mit 2 Cheer.",
+    "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.",
+    "Runde 1: Der Verbündete im Spotlight bekommt 3 Block."
+   ]
+  ]
+ ],
+ "labels": [
+  [
+   "VITALITY",
+   800,
+   64,
+   "#4fc46a"
+  ],
+  [
+   "MIGHT",
+   1439,
+   560,
+   "#e0503a"
+  ],
+  [
+   "FORTUNE",
+   1248,
+   1444,
+   "#e8b83a"
+  ],
+  [
+   "CRAFT",
+   352,
+   1444,
+   "#5a8ae8"
+  ],
+  [
+   "SUPPORT",
+   161,
+   560,
+   "#3fc9c0"
+  ]
+ ],
+ "areas": [
+  "Vitality",
+  "Might",
+  "Craft",
+  "Support"
+ ]
+}

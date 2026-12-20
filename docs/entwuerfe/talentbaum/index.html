@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Talentbaum Entwurf</title>
+<meta name="claude:search" content="Interaktiver Entwurf eines Talentbaums für ein Koop-Deckbuilder-Spiel. Man fährt mit der Maus über Knoten, um ihre Wirkung zu lesen, und kann zur Probe bis zu 25 Punkte verteilen. Dunkle Spieloptik mit vier farbigen Bereichen, goldenen Klassenknoten und großen Keystones, ähnlich einem Passive Skill Tree.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#140f22;--panel:#1e1733;--line:#3a3058;--ink:#f4efff;--mute:#b8acc8;--gold:#ffd860}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(circle at 50% 45%,#2a2048,#140f22 70%) fixed;color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1400px;margin:auto;padding:20px 20px 8px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:800 clamp(28px,4vw,42px)/1.05 Cinzel,serif;margin:0;letter-spacing:.5px}
+header p{margin:6px 0 0;color:var(--mute);font-size:15px}
+.pts{font:700 18px Inter;padding:10px 16px;border-radius:12px;background:var(--panel);border:2px solid var(--line)}
+.pts b{color:var(--gold);font-size:24px}
+button,select{font:500 15px Inter;color:var(--ink);background:var(--panel);border:2px solid var(--line);border-radius:10px;padding:0 14px;min-height:44px;cursor:pointer}
+button:hover,select:hover{border-color:#6a5a98}
+button:focus-visible,select:focus-visible,.nd:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+main{max-width:1400px;margin:auto;padding:0 20px 28px;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:20px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block;touch-action:manipulation}
+.nd{cursor:pointer;outline:none}
+.nd .hl{opacity:0;transition:opacity .2s}
+.nd:hover .hl,.nd.sel .hl{opacity:1}
+.nd.on .fill{fill:var(--c)}
+.nd.on .dot{fill:#fff}
+.nd.on .ring{filter:drop-shadow(0 0 6px var(--c))}
+.nd.dim{opacity:.72}
+.nd.pop .ring{animation:pop .35s ease-out}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.25)}100%{transform:scale(1)}}
+.nd .ring{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:reduce){.nd.pop .ring{animation:none}.nd .hl{transition:none}}
+line.on{stroke:#d8c8ff}
+aside{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:18px;position:sticky;top:16px}
+aside h2{font:700 22px/1.15 Cinzel,serif;margin:0 0 4px}
+.meta{color:var(--mute);font-size:14px;margin-bottom:10px}
+.cost{color:var(--gold);font-weight:700}
+.cls{margin:10px 0 0;padding:0;list-style:none;font-size:14.5px}
+.cls li{padding:6px 0;border-top:1px solid var(--line)}
+.cls li.me{color:var(--gold)}
+.cls b{display:block;font-size:13.5px}
+.cls li:not(.me) b{color:var(--ink)}
+.hint{color:var(--mute);font-size:14px;margin-top:12px}
+.msg{min-height:22px;color:#ff9a8a;font-size:14px;margin-top:8px}
+#tip{position:fixed;pointer-events:none;z-index:5;max-width:300px;background:#0d0a1c;border:2px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.4;box-shadow:0 8px 24px #0008;opacity:0;transition:opacity .12s}
+#tip b{font-size:15px}
+#tip .k{color:var(--mute);font-size:12.5px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--mute);font-size:13.5px;margin-top:14px}
+.legend span{display:flex;align-items:center;gap:6px;white-space:nowrap}.legend svg{flex:none;width:18px}
+#act{width:100%;margin-top:12px}
+</style></head><body>
+<header>
+ <div><h1>Talentbaum</h1><p>Entwurf v6: fünf Bereiche, gleicher Baum für jede Subklasse, Klassenknoten je Subklasse, 109 Punkte im Baum, 25 vergebbar</p></div>
+ <div class="ctl">
+  <label for="cls" style="color:var(--mute);font-size:14px">Subklasse</label>
+  <select id="cls"></select>
+  <div class="pts"><b id="used">0</b> / 25 Punkte</div>
+  <button id="reset" type="button">Zurücksetzen</button>
+ </div>
+</header>
+<main>
+ <div><svg id="tree" viewBox="80 30 1420 1430" role="group" aria-label="Talentbaum"></svg></div>
+ <aside aria-live="polite">
+  <div id="info"></div>
+  <button id="act" type="button" hidden></button>
+  <div class="msg" id="msg"></div>
+  <div class="legend">
+   <span><svg width="18" height="18"><circle cx="9" cy="9" r="6" fill="none" stroke="#bbb" stroke-width="2.5"/></svg>Klein (1)</span>
+   <span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="#bbb" stroke-width="2.5"/><circle cx="9" cy="9" r="3" fill="#bbb"/></svg>Notable (2)</span>
+   <span><svg width="18" height="18"><polygon points="9,1 16,5 16,13 9,17 2,13 2,5" fill="none" stroke="#ffd860" stroke-width="2.5"/></svg>Klasse (2)</span>
+   <span><svg width="18" height="18"><circle cx="9" cy="9" r="7" fill="none" stroke="#b08ae8" stroke-width="2.5"/><circle cx="9" cy="9" r="3" fill="#b08ae8"/></svg>Junction (2)</span>
+   <span><svg width="18" height="18"><circle cx="9" cy="9" r="8" fill="none" stroke="#bbb" stroke-width="2.5"/><circle cx="9" cy="9" r="4" fill="none" stroke="#bbb" stroke-width="1.5"/></svg>Keystone (3)</span>
+  </div>
+ </aside>
+</main>
+<div id="tip" role="tooltip"></div>
+<script>
+{
+const DATA={"nodes": [{"id": "start", "x": 800, "y": 820, "k": "start", "c": 0, "n": "Start", "d": "", "col": "#b08ae8", "up": false}, {"id": "V1", "x": 800, "y": 708, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#4fc46a", "up": false, "a": "Vitality"}, {"id": "VH1", "x": 742, "y": 618, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#4fc46a", "up": false, "a": "Vitality (Leben)"}, {"id": "VB1", "x": 858, "y": 618, "k": "s", "c": 1, "n": "Brace", "d": "Runde 1 jedes Kampfes: +2 Block.", "col": "#4fc46a", "up": false, "a": "Vitality (Block)"}, {"id": "VC", "x": 800, "y": 501, "k": "c", "c": 2, "n": "Class", "d": "", "col": "#4fc46a", "up": false, "area": 0, "a": "Vitality"}, {"id": "VHN", "x": 670, "y": 528, "k": "n", "c": 2, "n": "Toughness", "d": "+4 max HP.", "col": "#4fc46a", "up": false, "a": "Vitality (Leben)"}, {"id": "VH2", "x": 660, "y": 436, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#4fc46a", "up": false, "a": "Vitality (Leben)"}, {"id": "VHN2", "x": 631, "y": 357, "k": "n", "c": 2, "n": "Vigor", "d": "Rasten am Lagerfeuer heilt 10 % mehr.", "col": "#4fc46a", "up": false, "a": "Vitality (Leben)"}, {"id": "VH3", "x": 603, "y": 278, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#4fc46a", "up": false, "a": "Vitality (Leben)"}, {"id": "VHK", "x": 570, "y": 189, "k": "k", "c": 3, "n": "Hardy", "d": "Zu Beginn jedes Bioms: +3 max HP für den Rest des Runs.", "col": "#4fc46a", "up": false, "a": "Vitality (Leben)"}, {"id": "VBN", "x": 930, "y": 528, "k": "n", "c": 2, "n": "Drilled", "d": "Beim Run-Start wird 1 zufällige Block-Karte im Startdeck aufgewertet.", "col": "#4fc46a", "up": false, "a": "Vitality (Block)"}, {"id": "VB2", "x": 940, "y": 436, "k": "s", "c": 1, "n": "Brace", "d": "Runde 1 jedes Kampfes: +2 Block.", "col": "#4fc46a", "up": false, "a": "Vitality (Block)"}, {"id": "VBN2", "x": 969, "y": 357, "k": "n", "c": 2, "n": "Bulwark", "d": "Block-Karten geben +1 Block je Ziel. Block auf einen einzelnen Helden: +2 (wie bei Gems).", "col": "#4fc46a", "up": false, "a": "Vitality (Block)"}, {"id": "VB3", "x": 997, "y": 278, "k": "s", "c": 1, "n": "Brace", "d": "Runde 1 jedes Kampfes: +1 Block.", "col": "#4fc46a", "up": false, "a": "Vitality (Block)"}, {"id": "VBK", "x": 1030, "y": 189, "k": "k", "c": 3, "n": "Steadfast", "d": "Am Ende des Zuges bleiben bis zu 5 Block erhalten.", "col": "#4fc46a", "up": false, "a": "Vitality (Block)"}, {"id": "M1", "x": 907, "y": 785, "k": "s", "c": 1, "n": "Bloodletting", "d": "Tötet der Held einen Gegner, heilt er 1 HP.", "col": "#e0503a", "up": false, "a": "Might"}, {"id": "M2L", "x": 978, "y": 709, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#e0503a", "up": false, "a": "Might"}, {"id": "M2R", "x": 1009, "y": 805, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#e0503a", "up": false, "a": "Might"}, {"id": "MNL", "x": 1045, "y": 615, "k": "n", "c": 2, "n": "Sharpen", "d": "Angriffe machen +1 Schaden pro Treffer. Einzeltreffer-Angriffe: +2 (wie bei Gems).", "col": "#e0503a", "up": false, "a": "Might"}, {"id": "MM3", "x": 1104, "y": 721, "k": "n", "c": 2, "n": "Battle-Tested", "d": "Beim Run-Start wird 1 zufällige Attack im Startdeck aufgewertet.", "col": "#e0503a", "up": false, "a": "Might"}, {"id": "MCR", "x": 1118, "y": 842, "k": "c", "c": 2, "n": "Class", "d": "", "col": "#e0503a", "up": false, "area": 1, "a": "Might"}, {"id": "M4", "x": 1189, "y": 694, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#e0503a", "up": false, "a": "Might"}, {"id": "MN2", "x": 1269, "y": 668, "k": "n", "c": 2, "n": "Executioner", "d": "Gegner unter 25 % HP bekommen von Angriffen +1 Schaden pro Treffer, bei Einzeltreffern +2.", "col": "#e0503a", "up": false, "a": "Might"}, {"id": "M5", "x": 1349, "y": 642, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#e0503a", "up": false, "a": "Might"}, {"id": "MK", "x": 1439, "y": 612, "k": "k", "c": 3, "n": "Ambush", "d": "Runde 1 jedes Kampfes: +1 Energie.", "col": "#e0503a", "up": false, "a": "Might"}, {"id": "F1", "x": 866, "y": 911, "k": "s", "c": 1, "n": "+10 Gold", "d": "+10 Startgold.", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "F2L", "x": 961, "y": 955, "k": "s", "c": 1, "n": "+10 Gold", "d": "+10 Startgold.", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "F2R", "x": 879, "y": 1015, "k": "s", "c": 1, "n": "Bounty", "d": "+5 Gold nach jedem Elite-Kampf.", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "FNL", "x": 1071, "y": 989, "k": "n", "c": 2, "n": "Prospector", "d": "Einmal pro Biom: Der nächste gefundene Gem ist eine Stufe höher.", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "FM3", "x": 988, "y": 1078, "k": "n", "c": 2, "n": "Keen Eye", "d": "Kartenbelohnungen: etwas bessere Seltenheit (+3 % Chance auf Rare oder höher).", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "FCR", "x": 877, "y": 1130, "k": "n", "c": 2, "n": "Gem Sense", "d": "Gefundene Gems: etwas bessere Stufen (+5 % Chance auf eine Stufe höher).", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "F4", "x": 1040, "y": 1151, "k": "s", "c": 1, "n": "+10 Gold", "d": "+10 Startgold.", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "FN2", "x": 1090, "y": 1219, "k": "n", "c": 2, "n": "Haggler", "d": "Alle Shop-Preise −10 %.", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "F5", "x": 1139, "y": 1287, "k": "s", "c": 1, "n": "+10 Gold", "d": "+10 Startgold.", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "FK", "x": 1195, "y": 1364, "k": "k", "c": 3, "n": "Spoils of War", "d": "Das erste Elite jedes Bioms gibt zusätzlich 1 Gem.", "col": "#e8b83a", "up": false, "a": "Fortune"}, {"id": "C1", "x": 734, "y": 911, "k": "s", "c": 1, "n": "Cheap Remove", "d": "Card Remove nach dem Kampf kostet 5 Gold weniger.", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "C2L", "x": 721, "y": 1015, "k": "s", "c": 1, "n": "+1 Reroll", "d": "Einmal mehr pro Run: eine Kartenbelohnung neu würfeln.", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "C2R", "x": 639, "y": 955, "k": "s", "c": 1, "n": "+1 Reroll", "d": "Einmal mehr pro Run: eine Kartenbelohnung neu würfeln.", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "CNL", "x": 723, "y": 1130, "k": "n", "c": 2, "n": "Thrift", "d": "Jedes weitere Card Remove wird nur 15 statt 25 Gold teurer.", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "CM3", "x": 612, "y": 1078, "k": "n", "c": 2, "n": "Reforge", "d": "Beim Run-Start: 1 Startkarte transformieren (Auswahl 1 aus 3, höchstens Uncommon).", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "CCR", "x": 529, "y": 989, "k": "c", "c": 2, "n": "Class", "d": "", "col": "#5a8ae8", "up": false, "area": 2, "a": "Craft"}, {"id": "C4", "x": 560, "y": 1151, "k": "s", "c": 1, "n": "Cheap Remove", "d": "Card Remove nach dem Kampf kostet 5 Gold weniger.", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "CN2", "x": 510, "y": 1219, "k": "n", "c": 2, "n": "Greater Reforge", "d": "Beim Run-Start: 2 weitere Startkarten transformieren, gleiche Regeln wie Reforge.", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "C5", "x": 461, "y": 1287, "k": "s", "c": 1, "n": "+1 Reroll", "d": "Einmal mehr pro Run: eine Kartenbelohnung neu würfeln.", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "CK", "x": 405, "y": 1364, "k": "k", "c": 3, "n": "Purge", "d": "1 kostenloses Card Remove pro Biom.", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "CCF", "x": 406, "y": 1117, "k": "n", "c": 2, "n": "Cleansing Fire", "d": "Am Lagerfeuer gibt es zusätzlich den Knopf „Remove a card“ (statt Rasten oder Upgrade).", "col": "#5a8ae8", "up": false, "a": "Craft"}, {"id": "S1", "x": 693, "y": 785, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#3fc9c0", "up": false, "a": "Support"}, {"id": "S2L", "x": 591, "y": 805, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#3fc9c0", "up": false, "a": "Support"}, {"id": "S2R", "x": 622, "y": 709, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#3fc9c0", "up": false, "a": "Support"}, {"id": "SNL", "x": 482, "y": 842, "k": "n", "c": 2, "n": "Campfire Tales", "d": "Rastet der Held am Lagerfeuer, heilen auch alle anderen Helden 10 %.", "col": "#3fc9c0", "up": false, "a": "Support"}, {"id": "SM3", "x": 496, "y": 721, "k": "n", "c": 2, "n": "Practiced", "d": "Beim Run-Start wird 1 zufällige Skill im Startdeck aufgewertet.", "col": "#3fc9c0", "up": false, "a": "Support"}, {"id": "SCR", "x": 555, "y": 615, "k": "c", "c": 2, "n": "Class", "d": "", "col": "#3fc9c0", "up": false, "area": 3, "a": "Support"}, {"id": "S4", "x": 411, "y": 694, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#3fc9c0", "up": false, "a": "Support"}, {"id": "SN2", "x": 331, "y": 668, "k": "n", "c": 2, "n": "Soothe", "d": "Heilungen geben +1 HP je Ziel. Heilung auf einen einzelnen Helden: +2 (wie bei Gems).", "col": "#3fc9c0", "up": false, "a": "Support"}, {"id": "S5", "x": 251, "y": 642, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#3fc9c0", "up": false, "a": "Support"}, {"id": "SK", "x": 161, "y": 612, "k": "k", "c": 3, "n": "Overflow", "d": "Überheilung auf einen Helden wird zu Block (höchstens 5 pro Zug).", "col": "#3fc9c0", "up": false, "a": "Support"}, {"id": "JVMa", "x": 1004, "y": 453, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#b08ae8", "up": false}, {"id": "JVM", "x": 1086, "y": 426, "k": "j", "c": 2, "n": "Vanguard", "d": "Tötet der Held einen Gegner, bekommt er 2 Block.", "col": "#b08ae8", "up": false}, {"id": "JVMb", "x": 1086, "y": 513, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#b08ae8", "up": false}, {"id": "JMFa", "x": 1212, "y": 900, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#b08ae8", "up": false}, {"id": "JMF", "x": 1263, "y": 971, "k": "j", "c": 2, "n": "Plunder", "d": "+15 Gold nach jedem Elite-Kampf.", "col": "#b08ae8", "up": false}, {"id": "JMFb", "x": 1181, "y": 997, "k": "s", "c": 1, "n": "+5 Gold", "d": "+5 Startgold.", "col": "#b08ae8", "up": false}, {"id": "JFCa", "x": 851, "y": 1237, "k": "s", "c": 1, "n": "+5 Gold", "d": "+5 Startgold.", "col": "#b08ae8", "up": false}, {"id": "JFC", "x": 800, "y": 1307, "k": "j", "c": 2, "n": "Layaway", "d": "Im Shop eine Karte oder einen Gem einfrieren: Sie erscheint im nächsten Shop wieder.", "col": "#b08ae8", "up": false}, {"id": "JFCb", "x": 749, "y": 1237, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#b08ae8", "up": false}, {"id": "JCSa", "x": 419, "y": 997, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#b08ae8", "up": false}, {"id": "JCS", "x": 337, "y": 971, "k": "j", "c": 2, "n": "Second Wind", "d": "Wertet der Held am Lagerfeuer eine Karte auf, heilt er zusätzlich 8 HP.", "col": "#b08ae8", "up": false}, {"id": "JCSb", "x": 388, "y": 900, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#b08ae8", "up": false}, {"id": "JSVa", "x": 514, "y": 513, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#b08ae8", "up": false}, {"id": "JSV", "x": 514, "y": 426, "k": "j", "c": 2, "n": "Lifebond", "d": "+3 max HP. Heilung, die der Held bekommt, +1.", "col": "#b08ae8", "up": false}, {"id": "JSVb", "x": 596, "y": 453, "k": "s", "c": 1, "n": "+1 Max HP", "d": "+1 max HP.", "col": "#b08ae8", "up": false}], "edges": [["start", "V1"], ["V1", "VH1"], ["VH1", "VHN"], ["VHN", "VH2"], ["VH2", "VHN2"], ["VHN2", "VH3"], ["VH3", "VHK"], ["V1", "VB1"], ["VB1", "VBN"], ["VBN", "VB2"], ["VB2", "VBN2"], ["VBN2", "VB3"], ["VB3", "VBK"], ["VH1", "VC"], ["VB1", "VC"], ["start", "M1"], ["M1", "M2L"], ["M2L", "MNL"], ["M1", "M2R"], ["M2R", "MCR"], ["M2L", "MM3"], ["MM3", "M4"], ["M4", "MN2"], ["MN2", "M5"], ["M5", "MK"], ["M2R", "MM3"], ["start", "F1"], ["F1", "F2L"], ["F2L", "FNL"], ["F1", "F2R"], ["F2R", "FCR"], ["F2L", "FM3"], ["FM3", "F4"], ["F4", "FN2"], ["FN2", "F5"], ["F5", "FK"], ["F2R", "FM3"], ["start", "C1"], ["C1", "C2L"], ["C2L", "CNL"], ["C1", "C2R"], ["C2R", "CCR"], ["C2L", "CM3"], ["CM3", "C4"], ["C4", "CN2"], ["CN2", "C5"], ["C5", "CK"], ["C2R", "CM3"], ["C4", "CCF"], ["start", "S1"], ["S1", "S2L"], ["S2L", "SNL"], ["S1", "S2R"], ["S2R", "SCR"], ["S2L", "SM3"], ["SM3", "S4"], ["S4", "SN2"], ["SN2", "S5"], ["S5", "SK"], ["S2R", "SM3"], ["VBN", "JVMa"], ["JVMa", "JVM"], ["JVM", "JVMb"], ["JVMb", "MNL"], ["MCR", "JMFa"], ["JMFa", "JMF"], ["JMF", "JMFb"], ["JMFb", "FNL"], ["FCR", "JFCa"], ["JFCa", "JFC"], ["JFC", "JFCb"], ["JFCb", "CNL"], ["CCR", "JCSa"], ["JCSa", "JCS"], ["JCS", "JCSb"], ["JCSb", "SNL"], ["SCR", "JSVa"], ["JSVa", "JSV"], ["JSV", "JSVb"], ["JSVb", "VHN"]], "classes": [["Thornwarden", "Knight", ["Blockt der Thornwarden einen Angriff vollständig, heilt er 1 HP.", "+1 Thorns pro Runde.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Gibt der Thornwarden einem Helden Block, heilt dieser Held 1 HP."]], ["Barbarian", "Knight", ["Bringt ein Gegnerangriff den Barbarian unter 25 % HP, bekommt er 5 Block (einmal pro Kampf).", "Unter 50 % HP: Angriffe +1 Schaden mehr, unter 25 % HP +2.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Seine Skill-Heilkarten heilen ihn um 1 mehr, unter 50 % HP um 2, unter 25 % HP um 3."]], ["Gladiator", "Knight", ["Am Ende jeder Runde bleiben 2 Block erhalten.", "Bonusschaden aus seinem Passiv +2.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Block-Karten des Gladiators auf andere Helden geben +1 Block."]], ["Elemental Mage", "Mage", ["Spielt der Mage alle 3 Elemente in einem Zug: +3 Block.", "Fire-Karten geben 1 Burn mehr, Lightning-Karten machen +1 Schaden.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Ice-Karten geben 1 Ice-Stack mehr."]], ["Druid", "Mage", ["Wechselt der Druide den Spirit: +2 Block.", "Wolf-Spirit: +1 Schaden mehr gegen Weak-Gegner. Spider-Spirit-Karte: +1 Poison.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Bear-Spirit: Jeder Held ignoriert 4 statt 3 Schaden pro Runde. Deer-Spirit: Heilung auf Helden unter 50 % HP +1."]], ["Celestial Mage", "Mage", ["Heilt der Celestial sich selbst, entfernt das zusätzlich 1 Stack eines Debuffs.", "Wrath: +60 % statt +50 % Schaden.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Heilungen (auch Heilung über Zeit) auf Helden unter 50 % HP +1, unter 25 % HP +2."]], ["Thief", "Assassin", ["Runde 1: +1 Block je 50 Gold (höchstens 5).", "+5 Gold nach jedem Kampf.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Klaut der Thief einen Buff, klaut er wenn möglich auch 5 Block vom selben Gegner."]], ["Nightblade", "Assassin", ["Tötet der Nightblade einen Gegner, heilt er 5 HP.", "Angriffe aus Invisible: +3 Schaden.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Tötet der Nightblade einen Gegner, zieht der Held mit den wenigsten Handkarten 1 Karte (bei Gleichstand zufällig)."]], ["Plaguedoctor", "Assassin", ["Poison auf dem Plaguedoctor macht 1 Schaden weniger.", "Karten, die Poison geben, geben 1 Poison mehr. Karten, die Virulence geben, geben 1 Virulence mehr.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Poison auf anderen Helden macht 1 Schaden weniger (mindestens 1)."]], ["Deadeye", "Ranger", ["Cover-Karten geben 1 Cover mehr.", "Marks: Gegner nehmen bis zu 35 % statt 30 % mehr Schaden (bei 35 Marks).", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Gegner mit 10+ Marks machen 1 Schaden weniger pro Treffer."]], ["Stormweaver", "Ranger", ["Spark Arrows geben dem Stormweaver 1 Block.", "Spark Arrows: +1 Schaden und +1 Thundercloud.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Jede 3. Karte pro Zug gibt dem Helden mit den wenigsten HP 1 Block."]], ["Rift Architect", "Ranger", ["Block-Karten mit Rune geben +1 Block.", "Karten mit Rune: +1 Schaden pro Treffer.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Rune Forge heilt alle Helden um 1."]], ["Knockout Champion", "Brawler", ["Counter Punch heilt 15 % statt 10 % des Schadens.", "Counter Punch +3 Schaden.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Feuert der Counter Punch, bekommen alle anderen Helden 3 Block."]], ["Drunk Kung Fu Master", "Brawler", ["Jeder 5. Treffer pro Zug gibt ihr 2 Block.", "Angriffe +1 Schaden gegen Gegner, die in diesem Zug schon getroffen wurden.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Jeder 5. Treffer pro Zug gibt dem Helden mit den wenigsten HP 2 Block."]], ["Street Fighter at Night", "Brawler", ["Bekommt er Payback-Stacks, bekommt er auch 1 Block pro Stack (höchstens 5).", "Finisher +4 Schaden.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Beim Einlösen von Deserves a Beating bekommen alle Helden 60 % statt 50 % als Block."]], ["Chainweaver", "Soulbinder", ["Schließt ein Soulbind ab: +2 Block.", "Schließt ein Soulbind ab: +1 Might.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Soul Mend heilt 3 statt 2."]], ["Runebinder", "Soulbinder", ["Imprints, die Block verbessern, verbessern ihn um 1 mehr.", "Edge gibt +1 Schaden mehr.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Imprints, die Heilung verbessern, verbessern sie um 1 mehr."]], ["Soulforger", "Soulbinder", ["Ist der Soulforger selbst das Ziel seines Passivs: +2 Block.", "Karten mit Prepare: +2 Schaden.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "In Danger: +4 statt +3 Block."]], ["Cthulhu's Acolyte", "Eldritch", ["Bekommt er Corrupted Mind, erhält er 5 Block.", "Ab 50 Corruption: +1 Schaden pro Treffer, ab 100 Corruption +2.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Bei jeder Transformation heilt er sich um 5."]], ["Cthulhu's Dreamweaver", "Eldritch", ["Löst ein Gegner Nightmare aus, bekommt der Dreamweaver 4 Block.", "Nightmare macht 3 Schaden mehr.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Gegner mit 4+ Dream machen 1 Schaden weniger pro Treffer."]], ["Cthulhu's Tidecaller", "Eldritch", ["Guardian-Servants geben dem Tidecaller 2 Block mehr.", "Startet jeden Kampf mit 4 statt 3 Depth.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Healer-Servants heilen +1."]], ["Melody", "Singer", ["Lament gibt allen Helden 5 statt 4 Block.", "Cue gibt zusätzlich 1 Might.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Melancholy entfernt 2 statt 1 Debuff-Stack."]], ["Diss Rapper", "Singer", ["Löst Shutdown aus: Der Diss Rapper bekommt 5 Block.", "Tumult: Jeder Treffer macht 5 statt 4 Schaden.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Ovation: Block in Höhe von 35 % statt 30 % des fehlenden HP."]], ["Pop Idol", "Singer", ["Ungeblockte Treffer kosten nur 3 statt 4 Cheer.", "Jeder Kampf startet mit 2 Cheer.", "Beim Run-Start bekommt 1 Startkarte einen passenden Uncommon-Gem.", "Runde 1: Der Verbündete im Spotlight bekommt 3 Block."]]], "labels": [["VITALITY", 800, 64, "#4fc46a"], ["MIGHT", 1439, 560, "#e0503a"], ["FORTUNE", 1248, 1444, "#e8b83a"], ["CRAFT", 352, 1444, "#5a8ae8"], ["SUPPORT", 161, 560, "#3fc9c0"]], "areas": ["Vitality", "Might", "Craft", "Support"]};
+const MAX=25, NS='http://www.w3.org/2000/svg';
+const byId={}; DATA.nodes.forEach(n=>byId[n.id]=n);
+const adj={}; DATA.nodes.forEach(n=>adj[n.id]=[]);
+DATA.edges.forEach(([a,b])=>{adj[a].push(b);adj[b].push(a)});
+const AREAS=DATA.areas;
+const $=i=>document.getElementById(i);
+const svg=$('tree'), tip=$('tip');
+let on=new Set(['start']), cls=0, sel=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+$('cls').innerHTML=[...new Set(DATA.classes.map(c=>c[1]))].map(k=>`<optgroup label="${esc(k)}">${DATA.classes.map((c,i)=>c[1]===k?`<option value="${i}">${esc(c[0])}</option>`:'').join('')}</optgroup>`).join('');
+// Zeichnen
+let h='';
+const ring={s:10,n:18,j:18,c:22,k:28,start:26};
+DATA.edges.forEach(([a,b])=>{const A=byId[a],B=byId[b];h+=`<line data-e="${a}|${b}" x1="${A.x}" y1="${A.y}" x2="${B.x}" y2="${B.y}" stroke="#4a4066" stroke-width="5" stroke-linecap="round"/>`});
+DATA.nodes.forEach(n=>{
+ const {x,y,k}=n, c=k==='c'?'#ffd860':n.col, r=ring[k];
+ let g=`<g class="nd" id="n-${n.id}" data-id="${n.id}" tabindex="${k==='start'?-1:0}" role="button" aria-label="${esc(n.n)}" style="--c:${c}">`;
+ g+=`<circle class="hl" cx="${x}" cy="${y}" r="${r+12}" fill="${c}" opacity=".18"/>`;
+ if(k==='c'){
+  const p=s=>[0,1,2,3,4,5].map(i=>`${(x+s*Math.cos((60*i-90)*Math.PI/180)).toFixed(1)},${(y+s*Math.sin((60*i-90)*Math.PI/180)).toFixed(1)}`).join(' ');
+  g+=`<circle cx="${x}" cy="${y}" r="31" fill="#ffd860" opacity=".14"/><g class="ring"><polygon points="${p(r)}" fill="#0d0a1c" stroke="#0d0a1c" stroke-width="8" stroke-linejoin="round"/><polygon class="fill" points="${p(r)}" fill="#3a2a10" stroke="#ffd860" stroke-width="4" stroke-linejoin="round"/><circle class="dot" cx="${x}" cy="${y}" r="7" fill="${n.col}"/></g>`;
+ } else if(k==='start'){
+  g+=`<g class="ring"><circle cx="${x}" cy="${y}" r="26" fill="#2a2350" stroke="#c8c0e0" stroke-width="4"/></g><text x="${x}" y="${y+5}" text-anchor="middle" font-size="12" font-weight="800" fill="#c8c0e0">START</text>`;
+ } else {
+  g+=`<g class="ring">`;
+  if(k==='k') g+=`<circle cx="${x}" cy="${y}" r="38" fill="${c}" opacity=".15"/>`;
+  if(k!=='s') g+=`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#0d0a1c" stroke-width="${k==='k'?9:8}"/>`;
+  g+=`<circle class="fill" cx="${x}" cy="${y}" r="${r}" fill="#241d3c" stroke="${c}" stroke-width="${k==='s'?3.5:k==='k'?5:4}"/>`;
+  if(k==='k') g+=`<circle cx="${x}" cy="${y}" r="17" fill="none" stroke="${k==='k'?'#0d0a1c':c}" stroke-width="2.5" opacity=".5"/>`;
+  if(k!=='s') g+=`<circle class="dot" cx="${x}" cy="${y}" r="8" fill="${c}"/>`;
+  g+=`</g>`;
+ }
+ if(k!=='start'){
+  const dy={k:46,c:40,n:33,j:33,s:24}[k];
+  const up=n.up;
+  const lab=k==='c'?'Class':n.n;
+  g+=`<text x="${x}" y="${up?y-16:y+dy}" text-anchor="middle" font-size="${k==='k'||k==='c'?17:k==='s'?13.5:15}" font-weight="${k==='s'?500:700}" fill="#f4efff" stroke="#140f22" stroke-width="4" paint-order="stroke" pointer-events="none">${esc(lab)} <tspan fill="#ffd860">${n.c}</tspan></text>`;
+ }
+ h+=g+'</g>';
+});
+// Bereichsnamen
+DATA.labels.forEach(([t,x,y,c])=>h+=`<text x="${x}" y="${y}" text-anchor="middle" font-family="Cinzel,serif" font-size="22" font-weight="800" letter-spacing="3" fill="${c}">${t}</text>`);
+svg.innerHTML=h;
+// Logik
+const used=()=>[...on].reduce((s,i)=>s+byId[i].c,0);
+const reach=id=>adj[id].some(a=>on.has(a));
+const connected=set=>{const seen=new Set(['start']),q=['start'];while(q.length){const c=q.pop();for(const a of adj[c])if(set.has(a)&&!seen.has(a)){seen.add(a);q.push(a)}}return seen.size===set.size};
+function desc(n){
+ if(n.k==='start') return {t:'Start',m:'Hier beginnt jeder Baum.',b:''};
+ const kind={s:'Kleiner Knoten',n:'Notable',j:'Junction',k:'Keystone',c:'Klassenknoten'}[n.k];
+ const area=n.k==='j'||n.id.startsWith('J')?'Verbindung zwischen zwei Bereichen':(n.a||AREAS[n.area]);
+ let b;
+ if(n.k==='c'){const C=DATA.classes;b=n.area===2?`<p>${esc(C[cls][2][2])}</p><p class="hint">Gleich für alle Subklassen.</p>`:`<p>Jede Subklasse hat hier ihren eigenen Bonus. ${esc(C[cls][1])}:</p><ul class="cls">${C.map((c,i)=>c[1]!==C[cls][1]?'':`<li class="${i===cls?'me':''}"><b>${esc(c[0])}</b>${esc(c[2][n.area])}</li>`).join('')}</ul><p class="hint">Oben eine andere Subklasse wählen, um ihre Boni zu sehen.</p>`;}
+ else b=`<p>${esc(n.d)}</p>`;
+ return {t:n.k==='c'?'Klassenknoten: '+DATA.classes[cls][0]:n.n,m:`${kind}, ${area}, <span class="cost">${n.c} ${n.c===1?'Punkt':'Punkte'}</span>`,b};
+}
+function state(n){
+ if(n.k==='start') return null;
+ if(on.has(n.id)){const s=new Set(on);s.delete(n.id);return connected(s)?{a:'Punkt entfernen',ok:true}:{a:'Entfernen gesperrt',ok:false,why:'Ein anderer gesetzter Knoten hängt an diesem. Erst den äußeren entfernen.'}}
+ if(!reach(n.id)) return {a:'Nicht erreichbar',ok:false,why:'Nur Knoten neben einem gesetzten Knoten lassen sich skillen.'};
+ if(used()+n.c>MAX) return {a:'Zu wenig Punkte',ok:false,why:`Dieser Knoten kostet ${n.c}, frei sind noch ${MAX-used()}.`};
+ return {a:'Punkt setzen',ok:true};
+}
+function showInfo(n){
+ sel=n; const d=desc(n), s=state(n);
+ $('info').innerHTML=`<h2>${esc(d.t)}</h2><div class="meta">${d.m}</div>${d.b}`;
+ const a=$('act'); a.hidden=!s; if(s){a.textContent=s.a;a.disabled=!s.ok;}
+ $('msg').textContent='';
+ document.querySelectorAll('.nd.sel').forEach(e=>e.classList.remove('sel'));
+ $('n-'+n.id).classList.add('sel');
+}
+function render(){
+ $('used').textContent=used();
+ DATA.nodes.forEach(n=>{const e=$('n-'+n.id);e.classList.toggle('on',on.has(n.id));e.classList.toggle('dim',!on.has(n.id)&&!reach(n.id));e.setAttribute('aria-pressed',on.has(n.id))});
+ svg.querySelectorAll('line').forEach(l=>{const [a,b]=l.dataset.e.split('|');l.classList.toggle('on',on.has(a)&&on.has(b))});
+ if(sel) showInfo(sel);
+}
+function toggle(n){
+ const s=state(n); if(!s) return;
+ if(!s.ok){showInfo(n);$('msg').textContent=s.why;return}
+ if(on.has(n.id)) on.delete(n.id); else {on.add(n.id);const e=$('n-'+n.id);e.classList.remove('pop');void e.getBBox();e.classList.add('pop')}
+ save(); render(); showInfo(n);
+}
+function tipAt(n,ev){
+ const d=desc(n);
+ tip.innerHTML=`<b>${esc(d.t)}</b><div class="k">${d.m}</div>${n.k==='c'?`<div><b style="font-size:13.5px;color:var(--gold)">${esc(DATA.classes[cls][0])}:</b> ${esc(DATA.classes[cls][2][n.area])}</div>`:n.k==='start'?'':esc(n.d)}`;
+ const r=$('n-'+n.id).getBoundingClientRect(), w=tip.offsetWidth, hh=tip.offsetHeight;
+ let x=r.left+r.width/2-w/2, y=r.top-hh-10; if(y<8) y=r.bottom+10;
+ x=Math.max(8,Math.min(innerWidth-w-8,x));
+ tip.style.left=x+'px'; tip.style.top=y+'px'; tip.style.opacity=1;
+}
+svg.addEventListener('pointerover',e=>{const g=e.target.closest('.nd');if(g&&e.pointerType==='mouse'){tipAt(byId[g.dataset.id]);showInfo(byId[g.dataset.id])}});
+svg.addEventListener('pointerout',e=>{const g=e.target.closest('.nd');if(g&&!g.contains(e.relatedTarget))tip.style.opacity=0});
+let lastPt='mouse';
+svg.addEventListener('pointerdown',e=>lastPt=e.pointerType);
+svg.addEventListener('click',e=>{const g=e.target.closest('.nd');if(!g)return;const n=byId[g.dataset.id];
+ if(lastPt==='mouse') toggle(n); else {showInfo(n); $('info').scrollIntoView({block:'nearest',behavior:'smooth'})}});
+svg.addEventListener('keydown',e=>{const g=e.target.closest('.nd');if(g&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggle(byId[g.dataset.id])}});
+svg.addEventListener('focusin',e=>{const g=e.target.closest('.nd');if(g)showInfo(byId[g.dataset.id])});
+$('act').onclick=()=>sel&&toggle(sel);
+$('reset').onclick=()=>{on=new Set(['start']);save();render()};
+$('cls').onchange=e=>{cls=+e.target.value;save();render()};
+function save(){try{localStorage.setItem('tbDraft',JSON.stringify({on:[...on],cls}))}catch(e){}}
+try{const d=JSON.parse(localStorage.getItem('tbDraft')||'null');if(d){const s=new Set(d.on.filter(i=>byId[i]));if(s.has('start')&&connected(s))on=s;cls=d.cls|0;$('cls').value=cls}}catch(e){}
+render(); showInfo(byId['start']);
+$('info').innerHTML=`<h2>So geht's</h2><p>Mit der Maus über einen Knoten fahren zeigt, was er macht. Ein Klick setzt einen Punkt, ein zweiter Klick nimmt ihn wieder weg. Auf dem Handy: Knoten antippen und unten mit dem Knopf setzen.</p><p class="hint">Oben die Subklasse wählen, dann zeigen die goldenen Klassenknoten den Bonus dieser Subklasse. Der Klassenknoten zwischen Craft und Support ist für alle gleich.</p>`;
+$('act').hidden=true;
+}
+</script>
+</body></html>
