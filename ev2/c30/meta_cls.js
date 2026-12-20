@@ -22,10 +22,10 @@ function mcStats(h, c, s){
   if(sp === 'knockout' && has('MCR') && d.punchCard && s.punchDmg > 0) s.punchDmg += 3;
   if(sp === 'deathbringer' && has('MCR')){ if(s.poison > 0) s.poison += 1; if(s.poisonAll > 0) s.poisonAll += 1; if(s.ax && s.ax.dbInf > 0) s.ax = {...s.ax, dbInf:s.ax.dbInf + 1}; }
   if(sp === 'nightfighter' && has('MCR') && s.consumePayback > 0 && s.dmg > 0) s.dmg += 4;
-  if(sp === 'soulforger' && has('MCR') && /^sf_/.test(k) && d.type === 'attack' && s.dmg > 0){ s.dmg += 2; if(s.dmgMax){ s.dmgMin += 2; s.dmgMax += 2; } }
   if(sp === 'druid' && has('MCR') && k === 'sp_spider' && s.poison > 0) s.poison += 1;
 }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+  try { if(c && c.sfGift && s && s.dmg > 0 && CARDS[c.key] && CARDS[c.key].sfGift === 'off' && cardD(c).type === 'attack' && mfxOn() && mcFind('soulforger', 'MCR')){ s.dmg += 2; if(s.dmgMax){ s.dmgMin += 2; s.dmgMax += 2; } } } catch(e){}
   try { if(c && s && mfxOn() && mcAnyCls()){ const h = heroOfCard(c); if(h && h.hero && metaNodes(h).length) mcStats(h, c, s); } } catch(e){ console.error(e); }
   return s; }; }
 
@@ -35,7 +35,7 @@ function mcStats(h, c, s){
     if(sp === 'druid' && metaHas(h, 'MCR') && h.m2 && h.m2.spirit === 'wolf' && t && t.status && t.status.weak) amount += 1;
     if(sp === 'assassin' && metaHas(h, 'MCR') && h.status.invis) amount += 3;
     if(sp === 'acolyte' && metaHas(h, 'MCR')) amount += (h.corruption || 0) >= 100 ? 2 : (h.corruption || 0) >= 50 ? 1 : 0;
-    if(sp === 'deadeye' && metaHas(h, 'MCR') && t && t.status && (t.status.mark || 0) > 30){ const m = Math.min(35, t.status.mark); amount = Math.round(amount * (1 + m / 100) / (1 + Math.min(30, m) / 100)); }
+    if(sp === 'deadeye' && metaHas(h, 'MCR') && t && t.status && (t.status.mark || 0) > 30){ const m = Math.min(40, t.status.mark); amount = Math.round(amount * (1 + m / 100) / 1.3); }
     if(sp === 'drunkmaster' && !PREVIEW && t && !t.hero){
       if(metaHas(h, 'MCR')){ t.mcHit = t.mcHit || {}; if(t.mcHit[h.id] === S.round) amount += 1; t.mcHit[h.id] = S.round; }
       if(metaHas(h, 'VC') || metaHas(h, 'SCR')){ if(h.mcHn && h.mcHn.r === S.round) h.mcHn.n++; else h.mcHn = {r:S.round, n:1};
@@ -44,19 +44,23 @@ function mcStats(h, c, s){
   try { if(K && K.atk && h && h.spec === 'barbarian' && mcOn(h) && metaHas(h, 'MCR')) out += krLo(h, 25) ? 2 : krLo(h, 50) ? 1 : 0; } catch(e){}   // nach dem Crit: genau +1 / +2
   return out; }; }
 
-/* ---------- Treffer auf Helden: Verringerung (Deadeye SCR, Dreamweaver SCR) ---------- */
-{ const _hi = m2HeroIn; m2HeroIn = function(t, amount){ let a = amount;
-  try { const src = S.actor; if(t && t.hero && a > 0 && src && !src.hero && !S.dotTick && mfxOn() && mcAnyCls()){
-    if((src.status.mark || 0) >= 10 && mcFind('deadeye', 'SCR')) a -= 1;
-    if((src.status.dream || 0) >= 4 && mcFind('dreamweaver', 'SCR')) a -= 1; } } catch(e){}
-  return _hi.call(this, t, Math.max(amount > 0 ? 0 : amount, a)); }; }
+/* ---------- Reduktionen (Deadeye SCR, Dreamweaver SCR, Plaguedoctor VC/SCR): gleiche Zahl in Kampf und Vorschau ---------- */
+let MC_INC_E = null;
+function mcRed(e){ let n = 0;
+  try { if(e && e.status && !e.hero && mfxOn() && mcAnyCls()){ if((e.status.mark || 0) >= 10 && mcFind('deadeye', 'SCR')) n++; if((e.status.dream || 0) >= 4 && mcFind('dreamweaver', 'SCR')) n++; } } catch(x){}
+  return n; }
+const mcPrevRed = (h, v) => { try { return v > 0 ? Math.max(0, v - mcRed(MC_INC_E)) : v; } catch(e){ return v; } };
+function mcPoisonTick(t, v){ try { if(t && t.hero && v > 0 && mfxOn() && mcAnyCls()){
+  if(t.spec === 'deathbringer' && mcHas(t, 'VC')) return Math.max(0, v - 1);
+  if(t.spec !== 'deathbringer' && mcFind('deathbringer', 'SCR')) return Math.max(1, v - 1); } } catch(e){} return v; }
 
 /* ---------- dealDamage: voll geblockt (Thornwarden), Barbar unter 25 %, Pop Idol Cheer ---------- */
 { const _dd = dealDamage; dealDamage = function(t, amount){
   let ctx = null;
+  try { const a = S.actor; if(t && t.hero && a && !a.hero && !S.dotTick && !S._thornHit && amount > 0 && mfxOn() && mcAnyCls()) amount = Math.max(0, amount - mcRed(a)); } catch(e){}
   try { const a = S.actor; if(t && t.hero && !PREVIEW && a && !a.hero && !S.dotTick && !S._thornHit && amount > 0 && mfxOn() && mcAnyCls() && metaNodes(t).length){
     ctx = {b0:t.block, hp0:t.hp, ch0:t.spec === 'popidol' && t.sg ? t.sg.cheer : 0}; } } catch(e){}
-  const r = _dd.apply(this, arguments);
+  const r = _dd.call(this, t, amount);
   try { if(ctx && !t.dead){
     if(t.spec === 'templar' && metaHas(t, 'VC') && r === 0 && t.block < ctx.b0) heal(t, 1);
     if(t.spec === 'barbarian' && metaHas(t, 'VC') && t.hp > 0 && ctx.hp0 * 4 >= t.maxHp && t.hp * 4 < t.maxHp && t.mcVc !== mcFight()){ t.mcVc = mcFight(); floatText(t, 'Bloodied!', 'blk'); gainBlock(t, 5); }
@@ -81,7 +85,7 @@ function mcStats(h, c, s){
 { const _pl = plCounter; plCounter = function(h){ let b0 = 0;
   try { if(h && h.spec === 'gladiator' && !h.dead && !PREVIEW && mcHas(h, 'VC')) b0 = h.block || 0; } catch(e){}
   const r = _pl.apply(this, arguments);
-  try { if(b0 > 0) h.gmBwkKeep = Math.max(h.gmBwkKeep || 0, Math.min(b0, 2));
+  try { if(b0 > 0) h.gmBwkKeep = Math.min(b0, (h.gmBwkKeep || 0) + 2);   // addiert sich mit Steadfast
     if(h && h.spec === 'gladiator' && !h.dead && mcHas(h, 'MCR') && (h.status.gcounter || 0) > 0) h.status.gcounter += 2; } catch(e){}
   return r; }; }
 { const _fs = krFightStart; krFightStart = function(h){ const r = _fs.apply(this, arguments);
@@ -136,11 +140,7 @@ function mcStats(h, c, s){
   return r; }; }
 
 /* ---------- Plaguedoctor: Gift auf Helden ---------- */
-{ const _lh = loseHP; loseHP = function(t, amount, cls){
-  try { if(t && t.hero && cls === 'poison-f' && amount > 0 && mfxOn() && mcAnyCls()){
-    if(t.spec === 'deathbringer' && mcHas(t, 'VC')) amount = Math.max(0, amount - 1);
-    else if(t.spec !== 'deathbringer' && mcFind('deathbringer', 'SCR')) amount = Math.max(1, amount - 1); } } catch(e){}
-  return _lh.call(this, t, amount, cls); }; }
+{ const _lh = loseHP; loseHP = function(t, amount, cls){ if(cls === 'poison-f') amount = mcPoisonTick(t, amount); return _lh.call(this, t, amount, cls); }; }
 
 /* ---------- playCard: Elemental VC, Stormweaver, Rift Architect ---------- */
 { const _pc = playCard; playCard = async function(h, i, target){

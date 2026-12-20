@@ -468,6 +468,10 @@ R("""      if(t % 3 === 1) return {aegis:low ? 24 : 18, atk:'normal', dmg:8, cle
 # 30.11. abends: Knockout Champion neu (Counter Punch)
 R("""PUNCH_HEAL = 0.35,""", """PUNCH_HEAL = 0.10,""")   # 01.12.: Champion's Blood heilt 10 % statt 35 %
 R("const PUNCH_HP_PCT = 0.10, PUNCH_HEAL = 0.10, ", "let PUNCH_HEAL = 0.10; const PUNCH_HP_PCT = 0.10, ")   # 20.12.: Metaprogression Phase C: Knockout VC (Counter Punch heilt 15 %)
+R("const hitFor = (v, it) => !h.status.invis || (it && !INVIS_SINGLE.has(atkOf(it) || 'normal')) ? v : evades ? 0 : Math.floor(v * 0.5);", "const hitFor = (v0, it) => { const v = mcPrevRed(h, v0); return !h.status.invis || (it && !INVIS_SINGLE.has(atkOf(it) || 'normal')) ? v : evades ? 0 : Math.floor(v * 0.5); };")   # 20.12.: Metaprogression Phase C: Vorschau eingehender Treffer mit Reduktions-Knoten (Deadeye/Dreamweaver SCR)
+R("if(e.frozen || e.mindStun || e.intentDone || !e.intent) continue;", "if(e.frozen || e.mindStun || e.intentDone || !e.intent) continue; MC_INC_E = e;")
+R("const pRaw = u.hero ? (u.spec === 'deathbringer' ? Math.ceil((st.poison || 0) / 2) : (st.poison || 0)) : Math.round(", "const pRaw = u.hero ? mcPoisonTick(u, u.spec === 'deathbringer' ? Math.ceil((st.poison || 0) / 2) : (st.poison || 0)) : Math.round(")   # Plaguedoctor VC/SCR in der Vorschau
+R("return total + (h.status.intangible ? Math.min(1, h.status.poison || 0) : (h.status.poison || 0));", "{ const pz = mcPoisonTick(h, (h.status.poison || 0) > 0 ? (h.spec === 'deathbringer' ? Math.ceil(h.status.poison / 2) : h.status.poison) : 0); return total + (h.status.intangible ? Math.min(1, pz) : pz); }")
 R("""const POWER_DMG = 4, FURY_NEED = 5, GUARD_PCT = 0.1, GUARD_MAX = 0.6;""", """const POWER_DMG = 4, FURY_NEED = 10, GUARD_PCT = 0.1, GUARD_MAX = 0.5;""")   # 08.12. (Nutzer): Guard max 50 %
 R("""    if(s.fury){ gainFury(h, s.fury); await checkPunch(h); }""", """    if(s.fury){ gainFury(h, s.fury, 'card'); }   // Counter Punch feuert nur zu Beginn/Ende des eigenen Zugs""")
 _n = s.count("gainFury(h, 1);"); assert _n == 2, _n

@@ -33,9 +33,10 @@ T['barbarian'] = """
 T['gladiator'] = """
  const h = H(), o = O();
  const keep = () => { h.block = 10; h.gmBwkKeep = 0; h.status = {}; plCounter(h); return [h.gmBwkKeep, h.status.gcounter || 0]; };
- m0(); const a = keep(); m1(); const b = keep(); R.push(['VC 2 Block bleiben', b[0] - a[0], 2]); R.push(['MCR Passiv +2 Schaden', b[1] - a[1], 2]);
+ h.gmBwkKeep = 0; m0(); const a = keep(); m1(); const b = keep(); R.push(['VC 2 Block bleiben', b[0] - a[0], 2]); R.push(['MCR Passiv +2 Schaden', b[1] - a[1], 2]);
  const sc = () => { o.block = 0; S.actor = h; gainBlock(o, 5, true); S.actor = null; return o.block; }; m0(); const s0 = sc(); m1(); const s1 = sc(); R.push(['SCR Block auf andere +1', s1 - s0, 1]);
  const self = () => { h.block = 0; S.actor = h; gainBlock(h, 5, true); S.actor = null; return h.block; }; m1(); R.push(['SCR nicht auf sich selbst', self(), 5]);
+ const ad = ns => { S.meta = {[CLS]:ns}; h.block = 20; h.gmBwkKeep = 0; h.status = {}; plCounter(h); return h.gmBwkKeep; }; R.push(['VC addiert sich mit Steadfast (5 + 2)', [ad(['VBK']), ad(['VC']), ad(['VBK', 'VC'])], [5, 2, 7]]); h.block = 0;
 """
 T['elemental'] = """
  const h = H(), e = E();
@@ -94,14 +95,23 @@ T['deathbringer'] = """
  const vir = Object.keys(CARDS).find(k => CARDS[k].spec === 'deathbringer' && CARDS[k].ax && CARDS[k].ax.dbInf);
  m0(); const x0 = [st('taintneedle'), st('toxicmist'), vir ? st(vir) : [0, 0, 0]]; m1(); const x1 = [st('taintneedle'), st('toxicmist'), vir ? st(vir) : [0, 0, 0]];
  R.push(['MCR Poison-Karte +1', x1[0][0] - x0[0][0], 1]); R.push(['MCR Poison-Flaechenkarte +1', x1[1][1] - x0[1][1], 1]); R.push(['MCR Virulence-Karte +1 (' + vir + ')', x1[2][2] - x0[2][2], 1]);
+ const pv = who => { who.status = {poison:4}; const real = () => { who.hp = who.maxHp; loseHP(who, who.spec === 'deathbringer' ? Math.ceil(4 / 2) : 4, 'poison-f'); return who.maxHp - who.hp; }; for(const e of S.enemies) e.intent = null; const p = incomingFor(who); const r = real(); who.status = {}; return [p, r]; };
+ m0(); const q0 = [pv(h), pv(o)]; m1(); const q1 = [pv(h), pv(o)]; R.push(['Vorschau == echter Poison-Schaden (Plaguedoctor VC, andere SCR)', [q1[0][0] === q1[0][1], q1[1][0] === q1[1][1], q0[0][0] === q0[0][1], q0[1][0] === q0[1][1]], [true, true, true, true]]);
 """
 T['deadeye'] = """
  const h = H(), e = E();
  const cv = () => { const s = stats(C('de_signal')); return s.ax.cov; }; m0(); const a = cv(); m1(); const b = cv(); R.push(['VC Cover +1', b - a, 1]);
  const mk = m => { e.status = {mark:m}; return krHit(h, stats(h.deck[0]), e, K(), 100); };
- m0(); const k0 = [mk(35), mk(20), mk(30)]; m1(); const k1 = [mk(35), mk(20), mk(30)]; R.push(['MCR 35 Marks: +35% statt +30% (Basis 100)', [k1[0] - k0[0], k1[1] - k0[1], k1[2] - k0[2]], [4, 0, 0]]);
+ m0(); const k0 = [mk(40), mk(20), mk(30), mk(60)]; m1(); const k1 = [mk(40), mk(20), mk(30), mk(60)]; R.push(['MCR 40 Marks: +40% statt +30% (Basis 100), gedeckelt bei 40', [k1[0] - k0[0], k1[1] - k0[1], k1[2] - k0[2], k1[3] - k0[3]], [8, 0, 0, 8]]);
  const hit = mk2 => { const x = E(); x.status = {mark:mk2}; S.actor = x; h.hp = h.maxHp; h.block = 0; dealDamage(h, 6); S.actor = null; return h.maxHp - h.hp; };
  m0(); const d0 = [hit(10), hit(9)]; m1(); const d1 = [hit(10), hit(9)]; R.push(['SCR 10+ Marks: Gegner -1 pro Treffer', [d0[0] - d1[0], d0[1] - d1[1]], [1, 0]]);
+ const pvr = key => { const E0s = S.enemies.filter(x => !x.dead); for(const x of E0s){ x.status = {mark:10}; x.block = 0; } for(const u of heroList()){ u.block = 0; u.hp = u.maxHp; }
+   const out = []; for(const u of heroList()){ const tot = incomingFor(u); const raw = (u._incRaw || []).slice(); if(raw.length) out.push([raw[0], u]); } return out; };
+ m0(); const w0 = pvr(); m1(); const w1 = pvr();
+ const rl = (x, v) => { S.actor = S.enemies.find(q => !q.dead); S.actor.status = {mark:10}; x.hp = x.maxHp; x.block = 0; x.status = {}; dealDamage(x, v); S.actor = null; return x.maxHp - x.hp; };
+ R.push(['Vorschau: Deadeye SCR verringert eingehende Treffer', w0.length > 0 && w0.every((a, i) => w1[i] && a[0] - w1[i][0] === 1), true]);
+ m0(); const rr0 = w0.map(a => rl(a[1], a[0])); m1(); const rr1 = w0.map(a => rl(a[1], a[0])); R.push(['Vorschau-Verringerung == echte Verringerung', w0.map((a, i) => a[0] - w1[i][0]), rr0.map((v, i) => v - rr1[i])]);
+
 """
 T['stormweaver'] = """
  const h = H(), o = O(), e = E();
@@ -164,7 +174,10 @@ T['soulforger'] = """
  const pp = (t, m) => { h.block = 0; o.block = 0; S.actor = null; sfPassivePost(h, t, m); return [h.block, o.block]; };
  m0(); const a = pp(h, {inDanger:false}), a2 = pp(o, {inDanger:true}); m1(); const b = pp(h, {inDanger:false}), b2 = pp(o, {inDanger:true});
  R.push(['VC Ziel ist der Soulforger selbst +2', b[0] - a[0], 2]); R.push(['VC andere Ziele unveraendert', b2[0] - a2[0], 0]); R.push(['SCR In Danger +1 (4 statt 3)', b2[1] - a2[1], 1]); R.push(['SCR ohne In Danger +0', b[0] - a[0] - 2, 0]);
- const dm = () => stats(C('sf_anvilstrike')).dmg; m0(); const d0 = dm(); m1(); R.push(['MCR Prepare-Angriff +2', dm() - d0, 2]);
+ const offA = Object.keys(CARDS).find(k => CARDS[k].sfGift === 'off' && CARDS[k].type === 'attack' && stats({id:1, key:k, sfGift:1, sfv:'N', gems:[]}).dmg > 0), defK = Object.keys(CARDS).find(k => CARDS[k].sfGift === 'def' && CARDS[k].type === 'attack' && stats({id:1, key:k, sfGift:1, sfv:'N', gems:[]}).dmg > 0);
+ const dm = k => stats({id:uid++, key:k, sfGift:1, sfv:'N', gems:[]}).dmg; m0(); const d0 = dm(offA); m1(); R.push(['MCR offensive Gift-Angriffe +2 (' + offA + ')', dm(offA) - d0, 2]);
+ const nA = Object.keys(CARDS).find(k => CARDS[k].type === 'attack' && !CARDS[k].sfGift && /^sf_/.test(k)); m0(); const n0 = dm(nA); m1(); R.push(['MCR sf_-Angriffe (keine Gifts) unveraendert', dm(nA) - n0, 0]);
+ if(defK){ m0(); const e0 = dm(defK); m1(); R.push(['MCR defensive Gifts unveraendert', dm(defK) - e0, 0]); }
 """
 T['acolyte'] = """
  const h = H(), e = E();
@@ -179,6 +192,13 @@ T['dreamweaver'] = """
  m0(); const a = nm(); m1(); const b = nm(); R.push(['VC Nightmare +4 Block', b[0] - a[0], 4]); R.push(['MCR Nightmare +3 Schaden', b[1] - a[1], 3]);
  const hit = d => { const x = E(); x.status = {dream:d}; S.actor = x; h.hp = h.maxHp; h.block = 0; dealDamage(h, 6); S.actor = null; return h.maxHp - h.hp; };
  m0(); const d0 = [hit(4), hit(3)]; m1(); const d1 = [hit(4), hit(3)]; R.push(['SCR 4+ Dream: -1 pro Treffer', [d0[0] - d1[0], d0[1] - d1[1]], [1, 0]]);
+ const pvr = key => { const E0s = S.enemies.filter(x => !x.dead); for(const x of E0s){ x.status = {dream:4}; x.block = 0; } for(const u of heroList()){ u.block = 0; u.hp = u.maxHp; }
+   const out = []; for(const u of heroList()){ const tot = incomingFor(u); const raw = (u._incRaw || []).slice(); if(raw.length) out.push([raw[0], u]); } return out; };
+ m0(); const w0 = pvr(); m1(); const w1 = pvr();
+ const rl = (x, v) => { S.actor = S.enemies.find(q => !q.dead); S.actor.status = {dream:4}; x.hp = x.maxHp; x.block = 0; x.status = {}; dealDamage(x, v); S.actor = null; return x.maxHp - x.hp; };
+ R.push(['Vorschau: Dreamweaver SCR verringert eingehende Treffer', w0.length > 0 && w0.every((a, i) => w1[i] && a[0] - w1[i][0] === 1), true]);
+ m0(); const rr0 = w0.map(a => rl(a[1], a[0])); m1(); const rr1 = w0.map(a => rl(a[1], a[0])); R.push(['Vorschau-Verringerung == echte Verringerung', w0.map((a, i) => a[0] - w1[i][0]), rr0.map((v, i) => v - rr1[i])]);
+
 """
 T['tidecaller'] = """
  const h = H(), o = O();
