@@ -97,3 +97,36 @@ runs 200 dec 200 won 5 boss1 34 %
 | assassin | 27 | 22% | 4% | 145 | 1.7 | 18 | 10 | 12.9 |
 | soulforger | 27 | 15% | 0% | 37 | 0.4 | 99 | 12 | 11.2 |
 | acolyte | 27 | 15% | 0% | 116 | 2.8 | 42 | 12 | 12.3 |
+
+### Zwischenstand 400 Läufe (neuer Build 0.9.14-dev, /tmp/sim7d, getrennt von den 150 Läufen oben)
+```
+runs 404 dec 404 won 10 boss1 35 %
+{'desert': (63, 51), 'night': (76, 25), 'citadel': (81, 54), 'forest': (93, 10), 'mountain': (91, 43)}
+[('Morrgan the Shapeshifter', 100), ('Malgrath, the Hollow King', 71), ('Vaelor, the Aegis Colossus', 64), ('Khepri, the Sun Devourer', 44), ('Archimedes Gearheart, the Clockwork King', 43), ('Storm Rune-Shaman', 5)]
+```
+| Subklasse | n | Boss 1 | Sieg | Schaden | Heilung | Block | Eingesteckt | Ø Raum |
+|---|---|---|---|---|---|---|---|---|
+| drunkmaster | 69 | 55% | 4% | 166 | 11.8 | 70 | 20 | 19.3 |
+| dreamweaver | 57 | 51% | 9% | 185 | 6.4 | 20 | 12 | 19.2 |
+| rift | 53 | 47% | 6% | 118 | 9.0 | 56 | 13 | 17.9 |
+| runebinder | 60 | 45% | 5% | 57 | 4.7 | 29 | 14 | 16.3 |
+| deathbringer | 59 | 44% | 3% | 164 | 1.4 | 19 | 12 | 15.9 |
+| deadeye | 59 | 44% | 2% | 100 | 1.7 | 30 | 12 | 16.8 |
+| druid | 104 | 42% | 9% | 79 | 19.6 | 31 | 13 | 16.6 |
+| knockout | 70 | 41% | 4% | 162 | 14.4 | 4 | 31 | 16.5 |
+| tidecaller | 62 | 40% | 0% | 125 | 2.0 | 34 | 13 | 14.3 |
+| templar | 67 | 37% | 3% | 123 | 9.7 | 95 | 18 | 14.9 |
+| melody | 97 | 36% | 0% | 9 | 16.7 | 33 | 11 | 15.4 |
+| barbarian | 56 | 36% | 2% | 131 | 10.6 | 13 | 21 | 15.5 |
+| popidol | 58 | 34% | 2% | 120 | 2.9 | 34 | 12 | 14.9 |
+| nightfighter | 65 | 34% | 2% | 145 | 2.0 | 32 | 20 | 14.9 |
+| celestial | 99 | 33% | 1% | 66 | 29.3 | 12 | 17 | 14.5 |
+| dissrapper | 60 | 32% | 3% | 87 | 0.9 | 34 | 12 | 14.3 |
+| chainweaver | 95 | 32% | 0% | 47 | 14.9 | 34 | 12 | 14.2 |
+| elemental | 56 | 30% | 0% | 135 | 1.6 | 30 | 12 | 14.5 |
+| gladiator | 63 | 29% | 0% | 137 | 2.0 | 55 | 13 | 13.0 |
+| stormweaver | 61 | 28% | 0% | 127 | 0.9 | 40 | 11 | 13.0 |
+| thief | 59 | 27% | 2% | 127 | 1.3 | 31 | 12 | 14.7 |
+| acolyte | 54 | 19% | 0% | 112 | 2.5 | 40 | 12 | 12.5 |
+| soulforger | 60 | 17% | 2% | 40 | 0.4 | 110 | 13 | 12.2 |
+| assassin | 54 | 17% | 2% | 131 | 1.1 | 16 | 10 | 12.0 |
