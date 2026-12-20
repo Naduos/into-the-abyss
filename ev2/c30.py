@@ -384,14 +384,14 @@ var GX_FX_SLOW = 1;""")
 # 30.11.: Drunk Master – Absorb gibt Block in Höhe des Schadens (statt gegnerischen Block zu stehlen); Drunken Thief: +50 % mehr Block
 R("""{id:'steal',    name:'Absorb',       text:'Damage that hits Block is stolen as your own Block.'}""", """{id:'steal',    name:'Absorb',       text:'Gain Block equal to the damage dealt, max 5 per hit.'}""")
 R("""<i>Absorb</i>Damage that hits Block becomes your own Block.</span>""", """<i>Absorb</i>Gain Block equal to the damage dealt, max 5 per hit.</span>""")
-R("""buffText:'Absorb gives you +1 Block for every Block it steals.'""", """buffText:'Absorb gives you 50% more Block.'""")
-R("""tip:n => `Drunken Thief: Absorb gives you +${n} Block for every Block it steals.`""", """tip:n => `Drunken Thief: Absorb gives you ${50 * n}% more Block.`""")
+R("""buffText:'Absorb gives you +1 Block for every Block it steals.'""", """buffText:'Absorb gives you 50% more Block, up to 7 per hit.'""")
+R("""tip:n => `Drunken Thief: Absorb gives you +${n} Block for every Block it steals.`""", """tip:n => `Drunken Thief: Absorb gives you ${50 * n}% more Block, up to 7 per hit.`""")
 s = s.replace("defensive (Absorb Block, pass on debuffs, heal)", "defensive (Absorb: Block equal to the damage, max 5 per hit, pass on debuffs, heal)")
 R("""          const blockBefore = t.block;
           let dealt;""", """          const blockBefore = t.block, hpBefore = t.hp;
           let dealt;""")
 R("""if(optHas('steal')){ const got = blockBefore - t.block; if(got > 0) gainBlock(h, got * (1 + (h.status.dmthief || 0))); }""",
-  """if(optHas('steal')){ const got = Math.max(0, blockBefore - t.block) + Math.max(0, hpBefore - Math.max(0, t.hp)); if(got > 0) gainBlock(h, Math.round(Math.min(5, got) * (1 + .5 * (h.status.dmthief || 0)))); }""")
+  """if(optHas('steal')){ const got = Math.max(0, blockBefore - t.block) + Math.max(0, hpBefore - Math.max(0, t.hp)); if(got > 0) gainBlock(h, Math.min(h.status.dmthief ? 7 : 5, Math.round(Math.min(5, got) * (1 + .5 * (h.status.dmthief || 0))))); }""")
 # 30.11. abends: Dornen verbrauchen keinen Guard-Stack; Guard max 60 %
 R("""          if(t.passive && t.passive.thorns){ await sleep(90); dealDamage(h, t.passive.thorns); checkHeroDeaths(); if(h.dead) break; }""",
   """          if(t.passive && t.passive.thorns){ await sleep(90); S._thornHit = true; try { dealDamage(h, t.passive.thorns); } finally { S._thornHit = false; } checkHeroDeaths(); if(h.dead) break; }""")

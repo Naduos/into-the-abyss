@@ -33,7 +33,7 @@ async def main():
         for i in range(40):
             await pg.evaluate("(()=>{ if(S.phase==='biome') dispatch({t:'biomego', h:'knight'}); })()"); await pg.wait_for_timeout(250)
             if await pg.evaluate("S.phase==='hero'"): break
-        for dmg, hits, thief, exp in [(12,1,0,5),(3,3,0,9),(7,3,0,15),(4,1,0,4),(12,1,2,10)]:
+        for dmg, hits, thief, exp in [(12,1,0,5),(3,3,0,9),(7,3,0,15),(4,1,0,4),(12,1,2,7),(3,3,1,15)]:
             r = await pg.evaluate(JS, [dmg, hits, thief, 0]); print(dmg, hits, thief, r)
             check(r['blk'] == exp, f'{hits}x{dmg} thief{thief}: Block {r["blk"]} erwartet {exp}')
         t = await pg.evaluate("DRUNK_OPTS.def[0].text"); check(t == 'Gain Block equal to the damage dealt, max 5 per hit.', t)
