@@ -167,5 +167,15 @@ let fgBase = null;
     if(en){ let n = 0, rs = 0; new MutationObserver(() => {   /* 08.12.: Endlosschleife verhindert (Spiel hing beim Laden): fieldGapFit schreibt selbst style -> Beobachter -> fieldGapFit ... schaukelte sich in Mikrotasks auf. Hoechstens 4 Durchlaeufe, dann erst im naechsten Task wieder. */
       if(++n > 4){ if(!rs) rs = setTimeout(() => { rs = 0; n = 0; }, 0); return; } if(!rs) rs = setTimeout(() => { rs = 0; n = 0; }, 0);
       try { fieldGapFit(true); } catch(e){} }).observe(en, {attributes:true, attributeFilter:['style']}); }   // das Original-fitEnemySide (vom ersten Beobachter gehalten) setzt die Skalierung zurück: sofort (Mikrotask, vor dem Zeichnen) wieder einhalten
-    for(const id of ['playerSide', 'enemySide']){ const s = document.getElementById(id); if(s) { new MutationObserver(ms => { sched(); if(ms.some(m => m.type === 'childList' && m.target === s && m.addedNodes.length)) c3FitLoop(700); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['class']});   // neue Einheit (Beschwörung): Einblend-Animation läuft 0,45 s, bis dahin jeden Frame nachziehen
-      s.addEventListener('animationend', sched, true); } } }, 0); }
+    /* 20.12.: Leistung – Aenderungen ohne Wirkung auf die Masse ignorieren (gleicher Text/gleiche Klasse neu gesetzt, Effekt-Elemente ax/float/slash);
+       vorher loeste jedes updateUnit/jeder Funke eine volle Vermessung beider Seiten aus (Hunderte getBoundingClientRect je Bild). */
+    const fxEl = n => n.nodeType === 1 && n.classList && (n.classList.contains('ax') || n.classList.contains('float') || n.classList.contains('slash'));
+    const noop = m => {
+      if(m.type === 'attributes') return m.oldValue === m.target.getAttribute(m.attributeName);
+      const A = m.addedNodes, R = m.removedNodes;
+      if([...A, ...R].every(fxEl)) return true;
+      if(A.length !== R.length) return false;
+      for(let i = 0; i < A.length; i++){ const a = A[i], r = R[i]; if(!(a.nodeType === r.nodeType && (a.nodeType === 3 ? a.data === r.data : a.isEqualNode(r)))) return false; }
+      return true; };
+    for(const id of ['playerSide', 'enemySide']){ const s = document.getElementById(id); if(s) { new MutationObserver(ms => { if(!ms.every(noop)) sched(); if(ms.some(m => m.type === 'childList' && m.target === s && m.addedNodes.length)) c3FitLoop(700); }).observe(s, {childList:true, subtree:true, attributes:true, attributeFilter:['class'], attributeOldValue:true});   // neue Einheit (Beschwörung): Einblend-Animation läuft 0,45 s, bis dahin jeden Frame nachziehen
+      s.addEventListener('animationend', ev => { if(!fxEl(ev.target)) sched(); }, true); } } }, 0); }

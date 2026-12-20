@@ -344,7 +344,8 @@ document.addEventListener('keydown', ev => { if(ev.key === 'Escape' && mendSel){
 let raf = 0;
 window.cwUiRefresh = function(){
   if(PREVIEW || window.__SIM || raf) return;
-  raf = requestAnimationFrame(() => { raf = 0; try { mendRender(); renderHand(); } catch(e){ console.error('cwui', e); } });
+  const n0 = window.PF_RH_N | 0;   /* 20.12.: lief seit der Anforderung schon ein renderHand (inkl. mendRender), entfaellt der zweite Aufbau */
+  raf = requestAnimationFrame(() => { raf = 0; if((window.PF_RH_N | 0) !== n0) return; try { mendRender(); renderHand(); } catch(e){ console.error('cwui', e); } });
 };
 { const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments); try { if(!PREVIEW){ mendRender(); handFit(); lkBuild(); lkStart(); } } catch(e){} return r; }; }
 /* Solange Soul Mends neben der Hand liegen, endet der Kartenfaecher links davon (bei x 926 inkl. gekippter Ecke der aeussersten Karte): Abstand wie renderHand, nur schmaler; Box mittig auf dem sichtbaren Bereich */

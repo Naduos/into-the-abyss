@@ -440,7 +440,15 @@ html body .reward>div>i.cb-burst,html body .reward>div>i.cb-rays{position:absolu
 
 /* ---------- Stapel ---------- */
 const CB_PILES = [['#drawPile', 'draw'], ['#discardPile', 'discard'], ['#vanishPile', 'vanish']];
+/* 20.12.: Leistung – ohne force im naechsten Bild gesammelt (renderHand + Zaehler-Beobachter riefen es mehrfach je Karte auf,
+   jedes Mal mit erzwungenem Layout); erst alle Lesungen, dann alle Schreibvorgaenge, Stil nur bei Aenderung. */
+let cbPileRaf = 0;
 function cbRefreshPiles(force){
+  if(force){ if(cbPileRaf){ cancelAnimationFrame(cbPileRaf); cbPileRaf = 0; } return cbRefreshPilesNow(true); }
+  if(!cbPileRaf) cbPileRaf = requestAnimationFrame(() => { cbPileRaf = 0; try { cbRefreshPilesNow(false); } catch(e){ console.warn('cardback piles', e); } });
+}
+function cbRefreshPilesNow(force){
+  const todo = [];
   for(const [sel, kind] of CB_PILES){
     const pile = $(sel); if(!pile) continue;
     const stack = pile.querySelector('.stack'); let box = pile.querySelector(':scope > .cbpile');
@@ -457,12 +465,18 @@ function cbRefreshPiles(force){
       box.appendChild(cardBackEl(0, {still:kind !== 'draw'}));
       if(kind !== 'draw'){ const dm = document.createElement('i'); dm.className = 'cbdim'; dm.style.opacity = kind === 'discard' ? 1 : .6; box.appendChild(dm); }
     }
-    pile.classList.add('cbon');
-    const w = Math.round(stack.offsetHeight * .70), hgt = Math.round(w * CB_VB[1] / CB_VB[0]), off = Math.min(4, layers) * 1.6;
-    box.style.width = w + 'px'; box.style.height = hgt + 'px';
-    box.style.left = Math.round(stack.offsetLeft + (stack.offsetWidth - w) / 2 - off / 2) + 'px';
-    box.style.top = Math.round(stack.offsetTop + stack.offsetHeight - hgt - off / 2) + 'px';
+    if(!pile.classList.contains('cbon')) pile.classList.add('cbon');
+    todo.push([stack, box, layers]);
   }
+  const geo = todo.map(([stack]) => [stack.offsetHeight, stack.offsetLeft, stack.offsetWidth, stack.offsetTop]);
+  todo.forEach(([stack, box, layers], i) => {
+    const [oh, ol, ow, ot] = geo[i];
+    const w = Math.round(oh * .70), hgt = Math.round(w * CB_VB[1] / CB_VB[0]), off = Math.min(4, layers) * 1.6;
+    const set = (k, v) => { if(box.style[k] !== v) box.style[k] = v; };
+    set('width', w + 'px'); set('height', hgt + 'px');
+    set('left', Math.round(ol + (ow - w) / 2 - off / 2) + 'px');
+    set('top', Math.round(ot + oh - hgt - off / 2) + 'px');
+  });
 }
 let cbObs = null;
 function cbInitPiles(){

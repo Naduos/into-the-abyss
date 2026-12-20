@@ -27,7 +27,10 @@ function fitEnemyName(e, force){
 }
 window.fitEnemyName = fitEnemyName;
 if(typeof updateUnit === 'function'){ const _uu = updateUnit;
-  updateUnit = function(u){ const r = _uu.apply(this, arguments); if(u && !u.isHero && S && S.enemies && S.enemies.includes(u)) fitEnemyName(u); return r; }; }
+  /* 20.12.: Messung im naechsten Bild gesammelt (rAF) statt bei jedem updateUnit -> kein erzwungenes Layout je Aufruf */
+  const fitQ = new Set(); let fitR = 0;
+  updateUnit = function(u){ const r = _uu.apply(this, arguments); if(u && !u.isHero && S && S.enemies && S.enemies.includes(u) && !(typeof PREVIEW !== 'undefined' && PREVIEW)){ fitQ.add(u);
+    if(!fitR) fitR = requestAnimationFrame(() => { fitR = 0; const L = [...fitQ]; fitQ.clear(); for(const e of L) if(S.enemies && S.enemies.includes(e)) fitEnemyName(e); }); } return r; }; }
 if(document.fonts && document.fonts.ready) document.fonts.ready.then(() => { try { (S.enemies || []).forEach(e => fitEnemyName(e, 1)); } catch(x){} });
 window.addEventListener('resize', () => { try { (S.enemies || []).forEach(e => fitEnemyName(e, 1)); } catch(x){} });
 })();

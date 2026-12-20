@@ -361,7 +361,7 @@ function achHudSync(){
   try { const b = achHudBtn(); if(!b) return; const st = document.getElementById('statsBtn'); const on = !!(ACH_DEFS.length && S.runActive && st && st.getBoundingClientRect().width > 0); b.style.display = on ? '' : 'none';   // 08.12. Nutzer: auch im Kampf sichtbar (ueberall, wo Stats sichtbar ist)
     if(on){ const T = achTotals(), n = document.getElementById('achHudN'); if(n) n.textContent = T.got + '/' + T.all; } } catch(e){}
 }
-{ const _ru = refreshUI; refreshUI = function(){ const r = _ru.apply(this, arguments); achHudSync(); return r; }; }
+{ const _ru = refreshUI; let q = 0; refreshUI = function(){ const r = _ru.apply(this, arguments); if(!q) q = requestAnimationFrame(() => { q = 0; achHudSync(); }); return r; }; }   /* 20.12.: im naechsten Bild (Sichtbarkeitspruefung erzwang bei jedem refreshUI ein Layout) */
 function achNear(){
   const L = [];
   for(const d of ACH_DEFS){ if(achGot(d.id) || d.hidden) continue; const g = achGoal(d), n = achCount(d); if(g > 1 && n > 0) L.push({d, g, n, r:n / g}); }

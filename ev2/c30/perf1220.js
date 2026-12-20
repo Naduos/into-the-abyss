@@ -1,0 +1,41 @@
+/* ===== 20.12.: Leistung mit 4 Helden (Teil 2, Messung tests/perf4h.py, Bericht docs/nachtschicht/2_bericht.md) =====
+   Nur Darstellung, kein Zustand in S (koop-neutral).
+   - AX.box: Masse der Figur je Bild zwischengespeichert. Funken/Effekte (AX.put) lasen sie fuer jedes Teilchen neu,
+     nachdem das vorige Teilchen eingefuegt war -> ein erzwungenes Layout je Funke.
+   - soulHud: renderHand ruft es fuer alle Helden auf; der Inhalt wird jetzt nur geschrieben, wenn er sich aendert
+     (vorher bei jedem Aufruf innerHTML -> Stil-/Layout-Neuberechnung und Beobachter-Kette). */
+{ const _box = AX.box; const C = new Map(); let raf = 0;
+  AX.box = function(t){ const el = t && t.el; if(!el || PREVIEW) return _box.apply(this, arguments);
+    const sp = AX.sp(t), c = C.get(el);
+    if(c && c.sp === sp && el.isConnected) return Object.assign({}, c.v);
+    const v = _box.apply(this, arguments); C.set(el, {sp, v});
+    if(!raf) raf = requestAnimationFrame(() => { raf = 0; C.clear(); });
+    return Object.assign({}, v); }; }
+{ const _sh = soulHud; let tmp = null;
+  soulHud = function(u, el){
+    if(PREVIEW || !el || !el.querySelector) return _sh.apply(this, arguments);
+    const box = el.querySelector('.soulhud'); if(!box) return _sh.apply(this, arguments);
+    tmp = tmp || document.createElement('div'); tmp.innerHTML = '';
+    const px = new Proxy(el, {get(t, k){ if(k === 'querySelector') return s => s === '.soulhud' ? tmp : t.querySelector(s); const v = t[k]; return typeof v === 'function' ? v.bind(t) : v; }});
+    const r = _sh.call(this, u, px);
+    const html = tmp.innerHTML; if(box.innerHTML !== html) box.innerHTML = html;
+    return r; }; }
+/* - renderHand: stats(c) wurde je Handkarte ~18x neu berechnet (makeCard, Spielbarkeit, Vorschau-Huellen; 65 Huellen je Aufruf).
+     Waehrend eines renderHand-Laufs (synchron, kein Zustandswechsel) jetzt einmal je Karte; in der Vorschau-Simulation (PREVIEW) nie.
+     Abschaltbar mit window.PF_NOMEMO = true (Vergleichstest tests/perf_memo_t.py).
+   - Zaehler PF_RH_N: cwUiRefresh (chain_ui.js) laesst seinen Nachzuegler-Aufbau aus, wenn seitdem schon neu aufgebaut wurde.
+   Beide Huellen erst nach dem Laden setzen, damit sie die aeussersten sind. */
+window.PF_RH_N = 0; window.PF_ST_HIT = 0;   /* PF_ST_HIT: Treffer im Zwischenspeicher (nur fuer die Messung) */
+setTimeout(() => {
+  let SM = null;
+  const _st = stats;
+  stats = function(c){
+    if(!SM || arguments.length > 1 || !c || typeof c !== 'object') return _st.apply(this, arguments);
+    if(PREVIEW){ SM.clear(); return _st.apply(this, arguments); }
+    let v = SM.get(c); if(v === undefined){ v = _st.apply(this, arguments); SM.set(c, v); } else window.PF_ST_HIT++; return v; };
+  const _rh = renderHand;
+  renderHand = function(){
+    if(PREVIEW) return _rh.apply(this, arguments);
+    if(SM || window.PF_NOMEMO){ const r = _rh.apply(this, arguments); window.PF_RH_N++; return r; }
+    SM = new Map(); try { const r = _rh.apply(this, arguments); window.PF_RH_N++; return r; } finally { SM = null; } };
+}, 0);
