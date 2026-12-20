@@ -30,3 +30,27 @@
     const hold = [];
     try { for(const e of (S.enemies || [])){ if(e.dead) continue; const s = stormHits(e); if(s){ hold.push([e, e.intent]); e.intent = {...e.intent, hits:s}; } } } catch(x){}
     try { return _inc.apply(this, arguments); } finally { for(const [e, it] of hold) e.intent = it; } }; }
+
+/* 20.12. (Audit 3c): Hex auf der Hand + Guard. Hex trifft am Zugende VOR dem Gegnerzug (finishHeroTurn -> dealDamage je Hex) und verbraucht dabei
+   je Treffer 1 Guard-Stapel. Vorschau rechnete Hex ohne Guard und die Gegnertreffer mit vollem Guard (z. B. Guard 2 + 2 Hex: Vorschau 32, echt 38).
+   incHexDmg jetzt in der Reihenfolge von dealDamage (Bulwark, Vulnerable, Intangible, Damage reduction/Stoneskin, Guard); incomingFor rechnet mit dem Guard,
+   der nach den Hex-Treffern uebrig ist. Nur Anzeige: Guard wird nur waehrend der Berechnung gesenkt. */
+{ const hexN = h => { try { return h && h.hero && !h.dead ? (h.hand || []).filter(c => c && c.key === 'hex').length : 0; } catch(x){ return 0; } };
+  const _hx = incHexDmg;
+  incHexDmg = function(h){
+    try { const n = hexN(h); if(!n) return 0; const st = h.status || {}; let g = st.guard || 0, tot = 0;
+      for(let k = 0; k < n; k++){ let v = 3;
+        if(st.bulwark) v = Math.round(v * (1 - st.bulwark / 100));
+        if(st.vulnerable) v = Math.round(v * VULN_MULT);
+        if(st.intangible) v = Math.min(v, 1);
+        if(v > 0){ const p = m2DrPct(h); if(p) v = Math.round(v * (1 - p / 100));
+          const sk = typeof gmSkinPct === 'function' ? gmSkinPct(h) : 0; if(v > 0 && sk > 0) v = Math.round(v * (1 - sk / 100)); }
+        if(g > 0){ v = Math.ceil(v * (1 - Math.min(GUARD_MAX, g * GUARD_PCT)) - 1e-9); if(!h.guardLock) g--; }
+        tot += Math.max(0, v); }
+      return tot; } catch(x){ return _hx.apply(this, arguments); } };
+  const _inc = incomingFor;
+  incomingFor = function(h){
+    const n = hexN(h), g = h && h.status && h.status.guard || 0;
+    if(!n || !g || h.guardLock || S.phase !== 'hero') return _inc.apply(this, arguments);
+    const ng = g - n; if(ng > 0) h.status.guard = ng; else delete h.status.guard;
+    try { return _inc.apply(this, arguments); } finally { h.status.guard = g; } }; }

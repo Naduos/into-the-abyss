@@ -120,7 +120,8 @@ function malCondemn(h){
     if(!c) return _pc.apply(this, arguments);
     const viol = malViolates(h, c, target);
     const r = await _pc.apply(this, arguments);
-    if(!h.hand.includes(c)){ e.malCnt = e.malCnt || {}; e.malCnt[h.id] = (e.malCnt[h.id] || 0) + 1; if(viol) malCondemn(h); }
+    if(!h.hand.includes(c)){ e.malCnt = e.malCnt || {}; e.malCnt[h.id] = (e.malCnt[h.id] || 0) + 1; if(viol) malCondemn(h);
+      try { if(!e.dead && (viol || (e.malCnt[h.id] === 3 && malActive(e).includes('haste')))) updateUnit(e); } catch(x){} }   // 20.12.: Execution-Plakette (Condemned +Haste) sofort nachziehen
     return r; }; }
 { const _et = enemyTurn; enemyTurn = async function(){                     // Decree of Haste: am Ende der Heldenrunde pruefen
     const e = !PREVIEW ? malBoss() : null;

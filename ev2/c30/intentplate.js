@@ -17,6 +17,7 @@ const css = `
 .intent .ip:not(.omE-ip):not(:has(svg)){padding:0 8px}
 .intent .ip svg{flex:none;vertical-align:middle}
 .intent .ip small{font-size:13px;margin-left:0}
+.intent .ip small.ipx-pend{margin-left:1px;opacity:.78;font-style:italic}
 .ip.ic-atk{--p1:rgba(92,14,20,.94);--p2:rgba(40,4,8,.94);--pb:#8a2c2c;--pt:#ff7066}
 .ip.ic-blk{--p1:rgba(16,52,104,.94);--p2:rgba(6,22,52,.94);--pb:#3a6fb0;--pt:#a6d4ff}
 .ip.ic-hel{--p1:rgba(14,78,38,.94);--p2:rgba(4,36,16,.94);--pb:#3a9a58;--pt:#8af5a4}
@@ -105,14 +106,19 @@ const ORD = {atk:0, deb:1, blk:2, hel:3, buf:4, oth:5};
 const pill = (cat, icon, txt) => `<span class="ip ipc-${cat} ipx-sp">${icon}${txt == null ? '' : txt}</span>`;
 const condN = () => { try { return formationLiving().reduce((a, h) => a + ((h.status && h.status.condemned) | 0), 0); } catch(x){ return 0; } };
 const tl = (icon, text) => `<div class="tl"><span class="ti">${icon}</span><span>${text}</span></div>`;
+const condPend = e => { try {                                   // Helden, die Decree of Haste beim Zugende noch verurteilt (Regel wie enemyTurn-Huelle in bosses2)
+  if(e.key !== 'boss' || typeof malActive !== 'function' || !malActive(e).includes('haste')) return 0;
+  return heroList().filter(u => !u.dead && !(e.malViol || {})[u.id] && ((e.malCnt || {})[u.id] || 0) < 3).length; } catch(x){ return 0; } };
 function specials(e, it, r){
   const P = [];
   const isBoss = e.boss || (typeof isB === 'function' && (() => { try { return isB(e); } catch(x){ return false; } })());
   if(isBoss && !e.mindStun && !e.frozen && !it.stagger && !(it.needsAegis && !(e.status && e.status.aegis))){
     if(it.exec || it.cata){                                                                                 // Royal Execution / Cataclysm: Zahl = Condemned-Stapel im Team
-      const n = condN(); P.push(pill('atk', sz(SVG.condemnedIcon, 22), n));
+      const n = condN(), p = it.exec ? condPend(e) : 0; P.push(pill('atk', sz(SVG.condemnedIcon, 22), p ? `${n}<small class="ipx-pend">+${p}</small>` : n));
       const t = `Condemned stacks in your team: <b>${n}</b>`;
-      r.tipHtml = (r.tipHtml || '') + tl(SVG.condemnedIcon, t); r.tip = (r.tip || '') + ', ' + t.replace(/<[^>]+>/g, ''); }
+      r.tipHtml = (r.tipHtml || '') + tl(SVG.condemnedIcon, t); r.tip = (r.tip || '') + ', ' + t.replace(/<[^>]+>/g, '');
+      if(p){ const t2 = `Decree of Haste: <b>+${p}</b> more if ${p === 1 ? 'a hero ends' : 'heroes end'} the turn with fewer than 3 cards played`;   // 20.12.: anstehende Haste-Verurteilung (wie Schadensvorschau)
+        r.tipHtml += tl(SVG.condemnedIcon, t2); r.tip += ', ' + t2.replace(/<[^>]+>/g, ''); } }
     if(it.perLayer) P.push(pill('atk', sz(SVG.aegisIcon, 20), `<small>×${e.aegisL ? e.aegisL.length : 0}</small>`));   // Beam: stehende Aegis-Schichten
     if(it.st != null && SVG['sundial' + it.st]) P.push(pill('oth', sz(SVG['sundial' + it.st], 22)));           // Khepri Sonnenuhr
     if(it.night) P.push(pill('buf', sz(SVG.sunlessIcon, 22)));                                              // Night: Sunless (+30 % Schaden)
