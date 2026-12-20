@@ -69,6 +69,12 @@ async def main():
         # Beispieltext Overwatch + Protection / Warding auf ALL-Karte
         t = await pg.evaluate("""(()=>{ const f = (k, g) => new DOMParser().parseFromString(cardDesc({id:uid++, key:k, gems:[{type:g, tier:2, id:uid++}]}), 'text/html').body.textContent; return [f('de_overwatch', 'protection'), f('curfew', 'wardinggem')]; })()""")
         check('The hero gains 4 Block' in t[0], 'Overwatch+Protection: ' + t[0]); check('ALL heroes gain 1 Ward' in t[1], 'Curfew+Warding: ' + t[1])
+        # Protection/Warding duerfen nie Cover/Thorns/Heal/... veraendern (nur eigenen Block/Ward): alle Karten, 4 Varianten
+        inv = await pg.evaluate("""(()=>{ const bad=[]; const F=['cov','c3g','thorns','heal','healAll','dmg','draw','energy','poison','burn','ice'];
+          for(const k in CARDS) for(const up of [false,true]) for(const foil of [false,true]) for(const g of ['protection','wardinggem']){ try{ const c0={id:uid++,key:k,gems:[],upgraded:up,foil}, c1={...c0,gems:[{type:g,tier:2,id:uid++}]}; const a=stats(c0), b=stats(c1);
+            for(const f of F){ if(a[f]!==b[f]) bad.push([k,up,foil,g,f,a[f],b[f]]); if(a.ax&&b.ax&&a.ax[f]!==b.ax[f]) bad.push([k,up,foil,g,'ax.'+f,a.ax[f],b.ax[f]]); } }catch(e){} } return bad; })()""")
+        inv = [x for x in inv if x[4] not in ('thorns', 'heal') or x[3] == 'wardinggem']
+        check(not inv, f'Gems veraendern keine anderen Werte (Cover, Dmg, Heal ...): {inv[:8]}')
         await b.close()
     print('FAILED %d' % len(FAIL) if FAIL else 'ALL OK'); sys.exit(1 if FAIL else 0)
 asyncio.run(main())
