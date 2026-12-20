@@ -54,3 +54,17 @@
     if(!n || !g || h.guardLock || S.phase !== 'hero') return _inc.apply(this, arguments);
     const ng = g - n; if(ng > 0) h.status.guard = ng; else delete h.status.guard;
     try { return _inc.apply(this, arguments); } finally { h.status.guard = g; } }; }
+
+/* 20.12. (Audit 3c, Event Sleepless Bell): Toll the Bell nimmt allen Helden zu Beginn des Gegnerzugs den Block, bevor etwas angreift (ev_0812 doToll).
+   Vorschau rechnete mit dem Block (z. B. "Block 8 faengt ab, 19 auf HP", echt 27 auf HP). Jetzt: Anzeige rechnet ohne Block, Tooltip nennt den Verlust.
+   Block wird nur waehrend der Anzeige-Berechnung auf 0 gesetzt (updateIncoming ruft kein updateUnit auf). */
+{ const bellTolls = () => { try { return S.phase === 'hero' && (S.enemies || []).some(o => o.elk === 'thebell' && !o.dead && o.intent && o.intent.elx === 'toll' && !o.intentDone && !o.frozen && !o.mindStun); } catch(x){ return false; } };
+  const _ui = updateIncoming;
+  updateIncoming = function(){
+    if(PREVIEW || !bellTolls()) return _ui.apply(this, arguments);
+    const hold = heroList().filter(h => !h.dead && (h.block || 0) > 0).map(h => [h, h.block]);
+    if(!hold.length) return _ui.apply(this, arguments);
+    hold.forEach(([h]) => { h.block = 0; });
+    try { return _ui.apply(this, arguments); }
+    finally { hold.forEach(([h, b]) => { h.block = b;
+      try { const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(box && box.dataset.tip) box.dataset.tip += ` The Bell tolls first: you lose your ${b} Block.`; } catch(x){} }); } }; }

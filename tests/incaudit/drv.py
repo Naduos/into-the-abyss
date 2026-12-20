@@ -66,6 +66,7 @@ async def main():
     async with async_playwright() as p:
         party = A.party.split(',')
         b, pg, errs = await r40.boot(p, party, A.seed, dict(x.split('=') for x in A.specs.split(',')) if A.specs else None)
+        pg.on('pageerror', lambda e: errs.append('STACK ' + (getattr(e, 'stack', '') or '')[:400]) if len(errs) < 40 else None)
         pg.on('console', lambda m: errs.append('console: ' + m.text[:300]) if m.type == 'error' and len(errs) < 40 else None)   # 20.12.: auch console.error (TypeError in Vorschau/stats)
         await pg.evaluate(INIT); await pg.evaluate(H)
         await pg.evaluate("OPT.speed=8"); S_DIFF = await pg.evaluate("S.difficulty")

@@ -233,7 +233,7 @@ const nmPct = (n, p) => Math.max(1, Math.round(n * p / 100));
         if(nmHas(A.e, 'vampiric')) nmHeal(A.e, nmPct(r, A.e.nmV.vampiric));
       }
       if(t && !t.hero && !t.dead && S.actor && S.actor.hero && !S.dotTick){                              // auch in PREVIEW (Kartenvorschau: Rueckschaden/Block), dort ohne Anzeige
-        if(t.nmAfx && t.nmAfx.includes('thorned') && !S._thornHit && !NMX.mute && amount > 0){           // Thorned: Schaden zurueck je Treffer
+        if(t.nmAfx && t.nmAfx.includes('thorned') && !S._thornHit && !S._thornDmg && !NMX.mute && amount > 0){           // Thorned: Schaden zurueck je Treffer (20.12.: nur Angriffe, nicht Thorns-Rueckschlag der Helden, wie Text)
           const h = S.actor, v = t.nmV.thorned; S._thornHit = true; NMX.mute = true; try { if(!PREVIEW) floatText(h, 'Thorned!', 'status-f'); dealDamage(h, v); } finally { S._thornHit = false; NMX.mute = false; } if(!PREVIEW) try { checkHeroDeaths(); } catch(x){}
         }
         if(nmHas(t, 'undying') && t.boss && t.hp > 0 && !t.nmSt.undyingUsed && t.hp < t.maxHp / 2){          // Boss-Undying: Block statt Ueberleben

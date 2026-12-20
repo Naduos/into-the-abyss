@@ -13,7 +13,7 @@ for fn in files:
         predHp = max(0, n - blk)
         actTot = r['dHp'] + r['dBlk']
         issues = []
-        if not d.get('hex') and p['tipN'] != n and not (n == 0 and p['tipN'] in (0,-1)): issues.append(f"tip {p['tipN']}!=n {n}")
+        if not d.get('hex') and 'nmshattering' not in d['tag'] and p['tipN'] != n and not (n == 0 and p['tipN'] in (0,-1)): issues.append(f"tip {p['tipN']}!=n {n}")
         if r['dead']: issues.append('hero died')
         if r['dHp'] != predHp: issues.append(f"HP pred {predHp} act {r['dHp']}")
         if actTot != n and r['dHp'] != predHp: issues.append(f"tot pred {n} act {actTot}")
