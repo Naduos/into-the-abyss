@@ -112,13 +112,20 @@ function crStart(){
     w.postMessage({k:'cfg', on:crOn(), url:crUrl(), sid:CR.sid, stall:CR.STALL});
     const beat = () => { try { if(!CR.worker) return; const t0 = performance.now(), n = ++CR.hbN, m = {k:'hb', ctx:crCtx(), crumbs:CR.crumbs.slice(-30), cur:CR.cur};
       if(n % 5 === 1){ const raw = crSlotRaw(); if(raw !== CR.lastSnap){ CR.lastSnap = raw; m.snap = raw; } m.log = crLogTail();
-        try { localStorage.setItem(CR.ALIVE_KEY, JSON.stringify({sid:CR.sid, t:Date.now(), clean:0, slot:C3SV.slot, ph:S.phase, room:S.room || 0, ver:m.ctx.ver})); } catch(e){} }
+        try { localStorage.setItem(CR.ALIVE_KEY, JSON.stringify({sid:CR.sid, t:Date.now(), clean:CR.closing ? 1 : 0, slot:C3SV.slot, ph:S.phase, room:S.room || 0, ver:m.ctx.ver})); } catch(e){} }
       w.postMessage(m); CR.hb++; CR.hbMs += performance.now() - t0; } catch(e){} };
     setInterval(beat, 1000); beat();
     document.addEventListener('visibilitychange', () => { if(!CR.worker) return; if(document.hidden) CR.worker.postMessage({k:'pause'}); else { CR.worker.postMessage({k:'resume'}); beat(); } });
     if(document.hidden) w.postMessage({k:'pause'});
-    addEventListener('pagehide', () => { try { const a = JSON.parse(localStorage.getItem(CR.ALIVE_KEY) || '{}'); if(a.sid === CR.sid){ a.clean = 1; localStorage.setItem(CR.ALIVE_KEY, JSON.stringify(a)); } } catch(e){} });
+    addEventListener('pagehide', crMarkClean);
   } catch(e){ console.warn('crash watchdog', e); }
+}
+/* Sauberes Ende vermerken. In der exe kommt kein pagehide (WebView2 wird mit dem Programm beendet):
+   deshalb zusaetzlich beim Exit-Knopf (GD.send('quit')) und wenn die exe vor dem Schliessen 'bye' schickt (ui/web.gd). */
+function crMarkClean(){ CR.closing = 1; try { const a = JSON.parse(localStorage.getItem(CR.ALIVE_KEY) || '{}'); if(a.sid === CR.sid){ a.clean = 1; localStorage.setItem(CR.ALIVE_KEY, JSON.stringify(a)); } } catch(e){} }
+if(typeof GODOT !== 'undefined' && GODOT){
+  const _gs = GD.send; GD.send = function(cmd){ if(cmd === 'quit') crMarkClean(); return _gs.apply(this, arguments); };
+  GD.on('bye', () => crMarkClean());
 }
 /* ---- Nachreichen beim naechsten Start ---- */
 async function crRecover(){

@@ -175,6 +175,7 @@ function setArrow(pair){
 function buildBubble(plate, html, btns, w){
   if(bubEl) bubEl.remove();
   bubEl = document.createElement('div'); bubEl.className = 'tutBub'; if(w) bubEl.style.width = w + 'px';
+  if(!(G.bp && G.bp.step === G.step)) bubEl.style.visibility = 'hidden';   /* neuer Schritt: erst zeigen, wenn der Platz feststeht (placeBubble) */
   bubEl.innerHTML = `<div class="tutPlate"></div><div class="tutTxt"></div><div class="tutHint" style="display:none">${T.hint}</div><div class="tutBtns"></div><i class="tutTail"></i>`;
   bubEl.querySelector('.tutPlate').textContent = plate; bubEl.querySelector('.tutTxt').innerHTML = html;
   const bx = bubEl.querySelector('.tutBtns');
@@ -222,16 +223,25 @@ function placeBubble(anchor, holes, center, slots){
   const pad = (r, g) => ({x:r.x - g, y:r.y - g, w:r.w + 2 * g, h:r.h + 2 * g}), extra = holes.map(r => pad(r, 8));
   if(anchor && !center) extra.push(pad(anchor, 6));
   if(arrowPts) arrowPts.forEach(p => extra.push({x:p[0] - 12, y:p[1] - 12, w:24, h:24}));
-  /* fester Platz: die bisherige Stelle bleibt, solange sie frei ist (kein Hin- und Herspringen bei Animationen) */
-  const prev = bubEl._pos && bubEl._pos.bw === bw && bubEl._pos.bh === bh ? [{x:bubEl._pos.x, y:bubEl._pos.y}] : [];
+  /* fester Platz je Schritt (auch wenn die Blase neu gebaut wird, z. B. Knopf erscheint): die bisherige Stelle bleibt, solange sie frei ist */
+  const bp = G.bp && G.bp.step === G.step ? G.bp : null, prev = bp ? [{x:bp.x, y:bp.y}] : [];
+  const onArrow = q => !!arrowPts && arrowPts.some(p => p[0] > q.x - 22 && p[0] < q.x + bw + 10 && p[1] > q.y - 30 && p[1] < q.y + bh + 10);
   const sp = findSpot(bw, bh, {anchor:center ? null : anchor, extra, pref:center ? {x:(W - bw) / 2, y:(H - bh) / 2 - 20} : null, slots:prev.concat(slots || [])});
   /* kurz belegte Stelle (Todes-/Treffer-Animation): erst nach 900 ms dauerhafter Belegung umziehen */
-  if(prev.length && (sp.x !== prev[0].x || sp.y !== prev[0].y)){
-    if(!bubEl._blk) bubEl._blk = now();
-    if(now() - bubEl._blk < 900){ bubEl._sig = ''; sp.x = prev[0].x; sp.y = prev[0].y; }
-    else bubEl._blk = 0;
-  } else bubEl._blk = 0;
-  bubEl._pos = {x:sp.x, y:sp.y, bw, bh};
+  /* der eigene Pfeil zaehlt sofort, alles andere erst nach 900 ms dauerhafter Belegung */
+  const vis0 = bubEl.style.visibility !== 'hidden';
+  if(vis0 && prev.length && (sp.x !== prev[0].x || sp.y !== prev[0].y) && !onArrow(prev[0])){
+    if(!G.bpBlk) G.bpBlk = now();
+    if(now() - G.bpBlk < 900){ bubEl._sig = ''; sp.x = prev[0].x; sp.y = prev[0].y; }
+    else G.bpBlk = 0;
+  } else G.bpBlk = 0;
+  /* neue Blase: erst sichtbar, wenn ihr Platz 350 ms feststeht (Pfeil/Karten fliegen gerade ein) */
+  if(!vis0){
+    if(!bp || bp.x !== sp.x || bp.y !== sp.y) G.bpT = now();
+    bubEl._sig = '';
+    if(now() - G.bpT >= 350) bubEl.style.visibility = '';
+  }
+  G.bp = {step:G.step, x:sp.x, y:sp.y};
   bubEl.style.left = sp.x + 'px'; bubEl.style.top = sp.y + 'px';
   /* Spitze zum Ziel */
   if(anchor && !center){
@@ -264,6 +274,9 @@ function dropLayerIfIdle(){ if(!G.on && L && L.isConnected && !document.getEleme
 
 /* ---------- Gates ---------- */
 function allowCard(key){ const s = STEPS[G.step]; if(!s) return false; if(s.allow === '*') return true; return Array.isArray(s.allow) && s.allow.includes(key); }
+/* Leave im Gem-Bildschirm: im Tutorial erst im Schritt 'leave' (vorher grau UND gesperrt) */
+document.addEventListener('click', ev => { if(!G.on) return; const gc = ev.target.closest && ev.target.closest('#gsContinue'); if(!gc) return;
+  const s = STEPS[G.step]; if(!(s && s.id === 'leave')){ ev.stopImmediatePropagation(); ev.preventDefault(); deny(); } }, true);
 function deny(){
   const s = STEPS[G.step]; if(!s) return;
   const keys = s.allow === '*' ? [] : (s.allow || []);
@@ -290,7 +303,7 @@ function loop(){
   const et = document.getElementById('endTurn'); if(et) et.classList.toggle('tutLock', !(s && s.allowEnd));
   if(skipEl) skipEl.classList.toggle('low', gemScreenOn());
   document.querySelectorAll('.rewardbtns button').forEach(b => b.classList.add('tutLock'));
-  { const gc = document.getElementById('gsContinue'); if(gc) gc.classList.toggle('tutLock', !gemmed()); }
+  { const gc = document.getElementById('gsContinue'); if(gc) gc.classList.toggle('tutLock', !(s && s.id === 'leave')); }
   if(!skipEl || !skipEl.isConnected){ skipEl = document.createElement('button'); skipEl.className = 'mbtn b-sec tutSkip'; skipEl.textContent = T.skip; skipEl.onclick = ev => { ev.stopPropagation(); askSkip(); }; L.appendChild(skipEl); }
   if(!blockEl || !blockEl.isConnected){ blockEl = document.createElement('div'); blockEl.className = 'tutBlock'; blockEl.style.display = 'none'; L.insertBefore(blockEl, L.firstChild.nextSibling); }
   if(!s) return;
@@ -446,7 +459,7 @@ async function tutStart(){
   if(G.on) return;
   closeDlg();
   try { hideOverlay(); } catch(e){}
-  Object.assign(G, {on:true, step:0, pressed:false, won:false, ended:false, hov:{}, lastAct:now(), calmAt:0, started:Date.now(), fight:1, free:false, rewardOn:false, gemAt:0, pickKey:null});
+  Object.assign(G, {on:true, step:0, pressed:false, won:false, ended:false, hov:{}, lastAct:now(), calmAt:0, started:Date.now(), fight:1, free:false, rewardOn:false, gemAt:0, pickKey:null, bp:null, bpBlk:0, bpT:0});
   STEPS.forEach(s => { s.t0 = 0; s.hinted = false; s.shownOnce = false; });
   guards(true); install();
   G.seenBak = [...SEEN]; G.endAsk = OPT.endAsk; OPT.endAsk = 0;
@@ -463,7 +476,7 @@ function finishTut(done){
   try { SEEN.clear(); (G.seenBak || []).forEach(k => SEEN.add(k)); } catch(e){}
   try { OPT.endAsk = G.endAsk; } catch(e){}
   guards(false);
-  document.querySelectorAll('#hand .card.tutLock,#endTurn.tutLock').forEach(el => el.classList.remove('tutLock'));
+  document.querySelectorAll('.tutLock').forEach(el => el.classList.remove('tutLock'));   /* alle Sperren weg (auch Leave/Skip/Reroll, sonst bleiben sie im normalen Run grau) */
   if(L){ L.remove(); L = null; ringEls = []; arrowEl = null; bubEl = null; blockEl = null; skipEl = null; }
   shownKey = '';
   try { document.getElementById('gemScreen').classList.remove('show'); hideOverlay(); } catch(e){}
