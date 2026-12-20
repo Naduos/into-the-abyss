@@ -50,7 +50,7 @@ async def main():
         b = await p.chromium.launch(executable_path=exe, args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': 1400, 'height': 900})
         await pg.route('**/unpkg.com/**', lambda r: r.abort())
-        await pg.goto('file://' + copy); await pg.wait_for_timeout(1500)
+        await pg.goto('file://' + copy); await pg.wait_for_function('(()=>{try{return typeof makeCard==="function"&&typeof newCard==="function"}catch(e){return false}})()', timeout=30000); await pg.wait_for_timeout(1000)
         groups = [a.keys] if a.out else [[k] for k in a.keys]
         for g in groups:
             miss = await pg.evaluate(JS, [g, a.gem])
