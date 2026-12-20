@@ -36,3 +36,7 @@ Offen: (1) Sacred Flame (Celestial) mit Gladiator/Deathbringer/Rift-Party gelege
 (2) Drunk Master + Mirage Djinn (Hired Blades): einmal Vorschau "Djinn tot", echt Treffer auf Attrappe; nicht nachgestellt. (3) Gearheart-Phasenwechsel (checkBossPhase laeuft in der
 Vorschau nie) kann Arme mitreissen - Vorschau zeigt das nicht. (4) Tram-Event startet im Harness nicht (nomap).
 Regressionstest: GAME=kopie.html python3 tests/incaudit/reg_3c.py (Plakette, Hex+Guard, HP-Lock, Undying, Bell). Bilder: /tmp/prev3/*_vorher.png / *_nachher.png.
+Nachtrag 20.12. (Rest): (1) Phasen-Bosse: Ketten-Vorschau nennt jetzt die ausgeloeste Phase ("Next phase starts: Self-Destruct ..."), Phasenfolgen selbst werden nicht simuliert (incfix19.js).
+(2) Mirage Djinn: Kartenvorschau zeigt auf Original und Attrappen schon "?" (kein Totenkopf, kein Hinweis aufs Original); die Abweichung sim/real war nur intern - kein Fix noetig.
+(3) Tram: startet im Harness (Event-Kampf ohne Event-Rahmen -> drv setzt Karte), Audit 0 Abweichungen; der "null.type"-Fehler war showEvent ohne S.event (Harness-Artefakt).
+Low Bridge hat eine eigene Selbstschaden-Vorschau. Sacred Flame +-1: dritter gezielter Versuch ohne Abweichung, nicht weiter verfolgt. Bilder: bilder/vorschau/.

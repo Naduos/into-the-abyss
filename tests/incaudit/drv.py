@@ -17,11 +17,13 @@ async def to_map(pg):
     for i in range(150):
         ph = await pg.evaluate("S.phase")
         if ph == 'map' and not await pg.evaluate("busy()"): return True
+        if ph == 'event' and await pg.evaluate("!S.event && !busy()"): await pg.evaluate("S.phase='map'"); continue   # Event-Kampf ohne Event-Rahmen (Harness) -> zurueck zur Karte
         if ph in ('hero','enemy') and await pg.evaluate("alive().length"):
             await pg.evaluate("(()=>{ for(const e of S.enemies.slice()) if(!e.dead){ e.hp=0; try{killEnemy(e)}catch(x){} } })()")
         else:
             await pg.evaluate(r40.STEP)
         await pg.wait_for_timeout(120)
+    print('to_map stuck', await pg.evaluate("S.phase + ' busy=' + busy() + ' ev=' + !!S.event + ' scr=' + [...document.querySelectorAll('.screen.active,.overlay.show')].map(x=>x.id).join(',')"), flush=True)
     return False
 AFXJS = 'null'
 async def fight(pg, biome, kind, spec):

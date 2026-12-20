@@ -68,3 +68,16 @@
     try { return _ui.apply(this, arguments); }
     finally { hold.forEach(([h, b]) => { h.block = b;
       try { const box = h.el && h.el.querySelector('.hudstack > .incoming:not(.dmgprev)'); if(box && box.dataset.tip) box.dataset.tip += ` The Bell tolls first: you lose your ${b} Block.`; } catch(x){} }); } }; }
+
+/* 20.12. (Audit 3c, Rest): Kartenvorschau auf Phasen-Bosse. Erreicht der Treffer die naechste Kette, loest der Boss danach seine Phase aus
+   (checkBossPhase laeuft in der Vorschau nicht; z. B. Gearheart Phase 3 reisst den Repair Arm ab). Die Ketten-Vorschau nennt jetzt die Phase,
+   statt deren Folgen still zu verschweigen. Nur Anzeige. */
+{ const _dps = dmgPreviewStart;
+  dmgPreviewStart = async function(){
+    const r = await _dps.apply(this, arguments);
+    try { if(PREVIEW) return r;
+      for(const e of alive()){ if(!e.boss || !e.el) continue;
+        const PH = BOSS_PHASES[e.key === 'b_khepri' ? 'khepri' : e.key], ph = PH && PH[(e.phase || 1) + 1]; if(!ph) continue;
+        const el = e.el.querySelector('.dmgprev.chainprev'); if(!el || /Next phase/.test(el.dataset.tip || '')) continue;
+        el.dataset.tip = (el.dataset.tip || '') + `. Next phase starts: ${ph.name}. ${ph.desc}`; } } catch(x){}
+    return r; }; }
