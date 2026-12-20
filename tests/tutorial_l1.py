@@ -174,6 +174,8 @@ async def main():
   ov = await pg.evaluate('({n:window.__ovlN, hits:window.__ovl})'); u = {}
   for h in ov['hits']: u[h['t']+' '+','.join(h['hits'])] = 1
   jm = await pg.evaluate('({j:window.__jump||{}, a:window.__arrowHit||[]})'); print('SPRINGEN', {k:v for k,v in jm['j'].items() if v>=1} or 'keins', '| PFEIL UEBER BLASE', jm['a'] or 'keins')
+  ag = await pg.evaluate('({h:window.__arrowHud||[], g:window.__grey||{}})'); print('PFEIL UEBER HUD', ag['h'] or 'keins', '| ZIEL GRAU', ag['g'] or 'keins')
+  fl = await pg.evaluate('({f:window.__flicker||{}, b:window.__btnflip||{}})'); print('FLACKERN', fl['f'] or 'keins', '| KNOPFWECHSEL', fl['b'] or 'keins')
   print('OVERLAP samples=%d, Verstoesse=%d' % (ov['n'], len(ov['hits']))); [print('  OV', k) for k in list(u)[:12]]
   print('errs', pg.errs[:5])
   await b.close(); await p.stop()

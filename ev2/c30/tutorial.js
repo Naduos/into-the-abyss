@@ -84,11 +84,12 @@ const STEPS = [
   {id:'slots', w:250, slot:[{x:28, y:318}], text:'Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.', btn:'Next', block:true, holes:() => [gemmedEl()].filter(Boolean),
     when:() => gemScreenOn() && !busy() && gemmed() && G.gemAt && now() - G.gemAt > 1300},
   {id:'fuse', w:250, slot:[{x:28, y:318}], mark:['fuse'], text:'This is the Fuse tab. Click it to combine gems.', holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
-    arrow:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]'), document.getElementById('gsFuseView') || document.getElementById('gsBag')],
     when:() => gemScreenOn() && !busy(),
     done:() => { if(gsMode !== 'fuse') return false; if(!G.fuseGiven){ G.fuseGiven = true; const h = hero(); for(let i = 0; i < 3; i++) h.gems.push({id:uid++, type:'damage', tier:1, fleeting:false}); try { renderGemScreen(); } catch(e){} } return true; }},
-  {id:'fuse2', w:250, slot:[{x:28, y:318}], text:'Fuse 3 gems of the same rarity into 1 gem of the next rarity. Pick all 3, then press Fuse. 3 of the same kind stay that kind, mixed kinds turn random.',
-    holes:() => [document.querySelector('#gsFuseView .gxf')].filter(Boolean), when:() => gemScreenOn() && !busy() && gsMode === 'fuse' && !!document.querySelector('#gsFuseView .gxf'), done:() => !!G.fused},
+  {id:'fuse2', w:250, slot:[{x:28, y:318}], text:'Click the 3 Value gems to select them, then press Fuse. 3 gems of the same rarity become 1 gem of the next rarity. 3 of the same kind keep their kind, mixed kinds turn random.',
+    /* erst die noch nicht gewaehlten Gems, bei 3/3 der Fuse-Knopf (Blase bleibt dabei fest: gleicher Text, Anker = ganze Reihe) */
+    anchor:() => document.querySelector('#gsFuseView .gxf'),
+    holes:() => { const row = document.querySelector('#gsFuseView .gxf'); if(!row) return []; const go = row.querySelector('.gxf-go'); if(go && !go.disabled) return [go]; return [...row.querySelectorAll('.gxt:not(.pick)')]; }, when:() => gemScreenOn() && !busy() && gsMode === 'fuse' && !!document.querySelector('#gsFuseView .gxf'), done:() => !!G.fused},
   {id:'leave', w:250, slot:[{x:28, y:318}], text:'All set. Press Leave to head into the next fight.', holes:() => [document.getElementById('gsContinue')].filter(Boolean), when:() => gemScreenOn() && !busy(), done:() => G.fight === 2 && S.phase === 'hero'},
   {id:'go2', text:'Your turn now. No more hints. Good luck!', btn:"Let's go", block:true, center:true, when:() => G.fight === 2 && calm() && hero() && hero().hand.length >= 5, onDone:() => { G.free = true; }},
   {id:'free', free:true, allow:'*', allowEnd:true}
@@ -103,6 +104,7 @@ const CSS = `
 #tutLayer svg.tutDim.on{opacity:1}
 #tutLayer .tutRing{position:absolute;border:3px solid #ffc93c;border-radius:10px;box-shadow:0 0 0 2px #0d0a1c,inset 0 0 0 2px #0d0a1c;pointer-events:none;animation:tutPulse 1.1s ease-in-out infinite;will-change:transform,opacity}
 #tutLayer .tutRing.hurry{animation-duration:.55s}
+#gemScreen .gxtab.off.tutHot{opacity:1}
 @keyframes tutPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.035)}}
 #tutLayer svg.tutArrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #tutLayer svg.tutArrow g{animation:tutBob 1s ease-in-out infinite}
@@ -164,8 +166,9 @@ let arrowPts = null;   /* Punkte auf der Pfeilkurve: die Blase darf den Pfeil ni
 function setArrow(pair){
   if(!pair){ arrowPts = null; if(arrowEl) arrowEl.style.display = 'none'; return; }
   if(!arrowEl){ arrowEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); arrowEl.setAttribute('class', 'tutArrow'); L.appendChild(arrowEl); }
-  arrowEl.style.display = ''; arrowEl.setAttribute('viewBox', `0 0 1280 ${stageH()}`);
   const a = rectOf(pair[0]), b = rectOf(pair[1]);
+  if(a.w < 3 || a.h < 3 || b.w < 3 || b.h < 3){ arrowPts = null; arrowEl.style.display = 'none'; return; }   /* unsichtbares Ende (z. B. verstecktes Panel) -> Pfeil liefe von 0,0 ueber die HUD */
+  arrowEl.style.display = ''; arrowEl.setAttribute('viewBox', `0 0 1280 ${stageH()}`);
   const x1 = a.x + a.w / 2, y1 = a.y + 4, x2 = b.x + b.w / 2, y2 = b.y + b.h * .55;
   const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
   const ex = x2 - ux * 30, ey = y2 - uy * 30, cx = (x1 + ex) / 2 + 40, cy = (y1 + ey) / 2 - 60;
@@ -178,14 +181,14 @@ function setArrow(pair){
   arrowEl.innerHTML = `<g><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#0d0a1c" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 10"/><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10"/>
     <path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#0d0a1c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#ffc93c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
+function fillBtns(bx, btns){ bx.innerHTML = ''; (btns || []).forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.id = b.id || ''; if(b.dis) e.disabled = true; e.onclick = ev => { ev.stopPropagation(); b.fn(); }; bx.appendChild(e); }); }
 function buildBubble(plate, html, btns, w, resv){
   if(bubEl) bubEl.remove();
   bubEl = document.createElement('div'); bubEl.className = 'tutBub'; if(w) bubEl.style.width = w + 'px';
   if(!(G.bp && G.bp.step === G.step)) bubEl.style.visibility = 'hidden';   /* neuer Schritt: erst zeigen, wenn der Platz feststeht (placeBubble) */
   bubEl.innerHTML = `<div class="tutPlate"></div><div class="tutTxt"></div><div class="tutHint" style="display:none">${T.hint}</div><div class="tutBtns"></div><i class="tutTail"></i>`;
   bubEl.querySelector('.tutPlate').textContent = plate; bubEl.querySelector('.tutTxt').innerHTML = html;
-  const bx = bubEl.querySelector('.tutBtns');
-  (btns || []).forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.id = b.id || ''; if(b.dis) e.disabled = true; e.onclick = ev => { ev.stopPropagation(); b.fn(); }; bx.appendChild(e); });
+  const bx = bubEl.querySelector('.tutBtns'); fillBtns(bx, btns);
   L.appendChild(bubEl);
   /* Platz fuer spaeter Hinzukommendes freihalten (Knopf nach fallbackBtn, Hinweis nach falscher Karte): die Blase waechst nach unten und soll dabei nichts ueberdecken */
   bubEl._resv = 0;
@@ -259,7 +262,7 @@ function placeBubble(anchor, holes, center, slots){
   if(!vis0){
     if(!bp || bp.x !== sp.x || bp.y !== sp.y) G.bpT = now();
     bubEl._sig = '';
-    if(now() - G.bpT >= 350) bubEl.style.visibility = '';
+    if(now() - G.bpT >= 350 && !bubEl._hold) bubEl.style.visibility = '';   /* _hold: Knopf noch grau (delayBtn) -> erst mit aktivem Knopf zeigen */
   }
   G.bp = {step:G.step, x:sp.x, y:sp.y};
   bubEl.style.left = sp.x + 'px'; bubEl.style.top = sp.y + 'px';
@@ -273,6 +276,7 @@ function placeBubble(anchor, holes, center, slots){
 }
 function clearVisuals(){
   if(bubEl){ bubEl.remove(); bubEl = null; }
+  document.querySelectorAll('.tutHot').forEach(e => e.classList.remove('tutHot'));
   if(blockEl) blockEl.style.display = 'none';
   if(L){ setRings([]); setArrow(null); setDim([], false); }
   shownKey = '';
@@ -343,6 +347,7 @@ function loop(){
   if(s.btn && s.done && G.pressed){ return goNext(); }
   /* Darstellung */
   const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = holesEl.map(fullRect);
+  document.querySelectorAll('.tutHot').forEach(e => { if(!holesEl.includes(e)) e.classList.remove('tutHot'); }); holesEl.forEach(e => e.classList.add('tutHot'));   /* Klickziel nie grau (z. B. Fuse-Tab mit .off) */
   const arrow = s.arrow && !((typeof DRAG !== 'undefined' && DRAG.active)) ? s.arrow() : null;
   const txt = typeof s.text === 'function' ? s.text() : s.text;
   const showBtn = s.btn && (!s.fallbackBtn || !s.done || now() - s.t0 > s.fallbackBtn);
@@ -351,9 +356,13 @@ function loop(){
   blockEl.style.display = s.block ? '' : 'none';
   if(key !== shownKey){
     shownKey = key; const hint = bubEl && bubEl.querySelector('.tutHint') && bubEl.querySelector('.tutHint').style.display !== 'none';
-    buildBubble(plateOf(s), hl(txt), showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : [], s.w, {btn:s.btn && !showBtn ? s.btn : null, hint:!!s.allow && !s.hinted});
+    const btns = showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : [];
+    /* gleicher Schritt, gleicher Text, nur der Knopf aendert sich (erscheint/wird aktiv): Knopf in der bestehenden Blase tauschen statt sie neu aufpoppen zu lassen (Nutzer 21.12.: kein Ein-Aus-Ein) */
+    if(bubEl && bubEl.isConnected && bubEl._step === G.step && bubEl._txt === txt){ fillBtns(bubEl.querySelector('.tutBtns'), btns); if(btns.length) bubEl._resv = 0; }
+    else { buildBubble(plateOf(s), hl(txt), btns, s.w, {btn:s.btn && !showBtn ? s.btn : null, hint:!!s.allow && !s.hinted}); bubEl._step = G.step; bubEl._txt = txt; }
     if(hint || s.hinted){ const h = bubEl.querySelector('.tutHint'); if(h) h.style.display = s.hinted ? '' : 'none'; }
   }
+  bubEl._hold = !!(showBtn && !btnOn);
   const full = !s.nodim;
   setDim(holes, full && (s.center || holes.length > 0));
   setRings(holes, G.idle20);
