@@ -28,9 +28,13 @@
 window.PF_RH_N = 0; window.PF_ST_HIT = 0;   /* PF_ST_HIT: Treffer im Zwischenspeicher (nur fuer die Messung) */
 setTimeout(() => {
   let SM = null;
+  /* stats() haengt in diesen Kontexten von globalen Schaltern ab (celtxt CEL_TXT, wrathfx WFX_RAW, wrathprev CEL_PREV, rune_core RB_SKIP):
+     ohne diese Ausnahme lieferte die Hand im Wrath den rohen Wert (Sacred Flame 5 statt 15, Nutzer 20.12.). */
+  const pfCtx = () => { try { return !!(CEL_TXT || WFX_RAW || CEL_PREV || RB_SKIP); } catch(e){ return true; } };
   const _st = stats;
   stats = function(c){
     if(!SM || arguments.length > 1 || !c || typeof c !== 'object') return _st.apply(this, arguments);
+    if(pfCtx()) return _st.apply(this, arguments);                                   // 20.12.: Kontext-Flags (Wrath-Text, Wrath-Vergleich, Vorschau, Runen-Basis) aendern stats() -> nie aus dem Zwischenspeicher
     if(PREVIEW){ SM.clear(); return _st.apply(this, arguments); }
     let v = SM.get(c); if(v === undefined){ v = _st.apply(this, arguments); SM.set(c, v); } else window.PF_ST_HIT++; return v; };
   const _rh = renderHand;

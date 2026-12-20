@@ -3,7 +3,10 @@
    während cardDesc einer Celestial-Karte im Wrath liefert stats() eine Kopie mit hochgerechneten Werten.
    Zusatzwerte (bedingt, Edelstein erster Treffer) als Differenz, damit Summe == echter Treffer (Rundung). */
 let CEL_TXT = 0;
-const celR = v => Math.round(v * CEL_WRATH_MUL);
+/* Multiplikator des Helden (Meta-Talent MCR: +60 %): aus celWrathMul selbst abgeleitet, damit Text == Treffer auch bei neuen Hüllen (20.12.) */
+let CEL_MUL = CEL_WRATH_MUL;
+const celMulOf = h => { const b = CEL_BON; CEL_BON = 0; try { const r = celWrathMul(h, 1000); return r > 1000 ? r / 1000 : CEL_WRATH_MUL; } catch(e){ return CEL_WRATH_MUL; } finally { CEL_BON = b; } };
+const celR = v => Math.round(v * CEL_MUL);
 const celAdd = (base, add) => add > 0 ? celR(base + add) - celR(base) : add;          // „deal N more“ exakt zum echten Gesamtwert
 function celTxtScale(s){
   if(!s || s._celRaw) return s;
@@ -27,11 +30,14 @@ function celTxtScale(s){
     o.ax = y; }
   return o;
 }
-{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); return CEL_TXT ? celTxtScale(s) : s; }; }
+/* 20.12.: Hülle erst nach dem Laden setzen (aussen um alle stats-Hüllen), damit spätere Zuschläge (z. B. Damage-Edelstein auf wrathDmg von Sacred Flame) mit hochgerechnet werden.
+   Innerhalb des Wrath-Vergleichs (wrathfx WFX_RAW) roh lassen. */
+setTimeout(() => { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments); return CEL_TXT && !WFX_RAW ? celTxtScale(s) : s; }; }, 0);
 { const _cd = cardDesc; cardDesc = function(c){
     let on = false; try { const h = c && celHeroOf(c); on = !!(h && celWrathOn(h) && celCmb()); } catch(e){}
     if(!on) return _cd.apply(this, arguments);
-    CEL_TXT++; let out;
-    try { out = _cd.apply(this, arguments); } finally { CEL_TXT--; }
-    try { out = out.replace(/in Wrath: <b>(\d+)<\/b> damage instead/, (m, v) => `in Wrath: <b class="up">${celR(+v)}</b> damage instead`); } catch(e){}   // Halo-Edelstein
+    const pm = CEL_MUL; CEL_MUL = celMulOf(celHeroOf(c)); CEL_TXT++; let out;
+    try { out = _cd.apply(this, arguments);
+      out = out.replace(/in Wrath: <b>(\d+)<\/b> damage instead/, (m, v) => `in Wrath: <b class="up">${celR(+v)}</b> damage instead`); }   // Halo-Edelstein
+    finally { CEL_TXT--; CEL_MUL = pm; }
     return out; }; }

@@ -184,7 +184,7 @@ for(const k of ['sacredflame', 'wrathheaven']){ const o = CARDS[k].txt; CARDS[k]
 { const _cd = cardDesc; cardDesc = function(c){
     let out = _cd.apply(this, arguments);
     try { const h = c && celHeroOf(c);
-      if(h && celWrathOn(h) && celCmb()) out = out.replace(/Outside (?:<span[^>]*>)?Wrath(?:<\/span>)?: heal <b[^>]*>\d+<\/b> more – in (?:<span[^>]*>)?Wrath(?:<\/span>)?: <b[^>]*>(\d+)<\/b> damage instead\./, (m, v) => `Also deal <b class="up">${celR(+v)}</b> damage.`);   // Halo-Edelstein
+      if(h && celWrathOn(h) && celCmb()) out = out.replace(/Outside (?:<span[^>]*>)?Wrath(?:<\/span>)?: heal <b[^>]*>\d+<\/b> more – in (?:<span[^>]*>)?Wrath(?:<\/span>)?: <b[^>]*>(\d+)<\/b> damage instead\./, (m, v) => `Also deal <b class="up">${Math.round(+v * celMulOf(h))}</b> damage.`);   // Halo-Edelstein
       else out = out.replace(/in (<span[^>]*>)?Wrath(<\/span>)?: <b>\d+<\/b> damage instead/, (m, a, b2) => `in ${a || ''}Wrath${b2 || ''}: deal additional damage instead`);   // Halo-Edelstein ausserhalb: keine Zahl
     } catch(e){}
     return out; }; }
