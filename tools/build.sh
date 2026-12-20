@@ -1,4 +1,4 @@
-L1=$(mktemp /tmp/b1.XXXXXX); L2=$(mktemp /tmp/b2.XXXXXX); cd /home/claude/ev2 && cp game_before_clean.bak game_before_ev2.html && python3 clean_ui.py >"$L1" 2>&1 && python3 inject.py >"$L2" 2>&1 || { echo 'BUILD FAILED'; tail -n 5 "$L1" "$L2" 2>/dev/null; exit 1; }; tail -n 1 "$L2"
+L1=$(mktemp /tmp/b1.XXXXXX); L2=$(mktemp /tmp/b2.XXXXXX); trap 'rm -f "$L1" "$L2"' EXIT; cd /home/claude/ev2 && cp game_before_clean.bak game_before_ev2.html && python3 clean_ui.py >"$L1" 2>&1 && python3 inject.py >"$L2" 2>&1 || { echo 'BUILD FAILED'; tail -n 5 "$L1" "$L2" 2>/dev/null; exit 1; }; tail -n 1 "$L2"
 [ "${SHRINK:-1}" = "0" ] || node /home/claude/dev/tools/shrink_svg.js /home/claude/src/game.html || exit 1   # SVG verdichten + Kommentare/Einrueckung raus (SHRINK=0 ueberspringt)
 python3 - <<'P'
 import re
