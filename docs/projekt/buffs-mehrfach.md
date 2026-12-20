@@ -25,7 +25,7 @@ Diese Regeln gelten automatisch für jeden neuen Buff (Arbeitsregel 18): Zahlen 
 - Nachtrag 02.12.: Die neuen Buffs (Plaguedoctor, Dreamweaver, Thief, Acolyte, Nightblade, Come At Me) sind aus dem Code abgeleitet; Many Mouths und Lucid Dreamer noch nicht im Spiel mehrfach getestet.
 - Nachtrag 03.12.: Archer-Umbau. Alle alten Deadeye-, Stormweaver-, Rift- und allgemeinen Ranger-Buffs (u. a. Sniper's Nest, Predator's Patience, Storm Conductor, Stormlord, Master Plan) sind gelöscht. Die neuen Archer-Buffs unten stammen aus den Bugtests (tools/test_deadeye.md, tools/test_stormweaver.md, tools/test_rift.md); Einträge mit „nach Grundregel“ sind dort nicht eigens mehrfach getestet.
 - Nachtrag 06.12.: Drunk Master (DoT-Karten), Street Fighter Gold-Stil, Knockout-Umbau und Pop-Idol-Support ergänzt (Abschnitte am Ende). Aus dem Code abgeleitet; Knockout-Buffs nicht einzeln mehrfach getestet.
-- Nachtrag 06.12. abends: Druiden-Umbau. Feral Ascension ist gelöscht, White Hart neu (Deer Spirit). Soulbinder ist gesperrt, alle Soulforger-Buffs (Scrap Armor, Smith's Oath, Soul Anvil) sind entfernt. Shared Spotlight heißt final so.
+- Nachtrag 06.12. abends: Druiden-Umbau. Feral Ascension ist gelöscht, White Hart neu (Deer Spirit). Soulbinder war gesperrt, alle Soulforger-Buffs (Scrap Armor, Smith's Oath, Soul Anvil) sind entfernt. (Historie: seit dem Rework 15.12. wieder spielbar, siehe Abschnitt Soulbinder.) Shared Spotlight heißt final so.
 - Nachtrag 09.12.: Celestial Mage: Eclipse (neue Legendary, Skill mit Vanish) gibt den Kampf-Status `celEclipse`. Eternal Starlight ist gelöscht (ersetzt durch Harvest of Dawn, kein Buff). Aus dem Code abgeleitet, Quelle `ev2/c30/cards_0912.js`.
 - Nachtrag 09.12. abends: Edelstein-Buffs Ward, Bulwark und Stoneskin (Abschnitt am Ende), getestet in `tests/gems5_t*.py` und im unabhängigen Gem-Test (/tmp/gems5_test/bericht.md).
 - Nachtrag 10.12.: Bulwark-Werte auf 40/50/60/70 % gesenkt (vorher 40/60/80/100).
@@ -229,9 +229,54 @@ Helden-Status: **Portal** (Ladungen addieren sich, max 9), **Time Fold** (warten
 | **Relay Beacon** (Status) | Die 2. Relay-Karte im Zug wirkt mit +50 %. | Schalter. |
 | **Event Horizon / Blueprint** (Zug-Status) | siehe Karte | Werte addieren sich. |
 
-## Soulforger
+## Soulbinder (Chainweaver, Runebinder, Soulforger)
 
-Soulbinder ist seit 06.12. gesperrt, alle Karten sind entfernt (Rework geplant). Keine Buffs im Spiel. Seit 09.12. sind auch die Soulforger-Edelsteine (Kinship, Masterwork) gelöscht.
+Seit dem Rework (15.12.) sind alle drei Subklassen wieder spielbar. Die Power-Karten geben Status für den Rest des Kampfes (Vanish am Ende). Quellen: `ev2/c30/chain_misc.js`, `rune_ui.js`, `sforge_cards.js`, Kartendaten `*_cards_data.js`.
+
+Status-Zahl `n` = Stapel der Power-Karte. Stapeln heißt: Werte addieren sich, außer wo „Stufe“ steht.
+
+**Chainweaver (`cw`)** – Soulbind-Mechanik, Soul Mend, Soul Essence.
+
+| Karte | Wirkung (1×) | Mehrfach |
+|---|---|---|
+| **Steady Weave** (uncommon) | Wenn ein Soulbind abschließt, erhält der Held, der die Karte gespielt hat, Block. | Werte addieren sich (Status `cwSteady`). |
+| **Taut Weave** (rare) | Deine Soulbinds geben mehr Resonating (Werte je Variante, siehe Karte). | Werte addieren sich (Status `cwTaut`, %). |
+| **Overflowing Grace** (rare) | Heilung über max HP wird zu Block. | Multiplikator: Zahl der Stapel („n times as much“, Status `cwGrace`). |
+| **Guardian Network** (epic) | Jedes Soul Mend gibt zusätzlich Block (Status `cwGuard`). | Werte addieren sich. |
+| **Soul Retribution** (epic) | 50 % (bzw. 75 %) der geheilten HP werden als Schaden an den vorderen Gegner gegeben (Status `cwRetri`). | Werte addieren sich (%). |
+| **Ever-Turning Spindle** (epic) | Zu Beginn jeder Runde +1 Soul Essence (Status `cwSpindle`). | Werte addieren sich. |
+| **The Living Weave** (legendary) | Wenn ein Soulbind abschließt, erhalten ALLE Helden Block (Status `cwLiving`). | Werte addieren sich. |
+| **Heart of the Network** (legendary) | Soul Mend heilt mehr HP (Werte je Variante, Status `cwHeart`). | Werte addieren sich. |
+
+Weitere Status ohne Karte: `cwBast` (Bastion of Threads, Block je abgeschlossenem Soulbind), `cwSurv` (Unseverable, flag, 1 Überleben pro Runde). Die Power-Status `cwGuard`, `cwRetri`, `cwGrace`, `cwHeart`, `cwSpindle`, `cwTaut`, `cwSteady`, `cwLiving`, `cwSurv` sind `locked` (nicht entfernbar).
+
+**Runebinder (`rb`)** – Imprint, Runic Infusion, Edge, Fortify, Mending, Prime.
+
+| Karte | Wirkung (1×) | Mehrfach |
+|---|---|---|
+| **Greater Inscription** (rare) | Edge aus Runic Infusion macht mehr Schaden (Werte je Variante, Status `rbGreater`). | Werte addieren sich. |
+| **Enduring Glyphs** (rare) | Edge, Fortify und Mending, die du anwendest, erhalten Ladungen (max 5, Status `rbEndure`). | Werte addieren sich. |
+| **Runic Preservation** (rare) | Das erste Mal je Runde, dass ein Edge, Fortify oder Mending im Team genutzt wird, behält die Ladung (Status `rbPres`). | Mehr Kopien: die ersten 2 Nutzungen je Runde (Zahl addiert sich). |
+| **Runic Convergence** (epic) | Der erste Imprint je Runde wird auch auf eine andere passende Karte derselben Hand übertragen (Status `rbConv`). | Mehr Kopien: die ersten 2 Imprints je Runde. |
+| **Living Script** (epic) | Wenn ein Imprint im Team keine Ladung mehr hat, wird ein zufälliger Imprint (nicht Echo) auf eine andere passende Karte übertragen (Status `rbLiving`). | Max 3 × Stapel Übertragungen je Runde. |
+| **Master Engraver** (legendary) | Runic Infusion wendet Edge auf weitere Angriffe an (Werte je Variante, Status `rbMaster`). | Werte addieren sich. |
+
+Prime (`rbPrime`) ist kein Buff, sondern der Status „Primed“ eines Imprints für die nächste passende Karte. Weitere Status: `rbGreater`, `rbEndure`, `rbMaster`, `rbPres`, `rbConv`, `rbLiving` (`RB_STATUS`, werden bei Kampfende gelöscht).
+
+**Soulforger (`sf`)** – Threat, Prepare, Anticipation, Tailored Gifts. Gifts zählen nicht als Buffs.
+
+| Karte | Wirkung (1×) | Mehrfach |
+|---|---|---|
+| **Forge Routine** (rare) | Soulforge tempert zusätzlich die Preparations des geschützten Helden (Status `sfRoutine`). | Ab 2. Kopie: „grants 2 more Block“ (Werte addieren sich). |
+| **Spiteforged** (epic) | Jeder Held, der Prepared Block erhält, bekommt zusätzlich Thorns pro Runde (Werte je Variante, Status `sfSpite`). | Werte addieren sich. |
+| **Master of Contingencies** (legendary) | Ein Anticipation-Effekt löst am höchsten Schwellwert einmal mehr aus (Status `sfMoC`). | Stapel: weitere Auslösungen (`sfMoCf`, Prozent addieren sich). |
+| **Nothing Wasted** (legendary) | Nach jedem Feindzug wird ein Prozentsatz des Rest-Blocks als Prepared Block gegeben, mit Maximum (Werte je Variante, Status `sfNW`). | Prozent und Maximum addieren sich. |
+| **Soul Attunement** (legendary) | Erhält ein Held ein Tailored Gift, bekommt er Block (Werte je Variante, Status `sfAtt`). | Werte addieren sich. |
+| **Undying Forge** (legendary) | Jede Runde wird für den geschützten Helden ein Tailored Gift vorbereitet (Defensiv bei In Danger, sonst Offensiv; Foil-Variante als Foil-Gift) (Status `sfUndying`). | Ab 2. Kopie zusätzliche Gifts pro Runde. |
+
+Weitere Status: `sfTitan` (Titan's Protection, locked) und `sfSurvive` (Against All Odds, locked).
+
+
 
 ## Stormweaver (neu seit 03.12.)
 
