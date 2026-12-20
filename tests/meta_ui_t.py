@@ -86,10 +86,11 @@ async def run_res(b, W, H):
       META.lastGain={xpBefore:x0,xpAfter:x1,lvlBefore:6,lvlAfter:d.lvl,gained:x1-x0,parts:[{why:'run',n:300},{why:'defeat',n:-150},{why:'achievements',n:140}],ptsBefore:6,ptsAfter:Math.min(25,d.lvl),won:false,score:0};
       recapShow(false); }""")
     await pg.wait_for_timeout(1400); await pg.mouse.click(3, 3); await pg.wait_for_timeout(150); await pg.mouse.click(3, 3)
-    frames = [800, 450, 350, 300, 400, 1200]
-    for i, t in enumerate(frames):
-        await pg.wait_for_timeout(t)
-        if SHOTS and W == 1280: await pg.screenshot(path=f'{OUT}runend_{i}_{tag}.png')
+    # Bildfolge (nur Bilder), danach auf den Endzustand warten statt fester Zeit: Zaehler fertig (data-done) und alle Animationen im Block beendet
+    if SHOTS and W == 1280:
+        for i, t in enumerate([800, 450, 350, 300, 400, 1200]):
+            await pg.wait_for_timeout(t); await pg.screenshot(path=f'{OUT}runend_{i}_{tag}.png')
+    await pg.wait_for_function("!document.querySelector('#rcp .fxs') && document.querySelector('#rcp .mu-rx.l[data-done]') && [...document.querySelectorAll('#rcp .mu-rx *')].every(e => !e.getAnimations().some(a => a.playState === 'running' && a.effect && a.effect.getTiming().iterations !== Infinity))", timeout=20000)
     chk(tag + ' Run-Ende', await pg.evaluate(PROBE, [RUN, '#rcp', None])); await shot('runend')
     st = await pg.evaluate("(()=>({lv:document.querySelector('.mu-rx.l .mu-bn span').textContent, xp:document.querySelector('.mu-rx.l small em').textContent, pts:document.querySelectorAll('.mu-rx.r .mu-stones i.on').length, glow:document.querySelector('.mu-rx.r').classList.contains('glow')}))()")
     if st['lv'] != '8' or st['xp'] != '+' + str(await pg.evaluate("META.lastGain.gained.toLocaleString('en-US')")) + ' XP' or st['pts'] != 8 or not st['glow']: fails.append(f'{tag} Run-Ende Endstand falsch {st}')

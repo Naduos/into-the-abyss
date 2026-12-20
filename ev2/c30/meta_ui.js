@@ -1,4 +1,4 @@
-/* ===== Metaprogression UI (20.12.): Spielerlevel-Fenster mit Subklassenwahl, Talentbaum, Player-Karte, Heldenwahl-Knopf, XP-Animation am Run-Ende =====
+/* ===== Metaprogression UI (20.12.): Spielerlevel-Fenster mit Subklassenwahl, Talentbaum (Knoten, Klicklogik, Tooltips), Player-Karte, Heldenwahl-Knopf, XP-Animation am Run-Ende =====
    Zugang (Nutzer 20.12.): Player-Karte im Hauptmenue -> Spielerlevel-Fenster -> Subklasse waehlen -> Baum (Zurueck -> Spielerlevel).
    Heldenwahl: Knopf beim angezeigten Helden -> Baum dieser Subklasse (Zurueck -> Heldenwahl). Kein eigener Menuepunkt.
    Daten nur ueber die API aus meta.js. Eigene Speicherung nur des Anzeige-Merkers "neue Punkte gesehen" (META.d.uiSeen).
@@ -497,7 +497,7 @@ function muRunEnd(won, instant){
   const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; return p; };
   setNx(G.xpBefore, G.lvlBefore);
   const final = () => { bar.style.setProperty('--f', muProg(G.xpAfter, G.lvlAfter).f); muBn(bdg, G.lvlAfter); em.textContent = `+${muFmt(G.gained)} XP`; setNx(G.xpAfter, G.lvlAfter);
-    ptsEm.textContent = `${G.ptsAfter} / ${max}`; stones.forEach((s, i) => s.classList.toggle('on', i < G.ptsAfter)); R.classList.toggle('glow', muNewPts() > 0); };
+    ptsEm.textContent = `${G.ptsAfter} / ${max}`; stones.forEach((s, i) => s.classList.toggle('on', i < G.ptsAfter)); R.classList.toggle('glow', muNewPts() > 0); L.dataset.done = '1'; };
   const show = () => { L.classList.add('on'); R.classList.add('on'); };
   if(instant || !(G.gained > 0)){ final(); show(); return; }
   /* Segmente je Level; gesamt 1,5-2,4 s, ease-out ueber die ganze Strecke; Klick/Taste springt ans Ende */
