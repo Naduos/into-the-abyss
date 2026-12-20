@@ -13,3 +13,5 @@ function tfFree(u, k){ return !!(u && !u.hero && k === 'thorns' && u.passive && 
       else { const L = _pe(e); if(!L.includes('thorns')) L.push('thorns'); return L; }
     }
     return _pe.apply(this, arguments); }; }
+{ const _sb = sbLocked;                                       // Tooltip-Schloss (statusbar.js) kennt die Passiv-Regel separat
+  sbLocked = function(u, k){ if(tfFree(u, k) && !(u.status && u.status.thorns)) return false; return _sb.apply(this, arguments); }; }
