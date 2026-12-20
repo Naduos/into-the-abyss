@@ -130,3 +130,38 @@ runs 404 dec 404 won 10 boss1 35 %
 | acolyte | 54 | 19% | 0% | 112 | 2.5 | 40 | 12 | 12.5 |
 | soulforger | 60 | 17% | 2% | 40 | 0.4 | 110 | 13 | 12.2 |
 | assassin | 54 | 17% | 2% | 131 | 1.1 | 16 | 10 | 12.0 |
+
+
+## Neu auf Stand 0.9.15 (Morrgan entschärft), Zwischenstand
+```
+runs 200 decided 200 won 2 boss1 38 % >20 22 >30 11
+biome boss1 {'mountain': (39, 44), 'desert': (44, 43), 'night': (35, 29), 'forest': (41, 7), 'citadel': (41, 63)}
+killers [('Morrgan the Shapeshifter', 42), ('Malgrath, the Hollow King', 36), ('Khepri, the Sun Devourer', 34), ('Vaelor, the Aegis Colossus', 26), ('Archimedes Gearheart, the Clockwork King', 17), ('Bramble Golem', 4), ('Storm Rune-Shaman', 4), ('Granite Sentinel', 3)]
+dreamweaver 28 19.5 win 0% b1 54% b2 36% | 185.8 5.8 4.0 19.6 12.7 27.3 13.2 [('Morrgan the Shapeshifter', 8), ('Vaelor, the Aegis Colossus', 5)]
+```
+| Subklasse | n | Boss 1 | Sieg | Schaden | Heilung | Block | Eingesteckt | Ø Raum |
+|---|---|---|---|---|---|---|---|---|
+| dreamweaver | 28 | 54% | 0% | 186 | 5.8 | 20 | 13 | 19.5 |
+| popidol | 30 | 50% | 3% | 107 | 3.7 | 31 | 12 | 18.0 |
+| deadeye | 28 | 50% | 0% | 128 | 2.2 | 29 | 12 | 19.6 |
+| drunkmaster | 31 | 48% | 3% | 173 | 9.5 | 71 | 19 | 19.5 |
+| rift | 29 | 48% | 3% | 102 | 11.2 | 59 | 13 | 18.7 |
+| dissrapper | 27 | 48% | 4% | 95 | 0.8 | 68 | 13 | 17.3 |
+| druid | 59 | 46% | 3% | 84 | 23.4 | 27 | 14 | 17.5 |
+| knockout | 35 | 43% | 0% | 154 | 13.1 | 2 | 31 | 16.7 |
+| melody | 49 | 43% | 0% | 7 | 20.0 | 30 | 12 | 17.3 |
+| soulforger | 31 | 42% | 0% | 40 | 0.8 | 123 | 14 | 16.2 |
+| deathbringer | 29 | 41% | 0% | 167 | 1.2 | 14 | 12 | 15.7 |
+| acolyte | 28 | 39% | 0% | 128 | 3.4 | 38 | 11 | 16.5 |
+| templar | 37 | 38% | 0% | 105 | 8.1 | 73 | 15 | 15.7 |
+| barbarian | 27 | 37% | 0% | 130 | 11.3 | 18 | 22 | 14.7 |
+| nightfighter | 36 | 36% | 3% | 154 | 3.1 | 33 | 20 | 16.1 |
+| stormweaver | 28 | 36% | 0% | 135 | 1.9 | 41 | 14 | 14.8 |
+| elemental | 30 | 33% | 0% | 143 | 1.5 | 37 | 11 | 16.4 |
+| celestial | 50 | 30% | 0% | 60 | 29.1 | 10 | 18 | 14.5 |
+| chainweaver | 42 | 29% | 0% | 46 | 16.0 | 34 | 12 | 13.9 |
+| runebinder | 29 | 28% | 0% | 53 | 6.3 | 27 | 16 | 12.8 |
+| tidecaller | 27 | 26% | 0% | 123 | 2.7 | 33 | 13 | 13.4 |
+| thief | 29 | 21% | 0% | 125 | 1.3 | 39 | 13 | 13.2 |
+| assassin | 29 | 17% | 3% | 148 | 3.4 | 13 | 13 | 13.0 |
+| gladiator | 32 | 16% | 0% | 130 | 2.3 | 51 | 15 | 11.1 |
