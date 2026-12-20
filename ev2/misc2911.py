@@ -25,7 +25,7 @@ _r("      if(e.status.vulnerable) e.status.vulnerable--;", "      if(e.status.vu
 _r("function updateUnit(u){ if(PREVIEW) return;\n", "function updateUnit(u){ if(PREVIEW) return;\n  dmSyncTaunted(u);\n")
 # Hover-Erklärung Offensive/Defensive: jede Wahl in eigener Zeile
 def _opt(name, txt, col): return f'<span class="kwo" style="--oc:{col}"><i>{name}</i>{txt}</span>'
-_off = "Choose one when you play it:" + _opt('Plunder', 'Steal 1 buff per target: Taunt → Taunt, Strength → Power, Bulwark → Guard, Intangible → Invisible.', '#ff8a5a') + _opt('Pierce', 'Ignores Block.', '#ff8a5a') + _opt('Focus', 'If all hits land on the same enemy, every hit Crits.', '#ff8a5a')
+_off = "Choose one when you play it:" + _opt('Plunder', 'Steals 1 stack of a buff per hit.', '#ff8a5a') + _opt('Pierce', 'Ignores Block.', '#ff8a5a') + _opt('Focus', 'If all hits land on the same enemy, every hit Crits.', '#ff8a5a')
 _def = "Choose one when you play it:" + _opt('Absorb', 'Damage that hits Block becomes your own Block.', '#6ab8ff') + _opt('Pass the Hangover', 'Every hit passes 1 stack of your debuffs to the target.', '#6ab8ff') + _opt('Second Wind', 'Heal 1 per hit.', '#6ab8ff')
 _r("['strengthIcon','Offensive (Drunk Master)','When you play it, choose one: <b>Plunder</b> – steals one buff per target (Taunt, Strength → Power, Bulwark → Guard, Intangible → Invisible). <b>Pierce</b> – ignores Block. <b>Focus</b> – if all hits land on the same enemy, every hit Crits.'],",
    "['strengthIcon','Offensive (Drunk Master)','" + _off + "'],")
@@ -36,12 +36,11 @@ _r("</head>", "<style>.kwo{display:block;margin-top:5px;padding:2px 0 2px 8px;bo
 import re as _re
 _i = s.index("          if(optHas('plunder') && !plundered.has(t) && !t.dead){")
 _j = s.index("          if(s.leech && dealt > 0 && leeched < s.leechCap)", _i)
-s = s[:_i] + "          if(optHas('plunder') && !plundered.has(t) && !t.dead){ if(dmPlunderSteal(h, t)) plundered.add(t); }   // Plunder: einen Buff 1:1 stehlen (pro Ziel 1×)\n" + s[_j:]
+s = s[:_i] + "          if(optHas('plunder') && !t.dead){ if(!dmPlunderSteal(h, t) && !plundered.has('none')){ plundered.add('none'); if(!PREVIEW) floatText(t, 'Nothing to steal', 'status-f'); } }   // Plunder: pro Treffer 1 Stapel stehlen\n" + s[_j:]
 _r("if(!t.hero && t.status && t.status.bulwark) amount = Math.round(amount * (1 - t.status.bulwark / 100));", "if(t.status && t.status.bulwark) amount = Math.round(amount * (1 - t.status.bulwark / 100));")
 _r("if(!t.hero && t.status && t.status.intangible) amount = Math.min(amount, 1);", "if(t.status && t.status.intangible) amount = Math.min(amount, 1);", 2)
 _r("{id:'plunder',  name:'Plunder',      text:'Steals one buff per target and gives it to you: Taunt → your Taunt, Strength → your Power (max 3), Bulwark → your Guard, Intangible → you become Invisible.'},",
-   "{id:'plunder',  name:'Plunder',      text:'Steals 1 stack of a buff per target.'},")
-_r(_opt('Plunder', 'Steal 1 buff per target: Taunt → Taunt, Strength → Power, Bulwark → Guard, Intangible → Invisible.', '#ff8a5a'), _opt('Plunder', 'Steals 1 stack of a buff per target.', '#ff8a5a'))
+   "{id:'plunder',  name:'Plunder',      text:'Steals 1 stack of a buff per hit.'},")
 # Unremovable-Buffs: Tooltip-Zusatz + Schloss, solange eine Buff-Entfernen/-Klauen-Karte gehovert/gezogen wird
 _r("    return `<div class=\"status s-${k}\" data-tip=\"${d.tip(n, u)}\">${SVG[d.icon]}",
    "    const lk = isLockedBuff(u, k);\n    return `<div class=\"status s-${k}${lk ? ' locked' : ''}\" data-tip=\"${d.tip(n, u)}${lk ? ' Unremovable.' : ''}\">${lk ? '<i class=\"st-lock\">' + LOCK_SVG + '</i>' : ''}${SVG[d.icon]}")

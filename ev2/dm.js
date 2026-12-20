@@ -117,7 +117,7 @@ async function dmDelayedStrike(h, q){                                           
     if(focus) v *= 2;
     if(h.status.weak) v = Math.round(v * WEAK_MULT);
     if(opts.includes('pierce')){ const b = t.block; t.block = 0; dealDamage(t, v); if(!t.dead) t.block = b; } else dealDamage(t, v);
-    if(opts.includes('plunder') && !plundered.has(t) && !t.dead && t.hp > 0){ plundered.add(t); dmPlunder(h, t); }
+    if(opts.includes('plunder') && !t.dead && t.hp > 0) dmPlunder(h, t);   // pro Treffer
     if(t.hp <= 0 && !t.dead) killEnemy(t);
     if(k < q.hits - 1) await sleep(200);
   }
