@@ -131,7 +131,7 @@ Aufstellung: Tanks vorne, dann Berserker, dann der Rest (auch bei Zufallsgruppen
 
 ### Boss
 
-- **Morrgan the Shapeshifter** · 142 HP · unterbricht euren Zug, führt dann seinen Intent aus und verwandelt sich danach
+- **Morrgan the Shapeshifter** · 142 HP · unterbricht euren Zug, führt dann seinen Intent aus und verwandelt sich danach (nach 6 + 3 je lebendem Held gespielten Karten, Hard/Nightmare 1 früher)
   - Form Wolf: **Flanking Pounce** – Back Attack 4×3
   - Form Bär: **Maul** – Front Attack 12, Block 14
   - Form Schlange: **Venom Fang** – Splash Attack 5, Poison 3, Weak 1
