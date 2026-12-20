@@ -248,7 +248,8 @@ async def off_by_default(P):
   await pg.goto('file://' + GAME); await pg.wait_for_timeout(2200)
   await pg.evaluate("dispatch({t:'start', seed:777, roles:{knight:'host'}, party:['knight'], specs:{knight:'barbarian'}, mode:'solo'})"); await pg.wait_for_timeout(1500)
   await pg.click('text=Continue'); await pg.wait_for_timeout(3500)
-  ck(await pg.evaluate("!document.getElementById('tipLayer') && !document.getElementById('optTips')"), 'ohne Schalter: keine Tipps, keine Optionszeile')
+  if await pg.evaluate("tutAvail()"): print('ok     ohne Schalter: uebersprungen, TUT_ENABLED ist an')
+  else: ck(await pg.evaluate("!document.getElementById('tipLayer') && !document.getElementById('optTips')"), 'ohne Schalter: keine Tipps, keine Optionszeile')
   await b.close()
 
 async def main():

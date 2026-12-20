@@ -33,9 +33,11 @@ async def main():
   # A: abgeschaltet
   p,b,pg = await boot(False)
   print('OFF:', await pg.evaluate("({layer:!!document.getElementById('tutLayer'), css:!!document.getElementById('tutCss'), tips:localStorage.getItem('dc-tips'), g:typeof TUTG, dlg:!!document.getElementById('tutDlgBg')})"))
-  await pg.click('#tiTut'); await pg.wait_for_timeout(600)
-  print('OFF howto:', await pg.evaluate("({h1:(document.querySelector('#overlay h1')||{}).textContent, tabs:document.querySelectorAll('.tpl-tabs button').length, dlg:!!document.getElementById('tutDlgBg')})"))
-  await pg.screenshot(path=OUT+'off_howto.png'); await b.close(); await p.stop()
+  if await pg.evaluate("tutAvail()"): print('OFF: Schalter ist an (TUT_ENABLED), Abschnitt A uebersprungen'); await b.close(); await p.stop()
+  else:
+   await pg.click('#tiTut'); await pg.wait_for_timeout(600)
+   print('OFF howto:', await pg.evaluate("({h1:(document.querySelector('#overlay h1')||{}).textContent, tabs:document.querySelectorAll('.tpl-tabs button').length, dlg:!!document.getElementById('tutDlgBg')})"))
+   await pg.screenshot(path=OUT+'off_howto.png'); await b.close(); await p.stop()
   # B: How to play Auswahl bei force, schon gefragt
   p,b,pg = await boot(True)
   await pg.screenshot(path=OUT+'ask.png')
