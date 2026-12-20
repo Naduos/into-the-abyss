@@ -156,16 +156,20 @@ function setTail(c, sp, anc){
 }
 /* fester Platz: die bisherige Stelle bleibt, solange sie frei ist (kein Hin- und Herspringen) */
 const keep = c => c.pos && c.pos.w === c.el.offsetWidth && c.pos.h === c.el.offsetHeight ? [{x:c.pos.x, y:c.pos.y}] : [];
+/* kurz belegte Stelle (Animationen): erst nach 900 ms dauerhafter Belegung umziehen */
+const settle = (c, sp) => { const p = keep(c)[0];
+  if(p && (sp.x !== p.x || sp.y !== p.y)){ if(!c.blk) c.blk = now(); if(now() - c.blk < 900){ c.last = null; return {x:p.x, y:p.y, hit:sp.hit}; } }
+  c.blk = 0; return sp; };
 /* Tippkarte: bevorzugt oben rechts unter der HUD, sonst naechste freie Stelle ohne harte Hindernisse (HP-Leisten, Absichten, Titel, Knoepfe) */
 function placeCard(c){
   const el = c.el; el.classList.add('card'); el.style.width = '320px';
-  const sp = window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}, slots:keep(c)}); c.pos = {x:sp.x, y:sp.y, w:320, h:el.offsetHeight};
+  const sp = settle(c, window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}, slots:keep(c)})); c.pos = {x:sp.x, y:sp.y, w:320, h:el.offsetHeight};
   el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, null);
 }
 /* Blase am Anker: nie ueber dem Anker und nie ueber harten Hindernissen. strict: false zurueckgeben, wenn keine freie Stelle existiert */
 function placeAt(c, anc, strict){
   const el = c.el, g = 6, extra = [{x:anc.x - g, y:anc.y - g, w:anc.w + 2 * g, h:anc.h + 2 * g}];
-  const sp = window.tutFindSpot(el.offsetWidth, el.offsetHeight, {anchor:anc, extra, slots:keep(c)});
+  const sp = settle(c, window.tutFindSpot(el.offsetWidth, el.offsetHeight, {anchor:anc, extra, slots:keep(c)}));
   if(strict && sp.hit > 0) return false;
   c.pos = {x:sp.x, y:sp.y, w:el.offsetWidth, h:el.offsetHeight};
   el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, anc);

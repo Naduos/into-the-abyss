@@ -81,8 +81,12 @@ const STEPS = [
     when:() => gemScreenOn() && !busy() && !!document.querySelector('#gsBag .gxt') && !!gemTarget(), done:() => { if(gemmed()){ if(!G.gemAt) G.gemAt = now(); return true; } return false; }},
   {id:'slots', w:250, slot:[{x:28, y:318}], text:'Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.', btn:'Next', block:true, holes:() => [gemmedEl()].filter(Boolean),
     when:() => gemScreenOn() && !busy() && gemmed() && G.gemAt && now() - G.gemAt > 1300},
-  {id:'fuse', w:250, slot:[{x:28, y:318}], mark:['fuse'], text:'Found 3 gems of the same rarity? Fuse them in this tab into 1 gem of the next rarity.', btn:'Next', block:true, holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
-    when:() => gemScreenOn() && !busy()},
+  {id:'fuse', w:250, slot:[{x:28, y:318}], mark:['fuse'], text:'This is the Fuse tab. Click it to combine gems.', holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
+    arrow:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]'), document.getElementById('gsFuseView') || document.getElementById('gsBag')],
+    when:() => gemScreenOn() && !busy(),
+    done:() => { if(gsMode !== 'fuse') return false; if(!G.fuseGiven){ G.fuseGiven = true; const h = hero(); for(let i = 0; i < 3; i++) h.gems.push({id:uid++, type:'damage', tier:1, fleeting:false}); try { renderGemScreen(); } catch(e){} } return true; }},
+  {id:'fuse2', w:250, slot:[{x:28, y:318}], text:'Fuse 3 gems of the same rarity into 1 gem of the next rarity. Pick all 3, then press Fuse. 3 of the same kind stay that kind, mixed kinds turn random.',
+    holes:() => [document.querySelector('#gsFuseView .gxf')].filter(Boolean), when:() => gemScreenOn() && !busy() && gsMode === 'fuse' && !!document.querySelector('#gsFuseView .gxf'), done:() => !!G.fused},
   {id:'leave', w:250, slot:[{x:28, y:318}], text:'All set. Press Leave to head into the next fight.', holes:() => [document.getElementById('gsContinue')].filter(Boolean), when:() => gemScreenOn() && !busy(), done:() => G.fight === 2 && S.phase === 'hero'},
   {id:'go2', text:'Your turn now. No more hints. Good luck!', btn:"Let's go", block:true, center:true, when:() => G.fight === 2 && calm() && hero() && hero().hand.length >= 5, onDone:() => { G.free = true; }},
   {id:'free', free:true, allow:'*', allowEnd:true}
@@ -221,6 +225,12 @@ function placeBubble(anchor, holes, center, slots){
   /* fester Platz: die bisherige Stelle bleibt, solange sie frei ist (kein Hin- und Herspringen bei Animationen) */
   const prev = bubEl._pos && bubEl._pos.bw === bw && bubEl._pos.bh === bh ? [{x:bubEl._pos.x, y:bubEl._pos.y}] : [];
   const sp = findSpot(bw, bh, {anchor:center ? null : anchor, extra, pref:center ? {x:(W - bw) / 2, y:(H - bh) / 2 - 20} : null, slots:prev.concat(slots || [])});
+  /* kurz belegte Stelle (Todes-/Treffer-Animation): erst nach 900 ms dauerhafter Belegung umziehen */
+  if(prev.length && (sp.x !== prev[0].x || sp.y !== prev[0].y)){
+    if(!bubEl._blk) bubEl._blk = now();
+    if(now() - bubEl._blk < 900){ bubEl._sig = ''; sp.x = prev[0].x; sp.y = prev[0].y; }
+    else bubEl._blk = 0;
+  } else bubEl._blk = 0;
   bubEl._pos = {x:sp.x, y:sp.y, bw, bh};
   bubEl.style.left = sp.x + 'px'; bubEl.style.top = sp.y + 'px';
   /* Spitze zum Ziel */
@@ -328,6 +338,7 @@ function install(){
       G.lastAct = now();
       if(a.t === 'play'){ const h = S.heroes[a.h], c = h && h.hand.find(x => x.id === a.card); if(!c || !allowCard(c.key)){ deny(); return; } }
       else if(a.t === 'pick' && !a.key){ deny(); return; }
+      else if(a.t === 'fuse' && STEPS[G.step] && STEPS[G.step].id === 'fuse2'){ G.fused = true; }
       else if(['reroll', 'fuse', 'remove', 'runefuse'].includes(a.t)){ deny(); return; }
       else if(a.t === 'end' || a.t === 'resume'){ const s = STEPS[G.step]; if(!(s && s.allowEnd)){ deny(); return; } if(a.t === 'end') G.ended = true; }
     }
