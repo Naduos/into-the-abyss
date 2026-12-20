@@ -101,5 +101,32 @@ async def main():
         check(await B.evaluate("typeof tutStart==='function' && /dispatch\\(\\{t:'start'[^)]*\\)/.test(tutStart.toString()) && !/meta/.test(tutStart.toString())"), 'tutStart enthaelt kein meta')
         check(not errs, 'keine Seitenfehler ' + str(errs[:3]))
         await b.close()
+        # Neulade-Zyklen (21.12.): Meta- und Achievement-Speicher ueberleben Neuladen, auch ohne metaFlush (pagehide) und nach Run-Ende.
+        # Ueber http, nicht file://: Chromium liefert nach reload() einer file://-Seite gelegentlich (~10-60 %) einen veralteten
+        # localStorage-Stand, schon vor dem ersten Spielskript und auch fuer Schluessel, die das Spiel nie anfasst -> Browser-Artefakt.
+        # Ueber http: 0/40. Die exe laedt die Seite ueber res:// (WebView), nicht file://.
+        import http.server, threading, functools
+        srv = http.server.ThreadingHTTPServer(('127.0.0.1', 0), functools.partial(type('Q', (http.server.SimpleHTTPRequestHandler,), {'log_message': lambda *a: None}), directory=os.path.dirname(os.path.abspath(GAME))))
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        URL = 'http://127.0.0.1:%d/%s' % (srv.server_address[1], os.path.basename(GAME))
+        b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
+        rc = await b.new_context(viewport={'width':1280,'height':720}); R = await rc.new_page(); R.set_default_timeout(90000)
+        await R.route(lambda u: not u.startswith('http://127.0.0.1') and not u.startswith('data:'), lambda r: r.abort())
+        await R.add_init_script("if(!localStorage.getItem('dc-tips')) localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],tutAsked:true,tutDone:true}));")
+        await R.goto(URL, wait_until='domcontentloaded'); await R.wait_for_timeout(2500)
+        await R.evaluate("(()=>{ const d = metaLoad(); d.retro = true; d.xp = 0; d.alloc = {}; metaFlush(); })()")
+        bad = []; N = int(os.environ.get('RELOADS', '30'))
+        for i in range(N):
+            flush = i % 2 == 0; runEnd = i % 10 == 9
+            exp = await R.evaluate("""([i, flush, runEnd]) => { const d = metaLoad(); d.xp += 3; d.alloc = {druid:['V1'], tst:['c' + i]};
+                const a = achLoad(); a.prog = a.prog || {}; a.prog.__rl = i;
+                if(runEnd){ dispatch({t:'start', seed:777 + i, roles:{knight:'host'}, party:['knight'], specs:{knight:'templar'}, mode:'solo', difficulty:'normal', diffMods:[]}); metaRunEnd(false); }
+                metaSave(); achSave(); if(flush){ metaFlush(); achFlush(); }
+                return {xp:d.xp, runs:d.runs | 0, al:d.alloc.tst.join()}; }""", [i, flush, runEnd])
+            await R.reload(wait_until='domcontentloaded'); await R.wait_for_timeout(1500)
+            got = await R.evaluate("(() => { const d = metaLoad(), a = achLoad(); return {xp:d.xp, runs:d.runs | 0, al:(d.alloc.tst || []).join(), rl:(a.prog || {}).__rl}; })()")
+            if got['xp'] < exp['xp'] or got['runs'] != exp['runs'] or got['al'] != exp['al'] or got['rl'] != i: bad.append((i, flush, runEnd, exp, got))
+        check(not bad and exp['runs'] >= N // 10, 'Neuladen %dx (mit/ohne metaFlush, Run-Ende): Meta + Achievements bleiben, runs=%d %s' % (N, exp['runs'], bad[:3]))
+        await b.close(); srv.shutdown()
     print('FAILED %d' % len(FAIL) if FAIL else 'ALL OK'); sys.exit(1 if FAIL else 0)
 asyncio.run(main())
