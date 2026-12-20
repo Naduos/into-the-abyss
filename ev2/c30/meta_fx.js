@@ -183,21 +183,27 @@ setInterval(() => { try { const st = S && S.mfx && S.mfx.rf; if(st && S.runActiv
   return g; }; }
 
 /* ---------- Shop: Haggler, Layaway ---------- */
+const mfxLayMatch = (e, kind, it) => e.kind === kind && (kind === 'card' ? e.item.key === it.key : e.item.gem.id === it.gem.id);
+const mfxLayFind = (h, kind, it, now) => (h.lay || []).find(e => mfxLayMatch(e, kind, it) && (!now || e.at === mfxVisit()));
 const mfxVisit = () => `${S.biomeIdx}:${S.room}:${S.fight}`;
 { const _ms = makeShop; makeShop = function(h){ const s = _ms.apply(this, arguments);
   try { if(h && mfxHero(h) && !PREVIEW){
-    if(h.lay){ const key = mfxVisit();
-      if(h.lay.at === key) {}                       // dasselbe Besuch: Original-Shop bleibt
-      else if(h.lay.inShop === undefined || h.lay.inShop === key){ h.lay.inShop = key; const it = JSON.parse(JSON.stringify(h.lay.item)); it.sold = false; it.lay = 1; (h.lay.kind === 'card' ? s.cards : s.gems).push(it); }
-      else h.lay = null; }
+    if(h.lay && h.lay.length){ const key = mfxVisit(), keep = [];
+      for(const e of h.lay){
+        if(e.at === key){ keep.push(e); continue; }                // gleicher Besuch: Original-Shop bleibt
+        if(e.inShop === undefined || e.inShop === key){ e.inShop = key; keep.push(e); const it = JSON.parse(JSON.stringify(e.item)); it.sold = false; it.lay = 1; (e.kind === 'card' ? s.cards : s.gems).push(it); } }
+      h.lay = keep.length ? keep : null; }
     if(metaHas(h, 'FN2')) for(const o of [...s.cards, ...s.gems]){ if(o.lay) continue; o.price = Math.max(1, Math.round(o.price * 0.9)); if(o.full) o.full = Math.round(o.full * 0.9); } } } catch(e){ console.error(e); }
   return s; }; }
-(function(){ try { const st = document.createElement('style'); st.textContent = '.shop-item{position:relative}.mfx-lay{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #1a3a5e;background:#2a5a9a;color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;z-index:5;opacity:.85;transition:transform .15s,opacity .15s}.mfx-lay:hover{opacity:1;transform:scale(1.12)}.mfx-lay svg{width:20px;height:20px}.mfx-lay.on{background:#4fb8ff;border-color:#e8f6ff;box-shadow:0 0 10px #4fb8ff;opacity:1}.shop-item.mfx-frozen .card,.shop-item.mfx-frozen .gemtile{outline:2px solid #7fd0ff;outline-offset:3px}.mfx-rf{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-height:58vh;overflow:auto;padding:8px;margin:6px 0 4px}.mfx-rf .card{zoom:.82}.mfx-rf2{gap:34px}.mfx-rf2 .card{zoom:1}.campopt.mfx-cf .ci svg{width:56px;height:56px}'; document.head.appendChild(st); } catch(e){} })();
-const MFX_SNOW = '<svg viewBox="0 0 24 24"><path d="M12 2V22M3.3 7L20.7 17M3.3 17L20.7 7" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M9 3.5L12 6.5L15 3.5M9 20.5L12 17.5L15 20.5" stroke="#cfeaff" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>';
+(function(){ try { const st = document.createElement('style'); st.textContent = '.shop-item{position:relative}.mfx-lay{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #1a3a5e;background:linear-gradient(#3b86d8,#1f5aa8);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;z-index:5;opacity:.85;transition:transform .15s,opacity .15s}.mfx-lay:hover{opacity:1;transform:scale(1.12)}.mfx-lay svg{width:22px;height:22px}.mfx-lay.on{background:#4fb8ff;border-color:#e8f6ff;box-shadow:0 0 10px #4fb8ff;opacity:1}.shop-item.mfx-frozen .card,.shop-item.mfx-frozen .gemtile{outline:2px solid #7fd0ff;outline-offset:3px}.mfx-rf{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:640px;margin:6px auto 4px;padding:4px}.mfx-rf .card{zoom:.8}.mfx-rf2{gap:34px}.mfx-rf2 .card{zoom:1}.campopt.mfx-cf .ci svg{width:56px;height:56px}'; document.head.appendChild(st); } catch(e){} })();
+const MFX_SNOW = '<svg viewBox="0 0 24 24"><g stroke="#0c2a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="mfxA" d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><g stroke="#dff4ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><circle cx="12" cy="12" r="2.3" fill="#7fd0ff" stroke="#0c2a52" stroke-width="1.2"/></svg>';
+/* Texte (Nutzer 20.12.): Layaway beliebig viele, Cleansing Fire ersetzt die Lagerfeuer-Aktion */
+try { META_TXT.JFC.desc = META_TREE.JFC.desc = 'In shops, freeze any number of cards or gems. They return in the next shop.';
+  META_TXT.CCF.desc = META_TREE.CCF.desc = 'Campfires offer Remove a card for free, instead of Rest, Upgrade or Unsocket.'; } catch(e){}
 { const _sh = showShop; showShop = function(h, p){ const r = _sh.apply(this, arguments);
   try { if(h && mfxHero(h) && metaHas(h, 'JFC')){
     const add = (sel, kind, list) => { document.querySelectorAll(sel + ' .shop-item').forEach((w, i) => { const it = list[i]; if(!it || it.sold || w.querySelector('.mfx-lay')) return;
-      const on = !!(h.lay && h.lay.at === mfxVisit() && h.lay.kind === kind && (kind === 'card' ? h.lay.item.key === it.key : h.lay.item.gem.id === it.gem.id));
+      const on = !!mfxLayFind(h, kind, it, true);
       if(it.lay) w.dataset.tip = 'Layaway: this offer was frozen in your last shop.';
       const b = document.createElement('button'); b.className = 'mfx-lay' + (on ? ' on' : ''); b.innerHTML = MFX_SNOW;
       b.dataset.tip = on ? 'Layaway: frozen. This offer returns in your next shop. Click to unfreeze.' : 'Layaway: freeze this offer. It returns in your next shop.';
@@ -242,8 +248,9 @@ function mfxCfPick(h, p){
     if(!h || !mfxHero(h)) return;
     if(typeof a.k === 'string' && a.k.startsWith('rf')) return mfxRfAction(a);
     if(a.k === 'lay'){ if(!p || p.kind !== 'shop' || !metaHas(h, 'JFC')) return; const it = (a.kind === 'card' ? p.shop.cards : p.shop.gems)[a.idx]; if(!it || it.sold) return;
-      const same = h.lay && h.lay.kind === a.kind && (a.kind === 'card' ? h.lay.item.key === it.key : h.lay.item.gem.id === it.gem.id);
-      h.lay = same ? null : {kind:a.kind, item:JSON.parse(JSON.stringify(it)), at:mfxVisit()}; if(h.lay) delete h.lay.item.lay; return; }
+      const e = mfxLayFind(h, a.kind, it, true);
+      if(e){ h.lay = h.lay.filter(x => x !== e); if(!h.lay.length) h.lay = null; }
+      else { const n = {kind:a.kind, item:JSON.parse(JSON.stringify(it)), at:mfxVisit()}; delete n.item.lay; h.lay = (h.lay || []).filter(x => !mfxLayMatch(x, a.kind, it)).concat([n]); } return; }
     if(a.k === 'cf'){ if(!p || p.kind !== 'camp' || !metaHas(h, 'CCF') || p.cfDone || p.restDone || p.unsocketDone || p.upgradeDone || p.campDone) return;
       const c = h.deck.find(x => x.id === a.card); if(!c || cardD(c).punchCard || cardD(c).noRemove || c3DeckLen(h) <= MIN_DECK) return;
       h.deck = h.deck.filter(x => x !== c); p.cfDone = true; return; }
@@ -256,5 +263,14 @@ function mfxCfPick(h, p){
     if(a.t === 'remove' && pre.free && (h.removals || 0) > pre.rem){ h.removals = pre.rem; h.mfxPurge = S.biomeIdx; }
     if(a.t === 'rest' && p && p.restDone && !pre.rest && metaHas(h, 'SNL')) for(const x of heroList()) if(x !== h && !x.dead) heal(x, Math.max(1, Math.round(x.maxHp * 0.1)));
     if(a.t === 'campup' && p && p.upgradeDone && !pre.up && metaHas(h, 'JCS')) heal(h, 8);
-    if(a.t === 'buy' && pre.it && pre.it.sold && h.lay && h.lay.kind === a.kind && (a.kind === 'card' ? h.lay.item.key === pre.it.key : h.lay.item.gem.id === pre.it.gem.id)) h.lay = null; } } catch(e){ console.error(e); }
+    if(a.t === 'buy' && pre.it && pre.it.sold && h.lay){ h.lay = h.lay.filter(e => !mfxLayMatch(e, a.kind, pre.it)); if(!h.lay.length) h.lay = null; } } } catch(e){ console.error(e); }
   return r; }; }
+
+/* Purge: solange ein kostenloses Remove offen ist, steht statt Preis "Free" (Tab + Hinweis) */
+{ const _rg = renderGemScreen; renderGemScreen = function(){ const r = _rg.apply(this, arguments);
+  try { const h = S.heroes[gsHero], p = S.post[gsHero];
+    if(h && p && mfxPurge(h) && $('#gemScreen').classList.contains('show')){
+      const sm = document.querySelector('#gsTabs .gxtab[data-m="remove"] small'); if(sm) sm.innerHTML = '<span class="mfx-free">Free</span>';
+      const hint = $('#gsHint'); if(hint) hint.innerHTML = hint.innerHTML.replace(/for <b>\d+ Gold<\/b>/, 'for <b class="mfx-free">free</b>'); } } catch(e){ console.error(e); }
+  return r; }; }
+(function(){ try { const st = document.createElement('style'); st.textContent = '.mfx-free{color:#7fe08a;font-weight:800;letter-spacing:.5px}'; document.head.appendChild(st); } catch(e){} })();

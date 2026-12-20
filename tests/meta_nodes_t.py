@@ -131,6 +131,12 @@ async def main():
               S.meta = {{'{cls}':['CNL']}}; h.removals = 2; o.th = removeCost(h); S.meta = {{'{cls}':['CNL','C1','C4']}}; o.thc = removeCost(h); h.removals = 0;
               S.meta = {{'{cls}':['CK']}}; o.purge = removeCost(h); h.mfxPurge = S.biomeIdx; o.purgeUsed = removeCost(h); S.biomeIdx++; o.purgeNext = removeCost(h); S.biomeIdx--; h.mfxPurge = undefined; S.meta = {{}}; return o; }})()""")
             check(rc == {'base':50, 'base2':100, 'c1':45, 'c14':40, 'th':80, 'thc':70, 'purge':0, 'purgeUsed':50, 'purgeNext':0}, f'D {spec}: Remove-Kosten {rc}')
+            r2b = await E(f"""(async()=>{{ const h = S.heroes['{cls}']; S.meta = {{'{cls}':['CK']}}; h.mfxPurge = undefined; h.removals = 3; h.gold = 300; S.phase = 'post'; S.post = {{'{cls}':{{kind:'reward', cards:[], foils:[], picked:true, gemsDone:true, removed:false, ready:false}}}};
+              hideBiomeIntro(); hideAllScreens(); showGemScreen(h, S.post['{cls}'], 'remove'); await new Promise(r => setTimeout(r, 300)); const o = {{tab:document.querySelector('#gsTabs .gxtab[data-m=remove] small').textContent, hint:document.querySelector('#gsHint').textContent}};
+              if('{cls}' === '{sub[0][0]}') window.__shot = 1; return o; }})()""")
+            if cls == sub[0][0]: await A.screenshot(path=f'{OUT}/purge_free.png')
+            check(r2b['tab'] == 'Free' and 'free' in r2b['hint'] and 'Gold' not in r2b['hint'], f'D {spec}: Purge zeigt Free statt Preis {r2b}')
+            await E(f"hideAllScreens(); S.heroes['{cls}'].removals = 0; S.meta = {{}}")
             # Remove-Aktion mit Purge: kostenlos, Preis steigt nicht
             r2 = await E(f"""(async()=>{{ const h = S.heroes['{cls}']; S.meta = {{'{cls}':['CK']}}; h.gold = 200; h.removals = 0; S.phase = 'post'; S.post = {{'{cls}':{{kind:'reward', cards:[], foils:[], picked:true, gemsDone:true, removed:false, ready:false}}}};
               const c = h.deck.find(x => !cardD(x).noRemove), n0 = h.deck.length; await execute({{t:'remove', h:'{cls}', card:c.id}});
@@ -174,13 +180,13 @@ async def main():
           o.haggle = [...s0.cards, ...s0.gems].every((c, i) => s1[i < s0.cards.length ? 'cards' : 'gems'][i < s0.cards.length ? i : i - s0.cards.length].price === Math.max(1, Math.round(c.price * 0.9)));
           // Layaway: einfrieren, naechster Shop zeigt es wieder, uebernaechster nicht
           S.meta = {{'{cls}':['JFC']}}; h.lay = null; S.room = 5; S.fight = 5; seedRng(40); const a = makeShop(h); S.post['{cls}'] = {{kind:'shop', shop:a, picked:true, gemsDone:true}};
-          await execute({{t:'mfx', k:'lay', h:'{cls}', kind:'card', idx:0}}); o.frozen = h.lay && h.lay.item.key; const key = a.cards[0].key, gk = a.gems[0].gem.id;
+          await execute({{t:'mfx', k:'lay', h:'{cls}', kind:'card', idx:0}}); o.frozen = h.lay && h.lay[0].item.key; const key = a.cards[0].key, gk = a.gems[0].gem.id;
           S.room = 6; S.fight = 6; seedRng(41); const b = makeShop(h); o.back = b.cards.some(c => c.key === key && c.lay); const nb = b.cards.length;
           S.room = 6; seedRng(42); const b2 = makeShop(h); o.backReroll = b2.cards.some(c => c.key === key && c.lay);
           S.room = 7; S.fight = 7; seedRng(43); const c3 = makeShop(h); o.gone = !c3.cards.some(c => c.lay) && !h.lay;
           // Gem einfrieren
-          S.room = 8; S.fight = 8; seedRng(44); const d = makeShop(h); S.post['{cls}'].shop = d; await execute({{t:'mfx', k:'lay', h:'{cls}', kind:'gem', idx:0}}); o.fg = !!h.lay; const gid = d.gems[0].gem.id;
-          S.room = 9; S.fight = 9; seedRng(45); const e = makeShop(h); o.gemBack = e.gems.some(g => g.gem.id === gid && g.lay);
+          S.room = 8; S.fight = 8; seedRng(44); const d = makeShop(h); S.post['{cls}'].shop = d; await execute({{t:'mfx', k:'lay', h:'{cls}', kind:'gem', idx:0}}); await execute({{t:'mfx', k:'lay', h:'{cls}', kind:'gem', idx:1}}); await execute({{t:'mfx', k:'lay', h:'{cls}', kind:'card', idx:1}}); o.fg = h.lay.length === 3; const gid = d.gems[0].gem.id, gid2 = d.gems[1].gem.id, ck = d.cards[1].key;
+          S.room = 9; S.fight = 9; seedRng(45); const e = makeShop(h); o.gemBack = e.gems.some(g => g.gem.id === gid && g.lay) && e.gems.some(g => g.gem.id === gid2 && g.lay) && e.cards.some(c => c.key === ck && c.lay);
           // ohne Talent keine Freeze-Aktion
           S.meta = {{}}; h.lay = null; await execute({{t:'mfx', k:'lay', h:'{cls}', kind:'card', idx:0}}); o.noNode = h.lay === null; S.meta = {{}}; return o; }})()""")
         check(r4['haggle'] and r4['prices'][1] != r4['prices'][0], f'Haggler: alle Shop-Preise -10 % {r4["prices"][:2]}')
