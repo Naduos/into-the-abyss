@@ -57,7 +57,7 @@ async def main():
                 nA += 1
         check(True, f'A: Start-Werte (Max HP, Gold, Rerolls, Upgrades) {nA} Faelle geprueft, Fehler oben falls vorhanden')
         # ---------- B: Karten-Werte (Sharpen/Bulwark/Soothe) und Executioner: alle Karten jeder Subklasse ----------
-        cover = {'multi':0, 'aoe':0, 'single':0, 'blockAll':0, 'block1':0, 'healAll':0, 'heal1':0, 'exec_single':0, 'exec_multi':0}
+        cover = {'multi':0, 'aoe':0, 'single':0, 'blockAll':0, 'block1':0, 'healAll':0, 'heal1':0, 'exec_single':0, 'exec_multi':0, 'hot1':0, 'hotAll':0}
         bad = []
         for cls, spec in (specs if 'B' in SEC else []):
             await E(f"startRun1('{cls}','{spec}',[],777)"); await A.wait_for_timeout(100)
@@ -71,6 +71,8 @@ async def main():
                 else if(a.block !== b.block || a.blockAll !== b.blockAll) out.bad.push([c.key,'bulwark-other',b.block,a.block]);
                 if(b.heal>0 || b.healAll>0){{ if(a.heal-b.heal !== (b.heal>0?2:0) || a.healAll-b.healAll !== (b.healAll>0?1:0)) out.bad.push([c.key,'soothe',b.heal,a.heal,b.healAll,a.healAll]); cov(b.healAll>0?'healAll':'heal1'); }}
                 else if(a.heal !== b.heal || a.healAll !== b.healAll) out.bad.push([c.key,'soothe-other']);
+                if(b.ax && !b.wrathConv) for(const k of ['hot','regrow','gemHot','deerRegrow']) if(b.ax[k] > 0){{ const w = d.allyTarget ? 2 : 1; if(a.ax[k] - b.ax[k] !== w) out.bad.push([c.key,'hot',k,b.ax[k],a.ax[k],w]); cov(d.allyTarget ? 'hot1' : 'hotAll'); }}
+                  else if(b.ax && b.ax[k] !== a.ax[k] && !b.wrathConv) out.bad.push([c.key,'hot-other',k]);
                 if(d.type==='attack' && b.dmg>0 && !(b.kx && (b.kx.execPct || b.kx.lo50Pct || b.kx.lostPct)) && !['wexecute','pheavenwrath'].includes(c.key)){{ S.meta = {{}}; const x0 = krHit(h, b, dummy(3), kk(), 10), y0 = krHit(h, b, dummy(15), kk(), 10);
                   S.meta = {{'{cls}':['MN2']}}; const x1 = krHit(h, b, dummy(3), kk(), 10), y1 = krHit(h, b, dummy(15), kk(), 10); const want = gemMulti(b) ? 1 : 2;
                   if(x1 - x0 !== want || y1 !== y0) out.bad.push([c.key,'exec',x0,x1,y0,y1,want]); cov(gemMulti(b)?'exec_multi':'exec_single'); }}
@@ -79,7 +81,7 @@ async def main():
             bad += [(spec, x) for x in res['bad']]
             for k, v in res['cov'].items(): cover[k] += v
         if 'B' in SEC: check(not bad, f'B: Sharpen/Bulwark/Soothe/Executioner stimmen auf allen Karten aller Subklassen ({len(bad)} Abweichungen {bad[:4]})')
-        if 'B' in SEC: check(all(cover[k] > 0 for k in ['multi', 'aoe', 'single', 'blockAll', 'block1', 'healAll', 'heal1', 'exec_single', 'exec_multi']), 'B: Abdeckung ' + json.dumps(cover))
+        if 'B' in SEC: check(all(cover[k] > 0 for k in ['multi', 'aoe', 'single', 'blockAll', 'block1', 'healAll', 'heal1', 'exec_single', 'exec_multi', 'hot1']), 'B: Abdeckung ' + json.dumps(cover))
         # ---------- C: Kampf je Subklasse: Brace, Ambush, Statussymbole, Kill, Heilung, Steadfast, Overflow ----------
         for cls, spec in (specs[:int(os.environ.get('LIM', '99'))] if 'C' in SEC else []):
             nodes = ['V1','VH1','VB1','VBN','VB2','VBN2','VB3','VBK','M1','M2L','M2R','MK','JVMa','JVM','S1','S2L','S2R','SK','JSV']
@@ -233,7 +235,16 @@ async def main():
             await E(f"startRun1('{cls}','{spec}',{json.dumps(nodes)},777)"); await A.wait_for_timeout(300)
             st = await E("({rf:!!(S.mfx && S.mfx.rf), phase:S.phase, ov:document.querySelector('#overlay.show') ? document.querySelector('#overlay h1').textContent : null})")
             check(st['rf'] and st['phase'] == 'idle' and st['ov'] == 'Reforge', f'Reforge ({nm}): Fenster offen, Spiel wartet {st}')
-            if nm == 'Reforge': await A.screenshot(path=f'{OUT}/reforge_fenster_schritt1.png')
+            if nm == 'Reforge':
+                await E(f"(()=>{{ S.heroes['{cls}'].deck.push(newCard('hex')); mfxRfRender(); }})()"); await A.wait_for_timeout(300)
+                info = await E("[...document.querySelectorAll('#mfxRf .card')].map(e => e.className)")
+                nd = await E(f"S.heroes['{cls}'].deck.filter(c => cardD(c).type !== 'curse').length")
+                check(len(info) == nd and not any('Hex' in e for e in info), f'Reforge: Fluch (Hex) nicht waehlbar, {len(info)} von {nd} Karten gezeigt')
+                check(all(any(t_ in e for t_ in ('attack', 'skill', 'block', 'buff')) for e in info), 'Reforge: Karten mit echter Kartenklasse ' + str(info[:2]))
+                rej = await E(f"(()=>{{ const h = S.heroes['{cls}']; const hx = h.deck.find(c => c.key === 'hex'); const r0 = JSON.stringify(S.mfx.rf['{cls}']); mfxRfAction({{k:'rfsel', h:'{cls}', card:hx.id}}); return r0 === JSON.stringify(S.mfx.rf['{cls}']); }})()")
+                check(rej, 'Reforge: Aktion auf Fluch wird abgelehnt')
+                await E(f"S.heroes['{cls}'].deck = S.heroes['{cls}'].deck.filter(c => c.key !== 'hex'); mfxRfRender()"); await A.wait_for_timeout(300)
+                await A.screenshot(path=f'{OUT}/reforge_fenster_schritt1.png')
             done = 0
             for k in range(n):
                 old = await E(f"S.heroes['{cls}'].deck.map(c => c.key)")

@@ -38,7 +38,9 @@ function mfxCardNodes(){      // gecacht je S.meta
   try { if(c && s && !c.rune && mfxCardNodes()){ const h = heroOfCard(c); if(h && h.hero){ const d = cardD(c);
     if(d.type === 'attack' && metaHas(h, 'MNL') && (s.dmg > 0 || s.dmgMax > 0)){ const v = gemMulti(s) ? 1 : 2; s.dmg += v; if(s.dmgMax){ s.dmgMin += v; s.dmgMax += v; } if(s.backstab) s.backstab = s.backstab.map(x => x + v); }
     if(d.type === 'block' && metaHas(h, 'VBN2')){ if(s.blockAll > 0) s.blockAll += 1; else if(s.block > 0) s.block += 2; }
-    if(metaHas(h, 'SN2')){ if(s.heal > 0) s.heal += 2; if(s.healAll > 0) s.healAll += 1; } } } } catch(e){ console.error(e); }
+    if(metaHas(h, 'SN2')){ if(s.heal > 0) s.heal += 2; if(s.healAll > 0) s.healAll += 1;
+      /* Heilung ueber Zeit: jeder Tick +2 (Einzelziel) bzw. +1 (alle), wie Value-Gems; im Wrath (Radiant Burn) nicht */
+      if(s.ax && !s.wrathConv){ const o = {}, v = d.allyTarget ? 2 : 1; for(const k of C3_VAL_HOT_AX) if(s.ax[k] > 0) o[k] = s.ax[k] + v; if(Object.keys(o).length) s.ax = {...s.ax, ...o}; } } } } } catch(e){ console.error(e); }
   return s; }; }
 /* Executioner: Gegner unter 25 % HP, +1 Schaden je Treffer (Einzeltreffer +2); wie Edelstein-Schaden vor Crit/Prozent */
 { const _kh = krHit; krHit = function(h, s, t, K, amount){
@@ -112,6 +114,7 @@ const mfxReforgeN = h => (metaHas(h, 'CM3') ? 1 : 0) + (metaHas(h, 'CN2') ? 2 : 
   if(!any){ const f = META_FX.after; META_FX.after = null; return f(); }
   S.mfx.rf = rf; S.phase = 'idle'; mfxRfRender(); };
 }
+const mfxRfNo = c => { const d = cardD(c); return !!(d.noRemove || d.punchCard || d.type === 'curse' || d.unplayable); };   // Fluch-Karten (z. B. Hex aus Curse of the Abyss) nie waehlbar
 function mfxRfOptions(h, c){
   const own = cardD(c).name, pool = cardPool(h.id, h.spec).filter(k => ['common', 'uncommon'].includes(CARDS[k].rarity) && CARDS[k].name !== own && !CARDS[k].noPool);
   const out = []; let guard = 0;
@@ -122,7 +125,7 @@ function mfxRfAction(a){
   const st = S.mfx && S.mfx.rf, h = a.h ? S.heroes[a.h] : null, q = st && h ? st[h.id] : null;
   if(!q || q.done) return;
   if(a.k === 'rfskip'){ q.done = true; }
-  else if(a.k === 'rfsel' && q.step === 0){ const c = h.deck.find(x => x.id === a.card); if(!c || cardD(c).noRemove || cardD(c).punchCard) return; const o = mfxRfOptions(h, c); if(!o.length){ q.done = true; } else { q.old = c.id; q.opt = o; q.step = 1; } }
+  else if(a.k === 'rfsel' && q.step === 0){ const c = h.deck.find(x => x.id === a.card); if(!c || mfxRfNo(c)) return; const o = mfxRfOptions(h, c); if(!o.length){ q.done = true; } else { q.old = c.id; q.opt = o; q.step = 1; } }
   else if(a.k === 'rfopt' && q.step === 1){ const key = q.opt[a.i | 0]; if(!key) return; const i = h.deck.findIndex(x => x.id === q.old); if(i < 0) return;
     h.deck[i] = newCard(key); q.left--; q.step = 0; q.old = null; q.opt = []; if(q.left <= 0) q.done = true; }
   else return;
@@ -138,7 +141,7 @@ function mfxRfRender(){
       showOverlay(`<div class="herohead">${h.name}</div><h1>Reforge</h1><p>Choose a starting card to <b>transform</b>${q.left > 1 ? ` <small>(${q.left} left)</small>` : ''}.</p><div class="mfx-rf" id="mfxRf"></div>
         <div class="mrow rewardbtns"><button class="skip" id="ovBtn">Keep my deck<small>skip the Reforge</small></button></div>`, () => dispatch({t:'mfx', k:'rfskip', h:id}), true);
       const box = $('#mfxRf'); const seen = new Set();
-      sortCards(h.deck).forEach(c => { if(cardD(c).noRemove || cardD(c).punchCard) return; const el = makeCard(c); el.classList.add('pickable'); el.onclick = () => dispatch({t:'mfx', k:'rfsel', h:id, card:c.id}); box.appendChild(el); });
+      sortCards(h.deck).forEach(c => { if(mfxRfNo(c)) return; const el = makeCard(c); el.classList.add('pickable'); el.onclick = () => dispatch({t:'mfx', k:'rfsel', h:id, card:c.id}); box.appendChild(el); });
     } else {
       const old = h.deck.find(x => x.id === q.old);
       showOverlay(`<div class="herohead">${h.name}</div><h1>Reforge</h1><p>Choose the new card${old ? ` for <b>${cardName(old)}</b>` : ''}. <small>Common or Uncommon</small></p><div class="reward mfx-rf2" id="mfxRf"></div>`, null, true);
@@ -195,7 +198,7 @@ const mfxVisit = () => `${S.biomeIdx}:${S.room}:${S.fight}`;
       h.lay = keep.length ? keep : null; }
     if(metaHas(h, 'FN2')) for(const o of [...s.cards, ...s.gems]){ if(o.lay) continue; o.price = Math.max(1, Math.round(o.price * 0.9)); if(o.full) o.full = Math.round(o.full * 0.9); } } } catch(e){ console.error(e); }
   return s; }; }
-(function(){ try { const st = document.createElement('style'); st.textContent = '.shop-item{position:relative}.mfx-lay{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #1a3a5e;background:linear-gradient(#3b86d8,#1f5aa8);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;z-index:5;opacity:.85;transition:transform .15s,opacity .15s}.mfx-lay:hover{opacity:1;transform:scale(1.12)}.mfx-lay svg{width:22px;height:22px}.mfx-lay.on{background:#4fb8ff;border-color:#e8f6ff;box-shadow:0 0 10px #4fb8ff;opacity:1}.shop-item.mfx-frozen .card,.shop-item.mfx-frozen .gemtile{outline:2px solid #7fd0ff;outline-offset:3px}.mfx-rf{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:640px;margin:6px auto 4px;padding:4px}.mfx-rf .card{zoom:.8}.mfx-rf2{gap:34px}.mfx-rf2 .card{zoom:1}.campopt.mfx-cf .ci svg{width:56px;height:56px}'; document.head.appendChild(st); } catch(e){} })();
+(function(){ try { const st = document.createElement('style'); st.textContent = '.shop-item{position:relative}.mfx-lay{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #1a3a5e;background:linear-gradient(#3b86d8,#1f5aa8);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;z-index:5;opacity:.85;transition:transform .15s,opacity .15s}.mfx-lay:hover{opacity:1;transform:scale(1.12)}.mfx-lay svg{width:22px;height:22px}.mfx-lay.on{background:#4fb8ff;border-color:#e8f6ff;box-shadow:0 0 10px #4fb8ff;opacity:1}.shop-item.mfx-frozen .card,.shop-item.mfx-frozen .gemtile{outline:2px solid #7fd0ff;outline-offset:3px}.mfx-rf{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;max-width:664px;margin:6px auto 4px;padding:4px}.mfx-rf .card{zoom:.85}.mfx-rf2{gap:34px}.mfx-rf2 .card{zoom:1}.campopt.mfx-cf .ci svg{width:56px;height:56px}'; document.head.appendChild(st); } catch(e){} })();
 const MFX_SNOW = '<svg viewBox="0 0 24 24"><g stroke="#0c2a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="mfxA" d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><g stroke="#dff4ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><circle cx="12" cy="12" r="2.3" fill="#7fd0ff" stroke="#0c2a52" stroke-width="1.2"/></svg>';
 /* Texte (Nutzer 20.12.): Layaway beliebig viele, Cleansing Fire ersetzt die Lagerfeuer-Aktion */
 try { META_TXT.JFC.desc = META_TREE.JFC.desc = 'In shops, freeze any number of cards or gems. They return in the next shop.';
