@@ -3,7 +3,7 @@
 Aufruf:
   python3 tools/render_card.py smite axe_cleave            -> /tmp/cards/<key>.png (4 Varianten nebeneinander)
   python3 tools/render_card.py smite --out /tmp/x.png      -> eine Datei mit allen genannten Karten
-  python3 tools/render_card.py smite --gem damage:3        -> mit eingesetztem Edelstein (Typ:Stufe)
+  python3 tools/render_card.py smite --gem damage:3        -> mit eingesetztem Edelstein (Typ:Stufe); --gem mehrfach angeben = mehrere Steine
 Varianten je Karte: normal, Upgrade, Foil, Foil+Upgrade. Nutzt eine private Kopie der gebauten HTML.
 """
 import asyncio, sys, os, shutil, argparse
@@ -12,7 +12,7 @@ from playwright.async_api import async_playwright
 ap = argparse.ArgumentParser()
 ap.add_argument('keys', nargs='+')
 ap.add_argument('--out', default=None)
-ap.add_argument('--gem', default=None, help='Edelstein-Typ:Stufe, z. B. damage:3')
+ap.add_argument('--gem', action='append', default=None, help='Edelstein-Typ:Stufe, z. B. damage:3')
 ap.add_argument('--html', default='/home/claude/src/game.html')
 a = ap.parse_args()
 
@@ -27,7 +27,7 @@ async ([keys, gem]) => {
     const row = document.createElement('div'); row.style.cssText = 'display:flex;gap:14px;align-items:flex-start';
     for(const [up, foil, lbl] of [[false,false,'Normal'],[true,false,'Upgrade'],[false,true,'Foil'],[true,true,'Foil+Upgrade']]){
       const c = newCard(k); c.upgraded = up; if(foil) c.foil = true;
-      if(gem){ const [t, s] = gem.split(':'); try { c.gems = [{type:t, tier:+s || 1}]; } catch(e){} }
+      if(gem){ c.gems = gem.map((x, i) => { const [t, s] = x.split(':'); return {type:t, tier:+s || 1, id:900 + i}; }); }
       const col = document.createElement('div'); col.style.cssText = 'display:flex;flex-direction:column;align-items:center;gap:6px;color:#ddd;font:12px Inter,sans-serif';
       let el; try { el = makeCard(c); } catch(e){ el = document.createElement('div'); el.textContent = 'Fehler: ' + e.message; }
       el.style.position = 'relative'; el.style.transform = 'none';

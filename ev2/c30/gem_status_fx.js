@@ -2,8 +2,9 @@
    Reihenfolge (Koordination 11.12.): Flat-Gems (Value usw., value.js frueh) -> diese Status-%-Gems -> Blood Pact / Opener / Gamble (laden danach, wirken auf das Ergebnis).
    Hilfen gm3* (gem_bp.js) werden erst beim Aufruf gebraucht, nicht beim Laden. Typen, canSocket, Deckeffekte: gem_status.js. */
 const GM4_TIERS = {bolstergem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, malicegem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, resonancegem:{2:15, 3:25, 4:40, 5:60, 6:90}};
-const gm4Pc = g => { const b = (GM4_TIERS[g.type] || {})[g.tier] || 0; return g.fleeting ? Math.min(100, b * FLEET_MULT) : b; };
-const gm4Up = (v, pct) => v + Math.max(1, Math.ceil(v * pct / 100 - 1e-9));
+/* 20.12.: Kopien stapeln spuerbar. gm4Pc traegt je Stein eine Markierung 0.001 (Summen zaehlen so die Kopien mit); gm4Up gibt mindestens +1 je Kopie (sonst bleibt der zweite Stein bei kleinen Zahlen wirkungslos). */
+const gm4Pc = g => { const b = (GM4_TIERS[g.type] || {})[g.tier] || 0; return (g.fleeting ? Math.min(100, b * FLEET_MULT) : b) + 0.001; };
+const gm4Up = (v, pct) => { const ip = Math.floor(pct + 1e-6), n = Math.max(1, Math.round((pct - ip) * 1000)); return v + Math.max(n, Math.ceil(v * ip / 100 - 1e-9)); };
 const GM4_NAMES = {bolstergem:'Bolster', malicegem:'Malice', resonancegem:'Equilibrium'};
 
 /* Katalog: welche Felder von stats() sind Status-Stapel? (per Textprobe ueberprueft: Zahl im Kartentext aendert sich mit dem Feld) */
