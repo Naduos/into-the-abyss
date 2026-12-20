@@ -50,7 +50,7 @@ Gleiche Schemata, aber 7b war stark zensiert: die meisten 7b-Quoten sind daher n
 
 ## Auffälligkeiten
 1. Soulforger: 110 Block (88 an andere), aber nur 5 % Boss 1 und kürzeste Läufe (Ø Raum 10,8): Block schützt nicht, vermutlich Block-Verfall oder Gegner-Mehrfachangriffe. Unverändert zu 7b.
-2. Gladiator (19 %, Ø Raum 11,8) und Assassin (20 %) schwächste Nicht-Soulbinder; Gladiator blockt nur für sich (0 an andere). Drunk Master (54 %, 175 Schaden, 34 Debuffs) und Knockout (48 %, 172 Schaden, kaum Block) stärkster Tank-Block "Schaden statt Block": Hypothese, Tanks mit hohem Schaden funktionieren besser als Block-Tanks.
+2. Gladiator (19 %, Ø Raum 11,8) und Assassin (20 %) schwächste Nicht-Soulbinder; Gladiator blockt nur für sich (0 an andere). Drunk Master (54 %, 175 Schaden, 34 Debuffs) und Knockout (48 %, 172 Schaden, kaum Block) sind die stärksten Tanks trotz wenig Block: Hypothese, Tanks mit hohem Schaden funktionieren besser als Block-Tanks.
 3. Deathbringer (48 %, 166 Schaden, 68 Debuffs, 1 Sieg) und Druid (49 %) liegen vorn; Celestial (25 %), Elemental (24 %), Acolyte (23 %) hinten bei n 17 bis 36.
 4. Ø Raum 14,5; ca. 2/3 der Läufe enden an Boss 1, 12 % an Boss 2 (Raum 20). Der Bot kommt kaum über Raum 30.
 
