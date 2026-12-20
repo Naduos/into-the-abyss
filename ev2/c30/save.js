@@ -523,8 +523,8 @@ async function c3ResumeRoomStart(sv, setLog){
 function c3GemSweep(){
   try { const _o = 'tether' + 'gem'; for(const h of heroList()){ for(const g of h.gems || []) if(g.type === _o) g.type = 'anchorgem'; for(const c of h.deck || []) for(const g of c.gems || []) if(g.type === _o) g.type = 'anchorgem'; } } catch(e){}   // alter Tether-Stein (entfernt) wird zu Anchor gleicher Stufe
   try { for(const h of heroList()){ for(const c of h.deck || []){ if(!c.gems || !c.gems.length) continue;
-    for(const g of c.gems.slice()){ if(g.type !== 'damage') continue; let r = ''; try { r = canSocket(c, g); } catch(e){}
-      if(/^No Damage, Block or Heal/.test(r || '')){ c.gems = c.gems.filter(x => x !== g); h.gems.push(g); alog('gem returned to bag: Value on ' + (CARDS[c.key] && CARDS[c.key].name)); } } } } } catch(e){}
+    for(const g of c.gems.slice()){ if(!g || g.rune) continue; let r = ''; try { r = canSocket({...c, gems:c.gems.filter(x => x !== g)}, g); } catch(e){}   // 21.12.: alle Gem-Typen, Pruefung ohne den Stein selbst
+      if(/^(No Damage, Block or Heal|No Block on this card|No effect on this card|Gems have no effect|Curses cannot hold)/.test(r || '')){ c.gems = c.gems.filter(x => x !== g); (h.gems = h.gems || []).push(g); alog('gem returned to bag: ' + g.type + ' on ' + (CARDS[c.key] && CARDS[c.key].name)); } } } } } catch(e){}
 }
 async function c3ResumeSnap(sv){
   const K = c3SlotKey(), raw = localStorage.getItem(K);

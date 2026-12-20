@@ -81,6 +81,15 @@ async def audit_test(p):
     print('Value offen auf', r['open'], 'Karten')
     await b.close()
 
+async def sweep_test(p):
+    """Spielstand mit Value auf Stage Presence laden: Gem im Beutel, Karte ohne Gem (Schnappschuss-Apply)."""
+    b, pg, errs = await boot(p, ('singer', 'knight'), 21, extra={'singer': 'popidol'}); await pg.evaluate(HELP)
+    r = await pg.evaluate("""() => { const h = S.heroes.singer; const c = h.deck.find(x => x.key === 'sgstagepres') || (h.deck.push({...newCard('sgstagepres')}), h.deck[h.deck.length - 1]);
+      c.gems = [{type:'damage', tier:2, id:901}]; const bag0 = (h.gems || []).length; const sn = c3SnapTake(); c3SnapApply(sn);
+      const h2 = S.heroes.singer, c2 = h2.deck.find(x => x.key === 'sgstagepres'); return {gemsOnCard:(c2.gems || []).length, bag:(h2.gems || []).filter(g => g.id === 901 && g.type === 'damage' && g.tier === 2).length, bag0, name:cardName ? cardName(c2) : ''}; }""")
+    rec('Laden: Value auf Stage Presence zurueck in den Beutel (Typ/Stufe erhalten)', r['gemsOnCard'] == 0 and r['bag'] == 1, r)
+    await b.close()
+
 async def main():
     async with async_playwright() as p:
         for hid, spec, key, setup, meas in [x for x in CASES if not os.environ.get('ONLY') or x[2] in os.environ['ONLY'].split(',')]:
@@ -99,6 +108,6 @@ async def main():
                 rec(f'{key}: Fehler', False, e)
             await b.close()
     async with async_playwright() as p2:
-        await head_test(p2); await lock_test(p2); await audit_test(p2)
+        await head_test(p2); await lock_test(p2); await audit_test(p2); await sweep_test(p2)
     bad = [n for n, ok, d in R if not ok]; print('FAILED' if bad else 'ALL OK', len(bad)); raise SystemExit(1 if bad else 0)
 asyncio.run(main())

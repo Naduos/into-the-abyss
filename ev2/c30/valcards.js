@@ -37,3 +37,5 @@ try { if(!GMV_VAL_PCT.includes('sgReverb')) GMV_VAL_PCT.push('sgReverb'); } catc
     if(!r && g && g.type === 'damage' && !g.rune && c && VC_CAP.has(c.key)) return 'No Damage, Block or Heal on this card';   // Value hob dort nur eine Obergrenze (max 12) bzw. Untergrenze (at least 6) an: Schwelle, kein Wert (Audit 21.12.)
     if(!r && g && g.type === 'protection' && !g.rune && c && VC_NOPROT.has(c.key)) return 'No Block on this card';
     return r; }; }
+/* Gesperrte Gems beim Laden/Resync zurueck in den Beutel (Nutzer 21.12.: ja): c3GemSweep (save.js) nach jedem Snapshot-Anwenden, auf beiden Seiten gleich */
+{ const _a = c3SnapApply; c3SnapApply = function(){ const r = _a.apply(this, arguments); try { if(r !== false) c3GemSweep(); } catch(e){} return r; }; }
