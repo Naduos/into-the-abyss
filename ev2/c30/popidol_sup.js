@@ -52,7 +52,7 @@ function sgSpotTAdd(u, n){
 function sgSpotTEnd(u){                                                  // Rest-Runden entfernen, Afterglow ausloesen; gibt die entfernten Runden zurueck
   const n = (u && u.status && u.status.sgSpotT) || 0; if(!n) return 0;
   delete u.status.sgSpotT;
-  for(const o of living()){ const k = o.status.sgAfterglow; if(!k) continue; gainBlock(u, 3 * k + 3, true); applyStatus(u, 'sgDrawNext', k); }
+  for(const o of living()){ const k = o.status.sgAfterglow; if(!k) continue; gainBlock(u, 3 * k + 3, true); if(!u.ally) applyStatus(u, 'sgDrawNext', k); }   // Golem zieht keine Karten
   if(!PREVIEW){ updateUnit(u); sgSpotSync(); }
   piShareSync();
   return n;
@@ -60,10 +60,10 @@ function sgSpotTEnd(u){                                                  // Rest
 function sgSpotTTick(){                                                  // Rundenbeginn: Restrunden -1, Ende, Residency haelt sie
   const resid = living().some(i => isIdol(i) && i.status.sgResid && sgS(i).cheer >= sgResidNeed(i));
   for(const u of living()) if(sgMainSpot(u) && u.status.sgSpotT){ delete u.status.sgSpotT; if(!PREVIEW) updateUnit(u); }   // alte Staende: nie beides
-  for(const u of living()){
+  for(const u of [...living(), ...(allyGolem() ? [allyGolem()] : [])]){   // auch der verbuendete Golem (nicht in S.party), sonst laeuft sein Timed Spotlight nie ab
     if(!((u.status.sgSpotT || 0) > 0) || resid) continue;
-    u.status.sgSpotT--;
-    if(u.status.sgSpotT <= 0) sgSpotTEnd(u); else if(!PREVIEW) updateUnit(u);
+    if(u.status.sgSpotT <= 1){ sgSpotTEnd(u); continue; }                 // letzte Runde: ueber sgSpotTEnd (entfernt den Status, Afterglow); vorher blieb sgSpotT:0 stehen, Afterglow kam nie
+    u.status.sgSpotT--; if(!PREVIEW) updateUnit(u);
   }
   if(S.piShare && S.piShare.round !== S.round){ S.piShare = null; for(const i of heroList()){ if(i.status && i.status.sgShare){ delete i.status.sgShare; if(!PREVIEW) updateUnit(i); } } }
 }
