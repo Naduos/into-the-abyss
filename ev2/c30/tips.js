@@ -79,34 +79,40 @@ const TIPS = [
 ];
 
 /* ---------- Subklassen-Intros (Ebene 3). Texte gegen die Passive im Build vom 19.12. geprueft ---------- */
-const SOLO_HINT = ' Works best with allies.';
+/* Marker: [[Wert]] gold, {{gut}} gruen, ~~Nachteil~~ rot. Aufbau je Intro: lead (1 Satz), pts (2-4 Punkte), tip (optional) */
+const SOLO_HINT = 'Works best with allies.';
 const INTRO = {
-  templar:    () => 'Every non-Attack card the Thornwarden plays gives 1 Block and 2 Thorns until the next turn. Play a few Skills and every enemy that hits the Thornwarden pays for it.',
-  barbarian:  () => "The lower the Barbarian's HP, the harder the Attacks hit: +2 damage below 75% HP, +4 more below 50%, and every Attack Crits below 25% HP. The bonuses stack. Cards like Reckless Swing cost HP on purpose, Blood Feast heals it back.",
-  gladiator:  () => 'At the end of each round, half of the unused Block turns into bonus damage for the first Attack of the next turn. Keep 12 Block and that first hit deals +6.',
-  elemental:  () => 'Every card has an element: Fire, Ice or Lightning. Play all 3 elements in one turn and the next elemental card this turn is played twice. Once per turn.',
-  druid:      () => 'Each fight starts with a random Spirit. At the start of every round, and whenever you change Spirit, you get its free Spirit Card. The Wolf, for example, adds +5 damage against Weak enemies.',
-  celestial:  () => 'Trigger 3 healing effects in one turn to enter Wrath for the rest of the turn. In Wrath your heals hurt enemies instead, and your damage is +50%.',
-  thief:      () => 'The Thief deals +1 damage per hit for every 50 Gold owned, up to +10 at 500 Gold. Every coin you spend makes the Thief a little weaker.',
-  assassin:   () => 'Whenever the Nightblade defeats an enemy, the Nightblade becomes Invisible: single-target enemy attacks deal no damage until the next turn, and the next Attack hits 50% harder. Chain your kills.',
-  deathbringer: () => 'When a poisoned enemy dies, its Poison spreads to the nearest enemy. Stack Poison high on one target and let it jump. Poison on the Plaguedoctor deals only 50% damage.',
-  deadeye:    () => "Each Mark makes the enemy take +1% damage from every hit. Against enemies with 20 or more Marks, the Deadeye's Crit cards Crit. All Archers gain Momentum whenever they play a different card type than the previous card.",
-  stormweaver: () => "Every 3rd card the Stormweaver plays in a turn adds a Spark Arrow to the hand. Spark Arrows don't count. Mix card types for Momentum, then fire the arrows.",
-  rift:       () => 'Every card has a Rune slot. Rune Forge starts each fight in the hand: choose 1 of 3 Runes to change what a card does. Mix card types for Momentum.',
-  knockout:   () => 'Every hit the Knockout Champion takes gives 1 Fury, even a Poison, Burn or Bleed tick. At 10 Fury at the start or end of the turn, Counter Punch fires on its own: 10 damage plus 10% of max HP against the enemy with the most HP, and it heals. At 15 Fury it hits 60% harder, at 20 Fury 120% harder.',
-  drunkmaster: () => 'All attacks hit random enemies, so they shine when few foes are left. Some cards let you choose Offensive or Defensive when you play them.',
-  nightfighter: () => 'Every hit puts Deserves a Beating on the target. When an ally attacks that target, the stack pays out: bonus damage, Block for all heroes, and Payback for the Street Fighter, which adds damage to every hit next turn. His finishers spend all Payback.' + ((S.party || []).length < 2 ? SOLO_HINT : ''),
-  acolyte:    () => 'Corruption lasts the whole run and gives +1 damage per hit for every 20. It also drains Sanity each turn, and at 0 Sanity the Acolyte loses the turn and all Energy. Keep both in balance.',
-  dreamweaver: () => 'Attacks that hit an enemy with Dream add +1 Dream. At 4 Dream the enemy deals 25% less damage, at 7 it takes 25% more, and at 10 a Nightmare removes 20% of its max HP (10% for bosses), ignoring Block.',
-  tidecaller: () => 'The Tidecaller starts every fight with 3 Depth, and gains 1 each turn and whenever an enemy dies. Spend it on Servants that fight on their own: a Spawn costs 2, The Sleeping One 10.',
-  melody:     () => 'Her cards cost Cheer instead of Energy. Cheer comes when allies play cards, and unused Cheer is lost each round. Pick a Melody every round on the bar above her HP.' + ((S.party || []).length < 4 ? ' With fewer than 3 allies she gets +3 Cheer per missing ally each round.' : '') + ((S.party || []).length < 2 ? SOLO_HINT : ''),
-  chainweaver: () => "At the start of each round, 2 pairs of cards in the team's hands are Soulbound. Whenever a Soulbind completes, the Chainweaver gains 1 Soul Essence. Soul Mend is a free action next to the hand that heals any hero for 2 HP.",
-  runebinder: () => "At the start of each round, 2 Attacks in the team's hands get Edge. Imprint is a temporary enhancement on a card: it uses 1 charge each time the card is played and ends with the fight.",
-  soulforger: () => 'At the start of each round, the hero with the highest Incoming Damage compared to max HP gets 5 Block, and 3 more if that hero is In Danger. Prepare: the effect happens at the start of the next round.',
-  dissrapper: () => 'Buffing a hero gives +1 Cheer, debuffing an enemy +1 Boo. 10 Cheer starts an Ovation, 10 Boo a Shutdown, and 5 of each a Tumult.',
-  popidol:    () => 'Every card she plays gives +1 Cheer, up to 3 per turn. Every 4 Cheer, her attacks deal +1 damage per hit, and so do the attacks of every hero in the Spotlight. Unblocked hits cost her 4 Cheer, so protect her.'
+  templar:    () => ({lead:'Every non-Attack card turns the Thornwarden into a wall of spikes.', pts:['Each non-Attack card played gives [[1 Block]] and [[2 Thorns]] until the next turn.', 'Every enemy that hits the Thornwarden pays for it.'], tip:'Play a few Skills before the enemies act.'}),
+  barbarian:  () => ({lead:"The lower the Barbarian's HP, the harder the Attacks hit.", pts:['Below [[75% HP]]: {{+2 damage}}.', 'Below [[50% HP]]: {{+4 damage}} more. The bonuses stack.', 'Below [[25% HP]]: every Attack Crits.'], tip:'Cards like Reckless Swing cost HP on purpose, Blood Feast heals it back.'}),
+  gladiator:  () => ({lead:'Unused Block turns into bonus damage.', pts:['At the end of each round, [[half]] of the unused Block becomes bonus damage.', 'It boosts the first Attack of the next turn.'], tip:'Keep 12 Block and that first hit deals {{+6}}.'}),
+  elemental:  () => ({lead:'Every card has an element: Fire, Ice or Lightning.', pts:['Play all [[3 elements]] in one turn.', 'The next elemental card this turn is {{played twice}}.', 'Once per turn.']}),
+  druid:      () => ({lead:'Each fight starts with a random Spirit.', pts:['At the start of every round, and whenever you change Spirit, you get its free Spirit Card.', 'The Wolf, for example, adds {{+5 damage}} against Weak enemies.']}),
+  celestial:  () => ({lead:'Healing builds up to Wrath.', pts:['Trigger [[3 healing effects]] in one turn to enter Wrath for the rest of the turn.', 'In Wrath your heals hurt enemies instead.', 'Your damage is {{+50%}} in Wrath.']}),
+  thief:      () => ({lead:'Gold is the Thief\'s weapon.', pts:['{{+1 damage}} per hit for every [[50 Gold]] owned, up to {{+10}} at [[500 Gold]].', '~~Every coin you spend makes the Thief a little weaker.~~']}),
+  assassin:   () => ({lead:'Every kill makes the Nightblade vanish.', pts:['When the Nightblade defeats an enemy, the Nightblade becomes Invisible until the next turn.', 'Single-target enemy attacks deal [[no damage]] while Invisible.', 'The next Attack hits {{50% harder}}.'], tip:'Chain your kills.'}),
+  deathbringer: () => ({lead:"A dying enemy's Poison jumps on.", pts:['When a poisoned enemy dies, its Poison spreads to the [[nearest enemy]].', 'Stack Poison high on one target and let it jump.', '~~Poison on the Plaguedoctor deals only 50% damage.~~']}),
+  deadeye:    () => ({lead:'Marks make every hit count more.', pts:['Each Mark: the enemy takes {{+1% damage}} from every hit.', 'Against enemies with [[20 or more Marks]], the Deadeye\'s Crit cards Crit.', 'All Archers gain Momentum whenever they play a different card type than the previous card.']}),
+  stormweaver: () => ({lead:'Every third card charges a Spark Arrow.', pts:['Every [[3rd card]] the Stormweaver plays in a turn adds a Spark Arrow to the hand.', "Spark Arrows don't count."], tip:'Mix card types for Momentum, then fire the arrows.'}),
+  rift:       () => ({lead:'Runes change what a card does.', pts:['Every card has a Rune slot.', 'Rune Forge starts each fight in the hand: choose [[1 of 3]] Runes.'], tip:'Mix card types for Momentum.'}),
+  knockout:   () => ({lead:'Every hit the Knockout Champion takes builds Fury.', pts:['Each hit gives [[1 Fury]], even a Poison, Burn or Bleed tick.', 'At [[10 Fury]] at the start or end of the turn, Counter Punch fires on its own: {{10 damage}} plus {{10% of max HP}} against the enemy with the most HP, and it heals.', 'At [[15 Fury]] it hits {{60% harder}}, at [[20 Fury]] {{120% harder}}.']}),
+  drunkmaster: () => ({lead:'All attacks hit random enemies.', pts:['They shine when few foes are left.', 'Some cards let you choose [[Offensive or Defensive]] when you play them.']}),
+  nightfighter: () => ({lead:'Every hit marks the target for a payout.', pts:['Every hit puts Deserves a Beating on the target.', 'When an ally attacks that target, the stack pays out: bonus damage, {{Block for all heroes}}, and Payback for the Street Fighter.', 'Payback adds damage to every hit next turn. His finishers spend [[all Payback]].'].concat((S.party || []).length < 2 ? [SOLO_HINT] : [])}),
+  acolyte:    () => ({lead:'Corruption grows all run, and Sanity pays for it.', pts:['Corruption lasts the whole run: {{+1 damage}} per hit for every [[20]].', 'It also drains Sanity each turn.', 'At [[0 Sanity]] the Acolyte ~~loses the turn and all Energy~~.'], tip:'Keep both in balance.'}),
+  dreamweaver: () => ({lead:'Attacks feed Dream on enemies.', pts:['Attacks that hit an enemy with Dream add [[+1 Dream]].', 'At [[4 Dream]] the enemy deals {{25% less}} damage.', 'At [[7 Dream]] it takes {{25% more}}.', 'At [[10 Dream]] a Nightmare removes {{20% of its max HP}} ([[10%]] for bosses), ignoring Block.']}),
+  tidecaller: () => ({lead:'Depth buys Servants that fight on their own.', pts:['Starts every fight with [[3 Depth]], and gains [[1]] each turn and whenever an enemy dies.', 'A Spawn costs [[2]], The Sleeping One [[10]].']}),
+  melody:     () => ({lead:'Her cards cost Cheer instead of Energy.', pts:['Cheer comes when allies play cards.', '~~Unused Cheer is lost each round.~~', 'Pick a Melody every round on the bar above her HP.'].concat((S.party || []).length < 4 ? ['With fewer than 3 allies she gets {{+3 Cheer}} per missing ally each round.'] : []).concat((S.party || []).length < 2 ? [SOLO_HINT] : [])}),
+  chainweaver: () => ({lead:'Soulbound card pairs power the Chainweaver.', pts:["At the start of each round, [[2 pairs]] of cards in the team's hands are Soulbound.", 'Whenever a Soulbind completes, the Chainweaver gains [[1 Soul Essence]].', 'Soul Mend is a free action next to the hand that heals any hero for {{2 HP}}.']}),
+  runebinder: () => ({lead:'Edge and Imprint upgrade cards on the fly.', pts:["At the start of each round, [[2 Attacks]] in the team's hands get Edge.", 'Imprint is a temporary enhancement on a card: it uses [[1 charge]] each time the card is played and ends with the fight.']}),
+  soulforger: () => ({lead:'The most threatened hero gets Block automatically.', pts:['At the start of each round, the hero with the highest Incoming Damage compared to max HP gets {{5 Block}}.', '{{3 more}} if that hero is In Danger.'], tip:'Prepare: the effect happens at the start of the next round.'}),
+  dissrapper: () => ({lead:'Buffs earn Cheer, debuffs earn Boo.', pts:['Buffing a hero gives [[+1 Cheer]], debuffing an enemy [[+1 Boo]].', '[[10 Cheer]] starts an Ovation, [[10 Boo]] a Shutdown.', '[[5 of each]] start a Tumult.']}),
+  popidol:    () => ({lead:'Every card she plays builds Cheer.', pts:['Each card gives [[+1 Cheer]], up to [[3 per turn]].', 'Every [[4 Cheer]], her attacks deal {{+1 damage}} per hit, and so do the attacks of every hero in the Spotlight.', '~~Unblocked hits cost her 4 Cheer.~~'], tip:'Protect her.'})
 };
 window.TIPS_INTRO_IDS = Object.keys(INTRO);
+/* zentrale Darstellung: Kernzeile, Punkte mit Marker, Tipp */
+function introHtml(o){
+  const m = s => s.replace(/\[\[(.+?)\]\]/g, '<b class="tiv">$1</b>').replace(/\{\{(.+?)\}\}/g, '<b class="tig">$1</b>').replace(/~~(.+?)~~/g, '<b class="tib">$1</b>');
+  return `<div class="tiLead">${m(o.lead)}</div><ul class="tiPts">${o.pts.map(p => `<li>${m(p)}</li>`).join('')}</ul>${o.tip ? `<div class="tiTip">Tip: ${m(o.tip)}</div>` : ''}`;
+}
 
 /* ---------- Darstellung ---------- */
 const CSS = `
@@ -119,6 +125,14 @@ const CSS = `
 #tipLayer .tipBub .tipPlate{position:absolute;left:-8px;top:-15px;transform:rotate(-3deg);display:flex;align-items:center;gap:6px;font:400 14px 'KLilita','Lilita One','Arial Black',sans-serif;letter-spacing:.3px;color:#fff3d8;background:repeating-linear-gradient(178deg,rgba(0,0,0,0) 0 5px,rgba(60,30,10,.18) 5px 6px),linear-gradient(180deg,#b07a42 0%,#8a5628 100%);border:2.5px solid #1c1008;border-radius:5px;padding:0 9px 1px;box-shadow:0 3px 0 #1c1008;text-shadow:-1px -1px 0 #1c1008,1px -1px 0 #1c1008,-1px 1px 0 #1c1008,1px 1px 0 #1c1008;white-space:nowrap}
 #tipLayer .tipBub .tipPlate svg{width:20px;height:20px;flex:none;margin:1px 0 0}
 #tipLayer .tipBub .tipTxt .kwy{color:#ffd860}
+#tipLayer .tipBub .tipTxt .tiLead{font-weight:700;font-size:15.5px;line-height:1.35;margin:0 0 7px;color:#fff}
+#tipLayer .tipBub .tipTxt .tiPts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;font-size:14px;line-height:1.38}
+#tipLayer .tipBub .tipTxt .tiPts li{position:relative;padding-left:16px;text-align:left}
+#tipLayer .tipBub .tipTxt .tiPts li::before{content:'';position:absolute;left:3px;top:.5em;width:6px;height:6px;background:#ffd860;border:1.5px solid #0d0a1c;transform:rotate(45deg);box-sizing:content-box}
+#tipLayer .tipBub .tipTxt .tiTip{margin-top:8px;padding-top:6px;border-top:1px solid rgba(255,255,255,.14);font-size:13px;font-style:italic;color:#b9b0d8}
+#tipLayer .tipBub .tipTxt .tiv{color:#ffc94a;font-weight:800}
+#tipLayer .tipBub .tipTxt .tig{color:#7fe08a;font-weight:800}
+#tipLayer .tipBub .tipTxt .tib{color:#ff7a6a;font-weight:700}
 #tipLayer .tipBub .tipBtns{display:flex;justify-content:flex-end;margin-top:10px}
 #tipLayer .tipBub .tipBtns button{pointer-events:auto;width:auto!important;min-width:110px;flex:none}
 #tipLayer .tipBub i.tipTail{position:absolute;width:14px;height:14px;background:#2a2350;border:3px solid #0d0a1c;transform:rotate(45deg)}
@@ -217,7 +231,7 @@ function pump(){
         const sp = Object.values(SPECS).flat().find(s => s.id === h.spec);
         if(sp){
           let ico = ''; try { ico = svgUid(passiveIconOf(sp)); } catch(e){}
-          show({id:h.spec, kind:'intro', form:'A', hero:h, plate:sp.passiveName, plateSvg:ico, text:INTRO[h.spec](), anchor:() => h.el});
+          show({id:h.spec, kind:'intro', form:'A', hero:h, plate:sp.passiveName, plateSvg:ico, text:introHtml(INTRO[h.spec]()), anchor:() => h.el});
           return;
         }
       }
