@@ -3,7 +3,7 @@
 # GIFT_BY_SPEC/GIFT_BY_CLASS bleiben als leere Objekte, giftFor() faellt damit immer auf 'soulspark' zurueck (altes craft:{kind:'gift'} bleibt lauffaehig).
 # Die neuen Soulforger-Gifts (sf_gift_*, SF_GIFTS) sind unberuehrt.
 import re as _re
-_GK = ('steel venom hunt fury void dreams tide rage glory greed shadow gale rift spirits night thread soul elements wild radiance song hype fame').split()
+_GK = ('steel venom hunt fury void dreams tide rage glory greed shadow gale rift spirits night thread soul elements wild radiance song hype fame etch').split()
 _GA = '|'.join('gift' + _k for _k in _GK)
 _pat = _re.compile(r"^\s*(%s):\s*(\{name:|''|`<(?!svg width=\"58\")|\{\s*$)" % _GA)
 _L = s.split('\n'); _out = []; _n = 0; _i = 0

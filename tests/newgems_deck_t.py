@@ -22,7 +22,7 @@ A=r"""async () => { const h=S.heroes[Object.keys(S.heroes)[0]]; const o={};
  o.stateStr=stateStr().slice(-60);
  return o; }"""
 B=r"""() => { const o={}; const h=S.heroes[Object.keys(S.heroes)[0]];
- const c={...newCard('giftvenom'),gems:[{id:1,type:'malicegem',tier:5},{id:2,type:'bloodpactgem',tier:4},{id:3,type:'openergem',tier:4},{id:4,type:'gamblegem',tier:4},{id:5,type:'resonancegem',tier:5}]};
+ const c={...newCard('stab'),gems:[{id:1,type:'malicegem',tier:5},{id:2,type:'bloodpactgem',tier:4},{id:3,type:'openergem',tier:4},{id:4,type:'gamblegem',tier:4},{id:5,type:'resonancegem',tier:5}]};
  o.c=stats(c).poison; o.c0=stats({...c,gems:[]}).poison; o.cm=stats({...c,gems:[c.gems[0]]}).poison; o.cb=stats({...c,gems:[c.gems[1]]}).poison;
  o.txt=cardDesc(c).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,200);
  // rollGem Verteilung

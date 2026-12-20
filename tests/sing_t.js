@@ -147,11 +147,8 @@
   await T('sgonemore', async () => { reset('popidol'); const e = E()[0]; await play('sghighnote', {t:e}); await play('sgpose'); dispatch({t:'sgencno', h:h.id}); const h0 = hpE(), b0 = h.block; await play('sgonemore'); ck(h0 - hpE() >= 6 && h.block >= b0 + 5, `onemore ${h0 - hpE()} ${h.block - b0}`); });
   await T('sglegends', async () => { reset('popidol'); await play('sglegends', {up:1}); hit(E()[0], h, 500); checkHeroDeaths(); ck(!h.dead && h.hp === 1 && P().cheer === 20 && h.block === 15 && S.sgSpot.includes(h.id), `legends hp ${h.hp} cheer ${P().cheer} blk ${h.block}`); });
   /* ================= Geschenke ================= */
-  await T('giftsong', async () => { reset('melody'); const a = ally(); h.energy = 5; await play('giftsong', {t:a}); ck(a.hp === 65, 'giftsong ' + a.hp); });
-  await T('gifthype', async () => { reset('dissrapper'); await play('gifthype'); ck(R().cheer === 1 && R().boo === 1, 'gifthype ' + R().cheer + '/' + R().boo); });
-  await T('giftfame', async () => { reset('popidol'); await play('giftfame', {t:E()[0]}); ck(P().cheer === 4, 'giftfame ' + P().cheer); });
   /* Kartentexte */
-  for(const k of Object.keys(CARDS).filter(k => CARDS[k].char === 'singer' || ['giftsong', 'gifthype', 'giftfame'].includes(k))) for(const up of [false, true]){ n++;
+  for(const k of Object.keys(CARDS).filter(k => CARDS[k].char === 'singer')) for(const up of [false, true]){ n++;
     try { const el = makeCard({id:'x' + k + up, key:k, gems:[], upgraded:up}); const t = el.innerText; if(/undefined|NaN|\[object|null/.test(t)) errs.push(k + ' text: ' + t.replace(/\s+/g, ' ').slice(0, 200)); if(!SVG['card_' + k]) errs.push(k + ' no art'); } catch(ex){ errs.push(k + ' makeCard ' + ex.message); } }
   heroList().forEach(x => { x.dead = false; x.hp = x.maxHp; });
   return {n, errs};

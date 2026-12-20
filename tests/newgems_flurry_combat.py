@@ -1,7 +1,7 @@
 import asyncio, sys, os, json
 sys.path.insert(0,'/home/claude/dev/tests'); import r40
 from playwright.async_api import async_playwright
-CASES=[('stab','assassin','thief','single'),('tentaclelash','eldritch','acolyte','front'),('quickexec','assassin','thief','back'),('piercingtentacle','eldritch','acolyte','pierce'),('eldritchroar','eldritch','acolyte','aoe'),('arcaneexplosion','mage','elemental','splash'),('elbowflurry','brawler','knockout','random multi'),('giftnight','assassin','thief','multi'),('sparkarrow','ranger','deadeye','random single')]
+CASES=[('stab','assassin','thief','single'),('tentaclelash','eldritch','acolyte','front'),('quickexec','assassin','thief','back'),('piercingtentacle','eldritch','acolyte','pierce'),('eldritchroar','eldritch','acolyte','aoe'),('arcaneexplosion','mage','elemental','splash'),('elbowflurry','brawler','knockout','random multi'),('sparkarrow','ranger','deadeye','random single')]
 CASE=r"""async ([key, gems]) => { const h=S.heroes[Object.keys(S.heroes)[0]]; const es=alive(); for(const e of es){ e.hp=e.maxHp=99999; e.block=0; e.status={}; } h.hp=h.maxHp; h.energy=10; h.status={};
  const c={...newCard(key),gems:gems.map((g,i)=>({id:900+i,...g}))}; h.hand.push(c); const s=stats(c); const hp0=es.map(e=>e.hp);
  const txt=cardDesc(c).replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').slice(0,140); const tgt=es[es.length>1?1:0];

@@ -21,7 +21,6 @@ base(); dm.dmCombo=[{left:3, dmg:4, opt:'', fx:{}}]; { for(let i=0;i<3;i++) h.ha
 base(); dm.dmCombo=[{left:2, dmg:4, opt:'', fx:{}}]; { const c=newCard('ar_crouch'); h.hand.push(c); await play(h,c); ck('Hiccup Combo laeuft bei normaler Stormweaver-Karte', dm.dmCombo[0].left===1, dm.dmCombo); }
 // Eye of the Hurricane mit Team
 base(); h.status.swEye=2; { await endAll(); ck('Eye: Wolke nach Gegnerphase (Team, info)', true, {cloud:h.status.swCloud}); }
-// Soul gift: giftgale for others? skip
 // Stormwall / Static Ward team block
 base(); { const c={...newCard('sw_stormwall'),gems:[]}; h.hand.push(c); await play(h,c); ck('Stormwall: alle Helden 5 Block, Wolke 2', S.party.every(id=>S.heroes[id].block===5) && h.status.swCloud===2, S.party.map(id=>S.heroes[id].block)); }
 base(); { h.swT.sparks=4; const c={...newCard('sw_staticward'),gems:[]}; h.hand.push(c); await play(h,c); ck('Static Ward 4 Sparks: alle 12 Block', S.party.every(id=>S.heroes[id].block===12), S.party.map(id=>S.heroes[id].block)); }

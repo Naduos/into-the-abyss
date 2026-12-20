@@ -22,7 +22,7 @@ JS = r"""async (cases) => {
     H.deck.pop();
   }
   return out; }"""
-CARDS0 = [('cheapshot',[]),('dirtytrick',[]),('manaflow',[]),('ironjaw',[]),('giftfury',[]),('giftsteel',[]),('chokehold',[]),('gifthunt',[]),('giftvenom',[]),('giftelements',[]),('icebath',[]),('evade',[]),('curfew',[]),('smokebomb',[]),('smite',[]),('venomfang',[]),('battlerhythm',[]),('retribution',[]),('handdivine',[])]
+CARDS0 = [('cheapshot',[]),('dirtytrick',[]),('manaflow',[]),('ironjaw',[]),('chokehold',[]),('icebath',[]),('evade',[]),('curfew',[]),('smokebomb',[]),('smite',[]),('venomfang',[]),('battlerhythm',[]),('retribution',[]),('handdivine',[])]
 CARDS = [('throatslit',[]),('embershot',[]),('frostneedle',[]),('taintneedle',[]),('wildcharge',['_low']),('bloodfeast',['_low']),('warpath',['_low']),('bloodforblood',['_low']),('de_signal',[]),('de_sentry',[]),('healingrain',[]),('raveninsight',[])]
 GEMS = [(None,0),('openergem',3),('openergem',6),('bloodpactgem',2),('bloodpactgem',5),('gamblegem',4),('damage',3),('protection',3)]
 async def main():

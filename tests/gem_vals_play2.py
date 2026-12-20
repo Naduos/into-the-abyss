@@ -16,7 +16,7 @@ JS = r"""async (cases) => {
     out.push({k, v:vname, gt:gt || '-', L, err, energy:H.energy, hand:H.hand.length, hp:H.hp, hs, es:Object.fromEntries(Object.entries(S.enemies[0].status).filter(([a, b]) => typeof b === 'number' && b)), res:{sanity:H.sanity, depth:H.depth, gold:H.gold}});
     H.deck.pop(); }
   return out; }"""
-K = ['sgwarmup','sw_gatheringclouds','th2_rabbitsfoot','contamblood','venomprep','bloodletting','callfrombelow','clarity','ko_showboat','ko_crowd','gifthunt','ko_focus','handwraps','ko_gloves','dropguard']
+K = ['sgwarmup','sw_gatheringclouds','th2_rabbitsfoot','contamblood','venomprep','bloodletting','callfrombelow','clarity','ko_showboat','ko_crowd','ko_focus','handwraps','ko_gloves','dropguard']
 GEMS = [(None,0),('openergem',6),('bloodpactgem',5)]
 async def main():
     async with async_playwright() as p:

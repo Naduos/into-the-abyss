@@ -4,7 +4,7 @@
    Zustand: S.rbImp[kartenId] = {amp, mod}, je Imprint {t, v, ch, cap, by, auto, g}. Liegt an der Instanz-ID, nie am Kartentyp: Kopien (neue ID) erben nichts.
    S.rb = {seq, play:{id:Snapshot}, pres, conv, liv, pasRound}. Held: h.rbPrime = {t, v, ch, by}. Karte (Deck): c.permDmg (Eternal Inscription, einziger dauerhafter Wert).
    Verbrauch: genau einmal in playCardInner (Beginn, nach dem Bezahlen), der Karte bleibt fuer das Ausspielen ein Snapshot (S.rb.play). Echo = repeats +1.
-   Alter Imprint-Code (IMPRINTS, addImprint, lastingEtch, Gems wardgem/permgem, alte Karten etchecho/giftetch) ist ausgehaengt (siehe unten). */
+   Alter Imprint-Code (IMPRINTS, addImprint, lastingEtch, Gems wardgem/permgem, alte Karten etchecho) ist ausgehaengt (siehe unten). */
 const RBI = {
   edge:     {name:'Edge',      slot:'amp', v:3, ch:3, col:'#ff6a4a', max:9},
   fortify:  {name:'Fortify',   slot:'amp', v:3, ch:3, col:'#5aa0ff', max:9},
@@ -29,7 +29,7 @@ function rbFind(id){ for(const h of heroList()) for(const p of [h.hand, h.draw, 
 /* ---------- alter Code: ausgehaengt ---------- */
 try { for(const k of Object.keys(IMPRINTS)) delete IMPRINTS[k]; } catch(e){}
 addImprint = function(){}; imprintOk = () => false; teamImprints = () => 0; resolveImprintType = t => t;
-for(const k of ['etchecho', 'giftetch', 'etchedge', 'etchward', 'etchmend', 'etchhaste']) { try { delete CARDS[k]; } catch(e){} }
+for(const k of ['etchecho', 'etchedge', 'etchward', 'etchmend', 'etchhaste']) { try { delete CARDS[k]; } catch(e){} }
 try { for(const k of ['wardgem', 'permgem']){ delete GEM_TYPES[k]; for(const sp in SPEC_GEMS) SPEC_GEMS[sp] = SPEC_GEMS[sp].filter(x => x !== k); } } catch(e){}
 
 /* ---------- Eignung ---------- */
