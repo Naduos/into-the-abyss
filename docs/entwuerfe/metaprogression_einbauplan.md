@@ -12,9 +12,10 @@ Stand 20.12., erarbeitet im Fork-Chat mit dem Nutzer. Weiterplanung im Hauptchat
 - **Größe:** Im Baum stecken 109 Punkte. Man kann also nie alles nehmen.
 - **XP pro Run** = Score / Teiler (`lbscore.js`). Hard, Nightmare und Modifikatoren geben damit automatisch mehr.
   - Niederlage: XP halbiert.
-  - Neuer Knopf **„Retire run“** nach jedem besiegten Biom-Boss: Der Run endet freiwillig mit voller XP.
+  - Kein neuer Knopf (Nutzer 20.12.): Die bestehende Wahl nach dem Biom-Boss („End the Run“ statt tiefer gehen, Aktion 'deeper') beendet den Run freiwillig mit voller XP.
 - **Achievements geben XP:** leicht 1×, mittel 2×, schwer 3× eine Grundmenge, „nicht abartig viel“. Die XP stehen bei der Belohnung im Achievement-Fenster.
-- **Level-Kurve:** steigend, Level 25 nach etwa 40–60 Runs. Teiler und Kurve bestimmt die Sim bzw. der Nutzer.
+- **Level-Kurve:** steigend, Level 25 nach etwa 40–60 Runs (Nutzer 20.12.: passt). Dabei einrechnen, dass Hard/Nightmare/Modifikatoren mehr XP geben und Achievements zusätzlich XP bringen: auch ein Spieler, der viel Hard spielt und Achievements sammelt, soll nicht viel schneller als ~40 Runs ans Ziel kommen. Teiler und Kurve per Sim festlegen.
+- **Rückwirkend (Nutzer 20.12.: ja):** Bestehende Spielstände bekommen beim ersten Start die XP für bereits erreichte Achievements (und, falls Daten vorhanden, für frühere Runs aus der Rangliste/Statistik).
 - **Später, gemerkt:** Kosmetik als Belohnung bei bestimmten Leveln (Kartenrücken, Avatar-Rahmen).
 
 ## 2. Designregeln des Baums (vom Nutzer festgelegt)
@@ -176,10 +177,10 @@ Verbindungen stehen in `treedata.json` (`edges`). Startknoten ist `start`.
 - **Lagerfeuer:** Vigor (+10 % Rast-Heilung), Campfire Tales (andere Helden heilen 10 %), Second Wind (Upgrade heilt 8 HP).
 - **Kartenbelohnung:** Reroll-Knopf (Zähler je Run), Keen Eye (+3 % Rare+). Gem-Drops: Gem Sense (+5 % Stufe höher).
 - **Events:** Wayfarer (−25 % Schaden bei „Take damage …“).
-- **Run-Ende:** Score → XP (halbiert bei Niederlage), Retire-Knopf nach dem Biom-Boss.
+- **Run-Ende:** Score → XP (halbiert bei Niederlage); „End the Run“ nach dem Biom-Boss zählt als freiwilliges Ende mit voller XP.
 - **Achievements:** XP bei Freischaltung, Anzeige der XP im Achievement-Fenster.
 - **Statussymbole:** Laufende Wirkungen bekommen ein Statussymbol (Regel 11), z. B. Steadfast, Overflow. Sie sind gesperrt (Unremovable).
-- **Rangliste:** Runs mit Talenten bekommen eine Kennzeichnung bzw. das Meta-Level im Eintrag.
+- **Rangliste:** keine Änderung (Nutzer 20.12.): Runs mit Talenten werden weder gekennzeichnet noch getrennt gewertet.
 
 ### UI
 - Menüpunkt **„Talents“** im Hauptmenü und ein Knopf in der Heldenwahl beim jeweiligen Helden.
@@ -221,5 +222,4 @@ Verbindungen stehen in `treedata.json` (`edges`). Startknoten ist `start`.
 ## 8. Offene Fragen an den Nutzer
 - Name für den Bereich „Craft“.
 - XP-Teiler und Level-Kurve, Grundmenge für Achievement-XP.
-- Sollen bestehende Spielstände rückwirkend XP bekommen (z. B. aus erreichten Achievements)?
-- Rangliste: Meta-Runs nur kennzeichnen oder getrennt werten?
+- (geklärt 20.12.: kein Retire-Knopf, Kurve ok mit Hard/Achievements eingerechnet, rückwirkende XP ja, Rangliste unverändert)
