@@ -204,6 +204,7 @@ _js += '\n' + open(_D + 'perf1220.js').read()   # 20.12.: Leistung 4 Helden Teil
 _js += '\n' + open(_D + 'tipscale.js').read()   # 20.12.: Status-Tooltips skalieren mit der Spielflaeche (so gross wie Keyword-Erklaerungen)
 _js += '\n' + open(_D + 'spiritbond_gem.js').read()   # 20.12.: Spirit Bond nimmt Edelsteine (Bonus-Werte als Kartenwerte); ganz am Ende, nach gem_status_fx/gem_vals/bal1214_b
 _js += '\n' + open(_D + 'meta.js').read()   # 20.12.: Metaprogression Phase A (Talentbaum-Daten, Konto-XP/Level, Speicher, Start-Aktion, Achievement-XP); vor meta_ui.js
+_js += '\n' + open(_D + 'meta_fx.js').read()   # 20.12.: Metaprogression Phase B (Wirkungen der allgemeinen Knoten)
 _js += '\n' + open(_D + 'meta_ui.js').read()   # 20.12.: Metaprogression UI (Talent-Bildschirm, Run-Ende)
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
@@ -260,7 +261,8 @@ R("el.querySelector('.blockb span').textContent = dBl;", "{ const t = el.querySe
 R("function retrigger(el, cls){ if(PREVIEW) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls); }", "function retrigger(el, cls){ if(PREVIEW) return; el.classList.remove(cls); void (el instanceof HTMLElement ? getComputedStyle(el).animationName : el.offsetWidth); el.classList.add(cls); }")   # 20.12.: Animation neu starten nur mit Stil-Neuberechnung statt erzwungenem Layout (Banner/Treffer kosteten im Ommathra-Finale je ein volles Layout)
 # 07.12.: Hard – Morrgan Restless 1 Karte frueher (mind. 3); 20.12. Nutzer: Grundwert 6 statt 5 (1 Karte mehr bis zum Transform, Wald-Boss war Ausreisser)
 R("const shiftLimit = () => 5 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2));", "const shiftLimit = () => { const v = 6 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2)); return ((S.difficulty === 'hard' || S.difficulty === 'nightmare') && S.runActive) ? Math.max(3, v - 1) : v; };")
-R("const removeCost = h => REMOVE_COST + 25 * ((h && h.removals) || 0);", "const removeCost = h => Math.round((REMOVE_COST + 25 * ((h && h.removals) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
+R("const removeCost = h => REMOVE_COST + 25 * ((h && h.removals) || 0);", "let removeCost = h => Math.round((REMOVE_COST + 25 * ((h && h.removals) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
+R("const campHeal = h => h && h.embrace", "let campHeal = h => h && h.embrace")   # 20.12.: Metaprogression: campHeal/removeCost muessen umhuellbar sein (meta_fx.js)
 R("const shopRerollCost = p => 50 + 50 * ((p && p.shopRerolls) || 0);", "const shopRerollCost = p => Math.round((50 + 50 * ((p && p.shopRerolls) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));")   # Hard-Modifier Inflation
 R("const evGemsBack = (h, c) => { const back = [...(c.gems || [])];", "const evGemsBack = (h, c) => { if(typeof dmOn === 'function' && dmOn('fragileGems')){ try { dmGemsLost(h, c); } catch(e){} return; } const back = [...(c.gems || [])];")   # Hard-Modifier Fragile Gems
 # Mark: höchstens +30 %
