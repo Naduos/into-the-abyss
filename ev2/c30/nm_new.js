@@ -162,7 +162,7 @@ let sxTipsOn = false;
 function nmSxTips(){
   if(sxTipsOn || typeof STATUS === 'undefined') return; sxTipsOn = true;
   for(const k of Object.keys(SX_TIP)){ const d = STATUS[k]; if(!d) continue;
-    const tx = (n, u) => SX_TIP[k](Number(n) || 0) + (u.nmSiT && u.nmSiT[k] !== undefined ? ' Stolen by Siphoning.' : '');
+    const tx = (n, u) => (k === 'thorns' && !(u.nmSiT && u.nmSiT.thorns !== undefined) ? `Thorns ${Number(n) || 0}: every time you hit it, you take ${Number(n) || 0} damage.` : SX_TIP[k](Number(n) || 0)) + (u.nmSiT && u.nmSiT[k] !== undefined ? ' Stolen by Siphoning.' : '');
     const _t = d.tip; d.tip = function(n, u){ return sxEnemy(u) ? tx(n, u) : (typeof _t === 'function' ? _t.apply(this, arguments) : _t); };
     if(d.tipHtml){ const _h = d.tipHtml; d.tipHtml = function(n, u){ return sxEnemy(u) ? tx(n, u) : _h.apply(this, arguments); }; }
   }
