@@ -16,6 +16,8 @@ Stand 20.12., erarbeitet im Fork-Chat mit dem Nutzer. Weiterplanung im Hauptchat
 - **Achievements geben XP:** leicht 1×, mittel 2×, schwer 3× eine Grundmenge, „nicht abartig viel“. Die XP stehen bei der Belohnung im Achievement-Fenster.
 - **Level-Kurve:** steigend, Level 25 nach etwa 40–60 Runs (Nutzer 20.12.: passt). Dabei einrechnen, dass Hard/Nightmare/Modifikatoren mehr XP geben und Achievements zusätzlich XP bringen: auch ein Spieler, der viel Hard spielt und Achievements sammelt, soll nicht viel schneller als ~40 Runs ans Ziel kommen. Teiler und Kurve per Sim festlegen.
 - **Rückwirkend (Nutzer 20.12.: ja):** Bestehende Spielstände bekommen beim ersten Start die XP für bereits erreichte Achievements (und, falls Daten vorhanden, für frühere Runs aus der Rangliste/Statistik).
+- **Endloses Leveln (Nutzer 20.12.):** Leveln ist endlos, Talentpunkte nur bis Level 25 (`metaPoints = min(25, lvl)`). Ab Level 25 steigt die XP-Kurve stark an (`metaXpStep`). Level über 25 geben keine Punkte, später kosmetische Belohnungen (Platzhalter `META_COSMETIC_LVL`).
+- **Level-Achievements (General, ohne XP, fest Level 5/15/25):** Novice Delver (5), Seasoned Delver (15), Abyss-Touched (25). Der Name „First Steps“ ist schon vergeben (Win your first fight), daher „Novice Delver“.
 - **Später, gemerkt:** Kosmetik als Belohnung bei bestimmten Leveln (Kartenrücken, Avatar-Rahmen).
 
 ## 2. Designregeln des Baums (vom Nutzer festgelegt)

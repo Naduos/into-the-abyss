@@ -203,6 +203,8 @@ _js += '\n' + open(_D + 'transitions.js').read()   # 20.12.: sanfte Bildschirm-U
 _js += '\n' + open(_D + 'perf1220.js').read()   # 20.12.: Leistung 4 Helden Teil 2 (AX.box je Bild, soulHud nur bei Aenderung)
 _js += '\n' + open(_D + 'tipscale.js').read()   # 20.12.: Status-Tooltips skalieren mit der Spielflaeche (so gross wie Keyword-Erklaerungen)
 _js += '\n' + open(_D + 'spiritbond_gem.js').read()   # 20.12.: Spirit Bond nimmt Edelsteine (Bonus-Werte als Kartenwerte); ganz am Ende, nach gem_status_fx/gem_vals/bal1214_b
+_js += '\n' + open(_D + 'meta.js').read()   # 20.12.: Metaprogression Phase A (Talentbaum-Daten, Konto-XP/Level, Speicher, Start-Aktion, Achievement-XP); vor meta_ui.js
+_js += '\n' + open(_D + 'meta_ui.js').read()   # 20.12.: Metaprogression UI (Talent-Bildschirm, Run-Ende)
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
