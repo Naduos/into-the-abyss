@@ -1,6 +1,6 @@
 """Value-Gem auf Karten mit eigenem Code (valcards.js): Sockel erlaubt, Anzeige (Text) und reale Wirkung im Kampf, vorher/nachher.
 Aufruf: GAME_URL=file:///tmp/cwx/g.html python3 tests/valcards_t.py  (private Kopie der gebauten HTML)"""
-import asyncio, sys, os, json
+import asyncio, sys, os, json, re
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'chain'))
 from cwlib import *
 from cwj import HELP
@@ -29,6 +29,19 @@ CASES = [  # (Held, Spec, Karte, setup, Messung)
  ('brawler', 'knockout', 'planahead', "", "(S.pendingFx||[]).filter(f => f.kind === 'heal').reduce((a, f) => a + f.n, 0)"),
  ('soulbinder', 'chainweaver', 'cw_heartofnetwork', "", "(h.status.cwHeart||0)"),
 ]
+
+async def head_test(p):
+    """Melody-Angriffsmodus (Headphones): Angriffstext mit/ohne Value-Gem, Heilmodus unveraendert."""
+    b, pg, errs = await boot(p, ('singer', 'knight', 'mage'), 21, extra={'singer': 'melody'}); await pg.evaluate(HELP)
+    keys = ['sgsonata', 'sgreverb'] + await pg.evaluate("() => Object.keys(CARDS).filter(k => CARDS[k].spec === 'melody' && CARDS[k].ax && (CARDS[k].ax.sgHeal || CARDS[k].ax.sgHealAll) && !CARDS[k].token).slice(0, 4)")
+    for k in keys:
+        r = await pg.evaluate("""([k]) => { const h = S.heroes.singer, o = {}; const t = c => cardDesc(c).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
+          const c0 = T.put('singer', k), c1 = T.put('singer', k, {gems:[{type:'damage', tier:2, id:9}]}); delete sgRun(h).head;
+          o.h0 = t(c0); o.h1 = t(c1); sgRun(h).head = true; o.a0 = t(c0); o.a1 = t(c1); o.up = (cardDesc(c1).match(/class="(?:gmy|up)"/g) || []).length; delete sgRun(h).head; return o; }""", [k])
+        ok = not re.search(r'\bheal', r['a0'], re.I) or 'Deal' in r['a0']
+        ok1 = (re.search(r'\b(Deal|Hit)\b', r['a1']) and not re.search(r'(^| )Heal [\d ]*HP|heal \d', r['a1'])) and r['a0'] != r['a1'] and r['h0'] != r['h1']
+        rec(f'{k}: Angriffsmodus-Text mit Gem (Deal/Hit, kein Heiltext, Wert hoeher)', ok1, r)
+
 async def main():
     async with async_playwright() as p:
         for hid, spec, key, setup, meas in [x for x in CASES if not os.environ.get('ONLY') or x[2] in os.environ['ONLY'].split(',')]:
@@ -46,5 +59,7 @@ async def main():
             except Exception as e:
                 rec(f'{key}: Fehler', False, e)
             await b.close()
+    async with async_playwright() as p2:
+        await head_test(p2)
     bad = [n for n, ok, d in R if not ok]; print('FAILED' if bad else 'ALL OK', len(bad)); raise SystemExit(1 if bad else 0)
 asyncio.run(main())

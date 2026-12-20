@@ -138,12 +138,12 @@ sgBothCard = function(h, d){ return !!(d && d.choose); };
     return s; }; }
 { const _sk = sgStrike; sgStrike = function(a, e, amount, o){ if(a && a._sgHM) amount = Math.round(amount * a._sgHM); return _sk.call(this, a, e, amount, o); }; }
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
-    try { const s = stats(c); if(s.ax && s.ax.sgHeadAtk){ const x = s.ax, h = heroOfCard(c), hp = (h && sgRun(h).headPct) || 50, m = v => Math.round(v * (1 + hp / 100)), B = v => `<b>${v}</b>`;
+    try { const s = stats(c); if(s.ax && s.ax.sgHeadAtk){ const x = s.ax, h = heroOfCard(c), hp = (h && sgRun(h).headPct) || 50, m = v => Math.round(v * (1 + hp / 100)), B = (v, v0) => `<b${v0 != null && v > m(v0) ? ' class="gmy"' : ''}>${v}</b>`, x0 = (c.gems && c.gems.length ? stats({...c, gems:[]}).ax : x) || x;
       out = out.replace(/<span class="tgt sgtgt">[^<]*<\/span>/, '').replace(/<span class="tgt">Any hero<\/span>/, '');
-      out = out.replace(/Heal ALL heroes (?:<b[^>]*>)?\d+(?:<\/b>)? HP\./, `Deal ${B(m(x.sgHealAll || 0))} damage to ALL enemies.`);
-      out = out.replace(/Heal (?:<b[^>]*>)?\d+(?:<\/b>)? HP\./, `Deal ${B(m(x.sgHeal || 0))} damage.`);
-      out = out.replace(/ALL heroes heal [^.]*max HP\./, `Deal ${B(m(Math.round((h ? h.maxHp : 60) * (x.sgReverb || 0) / 100)))} damage to ALL enemies.`);
-      out = out.replace(/Choose the front or back hero: heal 30, the next hero in line 20, the next 10[^.]*\./, `Hit the front or back enemy for ${B(m(30))}, the next for ${B(m(20))}, the next for ${B(m(10))}${x.sgSonataLast ? ', the last for <b class="up">15</b>' : ''}.`); }
+      out = out.replace(/Heal ALL heroes (?:<b[^>]*>)*\d+(?:<\/b>)* HP\./, `Deal ${B(m(x.sgHealAll || 0), x0.sgHealAll || 0)} damage to ALL enemies.`);
+      out = out.replace(/Heal (?:<b[^>]*>)*\d+(?:<\/b>)* HP\./, `Deal ${B(m(x.sgHeal || 0), x0.sgHeal || 0)} damage.`);
+      out = out.replace(/ALL heroes heal [^.]*max HP\./, `Deal ${B(m(Math.round((h ? h.maxHp : 60) * (x.sgReverb || 0) / 100)), Math.round((h ? h.maxHp : 60) * (x0.sgReverb || 0) / 100))} damage to ALL enemies.`);
+      out = out.replace(/Choose the front or back hero:[^.]*\./, `Hit the front or back enemy for ${B(m(30 + (x.sgSonVal | 0)), 30)}, the next for ${B(m(20 + (x.sgSonVal | 0)), 20)}, the next for ${B(m(10 + (x.sgSonVal | 0)), 10)}${x.sgSonataLast ? `, the last for <b class="up">${m(10 + (x.sgSonVal | 0))}</b>` : ''}.`); }
     } catch(e){}
     return out; }; }
 { const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);

@@ -75,7 +75,7 @@ setTimeout(() => { try { for(const k of ['dsH', 'btP']) if(!GMV_NAMES.heal.inclu
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
     try { const s = stats(c), x = s.ax || {};
       if(x.sgHeadAtk && (x.btP || x.sgJump)){ const h = heroOfCard(c), hp = (h && sgRun(h).headPct) || 50, m = v => Math.round(v * (1 + hp / 100)), B = v => `<b>${v}</b>`;
-        out = out.replace(/Heal (?:<b[^>]*>)?\d+(?:<\/b>)? HP, plus (?:<b[^>]*>)?\d+(?:<\/b>)? per (?:<span[^>]*>Cheer<\/span>|Cheer) spent\.(?: <span class="mltot">\([^)]*\)<\/span>)?/, () => `Deal ${B(m(x.sgHeal))} damage, plus ${B(m(x.btP))} per Cheer spent.${sgLive() ? ` <span class="mltot">(${m(x.sgHeal + x.btP * mlCheer(CND_CTX.h))})</span>` : ''}`);
+        out = out.replace(/Heal (?:<b[^>]*>)*\d+(?:<\/b>)* HP, plus (?:<b[^>]*>)*\d+(?:<\/b>)* per (?:<span[^>]*>Cheer<\/span>|Cheer) spent\.(?: <span class="mltot">\([^)]*\)<\/span>)?/, () => `Deal ${B(m(x.sgHeal))} damage, plus ${B(m(x.btP))} per Cheer spent.${sgLive() ? ` <span class="mltot">(${m(x.sgHeal + x.btP * mlCheer(CND_CTX.h))})</span>` : ''}`);
         out = out.replace('jumps to the other hero with the lowest HP', 'hits the enemy with the lowest HP'); }
     } catch(e){}
     return out; }; }
