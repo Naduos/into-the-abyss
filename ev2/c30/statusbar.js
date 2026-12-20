@@ -25,7 +25,7 @@ function srClassify(k, u){                                   // -> {deb, grp}: D
   else { const nd = SR_RX_DEB.test(tip), nb = SR_RX_BUF.test(tip); deb = nd && !nb; }
   let grp;
   if(deb){
-    grp = SR_DOT.includes(k) ? SR_DOT.indexOf(k) / 100 : k === 'rust' ? 0.5 : SR_CTRL.has(k) ? 2 : SR_WEAK.has(k) ? 1
+    grp = k === 'taunted' ? -1 : SR_DOT.includes(k) ? SR_DOT.indexOf(k) / 100 : k === 'rust' ? 0.5 : SR_CTRL.has(k) ? 2 : SR_WEAK.has(k) ? 1
       : /(start|end) of[^.]*(takes?|loses?)[^.]*(damage|HP)/i.test(tip) ? 0.4
       : /cannot|can't|skip|stunn|frozen|silenc/i.test(tip) ? 2
       : /more damage|less damage|less Block|reduc/i.test(tip) ? 1 : 3;
