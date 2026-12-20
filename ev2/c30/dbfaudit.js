@@ -165,3 +165,15 @@ const daLast = new WeakMap(), daSndT = {};
     } catch(e){}
     return r; }; }
 }
+
+/* 20.12. (Nutzer): Taunted-Animation IMMER, wenn ein Gegner den Debuff neu bekommt – auch wenn Karten ihn direkt setzen
+   (Fume Lure, You Wanna Fight?, Beef …, ohne applyStatus). Waechter in updateUnit: Uebergang 0 -> >0, keine Doppel-Animation (600 ms). Nur Optik. */
+{ const tSeen = new WeakMap(), tFx = new WeakMap();
+  const _fx = DBF_FX.taunted; DBF_FX.taunted = function(u){ try { tFx.set(u, performance.now()); } catch(e){} return _fx.apply(this, arguments); };
+  const _uu = updateUnit; updateUnit = function(u){
+    const r = _uu.apply(this, arguments);
+    try { if(u && !u.hero && u.status){ const on = (u.status.taunted || 0) > 0, was = !!tSeen.get(u); tSeen.set(u, on);
+        if(on && !was && !PREVIEW && !u.dead && u.el && u.el.isConnected && !gxOff() && performance.now() - (tFx.get(u) || 0) > 600){
+          try { DBF_FX.taunted(u, DBF_COL.taunted || '#ff4a3a', 40); } catch(e){}
+          const now = performance.now(); if(now - (daSndT.taunted || 0) > 250){ daSndT.taunted = now; setTimeout(() => { try { AUDIO.sfx('dbf', {k:'taunted'}); } catch(e){} }, 40); } } } } catch(e){}
+    return r; }; }

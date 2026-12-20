@@ -3,7 +3,7 @@
    Farben: Gegner Buffs rot, Debuffs gruen; Helden umgekehrt (gruen = gut fuer euch, rot = schlecht fuer euch). Unremovable (Schloss) = gold, immer vorn.
    Breite = HP-Leiste (Bosse/Elites mind. 172 px); passt nicht alles in die Reihe, zeigt ein "+N"-Chip ein Panel mit allen Status.
    Aufgerufen aus updateUnit (anim.py) per sbRender(u, el). Ausnahmen/Listen: SR_* unten. */
-const SR_EXTRA_DEB = new Set(['bleed','shaken','fear','stun','stunned','frail','exposed','silenced','slow','blind','confused','root','rooted','taunted','koMarked','omWatched','binding','bwSilenced']);
+const SR_EXTRA_DEB = new Set(['bleed','shaken','fear','stun','stunned','frail','exposed','silenced','slow','blind','confused','root','rooted','taunted','koMarked','omWatched','binding','bwSilenced','c3summon']);   // 20.12. Nutzer: 'Summoned by …' steht bei Gegnern in der Debuff-Reihe (mit Schloss)
 const SR_DOT = ['poison','burn','bleed','radiance','scorch','benedBurn','dbInfect','dbVir','dbTaint','bloodroot','celSmite'];   // Schadens-Debuffs in dieser Reihenfolge; Rust direkt dahinter (Gruppe 0.5)
 const SR_CTRL = new Set(['frozen','ice','paralyze','corruptedMind','stun','stunned','taunted','sgShut','hShut','bwSilenced','c3sealed','c3trapped','c3chain','celSealed','strings','gripped','binding','hauled','dream','challenged','c3duel','sfBribed','omWatched']);
 const SR_WEAK = new Set(['weak','vulnerable','brittle','mark','drained','frail','hunted','exposed','celExposed','fear','shaken','prey','quarry','spotted','sentence','condemned','celCondemned','tremor','owed','koMarked']);
@@ -89,7 +89,7 @@ function srRows(u){                                          // -> {buf, deb}: H
     const k = ((/(?:^|\s)s-(\w+)/.exec(el.className)) || [])[1] || '';
     el.dataset.st = k; el.classList.remove('sb-hid', 'sb-deb');
     const c = srClassify(k, u), lk = sbLocked(u, k);
-    el.classList.add(lk ? 'sr-l' : c.deb ? 'sr-d' : 'sr-b');
+    el.classList.add(lk && !(k === 'c3summon' && c.deb) ? 'sr-l' : c.deb ? 'sr-d' : 'sr-b');   // 20.12. Nutzer: Summoned-Status in Debuff-Farbe (Schloss bleibt)
     if(lk){ srLockTip(el); if(!el.querySelector('.sr-lk')) el.insertAdjacentHTML('beforeend', '<i class="sr-lk"></i>'); }
     (c.deb ? D : B).push({el, g:lk ? -1 : c.grp, i});
   });
