@@ -100,6 +100,9 @@ const INTRO = {
   dreamweaver: () => 'Attacks that hit an enemy with Dream add +1 Dream. At 4 Dream the enemy deals 25% less damage, at 7 it takes 25% more, and at 10 a Nightmare removes 20% of its max HP (10% for bosses), ignoring Block.',
   tidecaller: () => 'The Tidecaller starts every fight with 3 Depth, and gains 1 each turn and whenever an enemy dies. Spend it on Servants that fight on their own: a Spawn costs 2, The Sleeping One 10.',
   melody:     () => 'Her cards cost Cheer instead of Energy. Cheer comes when allies play cards, and unused Cheer is lost each round. Pick a Melody every round on the bar above her HP.' + ((S.party || []).length < 4 ? ' With fewer than 3 allies she gets +3 Cheer per missing ally each round.' : '') + ((S.party || []).length < 2 ? SOLO_HINT : ''),
+  chainweaver: () => "At the start of each round, 2 pairs of cards in the team's hands are Soulbound. Whenever a Soulbind completes, the Chainweaver gains 1 Soul Essence. Soul Mend is a free action next to the hand that heals any hero for 2 HP.",
+  runebinder: () => "At the start of each round, 2 Attacks in the team's hands get Edge. Imprint is a temporary enhancement on a card: it uses 1 charge each time the card is played and ends with the fight.",
+  soulforger: () => 'At the start of each round, the hero with the highest Incoming Damage compared to max HP gets 5 Block, and 3 more if that hero is In Danger. Prepare: the effect happens at the start of the next round.',
   dissrapper: () => 'Buffing a hero gives +1 Cheer, debuffing an enemy +1 Boo. 10 Cheer starts an Ovation, 10 Boo a Shutdown, and 5 of each a Tumult.',
   popidol:    () => 'Every card she plays gives +1 Cheer, up to 3 per turn. Every 4 Cheer, her attacks deal +1 damage per hit, and so do the attacks of every hero in the Spotlight. Unblocked hits cost her 4 Cheer, so protect her.'
 };
@@ -128,37 +131,27 @@ const CSS = `
 function ensureCss(){ if(document.getElementById('tipCss')) return; const s = document.createElement('style'); s.id = 'tipCss'; s.textContent = CSS; document.head.appendChild(s); }
 let L = null, cur = null; /* cur = {id, kind, el, anchor(), ok(), t0, form, place()} */
 function layer(){ ensureCss(); if(L && L.isConnected) return L; L = document.createElement('div'); L.id = 'tipLayer'; document.getElementById('stage').appendChild(L); return L; }
-function ovl(a, b){ return Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y)); }
-function softRects(){
-  const s = [...document.querySelectorAll('#playerSide .unit,#enemySide .unit:not(.dead)')].map(rectOf);
-  const hd = document.getElementById('hand'); if(hd) s.push(rectOf(hd));
-  const et = document.getElementById('endTurn'); if(et) s.push(rectOf(et));
-  return s;
-}
 /* Position: Form 'C' oben rechts unter der HUD; sonst am Anker, nie ueber dem Anker. Gibt false zurueck, wenn nur ueber dem Anker Platz waere. */
-function placeCard(c){ c.el.classList.add('card'); c.el.style.width = '320px'; c.el.style.left = (1280 - 320 - 10) + 'px'; c.el.style.top = '48px'; c.el.querySelector('.tipTail').style.display = 'none'; }
-function placeAt(c, anc, strict){
-  const el = c.el, W = 1280, H = stageH(), bw = el.offsetWidth, bh = el.offsetHeight, tail = el.querySelector('.tipTail'), soft = softRects(), g = 18;
-  const avoid = {x:anc.x - 6, y:anc.y - 6, w:anc.w + 12, h:anc.h + 12}, cands = [];
-  for(const off of [0, -70, 70, -140, 140]){
-    cands.push({x:anc.x + anc.w + g, y:anc.y + anc.h / 2 - bh / 2 + off}, {x:anc.x - bw - g, y:anc.y + anc.h / 2 - bh / 2 + off},
-      {x:anc.x + anc.w / 2 - bw / 2 + off, y:anc.y - bh - g}, {x:anc.x + anc.w / 2 - bw / 2 + off, y:anc.y + anc.h + g});
-  }
-  cands.push({x:(W - bw) / 2, y:70}, {x:40, y:90}, {x:W - bw - 40, y:90});
-  let best = null;
-  for(const q of cands){
-    const x = Math.max(8, Math.min(W - bw - 8, q.x)), y = Math.max(60, Math.min(H - bh - 8, q.y)), r = {x, y, w:bw, h:bh};
-    let sc = Math.abs(x - q.x) + Math.abs(y - q.y) + ovl(r, avoid) * 40;
-    for(const o of soft) if(!(o.x <= anc.x + 1 && o.y <= anc.y + 1 && o.x + o.w >= anc.x + anc.w - 1 && o.y + o.h >= anc.y + anc.h - 1)) sc += ovl(r, o) * (c.kind === 'intro' ? 3 : 5);
-    sc += Math.hypot(x + bw / 2 - (anc.x + anc.w / 2), y + bh / 2 - (anc.y + anc.h / 2)) * .05;
-    if(!best || sc < best.sc) best = {sc, x, y, hit:ovl(r, avoid)};
-  }
-  if(strict && best.hit > 0) return false;
-  el.style.left = best.x + 'px'; el.style.top = best.y + 'px';
-  const cx = best.x + bw / 2, cy = best.y + bh / 2, ax = anc.x + anc.w / 2, ay = anc.y + anc.h / 2, dx = ax - cx, dy = ay - cy;
+function setTail(c, sp, anc){
+  const el = c.el, bw = el.offsetWidth, bh = el.offsetHeight, tail = el.querySelector('.tipTail');
+  if(!anc){ tail.style.display = 'none'; return; }
+  const cx = sp.x + bw / 2, cy = sp.y + bh / 2, ax = anc.x + anc.w / 2, ay = anc.y + anc.h / 2, dx = ax - cx, dy = ay - cy;
   tail.style.display = '';
-  if(Math.abs(dx) / bw > Math.abs(dy) / bh){ const right = dx > 0; tail.style.top = Math.max(14, Math.min(bh - 28, ay - best.y - 7)) + 'px'; tail.style.left = right ? (bw - 9) + 'px' : '-9px'; tail.style.borderWidth = right ? '3px 3px 0 0' : '0 0 3px 3px'; }
-  else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - best.x - 7)) + 'px'; tail.style.top = down ? (bh - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
+  if(Math.abs(dx) / bw > Math.abs(dy) / bh){ const right = dx > 0; tail.style.top = Math.max(14, Math.min(bh - 28, ay - sp.y - 7)) + 'px'; tail.style.left = right ? (bw - 9) + 'px' : '-9px'; tail.style.borderWidth = right ? '3px 3px 0 0' : '0 0 3px 3px'; }
+  else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - sp.x - 7)) + 'px'; tail.style.top = down ? (bh - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
+}
+/* Tippkarte: bevorzugt oben rechts unter der HUD, sonst naechste freie Stelle ohne harte Hindernisse (HP-Leisten, Absichten, Titel, Knoepfe) */
+function placeCard(c){
+  const el = c.el; el.classList.add('card'); el.style.width = '320px';
+  const sp = window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}});
+  el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, null);
+}
+/* Blase am Anker: nie ueber dem Anker und nie ueber harten Hindernissen. strict: false zurueckgeben, wenn keine freie Stelle existiert */
+function placeAt(c, anc, strict){
+  const el = c.el, g = 6, extra = [{x:anc.x - g, y:anc.y - g, w:anc.w + 2 * g, h:anc.h + 2 * g}];
+  const sp = window.tutFindSpot(el.offsetWidth, el.offsetHeight, {anchor:anc, extra});
+  if(strict && sp.hit > 0) return false;
+  el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, anc);
   return true;
 }
 function build(plate, html, w, plateSvg){
@@ -189,8 +182,10 @@ function show(c){
   try { AUDIO.sfx('click'); } catch(e){}
 }
 function reposition(c){
-  if(!c.anchor || (c.form !== 'A' && c.kind !== 'intro')) return;
-  const a = c.anchor(); if(!a || !vis(a)) return; const r = rectOf(a), k = r.x.toFixed(0) + ',' + r.y.toFixed(0);
+  const hk = window.tutHardRects().map(q => (q.x | 0) + ',' + (q.y | 0) + ',' + (q.w | 0)).join(';');
+  if(c.form === 'C' && c.kind !== 'intro'){ if(hk !== c.last){ c.last = hk; placeCard(c); } return; }
+  if(!c.anchor) return;
+  const a = c.anchor(); if(!a || !vis(a)) return; const r = rectOf(a), k = r.x.toFixed(0) + ',' + r.y.toFixed(0) + '|' + hk;
   if(k !== c.last){ c.last = k; placeAt(c, r, false); }
 }
 

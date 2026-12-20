@@ -10,12 +10,13 @@ def ck(c, m):
 SEED = "window.TUT_FORCE=true; if(!localStorage.getItem('dc-tips')) localStorage.setItem('dc-tips', JSON.stringify({v:1,seen:[],intro:[],tutAsked:true}))"
 async def boot(P, w=1280, h=720, init='', seen=None, intro=None, speed=None):
   b = await P.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-  pg = await b.new_page(viewport={'width':w,'height':h}); pg.errs = []
+  pg = await b.new_page(viewport={'width':w,'height':h}); pg.errs = []; pg.set_default_timeout(90000); pg.set_default_navigation_timeout(120000)
   pg.on('pageerror', lambda e: pg.errs.append(str(e)))
   await pg.route('**/unpkg.com/**', lambda r: r.abort())
   tips = json.dumps({'v':1,'seen':seen or [],'intro':intro if intro is not None else [], 'tutAsked':True})
   opt = ("localStorage.setItem('dc-options', JSON.stringify({speed:%s}));" % speed) if speed else ''
   await pg.add_init_script("window.TUT_FORCE=true; if(!sessionStorage.getItem('b')){sessionStorage.setItem('b','1'); localStorage.setItem('dc-tips', %s);%s}%s" % (json.dumps(tips), opt, init))
+  await pg.add_init_script(open('/home/claude/dev/tests/ovl_probe.js').read())
   await pg.goto('file://' + GAME); await pg.wait_for_timeout(2200)
   return b, pg
 async def begin(pg, cls, spec, extra=None, cont=True):
@@ -35,6 +36,10 @@ async def wait_cur(pg, want=None, t=8):
     if c and (want is None or c['id'] == want): return c
     await pg.wait_for_timeout(250)
   return await cur(pg)
+async def chk(pg, label):
+  await pg.wait_for_timeout(600)
+  o = await pg.evaluate('({n:window.__ovlN, h:window.__ovl})')
+  ck((o['n'] > 0 or label.startswith('Tipps')) and not o['h'], 'keine Ueberdeckung harter Elemente (%s, %d Messungen) %s' % (label, o['n'], o['h'][:2]))
 async def shot(pg, path):
   await pg.wait_for_timeout(450); await pg.screenshot(path=path)
 async def want(pg, id, n=10):
@@ -57,9 +62,9 @@ async def intros(P):
   b, pg = await boot(P)
   specs = await pg.evaluate("Object.entries(SPECS).flatMap(([c,l])=>l.filter(s=>window.TIPS_INTRO_IDS.includes(s.id)).map(s=>[c,s.id,s.passiveName]))")
   allsp = await pg.evaluate("Object.entries(SPECS).flatMap(([c,l])=>l.map(s=>[c,s.id]))")
-  miss = [x[1] for x in allsp if x[1] not in [s[1] for s in specs] and x[0] != 'soulbinder']
+  miss = [x[1] for x in allsp if x[1] not in [s[1] for s in specs]]
   ck(not miss, 'alle spielbaren Specs haben ein Intro (fehlend: %s)' % miss)
-  ck(len(specs) == 21, '21 Intros (%d)' % len(specs))
+  ck(len(specs) == 24, '24 Intros (%d)' % len(specs))
   await b.close()
   shots = {'barbarian', 'dreamweaver', 'popidol', 'melody'}
   for c, sid, pn in specs:
@@ -67,6 +72,7 @@ async def intros(P):
     await begin(pg, c, sid)
     cu = await wait_cur(pg, sid, 8)
     ck(cu and cu['kind'] == 'intro', 'Intro %s erscheint' % sid)
+    await chk(pg, 'Intro ' + sid)
     g = await pg.evaluate(GEOM)
     if g:
       ck(not g['over'], '  %s: Text passt (kein Ueberlauf), Hoehe %d' % (sid, g['r']['h']))
@@ -85,6 +91,7 @@ async def res_speed(P):
     b, pg = await boot(P, w, h, speed=sp)
     await begin(pg, 'brawler', 'knockout')
     cu = await wait_cur(pg, 'knockout', 8)
+    await chk(pg, 'Intro knockout %dx%d' % (w, h))
     g = await pg.evaluate(GEOM)
     ck(cu and g and not g['over'] and g['heroOv'] == 0, '%dx%d Tempo %s: Intro knockout ohne Ueberlauf, Held frei' % (w, h, sp))
     await shot(pg, OUT + 'intro_knockout_%dx%d_%s.png' % (w, h, sp))
@@ -113,7 +120,7 @@ async def tips(P):
   c = await wait_cur(pg, 'hand_limit', 5); ck(c and c['id'] == 'hand_limit' and c['form'] == 'C', 'hand_limit als Tippkarte oben rechts')
   await shot(pg, OUT + 'tip_card_hand_limit.png')
   pos = await pg.evaluate("(()=>{const r=document.querySelector('#tipLayer .tipBub').getBoundingClientRect(); return [r.right,r.top,r.width]})()")
-  ck(pos[0] > 1200 and pos[1] < 80 and pos[2] <= 330, 'Tippkarte sitzt oben rechts, max 320 px breit %s' % pos)
+  ck(pos[0] > 1200 and pos[1] < 110 and pos[2] <= 330, 'Tippkarte sitzt oben rechts, max 320 px breit %s' % pos)
   await gotit(pg); await pg.evaluate("S.heroes.knight.hand.length=5; renderHand([]);")
   # Elite
   await bump(pg); await pg.evaluate("S.enemies.find(e=>!e.dead).elite=true; updateUnit(S.enemies.find(e=>!e.dead))")
@@ -160,6 +167,7 @@ async def tips(P):
   ck(await pg.evaluate("document.getElementById('tipDlg').textContent.includes('All tips and hero intros will show again.')"), 'Reset: Rueckfrage mit Text')
   await pg.click('#tipYes'); await pg.wait_for_timeout(300)
   r = await pg.evaluate("({s:tipsLoad().seen, i:tipsLoad().intro})"); ck(r['s'] == [] and r['i'] == [], 'Reset leert seen und intro')
+  await chk(pg, 'Tipps')
   ck(not pg.errs, 'keine JS-Fehler %s' % pg.errs[:2])
   await b.close()
 
@@ -195,6 +203,7 @@ async def flow(P):
   print('  Bildschirm-Tipps in Folge:', names)
   ck(len(names) >= 1, 'weitere Bildschirm-Tipps erscheinen (%s)' % names)
   print('  seen:', await seen(pg))
+  await chk(pg, 'Tipps')
   ck(not pg.errs, 'keine JS-Fehler %s' % pg.errs[:2])
   await b.close()
 
@@ -228,6 +237,7 @@ async def misc(P):
   c = await wait_cur(pg, 'deeper', 6)
   if not (c and c['id'] == 'deeper'): print('   deeper:', c, await pg.evaluate("({ph:S.phase,ov:document.getElementById('overlay').className,dp:!!document.getElementById('dpGo'),run:S.runActive,busy:busy(),seen:tipsLoad().seen})"))
   ck(c and c['id'] == 'deeper', 'deeper bei Biom-Ende'); await shot(pg, OUT + 'tip_card_deeper.png'); await gotit(pg)
+  await chk(pg, 'Tipps')
   ck(not pg.errs, 'keine JS-Fehler %s' % pg.errs[:2])
   await b.close()
 

@@ -74,16 +74,16 @@ const STEPS = [
     holes:() => G.idle20 && cardEl('recklessswing') ? [cardEl('recklessswing')] : [],
     text:() => S.round >= 3 ? 'Almost! The Archer is still standing. Finish it this turn.' : 'Finish it! Drag cards toward the Archer and look for the skull.', done:() => !!A() && A().dead},
   {id:'victory', text:"Victory! That's every fight in a nutshell: read the moves, spend Energy, block what hurts. Now for your rewards.", btn:'Next', block:true, center:true, when:() => G.won && !busy(), onDone:() => { G.rewardOn = true; Promise.resolve(G.realVictory()).then(() => setTimeout(() => { try { if(G.on && S.phase === 'post' && !document.querySelector('#overlay.show #reward .card') && !gemScreenOn()) postFlow(); } catch(e){ console.error(e); } }, 700)); }},
-  {id:'rew', mark:['reward', 'rarity'], text:'Pick a card for your deck. The label under each card shows its rarity: rarer cards are stronger. Skip and Reroll are locked this time.', holes:() => [document.getElementById('reward')],
+  {id:'rew', w:640, slot:[{x:320, y:614}], mark:['reward', 'rarity'], text:'Pick a card for your deck. The label under each card shows its rarity: rarer cards are stronger. Skip and Reroll are locked this time.', holes:() => [document.getElementById('reward')],
     when:() => S.phase === 'post' && !!document.querySelector('#overlay.show #reward .card') && !busy(), done:() => !!(S.post && S.post.knight && S.post.knight.picked)},
-  {id:'gem', mark:['gem_first', 'socket'], text:'You found a gem! Drag it onto a glowing card to socket it. The gem on an Attack adds damage.',
+  {id:'gem', w:250, slot:[{x:28, y:318}], mark:['gem_first', 'socket'], text:'You found a gem! Drag it onto a glowing card to socket it. The gem on an Attack adds damage.',
     holes:() => [document.querySelector('#gsBag .gxt'), gemTarget()].filter(Boolean), arrow:() => [document.querySelector('#gsBag .gxt'), gemTarget()],
     when:() => gemScreenOn() && !busy() && !!document.querySelector('#gsBag .gxt') && !!gemTarget(), done:() => { if(gemmed()){ if(!G.gemAt) G.gemAt = now(); return true; } return false; }},
-  {id:'slots', text:'Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.', btn:'Next', block:true, holes:() => [gemmedEl()].filter(Boolean),
+  {id:'slots', w:250, slot:[{x:28, y:318}], text:'Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.', btn:'Next', block:true, holes:() => [gemmedEl()].filter(Boolean),
     when:() => gemScreenOn() && !busy() && gemmed() && G.gemAt && now() - G.gemAt > 1300},
-  {id:'fuse', mark:['fuse'], text:'Found 3 gems of the same rarity? Fuse them in this tab into 1 gem of the next rarity.', btn:'Next', block:true, holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
+  {id:'fuse', w:250, slot:[{x:28, y:318}], mark:['fuse'], text:'Found 3 gems of the same rarity? Fuse them in this tab into 1 gem of the next rarity.', btn:'Next', block:true, holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
     when:() => gemScreenOn() && !busy()},
-  {id:'leave', text:'All set. Press Leave to head into the next fight.', holes:() => [document.getElementById('gsContinue')].filter(Boolean), when:() => gemScreenOn() && !busy(), done:() => G.fight === 2 && S.phase === 'hero'},
+  {id:'leave', w:250, slot:[{x:28, y:318}], text:'All set. Press Leave to head into the next fight.', holes:() => [document.getElementById('gsContinue')].filter(Boolean), when:() => gemScreenOn() && !busy(), done:() => G.fight === 2 && S.phase === 'hero'},
   {id:'go2', text:'Your turn now. No more hints. Good luck!', btn:"Let's go", block:true, center:true, when:() => G.fight === 2 && calm() && hero() && hero().hand.length >= 5, onDone:() => { G.free = true; }},
   {id:'free', free:true, allow:'*', allowEnd:true}
 ];
@@ -158,47 +158,63 @@ function setArrow(pair){
   arrowEl.innerHTML = `<g><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#0d0a1c" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 10"/><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10"/>
     <path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#0d0a1c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#ffc93c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
-function buildBubble(plate, html, btns){
+function buildBubble(plate, html, btns, w){
   if(bubEl) bubEl.remove();
-  bubEl = document.createElement('div'); bubEl.className = 'tutBub';
+  bubEl = document.createElement('div'); bubEl.className = 'tutBub'; if(w) bubEl.style.width = w + 'px';
   bubEl.innerHTML = `<div class="tutPlate"></div><div class="tutTxt"></div><div class="tutHint" style="display:none">${T.hint}</div><div class="tutBtns"></div><i class="tutTail"></i>`;
   bubEl.querySelector('.tutPlate').textContent = plate; bubEl.querySelector('.tutTxt').innerHTML = html;
   const bx = bubEl.querySelector('.tutBtns');
   (btns || []).forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.id = b.id || ''; if(b.dis) e.disabled = true; e.onclick = ev => { ev.stopPropagation(); b.fn(); }; bx.appendChild(e); });
   L.appendChild(bubEl); return bubEl;
 }
-function placeBubble(anchor, holes, center){
-  const W = 1280, H = stageH(), bw = bubEl.offsetWidth, bh = bubEl.offsetHeight, tail = bubEl.querySelector('.tutTail');
-  const avoidH = holes.map(r => ({x:r.x - 8, y:r.y - 8, w:r.w + 16, h:r.h + 16}));
-  const soft = [...document.querySelectorAll('#playerSide .unit,#enemySide .unit:not(.dead)')].map(rectOf);
-  const hd = document.getElementById('hand'); if(hd) soft.push(rectOf(hd));
-  const et = document.getElementById('endTurn'); if(et) soft.push(rectOf(et));
-  const sk = skipEl && skipEl.isConnected ? [rectOf(skipEl)] : [];
-  let cands = [];
-  if(center || !anchor){ cands.push({x:(W - bw) / 2, y:(H - bh) / 2 - 20}); }
-  else {
-    const a = anchor, g = 20;
-    for(const off of [0, -90, 90, -180, 180]){
-      cands.push({x:a.x + a.w + g, y:a.y + a.h / 2 - bh / 2 + off}, {x:a.x - bw - g, y:a.y + a.h / 2 - bh / 2 + off},
-        {x:a.x + a.w / 2 - bw / 2 + off, y:a.y - bh - g}, {x:a.x + a.w / 2 - bw / 2 + off, y:a.y + a.h + g});
-    }
-    cands.push({x:(W - bw) / 2, y:70}, {x:40, y:90}, {x:W - bw - 40, y:90}, {x:40, y:200}, {x:W - bw - 40, y:200});
-  }
+/* ---------- Platzierung: harte Hindernisse (HP-Leisten, Absichten, Status, Titel, Knoepfe ...) und freie Stelle per Raster ---------- */
+const visEl = el => { if(!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); if(r.width < 3 || r.height < 3) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > .05; };
+const FIGHT_HARD = '.unit .hp,.unit .intent,.unit .statuses,.unit .incoming,.unit .energy,.unit .uname,.unit .blockb,.unit .dmgprev,.unit .servants,.unit .shiftctr,.unit .hudstack > *,#endTurn,#drawPile,#discardPile,#hand .card,#leftDock .hsw,.tutSkip';
+const SCREEN_LEAF = 'h1,h2,h3,p,button,.card,.door,.ev2-obj,.gxt,.herohead,.mrow,.campopt,.gxtab,.shx-head,small';
+function hardRects(){
+  const out = [{x:0, y:0, w:1280, h:56}], add = (sel, root) => (root || document).querySelectorAll(sel).forEach(el => { if(el.closest('#tutLayer,#tipLayer') && !el.classList.contains('tutSkip')) return; if(!visEl(el)) return; const r = rectOf(el); if(r.w > 3 && r.h > 3) out.push(r); });
+  const gem = document.getElementById('gemScreen'), ov = document.getElementById('overlay'), rs = document.getElementById('roomScreen');
+  if(gem && gem.classList.contains('show')) { add('#gsKick,#gsTitle,#gsTabs button,#gsHint,#gsContinue,#gsBag .gxt,#gsDeck .card,.tutSkip'); }
+  else if(ov && ov.classList.contains('show')) { add(SCREEN_LEAF, document.getElementById('panel')); add('.tutSkip'); }
+  else if(rs && rs.classList.contains('show')) { add(SCREEN_LEAF, rs); add('.tutSkip'); }
+  else add(FIGHT_HARD);
+  return out;
+}
+const rgap = (a, b) => Math.hypot(Math.max(0, Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w))), Math.max(0, Math.max(a.y - (b.y + b.h), b.y - (a.y + a.h))));
+/* o: {anchor, extra:[rect], pref:{x,y}, slots:[{x,y}]} -> {x,y,hit} */
+function findSpot(bw, bh, o){
+  o = o || {}; const W = 1280, H = stageH(), hard = hardRects().concat(o.extra || []);
+  const hitOf = r => { let t = 0; for(const h of hard) t += ovl(r, h); return t; };
+  /* das Holzschild ragt 16 px ueber und 8 px links aus der Blase heraus: gehoert zur belegten Flaeche */
+  const box = (x, y) => ({x:x - 12, y:y - 22, w:bw + 12, h:bh + 22});
+  for(const sl of (o.slots || [])){ if(sl.y + bh <= H - 4 && sl.x + bw <= W - 4 && hitOf(box(sl.x, sl.y)) === 0) return {x:sl.x, y:sl.y, hit:0}; }
+  const soft = [...document.querySelectorAll('#playerSide .unit,#enemySide .unit:not(.dead)')].filter(visEl).map(rectOf);
+  const a = o.anchor, pref = o.pref || (a ? null : {x:(W - bw) / 2, y:74});
   let best = null;
-  for(const c of cands){
-    const x = Math.max(8, Math.min(W - bw - 8, c.x)), y = Math.max(60, Math.min(H - bh - 8, c.y)), r = {x, y, w:bw, h:bh};
-    let sc = Math.abs(x - c.x) + Math.abs(y - c.y);
-    for(const o of avoidH) sc += ovl(r, o) * 12; for(const o of soft) sc += ovl(r, o) * 2; for(const o of sk) sc += ovl(r, o) * 20;
-    if(anchor) sc += Math.hypot(x + bw / 2 - (anchor.x + anchor.w / 2), y + bh / 2 - (anchor.y + anchor.h / 2)) * .05;
-    if(!best || sc < best.sc) best = {sc, x, y};
+  for(let y = 74; y <= H - bh - 6; y += 8) for(let x = 14; x <= W - bw - 6; x += 4){
+    const r = {x, y, w:bw, h:bh}, hit = hitOf(box(x, y)); if(best && best.hit === 0 && hit > 0) continue;
+    let sc = pref ? Math.hypot(x - pref.x, y - pref.y) : rgap(r, a) * 3 + Math.hypot(x + bw / 2 - (a.x + a.w / 2), y + bh / 2 - (a.y + a.h / 2)) * .08;
+    for(const u of soft) sc += ovl(r, u) * .02;
+    if(!best || (hit === 0 && best.hit > 0) || (hit === best.hit ? sc < best.sc : hit < best.hit && best.hit > 0)) best = {x, y, hit, sc};
   }
-  bubEl.style.left = best.x + 'px'; bubEl.style.top = best.y + 'px';
+  return best || {x:(W - bw) / 2, y:74, hit:1};
+}
+window.tutFindSpot = findSpot; window.tutHardRects = hardRects;
+function placeBubble(anchor, holes, center, slots){
+  const W = 1280, H = stageH(), bw = bubEl.offsetWidth, bh = bubEl.offsetHeight, tail = bubEl.querySelector('.tutTail');
+  const sig = [bw, bh, H, S.phase, anchor ? [anchor.x | 0, anchor.y | 0, anchor.w | 0, anchor.h | 0].join() : '', holes.map(r => [r.x | 0, r.y | 0, r.w | 0, r.h | 0].join()).join('/'), center ? 1 : 0].join('|');
+  if(bubEl._sig === sig && now() - bubEl._sigT < 500) return;
+  bubEl._sig = sig; bubEl._sigT = now();
+  const pad = (r, g) => ({x:r.x - g, y:r.y - g, w:r.w + 2 * g, h:r.h + 2 * g}), extra = holes.map(r => pad(r, 8));
+  if(anchor && !center) extra.push(pad(anchor, 6));
+  const sp = findSpot(bw, bh, {anchor:center ? null : anchor, extra, pref:center ? {x:(W - bw) / 2, y:(H - bh) / 2 - 20} : null, slots});
+  bubEl.style.left = sp.x + 'px'; bubEl.style.top = sp.y + 'px';
   /* Spitze zum Ziel */
   if(anchor && !center){
-    const cx = best.x + bw / 2, cy = best.y + bh / 2, ax = anchor.x + anchor.w / 2, ay = anchor.y + anchor.h / 2, dx = ax - cx, dy = ay - cy;
+    const cx = sp.x + bw / 2, cy = sp.y + bh / 2, ax = anchor.x + anchor.w / 2, ay = anchor.y + anchor.h / 2, dx = ax - cx, dy = ay - cy;
     tail.style.display = '';
-    if(Math.abs(dx) / bw > Math.abs(dy) / bh){ const right = dx > 0; tail.style.top = Math.max(14, Math.min(bh - 28, ay - best.y - 7)) + 'px'; tail.style.left = right ? (bw - 9) + 'px' : '-9px'; tail.style.borderWidth = right ? '3px 3px 0 0' : '0 0 3px 3px'; tail.style.bottom = ''; }
-    else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - best.x - 7)) + 'px'; tail.style.top = down ? (bh - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
+    if(Math.abs(dx) / bw > Math.abs(dy) / bh){ const right = dx > 0; tail.style.top = Math.max(14, Math.min(bh - 28, ay - sp.y - 7)) + 'px'; tail.style.left = right ? (bw - 9) + 'px' : '-9px'; tail.style.borderWidth = right ? '3px 3px 0 0' : '0 0 3px 3px'; tail.style.bottom = ''; }
+    else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - sp.x - 7)) + 'px'; tail.style.top = down ? (bh - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
   } else tail.style.display = 'none';
 }
 function clearVisuals(){
@@ -278,7 +294,7 @@ function loop(){
   blockEl.style.display = s.block ? '' : 'none';
   if(key !== shownKey){
     shownKey = key; const hint = bubEl && bubEl.querySelector('.tutHint') && bubEl.querySelector('.tutHint').style.display !== 'none';
-    buildBubble(plateOf(s), hl(txt), showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : []);
+    buildBubble(plateOf(s), hl(txt), showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : [], s.w);
     if(hint || s.hinted){ const h = bubEl.querySelector('.tutHint'); if(h) h.style.display = s.hinted ? '' : 'none'; }
   }
   const full = !s.nodim;
@@ -286,7 +302,7 @@ function loop(){
   setRings(holes, G.idle20);
   setArrow(arrow && arrow[0] && arrow[1] ? arrow : null);
   const anchorEl = s.anchor ? s.anchor() : holesEl[0];
-  placeBubble(anchorEl ? rectOf(anchorEl) : null, holes, s.center);
+  placeBubble(anchorEl ? rectOf(anchorEl) : null, holes, s.center, s.slot);
 }
 
 /* ---------- Eingabe-Gates (außen um die Spiel-Funktionen) ---------- */
@@ -317,19 +333,21 @@ function install(){
     const mvOf = (id, name) => { const m = BT[id].moves.find(x => x.name === name), it = {}; for(const [k, v] of Object.entries(m)) if(!['w', 'if', 'cd', 'minTier', 'up'].includes(k)) it[k] = v; return it; };
     if(G.fight === 2){
       /* Kampf 2 (frei spielbar): Oakshield Sapling 30 HP vorn, Reed Archer 20 HP hinten. Absichten fest, Schaden per Skript */
-      const O2 = mk('oakshield', 30, t => t === 1 ? mvOf('oakshield', 'Branch Bash') : mvOf('oakshield', 'Swipe')), R2 = mk('reedarcher', 20, t => t === 2 ? mvOf('reedarcher', 'Steady Aim') : mvOf('reedarcher', 'Aimed Shot'));
-      O2.tutDmg = t => t === 1 ? 12 : 8; R2.tutDmg = t => t >= 3 ? 14 : 12;
+      const O2 = mk('oakshield', 55, t => t === 1 ? mvOf('oakshield', 'Branch Bash') : mvOf('oakshield', 'Swipe')), R2 = mk('reedarcher', 30, t => t === 2 ? mvOf('reedarcher', 'Steady Aim') : mvOf('reedarcher', 'Aimed Shot'));
+      O2.tutDmg = t => t === 1 ? 16 : 13; R2.tutDmg = t => t >= 3 ? 18 : 16;
       return {list:[O2, R2], special:null};
     }
     const L1 = mk('dewlily', 9, () => mvOf('dewlily', 'Petal Slap')), A1 = mk('reedarcher', 24, t => t === 2 ? mvOf('reedarcher', 'Steady Aim') : mvOf('reedarcher', 'Aimed Shot'));
     L1.tutDmg = 6; A1.tutDmg = 12;
     return {list:[L1, A1], special:null};
   };
+  /* HP-Untergrenze 1: der Held faellt im Tutorial nie (Spiel-Haken ferryRevive, wird vor dem Tod gefragt) */
+  const _fr = ferryRevive; ferryRevive = function(h){ if(G.on && h && h.hero && !h.ally){ h.hp = Math.max(1, h.hp); updateUnit(h); return true; } return _fr.apply(this, arguments); };
   const _ri = rollIntent;
   rollIntent = function(e){
     if(!G.on || !e || !e.tut) return _ri.apply(this, arguments);
     S.groupMult = 1; const r = _ri.apply(this, arguments);
-    try { if(G.fight === 2){ const h = hero(); if(h && h.hp < 27){ h.hp = 27; updateUnit(h); } } if(e.intent && e.intent.dmg) e.intent.dmg = typeof e.tutDmg === 'function' ? e.tutDmg(e.turn) : e.tutDmg; if(e.intent && e.intent.block && e.intent.name === 'Steady Aim') e.intent.block = 4; updateUnit(e); } catch(x){}
+    try { if(e.intent && e.intent.dmg) e.intent.dmg = typeof e.tutDmg === 'function' ? e.tutDmg(e.turn) : e.tutDmg; if(e.intent && e.intent.block && e.intent.name === 'Steady Aim') e.intent.block = 4; updateUnit(e); } catch(x){}
     return r;
   };
   const _oo = openingOrder;

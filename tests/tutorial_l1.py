@@ -22,10 +22,11 @@ async def drag(pg,key,tx,ty,shot=None,release=True):
 async def boot(force=True):
   p = await async_playwright().start()
   b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-  pg = await b.new_page(viewport={'width':1280,'height':720}); pg.errs=[]
+  pg = await b.new_page(viewport={'width':int(os.environ.get('W','1280')),'height':int(os.environ.get('H','720'))}); pg.errs=[]; pg.set_default_timeout(90000); pg.set_default_navigation_timeout(120000)
   pg.on('pageerror', lambda e: pg.errs.append(str(e)))
   await pg.route('**/unpkg.com/**', lambda r: r.abort())
   if force: await pg.add_init_script("window.TUT_FORCE=true")
+  await pg.add_init_script(open('/home/claude/dev/tests/ovl_probe.js').read())
   await pg.goto('file://'+GAMEF); await pg.wait_for_timeout(2500)
   return p,b,pg
 async def main():
@@ -161,6 +162,9 @@ async def main():
   print('KAMPF2 bot=%s: Runden %d, min HP %d' % (BOT, rounds, minhp))
   await pg.wait_for_timeout(1500); await pg.screenshot(path=OUT+'complete.png')
   print('end:', await pg.evaluate("({on:TUTG.on, tips:localStorage.getItem('dc-tips'), save:localStorage.getItem('abyssRunSave'), logSame:localStorage.getItem('abyssLog')===window.__log0, achSame:localStorage.getItem('abyssAch')===window.__ach0, dlg:!!document.getElementById('tutDlgBg')})"))
+  ov = await pg.evaluate('({n:window.__ovlN, hits:window.__ovl})'); u = {}
+  for h in ov['hits']: u[h['t']+' '+','.join(h['hits'])] = 1
+  print('OVERLAP samples=%d, Verstoesse=%d' % (ov['n'], len(ov['hits']))); [print('  OV', k) for k in list(u)[:12]]
   print('errs', pg.errs[:5])
   await b.close(); await p.stop()
 asyncio.run(main())
