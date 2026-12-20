@@ -110,6 +110,13 @@ function malViolates(h, c, target){                                       // Ver
   if(A.includes('fealty') && malHeralds().length){ let aoe = false; try { const s = stats(c); aoe = !!(s.aoe && ((s.dmg || 0) > 0 || (s.hits || 0) > 0)); } catch(x){} if(aoe) return true; }   // Nutzer 05.12.: Flaechenkarten treffen die Heralds mit
   return false;
 }
+/* 20.12. (Nutzer): Zufallsangriffe (Karte random oder Drunk-Master-Passiv) koennen einen Herald treffen -> in der Hand ebenfalls rot markieren.
+   Lowest-HP-Karten (Bottle Smash) nur, wenn ihr festes Ziel ein Herald ist. Nur Anzeige, Condemned gibt es erst beim echten Treffer. */
+function malMayHitHerald(h, c){
+  try { const e = malBoss(); if(!e || !malActive(e).includes('fealty') || !malHeralds().length) return false;
+    const d = cardD(c); if(d.type !== 'attack') return false; const s = stats(c);
+    if(typeof lowHpCard === 'function' && lowHpCard(c)){ const t = lowestHpEnemy(S.enemies.filter(x => !x.dead)); return !!(t && t.herald); }
+    return !!(s.random || h.spec === 'drunkmaster'); } catch(x){ return false; } }
 function malCondemn(h){
   const e = malBoss(); if(!e || !h || h.dead || PREVIEW) return;
   e.malViol = e.malViol || {}; if(e.malViol[h.id]) return; e.malViol[h.id] = 1;
@@ -134,7 +141,7 @@ function malCondemn(h){
     return _et.apply(this, arguments); }; }
 { const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments);
     try { if(!PREVIEW){ const e = malBoss(), h = S.phase === 'hero' ? (typeof peekHero === 'function' && peekHero() || activeHero()) : null;
-      document.querySelectorAll('#hand .card').forEach(el => el.classList.toggle('decreeViol', !!(e && h && el._card && malViolates(h, el._card, null)))); } } catch(x){}
+      document.querySelectorAll('#hand .card').forEach(el => el.classList.toggle('decreeViol', !!(e && h && el._card && (malViolates(h, el._card, null) || malMayHitHerald(h, el._card))))); } } catch(x){}
     return r; }; }
 { const st = document.createElement('style'); st.textContent = '#hand .card.decreeViol{outline:2px solid #c8283a;outline-offset:-2px;box-shadow:0 0 10px #c8283a99}'; document.head.appendChild(st); }
 { const _at = atkTargets; atkTargets = function(e, it){ if(it && it.exec) return formationLiving().filter(h => (h.status.condemned || 0) > 0).map(h => [h, 1]); return _at.apply(this, arguments); }; }
