@@ -166,6 +166,7 @@ async def main():
   print('end:', await pg.evaluate("({on:TUTG.on, tips:localStorage.getItem('dc-tips'), save:localStorage.getItem('abyssRunSave'), logSame:localStorage.getItem('abyssLog')===window.__log0, achSame:localStorage.getItem('abyssAch')===window.__ach0, dlg:!!document.getElementById('tutDlgBg')})"))
   ov = await pg.evaluate('({n:window.__ovlN, hits:window.__ovl})'); u = {}
   for h in ov['hits']: u[h['t']+' '+','.join(h['hits'])] = 1
+  jm = await pg.evaluate('({j:window.__jump||{}, a:window.__arrowHit||[]})'); print('SPRINGEN', {k:v for k,v in jm['j'].items() if v>=1} or 'keins', '| PFEIL UEBER BLASE', jm['a'] or 'keins')
   print('OVERLAP samples=%d, Verstoesse=%d' % (ov['n'], len(ov['hits']))); [print('  OV', k) for k in list(u)[:12]]
   print('errs', pg.errs[:5])
   await b.close(); await p.stop()

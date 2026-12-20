@@ -133,27 +133,37 @@ function layer(){
   dimPath = L.querySelector('path'); stageEl().appendChild(L); return L;
 }
 function rectOf(el){ const sc = stageScale(), st = stageEl().getBoundingClientRect(), r = el.getBoundingClientRect(); return {x:(r.left - st.left) / sc, y:(r.top - st.top) / sc, w:r.width / sc, h:r.height / sc}; }
+/* Leuchtrahmen/Loch: ganze sichtbare Flaeche inkl. herausragender Teile (Kostenkugel, Nummern-Abzeichen, Hover-Vergroesserung), hoechstens 60 px ueber den Rand hinaus */
+function fullRect(el){
+  const sc = stageScale(), st = stageEl().getBoundingClientRect(), b = el.getBoundingClientRect();
+  let l = b.left, t = b.top, r = b.right, bo = b.bottom; const m = 60 * sc;
+  el.querySelectorAll('*').forEach(d => { const q = d.getBoundingClientRect(); if(q.width < 2 || q.height < 2) return;
+    l = Math.min(l, Math.max(q.left, b.left - m)); t = Math.min(t, Math.max(q.top, b.top - m)); r = Math.max(r, Math.min(q.right, b.right + m)); bo = Math.max(bo, Math.min(q.bottom, b.bottom + m)); });
+  return {x:(l - st.left) / sc, y:(t - st.top) / sc, w:(r - l) / sc, h:(bo - t) / sc};
+}
 window.tutRectOf = rectOf;
 const ovl = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 function setDim(rects, full){
   const svg = L.querySelector('svg.tutDim'), H = stageH(); svg.setAttribute('viewBox', `0 0 1280 ${H}`);
   let d = `M0 0H1280V${H}H0Z`;
-  for(const r of rects){ const x = r.x - 5, y = r.y - 5, w = r.w + 10, h = r.h + 10, q = 9; d += `M${x + q} ${y}H${x + w - q}Q${x + w} ${y} ${x + w} ${y + q}V${y + h - q}Q${x + w} ${y + h} ${x + w - q} ${y + h}H${x + q}Q${x} ${y + h} ${x} ${y + h - q}V${y + q}Q${x} ${y} ${x + q} ${y}Z`; }
+  for(const r of rects){ const x = r.x - 8, y = r.y - 8, w = r.w + 16, h = r.h + 16, q = 9; d += `M${x + q} ${y}H${x + w - q}Q${x + w} ${y} ${x + w} ${y + q}V${y + h - q}Q${x + w} ${y + h} ${x + w - q} ${y + h}H${x + q}Q${x} ${y + h} ${x} ${y + h - q}V${y + q}Q${x} ${y} ${x + q} ${y}Z`; }
   dimPath.setAttribute('d', d); svg.classList.toggle('on', !!full);
 }
 function setRings(rects, hurry){
   while(ringEls.length < rects.length){ const r = document.createElement('div'); r.className = 'tutRing'; L.appendChild(r); ringEls.push(r); }
   ringEls.forEach((el, i) => { const r = rects[i]; if(!r){ el.style.display = 'none'; return; } el.style.display = ''; el.classList.toggle('hurry', !!hurry);
-    el.style.left = (r.x - 5) + 'px'; el.style.top = (r.y - 5) + 'px'; el.style.width = (r.w + 10) + 'px'; el.style.height = (r.h + 10) + 'px'; });
+    el.style.left = (r.x - 8) + 'px'; el.style.top = (r.y - 8) + 'px'; el.style.width = (r.w + 16) + 'px'; el.style.height = (r.h + 16) + 'px'; });
 }
+let arrowPts = null;   /* Punkte auf der Pfeilkurve: die Blase darf den Pfeil nicht ueberdecken */
 function setArrow(pair){
-  if(!pair){ if(arrowEl) arrowEl.style.display = 'none'; return; }
+  if(!pair){ arrowPts = null; if(arrowEl) arrowEl.style.display = 'none'; return; }
   if(!arrowEl){ arrowEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); arrowEl.setAttribute('class', 'tutArrow'); L.appendChild(arrowEl); }
   arrowEl.style.display = ''; arrowEl.setAttribute('viewBox', `0 0 1280 ${stageH()}`);
   const a = rectOf(pair[0]), b = rectOf(pair[1]);
   const x1 = a.x + a.w / 2, y1 = a.y + 4, x2 = b.x + b.w / 2, y2 = b.y + b.h * .55;
   const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
   const ex = x2 - ux * 30, ey = y2 - uy * 30, cx = (x1 + ex) / 2 + 40, cy = (y1 + ey) / 2 - 60;
+  arrowPts = []; for(let i = 0; i <= 24; i++){ const t = i / 24, u = 1 - t; arrowPts.push([u * u * x1 + 2 * u * t * cx + t * t * ex, u * u * y1 + 2 * u * t * cy + t * t * ey]); }
   const ang = Math.atan2(ey - cy, ex - cx), h1 = [ex - Math.cos(ang - .45) * 20, ey - Math.sin(ang - .45) * 20], h2 = [ex - Math.cos(ang + .45) * 20, ey - Math.sin(ang + .45) * 20];
   arrowEl.innerHTML = `<g><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#0d0a1c" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 10"/><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10"/>
     <path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#0d0a1c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#ffc93c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
@@ -202,12 +212,16 @@ function findSpot(bw, bh, o){
 window.tutFindSpot = findSpot; window.tutHardRects = hardRects;
 function placeBubble(anchor, holes, center, slots){
   const W = 1280, H = stageH(), bw = bubEl.offsetWidth, bh = bubEl.offsetHeight, tail = bubEl.querySelector('.tutTail');
-  const sig = [bw, bh, H, S.phase, anchor ? [anchor.x | 0, anchor.y | 0, anchor.w | 0, anchor.h | 0].join() : '', holes.map(r => [r.x | 0, r.y | 0, r.w | 0, r.h | 0].join()).join('/'), center ? 1 : 0].join('|');
+  const sig = [bw, bh, H, S.phase, anchor ? [anchor.x | 0, anchor.y | 0, anchor.w | 0, anchor.h | 0].join() : '', holes.map(r => [r.x | 0, r.y | 0, r.w | 0, r.h | 0].join()).join('/'), center ? 1 : 0, arrowPts ? arrowPts.map(p => (p[0] | 0) + ',' + (p[1] | 0)).join(' ') : ''].join('|');
   if(bubEl._sig === sig && now() - bubEl._sigT < 500) return;
   bubEl._sig = sig; bubEl._sigT = now();
   const pad = (r, g) => ({x:r.x - g, y:r.y - g, w:r.w + 2 * g, h:r.h + 2 * g}), extra = holes.map(r => pad(r, 8));
   if(anchor && !center) extra.push(pad(anchor, 6));
-  const sp = findSpot(bw, bh, {anchor:center ? null : anchor, extra, pref:center ? {x:(W - bw) / 2, y:(H - bh) / 2 - 20} : null, slots});
+  if(arrowPts) arrowPts.forEach(p => extra.push({x:p[0] - 12, y:p[1] - 12, w:24, h:24}));
+  /* fester Platz: die bisherige Stelle bleibt, solange sie frei ist (kein Hin- und Herspringen bei Animationen) */
+  const prev = bubEl._pos && bubEl._pos.bw === bw && bubEl._pos.bh === bh ? [{x:bubEl._pos.x, y:bubEl._pos.y}] : [];
+  const sp = findSpot(bw, bh, {anchor:center ? null : anchor, extra, pref:center ? {x:(W - bw) / 2, y:(H - bh) / 2 - 20} : null, slots:prev.concat(slots || [])});
+  bubEl._pos = {x:sp.x, y:sp.y, bw, bh};
   bubEl.style.left = sp.x + 'px'; bubEl.style.top = sp.y + 'px';
   /* Spitze zum Ziel */
   if(anchor && !center){
@@ -285,7 +299,7 @@ function loop(){
   if(s.btn && !s.done && G.pressed){ return goNext(); }
   if(s.btn && s.done && G.pressed){ return goNext(); }
   /* Darstellung */
-  const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = holesEl.map(rectOf);
+  const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = holesEl.map(fullRect);
   const arrow = s.arrow && !((typeof DRAG !== 'undefined' && DRAG.active)) ? s.arrow() : null;
   const txt = typeof s.text === 'function' ? s.text() : s.text;
   const showBtn = s.btn && (!s.fallbackBtn || !s.done || now() - s.t0 > s.fallbackBtn);
@@ -425,7 +439,7 @@ async function tutStart(){
   STEPS.forEach(s => { s.t0 = 0; s.hinted = false; s.shownOnce = false; });
   guards(true); install();
   G.seenBak = [...SEEN]; G.endAsk = OPT.endAsk; OPT.endAsk = 0;
-  dispatch({t:'start', seed:20261219, roles:{knight:'host'}, party:['knight'], specs:{knight:'barbarian'}, mode:'solo'});
+  dispatch({t:'start', seed:20261219, roles:{knight:'host'}, party:['knight'], specs:{knight:'barbarian'}, mode:'solo', difficulty:'normal', diffMods:[]});   /* immer Normal ohne Modifikatoren, egal was im Hauptmenue gewaehlt ist */
   for(let i = 0; i < 100 && !(S.runActive && hero() && !busy()); i++) await sleepMs(40);
   S.room = 1; try { updateBiomeLabel(); } catch(e){}
   layer(); clearVisuals(); cur = null; shownKey = '';

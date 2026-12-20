@@ -21,3 +21,17 @@ setInterval(() => {
   if(hits.length) window.__ovl.push({t:(bub.querySelector('.tutTxt,.tipTxt') || {}).textContent.slice(0, 40), hits:hits.slice(0, 4)});
 }, 250);
 })();
+/* Zusatz 20.12.: Springen (Blase wechselt bei gleichem Text die Stelle) und Pfeil ueber der Blase. Ergebnis in window.__jump {text: Anzahl Wechsel}, window.__arrowHit [text] */
+window.__jump = {}; window.__arrowHit = [];
+(() => { let lastT = null, lastP = null;
+setInterval(() => {
+  const bub = document.querySelector('#tutLayer .tutBub, #tipLayer .tipBub'); if(!bub || bub.style.visibility === 'hidden'){ lastT = null; return; }
+  const tx = ((bub.querySelector('.tutTxt,.tipTxt') || {}).textContent || '').slice(0, 50), p = bub.style.left + '/' + bub.style.top;
+  if(tx === lastT && p !== lastP) window.__jump[tx] = (window.__jump[tx] || 0) + 1;
+  lastT = tx; lastP = p;
+  const svg = document.querySelector('#tutLayer svg.tutArrow'); if(!svg || svg.style.display === 'none') return;
+  const path = svg.querySelector('path'); if(!path) return; const br = bub.getBoundingClientRect(), m = path.getScreenCTM(); if(!m) return;
+  const L = path.getTotalLength(); let hit = 0;
+  for(let i = 1; i < 30; i++){ const q = path.getPointAtLength(L * i / 30), x = m.a * q.x + m.c * q.y + m.e, y = m.b * q.x + m.d * q.y + m.f; if(x > br.left && x < br.right && y > br.top && y < br.bottom) hit++; }
+  if(hit && !window.__arrowHit.includes(tx)) window.__arrowHit.push(tx);
+}, 120); })();
