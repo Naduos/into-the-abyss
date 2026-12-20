@@ -36,7 +36,7 @@ async def boot(p, specs, hard=False, seed=7, hp=150, vw=1280, vh=720, deck=None)
     await pg.evaluate(P2); await pg.wait_for_timeout(5000); await wait_hero(pg)
     await pg.evaluate("document.querySelectorAll('.gxboss,.banner').forEach(x=>x.remove())")
     return b, pg, errs, warns
-NEUTRAL = "(async()=>{ if(!window.__tt){ window.__tt=1; const _t=startTeamTurn; startTeamTurn=function(){ window.__hpTT=Object.fromEntries(heroList().map(h=>[h.id,h.hp])); return _t.apply(this,arguments); }; } const B=S.enemies.find(x=>x.key==='b_ommathra'); B.intentDone=true; heroList().forEach(h=>{ h.block=0; h.hp=h.maxHp; delete h.status.vulnerable; delete h.status.guard; delete h.status.invis; delete h.status.poison; delete h.status.burn; delete h.status.bleed; delete h.status.mark; updateUnit(h); }); OMECHO.PV.clear(); queueIncoming(); await sleep(30); await OMECHO.pvRefresh(); })()"
+NEUTRAL = "(async()=>{ if(!window.__tt){ window.__tt=1; const _t=startTeamTurn; startTeamTurn=function(){ window.__hpTT=Object.fromEntries(heroList().map(h=>[h.id,h.hp])); return _t.apply(this,arguments); }; } const B=S.enemies.find(x=>x.key==='b_ommathra'); B.intentDone=true; heroList().forEach(h=>{ h.block=0; h.hp=h.maxHp; delete h.status.vulnerable; delete h.status.guard; delete h.status.invis; delete h.status.poison; delete h.status.burn; delete h.status.bleed; delete h.status.mark; updateUnit(h); }); OMECHO.PV.clear(); OMECHO.PVT.clear(); queueIncoming(); await sleep(30); await OMECHO.pvRefresh(); })()"
 ENDT = "(async()=>{ for(const h of heroList()) if(!h.dead && !h.turnDone) await endHeroTurn(h); })()"
 async def round_cmp(pg):
     await pg.evaluate(NEUTRAL); await pg.wait_for_timeout(200)
@@ -103,7 +103,7 @@ async def main():
                 cap = 150 * (1 if hard else .75)
                 ok = all(sum(sum(v) for v in r['real'].values()) <= cap + 5 for r in post['runs']) and all(r['same'] for r in post['runs'])
                 chk(f'{"Hard" if hard else "Normal"}: aktiver Deckel {int(cap)} (Budget-Planung bzw. gleichmaessig gekuerzt, Vorschau = echt, jede Karte >= 1)', ok and all(min(v) >= 1 for r in post['runs'] for v in r['real'].values() if v), [(r['sp'], r['f'], {k:sum(v) for k, v in r['real'].items()}) for r in post['runs']])
-                await pg.evaluate("heroList().forEach(h=>{ h.dead=false; h.hp=h.maxHp; updateUnit(h); }); (()=>{ const e=OMECHO.echoes()[0]; const a=e.echo.pool.filter(d=>CARDS[d.k]&&CARDS[d.k].type==='attack'); const k=[0,1,2,3,4].map(i=>({...a[i%a.length],cost:1,x:0,ci:i})); e.intent={omEcho:1,name:'Mirror',cards:k}; e.echo.pr=S.round; e.intentDone=false; OMECHO.PV.clear(); })()")
+                await pg.evaluate("heroList().forEach(h=>{ h.dead=false; h.hp=h.maxHp; updateUnit(h); }); (()=>{ const e=OMECHO.echoes()[0]; const a=e.echo.pool.filter(d=>CARDS[d.k]&&CARDS[d.k].type==='attack'); const k=[0,1,2,3,4].map(i=>({...a[i%a.length],cost:1,x:0,ci:i})); e.intent={omEcho:1,name:'Mirror',cards:k}; e.echo.pr=S.round; e.intentDone=false; OMECHO.PV.clear(); OMECHO.PVT.clear(); })()")
                 pre, post, loss = await round_cmp(pg)
                 r0 = [r for r in post['runs'] if r['sp'] == 'gladiator']
                 chk(f'{"Hard" if hard else "Normal"}: Ueberschuss ueber dem Deckel wird gleichmaessig gekuerzt (f<1, Summe <= Deckel, Vorschau = echt)', r0 and r0[0]['f'] < 1 and sum(sum(v) for v in r0[0]['real'].values()) <= cap + 5 and r0[0]['same'], [(r['sp'], r['f'], r['real']) for r in r0])
@@ -172,7 +172,7 @@ async def main():
             r = await pg.evaluate("""(async()=>{ __heal(); const e=__E('dissrapper'); e.echo.px.sg={cheer:5,boo:5,turnCheer:0}; const card=e.echo.pool.find(d=>CARDS[d.k].type==='attack')||e.echo.pool[0]; e.intent=__mk([card.k]);
               const m=await OMECHO.measure(e); const rr={cards:{},hits:{},total:0,raw:0,extra:{},eff:{}}; await OMECHO.echoTurn(e,{f:m.f,live:false,rec:rr}); return {pv:m.r.hits, real:rr.hits}; })()""")
             chk('Diss-Rapper-Echo: Vorschau = echter Zug (Tumult)', json.dumps(r['pv'], sort_keys=True) == json.dumps(r['real'], sort_keys=True) and r['real'], r)
-            await pg.evaluate("__heal(); (()=>{ const e=__E('dissrapper'); e.status.sgOvation=1; OMECHO.PV.clear(); queueIncoming(); OMECHO.hoverOpen(e); })()"); await pg.wait_for_timeout(500)
+            await pg.evaluate("__heal(); (()=>{ const e=__E('dissrapper'); e.status.sgOvation=1; OMECHO.PV.clear(); OMECHO.PVT.clear(); queueIncoming(); OMECHO.hoverOpen(e); })()"); await pg.wait_for_timeout(500)
             await pg.screenshot(path='/tmp/p7d_diss.png'); await pg.evaluate("OMECHO.hoverClose()")
             chk('Spiegel-Mechaniken ohne Seitenfehler/Echo-Warnungen', not errs and not warns, (errs[:3], warns[:3]))
             await b.close()
@@ -214,7 +214,7 @@ async def main():
                 for i in range(200):
                     await pg.wait_for_timeout(250)
                     if await pg.evaluate("S.phase==='hero' && !busy()"): break
-            await pg.evaluate("(async()=>{ heroList().forEach(h=>{h.hp=h.maxHp; updateUnit(h)}); OMECHO.PV.clear(); queueIncoming(); await sleep(30); await OMECHO.pvRefresh(); for(const e of OMECHO.echoes()) updateUnit(e); })()")
+            await pg.evaluate("(async()=>{ heroList().forEach(h=>{h.hp=h.maxHp; updateUnit(h)}); OMECHO.PV.clear(); OMECHO.PVT.clear(); queueIncoming(); await sleep(30); await OMECHO.pvRefresh(); for(const e of OMECHO.echoes()) updateUnit(e); })()")
             await pg.wait_for_timeout(600)
             await pg.screenshot(path='/tmp/p7c_szene.png')
             for sp in ['knockout', 'stormweaver', 'dreamweaver']:

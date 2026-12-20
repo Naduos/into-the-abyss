@@ -775,5 +775,5 @@ addEventListener('resize', fitSoon);
 { const _uu2 = updateUnit; updateUnit = function(u){ const r = _uu2.apply(this, arguments); try { if(!PREVIEW && !MX && u && !u.hero && echoes().length) fitSoon(); } catch(x){} return r; }; }
 document.addEventListener('click', ev => { if(HV && !ev.target.closest('.om-echo-unit') && !ev.target.closest('#omEHover')) hoverClose(); });
 
-globalThis.OMECHO = {fitIntents, enter, shatter, els:elsOf, revive, isEcho:isE, echoes, planEcho, hoverOpen, hoverClose, echoCards, snapDeck, badOf, hitsFor, measure, sandbox, pvRefresh, PV, echoTurn, mxOpen, mxClose, MXget:() => MX, lastRun:null};
+globalThis.OMECHO = {fitIntents, enter, shatter, els:elsOf, revive, isEcho:isE, echoes, planEcho, hoverOpen, hoverClose, echoCards, snapDeck, badOf, hitsFor, measure, sandbox, pvRefresh, PV, PVT, echoTurn, mxOpen, mxClose, MXget:() => MX, lastRun:null};
 })();

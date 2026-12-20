@@ -191,10 +191,11 @@ window.nmSxTips = nmSxTips;
       const w = (u.status.gmWard || 0) > 0 ? 'gmWard' : (u.status.dbBlock || 0) > 0 ? 'dbBlock' : null;
       if(w){ u.status[w]--; if(!u.status[w]) delete u.status[w]; if(!PREVIEW){ floatText(u, 'Prevented!', 'blk'); updateUnit(u); } return; } } } catch(x){}
     return _as.apply(this, arguments); }; }
-/* Gestohlene Dornen: Held nimmt Schaden je Treffer (auch in PREVIEW) */
+/* Gestohlene Dornen: Held nimmt Schaden je Treffer (auch in PREVIEW).
+   20.12.: nicht bei Ommathra-Echos (t.echo) - deren gespiegelte Thorns wirken schon ueber passive.thorns (sonst doppelter Rueckschlag) */
 { const _dd = dealDamage; dealDamage = function(t, amount){
     const r = _dd.apply(this, arguments);
-    try { if(t && !t.hero && !t.dead && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit && !NMX.mute && amount > 0){
+    try { if(t && !t.hero && !t.echo && !t.dead && t.status && S.actor && S.actor.hero && !S.dotTick && !S._thornHit && !NMX.mute && amount > 0){
       const th = sxSum(t, 'thorn');
       if(th > 0){ const h = S.actor; S._thornHit = true; NMX.mute = true; try { if(!PREVIEW) floatText(h, 'Thorns!', 'status-f'); dealDamage(h, th); } finally { S._thornHit = false; NMX.mute = false; } if(!PREVIEW) try { checkHeroDeaths(); } catch(x){} } } } catch(x){ console.error('nm sx thorns', x); }
     return r; }; }
