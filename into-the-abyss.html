@@ -5797,7 +5797,7 @@ if(h.dead || h.spec !== 'knockout') return;
 h.status.fury = (h.status.fury || 0) + n; updateUnit(h);
 }
 const punchCardOf = h => h.deck.find(c => cardD(c).punchCard);
-const PUNCH_HP_PCT = 0.10, PUNCH_HEAL = 0.10, KO_BLOCK = 0.5, KO_MAXHP = 60;
+let PUNCH_HEAL = 0.10; const PUNCH_HP_PCT = 0.10, KO_BLOCK = 0.5, KO_MAXHP = 60;
 const punchTargets = () => { const t = alive().filter(e => !e.status.intangible); return (t.length ? t : alive()).slice().sort((a, b) => b.hp - a.hp); };
 const punchBase = (h, s) => s.punchDmg + (h.status.training || 0) + (h.status.strength || 0) + Math.round(h.maxHp * PUNCH_HP_PCT);
 async function knockoutPunch(h){
@@ -17301,7 +17301,7 @@ const ENEMY_HP_MULT = 1.75;
 const PARTY_HP = {1:0.38, 2:1, 3:1.8, 4:2.7};
 const partyHpMult = () => PARTY_HP[(S.party || []).length] || 1;
 const ELITE_FROM = 4, REMOVE_COST = 50, MIN_DECK = 10, CAMP_EVERY = 5, CAMP_HEAL = 0.3, REVIVE_HP = 0.25;
-const removeCost = h => Math.round((REMOVE_COST + 25 * ((h && h.removals) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));
+let removeCost = h => Math.round((REMOVE_COST + 25 * ((h && h.removals) || 0)) * (typeof dmPriceMul === 'function' ? dmPriceMul() : 1));
 const coinIcon = coinSVG;
 
 
@@ -17874,10 +17874,10 @@ function incomingFor(h){
 if(h.dead || S.phase !== 'hero' || !alive().length) return 0;
 const L = living(), taunter = tauntHero();
 const evades = h.status.invis && L.some(o => o !== h);
-const hitFor = (v, it) => !h.status.invis || (it && !INVIS_SINGLE.has(atkOf(it) || 'normal')) ? v : evades ? 0 : Math.floor(v * 0.5);
+const hitFor = (v0, it) => { const v = mcPrevRed(h, v0); return !h.status.invis || (it && !INVIS_SINGLE.has(atkOf(it) || 'normal')) ? v : evades ? 0 : Math.floor(v * 0.5); };
 const list = [];
 for(const e of alive()){
-if(e.frozen || e.mindStun || e.intentDone || !e.intent) continue;
+if(e.frozen || e.mindStun || e.intentDone || !e.intent) continue; MC_INC_E = e;
 const it = e.intent;
 if(it.needsAegis && !e.status.aegis) continue;
 try { if(typeof incPreHits === 'function') for(const xv of incPreHits(e, h)) list.push(hitFor(xv)); } catch(x){}
@@ -17902,7 +17902,7 @@ if(g > 0 && v > 0){ v = Math.ceil(v * (1 - Math.min(GUARD_MAX, g * GUARD_PCT)) -
 total += v; hitsOut.push(v);
 }
 h._incHits = hitsOut;
-return total + (h.status.intangible ? Math.min(1, h.status.poison || 0) : (h.status.poison || 0));
+{ const pz = mcPoisonTick(h, (h.status.poison || 0) > 0 ? (h.spec === 'deathbringer' ? Math.ceil(h.status.poison / 2) : h.status.poison) : 0); return total + (h.status.intangible ? Math.min(1, pz) : pz); }
 }
 const INC_ICON = {
 chainbrk:`<svg width="18" height="18" viewBox="0 0 24 24"><path d="M7.4 11V7.4a4.6 4.6 0 0 1 9-1.4" fill="none" stroke="#12051c" stroke-width="3.6" stroke-linecap="round"/><path d="M7.4 11V7.4a4.6 4.6 0 0 1 9-1.4" fill="none" stroke="#e8c060" stroke-width="2" stroke-linecap="round"/><path d="M4 10.5H20V20Q20 22 18 22H6Q4 22 4 20Z" fill="#3a2a4e" stroke="#12051c" stroke-width="1.3"/><path d="M5.2 11.7H18.8V19.8Q18.8 20.8 17.8 20.8H6.2Q5.2 20.8 5.2 19.8Z" fill="none" stroke="#e8c060" stroke-width="1.1"/><path d="M12.6 10.5L11 14L13.4 16L11.6 22" fill="none" stroke="#12051c" stroke-width="2.2" stroke-linejoin="round"/><path d="M12.6 10.5L11 14L13.4 16L11.6 22" fill="none" stroke="#d6a8ff" stroke-width="1" stroke-linejoin="round"/></svg>`,
@@ -19365,7 +19365,7 @@ const P = el.querySelector('.hpdot.pois'), B = el.querySelector('.hpdot.burn'), 
 const hp = Math.max(0, u.hp), M = u.maxHp || 1, st = u.status || {};
 let dpAg = !u.hero ? (st.aegis || 0) : 0;
 const it1 = v => { v = krDrIn(u, v); if(v <= 0) return 0; if(st.intangible) v = Math.min(v, 1); if(st.vulnerable) v = Math.round(v * VULN_MULT); const a = Math.min(dpAg, v); dpAg -= a; return v - a; };
-const pRaw = u.hero ? (u.spec === 'deathbringer' ? Math.ceil((st.poison || 0) / 2) : (st.poison || 0)) : Math.round((st.poison || 0) * (1 + (st.toxamp || 0) / 100));
+const pRaw = u.hero ? mcPoisonTick(u, u.spec === 'deathbringer' ? Math.ceil((st.poison || 0) / 2) : (st.poison || 0)) : Math.round((st.poison || 0) * (1 + (st.toxamp || 0) / 100));
 const bc = (h0, v) => { const c = !u.hero && typeof c3BossCapAt === 'function' ? c3BossCapAt(u, h0) : null; return c != null ? Math.min(v, h0 - c) : v; };
 const burn = bc(hp, Math.min(hp, it1(!u.hero && st.burn && typeof m2BurnTick === 'function' ? m2BurnTick(u) : (st.burn || 0)))), pois = bc(hp - burn, Math.min(hp - burn, it1(pRaw))), bleed = bc(hp - burn - pois, Math.min(hp - burn - pois, it1(st.bleed || 0)));
 u._dpAegUsed = !u.hero ? (st.aegis || 0) - dpAg : 0;
@@ -22296,7 +22296,7 @@ S.scoutLeft--;
 if(S.mapOpts.includes('elite')){ if(!S.eliteBag || !S.eliteBag.length) S.eliteBag = shuffle(BIOMES[S.biome].elites.slice()); S.scoutElite = S.eliteBag[S.eliteBag.length - 1]; }
 }
 const evDoorInfo = t => t === 'elite' && S.scoutElite && BE[S.scoutElite] ? `<div class="door-scout">Scouted: <b>${BE[S.scoutElite].name}</b></div>` : '';
-const campHeal = h => h && h.embrace ? .15 : (typeof isEasyDiff === 'function' && isEasyDiff() ? .4 : CAMP_HEAL);
+let campHeal = h => h && h.embrace ? .15 : (typeof isEasyDiff === 'function' && isEasyDiff() ? .4 : CAMP_HEAL);
 
 
 function caravanCamel(x, y, s, col, flip, pack, rider){
@@ -26378,7 +26378,7 @@ sendSync(d.me); toast(back || (vr && vr.rejoin) ? `${pName(free)} is back.` : `$
 listen('claim', msg => {
 const g = NET.guests[msg.peer];
 if(!g || S.runActive || !msg.data || !teamKeys().includes(msg.data.hero)) return;
-{ const _sp = c3SpClaim(g.slot, msg.data); if(lobbyClaim(g.slot, msg.data.hero, msg.data.spec) === 'ok' || _sp) g.ready = false; }
+{ const _sp = c3SpClaim(g.slot, msg.data), _mc = metaClaim(g.slot, msg.data); if(lobbyClaim(g.slot, msg.data.hero, msg.data.spec) === 'ok' || _sp || _mc) g.ready = false; }
 sendLobby(); renderHostLobby();
 });
 listen('lslot', msg => {
@@ -26506,7 +26506,7 @@ const roles = Object.fromEntries(party.map(id => [id, NET.assign[id]]));
 const specs = Object.fromEntries(party.map(id => [id, NET.specs[id]]));
 S.mode = 'host';
 const formation = hsFormation(hsNormSlots(NET.slots, party));
-hostCommit({t:'start', seed:newSeed(), roles, party, specs, mode:'coop', spirits:c3DsStart(party, specs, id => NET.assign[id], c3DsHostMine), tokens:lobbyData().tokens, formation:formation.length === party.length ? formation : undefined});
+hostCommit({t:'start', seed:newSeed(), roles, party, specs, mode:'coop', spirits:c3DsStart(party, specs, id => NET.assign[id], c3DsHostMine), meta:metaStartData(party, specs, id => NET.assign[id], metaHostMine), tokens:lobbyData().tokens, formation:formation.length === party.length ? formation : undefined});
 return true;
 }
 function renderHostLobby(){
@@ -26634,7 +26634,7 @@ onMove:(id, to) => { NET.g && NET.g.emit('lslot', {hero:id, to}).catch(() => {})
 onPick:(cls, spec) => {
 if(spec && !(team[cls] && team[cls].owner === me) && Object.keys(team).length >= 4) return toast('At most 4 heroes – remove one first.');
 if(spec && Object.keys(team).some(k => k !== cls && clsOf(k) === clsOf(cls) && team[k].spec === spec)) return toast('This subclass is already in the team.');
-NET.g && NET.g.emit('claim', {hero:cls, spec, spirits:C3DS.mine}).catch(() => {});
+NET.g && NET.g.emit('claim', {hero:cls, spec, spirits:C3DS.mine, meta:metaClaimIds(spec)}).catch(() => {});
 },
 onGo:() => { NET.g && NET.g.emit('lready', {ready:!ready[me]}).catch(() => {}); },
 onBack:leave});
@@ -27596,7 +27596,7 @@ if(NET.g || S.mode !== 'solo'){ await leaveNet(); }
 S.mode = 'solo'; S.waiting = false; S.runActive = false;
 hideHeroSelect();
 const formation = hsFormation(hsNormSlots(HSEL.slots, party));
-dispatch({t:'start', seed:newSeed(), roles:Object.fromEntries(party.map(id => [id, 'host'])), party, specs, mode:'solo', spirits:c3DsStart(party, specs, () => 'host', c3DsHostMine), formation:formation.length === party.length ? formation : undefined});
+dispatch({t:'start', seed:newSeed(), roles:Object.fromEntries(party.map(id => [id, 'host'])), party, specs, mode:'solo', spirits:c3DsStart(party, specs, () => 'host', c3DsHostMine), meta:metaStartData(party, specs, () => 'host', metaHostMine), formation:formation.length === party.length ? formation : undefined});
 },
 onBack: () => showTitle()});
 }
@@ -28756,10 +28756,10 @@ if(x.sgReverb){ if(sgHeadHeal(h, d) && eT){ const n = Math.round(h.maxHp * x.sgR
 else living().forEach(u => sgHealOut(h, u, Math.round(u.maxHp * x.sgReverb / 100), true));
 if(x.sgReverbDraw) living().filter(u => u !== h).forEach(u => drawCards(u, 1)); }
 if(x.sgSonata){ if(!PREVIEW) h.sgSonataFight = S.fight;
-const vals = [30, 20, 10]; if(x.sgSonataLast) vals.push(10);
+const sv = x.sgSonVal | 0, vals = [30 + sv, 20 + sv, 10 + sv]; if(x.sgSonataLast) vals.push(10 + sv);
 if(sgHeadHeal(h, d) && eT){ const al = alive(); const fromBack = al.indexOf(eT) > (al.length - 1) / 2; const row = fromBack ? al.slice().reverse() : al; row.slice(0, vals.length).forEach((e, i) => sgStrike(h, e, vals[i] || 10)); }
 else { const F = formationLiving(); const fromBack = F.indexOf(rec) > (F.length - 1) / 2; const row = fromBack ? F.slice().reverse() : F;
-row.forEach((u, i) => { const v = i < vals.length ? vals[i] : (x.sgSonataLast && i === row.length - 1 ? 10 : 0); if(v) sgHealOut(h, u, v, true); }); }
+row.forEach((u, i) => { const v = i < vals.length ? vals[i] : (x.sgSonataLast && i === row.length - 1 ? 10 + sv : 0); if(v) sgHealOut(h, u, v, true); }); }
 }
 if(x.sgCleanse) sgCleanse(rec, x.sgCleanse);
 if(x.sgCleanseSelf) sgCleanse(h, 1);
@@ -33270,11 +33270,15 @@ else { const x = s.ax; if(x) for(const k of C3_VAL_HEAL_AX) if(bx[k] > 0 && x[k]
 { const x = s.ax; if(x){ const o = {}; for(const k of C3_VAL_HOT_AX) if(bx[k] > 0 && x[k] > 0) o[k] = x[k] + v; if(Object.keys(o).length) s.ax = {...x, ...o}; } }
 } catch(e){}
 return s; }; }
+function c3ValTableOk(c){ const d = cardD(c); if(!d || d.curse) return false;
+const rs = [d.cw && d.cw.r, d.sf && d.sf.r, d.sb && d.sb.r].filter(Boolean), tc = {...c, gems:[{type:'damage', tier:1}]};
+return rs.some(r => r.slots && c3ValSlotAdd(r, tc, 0, null).some(a => a > 0)); }
 { const _csV = canSocket; canSocket = function(c, g){
 let r = _csV.apply(this, arguments);
 try { if(r && g && g.type === 'damage' && !g.rune && /damage/i.test(r) && c){
 const d = cardD(c); if(d && !C3_ATKGEM_NONE.has(c.key)){ const s = stats({...c, gems:[]}); const P = c3ValueParts(s); if(P.B || P.H || P.P) r = ''; } } }
 catch(e){}
+try { if(r && g && g.type === 'damage' && !g.rune && c && c3ValTableOk(c)) r = ''; } catch(e){}
 if(r && /damage/i.test(r) && g && g.type === 'damage') r = 'No Damage, Block or Heal on this card';
 return r; }; }
 
@@ -33474,7 +33478,9 @@ const SG_MEL_NAME = {melancholy:'Melancholy', drive:'Drive', lament:'Lament'};
 const SG_MEL_FX = {
 melancholy:{cost:'Cleanse and debuff cards cost 1 less (min 1).', fx:n => `Every hero loses ${n === 1 ? '1 random debuff stack' : n + ' random debuff stacks'}.`},
 drive:{cost:'Pow\u0065r cards and cards that give buffs cost 1 less (min 1).', fx:n => `ALL heroes gain ${n} Migh\u0074.`},
-lament:{cost:'Heal and Block cards cost 1 less (min 1).', fx:n => `ALL heroes gain ${4 * n} Block.`}};
+lament:{cost:'Heal and Block cards cost 1 less (min 1).', fx:(n, h) => `ALL heroes gain ${sgLamBlk(h) * n} Block.`}};
+
+function sgLamBlk(h){ try { return 4 + (h && h.spec === 'melody' && typeof metaHas === 'function' && metaHas(h, 'VC') ? 1 : 0); } catch(e){ return 4; } }
 const sgMelMult = h => (sgRun(h).fav ? 2 : 1) * (1 + (h.status && h.status.sgForte ? bcp(h, 'sgForte') : 0));
 sgMelLv = function(h, m){
 if(!h || h.spec !== 'melody' || sgRun(h).head) return 0;
@@ -33527,7 +33533,7 @@ const key = L[Math.floor(rng() * L.length)]; u.status[key]--; if(!u.status[key])
 if(got){ sgFx(() => sgMelPulse(h, 'melancholy', u)); if(!PREVIEW) updateUnit(u); }
 }
 if(m === 'drive') living().forEach(u => { applyStatus(u, 'power', n); sgFx(() => sgMelPulse(h, 'drive', u)); });
-if(m === 'lament') living().forEach(u => { gainBlock(u, 4 * n, true); sgFx(() => sgMelPulse(h, 'lament', u)); });
+if(m === 'lament') living().forEach(u => { gainBlock(u, sgLamBlk(h) * n, true); sgFx(() => sgMelPulse(h, 'lament', u)); });
 } finally { histEnd(hi); }
 }
 function sgPickMel(h, m){
@@ -33605,12 +33611,12 @@ try { const d = cardD(c); if(d && d.ax && (d.ax.sgHeal || d.ax.sgHealAll || d.ax
 return s; }; }
 { const _sk = sgStrike; sgStrike = function(a, e, amount, o){ if(a && a._sgHM) amount = Math.round(amount * a._sgHM); return _sk.call(this, a, e, amount, o); }; }
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
-try { const s = stats(c); if(s.ax && s.ax.sgHeadAtk){ const x = s.ax, h = heroOfCard(c), hp = (h && sgRun(h).headPct) || 50, m = v => Math.round(v * (1 + hp / 100)), B = v => `<b>${v}</b>`;
+try { const s = stats(c); if(s.ax && s.ax.sgHeadAtk){ const x = s.ax, h = heroOfCard(c), hp = (h && sgRun(h).headPct) || 50, m = v => Math.round(v * (1 + hp / 100)), B = (v, v0) => `<b${v0 != null && v > m(v0) ? ' class="gmy"' : ''}>${v}</b>`, x0 = (c.gems && c.gems.length ? stats({...c, gems:[]}).ax : x) || x;
 out = out.replace(/<span class="tgt sgtgt">[^<]*<\/span>/, '').replace(/<span class="tgt">Any hero<\/span>/, '');
-out = out.replace(/Heal ALL heroes (?:<b[^>]*>)?\d+(?:<\/b>)? HP\./, `Deal ${B(m(x.sgHealAll || 0))} damage to ALL enemies.`);
-out = out.replace(/Heal (?:<b[^>]*>)?\d+(?:<\/b>)? HP\./, `Deal ${B(m(x.sgHeal || 0))} damage.`);
-out = out.replace(/ALL heroes heal [^.]*max HP\./, `Deal ${B(m(Math.round((h ? h.maxHp : 60) * (x.sgReverb || 0) / 100)))} damage to ALL enemies.`);
-out = out.replace(/Choose the front or back hero: heal 30, the next hero in line 20, the next 10[^.]*\./, `Hit the front or back enemy for ${B(m(30))}, the next for ${B(m(20))}, the next for ${B(m(10))}${x.sgSonataLast ? ', the last for <b class="up">15</b>' : ''}.`); }
+out = out.replace(/Heal ALL heroes (?:<b[^>]*>)*\d+(?:<\/b>)* HP\./, `Deal ${B(m(x.sgHealAll || 0), x0.sgHealAll || 0)} damage to ALL enemies.`);
+out = out.replace(/Heal (?:<b[^>]*>)*\d+(?:<\/b>)* HP\./, `Deal ${B(m(x.sgHeal || 0), x0.sgHeal || 0)} damage.`);
+out = out.replace(/ALL heroes heal [^.]*max HP\./, `Deal ${B(m(Math.round((h ? h.maxHp : 60) * (x.sgReverb || 0) / 100)), Math.round((h ? h.maxHp : 60) * (x0.sgReverb || 0) / 100))} damage to ALL enemies.`);
+out = out.replace(/Choose the front or back hero:[^.]*\./, `Hit the front or back enemy for ${B(m(30 + (x.sgSonVal | 0)), 30)}, the next for ${B(m(20 + (x.sgSonVal | 0)), 20)}, the next for ${B(m(10 + (x.sgSonVal | 0)), 10)}${x.sgSonataLast ? `, the last for <b class="up">${m(10 + (x.sgSonVal | 0))}</b>` : ''}.`); }
 } catch(e){}
 return out; }; }
 { const _mc = makeCard; makeCard = function(c){ const el = _mc.apply(this, arguments);
@@ -33669,7 +33675,7 @@ return r; }; }
 if(a && a.t === 'sgmel'){ const h = S.heroes[a.h]; if(S.phase === 'hero' && h && !h.turnDone && inCombat()) sgPickMel(h, a.m); if(!PREVIEW) refreshUI(); return; }
 return _ex.apply(this, arguments); }; }
 
-const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG_MEL_FX[m].fx(n), SG_MEL_FX[m].cost]; };
+const sgMelTip = (h, m) => { const n = sgMelLv(h, m) || sgMelMult(h); return [SG_MEL_FX[m].fx(n, h), SG_MEL_FX[m].cost]; };
 const SG_RING = (() => {
 const C = 20, R = 18.8, r = 6, P = (a, d) => [(C + d * Math.cos(a)).toFixed(2), (C + d * Math.sin(a)).toFixed(2)].join(' ');
 return SG_MELS.map((m, k) => { const g = 2 * Math.PI / 180, a0 = -Math.PI / 2 - Math.PI / 3 + k * 2 * Math.PI / 3 + g, a1 = a0 + 2 * Math.PI / 3 - 2 * g, am = (a0 + a1) / 2;
@@ -33804,7 +33810,7 @@ setTimeout(() => { try { for(const k of ['dsH', 'btP']) if(!GMV_NAMES.heal.inclu
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
 try { const s = stats(c), x = s.ax || {};
 if(x.sgHeadAtk && (x.btP || x.sgJump)){ const h = heroOfCard(c), hp = (h && sgRun(h).headPct) || 50, m = v => Math.round(v * (1 + hp / 100)), B = v => `<b>${v}</b>`;
-out = out.replace(/Heal (?:<b[^>]*>)?\d+(?:<\/b>)? HP, plus (?:<b[^>]*>)?\d+(?:<\/b>)? per (?:<span[^>]*>Cheer<\/span>|Cheer) spent\.(?: <span class="mltot">\([^)]*\)<\/span>)?/, () => `Deal ${B(m(x.sgHeal))} damage, plus ${B(m(x.btP))} per Cheer spent.${sgLive() ? ` <span class="mltot">(${m(x.sgHeal + x.btP * mlCheer(CND_CTX.h))})</span>` : ''}`);
+out = out.replace(/Heal (?:<b[^>]*>)*\d+(?:<\/b>)* HP, plus (?:<b[^>]*>)*\d+(?:<\/b>)* per (?:<span[^>]*>Cheer<\/span>|Cheer) spent\.(?: <span class="mltot">\([^)]*\)<\/span>)?/, () => `Deal ${B(m(x.sgHeal))} damage, plus ${B(m(x.btP))} per Cheer spent.${sgLive() ? ` <span class="mltot">(${m(x.sgHeal + x.btP * mlCheer(CND_CTX.h))})</span>` : ''}`);
 out = out.replace('jumps to the other hero with the lowest HP', 'hits the enemy with the lowest HP'); }
 } catch(e){}
 return out; }; }
@@ -34570,7 +34576,7 @@ return r; }; }
 const celWrathOn = h => !!(h && h.hero && h.spec === 'celestial' && m2Wrath(h) && !h.dead);
 
 var CEL_BON = 0;
-const celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? (CEL_BON > 0 && v > CEL_BON ? Math.round((v - CEL_BON) * CEL_WRATH_MUL) + Math.round(CEL_BON * CEL_WRATH_MUL) : Math.round(v * CEL_WRATH_MUL)) : v;
+let celWrathMul = (h, v) => celWrathOn(h) && v > 0 ? (CEL_BON > 0 && v > CEL_BON ? Math.round((v - CEL_BON) * CEL_WRATH_MUL) + Math.round(CEL_BON * CEL_WRATH_MUL) : Math.round(v * CEL_WRATH_MUL)) : v;
 const celBBNow = q => q.pct * (1 + Math.floor(q.ticks / 2));
 SVG.benedBurnIcon = `<svg width="18" height="18" viewBox="0 0 54 54">${MA.halo('#ffd24a', false, 17)}${MA.flame(27, 34, 1.05, '#fff3c0', '#ffffff')}</svg>`;
 STATUS.benedBurn = {icon:'benedBurnIcon', show:n => n + '%', tip:(n, u) => { const q = u.m2bb || {pct:n, ticks:0}; return `Benediction Burn: takes ${n}% of its max HP at the start of its turn (Radiant Burn), and the percentage grows by ${q.pct}% every 2nd turn. Lasts until the end of the fight.`; }};
@@ -57112,13 +57118,13 @@ const NOW = {
 execfinale:{at:AT_T, f:(h, n, t) => '+' + num(t, /\+(\d+) damage per card/) * Math.min(n, num(t, /max (\d+)/, 99)) * (h.status.invis ? 2 : 1)},
 finalexec:{at:AT_T, f:(h, n, t) => '+' + num(t, /\+(\d+) damage per card/) * Math.min(n, num(t, /max (\d+)/, 99)) * (h.status.invis ? 2 : 1)},
 danceofdeath:{at:AT_T, f:(h, n, t) => { const e = Math.min(3, Math.floor(n / num(t, /every (\d+) cards/, 3))) * num(t, /Gain (\d+) Energy/, 1); return e ? '+' + e + ' Energy' : ''; }},
-starfall:{at:AT_T, f:(h, n, t) => '+' + num(t, /(\d+) more damage for each/) * n},
-atonement:{at:AT_T, f:(h, n, t) => '' + num(t, /Heal ALL heroes (\d+) for each/) * n},
+starfall:{at:AT_T, f:(h, n, t) => '+' + num(t, /(\d+) more damage(?: for each| per)/) * n},
+atonement:{at:AT_T, f:(h, n, t) => '' + num(t, /Heal ALL heroes (\d+)(?: for each| per)/) * n},
 lucidgift:{at:AT_F, f:(h, n, t) => { const b = num(t, /Gain (\d+) Block per/) * n, hp = num(t, /Heal (\d+) HP per/) * n; return b + ' Block' + (hp ? ', ' + hp + ' HP' : ''); }},
 sgcrescendo:{at:AT_T, f:(h, n, t) => Math.min(n, num(t, /\(max (\d+)\)/, 3)) + ' Strength'},
 sgearworm:{at:AT_F, f:(h, n, t) => '+' + num(t, /this fight: \+(\d+)/) * n},
-cw_tetherlash:{at:AT_R, f:(h, n, t) => '+' + num(t, /Deal (\d+) more for each/) * n},
-cw_networkpulse:{at:AT_R, f:(h, n, t) => '+' + num(t, /Deal (\d+) more for each/) * n},
+cw_tetherlash:{at:AT_R, f:(h, n, t) => '+' + num(t, /Deal (\d+) more(?: for each| per)/) * n},
+cw_networkpulse:{at:AT_R, f:(h, n, t) => '+' + num(t, /Deal (\d+) more(?: for each| per)/) * n},
 cw_reckoningthread:{at:AT_R, f:(h, n, t) => '+' + n + ' Soul Essence'},
 ra_vectorshift:{at:AT_T, f:(h, n, t) => '+' + new Set([...((h.rfT || {}).types || []), 'block']).size + ' Momentum'},
 };
@@ -68337,8 +68343,8 @@ const pop = (el, cls) => { if(el) try { retrigger(el, cls); } catch(e){} };
 #cwFlags .tabs{position:absolute;left:-17px;top:24px;display:flex;flex-direction:column;gap:4px}
 #cwFlags .tw{filter:drop-shadow(1.5px 0 0 #120a1c) drop-shadow(-1.5px 0 0 #120a1c) drop-shadow(0 1.5px 0 #120a1c) drop-shadow(0 -1.5px 0 #120a1c) drop-shadow(0 2px 2px #0008)}
 #cwFlags .t{width:30px;height:34px;position:relative;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 100%,#fff 25%),var(--c) 55%,color-mix(in srgb,var(--c) 70%,#000));clip-path:polygon(0 0,100% 0,100% 100%,50% 82%,0 100%);display:flex;align-items:flex-start;justify-content:center;padding-top:3px}
-#cwFlags .t .pf{width:22px;height:22px;border-radius:50%;background:#1a1426;border:1.5px solid #120a1c;overflow:hidden;display:flex;align-items:center;justify-content:center}
-#cwFlags .t b{font:900 16px Cinzel,serif;color:#1a1020;text-shadow:0 1px 0 #fff8;line-height:20px}
+#cwFlags .t .pf{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 50% 38%,#8a7aa8,#3a2e52 72%);border:1.5px solid #120a1c;overflow:hidden;display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+#cwFlags .t .pf svg{display:block;width:100%;height:100%}
 #cwFlags .t .st{position:absolute;right:1px;top:-1px;font:900 10px Inter;color:#fff6c0;text-shadow:0 0 2px #000}
 #cwFlags .t .bu{position:absolute;right:2px;bottom:9px;width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:8px solid #ff6a7a}
 #cwFlags .t::after{content:'';position:absolute;left:3px;top:2px;width:3px;height:18px;border-radius:2px;background:#fff7}
@@ -68466,9 +68472,13 @@ const lkMe = () => (typeof viewHero === 'function' ? viewHero() : activeHero());
 const lkHand = () => document.getElementById('hand');
 const lkRel = el => { const r = el.getBoundingClientRect(), s = stage().getBoundingClientRect(), k = stageScale(); return {x:(r.left - s.left) / k, y:(r.top - s.top) / k, w:r.width / k, h:r.height / k}; };
 const lkUnit = h => h && h.el ? (h.el.querySelector('.sprite') || h.el) : null;
-const lkPortrait = (hid, w) => { const s = document.querySelector(`#heroSwitch .hsw[data-id="${hid}"] svg`); if(!s) return ''; const c = s.cloneNode(true); c.setAttribute('width', w); c.setAttribute('height', w); c.setAttribute('viewBox', '24 -4 82 82'); c.setAttribute('preserveAspectRatio', 'xMidYMin slice'); return c.outerHTML; };
-const lkSameHand = (e, id) => { const p = partnerOf(e, id), o = findCard(id); return !!(p && o && p.h === o.h && p.p === 'hand'); };
-const lkLetter = e => { const L = Object.values(S.sb.edges).filter(x => x.state === 'open' && (() => { const p = findCard(x.a), q = findCard(x.b); return p && q && p.h === q.h; })()); return 'ABCDEFGH'[Math.max(0, L.indexOf(e))] || 'A'; };
+
+const lkFaceVB = {};
+const lkPortrait = (hid, w) => { try { const h = S.heroes && S.heroes[hid]; if(!h) return ''; const k = h.spec === 'acolyte' ? 'acolyte_' + corruptStage(h) : h.spec;
+let svg = (k && ((typeof SPEC_ART_BASE !== 'undefined' && SPEC_ART_BASE[k]) || SPEC_ART[k])) || SVG[clsOf(hid)] || ''; if(typeof svg === 'function') svg = svg(); if(!svg) return '';
+const tmp = document.createElement('div'); tmp.innerHTML = svgUid(svg); const el = tmp.querySelector('svg'); if(!el) return '';
+const ck = k || clsOf(hid); let vb = lkFaceVB[ck]; if(!vb && typeof mm2FaceBox === 'function'){ vb = mm2FaceBox(el, h.spec); if(vb) lkFaceVB[ck] = vb; }
+if(vb) el.setAttribute('viewBox', vb.join(' ')); el.setAttribute('preserveAspectRatio', 'xMidYMid slice'); el.setAttribute('width', w); el.setAttribute('height', w); el.setAttribute('overflow', 'hidden'); return el.outerHTML; } catch(e){ return ''; } };
 const lkHandEdges = () => { const h = lkMe(); if(!h) return []; const ids = new Set(h.hand.map(c => c.id)); return Object.values(S.sb.edges).filter(e => e.state === 'open' && (ids.has(e.a) || ids.has(e.b))); };
 const lkHovered = () => { const c = document.querySelector('#hand .card[data-cwid]:hover, #hand .card.keephov[data-cwid]'); return c ? +c.dataset.cwid : null; };
 const LK_SVG = '<svg class="lk" viewBox="0 0 24 24"><path d="M9 15l6-6M7.5 11.5l-2 2a3.5 3.5 0 0 0 5 5l2-2M16.5 12.5l2-2a3.5 3.5 0 0 0-5-5l-2 2" fill="none" stroke="#120a1c" stroke-width="4.5" stroke-linecap="round"/><path d="M9 15l6-6M7.5 11.5l-2 2a3.5 3.5 0 0 0 5 5l2-2M16.5 12.5l2-2a3.5 3.5 0 0 0-5-5l-2 2" fill="none" stroke="#9feee6" stroke-width="2.2" stroke-linecap="round"/></svg>';
@@ -68482,7 +68492,7 @@ hand.querySelectorAll('.card[data-cwid]').forEach(card => { const id = +card.dat
 const fw = document.createElement('div'); fw.className = 'fw'; const box = document.createElement('div'); box.className = 'tabs';
 E.forEach(e => { const p = partnerOf(e, id), w = document.createElement('div'); w.className = 'tw' + (e.state === 'primed' && e.res.includes(id) ? ' res' : '');
 const t = document.createElement('div'); t.className = 't'; t.style.setProperty('--c', eCol(e));
-t.innerHTML = lkSameHand(e, id) ? `<b>${lkLetter(e)}</b>` : `<span class="pf">${p ? lkPortrait(p.h.id, 22) : ''}</span>`;
+t.innerHTML = `<span class="pf">${p ? lkPortrait(p.h.id, 19) : ''}</span>`;
 if(e.src === 'manual') t.insertAdjacentHTML('beforeend', '<span class="st">&#9733;</span>');
 if(e.burst > 0) t.insertAdjacentHTML('beforeend', '<span class="bu"></span>');
 w.appendChild(t); box.appendChild(w); });
@@ -68512,7 +68522,8 @@ const l = mk('cwMarks'); if(!sbOn() || S.phase !== 'hero'){ l.innerHTML = ''; l.
 const me = lkMe(), E = lkHandEdges(); let html = '';
 for(const h of heroList()){ if(h === me || h.dead) continue; const u = lkUnit(h); if(!u) continue;
 const M = E.filter(e => { const x = findCard(e.a), y = findCard(e.b); return (x && x.h === h) || (y && y.h === h); }); if(!M.length) continue;
-const r = lkRel(u), cx = r.x + r.w / 2, by = r.y + r.h + 4;
+const r = lkRel(u), cx = r.x + r.w / 2; let by = r.y + r.h + 4;
+{ const nm = h.el.querySelector(':scope > .uname') || h.el.querySelector('.uname'); if(nm){ const n = lkRel(nm); if(n.h > 2 && n.w > 2) by = Math.max(by, n.y + n.h + 3); } }
 html += `<div class="ch${lkChip === h.id ? ' hot' : ''}" data-h="${h.id}" style="left:${cx}px;top:${by}px;--c0:${eCol(M[0])};--hc:${lkChip === h.id ? '#fff' : eCol(M[0])}" data-tip="Soulbound cards in your hand with ${heroName(h)}">${LK_SVG}${M.map(e => `<i class="${e.state === 'primed' ? 'on' : ''}" style="--c:${eCol(e)}"></i>`).join('')}</div>`; }
 const keepB = [...l.querySelectorAll('.base')].map(x => x.outerHTML).join(''); const sig = html + '|' + keepB;
 if(l._h !== sig){ l._h = sig; l.innerHTML = html + keepB;
@@ -73685,11 +73696,12 @@ when:() => gemScreenOn() && !busy() && !!document.querySelector('#gsBag .gxt') &
 {id:'slots', w:250, slot:[{x:28, y:318}], text:'Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.', btn:'Next', block:true, holes:() => [gemmedEl()].filter(Boolean),
 when:() => gemScreenOn() && !busy() && gemmed() && G.gemAt && now() - G.gemAt > 1300},
 {id:'fuse', w:250, slot:[{x:28, y:318}], mark:['fuse'], text:'This is the Fuse tab. Click it to combine gems.', holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
-arrow:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]'), document.getElementById('gsFuseView') || document.getElementById('gsBag')],
 when:() => gemScreenOn() && !busy(),
 done:() => { if(gsMode !== 'fuse') return false; if(!G.fuseGiven){ G.fuseGiven = true; const h = hero(); for(let i = 0; i < 3; i++) h.gems.push({id:uid++, type:'damage', tier:1, fleeting:false}); try { renderGemScreen(); } catch(e){} } return true; }},
-{id:'fuse2', w:250, slot:[{x:28, y:318}], text:'Fuse 3 gems of the same rarity into 1 gem of the next rarity. Pick all 3, then press Fuse. 3 of the same kind stay that kind, mixed kinds turn random.',
-holes:() => [document.querySelector('#gsFuseView .gxf')].filter(Boolean), when:() => gemScreenOn() && !busy() && gsMode === 'fuse' && !!document.querySelector('#gsFuseView .gxf'), done:() => !!G.fused},
+{id:'fuse2', w:250, slot:[{x:28, y:318}], text:'Click the 3 Value gems to select them, then press Fuse. 3 gems of the same rarity become 1 gem of the next rarity. 3 of the same kind keep their kind, mixed kinds turn random.',
+
+anchor:() => document.querySelector('#gsFuseView .gxf'),
+holes:() => { const row = document.querySelector('#gsFuseView .gxf'); if(!row) return []; const go = row.querySelector('.gxf-go'); if(go && !go.disabled) return [go]; return [...row.querySelectorAll('.gxt:not(.pick)')]; }, when:() => gemScreenOn() && !busy() && gsMode === 'fuse' && !!document.querySelector('#gsFuseView .gxf'), done:() => !!G.fused},
 {id:'leave', w:250, slot:[{x:28, y:318}], text:'All set. Press Leave to head into the next fight.', holes:() => [document.getElementById('gsContinue')].filter(Boolean), when:() => gemScreenOn() && !busy(), done:() => G.fight === 2 && S.phase === 'hero'},
 {id:'go2', text:'Your turn now. No more hints. Good luck!', btn:"Let's go", block:true, center:true, when:() => G.fight === 2 && calm() && hero() && hero().hand.length >= 5, onDone:() => { G.free = true; }},
 {id:'free', free:true, allow:'*', allowEnd:true}
@@ -73704,6 +73716,7 @@ const CSS = `
 #tutLayer svg.tutDim.on{opacity:1}
 #tutLayer .tutRing{position:absolute;border:3px solid #ffc93c;border-radius:10px;box-shadow:0 0 0 2px #0d0a1c,inset 0 0 0 2px #0d0a1c;pointer-events:none;animation:tutPulse 1.1s ease-in-out infinite;will-change:transform,opacity}
 #tutLayer .tutRing.hurry{animation-duration:.55s}
+#gemScreen .gxtab.off.tutHot{opacity:1}
 @keyframes tutPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(1.035)}}
 #tutLayer svg.tutArrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 #tutLayer svg.tutArrow g{animation:tutBob 1s ease-in-out infinite}
@@ -73756,6 +73769,14 @@ let d = `M0 0H1280V${H}H0Z`;
 for(const r of rects){ const x = r.x - 8, y = r.y - 8, w = r.w + 16, h = r.h + 16, q = 9; d += `M${x + q} ${y}H${x + w - q}Q${x + w} ${y} ${x + w} ${y + q}V${y + h - q}Q${x + w} ${y + h} ${x + w - q} ${y + h}H${x + q}Q${x} ${y + h} ${x} ${y + h - q}V${y + q}Q${x} ${y} ${x + q} ${y}Z`; }
 dimPath.setAttribute('d', d); svg.classList.toggle('on', !!full);
 }
+
+function mergeRow(rs){
+rs = rs.map(r => ({x:r.x, y:r.y, w:r.w, h:r.h}));
+for(let i = 0; i < rs.length; i++) for(let j = i + 1; j < rs.length; j++){ const a = rs[i], b = rs[j];
+const vo = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y), gap = Math.max(a.x, b.x) - Math.min(a.x + a.w, b.x + b.w);
+if(vo >= .5 * Math.min(a.h, b.h) && gap <= 24){ const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); rs[i] = {x, y, w:Math.max(a.x + a.w, b.x + b.w) - x, h:Math.max(a.y + a.h, b.y + b.h) - y}; rs.splice(j, 1); j = i; } }
+return rs;
+}
 function setRings(rects, hurry){
 while(ringEls.length < rects.length){ const r = document.createElement('div'); r.className = 'tutRing'; L.appendChild(r); ringEls.push(r); }
 ringEls.forEach((el, i) => { const r = rects[i]; if(!r){ el.style.display = 'none'; return; } el.style.display = ''; el.classList.toggle('hurry', !!hurry);
@@ -73765,8 +73786,9 @@ let arrowPts = null;
 function setArrow(pair){
 if(!pair){ arrowPts = null; if(arrowEl) arrowEl.style.display = 'none'; return; }
 if(!arrowEl){ arrowEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); arrowEl.setAttribute('class', 'tutArrow'); L.appendChild(arrowEl); }
-arrowEl.style.display = ''; arrowEl.setAttribute('viewBox', `0 0 1280 ${stageH()}`);
 const a = rectOf(pair[0]), b = rectOf(pair[1]);
+if(a.w < 3 || a.h < 3 || b.w < 3 || b.h < 3){ arrowPts = null; arrowEl.style.display = 'none'; return; }
+arrowEl.style.display = ''; arrowEl.setAttribute('viewBox', `0 0 1280 ${stageH()}`);
 const x1 = a.x + a.w / 2, y1 = a.y + 4, x2 = b.x + b.w / 2, y2 = b.y + b.h * .55;
 const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
 const ex = x2 - ux * 30, ey = y2 - uy * 30, cx = (x1 + ex) / 2 + 40, cy = (y1 + ey) / 2 - 60;
@@ -73779,14 +73801,14 @@ const ang = Math.atan2(ey - cy, ex - cx), h1 = [ex - Math.cos(ang - .45) * 20, e
 arrowEl.innerHTML = `<g><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#0d0a1c" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 10"/><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10"/>
 <path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#0d0a1c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#ffc93c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
+function fillBtns(bx, btns){ bx.innerHTML = ''; (btns || []).forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.id = b.id || ''; if(b.dis) e.disabled = true; e.onclick = ev => { ev.stopPropagation(); b.fn(); }; bx.appendChild(e); }); }
 function buildBubble(plate, html, btns, w, resv){
 if(bubEl) bubEl.remove();
 bubEl = document.createElement('div'); bubEl.className = 'tutBub'; if(w) bubEl.style.width = w + 'px';
 if(!(G.bp && G.bp.step === G.step)) bubEl.style.visibility = 'hidden';
 bubEl.innerHTML = `<div class="tutPlate"></div><div class="tutTxt"></div><div class="tutHint" style="display:none">${T.hint}</div><div class="tutBtns"></div><i class="tutTail"></i>`;
 bubEl.querySelector('.tutPlate').textContent = plate; bubEl.querySelector('.tutTxt').innerHTML = html;
-const bx = bubEl.querySelector('.tutBtns');
-(btns || []).forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.id = b.id || ''; if(b.dis) e.disabled = true; e.onclick = ev => { ev.stopPropagation(); b.fn(); }; bx.appendChild(e); });
+const bx = bubEl.querySelector('.tutBtns'); fillBtns(bx, btns);
 L.appendChild(bubEl);
 
 bubEl._resv = 0;
@@ -73860,7 +73882,7 @@ if(vis0 && prev.length && (sp.x !== prev[0].x || sp.y !== prev[0].y) && !onArrow
 if(!vis0){
 if(!bp || bp.x !== sp.x || bp.y !== sp.y) G.bpT = now();
 bubEl._sig = '';
-if(now() - G.bpT >= 350) bubEl.style.visibility = '';
+if(now() - G.bpT >= 350 && !bubEl._hold) bubEl.style.visibility = '';
 }
 G.bp = {step:G.step, x:sp.x, y:sp.y};
 bubEl.style.left = sp.x + 'px'; bubEl.style.top = sp.y + 'px';
@@ -73874,6 +73896,7 @@ else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax 
 }
 function clearVisuals(){
 if(bubEl){ bubEl.remove(); bubEl = null; }
+document.querySelectorAll('.tutHot').forEach(e => e.classList.remove('tutHot'));
 if(blockEl) blockEl.style.display = 'none';
 if(L){ setRings([]); setArrow(null); setDim([], false); }
 shownKey = '';
@@ -73943,7 +73966,8 @@ if(s.done && s.done()){ return goNext(); }
 if(s.btn && !s.done && G.pressed){ return goNext(); }
 if(s.btn && s.done && G.pressed){ return goNext(); }
 
-const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = holesEl.map(fullRect);
+const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = mergeRow(holesEl.map(fullRect));
+document.querySelectorAll('.tutHot').forEach(e => { if(!holesEl.includes(e)) e.classList.remove('tutHot'); }); holesEl.forEach(e => e.classList.add('tutHot'));
 const arrow = s.arrow && !((typeof DRAG !== 'undefined' && DRAG.active)) ? s.arrow() : null;
 const txt = typeof s.text === 'function' ? s.text() : s.text;
 const showBtn = s.btn && (!s.fallbackBtn || !s.done || now() - s.t0 > s.fallbackBtn);
@@ -73952,9 +73976,13 @@ const key = [G.step, txt, showBtn ? 1 : 0, btnOn ? 1 : 0].join('|');
 blockEl.style.display = s.block ? '' : 'none';
 if(key !== shownKey){
 shownKey = key; const hint = bubEl && bubEl.querySelector('.tutHint') && bubEl.querySelector('.tutHint').style.display !== 'none';
-buildBubble(plateOf(s), hl(txt), showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : [], s.w, {btn:s.btn && !showBtn ? s.btn : null, hint:!!s.allow && !s.hinted});
+const btns = showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : [];
+
+if(bubEl && bubEl.isConnected && bubEl._step === G.step && bubEl._txt === txt){ fillBtns(bubEl.querySelector('.tutBtns'), btns); if(btns.length) bubEl._resv = 0; }
+else { buildBubble(plateOf(s), hl(txt), btns, s.w, {btn:s.btn && !showBtn ? s.btn : null, hint:!!s.allow && !s.hinted}); bubEl._step = G.step; bubEl._txt = txt; }
 if(hint || s.hinted){ const h = bubEl.querySelector('.tutHint'); if(h) h.style.display = s.hinted ? '' : 'none'; }
 }
+bubEl._hold = !!(showBtn && !btnOn);
 const full = !s.nodim;
 setDim(holes, full && (s.center || holes.length > 0));
 setRings(holes, G.idle20);
@@ -74674,6 +74702,1322 @@ const c = h && h.hand ? h.hand[i] : null, M = h && h.m2; let on = false;
 try { if(c && M && spbIsSp(c) && M.bondN > 0 && M.bondFight === (S.fight || 0) && !PREVIEW){
 const sp = Object.keys(M2_SPIRITS).find(k => M2_SPIRITS[k].card === c.key); c._spb = spbFxNow(h)[sp]; on = true; M.bondN--; spbSync(h); updateUnit(h); } } catch(e){}
 try { return await _pc.apply(this, arguments); } finally { if(on) delete c._spb; } }; }
+
+
+
+
+
+
+const VC_SACRIFICE = new Set(['deeptribute', 'tidaloffering']), VC_BUFFN = new Set(['c3_whitehart', 'c3_dreamcatcher']);
+try { if(!GMV_VAL_PCT.includes('sgReverb')) GMV_VAL_PCT.push('sgReverb'); } catch(e){}
+{ const _st = stats; stats = function(c){
+const s = _st.apply(this, arguments);
+try {
+if(!c || !s || c.rune || !c.gems || !c.gems.length) return s;
+const v = c3ValGemV(c); if(!v) return s;
+if(VC_SACRIFICE.has(c.key) && s.sacrifice && s.sacrifice.blockAll > 0 && !s._vcSac){ s.sacrifice = {...s.sacrifice, blockAll:s.sacrifice.blockAll + v}; s._vcSac = 1; }
+else if(VC_BUFFN.has(c.key) && s.buff && s.buff.n > 0 && !s._vcBuf){ s.buff = {...s.buff, n:s.buff.n + v}; s._vcBuf = 1; }
+else if(c.key === 'sgsonata' && s.ax && s.ax.sgSonata && !s.ax.sgSonVal) s.ax = {...s.ax, sgSonVal:v};
+} catch(e){}
+return s; }; }
+
+{ const d = CARDS.sgsonata; if(d){ const _t = d.txt; d.txt = function(s, x, b){ const o = _t.apply(this, arguments), n = x && x.sgSonVal | 0;
+if(!n || !o || !o[0]) return o;
+return [o[0].replace(/heal 30, the next hero in line 20, the next 10/, `heal ${m2v(30 + n, 30)}, the next hero in line ${m2v(20 + n, 20)}, the next ${m2v(10 + n, 10)}`).replace(/<b class="up">the last 10<\/b>/, `<b class="up">the last ${10 + n}</b>`), ...o.slice(1)]; }; } }
+
+{ const _a = c3ValSlotAdd; c3ValSlotAdd = function(r, c, vi, skip){
+const a = _a.apply(this, arguments);
+try { const v = c3ValGemV(c); if(v && r && r.lines) for(const l of r.lines){ const t = Array.isArray(l) ? l[vi | 0] : l; const m = t && /heals \{(\d+)\} more HP/.exec(t); if(m && !(skip && skip[+m[1]] != null)) a[+m[1]] = v; } } catch(e){}
+return a; }; }
+
+{ const _cs = canSocket; canSocket = function(c, g){
+const r = _cs.apply(this, arguments);
+try { if(r && /^No Damage, Block or Heal/.test(r) && g && g.type === 'damage' && !g.rune && c && c.key){
+const d = cardD(c); if(d && !d.curse && !C3_ATKGEM_NONE.has(c.key)){
+const strip = s => JSON.stringify(s, (k, v) => k === '_flex' ? undefined : v);
+if(strip(stats({...c, gems:[{type:'damage', tier:1, id:-1}]})) !== strip(stats({...c, gems:[]}))) return ''; } } } catch(e){}
+return r; }; }
+
+
+const META_NODES = [["start","start",0,"","Start","",800,820,"#b08ae8",-1],["V1","s",1,"Vitality","+1 Max HP","+1 max HP.",800,708,"#4fc46a",-1],["VH1","s",1,"Vitality","+1 Max HP","+1 max HP.",742,618,"#4fc46a",-1],["VB1","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",858,618,"#4fc46a",-1],["VC","c",2,"Vitality","Class Talent","",800,501,"#4fc46a",0],["VHN","n",2,"Vitality","Toughness","+4 max HP.",670,528,"#4fc46a",-1],["VH2","s",1,"Vitality","+1 Max HP","+1 max HP.",660,436,"#4fc46a",-1],["VHN2","n",2,"Vitality","Vigor","Resting at a campfire heals 10% more.",631,357,"#4fc46a",-1],["VH3","s",1,"Vitality","+1 Max HP","+1 max HP.",603,278,"#4fc46a",-1],["VHK","k",3,"Vitality","Hardy","At the start of each biome: +3 max HP for the rest of the run.",570,189,"#4fc46a",-1],["VBN","n",2,"Vitality","Drilled","At run start, 1 random Block card in your starting deck is upgraded.",930,528,"#4fc46a",-1],["VB2","s",1,"Vitality","Brace","Round 1 of each fight: +2 Block.",940,436,"#4fc46a",-1],["VBN2","n",2,"Vitality","Bulwark","Block cards give +1 Block per target. Block on a single hero: +2 (like gems).",969,357,"#4fc46a",-1],["VB3","s",1,"Vitality","Brace","Round 1 of each fight: +1 Block.",997,278,"#4fc46a",-1],["VBK","k",3,"Vitality","Steadfast","At the end of your turn, up to 5 Block is kept.",1030,189,"#4fc46a",-1],["M1","s",1,"Strength","Bloodletting","When the hero kills an enemy, heal 1 HP.",907,785,"#e0503a",-1],["M2L","s",1,"Strength","+1 Max HP","+1 max HP.",978,709,"#e0503a",-1],["M2R","s",1,"Strength","+1 Max HP","+1 max HP.",1009,805,"#e0503a",-1],["MNL","n",2,"Strength","Sharpen","Attacks deal +1 damage per hit. Single-hit attacks: +2 (like gems).",1045,615,"#e0503a",-1],["MM3","n",2,"Strength","Battle-Tested","At run start, 1 random Attack in your starting deck is upgraded.",1104,721,"#e0503a",-1],["MCR","c",2,"Strength","Class Talent","",1118,842,"#e0503a",1],["M4","s",1,"Strength","+1 Max HP","+1 max HP.",1189,694,"#e0503a",-1],["MN2","n",2,"Strength","Executioner","Enemies below 25% HP take +1 damage per hit from attacks, +2 from single-hit attacks.",1269,668,"#e0503a",-1],["M5","s",1,"Strength","+1 Max HP","+1 max HP.",1349,642,"#e0503a",-1],["MK","k",3,"Strength","Ambush","Round 1 of each fight: +1 Energy.",1439,612,"#e0503a",-1],["F1","s",1,"Fortune","+10 Gold","+10 starting gold.",866,911,"#e8b83a",-1],["F2L","s",1,"Fortune","+10 Gold","+10 starting gold.",961,955,"#e8b83a",-1],["F2R","s",1,"Fortune","Bounty","+5 gold after each Elite fight.",879,1015,"#e8b83a",-1],["FNL","n",2,"Fortune","Prospector","Once per biome: the next gem you find is one tier higher.",1071,989,"#e8b83a",-1],["FM3","n",2,"Fortune","Keen Eye","Card rewards have slightly better rarity (+3% chance for Rare or higher).",988,1078,"#e8b83a",-1],["FCR","n",2,"Fortune","Gem Sense","Found gems have slightly better tiers (+5% chance for a higher tier).",877,1130,"#e8b83a",-1],["F4","s",1,"Fortune","+10 Gold","+10 starting gold.",1040,1151,"#e8b83a",-1],["FN2","n",2,"Fortune","Haggler","All shop prices -10%.",1090,1219,"#e8b83a",-1],["F5","s",1,"Fortune","+10 Gold","+10 starting gold.",1139,1287,"#e8b83a",-1],["FK","k",3,"Fortune","Spoils of War","The first Elite of each biome also drops 1 gem.",1195,1364,"#e8b83a",-1],["C1","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",734,911,"#5a8ae8",-1],["C2L","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",721,1015,"#5a8ae8",-1],["C2R","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",639,955,"#5a8ae8",-1],["CNL","n",2,"Artifice","Thrift","Each further Card Remove costs only 15 gold more instead of 25.",723,1130,"#5a8ae8",-1],["CM3","n",2,"Artifice","Reforge","At run start: transform 1 starting card (choose 1 of 3, Uncommon at most).",612,1078,"#5a8ae8",-1],["CCR","c",2,"Artifice","Class Talent","",529,989,"#5a8ae8",2],["C4","s",1,"Artifice","Cheap Remove","Card Remove after a fight costs 5 gold less.",560,1151,"#5a8ae8",-1],["CN2","n",2,"Artifice","Greater Reforge","At run start: transform 2 more starting cards, same rules as Reforge.",510,1219,"#5a8ae8",-1],["C5","s",1,"Artifice","+1 Reroll","+1 reroll per run: reroll a card reward.",461,1287,"#5a8ae8",-1],["CK","k",3,"Artifice","Purge","1 free Card Remove per biome.",405,1364,"#5a8ae8",-1],["CCF","n",2,"Artifice","Cleansing Fire","Campfires offer an extra button, Remove a card (instead of Rest or Upgrade).",406,1117,"#5a8ae8",-1],["S1","s",1,"Support","+1 Max HP","+1 max HP.",693,785,"#3fc9c0",-1],["S2L","s",1,"Support","+1 Max HP","+1 max HP.",591,805,"#3fc9c0",-1],["S2R","s",1,"Support","+1 Max HP","+1 max HP.",622,709,"#3fc9c0",-1],["SNL","n",2,"Support","Campfire Tales","When the hero rests at a campfire, all other heroes heal 10%.",482,842,"#3fc9c0",-1],["SM3","n",2,"Support","Practiced","At run start, 1 random Skill in your starting deck is upgraded.",496,721,"#3fc9c0",-1],["SCR","c",2,"Support","Class Talent","",555,615,"#3fc9c0",3],["S4","s",1,"Support","+1 Max HP","+1 max HP.",411,694,"#3fc9c0",-1],["SN2","n",2,"Support","Soothe","Healing gives +1 HP per target. Healing a single hero: +2 (like gems).",331,668,"#3fc9c0",-1],["S5","s",1,"Support","+1 Max HP","+1 max HP.",251,642,"#3fc9c0",-1],["SK","k",3,"Support","Overflow","Overheal on a hero becomes Block (up to 5 per turn).",161,612,"#3fc9c0",-1],["JVMa","s",1,"","+1 Max HP","+1 max HP.",1004,453,"#b08ae8",-1],["JVM","j",2,"","Vanguard","When the hero kills an enemy, gain 2 Block.",1086,426,"#b08ae8",-1],["JVMb","s",1,"","+1 Max HP","+1 max HP.",1086,513,"#b08ae8",-1],["JMFa","s",1,"","+1 Max HP","+1 max HP.",1212,900,"#b08ae8",-1],["JMF","j",2,"","Plunder","+15 gold after each Elite fight.",1263,971,"#b08ae8",-1],["JMFb","s",1,"","+5 Gold","+5 starting gold.",1181,997,"#b08ae8",-1],["JFCa","s",1,"","+5 Gold","+5 starting gold.",851,1237,"#b08ae8",-1],["JFC","j",2,"","Layaway","Freeze 1 card or gem in a shop: it returns in the next shop.",800,1307,"#b08ae8",-1],["JFCb","s",1,"","+1 Max HP","+1 max HP.",749,1237,"#b08ae8",-1],["JCSa","s",1,"","+1 Max HP","+1 max HP.",419,997,"#b08ae8",-1],["JCS","j",2,"","Second Wind","When the hero upgrades a card at a campfire, heal 8 HP.",337,971,"#b08ae8",-1],["JCSb","s",1,"","+1 Max HP","+1 max HP.",388,900,"#b08ae8",-1],["JSVa","s",1,"","+1 Max HP","+1 max HP.",514,513,"#b08ae8",-1],["JSV","j",2,"","Lifebond","+3 max HP. Healing the hero receives is increased by 1.",514,426,"#b08ae8",-1],["JSVb","s",1,"","+1 Max HP","+1 max HP.",596,453,"#b08ae8",-1]];
+const META_EDGES = [["start","V1"],["V1","VH1"],["VH1","VHN"],["VHN","VH2"],["VH2","VHN2"],["VHN2","VH3"],["VH3","VHK"],["V1","VB1"],["VB1","VBN"],["VBN","VB2"],["VB2","VBN2"],["VBN2","VB3"],["VB3","VBK"],["VH1","VC"],["VB1","VC"],["start","M1"],["M1","M2L"],["M2L","MNL"],["M1","M2R"],["M2R","MCR"],["M2L","MM3"],["MM3","M4"],["M4","MN2"],["MN2","M5"],["M5","MK"],["M2R","MM3"],["start","F1"],["F1","F2L"],["F2L","FNL"],["F1","F2R"],["F2R","FCR"],["F2L","FM3"],["FM3","F4"],["F4","FN2"],["FN2","F5"],["F5","FK"],["F2R","FM3"],["start","C1"],["C1","C2L"],["C2L","CNL"],["C1","C2R"],["C2R","CCR"],["C2L","CM3"],["CM3","C4"],["C4","CN2"],["CN2","C5"],["C5","CK"],["C2R","CM3"],["C4","CCF"],["start","S1"],["S1","S2L"],["S2L","SNL"],["S1","S2R"],["S2R","SCR"],["S2L","SM3"],["SM3","S4"],["S4","SN2"],["SN2","S5"],["S5","SK"],["S2R","SM3"],["VBN","JVMa"],["JVMa","JVM"],["JVM","JVMb"],["JVMb","MNL"],["MCR","JMFa"],["JMFa","JMF"],["JMF","JMFb"],["JMFb","FNL"],["FCR","JFCa"],["JFCa","JFC"],["JFC","JFCb"],["JFCb","CNL"],["CCR","JCSa"],["JCSa","JCS"],["JCS","JCSb"],["JCSb","SNL"],["SCR","JSVa"],["JSVa","JSV"],["JSV","JSVb"],["JSVb","VHN"]];
+const META_CLASS_TXT = {"Thornwarden":["Fully blocking an attack heals the Thornwarden for 1 HP.","+1 Thorns per round.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thornwarden gives a hero Block, that hero heals 1 HP."],"Barbarian":["When an enemy attack brings the Barbarian below 25% HP, gain 5 Block (once per fight).","Below 50% HP: attacks deal +1 more damage, below 25% HP +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing Skill cards heal the Barbarian for 1 more, below 50% HP for 2 more, below 25% HP for 3 more."],"Gladiator":["At the end of each round, keep 2 Block.","Bonus damage from the passive +2.","At run start, 1 starting card gets a fitting Uncommon gem.","The Gladiator's Block cards on other heroes give +1 Block."],"Elemental Mage":["Playing all 3 elements in one turn: +3 Block.","Fire cards apply 1 more Burn, Lightning cards deal +1 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ice cards apply 1 more Ice stack."],"Druid":["When the Druid changes Spirit: +2 Block.","Wolf Spirit: +1 more damage against Weak enemies. Spider Spirit card: +1 Poison.","At run start, 1 starting card gets a fitting Uncommon gem.","Bear Spirit: every hero ignores 4 instead of 3 damage per round. Deer Spirit: healing on heroes below 50% HP +1."],"Celestial Mage":["When the Celestial heals herself, also remove 1 stack of a debuff.","Wrath: +60% instead of +50% damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Healing (including heal over time) on heroes below 50% HP +1, below 25% HP +2."],"Thief":["Round 1: +1 Block per 50 gold (up to 5).","+5 gold after each fight.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Thief steals a buff, also steal 5 Block from the same enemy if possible."],"Nightblade":["When the Nightblade kills an enemy, heal 5 HP.","Attacks from Invisible: +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When the Nightblade kills an enemy, the hero with the fewest cards in hand draws 1 card (random on a tie)."],"Plaguedoctor":["Poison on the Plaguedoctor deals 1 less damage.","Cards that apply Poison apply 1 more Poison. Cards that apply Virulence apply 1 more Virulence.","At run start, 1 starting card gets a fitting Uncommon gem.","Poison on other heroes deals 1 less damage (minimum 1)."],"Deadeye":["Cover cards give 1 more Cover.","Marks: enemies take up to 40% instead of 30% more damage (at 40 Marks).","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 10+ Marks deal 1 less damage per hit."],"Stormweaver":["Spark Arrows give the Stormweaver 1 Block.","Spark Arrows: +1 damage and +1 Thundercloud.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 3rd card per turn gives the hero with the lowest HP 1 Block."],"Rift Architect":["Block cards with a Rune give +1 Block.","Cards with a Rune: +1 damage per hit.","At run start, 1 starting card gets a fitting Uncommon gem.","Rune Forge heals all heroes for 1."],"Knockout Champion":["Counter Punch heals 15% instead of 10% of the damage.","Counter Punch +3 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Counter Punch fires, all other heroes gain 3 Block."],"Drunk Kung Fu Master":["Every 5th hit per turn gives her 2 Block.","Attacks deal +1 damage to enemies already hit this turn.","At run start, 1 starting card gets a fitting Uncommon gem.","Every 5th hit per turn gives the hero with the lowest HP 2 Block."],"Street Fighter at Night":["Gaining Payback stacks also gives 1 Block per stack (up to 5).","Finishers deal +4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","When Deserves a Beating is cashed in, all heroes gain 60% instead of 50% as Block."],"Chainweaver":["Completing a Soulbind: +2 Block.","Completing a Soulbind: +1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Soul Mend heals 3 instead of 2."],"Runebinder":["Imprints that improve Block improve it by 1 more.","Edge gives +1 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Imprints that improve healing improve it by 1 more."],"Soulforger":["When the Soulforger is the target of its own passive: +2 Block.","Offensive Tailored Gifts that are Attacks deal +2 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","In Danger: +4 instead of +3 Block."],"Cthulhu's Acolyte":["Gaining Corrupted Mind gives 5 Block.","From 50 Corruption: +1 damage per hit, from 100 Corruption +2.","At run start, 1 starting card gets a fitting Uncommon gem.","Each transformation heals 5 HP."],"Cthulhu's Dreamweaver":["When an enemy triggers Nightmare, the Dreamweaver gains 4 Block.","Nightmare deals 3 more damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Enemies with 4+ Dream deal 1 less damage per hit."],"Cthulhu's Tidecaller":["Guardian Servants give the Tidecaller 2 more Block.","Each fight starts with 4 instead of 3 Depth.","At run start, 1 starting card gets a fitting Uncommon gem.","Healer Servants heal +1."],"Melody":["Lament gives all heroes 5 instead of 4 Block.","Cue also gives 1 Strength.","At run start, 1 starting card gets a fitting Uncommon gem.","Melancholy removes 2 instead of 1 debuff stack."],"Diss Rapper":["When Shutdown triggers, the Diss Rapper gains 5 Block.","Tumult: each hit deals 5 instead of 4 damage.","At run start, 1 starting card gets a fitting Uncommon gem.","Ovation: Block equal to 35% instead of 30% of missing HP."],"Pop Idol":["Unblocked hits cost only 3 instead of 4 Cheer.","Each fight starts with 2 Cheer.","At run start, 1 starting card gets a fitting Uncommon gem.","Round 1: the ally in the Spotlight gains 3 Block."]};
+const META_LABELS = [["Vitality",800,64,"#4fc46a"],["Strength",1439,560,"#e0503a"],["Fortune",1248,1444,"#e8b83a"],["Artifice",352,1444,"#5a8ae8"],["Support",161,560,"#3fc9c0"]];
+
+
+
+
+const META_KEY = 'abyssMeta', META_VER = 1, META_MAX_PTS = 25;
+const META_COSMETIC_LVL = {};
+const META_XP_DIV = 75;
+const META_XP_BASE = 51, META_XP_STEP = 16;
+const META_ACH_XP = [0, 10, 25, 50];
+const META_TREE = {}; const META_TXT = {}; const META_ORDER = [];
+for(const [id, kind, cost, area, name, desc, x, y, col, ci] of META_NODES){
+META_TREE[id] = {id, kind, cost, area, name, desc, x, y, col, cls:ci, adj:[]}; META_TXT[id] = {name, desc}; META_ORDER.push(id); }
+for(const [a, b] of META_EDGES){ META_TREE[a].adj.push(b); META_TREE[b].adj.push(a); }
+const META_AREAS = ['Vitality', 'Strength', 'Fortune', 'Artifice', 'Support'];
+
+
+const metaNorm = s => String(s || '').toLowerCase().replace(/[^a-z]/g, '');
+function metaSpecName(spec){ try { for(const L of Object.values(SPECS)) for(const s of L) if(s && s.id === spec) return s.name; } catch(e){} return null; }
+function metaClassTxt(spec){ const n = metaNorm(metaSpecName(spec)); for(const k in META_CLASS_TXT) if(metaNorm(k) === n) return META_CLASS_TXT[k]; return null; }
+function metaText(spec, id){ const n = META_TREE[id]; if(!n) return null;
+if(n.kind === 'c'){ const t = metaClassTxt(spec); return {name:'Class Talent', desc:t ? t[n.cls] : ''}; }
+return META_TXT[id]; }
+
+
+const META = {d:null, saveT:0, run:null, lastGain:null, ended:null};
+function metaBlank(){ return {v:META_VER, xp:0, lvl:0, alloc:{}, retro:false, ach:{}, runs:0}; }
+function metaLoad(){
+if(META.d) return META.d;
+let d = null;
+try { const raw = window.localStorage && localStorage.getItem(META_KEY); if(raw) d = JSON.parse(raw); } catch(e){ d = null; }
+if(!d || typeof d !== 'object') d = metaBlank();
+d = Object.assign(metaBlank(), d, {v:META_VER});
+for(const k of ['alloc', 'ach']) if(!d[k] || typeof d[k] !== 'object' || Array.isArray(d[k])) d[k] = {};
+d.xp = Math.max(0, +d.xp || 0); d.lvl = metaLvlOf(d.xp);
+return META.d = d;
+}
+function metaFlush(){ clearTimeout(META.saveT); META.saveT = 0; try { if(META.d && window.localStorage) localStorage.setItem(META_KEY, JSON.stringify(META.d)); } catch(e){} }
+function metaSave(){ clearTimeout(META.saveT); META.saveT = setTimeout(metaFlush, 250); }
+addEventListener('pagehide', () => { if(META.saveT) metaFlush(); }); addEventListener('visibilitychange', () => { if(document.hidden && META.saveT) metaFlush(); });
+
+
+const META_XP_LATE = 150;
+const metaXpStep = l => Math.ceil((l < META_MAX_PTS ? META_XP_BASE + META_XP_STEP * l : 3 * (75 + 14 * l) + META_XP_LATE * (l - META_MAX_PTS + 1)) / 10) * 10;
+function metaXpForLevel(l){ l = Math.max(0, l | 0); let t = 0; for(let n = 0; n < l; n++) t += metaXpStep(n); return t; }
+function metaLvlOf(xp){ let l = 0; while(l < 1000 && xp >= metaXpForLevel(l + 1)) l++; return l; }
+const metaLevel = () => metaLoad().lvl;
+const metaXp = () => metaLoad().xp;
+const metaPoints = () => Math.min(META_MAX_PTS, metaLevel());
+function metaAddXp(n, why){
+n = Math.round(+n || 0); if(n <= 0) return null;
+const d = metaLoad(), b = {xp:d.xp, lvl:d.lvl};
+d.xp += n; d.lvl = metaLvlOf(d.xp); metaSave(); metaLevelAch();
+if(META.run){ if(why === 'ach') META.run.ach += n; else if(why !== 'retro') META.run.other += n; }
+return {xpBefore:b.xp, xpAfter:d.xp, lvlBefore:b.lvl, lvlAfter:d.lvl, gained:n, why};
+}
+
+
+function metaAlloc(spec){ const d = metaLoad(); return Array.isArray(d.alloc[spec]) ? d.alloc[spec] : []; }
+const metaCost = ids => ids.reduce((s, id) => s + (META_TREE[id] ? META_TREE[id].cost : 0), 0);
+const metaSpent = spec => metaCost(metaAlloc(spec));
+const metaFree = spec => metaPoints() - metaSpent(spec);
+function metaConnected(ids){
+const set = new Set(ids), seen = new Set(['start']), q = ['start'];
+while(q.length){ const n = q.pop(); for(const m of META_TREE[n].adj) if(set.has(m) && !seen.has(m)){ seen.add(m); q.push(m); } }
+return ids.every(i => seen.has(i));
+}
+function metaReachable(spec, id){ const n = META_TREE[id]; if(!n || id === 'start') return false; const a = metaAlloc(spec); return n.adj.some(m => m === 'start' || a.includes(m)); }
+function metaCanTake(spec, id){ const n = META_TREE[id]; return !!n && id !== 'start' && !metaAlloc(spec).includes(id) && metaReachable(spec, id) && n.cost <= metaFree(spec); }
+function metaCanDrop(spec, id){ const a = metaAlloc(spec); if(!a.includes(id)) return false; return metaConnected(a.filter(x => x !== id)); }
+function metaTake(spec, id){ if(!metaCanTake(spec, id)) return false; const d = metaLoad(); (d.alloc[spec] = metaAlloc(spec).slice()).push(id); metaSave(); return true; }
+function metaDrop(spec, id){ if(!metaCanDrop(spec, id)) return false; const d = metaLoad(); d.alloc[spec] = metaAlloc(spec).filter(x => x !== id); if(!d.alloc[spec].length) delete d.alloc[spec]; metaSave(); return true; }
+function metaReset(spec){ const d = metaLoad(); if(d.alloc[spec]){ delete d.alloc[spec]; metaSave(); } }
+
+function metaSanitize(ids){
+if(!Array.isArray(ids)) return [];
+const u = [...new Set(ids.filter(i => typeof i === 'string' && META_TREE[i] && i !== 'start'))].sort((a, b) => META_ORDER.indexOf(a) - META_ORDER.indexOf(b));
+return metaConnected(u) && metaCost(u) <= META_MAX_PTS ? u : [];
+}
+
+const metaNodes = hero => { try { const l = S.meta && S.meta[hero && hero.id !== undefined ? hero.id : hero]; return Array.isArray(l) ? l : []; } catch(e){ return []; } };
+const metaHas = (hero, id) => metaNodes(hero).includes(id);
+const metaCount = (hero, name) => metaNodes(hero).filter(i => META_TREE[i] && META_TREE[i].name === name).length;
+
+
+function metaHostMine(owner, spec, heroId){ return owner === 'host' ? metaAlloc(spec) : (() => { const e = (NET.metaSel || {})[heroId]; return e && e.spec === spec && e.slot === owner ? e.ids : []; })(); }
+function metaStartData(party, specs, ownerOf, mineOf){ const o = {};
+party.forEach(id => { const ids = metaSanitize(mineOf(ownerOf(id), specs[id], id)); if(ids.length) o[id] = ids; }); return o; }
+function metaClaim(slot, d){
+if(!d || !d.hero) return false; NET.metaSel = NET.metaSel || {};
+const old = JSON.stringify(NET.metaSel[d.hero] || null);
+if(d.spec && Array.isArray(d.meta)) NET.metaSel[d.hero] = {slot, spec:d.spec, ids:metaSanitize(d.meta)}; else delete NET.metaSel[d.hero];
+return JSON.stringify(NET.metaSel[d.hero] || null) !== old;
+}
+const metaClaimIds = spec => spec ? metaSanitize(metaAlloc(spec)) : [];
+function metaResendClaim(){
+try { if(!(NET && NET.g && !NET.isHost)) return false; const t = (HSEL && HSEL.ctx && HSEL.ctx.team) || {}; let n = 0;
+for(const k of Object.keys(t)) if(t[k] && t[k].owner === HSEL.ctx.me){ NET.g.emit('claim', {hero:k, spec:t[k].spec, spirits:C3DS.mine, meta:metaClaimIds(t[k].spec)}).catch(() => {}); n++; }
+return n > 0; } catch(e){ return false; }
+}
+{ const _sr = startRun; startRun = function(a){ const r = _sr.apply(this, arguments);
+const o = {}; try { const m = (a && a.meta) || {}; for(const id of (S.party || [])) { const l = metaSanitize(m[id]); if(l.length) o[id] = l; } } catch(e){}
+S.meta = o;
+try { const d = metaLoad(); META.run = {xp0:d.xp, lvl0:d.lvl, ach:0, other:0, rs:S.rs}; } catch(e){}
+return r; }; }
+
+
+function metaRunXp(won, score){ if(!(score > 0)) return 0; return Math.max(1, Math.round(score / META_XP_DIV * (won ? 1 : 0.5))); }
+function metaRunEnd(won){
+try { if(achOff() || !S.rs || META.ended === S.rs || (typeof C3SV !== 'undefined' && C3SV.resuming)) return null; META.ended = S.rs;
+
+
+const early = !!won && !((S.room | 0) >= (typeof LB_ROOMS_MAX !== 'undefined' ? LB_ROOMS_MAX : 40));
+const score = (typeof rcScore === 'function' ? rcScore(won && !early) : null) || 0, d = metaLoad();
+const run = META.run && META.run.rs === S.rs ? META.run : {xp0:d.xp, lvl0:d.lvl, ach:0, other:0};
+const full = Math.max(0, Math.round(score / META_XP_DIV)), got = metaRunXp(won, score);
+metaAddXp(got, 'run'); d.runs = (d.runs | 0) + 1; metaSave();
+const parts = [{why:'run', n:full}]; if(!won && full - got > 0) parts.push({why:'defeat', n:-(full - got)}); if(run.ach > 0) parts.push({why:'achievements', n:run.ach});
+const gained = d.xp - run.xp0;
+return META.lastGain = {xpBefore:run.xp0, xpAfter:d.xp, lvlBefore:run.lvl0, lvlAfter:d.lvl, gained, parts, ptsBefore:Math.min(META_MAX_PTS, run.lvl0), ptsAfter:Math.min(META_MAX_PTS, d.lvl), won:!!won, score};
+} catch(e){ return null; }
+}
+{ const _rw = runWon; runWon = function(){ const r = _rw.apply(this, arguments); metaRunEnd(true); return r; }; }
+{ const _df = defeat; defeat = function(){ const r = _df.apply(this, arguments); try { if(S.phase === 'lost') metaRunEnd(false); } catch(e){} return r; }; }
+
+
+const META_ACH_CAT = {general:1, difficulty:2, bosses:2, elites:2, subclasses:2, secret:3, abyssal:3};
+function metaAchTier(d){
+let t = META_ACH_CAT[d.cat] || 2;
+try { const g = achGoal(d); if(g >= 25) t = 3; else if(g >= 8) t = Math.max(t, 2); } catch(e){}
+if(d.hidden) t = 3;
+if(/hard|nm_|nightmare|abyss/i.test(d.id || '')) t = 3;
+return Math.min(3, t);
+}
+const metaAchXpOf = d => d && !d.noXp ? (META_ACH_XP[metaAchTier(d)] || 0) : 0;
+function metaAchGrant(id){ const d = achDef(id); if(!d || d.noXp) return 0; const m = metaLoad(); if(m.ach[id]) return 0; m.ach[id] = 1; const n = metaAchXpOf(d); metaAddXp(n, 'ach'); return n; }
+{ const _u = achUnlock; achUnlock = function(id){ const was = achGot(id), r = _u.apply(this, arguments); try { if(r && !was && !achOff()) metaAchGrant(id); } catch(e){} return r; }; }
+
+const META_LVL_ACH = [[5, 'meta_lvl5', 'Novice Delver', 'Reach player level 5.'], [15, 'meta_lvl15', 'Seasoned Delver', 'Reach player level 15.'], [25, 'meta_lvl25', 'Abyss-Touched', 'Reach player level 25.']];
+for(const [, id, name, desc] of META_LVL_ACH) achAdd('general', id, name, desc, {noXp:1, on:[], check:() => false});
+function metaLevelAch(){ try { if(achOff()) return; const l = metaLoad().lvl; for(const [n, id] of META_LVL_ACH) if(l >= n && !achGot(id)) achUnlock(id); } catch(e){} }
+addEventListener('load', () => setTimeout(metaLevelAch, 120));
+
+function metaRetro(){
+try { const d = metaLoad(); if(d.retro) return 0; if(achOff() || !ACH_DEFS.length) return 0;
+let sum = 0; const got = achLoad().got || {};
+for(const id in got){ const def = achDef(id); if(!def || d.ach[id]) continue; d.ach[id] = 1; sum += metaAchXpOf(def); }
+d.retro = true; d.xp += sum; d.lvl = metaLvlOf(d.xp); metaSave(); metaLevelAch(); return sum; } catch(e){ return 0; }
+}
+addEventListener('load', () => setTimeout(metaRetro, 50));
+
+(function(){ try { const st = document.createElement('style'); st.textContent = '.meta-xp{display:inline-block;margin-top:3px;font:700 12px/1.2 Georgia,serif;letter-spacing:.5px;color:#9fd8ff;text-shadow:0 1px 0 #0a0614}.ach-det-t .meta-xp{font-size:14px;margin-top:6px}'; document.head.appendChild(st); } catch(e){} })();
+{ const _ex = achToastExtra; achToastExtra = function(el, d){ const r = _ex.apply(this, arguments);
+try { const t = el.querySelector('.ach-tst-t'); if(t && !t.querySelector('.meta-xp') && metaAchXpOf(d)){ const s = document.createElement('span'); s.className = 'meta-xp'; s.textContent = '+' + metaAchXpOf(d) + ' XP'; if(metaAchXpOf(d)) t.appendChild(s); } } catch(e){} return r; }; }
+{ const _rd = achRenderDetail; achRenderDetail = function(w){ const r = _rd.apply(this, arguments);
+try { const d = achDef(ACHW.detail), t = w.querySelector('.ach-det-t'); if(d && t && metaAchXpOf(d) && !t.querySelector('.meta-xp') && !(d.hidden && !achGot(d.id))){ const s = document.createElement('div'); s.className = 'meta-xp'; s.textContent = '+' + metaAchXpOf(d) + ' XP'; t.appendChild(s); } } catch(e){} return r; }; }
+
+
+
+
+
+
+const META_FX = {a:null, cur:null, any:null, anyKey:null};
+const META_BRACE = {VB1:2, VB2:2, VB3:1};
+const META_MAXHP_NAMES = ['+1 Max HP'];
+const mfxOn = () => { try { return !!(S && S.meta && Object.keys(S.meta).length); } catch(e){ return false; } };
+const mfxHero = h => !!(h && h.hero && mfxOn());
+function mfxState(){ S.mfx = S.mfx || {hb:-1, el:{}, rf:null, vf:-1, shopN:0}; return S.mfx; }
+
+
+{ const I = inner => `<svg width="18" height="18" viewBox="0 0 54 54">${inner}</svg>`;
+Object.assign(SVG, {
+mfxSteadyIcon: I(`<path d="M27 5L46 11V28C46 38 38 46 27 50C16 46 8 38 8 28V11Z" fill="#4f86e0" stroke="#10264e" stroke-width="2.4" stroke-linejoin="round"/><rect x="18" y="20" width="18" height="16" rx="2" fill="#a9c8ff" stroke="#10264e" stroke-width="2"/><path d="M22 20V15A5 5 0 0 1 32 15V20" fill="none" stroke="#10264e" stroke-width="2.4"/><path d="M13 14Q15 12 19 11" stroke="#d6e6ff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`),
+mfxOverIcon: I(`<path d="M27 5C35 16 41 23 41 31A14 14 0 0 1 13 31C13 23 19 16 27 5Z" fill="#4fd47a" stroke="#0e4a24" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 44H42L38 50H16Z" fill="#4f86e0" stroke="#10264e" stroke-width="2" stroke-linejoin="round"/><path d="M27 20V33M21 27H33" stroke="#e8ffe8" stroke-width="3.4" stroke-linecap="round"/><path d="M19 17Q21 13 25 10" stroke="#d6ffdc" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`)});
+Object.assign(STATUS, {
+mfxSteady: {icon:'mfxSteadyIcon', locked:true, tip:n => `Steadfast: at the end of your turn, up to ${n} Block is kept for the next round.`},
+mfxOver: {icon:'mfxOverIcon', locked:true, tip:n => `Overflow: healing beyond max HP becomes Block (up to ${n} per turn).`}});
+Object.assign(STATUS_LABEL, {mfxSteady:'Steadfast', mfxOver:'Overflow'});
+try { ['mfxSteady', 'mfxOver'].forEach(k => { LOCKED_BUFFS.add(k); RADIUS_NO_BUFF.add(k); SG_NOT_BUFF.add(k); }); } catch(e){}
+try { GLOSS_STATUS.push(['mfxSteadyIcon', 'Steadfast', 'Talent: at the end of the turn, up to 5 Block is kept for the next round instead of being lost. A fixed talent effect, it cannot be removed or stolen.'],
+['mfxOverIcon', 'Overflow', 'Talent: healing beyond max HP becomes Block, up to 5 per turn. A fixed talent effect, it cannot be removed or stolen.']); Object.assign(KW_TERMS, {'Steadfast':[], 'Overflow':[]}); KW_SCAN = null; } catch(e){}
+}
+
+
+const mfxCount = (h, name) => metaCount(h, name);
+const mfxSum = (h, name, per) => mfxCount(h, name) * per;
+
+
+function mfxCardNodes(){
+try { if(META_FX.anyKey === S.meta) return META_FX.any; META_FX.anyKey = S.meta;
+META_FX.any = !!S.meta && Object.values(S.meta).some(l => l.includes('MNL') || l.includes('VBN2') || l.includes('SN2')); } catch(e){ META_FX.any = false; }
+return META_FX.any;
+}
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+try { if(c && s && !c.rune && mfxCardNodes()){ const h = heroOfCard(c); if(h && h.hero){ const d = cardD(c);
+if(d.type === 'attack' && metaHas(h, 'MNL') && (s.dmg > 0 || s.dmgMax > 0)){ const v = gemMulti(s) ? 1 : 2; s.dmg += v; if(s.dmgMax){ s.dmgMin += v; s.dmgMax += v; } if(s.backstab) s.backstab = s.backstab.map(x => x + v); }
+if(d.type === 'block' && metaHas(h, 'VBN2')){ if(s.blockAll > 0) s.blockAll += 1; else if(s.block > 0) s.block += 2; }
+if(metaHas(h, 'SN2')){ if(s.heal > 0) s.heal += 2; if(s.healAll > 0) s.healAll += 1; } } } } catch(e){ console.error(e); }
+return s; }; }
+
+{ const _kh = krHit; krHit = function(h, s, t, K, amount){
+let add = 0;
+try { if(K && K.atk && mfxHero(h) && metaHas(h, 'MN2') && t && !t.hero && krPct(t) < 25) add = gemMulti(s) ? 1 : 2; } catch(e){}
+if(!add) return _kh.apply(this, arguments);
+h.kxTurnDmg = (h.kxTurnDmg || 0) + add;
+try { return _kh.apply(this, arguments); } finally { h.kxTurnDmg -= add; } }; }
+
+
+{ const _rs = evRoundStart; evRoundStart = function(h){ const r = _rs.apply(this, arguments);
+try { if(S.round === 1 && !PREVIEW && mfxHero(h) && !h.dead){
+let b = 0; for(const id of metaNodes(h)) if(META_BRACE[id]) b += META_BRACE[id];
+if(b > 0) gainBlock(h, b);
+if(metaHas(h, 'MK')){ h.energy = Math.min(MAX_SAVED_ENERGY, h.energy + 1); floatText(h, '+1 Energy', 'blk'); }
+updateUnit(h); }
+if(!PREVIEW && mfxHero(h)){ if(metaHas(h, 'VBK')) h.status.mfxSteady = 5; if(metaHas(h, 'SK')) h.status.mfxOver = 5; updateUnit(h); } } catch(e){ console.error(e); }
+return r; }; }
+
+{ const _pl = plCounter; plCounter = function(h){ let b0 = 0;
+try { if(h && !h.dead && !PREVIEW && mfxHero(h) && metaHas(h, 'VBK')) b0 = h.block || 0; } catch(e){}
+const r = _pl.apply(this, arguments);
+try { if(b0 > 0) h.gmBwkKeep = Math.max(h.gmBwkKeep || 0, Math.min(b0, 5)); } catch(e){}
+return r; }; }
+
+{ const _ko = krOverheal; krOverheal = function(t, amount){ let r = _ko.apply(this, arguments);
+try { if(!PREVIEW && mfxOn() && t && t.hero){
+const a = S.actor, own = a && a.hero && !a.dead && metaHas(a, 'SK') ? a : metaHas(t, 'SK') ? t : null;
+if(own){ const ex = amount - (t.maxHp - t.hp); if(ex > 0){ const q = own.mfxOv && own.mfxOv.r === S.round ? own.mfxOv : (own.mfxOv = {r:S.round, n:0});
+const give = Math.min(ex, 5 - q.n); if(give > 0){ q.n += give; r += give; } } } } } catch(e){ console.error(e); }
+return r; }; }
+
+{ const _hl = heal; heal = function(t, amount){
+try { if(t && t.hero && !t.dead && amount > 0 && mfxOn() && metaHas(t, 'JSV')) amount += 1; } catch(e){}
+return _hl.call(this, t, amount); }; }
+
+{ const _ke = killEnemy; killEnemy = function(e){ const was = !!(e && e.dead), r = _ke.apply(this, arguments);
+try { const a = S.actor; if(!PREVIEW && e && e.dead && !was && !e.minionFlee && a && a.hero && !a.dead && mfxOn()){
+if(metaHas(a, 'M1')) heal(a, 1);
+if(metaHas(a, 'JVM')) gainBlock(a, 2); } } catch(x){ console.error(x); }
+return r; }; }
+
+
+{ const _sr = startRun; startRun = function(a){ META_FX.a = a; return _sr.apply(this, arguments); }; }
+function mfxSetMeta(){
+const o = {}; try { const m = (META_FX.a && META_FX.a.meta) || {}; for(const id of (S.party || [])){ const l = metaSanitize(m[id]); if(l.length) o[id] = l; } } catch(e){}
+S.meta = o; return o;
+}
+function mfxStartFlat(){
+for(const id of S.party){ const h = S.heroes[id]; if(!h || !metaNodes(h).length) continue;
+const hp = mfxCount(h, '+1 Max HP') + (metaHas(h, 'VHN') ? 4 : 0) + (metaHas(h, 'JSV') ? 3 : 0);
+if(hp){ h.maxHp += hp; h.hp = h.maxHp; }
+h.gold = (h.gold || 0) + mfxCount(h, '+10 Gold') * 10 + mfxCount(h, '+5 Gold') * 5;
+h.rerolls = (h.rerolls || 0) + mfxCount(h, '+1 Reroll');
+updateUnit(h); }
+}
+function mfxStartRng(){
+for(const id of S.party){ const h = S.heroes[id]; if(!h || !metaNodes(h).length) continue;
+for(const [node, type] of [['MM3', 'attack'], ['VBN', 'block'], ['SM3', 'skill']]){ if(!metaHas(h, node)) continue;
+const L = h.deck.filter(c => !c.upgraded && canUpgrade(c) && cardD(c).type === type);
+if(L.length) pick(L).upgraded = true; }
+updateUnit(h); }
+}
+const mfxReforgeN = h => (metaHas(h, 'CM3') ? 1 : 0) + (metaHas(h, 'CN2') ? 2 : 0);
+{ const _as = afterSpecs; afterSpecs = function(){
+try { mfxSetMeta(); mfxStartFlat(); } catch(e){ console.error(e); }
+S.mfx = {hb:-1, el:{}, rf:null, vf:-1, shopN:0};
+const rf = {}; let any = false;
+try { for(const id of S.party){ const h = S.heroes[id], n = h ? mfxReforgeN(h) : 0; if(n > 0){ rf[id] = {left:n, step:0, old:null, opt:[], done:false}; any = true; } } } catch(e){}
+META_FX.after = () => { try { mfxStartRng(); } catch(e){ console.error(e); } return _as.apply(this, arguments); };
+if(!any){ const f = META_FX.after; META_FX.after = null; return f(); }
+S.mfx.rf = rf; S.phase = 'idle'; mfxRfRender(); };
+}
+function mfxRfOptions(h, c){
+const own = cardD(c).name, pool = cardPool(h.id, h.spec).filter(k => ['common', 'uncommon'].includes(CARDS[k].rarity) && CARDS[k].name !== own && !CARDS[k].noPool);
+const out = []; let guard = 0;
+while(out.length < 3 && guard++ < 100 && pool.length){ const k = pick(pool); if(!out.includes(k) && !out.some(x => CARDS[x].name === CARDS[k].name)) out.push(k); }
+return out;
+}
+function mfxRfAction(a){
+const st = S.mfx && S.mfx.rf, h = a.h ? S.heroes[a.h] : null, q = st && h ? st[h.id] : null;
+if(!q || q.done) return;
+if(a.k === 'rfskip'){ q.done = true; }
+else if(a.k === 'rfsel' && q.step === 0){ const c = h.deck.find(x => x.id === a.card); if(!c || cardD(c).noRemove || cardD(c).punchCard) return; const o = mfxRfOptions(h, c); if(!o.length){ q.done = true; } else { q.old = c.id; q.opt = o; q.step = 1; } }
+else if(a.k === 'rfopt' && q.step === 1){ const key = q.opt[a.i | 0]; if(!key) return; const i = h.deck.findIndex(x => x.id === q.old); if(i < 0) return;
+h.deck[i] = newCard(key); q.left--; q.step = 0; q.old = null; q.opt = []; if(q.left <= 0) q.done = true; }
+else return;
+if(Object.values(st).every(x => x.done)){ S.mfx.rf = null; try { hideOverlay(); } catch(e){} const f = META_FX.after; META_FX.after = null; if(f){ f(); try { refreshUI(); } catch(e){} } }
+else mfxRfRender();
+}
+function mfxRfRender(){
+try { if(PREVIEW) return; const st = S.mfx && S.mfx.rf; if(!st) return;
+const id = S.party.find(x => st[x] && !st[x].done && mine(x));
+if(!id){ const w = S.party.filter(x => st[x] && !st[x].done); return showOverlay(`<h1>Reforge</h1><p>${waitNames(w)} ${waitVerb()} still reforging.</p><div class="spinner"></div>`, null); }
+const h = S.heroes[id], q = st[id];
+if(q.step === 0){
+showOverlay(`<div class="herohead">${h.name}</div><h1>Reforge</h1><p>Choose a starting card to <b>transform</b>${q.left > 1 ? ` <small>(${q.left} left)</small>` : ''}.</p><div class="mfx-rf" id="mfxRf"></div>
+        <div class="mrow rewardbtns"><button class="skip" id="ovBtn">Keep my deck<small>skip the Reforge</small></button></div>`, () => dispatch({t:'mfx', k:'rfskip', h:id}), true);
+const box = $('#mfxRf'); const seen = new Set();
+sortCards(h.deck).forEach(c => { if(cardD(c).noRemove || cardD(c).punchCard) return; const el = makeCard(c); el.classList.add('pickable'); el.onclick = () => dispatch({t:'mfx', k:'rfsel', h:id, card:c.id}); box.appendChild(el); });
+} else {
+const old = h.deck.find(x => x.id === q.old);
+showOverlay(`<div class="herohead">${h.name}</div><h1>Reforge</h1><p>Choose the new card${old ? ` for <b>${cardName(old)}</b>` : ''}. <small>Common or Uncommon</small></p><div class="reward mfx-rf2" id="mfxRf"></div>`, null, true);
+const box = $('#mfxRf'); q.opt.forEach((key, i) => { const el = makeCard({key, gems:[]}); el.classList.add('pickable'); el.onclick = () => dispatch({t:'mfx', k:'rfopt', h:id, i}); box.appendChild(el); });
+}
+} catch(e){ console.error(e); }
+}
+setInterval(() => { try { const st = S && S.mfx && S.mfx.rf; if(st && S.runActive && !document.querySelector('#overlay.show')) mfxRfRender(); } catch(e){} }, 700);
+
+
+{ const _sf = startFight; startFight = function(){
+try { if(!PREVIEW && mfxOn()){ const m = mfxState(); if(m.hb !== S.biomeIdx){ m.hb = S.biomeIdx;
+for(const h of heroList()) if(metaHas(h, 'VHK')){ h.maxHp += 3; h.hp = Math.min(h.maxHp, h.hp + 3); updateUnit(h); } } } } catch(e){ console.error(e); }
+return _sf.apply(this, arguments); }; }
+
+
+{ const _av = evAfterVictory; evAfterVictory = function(){ const r = _av.apply(this, arguments);
+try { if(!PREVIEW && mfxOn() && S.phase === 'post'){ const m = mfxState(); if(m.vf !== S.fight){ m.vf = S.fight;
+const kinds = heroList().map(h => S.post[h.id]).filter(Boolean);
+const elite = kinds.some(p => p.cardKind === 'eliteCard') && !kinds.some(p => p.arena);
+if(elite){ const first = m.el[S.biomeIdx] === undefined; if(first) m.el[S.biomeIdx] = S.fight;
+for(const h of heroList()){ const p = S.post[h.id]; if(!p || p.fell) continue;
+const g = (metaHas(h, 'F2R') ? 5 : 0) + (metaHas(h, 'JMF') ? 15 : 0); if(g){ h.gold += g; p.gold += g; }
+if(first && metaHas(h, 'FK')){ const gem = rollGem('eliteGem', h); h.gems.push(gem); (p.bonus = p.bonus || []).push(gemTitle(gem)); } } } } } } catch(e){ console.error(e); }
+return r; }; }
+
+
+{ const _rc = rewardChoices; rewardChoices = function(heroId){ const pv = META_FX.cur; META_FX.cur = heroId; try { return _rc.apply(this, arguments); } finally { META_FX.cur = pv; } }; }
+{ const _dr = dropRarity; dropRarity = function(kind){ const r = _dr.apply(this, arguments);
+try { const h = META_FX.cur && S.heroes[META_FX.cur];
+if(h && !PREVIEW && mfxHero(h) && metaHas(h, 'FM3') && /^(card|eliteCard|bossCard|arena)$/.test(kind) && RARITY_ORDER.indexOf(r) < 2){
+const rows = DROP[kind], w = rows && rows[Math.min(rows.length - 1, S.biomeIdx || 0)];
+const non = w ? (w[0] + w[1]) / w.reduce((a, b) => a + b, 0) : 1;
+if(non > 0 && rng() < 0.03 / non) return 'rare'; } } catch(e){ console.error(e); }
+return r; }; }
+{ const _rg = rollGem; rollGem = function(kind, h){ const g = _rg.apply(this, arguments);
+try { if(g && h && !PREVIEW && mfxHero(h) && g.tier < 6){
+let up = false;
+if(metaHas(h, 'FNL') && h.mfxProsp !== S.biomeIdx){ h.mfxProsp = S.biomeIdx; up = true; }
+if(!up && metaHas(h, 'FCR') && rng() < 0.05) up = true;
+if(up && gemFits(g.type, g.tier + 1)) g.tier += 1; } } catch(e){ console.error(e); }
+return g; }; }
+
+
+const mfxLayMatch = (e, kind, it) => e.kind === kind && (kind === 'card' ? e.item.key === it.key : e.item.gem.id === it.gem.id);
+const mfxLayFind = (h, kind, it, now) => (h.lay || []).find(e => mfxLayMatch(e, kind, it) && (!now || e.at === mfxVisit()));
+const mfxVisit = () => `${S.biomeIdx}:${S.room}:${S.fight}`;
+{ const _ms = makeShop; makeShop = function(h){ const s = _ms.apply(this, arguments);
+try { if(h && mfxHero(h) && !PREVIEW){
+if(h.lay && h.lay.length){ const key = mfxVisit(), keep = [];
+for(const e of h.lay){
+if(e.at === key){ keep.push(e); continue; }
+if(e.inShop === undefined || e.inShop === key){ e.inShop = key; keep.push(e); const it = JSON.parse(JSON.stringify(e.item)); it.sold = false; it.lay = 1; (e.kind === 'card' ? s.cards : s.gems).push(it); } }
+h.lay = keep.length ? keep : null; }
+if(metaHas(h, 'FN2')) for(const o of [...s.cards, ...s.gems]){ if(o.lay) continue; o.price = Math.max(1, Math.round(o.price * 0.9)); if(o.full) o.full = Math.round(o.full * 0.9); } } } catch(e){ console.error(e); }
+return s; }; }
+(function(){ try { const st = document.createElement('style'); st.textContent = '.shop-item{position:relative}.mfx-lay{position:absolute;top:-6px;right:-6px;width:30px;height:30px;border-radius:50%;border:2px solid #1a3a5e;background:linear-gradient(#3b86d8,#1f5aa8);color:#fff;cursor:pointer;display:grid;place-items:center;padding:0;z-index:5;opacity:.85;transition:transform .15s,opacity .15s}.mfx-lay:hover{opacity:1;transform:scale(1.12)}.mfx-lay svg{width:22px;height:22px}.mfx-lay.on{background:#4fb8ff;border-color:#e8f6ff;box-shadow:0 0 10px #4fb8ff;opacity:1}.shop-item.mfx-frozen .card,.shop-item.mfx-frozen .gemtile{outline:2px solid #7fd0ff;outline-offset:3px}.mfx-rf{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;max-width:640px;margin:6px auto 4px;padding:4px}.mfx-rf .card{zoom:.8}.mfx-rf2{gap:34px}.mfx-rf2 .card{zoom:1}.campopt.mfx-cf .ci svg{width:56px;height:56px}'; document.head.appendChild(st); } catch(e){} })();
+const MFX_SNOW = '<svg viewBox="0 0 24 24"><g stroke="#0c2a52" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"><path id="mfxA" d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><g stroke="#dff4ff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none"><path d="M12 2.5V21.5M12 6.2L9.2 3.6M12 6.2L14.8 3.6M12 17.8L9.2 20.4M12 17.8L14.8 20.4"/><path d="M3.8 7.25L20.2 16.75M3.8 7.25L4.2 11M3.8 7.25L7.4 6.2M20.2 16.75L19.8 13M20.2 16.75L16.6 17.8"/><path d="M3.8 16.75L20.2 7.25M3.8 16.75L7.4 17.8M3.8 16.75L4.2 13M20.2 7.25L16.6 6.2M20.2 7.25L19.8 11"/></g><circle cx="12" cy="12" r="2.3" fill="#7fd0ff" stroke="#0c2a52" stroke-width="1.2"/></svg>';
+
+try { META_TXT.JFC.desc = META_TREE.JFC.desc = 'In shops, freeze any number of cards or gems. They return in the next shop.';
+META_TXT.CCF.desc = META_TREE.CCF.desc = 'Campfires offer Remove a card for free, instead of Rest, Upgrade or Unsocket.'; } catch(e){}
+{ const _sh = showShop; showShop = function(h, p){ const r = _sh.apply(this, arguments);
+try { if(h && mfxHero(h) && metaHas(h, 'JFC')){
+const add = (sel, kind, list) => { document.querySelectorAll(sel + ' .shop-item').forEach((w, i) => { const it = list[i]; if(!it || it.sold || w.querySelector('.mfx-lay')) return;
+const on = !!mfxLayFind(h, kind, it, true);
+if(it.lay) w.dataset.tip = 'Layaway: this offer was frozen in your last shop.';
+const b = document.createElement('button'); b.className = 'mfx-lay' + (on ? ' on' : ''); b.innerHTML = MFX_SNOW;
+b.dataset.tip = on ? 'Layaway: frozen. This offer returns in your next shop. Click to unfreeze.' : 'Layaway: freeze this offer. It returns in your next shop.';
+b.onclick = ev => { ev.stopPropagation(); dispatch({t:'mfx', k:'lay', h:h.id, kind, idx:i}); }; w.appendChild(b); if(on) w.classList.add('mfx-frozen'); }); };
+add('#shopCards', 'card', p.shop.cards); add('#shopGems', 'gem', p.shop.gems); } } catch(e){ console.error(e); }
+return r; }; }
+
+
+{ const _ch = campHeal; campHeal = function(h){ let v = _ch.apply(this, arguments); try { if(h && h.hero && mfxOn() && metaHas(h, 'VHN2')) v += 0.1; } catch(e){} return v; }; }
+const mfxPurge = h => !!(h && h.hero && mfxOn() && metaHas(h, 'CK') && h.mfxPurge !== S.biomeIdx);
+{ const _rc = removeCost; removeCost = function(h){
+try { if(h && h.hero && mfxOn()){
+if(mfxPurge(h)) return 0;
+if(metaHas(h, 'CNL') || mfxCount(h, 'Cheap Remove')){ const mul = typeof dmPriceMul === 'function' ? dmPriceMul() : 1;
+return Math.round(Math.max(0, REMOVE_COST + (metaHas(h, 'CNL') ? 15 : 25) * (h.removals || 0) - 5 * mfxCount(h, 'Cheap Remove')) * mul); } } } catch(e){}
+return _rc.apply(this, arguments); }; }
+{ const _cc = showCamp; showCamp = function(h, p){ const r = _cc.apply(this, arguments);
+try { if(h && mfxHero(h) && metaHas(h, 'CCF')){
+const row = roomScreen.querySelector('.camp'); if(row && !row.querySelector('#campCF')){
+const chosen = p.restDone || p.unsocketDone || p.upgradeDone, ok = !chosen && !p.cfDone && c3DeckLen(h) > MIN_DECK;
+const b = document.createElement('button'); b.className = 'campopt mfx-cf'; b.id = 'campCF'; if(!ok) b.disabled = true;
+b.innerHTML = `<div class="ci"><svg viewBox="0 0 56 56"><path d="M28 4C36 16 44 22 44 34A16 16 0 0 1 12 34C12 28 15 24 18 20C19 26 22 28 24 28C22 20 24 12 28 4Z" fill="#ff8a2a" stroke="#6a2808" stroke-width="2.4" stroke-linejoin="round"/><path d="M28 24C32 30 35 33 35 38A7 7 0 0 1 21 38C21 34 24 32 25 29C26 31 27 32 28 32C27 29 27 27 28 24Z" fill="#ffd45a" stroke="#8a4a08" stroke-width="1.6" stroke-linejoin="round"/><rect x="14" y="48" width="28" height="5" rx="2" fill="#7a4a24" stroke="#3a2210" stroke-width="1.6"/></svg></div><b>Cleansing Fire</b><span>Burn one card from your deck<br><em>${p.cfDone ? 'Done' : chosen ? `You chose ${p.restDone ? 'Rest' : p.unsocketDone ? 'Unsocket' : 'Upgrade'}` : c3DeckLen(h) <= MIN_DECK ? `The deck needs more than ${MIN_DECK} cards` : 'Free'}</em></span>`;
+b.onclick = () => { if(ok) mfxCfPick(h, p); }; row.appendChild(b);
+if(p.cfDone) for(const id of ['campRest', 'campGem', 'campUp']){ const x = $('#' + id); if(x){ x.disabled = true; const em = x.querySelector('em'); if(em) em.textContent = 'You chose Remove'; } } } } } catch(e){ console.error(e); }
+return r; }; }
+function mfxCfPick(h, p){
+hideOverlay();
+roomScreen.className = 'show event';
+roomScreen.innerHTML = `<div class="rs-head"><div><div class="herohead">${h.name}</div><h1>Cleansing Fire</h1></div><button class="mbtn" id="cfBack">Back</button></div>
+    <p class="ev-desc">Click a card to burn it for free. Its gems are lost.</p><div class="cgrid" id="cfGrid"></div>`;
+$('#cfBack').onclick = () => { roomScreen.classList.remove('show'); showCamp(h, p); };
+const grid = $('#cfGrid');
+sortCards(h.deck).filter(c => !cardD(c).punchCard && !cardD(c).noRemove).forEach(c => { const w = document.createElement('div'); w.className = 'ev-card'; const el = makeCard(c); el.classList.add('pickable'); w.appendChild(el);
+el.onclick = () => openConfirm('Burn this card?', 'The card and its gems are gone for this run. Free.', 'Burn', makeCard(c), null, () => { roomScreen.classList.remove('show'); dispatch({t:'mfx', k:'cf', h:h.id, card:c.id}); });
+el.oncontextmenu = ev => { ev.preventDefault(); ev.stopPropagation(); showCardDetail(c); }; grid.appendChild(w); });
+}
+
+
+{ const _ex = execute; execute = async function(a){
+const h = a && a.h ? S.heroes[a.h] : null, p = h && S.post ? S.post[h.id] : null;
+if(a && a.t === 'mfx'){
+if(!h || !mfxHero(h)) return;
+if(typeof a.k === 'string' && a.k.startsWith('rf')) return mfxRfAction(a);
+if(a.k === 'lay'){ if(!p || p.kind !== 'shop' || !metaHas(h, 'JFC')) return; const it = (a.kind === 'card' ? p.shop.cards : p.shop.gems)[a.idx]; if(!it || it.sold) return;
+const e = mfxLayFind(h, a.kind, it, true);
+if(e){ h.lay = h.lay.filter(x => x !== e); if(!h.lay.length) h.lay = null; }
+else { const n = {kind:a.kind, item:JSON.parse(JSON.stringify(it)), at:mfxVisit()}; delete n.item.lay; h.lay = (h.lay || []).filter(x => !mfxLayMatch(x, a.kind, it)).concat([n]); } return; }
+if(a.k === 'cf'){ if(!p || p.kind !== 'camp' || !metaHas(h, 'CCF') || p.cfDone || p.restDone || p.unsocketDone || p.upgradeDone || p.campDone) return;
+const c = h.deck.find(x => x.id === a.card); if(!c || cardD(c).punchCard || cardD(c).noRemove || c3DeckLen(h) <= MIN_DECK) return;
+h.deck = h.deck.filter(x => x !== c); p.cfDone = true; return; }
+return; }
+if(p && p.kind === 'camp' && p.cfDone && (a.t === 'rest' || a.t === 'unsocket' || a.t === 'campup')) return;
+const pre = {rem:h ? h.removals || 0 : 0, free:a && a.t === 'remove' && mfxPurge(h), rest:p && p.restDone, up:p && p.upgradeDone, it:null};
+if(a && a.t === 'buy' && h && p && p.kind === 'shop') pre.it = (a.kind === 'card' ? p.shop.cards : p.shop.gems)[a.idx];
+const r = await _ex.apply(this, arguments);
+try { if(h && mfxHero(h)){
+if(a.t === 'remove' && pre.free && (h.removals || 0) > pre.rem){ h.removals = pre.rem; h.mfxPurge = S.biomeIdx; }
+if(a.t === 'rest' && p && p.restDone && !pre.rest && metaHas(h, 'SNL')) for(const x of heroList()) if(x !== h && !x.dead) heal(x, Math.max(1, Math.round(x.maxHp * 0.1)));
+if(a.t === 'campup' && p && p.upgradeDone && !pre.up && metaHas(h, 'JCS')) heal(h, 8);
+if(a.t === 'buy' && pre.it && pre.it.sold && h.lay){ h.lay = h.lay.filter(e => !mfxLayMatch(e, a.kind, pre.it)); if(!h.lay.length) h.lay = null; } } } catch(e){ console.error(e); }
+return r; }; }
+
+
+{ const _rg = renderGemScreen; renderGemScreen = function(){ const r = _rg.apply(this, arguments);
+try { const h = S.heroes[gsHero], p = S.post[gsHero];
+if(h && p && mfxPurge(h) && $('#gemScreen').classList.contains('show')){
+const sm = document.querySelector('#gsTabs .gxtab[data-m="remove"] small'); if(sm) sm.innerHTML = '<span class="mfx-free">Free</span>';
+const hint = $('#gsHint'); if(hint) hint.innerHTML = hint.innerHTML.replace(/for <b>\d+ Gold<\/b>/, 'for <b class="mfx-free">free</b>'); } } catch(e){ console.error(e); }
+return r; }; }
+(function(){ try { const st = document.createElement('style'); st.textContent = '.mfx-free{color:#7fe08a;font-weight:800;letter-spacing:.5px}'; document.head.appendChild(st); } catch(e){} })();
+
+
+
+
+
+const mcOn = h => !!(h && h.hero && mfxOn() && metaNodes(h).length);
+const mcHas = (h, id, spec) => mcOn(h) && (!spec || h.spec === spec) && metaHas(h, id);
+const mcFind = (spec, id) => { try { return heroList().find(h => !h.dead && h.spec === spec && mcHas(h, id)) || null; } catch(e){ return null; } };
+const mcFight = () => S.fight | 0;
+let MC_ANY = null, MC_ANYKEY = null;
+function mcAnyCls(){ try { if(MC_ANYKEY === S.meta) return MC_ANY; MC_ANYKEY = S.meta;
+MC_ANY = !!S.meta && Object.values(S.meta).some(l => l.some(i => i === 'VC' || i === 'MCR' || i === 'SCR' || i === 'CCR')); } catch(e){ MC_ANY = false; } return MC_ANY; }
+const mcLowest = () => { const L = living().filter(u => !u.dead); return L.slice().sort((a, b) => a.hp - b.hp)[0] || null; };
+
+
+function mcStats(h, c, s){
+const sp = h.spec, d = cardD(c), k = c.key, has = id => metaHas(h, id);
+if(sp === 'barbarian' && has('SCR') && d.type === 'skill' && s.heal > 0) s.heal += krLo(h, 25) ? 3 : krLo(h, 50) ? 2 : 1;
+if(sp === 'deadeye' && has('VC') && s.ax && (s.ax.cov || s.ax.covSelf || s.ax.covAll)){ const a = {...s.ax}; for(const q of ['cov', 'covSelf', 'covAll']) if(a[q]) a[q] += 1; s.ax = a; }
+if(sp === 'rift' && c.rune){ if(has('VC') && d.type === 'block'){ if(s.blockAll > 0) s.blockAll += 1; else if(s.block > 0) s.block += 1; }
+if(has('MCR') && d.type === 'attack' && (s.dmg > 0 || s.dmgMax > 0)){ s.dmg += 1; if(s.dmgMax){ s.dmgMin += 1; s.dmgMax += 1; } } }
+if(sp === 'stormweaver' && has('MCR') && k === 'sparkarrow' && s.dmg > 0) s.dmg += 1;
+if(sp === 'knockout' && has('MCR') && d.punchCard && s.punchDmg > 0) s.punchDmg += 3;
+if(sp === 'deathbringer' && has('MCR')){ if(s.poison > 0) s.poison += 1; if(s.poisonAll > 0) s.poisonAll += 1; if(s.ax && s.ax.dbInf > 0) s.ax = {...s.ax, dbInf:s.ax.dbInf + 1}; }
+if(sp === 'nightfighter' && has('MCR') && s.consumePayback > 0 && s.dmg > 0) s.dmg += 4;
+if(sp === 'druid' && has('MCR') && k === 'sp_spider' && s.poison > 0) s.poison += 1;
+}
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+try { if(c && c.sfGift && s && s.dmg > 0 && cardD(c) && cardD(c).sfGift === 'off' && cardD(c).type === 'attack' && mfxOn() && mcFind('soulforger', 'MCR')){ s.dmg += 2; if(s.dmgMax){ s.dmgMin += 2; s.dmgMax += 2; } } } catch(e){}
+try { if(c && s && mfxOn() && mcAnyCls()){ const h = heroOfCard(c); if(h && h.hero && metaNodes(h).length) mcStats(h, c, s); } } catch(e){ console.error(e); }
+return s; }; }
+
+
+{ const _kh = krHit; krHit = function(h, s, t, K, amount){
+try { if(K && K.atk && mcOn(h) && mcAnyCls()){ const sp = h.spec;
+if(sp === 'druid' && metaHas(h, 'MCR') && h.m2 && h.m2.spirit === 'wolf' && t && t.status && t.status.weak) amount += 1;
+if(sp === 'assassin' && metaHas(h, 'MCR') && h.status.invis) amount += 3;
+if(sp === 'acolyte' && metaHas(h, 'MCR')) amount += (h.corruption || 0) >= 100 ? 2 : (h.corruption || 0) >= 50 ? 1 : 0;
+if(sp === 'deadeye' && metaHas(h, 'MCR') && t && t.status && (t.status.mark || 0) > 30){ const m = Math.min(40, t.status.mark); amount = Math.round(amount * (1 + m / 100) / 1.3); }
+if(sp === 'drunkmaster' && !PREVIEW && t && !t.hero){
+if(metaHas(h, 'MCR')){ t.mcHit = t.mcHit || {}; if(t.mcHit[h.id] === S.round) amount += 1; t.mcHit[h.id] = S.round; }
+if(metaHas(h, 'VC') || metaHas(h, 'SCR')){ if(h.mcHn && h.mcHn.r === S.round) h.mcHn.n++; else h.mcHn = {r:S.round, n:1};
+if(h.mcHn.n % 5 === 0){ if(metaHas(h, 'VC')) gainBlock(h, 2, true); if(metaHas(h, 'SCR')){ const l = mcLowest(); if(l) gainBlock(l, 2, true); } } } } } } catch(e){ console.error(e); }
+let out = _kh.apply(this, [h, s, t, K, amount]);
+try { if(K && K.atk && h && h.spec === 'barbarian' && mcOn(h) && metaHas(h, 'MCR')) out += krLo(h, 25) ? 2 : krLo(h, 50) ? 1 : 0; } catch(e){}
+return out; }; }
+
+
+let MC_INC_E = null;
+function mcRed(e){ let n = 0;
+try { if(e && e.status && !e.hero && mfxOn() && mcAnyCls()){ if((e.status.mark || 0) >= 10 && mcFind('deadeye', 'SCR')) n++; if((e.status.dream || 0) >= 4 && mcFind('dreamweaver', 'SCR')) n++; } } catch(x){}
+return n; }
+const mcPrevRed = (h, v) => { try { return v > 0 ? Math.max(0, v - mcRed(MC_INC_E)) : v; } catch(e){ return v; } };
+function mcPoisonTick(t, v){ try { if(t && t.hero && v > 0 && mfxOn() && mcAnyCls()){
+if(t.spec === 'deathbringer' && mcHas(t, 'VC')) return Math.max(0, v - 1);
+if(t.spec !== 'deathbringer' && mcFind('deathbringer', 'SCR')) return Math.max(1, v - 1); } } catch(e){} return v; }
+
+
+{ const _dd = dealDamage; dealDamage = function(t, amount){
+let ctx = null;
+try { const a = S.actor; if(t && t.hero && a && !a.hero && !S.dotTick && !S._thornHit && amount > 0 && mfxOn() && mcAnyCls()) amount = Math.max(0, amount - mcRed(a)); } catch(e){}
+try { const a = S.actor; if(t && t.hero && !PREVIEW && a && !a.hero && !S.dotTick && !S._thornHit && amount > 0 && mfxOn() && mcAnyCls() && metaNodes(t).length){
+ctx = {b0:t.block, hp0:t.hp, ch0:t.spec === 'popidol' && t.sg ? t.sg.cheer : 0}; } } catch(e){}
+const r = _dd.call(this, t, amount);
+try { if(ctx && !t.dead){
+if(t.spec === 'templar' && metaHas(t, 'VC') && r === 0 && t.block < ctx.b0) heal(t, 1);
+if(t.spec === 'barbarian' && metaHas(t, 'VC') && t.hp > 0 && ctx.hp0 * 4 >= t.maxHp && t.hp * 4 < t.maxHp && t.mcVc !== mcFight()){ t.mcVc = mcFight(); floatText(t, 'Bloodied!', 'blk'); gainBlock(t, 5); }
+if(t.spec === 'popidol' && metaHas(t, 'VC') && r > 0 && t.sg && t.sg.cheer < ctx.ch0 && !(t.status.sgShowGo) && !sgInSpotMain(t)){ t.sg.cheer = Math.max(t.sg.cheer, ctx.ch0 - 3); updateUnit(t); } } } catch(e){ console.error(e); }
+return r; }; }
+
+
+{ const _ke = killEnemy; killEnemy = function(e){ const was = !!(e && e.dead), r = _ke.apply(this, arguments);
+try { const a = S.actor; if(!PREVIEW && e && e.dead && !was && !e.minionFlee && a && a.hero && !a.dead && a.spec === 'assassin' && mcOn(a)){
+if(metaHas(a, 'VC')) heal(a, 5);
+if(metaHas(a, 'SCR')){ const L = living().filter(u => !u.dead), mn = Math.min(...L.map(u => u.hand.length)), T = L.filter(u => u.hand.length === mn); const w = T.length > 1 ? pick(T) : T[0]; if(w) drawCards(w, 1); } } } catch(x){ console.error(x); }
+return r; }; }
+
+
+{ const _rs = evRoundStart; evRoundStart = function(h){ const r = _rs.apply(this, arguments);
+try { if(S.round === 1 && !PREVIEW && mcOn(h) && !h.dead){
+if(h.spec === 'thief' && metaHas(h, 'VC')){ const b = Math.min(5, Math.floor((h.gold || 0) / 50)); if(b > 0) gainBlock(h, b); }
+if(h.spec === 'popidol' && metaHas(h, 'SCR')){ const L = sgSpotAll().filter(u => u !== h && !u.dead); for(const u of L) gainBlock(u, 3); } } } catch(e){ console.error(e); }
+return r; }; }
+{ const _pt = plTurnStart; plTurnStart = function(h){ const r = _pt.apply(this, arguments);
+try { if(!PREVIEW && h && h.spec === 'templar' && !h.dead && mcHas(h, 'MCR')) applyStatus(h, 'thorns', 1); } catch(e){} return r; }; }
+{ const _pl = plCounter; plCounter = function(h){ let b0 = 0;
+try { if(h && h.spec === 'gladiator' && !h.dead && !PREVIEW && mcHas(h, 'VC')) b0 = h.block || 0; } catch(e){}
+const r = _pl.apply(this, arguments);
+try { if(b0 > 0) h.gmBwkKeep = Math.min(b0, (h.gmBwkKeep || 0) + 2);
+if(h && h.spec === 'gladiator' && !h.dead && mcHas(h, 'MCR') && (h.status.gcounter || 0) > 0) h.status.gcounter += 2; } catch(e){}
+return r; }; }
+{ const _fs = krFightStart; krFightStart = function(h){ const r = _fs.apply(this, arguments);
+try { if(h && h.spec === 'popidol' && mcHas(h, 'MCR') && !PREVIEW) sgIdolCheer(h, 2); } catch(e){} return r; }; }
+
+
+{ const _gb = gainBlock; gainBlock = function(u, amount, fromCard){
+let args = arguments, heal1 = false;
+try { const a = S.actor; if(fromCard && amount > 0 && u && u.hero && a && a.hero && a !== u && mfxOn() && mcAnyCls()){
+if(a.spec === 'gladiator' && mcHas(a, 'SCR')){ args = Array.from(arguments); args[1] = amount + 1; }
+if(a.spec === 'templar' && mcHas(a, 'SCR') && !PREVIEW) heal1 = true; } } catch(e){}
+const r = _gb.apply(this, args);
+try { if(heal1 && !u.dead) heal(u, 1); } catch(e){}
+return r; }; }
+
+
+{ const _mh = m2Heal; m2Heal = function(h, t, n){
+try { if(h && t && t.hero && n > 0 && mfxOn() && mcAnyCls()){
+if(h.spec === 'celestial' && mcHas(h, 'SCR')){ const p = t.hp / t.maxHp; n += p < 0.25 ? 2 : p < 0.5 ? 1 : 0; }
+if(h.spec === 'druid' && mcHas(h, 'SCR') && h.m2 && h.m2.spirit === 'deer' && t.hp < t.maxHp / 2) n += 1; } } catch(e){}
+const r = _mh.call(this, h, t, n);
+try { if(h && t === h && h.spec === 'celestial' && !PREVIEW && !h.dead && mcHas(h, 'VC')){
+const k = HERO_DEBUFF_KEYS.find(x => (h.status[x] || 0) > 0); if(k){ h.status[k]--; if(!h.status[k]) delete h.status[k]; floatText(h, 'Cleansed', 'heal-f'); updateUnit(h); } } } catch(e){}
+return r; }; }
+
+{ const _bl = m2BearLeft; m2BearLeft = function(t){ let r = _bl.apply(this, arguments);
+try { if(t && t.hero && mfxOn() && living().some(x => x.spec === 'druid' && x.m2 && x.m2.spirit === 'bear' && mcHas(x, 'SCR'))) r = Math.max(0, 4 - (t.m2bearUsed || 0)); } catch(e){}
+return r; }; }
+
+{ const _ss = m2SetSpirit; m2SetSpirit = function(h, k){ const was = h && h.m2 ? h.m2.spirit : null, r = _ss.apply(this, arguments);
+try { if(!PREVIEW && h && h.spec === 'druid' && h.m2 && was && h.m2.spirit !== was && inCombat() && mcHas(h, 'VC')) gainBlock(h, 2); } catch(e){} return r; }; }
+
+{ const _w = celWrathMul; celWrathMul = function(h, v){ const r = _w.apply(this, arguments);
+try { if(h && h.hero && h.spec === 'celestial' && v > 0 && mcHas(h, 'MCR') && r !== v){ const M = 1.6, bon = typeof CEL_BON !== 'undefined' ? CEL_BON : 0;
+return bon > 0 && v > bon ? Math.round((v - bon) * M) + Math.round(bon * M) : Math.round(v * M); } } catch(e){}
+return r; }; }
+
+{ const _p = m2Pre; m2Pre = function(h, c, s, d, target, recipient){ const MX = _p.apply(this, arguments);
+try { if(h && h.spec === 'elemental' && mfxOn() && d && d.el){
+if(d.el === 'fire' && mcHas(h, 'MCR')){ if(s.burnAll) s.burnAll += 1; else if(s.burn) s.burn += 1; }
+if(d.el === 'light' && mcHas(h, 'MCR') && MX && (s.dmg > 0 || s.dmgMax > 0 || MX.lnMax > 0)){ MX.lnMin += 1; MX.lnMax += 1; }
+if(d.el === 'ice' && mcHas(h, 'SCR')){ if(s.iceAll) s.iceAll += 1; else if(s.ice) s.ice += 1; } } } catch(e){ console.error(e); }
+return MX; }; }
+
+
+{ const _av = evAfterVictory; evAfterVictory = function(){ const r = _av.apply(this, arguments);
+try { if(!PREVIEW && mfxOn() && S.phase === 'post') for(const h of heroList()){ const p = S.post[h.id];
+if(h.spec === 'thief' && p && !p.fell && mcHas(h, 'MCR') && h.mcGold !== S.fight){ h.mcGold = S.fight; h.gold += 5; p.gold = (p.gold || 0) + 5; } } } catch(e){ console.error(e); }
+return r; }; }
+{ const _sb = c3StealBuff; c3StealBuff = function(h, t, maxN){ const bl = t && t.block || 0, r = _sb.apply(this, arguments);
+try { if(r && h && h.spec === 'thief' && !PREVIEW && mcHas(h, 'SCR') && bl > 0 && t && !t.hero){ const v = Math.min(5, t.block || 0); if(v > 0){ t.block -= v; if(t.block < 0) t.block = 0; updateUnit(t); gainBlock(h, v); } } } catch(e){}
+return r; }; }
+
+
+{ const _lh = loseHP; loseHP = function(t, amount, cls){ if(cls === 'poison-f') amount = mcPoisonTick(t, amount); return _lh.call(this, t, amount, cls); }; }
+
+
+{ const _pc = playCard; playCard = async function(h, i, target){
+let c = null, pre = null;
+try { if(!PREVIEW && mcOn(h) && mcAnyCls()){ c = h.hand[i]; pre = {dbl:h.m2 ? h.m2.dbl : 0}; } } catch(e){}
+const r = await _pc.apply(this, arguments);
+try { if(pre && c && !h.dead && !h.hand.includes(c)){
+if(h.spec === 'elemental' && metaHas(h, 'VC') && !pre.dbl && h.m2 && h.m2.dbl) gainBlock(h, 3);
+if(h.spec === 'stormweaver'){
+if(c.key === 'sparkarrow'){ if(metaHas(h, 'VC')) gainBlock(h, 1); if(metaHas(h, 'MCR')) swCloudAdd(h, 1); }
+if(metaHas(h, 'SCR') && c.key !== 'sparkarrow'){ if(h.mcCt && h.mcCt.r === S.round) h.mcCt.n++; else h.mcCt = {r:S.round, n:1};
+if(h.mcCt.n % 3 === 0){ const l = mcLowest(); if(l) gainBlock(l, 1); } } }
+if(h.spec === 'rift' && c.key === 'ra_runeforge' && metaHas(h, 'SCR')) for(const u of living()) heal(u, 1); } } catch(e){ console.error(e); }
+return r; }; }
+
+
+{ const _kp = knockoutPunch; knockoutPunch = async function(h){
+const on = h && h.spec === 'knockout' && mcHas(h, 'VC'), p0 = PUNCH_HEAL; if(on) PUNCH_HEAL = 0.15;
+try { await _kp.apply(this, arguments); } finally { PUNCH_HEAL = p0; }
+try { if(!PREVIEW && h && h.spec === 'knockout' && !h.dead && mcHas(h, 'SCR')) for(const u of living()) if(u !== h) gainBlock(u, 3); } catch(e){} }; }
+{ const _pp = koPunchPlan; koPunchPlan = function(h, hi){ const on = h && h.spec === 'knockout' && mfxOn() && mcHas(h, 'VC'), p0 = PUNCH_HEAL; if(on) PUNCH_HEAL = 0.15;
+try { return _pp.apply(this, arguments); } finally { PUNCH_HEAL = p0; } }; }
+
+
+{ const _co = cashOwed; cashOwed = function(h, t){ const n = _co.apply(this, arguments);
+try { if(n > 0 && !PREVIEW && mfxOn()){
+const vc = heroList().filter(x => x.spec === 'nightfighter' && !x.dead && mcHas(x, 'VC'));
+for(const x of vc) gainBlock(x, Math.min(5, n));
+if(mcFind('nightfighter', 'SCR')){ const extra = Math.floor(n * 0.6) - Math.floor(n / 2); if(extra > 0) for(const x of living()) gainBlock(x, extra); } } } catch(e){ console.error(e); }
+return n; }; }
+
+
+{ const _cc = cwOnComplete; cwOnComplete = function(e, h, c){ const r = _cc.apply(this, arguments);
+try { const by = e && S.heroes[e.by]; if(!PREVIEW && by && !by.dead && by.spec === 'chainweaver' && mcOn(by)){ if(metaHas(by, 'VC')) gainBlock(by, 2); if(metaHas(by, 'MCR')) applyStatus(by, 'strength', 1); } } catch(x){ console.error(x); }
+return r; }; }
+{ const _mh = window.cwMendHeal; if(typeof _mh === 'function') window.cwMendHeal = function(h){ let v = _mh.apply(this, arguments); try { if(h && h.spec === 'chainweaver' && mcHas(h, 'SCR')) v += 1; } catch(e){} return v; }; }
+{ const _rg = rbGive; rbGive = function(c, t, o){ const r = _rg.apply(this, arguments);
+try { if(r && mfxOn()){ const by = o && o.by != null && S.heroes[o.by] ? S.heroes[o.by] : heroList().find(x => x.spec === 'runebinder'), id = {fortify:'VC', edge:'MCR', mending:'SCR'}[t];
+if(id && by && by.spec === 'runebinder' && mcHas(by, id)){ r.mcb = r.mcb || {}; if(!r.mcb[t]){ r.mcb[t] = 1; r.v = Math.min(RBI[t].max || 99, r.v + 1); } } } } catch(e){ console.error(e); }
+return r; }; }
+{ const _pp = window.sfPassivePost; window.sfPassivePost = function(s, t, m){ if(typeof _pp === 'function') _pp.apply(this, arguments);
+try { if(!PREVIEW && s && mcOn(s) && s.spec === 'soulforger'){ if(t === s && metaHas(s, 'VC')) gainBlock(s, 2);
+if(m && m.inDanger && metaHas(s, 'SCR')){ const pa = S.actor; S.actor = s; try { gainBlock(t, 1); } finally { S.actor = pa; } } } } catch(e){ console.error(e); } }; }
+
+
+{ const _cm = corruptMind; corruptMind = function(h){ const r = _cm.apply(this, arguments); try { if(!PREVIEW && h && h.spec === 'acolyte' && mcHas(h, 'VC')) gainBlock(h, 5); } catch(e){} return r; }; }
+{ const _td = transformDraw; transformDraw = function(h, before){ const n = h && h.spec === 'acolyte' && !h.dead && inCombat() && corruptStage(h) !== before, r = _td.apply(this, arguments);
+try { if(n && !PREVIEW && mcHas(h, 'SCR')) heal(h, 5); } catch(e){} return r; }; }
+{ const _nm = nightmare; nightmare = function(e){
+const live = !!(e && !e.dead);
+try { if(live && !PREVIEW && mfxOn() && mcFind('dreamweaver', 'MCR') && typeof NIGHTMARE_PCT !== 'undefined'){
+const base = e.maxHp * (e.boss ? NIGHTMARE_BOSS_PCT : NIGHTMARE_PCT) * c3DEMult() * (e.nmBoost || 1); if(base > 0) e.nmBoost = (e.nmBoost || 1) * (base + 3) / base; } } catch(x){}
+const r = _nm.apply(this, arguments);
+try { if(live && !PREVIEW && mfxOn()){ const d = mcFind('dreamweaver', 'VC'); if(d) gainBlock(d, 4); } } catch(x){}
+return r; }; }
+{ const _sv = summonServant; summonServant = function(h, key, o){ const n = _sv.apply(this, arguments);
+try { if(n && h && h.spec === 'tidecaller' && mcOn(h)){ if(key === 'guardian' && metaHas(h, 'VC') && n.blk) n.blk += 2; if(key === 'healer' && metaHas(h, 'SCR')) n.atk += 1; } } catch(e){}
+return n; }; }
+{ const _ff = m2FightStart; m2FightStart = function(h){ const r = _ff.apply(this, arguments);
+try { if(h && h.spec === 'tidecaller' && !PREVIEW && mcHas(h, 'MCR')){ h.status.depth = Math.max(h.status.depth || 0, 4); updateUnit(h); } } catch(e){} return r; }; }
+
+
+{ const _kp = krPost; krPost = async function(h, c, s, d, K){
+let r = null;
+try { if(!PREVIEW && h && h.spec === 'melody' && mcHas(h, 'MCR') && s && s.ax && s.ax.sgCue){ const tgt = K && K.sgTarget, rec = tgt && tgt.hero && !tgt.dead ? tgt : h; r = rec;
+if(!r || r === h || r.spec === 'melody'){ const L = living().filter(u => u !== h && u.spec !== 'melody').sort((a, b) => a.energy - b.energy); r = L[0] || null; } } } catch(e){}
+const out = await _kp.apply(this, arguments);
+try { if(r && !r.dead) applyStatus(r, 'strength', 1); } catch(e){}
+return out; }; }
+{ const _ap = sgAllyPlayed; sgAllyPlayed = function(h){ _ap.apply(this, arguments);
+try { if(!PREVIEW) for(const m of living()){ if(m === h || m.spec !== 'melody' || !mcHas(m, 'SCR') || !sgMelLv(m, 'melancholy')) continue;
+const L = []; for(const x of living()) for(const key of HERO_DEBUFF_KEYS) if((x.status[key] || 0) > 0) L.push([x, key]);
+if(!L.length) continue; const [x, key] = pick(L); x.status[key]--; if(!x.status[key]) delete x.status[key]; sgFloat(x, `${STATUS_LABEL[key] || key} −1`, 'heal-f'); updateUnit(x); } } catch(e){ console.error(e); } }; }
+{ const _sd = sgShutdown; sgShutdown = async function(h){ await _sd.apply(this, arguments); try { if(!PREVIEW && h && h.spec === 'dissrapper' && !h.dead && mcHas(h, 'VC')) gainBlock(h, 5); } catch(e){} }; }
+{ const _tu = sgTumult; sgTumult = async function(h){ const on = h && h.spec === 'dissrapper' && mcHas(h, 'MCR'); if(on) h.mcTum = 1; try { return await _tu.apply(this, arguments); } finally { if(on) delete h.mcTum; } }; }
+{ const _sk = sgStrike; sgStrike = function(a, e, amount, o){ try { if(o && o.credit && o.credit.mcTum && o.buffs) amount += 1; } catch(x){} return _sk.call(this, a, e, amount, o); }; }
+{ const _ov = sgOvation; sgOvation = async function(h){ await _ov.apply(this, arguments);
+try { if(!PREVIEW && h && h.spec === 'dissrapper' && mcHas(h, 'SCR')) for(const x of living()){ const x2 = Math.round((x.maxHp - x.hp) * 0.35) - Math.round((x.maxHp - x.hp) * 0.3); if(x2 > 0) gainBlock(x, x2, true); } } catch(e){} }; }
+
+
+const mcSig = c => { try { const s = stats(c); return JSON.stringify(s, (k, v) => typeof v === 'function' ? undefined : v); } catch(e){ return ''; } };
+function mcCraftGem(h){
+const pre = c => !c.tmp && !cardD(c).punchCard && !cardD(c).noRemove;
+const spec = (SPEC_GEMS[h.spec] || []).filter(k => GEM_TYPES[k] && gemFits(k, 2));
+const gen = GEM_ORDER.filter(k => gemFits(k, 2) && !spec.includes(k));
+const pairs = [[], []];
+for(const c of h.deck){ if(!pre(c)) continue; c.gems = c.gems || []; const base = mcSig(c);
+[spec, gen].forEach((L, ix) => { for(const t of L){ const g = {id:-1, type:t, tier:2, fleeting:false};
+let ok = false; try { ok = canSocket(c, g) === ''; } catch(e){}
+if(!ok) continue; c.gems.push(g); const sig = mcSig(c); c.gems.pop(); if(sig && sig !== base) pairs[ix].push([c, t]); } }); }
+const L = pairs[0].length ? pairs[0] : pairs[1]; if(!L.length) return null;
+const [c, t] = pick(L); const g = {id:uid++, type:t, tier:2, fleeting:false}; c.gems.push(g); return {card:c, gem:g};
+}
+{ const _rn = mfxStartRng; mfxStartRng = function(){ const r = _rn.apply(this, arguments);
+try { for(const id of S.party){ const h = S.heroes[id]; if(h && mcOn(h) && metaHas(h, 'CCR')){ mcCraftGem(h); updateUnit(h); } } } catch(e){ console.error(e); }
+return r; }; }
+
+
+(function(){ try { const st = document.createElement('style'); st.textContent = '.tipBub .kwy,.mu-tip .kwy{color:#ffe08a;font-weight:700}'; document.head.appendChild(st); } catch(e){} })();
+if(typeof muTipHtml === 'function'){ const _mt = muTipHtml; muTipHtml = function(spec, id){ let h = _mt.apply(this, arguments);
+try { const n = META_TREE[id]; if(n && n.kind === 'c'){ const t = metaText(spec, id); if(t && t.desc){ const e = muEsc(t.desc); h = h.replace('<div>' + e + '</div>', '<div>' + hsPassiveColor(e) + '</div>'); } } } catch(e){}
+return h; }; }
+
+
+
+
+
+
+const MU = {spec:null, back:null, hint:0, rsT:0};
+const muLvl = () => metaLevel() | 0;
+const muFmt = n => (Math.round(n) || 0).toLocaleString('en-US');
+const muEsc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[c]));
+
+function muProg(xp, lvl){ const a = metaXpForLevel(lvl), b = metaXpForLevel(lvl + 1); return {f:Math.max(0, Math.min(1, (xp - a) / Math.max(1, b - a))), cur:Math.max(0, xp - a), need:Math.max(1, b - a)}; }
+const muSpecs = () => { const L = []; try { for(const cls of Object.keys(SPECS)) for(const s of SPECS[cls]) if(s && s.id && !s.locked) L.push({cls, id:s.id, name:s.name, color:s.color}); } catch(e){} return L; };
+const muSpecOf = id => muSpecs().find(s => s.id === id) || null;
+const muClsName = cls => { try { return HEROES[cls].name; } catch(e){ return cls; } };
+
+function muSeenLvl(){ const d = metaLoad(); return d.uiSeen == null ? Math.min(META_MAX_PTS, d.lvl | 0) : d.uiSeen | 0; }
+function muMarkSeen(){ const d = metaLoad(); const v = Math.min(META_MAX_PTS, d.lvl | 0); if(d.uiSeen !== v){ d.uiSeen = v; metaSave(); } }
+const muNewPts = () => { try { return Math.max(0, metaPoints() - Math.min(META_MAX_PTS, muSeenLvl())); } catch(e){ return 0; } };
+
+
+function muSnd(k){
+try { if(typeof achOff === 'function' && achOff()) return; const A = AUDIO.state; if(!A || !A.ctx || !A.g || !A.g.sfx) return;
+const c = A.ctx, t = c.currentTime + .01, out = A.g.sfx, rv = A.g.sfxRev;
+const tone = (f, at, dur, pk, type = 'sine', cut = 2400) => { const o = c.createOscillator(), g = c.createGain(), lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = cut;
+o.type = type; o.frequency.value = f; g.gain.setValueAtTime(.0001, t + at); g.gain.linearRampToValueAtTime(pk, t + at + .012); g.gain.exponentialRampToValueAtTime(.0001, t + at + dur);
+o.connect(lp); lp.connect(g); g.connect(out); if(rv && pk > .02) g.connect(rv); o.start(t + at); o.stop(t + at + dur + .05); };
+if(k === 'take'){ tone(392, 0, .22, .035, 'triangle', 1800); tone(587.33, .06, .34, .03); tone(784, .1, .3, .008); }
+else if(k === 'drop'){ tone(493.88, 0, .18, .026, 'triangle', 1500); tone(329.63, .07, .26, .024); }
+else if(k === 'deny'){ tone(146.83, 0, .16, .05, 'triangle', 700); tone(138.59, .08, .18, .035, 'triangle', 600); }
+else if(k === 'reset'){ [523.25, 440, 349.23, 293.66].forEach((f, i) => tone(f, i * .05, .22, .02, 'triangle', 1500)); }
+else if(k === 'open'){ tone(293.66, 0, .3, .028, 'triangle', 1400); tone(440, .07, .36, .022); }
+else if(k === 'tick'){ tone(880, 0, .05, .005, 'sine', 2600); }
+else if(k === 'lvl'){ tone(392, 0, .5, .03); tone(493.88, .07, .5, .026); tone(587.33, .14, .7, .026); tone(783.99, .22, .8, .01); tone(98, 0, .6, .04, 'sine', 500); }
+else if(k === 'pt'){ tone(659.25, 0, .4, .02); tone(987.77, .05, .45, .007); }
+} catch(e){}
+}
+
+
+const MU_O = '#1a0f22';
+const muS = (d, fill, w = 1.3) => `<path d="${d}" fill="${fill}" stroke="${MU_O}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+const muGl = d => `<path d="${d}" fill="none" stroke="#fff" stroke-width=".9" stroke-linecap="round" opacity=".25"/>`;
+const muLn = (d, col, w = 1.6) => `<path d="${d}" fill="none" stroke="${MU_O}" stroke-width="${w + 1.6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+const MU_HEART = 'M10 16.8C4.6 13.2 2.6 10.4 2.6 7.4A3.6 3.6 0 0 1 10 5.6A3.6 3.6 0 0 1 17.4 7.4C17.4 10.4 15.4 13.2 10 16.8Z';
+const MU_SHIELD = 'M10 2.4L16.4 4.6V9.4C16.4 13.4 13.6 16.2 10 17.6C6.4 16.2 3.6 13.4 3.6 9.4V4.6Z';
+const MU_CARD = 'M5.4 3H14.6Q15.8 3 15.8 4.2V15.8Q15.8 17 14.6 17H5.4Q4.2 17 4.2 15.8V4.2Q4.2 3 5.4 3Z';
+const MU_UP = 'M10 6L13.4 9.6H11.4V13.6H8.6V9.6H6.6Z';
+const MU_LOGS = muLn('M3.2 16.6L16.8 13.6M3.2 13.6L16.8 16.6', '#8a5a30', 1.8);
+const MU_ICON = {
+heart: () => muS(MU_HEART, '#e2475a') + muGl('M5.2 6.6Q5.8 5.4 7 5.3'),
+tough: () => muS(MU_HEART, '#c9303f') + muLn('M10 7.6V12.8M7.4 10.2H12.6', '#ffe2e2', 1.3),
+hearts: () => muS('M7.6 15C3.6 12.4 2 10.2 2 8A2.8 2.8 0 0 1 7.6 6.6A2.8 2.8 0 0 1 13.2 8C13.2 10.2 11.6 12.4 7.6 15Z', '#e2475a') + muS('M13 17.4C9.6 15.2 8.4 13.4 8.4 11.6A2.4 2.4 0 0 1 13 10.4A2.4 2.4 0 0 1 17.6 11.6C17.6 13.4 16.4 15.2 13 17.4Z', '#5ccf7a'),
+hardy: () => muS('M1.8 17.2L7.4 7.6L10.4 12L12.6 9L18.2 17.2Z', '#6a7a8e') + muS('M7.4 7.6L5.8 10.4L7.4 10L8.6 11.4Z', '#e8eef4', .9) + muS('M13.6 8.4C11.4 6.8 10.6 5.8 10.6 4.6A1.6 1.6 0 0 1 13.6 3.9A1.6 1.6 0 0 1 16.6 4.6C16.6 5.8 15.8 6.8 13.6 8.4Z', '#e2475a', 1.1),
+rest: () => MU_LOGS + muS('M10 2.4C12.2 4.8 14 6.6 14 9.4A4 4 0 0 1 6 9.4C6 7.6 7 6.4 8 5.6C8.2 7 8.8 7.6 9.6 7.8C9.2 5.8 9.6 4 10 2.4Z', '#ff9a3a') + muS('M10 12.4C8.4 11.3 7.8 10.6 7.8 9.8A1.1 1.1 0 0 1 10 9.3A1.1 1.1 0 0 1 12.2 9.8C12.2 10.6 11.6 11.3 10 12.4Z', '#e2475a', .8),
+camp: () => MU_LOGS + muS('M10 2C12.4 4.6 14.4 6.6 14.4 9.6A4.4 4.4 0 0 1 5.6 9.6C5.6 7.6 6.8 6.2 7.8 5.4C8 7 8.8 7.6 9.6 7.8C9.2 5.6 9.6 3.8 10 2Z', '#ffb43a') + muS('M10 7.4C11 8.6 11.8 9.6 11.8 10.8A1.8 1.8 0 0 1 8.2 10.8C8.2 9.6 9 8.6 10 7.4Z', '#fff0a8', .8),
+brace: () => muS(MU_SHIELD, '#4f86e0') + muS('M10 4.6L14.2 6.1V9.4C14.2 12 12.4 14 10 15Z', '#8ab4f4', .9),
+bulwark: () => muS(MU_SHIELD, '#3a6cc8') + muLn('M10 6.6V13.2M6.8 9.9H13.2', '#e8f0ff', 1.5),
+steadfast: () => muS('M4 3H16V10C16 13.8 13.4 16.4 10 17.8C6.6 16.4 4 13.8 4 10Z', '#5a6a8a') + muS('M4 7.4H16', 'none', 1.2) + muS('M7 10.6H13V12.6H7Z', '#d8b04a', .9) + muGl('M5.6 4.6H8'),
+upA: () => muS(MU_CARD, '#d8473e') + muS(MU_UP, '#ffe9a8', 1),
+upB: () => muS(MU_CARD, '#3f78d8') + muS(MU_UP, '#ffe9a8', 1),
+upS: () => muS(MU_CARD, '#8a4ad0') + muS(MU_UP, '#ffe9a8', 1),
+drop: () => muS('M10 2.4C12.8 6.4 15.2 9.2 15.2 12.2A5.2 5.2 0 0 1 4.8 12.2C4.8 9.2 7.2 6.4 10 2.4Z', '#c42a3a') + muGl('M7.4 11.2Q7.4 9.6 8.4 8.6'),
+blade: () => muS('M15.8 2.6L17.4 4.2L8.4 13.2L6.8 11.6Z', '#dfe6ee') + muLn('M4.4 11.2L8.8 15.6M5.2 15.2L3 17.4', '#b07a3a', 1.5),
+axe: () => muLn('M5 17.6L14.2 4.6', '#8a5a30', 1.6) + muS('M11.4 3.2C13.6 2 16.6 2.6 18 4.6C16.8 6.6 15.8 8.6 15.4 10.6C13.8 9 12.2 8 10.2 7.6Z', '#c8d0da') + muGl('M12.4 4.2Q14 3.4 15.6 3.8'),
+bolt: () => muS('M10 1.8A8.2 8.2 0 1 1 9.99 1.8Z', '#3a7ae0') + muS('M11 4.2L6.4 11H9.6L8.6 15.8L13.6 8.6H10.4Z', '#ffe066', 1),
+coin: () => muS('M10 2.6A7.4 7.4 0 1 1 9.99 2.6Z', '#e8b83a') + '<circle cx="10" cy="10" r="4.6" fill="none" stroke="#a87a1a" stroke-width="1.2"/>' + muGl('M5.6 7.6Q6.4 5.6 8.4 4.9'),
+coin5: () => muS('M10 3.6A6.4 6.4 0 1 1 9.99 3.6Z', '#d8a83a') + '<circle cx="10" cy="10" r="3.6" fill="none" stroke="#9a6a1a" stroke-width="1.1"/>',
+sack: () => muS('M7 6.2C4.2 8.4 3.4 11 3.4 13.2C3.4 16 5.8 17.4 10 17.4C14.2 17.4 16.6 16 16.6 13.2C16.6 11 15.8 8.4 13 6.2Z', '#b8874a') + muS('M7 6.2L5.8 3.2L8.6 4.2L10 2.6L11.4 4.2L14.2 3.2L13 6.2Z', '#a07040') + muS('M10 9.2A2.6 2.6 0 1 1 9.99 9.2Z', '#ffd84a', 1),
+sack2: () => muS('M7 6.2C4.2 8.4 3.4 11 3.4 13.2C3.4 16 5.8 17.4 10 17.4C14.2 17.4 16.6 16 16.6 13.2C16.6 11 15.8 8.4 13 6.2Z', '#9a6a3a') + muS('M7 6.2L5.8 3.2L8.6 4.2L10 2.6L11.4 4.2L14.2 3.2L13 6.2Z', '#8a5a30') + muS('M15.4 2.2L17 3.8L10.6 10.2L9 8.6Z', '#dfe6ee', 1),
+gem: () => muS('M10 2.6L16.4 7.6L10 17.4L3.6 7.6Z', '#4ac8e0') + muS('M3.6 7.6H16.4M10 2.6L7.4 7.6L10 17.4L12.6 7.6Z', 'none', .8) + muGl('M6.4 6.6L8 4.8'),
+gemup: () => muS('M8.6 4.6L14 8.8L8.6 17.4L3.2 8.8Z', '#c060e0') + muS('M3.2 8.8H14', 'none', .8) + muS('M15.2 2.2L18 5.6H16.2V9H14.2V5.6H12.4Z', '#7ae07a', 1),
+eye: () => muS('M1.8 10C4.4 5.6 7 4.2 10 4.2C13 4.2 15.6 5.6 18.2 10C15.6 14.4 13 15.8 10 15.8C7 15.8 4.4 14.4 1.8 10Z', '#f0eadc') + muS('M10 6.6A3.4 3.4 0 1 1 9.99 6.6Z', '#4ab0e0', 1) + `<circle cx="10" cy="10" r="1.5" fill="${MU_O}"/>`,
+tag: () => muS('M2.8 9.6L9.4 3H16.6V10.2L10 16.8Z', '#e8c46a') + `<circle cx="13.4" cy="6.2" r="1.4" fill="${MU_O}"/>` + muS('M6.4 10.8L9 13.4M8.2 9L10.8 11.6', 'none', 1.2),
+chest: () => muS('M2.6 9H17.4V16.6H2.6Z', '#a8682e') + muS('M2.6 9C2.6 5 5.4 3.6 10 3.6C14.6 3.6 17.4 5 17.4 9Z', '#c07a36') + muS('M6.6 3.9V16.6M13.4 3.9V16.6M2.6 9H17.4', 'none', 1) + muS('M8.6 8H11.4V11.6H8.6Z', '#e8c040', 1),
+cut: () => muS(MU_CARD, '#8a7aa8') + muLn('M6.8 10H13.2', '#ff8a7a', 1.6),
+thrift: () => muS('M8.6 2.6A6.6 6.6 0 1 1 8.59 2.6Z', '#e8b83a') + '<circle cx="8.6" cy="9.2" r="3.8" fill="none" stroke="#a87a1a" stroke-width="1.1"/>' + muS('M15.2 17.8L18.2 14.8H16.4V10.8H14V14.8H12.2Z', '#7ae07a', 1),
+dice: () => muS('M4.6 3.4H15.4Q16.6 3.4 16.6 4.6V15.4Q16.6 16.6 15.4 16.6H4.6Q3.4 16.6 3.4 15.4V4.6Q3.4 3.4 4.6 3.4Z', '#f2ece0') + [[7, 7], [13, 7], [10, 10], [7, 13], [13, 13]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="1.25" fill="${MU_O}"/>`).join(''),
+anvil: () => muS('M2.4 6H15.6C15.6 8 17 8.6 18.2 8.6V9.6H13.2L12 12.4H13.8V15.6H6.2V12.4H8L6.8 9.6C4.4 9.6 2.4 8.4 2.4 6Z', '#6a7488') + muGl('M4 7Q5.6 7.4 8 7.4'),
+anvil2: () => muS('M2.4 8.6H14.6C14.6 10.2 15.8 10.8 17 10.8V11.6H12.6L11.6 13.8H13.2V16.6H5.8V13.8H7.4L6.4 11.6C4.2 11.6 2.4 10.6 2.4 8.6Z', '#6a7488') + muS('M13.4 1.6L14.2 4.2L16.8 5L14.2 5.8L13.4 8.4L12.6 5.8L10 5L12.6 4.2Z', '#ffd84a', .9),
+purge: () => muS(MU_CARD, '#8a7aa8') + muS('M10 5.2C11.8 7.2 13.2 8.6 13.2 10.8A3.2 3.2 0 0 1 6.8 10.8C6.8 9.4 7.6 8.4 8.4 7.8C8.6 8.8 9 9.2 9.6 9.4C9.4 8 9.6 6.4 10 5.2Z', '#ff8a3a', 1),
+cfire: () => MU_LOGS + muS('M10 2.2C12.6 5 14.6 7 14.6 10A4.6 4.6 0 0 1 5.4 10C5.4 8 6.6 6.6 7.6 5.8C7.8 7.4 8.6 8 9.4 8.2C9 6 9.6 4 10 2.2Z', '#9a6ae8') + muS('M10 7.6C11.1 8.8 11.9 9.8 11.9 11A1.9 1.9 0 0 1 8.1 11C8.1 9.8 8.9 8.8 10 7.6Z', '#f4e8ff', .8),
+cross: () => muS('M7.6 2.8H12.4V7.6H17.2V12.4H12.4V17.2H7.6V12.4H2.8V7.6H7.6Z', '#4fc46a') + muGl('M8.8 4.2V6.6'),
+overflow: () => muS(MU_SHIELD, '#3a6cc8') + muS('M10 5.6C11.8 8.2 13.2 9.8 13.2 11.6A3.2 3.2 0 0 1 6.8 11.6C6.8 9.8 8.2 8.2 10 5.6Z', '#5cd08a', 1),
+vanguard: () => muS(MU_SHIELD, '#4f86e0') + muS('M15.6 1.8L17.4 3.6L9.8 11.2L8.2 9.6Z', '#dfe6ee', 1) + muLn('M7 9.4L10.4 12.8', '#b07a3a', 1.3),
+frost: () => muLn('M10 2.2V17.8M3.2 6.1L16.8 13.9M3.2 13.9L16.8 6.1', '#9ad8f4', 1.8) + `<circle cx="10" cy="10" r="2.4" fill="#e8f8ff" stroke="${MU_O}" stroke-width="1"/>`,
+wind: () => muLn('M2.6 7.4H11.6A2.4 2.4 0 1 0 9.4 4.4M2.6 11H14.6A2.6 2.6 0 1 1 12.2 14.4M2.6 14.6H8', '#bfe8e0', 1.6),
+crest: () => muS('M3 15.6L2.2 5.8L6.6 9.4L10 3.2L13.4 9.4L17.8 5.8L17 15.6Z', '#ffd24a') + muS('M3 13.4H17', 'none', 1.1) + `<circle cx="10" cy="11" r="1.3" fill="#d84a6a" stroke="${MU_O}" stroke-width=".8"/>`,
+start: () => muS('M10 2.2L11.9 8.1L17.8 10L11.9 11.9L10 17.8L8.1 11.9L2.2 10L8.1 8.1Z', '#c8b0f4') + '<circle cx="10" cy="10" r="1.8" fill="#fff" opacity=".7"/>',
+tp: () => muS('M10 1.6L12.4 7.6L18.4 10L12.4 12.4L10 18.4L7.6 12.4L1.6 10L7.6 7.6Z', '#ffd24a') + muS('M10 5.6L11.2 8.8L14.4 10L11.2 11.2L10 14.4L8.8 11.2L5.6 10L8.8 8.8Z', '#b46ae8', .8),
+back: () => muLn('M12.6 4.4L6.8 10L12.6 15.6', '#f0e4d0', 2.2)
+};
+const MU_ICON_OF = {'+1 Max HP':'heart', 'Toughness':'tough', 'Vigor':'rest', 'Hardy':'hardy', 'Brace':'brace', 'Drilled':'upB', 'Bulwark':'bulwark', 'Steadfast':'steadfast',
+'Bloodletting':'drop', 'Sharpen':'blade', 'Battle-Tested':'upA', 'Executioner':'axe', 'Ambush':'bolt', '+10 Gold':'coin', '+5 Gold':'coin5', 'Bounty':'sack', 'Prospector':'gemup',
+'Keen Eye':'eye', 'Gem Sense':'gem', 'Haggler':'tag', 'Spoils of War':'chest', 'Cheap Remove':'cut', '+1 Reroll':'dice', 'Thrift':'thrift', 'Reforge':'anvil', 'Greater Reforge':'anvil2',
+'Purge':'purge', 'Cleansing Fire':'cfire', 'Campfire Tales':'camp', 'Practiced':'upS', 'Soothe':'cross', 'Overflow':'overflow', 'Vanguard':'vanguard', 'Plunder':'sack2',
+'Layaway':'frost', 'Second Wind':'wind', 'Lifebond':'hearts'};
+const muIconKey = n => n.kind === 'c' ? 'crest' : n.kind === 'start' ? 'start' : MU_ICON_OF[n.name] || 'start';
+const muIco = (k, px) => `<svg class="mu-ic" viewBox="0 0 20 20" width="${px}" height="${px}">${(MU_ICON[k] || MU_ICON.start)()}</svg>`;
+
+
+let MU_BID = 0;
+function muBadge(lvl, px){ const g = 'muBdg' + (++MU_BID);
+return `<div class="mu-bdg" style="--s:${px}px"><svg viewBox="0 0 40 44" class="mu-bdg-bg"><defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4ad0"/><stop offset="1" stop-color="#3a1c6a"/></linearGradient></defs>
+<path d="M20 1.6L37.4 11.6V32.4L20 42.4L2.6 32.4V11.6Z" fill="#f3cd78" stroke="${MU_O}" stroke-width="2.2" stroke-linejoin="round"/><path d="M20 5.6L33.8 13.6V30.4L20 38.4L6.2 30.4V13.6Z" fill="url(#${g})" stroke="#8a5a1a" stroke-width="1"/>
+<path d="M9.4 14.6L20 8.6" stroke="#fff" stroke-width="1.1" stroke-linecap="round" opacity=".2"/></svg>
+<i class="mu-ring"></i><b class="mu-bn${String(lvl).length >= 3 ? ' w3' : ''}"><span>${lvl}</span></b></div>`; }
+const muBn = (el, lvl) => { const b = el.querySelector('.mu-bn'); if(!b) return; b.querySelector('span').textContent = lvl; b.classList.toggle('w3', String(lvl).length >= 3); };
+const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}, (_, i) => `<i class="${i < n ? 'on' : ''}"></i>`).join('')}</div>`;
+
+
+(function(){ try { if(typeof ACH_ICONS === 'undefined') return;
+const frame = (id, inner, ring = '#e7c176', ring2 = '#8b6d32') => `<svg viewBox="0 0 64 64" width="54" height="54" class="ach-ic"><defs><linearGradient id="${id}_f" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${ring}"/><stop offset="1" stop-color="${ring2}"/></linearGradient><radialGradient id="${id}_r" cx=".5" cy=".45" r=".6"><stop offset="0" stop-color="#4a2e6a"/><stop offset="1" stop-color="#1c1228"/></radialGradient><linearGradient id="${id}_h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4ad0"/><stop offset="1" stop-color="#3a1c6a"/></linearGradient></defs><circle cx="32" cy="32" r="29.5" fill="url(#${id}_f)" stroke="#1a1420" stroke-width="2.5"/><circle cx="32" cy="32" r="26.4" fill="none" stroke="#eed49f" stroke-width="1.1" opacity=".7"/><circle cx="32" cy="32" r="23.2" fill="url(#${id}_r)" stroke="#1a1420" stroke-width="2"/><path d="M12 20Q17 9 30 5.6" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" opacity=".4"/>${inner}</svg>`;
+const hex = (id, s, rim) => { const p = r => [0, 1, 2, 3, 4, 5].map(i => `${(32 + r * Math.cos((60 * i - 90) * Math.PI / 180)).toFixed(1)},${(33 + r * Math.sin((60 * i - 90) * Math.PI / 180)).toFixed(1)}`).join(' ');
+return `<polygon points="${p(s)}" fill="${rim}" stroke="#1a1420" stroke-width="2" stroke-linejoin="round"/><polygon points="${p(s - 3.4)}" fill="url(#${id}_h)" stroke="#1a1420" stroke-width="1"/>`; };
+const num = (n, fs) => `<text x="32" y="${33 + fs * .36}" text-anchor="middle" font-family="Lilita One,Cinzel,sans-serif" font-size="${fs}" fill="#fff4d8" stroke="#1a1420" stroke-width="2.4" paint-order="stroke">${n}</text>`;
+const step = (x, y) => `<path d="M${x} ${y}h6v-4h6v-4h6" fill="none" stroke="#1a1420" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M${x} ${y}h6v-4h6v-4h6" fill="none" stroke="#c8b0f4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>`;
+ACH_ICONS.meta_lvl5 = frame('mla5', hex('mla5', 15, '#c8884a') + num(5, 17) + step(20, 54));
+ACH_ICONS.meta_lvl15 = frame('mla15', hex('mla15', 16, '#c8d0e0') + num(15, 15) + `<path d="M14 24l-4-5M50 24l4-5M12 36H6M52 36h6" stroke="#1a1420" stroke-width="3.4" stroke-linecap="round"/><path d="M14 24l-4-5M50 24l4-5M12 36H6M52 36h6" stroke="#c8b0f4" stroke-width="1.6" stroke-linecap="round"/>`);
+ACH_ICONS.meta_lvl25 = frame('mla25', hex('mla25', 16.5, '#ffd24a') + num(25, 15) + `<path d="M21 17L19 9L25.4 12.6L32 6L38.6 12.6L45 9L43 17Z" fill="#ffd24a" stroke="#1a1420" stroke-width="1.6" stroke-linejoin="round"/><circle cx="32" cy="12.6" r="1.6" fill="#b46ae8" stroke="#1a1420" stroke-width=".9"/>`);
+} catch(e){} })();
+
+
+(function(){ try { if(document.getElementById('muCss')) return; const st = document.createElement('style'); st.id = 'muCss'; st.textContent = `
+.mu-win{position:absolute;inset:0;z-index:96;display:flex;align-items:center;justify-content:center;background:radial-gradient(ellipse at 50% 60%,rgba(40,8,40,.55),rgba(4,2,8,.9) 70%);font-family:Inter,sans-serif;color:#e9dcc0;animation:muFade .18s ease-out}
+@keyframes muFade{from{opacity:0}to{opacity:1}}
+.mu-box{position:relative;box-sizing:border-box;border-radius:200px 200px 16px 16px/54px 54px 16px 16px;border:3px solid #4a3458;
+ background:radial-gradient(ellipse 70% 30% at 50% 108%,rgba(150,30,120,.22),transparent 70%),radial-gradient(ellipse 22% 18% at 22% 4%,rgba(255,150,60,.1),transparent),radial-gradient(ellipse 22% 18% at 78% 4%,rgba(255,150,60,.1),transparent),repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 2px,transparent 2px 38px),linear-gradient(#211a2c,#120d1a 60%,#0c0812);
+ box-shadow:0 0 0 2px #0a0614,0 0 0 6px #1a1222,0 0 0 8px #3a2a46,0 14px 50px rgba(0,0,0,.75),inset 0 2px 0 rgba(255,255,255,.05),inset 0 0 60px rgba(0,0,0,.5)}
+.mu-pil{position:absolute;top:56px;bottom:14px;width:18px;border-radius:4px;border:2px solid #0a0614;background:linear-gradient(90deg,#2a2234,#4a3e58 35%,#5a4c6a 50%,#2e2638 80%,#1e1828);pointer-events:none}
+.mu-pil:before,.mu-pil:after{content:"";position:absolute;left:-5px;right:-5px;height:8px;border:2px solid #0a0614;border-radius:3px;background:linear-gradient(#5e5070,#2e2638)}
+.mu-pil:before{top:-10px}.mu-pil:after{bottom:-10px}.mu-pil.l{left:10px}.mu-pil.r{right:10px}
+.mu-x{position:absolute;top:16px;right:46px;z-index:3;width:32px;height:32px;border-radius:50%;border:2px solid #3a2f4c;background:#150f1e;color:#9a8cb0;font-size:22px;line-height:1;padding:0;cursor:pointer;transition:color .15s,border-color .15s}
+.mu-x:hover{color:#f3cd78;border-color:#8a6a3a}
+.mu-h1{position:absolute;left:50%;top:18px;transform:translateX(-50%);margin:0;font:400 27px/1.1 Cinzel,serif;letter-spacing:2.5px;color:#f3cd78;display:flex;align-items:center;gap:10px;white-space:nowrap;text-shadow:0 2px 0 #0a0614}
+.mu-gold{padding:7px 22px;border-radius:10px;border:2px solid #6b4a12;background:linear-gradient(#ffd76a,#e0a42a 55%,#b87a1a);color:#2a1606;font:400 15px Cinzel,serif;letter-spacing:.5px;cursor:pointer;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 0 #4a2e08,0 6px 14px rgba(0,0,0,.45);transition:filter .12s,transform .1s}
+.mu-gold:hover{filter:brightness(1.08)}.mu-gold:active{transform:translateY(1px)}
+.mu-dark{display:inline-flex;align-items:center;gap:5px;padding:6px 14px;border-radius:10px;border:2px solid #5a4470;background:linear-gradient(#2c2238,#1a1424);color:#e6d8f4;font:400 14px Cinzel,serif;letter-spacing:.4px;cursor:pointer;box-shadow:0 3px 0 #0a0614;transition:border-color .12s,color .12s}
+.mu-dark:hover{border-color:#a07ad0;color:#fff}
+.mu-dark.warn{border-color:#c05a4a;color:#ffb8a8}
+.mu-dark[disabled]{opacity:.45;cursor:default}
+.mu-bdg{position:relative;width:var(--s);height:calc(var(--s) * 1.1);flex:none}
+.mu-bdg-bg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+.mu-bn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 calc(var(--s) * .44)/1 Cinzel,serif;color:#fff4d8;text-shadow:0 1px 0 #1a0f22,0 0 2px #1a0f22;perspective:200px}
+.mu-bn.w3{font-size:calc(var(--s) * .32)}
+.mu-bn span{display:inline-block}
+.mu-ring{position:absolute;left:50%;top:50%;width:calc(var(--s) * 1.5);height:calc(var(--s) * 1.5);margin:calc(var(--s) * -.75) 0 0 calc(var(--s) * -.75);border-radius:50%;border:3px solid #ffd870;box-shadow:0 0 12px rgba(255,210,110,.5);opacity:0;pointer-events:none}
+.mu-bar{position:relative;height:var(--h,8px);border-radius:6px;background:#0c0814;border:1.5px solid #3a2c4a;overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.6)}
+.mu-bar > i{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(var(--f,0));background:linear-gradient(90deg,#5a2ab0,#9a5ae8 70%,#c08af8);border-radius:5px}
+.mu-bar > i:after{content:"";position:absolute;left:4px;right:4px;top:1px;height:1px;background:#fff;opacity:.2;border-radius:1px}
+.mu-bar > em{position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,236,190,.5),transparent);opacity:0;transform:translateX(-100%)}
+.mu-stones{display:flex;gap:1px;flex-wrap:nowrap}
+.mu-stones i{width:8px;height:8px;flex:none;transform:rotate(45deg) scale(.72);border:1.5px solid #3a2c4a;background:#120c1a;box-sizing:border-box;transition:background .3s,border-color .3s}
+.mu-stones i.on{background:linear-gradient(135deg,#ffe48a,#e8a83a);border-color:#1a0f22}
+.mu-stones i.nw{animation:muStone .7s ease-out}
+@keyframes muStone{0%{transform:rotate(45deg) scale(.3);opacity:.2}55%{transform:rotate(45deg) scale(1.3);opacity:1}100%{transform:rotate(45deg) scale(.72)}}
+.mu-new{position:absolute;top:-5px;right:-5px;width:13px;height:13px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#ffe9a0,#f0b030 60%,#b8741a);border:2px solid #1a0f22;box-shadow:0 0 7px rgba(255,200,90,.55);pointer-events:none;animation:muBeat 1.8s ease-in-out infinite}
+@keyframes muBeat{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(.82);opacity:.7}}
+/* ===== Talent-Fenster ===== */
+#muTree .mu-box{width:1252px;height:696px}
+#muTree .mu-pts{position:absolute;right:92px;top:16px;display:flex;align-items:center;gap:10px}
+#muTree .mu-pc{display:flex;align-items:center;gap:7px;padding:3px 12px 3px 9px;border-radius:12px;border:2px solid #6a4a1a;background:linear-gradient(#2a1e14,#160f0a);box-shadow:0 3px 0 #0a0614}
+#muTree .mu-pc b{font:400 23px/1 Cinzel,serif;color:#ffd870;text-shadow:0 2px 0 #1a0f22}
+#muTree .mu-pc span{font:700 13px Inter,sans-serif;color:#c8b8a0;white-space:nowrap}
+#muTree .mu-pc em{font:700 10px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b49a7a;font-style:normal;margin-right:2px}
+#muTree .mu-pc.full b{color:#a89a8a}
+#muTree .mu-backb{position:absolute;left:44px;top:18px}
+#muTree .mu-side{position:absolute;left:36px;top:76px;width:240px;bottom:20px;display:flex;flex-direction:column;gap:10px}
+#muTree .mu-ab{flex:1;min-height:0;display:flex;flex-direction:column;padding:8px 6px 8px 10px;border-radius:12px;background:rgba(0,0,0,.24);border:1px solid #2e2440}
+#muTree .mu-ab h4{flex:none;margin:0 0 6px;font:700 10px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#e8c46a}
+#muTree .mu-abl{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding-right:4px;scrollbar-width:thin;scrollbar-color:#4a3a66 transparent}
+#muTree .mu-abr{position:relative;padding:3px 0 4px 12px;font:500 11.5px/1.35 Inter,sans-serif;color:#d8cce4;border-bottom:1px solid rgba(255,255,255,.04)}
+#muTree .mu-abr:before{content:"";position:absolute;left:1px;top:8px;width:6px;height:6px;transform:rotate(45deg);background:var(--c);border:1px solid #1a0f22}
+#muTree .mu-abr b{color:var(--c);font-weight:700}
+#muTree .mu-abr.nw{animation:muAbNew .7s ease-out}
+@keyframes muAbNew{0%{opacity:.2;transform:translateX(-6px)}100%{opacity:1;transform:none}}
+#muTree .mu-abr .y{color:#ffd870}
+#muTree .mu-abe{font:500 12px Inter,sans-serif;color:#8a7ea0;padding:4px 2px}
+#muTree .mu-cur{display:flex;align-items:center;gap:10px;padding:8px;border-radius:12px;background:rgba(0,0,0,.28);border:1px solid #3a2c4a}
+#muTree .mu-cur strong{display:block;font:400 16px/1.15 Cinzel,serif;color:#f3cd78;letter-spacing:.3px}
+#muTree .mu-cur small{display:block;font:700 10px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#a898c0;margin-top:3px}
+#muTree .mu-acc{display:flex;align-items:center;gap:9px;padding:8px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid #2e2440}
+#muTree .mu-acc > div:not(.mu-bdg){flex:1;min-width:0}
+#muTree .mu-acc small{display:block;font:700 10px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b48ae0}
+#muTree .mu-acc span{display:block;font:700 11px Inter,sans-serif;color:#a898c0;margin-top:4px;white-space:nowrap}
+#muTree .mu-acc .mu-bar{--h:7px;margin-top:5px}
+#muTree .mu-stage{position:absolute;left:286px;top:60px;width:940px;height:628px}
+#muTree .mu-stage > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#muTree .mu-hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:4px 14px;border-radius:10px;background:rgba(10,6,16,.75);border:1px solid #2e2440;font:600 12px Inter,sans-serif;color:#a898c0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,color .2s,border-color .2s}
+#muTree .mu-hint.on{opacity:1}
+#muTree .mu-hint.warn{color:#ffb8a8;border-color:#8a3a3a}
+#muTree .mu-hint b{color:#ffd870}
+.mu-hd{position:relative;width:var(--z,40px);height:var(--z,40px);flex:none;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--c,#4a3a66),#140c1c 80%);border:2px solid #3a2c4a;overflow:hidden;box-sizing:border-box}
+.mu-hd svg{position:absolute;left:-36%;top:-6%;width:172%;height:196%}
+.mu-n{cursor:pointer}
+.mu-n .mu-core,.mu-n .mu-halo,.mu-n .mu-burst{transform-box:fill-box;transform-origin:center}
+.mu-n .mu-halo{opacity:0;transition:opacity .25s}
+.mu-n .mu-burst{opacity:0}
+.mu-n .mu-icg{transition:opacity .2s}
+.mu-n.lock{cursor:default}
+.mu-n.lock .mu-icg{opacity:.38}
+.mu-n.reach .mu-halo{animation:muReach 2.2s ease-in-out infinite}
+@keyframes muReach{0%,100%{opacity:.12}50%{opacity:.36}}
+.mu-n.on .mu-halo{opacity:.42}
+.mu-n:not(.lock):hover .mu-core{transform:scale(1.1)}
+.mu-n.pop .mu-core{animation:muPop .38s cubic-bezier(.2,.8,.3,1)}
+@keyframes muPop{0%{transform:scale(1)}40%{transform:scale(1.34)}100%{transform:scale(1)}}
+.mu-n.pop .mu-burst{animation:muBurst .55s ease-out}
+@keyframes muBurst{0%{opacity:.85;transform:scale(.8)}100%{opacity:0;transform:scale(2.1)}}
+.mu-n.unpop .mu-core{animation:muUnpop .3s ease-out}
+@keyframes muUnpop{0%{transform:scale(1)}45%{transform:scale(.78)}100%{transform:scale(1)}}
+.mu-n.deny .mu-core{animation:muDeny .36s ease-in-out}
+@keyframes muDeny{0%,100%{transform:translateX(0)}20%{transform:translateX(-3px)}40%{transform:translateX(3px)}60%{transform:translateX(-2px)}80%{transform:translateX(2px)}}
+.mu-n.blk .mu-halo{animation:muBlk .9s ease-out}
+@keyframes muBlk{0%{opacity:.1}30%{opacity:.85}100%{opacity:.42}}
+.mu-eg{opacity:0;transition:opacity .25s}.mu-eg.on{opacity:.4}
+.mu-lab{font:400 12.5px Cinzel,serif;letter-spacing:.3px;fill:#f0e4d0;stroke:#0c0812;stroke-width:3.5px;paint-order:stroke;pointer-events:none}
+.mu-alab{font:400 17px Cinzel,serif;letter-spacing:3px;stroke:#0c0812;stroke-width:4px;paint-order:stroke;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.mu-n .mu-core,.mu-n .mu-burst,.mu-n .mu-halo,.mu-new,.mu-rx .mu-rg{animation:none!important}}
+/* ===== Spielerlevel-Fenster ===== */
+#muLvl .mu-box{width:1160px;height:660px}
+#muLvl .mu-l{position:absolute;left:44px;top:72px;width:330px;bottom:18px;display:flex;flex-direction:column}
+#muLvl .mu-lt{display:flex;align-items:center;gap:16px}
+#muLvl .mu-lt > div:not(.mu-bdg){flex:1;min-width:0}
+#muLvl small.cap,#muLvl h3{display:block;margin:0;font:700 11px Inter,sans-serif;letter-spacing:1.8px;text-transform:uppercase;color:#b48ae0}
+#muLvl .mu-lt strong{display:block;font:400 27px/1.1 Cinzel,serif;color:#f3cd78;margin:2px 0 8px;text-shadow:0 2px 0 #0a0614}
+#muLvl .mu-lx{display:flex;justify-content:space-between;gap:8px;margin-top:5px;font:700 11.5px Inter,sans-serif;color:#c8b8d8;white-space:nowrap}
+#muLvl .mu-lx span:last-child{color:#a898c0}
+#muLvl .mu-lp{display:flex;align-items:center;gap:12px;padding:10px 12px;margin:16px 0 0;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid #3a2c4a}
+#muLvl .mu-lp > div:not(.mu-bdg){flex:1;min-width:0}
+#muLvl .mu-lp b{display:block;font:400 17px Cinzel,serif;color:#ffd870}
+#muLvl .mu-lp b span{font:600 12.5px Inter,sans-serif;color:#c8b8d8;margin-left:5px}
+#muLvl .mu-lp em{display:block;font:500 11.5px/1.35 Inter,sans-serif;font-style:normal;color:#a898c0;margin:3px 0 6px}
+#muLvl h3{margin:18px 0 8px}
+#muLvl .mu-src{display:flex;flex-direction:column;gap:9px}
+#muLvl .mu-src div{display:flex;align-items:flex-start;gap:10px;font:500 12.5px/1.4 Inter,sans-serif;color:#d8cce4}
+#muLvl .mu-src svg{flex:none;margin-top:1px}
+#muLvl .mu-src b{color:#f0e4d0}
+#muLvl .mu-close{margin-top:auto;align-self:flex-start}
+#muLvl .mu-r{position:absolute;left:398px;right:44px;top:72px;bottom:18px;display:flex;flex-direction:column}
+#muLvl .mu-r h3{margin:0 0 3px}
+#muLvl .mu-rh{display:flex;justify-content:space-between;align-items:baseline}
+#muLvl .mu-rh span{font:600 11.5px Inter,sans-serif;color:#a898c0}
+#muLvl .mu-grid{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+#muLvl .mu-row{display:flex;align-items:center;gap:8px;height:62px;padding:0 6px 0 10px;border-radius:12px;background:rgba(0,0,0,.18);border:1px solid #2a2038}
+#muLvl .mu-row > span{width:86px;flex:none;font:400 14px/1.1 Cinzel,serif;color:#d8c8a8}
+#muLvl .mu-t{all:unset;position:relative;flex:1;min-width:0;height:52px;display:flex;align-items:center;gap:8px;padding:0 8px 0 5px;border-radius:10px;cursor:pointer;border:1.5px solid transparent;box-sizing:border-box;transition:background .15s,border-color .15s}
+#muLvl .mu-t:hover{background:rgba(160,120,220,.12);border-color:#6a4a8a}
+#muLvl .mu-t .mu-hd{--z:42px;transition:transform .15s}
+#muLvl .mu-t:hover .mu-hd{transform:scale(1.06)}
+#muLvl .mu-t > div{min-width:0;flex:1}
+#muLvl .mu-t strong{display:block;font:400 13.5px/1.12 Cinzel,serif;color:#f0e4d0;letter-spacing:.2px}
+#muLvl .mu-t small{display:block;margin-top:3px;font:700 10.5px Inter,sans-serif;color:#a898c0;white-space:nowrap}
+#muLvl .mu-t small b{color:#ffd870}
+#muLvl .mu-t.free small b{color:#ffd870}
+#muLvl .mu-t.some{border-color:#4a3a2a}
+/* ===== Player-Karte im Hauptmenue ===== */
+#mm2Badge .mu-plv{display:inline-flex;align-items:center;margin-left:8px;padding:0 6px;height:14px;border-radius:7px;background:linear-gradient(#5a2ab0,#3a1c6a);border:1px solid #1a0f22;color:#fff4d8;font:700 9.5px/14px Inter,sans-serif;letter-spacing:.4px;text-transform:none}
+#mm2Badge .mm2-nm small{display:flex;align-items:center}
+#mm2Badge .mu-pbar{--h:4px;margin-top:4px;border-width:1px}
+#mm2Badge{cursor:pointer}
+#mm2Badge .mu-new{top:-6px;right:-6px}
+/* Heldenwahl-Knopf */
+#heroSelect .mu-hsbtn{all:unset;position:relative;display:flex;align-items:center;gap:6px;padding:4px 10px 4px 7px;border-radius:9px;border:1.5px solid #6a4a8a;background:linear-gradient(#2c2238,#1a1424);color:#efe4ff;font:700 12px Inter,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 2px 0 #0a0614;transition:border-color .12s}
+#heroSelect .mu-hsbtn:hover{border-color:#c09af0}
+#heroSelect .mu-hsbtn b{font:700 11px Inter,sans-serif;color:#ffd870;padding:0 5px;border-radius:6px;background:rgba(0,0,0,.4)}
+#heroSelect .mu-hsbtn .mu-new{top:-6px;right:-6px}
+/* Run-Ende */
+.mu-rx{position:absolute;bottom:12px;z-index:3;width:236px;height:58px;box-sizing:border-box;padding:7px 10px;border-radius:12px;background:linear-gradient(rgba(30,22,40,.96),rgba(16,11,22,.96));border:1.5px solid #3a2c4a;box-shadow:0 4px 12px rgba(0,0,0,.45);display:flex;align-items:center;gap:10px;opacity:0;transform:translateY(8px);transition:opacity .35s,transform .35s}
+.mu-rx.on{opacity:1;transform:none}
+.mu-rx.l{left:30px}.mu-rx.r{right:30px;cursor:pointer}
+.mu-rx > div:not(.mu-bdg){flex:1;min-width:0}
+.mu-rx small{display:flex;justify-content:space-between;align-items:center;gap:6px;font:700 10px Inter,sans-serif;letter-spacing:1.2px;text-transform:uppercase;color:#b48ae0;white-space:nowrap}
+.mu-rx small em{font-style:normal;color:#ffd870;letter-spacing:.3px;font-size:11.5px;text-transform:none;display:inline-block}
+.mu-rx .mu-bar{--h:9px;margin:5px 0 3px}
+.mu-rx .mu-rxn{display:block;font:700 10.5px Inter,sans-serif;color:#a898c0;white-space:nowrap}
+.mu-rx.r .mu-stones{margin-top:9px;gap:0;justify-content:space-between}
+.mu-rx small span{display:inline-flex;align-items:center;gap:4px}
+.mu-rx small span svg{flex:none}
+.mu-rx.r:hover{border-color:#8a6aa8}
+.mu-rx.r.glow{border-color:#c89a46}
+.mu-rx .mu-rg{position:absolute;inset:-2px;border-radius:13px;box-shadow:0 0 14px rgba(255,200,100,.45);opacity:0;pointer-events:none}
+.mu-rx.r.glow .mu-rg{animation:muGlow 2.4s ease-in-out infinite}
+@keyframes muGlow{0%,100%{opacity:.2}50%{opacity:.8}}
+body.mu-open #mm2Badge{visibility:hidden}
+`; document.head.appendChild(st); } catch(e){} })();
+
+
+function muFrame(id, inner){
+muClose(true); const stage = document.getElementById('stage') || document.body, w = document.createElement('div'); w.id = id; w.className = 'mu-win';
+w.innerHTML = `<div class="mu-box"><i class="mu-pil l"></i><i class="mu-pil r"></i><button class="mu-x b-no" title="Close (Esc)">&times;</button>${inner}</div>`;
+stage.appendChild(w); document.body.classList.add('mu-open');
+w.addEventListener('pointerdown', e => e.stopPropagation());
+w.addEventListener('click', e => { if(e.target === w) muClose(); });
+w.querySelector('.mu-x').onclick = () => muClose();
+removeEventListener('keydown', muKey, true); addEventListener('keydown', muKey, true); return w;
+}
+function muClose(quiet){ ['muTree', 'muLvl'].forEach(i => { const e = document.getElementById(i); if(e) e.remove(); });
+if(quiet) return; document.body.classList.remove('mu-open'); removeEventListener('keydown', muKey, true); MU.back = null;
+try { if(typeof hideTip === 'function') hideTip(); } catch(e){} muRefreshAll(); }
+
+function muKey(e){ if(e.key !== 'Escape') return; e.stopPropagation(); e.preventDefault(); if(document.getElementById('muTree') && MU.back === 'lvl') muOpenLevel(); else muClose(); }
+
+
+const MU_R = {s:9, n:13, j:13, c:15, k:19, start:14};
+const MU_AREA_COL = {Vitality:'#4fc46a', Strength:'#e0503a', Fortune:'#e8b83a', Artifice:'#5a8ae8', Support:'#3fc9c0'};
+const MU_ST_W = 940, MU_ST_H = 628;
+const MU_KIND = {s:'Minor talent', n:'Notable talent', j:'Junction', c:'Class talent', k:'Keystone', start:'Start'};
+
+function muMap(){
+const N = Object.values(META_TREE); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
+N.forEach(n => { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); });
+const padT = 50, padB = 46, padX = 110, sy = (MU_ST_H - padT - padB) / (y1 - y0), sx = Math.min(sy * 1.3, (MU_ST_W - 2 * padX) / (x1 - x0)), ox = MU_ST_W / 2 - (x0 + x1) / 2 * sx;
+return (x, y) => [Math.round((x * sx + ox) * 10) / 10, Math.round(((y - y0) * sy + padT) * 10) / 10];
+}
+const muHex = r => [0, 1, 2, 3, 4, 5].map(i => `${(r * Math.cos((60 * i - 90) * Math.PI / 180)).toFixed(1)},${(r * Math.sin((60 * i - 90) * Math.PI / 180)).toFixed(1)}`).join(' ');
+function muNodeShape(k, r, fill, stroke, ow = 4){
+if(k === 'c') return `<polygon points="${muHex(r + 1)}" fill="${MU_O}" stroke="${MU_O}" stroke-width="${ow + 1}" stroke-linejoin="round"/><polygon class="mu-rim" points="${muHex(r)}" fill="${fill}" stroke="${stroke}" stroke-width="2.6" stroke-linejoin="round"/>`;
+let h = `<circle r="${r + 1}" fill="${MU_O}" stroke="${MU_O}" stroke-width="${ow}"/>`;
+if(k === 'k') h += `<circle r="${r + 4.5}" fill="none" stroke="${stroke}" stroke-width="1.6" opacity=".65"/>`;
+return h + `<circle class="mu-rim" r="${r}" fill="${fill}" stroke="${stroke}" stroke-width="${k === 's' ? 2.2 : 2.6}"/>`;
+}
+const muNodeCol = n => n.kind === 'c' ? '#ffd24a' : n.kind === 'j' ? '#b08ae8' : n.kind === 'start' ? '#c8b0f4' : (n.col || MU_AREA_COL[n.area] || '#b08ae8');
+const muAreaCol = a => { for(const id in META_TREE){ const n = META_TREE[id]; if(n.area === a && n.kind !== 'j' && n.kind !== 'c' && n.col) return n.col; } return MU_AREA_COL[a] || '#c8b8d8'; };
+const muState = (spec, id) => id === 'start' || metaAlloc(spec).includes(id) ? 'on' : metaReachable(spec, id) ? 'reach' : 'lock';
+function muTipHtml(spec, id){
+const n = META_TREE[id]; if(!n) return ''; if(id === 'start') return `<b>Start</b><div>Every tree begins here. Take a talent next to it first.</div>`;
+const t = metaText(spec, id) || {name:n.name, desc:n.desc}, st = muState(spec, id), free = metaFree(spec), area = n.kind === 'j' ? 'between two areas' : n.area || '';
+const s = st === 'on' ? (metaCanDrop(spec, id) ? '<span style="color:#7ae08a">Taken.</span> Click to remove.' : '<span style="color:#7ae08a">Taken.</span> <span style="color:#ffb8a8">Remove the talents behind it first.</span>')
+: st === 'reach' ? (n.cost <= free ? '<span style="color:#ffd870">Available.</span> Click to take.' : `<span style="color:#ffb8a8">Not enough points</span> (${free} free).`)
+: '<span style="color:#9a8cb0">Locked.</span> Take a talent next to it first.';
+return `<b>${muEsc(t.name)}</b><div style="color:#a898c0;font-size:11.5px;margin:1px 0 4px">${MU_KIND[n.kind]}${area ? ', ' + muEsc(area) : ''}, <span style="color:#ffd870">${n.cost} ${n.cost === 1 ? 'point' : 'points'}</span></div><div>${muEsc(t.desc)}</div><div style="margin-top:5px;font-size:12px">${s}</div>`;
+}
+function muSvgTree(){
+const f = muMap(), P = {}; for(const id in META_TREE) P[id] = f(META_TREE[id].x, META_TREE[id].y);
+const E = []; for(const id in META_TREE) for(const b of META_TREE[id].adj) if(id < b) E.push([id, b]);
+const ln = (cls, a, b, col, w) => `<line class="${cls}" data-e="${a}|${b}" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}" stroke="${col}" stroke-width="${w}" stroke-linecap="round"/>`;
+const cols = [...new Set(Object.values(META_TREE).map(muNodeCol))];
+let h = `<defs>${cols.map(c => [c.slice(1), c]).map(([a, c]) => `<radialGradient id="muF${a}" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".45"/><stop offset=".28" stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".78"/></radialGradient>`).join('')}</defs>`;
+h += `<g>${E.map(([a, b]) => ln('mu-eg', a, b, '#d8c0ff', 9)).join('')}${E.map(([a, b]) => ln('mu-e', a, b, '#3a3054', 4)).join('')}</g>`;
+
+const lc = {}; try { for(const [t, , , c] of META_LABELS) lc[t] = c; } catch(e){}
+const A = (t, x, y, anc = 'middle') => `<text class="mu-alab" x="${x}" y="${y}" text-anchor="${anc}" fill="${lc[t] || muAreaCol(t)}">${t.toUpperCase()}</text>`;
+h += A('Vitality', P.V1[0], 22) + A('Strength', P.MK[0], P.MK[1] - 44) + A('Support', P.SK[0], P.SK[1] - 44) + A('Fortune', P.FK[0] + 34, P.FK[1] + 6, 'start') + A('Artifice', P.CK[0] - 34, P.CK[1] + 6, 'end');
+h += '<g>';
+for(const id of META_ORDER){
+const n = META_TREE[id], r = MU_R[n.kind] || 9, [x, y] = P[id], col = muNodeCol(n), isz = Math.round(r * (n.kind === 's' ? 1.5 : 1.3));
+h += `<g class="mu-n k-${n.kind}" data-id="${id}" data-tip="${muEsc(n.name)}" data-g="${col.slice(1)}" data-col="${col}" transform="translate(${x} ${y})">
+<circle class="mu-halo" r="${r + 8}" fill="${col}"/><circle class="mu-burst" r="${r + 3}" fill="none" stroke="${col}" stroke-width="3"/>
+<g class="mu-core">${muNodeShape(n.kind, r, '#211a32', col)}<g class="mu-icg" transform="translate(${-isz / 2} ${-isz / 2})">${muIco(muIconKey(n), isz)}</g></g></g>`;
+if(n.kind === 'k'){ const top = y < 150; h += `<text class="mu-lab" x="${x}" y="${top ? y - r - 12 : y + r + 20}" text-anchor="middle">${muEsc(n.name)}</text>`; }
+}
+return h + '</g>';
+}
+function muPaint(w){
+const spec = MU.spec, A = metaAlloc(spec), on = new Set(['start', ...A]);
+w.querySelectorAll('.mu-n').forEach(g => { const id = g.dataset.id, st = muState(spec, id); g.classList.remove('on', 'reach', 'lock'); g.classList.add(st);
+const rims = g.querySelectorAll('.mu-rim'), m = rims[rims.length - 1];
+if(m){ m.setAttribute('fill', st === 'on' ? `url(#muF${g.dataset.g})` : st === 'reach' ? '#2e2448' : '#18122a'); m.setAttribute('stroke', st === 'lock' ? '#4a4060' : g.dataset.col); }
+g._tipHtml = muTipHtml(spec, id); });
+w.querySelectorAll('.mu-e').forEach(l => { const [a, b] = l.dataset.e.split('|'), both = on.has(a) && on.has(b), one = on.has(a) || on.has(b);
+l.setAttribute('stroke', both ? '#f0e0ff' : one ? '#6a5a8c' : '#2e2644'); });
+w.querySelectorAll('.mu-eg').forEach(l => { const [a, b] = l.dataset.e.split('|'); l.classList.toggle('on', on.has(a) && on.has(b)); });
+muBonus(w);
+const used = metaSpent(spec), pts = metaPoints(), pc = w.querySelector('.mu-pc');
+pc.querySelector('b').textContent = used; pc.querySelector('span').textContent = '/ ' + pts; pc.classList.toggle('full', used >= pts);
+const rs = w.querySelector('#muReset'); rs.disabled = !A.length;
+try { if(typeof tipFor !== 'undefined' && tipFor && tipFor.closest && tipFor.closest('#muTree')) showTip(tipFor); } catch(e){}
+}
+
+const MU_SUM = [
+[/^\+(\d+) max HP\./, 'hp', n => `<b>+${n}</b> max HP`],
+[/^Round 1 of each fight: \+(\d+) Block\./, 'brace', n => `<b>+${n} Block</b> in round 1 of each fight`],
+[/^\+(\d+) starting gold\./, 'gold', n => `<b>+${n}</b> starting gold`],
+[/^\+(\d+) gold after each Elite fight\./, 'egold', n => `<b>+${n} gold</b> after each Elite fight`],
+[/^\+(\d+) reroll per run/, 'reroll', n => `<b>+${n} reroll${n === 1 ? '' : 's'}</b> per run for card rewards`],
+[/^Card Remove after a fight costs (\d+) gold less\./, 'crem', n => `<b>Card Remove</b> after a fight costs ${n} gold less`]
+];
+function muBonusList(spec){
+const A = metaAlloc(spec), sums = {}, rows = [], col = id => muNodeCol(META_TREE[id]);
+for(const id of META_ORDER){ if(!A.includes(id)) continue; const n = META_TREE[id], t = metaText(spec, id) || {name:n.name, desc:n.desc}; let d = String(t.desc || ''), hit = false;
+for(const [re, k, f] of MU_SUM){ const m = d.match(re); if(m){ const o = sums[k] || (sums[k] = {n:0, f, c:col(id), w:0}); o.n += +m[1]; if(n.cost > o.w){ o.w = n.cost; o.c = col(id); } d = d.replace(re, '').trim(); hit = true; break; } }
+if(hit && !d) continue;
+if(n.kind === 'c'){ let h = muEsc(d); try { if(typeof hsPassiveColor === 'function') h = hsPassiveColor(h); } catch(e){} rows.push({k:'c' + id, c:muAreaCol(n.area), h:`<b>Class</b> ${h}`}); continue; }
+rows.push({k:'n' + id, c:col(id), h:`<b>${muEsc(t.name)}</b> ${muEsc(d)}`}); }
+const top = Object.keys(sums).map(k => ({k:'s' + k, c:sums[k].c, h:sums[k].f(sums[k].n)}));
+return top.concat(rows);
+}
+function muBonus(w){
+const box = w.querySelector('.mu-abl'); if(!box) return; const L = muBonusList(MU.spec), old = box._k || {}, now = {};
+box.innerHTML = L.length ? L.map(r => `<div class="mu-abr" data-k="${r.k}" style="--c:${r.c}">${r.h}</div>`).join('') : '<div class="mu-abe">No talents taken yet.</div>';
+box.querySelectorAll('.mu-abr').forEach(e => { const k = e.dataset.k; now[k] = e.innerHTML; if(box._k && old[k] !== now[k]) e.classList.add('nw'); });
+box._k = now;
+}
+function muHint(w, txt, warn){
+
+const h = w.querySelector('.mu-hint'); clearTimeout(MU.hint); if(txt) h.innerHTML = txt; h.classList.toggle('warn', !!warn); h.classList.toggle('on', !!txt);
+if(txt) MU.hint = setTimeout(() => { if(h.isConnected) h.classList.remove('on', 'warn'); }, 2600);
+}
+const muHead = (sp, z) => { let svg = ''; try { svg = specSvg(sp.cls, sp.id, false); } catch(e){} return `<span class="mu-hd" style="--c:${sp.color || '#4a3a66'};--z:${z}px">${svg}</span>`; };
+
+function muDepends(spec, id, m){ const rest = metaAlloc(spec).filter(x => x !== id), seen = new Set(['start']), q = ['start'];
+while(q.length){ const c = q.pop(); for(const a of META_TREE[c].adj) if(rest.includes(a) && !seen.has(a)){ seen.add(a); q.push(a); } } return !seen.has(m); }
+function muOpenTree(spec, back){
+const L = muSpecs(); MU.spec = L.find(s => s.id === spec) ? spec : (MU.spec && L.find(s => s.id === MU.spec) ? MU.spec : L[0].id); MU.back = back || null;
+muSnd('open'); muMarkSeen();
+const sp = muSpecOf(MU.spec), lvl = muLvl(), xp = metaXp(), pr = muProg(xp, lvl);
+const w = muFrame('muTree', `
+    ${back === 'lvl' ? `<button type="button" class="mu-dark mu-backb b-no" id="muBack">${muIco('back', 14)}<span>Player Level</span></button>` : back === 'hs' ? `<button type="button" class="mu-dark mu-backb b-no" id="muBack">${muIco('back', 14)}<span>Hero selection</span></button>` : ''}
+    <h1 class="mu-h1">${muIco('tp', 26)}<span>Talents</span></h1>
+    <div class="mu-pts"><div class="mu-pc" data-tip="Points: talent points spent in this subclass / points earned. Every subclass can use all of them."><em>Points</em><b>0</b><span>/ 0</span></div><button type="button" class="mu-dark b-no" id="muReset">Reset</button></div>
+    <div class="mu-side">
+      <div class="mu-cur">${muHead(sp, 48)}<div><strong>${muEsc(sp.name)}</strong><small>${muEsc(muClsName(sp.cls))}</small></div></div>
+      <div class="mu-acc">${muBadge(lvl, 34)}<div><small>Player level</small><div class="mu-bar"><i style="--f:${pr.f}"></i></div><span>${muFmt(pr.cur)} / ${muFmt(pr.need)} XP</span></div></div>
+<div class="mu-ab"><h4>Active bonuses</h4><div class="mu-abl"></div></div>
+</div>
+<div class="mu-stage"><svg viewBox="0 0 ${MU_ST_W} ${MU_ST_H}">${muSvgTree()}</svg><div class="mu-hint"></div></div>`);
+{ const b = w.querySelector('#muBack'); if(b) b.onclick = () => back === 'lvl' ? muOpenLevel() : muClose(); }
+muPaint(w);
+const rs = w.querySelector('#muReset'); let armed = 0;
+rs.onclick = () => { if(!metaAlloc(MU.spec).length) return;
+if(!armed){ armed = setTimeout(() => { armed = 0; rs.textContent = 'Reset'; rs.classList.remove('warn'); }, 2500); rs.textContent = 'Sure?'; rs.classList.add('warn'); return; }
+clearTimeout(armed); armed = 0; rs.textContent = 'Reset'; rs.classList.remove('warn');
+const was = metaAlloc(MU.spec).slice(); metaReset(MU.spec); muSnd('reset'); try { metaResendClaim(); } catch(e){}
+muPaint(w); was.forEach(id => { const g = w.querySelector(`.mu-n[data-id="${id}"]`); if(g){ g.classList.remove('unpop'); g.getBoundingClientRect(); g.classList.add('unpop'); setTimeout(() => g.classList.remove('unpop'), 320); } });
+muHint(w, 'All points of this subclass are free again.'); };
+w.querySelector('.mu-stage svg').addEventListener('click', e => {
+const g = e.target.closest && e.target.closest('.mu-n'); if(!g) return; const id = g.dataset.id, spec = MU.spec; if(id === 'start') return;
+const anim = (c, ms) => { g.classList.remove('pop', 'unpop', 'deny'); g.getBoundingClientRect(); g.classList.add(c); setTimeout(() => g.classList.remove(c), ms); };
+if(metaAlloc(spec).includes(id)){
+if(metaDrop(spec, id)){ anim('unpop', 320); muSnd('drop'); muPaint(w); muHint(w, ''); try { metaResendClaim(); } catch(x){} return; }
+anim('deny', 380); muSnd('deny');
+META_TREE[id].adj.filter(m => m !== 'start' && metaAlloc(spec).includes(m) && muDepends(spec, id, m)).forEach(m => { const q = w.querySelector(`.mu-n[data-id="${m}"]`); if(q){ q.classList.remove('blk'); q.getBoundingClientRect(); q.classList.add('blk'); setTimeout(() => q.classList.remove('blk'), 950); } });
+muHint(w, 'Other talents depend on this one. <b>Remove the outer ones first.</b>', true); return; }
+if(metaTake(spec, id)){ anim('pop', 560); muSnd('take'); muPaint(w); muHint(w, ''); try { metaResendClaim(); } catch(x){} return; }
+anim('deny', 380); muSnd('deny');
+if(!metaReachable(spec, id)) muHint(w, 'Locked. <b>Take a talent next to it first.</b>', true);
+else muHint(w, `Not enough points: this talent costs <b>${META_TREE[id].cost}</b>, ${Math.max(0, metaFree(spec))} free.`, true);
+});
+}
+
+
+const MU_MEDAL = `<svg viewBox="0 0 20 20" width="22" height="22">${muS('M6 1.6H9.4L10 6.4L7.8 7.6Z', '#c84a5a', 1)}${muS('M14 1.6H10.6L10 6.4L12.2 7.6Z', '#4a6ac8', 1)}${muS('M10 6.2A5.6 5.6 0 1 1 9.99 6.2Z', '#e8b83a')}<circle cx="10" cy="11.8" r="3.2" fill="none" stroke="#a87a1a" stroke-width="1.1"/></svg>`;
+function muOpenLevel(){
+const first = !document.getElementById('muLvl') && !document.getElementById('muTree'); if(first) muSnd('open');
+muMarkSeen();
+const lvl = muLvl(), xp = metaXp(), pr = muProg(xp, lvl), pts = metaPoints(), max = META_MAX_PTS, runs = metaLoad().runs | 0, ax = Array.isArray(META_ACH_XP) ? META_ACH_XP.slice(1, 4) : [1, 2, 3].map(k => META_ACH_XP * k);
+const ptsTxt = pts >= max ? 'All talent points earned.' : `Next talent point at level ${lvl + 1}.`;
+const L = muSpecs(), by = {}; L.forEach(s => (by[s.cls] = by[s.cls] || []).push(s));
+const tile = s => { const u = metaSpent(s.id); return `<button type="button" class="mu-t b-no${u ? ' some' : ''}" data-sp="${s.id}">${muHead(s, 42)}<div><strong>${muEsc(s.name)}</strong><small><b>${u}</b> / ${pts} points spent</small></div></button>`; };
+const w = muFrame('muLvl', `
+    <h1 class="mu-h1">${muIco('tp', 24)}<span>Player Level</span></h1>
+    <div class="mu-l">
+      <div class="mu-lt">${muBadge(lvl, 70)}<div><small class="cap">Player level</small><strong>Level ${lvl}</strong><div class="mu-bar" style="--h:11px"><i style="--f:${pr.f}"></i></div>
+        <div class="mu-lx"><span>${muFmt(pr.cur)} / ${muFmt(pr.need)} XP</span><span>${muFmt(pr.need - pr.cur)} XP to level ${lvl + 1}</span></div></div></div>
+      <div class="mu-lp">${muIco('tp', 30)}<div><b>${pts} / ${max}<span>talent points</span></b><em>${ptsTxt} Every subclass can spend all of them.</em>${muStones(pts)}</div></div>
+      <h3>How to earn XP</h3>
+      <div class="mu-src">
+        <div>${muIco('chest', 22)}<span><b>Runs:</b> every run gives XP from its score. A defeat gives half.${runs ? ` Runs so far: <b>${runs}</b>.` : ''}</span></div>
+        <div>${muIco('axe', 22)}<span><b>Hard, Nightmare and modifiers</b> raise the score and with it the XP.</span></div>
+        <div>${MU_MEDAL}<span><b>Achievements:</b> most give XP once, ${ax[0]}, ${ax[1]} or ${ax[2]} by difficulty.</span></div>
+      </div>
+      <button type="button" class="mu-dark mu-close b-no" id="muLvlClose">Close</button>
+    </div>
+    <div class="mu-r"><div class="mu-rh"><h3>Talent trees</h3><span>Choose a subclass to set up its talents.</span></div>
+      <div class="mu-grid">${Object.keys(by).map(c => `<div class="mu-row"><span>${muEsc(muClsName(c))}</span>${by[c].map(tile).join('')}</div>`).join('')}</div></div>`);
+w.querySelector('#muLvlClose').onclick = () => muClose();
+w.querySelector('.mu-grid').addEventListener('click', e => { const t = e.target.closest('.mu-t'); if(t) muOpenTree(t.dataset.sp, 'lvl'); });
+muFitNames(w);
+}
+
+function muFitNames(w){ w.querySelectorAll('.mu-t strong').forEach(s => { let fs = 13.5; while(fs > 10.5 && (s.scrollHeight > 32 || s.scrollWidth > s.clientWidth + 1)){ fs -= .5; s.style.fontSize = fs + 'px'; } }); }
+
+
+function muMark(el){ if(!el) return; const n = muNewPts() > 0, m = el.querySelector(':scope > .mu-new'); if(n && !m) el.insertAdjacentHTML('beforeend', '<i class="mu-new"></i>'); else if(!n && m) m.remove(); }
+function muTitle(){
+try { const bd = document.getElementById('mm2Badge'); if(!bd) return;
+const lab = bd.querySelector('.mm2-nm small'), nm = bd.querySelector('.mm2-nm');
+if(lab && !lab.querySelector('.mu-plv')) lab.insertAdjacentHTML('beforeend', '<span class="mu-plv">Lv&nbsp;<b>0</b></span>');
+if(nm && !nm.querySelector('.mu-pbar')) nm.insertAdjacentHTML('beforeend', '<div class="mu-pbar mu-bar"><i></i></div>');
+if(!bd._mu){ bd._mu = 1;
+
+bd.addEventListener('click', ev => { const t = ev.target; if(t.closest('input,.mm2-pen,.mm2-back,.mm2-nrow')) return; ev.preventDefault(); ev.stopPropagation(); muOpenLevel(); }, true); }
+const lvl = muLvl(), pr = muProg(metaXp(), lvl); bd.querySelector('.mu-plv b').textContent = lvl; bd.querySelector('.mu-pbar i').style.setProperty('--f', pr.f);
+const lb = bd.querySelector('.mm2-nm small'); if(lb) lb.dataset.tip = `Player level ${lvl}: ${muFmt(pr.cur)} / ${muFmt(pr.need)} XP. Click for talents and details`;
+muMark(bd);
+} catch(e){ console.warn('meta_ui title', e); }
+}
+function muRefreshAll(){ try { muTitle(); muHsBtn(); const r = document.querySelector('.mu-rx.r'); if(r) r.classList.toggle('glow', muNewPts() > 0); } catch(e){} }
+{ const _st = showTitle; showTitle = function(){ const r = _st.apply(this, arguments); muTitle(); return r; }; }
+addEventListener('load', () => setTimeout(muTitle, 150)); setTimeout(muTitle, 0);
+try { let _q = 0; new MutationObserver(() => { if(_q) return; _q = 1; requestAnimationFrame(() => { _q = 0; if(document.getElementById('mm2Badge') && !document.querySelector('#mm2Badge .mu-plv')) muTitle(); }); })
+.observe(document.getElementById('stage') || document.body, {childList:true, subtree:true}); } catch(e){}
+
+
+function muHsBtn(){
+try { if(typeof HSEL === 'undefined' || !HSEL.view) return; const act = document.querySelector('#heroSelect .hs-dhead .hs-act'); if(!act) return;
+const spec = HSEL.view[1]; let b = act.querySelector('.mu-hsbtn');
+if(!b){ b = document.createElement('button'); b.type = 'button'; b.className = 'mu-hsbtn b-no'; b.innerHTML = `${muIco('tp', 15)}<span>Talents</span><b></b>`;
+b.addEventListener('click', ev => { ev.stopPropagation(); muOpenTree(b.dataset.sp, 'hs'); }); act.appendChild(b); }
+const used = metaSpent(spec), pts = metaPoints(); b.dataset.sp = spec; b.querySelector('b').textContent = `${used}/${pts}`;
+b.dataset.tip = pts ? `Talents of this subclass: ${used} of ${pts} points spent` : 'Talents: earn XP to get talent points';
+muMark(b);
+} catch(e){}
+}
+{ const _dh = drawHeroSelect; drawHeroSelect = function(){ const r = _dh.apply(this, arguments); muHsBtn(); return r; }; }
+
+
+
+function muFreeOwn(ctx){
+try { if(window.TUTG && TUTG.on) return []; const t = ctx.team || {}, L = [];
+for(const k of teamKeys()) if(t[k] && t[k].owner === ctx.me){ const f = metaFree(t[k].spec); if(f > 0) L.push({cls:k, spec:t[k].spec, free:f, name:(muSpecOf(t[k].spec) || {}).name || t[k].spec}); }
+return L; } catch(e){ return []; }
+}
+function muReadyPop(ctx, L, go){
+const el = heroSelectEl(); let pop = el.querySelector('#muReady'); if(pop) pop.remove();
+const solo = ctx.mode === 'solo', pts = n => `${n} talent point${n === 1 ? '' : 's'}`;
+const txt = L.length === 1 ? `The ${muEsc(L[0].name)} has <b>${pts(L[0].free)}</b> left to spend.` : `${L.map(x => `The ${muEsc(x.name)} has <b>${pts(x.free)}</b>`).join(',<br>')} left to spend.`;
+pop = document.createElement('div'); pop.id = 'muReady';
+pop.innerHTML = `<div class="panel mu-rp"><h2>${muIco('tp', 24)}<span>Unspent talent points</span></h2><div class="mu-rph">${L.map(x => { const sp = muSpecOf(x.spec); return sp ? muHead(sp, 46) : ''; }).join('')}</div><p>${txt}</p>
+    <div class="mrow"><button class="mbtn b-pri" id="muRpOpen">Open talents</button><button class="mbtn b-sec" id="muRpGo">${solo ? 'Start anyway' : 'Ready anyway'}</button></div></div>`;
+el.appendChild(pop); muSnd('open');
+const close = () => { pop.remove(); document.removeEventListener('keydown', key, true); };
+const key = ev => { if(ev.key === 'Escape'){ ev.preventDefault(); ev.stopPropagation(); close(); } }; document.addEventListener('keydown', key, true);
+pop.querySelector('#muRpOpen').onclick = ev => { ev.stopPropagation(); close(); muOpenTree(L[0].spec, 'hs'); };
+pop.querySelector('#muRpGo').onclick = ev => { ev.stopPropagation(); close(); go(); };
+pop.addEventListener('click', ev => { ev.stopPropagation(); if(ev.target === pop) close(); });
+}
+{ const _shs = showHeroSelect; showHeroSelect = function(ctx){
+if(ctx && ctx.onGo && !ctx._muGo){ const og = ctx.onGo; ctx._muGo = 1; ctx.onGo = function(){ const a = arguments, self = this;
+const unready = ctx.mode !== 'solo' && ctx.ready && ctx.ready[ctx.me];
+const L = unready ? [] : muFreeOwn(ctx); if(L.length){ muReadyPop(ctx, L, () => og.apply(self, a)); return; }
+return og.apply(this, arguments); }; }
+return _shs.apply(this, arguments); }; }
+(function(){ try { const st = document.createElement('style'); st.textContent = `
+#muReady{position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:rgba(5,3,8,.72)}
+#muReady .mu-rp{width:440px;max-width:86vw;padding:20px 26px 18px;text-align:center;box-sizing:border-box}
+#muReady h2{margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:8px;font:400 22px Cinzel,serif;color:#f3cd78;letter-spacing:.5px}
+#muReady .mu-rph{display:flex;justify-content:center;gap:8px;margin:0 0 10px}
+#muReady .mu-rph .mu-hd{border-color:#c89a46}
+#muReady p{margin:0 0 16px;font:500 14px/1.45 Inter,sans-serif;color:#e0d4ec}
+#muReady p b{color:#ffd870}
+#muReady .mrow{display:flex;justify-content:center;gap:12px}
+`; document.head.appendChild(st); } catch(e){} })();
+
+
+function muRunEnd(won, instant){
+const host = document.getElementById('rcp'); if(!host || host.querySelector('.mu-rx')) return;
+const lvlNow = muLvl(), xpNow = metaXp(), max = META_MAX_PTS;
+let G = META.lastGain; if(!G || G.xpAfter !== xpNow) G = {xpBefore:xpNow, xpAfter:xpNow, lvlBefore:lvlNow, lvlAfter:lvlNow, gained:0, parts:[], ptsBefore:Math.min(max, lvlNow), ptsAfter:Math.min(max, lvlNow)};
+const WHY = {run:'Run score', defeat:'Defeat, halved', achievements:'Achievements'};
+const tip = G.parts && G.parts.length ? G.parts.map(p => `${WHY[p.why] || p.why}: ${p.n < 0 ? '−' : '+'}${muFmt(Math.abs(p.n))} XP`).join('<br>') : 'No XP this run.';
+const L = document.createElement('div'); L.className = 'mu-rx l'; L.dataset.tip = 'XP'; L.dataset.tiph = encodeURIComponent(`<b>Player XP</b><div>${tip}</div>`);
+L.innerHTML = `${muBadge(G.lvlBefore, 38)}<div><small>Player XP<em>+0 XP</em></small><div class="mu-bar"><i style="--f:${muProg(G.xpBefore, G.lvlBefore).f}"></i><em></em></div><span class="mu-rxn"></span></div>`;
+const R = document.createElement('div'); R.className = 'mu-rx r'; R.dataset.tip = 'Open the talent tree';
+R.innerHTML = `<i class="mu-rg"></i><div><small><span>${muIco('tp', 12)}Talent points</span><em>${G.ptsBefore} / ${max}</em></small>${muStones(G.ptsBefore)}</div>`;
+R.onclick = ev => { ev.stopPropagation(); let sp = null; try { const H = heroList(), me = S.mode === 'guest' ? H.find(h => h.owner === NET.me) : H[0]; sp = (me || H[0]).spec; } catch(e){} muOpenTree(sp); };
+host.appendChild(L); host.appendChild(R);
+const em = L.querySelector('small em'), bar = L.querySelector('.mu-bar > i'), shine = L.querySelector('.mu-bar > em'), nx = L.querySelector('.mu-rxn'), bdg = L.querySelector('.mu-bdg');
+const ptsEm = R.querySelector('small em'), stones = R.querySelectorAll('.mu-stones i');
+const setNx = (xp, lvl) => { const p = muProg(xp, lvl); nx.textContent = `${muFmt(p.cur)} / ${muFmt(p.need)} XP`; return p; };
+setNx(G.xpBefore, G.lvlBefore);
+const final = () => { bar.style.setProperty('--f', muProg(G.xpAfter, G.lvlAfter).f); muBn(bdg, G.lvlAfter); em.textContent = `+${muFmt(G.gained)} XP`; setNx(G.xpAfter, G.lvlAfter);
+ptsEm.textContent = `${G.ptsAfter} / ${max}`; stones.forEach((s, i) => s.classList.toggle('on', i < G.ptsAfter)); R.classList.toggle('glow', muNewPts() > 0); L.dataset.done = '1'; };
+const show = () => { L.classList.add('on'); R.classList.add('on'); };
+if(instant || !(G.gained > 0)){ final(); show(); return; }
+
+const segs = []; for(let l = G.lvlBefore; l <= G.lvlAfter; l++) segs.push({l, b:l < G.lvlAfter ? metaXpForLevel(l + 1) : G.xpAfter});
+const DUR = Math.min(2400, 1500 + (G.lvlAfter - G.lvlBefore) * 300), total = G.xpAfter - G.xpBefore, ease = k => 1 - Math.pow(1 - k, 2.4);
+let t0 = 0, raf = 0, cur = 0, done = false, lastTick = 0;
+const levelUp = nl => {
+const sp = bdg.querySelector('.mu-bn span');
+sp.animate([{transform:'rotateX(0)', opacity:1}, {transform:'rotateX(90deg)', opacity:0}], {duration:170, easing:'ease-in'}).onfinish = () => { muBn(bdg, nl);
+bdg.querySelector('.mu-bn span').animate([{transform:'rotateX(-90deg) scale(1.2)', opacity:0}, {transform:'rotateX(0) scale(1.12)', opacity:1, offset:.6}, {transform:'none', opacity:1}], {duration:380, easing:'cubic-bezier(.2,.8,.3,1)'}); };
+bdg.querySelector('.mu-ring').animate([{opacity:.9, transform:'scale(.55)'}, {opacity:0, transform:'scale(1.15)'}], {duration:620, easing:'ease-out'});
+bdg.animate([{transform:'scale(1)'}, {transform:'scale(1.14)', offset:.35}, {transform:'scale(1)'}], {duration:520, easing:'cubic-bezier(.2,.8,.3,1)'});
+shine.animate([{opacity:0, transform:'translateX(-100%)'}, {opacity:1, transform:'translateX(0)', offset:.5}, {opacity:0, transform:'translateX(100%)'}], {duration:520, easing:'ease-out'});
+muSnd('lvl');
+if(nl <= max){ const s = stones[nl - 1]; setTimeout(() => { if(done || !s) return; s.classList.add('on', 'nw'); setTimeout(() => s.classList.remove('nw'), 750); ptsEm.textContent = `${nl} / ${max}`;
+ptsEm.animate([{transform:'scale(1.3)'}, {transform:'scale(1)'}], {duration:320, easing:'cubic-bezier(.2,.8,.3,1)'}); muSnd('pt'); R.classList.add('glow'); }, 260); }
+};
+const step = now => {
+if(!L.isConnected || done) return; if(!t0) t0 = now; const k = Math.min(1, (now - t0) / DUR), xp = G.xpBefore + total * ease(k);
+while(cur < segs.length - 1 && xp >= segs[cur].b){ cur++; levelUp(segs[cur].l); }
+bar.style.setProperty('--f', muProg(xp, segs[cur].l).f); setNx(Math.floor(xp), segs[cur].l); em.textContent = `+${muFmt(xp - G.xpBefore)} XP`;
+if(now - lastTick > 95 && k < .95){ lastTick = now; muSnd('tick'); }
+if(k < 1) raf = requestAnimationFrame(step); else finish(true);
+};
+const finish = soft => { if(done) return; done = true; cancelAnimationFrame(raf); final(); removeEventListener('keydown', onKey, true); host.removeEventListener('pointerdown', onPtr, true);
+if(soft) em.animate([{transform:'scale(1.25)'}, {transform:'scale(1)'}], {duration:300}); };
+const onKey = e => { if(e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') finish(); };
+const onPtr = () => finish();
+
+const wait = () => { if(!host.isConnected) return; if(host.querySelector('.fxs')){ MU.rsT = setTimeout(wait, 150); return; }
+show(); setTimeout(() => { if(!host.isConnected || done) return; raf = requestAnimationFrame(step); host.addEventListener('pointerdown', onPtr, true); addEventListener('keydown', onKey, true); }, 420); };
+clearTimeout(MU.rsT); MU.rsT = setTimeout(wait, 600);
+}
+{ const _rs = recapShow; recapShow = function(won, instant){ const r = _rs.apply(this, arguments); try { muRunEnd(won, instant); } catch(e){ console.warn('meta_ui recap', e); } return r; }; }
 
 
 
@@ -83386,7 +84730,7 @@ C3DS.hint = ''; C3DS.mine = dsNorm(cur);
 if(ctx.mode === 'solo') return showSoloSelect();
 if(ctx.mode === 'host'){ NET.hostReady = false; sendLobby(); return renderHostLobby(); }
 const hk = teamKeys().find(x => ctx.team[x] && ctx.team[x].spec === 'druid' && ctx.team[x].owner === ctx.me);
-if(hk) NET.g && NET.g.emit('claim', {hero:hk, spec:'druid', spirits:C3DS.mine}).catch(() => {});
+if(hk) NET.g && NET.g.emit('claim', {hero:hk, spec:'druid', spirits:C3DS.mine, meta:metaClaimIds('druid')}).catch(() => {});
 drawHeroSelect();
 }
 function dsBlockHtml(ctx){
