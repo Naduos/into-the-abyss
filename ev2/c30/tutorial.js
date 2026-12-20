@@ -157,6 +157,14 @@ function setDim(rects, full){
   for(const r of rects){ const x = r.x - 8, y = r.y - 8, w = r.w + 16, h = r.h + 16, q = 9; d += `M${x + q} ${y}H${x + w - q}Q${x + w} ${y} ${x + w} ${y + q}V${y + h - q}Q${x + w} ${y + h} ${x + w - q} ${y + h}H${x + q}Q${x} ${y + h} ${x} ${y + h - q}V${y + q}Q${x} ${y} ${x + q} ${y}Z`; }
   dimPath.setAttribute('d', d); svg.classList.toggle('on', !!full);
 }
+/* nebeneinander liegende Ziele (gleiche Zeile, Luecke <= 24 px) zu einem gemeinsamen Rahmen zusammenfassen (Nutzer 21.12.: ein Ring um alle Gems statt einer je Gem) */
+function mergeRow(rs){
+  rs = rs.map(r => ({x:r.x, y:r.y, w:r.w, h:r.h}));
+  for(let i = 0; i < rs.length; i++) for(let j = i + 1; j < rs.length; j++){ const a = rs[i], b = rs[j];
+    const vo = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y), gap = Math.max(a.x, b.x) - Math.min(a.x + a.w, b.x + b.w);
+    if(vo >= .5 * Math.min(a.h, b.h) && gap <= 24){ const x = Math.min(a.x, b.x), y = Math.min(a.y, b.y); rs[i] = {x, y, w:Math.max(a.x + a.w, b.x + b.w) - x, h:Math.max(a.y + a.h, b.y + b.h) - y}; rs.splice(j, 1); j = i; } }
+  return rs;
+}
 function setRings(rects, hurry){
   while(ringEls.length < rects.length){ const r = document.createElement('div'); r.className = 'tutRing'; L.appendChild(r); ringEls.push(r); }
   ringEls.forEach((el, i) => { const r = rects[i]; if(!r){ el.style.display = 'none'; return; } el.style.display = ''; el.classList.toggle('hurry', !!hurry);
@@ -346,7 +354,7 @@ function loop(){
   if(s.btn && !s.done && G.pressed){ return goNext(); }
   if(s.btn && s.done && G.pressed){ return goNext(); }
   /* Darstellung */
-  const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = holesEl.map(fullRect);
+  const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = mergeRow(holesEl.map(fullRect));
   document.querySelectorAll('.tutHot').forEach(e => { if(!holesEl.includes(e)) e.classList.remove('tutHot'); }); holesEl.forEach(e => e.classList.add('tutHot'));   /* Klickziel nie grau (z. B. Fuse-Tab mit .off) */
   const arrow = s.arrow && !((typeof DRAG !== 'undefined' && DRAG.active)) ? s.arrow() : null;
   const txt = typeof s.text === 'function' ? s.text() : s.text;

@@ -52,7 +52,7 @@ setInterval(() => {
   lastEl = bub; lastT = tx; lastVis = vis;
 }, 40); })();
 /* Zusatz 21.12.: Pfeil laeuft ueber die HUD (oberste 56 px) und Ziel (Ring) sieht grau aus (opacity < .9 oder grayscale/brightness-Filter). Ergebnis window.__arrowHud [text], window.__grey {text: Element} */
-window.__arrowHud = []; window.__grey = {};
+window.__arrowHud = []; window.__grey = {};   /* Ziel gilt erst als grau, wenn es 3 Messungen (600 ms) am Stueck grau ist: Ausspiel-Moment zaehlt nicht */
 (() => { setInterval(() => {
   const L = document.getElementById('tutLayer'), st = document.getElementById('stage'); if(!L || !st) return;
   const bub = L.querySelector('.tutBub'); if(!bub || bub.style.visibility === 'hidden') return;
@@ -64,5 +64,6 @@ window.__arrowHud = []; window.__grey = {};
   if(typeof DRAG !== 'undefined' && (DRAG.active || DRAG.down)) return;   /* gezogene Karte ist absichtlich ausgeblendet (Geisterbild folgt der Maus) */
   document.querySelectorAll('.tutHot').forEach(el => { const b = el.getBoundingClientRect(); if(b.width < 4 || b.height < 4) return; if(el.matches('.dragging,.playing,.selected,.used')) return;
     let op = 1, bad = ''; for(let e = el; e && e !== document.body; e = e.parentElement){ const cs = getComputedStyle(e); op *= parseFloat(cs.opacity); if(/grayscale\((0\.[3-9]|1)|brightness\(0\.[0-7]/.test(cs.filter)) bad = cs.filter; }
-    if(op < .9 || bad) window.__grey[tx] = (el.className || el.tagName).toString().slice(0, 70) + ' op=' + op.toFixed(2) + (bad ? ' ' + bad : ''); });
+    if(!(op < .9 || bad)){ el._greyN = 0; return; }
+    if((el._greyN = (el._greyN || 0) + 1) >= 3) window.__grey[tx] = (el.className || el.tagName).toString().slice(0, 70) + ' op=' + op.toFixed(2) + (bad ? ' ' + bad : ''); });
 }, 200); })();
