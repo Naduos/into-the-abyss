@@ -10,7 +10,6 @@ const ST = (k, body, tip, o = {}) => { SVG['cit_' + k] = ico(body); STATUS[k] = 
 /* ---------- The Steam Dreadnought ---------- */
 SVG.juggernaut = EBA_ART.juggernautBrass();
 for(const T of [BIOME_ELITES.juggernaut, BE.juggernaut]){ T.name = 'The Steam Dreadnought'; T.desc = 'A brass war engine on legs. Boiler pressure builds each turn until Full Steam, then it must vent. Ice cools the boiler.'; }
-try { for(const E of ELITES) if(E && E.id === 'juggernaut') E.name = 'The Steam Dreadnought'; } catch(x){}
 { const t = STATUS.pressure && STATUS.pressure.tip;
   if(t) STATUS.pressure.tip = function(){ const r = t.apply(this, arguments); return r + (typeof S !== 'undefined' && S.affix === 'steamVents' ? ' Steam Vents also release 1 pressure.' : ''); }; }
 window.citDreadVent = e => { const ev = EV(e); ev.ventCut = Math.min(3, (ev.ventCut | 0) + 1); updateUnit(e); };    // Dampfstoss: der Kessel blaest mit ab (-1 Druck bis zur naechsten Venting-Runde)

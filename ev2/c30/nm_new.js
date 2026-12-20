@@ -9,7 +9,7 @@ const typeOf = it => (it && (atkOf(it) || 'normal')) || 'normal';
 
 /* ---------- Zuteilung ---------- */
 const nmSplitOk = e => { const k = String(e.key || ''); const p = e.passive || {};
-  return k.startsWith('b_') && !!BT[k.slice(2)] && !e.boss && !e.elite && !e.group && !e.minion && !e.summoner && !e.echo && !p.split && !p.regrow && !p.hpReassemble && !/burrower/.test(k) && k !== 'b_slimeking'; };
+  return k.startsWith('b_') && !!BT[k.slice(2)] && !e.boss && !e.elite && !e.group && !e.minion && !e.summoner && !e.echo && !p.regrow && !p.hpReassemble && !/burrower/.test(k) && k !== 'b_slimeking'; };
 { const _el = nmEligible; nmEligible = function(e, id, list, o){
     if(!_el.apply(this, arguments)) return false;
     if(id === 'splitting') return nmSplitOk(e);

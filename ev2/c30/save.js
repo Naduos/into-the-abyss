@@ -385,9 +385,9 @@ function c3Owners(){
    (CARDS, STATUS, Gegner-Vorlagen …) werden als Verweis gespeichert. c3SnapApply() stellt den Stand in jeder Phase
    (auch mitten im Kampf) wieder her und baut die Anzeige neu auf.
    Verwendung: Spielstand (letzter Raum-Schnappschuss + Aktionen danach), Rückkehr eines Gasts, Neu-Synchronisieren nach Desync. */
-const C3_SNAP_TABLES = ['CARDS','HEROES','SPECS','STATUS','GEM_TYPES','ENEMY_CLASSES','ENEMY_ROLES','BIOME_ENEMIES','BIOME_ELITES','BIOME_BOSSES','ELITES','BOSSES','BOSS',
-  'MINIONS','NORMALS','SERVANTS','EVENT_TYPES','BIOME_EVENTS','BIOMES','AFFIXES','RUNE_TYPES','ROOM_TYPES','RARITY','GOLEM_STATS','SONGS','M2_SPIRITS','SHIFT_FORMS',
-  'IMPRINTS','SOUL_CARDS','SPEC_GEMS','ATK_DEFS','KHEPRI_BOSS','SHIFTER_BOSS','AEGIS_BOSS','EV_CRYSTAL_GIANT','EV_DEMON','EV_SPIRIT_BEAR','RA_POWERS','SUPPORTS','SVG'];
+const C3_SNAP_TABLES = ['CARDS','HEROES','SPECS','STATUS','GEM_TYPES','ENEMY_CLASSES','ENEMY_ROLES','BIOME_ENEMIES','BIOME_ELITES','BIOME_BOSSES','BOSS',
+  'MINIONS','SERVANTS','EVENT_TYPES','BIOME_EVENTS','BIOMES','AFFIXES','RUNE_TYPES','ROOM_TYPES','RARITY','GOLEM_STATS','SONGS','M2_SPIRITS','SHIFT_FORMS',
+  'IMPRINTS','SOUL_CARDS','SPEC_GEMS','ATK_DEFS','KHEPRI_BOSS','SHIFTER_BOSS','AEGIS_BOSS','EV_CRYSTAL_GIANT','EV_DEMON','EV_SPIRIT_BEAR','RA_POWERS','SVG'];
 /* Zustand außerhalb von S, der das Spiel beeinflusst: [Name, lesen, schreiben] */
 const C3_SNAP_EXTRA = [
   ['seed', () => _seed, v => { _seed = v; }],

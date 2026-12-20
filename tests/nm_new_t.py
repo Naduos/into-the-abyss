@@ -52,9 +52,9 @@ async def main():
         el = await pg.evaluate("""() => { const e = alive()[0], L = S.enemies;
           const fake = (o) => Object.assign({}, e, o);
           return {normal:nmEligible(e, 'splitting', L), boss:nmEligible(fake({boss:true}), 'splitting', L), elite:nmEligible(fake({elite:true}), 'splitting', L),
-                  minion:nmEligible(fake({minion:true}), 'splitting', L), slime:nmEligible(fake({passive:{split:1}}), 'splitting', L),
+                  minion:nmEligible(fake({minion:true}), 'splitting', L),
                   hunt3:nmEligible(e, 'hunting', L), frBoss:nmEligible(fake({boss:true}), 'frenzied', L)}; }""")
-        ok('Splitting: normal ja, Boss/Elite/Diener/Schleim nein', el['normal'] and not el['boss'] and not el['elite'] and not el['minion'] and not el['slime'], el)
+        ok('Splitting: normal ja, Boss/Elite/Diener nein', el['normal'] and not el['boss'] and not el['elite'] and not el['minion'], el)
         ok('Hunting mit 3 Helden erlaubt, Frenzied auf Bossen erlaubt', el['hunt3'] and el['frBoss'], el)
         ok('Zweiter Affix nie gleiche Kategorie (Frenzied+Brutal nein, Frenzied+Plated ja)', await pg.evaluate("!nmSecondOk('frenzied','brutal') && nmSecondOk('frenzied','plated') && !nmSecondOk('splitting','withering')"))
 

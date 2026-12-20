@@ -155,7 +155,7 @@ window.nmDecorate = nmDecorate;
 /* ---------- Zuteilung ---------- */
 const nmFront = () => alive()[0] || null;
 const nmBossSummons = e => { try { return /summon\s*:/.test(String(e.ai)) || (e.moves || []).some(m => m.summon) || /summon\s*:/.test(JSON.stringify(typeof BOSS_PHASES !== 'undefined' && BOSS_PHASES[e.key === 'b_khepri' ? 'khepri' : e.key] ? Object.values(BOSS_PHASES[e.key === 'b_khepri' ? 'khepri' : e.key]).map(p => String(p.ai || '')) : '')); } catch(x){ return false; } };
-const nmNoUndying = e => { const p = e.passive || {}; return !!(p.regrow || p.split || p.hpReassemble || e.key === 'slimeking' || /burrower/.test(e.key || '')); };
+const nmNoUndying = e => { const p = e.passive || {}; return !!(p.regrow || p.hpReassemble || /burrower/.test(e.key || '')); };
 /* Darf der Gegner e (in der Gegnerliste list) den Affix id tragen? */
 function nmEligible(e, id, list, o){
   o = o || {};

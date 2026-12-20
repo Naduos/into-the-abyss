@@ -448,7 +448,5 @@ Object.assign(ENEMYFX.CFG, {
   /* ---------- Diener/Beschwörungen ohne Arm-Gruppen (Elite-Figuren): ganzer Körper + Geschoss/Treffer/Tod im Thema ---------- */
   imp:          {m:'lunge', p:'f', proj:['fire', '#b45cff'], mz:[.25, .5], imp:['fire', '#c88aff'], snd:'fire', d:{t:'night', bits:[['puff', 4, '#5a2a7a'], ['ember', 5, '#c88aff']], part:null}},
   bones:        {m:'lunge', p:'f', imp:['slash', '#ece4cc'], snd:'bone', d:{t:'night', css:'bones', bits:[['bone', 6, '#ece4cc'], ['spore', 3, '#7cff4a']], part:null, v:'bones'}},
-  slimeling:    {m:'lunge', p:'f', imp:['splash', '#7ae05a'], snd:'squelch', d:{t:'night', css:'bones', bits:[['spore', 6, '#7ae05a'], ['puff', 2, '#7ae05a']], part:null, v:'flesh'}},
-  grunt:        {m:'lunge', p:'f', imp:['thud', '#c8a060'], snd:'thud', d:{t:'stone', css:'bones', bits:[['puff', 3, '#8a7a5a'], ['chip', 3, '#6a5a3a']], part:null}},
 });
 /* ===== /ENEMYFX ===== */
