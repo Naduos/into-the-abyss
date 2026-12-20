@@ -118,6 +118,7 @@ function anfFillGrid(grid, ev, cur){
       el.onclick = () => showUpgradePreview(c, () => { const oe = makeCard(c); dispatch({t:'ev', op:'forge', h:cur.id, card:c.id, stat:'up'});
         gxUpgradeFx(oe, () => { const nc = cur.deck.find(x => x.id === c.id); return nc && nc.upgraded ? makeCard(nc) : null; }); });
     } else w.classList.add('vo');
+    { const tg = w.querySelector('button.anf-tag'); if(tg) tg.onclick = ev => { ev.stopPropagation(); el.click(); }; }   // 20.12.: Knopf unter der Karte ist selbst klickbar
     grid.appendChild(w);
   });
 }
