@@ -45177,7 +45177,7 @@
     },
     "F": {
      "cost": 2,
-     "text": "Until the end of the fight: When an Imprint in your team runs out of charges, apply a random Imprint (not Echo) with 1 extra charge to another fitting card in that hero's hand. At most 3 times per round.\nVanish",
+     "text": "Until the end of the fight: When an Imprint in your team runs out of charges, apply a random Imprint (not Echo, +1 charge) to another fitting card in that hero's hand. At most 3 times per round.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
@@ -45186,7 +45186,7 @@
     },
     "FU": {
      "cost": 1,
-     "text": "Until the end of the fight: When an Imprint in your team runs out of charges, apply a random Imprint (not Echo) with 1 extra charge to another fitting card in that hero's hand. At most 3 times per round.\nVanish",
+     "text": "Until the end of the fight: When an Imprint in your team runs out of charges, apply a random Imprint (not Echo, +1 charge) to another fitting card in that hero's hand. At most 3 times per round.\nVanish",
      "dmg": "",
      "hits": "",
      "block": "",
