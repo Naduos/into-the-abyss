@@ -88,7 +88,7 @@ function achHitPost(t, pre, cls){
     case 'lichking': if(t.hp < pre.hp) F.lichHit = true; break;
     case 'phantomduel': if(Object.keys(ev.cnt || {}).length > pre.cnt) F.duelEG = true; break;
     case 'greatclock': if(pre.h === 0 && (ev.h | 0) > 0 && ev.back === S.round) { F.tollBack = (F.tollBack | 0) + 1; if(F.tollBack >= 2) achEmit('hit', {k:'tollBack2'}); } break;
-    case 'cactuswarlord': if(t.passive && t.passive.thorns > 3) F.thorns4 = true; break;
+    case 'cactuswarlord': if(tfTh(t) > 3) F.thorns4 = true; break;
   }
 }
 /* Fehltreffer-Schutz: zaehlt nur echte Heldentreffer auf Mirage-Gruppe (Flaechenkarten und DoTs zaehlen nicht) */
@@ -123,7 +123,7 @@ function achMirageHit(t){
       if(e.elk === 'colossalworm' && it.elx === 'devour' && e.status && e.status.choking) achEmit('ea', {k:'choke', e});
       if(e.elk === 'egg' && e.dead) F.egg = true;
       if(e.elk === 'miragedjinn' && it.elx === 'shimmer' && !e.dead){ F.mirShim = true; }
-      if(e.elk === 'cactuswarlord' && e.passive && e.passive.thorns > 3) F.thorns4 = true; } } catch(x){}
+      if(e.elk === 'cactuswarlord' && tfTh(e) > 3) F.thorns4 = true; } } catch(x){}
     return r; }; }
 { const _et = enemyTurn; enemyTurn = async function(){
     try { if(achF()){ const c = (S.enemies || []).find(o => o.elk === 'conductor' && !o.dead); if(c && c.elv && c.elv.bridge) achF().bridgeN++; } } catch(e){}

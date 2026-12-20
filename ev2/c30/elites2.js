@@ -101,7 +101,7 @@ const heroTotalHp = h => h.hp;
 const mirror = (e, k, v, keepZero) => { if(v > 0) e.passive[k] = v; else if(keepZero) e.passive[k] = '0'; else delete e.passive[k]; };
 const pressureOf = e => { const it = e.intent; if(!it || it.elx === 'vent' && false) return 0; const idx = ((e.turn || 1) - 1) % 5; return idx <= 3 ? Math.max(0, Math.min(3, idx - (e.status.ice || 0) - ((e.elv && e.elv.ventCut) | 0))) : 0; };
 const SYNC = {
-  thornwood: e => { const r = EV(e).ring || 0; mirror(e, 'growthRing', r, true); e.passive.thorns = 3 + r; },
+  thornwood: e => { const r = EV(e).ring || 0; mirror(e, 'growthRing', r, true); tfSyncTw(e, 3 + r); },
   vampirelord: e => mirror(e, 'chalice', EV(e).chal || 0, true),
   granitetitan: e => { const p = EV(e).plates || 0; if(p > 0){ e.passive.stonePlates = p; delete e.passive.crumbling; } else { delete e.passive.stonePlates; e.passive.crumbling = 1; } },
   juggernaut: e => { if(!e.dead){ mirror(e, 'pressure', pressureOf(e), true); if(e.intent && e.intent.elx === 'vent' && !e.intentDone) e.passive.overheated = 1; else delete e.passive.overheated; } },
@@ -260,7 +260,7 @@ const phCounter = (t, h) => { const e = EV(t), key = h.id + ':' + S.round; e.cnt
           case 'phantomduel': ev.dmgBy = ev.dmgBy || {}; { const k = S.round + ':' + A.id; ev.dmgBy[k] = (ev.dmgBy[k] || 0) + Math.max(lost, 0); }
             if(t.status && t.status.intangible && !S._thornDmg && !C3_ACTING.has(t)) phCounter(t, A); break;   // 06.12.: nur echte Helden-Treffer, kein Rueckschlag (Thorns/Ruestung) waehrend seines eigenen Angriffs
           case 'runeshaman': { const Y = 2 + 2 * NH(); if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; } ev.hits++; if(ev.hits % Y === 0 && ev.runes > 0){ ev.runes--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#7ad8ff', '#fff06a'], 8, {dist:44, sz:4, shape:'glint', dur:480}); } catch(x){} updateUnit(t); } } break; }
-          case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ t.passive.thorns = Math.min(hardOn() ? 6 : 5, (t.passive.thorns || (hardOn() ? 3 : 2)) + 1); if(!PREVIEW) updateUnit(t); } break;
+          case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ tfSetTh(t, Math.min(hardOn() ? 6 : 5, (tfTh(t) || (t.tfMat ? 0 : (hardOn() ? 3 : 2))) + 1)); if(!PREVIEW) updateUnit(t); } break;
         }
       }
       if(lost > 0) gripProgress(t, lost);
@@ -338,7 +338,7 @@ const challengeTarget = e => { const ev = EV(e), by = ev.dmgBy || {}; let best =
       if(e.elk === 'thornwood' && it.elx === 'smash') v += sc(e, 3 * (EV(e).ring || 0), true);
       else if(e.elk === 'granitetitan' && it.elx === 'fist') v += sc(e, 2 * (EV(e).plates || 0), true);
       else if(e.elk === 'juggernaut' && (it.elx === 'pw' || it.elx === 'fs' || !it.elx && it.name === 'Grind')) v += sc(e, (hardOn() ? 3 : 2) * pressureOf(e), atkOf(it) !== 'aoe');
-      else if(e.elk === 'cactuswarlord' && it.elx === 'shed') v += sc(e, Math.max(0, (e.passive.thorns || 2) - (hardOn() ? 3 : 2)), false);
+      else if(e.elk === 'cactuswarlord' && it.elx === 'shed') v += sc(e, Math.max(0, (e.tfMat ? tfTh(e) : (e.passive.thorns || 2)) - (hardOn() ? 3 : 2)), false);
     } catch(x){}
     return v; }; }
 
@@ -493,7 +493,7 @@ const hatch = async egg => {
           break;
         case 'scarabqueen': if(it.elx === 'eggs'){ const n = Math.min(hardOn() ? 3 : 2, MAX_ENEMIES - alive().length); for(let k = 0; k < n; k++){ const g = makeEnemy(EGG_T, e.mult); g.summoner = e.id; addUnit(g, e); } await sleep(300); } break;
         case 'egg': { g_egg(e); if(e.passive.scarabEgg <= 0) await hatch(e); break; }
-        case 'cactuswarlord': if(it.elx === 'shed'){ e.passive.thorns = hardOn() ? 3 : 2; updateUnit(e); } break;
+        case 'cactuswarlord': if(it.elx === 'shed'){ tfSetTh(e, e.tfMat ? Math.min(tfTh(e), hardOn() ? 3 : 2) : (hardOn() ? 3 : 2)); updateUnit(e); } break;
         case 'miragedjinn': if(it.elx === 'shimmer' && !e.dead) await doShimmer(e); break;
       }
     } catch(x){ console.error('elites2 post', x); }

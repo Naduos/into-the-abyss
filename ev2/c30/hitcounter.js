@@ -18,7 +18,7 @@ const HC = {
     return {tot, n:wrap(tot, Y), max:Y, off:runes <= 0,
       tip:`Team hits this round: ${wrap(tot, Y)}/${Y}. Every hit by any hero counts (area and random hits too, Poison and Burn do not). Every ${Y} hits ground 1 Storm Rune (${runes} now). Resets each round.${runes <= 0 ? ' No Storm Runes to ground right now.' : ''}`}; }},
   cactuswarlord: {col:'#9adf5a', icon:() => 'el_bristling', get:e => {
-    const ev = EV(e), tot = ev.hc | 0, th = (e.passive && e.passive.thorns) | 0, cap = hardOn() ? 6 : 5;
+    const ev = EV(e), tot = ev.hc | 0, th = tfTh(e), cap = hardOn() ? 6 : 5;
     return {tot, n:wrap(tot, 3), max:3, off:th >= cap,
       tip:`Team hits this fight: ${wrap(tot, 3)}/3. Every hit by any hero counts (area and random hits too, Poison and Burn do not). Every 3rd hit grows his Thorns by 1 (max ${cap}, now ${th}). Whirling Scimitars reset the Thorns, not the count.${th >= cap ? ' Thorns are at the maximum.' : ''}`}; }}
 };
