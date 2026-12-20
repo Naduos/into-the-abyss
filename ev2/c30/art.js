@@ -255,6 +255,7 @@ STATUS.c3life.tip = (n, u) => { const p = c3LifeOf(u); return `Lifeline: linked 
 Object.assign(STATUS_LABEL, {c3chain:'Pain Chain', c3trapped:'Trapped', c3portal:'Unstable Portal', c3day:'Daydream', c3sanct:'Sanctified Shield', c3anchor:'Runic Anchor', c3paradox:'Paradox', c3sweet:'Sweet Dreams', c3summon:'Summoned', c3heat:'Overheat', c3tight:'Tighten the Chain', c3decoy:'Tripped', sgDT:'Double Time', sgViralOn:'Viral Hit', sgDuettOn:'Duett', sgRisingOn:'Rising Orchestra', sgRequiemOn:'Requiem', sgBlindOn:'Blinding Lights'});
 ['c3chain', 'c3trapped', 'c3portal'].forEach(k => DEBUFF_SET.add(k));
 const C3_DERIVED = ['c3chain', 'c3trapped', 'c3portal', 'c3day', 'c3sanct', 'c3anchor', 'c3paradox', 'c3sweet', 'c3summon', 'c3heat', 'c3tight', 'c3decoy', 'sgDT', 'sgViralOn', 'sgDuettOn', 'sgRisingOn', 'sgRequiemOn', 'sgBlindOn'];
+try { LOCKED_BUFFS.add('c3summon'); } catch(x){}   // 20.12. (Nutzer): 'Summoned by its master' ist eine feste Mechanik – nicht stehlbar, nicht entfernbar
 try { ['c3decoy'].forEach(k => DEBUFF_SET.add(k)); } catch(e){}
 function c3StatusSync(u){
   if(!u || !u.status) return;

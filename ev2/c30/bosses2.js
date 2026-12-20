@@ -119,10 +119,15 @@ function malCondemn(h){
     const e = !PREVIEW && h && h.hero ? malBoss() : null, c = e && h.hand ? h.hand[i] : null;
     if(!c) return _pc.apply(this, arguments);
     const viol = malViolates(h, c, target);
-    const r = await _pc.apply(this, arguments);
+    const pm = S._malAtk; S._malAtk = cardD(c).type === 'attack' ? h : null;   // 20.12.: Zufallstreffer auf einen Herald zaehlen auch (siehe dealDamage unten)
+    let r; try { r = await _pc.apply(this, arguments); } finally { S._malAtk = pm; }
     if(!h.hand.includes(c)){ e.malCnt = e.malCnt || {}; e.malCnt[h.id] = (e.malCnt[h.id] || 0) + 1; if(viol) malCondemn(h);
       try { if(!e.dead && (viol || (e.malCnt[h.id] === 3 && malActive(e).includes('haste')))) updateUnit(e); } catch(x){} }   // 20.12.: Execution-Plakette (Condemned +Haste) sofort nachziehen
     return r; }; }
+/* 20.12. (Nutzer): Decree of Fealty – auch Zufallstreffer (und jeder andere Treffer einer gespielten Attack) auf einen Herald machen den Helden Condemned */
+{ const _dd = dealDamage; dealDamage = function(t, amount){
+    try { const h = S._malAtk; if(!PREVIEW && h && !S.dotTick && t && !t.hero && !t.dead && t.herald && S.actor === h){ const e = malBoss(); if(e && malActive(e).includes('fealty') && !(e.malViol || {})[h.id]){ malCondemn(h); try { updateUnit(e); } catch(x){} } } } catch(x){}
+    return _dd.apply(this, arguments); }; }
 { const _et = enemyTurn; enemyTurn = async function(){                     // Decree of Haste: am Ende der Heldenrunde pruefen
     const e = !PREVIEW ? malBoss() : null;
     if(e && malActive(e).includes('haste')) for(const h of heroList()) if(!h.dead && ((e.malCnt || {})[h.id] || 0) < 3) malCondemn(h);
