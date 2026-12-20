@@ -1,6 +1,5 @@
 /* Drunk Kung Fu Master (Modell 17.12., Fassung v4): Dauer-Idle (nur Huellen), Tod a5drunk */
 .dk-sw,.dk-gA,.dk-body,.dk-legs,.dk-tor,.dk-headW,.dk-head,.dk-gW,.dk-tails,.dk-ribT,.dk-strand,.dk-cup,.dk-b0,.dk-b1,.dk-b2,.dk-armL,.dk-armR,.dk-rib{transform-box:view-box}
-.dk-sw,.dk-gA,.dk-body,.dk-legs,.dk-tor,.dk-headW,.dk-head,.dk-gW,.dk-tails,.dk-ribT,.dk-strand,.dk-cup,.dk-b0,.dk-b1,.dk-b2,.dk-armL,.dk-armR,.dk-rib,
 .dk-sw{transform-origin:62px 157px;animation:dkSw 4.8s ease-in-out infinite}
 .dk-headW{transform-origin:63px 58px;animation:dkHd 4.8s ease-in-out -.7s infinite}
 .dk-gW{transform-origin:104.4px 62.6px;animation:dkG 4.8s ease-in-out -1.3s infinite}
@@ -17,7 +16,7 @@
 @keyframes dkRb{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
 @keyframes dkStr{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
 @keyframes dkCup{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-.6px)}}
-@keyframes dkBub{0%{opacity:0;transform:translate(-6px,10px) scale(.4)}15%{opacity:.9}70%{opacity:.7}100%{opacity:0;transform:translate(2px,-8px) scale(1.1)}}
+@keyframes dkBub{0%{opacity:0;transform:translate(2px,8px) scale(.4)}15%{opacity:.9}70%{opacity:.7}100%{opacity:0;transform:translate(6px,-8px) scale(1.1)}}
 #playerSide .unit.player.dead[data-death="a5drunk"] :is(.dk-headW,.dk-gW,.dk-tails,.dk-ribT,.dk-strand,.dk-cup){animation:none}
 #playerSide .unit.player.dead[data-death="a5drunk"] .dk-bub{display:none}
 #playerSide .unit.player.dead[data-death="a5drunk"] .dk-sw{animation:dkDSw 1.5s ease-in-out forwards}
