@@ -182,6 +182,17 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 #muTree .mu-acc small{display:block;font:700 10px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b48ae0}
 #muTree .mu-acc span{display:block;font:700 11px Inter,sans-serif;color:#a898c0;margin-top:4px;white-space:nowrap}
 #muTree .mu-acc .mu-bar{--h:7px;margin-top:5px}
+/* Weltraum-Hintergrund der Baumflaeche (nur transform/opacity animiert) */
+#muTree .mu-space{position:absolute;left:288px;top:64px;width:930px;height:626px;border-radius:14px;overflow:hidden;pointer-events:none;border:2px solid #0a0614;box-shadow:0 0 0 1px #3a2a52,inset 0 0 40px rgba(2,2,10,.85),inset 0 0 120px rgba(4,2,16,.55);
+ background:radial-gradient(ellipse 46% 38% at 22% 30%,rgba(46,100,160,.26),transparent 70%),radial-gradient(ellipse 42% 34% at 80% 72%,rgba(130,40,125,.26),transparent 70%),radial-gradient(ellipse 36% 30% at 76% 22%,rgba(64,52,160,.22),transparent 70%),radial-gradient(ellipse 40% 30% at 26% 82%,rgba(30,90,110,.14),transparent 70%),linear-gradient(160deg,#0a0d24,#0d0a26 45%,#140a2a 75%,#0a0718)}
+#muTree .mu-space > svg{position:absolute;left:0;top:0}
+#muTree .mu-sp-drift{will-change:transform;animation:muDrift 140s ease-in-out infinite alternate}
+@keyframes muDrift{from{transform:translate3d(0,0,0)}to{transform:translate3d(-48px,-14px,0)}}
+#muTree .mu-sp-gal{will-change:transform;animation:muGalSpin 420s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes muGalSpin{to{transform:rotate(360deg)}}
+#muTree .mu-sp-tw{transform-box:fill-box;transform-origin:center;animation:muTwk 5s ease-in-out infinite}
+@keyframes muTwk{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:.85;transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){#muTree .mu-sp-drift,#muTree .mu-sp-gal,#muTree .mu-sp-tw{animation:none!important}}
 #muTree .mu-stage{position:absolute;left:286px;top:60px;width:940px;height:628px}
 #muTree .mu-stage > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
 #muTree .mu-hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:4px 14px;border-radius:10px;background:rgba(10,6,16,.75);border:1px solid #2e2440;font:600 12px Inter,sans-serif;color:#a898c0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,color .2s,border-color .2s}
@@ -399,6 +410,37 @@ const muHead = (sp, z) => { let svg = ''; try { svg = specSvg(sp.cls, sp.id, fal
 /* Knoten m haengt an id: ohne id ist m nicht mehr vom Start erreichbar */
 function muDepends(spec, id, m){ const rest = metaAlloc(spec).filter(x => x !== id), seen = new Set(['start']), q = ['start'];
   while(q.length){ const c = q.pop(); for(const a of META_TREE[c].adj) if(rest.includes(a) && !seen.has(a)){ seen.add(a); q.push(a); } } return !seen.has(m); }
+/* Weltraum-Hintergrund: 3 Sternenebenen (fern/mittel driftend/nah mit Funkeln), Nebel per CSS, dezente Spiralgalaxie hinter dem Startknoten */
+const MU_SP_W = 930, MU_SP_H = 626;
+function muSpace(){
+  let sd = 917; const R = () => { sd = (sd * 16807) % 2147483647; return (sd - 1) / 2147483646; };
+  const W = MU_SP_W, H = MU_SP_H, cols = ['#ffffff', '#cfe0ff', '#ffe8c8', '#d8c8ff'];
+  /* keine Sterne hinter den Bereichsnamen (Lesbarkeit), Driftebene mit Rand fuer die Bewegung */
+  let LB = []; try { const f = muMap(), q = id => f(META_TREE[id].x, META_TREE[id].y); LB = [[q('V1')[0], 18], [q('MK')[0], q('MK')[1] - 48], [q('SK')[0], q('SK')[1] - 48], [q('FK')[0] + 100, q('FK')[1]], [q('CK')[0] - 100, q('CK')[1]]].map(([x, y]) => [x - 2, y + 4]); } catch(e){}
+  const free = (x, y, m) => !LB.some(([a, b]) => Math.abs(x - a) < 100 + m && Math.abs(y - b) < 18);
+  const pt = (w, h, m) => { for(let k = 0; k < 20; k++){ const x = R() * w, y = R() * h; if(free(x - m, y, m)) return [x, y]; } return [-9, -9]; };
+  const dots = (n, w, h, r0, r1, a0, a1, m = 0) => { let o = ''; for(let i = 0; i < n; i++){ const [x, y] = pt(w, h, m); o += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(r0 + R() * (r1 - r0)).toFixed(2)}" fill="${cols[(R() * 4) | 0]}" opacity="${(a0 + R() * (a1 - a0)).toFixed(2)}"/>`; } return o; };
+  let s0 = 0; try { const [x, y] = muMap()(META_TREE.start.x, META_TREE.start.y); s0 = [x - 2, y + 4]; } catch(e){ s0 = [W / 2, H * .6]; }
+  const [gx, gy] = s0, arm = k => { let d = ''; for(let i = 0; i <= 36; i++){ const t = i / 36, a = k * Math.PI + t * 3.4, r = 14 + t * 190; d += (i ? 'L' : 'M') + (gx + Math.cos(a) * r).toFixed(1) + ' ' + (gy + Math.sin(a) * r).toFixed(1); } return d; };
+  let armStars = ''; for(let k = 0; k < 2; k++) for(let i = 0; i < 26; i++){ const t = .15 + R() * .85, a = k * Math.PI + t * 3.4 + (R() - .5) * .35, r = 14 + t * 190 + (R() - .5) * 18;
+    armStars += `<circle cx="${(gx + Math.cos(a) * r).toFixed(1)}" cy="${(gy + Math.sin(a) * r).toFixed(1)}" r="${(.6 + R() * .9).toFixed(2)}" fill="#e8e0ff" opacity="${(.25 + R() * .4).toFixed(2)}"/>`; }
+  const gal = `<g transform="translate(${gx} ${gy}) scale(1 .5) rotate(-18) translate(${-gx} ${-gy})"><g class="mu-sp-gal">
+    <circle cx="${gx}" cy="${gy}" r="230" fill="url(#muSpHalo)"/>
+    ${[0, 1].map(k => `<path d="${arm(k)}" fill="none" stroke="#7a6ad8" stroke-width="50" stroke-linecap="round" opacity=".15" filter="url(#muSpBl)"/><path d="${arm(k)}" fill="none" stroke="#c0b0ff" stroke-width="16" stroke-linecap="round" opacity=".15" filter="url(#muSpBl)"/>`).join('')}
+    ${armStars}<circle cx="${gx}" cy="${gy}" r="70" fill="url(#muSpCore)"/></g></g>`;
+  let tw = ''; for(let i = 0; i < 9; i++){ const [px, py] = pt(W, H, 0), x = px.toFixed(1), y = py.toFixed(1), r = 1.1 + R() * .6, c = cols[(R() * 4) | 0];
+    tw += `<g class="mu-sp-tw" style="animation-delay:${(-R() * 5).toFixed(2)}s;animation-duration:${(4 + R() * 3).toFixed(2)}s"><path d="M${x} ${(y - r * 3.2).toFixed(1)}L${(+x + r * .5).toFixed(1)} ${y}L${x} ${(+y + r * 3.2).toFixed(1)}L${(x - r * .5).toFixed(1)} ${y}ZM${(x - r * 3.2).toFixed(1)} ${y}L${x} ${(y - r * .5).toFixed(1)}L${(+x + r * 3.2).toFixed(1)} ${y}L${x} ${(+y + r * .5).toFixed(1)}Z" fill="${c}" opacity=".55"/><circle cx="${x}" cy="${y}" r="${r.toFixed(2)}" fill="#fff"/></g>`; }
+  return `<div class="mu-space">
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><defs>
+      <radialGradient id="muSpHalo"><stop offset="0" stop-color="#8a7ae0" stop-opacity=".22"/><stop offset=".45" stop-color="#5a4ab0" stop-opacity=".09"/><stop offset="1" stop-color="#2a2060" stop-opacity="0"/></radialGradient>
+      <radialGradient id="muSpCore"><stop offset="0" stop-color="#fff2dc" stop-opacity=".38"/><stop offset=".35" stop-color="#d8b8ff" stop-opacity=".16"/><stop offset="1" stop-color="#8a6ae0" stop-opacity="0"/></radialGradient>
+      <filter id="muSpBl" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="9"/></filter>
+      <radialGradient id="muSpBand"><stop offset="0" stop-color="#9a8ae0" stop-opacity=".09"/><stop offset=".6" stop-color="#6a7ad0" stop-opacity=".04"/><stop offset="1" stop-color="#6a7ad0" stop-opacity="0"/></radialGradient></defs>
+      <ellipse cx="${W * .5}" cy="${H * .45}" rx="${W * .72}" ry="${H * .2}" transform="rotate(33 ${W * .5} ${H * .45})" fill="url(#muSpBand)"/>
+      ${dots(230, W, H, .35, .8, .18, .5)}${gal}</svg>
+    <svg class="mu-sp-drift" width="${W + 60}" height="${H + 20}" viewBox="0 0 ${W + 60} ${H + 20}">${dots(80, W + 60, H + 20, .7, 1.25, .35, .75, 24)}</svg>
+    <svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${tw}</svg></div>`;
+}
 function muOpenTree(spec, back){
   const L = muSpecs(); MU.spec = L.find(s => s.id === spec) ? spec : (MU.spec && L.find(s => s.id === MU.spec) ? MU.spec : L[0].id); MU.back = back || null;
   muSnd('open'); muMarkSeen();
@@ -412,6 +454,7 @@ function muOpenTree(spec, back){
       <div class="mu-acc">${muBadge(lvl, 34)}<div><small>Player level</small><div class="mu-bar"><i style="--f:${pr.f}"></i></div><span>${muFmt(pr.cur)} / ${muFmt(pr.need)} XP</span></div></div>
       <div class="mu-ab"><h4>Active bonuses</h4><div class="mu-abl"></div></div>
     </div>
+    ${muSpace()}
     <div class="mu-stage"><svg viewBox="0 0 ${MU_ST_W} ${MU_ST_H}">${muSvgTree()}</svg><div class="mu-hint"></div></div>`);
   { const b = w.querySelector('#muBack'); if(b) b.onclick = () => back === 'lvl' ? muOpenLevel() : muClose(); }
   muPaint(w);
