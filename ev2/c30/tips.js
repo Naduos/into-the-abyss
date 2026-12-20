@@ -119,7 +119,7 @@ const CSS = `
 #tipLayer{position:absolute;inset:0;z-index:70;pointer-events:none;font-family:Inter,system-ui,sans-serif}
 #tipLayer .tipBub{position:absolute;box-sizing:border-box;background:#2a2350;color:#f4efff;border:3px solid #0d0a1c;border-radius:12px 5px 12px 5px;box-shadow:4px 4px 0 #0d0a1c;padding:24px 16px 14px;pointer-events:auto;font-size:15px;line-height:1.35;will-change:transform,opacity}
 #tipLayer .tipBub.in{animation:tipPop .18s ease-out}
-#tipLayer .tipBub.card.in{animation:tipSlide .22s ease-out}
+#tipLayer .tipBub.tcard.in{animation:tipSlide .22s ease-out}
 @keyframes tipPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 @keyframes tipSlide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
 #tipLayer .tipBub .tipPlate{position:absolute;left:-8px;top:-15px;transform:rotate(-3deg);display:flex;align-items:center;gap:6px;font:400 14px 'KLilita','Lilita One','Arial Black',sans-serif;letter-spacing:.3px;color:#fff3d8;background:repeating-linear-gradient(178deg,rgba(0,0,0,0) 0 5px,rgba(60,30,10,.18) 5px 6px),linear-gradient(180deg,#b07a42 0%,#8a5628 100%);border:2.5px solid #1c1008;border-radius:5px;padding:0 9px 1px;box-shadow:0 3px 0 #1c1008;text-shadow:-1px -1px 0 #1c1008,1px -1px 0 #1c1008,-1px 1px 0 #1c1008,1px 1px 0 #1c1008;white-space:nowrap}
@@ -162,7 +162,7 @@ const settle = (c, sp) => { const p = keep(c)[0];
   c.blk = 0; return sp; };
 /* Tippkarte: bevorzugt oben rechts unter der HUD, sonst naechste freie Stelle ohne harte Hindernisse (HP-Leisten, Absichten, Titel, Knoepfe) */
 function placeCard(c){
-  const el = c.el; el.classList.add('card'); el.style.width = '320px';
+  const el = c.el; el.classList.add('tcard'); el.style.width = '320px';   // 20.12.: nicht 'card' – sonst greifen die Spielkarten-Regeln (Hoehe) und das Fenster wird riesig
   const sp = settle(c, window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}, slots:keep(c)})); c.pos = {x:sp.x, y:sp.y, w:320, h:el.offsetHeight};
   el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, null);
 }
