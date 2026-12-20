@@ -2,13 +2,15 @@
    Soulforger (c3fix), Chainweaver (cwLines), Runebinder (rbLines) und Karten mit Schaden in ax ersetzen/umgehen die Standardzeilen von cardDesc.
    Folge: Lightning, Poison/Burn/Ice, Vampire, Knowledge, Energy, Protection, Radius, Thousand Cuts standen nicht im Text, obwohl stats() sie enthaelt.
    Zentral: nach allem anderen Text fehlt-eine-Gem-Zeile -> ergaenzen (Zahl gelb ueber gem_yellow). Zeilen stehen vor Bedingungs-/Vanish-Zeilen (Regel 6). */
-const GL_GEMLINE = /^(?:<span class="cnd[^"]*">)?(?:Finale|Opener|Second Wind|Stoneskin|Echo|Bulwark|Overture|Gamble):|^Gain <b class="up">\d+<\/b> Ward\.$/;
+const GL_GEMLINE = /^(?:<span class="cnd[^"]*">)?(?:Finale|Opener|Second Wind|Stoneskin|Echo|Bulwark|Overture|Gamble):|^(?:Gain|The hero gains|ALL heroes gain) <b class="up">\d+<\/b> Ward\.$/;
 { const _dp = krDescPost; krDescPost = function(c, s, d, L){
     const pre = L.filter(l => typeof l === 'string' && GL_GEMLINE.test(l));
     const r = _dp.apply(this, arguments);
     try {
       /* c3fix (Soulforger/Chainweaver/Runebinder) leert L: Zeilen der Deck-/Zug-Gems (m2DescPost-Huellen) wiederherstellen */
       if(pre.length){ const miss = pre.filter(l => !L.includes(l)); if(miss.length){ const i = L.findIndex(l => /vanishkw/.test(l)); L.splice(i < 0 ? L.length : i, 0, ...miss); } }
+      /* 20.12.: Karten mit Heldenziel (Any hero): der Block geht an den Zielhelden, nicht an den Spieler -> "The hero gains X Block." */
+      { const BL = /^Gain (<b[^>]*>\d+<\/b> Block\.)$/; if(!GM_PROT_BUSY && L.some(l => typeof l === 'string' && BL.test(l)) && typeof gaMode === 'function' && gaMode(c) === 'ally') for(let i = 0; i < L.length; i++) if(typeof L[i] === 'string' && BL.test(L[i])) L[i] = L[i].replace(BL, 'The hero gains $1'); }
       const gs = (c && c.gems || []).filter(g => g && !g.rune); if(!gs.length || !s) return r;
       let b0 = null; try { b0 = stats({...c, gems:[]}); } catch(e){} b0 = b0 || {};
       const has = t => gs.some(g => g.type === t), txt = () => L.filter(l => !/^<span class="c(3)?nd/.test(l)).join(' ').replace(/<[^>]+>/g, ' ');
@@ -17,8 +19,8 @@ const GL_GEMLINE = /^(?:<span class="cnd[^"]*">)?(?:Finale|Opener|Second Wind|St
       for(const [t, nm] of [['poison', 'Poison'], ['burn', 'Burn'], ['ice', 'Ice']])
         if(has(t) && s[t] > 0 && !new RegExp('\\b' + s[t] + '\\b[^.]*' + nm + '|' + nm + '[^.]*\\b' + s[t] + '\\b').test(txt())) add.push(`Apply <b class="up">${s[t]}</b> ${nm}${ph}.`);
       if(has('vampire') && s.leech > 0 && !/Heal[^.]*\bHP\b[^.]*max/.test(txt())) add.push(`Heal <b class="up">${s.leech}</b> HP${ph} (max <b>${s.leechCap}</b>).`);
-      if(has('protection') && s.block > 0 && !(b0.block > 0) && !new RegExp('\\b' + s.block + '\\b[^.]*Block|Block[^.]*\\b' + s.block + '\\b').test(txt()) ) add.push(`Gain <b class="up">${s.block}</b> Block.`);
-      if(has('protection') && s.blockAll > 0 && !(b0.blockAll > 0) && !new RegExp('(?:ALL heroes|Grant|Every hero)[^.]*\\b' + s.blockAll + '\\b[^.]*Block').test(txt())) add.push(`ALL heroes gain <b class="up">${s.blockAll}</b> Block.`);   /* 20.12.: Karten mit blockAll (Runebinder/Chainweaver) */
+      if((has('protection') || has('wardinggem')) && s.block > 0 && !(b0.block > 0) && !new RegExp('\\b' + s.block + '\\b[^.]*Block|Block[^.]*\\b' + s.block + '\\b').test(txt()) ) add.push(typeof gaMode === 'function' && gaMode(c) === 'ally' ? `The hero gains <b class="up">${s.block}</b> Block.` : `Gain <b class="up">${s.block}</b> Block.`);   /* 20.12.: Heldenziel: Block geht an den Zielhelden */
+      if((has('protection') || has('wardinggem')) && s.blockAll > 0 && !(b0.blockAll > 0) && !new RegExp('(?:ALL heroes|Grant|Every hero)[^.]*\\b' + s.blockAll + '\\b[^.]*Block').test(txt())) add.push(`ALL heroes gain <b class="up">${s.blockAll}</b> Block.`);   /* 20.12.: Karten mit blockAll (Runebinder/Chainweaver) */
       if(has('knowledge') && s.draw > 0 && (!b0.draw ? !L.some(l => new RegExp('^Draw\\s*<b[^>]*>' + s.draw + '</b>\\s*cards?\\.?$').test(l)) : !new RegExp('Draw\\s+' + s.draw + '\\b').test(txt()))){
         const j = L.findIndex(l => /Draw\s*<b[^>]*>\d+<\/b>\s*cards?/.test(l));
         if(j >= 0 && b0.draw) L[j] = L[j].replace(/(Draw\s*)<b[^>]*>\d+<\/b>(\s*card)s?/, `$1<b class="up">${s.draw}</b>$2${s.draw > 1 ? 's' : ''}`);

@@ -131,10 +131,13 @@ const gmProtAll = c => { if(GM_PROT_BUSY) return false; GM_PROT_BUSY = true;
     const e = document.createElement('div'); e.innerHTML = cardDesc({...c, gems:[]}); return /\bALL (heroes|allies)\b/.test(e.textContent); } catch(x){ return false; } finally { GM_PROT_BUSY = false; } };
 { const _st = stats; stats = function(c){
     const s = _st.apply(this, arguments);
-    try { if(!GM_PROT_BUSY && c && s && (c.gems || []).some(g => g && !g.rune && g.type === 'protection') && gmProtAll(c)){
-      GM_PROT_BUSY = true; let s0; try { s0 = _st.call(this, {...c, gems:c.gems.filter(g => !g || g.rune || g.type !== 'protection')}); } finally { GM_PROT_BUSY = false; }
+    try { if(!GM_PROT_BUSY && c && s && (c.gems || []).some(g => g && !g.rune && (g.type === 'protection' || g.type === 'wardinggem')) && gmProtAll(c)){
+      GM_PROT_BUSY = true; let s0; try { s0 = _st.call(this, {...c, gems:c.gems.filter(g => !g || g.rune || (g.type !== 'protection' && g.type !== 'wardinggem'))}); } finally { GM_PROT_BUSY = false; }
       const add = (s.block || 0) - (s0.block || 0); if(add > 0){ s.block = s0.block || 0; s.blockAll = (s.blockAll || 0) + add; } } } catch(e){}
     return s; }; }
+/* 20.12.: Protection-/Warding-Gem auf Karten mit Heldenziel: Block/Ward gehen an den Zielhelden ('ally'), auf ALL-heroes-Karten an alle ('all'), sonst an den Spieler (null) */
+const gaMode = c => { try { if(!c) return null; if(gmProtAll(c)) return 'all'; const d = cardD(c); if(!d || d.type === 'attack' || d.dmg || d.selfOnly) return null; return heroTargetable(d, c) ? 'ally' : null; } catch(e){ return null; } };
+const gaRecipients = (h, c, target) => { const md = gaMode(c); if(md === 'all') return living(); if(md === 'ally' && target && target.hero && !target.dead && heroTargetable(cardD(c), c)) return [target]; return [h]; };
 /* 18.12.: Echo-Kopie kostet immer weniger als das Original – auch bei Karten, deren Kosten eine spaetere Huelle neu berechnet (Knockout, Tabellenkarten) */
 { const _st = stats; stats = function(c){
     const s = _st.apply(this, arguments);

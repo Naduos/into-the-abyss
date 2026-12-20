@@ -20,7 +20,7 @@ try { RADIUS_NO_BUFF.add('gmWard'); } catch(e){}
 /* Ausspielen: Ward gewinnen (nie in der Vorschau, dort aendert sich keine Zahl) */
 { const _pc = playCardInner; playCardInner = async function(h, i, target){
     const c = h && h.hand ? h.hand[i] : null, wg = c ? gm3Gems(c, 'wardinggem') : [];
-    if(wg.length && !PREVIEW && !h.dead){ const n = wg.reduce((t, g) => t + gmWardV(g.tier).ward, 0); h.status.gmWard = (h.status.gmWard || 0) + n; updateUnit(h); try { AX.flash(h, '#8fd0ff', {b:1.2}); } catch(e){} }
+    if(wg.length && !PREVIEW && !h.dead){ const n = wg.reduce((t, g) => t + gmWardV(g.tier).ward, 0); for(const u of gaRecipients(h, c, target)){ if(u.dead) continue; u.status.gmWard = (u.status.gmWard || 0) + n; updateUnit(u); try { AX.flash(u, '#8fd0ff', {b:1.2}); } catch(e){} } }
     return _pc.apply(this, arguments); }; }
 { const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
     try { if(c && s && !c.rune && c.gems && c.gems.length){ const b = gm3Gems(c, 'wardinggem').reduce((t, g) => t + gmWardV(g.tier).blk, 0); if(b) s.block = (s.block || 0) + b; } } catch(e){ console.error(e); }
@@ -48,7 +48,7 @@ const gmIsDebuff = k => { try {
     _dp.apply(this, arguments);
     const wg = gm3Gems(c, 'wardinggem'); if(!wg.length) return;
     const n = wg.reduce((t, g) => t + gmWardV(g.tier).ward, 0);
-    L.push(`Gain <b class="up">${n}</b> Ward.`);   // der Block steht schon im Kartenwert
+    const md = gaMode(c); L.push(md === 'all' ? `ALL heroes gain <b class="up">${n}</b> Ward.` : md === 'ally' ? `The hero gains <b class="up">${n}</b> Ward.` : `Gain <b class="up">${n}</b> Ward.`);   // der Block steht schon im Kartenwert
   }; }
 GLOSS_STATUS.push(['wardIcon', 'Ward', 'Prevents the next debuff that would hit the hero. Each debuff uses up 1 Ward. Stacks. Fixed boss mechanics are not affected.']);
 try { KW_SCAN = null; } catch(e){}
