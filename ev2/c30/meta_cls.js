@@ -117,6 +117,17 @@ function mcPoisonTick(t, v){ try { if(t && t.hero && v > 0 && mfxOn() && mcAnyCl
 /* Druid VC: Spirit wechseln gibt 2 Block */
 { const _ss = m2SetSpirit; m2SetSpirit = function(h, k){ const was = h && h.m2 ? h.m2.spirit : null, r = _ss.apply(this, arguments);
   try { if(!PREVIEW && h && h.spec === 'druid' && h.m2 && was && h.m2.spirit !== was && inCombat() && mcHas(h, 'VC')) gainBlock(h, 2); } catch(e){} return r; }; }
+/* Celestial SCR im Wrath: der Heilbonus wird zu Schaden (Regel 10a), Bedingung am Gegner: unter 50 % HP +1, unter 25 % +2 (Stufen, nicht addiert) */
+const mcCelBon = (h, t) => { try { if(h && h.spec === 'celestial' && t && !t.hero && mfxOn() && mcAnyCls() && mcHas(h, 'SCR')){ const p = t.hp / t.maxHp; return p < 0.25 ? 2 : p < 0.5 ? 1 : 0; } } catch(e){} return 0; };
+{ const _p = m2Pre; m2Pre = function(h, c, s, d, target, recipient){
+    const MX = _p.apply(this, arguments);
+    try { if(d.cel && s.wrathConv && s.dmg > 0){ const b = mcCelBon(h, target); if(b){ s.dmg += b; CEL_BON = (CEL_BON || 0) + b; } } } catch(e){}
+    return MX; }; }
+{ const _pp = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
+    const tg = target && !target.hero ? target : null, n0 = tg ? (tg.m2dot || []).length : 0, b = s && s.wrathConv ? mcCelBon(h, tg) : 0;
+    const r = await _pp.apply(this, arguments);
+    try { if(b && tg) { for(const q of (tg.m2dot || []).slice(n0)) if(q.by === h.id) q.n += b; m2DotStatus(tg); } } catch(e){}
+    return r; }; }
 /* Celestial MCR: Wrath +60 % statt +50 % */
 { const _w = celWrathMul; celWrathMul = function(h, v){ const r = _w.apply(this, arguments);
   try { if(h && h.hero && h.spec === 'celestial' && v > 0 && mcHas(h, 'MCR') && r !== v){ const M = 1.6, bon = typeof CEL_BON !== 'undefined' ? CEL_BON : 0;

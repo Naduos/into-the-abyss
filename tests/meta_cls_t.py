@@ -68,6 +68,14 @@ T['celestial'] = """
  const wr = () => { h.m2.wrath = 1; const v = celWrathMul(h, 10); h.m2.wrath = 0; return v; }; m0(); const w0 = wr(); m1(); const w1 = wr(); R.push(['MCR Wrath +60 statt +50', [w0, w1], [15, 16]]);
  const sh = hpf => { o.hp = Math.floor(o.maxHp * hpf); const hp = o.hp; m2Heal(h, o, 3); return o.hp - hp; };
  m0(); const s0 = [sh(.9), sh(.4), sh(.2)]; m1(); const s1 = [sh(.9), sh(.4), sh(.2)]; R.push(['SCR Heilung +0/+1/+2', s1.map((x, i) => x - s0[i]), [0, 1, 2]]);
+ const wrk = k => Object.keys(CARDS).find(q => CARDS[q].char === 'mage' && CARDS[q].cel && k(stats({id:1, key:q, gems:[]})));
+ const kd = wrk(x => x.heal > 0 && !x.healAll && !(x.ax && x.ax.hot)), kh = wrk(x => x.ax && x.ax.hot > 0 && x.ax.hotT > 0);
+ const en = (f) => { const e = E(); e.hp = Math.floor(e.maxHp * f); return e; };
+ const dmgOf = (key, f, wr) => { h.m2.wrath = wr ? 1 : 0; const c = C(key), e = en(f), st = stats(c), d = CARDS[key]; const MX = m2Pre(h, c, st, d, e, h); h.m2.wrath = 0; return [st.dmg || 0, st.wrathConv ? 1 : 0, st.heal || 0]; };
+ if(kd){ m0(); const a = [.6, .4, .2].map(f => dmgOf(kd, f, 1)); m1(); const b = [.6, .4, .2].map(f => dmgOf(kd, f, 1)); R.push(['SCR Wrath Schaden: Gegner 60/40/20 % -> +0/+1/+2 (' + kd + ')', b.map((x, i) => x[0] - a[i][0]), [0, 1, 2]]); R.push(['Wrath konvertiert', a[0][1], 1]);
+   m1(); const off = [.6, .4, .2].map(f => dmgOf(kd, f, 0)); m0(); const off0 = [.6, .4, .2].map(f => dmgOf(kd, f, 0)); R.push(['ohne Wrath kein Schadensbonus, Heilung unveraendert', off.map((x, i) => [x[0] - off0[i][0], x[2] - off0[i][2]]), [[0, 0], [0, 0], [0, 0]]]); }
+ if(kh){ const hotDots = async (f) => { h.m2.wrath = 1; const c = C(kh), e = en(f); e.m2dot = []; const st = stats(c), d = CARDS[kh], MX = m2Pre(h, c, st, d, e, h); await m2Post(h, c, st, d, MX, e, h); h.m2.wrath = 0; return (e.m2dot || []).reduce((a, q) => a + q.n, 0); };
+   m0(); const a = []; for(const f of [.6, .4, .2]) a.push(await hotDots(f)); m1(); const b = []; for(const f of [.6, .4, .2]) b.push(await hotDots(f)); R.push(['SCR Wrath HoT->Radiant Burn +0/+1/+2 (' + kh + ') abs ' + JSON.stringify([a, b]), b.map((x, i) => x - a[i]), [0, 1, 2]]); }
 """
 T['thief'] = """
  const h = H(), e = E();
