@@ -19,7 +19,7 @@ Stand 20.12., erarbeitet im Fork-Chat mit dem Nutzer. Weiterplanung im Hauptchat
 - **Später, gemerkt:** Kosmetik als Belohnung bei bestimmten Leveln (Kartenrücken, Avatar-Rahmen).
 
 ## 2. Designregeln des Baums (vom Nutzer festgelegt)
-- **Fünf Bereiche:** Vitality (oben, geteilt in Leben links und Block rechts, je ein Keystone), Might, Fortune, Craft, Support. Der Name für Craft ist noch offen.
+- **Fünf Bereiche:** Vitality (oben, geteilt in Leben links und Block rechts, je ein Keystone), Might, Fortune, Craft, Support. Der Bereich „Craft“ heißt im Spiel **Artifice** (Nutzer 20.12.); intern bleiben die Knoten-IDs (C…).
 - **Knotenarten:** klein = 1 Punkt, Notable/Klasse/Junction = 2, Keystone = 3.
 - **Kleine Knoten geben minimale Boni** (z. B. +1 max HP) und führen zu den größeren hin.
 - **Zwischen zwei mittleren oder großen Knoten liegt immer ein kleiner.**
@@ -220,6 +220,5 @@ Verbindungen stehen in `treedata.json` (`edges`). Startknoten ist `start`.
 6. Sim-Balance, dann XP-Kurve festlegen.
 
 ## 8. Offene Fragen an den Nutzer
-- Name für den Bereich „Craft“.
 - XP-Teiler und Level-Kurve, Grundmenge für Achievement-XP.
 - (geklärt 20.12.: kein Retire-Knopf, Kurve ok mit Hard/Achievements eingerechnet, rückwirkende XP ja, Rangliste unverändert)
