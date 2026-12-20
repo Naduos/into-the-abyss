@@ -166,6 +166,34 @@ const daLast = new WeakMap(), daSndT = {};
     return r; }; }
 }
 
+/* 20.12. (Nutzer): Wut-Ader DAUERHAFT ueber jedem Gegner, solange er Taunted ist – egal aus welcher Quelle (Taunt eines Helden,
+   You Wanna Fight?, Fume Lure, Beef, Drunken Lure, Come at me …). Verallgemeinert die bestehende Dauer-Anzeige syncRage
+   (bisher nur bei tauntHero()). Optik wie DBF_FX.taunted (dunkle Kontur), ruhiges CSS-Pulsieren, sanftes Ausblenden. Nur Optik. */
+{ const RG_ARC = 'M-3 -10 Q-3 -3 -10 -3 M3 -10 Q3 -3 10 -3 M-3 10 Q-3 3 -10 3 M3 10 Q3 3 10 3';
+  const RG_SVG = `<svg width="34" height="34" viewBox="-15 -15 30 30"><path d="${RG_ARC}" stroke="#2a0606" stroke-width="7" fill="none" stroke-linecap="round"/>`
+    + `<path d="${RG_ARC}" stroke="#ff4a3a" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M-4.5 -9 Q-4.5 -5 -8 -4.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".45"/></svg>`;
+  const st = document.createElement('style');
+  st.textContent = '.ragefx.loop.rg2{left:64%;top:12px;z-index:8;animation:rg2Pop .5s cubic-bezier(.3,1.6,.5,1) both,rg2Pulse 1.6s ease-in-out .5s infinite}'
+    + '.ragefx.rg2>svg{display:block}'
+    + '@keyframes rg2Pop{0%{transform:translate(-30%,6px) scale(.2) rotate(-20deg);opacity:0}100%{transform:translate(-30%,-6px) scale(1) rotate(0);opacity:1}}'
+    + '@keyframes rg2Pulse{0%,100%{transform:translate(-30%,-6px) scale(1) rotate(0);opacity:1}45%{transform:translate(-30%,-8px) scale(1.12) rotate(4deg);opacity:.85}}';
+  document.head.appendChild(st);
+  const rgOn = u => { if(u.dead || !inCombat()) return false;
+    if(u.hero){ const A = alive(); return !!(A[0] && A[0].status.etaunt && !A[0].status.intangible); }
+    return (u.status && u.status.taunted > 0) || (!!tauntHero() && !c3DuelTaunter(u)); };
+  syncRage = function(u){ if(PREVIEW || !u || !u.el) return;
+    try { const sp = u.el.querySelector('.sprite') || u.el;
+      sp.querySelectorAll('.ragefx.loop:not(.rg2)').forEach(e => e.remove());              // alte Dauer-Ader (ohne Kontur) ersetzen
+      const r = sp.querySelector('.ragefx.rg2:not(.out)'), on = rgOn(u);
+      if(on && !r){ const e = document.createElement('div'); e.className = 'ragefx loop rg2'; e.innerHTML = RG_SVG; sp.appendChild(e); }
+      else if(!on && r){ r.classList.add('out'); const a = r.animate([{opacity:getComputedStyle(r).opacity}, {opacity:0}], {duration:320, easing:'ease-in', fill:'forwards'});
+        a.onfinish = () => r.remove(); setTimeout(() => r.remove(), 600); } } catch(e){} };
+  /* Einmal-Animation: bei Gegnern uebernimmt das Aufspringen der Dauer-Ader (kein doppeltes Symbol), roter Blitz bleibt */
+  const _tfx = DBF_FX.taunted; DBF_FX.taunted = function(u, c, d){
+    if(u && !u.hero && u.el){ try { AX.flash(u, c, {delay:(d || 0) + 120, b:1.2}); syncRage(u); } catch(e){} return; }
+    return _tfx.apply(this, arguments); }; }
+
+
 /* 20.12. (Nutzer): Taunted-Animation IMMER, wenn ein Gegner den Debuff neu bekommt – auch wenn Karten ihn direkt setzen
    (Fume Lure, You Wanna Fight?, Beef …, ohne applyStatus). Waechter in updateUnit: Uebergang 0 -> >0, keine Doppel-Animation (600 ms). Nur Optik. */
 { const tSeen = new WeakMap(), tFx = new WeakMap();
