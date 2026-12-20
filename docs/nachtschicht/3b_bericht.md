@@ -17,3 +17,22 @@ Commit 4daa8bf (dev, gepusht). Regressionstest: GAME=kopie.html python3 tests/in
 - Intent-Platte von Royal Execution zeigt weiter nur vorhandene Condemned-Stapel (ohne anstehende Haste-Verurteilung) - Anzeige, nicht geaendert.
 - Thorns-Kill mitten im Mehrfachtreffer (allgemein) nicht in der Vorschau; nur theoretisch, nicht beobachtet.
 - Kein Screenshot (nur Zahlen der Vorschau geaendert, keine neue Grafik).
+
+## 20.12. – Restpunkte Schadensvorschau (Audit 3c)
+Werkzeug erweitert (tests/incaudit): drv.py `--hex 1` (2 Hex je Held, Zugende vor dem Gegnerzug), `--nm AFFIX|rot` (Nightmare, Affix erzwungen), `--bidx/--diff/--room` (spaete Biome, Hard),
+Kinds `event` (17 Event-Kaempfe: Hunt x4, Poacher, Smash, Demon, Attic, Haunt, Tram, Bell, Wait, Linger, Smith, Hired Blades, Escort), `--cards 1 --specs` (Kartenvorschau
+simulatePlay vs echtes playCard, Varianten Gegner-Vulnerable/-Block, Held-Strength, Edelstein, niedrige HP/knapp ueber HP-Lock; Auswertung an_cards.py), Konsolenfehler mit Stack.
+Umfang: Hex ~2000 Held-Runden, Events ~770, Nightmare (19 Affixe rotiert) ~3900, Biom-Stufe 3/Raum 30/Hard ~2000, Karten ~2400 Ausspielungen (6 Partys, 21 Subklassen).
+
+Behoben:
+- Hex + Guard: Hex trifft am Zugende vor dem Gegnerzug und verbraucht je Treffer 1 Guard; Vorschau rechnete Hex ohne Guard und Gegnertreffer mit vollem Guard (32 statt 38). incfix19.js.
+- Sleepless Bell: Toll nimmt allen Helden vor jedem Treffer den Block; Vorschau zaehlte den Block (5 statt 13 auf HP). Anzeige jetzt ohne Block + Tooltip-Zeile. incfix19.js.
+- Nightmare Thorned schlug auch auf Thorns-Rueckschlag der Helden zurueck (+2 je Treffer, Text sagt "When hit by an attack"); jetzt nur Angriffe (nightmare.js). Spielregel-Aenderung, klein.
+- Gearheart: Kartenvorschau liess Arme/Kern beim toedlichen Treffer auf Archimedes stehen (echt fallen sie mit). citadel_boss.js.
+- Malgrath: Execution-Plakette zeigt anstehende Haste-Verurteilung als "+N" (kursiv) mit Tooltip-Zeile und zieht beim 3. Kartenspiel/Verstoss sofort nach (intentplate.js, bosses2.js).
+Geprueft ohne Befund: HP-Lock (Malgrath/Khepri-Kette: Vorschau nicht toedlich, echt Lock), Nightmare Undying, Lich King, Restless Dead, Hex ohne Guard, alle Events ausser Bell,
+spaete Biome/Hard, Nightmare ausser Thorned. Shattering: Tooltip nennt Schaden ohne zerstoerten Block (gewollt). Gamble-Gem: Vorschau zeigt den Mittelwert (gewollt, gamRoll).
+Offen: (1) Sacred Flame (Celestial) mit Gladiator/Deathbringer/Rift-Party gelegentlich +-1 gegenueber Vorschau, im Einzeltest 2x nicht reproduziert (Timing im Harness?).
+(2) Drunk Master + Mirage Djinn (Hired Blades): einmal Vorschau "Djinn tot", echt Treffer auf Attrappe; nicht nachgestellt. (3) Gearheart-Phasenwechsel (checkBossPhase laeuft in der
+Vorschau nie) kann Arme mitreissen - Vorschau zeigt das nicht. (4) Tram-Event startet im Harness nicht (nomap).
+Regressionstest: GAME=kopie.html python3 tests/incaudit/reg_3c.py (Plakette, Hex+Guard, HP-Lock, Undying, Bell). Bilder: /tmp/prev3/*_vorher.png / *_nachher.png.

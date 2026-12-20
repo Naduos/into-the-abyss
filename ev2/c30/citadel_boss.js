@@ -210,7 +210,9 @@ let DYING = false;
 { const _ke = killEnemy;
   killEnemy = function(e){
     const was = e && e.dead, r = _ke.apply(this, arguments);
-    try { if(PREVIEW || !e || was) return r;
+    try { if(PREVIEW && e && !was && e.dead && e.elk === 'gearheart'){                 // 20.12.: Kartenvorschau: faellt Archimedes, fallen Arme/Kern mit (wie unten, nur Zustand)
+        for(const o of S.enemies || []) if(o !== e && !o.dead && (/^arm/.test(o.elk || '') || o.elk === 'gearcore')){ o.dead = true; o.hp = 0; } }
+      if(PREVIEW || !e || was) return r;
       const b = body();
       if(/^arm/.test(e.elk || '') && b && !b.dead){ if(b.phase === 1){ const k = e.elk.slice(3); EV(b).rb[k] = 3; b.status['rebuild' + k] = 3; EV(e).rbd = 1; e.regrowIn = 0;
           if(e.el){ e.el.classList.add('cit-rebuild'); } updateUnit(b); }
