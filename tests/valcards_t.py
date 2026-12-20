@@ -37,9 +37,13 @@ async def head_test(p):
     for k in keys:
         r = await pg.evaluate("""([k]) => { const h = S.heroes.singer, o = {}; const t = c => cardDesc(c).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ');
           const c0 = T.put('singer', k), c1 = T.put('singer', k, {gems:[{type:'damage', tier:2, id:9}]}); delete sgRun(h).head;
-          o.h0 = t(c0); o.h1 = t(c1); sgRun(h).head = true; o.a0 = t(c0); o.a1 = t(c1); o.up = (cardDesc(c1).match(/class="(?:gmy|up)"/g) || []).length; delete sgRun(h).head; return o; }""", [k])
+          o.h0 = t(c0); o.h1 = t(c1); sgRun(h).head = true; o.a0 = t(c0); o.a1 = t(c1); o.up = (cardDesc(c1).match(/class="(?:gmy|up)"/g) || []).length;
+          const el = makeCard(c1); document.body.appendChild(el); o.col = [...el.querySelectorAll('.cdesc b.up, .cdesc b.gmy')].map(x => getComputedStyle(x).color); o.tgt = [...el.querySelectorAll('.tgt')].map(x => x.textContent); el.remove(); delete sgRun(h).head; return o; }""", [k])
         ok = not re.search(r'\bheal', r['a0'], re.I) or 'Deal' in r['a0']
         ok1 = (re.search(r'\b(Deal|Hit)\b', r['a1']) and not re.search(r'(^| )Heal [\d ]*HP|heal \d', r['a1'])) and r['a0'] != r['a1'] and r['h0'] != r['h1']
+        aoe = 'ALL enemies' in r['a1']
+        rec(f'{k}: Zielzeile passt (AoE = All enemies, nie Single enemy)', ('Single enemy' not in r['tgt']) and (not aoe or any(t.lower() == 'all enemies' for t in r['tgt'])), r['tgt'])
+        rec(f'{k}: Gem-Bonus im Angriffsmodus farbig (nicht weiss)', r['col'] and all(c in ('rgb(255, 224, 138)', 'rgb(125, 255, 138)') for c in r['col']), r['col'])
         rec(f'{k}: Angriffsmodus-Text mit Gem (Deal/Hit, kein Heiltext, Wert hoeher)', ok1, r)
 
 async def main():

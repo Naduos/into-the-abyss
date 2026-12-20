@@ -140,6 +140,9 @@ sgBothCard = function(h, d){ return !!(d && d.choose); };
 { const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
     try { const s = stats(c); if(s.ax && s.ax.sgHeadAtk){ const x = s.ax, h = heroOfCard(c), hp = (h && sgRun(h).headPct) || 50, m = v => Math.round(v * (1 + hp / 100)), B = (v, v0) => `<b${v0 != null && v > m(v0) ? ' class="gmy"' : ''}>${v}</b>`, x0 = (c.gems && c.gems.length ? stats({...c, gems:[]}).ax : x) || x;
       out = out.replace(/<span class="tgt sgtgt">[^<]*<\/span>/, '').replace(/<span class="tgt">Any hero<\/span>/, '');
+      { const aoe = !!(x.sgHealAll || x.sgReverb), lab = aoe ? '<span class="tgt">All enemies</span>' : '';   // Zielzeile passend zur Wirkung (Area: All enemies; Sonata/Einzel: keine "Single enemy")
+        out = out.replace(/<span class="tgt">Single enemy<\/span>/, '');
+        if(lab) out = /^<span class="tinydesc">/.test(out) ? out.replace(/<\/span>$/, lab + '</span>') : out + lab; }
       out = out.replace(/Heal ALL heroes (?:<b[^>]*>)*\d+(?:<\/b>)* HP\./, `Deal ${B(m(x.sgHealAll || 0), x0.sgHealAll || 0)} damage to ALL enemies.`);
       out = out.replace(/Heal (?:<b[^>]*>)*\d+(?:<\/b>)* HP\./, `Deal ${B(m(x.sgHeal || 0), x0.sgHeal || 0)} damage.`);
       out = out.replace(/ALL heroes heal [^.]*max HP\./, `Deal ${B(m(Math.round((h ? h.maxHp : 60) * (x.sgReverb || 0) / 100)), Math.round((h ? h.maxHp : 60) * (x0.sgReverb || 0) / 100))} damage to ALL enemies.`);
