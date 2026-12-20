@@ -246,7 +246,8 @@ function khGain(e, n){ if(!(n > 0)) return; e.status.sunRad = Math.min(6, (e.sta
   try { if(!gxOff()) AX.flash(e, '#ffd24a', {b:1.4, dur:420}); } catch(x){} }
 
 const KH_STAGE = ['dawn', 'zenith', 'dusk', 'night', 'eclipse'];
-function khBg(e){ try { if(e && e.intent && e.intent.st != null) e.sunStage = KH_STAGE[e.intent.st]; if(typeof KHEPRI_BG !== 'undefined' && KHEPRI_BG && KHEPRI_BG.sync) KHEPRI_BG.sync(); } catch(x){} }   // Hintergrund der Grafiker (liest e.sunStage / status.eclipse), Logik haengt nicht davon ab
+const khDark = e => !!(e && e.status && e.status.sunless) || (S.enemies || []).some(x => !x.dead && x.roller && x.status && x.status.sunless);   // Sunless-Fenster: die Sonne bleibt optisch unten, bis die Dawn-Aktion sie wirklich aufgehen laesst
+function khBg(e){ try { if(e && e.intent && e.intent.st != null) e.sunStage = KH_STAGE[e.intent.st] === 'dawn' && khDark(e) ? 'night' : KH_STAGE[e.intent.st]; if(typeof KHEPRI_BG !== 'undefined' && KHEPRI_BG && KHEPRI_BG.sync) KHEPRI_BG.sync(); } catch(x){} }   // Hintergrund der Grafiker (liest e.sunStage / status.eclipse), Logik haengt nicht davon ab
 
 /* ---------- Bosse ersetzen (ai + Phasen) ---------- */
 const malAI = e => hardBossIt(e, malAI0(e)), vaAI = e => hardBossIt(e, vaAI0(e)), khAI = e => hardBossIt(e, khAI0(e));   // Hard: Zusaetze je Phase (c30/hardmode.js)
@@ -265,7 +266,7 @@ try { SHIFTER_BOSS.desc = BIOME_BOSSES.morrgan.desc = SHIFTER_BOSS.desc.replace(
       for(const x of S.enemies) if(/scarab$/.test(x.key) && x.summoner === e.id && !x.roller){ x.roller = true; x.name = 'Sun-Roller';
         try { const nm = x.el && x.el.querySelector('.uname'); if(nm) nm.childNodes.forEach(c => { if(c.nodeType === 3) c.textContent = x.name; }); } catch(er){} } } };
   P[3].name = 'Eclipse'; P[3].desc = 'The sun goes dark. Khepri devours everything.';
-  P[3].enter = async e => { const r = e.status.sunRad || 0; delete e.status.sunRad; delete e.status.sunless; applyStatus(e, 'eclipse', Math.max(2, r)); e.passive.lifesteal = 1; updateUnit(e); e.sunStage = 'eclipse'; khBg(e); }; }
+  P[3].enter = async e => { const r = e.status.sunRad || 0; delete e.status.sunRad; delete e.status.sunless; for(const x of S.enemies || []) if(x.roller && x.status){ delete x.status.sunless; if(!x.dead) updateUnit(x); } applyStatus(e, 'eclipse', Math.max(2, r)); e.passive.lifesteal = 1; updateUnit(e); e.sunStage = 'eclipse'; khBg(e); }; }
 
 /* ---------- Absicht rollen: Zustand setzen ---------- */
 { const _ri = rollIntent; rollIntent = function(e){
@@ -301,7 +302,7 @@ try { SHIFTER_BOSS.desc = BIOME_BOSSES.morrgan.desc = SHIFTER_BOSS.desc.replace(
       return r;
     }
     if(e.key === 'b_khepri'){
-      if(it.dawn){ delete e.status.sunless; for(const x of S.enemies) if(x.roller) delete x.status.sunless; }
+      if(it.dawn){ delete e.status.sunless; for(const x of S.enemies) if(x.roller && x.status.sunless){ delete x.status.sunless; if(!x.dead) updateUnit(x); } khBg(e); updateUnit(e); }
       const sun = it.sun && it.burn, hp0 = sun ? new Map(heroList().map(h => [h, h.hp])) : null;
       if(sun) e.intent = {...it, burn:0};                                 // Shade: Burn nur, wo der Treffer HP-Schaden macht
       let r; try { r = await _ea.apply(this, arguments); } finally { if(sun) e.intent = it; }
@@ -348,7 +349,7 @@ Object.assign(STATUS, {
   sundial:{icon:'sundial0', iconFor:u => 'sundial' + (u.intent && u.intent.st != null ? u.intent.st : 0), flag:true,
     tip:(n, u) => { const s = u && u.intent && u.intent.st != null ? u.intent.st : 0; return s === 4 ? 'Sun Dial: Eclipse. The dial has stopped, the sun is black.' : `Sun Dial: ${KH_ST[s]} (Dawn, Zenith, Dusk, Night). Khepri moves one step every turn. At Night the sun sets and Khepri is Sunless.`; }},
   sunRad:{icon:'sunRadIcon', tip:n => `Radiance ${n}: Khepri's attacks deal +${n} damage. Her sun attacks inflict Burn, but only on heroes who lose HP.`},
-  sunless:{icon:'sunlessIcon', flag:true, tip:() => 'Sunless: takes 30% more damage until the sun rises again.'},
+  sunless:{icon:'sunlessIcon', flag:true, tip:() => 'Sunless: takes 30% more damage until the sun rises again at Dawn.'},
   corona:{icon:'coronaIcon', tip:n => `Corona ${n}: Devour the Sun in ${n} turn${n === 1 ? '' : 's'}.`},
 });
 Object.assign(STATUS_LABEL, {shifting:'Shifting', decree:'Royal Decree', decree2:'Royal Decree', condemned:'Condemned', charging:'Charging', sundial:'Sun Dial', sunless:'Sunless', corona:'Corona', sunRad:'Radiance'});
@@ -358,7 +359,7 @@ GLOSS_STATUS.push(
   ['condemnedIcon', 'Condemned', 'Defied the Hollow King. His Royal Execution strikes the hero once per stack. Stacks stay until the Execution and cannot be removed.'],
   ['decree_silence', 'Royal Decree', 'A rule Malgrath issues every turn. Heroes who break it become Condemned (once per turn).'],
   ['sunRadIcon', "Khepri's Radiance", "Khepri's attacks deal +1 damage per stack. Her sun attacks inflict Burn only on heroes who lose HP. Drops to 0 at Night."],
-  ['sunlessIcon', 'Sunless', 'Takes 30% more damage until the sun rises again.']);
+  ['sunlessIcon', 'Sunless', 'Takes 30% more damage until the sun rises again at Dawn.']);
 try { KW_SCAN = null; } catch(e){}
 /*BOSSES2-END*/
 /* Nutzer 05.12.: Heralds erscheinen direkt als Herald of the Crown (nicht erst als Imp) */
