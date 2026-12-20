@@ -56,7 +56,7 @@ const SFK = {
   sf_perfectbalance:{pk:x => [P('t', {gift:'both', giftVar:x.gv})]},
   sf_soulcontingency:{pk:x => [P('t', {gift:'def', giftVar:x.gv, tiers:[TIER('dmgPct<20', {gift:'off', giftVar:x.gv}, {top:1})]})]},
   sf_echoinganvil:{pk:x => [P('t', {gift:'def', giftVar:x.gv}, {rounds:[1]}), P('t', {gift:'off', giftVar:x.gv}, {rounds:[2]}), P('t', {gift:'def', giftVar:x.gv}, {rounds:[3]})]},
-  sf_soulaegis:{im:v => ({block:v[0]}), pk:x => [P('t', {block:x.v[1], tiers:[TIER('inDanger', {dr:x.v[2]}, {top:1})]})]},
+  sf_soulaegis:{im:v => ({block:v[0]}), pk:x => { const p = {block:x.v[1], tiers:[TIER('inDanger', {dr:x.v[2]}, {top:1})]}; return (x.s && x.s.extra > 0) ? [P('t', p), P('rad', p)] : [P('t', p)]; }},   // Radius: Nachbarn bekommen auch den vorbereiteten Block (sofortiger Block ueber radiusSpread)
   sf_spiteforged:{now:x => buffApply(x.h, 'sfSpite', x.v[0])},
   sf_quenchingblow:{im:v => ({dmg:v[0]}), now:x => { for(const m of (x.h.sfMadeR === S.round ? x.h.sfMade : [])){ const t = S.heroes[m.hid], e = t && (t.sfPrep || []).find(y => y.id === m.id); if(e) e.giftT = true; } }},
   sf_answeringsteel:{pk:x => [P('t', {tiers:[TIER('dmg<=9', {block:x.v[0]}), TIER('dmg>=10&&dmg<=19', {block:x.v[1], empower:x.v[2]}), TIER('dmg>=20&&dmg<=34', {empower:x.v[3]}), TIER('dmg>=35', {empower:x.v[4]}, {top:1})]})]},
@@ -81,6 +81,9 @@ function sfLines(key, vi, st){
     if(/^If /.test(t)) t = cnd(key === 'sf_shieldwalloath' && sfLive() && (() => { try { const m = sfThreat((CND_CTX.h || {}).id); return !!(m && m.inDanger); } catch(e){ return false; } })() || (key === 'sf_strikewhilehot' && sfLive() && (CND_CTX.h || {}).sfGiftRound === S.round), t);
     out.push(t);
   }
+  if(key === 'sf_soulaegis' && st && st.extra > 0){           // Radius: Nachbarn bekommen beide Bloecke
+    const n = st.extra, i = out.findIndex(l => /^<span class="cnd/.test(l));
+    out.splice(i < 0 ? out.length : i, 0, `<b class="up">Also grants both <span class="kwy">Block</span>s to ${n} more hero${n > 1 ? 'es' : ''}</b> (most threatened).`); }
   return out;
 }
 /* ---------- CARDS aufbauen ---------- */
@@ -117,7 +120,7 @@ C3H.sfp = {
     if(K.now) K.now(x);
     if(K.now && typeof sfGemNow === 'function') sfGemNow(x);        // Gilding auf Undying Forge (sforge_gems.js)
     if(K.pk) for(const op of (typeof sfGemOps === 'function' ? sfGemOps(K.pk(x), c, d) : K.pk(x))){
-      const L = op.to === 'all' ? living() : [op.to === 'self' ? h : t];
+      const L = op.to === 'all' ? living() : op.to === 'rad' ? radiusHeroes(t, (x.s && x.s.extra) || 0) : [op.to === 'self' ? h : t];
       for(const u of L) for(const rd of (op.rounds || [1])) sfPrepare(u.id, op.p, {by:h.id, due:(S.round || 0) + rd});
     }
     if(!PREVIEW) try { updateUnit(h); } catch(e){}
