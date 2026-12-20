@@ -30,7 +30,7 @@
   set('c3_dreamcatcher', {buff:{key:'c3dcatch', n:4}, buffText:'Whenever an enemy has a Nightmare, heal ALL heroes 4 HP.', upText:'6 HP'});
   set('dw2_rememberthis', {cost:2, upText:'Costs 1'});
   try { M2_BOND.deer.heal = 7; M2_BOND.raven.draw = 2; M2_BOND.spider.poison = 6; } catch(e){}   // Spirit Bond: Deer +2 Heal, Raven +1 Draw, Spider +4 Poison
-  set('spiritbond', {txt:(s, x) => [`Next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} (also in hand) get${x.bond > 1 ? '' : 's'}: Wolf +1 Weak and Vulnerable; Bear +8 Block; Deer +7 heal; Raven +2 draw; Spider +6 Poison.`]});
+  /* Spirit Bond-Text: ev2/c30/spiritbond_gem.js (liest die Bonus-Werte aus ax.bond*) */
   set('c3_grove', {cost:1});
   set('spiritconduit', {txt:(s, x) => [`The next ${x.conduit > 1 ? '<b class="up">2</b> times' : 'time'} you change your Spirit this fight, generate <b>3</b> Spirit Cards instead of 1.`]});
   ax('alphacall', {alphaDmg:15}); set('alphacall', {upText:'18 damage'});

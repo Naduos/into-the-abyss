@@ -4,6 +4,7 @@
    (Union der gezeichneten Formen gegen die Innenkante des Rahmens). Gilt nur in Status-Kacheln, Glossar/Tooltips bleiben unveraendert. */
 const ST_FIT = {
   stockgeniusIcon:[0.92, -1.0, -1.9],
+  spiritbondIcon:[1.25, -6.75, -6.75],
   pyramidIcon:[0.9, -0.27, -1.19],
   anvilIcon:[0.86, 0.98, -0.84],
   corruptIcon:[0.86, 0.98, -0.84],
