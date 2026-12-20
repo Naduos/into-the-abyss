@@ -118,10 +118,6 @@ const A = {
   sgsuperstar:`${SGHOLO}${bg('#ffe27a', .25)}${ST(27, 26, 20, H, '#7a4a8a')}<path d="M8 48 L16 38 M46 48 L38 38 M27 50 V44" stroke="#ffe27a" stroke-width="2.4" stroke-linecap="round"/>`,
   sgonemore:`${SGHOLO}${bg('#d4b8ff', .3)}<path d="M10 18 A16 16 0 1 1 10 36" stroke="${H}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M4 10 L14 12 L10 22Z" fill="#d4b8ff"/>${word(28, 32, '1+', '#fff', '#3a1a4a', 13, 0)}`,
   sglegends:`${SGHOLO}${bg('#ffe27a', .25)}<path d="M12 42 L16 16 L22 28 L27 8 L32 28 L38 16 L42 42Z" fill="#ffe27a" stroke="#7a5000" stroke-width="1.8" stroke-linejoin="round"/><path d="M27 26 v10 M22 31 h10" stroke="#ff4a8a" stroke-width="3"/><path d="M12 46 H42" stroke="${H}" stroke-width="3"/>`,
-  /* Geschenke */
-  giftsong:`<rect x="10" y="20" width="34" height="26" rx="3" fill="#9ae87a" stroke="#2a5a1a" stroke-width="1.8"/><rect x="8" y="14" width="38" height="8" rx="2" fill="#c8f5a8" stroke="#2a5a1a" stroke-width="1.6"/><path d="M27 14 V46" stroke="#ffe27a" stroke-width="4"/>${N1(18, 32, .6, '#ffe27a', '#6a4a00')}`,
-  gifthype:`<rect x="10" y="20" width="34" height="26" rx="3" fill="#ff7a3a" stroke="#5a1a08" stroke-width="1.8"/><rect x="8" y="14" width="38" height="8" rx="2" fill="#ffb070" stroke="#5a1a08" stroke-width="1.6"/><path d="M27 14 V46" stroke="#ffd24a" stroke-width="4"/>${M(18, 30, .45, -20)}`,
-  giftfame:`${SGHOLO}<rect x="10" y="20" width="34" height="26" rx="3" fill="${H}" stroke="#6a5a90" stroke-width="1.8"/><rect x="8" y="14" width="38" height="8" rx="2" fill="#ffc4ec" stroke="#6a5a90" stroke-width="1.6"/><path d="M27 14 V46" stroke="#fff" stroke-width="4"/>${ST(18, 34, 5, '#ffe27a', '#8a5a10')}`,
 };
 for(const k in A){ CARD_ART[k] = A[k]; SVG['card_' + k] = `<svg width="54" height="54" viewBox="0 0 54 54">${A[k]}</svg>`; if(CARDS[k]) CARDS[k].art = () => SVG['card_' + k]; }
 }

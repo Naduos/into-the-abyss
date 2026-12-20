@@ -1,6 +1,6 @@
 # Archer-Umbau (03.12.): alle alten Archer-Karten (Deadeye, Stormweaver, Rift, allgemein, Basics) aus dem Quelltext entfernen.
 # Laeuft als Teil von archer.py ganz am Ende des Builds (auch die spaeter eingefuegten Kunst-Tabellen sind dann erfasst).
-# Bleibt bewusst: sparkarrow (Token), Soulforger-Gifts (gifthunt, giftgale, giftrift).
+# Bleibt bewusst: sparkarrow (Token). Die alten giftXY-Karten entfielen am 20.12. (gift_del.py).
 import re as _re
 _OLD = '''adrenaline aimedshot analyze arrowhail barrage breach camouflage cascade cataclysm chainreaction evasiveroll execshot finale flare focus headshot judgmentarrow killzone markshot masterplan overclock perfectseq pinpoint reposition ricochet riftbolt runeforge scout smokearrow snipe stormarrows tactical tempo thunderquiver tripleshot zenith shot sidestep
 assassinarrow bullseye calmbreath deadlyprec deathvolley doubletap eagleeye explodetip ghillie hawkeye hunterblind killorder longshot oneshot painttarget piercingshot shrapnel snipernest spotter killshot

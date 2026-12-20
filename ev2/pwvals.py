@@ -100,7 +100,6 @@ R("if(s.anchorWill && !h.dead){ h.vigorAnchor = true;", "if(s.anchorWill && !h.d
 R("h.vigorAnchor ? Math.max(0, 5 - Math.floor((h.corruption || 0) / 20))", "h.vigorAnchor ? Math.max(0, (h.vigorAnchor === true ? 5 : h.vigorAnchor) - Math.floor((h.corruption || 0) / 20))")
 R("L.push('Permanently: Eldritch Vigor becomes <b>+5</b> damage per hit, <b>−1</b> per 20 Corruption.');", "L.push(`Permanently: Eldritch Vigor becomes ${nb((s.ax && s.ax.anchorV) || 5, 5, '+')} damage per hit, −1 per 20 Corruption.`);")
 R("m2HealCount(h, x.giftHalo ? 2 : 1)", "m2HealCount(h, x.giftHalo ? (x.giftN || 2) : 1)")
-R("txt:() => ['Counts as <b>2</b> healing effects for Wrath.']}", "txt:(s, x) => [`Counts as ${nb((x && x.giftN) || 2, 2)} healing effects for Wrath.`]}")
 R("c3txt:() => ['Next Counter Punch repeats <b>1</b> more time at original damage, <b>2</b> if it already repeats.']}", "c3txt:() => ['Next Counter Punch repeats 1 more time at original damage, 2 if it already repeats.']}")   # Wiederholungsanzahl: fest und weiss (Nutzerentscheid)
 R("CARDS.sgheadphones.txt = () => ['Your Melodies are gone for the run. Your heal cards become Attacks dealing their healing <b>+50%</b> as damage. Next campfire: upgrade 1 more card.'];", "CARDS.sgheadphones.txt = (s, x) => [`Your Melodies are gone for the run. Your heal cards become Attacks dealing their healing ${nb((x && x.headPct) || 50, 50, '+', '%')} as damage. Next campfire: upgrade 1 more card.`];")
 # 12.12. (Stage Presence u.a.): Stufen-Buffs lesen den Gem-Wert aller Kopien (lvSum, c30/power_vals.js)

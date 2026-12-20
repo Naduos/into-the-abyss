@@ -31,7 +31,6 @@ try { for(const k of Object.keys(IMPRINTS)) delete IMPRINTS[k]; } catch(e){}
 addImprint = function(){}; imprintOk = () => false; teamImprints = () => 0; resolveImprintType = t => t;
 for(const k of ['etchecho', 'giftetch', 'etchedge', 'etchward', 'etchmend', 'etchhaste']) { try { delete CARDS[k]; } catch(e){} }
 try { for(const k of ['wardgem', 'permgem']){ delete GEM_TYPES[k]; for(const sp in SPEC_GEMS) SPEC_GEMS[sp] = SPEC_GEMS[sp].filter(x => x !== k); } } catch(e){}
-try { delete GIFT_BY_SPEC.runebinder; } catch(e){}
 
 /* ---------- Eignung ---------- */
 function rbSlotOf(t){ return RBI[t].slot; }

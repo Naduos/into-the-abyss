@@ -193,7 +193,7 @@ pwDefSummon('summonsleeper', {atk:['dmg', 10, 13]});
   const setAx = (k, o) => { if(CARDS[k]) CARDS[k].ax = {...(CARDS[k].ax || {}), ...o}; };
   const cdv = (k, f) => { const c = CARDS[k] && CARDS[k].cond; return c && c[f]; };
   setAx('de_deadlyprec', {cd_crit_draw:cdv('de_deadlyprec', 'draw') || 2}); setAx('de_lockon', {cd_momentum_energy:cdv('de_lockon', 'energy') || 2});
-  setAx('anchorwill', {anchorV:5}); setAx('giftradiance', {giftN:2}); setAx('sgrefrain', {refPct:50}); setAx('sgheadphones', {headPct:50});
+  setAx('anchorwill', {anchorV:5}); setAx('sgrefrain', {refPct:50}); setAx('sgheadphones', {headPct:50});
   try { FOIL_FIELDS.ax.push('cd_crit_draw', 'cd_momentum_energy', 'anchorV', 'refPct', 'headPct'); FOIL_PCT.add('refPct'); FOIL_PCT.add('headPct'); } catch(e){}
   GMV_C = null; try { gmvShareGm4(GM4_B, GM4_D); } catch(e){ console.error(e); } }
 

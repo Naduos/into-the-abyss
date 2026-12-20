@@ -154,14 +154,6 @@ sgAdd({
   sgonemore:    {name:'One More Time', rarity:'legendary', cost:2, type:'skill', exhaust:true, ax:{sgOMT:1}, up:{cost:-1}, upText:'Costs 1', txt:() => ['Play every card you played this turn again for free. All targets are random.']},
   sglegends:    {name:'Legends Never Die', rarity:'legendary', cost:3, type:'buff', buff:{key:'sgLegends', n:1}, buffText:'Once per fight: instead of dying, survive with 1 HP, fill your Cheer to max and take the Spotlight.', buffTextUp:'Once per fight: instead of dying, survive with 1 HP, fill your Cheer to max, take the Spotlight <b class="up">and gain 15 Block</b>.', up:{buffN:1}, upText:'Also 15 Block'},
 }, 'popidol');
-/* Soulforger: Tailored Gifts */
-Object.assign(SOUL_CARDS, {
-  giftsong:  {name:'Gift of Song',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', allyTarget:true, ax:{sgHeal:5, sgCheerAny:2}, txt:(s, x, b) => [`Heal ${SGV(x.sgHeal, b('sgHeal'))} HP.`, `A Singer on your team gains ${SGV(x.sgCheerAny, b('sgCheerAny'))} Cheer.`]},
-  gifthype:  {name:'Gift of Hype',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'skill', ax:{sgGiftHype:1}, txt:() => ['Gain 1 Cheer and 1 Boo.'], draw:1},
-  giftfame:  {name:'Gift of Fame',  rarity:'uncommon', custom:true, crafted:true, cost:0, type:'attack', dmg:6, ax:{sgCheer:3}, txt:(s, x) => [`Gain ${x.sgCheer} Cheer.`]},
-});
-for(const k of ['giftsong', 'gifthype', 'giftfame']){ CARDS[k] = SOUL_CARDS[k]; CARDS[k].art = () => SVG['card_' + k] || SVG.soulgift; }
-Object.assign(GIFT_BY_SPEC, {melody:'giftsong', dissrapper:'gifthype', popidol:'giftfame'});
 /* Build your Buddy */
 Object.assign(BUDDY_CLASS, {
   melody:    [{add:{heal:4}, label:'Soothing Voice: heal 4'}, {add:{blockAll:3}, label:'Harmony: ALL heroes gain 3 Block'}],

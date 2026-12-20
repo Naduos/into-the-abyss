@@ -16,7 +16,6 @@ function madeCards(c, s){
     for(let i = t.indexOf(n); i >= 0; i = t.indexOf(n, i + 1)){                     // jedes Vorkommen (der Name kann vorher schon als Bedingung stehen)
       const sent = t.slice(Math.max(t.lastIndexOf('. ', i), 0), i), fu = /follow up/i.test(sent);
       if(fu || MADE_VERBS.test(sent)){ add(k, fu ? 'follow' : 'create'); break; } } }
-  if(/Tailored Gift/.test(t) && MADE_VERBS.test(t)){ try { const hh = heroOfCard(c) || viewHero(), tg = hh && (/ally/i.test(t) ? (heroList().find(u => u !== hh) || hh) : hh); const gk = tg && giftFor(tg); add(gk, 'gift', {who:tg}); } catch(e){} }
   return out;
 }
 { const _hk = hideKeywords; hideKeywords = function(){ _hk.apply(this, arguments); if(PREVIEW) return; document.querySelectorAll('.kwPrevX').forEach(e => e.remove()); }; }

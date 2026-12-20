@@ -6,7 +6,7 @@
    Cleanse: gleiche Entfernung bei weiteren Helden; hat die Karte Heilung/Block, gelten dieselben Ziele wie dort (wenigste HP bzw. am meisten bedroht), sonst Helden mit den meisten Debuffs zuerst, dann radiusHeroes (meiste eingehende Treffer, dann wenigste HP).
    Heal over Time: dieselben m2hot/m2later-Eintraege (Staerke, Dauer, Zusatz) auf weitere Helden mit den wenigsten HP. Harvest: weitere Helden mit Heal over Time. Infusion: weitere Helden mit den wenigsten HP.
    Celestial im Wrath (Regel 10a): Cleanse = Buffs entfernen, HoT = Radiant Burn, Harvest = Radiant Burn sofort; Radius wirkt auf die Nachbar-Gegner des Ziels (wie bei Angriffen). */
-const RAD_ALLY_HEAL = new Set(['sghum', 'sggracenote', 'sgsmallnote', 'giftsong']);
+const RAD_ALLY_HEAL = new Set(['sghum', 'sggracenote', 'sgsmallnote']);
 const RAD_ALLY_DR = new Set(['vowprotect', 'pdivineshield']);
 const RAD_ALLY_BUFF = new Set(['sgshoutout', 'de_overwatch', 'de_guardian', 'sfg_hired', 'c3_overflow']);
 const RAD_CLEAN = new Set(['mysticprot', 'cleansespores', 'purifyroots', 'bloomrenew', 'astralremedy', 'cleansingray', 'dawnembrace', 'astralpurif', 'lightabsol', 'holyrecovery', 'sgcleansing', 'sglullaby']);

@@ -232,8 +232,6 @@ function rfRuneChoice(h, opts, title, done){
   const L = ['ar_loosearrow', 'ra_riftshot', 'ra_riftshot', 'ra_shardvolley', 'ra_shardfall', 'ar_crouch', 'ra_crystalward', 'ra_waystone', 'ra_measure', 'ra_runeforge'], miss = L.filter(k => !CARDS[k]);
   if(miss.length) console.warn('rift: Startdeck', miss.join(',')); else sp.starter = L; }
 BUDDY_CLASS.rift = [{add:{blockAll:3}, label:'Crystal Lattice: ALL heroes gain 3 Block'}, {add:{allyDraw:1, block:3}, label:'Riftwalk: an ally draws 1, +3 Block'}];
-Object.assign(CARDS.giftrift, {dmg:5, momentum:1, ...RF({rfFewest:1}), c3txt:T, c3kw:[kwP, kwM]}); delete CARDS.giftrift.runeScale;
-CARDS.giftrift.c3 = true; CARDS.giftrift.char = 'ranger';
 { const _cd = cardDesc; cardDesc = function(c){ const o = _cd.apply(this, arguments); try { if(c && c.key === 'ra_wormhole') return o.replace('>Any hero<', '>Other hero<'); } catch(e){} return o; }; }   // Wormhole gibt nur an andere Helden
 Object.assign(globalThis, {rfMakesBase, rfMakes, rfCanGive, rfChalkEl, rfChalkOpts, rfHealU});
 }

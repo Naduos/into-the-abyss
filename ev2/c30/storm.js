@@ -100,7 +100,6 @@ function swSpendMom(h, n){ const m = (h.status.momentum || 0) - n; if(m > 0) h.s
 Object.assign(CARDS.sparkarrow, {dmg:3, random:true, token:true, exhaust:true, c3kw:['Fading'], art:() => SVG.card_sparkarrow,
   c3txt:(s, x, b, c) => { const h = swLive(), a = h ? swSparkBonus(h, null) : 0; return [`Gain 1 Thundercloud. Fading.${a > 0 ? ` <b class="up">Now: +${a} damage</b>` : ''}`]; }});
 delete CARDS.sparkarrow.mark;
-if(CARDS.giftgale) delete CARDS.giftgale.mark;                           // Spark Arrow setzt keine Mark mehr: das Gift der Stormweaver-Gabe auch nicht
 function swSparkBonus(h, t){
   let a = (h.status.swIon || 0) + (h.status.swSuper || 0) + (h.swAF || 0);
   if(h.status.swEndless && c3fx(h, 'swEndless')) a += 1;

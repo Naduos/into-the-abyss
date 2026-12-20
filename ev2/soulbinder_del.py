@@ -1,6 +1,6 @@
 # Soulbinder-Karten entfernt (07.12., Soulforger-Rework Teil 1): alle allgemeinen Soulbinder-Karten sowie alle Karten von Chainweaver, Runebinder und Soulforger.
 # Laeuft in post29.py direkt nach druid_del.py auf s. Die c3_-Karten (c30/cards.js, c30/art.js) und ART_V2 (artv2/soulbinder.js) sind direkt in den Quellen entfernt.
-# Bleiben: Tailored Gifts (giftsteel, giftvenom ... giftsoul), soulspark (Gift of Souls erzeugt es), Mechanik-Code (Links, Imprints ...), Spec-Daten.
+# Bleiben: soulspark (Token), Mechanik-Code (Links, Imprints ...), Spec-Daten. Die alten Tailored Gifts (giftsteel ... giftsoul) entfernt gift_del.py (20.12.).
 # Alte Spielstaende: c30/save.js (C3_DROPPED).
 import re as _re
 _SBK = ('soullash spiritveil soulbindc etchedge etchward kindredgift etchmend etchhaste soulsiphon sharedsoul spiritbulwark '

@@ -52,6 +52,7 @@ exec(open('/home/claude/ev2/art4.py').read())     # Neue Avatare (02.12.): Gladi
 exec(open('/home/claude/ev2/archer.py').read())      # Archer-Umbau (03.12.): alte Archer-Karten raus, neue Module (c30/archer*.js)
 exec(open('/home/claude/ev2/druid_del.py').read())       # Druid-Karten entfernt (06.12.): Antler Charge, Predatory Vines, Thorn Armor, Ravenous Roots, Feral Ascension, Living Sanctuary
 exec(open('/home/claude/ev2/soulbinder_del.py').read())      # Soulbinder-Karten entfernt (07.12.): allgemeine + Chainweaver + Runebinder + Soulforger
+exec(open('/home/claude/ev2/gift_del.py').read())      # Alte Tailored-Gift-Karten entfernt (20.12.): giftsteel ... giftfame
 exec(open('/home/claude/ev2/druidstart.py').read())     # Druid: 2 Start-Spirits (07.12.)
 exec(open('/home/claude/ev2/rift.py').read())      # Rift Architect Runen 2.0 + Portale (03.12.): alte Runen raus, c30/rift*.js, runes2.js
 exec(open('/home/claude/ev2/powerblock.py').read())      # Power-Karten mit Block (09.12.): Block-/Value-Gems erhoehen den wiederkehrenden Block (c30/powerblock.js)

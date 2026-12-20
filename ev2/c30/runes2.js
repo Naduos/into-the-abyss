@@ -397,7 +397,7 @@ const rfPlusTip = (c, lines) => { const T = RUNE_TYPES[c.rune.type] || {}, txt =
 { const st = document.createElement('style'); st.textContent = '.card .rfplus{position:absolute;left:6px;bottom:5px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#4a2a82,#1a0f33);border:1.5px solid #b47cff;color:#d6b8ff;font:900 14px/13px Inter,sans-serif;text-align:center;box-shadow:0 0 5px #8a4ae0aa,inset 0 0 3px #000;z-index:5;cursor:help;pointer-events:auto}#tip .kwy{color:#ffe08a;font-weight:700}.card .rfplus:hover{background:radial-gradient(circle at 35% 30%,#6a3ab2,#2a1650);color:#fff}'; document.head.appendChild(st); }
 { const _mc = makeCard; makeCard = function(c){
     const el = _mc.apply(this, arguments);
-    try { if(!PREVIEW && c && c.key && (c.rune || c.key.startsWith('ra_') || c.key === 'giftrift')){
+    try { if(!PREVIEW && c && c.key && (c.rune || c.key.startsWith('ra_'))){
       const d0 = el.querySelector('.cdesc'), in0 = d0 && (d0.querySelector('.tinydesc') || d0), st0 = in0 ? in0.getAttribute('style') : null;
       const fit = n => { try {
         const d = el.querySelector('.cdesc'); if(!d) return;

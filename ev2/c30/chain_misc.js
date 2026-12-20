@@ -74,7 +74,6 @@ window.cwApplySpec = function(){
   delete sp.locked; Object.assign(sp, CW_SPEC, {starter:CW_SPEC.starter.slice()});
   SPEC_ROLES.chainweaver = ['heal', 'support']; };
 SPEC_PASSIVE_ICON.chainweaver = 'cwPassiveIcon';
-delete GIFT_BY_SPEC.chainweaver;                                   // altes Soulforger-Gift 'giftthread' (Chainweaver-Fassung) entfaellt, neue Gifts ueber SF_GIFTS
 BUDDY_CLASS.chainweaver = [
   {add:{sbPluckRandom:1}, label:'Kindred Thread: a random Soulbound card in your team\'s hands starts Resonating'},
   {add:{blockAll:4}, label:'Woven Ward: ALL heroes gain 4 Block'}];
