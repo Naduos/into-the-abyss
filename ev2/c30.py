@@ -36,6 +36,8 @@ _files += ['biomefade.js']   # 07.12.: Biom-Intro deckt sofort (kein Aufblitzen 
 _files += [f for f in ['citadel_evart.js', 'citadel_fortune_art.js', 'citadel_events.js', 'citadel_conductor.js'] if _os.path.exists(_D + f)]   # 06.12.: Citadel Phase 4 (Events, Conductor)
 _files += ['mapthemes.js']   # 06.12.: Wegwahl im Biom-Thema fuer Wald/Nacht/Berge/Wueste (Hintergrund, Deko, Stempel, Tuer-Rahmen, Raum-Plaketten)
 _files += ['drunken.js']   # 06.12.: Drunk Master – 14 DoT-Utility-Karten (Dodge, temporaere max HP, Sage's Fumes), Startdeck, Poison-/Burn-Gem-Gewicht; Quelle tools/drunken_wip/
+_files += ['lowhp.js']   # 20.12.: Zielmodus 'Lowest HP' (ax.lowHp): Bottle Smash trifft immer den Gegner mit den wenigsten HP, auch gegen das Drunk-Master-Passiv
+_files += ['spiritbond.js']   # 20.12.: Status Spirit Bond (Druid) in der Buff-Leiste + Fix: verstaerkte erzeugte Karten werden markiert
 _files += ['sf_gold_art.js', 'sf_gold.js']   # 07.12.: Street Fighter at Night, Gold-Spielweise (14 Karten, Protection Money, Bribed)
 _files += ['noscroll.js']   # 06.12.: keine Scrollbalken, kein horizontales Scrollen
 _files += ['aimfx.js']   # 06.12.: Ziel-Hervorhebung beim Zielen (alle Gegner/Helden, lokal); Grimhorn-Sonderlogik ersetzt
@@ -1134,6 +1136,7 @@ R("""a += Math.min(x.goldMax || 99, Math.floor(g / x.goldPer));""", """a += Math
 R("""    if(h.spec === 'stormweaver' && h.turnPlays % 3 === 0) addTempCard(h, 'sparkarrow', 1);   // Chain Lightning""", """    if(h.spec === 'stormweaver') swAfterPlay(h, c, s, d);   // Chain Lightning, Zaehler""")
 R("""? Array.from({length:hits}, () => pick(alive())) : null;   // Ziele vorher würfeln""", """? Array.from({length:hits}, () => swPick(c, alive())) : null;   // Ziele vorher würfeln""")
 R("""      if(u.spec === 'stormweaver'){ const n = (u.turnPlays || 0) % 3; html += `<div class="rh-spark" data-tip="Chain Lightning: ${n}/3 cards this turn – every 3rd card adds a Spark Arrow.">${SVG.spark.replace(/width="58" height="52"/, 'width="16" height="14"')}<b>${n}/3</b></div>`; }""", """      if(u.spec === 'stormweaver'){ html += swChainHud(u); }""")
+R("""const pre = (s.random || h.spec === 'drunkmaster') && !s.aoe ?""", """const pre = (s.random || h.spec === 'drunkmaster' || (s.ax && s.ax.lowHp)) && !s.aoe ?""")   # 20.12.: Lowest-HP-Karten loesen ihr Ziel immer vorab auf (auch ohne Passiv)
 # 04.12.: Momentum-Symbol (Ranger): Farbe wie der Kartentyp (Attack rot, Skill lila, Block blau, Power gelb), Rune-Typwechsel kommt ueber cardD
 R("""const lt = u.lastType, kind = lt === 'attack' ? 'atk' : lt === 'block' ? 'blk' : lt ? 'skl' : 'none';""", """const lt = u.lastType, kind = lt === 'attack' ? 'atk' : lt === 'block' ? 'blk' : lt === 'buff' ? 'pwr' : lt ? 'skl' : 'none';""")
 R("""const icon = {atk:SVG.sword(.3), blk:SVG.shield(.3), skl:RHUD_MAGIC, none:''}[kind];""", """const icon = {atk:SVG.sword(.3), blk:SVG.shield(.3), skl:RHUD_MAGIC, pwr:RHUD_POWER, none:''}[kind];""")

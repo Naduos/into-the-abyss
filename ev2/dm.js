@@ -24,7 +24,7 @@ const DM_CARDS = {
   // Uncommon
   swig:         {name:'Swig',                rarity:'uncommon',  cost:0, type:'skill',  heal:5, draw:1, selfOnly:true, exhaust:true, up:{exhaust:false}, upText:'no longer Vanishes'},
   firebreath:   {name:'Liquor Breath',       rarity:'uncommon',  cost:2, type:'attack', dmg:1, hits:3, burn:1, random:true, style:'off', up:{hits:1}, upText:'4 hits'},
-  bottlesmash:  {name:'Bottle Smash',        rarity:'uncommon',  cost:3, type:'attack', dmg:8, random:true, style:'off', kx:{dmKillGem:1}, up:{dmg:3}, upText:'11 damage'},
+  bottlesmash:  {name:'Bottle Smash',        rarity:'uncommon',  cost:3, type:'attack', dmg:8, ax:{lowHp:1}, style:'off', kx:{dmKillGem:1}, up:{dmg:3}, upText:'11 damage'},
   dmtouched:    {name:'Ehh, He Touched Me',  rarity:'uncommon',  cost:4, type:'buff',   buff:{key:'dmtouched', n:1}, buffText:'Whenever an enemy hit removes Block from you: apply 1 Poison to a random enemy per Block removed.', up:{cost:-1}, upText:'−1 cost'},
   dmtoxic:      {name:'Toxic Drink',         rarity:'uncommon',  cost:4, type:'skill',  ax:{needT:1}, kx:{dmHealPois:1}, up:{cost:-2}, upText:'−2 cost'},   // gezielt trotz Zufalls-Passiv
   dmwannafight: {name:'You Wanna Fight?',    rarity:'uncommon',  cost:2, type:'attack', dmg:2, hits:2, random:true, style:'def', kx:{dmTauntHit:1}, up:{kx:{dmSoloE:1}}, upText:'+1 Energy if only 1 enemy is hit'},
