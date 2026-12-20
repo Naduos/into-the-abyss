@@ -318,6 +318,11 @@ const challengeTarget = e => { const ev = EV(e), by = ev.dmgBy || {}; let best =
       if((typeof c3DuelTaunter === 'function' && c3DuelTaunter(e)) || dmTauntedBy(e) || (L[0] && L[0].status.taunt)) return r;
       const h = challengeTarget(e); if(!h) return r;
       const nm = typeof heroLabel === 'function' ? heroLabel(h.id) : h.name, txt = `Challenge: strikes <b>${nm}</b>, the hero who dealt him the most damage this round`;
+      /* 20.12.: Wenn die Challenge das Ziel bestimmt, zeigt die Absicht ein normales Angriffssymbol statt Back Attack (sonst denkt man, er trifft den hinteren Helden) */
+      if(type === 'back'){ const B = ATK_TYPES.back, N = ATK_TYPES.normal;
+        r.html = r.html.replace('at-back', 'at-normal').replace(ATK_SVG.back(.95), ATK_SVG.normal(.95));
+        r.tipHtml = r.tipHtml.replace(ATK_SVG.back(.5), ATK_SVG.normal(.5)).replace(`<b>${B.name}</b> – ${B.desc}`, `<b>${N.name}</b> – hits the challenged hero`);
+        r.tip = r.tip.replace(`${B.name} – ${B.desc}`, `${N.name} – hits the challenged hero`); }
       r.tip += (r.tip.endsWith(': ') ? '' : ', ') + txt.replace(/<[^>]+>/g, '');
       r.tipHtml += `<div class="tl"><span class="ti">${SVG.el_challenged || ''}</span><span>${txt}</span></div>`;
     } catch(x){}
