@@ -1,4 +1,4 @@
-/* ==== Into the Abyss: Bildschirm-Uebergaenge (Entwurf 3: kaum merklich, nicht eingebaut) ====
+/* ==== Into the Abyss: Bildschirm-Uebergaenge (Version 3: kaum merklich, eingebaut 20.12.) ====
  API (unveraendert zu Entwurf 2)
    scrTrans(kind, fn, opt)  Abblenden -> fn() -> warten bis neuer Bildschirm steht -> Aufblenden. Promise.
        kind: fight | elite | event | shop | camp | map | vote | menu | boss | biome
@@ -62,6 +62,22 @@ async function run(job){
   await wait(tIn);
 }
 
+
+/* Einblenden ohne Verzoegerung der Spiellogik: dunkle Ebene startet sofort und blendet auf. Sperrt keine Eingabe. */
+let lastIn = 0;
+window.scrIn = function(kind){
+  if(off() || ST.active || Date.now() - lastIn < 350) return;
+  lastIn = Date.now();
+  const k = (kind === 'boss' || kind === 'biome') ? Math.max(.8, K()) : K();
+  const [, peak, , tIn] = presetOf(kind);
+  const L = layer(); L.innerHTML = '<div class="st-veil"></div>'; L.className = 'on';
+  const v = L.firstChild;
+  const a = v.animate([{opacity:peak * .9}, {opacity:0}], {duration:tIn * 1.2 * k, easing:'cubic-bezier(.25,.1,.25,1)', fill:'forwards'});
+  const tok = lastIn;
+  const fin = () => { if(!ST.active && lastIn === tok){ L.className = ''; L.innerHTML = ''; } };
+  a.onfinish = fin; setTimeout(fin, tIn * 1.2 * k + 300);
+};
+
 /* Overlays: nur Opacity + winzige Skalierung */
 window.scrPop = function(el, opt = {}){
   if(!el || off()) return;
@@ -76,4 +92,44 @@ window.scrClose = function(el, fn, opt = {}){
   el.classList.add('st-pop-bgout');
   setTimeout(() => { el.classList.remove('st-pop-bgout'); fn && fn(); }, 150);
 };
+
+/* ---- Einhaengen in die Bildschirmwechsel (rein lokal, kein dispatch) ---- */
+const shown = id => { const e = document.getElementById(id); return !!(e && e.classList.contains('show')); };
+function hookIn(fn, pre){
+  return function(...a){ try { pre.apply(this, a); } catch(e){} return fn.apply(this, a); };
+}
+try {
+  if(typeof showHeroSelect === 'function') showHeroSelect = hookIn(showHeroSelect, () => { const e = document.getElementById('heroSelect') || document.querySelector('.herosel'); if(!(e && e.classList.contains('show'))) scrIn('menu'); });
+  if(typeof showOverlay === 'function') showOverlay = hookIn(showOverlay, () => { if(!shown('overlay')) scrIn('menu'); });
+  if(typeof showGemScreen === 'function') showGemScreen = hookIn(showGemScreen, () => { if(!shown('gemScreen')) scrIn('menu'); });
+  if(typeof showBiomeIntro === 'function') showBiomeIntro = hookIn(showBiomeIntro, () => { if(!shown('biomeIntro')) scrIn('biome'); });
+  if(typeof startFight === 'function') startFight = hookIn(startFight, k => scrIn(k === 'boss' ? 'boss' : 'room'));
+  if(typeof bvShow === 'function') bvShow = hookIn(bvShow, () => { if(typeof roomScreen !== 'undefined' && !roomScreen.classList.contains('evx-bossvote')) scrIn('room'); });
+  if(typeof showDeeperChoice === 'function') showDeeperChoice = hookIn(showDeeperChoice, () => scrIn('room'));
+  if(typeof showCamp === 'function') showCamp = hookIn(showCamp, () => scrIn('room'));
+  if(typeof showShop === 'function') showShop = hookIn(showShop, () => scrIn('room'));
+  if(typeof showEvent === 'function') showEvent = hookIn(showEvent, () => { if(!shown('evScreen') && !(typeof roomScreen !== 'undefined' && /evx/.test(roomScreen.className))) scrIn('room'); });
+  if(typeof enterRoom === 'function') enterRoom = hookIn(enterRoom, t => { if(t === 'event' || t === 'camp' || t === 'shop') scrIn('room'); });
+  if(typeof showMap === 'function'){
+    const _sm = showMap;
+    showMap = function(){
+      const first = !(typeof roomScreen !== 'undefined' && roomScreen.classList.contains('map'));
+      const r = _sm.apply(this, arguments);
+      try {
+        if(first) scrIn('room');
+        if(typeof roomScreen !== 'undefined') roomScreen.querySelectorAll('.door').forEach(b => {
+          const o = b.onclick; if(!o) return;
+          b.onclick = function(ev){
+            if(typeof decider === 'function' && !decider()) return o.call(this, ev);
+            return scrTrans('room', () => o.call(this, ev), {until: () => !roomScreen.classList.contains('map'), maxWait:500});
+          };
+        });
+      } catch(e){}
+      return r;
+    };
+  }
+  // Titel -> Heldenwahl, Deck-Overlay: Klassenwechsel beobachten
+  const vw = document.getElementById('viewer');
+  if(vw) new MutationObserver(() => { if(vw.classList.contains('show') && !vw._stShown){ vw._stShown = 1; scrPop(vw, {panel:'.vpanel'}); } else if(!vw.classList.contains('show')) vw._stShown = 0; }).observe(vw, {attributes:true, attributeFilter:['class']});
+} catch(e){ console.error('scrTrans hooks', e); }
 })();

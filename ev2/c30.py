@@ -195,6 +195,7 @@ _js += '\n' + open(_D + 'multihero.js').read()   # 19.12.: Mehrere Helden: Plake
 _js += '\n' + open(_D + 'incfix19.js').read()   # 19.12.: Bloodroot vor Sprout-Angriffen in der Helden-Schadensvorschau
 _js += '\n' + open(_D + 'tutorial.js').read()   # 19.12.: Tutorial Ebene 1 (aus, solange TUT_ENABLED false)
 _js += '\n' + open(_D + 'tips.js').read()   # 19.12.: Tutorial Ebene 2+3 (Tipps, Subklassen-Intro; aus, solange tutAvail() false)
+_js += '\n' + open(_D + 'transitions.js').read()   # 20.12.: sanfte Bildschirm-Uebergaenge (Version 3: scrTrans/scrIn/scrPop, rein lokal)
 exec(open('/home/claude/ev2/chain_cut.py').read())   # 15.12.: Chainweaver-Rework: alte Link-/Soulbind-Mechanik entfernt (Grundtext, vor dem Einfuegen der Module)
 _scr = max(_re.finditer(r'<script>([\s\S]*?)</script>', s), key=lambda m: len(m.group(1)))
 s = s[:_scr.end(1)] + '\n/* === C30 (30.11.) === */\n' + _js + '\n' + s[_scr.end(1):]
@@ -219,6 +220,7 @@ for _o, _n in [("S.actor = null; e.status.poison--; updateUnit(e);", "S.actor = 
                ("S.actor = null; if(m2BurnKeeps()) e.status.burn +=", "S.actor = null; if(!(e.status.burn > 0)) {} else if(m2BurnKeeps()) e.status.burn +=")]:
     assert s.count(_o) == 1, (_o, s.count(_o))
     s = s.replace(_o, _n)
+if _os.path.exists(_D + 'transitions.css'): s = s.replace('</head>', '<style>' + open(_D + 'transitions.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'c30.css'): s = s.replace('</head>', '<style>' + open(_D + 'c30.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'recap.css'): s = s.replace('</head>', '<style>' + open(_D + 'recap.css').read() + '</style></head>', 1)
 if _os.path.exists(_D + 'difficulty.css'): s = s.replace('</head>', '<style>' + open(_D + 'difficulty.css').read() + '</style></head>', 1)
