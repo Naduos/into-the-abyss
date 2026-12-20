@@ -50,11 +50,10 @@ Hauptchat (Opus) plant und verteilt. Aufgaben an die passenden Agenten in `.clau
 
 **Klassen/Helden** – Checkliste bei jeder neuen Subklasse (Nutzer daran erinnern!):
 Kartenbilder · Startdeck · Passiv + `SPEC_PASSIVE_ICON` · Avatar (`SPEC_ART`, `SPEC_ART_BASE`) · Rollen · Hover-Keywords · Status + Glossar · `BUDDY_CLASS` (2 Mods) · 2 Tailored Gifts für den Soulforger (Offensive + Defensive, je eigenes Bild, Regeln wie Soulforger Rework V2) · Seite in der Google-Kartenliste · Spec-Gems (`SPEC_GEMS`) · Angriffs-Animation (Einzel/Multi/Area/Pierce, `ATK_DEFS`) · Todes-Animation + Sound (`DEATH_STYLE`/`DEATH_PROPS`/`hdeath`) · Ruhe-Moment · Sim-Bot · Balance-Test · Achievement-Vorschläge (Regel 21) · Endboss-Echo (neue Subklasse muss als Ommathra-Echo funktionieren, Test `tests/p7c_echo_t.py`).
-- Kartenzahl pro Spec ist frei (keine feste Quote mehr; Stand 06.12., im Code gezählt je Spec ohne Singer/Soulbinder, ohne Token/noPool/crafted: Ø 11 Common, 11 Uncommon, 11 Rare, 10 Epic, 7 Legendary). Neue Karten kommen dazu, nichts muss dafür tiefer rutschen. Namen: Subklasse „Thornwarden“ (intern `templar`), „Nightblade“ (intern `assassin`).
-- **Soulforger Rework V2 (14.12.):** Entwurf in `tools/soulforger_draft/` und `tools/soulforger_rework.md`. Chainweaver- und Runebinder-Karten/Gifts erst einbauen, wenn diese beiden Subklassen wieder freigeschaltet werden.
-- **Soulbinder gesperrt (06.12.):** ohne Karten, alle 3 Subklassen ausgegraut. Rework: `tools/soulforger_rework.md`, Pool-Entwurf `tools/soulforger_pool.md`. Code `ev2/c30/soulforge*.js` ist ausgehängt (in `c30.py` auskommentiert, Dateien bleiben). Nicht wieder einhängen, bis der Nutzer den Umbau ansagt.
+- Kartenzahl pro Spec ist frei (keine feste Quote mehr; Stand 06.12., im Code gezählt je Spec ohne Token/noPool/crafted: Ø 11 Common, 11 Uncommon, 11 Rare, 10 Epic, 7 Legendary). Neue Karten kommen dazu, nichts muss dafür tiefer rutschen. Namen: Subklasse „Thornwarden“ (intern `templar`), „Nightblade“ (intern `assassin`).
+- **Soulbinder (20.12.):** Alle 3 Subklassen (Chainweaver, Runebinder, Soulforger) sind spielbar, nicht gesperrt, und gehören in Tests, Sims, Tipps und Checklisten. Rework-Notizen: `tools/soulforger_rework.md`, `tools/soulforger_draft/`. Die alten Dateien `ev2/c30/soulforge*.js` sind Altbestand und nicht eingehängt.
 - **Druide:** wählt in der Heldenwahl 2 von 5 Spirits; Grunddeck fest, dazu ein Paket je Spirit (`ev2/c30/druidstart.js`, `DS_PKG`).
-- Knockout Champion ist frei änderbar (Nutzer 07.12.); gesperrt ist nur Soulbinder.
+- Knockout Champion ist spielbar und frei änderbar (Nutzer 07.12.). Keine Subklasse ist gesperrt.
 
 - **Ersetzen heißt löschen:** Sagt der Nutzer, Avatar/Animationen einer Klasse sollen ersetzt werden, die alten Grafiken, Ruhe-/Todes-Animationen, Klänge und Hooks dieser Klasse vollständig entfernen (keine toten Reste). Verworfene Entwürfe ebenfalls löschen.
 
