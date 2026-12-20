@@ -21,6 +21,6 @@ Testskript `tests/coop_live.py` (wiederholbar): Host + 1-3 Gaeste als getrennte 
 | Tipps (`TUT_FORCE`) im Koop 2x2 | jeder nur eigene, kein Desync | Host sieht Templar-Intro, Gast Knockout-Intro, Gast-Tipp "map" nur beim Gast; Hash gleich | OK |
 | Uebergaenge (Blende) | Gaeste nie blockiert, keine haengende Blende | kein Befund (Pruefung erst in den letzten Laeufen) | OK |
 | intentDom nach Reconnect in Kartenphase | gleich | beim neu beigetretenen Gast leer (nur tote Gegner, unsichtbar) | Kosmetik, ignoriert |
-| Seiten-Freeze nach Boss/Deeper bei Last (2 von ~8 Boss-Laeufen) | kein Freeze | Seiten antworteten > 120 s nicht; Rechner war zu dem Zeitpunkt bei Load ~80 und ohne freien RAM, nicht reproduzierbar | offen, vermutlich Umgebung |
+| Seiten-Freeze nach Boss/Deeper bei Last (2 von ~8 Boss-Laeufen) | kein Freeze | Seiten antworteten > 120 s nicht; Rechner war zu dem Zeitpunkt bei Load ~80 und ohne freien RAM, nicht reproduzierbar | offen, Umgebung: CDP-Stapel der "eingefrorenen" Seiten zeigt nur normale Timer (tick/vis), keine Endlosschleife; Load ~75, RAM voll |
 
 Fehler im Spiel: keiner gefunden. Anmerkung: 4 Spieler brauchen unter Last ~2 min je Raum (bekannte Bremse, siehe Punkt "Ruckeln"). Bilder: /tmp/coop/*.png (Host- und Gast-Sicht je Raum, `_host/_g1/_g2/_g3`).

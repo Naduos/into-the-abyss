@@ -203,6 +203,16 @@ async def main():
         shots = {int(x) for x in A.shots.split(',') if x}; sh_done = set()
         last_key = None; stuck = 0; idle = 0; n_ev = 0
         votes_checked = set(); host_skip_checked = False
+        async def stackdump(tag):
+            for o in owners:
+                try:
+                    cdp = await ctxs[o].new_cdp_session(pages[o]); fut = asyncio.get_event_loop().create_future()
+                    cdp.on('Debugger.paused', lambda ev, fut=fut: fut.done() or fut.set_result(ev))
+                    await cdp.send('Debugger.enable'); await cdp.send('Debugger.pause')
+                    ev = await asyncio.wait_for(fut, 20)
+                    fr = [f"{f['functionName'] or '(anon)'}:{f['location']['lineNumber'] + 1}" for f in ev['callFrames'][:16]]
+                    log(f'STACK {tag} {o}: ' + ' < '.join(fr)); R.setdefault('stacks', {})[f'{tag}-{o}'] = fr
+                except Exception as ex: log(f'STACK {o}: {str(ex)[:80]}')
         async def sync_wait(t=40):
             ok, sts = await settle(t)
             if not ok: finding('HANG', 'nicht ruhig: ' + json.dumps(sts)[:500])
@@ -257,7 +267,8 @@ async def main():
             ok, sts = await settle()
             if not ok:
                 finding('HANG', 'nicht synchron/ruhig nach 40 s: ' + json.dumps(sts)[:600]); stuck += 1
-                if stuck >= 2: R['end'] = 'hang'; await shot('HANG'); break
+                if any(x.get('ph') == 'FROZEN' for x in sts): await stackdump('hang')
+                if stuck >= 2: R['end'] = 'hang'; break
                 continue
             stuck = 0
             a = sts[0]
@@ -337,7 +348,7 @@ async def main():
                 await shot('deeper_hostvoted'); continue
             await pages[who].evaluate(f"dispatch({json.dumps(act)})")
           except asyncio.TimeoutError:
-            finding('HANG', 'Seite antwortet nicht (evaluate > 120 s): Spielschleife haengt in JS'); R['end'] = 'jsfreeze'
+            finding('HANG', 'Seite antwortet nicht (evaluate > 120 s): Spielschleife haengt in JS'); R['end'] = 'jsfreeze'; await stackdump('freeze')
             for o in owners:
                 try: await asyncio.wait_for(pages[o].screenshot(path=f'{A.out}/{A.name}_FREEZE_{o}.png'), 20)
                 except Exception as ex: log(f'FREEZE {o}: kein Screenshot ({str(ex)[:60]})')
