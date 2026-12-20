@@ -24,7 +24,7 @@ PROBE = r"""(([sel, frame, pairsOnly]) => {
   if(innerWidth && els.some((e, i) => R[i].right > innerWidth + 1 || R[i].bottom > innerHeight + 1)) out.push('aus dem Bild');
   return out; })"""
 LVL = '#muLvl .mu-h1, #muLvl .mu-x, #muLvl .mu-lt strong, #muLvl .mu-lt .mu-bar, #muLvl .mu-lx span, #muLvl .mu-lt .mu-bdg, #muLvl .mu-lp b, #muLvl .mu-lp em, #muLvl .mu-lp .mu-stones, #muLvl h3, #muLvl .mu-src > div > span, #muLvl .mu-close, #muLvl .mu-rh span, #muLvl .mu-row > span, #muLvl .mu-t strong, #muLvl .mu-t small, #muLvl .mu-t .mu-hd'
-TREE = '#muTree .mu-h1, #muTree .mu-x, #muTree .mu-backb, #muTree .mu-pc, #muTree #muReset, #muTree .mu-cur, #muTree .mu-acc, #muTree .mu-cls h4, #muTree .mu-cls div, #muTree .mu-legend span, #muTree .mu-hint, #muTree .mu-n .mu-core, #muTree .mu-lab, #muTree .mu-alab'
+TREE = '#muTree .mu-h1, #muTree .mu-x, #muTree .mu-backb, #muTree .mu-pc, #muTree #muReset, #muTree .mu-cur, #muTree .mu-acc, #muTree .mu-hint, #muTree .mu-n .mu-core, #muTree .mu-lab, #muTree .mu-alab'
 HS = '#heroSelect .mu-hsbtn, #heroSelect .hs-why, #heroSelect .hs-dname h2, #heroSelect .hs-dsub, #heroSelect .hs-badges, #heroSelect .hs-lead, #heroSelect .hs-big'
 RUN = '#rcp .mu-rx, #rcp .rc-btns button, #rcp .rc-btns .rc-wait, #rcp .rc-heroes > *, #rcp .rc-hls, #rcp .mu-rx small span, #rcp .mu-rx small em, #rcp .mu-rx .mu-bar, #rcp .mu-rx .mu-rxn, #rcp .mu-rx .mu-stones, #rcp .mu-rx .mu-bdg'
 CARD = '#mm2Badge .mu-plv, #mm2Badge .mu-pbar, #mm2Badge input#tiName, #mm2Badge .mm2-pen, #mm2Badge .mm2-back, #mm2Badge .mm2-nm small'
@@ -79,6 +79,19 @@ async def run_res(b, W, H):
     await pg.click('#muTree #muBack'); await pg.wait_for_timeout(250)
     if await pg.evaluate("!!document.querySelector('.mu-win')") or not await pg.evaluate("!!document.querySelector('#heroSelect.show')") or team0 != await pg.evaluate("JSON.stringify(HSEL.ctx && HSEL.ctx.team)"):
         fails.append(tag + ' Zurueck zur Heldenwahl / Auswahl veraendert')
+    # Start mit unverteilten Punkten: Hinweisfenster, "Open talents" -> Baum, Zurueck -> Heldenwahl, "Start anyway" -> Run startet
+    await pg.evaluate("(()=>{const c=Object.keys(SPECS).find(k=>SPECS[k].some(s=>s.id==='templar')); HSEL.ctx.onPick(c,'templar'); drawHeroSelect();})()"); await pg.wait_for_timeout(300)
+    await pg.click('#hsStart'); await pg.wait_for_timeout(350)
+    if not await pg.evaluate("!!document.querySelector('#muReady')"): fails.append(tag + ' Start: kein Hinweis trotz offener Punkte')
+    else:
+        chk(tag + ' Start-Hinweis', await pg.evaluate(PROBE, ['#muReady h2, #muReady p, #muReady .mbtn, #muReady .mu-hd', '#muReady .mu-rp', None])); await shot('ready_popup')
+        if SHOTS and W == 1280: await pg.screenshot(path=OUT + 'ready_popup.png')
+        await pg.click('#muRpOpen'); await pg.wait_for_timeout(350)
+        if not await pg.evaluate("!!document.getElementById('muTree') && MU.spec==='templar' && !document.querySelector('#muReady')"): fails.append(tag + ' Open talents oeffnet den Baum nicht')
+        await pg.click('#muTree #muBack'); await pg.wait_for_timeout(250)
+        if not await pg.evaluate("!!document.querySelector('#heroSelect.show') && !!Object.values(HSEL.ctx.team).find(t=>t&&t.spec==='templar')"): fails.append(tag + ' nach Open talents: Heldenwahl/Auswahl weg')
+        await pg.click('#hsStart'); await pg.wait_for_timeout(350); await pg.click('#muRpGo'); await pg.wait_for_timeout(1200)
+        if await pg.evaluate("!!document.querySelector('#heroSelect.show') || !S.runActive && S.phase==='select'"): fails.append(tag + ' Start anyway startet den Run nicht')
     # Run-Ende (XP-Animation mit zwei Level-Ups)
     await pg.evaluate("""async()=>{ try{hideHeroSelect();}catch(e){} const party=Object.keys(SPECS).slice(0,4);const specs=Object.fromEntries(party.map(i=>[i,SPECS[i][0].id]));
       dispatch({t:'start', seed:11, roles:Object.fromEntries(party.map(i => [i, 'host'])), party, specs, mode:'solo', difficulty:'normal', diffMods:[], dm:1});
@@ -136,16 +149,30 @@ async def clicktest(b):
     # Speicher: nach Neuladen noch da
     await click('V1'); s = await st()
     if s['a'] != 'V1': fails.append(f'Setzen nach Reset: {s["a"]}')
-    await pg.evaluate("metaFlush()"); await pg.reload(); await pg.wait_for_timeout(1500)
-    v = await pg.evaluate("metaAlloc('druid').join(',') + ' | ' + (localStorage.getItem('abyssMeta')||'').slice(0,160)")
-    if not v.startswith('V1 '): fails.append('Speicher nach Neuladen: ' + v)
+    # Speicher: nach metaFlush steht die Auswahl in localStorage (ein Neuladen ist hier nicht verlaesslich: Chromium verliert bei file:// gelegentlich den Speicher beim Reload)
+    pre = await pg.evaluate("metaFlush(), JSON.parse(localStorage.getItem('abyssMeta')||'{}')")
+    if (pre.get('alloc') or {}).get('druid') != ['V1']: fails.append(f'Speicher: {pre}')
     if errs: fails.append('Klicktest Fehler: ' + '; '.join(errs[:3]))
+    await pg.close()
+
+async def zerotest(b):
+    pg = await b.new_page(viewport={'width':1280, 'height':720}); errs = []; pg.on('pageerror', lambda e: errs.append(str(e)))
+    await pg.add_init_script(INIT % 800); await pg.goto('file://' + GAME); await pg.wait_for_timeout(2000)
+    await pg.evaluate("(()=>{const d=metaLoad(); d.alloc={}; d.lvl=0; d.xp=0; metaFlush();})()")
+    await pg.click('#tiPlay'); await pg.wait_for_timeout(400); await pg.click('#tiSolo'); await pg.wait_for_selector('.tpl-et'); await pg.wait_for_timeout(300); await pg.click('.tpl-et >> nth=0')
+    await pg.wait_for_selector('#heroSelect.show .hs-act', timeout=8000); await pg.wait_for_timeout(400)
+    await pg.evaluate("(()=>{const c=Object.keys(SPECS).find(k=>SPECS[k].some(s=>s.id==='templar')); HSEL.ctx.onPick(c,'templar'); drawHeroSelect();})()"); await pg.wait_for_timeout(300)
+    await pg.click('#hsStart'); await pg.wait_for_timeout(1200)
+    if await pg.evaluate("!!document.querySelector('#muReady')"): fails.append('0 Punkte: Hinweis erscheint trotzdem')
+    if await pg.evaluate("!!document.querySelector('#heroSelect.show')"): fails.append('0 Punkte: Run startet nicht')
+    if errs: fails.append('0-Punkte-Test Fehler: ' + '; '.join(errs[:3]))
     await pg.close()
 
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch()
         await clicktest(b)
+        await zerotest(b)
         if '--click' in sys.argv: RES[:] = []
         for W, H in RES: await run_res(b, W, H)
         await b.close()

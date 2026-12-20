@@ -172,18 +172,10 @@ const muStones = n => `<div class="mu-stones">${Array.from({length:META_MAX_PTS}
 #muTree .mu-acc small{display:block;font:700 10px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#b48ae0}
 #muTree .mu-acc span{display:block;font:700 11px Inter,sans-serif;color:#a898c0;margin-top:4px;white-space:nowrap}
 #muTree .mu-acc .mu-bar{--h:7px;margin-top:5px}
-#muTree .mu-cls{padding:8px 10px;border-radius:12px;background:rgba(0,0,0,.2);border:1px solid #2e2440;font:500 11.5px/1.35 Inter,sans-serif;color:#c8bcd8}
-#muTree .mu-cls h4{margin:0 0 5px;font:700 10px Inter,sans-serif;letter-spacing:1.4px;text-transform:uppercase;color:#e8c46a}
-#muTree .mu-cls div{display:flex;gap:6px;align-items:flex-start;margin-top:4px}
-#muTree .mu-cls div b{flex:none;width:52px;font:700 10.5px/1.45 Inter,sans-serif}
-#muTree .mu-cls div.on span{color:#f4ecff}
-#muTree .mu-cls div:not(.on) span{opacity:.75}
-#muTree .mu-legend{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:4px 6px;padding:8px 4px 0;border-top:1px solid #2e2440;font:600 11px Inter,sans-serif;color:#a898c0}
-#muTree .mu-legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
-#muTree .mu-legend svg{flex:none}
-#muTree .mu-stage{position:absolute;left:262px;top:64px;width:960px;height:616px}
+#muTree .mu-stage{position:absolute;left:256px;top:60px;width:970px;height:628px}
 #muTree .mu-stage > svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-#muTree .mu-hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:4px 14px;border-radius:10px;background:rgba(10,6,16,.75);border:1px solid #2e2440;font:600 12px Inter,sans-serif;color:#a898c0;white-space:nowrap;transition:color .2s,border-color .2s}
+#muTree .mu-hint{position:absolute;left:50%;bottom:0;transform:translateX(-50%);padding:4px 14px;border-radius:10px;background:rgba(10,6,16,.75);border:1px solid #2e2440;font:600 12px Inter,sans-serif;color:#a898c0;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s,color .2s,border-color .2s}
+#muTree .mu-hint.on{opacity:1}
 #muTree .mu-hint.warn{color:#ffb8a8;border-color:#8a3a3a}
 #muTree .mu-hint b{color:#ffd870}
 .mu-hd{position:relative;width:var(--z,40px);height:var(--z,40px);flex:none;border-radius:50%;background:radial-gradient(circle at 50% 35%,var(--c,#4a3a66),#140c1c 80%);border:2px solid #3a2c4a;overflow:hidden;box-sizing:border-box}
@@ -300,13 +292,13 @@ function muKey(e){ if(e.key !== 'Escape') return; e.stopPropagation(); e.prevent
 /* ---------- Talentbaum ---------- */
 const MU_R = {s:9, n:13, j:13, c:15, k:19, start:14};
 const MU_AREA_COL = {Vitality:'#4fc46a', Strength:'#e0503a', Fortune:'#e8b83a', Artifice:'#5a8ae8', Support:'#3fc9c0'};
-const MU_ST_W = 960, MU_ST_H = 616;
+const MU_ST_W = 970, MU_ST_H = 628;
 const MU_KIND = {s:'Minor talent', n:'Notable talent', j:'Junction', c:'Class talent', k:'Keystone', start:'Start'};
 /* Baumkoordinaten -> Buehne: Hoehe begrenzt, Breite leicht gestreckt (mehr Luft zwischen den Knoten) */
 function muMap(){
   const N = Object.values(META_TREE); let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
   N.forEach(n => { x0 = Math.min(x0, n.x); x1 = Math.max(x1, n.x); y0 = Math.min(y0, n.y); y1 = Math.max(y1, n.y); });
-  const padT = 50, padB = 58, padX = 110, sy = (MU_ST_H - padT - padB) / (y1 - y0), sx = Math.min(sy * 1.3, (MU_ST_W - 2 * padX) / (x1 - x0)), ox = MU_ST_W / 2 - (x0 + x1) / 2 * sx;
+  const padT = 50, padB = 46, padX = 110, sy = (MU_ST_H - padT - padB) / (y1 - y0), sx = Math.min(sy * 1.3, (MU_ST_W - 2 * padX) / (x1 - x0)), ox = MU_ST_W / 2 - (x0 + x1) / 2 * sx;
   return (x, y) => [Math.round((x * sx + ox) * 10) / 10, Math.round(((y - y0) * sy + padT) * 10) / 10];
 }
 const muHex = r => [0, 1, 2, 3, 4, 5].map(i => `${(r * Math.cos((60 * i - 90) * Math.PI / 180)).toFixed(1)},${(r * Math.sin((60 * i - 90) * Math.PI / 180)).toFixed(1)}`).join(' ');
@@ -359,17 +351,15 @@ function muPaint(w){
   w.querySelectorAll('.mu-eg').forEach(l => { const [a, b] = l.dataset.e.split('|'); l.classList.toggle('on', on.has(a) && on.has(b)); });
   const used = metaSpent(spec), pts = metaPoints(), pc = w.querySelector('.mu-pc');
   pc.querySelector('b').textContent = used; pc.querySelector('span').textContent = '/ ' + pts; pc.classList.toggle('full', used >= pts);
-  w.querySelectorAll('.mu-cls div[data-id]').forEach(d => d.classList.toggle('on', A.includes(d.dataset.id)));
   const rs = w.querySelector('#muReset'); rs.disabled = !A.length;
   try { if(typeof tipFor !== 'undefined' && tipFor && tipFor.closest && tipFor.closest('#muTree')) showTip(tipFor); } catch(e){}
 }
-const MU_HINT0 = () => metaPoints() ? 'Click a glowing talent to take it. Click it again to remove it.' : 'Earn XP in runs and with achievements. Every level gives 1 talent point.';
 function muHint(w, txt, warn){
-  const h = w.querySelector('.mu-hint'); clearTimeout(MU.hint); h.innerHTML = txt; h.classList.toggle('warn', !!warn);
-  if(warn) MU.hint = setTimeout(() => { if(h.isConnected){ h.innerHTML = MU_HINT0(); h.classList.remove('warn'); } }, 2600);
+  /* nur kurze Rueckmeldungen (z. B. gesperrtes Entfernen), keine Dauer-Anleitung (Nutzer 20.12.) */
+  const h = w.querySelector('.mu-hint'); clearTimeout(MU.hint); if(txt) h.innerHTML = txt; h.classList.toggle('warn', !!warn); h.classList.toggle('on', !!txt);
+  if(txt) MU.hint = setTimeout(() => { if(h.isConnected) h.classList.remove('on', 'warn'); }, 2600);
 }
 const muHead = (sp, z) => { let svg = ''; try { svg = specSvg(sp.cls, sp.id, false); } catch(e){} return `<span class="mu-hd" style="--c:${sp.color || '#4a3a66'};--z:${z}px">${svg}</span>`; };
-const muLeg = (k, col, txt) => `<span><svg width="20" height="20" viewBox="-10 -10 20 20">${muNodeShape(k, {s:5, n:6.5, j:6.5, c:6.5, k:6}[k], '#211a32', col, 2)}</svg>${txt}</span>`;
 /* Knoten m haengt an id: ohne id ist m nicht mehr vom Start erreichbar */
 function muDepends(spec, id, m){ const rest = metaAlloc(spec).filter(x => x !== id), seen = new Set(['start']), q = ['start'];
   while(q.length){ const c = q.pop(); for(const a of META_TREE[c].adj) if(rest.includes(a) && !seen.has(a)){ seen.add(a); q.push(a); } } return !seen.has(m); }
@@ -377,7 +367,6 @@ function muOpenTree(spec, back){
   const L = muSpecs(); MU.spec = L.find(s => s.id === spec) ? spec : (MU.spec && L.find(s => s.id === MU.spec) ? MU.spec : L[0].id); MU.back = back || null;
   muSnd('open'); muMarkSeen();
   const sp = muSpecOf(MU.spec), lvl = muLvl(), xp = metaXp(), pr = muProg(xp, lvl);
-  const cls = ['VC', 'MCR', 'CCR', 'SCR'].filter(id => META_TREE[id]).map(id => { const t = metaText(MU.spec, id) || {}, a = META_TREE[id].area; return `<div data-id="${id}"><b style="color:${muAreaCol(a)}">${muEsc(a)}</b><span>${muEsc(t.desc || '')}</span></div>`; }).join('');
   const w = muFrame('muTree', `
     ${back === 'lvl' ? `<button type="button" class="mu-dark mu-backb b-no" id="muBack">${muIco('back', 14)}<span>Player Level</span></button>` : back === 'hs' ? `<button type="button" class="mu-dark mu-backb b-no" id="muBack">${muIco('back', 14)}<span>Hero selection</span></button>` : ''}
     <h1 class="mu-h1">${muIco('tp', 26)}<span>Talents</span></h1>
@@ -385,12 +374,10 @@ function muOpenTree(spec, back){
     <div class="mu-side">
       <div class="mu-cur">${muHead(sp, 48)}<div><strong>${muEsc(sp.name)}</strong><small>${muEsc(muClsName(sp.cls))}</small></div></div>
       <div class="mu-acc">${muBadge(lvl, 34)}<div><small>Player level</small><div class="mu-bar"><i style="--f:${pr.f}"></i></div><span>${muFmt(pr.cur)} / ${muFmt(pr.need)} XP</span></div></div>
-      <div class="mu-cls"><h4>Class talents</h4>${cls}</div>
-      <div class="mu-legend">${muLeg('s', '#c8b8d8', 'Minor, 1')}${muLeg('n', '#c8b8d8', 'Notable, 2')}${muLeg('j', '#b08ae8', 'Junction, 2')}${muLeg('c', '#ffd24a', 'Class, 2')}${muLeg('k', '#c8b8d8', 'Keystone, 3')}</div>
     </div>
     <div class="mu-stage"><svg viewBox="0 0 ${MU_ST_W} ${MU_ST_H}">${muSvgTree()}</svg><div class="mu-hint"></div></div>`);
   { const b = w.querySelector('#muBack'); if(b) b.onclick = () => back === 'lvl' ? muOpenLevel() : muClose(); }
-  muPaint(w); muHint(w, MU_HINT0());
+  muPaint(w);
   const rs = w.querySelector('#muReset'); let armed = 0;
   rs.onclick = () => { if(!metaAlloc(MU.spec).length) return;
     if(!armed){ armed = setTimeout(() => { armed = 0; rs.textContent = 'Reset'; rs.classList.remove('warn'); }, 2500); rs.textContent = 'Sure?'; rs.classList.add('warn'); return; }
@@ -402,11 +389,11 @@ function muOpenTree(spec, back){
     const g = e.target.closest && e.target.closest('.mu-n'); if(!g) return; const id = g.dataset.id, spec = MU.spec; if(id === 'start') return;
     const anim = (c, ms) => { g.classList.remove('pop', 'unpop', 'deny'); g.getBoundingClientRect(); g.classList.add(c); setTimeout(() => g.classList.remove(c), ms); };
     if(metaAlloc(spec).includes(id)){
-      if(metaDrop(spec, id)){ anim('unpop', 320); muSnd('drop'); muPaint(w); muHint(w, MU_HINT0()); try { metaResendClaim(); } catch(x){} return; }
+      if(metaDrop(spec, id)){ anim('unpop', 320); muSnd('drop'); muPaint(w); muHint(w, ''); try { metaResendClaim(); } catch(x){} return; }
       anim('deny', 380); muSnd('deny');
       META_TREE[id].adj.filter(m => m !== 'start' && metaAlloc(spec).includes(m) && muDepends(spec, id, m)).forEach(m => { const q = w.querySelector(`.mu-n[data-id="${m}"]`); if(q){ q.classList.remove('blk'); q.getBoundingClientRect(); q.classList.add('blk'); setTimeout(() => q.classList.remove('blk'), 950); } });
       muHint(w, 'Other talents depend on this one. <b>Remove the outer ones first.</b>', true); return; }
-    if(metaTake(spec, id)){ anim('pop', 560); muSnd('take'); muPaint(w); muHint(w, MU_HINT0()); try { metaResendClaim(); } catch(x){} return; }
+    if(metaTake(spec, id)){ anim('pop', 560); muSnd('take'); muPaint(w); muHint(w, ''); try { metaResendClaim(); } catch(x){} return; }
     anim('deny', 380); muSnd('deny');
     if(!metaReachable(spec, id)) muHint(w, 'Locked. <b>Take a talent next to it first.</b>', true);
     else muHint(w, `Not enough points: this talent costs <b>${META_TREE[id].cost}</b>, ${Math.max(0, metaFree(spec))} free.`, true);
@@ -478,6 +465,44 @@ function muHsBtn(){
   } catch(e){}
 }
 { const _dh = drawHeroSelect; drawHeroSelect = function(){ const r = _dh.apply(this, arguments); muHsBtn(); return r; }; }
+
+/* ---------- Start/Ready mit unverteilten Talentpunkten (Nutzer 20.12.): Hinweisfenster, nur fuer die eigenen Helden des lokalen Spielers.
+   Der urspruengliche onGo (Start bzw. Ready, Koop-Sync unveraendert) laeuft erst nach "Start/Ready anyway". */
+function muFreeOwn(ctx){
+  try { if(window.TUTG && TUTG.on) return []; const t = ctx.team || {}, L = [];
+    for(const k of teamKeys()) if(t[k] && t[k].owner === ctx.me){ const f = metaFree(t[k].spec); if(f > 0) L.push({cls:k, spec:t[k].spec, free:f, name:(muSpecOf(t[k].spec) || {}).name || t[k].spec}); }
+    return L; } catch(e){ return []; }
+}
+function muReadyPop(ctx, L, go){
+  const el = heroSelectEl(); let pop = el.querySelector('#muReady'); if(pop) pop.remove();
+  const solo = ctx.mode === 'solo', pts = n => `${n} talent point${n === 1 ? '' : 's'}`;
+  const txt = L.length === 1 ? `The ${muEsc(L[0].name)} has <b>${pts(L[0].free)}</b> left to spend.` : `${L.map(x => `The ${muEsc(x.name)} has <b>${pts(x.free)}</b>`).join(',<br>')} left to spend.`;
+  pop = document.createElement('div'); pop.id = 'muReady';
+  pop.innerHTML = `<div class="panel mu-rp"><h2>${muIco('tp', 24)}<span>Unspent talent points</span></h2><div class="mu-rph">${L.map(x => { const sp = muSpecOf(x.spec); return sp ? muHead(sp, 46) : ''; }).join('')}</div><p>${txt}</p>
+    <div class="mrow"><button class="mbtn b-pri" id="muRpOpen">Open talents</button><button class="mbtn b-sec" id="muRpGo">${solo ? 'Start anyway' : 'Ready anyway'}</button></div></div>`;
+  el.appendChild(pop); muSnd('open');
+  const close = () => { pop.remove(); document.removeEventListener('keydown', key, true); };
+  const key = ev => { if(ev.key === 'Escape'){ ev.preventDefault(); ev.stopPropagation(); close(); } }; document.addEventListener('keydown', key, true);
+  pop.querySelector('#muRpOpen').onclick = ev => { ev.stopPropagation(); close(); muOpenTree(L[0].spec, 'hs'); };
+  pop.querySelector('#muRpGo').onclick = ev => { ev.stopPropagation(); close(); go(); };
+  pop.addEventListener('click', ev => { ev.stopPropagation(); if(ev.target === pop) close(); });
+}
+{ const _shs = showHeroSelect; showHeroSelect = function(ctx){
+  if(ctx && ctx.onGo && !ctx._muGo){ const og = ctx.onGo; ctx._muGo = 1; ctx.onGo = function(){ const a = arguments, self = this;
+    const unready = ctx.mode !== 'solo' && ctx.ready && ctx.ready[ctx.me];   // Ready wieder zuruecknehmen: kein Hinweis
+    const L = unready ? [] : muFreeOwn(ctx); if(L.length){ muReadyPop(ctx, L, () => og.apply(self, a)); return; }
+    return og.apply(this, arguments); }; }
+  return _shs.apply(this, arguments); }; }
+(function(){ try { const st = document.createElement('style'); st.textContent = `
+#muReady{position:absolute;inset:0;z-index:80;display:grid;place-items:center;background:rgba(5,3,8,.72)}
+#muReady .mu-rp{width:440px;max-width:86vw;padding:20px 26px 18px;text-align:center;box-sizing:border-box}
+#muReady h2{margin:0 0 10px;display:flex;align-items:center;justify-content:center;gap:8px;font:400 22px Cinzel,serif;color:#f3cd78;letter-spacing:.5px}
+#muReady .mu-rph{display:flex;justify-content:center;gap:8px;margin:0 0 10px}
+#muReady .mu-rph .mu-hd{border-color:#c89a46}
+#muReady p{margin:0 0 16px;font:500 14px/1.45 Inter,sans-serif;color:#e0d4ec}
+#muReady p b{color:#ffd870}
+#muReady .mrow{display:flex;justify-content:center;gap:12px}
+`; document.head.appendChild(st); } catch(e){} })();
 
 /* ---------- Run-Ende: Level-Abzeichen + XP-Balken (links), Talentpunkte (rechts), Animation nach dem Score-Aufbau ---------- */
 function muRunEnd(won, instant){
