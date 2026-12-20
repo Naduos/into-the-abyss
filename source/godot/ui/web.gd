@@ -30,6 +30,8 @@ var test_posts = null                   # nur für Tests: Array statt Browserfen
 const WIN_CFG := "user://window.cfg"    # zuletzt gezogene Fenstergröße/-position (wird beim Start wiederhergestellt)
 var _win_save_t := 0.0
 
+var closing := false
+
 func _ready() -> void:
 	version = int(_read_version().get("version", 0))
 	info["version"] = version
@@ -39,6 +41,7 @@ func _ready() -> void:
 	var bg := ColorRect.new(); bg.color = Color("#07060a"); bg.set_anchors_preset(Control.PRESET_FULL_RECT); add_child(bg)
 	_set_window_icon()
 	wv = ClassDB.instantiate("WebView")
+	get_tree().set_auto_accept_quit(false)     # nur mit Browserfenster: Schliessen ueber _notification (Seite zuerst benachrichtigen)
 	wv.set("full_window_size", true)
 	wv.set("url", PAGE)
 	wv.set("data_directory", "user://webview")
@@ -389,6 +392,16 @@ func _lan_ip() -> String:
 	return "127.0.0.1"
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and not closing and wv != null:
+		## 20.12.: Seite vor dem Beenden benachrichtigen (sie vermerkt "sauber beendet"; WebView2 feuert kein pagehide),
+		## kurz warten, dann beenden. Sonst meldet das Spiel beim naechsten Start jedes Schliessen als "unclean".
+		closing = true
+		_post({"type": "bye"})
+		_leave()
+		if upnp != null: upnp.delete_port_mapping(PORT, "UDP"); upnp = null
+		await get_tree().create_timer(0.3).timeout
+		get_tree().quit()
+		return
 	if what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_PREDELETE:
 		_leave()
 		if upnp != null: upnp.delete_port_mapping(PORT, "UDP"); upnp = null

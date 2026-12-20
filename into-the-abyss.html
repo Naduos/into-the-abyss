@@ -4235,6 +4235,9 @@ html body #titleScreen.mm2 .ti-big::before{content:'Abyss';position:absolute;ins
 .anf-tag svg{width:15px;height:15px}
 .anf-tag em{font-style:normal;color:#ffd35a}
 .anf-cw.can:hover .anf-tag,.anf-tag.show{opacity:1;transform:translate(-50%,0)}
+/* 20.12.: Knopf bleibt beim Hinfahren sichtbar und ist klickbar (Bruecke ueber die Luecke zur Karte) */
+.anf-cw.can .anf-tag{pointer-events:auto}
+.anf-cw.can .anf-tag::before{content:'';position:absolute;left:-6px;right:-6px;top:-16px;height:16px}
 .anf-tag.show{background:#1a1226;color:#b8acc8;box-shadow:none;border-color:#3a3048}
 .anf-empty{padding:40px;font:400 20px var(--lf);color:#9a8eaa}
 /* Forge: Schmied-Risiko */
@@ -4567,7 +4570,6 @@ html body #titleScreen.mm2 .ti-big::before{content:'Abyss';position:absolute;ins
 
 /* Street Fighter at Night (Modell 17.12., Fassung v3): Dauer-Idle (nur Huellen), Tod a5night */
 .sf-all,.sf-breath,.sf-legs,.sf-headW,.sf-head,.sf-caseW,.sf-case,.sf-tie,.sf-strand,.sf-kn{transform-box:view-box}
-.sf-all,.sf-breath,.sf-legs,.sf-headW,.sf-head,.sf-caseW,.sf-case,.sf-tie,.sf-strand,.sf-kn,
 .sf-breath{transform-origin:62px 118px;animation:sfBr 4s ease-in-out infinite}
 .sf-headW{transform-origin:62px 58px;animation:sfHd 4s ease-in-out -.6s infinite}
 .sf-caseW{transform-origin:32px 104px;animation:sfCase 4s ease-in-out -.9s infinite}
@@ -4606,7 +4608,6 @@ html body #titleScreen.mm2 .ti-big::before{content:'Abyss';position:absolute;ins
 
 /* Drunk Kung Fu Master (Modell 17.12., Fassung v4): Dauer-Idle (nur Huellen), Tod a5drunk */
 .dk-sw,.dk-gA,.dk-body,.dk-legs,.dk-tor,.dk-headW,.dk-head,.dk-gW,.dk-tails,.dk-ribT,.dk-strand,.dk-cup,.dk-b0,.dk-b1,.dk-b2,.dk-armL,.dk-armR,.dk-rib{transform-box:view-box}
-.dk-sw,.dk-gA,.dk-body,.dk-legs,.dk-tor,.dk-headW,.dk-head,.dk-gW,.dk-tails,.dk-ribT,.dk-strand,.dk-cup,.dk-b0,.dk-b1,.dk-b2,.dk-armL,.dk-armR,.dk-rib,
 .dk-sw{transform-origin:62px 157px;animation:dkSw 4.8s ease-in-out infinite}
 .dk-headW{transform-origin:63px 58px;animation:dkHd 4.8s ease-in-out -.7s infinite}
 .dk-gW{transform-origin:104.4px 62.6px;animation:dkG 4.8s ease-in-out -1.3s infinite}
@@ -4623,7 +4624,7 @@ html body #titleScreen.mm2 .ti-big::before{content:'Abyss';position:absolute;ins
 @keyframes dkRb{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(8deg)}}
 @keyframes dkStr{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg)}}
 @keyframes dkCup{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-.6px)}}
-@keyframes dkBub{0%{opacity:0;transform:translate(-6px,10px) scale(.4)}15%{opacity:.9}70%{opacity:.7}100%{opacity:0;transform:translate(2px,-8px) scale(1.1)}}
+@keyframes dkBub{0%{opacity:0;transform:translate(2px,8px) scale(.4)}15%{opacity:.9}70%{opacity:.7}100%{opacity:0;transform:translate(6px,-8px) scale(1.1)}}
 #playerSide .unit.player.dead[data-death="a5drunk"] :is(.dk-headW,.dk-gW,.dk-tails,.dk-ribT,.dk-strand,.dk-cup){animation:none}
 #playerSide .unit.player.dead[data-death="a5drunk"] .dk-bub{display:none}
 #playerSide .unit.player.dead[data-death="a5drunk"] .dk-sw{animation:dkDSw 1.5s ease-in-out forwards}
@@ -5767,7 +5768,7 @@ def:[
 {id:'heal', name:'Second Wind', text:'Heal 1 per hit.'},
 ],
 off:[
-{id:'plunder', name:'Plunder', text:'Steals 1 stack of a buff per target.'},
+{id:'plunder', name:'Plunder', text:'Steals 1 stack of a buff per hit.'},
 {id:'pierce', name:'Pierce', text:'Ignores Block.'},
 {id:'solo', name:'Focus', text:'If all hits land on the same enemy, every hit Crits. Area cards always do.'},
 ],
@@ -7709,7 +7710,7 @@ serpent:{name:'Serpent', art:'serpentform', ai:e => ({dmg:4, poison:3, weak:1, n
 hawk: {name:'Hawk', art:'hawkform', ai:e => ({dmg:5, hits:2, brittle:1, name:'Diving Talons'})},
 };
 const SHIFT_LIMIT = 10;
-const shiftLimit = () => { const v = 5 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2)); return ((S.difficulty === 'hard' || S.difficulty === 'nightmare') && S.runActive) ? Math.max(3, v - 1) : v; };
+const shiftLimit = () => { const v = 6 + 3 * Math.max(1, (S.heroes ? heroList().filter(h => !h.dead).length : 2)); return ((S.difficulty === 'hard' || S.difficulty === 'nightmare') && S.runActive) ? Math.max(3, v - 1) : v; };
 
 async function shiftEffect(e){
 if(e.dead) return;
@@ -9614,7 +9615,7 @@ spiritshift: `${MA.bg(SCOL)}<path d="M27 8A19 19 0 1 1 8 27" stroke="${SCOL}" st
 healingrain: '',
 purifyroots: '',
 spiritmomentum: `${MA.bg(SCOL)}<path d="M8 40Q20 10 46 14" stroke="${SCOL}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 8L47 14L40 20" stroke="${SCOL}" stroke-width="3" fill="none"/>${MA.leaf(16, 36, .4, 20, '#7affa8')}`,
-spiritbond: '',
+spiritbond: `${MA.bg(SCOL)}<path d="M18 20Q27 10 36 20Q46 30 36 38Q27 46 18 38Q8 30 18 20Z" fill="none" stroke="${SCOL}" stroke-width="2.5"/>${MA.cross(27, 29, .7, '#e8fff8')}`,
 naturesbalance: '',
 raveninsight: `${MA.bg('#2a2a4a')}${MA.spirit.raven('#6a6a9a')}${MA.star(44, 10, 5, '#e8fff8')}`,
 spiritselect: `${MA.bg(SCOL)}${['wolf', 'bear', 'deer', 'raven'].map((k, i) => `<g transform="translate(${(i % 2) * 26} ${Math.floor(i / 2) * 26}) scale(.5)">${MA.spirit[k](SCOL)}</g>`).join('')}<g transform="translate(14 14) scale(.48)">${MA.spirit.spider('#9adc5a')}</g>`,
@@ -10480,7 +10481,7 @@ dmthrive: {name:'I Thrive in Sadness', rarity:'common', cost:3, type:'skill', po
 
 swig: {name:'Swig', rarity:'uncommon', cost:0, type:'skill', heal:5, draw:1, selfOnly:true, exhaust:true, up:{exhaust:false}, upText:'no longer Vanishes'},
 firebreath: {name:'Liquor Breath', rarity:'uncommon', cost:2, type:'attack', dmg:1, hits:3, burn:1, random:true, style:'off', up:{hits:1}, upText:'4 hits'},
-bottlesmash: {name:'Bottle Smash', rarity:'uncommon', cost:3, type:'attack', dmg:8, random:true, style:'off', kx:{dmKillGem:1}, up:{dmg:3}, upText:'11 damage'},
+bottlesmash: {name:'Bottle Smash', rarity:'uncommon', cost:3, type:'attack', dmg:8, ax:{lowHp:1}, style:'off', kx:{dmKillGem:1}, up:{dmg:3}, upText:'11 damage'},
 dmtouched: {name:'Ehh, He Touched Me', rarity:'uncommon', cost:4, type:'buff', buff:{key:'dmtouched', n:1}, buffText:'Whenever an enemy hit removes Block from you: apply 1 Poison to a random enemy per Block removed.', up:{cost:-1}, upText:'−1 cost'},
 dmtoxic: {name:'Toxic Drink', rarity:'uncommon', cost:4, type:'skill', ax:{needT:1}, kx:{dmHealPois:1}, up:{cost:-2}, upText:'−2 cost'},
 dmwannafight: {name:'You Wanna Fight?', rarity:'uncommon', cost:2, type:'attack', dmg:2, hits:2, random:true, style:'def', kx:{dmTauntHit:1}, up:{kx:{dmSoloE:1}}, upText:'+1 Energy if only 1 enemy is hit'},
@@ -10575,7 +10576,7 @@ let v = q.dmg + (h.status.strength || 0) + (h.dmRehabB || 0);
 if(focus) v *= 2;
 if(h.status.weak) v = Math.round(v * WEAK_MULT);
 if(opts.includes('pierce')){ const b = t.block; t.block = 0; dealDamage(t, v); if(!t.dead) t.block = b; } else dealDamage(t, v);
-if(opts.includes('plunder') && !plundered.has(t) && !t.dead && t.hp > 0){ plundered.add(t); dmPlunder(h, t); }
+if(opts.includes('plunder') && !t.dead && t.hp > 0) dmPlunder(h, t);
 if(t.hp <= 0 && !t.dead) killEnemy(t);
 if(k < q.hits - 1) await sleep(200);
 }
@@ -19062,7 +19063,7 @@ if(s.dmg){
 retrigger(h.el, 'lunge');
 await sleep(120);
 const hits = s.hitsMax ? rand(s.hitsMin, s.hitsMax) : s.hits; h._gxHitsTotal = hits;
-const pre = (s.random || h.spec === 'drunkmaster') && !s.aoe ? Array.from({length:hits}, () => swPick(c, alive())) : null;
+const pre = (s.random || h.spec === 'drunkmaster' || (s.ax && s.ax.lowHp)) && !s.aoe ? Array.from({length:hits}, () => swPick(c, alive())) : null;
 soloCrit = optHas('solo') && (!!s.aoe || (!!pre && pre.length > 0 && pre.every(x => x === pre[0])));
 if(soloCrit) floatText(pre ? pre[0] : h, 'Focus!', 'crit-f');
 let firstHit = true;
@@ -19168,7 +19169,7 @@ if(h.status.catalyst && AX.catActive && !AX.catDone && t.hp > 0){ AX.catDone = t
 if(optHas('steal')){ const got = Math.max(0, blockBefore - t.block) + Math.max(0, hpBefore - Math.max(0, t.hp)); if(got > 0) gainBlock(h, Math.round(got * (1 + .5 * (h.status.dmthief || 0)))); }
 if(optHas('heal')) heal(h, 1);
 if(optHas('transfer') && !t.dead && t.hp > 0){ const dbf = HERO_DEBUFFS.find(([k]) => h.status[k] > 0); if(dbf){ h.status[dbf[0]]--; if(!h.status[dbf[0]]) delete h.status[dbf[0]]; updateUnit(h); applyStatus(t, dbf[1], 1); floatText(h, `Hangover → ${STATUS_LABEL[dbf[1]] || dbf[1]}`, 'status-f'); } }
-if(optHas('plunder') && !plundered.has(t) && !t.dead){ if(dmPlunderSteal(h, t)) plundered.add(t); }
+if(optHas('plunder') && !t.dead){ if(!dmPlunderSteal(h, t) && !plundered.has('none')){ plundered.add('none'); if(!PREVIEW) floatText(t, 'Nothing to steal', 'status-f'); } }
 if(s.leech && dealt > 0 && leeched < s.leechCap){ const x = Math.min(s.leech, s.leechCap - leeched); leeched += x; heal(h, x); }
 if(t.hp <= 0){
 killEnemy(t); killed = true;
@@ -22877,7 +22878,7 @@ const GLOSS_STATUS = [
 ['burnIcon','Burn','Enemies lose HP equal to their Burn at the START of their turn, heroes at the start of their turn. Ignores Block, then goes down by 1.'],
 ['iceIcon','Ice','At 10 stacks (bosses: 20) the enemy is Frozen. An enemy can never be frozen two turns in a row.'],
 ['frozenIcon','Frozen','Skips its next turn.'],
-['strengthIcon','Offensive (Drunk Master)','Choose one when you play it:<span class="kwo" style="--oc:#ff8a5a"><i>Plunder</i>Steals 1 stack of a buff per target.</span><span class="kwo" style="--oc:#ff8a5a"><i>Pierce</i>Ignores Block.</span><span class="kwo" style="--oc:#ff8a5a"><i>Focus</i>If all hits land on the same enemy, every hit Crits. Area cards always do.</span>'],
+['strengthIcon','Offensive (Drunk Master)','Choose one when you play it:<span class="kwo" style="--oc:#ff8a5a"><i>Plunder</i>Steals 1 stack of a buff per hit.</span><span class="kwo" style="--oc:#ff8a5a"><i>Pierce</i>Ignores Block.</span><span class="kwo" style="--oc:#ff8a5a"><i>Focus</i>If all hits land on the same enemy, every hit Crits. Area cards always do.</span>'],
 ['roleGuardIcon','Defensive (Drunk Master)','Choose one when you play it:<span class="kwo" style="--oc:#6ab8ff"><i>Absorb</i>Gain Block equal to the damage this attack deals.</span><span class="kwo" style="--oc:#6ab8ff"><i>Pass the Hangover</i>Every hit passes 1 stack of your debuffs to the target.</span><span class="kwo" style="--oc:#6ab8ff"><i>Second Wind</i>Heal 1 per hit.</span>'],
 ['ccImmuneIcon','CC Immunity','An enemy can lose a turn (Frozen, Corrupted Mind, stuns) only every other round. Right after losing a turn it is immune until it has acted again.'],
 ['brittleIcon','Brittle','Block gained from cards is reduced by this amount. Lasts for the whole fight.'],
@@ -31891,6 +31892,7 @@ STATUS.c3life.tip = (n, u) => { const p = c3LifeOf(u); return `Lifeline: linked 
 Object.assign(STATUS_LABEL, {c3chain:'Pain Chain', c3trapped:'Trapped', c3portal:'Unstable Portal', c3day:'Daydream', c3sanct:'Sanctified Shield', c3anchor:'Runic Anchor', c3paradox:'Paradox', c3sweet:'Sweet Dreams', c3summon:'Summoned', c3heat:'Overheat', c3tight:'Tighten the Chain', c3decoy:'Tripped', sgDT:'Double Time', sgViralOn:'Viral Hit', sgDuettOn:'Duett', sgRisingOn:'Rising Orchestra', sgRequiemOn:'Requiem', sgBlindOn:'Blinding Lights'});
 ['c3chain', 'c3trapped', 'c3portal'].forEach(k => DEBUFF_SET.add(k));
 const C3_DERIVED = ['c3chain', 'c3trapped', 'c3portal', 'c3day', 'c3sanct', 'c3anchor', 'c3paradox', 'c3sweet', 'c3summon', 'c3heat', 'c3tight', 'c3decoy', 'sgDT', 'sgViralOn', 'sgDuettOn', 'sgRisingOn', 'sgRequiemOn', 'sgBlindOn'];
+try { LOCKED_BUFFS.add('c3summon'); } catch(x){}
 try { ['c3decoy'].forEach(k => DEBUFF_SET.add(k)); } catch(e){}
 function c3StatusSync(u){
 if(!u || !u.status) return;
@@ -35558,7 +35560,7 @@ return r; }; }
 
 
 
-const SR_EXTRA_DEB = new Set(['bleed','shaken','fear','stun','stunned','frail','exposed','silenced','slow','blind','confused','root','rooted','taunted','koMarked','omWatched','binding','bwSilenced']);
+const SR_EXTRA_DEB = new Set(['bleed','shaken','fear','stun','stunned','frail','exposed','silenced','slow','blind','confused','root','rooted','taunted','koMarked','omWatched','binding','bwSilenced','c3summon']);
 const SR_DOT = ['poison','burn','bleed','radiance','scorch','benedBurn','dbInfect','dbVir','dbTaint','bloodroot','celSmite'];
 const SR_CTRL = new Set(['frozen','ice','paralyze','corruptedMind','stun','stunned','taunted','sgShut','hShut','bwSilenced','c3sealed','c3trapped','c3chain','celSealed','strings','gripped','binding','hauled','dream','challenged','c3duel','sfBribed','omWatched']);
 const SR_WEAK = new Set(['weak','vulnerable','brittle','mark','drained','frail','hunted','exposed','celExposed','fear','shaken','prey','quarry','spotted','sentence','condemned','celCondemned','tremor','owed','koMarked']);
@@ -35580,7 +35582,7 @@ else if(LOCKED_BUFFS.has(k) || d.locked) deb = false;
 else { const nd = SR_RX_DEB.test(tip), nb = SR_RX_BUF.test(tip); deb = nd && !nb; }
 let grp;
 if(deb){
-grp = SR_DOT.includes(k) ? SR_DOT.indexOf(k) / 100 : k === 'rust' ? 0.5 : SR_CTRL.has(k) ? 2 : SR_WEAK.has(k) ? 1
+grp = k === 'taunted' ? -1 : SR_DOT.includes(k) ? SR_DOT.indexOf(k) / 100 : k === 'rust' ? 0.5 : SR_CTRL.has(k) ? 2 : SR_WEAK.has(k) ? 1
 : /(start|end) of[^.]*(takes?|loses?)[^.]*(damage|HP)/i.test(tip) ? 0.4
 : /cannot|can't|skip|stunn|frozen|silenc/i.test(tip) ? 2
 : /more damage|less damage|less Block|reduc/i.test(tip) ? 1 : 3;
@@ -35644,7 +35646,7 @@ const B = [], D = [];
 const k = ((/(?:^|\s)s-(\w+)/.exec(el.className)) || [])[1] || '';
 el.dataset.st = k; el.classList.remove('sb-hid', 'sb-deb');
 const c = srClassify(k, u), lk = sbLocked(u, k);
-el.classList.add(lk ? 'sr-l' : c.deb ? 'sr-d' : 'sr-b');
+el.classList.add(lk && !(k === 'c3summon' && c.deb) ? 'sr-l' : c.deb ? 'sr-d' : 'sr-b');
 if(lk){ srLockTip(el); if(!el.querySelector('.sr-lk')) el.insertAdjacentHTML('beforeend', '<i class="sr-lk"></i>'); }
 (c.deb ? D : B).push({el, g:lk ? -1 : c.grp, i});
 });
@@ -38418,6 +38420,7 @@ finally { if(e && e._camGain > 0){ e._camGain = 0; if(!e.dead && e.status.vulner
 
 const ST_FIT = {
 stockgeniusIcon:[0.92, -1.0, -1.9],
+spiritbondIcon:[1.25, -6.75, -6.75],
 pyramidIcon:[0.9, -0.27, -1.19],
 anvilIcon:[0.86, 0.98, -0.84],
 corruptIcon:[0.86, 0.98, -0.84],
@@ -39151,7 +39154,7 @@ const heroTotalHp = h => h.hp;
 const mirror = (e, k, v, keepZero) => { if(v > 0) e.passive[k] = v; else if(keepZero) e.passive[k] = '0'; else delete e.passive[k]; };
 const pressureOf = e => { const it = e.intent; if(!it || it.elx === 'vent' && false) return 0; const idx = ((e.turn || 1) - 1) % 5; return idx <= 3 ? Math.max(0, Math.min(3, idx - (e.status.ice || 0) - ((e.elv && e.elv.ventCut) | 0))) : 0; };
 const SYNC = {
-thornwood: e => { const r = EV(e).ring || 0; mirror(e, 'growthRing', r, true); e.passive.thorns = 3 + r; },
+thornwood: e => { const r = EV(e).ring || 0; mirror(e, 'growthRing', r, true); tfSyncTw(e, 3 + r); },
 vampirelord: e => mirror(e, 'chalice', EV(e).chal || 0, true),
 granitetitan: e => { const p = EV(e).plates || 0; if(p > 0){ e.passive.stonePlates = p; delete e.passive.crumbling; } else { delete e.passive.stonePlates; e.passive.crumbling = 1; } },
 juggernaut: e => { if(!e.dead){ mirror(e, 'pressure', pressureOf(e), true); if(e.intent && e.intent.elx === 'vent' && !e.intentDone) e.passive.overheated = 1; else delete e.passive.overheated; } },
@@ -39310,7 +39313,7 @@ case 'granitetitan': if(single && ev.plates > 0 && amount >= Math.max(1, Math.ro
 case 'phantomduel': ev.dmgBy = ev.dmgBy || {}; { const k = S.round + ':' + A.id; ev.dmgBy[k] = (ev.dmgBy[k] || 0) + Math.max(lost, 0); }
 if(t.status && t.status.intangible && !S._thornDmg && !C3_ACTING.has(t)) phCounter(t, A); break;
 case 'runeshaman': { const Y = 2 + 2 * NH(); if(ev.hr !== S.round){ ev.hr = S.round; ev.hits = 0; } ev.hits++; if(ev.hits % Y === 0 && ev.runes > 0){ ev.runes--; sync(t); if(!PREVIEW){ try { AX.sparks(t, ['#7ad8ff', '#fff06a'], 8, {dist:44, sz:4, shape:'glint', dur:480}); } catch(x){} updateUnit(t); } } break; }
-case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ t.passive.thorns = Math.min(hardOn() ? 6 : 5, (t.passive.thorns || (hardOn() ? 3 : 2)) + 1); if(!PREVIEW) updateUnit(t); } break;
+case 'cactuswarlord': ev.hc = (ev.hc || 0) + 1; if(ev.hc % 3 === 0){ tfSetTh(t, Math.min(hardOn() ? 6 : 5, (tfTh(t) || (t.tfMat ? 0 : (hardOn() ? 3 : 2))) + 1)); if(!PREVIEW) updateUnit(t); } break;
 }
 }
 if(lost > 0) gripProgress(t, lost);
@@ -39368,6 +39371,11 @@ const type = atkOf(it) || 'normal', L = formationLiving(); if(type !== 'back' &&
 if((typeof c3DuelTaunter === 'function' && c3DuelTaunter(e)) || dmTauntedBy(e) || (L[0] && L[0].status.taunt)) return r;
 const h = challengeTarget(e); if(!h) return r;
 const nm = typeof heroLabel === 'function' ? heroLabel(h.id) : h.name, txt = `Challenge: strikes <b>${nm}</b>, the hero who dealt him the most damage this round`;
+
+if(type === 'back'){ const B = ATK_TYPES.back, N = ATK_TYPES.normal;
+r.html = r.html.replace('at-back', 'at-normal').replace(ATK_SVG.back(.95), ATK_SVG.normal(.95));
+r.tipHtml = r.tipHtml.replace(ATK_SVG.back(.5), ATK_SVG.normal(.5)).replace(`<b>${B.name}</b> – ${B.desc}`, `<b>${N.name}</b> – hits the challenged hero`);
+r.tip = r.tip.replace(`${B.name} – ${B.desc}`, `${N.name} – hits the challenged hero`); }
 r.tip += (r.tip.endsWith(': ') ? '' : ', ') + txt.replace(/<[^>]+>/g, '');
 r.tipHtml += `<div class="tl"><span class="ti">${SVG.el_challenged || ''}</span><span>${txt}</span></div>`;
 } catch(x){}
@@ -39383,7 +39391,7 @@ const it = e.intent; if(!it) return v;
 if(e.elk === 'thornwood' && it.elx === 'smash') v += sc(e, 3 * (EV(e).ring || 0), true);
 else if(e.elk === 'granitetitan' && it.elx === 'fist') v += sc(e, 2 * (EV(e).plates || 0), true);
 else if(e.elk === 'juggernaut' && (it.elx === 'pw' || it.elx === 'fs' || !it.elx && it.name === 'Grind')) v += sc(e, (hardOn() ? 3 : 2) * pressureOf(e), atkOf(it) !== 'aoe');
-else if(e.elk === 'cactuswarlord' && it.elx === 'shed') v += sc(e, Math.max(0, (e.passive.thorns || 2) - (hardOn() ? 3 : 2)), false);
+else if(e.elk === 'cactuswarlord' && it.elx === 'shed') v += sc(e, Math.max(0, (e.tfMat ? tfTh(e) : (e.passive.thorns || 2)) - (hardOn() ? 3 : 2)), false);
 } catch(x){}
 return v; }; }
 
@@ -39538,7 +39546,7 @@ if(!e.dead && (ev.lost || 0) === 0 && !allHeroesDead()){ e.status.choking = 1; a
 break;
 case 'scarabqueen': if(it.elx === 'eggs'){ const n = Math.min(hardOn() ? 3 : 2, MAX_ENEMIES - alive().length); for(let k = 0; k < n; k++){ const g = makeEnemy(EGG_T, e.mult); g.summoner = e.id; addUnit(g, e); } await sleep(300); } break;
 case 'egg': { g_egg(e); if(e.passive.scarabEgg <= 0) await hatch(e); break; }
-case 'cactuswarlord': if(it.elx === 'shed'){ e.passive.thorns = hardOn() ? 3 : 2; updateUnit(e); } break;
+case 'cactuswarlord': if(it.elx === 'shed'){ tfSetTh(e, e.tfMat ? Math.min(tfTh(e), hardOn() ? 3 : 2) : (hardOn() ? 3 : 2)); updateUnit(e); } break;
 case 'miragedjinn': if(it.elx === 'shimmer' && !e.dead) await doShimmer(e); break;
 }
 } catch(x){ console.error('elites2 post', x); }
@@ -39815,6 +39823,13 @@ if(A.includes('fealty') && d.type === 'attack' && tg && !tg.hero && tg.key === '
 if(A.includes('fealty') && malHeralds().length){ let aoe = false; try { const s = stats(c); aoe = !!(s.aoe && ((s.dmg || 0) > 0 || (s.hits || 0) > 0)); } catch(x){} if(aoe) return true; }
 return false;
 }
+
+
+function malMayHitHerald(h, c){
+try { const e = malBoss(); if(!e || !malActive(e).includes('fealty') || !malHeralds().length) return false;
+const d = cardD(c); if(d.type !== 'attack') return false; const s = stats(c);
+if(typeof lowHpCard === 'function' && lowHpCard(c)){ const t = lowestHpEnemy(S.enemies.filter(x => !x.dead)); return !!(t && t.herald); }
+return !!(s.random || h.spec === 'drunkmaster'); } catch(x){ return false; } }
 function malCondemn(h){
 const e = malBoss(); if(!e || !h || h.dead || PREVIEW) return;
 e.malViol = e.malViol || {}; if(e.malViol[h.id]) return; e.malViol[h.id] = 1;
@@ -39824,17 +39839,22 @@ applyStatus(h, 'condemned', 1);
 const e = !PREVIEW && h && h.hero ? malBoss() : null, c = e && h.hand ? h.hand[i] : null;
 if(!c) return _pc.apply(this, arguments);
 const viol = malViolates(h, c, target);
-const r = await _pc.apply(this, arguments);
+const pm = S._malAtk; S._malAtk = cardD(c).type === 'attack' ? h : null;
+let r; try { r = await _pc.apply(this, arguments); } finally { S._malAtk = pm; }
 if(!h.hand.includes(c)){ e.malCnt = e.malCnt || {}; e.malCnt[h.id] = (e.malCnt[h.id] || 0) + 1; if(viol) malCondemn(h);
 try { if(!e.dead && (viol || (e.malCnt[h.id] === 3 && malActive(e).includes('haste')))) updateUnit(e); } catch(x){} }
 return r; }; }
+
+{ const _dd = dealDamage; dealDamage = function(t, amount){
+try { const h = S._malAtk; if(!PREVIEW && h && !S.dotTick && t && !t.hero && !t.dead && t.herald && S.actor === h){ const e = malBoss(); if(e && malActive(e).includes('fealty') && !(e.malViol || {})[h.id]){ malCondemn(h); try { updateUnit(e); } catch(x){} } } } catch(x){}
+return _dd.apply(this, arguments); }; }
 { const _et = enemyTurn; enemyTurn = async function(){
 const e = !PREVIEW ? malBoss() : null;
 if(e && malActive(e).includes('haste')) for(const h of heroList()) if(!h.dead && ((e.malCnt || {})[h.id] || 0) < 3) malCondemn(h);
 return _et.apply(this, arguments); }; }
 { const _rh = renderHand; renderHand = function(){ const r = _rh.apply(this, arguments);
 try { if(!PREVIEW){ const e = malBoss(), h = S.phase === 'hero' ? (typeof peekHero === 'function' && peekHero() || activeHero()) : null;
-document.querySelectorAll('#hand .card').forEach(el => el.classList.toggle('decreeViol', !!(e && h && el._card && malViolates(h, el._card, null)))); } } catch(x){}
+document.querySelectorAll('#hand .card').forEach(el => el.classList.toggle('decreeViol', !!(e && h && el._card && (malViolates(h, el._card, null) || malMayHitHerald(h, el._card))))); } } catch(x){}
 return r; }; }
 { const st = document.createElement('style'); st.textContent = '#hand .card.decreeViol{outline:2px solid #c8283a;outline-offset:-2px;box-shadow:0 0 10px #c8283a99}'; document.head.appendChild(st); }
 { const _at = atkTargets; atkTargets = function(e, it){ if(it && it.exec) return formationLiving().filter(h => (h.status.condemned || 0) > 0).map(h => [h, 1]); return _at.apply(this, arguments); }; }
@@ -47833,6 +47853,45 @@ return {id:uid++, type, tier, fleeting:!GEM_TYPES[type].noFleet && rng() < FLEET
 }
 
 
+
+
+
+const lowHpCard = c => { try { const d = c && cardD(c); return !!(d && d.ax && d.ax.lowHp); } catch(e){ return false; } };
+function lowestHpEnemy(A){ let b = null; for(const e of (A || [])){ if(!e || e.dead) continue; if(!b || e.hp < b.hp) b = e; } return b; }
+{ const _sp = swPick; swPick = function(c, A){ if(lowHpCard(c)){ const t = lowestHpEnemy(A); if(t) return t; } return _sp.apply(this, arguments); }; }
+
+{ const _cd = cardDesc; cardDesc = function(c){ let out = _cd.apply(this, arguments);
+try { if(lowHpCard(c) && !/lowest HP/.test(out)) out = out.replace(/(Deal (?:<b[^>]*>[^<]*<\/b>|\d+) damage)(?=[ .<])/, '$1 to the enemy with the lowest HP'); } catch(x){}
+return out; }; }
+
+
+
+
+
+SVG.spiritbondIcon = `<svg width="18" height="18" viewBox="0 0 54 54"><circle cx="19" cy="27" r="12" fill="none" stroke="#12403a" stroke-width="8"/><circle cx="35" cy="27" r="12" fill="none" stroke="#12403a" stroke-width="8"/><circle cx="19" cy="27" r="12" fill="none" stroke="#5ad8c8" stroke-width="4.5"/><circle cx="35" cy="27" r="12" fill="none" stroke="#ffd24a" stroke-width="4.5"/><path d="M27 17.2A12 12 0 0 1 27 36.8A12 12 0 0 1 27 17.2Z" fill="#5ad8c8" fill-opacity=".35"/><path d="M27 17.4A12 12 0 0 0 23.6 20" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="1.4" stroke-linecap="round"/><path d="M35 15.1A12 12 0 0 1 43 20" fill="none" stroke="#fff" stroke-opacity=".4" stroke-width="1.4" stroke-linecap="round"/></svg>`;
+const SPB_COL = {wolf:'#8fb4ff', bear:'#e8a560', deer:'#ffd86a', raven:'#c49bff', spider:'#7fe05a'};
+const SPB_LINE = {wolf:v => `+${v.weak} Weak${v.vuln === v.weak ? ' and Vulnerable' : ` and +${v.vuln} Vulnerable`}`, bear:v => `+${v.block} Block`, deer:v => `+${v.heal} heal`, raven:v => `+${v.draw} draw`, spider:v => `+${v.poison} Poison`};
+const spbFxNow = u => (u && u.m2 && u.m2.bondFx) || (() => { const b = M2_BOND; return {wolf:{...b.wolf}, bear:{...b.bear}, deer:{...b.deer}, raven:{...b.raven}, spider:{...b.spider}}; })();
+const spbHtml = (n, u) => { const f = spbFxNow(u);
+return `<b>Spirit Bond ${n}</b>Your next ${n} played Spirit Card${n > 1 ? 's' : ''} get:` + Object.keys(SPB_LINE).map(k => `<br><span style="color:${SPB_COL[k]};font-weight:800">${k[0].toUpperCase() + k.slice(1)}</span>: ${SPB_LINE[k](f[k])}`).join(''); };
+STATUS.spiritbond = {icon:'spiritbondIcon', locked:true, tip:(n, u) => `Spirit Bond ${n}: your next ${n} played Spirit Card${n > 1 ? 's' : ''} get a bonus per Spirit.`};
+document.addEventListener('mouseover', e => { try { const t = e.target && e.target.closest && e.target.closest('.s-spiritbond'); if(!t) return;
+const h = Object.values(S.heroes).find(x => x.spec === 'druid' && x.status && x.status.spiritbond); if(h) t._tipHtml = spbHtml(h.status.spiritbond, h); } catch(x){} }, true);
+STATUS_LABEL.spiritbond = 'Spirit Bond'; try { LOCKED_BUFFS.add('spiritbond'); } catch(e){}
+GLOSS_STATUS.push(['spiritbondIcon', 'Spirit Bond (Druid)', 'The number is how many of your next played Spirit Cards (any Spirit) still get their Spirit Bond bonus: Wolf Weak and Vulnerable, Bear Block, Deer heal, Raven draw, Spider Poison. Each played Spirit Card uses up 1. Stacks.']);
+
+const SPB_KEYS = () => Object.values(M2_SPIRITS).map(x => x.card);
+function spbSync(h){
+try {
+if(!h || h.spec !== 'druid' || !h.m2 || typeof PREVIEW !== 'undefined' && PREVIEW) return;
+const M = h.m2; if(M.bondN && M.bondFight !== (S.fight || 0)) M.bondN = 0;
+if(M.bondN > 0) h.status.spiritbond = M.bondN; else delete h.status.spiritbond;
+} catch(e){}
+}
+{ const _uu = updateUnit; updateUnit = function(u){ spbSync(u); return _uu.apply(this, arguments); };
+const _rh = renderHand; renderHand = function(){ try { for(const h of living()) spbSync(h); } catch(e){} return _rh.apply(this, arguments); }; }
+
+
 const SFG_ARTS = {
 "sfg_shakedown": "<circle cx='27' cy='27' r='24' fill='#2a1414'/><path d='M10 8L20 22L27 16L34 22L44 8L48 50H6Z' fill='#3a3a4a' stroke='#0a0614' stroke-width='2' stroke-linejoin='round'/><path d='M20 22L27 16L34 22L27 30Z' fill='#f0f0f0' stroke='#0a0614' stroke-width='1.5'/><path d='M27 30L24 46L27 50L30 46Z' fill='#c0392b' stroke='#0a0614' stroke-width='1.5' stroke-linejoin='round'/><g transform='translate(36 16) rotate(200) scale(.9)'><rect x='-16' y='-6' width='10' height='12' fill='#c0392b' stroke='#0a0614' stroke-width='2' stroke-linejoin='round'/><rect x='-8' y='-9' width='20' height='18' rx='5' fill='#ffcf9a' stroke='#0a0614' stroke-width='2' stroke-linejoin='round'/><path d='M-2-9V-3M4-9V-3M10-8V-3' stroke='#0a0614' stroke-width='1.4'/><path d='M-5-6Q-2-8 1-6' stroke='#fff' stroke-width='1.2' fill='none'/></g><circle cx='10' cy='44' r='4' fill='#ffcf3a' stroke='#0a0614' stroke-width='2' stroke-linejoin='round'/><circle cx='10' cy='44' r='2.4' fill='none' stroke='#b8860b' stroke-width='1.2'/><path d='M7.8 43.2Q8.4 41.6 10 41.4' stroke='#fff6c0' stroke-width='1' fill='none' opacity='.8'/><circle cx='46' cy='40' r='4' fill='#ffcf3a' stroke='#0a0614' stroke-width='2' stroke-linejoin='round'/><circle cx='46' cy='40' r='2.4' fill='none' stroke='#b8860b' stroke-width='1.2'/><path d='M43.8 39.2Q44.4 37.6 46 37.4' stroke='#fff6c0' stroke-width='1' fill='none' opacity='.8'/><circle cx='40' cy='50' r='3.5' fill='#ffcf3a' stroke='#0a0614' stroke-width='2' stroke-linejoin='round'/><circle cx='40' cy='50' r='2.1' fill='none' stroke='#b8860b' stroke-width='1.2'/><path d='M38.1 49.3Q38.6 47.9 40 47.7' stroke='#fff6c0' stroke-width='1' fill='none' opacity='.8'/><path d='M6 14l-3-3M48 26l4-2' stroke='#fff' stroke-width='1.6' stroke-linecap='round'/>",
 "sfg_grease": "<circle cx='27' cy='27' r='24' fill='#1e2a14'/><path d='M8 40Q8 30 16 30H38Q44 30 44 26Q44 22 48 22Q50 30 46 36Q40 44 28 44H8Z' fill='#ffcf9a' stroke='#0a0614' stroke-width='2' stroke-linejoin='round'/><path d='M14 30Q14 24 20 24M22 30Q22 22 28 22M30 30Q30 23 36 23' stroke='#0a0614' stroke-width='1.6' fill='none'/><circle cx='24' cy='14' r='7' fill='#ffcf3a' stroke='#0a0614' stroke-width='2' stroke-linejoin='round'/><circle cx='24' cy='14' r='4.2' fill='none' stroke='#b8860b' stroke-width='1.2'/><path d='M20.1 12.6Q21.2 9.8 24 9.4' stroke='#fff6c0' stroke-width='1' fill='none' opacity='.8'/><path d='M36 6Q32 14 36 16Q40 14 36 6Z' fill='#3a3a2a' stroke='#0a0614' stroke-width='1.5' stroke-linejoin='round'/><path d='M35 12Q35 14 36 14' stroke='#c8c8a0' stroke-width='1'/>",
@@ -48520,7 +48579,7 @@ const ev = EV(e), Y = 2 + 2 * NH(), tot = ev.hr === S.round ? ev.hits | 0 : 0, r
 return {tot, n:wrap(tot, Y), max:Y, off:runes <= 0,
 tip:`Team hits this round: ${wrap(tot, Y)}/${Y}. Every hit by any hero counts (area and random hits too, Poison and Burn do not). Every ${Y} hits ground 1 Storm Rune (${runes} now). Resets each round.${runes <= 0 ? ' No Storm Runes to ground right now.' : ''}`}; }},
 cactuswarlord: {col:'#9adf5a', icon:() => 'el_bristling', get:e => {
-const ev = EV(e), tot = ev.hc | 0, th = (e.passive && e.passive.thorns) | 0, cap = hardOn() ? 6 : 5;
+const ev = EV(e), tot = ev.hc | 0, th = tfTh(e), cap = hardOn() ? 6 : 5;
 return {tot, n:wrap(tot, 3), max:3, off:th >= cap,
 tip:`Team hits this fight: ${wrap(tot, 3)}/3. Every hit by any hero counts (area and random hits too, Poison and Burn do not). Every 3rd hit grows his Thorns by 1 (max ${cap}, now ${th}). Whirling Scimitars reset the Thorns, not the count.${th >= cap ? ' Thorns are at the maximum.' : ''}`}; }}
 };
@@ -49852,8 +49911,9 @@ if(CARDS.danceofdeath) CARDS.danceofdeath.ax = {...CARDS.danceofdeath.ax, danceE
 
 
 const GM4_TIERS = {bolstergem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, malicegem:{1:15, 2:25, 3:40, 4:55, 5:75, 6:100}, resonancegem:{2:15, 3:25, 4:40, 5:60, 6:90}};
-const gm4Pc = g => { const b = (GM4_TIERS[g.type] || {})[g.tier] || 0; return g.fleeting ? Math.min(100, b * FLEET_MULT) : b; };
-const gm4Up = (v, pct) => v + Math.max(1, Math.ceil(v * pct / 100 - 1e-9));
+
+const gm4Pc = g => { const b = (GM4_TIERS[g.type] || {})[g.tier] || 0; return (g.fleeting ? Math.min(100, b * FLEET_MULT) : b) + 0.001; };
+const gm4Up = (v, pct) => { const ip = Math.floor(pct + 1e-6), n = Math.max(1, Math.round((pct - ip) * 1000)); return v + Math.max(n, Math.ceil(v * ip / 100 - 1e-9)); };
 const GM4_NAMES = {bolstergem:'Bolster', malicegem:'Malice', resonancegem:'Equilibrium'};
 
 
@@ -52328,6 +52388,74 @@ if(now - (daSndT[key] || 0) > 250){ daSndT[key] = now; setTimeout(() => { try { 
 } catch(e){}
 return r; }; }
 }
+
+
+
+
+{ const RG_ARC = 'M-3 -10 Q-3 -3 -10 -3 M3 -10 Q3 -3 10 -3 M-3 10 Q-3 3 -10 3 M3 10 Q3 3 10 3';
+const RG_SVG = `<svg width="34" height="34" viewBox="-15 -15 30 30"><path d="${RG_ARC}" stroke="#2a0606" stroke-width="7" fill="none" stroke-linecap="round"/>`
++ `<path d="${RG_ARC}" stroke="#ff4a3a" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M-4.5-9Q-4.5-5-8-4.5" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".45"/></svg>`;
+const st = document.createElement('style');
+st.textContent = '.ragefx.loop.rg2{left:64%;top:12px;z-index:8;animation:rg2Pop .5s cubic-bezier(.3,1.6,.5,1) both,rg2Pulse 1.6s ease-in-out .5s infinite}'
++ '.ragefx.rg2>svg{display:block}'
++ '@keyframes rg2Pop{0%{transform:translate(-30%,6px) scale(.2) rotate(-20deg);opacity:0}100%{transform:translate(-30%,-6px) scale(1) rotate(0);opacity:1}}'
++ '@keyframes rg2Pulse{0%,100%{transform:translate(-30%,-6px) scale(1) rotate(0);opacity:1}45%{transform:translate(-30%,-8px) scale(1.12) rotate(4deg);opacity:.85}}';
+document.head.appendChild(st);
+const rgOn = u => { if(u.dead || !inCombat()) return false;
+if(u.hero){ const A = alive(); return !!(A[0] && A[0].status.etaunt && !A[0].status.intangible); }
+return (u.status && u.status.taunted > 0) || (!!tauntHero() && !c3DuelTaunter(u)); };
+syncRage = function(u){ if(PREVIEW || !u || !u.el) return;
+try { const sp = u.el.querySelector('.sprite') || u.el;
+sp.querySelectorAll('.ragefx.loop:not(.rg2)').forEach(e => e.remove());
+const r = sp.querySelector('.ragefx.rg2:not(.out)'), on = rgOn(u);
+if(on && !r){ const e = document.createElement('div'); e.className = 'ragefx loop rg2'; e.innerHTML = RG_SVG; sp.appendChild(e); }
+else if(!on && r){ r.classList.add('out'); const a = r.animate([{opacity:getComputedStyle(r).opacity}, {opacity:0}], {duration:320, easing:'ease-in', fill:'forwards'});
+a.onfinish = () => r.remove(); setTimeout(() => r.remove(), 600); } } catch(e){} };
+
+const _tfx = DBF_FX.taunted; DBF_FX.taunted = function(u, c, d){
+if(u && !u.hero && u.el){ try { AX.flash(u, c, {delay:(d || 0) + 120, b:1.2}); syncRage(u); } catch(e){} return; }
+return _tfx.apply(this, arguments); }; }
+
+
+
+
+{ const tSeen = new WeakMap(), tFx = new WeakMap();
+const _fx = DBF_FX.taunted; DBF_FX.taunted = function(u){ try { tFx.set(u, performance.now()); } catch(e){} return _fx.apply(this, arguments); };
+const _uu = updateUnit; updateUnit = function(u){
+const r = _uu.apply(this, arguments);
+try { if(u && !u.hero && u.status){ const on = (u.status.taunted || 0) > 0, was = !!tSeen.get(u); tSeen.set(u, on);
+if(on && !was && !PREVIEW && !u.dead && u.el && u.el.isConnected && !gxOff() && performance.now() - (tFx.get(u) || 0) > 600){
+try { DBF_FX.taunted(u, DBF_COL.taunted || '#ff4a3a', 40); } catch(e){}
+const now = performance.now(); if(now - (daSndT.taunted || 0) > 250){ daSndT.taunted = now; setTimeout(() => { try { AUDIO.sfx('dbf', {k:'taunted'}); } catch(e){} }, 40); } } } } catch(e){}
+return r; }; }
+
+
+
+
+
+const tfTh = e => e ? (e.tfMat ? (e.status.thorns | 0) : ((e.passive && e.passive.thorns) | 0)) : 0;
+function tfSetTh(e, v){ if(e.tfMat){ if(v > 0) e.status.thorns = v; else delete e.status.thorns; } else e.passive.thorns = v; }
+function tfSyncTw(e, want){
+if(!e.tfMat){ e.passive.thorns = want; e.tfLast = want; return; }
+const d = want - (e.tfLast == null ? want : e.tfLast); e.tfLast = want;
+if(d){ const n = Math.max(0, (e.status.thorns | 0) + d); if(n > 0) e.status.thorns = n; else delete e.status.thorns; } }
+const TF_CORE = new Set(['thornwood', 'cactuswarlord']);
+
+function tfCore(u){ return !!(u && !u.hero && !u.echo && (u.boss || u.elite || TF_CORE.has(u.elk) || (S.special && (S.special.boss || S.special.parts)))); }
+function tfFree(u, k){ return !!(u && !u.hero && k === 'thorns' && !u.echo && !u.tfMat && !tfCore(u) && u.passive && u.passive.thorns > 0); }
+function tfEchoMirror(e){ try { e.passive = e.passive || {}; Object.defineProperty(e.passive, 'thorns', {get:() => (e.status && e.status.thorns) | 0, set:() => {}, enumerable:true, configurable:true}); } catch(x){} }
+{ const _lk = isLockedBuff;
+isLockedBuff = function(u, k){ if(tfFree(u, k)) return false; return _lk.apply(this, arguments); }; }
+{ const _sb = sbLocked;
+sbLocked = function(u, k){ if(tfFree(u, k)) return false; return _sb.apply(this, arguments); }; }
+{ const _pe = plEnemyBuffs;
+plEnemyBuffs = function(e){
+if(e && e.echo && !e.hero) tfEchoMirror(e);
+else if(tfFree(e, 'thorns')){
+if(!PREVIEW){ e.status = e.status || {}; e.tfLast = e.elk === 'thornwood' ? e.passive.thorns : e.tfLast; e.status.thorns = (e.status.thorns || 0) + e.passive.thorns; e.passive.thorns = 0; e.tfMat = 1; try { updateUnit(e); } catch(x){} }
+else { const L = _pe(e); if(!L.includes('thorns')) L.push('thorns'); return L; }
+}
+return _pe.apply(this, arguments); }; }
 
 
 
@@ -55177,13 +55305,20 @@ w.onerror = () => { CR.worker = null; };
 w.postMessage({k:'cfg', on:crOn(), url:crUrl(), sid:CR.sid, stall:CR.STALL});
 const beat = () => { try { if(!CR.worker) return; const t0 = performance.now(), n = ++CR.hbN, m = {k:'hb', ctx:crCtx(), crumbs:CR.crumbs.slice(-30), cur:CR.cur};
 if(n % 5 === 1){ const raw = crSlotRaw(); if(raw !== CR.lastSnap){ CR.lastSnap = raw; m.snap = raw; } m.log = crLogTail();
-try { localStorage.setItem(CR.ALIVE_KEY, JSON.stringify({sid:CR.sid, t:Date.now(), clean:0, slot:C3SV.slot, ph:S.phase, room:S.room || 0, ver:m.ctx.ver})); } catch(e){} }
+try { localStorage.setItem(CR.ALIVE_KEY, JSON.stringify({sid:CR.sid, t:Date.now(), clean:CR.closing ? 1 : 0, slot:C3SV.slot, ph:S.phase, room:S.room || 0, ver:m.ctx.ver})); } catch(e){} }
 w.postMessage(m); CR.hb++; CR.hbMs += performance.now() - t0; } catch(e){} };
 setInterval(beat, 1000); beat();
 document.addEventListener('visibilitychange', () => { if(!CR.worker) return; if(document.hidden) CR.worker.postMessage({k:'pause'}); else { CR.worker.postMessage({k:'resume'}); beat(); } });
 if(document.hidden) w.postMessage({k:'pause'});
-addEventListener('pagehide', () => { try { const a = JSON.parse(localStorage.getItem(CR.ALIVE_KEY) || '{}'); if(a.sid === CR.sid){ a.clean = 1; localStorage.setItem(CR.ALIVE_KEY, JSON.stringify(a)); } } catch(e){} });
+addEventListener('pagehide', crMarkClean);
 } catch(e){ console.warn('crash watchdog', e); }
+}
+
+
+function crMarkClean(){ CR.closing = 1; try { const a = JSON.parse(localStorage.getItem(CR.ALIVE_KEY) || '{}'); if(a.sid === CR.sid){ a.clean = 1; localStorage.setItem(CR.ALIVE_KEY, JSON.stringify(a)); } } catch(e){} }
+if(typeof GODOT !== 'undefined' && GODOT){
+const _gs = GD.send; GD.send = function(cmd){ if(cmd === 'quit') crMarkClean(); return _gs.apply(this, arguments); };
+GD.on('bye', () => crMarkClean());
 }
 
 async function crRecover(){
@@ -56665,6 +56800,9 @@ SVG.vulnIcon = `<svg width="18" height="18" viewBox="0 0 40 40"><path d="M19 3L1
 
 
 const SI2 = {
+
+burnIcon:`<svg width="18" height="18" viewBox="0 0 40 40"><g transform="translate(20 19.4) scale(.95) translate(-20 -20)"><path d="M20 2C24 8.5 27 12 27.4 17.4C29 15 30 12.6 30.6 9.6C34.6 15 35.6 21.5 33.4 27.5C31.2 33.8 26 37.6 20 37.6C14 37.6 8.8 33.8 6.6 27.5C4.4 21.5 5.4 15 9.4 9.6C10 12.6 11 15 12.6 17.4C13 12 16 8.5 20 2Z" fill="#e8301a" stroke="#24080a" stroke-width="2.4" stroke-linejoin="round"/><path d="M20 11C22.6 15.6 24.8 18.4 25 22.6C26.4 21 27.2 19.4 27.6 17.6C30.4 21.6 30.8 26 29.2 29.4C27.6 32.8 24.2 35 20 35C15.8 35 12.4 32.8 10.8 29.4C9.2 26 9.6 21.6 12.4 17.6C12.8 19.4 13.6 21 15 22.6C15.2 18.4 17.4 15.6 20 11Z" fill="#ff8a1e"/><path d="M20 21C22.6 24.6 24.4 27.2 24 30C23.6 32.4 22 33.6 20 33.6C18 33.6 16.4 32.4 16 30C15.6 27.2 17.4 24.6 20 21Z" fill="#ffe066"/><path d="M9 26C9.4 29 10.6 31 12.4 32.6" stroke="#ffb08a" stroke-width="1.2" fill="none" stroke-linecap="round" opacity=".6"/></g></svg>`,
+iceIcon:`<svg width="18" height="18" viewBox="0 0 40 40"><g transform="translate(20 19.4) scale(.95) translate(-20 -20)"><path d="M20 20L20 3.5M20 10.5L12.5 8M20 10.5L27.5 8M20 20L34.3 11.7M28.2 15.2L26.7 7.5M28.2 15.2L34.2 20.5M20 20L34.3 28.2M28.2 24.8L34.2 19.5M28.2 24.8L26.7 32.5M20 20L20 36.5M20 29.5L27.5 32M20 29.5L12.5 32M20 20L5.7 28.3M11.8 24.8L13.3 32.5M11.8 24.8L5.8 19.5M20 20L5.7 11.7M11.8 15.2L5.8 20.5M11.8 15.2L13.3 7.5" stroke="#0c1a30" stroke-width="6.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><path d="M20 20L20 3.5M20 10.5L12.5 8M20 10.5L27.5 8M20 20L34.3 11.7M28.2 15.2L26.7 7.5M28.2 15.2L34.2 20.5M20 20L34.3 28.2M28.2 24.8L34.2 19.5M28.2 24.8L26.7 32.5M20 20L20 36.5M20 29.5L27.5 32M20 29.5L12.5 32M20 20L5.7 28.3M11.8 24.8L13.3 32.5M11.8 24.8L5.8 19.5M20 20L5.7 11.7M11.8 15.2L5.8 20.5M11.8 15.2L13.3 7.5" stroke="#bff0ff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/><polygon points="22.5 15.7 25 20 22.5 24.3 17.5 24.3 15 20 17.5 15.7" fill="#3aa6e0" stroke="#0c1a30" stroke-width="1.8" stroke-linejoin="round"/><path d="M18.2 18.4L20 17.4" stroke="#e8fbff" stroke-width="1" stroke-linecap="round" opacity=".7"/></g></svg>`,
 weakIcon:`<svg width="18" height="18" viewBox="0 0 40 40" stroke-linejoin="round"><path d="M8.6 25.6L19.6 14.6L22.4 15.4L21.5 17.6L24.6 20.2L13.4 31.4Z" fill="#d6c2ff" stroke="#1e1030" stroke-width="2.4"/><path d="M11 25.4L19.4 17" stroke="#fbf6ff" stroke-width="1.6" fill="none" stroke-linecap="round"/><path d="M26 15.6L29.6 14.6L28.8 17.4L32.6 18.8L33.2 36Z" fill="#c4adff" stroke="#1e1030" stroke-width="2.4"/><path d="M28 18.6L31 32" stroke="#f4eeff" stroke-width="1.3" fill="none" stroke-linecap="round"/><path d="M5.4 34.6L9.6 30.4" stroke="#2a1206" stroke-width="6.6" fill="none" stroke-linecap="round"/><path d="M5.4 34.6L9.6 30.4" stroke="#8a5428" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M6.4 24.6L15.4 33.6" stroke="#2a1206" stroke-width="6.6" fill="none" stroke-linecap="round"/><path d="M6.4 24.6L15.4 33.6" stroke="#f0c24a" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M8 25.4L10.8 28.2" stroke="#fff2b0" stroke-width="1.1" fill="none" stroke-linecap="round"/><path d="M35.5 9L37.5 6.5M31.5 8.5L32 5.5" stroke="#ff8ab0" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>`,
 brittleIcon:`<svg width="18" height="18" viewBox="0 0 40 40" stroke-linejoin="round"><path d="M18.1 2.5L15.4 2.8L12.6 3.2L9.8 3.8L7.1 4.4L4.4 5.2L4.9 8.2L19.4 14.6L20.3 2.3Z" fill="#2f8cc0" stroke="#08263a" stroke-width="2.2"/><path d="M19.4 14.6L20.1 5.1L18.4 5.2L15.8 5.6L13.1 6L10.4 6.5L7.8 7.1L7.6 7.2L7.7 7.7L8.2 9.6Z" fill="#c4f2ff"/><path d="M8.6 8.3L12 6.4" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".95"/><path d="M34.7 6.9L34.7 3.7L31.9 3.4L29.1 3.3L26.3 3.2L23.5 3.2L22.8 3.3L21.5 15.6L34.5 9.9Z" fill="#2f8cc0" stroke="#08263a" stroke-width="2.2"/><path d="M21.5 15.6L31.4 11.2L31.7 9.7L31.9 6.7L31.9 6.2L31.7 6.2L29 6.1L26.3 6L23.6 6L22.5 6.1Z" fill="#8fdcf6"/><path d="M29.9 25.7L31.9 22.9L33.6 19.9L35.1 17L36.4 14L36.4 13.7L22.5 16.4L29.6 26.1Z" fill="#2f8cc0" stroke="#08263a" stroke-width="2.2"/><path d="M22.5 16.4L27.8 23.8L29.5 21.3L31.2 18.6L32.6 15.8L33.2 14.4Z" fill="#a8e8fb"/><path d="M16.8 35.9L19 39.2L21.9 36.4L24.5 33.5L26.9 30.6L28.7 28.1L21.1 18.8L15.4 33.6Z" fill="#2f8cc0" stroke="#08263a" stroke-width="2.2"/><path d="M21.1 18.8L16.8 30.2L17.2 31.2L19.1 34.4L19.4 34.8L19.9 34.4L22.4 31.7L24.6 28.9L26.6 26.2L26.8 25.9Z" fill="#8fdcf6"/><path d="M9.7 27L11.7 29.9L14 32.9L14.9 33.8L17.6 18.2L8.3 24.7Z" fill="#2f8cc0" stroke="#08263a" stroke-width="2.2"/><path d="M17.6 18.2L10.6 23.1L12 25.4L14 28.3L15.5 30.2Z" fill="#b8eefd"/><path d="M2.8 10L3.7 13.1L4.9 16.2L6.4 19.2L8.1 22.1L8.6 22.9L17.5 15.9L2.8 9.9Z" fill="#2f8cc0" stroke="#08263a" stroke-width="2.2"/><path d="M17.5 15.9L6.1 11.2L6.4 12.2L7.5 15.1L8.8 17.9L10.4 20.6L10.8 21.1Z" fill="#9ae2f8"/><path d="M6.6 13.4L8.4 19.2" stroke="#fff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".95"/><path d="M2 1.8L6.6 1.2L4.4 5.6Z" fill="#c4f2ff" stroke="#08263a" stroke-width="1.4"/><path d="M35 1.2L39 2.8L35.4 6Z" fill="#8fdcf6" stroke="#08263a" stroke-width="1.4"/><path d="M36 23.4L39.2 26.4L35.2 27.2Z" fill="#c4f2ff" stroke="#08263a" stroke-width="1.4"/><path d="M1 24.2L4.6 22.8L4 27.4Z" fill="#8fdcf6" stroke="#08263a" stroke-width="1.4"/><path d="M17.9 17L19.5 14.6L21.1 17L19.5 19.4Z" fill="#fff"/></svg>`,
 tauntedIcon:`<svg width="18" height="18" viewBox="0 0 40 40" stroke-linecap="round" stroke-linejoin="round"><path d="M17 5.5Q16.4 16.4 5.5 17M23 5.5Q23.6 16.4 34.5 17M17 34.5Q16.4 23.6 5.5 23M23 34.5Q23.6 23.6 34.5 23" stroke="#3a0404" stroke-width="8.2" fill="none"/><path d="M17 5.5Q16.4 16.4 5.5 17M23 5.5Q23.6 16.4 34.5 17M17 34.5Q16.4 23.6 5.5 23M23 34.5Q23.6 23.6 34.5 23" stroke="#ff4a2a" stroke-width="4.6" fill="none"/><path d="M15.6 8.5Q15.2 14.2 10 15.4M24.4 8.5Q24.8 14.2 30 15.4" stroke="#ffb48a" stroke-width="1.3" fill="none" opacity=".9"/></svg>`,
@@ -56858,6 +56996,7 @@ w.insertAdjacentHTML('beforeend', `<button class="anf-tag b-no" tabindex="-1">${
 el.onclick = () => showUpgradePreview(c, () => { const oe = makeCard(c); dispatch({t:'ev', op:'forge', h:cur.id, card:c.id, stat:'up'});
 gxUpgradeFx(oe, () => { const nc = cur.deck.find(x => x.id === c.id); return nc && nc.upgraded ? makeCard(nc) : null; }); });
 } else w.classList.add('vo');
+{ const tg = w.querySelector('button.anf-tag'); if(tg) tg.onclick = ev => { ev.stopPropagation(); el.click(); }; }
 grid.appendChild(w);
 });
 }
@@ -60047,7 +60186,7 @@ case 'bramblegolem': if(pre.grip && !ev.grip && !t.dead && t.status && t.status.
 case 'lichking': if(t.hp < pre.hp) F.lichHit = true; break;
 case 'phantomduel': if(Object.keys(ev.cnt || {}).length > pre.cnt) F.duelEG = true; break;
 case 'greatclock': if(pre.h === 0 && (ev.h | 0) > 0 && ev.back === S.round) { F.tollBack = (F.tollBack | 0) + 1; if(F.tollBack >= 2) achEmit('hit', {k:'tollBack2'}); } break;
-case 'cactuswarlord': if(t.passive && t.passive.thorns > 3) F.thorns4 = true; break;
+case 'cactuswarlord': if(tfTh(t) > 3) F.thorns4 = true; break;
 }
 }
 
@@ -60082,7 +60221,7 @@ if(e.elk === 'vampirelord' && it.elx === 'drink' && pre.c > 0 && e.hp > pre.hp) 
 if(e.elk === 'colossalworm' && it.elx === 'devour' && e.status && e.status.choking) achEmit('ea', {k:'choke', e});
 if(e.elk === 'egg' && e.dead) F.egg = true;
 if(e.elk === 'miragedjinn' && it.elx === 'shimmer' && !e.dead){ F.mirShim = true; }
-if(e.elk === 'cactuswarlord' && e.passive && e.passive.thorns > 3) F.thorns4 = true; } } catch(x){}
+if(e.elk === 'cactuswarlord' && tfTh(e) > 3) F.thorns4 = true; } } catch(x){}
 return r; }; }
 { const _et = enemyTurn; enemyTurn = async function(){
 try { if(achF()){ const c = (S.enemies || []).find(o => o.elk === 'conductor' && !o.dead); if(c && c.elv && c.elv.bridge) achF().bridgeN++; } } catch(e){}
@@ -64366,7 +64505,7 @@ st.textContent = `@font-face{font-family:'KLilita';font-weight:400;font-display:
 .unit.player .uname .who{display:inline-block;font:400 14px ${F}!important;letter-spacing:.3px;color:#fff3d8;white-space:nowrap;margin-top:3px!important;
   background:${WOOD};border:2.5px solid ${K};border-radius:5px;padding:0 9px 1px;box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 3px 0 ${K};text-shadow:${OL}!important}
 .unit.player .uname .who:empty{display:none}
-.unit.player.active .uname .who{color:#ffd860;box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 3px 0 ${K},0 0 0 2px #ffcf3a}
+.unit.player.active .uname .who{color:#ffd860;box-shadow:inset 0 2px 0 rgba(255,220,170,.2),0 0 0 2px #ffcf3a,0 0 7px 2px rgba(255,207,58,.45),0 5px 0 ${K}}   /* 20.12.: Goldrand vor dem Schlagschatten, damit er auch unten leuchtet */
 .unit.player.dead .uname .who{filter:grayscale(1) brightness(.6);opacity:.75}`;
 
 
@@ -69747,7 +69886,7 @@ let sxTipsOn = false;
 function nmSxTips(){
 if(sxTipsOn || typeof STATUS === 'undefined') return; sxTipsOn = true;
 for(const k of Object.keys(SX_TIP)){ const d = STATUS[k]; if(!d) continue;
-const tx = (n, u) => SX_TIP[k](Number(n) || 0) + (u.nmSiT && u.nmSiT[k] !== undefined ? ' Stolen by Siphoning.' : '');
+const tx = (n, u) => (k === 'thorns' && !(u.nmSiT && u.nmSiT.thorns !== undefined) ? `Thorns ${Number(n) || 0}: every time you hit it, you take ${Number(n) || 0} damage.` : SX_TIP[k](Number(n) || 0)) + (u.nmSiT && u.nmSiT[k] !== undefined ? ' Stolen by Siphoning.' : '');
 const _t = d.tip; d.tip = function(n, u){ return sxEnemy(u) ? tx(n, u) : (typeof _t === 'function' ? _t.apply(this, arguments) : _t); };
 if(d.tipHtml){ const _h = d.tipHtml; d.tipHtml = function(n, u){ return sxEnemy(u) ? tx(n, u) : _h.apply(this, arguments); }; }
 }
@@ -73498,7 +73637,9 @@ const cardEls = () => [...document.querySelectorAll('#hand .card')].filter(el =>
 const cardEl = k => cardEls().find(el => el._card.key === k) || null;
 const bannerUp = () => { const b = document.getElementById('banner'); return !!(b && b.classList.contains('show') && parseFloat(getComputedStyle(b).opacity) > .05); };
 const now = () => performance.now();
-function calm(){ const ok = G.on && S.phase === 'hero' && !busy() && !bannerUp() && !((typeof DRAG !== 'undefined' && DRAG.active)); if(!ok){ G.calmAt = 0; return false; } if(!G.calmAt) G.calmAt = now(); return now() - G.calmAt > 380; }
+
+const rowSettling = () => [...document.querySelectorAll('#enemySide .unit')].some(e => e._c3col || e._c3anim);
+function calm(){ const ok = G.on && S.phase === 'hero' && !busy() && !bannerUp() && !((typeof DRAG !== 'undefined' && DRAG.active)) && !rowSettling(); if(!ok){ G.calmAt = 0; return false; } if(!G.calmAt) G.calmAt = now(); return now() - G.calmAt > 380; }
 const hl = html => { try { return hsPassiveColor(html); } catch(e){ return html; } };
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 const stageEl = () => document.getElementById('stage');
@@ -73543,8 +73684,12 @@ holes:() => [document.querySelector('#gsBag .gxt'), gemTarget()].filter(Boolean)
 when:() => gemScreenOn() && !busy() && !!document.querySelector('#gsBag .gxt') && !!gemTarget(), done:() => { if(gemmed()){ if(!G.gemAt) G.gemAt = now(); return true; } return false; }},
 {id:'slots', w:250, slot:[{x:28, y:318}], text:'Each card has 1 gem slot per rarity step. Only a Campfire can take a gem out again.', btn:'Next', block:true, holes:() => [gemmedEl()].filter(Boolean),
 when:() => gemScreenOn() && !busy() && gemmed() && G.gemAt && now() - G.gemAt > 1300},
-{id:'fuse', w:250, slot:[{x:28, y:318}], mark:['fuse'], text:'Found 3 gems of the same rarity? Fuse them in this tab into 1 gem of the next rarity.', btn:'Next', block:true, holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
-when:() => gemScreenOn() && !busy()},
+{id:'fuse', w:250, slot:[{x:28, y:318}], mark:['fuse'], text:'This is the Fuse tab. Click it to combine gems.', holes:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]')].filter(Boolean),
+arrow:() => [document.querySelector('#gsTabs .gxtab[data-m="fuse"]'), document.getElementById('gsFuseView') || document.getElementById('gsBag')],
+when:() => gemScreenOn() && !busy(),
+done:() => { if(gsMode !== 'fuse') return false; if(!G.fuseGiven){ G.fuseGiven = true; const h = hero(); for(let i = 0; i < 3; i++) h.gems.push({id:uid++, type:'damage', tier:1, fleeting:false}); try { renderGemScreen(); } catch(e){} } return true; }},
+{id:'fuse2', w:250, slot:[{x:28, y:318}], text:'Fuse 3 gems of the same rarity into 1 gem of the next rarity. Pick all 3, then press Fuse. 3 of the same kind stay that kind, mixed kinds turn random.',
+holes:() => [document.querySelector('#gsFuseView .gxf')].filter(Boolean), when:() => gemScreenOn() && !busy() && gsMode === 'fuse' && !!document.querySelector('#gsFuseView .gxf'), done:() => !!G.fused},
 {id:'leave', w:250, slot:[{x:28, y:318}], text:'All set. Press Leave to head into the next fight.', holes:() => [document.getElementById('gsContinue')].filter(Boolean), when:() => gemScreenOn() && !busy(), done:() => G.fight === 2 && S.phase === 'hero'},
 {id:'go2', text:'Your turn now. No more hints. Good luck!', btn:"Let's go", block:true, center:true, when:() => G.fight === 2 && calm() && hero() && hero().hand.length >= 5, onDone:() => { G.free = true; }},
 {id:'free', free:true, allow:'*', allowEnd:true}
@@ -73595,43 +73740,66 @@ L.innerHTML = `<svg class="tutDim" viewBox="0 0 1280 720" preserveAspectRatio="n
 dimPath = L.querySelector('path'); stageEl().appendChild(L); return L;
 }
 function rectOf(el){ const sc = stageScale(), st = stageEl().getBoundingClientRect(), r = el.getBoundingClientRect(); return {x:(r.left - st.left) / sc, y:(r.top - st.top) / sc, w:r.width / sc, h:r.height / sc}; }
+
+function fullRect(el){
+const sc = stageScale(), st = stageEl().getBoundingClientRect(), b = el.getBoundingClientRect();
+let l = b.left, t = b.top, r = b.right, bo = b.bottom; const m = 60 * sc;
+el.querySelectorAll('*').forEach(d => { const q = d.getBoundingClientRect(); if(q.width < 2 || q.height < 2) return;
+l = Math.min(l, Math.max(q.left, b.left - m)); t = Math.min(t, Math.max(q.top, b.top - m)); r = Math.max(r, Math.min(q.right, b.right + m)); bo = Math.max(bo, Math.min(q.bottom, b.bottom + m)); });
+return {x:(l - st.left) / sc, y:(t - st.top) / sc, w:(r - l) / sc, h:(bo - t) / sc};
+}
 window.tutRectOf = rectOf;
 const ovl = (a, b) => Math.max(0, Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y));
 function setDim(rects, full){
 const svg = L.querySelector('svg.tutDim'), H = stageH(); svg.setAttribute('viewBox', `0 0 1280 ${H}`);
 let d = `M0 0H1280V${H}H0Z`;
-for(const r of rects){ const x = r.x - 5, y = r.y - 5, w = r.w + 10, h = r.h + 10, q = 9; d += `M${x + q} ${y}H${x + w - q}Q${x + w} ${y} ${x + w} ${y + q}V${y + h - q}Q${x + w} ${y + h} ${x + w - q} ${y + h}H${x + q}Q${x} ${y + h} ${x} ${y + h - q}V${y + q}Q${x} ${y} ${x + q} ${y}Z`; }
+for(const r of rects){ const x = r.x - 8, y = r.y - 8, w = r.w + 16, h = r.h + 16, q = 9; d += `M${x + q} ${y}H${x + w - q}Q${x + w} ${y} ${x + w} ${y + q}V${y + h - q}Q${x + w} ${y + h} ${x + w - q} ${y + h}H${x + q}Q${x} ${y + h} ${x} ${y + h - q}V${y + q}Q${x} ${y} ${x + q} ${y}Z`; }
 dimPath.setAttribute('d', d); svg.classList.toggle('on', !!full);
 }
 function setRings(rects, hurry){
 while(ringEls.length < rects.length){ const r = document.createElement('div'); r.className = 'tutRing'; L.appendChild(r); ringEls.push(r); }
 ringEls.forEach((el, i) => { const r = rects[i]; if(!r){ el.style.display = 'none'; return; } el.style.display = ''; el.classList.toggle('hurry', !!hurry);
-el.style.left = (r.x - 5) + 'px'; el.style.top = (r.y - 5) + 'px'; el.style.width = (r.w + 10) + 'px'; el.style.height = (r.h + 10) + 'px'; });
+el.style.left = (r.x - 8) + 'px'; el.style.top = (r.y - 8) + 'px'; el.style.width = (r.w + 16) + 'px'; el.style.height = (r.h + 16) + 'px'; });
 }
+let arrowPts = null;
 function setArrow(pair){
-if(!pair){ if(arrowEl) arrowEl.style.display = 'none'; return; }
+if(!pair){ arrowPts = null; if(arrowEl) arrowEl.style.display = 'none'; return; }
 if(!arrowEl){ arrowEl = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); arrowEl.setAttribute('class', 'tutArrow'); L.appendChild(arrowEl); }
 arrowEl.style.display = ''; arrowEl.setAttribute('viewBox', `0 0 1280 ${stageH()}`);
 const a = rectOf(pair[0]), b = rectOf(pair[1]);
 const x1 = a.x + a.w / 2, y1 = a.y + 4, x2 = b.x + b.w / 2, y2 = b.y + b.h * .55;
 const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
 const ex = x2 - ux * 30, ey = y2 - uy * 30, cx = (x1 + ex) / 2 + 40, cy = (y1 + ey) / 2 - 60;
+const curve = (y0, out) => { const ddx = x2 - x1, ddy = y2 - y0, l = Math.hypot(ddx, ddy) || 1, qx = x2 - ddx / l * 30, qy = y2 - ddy / l * 30, kx = (x1 + qx) / 2 + 40, ky = (y0 + qy) / 2 - 60;
+for(let i = 0; i <= 24; i++){ const t = i / 24, u = 1 - t; out.push([u * u * x1 + 2 * u * t * kx + t * t * qx, u * u * y0 + 2 * u * t * ky + t * t * qy]); } return out; };
+arrowPts = curve(y1, []);
+
+if(pair[0].matches && pair[0].matches('#hand .card')) curve(pair[0].matches(':hover,.keephov,.selected,.dragging,.playing') ? y1 + HAND_LIFT : y1 - HAND_LIFT, arrowPts);
 const ang = Math.atan2(ey - cy, ex - cx), h1 = [ex - Math.cos(ang - .45) * 20, ey - Math.sin(ang - .45) * 20], h2 = [ex - Math.cos(ang + .45) * 20, ey - Math.sin(ang + .45) * 20];
 arrowEl.innerHTML = `<g><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#0d0a1c" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 10"/><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10"/>
 <path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#0d0a1c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#ffc93c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
-function buildBubble(plate, html, btns, w){
+function buildBubble(plate, html, btns, w, resv){
 if(bubEl) bubEl.remove();
 bubEl = document.createElement('div'); bubEl.className = 'tutBub'; if(w) bubEl.style.width = w + 'px';
+if(!(G.bp && G.bp.step === G.step)) bubEl.style.visibility = 'hidden';
 bubEl.innerHTML = `<div class="tutPlate"></div><div class="tutTxt"></div><div class="tutHint" style="display:none">${T.hint}</div><div class="tutBtns"></div><i class="tutTail"></i>`;
 bubEl.querySelector('.tutPlate').textContent = plate; bubEl.querySelector('.tutTxt').innerHTML = html;
 const bx = bubEl.querySelector('.tutBtns');
 (btns || []).forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.id = b.id || ''; if(b.dis) e.disabled = true; e.onclick = ev => { ev.stopPropagation(); b.fn(); }; bx.appendChild(e); });
-L.appendChild(bubEl); return bubEl;
+L.appendChild(bubEl);
+
+bubEl._resv = 0;
+if(resv){ const h0 = bubEl.offsetHeight, hn = bubEl.querySelector('.tutHint'), hd = hn.style.display; let t = null;
+if(resv.hint) hn.style.display = '';
+if(resv.btn && !bx.children.length){ t = document.createElement('button'); t.className = 'mbtn b-pri'; t.textContent = resv.btn; bx.appendChild(t); }
+bubEl._resv = Math.max(0, bubEl.offsetHeight - h0); hn.style.display = hd; if(t) t.remove(); }
+return bubEl;
 }
 
 const visEl = el => { if(!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); if(r.width < 3 || r.height < 3) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > .05; };
-const FIGHT_HARD = '.unit .hp,.unit .intent,.unit .statuses,.unit .incoming,.unit .energy,.unit .uname,.unit .blockb,.unit .dmgprev,.unit .servants,.unit .shiftctr,.unit .hudstack > *,#endTurn,#drawPile,#discardPile,#hand .card,#leftDock .hsw,.tutSkip';
+const FIGHT_HARD = '.unit .hp,.unit .intent,.unit .statuses,.unit .incoming,.unit .energy,.unit .uname,.unit .blockb,.unit .dmgprev,.unit .servants,.unit .shiftctr,.unit .hudstack > *,#endTurn,#drawPile,#discardPile,#leftDock .hsw,.tutSkip';
+const HAND_LIFT = 136;
 const SCREEN_LEAF = 'h1,h2,h3,p,button,.card,.door,.ev2-obj,.gxt,.herohead,.mrow,.campopt,.gxtab,.shx-head,small';
 function hardRects(){
 const out = [{x:0, y:0, w:1280, h:56}], add = (sel, root) => (root || document).querySelectorAll(sel).forEach(el => { if(el.closest('#tutLayer,#tipLayer') && !el.classList.contains('tutSkip')) return; if(!visEl(el)) return; const r = rectOf(el); if(r.w > 3 && r.h > 3) out.push(r); });
@@ -73639,13 +73807,23 @@ const gem = document.getElementById('gemScreen'), ov = document.getElementById('
 if(gem && gem.classList.contains('show')) { add('#gsKick,#gsTitle,#gsTabs button,#gsHint,#gsContinue,#gsBag .gxt,#gsDeck .card,.tutSkip'); }
 else if(ov && ov.classList.contains('show')) { add(SCREEN_LEAF, document.getElementById('panel')); add('.tutSkip'); }
 else if(rs && rs.classList.contains('show')) { add(SCREEN_LEAF, rs); add('.tutSkip'); }
-else add(FIGHT_HARD);
+else { add(FIGHT_HARD);
+
+
+document.querySelectorAll('#hand .card').forEach(el => { if(!visEl(el)) return; const r = rectOf(el); if(r.w < 4) return; out.push(r); if(!el.matches(':hover,.keephov,.selected,.dragging,.playing')) out.push({x:r.x - 8, y:r.y - HAND_LIFT, w:r.w + 16, h:HAND_LIFT + 8, rs:1}); });
+
+document.querySelectorAll('#enemySide .unit:not(.dead)').forEach(u => { if(!visEl(u)) return; const r = rectOf(u); out.push({x:r.x + r.w / 2 - 50, y:r.y - 34, w:100, h:30, rs:1}); }); }
 return out;
 }
 const rgap = (a, b) => Math.hypot(Math.max(0, Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w))), Math.max(0, Math.max(a.y - (b.y + b.h), b.y - (a.y + a.h))));
 
 function findSpot(bw, bh, o){
-o = o || {}; const W = 1280, H = stageH(), hard = hardRects().concat(o.extra || []);
+o = o || {}; const all = hardRects().concat(o.extra || []), sp = spotIn(bw, bh, o, all);
+if(sp.hit > 0 && all.some(h => h.rs)){ const sp2 = spotIn(bw, bh, o, all.filter(h => !h.rs)); if(sp2.hit === 0) return sp2; }
+return sp;
+}
+function spotIn(bw, bh, o, hard){
+const W = 1280, H = stageH();
 const hitOf = r => { let t = 0; for(const h of hard) t += ovl(r, h); return t; };
 
 const box = (x, y) => ({x:x - 12, y:y - 22, w:bw + 12, h:bh + 22});
@@ -73663,20 +73841,35 @@ return best || {x:(W - bw) / 2, y:74, hit:1};
 }
 window.tutFindSpot = findSpot; window.tutHardRects = hardRects;
 function placeBubble(anchor, holes, center, slots){
-const W = 1280, H = stageH(), bw = bubEl.offsetWidth, bh = bubEl.offsetHeight, tail = bubEl.querySelector('.tutTail');
-const sig = [bw, bh, H, S.phase, anchor ? [anchor.x | 0, anchor.y | 0, anchor.w | 0, anchor.h | 0].join() : '', holes.map(r => [r.x | 0, r.y | 0, r.w | 0, r.h | 0].join()).join('/'), center ? 1 : 0].join('|');
+const W = 1280, H = stageH(), bw = bubEl.offsetWidth, bh0 = bubEl.offsetHeight, bh = bh0 + (bubEl._resv || 0), tail = bubEl.querySelector('.tutTail');
+const sig = [bw, bh, H, S.phase, anchor ? [anchor.x | 0, anchor.y | 0, anchor.w | 0, anchor.h | 0].join() : '', holes.map(r => [r.x | 0, r.y | 0, r.w | 0, r.h | 0].join()).join('/'), center ? 1 : 0, arrowPts ? arrowPts.map(p => (p[0] | 0) + ',' + (p[1] | 0)).join(' ') : ''].join('|');
 if(bubEl._sig === sig && now() - bubEl._sigT < 500) return;
 bubEl._sig = sig; bubEl._sigT = now();
 const pad = (r, g) => ({x:r.x - g, y:r.y - g, w:r.w + 2 * g, h:r.h + 2 * g}), extra = holes.map(r => pad(r, 8));
 if(anchor && !center) extra.push(pad(anchor, 6));
-const sp = findSpot(bw, bh, {anchor:center ? null : anchor, extra, pref:center ? {x:(W - bw) / 2, y:(H - bh) / 2 - 20} : null, slots});
+if(arrowPts) arrowPts.forEach(p => extra.push({x:p[0] - 12, y:p[1] - 12, w:24, h:24}));
+
+const bp = G.bp && G.bp.step === G.step ? G.bp : null, prev = bp ? [{x:bp.x, y:bp.y}] : [];
+const onArrow = q => !!arrowPts && arrowPts.some(p => p[0] > q.x - 22 && p[0] < q.x + bw + 10 && p[1] > q.y - 30 && p[1] < q.y + bh + 10);
+const sp = findSpot(bw, bh, {anchor:center ? null : anchor, extra, pref:center ? {x:(W - bw) / 2, y:(H - bh) / 2 - 20} : null, slots:prev.concat(slots || [])});
+
+
+const vis0 = bubEl.style.visibility !== 'hidden';
+if(vis0 && prev.length && (sp.x !== prev[0].x || sp.y !== prev[0].y) && !onArrow(prev[0])){ sp.x = prev[0].x; sp.y = prev[0].y; }
+
+if(!vis0){
+if(!bp || bp.x !== sp.x || bp.y !== sp.y) G.bpT = now();
+bubEl._sig = '';
+if(now() - G.bpT >= 350) bubEl.style.visibility = '';
+}
+G.bp = {step:G.step, x:sp.x, y:sp.y};
 bubEl.style.left = sp.x + 'px'; bubEl.style.top = sp.y + 'px';
 
 if(anchor && !center){
-const cx = sp.x + bw / 2, cy = sp.y + bh / 2, ax = anchor.x + anchor.w / 2, ay = anchor.y + anchor.h / 2, dx = ax - cx, dy = ay - cy;
+const cx = sp.x + bw / 2, cy = sp.y + bh0 / 2, ax = anchor.x + anchor.w / 2, ay = anchor.y + anchor.h / 2, dx = ax - cx, dy = ay - cy;
 tail.style.display = '';
-if(Math.abs(dx) / bw > Math.abs(dy) / bh){ const right = dx > 0; tail.style.top = Math.max(14, Math.min(bh - 28, ay - sp.y - 7)) + 'px'; tail.style.left = right ? (bw - 9) + 'px' : '-9px'; tail.style.borderWidth = right ? '3px 3px 0 0' : '0 0 3px 3px'; tail.style.bottom = ''; }
-else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - sp.x - 7)) + 'px'; tail.style.top = down ? (bh - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
+if(Math.abs(dx) / bw > Math.abs(dy) / bh0){ const right = dx > 0; tail.style.top = Math.max(14, Math.min(bh0 - 28, ay - sp.y - 7)) + 'px'; tail.style.left = right ? (bw - 9) + 'px' : '-9px'; tail.style.borderWidth = right ? '3px 3px 0 0' : '0 0 3px 3px'; tail.style.bottom = ''; }
+else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - sp.x - 7)) + 'px'; tail.style.top = down ? (bh0 - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
 } else tail.style.display = 'none';
 }
 function clearVisuals(){
@@ -73702,6 +73895,9 @@ function dropLayerIfIdle(){ if(!G.on && L && L.isConnected && !document.getEleme
 
 
 function allowCard(key){ const s = STEPS[G.step]; if(!s) return false; if(s.allow === '*') return true; return Array.isArray(s.allow) && s.allow.includes(key); }
+
+document.addEventListener('click', ev => { if(!G.on) return; const gc = ev.target.closest && ev.target.closest('#gsContinue'); if(!gc) return;
+const s = STEPS[G.step]; if(!(s && s.id === 'leave')){ ev.stopImmediatePropagation(); ev.preventDefault(); deny(); } }, true);
 function deny(){
 const s = STEPS[G.step]; if(!s) return;
 const keys = s.allow === '*' ? [] : (s.allow || []);
@@ -73728,7 +73924,7 @@ cardEls().forEach(el => el.classList.toggle('tutLock', !(s && allowCard(el._card
 const et = document.getElementById('endTurn'); if(et) et.classList.toggle('tutLock', !(s && s.allowEnd));
 if(skipEl) skipEl.classList.toggle('low', gemScreenOn());
 document.querySelectorAll('.rewardbtns button').forEach(b => b.classList.add('tutLock'));
-{ const gc = document.getElementById('gsContinue'); if(gc) gc.classList.toggle('tutLock', !gemmed()); }
+{ const gc = document.getElementById('gsContinue'); if(gc) gc.classList.toggle('tutLock', !(s && s.id === 'leave')); }
 if(!skipEl || !skipEl.isConnected){ skipEl = document.createElement('button'); skipEl.className = 'mbtn b-sec tutSkip'; skipEl.textContent = T.skip; skipEl.onclick = ev => { ev.stopPropagation(); askSkip(); }; L.appendChild(skipEl); }
 if(!blockEl || !blockEl.isConnected){ blockEl = document.createElement('div'); blockEl.className = 'tutBlock'; blockEl.style.display = 'none'; L.insertBefore(blockEl, L.firstChild.nextSibling); }
 if(!s) return;
@@ -73747,7 +73943,7 @@ if(s.done && s.done()){ return goNext(); }
 if(s.btn && !s.done && G.pressed){ return goNext(); }
 if(s.btn && s.done && G.pressed){ return goNext(); }
 
-const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = holesEl.map(rectOf);
+const holesEl = (s.holes ? s.holes() : []).filter(Boolean), holes = holesEl.map(fullRect);
 const arrow = s.arrow && !((typeof DRAG !== 'undefined' && DRAG.active)) ? s.arrow() : null;
 const txt = typeof s.text === 'function' ? s.text() : s.text;
 const showBtn = s.btn && (!s.fallbackBtn || !s.done || now() - s.t0 > s.fallbackBtn);
@@ -73756,7 +73952,7 @@ const key = [G.step, txt, showBtn ? 1 : 0, btnOn ? 1 : 0].join('|');
 blockEl.style.display = s.block ? '' : 'none';
 if(key !== shownKey){
 shownKey = key; const hint = bubEl && bubEl.querySelector('.tutHint') && bubEl.querySelector('.tutHint').style.display !== 'none';
-buildBubble(plateOf(s), hl(txt), showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : [], s.w);
+buildBubble(plateOf(s), hl(txt), showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : [], s.w, {btn:s.btn && !showBtn ? s.btn : null, hint:!!s.allow && !s.hinted});
 if(hint || s.hinted){ const h = bubEl.querySelector('.tutHint'); if(h) h.style.display = s.hinted ? '' : 'none'; }
 }
 const full = !s.nodim;
@@ -73776,6 +73972,7 @@ if(G.on && a){
 G.lastAct = now();
 if(a.t === 'play'){ const h = S.heroes[a.h], c = h && h.hand.find(x => x.id === a.card); if(!c || !allowCard(c.key)){ deny(); return; } }
 else if(a.t === 'pick' && !a.key){ deny(); return; }
+else if(a.t === 'fuse' && STEPS[G.step] && STEPS[G.step].id === 'fuse2'){ G.fused = true; }
 else if(['reroll', 'fuse', 'remove', 'runefuse'].includes(a.t)){ deny(); return; }
 else if(a.t === 'end' || a.t === 'resume'){ const s = STEPS[G.step]; if(!(s && s.allowEnd)){ deny(); return; } if(a.t === 'end') G.ended = true; }
 }
@@ -73883,11 +74080,11 @@ async function tutStart(){
 if(G.on) return;
 closeDlg();
 try { hideOverlay(); } catch(e){}
-Object.assign(G, {on:true, step:0, pressed:false, won:false, ended:false, hov:{}, lastAct:now(), calmAt:0, started:Date.now(), fight:1, free:false, rewardOn:false, gemAt:0, pickKey:null});
+Object.assign(G, {on:true, step:0, pressed:false, won:false, ended:false, hov:{}, lastAct:now(), calmAt:0, started:Date.now(), fight:1, free:false, rewardOn:false, gemAt:0, pickKey:null, bp:null, bpBlk:0, bpT:0});
 STEPS.forEach(s => { s.t0 = 0; s.hinted = false; s.shownOnce = false; });
 guards(true); install();
 G.seenBak = [...SEEN]; G.endAsk = OPT.endAsk; OPT.endAsk = 0;
-dispatch({t:'start', seed:20261219, roles:{knight:'host'}, party:['knight'], specs:{knight:'barbarian'}, mode:'solo'});
+dispatch({t:'start', seed:20261219, roles:{knight:'host'}, party:['knight'], specs:{knight:'barbarian'}, mode:'solo', difficulty:'normal', diffMods:[]});
 for(let i = 0; i < 100 && !(S.runActive && hero() && !busy()); i++) await sleepMs(40);
 S.room = 1; try { updateBiomeLabel(); } catch(e){}
 layer(); clearVisuals(); cur = null; shownKey = '';
@@ -73900,7 +74097,7 @@ G.on = false; cancelAnimationFrame(raf); raf = 0;
 try { SEEN.clear(); (G.seenBak || []).forEach(k => SEEN.add(k)); } catch(e){}
 try { OPT.endAsk = G.endAsk; } catch(e){}
 guards(false);
-document.querySelectorAll('#hand .card.tutLock,#endTurn.tutLock').forEach(el => el.classList.remove('tutLock'));
+document.querySelectorAll('.tutLock').forEach(el => el.classList.remove('tutLock'));
 if(L){ L.remove(); L = null; ringEls = []; arrowEl = null; bubEl = null; blockEl = null; skipEl = null; }
 shownKey = '';
 try { document.getElementById('gemScreen').classList.remove('show'); hideOverlay(); } catch(e){}
@@ -74063,7 +74260,7 @@ const CSS = `
 #tipLayer{position:absolute;inset:0;z-index:70;pointer-events:none;font-family:Inter,system-ui,sans-serif}
 #tipLayer .tipBub{position:absolute;box-sizing:border-box;background:#2a2350;color:#f4efff;border:3px solid #0d0a1c;border-radius:12px 5px 12px 5px;box-shadow:4px 4px 0 #0d0a1c;padding:24px 16px 14px;pointer-events:auto;font-size:15px;line-height:1.35;will-change:transform,opacity}
 #tipLayer .tipBub.in{animation:tipPop .18s ease-out}
-#tipLayer .tipBub.card.in{animation:tipSlide .22s ease-out}
+#tipLayer .tipBub.tcard.in{animation:tipSlide .22s ease-out}
 @keyframes tipPop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
 @keyframes tipSlide{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:translateX(0)}}
 #tipLayer .tipBub .tipPlate{position:absolute;left:-8px;top:-15px;transform:rotate(-3deg);display:flex;align-items:center;gap:6px;font:400 14px 'KLilita','Lilita One','Arial Black',sans-serif;letter-spacing:.3px;color:#fff3d8;background:repeating-linear-gradient(178deg,rgba(0,0,0,0) 0 5px,rgba(60,30,10,.18) 5px 6px),linear-gradient(180deg,#b07a42 0%,#8a5628 100%);border:2.5px solid #1c1008;border-radius:5px;padding:0 9px 1px;box-shadow:0 3px 0 #1c1008;text-shadow:-1px -1px 0 #1c1008,1px -1px 0 #1c1008,-1px 1px 0 #1c1008,1px 1px 0 #1c1008;white-space:nowrap}
@@ -74099,16 +74296,23 @@ if(Math.abs(dx) / bw > Math.abs(dy) / bh){ const right = dx > 0; tail.style.top 
 else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - sp.x - 7)) + 'px'; tail.style.top = down ? (bh - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
 }
 
+const keep = c => c.frozen && c.pos && c.pos.w === c.el.offsetWidth && c.pos.h === c.el.offsetHeight ? [{x:c.pos.x, y:c.pos.y}] : [];
+
+const settle = (c, sp) => { const p = keep(c)[0];
+if(p && (sp.x !== p.x || sp.y !== p.y)){ if(!c.blk) c.blk = now(); if(now() - c.blk < 900){ c.last = null; return {x:p.x, y:p.y, hit:sp.hit}; } }
+c.blk = 0; return sp; };
+
 function placeCard(c){
-const el = c.el; el.classList.add('card'); el.style.width = '320px';
-const sp = window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}});
+const el = c.el; el.classList.add('tcard'); el.style.width = '320px';
+const sp = settle(c, window.tutFindSpot(320, el.offsetHeight, {pref:{x:1280 - 320 - 10, y:76}, slots:keep(c)})); c.pos = {x:sp.x, y:sp.y, w:320, h:el.offsetHeight};
 el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, null);
 }
 
 function placeAt(c, anc, strict){
 const el = c.el, g = 6, extra = [{x:anc.x - g, y:anc.y - g, w:anc.w + 2 * g, h:anc.h + 2 * g}];
-const sp = window.tutFindSpot(el.offsetWidth, el.offsetHeight, {anchor:anc, extra});
+const sp = settle(c, window.tutFindSpot(el.offsetWidth, el.offsetHeight, {anchor:anc, extra, slots:keep(c)}));
 if(strict && sp.hit > 0) return false;
+c.pos = {x:sp.x, y:sp.y, w:el.offsetWidth, h:el.offsetHeight};
 el.style.left = sp.x + 'px'; el.style.top = sp.y + 'px'; setTail(c, sp, anc);
 return true;
 }
@@ -74136,10 +74340,18 @@ if(c.form === 'A' || c.kind === 'intro'){
 if(anc && vis(anc)){ const ok = placeAt(c, rectOf(anc), c.kind !== 'intro'); if(!ok){ c.form = 'C'; el.style.width = '320px'; placeCard(c); } }
 else { c.form = 'C'; el.style.width = '320px'; placeCard(c); }
 } else placeCard(c);
-el.style.visibility = '';
-try { AUDIO.sfx('click'); } catch(e){}
+
+
+c.pos = null; let lastP = '', stableT = now();
+const settleLoop = () => { if(cur !== c || !el.isConnected) return;
+c.last = null; reposition(c);
+const p = el.style.left + '/' + el.style.top + '/' + el.style.width; if(p !== lastP){ lastP = p; stableT = now(); }
+if(now() - stableT >= 300 || now() - c.t0 > 1500){ c.frozen = true; el.style.visibility = ''; try { AUDIO.sfx('click'); } catch(e){} return; }
+requestAnimationFrame(settleLoop); };
+requestAnimationFrame(settleLoop);
 }
 function reposition(c){
+if(c.frozen) return;
 const hk = window.tutHardRects().map(q => (q.x | 0) + ',' + (q.y | 0) + ',' + (q.w | 0)).join(';');
 if(c.form === 'C' && c.kind !== 'intro'){ if(hk !== c.last){ c.last = hk; placeCard(c); } return; }
 if(!c.anchor) return;
@@ -74406,6 +74618,62 @@ if(PREVIEW) return _rh.apply(this, arguments);
 if(SM || window.PF_NOMEMO){ const r = _rh.apply(this, arguments); window.PF_RH_N++; return r; }
 SM = new Map(); try { const r = _rh.apply(this, arguments); window.PF_RH_N++; return r; } finally { SM = null; } };
 }, 0);
+
+
+
+
+
+(function(){
+const st = document.createElement('style');
+st.textContent = '#tip{transform-origin:0 0;scale:var(--tipz,1)}';
+document.head.appendChild(st);
+const upd = () => { try { const s = document.getElementById('stage'); if(!s) return;
+const sc = s.getBoundingClientRect().width / 1280; document.documentElement.style.setProperty('--tipz', Math.max(1, sc * 11.5 / 13).toFixed(3)); } catch(e){} };
+addEventListener('resize', () => requestAnimationFrame(upd)); upd(); setTimeout(upd, 500); setTimeout(upd, 2000);
+})();
+
+
+
+
+
+const SPB_F = {wolf:{weak:'bondWeak', vuln:'bondVuln'}, bear:{block:'bondBlock'}, deer:{heal:'bondHeal'}, raven:{draw:'bondDraw'}, spider:{poison:'bondPoison'}};
+(() => { const d = CARDS.spiritbond; if(!d) return;
+const b = M2_BOND; try { b.deer.heal = 7; b.raven.draw = 2; b.spider.poison = 6; } catch(e){}
+d.ax = {...d.ax, bondWeak:b.wolf.weak, bondVuln:b.wolf.vuln, bondBlock:b.bear.block, bondHeal:b.deer.heal, bondDraw:b.raven.draw, bondPoison:b.spider.poison};
+d.txt = (s, x) => { const w = x.bondWeak === x.bondVuln ? `+${x.bondWeak} Weak and Vulnerable` : `+${x.bondWeak} Weak and +${x.bondVuln} Vulnerable`;
+return [`The next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} you play get${x.bond > 1 ? '' : 's'}: Wolf ${w}; Bear +${x.bondBlock} Block; Deer +${x.bondHeal} heal; Raven +${x.bondDraw} draw; Spider +${x.bondPoison} Poison.`]; };
+for(const f of ['bondWeak', 'bondVuln', 'bondPoison']) GM4_D.ax.push(f);
+for(const f of ['bondBlock', 'bondHeal', 'bondDraw']) GM4_B.ax.push(f);
+GEM_FLEX.blk.fields.push('bondBlock'); GEM_FLEX.pois.fields.push('bondPoison');
+GMV_NAMES.block.push('bondBlock'); GMV_NAMES.heal.push('bondHeal'); GMV_NAMES.draw.push('bondDraw'); GMV_NAMES.debuff.push('bondWeak', 'bondVuln'); GMV_NAMES.poison.push('bondPoison');
+GMV_C = null;
+FOIL_FIELDS.ax.push('bondWeak', 'bondVuln', 'bondBlock', 'bondHeal', 'bondDraw', 'bondPoison');
+})();
+const spbFxOf = x => ({wolf:{weak:x.bondWeak, vuln:x.bondVuln}, bear:{block:x.bondBlock}, deer:{heal:x.bondHeal}, raven:{draw:x.bondDraw}, spider:{poison:x.bondPoison}});
+const spbIsSp = c => !!c && SPB_KEYS().includes(c.key);
+
+{ const _mp = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
+const x = s && s.ax, M = h && h.m2;
+if(!x || !x.bond || !M || typeof x.bondWeak !== 'number') return _mp.apply(this, arguments);
+if(!PREVIEW){ const f = spbFxOf(x), o = M.bondFx || {}; M.bondFx = {};
+for(const k in f){ M.bondFx[k] = {}; for(const q in f[k]) M.bondFx[k][q] = Math.max(f[k][q], (o[k] && o[k][q]) || 0); }
+M.bondN = (M.bondFight === (S.fight || 0) ? (M.bondN || 0) : 0) + x.bond; M.bondFight = S.fight || 0; spbSync(h); }
+const a = [...arguments]; a[2] = {...s, ax:{...x, bond:0}};
+return _mp.apply(this, a); }; }
+
+{ const _st = stats; stats = function(c){ const s = _st.apply(this, arguments);
+try { if(s && c && !c.rune && spbIsSp(c)){
+let f = null;
+if(c._spb) f = c._spb;
+else if(!PREVIEW && typeof S !== 'undefined' && S.heroes){ for(const h of Object.values(S.heroes)){ const M = h.m2; if(!M || !M.bondN || M.bondFight !== (S.fight || 0) || !h.hand) continue;
+const L = h.hand.filter(spbIsSp); if(L.slice(0, M.bondN).includes(c) || L.slice(0, M.bondN).some(y => y.id === c.id)){ f = spbFxNow(h)[Object.keys(M2_SPIRITS).find(k => M2_SPIRITS[k].card === c.key)]; break; } } }
+if(f){ const r = {...s}; for(const k in f) r[k] = (r[k] || 0) + f[k]; return r; } } } catch(e){}
+return s; }; }
+{ const _pc = playCardInner; playCardInner = async function(h, i, target){
+const c = h && h.hand ? h.hand[i] : null, M = h && h.m2; let on = false;
+try { if(c && M && spbIsSp(c) && M.bondN > 0 && M.bondFight === (S.fight || 0) && !PREVIEW){
+const sp = Object.keys(M2_SPIRITS).find(k => M2_SPIRITS[k].card === c.key); c._spb = spbFxNow(h)[sp]; on = true; M.bondN--; spbSync(h); updateUnit(h); } } catch(e){}
+try { return await _pc.apply(this, arguments); } finally { if(on) delete c._spb; } }; }
 
 
 
@@ -75173,9 +75441,9 @@ const GC_STACK = new Set(['finalegem', 'wardinggem', 'secondwindgem', 'stoneskin
 const r = _cs.apply(this, arguments); if(r || !c || !g || g.rune) return r;
 try { const same = (c.gems || []).filter(x => x && !x.rune && x !== g && x.id !== g.id && x.type === g.type);
 if(!same.length || GC_STACK.has(g.type)) return r;
-const others = (c.gems || []).filter(x => x && x !== g && x.id !== g.id), SJ = s => JSON.stringify(s, (k, v) => typeof v === 'function' ? undefined : v);
-const full = SJ(stats({...c, gems:[...others, g]}));
-const dead = full === SJ(stats({...c, gems:others})) || same.some(o => full === SJ(stats({...c, gems:[...others.filter(x => x !== o), g]})));
+const others = (c.gems || []).filter(x => x && x !== g && x.id !== g.id), SJ = s => JSON.stringify(s, (k, v) => typeof v === 'function' ? undefined : v), SD = cc => { let t = ''; try { t = String(cardDesc(cc)); } catch(e){} return t; };
+const FG = {...c, gems:[...others, g]}, full = SJ(stats(FG)) + SD(FG), SS = gs => { const cc = {...c, gems:gs}; return SJ(stats(cc)) + SD(cc); };
+const dead = full === SS(others) || same.some(o => full === SS([...others.filter(x => x !== o), g]));
 if(dead) return `${(GEM_TYPES[g.type] || {}).name || 'Gem'} would have no effect (already socketed)`; } catch(e){}
 return r; }; }
 
@@ -84973,7 +85241,7 @@ set('sgriot', {buff:{key:'sgRiot', n:3}, buffText:'Tumult hits deal +3 damage, a
 set('c3_dreamcatcher', {buff:{key:'c3dcatch', n:4}, buffText:'Whenever an enemy has a Nightmare, heal ALL heroes 4 HP.', upText:'6 HP'});
 set('dw2_rememberthis', {cost:2, upText:'Costs 1'});
 try { M2_BOND.deer.heal = 7; M2_BOND.raven.draw = 2; M2_BOND.spider.poison = 6; } catch(e){}
-set('spiritbond', {txt:(s, x) => [`Next ${x.bond > 1 ? '<b class="up">2</b> Spirit Cards' : 'Spirit Card'} (also in hand) get${x.bond > 1 ? '' : 's'}: Wolf +1 Weak and Vulnerable; Bear +8 Block; Deer +7 heal; Raven +2 draw; Spider +6 Poison.`]});
+
 set('c3_grove', {cost:1});
 set('spiritconduit', {txt:(s, x) => [`The next ${x.conduit > 1 ? '<b class="up">2</b> times' : 'time'} you change your Spirit this fight, generate <b>3</b> Spirit Cards instead of 1.`]});
 ax('alphacall', {alphaDmg:15}); set('alphacall', {upText:'18 damage'});
