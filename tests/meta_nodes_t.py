@@ -106,6 +106,9 @@ async def main():
               h.block = 8; h.gmBwkKeep = 0; S.meta = {{}}; plCounter(h); out.keep0 = h.gmBwkKeep || 0;
               h.block = 8; h.gmBwkKeep = 0; S.meta = {{'{cls}':['VBK']}}; plCounter(h); out.keep = h.gmBwkKeep || 0;
               h.block = 3; h.gmBwkKeep = 0; plCounter(h); out.keep3 = h.gmBwkKeep || 0; h.gmBwkKeep = 0;
+              S.meta = {{}}; h.block = 20; h.status.gmBwk = 30; plCounter(h); out.bw = h.gmBwkKeep || 0;
+              S.meta = {{'{cls}':['VBK']}}; h.block = 20; h.status.gmBwk = 30; plCounter(h); out.bwSt = h.gmBwkKeep || 0;
+              h.block = 8; h.status.gmBwk = 100; plCounter(h); out.all = h.gmBwkKeep || 0; h.gmBwkKeep = 0; delete h.status.gmBwk;
               // Heilung: Lifebond, Overflow
               const hp0 = () => {{ h.hp = Math.max(1, h.maxHp - 12); h.block = 0; S.actor = null; }};
               S.meta = {{}}; hp0(); heal(h, 3); out.h0 = h.hp - (h.maxHp - 12);
@@ -120,7 +123,7 @@ async def main():
               if(en.length){{ S.meta = {{'{cls}':['M1','JVM']}}; h.hp = Math.max(1, h.maxHp - 10); h.block = 0; S.actor = h; const hb = h.hp; killEnemy(en[0]); out.kill = [h.hp - hb, h.block]; S.actor = null; }}
               S.meta = {{}}; return out; }})()""")
             ok = (r['b0'] == r['b0'] and r['bVB1'][0] - r['b0'] == 2 and r['bVB2'][0] - r['b0'] == 2 and r['bVB3'][0] - r['b0'] == 1 and r['mk'][0] - r['e0'] == 1 and r['mkCap'] == 10
-                  and r['st'] == [5, 5] and r['keep0'] == 0 and r['keep'] == 5 and r['keep3'] == 3 and r['hJSV'] - r['h0'] == 1 and r['ov0'] == 0 and r['ov'] == 5 and r['ov2'] == 5)
+                  and r['st'] == [5, 5] and r['keep0'] == 0 and r['keep'] == 5 and r['keep3'] == 3 and r['bw'] == 6 and r['bwSt'] == 11 and r['all'] == 8 and r['hJSV'] - r['h0'] == 1 and r['ov0'] == 0 and r['ov'] == 5 and r['ov2'] == 5)
             if r['kill'] is not None: ok = ok and r['kill'][0] in (1,) and r['kill'][1] >= 2
             check(ok, f'C {spec}: Brace/Ambush/Status/Steadfast/Lifebond/Overflow/Kill {json.dumps(r)}')
         # ---------- D: Sieg (Bounty, Plunder, Spoils), Belohnungen, Shop, Camp, Remove, Reforge, Koop (auf 3 Subklassen) ----------

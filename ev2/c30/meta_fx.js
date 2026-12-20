@@ -16,7 +16,7 @@ function mfxState(){ S.mfx = S.mfx || {hb:-1, el:{}, rf:null, vf:-1, shopN:0}; r
     mfxSteadyIcon: I(`<path d="M27 5 L46 11 V28 C46 38 38 46 27 50 C16 46 8 38 8 28 V11Z" fill="#4f86e0" stroke="#10264e" stroke-width="2.4" stroke-linejoin="round"/><rect x="18" y="20" width="18" height="16" rx="2" fill="#a9c8ff" stroke="#10264e" stroke-width="2"/><path d="M22 20 V15 A5 5 0 0 1 32 15 V20" fill="none" stroke="#10264e" stroke-width="2.4"/><path d="M13 14 Q15 12 19 11" stroke="#d6e6ff" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`),
     mfxOverIcon: I(`<path d="M27 5 C35 16 41 23 41 31 A14 14 0 0 1 13 31 C13 23 19 16 27 5Z" fill="#4fd47a" stroke="#0e4a24" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 44 H42 L38 50 H16Z" fill="#4f86e0" stroke="#10264e" stroke-width="2" stroke-linejoin="round"/><path d="M27 20 V33 M21 27 H33" stroke="#e8ffe8" stroke-width="3.4" stroke-linecap="round"/><path d="M19 17 Q21 13 25 10" stroke="#d6ffdc" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".7"/>`)});
   Object.assign(STATUS, {
-    mfxSteady: {icon:'mfxSteadyIcon', locked:true, tip:n => `Steadfast: at the end of your turn, up to ${n} Block is kept for the next round.`},
+    mfxSteady: {icon:'mfxSteadyIcon', locked:true, tip:n => `Steadfast: at the end of your turn, ${n} more Block is kept for the next round, on top of any other Block you keep.`},
     mfxOver:   {icon:'mfxOverIcon', locked:true, tip:n => `Overflow: healing beyond max HP becomes Block (up to ${n} per turn).`}});
   Object.assign(STATUS_LABEL, {mfxSteady:'Steadfast', mfxOver:'Overflow'});
   try { ['mfxSteady', 'mfxOver'].forEach(k => { LOCKED_BUFFS.add(k); RADIUS_NO_BUFF.add(k); SG_NOT_BUFF.add(k); }); } catch(e){}
@@ -57,11 +57,11 @@ function mfxCardNodes(){      // gecacht je S.meta
     updateUnit(h); }
     if(!PREVIEW && mfxHero(h)){ if(metaHas(h, 'VBK')) h.status.mfxSteady = 5; if(metaHas(h, 'SK')) h.status.mfxOver = 5; updateUnit(h); } } catch(e){ console.error(e); }
   return r; }; }
-/* Steadfast: bis zu 5 Block bleiben ueber die Runde (vorhandener Mechanismus gmBwkKeep) */
+/* Steadfast: 5 Block bleiben zusaetzlich zu allem anderen Erhalt ueber die Runde (vorhandener Mechanismus gmBwkKeep) */
 { const _pl = plCounter; plCounter = function(h){ let b0 = 0;
   try { if(h && !h.dead && !PREVIEW && mfxHero(h) && metaHas(h, 'VBK')) b0 = h.block || 0; } catch(e){}
   const r = _pl.apply(this, arguments);
-  try { if(b0 > 0) h.gmBwkKeep = Math.max(h.gmBwkKeep || 0, Math.min(b0, 5)); } catch(e){}
+  try { if(b0 > 0) h.gmBwkKeep = Math.min(b0, (h.gmBwkKeep || 0) + 5); /* addiert sich zu Bulwark-Gem/Unbreachable/Klassen-Erhalt (Nutzer 20.12.), nie ueber den vorhandenen Block */ } catch(e){}
   return r; }; }
 /* Overflow: Ueberheilung wird zu Block (hoechstens 5 pro Zug und Talent-Traeger); Traeger = der Heilende oder der Geheilte */
 { const _ko = krOverheal; krOverheal = function(t, amount){ let r = _ko.apply(this, arguments);
