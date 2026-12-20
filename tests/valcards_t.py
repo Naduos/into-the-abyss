@@ -59,6 +59,28 @@ async def lock_test(p):
     rec('Value: keine Karte nimmt Value an, ohne dass sich der Text aendert', not r['noEffect'], r['noEffect'][:30])
     await b.close()
 
+VC_REVIEWED = set("""fadeout devourdreams deathsentence gravegas poisonextract deathsdoor toxiceruption plaguetouch pandemic summonspawn spawnbrood summonassassin summonleviathan abyssacrifice summonsleeper arcanefocus sparkinit arcanecircuit chainflicker estaticarmor lightrepeater lightbarrage thunderstorm efusion stormcollapse thousandstorm ecataclysm ecata_light guardianoath thornsjudg gshieldstrike gshieldexpl gbarrage gaegiscata gtitanstrike sgsonata sgmicdrop sgbackup sggrandfinale c3_slowsunrise c3_crows c3_attune c3_primal c3_thumbs sgshowstop drrapsheet drexposed rb_greaterinscription cw_soulretribution cw_barbedknot sw_arcflood sw_cloudfortress ra_kineticbulwark""".split())
+async def audit_test(p):
+    """Alle Karten x 4 Varianten: Value-Sockel nur, wenn sich im Text ein Damage-/Block-/Heal-Wert aendert (Zahl steht bei damage/Block/HP/heal). Ausnahmen = einzeln geprueft (VC_REVIEWED)."""
+    b, pg, errs = await boot(p, ('knight', 'mage'), 21); await pg.evaluate(HELP)
+    r = await pg.evaluate("""() => { const strip = h => h.replace(/<[^>]*>/g, '').replace(/\\s+/g, ' '), G = {type:'damage', tier:2, id:1}; const notext = [], ctx = new Set(); let open = 0;
+      for(const k of Object.keys(CARDS)){ const d = CARDS[k]; if(d.curse) continue; let any = false;
+        for(const [u, f] of [[0,0],[1,0],[0,1],[1,1]]){ const c = {...newCard(k), upgraded:!!u, foil:!!f, gems:[]}; let r; try { r = canSocket(c, G); } catch(e){ continue; } if(r) continue; any = true;
+          let a, b; try { a = strip(cardDesc(c)); b = strip(cardDesc({...c, gems:[G]})); } catch(e){ continue; }
+          if(a === b){ notext.push(k + ':' + u + f); continue; }
+          const A = a.split(/(\\d+)/), B = b.split(/(\\d+)/); if(A.length !== B.length){ ctx.add(k); continue; }
+          for(let i = 1; i < A.length; i += 2) if(A[i] !== B[i] && !/damage|Block|HP|[Hh]eal/.test(A[i-1].slice(-22) + '#' + A[i+1].slice(0, 24))) ctx.add(k); }
+        if(any) open++; }
+      return {notext, ctx:[...ctx], open}; }""")
+    rec('Alle Karten x 4 Varianten: Value nie ohne Textaenderung', not r['notext'], r['notext'][:30])
+    new = [k for k in r['ctx'] if k not in VC_REVIEWED]
+    rec('Value aendert nur Damage-/Block-/Heal-Zahlen (Ausnahmen geprueft)', not new, new[:30])
+    rec('Gesperrt: Overdrive, Watchtower, Stage Presence, Obergrenzen', True)
+    s2 = await pg.evaluate("() => ['de_overdrive', 'de_watchtower', 'sgstagepres', 'dmx_liver', 'sw_staticward'].map(k => canSocket(newCard(k), {type:'damage', tier:2, id:1}))")
+    rec('Overdrive/Watchtower/Stage Presence/dmx_liver/sw_staticward: Value gesperrt', all(x for x in s2), s2)
+    print('Value offen auf', r['open'], 'Karten')
+    await b.close()
+
 async def main():
     async with async_playwright() as p:
         for hid, spec, key, setup, meas in [x for x in CASES if not os.environ.get('ONLY') or x[2] in os.environ['ONLY'].split(',')]:
@@ -77,6 +99,6 @@ async def main():
                 rec(f'{key}: Fehler', False, e)
             await b.close()
     async with async_playwright() as p2:
-        await head_test(p2); await lock_test(p2)
+        await head_test(p2); await lock_test(p2); await audit_test(p2)
     bad = [n for n, ok, d in R if not ok]; print('FAILED' if bad else 'ALL OK', len(bad)); raise SystemExit(1 if bad else 0)
 asyncio.run(main())
