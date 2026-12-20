@@ -228,13 +228,9 @@ function placeBubble(anchor, holes, center, slots){
   const onArrow = q => !!arrowPts && arrowPts.some(p => p[0] > q.x - 22 && p[0] < q.x + bw + 10 && p[1] > q.y - 30 && p[1] < q.y + bh + 10);
   const sp = findSpot(bw, bh, {anchor:center ? null : anchor, extra, pref:center ? {x:(W - bw) / 2, y:(H - bh) / 2 - 20} : null, slots:prev.concat(slots || [])});
   /* kurz belegte Stelle (Todes-/Treffer-Animation): erst nach 900 ms dauerhafter Belegung umziehen */
-  /* der eigene Pfeil zaehlt sofort, alles andere erst nach 900 ms dauerhafter Belegung */
+  /* sichtbare Blase bleibt fest (Nutzer 20.12.): nur wenn der eigene Zeigepfeil durch sie liefe, zieht sie um */
   const vis0 = bubEl.style.visibility !== 'hidden';
-  if(vis0 && prev.length && (sp.x !== prev[0].x || sp.y !== prev[0].y) && !onArrow(prev[0])){
-    if(!G.bpBlk) G.bpBlk = now();
-    if(now() - G.bpBlk < 900){ bubEl._sig = ''; sp.x = prev[0].x; sp.y = prev[0].y; }
-    else G.bpBlk = 0;
-  } else G.bpBlk = 0;
+  if(vis0 && prev.length && (sp.x !== prev[0].x || sp.y !== prev[0].y) && !onArrow(prev[0])){ sp.x = prev[0].x; sp.y = prev[0].y; }
   /* neue Blase: erst sichtbar, wenn ihr Platz 350 ms feststeht (Pfeil/Karten fliegen gerade ein) */
   if(!vis0){
     if(!bp || bp.x !== sp.x || bp.y !== sp.y) G.bpT = now();

@@ -155,7 +155,7 @@ function setTail(c, sp, anc){
   else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - sp.x - 7)) + 'px'; tail.style.top = down ? (bh - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
 }
 /* fester Platz: die bisherige Stelle bleibt, solange sie frei ist (kein Hin- und Herspringen) */
-const keep = c => c.pos && c.pos.w === c.el.offsetWidth && c.pos.h === c.el.offsetHeight ? [{x:c.pos.x, y:c.pos.y}] : [];
+const keep = c => c.frozen && c.pos && c.pos.w === c.el.offsetWidth && c.pos.h === c.el.offsetHeight ? [{x:c.pos.x, y:c.pos.y}] : [];
 /* kurz belegte Stelle (Animationen): erst nach 900 ms dauerhafter Belegung umziehen */
 const settle = (c, sp) => { const p = keep(c)[0];
   if(p && (sp.x !== p.x || sp.y !== p.y)){ if(!c.blk) c.blk = now(); if(now() - c.blk < 900){ c.last = null; return {x:p.x, y:p.y, hit:sp.hit}; } }
@@ -199,10 +199,18 @@ function show(c){
     if(anc && vis(anc)){ const ok = placeAt(c, rectOf(anc), c.kind !== 'intro'); if(!ok){ c.form = 'C'; el.style.width = '320px'; placeCard(c); } }
     else { c.form = 'C'; el.style.width = '320px'; placeCard(c); }
   } else placeCard(c);
-  el.style.visibility = '';
-  try { AUDIO.sfx('click'); } catch(e){}
+  /* 20.12.: Blase bleibt fest. Erst unsichtbar Platz suchen, bis er 300 ms feststeht (Karten/Einheiten fliegen evtl. noch ein),
+     dann zeigen und nie mehr bewegen. */
+  c.pos = null; let lastP = '', stableT = now();
+  const settleLoop = () => { if(cur !== c || !el.isConnected) return;
+    c.last = null; reposition(c);
+    const p = el.style.left + '/' + el.style.top + '/' + el.style.width; if(p !== lastP){ lastP = p; stableT = now(); }
+    if(now() - stableT >= 300 || now() - c.t0 > 1500){ c.frozen = true; el.style.visibility = ''; try { AUDIO.sfx('click'); } catch(e){} return; }
+    requestAnimationFrame(settleLoop); };
+  requestAnimationFrame(settleLoop);
 }
 function reposition(c){
+  if(c.frozen) return;   /* sichtbare Blase bewegt sich nie mehr */
   const hk = window.tutHardRects().map(q => (q.x | 0) + ',' + (q.y | 0) + ',' + (q.w | 0)).join(';');
   if(c.form === 'C' && c.kind !== 'intro'){ if(hk !== c.last){ c.last = hk; placeCard(c); } return; }
   if(!c.anchor) return;
