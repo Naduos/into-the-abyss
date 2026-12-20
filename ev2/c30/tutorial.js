@@ -36,7 +36,9 @@ const cardEls = () => [...document.querySelectorAll('#hand .card')].filter(el =>
 const cardEl = k => cardEls().find(el => el._card.key === k) || null;
 const bannerUp = () => { const b = document.getElementById('banner'); return !!(b && b.classList.contains('show') && parseFloat(getComputedStyle(b).opacity) > .05); };
 const now = () => performance.now();
-function calm(){ const ok = G.on && S.phase === 'hero' && !busy() && !bannerUp() && !((typeof DRAG !== 'undefined' && DRAG.active)); if(!ok){ G.calmAt = 0; return false; } if(!G.calmAt) G.calmAt = now(); return now() - G.calmAt > 380; }
+/* Gegnerreihe rueckt nach einem Tod zusammen (c3Collapse: Wartezeit + Breiten-Animation): solange gilt die Lage nicht als ruhig, sonst wandern Absichten unter eine schon eingefrorene Blase */
+const rowSettling = () => [...document.querySelectorAll('#enemySide .unit')].some(e => e._c3col || e._c3anim);
+function calm(){ const ok = G.on && S.phase === 'hero' && !busy() && !bannerUp() && !((typeof DRAG !== 'undefined' && DRAG.active)) && !rowSettling(); if(!ok){ G.calmAt = 0; return false; } if(!G.calmAt) G.calmAt = now(); return now() - G.calmAt > 380; }
 const hl = html => { try { return hsPassiveColor(html); } catch(e){ return html; } };
 const sleepMs = ms => new Promise(r => setTimeout(r, ms));
 const stageEl = () => document.getElementById('stage');
@@ -167,12 +169,16 @@ function setArrow(pair){
   const x1 = a.x + a.w / 2, y1 = a.y + 4, x2 = b.x + b.w / 2, y2 = b.y + b.h * .55;
   const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy) || 1, ux = dx / len, uy = dy / len;
   const ex = x2 - ux * 30, ey = y2 - uy * 30, cx = (x1 + ex) / 2 + 40, cy = (y1 + ey) / 2 - 60;
-  arrowPts = []; for(let i = 0; i <= 24; i++){ const t = i / 24, u = 1 - t; arrowPts.push([u * u * x1 + 2 * u * t * cx + t * t * ex, u * u * y1 + 2 * u * t * cy + t * t * ey]); }
+  const curve = (y0, out) => { const ddx = x2 - x1, ddy = y2 - y0, l = Math.hypot(ddx, ddy) || 1, qx = x2 - ddx / l * 30, qy = y2 - ddy / l * 30, kx = (x1 + qx) / 2 + 40, ky = (y0 + qy) / 2 - 60;
+    for(let i = 0; i <= 24; i++){ const t = i / 24, u = 1 - t; out.push([u * u * x1 + 2 * u * t * kx + t * t * qx, u * u * y0 + 2 * u * t * ky + t * t * qy]); } return out; };
+  arrowPts = curve(y1, []);
+  /* Pfeil von einer Handkarte: beim Hover/Ziehen hebt sich die Karte und der Pfeilanfang mit -> auch die andere Lage freihalten, sonst muesste die Blase ausweichen */
+  if(pair[0].matches && pair[0].matches('#hand .card')) curve(pair[0].matches(':hover,.keephov,.selected,.dragging,.playing') ? y1 + HAND_LIFT : y1 - HAND_LIFT, arrowPts);
   const ang = Math.atan2(ey - cy, ex - cx), h1 = [ex - Math.cos(ang - .45) * 20, ey - Math.sin(ang - .45) * 20], h2 = [ex - Math.cos(ang + .45) * 20, ey - Math.sin(ang + .45) * 20];
   arrowEl.innerHTML = `<g><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#0d0a1c" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 10"/><path d="M${x1} ${y1}Q${cx} ${cy} ${ex} ${ey}" fill="none" stroke="#ffc93c" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 10"/>
     <path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#0d0a1c" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><path d="M${h1[0]} ${h1[1]}L${ex} ${ey}L${h2[0]} ${h2[1]}" fill="none" stroke="#ffc93c" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/></g>`;
 }
-function buildBubble(plate, html, btns, w){
+function buildBubble(plate, html, btns, w, resv){
   if(bubEl) bubEl.remove();
   bubEl = document.createElement('div'); bubEl.className = 'tutBub'; if(w) bubEl.style.width = w + 'px';
   if(!(G.bp && G.bp.step === G.step)) bubEl.style.visibility = 'hidden';   /* neuer Schritt: erst zeigen, wenn der Platz feststeht (placeBubble) */
@@ -180,11 +186,19 @@ function buildBubble(plate, html, btns, w){
   bubEl.querySelector('.tutPlate').textContent = plate; bubEl.querySelector('.tutTxt').innerHTML = html;
   const bx = bubEl.querySelector('.tutBtns');
   (btns || []).forEach(b => { const e = document.createElement('button'); e.className = 'mbtn ' + (b.sec ? 'b-sec' : 'b-pri'); e.textContent = b.t; e.id = b.id || ''; if(b.dis) e.disabled = true; e.onclick = ev => { ev.stopPropagation(); b.fn(); }; bx.appendChild(e); });
-  L.appendChild(bubEl); return bubEl;
+  L.appendChild(bubEl);
+  /* Platz fuer spaeter Hinzukommendes freihalten (Knopf nach fallbackBtn, Hinweis nach falscher Karte): die Blase waechst nach unten und soll dabei nichts ueberdecken */
+  bubEl._resv = 0;
+  if(resv){ const h0 = bubEl.offsetHeight, hn = bubEl.querySelector('.tutHint'), hd = hn.style.display; let t = null;
+    if(resv.hint) hn.style.display = '';
+    if(resv.btn && !bx.children.length){ t = document.createElement('button'); t.className = 'mbtn b-pri'; t.textContent = resv.btn; bx.appendChild(t); }
+    bubEl._resv = Math.max(0, bubEl.offsetHeight - h0); hn.style.display = hd; if(t) t.remove(); }
+  return bubEl;
 }
 /* ---------- Platzierung: harte Hindernisse (HP-Leisten, Absichten, Status, Titel, Knoepfe ...) und freie Stelle per Raster ---------- */
 const visEl = el => { if(!el || !el.isConnected) return false; const r = el.getBoundingClientRect(); if(r.width < 3 || r.height < 3) return false; const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden' && parseFloat(cs.opacity) > .05; };
-const FIGHT_HARD = '.unit .hp,.unit .intent,.unit .statuses,.unit .incoming,.unit .energy,.unit .uname,.unit .blockb,.unit .dmgprev,.unit .servants,.unit .shiftctr,.unit .hudstack > *,#endTurn,#drawPile,#discardPile,#hand .card,#leftDock .hsw,.tutSkip';
+const FIGHT_HARD = '.unit .hp,.unit .intent,.unit .statuses,.unit .incoming,.unit .energy,.unit .uname,.unit .blockb,.unit .dmgprev,.unit .servants,.unit .shiftctr,.unit .hudstack > *,#endTurn,#drawPile,#discardPile,#leftDock .hsw,.tutSkip';
+const HAND_LIFT = 136;   /* #hand .card:hover/.selected: translateY(-104..-118px) scale(1.08..1.1) -> Oberkante ~133 px hoeher */
 const SCREEN_LEAF = 'h1,h2,h3,p,button,.card,.door,.ev2-obj,.gxt,.herohead,.mrow,.campopt,.gxtab,.shx-head,small';
 function hardRects(){
   const out = [{x:0, y:0, w:1280, h:56}], add = (sel, root) => (root || document).querySelectorAll(sel).forEach(el => { if(el.closest('#tutLayer,#tipLayer') && !el.classList.contains('tutSkip')) return; if(!visEl(el)) return; const r = rectOf(el); if(r.w > 3 && r.h > 3) out.push(r); });
@@ -192,13 +206,23 @@ function hardRects(){
   if(gem && gem.classList.contains('show')) { add('#gsKick,#gsTitle,#gsTabs button,#gsHint,#gsContinue,#gsBag .gxt,#gsDeck .card,.tutSkip'); }
   else if(ov && ov.classList.contains('show')) { add(SCREEN_LEAF, document.getElementById('panel')); add('.tutSkip'); }
   else if(rs && rs.classList.contains('show')) { add(SCREEN_LEAF, rs); add('.tutSkip'); }
-  else add(FIGHT_HARD);
+  else { add(FIGHT_HARD);
+    /* rs = Vorhalteflaeche (erscheint erst spaeter): findSpot meidet sie, gibt sie aber auf, wenn sonst kein freier Platz bleibt */
+    /* Handkarten mit ihrer Hover-/Zieh-Anhebung: sonst liegt die Blase knapp ueber der Hand und die angehobene Karte schiebt sich darunter */
+    document.querySelectorAll('#hand .card').forEach(el => { if(!visEl(el)) return; const r = rectOf(el); if(r.w < 4) return; out.push(r); if(!el.matches(':hover,.keephov,.selected,.dragging,.playing')) out.push({x:r.x - 8, y:r.y - HAND_LIFT, w:r.w + 16, h:HAND_LIFT + 8, rs:1}); });
+    /* Schadensvorschau (.dmgprev, top:-30px ueber dem Gegner) erscheint erst beim Ziehen einer Karte: ihren Platz vorher freihalten */
+    document.querySelectorAll('#enemySide .unit:not(.dead)').forEach(u => { if(!visEl(u)) return; const r = rectOf(u); out.push({x:r.x + r.w / 2 - 50, y:r.y - 34, w:100, h:30, rs:1}); }); }
   return out;
 }
 const rgap = (a, b) => Math.hypot(Math.max(0, Math.max(a.x - (b.x + b.w), b.x - (a.x + a.w))), Math.max(0, Math.max(a.y - (b.y + b.h), b.y - (a.y + a.h))));
 /* o: {anchor, extra:[rect], pref:{x,y}, slots:[{x,y}]} -> {x,y,hit} */
 function findSpot(bw, bh, o){
-  o = o || {}; const W = 1280, H = stageH(), hard = hardRects().concat(o.extra || []);
+  o = o || {}; const all = hardRects().concat(o.extra || []), sp = spotIn(bw, bh, o, all);
+  if(sp.hit > 0 && all.some(h => h.rs)){ const sp2 = spotIn(bw, bh, o, all.filter(h => !h.rs)); if(sp2.hit === 0) return sp2; }
+  return sp;
+}
+function spotIn(bw, bh, o, hard){
+  const W = 1280, H = stageH();
   const hitOf = r => { let t = 0; for(const h of hard) t += ovl(r, h); return t; };
   /* das Holzschild ragt 16 px ueber und 8 px links aus der Blase heraus: gehoert zur belegten Flaeche */
   const box = (x, y) => ({x:x - 12, y:y - 22, w:bw + 12, h:bh + 22});
@@ -216,7 +240,7 @@ function findSpot(bw, bh, o){
 }
 window.tutFindSpot = findSpot; window.tutHardRects = hardRects;
 function placeBubble(anchor, holes, center, slots){
-  const W = 1280, H = stageH(), bw = bubEl.offsetWidth, bh = bubEl.offsetHeight, tail = bubEl.querySelector('.tutTail');
+  const W = 1280, H = stageH(), bw = bubEl.offsetWidth, bh0 = bubEl.offsetHeight, bh = bh0 + (bubEl._resv || 0), tail = bubEl.querySelector('.tutTail');
   const sig = [bw, bh, H, S.phase, anchor ? [anchor.x | 0, anchor.y | 0, anchor.w | 0, anchor.h | 0].join() : '', holes.map(r => [r.x | 0, r.y | 0, r.w | 0, r.h | 0].join()).join('/'), center ? 1 : 0, arrowPts ? arrowPts.map(p => (p[0] | 0) + ',' + (p[1] | 0)).join(' ') : ''].join('|');
   if(bubEl._sig === sig && now() - bubEl._sigT < 500) return;
   bubEl._sig = sig; bubEl._sigT = now();
@@ -241,10 +265,10 @@ function placeBubble(anchor, holes, center, slots){
   bubEl.style.left = sp.x + 'px'; bubEl.style.top = sp.y + 'px';
   /* Spitze zum Ziel */
   if(anchor && !center){
-    const cx = sp.x + bw / 2, cy = sp.y + bh / 2, ax = anchor.x + anchor.w / 2, ay = anchor.y + anchor.h / 2, dx = ax - cx, dy = ay - cy;
+    const cx = sp.x + bw / 2, cy = sp.y + bh0 / 2, ax = anchor.x + anchor.w / 2, ay = anchor.y + anchor.h / 2, dx = ax - cx, dy = ay - cy;
     tail.style.display = '';
-    if(Math.abs(dx) / bw > Math.abs(dy) / bh){ const right = dx > 0; tail.style.top = Math.max(14, Math.min(bh - 28, ay - sp.y - 7)) + 'px'; tail.style.left = right ? (bw - 9) + 'px' : '-9px'; tail.style.borderWidth = right ? '3px 3px 0 0' : '0 0 3px 3px'; tail.style.bottom = ''; }
-    else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - sp.x - 7)) + 'px'; tail.style.top = down ? (bh - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
+    if(Math.abs(dx) / bw > Math.abs(dy) / bh0){ const right = dx > 0; tail.style.top = Math.max(14, Math.min(bh0 - 28, ay - sp.y - 7)) + 'px'; tail.style.left = right ? (bw - 9) + 'px' : '-9px'; tail.style.borderWidth = right ? '3px 3px 0 0' : '0 0 3px 3px'; tail.style.bottom = ''; }
+    else { const down = dy > 0; tail.style.left = Math.max(14, Math.min(bw - 28, ax - sp.x - 7)) + 'px'; tail.style.top = down ? (bh0 - 9) + 'px' : '-9px'; tail.style.borderWidth = down ? '0 3px 3px 0' : '3px 0 0 3px'; }
   } else tail.style.display = 'none';
 }
 function clearVisuals(){
@@ -327,7 +351,7 @@ function loop(){
   blockEl.style.display = s.block ? '' : 'none';
   if(key !== shownKey){
     shownKey = key; const hint = bubEl && bubEl.querySelector('.tutHint') && bubEl.querySelector('.tutHint').style.display !== 'none';
-    buildBubble(plateOf(s), hl(txt), showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : [], s.w);
+    buildBubble(plateOf(s), hl(txt), showBtn ? [{t:s.btn, dis:!btnOn, fn:() => { G.pressed = true; }}] : [], s.w, {btn:s.btn && !showBtn ? s.btn : null, hint:!!s.allow && !s.hinted});
     if(hint || s.hinted){ const h = bubEl.querySelector('.tutHint'); if(h) h.style.display = s.hinted ? '' : 'none'; }
   }
   const full = !s.nodim;
