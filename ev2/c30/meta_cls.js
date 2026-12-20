@@ -121,8 +121,12 @@ function mcPoisonTick(t, v){ try { if(t && t.hero && v > 0 && mfxOn() && mcAnyCl
 const mcCelBon = (h, t) => { try { if(h && h.spec === 'celestial' && t && !t.hero && mfxOn() && mcAnyCls() && mcHas(h, 'SCR')){ const p = t.hp / t.maxHp; return p < 0.25 ? 2 : p < 0.5 ? 1 : 0; } } catch(e){} return 0; };
 { const _p = m2Pre; m2Pre = function(h, c, s, d, target, recipient){
     const MX = _p.apply(this, arguments);
-    try { if(d.cel && s.wrathConv && s.dmg > 0){ const b = mcCelBon(h, target); if(b){ s.dmg += b; CEL_BON = (CEL_BON || 0) + b; } } } catch(e){}
+    try { if(d.cel && s.wrathConv && s.dmg > 0 && !s.aoe){ const b = mcCelBon(h, target); if(b){ s.dmg += b; CEL_BON = (CEL_BON || 0) + b; } } } catch(e){}
     return MX; }; }
+/* Area (Wrath): Bonus pro getroffenem Gegner nach dessen HP (vor dem Wrath-Aufschlag, gleicher Pfad fuer Vorschau und Treffer) */
+{ const _hp = m2HitPct; m2HitPct = function(h, s, t, MX, k, amount){ let r = _hp.apply(this, arguments);
+    try { if(s && s.wrathConv && s.aoe && s.dmg > 0 && amount > 0){ const d = CARDS[(s.key || '')]; r += mcCelBon(h, t); } } catch(e){}
+    return r; }; }
 { const _pp = m2Post; m2Post = async function(h, c, s, d, MX, target, recipient){
     const tg = target && !target.hero ? target : null, n0 = tg ? (tg.m2dot || []).length : 0, b = s && s.wrathConv ? mcCelBon(h, tg) : 0;
     const r = await _pp.apply(this, arguments);

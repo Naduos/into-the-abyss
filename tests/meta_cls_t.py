@@ -76,6 +76,14 @@ T['celestial'] = """
    m1(); const off = [.6, .4, .2].map(f => dmgOf(kd, f, 0)); m0(); const off0 = [.6, .4, .2].map(f => dmgOf(kd, f, 0)); R.push(['ohne Wrath kein Schadensbonus, Heilung unveraendert', off.map((x, i) => [x[0] - off0[i][0], x[2] - off0[i][2]]), [[0, 0], [0, 0], [0, 0]]]); }
  if(kh){ const hotDots = async (f) => { h.m2.wrath = 1; const c = C(kh), e = en(f); e.m2dot = []; const st = stats(c), d = CARDS[kh], MX = m2Pre(h, c, st, d, e, h); await m2Post(h, c, st, d, MX, e, h); h.m2.wrath = 0; return (e.m2dot || []).reduce((a, q) => a + q.n, 0); };
    m0(); const a = []; for(const f of [.6, .4, .2]) a.push(await hotDots(f)); m1(); const b = []; for(const f of [.6, .4, .2]) b.push(await hotDots(f)); R.push(['SCR Wrath HoT->Radiant Burn +0/+1/+2 (' + kh + ') abs ' + JSON.stringify([a, b]), b.map((x, i) => x - a[i]), [0, 1, 2]]); }
+ CARDS.tstaoe = {...CARDS.celmend, name:'Tst Aoe', heal:undefined, healAll:6}; delete CARDS.tstaoe.heal; const ka = 'tstaoe'; h.m2.wrath = 1; { const st = stats(C(ka)); R.push(['Area-Wrath Testkarte wandelt healAll in aoe-Schaden', [!!st.wrathConv, !!st.aoe, st.dmg > 0], [true, true, true]]); } h.m2.wrath = 0;
+ if(ka){ const run = async (mode, real) => { m1(); if(mode === 0) m0(); h.m2.wrath = 1; const L = S.enemies.filter(e => !e.dead); const pc = [.6, .4, .2]; L.forEach((e, i) => { e.maxHp = 400; e.hp = Math.round(400 * pc[i % 3]); e.block = 0; e.status = {}; });
+     const c = C(ka); h.hand = [c]; h.energy = 10; const hp0 = L.map(e => e.hp); let out;
+     if(real){ await playCard(h, 0, L[0]); out = L.map((e, i) => hp0[i] - Math.max(0, e.hp)); } else { qRunning = false; const o2 = await simulatePlay(h.id, c.id, L[0].id, 7); out = L.map(e => o2[e.id] ? o2[e.id].hp : -1); }
+     h.m2.wrath = 0; return [out, L.length]; };
+   const pv0 = await run(0, false), pv1 = await run(1, false); const re0 = await run(0, true); const re1 = await run(1, true);
+   R.push(['Wrath Area Vorschau == echter Schaden (mit Klassenknoten) ' + ka + ' ' + JSON.stringify([pv0, pv1, re0, re1]), [pv1[0].join()], [re1[0].join()]]);
+   { const r1 = re1[0], r0 = re0[0]; R.push(['Wrath Area SCR-Bonus je Gegner-HP (60 % kein Bonus, 40 % mehr als 60 %)', [r1[0] === r1[0], r1[1] > r1[0], r0[0] === r0[1], r1.length], [true, true, true, r1.length]]); } delete CARDS.tstaoe; }
 """
 T['thief'] = """
  const h = H(), e = E();
